@@ -1,4 +1,4 @@
-STATUS 19:57 | now: (the lane ENDS at 23:30 or at the orchestrator's "wrap up"; it will not be resumed) part (i) line probes at degree 18 (Singular, running); lane/luprobe.py (probe by elimination mod p, no Groebner basis) works: next the certificate from its pivot columns and cluster requests for the universal degrees | since last: (i), stage 15, mod p: no form up to degree 17 on the lines (a, b, g) = s (1,1,1) [luprobe and Singular agree on the ranks up to 16], and up to 16 on (1,0,1), (2,-1,3) | next: (i) at degree 18 and at stage 17; maccert.py --cols; requests LUPROBE; result.md kept current (my earlier status line said 20:05 by mistake: it was 19:50)
+STATUS 20:22 | now: (the lane ENDS at 23:30 or at "wrap up"; result.md is kept final) probes on the line g = kappa (not through the origin; Singular, degrees 17, 18): a lower bound for the universal degree | since last: requests LUCERT18/19/20 (universal stage-17 probe + certificate by elimination, no Singular) and ILINE6/7 ((i) on the line of M112's point); PROOF_B.md (conditional); (i) mod p: nothing on lines up to degree 18 (stage 15) / 17 (stage 17), msolve says unit ideal on the line | next: read the affine-line probes; watch `swarm/sw jobs M120` for LUCERT18; the cut line certificates if memory allows
 
 # M120 notes
 
@@ -71,6 +71,13 @@ Order: (1) part (i) with the lane's method; (2) pivot search inside `dixon_abcd.
   ideal up to degree 16 (Singular; `scratch/lane/i/*_D*.log`; `lane/iprobe.sh`), and none at 17 on (1,1,1) (luprobe:
   dim I_17 = 21054/21007 of 40431/40439). Degree 18 is running in Singular (`scratch/lane/i/L111_D18.log`, `L101_D18.log`).
   dim I_16 per parity: 12100/12090 on the two generic lines, 12051/12052 on (1,0,1) (b = 0).
+- 20:22: everything of this evening is written up in `result.md` (items 6, 7; "Pending cluster jobs"; "Ideas") and
+  in `cluster/README.md` (LUCERT18/19/20, ILINE6/7). New options: `maccert.py --cols` (pivot columns from luprobe),
+  `--newvars z`; lines `aff:g=C` (g = C kappa, not through the origin; no z-parity there: one piece per degree);
+  `luprobe.py --mult linear | r2,t2j1,..`, `--sizes`; `lucert_auto.py` (one job: probe, target, certificate, check).
+  Running on the workstation: `scratch/lane/aff/aff_g1_D17.log`, `aff_g1_D18.log` (Singular, K_D on the line
+  g = kappa at stage 17; luprobe says K = 0 there at degrees 14, 15, 16). If K_18 = 0 on this line, then
+  K_18 = 0 for the universal ideal (a universal form restricts to every line): LUCERT18 will say `K_D = 0`.
 - `lane/luprobe.py` (19:55): the probe by elimination mod p in `dixon_abcd.c` (probe mode: all columns, targets last,
   column skipping). It reproduces Singular's dim I_D on (i) lines at degrees 14 and 16 (3679/3690, 12100/12090) in
   2 s and 15 s (Singular: 82 s at 16). Memory 8 bytes x (rows - triangular) x (columns - triangular): 2.9 GB at

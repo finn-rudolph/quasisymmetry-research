@@ -7,7 +7,7 @@ Checked here, in exact integer arithmetic, with polynomials rebuilt from lane/ra
         sum_lines NUM * m * F_j  ==  DEN * target,          DEN != 0,
 where F_1.. are the 29 polynomials of raw29.json in their order (groups 2..6), with (b, g) = (B1 s, B0 s) (or, for
 the line "univ", with b and g kept as variables; for a system with a = -2 s0 the line is "A:B1:B0":
-(a, b, g) = s (A, B1, B0), and "univ" keeps a, b, g), the zero
+(a, b, g) = s (A, B1, B0), and "univ" keeps a, b, g; the line "aff:g=C" is g = C kappa with b kept), the zero
 variables set to 0, homogenised with k to their weighted degree (weights k, s: 1; x_j: j), polynomials that vanish
 dropped, then the extra generators; each F_j multiplied by the least common denominator of its coefficients.
 Exit status 0 and the line "CERTIFICATE OK" only if the identity holds.
@@ -60,7 +60,9 @@ def main(path, rawfile=None):
             print("raw29.json differs from the one of the certificate"); return 3
         raw = json.loads(raw_bytes)
         names = head["names"]
-        univ = head["line"] == "univ"                      # the universal ideal: b and g stay variables
+        aff = head["line"].startswith("aff:")              # "aff:g=C": g = C kappa, the other parameter stays
+        aff_var, aff_val = (head["line"][4:].split("=")[0], Fraction(head["line"][4:].split("=")[1])) if aff else (None, None)
+        univ = head["line"] == "univ" or aff               # the universal ideal: b and g stay variables
         # a line "B1:B0": (b, g) = s (B1, B0); "A:B1:B0" (a system with a): (a, b, g) = s (A, B1, B0)
         on_line = {} if univ else dict(zip(("g", "b", "a"), reversed([Fraction(x) for x in head["line"].split(":")])))
         if not univ and len(on_line) != (3 if "a" in raw["names"] else 2):
@@ -80,7 +82,10 @@ def main(path, rawfile=None):
                     used = 0
                     for v, e in zip(raw["names"], m):
                         used += wt(v) * e
-                        if v in on_line:
+                        if v == aff_var:
+                            c *= aff_val ** e
+                            used -= e                      # g = C kappa: its exponent is added to kappa's below
+                        elif v in on_line:
                             c *= on_line[v] ** e
                             expo[where["s"]] += e
                         elif e:

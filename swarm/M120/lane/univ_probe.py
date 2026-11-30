@@ -145,7 +145,7 @@ def pgcd(a, b):
     return a
 
 
-if "b" in par and "a" not in par and kernel:
+if "b" in par and "g" in par and "a" not in par and kernel:
     ik, ib, ig = par.index("k"), par.index("b"), par.index("g")
     for bt in args.betas.split(","):
         beta = Fraction(bt)

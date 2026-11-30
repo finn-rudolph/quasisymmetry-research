@@ -76,7 +76,11 @@ def line_generators(which, zero=(), extra=(), newvars=()):
     variable of part (i), with the extra generator z*s-k^2) is known to weight() and is_odd()."""
     d = json.loads(Path(RAW).read_text())
     names0 = d["names"]
-    univ = which == "univ"
+    # "aff:g=C" (or "aff:b=C"): the line g = C kappa (b = C kappa) of the projective parameter plane, i.e. the affine
+    # line g = C in the (b, g)-plane at kappa = 1; it does not pass through b = g = 0.  The other parameter stays.
+    aff = which.startswith("aff:")
+    aff_var, aff_val = (which[4:].split("=")[0], Fraction(which[4:].split("=")[1])) if aff else (None, None)
+    univ = which == "univ" or aff
     # a line: (b, g) = s (B1, B0), written "B1:B0"; for a system with a = -2 s0 (part (i)): (a, b, g) = s (A, B1, B0),
     # written "A:B1:B0".  "univ" keeps the parameters as variables (those of the file, if it has a).
     comps = [] if univ else [Fraction(x) for x in which.split(":")]
@@ -85,7 +89,7 @@ def line_generators(which, zero=(), extra=(), newvars=()):
     pars = [n for n in ("a", "b", "g") if n in names0] if "a" in names0 else ["b", "g"]
     unk = [n for n in names0 if n not in ("a", "b", "g")]
     names = [n for n in unk if n != "r2" and n not in zero] + [n for n in ("r2",) if n not in zero] \
-        + list(newvars) + (pars + ["k"] if univ else ["s", "k"])
+        + list(newvars) + ([v for v in pars if v != aff_var] + ["k"] if univ else ["s", "k"])
     w = [weight(n) for n in names]
     pos = {n: i for i, n in enumerate(names)}
     polys = []
@@ -102,7 +106,10 @@ def line_generators(which, zero=(), extra=(), newvars=()):
                     deg += weight(n) * x
                     if not x:
                         continue
-                    if n in ("a", "b", "g") and not univ:
+                    if n == aff_var:
+                        c = c * aff_val ** x
+                        deg -= x                         # the variable becomes C kappa: its degree goes to kappa
+                    elif n in ("a", "b", "g") and not univ:
                         c = c * coef[n] ** x
                         e[pos["s"]] += x
                     elif n in zero:
@@ -119,7 +126,7 @@ def line_generators(which, zero=(), extra=(), newvars=()):
                 polys.append(h)
     for text in extra:
         polys.append(parse(text, names))
-    odd = [int(is_odd(n)) for n in names]
+    odd = [0 if aff else int(is_odd(n)) for n in names]      # g = C kappa breaks the z-parity: one piece per degree
     out = []
     for h in polys:
         den = lcm(*[c.denominator for c in h.values()])

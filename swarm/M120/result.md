@@ -1,4 +1,4 @@
-Last updated 2026-11-29 20:20 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 20:25 by M120 (Claude Fable 5.2)
 
 **The lane ends on 29 Nov at 23:30 (or at the orchestrator's "wrap up") and is not resumed.** Cluster jobs of the
 lane are still running or queued then: the section "Pending cluster jobs" says how to read each of them without
@@ -94,8 +94,22 @@ recursion behind them is M112's).
      monomials per parity on (1,1,1)).
    - Stage 17 on the line (1,1,1) (`scratch/lane/i/raw_i_m7_L111.json`, the exporter with a = g, b = g): nothing
      up to degree 17 (luprobe; dim I_17 = 22711/22636 of 44957/44969).
-   - So for (i) the pure degree on a line is at least 18 at both stages: not lower than for the first target of
-     (ii-a), against my expectation. Degree 18 and the Rabinowitsch test of (i) on a line: see "Part (i)" below.
+   - Stage 15, degree 18 (Singular, 15 min each): still nothing on (1,0,1) and on (1,1,1) (dim I_18 =
+     35727/35722 of 63628/63619 on (1,1,1)). So the pure degree of (i) on these lines is at least 19 at stage 15
+     and at least 18 at stage 17: HIGHER than for the first target of (ii-a), against my expectation.
+   - No element of the line ideal on (1,1,1) is linear in the unknowns (coefficients forms in kappa, s) up to
+     degree 17 (`luprobe.py --mult linear`); none of the form phi(kappa, s) r2 up to 16; with a homogeneous
+     Rabinowitsch variable (z s = kappa^2, `--extra "z*s-k^2" --newvars z`) nothing but the multiples of that
+     generator up to degree 14.
+   - msolve (weights by the substitution v -> v^w, Rabinowitsch target s, kappa = 1; `lane/ms_i.py`) gives the
+     unit ideal on the line (1,1,1) in 1.3 s and 0.1 GB (p = 65521): the 29 equations have no zero with s != 0 there
+     (mod p). So (i) holds on the line and F4 sees it with tiny matrices, while the pure degree is 19 or more: the
+     degree drops (divisions by kappa) do all the work.
+   - Cluster jobs ILINE6, ILINE7 (requested 20:15) try degrees 19-21 (stage 15) and 18-20 (stage 17) on the line
+     (1,1,1) and build the certificate if a form appears: see "Pending cluster jobs".
+   - The universal problem for (i) (kappa, a, b, g free; 24 variables at stage 15) has dense blocks of 86 GB at
+     degree 17 and 267 GB at degree 18 (`luprobe.py --sizes`), about 700 GB at 19: with a line degree of 19 or more
+     a universal pure certificate for (i) is out of reach of this method.
 
 ## What this says about the structure (heuristic unless marked)
 
@@ -153,6 +167,8 @@ of the 47 stage-17 equations (`lane/raw_m7.json`).
 | UNIVPURE7B (30979417), running | K_20 through Singular (may not end in 48 h) | as UNIVPURE7; redundant once LUCERT20 has printed its `RESULT` lines |
 | **UNIVCERT7B** (30980546, after UNIVPURE7B; 760 GB) | certificate at degree 20 | `CERTIFICATE OK` = part (b) proved |
 | UNIVPURE8 (30978787), running | stage-19 system (72 equations): line b = g done (nothing at 16, 17; the 14 forms at 18); universal 17 done (`dimension 0`); universal 18 running since 17:49 | `K_D: dimension N > 0` at universal degree 18 while LUCERT18 says K_18 = 0: stage 19 has a universal form where stage 17 has none; the job to run is then `lucert_auto.py univ 18 OUT --raw <raw_m8.json of that job>` (the system is in its output directory). `dimension 0`: nothing new |
+| ILINE6 (requested 20:15) | part (i), stage 15, line (a, b, g) = s (1,1,1) [(s0, h0, g0) = (-s/2, -s, 2s); M112's point is s = 1]: `lucert_auto.py 1:1:1 D .. --mult 1` for D = 19, 20, 21 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 1:1:1 .. degree [D]` = EXACT: s^Y lies in the ideal of the 29 equations with a kept, so J_15(-s, 2s, -s/2) is empty for every s != 0: part (i) on that line (one exporter; relative to M112's equations with a). `RESULT: K_D = 0 at degree D` for all three degrees: the pure degree on the line is above 21; (i) is then not a pure-degree statement of moderate size ("Part (i)" in "Ideas") |
+| ILINE7 (requested 20:15) | the same line at stage 17 (`lane/raw_i_m7_L111.json`, line written `0:1`), D = 18, 19, 20 | as ILINE6 with J_17 |
 
 Finished: EXPORTER2 (30980545; `47 of 47 .. (ALL)`: item 5), LINEPURE (30965684; item 4). Cancelled: H0CERT (30963876;
 item 1 was computed on the workstation), UNIVPURE (30964529) and UNIVPURE2 (30968180) (stage-15 universal probes,
@@ -213,8 +229,17 @@ finite set of lines b = beta g.
    first-order problem at b = 0 (the ideal I + (b^2) at degree 18, 115000 monomials) says whether the degree-18
    certificate deforms at all; `luprobe.py` with `--extra b^2` on the universal ring does it on the cluster in
    minutes (dense block about 25 GB).
-2. **Part (i) by the same method.** See "Part (i)" below: line probes at degrees 18-20 (cluster, minutes to an hour
-   each with `luprobe.py`), then line certificates, then the universal ideal in (kappa, a, b, g).
+2. **Part (i).** The pure-degree method is a poor fit as it stands (item 7: line degree >= 19; universal blocks of
+   hundreds of GB). What the probes suggest instead: F4 with weights proves (i) on a line in a second mod p, so
+   an exact certificate should follow F4's shape: a chain of small exact steps, each "kappa^e f_new = sum of
+   multiples of the generators and the earlier f's" at low degree (a saturation by kappa in steps), ending in a
+   monomial kappa^x s^y. The first agent's exact chain did this with verified Groebner bases and died of
+   coefficient growth (5-fold per round); done with one cofactor certificate per NEW element (Dixon lifting, as in
+   `maccert.py`) only the few elements that are used need exact coefficients. Needed: a solver for generators with
+   large integer coefficients (`dixon_abcd.c` takes 78 bits; FLINT's `fmpz_mat.solve` at sizes of a few thousand
+   would do), and the choice of the elements (from a traced F4 run, or from the kernel of mu -> kappa mu on
+   R_{D-1}/I_{D-1} -> R_D/I_D, which `luprobe.py` can compute with the kappa-divisible columns as targets). The
+   same idea would shrink the (ii-a) certificates and is the natural route to two parameters. 2-4 days.
 3. **Lines one by one**: exact, 45 min each at stage 17 (`lane/linechain.sh`), but lines do not give the plane.
    The certificates cut by the suspension of 15:10 (b = -g/4, g/8, g/4, -g/2) were not rerun.
 4. **Fixed-slice family**: the exceptional values of c = r2/kappa^2 are the non-zero roots of the last invariant
