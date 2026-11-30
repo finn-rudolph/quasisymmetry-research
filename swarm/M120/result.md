@@ -225,8 +225,7 @@ of the 47 stage-17 equations (`lane/raw_m7.json`).
 | LUCERT20 (31008779) | CANCELLED 20:32 (preempted after 7 min; replaced by LUCERT20B) | no result |
 | UNIVPURE7 (30972319), running | the same question as LUCERT18/19 through Singular: K_18, K_19 | `K_D: dimension N`, `monomials mu with mu * r2 in the ideal: ..`, `parity p: .. dim I_D = ..` per degree. Its dim I_D must equal the `dim I_D` of the LUCERT job of that degree (two independent computations of a rank mod p); a difference means one of the two programs is wrong |
 | **UNIVCERT7** (30978786, after UNIVPURE7) | certificate for the monomial UNIVPURE7 finds (degree 18, else 19) | `CERTIFICATE OK` = part (b) proved, as for LUCERT18. `RESULT: no monomial target in the probe logs` = nothing new |
-| UNIVPURE7B (30979417), running | K_20 through Singular (may not end in 48 h) | as UNIVPURE7; redundant once LUCERT20 has printed its `RESULT` lines |
-| **UNIVCERT7B** (30980546, after UNIVPURE7B; 760 GB) | certificate at degree 20 | `CERTIFICATE OK` = part (b) proved |
+| UNIVPURE7B (30979417), UNIVCERT7B (30980546) | CANCELLED 21:31 (the same question as LUCERT20B through Singular; memory) | no result |
 | UNIVPURE8 (30978787), running | stage-19 system (72 equations): line b = g done (nothing at 16, 17; the 14 forms at 18); universal 17 done (`dimension 0`); universal 18 running since 17:49 | `K_D: dimension N > 0` at universal degree 18 while LUCERT18 says K_18 = 0: stage 19 has a universal form where stage 17 has none; the job to run is then `lucert_auto.py univ 18 OUT --raw <raw_m8.json of that job>` (the system is in its output directory). `dimension 0`: nothing new |
 | ILINE6 (31009628), running; at 20:35: D = 19: `K_D = 0`, D = 20 running | part (i), stage 15, line (a, b, g) = s (1,1,1) [(s0, h0, g0) = (-s/2, -s, 2s); M112's point is s = 1]: `lucert_auto.py 1:1:1 D .. --mult 1` for D = 19, 20, 21 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 1:1:1 .. degree [D]` = EXACT: s^Y lies in the ideal of the 29 equations with a kept, so J_15(-s, 2s, -s/2) is empty for every s != 0: part (i) on that line (one exporter; relative to M112's equations with a). `RESULT: K_D = 0 at degree D` for all three degrees: the pure degree on the line is above 21; (i) is then not a pure-degree statement of moderate size ("Part (i)" in "Ideas") |
 | **ILINE7** (31009630), running | the same line at stage 17 (`lane/raw_i_m7_L111.json`, line written `0:1`), D = 18, 19, 20. At 20:35: D = 18: `K_D = 0`; **D = 19, parity 0: K_D of dimension 7: kappa s^18, kappa^3 s^16, .., kappa^13 s^6 lie in the ideal (mod p)**; the certificate for kappa s^18 was in its lifting phase (rank 32949 dense) | as ILINE6 with J_17: `CERTIFICATE OK: .. DEN * (k^1*s^18) = .. line 0:1 .. degree [19]` = EXACT: part (i) at stage 17 on the whole line (s0, h0, g0) = (-s/2, -s, 2s), s != 0 |
@@ -241,14 +240,18 @@ Finished: EXPORTER2 (30980545; `47 of 47 .. (ALL)`: item 5), LINEPURE (30965684;
 item 1 was computed on the workstation), UNIVPURE (30964529) and UNIVPURE2 (30968180) (stage-15 universal probes,
 superseded; no result).
 
-Jobs that are now redundant (21:10): UNIVPURE7B and UNIVCERT7B (degree 20 through Singular: LUCERT20B covers it);
-UNIVPURE7 and UNIVCERT7 once UNIVPURE7 has printed its degree-18 lines (they should say `K_D: dimension 0` and
-dim I_D = 88909 / 89076, a second computation of LUCERT18's ranks by another algorithm; its degree 19 duplicates
-LUCERT19); UNIVPURE8 once its universal degree 18 is printed (expected `dimension 0`: the stage-19 ideal on the
-line b = g has the same forms as stage 17).
+Cross-checks only (cancel when memory is needed): UNIVPURE7 and UNIVCERT7 (UNIVPURE7's degree-18 lines should say
+`K_D: dimension 0` and dim I_D = 88909 / 89076: a second computation of LUCERT18's ranks by another algorithm; its
+degree 19 duplicates LUCERT19); UNIVPURE8 (its universal degree 18 at stage 19: expected `dimension 0`).
+
+If LUCERT19 or LUCERT20B chooses a target but is killed by the time limit before `CERTIFICATE OK` (they run the
+`maccert.py` of 20:06: no checkpoint, and big-integer work in Python that grows with r * S^2): finish the
+certificate from a checkout at b52a9c7 or later with
+`python3 swarm/M120/lane/lucert_auto.py univ <D> ../out/M120/<LUCERT19 or LUCERT20B> --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe`
+(it reuses the probe logs and pivot columns of that directory, checkpoints the lifting, and can be resubmitted).
 
 What the ends add up to:
-- A `CERTIFICATE OK` from LUCERT19, LUCERT20B, UNIVCERT7 or UNIVCERT7B: part (b) of the brief is proved at stage 17,
+- A `CERTIFICATE OK` from LUCERT19, LUCERT20B, CERT21B or UNIVCERT7: part (b) of the brief is proved at stage 17,
   with part (a) the first target of (ii-a) holds at every (h0, g0) with g0 != 0, exactly, relative to the
   exporter's equations. Cancel the other jobs. Keep the certificate file; record its sha256 from the log.
 - K_18 = 0 is known. If also K_19 = K_20 = 0 (LUCERT19, LUCERT20B; expected from the models): the universal degree
