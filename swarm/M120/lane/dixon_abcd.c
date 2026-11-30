@@ -19,6 +19,14 @@
    Output file: int64 r, p; then R (r int64, in the order of the digits); then the digit blocks.
    The caller reconstructs the rational solution and CHECKS it exactly; nothing here is trusted.
 
+   Probe mode (dixon_abcd IN OUT THREADS probe NT; used by lane/luprobe.py): the columns are ALL the monomials, the
+   last NT of them are "target" columns, the right-hand side is ignored.  Step 2 becomes an elimination with column
+   skipping (a column of the dense block without a pivot is left out), so the rank of A mod p and a set of pivot
+   columns come out without a Groebner basis; the pivot rows whose pivot lies in a target column span, on the target
+   columns, the intersection of the row space with the span of the target columns.  Output (int64): r1 + rank2, r1,
+   rank2, NK; the pivot columns (r1 triangular, then rank2 of the dense block); then NK rows of NT residues (the
+   echelon rows on the target columns).  No lifting.
+
    Build: cc -O3 -march=native -fopenmp dixon_abcd.c -o dixon_abcd   (no library needed)
    Usage: dixon_abcd IN OUT THREADS   (commands on stdin; progress lines on stdout) */
 #include <stdio.h>
@@ -89,14 +97,16 @@ static void reduce(uint64_t *work, int64_t from, uint32_t *u)
 
 int main(int argc, char **argv)
 {
-    if (argc != 4) { fprintf(stderr, "usage: dixon_abcd IN OUT THREADS\n"); return 2; }
+    int probe = argc == 6 && !strcmp(argv[4], "probe");
+    if (argc != 4 && !probe) { fprintf(stderr, "usage: dixon_abcd IN OUT THREADS [probe NT]\n"); return 2; }
+    int64_t ntc = probe ? atol(argv[5]) : 0;
     int threads = atoi(argv[3]);
     omp_set_num_threads(threads);
     double t0 = now();
     FILE *in = fopen(argv[1], "rb");
     if (!in) { perror("input"); return 2; }
     N = rd(in); r = rd(in); r1 = rd(in); p = rd(in); t = rd(in);          /* t = number of entries of the right-hand side */
-    if (p <= 2 || p >= ((int64_t) 1 << 31) || r <= 0 || N < r || r1 < 0 || r1 > r || t < 1 || t > r) { fprintf(stderr, "bad header\n"); return 2; }
+    if (p <= 2 || p >= ((int64_t) 1 << 31) || r <= 0 || (!probe && N < r) || r1 < 0 || r1 > r || t < 1 || t > r) { fprintf(stderr, "bad header\n"); return 2; }
     int64_t *tcol = malloc(t * 8), *tval = malloc(t * 8);
     for (int64_t e = 0; e < t; e++) {
         tcol[e] = rd(in); tval[e] = rd(in);
@@ -167,8 +177,63 @@ int main(int argc, char **argv)
         free(work);
     }
     printf("SCHUR %ld x %ld time %.0f\n", (long) nrest, (long) r2, now() - t0); fflush(stdout);
-    /* 2. LU of S in place: afterwards row k (k < r2) holds the multipliers L[k][j] (j < k) and U[k][j] (j >= k) */
     double tl = now();
+    if (probe) {
+        /* elimination with column skipping: pivot number `rank` sits in dense column pc[rank] */
+        if (ntc < 0 || ntc > r2) { fprintf(stderr, "bad number of target columns\n"); return 2; }
+        for (int64_t c = r - ntc; c < r; c++) if (dcol[c] < 0) { printf("FAIL a target column is a triangular pivot\n"); return 3; }
+        int64_t rank = 0, *pc = malloc((r2 + 1) * 8), *dorig = malloc((r2 + 1) * 8);
+        for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) dorig[dcol[c]] = c;
+        for (int64_t k = 0; k < r2 && rank < nrest; k++) {
+            int64_t q = -1;
+            for (int64_t i = rank; i < nrest; i++) {
+                uint64_t a = S[i][k] % pp;
+                S[i][k] = a;
+                if (a) { q = i; break; }
+            }
+            if (q < 0) continue;
+            if (q != rank) { uint64_t *tr = S[rank]; S[rank] = S[q]; S[q] = tr; }
+            uint64_t *pr = S[rank];
+            for (int64_t j = k; j < r2; j++) pr[j] %= pp;
+            uint64_t inv = modinv(pr[k]);
+            #pragma omp parallel for schedule(static)
+            for (int64_t i = rank + 1; i < nrest; i++) {
+                uint64_t *ri = S[i];
+                uint64_t a = ri[k] % pp;
+                ri[k] = 0;
+                if (!a) continue;
+                uint64_t w = pp - (a * inv) % pp;
+                #pragma omp simd
+                for (int64_t j = k + 1; j < r2; j++) {
+                    uint64_t x_ = ri[j] + pr[j] * w;
+                    ri[j] = x_ >= M ? x_ - M : x_;
+                }
+            }
+            pc[rank++] = k;
+            if (rank % 1000 == 0) { printf("PROBE pivot %ld at dense column %ld of %ld time %.0f\n", (long) rank, (long) k + 1, (long) r2, now() - tl); fflush(stdout); }
+        }
+        int64_t nk = 0;
+        for (int64_t a = 0; a < rank; a++) if (pc[a] >= r2 - ntc) nk++;
+        FILE *out = fopen(argv[2], "wb");
+        if (!out) { perror("output"); return 2; }
+        int64_t head[4] = { r1 + rank, r1, rank, nk };
+        fwrite(head, 8, 4, out);
+        fwrite(pivcol, 8, r1, out);
+        for (int64_t a = 0; a < rank; a++) fwrite(&dorig[pc[a]], 8, 1, out);
+        for (int64_t a = 0; a < rank; a++) {
+            if (pc[a] < r2 - ntc) continue;
+            for (int64_t j = r2 - ntc; j < r2; j++) {
+                int64_t v_ = j < pc[a] ? 0 : (int64_t) (S[a][j] % pp);
+                fwrite(&v_, 8, 1, out);
+            }
+        }
+        fclose(out);
+        printf("PROBE rank=%ld (triangular %ld, dense %ld of %ld columns, %ld rows) target pivots %ld time %.0f\n",
+               (long) (r1 + rank), (long) r1, (long) rank, (long) r2, (long) nrest, (long) nk, now() - t0);
+        fflush(stdout);
+        return 0;
+    }
+    /* 2. LU of S in place: afterwards row k (k < r2) holds the multipliers L[k][j] (j < k) and U[k][j] (j >= k) */
     for (int64_t k = 0; k < r2; k++) {
         int64_t q = -1;
         for (int64_t i = k; i < nrest; i++) {

@@ -1,4 +1,4 @@
-STATUS 20:05 | now: limit extended to 23:30 (user, INBOX 19:47); part (i) by the lane's method: the stage-15 system with a = -2 s0 kept is generated (lane/raw_i_m6.json), line probes mod p next | since last: report delivered; maccert.py, certcheck.py, univ_probe.py take a third parameter (lines "A:B1:B0") | next: pure degree of kappa^x s^y on lines of (a, b, g), exact line certificates, universal probe request; then the pivot search in dixon_abcd.c
+STATUS 19:57 | now: (the lane ENDS at 23:30 or at the orchestrator's "wrap up"; it will not be resumed) part (i) line probes at degree 18 (Singular, running); lane/luprobe.py (probe by elimination mod p, no Groebner basis) works: next the certificate from its pivot columns and cluster requests for the universal degrees | since last: (i), stage 15, mod p: no form up to degree 17 on the lines (a, b, g) = s (1,1,1) [luprobe and Singular agree on the ranks up to 16], and up to 16 on (1,0,1), (2,-1,3) | next: (i) at degree 18 and at stage 17; maccert.py --cols; requests LUPROBE; result.md kept current (my earlier status line said 20:05 by mistake: it was 19:50)
 
 # M120 notes
 
@@ -67,6 +67,14 @@ Order: (1) part (i) with the lane's method; (2) pivot search inside `dixon_abcd.
   of weight 1 and odd z-parity (the assertions of `maccert.line_generators` pass). Lines of the parameter space:
   `--line A:B1:B0` means (a, b, g) = s (A, B1, B0); `univ` keeps a, b, g. Target of (i): a monomial kappa^x s^y in the
   ideal (`univ_probe.py D OUT --line A:B1:B0 --raw swarm/M120/lane/raw_i_m6.json --mult 1`).
+- (i), 19:55, mod p (CLAIM): on the lines (a, b, g) = s (1,0,1), (1,1,1), (2,-1,3) no form phi(kappa, s) lies in the
+  ideal up to degree 16 (Singular; `scratch/lane/i/*_D*.log`; `lane/iprobe.sh`), and none at 17 on (1,1,1) (luprobe:
+  dim I_17 = 21054/21007 of 40431/40439). Degree 18 is running in Singular (`scratch/lane/i/L111_D18.log`, `L101_D18.log`).
+  dim I_16 per parity: 12100/12090 on the two generic lines, 12051/12052 on (1,0,1) (b = 0).
+- `lane/luprobe.py` (19:55): the probe by elimination mod p in `dixon_abcd.c` (probe mode: all columns, targets last,
+  column skipping). It reproduces Singular's dim I_D on (i) lines at degrees 14 and 16 (3679/3690, 12100/12090) in
+  2 s and 15 s (Singular: 82 s at 16). Memory 8 bytes x (rows - triangular) x (columns - triangular): 2.9 GB at
+  degree 17 on an (i) line, about 8 GB at 18 (so Singular is used for 18 on the workstation).
 
 Part (a) is done (13:00): "Exact results", item 0, and `PROOF_A.md`. What is left is part (b): the first target at
 every real (h0, g0) with h0 != 0, g0 != 0. Pending on the cluster (all mod p probes; `swarm/sw jobs M120`, logs in
