@@ -4,20 +4,26 @@ Last updated 2026-11-30 04:20 by M123 (Claude Opus 5.5) -- DRAFT; finished at th
 
 ## Most important first
 
-1. **Exact: stage 10 holds on the whole ray through M112's point.** J_10(t(-1, 2, -1/2)) = {} for every t != 0,
-   complex jets included, relative to M119's presentation. One identity DEN = sum NUM * m * P^_j over Z (14961 rows,
-   DEN 109375 bits, 410 MB), checked by two programs. Evidence `lane/evidence/ray112_D22.txt`.
+1. **Exact: stage 10 holds on whole rays.** For Q = (-1, 2, -1/2) (M112's point), (3, -7, 2) (where M60's four
+   lines meet) and (1, 1, 1) (M119's base point, on h = s) [more in `lane/RAYS.md`], J_10(t Q) is empty for every
+   t != 0, complex jets included, relative to M119's presentation. Each is one identity DEN = sum NUM * m * P^_j over
+   Z (about 15k rows, DEN 109-169 kbit, 0.4-0.6 GB), checked by two programs that share no code; 20-41 min on the
+   workstation. Proof and certificates: `lane/RAYS.md`, `lane/evidence/ray*.txt`.
 2. **Mod p, a whole plane has no exceptional point:** on the plane h0 = s0 through the origin the ten stage-10
-   numerators have no common zero with g0 h0 != 0 (msolve, `[1]` at 65521 in 226 s, cluster job 31049916). The
-   chart h0 = 1 of all of parameter space is running (FAMILIES), and nine more planes (CONES).
-3. **M119's numerators carry a hidden grading** (exact): weights (5,4,3,3,2) on the jets, 1 on h, g, s, and a hidden
-   variable eps of weight 2 set to 1. The parameter space is the weighted projective space P(1,1,1,2). A ray tQ is
-   the eps-line (Q, eps = 1/t^2); on it the guards h g s are constant and eps never raises the weighted degree of the
-   generators. That is why rays are cheap.
+   numerators have no common zero with g0 h0 != 0 (msolve `[1]` at 65521, 226 s, cluster job 31049916): the first
+   plane decided at stage 10. Running: the chart h0 = 1 of all parameters (FAMILIES, two primes) and nine more planes
+   (CONES). Mod p at two primes, msolve also decides all six coordinate lines of the graph (`[1]`).
+3. **Rays are cheap because of a grading.** With weights nu = M119's + 1 = (5,4,3,3,2) on the jets and 1 on h, g, s,
+   all terms of a numerator differ in weight by even numbers (the z-parity), so the numerators are the slice eps = 1
+   of quasi-homogeneous P^_i(w; h, g, s, eps), eps of weight 2 (the normalisation of the quadratic part of chi; the
+   grading is the parabolic scaling (x, y, z) -> (mu^2 x, y, mu z)). The parameter space is P(1,1,1,2); a ray tQ is
+   the eps-line (Q, 1/t^2), on which the guards are constant and eps (degree <= 9) never raises M119's weighted
+   degree. The grading is unique (no second one exists), so the parameter space is genuinely 3-dimensional.
 4. **The price of a family is paid in jet weight, not in parameter degree.** The brief's form (M119's degree-18
    multiplier sets, cofactors polynomial in the parameter) needs graded degree > 40 even on a ray where nothing is
-   exceptional; one Macaulay matrix in the jets and the parameter together, in M119's weights with the parameter of
-   weight 1, gives the ray at degree 22 = 18 + 4.
+   exceptional; one Macaulay matrix in the jets and the parameter together (M119's weights, parameter of weight 1)
+   gives the ray at degree 22 = 18 + 4. Lines cost 2 x 22 + (the parameter's excess degree) with the parameter at
+   half weight: 46-48 for coordinate lines (exact solves on the cluster: LINES), about 56 for general lines.
 
 ## Results
 

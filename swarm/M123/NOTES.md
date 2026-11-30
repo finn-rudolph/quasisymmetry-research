@@ -134,6 +134,15 @@ STATUS 04:53 | now: exact rays (1,1,1) running, then (1,-2,3/2), (1,1,3/4) | sin
   `affcert.py` (probe + Dixon + exact check; --tvar t --tmax K for targets t^k), `certcheck.py` (independent checker,
   standard library only), `gen_cluster.sh` (cluster generator: residuals + msolve inputs of planes/charts).
 
+## Cluster requests (cluster/README.md; job IDs in rounds/R13/JOBS.md)
+- FAMILIES (msolve mod p): cone_hs [1] at 65521 (done); chart_h1 at 65521 and 65519 (all h0 != 0; if both [1]: (i) at
+  stage 10 for every h0 g0 s0 != 0 mod p, a strong CLAIM); plane1gs (the plane h0 = 1).
+- LINES (exact, auto_cert.sh): six coordinate lines running from bd5099c; hm72, M60gen, lineA waiting. A job prints
+  `RESULT: CERTIFICATE VERIFIED` and `CERTIFICATE OK` and a sha256 when it succeeds: then the line is exact.
+- CONES (msolve mod p, both primes): ten planes through the origin (gen_cones.sh); EPS0: eps = 0, all directions.
+- If a fresh agent continues: read the OUT rows, record each result in result.md (the tables there), and for each
+  exact line propose the graph change (result.md, "Relation to the graph").
+
 ## Pitfall met
 - `pgrep -f`/`pkill -f` with a pattern that also occurs in the calling shell's command line kills that shell (exit
   144). Kill only by explicit PID.
