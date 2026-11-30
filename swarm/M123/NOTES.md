@@ -1,4 +1,4 @@
-STATUS 07:25 | now: exact ray (-2,5,1) lifting; then the s-line (1,-2,s) exact certificate locally in chained one-hour runs (about 3 h) | since last: EXACT rays through (1,1,-2) and (1,3,2) (seven exact rays); resumable lifting (affcert --budget/--resume/--stop-at-sample/--finish, lane/chain_cert.sh) tested | next: cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md at about 12:30. ORCH: LINES/M60gen should run from >= e704d7f
+STATUS 07:51 | now: exact certificate for the line (1,-2,s) locally in chained one-hour runs (run 1 from 07:49; expected end about 11:15) | since last: EXACT rays through (1,3,2) and (-2,5,1): eight exact rays | next: chain runs, cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md at about 12:30. ORCH: LINES/M60gen should run from >= e704d7f
 
 # M123 notes
 
