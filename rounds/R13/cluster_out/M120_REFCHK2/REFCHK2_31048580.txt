@@ -1,0 +1,26 @@
+cluster_out.py copy of job 31048580 (request M120/REFCHK2), 11-30 02:46 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31048580|M120-refchk2|mit_preemptable|COMPLETED|0:0|00:01:57|03:00:00|2026-11-30T02:39:46|2026-11-30T02:41:43|0|node1366|2|64G||~/orcd/scratch/orch/mhd_m120_refchk2|~/orcd/scratch/orch/mhd_m120_refchk2/../out/M120/REFCHK2/slurm-%j.out
+31048580.batch|batch||COMPLETED|0:0|00:01:57||2026-11-30T02:39:46|2026-11-30T02:41:43||node1366|2||9286684K||
+31048580.extern|extern||COMPLETED|0:0|00:01:57||2026-11-30T02:39:46|2026-11-30T02:41:43||node1366|2||||
+
+== Slurm log slurm-31048580.out (1622 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_refchk2/../out/M120/REFCHK2/slurm-31048580.out
+host node1366 job 31048580 restart 0 start 2026-11-30T02:39:49-05:00 checkout 2b7ef7bf: mkdir -p ../out/M120/REFCHK2 && for spec in   "ILINE6/D20/cert_D20_s_20.cert swarm/M120/lane/raw_i_m6.json"; do
+  set -- $spec; echo "== $1"; sha256sum ../out/M120/$1 $2
+  python3 swarm/M120/review/refcheck.py ../out/M120/$1 $2; echo "refcheck exit $?"
+  python3 swarm/M120/lane/certcheck.py ../out/M120/$1 $2; echo "certcheck exit $?"
+done 2>&1 | tee ../out/M120/REFCHK2/refchk.log
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+== ILINE6/D20/cert_D20_s_20.cert
+6050e62f01aa18d1b57fe57f0b521fe5a2cf45cac382838b53fc77c4e2c4e7d5  ../out/M120/ILINE6/D20/cert_D20_s_20.cert
+ce2507bf2da7aacb3350d65c3e215bc2d7aa2ae0f49a6c3d45091204c6c74509  swarm/M120/lane/raw_i_m6.json
+system swarm/M120/lane/raw_i_m6.json: 29 generators after restriction (+0 extra); line 1:1:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'i2', 'i3', 'i4', 'i5', 'i6', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 'r2', 's', 'k']
+certificate ../out/M120/ILINE6/D20/cert_D20_s_20.cert: 72916 lines, 27 generators used, DEN 117078 bits, target s^20, degree 20; read 10.2 s, products 19.5 s
+REFCHECK OK: DEN * (s^20) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate 6050e62f01aa18d1b57fe57f0b521fe5a2cf45cac382838b53fc77c4e2c4e7d5
+refcheck exit 0
+CERTIFICATE OK: 117078-bit DEN * (s^20) = sum of 72916 terms NUM * m * F_j; line 1:1:1, zero [], extra [], degree [20]; sha256 of the file 6050e62f01aa18d1b57fe57f0b521fe5a2cf45cac382838b53fc77c4e2c4e7d5
+certcheck exit 0
+rc=0 end 2026-11-30T02:41:43-05:00
+
