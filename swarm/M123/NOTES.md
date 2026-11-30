@@ -1,4 +1,4 @@
-STATUS 05:58 | now: follow-up exact rays (1,1,-2), (1,3,2), (-2,5,1) with the lean bookkeeping | since last: EXACT rays through (1,-2,3/2) and (1,1,3/4) (both on v=0): five exact rays so far | next: cluster results (FAMILIES chart_h1/plane1gs, six LINES running; CONES, EPS0, three LINES waiting), result.md. ORCH: LINES/M60gen should run from >= e704d7f
+STATUS 06:56 | now: exact rays (1,3,2), then (-2,5,1) | since last: EXACT ray through (1,1,-2) (six exact rays); plane (1,g,s) [1] mod 65521 (cluster, 3 h, 386 GB); 100/100 random rays [1] mod 65521; PLANE2 requested; lean reconstruction now in GMP, affcert --finish resumes from a digit file | next: cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md. ORCH: LINES/M60gen should run from >= e704d7f
 
 # M123 notes
 
