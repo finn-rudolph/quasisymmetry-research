@@ -134,6 +134,12 @@ STATUS 05:15 | now: exact ray (1,-2,3/2) (X29's point, on v=0), then (1,1,3/4), 
   `affcert.py` (probe + Dixon + exact check; --tvar t --tmax K for targets t^k), `certcheck.py` (independent checker,
   standard library only), `gen_cluster.sh` (cluster generator: residuals + msolve inputs of planes/charts).
 
+20. On M112's eps-line no target eps^b (b <= 12) lies in the row span at D = 20 or 21 either (mod 2^31-1): the
+    degree 22 does not come from the point eps = 0 (which is regular); it is the regularity of the family.
+
+21. Third reader (probabilistic, `lane/spotcheck.py`): the M112 ray certificate's identity vanishes at random points
+    modulo 10^9+7, 998244353 and 2^61-1 (generators as listed in the file).
+
 ## Cluster requests (cluster/README.md; job IDs in rounds/R13/JOBS.md)
 - FAMILIES (msolve mod p): cone_hs [1] at 65521 (done); chart_h1 at 65521 and 65519 (all h0 != 0; if both [1]: (i) at
   stage 10 for every h0 g0 s0 != 0 mod p, a strong CLAIM); plane1gs (the plane h0 = 1).

@@ -34,7 +34,10 @@ referee yet)
 |---|---|---|---|
 | R1 | Hidden grading: every term of numerator i has weight rho_i - 2k (weights 5,4,3,3,2 / 1,1,1), rho = (14,12,20,18,22,20,18,26,24,28); so the numerators are P^_i(w; h, g, s, 1) with P^_i quasi-homogeneous, eps of weight 2 | exact (all terms checked) | `lane/grading.py` |
 | R2 | Numerators 1, 2, 3, 6, 7, 8 are divisible by gs, hs, hgs, gs, hs, hgs (the Laurent shifts are not tight) | exact | NOTES item 7 |
-| R3 | J_10 empty on the whole ray t(-1, 2, -1/2), t != 0 | exact, two programs | `lane/evidence/ray112_D22.txt` |
+| R3 | J_10 empty on the whole ray t(-1, 2, -1/2), t != 0 (M112's point; in D_ell) | exact, two programs | `lane/evidence/ray112_D22.txt` |
+| R3b | the same on the ray t(3, -7, 2) (M60's four lines meet at (3, -7, 2); in D_ell) | exact, two programs | `lane/evidence/ray3m72_D22.txt` |
+| R3c | the same on the ray t(1, 1, 1) (M119's base point; h = s, where a stage-9 branch escapes) | exact, two programs | `lane/evidence/ray111_D22.txt` |
+| R3d | the same on the ray t(1, -2, 3/2) (X29's exact point; on v = 0, the boundary of D_ell) | exact, two programs | `lane/evidence/ray1m2x_D22.txt` |
 | R4 | J_10(3, -7, 2) = {} (M60's four lines meet there); J_10(-1, 2, -1/2) = {} | exact, two programs | `lane/evidence/ptM60_D18.txt`, `pt112test_D18.txt` |
 | R5 | eps-line of M112's direction: the ideal of the P^_i in Q[w, eps] is the unit ideal mod 65521 (msolve 1.4 s): no zero at any eps, eps = 0 included | CLAIM (one prime) | NOTES item 4 |
 | R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
@@ -42,7 +45,7 @@ referee yet)
 | R8 | Line (1, g0, 1): no zero for g0 != 0 (msolve with guard, 44 s); joint Macaulay matrix: lowest d(g) in the row span is g^6 at degree 48 | CLAIM (mod p) | NOTES items 4, 11 |
 | R9 | Line (1, -2, s0): lowest d(s) is s^5 at degree 46; msolve with guard s: [1] at 65521 and 65519 | CLAIM (two primes) | NOTES item 11, `scratch/lane/msl/summary.txt` |
 
-(rays R10.. and cluster results to be added)
+(further rays and cluster results: below and in `lane/RAYS.md`)
 
 ## The price of a family certificate (item 2 of the brief)
 
