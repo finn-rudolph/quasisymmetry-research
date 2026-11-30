@@ -1,4 +1,10 @@
-"""M122 copy of M120's luprobe.py: the same probe, RESUMABLE (a killed run, started again with the same command,
+"""M124 copy of M122's luprobe.py (swarm/M122/lane/luprobe.py).  Changes (M122's REVIEW, Errors 2), nothing else:
+  - the C program is M124's copy of dixon_abcd.c; it ends with status 4 when the checkpoint cannot be used (another
+    input, or damaged); the message then says so (the same command fails again: remove the checkpoint directory);
+    a stop by a signal or a time limit says that the same command continues; any other failure says what it was.
+The files and the RESULT lines are M122's, byte for byte.
+
+M122 copy of M120's luprobe.py: the same probe, RESUMABLE (a killed run, started again with the same command,
 continues from its checkpoint).  Changes to M120's file (swarm/M120/lane/luprobe.py), nothing else:
   - the elimination is lane/dixon_abcd.c's chunked probe (row-incremental, append-only checkpoint in
     WORK/ck_p<parity>/; see the comment above probe_chunked there); --no-ckpt runs M120's right-looking probe;
@@ -27,7 +33,9 @@ Usage: swarm/sw run M120 swarm/M120/lane/luprobe.py WHICH D OUT [--raw FILE] [--
 """
 import argparse
 import array
+import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -161,8 +169,18 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
     for ln in proc.stdout:
         last = ln.strip()
         say("  " + last)                         # the C program prints a progress line every 10000 pivots
-    if proc.wait() != 0 or not last.startswith("PROBE rank"):
-        say(f"parity {parity}: the probe stopped ({last}); not a result (the same command continues from the checkpoint)")
+    rc = proc.wait()
+    if rc != 0 or not last.startswith("PROBE rank"):
+        if rc == 4:                              # M124: the C program refused the checkpoint (its message is above)
+            say(f"parity {parity}: the checkpoint {ckdir} cannot be used (another input, or damaged; status 4): not a "
+                f"result; the same command fails again: remove {ckdir} (its work is lost) or use another --work")
+        elif rc < 0 or rc == 9:
+            say(f"parity {parity}: the probe was stopped ({'signal ' + str(-rc) if rc < 0 else 'ABCD_STOP_AFTER'}; last "
+                f"line: {last}): not a result; the same command continues from the last commit"
+                f"{'' if args.no_ckpt else ' in ' + str(ckdir)}")
+        else:
+            say(f"parity {parity}: the probe failed (status {rc}; last line: {last}; the program's message is above): not "
+                f"a result; once the cause is removed, the same command continues from the last commit")
         sys.exit(3)
     with open(fout, "rb") as fh:
         head = array.array("q"); head.fromfile(fh, 4)
@@ -201,6 +219,8 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
     say(f"RESULT parity {parity}: {len(order)} monomials of degree {D}, dim I_D = {rank} (triangular {r1}); "
         f"K_D: dimension {nk} (of {nt} target monomials (forms in {par} times the multiplier) with this parity; multiplier {args.mult})")
     say(f"RESULT parity {parity}: monomials mu with mu * {args.mult} in the ideal: {', '.join(inside) or 'none'}")
+    if os.environ.get("LUPROBE_KILL_AFTER_RESULT"):   # M124, tests: a kill between the RESULT lines and the removal
+        os.kill(os.getpid(), signal.SIGKILL)
     if not args.no_ckpt:
         shutil.rmtree(ckdir, ignore_errors=True)
 if args.sizes:

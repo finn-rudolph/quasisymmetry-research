@@ -1,4 +1,12 @@
-"""M122 copy of M120's maccert.py (swarm/M120/lane/maccert.py).  Changes, nothing else:
+"""M124 copy of M122's maccert.py (swarm/M122/lane/maccert.py).  Changes, nothing else:
+  - --solver abcd compiles swarm/M124/lane/dixon_abcd.c (M122's program; its LU file has a hash and is checked on
+    reading: M122's REVIEW, Errors 4);
+  - --lu-chunk: the LU is M124's resumable row-incremental LU (dixon_abcd.c, comment above lu_chunked), with its
+    checkpoint in WORK/luck/ (removed at the end with the other work files); another choice of rows R than M120's
+    right-looking LU, so another certificate, checked exactly as every certificate.  Without --lu-chunk the
+    certificates are M122's (= M120's), byte for byte.
+
+M122 copy of M120's maccert.py (swarm/M120/lane/maccert.py).  Changes, nothing else:
   - --solver abcd compiles swarm/M122/lane/dixon_abcd.c (M120's program plus the chunked probe and the LU file:
     after the LU the program writes WORK/abcd.out.lu, the packed LU, and a restart reads it instead of computing the
     LU again; same input fingerprint, same LU, same digits, so the same certificate);
@@ -306,7 +314,7 @@ def reconstruct(Y, N):
     return den, nums
 
 
-def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, check, ckpt_every=3600.0):
+def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, check, ckpt_every=3600.0, lu_chunk=False):
     """Rows R and integers (den, nums) with sum nums_i row_{R_i} = den e_T on the columns C (mod p^S, reconstructed);
     lane/dixon_abcd.c does the linear algebra; `check(R, den, nums)` is the exact test that ends the lifting."""
     import array
@@ -363,14 +371,25 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
             say("abcd: a checkpoint of another system is in the work directory: ignored")
         del st
     extra_args = ["resume", str(Path(str(ckpt) + ".dres"))] if state is not None else []
+    env = dict(os.environ)
+    env.pop("ABCD_LUCK", None)
+    luck = work / "luck"                                       # M124: the checkpoint of the resumable LU
+    if lu_chunk:
+        luck.mkdir(exist_ok=True)
+        env["ABCD_LUCK"] = str(luck)
+        say(f"abcd: the LU is row-incremental and resumable (checkpoint {luck})")
     proc = subprocess.Popen([str(exe), str(fin), str(fout), str(threads)] + extra_args, stdin=subprocess.PIPE,
-                            stdout=subprocess.PIPE, text=True)
+                            stdout=subprocess.PIPE, text=True, env=env)
 
     def wait_for(word):
         while True:
             ln = proc.stdout.readline()
             if not ln:
-                raise RuntimeError("dixon_abcd ended early")
+                rc = proc.wait()
+                if rc == 4:
+                    raise RuntimeError(f"dixon_abcd: the LU checkpoint {luck} belongs to another input or is damaged (status 4): "
+                                       f"remove it; the same command then computes the LU again")
+                raise RuntimeError(f"dixon_abcd ended early (status {rc})")
             say("  " + ln.strip())
             if ln.startswith("FAIL"):
                 raise RuntimeError(ln.strip())
@@ -466,6 +485,9 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
         for f in (fin, fout, Path(str(fout) + ".d"), Path(str(ckpt) + ".dres")) + ((ckpt, Path(str(fout) + ".lu")) if done else ()):
             if f.exists():
                 f.unlink()
+        if done and luck.exists():                             # M124
+            import shutil
+            shutil.rmtree(luck, ignore_errors=True)
 
 
 def main():
@@ -487,6 +509,8 @@ def main():
     ap.add_argument("--lm-only", action="store_true", help="stop after the leading monomials")
     ap.add_argument("--cols", default=None, help="file of pivot columns written by lane/luprobe.py --cols (same ideal, "
                     "degree, parity and prime): used in place of the leading monomials, no Groebner basis is computed")
+    ap.add_argument("--lu-chunk", action="store_true", help="M124 (--solver abcd): the resumable row-incremental LU "
+                    "(checkpoint WORK/luck/); another certificate than without it, checked exactly as before")
     ap.add_argument("--timeout", type=float, default=3300); ap.add_argument("--mem", type=float, default=2.5)
     args = ap.parse_args()
     import flint
@@ -561,7 +585,7 @@ def main():
 
     if args.solver == "abcd":
         R, den, nums = solve_abcd(names, rows, row, C, cidx, Tp, P, args.threads, args.work or (args.out + ".work"), say,
-                                  args.batch, exact_check, args.ckpt_every)
+                                  args.batch, exact_check, args.ckpt_every, args.lu_chunk)
         ok = True                                  # solve_abcd returns only after exact_check has passed
     else:
         # independent rows: row reduction of the transpose of A[:, C] mod p

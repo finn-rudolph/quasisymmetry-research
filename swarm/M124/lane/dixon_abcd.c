@@ -214,8 +214,13 @@ static int64_t eliminate(uint64_t **S, int64_t *P, int64_t nrest, int64_t r2_, i
    every entry is kept reduced mod p in a uint32; a row tile is widened to 64 bits, the pivots of the block are
    applied, the tile is reduced and stored again.  Half the memory and half the memory traffic of `eliminate`;
    the same pivots.  pc[a] = the column of pivot a; the pivot rows end at the positions 0..rank-1.  Returns the rank. */
-static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc, int64_t B, double tl)
+static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc, int64_t B, double tl, int64_t *orig)
 {
+    /* M124: orig != NULL is the LU mode of the resumable LU (lu_chunked): orig[] is permuted with the rows, and the
+       multipliers are kept in place, as in `eliminate` with probe = 0: afterwards pivot row a holds at the column pc[a']
+       of every earlier pivot a' < a its multiplier (row_a = reduced row - sum_a' mult * pivot row a'), and its entries
+       from pc[a] on (U).  Column skipping, the pivot choice and the entries from pc[a] on are those of orig == NULL. */
+    int64_t *cb = malloc((B + 1) * 8);
     enum { TILE32 = 2048 };
     int64_t rank = 0, k = 0;
     uint32_t *Mm = malloc((size_t) (nrest + 1) * (size_t) B * 4);
@@ -241,6 +246,7 @@ static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc
             if (qmin == nrest) { k++; continue; }
             if (qmin != first) {
                 uint32_t *tr = S[first]; S[first] = S[qmin]; S[qmin] = tr;
+                if (orig) { int64_t to = orig[first]; orig[first] = orig[qmin]; orig[qmin] = to; }
                 uint32_t *ma = Mm + (size_t) first * (size_t) B, *mb = Mm + (size_t) qmin * (size_t) B;
                 for (int64_t t_ = 0; t_ < nb; t_++) { uint32_t tm = ma[t_]; ma[t_] = mb[t_]; mb[t_] = tm; }
                 uint64_t tc = colv[first]; colv[first] = colv[qmin]; colv[qmin] = tc;
@@ -265,11 +271,13 @@ static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc
                 for (int64_t j = j0; j < j1; j++) pr[j] = (uint32_t) (buf[j - j0] % pp);
             }
             if (pr[k] != colv[first]) { fprintf(stderr, "blocked elimination (32 bits): inconsistent pivot\n"); exit(2); }
+            if (orig) for (int64_t t_ = 0; t_ < nb; t_++) pr[cb[t_]] = mp[t_];        /* M124: its L part inside the block */
             uint64_t inv = modinv(pr[k]);
             #pragma omp parallel for schedule(static)
             for (int64_t i = first + 1; i < nrest; i++)
                 Mm[(size_t) i * (size_t) B + nb] = (uint32_t) ((colv[i] * inv) % pp);
             pc[first] = k;
+            cb[nb] = k;
             nb++; k++;
         }
         if (nb) {
@@ -298,6 +306,11 @@ static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc
                     for (int64_t j = j0; j < j1; j++) ri[j] = (uint32_t) (buf[j - j0] % pp);
                 }
             }
+            if (orig) {                                                  /* M124: the multipliers of the rows below */
+                #pragma omp parallel for schedule(static)
+                for (int64_t i = rank0 + nb; i < nrest; i++)
+                    for (int64_t t_ = 0; t_ < nb; t_++) S[i][cb[t_]] = Mm[(size_t) i * (size_t) B + t_];
+            }
             rank = rank0 + nb;
             if (rank / 10000 != rank0 / 10000) {
                 printf("PROBE pivot %ld at dense column %ld of %ld time %.0f\n", (long) rank, (long) k, (long) r2_, now() - tl);
@@ -305,7 +318,7 @@ static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc
             }
         }
     }
-    free(Mm); free(colv); free(wk);
+    free(Mm); free(colv); free(wk); free(cb);
     return rank;
 }
 
@@ -358,8 +371,10 @@ static void E_push(int64_t c, const uint32_t *src)       /* append row with pivo
 }
 
 /* reduce the rows C[0..hc) (entries < p, dense columns) by E: afterwards they vanish on every pivot column of E */
-static void reduce_by_E(uint32_t **C, int64_t hc, int64_t B)
+static void reduce_by_E(uint32_t **C, int64_t hc, int64_t B, uint32_t *Lm)
 {
+    /* M124: Lm != NULL (the resumable LU): Lm[i * r2 + e] = the multiplier of row e of E (creation index) for row i,
+       so that afterwards  C_i (before) = C_i (after) + sum_e Lm[i][e] * E_e */
     enum { TILE = 2048, RG = 128 };
     if (!nE || !hc) return;
     uint32_t *Mm = malloc((size_t) hc * (size_t) B * 4);
@@ -387,6 +402,7 @@ static void reduce_by_E(uint32_t **C, int64_t hc, int64_t B)
                 }
                 mi[t_] = (uint32_t) (((v % pp) * ei[t_]) % pp);
             }
+            if (Lm) for (int64_t t_ = 0; t_ < nb; t_++) Lm[(size_t) i * (size_t) r2 + Eord[b0 + t_]] = mi[t_];
         }
         int64_t c0 = ec[0], ntile = (r2 - c0 + TILE - 1) / TILE, nrg = (hc + RG - 1) / RG;
         #pragma omp parallel for collapse(2) schedule(dynamic, 1)
@@ -422,11 +438,11 @@ static void reduce_by_E(uint32_t **C, int64_t hc, int64_t B)
     free(Mm); free(Tm); free(ei); free(er); free(ec);
 }
 
-static void write_commit(const char *ckdir, const int64_t *rec, int nrec)
+static void write_commit(const char *ckdir, const char *name, const int64_t *rec, int nrec)   /* M124: name */
 {
     char tmp[4096], fin[4096];
-    snprintf(tmp, sizeof tmp, "%s/E.commit.tmp", ckdir);
-    snprintf(fin, sizeof fin, "%s/E.commit", ckdir);
+    snprintf(tmp, sizeof tmp, "%s/%s.tmp", ckdir, name);
+    snprintf(fin, sizeof fin, "%s/%s", ckdir, name);
     FILE *f = fopen(tmp, "wb");
     if (!f || fwrite(rec, 8, nrec, f) != (size_t) nrec || fflush(f) || fsync(fileno(f)) || fclose(f)) {
         fprintf(stderr, "cannot write the commit record %s\n", tmp); exit(2);
@@ -457,37 +473,37 @@ static int probe_chunked(const char *outpath, int64_t nrest, int64_t ntc, const 
     FILE *eb;
     if (cf) {                                                /* resume */
         int64_t rec[NREC];
-        if (fread(rec, 8, NREC, cf) != NREC) { fprintf(stderr, "short commit record %s\n", compath); return 2; }
+        if (fread(rec, 8, NREC, cf) != NREC) { fprintf(stderr, "short commit record %s\n", compath); return 4; }
         fclose(cf);
         if (rec[0] != MAGIC || (uint64_t) rec[1] != fph || rec[2] != N || rec[3] != r || rec[4] != r1 || rec[5] != p
             || rec[6] != ntc || rec[7] != nrest) {
             fprintf(stderr, "the checkpoint in %s belongs to another input (fingerprint or sizes differ); not resumed\n", ckdir);
-            return 2;
+            return 4;
         }
         h = rec[8]; done = rec[9]; int64_t ne = rec[10]; bytes = rec[11];
         if (h < 1 || done < 0 || done > (nrest + h - 1) / h || ne < 0 || ne > r2 || bytes < 0) {
-            fprintf(stderr, "the commit record %s is not consistent; not resumed\n", compath); return 2;
+            fprintf(stderr, "the commit record %s is not consistent; not resumed\n", compath); return 4;
         }
         double tr = now();
         eb = fopen(binpath, "r+b");
-        if (!eb) { fprintf(stderr, "checkpoint %s without %s\n", compath, binpath); return 2; }
+        if (!eb) { fprintf(stderr, "checkpoint %s without %s\n", compath, binpath); return 4; }
         uint32_t *row = malloc((size_t) (r2 + 1) * 4);
         int64_t got = 0;
         for (int64_t e = 0; e < ne; e++) {
             int64_t c;
-            if (fread(&c, 8, 1, eb) != 1 || c < 0 || c >= r2) { fprintf(stderr, "bad record %ld in %s\n", (long) e, binpath); return 2; }
-            if (fread(row + c, 4, r2 - c, eb) != (size_t) (r2 - c)) { fprintf(stderr, "short record %ld in %s\n", (long) e, binpath); return 2; }
+            if (fread(&c, 8, 1, eb) != 1 || c < 0 || c >= r2) { fprintf(stderr, "bad record %ld in %s\n", (long) e, binpath); return 4; }
+            if (fread(row + c, 4, r2 - c, eb) != (size_t) (r2 - c)) { fprintf(stderr, "short record %ld in %s\n", (long) e, binpath); return 4; }
             ehash = hmix(ehash, (uint64_t) c);
             for (int64_t j = c; j < r2; j++) {
-                if (row[j] >= pp) { fprintf(stderr, "entry out of range in %s\n", binpath); return 2; }
+                if (row[j] >= pp) { fprintf(stderr, "entry out of range in %s\n", binpath); return 4; }
                 ehash = hmix(ehash, row[j]);
             }
-            if (!row[c]) { fprintf(stderr, "zero pivot in %s\n", binpath); return 2; }
+            if (!row[c]) { fprintf(stderr, "zero pivot in %s\n", binpath); return 4; }
             E_push(c, row);
             got += 8 + 4 * (r2 - c);
         }
         free(row);
-        if (got != bytes || ehash != (uint64_t) rec[12]) { fprintf(stderr, "checkpoint %s does not match its commit record (bytes or hash)\n", binpath); return 2; }
+        if (got != bytes || ehash != (uint64_t) rec[12]) { fprintf(stderr, "checkpoint %s does not match its commit record (bytes or hash)\n", binpath); return 4; }
         if (ftruncate(fileno(eb), bytes)) { perror("ftruncate"); return 2; }
         fseek(eb, bytes, SEEK_SET);
         for (int64_t e = 0; e < nE; e++) Eord[e] = e;     /* sort by pivot column (distinct) */
@@ -496,7 +512,7 @@ static int probe_chunked(const char *outpath, int64_t nrest, int64_t ntc, const 
             int64_t *where = malloc((r2 + 1) * 8);
             for (int64_t c = 0; c < r2; c++) where[c] = -1;
             for (int64_t e = 0; e < nE; e++) {
-                if (where[Epc[e]] >= 0) { fprintf(stderr, "two rows of the checkpoint with pivot column %ld\n", (long) Epc[e]); return 2; }
+                if (where[Epc[e]] >= 0) { fprintf(stderr, "two rows of the checkpoint with pivot column %ld\n", (long) Epc[e]); return 4; }
                 where[Epc[e]] = e;
             }
             int64_t q = 0;
@@ -537,9 +553,9 @@ static int probe_chunked(const char *outpath, int64_t nrest, int64_t ntc, const 
             free(work);
         }
         double ts = now();
-        reduce_by_E(Cr, hc, B);
+        reduce_by_E(Cr, hc, B, NULL);
         double tE = now();
-        int64_t rk = r2 > 0 ? eliminate32(Cr, hc, r2, pcc, B, tc) : 0;
+        int64_t rk = r2 > 0 ? eliminate32(Cr, hc, r2, pcc, B, tc, NULL) : 0;
         int64_t ne0 = nE;
         for (int64_t a = 0; a < rk; a++) {
             int64_t c = pcc[a];
@@ -563,7 +579,7 @@ static int probe_chunked(const char *outpath, int64_t nrest, int64_t ntc, const 
         for (int64_t a = 1; a < nE; a++) if (Epc[Eord[a]] <= Epc[Eord[a - 1]]) { fprintf(stderr, "two echelon rows with one pivot column\n"); return 2; }
         if (fflush(eb) || fsync(fileno(eb))) { fprintf(stderr, "cannot sync %s\n", binpath); return 2; }
         int64_t rec[NREC] = { MAGIC, (int64_t) fph, N, r, r1, p, ntc, nrest, h, j + 1, nE, bytes, (int64_t) ehash, 0 };
-        write_commit(ckdir, rec, NREC);
+        write_commit(ckdir, "E.commit", rec, NREC);
         printf("CHUNK %ld of %ld: %ld rows, %ld new pivots, %ld echelon rows (%.2f GB); schur %.0f s, reduce %.0f s, eliminate %.0f s; "
                "committed; time %.0f\n", (long) (j + 1), (long) nchunk, (long) hc, (long) (nE - ne0), (long) nE,
                bytes / 1073741824.0, ts - tc, tE - ts, now() - tE, now() - t0);
@@ -598,11 +614,231 @@ static int probe_chunked(const char *outpath, int64_t nrest, int64_t ntc, const 
     return 0;
 }
 
+/* ---------------------------------------------------------------------------------------------------------------
+   M124: the RESUMABLE LU of the certificate step (ABCD_LUCK=CKDIR in the environment; lane/maccert.py --lu-chunk).
+
+   The chunked elimination of the probe (probe_chunked) applied to the dense block S of the certificate's matrix
+   (nrest rows, r2 columns, rank r2), keeping the multipliers.  State: E = echelon rows found so far, in the order
+   they were found (e = 0, 1, ..), each with its dense pivot column pc_e (distinct), its entries from pc_e on (U_e),
+   the dense row q_e of S it comes from, and its multipliers L_e[0..e) on the earlier rows of E:
+        S[q_e] = E_e + sum_{e' < e} L_e[e'] E_{e'}         (so  S[q_0..q_{r2-1}] = L E,  L unit lower triangular).
+   A chunk of h rows of S (in the order of `rest`, as the right-looking LU and the probe): its rows are reduced by E
+   (reduce_by_E, keeping the multipliers: L entries on the earlier rows of E), then eliminated with column skipping
+   (eliminate32 in LU mode, keeping its multipliers in place: L entries on the earlier pivot rows of the chunk);
+   its pivot rows are new rows of E, with the row they come from (eliminate32 permutes orig[] with the rows).
+   Rows that become zero are dropped.  The LU is complete when E has r2 rows; the rows R2 = (q_e) are then a regular
+   square system (E is regular: r2 distinct pivot columns; L is regular).  Another choice of rows than the
+   right-looking LU (another certificate, checked exactly as every certificate); the same choice at every run with the
+   same chunk size h (the reduced rows are unique, the pivot choice is deterministic; threads and ABCD_BLOCK do not
+   matter), so a resumed run gives the certificate of an uninterrupted one.
+   Checkpoint: as the probe's: CKDIR/LU.bin, append-only records (int64 pc_e, int64 q_e, the r2 - pc_e entries of
+   U_e, the e entries of L_e, uint32), fsync'ed after every chunk; CKDIR/LU.commit (magic, fingerprint, sizes, h,
+   chunks done, rows of E, bytes, hash) replaced atomically.  On a restart the records up to the committed length are
+   read back and checked (hash, entries < p, non-zero pivots, distinct pivot columns, distinct rows q), a partial
+   append is cut off, and the elimination continues with the next chunk; a complete LU goes straight to the lifting.
+   Another input, or a damaged checkpoint: exit status 4 (remove CKDIR).  Memory and disk: r2^2 x 4 bytes (U and L)
+   plus two chunks (h x r2 x 4 bytes each), not nrest x r2 x 8 bytes.
+   For the lifting:  y2 S[R2] = b  <=>  w E = b (forward, in increasing pivot column) and  y2 L = w (backward, in
+   the order of E). */
+static uint32_t *Ldat;                       /* L_e = Ldat + e (e - 1) / 2, e entries */
+static int64_t *Rq;                          /* q_e */
+
+static int lu_chunked(const char *ckdir, int64_t nrest, double t0)
+{
+    enum { NREC = 14 };
+    const int64_t MAGIC = 0x4d3132344c55434bLL;           /* "M124LUCK" */
+    int64_t h = getenv("ABCD_CHUNK") ? atol(getenv("ABCD_CHUNK")) : 8192;
+    int64_t B = getenv("ABCD_BLOCK") ? atol(getenv("ABCD_BLOCK")) : 64;
+    if (B < 2) B = 64;
+    if (h < 1) h = 8192;
+    size_t ucap = (size_t) r2 * (size_t) (r2 + 1) / 2, lcap = (size_t) r2 * (size_t) (r2 > 0 ? r2 - 1 : 0) / 2;
+    Epc = malloc((r2 + 1) * 8); Eoff = malloc((r2 + 1) * 8); Eord = malloc((r2 + 1) * 8); Einv = malloc((r2 + 1) * 8);
+    Rq = malloc((r2 + 1) * 8);
+    Edat = malloc((ucap + 1) * 4); Edat_cap = ucap + 1; Edat_n = 0; nE = 0;
+    Ldat = malloc((lcap + 1) * 4);
+    int64_t *ordtmp = malloc((r2 + 1) * 8);
+    unsigned char *qused = calloc(nrest + 1, 1);
+    if (!Epc || !Eoff || !Eord || !Einv || !Rq || !Edat || !Ldat || !ordtmp || !qused) {
+        fprintf(stderr, "no memory for the LU (%.1f GB)\n", (ucap + lcap) * 4.0 / 1073741824.0); return 2;
+    }
+    char binpath[4096], compath[4096];
+    snprintf(binpath, sizeof binpath, "%s/LU.bin", ckdir);
+    snprintf(compath, sizeof compath, "%s/LU.commit", ckdir);
+    int64_t done = 0, bytes = 0;
+    uint64_t ehash = 1469598103934665603ULL;
+    FILE *cf = fopen(compath, "rb");
+    FILE *eb;
+    if (cf) {                                                /* resume */
+        int64_t rec[NREC];
+        if (fread(rec, 8, NREC, cf) != NREC) { fprintf(stderr, "short commit record %s\n", compath); return 4; }
+        fclose(cf);
+        if (rec[0] != MAGIC || (uint64_t) rec[1] != fph || rec[2] != N || rec[3] != r || rec[4] != r1 || rec[5] != p
+            || rec[6] != r2 || rec[7] != nrest) {
+            fprintf(stderr, "the LU checkpoint in %s belongs to another input (fingerprint or sizes differ); not resumed\n", ckdir);
+            return 4;
+        }
+        h = rec[8]; done = rec[9]; int64_t ne = rec[10]; bytes = rec[11];
+        if (h < 1 || done < 0 || done > (nrest + h - 1) / h || ne < 0 || ne > r2 || bytes < 0) {
+            fprintf(stderr, "the commit record %s is not consistent; not resumed\n", compath); return 4;
+        }
+        double tr = now();
+        eb = fopen(binpath, "r+b");
+        if (!eb) { fprintf(stderr, "checkpoint %s without %s\n", compath, binpath); return 4; }
+        uint32_t *row = malloc((size_t) (r2 + 1) * 4);
+        int64_t got = 0;
+        for (int64_t e = 0; e < ne; e++) {
+            int64_t cq[2];
+            if (fread(cq, 8, 2, eb) != 2 || cq[0] < 0 || cq[0] >= r2 || cq[1] < 0 || cq[1] >= nrest || qused[cq[1]]) {
+                fprintf(stderr, "bad record %ld in %s\n", (long) e, binpath); return 4;
+            }
+            int64_t c = cq[0];
+            qused[cq[1]] = 1;
+            if (fread(row + c, 4, r2 - c, eb) != (size_t) (r2 - c)) { fprintf(stderr, "short record %ld in %s\n", (long) e, binpath); return 4; }
+            uint32_t *Le = Ldat + (size_t) e * (size_t) (e - 1) / 2;
+            if (e && fread(Le, 4, e, eb) != (size_t) e) { fprintf(stderr, "short record %ld in %s\n", (long) e, binpath); return 4; }
+            ehash = hmix(hmix(ehash, (uint64_t) c), (uint64_t) cq[1]);
+            for (int64_t j = c; j < r2; j++) {
+                if (row[j] >= pp) { fprintf(stderr, "entry out of range in %s\n", binpath); return 4; }
+                ehash = hmix(ehash, row[j]);
+            }
+            for (int64_t j = 0; j < e; j++) {
+                if (Le[j] >= pp) { fprintf(stderr, "entry out of range in %s\n", binpath); return 4; }
+                ehash = hmix(ehash, Le[j]);
+            }
+            if (!row[c]) { fprintf(stderr, "zero pivot in %s\n", binpath); return 4; }
+            Rq[e] = cq[1];
+            E_push(c, row);
+            got += 16 + 4 * (r2 - c) + 4 * e;
+        }
+        free(row);
+        if (got != bytes || ehash != (uint64_t) rec[12]) { fprintf(stderr, "LU checkpoint %s does not match its commit record (bytes or hash)\n", binpath); return 4; }
+        if (ftruncate(fileno(eb), bytes)) { perror("ftruncate"); return 2; }
+        fseek(eb, bytes, SEEK_SET);
+        int64_t *where = malloc((r2 + 1) * 8);
+        for (int64_t c = 0; c < r2; c++) where[c] = -1;
+        for (int64_t e = 0; e < nE; e++) {
+            if (where[Epc[e]] >= 0) { fprintf(stderr, "two rows of the LU checkpoint with pivot column %ld\n", (long) Epc[e]); return 4; }
+            where[Epc[e]] = e;
+        }
+        int64_t q = 0;
+        for (int64_t c = 0; c < r2; c++) if (where[c] >= 0) Eord[q++] = where[c];
+        free(where);
+        printf("RESUME LU checkpoint %s: chunk %ld done (chunk size %ld), %ld of %ld rows of the LU, %.2f GB, read in %.0f s\n",
+               ckdir, (long) done, (long) h, (long) nE, (long) r2, bytes / 1073741824.0, now() - tr);
+        fflush(stdout);
+    } else {
+        eb = fopen(binpath, "w+b");
+        if (!eb) { fprintf(stderr, "cannot create %s\n", binpath); return 2; }
+    }
+    int64_t nchunk = (nrest + h - 1) / h;
+    int64_t hmax = h < nrest ? h : (nrest ? nrest : 1);
+    uint32_t *Cd = malloc((size_t) hmax * (size_t) (r2 > 0 ? r2 : 1) * 4);
+    uint32_t *Lm = malloc((size_t) hmax * (size_t) (r2 > 0 ? r2 : 1) * 4);
+    uint32_t **Cr = malloc((hmax + 1) * sizeof(uint32_t *));
+    int64_t *pcc = malloc((r2 + 1) * 8), *orig = malloc((hmax + 1) * 8);
+    if (!Cd || !Lm || !Cr || !pcc || !orig) { fprintf(stderr, "no memory for a chunk\n"); return 2; }
+    if (nE < r2) {
+        printf("CHUNKED LU: %ld rows of the dense block in %ld chunks of %ld, %ld columns; block of %ld echelon rows; checkpoint %s\n",
+               (long) nrest, (long) nchunk, (long) h, (long) r2, (long) B, ckdir);
+        fflush(stdout);
+    }
+    for (int64_t j = done; j < nchunk && nE < r2; j++) {
+        double tc = now();
+        int64_t q0 = j * h, q1 = q0 + h < nrest ? q0 + h : nrest, hc = q1 - q0;
+        for (int64_t q = 0; q < hc; q++) { Cr[q] = Cd + (size_t) q * (size_t) r2; orig[q] = q; }
+        #pragma omp parallel
+        {
+            uint64_t *work = malloc(r * 8);
+            #pragma omp for schedule(dynamic, 16)
+            for (int64_t q = 0; q < hc; q++) {
+                int64_t i = rest[q0 + q], first = r;
+                memset(work, 0, r * 8);
+                memset(Cr[q], 0, (size_t) r2 * 4);
+                for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++) { work[col[e]] = vmod[e]; if (col[e] < first) first = col[e]; }
+                reduce(work, first, NULL);
+                for (int64_t c = first; c < r; c++) if (dcol[c] >= 0) Cr[q][dcol[c]] = (uint32_t) (work[c] % pp);
+            }
+            free(work);
+        }
+        double ts = now();
+        reduce_by_E(Cr, hc, B, Lm);
+        double tE = now();
+        int64_t rk = eliminate32(Cr, hc, r2, pcc, B, tc, orig);
+        int64_t ne0 = nE;
+        if (ne0 + rk > r2) { fprintf(stderr, "chunk %ld: more pivots than columns\n", (long) j); return 2; }
+        for (int64_t a = 0; a < rk; a++) {
+            int64_t c = pcc[a], e = nE, q = q0 + orig[a];
+            const uint32_t *src = Cr[a];
+            if (c < 0 || c >= r2 || !src[c] || orig[a] < 0 || orig[a] >= hc || qused[q]) { fprintf(stderr, "chunk %ld: bad pivot\n", (long) j); return 2; }
+            qused[q] = 1;
+            uint32_t *Le = Ldat + (size_t) e * (size_t) (e - 1) / 2;
+            if (ne0) memcpy(Le, Lm + (size_t) orig[a] * (size_t) r2, (size_t) ne0 * 4);    /* on the earlier rows of E */
+            for (int64_t b = 0; b < a; b++) Le[ne0 + b] = src[pcc[b]];                  /* on the earlier pivots of the chunk */
+            Rq[e] = q;
+            E_push(c, src);
+            int64_t cq[2] = { c, q };
+            if (fwrite(cq, 8, 2, eb) != 2 || fwrite(src + c, 4, r2 - c, eb) != (size_t) (r2 - c)
+                || (e && fwrite(Le, 4, e, eb) != (size_t) e)) { fprintf(stderr, "cannot write %s\n", binpath); return 2; }
+            ehash = hmix(hmix(ehash, (uint64_t) c), (uint64_t) q);
+            for (int64_t jj = c; jj < r2; jj++) ehash = hmix(ehash, src[jj]);
+            for (int64_t jj = 0; jj < e; jj++) ehash = hmix(ehash, Le[jj]);
+            bytes += 16 + 4 * (r2 - c) + 4 * e;
+        }
+        {
+            int64_t a = 0, b = ne0, q = 0;
+            while (a < ne0 || b < nE) {
+                if (b >= nE || (a < ne0 && Epc[Eord[a]] < Epc[b])) ordtmp[q++] = Eord[a++];
+                else ordtmp[q++] = b++;
+            }
+            memcpy(Eord, ordtmp, nE * 8);
+        }
+        for (int64_t a = 1; a < nE; a++) if (Epc[Eord[a]] <= Epc[Eord[a - 1]]) { fprintf(stderr, "two echelon rows with one pivot column\n"); return 2; }
+        if (fflush(eb) || fsync(fileno(eb))) { fprintf(stderr, "cannot sync %s\n", binpath); return 2; }
+        int64_t rec[NREC] = { MAGIC, (int64_t) fph, N, r, r1, p, r2, nrest, h, j + 1, nE, bytes, (int64_t) ehash, 0 };
+        write_commit(ckdir, "LU.commit", rec, NREC);
+        printf("LUCHUNK %ld of %ld: %ld rows, %ld new pivots, %ld of %ld rows of the LU (%.2f GB); schur %.0f s, reduce %.0f s, "
+               "eliminate %.0f s; committed; time %.0f\n", (long) (j + 1), (long) nchunk, (long) hc, (long) (nE - ne0), (long) nE,
+               (long) r2, bytes / 1073741824.0, ts - tc, tE - ts, now() - tE, now() - t0);
+        fflush(stdout);
+        if (getenv("ABCD_STOP_AFTER") && j + 1 >= atol(getenv("ABCD_STOP_AFTER"))) {
+            printf("STOP after chunk %ld (ABCD_STOP_AFTER)\n", (long) (j + 1)); fflush(stdout);
+            return 9;
+        }
+    }
+    fclose(eb);
+    free(Cd); free(Lm); free(Cr); free(pcc); free(orig); free(qused); free(ordtmp);
+    if (nE < r2) { printf("FAIL rank (%ld of %ld columns of the dense block)\n", (long) nE, (long) r2); return 3; }
+    printf("LU rank=%ld (chunked, resumable) time %.0f\n", (long) r2, now() - t0); fflush(stdout);
+    return 0;
+}
+
 /* M122: the LU of the certificate step, kept beside OUT as OUT.lu after it is computed (header, the row permutation P,
    the r2 packed rows of L and U, 4 bytes per entry), so that a restart of the lifting (maccert.py's checkpoint) reads
    it instead of computing it again.  Same input (fingerprint), same LU, same digits: the certificate is unchanged.
-   ABCD_NO_LUFILE=1 in the environment disables it. */
-static const int64_t LUMAGIC = 0x4d3132324c553031LL;    /* "M122LU01" */
+   ABCD_NO_LUFILE=1 in the environment disables it.
+   M124 (M122's REVIEW, Errors 4): the header holds a hash of P and of every packed row (format "M124LU01"; a file of
+   M122's format is ignored); on reading, P must be a permutation of 0..nrest-1, every entry < p, every diagonal
+   entry non-zero, and the hash must match; a file that fails is removed and the LU is computed.  If the lifting
+   finds the solve mod p wrong with an LU read from the file, the file is removed (a restart computes the LU). */
+static const int64_t LUMAGIC = 0x4d3132344c553031LL;    /* "M124LU01" */
+static int lu_loaded = 0;                                /* M124: the LU was read from OUT.lu */
+
+static uint64_t lu_hash(int64_t nrest, uint64_t **S, const int64_t *P)   /* rows of S packed to r2 uint32 */
+{
+    uint64_t h = 1469598103934665603ULL;
+    for (int64_t i = 0; i < nrest; i++) h = hmix(h, (uint64_t) P[i]);
+    uint64_t *rh = malloc((r2 + 1) * 8);
+    #pragma omp parallel for schedule(dynamic, 64)
+    for (int64_t i = 0; i < r2; i++) {
+        const uint32_t *row = (const uint32_t *) S[i];
+        uint64_t x = 1469598103934665603ULL ^ (uint64_t) i;
+        for (int64_t j = 0; j < r2; j++) x = hmix(x, row[j]);
+        rh[i] = x;
+    }
+    for (int64_t i = 0; i < r2; i++) h = hmix(h, rh[i]);
+    free(rh);
+    return h;
+}
 
 static int lu_load(const char *outpath, int64_t nrest, uint64_t ***Sp, int64_t **Pp, uint64_t **invdp)
 {
@@ -611,11 +847,11 @@ static int lu_load(const char *outpath, int64_t nrest, uint64_t ***Sp, int64_t *
     FILE *f = fopen(path, "rb");
     if (!f) return 0;
     double t0_ = now();
-    int64_t h[8];
-    if (fread(h, 8, 8, f) != 8 || h[0] != LUMAGIC || (uint64_t) h[1] != fph || h[2] != N || h[3] != r || h[4] != r1
+    int64_t h[9];
+    if (fread(h, 8, 9, f) != 9 || h[0] != LUMAGIC || (uint64_t) h[1] != fph || h[2] != N || h[3] != r || h[4] != r1
         || h[5] != r2 || h[6] != nrest || h[7] != p) {
         fclose(f);
-        printf("LU file %s belongs to another input: ignored (the LU is computed)\n", path); fflush(stdout);
+        printf("LU file %s belongs to another input or format: ignored (the LU is computed)\n", path); fflush(stdout);
         return 0;
     }
     int64_t st = r2 + (r2 & 1);                          /* row stride in uint32 (even: 8-byte aligned rows) */
@@ -623,22 +859,39 @@ static int lu_load(const char *outpath, int64_t nrest, uint64_t ***Sp, int64_t *
     uint64_t **S = malloc((nrest + 1) * sizeof(uint64_t *));
     int64_t *P = malloc((nrest + 1) * 8);
     uint64_t *invd = malloc((r2 + 1) * 8);
-    if (!buf || !S || !P || !invd) { fprintf(stderr, "no memory for the LU file\n"); exit(2); }
+    unsigned char *seen = calloc(nrest + 1, 1);
+    if (!buf || !S || !P || !invd || !seen) { fprintf(stderr, "no memory for the LU file\n"); exit(2); }
     int ok = fread(P, 8, nrest, f) == (size_t) nrest;
+    for (int64_t i = 0; ok && i < nrest; i++) {          /* M124: P is a permutation of 0..nrest-1 */
+        if (P[i] < 0 || P[i] >= nrest || seen[P[i]]) ok = 0;
+        else seen[P[i]] = 1;
+    }
+    free(seen);
     for (int64_t i = 0; i < nrest; i++) S[i] = NULL;
     for (int64_t i = 0; ok && i < r2; i++) {
         uint32_t *row = buf + (size_t) i * (size_t) st;
         ok = fread(row, 4, r2, f) == (size_t) r2 && row[i] && row[i] < pp;
         S[i] = (uint64_t *) row;
-        if (ok) invd[i] = modinv(row[i]);
     }
     fclose(f);
+    if (ok) {                                            /* M124: every entry < p, and the hash */
+        int bad = 0;
+        #pragma omp parallel for schedule(dynamic, 64) reduction(|:bad)
+        for (int64_t i = 0; i < r2; i++) {
+            const uint32_t *row = (const uint32_t *) S[i];
+            for (int64_t j = 0; j < r2; j++) if (row[j] >= pp) bad = 1;
+        }
+        ok = !bad && lu_hash(nrest, S, P) == (uint64_t) h[8];
+    }
     if (!ok) {
         free(buf); free(S); free(P); free(invd);
-        printf("LU file %s is short or damaged: ignored (the LU is computed)\n", path); fflush(stdout);
+        remove(path);
+        printf("LU file %s is short or damaged (permutation, range or hash): removed (the LU is computed)\n", path); fflush(stdout);
         return 0;
     }
+    for (int64_t i = 0; i < r2; i++) invd[i] = modinv(((const uint32_t *) S[i])[i]);
     *Sp = S; *Pp = P; *invdp = invd;
+    lu_loaded = 1;
     printf("LU read from %s (%.1f GB) in %.0f s\n", path, (double) r2 * r2 * 4 / 1073741824.0, now() - t0_); fflush(stdout);
     return 1;
 }
@@ -650,8 +903,8 @@ static void lu_save(const char *outpath, int64_t nrest, uint64_t **S, const int6
     snprintf(tmp, sizeof tmp, "%s.lu.tmp", outpath);
     double t0_ = now();
     FILE *f = fopen(tmp, "wb");
-    int64_t h[8] = { LUMAGIC, (int64_t) fph, N, r, r1, r2, nrest, p };
-    int ok = f && fwrite(h, 8, 8, f) == 8 && fwrite(P, 8, nrest, f) == (size_t) nrest;
+    int64_t h[9] = { LUMAGIC, (int64_t) fph, N, r, r1, r2, nrest, p, (int64_t) lu_hash(nrest, S, P) };
+    int ok = f && fwrite(h, 8, 9, f) == 9 && fwrite(P, 8, nrest, f) == (size_t) nrest;
     for (int64_t i = 0; ok && i < r2; i++) ok = fwrite((const uint32_t *) S[i], 4, r2, f) == (size_t) r2;
     if (f) { ok = ok && !fflush(f) && !fsync(fileno(f)); ok = !fclose(f) && ok; }
     if (ok && !rename(tmp, path)) printf("LU saved to %s (%.1f GB) in %.0f s\n", path, (double) r2 * r2 * 4 / 1073741824.0, now() - t0_);
@@ -724,8 +977,13 @@ int main(int argc, char **argv)
     if (probe && argc == 7) return probe_chunked(argv[2], nrest, ntc, argv[6], t0);      /* M122: resumable probe */
     uint64_t **S = NULL, *invd = NULL;
     int64_t *P = NULL;
-    int use_lufile = !probe && !getenv("ABCD_NO_LUFILE");
-    if (!(use_lufile && lu_load(argv[2], nrest, &S, &P, &invd))) {             /* M122: else the LU is computed */
+    const char *luck = probe ? NULL : getenv("ABCD_LUCK");                    /* M124: the resumable LU */
+    if (luck && *luck) {
+        int rc = lu_chunked(luck, nrest, t0);
+        if (rc) return rc;
+    }
+    int use_lufile = !probe && !getenv("ABCD_NO_LUFILE") && !(luck && *luck);
+    if (!(luck && *luck) && !(use_lufile && lu_load(argv[2], nrest, &S, &P, &invd))) {   /* M122: else the LU is computed */
     /* 1. Schur complement */
     int64_t w2 = r2 > 0 ? r2 : 1;
     int s32 = probe && getenv("ABCD_S32") && atol(getenv("ABCD_S32")) > 0;         /* probe on 32-bit storage */
@@ -764,7 +1022,7 @@ int main(int argc, char **argv)
         for (int64_t c = r - ntc; c < r; c++) if (dcol[c] >= 0) ntd++;
         int64_t rank = 0, *pc = malloc((r2 + 1) * 8), *dorig = malloc((r2 + 1) * 8);
         for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) dorig[dcol[c]] = c;
-        if (s32) rank = eliminate32(S32, nrest, r2, pc, blk > 1 ? blk : 64, tl);
+        if (s32) rank = eliminate32(S32, nrest, r2, pc, blk > 1 ? blk : 64, tl, NULL);
         else if (blk > 1) rank = eliminate(S, NULL, nrest, r2, 1, pc, blk, tl);
         else for (int64_t k = 0; k < r2 && rank < nrest; k++) {
             int64_t q = -1;
@@ -870,7 +1128,7 @@ int main(int argc, char **argv)
     }
     int64_t *R = malloc(r * 8);                      /* rows in the order of the digits */
     for (int64_t k = 0; k < r1; k++) R[k] = pivrow[k];
-    for (int64_t k = 0; k < r2; k++) R[r1 + k] = rest[P[k]];
+    for (int64_t k = 0; k < r2; k++) R[r1 + k] = rest[(luck && *luck) ? Rq[k] : P[k]];      /* M124: Rq (chunked LU) */
     FILE *out = fopen(argv[2], "wb");
     if (!out) { perror("output"); return 2; }
     int64_t head[2] = { r, p };
@@ -879,7 +1137,7 @@ int main(int argc, char **argv)
     fflush(out);
     /* 3. lifting */
     i128 *d = calloc(r, sizeof(i128)), *v = malloc(r * sizeof(i128));
-    uint64_t *work = malloc(r * 8), *b = malloc((r2 + 1) * 8);
+    uint64_t *work = malloc(r * 8), *b = malloc((r2 + 1) * 8), *wv = malloc((r2 + 1) * 8);
     uint32_t *x = malloc(r * 4);
     for (int64_t e = 0; e < t; e++) d[tcol[e]] += tval[e];
     char dpath[4096], dtmp[4096];
@@ -904,6 +1162,35 @@ int main(int argc, char **argv)
             reduce(work, 0, NULL);
             for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) b[dcol[c]] = work[c] % pp;
             /* y2 (L_top U) = b:  U^T z = b (forward over the rows of U), then L_top^T y2 = z (backward over the rows of L) */
+            if (luck && *luck) {                     /* M124: y2 L E = b:  w E = b (pivot columns ascending), y2 L = w */
+                for (int64_t a = 0; a < r2; a++) {
+                    int64_t e = Eord[a], c = Epc[e];
+                    uint64_t we = ((b[c] % pp) * Einv[e]) % pp;
+                    wv[e] = we;
+                    if (we && c + 1 < r2) {
+                        uint64_t w = pp - we;
+                        const uint32_t *row = Edat + Eoff[e] - c;              /* row[j] = entry at column j >= c */
+                        #pragma omp parallel for simd schedule(static) if (r2 - c > 16384)
+                        for (int64_t j = c + 1; j < r2; j++) {
+                            uint64_t a_ = b[j] + (uint64_t) row[j] * w;
+                            b[j] = a_ >= M ? a_ - M : a_;
+                        }
+                    }
+                }
+                for (int64_t e = r2 - 1; e >= 0; e--) {
+                    uint64_t ye = wv[e] % pp;
+                    x[r1 + e] = (uint32_t) ye;
+                    if (ye && e > 0) {
+                        uint64_t w = pp - ye;
+                        const uint32_t *Le = Ldat + (size_t) e * (size_t) (e - 1) / 2;
+                        #pragma omp parallel for simd schedule(static) if (e > 16384)
+                        for (int64_t j = 0; j < e; j++) {
+                            uint64_t a_ = wv[j] + (uint64_t) Le[j] * w;
+                            wv[j] = a_ >= M ? a_ - M : a_;
+                        }
+                    }
+                }
+            } else {
             for (int64_t i = 0; i < r2; i++) {
                 uint64_t zi = ((b[i] % pp) * invd[i]) % pp;
                 b[i] = zi;
@@ -930,6 +1217,7 @@ int main(int argc, char **argv)
                     }
                 }
             }
+            }
             /* pass B: work = d - y2 A[R2, :] mod p, then the coefficients of the pivot rows */
             for (int64_t j = 0; j < r; j++) {
                 int64_t m = (int64_t) (d[j] % (i128) p);
@@ -944,7 +1232,15 @@ int main(int argc, char **argv)
                     work[col[e]] = lazy(work[col[e]] + (uint64_t) vmod[e] * w);
             }
             reduce(work, 0, x);
-            for (int64_t c = 0; c < r; c++) if (work[c] % pp) { printf("FAIL the solve mod p is wrong at step %ld\n", total); return 3; }
+            for (int64_t c = 0; c < r; c++) if (work[c] % pp) {
+                if (lu_loaded) {                     /* M124: the LU file is not trusted again */
+                    char lp[4096];
+                    snprintf(lp, sizeof lp, "%s.lu", argv[2]);
+                    remove(lp);
+                    printf("LU file %s removed: the solve with it is wrong; a restart computes the LU\n", lp);
+                }
+                printf("FAIL the solve mod p is wrong at step %ld\n", total); return 3;
+            }
             /* d = (d - x A[R, :]) / p */
             memset(v, 0, r * sizeof(i128));
             for (int64_t k = 0; k < r; k++) {

@@ -1,0 +1,2 @@
+seed 2: 40 cases; {'chunks': 516, 'resumes': 45, 'same_R_as_M120': 12}
+FAILS 0

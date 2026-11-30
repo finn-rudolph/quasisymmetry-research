@@ -1,0 +1,2 @@
+seed 7: 60 cases; damaged LU files: {'entry': {'refused-recomputed': 60}, 'entry_ge_p': {'refused-recomputed': 60}, 'perm_swap': {'refused-recomputed': 60}, 'perm_dup': {'refused-recomputed': 60}, 'perm_out_of_range': {'refused-recomputed': 60}, 'header': {'refused-recomputed': 60}, 'short': {'refused-recomputed': 60}, 'other_input': {'refused-recomputed': 60}, 'm122_format': {'refused-recomputed': 60}, 'forged': {'FAIL+removed': 46, 'identical (entry unused)': 14}}
+FAILS 0

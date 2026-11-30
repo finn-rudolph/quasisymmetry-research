@@ -1,6 +1,46 @@
-STATUS 02:00 | now: items 1-4 (lucert_auto question key, luprobe messages, leftover E.bin, lu_load hash) | since last: read M122 code and review | next: tests, then item 5 (chunked resumable LU)
+STATUS 01:58 | now: test suites on M124 code (T1-T6 rerun: T1-T4 PASS so far) | since last: items 1-4 coded + LU-file test 60/60; item 5 (resumable chunked LU, opt-in --lu-chunk) coded, synthetic test 40/40 + 5/5 | next: run_tests_fix.sh (Q1-Q4, T12-T16), T7-T11 rerun; CERT21D switch advice
 
 # M124 notes
 
-Brief: `BRIEF.md`. Started 30 Nov 01:45, ends 04:45. Lane code copied from `swarm/M122/lane/` (a85d135 = HEAD) to
-`swarm/M124/lane/`.
+Brief: `BRIEF.md`. Started 30 Nov 01:39 (brief: 01:45), ends 04:45. Lane code copied from `swarm/M122/lane/`
+(a85d135 = HEAD) to `swarm/M124/lane/`; all changes are marked "M124" in the files.
+
+## Changes (lane/)
+
+- Item 1 (`lucert_auto.py`): each run of a parity writes `=== start .. question <key> (<arguments in clear>)` into
+  its probe log; key = sha256 of (which, D, sha256 of the --raw file's content, mult, zero, extra, newvars, prime,
+  parity). RESULT lines are reused only from runs with the same key. Before anything runs, every parity's log is
+  checked: a run with another key -> exit 3 "holds a run of another question .. use a fresh OUT_DIR", nothing
+  written. Runs without key (M120's or M122's logs): their luprobe header line must name this question (which,
+  zero, extra, system file NAME, degree, multiplier, prime), and RESULT lines without key are reused only with
+  --reuse-probe (as M120). So CERT21D's directory (M120's LUPROBE21B logs) is read with --reuse-probe as before.
+- Item 2 (`dixon_abcd.c`, `luprobe.py`): every refusal of the probe checkpoint (another input, inconsistent commit,
+  bad/short record, entry >= p, zero pivot, hash/bytes mismatch, duplicate pivot) exits with status 4 (was 2);
+  luprobe says for 4 "cannot be used .. the same command fails again: remove CKDIR", for a signal or ABCD_STOP_AFTER
+  "the same command continues", for anything else "failed (status ..) .. once the cause is removed ..".
+- Item 3 (`lucert_auto.py`): when a finished parity is reused, a leftover WORK/ck_p<parity>/ is removed (with a
+  line). Test hook `LUPROBE_KILL_AFTER_RESULT=1` in luprobe.py (SIGKILL itself between the RESULT lines and rmtree).
+- Item 4 (`dixon_abcd.c` lu_load/lu_save): format "M124LU01": header has a hash of P and every packed row
+  (per-row hashes in parallel, combined); on reading: P a permutation of 0..nrest-1, every entry < p, diagonal
+  non-zero, hash equal; otherwise the file is removed and the LU computed. A FAIL "solve mod p is wrong" with an LU
+  read from the file removes the file. M122-format files are ignored (recomputed).
+- Item 5 (`dixon_abcd.c` lu_chunked, `eliminate32(.., orig)`, `reduce_by_E(.., Lm)`; `maccert.py --lu-chunk`;
+  `lucert_auto.py --lu-chunk`): resumable row-incremental LU of the certificate's dense block, NOT the default.
+  E rows (pc, U from pc on) + L rows (multipliers on earlier E rows) + q (source row): S[q_e] = E_e + sum_{e'<e}
+  L_e[e'] E_e'. Chunk of h rows: reduce_by_E keeps its multipliers (Lm, by creation index), eliminate32 in LU mode
+  keeps its multipliers in place at the pivot columns (as `eliminate` with probe=0) and permutes orig[] with the
+  rows. Append-only LU.bin + LU.commit (probe's scheme), resume checks (fingerprint, hash, ranges, distinct pivots
+  and rows), exit 4 on a bad checkpoint. Stops when nE = r2 (FAIL rank if all rows used). Lifting: w E = b forward
+  in pivot-column order, then y2 L = w backward. Another R than M120's right-looking LU (another certificate,
+  exact-checked); deterministic given h (reduced rows unique; pivot choice deterministic; threads/ABCD_BLOCK
+  irrelevant), so a resume gives the uninterrupted certificate. Memory r2^2 x 4 + 2 chunks, not nrest x r2 x 8.
+
+## Tests (all internally checked; files in tests/)
+
+- `tests/lu_test.py 60 7` (adapted from M122's referee test) -> `tests/lu_test_s7.txt`: 60/60; every damage
+  (entry in range, entry >= p, P swap, P duplicate, P out of range, header, short, other input, M122 format)
+  refused, LU recomputed, output identical to M120, good file rewritten; forged hash-consistent wrong entry:
+  FAIL + file removed 46, unused entry (identical) 14; rerun after FAIL identical.
+- `tests/luck_test.py 40 2` -> `tests/luck_test_s2.txt`: 40/40 (516 chunks, 45 resumes); independent check in
+  Python of each solution (A[R,:] regular by flint, y A[R,:] = e_t mod p^S); stops/junk/resume with other block,
+  threads, chunk env identical; damaged byte -> 4; other input -> 4. 12/40 small cases chose M120's R.
