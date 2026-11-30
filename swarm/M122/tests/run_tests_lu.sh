@@ -64,4 +64,9 @@ ABCD_CHUNK=300 run $K --probe-only > $SC/t10_2.txt; r2=$?
 run $K --reuse-probe > $SC/t10_3.txt; r3=$?
 H=$(sha256sum $SC/t10/*.cert 2>/dev/null | cut -c1-64)
 say "T10 probe-only (status $r1, $r2) then the certificate step (status $r3; probe reused $(check grep -q 'finished earlier' $SC/t10_3.txt), LU saved $(check grep -q 'LU saved' $SC/t10_3.txt)): certificate identical $(check test "$H" = "$H0"); $(grep -h '^CERTIFICATE OK' $SC/t10_3.txt | cut -c1-40)"
+# T11: CERT21D's route: M120 lucert_auto.py --probe-only, then M122 lucert_auto.py --reuse-probe in that directory
+run swarm/M120/lane/lucert_auto.py 0:1 15 $SC/t11 --raw $RAW --zero t2j1,t3j1 --threads 2 --probe-only > $SC/t11_1.txt; r1=$?
+run swarm/M122/lane/lucert_auto.py 0:1 15 $SC/t11 --raw $RAW --zero t2j1,t3j1 --threads 2 --batch 100 --reuse-probe > $SC/t11_2.txt; r2=$?
+H=$(sha256sum $SC/t11/*.cert 2>/dev/null | cut -c1-64)
+say "T11 M120 --probe-only (status $r1) then M122 certificate step (status $r2; probe reused $(check grep -q 'finished earlier' $SC/t11_2.txt)): certificate identical $(check test "$H" = "$H0")"
 grep -c FAIL "$RES" | sed 's/^/FAIL count: /' | tee -a "$RES"

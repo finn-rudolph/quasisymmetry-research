@@ -1,4 +1,4 @@
-STATUS 00:37 | now: final test runs on the final code (a85d135), then register LUCERT20C, CERT20C, LUPROBE21C, CERT21C | since last: all tests passed (T1-T10) on the code before the commit-record guard; README final | next: sw ask, result.md
+STATUS 00:43 | now: final test runs (T1-T11) on the final code a85d135 | since last: LUCERT20C/CERT20C withdrawn (orchestrator); LUPROBE21C, CERT21C, CERT21D ready, not registered; default-use section; result.md written | next: record test results, final sync, end
 
 # M122 notes
 
@@ -53,7 +53,8 @@ Brief: `BRIEF.md` (make M120's probe survive preemption). Started 29 Nov 23:56, 
 - `lane/maccert.py`: M120's with the LU file (compiles M122's dixon_abcd.c; deletes OUT.lu at the end).
 - `tests/run_tests.sh` (T1-T6) -> `tests/results.txt`; `tests/run_tests_lu.sh` (T7-T10) -> `tests/results_lu.txt`;
   `tests/time_probe.py` (timings).
-- `cluster/README.md`: LUCERT20C, CERT20C, LUPROBE21C, CERT21C.
+- `cluster/README.md`: LUCERT20C, CERT20C (withdrawn); LUPROBE21C, CERT21C, CERT21D (ready, not registered);
+  the default use of M122's scripts for long probes.
 
 ## Results (internally checked, workstation, 4 threads)
 
@@ -86,9 +87,16 @@ Brief: `BRIEF.md` (make M120's probe survive preemption). Started 29 Nov 23:56, 
 - A resumable LU for the certificate step (row-incremental like the probe, storing the multipliers of each new
   echelon row: E plus a triangular T, r2^2 entries in all, as the packed LU). Its row choice differs from M120's
   right-looking LU, so its certificates would differ from M120's (both valid; each run reproducible). 1-2 days.
-- A timing of the chunked probe at cluster size before relying on the 10-20 h per parity at degree 21 (e.g. the
-  degree-19 probe as a 32-core job, 44 min per parity with M120's code).
+- A timing of the chunked probe at cluster size (e.g. degree 20 as a 32-core job: 42 min per parity with M120's
+  blocked code, LUCERT20B; K_20 = 0 known).
 ## Inbox (00:3x)
 - Orchestrator, from M121's brief writer: M120's `maccert.line_generators` always adds the variable r2; for systems
   without r2 (part (i) line systems, non-M112 systems) `--zero r2` avoids inflated matrices. M122's scripts pass
   `--zero` through unchanged (luprobe, maccert), so this holds for them too. The (b) jobs here (raw_m7.json) need r2.
+
+## Orchestrator's message (00:40)
+- LUCERT20B finished on its third start (K_20 = 0, 42 min per parity): LUCERT20C dropped (never registered).
+  LUPROBE21B has run 3 h unpreempted: keep a ready replacement (LUPROBE21C, CERT21C, not registered). Make the code
+  the default for future long probes: `cluster/README.md`, last section (I cannot edit shared code or M120).
+- Added CERT21D (CERT21B's job with the LU file on LUPROBE21B's directory; T11 tests that route).
+- From LUCERT20B's log: staircase 28 % at degree 20 (68 GB in 32 bits); degree 21 estimate 3-4 h per parity.
