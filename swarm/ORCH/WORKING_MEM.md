@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 03:35)
+## Now (30 Nov 04:45)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -40,9 +40,10 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   dimension 82): part (b) at every (h0, g0) with g0 != 0, CLAIM until CERT21D (31040320, M122's code, 1000G; eligible
   01:47) gives the exact certificate; then REFCHK-type two-checker run (`swarm/M120/cluster/README.md` REFCHK1,
   `review/refcheck.py`), a referee, and PROOF_B.md (M120's conditional write-up) to be completed. Tell the user first.
-- CERT21D (31040320) RUNNING since ~02:10 (LU 3-7 h, then lifting 8-29 h). If it is preempted before
-  `work_cert_D21_k_2_g_17_r2/abcd.out.lu` exists: cancel it and submit M124's CERT21E (`swarm/M124/cluster/README.md`,
-  resumable LU), once M124's chunked-LU kill test passed. A background poll checks its restarts every 10 min.
+- CERT21D (31040320) RUNNING since 02:10: LU done 04:36 (rank 228714, 2 h 26; `abcd.out.lu` saved), lifting from
+  04:41 (8-29 h, hourly checkpoints); a preemption restarts the same job, which reads the LU file and the lifting
+  checkpoint. CERT21E is no longer needed. When it ends with CERTIFICATE OK: two-checker run (REFCHK, refcheck.py
+  needs about 3 x the file's size in memory: file may be ~100 GB), referee, PROOF_B.md; tell the user first.
 - Cluster-result check done (02:2x, 247k tokens, 24 min; addendum in `swarm/M120/REVIEW.md`, 898582c): LUCERT19,
   LUCERT20B, UNIVPURE8, LUPROBE21B correct as read, CLAIM; universal pure degree mod p exactly 21. Still to check
   later: UNIVPURE7 (ranks must match LUCERT18/19), CERT21D, and ILINE6 ((i) on s(1,1,1) at stage 15; its
