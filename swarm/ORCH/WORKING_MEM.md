@@ -20,7 +20,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
 - **M123 ENDED 30 Nov 08:55** (wrap-up at the user's request, context near 1M; final `swarm/M123/result.md` in
   a315064). **Do not start M123's referee until the user says so** (the user, 08:5x). M123's advice on its pending
-  jobs (result.md §8): EPS0 could be cancelled (low value, 380G; asked the user); PLANE2 redundant if chart_h1 is [1]
+  jobs (result.md §8): EPS0 cancelled 09:08 (the user approved); PLANE2 redundant if chart_h1 is [1]
   at 65519; CONES redundant if both chart_h1 are [1]; lineA first to cancel if memory is short; keep the rest. Local
   line (1,-2,s) checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB): resume only if LINES 1m2s
   fails (result.md §7), else delete. M123's rule notes for the user: SW_MEM_GB non-integer breaks `sw`'s cap check;
