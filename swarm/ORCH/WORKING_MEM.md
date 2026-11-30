@@ -19,7 +19,8 @@ everything since 7f3423a (named at the top of R13's `LANES.md`).
 
 - **Referee started 09:4x** (Opus xhigh, cores 0-7, 6 GB; ID in `swarm/.state/M123.referee`). It reviews what is in;
   its cluster requests (refcheck on the LINES certificates, kept on the cluster) come as `swarm/M123/cluster/README.md`
-  sections, which I submit; later results of M123's jobs go to it as addenda. Final `swarm/M123/result.md`
+  sections, which I submit; later results of M123's jobs go to it as addenda. REFCHK (31074269): all four line
+  certificates pass its refcheck (10:16, relayed). Final `swarm/M123/result.md`
   (a315064). `pgrep -f` pitfall (result.md §12): wording for COMMON.md proposed to the user (09:4x).
 - Exact by the lane's two checkers (cluster, `rounds/R13/JOBS.md`): LINES 36s, 3m12s, 3m7s (08:29), **1m2s (09:19:
   CERTIFICATE OK, sha256 d50c7dcd..)**. So M123's local checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/`
