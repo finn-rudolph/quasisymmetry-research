@@ -10,7 +10,7 @@ RES=swarm/M122/tests/results.txt
 : > "$RES"
 RAW=swarm/M120/lane/raw29.json
 Z5=t2j1,t3j1,t4j1,t5j1,t6j1
-run() { SW_MEM_GB=3 SW_TIMEOUT=1500 swarm/sw run M122 "$@" 2>&1 | grep -v '^\[sw\]'; return "${PIPESTATUS[0]}"; }
+run() { SW_MEM_GB=3 SW_TIMEOUT=1500 swarm/sw run M122 "$@" 2>&1 | grep --line-buffered -v '^\[sw\]'; return "${PIPESTATUS[0]}"; }   # line-buffered: the kill tests wait for lines
 say() { echo "$*" | tee -a "$RES"; }
 check() { if "$@" >/dev/null 2>&1; then echo PASS; else echo FAIL; fi; }
 strip() { sed 's/^\[[^]]*\] //'; }
@@ -39,7 +39,7 @@ PID=$(pgrep -f "dixon_abcd $SC/t3/w/probe_p1.in"); kill -9 $PID; wait
 head -c 1234567 /dev/urandom >> $SC/t3/w/ck_p1/E.bin
 ABCD_CHUNK=2048 run $K3 > $SC/t3_run3.txt
 r=$(check cmp <(tail -n 64 $SC/t2/ref_forms.txt) $SC/t3/forms.txt); r1=$(check cmp $SC/t2/ref_cols_p1.txt $SC/t3/cols_p1.txt)
-say "T3 model D17 parity 1, kill/resume x2 + partial append: forms $r, cols $r1; $(grep -h 'RESUME' $SC/t3_run2.txt $SC/t3_run3.txt | sed 's/.*: chunk/chunk/' | tr '\n' ';')"
+say "T3 model D17 parity 1, kill/resume x2 + partial append: run 1 stopped $(check grep -q 'STOP after chunk 3' $SC/t3_run1.txt), run 2 resumed $(check grep -q RESUME $SC/t3_run2.txt) and killed $(check bash -c "! grep -q 'PROBE rank' $SC/t3_run2.txt"), run 3 resumed $(check grep -q RESUME $SC/t3_run3.txt) and cut the junk $(check bash -c "! grep -q 'not resumed' $SC/t3_run3.txt"); forms $r, cols $r1; $(grep -h 'RESUME' $SC/t3_run2.txt $SC/t3_run3.txt | sed 's/.*: chunk/chunk/' | tr '\n' ';')"
 say "   checkpoint removed after the RESULT lines: $(check test ! -e $SC/t3/w/ck_p1)"
 
 # T4: end to end, line b = 0, t2 = t3 = 0, degree 15: M120 lucert_auto vs M122 lucert_auto stopped after chunk 4 of 8
@@ -65,7 +65,8 @@ K6="swarm/M122/lane/lucert_auto.py univ 16 $SC/t6 --raw $RAW --zero $Z5 --thread
 timeout 600 bash -c "until grep -q 'CHUNK 3 of' $SC/t6/luprobe_D16_p0.log 2>/dev/null; do sleep 0.3; done"
 PID=$(pgrep -f "dixon_abcd $SC/t6/work_probe_D16/probe_p0.in"); kill -9 $PID; wait
 ABCD_CHUNK=1024 run $K6 > $SC/t6_run2.txt
+k6=$(check bash -c "! grep -q 'RESULT parity 0: [0-9]' $SC/t6_run1.txt")
 r0=$(check cmp $SC/t6ref/cols_D16_p0.txt $SC/t6/cols_D16_p0.txt); r1=$(check cmp $SC/t6ref/cols_D16_p1.txt $SC/t6/cols_D16_p1.txt)
 rr=$(check diff <(grep -h 'RESULT parity [01]: [0-9m]' $SC/t6/luprobe_D16_p*.log | strip | sort) <(grep -h 'RESULT parity [01]: [0-9m]' $SC/t6ref/luprobe_D16_p*.log | strip | sort))
-say "T6 model D16, kill in parity 0: parity 1 reused $(check grep -q 'parity 1: finished earlier' $SC/t6_run2.txt), resumed $(check grep -q RESUME $SC/t6_run2.txt); cols p0 $r0, p1 $r1; RESULT lines $rr; last line: $(tail -1 $SC/t6_run2.txt | cut -c1-60)"
+say "T6 model D16, kill in parity 0 (killed $k6): parity 1 reused $(check grep -q 'parity 1: finished earlier' $SC/t6_run2.txt), resumed $(check grep -q RESUME $SC/t6_run2.txt); cols p0 $r0, p1 $r1; RESULT lines $rr; last line: $(tail -1 $SC/t6_run2.txt | cut -c1-60)"
 grep -c FAIL "$RES" | sed 's/^/FAIL count: /' | tee -a "$RES"

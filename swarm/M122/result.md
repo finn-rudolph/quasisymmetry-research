@@ -7,18 +7,19 @@ elimination rather than by dumping it. The probe's outputs (rank, pivot columns,
 the row space, so any echelon form gives them bit for bit. M122's probe takes the rows of the dense block in chunks
 of 8192, reduces each chunk by the echelon rows found so far and eliminates it; its new echelon rows are APPENDED to
 a file and a commit record is written after every chunk. A preempted job, requeued with the same command, reads the
-rows back and continues with the next chunk: it loses at most one chunk (10-30 min at degrees 20-21) plus a few
-minutes. The file is the staircase of the echelon form, about 30 % of the 32-bit block (68 GB at degree 20 from
-LUCERT20B's pivots, 150-240 GB at degree 21), and the probe's memory drops by the same factor (it never holds the
-block): degree 21 fits in 380 GB instead of 700 GB. On the workstation the chunked probe takes 1.09-1.15 times M120's 32-bit probe, gives
-cols and forms files identical to M120's 64-bit and 32-bit probes, and after kills (stops, SIGKILL, a damaged
-partial append) the same files and the same certificate (sha256 identical to M120's uninterrupted run). Cluster: LUCERT20B
-finished by itself (K_20 = 0), so its replacement was withdrawn at the orchestrator's request; LUPROBE21C and CERT21C
-are ready (not registered) in case LUPROBE21B is preempted. Downstream, M120's certificate step recomputes a 3-7 h LU
-at every restart of its lifting; M122's copy keeps the LU in a file and reads it back (same certificate); CERT21D,
-ready, is CERT21B with that copy, and I recommend it in place of CERT21B in any case. The LU phase itself is still
-not resumable. M122's `lucert_auto.py`/`luprobe.py` take M120's arguments and write M120's files: they can be the
-default for long probes (`cluster/README.md`, last section).
+rows back and continues with the next chunk: it loses at most one chunk (about 6-12 min at degree 21) plus 5-10
+minutes of restart. The file is the staircase of the echelon form, about 30 % of the 32-bit block (68 GB at degree
+20 from LUCERT20B's pivots, 150-240 GB at degree 21), and the probe's memory drops by the same factor (it never
+holds the block): degree 21 fits in 380 GB instead of 700 GB. On the workstation the chunked probe takes 1.09-1.15
+times M120's 32-bit probe, gives cols and forms files identical to M120's 64-bit and 32-bit probes, and after kills
+(stops, SIGKILL, a damaged partial append) the same files and the same certificate (sha256 identical to M120's
+uninterrupted run). Cluster: LUCERT20B finished by itself (K_20 = 0), so its replacement was withdrawn at the
+orchestrator's request; LUPROBE21C and CERT21C are ready (not registered) in case LUPROBE21B is preempted.
+Downstream, M120's certificate step recomputes a 3-7 h LU at every restart of its lifting; M122's copy keeps the LU
+in a file and reads it back (same certificate); CERT21D, ready, is CERT21B with that copy, and I recommend it in
+place of CERT21B in any case. The LU phase itself is still not resumable. M122's `lucert_auto.py` and `luprobe.py`
+take M120's arguments and write M120's files: they can be the default for long probes (`cluster/README.md`, last
+section).
 
 ## 1. Results
 
@@ -76,8 +77,9 @@ probe's files. Last section: how to use M122's scripts as the default for long p
 
 - The universal probes of part (b) are limited by preemption more than by memory or time: LUCERT20B (42 min per
   parity) needed three starts, and a multi-hour elimination on `mit_preemptable` needs a state that can be saved;
-  the right-looking elimination's state is the whole block for most of its run. The row-incremental order has a state that starts at zero and grows to about 30 %:
-  this is what makes a checkpoint fit, and it also cuts the memory by a factor of about 3.
+  the right-looking elimination's state is the whole block for most of its run. The row-incremental order has a
+  state that starts at zero and grows to about 30 %: this is what makes a checkpoint fit, and it also cuts the
+  memory by a factor of about 3.
 - That the outputs are row-space invariants is what frees the elimination order. A certificate (a choice of rows)
   is not an invariant, so the same trick for the certificate's LU changes the certificate (still valid, still
   reproducible); that is why R4 only keeps the finished LU.

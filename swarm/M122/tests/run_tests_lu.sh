@@ -10,7 +10,7 @@ rm -rf "$SC"; mkdir -p "$SC"
 RES=swarm/M122/tests/results_lu.txt
 : > "$RES"
 RAW=swarm/M120/lane/raw29.json
-run() { SW_MEM_GB=2 SW_TIMEOUT=900 swarm/sw run M122 "$@" 2>&1 | grep -v '^\[sw\]'; return "${PIPESTATUS[0]}"; }
+run() { SW_MEM_GB=2 SW_TIMEOUT=900 swarm/sw run M122 "$@" 2>&1 | grep --line-buffered -v '^\[sw\]'; return "${PIPESTATUS[0]}"; }   # line-buffered: the kill tests wait for lines
 say() { echo "$*" | tee -a "$RES"; }
 check() { if "$@" >/dev/null 2>&1; then echo PASS; else echo FAIL; fi; }
 say "M122 LU-file tests, $(date -Iseconds), commit $(git rev-parse --short HEAD)"
@@ -34,27 +34,30 @@ mkdir -p $SC/t7; C7=$(mc t7 0 4)
 ( run $C7 > $SC/t7/run1.txt ) &
 killrun t7 'checkpoint after 8 steps'
 st="LU file $(check test -s $SC/t7/work/abcd.out.lu), checkpoint $(check test -s $SC/t7/work/abcd.ckpt)"
+k7=$(check bash -c "! grep -q 'CERTIFICATE' $SC/t7/run1.txt")
 run $C7 > $SC/t7/run2.txt
 H=$(sha256sum $SC/t7/cert.cert 2>/dev/null | cut -c1-64)
-say "T7 kill after a lifting checkpoint ($st before the restart): LU read $(check grep -q 'LU read' $SC/t7/run2.txt), checkpoint read $(check grep -q 'checkpoint found' $SC/t7/run2.txt), certificate identical $(check test "$H" = "$H0"), work files removed $(check test ! -e $SC/t7/work/abcd.out.lu)"
+say "T7 kill after a lifting checkpoint (killed $k7, $st before the restart): LU read $(check grep -q 'LU read' $SC/t7/run2.txt), checkpoint read $(check grep -q 'checkpoint found' $SC/t7/run2.txt), certificate identical $(check test "$H" = "$H0"), work files removed $(check test ! -e $SC/t7/work/abcd.out.lu)"
 
 # T8: kill right after the LU file is written, before any lifting checkpoint; restart: a fresh lifting on the read LU
 mkdir -p $SC/t8; C8=$(mc t8 99999 1)
 ( run $C8 > $SC/t8/run1.txt ) &
 killrun t8 'LU saved'
 st="LU file $(check test -s $SC/t8/work/abcd.out.lu), no checkpoint $(check test ! -e $SC/t8/work/abcd.ckpt)"
+k8=$(check bash -c "! grep -q 'CERTIFICATE' $SC/t8/run1.txt")
 run $C8 > $SC/t8/run2.txt
 H=$(sha256sum $SC/t8/cert.cert 2>/dev/null | cut -c1-64)
-say "T8 kill after the LU file, before a checkpoint ($st): LU read $(check grep -q 'LU read' $SC/t8/run2.txt), certificate identical $(check test "$H" = "$H0")"
+say "T8 kill after the LU file, before a checkpoint (killed $k8, $st): LU read $(check grep -q 'LU read' $SC/t8/run2.txt), certificate identical $(check test "$H" = "$H0")"
 
 # T9: a damaged (truncated) LU file is ignored and the LU computed again
 mkdir -p $SC/t9; C9=$(mc t9 0 4)
 ( run $C9 > $SC/t9/run1.txt ) &
 killrun t9 'checkpoint after 8 steps'
 truncate -s 5000000 $SC/t9/work/abcd.out.lu
+k9=$(check bash -c "! grep -q 'CERTIFICATE' $SC/t9/run1.txt")
 run $C9 > $SC/t9/run2.txt
 H=$(sha256sum $SC/t9/cert.cert 2>/dev/null | cut -c1-64)
-say "T9 truncated LU file: ignored $(check grep -q 'short or damaged: ignored' $SC/t9/run2.txt), LU computed $(check grep -q 'LU rank=' $SC/t9/run2.txt), certificate identical $(check test "$H" = "$H0")"
+say "T9 truncated LU file (run 1 killed $k9): ignored $(check grep -q 'short or damaged: ignored' $SC/t9/run2.txt), LU computed $(check grep -q 'LU rank=' $SC/t9/run2.txt), certificate identical $(check test "$H" = "$H0")"
 
 # T10: M122 lucert_auto.py --probe-only (stopped after chunk 4 of 8, resumed), then M122 lucert_auto.py (the
 # certificate step with the reused probe logs), as LUCERT20C -> CERT20C and LUPROBE21C -> CERT21C
