@@ -1,0 +1,35 @@
+cluster_out.py copy of job 31026947 (request M120/REFCHK1), 11-29 23:10 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31026947|M120-refchk1|mit_preemptable|COMPLETED|0:0|00:01:12|02:00:00|2026-11-29T23:06:38|2026-11-29T23:07:50|0|node1300|2|32G||~/orcd/scratch/orch/mhd_m120_refchk1|~/orcd/scratch/orch/mhd_m120_refchk1/../out/M120/REFCHK1/slurm-%j.out
+31026947.batch|batch||COMPLETED|0:0|00:01:12||2026-11-29T23:06:38|2026-11-29T23:07:50||node1300|2||3547124K||
+31026947.extern|extern||COMPLETED|0:0|00:01:13||2026-11-29T23:06:38|2026-11-29T23:07:51||node1300|2||||
+
+== Slurm log slurm-31026947.out (2825 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_refchk1/../out/M120/REFCHK1/slurm-31026947.out
+host node1300 job 31026947 restart 0 start 2026-11-29T23:06:42-05:00 checkout 09474da4: mkdir -p ../out/M120/REFCHK1 && for spec in   "ILINE7/D19/cert_D19_k_1_s_18.cert swarm/M120/lane/raw_i_m7_L111.json"   "MODELCERT/cert_D18_k_3_g_13_r2.cert swarm/M120/lane/raw29.json"; do
+  set -- $spec; echo "== $1"; sha256sum ../out/M120/$1 $2
+  python3 swarm/M120/review/refcheck.py ../out/M120/$1 $2; echo "refcheck exit $?"
+  python3 swarm/M120/lane/certcheck.py ../out/M120/$1 $2; echo "certcheck exit $?"
+done 2>&1 | tee ../out/M120/REFCHK1/refchk.log
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+== ILINE7/D19/cert_D19_k_1_s_18.cert
+9e6054b8c3270732c74278e333e156e4b6cc95fd0540e3f1852570aa876b98dc  ../out/M120/ILINE7/D19/cert_D19_k_1_s_18.cert
+7158d21d565183e762259e2f0d397acf0f87a711b510669aaf43a84ff312afe6  swarm/M120/lane/raw_i_m7_L111.json
+system swarm/M120/lane/raw_i_m7_L111.json: 47 generators after restriction (+0 extra); line 0:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 'r2', 's', 'k']
+certificate ../out/M120/ILINE7/D19/cert_D19_k_1_s_18.cert: 45072 lines, 33 generators used, DEN 67598 bits, target k^1*s^18, degree 19; read 3.1 s, products 7.4 s
+REFCHECK OK: DEN * (k^1*s^18) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate 9e6054b8c3270732c74278e333e156e4b6cc95fd0540e3f1852570aa876b98dc
+refcheck exit 0
+CERTIFICATE OK: 67598-bit DEN * (k^1*s^18) = sum of 45072 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [19]; sha256 of the file 9e6054b8c3270732c74278e333e156e4b6cc95fd0540e3f1852570aa876b98dc
+certcheck exit 0
+== MODELCERT/cert_D18_k_3_g_13_r2.cert
+d3df0f38aff1c599f663834e6da72e66b806388d5067b24b350305abc451db98  ../out/M120/MODELCERT/cert_D18_k_3_g_13_r2.cert
+48762baaeebabbfb2e789bfb78b744cdeae77309c32645f7d52f8bb7cf2f6487  swarm/M120/lane/raw29.json
+system swarm/M120/lane/raw29.json: 29 generators after restriction (+0 extra); line univ; zero ['t2j1', 't3j1']; names ['b2', 'b3', 'b4', 'b5', 'i2', 'i3', 'i4', 'i5', 'i6', 'r3', 'r4', 'r5', 'r6', 't4j1', 't5j1', 't6j1', 'r2', 'b', 'g', 'k']
+certificate ../out/M120/MODELCERT/cert_D18_k_3_g_13_r2.cert: 35126 lines, 28 generators used, DEN 35097 bits, target k^3*g^13*r2, degree 18; read 1.4 s, products 3.2 s
+REFCHECK OK: DEN * (k^3*g^13*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate d3df0f38aff1c599f663834e6da72e66b806388d5067b24b350305abc451db98
+refcheck exit 0
+CERTIFICATE OK: 35097-bit DEN * (k^3*g^13*r2) = sum of 35126 terms NUM * m * F_j; line univ, zero ['t2j1', 't3j1'], extra [], degree [18]; sha256 of the file d3df0f38aff1c599f663834e6da72e66b806388d5067b24b350305abc451db98
+certcheck exit 0
+rc=0 end 2026-11-29T23:07:49-05:00
+
