@@ -41,6 +41,7 @@ referee yet)
 | R3d | the same on the ray t(1, -2, 3/2) (X29's exact point; on v = 0, the boundary of D_ell) | exact, two programs | `lane/evidence/ray1m2x_D22.txt` |
 | R3e | the same on the ray t(1, 1, 3/4) (M119's exact point on v = 0) | exact, two programs | `lane/evidence/ray11v_D22.txt` |
 | R3f | the same on the ray t(1, 1, -2) (M119's exact point on s = -2h) | exact, two programs | `lane/evidence/ray11m2_D22.txt` |
+| R3g | the same on the ray t(1, 3, 2) (the brief writer's random line A's base point; in D_ell) | exact, two programs | `lane/evidence/ray132_D22.txt` |
 | R4 | J_10(3, -7, 2) = {} (M60's four lines meet there); J_10(-1, 2, -1/2) = {} | exact, two programs | `lane/evidence/ptM60_D18.txt`, `pt112test_D18.txt` |
 | R5 | eps-line of M112's direction: the ideal of the P^_i in Q[w, eps] is the unit ideal mod 65521 (msolve 1.4 s): no zero at any eps, eps = 0 included | CLAIM (one prime) | NOTES item 4 |
 | R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |

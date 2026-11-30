@@ -1,0 +1,61 @@
+# M123 certificate run ray132_D22 (scratch/lane/cert/ray132_D22.cert is not in git; regenerate: bash swarm/M123/lane/run_family.sh ray132 22 "e 1 3 2 e" --weights 4,3,2,2,1,1 --solve --s32 --lean --batch 400)
+## affcert.py log
+[      1 s] variables ['A', 'B', 'C', 'Y', 'Z', 'e'], weights (4, 3, 2, 2, 1, 1), D = 22: 18513 rows, 16303 columns; generator degrees [7, 6, 9, 8, 10, 9, 8, 11, 10, 12]
+[     13 s] probe: 5711 triangular pivot rows; dense block 12802 x 10592 = 0.51 GB
+[     72 s] RESULT probe D = 22: rank 15311 (triangular 5711) of 18513 rows; the row space meets the span of the 1 targets in dimension 1; target monomials in the row span mod p: 1
+[     72 s] solving for the target 1
+[     74 s] the solver lane/dixon_wide.c (wide entries; 32-bit LU)
+[     85 s] solve: 15311 pivot columns, 5711 triangular pivot rows, dense part 9600
+[    143 s]   READY
+[    186 s]   BATCH total=400 time 102
+[    187 s] lifting: 400 steps (12400 bits), sample reconstruction not yet
+[    230 s]   BATCH total=800 time 145
+[    230 s] lifting: 800 steps (24800 bits), sample reconstruction not yet
+[    273 s]   BATCH total=1200 time 189
+[    273 s] lifting: 1200 steps (37200 bits), sample reconstruction not yet
+[    317 s]   BATCH total=1600 time 232
+[    317 s] lifting: 1600 steps (49600 bits), sample reconstruction not yet
+[    361 s]   BATCH total=2000 time 276
+[    361 s] lifting: 2000 steps (62000 bits), sample reconstruction not yet
+[    405 s]   BATCH total=2400 time 320
+[    406 s] lifting: 2400 steps (74400 bits), sample reconstruction not yet
+[    449 s]   BATCH total=2800 time 365
+[    450 s] lifting: 2800 steps (86800 bits), sample reconstruction not yet
+[    493 s]   BATCH total=3200 time 409
+[    495 s] lifting: 3200 steps (99200 bits), sample reconstruction not yet
+[    539 s]   BATCH total=3600 time 454
+[    540 s] lifting: 3600 steps (111600 bits), sample reconstruction not yet
+[    584 s]   BATCH total=4000 time 499
+[    586 s] lifting: 4000 steps (124000 bits), sample reconstruction not yet
+[    630 s]   BATCH total=4400 time 545
+[    631 s] lifting: 4400 steps (136400 bits), sample reconstruction not yet
+[    675 s]   BATCH total=4800 time 590
+[    678 s] lifting: 4800 steps (148800 bits), sample reconstruction not yet
+[    722 s]   BATCH total=5200 time 637
+[    724 s] lifting: 5200 steps (161200 bits), sample reconstruction not yet
+[    767 s]   BATCH total=5600 time 683
+[    772 s] lifting: 5600 steps (173600 bits), sample reconstruction not yet
+[    816 s]   BATCH total=6000 time 731
+[    818 s] lifting: 6000 steps (186000 bits), sample reconstruction not yet
+[    862 s]   BATCH total=6400 time 777
+[    868 s] lifting: 6400 steps (198400 bits), sample reconstruction not yet
+[    911 s]   BATCH total=6800 time 827
+[    916 s] lifting: 6800 steps (210800 bits), sample reconstruction not yet
+[    960 s]   BATCH total=7200 time 875
+[    965 s] lifting: 7200 steps (223200 bits), sample reconstruction not yet
+[   1008 s]   BATCH total=7600 time 924
+[   1014 s] lifting: 7600 steps (235600 bits), sample reconstruction not yet
+[   1057 s]   BATCH total=8000 time 973
+[   1063 s] lifting: 8000 steps (248000 bits), sample reconstruction not yet
+[   1107 s]   BATCH total=8400 time 1023
+[   1113 s] lifting: 8400 steps (260400 bits), sample reconstruction not yet
+[   1157 s]   BATCH total=8800 time 1072
+[   1163 s] lifting: 8800 steps (272800 bits), sample reconstruction found
+[   1371 s] reconstruction after 8800 steps: DEN 133107 bits
+[   1438 s] EXACT CHECK (columns, Python integers): sum NUM_i m_i F_j_i == DEN * (1): True; 14960 rows used; DEN 133107 bits, numerators up to 133160 bits
+[   1440 s] RESULT: CERTIFICATE VERIFIED; written to swarm/M123/scratch/lane/cert/ray132_D22.cert (498.2 MB)
+## certcheck.py
+CERTIFICATE OK: sum NUM * m * F_j = DEN * (1*(0, 0, 0, 0, 0, 0)) over Z with 14960 rows; DEN has 133107 bits; generators recomputed from the residual file (sha256 f75c7748523b1cda...); family: params e; h = 1; g = 3; s = 2; eps = e; guards none; divided none
+## sha256
+9757571755402dd2546a0c0d8b710214912a635c9d53462a2fe463bfe8262bf2  swarm/M123/scratch/lane/cert/ray132_D22.cert
+## size 498239260 bytes

@@ -127,12 +127,40 @@ def column_ints(fout, r, S, idx, P):
     return [int(x) for x in cur[0]]
 
 
-def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cols, cpos):
-    """the lifting with the digits left on disk; chunked reconstruction; a column-by-column exact check."""
+def column_ints_multi(parts, r, idx, P):
+    """y_k over several digit files (segments of one lifting, in order): y = y_0 + P^S_0 (y_1 + P^S_1 (..))."""
+    from flint import fmpz
+    total = None
+    shift = fmpz(1)
+    for path, S in parts:
+        ys = column_ints(path, r, S, idx, P)
+        if total is None:
+            total = [fmpz(y) for y in ys]
+        else:
+            total = [t + shift * y for t, y in zip(total, ys)]
+        shift *= fmpz(P) ** S
+    return [int(t) for t in total]
+
+
+def save_state(work, parts, R, Tpoly, tdesc):
+    import json
+    st = {'parts': [[str(p_), S] for p_, S in parts], 'R_sha': hashlib.sha256(repr(R).encode()).hexdigest(),
+          'target': [[list(m), c] for m, c in Tpoly.items()], 'tdesc': tdesc}
+    tmp = Path(work) / 'state.json.tmp'
+    tmp.write_text(json.dumps(st)); tmp.replace(Path(work) / 'state.json')
+
+
+def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cols, cpos,
+                prev=(), R0=None):
+    """the lifting with the digits left on disk; chunked reconstruction; a column-by-column exact check.
+    prev: the digit files of earlier segments (resumed runs); with --budget the run stops cleanly when the time is
+    up, leaving state.json, the digits and the residual for `--resume`."""
     import math
     sys.path.insert(0, str(M120))
     import maccert
     S, R = 0, None
+    S_prev = sum(S_ for _, S_ in prev)
+    unfinished = False
     try:
         while True:
             proc.stdin.write(f'{args.batch}\n'); proc.stdin.flush()
@@ -142,27 +170,41 @@ def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W
                 with open(fout, 'rb') as fh:
                     hd = array.array('q'); hd.fromfile(fh, 2)
                     R = array.array('q'); R.fromfile(fh, r); R = list(R)
+                if R0 is not None and R != R0:
+                    raise RuntimeError('the resumed run chose other rows than the first one')
             early = total < S + args.batch
             S = total
-            pw = P ** S
+            parts = list(prev) + [(fout, S)]
+            save_state(Path(fout).parent, parts, R, Tpoly, tdesc)
+            pw = P ** (S_prev + S)
             sample = list(range(0, r, max(1, r // 40)))
-            ok = maccert.reconstruct(column_ints(fout, r, S, sample, P), pw)
-            say(f'lifting: {S} steps ({S * 31} bits), sample reconstruction {"found" if ok else "not yet"}')
+            ok = maccert.reconstruct(column_ints_multi(parts, r, sample, P), pw)
+            say(f'lifting: {S_prev + S} steps ({(S_prev + S) * 31} bits), sample reconstruction '
+                f'{"found" if ok else "not yet"}')
             if ok:
                 break
             if early:
                 raise RuntimeError('zero residual but no reconstruction')
+            if args.budget and time.time() - T0 > args.budget:
+                unfinished = True
+                break
     finally:
         try:
             proc.stdin.write('0\n'); proc.stdin.flush()
         except Exception:
             pass
         proc.wait()                                                     # the solver's memory is free from here on
-    return lean_reconstruct(args, fin, fout, r, S, R, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cpos)
+    if unfinished:
+        say(f'UNFINISHED: time budget reached after {S_prev + S} steps; continue with --resume (state.json)')
+        return 4
+    return lean_reconstruct(args, fin, parts, r, S_prev + S, R, P, rows, row, gens, names, W, D, Tpoly, tdesc,
+                            divided, cpos)
 
 
-def lean_reconstruct(args, fin, fout, r, S, R, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cpos):
-    """rational reconstruction from the digit file (S steps), the column check, the certificate."""
+def lean_reconstruct(args, fin, parts, r, S, R, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cpos):
+    """rational reconstruction from the digit files (parts, S steps in all), the column check, the certificate."""
+    if not isinstance(parts, list):
+        parts = [(parts, S)]
     import math
     sys.path.insert(0, str(M120))
     import maccert
@@ -176,7 +218,7 @@ def lean_reconstruct(args, fin, fout, r, S, R, P, rows, row, gens, names, W, D, 
     den = 1
     CH = 2000
     for c0 in range(0, r, CH):
-        for y in column_ints(fout, r, S, range(c0, min(r, c0 + CH)), P):
+        for y in column_ints_multi(parts, r, range(c0, min(r, c0 + CH)), P):
             z = int(fmpz(y) * den % Nf) if den != 1 else y % N
             if z > half:
                 z -= N
@@ -191,16 +233,16 @@ def lean_reconstruct(args, fin, fout, r, S, R, P, rows, row, gens, names, W, D, 
     nums = []
     denf = fmpz(den)
     for c0 in range(0, r, CH):
-        for y in column_ints(fout, r, S, range(c0, min(r, c0 + CH)), P):
+        for y in column_ints_multi(parts, r, range(c0, min(r, c0 + CH)), P):
             z = int(fmpz(y) * denf % Nf)
             if z > half:
                 z -= N
             if abs(z) > bound:
                 say('RESULT: no certificate (a numerator above the bound)'); return 3
             nums.append(z)
-    for f in (fin, fout, Path(str(fout) + '.d')):
-        if f.exists():
-            f.unlink()
+    for f in [fin] + [Path(p_) for p_, _ in parts] + [Path(str(p_) + '.d') for p_, _ in parts]:
+        if Path(f).exists():
+            Path(f).unlink()
     say(f'reconstruction after {S} steps: DEN {den.bit_length()} bits')
     # exact check on every column: sum_i NUM_i * row_{R_i} == DEN * Tpoly
     acc = {}
@@ -259,6 +301,10 @@ def main():
     ap.add_argument('--solve', action='store_true'); ap.add_argument('--batch', type=int, default=200)
     ap.add_argument('--s32', action='store_true', help='32-bit dense block in the probe (ABCD_S32=1)')
     ap.add_argument('--force-wide', action='store_true', help='use lane/dixon_wide.c for the solve (tests)')
+    ap.add_argument('--budget', type=float, default=0, help='--lean: stop the lifting cleanly after this many seconds '
+                    '(state.json, digits and residual stay in OUT.work; continue with --resume)')
+    ap.add_argument('--resume', action='store_true', help='--lean: continue an unfinished lifting (OUT.work/state.json): '
+                    'the solver recomputes the LU and lifts on from the saved residual, into a new digit file')
     ap.add_argument('--finish', action='store_true', help='no probe, no lifting: reconstruct from the digit file '
                     'OUT.work/abcd.out left by an interrupted --lean run (same arguments), check, write')
     ap.add_argument('--lean', action='store_true', help='memory-lean lifting bookkeeping: digits stay on disk, the '
@@ -316,6 +362,38 @@ def main():
         say(f'finish: {r_} unknowns, {S} lifting steps on disk; target 1')
         return lean_reconstruct(args, work / 'abcd.in', fout, r_, S, R, P, rows, row, gens, names, W, D, Tpoly, '1',
                                 divided, cpos)
+    if args.resume:                                                # continue an unfinished lean lifting
+        import json
+        st = json.loads((work / 'state.json').read_text())
+        prev = [(Path(p_), S_) for p_, S_ in st['parts']]
+        Tpoly = {tuple(m): c for m, c in st['target']}
+        with open(prev[0][0], 'rb') as fh:
+            hd = array.array('q'); hd.fromfile(fh, 2)
+            r_ = hd[0]
+            R0 = array.array('q'); R0.fromfile(fh, r_); R0 = list(R0)
+        k = len(prev)
+        fin, fout = work / 'abcd.in', work / f'abcd_{k}.out'
+        exe = work / 'dixon_wide'
+        subprocess.run(['cc', '-O3', '-march=native', '-fopenmp', str(HERE / 'dixon_wide.c'), '-o', str(exe)], check=True)
+        senv = dict(__import__('os').environ)
+        if args.s32:
+            senv['ABCD_S32'] = '1'
+        say(f'resume: {r_} unknowns, {sum(S_ for _, S_ in prev)} steps done in {k} segment(s); segment {k} -> {fout}')
+        proc = subprocess.Popen([str(exe), str(fin), str(fout), str(args.threads), 'resume', str(prev[-1][0]) + '.d'],
+                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=senv)
+
+        def wait_for(word):
+            while True:
+                ln = proc.stdout.readline()
+                if not ln:
+                    raise RuntimeError('dixon ended early')
+                if ln.startswith('FAIL'):
+                    raise RuntimeError(ln.strip())
+                if ln.startswith(word):
+                    say('  ' + ln.strip()); return ln
+        wait_for('READY')
+        return lean_finish(args, proc, wait_for, fin, fout, r_, P, rows, row, gens, names, W, D, Tpoly, st['tdesc'],
+                           divided, cols, cpos, prev=prev, R0=R0)
     exe = work / 'dixon_abcd'
     subprocess.run(['cc', '-O3', '-march=native', '-fopenmp', str(M120 / 'dixon_abcd.c'), '-o', str(exe)], check=True)
     # 2. probe
