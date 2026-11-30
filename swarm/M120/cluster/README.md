@@ -362,3 +362,40 @@ are 8 and 2.8 times smaller). Cancel LUCERT20B when LUCERT18 or LUCERT19 ends wi
 The log shows `PROBE pivot N at dense column C of 332767 time T` every 10000 pivots: the rate tells early whether
 the 48 h suffice.
 
+## MODELA, MODELB, LUPROBE21 (requested 21:05; after LUCERT18 said K_18 = 0)
+
+Why: the universal degree at stage 17 is at least 19, and small models say the gap between the line degree and the
+universal degree is about 3: with all t_{k,1} set to 0 the lines have forms at degree 14 and the universal ideal
+first at 17 (stage 15 and stage 17 alike; workstation); with t_{2,1} = t_{3,1} = 0 (stage 15) the lines have forms
+at 15-16 and the universal ideal none up to 17. For the real system (lines: 18) this points to 21.
+A model = the real ideal plus some variables; its ideal CONTAINS the real one, so `K_D = 0` for a model implies
+`K_D = 0` for the real universal ideal (mod p).
+
+```bash
+# MODELA (stage 17, t2 = t3 = 0): 32 cores, 380 GB, 48 h          [dense block 277.6 GB at degree 21]
+swarm/M120/lane/model_probe.sh ../out/M120/MODELA swarm/M120/lane/raw_m7.json t2j1,t3j1 17 21 32
+# MODELB (stage 15, t2 = t3 = 0): 32 cores, 380 GB, 48 h
+swarm/M120/lane/model_probe.sh ../out/M120/MODELB swarm/M120/lane/raw29.json t2j1,t3j1 18 21 32
+# LUPROBE21 (the real universal ideal at degree 21, probe only): 32 cores, 1300 GB (a 1.5 TB node), 48 h
+#   submit with --dependency=afterok:<MODELA>  (MODELA exits 0 only if the model has a form at some degree <= 21)
+mkdir -p ../out/M120/LUPROBE21 && python3 swarm/M120/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21 --raw swarm/M120/lane/raw_m7.json --threads 32 --probe-only 2>&1 | tee ../out/M120/LUPROBE21/lucert.log
+```
+
+All three need a checkout at commit b0c2fce or later (blocked elimination), python3, `cc` with OpenMP; no Singular.
+- `model_probe.sh` probes D = 17 (18) .. 21 and stops at the first degree with a form. Last line and exit status:
+  `MODEL: a form at degree D` (0), `MODEL: K_D = 0 for D = ..21` (1), `MODEL: the probe at degree D failed` (2: not
+  a result). Reading: every `RESULT: K_D = 0 at degree D` of MODELA holds for the real stage-17 universal ideal
+  too; the first degree with a form is a LOWER bound for the real universal degree. MODELB the same for the real
+  stage-15 ideal.
+- LUPROBE21: dense block 314921 x 510127 = 1196.9 GB per parity (`luprobe.py --sizes`); by memory traffic about
+  20 h per parity with the blocked elimination (the log prints `PROBE pivot N .. time T` every 10000 pivots).
+  Parity 1 first (in the models the forms kappa^a g^3 times r2 have parity 1). Endings:
+  `K_D: dimension N (..); .. target chosen: k^A*b^I*g^C*r2 (degree 21, parity p)`: mod p (CLAIM) that monomial times
+  r2 lies in the universal stage-17 ideal at degree 21: the first target of (ii-a) then holds at every (h0, g0)
+  with g0 != 0 (h0 != 0 if I > 0) mod p, with NO exceptional set, and the exact proof is one certificate of that
+  size (`maccert.py univ 21 "<target>" .. --cols ..`; its LU block is about 660 GB and the lifting takes days:
+  it needs checkpoints or 32-bit storage first, see result.md "Ideas");
+  `RESULT: K_D = 0 at degree 21`: the universal degree is 22 or more: out of reach of this route.
+  Cancel LUPROBE21 if LUCERT19 or LUCERT20B ends with `CERTIFICATE OK`, or finds `K_D` of positive dimension
+  (then the universal degree is 19 or 20), or if MODELA ends with `MODEL: K_D = 0 for D = 17..21`.
+
