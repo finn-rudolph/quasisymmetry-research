@@ -1,0 +1,17 @@
+cluster_out.py copy of job 31008779 (request M120/LUCERT20), 11-29 20:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31008779|M120-lucert20|mit_preemptable|CANCELLED by <uid>|0:0|00:00:00|2-00:00:00|None|2026-11-29T20:31:37|1|None assigned|0|760G||~/orcd/scratch/orch/mhd_m120_lucert|~/orcd/scratch/orch/mhd_m120_lucert/../out/M120/LUCERT20/slurm-%j.out
+
+== Slurm log slurm-31008779.out (1295 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_lucert/../out/M120/LUCERT20/slurm-31008779.out
+host node2436 job 31008779 restart 0 start 2026-11-29T20:18:38-05:00 checkout f21224c7: mkdir -p ../out/M120/LUCERT20 && python3 swarm/M120/lane/lucert_auto.py univ 20 ../out/M120/LUCERT20 --raw swarm/M120/lane/raw_m7.json --threads 32 2>&1 | tee ../out/M120/LUCERT20/lucert.log
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_lucert/swarm/M120/lane/luprobe.py univ 20 ../out/M120/LUCERT20/forms_D20_p1.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/LUCERT20/work_probe_D20 --cols ../out/M120/LUCERT20/cols_D20
+[      1 s] univ, zero (), extra (), system raw_m7.json: 26 variables, 47 generators, degree 20, multiplier r2, prime 2147483647
+[     41 s] parity 1: abcd probe: 306507 rows, 460035 columns (90 target columns), 127268 triangular pivot rows; dense block 179239 x 332767 = 444.4 GB
+[     44 s]   READ N=306507 r=460035 r1=127268 r2=332767 p=2147483647 nnz=68407084 time 3
+[     57 s]   SCHUR 179239 x 332767 time 16
+[    398 s]   PROBE pivot 10000 at dense column 62467 of 332767 time 341
+[2026-11-29T20:26:37.518] error: *** JOB 31008779 ON node2436 CANCELLED AT 2026-11-29T20:26:37 DUE TO PREEMPTION ***
+
