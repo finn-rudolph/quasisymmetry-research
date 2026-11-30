@@ -126,8 +126,8 @@ c237dd595a9f32626defc5919a22f269e86026033cd7b0cf94f719fa50ec0be6; checker's line
 
 **Theorem A''' (whole plane, a sub-family of jets).** Let (h0, g0) be real or complex with g0 != 0 and chi in
 J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = t_{4,1} = t_{5,1} = t_{6,1} = 0. Then nr2 = 0.
-Identity in Z[kappa, b, g, 14 unknowns] (the 29 polynomials of raw29.json with t_2 = .. = t_6 = 0; the 28 that do
-not vanish, homogenised with kappa): DEN * kappa^2 g^13 r_2 = sum of 15893 terms NUM_i m_i F_{j_i}, DEN of 19079
+Identity in Z[kappa, b, g, 14 unknowns] (the 29 polynomials of raw29.json with t_2 = .. = t_6 = 0, all of
+them non-zero, homogenised with kappa): DEN * kappa^2 g^13 r_2 = sum of 15893 terms NUM_i m_i F_{j_i}, DEN of 19079
 bits, weighted degree 17. At kappa = 1: g^13 r_2 lies in the ideal (f_1, .., f_29, t_2, .., t_6) of
 Q[b, g, unknowns]; no exceptional set in (h0, g0).
 Certificate `swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert` (77 MB, not in git), sha256
