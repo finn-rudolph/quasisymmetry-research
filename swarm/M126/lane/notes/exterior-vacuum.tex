@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\B}{\mathbf B}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\V}{\mathbf V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\title{An exterior vacuum obstruction to exact quasisymmetry}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Add the following hypothesis to the elliptic-axis statement in \texttt{theorem.txt}.
+The field $\B$ on a tube about $\Gamma$ extends as a curl-free, divergence-free
+field to a connected open set $D\subset\RR^3$ containing both that tube and
+all of $\{|x|>R_0\}$ for some $R_0$. Suppose $|\B(x)|\to0$ as $|x|\to\infty$.
+Then the pair $(\B,\uu)$ in that statement does not exist.
+The witness and the flux tori are required only in the original tube.
+The axis may be nonplanar, and the proof permits any stellarator symmetry
+or none.
+\end{theorem}
+
+This hypothesis applies to the free-space Biot--Savart field of finitely
+many bounded, disjoint closed coil filaments. Their complement is connected
+and their field decays. It also applies to bounded current-carrying bodies
+when the magnetic axis is in the unbounded connected vacuum component.
+A closed current sheet completely enclosing the tube can disconnect it
+from the exterior. This is why the exterior condition is additional
+information about a locally prescribed vacuum field.
+For a discrete-coil model used in stellarator design, see
+\href{https://pubmed.ncbi.nlm.nih.gov/35316138/}{Wechsung et al.}
+
+One may equivalently assume finite magnetic energy on the far exterior,
+$\int_{|x|>R_1}|\B|^2\,\dd x<\infty$ for some $R_1>R_0$. The mean-value
+inequality for the subharmonic function $|\B|^2$ on a ball of radius
+$|x|/2$ about $x$ gives uniform decay from this energy condition.
+Conversely the exterior estimate $|\B|=O(|x|^{-2})$ proved below gives
+finite exterior energy. This imposes no energy condition at the coils.
+
+\section*{The quantity that continues through the vacuum}
+
+Define on $D$
+\[
+  F=|\B|^2,\qquad G=\B\cdot\nabla F,\qquad
+  \V=\nabla F\times\nabla G,\qquad W=\B\cdot\V.
+\]
+All four are real analytic, since each Cartesian component of $\B$ is
+harmonic. Near the axis put $\beta=\B\cdot\dd x$. Cartan's formula gives
+$\mathcal L_{\uu}\beta=0$ since $\dd\beta=0$ and $\beta(\uu)=1$.
+As $[\uu,\B]=0$, this implies $\uu(F)=\uu(G)=0$.
+On $\Gamma$, $\uu=\B/F$ and hence $|\B|=b$ is constant there.
+With $T$ the unit tangent oriented by $\B$, curl-freeness gives
+$\nabla F=2D_{\B}\B=2b^2T'$ on $\Gamma$, with prime denoting arclength
+derivative. Since $\uu$ transports $\dd F$, a zero of this covector on the
+axis would give $T'=0$ on the whole closed curve. Thus $\nabla F$ is a
+nonzero normal vector along the axis.
+
+Put $Z=\B\times\nabla F$ and $A=\nabla^2\psi$ there. Differentiating
+$G=(\B\times\nabla\psi)(F)$ on $\Gamma$ gives
+\[
+ W=\dd G(Z)=-A(Z,Z)\ne0.
+\]
+Indeed, $\B\times\nabla\psi=\B-F\uu$ vanishes on the axis, and $Z$ is a
+nonzero normal vector. Consequently $\V=W\uu$ on a smaller tube, by
+$\uu(F)=\uu(G)=0$ and $\B\cdot\uu=1$. Both $\V$ and $\uu$ are
+divergence-free, so $\V(W)=0$ there. The analytic identity theorem gives
+\begin{equation}
+ \V(W)=0\quad\text{on }D. \label{eq:transport}
+\end{equation}
+Also $\V(F)=0$ everywhere by construction. On any region with a
+single-valued magnetic potential $\chi$, one has $\V(\chi)=W$.
+Thus $\chi$ changes at a constant rate along each trajectory of $\V$.
+
+\paragraph{The short proof when one enclosing sphere has no nulls.}
+Suppose $m=\min_{|x|=R}F>0$ for some $R>R_0$. The exterior of that sphere
+is simply connected, so it has a single-valued potential $\chi$.
+For $0<f<m$, the portion of $\{F=f\}$ outside the sphere is a compact
+subset of the open exterior, by decay at infinity. Each trajectory of
+$\V$ starting there is complete and stays in this set. Its potential is
+bounded, so its constant rate $W$ must vanish. The exterior points with
+$0<F<m$ include a nonempty open set by decay and unique continuation.
+Hence $W$ vanishes throughout $D$, contrary to its value on the axis.
+
+\section*{The proof allowing arbitrary exterior magnetic nulls}
+
+\paragraph{The exterior potential.}
+The potential can be normalized so that $\chi=O(|x|^{-1})$.
+Here is a justification under the stated decay assumption. For each
+component of $\B$, exterior comparison with $\pm C/|x|$ gives
+$B_i=O(|x|^{-1})$ by the maximum principle. Under inversion
+$I(y)=y/|y|^2$, the Kelvin transforms $b_i(y)=B_i(I(y))/|y|$ are
+bounded harmonic functions with removable singularities at $0$. Write
+$a=(b_i(0))$. The fields $r\B(rx)$ tend locally uniformly away from zero
+to $a/|x|$. Each rescaled field is curl-free, hence the limit is curl-free
+in distributions. This forces $a=0$. Bounded first derivatives of $b_i$
+now give $|\B|=O(|x|^{-2})$. Integrating along rays gives limits for
+$\chi$ with a uniform $O(|x|^{-1})$ error. Paths on large spheres of
+length at most $\pi |x|$ show the limits are the same in all directions.
+Subtract this common limit.
+
+\paragraph{A bound on an enclosing sphere.}
+The scalar Kelvin transform $h(y)=\chi(I(y))/|y|$ also extends harmonically
+through $0$. The function
+\[
+ f(y)=|y|^2 h(y)^2
+\]
+is real analytic near zero with $f(0)=0$. Apply the real analytic
+\href{https://arxiv.org/abs/1708.09775}{\L{}ojasiewicz gradient inequality}
+there to obtain $|f|^\theta\le A|\nabla f|$ for some $1/2\le\theta<1$.
+For $x=I(y)$ on any sufficiently large fixed sphere $|x|=R$, conformality
+of inversion gives $|\nabla_y f|=2R^2|\chi(x)|\,|\B(x)|$.
+Dividing where $\chi\ne0$ and using boundedness of $|\chi|^{2-2\theta}$
+on this sphere gives a finite $C_R>0$ such that
+\begin{equation}
+ |\chi|\le C_R|\B| \qquad (|x|=R). \label{eq:barrier}
+\end{equation}
+At $\chi=0$ this estimate holds directly.
+
+\paragraph{The same bound must fail farther out.}
+Let $M(r)=\max_{|x|=r}|\chi(x)|$. By the maximum principle and decay,
+$M(r)=\sup_{|x|\ge r}|\chi(x)|$.
+There exist $k\ge1$ and $c>0$ such that $M(r)\ge c r^{-k}$ for $r\ge R$.
+To see this, test $\chi$ on one sphere against a real spherical harmonic
+$Y_\ell$ with nonzero integral pairing. Such a test exists by completeness
+since the trace cannot be identically zero. The single moment
+$a(r)=\int_{S^2}\chi(r\omega)Y_\ell(\omega)\,\dd\omega$ satisfies
+\[
+ (r^2 a')'=\ell(\ell+1)a
+\]
+by harmonicity and integration by parts on $S^2$. Its decaying solution
+is a nonzero constant times $r^{-\ell-1}$. Take $k=\ell+1$.
+
+For arbitrarily large dyadic radii $r$ we have
+$M(r/2)\le2^{k+1}M(r)$, since eventual failure would contradict this
+power-law lower bound by iteration. At a point $p$ attaining $M(r)$,
+the interior gradient estimate for harmonic functions on the ball of
+radius $r/2$ about $p$ gives
+\[
+ |\B(p)|\le C r^{-1}M(r/2)\le C2^{k+1} r^{-1}|\chi(p)|.
+\]
+For $r$ large the strict inequality $|\chi(p)|>C_R|\B(p)|$ follows.
+It holds on an open set. The additional condition $F>0$ leaves a
+nonempty open subset $U$, since $\B$ cannot vanish on an open set.
+
+\paragraph{Trapping an orbit.}
+Suppose $W(p)\ne0$ at some $p\in U$. Follow either $\V$ or $-\V$
+in the direction that increases $|\chi|$. By \eqref{eq:transport},
+$|\chi|$ grows at the fixed positive rate $|W(p)|$, and $F$ stays equal
+to $F(p)>0$. The trajectory cannot approach the sphere in \eqref{eq:barrier},
+since $|\chi|$ started strictly above $C_R\sqrt{F(p)}$. It cannot escape
+to infinity, since $F$ tends to zero. It therefore stays in a compact
+subset of the open exterior, and the smooth flow continues for all forward
+time. The potential is bounded on that compact set, a contradiction.
+This proves $W=0$ on $U$. Analytic continuation through $D$ contradicts
+$W\ne0$ on $\Gamma$, proving the theorem.
+
+\section*{An alternative for a design specified only near the axis}
+There is also a restriction on the permitted elongation of the innermost
+flux surfaces that uses no exterior data. Write $\kappa_{\max}$ and
+$\kappa_{\min}$ for the extreme curvatures of $\Gamma$ and $e(s)\ge1$
+for the major-to-minor semiaxis ratio of the ellipse defined by the
+definite normal flux Hessian. Then any candidate satisfies
+\begin{equation}
+ \max_{\Gamma} e\ \ge\ \frac{\kappa_{\max}}{\kappa_{\min}}.
+ \label{eq:elongation}
+\end{equation}
+Indeed, on the normal planes normalize $A$ to the positive form
+$E=\pm A/\sqrt{\det A}$ of determinant one. The flow of $\uu$ preserves
+the normal planes $\ker\beta$ and their Euclidean area, since it preserves
+$\B$, volume, and the on-axis strength $b$. It preserves $A$ because
+$\uu(\psi)=0$ and $\dd\psi=0$ on $\Gamma$, so it preserves $E$.
+It also transports $Z$, since contraction of $Z$ with the volume form is
+$\beta\wedge\dd F$. With $m$ the Frenet binormal, $Z=2b^3\kappa m$.
+Hence $q=\kappa^2 E(m,m)$ is constant. The eigenvalues of $E$ are
+$e$ and $1/e$. Using these bounds on $E(m,m)$ at the points of maximum
+and minimum curvature proves \eqref{eq:elongation}. In particular a design
+cap $e\le e_{\mathrm{cap}}<\kappa_{\max}/\kappa_{\min}$ rules out exact
+quasisymmetry on that axis even in the purely local problem.
+
+\end{document}

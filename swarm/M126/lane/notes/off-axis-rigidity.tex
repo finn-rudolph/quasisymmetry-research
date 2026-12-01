@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\B}{\mathbf B}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\V}{\mathbf V}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\sgntr}{\operatorname{tr}}
+\newcommand{\jet}{J}
+\title{An off-axis rigidity theorem for quasisymmetric vacuum fields}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{thm:main}
+There is a nonzero polynomial $P\in\QQ[z_1,\ldots,z_{100}]$ with the following property.
+Suppose a pair as in \texttt{theorem.txt} exists. In a sufficiently small tube about
+its axis, take a segment of any magnetic field line on which a Cartesian coordinate
+$x$ is a regular parameter. Its other Cartesian coordinate $y$ satisfies
+\begin{equation}
+ P\big(y'(x),y''(x),\ldots,y^{(100)}(x)\big)=0.
+ \label{eq:graph}
+\end{equation}
+The polynomial is independent of the field, the axis and the Cartesian frame.
+In particular, the condition holds on the axis itself.
+\end{theorem}
+
+This proves nonexistence for a $C^{100}$-open dense set of half-turn-reversible
+analytic embedded curves. It also excludes specific closed trigonometric curves
+whose torsion is strictly negative everywhere. The proof first derives exact
+differential equations on the open tube and then restricts their consequences to
+the axis. The polynomial is obtained by algebraic dependence. Its coefficients
+are not evaluated here.
+
+\section{Two scalar equations and their regular points}
+
+Write $\beta=\B\cdot\dd x$, and locally $\beta=\dd\chi$. The potential is harmonic.
+Set
+\[
+ F=|\B|^2,\qquad G=\B(F),\qquad H=\B(G),\qquad
+ \V=\nabla F\times\nabla G,\quad W=\V\cdot\B,\quad \Z=\B\times\nabla F.
+\]
+Here $X(f)$ is differentiation along $X$. Cartan's formula gives
+$\mathcal L_{\uu}\beta=0$ since $\beta(\uu)=1$ and $\dd\beta=0$.
+The commutator $[\uu,\B]=0$ now gives $\uu(F)=\uu(G)=\uu(H)=0$.
+On the axis, $\uu=\B/F$, so $|\B|=b$ is constant there.
+The curl-free identity $\nabla F=2D_{\B}\B$ gives $\nabla F=2b^2T'$
+on the axis, with $T$ the unit tangent and the prime an arclength derivative.
+The invariant covector $\dd F$ cannot vanish at one axis point without vanishing
+around the whole orbit, which would give a straight closed curve.
+
+The identities $\B\times\nabla\psi=\B-F\uu$ and
+$G=(\B-F\uu)(F)$ give, on differentiating on the axis,
+\[
+ \dd G(v)=-\nabla^2\psi(\Z,v).
+\]
+Here $\Z$ is a nonzero normal vector, so definiteness gives
+$W=\dd G(\Z)\ne0$. Shrink the tube so $W$ never vanishes.
+The three conditions $\uu(F)=\uu(G)=0$, $\beta(\uu)=1$ now give
+$\uu=\V/W$. Since $\operatorname{div}\V=0$, the two scalar equations
+\begin{equation}
+ D(\chi):=\V(H)=0,\qquad E(\chi):=\V(W)=0
+ \label{eq:DE}
+\end{equation}
+follow. These are autonomous differential polynomials of order four in $\chi$
+with integer coefficients.
+
+We will work first at points satisfying all three conditions
+\begin{equation}
+ \B\not\parallel\uu,\qquad S:=\sym\nabla\uu\ne0,\qquad
+ \nabla^2\chi|_{\B^\perp}\ \hbox{is not a scalar multiple of the metric}.
+ \label{eq:regular}
+\end{equation}
+They form an open dense set in a sufficiently small tube. For the first
+condition, the definite normal Hessian isolates the critical curve of $\psi$
+by the implicit function theorem. For the second, $\uu=\V/W$ is real analytic.
+If $S$ vanished on an open set, it would vanish throughout the connected tube,
+making $\uu=a+\omega\times x$ a Euclidean Killing field. Its nonstationary
+closed axis orbit requires $a\cdot\omega=0$ and $\omega\ne0$, by taking its
+velocity component along $\omega$. Then $\uu\cdot\operatorname{curl}\uu=0$.
+At the axis this implies $\Delta\psi=-\B\cdot\operatorname{curl}\uu=0$.
+But the tangent is in the kernel of $\nabla^2\psi$, and the definite normal
+Hessian has nonzero trace.
+
+For the third condition consider the leaves $\chi=\mathrm{constant}$. Their
+shape operator, up to the choice of sign, is the restriction of $\nabla^2\chi$
+to $\B^\perp$ divided by $|\B|$. A patch that is umbilic everywhere on every
+leaf has mean curvature constant along each leaf by the Codazzi equation
+(if the shape operator is $\lambda I$, Codazzi gives
+$X(\lambda)Y=Y(\lambda)X$ for tangent $X,Y$). Yet the trace of the shape
+operator, with the convention $\operatorname{div}(\B/|\B|)$, is
+$-G/(2F^{3/2})$. The differentials of $F$ and $G$ restricted to each leaf
+are independent because $W\ne0$. Thus that trace cannot be constant on a leaf
+patch. This proves the density claim.
+
+\section{How the vacuum equation determines the higher derivatives}
+
+For a differential polynomial $R$ let $R'_\chi$ denote its linearization
+at $\chi$. The principal symbol is the polynomial obtained from the
+highest-order part by replacing each $\partial_j$ by $\xi_j$, without
+factors of $i$. We use the complex bilinear extension of the Euclidean
+dot product. At a point satisfying \eqref{eq:regular}, the principal symbols
+of $D'_\chi$ and $E'_\chi$ are respectively
+\begin{align}
+ d(\xi)&=2(\V\cdot\xi)(\B\cdot\xi)^3,\label{eq:d}\\
+ e(\xi)&=2(\V\cdot\xi)(\Z\cdot\xi)(\B\cdot\xi)^2.\label{eq:e}
+\end{align}
+Indeed, varying $F$ in a potential direction $v$ gives $2\B(v)$.
+The highest-order variation of $G$ has symbol $2(\B\cdot\xi)^2$, and that of
+$H$ has symbol $2(\B\cdot\xi)^3$. The highest-order variation of $W$
+comes from $\Z\cdot\nabla(\delta G)$. Applying $\V$ gives the displayed
+symbols since varying $\V$ itself uses at most three derivatives of $v$.
+
+Use the following operation on the \emph{nonlinear} equations:
+\[
+ \mathcal C(R)(\chi)=\Delta(R(\chi))-R'_\chi(\Delta\chi).
+\]
+If $R$ has order $m$, all derivatives of order $m+2$ cancel by the chain
+rule. Thus $\mathcal C(R)$ has order at most $m+1$. It has rational polynomial
+coefficients whenever $R$ does. On a harmonic solution of $R=0$ it vanishes.
+At a harmonic potential its linearization is exactly $[\Delta,R'_\chi]$.
+Consequently, if $r(x,\xi)$ is the order-$m$ symbol of $R'_\chi$, the
+order-$(m+1)$ symbol of $\mathcal C(R)'_\chi$ is
+$2(\xi\cdot\partial_x)r(x,\xi)$ with $\xi$ held fixed.
+
+\begin{lemma}
+At a point satisfying \eqref{eq:regular}, the degree-ten symbols obtained
+by differentiating the four equations
+\[
+ \Delta\chi=0,\qquad D(\chi)=0,\qquad \mathcal C(D)(\chi)=0,\qquad
+ \mathcal C^2(E)(\chi)=0
+\]
+span the entire space of homogeneous polynomials of degree ten in three variables.
+The respective numbers of differentiations are eight, six, five, and four.
+\end{lemma}
+
+\begin{proof}
+On the complex null conic $\xi\cdot\xi=0$ in the projective plane, the
+zeros of $d$ are two points perpendicular to $\B$ and two perpendicular to
+$\uu$. These pairs are disjoint since perpendicularity to the two independent
+real vectors would make $\xi$ a complex multiple of their real cross product.
+For any nonzero real vector $b$, a nonzero complex null vector orthogonal to
+$b$ is proportional to $v+iw$ for an orthonormal frame $v,w$ of $b^\perp$.
+In particular, a real symmetric form $A$ has $A(\xi,\xi)=0$ there precisely
+when $A|_{b^\perp}$ is scalar.
+
+At a zero perpendicular to $\B$, the derivative of $\B\cdot\xi$ along
+$\xi$ is $\nabla^2\chi(\xi,\xi)\ne0$. Both $\V\cdot\xi$ and $\Z\cdot\xi$
+are nonzero, the latter since $\Z$ is a real nonzero vector in $\B^\perp$.
+The double factor in \eqref{eq:e} therefore gives
+$(\xi\cdot\partial_x)^2 e\ne0$ there. The first derivative of $d$ vanishes
+there because of its triple factor.
+
+At a zero perpendicular to $\uu$, the derivative of $\V\cdot\xi$ along $\xi$
+is $W S(\xi,\xi)$. To see that this is nonzero, note
+$S\B=0$, since $\mathcal L_{\uu}\beta=0$ and $[\uu,\B]=0$ give
+$(\mathcal L_{\uu}g)(\B,\cdot)=0$ for the Euclidean metric $g$.
+Also $\sgntr S=0$ by incompressibility. Hence the nonzero form $S$
+has signature $(+, -, 0)$ and kernel $\RR\B$. Projection along $\B$ maps
+$\uu^\perp$ isomorphically onto $\B^\perp$ because $\uu\cdot\B=1$.
+The restriction of $S$ to $\uu^\perp$ therefore has both signs and cannot
+be scalar. Thus $(\xi\cdot\partial_x)d\ne0$ at each of these two zeros.
+
+Write $c_5,c_6$ for the symbols of $\mathcal C(D)'_\chi$ and
+$\mathcal C^2(E)'_\chi$. A real linear form $\ell$ can be chosen so
+$q_6=c_6+\ell c_5$ is nonzero at all four points. Indeed, at the
+$\B$-pair $c_6\ne0$ and $c_5=0$; the remaining two points exclude only
+proper affine subsets of the coefficients of $\ell$.
+
+Parametrize the null conic by
+$\xi=(s^2-t^2,i(s^2+t^2),2st)$. Restrictions of ternary forms of degree
+$k$ give all binary forms of degree $2k$, since the coordinate functions
+span $s^2,st,t^2$. The kernel consists of multiples of $\xi\cdot\xi$,
+as also follows by comparing dimensions. The restrictions of $d$ and $q_6$
+are coprime binary forms of degrees eight and twelve. Their multiples of
+degree twenty span all degree-twenty forms: the two spaces have dimensions
+$13$ and $9$ and their intersection is the one-dimensional span of the product.
+Lifting back to ternary forms, all forms of degree ten are generated in that
+degree by $\xi\cdot\xi,d,c_5,c_6$. These are exactly symbols of the asserted
+differentiated equations and their linear combinations.
+\end{proof}
+
+Each of the differentiated equations in the lemma is affine linear in the
+order-ten derivatives. Indeed, differentiating a differential polynomial of
+order $m$ a positive $10-m$ times puts all these differentiations on a
+single order-$m$ derivative in any term involving an order-ten derivative.
+All remaining coefficients and terms are rational polynomials in derivatives
+of orders one through nine. By the lemma the coefficient matrix has full
+column rank. On each patch where a maximal square minor is nonzero, Cramer's
+rule expresses all order-ten derivatives as rational functions of the lower
+ones. The four original equations and their derivatives were used for this
+matrix, so no choice of $\ell$ enters its coefficients.
+
+The order-$k$ derivatives of a harmonic function have $2k+1$ independent
+components. For example, use $\chi_{zz}=-\chi_{xx}-\chi_{yy}$ to keep only
+components with zero or one $z$-index. Let $\jet$ be this list for
+$1\le k\le9$, of length $\sum_{k=1}^9(2k+1)=99$. On a patch specified
+by a minor, the result gives three autonomous systems
+\begin{equation}
+ \partial_i\jet=R_i(\jet),\qquad i=1,2,3,
+ \label{eq:system}
+\end{equation}
+where each $R_i$ is rational over $\QQ$. In particular, at such a point the
+derivatives through order nine determine the local field of any candidate.
+On straight paths \eqref{eq:system} is an ordinary differential equation
+with smooth right-hand side where the minor is nonzero, so ordinary uniqueness
+suffices.
+
+\section{Passing the constraint to magnetic lines}
+
+Choose Cartesian coordinates $(x,y,z)$ with $B_x\ne0$ on the patch.
+The slope of a magnetic line is $y'=B_y/B_x$. Differentiation of a rational
+function $f(\jet)$ with respect to $x$ along this line acts as
+\[
+  \mathcal D f
+  =\sum_i \frac{B_i}{B_x} R_i(\jet)\cdot\partial_{\jet}f .
+\]
+All the quantities $y',\ldots,y^{(100)}$ on the patch are therefore
+rational functions over $\QQ$ in the same 99 variables. Any 100 elements
+of the rational function field in 99 indeterminates are algebraically
+dependent over $\QQ$. This supplies a nonzero polynomial relation for this
+minor, uniformly for every solution on which the minor is nonzero.
+There are only finitely many minors of this fixed matrix. Discard those
+identically zero after the harmonic trace relations, and multiply the
+nonzero polynomial relations for the others. Their product $P$ is nonzero.
+If there are no such minors, no candidate exists and the theorem is vacuous.
+
+At points with $B_x\ne0$, all the actual graph derivatives are continuous
+functions of the ambient field and its derivatives: start with $B_y/B_x$
+and apply $(\B\cdot\nabla)/B_x$ repeatedly. Thus \eqref{eq:graph}, already
+proved on an open dense subset, holds everywhere $B_x\ne0$, including on
+the core where the minors may vanish. Repeating the construction in any
+orthonormal Cartesian frame uses the same polynomial equations with the
+same coefficients. This proves Theorem~\ref{thm:main}.
+
+\section{Which axes this excludes}
+
+Put the half-turn axis on the $x$-axis and parametrize a reversible embedding
+so that $\gamma(-t)=\sigma\gamma(t)$. Then $x(t)$ is even and $y(t),z(t)$
+are odd. The distinct fixed points at $t=0,\pi$ lie at distinct values of $x$,
+so one can choose $0<t_0<\pi$ with $x'(t_0)\ne0$. The 100 derivatives
+in \eqref{eq:graph} at $t_0$ vary continuously in the $C^{100}$ topology.
+They can also be varied independently by perturbing $y(t)$ by
+\[
+ \sin t\sum_{j=1}^{100} a_j(\cos t-\cos t_0)^j .
+\]
+In increasing derivative order the map from the $a_j$ to the changes in these
+derivatives is triangular. Its $j$-th diagonal entry is
+$j!\sin t_0(-\sin t_0/x'(t_0))^j\ne0$ by the product and chain rules.
+The zero set of a nonzero polynomial has empty interior. Arbitrarily small
+such perturbations therefore violate \eqref{eq:graph} while preserving the
+half-turn, embeddedness and analyticity. Violation at any one regular point
+is open. This proves the asserted open-dense statement in the space of
+reversible analytic embeddings with its relative $C^{100}$ topology.
+
+Here is an explicit excluded family on the nonplanar side of the torsion
+obstruction. Let $p_j$ be the $j$-th prime, set $v=\cos t$ and
+$A(v)=1+(4v^3-3v)/3$, and take
+\[
+ \gamma_\epsilon(t)=
+ \left(vA(v),\
+  \sin t\left[A(v)+\epsilon\sum_{j=1}^{100} e^{\sqrt{p_j}} v^j\right],\
+  \tfrac13\sin 3t\right)
+\]
+for sufficiently small nonzero rational $\epsilon$. At $\epsilon=0$ the
+curve is embedded and has strictly negative torsion. Indeed its cylindrical
+radius is positive, its azimuth is $t$, and its Frenet determinant multiplied
+by nine is $-297+126c+114c^2-8c^3\le-49$ for $c=\cos 3t$. Embeddedness
+and strict negativity persist for small $\epsilon$. The half-turn about
+the $x$-axis reverses every curve in the family.
+
+At $t=\pi/2$ we have $v=x=0$ and $\dd x/\dd v=1$. Locally the unperturbed
+graph and $\sin t=\sqrt{1-v^2}$ are algebraic functions of $v$ with rational
+coefficients, and $x=vA(v)$. By differentiation, the first 100 graph
+derivatives at $x=0$ are an invertible affine triangular transformation of
+$(e^{\sqrt{p_1}},\ldots,e^{\sqrt{p_{100}}})$ over the algebraic numbers.
+The $j$-th diagonal entry is $\epsilon j!$. The square roots of distinct
+primes are linearly independent over $\QQ$ (use the independent sign changes
+in the multiquadratic field). Hence the 100 exponentials are algebraically
+independent over the algebraic numbers: a polynomial relation would give a
+linear relation among exponentials of distinct algebraic numbers, contrary to
+the \href{https://arxiv.org/abs/2306.14352}{Lindemann--Weierstrass theorem}.
+The 100 graph derivatives are therefore algebraically independent as well,
+contradicting \eqref{eq:graph}. These curves pass the weighted-torsion test
+and cannot support a field as in \texttt{theorem.txt}.
+
+The remaining question is whether the exceptional curves satisfying the
+differential constraints can carry an exact field on their tubes. Finite
+determination restricts possible solutions, but it allows isolated solutions
+and finite-dimensional families. The argument above does not exclude them.
+
+\end{document}
