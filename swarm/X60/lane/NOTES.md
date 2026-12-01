@@ -1,0 +1,1 @@
+STATUS 09:49 | now: finished result.md and the reproducible checks | since last: all seven attachment comparisons and the loop, trace and geometric identities passed | next: general closed-axis sign remains open

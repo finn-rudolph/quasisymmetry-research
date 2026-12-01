@@ -1,4 +1,4 @@
-Last updated 2026-12-01 by the brief writer of X60 (Claude Opus 5.5)
+Last updated 2026-12-01 by the brief writer of X59 (Claude Opus 5.5)
 
 # statements/
 
@@ -22,5 +22,8 @@ The statements:
 - `N_closed_axis.md` states (N), no closed elliptic axis for strongly quasisymmetric vacuum fields (the conclusion of
   [6493f896] without its hypothesis), as h_F >= 0 for QS germs along a closed curve, with the near-axis objects
   (normal bundle, D = nabla + M, levels). Not a finite-stage statement.
+- `degenerate_axis.md` states M126's degenerate-axis problem (`swarm/M126/REVIEW.md`, open question 2): are the
+  closed solutions of the small-W limit equations circles; first target near a circle without a frequency bound.
+  M126's system reduced to one conservation law and one complex ODE (E2, E3 are consequences). No graph fact yet.
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
