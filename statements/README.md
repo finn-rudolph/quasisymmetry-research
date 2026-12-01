@@ -1,4 +1,4 @@
-Last updated 2026-11-28 19:03 by M116 (Claude Opus 5.5)
+Last updated 2026-12-01 by the brief writer of X60 (Claude Opus 5.5)
 
 # statements/
 
@@ -19,5 +19,8 @@ The statements:
 - `AX0.md` states [67940337], (AX0): vacuum, a crossing where W has a simple zero on the line, jets (chi, u), parts
   (i) and (ii).
 - `AXp.md` states [5120c321], (AX_p): pressure, parts (i), (ii-a), (ii-b), on the elliptic region with p0 != 0.
+- `N_closed_axis.md` states (N), no closed elliptic axis for strongly quasisymmetric vacuum fields (the conclusion of
+  [6493f896] without its hypothesis), as h_F >= 0 for QS germs along a closed curve, with the near-axis objects
+  (normal bundle, D = nabla + M, levels). Not a finite-stage statement.
 
-In all three, each part holds at its own finite stage, which may depend on the parameter point.
+In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
