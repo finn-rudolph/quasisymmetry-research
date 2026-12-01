@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{proposition}{Proposition}
+\newcommand{\B}{\mathbf B}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\diver}{\operatorname{div}}
+\title{A torsion obstruction for an elliptic vacuum magnetic axis}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{proposition}
+Suppose a pair $(\B,\uu)$ satisfies the field, normalization, and elliptic-axis
+hypotheses of \texttt{theorem.txt}. Orient the axis $\Gamma$ by $\B$, and
+use the Frenet convention $T'=\kappa n$, $n'=-\kappa T+\tau m$,
+$m=T\times n$, with primes denoting arclength derivatives. Then $\kappa>0$
+everywhere and
+\begin{equation}
+  \oint_\Gamma \frac{\Delta\psi+2\tau}{\kappa^2}\,\dd s=0 .
+  \label{eq:balance}
+\end{equation}
+In particular, $\oint_\Gamma \tau/\kappa^2\,\dd s\ne0$.
+This excludes planar axes and, more generally, every axis admitting an
+orientation-reversing Euclidean self-isometry. The proposition requires no
+assumption on the symmetry of the fields under a half-turn.
+\end{proposition}
+
+\begin{proof}
+Write $\beta=\B\cdot\dd x$, $F=|\B|^2$, and $G=\B(F)$, where $V(f)$ denotes
+the directional derivative of $f$ along $V$. The one-form $\beta$ is closed.
+Cartan's formula and $\beta(\uu)=1$ give $\mathcal L_{\uu}\beta=0$.
+Since $[\uu,\B]=0$, we have $\uu(F)=\uu(\beta(\B))=0$, and then
+$\uu(G)=0$ as well. Along $\Gamma$, $\uu=\B/F$ traverses the whole curve,
+so $|\B|=b$ there for a positive constant $b$. In particular $T=\B/b$.
+The field is smooth since its Cartesian components are harmonic, and
+the axis is smooth since it is a nonstationary orbit.
+
+In Euclidean space $\nabla F=2D_{\B}\B$ for a curl-free field. Hence
+$\nabla F=2b^2T'$ on $\Gamma$. The flow of $\uu$ preserves $\dd F$.
+If $\dd F$ vanished anywhere on $\Gamma$, it would vanish along all of
+$\Gamma$, making $T$ constant. A regular closed curve cannot have constant
+unit tangent. Thus $\kappa>0$.
+
+We construct two normal vector fields carried around the axis by the flow.
+Put $Z=\B\times\nabla F$ and $A=\nabla^2\psi$. The vector triple product
+and the normalization give
+\[
+  V=\B\times\nabla\psi=\B-F\uu,\qquad G=V(F).
+\]
+On the axis $V=0$ and $\nabla\psi=0$. Differentiating the last identity
+there gives, for any vector $v$,
+\begin{equation}
+  \dd G(v)=\langle\nabla F,\B\times (Av)\rangle=-A(Z,v).
+  \label{eq:elliptic}
+\end{equation}
+The vector $Z$ is normal and nonzero. Definiteness gives $\dd G(Z)\ne0$.
+Since $\beta$ and $\dd F$ are independent and annihilate $Z$, the three
+one-forms $\beta,\dd F,\dd G$ are a coframe on a tube around $\Gamma$.
+
+Define $X$ on this tube by
+\[
+  \beta(X)=0,\qquad \dd F(X)=2b^2,\qquad \dd G(X)=0,
+  \qquad\text{and put}\qquad Y=\frac{Z}{2b^3}.
+\]
+Let $U=b\uu$, which equals $T$ along $\Gamma$. Its flow preserves the
+three one-forms, so it preserves $X$. It also preserves the Euclidean
+volume form $\mu$, and $\iota_Z\mu=\beta\wedge\dd F$, so it preserves $Y$.
+Along $\Gamma$, the definitions therefore give a single-valued moving frame
+\[
+   Y=\kappa m,\qquad X=\frac{n}{\kappa}+a(s)Y,\qquad X\times Y=T
+\]
+for some periodic scalar $a$. As $[U,X]=[U,Y]=0$, the ordinary derivatives
+along the axis satisfy $D_XU=D_sX$ and $D_YU=D_sY$. The circulation of $U$
+in the normal plane is consequently
+\begin{align*}
+  (\curl U)\cdot T
+     &=\langle D_sX,Y\rangle-\langle D_sY,X\rangle\\
+     &=2\tau+\kappa^2 a'(s).
+\end{align*}
+Indeed, the contributions of $a\langle D_sY,Y\rangle$ cancel, and
+$\langle D_s(n/\kappa),\kappa m\rangle=\tau$ while
+$\langle D_s(\kappa m),n/\kappa\rangle=-\tau$.
+On the other hand,
+\[
+  \Delta\psi=\diver(\B\times\uu)=-\B\cdot\curl\uu
+            =-T\cdot\curl U\qquad\text{on }\Gamma.
+\]
+Division by $\kappa^2$ and integration around the closed curve prove
+\eqref{eq:balance}, since $\oint_\Gamma a'\,\dd s=0$.
+
+Differentiating $\nabla\psi=0$ along $\Gamma$ gives $AT=0$.
+Thus $\Delta\psi$ is exactly the trace of the definite normal Hessian,
+and has a strict, constant sign. This proves the nonvanishing assertion.
+Finally, arclength reversal preserves signed torsion, whereas an improper
+Euclidean isometry negates it and preserves $\kappa$ and $\dd s$. If
+such an isometry takes $\Gamma$ to itself, the weighted torsion integral
+must vanish.
+\end{proof}
+
+\paragraph{Axes on a sphere.}
+The obstruction also excludes every axis on a sphere, including nonplanar axes.
+Suppose $|\gamma(s)-c|=R$, and write $e=(\gamma-c)/R$.
+Since $e\cdot T=0$ and $e'=T/R$, differentiation gives
+$e\cdot n=-1/(R\kappa)<0$. Thus
+\[
+  e=-\cos\alpha\, n+\sin\alpha\,m,\qquad
+  \cos\alpha=\frac1{R\kappa},
+\]
+where $\alpha$ has a single-valued periodic branch in
+$(-\pi/2,\pi/2)$. The normal components of $e'=T/R$ in this frame
+give $\alpha'=\tau$. It follows that
+\[
+ \oint_\Gamma \frac{\tau}{\kappa^2}\,\dd s
+   =R^2\oint_\Gamma \cos^2\alpha\,\dd\alpha=0,
+\]
+contradicting the proposition.
+
+\paragraph{The effect of the half-turn.}
+A rotation by $\pi$ in $\R^3$ has determinant $+1$. Even though it reverses
+the orientation of the magnetic axis, it preserves its signed torsion.
+For an explicit example, set
+\[
+ \gamma(t)=
+ \left(\left(1+\tfrac13\cos 3t\right)\cos t,\
+       \left(1+\tfrac13\cos 3t\right)\sin t,\
+       \tfrac13\sin 3t\right),\qquad t\in\R/(2\pi\mathbb Z).
+\]
+Its cylindrical radius is positive and its azimuth is $t$, so $\gamma$ is
+embedded. The half-turn about the $x$-axis takes $\gamma(t)$ to $\gamma(-t)$.
+Writing $c=\cos 3t$, direct differentiation gives
+\[
+  9\det(\gamma',\gamma'',\gamma''')=-297+126c+114c^2-8c^3\le-49 .
+\]
+Here the primes denote $t$-derivatives. It follows that curvature is nonzero
+and torsion is strictly negative everywhere. This is an example of the
+axis geometry only. Constructing a field on its tube is a further condition.
+
+\paragraph{Exact equations on the tube.}
+The coframe above also describes the missing part of the problem.
+Integrating $\beta$ modulo $P=\oint_\Gamma\beta=b\,\mathrm{length}(\Gamma)$
+gives a circle-valued potential $\chi$. On a small solid torus this is
+well-defined since $\Gamma$ generates its first homology. The coframe
+shows that $(\chi,F,G)$ is a local diffeomorphism along $\Gamma$, and
+its restriction maps $\Gamma$ bijectively onto the circle at $(F,G)=(b^2,0)$.
+It consequently gives coordinates on a tube around the whole axis.
+Indeed, failure of injectivity on arbitrarily small tubes would, by
+compactness, produce two limiting axis points with the same image.
+They coincide by injectivity on $\Gamma$, contradicting local injectivity.
+The image contains a product neighborhood by compactness.
+In these coordinates $\uu=\partial_\chi$, so its flow is genuinely periodic.
+With origin at a fixed point of the half-turn on $\Gamma$, the involution
+acts as $(\chi,F,G)\mapsto(-\chi,F,-G)$.
+Such a fixed point exists because the involution reverses the orientation
+of the circle $\Gamma$.
+
+Put $W=\B\cdot(\nabla F\times\nabla G)$ and $H=\B(G)$. Equation
+\eqref{eq:elliptic} gives $W=\dd G(Z)\ne0$ on the axis. For a given vacuum
+field with $W\ne0$, the only possible normalized witness is
+\[
+  \uu_*=\frac{\nabla F\times\nabla G}{W}.
+\]
+It preserves $F,G$ and satisfies $\beta(\uu_*)=1$ by construction.
+Its two remaining differential equations reduce exactly to
+\[
+  \diver\uu_*=0\ \Longleftrightarrow\ \uu_*(W)=0,\qquad
+  [\uu_*,\B]=0\ \Longleftrightarrow\ \uu_*(H)=0 .
+\]
+The first follows by taking the divergence of the displayed formula.
+For the second, apply the bracket to the coordinates $\chi,F,G$.
+Thus a candidate must have $H=h(F,G)$ and $W=w(F,G)$ throughout the
+tube. In these coordinates $\mu=W^{-1}\dd\chi\wedge\dd F\wedge\dd G$
+and $\B=F\partial_\chi+G\partial_F+h\partial_G$. It follows that
+\[
+   \dd\psi=\iota_{\uu}\iota_{\B}\mu
+           =\frac{h\,\dd F-G\,\dd G}{w}.
+\]
+At $(F,G)=(b^2,0)$ we have $h=0$, and the equality of mixed derivatives
+of $\psi$ gives $h_G=0$ there. Its Hessian in the two transverse
+coordinates is $w^{-1}\operatorname{diag}(h_F,-1)$ there.
+It is definite precisely when $h_F(b^2,0)<0$.
+
+The outstanding case is a half-turn-symmetric axis with nonzero weighted
+torsion. To prove the statement in \texttt{theorem.txt} by this reduction,
+one would have to exclude a Euclidean vacuum field satisfying these two
+scalar equations on the tube and the elliptic sign condition on its axis.
+The torsion identity leaves this case unresolved. For the distinction between
+perturbative evidence and a general nonexistence theorem, see
+\href{https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/highorder-magnetic-nearaxis-expansion-illposedness-and-regularisation/D1F0627E46EC3D7028594FDDF116F1ED}{Ruth, Jorge and Bindel}.
+
+\end{document}
