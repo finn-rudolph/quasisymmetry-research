@@ -1,0 +1,1 @@
+STATUS 17:23 | now: final report and exact checks complete | since last: unified the two actions by cyclic reduction and proved spherical-axis and elliptic-image rigidity for all seven constants | next: unrestricted variable-energy rigidity remains open; proposed approaches are in result.md
