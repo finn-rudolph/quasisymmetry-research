@@ -1,0 +1,1 @@
+-K0**3*Qb0/6 - K0**2*gb*omF/6 + 17*K0**2*gb/24 + K0*Kb0**2*Q0/3 + K0*Kb0*g*omF/6 - 3*K0*Kb0*g/4 + 4*K0*Q0*Qb1/3 + 4*K0*Q1*Qb0/3 - K0*g*gb*omG/6 - 8*Kb0*Q0**2*Qb0/3 - Kb0*Q2/3 + Kb0*g**2*omG/6 - 2*Q0*Qb0*g/3 + Q1*gb/3
