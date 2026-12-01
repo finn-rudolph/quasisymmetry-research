@@ -140,3 +140,4 @@ not use it for elimination either.
 
 - Started: 2026-12-01 11:00 (workstation time; the command date shows it). Time limit: 4 hours, until 2026-12-01 15:00.
 - Cores: 8 (0-7). Memory: 4096 MB for all your processes together.
+- Resumed 2026-12-01 12:33: the time limit now ends at 2026-12-01 14:33.

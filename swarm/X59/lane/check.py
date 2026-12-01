@@ -110,3 +110,26 @@ coefficient = q.coeff(Y, 2).subs(beta, Q*(2*c**2-Q)/c)
 expected = 2*(32*c**4-38*c**2*Q+7*Q**2)/(Q*(2*c**2-Q))
 assert sp.cancel(coefficient-expected) == 0
 print("Constant-speed coefficient identities verified.")
+
+# Period average of the real part when aG=0, with variable E.
+# e=0 is the energy equation and jerr=0 is the imaginary first integral.
+u = 1/w
+qnorm = m**2+u**2
+cJ = sp.symbols("cJ", real=True)
+Hreg = 2*E**2+w**2/16-(x[1]-2*Y**2)**2-(y[1]+2*X*Y)**2
+energy_error = D(E)-w*V
+jerr = J-cJ
+base_flux = u**2*(D(Hreg)-2*X*Hreg-2*Y*D(S))
+position_flux = u**2*(dFG+dGG*m)/2-3*cJ*m+3*dFG*m**2/2+dGG*m**3/2
+variable_flux = (V*u*(2*x[1]-4*X**2+2*Y**2+6*E)
+                 + aF*u**2*(2*y[1]-6*X*Y)-25*aF*m/8)
+balance = -6*V**2+3*aF*m*V-3*aF**2*qnorm/2-3*aF*u**2*(S+2*E*Y)
+coefficient1 = -41*w/4-8*X**2+3*x[1]+16*Y**2
+coefficient0 = x[2]+(35*w*X+24*X**3-44*X*x[1]-24*X*Y**2+44*Y*y[1])/2
+error_flux = (u**2*(D(D(D(energy_error)))/2-X*D(D(energy_error))
+                     + coefficient1*D(energy_error)+coefficient0*energy_error)
+              - 3*u*(2*C+aF*m)*energy_error-6*u*Y*jerr)
+real_part = sp.re(phat.subs(aG, 0).expand())
+assert (real_part/8-aFFF/2-D(base_flux+position_flux+variable_flux)
+        -balance-error_flux).expand() == 0
+print("Real-part period balance for aG=0 verified.")
