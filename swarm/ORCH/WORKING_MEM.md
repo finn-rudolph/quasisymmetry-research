@@ -8,6 +8,10 @@ everything since 7f3423a (named at the top of R13's `LANES.md`).
 
 - **No lane running.** Lanes start only with the user; referees always start at once, without asking (the user,
   30 Nov 09:4x). Never without the user: closing the round, graph changes, rules.
+- Side question for the user (not a lane; Opus xhigh, 359k tokens, 23 min): the role of force balance and examples
+  without it, answered in `rounds/R13/FORCE_BALANCE.md` (+ `force_balance_checks.py`), not refereed; reported 19:3x.
+- Cluster unreachable since about 10:20 (ssh Permission denied, still at 19:29); the user has to run
+  `! ssh engaging true`. Then: sacct for every job of ours, OUT rows for what ended, CERT21D first.
 - Lane time limit: at most 5 h (the user, 30 Nov). Workstation memory: one 9 GB cap for all agents' runs.
 - Watcher: started 09:2x by this session (background Bash; restart after every exit):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`.
