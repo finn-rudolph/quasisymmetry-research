@@ -1,0 +1,45 @@
+symbolic jets built in 0.9s
+A flow 2.9s
+B flow 7.5s
+{
+ "case": "A",
+ "return_m_x_A": [
+  "-2.6584e-31",
+  "2.6536e-31",
+  "9.9118e-33"
+ ],
+ "max_abs_Im_Phat": "3.0766e-29",
+ "max_abs_I": "3.6978e-32",
+ "max_abs_Iprime": "2.2284e-31",
+ "Re_Phat_over_4_at_0_h/2_h": [
+  "-0.569656636171441",
+  "0.184191287141275",
+  "-0.569656636171441"
+ ],
+ "Re_Phat_over_4_range_17_samples": "0.99044671",
+ "N0.Nh": -0.7071067811864367,
+ "normal_lines_offset": 1.175999251553967e-13,
+ "angle_between_normals_deg": 134.99999999999102
+}
+{
+ "case": "B",
+ "period_gap": "3.3701e-26",
+ "max_abs_E_minus_1": "9.8608e-32",
+ "max_abs_Im_Phat": "9.8765e-27",
+ "Re_Phat_min_max": [
+  "-682.43444",
+  "679.25715"
+ ],
+ "Re_Phat_first_samples": [
+  "-299.87938",
+  "124.96145",
+  "130.48605",
+  "27.898613",
+  "3.5826769"
+ ],
+ "cos_rotation_angle": 9.116951638077353e-11,
+ "axial_drift": 2.0835927427853611e-10,
+ "four_period_frame_err": 5.157394310711304e-10,
+ "four_period_pos_gap": 9.851130905403835e-10,
+ "centered_d": "-0.16302185"
+}

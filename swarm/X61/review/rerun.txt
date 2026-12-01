@@ -1,0 +1,21 @@
+Reruns of X61's own code by the referee, 2026-12-01, on a scratch copy of swarm/X61/lane (sha256 sums verified
+against lane/SHA256SUMS.txt; *.so removed and rebuilt by reproduce.py check).
+Wrapper: swarm/sw run X61 swarm/X61/review/indir.py <copy> <script> [args]   (cores 8-15; one BLAS thread)
+
+command                         wall    result vs lane/runs (sha256 in lane/runs/records.sha256)
+reproduce.py check               6 s    stdout identical to lane/runs/check.txt (builds C code, checks saved data)
+cusp_continue.py                 4 s    runs/cuspcontinue.jsonl  identical
+closure.py 0 4                  15 s    runs/closure_0.jsonl     identical
+survey.py ac 0 1                24 s    runs/ac_0.jsonl          identical
+survey.py fa 0 2                20 s    runs/fa_0.jsonl          identical
+filters.py A 0 3                23 s    runs/filter_A_0.jsonl    identical
+geometry_a.py 0 4                6 s    runs/geoA_0.jsonl        identical
+geometry_b.py stops 0 2          6 s    runs/geom_stops_0.jsonl  identical
+asym.py 0 2                     41 s    runs/asym_0.jsonl        identical
+cusp_b.py 0 4                    2 s    runs/cuspB_0.jsonl       identical
+precision.py > precision.json   14 s    runs/precision.json      identical
+(all output files were rewritten during the rerun: mtimes 18:03-18:07)
+
+Note: a first attempt of survey.py ac/fa under sw run's default (8 BLAS threads) ran >10x slower and its records
+differed from the saved ones at ~1e-7 (optimizer paths; e.g. 'spread' 0.29720008 vs 0.29719994 on record 2). With
+OPENBLAS_NUM_THREADS=1, as in the lane's reproduce.py, the records are byte-identical.
