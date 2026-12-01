@@ -1,0 +1,1 @@
+STATUS 11:33 | now: finished the report and exact checks | since last: verified constant-speed rigidity and audited the global proofs | next: the unrestricted global question remains open; directions are in result.md
