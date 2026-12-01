@@ -6,6 +6,9 @@
 # Usage, from the root of a checkout of branch swarm:
 #   sbatch -p mit_preemptable -c 1 --mem=64G -t 03:30:00 -J <name> -o <out> swarm/ORCH/cluster/shell_job.sbatch <lane> '<cmd>'
 set -u
+# no core dumps: a crashed 760G msolve wrote a 727 GB core into the worktree, filled the 1 TB scratch quota and made
+# every job writing there fail (ORCH, 30 Nov)
+ulimit -c 0
 LANE=$1; shift
 source /etc/profile.d/modules.sh 2>/dev/null || true
 module load miniforge >/dev/null 2>&1
