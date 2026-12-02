@@ -11,10 +11,12 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   always have the cluster; ideas lanes Fable or Astra, Opus for measurements, brief writers, referees.
 - **Running:** M132 symmetric (R4) at all constants, candidate first (Opus xhigh Agent, cores 4-7, from 12:37, 4 h);
   X72 independent exploration, functional-analytic tools (astra ultra, cores 8-11, ~/Code/lanes/X72, until 16:47;
-  the question as the brief, PROBLEM_STATEMENT.md attached). Referee of X67 (cores 0-3). On each end: usage in
+  the question as the brief, PROBLEM_STATEMENT.md attached). On each end: usage in
   LANES, a referee at once (independent lanes: collect first).
 - **Also running:** M134 review lane, footing of Theorem A_p (Opus xhigh Agent, cores 12-15, from 12:53, 3 h).
-- **Not to X67/others until checked:** M132's mod-13 candidate (the user).
+- **Not to other lanes until checked:** M132's mod-13 candidate (the user).
+- **X67 done and refereed** (3af23fe): (N) at level 4 is (R4) on periodic orbits; proposed next: (R4) near resonant
+  helices (asked the user).
 - **Settled today:** Job S ALL KILLING at seed 7, both primes (detector result; refereed, `swarm/M128/REVIEW_JOBS.md`).
   X68-X70 not launched (brief writer's first tests, their BRIEF_NOTES). (N_sigma) at CLAIM for all parameters via
   Theorem 1 (`swarm/ORCH/review_R14_composed_claim.md`). M129-M131, X66 dropped (orchestrator briefs).
