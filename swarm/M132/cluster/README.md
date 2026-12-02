@@ -71,3 +71,27 @@ skipped). Return the merge output and the `slice_*.json` files (small).
 - C29t: 0 survivors.
 - Random survivors: after N_12 about p^8/p^6 non-Killing (p = 29: 784, p = 41: about 1,600); all must fail by order
   about 20 (the random model; at p = 13, 17 all did by 18).
+
+## R1: ladder rung 1 of the symmetric (R4) (k = 1 chart, constants on a random line), mod two primes
+
+**What.** `lane/gen_rung.py --d 1 --seed 7`: the symmetric constants on the random integer line c = a + t b (the same
+integers at both primes), unknowns gam, bet, rho, t (k = 1 by the dilation), equations N_2..N_12 (K = 2d + 10),
+guard gam*bet, Rabinowitsch target T = sum c_i KC_i, guard and target at weight 4 (as Job S). Inputs are committed
+in `cluster/in/` (375 KB each; sha256 in `cluster/SHA256SUMS_rung1.txt`). Controls on the workstation (65537):
+`kill` and `ctl` give the same basis, vdim 56 (weighted; 14 Killing points). The decisive `rab` was killed at the
+2.6 GB cap after 284 s on 4 threads: it needs the cluster. Size: 4 unknowns + guard + target, degrees <= 32 (Job S:
+4 unknowns, degrees up to 47; it took 5 min, 13 GB on 32 cores), so plausibly Job S's order.
+
+**Commands** (two jobs, one per prime):
+
+```bash
+mkdir -p ../out/M132/R1 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 24:00:00 -J M132r1_$P -o ../out/M132/R1/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M132 "cd swarm/M132/cluster/in && sha256sum -c --ignore-missing ../SHA256SUMS_rung1.txt && cd ../../../.. && bash qslib/cluster/gen_solve.sh -G g2 -l 2 -t 3600 -o ../out/M132/R1 -- swarm/M132/cluster/in/rung1_s7_p${P}_K12_g4_kill.ms swarm/M132/cluster/in/rung1_s7_p${P}_K12_g4_ctl.ms && bash qslib/cluster/gen_solve.sh -G g1 -l 44 -t 80000 -o ../out/M132/R1 -- swarm/M132/cluster/in/rung1_s7_p${P}_K12_g4_rab.ms"; done
+```
+
+**Expected answers.** Controls: `kill` and `ctl` the same leading ideal (positive control; 65537: vdim 56 weighted).
+`rab`: `[1]` at both primes = on this line every point of V is Killing: no non-Killing component of V whose image in
+the 5-dimensional constant space (k = 1 chart) has codimension <= 1 (CLAIM: two primes). The known helical points
+have codimension 5 and are not on the line. A non-unit answer at both primes = a non-Killing component over a
+hypersurface of constants (then the lane or a referee runs `main` exactly and reads it out). Cost of the next rung
+(d = 2: one more unknown, K = 14, degrees about 36): not measured; by Job S -> rung 1 scaling, expect one to two
+orders of magnitude more.
