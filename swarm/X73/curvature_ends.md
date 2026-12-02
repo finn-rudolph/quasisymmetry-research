@@ -1,0 +1,98 @@
+# Places above infinite squared curvature
+
+Let \(k=K\bar K,\ a=g/K,\ b=\bar g/\bar K,\ x=(a+b)/2\), and write \(\ell=Dk/k\). The constant \(\beta=k(a-b)/2\) is nonzero. The following result uses only the unreduced levels and \(k\ne0\) on the germ. In particular its pole calculations do not divide by either quadrupole component.
+
+**Theorem.** Suppose a moving solution of levels through five has algebraic Zariski closure in the frame quotient. Its squared curvature varies by the [constant-curvature theorem](constant_curvature.md). At **every** place over \(k=\infty\) on the normalization, one of the following holds.
+
+1. \(x,\ell\) are bounded and \((\lim x)^2=h_F\).
+2. \(x\) is bounded, \(\ell^2/k\to-1\), and \(\tau/\sqrt{k}\to0\).
+3. \(x\) has a pole, \(Dx/x^2\to-1,\ \ell/x\to-2\), and the finite limits \(T=k/x^2,\ S=(i\tau/x)^2\) have one of the following values.
+
+| \(T\) | \(S\) | \(\omega_F\) |
+|---:|---:|---:|
+| \(-9\) | \(0\) | \(40/9\) |
+| \(583/5\) | \(0\) | \(-200/583\) |
+| \(-57904/3711\) | \((64-29T)/16\) | \(-145/8\) |
+
+The third alternative also forces \(2l_{FG}+\omega_F\omega_G=0\) and \(m_{FGG}=-l_{GG}\omega_F\). A physical real branch approaching \(k=+\infty\) cannot realize alternative 2, and only the middle row of alternative 3 is compatible with \(k/x^2>0\). A real germ can have nonreal poles, so the complex alternatives apply when testing such a germ. These are necessary conditions. No surviving entry is an existence assertion.
+
+## Intrinsic equations at the pole
+
+Use a constant spatial dilation to take \(\beta=1\). The quantities \(T,S,\ell^2/k,\omega_F\) are invariant under that dilation, and \(\ell,x,\tau\) have the same scaling weight. The relations on the other profiles are homogeneous as well. Put
+\[
+ z=k(x^2+Dx-h_F),\qquad i\tau=(1/k-z)/2.
+\]
+For general units \(z=k(x^2+Dx-h_F)/\beta\) and \(i\tau=(\beta/k-z)/2\). In the section \(K=1\) we have
+\[
+ \bar K=k,\quad g=x+1/k,\quad\bar g=kx-1,\quad
+ Q_0=(2x-\ell+1/k+z)/(4k),\qquad
+ \bar Q_0=k(2x-\ell-1/k-z)/4 .
+\]
+Indeed level two gives \(DK/K=(\ell+1/k-z)/2\). The Bishop derivatives of the two section components are therefore \(D\pm(\ell+1/k-z)\). Write \(E=k\,d/dk\). The derivation on the curve is \(D=\ell E\) and
+\[
+ Dx=h_F-x^2+z/k,\qquad D\ell=r_0\ell^2,\qquad Dz=t_0\ell z,
+ \qquad r_0=E\log\ell,\quad t_0=E\log z .
+\]
+Use the logarithmic derivatives whenever the functions are nonzero. At a Puiseux place \(\ell\sim Lk^d,\ z\sim Zk^q\), these tend to \(d,q\) and their positive Euler derivatives tend to zero. For \(z\equiv0\), one omits the terms containing \(z\).
+
+Denote the trace \(W_{11}/i\) by \(W\), and let \(W_\pm=(W_{12}\pm W_{21}/k)/i\), using section representatives. This factor of \(k^{-1}\) restores the relative frame weight of the two components. All coefficients and support inequalities used below are checked on the rational input. For each open weight region the script compares every monomial degree to the stated face at all vertices and recession directions. Differences of degrees are affine in the weights, so the check covers the entire relative interior, including arbitrarily large Puiseux denominators. [Certificate](curvature_ends_certificate.py), [support check](weight_regions.py), and [transcript](curvature_ends_certificate.txt)
+
+## A large spin would contradict the trace
+
+Suppose first that \(x\sim Xk^m,\ m>0\), and put \(p=\max(m,d)>0\). The same test applies when \(x\) is bounded and \(p=d>0\), with its normalized limit \(A=0\). Write \(A=\lim x/k^p,\ B=\lim\ell/k^p,\ V=\lim z/k^{1+2p}\). The identity \(z/k=x^2-h_F+\ell Ex\) gives \(q\le1+2p\), with \(V=A^2+mAB\) for unbounded \(x\), and \(V=0\) for bounded \(x\).
+
+If \(q>\max(p,1/2)\), divide \(\mathcal C_3\) and \(W\) by \(k^{1+2p}z^2,\ k^{2p}z^3\) respectively and discard nonzero constants. With \(U=4B^2q(d+2q-1)\), the resulting equations are
+\[
+ U+10ABq+AB-2A^2+3V=0,\qquad U-3ABq+AB+3A^2-2V=0 .
+\]
+Subtraction gives \((13q+5m)AB=0\) for a moving unbounded \(x\). If \(B=0\), the first equation forces \(A=0\). If \(A=0\), then \(B\ne0,\ d=p>0\) and \(q(d+2q-1)\ne0\). For bounded \(x\) the latter contradiction applies directly. Thus this fast spin is impossible. The only extra leading monomial available on the face \(q=1+2p\) is precisely the one retained through \(V\).
+
+For unbounded \(x\), unless \(d=m\) and \(L=-X/m\), the identity for \(z/k\) gives \(q=1+m+\max(m,d)>\max(p,1/2)\). Hence
+\[
+ d=m,\qquad \ell/x\longrightarrow-1/m,\qquad Dx/x^2\longrightarrow-1,\qquad
+ q\le\max(m,1/2).
+\]
+
+## An unbounded center slope fixes the residue
+
+If \(0<m<1/2,\ q<1/2\), the leading coefficient of \(W_-\) is \(-X^3(m+2)(2m+1)^2/(2m^3)\). At \(q=1/2\), write \(Y=Z^2\). The leading equations of \(W,W_+\) are linear and quadratic in \(Y\). Their resultant after cancelling nonzero factors is
+\[
+ 6(4m+1)(4m+3)(144m^4+296m^3+230m^2+79m+9)>0.
+\]
+
+If \(m>1/2\), put \(s=1/m\in(0,2)\), so \(k\sim k_0^2x^s\) and \(i\tau/x\to z_0\) is finite. In the Frenet frame both quadrupole components are \(O(x)\). Their respective limits divided by \(x\) are \((1+s/2-z_0)/2,(1+s/2+z_0)/2\). The \(\mathcal C_3\) coefficient is
+\[
+ 5k_0^2s(s+2z_0+2)(-s+2z_0-2)/4.
+\]
+Thus one component is small. Exchange the two normal coordinates if needed and write the small barred component as \(Vb^t,\ t<1\), with \(b\sim x\). Then \(Db\sim-b^2\), the other component divided by \(b\) tends to \(1+s/2\), and the Frenet twists divided by \(b\) tend to \(-(2+s),2+s\). These give the jet coefficients by successive multiplication by \(-(1+j)-(2+s)\) or \(-(t+j)+(2+s)\). For \(t>s-1\) the \(\mathcal C_3\) coefficient is \(-2Vk_0^2(s+2)(2t+3)(s-t+1)\ne0\). For \(t<s-1\) the trace coefficient is \(ik_0^2(s+2)(2s^2+8s+5)\ne0\), also for a component identically zero. At \(t=s-1\) the resultant of the two linear \(W_{11},W_{12}\) equations in \(V/k_0^2\), after removing nonzero factors, is
+\[
+ -6(s+3)(20s^4+346s^3+2169s^2+5200s+3605)\ne0 .
+\]
+
+It remains that \(m=1/2\), with \(T=k_0^2\ne0,\ S=z_0^2\). Directly in the Frenet frame the highest \(\mathcal C_3,W_{11}\) coefficients give \(T\omega_F=10S-40,\ z_0(29T+16S-64)=0\). Subtract the two mixed cubic coefficients to remove the remaining profile constants at that order. The result is
+\[
+ 80T^2+5232TS-8608T+2068S^2+12716S-83952=0 .
+\]
+At \(S=0\) it reduces to \(16(T+9)(5T-583)=0\). At \(S=(64-29T)/16\) it reduces to \(-45T(3711T+57904)/64=0\). Finally the highest parts of \(H_{03},H_{04}\) give \(2l_{FG}+\omega_F\omega_G=0\) and \(2l_{FG}\omega_G+3l_{GG}\omega_F+3m_{FGG}+\omega_F\omega_G^2=0\). These yield alternative 3.
+
+## A bounded center slope
+
+Write \(a_0=\lim x\). If \(\ell\) has finite limit \(L\), then \(Z=\lim z/k=a_0^2-h_F\). If \(Z\ne0\), the leading terms of \(\mathcal C_3,W,W_+\) would give
+\[
+ 4L^2+11La_0-3a_0^2+4Z=0,\quad 4L^2-2La_0+a_0^2=0,\quad
+ 12L^2-3La_0+3a_0^2-2Z=0 .
+\]
+Eliminating \(Z,a_0^2\) gives \(L(16L+11a_0)=0\), inconsistent with the middle equation unless \(L=a_0=0\), which forces \(Z=0\). This proves alternative 1.
+
+For unbounded \(\ell\), \(d>0\) and the fast-spin test gives \(q\le\max(d,1/2)\). The leading \(\mathcal C_3,W\) equations distinguish whether speed or spin dominates \(\sqrt k\). The table removes nonzero common factors.
+
+| Orders | Necessary equation or contradiction |
+|---|---|
+| \(d>\max(q,1/2)\) | \(d(3d-1)=0\) |
+| \(d,q<1/2\) | \(d=0\) |
+| \(d<1/2=q\) | \(Z^2=1,\ 4Z^2d+2d+9=0\) |
+| \(d=q=1/2\) | \(L^2-Z^2+1=L^2-Z^2-5=0\) |
+| \(d=1/2>q\) | \(L^2=-1\) |
+| \(d=q>1/2\) | \(L^2=Z^2\) |
+
+Only the last row needs one more test. One Frenet quadrupole then has size \(o(k^d)\). Exchanging barred components if needed, write it as \(Vk^t,\ t<d\). The large component divided by \(k^d\) tends to \(-L/2\), and its covariant twist divided by \(k^d\) tends to \(L\). These determine all nominal jets. For \(t<1-d\), \(\mathcal C_3\) has coefficient \(L^2d/2\ne0\), including a component identically zero. For \(t>1-d\), it has coefficient \(-4L^3V(d+t)(2d+t-1)\ne0\). At equality it demands \(8LV=1\), after which \(W_{11}\) has coefficient \(-2iL^3d(d+1)(2d+1)\ne0\). Therefore \(d=1/2>q,\ \ell^2/k\to-1\) is the sole unbounded-speed possibility for bounded \(x\). This proves alternative 2. \(\square\)

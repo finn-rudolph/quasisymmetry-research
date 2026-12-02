@@ -1,0 +1,7 @@
+C3/k = -E*omF + 4*E - hF*k*omF + 9*hF*k - 2*hF*omG*r - hFF*k
+hF=0, constant k coefficient of 24 k^3 H03: -2*delta**2*omG*(2*E*omG + 4*omF*r - 17*r)
+W11 at omG=0: -I*delta*(2*E*lGG + 2*hF*k*lGG + hF + 2*k*lFF + 2*k*omF**2 - 12*k*omF + 24*k + 4*lFG*r)
+Constant k coefficient of 24 k^2 H03 after W11: delta**2*(4*omF - 17)
+Reducible C3: -k*(2*a**3*k*omG + a**2*delta*omG + a**2*k*omF - 9*a**2*k + a*delta*omF - 4*a*delta + hFF*k)
+Reducible H03 numerator: 4*a*delta**2*omG + 4*delta**2*omF - 17*delta**2 + k**2*(-12*a**4*lGG - 12*a**4*omG**2 - 32*a**3*lFG - 4*a**3*omF*omG - 72*a**3*omG - 12*a**2*lFF - 54*a**2*omF + 302*a**2 - 12*a*hFF*omG - 18*hFF - 4*hFFF) + k*(-8*a**3*delta*lGG + 4*a**3*delta*omG**2 - 16*a**2*delta*lFG + 8*a**2*delta*omF*omG - 102*a**2*delta*omG - 8*a*delta*lFF + 4*a*delta*omF**2 - 78*a*delta*omF + 216*a*delta) + (-4*a*delta**3*omG**2 - 4*delta**3*omF*omG + 17*delta**3*omG)/k
+Parabolic L5_H04: -(-28*delta**3*omG + 35*delta**2*k + 64*hFFFF*k**3)/(1536*k**3)

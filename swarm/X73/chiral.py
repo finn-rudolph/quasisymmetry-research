@@ -21,7 +21,7 @@ def spatial(key):
     return (Fr(k,2),t,n)
 
 
-def top(name, s0,t0,s,t):
+def top(name, s0,t0,s,t,zero=()):
     k,beta,V=sp.symbols("k beta V",nonzero=True)
     vals={p:sp.Symbol(p) for p in PARAMS}
     vals["I"]=sp.I
@@ -31,7 +31,7 @@ def top(name, s0,t0,s,t):
         vals[f"Qb{j}"]=lower
         upper*=-(1+j)-(2+s)
         lower*=-(t+j)+(2+s)
-    rows=collected(name)
+    rows=[(key,c) for key,c in collected(name) if not any(v in zero for v,e in key[3])]
     degree=lambda key:spatial(key)[0]*s0+spatial(key)[1]*t0+spatial(key)[2]
     maximum=max(degree(key) for key,c in rows)
     terms=defaultdict(lambda:0)

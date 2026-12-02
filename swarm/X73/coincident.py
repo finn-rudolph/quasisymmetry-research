@@ -17,6 +17,15 @@ from pole_symbols import RESIDUALS, PARAMS
 
 @lru_cache(None)
 def collected(name):
+    if name.startswith("perp"):
+        n,j=map(int,name[4:])
+        totals=defaultdict(Fr)
+        for i in range(n+1):
+            coeff=sum(comb(i,p)*comb(n-i,j-p)*(-1)**(j-p)
+                      for p in range(max(0,j-n+i),min(i,j)+1))
+            for key,val in collected(f"L{n+1}_H{i}{n-i}"):
+                totals[key]+=coeff*val
+        return [(mon,c) for mon,c in totals.items() if c]
     totals = defaultdict(Fr)
     for n,d,monomial in RESIDUALS[name]:
         m = dict(monomial)
@@ -55,6 +64,7 @@ def regimes(name):
 
 def regular_spin(r, spin):
     # z=(K'/K-Kb'/Kb)/2; z/x -> spin; Dx/x^2 -> -1.
+    r=sp.sympify(r)
     vals = {p:sp.Symbol(p) for p in PARAMS}
     vals["I"] = sp.I
     for base, sign in (("Q",1),("Qb",-1)):
