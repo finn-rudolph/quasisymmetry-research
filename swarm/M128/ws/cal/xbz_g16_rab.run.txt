@@ -1,0 +1,7 @@
+== target swarm/M128/ws/cal/s7_p65537_K12_xbz_g16_rab.ms: sha256 2087bcd718ffed29, 292809 bytes
+   input: 6 variables, characteristic 65537, 8 polynomials; lint OK
+   cmd: ~/opt/msolve-master-ws/bin/msolve -f swarm/M128/ws/cal/s7_p65537_K12_xbz_g16_rab.ms -o swarm/M128/ws/cal/xbz_g16_rab.answer -t 7 -g 1 -l 44 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve
+   rc=-9 seconds=150.1 maxrss_kb=3816960 timed_out=1 timeout=150s omp_num_threads=7 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: NO ANSWER (timeout after 150 s (killed))
+   last messages:  27      13    2953    7875 x 22479      21.49%        1 new      12 zero         0.23 | 1.05          |  28       4    2945   10476 x 26053      19.33%        1 new       3 zero         0.25 | 1.14          |  29       5    2946

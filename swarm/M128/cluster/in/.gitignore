@@ -1,0 +1,2 @@
+# regenerable msolve inputs (swarm/M128/cluster/jobS_prep.sh regenerates them; sha256 in ../SHA256SUMS.txt)
+*.ms

@@ -1,0 +1,22 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 65537
+#variable order:       k, gam, bet, rho, zg0
+#monomial order:       graded reverse lexicographical
+#length of basis:      15 elements sorted by increasing leading monomials
+#---
+[1*k^2+18935*gam^2+7293*bet^2+4700*rho^2+7798*rho^1+30411,
+1*rho^3+22242*gam^2+47413*bet^2+32690*rho^2+27549*rho^1+40083,
+1*bet^2*rho^1+22730*gam^2+35624*bet^2+48457*rho^2+41473*rho^1+3678,
+1*gam^2*rho^1+23265*gam^2+39470*bet^2+33173*rho^2+36439*rho^1+4617,
+1*bet^3+47563*k^1*gam^1*rho^1+5171*bet^1*rho^2+23453*k^1*gam^1+38571*bet^1*rho^1+1206*bet^1,
+1*gam^1*bet^2+29363*k^1*bet^1+49153*gam^1*rho^1,
+1*k^1*bet^2+32768*gam^1*bet^1+16384*k^1*rho^1,
+1*gam^2*bet^1+52156*k^1*gam^1*rho^1+28017*bet^1*rho^2+25855*k^1*gam^1+50970*bet^1*rho^1+60652*bet^1,
+1*k^1*gam^1*bet^1+62904*gam^2+48047*bet^2+7411*rho^2+6802*rho^1+57253,
+1*gam^3+18247*k^1*bet^1*rho^1+48837*gam^1*rho^2+35162*k^1*bet^1+49591*gam^1*rho^1+63392*gam^1,
+1*k^1*gam^2+14513*gam^1*bet^1*rho^1+63350*k^1*rho^2+55256*gam^1*bet^1+39310*k^1*rho^1+63392*k^1,
+1*zg0^4+31090*gam^2+52189*bet^2+47939*rho^2+50412*rho^1+51309,
+1*gam^1*bet^1*rho^2+44089*gam^1*bet^1*rho^1+7968*k^1*rho^2+47715*gam^1*bet^1+16240*k^1*rho^1+18047*k^1,
+1*k^1*bet^1*rho^2+15668*k^1*bet^1*rho^1+36349*gam^1*rho^2+50062*k^1*bet^1+5521*gam^1*rho^1+4396*gam^1,
+1*k^1*gam^1*rho^2+20376*k^1*gam^1*rho^1+52102*bet^1*rho^2+22094*k^1*gam^1+44302*bet^1*rho^1+11650*bet^1]:
