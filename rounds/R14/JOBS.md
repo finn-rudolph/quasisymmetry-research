@@ -28,3 +28,4 @@ report).
 | 12-02 13:18 | M132/C41 | SUB | 31360498, 31360499 | As requested (C41): census p = 41, 128 slices in two halves (0-63, 64-127), CHUNK=2048, 32 cores, 256G, 12 h each, mit_preemptable, from 4175828. Expected: exactly 4 non-Killing survivors, all helical (the two conjugate orbits of the known point); more, or any non-helical, is a new candidate. |
 | 12-02 13:18 | M132/C37 | SUB | 31360501 | As requested (C37, secondary): census p = 37, 64 slices, CHUNK=2048, 32 cores, 192G, 12 h, mit_preemptable, from 4175828. Expected: 0 survivors (the known point reduces with bet = 0 mod 37). |
 | 12-02 13:20 | M132/C29t | REQ | - | twisted-chart census p=29 (the F_p-orbits without a k=1 point; expect 0); command in cluster/README.md 'Twisted charts' (swarm/M132/cluster/README.md) |
+| 12-02 13:20 | M132/C41t | REQ | - | twisted-chart census p=41 (expect 0); command in cluster/README.md 'Twisted charts' (swarm/M132/cluster/README.md) |
