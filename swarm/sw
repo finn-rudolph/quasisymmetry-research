@@ -24,6 +24,8 @@
 # Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<GB> (default 3; resident memory, a cgroup cap
 #   inside swarm.slice, whose total for all agents' runs is the RAM less 6 GB;
 # at most the RAM available at the start less 1 GB, or 6 if that is more: the user, 11-24).
+#   SW_CORES=<cores> (e.g. 8-15): run on these cores instead of the ID's block (referees: your assigned cores).
+#   SW_THREADS=<n>: OMP/OPENBLAS/MKL/NUMEXPR threads (default: the number of cores; 1 makes float runs reproducible).
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -137,7 +139,20 @@ do_run() {
       cores="$n,$(( (n + 1) % $(nproc) ))" ;;
   esac
   fi
-  case $cores in *-*) nth=$(( ${cores#*-} - ${cores%-*} + 1 )) ;; *) nth=2 ;; esac
+  # overrides (1 Dec, referees of X61-X63): SW_CORES pins the run to another block (a referee's, not its lane's);
+  # SW_THREADS sets the BLAS/OpenMP thread count (default: the number of cores; 1 for bit-reproducible float runs)
+  if [ -n "${SW_CORES:-}" ]; then
+    [[ "$SW_CORES" =~ ^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$ ]] || die "SW_CORES like 8-15 or 0-3,8-11"
+    cores=$SW_CORES
+  fi
+  nth=0; local part
+  for part in ${cores//,/ }; do
+    case $part in *-*) nth=$(( nth + ${part#*-} - ${part%-*} + 1 )) ;; *) nth=$(( nth + 1 )) ;; esac
+  done
+  if [ -n "${SW_THREADS:-}" ]; then
+    [[ "$SW_THREADS" =~ ^[1-9][0-9]*$ ]] || die "SW_THREADS: a positive integer"
+    nth=$SW_THREADS
+  fi
   py="$ROOT/.venv/bin/python"
   avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
   if [ "$avail" -lt 1000 ]; then
