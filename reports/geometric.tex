@@ -1,0 +1,723 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+
+\renewcommand{\vec}{\boldsymbol}
+\newcommand{\B}{\vec B}
+\newcommand{\uu}{\vec u}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sym}{\operatorname{sym}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\lane}[1]{\textsf{#1}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\gH}{g_{\HH}}
+% grades, quoted from the referee reports
+\newcommand{\tagbox}[2]{\mbox{\footnotesize\sffamily\color{#1}[#2]}}
+\newcommand{\gACC}{\tagbox{green!40!black}{ACCEPTED}}
+\newcommand{\gEX}{\tagbox{green!40!black}{exact, ACCEPTED}}
+\newcommand{\gOUT}{\tagbox{blue!65!black}{accepted in outline}}
+\newcommand{\gCL}{\tagbox{orange!70!black}{CLAIM}}
+\newcommand{\gNUM}{\tagbox{orange!70!black}{numerical}}
+\newcommand{\gOP}{\tagbox{red!70!black}{open}}
+\newcommand{\gRUN}{\tagbox{black!55}{running}}
+\newcommand{\grade}[2]{\par\smallskip\noindent{\small\emph{Grade:} #1\ \ (#2).}\par\smallskip}
+\newcommand{\Nst}{$(\mathrm N)$}
+\newcommand{\Nsig}{$(\mathrm N_\sigma)$}
+\newcommand{\trow}[3]{\raggedright #1 & \raggedright #2 & \raggedright #3\tabularnewline}
+
+\title[Elliptic axes of quasisymmetric vacuum fields]{Elliptic magnetic axes of quasisymmetric vacuum fields:\\
+geometric partial results}
+\author[Quasisymmetry swarm]{A write-up of lanes M126 and X59--X63 of the quasisymmetry swarm\\
+(AI-written; nothing in it has been checked by a human)}
+\date{1 December 2026}
+
+\begin{document}
+\emergencystretch=3em
+
+\begin{abstract}
+A quasisymmetric vacuum field with a closed magnetic axis on which
+$W=\det(\grad|\B|^2,\grad(\B\cdot\grad|\B|^2),\B)\ne0$ has a Taylor coefficient $h_F$ at the axis, and the axis is
+elliptic (small flux tori nested about it) iff $h_F<0$. Conjecture \Nst\ says $h_F\ge0$. This note collects, with the
+referees' grades, what a geometric line of work established about \Nst: why a proof must use positivity; the
+first-order data as a free curve in the hyperbolic plane, moved by a Killing field that is a rotation exactly for
+elliptic axes, with two loop identities; sign theorems near non-circular spherical curves, near circles, near
+non-degenerate symmetric germs, for quadrupole-free axes and for analytic families through axisymmetric fields, and a
+level-2 cone criterion; the limit system as $W\to0$ on the axis, its hyperbolic mechanics and the classification of its
+closed solutions in one sector; and why the mechanics has no continuation to $W\ne0$. \Nst\ remains open.
+\end{abstract}
+
+\maketitle
+
+\section*{How to read this note}
+The results come from the lanes \lane{M126}, \lane{X59} (two turns), \lane{X60}, \lane{X61}, \lane{X62} and \lane{X63}
+of the quasisymmetry swarm: results in \path{swarm/<lane>/lane/result.md}, referee reports in
+\path{swarm/<lane>/REVIEW.md} (for \lane{X59} also \path{REVIEW_2.md}). Some \lane{M126} results repeat, in another
+formulation, results of the round-3 lanes \lane{M23} and \lane{X28}, which were refereed then and appear in the
+knowledge graph only through its node Q8; this is said where it happens. The notation follows the guide [G] where possible.
+Every statement carries the grade its referee gave, quoted from the report, not from the lane's summary: \gACC\ (a
+complete proof the referee read; \gEX\ for an identity of exact computer algebra the referee re-derived, usually with
+independent code), \gOUT\ (sound, details not written; what is missing is said), \gCL\ (not checked independently),
+\gNUM\ (numerical evidence). ``M126 review, v.~6'' is verdict 6 of \path{swarm/M126/REVIEW.md}. Proofs are given as
+ideas with their key identity and a pointer to the full proof. Nothing is new except the arrangement and the remarks
+marked as ours.
+
+%=====================================================================================================================
+\section{The problem and the setting}\label{sec:problem}
+
+\subsection{Quasisymmetric germs}
+Everything is real-analytic; $\det(a,b,c)=a\cdot(b\times c)$. The definition is that of
+\path{statements/N_closed_axis.md}.
+
+\begin{definition}\label{def:germ}
+Let $\Gamma\subset\R^3$ be a closed embedded curve. A \emph{QS germ along $\Gamma$} is a vacuum field $\B=\grad\chi$ near
+$\Gamma$ ($\chi$ harmonic, possibly multivalued) such that, with $F=|\B|^2$, $G=\B\cdot\grad F$, $H=\B\cdot\grad G$,
+$W=\det(\grad F,\grad G,\B)$: (1) $\Gamma$ is a field line and $|\B|=1$ on $\Gamma$; (2) $W\ne0$ on $\Gamma$;
+(3) $H=h(F,G)$ and $W=w(F,G)$ near $\Gamma$, with $h,w$ analytic near $(1,0)$.
+\end{definition}
+
+This is strong quasisymmetry: $\uu:=\grad F\times\grad G/W$ satisfies $\dv\uu=0$, $[\uu,\B]=0$, $\uu\cdot\B=1$, and
+$\uu\parallel\B$ on $\Gamma$; it is the normalised witness of the guide's system $\mathcal E$ [G, (7), (16)], and
+conversely such a witness with $W\ne0$ on a closed field line gives (1)--(3) after $\B\mapsto\B/|\B|_\Gamma$. Near
+$\Gamma$, $(\chi,F,G)$ are coordinates, $\uu=\partial_\chi$, $\B=F\partial_\chi+G\partial_F+h\partial_G$, and $\dv\B=0$
+reads $\partial_F(G/w)+\partial_G(h/w)=0$, so $h=h_G=0$ at $(1,0)$. Along field lines $(F,G)$ solves $F'=G$,
+$G'=h(F,G)$, which preserves the flux function $\psi$, $d\psi=(h\,dF-G\,dG)/w$, $\psi|_\Gamma=0$. The axis is its
+equilibrium, and it is \emph{elliptic} (the normal Hessian of $\psi$ is definite: small flux tori nested about
+$\Gamma$) iff $h_F:=\partial_Fh(1,0)<0$.
+
+\begin{conjecture}[$\mathrm N$]\label{conj:N}
+For every closed embedded $\Gamma$ and every QS germ along $\Gamma$, $h_F\ge0$. \Nsig\ is the same statement for
+stellarator-symmetric germs. \emph{Status:} \gOP.
+\end{conjecture}
+
+\emph{Relation to the guide.} Theorem~1 of [G] says, under the finite statement (AX), that no stellarator-symmetric
+vacuum field with a normalised witness has an elliptic closed axis. Without (AX) its conclusion is \Nsig; without the
+symmetry too, \Nst: an elliptic axis has $W\ne0$ [G, Sec.~5.3], so the pair is a QS germ along it, and a QS germ with
+$h_F<0$ is such a pair on a thin tube (dictionary checked in M126 review, ``The loop identity'' (1)). \Nst\ is about
+germs: nothing is assumed away from the axis. It holds when $\uu$ is Killing [G, Sec.~5.5]: $\uu$ is a rotation and the
+flux function, annihilated by the Grad--Shafranov operator, has no interior extremum.
+
+\subsection{Data along the axis; levels}\label{sec:data}
+$s$ is arclength along $\B$, $T=\gamma'$, $k=T'$, $\kappa=|k|>0$, $\tau$ the torsion. $N$ is the normal bundle with
+area form $\omega(a,b)=\det(a,b,T)$, normal connection $\grad$ and rotation $J$ by $+\pi/2$. $M$ is the Hessian of
+$\chi$ on $\Gamma$ restricted to $N$, symmetric and trace-free, so $M^2=r^2\,\mathrm{Id}$, $r=|M|_{\rm op}$; $D:=\grad+M$.
+For $\xi\in N_s$, $f_n$ is the part of $f(\gamma(s)+\xi)$ of degree $n$ in $\xi$, and $\cD$ the derivation of fibrewise
+polynomials induced by $D$. \emph{Level $n$} is the set of conditions $(H-h(F,G))_j=0$, $j\le n-1$, and
+$(W-w(F,G))_j=0$, $j\le n-2$. Its new constants: $h_F$ and $W|_\Gamma=:4\omega_0$ (level 2); $h_{FF}$ and the first
+derivatives $\omega_F,\omega_G$ of $\log|w|$ (level 3); $h_{FFF}$ and the second derivatives
+$\ell_{FF},\ell_{FG},\ell_{GG}$ of $\log|w|$ (level 4). A \emph{solution of levels $\le n$} along a closed curve is axis
+data satisfying them, realised by a field or not.
+
+\lane{M126} uses a parallel frame: curvature $K=\kappa e^{i\Theta}$ ($\Theta'=\tau$), quadrupole $Q$ with
+$\chi_2=\Re(Q\bar\zeta_\perp^2)$ ($\zeta_\perp$ a complex normal coordinate), so $M\xi\leftrightarrow2Q\bar\xi$ and
+$|Mk|=2|Q||k|$; $g:=K'+2\bar KQ\leftrightarrow Dk$; $\tilde Q=Q\bar K/K$; $C$, $O$ the sextupole and octupole. We write
+$\sigma=\ell+in=2\tilde Q$ for the Frenet components of $M(k/\kappa)=\ell\,k/\kappa+n\,Jk/\kappa$, so $|\sigma|=r$.
+
+{\small
+\begin{table}[t]
+\caption{What is known about \Nst, with the referees' grades.}\label{tab:overview}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.19\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Statement & Grade & Source; here\tabularnewline
+\midrule
+\trow{Complex (signature $(2,1)$) solution: Killing $\uu$, circular axis, $h_F<0$}{\gACC}{M126 Thm 2; Thm~\ref{thm:signature}}
+\trow{Level 2 is a free curve in $\HH$; loop identities (S4.1), (LM)}{\gACC}{M126 Thm 3; Sec.~\ref{sec:level2}}
+\trow{Levels $\le4$: a vector field and a conserved function; (R4)}{\gEX; \gOP}{M126 Prop 7.1; Thm~\ref{thm:levels34}}
+\midrule
+\trow{$h_F>0$ near non-circular spherical curves, no bounds}{\gACC}{X60; Thm~\ref{thm:sphere}}
+\trow{$h_F>0$ near non-circular planar curves, sextupole bounded}{\gOUT}{X60; Sec.~\ref{sec:sphere}}
+\trow{$h_F>0$ near curves with $\tau=(\Phi(\kappa))'$ off geodesics}{\gOUT}{X59 referee; Sec.~\ref{sec:sphere}}
+\trow{No elliptic axis near a circle, field bounded on a tube}{\gOUT}{M126 Thm 13; Thm~\ref{thm:circle}}
+\trow{$\uu$ Killing near a non-degenerate Killing jet}{\gACC}{M126 Thm 5; Thm~\ref{thm:killingjets}}
+\trow{The same in the symmetric class near symmetric helices}{\gACC}{M126 Thm 7; Thm~\ref{thm:symjets}}
+\trow{$\uu$ Killing if $Q\equiv0$ on an arc of an elliptic axis}{\gACC}{M126 Thm 6; Thm~\ref{thm:Q0}}
+\trow{No analytic family of elliptic germs from axisymmetric fields}{\gACC}{M126 Thm 8; Thm~\ref{thm:families}}
+\trow{Strain beats rotation $\Rightarrow h_F\ge0$ (level 2, any vacuum field)}{\gACC}{X63; Thm~\ref{thm:cone}}
+\midrule
+\trow{Limit system $W\to0$, $a_F=a_G=0$: only circles}{\gACC}{X59, X62; Sec.~\ref{sec:limit}}
+\trow{Limit system, stellarator-symmetric, $a_F\ne0$}{\gOP\ (search \gCL)}{X61; Sec.~\ref{sec:limitopen}}
+\trow{At $W\ne0$ level 3 has no local first integral}{\gACC}{X63; Thm~\ref{thm:nofirstintegral}}
+\bottomrule
+\end{tabular}
+\end{table}
+}
+
+%=====================================================================================================================
+\section{Why positivity is necessary}\label{sec:positivity}
+
+\begin{theorem}[\lane{M126}, Theorem 2]\label{thm:signature}
+On $\R^{2,1}$ with metric $dR^2+R^2d\phi^2-dz^2$ let $\chi=\phi+\frac12(R^2-R_0^2)z+\frac13z^3$, $\B=\grad\chi$,
+$\uu=\partial_\phi$, $\Gamma=\{R=R_0,z=0\}$. Then $\Delta\chi=0$; $\uu$ is Killing with $\dv\uu=0$, $[\uu,\B]=0$,
+$\ip\uu\B=1$; $\Gamma$ is a closed field line with $W\ne0$; $\psi=\frac18(R^2-R_0^2)^2+\frac12R^2z^2$ has a strict
+minimum along $\Gamma$ with normal Hessian $R_0^2(dR^2+dz^2)$; and $h_F=-R_0^2<0$ at $(F,G)=(R_0^{-2},0)$.
+Equivalently, $\chi_\C=\phi+i[\frac13z^3-\frac12(R^2-R_0^2)z]$ is a complex-valued harmonic function on a Euclidean tube
+about $\Gamma$ satisfying (1)--(3), with the complex bilinear dot product and the same $h$.
+\end{theorem}
+\grade{\gACC}{M126 review, v.~2, with the referee's own symbolic check}
+\noindent\emph{Proof} (\path{swarm/M126/lane/result.md}, Sec.~3). $\grad\chi=R^{-2}\partial_\phi+Rz\,\partial_R-
+(\frac12(R^2-R_0^2)+z^2)\partial_z$ has divergence $2z-2z=0$; to first order, with $\rho=R-R_0$,
+$F-R_0^{-2}=-2R_0^{-3}\rho$, $G=-2R_0^{-2}z$, $H=2R_0^{-1}\rho$, so $H=-R_0^2(F-R_0^{-2})+O(2)$. \qed
+
+\smallskip
+Every identity obtained from the equations by differentiation, algebra and integration by parts holds verbatim for the
+complexified example, so no argument of that kind proves \Nst: a proof must use the definiteness of the metric or the
+reality of the data (``a correct meta-remark, not a theorem'', the referee). In near-axis terms, Killing data have
+$h_F=4|Q|^2-\tau_0^2$ (\lane{M126} Lemma 6.1, \gACC, v.~7); a closed Killing orbit has $\tau_0=0$, so
+$h_F=|Mk|^2/|k|^2\ge0$ for real data, while the example has ``$Q\bar Q$''$=-R_0^4/4$. The guide's finite statements
+fail over $\C$ in the same way [G, Sec.~6.2]. The rigidity of Theorem~\ref{thm:killingjets} below holds verbatim at
+complex Killing jets with closed elliptic axis (\lane{M126} Sec.~7b, T3, exact, reproduced, v.~10), and whether levels
+$\le4$ have non-Killing solutions is open over $\C$ too.
+
+\emph{Where positivity enters below} (our list): $|Mk|^2=-\det M\,|k|^2\ge0$ in (S4.1); a positive leading coefficient
+at level 4 (Theorem~\ref{thm:levels34}); the positive polynomial $\cP_\nu$ near the circle (Theorem~\ref{thm:circle});
+convexity and embeddedness on the sphere (Theorem~\ref{thm:sphere}); $\kappa^2>0$ in the dilation drift
+(Theorem~\ref{thm:X59}); a positive semidefinite form in the cone criterion (Theorem~\ref{thm:cone}). The
+subharmonicity $\Delta F=2|\grad\grad\chi|^2\ge0$ is used by none. Failed attempts (\lane{M126} Sec.~8.1, not graded):
+maximum principles for $\psi$, $|\uu|^2$, the strain; momentum and virial identities; averaging the metric over the
+circle action of $\uu$.
+
+%=====================================================================================================================
+\section{Level 2: the curve of metrics}\label{sec:level2}
+
+\subsection{Operator form and the curve of metrics}
+\begin{theorem}[\lane{M126}, Theorem 3(a); operator form of its referee]\label{thm:L2}
+For a QS germ $F_1=2\ip k\xi$, $G_1=\cD F_1=2\ip{Dk}\xi$, $H_1=\cD G_1=2\ip{D^2k}\xi$, and level 2 is
+\[D^2k=h_F\,k,\qquad W|_\Gamma=4\,\omega(k,Dk)=4\omega_0\ne0\ \text{(constant)};\]
+in \lane{M126}'s notation $K'=g-2\bar KQ$, $g'=h_FK-2\bar gQ$, $4\Im(\bar Kg)=W|_\Gamma$.
+\end{theorem}
+\grade{\gACC}{M126 review, v.~3; v.~4 for an independent derivation}
+
+$D$ preserves $\omega$ ($M$ is trace-free): an $SL(2,\R)$-connection, dual to the linearised field-line flow
+$(\grad-M)\xi=0$. In the frame $(k,Dk)$ it is constant, $k\mapsto Dk\mapsto h_Fk$: the curvature vector is an
+eigenvector of $D^2$, and an elliptic axis is one along which it oscillates. Reading the metric of $N$ in this frame,
+normalised by $\omega_0$, gives a point of the upper half-plane $\HH$ (metric $\gH=(dm^2+du^2)/u^2$):
+\[\zeta=m+iu:=\frac{\ip k{Dk}+i\omega_0}{\omega_0\kappa^2},\qquad u=\kappa^{-2}\]
+(the X60 brief and \lane{M126} use $z=-\bar\zeta$).
+
+\begin{theorem}[\lane{M126}, Theorem 3(b),(c); in the form of \lane{X63}, (2)]\label{thm:curve}
+Level 2 is equivalent to
+\begin{equation}\label{eq:riccati}
+\zeta'=Y(\zeta)+2iu\,\sigma,\qquad Y(\zeta):=\frac{h_F}{\omega_0}-\omega_0\,\zeta^2 .
+\end{equation}
+$Y$ is a Killing field of $\HH$; it is a rotation, about $o=i\sqrt{-h_F}/|\omega_0|$, iff $h_F<0$. Level 2 imposes no
+condition: any curve $\zeta(s)$ and constants $\omega_0\ne0$, $h_F$ give $\kappa$, $\sigma$ and $\tau=\omega_0u-n$. The
+hyperbolic speed $|\zeta'|/u$ is $\sqrt2|\sym\grad\uu|$ on $\Gamma$, and $\uu$ is Killing iff $\zeta$ is constant.
+\end{theorem}
+\grade{(b) \gACC; the strain formula (c) \gOUT; the form \eqref{eq:riccati} \gEX}{M126 review, v.~3, 7; X63 review, v.~1}
+
+So the metric of the normal plane is moved by the Killing field $Y$ of the two level-2 constants plus a velocity of
+hyperbolic length $2r$ set by the quadrupole, and \emph{the axis is elliptic iff the Killing part is a rotation}.
+\eqref{eq:riccati} is the vacuum $\sigma$-equation of first-order near-axis theory [GB], [LS, (5.68)--(5.69)]; in the
+elliptic case the $\sigma$ of [LS] is $-\tilde a$, $\tilde z=\tilde a+i\tilde y$ a rescaled $z$, and $\cosh d$,
+$d=\mathrm{dist}(\zeta,o)$, is the usual elongation: to leading order the flux surfaces are ellipses of axis ratio
+$e^d$ (\lane{M126} Theorem 3(d), \gOUT; the comparison is the referee's).
+
+\begin{corollary}[\lane{M126}, Corollary 3.1]\label{cor:killing}
+If $\sym\grad\uu=0$ on an arc of an elliptic germ, the axis is there a circular helix with
+$\tau=\Omega\cosh d\ne0$, $\Omega=\operatorname{sgn}(\omega_0)\sqrt{-h_F}$. A closed elliptic axis is never Killing; a closed
+Killing axis is a circle with $h_F=|Mk|^2/|k|^2\ge0$.
+\end{corollary}
+\grade{\gACC}{M126 review, v.~3}
+
+\subsection{Loop identities}
+\begin{theorem}[\lane{M126}, (S4.1) and (LM)]\label{thm:loop}
+For every solution of level 2 along a closed axis, with $\langle\cdot\rangle$ the mean over the axis,
+\begin{align}
+h_F\langle|k|^2\rangle&=\langle|Mk|^2-|\grad k|^2\rangle=\langle2\ip{Mk}{Dk}-|Dk|^2\rangle,\tag{S4.1}\\
+h_F&=\langle|Dk|^2/|k|^2\rangle-2\omega_0\langle\tau/|k|^2\rangle=\omega_0^2\langle|\zeta|^2\rangle-2\omega_0\langle u\tau\rangle.\tag{LM}
+\end{align}
+In Frenet terms (S4.1) is $-h_F\oint\kappa^2=\oint(\kappa'^2+\kappa^2\tau^2-4\kappa^2|\tilde Q|^2)$.
+\end{theorem}
+\grade{\gACC}{M126 review, v.~6; re-derived and checked symbolically by the referee}
+\noindent\emph{Proof} (\path{swarm/M126/lane/result.md}, Sec.~7c S4, and Sec.~7f, proof of Thm.~9$''$). As $M$ is
+symmetric, $\ip k{D^2k}=\ip k{Dk}'-|Dk|^2+2\ip{Mk}{Dk}$ and $|Dk|^2-2\ip{Mk}{Dk}=|\grad k|^2-|Mk|^2$; take means. (LM)
+is the mean of $(\ip k{Dk}/|k|^2)'=h_F-|Dk|^2/|k|^2+2\omega_0\tau/|k|^2$. \qed
+
+\smallskip
+\emph{Consequences} (checked by the referee). A planar closed axis is never elliptic; an elliptic one ($h_F=-\Omega^2$) has
+$\Omega^2\le\langle\tau\kappa^{-2}\rangle^2/\langle\kappa^{-4}\rangle\le\langle\tau^2\rangle$, $|W|_\Gamma|<8\sup|\tau|\sup\kappa^2$
+and $|\langle\Re(g/K)\rangle|<2\sup|\tau|$: the rotational transform on the axis is bounded by the torsion, and small
+torsion forces small $W|_\Gamma$. (S4.1) is the energy identity of $D^2k=h_Fk$: torsion and turning of the curvature
+push towards ellipticity, the quadrupole (strain) towards hyperbolicity. \emph{Literature} (referee): (LM) is the plain
+mean of the $\sigma$-equation, the torsion identity $\oint(\Delta\psi+2\tau)\kappa^{-2}=0$, and its case $\tau=0$ is
+[LS, (5.71)]; (S4.1), the $\kappa^2$-weighted mean, was not found in print: ``new in form \dots\ not in substance''.
+That \Nst\ is equivalent to $\oint(\kappa'^2+\kappa^2\tau^2)\le4\oint\kappa^2|\tilde Q|^2$ is a restatement, not a
+reduction.
+
+\subsection{What level 2 cannot decide}\label{sec:level2limits}
+On every closed curve with $\langle\tau\kappa^{-2}\rangle\ne0$, for small $\omega_0$ of its sign and
+$\langle\Re(g/K)\rangle=0$, \eqref{eq:riccati} has a unique periodic solution and $h_F=-2\omega_0\langle\tau\kappa^{-2}\rangle
++O(\omega_0^2)<0$ (M126 review, ``The loop identity'' (1); uniqueness from the proof of \lane{M126} Theorem 11,
+\gOUT, v.~20): the first-order near-axis construction of quasisymmetric configurations. So a proof of \Nst\ must use
+levels $\ge3$.
+
+\subsection{Levels 3 and 4}
+
+\begin{theorem}[\lane{M126}, Theorem 4, Propositions 5.1 and 7.1]\label{thm:levels34}
+(a) For $n\ge3$ the harmonic part of $\chi_n$ is fixed algebraically by $(W-w)_{n-2}=0$ from lower data.
+(b) Level 3 is then one real ODE $\mathcal C_3=0$ (``$h_{FF}$ is constant''); its solutions depend on an arbitrary
+function and include non-Killing ones.
+(c) Where $Q\ne0$, levels $\le4$ are three real ODEs: $\mathcal C_3=0$; $w_{11}=0$, giving $\Im(\bar QQ''')$; and
+$\mathcal E_4=0$, quadratic in $\Im(\bar QQ'')$ with leading coefficient $8|K|^2/(3|Q|^2)>0$. Equivalently: a polynomial
+vector field $X$ on $\mathcal W=\{(K,g,Q,Q',\Im(\bar QQ''))\}$ (dimension 9), depending on
+$h_F,h_{FF},\omega_F,\omega_G,\ell_{FF},\ell_{FG},\ell_{GG}$, and a function $\Xi_4$, such that the QS germs through
+level 4 are the integral curves of $X$ along which $\Xi_4$ is constant ($=h_{FFF}$).
+\end{theorem}
+\grade{\gEX}{M126 review, v.~4, 9; all base polynomials re-derived independently, term by term}
+
+Proofs: \lane{M126} Sec.~5, 7. Round 3: (b) and (c) are \lane{M23}'s Theorems 2 and 3, in Garren--Boozer form. Reality
+enters through (c): $h_{FFF}-\Xi_4^{\min}(s)=16|K|^{-4}|Q|^{-2}(\Im(\bar QQ'')-J_*)^2\ge0$ along the axis, with
+explicit $\Xi_4^{\min}$, $J_*$ (S4 item 3: ``correct as identities'', ``a genuine inequality that uses reality'').
+Like every identity of levels 3--4 it is affine in seven constants without sign, and no combination eliminating them
+was found.
+
+\begin{problem}[R4; \lane{M126} Sec.~7]\label{prob:R4}
+Does $V=\{X^j\Xi_4=0,\ j\ge1\}\subset\mathcal W\times\R^7$ have a component other than the 9-dimensional Killing family?
+\end{problem}
+\noindent If none has $h_F<0$, every elliptic QS germ is Killing and \Nst, \Nsig\ follow (Corollary~\ref{cor:killing});
+otherwise \Nst\ needs level $\ge5$ or closedness. (R4) is \gOP\ over $\R$ and $\C$; \lane{M126}'s numerical walk-down
+decided nothing. Near the circle (R4) does decide \Nst\ (Section~\ref{sec:circle}).
+
+\emph{Tube operators} (\lane{X60} Sec.~1; \gEX, X60 review v.~1). Levels 3--4 have an invariant form like level 2, e.g.
+$F_2=3P^2+2\dot q_2+|M\xi|^2$, $G_2=\cD F_2+L_1F_1$, $H_2=\cD G_2+L_1G_1$ ($P=\ip k\xi$, $q_j=\chi_j$,
+$L_1f=2P\dot f+\ip{d_vq_3}{d_vf}$); each new multipole is removed by the isomorphism $q\mapsto4\partial_{Jk}\partial_kq$,
+and a transport identity for $H-h$ and $W-w$ explains why levels 3 and 4 bring one and two scalar conditions. It
+reproduces \lane{M126}'s polynomials exactly. In it level 3 reads (\lane{X60} (9); \gEX, v.~2)
+\begin{equation}\label{eq:A}
+A=h_{FF}+\omega_F\,U_0+\omega_G\,V_0,\quad U_0=\omega_0^2(m^2-3u^2)+4\omega_0u\tau,\quad
+V_0=2h_F\omega_0m+4\omega_0^2mu\tau+2\omega_0^2uu',
+\end{equation}
+with $A$, the constant-free part of $\mathcal C_3/\kappa^4$, a function of the level-2 data.
+
+%=====================================================================================================================
+\section{Sign theorems for classes of closed axes}\label{sec:sign}
+
+\subsection{Near non-circular spherical curves}\label{sec:sphere}
+
+\begin{theorem}[\lane{X60}]\label{thm:sphere}
+Let $\Gamma_0$ be a closed, embedded, real-analytic curve on a round sphere, not a circle. There is an $H^4$
+neighbourhood $U$ of $\Gamma_0$ (arclength parametrisations, length normalised) such that every solution of levels 2
+and 3 along a closed axis in $U$ with $W|_\Gamma\ne0$ has $h_F>0$.
+\end{theorem}
+\grade{\gACC}{X60 review, Summary and v.~4, 6, 7}
+
+No bound on the field, the multipoles or the constants is assumed. $U$ shrinks as $\Gamma_0$ approaches a circle, where
+Theorem~\ref{thm:circle} applies instead. For an explicit spherical curve, $U$ contains axes with
+$\oint\tau\kappa^{-2}\ne0$, on which level 2 allows elliptic data (\gACC, v.~7; plausible in general, not shown): level 3
+does the work.
+
+\emph{Proof} (\path{swarm/X60/lane/result.md}, Sec.~2--4). \emph{Step 1: a limit criterion} (\gACC, v.~4). Let
+$\Gamma_0$ be closed with $\kappa>0$, $v$ the mean-zero primitive of $2(u\tau-\langle u\tau\rangle)$, and
+$E:=|\grad k|^2/\kappa^2+\kappa^2/4$. If $1,v',(v^2+u^2)'$ are independent and
+\begin{equation}\label{eq:I}
+uE'\notin\operatorname{span}_\R\{1,v,v^2+u^2\},
+\end{equation}
+then for some $U$ and $w_*>0$ every level-3 solution on $U$ with $0<|\omega_0|<w_*$ has $h_F>0$, and $w_*$ is not
+needed if $\langle u\tau\rangle=0$ on $\Gamma_0$. Indeed, for $h_F\le0$ (LM) reads
+$|h_F|+\omega_0^2\langle|\zeta|^2\rangle=2\omega_0\langle u\tau\rangle$; along a sequence of axes tending to $\Gamma_0$
+with $\omega_0\to0$ (by hypothesis, or forced by this identity if $\langle u\tau\rangle=0$ on $\Gamma_0$) the rescaled
+curve of metrics tends to $(v,u)$. \eqref{eq:A} is affine in $h_{FF},\omega_F,\omega_G$,
+which may diverge; rewritten in a basis of $\operatorname{span}\{1,U_0,V_0\}$ whose members converge (to $1$, $4u\tau$,
+$(v^2+u^2)'$), its coefficients converge, because the Gram matrix of the limits is invertible. The constant-free $A$
+converges as a distribution to its value at $Dk=0$, $h_F=0$, which is $A=2(uE')'$ (\lane{X60} (10), \gEX, v.~3). One
+integration contradicts \eqref{eq:I}. \emph{Step 2: spheres.} On a sphere of radius $R$, $1/\kappa=R\cos\varphi$ and
+$\tau=\varphi'$ for a periodic angle $\varphi$, so $u\tau$ is exact, $dv/d\varphi=2u$, and
+$\frac{d^2}{dv^2}(v^2+u^2)=\sec^2\varphi>0$. If $uE'=f(v)\in\operatorname{span}\{1,v,v^2+u^2\}$, $f$ vanishes at both ends
+of the range of $v$ (extrema of $\varphi$, where $E'=0$); by strict convexity it is then zero or of one sign inside, and
+$\oint E'=0$ excludes the latter. So the geodesic curvature
+$d=R^{-1}\tan\varphi$ has constant energy $R^2d'^2/(1+R^2d^2)+(1+R^2d^2)/(4R^2)$. \emph{Step 3: embeddedness.} Then the
+vector $V=d\,x+d'T+(E+\frac12-\frac12d^2)\,x\times T$ is conserved (unit sphere), and an estimate of the azimuth about
+$V$ over one positive lobe of $d$ shows that two points of the lobe at equal height coincide. \qed
+
+\smallskip
+\emph{Related results.} (a) Every non-circular closed planar curve of positive curvature has an $H^4$ neighbourhood with
+$h_F>0$ for level-2-3 solutions with a prescribed bound on the sextupole (\gOUT, X60 review v.~5; missing: a written
+$H^{-1}$ bound). Planar curves lie on the locus where $1,v',(v^2+u^2)'$ are dependent, ``$\zeta$ on a hyperbolic
+geodesic''. (b) \eqref{eq:I} is the first equation of the limit system of Section~\ref{sec:limit} (X60 review).
+\lane{X59} proved that it has no non-circular periodic solution with $\tau=(\Phi(\kappa))'$ or with $\kappa$ constant
+(Theorem~\ref{thm:rigidclasses}). Composing, every smooth non-circular closed curve with $\kappa>0$ and
+$\tau=(\Phi(\kappa))'$ whose curve of metrics is not on a hyperbolic geodesic, and every non-circular one of constant
+curvature and zero total torsion, has an $H^4$ neighbourhood with $h_F>0$ for all level-2-3 solutions with
+$W|_\Gamma\ne0$, without bounds (\gOUT, X59 review, fact 7: ``the composition is mine and has had no second reader'').
+(c) At a circle the three functions of the criterion vanish, and \eqref{eq:A} linearises to the near-circle equation,
+which has elliptic closed modes (\gACC, X60 review v.~10). And \eqref{eq:I} alone has non-circular closed solutions
+(X59 review, ``Comparison with X60'' 3: equation exact, closure numerical to $10^{-12}$): level 3 cannot settle the
+question alone; $\hat P$ (Section~\ref{sec:limit}) excludes those families.
+
+\subsection{Near the circle}\label{sec:circle}
+
+\begin{theorem}[\lane{M126}, Theorem 13]\label{thm:circle}
+For $N\ge1$, $r_0,B_{\max}>0$ there is $\delta>0$ such that no QS germ with $h_F<0$ along an axis of length $2\pi N$,
+whose field extends to a vacuum field with $|\B|\le B_{\max}$ on the tube of radius $r_0$ about the axis, has
+$\|\kappa-1\|_{H^8}+\|\tau\|_{H^8}\le\delta$ (equivalently, by interpolation, $\sup|\kappa-1|+\sup|\tau|\le\delta'$).
+\end{theorem}
+\grade{\gOUT; its exact inputs \gEX}{M126 review, v.~18, 22}
+
+Missing for ACCEPTED: written proofs of the quoted analytic facts (analyticity of the level-4 map between Sobolev
+spaces with uniform remainder bounds, the solution operators of two scalar ODEs, the bound on $R(\nu)$ below);
+$\delta$ is not explicit.
+
+\emph{Idea} (\lane{M126} Sec.~7f, Propositions 7.10--7.15, Theorems 12--13). (1) For an axis $\varepsilon$-close to a
+circle with $W|_\Gamma=O(\varepsilon^2)$, the logarithmic derivatives of $w$ may be as large as
+$\varepsilon^{-2},\dots,\varepsilon^{-8}$ (a zero of $w$ at distance $O(\varepsilon^2)$ from $(1,0)$, as near
+axisymmetric fields with a hexapole on the axis circle). At leading order levels 3--4 collapse to one conservation law,
+$\mathcal C_3=2|K|^4I_3'+O(\varepsilon^2)$ (Prop.~7.10, \gEX), which admits closed elliptic axes (Props.~7.8--7.9,
+\gCL). (2) At the next order the equations are linear in the deformation: for a mode of frequency $\nu$, fifteen real
+equations in five unknown constants, with two constant-free combinations, $-\Gamma a_G\cP_\nu$ with
+$\cP_\nu=\frac14k_0^6\nu^6+(4k_0^2\nu^4+2k_0^4\nu^2)Y+32Y^2>0$, and one that for $a_G=0$ is a quadratic
+$\mathcal Q_\nu(\Gamma^2a_F^2)$ (Prop.~7.12, \gEX; $k_0$ the curvature of the circle, $\Gamma\ne0$ the rescaled
+$W|_\Gamma$, $a_F,a_G$ the rescaled $\omega_F,\omega_G$, $Y\ge0$ explicit). The sign of $\cP_\nu$ is where reality
+enters. Only $a_G=0$ and modes $|n|\ge4$ at two hexapole strengths survive; an independent Cartesian elimination gives
+the same three polynomials (Prop.~7.6, \gACC, v.~15). (3) On that set the second harmonic is obstructed by an explicit
+$\Phi\ne0$ (Prop.~7.14, \gEX). (4) Compactness (Theorem 12, \gOUT): for axes with bounded frequency content
+($\|\mathrm{dev}\|_{H^9}\le\Lambda\|\mathrm{dev}\|_{H^8}$) and bounded sextupole and octupole, normalised deviations
+converge to a solution of (2) that (3) excludes; so the axis is a circle, hyperbolic by (LM). (5) The tube bounds the
+multipoles and makes $\kappa,\tau$ analytic in a strip, confining the deviation to frequencies $\lesssim\log(1/\delta)$,
+where the linearised level-4 operator $\nu^4P_0+\nu^5P_1+R(\nu)$ ($P_0$ invertible, $P_1=O(|Q|)$) is elliptic; so (4)
+applies. (LM) keeps $W|_\Gamma$ small for elliptic axes.
+
+\emph{Related, all \gOUT} (v.~19--21): formal families of closed axes converging to a circle with bounded sextupole
+and octupole have $h_F>0$, and are circles to all orders if $W|_\Gamma\to0$ (Cor.~9.1, Thm.~10); in every
+finite-dimensional analytic family of curves the circle has a neighbourhood free of elliptic axes with bounded
+sextupole and octupole (Thm.~11). Round 3: Prop.~7.8(d) and Thm.~9(i) correspond to \lane{X28}. Not reached:
+unbounded multipoles, and deviations at frequencies $\sim1/|Q|$, where the system has real characteristics.
+
+\subsection{Near symmetric data, and quadrupole-free axes}\label{sec:symmetric}
+Killing solutions with elliptic axis are helices, so a closed elliptic axis is near them at most along an arc; the
+next two theorems constrain one axis point.
+
+\begin{theorem}[\lane{M126}, Theorem 5, Corollary 5.1]\label{thm:killingjets}
+Call a Killing jet non-degenerate if the level-$\le4$ conditions, prolonged to 11-jets of axis data, have rank
+$\dim J_{11}-9$ there (so that the Killing jets form a 9-dimensional manifold nearby). The non-degenerate jets form
+an open subset of the Killing family containing two elliptic helices, a hyperbolic helix and a hyperbolic axisymmetric
+circle. A QS germ whose 11-jet of axis data at one point is near a non-degenerate
+Killing jet has $\uu$ Killing; so \Nst\ holds for tubes $C^{12}$-close, at one axis point, to a non-degenerate Killing
+germ.
+\end{theorem}
+\grade{\gACC\ (exact and proof)}{M126 review, v.~8; ranks recomputed with independent code}
+\noindent\emph{Idea} (Sec.~6). Exact ranks over $\Q(i)$ grow by one compatibility condition per jet order ($3m-6$,
+$5\le m\le11$) until only the Killing family is left; then $K'=i\tau_0(s)K$ forces $\tau_0'=0$. Not covered: $Q=0$
+jets, and stellarator-symmetric Killing jets, which have one non-Killing first-order deformation (rank $\dim-10$; Lemma
+7.2, \gACC, v.~11). Round 3: \lane{M23}'s Lemma 4 (ACCEPTED there); \lane{M126} adds the germ statement and the open class. It is the
+axis analogue of the guide's rigidity theorem [G, Theorem 2], which works off the axis, at points with $G\ne0$.
+
+\begin{theorem}[\lane{M126}, Theorem 7, Corollary 7.3]\label{thm:symjets}
+In the stellarator-symmetric class, a germ whose 12-jet of axis data at a symmetric point is near one of six explicit
+symmetric helical Killing jets, or an open set of symmetric Killing jets around them, has $\uu$ Killing: \Nsig\ holds
+there.
+\end{theorem}
+\grade{\gACC\ (exact and proof)}{M126 review, v.~12}
+\noindent The extra deformation is unobstructed at second order on 11-jets and obstructed on 12-jets (Sec.~7d).
+Non-symmetric germs near symmetric Killing jets are not covered.
+
+\begin{theorem}[\lane{M126}, Theorem 6]\label{thm:Q0}
+An elliptic QS germ with $Q\equiv0$ on an arc has $\uu$ Killing; so \Nst, \Nsig\ hold for such germs.
+\end{theorem}
+\grade{\gACC}{M126 review, v.~5}
+\noindent\emph{Idea} (Sec.~5). (L2) gives $K=\alpha e^{i\Omega s}+\beta e^{-i\Omega s}$; if $\alpha\beta\ne0$, levels 3 and
+4 force the constants and then that $|K|^4$ is constant, a contradiction. Round 3: \lane{M23}'s Lemma 5 (accepted in outline there).
+
+\begin{theorem}[\lane{M126}, Theorems 8, 8$'$, 8$''$, Corollary 7.7]\label{thm:families}
+Let $\B_\varepsilon$ be vacuum fields with normalised witnesses $\uu_\varepsilon$ on a fixed solid torus, real-analytic in
+$(x,\varepsilon)$, with $\B_0$ axisymmetric. No sequence $\varepsilon_j\to0$ gives germs with elliptic closed axes
+converging in the torus. For $\B_0=c\grad\phi$ hypotheses on $\B_\varepsilon$ alone suffice.
+\end{theorem}
+\grade{\gACC}{M126 review, v.~13--16}
+\noindent\emph{Idea} (Sec.~7e). A closed elliptic axis can approach a symmetric field only if it is axisymmetric with
+$W=0$ on the axis circle: $c\grad\phi$, or $c\grad(\phi+f)$, $f=O(\mathrm{dist}^3)$. Expanding in $\varepsilon$ and in
+Fourier modes $e^{in\phi}$ around the closed axis, integrality of $n$ makes the linearised problem rigid: by hand for
+$c\grad\phi$ (first order due to [PH]), by an exact elimination for $f\ne0$ (Prop.~7.6); induction gives all orders.
+($c\grad\phi$ is the guide's helicoid field with $c_Z=0$, $W\equiv G\equiv0$ [G, Sec.~5.7].)
+
+\subsection{A level-2 criterion: strain beats rotation}\label{sec:cone}
+
+\begin{theorem}[\lane{X63}, (10)--(13)]\label{thm:cone}
+Let a closed axis carry level-2 data with $\omega_0\ne0$ and $M$ nowhere zero; $\hat M=M/r$. If
+$\|\grad\hat M\|_{\rm op}\le2r$ everywhere, then $h_F\ge0$, and $h_F>0$ if the inequality is strict somewhere; indeed
+$h_F\ge\omega_0^2\oint(2r-\|\grad\hat M\|)\kappa^{-2}/\oint(2r+\|\grad\hat M\|)\kappa^2$.
+\end{theorem}
+\grade{\gACC}{X63 review, v.~6--8}
+\noindent\emph{Proof} (\path{swarm/X63/lane/result.md}, ``A sign class from the developed metric curve''). The tensor
+$Dk\otimes Dk-h_Fk\otimes k$ is $D$-parallel. Pairing it with $\hat M$ and using $\hat MM+M\hat M=2r\,\mathrm{Id}$ gives,
+with $C=2r\,\mathrm{Id}-\grad\hat M$, $h_F\oint\ip{Ck}k=\oint\ip{C\,Dk}{Dk}$; $C\ge0$ has trace $4r>0$ and $k,Dk$ are
+independent. \qed
+
+\smallskip
+\emph{Hyperbolic reading} (\gACC). Remove the Killing drift: $\hat\zeta(s)=\Phi_{-s}(\zeta(s))$, $\Phi$ the flow of $Y$.
+It has speed $2r$ and geodesic curvature $k_g=(\theta'+2\tau)/(2r)$ ($\sigma=re^{i\theta}$), and
+$\|\grad\hat M\|=|\theta'+2\tau|$: the criterion is $|k_g(\hat\zeta)|\le1$, less curved than a horocycle. For $h_F<0$, at the
+point of the loop farthest from the centre $o$ of $Y$, $|k_g|\ge\coth d>1$. Sharp: on helices $h_F=r^2-\tau^2$.
+\emph{Scope} (referee): a level-2 statement, using nothing beyond $D^2k=h_Fk$. In general form it is the invariant-cone
+criterion for the linearised field-line flow along a closed field line of \emph{any} vacuum field: if $\xi'=M\xi$ in a
+parallel frame, $\frac{d}{ds}\ip{\hat M\xi}\xi=\ip{(2r+\grad\hat M)\xi}\xi$, so under $\|\grad\hat M\|\le2r$ the
+return map is not elliptic. It is
+independent of (S4.1) and (LM), but not progress on \Nst, since level 2 is free. The lane and the project record called
+it a level-3 criterion that survives from the mechanics of Section~\ref{sec:limit}; the referee corrects both.
+
+%=====================================================================================================================
+\section{The degenerate limit $W\to0$}\label{sec:limit}
+
+\subsection{Origin, and relation to the guide}
+\lane{M126} (Sec.~7f) expanded levels 3--4 for axes of any shape in the scaling (S): $K,Q=O(1)$, $g=\varepsilon^2G$,
+$h_F=\varepsilon^4\eta$, $h_{FF}=O(\varepsilon^2)$, $\omega_F=\varepsilon^{-2}a_F$, $\omega_G=\varepsilon^{-4}a_G$,
+$\ell_{FF},\ell_{FG},\ell_{GG}=O(\varepsilon^{-4},\varepsilon^{-6},\varepsilon^{-8})$. At leading order the axis is a circle
+or ``case II'' holds ($(w^2)_{FG}=(w^2)_{GG}=0$) and levels 3--4 reduce to one conservation law (Prop.~7.10, \gEX\ for
+(a), (b), v.~17). In the limit $Q=-K'/(2\bar K)$, i.e.\ $Mk=-\grad k$, $Dk=0$: the quadrupole is slaved to the curve and
+$\grad G=0$ on the axis. The next order adds five real ODEs $E_1=E_2=0$ (complex), $E_3=0$ (Prop.~7.12, \gEX), of which $E_2$ and $E_3$
+follow from the rest (two exact identities in the dictionary of \path{statements/degenerate_axis.md}, rechecked by the
+X59 referee).
+
+\emph{Relation to the degenerate axis of [G, Sec.~5.7, Theorem 13].} There a degenerate axis is an axis of an actual
+stellarator-symmetric field with regular nested flux surfaces at whose crossing point $x_0$ with the symmetry line $W$
+vanishes; the flux Hessian is then not definite, since elliptic axes have $W\ne0$. The limit system is not a class of
+fields: it is the limit of the rescaled near-axis data of germs with $W|_\Gamma\ne0$, elliptic or not, as
+$W|_\Gamma\to0$ with the derivatives of $\log w$ blowing up as in (S), i.e.\ as a zero of $w$ approaches $(1,0)$. Its
+limit axes share the two features of the guide's case ``$W\equiv0$ on $I$'': $W=0$ and $\grad G=0$ on the axis. Its
+natural neighbours are the axisymmetric fields of Theorem~\ref{thm:families}: case II is the neighbourhood of
+$c\grad(\phi+f)$ with a hexapole $f$, and the families through $c\grad\phi$ (the helicoid field with $c_Z=0$) are its case
+of zero hexapole (\lane{M126}, ``What this says'' 4). Neither result uses the other; the guide's theorem concerns one
+point of a symmetric field and five finite statements, the limit system the whole axis without symmetry, and its
+solutions are not claimed to be data of any field.
+
+\subsection{The system}
+For a closed curve with $\kappa>0$ put $p:=\kappa'/\kappa+i\tau=K'/K$, $u:=\kappa^{-2}$, $w:=\kappa^2$, and let
+$m'=2u\tau$ (possible iff $\oint\tau\kappa^{-2}=0$, the limit of (LM)). Then $\mu:=m+iu$ is the limit of $\zeta$,
+$\mu'=-2iup$, with hyperbolic speed $2|p|$. The seven real constants are $a_F,a_G$, $d_{FG},d_{GG}$ (rescaled deviations
+from case II), $\eta$, $a_{FF}$ (rescaled $h_F,h_{FF}$) and $a_{FFF}=h_{FFF}$.
+
+\begin{definition}[\path{statements/degenerate_axis.md}]\label{def:limit}
+A \emph{closed solution} satisfies
+\begin{equation}\label{eq:Ilaw}
+I:=u(|p|^2)'+\tfrac12\Re p-a_Fm-\tfrac12a_G(m^2+u^2)\ \text{ constant},\qquad\hat P=0,
+\end{equation}
+where $\hat P$ is an explicit complex polynomial (129 terms) in $u$, $m$, $p,\dots,p''''$, conjugates and constants,
+whose third-order part is $2up'''$ and whose only fourth-order term is $8u^2\bar p\,p''''$.
+\end{definition}
+
+Circles are solutions (for suitable constants); helices solve locally but do not close, as $m$ is not periodic. The
+first equation is \lane{M126}'s law ``$I_3$ constant'' and \lane{X60}'s \eqref{eq:I}: $u(|p|^2)'+\frac12\Re p=uE'$ and
+$\operatorname{span}\{1,m,m^2+u^2\}=\operatorname{span}\{1,v,v^2+u^2\}$ (X60 review). $\hat P=0$ is level 4.
+
+\begin{problem}\label{prob:limit}
+Is every closed solution of the limit system a circle?
+\end{problem}
+\noindent Through \lane{M126}'s compactness argument (Theorem 12, \gOUT) a positive answer gives neighbourhoods free of
+elliptic germs with small $W|_\Gamma$ and bounded rescaled constants. Removing the bounds needs the level-4 version of
+\lane{X60}'s regularised limit (X60 review, open question 3), not done. So even a full answer gives \Nst\ only in a
+corner.
+
+\subsection{Hyperbolic mechanics}
+Let $v=\mu'$. The energy $E:=|p|^2+\frac14\kappa^2=\frac14(|v|^2_{\gH}+w)$ is the $E$ of \eqref{eq:I}; $w=1/u$ is the
+moment of the parabolic Killing field $\partial_m$. The first equation in \eqref{eq:Ilaw} is
+\begin{equation}\label{eq:energy}
+E'=\big(I+a_Fm+\tfrac12a_G(m^2+u^2)\big)/u ,
+\end{equation}
+the energy changes at the rate of a Killing moment ($1/u$, $m/u$, $(m^2+u^2)/u$ are the moments of the Killing fields
+of $\HH$). At $a_F=a_G=0$ periodicity gives $I=0$, $E$ constant, and on regular arcs a unique $b$ with
+\begin{equation}\label{eq:magnetic}
+\grad_sv=-\tfrac12\grad w+b\,Jv :
+\end{equation}
+$\mu$ is a charged particle in $\HH$ with potential $w/2$ and magnetic field $b$ (\lane{X59} (7)).
+
+\begin{theorem}[\lane{X59}]\label{thm:X59}
+If $a_F=a_G=d_{FG}=d_{GG}=0$ (any $\eta,a_{FF},a_{FFF}$), every solution with periodic $\kappa,\tau,m$ is a circle.
+\end{theorem}
+\grade{\gACC}{X59 review, v.~5--6}
+\noindent\emph{Proof} (\path{swarm/X59/lane/result.md}, ``A second first integral'', ``Hyperbolic dilation''). At
+$a_G=0$, $w\Im\hat P=8\mathcal J'$ modulo \eqref{eq:energy} (X59 (5), \gEX), and at $a_F=0$, $I=0$,
+$\mathcal J=uS''+d_{FG}m+\frac12d_{GG}|\mu|^2$, where $S:=\frac14\gH(Jv,\grad_sv)+\frac18\gH(\partial_m,v)$ satisfies
+$S'=|p|^2b'$. With $d_{FG}=d_{GG}=0$, $S''=\mathcal Jw$ forces $\mathcal J=0$, then $S'=0$: $b$ is constant (across the
+isolated zeros of $v$ too). Pairing \eqref{eq:magnetic} with the dilation field $Z=m\partial_m+u\partial_u$ ($Zw=-w$),
+\begin{equation}\label{eq:drift}
+\tfrac{d}{ds}\big(\gH(Z,v)-b\,m/u\big)=w/2>0,
+\end{equation}
+which no periodic solution allows. (A helix escapes: its $m$ is not periodic.) \qed
+
+\begin{theorem}[\lane{X59}, resumed turn]\label{thm:X59b}
+Let $a_F=a_G=0$. (a) On $E$ constant and modulo the imaginary equation, $\Re\hat P$ is $4a_{FFF}$ plus the
+derivative of a smooth periodic function. So periodic solutions have $a_{FFF}=0$, $E$ constant, and, with $q=m^2+u^2$, constants $c,k$ and an explicit
+$T$,
+$S''=w(c-d_{FG}m-\frac12d_{GG}q)$, $T'=w(k+2cm-\frac12d_{FG}q)$; conversely these give $\hat P=0$ when $a_{FFF}=0$.
+(b) If $w$ and $w'$ satisfy a polynomial relation on an open interval (e.g.\ an arc of $\mu$ is on an algebraic curve),
+the solution is a circle.
+\end{theorem}
+\grade{(a) \gEX, (b) \gACC}{X59 review 2, v.~1, 8}
+\noindent\emph{Idea of (b).} The solution lives on a compact Riemann surface; at every place the leading orders show
+that $S$ has no pole, so $S$ is constant, and \eqref{eq:drift} concludes. A transcendence argument in place of
+estimates: ``the turn's best idea'' (referee).
+
+\begin{theorem}[\lane{X62}]\label{thm:X62}
+Let $a_F=a_G=0$, with any $d_{FG},d_{GG},\eta,a_{FF},a_{FFF}$. Every solution with periodic $\kappa,\tau,m$ is a circle;
+stops of $\mu$ are allowed and closure of the space curve is not used. With $E,c,k$ fixed, a non-stationary local
+solution exists only if $d_{FG}=d_{GG}=c=k=0$: a helix or the constant-$b$ magnetic flow on
+$P_0:=2w\Im p-bw=8E^2/b-4Eb$; on both, $P_0[m(s+L)-m(s)]=\frac12\int_s^{s+L}w>0$ over a period $L$ of $(\kappa,\tau)$.
+\end{theorem}
+\grade{\gACC}{X62 review, v.~2--7}
+\noindent\emph{Key step} (\path{swarm/X62/lane/result.md}, ``Algebraic dimension of the fixed moment equations''). Let
+$P(t)=k+3ct-\frac32d_{FG}t^2-\frac12d_{GG}t^3$, $n=\deg P$. If $(c,d_{FG},d_{GG})\ne0$, $m$ and $w$ are algebraically
+dependent on every moving arc: the second moment gives $b'$ rationally in the state, the first is then an algebraic
+condition on $b$, whose Newton polygon at a place over $m=\infty$ has the single edge $b^5\leftrightarrow m^{2n}$; so
+$b\sim Bm^{2n/5}$ with derivative of degree $4n/5$, while the formula for $b'$ has degree $3n/5$. Theorem~\ref{thm:X59b}(b)
+concludes; $d_{FG}=d_{GG}=0$ is Theorem~\ref{thm:X59}. In particular the stellarator-symmetric limit system with $a_F=0$
+has only circles. \emph{Referee's reading:} the first integrals reflect overdetermination (three real equations for two
+functions), not integrability; the variational structure (actions, Kirchhoff rods) belongs to the constant-$b$ flow,
+which exists only at $d_{FG}=d_{GG}=c=k=0$ and never closes. This supersedes the mod-$p$ evidence (\gCL) of X59's
+second referee.
+
+\subsection{Special classes, near the circle, what is open}\label{sec:limitopen}
+
+\begin{theorem}[\lane{X59}, \lane{X62}, with \lane{X60}]\label{thm:rigidclasses}
+For all constants: (a) ``$I$ constant'' alone forces a circle if $\kappa$ is constant, or if $m=f(u)$, i.e.\
+$\tau=(\Phi(\kappa))'$ (planar curves; spherical curves with one-signed geodesic curvature); (b) the full system forces a
+circle if $\mu$ lies on a hyperbolic geodesic or a Euclidean ellipse, if $\kappa$ is even and $\tau$ odd about a point,
+if $|p|$ is constant, or if the curve lies on a sphere.
+\end{theorem}
+\grade{\gACC}{X59 review, v.~3, 4, 7--9; X62 review, v.~12, 15}
+\noindent For (a): along $m=f(u)$, with hyperbolic arclength $r$, $4E=r'^2+w(r)$ and \eqref{eq:energy} is a function of
+$r$; multiplying by $r'$ gives $\oint w_r\,r'^2=0$ with $w_r<0$. Further classes for $a_G=0\ne a_F$ (conics; Fourier or
+elliptic curvature) and the uniform estimates of X59's resumed turn (among them $C^0$-isolation of the circle at
+$a_F=a_G=0$) are graded but called patchwork by the referees, and omitted. Mirror symmetry ($\tau$ odd) is not
+stellarator symmetry ($\kappa,\tau$ even).
+
+\emph{Near the circle.} The statement's first target (isolation of the circle among $C^{11}$-close closed solutions
+with bounded constants) holds: a $C^{11}$ bound makes $8u^2\bar pp''''$ lower order, a periodic estimate gives
+$\|p\|_{H^9}\le C\|p\|_{L^2}$ (\gACC), and \lane{M126}'s Theorem 12 applies (\gOUT, inherited; X59 review, v.~1--2).
+The referee calls it soft: the singular modes at wavenumbers $\sim1/|p|$ cannot occur in a $C^{11}$ ball.
+
+\emph{Stellarator symmetry.} The system is covariant under $s\mapsto-s$, $p\mapsto-\bar p$, $m\mapsto-m$ with
+$(a_G,d_{FG},I)\mapsto-(a_G,d_{FG},I)$ (\gEX, X59 review); since $h,w$ are even in $G$ for a symmetric field, the
+symmetric system has $a_G=d_{FG}=I=0$ (\gOUT). With $a_F=0$ it has only circles (Theorem~\ref{thm:X62}). With
+$a_F\ne0$ (``case A'') it is \gOP: energy is not conserved, there is one first integral, and no algebraic-trajectory
+theorem at variable energy (X62 review).
+
+\emph{Numerics for case A} (\lane{X61}; numerical evidence only). A search found no closed non-circular solution (\gCL:
+numerical, finite search, bounded boxes). It found a non-circular orbit of the first equation and $\Im\hat P=0$ that
+closes in space after four periods and violates $\Re\hat P=0$ (\gNUM, ACCEPTED: reproduced independently to
+$10^{-26}$). A dimension count (heuristic, ACCEPTED) predicts no solutions generically, so finding none is the expected
+outcome: ``moderate evidence for rigidity in case A, not strong evidence''.
+
+\emph{Status.} The referees of \lane{X61}--\lane{X63} recommend stopping the route: a complete classification gives
+\Nst\ only at small $W$ with bounded constants, after the bound-free scaling step, and the mechanics does not continue
+to $W\ne0$ (Section~\ref{sec:X63}).
+
+%=====================================================================================================================
+\section{Why the mechanics stops at $W\ne0$}\label{sec:X63}
+
+The mechanics rests on the energy law \eqref{eq:energy}. \lane{X63} shows that it has no continuation to $\omega_0\ne0$,
+already at level 3. With $\sigma=re^{i\theta}$, $x=\kappa'/\kappa$ and $\zeta=m+iu$ as in Theorem~\ref{thm:curve}, put
+\[E:=r^2+\tfrac1{4u}=\tfrac14\big(|\zeta'-Y(\zeta)|^2_{\gH}+\kappa^2\big),\qquad\Lambda:=2uE'+5\omega_0umr^2 ;\]
+as $\omega_0\to0$, $E$ becomes the energy of the limit system.
+
+\begin{theorem}[\lane{X63}, (3), (4), (6)]\label{thm:balance}
+Level 3 is exactly
+\begin{equation}\label{eq:balance}
+\Lambda'+2\omega_0u^2\,\Im(\bar\sigma\sigma')=\cP(\zeta,\zeta'),
+\end{equation}
+with $\cP$ explicit in position, velocity and $h_F,h_{FF},\omega_F,\omega_G$. On each velocity plane the work form of the
+middle term, $\beta=\frac{\omega_0}2\Im(\overline{v-Y}\,d_vv)$, has $d_v\beta=\omega_0u^2\,dA_\HH$, unchanged when
+$\Lambda$ is changed by any function of position and velocity. Around a closed axis $\oint\cP\,ds$ is $\omega_0$ times
+the signed area enclosed by the hodograph $\zeta'-Y(\zeta)=2iu\sigma$.
+\end{theorem}
+\grade{\gEX}{X63 review, v.~1--2; second derivation by the referee}
+
+As $\omega_0\to0$ with $h_F=O(\omega_0^2)$ and zero level-3 constants, \eqref{eq:balance} becomes $(2uE')'=0$, the law
+\eqref{eq:energy} at $a_F=a_G=0$. At $\omega_0\ne0$ the work term is there even when all level-3 constants vanish.
+\eqref{eq:balance} is the explicit form of \eqref{eq:A}; the period identity has no sign.
+
+\begin{theorem}[\lane{X63}]\label{thm:nofirstintegral}
+Fix $\omega_0\ne0$ and $h_F,h_{FF},\omega_F,\omega_G$. On the regular part $M\ne0$, every smooth local first integral of
+finite order of level 3 (a function of $s$, finitely many derivatives of the curve of metrics and, optionally, the
+position and Frenet frame of the axis) is locally constant.
+\end{theorem}
+\grade{\gACC}{X63 review, v.~3}
+\noindent\emph{Proof} (\path{swarm/X63/lane/result.md}, ``Why a different local energy cannot absorb the work''). On
+$M\ne0$, level-3 solutions are exactly those of a regular first-order system for $(m,u,r^2,\Lambda)$, namely
+\eqref{eq:riccati} together with $(r^2)'=(\Lambda-x-5\omega_0umr^2)/(2u)$ and $\Lambda'=\cP-2\omega_0u^2r^2\theta'$, driven
+by an \emph{arbitrary} angle $\theta(s)$. Derivatives of $\theta$ drop out of a first integral $F$, and the coefficient of
+$\theta'$ forces $F=F(s,m,u,r^2,t)$, $t=\theta+\Lambda/(2\omega_0u^2r^2)$. The drift of $t$ is quadratic in $t-\theta$,
+the other coefficients are trigonometric in $\theta$; continuing in $\theta$ and comparing $\theta$ with
+$\theta+2\pi k$, the $k^2$ and $k$ terms give $F_t=F_{r^2}=0$, the rest $F_m=F_u=F_s=0$. \qed
+
+\smallskip
+Also \gOUT\ (v.~4--5): no first-order deformation in $\omega_0$ of the limit integral exists along
+$h_F=-\omega_0^2$, and no finite-order quantity has its rate prescribed by position, even as a Killing moment with
+coefficients chosen per solution. \emph{Not covered:} levels 3 and 4 jointly, non-local quantities, identities valid
+only on closed trajectories, complex data. \emph{Consequence} (referee): the energy law, the magnetic coefficient and
+the drift are artefacts of the limit. At $W\ne0$ levels $\le4$ are a determined vector field plus one conserved
+function (Theorem~\ref{thm:levels34}), whose local first integrals exist trivially; what would matter is (R4) itself or
+a Lyapunov function along $X$, and \lane{M23} found none. What transfers is that the limit integrals reflect
+overdetermination, which levels $\le4$ show at $W\ne0$ too (Theorem~\ref{thm:killingjets}).
+
+%=====================================================================================================================
+\section{What is open, and what is being tested}\label{sec:open}
+
+\subsection{Where a counterexample would have to live}
+With the grades above: a QS germ along a closed axis with $h_F<0$ has its rotational transform bounded by the
+torsion; its axis is not planar, not in the neighbourhood of Theorem~\ref{thm:sphere} of any non-circular spherical
+curve, and, if the field is bounded on a fixed tube, not close to a circle; at no axis point is it near a non-degenerate Killing germ; its
+quadrupole does not vanish on an arc; and it is not reached by an analytic family from an axisymmetric field. Not
+excluded: the generic case far from circles, spheres and symmetric jets, and thin tubes (unbounded multipoles).
+
+\subsection{Open questions}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \Nst\ and \Nsig; (R4), over $\R$ and $\C$.
+\item Theorem~\ref{thm:circle} without the tube (unbounded multipoles; frequencies $\sim1/|Q|$, real characteristics),
+ and \lane{M126}'s Theorems 12--13 to ACCEPTED by writing the analytic part. The X59 referee suggests, unchecked, that
+ X59's derivative estimate transfers to small $W\ne0$ (the $Q''''$ coefficient of the sheared level-4 equation is
+ $-8i|K|^2\bar Q$, M126 review v.~22).
+\item The bound-free scaling step (level-4 regularised limit): it would make the limit-system theorems bound-free near
+ $W=0$, and the planar statement of Section~\ref{sec:sphere} too.
+\item The limit system for $(a_F,a_G)\ne0$, in particular the symmetric case A (route stopped).
+\item Non-symmetric germs near symmetric Killing jets (a third-order computation); Theorem~\ref{thm:families} as a
+ neighbourhood statement.
+\item Away from small $W$ and far from circles: (LM) bounds the elliptic range,
+ $|\omega_0|<2|\langle u\tau\rangle|/\langle u^2\rangle$, but no identity of levels 3--4 gives a sign.
+\end{enumerate}
+
+\subsection{The two questions being tested now}
+Two lanes launched on 1 December (commit \texttt{9f60088}) are \gRUN; nothing below is a result.
+
+\textbf{\lane{X64}: are levels $\le4$ of finite type?} The lane treats (R4) as computer algebra: build $X$ and
+$\Xi_4$ from \lane{M126}'s code, prolong $X^j\Xi_4$ modulo primes at random constants, and test, in the style of X59's
+second referee (fix some coordinates, ask whether the saturated prolonged ideal is the unit ideal), whether $V$ has points
+off the Killing family, which is the positive control; a one-hour gate decides feasibility. ``Nothing off Killing at
+generic constants'' would make \Nst\ at level 4 a statement about a proper algebraic set of constants: evidence mod $p$,
+not a proof.
+
+\textbf{\lane{X65}: where does positivity enter?} The lane asks where positivity can enter beyond the Killing case: an inequality true only for a
+definite metric and real data that uses quasisymmetry beyond level 2 (e.g.\ $\Delta F\ge0$ with $\uu(F)=0$, a Bochner
+identity for $\uu$, the averaged metric of the circle action), or a precise negative for a natural class of positivity
+arguments containing the Killing proof, or what Theorem~\ref{thm:signature}'s complex solution violates, as a real
+inequality.
+
+\begin{thebibliography}{99}
+\bibitem[G]{G} Lane M29, \emph{Is every quasisymmetric equilibrium symmetric? A guide to the problem and to what the
+swarm found}, \path{reports/guide.tex} (16 November 2026); numbers refer to its compiled version.
+\bibitem[GB]{GB} D.~A. Garren, A.~H. Boozer, Phys. Fluids B \textbf{3} (1991) 2805 and 2822.
+\bibitem[LS]{LS} M. Landreman, W. Sengupta, \emph{Direct construction of optimized stellarator shapes. Part 1},
+J. Plasma Phys. \textbf{84} (2018) 905840616; arXiv:1809.10233.
+\bibitem[PH]{PH} G.~G. Plunk, P. Helander, \emph{Quasi-axisymmetric magnetic fields: weakly non-axisymmetric case in a
+vacuum}, J. Plasma Phys. \textbf{84} (2018) 905840205; arXiv:1801.02990.
+\end{thebibliography}
+
+\end{document}
