@@ -1,0 +1,10 @@
+[      2 s] zero (); grading D (weights {'b2': 2, 'b3': 3, 'b4': 4, 'b5': 5, 'b6': 6, 'i2': 2, 'i3': 3, 'i4': 4, 'i5': 5, 'i6': 6, 'i7': 7, 'r3': 3, 'r4': 4, 'r5': 5, 'r6': 6, 'r7': 7, 't2j1': 2, 't3j1': 3, 't4j1': 4, 't5j1': 5, 't6j1': 6, 't7j1': 7, 'r2': 2, 'b': 1, 'g': 1, 'k': 1}); univ; system raw_m7.json (sha256 0242d4974ba69cd0..): 26 variables, 47 generators of degrees [4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14]; degree 18; multiplier r2; prime 2147483647
+[     10 s] parity 0: 181548 monomials of degree 18, 173852 of them (non-target) met by a row
+[     20 s] parity 0: 98821 rows (18823986 non-zeros), 173933 columns (81 target columns), 44518 triangular pivot rows; dense block 54303 x 129415 = 26.18 GB in 32 bits
+[     28 s] parity 1: 181442 monomials of degree 18, 173356 of them (non-target) met by a row
+[     37 s] parity 1: 99026 rows (19032632 non-zeros), 173428 columns (72 target columns), 44499 triangular pivot rows; dense block 54527 x 128929 = 26.19 GB in 32 bits
+[     37 s] done
+
+real	0m36.726s
+user	0m36.351s
+sys	0m0.172s

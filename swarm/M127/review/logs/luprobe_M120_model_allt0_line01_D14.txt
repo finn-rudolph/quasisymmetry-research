@@ -1,0 +1,18 @@
+[      2 s] 0:1, zero ('t2j1', 't3j1', 't4j1', 't5j1', 't6j1'), extra (), system raw29.json: 16 variables, 29 generators, degree 14, multiplier r2, prime 2147483647
+[      2 s] parity 0: abcd probe: 2154 rows, 3494 columns (7 target columns), 984 triangular pivot rows; dense block 1170 x 2510 = 0.0 GB
+[      2 s]   READ N=2154 r=3494 r1=984 r2=2510 p=2147483647 nnz=70131 time 0
+[      2 s]   SCHUR 1170 x 2510 time 0
+[      2 s]   PROBE rank=1935 (triangular 984, dense 951 of 2510 columns, 1170 rows) target pivots 5 time 0
+[      2 s] RESULT parity 0: 3494 monomials of degree 14, dim I_D = 1935 (triangular 984); K_D: dimension 5 (of 7 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier r2)
+[      2 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: k^2*s^10, k^4*s^8, k^6*s^6, k^8*s^4, k^10*s^2
+[      2 s] parity 1: abcd probe: 2166 rows, 3484 columns (6 target columns), 978 triangular pivot rows; dense block 1188 x 2506 = 0.0 GB
+[      2 s]   READ N=2166 r=3484 r1=978 r2=2506 p=2147483647 nnz=72187 time 0
+[      2 s]   SCHUR 1188 x 2506 time 0
+[      2 s]   PROBE rank=1941 (triangular 978, dense 963 of 2506 columns, 1188 rows) target pivots 4 time 0
+[      2 s] RESULT parity 1: 3484 monomials of degree 14, dim I_D = 1941 (triangular 978); K_D: dimension 4 (of 6 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^3*s^9, k^5*s^7, k^7*s^5, k^9*s^3
+[      2 s] K_D: total dimension 9; basis written to swarm/M127/scratch/review/lu_model_allt0_line01_D14.txt
+
+real	0m2.519s
+user	0m2.408s
+sys	0m0.157s

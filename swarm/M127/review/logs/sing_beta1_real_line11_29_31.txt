@@ -1,0 +1,12 @@
+[    4.2 s] beta 1; raw_m7.json (sha256 0242d4974ba69cd0..), 1:1, zero []: 25 variables {'b2': 3, 'b3': 5, 'b4': 7, 'b5': 9, 'b6': 11, 'i2': 5, 'i3': 7, 'i4': 9, 'i5': 11, 'i6': 13, 'i7': 15, 'r2': 2, 'r3': 4, 'r4': 6, 'r5': 8, 'r6': 10, 'r7': 12, 't2j1': 5, 't3j1': 7, 't4j1': 9, 't5j1': 11, 't6j1': 13, 't7j1': 15, 's': 1, 'e': 2}, 47 generators of degrees [6, 10, 10, 11, 12, 12, 12, 12, 15, 15, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]; prime 2147483647
+[  574.8 s] OK; script sha256 3d48601da83ac0c4; Singular 4.4.1 /usr/bin/Singular; 570.4 s; peak 0.17 GB
+[  574.8 s] truncated standard basis: 2949 elements
+[  574.8 s] RESULT degree 29: K_n dimension 0 of 14 targets; monomials in the ideal: none
+[  574.8 s] RESULT degree 30: K_n dimension 9 of 15 targets; monomials in the ideal: r2*s^20*e^4, r2*s^18*e^5, r2*s^16*e^6, r2*s^14*e^7, r2*s^12*e^8, r2*s^10*e^9, r2*s^8*e^10, r2*s^6*e^11, r2*s^4*e^12
+[  574.8 s] RESULT degree 31: K_n dimension 10 of 15 targets; monomials in the ideal: r2*s^21*e^4, r2*s^19*e^5, r2*s^17*e^6, r2*s^15*e^7, r2*s^13*e^8, r2*s^11*e^9, r2*s^9*e^10, r2*s^7*e^11, r2*s^5*e^12, r2*s^3*e^13
+[  574.8 s] done
+[sw] 80 min since your last sync: update the status line of swarm/M127/NOTES.md, read swarm/M127/INBOX.md, then run  swarm/sw sync M127
+
+real	9m35.026s
+user	9m33.395s
+sys	0m0.906s

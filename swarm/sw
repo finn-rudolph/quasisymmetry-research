@@ -21,7 +21,7 @@
 # The bulletin is retired (28 Nov). Old forms still work for lanes started before: `sync <ID> <TAG> "<line>"` (the tag
 # is ignored, the line becomes the commit message); `read <ID>` and `post <ID> <TAG> "<line>"` only say that the
 # bulletin is retired and exit 0.
-# Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<GB> (default 3; resident memory, a cgroup cap
+# Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<whole GB> (default 3; resident memory, a cgroup cap
 #   inside swarm.slice, whose total for all agents' runs is the RAM less 6 GB;
 # at most the RAM available at the start less 1 GB, or 6 if that is more: the user, 11-24).
 #   SW_CORES=<cores> (e.g. 8-15): run on these cores instead of the ID's block (referees: your assigned cores).
@@ -160,6 +160,7 @@ do_run() {
     exit 75
   fi
   mem=${SW_MEM_GB:-3}
+  [[ "$mem" =~ ^[1-9][0-9]*$ ]] || die "SW_MEM_GB: a whole number of GB (e.g. 4), not '$mem'"
   maxmem=$(( avail / 1024 - 1 )); [ "$maxmem" -ge 6 ] || maxmem=6   # the user, 11-24: the RAM available now may be used
   if [ "$mem" -gt "$maxmem" ]; then
     echo "[sw] SW_MEM_GB=$mem is above the RAM available now less 1 GB: capped at ${maxmem} GB"; mem=$maxmem

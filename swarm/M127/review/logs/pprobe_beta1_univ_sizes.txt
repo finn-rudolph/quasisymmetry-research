@@ -1,0 +1,11 @@
+P1 real univ N=25 parity 1: 24044 rows (2809897 non-zeros), 41068 columns (156 target columns), 12098 triangular pivot rows; dense block 11946 x 28970 = 1.29 GB in 32 bits
+P1 real univ N=26 parity 0: 34699 rows (4450532 non-zeros), 56103 columns (169 target columns), 16917 triangular pivot rows; dense block 17782 x 39186 = 2.60 GB in 32 bits
+P1 real univ N=27 parity 1: 49664 rows (6937375 non-zeros), 76191 columns (182 target columns), 23477 triangular pivot rows; dense block 26187 x 52714 = 5.14 GB in 32 bits
+P1 real univ N=28 parity 0: 70520 rows (10646885 non-zeros), 102731 columns (196 target columns), 32357 triangular pivot rows; dense block 38163 x 70374 = 10.00 GB in 32 bits
+P1 model allt0 univ N=25 parity 1: 18133 rows (1231970 non-zeros), 20859 columns (156 target columns), 7749 triangular pivot rows; dense block 10384 x 13110 = 0.51 GB in 32 bits
+P1 real univ N=29 parity 1: 99396 rows (16153109 non-zeros), 137755 columns (210 target columns), 44294 triangular pivot rows; dense block 55102 x 93461 = 19.18 GB in 32 bits
+P1 real univ N=30 parity 0: 139114 rows (24156278 non-zeros), 183652 columns (225 target columns), 60269 triangular pivot rows; dense block 78845 x 123383 = 36.24 GB in 32 bits
+P1 real univ N=31 parity 1: 193428 rows (35798886 non-zeros), 243528 columns (240 target columns), 81506 triangular pivot rows; dense block 111922 x 162022 = 67.55 GB in 32 bits
+P1 real univ N=32 parity 0: 267256 rows (52437148 non-zeros), 321303 columns (256 target columns), 109621 triangular pivot rows; dense block 157635 x 211682 = 124.31 GB in 32 bits
+P1 real univ N=33 parity 1: 367038 rows (76121062 non-zeros), 421870 columns (272 target columns), 146632 triangular pivot rows; dense block 220406 x 275238 = 225.99 GB in 32 bits
+P1 model t23 univ N=28 parity 0: 52130 rows (4278278 non-zeros), 55012 columns (196 target columns), 20438 triangular pivot rows; dense block 31692 x 34574 = 4.08 GB in 32 bits

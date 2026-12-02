@@ -1,0 +1,43 @@
+[   0.0 s] M119: parsing the ten numerators with flint
+[   3.1 s]   terms [1655, 489, 5340, 2374, 13525, 7292, 3151, 21782, 11096, 44017], total 110721
+  ok    total number of terms 110721 (as compare.py)
+  ok    P (5,4,3,3,2|1,1,1), eps weight 2: every defect even
+  ok    P-degrees rho = [14, 12, 20, 18, 22, 20, 18, 26, 24, 28]
+  ok    largest eps powers [4, 3, 6, 5, 7, 6, 5, 8, 7, 9]
+  ok    D-degrees [14, 12, 20, 18, 22, 20, 18, 26, 24, 28] equal the P-degrees
+  largest kappa powers (D) [8, 6, 12, 10, 14, 12, 10, 16, 14, 18]
+  D: terms with an odd kappa power: 45136
+  ok    odd kappa powers: 45136 (as the lane)
+[   7.4 s]   the identity D^_i(w,p,k) = P^_i(k^2 A, k B, C, k Y, Z, p, k^2), exact (flint compose)
+  ok    numerator 1: Phi^* P^ == D^ (1655 terms)
+  ok    numerator 2: Phi^* P^ == D^ (489 terms)
+  ok    numerator 3: Phi^* P^ == D^ (5340 terms)
+  ok    numerator 4: Phi^* P^ == D^ (2374 terms)
+  ok    numerator 5: Phi^* P^ == D^ (13525 terms)
+  ok    numerator 6: Phi^* P^ == D^ (7292 terms)
+  ok    numerator 7: Phi^* P^ == D^ (3151 terms)
+  ok    numerator 8: Phi^* P^ == D^ (21782 terms)
+  ok    numerator 9: Phi^* P^ == D^ (11096 terms)
+  ok    numerator 10: Phi^* P^ == D^ (44017 terms)
+  ok    term-difference lattice of M119 numerators: rank 8 of 8
+  ok    term-difference lattice of P^ (with eps): rank 8 of 9 (M123: 8 of 9)
+  ok    raw29.json: 29 generators, lattice rank 21 of 21
+  ok    raw29.json: transported P, every defect even
+  ok    raw29.json: variables with P < D: ['t2j1']
+  ok    raw_m7.json: 47 generators, lattice rank 25 of 25
+  ok    raw_m7.json: transported P, every defect even
+  ok    raw_m7.json: variables with P < D: ['t2j1']
+  ok    raw_i_m6.json: 29 generators, lattice rank 23 of 23
+  ok    raw_i_m6.json: transported P, every defect even
+  ok    raw_i_m6.json: variables with P < D: ['t2j1']
+[  17.6 s] parameter dictionary: (a, b, g) = s (A, B1, B0)  ->  (h0, g0, s0) = (-b, 2 g, -a/2)
+  1:1:1: Q = (-1, 2, -1/2)
+  -2:0:1 (E7): Q = (0, 2, 1)
+  1:0:1 (E8): Q = (0, 2, -1/2)
+  (ii-a) 0:B1:B0: (h0, g0, s0) = s (-B1, 2 B0, 0)   [s0 = 0: outside h0 g0 s0 != 0, M119 domain]
+  ok    1:1:1 is the ray Q = (-1, 2, -1/2) (M123 ray112)
+ALL INDEPENDENT CHECKS PASS
+
+real	0m17.737s
+user	0m17.365s
+sys	0m0.200s

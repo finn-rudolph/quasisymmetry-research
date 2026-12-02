@@ -1,0 +1,12 @@
+[    3.4 s] raw_m7.json (sha256 0242d4974ba69cd0..), 1:1, zero []: 25 variables {'b2': 5, 'b3': 7, 'b4': 9, 'b5': 11, 'b6': 13, 'i2': 3, 'i3': 5, 'i4': 7, 'i5': 9, 'i6': 11, 'i7': 13, 'r2': 4, 'r3': 6, 'r4': 8, 'r5': 10, 'r6': 12, 'r7': 14, 't2j1': 1, 't3j1': 3, 't4j1': 5, 't5j1': 7, 't6j1': 9, 't7j1': 11, 's': 1, 'e': 2}, 47 generators of degrees [8, 10, 10, 13, 14, 14, 14, 15, 16, 16, 17, 18, 18, 18, 18, 18, 18, 19, 19, 19, 20, 20, 21, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 24, 24, 24, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26]; prime 2147483647
+[   77.9 s] OK; script sha256 0f88223ae7902d96; Singular 4.4.1 /usr/bin/Singular; 74.4 s; peak 0.16 GB
+[   77.9 s] truncated standard basis: 1203 elements
+[   77.9 s] RESULT degree 27: K_n dimension 0 of 12 targets; monomials in the ideal: none
+[   77.9 s] RESULT degree 28: K_n dimension 0 of 13 targets; monomials in the ideal: none
+[   77.9 s] RESULT degree 29: K_n dimension 0 of 13 targets; monomials in the ideal: none
+[   77.9 s] RESULT degree 30: K_n dimension 0 of 14 targets; monomials in the ideal: none
+[   77.9 s] done
+
+real	1m18.076s
+user	1m17.547s
+sys	0m0.370s

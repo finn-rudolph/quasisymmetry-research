@@ -1,0 +1,29 @@
+[      2 s] zero ('t2j1', 't3j1', 't4j1', 't5j1', 't6j1'); grading D (weights {'b2': 2, 'b3': 3, 'b4': 4, 'b5': 5, 'i2': 2, 'i3': 3, 'i4': 4, 'i5': 5, 'i6': 6, 'r3': 3, 'r4': 4, 'r5': 5, 'r6': 6, 'r2': 2, 's': 1, 'k': 1}); 0:1; system raw29.json (sha256 48762baaeebabbfb..): 16 variables, 29 generators of degrees [4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 12]; degree 14; multiplier r2; prime 2147483647
+[      2 s] parity 0: 3494 monomials of degree 14, 3032 of them (non-target) met by a row
+[      2 s] parity 0: 2154 rows (70131 non-zeros), 3039 columns (7 target columns), 984 triangular pivot rows; dense block 1170 x 2055 = 0.01 GB in 32 bits
+[      2 s]   READ N=2154 r=3039 r1=984 r2=2055 p=2147483647 nnz=70131 time 0
+[      2 s]   SCHUR 1170 x 2055 time 0
+[      2 s]   PROBE rank=1935 (triangular 984, dense 951 of 2055 columns, 1170 rows) target pivots 5 time 0
+[      2 s] RESULT parity 0: 3494 monomials of degree 14, dim I_N = 1935 (triangular 984); K_N: dimension 5 of 7 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: k^2*s^10, k^4*s^8, k^6*s^6, k^8*s^4, k^10*s^2
+[      2 s]   form: 1*k^2*s^10
+[      2 s]   form: 1*k^4*s^8
+[      2 s]   form: 1*k^6*s^6
+[      2 s]   form: 1*k^8*s^4
+[      2 s]   form: 1*k^10*s^2
+[      2 s] parity 1: 3484 monomials of degree 14, 2911 of them (non-target) met by a row
+[      2 s] parity 1: 2166 rows (72187 non-zeros), 2917 columns (6 target columns), 978 triangular pivot rows; dense block 1188 x 1939 = 0.01 GB in 32 bits
+[      2 s]   READ N=2166 r=2917 r1=978 r2=1939 p=2147483647 nnz=72187 time 0
+[      2 s]   SCHUR 1188 x 1939 time 0
+[      2 s]   PROBE rank=1941 (triangular 978, dense 963 of 1939 columns, 1188 rows) target pivots 4 time 0
+[      2 s] RESULT parity 1: 3484 monomials of degree 14, dim I_N = 1941 (triangular 978); K_N: dimension 4 of 6 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^3*s^9, k^5*s^7, k^7*s^5, k^9*s^3
+[      2 s]   form: 1*k^3*s^9
+[      2 s]   form: 1*k^5*s^7
+[      2 s]   form: 1*k^7*s^5
+[      2 s]   form: 1*k^9*s^3
+[      2 s] done
+
+real	0m2.534s
+user	0m2.459s
+sys	0m0.133s
