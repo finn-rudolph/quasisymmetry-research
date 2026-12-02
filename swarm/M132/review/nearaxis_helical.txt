@@ -1,0 +1,20 @@
+P3: {(2, 1): ('1/16*x', '1/8*w - 1/16*y'), (1, 2): ('1/16*x', '-1/8*w + 1/16*y')}
+P3 = (A z^2 zb + Ab z zb^2)/8 with A = K Qb - Kb'/2: OK
+W_0 = 4*y + i 0
+c3 coefficient alpha = 0 -12 | cb3: 0 12
+gamma3(x) =  -5/3*x^3 + 1/2*x*w^2 + 10/3*x*w*y - 5/3*x*y^2 - 1/3*y^2*omG + 7/6*x*hF + 1/24*x  + i ( 4/3*x^2*w - 1/3*w^3 - 1/3*x^2*y - 13/6*w^2*y + 2*w*y^2 - 1/3*y^3 + 1/3*x*y*omG - 2/3*w*hF - 1/6*y*hF + 1/3*y*omF - 1/4*w - 29/24*y )
+c4 coefficient alpha = 0 -24 | cb4: 0 24
+pass 2 done (0.0s)
+pass 3 done (0.1s)
+nonzero condition components: ['H_02', 'H_03', 'H_11', 'H_12', 'H_20', 'H_21', 'H_30', 'W_11']
+H_02: x-degree 2, 3 coefficients, terms 22
+H_03: x-degree 4, 5 coefficients, terms 171
+H_11: x-degree 2, 3 coefficients, terms 22
+H_12: x-degree 5, 6 coefficients, terms 172
+H_20: x-degree 2, 3 coefficients, terms 22
+H_21: x-degree 5, 6 coefficients, terms 172
+H_30: x-degree 4, 5 coefficients, terms 171
+W_11: x-degree 4, 5 coefficients, terms 47
+wrote swarm/M132/review/hel_sys.json (0.1s)
+M126 sextupole formula = gamma3 (this code): True
+M126 C_3 formula = H_11 (this code): True | H_20 = C_3/2: True | H_02 = C_3/2: True

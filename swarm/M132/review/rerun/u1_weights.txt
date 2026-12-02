@@ -1,0 +1,5 @@
+Q2       34 terms: U(1) weights [2] (required 2)
+Qb2      34 terms: U(1) weights [-2] (required -2)
+ImQQ3   184 terms: U(1) weights [0] (required 0)
+Xi      801 terms: U(1) weights [0] (required 0)
+equivariance holds monomial by monomial: True

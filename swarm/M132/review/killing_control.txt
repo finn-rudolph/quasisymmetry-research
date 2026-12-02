@@ -1,0 +1,15 @@
+Killing point: x0 = -23/10, y = -32/5, w = -25/8, hF = 25/4 (seed 1)
+level 3: 6 real equations in 3 new constants ['hFF', 'omF', 'omG']: rank A = 1, rank [A|b] = 1 -> consistent
+level 4: 10 real equations in 4 new constants ['hFFF', 'lFF', 'lFG', 'lGG']: rank A = 2, rank [A|b] = 2 -> consistent
+level 5: 14 real equations in 5 new constants ['hFFFF', 'mFFF', 'mFFG', 'mFGG', 'mGGG']: rank A = 3, rank [A|b] = 3 -> consistent
+constants: {'w': '-25/8', 'y': '-32/5', 'hF': '25/4', 'hFF': '31136257/83200', 'omF': '17/8', 'omG': '8/13', 'hFFF': '-412537167075073/27688960000', 'lFF': '-79857748437/276889600', 'lFG': '-7', 'lGG': '22', 'hFFFF': '-87418373117346844522613/32252100608000000', 'mFFF': '-26428154127585378319/645042012160000', 'mFFG': '2239046298844389/2580168048640', 'mFGG': '9/7', 'mGGG': '37/13'}
+Killing point: x0 = -33/2, y = -5, w = -19/12, hF = 3377/12 (seed 2)
+level 3: 6 real equations in 3 new constants ['hFF', 'omF', 'omG']: rank A = 1, rank [A|b] = 1 -> consistent
+level 4: 10 real equations in 4 new constants ['hFFF', 'lFF', 'lFG', 'lGG']: rank A = 2, rank [A|b] = 2 -> consistent
+level 5: 14 real equations in 5 new constants ['hFFFF', 'mFFF', 'mFFG', 'mFGG', 'mGGG']: rank A = 3, rank [A|b] = 3 -> consistent
+constants: {'w': '-19/12', 'y': '-5', 'hF': '3377/12', 'hFF': '-1235121457/8640', 'omF': '-1/5', 'omG': '37/4', 'hFFF': '652284218082599/2851200', 'lFF': '-916194349117/1900800', 'lFG': '37', 'lGG': '34/11', 'hFFFF': '-72387253130764996413593/35026992000', 'mFFF': '-1699177365630194077373/373621248000', 'mFFG': '-467393006405467379/4151347200', 'mFGG': '-20/7', 'mGGG': '10/13'}
+Killing point: x0 = -1, y = 29/3, w = 7/10, hF = 3641/45 (seed 3)
+level 3: 6 real equations in 3 new constants ['hFF', 'omF', 'omG']: rank A = 1, rank [A|b] = 1 -> consistent
+level 4: 10 real equations in 4 new constants ['hFFF', 'lFF', 'lFG', 'lGG']: rank A = 2, rank [A|b] = 2 -> consistent
+level 5: 14 real equations in 5 new constants ['hFFFF', 'mFFF', 'mFFG', 'mFGG', 'mGGG']: rank A = 3, rank [A|b] = 3 -> consistent
+constants: {'w': '7/10', 'y': '29/3', 'hF': '3641/45', 'hFF': '-35478503/2250', 'omF': '20/11', 'omG': '17', 'hFFF': '-339380978412629257/31975762500', 'lFF': '-3595867255361/47371500', 'lFG': '37', 'lGG': '4', 'hFFFF': '98096442303630275026063847/9180241413750000', 'mFFF': '763901326244872870723/25500670593750', 'mFFG': '-476399534338105079/82426410000', 'mFGG': '15/2', 'mGGG': '-4/3'}

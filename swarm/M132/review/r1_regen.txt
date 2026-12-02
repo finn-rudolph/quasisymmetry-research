@@ -1,0 +1,18 @@
+Referee of M132: R1 inputs regenerated from the generator at commit 71b9f26 (git archive 71b9f26 swarm/M132 swarm/X64/lane qslib; census_slice.py --prepare, gen_rung.py --d 1 --seed 7 --K 12, both primes), workstation cores 12-15, 2 Dec 14:40-14:47; then sha256sum -c cluster/SHA256SUMS_rung1.txt:
+  rung1_s7_p65537_K12_g4_main.ms: 7 polys, sha256 9ca21d19d1859108, lint OK
+  rung1_s7_p65537_K12_g4_rab.ms: 8 polys, sha256 8c0c7c42023c8859, lint OK
+  rung1_s7_p65537_K12_g4_ctl.ms: 11 polys, sha256 b4356c4dff472c70, lint OK
+  rung1_s7_p65537_K12_g4_kill.ms: 5 polys, sha256 d625f5f21558550c, lint OK
+  rung1_s7_p65521_K12_g4_main.ms: 7 polys, sha256 807603ebf48432c3, lint OK
+  rung1_s7_p65521_K12_g4_rab.ms: 8 polys, sha256 c25f9c736c594edc, lint OK
+  rung1_s7_p65521_K12_g4_ctl.ms: 11 polys, sha256 125ed99abe10d3ce, lint OK
+  rung1_s7_p65521_K12_g4_kill.ms: 5 polys, sha256 3e5ffdd3ca88f373, lint OK
+rung1_s7_p65521_K12_g4_ctl.ms: OK
+rung1_s7_p65521_K12_g4_kill.ms: OK
+rung1_s7_p65521_K12_g4_main.ms: OK
+rung1_s7_p65521_K12_g4_rab.ms: OK
+rung1_s7_p65537_K12_g4_ctl.ms: OK
+rung1_s7_p65537_K12_g4_kill.ms: OK
+rung1_s7_p65537_K12_g4_main.ms: OK
+rung1_s7_p65537_K12_g4_rab.ms: OK
+EXIT 0

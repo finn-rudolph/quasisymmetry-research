@@ -1,0 +1,2 @@
+variables ['zg0', 'w', 'y', 'hF', 'hFF', 'hFFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG', 'ii'] char 0 |F| = 38 |G| = 15
+holds: True

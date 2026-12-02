@@ -1,0 +1,6 @@
+symmetric level 3        unknowns 8: dim 6, |std| 4
+symmetric + W_11         unknowns 8: dim 3, |std| 7
+symmetric + H_3 (all)    unknowns 8: dim 0, |std| 9, vdim 8
+general   level 3        unknowns 10: dim 7, |std| 11
+general   + W_11         unknowns 10: dim 3, |std| 9
+general   + H_3 (all)    unknowns 10: dim 0, |std| 11, vdim 8

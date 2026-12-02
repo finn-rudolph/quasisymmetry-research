@@ -1,0 +1,20 @@
+  emb +1: order 0 done, X^0 Xi_4 nonzero (0s)
+embedding +1: X^j Xi_4 exactly zero for j in []; nonzero for j in [0]
+  Xi_4 itself = 68208077832145432364545115157/37017090851493815729023954074492144041344367548576*x^3 + (-4373796343561086024478382244013606006397277/18508545425746907864511977037246072020672183774288)*x + (-155710301627665978133783831029547151/432953048494451504978606991421449064) + s*( 0 )  [t = sqrt(D)+i]
+  emb -1: order 0 done, X^0 Xi_4 nonzero (0s)
+embedding -1: X^j Xi_4 exactly zero for j in []; nonzero for j in [0]
+  Xi_4 itself = (-68208077832145432364545115157/37017090851493815729023954074492144041344367548576)*x^3 + 4373796343561086024478382244013606006397277/18508545425746907864511977037246072020672183774288*x + (-155710301627665978133783831029547151/432953048494451504978606991421449064) + s*( 0 )  [t = sqrt(D)+i]
+emb +1 L3b: 4 equations, all exactly zero: True
+emb +1 L4: 8 equations, all exactly zero: True
+emb +1 XI: 11 equations, all exactly zero: True
+emb +1: C = KC1 zero? False ; all helical equations exactly zero: True
+emb -1 L3b: 4 equations, all exactly zero: True
+emb -1 L4: 8 equations, all exactly zero: True
+emb -1 XI: 11 equations, all exactly zero: True
+emb -1: C = KC1 zero? False ; all helical equations exactly zero: True
+emb +1: rho == q1(0) exactly: True ; j(0) numerator (re, im parts) zero: [True, True]
+emb -1: rho == q1(0) exactly: True ; j(0) numerator (re, im parts) zero: [True, True]
+
+real	0m2.916s
+user	0m2.820s
+sys	0m0.063s

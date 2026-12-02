@@ -1,0 +1,20 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 1073741789
+#variable order:       zg0, zg1, zg2, w, y, hF, hFF, omF, lFF, lGG
+#monomial order:       graded reverse lexicographical
+#length of basis:      13 elements sorted by increasing leading monomials
+#---
+[1*lFF^1+26819247*lGG^1+33191307,
+1*omF^1+903186553*lGG^1+456944023,
+1*hFF^1+435989731*lGG^1+445445515,
+1*hF^1+959209629*lGG^1+997084963,
+1*w^1+690262575*y^1,
+1*zg1^1+383479213*zg2^1,
+1*zg0^1+283305992*lGG^1+983773571,
+1*lGG^2+510858006*lGG^1+984570683,
+1*y^1*lGG^1+149252552*zg2^1+823777048*y^1,
+1*zg2^1*lGG^1+760822747*zg2^1+190815588*y^1,
+1*y^2+453097086*lGG^1+890780548,
+1*zg2^1*y^1+464320774,
+1*zg2^2+1067811106*lGG^1+39065253]:

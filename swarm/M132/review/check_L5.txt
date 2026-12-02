@@ -1,0 +1,10 @@
+emb +1: hFFF solved from H_03 x^0 re: -1.3897028861989391 + 0.0 gam
+emb +1: 72 equations (x-coefficients, re and im), nonzero at P*: 0 []
+   numerically: gam^2 = 7.58139e-05, w/gam = 3.642857143 (51/14 = 3.642857143)
+emb -1: hFFF solved from H_03 x^0 re: 0.6704087171469733 + 0.0 gam
+emb -1: 72 equations (x-coefficients, re and im), nonzero at P*: 0 []
+   numerically: gam^2 = -0.0210989, w/gam = 3.642857143 (51/14 = 3.642857143)
+emb +1 sign +1: hFFF = -1.3897028862; level-4 equations nonzero: 0; level-5 equations: 120 in 5 new constants; rank A = 5, rank [A|b] = 6 -> INCONSISTENT: P* does NOT extend to level 5
+emb +1 sign -1: hFFF = -1.3897028862; level-4 equations nonzero: 0; level-5 equations: 120 in 5 new constants; rank A = 5, rank [A|b] = 6 -> INCONSISTENT: P* does NOT extend to level 5
+emb -1 sign +1: hFFF = 0.670408717147; level-4 equations nonzero: 0; level-5 equations: 120 in 5 new constants; rank A = 5, rank [A|b] = 6 -> INCONSISTENT: P* does NOT extend to level 5
+emb -1 sign -1: hFFF = 0.670408717147; level-4 equations nonzero: 0; level-5 equations: 120 in 5 new constants; rank A = 5, rank [A|b] = 6 -> INCONSISTENT: P* does NOT extend to level 5

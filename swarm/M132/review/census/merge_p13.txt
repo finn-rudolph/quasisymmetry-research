@@ -1,0 +1,22 @@
+slices present: 4 of 4
+p = 13: Killing grid points 24336, all survive N_2..N_12: True
+  after N2+N4+N6           survivors       340186  Killing      24336  non-Killing     315850
+  after N8                 survivors        48958  Killing      24336  non-Killing      24622
+  after N10                survivors        26254  Killing      24336  non-Killing       1918
+  after N12                survivors        24466  Killing      24336  non-Killing        130
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 116, '16': 10, 'None': 2, '18': 2}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 2
+   {'gam': 4, 'bet': 4, 'rho': 9, 'c': [2, 2, 6, 1, 8], 'KC': [6, 3, 12, 0], 'helical': True}
+   {'gam': 9, 'bet': 9, 'rho': 9, 'c': [2, 2, 6, 1, 8], 'KC': [6, 3, 12, 0], 'helical': True}
+of which NOT helical: 0
+slices present: 4 of 4
+p = 13 TWISTED (nu = 2): Killing grid points 24336, all survive N_2..N_12: True
+  after N2+N4+N6           survivors       341330  Killing      24336  non-Killing     316994
+  after N8                 survivors        48864  Killing      24336  non-Killing      24528
+  after N10                survivors        26192  Killing      24336  non-Killing       1856
+  after N12                survivors        24464  Killing      24336  non-Killing        128
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 102, '16': 24, 'None': 2}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 2
+   {'gam': 1, 'bet': 1, 'rho': 5, 'c': [8, 0, 10, 4, 10], 'KC': [2, 1, 11, 0], 'helical': True}
+   {'gam': 12, 'bet': 12, 'rho': 5, 'c': [8, 0, 10, 4, 10], 'KC': [2, 1, 11, 0], 'helical': True}
+of which NOT helical: 0

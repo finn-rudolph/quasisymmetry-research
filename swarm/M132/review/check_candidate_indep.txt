@@ -1,0 +1,6 @@
+emb +1: hFFF solved from H_03 x^0 re: -1.3897028861989391 + 0.0 gam
+emb +1: 72 equations (x-coefficients, re and im), nonzero at P*: 0 []
+   numerically: gam^2 = 7.58139e-05, w/gam = 3.642857143 (51/14 = 3.642857143)
+emb -1: hFFF solved from H_03 x^0 re: 0.6704087171469733 + 0.0 gam
+emb -1: 72 equations (x-coefficients, re and im), nonzero at P*: 0 []
+   numerically: gam^2 = -0.0210989, w/gam = 3.642857143 (51/14 = 3.642857143)
