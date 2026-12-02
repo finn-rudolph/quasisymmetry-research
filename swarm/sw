@@ -58,7 +58,8 @@ remind() {
   local f="$STATE/$1.last" age
   [ -f "$f" ] || date +%s > "$f"
   age=$(( ($(date +%s) - $(cat "$f")) / 60 ))
-  if [ "$age" -ge 60 ]; then   # rules/LANE.md: a status update, and a sync, at least every hour
+  # an ended lane (result.md written) is not reminded: its referee runs under its ID (X67 referee, 2 Dec)
+  if [ "$age" -ge 60 ] && [ ! -f "swarm/$1/result.md" ]; then   # rules/LANE.md: a status update and a sync every hour
     echo "[sw] $age min since your last sync: update the status line of swarm/$1/NOTES.md, read swarm/$1/INBOX.md, then run  swarm/sw sync $1"
   fi
 }

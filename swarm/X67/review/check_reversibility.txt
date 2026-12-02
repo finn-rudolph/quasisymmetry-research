@@ -1,0 +1,2 @@
+omG = (0+0i) : X(sx) = -s X(x) and Xi(sx) = Xi(x) exactly: True
+omG = (1/3+0i) : X(sx) = -s X(x) and Xi(sx) = Xi(x) exactly: False

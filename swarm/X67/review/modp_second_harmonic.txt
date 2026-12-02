@@ -1,0 +1,5 @@
+field at the helix: [0, 0, 0, 0, 0, 0, 0]  Xi4 at the helix: 23961 (lane hFFF 23961)
+det(i sigma - L) mod p: 0  rank: 6
+eigen-residual: [0, 0, 0, 0, 0, 0, 0]
+dXi4 . v mod p: 0
+y^2 coefficient of Xi4: 4698  of e03 = Xi4_2/6: 783  (lane: e03 -> 783, e12 -> 2349 = 3*783)

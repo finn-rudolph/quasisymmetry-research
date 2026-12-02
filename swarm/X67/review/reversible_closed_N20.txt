@@ -1,0 +1,12 @@
+N = 20  M = 8  first-order amplitude t = 0.017657045840407472
+it 0: |res| 2.011e-01 -> 1.038e-02 (step 1.0)  cond(J) 4.92e+04
+it 1: |res| 1.038e-02 -> 1.237e-03 (step 1.0)  cond(J) 4.78e+04
+it 2: |res| 1.237e-03 -> 1.750e-07 (step 1.0)  cond(J) 4.88e+04
+it 3: |res| 1.750e-07 -> 2.173e-13 (step 1.0)  cond(J) 4.88e+04
+final residual norm 2.1732848542360756e-13
+constants: hFF -8.233383231826 lFF 3.541167256518 lGG -9.768288560776 (helix: -6.937500000000 1.994855182927 -10.136602303523); half period H 2.207400460278 (helix 2.221441469079)
+kappa in [0.895617, 1.000000], tau in [0.921861, 1.236650], min |q| = 0.289069
+Xi4 on the cell: min 59.9825790037 max 81.8493617539, variation 2.187e+01 (t^1 scale 1.766e-02)
+h_F = -0.7500 (elliptic), W0 = 6.00
+closure over N cells: |gamma(L) - gamma(0)| = 1.735e-07, |frame(L) - frame(0)| = 2.091e-08, length L = 88.296018
+embedding: min distance between points >= 1.0 apart in arclength: 0.9867; mean radius 10.4489

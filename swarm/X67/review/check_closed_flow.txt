@@ -1,0 +1,8 @@
+charpoly(BA) in ell (linear interpolation, exact since B is affine in ell: checked at ell=2 below): z*(-3456*ell*z + 28512*ell + 256*z**3 - 16336*z**2 + 52440*z + 531351)/256
+hFF, lFF at ell=0: (-111/16+0i) (-333/16+0i)  at ell=1: (-111/16+0i) (-369/16+0i)
+constants at ell*: {'hF': (-3/4+0i), 'hFF': (-111/16+0i), 'hFFF': (0+0i), 'omF': (0+0i), 'omG': (0+0i), 'lFF': (10469/5248+0i), 'lFG': (0+0i), 'lGG': (-119693/11808+0i)}
+charpoly at ell*: z*(z + 2)*(2624*z**2 - 172692*z + 1241973)/2624
+d/d ell det(-2 I - BA): -1107/4  det B on E: 9/32
+even cosine mode (normalised m-component 1): [41/13, -67/104, 1, 0, 0]
+k dtau - tau dk: -589/52  via engine tau gradient: -589/52
+Xi4 at the helix: 2097/32  Xi4 cosine amplitude: -110912365/136448  dXi/dJ: 0

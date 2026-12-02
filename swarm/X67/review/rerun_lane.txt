@@ -1,0 +1,16 @@
+Lane scripts rerun on a scratch copy (SW_CORES=0-3 SW_MEM_GB=2 swarm/sw run X67 <copy>/<script>.py), 2 Dec 2026:
+=== projection_rank ===
+exit 0 time 0 s
+IDENTICAL to committed projection_rank.txt
+=== closed_flow ===
+exit 0 time 1 s
+IDENTICAL to committed closed_flow.txt
+=== resonant_symbol ===
+exit 0 time 1 s
+IDENTICAL to committed resonant_symbol.txt
+=== endpoint_witness ===
+exit 0 time 1 s
+IDENTICAL to committed endpoint_witness.txt
+=== mean_witness ===
+exit 0 time 3 s
+IDENTICAL to committed mean_witness.txt
