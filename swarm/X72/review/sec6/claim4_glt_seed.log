@@ -1,0 +1,24 @@
+[OK] S1 X72 seed = paper seed L zeta e_y + iota M y
+[OK] S1b tr(M^T M) = 2 and det M = sqrt(1 - rho_*^2) = ab
+[OK] S2 volume density nu = det(X_p, X_theta, X_zeta) = L a b / 2
+[OK] S3 H = |X_theta|^2 = r^2 (1 - rho_* cos 2t), t = theta - alpha
+[OK] S4 F_1 = 0 (force along X_psi, with P = p_a - r^2)
+[OK] S5 F_2 = 0 (force along X_zeta)
+[OK] S6 F_3 = d_theta J = 0 (div B = 0)
+[OK] S7 B x u = grad p (B = X_theta)
+[OK] S8 div u = nu^{-1}(d_theta(nu u^theta) + d_zeta(nu u^zeta)) = 0
+[OK] S9 u.grad H = u^theta H_theta + u^zeta H_zeta = 0
+[OK] S10a det(X_theta, X_p, X_zeta) = -nu
+[OK] S10b det(X_theta, X_zeta, X_p) = nu
+   hence u^p = 0 and u^zeta = 1/nu are forced by B x u = grad p (nu = L a b / 2 != 0)
+   H_theta = 2*r**2*rho_s*sin(2*theta - 2*alpha(zeta))   (nonzero off sin 2t = 0; then u^theta = -H_zeta/(nu H_theta) is forced)
+[OK] S11 -H_zeta/(nu H_theta) = alpha'/nu
+[OK] S12 X_theta . (X_zeta + alpha' X_theta) = a b r^2 alpha'
+[OK] S13 B . u = 2 r^2 alpha'(zeta) / L
+[OK] S14 C_req = nu^{-1}(g_theta_zeta - H H_zeta / H_theta) equals B . u
+[OK] S15 X_zeta + alpha' X_theta = d_zeta X at fixed t
+   straight-limit C at zeta = pi/2, 3pi/2: -2*delta*r**2*(2*lambda + 1)/L , 2*delta*r**2*(1 - 2*lambda)/L ; difference -4*delta*r**2/L
+[OK] S16 |C(pi/2) - C(3pi/2)| = 4 r^2 |delta| / L (difference = -4 r^2 delta / L, independent of lambda)
+[OK] S17 H_theta = 2 r^2 rho_* at t = pi/4
+
+ALL CHECKS PASSED

@@ -1,0 +1,17 @@
+OK  Sec 5: order eps^0 of D is 0
+OK  Sec 5: order eps^1 of D is 0
+OK  Sec 5: order eps^2 of D is -32*z/R**11
+     Sec 5: full nonlinear D(2,0,1) at eps=1/100: -0.00000152873526560; leading term -0.00000156250000000; ratio 0.9783905700
+     Sec 5: full nonlinear D(2,0,1) at eps=-1/1000: -1.56216249853E-8; leading term -1.56250000000E-8; ratio 0.9997839991
+OK  Sec 10: H_0 = R^-2, K_0 = 0, J2_0 = J2_1 = 0
+OK  Sec 10: K_1 = -2 R^-3 P_R (axisymmetric)
+OK  Sec 10: J2_2 = L0 K_2 + P.grad K_1
+OK  Sec 10: non-axisymmetric part of K_2 is (16)
+OK  Sec 10: order t^3 = t^(l+k) of D is dH0^dK_l^d(L0(K_k - mean))
+OK  Sec 10: that term is -2R^-5 K_{l,z} (L0 X)_phi... i.e. prop. to P_R,z-derivative times X_phiphi
+
+all checks passed
+
+real	0m2.554s
+user	0m2.444s
+sys	0m0.074s

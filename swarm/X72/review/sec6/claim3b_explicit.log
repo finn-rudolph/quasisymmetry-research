@@ -1,0 +1,26 @@
+--- k = 1 (N >= 1): (m1, m2, m3) = (1, N + 1, 2*N + 1), |m1| = 1
+[OK] a = m1 C1 = rho0 (rho/rho0)^m1 / |m1| > 0
+[OK] b = m3 C3 = rho0 (rho0/rho)^m3 / m3 > 0
+[OK] rho C1' = m1 C1
+[OK] rho C3' = -m3 C3
+[OK] rho C5' = -N C5
+[OK] N^2 C5^2/4 = ab   (ratio simplifies to 1)
+--- k = 0 (N >= 2): (m1, m2, m3) = (1 - N, 1, N + 1), |m1| = N - 1
+[OK] a = m1 C1 = rho0 (rho/rho0)^m1 / |m1| > 0
+[OK] b = m3 C3 = rho0 (rho0/rho)^m3 / m3 > 0
+[OK] rho C1' = m1 C1
+[OK] rho C3' = -m3 C3
+[OK] rho C5' = -N C5
+[OK] N^2 C5^2/4 = ab   (ratio simplifies to 1)
+--- k = -1 (N >= 3): (m1, m2, m3) = (1 - 2*N, 1 - N, 1), |m1| = 2*N - 1
+[OK] a = m1 C1 = rho0 (rho/rho0)^m1 / |m1| > 0
+[OK] b = m3 C3 = rho0 (rho0/rho)^m3 / m3 > 0
+[OK] rho C1' = m1 C1
+[OK] rho C3' = -m3 C3
+[OK] rho C5' = -N C5
+[OK] N^2 C5^2/4 = ab   (ratio simplifies to 1)
+[OK] N D_- + rho D_-' = m2 D_+ (with m1 = m2 - N, m3 = m2 + N)
+[OK] axis: d_rho E(rho,0) = 0 <=> C2^2 = (m1C1 + m3C3)(m1^2C1 - m3^2C3) D_- / (m2^3 D_+)  (paper l. 211)
+   note: m1^2 C1 - m3^2 C3 = m1 a - m3 b and m1 C1 + m3 C3 = a + b
+
+ALL CHECKS PASSED

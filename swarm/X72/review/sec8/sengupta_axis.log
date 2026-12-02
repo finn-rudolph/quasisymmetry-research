@@ -1,0 +1,113 @@
+PASS A1  F'(z) = sn(z|k^2)
+PASS A2  g B^up = (b, e, A)  (B = grad Phi in these coordinates)
+PASS A2  |B|^2 = (b^2 - 2 h b e + e^2 + A^2)/D
+PASS A2  |B|^2 = A^2/D on b = e = 0
+PASS A3  P^2 - E^2 = (mu - nu)(lambda - mu)/4
+PASS A4  mu = dn^2(tau|1-m_g)
+PASS A4  (d mu/d tau)^2 = 4 mu (1 - mu)(mu - m_g)
+     at mu = lambda0 > 1 (and 0 < m_g < 1) this is 4 lambda0 (1-lambda0)(lambda0-m_g) < 0, in particular != 0
+PASS A5  cd(x|m) = 1 + 0 x + k**2/2 - 1/2 x^2 + 0 x^3 + O(x^4)
+PASS A5  dc(x|m) = 1 + 0 x + 1/2 - k**2/2 x^2 + 0 x^3 + O(x^4)
+     => on tau_f = 0: psi = V - U = 1/k - 1 + (1-m) x^2/2 + (1-m) y^2/(2k) + O(4), Hessian diag(1-m, (1-m)/k) > 0
+PASS A6  paraboloidal D(axis) = -w^2 + ... in w = sin(2 zeta) (nonconstant entire in zeta)
+PASS sqrt2/7 member: K'/K = 2 for m = (3-2sqrt2)^2 (dev -6.89e-41)
+PASS sqrt2/7 member: kappa = N K'/(2 K_t) with N = 1
+=== member: paraboloidal iota=1/sqrt5 (paper)
+     m = 0.00619200255807, k = 0.0786892785459, kappa = 2.50388353906, u0 = 0.587238884918, v0 = 0.0, delta = 0.0, L = 6.28318530718, N = kappa L/(4K') = 1.0
+PASS   period condition kappa L = 4 N K' with integer N
+PASS   metric em_metric at an off-axis point (max dev 4.59e-41)
+PASS   Phi_u = b, Phi_v = e, Phi_zeta = A (dev 1.84e-40)
+PASS   B.grad psi = 0 off axis (-1.29e-39; psi = 11.84744, psi0 = 11.708212)
+PASS   axis: b = e = 0 (max 4.61e-41)
+PASS   axis: A = 1/dn(tau_f|1-m) + dn(tau_f|1-m)/k (max dev 9.18e-39)
+PASS   axis: Cartesian |B|^2 = A^2/D (and D = (mu-nu)(lambda-mu)/4 if ellipsoidal) (max dev 5.88e-39)
+PASS   axis: psi = 1/k - 1 (max dev 3.67e-39)
+     |B|^2 on axis over one circuit (96 points): min 109.168793800603, max 135.545828151031, ratio max/min 1.241616981
+PASS   |B|^2 nonconstant on the axis (relative variation > 1e-3)
+PASS   |B|^2 > 0 on the axis (regular axis)
+PASS   psi Hessian in (u,v) at zeta=0.0: [[6.2306124,0.0],[0.0,79.179941]], grad (0.0,0.0) (pred on tau_f=0: diag(6.2306124,79.179941)) positive definite
+PASS   psi Hessian in (u,v) at zeta=0.9: [[15.554288,0.0],[0.0,9.1881045]], grad (0.0,0.0) positive definite
+PASS   A(zeta) has periods 2K'/kappa and 4iK/kappa in complex zeta (devs 3.49e-39, 4.13e-40)
+     real period of A in zeta: 2K'/kappa = 3.14159265359 = L/(2N) = 3.14159265359
+     zeta* = (0.785398163397 - 0.293619442459j): D(zeta*) = (0.0 + 3.03e-43j), D'(zeta*) = (-1.465704631e-42 - 2.927472033j), A(zeta*)^2 = (29.9891409818 + 1.50873805371e-38j)
+PASS   D has a simple zero at zeta* where A^2 is finite and nonzero (so A^2 = c D fails at zeta*)
+=== member: paraboloidal variant u0=1.5, v0=0.4, delta=0.2 (same m, kappa)
+     m = 0.00619200255807, k = 0.0786892785459, kappa = 2.50388353906, u0 = 1.5, v0 = 0.4, delta = 0.2, L = 6.28318530718, N = kappa L/(4K') = 1.0
+PASS   period condition kappa L = 4 N K' with integer N
+PASS   metric em_metric at an off-axis point (max dev 9.18e-41)
+PASS   Phi_u = b, Phi_v = e, Phi_zeta = A (dev 1.84e-40)
+PASS   B.grad psi = 0 off axis (-9.18e-41; psi = 11.826891, psi0 = 11.708212)
+PASS   axis: b = e = 0 (max 4.62e-41)
+PASS   axis: A = 1/dn(tau_f|1-m) + dn(tau_f|1-m)/k (max dev 9.55e-39)
+PASS   axis: Cartesian |B|^2 = A^2/D (and D = (mu-nu)(lambda-mu)/4 if ellipsoidal) (max dev 1.47e-39)
+PASS   axis: psi = 1/k - 1 (max dev 3.86e-39)
+     |B|^2 on axis over one circuit (96 points): min 7.88510482132692, max 35.8293219157945, ratio max/min 4.543924618
+PASS   |B|^2 nonconstant on the axis (relative variation > 1e-3)
+PASS   |B|^2 > 0 on the axis (regular axis)
+PASS   psi Hessian in (u,v) at zeta=-0.079875919: [[6.2306124,0.0],[0.0,79.179941]], grad (0.0,0.0) (pred on tau_f=0: diag(6.2306124,79.179941)) positive definite
+PASS   psi Hessian in (u,v) at zeta=0.9: [[19.781221,0.0],[0.0,8.158315]], grad (0.0,0.0) positive definite
+PASS   A(zeta) has periods 2K'/kappa and 4iK/kappa in complex zeta (devs 3.77e-39, 3.67e-40)
+     real period of A in zeta: 2K'/kappa = 3.14159265359 = L/(2N) = 3.14159265359
+     zeta* = (0.785398163397 - 0.95j): D(zeta*) = (2.76e-40 + 3.44e-42j), D'(zeta*) = (-1.601752067e-41 - 33.24538777j), A(zeta*)^2 = (28.7735287859 + 10.2928170668j)
+PASS   D has a simple zero at zeta* where A^2 is finite and nonzero (so A^2 = c D fails at zeta*)
+=== member: ellipsoidal reference k=m_g=1/2 (paper)
+     m = 0.25, k = 0.5, kappa = 0.581561161991, u0 = 1.6520357525, v0 = 1.6520357525, delta = 0.0, L = 14.8325974184, N = kappa L/(4K') = 1.0
+PASS   period condition kappa L = 4 N K' with integer N
+PASS   metric em_metric at an off-axis point (max dev 2.87e-42)
+PASS   Phi_u = b, Phi_v = e, Phi_zeta = A (dev 1.97e-42)
+PASS   B.grad psi = 0 off axis (2.91e-43; psi = 1.0027683, psi0 = 1.0)
+PASS   axis: b = e = 0 (max 5.1e-42)
+PASS   axis: A = 1/dn(tau_f|1-m) + dn(tau_f|1-m)/k (max dev 9.18e-41)
+PASS   axis: Cartesian |B|^2 = A^2/D (and D = (mu-nu)(lambda-mu)/4 if ellipsoidal) (max dev 2.2e-39)
+PASS   axis: psi = 1/k - 1 (max dev 2.3e-41)
+     |B|^2 on axis over one circuit (96 points): min 32.0, max 42.6676287789238, ratio max/min 1.333363399
+PASS   |B|^2 nonconstant on the axis (relative variation > 1e-3)
+PASS   |B|^2 > 0 on the axis (regular axis)
+PASS   psi Hessian in (u,v) at zeta=0.0: [[0.25366004,0.0],[0.0,0.50732008]], grad (0.0,0.0) (pred on tau_f=0: diag(0.25366004,0.50732008)) positive definite
+PASS   psi Hessian in (u,v) at zeta=0.9: [[0.27178886,0.0],[0.0,0.44760756]], grad (0.0,0.0) positive definite
+PASS   A(zeta) has periods 2K'/kappa and 4iK/kappa in complex zeta (devs 1.79e-43, 1.6e-41)
+     real period of A in zeta: 2K'/kappa = 7.41629870921 = L/(2N) = 7.41629870921
+     lambda0 = 2.0, nu0 = 7.29759580682e-95, mu(zeta*) = (2.0 + 1.68595298464e-97j)
+     zeta* = (-1.8540746773 + 2.0561136021j): D(zeta*) = (2.3e-41 - 8.43e-98j), D'(zeta*) = (0.0 + 0.8660254038j), A(zeta*)^2 = (3.18615098713 + 0.0j)
+PASS   D has a simple zero at zeta* where A^2 is finite and nonzero (so A^2 = c D fails at zeta*)
+=== member: ellipsoidal iota0=sqrt2/7 (paper)
+     m = 0.0294372515229, k = 0.171572875254, kappa = 0.5, u0 = 1.75493988475, v0 = 1.75493988475, delta = 0.0, L = 25.3208276356, N = kappa L/(4K') = 1.0
+PASS   period condition kappa L = 4 N K' with integer N
+PASS   metric em_metric at an off-axis point (max dev 5.74e-42)
+PASS   Phi_u = b, Phi_v = e, Phi_zeta = A (dev 2.15e-42)
+PASS   B.grad psi = 0 off axis (-5.74e-42; psi = 4.8332723, psi0 = 4.8284271)
+PASS   axis: b = e = 0 (max 4.39e-42)
+PASS   axis: A = 1/dn(tau_f|1-m) + dn(tau_f|1-m)/k (max dev 4.59e-40)
+PASS   axis: Cartesian |B|^2 = A^2/D (and D = (mu-nu)(lambda-mu)/4 if ellipsoidal) (max dev 9.4e-37)
+PASS   axis: psi = 1/k - 1 (max dev 1.84e-40)
+     |B|^2 on axis over one circuit (96 points): min 133.510181872056, max 1898.04009722856, ratio max/min 14.21644455
+PASS   |B|^2 nonconstant on the axis (relative variation > 1e-3)
+PASS   |B|^2 > 0 on the axis (regular axis)
+PASS   psi Hessian in (u,v) at zeta=0.0: [[0.24264069,0.0],[0.0,1.4142136]], grad (0.0,0.0) (pred on tau_f=0: diag(0.24264069,1.4142136)) positive definite
+PASS   psi Hessian in (u,v) at zeta=0.9: [[0.25007779,0.0],[0.0,1.2052965]], grad (0.0,0.0) positive definite
+PASS   A(zeta) has periods 2K'/kappa and 4iK/kappa in complex zeta (devs 2.08e-41, 2.15e-41)
+     real period of A in zeta: 2K'/kappa = 12.6604138178 = L/(2N) = 12.6604138178
+     lambda0 = 1.69848480983, nu0 = 3.12132969772e-96, mu(zeta*) = (1.69848480983 + 2.36627336605e-97j)
+     zeta* = (-3.16510345445 + 1.4101635697j): D(zeta*) = (8.61e-42 - 1.0e-97j), D'(zeta*) = (0.0 + 0.5975102341j), A(zeta*)^2 = (15.5418115582 + 0.0j)
+PASS   D has a simple zero at zeta* where A^2 is finite and nonzero (so A^2 = c D fails at zeta*)
+=== member: ellipsoidal nonplanar variant of reference: v0 = u0 - 0.5, delta = 0.3
+     m = 0.25, k = 0.5, kappa = 0.581561161991, u0 = 1.6520357525, v0 = 1.1520357525, delta = 0.3, L = 14.8325974184, N = kappa L/(4K') = 1.0
+PASS   period condition kappa L = 4 N K' with integer N
+PASS   metric em_metric at an off-axis point (max dev 1.72e-41)
+PASS   Phi_u = b, Phi_v = e, Phi_zeta = A (dev 5.38e-42)
+PASS   B.grad psi = 0 off axis (5.94e-43; psi = 1.002742, psi0 = 1.0)
+PASS   axis: b = e = 0 (max 5.11e-42)
+PASS   axis: A = 1/dn(tau_f|1-m) + dn(tau_f|1-m)/k (max dev 9.18e-41)
+PASS   axis: Cartesian |B|^2 = A^2/D (and D = (mu-nu)(lambda-mu)/4 if ellipsoidal) (max dev 2.57e-39)
+PASS   axis: psi = 1/k - 1 (max dev 2.3e-41)
+     |B|^2 on axis over one circuit (96 points): min 20.8450321517914, max 32.9750323390143, ratio max/min 1.58191324
+PASS   |B|^2 nonconstant on the axis (relative variation > 1e-3)
+PASS   |B|^2 > 0 on the axis (regular axis)
+PASS   psi Hessian in (u,v) at zeta=-0.51585288: [[0.25366004,0.0],[0.0,0.50732008]], grad (0.0,0.0) (pred on tau_f=0: diag(0.25366004,0.50732008)) positive definite
+PASS   psi Hessian in (u,v) at zeta=0.9: [[0.30089228,0.0],[0.0,0.38610367]], grad (0.0,0.0) positive definite
+PASS   A(zeta) has periods 2K'/kappa and 4iK/kappa in complex zeta (devs 4.61e-41, 3.09e-41)
+     real period of A in zeta: 2K'/kappa = 7.41629870921 = L/(2N) = 7.41629870921
+     lambda0 = 2.55956449502, nu0 = 0.00775184409065, mu(zeta*) = (2.55956449502 + 2.44251916714e-97j)
+     zeta* = (-1.8540746773 + 2.3061136021j): D(zeta*) = (-2.87e-41 - 1.56e-97j), D'(zeta*) = (0.0 + 1.829200037j), A(zeta*)^2 = (1.43000709958 + 3.20556120104j)
+PASS   D has a simple zero at zeta* where A^2 is finite and nonzero (so A^2 = c D fails at zeta*)
+ALL PASS

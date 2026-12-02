@@ -1,0 +1,27 @@
+OK  H at eps=0 is R^-2
+OK  LH vanishes at eps=0
+OK  d/deps LH at 0 = K = -2R^-3 u_R + 2R^-4 u_phiphi
+OK  L2H vanishes at eps=0
+OK  d/deps L2H at 0 = L0 K
+OK  dH0^dK^d(L0K) = -2R^-5 (K_phi K_phiz - K_z K_phiphi) dR^dphi^dz
+OK  int (K_z K_phiphi - K_phi K_zphi) dphi = -T_z (Fourier test polynomial)
+OK  d_bdy H0 ^ d_bdy K = -2 R^-3 R_s K_phi ds^dphi
+OK  R h_R - h_phiphi = 0 for h = R^(-n^2) a(z) cos(n phi)
+OK  Lap(R^(-n^2) a cos n phi) = R^(-n^2-2) (R^2 a'' + (n^4-n^2) a) cos
+OK  rigid mode cos(phi)/R: harmonic and K = 0
+OK  rigid mode sin(phi)/R: harmonic and K = 0
+OK  rigid mode z*cos(phi)/R: harmonic and K = 0
+OK  rigid mode z*sin(phi)/R: harmonic and K = 0
+OK  (22): rhs - 2(n^4-n^2)u_n = (D + n^2 - 2) L_n u_n
+OK  n=1: v_R = g_1
+OK  n=1: v_zz = -d_R g_1 + g_1/R (harmonic)
+OK  Sec 11: K = -2R^-4 (R w' + m^2 w) cos(m phi + k z)
+OK  Sec 11: dH0^dK^d(L0K) = 0 identically
+OK  Sec 13: (curl(bphi e_phi) x B0)_R = -R^-2 I_R
+OK  Sec 13: (curl(bphi e_phi) x B0)_z = -R^-2 I_z
+
+all checks passed
+
+real	0m2.544s
+user	0m2.449s
+sys	0m0.059s

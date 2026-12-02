@@ -1,0 +1,46 @@
+PASS h(S) = alpha^2 + beta^2
+PASS a_c(S)^2 = alpha^2, b_c(S)^2 = beta^2 (both positive roots)
+PASS a_c b_c = sigma
+PASS b_c^2 - a_c^2 = eps
+PASS K^2 = conj(omega)^2 + eps
+PASS Re(omega K) = sigma
+PASS Im(omega K) = (eps/2) sin(2 zeta)
+     Re(K/conj(omega)) = Re(omega K)/|omega|^2 = sigma/|omega|^2 > 0, so K is the paper's branch
+PASS X = lambda B_z matches Issan eq. f2_X_def
+     psi = (X^2+Y^2)/2; on |lambda z|<pi/2, |sigma-S|<pi/2: psi = 0 <=> z = 0, sigma = S (cosh > 0)
+     d(X,Y)/d(sigma,z) on axis = [[-cosh(nutilde), -lambda*sinh(nutilde)], [0, -lambda]]  det = lambda*cosh(nutilde)
+PASS det d(X,Y)/d(sigma,z) on axis = lambda cosh(nutilde) != 0
+     Hessian of psi in (sigma,z) on axis = [[cosh(nutilde)**2, lambda*sinh(2*nutilde)/2], [lambda*sinh(2*nutilde)/2, lambda**2*cosh(nutilde)**2]]  det = lambda**2*cosh(nutilde)**2
+PASS transverse Hessian positive definite (trace>0, det = lambda^2 cosh^2 > 0)
+PASS det d(x,y)/d(sigma,zeta) = G/h > 0
+PASS sin Xi = cosh(nu + tau1) on axis
+PASS B_z = Re(cos Xi)/lambda = 0 on axis
+PASS B = cosh(nu~)/(2|K|^2) * gamma'(zeta) on axis (tangent, positive factor)
+PASS |B|^2 on axis = cosh^2(nu~)/(4|K|^2)
+     |B|^2(zeta=0) = cosh(tau1)**2/(4*beta**2)    |B|^2(zeta=pi/2) = cosh(tau1)**2/(4*alpha**2)
+PASS |B|^2(0) = cosh^2(tau1)/(4 b_c^2)
+PASS |B|^2(pi/2) = cosh^2(tau1)/(4 a_c^2)
+PASS |B|^2(pi/2) - |B|^2(0) = eps cosh^2(tau1)/(4 S^2) (> 0 iff eps > 0)
+PASS |B|^2(zeta) = cosh^2(eps sin(2zeta)/2 + tau1) / (2 (h0 + eps cos 2zeta))
+member: Landreman example eq. sheared_example (eps=2,S=1), lambda=2, tau1=0  a_c = 0.643594252906  b_c = 1.55377397403
+PASS   raw-formula |B|^2 on axis = closed form at 64 points (max dev 5.92e-31)
+     |B|^2 on axis: min 0.103553390593274 max 0.603553390593274; zeta=0: 0.103553390593274 (pred 0.103553390593274); zeta=pi/2: 0.603553390593274 (pred 0.603553390593274)
+PASS   |B|^2 varies on axis (max-min > 1e-3)
+PASS   grad psi = 0 at an axis point (|grad| = 1.03e-30)
+     off-axis point: psi = 0.00911505, |B.grad psi| = 2.16e-32, |div B| = 0.0, |JxB - grad p| = 1.85e-31
+PASS   off-axis: B.grad psi, div B, force residual < 1e-20
+member: Issan fig. family2 (eps=1.2,S=1.4,lambda=1.6), tau1=0.4  a_c = 0.960809357351  b_c = 1.45710487652
+PASS   raw-formula |B|^2 on axis = closed form at 64 points (max dev 1.97e-31)
+     |B|^2 on axis: min 0.123865648348805 max 0.430834788675203; zeta=0: 0.137615680635974 (pred 0.137615680635974); zeta=pi/2: 0.316501008159304 (pred 0.316501008159304)
+PASS   |B|^2 varies on axis (max-min > 1e-3)
+PASS   grad psi = 0 at an axis point (|grad| = 1.4e-31)
+     off-axis point: psi = 0.00822692, |B.grad psi| = 1.85e-32, |div B| = 9.86e-32, |JxB - grad p| = 3.94e-31
+PASS   off-axis: B.grad psi, div B, force residual < 1e-20
+member: Issan, tau1=-0.4  a_c = 0.960809357351  b_c = 1.45710487652
+PASS   raw-formula |B|^2 on axis = closed form at 64 points (max dev 1.97e-31)
+     |B|^2 on axis: min 0.123865648348805 max 0.430834788675203; zeta=0: 0.137615680635974 (pred 0.137615680635974); zeta=pi/2: 0.316501008159304 (pred 0.316501008159304)
+PASS   |B|^2 varies on axis (max-min > 1e-3)
+PASS   grad psi = 0 at an axis point (|grad| = 5.56e-32)
+     off-axis point: psi = 0.00261915, |B.grad psi| = 1.19e-32, |div B| = 2.47e-32, |JxB - grad p| = 1.97e-31
+PASS   off-axis: B.grad psi, div B, force residual < 1e-20
+ALL PASS

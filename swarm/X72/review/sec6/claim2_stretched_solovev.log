@@ -1,0 +1,29 @@
+=== A. Issan et al. vertically asymmetric family (general tau0, Omega = sqrt(1 - tau0^2)) ===
+[OK] A1 radicand 1-(1-s)^2-4z^2-4 tau0 s z equals F^2 with F = (2L^2-1)/Omega
+[OK] A2 s*B_x(map) = (2z + tau0 s) x - a F y / b  equals s * Omega x_zeta
+[OK] A3 s*B_y(map) = (2z + tau0 s) y + b F x / a  equals s * Omega y_zeta
+[OK] A4 B_z(map) = 1 - s - 2 tau0 z  equals Omega z_zeta
+[OK] A5 Jacobian det d(x,y,z)/d(u,v,zeta) = -ab/Omega^3 (zeta-independent, so div B = 0)
+[OK] A6 paper psi (l. 133) on the map = (u - u_a)^2 + v^2, u_a = -Omega^2 eps/2
+[OK] A7 force balance, u component
+[OK] A8 force balance, v component
+   modes present in B_x^2 + B_y^2: [-2, 0, 2]
+   modes present in B_z^2        : [-4, 0, 4]
+[OK] A9 only B_z^2 contributes to mode +-4 (horizontal B has frequency one, so its square has modes 0, +-2)
+   hat H_4  = (Omega + I*tau0)**2*(u - I*v)**2/Omega**2
+   hat H_-4 = (Omega - I*tau0)**2*(u + I*v)**2/Omega**2
+[OK] A10 |hat H_4|^2 = (u^2 + v^2)^2 / Omega^4
+[OK] A11 hat H_4 = e^{2 i gamma} (u - i v)^2 / Omega^2
+   on the circle u = u_a + r cos(phi), v = r sin(phi):  |hat H_4| = Omega**2*epsilon**2/4 - epsilon*r*cos(phi) + r**2/Omega**2
+   d|hat H_4|/dphi = epsilon*r*sin(phi)   (vanishes identically in phi iff r * eps = 0)
+[OK] A12 d|hat H_4|/dphi = eps r sin(phi): nonconstant on every circle with r > 0 when eps != 0
+
+=== B. Landreman's own formulas (refs/analytic_3d_equilibrium.tex), substituted independently ===
+[OK] B1 Landreman radicand 1-(1-s)^2-4z^2 = (2L^2-1)^2
+[OK] B2 Landreman s*B_x = 2zx - (a/b)F y equals s * x_zeta
+[OK] B3 Landreman s*B_y = 2zy + (b/a)F x equals s * y_zeta
+[OK] B4 Landreman B_z = 1 - s equals z_zeta
+[OK] B5 Landreman psi (l. 146) = (u + eps/2)^2 + v^2 (l. 309)
+   Landreman hat H_4 = (u - I*v)**2  (Omega = 1, gamma = 0)
+
+ALL CHECKS PASSED

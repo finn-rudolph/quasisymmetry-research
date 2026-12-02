@@ -1,0 +1,52 @@
+--- family k = 1: (m1, m2, m3) = (1, N + 1, 2*N + 1)
+[OK] G1 B_x + i B_y = i e^{i m2 zeta}(a e^{-iN zeta} + d + i e - b e^{iN zeta})  [a=m1C1, b=m3C3, d=m2C2, e=m2 eta C4]
+[OK] G2 paper B_x + i B_y (l. 218) = zeta derivative of the map
+[OK] G3 B_z = N C5 cos(N zeta)
+[OK] G4 force balance rho component: d_zeta g_rz - d_rho g_zz = -d_rho E
+[OK] G5 force balance eta component: d_zeta g_ez - d_eta g_zz = -d_eta E
+[OK] G6 Jacobian det dx/d(rho,zeta,eta) = paper formula l. 241-242 (zeta-independent: div B = 0)
+   modes of H present (units of N): [-1, 0, 1]
+[OK] G7 hat H_{2N} = 0
+[OK] G8 hat H_0 = E = (a+b)^2 + d^2 + e^2
+[OK] G9 hat H_N = (a-b) d + i (a+b) e
+[OK] G10 |hat H_N|^2 = (a+b)^2 E - (a+b)^4 - 4ab d^2
+[OK] G11 H has only the modes 0, +-N
+[OK] G12 d/drho (a+b)^2 = 2 (a+b)(m1 a - m3 b)/rho
+[OK] G13 d/drho (a/b) = (a/b) 2 m2 / rho  (so m1 a - m3 b has at most one zero when m2 != 0)
+   d E/d eta = 8*N**2*alpha**2*beta**2*eta*iP**2*(N + 1)**2  with iP = 1/D_+  (nonzero iff eta * m2 * C5 != 0)
+--- family k = 0: (m1, m2, m3) = (1 - N, 1, N + 1)
+[OK] G1 B_x + i B_y = i e^{i m2 zeta}(a e^{-iN zeta} + d + i e - b e^{iN zeta})  [a=m1C1, b=m3C3, d=m2C2, e=m2 eta C4]
+[OK] G2 paper B_x + i B_y (l. 218) = zeta derivative of the map
+[OK] G3 B_z = N C5 cos(N zeta)
+[OK] G4 force balance rho component: d_zeta g_rz - d_rho g_zz = -d_rho E
+[OK] G5 force balance eta component: d_zeta g_ez - d_eta g_zz = -d_eta E
+[OK] G6 Jacobian det dx/d(rho,zeta,eta) = paper formula l. 241-242 (zeta-independent: div B = 0)
+   modes of H present (units of N): [-1, 0, 1]
+[OK] G7 hat H_{2N} = 0
+[OK] G8 hat H_0 = E = (a+b)^2 + d^2 + e^2
+[OK] G9 hat H_N = (a-b) d + i (a+b) e
+[OK] G10 |hat H_N|^2 = (a+b)^2 E - (a+b)^4 - 4ab d^2
+[OK] G11 H has only the modes 0, +-N
+[OK] G12 d/drho (a+b)^2 = 2 (a+b)(m1 a - m3 b)/rho
+[OK] G13 d/drho (a/b) = (a/b) 2 m2 / rho  (so m1 a - m3 b has at most one zero when m2 != 0)
+   d E/d eta = 8*N**2*alpha**2*beta**2*eta*iP**2  with iP = 1/D_+  (nonzero iff eta * m2 * C5 != 0)
+--- family k = -1: (m1, m2, m3) = (1 - 2*N, 1 - N, 1)
+[OK] G1 B_x + i B_y = i e^{i m2 zeta}(a e^{-iN zeta} + d + i e - b e^{iN zeta})  [a=m1C1, b=m3C3, d=m2C2, e=m2 eta C4]
+[OK] G2 paper B_x + i B_y (l. 218) = zeta derivative of the map
+[OK] G3 B_z = N C5 cos(N zeta)
+[OK] G4 force balance rho component: d_zeta g_rz - d_rho g_zz = -d_rho E
+[OK] G5 force balance eta component: d_zeta g_ez - d_eta g_zz = -d_eta E
+[OK] G6 Jacobian det dx/d(rho,zeta,eta) = paper formula l. 241-242 (zeta-independent: div B = 0)
+   modes of H present (units of N): [-1, 0, 1]
+[OK] G7 hat H_{2N} = 0
+[OK] G8 hat H_0 = E = (a+b)^2 + d^2 + e^2
+[OK] G9 hat H_N = (a-b) d + i (a+b) e
+[OK] G10 |hat H_N|^2 = (a+b)^2 E - (a+b)^4 - 4ab d^2
+[OK] G11 H has only the modes 0, +-N
+[OK] G12 d/drho (a+b)^2 = 2 (a+b)(m1 a - m3 b)/rho
+[OK] G13 d/drho (a/b) = (a/b) 2 m2 / rho  (so m1 a - m3 b has at most one zero when m2 != 0)
+   d E/d eta = 8*N**2*alpha**2*beta**2*eta*iP**2*(N - 1)**2  with iP = 1/D_+  (nonzero iff eta * m2 * C5 != 0)
+
+(The explicit amplitudes of the paper are checked against these relations in claim3b_explicit.py.)
+
+ALL CHECKS PASSED
