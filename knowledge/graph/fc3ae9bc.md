@@ -6,7 +6,7 @@ group = "(AX)(i)"
 tags = ["AX", "vacuum", "cert"]
 status = "proved"
 part_of = "73f54d5f|(AX)(i)"
-updated = "2026-11-22 14:44 by the referee of M71 (Claude Opus 5.5)"
+updated = "2026-12-01 22:16 by the record's referee of round 13's close (Claude Opus 5.5)"
 statement = """
 (AX)(i) at stage 10 holds for all complex (h0, g0, s0) off a proper Zariski-closed Z in A^3 defined over Q (Z
 contains h0 g0 s0 = 0; not explicit)."""
@@ -47,4 +47,28 @@ depends_on = [
   "8940ea6a|Singular",
 ]
 checked_by = ["4031ca90|e50"]
+
+[[evidence]]
+level = "exact"
+grade = "ACCEPTED"
+verdict = """
+Generic theorem (AX_GENERIC_DUALS.md). Statement: there is a nonzero P in Z[h, g, s], P(1,1,1) != 0, such that P(h, g,
+s) != 0 implies J_10(h, g, s) = {}, for complex jets too. P = h g s Delta can be taken ... ACCEPTED (exact,
+computer-assisted) (M119 REVIEW, verdict 4)"""
+verdict_refs = ["swarm/M119/REVIEW.md#4"]
+stage = "10"
+engines = "M119's harmonic-Cauchy generator (not qexp or CORE10); Singular over Q(h0, g0, s0); FLINT"
+note = """
+An independent derivation (the user's astra-ultra-AX experiment): (i) at stage 10 for all complex (h0, g0, s0) with h0
+g0 s0 Delta != 0, Delta a 1402-minor, nonzero at (1, 1, 1), of M119's weighted degree-18 Macaulay matrix (1560 x 1461)
+of ten residuals in w = (a40, a41, a42, a30, a31); deg(h0 g0 s0 Delta) <= 39,259. Upper bound on the rank by 59
+functionals at infinity, lower bound at (1, 1, 1). The referee's direct engine agrees at four points (stage 9, equal
+residual spans) and at three (stage 10, exact)."""
+files = ["swarm/M119/lane/AX_GENERIC_DUALS.md", "swarm/M119/review/rerun_generic.log.txt"]
+depends_on = ["3ba63c5c|M119's stage-10 presentation (alg_jets.py; gen_full.py's numerators)", "8940ea6a|Singular",
+              "e6534b44|python-flint"]
+checked_by = ["5ce237b1|M119's referee's direct T/D engine (direct_engine.py)"]
 +++
+Z lies in the explicit hypersurface {h0 g0 s0 Delta = 0} of degree <= 39,259 (M119 REVIEW verdict 4): whether a rational
+point with h0 g0 s0 != 0 lies off it is decided by one rank mod p of M119's matrix (rank 1402 certifies (i) there); the
+real points of Z are not decided.

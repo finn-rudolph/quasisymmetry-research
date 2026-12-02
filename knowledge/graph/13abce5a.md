@@ -5,7 +5,7 @@ kind = "side result"
 group = "Q2 invariant jets"
 tags = ["AX", "census"]
 status = "partial"
-updated = "2026-11-27 15:41 by the referee of X54 (Claude Opus 5.5)"
+updated = "2026-12-01 21:40 by the graph merge of round 13's close (Claude Opus 5.5)"
 statement = """
 The stage-9 cover of (AX)(i) (invariant stage-9 jets over (h0, g0, s0) with h0 g0 s0 != 0, given by CORE10's
 core[0..4], generically finite of degree 536) has monodromy group S_536 over Q(h0, g0, s0), and its geometric
@@ -60,6 +60,26 @@ F_29(h0, g0, s0) and F_41(h0, g0, s0), M67)."""
 files = ["swarm/X54/gaps.md (Sec. 1)", "swarm/X54/REVIEW.md (verdict 2)", "swarm/X54/review/ref_degree_toy.txt"]
 depends_on = ["73a41666|CORE10", "cf2727dc|msolve", "e6534b44|python-flint"]
 checked_by = ["8940ea6a|Singular", "388e24d8|M40's engine"]
+
+[[evidence]]
+level = "CLAIM"
+grade = "CLAIM"
+verdict = """
+[CLAIM] The stage-9 point count is 536 at (2,5,3), (3,-7,5), (-2,3,7) mod 32003 and mod 65521, and over Q at (2,5,3), by
+two engines independent of CORE10 (M119 REVIEW, Relation to the graph)"""
+verdict_refs = ["swarm/M119/REVIEW.md#Relation to the graph"]
+covers = """
+fibre counts at three parameter points (like every specialisation, a lower-bound type check of the degree 536, not the
+generic upper bound)"""
+stage = "9"
+primes = "32003, 65521; Q at (2, 5, 3)"
+engines = "M119's residuals; the M119 referee's direct T/D engine (equal stage-9 spans); Singular, wp(4,3,2,2,1)"
+note = """
+535 at (1, 1, 1), on h0 = s0: consistent with the escape of a stage-9 branch there (M46 Prop. 5, 322e3b60). Also checks
+statements/AX.dictionary.md against CORE10 by counts."""
+files = ["swarm/M119/review/vdim9.txt"]
+depends_on = ["3ba63c5c|M119's stage-10 presentation (alg_jets.py; gen_full.py's numerators)", "8940ea6a|Singular"]
+checked_by = ["5ce237b1|M119's referee's direct T/D engine (direct_engine.py)"]
 +++
 Consequence for briefs, given the degree 536 (CLAIM; `missing`): (i) cannot be split by sheets, blocks or
 intermediate covers; any statement about "which sheets" is symmetric in all 536. By Chebotarev an F_p-point

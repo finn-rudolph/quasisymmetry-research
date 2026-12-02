@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 16:37 by the graph cleanup agent of round 11's close (Claude Opus 5.5)
+# Last updated 2026-12-01 22:22 by the record's referee of round 13's close (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -48,11 +48,18 @@ groups = ["(AX)", "(AX)(ii-b)", "(AX)(ii-a)", "(AX)(i)", "(AX0)", "(AX0)(ii)", "
 
 [[sections]]
 name = "Side results"
-groups = ["(W)", "One-torus test", "Early constructions", "Physical reading"]
+groups = ["(W)", "One-torus test", "Early constructions", "Degenerate branches", "Physical reading"]
 
 [[sections]]
 name = "Open questions (guide Sec. 7 numbering)"
-groups = ["Q2", "Q2 E_T", "Q2 invariant jets", "Q2 symmetric family", "Q3", "Q4", "Q5", "Q5 general axis jets", "Q6-Q9"]
+groups = ["Q2", "Q2 E_T", "Q2 invariant jets", "Q2 symmetric family", "Q3", "Q4", "Q5", "Q5 class (b)",
+          "Q5 general axis jets", "Q6-Q9", "Q6 exceptional data"]
+
+[[sections]]
+name = "Closed elliptic axes: (N), (N_sigma) (the geometric route, round 13)"
+note = """(N) is the closed-axis conclusion of Theorems G, G* and (with stellarator symmetry) Theorem 1 without their finite
+inputs; parts are classes on which it is proved. The degenerate-axis route is stopped (X62 REVIEW)."""
+groups = ["(N)", "(N) structure", "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0", "Near-axis (round 3)"]
 
 [[sections]]
 name = "Tools and engines (the trust base)"
@@ -71,7 +78,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Theorems Q, K2" = "Theorems Q, K2 (MHS, actual fields)"
 "(AX)" = "(AX) (the finite input of Theorem 1: at stage 10, or at finite stages)"
 "(AX)(ii-b)" = "(AX)(ii-b) (stage 10; all complex (h0, g0), g0 != 0)"
-"(AX)(ii-a)" = "(AX)(ii-a) (stage 10; (h0, g0), g0 != 0)"
+"(AX)(ii-a)" = "(AX)(ii-a) ((h0, g0), g0 != 0; stage 10 unless the title says otherwise)"
 "(AX)(i)" = "(AX)(i) (no jet with s0 != 0; (h0, g0, s0); stage 10 unless the title says otherwise)"
 "(AX0)" = "(AX0) (the finite input of Theorem A0)"
 "(AX0)(ii)" = "(AX0)(ii) (simple zero; stage 10; every complex h)"
@@ -95,6 +102,14 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q5" = "Q5. General case far from symmetry"
 "Q5 general axis jets" = "Q5: structure of the stage-L conditions at general axis-type jets (behind (AXG'_L), (A*_L))"
 "Checkers" = "Certificate checkers"
+"Near-axis (round 3)" = "Near-axis expansion about closed axes (rounds 1-7: X28, M23, X30, X31, X35, X8; QA floors)"
+"Degenerate-axis a_F = a_G = 0" = "The degenerate-axis system at a_F = a_G = 0 (settled: only circles, X62)"
+"Degenerate-axis system" = "The degenerate-axis system (M126's small-W limit; statements/degenerate_axis.md; route stopped)"
+"(N) structure" = "(N): the near-axis hierarchy at W != 0 (identities, reductions, what does not lift)"
+"(N)" = "(N), (N_sigma): no exactly QS vacuum field with a closed elliptic axis (M126 brief; statements/N_closed_axis.md)"
+"Q6 exceptional data" = "Q6: exceptional symmetric data (X17-X23)"
+"Q5 class (b)" = "Q5: class (b) on U, rounds 3-5 (magnetic symmetry, rank strata, stage-L conditions, finite type, MHS)"
+"Degenerate branches" = "Degenerate branches closed by proof (rounds 1-3; their gaps: Q9)"
 
 # Order of the facts in a group (ids; the overview lists the others after them by kind and title).
 [order]
@@ -110,6 +125,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "fc7022a9",  # Near-symmetry rigidity: global modes, all Solov'ev c > 0 (X25)
   "2abeef12",  # Near-symmetry rigidity: tokamak-like seeds (X26)
   "26a5016c",  # Near-symmetry rigidity: genericity of the seeds (X26)
+  "226f63e0",  # Tail branch: non-symmetric stage-10 jets arbitrarily close to symmetry (X15)
+  "c317f52e",  # Truncated jets at symmetric seeds look non-symmetric up to about the 10-jet of B (rounds 1-2)
 ]
 "Theorems Q, K2" = [
   "56696956",  # Theorem Q
@@ -119,6 +136,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "cefabb8d",  # (AX)(ii-b)
   "c4a63570",  # (AX)(ii-b) off 16 h0 + g0 = 0 (M31 Theorem 1)
   "1af6196b",  # (AX)(ii-b) on 16 h0 + g0 = 0 (M54)
+  "e9425eaf",  # (AX)(ii-b) on 16 h0 + g0 = 0 fails at stage 9 at finitely many h0 (eliminant of degree 248)
 ]
 "(AX)(ii-a)" = [
   "dc3f3ff7",  # (AX)(ii-a) second target
@@ -136,6 +154,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "dc3541db",  # (AX)(ii-a) first target on h0 = 0
   "c4655d1a",  # (AX)(ii-a) first target on 8h0 + g0 = 0
   "b99154b5",  # (AX)(ii-a) on h0 = 0 fails at stage 9 at finitely many g0
+  "97361f4f",  # (AX)(ii-a) first target at finite stages
+  "7be14893",  # (AX)(ii-a) first target at stage 17 on the whole plane (M120 part (b))
+  "dfb7c033",  # (AX)(ii-a) at stage 15, generic (astra-AX, M112)
+  "1656a3b7",  # (AX)(ii-a) on h0 = 0 at stage 15 (M120 Theorem A)
+  "c7ef351f",  # (AX)(ii-a) first target on g0 = -2 h0 and g0 = 8 h0 at stage 17 (M120 Theorems A', A'')
   "5b284e96",  # E_A(R) meets D_ell,0: a certified real E_A jet, end of a real arc of E_T(R) (M92)
   "cec55bc5",  # From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)
   "2e47fe33",  # Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)
@@ -143,6 +166,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "0a191581",  # Corner and thick units at one residue: Propositions K and V (M86)
   "029cccaf",  # Valuative lift criterion: characteristic-0 centres above p are the points of V(I : (p theta)^oo) (X50)
   "71ee0c04",  # Zero torsion on the wt-boundary of (ii-a)'s chart N: a 2 x 2 determinant 8 h0 tau (M98)
+  "0a6200d7",  # Joint homogeneity of the wt-top forms on (ii-a)'s exact plane rows (M83 referee)
 ]
 "Theorem 1" = [
   "c288533e",  # Theorem 1
@@ -161,11 +185,19 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "0ffe66e9",  # (AX)(i) on the line (1, -2, t)
   "1de2d8ff",  # (AX)(i) on four lines (M60)
   "7773d0ac",  # (AX)(i) on the lines (3, 6, t), (3, -12, t) (X38)
+  "5be0037f",  # (AX)(i) at stage 10 on eight lines through the origin (M123)
+  "f8db61a8",  # (AX)(i) at stage 10 at three points and on dense open subsets of two planes and a line (M119)
+  "ee476e90",  # (AX)(i) on the planes h0 = s0 and h0 = 1 (M123)
   "f785685f",  # (AX)(i) at finite stages
+  "84837dc3",  # (AX)(i) at stage 17 on three lines (M120)
   "0ff527cf",  # (AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)
   "97c10cc1",  # (AX)(i) at stage 11 on the plane h0 = 3 (X38)
   "d8c90967",  # (AX)(i) at stage 11 on the plane h0 = 0 (M88 referee, confirmed)
+  "c471f228",  # X38's stage-11 certificate denominators share only linear forms, no factor of pi(H) (M102)
+  "5adf6cb4",  # Boundary of W11ALL's lift at 65521: charts and edge orders (M93)
+  "10050c5f",  # Generator-level exclusions of escape directions at the plane h0 = 3, stage 11 (M87)
   "344bb284",  # (AX)(i) on the guard locus h0 = 0
+  "cd4226b7",  # (AX)(i) on h0 = 0 fails at stage 9 on a curve (M41 census, M64 count)
   "20033f92",  # The integral part of W11ALL's h0-edge above 65521 reduces to the plane h0 = 0 (X45)
   "734d261f",  # Triangular dictionary between M60's core and M40's EC9 core (X51)
   "00066630",  # Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)
@@ -178,6 +210,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(AX0)(ii)" = [
   "ec5ecdc5",  # (AX0)(ii)
   "c0355e38",  # (AX0)(ii) fails at stage 9 (1554 exceptional h)
+  "bbc9d5c5",  # (AX0)(ii) at stage 9: s = d2 = 0 forces the five targets (astra-AX0, M115)
 ]
 "(AX0)(i)" = [
   "ea4faafd",  # (AX0)(i)
@@ -191,9 +224,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "c4630cbc",  # No (AX0) stage-9 jet on h = 0 with s kappa_6 != 0 (M40's model) (M97)
   "d4dedf66",  # Strata of the one-prime lift of (AX0)(i) at 65521 (X47)
   "0e37d935",  # Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49, continuation)
+  "25cad6c0",  # Gamma_V on the g_1-edge of (AX0)(i)'s lift at 65521 lies over at most 60 residue h-values (X49)
+  "688366ae",  # The eight multiplier centres of the g_1-edge of (AX0)(i)'s lift at 65521 (X49)
   "1fe0eca7",  # Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49)
   "3618a90b",  # Single-direction poles at the raw (h, s) corner by initial forms (X49)
   "c1729b41",  # The s = 0 graph forces s into every (AX0)(i) Cramer determinant (X56)
+  "074c2da5",  # (AX0) on h = 0: real stage-5 jets have s g_1 <= 1/16 (astra-AX0, M115)
 ]
 "(AX0_2)" = [
   "946b76e8",  # (AX0_2)
@@ -217,6 +253,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "d2a3a49c",  # (S)
   "0028700e",  # (S0)
   "c648f532",  # (R*)
+  "c3b390af",  # Exceptional loci without real points: M18, M22, M24, X23, M26 (rounds 3-5)
 ]
 "(AXG'_9)" = [
   "57782af9",  # (AXG'_9)
@@ -225,12 +262,16 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "395fa4f1",  # (AXG'_9) for curves
   "cdb49a21",  # The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)
   "1be56361",  # Stage-10 extension is relatively closed near the invariant family (M66)
+  "d37f3319",  # Real non-invariant stage-9 branches through real points of H; M36 samples reach H (M66)
 ]
 "Q4" = [
   "4b61b244",  # Q4. Pressure
   "67e22ac9",  # Odd sector of the pressure jet system at the crossing has vacuum's shape (X46 check)
   "6770bf8b",  # Velocity of the odd second jet with pressure: M40's Lemma 1 in vacuum form (X46 referee)
   "028c727c",  # (AX_p) expected-dimension count, even sector (M100)
+  "3095d46a",  # Pressure counterexamples: (B_p) below stage 9, vacuum-form (R*_p) at stage 14 (X36)
+  "b43c8219",  # Two-generation finite type fails for MHS with free profiles (X24)
+  "58720bc9",  # With pressure the profile tails absorb the stage-10 obstructions of the container (X46)
 ]
 "Q5 general axis jets" = [
   "c437be02",  # General re-centring identity at axis-type jets (M66)
@@ -245,6 +286,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "90e8ff87",  # (W) closed-line corner (M44)
   "7ffb7d9a",  # (W) closed-line corner: inflection point of B0^(-1/2) (M44)
   "aab386a4",  # (W) closed-line corner: open cases
+  "7a162f01",  # |B| is constant along a regular axis with C != 0, so the (W) closed-line branch is not Boozer (L4)
+  "60a25b24",  # Validated finite zeros of the closed-line (W) jet system, no periodic axis (X1, X14)
+  "91e264cc",  # On a closed-line surface every line has the same |B| profile; Bmax - Bmin is a flux function
 ]
 "One-torus test" = [
   "4db99d57",  # One-torus test: Lemmas 1-4 (M45)
@@ -255,12 +299,18 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 ]
 "Early constructions" = [
   "8c2d990e",  # Exact non-symmetric toroidal equilibria exist
-  "796115d9",  # No tested exact non-symmetric equilibrium is QS
+  "2e5d241d",  # No tested published exact non-symmetric equilibrium is even weakly QS (W)
   "fd225ecb",  # Exact QS fields that are not answers
+  "796115d9",  # No tested exact non-symmetric equilibrium is QS
+  "5423d701",  # Local weak QS on the rank-two stratum is the scalar equation T = 0 (L4 Lemma 1)
+  "3d5d4760",  # Weak QS forces T = 0; on the rank-two stratum it is the scalar equation T = 0 (L4 Lemma 1)
+  "009e3da4",  # Simple geometric ansätze reduce to symmetry (round 1)
+  "73b13114",  # Brute-force finite ansätze (LM + deflation) returned only symmetric or isodynamic solutions
 ]
 "Physical reading" = [
   "2126543d",  # Jet dictionary at an axis-type crossing: torsion, Frenet shear, flux Hessian, sigma' (S1, M32)
   "5cedd853",  # Near-axis reading of D_ell: g0 v0 = 4 (2 pi (iota - N/M)/(kappa L))^2 (S1, M32)
+  "c1cb1dc8",  # M23's first-order involution is not a symmetry of the stage-9 escape locus D (S1)
 ]
 "Q2" = [
   "8fed9423",  # Q2. Proof of (AX)
@@ -273,9 +323,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "b7c9bea6",  # At the non-rigid real jets v is not in Pi (M56)
   "45dd7b17",  # (R_A) over R
   "d3459ac5",  # Real common zeros of three stage-10 rows in D_ell (M65)
+  "05ba5bdd",  # No stage-10 row or constant combination has a sign on the real stage-9 fibre at 12 points (M65)
+  "db5a2bda",  # Isotropy audit of (AX)(i): no exception on the only definite locus h = +-i/2 (M65)
   "09dced9c",  # F1..F4 have no common zero on the stage-9 cover (M67)
   "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)
   "ca81d136",  # E_10 of (AX)(i), (ii-a) has no component over Q (M41)
+  "3ab90b20",  # Degree-22 ray matrices of (AX)(i): generic rank with e_0 (M123)
 ]
 "Q2 E_T" = [
   "dd5bb762",  # Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)
@@ -296,6 +349,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "13108f34",  # The shear chain on the stage-10 rows: O(g^2) on the rows of F1..F4, 3600 g P5 on x^3 y^2 z (M97)
   "bb37a100",  # Z_0 excludes near-failures of (i) at the wall g = 0 on h s kappa_6 P5 != 0, without (N) (M94, M97)
   "319e2825",  # Z_0 excludes near-failures of (i) at the wall g = 0 with bounded low jet and h s kappa_6 P5 != 0 (M94, M97)
+  "573bc8d2",  # E_T arcs end regularly at E_A where q != 0: nothing escapes there (M101 reading of M92)
 ]
 "Q2 invariant jets" = [
   "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)
@@ -305,6 +359,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "7ba570a5",  # Line and axis lifts of the frozen obstruction tower (X39)
   "97381efd",  # Finite generation of the frozen obstruction tower, and its failure on h = s (X39)
   "e6dbe69f",  # Bounded stage-9 continuation at smooth crossing fibres (X40)
+  "56dc056e",  # Bounded-input lemma and Smith criterion for degenerating jet families (X40)
+  "7c4c1119",  # Bounded and saturated obstruction images differ along X39's family and a stage-9 arc (X40)
   "36dd3176",  # Stage-9 closure is automatic where the crossing locus has its expected dimension (M95 Lemma K)
   "d3987f71",  # T and D as residuals of the slaved field u = N/W, and their syzygy (M64)
   "383be15b",  # D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)
@@ -313,6 +369,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "cf78fbd6",  # Source of CORE10's monomial pivots (M64)
   "c6e4bc52",  # CORE10's and M52's stage-10 rows as jet functionals (M63)
   "9c93afb9",  # CORE10's rows carry the factor g h^a s^b (M94)
+  "fa116202",  # Exact identities among CORE10's stage-10 rows: row 14 = (2h0 - g0) times row 2 (M51)
   "bcdabf6c",  # rank C <= 26 at every jet (M70)
   "e5f61417",  # Odd core N of M40's model (M70)
   "176699ef",  # Even core EC9 and K45 for Pi (M70)
@@ -323,9 +380,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "75e0c575",  # Odd system at invariant stage-9 jets: level-8 block, free family through Z (M96)
   "6cde18ab",  # Stratified Cramer rule at invariant stage-9 jets (M96)
   "634ee970",  # Odd system and Cramer rule on the face s = 0 (M101)
+  "00532e3d",  # On s = 0 the free set of M56's Q-model is {e7_0, e8_0, e8_2, e8_5, e8_6} (M92)
   "53994033",  # Cramer rule on the wall g = 0; Z_0 lies in V cup P (M103)
   "684e7444",  # Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)
   "f04ab334",  # Sector counts of M40's model and the excess cubics (M100 check, U38)
+  "f63b051a",  # Stage 8 imposes no condition on the parameters (M119)
+  "dde531f1",  # M119's stage-10 numerators are quasi-homogeneous (M123)
 ]
 "Q2 symmetric family" = [
   "a43ac028",  # Normalized Gamma11 is finite (X41)
@@ -341,12 +401,14 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "a2ecf21b",  # The v_s0 = 0 half fails at stage 9 (M75)
   "b1f6d4ba",  # The v_s0 = 0 half of J10 is injective on X41's chart (M75/LEAVES)
   "edcba67e",  # Exact-background domination along L at stage 11 (M78 Lemma D)
+  "cdcb867a",  # Escape along L: the lowest unbounded background translates away at stage n + 3 (M75)
 ]
 "Q6-Q9" = [
   "f67de93b",  # Q6. Exceptional symmetric data
   "7d3c277d",  # Q7. Finite trigonometric degree >= 3
   "4b1dee36",  # Q8. Near-axis closed non-planar curves at third order
   "06d4c149",  # Q9. Cases outside every theorem
+  "e4630d41",  # Axis sheet: no jet at some finite stage for every (h0, g0) (M119)
 ]
 "Exporters and engines" = [
   "0daabb1d",  # M25's line system: the part Theorem 1 uses (M71)
@@ -368,6 +430,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "4a7cd524",  # qslib.weights and qslib.calibrate (Kummer re-weighting, guard weights, line restriction, the line check)
   "388e24d8",  # M40's engine
   "f54f8dbc",  # X37's chart B
+  "c0905ea4",  # astra-AX's selected stage-15/17 equations (M112; second exporter M120)
+  "3ba63c5c",  # M119's stage-10 presentation (alg_jets.py; gen_full.py's numerators)
+  "5ce237b1",  # M119's referee's direct T/D engine (direct_engine.py)
+  "2a6a2474",  # M122's resumable probe and LU file, with M124's fixes and resumable LU
+  "1c96d21a",  # astra-AX0's jet system (jet_equations.py; M115)
+  "64f35a61",  # M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form)
 ]
 "Checkers" = [
   "c7158985",  # M31's SLP checkers
@@ -377,11 +445,116 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "eb84e467",  # X38's plane-certificate pipeline
   "72c2e645",  # Plane certificates from line certificates (X38)
   "91e6b7a5",  # Fibre bound for three certificate curves (X38)
+  "5805cc5f",  # Guarded diagonal rescaling keeps fixed-support certificate denominators (X38 Lemma 3)
   "5883af2c",  # OCERT's verifiers
+  "30c53de1",  # M120's certificate pipeline and checkers (maccert.py, dixon_abcd.c; certcheck.py, refcheck.py)
+  "920606a2",  # M123's family certificate tools (affcert.py, dixon_wide.c; refcheck.py)
 ]
 "External tools" = [
   "e6534b44",  # python-flint
   "8940ea6a",  # Singular
   "cf2727dc",  # msolve
   "da8923c5",  # sympy
+]
+"Q5 class (b)" = [
+  "7f2b7ccd",  # Every non-symmetric QS solution lies in class (b) (M8)
+  "93d5fe31",  # Magnetically symmetric QS germs with non-Killing u exist (X4, X5, X7)
+  "71397e8e",  # On the rank-two stratum a magnetic symmetry forces u Killing (X7 Lemma 2)
+  "f362d280",  # Rank one is excluded on nested QS tori near a regular closed axis; U is open and dense (X10)
+  "20072a76",  # Non-Killing strong quasisymmetries exist locally without force balance (C4, M14)
+  "46c1e2cb",  # Frame symmetries of B/|B| on nested tori are multiples of u (M14 Lemma F)
+  "63cf5cc4",  # A flux-torus integral identity for all deformations is pointwise modulo a divergence (M4)
+  "dbf359bd",  # Torus identities and low-order identities in u give no sign (M4, P2, C6)
+  "a2f1e8ff",  # Solutions equivariant under a non-isometric similarity have no compact flux surface (X16)
+  "be0975f8",  # Vacuum stage-L conditions are the Taylor coefficients of Delta(u.grad F) (M18 Lemma 1, X12)
+  "37032579",  # Delta(u.grad F) is linear in the strain and vanishes on V(B) (M21 Lemma A)
+  "0ef8be38",  # MHS stage-L conditions are the Taylor coefficients of Phi (M19 Lemma 1)
+  "d3ebfed3",  # MHS stage-L conditions in strain form (X24)
+  "b3921fdc",  # Finite type on U: vacuum germs off the umbilic locus are determined by their 5-jet (M21)
+  "08c1c707",  # MHS finite type on an explicit open patch (X24)
+  "1251480f",  # Rank stratification of MHS stage 10 at X24's generic second jet (X33)
+  "80b49b76",  # MHS stage 10 at X24's generic second jet (X33)
+]
+"Q6 exceptional data" = [
+  "906451f7",  # Exceptional symmetric vacuum data on U exist (X17)
+  "5d807133",  # Rigidity at X17's inverse-Gaussian translation seed and its certified family (X17)
+  "4aa51ce0",  # Axisymmetric vacuum exception k^2 = 1/11: complete nonlinear rigidity (X19)
+  "05e4f39e",  # Axisymmetric vacuum exception k^2 = 1 (chi = phi + arsinh(z/R)): rigidity except one direction
+  "b5a948c8",  # Exceptional symmetric equilibria with pressure exist; the Gaussian pressure seed is rigid (X20, X22)
+  "e58c2c58",  # Separable and multipole axisymmetric vacuum profiles are non-exceptional on U (X23)
+]
+"Degenerate branches" = [
+  "bde114cd",  # Resonant quasisymmetry with grad p != 0 is isodynamic (C1, C3)
+  "c8f41894",  # B.grad B = 0 with closed curved lines forces Euclidean symmetry (C3 Theorem B)
+  "edee85c6",  # Vacuum fields with B.grad|B| = 0 are symmetric (C7)
+  "fc1ac294",  # A non-degenerate elliptic zero-field axis forces axisymmetry (C2, C1)
+  "88a3983a",  # Gluing: shells with different symmetries are separated by B = 0 (C8)
+]
+"(N)" = [
+  "2f15dd88",  # (N): no exactly QS vacuum field with a closed elliptic axis
+  "7f470209",  # (N_sigma): (N) for stellarator-symmetric fields
+  "fca6d7dc",  # (N_sigma) near symmetric helical Killing jets (M126 Theorem 7, Corollary 7.3)
+  "da2ce361",  # (R4): non-Killing solutions of levels <= 4 (M126)
+  "9ff16166",  # (N) near the circle without a tube bound (thin tubes; M126 open question 3)
+  "bebcf961",  # (N) near the circle for fields bounded on a fixed tube (M126 Theorem 13)
+  "0b48df7e",  # Circle isolated among level-<=4 solutions with a frequency bound (M126 Theorem 12)
+  "58c23834",  # (N) near the circle in formal and finite-dimensional families (M126 Theorems 9-11)
+  "07a01a20",  # (N) near nondegenerate Killing axis jets (M126 Theorem 5, Corollary 5.1)
+  "5c076437",  # (N) for quadrupole-free axes (M126 Theorem 6)
+  "eb26a91d",  # No analytic family of (N)-pairs starts at an axisymmetric field (M126 Theorems 8-8'')
+  "545314ce",  # (N) near noncircular spherical axes (X60 sign theorem)
+  "ec46046f",  # (N) near noncircular planar axes with a bounded sextupole (X60)
+  "9379e94a",  # (N) near noncircular curves with tau = (Phi(kappa))', bound-free (X59 referee, X60)
+  "20a837b9",  # Closed level-3 axes with constant kappa and |M| are circles (X60)
+  "1120cdc4",  # Signature: a Killing pair with an elliptic closed axis in R^{2,1} (M126 Theorem 2)
+]
+"(N) structure" = [
+  "4e61c220",  # Loop identities (S4.1) and (LM) on a closed QS axis (M126)
+  "7f4c1a9f",  # Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)
+  "bb2e13e1",  # Level-3 loop identity and its W -> 0 limit criterion (X60)
+  "15799ba1",  # Level-4 regularised limit: the degenerate-axis system without assumed bounds (X60 open question 3)
+  "bfab2817",  # Level 3 on the curve of metrics at W != 0: the work term (X63)
+  "7fe43306",  # No finite-order first integral of level 3 at W != 0 (X63)
+  "db986b4a",  # Level-2 sign criterion, strain beats rotation (X63; no QS input beyond level 2)
+]
+"Degenerate-axis system" = [
+  "7e947c5b",  # Degenerate-axis system: is every closed solution a circle?
+  "6fe77f98",  # Degenerate-axis system: the circle is isolated in C^11 (X59, first target)
+  "909e4afc",  # Degenerate-axis system, first equation alone: rigid classes (X59)
+  "b950f2bd",  # Degenerate-axis system, first equation alone: no noncircular spherical or planar solution (X60)
+  "dd891620",  # Degenerate-axis system: geodesic, mirror-symmetric, constant-speed solutions are circles (X59)
+  "4bdb6ed3",  # Degenerate-axis system: solutions with an elliptic image are circles (X62)
+  "59fe5345",  # Degenerate-axis system: spherical solutions are circles, all seven constants (X62, X60)
+  "62437be3",  # Degenerate-axis system at a_G = 0, a_F != 0: Fourier or elliptic curvature (X62)
+  "a385a5cf",  # Stellarator-symmetric degenerate-axis system: a_G = d_FG = 0 and corollaries (X59 referee)
+  "7ea4274c",  # Degenerate-axis system: second first integral J at a_G = 0 (X59)
+  "f9a28a36",  # Degenerate-axis system at a_G = 0: period balance (X59)
+  "00c47e17",  # Degenerate-axis system at a_G = 0, a_F != 0: forced stops (X61)
+  "1d1ce746",  # No natural magnetic flow conserves I when (a_F, a_G) != 0 (X62)
+  "21721278",  # Degenerate-axis system, first equation alone: noncircular closed solutions (X59 referee)
+  "15ea52c8",  # Degenerate-axis system: closed reduced solutions fail only the real equation (X61)
+  "232385f4",  # Degenerate-axis system: no closed non-circular solution in a bounded search (X61)
+  "e113248d",  # Degenerate-axis system: no closed non-circular solution in bounded searches of cases A and B (X61)
+]
+"Degenerate-axis a_F = a_G = 0" = [
+  "409e2084",  # Degenerate-axis system at a_F = a_G = 0: every periodic solution is a circle (X62)
+  "bc616f4f",  # Degenerate-axis system: circles at a_F = a_G = d_FG = d_GG = 0 by the dilation drift (X59)
+  "642cf922",  # Degenerate-axis system at a_F = a_G = 0: algebraic trajectories are circles (X59)
+  "9b6d2132",  # Degenerate-axis system at a_F = a_G = 0: uniform and C^0 rigidity (X59)
+  "379126e2",  # Degenerate-axis system at a_F = a_G = 0: local classification on the energy level (X62)
+  "355c98bb",  # Degenerate-axis system at a_F = a_G = 0: real first integral and a_FFF = 0 (X59)
+  "18c10092",  # Degenerate-axis system at a_F = a_G = 0: stops are cusps, solutions analytic (X59)
+  "d4784140",  # Degenerate-axis system at a_F = a_G = 0: jet restriction at stops (X61)
+]
+"Near-axis (round 3)" = [
+  "5b666e97",  # Near-axis hierarchy about closed axes; vacuum third order a 7-number flow (X28, M23)
+  "b353ee87",  # Helices are isolated third-order vacuum solutions (M23 Lemma 4)
+  "999338b7",  # Zero-quadrupole vacuum axes fail third order unless helical (M23 Lemma 5, X31)
+  "cfe5763e",  # Nearly circular vacuum axes: nu = O(eps^2) with an indefinite coefficient (X28)
+  "3e52eddd",  # Near-circle mode-2 variations obstructed at second order, all eta (X30, X35)
+  "549701ca",  # Near-circle mode-2 variations obstructed at second order, eta = +-1 (X28, X30)
+  "e9ddaa30",  # With pressure, closed non-planar axes pass third order (M23 Theorem 6, X31)
+  "1c5c866f",  # Both explicit families of third-order closed axes with pressure fail at fifth order (M23, X31)
+  "358b7994",  # Exact vacuum fields near precise QA stall at a near-axis floor (L1, M5, M13)
+  "b328041e",  # Vacuum near-axis tower about a non-planar QA axis: third order not met (X8)
 ]

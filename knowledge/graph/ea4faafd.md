@@ -6,7 +6,7 @@ group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum"]
 status = "partial"
 part_of = "67940337|(AX0)"
-updated = "2026-11-27 16:38 by the graph cleanup agent of round 11's close (Claude Opus 5.5)"
+updated = "2026-12-01 22:15 by the graph merge of round 13's close (Claude Opus 5.5)"
 statement = "(AX0)(i) at stage 10 (simple zero; parameters (h, s, g_1)): no jet with s != 0."
 missing = """
 Over Q only over the curve D(h, s) = 0 of piece A (h s g_1 != 0): h = 0 and D(h, s) != 0 are proved over Q in model
@@ -86,7 +86,8 @@ checked_by = ["388e24d8|M40's engine"]
 +++
 C10SYM chart AN at 65521 gave no answer in DRL (M48 REVIEW, Addendum 2026-11-20, A1); in a weighted order it is
 [[ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)]] (M106). With (AX0)(ii) exact, Theorem A0 waits only on this
-statement over Q. Attempts: `knowledge/attempts.md`, (AX0)(i).
-Parts proved over Q (X47): [[23824c47|(AX0)(i) on h = 0 over Q (X47)]] and
-[[6957894c|(AX0)(i) off the curve D(h, s) = 0 over Q (X47)]]; the one-prime lift of piece A at 65521:
-[[d4dedf66|Strata of the one-prime lift of (AX0)(i) at 65521 (X47)]].
+statement over Q. Attempts: `knowledge/attempts.md`, (AX0)(i). Parts proved over Q (X47): [[23824c47|(AX0)(i) on h = 0
+over Q (X47)]] and [[6957894c|(AX0)(i) off the curve D(h, s) = 0 over Q (X47)]]; the one-prime lift of piece A at 65521:
+[[d4dedf66|Strata of the one-prime lift of (AX0)(i) at 65521 (X47)]]. Located, not closed, on the g_1-edge:
+[[25cad6c0|Gamma_V on the g_1-edge of (AX0)(i)'s lift at 65521 lies over at most 60 residue h-values (X49)]],
+[[688366ae|The eight multiplier centres of the g_1-edge of (AX0)(i)'s lift at 65521 (X49)]].
