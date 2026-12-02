@@ -1,0 +1,6 @@
+order 1 universal terms 2762 content exponents (1, 0, 1, 1, 0, 0, 0)
+order 2 universal terms 8992 content exponents (2, 0, 2, 2, 0, 0, 0)
+order 3 universal terms 25031 content exponents (3, 0, 3, 3, 0, 0, 0)
+state (1, 2, 3, 4, 5, 6) removed delta power 0 degrees universal / mod p 13 13 gcd degree 13
+state (2, 1, 4, 3, 6, 5) removed delta power 0 degrees universal / mod p 13 13 gcd degree 0
+all nonzero delta covered; primitive first resultant never identically zero in state

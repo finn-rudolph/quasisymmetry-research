@@ -1,0 +1,20 @@
+=== --fix-t 40961 --K 4
+fixed {'t': 40961} variables ['r', 'x', 'y', 'e', 'z'] guard terms 20
+max. matrix data              92952 x 93855 (1.124%)
+msolve overall time          17.44 sec (elapsed) / 36.83 sec (cpu)
+msolve rc 0 wall 17.5 output: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       r, x, y, e, z | #monomial order:       graded reverse lexicographical | #length of basis:      1 element | #--- | [1]: | 
+=== --fix-e 12345 --K 4
+fixed {'e': 12345} variables ['r', 'x', 'y', 't', 'z'] guard terms 10
+max. matrix data             160150 x 161109 (0.704%)
+msolve overall time          28.57 sec (elapsed) / 51.61 sec (cpu)
+msolve rc 0 wall 28.6 output: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       r, x, y, t, z | #monomial order:       graded reverse lexicographical | #length of basis:      1 element | #--- | [1]: | 
+=== --control --fix-t 40961 --K 4
+fixed {'t': 40961} variables ['r', 'x', 'y', 'e', 'z'] guard terms 20
+max. matrix data              92952 x 93855 (1.124%)
+msolve overall time          17.38 sec (elapsed) / 36.40 sec (cpu)
+msolve rc 0 wall 17.4 output: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       r, x, y, e, z | #monomial order:       graded reverse lexicographical | #length of basis:      1 element | #--- | [1]: | 
+=== --control --fix-e 12345 --K 4
+fixed {'e': 12345} variables ['r', 'x', 'y', 't', 'z'] guard terms 10
+max. matrix data             160150 x 161109 (0.704%)
+msolve overall time          28.64 sec (elapsed) / 51.79 sec (cpu)
+msolve rc 0 wall 28.7 output: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       r, x, y, t, z | #monomial order:       graded reverse lexicographical | #length of basis:      1 element | #--- | [1]: | 

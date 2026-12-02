@@ -1,0 +1,66 @@
+=== --mode A --fix d=36711 --k 7 --run --threads 7 --seconds 800 ===
+mode A coords quot p 65537 params {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} delta(A) 19325 t0 50748 fixed {'d': 36711} vars ['a', 'c', 'u', 'v', 'j', 'z']
+k 1 terms 261 degree 8 multideg (5, 7, 4, 4, 2, 0)
+k 2 terms 496 degree 10 multideg (6, 9, 5, 5, 2, 0)
+k 3 terms 873 degree 12 multideg (7, 11, 6, 6, 3, 0)
+k 4 terms 1438 degree 14 multideg (8, 13, 7, 7, 3, 0)
+k 5 terms 2264 degree 16 multideg (9, 15, 8, 8, 4, 0)
+k 6 terms 3420 degree 18 multideg (10, 17, 9, 9, 4, 0)
+k 7 terms 5009 degree 20 multideg (11, 19, 10, 10, 5, 0)
+msolve rc 0 wall 313.7 sampled peak RSS KiB 1810160 log /home/d92/Code/mhd/swarm/X64/review/work/modeA_quot_k7_a_c_u_v_j.log output head: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       a, c, u, v, j, z | #monomial order:       graded reverse lexicographical | #length of basis:      1 element | #--- | [1]: | 
+=== wall=317s ===
+=== --mode A --fix a=13282 --k 7 --run --threads 7 --seconds 800 ===
+mode A coords quot p 65537 params {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} delta(A) 19325 t0 50748 fixed {'a': 13282} vars ['c', 'd', 'u', 'v', 'j', 'z']
+k 1 terms 350 degree 11 multideg (7, 7, 4, 4, 2, 0)
+k 2 terms 676 degree 14 multideg (9, 9, 5, 5, 2, 0)
+k 3 terms 1218 degree 17 multideg (11, 11, 6, 6, 3, 0)
+k 4 terms 2032 degree 20 multideg (13, 13, 7, 7, 3, 0)
+k 5 terms 3246 degree 23 multideg (15, 15, 8, 8, 4, 0)
+k 6 terms 4943 degree 26 multideg (17, 17, 9, 9, 4, 0)
+k 7 terms 7315 degree 29 multideg (19, 19, 10, 10, 5, 0)
+msolve rc 124 wall 800.5 sampled peak RSS KiB 5148416 log /home/d92/Code/mhd/swarm/X64/review/work/modeA_quot_k7_c_d_u_v_j.log output head: 
+=== wall=804s ===
+=== --mode A --k 8 --run --threads 7 --seconds 1600 ===
+mode A coords quot p 65537 params {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} delta(A) 19325 t0 50748 fixed {} vars ['a', 'c', 'd', 'u', 'v', 'j', 'z']
+k 1 terms 715 degree 11 multideg (5, 7, 7, 4, 4, 2, 0)
+k 2 terms 1529 degree 14 multideg (6, 9, 9, 5, 5, 2, 0)
+k 3 terms 3002 degree 17 multideg (7, 11, 11, 6, 6, 3, 0)
+k 4 terms 5429 degree 20 multideg (8, 13, 13, 7, 7, 3, 0)
+k 5 terms 9335 degree 23 multideg (9, 15, 15, 8, 8, 4, 0)
+k 6 terms 15251 degree 26 multideg (10, 17, 17, 9, 9, 4, 0)
+k 7 terms 24072 degree 29 multideg (11, 19, 19, 10, 10, 5, 0)
+k 8 terms 36654 degree 32 multideg (12, 21, 21, 11, 11, 5, 0)
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 5 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+=== wall=364s ===
+=== --mode B --fix a=13282 --k 8 --run --threads 7 --seconds 900 ===
+mode B coords quot p 65537 params {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} delta(A) 19325 t0 50748 fixed {'a': 13282} vars ['b', 'c', 'd', 'u', 'v', 'j', 'z']
+k 1 terms 719 degree 11 multideg (5, 7, 7, 4, 4, 2, 0)
+k 2 terms 1541 degree 14 multideg (6, 9, 9, 5, 5, 2, 0)
+k 3 terms 3036 degree 17 multideg (7, 11, 11, 6, 6, 3, 0)
+k 4 terms 5508 degree 20 multideg (8, 13, 13, 7, 7, 3, 0)
+k 5 terms 9489 degree 23 multideg (9, 15, 15, 8, 8, 4, 0)
+k 6 terms 15541 degree 26 multideg (10, 17, 17, 9, 9, 4, 0)
+k 7 terms 24569 degree 29 multideg (11, 19, 19, 10, 10, 5, 0)
+k 8 terms 37487 degree 32 multideg (12, 21, 21, 11, 11, 5, 0)
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 5 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+=== wall=276s ===
+=== positive control: --mode A --t0 10197 --fix d=21029 --k 7 (Killing point (t,a,c,d,u,v,j) = (10197, 36002, 8606, 21029, 37580, 27957, 0))
+mode A coords quot p 65537 params {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} delta(A) 19325 t0 10197 fixed {'d': 21029} vars ['a', 'c', 'u', 'v', 'j', 'z']
+k 1 terms 261 degree 8 multideg (5, 7, 4, 4, 2, 0)
+k 2 terms 496 degree 10 multideg (6, 9, 5, 5, 2, 0)
+k 3 terms 873 degree 12 multideg (7, 11, 6, 6, 3, 0)
+k 4 terms 1438 degree 14 multideg (8, 13, 7, 7, 3, 0)
+k 5 terms 2264 degree 16 multideg (9, 15, 8, 8, 4, 0)
+k 6 terms 3420 degree 18 multideg (10, 17, 9, 9, 4, 0)
+k 7 terms 5009 degree 20 multideg (11, 19, 10, 10, 5, 0)
+msolve rc 124 wall 850.5 sampled peak RSS KiB 1806664 log /home/d92/Code/mhd/swarm/X64/review/work/modeA_quot_k7_a_c_u_v_j.log output head: 
+[sw] 72 min since your last sync: update the status line of swarm/X64/NOTES.md, read swarm/X64/INBOX.md, then run  swarm/sw sync X64
+=== positive control (cheap): Killing point (t,a,c,d,u,v,j) = (10197, 36002, 8606, 21029, 37580, 27957, 0) at delta 19325; free a,u,v,j
+mode A coords quot p 65537 params {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} delta(A) 19325 t0 10197 fixed {'c': 8606, 'd': 21029} vars ['a', 'u', 'v', 'j', 'z']
+msolve rc 0 wall 0.5 sampled peak RSS KiB 0 log /home/d92/Code/mhd/swarm/X64/review/work/modeA_quot_k6_a_u_v_j.log output head: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       a, u, v, j, z | #monomial order:       graded reverse lexicographical | #length of basis:      5 elements sorted by increasing leading monomials | #--- | [z^1, | j^1, | v^1, | u^1, | a^1]: | 
+=== 4-free unit test (t0 = 50748, c, d fixed at random values): --mode A --fix c=56058,d=36711 --k 6
+msolve rc 0 wall 0.5 sampled peak RSS KiB 0 log /home/d92/Code/mhd/swarm/X64/review/work/modeA_quot_k6_a_u_v_j.log output head: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       a, u, v, j, z | #monomial order:       graded reverse lexicographical | #length of basis:      1 element | #--- | [1]: | 
+overall(elapsed)        0.16 sec
+max. matrix data                730 x 658 (51.250%)

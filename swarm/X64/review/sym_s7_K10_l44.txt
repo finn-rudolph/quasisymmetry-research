@@ -1,0 +1,13 @@
+p 65537 i 256 symmetric constants {'hF': 42446, 'hFF': 19773, 'omF': 51751, 'omG': 0, 'lFF': 9495, 'lFG': 0, 'lGG': 47932} build 4.3s
+k (1, 'odd', 'vanishes on Fix')
+k (2, 195, 17, (13, 6, 12, 5, 0))
+k (3, 'odd', 'vanishes on Fix')
+k (4, 502, 23, (19, 8, 16, 7, 0))
+k (5, 'odd', 'vanishes on Fix')
+k (6, 1074, 29, (25, 10, 20, 9, 0))
+k (7, 'odd', 'vanishes on Fix')
+k (8, 2034, 35, (31, 12, 24, 11, 0))
+k (9, 'odd', 'vanishes on Fix')
+k (10, 3530, 41, (37, 14, 28, 13, 0))
+msolve rc 124 wall 900.2 output: 
+[sw] 112 min since your last sync: update the status line of swarm/X64/NOTES.md, read swarm/X64/INBOX.md, then run  swarm/sw sync X64

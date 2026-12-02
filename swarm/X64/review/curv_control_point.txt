@@ -1,0 +1,35 @@
+constants control {'hF': 26214, 'hFF': 61862, 'omF': 6554, 'omG': 39322, 'lFF': 8691, 'lFG': 52430, 'lGG': 32769} p 65537 i 256
+C3 terms 36 lam 65521*r^2*t + 65521*x*t + 65536*t*e^2 + 26202*t gcd(lam, cn-dn) = r^2 + x + 61441*e^2 + 39323
+c = d branch: C3 restricted, degrees (r,..,t,ti,e,ei): (2, 0, 0, 0, 0, 1, 0, 6, 0) terms 10
+f_k: (terms, total degree, degrees r,x,y,t,e): [(254, 14, (10, 6, 3, 2, 12)), (587, 17, (15, 7, 4, 2, 14)), (1258, 21, (18, 9, 5, 3, 18)), (2284, 24, (21, 10, 6, 3, 20)), (4052, 28, (24, 12, 7, 4, 24))] build 0.1s
+fixed {'t': 1, 'e': 50996} variables ['r', 'x', 'y', 'z'] guard terms 10
+ ec   5.8%
+symbolic prep.          0.14 sec  41.8%
+update                  0.08 sec  23.0%
+convert                 0.02 sec   5.6%
+linear algebra          0.08 sec  22.8%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                 1938
+#GM criterion                364646
+#redundant elements             856
+#rows reduced                  3933
+#zero reductions               1115
+max. matrix data               9563 x 9747 (2.147%)
+max. symbolic hash table size  2^14
+max. basis hash table size     2^16
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.34 sec (elapsed) /  0.34 sec (cpu)
+------------------------------------------------------------------------------------
+
+msolve rc 0 wall 0.4 output: #Leading ideal data | #--- | #field characteristic: 65537 | #variable order:       r, x, y, z | #monomial order:       graded reverse lexicographical | #length of basis:      1 element | #--- | [1]: | 

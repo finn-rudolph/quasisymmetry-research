@@ -1,0 +1,26 @@
+p 65537 i 256 symmetric constants {'hF': 42446, 'hFF': 19773, 'omF': 51751, 'omG': 0, 'lFF': 9495, 'lFG': 0, 'lGG': 47932} build 0.0s
+msolve rc 0 wall 0.0 output: #Leading ideal data
+#Leading ideal data
+#---
+#field characteristic: 65537
+#variable order:       k, gam, bet, rho, z
+#monomial order:       graded reverse lexicographical
+#length of basis:      16 elements sorted by increasing leading monomials
+#---
+[rho^2,
+bet^2,
+gam^2,
+k^2,
+z^3,
+rho^1*z^2,
+bet^1*rho^1*z^1,
+gam^1*rho^1*z^1,
+k^1*rho^1*z^1,
+gam^1*bet^1*z^1,
+k^1*bet^1*z^1,
+k^1*gam^1*z^1,
+gam^1*bet^1*rho^1,
+k^1*bet^1*rho^1,
+k^1*gam^1*rho^1,
+k^1*gam^1*bet^1]:
+vdim (count of standard monomials of the leading ideal above): 20 -> the symmetric Killing points of Fix at these constants exist (zero-dimensional, length 20 in (k, gam, bet, rho), a 2:1 cover k -> -k of the phase quotient)

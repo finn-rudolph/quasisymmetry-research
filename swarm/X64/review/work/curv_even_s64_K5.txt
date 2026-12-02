@@ -1,0 +1,7 @@
+constants seed-64 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} p 65537 i 256
+C3 terms 36 lam 65521*r^2*t + 65521*x*t + 65536*t*e^2 + 15537*t gcd(lam, cn-dn) = r^2 + x + 61441*e^2 + 3125
+c = d branch: C3 restricted, degrees (r,..,t,ti,e,ei): (2, 0, 0, 0, 0, 1, 0, 6, 0) terms 10
+f_k: (terms, total degree, degrees r,x,y,t,e): [(254, 14, (10, 6, 3, 2, 12)), (587, 17, (15, 7, 4, 2, 14)), (1258, 21, (18, 9, 5, 3, 18)), (2283, 24, (21, 10, 6, 3, 20)), (4053, 28, (24, 12, 7, 4, 24)), (6610, 31, (27, 13, 8, 4, 26))] build 0.1s
+fixed {} variables ['r', 'x', 'y', 't', 'e', 'z'] guard terms 20
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 5 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)

@@ -1,0 +1,108 @@
+p,i,params,delta 65537 256 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 19325 free ['u', 'j'] fixed {'t': 65233, 'a': 13282, 'c': 56058, 'd': 36711, 'v': 63179} guard 1
+k 1 terms 11 deg 4 multideg (4, 2)
+k 2 terms 14 deg 5 multideg (5, 2)
+k 3 terms 18 deg 6 multideg (6, 3)
+running slimgb k 2 seconds 180 MiB 950
+{'answer': 'dim=0 vdim=11', 'parsed': True, 'wall': 0.042, 'sampled_KiB': 3828, 'children_peak_KiB': 66272}
+running slimgb k 3 seconds 180 MiB 950
+{'answer': 'dim=-1 vdim=0', 'parsed': True, 'wall': 0.042, 'sampled_KiB': 3484, 'children_peak_KiB': 66272}
+p,i,params,delta 65537 256 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 19325 free ['u', 'v', 'j'] fixed {'t': 65233, 'a': 13282, 'c': 56058, 'd': 36711} guard 1
+k 1 terms 32 deg 5 multideg (4, 4, 2)
+k 2 terms 46 deg 6 multideg (5, 5, 2)
+k 3 terms 66 deg 7 multideg (6, 6, 3)
+k 4 terms 88 deg 8 multideg (7, 7, 3)
+running slimgb k 3 seconds 180 MiB 950
+{'answer': 'dim=0 vdim=69', 'parsed': True, 'wall': 0.042, 'sampled_KiB': 3676, 'children_peak_KiB': 67388}
+running slimgb k 4 seconds 180 MiB 950
+{'answer': 'dim=-1 vdim=0', 'parsed': True, 'wall': 0.041, 'sampled_KiB': 16, 'children_peak_KiB': 67388}
+p,i,params,delta 65537 256 {'hF': 26214, 'hFF': 61862, 'omF': 6554, 'omG': 39322, 'lFF': 8691, 'lFG': 52430, 'lGG': 32769} 25498 free ['u', 'v', 'j'] fixed {'t': 1, 'a': 13466, 'c': 6605, 'd': 19610} guard 1
+k 1 terms 32 deg 5 multideg (4, 4, 2)
+k 2 terms 46 deg 6 multideg (5, 5, 2)
+k 3 terms 66 deg 7 multideg (6, 6, 3)
+k 4 terms 88 deg 8 multideg (7, 7, 3)
+running slimgb k 3 seconds 180 MiB 950
+{'answer': 'dim=0 vdim=69', 'parsed': True, 'wall': 0.042, 'sampled_KiB': 3600, 'children_peak_KiB': 67264}
+running slimgb k 4 seconds 180 MiB 950
+{'answer': 'dim=0 vdim=1', 'parsed': True, 'wall': 0.042, 'sampled_KiB': 3536, 'children_peak_KiB': 67264}
+p,i,params,delta 65537 256 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 19325 free ['a', 'u', 'v', 'j'] fixed {'t': 65233, 'c': 56058, 'd': 36711} guard 1
+k 1 terms 76 deg 5 multideg (5, 4, 4, 2)
+k 2 terms 124 deg 6 multideg (6, 5, 5, 2)
+k 3 terms 192 deg 7 multideg (7, 6, 6, 3)
+k 4 terms 282 deg 8 multideg (8, 7, 7, 3)
+k 5 terms 401 deg 9 multideg (9, 8, 8, 4)
+running slimgb k 4 seconds 180 MiB 950
+{'answer': 'dim=0 vdim=654', 'parsed': True, 'wall': 1.613, 'sampled_KiB': 33964, 'children_peak_KiB': 69084}
+running slimgb k 5 seconds 180 MiB 950
+{'answer': 'dim=-1 vdim=0', 'parsed': True, 'wall': 1.21, 'sampled_KiB': 32008, 'children_peak_KiB': 69084}
+p,params,t,S,delta(if fixed) 65537 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 65233 13282 19325
+k 1 terms 247 degree 5 multidegree (5, 5, 5, 4, 4, 2)
+k 2 terms 455 degree 6 multidegree (6, 6, 6, 5, 5, 2)
+k 3 terms 783 degree 7 multidegree (7, 7, 7, 6, 6, 3)
+k 4 terms 1273 degree 8 multidegree (8, 8, 8, 7, 7, 3)
+k 5 terms 1981 degree 9 multidegree (9, 9, 9, 8, 8, 4)
+k 6 terms 2970 degree 10 multidegree (10, 10, 10, 9, 9, 4)
+k 7 terms 4319 degree 11 multidegree (11, 11, 11, 10, 10, 5)
+k 8 terms 6115 degree 12 multidegree (12, 12, 12, 11, 11, 5)
+status 0 None wall 137.69 sampled peak KiB 1129224
+progress tail 
+ 10      21      23    2331 x 4862        2.45%       15 new       6 zero         0.01 | 0.01         
+ 11      46      47    3985 x 7406        2.43%       25 new      21 zero         0.02 | 0.03         
+ 12      79      79    6548 x 10982       2.32%       38 new      41 zero         0.06 | 0.11         
+ 13     150     150    4928 x 10432       4.40%       79 new      71 zero         0.13 | 0.27         
+ 14     312     312    6559 x 13040       5.66%      122 new     190 zero         0.28 | 0.93         
+ 15     486     486    8493 x 15854       7.08%      166 new     320 zero         0.71 | 2.65         
+ 15     731     731   10715 x 19773       7.84%      348 new     383 zero         1.70 | 6.12         
+ 14     352    1640   10669 x 20321       6.24%      352 new       0 zero         1.14 | 3.56         
+ 14      36    3036   11292 x 21501       6.02%       36 new       1 zero         0.34 | 0.69         
+ 15    3167    3167   18427 x 26879      11.07%     1102 new    2077 zero        16.05 | 64.34        
+ 14    4695    5775   17209 x 22038      16.44%     1626 new    3074 zero        30.84 | 125.25       
+ 13    1730    6939   12168 x 18330      14.63%     1730 new       0 zero        17.39 | 47.79        
+ 13    9190   11186   20682 x 17632      22.67%     3275 new    5929 zero        61.41 | 244.36       
+ 10    1092   12705    5237 x 6958       20.89%     1092 new       0 zero         3.23 | 6.33         
+  9    1476   15851    4333 x 4578       25.38%     1476 new       0 zero         3.78 | 5.92         
+  6     792   17241    1442 x 895        24.06%      245 new     547 zero         0.50 | 0.54         
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)      137.59 sec
+overall(cpu)          508.92 sec
+select                  3.12 sec   2.3%
+symbolic prep.          1.76 sec   1.3%
+update                 12.50 sec   9.1%
+convert                 0.12 sec   0.1%
+linear algebra        120.08 sec  87.3%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                24377
+#GM criterion              69007237
+#redundant elements           11751
+#rows reduced                 48819
+#zero reductions              12666
+max. matrix data              18427 x 26879 (11.075%)
+max. symbolic hash table size  2^16
+max. basis hash table size     2^19
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time         137.63 sec (elapsed) / 508.96 sec (cpu)
+------------------------------------------------------------------------------------
+
+output #Leading ideal data
+#---
+#field characteristic: 65537
+#variable order:       a, c, d, u, v, j
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+

@@ -1,0 +1,9 @@
+p,i,params,delta 65537 256 {'hF': 26214, 'hFF': 61862, 'omF': 6554, 'omG': 39322, 'lFF': 8691, 'lFG': 52430, 'lGG': 32769} 25498 free ['u', 'v', 'j'] fixed {'t': 1, 'a': 13466, 'c': 6605, 'd': 19610} guard 1
+k 1 terms 32 deg 5 multideg (4, 4, 2)
+k 2 terms 46 deg 6 multideg (5, 5, 2)
+k 3 terms 66 deg 7 multideg (6, 6, 3)
+k 4 terms 88 deg 8 multideg (7, 7, 3)
+running slimgb k 3 seconds 100 MiB 350
+{'answer': 'dim=0 vdim=69', 'parsed': True, 'wall': 0.083, 'sampled_KiB': 13184, 'children_peak_KiB': 66872}
+running slimgb k 4 seconds 100 MiB 350
+{'answer': 'dim=0 vdim=1', 'parsed': True, 'wall': 0.082, 'sampled_KiB': 13176, 'children_peak_KiB': 66872}

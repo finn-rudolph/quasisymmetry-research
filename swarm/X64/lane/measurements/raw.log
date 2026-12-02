@@ -1,0 +1,17 @@
+p,i,params,delta: 65537 256 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 19325
+coordinates ('K0', 'Kb0', 'g0', 'gb0', 'Q0', 'Qb0', 'Q1', 'Qb1', 'J') M (2, 2, 0, 0, 1, 1, 0, 0, 0) Y term counts [2, 2, 2, 2, 1, 1, 28, 28, 116]
+k 0 terms 547 degree 16 multideg (8, 8, 4, 4, 6, 6, 3, 3, 2) den (5, 5, 0, 0, 2, 2, 0, 0, 0) wall 0 maxrss_KiB 64144
+k 1 terms 1787 degree 23 multideg (13, 13, 5, 5, 8, 8, 4, 4, 2) den (7, 7, 0, 0, 3, 3, 0, 0, 0) wall 0.002 maxrss_KiB 64496
+k 2 terms 4772 degree 30 multideg (17, 17, 6, 6, 10, 10, 5, 5, 2) den (9, 9, 0, 0, 4, 4, 0, 0, 0) wall 0.005 maxrss_KiB 65136
+k 3 terms 11333 degree 37 multideg (21, 21, 7, 7, 12, 12, 6, 6, 3) den (11, 11, 0, 0, 5, 5, 0, 0, 0) wall 0.015 maxrss_KiB 66096
+k 4 terms 24318 degree 44 multideg (25, 25, 8, 8, 14, 14, 7, 7, 3) den (13, 13, 0, 0, 6, 6, 0, 0, 0) wall 0.035 maxrss_KiB 67588
+k 5 terms 48914 degree 51 multideg (29, 29, 9, 9, 16, 16, 8, 8, 4) den (15, 15, 0, 0, 7, 7, 0, 0, 0) wall 0.075 maxrss_KiB 71052
+k 6 terms 92654 degree 58 multideg (33, 33, 10, 10, 18, 18, 9, 9, 4) den (17, 17, 0, 0, 8, 8, 0, 0, 0) wall 0.15 maxrss_KiB 77056
+k 7 terms 167494 degree 65 multideg (37, 37, 11, 11, 20, 20, 10, 10, 5) den (19, 19, 0, 0, 9, 9, 0, 0, 0) wall 0.285 maxrss_KiB 87200
+k 8 terms 289514 degree 72 multideg (41, 41, 12, 12, 22, 22, 11, 11, 5) den (21, 21, 0, 0, 10, 10, 0, 0, 0) wall 0.51 maxrss_KiB 109700
+k 9 terms 484602 degree 79 multideg (45, 45, 13, 13, 24, 24, 12, 12, 6) den (23, 23, 0, 0, 11, 11, 0, 0, 0) wall 0.873 maxrss_KiB 130376
+k 10 terms 783397 degree 86 multideg (49, 49, 14, 14, 26, 26, 13, 13, 6) den (25, 25, 0, 0, 12, 12, 0, 0, 0) wall 1.455 maxrss_KiB 174676
+k 11 terms 1234187 degree 93 multideg (53, 53, 15, 15, 28, 28, 14, 14, 7) den (27, 27, 0, 0, 13, 13, 0, 0, 0) wall 2.333 maxrss_KiB 272644
+k 12 terms 1895113 degree 100 multideg (57, 57, 16, 16, 30, 30, 15, 15, 7) den (29, 29, 0, 0, 14, 14, 0, 0, 0) wall 2.943 maxrss_KiB 371700
+k 13 terms 2848693 degree 107 multideg (61, 61, 17, 17, 32, 32, 16, 16, 8) den (31, 31, 0, 0, 15, 15, 0, 0, 0) wall 3.794 maxrss_KiB 449136
+k 14 terms 4193046 degree 114 multideg (65, 65, 18, 18, 34, 34, 17, 17, 8) den (33, 33, 0, 0, 16, 16, 0, 0, 0) wall 5.926 maxrss_KiB 551780

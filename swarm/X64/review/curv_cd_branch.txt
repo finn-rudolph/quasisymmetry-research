@@ -1,0 +1,12 @@
+=== constants: seed-64 (the lane's random point)
+r^0 coefficient: 64513*t*e^4 + 34331*t*e^2 + 2448*t + 64750*e^2 + 36672
+r^1 coefficient: 49705*e^2 + 43480
+r^2 coefficient: 57345*t*e^2 + 21875*t + 12591
+gcd of the r-coefficients (common curve): 1
+=== constants: M126 control
+r^0 coefficient: 64513*t*e^4 + 52430*t*e^2 + 7867*t + 37274*e^2 + 42994
+r^1 coefficient: 42599*e^2 + 23593
+r^2 coefficient: 57345*t*e^2 + 13113*t + 58985
+gcd of the r-coefficients (common curve): 1
+seed-64 : c1 = c2 = 0 at e^2 = 40537 , t = 38598 ; c0 there = 13691 (nonzero: C3|_{c=d} is never identically zero in r)
+control : c1 = c2 = 0 at e^2 = 13101 , t = 1365 ; c0 there = 1925 (nonzero: C3|_{c=d} is never identically zero in r)

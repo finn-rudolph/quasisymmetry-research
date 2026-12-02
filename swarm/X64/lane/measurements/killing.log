@@ -1,0 +1,7 @@
+p,i,params,delta 65537 256 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 19325
+equilibrium equations: degree/terms [(6, 16), (12, 63)]
+EQ_DIM=0
+EQ_LENGTH=12
+SING_DIM=-1
+SING_LENGTH=0
+

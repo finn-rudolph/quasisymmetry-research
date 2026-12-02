@@ -1,0 +1,116 @@
+{'Q2': 34, 'Qb2': 34, 'ImQQ3': 184, 'Xi': 801}
+p 65537 raw state [45371, 47112, 29062, 46724, 198, 56362, 39370, 3876, 18725] quotient state [36228, 14649, 23931, 36821, 55144, 43379, 55397] independent Xi derivatives [64091, 35859, 15848, 39217, 45859, 38464, 50389, 10093, 31736, 31309, 38037, 11212, 39197, 55436, 21431]
+matched through 14 in ('K0', 'Kb0', 'g0', 'gb0', 'Q0', 'Qb0', 'Q1', 'Qb1', 'J')
+matched through 14 in ('t', 'a', 'c', 'd', 'u', 'v', 'j')
+p 65537 raw state [1, 1, 13466, 38964, 6605, 19610, 39373, 52378, 0] quotient state [1, 13466, 6605, 19610, 512, 65025, 0] independent Xi derivatives [32937, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+matched through 14 in ('K0', 'Kb0', 'g0', 'gb0', 'Q0', 'Qb0', 'Q1', 'Qb1', 'J')
+matched through 14 in ('t', 'a', 'c', 'd', 'u', 'v', 'j')
+p 13 raw state [10, 6, 3, 11, 12, 4, 10, 10, 6] quotient state [5, 12, 2, 11, 3, 9, 5] independent Xi derivatives [10, 6, 2, 11, 4, 0, 9, 0, 12]
+matched through 8 in ('K0', 'Kb0', 'g0', 'gb0', 'Q0', 'Qb0', 'Q1', 'Qb1', 'J')
+matched through 8 in ('t', 'a', 'c', 'd', 'u', 'v', 'j')
+p 17 raw state [12, 3, 14, 11, 7, 15, 13, 12, 8] quotient state [9, 4, 6, 9, 14, 11, 14] independent Xi derivatives [9, 12, 8, 6, 5, 5, 8, 4, 8, 2, 13]
+matched through 10 in ('K0', 'Kb0', 'g0', 'gb0', 'Q0', 'Qb0', 'Q1', 'Qb1', 'J')
+matched through 10 in ('t', 'a', 'c', 'd', 'u', 'v', 'j')
+fixed seven {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} degrees/terms [(7, (4, 4, 1), 20), (10, (6, 6, 2), 61)]
+gcd 1
+p,i,params,delta 65537 256 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 19325
+equilibrium equations: degree/terms [(6, 16), (12, 63)]
+EQ_DIM=0
+EQ_LENGTH=12
+SING_DIM=-1
+SING_LENGTH=0
+
+R12 unit, degree, length, seconds t^4*c^6*d^6 40 214620 1.181
+base [6662, 39604, 43052, 4383, 30796, 34653] direction [26301, 13187, 48092, 33186, 28297, 55119] R12 primitive restricted degree 40
+common gcd on line 1
+infinite-fibre check: u coefficient 65489*t^3*c^3*d^3 T terms 5 gcd after torus units 1
+order 1 universal terms 2762 content exponents (1, 0, 1, 1, 0, 0, 0)
+order 2 universal terms 8992 content exponents (2, 0, 2, 2, 0, 0, 0)
+order 3 universal terms 25031 content exponents (3, 0, 3, 3, 0, 0, 0)
+universal primitive R12 total state degree <= 40; divisible monomial t^4 c^6 d^6
+universal Au 48*t^3*c^3*d^3 normalized T -184*t^2*c*d*delta - 400*t*c^2*d + 400*t*c*d^2 + 5*c - 5*d T state degree 4
+all three polynomials specialize term for term; T degree and torus primitivity preserved
+order 1 universal terms 2762 content exponents (1, 0, 1, 1, 0, 0, 0)
+order 2 universal terms 8992 content exponents (2, 0, 2, 2, 0, 0, 0)
+order 3 universal terms 25031 content exponents (3, 0, 3, 3, 0, 0, 0)
+state (1, 2, 3, 4, 5, 6) removed delta power 0 degrees universal / mod p 13 13 gcd degree 13
+state (2, 1, 4, 3, 6, 5) removed delta power 0 degrees universal / mod p 13 13 gcd degree 0
+all nonzero delta covered; primitive first resultant never identically zero in state
+C3 at c=d 169/50*r^2 + 156/125*r + 15503/1250 guarded degrees [(11, 3), (15, 4), (18, 5), (21, 6), (24, 7)] primitive resultant degree in x 20
+r0 2 gcd 1
+No moving constant-curvature solution at the exact rational control.
+p,t,delta 65537 65233 19325 c=d branch C3 degree (2, 0, 0, 0, 0)
+c!=d and x!=0 guarded equations (terms,degree) [(17, 8), (88, 11), (162, 15), (262, 18), (394, 21), (553, 24)]
+status 0 None wall 0.32 sampled peak KiB 26052
+progress tail   
+  7      20     219     135 x 314        65.74%        9 new      11 zero         0.00 | 0.00         
+  7      16     230     134 x 308        65.83%        4 new      12 zero         0.00 | 0.00         
+  7      16     230     133 x 307        65.10%        4 new      12 zero         0.00 | 0.00         
+  7       4     227     120 x 303        65.74%        1 new       3 zero         0.00 | 0.00         
+  8      74     226     284 x 387        51.55%        0 new      83 zero         0.00 | 0.00         
+  9      83     152     540 x 643        35.87%        0 new      83 zero         0.01 | 0.01         
+ 10      42      69     695 x 839        26.50%        0 new      42 zero         0.01 | 0.01         
+ 11      22      27    1130 x 1294       16.69%        0 new      22 zero         0.01 | 0.01         
+ 12       3       5    1500 x 1683       12.38%        0 new       3 zero         0.01 | 0.01         
+ 21       1       2   10096 x 10281       2.06%        1 new       0 zero         0.05 | 0.04         
+  7       4       5     121 x 302        65.75%        4 new       0 zero         0.00 | 0.00         
+  7      16      17     135 x 300        65.40%       10 new       6 zero         0.00 | 0.00         
+  7      40      41     162 x 293        64.70%       20 new      20 zero         0.00 | 0.00         
+  7      80      81     210 x 281        61.51%       35 new      45 zero         0.01 | 0.01         
+  6      40     141     134 x 210        67.47%       40 new       0 zero         0.01 | 0.01         
+  6     160     204     283 x 199        47.27%       76 new      84 zero         0.01 | 0.01         
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.29 sec
+overall(cpu)            0.28 sec
+select                  0.02 sec   5.5%
+symbolic prep.          0.12 sec  41.6%
+update                  0.06 sec  19.7%
+convert                 0.01 sec   4.2%
+linear algebra          0.08 sec  27.8%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                 1914
+#GM criterion                364658
+#redundant elements             856
+#rows reduced                  3885
+#zero reductions               1091
+max. matrix data              10096 x 10281 (2.058%)
+max. symbolic hash table size  2^14
+max. basis hash table size     2^16
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.29 sec (elapsed) /  0.29 sec (cpu)
+------------------------------------------------------------------------------------
+
+output #Leading ideal data
+#---
+#field characteristic: 65537
+#variable order:       a, x, y, z
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
+p,delta,B 65537 25498 22938
+k 1 terms 590 degree 5
+k 2 terms 1252 degree 6
+k 3 terms 2445 degree 7
+k 4 terms 4436 degree 8
+k 5 terms 7636 degree 9
+k 6 terms 12532 degree 10
+k 7 terms 19814 degree 11
+k 8 terms 30292 degree 12
+k 9 terms 45042 degree 13

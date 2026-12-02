@@ -1,0 +1,4 @@
+R12 unit, degree, length, seconds t^4*c^6*d^6 40 214620 0.848
+base [6662, 39604, 43052, 4383, 30796, 34653] direction [26301, 13187, 48092, 33186, 28297, 55119] R12 primitive restricted degree 40
+common gcd on line 1
+infinite-fibre check: u coefficient 65489*t^3*c^3*d^3 T terms 5 gcd after torus units 1

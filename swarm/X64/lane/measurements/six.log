@@ -1,0 +1,10 @@
+p,i,params,delta 65537 256 {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} 19325 free ['a', 'c', 'd', 'u', 'v', 'j'] fixed {'t': 65233} guard c*d
+k 1 terms 715 deg 11 multideg (5, 7, 7, 4, 4, 2)
+k 2 terms 1529 deg 14 multideg (6, 9, 9, 5, 5, 2)
+k 3 terms 3002 deg 17 multideg (7, 11, 11, 6, 6, 3)
+k 4 terms 5430 deg 20 multideg (8, 13, 13, 7, 7, 3)
+k 5 terms 9336 deg 23 multideg (9, 15, 15, 8, 8, 4)
+k 6 terms 15251 deg 26 multideg (10, 17, 17, 9, 9, 4)
+k 7 terms 24072 deg 29 multideg (11, 19, 19, 10, 10, 5)
+running slimgb k 7 seconds 360 MiB 1800
+{'answer': 'timeout', 'parsed': True, 'wall': 360.043, 'sampled_KiB': 165000, 'children_peak_KiB': 164744}

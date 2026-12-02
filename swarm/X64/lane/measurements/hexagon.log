@@ -1,0 +1,58 @@
+p,delta,B 65537 19325 65233
+k 1 terms 590 degree 5
+k 2 terms 1252 degree 6
+k 3 terms 2445 degree 7
+k 4 terms 4436 degree 8
+k 5 terms 7636 degree 9
+k 6 terms 12532 degree 10
+k 7 terms 19816 degree 11
+k 8 terms 30292 degree 12
+k 9 terms 45040 degree 13
+status -9 RSS cutoff wall 341.18 sampled peak KiB 5017820
+progress tail Initial seed for pseudo-random number generator is 1796180840
+
+--------------- INPUT DATA ---------------
+#variables                      10
+#equations                      18
+#invalid equations               0
+field characteristic         65537
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            1
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         6
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  3      16      24      39 x 30          6.67%        0 new      16 zero         0.00 | 0.00         
+  6       1       8    1372 x 3028        0.24%        1 new       0 zero         0.00 | 0.00         
+  7       2       8    5666 x 9102        0.11%        2 new       0 zero         0.00 | 0.00         
+  8       3       8   15725 x 22066       0.07%        3 new       0 zero         0.01 | 0.01         
+  9       6      10   36650 x 47426       0.05%        6 new       0 zero         0.04 | 0.05         
+ 10      17      20   76673 x 93890       0.04%       15 new       2 zero         0.15 | 0.18         
+ 11      78      80  148709 x 174821      0.04%       49 new      29 zero         0.52 | 0.77         
+ 12     282     283  272398 x 310180      0.04%       83 new     199 zero         1.97 | 4.07         
+ 13     503     503  474962 x 527652      0.03%      137 new     366 zero         6.73 | 18.02        
+ 14     880     880  727193 x 797246      0.03%      237 new     643 zero        22.74 | 81.15        
+ 15    1548    1548 1172345 x 1263349     0.03%      348 new    1200 zero       105.54 | 470.42       
+ 16    2690    2690 1810255 x 1924559     0.02%

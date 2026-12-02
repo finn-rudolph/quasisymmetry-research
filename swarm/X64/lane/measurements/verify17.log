@@ -1,0 +1,3 @@
+p 17 raw state [12, 3, 14, 11, 7, 15, 13, 12, 8] quotient state [9, 4, 6, 9, 14, 11, 14] independent Xi derivatives [9, 12, 8, 6, 5, 5, 8, 4, 8, 2, 13]
+matched through 10 in ('K0', 'Kb0', 'g0', 'gb0', 'Q0', 'Qb0', 'Q1', 'Qb1', 'J')
+matched through 10 in ('t', 'a', 'c', 'd', 'u', 'v', 'j')

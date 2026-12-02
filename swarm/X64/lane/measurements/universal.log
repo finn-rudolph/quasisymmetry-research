@@ -1,0 +1,6 @@
+order 1 universal terms 2762 content exponents (1, 0, 1, 1, 0, 0, 0)
+order 2 universal terms 8992 content exponents (2, 0, 2, 2, 0, 0, 0)
+order 3 universal terms 25031 content exponents (3, 0, 3, 3, 0, 0, 0)
+universal primitive R12 total state degree <= 40; divisible monomial t^4 c^6 d^6
+universal Au 48*t^3*c^3*d^3 normalized T -184*t^2*c*d*delta - 400*t*c^2*d + 400*t*c*d^2 + 5*c - 5*d T state degree 4
+all three polynomials specialize term for term; T degree and torus primitivity preserved

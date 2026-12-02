@@ -273,7 +273,7 @@ collect() {
   echo "copied $n files into $dest (checked against SHA256SUMS.txt)"
   [ "$big" -gt 0 ] && echo "not copied (over 2 MB): $big files, listed with their hashes in $dest/NOT_COPIED.txt"
   ign=$(cd "$dest" && find . -type f -print0 | git check-ignore --stdin -z 2>/dev/null | tr '\0' '\n')
-  [ -n "$ign" ] && { echo "git ignores these copies (rename to .txt what is evidence):"; echo "$ign" | sed 's/^/  /'; }
+  [ -n "$ign" ] && { echo "git ignores these copies (evidence: git add -f, keeping the names the lane links to and SHA256SUMS.txt lists):"; echo "$ign" | sed 's/^/  /'; }
   echo "logs (not copied): swarm/.state/indep_$ID.{log,jsonl,err,last.md}"
 }
 

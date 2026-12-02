@@ -1,0 +1,14 @@
+p 65537 i 256 symmetric constants {'hF': 42446, 'hFF': 19773, 'omF': 51751, 'omG': 0, 'lFF': 9495, 'lFG': 0, 'lGG': 47932} build 3.2s
+k (1, 'odd', 'vanishes on Fix')
+k (2, 195, 17, (13, 6, 12, 5, 0))
+k (3, 'odd', 'vanishes on Fix')
+k (4, 502, 23, (19, 8, 16, 7, 0))
+k (5, 'odd', 'vanishes on Fix')
+k (6, 1074, 29, (25, 10, 20, 9, 0))
+k (7, 'odd', 'vanishes on Fix')
+k (8, 2034, 35, (31, 12, 24, 11, 0))
+k (9, 'odd', 'vanishes on Fix')
+k (10, 3530, 41, (37, 14, 28, 13, 0))
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 5 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+[sw] 130 min since your last sync: update the status line of swarm/X64/NOTES.md, read swarm/X64/INBOX.md, then run  swarm/sw sync X64
