@@ -6,6 +6,7 @@ Usage: python newton.py [TARGET_EXP=1024] [JCHK=40] [start point 8 ints mod 13 (
 Writes lane/lift_p13_<TARGET>.json: {'p':13,'e':TARGET,'x':[...], 'names':[...]}.
 """
 import json, sys, time
+sys.set_int_max_str_digits(0)
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
