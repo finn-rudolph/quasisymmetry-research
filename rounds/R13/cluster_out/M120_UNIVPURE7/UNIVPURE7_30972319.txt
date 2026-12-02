@@ -1,0 +1,25 @@
+cluster_out.py copy of job 30972319 (request M120/UNIVPURE7), 12-01 21:49 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30972319|M120-univpure7|mit_preemptable|COMPLETED|0:0|1-23:13:31|2-00:00:00|2026-11-29T13:45:16|2026-12-01T12:58:47|0|node2435|4|380G||~/orcd/scratch/orch/mhd_m120_univpure7|~/orcd/scratch/orch/mhd_m120_univpure7/../out/M120/UNIVPURE7/slurm-%j.out
+30972319.batch|batch||COMPLETED|0:0|1-23:13:31||2026-11-29T13:45:16|2026-12-01T12:58:47||node2435|4||26759720K||
+30972319.extern|extern||COMPLETED|0:0|1-23:13:33||2026-11-29T13:45:16|2026-12-01T12:58:49||node2435|4||||
+
+== Slurm log slurm-30972319.out (1421 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_univpure7/../out/M120/UNIVPURE7/slurm-30972319.out
+host node2435 job 30972319 restart 0 start 2026-11-29T13:45:23-05:00 checkout ea99be66: mkdir -p ../out/M120/UNIVPURE7 && for D in 18 19; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/UNIVPURE7/forms_m7_D$D.txt --raw swarm/M120/lane/raw_m7.json --lm-out ../out/M120/UNIVPURE7/lm_m7_univ_D${D}_p2147483647.txt --mem 180 --timeout 170000 > ../out/M120/UNIVPURE7/univ_m7_D$D.log 2>&1 & done; wait; tail -n 30 ../out/M120/UNIVPURE7/*.log
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+==> ../out/M120/UNIVPURE7/univ_m7_D18.log <==
+univ D = 18 p = 2147483647: OK; script sha256 845594d1c7f3fdbf; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 76382.3 s; peak 16.88 GB
+SIZE 14972 time 53612
+K_D: dimension 0 (of 153 monomials of degree 16 in ['k', 'b', 'g']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: none
+leading monomials (maccert.py --lm; prime 2147483647; only valid without --extra) written to ../out/M120/UNIVPURE7/lm_m7_univ_D18_p2147483647.txt
+parity 0: 181548 monomials of degree 18, dim I_D = 88909
+parity 1: 181442 monomials of degree 18, dim I_D = 89076
+
+==> ../out/M120/UNIVPURE7/univ_m7_D19.log <==
+univ D = 19 p = 2147483647: FAILED (timeout after 170000 s (killed)); script sha256 e8836553de688852; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 170000.4 s; peak 10.56 GB
+NOT OK: timeout after 170000 s (killed)
+rc=0 end 2026-12-01T12:58:45-05:00
+

@@ -21,10 +21,9 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
 - **The geometric route so far (1 Dec):** degenerate-axis route closed by all referees (X59, X62 solved a_F = a_G = 0;
   stellarator corner open and not reachable; X63: the limit mechanics does not exist at W != 0). Best new partial
   result for (N): X60's sign theorem near non-circular spherical curves (no field bounds).
-- **Cluster: status unknown since 30 Nov 19:40.** The watcher is not running and ssh to `engaging` is refused
-  (ControlMaster expired; the user must renew it). Then check CERT21D (31130767), UNIVPURE7 (30972319), CONES 65521
-  (31055221); write OUT rows; restart the watcher:
-  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`.
+- **Cluster** (ssh back 1 Dec 21:4x; watcher restarted by this session as a background task, restart after every
+  exit): CERT21D 31130767 RUNNING (25 h 52 of 48 h at 21:45). UNIVPURE7 timed out (no answer), CONES 65521 = 65519
+  (9/10 UNIT, M60 OOM): OUT rows 21:49; referee addendum for both CONES jobs running (Opus xhigh, cores 14-15).
 - Tooling: `swarm/sw run` takes SW_CORES and SW_THREADS (42c5f71). Suggest to the user a line in `rules/REFEREE.md`
   (theirs): referees run with `SW_CORES=<their cores>`.
 - Next free IDs: M127, X66.
@@ -51,7 +50,6 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
 ## Waiting for the user
 
 - Push (all commits since aba0f89 are local): `! git push origin swarm`, or allow pushes.
-- Renew ssh to the cluster.
 - Older, from 30 Nov, probably overtaken by the move to the geometric route: follow-up lanes A-C on (AX), cancelling
   lineA, the rule wording against patchwork, the REFEREE.md "Do not commit" vs `sw ask` problem, the held next lane
   (theory of the cokernel at infinity, D5), X58's parked lanes.
