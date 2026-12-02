@@ -108,6 +108,48 @@ over C at all constants (the top rung is out of reach; below).
     space (k = 1 chart). Rungs 2, 3, 4 requested (`cluster/rung.sh`, README "R2, R3, R4"); rung 1 being this cheap,
     rung 4 (7 unknowns, K = 18) may be in reach; the helical points (codimension 5) stay invisible up to rung 4.
 
+## Proof that the candidate lies in V (all orders)
+
+**Theorem A.** Let P* be the candidate (k = 1; gam with gam^2, bet = (gam*bet)/gam, rho and the five constants as in
+`lane/exact_point.json`, in either embedding of Q(sqrt D)). Then X^j Xi_4(P*) = 0 for every j >= 1, and P* is not
+Killing.
+
+*Setting.* X is M126's field (Prop. 7.1) as exported by X64 (`swarm/X64/lane/r4_exact.json`): K' = g - 2 Kb Q,
+Kb' = gb - 2 K Qb, g' = h_F K - 2 gb Q, gb' = h_F Kb - 2 g Qb, Q' = Q1, Qb' = Qb1, Q1' = Q2, Qb1' = Qb2,
+J' = (Q2 Qb1 - Qb2 Q1)/(2i) + ImQQ3, all in the complexified sense (barred variables independent), with
+omega_G = l_FG = 0. For mu in C^* let R_mu multiply K, g by mu, Kb, gb by 1/mu, Q, Q1 by mu^2, Qb, Qb1 by mu^-2 and fix
+J. Every monomial of Q2, Qb2, ImQQ3, Xi_4 has U(1)-weight 2, -2, 0, 0 (`lane/u1_weights.py`, exact), so R_mu maps
+integral curves to integral curves and Xi_4 o R_mu = Xi_4.
+
+*The curve.* Put C = h_F - y^2 + 2 w y and, for x in C, u = x + i y, ub = x - i y, q = (u - i w)/2,
+qb = (ub + i w)/2, q1 = i w u + w^2 + (C - x^2)/2, qb1 = -i w ub + w^2 + (C - x^2)/2. Q2 is affine in J with
+J-coefficient i/Qb, so there is a unique rational j(x) with Q2(1, 1, u, ub, q, qb, q1, qb1, j) =
+2 i w q1 + (i w - x)(C - x^2) (identity L3). Let Phi(x) = (1, 1, u, ub, q, qb, q1, qb1, j(x)).
+
+*Lemma.* If the identities in x
+  L3b: Qb2(Phi(x)) = -2 i w qb1 + (-i w - x)(C - x^2),
+  L4 : J'(Phi(x)) = j'(x)(C - x^2)
+hold, then for every solution x(s) of x' = C - x^2 with q, qb != 0 the curve gamma(s) = R_{e^{iws}} Phi(x(s)) is an
+integral curve of X.
+*Proof.* Componentwise, using the equivariance (the right-hand sides at gamma(s) are R-images of those at Phi(x)):
+K = e^{iws}: K' = i w K and g - 2 Kb Q = e^{iws}(u - 2q) = i w K. Kb likewise. g = e^{iws} u:
+g' = e^{iws}(i w u + x') and h_F K - 2 gb Q = e^{iws}(h_F - 2 ub q), with 2 ub q = (x - i y)(x + i y - i w) =
+x^2 + y^2 - i w x - w y, so h_F - 2 ub q = C - x^2 + i w u: equal since x' = C - x^2. gb likewise (ub' = x'). Q = e^{2iws} q: Q' = e^{2iws}(2 i w q + x'/2) = e^{2iws} q1.
+Q1 = e^{2iws} q1: Q1' = e^{2iws}(2 i w q1 + (i w - x) x') = e^{2iws} Q2(Phi(x)) = Q2(gamma) by L3; Qb1 by L3b;
+J = j(x): J' = j'(x) x' = J'(Phi(x)) = J'(gamma) by L4 and weight 0. QED.
+
+*Proof of Theorem A.* `lane/helical_check_candidate.py` verifies exactly, in Q(sqrt D, i)(gam) and for both
+conjugates, with w = gam - 2 bet and y = gam: all x-coefficients of L3b (4), L4 (8) and of the numerator of
+d/dx Xi_4(Phi(x)) (11) vanish; rho = q1(0); j(0) = 0. So Phi(0) is P* (g = i gam, Q = q(0) = i bet, Q1 = rho, J = 0),
+and by the Lemma and uniqueness of integral curves the curve of X through P* is gamma, with x(s) the solution of
+x' = C - x^2, x(0) = 0. Along it Xi_4(gamma(s)) = Xi_4(Phi(x(s))) is constant (XI). Hence X^j Xi_4(P*) = 0 for
+j >= 1. P* is not Killing: KC1 = C != 0 (exact). QED.
+
+Independent confirmations of the conclusion: X^j Xi_4(P*) = 0 exactly for j = 1..30 by direct Hurwitz series over
+the number field (`exact_check.py`); mod 13^4096 for j <= 40 (`newton.py`); M126's pre-reduction residuals C3, w11,
+e12, e03 vanish along the orbit (`m126_check.py`); float64 integration (`real_orbit.py`). All of these use M126's
+derivation of the level-<=4 equations; a re-derivation from the QS and vacuum equations is the referee's.
+
 ## What this says about the structure (graded)
 
 - **Exact:** level 4 is not rigid in the stellarator-symmetric class: there is an isolated (rigid: Jacobian rank 8)
