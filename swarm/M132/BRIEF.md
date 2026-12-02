@@ -127,8 +127,8 @@ is about that subset: **no constant and no value of W may be fixed in the final 
 
 - Agent: Claude Opus 5.5, effort xhigh, in the repository. Rules: `rules/LANE.md` and `rules/COMMON.md`.
 - Cores 4-7 (`swarm/sw run M132 ...` pins them). Memory 3 GB (`SW_MEM_GB=3`); X67 runs on cores 0-3.
-- Time limit: 4 hours from the start (the orchestrator adds the start time below).
-- The cluster through `swarm/sw ask` (`rules/LANE.md`, Cluster); the user approves each submission.
+- Time limit: 4 hours from the start: 2 Dec 12:37 (2 Dec).
+- The cluster through `swarm/sw ask` (`rules/LANE.md`, Cluster); the orchestrator submits your requests at once (the user, 2 Dec).
 - `result.md`: what was decided at which rung and which primes, with commands and outputs; the census tables; the
   critic's test answered as above.
 
