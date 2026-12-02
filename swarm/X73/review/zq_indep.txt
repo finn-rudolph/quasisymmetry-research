@@ -1,0 +1,20 @@
+C3: den, rem = (4*k, -8*h*k*omG*r + k**2*(-4*h*omF + 36*h - 4*hFF) + k*(-4*E*omF + 16*E))
+L4_W11 (2*k, k**2*(-4*I*delta*h*lGG - 4*I*delta*h*omG**2 - 4*I*delta*lFF - 4*I*delta*omF**2 + 24*I*delta*omF - 48*I*delta) + k*(-4*I*E*delta*lGG - 4*I*E*delta*omG**2 - 2*I*delta*h) + r*(-8*I*delta*k*lFG - 8*I*delta*k*omF*omG + 12*I*delta*k*omG))
+L4_H03 (48*k**4, -8*E*delta**2*k*omG**2 + k**4*(-24*h**2*lGG - 24*h**2*omG**2 - 24*h*lFF - 108*h*omF + 604*h - 36*hFF - 8*hFFF) + k**3*(-24*E*h*lGG - 24*E*h*omG**2 - 24*E*lFF - 108*E*omF + 336*E + 16*delta*h*lFG + 28*delta*h*omF*omG - 132*delta*h*omG + 12*delta*hFF*omG) + k**2*(8*E*delta*lFG + 20*E*delta*omF*omG - 60*E*delta*omG - 4*delta**2*h*lGG - 16*delta**2*h*omG**2 - 4*delta**2*lFF - 4*delta**2*omF**2 + 32*delta**2*omF - 82*delta**2) + r*(-16*E*k**2*lFG - 8*E*k**2*omF*omG - 16*delta**2*k*omF*omG + 68*delta**2*k*omG + 8*delta*h*k**2*lGG + 32*delta*h*k**2*omG**2 + 8*delta*k**2*lFF + 8*delta*k**2*omF**2 - 48*delta*k**2*omF + 96*delta*k**2 - 64*h*k**3*lFG - 8*h*k**3*omF*omG - 144*h*k**3*omG - 24*hFF*k**3*omG))
+reducible C3: -k**2*(2*a**3*k*omG + a**2*delta*omG + a**2*k*omF - 9*a**2*k + a*delta*omF - 4*a*delta + hFF*k)
+reducible 24 k^2 H03: 4*a*delta**2*omG + 4*delta**2*omF - 17*delta**2 + k**2*(-12*a**4*lGG - 12*a**4*omG**2 - 32*a**3*lFG - 4*a**3*omF*omG - 72*a**3*omG - 12*a**2*lFF - 54*a**2*omF + 302*a**2 - 12*a*hFF*omG - 18*hFF - 4*hFFF) + k*(-8*a**3*delta*lGG + 4*a**3*delta*omG**2 - 16*a**2*delta*lFG + 8*a**2*delta*omF*omG - 102*a**2*delta*omG - 8*a*delta*lFF + 4*a*delta*omF**2 - 78*a*delta*omF + 216*a*delta) + (-4*a*delta**3*omG**2 - 4*delta**3*omF*omG + 17*delta**3*omG)/k
+reducible, a=0, omF=17/4: L4_W11 -I*delta*(16*delta*lFG + 44*delta*omG + 16*k*lFF + 73*k)/8
+reducible, a=0, omF=17/4: L4_H03 -(9*hFF + 2*hFFF)/12
+reducible, a=0, omF=17/4: L4_H12 -(2*delta*hFF*omG + 9*hFF*k + 2*hFFF*k)/4
+reducible, a=0, omF=17/4: L4_H21 -(16*delta**2*lFF + 73*delta**2 + 32*delta*hFF*k*omG + 72*hFF*k**2 + 16*hFFF*k**2)/32
+reducible, a=0, omF=17/4: L4_H30 -k*(16*delta**2*lFF + 73*delta**2 + 48*delta*hFF*k*omG + 72*hFF*k**2 + 16*hFFF*k**2)/96
+reducible control C3: 0
+reducible control L4_W11 0
+reducible control L4_H03 0
+reducible control L4_H12 0
+reducible control L4_H21 0
+reducible control L4_H30 0
+reducible control L5_H04 -(-28*delta**3*omG + 35*delta**2*k + 64*hFFFF*k**3)/(1536*k**3)
+reducible control L5_W12 -I*delta*(32*delta*mFFG - 336*delta*omG + 32*k*mFFF - 317*k)/32
+reducible control L5_W21 -I*delta*(160*delta**2*lGG + 32*delta**2*mFGG - 32*delta**2*omG**2 + 64*delta*k*mFFG - 692*delta*k*omG + 32*k**2*mFFF - 317*k**2)/32
+reducible control L5_H22 -(-28*delta**3*omG + 64*delta**2*k*mFFF - 599*delta**2*k + 64*hFFFF*k**3)/(256*k)

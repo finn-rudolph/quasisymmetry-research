@@ -1,0 +1,13 @@
+identical compatibility_check.txt
+identical constant_curvature_certificate.txt
+identical constant_curvature.txt
+identical curvature_ends_certificate.txt
+identical fiber_pstar.txt
+identical fiber_rank.txt
+identical fiber_symmetric.txt
+identical first_derivative.txt
+identical height_three.txt
+identical one_slope_certificate.txt
+identical one_slope.txt (with --detail)
+identical small_curvature_certificate.txt
+identical zero_quadrupole.txt

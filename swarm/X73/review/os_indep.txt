@@ -1,0 +1,43 @@
+C3 degree in Dv: 1  coefficient of Dv: -4*u*k
+degrees in v: W11/i 3  H03 4
+top W11/i: degree 5 2*(3*V**3 + 26*V**2 + 8*V + 152)
+top H03:   degree 6 -(V**4 - 57*V**3 - 1362*V**2 - 52*V + 552)/(24*k**2)
+resultant of top parts (H03 times k^2): 398856092112
+degrees of the top parts in V: 3 4
+u = U x^e, e in (1,2): C3 leading face x^(2 + 2 e), coefficient -2*U**2*k*(e - 1)*(4*e + 1)
+u = U x^e, e in (2,None): C3 leading face x^(-2 + 4 e), coefficient -16*U**4*e*k*(3*e - 1)
+u = U x^2: C3 leading x^6, coefficient in C = 2U - 1: -k*(C + 1)**2*(40*C**2 + 23*C + 1)/4
+u = U x^2: L4_W11 leading x^8, coefficient in C = 2U - 1: (C + 1)**3*(40*C**2 - 8*C + 1)/2
+u = U x^e, e < 1: L5_W12 leading face x^(7 + 0 e), coefficient 2880/k
+u = U x (z0 = -U): W11/i leading x^5, coefficient -72*z0*(z0 - 1)*(z0 + 1)
+z0=-1 (d small), t in (-1,1): C3 face x^(3 + 1 t): 4*V*k*(e - 1)*(2*e + 3)
+z0=-1 (d small), t in (-1,1): L4_W11 face x^(4 + 1 t): 8*V*(2*e**3 + 13*e**2 + 12*e - 63)
+z0=-1 (d small), t in (-1,1): L5_W12 face x^(6 + 1 t): 4*V*(4*e**4 - 30*e**3 - 421*e**2 + 114*e + 8046)/k
+z0=-1 (d small), t in (-1,1): L5_W21 face x^(6 + 1 t): -4*V*(e**2 + 2*e + 6)*(2*e**3 + 19*e**2 + 44*e - 36)
+z0=-1 (d small), t in (None,-1): C3 face x^(2 + 0 t): -k**2*(omF + 4*omG - 2)
+z0=-1 (d small), t in (None,-1): L4_W11 face x^(3 + 0 t): 10*k*(8*omG + 1)
+z0=-1 (d small), t in (None,-1): L5_W12 face x^(5 + 0 t): -3*(1112*omG + 55)/2
+z0=-1 (d small), t in (None,-1): L5_W21 face x^(5 + 0 t): 63*k*(8*omG + 5)/2
+z0=-1 (d small), t = -1: C3 leading x^2: -k*(8*V + k*omF + 4*k*omG - 2*k)
+z0=-1 (d small), t = -1: L4_W11 leading x^3: 2*(-256*V + 40*k*omG + 5*k)
+z0=-1 (d small), t = -1: L5_W12 leading x^5: -3*(-20120*V + 1112*k*omG + 55*k)/(2*k)
+z0=-1 (d small), t = -1: L5_W21 leading x^5: 63*(40*V + 8*k*omG + 5*k)/2
+z0=+1 (c small), t in (-1,1): C3 face x^(3 + 1 t): 4*V*k*(e - 1)*(2*e + 3)
+z0=+1 (c small), t in (-1,1): L4_W11 face x^(4 + 1 t): -8*V*(2*e**3 + 13*e**2 + 12*e - 63)
+z0=+1 (c small), t in (-1,1): L5_W12 face x^(6 + 1 t): 4*V*(e**2 + 2*e + 6)*(2*e**3 + 19*e**2 + 44*e - 36)/k
+z0=+1 (c small), t in (-1,1): L5_W21 face x^(6 + 1 t): -4*V*(4*e**4 - 30*e**3 - 421*e**2 + 114*e + 8046)
+z0=+1 (c small), t in (None,-1): C3 face x^(2 + 0 t): -k**2*(omF - 4*omG - 2)
+z0=+1 (c small), t in (None,-1): L4_W11 face x^(3 + 0 t): 10*k*(8*omG - 1)
+z0=+1 (c small), t in (None,-1): L5_W12 face x^(5 + 0 t): 63*(8*omG - 5)/2
+z0=+1 (c small), t in (None,-1): L5_W21 face x^(5 + 0 t): -3*k*(1112*omG - 55)/2
+z0=+1 (c small), t = -1: C3 leading x^2: -k*(8*V + k*omF - 4*k*omG - 2*k)
+z0=+1 (c small), t = -1: L4_W11 leading x^3: 2*(256*V + 40*k*omG - 5*k)
+z0=+1 (c small), t = -1: L5_W12 leading x^5: 63*(-40*V + 8*k*omG - 5*k)/(2*k)
+z0=+1 (c small), t = -1: L5_W21 leading x^5: -3*(20120*V + 1112*k*omG - 55*k)/2
+coefficient of Dn in C3: -2*k^2
+degree in n: W11/i 2  H03 2
+top W11/i 5 -8*(N + 7)*(N + 9) | top H03 4 -(25*N**2 + 109*N - 1278)/3
+resultant 1357824
+bounded l: Dn highest k power 1: (-4*L**2 - 11*L*a + 4*U + 3*a**2)/2
+bounded l: W11/i highest k power 3: 4*(4*L**2 - 2*L*a + a**2)
+bounded l: H03 highest k power 2: -(-80*L**2 - 62*L*a + 6*U + 7*a**2)/6

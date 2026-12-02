@@ -1,0 +1,14 @@
+one_slope_certificate.txt exit=0 0s
+constant_curvature_certificate.txt exit=0 1s
+small_curvature_certificate.txt exit=0 1s
+zero_quadrupole.txt exit=0 8s
+curvature_ends_certificate.txt exit=0 3s
+first_derivative.txt exit=0 1s
+compatibility_check.txt exit=0 1s
+fiber_rank.txt exit=0 0s
+fiber_symmetric.txt exit=0 1s
+fiber_pstar.txt exit=0 1s
+height_three.txt exit=0 0s
+constant_curvature.txt exit=0 1s
+one_slope.txt exit=0 0s
+DONE

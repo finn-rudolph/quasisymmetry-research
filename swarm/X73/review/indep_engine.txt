@@ -1,0 +1,224 @@
+== seed/S/flag: 1 12
+seed 1 S 12 w0 88 (0.1s)
+c3: coefficient alpha(0) = (-288+-741i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.3s)
+c4: coefficient alpha(0) = (-576+-1482i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (0.7s)
+c5: coefficient alpha(0) = (-960+-2470i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (1.1s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+ALL AGREE (2.1s)
+exit 0 (3s)
+== seed/S/flag: 2 12
+seed 2 S 12 w0 -59 (0.2s)
+c3: coefficient alpha(0) = (-63+561/4i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.3s)
+c4: coefficient alpha(0) = (-126+561/2i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (0.7s)
+c5: coefficient alpha(0) = (-210+935/2i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (1.1s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+ALL AGREE (2.1s)
+exit 0 (2s)
+== seed/S/flag: 3 14
+seed 3 S 14 w0 1492/15 (0.2s)
+c3: coefficient alpha(0) = (-864/5+-24108/25i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.5s)
+c4: coefficient alpha(0) = (-1728/5+-48216/25i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (1.1s)
+c5: coefficient alpha(0) = (-576+-16072/5i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (1.9s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+ALL AGREE (3.1s)
+exit 0 (4s)
+== seed/S/flag: 4 13
+seed 4 S 13 w0 -62/3 (0.2s)
+c3: coefficient alpha(0) = (64+80/3i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.4s)
+c4: coefficient alpha(0) = (128+160/3i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (0.7s)
+c5: coefficient alpha(0) = (640/3+800/9i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (1.2s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+ALL AGREE (2.1s)
+exit 0 (2s)
+== seed/S/flag: 6 12
+seed 6 S 12 w0 -23/2 (0.2s)
+c3: coefficient alpha(0) = (-12+-9i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.3s)
+c4: coefficient alpha(0) = (-24+-18i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (0.6s)
+c5: coefficient alpha(0) = (-40+-30i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (0.9s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+ALL AGREE (1.8s)
+exit 0 (2s)
+== seed/S/flag: 7 15
+seed 7 S 15 w0 1156/25 (0.2s)
+c3: coefficient alpha(0) = (432/5+3003/100i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.5s)
+c4: coefficient alpha(0) = (864/5+3003/50i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (1.2s)
+c5: coefficient alpha(0) = (288+1001/10i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (2.1s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+ALL AGREE (3.4s)
+exit 0 (4s)
+== seed/S/flag: 8 12
+seed 8 S 12 w0 -30 (0.2s)
+c3: coefficient alpha(0) = (-63+-39/4i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.4s)
+c4: coefficient alpha(0) = (-126+-39/2i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (0.8s)
+c5: coefficient alpha(0) = (-210+-65/2i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (1.2s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+ALL AGREE (2.2s)
+exit 0 (2s)
+== seed/S/flag: 5 12 neg
+seed 5 S 12 w0 -105 (0.2s)
+c3: coefficient alpha(0) = (300+225i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (0.3s)
+c4: coefficient alpha(0) = (600+450i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (0.7s)
+c5: coefficient alpha(0) = (1000+750i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (1.0s)
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 DIFFERS: mine (691831359728769077903/2050312500000000+9237267382941659263/18984375000000i)  export (691831359728769077903/2050312500000000+9233930285773690513/18984375000000i)
+L5_H13 DIFFERS: mine (-12667172183134337573/17085937500000+-5004723550868588839/17085937500000i)  export (-12665970828153868823/17085937500000+-5005924905849057589/17085937500000i)
+L5_H22 DIFFERS: mine (283043226467340329/4100625000000+0i)  export (284542517482965329/4100625000000+0i)
+L5_H31 DIFFERS: mine (-12667172183134337573/17085937500000+5004723550868588839/17085937500000i)  export (-12665970828153868823/17085937500000+5005924905849057589/17085937500000i)
+L5_H40 DIFFERS: mine (691831359728769077903/2050312500000000+-9237267382941659263/18984375000000i)  export (691831359728769077903/2050312500000000+-9233930285773690513/18984375000000i)
+MISMATCH (1.9s)
+exit 1 (3s)
