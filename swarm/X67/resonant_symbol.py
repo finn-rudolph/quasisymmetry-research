@@ -9,9 +9,8 @@ import sympy as sp
 POLYS = Path(__file__).resolve().parents[1] / "X64/lane/polys"
 
 
-def first_jet(name, values, changes):
+def read_terms(name):
     encoded = (POLYS / (name + ".txt")).read_text().strip().replace(" - ", " + -")
-    value, change = 0, 0
     for term in encoded.split(" + "):
         coef = -1 if term.startswith("-") else 1
         factors = []
@@ -22,6 +21,12 @@ def first_jet(name, values, changes):
                 match = re.fullmatch(r"([A-Za-z0-9]+)(?:\^(\d+))?", atom)
                 assert match, atom
                 factors.append((match[1], int(match[2] or 1)))
+        yield sp.Rational(coef), factors
+
+
+def first_jet(name, values, changes):
+    value, change = 0, 0
+    for coef,factors in read_terms(name):
         powers = [values[name]**e for name, e in factors]
         value += coef*prod(powers)
         for j, (name, e) in enumerate(factors):

@@ -5,14 +5,14 @@ import sympy as sp
 from projection_rank import field_jet
 
 
-def mode_vectors(pc, ps):
+def mode_vectors(pc, ps, real_q=0):
     """Cosine and sin(sqrt(2)*s)/sqrt(2) coefficients; delta kappa = cosine."""
     i = sp.I
     w, beta = sp.Rational(3, 2), sp.Rational(1, 4)
-    tc, ts = -1 + ps/(2*w), -pc/w
+    tc, ts = -1 + (ps+4*real_q*pc)/(2*w), (-2*pc+4*real_q*ps)/(2*w)
     qc = pc/2 + i*(-2*w-tc)/2
     qs = (ps+2)/2 - i*ts/2
-    q0 = i*beta
+    q0 = real_q+i*beta
     q1c, q1s = qs + 2*i*qc + 2*i*tc*q0, -2*qc + 2*i*qs + 2*i*ts*q0
     q2c, q2s = q1s + 2*i*q1c - 4*tc*q0, -2*q1c + 2*i*q1s - 4*ts*q0
     def point(dk, dp, q, dq1, dq2):
@@ -25,11 +25,12 @@ def numerator(expr):
     return sp.fraction(sp.factor(expr))[0]
 
 
-def main():
+def resonant_data(real_q, om_g):
     u, h2, aff, afg, agg, z, pc, ps = sp.symbols("u h2 aff afg agg z pc ps", real=True)
     r = sp.Rational
-    constants = dict(hF=-r(3,4), hFF=h2, omF=u, omG=r(1,8), lFF=aff, lFG=afg, lGG=agg)
-    point = [1, 0, 0, r(1,4), -r(1,2), 0, 0]
+    constants = dict(hF=4*real_q**2-r(3,4), hFF=h2, omF=u, omG=om_g, lFF=aff,
+                     lFG=afg, lGG=agg)
+    point = [1, 2*real_q, real_q, r(1,4), -r(1,2), 2*real_q, 0]
     f, linear, jets = field_jet(point, r(3,2), constants)
     eq_h, = sp.solve(f[5], h2)
     eq_l, = sp.solve(f[6].subs(h2,eq_h), aff)
@@ -50,9 +51,7 @@ def main():
     x = sp.symbols("x")
     even = sum(complementary.nth(j)*(-x)**(j//2) for j in (0,2,4))
     odd = sum(complementary.nth(j)*(-x)**(j//2) for j in (1,3,5))
-    resultant = sp.factor(sp.resultant(even, odd, x))
-
-    xc, xs, bc, bs = mode_vectors(pc,ps)
+    xc, xs, bc, bs = mode_vectors(pc,ps,real_q)
     c3eqs = [(L*xc-xs)[5], (L*xs+2*xc)[5]]
     amp = sp.solve(c3eqs, (pc,ps), dict=True)[0]
     def amplitude(expr):
@@ -63,6 +62,18 @@ def main():
     assert (L*xs+2*xc).applyfunc(sp.factor) == sp.zeros(7,1)
     dx = jets["Xi"][1].subs(base, simultaneous=True).subs(profile).applyfunc(sp.factor)
     fc, fs = sp.factor((dx*xc)[0]), sp.factor((dx*xs)[0])
+    xi0 = sp.factor(jets["Xi"][0].subs(base, simultaneous=True).subs(profile))
+    return dict(u=u, eq_h=eq_h, eq_l=eq_l, profile=profile, jac=jac, complementary=complementary,
+                even=even, odd=odd, x=x, amp=amp, bc=bc, bs=bs, fc=fc, fs=fs, dx=dx, xi0=xi0)
+
+
+def main():
+    r = sp.Rational
+    data = resonant_data(0, r(1,8))
+    u, eq_h, eq_l, profile, bc, bs, fc, fs, dx, amp, jac, complementary = (
+        data[key] for key in ("u","eq_h","eq_l","profile","bc","bs","fc","fs","dx","amp",
+                              "jac","complementary"))
+    resultant = sp.factor(sp.resultant(data["even"], data["odd"], data["x"]))
     moment = sp.factor(bc*fc + bs*fs/2)
     pol = sp.Poly(numerator(moment), u).primitive()[1]
     print("hFF, ellFF on equilibria:", eq_h, eq_l)
