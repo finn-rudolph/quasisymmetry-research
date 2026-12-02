@@ -1,0 +1,6 @@
+L4_W11 [Poly(u - 1073/1188*r**4 + 721/264*r**3 - 25/27*r**2 - 5/6*r - 1, u, r, domain='QQ'), Poly(r**5 - 63/29*r**4 + r**3, u, r, domain='QQ')]
+L4_H03 [Poly(u - 25/27*r**2 - 5/6*r - 1, u, r, domain='QQ'), Poly(r**3, u, r, domain='QQ')]
+L4_H12 [Poly(u - 25/27*r**2 - 5/6*r - 1, u, r, domain='QQ'), Poly(r**3, u, r, domain='QQ')]
+L4_H30 [Poly(u - 25/27*r**2 - 5/6*r - 1, u, r, domain='QQ'), Poly(r**3, u, r, domain='QQ')]
+L5_W12 [Poly(u - 25/27*r**2 - 5/6*r - 1, u, r, domain='QQ'), Poly(r**3, u, r, domain='QQ')]
+L5_W21 [Poly(u - 25/27*r**2 - 5/6*r - 1, u, r, domain='QQ'), Poly(r**3, u, r, domain='QQ')]

@@ -1,0 +1,72 @@
+# The critical locus at every choice of the lower constants
+
+Work over characteristic zero on the complexified chart \(K\bar K Q\bar Q w_0\ne0\) of M126, Proposition 7.1. Bars are independent in the complexification. Fix the seven parameters of its vector field \(X\). The nine state variables are \(K,\bar K,g,\bar g,Q,\bar Q,Q',\bar Q',J\). The actual quotient by constant frame rotations has complex dimension eight. The section \(K=1\) gives an algebraic chart, by the weights \(1,-1,1,-1,2,-2,2,-2,0\). Write \(D=X\) on rational functions. All state differentials below hold the seven parameters fixed.
+
+## Recovery of the cubic
+
+Put
+\[
+ a=g/K,\quad b=\bar g/\bar K,\quad \delta=K\bar g-\bar K g=w_0/(2i),\quad
+ A=(1,a),\quad B=(1,b).
+\]
+Thus \(b-a=\delta/(K\bar K)\ne0\). Let \(m\) be the symmetric trilinear form given by the third derivative of \(\log w\) in the fixed \(F,G\) coordinates. Its four independent components are \(m_{FFF},m_{FFG},m_{FGG},m_{GGG}\).
+
+**Lemma 1.** At any point where \(Da\,Db\ne0\), the two mixed cubic \(W\) equations and their first arclength derivatives determine \(m\) uniquely. This is precisely the invertibility guard for these four equations.
+
+**Proof.** In the Bishop plane the column \((F_1,G_1)\) is \(KA\bar\zeta+\bar K B\zeta\). The unknown cubic contributes \(w_0 m((F_1,G_1)^3)/6\) to \(w(F,G)_3\). The quintupole changes only the pure harmonics of \(W_3\), by the bracket computation in M126, Lemma 4.2. Evaluate the mixed residuals with \(m=0\) and divide their coefficients of \(\zeta\bar\zeta^2,\zeta^2\bar\zeta\) respectively by \(w_0 K^2\bar K/2,w_0 K\bar K^2/2\). Denote the results by \(P,T\). These rational scalar functions on the quotient are given explicitly by the two rows L5_W12 and L5_W21 of the supplied export, with the jet substitutions from \(X\). The equations along a solution say \(P=m(A,A,B)\) and \(T=m(A,B,B)\).
+
+Set \(\alpha=Da/(b-a)\), \(\eta=Db/(b-a)\). Then \(DA=\alpha(B-A)\) and \(DB=\eta(B-A)\). Constancy of \(m\) gives
+\[
+ DP=2\alpha(T-P)+\eta(P-m(A,A,A)),\qquad
+ DT=\alpha(m(B,B,B)-T)+2\eta(T-P).
+\]
+Together these determine all four components in the basis \(A,B\) exactly when \(\alpha\eta\ne0\). Solving in that basis and then changing back defines a rational tensor \(M\) on this open set. Multiplying the undifferentiated equations by the normalizing factors, and differentiating those products, gives the same linear system up to invertible row operations. \(\square\)
+
+On a real non-Killing arc one can always use this guard on a subarc. Indeed \(b=\overline a\). If \(a\) is constant then so is \(b\), so \(K\bar K=\delta/(b-a)\) is constant. Put \(c=\bar KQ/K\), \(d=K\bar Q/\bar K\). The level-two identities are
+\[
+ Da=h_F-a^2-2(b-a)c,\qquad Db=h_F-b^2+2(b-a)d .
+\]
+They make \(c,d\) constant as well. Now \(DK/K=a-2c\) is constant, giving constant torsion and the Killing data of Lemma 6.1. If \(a\) varies, its derivative has only isolated zeros on the analytic arc. Over \(\mathbb C\) there are also the two one-slope cases. For instance \(Da\equiv0\), \(a=a_0\), forces \(Q=(h_F-a_0^2)K^2/(2\delta)\). Interchanging the two slopes gives the barred case. On such an arc a constant cubic proportional to the cube of the linear form annihilating the stationary slope lies in the kernel of both mixed trace equations and every derivative of them.
+
+With \(M\) substituted, solve the L5_H22 equation for \(h_{FFFF}\), and call the result \(L\). Its coefficient is \(-(K\bar K)^2/4\), from \(-h_{FFFF}F_1^4/24\). In this substitution all differentiations used to compute the quintupole jets had the profile coefficients held constant. The rational functions obtained *after* these computations can be differentiated as functions of state. Set
+\[
+ \Phi=(w_0,\Xi_4,M_{FFF},M_{FFG},M_{FGG},M_{GGG},L),\qquad
+ \mathcal P=(\Phi,D\Phi).
+\]
+Only necessity of these equations for level five is used.
+
+## A determinantal obstruction
+
+On the guard define \(E_j=\{\operatorname{rank}d\mathcal P\le j\}\). Equivalently, impose all \((j+1)\)-rowed minors on the section \(K=1\) and clear the nonzero denominators. These definitions use no level-five constants or prescribed value of \(h_{FFF}\).
+
+**Theorem 2.** Every moving level-five orbit in this chart lies in \(E_7\) wherever the guard holds. Each such orbit meeting the complement of \(E_6\) has an algebraic curve as its Zariski closure in the frame quotient. Every transcendental orbit lies wholly in \(E_6\) on the guard. For **each** choice of the seven lower constants and **each** \(w_0\ne0\), \(E_7\) is a proper algebraic subset of the guarded fixed-\(w_0\) chart. The same properness holds on its stellarator-symmetric section at symmetric constants, using differentials in the full state space.
+
+**Proof of the obstruction.** On a solution \(\Phi\) is constant, and \(D\Phi=0\). The orbit lies in one algebraic fiber of \(\mathcal P\). At a point with an \(r\)-rowed nonzero minor, that fiber has local dimension at most \(8-r\), by the implicit function theorem applied to those rows. A nonconstant analytic orbit has irreducible Zariski closure of dimension at least one, and this closure lies in the fiber on the open chart. Its dimension therefore equals one if \(r=7\), while \(r=8\) precludes such an orbit. The same proof uses complex analytic continuation of a real analytic germ.
+
+**Proof of uniform properness.** Use a scale \(T\) with integer weights as follows.
+
+| Quantity | Weight |
+|---|---:|
+| \(K,\bar K\) | \(-1\) |
+| \(g,\bar g\) | \(1\) |
+| \(Q^{(n)},\bar Q^{(n)}\) | \(2+2n\) |
+| \(J\) | \(8\) |
+| \(w_0\) and the seven lower constants | \(0\) |
+| inferred \(\Xi_4,L\) | \(16,22\) |
+| inferred \(M_{F^{3-j}G^j}\) | \(18-2j\) |
+
+Each state coordinate is multiplied by \(T\) to its weight. The arclength derivative has weight increment two. These assertions about highest parts are exact checks on the supplied rational polynomials. The table entry for a fixed lower constant means it is held unchanged. In \(Q'',\bar Q'',\operatorname{Im}(\bar Q Q'''),\Xi_4\), the highest weights are \(6,6,10,16\), with respectively \(10,10,34,122\) terms. None contains a lower constant. The \(h_F K\) term of \(g'\) is below the highest weight. The two mixed \(W\) rows and the \(H_{22}\) row have highest weights \(15,15,18\), including the indicated weights of the inferred constants. These highest parts also contain no lower constant. The selection and weight checks are in [fiber_rank.py](fiber_rank.py).
+
+Let \(S_T\) be this state scaling. Then \(T^{-2}(dS_T)^{-1}X(S_Tx)\) tends coefficientwise to the highest-part field. The inverse denominators in the flow are coordinate monomials. Substitution of the flow jets, differentiation and the row solves therefore give the highest-part \(\mathcal P\) in the limit after each output is divided by its indicated power of \(T\), with two added for a derivative. This follows directly by the quotient rule on the open set where the highest-part row solves are invertible. The same limit holds for the state Jacobian pulled back by \(S_T\). Thus a nonzero minor at a point of this limiting map is a nonzero leading coefficient for **every** specialization of the lower parameters.
+
+For the ordinary test use \(K=1,\ g=1+2i,\ Q=2+3i,\ Q'=4+5i,\ J=6\), with honest complex conjugates. Here \(w_0=8\). Use all columns except the \(K\) column and take the seven \(\Phi\) rows and \(D\Xi_4\). The highest-part determinant is \(2575051\bmod 67108837\), with \(i=55262216\bmod 67108837\). The linear solves are invertible at that residue. Reduction of the characteristic-zero rational value is therefore defined and nonzero. The sum and derivative arithmetic uses exact field operations. The complete matrix is in [fiber_rank.txt](fiber_rank.txt).
+
+For the symmetric test use \(K=1,\ g=2i,\ Q=3i,\ Q'=5,\ J=0\). The seven undifferentiated rows have rank six. Replacing \(L\) by \(D\Xi_4,D M_{FFF}\) in the seven-row list gives eight rows with determinant \(55513663\) in the same field. The scaling preserves the symmetric section. [Symmetric matrix](fiber_symmetric.txt)
+
+To vary \(w_0\), multiply \(K,\bar K,g,\bar g\) in the highest-part model by the same nonzero scalar \(\lambda\), leaving the quadrupole state fixed. This commutes with its field and multiplies \(w_0,\Xi_4,M,L\) by \(\lambda^2,\lambda^{-4},\lambda^{-6},\lambda^{-6}\), respectively. These homogeneities are checked termwise by the same program. The rank and the cubic guard are preserved. Over \(\mathbb C\) the test therefore works for every \(w_0\ne0\). For real \(w_0\) of the opposite sign one may also reflect the leading real data, swapping barred and unbarred coordinates and negating \(J\). The determinant rank is unchanged, since the two mixed rows are exchanged and the normalized scalar outputs transform by an invertible change of rows. Positive real amplitude and the real \(T\) scaling then give real witnesses. This proves properness as claimed. \(\square\)
+
+**Level-four control.** In the full equations at the symmetry point of M132's \(P_*\), the undifferentiated rank is six and the prolonged rank is eight. The determinant is \(35282989\bmod 67108709\) for the same row choices as in the symmetric test. The coordinates here are the reductions of the number-field point, so the nonzero determinant lifts to characteristic zero. In particular this obstruction cuts out even the symmetry point of an actual moving level-four orbit, at the exceptional constants that produced it. [Matrix](fiber_pstar.txt) and [M132's exact point](../M132/lane/exact_point.json)
+
+## Restrictions on the upper profile values
+
+Fix all lower parameters and \(w_0\ne0\). On the seven-dimensional state quotient at this \(w_0\), the function \(D\Xi_4\) is nonconstant. Indeed the ordinary highest-part test above includes its differential independently of \(dw_0\). Thus \(Y=\{D\Xi_4=0\}\) has dimension at most six. Map \(Y\) on the cubic guard to the six upper profile values \((\Xi_4,M,L)\). The set of values with a positive-dimensional fiber has closure of dimension at most five. More generally the values with a fiber of dimension at least \(d\ge1\) have closure of dimension at most \(6-d\). To see this, stratify source and image by fiber dimension and apply the dimension formula on each stratum. Every moving solution supplies a positive-dimensional fiber, and a transcendental one supplies a fiber of dimension at least two. These bounds concern the six upper values at **every fixed** lower parameter point. The determinantal obstruction above can be tested directly in the state variables without eliminating these six values.

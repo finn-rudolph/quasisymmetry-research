@@ -1,0 +1,4 @@
+C3 degree at -2 = 6 coefficient k**2*(-k**2*omF + 10*z**2 - 40)
+L4_W11 degree at -2 = 5 coefficient -2*I*z*(29*k**2 + 16*z**2 - 64)
+L5_W12 degree at -2 = 6 coefficient I*(24*beta*k**4*lGG*omG + 8*beta*k**4*mGGG + 8*beta*k**4*omG**3 - 855*k**4*z - 80*k**4 + 1160*k**2*z**3 - 5232*k**2*z**2 + 170*k**2*z + 8608*k**2 + 640*z**5 - 2068*z**4 + 12960*z**3 - 12716*z**2 - 62080*z + 83952)/(4*k)
+L5_W21 degree at -2 = 6 coefficient I*(24*beta*k**4*lGG*omG + 8*beta*k**4*mGGG + 8*beta*k**4*omG**3 - 855*k**4*z + 80*k**4 + 1160*k**2*z**3 + 5232*k**2*z**2 + 170*k**2*z - 8608*k**2 + 640*z**5 + 2068*z**4 + 12960*z**3 + 12716*z**2 - 62080*z - 83952)/(4*k)

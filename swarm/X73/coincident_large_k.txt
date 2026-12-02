@@ -1,0 +1,13 @@
+C3 degree at -3 = 8 coefficient k**4*(-omF + r + 2)
+L4_W11 degree at -3 = 6 coefficient -2*I*k**2*z*(2*r**2 - 8*r + 5)
+L5_W12 degree at -3 = 15/2 coefficient -I*k**3*(-24*beta*lGG*omG - 8*beta*mGGG - 8*beta*omG**3 - 2*r**3 + 58*r**2*z + 9*r**2 - 240*r*z - 12*r + 143*z + 4)/4
+L4_H03 degree at -3 = 15/2 coefficient -k**3*(2*lFG + omF*omG)/6
+L5_H04 degree at -3 = 10 coefficient -k**4*(2*lFG*omG + 3*lGG*omF + 3*mFGG + omF*omG**2)/24
+L5_W21 degree at -3 = 15/2 coefficient -I*k**3*(-24*beta*lGG*omG - 8*beta*mGGG - 8*beta*omG**3 + 2*r**3 + 58*r**2*z - 9*r**2 - 240*r*z + 12*r + 143*z - 4)/4
+L4_H12 degree at -3 = 15/2 coefficient -k**3*(2*lFG + omF*omG)/2
+L4_H21 degree at -3 = 15/2 coefficient -k**3*(2*lFG + omF*omG)/2
+L4_H30 degree at -3 = 15/2 coefficient -k**3*(2*lFG + omF*omG)/6
+L5_H13 degree at -3 = 10 coefficient -k**4*(2*lFG*omG + 3*lGG*omF + 3*mFGG + omF*omG**2)/6
+L5_H22 degree at -3 = 10 coefficient -k**4*(2*lFG*omG + 3*lGG*omF + 3*mFGG + omF*omG**2)/4
+L5_H31 degree at -3 = 10 coefficient -k**4*(2*lFG*omG + 3*lGG*omF + 3*mFGG + omF*omG**2)/6
+L5_H40 degree at -3 = 10 coefficient -k**4*(2*lFG*omG + 3*lGG*omF + 3*mFGG + omF*omG**2)/24
