@@ -80,7 +80,10 @@ over C at all constants (the top rung is out of reach; below).
      (`runs/helical_gen_cx_0.ms`).
    - C = 0 with x non-constant (general, complex form): unit ideal, certified. x constant gives Killing; y = w gives
      Q = 0 at x = 0 (the excluded stratum).
-   **Exact** (char-0 bases checked by Singular), conditional on the derivation of the system (item 6).
+   **Exact** (char-0 bases checked by Singular), conditional on the derivation of the system (item 6). The
+   derivation is tested against the full field (`helical_family_test.py`, p = 101): 8 random points of the
+   {L3b, L4} family all give orbits that are helical to order 20 under hz.py (which knows nothing of the ansatz),
+   and Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function at all 8 (exact mod p, internally checked).
 8. **The real solution** (`solution_data.py`, `solution_data.txt`). Embedding sigma+ (k = 1, gam > 0):
    gam = 0.0087071, bet = -0.0115058, rho = -0.139305, h_F = -0.280547, h_FF = -0.808435, omega_F = 3.961015,
    l_FF = -2.878916, l_GG = 6.325810; W = 0.0348285; tau = 0.0317188; C = -0.280070; first pole of g/K at

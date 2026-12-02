@@ -1,0 +1,10 @@
+L3b: omF = -7*hF - 2*w**2 - 4*w*y + 4*y**2 + 2 ; hFF = 4*hF**2 - hF*w**2 + 48*hF*w*y - 32*hF*y**2 + 4*hF + 14*w**3*y + 16*w**2*y**2 - 40*w*y**3 + 8*w*y + 16*y**4 - 7*y**2
+  y=80 lFF=32 -> w=75 hF=9 lGG=47 (omF=86 hFF=7, C=54): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: False; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+  y=80 lFF=32 -> w=75 hF=10 lGG=70 (omF=79 hFF=94, C=55): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: False; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+  y=95 lFF=45 -> w=7 hF=55 lGG=71 (omF=33 hFF=63, C=36): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: False; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+  y=95 lFF=45 -> w=7 hF=79 lGG=17 (omF=67 hFF=51, C=60): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: False; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+  y=4 lFF=59 -> w=29 hF=20 lGG=99 (omF=2 hFF=13, C=34): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: False; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+  y=4 lFF=59 -> w=29 hF=91 lGG=15 (omF=10 hFF=8, C=4): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: True; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+  y=84 lFF=6 -> w=3 hF=43 lGG=9 (omF=33 hFF=24, C=56): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: False; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+  y=84 lFF=6 -> w=3 hF=84 lGG=43 (omF=49 hFF=55, C=97): orbit helical to order 20: True; X Xi_4 = 0: True; X^2 Xi_4 = 0: False; Xi_4, X Xi_4, X^2 Xi_4 agree with the XI rational function: True
+tested 8 family points; helical orbits: 8
