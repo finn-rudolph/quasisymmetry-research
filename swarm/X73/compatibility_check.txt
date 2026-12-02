@@ -1,0 +1,4 @@
+Da,Db = 0 0 rank 3 augmented 4
+Da,Db = 67108836 0 rank 4 augmented 5
+Da,Db = 0 2 rank 4 augmented 5
+Da,Db = 67108836 2 rank 5 augmented 5

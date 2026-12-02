@@ -33,7 +33,33 @@ With \(M\) substituted, solve the L5_H22 equation for \(h_{FFFF}\), and call the
  \Phi=(w_0,\Xi_4,M_{FFF},M_{FFG},M_{FGG},M_{GGG},L),\qquad
  \mathcal P=(\Phi,D\Phi).
 \]
-Only necessity of these equations for level five is used.
+The following equivalence also proves pointwise consistency of the seven original rows everywhere on the cubic guard.
+
+## Why one scalar \(H\) equation suffices
+
+**Compatibility lemma.** Fix a state of \(X\) and put \(h_{FFF}=\Xi_4\) there. The seven level-five rows on the five new constants have coefficient rank
+\[
+ 3+\mathbf 1_{\{Da\ne0\}}+\mathbf 1_{\{Db\ne0\}}.
+\]
+Where \(Da\,Db\ne0\), the system is consistent and its unique solution is \((M,L)\). Along an integral arc of \(X\) in this open set, the original level-five system is equivalent to constancy of \(\Phi\).
+
+**Proof.** Write \(E=W-w(F,G),\ R=H-h(F,G)\), where \(W\) here is the spatial scalar, and define \(\{f,g\}=\det(\nabla f,\nabla g,\mathbf B)\). The profile relation \(h_G=G(\log w)_F+h(\log w)_G\) and the vacuum identity \(\mathbf B(W)=\{F,H\}\) give the exact equality
+\[
+ \{F,R\}=\mathbf B(E)-h_G E+w_G R.
+\]
+These identities apply to the harmonic near-axis jets to the indicated order. A chosen Taylor polynomial of \(\log w\) can be extended arbitrarily, then \(h_G-h(\log w)_G=G(\log w)_F\) with the given \(h(F,0)\) extends the prescribed \(h\) jets. [M126, Section 2 and Proposition 2.2](../M126/lane/result.md)
+
+Follow the state for a short time by \(X\), freezing all the profiles at their chosen values. On that arc \(E_0,E_1,E_2,R_0,R_1,R_2\) vanish by construction of \(X\). At the selected point, \(R_3=0\) by the choice of \(\Xi_4\). The pure terms of \(E_3\) vanish along the arc after the quintupole solve. Suppose that the two mixed coefficients of \(E_3\) vanish at the point as well. At transverse degree three the displayed identity becomes
+\[
+ \det(\nabla_\perp F_1,\nabla_\perp R_4,\mathbf B_0)=D E_3.
+\]
+Here \(\mathbf B_0\) is the unit axis tangent. The transverse transport of \(E_3\) vanishes at the point because the entire polynomial is zero there. An arclength derivative of \(R_3\) is parallel to \(\mathbf B_0\) in this determinant. This is why one may freeze \(h_{FFF}\) even at a point where \(D\Xi_4\ne0\). The mixed \(E_3\) rows themselves are independent of \(h_{FFF}\), also visible directly in the supplied export.
+
+If \(D E_3=0\), the normal derivative of \(R_4\) along the kernel of \(dF_1\) vanishes. Thus \(R_4=\lambda F_1^4\). Its \(22\) coefficient fixes \(\lambda\), since \(K\bar K\ne0\). Conversely, if \(E_3=R_4=0\) at the point, the identity implies \(D E_3=0\) there. The level-five system is therefore equivalent pointwise to the two mixed \(E_3\) rows, their two derivatives with the profiles fixed, and \(H_{22}=0\). The first four rows have precisely the rank and consistency on the guard given by Lemma 1. Away from the guard, apply the same equivalence to differences of upper constants. The two mixed values are independent, and precisely one more pure value is detected for each nonzero slope derivative. The free quartic \(h_{FFFF}\) always fixes the radial coefficient. This gives the rank formula on the whole chart.
+
+On the guard, constancy of \(\Xi_4,M,L\) on an arc consequently suffices for all seven rows and for level four. Conversely the constant profiles of any solution equal these recovered functions. \(\square\)
+
+As a control, direct evaluation of the seven original rows gives ranks \(3,4,4,5\) on the four possible zero patterns of the slope derivatives. For the three deliberately singular test states, the augmented rank is one higher than the coefficient rank. This illustrates the pointwise consistency issue on the complement of the guard. [Direct check](compatibility_check.py) and [transcript](compatibility_check.txt)
 
 ## A determinantal obstruction
 

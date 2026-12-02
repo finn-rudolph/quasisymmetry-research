@@ -48,6 +48,13 @@ if __name__=="__main__":
     R=dict(rows(env))
     print("Reducible C3:",R["C3"])
     print("Reducible H03 numerator:",s.collect(s.expand(24*k**2*R["L4_H03"]),k))
+    exact(s.expand(R["C3"]).coeff(k,1),-a*D*(a*p+o-4))
+    exact(s.expand(24*k**2*R["L4_H03"]).coeff(k,0),D**2*(4*a*p+4*o-17))
+    baseline={a:0,o:s.Rational(17,4)}
+    exact(R["C3"].subs(baseline),-k**2*hh)
+    baseline[hh]=0
+    exact(R["L4_H03"].subs(baseline),-hhh/6)
+    exact(R["L4_W11"].subs(baseline),-s.I*D*(16*D*j+44*D*p+16*k*l+73*k)/8)
     S={a:0,hh:0,hhh:0,o:s.Rational(17,4),l:-s.Rational(73,16),j:-11*p/4}
     for name,expr in R.items():
         if name=="C3" or name.startswith("L4"):exact(expr.subs(S),0)

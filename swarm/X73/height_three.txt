@@ -1,0 +1,5 @@
+order 1 universal terms 2762 content exponents (1, 0, 1, 1, 0, 0, 0)
+order 2 universal terms 8992 content exponents (2, 0, 2, 2, 0, 0, 0)
+order 3 universal terms 25031 content exponents (3, 0, 3, 3, 0, 0, 0)
+Top resultant degrees [40, 74, 86]
+Common factors on the affine line (1/28247524900000000, [(2*s + 5, 8), (5*s + 3, 8), (7*s + 1, 10)])

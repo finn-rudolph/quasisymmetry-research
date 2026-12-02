@@ -1,0 +1,5 @@
+No spin faster than both slopes, curvature scale, and speed.
+Both slope branches cannot have a common pole faster than 1/k.
+The logarithmic speed cannot grow faster than 1/k.
+After removing the quadrupole product, the level-four ideal contains (X^2-1)^3.
+All rational coefficient and weight-cone checks passed.

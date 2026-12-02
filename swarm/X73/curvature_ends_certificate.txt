@@ -2,4 +2,6 @@ Fast-spin cone, including its upper face, verified.
 Slow slope, q=1/2 resultant: 6*(4*m + 1)*(4*m + 3)*(144*m**4 + 296*m**3 + 230*m**2 + 79*m + 9)
 Fast slope, small quadrupole tie resultant: -6*(p + 3)*(20*p**4 + 346*p**3 + 2169*p**2 + 5200*p + 3605)
 Three critical residues verified, including their two radial profile constraints.
+Bounded-speed eigenvalue limits and all their spin orders verified.
+Real elliptic bounded-speed obstruction: 81*hF*lFG + omG*(23*hF*omF + 23*hFF)
 All bounded-center cones, including the small component and their ties, verified.

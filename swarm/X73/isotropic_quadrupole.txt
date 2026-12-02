@@ -1,0 +1,13 @@
+Dv -a^2*k*omF + 4*a^2*k - 2*a*k*hF*omG - 2*a*ki*v*omG - a*v - a*omF + 4*a + 5*k*hF - k*hFF - 2*ki*v^2 - 2*ki*v*omF + 17/2*ki*v - hF*omG
+L4_W11 63 degrees (3, 1, 2, 3)
+L4_H03 180 degrees (4, 0, 5, 3)
+L4_H12 180 degrees (4, 1, 4, 3)
+L4_H21 154 degrees (4, 2, 3, 4)
+L4_H30 166 degrees (4, 3, 2, 4)
+L5_W12 485 degrees (5, 1, 5, 4)
+L5_W21 506 degrees (5, 2, 4, 5)
+L5_H04 1163 degrees (6, 0, 8, 6)
+L5_H13 1156 degrees (6, 1, 7, 6)
+L5_H22 1248 degrees (6, 2, 6, 6)
+L5_H31 1075 degrees (6, 3, 5, 5)
+L5_H40 1340 degrees (6, 4, 4, 6)

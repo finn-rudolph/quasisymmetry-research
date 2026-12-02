@@ -5,7 +5,7 @@ Let \(k=K\bar K,\ a=g/K,\ b=\bar g/\bar K,\ x=(a+b)/2\), and write \(\ell=Dk/k\)
 **Theorem.** Suppose a moving solution of levels through five has algebraic Zariski closure in the frame quotient. Its squared curvature varies by the [constant-curvature theorem](constant_curvature.md). At **every** place over \(k=\infty\) on the normalization, one of the following holds.
 
 1. \(x,\ell\) are bounded and \((\lim x)^2=h_F\).
-2. \(x\) is bounded, \(\ell^2/k\to-1\), and \(\tau/\sqrt{k}\to0\).
+2. \(x,\tau\) are bounded and \(\ell^2/k\to-1\). If \(\tau\to0\), then \(\sqrt{k}\,\tau\to0\).
 3. \(x\) has a pole, \(Dx/x^2\to-1,\ \ell/x\to-2\), and the finite limits \(T=k/x^2,\ S=(i\tau/x)^2\) have one of the following values.
 
 | \(T\) | \(S\) | \(\omega_F\) |
@@ -14,7 +14,13 @@ Let \(k=K\bar K,\ a=g/K,\ b=\bar g/\bar K,\ x=(a+b)/2\), and write \(\ell=Dk/k\)
 | \(583/5\) | \(0\) | \(-200/583\) |
 | \(-57904/3711\) | \((64-29T)/16\) | \(-145/8\) |
 
-The third alternative also forces \(2l_{FG}+\omega_F\omega_G=0\) and \(m_{FGG}=-l_{GG}\omega_F\). A physical real branch approaching \(k=+\infty\) cannot realize alternative 2, and only the middle row of alternative 3 is compatible with \(k/x^2>0\). A real germ can have nonreal poles, so the complex alternatives apply when testing such a germ. These are necessary conditions. No surviving entry is an existence assertion.
+In alternative 1, if \(h_F\ne0\), the limit \(\ell/x\) belongs to \(\{1,4/3,2\}\). Torsion is either bounded or of exact order \(\sqrt k\). If \(h_F=0\), then \(\ell\to0\). The third alternative also forces \(2l_{FG}+\omega_F\omega_G=0\) and \(m_{FGG}=-l_{GG}\omega_F\). A physical real branch approaching \(k=+\infty\) cannot realize alternative 2, and only the middle row of alternative 3 is compatible with \(k/x^2>0\). A real germ can have nonreal poles, so the complex alternatives apply when testing such a germ. These are necessary conditions. No surviving entry is an existence assertion.
+
+**Real elliptic corollary.** For real profiles with \(h_F<0\), alternative 1 requires
+\[
+ 81h_Fl_{FG}+23(h_F\omega_F+h_{FF})\omega_G=0
+\]
+even at a nonreal place. Thus outside this hypersurface and the lower loci for alternative 3, **every** pole of \(k\) on a hypothetical algebraic orbit must be of alternative 2, with bounded torsion and \((Dk)^2/k^3\to-1\). In particular each such pole of \(k\) has even order.
 
 ## Intrinsic equations at the pole
 
@@ -82,7 +88,20 @@ Write \(a_0=\lim x\). If \(\ell\) has finite limit \(L\), then \(Z=\lim z/k=a_0^
  4L^2+11La_0-3a_0^2+4Z=0,\quad 4L^2-2La_0+a_0^2=0,\quad
  12L^2-3La_0+3a_0^2-2Z=0 .
 \]
-Eliminating \(Z,a_0^2\) gives \(L(16L+11a_0)=0\), inconsistent with the middle equation unless \(L=a_0=0\), which forces \(Z=0\). This proves alternative 1.
+Eliminating \(Z,a_0^2\) gives \(L(16L+11a_0)=0\), inconsistent with the middle equation unless \(L=a_0=0\), which forces \(Z=0\). Hence \(a_0^2=h_F\) and \(q<1\).
+
+When \(q>1/2\), the \(\mathcal C_3\) and trace coefficients now imply
+\[
+ (4Lq-a_0)(2Lq-L+3a_0)=0,\qquad
+ 8L^2q^2-4L^2q-3La_0q+La_0+a_0^2=0.
+\]
+For \(a_0\ne0\), subtraction requires \(13Lq=4a_0\). Substitution into the first then gives \(q=4/47\), impossible here. At \(q=1/2\), put \(R=L/a_0,\ Y=Z_1^2\) where \(Z_1=\lim z/\sqrt k\ne0\). The three trace and mixed-cubic equations imply \((R-2)(3R-4)=(R-2)(Y-4)=0\) by exact polynomial division. At \(q<1/2\), \(W_-\) gives \((L-2a_0)^2(L-a_0)=0\). For \(0<q<1/2\) the trace at these two roots is proportional to \(q(2q-1)\) or \(q^2\), so this open interval is impossible. The \(\mathcal C_3\) row for bounded torsion and at the square-root order gives the common formula
+\[
+ h_{FF}/h_F=6+\tfrac32R-\omega_F-2a_0\omega_G-(6R-3)Y/4 ,
+\]
+using \(Y=0\) for bounded torsion. In particular a bounded-torsion end of this first type with real elliptic profiles forces \(\omega_G=0\), even if the place is nonreal. For \(h_F=0\) the leading equations instead force \(L=0\). This follows for \(q>1/2\) from the displayed pair at \(a_0=0\), for \(q<1/2\) from \(W_-\), and at the tie from the trace coefficient \(9Z_1L^2/4\). These prove alternative 1 and its refinements.
+
+For \(h_F\ne0\), alternative 1 permits at most six values of \(h_{FFF}\) at any fixed lower parameter vector. Indeed the two choices of \(a_0\) and three choices of \(R\) determine \(Y\) by the last formula. The largest order of the section row \(H_{03}\) is zero at \(q=1/2\), its coefficient of \(h_{FFF}\) is \(-1/6\), and all spin powers are even. Taking \(Y=0\) in this same row gives its coefficient at bounded spin. Thus the row determines \(h_{FFF}=f_R(a_0)\). This construction also gives the real elliptic corollary. Reduce \(f_R\) to an affine polynomial in \(a_0\) using \(a_0^2=h_F\). Real \(h_{FFF}\) and purely imaginary \(a_0\ne0\) require the linear coefficient to vanish. For \(R=1\) one has \(Y=0\); for \(R=4/3\) one has \(Y=4\). In both cases the displayed formula for \(h_{FF}\) already gives \(\omega_G=0\), and the linear coefficient of \(f_R\) is then \(-8h_Fl_{FG}\). For \(R=2\), without any assumption on \(Y\), that coefficient is \(-8[81h_Fl_{FG}+23(h_F\omega_F+h_{FF})\omega_G]/81\). These calculations are included in the certificate.
 
 For unbounded \(\ell\), \(d>0\) and the fast-spin test gives \(q\le\max(d,1/2)\). The leading \(\mathcal C_3,W\) equations distinguish whether speed or spin dominates \(\sqrt k\). The table removes nonzero common factors.
 
@@ -95,4 +114,4 @@ For unbounded \(\ell\), \(d>0\) and the fast-spin test gives \(q\le\max(d,1/2)\)
 | \(d=1/2>q\) | \(L^2=-1\) |
 | \(d=q>1/2\) | \(L^2=Z^2\) |
 
-Only the last row needs one more test. One Frenet quadrupole then has size \(o(k^d)\). Exchanging barred components if needed, write it as \(Vk^t,\ t<d\). The large component divided by \(k^d\) tends to \(-L/2\), and its covariant twist divided by \(k^d\) tends to \(L\). These determine all nominal jets. For \(t<1-d\), \(\mathcal C_3\) has coefficient \(L^2d/2\ne0\), including a component identically zero. For \(t>1-d\), it has coefficient \(-4L^3V(d+t)(2d+t-1)\ne0\). At equality it demands \(8LV=1\), after which \(W_{11}\) has coefficient \(-2iL^3d(d+1)(2d+1)\ne0\). Therefore \(d=1/2>q,\ \ell^2/k\to-1\) is the sole unbounded-speed possibility for bounded \(x\). This proves alternative 2. \(\square\)
+In the last row one Frenet quadrupole has size \(o(k^d)\). Exchanging barred components if needed, write it as \(Vk^t,\ t<d\). The large component divided by \(k^d\) tends to \(-L/2\), and its covariant twist divided by \(k^d\) tends to \(L\). These determine all nominal jets. For \(t<1-d\), \(\mathcal C_3\) has coefficient \(L^2d/2\ne0\), including a component identically zero. For \(t>1-d\), it has coefficient \(-4L^3V(d+t)(2d+t-1)\ne0\). At equality it demands \(8LV=1\), after which \(W_{11}\) has coefficient \(-2iL^3d(d+1)(2d+1)\ne0\). This leaves \(d=1/2>q,\ \ell^2/k\to-1\). On the interval \(-1/2<q<1/2\), substituting \(L^2=-1\) in the trace gives \(-Zq(q+1)(2q+3)=0\), and its coefficient at \(q=-1/2\) is \(Z/2\). Hence \(z\) has a finite limit, with \(z=o(k^{-1/2})\) if that limit is zero. The formula for \(\tau\) gives alternative 2. \(\square\)

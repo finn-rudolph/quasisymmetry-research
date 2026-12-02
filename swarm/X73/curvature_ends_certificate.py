@@ -80,8 +80,8 @@ def main():
     equal(res,-6*(p+3)*(20*p**4+346*p**3+2169*p**2+5200*p+3605))
     print("Fast slope, small quadrupole tie resultant:",res)
 
-    # k~T*x^2. In transverse coordinates p=q=0 refer only to powers of
-    # the normal variables, independently of the valuation parameters above.
+    # At k~T*x^2 the two mixed cubic harmonics have the same frame weight
+    # in the Frenet gauge used by top_coefficient.
     T,S=s.symbols("T S")
     omF,omG,lFG,lGG,mFGG=s.symbols("omF omG lFG lGG mFGG")
     edge=lambda n:top_coefficient(n,-2,-2,spin)[1]
@@ -104,6 +104,54 @@ def main():
         equal(v.subs(d,0),want)
         equal(v.subs(L,0),want.subs(L,0))
 
+    def eigen(name,at,left,right,q0):
+        return check(name,bounded,(0,at),[(0,left),(0,right)],[],0,q0).subs(s.Symbol("hF"),X**2)
+    e=eigen("C",F(3,4),half,1,q)
+    equal(-4*e/Z**2,(4*L*q-X)*(2*L*q-L+3*X))
+    e=eigen("W",F(3,4),half,1,q)
+    equal(2*e/Z**3,8*L**2*q**2-4*L**2*q-3*L*X*q+L*X+X**2)
+    lim=lambda n:check(n,bounded,(0,half),[(0,half)],[],0,s.Rational(1,2)).subs(s.Symbol("hF"),X**2)
+    R=s.Symbol("R")
+    eq=[s.cancel(lim(row).subs(L,R*X)/(X**(3 if row=="N" else 2)*(1 if row=="N" else Z)))
+        for row in ("W","P","N")]
+    eq=[e.subs(Z**2,Y) for e in eq]
+    basis=s.groebner(eq,R,Y)
+    assert basis.reduce((R-2)*(3*R-4))[1]==basis.reduce((R-2)*(Y-4))[1]==0
+    e=lim("C").subs(L,R*X)
+    equal(-4*e,X**2*((6*R-3)*Z**2-6*R+8*X*omG+4*omF-24)+4*s.Symbol("hFF"))
+    # q<1/2 down to arbitrarily negative order.
+    for name,expected in [("C",(3*L*X-4*X**3*omG-2*X**2*omF+12*X**2-2*s.Symbol("hFF"))/2),
+                          ("N",(L-2*X)**2*(L-X))]:
+        e=check(name,bounded,(0,0),[(0,half)],[(0,-1)],0,q).subs(s.Symbol("hF"),X**2)
+        equal(e,expected)
+    e=eigen("W",F(1,4),0,half,q)
+    equal(e.subs(L,X),-Z*X**2*q**2)
+    equal(e.subs(L,2*X),-2*Z*X**2*q*(2*q-1))
+    print("Bounded-speed eigenvalue limits and all their spin orders verified.")
+    # At each fixed lower point the radial H row computes hFFF from the
+    # eigenvalue, the speed ratio and the squared spin. Its imaginary part
+    # constrains real elliptic data even when the place is nonreal.
+    hF,hFF,hFFF,lFG=s.symbols("hF hFF hFFF lFG")
+    H3=C.eval("L4_H03")
+    terms=C.highest(H3,(1,0,0,half),False)
+    e=at_limits(C,terms,0,s.Rational(1,2)).subs(hF,X**2)
+    equal(e.diff(hFFF),-s.Rational(1,6))
+    assert all(k[3]%2==0 for k in terms)
+    assert all(k[0]+half*k[3]==0 for k in terms)
+    inferred=s.cancel(6*e+hFFF)
+    odds=[]
+    for r in (s.Integer(1),s.Rational(4,3),s.Integer(2)):
+        y=4*(6+3*r/2-omF-2*X*omG-hFF/hF)/(6*r-3)
+        expr=s.cancel(inferred.subs({L:r*X,Z**2:y}))
+        num,den=s.fraction(expr)
+        assert not den.has(X)
+        expr=s.rem(num,X**2-hF,X)/den
+        odds.append(s.cancel((expr-expr.subs(X,-X))/(2*X)))
+    equal(odds[0].subs(omG,0),-8*hF*lFG)
+    equal(odds[1].subs(omG,0),-8*hF*lFG)
+    equal(odds[2],-8*(81*hF*lFG+23*(hF*omF+hFF)*omG)/81)
+    print("Real elliptic bounded-speed obstruction:",81*hF*lFG+23*(hF*omF+hFF)*omG)
+
     def bcheck(n,at,vs,rs,dl,dz):
         return check(n,bounded,at,vs,rs,dl,dz)
     vertex=[(half,half)]
@@ -116,6 +164,10 @@ def main():
     equal(bcheck("C",(half,half),vertex,[],h,h),L**2*(L**2-Z**2+1)/4)
     equal(bcheck("W",(half,half),vertex,[],h,h),-L**2*Z*(L**2-Z**2-5)/2)
     equal(bcheck("C",(half,0),vertex,[(0,-1)],h,q),L**2*(L**2+1)/4)
+    e=bcheck("W",(half,0),[(half,-half),(half,half)],[],h,q)
+    equal(s.rem(s.cancel(e+Z*q*(q+1)*(2*q+3)),L**2+1,L),0)
+    e=bcheck("W",(half,-half),[(half,-half)],[],h,-h)
+    equal(s.rem(e,L**2+1,L),Z/2)
     equal(bcheck("C",(1,1),vertex,[(1,1)],d,d),L**2*d*(3*d-1)*(L**2-Z**2))
 
     def bounded_degree(key,d,t):
