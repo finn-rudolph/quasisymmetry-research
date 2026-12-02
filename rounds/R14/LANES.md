@@ -24,14 +24,14 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after t
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- Proposed, not agreed: (R5) directly (M132 referee); X72's Sec. 12 mechanism at a tokamak reference (X72 referee);
-  (R4) near resonant helices (second- and third-harmonic obstructions on the
+- With brief writers (the user, 2 Dec): X73 (R5) directly (astra xhigh, cores 0-3, 4 h); X74 X72's Sec. 12 mechanism at a
+  tokamak reference (astra xhigh, cores 8-11, 4 h). Proposed, not agreed: (R4) near resonant helices (second- and third-harmonic obstructions on the
   resonant helical jets; `swarm/X67/REVIEW.md`, next steps)
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
 
-Next free IDs: M135 (Claude), X73 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M135 (Claude), X75 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
