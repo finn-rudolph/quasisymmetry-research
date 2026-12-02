@@ -1,0 +1,19 @@
+  built N_2: 487 terms (80 MB)
+  built N_4: 1817 terms (84 MB)
+  built N_6: 5494 terms (99 MB)
+  built N_8: 14457 terms (166 MB)
+  built N_10: 34010 terms (335 MB)
+  built N_12: 73881 terms (653 MB)
+prepared swarm/M132/lane/scratch/c17t/polys_p17_K12.pkl
+slices present: 8 of 8
+p = 17 TWISTED (nu = 3): Killing grid points 73984, all survive N_2..N_12: True
+  after N2+N4+N6           survivors      1331944  Killing      73984  non-Killing    1257960
+  after N8                 survivors       148590  Killing      73984  non-Killing      74606
+  after N10                survivors        78312  Killing      73984  non-Killing       4328
+  after N12                survivors        74240  Killing      73984  non-Killing        256
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 246, '16': 10}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 0
+of which NOT helical: 0
+
+
+rc 0

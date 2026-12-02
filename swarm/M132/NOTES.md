@@ -67,3 +67,11 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
     rho = -0.139305, hF = -0.280547, hFF = -0.808435, omF = 3.961015, lFF = -2.878916, lGG = 6.325810; W = 4 gam =
     0.0348285; tau = 51 gam/14 = 0.0317188; C = KC1 = -0.280070; KC2 = KC1/2 on the helical family; first pole of
     g/K at s = 2.96815; J = -x (0.0202129 x^2 + 0.0056610) (real odd cubic in x = Re(g/K)).
+13. `lane/m126_check.py`: the candidate against M126's residuals BEFORE the reduction (level4.compute: C3, w11, e12,
+    e03; not the X64 export): along the orbit (mod P = 10^15 + 37, jets from hz.py) C3, w11, e12 and e03 (with the
+    constant hFFF solved from e03(0) = 0) vanish with their s-derivatives 0..5; control (rho + 1): e03'' != 0.
+    So the export and the reduction are consistent at this point (exact mod one large prime; still M126's derivation).
+14. Ladder rung 1 (`lane/gen_rung.py`; k = 1 chart, constants on a random integer line, N_2..N_12, guard gam*bet,
+    target sum c_i KC_i, weight 4): controls kill = ctl (vdim 56 weighted) at 65537; decisive rab killed at the
+    2.6 GB cap after 284 s on 4 threads. Cluster request R1 (inputs committed in cluster/in/). Rung 2 inputs (K = 14,
+    N_14: 43,673 terms, degree 36) generated in scratch/rung.

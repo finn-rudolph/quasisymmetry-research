@@ -95,3 +95,18 @@ have codimension 5 and are not on the line. A non-unit answer at both primes = a
 hypersurface of constants (then the lane or a referee runs `main` exactly and reads it out). Cost of the next rung
 (d = 2: one more unknown, K = 14, degrees about 36): not measured; by Job S -> rung 1 scaling, expect one to two
 orders of magnitude more.
+
+## R2: ladder rung 2 (secondary; after R1 shows the cost of rung 1)
+
+The same as R1 on a random integer 2-plane of constants (`gen_rung.py --d 2 --seed 7`, K = 14: unknowns gam, bet,
+rho, t1, t2; N_14 has 43,673 terms, degree 36). Inputs 2.7 MB each, so the job generates them
+(`cluster/rung2.sh`, about 3 min and 1.5 GB) and checks them against `cluster/SHA256SUMS_rung2.txt`.
+
+```bash
+mkdir -p ../out/M132/R2 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M132r2_$P -o ../out/M132/R2/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M132 "bash swarm/M132/cluster/rung2.sh $P ../out/M132/R2/p$P"; done
+```
+
+Expected: controls agree; `rab` `[1]` at both primes = no non-Killing component of V whose image in constant space
+(k = 1 chart) has codimension <= 2. Submit only if R1 finishes in well under its limit: rung 2 is likely one to two
+orders of magnitude above rung 1 (a run stopped by a limit is no answer). Over 12 h it should use the checkpointing
+driver.
