@@ -1,31 +1,31 @@
 # Orchestrator working memory
 
 Only the current state (`rules/ORCH.md`). Current round: R14 (`rounds/R14/LANES.md`), opened 2 Dec 00:48 after R13's
-close (ed99654). Its aim is not yet agreed with the user.
+close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R14/strategy/`, the user's `critic.md`).
 
-## Now (2 Dec 00:50)
+## Now (2 Dec 11:00)
 
-- **Direction (the user, 30 Nov-1 Dec):** off the Taylor/jet route for (AX)(i); geometric and global arguments,
-  "geometry and beauty", no patchwork. Lanes at most about 4 h (memory: lane-time-limit). Independent astra-ultra lanes
-  with short briefs; referees start at once without asking; lanes only with the user.
-- **Running (2 Dec from 09:2x, 4 h each; the user chose all four panel lanes):** M129 closure at finite W (Opus max,
-  cores 4-7), M130 rigidity at infinity (Fable xhigh, 8-11, gate 1 h), M131 stage-11 universal degree (Opus xhigh,
-  12-19, measurement, job spec not registered), X66 foliation of tori with pressure (astra via codex_lane.sh, 0-3,
-  CODEX_HOURS=4). On each end: LANES usage, a referee at once. Strategy panel: `rounds/R14/strategy/`; referee
-  note on Opus's composed claim: `swarm/ORCH/review_R14_composed_claim.md` (CLAIM holds; for the next merge and the
-  R13 table rows; guide.tex Theorem 1 status paragraph out of date).
-- **Job S** (M128/JOBS, the user: one point): stage 1 31335058 OK (controls 8/8); rab runs 31335059, 31335060 queued
-  (256G, 48 h, CKPT_ONE=1, worktree ../mhd_m128_jobs at 41d2b5a). On the end: OUT rows, readout.py (README Reading),
-  delete ans/<TAG>_rab.ckpt/, then the worktree. A detector only (panel, referee).
-- **For the next merge** (refereed after ed99654): X64, X65, M127, M128 reviews, M123's CONES addendum, the composed-claim note.
-- Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
-- `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
-- **Watcher:** background task by3wfeyld (restarted 2 Dec 09:2x); restart after every exit.
+- **Follow `rules/ORCH.md` literally** (the user, 2 Dec): briefs by a brief writer (its prompt: the agreed lines, the
+  setup, its cores); show the briefs to the user and launch on their go; referee prompts name only the lane, cores,
+  who runs beside and decisions taken; lanes on cores 0-15, the orchestrator's runs on 16-19; lanes in the repository
+  always have the cluster; ideas lanes Fable or Astra, Opus for measurements, brief writers, referees.
+- **Running:** X67 closure of the axis in R^3 at finite W (astra max via codex_lane.sh, cores 0-3, from 10:57, 4 h).
+  On its end: usage in LANES, a referee at once.
+- **Brief writer** (Opus, 16-19) for M132 symmetric (R4) with constants free (Opus, 4-7, 3 GB), X71 pressure near-axis
+  hierarchy (astra, 8-11, 2 GB), M133 symmetric pressure class (Fable, 12-15, 2 GB); 4 h each. Read its briefs
+  critically, show the user, launch on their go.
+- **Settled today:** Job S ALL KILLING at seed 7, both primes (detector result; refereed, `swarm/M128/REVIEW_JOBS.md`).
+  X68-X70 not launched (brief writer's first tests, their BRIEF_NOTES). (N_sigma) at CLAIM for all parameters via
+  Theorem 1 (`swarm/ORCH/review_R14_composed_claim.md`). M129-M131, X66 dropped (orchestrator briefs).
+- **For the next merge** (refereed after ed99654): X64, X65, M127, M128 (+ REVIEW_JOBS) reviews, M123's CONES
+  addendum, the composed-claim note (R13 table rows; guide.tex Theorem 1 status paragraph out of date), X68's notes.
+- Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user). The beta = 1 grading only if CERT21D
+  fails for resources.
+- **For the user (rules are theirs):** `rules/CLUSTER.md` line 50 "-l 44 at primes in (2^15, 2^16)" excludes 65537
+  (Job S's referee: harmless; "a prime above 2^15"); `rules/REFEREE.md`: referees run with `SW_CORES=<their cores>`.
+- **Watcher:** restart after every exit (current background task in this session).
 - Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
-- Tooling (2 Dec): `swarm/sw` refuses a non-integer SW_MEM_GB and warns about a "|" inside a LANES cell (it made R13's
-  X63-X65 rows look live); the collect hint says git add -f for ignored evidence. Suggest to the user a line in
-  `rules/REFEREE.md` (theirs): referees run with `SW_CORES=<their cores>`.
-- Next free IDs: M132, X67. Astra in the repo: `codex_lane.sh` (memory astra-via-script).
+- Next free IDs: M134, X72. Astra in the repo: `codex_lane.sh`.
 
 ## Cluster jobs of M120 and M123
 
