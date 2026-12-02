@@ -13,7 +13,10 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   X72 independent exploration, functional-analytic tools (astra ultra, cores 8-11, ~/Code/lanes/X72, until 16:47;
   the question as the brief, PROBLEM_STATEMENT.md attached). On each end: usage in
   LANES, a referee at once (independent lanes: collect first).
-- **Also running:** M134 review lane, footing of Theorem A_p (Opus xhigh Agent, cores 12-15, from 12:53, 3 h).
+- **M134 done and refereed** (39e077d): Theorem A_p ACCEPTED (for the next merge: 190c9e49, 992e4afc, 4b2a142b, ac5295d1,
+  4b61b244, K38; texts in `swarm/M134/REVIEW.md`).
+- **M132's cluster jobs:** C29, C41 (2), C37 and the twisted C29t, C41t (2), C37t; R1 done ([1] both primes). Submit
+  further requests at once; write answers into `swarm/M132/INBOX.md`.
 - **Not to other lanes until checked:** M132's mod-13 candidate (the user).
 - **X67 done and refereed** (3af23fe): (N) at level 4 is (R4) on periodic orbits; proposed next: (R4) near resonant
   helices (asked the user).
