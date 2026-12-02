@@ -157,6 +157,12 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
   real elliptic non-Killing solution at special constants. It is not near any Killing solution (C = -0.28).
 - **Exact:** its mechanism is a one-parameter reduction: helical axis + Riccati equation for Re(g/K), with the level-3
   and level-4 equations and Xi_4 becoming polynomial identities in x. That system has exactly these solutions.
+- **Exact mod p (`helical_layers.py`):** how the layers cut the helical family (symmetric, 7 unknowns w, y, h_F, h_FF,
+  omega_F, l_FF, l_GG): the conjugate level-3 identity L3b gives 2 equations (omega_F = 2 - 7 h_F - 2 w^2 - 4 w y +
+  4 y^2 and one fixing h_FF): a 5-dimensional family. With L4 (J') it is 2-dimensional (h_FF, l_FF free; h_F, w fixed;
+  finitely many omega_F, y, l_GG): helical-axis integral curves of X exist on a 2-parameter family of constants. The
+  constancy of Xi_4 (XI, the E4 equation of M126 (III)) cuts this to the 4 points. So level 4 without (III) is far
+  from rigid on helical axes; (III) is what makes the solution isolated.
 - **Heuristic, strong:** the obstruction to closure at level 4 is the axis, not the field: both known kinds of
   solutions of (R4) (Killing, helical) have helical axes. (R4_sigma^hel) is the natural replacement of (R4_sigma).
   The census is consistent with it at every prime tested.

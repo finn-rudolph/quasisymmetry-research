@@ -91,3 +91,5 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
 20. R2 submitted 13:45 (31363490, 31363497). `gen_rung.py --helguard` and `rung.sh` (D >= 5 adds it): the top rung
     R5 described in cluster/README.md (conditional on R2-R4).
 21. result.md has the written proof (Theorem A + Lemma), `u1_weights.py` checks the U(1) weights of the export.
+22. `helical_layers.py`: L3b alone -> 2 equations (omF, hFF fixed): 5-dim family; + L4 -> 2-dim (hFF, lFF free);
+    + XI -> the 4 points (mod 65521).
