@@ -1,0 +1,10 @@
+Characteristic polynomial of BA: z*(-3456*ell*z + 28512*ell + 256*z**3 - 16336*z**2 + 52440*z + 531351)/256
+Resonant equilibrium: {'hF': -3/4, 'hFF': -111/16, 'omF': 0, 'omG': 0, 'lFF': 10469/5248, 'lFG': 0, 'lGG': -119693/11808}
+Characteristic polynomial there: z*(z + 2)*(2624*z**2 - 172692*z + 1241973)/2624
+d_ell det(-freq2-BA): -1107/4
+det B at fixed initial k: 9/32
+A: [[1, -2, 0, 0], [0, -2, 1, 0], [0, -4, 2, -4], [0, 0, 0, 0], [0, 0, 0, 0]]
+B: [[-6, -6, 0, 0, 0], [-3/2, 1, 1, 0, 0], [-9/32, 61/4, 13/4, 1/4, 0], [-37659/10496, -1253/32, -817/64, -21/64, -3/16]]
+Even cosine mode: [41/13, -67/104, 1, 0, 0]
+k*delta_tau - tau*delta_k: -589/52
+Xi4, cosine amplitude: 2097/32 -110912365/136448

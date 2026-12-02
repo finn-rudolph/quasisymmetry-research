@@ -1,4 +1,4 @@
-STATUS 11:01 | now: deriving the Euclidean closure and flux-tube identities | since last: read the brief and the stated controls | next: test which weighted identities can retain the level-four square
+STATUS 11:18 | now: proving a closed embedded family for the flow before imposing Xi4 constancy | since last: found its exact resonance and certified a real six-prolongation obstruction to the signed projection | next: finish the shooting proof and determine which scalar moments detect these curves
 
 # X67 working record
 
@@ -6,4 +6,8 @@ The target is (N) for finite nonzero axis W, including all profile constants. Th
 
 I am starting with the differential of the full SE(3) endpoint and the Euclidean force and torque balances on a cut flux tube. These give explicit tests for what the six proposed closure functionals actually annihilate. A separate issue is that the free constant h_FFF occurs in the equation whose completion of the square supplies the proposed sign.
 
-No inbox or prior lane notes existed on starting. No runs or cluster requests are active.
+No inbox or prior lane notes existed on starting. No inbox at 11:18. No runs or cluster requests are active.
+
+* `projection_rank.py`, `projection_rank.txt`: at X64's rational helix, fixing its seven flow constants and W, the seven real rows dN1 through dN6 and dR are independent. So the inverse function theorem produces real elliptic states with six exact prolongations and nonzero projection obstruction. Adding dN7 in place of dR also has full rank. Fixing Xi4 at its helical value still permits five prolongations and nonzero R. This is an obstruction to a universal finite implication, without a reduction modulo a prime.
+* `closed_flow.py`, `closed_flow.txt`: take kappa=tau=1, aligned Q=i/4, w=3/2, hF=-3/4, omegaF=omegaG=ellFG=0. At ellGG=-119693/11808 the reversible quotient field X has one simple spatial resonance at frequency sqrt(2). Its crossing derivative is nonzero. The mode bends the screw axis, and Xi4 has nonzero first harmonic. The other squared frequencies exclude any additional resonance. Use shooting from the fixed set of time reversal for half a turn, allow hFF and ellFF to absorb the constant modes, solve coplanarity of the end normal lines for the half-period, then bifurcate with ellGG. If the first-order angle is nonzero, choosing it equal to pi/N makes the full Frenet monodromy have finite order with zero pitch. Azimuth about the distant rotation axis is strictly monotone because the original helix advances along its screw axis.
+* The full curvature-and-torsion endpoint differential has rank six on every positive-curvature closed curve: a Killing field orthogonal to T and the binormal is f n, and its tangential Killing equation forces f=0. This is a statement about variations. Signed linear use of the level-four square alone loses hFFF only with a zero-mean multiplier. Spatial Maxwell torque across a period with translation D differs by D crossed with the end-cap stress resultant. These distinctions will set the scope of the negative.
