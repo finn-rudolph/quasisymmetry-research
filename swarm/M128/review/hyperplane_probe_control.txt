@@ -1,0 +1,4 @@
+# positive control of hyperplane_probe.py: KC1, KC2, KC3 and the guard of s7_p65537_K12_xbz_g4_kill.ms (a curve: KC4 not imposed) cut by the same hyperplane: not [1], as it must be (file made from rows 0, 1, 2, 4 of the kill input)
+wrote SCRATCH/probe_ctl/s7_p65537_K12_xbz_g4_kill3_main_hyp99.ms sha256 d40b3f9cf1a91133b3cfc131b750977e1028538c167d84ec9be1241af00192eb lint OK hyperplane coefficients [52951, 49907, 26225, 23436]
+BASIS (g1, 7 elements) [probabilistic linear algebra: not sound]; input sha256 d40b3f9cf1a91133; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.03 GB
+ANSWER: not [1] (under -l 44 not sound): 7 leading monomials

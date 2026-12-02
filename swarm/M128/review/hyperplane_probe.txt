@@ -1,0 +1,16 @@
+s7_p65537_K12_xbz_g4: UNIT (g1, 1 elements); input sha256 14dc09e2d3876358; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.8 s; peak 0.08 GB
+s7_p65537_K12_xbz_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)
+s7_p65537_K12_g4: UNIT (g1, 1 elements); input sha256 75cf149d478246f5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.2 s; peak 0.23 GB
+s7_p65537_K12_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)
+s7_p65521_K12_xbz_g4: UNIT (g1, 1 elements); input sha256 d0b817bb29231118; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.8 s; peak 0.08 GB
+s7_p65521_K12_xbz_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)
+s7_p65521_K12_g4: UNIT (g1, 1 elements); input sha256 7c1baa0e4c5416ae; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.1 s; peak 0.22 GB
+s7_p65521_K12_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)
+s13_p65537_K12_xbz_g4: UNIT (g1, 1 elements); input sha256 efde79eeee41be36; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.8 s; peak 0.08 GB
+s13_p65537_K12_xbz_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)
+s13_p65537_K12_g4: UNIT (g1, 1 elements); input sha256 a826764e28544ff4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.2 s; peak 0.23 GB
+s13_p65537_K12_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)
+s13_p65521_K12_xbz_g4: UNIT (g1, 1 elements); input sha256 b0b6462ad7761e9a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.8 s; peak 0.08 GB
+s13_p65521_K12_xbz_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)
+s13_p65521_K12_g4: UNIT (g1, 1 elements); input sha256 aec21484bdb71e2a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.1 s; peak 0.22 GB
+s13_p65521_K12_g4: ANSWER: [1]: V_sigma is zero-dimensional (w.h.p.)

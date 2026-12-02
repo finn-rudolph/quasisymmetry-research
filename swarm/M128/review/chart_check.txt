@@ -1,0 +1,5 @@
+s7_p65537_K12_g4 / s7_p65537_K12_xbz_g4: pull-back of N_2..N_12, KC1..KC4: ok ok ok ok ok ok ok ok ok ok; guards True; main/kill = parts of ctl True; rab = main + guard + (sum c_i KC_i) zt^4 - 1 with c = [123161, 738747, 336270, 980286]: True  => OK
+s7_p65521_K12_g4 / s7_p65521_K12_xbz_g4: pull-back of N_2..N_12, KC1..KC4: ok ok ok ok ok ok ok ok ok ok; guards True; main/kill = parts of ctl True; rab = main + guard + (sum c_i KC_i) zt^4 - 1 with c = [123161, 738747, 336270, 980286]: True  => OK
+s13_p65537_K12_g4 / s13_p65537_K12_xbz_g4: pull-back of N_2..N_12, KC1..KC4: ok ok ok ok ok ok ok ok ok ok; guards True; main/kill = parts of ctl True; rab = main + guard + (sum c_i KC_i) zt^4 - 1 with c = [575935, 952331, 482551, 184617]: True  => OK
+s13_p65521_K12_g4 / s13_p65521_K12_xbz_g4: pull-back of N_2..N_12, KC1..KC4: ok ok ok ok ok ok ok ok ok ok; guards True; main/kill = parts of ctl True; rab = main + guard + (sum c_i KC_i) zt^4 - 1 with c = [575935, 952331, 482551, 184617]: True  => OK
+VERDICT: all configurations OK

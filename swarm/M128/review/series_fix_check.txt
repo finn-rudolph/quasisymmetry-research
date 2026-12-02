@@ -1,0 +1,36 @@
+p 65537 seed 7: odd X^j Xi_4 (j = 1..11) vanish at a random Fix point: True; even values nonzero: True
+  N_2(file) = 1 * k^9 gam^0 bet^4 (rho^0) * X^2 Xi_4: verified at 3 fresh points: True
+  N_4(file) = 1 * k^11 gam^0 bet^6 (rho^0) * X^4 Xi_4: verified at 3 fresh points: True
+  N_6(file) = 1 * k^13 gam^0 bet^8 (rho^0) * X^6 Xi_4: verified at 3 fresh points: True
+  N_8(file) = 1 * k^15 gam^0 bet^10 (rho^0) * X^8 Xi_4: verified at 3 fresh points: True
+  N_10(file) = 1 * k^17 gam^0 bet^12 (rho^0) * X^10 Xi_4: verified at 3 fresh points: True
+  N_12(file) = 1 * k^19 gam^0 bet^14 (rho^0) * X^12 Xi_4: verified at 3 fresh points: True
+  Killing conditions vs the residual X(x0) - tau i W x0: res_Q = 0, 2 bet res_K = i KC2, 2 bet k res_g = 2 bet KC1 - gam KC2 (3 points); KC3 = 1 k^1 gam^0 bet^0 x (i bet res_Q1): True; KC4 = 1 k^2 gam^0 bet^1 x (res_J): True: True
+VERDICT: the file equations are X^j Xi_4 on Fix up to monomial units; odd ones vanish
+p 65521 seed 7: odd X^j Xi_4 (j = 1..11) vanish at a random Fix point: True; even values nonzero: True
+  N_2(file) = 1 * k^9 gam^0 bet^4 (rho^0) * X^2 Xi_4: verified at 3 fresh points: True
+  N_4(file) = 1 * k^11 gam^0 bet^6 (rho^0) * X^4 Xi_4: verified at 3 fresh points: True
+  N_6(file) = 1 * k^13 gam^0 bet^8 (rho^0) * X^6 Xi_4: verified at 3 fresh points: True
+  N_8(file) = 1 * k^15 gam^0 bet^10 (rho^0) * X^8 Xi_4: verified at 3 fresh points: True
+  N_10(file) = 1 * k^17 gam^0 bet^12 (rho^0) * X^10 Xi_4: verified at 3 fresh points: True
+  N_12(file) = 1 * k^19 gam^0 bet^14 (rho^0) * X^12 Xi_4: verified at 3 fresh points: True
+  Killing conditions vs the residual X(x0) - tau i W x0: res_Q = 0, 2 bet res_K = i KC2, 2 bet k res_g = 2 bet KC1 - gam KC2 (3 points); KC3 = 1 k^1 gam^0 bet^0 x (i bet res_Q1): True; KC4 = 1 k^2 gam^0 bet^1 x (res_J): True: True
+VERDICT: the file equations are X^j Xi_4 on Fix up to monomial units; odd ones vanish
+p 65537 seed 13: odd X^j Xi_4 (j = 1..11) vanish at a random Fix point: True; even values nonzero: True
+  N_2(file) = 1 * k^9 gam^0 bet^4 (rho^0) * X^2 Xi_4: verified at 3 fresh points: True
+  N_4(file) = 1 * k^11 gam^0 bet^6 (rho^0) * X^4 Xi_4: verified at 3 fresh points: True
+  N_6(file) = 1 * k^13 gam^0 bet^8 (rho^0) * X^6 Xi_4: verified at 3 fresh points: True
+  N_8(file) = 1 * k^15 gam^0 bet^10 (rho^0) * X^8 Xi_4: verified at 3 fresh points: True
+  N_10(file) = 1 * k^17 gam^0 bet^12 (rho^0) * X^10 Xi_4: verified at 3 fresh points: True
+  N_12(file) = 1 * k^19 gam^0 bet^14 (rho^0) * X^12 Xi_4: verified at 3 fresh points: True
+  Killing conditions vs the residual X(x0) - tau i W x0: res_Q = 0, 2 bet res_K = i KC2, 2 bet k res_g = 2 bet KC1 - gam KC2 (3 points); KC3 = 1 k^1 gam^0 bet^0 x (i bet res_Q1): True; KC4 = 1 k^2 gam^0 bet^1 x (res_J): True: True
+VERDICT: the file equations are X^j Xi_4 on Fix up to monomial units; odd ones vanish
+p 65521 seed 13: odd X^j Xi_4 (j = 1..11) vanish at a random Fix point: True; even values nonzero: True
+  N_2(file) = 1 * k^9 gam^0 bet^4 (rho^0) * X^2 Xi_4: verified at 3 fresh points: True
+  N_4(file) = 1 * k^11 gam^0 bet^6 (rho^0) * X^4 Xi_4: verified at 3 fresh points: True
+  N_6(file) = 1 * k^13 gam^0 bet^8 (rho^0) * X^6 Xi_4: verified at 3 fresh points: True
+  N_8(file) = 1 * k^15 gam^0 bet^10 (rho^0) * X^8 Xi_4: verified at 3 fresh points: True
+  N_10(file) = 1 * k^17 gam^0 bet^12 (rho^0) * X^10 Xi_4: verified at 3 fresh points: True
+  N_12(file) = 1 * k^19 gam^0 bet^14 (rho^0) * X^12 Xi_4: verified at 3 fresh points: True
+  Killing conditions vs the residual X(x0) - tau i W x0: res_Q = 0, 2 bet res_K = i KC2, 2 bet k res_g = 2 bet KC1 - gam KC2 (3 points); KC3 = 1 k^1 gam^0 bet^0 x (i bet res_Q1): True; KC4 = 1 k^2 gam^0 bet^1 x (res_J): True: True
+VERDICT: the file equations are X^j Xi_4 on Fix up to monomial units; odd ones vanish

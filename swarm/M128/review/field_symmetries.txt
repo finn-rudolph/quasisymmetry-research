@@ -1,0 +1,16 @@
+term counts of the field [2, 2, 2, 2, 1, 1, 22, 22, 84] Xi_4 351
+sigma(sJ=+1) eps -1: field FAILS (components ['Q1', 'Qb1', 'J']); Xi_4 invariant False
+R(sJ=+1) eps -1: field OK; Xi_4 invariant True
+sigma(sJ=-1) eps -1: field OK; Xi_4 invariant True
+R(sJ=-1) eps -1: field FAILS (components ['Q1', 'Qb1', 'J']); Xi_4 invariant False
+D1     eps +1: field OK; Xi_4 invariant True
+U(1) weights (K, Kb, g, gb, Q, Qb, Q1, Qb1, J) = [1, -1, 1, -1, 2, -2, 2, -2, 0]: field homogeneous and Xi_4 of weight 0: True
+VERDICT: sigma (with J -> -J), R and D1 are exact symmetries as stated: Fix is 4-dimensional with J = 0, odd X^k Xi_4 vanish on Fix and even ones are G-semi-invariant, for all k
+term counts of the field [2, 2, 2, 2, 1, 1, 22, 22, 84] Xi_4 351
+sigma(sJ=+1) eps -1: field FAILS (components ['Q1', 'Qb1', 'J']); Xi_4 invariant False
+R(sJ=+1) eps -1: field OK; Xi_4 invariant True
+sigma(sJ=-1) eps -1: field OK; Xi_4 invariant True
+R(sJ=-1) eps -1: field FAILS (components ['Q1', 'Qb1', 'J']); Xi_4 invariant False
+D1     eps +1: field OK; Xi_4 invariant True
+U(1) weights (K, Kb, g, gb, Q, Qb, Q1, Qb1, J) = [1, -1, 1, -1, 2, -2, 2, -2, 0]: field homogeneous and Xi_4 of weight 0: True
+VERDICT: sigma (with J -> -J), R and D1 are exact symmetries as stated: Fix is 4-dimensional with J = 0, odd X^k Xi_4 vanish on Fix and even ones are G-semi-invariant, for all k

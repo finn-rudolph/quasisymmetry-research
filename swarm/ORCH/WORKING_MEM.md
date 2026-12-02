@@ -17,7 +17,7 @@ close (ed99654). Its aim is not yet agreed with the user.
   64-256 GB, <= 24 h.
   Do not submit PLINE or PUNIV (M127's referee). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
 - `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
-- **Watcher:** background task befsx3ty7 (restarted at R14's opening); restart after every exit.
+- **Watcher:** background task b675vf13w (restarted 2 Dec after the M128/JOBS REQ row); restart after every exit.
 - Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
 - Tooling (2 Dec): `swarm/sw` refuses a non-integer SW_MEM_GB and warns about a "|" inside a LANES cell (it made R13's
   X63-X65 rows look live); the collect hint says git add -f for ignored evidence. Suggest to the user a line in
