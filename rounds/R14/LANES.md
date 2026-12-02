@@ -24,8 +24,6 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after t
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- M134: review lane, the footing of Theorem A_p (Opus, cores 12-15, 3 h); brief from the template (`swarm/M134/BRIEF.md`),
-  awaiting the user's go
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
@@ -37,6 +35,7 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| M134 | Review lane: the footing of Theorem A_p [190c9e49] (M35 Prop. 1, the pressure line system; the pieces of M26's pressure section A_p uses); standard / simpler / gap per item | In the repository; Opus xhigh (Agent); cores 12-15; brief from `rules/templates/REVIEW_LANE.md` | 2 Dec 12:53, 3 h | RUNNING |
 | X72 | Exploration: how can functional-analytic tools be useful for the main questions, pressure and vacuum? | Independent (`~/Code/lanes/X72/`), astra (gpt-6.2-astra) ultra; cores 8-11, 2 GB; no brief writer (the user): the question as the brief, `PROBLEM_STATEMENT.md` attached; `refs/` (17 papers) copied in at 12:5x with a message (the user); web search on | 2 Dec 12:47, 4 h | RUNNING |
 | M132 | Stellarator-symmetric (R4) at all constants and all W: first the brief writer's unrefereed non-Killing candidate mod 13 (char 0, why all orders vanish, reality, h_F), then the census at more primes and the all-constants decision | In the repository; Opus xhigh (Agent); cores 4-7, 3 GB; cluster (submitted at once); brief writer (Opus) | 2 Dec 12:37, 4 h | RUNNING |
 | X71 | Pressure near-axis hierarchy to its first overdetermined level (panel: fable P3) | Planned: astra xhigh, cores 8-11, 2 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: answered by the first test (`swarm/X71/BRIEF_NOTES.md`): first overdetermined level 4 as in vacuum, one profile constant per level, separants as in vacuum; but with pressure level 4 does not force Killing (M23 Thm 6, X31: non-Killing families die at level 6), so the lane would exclude nothing |

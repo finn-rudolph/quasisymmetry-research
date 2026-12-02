@@ -17,4 +17,4 @@ Notes on where the gaps are: `swarm/M133/BRIEF_NOTES.md`, "Footing".
 **Write** `swarm/M134/result.md` with one entry per item reviewed: sound as it stands / simpler argument (file) /
 standard (citation) / gap (where, and what would close it). New proofs and their checks go into `swarm/M134/`.
 
-**Setup:** model Opus (xhigh), cores 12-15, time limit 3 hours from <start>.
+**Setup:** model Opus (xhigh), cores 12-15, time limit 3 hours from 2 Dec 12:53 (2 Dec).
