@@ -18,6 +18,7 @@ close (ed99654). Its aim is not yet agreed with the user.
   Do not submit PLINE or PUNIV (M127's referee). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
 - `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
 - **Watcher:** background task befsx3ty7 (restarted at R14's opening); restart after every exit.
+- Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
 - Tooling (2 Dec): `swarm/sw` refuses a non-integer SW_MEM_GB and warns about a "|" inside a LANES cell (it made R13's
   X63-X65 rows look live); the collect hint says git add -f for ignored evidence. Suggest to the user a line in
   `rules/REFEREE.md` (theirs): referees run with `SW_CORES=<their cores>`.
@@ -37,7 +38,6 @@ close (ed99654). Its aim is not yet agreed with the user.
 
 ## Waiting for the user
 
-- Push (all commits since aba0f89 are local): `! git push origin swarm`, or allow pushes.
 - Older, from 30 Nov, probably overtaken by the move to the geometric route: follow-up lanes A-C on (AX), cancelling
   lineA, the rule wording against patchwork, the REFEREE.md "Do not commit" vs `sw ask` problem, the held next lane
   (theory of the cokernel at infinity, D5), X58's parked lanes.
