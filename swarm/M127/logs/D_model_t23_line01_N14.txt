@@ -1,0 +1,20 @@
+[      2 s] zero ('t2j1', 't3j1'); grading D (weights {'b2': 2, 'b3': 3, 'b4': 4, 'b5': 5, 'i2': 2, 'i3': 3, 'i4': 4, 'i5': 5, 'i6': 6, 'r3': 3, 'r4': 4, 'r5': 5, 'r6': 6, 't4j1': 4, 't5j1': 5, 't6j1': 6, 'r2': 2, 's': 1, 'k': 1}); 0:1; system raw29.json (sha256 48762baaeebabbfb..): 19 variables, 29 generators of degrees [4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 12]; degree 14; multiplier r2; prime 2147483647
+[      2 s] parity 0: 4650 monomials of degree 14, 3949 of them (non-target) met by a row
+[      2 s] parity 0: 2443 rows (80227 non-zeros), 3956 columns (7 target columns), 1164 triangular pivot rows; dense block 1279 x 2792 = 0.01 GB in 32 bits
+[      2 s]   READ N=2443 r=3956 r1=1164 r2=2792 p=2147483647 nnz=80227 time 0
+[      2 s]   SCHUR 1279 x 2792 time 0
+[      2 s]   PROBE rank=2253 (triangular 1164, dense 1089 of 2792 columns, 1279 rows) target pivots 0 time 0
+[      2 s] RESULT parity 0: 4650 monomials of degree 14, dim I_N = 2253 (triangular 1164); K_N: dimension 0 of 7 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: none
+[      2 s] parity 1: 4645 monomials of degree 14, 3776 of them (non-target) met by a row
+[      2 s] parity 1: 2450 rows (82288 non-zeros), 3782 columns (6 target columns), 1153 triangular pivot rows; dense block 1297 x 2629 = 0.01 GB in 32 bits
+[      2 s]   READ N=2450 r=3782 r1=1153 r2=2629 p=2147483647 nnz=82288 time 0
+[      2 s]   SCHUR 1297 x 2629 time 0
+[      2 s]   PROBE rank=2256 (triangular 1153, dense 1103 of 2629 columns, 1297 rows) target pivots 0 time 0
+[      2 s] RESULT parity 1: 4645 monomials of degree 14, dim I_N = 2256 (triangular 1153); K_N: dimension 0 of 6 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+[      2 s] done
+
+real	0m2.339s
+user	0m2.345s
+sys	0m0.215s

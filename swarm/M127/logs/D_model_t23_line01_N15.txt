@@ -1,0 +1,29 @@
+[      2 s] zero ('t2j1', 't3j1'); grading D (weights {'b2': 2, 'b3': 3, 'b4': 4, 'b5': 5, 'i2': 2, 'i3': 3, 'i4': 4, 'i5': 5, 'i6': 6, 'r3': 3, 'r4': 4, 'r5': 5, 'r6': 6, 't4j1': 4, 't5j1': 5, 't6j1': 6, 'r2': 2, 's': 1, 'k': 1}); 0:1; system raw29.json (sha256 48762baaeebabbfb..): 19 variables, 29 generators of degrees [4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 12]; degree 15; multiplier r2; prime 2147483647
+[      2 s] parity 0: 7306 monomials of degree 15, 6324 of them (non-target) met by a row
+[      2 s] parity 0: 4391 rows (157590 non-zeros), 6331 columns (7 target columns), 1970 triangular pivot rows; dense block 2421 x 4361 = 0.04 GB in 32 bits
+[      2 s]   READ N=4391 r=6331 r1=1970 r2=4361 p=2147483647 nnz=157590 time 0
+[      2 s]   SCHUR 2421 x 4361 time 0
+[      2 s]   PROBE rank=3866 (triangular 1970, dense 1896 of 4361 columns, 2421 rows) target pivots 4 time 1
+[      2 s] RESULT parity 0: 7306 monomials of degree 15, dim I_N = 3866 (triangular 1970); K_N: dimension 4 of 7 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: k^3*s^10, k^5*s^8, k^7*s^6, k^9*s^4
+[      2 s]   form: 1*k^3*s^10
+[      2 s]   form: 1*k^5*s^8
+[      2 s]   form: 1*k^7*s^6
+[      2 s]   form: 1*k^9*s^4
+[      3 s] parity 1: 7315 monomials of degree 15, 6081 of them (non-target) met by a row
+[      3 s] parity 1: 4369 rows (155960 non-zeros), 6088 columns (7 target columns), 1970 triangular pivot rows; dense block 2399 x 4118 = 0.04 GB in 32 bits
+[      3 s]   READ N=4369 r=6088 r1=1970 r2=4118 p=2147483647 nnz=155960 time 0
+[      3 s]   SCHUR 2399 x 4118 time 0
+[      3 s]   PROBE rank=3860 (triangular 1970, dense 1890 of 4118 columns, 2399 rows) target pivots 5 time 1
+[      3 s] RESULT parity 1: 7315 monomials of degree 15, dim I_N = 3860 (triangular 1970); K_N: dimension 5 of 7 target monomials (forms in ['k', 's'] times r2)
+[      3 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^2*s^11, k^4*s^9, k^6*s^7, k^8*s^5, k^10*s^3
+[      3 s]   form: 1*k^2*s^11
+[      3 s]   form: 1*k^4*s^9
+[      3 s]   form: 1*k^6*s^7
+[      3 s]   form: 1*k^8*s^5
+[      3 s]   form: 1*k^10*s^3
+[      3 s] done
+
+real	0m3.508s
+user	0m3.981s
+sys	0m0.275s

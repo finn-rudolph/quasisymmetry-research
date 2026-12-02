@@ -1,0 +1,13 @@
+[      3 s] grading P (weights {'b2': 5, 'b3': 7, 'b4': 9, 'b5': 11, 'b6': 13, 'i2': 3, 'i3': 5, 'i4': 7, 'i5': 9, 'i6': 11, 'i7': 13, 'r3': 6, 'r4': 8, 'r5': 10, 'r6': 12, 'r7': 14, 't2j1': 1, 't3j1': 3, 't4j1': 5, 't5j1': 7, 't6j1': 9, 't7j1': 11, 'r2': 4, 's': 1, 'k': 2}); 1:1; system raw_m7.json (sha256 0242d4974ba69cd0..): 25 variables, 47 generators of degrees [8, 10, 10, 13, 14, 14, 14, 15, 16, 16, 17, 18, 18, 18, 18, 18, 18, 19, 19, 19, 20, 20, 21, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 24, 24, 24, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26]; degree 24; multiplier r2; prime 2147483647
+[      4 s] parity 0: 35889 monomials of degree 24, 15591 of them (non-target) met by a row
+[      4 s] parity 0: 7397 rows (273197 non-zeros), 15602 columns (11 target columns), 4110 triangular pivot rows; dense block 3287 x 11492 = 0.14 GB in 32 bits
+[      4 s]   READ N=7397 r=15602 r1=4110 r2=11492 p=2147483647 nnz=273197 time 0
+[      4 s]   SCHUR 3287 x 11492 time 0
+[      5 s]   PROBE rank=7260 (triangular 4110, dense 3150 of 11492 columns, 3287 rows) target pivots 0 time 1
+[      5 s] RESULT parity 0: 35889 monomials of degree 24, dim I_N = 7260 (triangular 4110); K_N: dimension 0 of 11 target monomials (forms in ['k', 's'] times r2)
+[      5 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: none
+[      5 s] done
+
+real	0m4.751s
+user	0m5.654s
+sys	0m0.336s

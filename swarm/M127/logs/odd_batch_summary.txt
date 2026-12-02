@@ -1,0 +1,80 @@
+== P_line11_N21
+[      4 s] RESULT parity 1: 14344 monomials of degree 21, dim I_N = 2175 (triangular 1324); K_N: dimension 0 of 9 target monomials (forms in ['k', 's'] times r2)
+[      4 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m3.682s
+== P_line11_N23
+[      4 s] RESULT parity 1: 26595 monomials of degree 23, dim I_N = 4917 (triangular 2848); K_N: dimension 0 of 10 target monomials (forms in ['k', 's'] times r2)
+[      4 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m4.080s
+== P_line11_N25
+[      6 s] RESULT parity 1: 48161 monomials of degree 25, dim I_N = 10603 (triangular 5871); K_N: dimension 0 of 11 target monomials (forms in ['k', 's'] times r2)
+[      6 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m6.108s
+== P_line11_N27
+[     16 s] RESULT parity 1: 85374 monomials of degree 27, dim I_N = 21954 (triangular 11672); K_N: dimension 0 of 12 target monomials (forms in ['k', 's'] times r2)
+[     16 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m15.:00s
+== P_line01_N21
+[      3 s] RESULT parity 1: 14344 monomials of degree 21, dim I_N = 2175 (triangular 1324); K_N: dimension 0 of 9 target monomials (forms in ['k', 's'] times r2)
+[      3 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m3.588s
+== P_line01_N23
+[      4 s] RESULT parity 1: 26595 monomials of degree 23, dim I_N = 4917 (triangular 2848); K_N: dimension 0 of 10 target monomials (forms in ['k', 's'] times r2)
+[      4 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m3.992s
+== P_line01_N25
+[      6 s] RESULT parity 1: 48161 monomials of degree 25, dim I_N = 10603 (triangular 5871); K_N: dimension 0 of 11 target monomials (forms in ['k', 's'] times r2)
+[      6 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m5.693s
+== P_line01_N27
+[     15 s] RESULT parity 1: 85374 monomials of degree 27, dim I_N = 21954 (triangular 11672); K_N: dimension 0 of 12 target monomials (forms in ['k', 's'] times r2)
+[     15 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m14.990s
+== P_model_allt0_line01_N21
+[      2 s] RESULT parity 1: 1362 monomials of degree 21, dim I_N = 427 (triangular 226); K_N: dimension 0 of 9 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m1.818s
+== P_model_allt0_line01_N23
+[      2 s] RESULT parity 1: 2236 monomials of degree 23, dim I_N = 841 (triangular 420); K_N: dimension 0 of 10 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m1.853s
+== P_model_allt0_line01_N25
+[      2 s] RESULT parity 1: 3598 monomials of degree 25, dim I_N = 1581 (triangular 754); K_N: dimension 0 of 11 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m1.924s
+== P_model_allt0_univ_N27
+[      8 s] RESULT parity 1: 26273 monomials of degree 27, dim I_N = 10504 (triangular 5116); K_N: dimension 0 of 156 target monomials (forms in ['k', 'b', 'g'] times r2)
+[      8 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m7.688s
+== P_model_allt0_univ_N29
+[     28 s] RESULT parity 1: 42204 monomials of degree 29, dim I_N = 19209 (triangular 9056); K_N: dimension 80 of 182 target monomials (forms in ['k', 'b', 'g'] times r2)
+[     28 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^5*b^1*g^14, k^5*b^2*g^13, k^5*b^3*g^12, k^5*b^4*g^11, k^5*b^5*g^10, k^5*b^6*g^9, k^5*b^7*g^8, k^5*b^8*g^7, k^5*b^9*g^6, k^5*b^10*g^5, k^5*b^11*g^4, k^5*b^12*g^3, k^5*b^13*g^2, k^5*b^14*g^1, k^6*g^13, k^6*b^1*g^12, k^6*b^2*g^11, k^6*b^3*g^10, k^6*b^4*g^9, k^6*
+real	0m28.359s
+== P_model_allt0_univ_N31
+[    115 s] RESULT parity 1: 66659 monomials of degree 31, dim I_N = 32997 (triangular 15601); K_N: dimension 100 of 210 target monomials (forms in ['k', 'b', 'g'] times r2)
+[    115 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^5*b^1*g^16, k^5*b^2*g^15, k^5*b^3*g^14, k^5*b^4*g^13, k^5*b^5*g^12, k^5*b^6*g^11, k^5*b^7*g^10, k^5*b^8*g^9, k^5*b^9*g^8, k^5*b^10*g^7, k^5*b^11*g^6, k^5*b^12*g^5, k^5*b^13*g^4, k^5*b^14*g^3, k^5*b^15*g^2, k^5*b^16*g^1, k^6*g^15, k^6*b^1*g^14, k^6*b^2*g^13, k
+real	1m54.897s
+== P_model_t23_line01_N23
+[      2 s] RESULT parity 1: 3788 monomials of degree 23, dim I_N = 1093 (triangular 576); K_N: dimension 0 of 10 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m1.830s
+== P_model_t23_line01_N25
+[      2 s] RESULT parity 1: 6377 monomials of degree 25, dim I_N = 2155 (triangular 1088); K_N: dimension 0 of 11 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m1.962s
+== P_model_t23_line01_N27
+[      2 s] RESULT parity 1: 10532 monomials of degree 27, dim I_N = 4064 (triangular 1989); K_N: dimension 5 of 12 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^6*s^11, k^7*s^9, k^8*s^7, k^9*s^5, k^10*s^3
+real	0m2.334s
+== P_model_t23_line01_N29
+[      4 s] RESULT parity 1: 17093 monomials of degree 29, dim I_N = 7283 (triangular 3536); K_N: dimension 6 of 13 target monomials (forms in ['k', 's'] times r2)
+[      4 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^6*s^13, k^7*s^11, k^8*s^9, k^9*s^7, k^10*s^5, k^11*s^3
+real	0m3.949s
+== P_model_t23_univ_N29
+[     42 s] RESULT parity 1: 75796 monomials of degree 29, dim I_N = 27215 (triangular 13479); K_N: dimension 0 of 182 target monomials (forms in ['k', 'b', 'g'] times r2)
+[     42 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m41.966s
+== P_univ_N25
+[     28 s] RESULT parity 1: 180322 monomials of degree 25, dim I_N = 32026 (triangular 18577); K_N: dimension 0 of 132 target monomials (forms in ['k', 'b', 'g'] times r2)
+[     28 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m28.050s

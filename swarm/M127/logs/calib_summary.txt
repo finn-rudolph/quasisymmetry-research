@@ -1,0 +1,119 @@
+== D_model_allt0_line01_N13
+parity 0: 1203 rows (36946 non-zeros), 1866 columns (6 target columns), 575 triangular pivot rows; dense block 628 x 1291 = 0.00 GB in 32 bits
+[      2 s]   PROBE rank=1124 (triangular 575, dense 549 of 1291 columns, 628 rows) target pivots 0 time 0
+parity 0: 2233 monomials of degree 13, dim I_N = 1124 (triangular 575); K_N: dimension 0 of 6 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: none
+parity 1: 1190 rows (36018 non-zeros), 1846 columns (6 target columns), 575 triangular pivot rows; dense block 615 x 1271 = 0.00 GB in 32 bits
+[      2 s]   PROBE rank=1118 (triangular 575, dense 543 of 1271 columns, 615 rows) target pivots 0 time 0
+parity 1: 2240 monomials of degree 13, dim I_N = 1118 (triangular 575); K_N: dimension 0 of 6 target monomials (forms in ['k', 's'] times r2)
+parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m1.915s
+== D_model_allt0_line01_N14
+parity 0: 2154 rows (70131 non-zeros), 3039 columns (7 target columns), 984 triangular pivot rows; dense block 1170 x 2055 = 0.01 GB in 32 bits
+[      2 s]   PROBE rank=1935 (triangular 984, dense 951 of 2055 columns, 1170 rows) target pivots 5 time 0
+parity 0: 3494 monomials of degree 14, dim I_N = 1935 (triangular 984); K_N: dimension 5 of 7 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: k^2*s^10, k^4*s^8, k^6*s^6, k^8*s^4, k^10*s^2
+parity 1: 2166 rows (72187 non-zeros), 2917 columns (6 target columns), 978 triangular pivot rows; dense block 1188 x 1939 = 0.01 GB in 32 bits
+[      2 s]   PROBE rank=1941 (triangular 978, dense 963 of 1939 columns, 1188 rows) target pivots 4 time 0
+parity 1: 3484 monomials of degree 14, dim I_N = 1941 (triangular 978); K_N: dimension 4 of 6 target monomials (forms in ['k', 's'] times r2)
+parity 1: monomials mu with mu * r2 in the ideal: k^3*s^9, k^5*s^7, k^7*s^5, k^9*s^3
+real	0m2.184s
+== D_model_t23_line01_N14
+parity 0: 2443 rows (80227 non-zeros), 3956 columns (7 target columns), 1164 triangular pivot rows; dense block 1279 x 2792 = 0.01 GB in 32 bits
+[      2 s]   PROBE rank=2253 (triangular 1164, dense 1089 of 2792 columns, 1279 rows) target pivots 0 time 0
+parity 0: 4650 monomials of degree 14, dim I_N = 2253 (triangular 1164); K_N: dimension 0 of 7 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: none
+parity 1: 2450 rows (82288 non-zeros), 3782 columns (6 target columns), 1153 triangular pivot rows; dense block 1297 x 2629 = 0.01 GB in 32 bits
+[      2 s]   PROBE rank=2256 (triangular 1153, dense 1103 of 2629 columns, 1297 rows) target pivots 0 time 0
+parity 1: 4645 monomials of degree 14, dim I_N = 2256 (triangular 1153); K_N: dimension 0 of 6 target monomials (forms in ['k', 's'] times r2)
+parity 1: monomials mu with mu * r2 in the ideal: none
+real	0m2.339s
+== D_model_t23_line01_N15
+parity 0: 4391 rows (157590 non-zeros), 6331 columns (7 target columns), 1970 triangular pivot rows; dense block 2421 x 4361 = 0.04 GB in 32 bits
+[      2 s]   PROBE rank=3866 (triangular 1970, dense 1896 of 4361 columns, 2421 rows) target pivots 4 time 1
+parity 0: 7306 monomials of degree 15, dim I_N = 3866 (triangular 1970); K_N: dimension 4 of 7 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: k^3*s^10, k^5*s^8, k^7*s^6, k^9*s^4
+parity 1: 4369 rows (155960 non-zeros), 6088 columns (7 target columns), 1970 triangular pivot rows; dense block 2399 x 4118 = 0.04 GB in 32 bits
+[      3 s]   PROBE rank=3860 (triangular 1970, dense 1890 of 4118 columns, 2399 rows) target pivots 5 time 1
+parity 1: 7315 monomials of degree 15, dim I_N = 3860 (triangular 1970); K_N: dimension 5 of 7 target monomials (forms in ['k', 's'] times r2)
+parity 1: monomials mu with mu * r2 in the ideal: k^2*s^11, k^4*s^9, k^6*s^7, k^8*s^5, k^10*s^3
+real	0m3.508s
+== P_model_allt0_line01_N20
+parity 0: 305 rows (5606 non-zeros), 510 columns (9 target columns), 163 triangular pivot rows; dense block 142 x 347 = 0.00 GB in 32 bits
+[      2 s]   PROBE rank=300 (triangular 163, dense 137 of 347 columns, 142 rows) target pivots 0 time 0
+parity 0: 1054 monomials of degree 20, dim I_N = 300 (triangular 163); K_N: dimension 0 of 9 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: none
+real	0m1.799s
+== P_model_allt0_line01_N22
+parity 0: 623 rows (14028 non-zeros), 917 columns (10 target columns), 310 triangular pivot rows; dense block 313 x 607 = 0.00 GB in 32 bits
+[      2 s]   PROBE rank=606 (triangular 310, dense 296 of 607 columns, 313 rows) target pivots 0 time 0
+parity 0: 1750 monomials of degree 22, dim I_N = 606 (triangular 310); K_N: dimension 0 of 10 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: none
+real	0m1.825s
+== P_model_allt0_line01_N24
+parity 0: 1212 rows (30651 non-zeros), 1610 columns (11 target columns), 566 triangular pivot rows; dense block 646 x 1044 = 0.00 GB in 32 bits
+[      2 s]   PROBE rank=1160 (triangular 566, dense 594 of 1044 columns, 646 rows) target pivots 0 time 0
+parity 0: 2844 monomials of degree 24, dim I_N = 1160 (triangular 566); K_N: dimension 0 of 11 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: none
+real	0m1.834s
+== P_model_allt0_line01_N26
+parity 0: 2276 rows (63956 non-zeros), 2738 columns (12 target columns), 1000 triangular pivot rows; dense block 1276 x 1738 = 0.01 GB in 32 bits
+[      2 s]   PROBE rank=2102 (triangular 1000, dense 1102 of 1738 columns, 1276 rows) target pivots 6 time 0
+parity 0: 4533 monomials of degree 26, dim I_N = 2102 (triangular 1000); K_N: dimension 6 of 12 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: k^5*s^12, k^6*s^10, k^7*s^8, k^8*s^6, k^9*s^4, k^10*s^2
+real	0m1.967s
+== P_model_t23_line01_N24
+parity 0: 1600 rows (37807 non-zeros), 2431 columns (11 target columns), 798 triangular pivot rows; dense block 802 x 1633 = 0.00 GB in 32 bits
+[      2 s]   PROBE rank=1546 (triangular 798, dense 748 of 1633 columns, 802 rows) target pivots 0 time 0
+parity 0: 4927 monomials of degree 24, dim I_N = 1546 (triangular 798); K_N: dimension 0 of 11 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: none
+real	0m1.934s
+== P_model_t23_line01_N26
+parity 0: 3131 rows (82330 non-zeros), 4369 columns (12 target columns), 1479 triangular pivot rows; dense block 1652 x 2890 = 0.02 GB in 32 bits
+[      2 s]   PROBE rank=2974 (triangular 1479, dense 1495 of 2890 columns, 1652 rows) target pivots 0 time 0
+parity 0: 8216 monomials of degree 26, dim I_N = 2974 (triangular 1479); K_N: dimension 0 of 12 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: none
+real	0m2.133s
+== P_model_t23_line01_N28
+parity 0: 5948 rows (173524 non-zeros), 7638 columns (13 target columns), 2663 triangular pivot rows; dense block 3285 x 4975 = 0.06 GB in 32 bits
+[      3 s]   PROBE rank=5457 (triangular 2663, dense 2794 of 4975 columns, 3285 rows) target pivots 5 time 1
+parity 0: 13448 monomials of degree 28, dim I_N = 5457 (triangular 2663); K_N: dimension 5 of 13 target monomials (forms in ['k', 's'] times r2)
+parity 0: monomials mu with mu * r2 in the ideal: k^6*s^12, k^7*s^10, k^8*s^8, k^9*s^6, k^10*s^4
+real	0m2.931s
+== D_model_allt0_univ_N17
+parity 0: 25736 rows (2494923 non-zeros), 32130 columns (64 target columns), 10687 triangular pivot rows; dense block 15049 x 21443 = 1.20 GB in 32 bits
+parity 1: 25609 rows (2449212 non-zeros), 32312 columns (72 target columns), 10726 triangular pivot rows; dense block 14883 x 21586 = 1.20 GB in 32 bits
+== D_model_t23_univ_N18
+parity 0: 52245 rows (5296069 non-zeros), 69614 columns (81 target columns), 21892 triangular pivot rows; dense block 30353 x 47722 = 5.40 GB in 32 bits
+parity 1: 52381 rows (5343474 non-zeros), 69822 columns (72 target columns), 21860 triangular pivot rows; dense block 30521 x 47962 = 5.45 GB in 32 bits
+== D_line11_N18
+parity 0: 44264 rows (4137539 non-zeros), 65999 columns (9 target columns), 18878 triangular pivot rows; dense block 25386 x 47121 = 4.46 GB in 32 bits
+parity 1: 44320 rows (4151502 non-zeros), 65546 columns (8 target columns), 18881 triangular pivot rows; dense block 25439 x 46665 = 4.42 GB in 32 bits
+== D_univ_N18
+parity 1: 99026 rows (19032632 non-zeros), 173428 columns (72 target columns), 44499 triangular pivot rows; dense block 54527 x 128929 = 26.19 GB in 32 bits
+== D_univ_N19
+parity 1: 175507 rows (36252941 non-zeros), 280411 columns (90 target columns), 75906 triangular pivot rows; dense block 99601 x 204505 = 75.88 GB in 32 bits
+== D_univ_N20
+parity 1: 306507 rows (68407084 non-zeros), 446810 columns (90 target columns), 127268 triangular pivot rows; dense block 179239 x 319542 = 213.36 GB in 32 bits
+== D_univ_N21
+parity 1: 525173 rows (124745291 non-zeros), 702704 columns (110 target columns), 210252 triangular pivot rows; dense block 314921 x 492452 = 577.73 GB in 32 bits
+== P_line11_N29
+parity 1: 45981 rows (2478449 non-zeros), 76793 columns (13 target columns), 22488 triangular pivot rows; dense block 23493 x 54305 = 4.75 GB in 32 bits
+== P_line11_N30
+parity 0: 64676 rows (3708482 non-zeros), 103424 columns (14 target columns), 30881 triangular pivot rows; dense block 33795 x 72543 = 9.13 GB in 32 bits
+== P_univ_N26
+parity 0: 48322 rows (3773113 non-zeros), 107274 columns (144 target columns), 26891 triangular pivot rows; dense block 21431 x 80383 = 6.42 GB in 32 bits
+== P_univ_N27
+parity 1: 71034 rows (6062755 non-zeros), 150196 columns (156 target columns), 38563 triangular pivot rows; dense block 32471 x 111633 = 13.50 GB in 32 bits
+== P_univ_N28
+parity 0: 103478 rows (9604132 non-zeros), 208578 columns (169 target columns), 54825 triangular pivot rows; dense block 48653 x 153753 = 27.87 GB in 32 bits
+== P_univ_N29
+parity 1: 149459 rows (15024326 non-zeros), 287584 columns (182 target columns), 77313 triangular pivot rows; dense block 72146 x 210271 = 56.51 GB in 32 bits
+== P_univ_N30
+parity 0: 214135 rows (23196252 non-zeros), 393785 columns (196 target columns), 108194 triangular pivot rows; dense block 105941 x 285591 = 112.71 GB in 32 bits
+== P_univ_N31
+parity 1: 304483 rows (35408284 non-zeros), 535651 columns (210 target columns), 150327 triangular pivot rows; dense block 154156 x 385324 = 221.28 GB in 32 bits
+== P_univ_N32
+parity 0: 429854 rows (53453830 non-zeros), 724254 columns (225 target columns), 207449 triangular pivot rows; dense block 222405 x 516805 = 428.18 GB in 32 bits
+== P_univ_N33
+parity 1: 602732 rows (79862608 non-zeros), 973401 columns (240 target columns), 284444 triangular pivot rows; dense block 318288 x 688957 = 816.91 GB in 32 bits

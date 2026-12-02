@@ -1,0 +1,19 @@
+[      2 s] zero ('t2j1', 't3j1', 't4j1', 't5j1', 't6j1'); grading P (weights {'b2': 5, 'b3': 7, 'b4': 9, 'b5': 11, 'i2': 3, 'i3': 5, 'i4': 7, 'i5': 9, 'i6': 11, 'r3': 6, 'r4': 8, 'r5': 10, 'r6': 12, 'r2': 4, 's': 1, 'k': 2}); 0:1; system raw29.json (sha256 48762baaeebabbfb..): 16 variables, 29 generators of degrees [8, 10, 10, 13, 14, 14, 14, 15, 16, 16, 17, 18, 18, 18, 18, 18, 18, 19, 19, 19, 20, 21, 22, 22, 22, 22, 22, 22, 24]; degree 26; multiplier r2; prime 2147483647
+[      2 s] parity 0: 4533 monomials of degree 26, 2726 of them (non-target) met by a row
+[      2 s] parity 0: 2276 rows (63956 non-zeros), 2738 columns (12 target columns), 1000 triangular pivot rows; dense block 1276 x 1738 = 0.01 GB in 32 bits
+[      2 s]   READ N=2276 r=2738 r1=1000 r2=1738 p=2147483647 nnz=63956 time 0
+[      2 s]   SCHUR 1276 x 1738 time 0
+[      2 s]   PROBE rank=2102 (triangular 1000, dense 1102 of 1738 columns, 1276 rows) target pivots 6 time 0
+[      2 s] RESULT parity 0: 4533 monomials of degree 26, dim I_N = 2102 (triangular 1000); K_N: dimension 6 of 12 target monomials (forms in ['k', 's'] times r2)
+[      2 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: k^5*s^12, k^6*s^10, k^7*s^8, k^8*s^6, k^9*s^4, k^10*s^2
+[      2 s]   form: 1*k^5*s^12
+[      2 s]   form: 1*k^6*s^10
+[      2 s]   form: 1*k^7*s^8
+[      2 s]   form: 1*k^8*s^6
+[      2 s]   form: 1*k^9*s^4
+[      2 s]   form: 1*k^10*s^2
+[      2 s] done
+
+real	0m1.967s
+user	0m1.905s
+sys	0m0.115s
