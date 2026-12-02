@@ -23,7 +23,9 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
   result for (N): X60's sign theorem near non-circular spherical curves (no field bounds).
 - **Cluster** (ssh back 1 Dec 21:4x; watcher restarted by this session as a background task, restart after every
   exit): CERT21D 31130767 RUNNING (25 h 52 of 48 h at 21:45). UNIVPURE7 timed out (no answer), CONES 65521 = 65519
-  (9/10 UNIT, M60 OOM): OUT rows 21:49; referee addendum for both CONES jobs running (Opus xhigh, cores 14-15).
+  (9/10 UNIT, M60 OOM): OUT rows 21:49; referee addendum done (88a1b9d: nine planes UNIT at two primes, CLAIM;
+  for the next merge). Optional resubmission (the user decides; the referee does not recommend it): cone_M60 in the
+  chart h = 41, two jobs (one per prime), 32 cores, 380G, 12 h; one line in gen_cones.sh (addendum Section 4).
 - Tooling: `swarm/sw run` takes SW_CORES and SW_THREADS (42c5f71). Suggest to the user a line in `rules/REFEREE.md`
   (theirs): referees run with `SW_CORES=<their cores>`.
 - M127 (Opus xhigh Agent, cores 16-19, about 2 h, from 21:5x; the user): M120's weights vs M123's grading; on its end: a
@@ -38,7 +40,8 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
 - UNIVPURE7 (30972319): second engine for degree 19; ranks must match LUCERT18/19. A referee addendum is due for
   ILINE6 (REFCHK2 passed): batch with CERT21D.
 - CONES 65521 (31055221): when it ends, an OUT row, then one referee addendum for both CONES jobs.
-- FAILED and not resubmitted (the user decides): FAMILIES chart_h1, five LINES, PLANE2. The local checkpoint
+- FAILED and not resubmitted (the user decides; low value off the jet route): FAMILIES chart_h1 (needs about 1.5 TB),
+  five LINES, PLANE2. The local checkpoint
   `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB) is superseded; deleting it needs the user.
 
 ## For R13's close (sent to the merge agent)
