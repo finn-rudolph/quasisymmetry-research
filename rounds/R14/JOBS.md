@@ -30,3 +30,4 @@ report).
 | 12-02 13:20 | M132/C29t | REQ | - | twisted-chart census p=29 (the F_p-orbits without a k=1 point; expect 0); command in cluster/README.md 'Twisted charts' (swarm/M132/cluster/README.md) |
 | 12-02 13:20 | M132/C41t | REQ | - | twisted-chart census p=41 (expect 0); command in cluster/README.md 'Twisted charts' (swarm/M132/cluster/README.md) |
 | 12-02 13:20 | M132/C37t | REQ | - | twisted-chart census p=37 (secondary; expect 0) (swarm/M132/cluster/README.md) |
+| 12-02 13:24 | M132/C29t, M132/C41t, M132/C37t | SUB | 31361193; 31361197, 31361199; 31361200 | As requested (swarm/M132/cluster/README.md, Twisted charts): the same three censuses with TWIST=1 (the F_p-orbits without a k = 1 point), same resources (C29t 128G 4 h; C41t two halves 256G 12 h; C37t 192G 12 h; 32 cores, mit_preemptable), from the checkout at baa680d (TWIST committed). Expected: 0 survivors in every twisted chart; any survivor is a new candidate. |
