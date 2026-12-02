@@ -120,3 +120,21 @@ D = 2, 3, 4. A `[1]` at D = 4 leaves only non-Killing points over isolated const
 the census and a top-rung run with the helical points guarded (guard 378254065877 omF^2 - 2889266257719 omF +
 5509756883844) would then remain. A non-unit `rab` at both primes is a non-Killing family over a constant set of
 codimension D: run `main` exactly and read it out. Over 12 h: use the checkpointing driver.
+
+## C53, C53t, C61, C61t: the census at p = 53, 61 with the fast phase 1 (FAST=1)
+
+`census_slice.py --fast` solves N_2 (degree <= 2 in l_GG) for l_GG instead of enumerating l_GG, and evaluates N_4, N_6
+and the Killing conditions at the roots; slices run over the p^4 points (h_F, h_FF, omega_F, l_FF). Check on the
+workstation: p = 13 in 2 slices gives exactly the full census (340,186 survivors after N_2+N_4+N_6, 24,336 Killing all
+surviving, 130 non-Killing after N_12, failures 116/10/2 at 14/16/18, the 2 helical survivors); p = 29, one slice of
+1/1000: phase 1 3.6 s instead of 22 s, Killing control 0 s instead of 15 s. Estimated: p = 53 about 70 core-hours per
+chart, p = 61 about 200.
+
+```bash
+mkdir -p ../out/M132/C53 ../out/M132/C53t && for T in "" t; do sbatch -p mit_preemptable -c 32 --mem=256G -t 12:00:00 -J M132c53$T -o ../out/M132/C53$T/slurm.out swarm/ORCH/cluster/shell_job.sbatch M132 "FAST=1 CHUNK=128 ${T:+TWIST=1} bash swarm/M132/cluster/census.sh 53 64 0 63 ../out/M132/C53$T 32"; done
+mkdir -p ../out/M132/C61 ../out/M132/C61t && for T in "" t; do for h in 0 1; do sbatch -p mit_preemptable -c 32 --mem=256G -t 12:00:00 -J M132c61${T}_$h -o ../out/M132/C61$T/slurm_$h.out swarm/ORCH/cluster/shell_job.sbatch M132 "FAST=1 CHUNK=128 ${T:+TWIST=1} bash swarm/M132/cluster/census.sh 61 128 $((64*h)) $((64*h+63)) ../out/M132/C61$T 32"; done; done
+```
+
+Expected: all Killing points survive (control) in every run. C53: exactly 2 non-Killing survivors to order 30, helical
+(the sigma- conjugate; gam^2 is a square mod 53 there); C53t: exactly 2, helical (sigma+). C61, C61t: 0 (D is a
+non-residue mod 61). Anything else is a new candidate.
