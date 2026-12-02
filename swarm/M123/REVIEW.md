@@ -1,4 +1,4 @@
-Last updated 2026-11-30 10:45 by the referee of M123 (Claude Opus 5.5)
+Last updated 2026-12-01 22:10 by M123's cluster-result referee (Claude Opus 5.5): addendum CONES at the end
 
 # M123 REVIEW: (AX)(i) at stage 10 on whole lines and rays, by exact family certificates
 
@@ -413,3 +413,270 @@ All from the repository root; `R=swarm/M123/scratch/review/res/full_residuals.tx
 | `affcert.py $R e 1 1 1 e 22 swarm/M123/scratch/review/regen/ray111_D22.cert --threads 8 --weights 4,3,2,2,1,1 --solve --s32 --batch 400` (SW_MEM_GB=5): sha256 9cdf50c6.., bit-identical to the lane's | 1210 s, 8 cores | `review/logs/regen_ray111_D22.txt` |
 | `PY=.venv/bin/python bash swarm/M123/review/direct_points.sh swarm/M123/scratch/review/direct` (in `sw run`): 14 points, all `RESULT unit ideal (exact certificate)` | 4 min | `review/logs/direct_points.txt` |
 | Cluster: REFCHK (31074269, checkout 141a1d7c), `bash swarm/M123/review/refcheck_lines.sh 36s <sha> 't^5' 3m12s <sha> 't^5' 3m7s <sha> 't^5' 1m2s <sha> 't^5'`: four `REFCHECK OK`, exit 0 | 23.5 min, 2 cores, peak 9.2 GB (job) | `rounds/R13/cluster_out/M123_REFCHK/REFCHK_31074269.txt` |
+
+## Addendum 2026-12-01: CONES at 65519 (31055222) and 65521 (31055221) (cluster-result check)
+
+The CONES request (`cluster/README.md`, CONES; result.md Section 8) arrived after the review. I check both jobs
+together, as `rules/REFEREE.md` ("Checking a cluster result") asks. OUT rows: `rounds/R13/JOBS.md`, 11-30 19:38 (65519)
+and 12-01 21:49 (65521). Stripped logs (in git): `rounds/R13/cluster_out/M123_CONES/p65519_31055222.txt` and
+`CONES_31055221.txt`.
+My scripts: `review/cones_export.sh`, `review/cones_m60_chart.py`, `review/cones_degrees.py`. Logs:
+`review/logs/cones_*.txt`. Work files:
+`scratch/review/cones/` (not in git). Every run went through `swarm/sw run M123` on cores 14-15, under 3 GB.
+
+### Short answer
+
+- **The cluster solved the inputs the README specifies, and the answers are read correctly.** The lane's generator and
+  the referee's own exporter each reproduce all 20 inputs (ten planes, two primes) byte for byte. The checkout is the
+  pinned one, and both msolve builds passed the master suite.
+- **Meaning of the nine UNIT answers.** Take nine planes Pi through the origin: h0 = s0, g0 = -2h0, g0 = 2h0, g0 = -4h0,
+  3g0 = -7h0, 2h0 = 3s0, 2g0 = -7s0, s0 = -2h0 and v = g0 - 4h0 + 4s0 = 0.
+  - Mod 65519 and, separately, mod 65521, M119's ten stage-10 numerators have no common zero at any point of Pi with
+    h0 g0 s0 != 0. Jets over the algebraic closure of F_p are included.
+  - On the first eight planes, this covers all of D_ell ∩ Pi, which is a non-empty open cone of Pi. The ninth plane,
+    v = 0, is the boundary of D_ell.
+  - **CLAIM (two primes), relative to M119's presentation.** Nothing becomes exact.
+- **Effect on M123's plane claims (verdict 6).**
+  - The plane h0 = s0 gets its second prime from 65519. The 65521 run repeated FAMILIES' input at the same prime, so
+    it adds no evidence.
+  - The plane h0 = 1 stays at one prime: PLANE2 never ran.
+  - There are eight new planes, at two primes each.
+  - Three of M60's four lines [1de2d8ff] now lie in planes decided at two primes. (3, -7, s0) was already exact.
+- **cone_M60 has no answer at either prime.** This is the plane 41 s0 = 81 h0 + 23 g0 through M60's general line. The
+  run was killed at its 380 GiB reservation in F4 degree 22. The general line (3+5t, -7+2t, 2+11t) keeps the evidence it
+  had before. It is the only one of M60's four lines that is not in a decided plane.
+- **Resubmission.** Nothing here gates the project's present direction, which since 30 Nov is off the jet route, so I
+  do not recommend one. If the user wants M60's plane anyway, it should be rerun in another chart of the same plane,
+  (41, 41a, 81+23a, c), where h is constant. That family has exactly cone_v0's degrees in a, and cone_v0 finished in
+  188 GB. Expected cost: two jobs of 32 cores and 380G, about 3-6 h each (Section 5).
+- **The scratch-quota incident** of 30 Nov (10:49-19:40) overlapped both jobs. It left no trace on these answers
+  (Section 1).
+
+### 1. The checks
+
+**Input.**
+- The generator, targets and flags are the README's:
+  - the generator is `gen_cones.sh ../out/M123/CONES/in_p<p> <p>`;
+  - the ten targets come in the README's order;
+  - gen_solve ran with `-t 30000 -l 44`, so msolve ran with `-t 32 -g 1 -l 44 -v 2`;
+  - each job had 32 cores, 380G and 48 h.
+
+  The orchestrator added only a `mkdir -p`, with one input directory per prime as the README writes it.
+- Each job regenerated M119's residuals and checked sha256 f75c7748.. (`OK`).
+- The ten input hashes at 65521 in the log equal the README's (cec7636e.., aec7b1fc.., 0b407fd8.., beef5cab..,
+  0bf7c692.., 0028d7f9.., 01d3d41f.., 6eca5d88.., 30ed724e.., fe2a84ea..). The README lists no hashes for 65519; the two
+  regenerations below cover them.
+- **The lane's generator**, rerun on the workstation at HEAD (`gen_cones.sh` at both primes, 66 s each), writes the same
+  20 files: **20 of 20 sha256 equal** to the logs' `out:` lines (`review/logs/cones_regen_inputs.txt`).
+- **The referee's exporter**, `review/export_ms.py`, has its own residual parser and grading and shares no code with
+  `param_system.py`. Followed by `qslib.msolve reweight --guards 4`, it writes the same 20 files: **20 of 20 equal**
+  (`review/cones_export.sh`, 87 s; `review/logs/cones_export.txt`). That each family covers its plane is checked
+  separately in Section 2.
+- gen_solve hashes each target again when it solves it. For all 20, the prefix and the size equal the generator's,
+  and lint passes.
+
+**Code.**
+- Both logs name checkout e704d7f9 at restart 0 (neither job restarted). This is the pinned worktree of the SUB row of
+  11-30 04:16.
+- The relevant code is unchanged from e704d7f to HEAD, so the workstation reruns used the code that ran. `git diff
+  e704d7f HEAD` is empty on `gen_cones.sh`, `param_system.py`, `gen_residuals.sh`, `swarm/M119/review/gen_full.py` and
+  `qslib/`.
+- The two binaries are 0.11.0+dev builds of master commit 0ae16f24, and both have a pass of the master suite in
+  `qslib/msolve_passes.jsonl`:
+  - `msolve-master-spr` ran 65519 on node3007;
+  - `msolve-master-znver4` ran 65521 on node4701. FAMILIES' cone_hs at 65521 (31049916) used this build too.
+
+**Reading.**
+- All 18 answers read `answer: UNIT (1 elements, mode g1)`, and three things confirm each one:
+  - the answer file (204 bytes, 209 for v0) has `#field characteristic: <p>`, the expected variables
+    (`zg0, zg1[, zg2], A, B, C, Y, Z, a, c`), `#length of basis: 1 element` and `[1]:`;
+  - msolve's own log ends with `Grobner basis has a single element` and `No solution`;
+  - each of these lines occurs exactly 9 times per log.
+- Neither the probabilistic linear algebra nor the guard weight can produce a false `[1]`:
+  - `-l 44` is probabilistic, but at a prime in (2^15, 2^16) a `[1]` is sound (`qslib/README.md`; `Run.probabilistic`),
+    and both primes are in that range;
+  - guard weight 4 (z -> z^4) leaves `[1]` unchanged (`qslib/README.md`, "Weighted inputs").
+- cone_M60, at both primes, has no answer:
+  - the log reads `rc=-9`, `NO ANSWER (killed by signal 9)`, and the answer file has 0 bytes;
+  - Slurm reports an `oom_kill`, with MaxRSS 398459528 kB, which is exactly the 380 GiB reservation.
+- **The quota incident left no trace on these answers.**
+  - Per the NOTE row of 11-30 19:40, the scratch quota was full from about 10:49 to 19:40. It stopped FAMILIES
+    chart_h1 at 65521, five LINES jobs and PLANE2.
+  - The 65519 job (10:51-18:51) ran entirely inside that window. The 65521 job's generator and its first target
+    (cone_hs) ended by about 10:44, before it. Its next eight targets (g2h to 2g7s, 10:44-21:41) ran wholly or partly
+    inside it.
+  - Neither log shows a write error.
+  - A failed write can only truncate or empty a file. It cannot produce a complete `[1]` answer file together with
+    msolve's own `single element` line.
+  - The inputs that were solved have the regenerated hashes.
+  - cone_M60 was killed by the memory limit, not by the quota.
+
+### 2. What the nine UNIT answers mean
+
+Notation as in the Verdicts: P^_i(w; h, g, s, eps), with N_i = P^_i(.; h, g, s, 1), quasi-homogeneous (verdict 4,
+ACCEPTED). Let (h0, g0, s0) be a point of Pi with h0 g0 s0 != 0, and lam the scaling of the table below.
+- Scaling by lam sends (h0, g0, s0, 1) to a family point (L(a), c) with c = lam^2 != 0. The guards are non-zero there.
+- It sends a common zero w of the N_i at the point to the common zero lam^nu w of the P^_i at the family point.
+- So a unit ideal on the family excludes every such point. No square root is needed in this direction, so the argument
+  holds over the algebraic closure of F_p as well as over C.
+
+I checked the scaling, the plane equation and the guard translation for each family by hand and at sample points.
+D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([6394de0d]) is a cone, so D_ell ∩ Pi is an open cone of Pi.
+
+| plane Pi | family (h, g, s, eps); guards | lam | graph lines in Pi | D_ell ∩ Pi | 65519: time, peak | 65521: time, peak |
+|---|---|---|---|---|---|---|
+| h = s | (1, a, 1, c); a, c | 1/h0 | (1, g0, 1) (M119) | all of Pi off g0 h0 = 0 | 270 s, 32.2 GB | 580 s, 32.2 GB |
+| g = -2h | (1, -2, a, c); a, c | 1/h0 | (1, -2, s0) [0ffe66e9] | h0 (2s0 - 3h0) < 0 | 179 s, 18.9 GB | 398 s, 19.5 GB |
+| g = 2h | (1, 2, a, c); a, c | 1/h0 | (3, 6, s0) [7773d0ac] | h0 (2s0 - h0) > 0 | 187 s, 19.5 GB | 411 s, 19.5 GB |
+| g = -4h | (1, -4, a, c); a, c | 1/h0 | (3, -12, s0) [7773d0ac] | h0 (s0 - 2h0) < 0 | 194 s, 22.2 GB | 411 s, 22.2 GB |
+| 3g = -7h | (3, -7, a, c); a, c | 3/h0 | (3, -7, s0) [1de2d8ff] | h0 (12s0 - 19h0) < 0 | 179 s, 19.6 GB | 400 s, 19.0 GB |
+| 2h = 3s | (3, a, 2, c); a, c | 3/h0 | (3, g0, 2) [1de2d8ff] | g0 (g0 - 2s0) > 0 | 251 s, 32.2 GB | 566 s, 32.1 GB |
+| 2g = -7s | (a, -7, 2, c); a, c | 2/s0 | (h0, -7, 2) [1de2d8ff] | s0 (s0 - 8h0) < 0 | 1 h 54, 206 GB | 4 h 35, 206 GB |
+| s = -2h | (1, a, -2, c); a, c | 1/h0 | M119's plane [f8db61a8] | g0 (g0 - 12h0) > 0 | 252 s, 32.2 GB | 581 s, 31.6 GB |
+| v = 0 | (1, 4-4a, a, c); 1-a, a, c | 1/h0 | M119's plane [f8db61a8] | empty (the boundary) | 2 h 47, 188 GB | 5 h 36, 186 GB |
+| 41s = 81h + 23g (M60) | (3+5a, -7+2a, 2+11a, c); 3+5a, -7+2a, 2+11a, c | 1/alpha (*) | (3+5t, -7+2t, 2+11t) [1de2d8ff] | contains (3, -7, 2) | killed, 2 h 54, 398 GB | killed, 7 h 31, 398 GB |
+
+(*) Write the point as alpha (3, -7, 2) + beta (5, 2, 11); then a = beta/alpha. This chart misses the ray through
+(5, 2, 11) (alpha = 0, a = infinity), which lies in h0 g0 s0 != 0. So even a `[1]` would have left that ray to a
+separate eps-line run.
+
+- **The statement.** For p = 65519 and for p = 65521, and for each of the nine UNIT planes Pi: the ideal mod p of the
+  ten numerators on the family, with the Rabinowitsch rows of its guards, is the unit ideal. So the N_i have no common
+  zero over the algebraic closure of F_p at any (w; h0, g0, s0) with (h0, g0, s0) in Pi and h0 g0 s0 != 0.
+  - Over C, this would give J_10 = {} on Pi off h0 g0 s0 = 0, complex jets included, relative to M119's presentation.
+  - **Grade: CLAIM (two primes).** A unit ideal mod p implies the unit ideal over Q except at finitely many primes,
+    namely those where every complex common zero has bad reduction. Two primes that agree make an error unlikely, but
+    do not exclude it.
+- **Scope.**
+  - On the seven planes on which h0 = 0 forces g0 s0 = 0 (h = s, g = -2h, g = 2h, g = -4h, 3g = -7h, 2h = 3s,
+    s = -2h), the family covers all of Pi off h0 g0 s0 = 0.
+  - On 2g = -7s, the family excludes the line h0 = 0, (0, -7u, 2u). There g0 v = -7u^2 < 0, so it lies outside D_ell.
+    Hence the family still covers all of D_ell ∩ Pi.
+  - On v = 0, the family excludes (0, -4u, u), which lies in the guard locus h0 = 0 [344bb284]. M119's residuals divide
+    by h, so no family in this presentation reaches it.
+  - D_ell ∩ Pi is non-empty for the first eight planes, for example (1, 5, 1), (1, -2, 1/2), (1, 2, 1), (1, -4, 1),
+    (3, -7, 1), (3, 6, 2), (1, -7, 2), (1, 13, -2). On h = s it is all of Pi off g0 h0 = 0.
+- **What it is not.**
+  - Planes are measure zero in D_ell, so no open set is decided, and Theorem 1's status [c288533e] does not change.
+  - The decisive mod-p run, FAMILIES chart_h1 (all of h0 g0 s0 != 0), has no answer (OUT 11-30 19:38).
+  - The cones were meant as cheap substitutes for it, not as a step toward D_ell.
+- **The two primes agree in detail**, which is consistent with generic primes. For each plane the largest F4 matrix
+  differs by under 1% between the primes, for example v0: 1.14M x 1.18M at both.
+
+### 3. Changes to the verdicts and to the graph
+
+- **Verdict 6** now reads:
+  - the plane h0 = s0: **CLAIM (two primes)**. 65521 comes from FAMILIES 31049916, repeated on the same input and build
+    type in CONES 31055221; 65519 comes from CONES 31055222;
+  - the plane h0 = 1: CLAIM (one prime), unchanged;
+  - **new verdict 6b**: the eight further planes of Section 2, each **CLAIM (two primes)**, relative to M119's
+    presentation.
+
+  The second prime is the same solver on the same presentation, so the grade stays CLAIM. One of two things would
+  raise it:
+  - an exact certificate on one plane (Next steps 2, lane A: never measured; the lane's estimate is a matrix of about
+    200k x 200k);
+  - a rank identity in the manner of Next steps 3, lane B.
+- **Proposed texts for the next round's graph merge.** The R13 merge, running now, has [ee476e90] "(AX)(i) on the
+  planes h0 = s0 and h0 = 1 (M123)" (open, CLAIM) in the working tree. That id is a hash of the statement, so if the
+  merge changes the title, the new id applies.
+  - **New fact, a part of (AX)(i) [73f54d5f], next to [ee476e90]:**
+    > **(AX)(i) at stage 10 on nine planes through the origin, mod two primes (M123).** Let Pi be one of the planes
+    > h0 = s0, g0 = -2h0, g0 = 2h0, g0 = -4h0, 3g0 = -7h0, 2h0 = 3s0, 2g0 = -7s0, s0 = -2h0 and g0 - 4h0 + 4s0 = 0. Let
+    > p be 65519 or 65521. Then M119's ten stage-10 numerators have no common zero mod p at any point of Pi with
+    > h0 g0 s0 != 0, jets over the algebraic closure of F_p included. On the first eight planes this covers all of
+    > D_ell ∩ Pi; the last plane is the boundary v = 0 of D_ell.
+    > Evidence: [CLAIM | two primes] (M123 REVIEW, addendum 1 Dec).
+    > - msolve master, `-g 1 -l 44`, on two-parameter cone families (h, g, s, eps) = (linear forms in a, c), with
+    >   guards at weight 4.
+    > - Each family covers its plane through the quasi-homogeneity of M119's numerators (eps of weight 2).
+    > - Cost per plane: 3-10 min and 19-32 GB, except 2g0 = -7s0 (2-5 h, 206 GB) and v = 0 (3-6 h, 188 GB).
+    > - The referee's own exporter reproduces all 20 inputs byte for byte.
+    > Open in this family: the plane 41 s0 = 81 h0 + 23 g0 through M60's general line (out of memory at 380 GiB,
+    > F4 degree 22, at both primes).
+    > Files: `rounds/R13/cluster_out/M123_CONES/`, `swarm/M123/lane/gen_cones.sh`,
+    > `swarm/M123/review/logs/cones_export.txt`.
+  - **[ee476e90]:** "The plane h0 = s0 is at two primes (65519: M123 CONES, job 31055222) and is one of the planes of
+    the new fact. The plane h0 = 1 is at 65521 only (PLANE2 did not run)."
+  - **[1de2d8ff]:** add an evidence line: "(3, g0, 2) lies in the plane 2h0 = 3s0, and (h0, -7, 2) in 2g0 = -7s0. Both
+    planes are decided at stage 10 mod 65519 and 65521 (M123 CONES), [CLAIM | two primes]." The fact stays partial:
+    the general line is not covered (Section 4).
+  - **[f8db61a8]** (M119: dense open subsets of s0 = -2h0, of v = 0 and of the line (1, g0, 1)): a Note: "Mod 65519
+    and 65521, these planes have no exceptional point off h0 g0 s0 = 0, and the line has none off g0 = 0, since it lies
+    in the plane h0 = s0 (M123 CONES and FAMILIES). Mod p, the dense open subsets are the whole sets. CLAIM."
+  - **[6394de0d]** (the scope D_ell; the strict-extremum variant needs v = 0): a Note: "(i) at stage 10 on v = 0 off
+    h0 g0 s0 = 0, mod two primes (M123 CONES). The line h0 = 0 of v = 0, (0, -4u, u), belongs to [344bb284]."
+  - **[73f54d5f], Notes:** "Planes at stage 10: ten are decided mod p (nine at two primes, h0 = 1 at one), none
+    exactly."
+  - [0ffe66e9] and [7773d0ac] are already proved exactly. Their planes add only mod-p statements: a Note at most.
+
+### 4. What cone_M60's failure leaves open
+
+- **The plane Pi_M60, 41 s0 = 81 h0 + 23 g0**, is spanned by (3, -7, 2) and (5, 2, 11), with normal (-81, -23, 41). It
+  has no answer at either prime.
+- The F4 profile is the same at both primes:
+  - the last complete degree is 21, with the largest matrix 2.53M x 2.75M;
+  - the job was killed in the degree-22 round: 3681 pairs, a matrix of 3.52M x 3.77M, and 6658 pairs left in the list
+    (down from about 65k).
+
+  This is a memory failure only. It is no sign of an exceptional point.
+- **What stays open: M60's general line (3+5t, -7+2t, 2+11t) of [1de2d8ff]**, with the evidence it had before.
+  - The lane's probe mod 2^31-1 found the guard product at D = 55, at one prime (result.md Section 2).
+  - LINES M60gen died on the quota and was not resubmitted.
+  - Its point (3, -7, 2), and the ray through it, are exact (verdict 1). That ray lies in four of the ten planes.
+- Nothing else depends on cone_M60. In particular, the other nine answers do not.
+
+### 5. Is anything worth resubmitting?
+
+- **For the project's present direction, no.** Since 30 Nov the user has moved (AX)(i) off the jet route. These planes
+  are measure zero, mod p, and gate no lane.
+  - A resubmission would add one plane, still CLAIM, and put the last of [1de2d8ff]'s four lines on a two-prime plane.
+  - The user decides.
+- **If the user wants it, do not rerun cone_M60 as it is.**
+  - In this chart h, g and s all depend on a, so each generator has its full weight rho_i as its degree in a (up to
+    28; the sum is 202, against v0's 148). There are four guards.
+  - It needs more than 380 GiB in degree 22, and may need higher degrees. My estimate is 0.8-1.5 TB and 8-24 h per
+    prime, with no guarantee of finishing.
+  - A 760G msolve crash wrote the 727 GB core dump of 30 Nov, so core dumps would have to be off (the wrapper of
+    fa40bf6).
+- **The cheaper form is the same plane in the chart h = 41: (41, 41a, 81+23a, c), guards a, 81+23a, c.**
+  - Scaling by 41/h0 sends every point of Pi_M60 with h0 g0 s0 != 0 there, with a = g0/h0. So the family covers all of
+    Pi_M60 off h0 g0 s0 = 0, including the ray through (5, 2, 11), at a = 2/5, which cone_M60's chart misses (Section
+    2, (*)). Like cone_M60 (through its guard 3+5a), it excludes h0 = 0.
+  - The family has cone_v0's shape: h constant, g and s linear in a, three guards. cone_v0 took 186-188 GB and
+    2 h 47 (spr) to 5 h 36 (znver4).
+  - Two workstation proxies support this, both on cores 14-15:
+    - **Degrees** (`review/cones_degrees.py`, `review/logs/cones_degrees.txt`, seconds).
+      - The ten generators of the h = 41 family have exactly cone_v0's degrees in a, (10, 9, 14, 13, 17, 14, 13, 19,
+        18, 21), sum 148, and 36273 terms against v0's 36061.
+      - cone_M60 has the full weights rho_i as degrees in a, sum 202, and 46315 terms.
+      - The cluster runs rank the same way: sum 97-100 (h = s, 3g = -7h) took 19-32 GB, 148 (v0) 188 GB, 173
+        (2g = -7s, where h = a) 206 GB, and 202 (cone_M60) was killed at 380 GiB.
+    - **The eps = 1 slices** (`review/cones_m60_chart.py`, `review/logs/cones_m60_chart.txt`): msolve `-g 1 -l 44`,
+      guards at weight 4, mod 65521, 2 threads.
+      - None of the three slices finishes under my 2.7 GB cap. The time to reach the cap is a rough measure of how fast
+        memory grows.
+      - v0's slice took 219 s (input 212 kB) and the h = 41 slice 214 s (214 kB).
+      - cone_M60's slice, which is M60's general line itself, took 88 s (278 kB).
+  - The input is one line in `gen_cones.sh`: `gen cone_M60h41 41 "41*a" "81+23*a" "a,81+23*a,c"`.
+  - **Cost: two jobs, one per prime, each 32 cores, 380G and 12 h on `mit_preemptable`.** I expect what cone_v0 took:
+    3-6 h and about 190 GB each, so about 200-400 core-hours in all. The two proxies make this likely, not certain.
+  - The ray through (5, 2, 11) needs no separate run in this chart.
+- PLANE2, the second prime of the plane h0 = 1 (500G, about 3-4 h), also never ran because of the quota. It has the
+  same low value now.
+- FAMILIES chart_h1 is the one result that would have mattered for (i) mod p. It is not part of CONES: it needs more
+  than 744 GB in F4 degree 19, which means a 1.5 TB node.
+
+### Reproduction (this addendum)
+
+All runs from the repository root, in `SW_CORES=14-15 swarm/sw run M123` (3 GB), with `PY=.venv/bin/python` and
+`R=swarm/M123/scratch/review/res/full_residuals.txt` (sha256 f75c7748..).
+
+| Run | Time | Log |
+|---|---|---|
+| `bash swarm/M123/lane/gen_cones.sh swarm/M123/scratch/review/cones/in_p<p> <p>` for p = 65521 and 65519 (the lane's generator): 20 of 20 hashes equal to the logs' | 66 s per prime | `review/logs/cones_regen_inputs.txt` |
+| `bash swarm/M123/review/cones_export.sh $R swarm/M123/scratch/review/cones/referee` (the referee's exporter, then reweight to 4): `cones_export: 20 of 20 equal` | 87 s | `review/logs/cones_export.txt` |
+| `grep -c` in both CONES logs: `single element`, `No solution`, `[1]:`, `length of basis: 1` are 9 each; no write error | seconds | terminal |
+| `git diff e704d7f HEAD` on the generator, the exporter of M119 and `qslib/`: empty | seconds | terminal |
+| `swarm/M123/review/cones_m60_chart.py $R swarm/M123/scratch/review/cones/m60chart 2 900` (eps = 1 slices of v0, M60 in the chart h = 41, and M60 in the original chart; mod 65521, `-g 1 -l 44`, guards at weight 4, 2 threads): all three stopped at the 2.7 GB cap | 219 s, 214 s, 88 s | `review/logs/cones_m60_chart.txt` |
+| `swarm/M123/review/cones_degrees.py $R` (terms and degrees in a and c of six cone families) | seconds | `review/logs/cones_degrees.txt` |

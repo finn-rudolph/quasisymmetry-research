@@ -1,0 +1,26 @@
+wrote full_residuals.txt; shifts [(-3, -2, -1), (-2, -2, -1), (-5, -3, -2), (-4, -3, -2), (-5, -4, -2), (-5, -3, -2), (-4, -3, -2), (-7, -4, -3), (-6, -4, -3), (-7, -5, -3)]
+swarm/M123/scratch/review/cones/in_p65521/m119/full_residuals.txt: OK
+out: swarm/M123/scratch/review/cones/in_p65521/cone_hs_p65521_zg4.ms sha256 cec7636e72cd9e4fb9e09bc3d7970d6ab499b2b5fdd53f7c74a39ce652a892ec (12 polynomials, 361317 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_g2h_p65521_zg4.ms sha256 aec7b1fc66e03526208b728699c3a4a6a94298c1a7543210bd5db085d63c8f94 (12 polynomials, 363972 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_g2hp_p65521_zg4.ms sha256 0b407fd89028adbe6f550c230b81e5f6c4fa36ed7e053caa7ffe5bc77f420145 (12 polynomials, 357968 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_g4h_p65521_zg4.ms sha256 beef5cabc4c2198bc605085e11b6ad52fd97b7ae81d769cf653823f01aec9116 (12 polynomials, 364315 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_3g7h_p65521_zg4.ms sha256 0bf7c692fb305613ff3caa9c295cd710c1bee51d9d955de7304e9954bcbbbbda (12 polynomials, 366520 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_2h3s_p65521_zg4.ms sha256 0028d7f987df66c003b4b2e19fdb461d3106ee72a28e4530fbbedd4e24b86cba (12 polynomials, 362953 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_2g7s_p65521_zg4.ms sha256 30ed724e6d467da3d4e6b4a72930d7aa8c873e69caa048214aa2e1e34489050d (12 polynomials, 559820 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_s2h_p65521_zg4.ms sha256 01d3d41f28fb48cf507d8af86cbad334a1c83b9734f9393e8b3e475fdd2496db (12 polynomials, 361131 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_v0_p65521_zg4.ms sha256 6eca5d88000ef157b777e694717a4cd7059a8afe5b55edabe6ffa709741b14d4 (13 polynomials, 625433 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65521/cone_M60_p65521_zg4.ms sha256 fe2a84ea4596f87704a99746528351e92f092e197caa2ebb1b4a3d1f964d719f (14 polynomials, 799465 bytes; lint OK)
+prime 65521 rc 0 seconds 66
+wrote full_residuals.txt; shifts [(-3, -2, -1), (-2, -2, -1), (-5, -3, -2), (-4, -3, -2), (-5, -4, -2), (-5, -3, -2), (-4, -3, -2), (-7, -4, -3), (-6, -4, -3), (-7, -5, -3)]
+swarm/M123/scratch/review/cones/in_p65519/m119/full_residuals.txt: OK
+out: swarm/M123/scratch/review/cones/in_p65519/cone_hs_p65519_zg4.ms sha256 aeb75bf6897f7cefe152e7a632dea1242a0f6f73f31b7a7578a475e5289e50ae (12 polynomials, 361567 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_g2h_p65519_zg4.ms sha256 7625366239d3077e38c51dd53002b3cd63d97074772f97a2474dbd1e8969c2ad (12 polynomials, 364224 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_g2hp_p65519_zg4.ms sha256 6fc1756b510a943608171ba6abc2625923380197a09b06766f3fde0a6f55168e (12 polynomials, 358267 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_g4h_p65519_zg4.ms sha256 56ac76a94575d2bad8f349743c589a4248e8c7371709b6134c23a39237c98361 (12 polynomials, 364790 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_3g7h_p65519_zg4.ms sha256 3c87babfbb75976b9b53ddf70fc9244d0256edfe5a4d9f2ca355ca2ad95135b1 (12 polynomials, 366550 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_2h3s_p65519_zg4.ms sha256 1ac1ff7f0d68b2d88230abe2be7a0ec8f0d854f05eb832a05264b78fe50b9387 (12 polynomials, 362982 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_2g7s_p65519_zg4.ms sha256 a2ce426db3ef175a293196ba33631b2b9dfd684411696f2ef9b596a6b475021c (12 polynomials, 560048 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_s2h_p65519_zg4.ms sha256 3ab7f7d1a06a96b692ae187dd93cdc8a894bc612786ce3dcfaab5bd9b9f5ea76 (12 polynomials, 361365 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_v0_p65519_zg4.ms sha256 e58dd4904bc0e700687c85f721876b7cc54cbd21fe7b7d740182eae370ee5c00 (13 polynomials, 626149 bytes; lint OK)
+out: swarm/M123/scratch/review/cones/in_p65519/cone_M60_p65519_zg4.ms sha256 4364ea0d65666895e762f1da53d42867fcd9f6f7f9781b7bdcee1ccfd683a398 (14 polynomials, 799519 bytes; lint OK)
+prime 65519 rc 0 seconds 67
