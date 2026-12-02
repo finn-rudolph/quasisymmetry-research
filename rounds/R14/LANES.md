@@ -12,8 +12,8 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim: not yet agreed with the 
   ILINE6 and UNIVPURE7 addenda (`swarm/ORCH/WORKING_MEM.md`, cluster section).
 - For the next graph merge (refereed after ed99654): `swarm/X64/REVIEW.md` (a new fact, notes for da2ce361),
   `swarm/X65/REVIEW.md`, `swarm/M127/REVIEW.md` (notes for dde531f1, 7be14893), M123's CONES addendum (88a1b9d).
-- Cluster, for the user to decide: Job S (stellarator-symmetric (R4), `swarm/X64/REVIEW.md`), cone_M60 in the chart
-  h = 41 (M123's CONES addendum, Section 4). Not to be submitted: PLINE, PUNIV (`swarm/M127/REVIEW.md`).
+- Cluster: Job S prepared by M128 (the user, 2 Dec; submission needs the user). Not submitted (the user, 2 Dec): cone_M60
+  in the chart h = 41; PLINE, PUNIV (`swarm/M127/REVIEW.md`).
 - R13 close follow-ups: INDEX.md entry for M123's large certificates; `statements/AX.dictionary.md` (M119); old facts
   citing the deleted knowledge base.
 
@@ -25,10 +25,11 @@ At most three lines, each removed when its lane is launched or dropped (`rules/O
 
 ## Lanes
 
-Next free IDs: M128 (Claude), X66 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M129 (Claude), X66 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| M128 | Job S of X64's referee: package the stellarator-symmetric (R4) at one symmetric constant point, W free, (4 unknowns on the fixed set Fix) as a cluster request: msolve inputs at 2 primes x 2 points, read-out (Killing points only?), workstation smoke test with the positive control; register with sw ask, do not submit | In the repository, workstation only; Opus xhigh (Agent); cores 0-7, 6 GB; brief by the orchestrator (the user chose it, 2 Dec, no brief writer) | 2 Dec 07:26, about 1 h (stop by 1.5 h) | RUNNING |

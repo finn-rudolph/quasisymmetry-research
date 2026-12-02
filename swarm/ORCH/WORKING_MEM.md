@@ -13,15 +13,15 @@ close (ed99654). Its aim is not yet agreed with the user.
   and planar curves passing a closure-moment test (X65, stellarator-symmetric example); (R4) open (X64; the decisive
   W-free test is beyond a 1 TB node). The frontier: (N) with abs(W) bounded away from 0, which nothing touches yet.
 - **For the next merge** (refereed after ed99654): X64, X65, M127 reviews, M123's CONES addendum (R14 LANES, open items).
-- **Cluster decisions for the user:** Job S (X64 review: stellarator-symmetric (R4), msolve, 2 primes x 2 points,
-  64-256 GB, <= 24 h); cone_M60 in the chart h = 41 (two jobs, 32 cores, 380G, 12 h; M123 CONES addendum Section 4).
+- **Cluster (the user, 2 Dec):** Job S (X64 review) prepared by M128 (cores 0-7, about 1 h; then the user approves the submission); cone_M60 skipped. Job S: msolve, 2 primes x 2 points,
+  64-256 GB, <= 24 h.
   Do not submit PLINE or PUNIV (M127's referee). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
 - `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
 - **Watcher:** background task befsx3ty7 (restarted at R14's opening); restart after every exit.
 - Tooling (2 Dec): `swarm/sw` refuses a non-integer SW_MEM_GB and warns about a "|" inside a LANES cell (it made R13's
   X63-X65 rows look live); the collect hint says git add -f for ignored evidence. Suggest to the user a line in
   `rules/REFEREE.md` (theirs): referees run with `SW_CORES=<their cores>`.
-- Next free IDs: M128, X66.
+- Next free IDs: M129, X66.
 
 ## Cluster jobs of M120 and M123
 
