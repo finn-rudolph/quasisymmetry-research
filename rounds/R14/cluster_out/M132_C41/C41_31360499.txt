@@ -1,0 +1,29 @@
+cluster_out.py copy of job 31360499 (request M132/C41), 12-02 16:42 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31360499|M132c41_1|mit_preemptable|COMPLETED|0:0|02:53:31|12:00:00|2026-12-02T13:19:21|2026-12-02T16:12:52|0|node3608|32|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C41/slurm_1.out
+31360499.batch|batch||COMPLETED|0:0|02:53:31||2026-12-02T13:19:21|2026-12-02T16:12:52||node3608|32||117130.50M||
+31360499.extern|extern||COMPLETED|0:0|02:53:31||2026-12-02T13:19:21|2026-12-02T16:12:52||node3608|32||||
+
+== Slurm log slurm_1.out (1275 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C41/slurm_1.out
+host node3608 job 31360499 restart 0 start 2026-12-02T13:19:23-05:00 checkout 4175828d: CHUNK=2048 bash swarm/M132/cluster/census.sh 41 128 64 127 ../out/M132/C41 32
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+  built N_2: 502 terms (84 MB)
+  built N_4: 1881 terms (88 MB)
+  built N_6: 5703 terms (108 MB)
+  built N_8: 14969 terms (178 MB)
+  built N_10: 35445 terms (347 MB)
+  built N_12: 76925 terms (688 MB)
+prepared ../out/M132/C41/polys_p41_K12.pkl
+slices present: 81 of 128 (INCOMPLETE: missing [1, 3, 4, 5, 7, 8, 14, 16, 18, 21, 22, 23, 24, 25, 26, 32, 33, 34, 35, 36])
+p = 41: Killing grid points 1695312, all survive N_2..N_12: True
+  after N2+N4+N6           survivors     71500116  Killing    1695312  non-Killing   69804804
+  after N8                 survivors      3398540  Killing    1695312  non-Killing    1703228
+  after N10                survivors      1736960  Killing    1695312  non-Killing      41648
+  after N12                survivors      1696286  Killing    1695312  non-Killing        974
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 954, '16': 20}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 0
+of which NOT helical: 0
+rc=0 end 2026-12-02T16:12:52-05:00
+
