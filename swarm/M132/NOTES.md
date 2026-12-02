@@ -1,4 +1,4 @@
-STATUS 14:02 | URGENT (exact, unrefereed): (R4)/(R4_sigma) 'all Killing' is FALSE over R: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric solution over Q(sqrt D), all orders proved (result.md Theorem A); its axis is a HELIX (tau=(51/14)gam) and g/K has a tan pole at s~2.97: cannot close. Helical solutions of the general (R4) at ALL constants = its 2 conjugate orbits (exact). Census p=13,17 both charts: nothing else; rung 1 [1]. PITFALL: k=1 census chart misses twisted orbits | now: waiting for cluster C29/C37/C41(+t), R2 | next: fold results into result.md
+STATUS 14:30 | PAUSED for cluster (C29t, C37, C37t, C41, C41t, C53, C53t, C61, C61t, R2) | URGENT (exact, unrefereed): (R4)/(R4_sigma) 'all Killing' FALSE over R: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric solution over Q(sqrt D), all orders proved (result.md Thm A); axis a HELIX (tau=(51/14)gam), tan pole at s~2.97, loop identity violated: cannot close. Helical solutions of general (R4) at ALL constants = its 2 conjugate orbits (exact). Census p=13,17 (both charts), 29: nothing else; rung 1 [1]. PITFALL: k=1 census chart misses twisted orbits | lane time used 1h53m of 4h
 # M132 notes
 
 Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me, reused by import).
@@ -115,3 +115,18 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
   twisted chart too; tested: the sigma- point lifts in the twisted chart at p = 13), `lane/algdep.py`, `lane/orbit_ideal.py`.
 - Referee: re-derive the level-<=4 equations independently of M126/X64 and re-check Theorem A (result.md).
 - Open: (R4_sigma^hel) at all constants; the Q = 0 stratum at both symmetry points.
+
+## RESUME HERE (paused 14:30; lane time used: 1 h 53 min of 4 h)
+Waiting for: C29t, C37, C37t, C41 (2 jobs), C41t (2 jobs) [brute census], C53, C53t, C61 (2), C61t (2) [fast census],
+R2 (rung 2, both primes). Logs will be in rounds/R14/cluster_out/M132_<REQ>/ (merge lines at the end of slurm.out).
+What each answer changes:
+- Census: expected 0 non-Killing survivors to order 30 everywhere except C41 (exactly 4, helical), C53 (2, helical),
+  C53t (2, helical). Killing control must be True. If so: add the primes to result.md items 9 and "The critic's test"
+  (census then covers p = 13, 17, 29, 37, 41, 53, 61 in both charts). If any non-helical survivor appears: it is a
+  candidate against (R4_sigma^hel) -- lift it (`NEWTON_P=p [NEWTON_TWIST=1] newton.py 256 40 g b rho c1..c5`),
+  recognise (`algdep.py` on the lift json), structure (`orbit_ideal.py`, adapt pick_prime/point to the new point),
+  and put it in the status line at once. If C41 shows fewer than 4: check the reduction table (NOTES item 9).
+- R2: [1] at both primes -> rung 2 excludes non-Killing components of constant-codimension <= 2; record time and
+  memory; if R2 took < 6 h, ask for R3 (README "R2, R3, R4"); else record the cost and stop the ladder there.
+  Non-unit at both primes -> a non-Killing family over a codimension-2 constant set: run `main` exactly (g2) and read.
+Then: finish result.md (update items 9, 10, critic's test, unfinished runs), sync, hand back.
