@@ -14,6 +14,9 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim: not yet agreed with the 
   `swarm/X65/REVIEW.md`, `swarm/M127/REVIEW.md` (notes for dde531f1, 7be14893), M123's CONES addendum (88a1b9d).
 - Cluster: Job S prepared by M128 (the user, 2 Dec; submission needs the user). Not submitted (the user, 2 Dec): cone_M60
   in the chart h = 41; PLINE, PUNIV (`swarm/M127/REVIEW.md`).
+- Strategy panel (the user, 2 Dec 07:4x): astra, fable and opus at max effort write independent proposals for where the
+  project goes next into `rounds/R14/strategy/{astra,fable,opus}.md` (brief: `rounds/R14/strategy/BRIEF.md`; they read
+  the user's `rounds/R14/critic.md`). Not lanes: no IDs, no referee.
 - R13 close follow-ups: INDEX.md entry for M123's large certificates; `statements/AX.dictionary.md` (M119); old facts
   citing the deleted knowledge base.
 
