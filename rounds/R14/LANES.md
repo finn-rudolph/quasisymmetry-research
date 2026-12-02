@@ -30,13 +30,14 @@ At most three lines, each removed when its lane is launched or dropped (`rules/O
 
 ## Lanes
 
-Next free IDs: M135 (Claude), X72 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M135 (Claude), X73 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| X72 | Exploration: how can functional-analytic tools be useful for the main questions, pressure and vacuum? | Independent (`~/Code/lanes/X72/`), astra (gpt-6.2-astra) ultra; cores 8-11, 2 GB; no brief writer (the user): the question as the brief, `PROBLEM_STATEMENT.md` attached | 2 Dec 12:47, 4 h | RUNNING |
 | M132 | Stellarator-symmetric (R4) at all constants and all W: first the brief writer's unrefereed non-Killing candidate mod 13 (char 0, why all orders vanish, reality, h_F), then the census at more primes and the all-constants decision | In the repository; Opus xhigh (Agent); cores 4-7, 3 GB; cluster (submitted at once); brief writer (Opus) | 2 Dec 12:37, 4 h | RUNNING |
 | X71 | Pressure near-axis hierarchy to its first overdetermined level (panel: fable P3) | Planned: astra xhigh, cores 8-11, 2 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: answered by the first test (`swarm/X71/BRIEF_NOTES.md`): first overdetermined level 4 as in vacuum, one profile constant per level, separants as in vacuum; but with pressure level 4 does not force Killing (M23 Thm 6, X31: non-Killing families die at level 6), so the lane would exclude nothing |
 | M133 | Stellarator-symmetric pressure class (panel: opus P2) | Planned: Fable xhigh, cores 12-15, 2 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec (`swarm/M133/BRIEF_NOTES.md`): obstruction counts done (M100, X46); a full-domain (AX_p) run infeasible by the records; the footing of Theorem A_p is referee-sized (2-3 h) |
