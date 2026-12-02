@@ -106,3 +106,12 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
 25. **C29 done (cluster, 26 min, 75 GB):** p = 29, k = 1 chart, 64 slices: 659,344 Killing points (= 28^2 29^2) all
     survive N_2..N_12; non-Killing after N_12: 850 (model 784); Hurwitz: 816 fail at 14, 30 at 16, 4 at 18;
     NO non-Killing survivor to order 30 (expected: D is a non-residue mod 29). `rounds/R14/cluster_out/M132_C29/`.
+
+## Next steps (for a successor; 14:10)
+- Fold in the cluster results as they come (`swarm/sw jobs M132`; logs in rounds/R14/cluster_out/M132_*):
+  C29t, C37, C37t, C41, C41t (brute force, k = 1 / twisted), C53, C53t, C61, C61t (fast), R2 (rung 2), then decide
+  R3/R4 (cluster/README.md "R2, R3, R4"; R5 the top, conditional). Expected answers are in the README.
+- Any non-Killing survivor of all orders: `lane/newton.py` (pass the 8 start values mod 13 -- the script is
+  hard-wired to p = 13; generalise p), `lane/algdep.py`, `lane/orbit_ideal.py` (structure in minutes).
+- Referee: re-derive the level-<=4 equations independently of M126/X64 and re-check Theorem A (result.md).
+- Open: (R4_sigma^hel) at all constants; the Q = 0 stratum at both symmetry points.
