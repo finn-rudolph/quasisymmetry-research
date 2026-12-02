@@ -9,13 +9,12 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
 - **Direction (the user, 30 Nov-1 Dec):** off the Taylor/jet route for (AX)(i); geometric and global arguments,
   "geometry and beauty", no patchwork. Lanes at most about 4 h (memory: lane-time-limit). Independent astra-ultra lanes
   with short briefs; referees start at once without asking; lanes only with the user.
-- **Round close in progress** (`rules/ORCH.md`, A round's life): graph-merge agent (Opus xhigh, cores 12-13; given the
-  "For R13's close" notes below by message) and record agent (`rounds/R13/RESULTS.md`, cores 14-15), side by side.
-  Next: the record's referee (`rules/close/RECORD_REFEREE.md`), then the drafter applies its corrections; review diffs
-  (`swarm/sw facts check`), commit; push needs the user (auto-mode denies pushes); then
-  `swarm/ORCH/open_round.sh 14`, which carries X64, X65 and the cluster jobs over.
-- **Write-up agent** (Opus xhigh, cores 16-19): `reports/geometric.tex`, the geometric partial results (M126, X59-X63)
-  with referee grades; guide.tex untouched.
+- **Round 13 closed: ed99654** (graph 248 -> 392 facts; RESULTS.md, RESULTS_REVIEW.md, STATUS.md). Still to do:
+  record the X64/X65 referee results in R13's LANES rows, then `swarm/ORCH/open_round.sh 14 ed99654` (carries M127,
+  CERT21D), restart the watcher, commit; the push needs the user. Follow-ups from the close: INDEX.md large files
+  (M123's certificates), `statements/AX.dictionary.md` (M119), old facts citing the deleted knowledge base; for the
+  user: facts.py bracket titles, `check` vs open + exact covers, README level propagation, the footing rule.
+- `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
 - **Running lanes:** X64 (cores 0-7, until 23:28; M126's (R4): finite type of levels <= 4 at W != 0, mod p, 1-h gate)
   and X65 (cores 8-11, until 23:28; where positivity enters). Briefs by the orchestrator. On each end: collect, referee.
 - **The geometric route so far (1 Dec):** degenerate-axis route closed by all referees (X59, X62 solved a_F = a_G = 0;
