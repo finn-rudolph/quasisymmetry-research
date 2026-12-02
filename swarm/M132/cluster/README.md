@@ -96,17 +96,27 @@ hypersurface of constants (then the lane or a referee runs `main` exactly and re
 (d = 2: one more unknown, K = 14, degrees about 36): not measured; by Job S -> rung 1 scaling, expect one to two
 orders of magnitude more.
 
-## R2: ladder rung 2 (secondary; after R1 shows the cost of rung 1)
+## R2, R3, R4: ladder rungs 2, 3, 4 (R1 took 84-121 s and 4 GB: submit R2 now; R3, R4 after R2)
 
-The same as R1 on a random integer 2-plane of constants (`gen_rung.py --d 2 --seed 7`, K = 14: unknowns gam, bet,
-rho, t1, t2; N_14 has 43,673 terms, degree 36). Inputs 2.7 MB each, so the job generates them
-(`cluster/rung2.sh`, about 3 min and 1.5 GB) and checks them against `cluster/SHA256SUMS_rung2.txt`.
+`cluster/rung.sh D P OUTDIR`: the same as R1 on a random integer D-plane of constants (seed 7), K = 2D + 10:
+unknowns gam, bet, rho, t1..tD (D + 3 in all), N_2..N_K. The job generates the inputs (R2: 2.7 MB each, sha256 in
+`cluster/SHA256SUMS_rung2.txt`, checked; R3, R4: generated only on the node, sha256 printed in the log). R2 sizes:
+N_14 has 43,673 terms, degree 36. The symbolic prolongation needs about 1.5 GB at K = 14 and more than 3 GB at 16
+(killed on the workstation); 18 is not measured (expect 10-30 GB).
 
 ```bash
-mkdir -p ../out/M132/R2 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M132r2_$P -o ../out/M132/R2/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M132 "bash swarm/M132/cluster/rung2.sh $P ../out/M132/R2/p$P"; done
+# R2 (now)
+mkdir -p ../out/M132/R2 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M132r2_$P -o ../out/M132/R2/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M132 "bash swarm/M132/cluster/rung.sh 2 $P ../out/M132/R2/p$P"; done
+# R3 (after R2 finishes; if R2 took over 6 h, ask the lane or the orchestrator's judgement first)
+mkdir -p ../out/M132/R3 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M132r3_$P -o ../out/M132/R3/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M132 "bash swarm/M132/cluster/rung.sh 3 $P ../out/M132/R3/p$P"; done
+# R4 (after R3)
+mkdir -p ../out/M132/R4 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=760G -t 48:00:00 -J M132r4_$P -o ../out/M132/R4/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M132 "bash swarm/M132/cluster/rung.sh 4 $P ../out/M132/R4/p$P"; done
 ```
 
-Expected: controls agree; `rab` `[1]` at both primes = no non-Killing component of V whose image in constant space
-(k = 1 chart) has codimension <= 2. Submit only if R1 finishes in well under its limit: rung 2 is likely one to two
-orders of magnitude above rung 1 (a run stopped by a limit is no answer). Over 12 h it should use the checkpointing
-driver.
+**Expected answers and meaning.** Controls: `kill` and `ctl` give the same leading ideal. `rab` `[1]` at both primes
+at rung D = no non-Killing component of V whose image in the 5-dimensional constant space (k = 1 chart) has
+codimension <= D (CLAIM). The helical points (codimension 5) stay invisible up to D = 4, so `[1]` is expected at
+D = 2, 3, 4. A `[1]` at D = 4 leaves only non-Killing points over isolated constant values (like the helical ones):
+the census and a top-rung run with the helical points guarded (guard 378254065877 omF^2 - 2889266257719 omF +
+5509756883844) would then remain. A non-unit `rab` at both primes is a non-Killing family over a constant set of
+codimension D: run `main` exactly and read it out. Over 12 h: use the checkpointing driver.

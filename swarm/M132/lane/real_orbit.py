@@ -71,7 +71,7 @@ def run(rho_shift=0.0):
     x0 = np.array([1, 1, I * float(gam), -I * float(gam), I * float(bet), -I * float(bet),
                    float(pt['rho']) + rho_shift, float(pt['rho']) + rho_shift, 0], dtype=complex)
     y0 = np.concatenate([x0.real, x0.imag])
-    ss = np.linspace(0, SMAX, 1201)
+    ss = np.linspace(0, SMAX, 26)
     sol = solve_ivp(rhs, (0, SMAX), y0, t_eval=ss, args=(c,), method='DOP853', rtol=1e-13, atol=1e-15)
     xs = sol.y[:9] + 1j * sol.y[9:]
     XI = np.array([xi(xs[:, i], c) for i in range(xs.shape[1])])
@@ -89,8 +89,14 @@ for shift in (0.0, 1e-3):
     print('  |Q|: min %.6g max %.6g ; J: min %.6g max %.6g (imag %.2g)' % (abs(xs[4]).min(), abs(xs[4]).max(),
           xs[8].real.min(), xs[8].real.max(), abs(xs[8].imag).max()))
     if shift == 0.0:
-        np.save(HERE / 'scratch_orbit.npy', np.vstack([t, xs]))
-        for i in range(0, len(t), 100):
+        Cc = float(pt['hF'] + gam ** 2 - 4 * bet * gam)
+        tau = float(gam - 2 * bet)
+        xcl = -np.sqrt(-Cc) * np.tan(np.sqrt(-Cc) * t)
+        xnum = (xs[2] / xs[0]).real
+        print('  closed form check: max |Re(g/K) - (-sqrt(-C) tan(sqrt(-C) s))| = %.3g; max |K - e^{i tau s}| = %.3g; '
+              'max |Im(g/K) - gam| = %.3g' % (abs(xnum - xcl).max(), abs(xs[0] - np.exp(1j * tau * t)).max(),
+                                             abs((xs[2] / xs[0]).imag - float(gam)).max()))
+        for i in range(0, len(t), 5):
             print('   s=%6.2f |K|=%.6f argK=%+.4f |g|=%.6f |Q|=%.6f argQ=%+.4f Q1=%.5f%+.5fi J=%+.6f Xi=%.10f' % (
                 t[i], abs(K[i]), np.angle(K[i]), abs(xs[2][i]), abs(xs[4][i]), np.angle(xs[4][i]),
                 xs[6][i].real, xs[6][i].imag, xs[8][i].real, XI[i].real))

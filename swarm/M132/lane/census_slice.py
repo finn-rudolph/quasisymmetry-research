@@ -48,6 +48,8 @@ ap.add_argument('--nslices', type=int, default=1)
 ap.add_argument('--out', default=None)
 ap.add_argument('--cache', default=None)
 ap.add_argument('--prepare', action='store_true')
+ap.add_argument('--fast', action='store_true', help='phase 1 solves N_2 for l_GG (degree <= 2) instead of enumerating '
+                'l_GG; slices then run over the p^4 points (hF, hFF, omF, lFF)')
 ap.add_argument('--twist', action='store_true', help='twisted chart: gam = sqrt(nu) g, bet = sqrt(nu) b (nu the least '
                 'non-square): the F_p-rational orbits that have no F_p-point with k = 1 (twist_test.py)')
 args = ap.parse_args()
@@ -181,6 +183,10 @@ print('p %d, K %d: polynomials ready in %.1f s; terms %s; KC terms %s' % (
 F = np.array([(g, b, r) for g in range(1, p) for b in range(1, p) for r in range(p)], dtype=np.int64)
 nF, nC = len(F), p ** 5
 LO, HI = args.slice * nC // args.nslices, (args.slice + 1) * nC // args.nslices
+if args.fast:
+    n4 = p ** 4
+    LO4, HI4 = args.slice * n4 // args.nslices, (args.slice + 1) * n4 // args.nslices
+    LO, HI = LO4 * p, HI4 * p
 print('slice %d of %d: constant indices [%d, %d)' % (args.slice, args.nslices, LO, HI), flush=True)
 
 
@@ -237,12 +243,115 @@ kmats = [split2(f) for f in kcd]
 print('coefficient matrices: %s monomials in the constants; %.1f s' % ({k: len(mats[k][1]) for k in orders},
                                                                        time.time() - t1), flush=True)
 
+# fast phase 1: N_full[0] solved for l_GG (degree <= 2), the other full conditions evaluated at the roots
+SQRT = -np.ones(p, dtype=np.int64)
+for r_ in range(p):
+    if SQRT[r_ * r_ % p] < 0:
+        SQRT[r_ * r_ % p] = r_
+INV = np.array([0] + [pow(v, -1, p) for v in range(1, p)], dtype=np.int64)
+
+
+def split_lgg(poly):
+    by = defaultdict(dict)
+    for e, c in poly.items():
+        by[e[7]][e[:7] + (0,)] = c
+    out = {}
+    for k_, sub in by.items():
+        A_, al = split2(sub)
+        out[k_] = (A_.astype(np.float64), [a_[:4] for a_ in al])
+    return out
+
+
+def cmon4(alphas4, c4idx):
+    B = np.ones((len(alphas4), len(c4idx)), dtype=np.int64)
+    dg = [(c4idx // p ** (3 - j)) % p for j in range(4)]
+    for r_, a_ in enumerate(alphas4):
+        v = np.ones(len(c4idx), dtype=np.int64)
+        for j, e in enumerate(a_):
+            if e:
+                v = v * POWC[e][dg[j]] % p
+        B[r_] = v
+    return B
+
+
+def coeffs(spl, c4idx):
+    return {k_: (np.rint(A_ @ cmon4(al, c4idx).astype(np.float64)).astype(np.int64) % p) for k_, (A_, al) in spl.items()}
+
+
+def at_roots(C, pos, r):
+    tot = np.zeros(len(pos), dtype=np.int64)
+    for k_, M_ in C.items():
+        tot = (tot + M_.ravel()[pos] * pow_vec(r, k_)) % p
+    return tot
+
+
+def pow_vec(r, k_):
+    out = np.ones(len(r), dtype=np.int64)
+    for _ in range(k_):
+        out = out * r % p
+    return out
+
+
+if args.fast:
+    assert all(max(e[7] for e in eqs[k]) <= 2 for k in full[:1]), 'N_2 has l_GG-degree > 2'
+    SPL = {k: split_lgg(eqs[k]) for k in full}
+    KSPL = [split_lgg(f) for f in kcd]
+    surv_f, surv_c, kf_l, kc_l = [], [], [], []
+    counts_full = defaultdict(int)
+    nz_all = 0
+    t1 = time.time()
+    for start in range(LO4, HI4, args.chunk):
+        c4 = np.arange(start, min(HI4, start + args.chunk))
+        nch = len(c4)
+        C2 = coeffs(SPL[full[0]], c4)
+        a0, a1, a2 = (C2.get(k_, np.zeros((nF, nch), dtype=np.int64)) for k_ in (0, 1, 2))
+        del C2
+        pos_l, r_l = [], []
+        mq = a2 != 0
+        disc = (a1 * a1 - 4 * a0 * a2) % p
+        sq = SQRT[disc]
+        ok = mq & (sq >= 0)
+        inv2 = INV[(2 * a2) % p]
+        pos = np.flatnonzero(ok)
+        r1 = ((-a1.ravel()[pos] + sq.ravel()[pos]) * inv2.ravel()[pos]) % p
+        pos_l.append(pos); r_l.append(r1)
+        pos2 = np.flatnonzero(ok & (sq > 0))
+        r2 = ((-a1.ravel()[pos2] - sq.ravel()[pos2]) * inv2.ravel()[pos2]) % p
+        pos_l.append(pos2); r_l.append(r2)
+        ml = np.flatnonzero((~mq) & (a1 != 0))
+        pos_l.append(ml); r_l.append((-a0.ravel()[ml] * INV[a1.ravel()[ml]]) % p)
+        mz = np.flatnonzero((~mq) & (a1 == 0) & (a0 == 0))
+        nz_all += len(mz)
+        if len(mz):
+            pos_l.append(np.repeat(mz, p)); r_l.append(np.tile(np.arange(p, dtype=np.int64), len(mz)))
+        del a0, a1, a2, disc, sq, ok, inv2, mq
+        pos = np.concatenate(pos_l); r = np.concatenate(r_l)
+        counts_full[full[0]] += len(pos)
+        # positive control: Killing points among the roots of N_2
+        km = np.ones(len(pos), dtype=bool)
+        for spl in KSPL:
+            km &= at_roots(coeffs(spl, c4), pos, r) == 0
+        kp, kr = pos[km], r[km]
+        kf_l.append(kp // nch); kc_l.append(c4[kp % nch] * p + kr)
+        for k in full[1:]:
+            v = at_roots(coeffs(SPL[k], c4), pos, r)
+            keep = v == 0
+            pos, r = pos[keep], r[keep]
+            counts_full[k] += len(pos)
+        surv_f.append(pos // nch); surv_c.append(c4[pos % nch] * p + r)
+    surv_f = np.concatenate(surv_f) if surv_f else np.zeros(0, np.int64)
+    surv_c = np.concatenate(surv_c) if surv_c else np.zeros(0, np.int64)
+    print('fast phase 1 (%.1f s): candidates (roots of N_%d) and survivors after %s: %s; degenerate (N_%d = 0 for all '
+          'l_GG) grid points: %d' % (time.time() - t1, full[0], full, [counts_full[k] for k in full], full[0], nz_all),
+          flush=True)
+
 # phase 1: full grid for the first conditions, chunked over constant points
-MATSF = {k: mats[k][0].astype(np.float64) for k in full}
-surv_f, surv_c = [], []
-counts_full = defaultdict(int)
+MATSF = {k: mats[k][0].astype(np.float64) for k in (full if not args.fast else [])}
+if not args.fast:
+    surv_f, surv_c = [], []
+    counts_full = defaultdict(int)
 t1 = time.time()
-for start in range(LO, HI, args.chunk):
+for start in (range(LO, HI, args.chunk) if not args.fast else []):
     cidx = np.arange(start, min(HI, start + args.chunk))
     mask = None
     for j, k in enumerate(full):
@@ -254,7 +363,8 @@ for start in range(LO, HI, args.chunk):
         counts_full[k] += int(mask.sum())
     fi, ci = np.nonzero(mask)
     surv_f.append(fi); surv_c.append(cidx[ci])
-surv_f = np.concatenate(surv_f) if surv_f else np.zeros(0, np.int64); surv_c = np.concatenate(surv_c) if surv_c else np.zeros(0, np.int64)
+if not args.fast:
+    surv_f = np.concatenate(surv_f) if surv_f else np.zeros(0, np.int64); surv_c = np.concatenate(surv_c) if surv_c else np.zeros(0, np.int64)
 print('phase 1 (%.1f s): cumulative survivors after %s: %s' % (time.time() - t1, full,
                                                                 [counts_full[k] for k in full]), flush=True)
 
@@ -290,8 +400,8 @@ for k in rest:
 
 # positive control: the Killing grid points (all of them) and their survival
 t1 = time.time()
-kf, kc_ = [], []
-for start in range(LO, HI, args.chunk):
+kf, kc_ = ([], []) if not args.fast else (kf_l, kc_l)
+for start in (range(LO, HI, args.chunk) if not args.fast else []):
     cidx = np.arange(start, min(HI, start + args.chunk))
     mask = None
     for A_al in kmats:

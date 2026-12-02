@@ -1,0 +1,1 @@
+{"p": 29, "twist": 0, "K": 12, "hurwitz": 30, "slice": 0, "nslices": 1000, "lo": 0, "hi": 20503, "nF": 22736, "hist": [["after N2+N4+N6", 19656, 638], ["after N8", 1338, 638], ["after N10", 658, 638], ["after N12", 638, 638]], "killing_grid_points": 638, "killing_all_survive": true, "nonkilling_after_K": 0}
