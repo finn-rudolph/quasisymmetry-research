@@ -92,10 +92,10 @@ slices or sample points says nothing about isolated exceptional values (P* is on
 
 ## Setup
 
-- Agent: astra (gpt-6.2-astra), effort xhigh, in the repository (`swarm/ORCH/codex_lane.sh`). Rules:
+- Agent: astra (gpt-6.2-astra), effort max (the user, 2 Dec), in the repository (`swarm/ORCH/codex_lane.sh`). Rules:
   `rules/LANE.md`, `rules/COMMON.md`.
 - Cores 0-3 (`swarm/sw run X73 ...`). Memory 2 GB (`SW_MEM_GB=2`).
-- Time limit: 4 hours from the start (the orchestrator adds the start time below).
+- Time limit: 4 hours from the start: 2 Dec 16:38 (2 Dec).
 - The cluster is available through `swarm/sw ask` (`rules/LANE.md`).
 
 ## Reading
