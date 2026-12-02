@@ -1,4 +1,4 @@
-STATUS 13:15 | URGENT (exact + CLAIM, unrefereed): (R4_sigma) 'all Killing' is FALSE over R at special constants: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric level-4 point of V in Q(sqrt D) (all orders: exact helical-ansatz identities). Its axis is a HELIX (kappa=1, tau=(51/14)gam~0.032) and g/K has a pole at s~2.97, so it cannot close. Helical-ansatz system at ALL constants: exactly these 4 points (2 conjugate orbits; msolve char 0 + 2 primes) | now: cluster census p=29,41 request; result.md | next: restate (R4) with 'helical axis'
+STATUS 13:25 | URGENT (exact + CLAIM, unrefereed): (R4_sigma) 'all Killing' is FALSE over R: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric point of V over Q(sqrt D), all orders PROVED exactly (helical-ansatz identities); its axis is a HELIX (kappa=1, tau=(51/14)gam) and g/K has a pole at s~2.97: cannot close. Helical non-Killing solutions at ALL constants = its 2 conjugate orbits (msolve char 0 + 2 primes). PITFALL: the k=1 census misses ~half the F_p-orbits (twisted chart added; p=13 twisted finds the 2nd conjugate) | now: p=17 twisted census, write-up | next: rung-1 inputs? | cluster: C29, C41, C37 submitted; C29t, C41t, C37t requested
 # M132 notes
 
 Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me, reused by import).
@@ -36,3 +36,16 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
    These are exactly the candidate (sigma+-) and its sign images. C = 0 with x non-constant: unit ideal (2 primes).
    So: helical-axis non-Killing solutions (W, Q != 0) at all constants = the candidate's 2 Galois-conjugate orbits
    (CLAIM: char-0 msolve is evidence, not a certificate).
+8. Exact: rho = q1(0) and j(0) = 0 at the candidate, both conjugates (`helical_check_candidate.py`). With item 6 this
+   completes the all-orders proof: the Fix point is the ansatz state at x = 0; the ansatz curve is invariant; Xi_4 is
+   constant on it.
+9. `lane/census_slice.py` (sliced brief/census.py; int16 storage; `--twist`), `cluster/census.sh`,
+   `lane/census_merge.py`. Smoke test p = 13 in 4 slices = the brief's full census exactly.
+   **Pitfall found:** the k = 1 chart sees only the F_p-orbits with an F_p-point at k = 1; orbits with gam^2 a
+   non-square (times the dilation) are missed (about half). `lane/twist_test.py`: the sigma- conjugate at p = 13 is
+   such a point; it is F_13-rational after the complexified rotation 1/sqrt(nu) and dilation sqrt(nu):
+   state (1, nu, nu i g, -nu^2 i g, i b, -nu^2 i b, rho, nu^2 rho, 0), constants (nu hF, nu hFF, omF, lFF, lGG/nu).
+   Twisted census p = 13 (`scratch/c13t`, 4 slices): 24,336 Killing points all survive; 128 non-Killing after N_12;
+   2 survive to order 30, both helical = the sigma- conjugate (g, b, rho) = (1, 1, 5), c = (8, 0, 10, 4, 10).
+   So at p = 13 the non-Killing F_13-rational orbits of V (both charts) are exactly the two helical ones.
+10. Cluster: C29, C41 (2 jobs), C37 submitted 13:18 (k = 1 chart); C29t, C41t, C37t requested 13:20 (twisted).
