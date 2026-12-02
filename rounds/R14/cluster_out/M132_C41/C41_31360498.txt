@@ -1,0 +1,26 @@
+cluster_out.py copy of job 31360498 (request M132/C41), 12-02 18:04 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31360498|M132c41_0|mit_preemptable|COMPLETED|0:0|04:04:11|12:00:00|2026-12-02T13:54:12|2026-12-02T17:58:23|2|node4706|32|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C41/slurm_0.out
+31360498.batch|batch||COMPLETED|0:0|04:04:11||2026-12-02T13:54:12|2026-12-02T17:58:23||node4706|32||117394632K||
+31360498.extern|extern||COMPLETED|0:0|04:04:11||2026-12-02T13:54:12|2026-12-02T17:58:23||node4706|32||||
+
+== Slurm log slurm_0.out (1357 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C41/slurm_0.out
+host node4706 job 31360498 restart 2 start 2026-12-02T13:54:15-05:00 checkout 85c0d577: CHUNK=2048 bash swarm/M132/cluster/census.sh 41 128 0 63 ../out/M132/C41 32
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+slices present: 128 of 128
+p = 41: Killing grid points 2689600, all survive N_2..N_12: True
+  after N2+N4+N6           survivors    112991010  Killing    2689600  non-Killing  110301410
+  after N8                 survivors      5382978  Killing    2689600  non-Killing    2693378
+  after N10                survivors      2755470  Killing    2689600  non-Killing      65870
+  after N12                survivors      2691184  Killing    2689600  non-Killing       1584
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 1548, '16': 32, 'None': 4}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 4
+   {'gam': 11, 'bet': 25, 'rho': 10, 'c': [10, 40, 33, 20, 32], 'KC': [15, 28, 32, 29], 'helical': True}
+   {'gam': 30, 'bet': 16, 'rho': 10, 'c': [10, 40, 33, 20, 32], 'KC': [15, 28, 32, 12], 'helical': True}
+   {'gam': 18, 'bet': 26, 'rho': 39, 'c': [17, 10, 3, 5, 4], 'KC': [27, 34, 4, 5], 'helical': True}
+   {'gam': 23, 'bet': 15, 'rho': 39, 'c': [17, 10, 3, 5, 4], 'KC': [27, 34, 4, 36], 'helical': True}
+of which NOT helical: 0
+rc=0 end 2026-12-02T17:58:23-05:00
+
