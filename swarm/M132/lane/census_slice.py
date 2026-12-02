@@ -48,6 +48,8 @@ ap.add_argument('--nslices', type=int, default=1)
 ap.add_argument('--out', default=None)
 ap.add_argument('--cache', default=None)
 ap.add_argument('--prepare', action='store_true')
+ap.add_argument('--twist', action='store_true', help='twisted chart: gam = sqrt(nu) g, bet = sqrt(nu) b (nu the least '
+                'non-square): the F_p-rational orbits that have no F_p-point with k = 1 (twist_test.py)')
 args = ap.parse_args()
 p = args.p
 from sympy import sqrt_mod
@@ -161,6 +163,17 @@ else:
 if args.prepare:
     print('prepared', cache)
     raise SystemExit(0)
+NU = next(a for a in range(2, p) if pow(a, (p - 1) // 2, p) == p - 1)
+if args.twist:
+    def _tw(poly):
+        # each polynomial has a + b of one parity par (sign group); N(sqrt(nu) g, sqrt(nu) b) = sqrt(nu)^par * (F_p poly)
+        pars = {(e[0] + e[1]) % 2 for e in poly}
+        assert len(pars) == 1, 'mixed parity of gam^a bet^b'
+        par = pars.pop()
+        return {e: c * pow(NU, (e[0] + e[1] - par) // 2, p) % p for e, c in poly.items()}
+    eqs = {k: _tw(v) for k, v in eqs.items()}
+    kcd = [_tw(f) for f in kcd]
+    print('TWISTED chart: gam = sqrt(%d) g, bet = sqrt(%d) b' % (NU, NU), flush=True)
 print('p %d, K %d: polynomials ready in %.1f s; terms %s; KC terms %s' % (
     p, args.K, time.time() - t0, {k: len(v) for k, v in eqs.items()}, [len(v) for v in kcd]), flush=True)
 
@@ -302,8 +315,17 @@ if args.hurwitz and nk:
     from math import comb as _comb
     mdl = hz.Model()
 
+    def state(gam_, bet_, rho_, cc):
+        if not args.twist:
+            return hz.fix_state(gam_, bet_, rho_, I, p), cc
+        nu = NU
+        st = [1, nu, nu * I * gam_ % p, -nu * nu * I * gam_ % p, I * bet_ % p, -nu * nu * I * bet_ % p, rho_ % p,
+              nu * nu * rho_ % p, 0]
+        return st, [nu * cc[0] % p, nu * cc[1] % p, cc[2], cc[3], cc[4] * pow(nu, -1, p) % p]
+
     def helical_test(gam_, bet_, rho_, cc, n=12):
-        _, A = mdl.run(hz.fix_state(gam_, bet_, rho_, I, p), cc, n, p, I)
+        st, ct = state(gam_, bet_, rho_, cc)
+        _, A = mdl.run(st, ct, n, p, I)
         K, Kb = A[0], A[1]
         kk = [sum(_comb(m, j) * K[j] * Kb[m - j] for j in range(m + 1)) % p for m in range(n + 1)]
         return all(v == 0 for v in kk[1:])
@@ -315,7 +337,8 @@ if args.hurwitz and nk:
     for a, b in zip(nkf, nkc):
         gam_, bet_, rho_ = (int(v) for v in F[a])
         cc = [int(v) for v in cdigits(int(b))]
-        H, _ = mdl.run(hz.fix_state(gam_, bet_, rho_, I, p), cc, args.hurwitz, p, I)
+        st, ct = state(gam_, bet_, rho_, cc)
+        H, _ = mdl.run(st, ct, args.hurwitz, p, I)
         assert all(H[j] == 0 for j in range(2, args.K + 1, 2)), 'symbolic and Hurwitz conditions disagree'
         alive = [j for j in range(args.K + 2, args.hurwitz + 1, 2) if H[j] == 0]
         first_fail = next((j for j in range(args.K + 2, args.hurwitz + 1, 2) if H[j]), None)
@@ -332,7 +355,7 @@ if args.hurwitz and nk:
           % (len(keep), args.K + 2, args.hurwitz, time.time() - t1, dict(cnt)), flush=True)
     nk_after = cnt.get(None, 0)
     print('non-Killing survivors of ALL even orders up to %d: %d' % (args.hurwitz, nk_after))
-OUT = {'p': p, 'K': args.K, 'hurwitz': args.hurwitz, 'slice': args.slice, 'nslices': args.nslices, 'lo': LO, 'hi': HI,
+OUT = {'p': p, 'twist': NU if args.twist else 0, 'K': args.K, 'hurwitz': args.hurwitz, 'slice': args.slice, 'nslices': args.nslices, 'lo': LO, 'hi': HI,
        'nF': nF, 'hist': hist, 'killing_grid_points': int(len(kf)), 'killing_all_survive': bool(ok.all()),
        'nonkilling_after_K': nk}
 if args.hurwitz and nk:

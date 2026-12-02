@@ -1,9 +1,9 @@
-STATUS 14:15 | URGENT (exact + CLAIM, unrefereed): (R4_sigma) 'all Killing' is FALSE over R at special constants: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric level-4 point of V in Q(sqrt D) (all orders: exact helical-ansatz identities). Its axis is a HELIX (kappa=1, tau=(51/14)gam~0.032) and g/K has a pole at s~2.97, so it cannot close. Helical-ansatz system at ALL constants: exactly these 4 points (2 conjugate orbits; msolve char 0 + 2 primes) | now: cluster census p=29,41 request; result.md | next: restate (R4) with 'helical axis'
+STATUS 13:15 | URGENT (exact + CLAIM, unrefereed): (R4_sigma) 'all Killing' is FALSE over R at special constants: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric level-4 point of V in Q(sqrt D) (all orders: exact helical-ansatz identities). Its axis is a HELIX (kappa=1, tau=(51/14)gam~0.032) and g/K has a pole at s~2.97, so it cannot close. Helical-ansatz system at ALL constants: exactly these 4 points (2 conjugate orbits; msolve char 0 + 2 primes) | now: cluster census p=29,41 request; result.md | next: restate (R4) with 'helical axis'
 # M132 notes
 
 Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me, reused by import).
 
-## Results so far (13:40)
+## Results so far (13:00; earlier status lines had wrong clock times 13:40/14:15, real 13:00/13:10)
 
 1. `lane/hz.py`: online Hurwitz evaluator (O(N^2) per node; any modulus, any start state). Agrees with brief/hurwitz.py
    at 20 random F_13 points to order 14.

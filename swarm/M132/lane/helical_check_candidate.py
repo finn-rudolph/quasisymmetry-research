@@ -53,3 +53,19 @@ for emb in (1, -1):
         allz &= all(z)
     Cv = vals[3] - s * s + w * s * fmpq(2)
     print('emb %+d: C = KC1 zero? %s ; all helical equations exactly zero: %s' % (emb, Cv.iszero(), allz))
+
+# rho = q1(0) and J(0) = j(0) = 0 at the candidate (exact)
+for emb in (1, -1):
+    G = E.Fval('gam*gam', emb) % E.m
+    E.L.G = G
+    s = E.L(E.ZERO, E.ONE)
+    gbv = E.L(E.Fval('gam*bet', emb) % E.m)
+    bet = gbv * s * E.L(G).inv()
+    w = s - bet * fmpq(2)
+    hFv = E.L(E.Fval('hF', emb) % E.m)
+    Cv = hFv - s * s + w * s * fmpq(2)
+    q10 = (w * w) - w * s + Cv * fmpq(1, 2)
+    rho = E.L(E.Fval('rho', emb) % E.m)
+    vals = [E.L(E.ZERO), w, s] + [E.L(E.Fval(k, emb) % E.m) for k in ('hF', 'hFF', 'omF', 'lFF', 'lGG')]
+    jz = [ev(eval_poly(sj), vals).iszero() for sj in S['j_num']]
+    print('emb %+d: rho == q1(0) exactly: %s ; j(0) numerator (re, im parts) zero: %s' % (emb, (q10 - rho).iszero(), jz))
