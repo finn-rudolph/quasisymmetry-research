@@ -197,6 +197,10 @@ for k, r in E.items():
             if cs[d] != 0:
                 eqs.append(str(cs[d]))
     res['eqs'][k] = eqs
+    cre, cim = (xcoeffs(r.n.re) if r.n.re != 0 else {}), (xcoeffs(r.n.im) if r.n.im != 0 else {})
+    res.setdefault('pairs', {})[k] = [[str(cre.get(d, Z)), str(cim.get(d, Z))] for d in sorted(set(cre) | set(cim))]
+    print('   %s: x-coefficients with BOTH real and imaginary part nonzero: %d' % (
+        k, sum(1 for d in set(cre) & set(cim) if cre[d] != 0 and cim[d] != 0)))
     degs = max(xcoeffs(r.n.re)) if r.n.re != 0 else -1
     print('%s: denominator q^%d qb^%d; numerator x-degree %d; %d nonzero coefficient equations (re+im); total terms %d'
           % (k, r.A, r.B, degs, len(eqs), len(r.n.re) + len(r.n.im)), flush=True)

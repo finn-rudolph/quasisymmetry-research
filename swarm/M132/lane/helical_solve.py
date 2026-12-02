@@ -23,10 +23,12 @@ ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--target', default=None)
 ap.add_argument('--noguard', default='', help='comma list of guards to drop: C,y,bet')
 ap.add_argument('--extra', default=None, help='an extra equation (python expression in the unknowns)')
+ap.add_argument('--system', default='helical_system.json')
+ap.add_argument('--complex', action='store_true', help='equations re + ii*im with ii^2 + 1 = 0 (valid over C when an x-coefficient has both parts)')
 args = ap.parse_args()
-S = json.loads((HERE / 'helical_system.json').read_text())
+S = json.loads((HERE / args.system).read_text())
 VX = ('x',) + tuple(S['vars'])
-V = tuple(S['vars'])
+V = tuple(S['vars']) + (('ii',) if args.complex else ())
 R = fmpq_mpoly_ctx.get(V, 'degrevlex')
 syms = sp.symbols(VX)
 loc = dict(zip(VX, syms))
@@ -37,22 +39,38 @@ def to_R(s, x0=None):
     if x0 is not None:
         e = e.subs(syms[0], x0)
     P = sp.Poly(sp.expand(e), *syms[1:])
-    return R.from_dict({m: fmpq(int(c.p), int(c.q)) for m, c in zip(P.monoms(), P.coeffs())})
+    pad = (0,) * (len(V) - len(S["vars"]))
+    return R.from_dict({tuple(m) + pad: fmpq(int(c.p), int(c.q)) for m, c in zip(P.monoms(), P.coeffs())})
 
 
 polys = []
-for k, eqs in S['eqs'].items():
-    for s in eqs:
-        f = to_R(s)
-        if f != 0:
-            polys.append(f)
+if args.complex:
+    ii = R.gens()[-1]
+    polys.append(ii * ii + 1)
+    for k, prs in S['pairs'].items():
+        for re_, im_ in prs:
+            f = to_R(re_) + ii * to_R(im_)
+            if f != 0:
+                polys.append(f)
+else:
+    for k, eqs in S['eqs'].items():
+        for s in eqs:
+            f = to_R(s)
+            if f != 0:
+                polys.append(f)
 if args.sym:
-    for s in S['j_num']:
+    if args.complex:
+        f = to_R(S['j_num'][0], 0) + R.gens()[-1] * to_R(S['j_num'][1], 0)
+        polys.append(f)
+        print('j(0) added (complex form)')
+    else:
+      for s in S['j_num']:
         f = to_R(s, 0)
         if f != 0:
             polys.append(f)
             print('j(0) part added: %d terms' % len(f))
-w, y, hF, hFF, omF, lFF, lGG = R.gens()
+w, y, hF, hFF, omF, lFF, lGG = R.gens()[:7]
+RG = dict(zip(V, R.gens()))
 G = {'C': hF - y * y + 2 * w * y, 'y': y, 'bet': y - w}
 drop = set(filter(None, args.noguard.split(',')))
 guards = [g for k, g in G.items() if k not in drop]
@@ -63,8 +81,9 @@ if args.target:
     target = eval(args.target, {}, dict(zip(V, R.gens())))
 runs = HERE / 'runs'
 runs.mkdir(exist_ok=True)
-path = runs / ('helical_%d%s%s%s.ms' % (args.char, '_sym' if args.sym else '', '_t' if target is not None else '',
-                                       ('_ng' + ''.join(sorted(drop))) if drop else '') + ('_extra' if args.extra else ''))
+path = runs / ('helical%s%s_%d%s%s%s%s.ms' % ('_gen' if 'general' in args.system else '', '_cx' if args.complex else '', args.char,
+                                          '_sym' if args.sym else '', '_t' if target is not None else '',
+                                          ('_ng' + ''.join(sorted(drop))) if drop else '', '_extra' if args.extra else ''))
 info = msolve.write_input(str(path), polys, args.char, guards=guards, target=target)
 print('wrote %s: %d polys, variables %s, sha256 %s' % (path, info.n_polys, info.variables, info.sha256[:12]))
 run = msolve.run_msolve(info.path, timeout=args.timeout, mode=args.mode, threads=args.threads)

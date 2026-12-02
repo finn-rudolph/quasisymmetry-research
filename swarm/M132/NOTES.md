@@ -49,3 +49,21 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
    2 survive to order 30, both helical = the sigma- conjugate (g, b, rho) = (1, 1, 5), c = (8, 0, 10, 4, 10).
    So at p = 13 the non-Killing F_13-rational orbits of V (both charts) are exactly the two helical ones.
 10. Cluster: C29, C41 (2 jobs), C37 submitted 13:18 (k = 1 chart); C29t, C41t, C37t requested 13:20 (twisted).
+11. Helical classification made EXACT and extended to the general (R4) (13:25):
+    - In the symmetric system every x-coefficient is purely real or purely imaginary (0 mixed), so the re/im split is
+      valid over C. `--complex` form (re + ii im, ii^2 + 1 = 0) gives vdim 8 = 4 x 2 (ii = +-i), the same 4 points.
+    - `lane/helical_flint_general.py` -> `helical_system_general.json`: omG, lFG kept (general (R4), non-symmetric
+      states). Mixed coefficients occur, so only the complex form is valid. Result (p = 65521, 1073741789, char 0):
+      vdim 8, omG = lFG = 0: the same 4 points. So every helical-axis non-Killing solution of the GENERAL (R4)
+      (W, Q != 0) is the stellarator-symmetric candidate (2 conjugate orbits).
+    - C = 0 with x non-constant (general, complex form): unit ideal, char 0.
+    - `lane/certify_helical.py`: Singular (qslib.singular.check_basis, both inclusions) certifies the char-0 msolve
+      bases of runs/helical_0_sym.ms, helical_cx_0_sym.ms, helical_gen_cx_0.ms, helical_gen_cx_0_ngC_extra.ms:
+      holds True for all four. Evidence: EXACT (one engine for the basis check; the derivation of the system is
+      mine, internally checked by the orbit relations and the exact candidate checks).
+    - Helical axis with x constant: x^2 = C, u constant -> Killing. Helical with y = w: Q = 0 at x = 0 (excluded
+      stratum). So: helical axis (W, Q != 0) <=> Killing or one of the 4 points.
+12. `lane/solution_data.py` -> `solution_data.txt`: sigma+ data: gam = 0.0087071, bet = -37 gam/28 = -0.0115058,
+    rho = -0.139305, hF = -0.280547, hFF = -0.808435, omF = 3.961015, lFF = -2.878916, lGG = 6.325810; W = 4 gam =
+    0.0348285; tau = 51 gam/14 = 0.0317188; C = KC1 = -0.280070; KC2 = KC1/2 on the helical family; first pole of
+    g/K at s = 2.96815; J = -x (0.0202129 x^2 + 0.0056610) (real odd cubic in x = Re(g/K)).
