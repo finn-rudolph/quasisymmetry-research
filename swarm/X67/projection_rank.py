@@ -11,23 +11,24 @@ from sympy.polys.domains import QQ_I
 SOURCE = Path(__file__).resolve().parents[1] / "X64/lane/r4_exact.json"
 
 
-def polynomial_first_jet(terms, values, raw_jacobian, names):
+def polynomial_first_jet(terms, values, raw_jacobian, names, ring):
     """Value and differential of an exported polynomial, then the chain rule."""
     index = {name: j for j, name in enumerate(names)}
-    value = QQ_I.zero
-    partial = [QQ_I.zero] * len(names)
+    value = ring.zero
+    partial = [ring.zero] * len(names)
     for num, den, factors in terms:
-        coef = QQ_I.convert(sp.Rational(num, den))
+        coef = ring.convert(sp.Rational(num, den))
         powers = [values[v] ** e for v, e in factors]
-        value += coef * prod(powers, start=QQ_I.one)
+        value += coef * prod(powers, start=ring.one)
         for j, (name, exponent) in enumerate(factors):
             other_factors = powers[:j] + powers[j + 1 :]
+            remaining_power = ring.one if exponent == 1 else values[name] ** (exponent - 1)
             partial[index[name]] += (
-                coef * exponent * values[name] ** (exponent - 1)
-                * prod(other_factors, start=QQ_I.one)
+                coef * exponent * remaining_power
+                * prod(other_factors, start=ring.one)
             )
-    gradient = sp.Matrix([[QQ_I.to_sympy(x) for x in partial]]) * raw_jacobian
-    return QQ_I.to_sympy(value), gradient.applyfunc(sp.expand)
+    gradient = sp.Matrix([[ring.to_sympy(x) for x in partial]]) * raw_jacobian
+    return ring.to_sympy(value), gradient.applyfunc(sp.expand)
 
 
 def field_jet(point, w, constants, *, varying=(), include_xi=True):
@@ -49,10 +50,12 @@ def field_jet(point, w, constants, *, varying=(), include_xi=True):
     }
     names = list(env)
     expressions = sp.Matrix(list(env.values()))
-    values = dict(zip(names, (QQ_I.from_sympy(sp.expand(x)) for x in expressions.subs(at))))
+    parameters = set().union(*(sp.sympify(x).free_symbols for x in constants.values()))
+    ring = QQ_I.poly_ring(*sorted(parameters, key=str)) if parameters else QQ_I
+    values = dict(zip(names, (ring.from_sympy(sp.expand(x)) for x in expressions.subs(at))))
     raw_jacobian = expressions.jacobian(coords).subs(at)
     polynomials = json.loads(SOURCE.read_text())
-    jets = {name: polynomial_first_jet(terms, values, raw_jacobian, names)
+    jets = {name: polynomial_first_jet(terms, values, raw_jacobian, names, ring)
             for name, terms in polynomials.items() if include_xi or name != "Xi"}
     assert jets["Qb2"] == (sp.conjugate(jets["Q2"][0]), sp.conjugate(jets["Q2"][1]))
 

@@ -1,0 +1,15 @@
+hFF, ellFF on equilibria: 3*u/4 - 111/16 -9*agg/4 - u**2 + 33*u/4 - 5337/256
+ellFG, ellGG at the resonance: {afg: -(18432*u**3 - 57600*u**2 - 309848*u + 1050421)/(192*(768*u**2 - 5408*u + 9539)), agg: (1253376*u**3 - 13161216*u**2 + 46626784*u - 55761031)/(576*(768*u**2 - 5408*u + 9539))}
+Angular moment numerator degree: 6
+Angular moment numerator: 42807066624*u**6 - 860557934592*u**5 + 7213195984896*u**4 - 32274594201600*u**3 + 81314664441216*u**2 - 109384509857728*u + 61374308169289
+Real root intervals: [((69/25, 58/21), 1), ((35/9, 74/19), 1)]
+First derivatives of k*tau bending: -2*(32256*u**2 - 223296*u + 387599)/(18432*u**2 - 125952*u + 215897) 36*(24*u - 127)/(18432*u**2 - 125952*u + 215897)
+Xi_J: 9
+crossing common-factor degrees numerator, denominator: 0 0
+zero common-factor degrees numerator, denominator: 0 0
+extra_imag common-factor degrees numerator, denominator: 0 0
+bending common-factor degrees numerator, denominator: 0 0
+varying_Xi common-factor degrees numerator, denominator: 0 0
+square_slack common-factor degrees numerator, denominator: 0 0
+Guards for the resonant profiles: [192*(768*u**2 - 5408*u + 9539), 576*(768*u**2 - 5408*u + 9539)]
+Angular moment denominator: 32*(768*u**2 - 5408*u + 9539)*(18432*u**2 - 125952*u + 215897)

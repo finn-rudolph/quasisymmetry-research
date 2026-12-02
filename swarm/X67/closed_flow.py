@@ -36,6 +36,8 @@ def main():
     a, b0, _, _ = equilibrium(k, tau, beta, om_f, 0)
     a1, b1, _, _ = equilibrium(k, tau, beta, om_f, 1)
     assert a == a1
+    # The exported field is affine in ellFF,ellGG, which occur only in ImQQ3.
+    # The equilibrium changes ellFF affinely while hFF and the state stay fixed.
     b = b0 + ell*(b1 - b0)
     charpoly = sp.factor((b*a).charpoly(z).as_expr())
     print("Characteristic polynomial of BA:", charpoly)
@@ -46,7 +48,12 @@ def main():
     assert b.subs(ell, ell_star) == b_star
     print("Resonant equilibrium:", constants)
     print("Characteristic polynomial there:", sp.factor(charpoly.subs(ell, ell_star)))
-    print("d_ell det(-freq2-BA):", sp.diff(charpoly, ell).subs({ell:ell_star, z:-freq2}))
+    slope = sp.diff(charpoly, ell).subs({ell:ell_star, z:-freq2})
+    assert slope == -R(1107,4)
+    assert b_star[:, 1:].det() == R(9,32)
+    assert sp.factor(charpoly.subs(ell, ell_star)
+                     - z*(z+2)*(2624*z**2-172692*z+1241973)/2624) == 0
+    print("d_ell det(-freq2-BA):", slope)
     print("det B at fixed initial k:", b_star[:, 1:].det())
     print("A:", a.tolist())
     print("B:", b_star.tolist())
@@ -55,8 +62,10 @@ def main():
     delta_k, delta_d = mode[0], mode[1]
     w = k**2*(tau + 2*beta)
     delta_tau = -2*w*delta_k/k**3 - 2*delta_d
+    assert k*delta_tau - tau*delta_k == -R(589,52)
     print("k*delta_tau - tau*delta_k:", k*delta_tau - tau*delta_k)
     xi_even = jets["Xi"][1].extract([0], EVEN)
+    assert (xi_even*mode)[0] == -R(110912365,136448)
     print("Xi4, cosine amplitude:", jets["Xi"][0], (xi_even*mode)[0])
 
 
