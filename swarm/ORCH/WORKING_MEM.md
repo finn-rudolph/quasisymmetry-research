@@ -27,8 +27,9 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
   chart h = 41, two jobs (one per prime), 32 cores, 380G, 12 h; one line in gen_cones.sh (addendum Section 4).
 - Tooling: `swarm/sw run` takes SW_CORES and SW_THREADS (42c5f71). Suggest to the user a line in `rules/REFEREE.md`
   (theirs): referees run with `SW_CORES=<their cores>`.
-- M127 (Opus xhigh Agent, cores 16-19, about 2 h, from 21:5x; the user): M120's weights vs M123's grading; on its end: a
-  referee.
+- M127 ended and refereed (e3f30b7): CERT21D stays; PLINE/PUNIV not to be submitted; beta = 1 grading possibly
+  cheaper (heuristic), only if CERT21D fails for resources. X65 refereed (32f783e). X64's referee (cores 0-7) running
+  at 2 Dec 00:20; on its end: LANES row, commit, then `open_round.sh 14 ed99654`.
 - Next free IDs: M128, X66.
 
 ## Cluster jobs of M120 and M123 (from 30 Nov; still to read)
