@@ -1,0 +1,5 @@
+STATUS 16:38 | now: deriving the level-5 cubic trace equations in invariant coordinates | since last: read brief and prior results | next: identify their exact rank-loss locus and use it to constrain non-Killing orbits
+
+The mixed cubic W components are traces after the quintupole removes the pure harmonics. In the coordinates given by the independent linear forms F1 and G1, the coefficient operator on the four new derivatives of log w should therefore be contraction with the transverse inverse metric. Its first derivative should give a second binary quadratic. Their common roots determine whether recovery of the constants fails. I will derive this geometrically before using the exported polynomials. I will also look for a way to use tangency to a fiber, or places of an algebraic orbit, that handles exceptional constants.
+
+The initial inbox does not exist. The branch status was read in the same batch as the rules before I learned the lane disallows git commands. All subsequent repository synchronization uses the swarm wrapper.
