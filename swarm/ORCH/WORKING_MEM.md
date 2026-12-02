@@ -1,40 +1,31 @@
 # Orchestrator working memory
 
-Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.md`), opened 28 Nov 21:02. **Closing
-since 1 Dec 21:30** (the user chose the graph merge, 1 Dec): it merges everything since 7f3423a (R12 was never closed,
-so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
+Only the current state (`rules/ORCH.md`). Current round: R14 (`rounds/R14/LANES.md`), opened 2 Dec 00:48 after R13's
+close (ed99654). Its aim is not yet agreed with the user.
 
-## Now (1 Dec 21:35)
+## Now (2 Dec 00:50)
 
 - **Direction (the user, 30 Nov-1 Dec):** off the Taylor/jet route for (AX)(i); geometric and global arguments,
   "geometry and beauty", no patchwork. Lanes at most about 4 h (memory: lane-time-limit). Independent astra-ultra lanes
   with short briefs; referees start at once without asking; lanes only with the user.
-- **Round 13 closed: ed99654** (graph 248 -> 392 facts; RESULTS.md, RESULTS_REVIEW.md, STATUS.md). Still to do:
-  record the X64/X65 referee results in R13's LANES rows, then `swarm/ORCH/open_round.sh 14 ed99654` (carries M127,
-  CERT21D), restart the watcher, commit; the push needs the user. Follow-ups from the close: INDEX.md large files
-  (M123's certificates), `statements/AX.dictionary.md` (M119), old facts citing the deleted knowledge base; for the
-  user: facts.py bracket titles, `check` vs open + exact covers, README level propagation, the footing rule.
+- **No lanes running.** All of R13's lanes and referees ended (X59-X65, M127). The geometric route so far: the
+  degenerate-axis route is closed (X59, X62, X63); bound-free (N) neighbourhoods near non-circular spherical curves (X60)
+  and planar curves passing a closure-moment test (X65, stellarator-symmetric example); (R4) open (X64; the decisive
+  W-free test is beyond a 1 TB node). The frontier: (N) with abs(W) bounded away from 0, which nothing touches yet.
+- **For the next merge** (refereed after ed99654): X64, X65, M127 reviews, M123's CONES addendum (R14 LANES, open items).
+- **Cluster decisions for the user:** Job S (X64 review: stellarator-symmetric (R4), msolve, 2 primes x 2 points,
+  64-256 GB, <= 24 h); cone_M60 in the chart h = 41 (two jobs, 32 cores, 380G, 12 h; M123 CONES addendum Section 4).
+  Do not submit PLINE or PUNIV (M127's referee). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
 - `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
-- **Running lanes:** X64 (cores 0-7, until 23:28; M126's (R4): finite type of levels <= 4 at W != 0, mod p, 1-h gate)
-  and X65 (cores 8-11, until 23:28; where positivity enters). Briefs by the orchestrator. On each end: collect, referee.
-- **The geometric route so far (1 Dec):** degenerate-axis route closed by all referees (X59, X62 solved a_F = a_G = 0;
-  stellarator corner open and not reachable; X63: the limit mechanics does not exist at W != 0). Best new partial
-  result for (N): X60's sign theorem near non-circular spherical curves (no field bounds).
-- **Cluster** (ssh back 1 Dec 21:4x; watcher restarted by this session as a background task, restart after every
-  exit): CERT21D 31130767 RUNNING (25 h 52 of 48 h at 21:45). UNIVPURE7 timed out (no answer), CONES 65521 = 65519
-  (9/10 UNIT, M60 OOM): OUT rows 21:49; referee addendum done (88a1b9d: nine planes UNIT at two primes, CLAIM;
-  for the next merge). Optional resubmission (the user decides; the referee does not recommend it): cone_M60 in the
-  chart h = 41, two jobs (one per prime), 32 cores, 380G, 12 h; one line in gen_cones.sh (addendum Section 4).
-- Tooling: `swarm/sw run` takes SW_CORES and SW_THREADS (42c5f71). Suggest to the user a line in `rules/REFEREE.md`
-  (theirs): referees run with `SW_CORES=<their cores>`.
-- M127 ended and refereed (e3f30b7): CERT21D stays; PLINE/PUNIV not to be submitted; beta = 1 grading possibly
-  cheaper (heuristic), only if CERT21D fails for resources. X65 refereed (32f783e). X64's referee (cores 0-7) running
-  at 2 Dec 00:20; on its end: LANES row, commit, then `open_round.sh 14 ed99654`.
+- **Watcher:** background task befsx3ty7 (restarted at R14's opening); restart after every exit.
+- Tooling (2 Dec): `swarm/sw` refuses a non-integer SW_MEM_GB and warns about a "|" inside a LANES cell (it made R13's
+  X63-X65 rows look live); the collect hint says git add -f for ignored evidence. Suggest to the user a line in
+  `rules/REFEREE.md` (theirs): referees run with `SW_CORES=<their cores>`.
 - Next free IDs: M128, X66.
 
-## Cluster jobs of M120 and M123 (from 30 Nov; still to read)
+## Cluster jobs of M120 and M123
 
-- **CERT21D** (31130767, resubmitted 30 Nov 19:41; exact certificate for LUPROBE21B, part (b) at every (h0, g0) with
+- **CERT21D** (31130767, resubmitted 30 Nov 19:41; RUNNING, 28 h 22 of 48 h at 2 Dec 00:18; exact certificate for LUPROBE21B, part (b) at every (h0, g0) with
   g0 != 0, CLAIM): on CERTIFICATE OK **tell the user first**; then the two-checker run (`swarm/M120/review/refcheck.py`,
   about 3x the certificate's size in memory), a referee, and PROOF_B.md.
 - UNIVPURE7 (30972319): second engine for degree 19; ranks must match LUCERT18/19. A referee addendum is due for
@@ -43,14 +34,6 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
 - FAILED and not resubmitted (the user decides; low value off the jet route): FAMILIES chart_h1 (needs about 1.5 TB),
   five LINES, PLANE2. The local checkpoint
   `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB) is superseded; deleting it needs the user.
-
-## For R13's close (sent to the merge agent)
-
-- The batched short referee of 27 Nov (31c0dfc: M93, M107, M108, X43's check, M109) already made its graph changes.
-  M112 and M115 only propose graph changes (old format). X47's review change in 50c48bc is wording only. By the
-  user's decision: M115's three optional side facts, M117's list (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`), M112
-  (AXREPRO checked), M119's review. M120, M122, M123 (changes to [7773d0ac], [0ffe66e9], [1de2d8ff], [73f54d5f] and
-  two new facts), M124. X59's REVIEW_2 fact 13 is superseded by X62.
 
 ## Waiting for the user
 

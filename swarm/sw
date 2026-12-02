@@ -249,8 +249,11 @@ list_lanes() {   # [<LANES.md>]
     else
       printf '%s\trepo\t%s\t%s\t%s\n' "$id" "${w:-?}" "swarm/$id/NOTES.md" "$n"
     fi
-  done < <(awk -F'|' 'NF >= 4 { id = $2; gsub(/[ *`]/, "", id); st = $(NF-1); sub(/^ +/, "", st)
-                                if (id ~ /^[A-Z][0-9]+$/) print NR "\t" id "\t" st }' "$f" 2>/dev/null)
+  done < <(awk -F'|' -v f="$f" '/^\| *ID *\|/ { hn = NF }
+                                NF >= 4 { id = $2; gsub(/[ *`]/, "", id); st = $(NF-1); sub(/^ +/, "", st)
+                                if (id ~ /^[A-Z][0-9]+$/ && hn && NF != hn)   # a "|" inside a cell (e.g. |W|)
+                                  printf "sw: %s line %d (%s): %d cells, the header has %d: a \"|\" inside a cell (write abs(W)); its State is misread\n", f, NR, id, NF - 2, hn - 2 > "/dev/stderr"
+                                if (id ~ /^[A-Z][0-9]+$/) print NR "\t" id "\t" st }' "$f")
   for d in "$LANES_ROOT"/*/; do
     [ -d "$d" ] || continue
     id=$(basename "$d")
