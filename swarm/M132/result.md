@@ -230,7 +230,10 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
   The helical points must be guarded (they are non-Killing points of V): add the guard
   378254065877 omega_F^2 - 2889266257719 omega_F + 5509756883844 (their omega_F minimal polynomial) to any decisive
   top-rung input, else the expected answer is non-unit.
-- **Ladder:** rung 1 done ([1] at two primes, 2 min). Rungs 2-4 requested; their cost is not yet measured.
+- **Ladder:** rung 1 done ([1] at two primes, 2 min). Rungs 2-4 requested; their cost is not yet measured. Heuristic
+  growth: fixed constants (3 unknowns, K = 12) 1.3 s on 4 threads; rung 1 (4 unknowns, K = 12) about 100 s on 32
+  threads and 4 GB; if each further unknown with K + 2 costs a factor 30-100 again, rung 2 is hours, rung 3 days to
+  weeks, and the top out of reach. R2's time decides whether R3 is worth submitting.
 - **Structure of V beyond the helical family:** no argument that every point of V has a helical axis.
 
 ## Unfinished runs; pending cluster requests
