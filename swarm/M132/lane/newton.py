@@ -2,7 +2,9 @@
 F = (X^2 Xi_4, X^4 Xi_4, ..., X^16 Xi_4) at the Fix point k = 1, unknowns (gam, bet, rho, hF, hFF, omF, lFF, lGG).
 J mod 13^e by finite differences at modulus 13^(2e). Then checks the further even orders j <= JCHK at the final
 precision (they are not used by the lift).
-Usage: python newton.py [TARGET_EXP=1024] [JCHK=40] [start point 8 ints mod 13 (default the candidate)]
+Usage: python newton.py [TARGET_EXP=1024] [JCHK=40] [start point 8 ints mod p (default the candidate)]
+Environment: NEWTON_P=<prime = 1 mod 4> (default 13); NEWTON_TWIST=1 for a point of the twisted census chart
+(gam = sqrt(nu) g, bet = sqrt(nu) b; then the lift is done on the F_p-rational twisted state, see twist_test.py).
 Writes lane/lift_p13_<TARGET>.json: {'p':13,'e':TARGET,'x':[...], 'names':[...]}.
 """
 import json, sys, time
@@ -12,7 +14,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import hz
 
-p = 13
+import os
+from sympy import sqrt_mod as _sqm
+p = int(os.environ.get('NEWTON_P', '13'))
+I0 = int(_sqm(-1, p)); I0 = min(I0, p - I0)
+TW = os.environ.get('NEWTON_TWIST') == '1'
+NU = next(a for a in range(2, p) if pow(a, (p - 1) // 2, p) == p - 1)
 args = sys.argv[1:]
 TARGET = int(args[0]) if args else 1024
 JCHK = int(args[1]) if len(args) > 1 else 40
@@ -23,8 +30,15 @@ mdl = hz.Model()
 
 def F(xv, e, N=16):
     M = p ** e
-    I = hz.sqrt_m1(p, e, 5)
-    xi, _ = mdl.run(hz.fix_state(xv[0], xv[1], xv[2], I, M), xv[3:], N, M, I)
+    I = hz.sqrt_m1(p, e, I0)
+    if not TW:
+        xi, _ = mdl.run(hz.fix_state(xv[0], xv[1], xv[2], I, M), xv[3:], N, M, I)
+        return xi
+    g, b, rho, c = xv[0], xv[1], xv[2], xv[3:]
+    nu = NU
+    st = [1, nu, nu * I * g % M, -nu * nu * I * g % M, I * b % M, -nu * nu * I * b % M, rho % M, nu * nu * rho % M, 0]
+    ct = [nu * c[0] % M, nu * c[1] % M, c[2], c[3], c[4] * pow(nu, -1, M) % M]
+    xi, _ = mdl.run(st, ct, N, M, I)
     return xi
 
 
@@ -82,7 +96,7 @@ for j in range(JCHK + 1):
     vals.append(k)
 print('valuations of X^j Xi_4, j = 0..%d, at precision %d:' % (JCHK, e), vals)
 names = ['gam', 'bet', 'rho', 'hF', 'hFF', 'omF', 'lFF', 'lGG']
-out = HERE / ('lift_p13_%d.json' % e)
-out.write_text(json.dumps({'p': p, 'e': e, 'I0': 5, 'x': [str(v) for v in x], 'names': names,
+out = HERE / ('lift_p%d%s_%d.json' % (p, '_tw' if TW else '', e))
+out.write_text(json.dumps({'p': p, 'e': e, 'I0': I0, 'twist_nu': NU if TW else 0, 'x': [str(v) for v in x], 'names': names,
                            'valuations': vals}))
 print('wrote', out, '(%.1fs)' % (time.time() - t0))

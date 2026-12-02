@@ -111,7 +111,7 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
 - Fold in the cluster results as they come (`swarm/sw jobs M132`; logs in rounds/R14/cluster_out/M132_*):
   C29t, C37, C37t, C41, C41t (brute force, k = 1 / twisted), C53, C53t, C61, C61t (fast), R2 (rung 2), then decide
   R3/R4 (cluster/README.md "R2, R3, R4"; R5 the top, conditional). Expected answers are in the README.
-- Any non-Killing survivor of all orders: `lane/newton.py` (pass the 8 start values mod 13 -- the script is
-  hard-wired to p = 13; generalise p), `lane/algdep.py`, `lane/orbit_ideal.py` (structure in minutes).
+- Any non-Killing survivor of all orders: `NEWTON_P=<p> [NEWTON_TWIST=1] lane/newton.py E J g b rho c1..c5` (any p = 1 mod 4,
+  twisted chart too; tested: the sigma- point lifts in the twisted chart at p = 13), `lane/algdep.py`, `lane/orbit_ideal.py`.
 - Referee: re-derive the level-<=4 equations independently of M126/X64 and re-check Theorem A (result.md).
 - Open: (R4_sigma^hel) at all constants; the Q = 0 stratum at both symmetry points.
