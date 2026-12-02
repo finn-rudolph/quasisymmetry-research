@@ -78,3 +78,13 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
 15. Twisted census p = 17 (nu = 3, 8 slices, `census_out/census_p17_twisted.txt`): 73,984 Killing points all survive;
     256 non-Killing after N_12; all fail by order 16. None. So p = 17: no non-Killing orbit in either chart.
 16. Cluster requests: R1 (rung 1, inputs in cluster/in/), R2 (rung 2, generated on the node; secondary).
+17. **R1 done (cluster, 13:38):** rung 1 rab = [1] (UNIT, -g 1 -l 44) at 65537 (84 s, 3.7 GB) and 65521 (120 s);
+    controls kill and ctl the same 15-element basis (exact -l 2). CLAIM: no non-Killing component of V over a
+    constant set of codimension <= 1 (k = 1 chart). Logs rounds/R14/cluster_out/M132_R1/. Requested R2 now, R3, R4
+    after (cluster/rung.sh D P OUT; generic).
+18. `census_slice.py --fast` (FAST=1 in census.sh): solves N_2 for l_GG (degree <= 2), evaluates N_4, N_6 and KC at the
+    roots. p = 13 k = 1 (2 slices): identical to the full census; p = 13 twisted: identical (the sigma- pair);
+    p = 29 slice 1/1000: phase 1 3.6 s vs 22 s brute, control 0 s vs 15 s. Requested C53, C53t, C61, C61t.
+19. `real_orbit.py 2.5` (`real_orbit_2.5.txt`): float64 DOP853 integration (independent of the Hurwitz code; sympy
+    lambdify of the export): Xi_4 constant to 6e-11 on [0, 2.5]; |K| = 1; Re(g/K) = -sqrt(-C) tan(sqrt(-C) s) to 8e-15;
+    K = e^{i tau s} to 3e-14. Control rho + 0.001: Xi_4 varies by 2.9.

@@ -101,9 +101,12 @@ over C at all constants (the top rung is out of reach; below).
    is a CLAIM per prime.
 10. **Ladder rung 1** (k = 1 chart, constants on a random line; `gen_rung.py`). Inputs at p = 65537 (seed 7): N_2..N_12
     in (gam, bet, rho, t), at most 6,732 terms, degree <= 32 (Job S: degree up to 47 in four unknowns). Controls
-    `kill` and `ctl`: the same basis, vdim 56 weighted (positive control OK). Decisive `rab` on the workstation
-    (4 threads): killed at the 2.6 GB cap after 284 s, no answer. Cluster request R1 (both primes, inputs in
-    `../cluster/in/`); rung 2 inputs built (K = 14, N_14: 43,673 terms, degree 36), request R2 (secondary).
+    `kill` and `ctl`: the same basis, vdim 56 weighted (positive control OK). On the workstation the decisive `rab`
+    was killed at the 2.6 GB cap. **Cluster R1: `rab` = [1] at 65537 (84 s, 3.7 GB, 32 cores) and 65521 (120 s);
+    controls equal at both** (`rounds/R14/cluster_out/M132_R1/`). CLAIM (two primes): every point of V over a random
+    line of constants is Killing, so no non-Killing component of V has an image of codimension <= 1 in the constant
+    space (k = 1 chart). Rungs 2, 3, 4 requested (`cluster/rung.sh`, README "R2, R3, R4"); rung 1 being this cheap,
+    rung 4 (7 unknowns, K = 18) may be in reach; the helical points (codimension 5) stay invisible up to rung 4.
 
 ## What this says about the structure (graded)
 
@@ -123,7 +126,8 @@ over C at all constants (the top rung is out of reach; below).
 
 ## The critic's test
 
-- **Top rung over C:** not reached (below).
+- **Top rung over C:** not reached. Ladder rung 1 (codimension <= 1): ALL KILLING at two primes (CLAIM); rungs 2-4
+  requested. A [1] at rung 4 would leave only non-Killing points over isolated constants, as the helical ones.
 - **Census:** p = 13 (both charts), p = 17 (both charts): the non-Killing F_p-rational orbits of V are exactly
   the helical ones. What can hide: a non-Killing component with no F_p-rational orbit at every tested prime. A
   component of positive dimension has about p^dim points over F_p when it is defined over Q, so it is excluded at
@@ -155,8 +159,7 @@ over C at all constants (the top rung is out of reach; below).
   The helical points must be guarded (they are non-Killing points of V): add the guard
   378254065877 omega_F^2 - 2889266257719 omega_F + 5509756883844 (their omega_F minimal polynomial) to any decisive
   top-rung input, else the expected answer is non-unit.
-- **Rung 1** (k = 1 chart, a line in constants): inputs built and controls pass; the decisive run needs more than
-  3 GB (killed at 284 s): cluster R1. Rung 2: R2, secondary.
+- **Ladder:** rung 1 done ([1] at two primes, 2 min). Rungs 2-4 requested; their cost is not yet measured.
 - **Structure of V beyond the helical family:** no argument that every point of V has a helical axis.
 
 ## Unfinished runs; pending cluster requests
