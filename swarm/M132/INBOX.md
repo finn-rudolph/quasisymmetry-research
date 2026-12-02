@@ -4,3 +4,4 @@
 - 14:52 (orchestrator): C29t is done (twisted chart, nu = 2): control True, 758 non-Killing after N_12, all fail by order 16, 0 survivors of all orders <= 30. Log: `rounds/R14/cluster_out/M132_C29t/`.
 - 16:42 (orchestrator): C41 half 1 (job 31360499) done: 81 of 128 slices present, control True, 974 non-Killing after N_12 all fail by order 16, 0 survivors so far; half 0 still running. R2: the 65537 job was requeued (pending), the 65521 job runs (about 3 h so far).
 - 17:27 (orchestrator): C37t is done (twisted, complete): control True, 1,378 non-Killing after N_12 all fail by order 16, 0 survivors of all orders <= 30.
+- 17:33 (orchestrator): C37 is done (k = 1 chart, complete): control True, 1,316 non-Killing after N_12 all fail by order 16, 0 survivors. p = 37 complete in both charts.

@@ -1,0 +1,29 @@
+cluster_out.py copy of job 31360501 (request M132/C37), 12-02 17:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31360501|M132c37|mit_preemptable|COMPLETED|0:0|04:08:41|12:00:00|2026-12-02T13:19:21|2026-12-02T17:28:02|0|node3609|32|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C37/slurm.out
+31360501.batch|batch||COMPLETED|0:0|04:08:41||2026-12-02T13:19:21|2026-12-02T17:28:02||node3609|32||85744280K||
+31360501.extern|extern||COMPLETED|0:0|04:08:42||2026-12-02T13:19:21|2026-12-02T17:28:03||node3609|32||||
+
+== Slurm log slurm.out (1175 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C37/slurm.out
+host node3609 job 31360501 restart 0 start 2026-12-02T13:19:23-05:00 checkout 4175828d: CHUNK=2048 bash swarm/M132/cluster/census.sh 37 64 0 63 ../out/M132/C37 32
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+  built N_2: 502 terms (83 MB)
+  built N_4: 1855 terms (88 MB)
+  built N_6: 5685 terms (106 MB)
+  built N_8: 14840 terms (179 MB)
+  built N_10: 35221 terms (360 MB)
+  built N_12: 76419 terms (683 MB)
+prepared ../out/M132/C37/polys_p37_K12.pkl
+slices present: 64 of 64
+p = 37: Killing grid points 1774224, all survive N_2..N_12: True
+  after N2+N4+N6           survivors     67404772  Killing    1774224  non-Killing   65630548
+  after N8                 survivors      3549636  Killing    1774224  non-Killing    1775412
+  after N10                survivors      1822416  Killing    1774224  non-Killing      48192
+  after N12                survivors      1775540  Killing    1774224  non-Killing       1316
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 1292, '16': 24}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 0
+of which NOT helical: 0
+rc=0 end 2026-12-02T17:28:02-05:00
+
