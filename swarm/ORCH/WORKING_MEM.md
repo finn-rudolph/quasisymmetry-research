@@ -12,7 +12,8 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
 - **Paused:** M132 (Opus Agent, cores 4-7) after 1 h 53 of 4 h, waiting for C29t, C37/C37t, C41/C41t, C53/C53t, C61/C61t,
   R2 (then R3, R4 if R2 is quick). Resume it (SendMessage to its agent) when the answers are in, with 2 h 07 left; write
   each answer to `swarm/M132/INBOX.md`. Its referee runs now on cores 12-15 (the finished parts).
-- **Referee of X72** (cores 8-11): X72 ended 14:21, collected (claims rigidity near a torus of revolution).
+- **X72 done and refereed** (6cc23bb): vacuum neighbourhood rigidity near tori of revolution (in outline), axis theorem and
+  J.B = 0 (ACCEPTED). Second check of M132's level-5 finding running (cores 12-15).
 - **Not to other lanes until checked:** M132's mod-13 candidate (the user).
 - **X67 done and refereed** (3af23fe): (N) at level 4 is (R4) on periodic orbits; proposed next: (R4) near resonant
   helices (asked the user).
