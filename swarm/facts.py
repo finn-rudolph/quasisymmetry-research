@@ -362,6 +362,8 @@ def check_fact(graph, f, problems, cache):
             "a restated statement is a new fact with 'supersedes'")
     if f.path.stem != f.id:
         err(f"file name must be {f.id}.md")
+    if "[" in f.title or "]" in f.title:
+        err("title contains '[' or ']': every [[id|title]] reference to it would render raw; use parentheses")
     if sum(1 for g in graph.all if g.id == f.id) > 1:
         err(f"id {f.id} occurs in more than one file")
     if f.kind not in KINDS:
@@ -466,6 +468,9 @@ def check_fact(graph, f, problems, cache):
     if f.status == "open":
         if any(is_proof(e, refereed_only=True) for e in whole):
             err("status open, but accepted proved / exact evidence covers the whole statement")
+        if any(is_proof(e) for e in f.evidence if e.covers):
+            err("status open, but a proved / exact entry with 'covers' (graded ACCEPTED, accepted in outline or none) "
+                "settles part of the statement: use partial (README: open must have neither)")
         if parts_done:
             err(f"status open, but part {parts_done[0].id} is {parts_done[0].status}: use partial")
     refuted = [p for p in parts if p.status == "refuted"]

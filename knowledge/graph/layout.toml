@@ -363,7 +363,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "7c4c1119",  # Bounded and saturated obstruction images differ along X39's family and a stage-9 arc (X40)
   "36dd3176",  # Stage-9 closure is automatic where the crossing locus has its expected dimension (M95 Lemma K)
   "d3987f71",  # T and D as residuals of the slaved field u = N/W, and their syzygy (M64)
-  "383be15b",  # D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)
+  "383be15b",  # D(1,1,0) and D(0,3,0) are multiples of D(0,0,1) (M62)
   "892a2711",  # Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)
   "e78f3c05",  # Identification nr2 = q/2, ni2 = -r/2 (M40's jets and the line coordinates)
   "cf78fbd6",  # Source of CORE10's monomial pivots (M64)

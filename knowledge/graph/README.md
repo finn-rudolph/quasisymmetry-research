@@ -53,7 +53,7 @@ stay in the lanes' `theorem.md`, `result.md`, `REVIEW.md`; job IDs and running s
 ```
 +++
 id = "dc3f3ff7"                         # sha256(normalised statement)[:8]; the file is <id>.md
-title = "(AX)(ii-a) second target"      # short name, unique, may change
+title = "(AX)(ii-a) second target"      # short name, unique, may change; no square brackets (check)
 kind = "finite statement"               # see Kinds
 group = "(AX)(ii-a)"                    # rendered under this heading
 tags = ["AX", "vacuum", "cert"]         # for --tag; reuse the tags of knowledge/INDEX.md where they fit
@@ -122,20 +122,25 @@ counts, the title makes the file readable, and `check` requires it to be the tar
   cited verdicts (whitespace-normalised). It catches an edited grade, not every edited word.
 - An entry's grade is no stronger than its footing: when a result's proof applies a fact that is accepted only in
   outline (or that fact's conclusion is the result's conclusion), the entry is "accepted in outline", even if the
-  verdict accepts the new argument in full; the note says which footing limits it.
+  verdict accepts the new argument in full; the note says which footing limits it. The same holds for a step the
+  referee read only in outline: a verdict "ACCEPTED (step X read in outline)" gives "accepted in outline" when the
+  statement needs step X, and ACCEPTED when it does not (the user, 1 Dec 2026).
 - An entry without `covers` supports the whole statement. Results on samples (slices, points, a census at small
   primes) are entries with `covers`; a region with its own verdict (a line, a plane, a guard locus, a chart) is a
   part fact (`part_of`) with the restricted statement. A census or a slice never makes a statement more than CLAIM.
 - `status` (checked): proved / refuted needs an entry without `covers` at level proved or exact with grade ACCEPTED
   or accepted in outline (a referee's grade; `rules/COMMON.md`); grade none is allowed only with a `note` that says
   why (literature, a referee's own finding), else `check` warns; grade CLAIM is an error. partial needs a part that
-  is proved or partial, or such an entry with `covers`. open must have neither. superseded needs a fact that names it
+  is proved or partial, or such an entry with `covers`. open must have neither (checked: an open fact with such an
+  entry, grade none included, is an error). superseded needs a fact that names it
   in `supersedes`. A refuted part refutes its whole (error for a partial or proved whole).
 - Level propagation (`check`): no evidence entry may be at a higher level than a fact it depends on. A fact counts
   with its best whole-statement evidence if proved or refuted, and at most CLAIM if open or partial. Tools
   (`kind = "tool"`) are the trust base and cap no level: an exact result is exact relative to the exporters and
   checkers it names (as the referees write it, e.g. "ACCEPTED (exact, relative to qexp and M25)"); their own evidence
-  says how far they are validated.
+  says how far they are validated. So a result its referee grades "proved | ACCEPTED" is entered at level exact when
+  it rests on a fact whose best evidence is exact (a computation): the level records the weakest footing, not the
+  verdict's word, and the entry's note says so.
 - `depends_on` lists what the entry computes with or rests on: the facts it uses and the tools it ran. A second
   engine, a comparison or any other cross-check goes into `checked_by`, never into `depends_on`; it is shown but
   neither caps levels nor propagates in `revoke`. Depending on a refuted fact is an error, on a superseded one a

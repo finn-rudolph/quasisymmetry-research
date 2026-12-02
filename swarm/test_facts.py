@@ -330,6 +330,20 @@ def test_open_with_a_proved_part_must_be_partial(repo):
     assert "use partial" in messages(root)
 
 
+def test_open_with_an_exact_covers_entry_must_be_partial(repo):
+    root, g, _ = repo
+    write_fact(g, "S holds for every jet.", "S", evidence=[ev("exact", "none", covers="40 jets")])
+    assert "settles part of the statement: use partial" in messages(root)
+    write_fact(g, "S2 holds for every jet.", "S2", evidence=[ev("CLAIM", "none", covers="slices")])
+    assert sum("settles part of the statement" in p[2] for p in problems(root)) == 1   # a CLAIM slice does not
+
+
+def test_titles_without_square_brackets(repo):
+    root, g, _ = repo
+    write_fact(g, "D of index 1 vanishes.", "D[1,0] vanishes")
+    assert "title contains '[' or ']'" in messages(root)
+
+
 def test_unknown_fields_and_values(repo):
     root, g, _ = repo
     write_fact(g, "Odd fields.", "Odd", kind="theorem", status="done", colour="red")
