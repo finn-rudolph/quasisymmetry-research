@@ -23,3 +23,4 @@ report).
 | 12-02 13:13 | M134/CART8 | SUB | 31359767 | As requested (swarm/M134/cluster/README.md CART8): shell_job.sbatch, 1 core, 120G, 24 h, mit_preemptable, from the checkout at a120688; output redirected to ../out/M134/CART8/c4_L8.txt (not the checkout root). Expected last line 'SYMBOLIC CARTESIAN IDENTITY, LEVELS 4..8: ALL OK', exit 0; exit 3 = a check failed (a finding about M35's engine: tell M134 at once). Confirmation only; the necessity proof does not wait for it. On the end: copy c4_L8.txt to swarm/M134/. |
 | 12-02 13:13 | M132/C29 | REQ | - | census p=29 at all constants and W (D inert: expect 0 non-Killing survivors to order 30) (swarm/M132/cluster/README.md) |
 | 12-02 13:13 | M132/C41 | REQ | - | census p=41 at all constants and W (expect exactly the 4 helical points, blind re-finding) (swarm/M132/cluster/README.md) |
+| 12-02 13:13 | M132/C37 | REQ | - | census p=37 (secondary; expect 0) (swarm/M132/cluster/README.md) |
