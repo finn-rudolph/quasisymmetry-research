@@ -1,0 +1,23 @@
+cluster_out.py copy of job 31335059 (request M128/JOBS), 12-02 09:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31335059|M128_s7_p65537_K12_xbz_g4|mit_preemptable|COMPLETED|0:0|00:05:32|2-00:00:00|2026-12-02T09:20:21|2026-12-02T09:25:53|0|node3408|32|256G||~/orcd/scratch/orch/mhd_m128_jobs|~/orcd/scratch/orch/mhd_m128_jobs/../out/M128/JOBS/ans/s7_p65537_K12_xbz_g4_rab.slurm.out
+31335059.batch|batch||COMPLETED|0:0|00:05:32||2026-12-02T09:20:21|2026-12-02T09:25:53||node3408|32||12884704K||
+31335059.extern|extern||COMPLETED|0:0|00:05:32||2026-12-02T09:20:21|2026-12-02T09:25:53||node3408|32||||
+
+== Slurm log s7_p65537_K12_xbz_g4_rab.slurm.out (963 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m128_jobs/../out/M128/JOBS/ans/s7_p65537_K12_xbz_g4_rab.slurm.out
+host node3408 job 31335059 segment 0 start 2026-12-02T09:20:23-05:00 cpus 32 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+CKPT_ONE: the previous image is removed when a new write begins (ckpt_one.sh)
+b1f34bb55102894545d49c088162205e0bfbcaa4d45d9375d5587a603985327b  ../out/M128/JOBS/in/s7_p65537_K12_xbz_g4_rab.ms
+X,B,Z,rho,zg0,zt
+65537
+cmd: /orcd~ -f ../out/M128/JOBS/in/s7_p65537_K12_xbz_g4_rab.ms -o ../out/M128/JOBS/ans/s7_p65537_K12_xbz_g4_rab.answer -t 32 -v 2 -g 1 -l 44 (checkpoint every 10800s)
+rc=0 end 2026-12-02T09:25:52-05:00
+/var/spool/slurmd/job31335059/slurm_script: line 143: 885585 Terminated              bash swarm/M84/cluster/ckpt_one.sh "$CK" 20 300
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:26.28
+	Maximum resident set size (kbytes): 12735780
+[1]:
+
