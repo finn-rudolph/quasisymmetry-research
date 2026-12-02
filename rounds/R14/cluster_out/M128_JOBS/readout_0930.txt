@@ -1,0 +1,22 @@
+# swarm/M128/readout.py ../out/M128/JOBS/ans s7_p65537_K12_xbz_g4 s7_p65521_K12_xbz_g4, run on the cluster login node
+# from the pinned worktree ../mhd_m128_jobs (41d2b5a), 2 Dec 09:30, by the orchestrator
+== s7_p65537_K12_xbz_g4 (guard weight 4)
+   kill     basis, 11 elements, dimension 0, vdim 20  [s7_p65537_K12_xbz_g4_kill.ms.answer, mode g2, variables X,B,Z,rho,zg0]
+   ctl      basis, 11 elements, dimension 0, vdim 20  [s7_p65537_K12_xbz_g4_ctl.ms.answer, mode g2, variables X,B,Z,rho,zg0]
+   main     missing
+   rab      [1]  [s7_p65537_K12_xbz_g4_rab.answer, mode g1, variables X,B,Z,rho,zg0,zt]
+   control: OK: the 5 symmetric Killing points of Fix (with multiplicity; vdim 20 / weight 4) all lie on V_sigma
+   verdict: ALL KILLING: every point of V_sigma is a symmetric Killing point (mod p; CLAIM)
+== s7_p65521_K12_xbz_g4 (guard weight 4)
+   kill     basis, 11 elements, dimension 0, vdim 20  [s7_p65521_K12_xbz_g4_kill.ms.answer, mode g2, variables X,B,Z,rho,zg0]
+   ctl      basis, 11 elements, dimension 0, vdim 20  [s7_p65521_K12_xbz_g4_ctl.ms.answer, mode g2, variables X,B,Z,rho,zg0]
+   main     missing
+   rab      [1]  [s7_p65521_K12_xbz_g4_rab.answer, mode g1, variables X,B,Z,rho,zg0,zt]
+   control: OK: the 5 symmetric Killing points of Fix (with multiplicity; vdim 20 / weight 4) all lie on V_sigma
+   verdict: ALL KILLING: every point of V_sigma is a symmetric Killing point (mod p; CLAIM)
+== overall
+   ALL KILLING at every configuration (2): (N_sigma) at these symmetric constants, CLAIM
+exit 0
+# qslib.msolve profile, last lines
+s7_p65537_K12_xbz_g4_rab: msolve overall time 325.89 sec (elapsed) / 2349.50 sec (cpu)
+s7_p65521_K12_xbz_g4_rab: msolve overall time 215.72 sec (elapsed) / 1625.46 sec (cpu)

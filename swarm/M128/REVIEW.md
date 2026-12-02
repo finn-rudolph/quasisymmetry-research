@@ -294,3 +294,10 @@ M128's measurement hints g = 16 may be up to 2.5x faster). It needs one generato
    is the only route here that touches the exceptional set.
 4. Open question 3 is cheap to probe (1-2 h): decide "V_sigma = Killing points" from slices or from a triangular
    decomposition, which could replace Job S-type cluster runs altogether.
+
+## Addendum 2 Dec 2026: the cluster result of Job S (M128/JOBS)
+
+Referee of the cluster result (Claude Opus 5.5): `swarm/M128/REVIEW_JOBS.md` (written there at the orchestrator's
+request; script and log in `review/jobs/`). Verdict: the result holds as reported. At seed 7, in the quotient chart,
+rab = [1] mod 65537 and mod 65521, so ALL KILLING (CLAIM). Input, code, reading and meaning checks all pass. It is a
+detector result, not evidence for (N_sigma).

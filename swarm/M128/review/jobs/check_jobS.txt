@@ -1,0 +1,48 @@
+M128 gen_jobS: p 65537, i 256, seed 7, K 12, guard weight 4, r4_mod sha256 558797119e72c6a7
+symmetric constants (integers): {'hF': -320874, 'hFF': 987817, 'omF': -683647, 'omG': 0, 'lFF': -171996, 'lFG': 0, 'lGG': 365108}
+target coefficients c (integers): [123161, 738747, 336270, 980286]
+wrote WORKDIR/in/s7_p65537_K12_xbz_g4_rab.ms: variables X,B,Z,rho,zg0,zt, 8 polynomials, 292776 bytes, sha256 b1f34bb55102894545d49c088162205e0bfbcaa4d45d9375d5587a603985327b, lint OK
+wrote WORKDIR/in/s7_p65537_K12_xbz_g4_main.ms: variables X,B,Z,rho,zg0, 7 polynomials, 292163 bytes, sha256 7af24dbe6bc7da1880531cfd0ac6fc238aa8bee9fc5930af75b85a20e3bff90a, lint OK
+wrote WORKDIR/in/s7_p65537_K12_xbz_g4_ctl.ms: variables X,B,Z,rho,zg0, 11 polynomials, 292629 bytes, sha256 ce9a77b9091143343b087a6a25accd282a94242204e0e2d5bb768950991507d8, lint OK
+wrote WORKDIR/in/s7_p65537_K12_xbz_g4_kill.ms: variables X,B,Z,rho,zg0, 5 polynomials, 506 bytes, sha256 c92abd8b4347c3871356ba970474d4fa9b3f184ca4752b8051e5f5a2d0d3f2cb, lint OK
+M128 gen_jobS: p 65521, i 24297, seed 7, K 12, guard weight 4, r4_mod sha256 558797119e72c6a7
+symmetric constants (integers): {'hF': -320874, 'hFF': 987817, 'omF': -683647, 'omG': 0, 'lFF': -171996, 'lFG': 0, 'lGG': 365108}
+target coefficients c (integers): [123161, 738747, 336270, 980286]
+wrote WORKDIR/in/s7_p65521_K12_xbz_g4_rab.ms: variables X,B,Z,rho,zg0,zt, 8 polynomials, 292829 bytes, sha256 662d357aa5670a204b13d32402ded864ef7d6949482aaf440bec7434afc2aa61, lint OK
+wrote WORKDIR/in/s7_p65521_K12_xbz_g4_main.ms: variables X,B,Z,rho,zg0, 7 polynomials, 292216 bytes, sha256 db0e34a74cfbf65e927e99d8e624bfb429b790cb5b8c283443c000706857d586, lint OK
+wrote WORKDIR/in/s7_p65521_K12_xbz_g4_ctl.ms: variables X,B,Z,rho,zg0, 11 polynomials, 292682 bytes, sha256 372d6dcbb961c20d1987c7562d2136cec7b780301c5e12d4e2774765b96f030a, lint OK
+wrote WORKDIR/in/s7_p65521_K12_xbz_g4_kill.ms: variables X,B,Z,rho,zg0, 5 polynomials, 506 bytes, sha256 eed00e3688b892e309958ea85d7c28ef407d079faa0cb3a8664d057c99f43a7a, lint OK
+== 1. sha256: regenerated vs SHA256SUMS.txt vs the stage-2 driver log
+   s7_p65537_K12_xbz_g4_rab.ms b1f34bb55102894545d49c088162205e0bfbcaa4d45d9375d5587a603985327b SHA256SUMS: same; cluster log (job 31335059): same
+   s7_p65537_K12_xbz_g4_main.ms 7af24dbe6bc7da1880531cfd0ac6fc238aa8bee9fc5930af75b85a20e3bff90a SHA256SUMS: same
+   s7_p65537_K12_xbz_g4_ctl.ms ce9a77b9091143343b087a6a25accd282a94242204e0e2d5bb768950991507d8 SHA256SUMS: same
+   s7_p65537_K12_xbz_g4_kill.ms c92abd8b4347c3871356ba970474d4fa9b3f184ca4752b8051e5f5a2d0d3f2cb SHA256SUMS: same
+   s7_p65521_K12_xbz_g4_rab.ms 662d357aa5670a204b13d32402ded864ef7d6949482aaf440bec7434afc2aa61 SHA256SUMS: same; cluster log (job 31335060): same
+   s7_p65521_K12_xbz_g4_main.ms db0e34a74cfbf65e927e99d8e624bfb429b790cb5b8c283443c000706857d586 SHA256SUMS: same
+   s7_p65521_K12_xbz_g4_ctl.ms 372d6dcbb961c20d1987c7562d2136cec7b780301c5e12d4e2774765b96f030a SHA256SUMS: same
+   s7_p65521_K12_xbz_g4_kill.ms eed00e3688b892e309958ea85d7c28ef407d079faa0cb3a8664d057c99f43a7a SHA256SUMS: same
+== 2. exact controls on the workstation vs the stage-1 log (whitespace ignored; the log prints about 590 chars)
+   s7_p65537_K12_xbz_g4_kill: answer: BASIS (11 elements, mode g2); cluster head (590 chars) equal: yes
+   s7_p65537_K12_xbz_g4_ctl: answer: BASIS (11 elements, mode g2); cluster head (590 chars) equal: yes
+   s7_p65521_K12_xbz_g4_kill: answer: BASIS (11 elements, mode g2); cluster head (590 chars) equal: yes
+   s7_p65521_K12_xbz_g4_ctl: answer: BASIS (11 elements, mode g2); cluster head (590 chars) equal: yes
+== 3. read-out with the rab answers of the stage-2 logs
+   job 31335059: the driver's last line (answer without # lines): '[1]:'
+   job 31335060: the driver's last line (answer without # lines): '[1]:'
+== s7_p65537_K12_xbz_g4 (guard weight 4)
+   kill     basis, 11 elements, dimension 0, vdim 20  [s7_p65537_K12_xbz_g4_kill.answer, mode g2, variables X,B,Z,rho,zg0]
+   ctl      basis, 11 elements, dimension 0, vdim 20  [s7_p65537_K12_xbz_g4_ctl.answer, mode g2, variables X,B,Z,rho,zg0]
+   main     missing
+   rab      [1]  [s7_p65537_K12_xbz_g4_rab.answer, mode g1, variables X,B,Z,rho,zg0,zt]
+   control: OK: the 5 symmetric Killing points of Fix (with multiplicity; vdim 20 / weight 4) all lie on V_sigma
+   verdict: ALL KILLING: every point of V_sigma is a symmetric Killing point (mod p; CLAIM)
+== s7_p65521_K12_xbz_g4 (guard weight 4)
+   kill     basis, 11 elements, dimension 0, vdim 20  [s7_p65521_K12_xbz_g4_kill.answer, mode g2, variables X,B,Z,rho,zg0]
+   ctl      basis, 11 elements, dimension 0, vdim 20  [s7_p65521_K12_xbz_g4_ctl.answer, mode g2, variables X,B,Z,rho,zg0]
+   main     missing
+   rab      [1]  [s7_p65521_K12_xbz_g4_rab.answer, mode g1, variables X,B,Z,rho,zg0,zt]
+   control: OK: the 5 symmetric Killing points of Fix (with multiplicity; vdim 20 / weight 4) all lie on V_sigma
+   verdict: ALL KILLING: every point of V_sigma is a symmetric Killing point (mod p; CLAIM)
+== overall
+   ALL KILLING at every configuration (2): (N_sigma) at these symmetric constants, CLAIM
+== check_jobS: all comparisons hold
