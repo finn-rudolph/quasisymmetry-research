@@ -1,4 +1,4 @@
-Generated; do not edit. Source: knowledge/graph/ via `swarm/sw facts render` on 2026-12-01 22:28.
+Generated; do not edit. Source: knowledge/graph/ via `swarm/sw facts render` on 2026-12-01 22:40.
 
 # Facts: what is proved, claimed, open
 
@@ -185,8 +185,8 @@ Vacuum, stellarator-symmetric, nested tori, elliptic axis: (AX) -> no QS field (
 
 #### Theorem B [0aaac2d6]: proved as an implication from (P_G), (U), (S), (S0), (R*)
 Vacuum, stellarator-symmetric, degenerate axis: (P_G) + (U) + (S) + (S0) + (R*) -> no QS field.
-- Assumes: (P_G) [be043cb0, open]; (U) [b91a9fbb, open]; (S) [d2a3a49c, open]; (S0) [0028700e, open]; (R*) [c648f532,
-  open].
+- Assumes: (P_G) [be043cb0, open]; (U) [b91a9fbb, open]; (S) [d2a3a49c, partial]; (S0) [0028700e, open]; (R*)
+  [c648f532, partial].
 - [proved] ACCEPTED as an implication (referee_round3 M26).
 - Notes: Its finite inputs are superseded by (AX0) where W has a zero of order <= 5 (h(x0) != 0 for order >= 2) on the
   line: Theorem A0 [881d8f5d, proved], Theorem A0^(2) [da8faea6, proved], Theorem A0^(M), M = 3..5 [f24e9594, proved].
@@ -2498,7 +2498,7 @@ constant direction of B along the line exists.
 - Missing: free parameters.
 - Notes: Engines not recorded (slices of the M25/M26 engines, guide Table 5); revoke does not reach this fact.
 
-#### (S) [d2a3a49c]: open
+#### (S) [d2a3a49c]: partial
 (S) at stage 9 (real invariant jets in normal form at a point of the symmetry line): every jet with a k g != 0 and
 zero strain along the line has alpha_y = alpha_z = 0.
 - ACCEPTED, exact; referee_round3, cluster addendum to M22 / X34. Covers: one second jet, for all values of its
@@ -2521,7 +2521,7 @@ strain and W = 0 along the line has alpha_y = alpha_z = 0.
 - Missing: free parameters.
 - Notes: Engines not recorded (slices of the M25/M26 engines, guide Table 5); revoke does not reach this fact.
 
-#### (R*) [c648f532]: open
+#### (R*) [c648f532]: partial
 (R*) at stage 9 (real invariant jets in normal form at a point of the symmetry line): every jet with a k s != 0 and W
 = 0 along the line has chi_xxz = 2(h^2 + k^2) and k chi_xxy = 2h(h^2 + k^2).
 - Exact over Q: 40 second jets. Covers: 40 second jets.
@@ -4143,15 +4143,15 @@ and 12 D[0,3,0] = -(8 h0 - g0) D[0,0,1].
 - Notes:
   - Raw rows minus these relations: 1, 1, 4, 4, 9, 9, 16 at w = 5..11, the number of z-type rows of Phi_(w-4): label
     counts of the line system overcount by about a factor 2 (K9).
-  - Explains [[383be15b|D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)]] (`rounds/R9/IDEAS.md` U6). At stage 10
-    the relations give rank 14 - 9 = 5 modulo I_9 (M51's rank 5); which of CORE10's rows lie in I_9 is not derived
-    from them (exact for core[13], [14], [18]: Exact identities among CORE10's stage-10 rows: row 14 = (2h0 - g0)
-    times row 2 (M51) [fa116202, proved]).
+  - Explains D(1,1,0) and D(0,3,0) are multiples of D(0,0,1) (M62) [383be15b, proved] (`rounds/R9/IDEAS.md` U6). At
+    stage 10 the relations give rank 14 - 9 = 5 modulo I_9 (M51's rank 5); which of CORE10's rows lie in I_9 is not
+    derived from them (exact for core[13], [14], [18]: Exact identities among CORE10's stage-10 rows: row 14 = (2h0 -
+    g0) times row 2 (M51) [fa116202, proved]).
   - Re-derived independently by M119 (`swarm/M119/lane/AX_COMPUTATION.md`; M119 REVIEW verdict 1). M119's closed-form
     helical vacuum field (screw axis, u = K Killing) realises the symmetric jets with s0 = 0 at every stage (M119
     REVIEW verdict 8, ACCEPTED (proved); the closed form may be new).
 
-#### D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62) [383be15b]: proved
+#### D(1,1,0) and D(0,3,0) are multiples of D(0,0,1) (M62) [383be15b]: proved
 In qexp's symbolic exports of (AX)(i) (QEng(10, sym, sym, sym)), (ii-a) (QEng(10, sym, sym, 0)) and (ii-b) (QEng(9,
 sym, sym, 0, n2zero)), the stage-6 condition D[1,1,0] equals h0 D[0,0,1] and the stage-7 condition D[0,3,0] equals
 (8h0 - g0) D[0,0,1] (D[0,0,1] the stage-5 condition), identically in the jets; the same holds in e50's (i) exports
