@@ -13,7 +13,7 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   X72 independent exploration, functional-analytic tools (astra ultra, cores 8-11, ~/Code/lanes/X72, until 16:47;
   the question as the brief, PROBLEM_STATEMENT.md attached). Referee of X67 (cores 0-3). On each end: usage in
   LANES, a referee at once (independent lanes: collect first).
-- **Awaiting the user's go:** M134 review lane, footing of Theorem A_p (brief from the template, Opus, 12-15, 3 h).
+- **Also running:** M134 review lane, footing of Theorem A_p (Opus xhigh Agent, cores 12-15, from 12:53, 3 h).
 - **Not to X67/others until checked:** M132's mod-13 candidate (the user).
 - **Settled today:** Job S ALL KILLING at seed 7, both primes (detector result; refereed, `swarm/M128/REVIEW_JOBS.md`).
   X68-X70 not launched (brief writer's first tests, their BRIEF_NOTES). (N_sigma) at CLAIM for all parameters via
