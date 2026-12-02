@@ -1,0 +1,26 @@
+directions with a balance of X alone: 24 K 8
+(-1, -1, -1, -1, -1, -1, -2) initial-form sizes [292, 579, 1073, 1852, 3052, 4824, 7380, 10957] -> TIMEOUT
+(-1, 0, 1, 0, 0, -1, -1) initial-form sizes [38, 47, 56, 65, 74, 83, 92, 101] -> BALANCE dim 4
+(-1, 1, 1, 0, 0, -1, -1) initial-form sizes [26, 32, 38, 44, 50, 56, 62, 68] -> BALANCE dim 3
+(0, -1, -1, 1, -1, -1, -2) initial-form sizes [221, 445, 818, 1411, 2318, 3657, 5582, 8275] -> NOBALANCE
+(0, -1, 1, -1, -1, -1, -2) initial-form sizes [221, 445, 818, 1411, 2318, 3657, 5582, 8275] -> NOBALANCE
+(0, 0, 0, 0, 0, 0, 1) initial-form sizes [1286, 3054, 6438, 12463, 22547, 38689, 63430, 100158] -> TIMEOUT
+(0, 0, 0, 0, 0, 1, 0) initial-form sizes [888, 2047, 4240, 8015, 14276, 24052, 38947, 60628] -> TIMEOUT
+(0, 0, 0, 0, 0, 1, 1) initial-form sizes [778, 1703, 3311, 5945, 9995, 16031, 24628, 36600] -> TIMEOUT
+(0, 0, 0, 0, 1, 0, 0) initial-form sizes [882, 2041, 4234, 8008, 14268, 24044, 38936, 60617] -> TIMEOUT
+(0, 0, 0, 0, 1, 0, 1) initial-form sizes [772, 1697, 3305, 5938, 9987, 16023, 24618, 36589] -> TIMEOUT
+(0, 0, 0, 0, 1, 1, 0) initial-form sizes [508, 1086, 2088, 3668, 6102, 9618, 14655, 21477] -> TIMEOUT
+(0, 0, 0, 0, 1, 1, 1) initial-form sizes [433, 871, 1546, 2566, 3975, 5944, 8501, 11864] -> TIMEOUT
+(0, 0, 0, 1, 0, -1, -1) initial-form sizes [42, 55, 68, 81, 94, 107, 120, 133] -> BALANCE dim 6
+(0, 0, 1, 0, -1, 0, -1) initial-form sizes [40, 52, 64, 76, 88, 100, 112, 124] -> BALANCE dim 6
+(0, 1, 0, 0, 0, 0, 0) initial-form sizes [660, 1481, 3039, 5676, 10054, 16832, 27178, 42153] -> TIMEOUT
+(0, 1, 0, 0, 0, 0, 1) initial-form sizes [565, 1211, 2337, 4160, 6963, 11126, 17058, 25300] -> TIMEOUT
+(0, 1, 0, 0, 0, 1, 0) initial-form sizes [375, 778, 1484, 2581, 4272, 6709, 10190, 14914] -> TIMEOUT
+(0, 1, 0, 0, 0, 1, 1) initial-form sizes [310, 607, 1078, 1772, 2747, 4091, 5860, 8160] -> TIMEOUT
+(0, 1, 0, 0, 1, 0, 0) initial-form sizes [370, 772, 1478, 2574, 4264, 6700, 10180, 14903] -> TIMEOUT
+(0, 1, 0, 0, 1, 0, 1) initial-form sizes [305, 601, 1072, 1765, 2739, 4082, 5850, 8149] -> TIMEOUT
+(0, 1, 0, 0, 1, 1, 0) initial-form sizes [193, 365, 652, 1043, 1619, 2362, 3381, 4635] -> TIMEOUT
+(0, 1, 0, 0, 1, 1, 1) initial-form sizes [151, 267, 434, 655, 933, 1290, 1715, 2237] -> TIMEOUT
+(0, 1, 0, 1, 0, -1, -1) initial-form sizes [26, 34, 42, 50, 58, 66, 74, 82] -> BALANCE dim 5
+(0, 1, 1, 0, -1, 0, -1) initial-form sizes [24, 31, 38, 45, 52, 59, 66, 73] -> BALANCE dim 5
+result counts {'TIMEOUT': 16, 'BALANCE': 6, 'NOBALANCE': 2}

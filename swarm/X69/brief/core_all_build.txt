@@ -1,0 +1,4 @@
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; ; ; guards ['v', 't', 'u']; pivots [('a2v', 5), ('s2v', 7), ('a3v', 6), ('nr4', 7), ('s3v', 8), ('a4v', 7), ('ni4', 7), ('nr5', 9), ('s4v', 9), ('a5v', 8), ('ni5', 8), ('nr6', 9), ('s5v', 10), ('a6v', 9), ('ni6', 9), ('nr7', 10), ('s6v', 11), ('a7v', 10), ('ni7', 11), ('nr8', 11), ('a8v', 11), ('s7v', 11)] (158.6s)
+WROTE swarm/X69/brief/scratch/core_all_65521.pkl
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:08.26
+	Maximum resident set size (kbytes): 1923124

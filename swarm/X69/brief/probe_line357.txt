@@ -1,0 +1,37 @@
+[     0 s] D 20 parity 0: 226 rows, 1278 columns (11 target), 50 triangular pivot rows; dense block 176 x 1228 = 0.00 GB
+[     0 s] RESULT D 20 parity 0: 1278 monomials, dim I_D = 80 (triangular 50); K_D dimension 0 of 11 target monomials; pure monomials in I_D: none
+[     1 s] D 20 parity 1: 142 rows, 1032 columns (10 target), 33 triangular pivot rows; dense block 109 x 999 = 0.00 GB
+[     1 s] RESULT D 20 parity 1: 1032 monomials, dim I_D = 49 (triangular 33); K_D dimension 0 of 10 target monomials; pure monomials in I_D: none
+[     1 s] DONE D 20: pure monomials none
+[     0 s] D 24 parity 0: 1113 rows, 2767 columns (13 target), 183 triangular pivot rows; dense block 930 x 2584 = 0.01 GB
+[     1 s] RESULT D 24 parity 0: 2767 monomials, dim I_D = 376 (triangular 183); K_D dimension 0 of 13 target monomials; pure monomials in I_D: none
+[     1 s] D 24 parity 1: 772 rows, 2298 columns (12 target), 134 triangular pivot rows; dense block 638 x 2164 = 0.01 GB
+[     1 s] RESULT D 24 parity 1: 2298 monomials, dim I_D = 260 (triangular 134); K_D dimension 0 of 12 target monomials; pure monomials in I_D: none
+[     1 s] DONE D 24: pure monomials none
+[     1 s] D 28 parity 0: 4019 rows, 5473 columns (15 target), 524 triangular pivot rows; dense block 3495 x 4949 = 0.06 GB
+[     3 s] RESULT D 28 parity 0: 5473 monomials, dim I_D = 1345 (triangular 524); K_D dimension 0 of 15 target monomials; pure monomials in I_D: none
+[     3 s] D 28 parity 1: 2975 rows, 4644 columns (14 target), 408 triangular pivot rows; dense block 2567 x 4236 = 0.04 GB
+[     4 s] RESULT D 28 parity 1: 4644 monomials, dim I_D = 993 (triangular 408); K_D dimension 0 of 14 target monomials; pure monomials in I_D: none
+[     4 s] DONE D 28: pure monomials none
+[     1 s] D 30 parity 0: 7033 rows, 7490 columns (16 target), 833 triangular pivot rows; dense block 6200 x 6657 = 0.15 GB
+[     7 s] RESULT D 30 parity 0: 7490 monomials, dim I_D = 2353 (triangular 833); K_D dimension 0 of 16 target monomials; pure monomials in I_D: none
+[     7 s] D 30 parity 1: 5337 rows, 6410 columns (15 target), 661 triangular pivot rows; dense block 4676 x 5749 = 0.10 GB
+[    10 s] RESULT D 30 parity 1: 6410 monomials, dim I_D = 1780 (triangular 661); K_D dimension 0 of 15 target monomials; pure monomials in I_D: none
+[    10 s] DONE D 30: pure monomials none
+[     1 s] D 32 parity 0: 11797 rows, 10087 columns (17 target), 1278 triangular pivot rows; dense block 10519 x 8809 = 0.35 GB
+[    17 s] RESULT D 32 parity 0: 10087 monomials, dim I_D = 3938 (triangular 1278); K_D dimension 0 of 17 target monomials; pure monomials in I_D: none
+[    18 s] D 32 parity 1: 9154 rows, 8701 columns (16 target), 1032 triangular pivot rows; dense block 8122 x 7669 = 0.23 GB
+[    27 s] RESULT D 32 parity 1: 8701 monomials, dim I_D = 3051 (triangular 1032); K_D dimension 0 of 16 target monomials; pure monomials in I_D: none
+[    27 s] DONE D 32: pure monomials none
+[     2 s] D 34 parity 0: 19087 rows, 13392 columns (18 target), 1904 triangular pivot rows; dense block 17183 x 11488 = 0.74 GB
+[    55 s] RESULT D 34 parity 0: 13392 monomials, dim I_D = 6341 (triangular 1904); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[    56 s] D 34 parity 1: 15065 rows, 11636 columns (17 target), 1562 triangular pivot rows; dense block 13503 x 10074 = 0.51 GB
+[    86 s] RESULT D 34 parity 1: 11636 monomials, dim I_D = 5012 (triangular 1562); K_D dimension 0 of 17 target monomials; pure monomials in I_D: none
+[    86 s] DONE D 34: pure monomials none
+[     3 s] D 36 parity 0: 29884 rows, 17553 columns (19 target), 2767 triangular pivot rows; dense block 27117 x 14786 = 1.49 GB
+[   182 s] RESULT D 36 parity 0: 17553 monomials, dim I_D = 9467 (triangular 2767); K_D dimension 10 of 19 target monomials; pure monomials in I_D: t^18*k^18, t^20*k^16, t^22*k^14, t^24*k^12, t^26*k^10, t^28*k^8, t^30*k^6, t^32*k^4, t^34*k^2, t^36
+[   183 s] D 36 parity 1: 23957 rows, 15348 columns (18 target), 2298 triangular pivot rows; dense block 21659 x 13050 = 1.05 GB
+[   284 s] RESULT D 36 parity 1: 15348 monomials, dim I_D = 7922 (triangular 2298); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[   284 s] DONE D 36: pure monomials ['t^18*k^18', 't^20*k^16', 't^22*k^14', 't^24*k^12', 't^26*k^10', 't^28*k^8', 't^30*k^6', 't^32*k^4', 't^34*k^2', 't^36']
+
+[exited with code 0]

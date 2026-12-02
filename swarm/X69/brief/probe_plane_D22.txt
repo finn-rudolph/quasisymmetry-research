@@ -1,0 +1,7 @@
+[    14 s] D 22 parity 0: 18273 rows, 23163 columns (144 target), 2550 triangular pivot rows; dense block 15723 x 20613 = 1.21 GB
+[    71 s] RESULT D 22 parity 0: 23163 monomials, dim I_D = 6164 (triangular 2550); K_D dimension 0 of 144 target monomials; pure monomials in I_D: none
+[    76 s] D 22 parity 1: 12342 rows, 17321 columns (132 target), 1790 triangular pivot rows; dense block 10552 x 15531 = 0.61 GB
+[   102 s] RESULT D 22 parity 1: 17321 monomials, dim I_D = 4162 (triangular 1790); K_D dimension 0 of 132 target monomials; pure monomials in I_D: none
+[   102 s] DONE D 22: pure monomials none
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:41.95
+	Maximum resident set size (kbytes): 950688

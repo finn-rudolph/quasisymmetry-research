@@ -1,0 +1,34 @@
+X69 first test (fork of the brief writer, 2 Dec 2026). Universal pure degree of (AX)(i) at stage 11, M60's cores,
+M120's Macaulay probe (dixon_abcd.c probe mode) through an adapter. All runs mod 65521, core 18, under 3 GB,
+`SW_CORES=18 swarm/sw run M131 ...` (X69 had no BRIEF.md yet; M131 = the dropped Opus version of this lane).
+Evidence: exact mod 65521 for each stated (system, degree, parity); one prime; sizes = measured.
+
+Inputs (regenerable, in scratch/, not in git):
+  exp60.py 11 0 sym sym    -> raw_L11_0ss.json  sha256 f33e0798... (= d8c90967's raw), 51 s
+  core60.py RAW 65521 - t u core_h0_65521.pkl --order lin   (plane h0 = 0: 70 polys, 14 unknowns + g0, s0; tdeg <= 24)
+  exp60.py 11 sym sym sym  -> raw_L11_sss.json  sha256 5ea8f2d2... (= M88 W11GEN3's raw), 175 s
+  core60.py RAW 65521 t u v core_all_65521.pkl --order lin  (52 polys, 5 unknowns s1v nr2 nr3 ni2 ni3 + h0 g0 s0;
+     22 monomial pivots; 159 s, 1.9 GB)
+  restrict.py core_all 3:5:7 core_line357.pkl      (line (h0, g0, s0) = x (3, 5, 7))
+  restrict.py core_all 3:1:5:2:7:4 core_plane.pkl  (generic plane through 0, contains that line)
+Scripts: homog.py / homog_raw.py (gradings), sizes.py (Macaulay sizes), probe_core.py (the probe adapter).
+
+Results
+1. Neither the core nor the raw export is quasi-homogeneous (no grading at all): kappa-homogenisation is needed, as
+   in M120. Weights: Kummer weights (s1v, nr2, nr3, ni2, ni3) = (3, 2, 4, 3, 5) for the 3-parameter core, level
+   weights (s1v 3, s2v 5, nr_k 2k-2, ni_k 2k-1) for the h0 = 0 core; parameters and kappa 1. One Z/2 grading.
+2. Line (3, 5, 7), 3-parameter core: no pure form at D = 20, 24, 28, 30, 32, 34, 35 (both parities); at D = 36
+   (parity 0) K_D has dimension 10: x^36, x^34 k^2, ..., x^18 k^18. LINE DEGREE = 36 (probe_line357*.txt).
+   D = 36: 17553 + 15348 columns, dim I_D 9467 + 7922; 1.5 GB (32-bit), 4.7 min on one core.
+3. Plane h0 = 0 core (14 unknowns): no pure form up to D = 22 (both parities) and D = 24 (parity 1); dim I_D is 25-30 %
+   of the space at D = 22-24 (probe_plane_*.txt). Generators reach weighted degree 26; the D = 26 dense block is
+   31 + 17 GB (8-byte). 17 variables make this core the WORST case for a Macaulay probe (columns at D = 36: 1.36 M).
+4. Sizes (sizes_*.txt), total columns over both parities:
+     3-parameter core:  D 34: 0.98 M; 36: 1.40 M; 39: 2.33 M; 42: 3.75 M     (rows ~ columns at D 39-40)
+     generic plane:     D 36: 0.23 M; 39: 0.36 M; 42: 0.54 M
+   M120's degree-21 universal (ii-a) probe was ~0.78 M columns (599 GB per parity at 32 bits; CERT21D its certificate,
+   still running after 28 h of 48 h).
+Extrapolation (expected, not measured): plane degree >= 36 (its forms restrict to the line); with M120's gap of 3 the
+universal degree would be ~39. Dense block per parity at 32 bits ~ (cols/2)^2 * 4 B: ~1.9 TB at D 36, ~5 TB at D 39:
+beyond the 1.5 TB nodes with dixon_abcd.c's dense allocation. A generic plane at D 36-39 (~115-180 k per parity,
+50-130 GB) is a feasible cluster probe.

@@ -1,0 +1,10 @@
+[     9 s] RESULT D 17 parity 0: 5010 monomials, dim I_D = 734 (triangular 379); K_D dimension 0 of 90 target monomials; pure monomials in I_D: none
+[    11 s] RESULT D 17 parity 1: 3594 monomials, dim I_D = 450 (triangular 246); K_D dimension 0 of 81 target monomials; pure monomials in I_D: none
+[    11 s] DONE D 17: pure monomials none
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.88
+	Maximum resident set size (kbytes): 562976
+[    22 s] RESULT D 20 parity 0: 12861 monomials, dim I_D = 2765 (triangular 1240); K_D dimension 0 of 121 target monomials; pure monomials in I_D: none
+[    30 s] RESULT D 20 parity 1: 9472 monomials, dim I_D = 1812 (triangular 849); K_D dimension 0 of 110 target monomials; pure monomials in I_D: none
+[    30 s] DONE D 20: pure monomials none
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:30.11
+	Maximum resident set size (kbytes): 563136

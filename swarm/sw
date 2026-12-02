@@ -291,7 +291,10 @@ case $cmd in
     need_id "$1"; do_commit "$1" "$2" ;;
   run)
     [ $# -ge 1 ] || die "usage: swarm/sw run <ID> script.py [args]"
-    need_id "$1"; do_run "$@" ;;
+    # a brief writer's first test runs under the lane's ID before BRIEF.md exists (rules/BRIEF_REPO.md, First test):
+    # an existing directory swarm/<ID>/ is enough for run
+    if [[ "$1" =~ ^[A-Z][0-9]+$ ]] && [ -d "swarm/$1" ]; then :; else need_id "$1"; fi
+    do_run "$@" ;;
   ask)
     [ $# -eq 3 ] || die "usage: swarm/sw ask <ID> <request> \"<one line>\""
     need_id "$1"; do_ask "$1" "$2" "$3" ;;

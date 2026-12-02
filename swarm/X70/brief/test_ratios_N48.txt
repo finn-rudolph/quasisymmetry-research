@@ -1,0 +1,55 @@
+== generic 0: PDE residual 7.0e-13; s_min/s_max over ratios: min 3.981e-01 at theta=1.2523; max 5.902e-01; local minima 1.252:3.98e-01, 0.393:5.32e-01
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 1.521e+00, fit err 1.1e-14, real ratio roots theta = 
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 1.356e+02, fit err 9.2e-13, real ratio roots theta = 
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 4.118e+02, fit err 5.7e-13, real ratio roots theta = 
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 3.499e+00, fit err 3.8e-14, real ratio roots theta = 
+== generic 1: PDE residual 8.4e-13; s_min/s_max over ratios: min 4.049e-01 at theta=0.3360; max 9.562e-01; local minima 0.336:4.05e-01, 1.357:7.31e-01
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 7.859e-01, fit err 1.6e-14, real ratio roots theta = 
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 1.491e-01, fit err 8.9e-16, real ratio roots theta = 
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 6.075e+03, fit err 1.4e-11, real ratio roots theta = 0.5164, 1.6277
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 1.316e+00, fit err 5.6e-15, real ratio roots theta = 
+== generic 2: PDE residual 3.4e-13; s_min/s_max over ratios: min 5.796e-01 at theta=0.7592; max 8.735e-01; local minima 0.759:5.80e-01, 1.811:6.07e-01
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 3.814e-01, fit err 5.9e-15, real ratio roots theta = 1.1843, 1.9923
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 2.135e+03, fit err 2.5e-12, real ratio roots theta = 
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 2.751e-01, fit err 5.5e-15, real ratio roots theta = 1.2307, 2.5268
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 2.087e+00, fit err 4.2e-15, real ratio roots theta = 
+== symmetric: phi(x), m(x) (dy Killing): PDE residual 1.6e-14; s_min/s_max over ratios: min 0.000e+00 at theta=0.0000; max 3.517e-15; local minima 0.000:0.00e+00, 0.017:3.45e-17, 0.026:5.43e-17, 3.107:6.75e-17, 0.035:6.96e-17, 3.115:7.03e-17
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 1.476e-15, fit err 4.0e-17, real ratio roots theta = 
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 5.074e-15, fit err 1.8e-16, real ratio roots theta = 
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 2.108e-15, fit err 2.4e-17, real ratio roots theta = 
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 1.065e-15, fit err 3.7e-18, real ratio roots theta = 
+== symmetric: phi(x-y), m(x-y) (dx+dy Killing): PDE residual 1.4e-14; s_min/s_max over ratios: min 4.760e-15 at theta=1.9373; max 9.900e-15; local minima 1.937:4.76e-15, 1.859:4.84e-15, 2.073:4.89e-15, 1.959:4.89e-15, 2.121:4.92e-15, 1.985:4.92e-15
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 2.592e-14, fit err 3.0e-15, real ratio roots theta = 
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 9.178e-15, fit err 1.2e-15, real ratio roots theta = 
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 1.138e-14, fit err 1.7e-15, real ratio roots theta = 
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 1.484e-14, fit err 2.5e-15, real ratio roots theta = 
+== candidate: phi(x), m(y): PDE residual 1.1e-13; s_min/s_max over ratios: min 0.000e+00 at theta=0.0000; max 5.480e-01; local minima 0.000:0.00e+00, 0.921:5.09e-01, 2.221:5.09e-01
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 3.573e+00, fit err 1.6e-14, real ratio roots theta = 0.6208, 3.1416
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 2.760e-01, fit err 7.5e-16, real ratio roots theta = 0.0000, 0.8982
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 2.942e-01, fit err 6.2e-15, real ratio roots theta = 0.0756, 3.1416
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 1.151e+03, fit err 9.9e-13, real ratio roots theta = 0.0000, 1.6428
+== candidate: phi(x-y), m(x+y): PDE residual 4.8e-14; s_min/s_max over ratios: min 1.022e-14 at theta=2.3562; max 9.449e-01; local minima 2.356:1.02e-14
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 4.829e+00, fit err 1.3e-14, real ratio roots theta = 2.2939, 2.3562
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 5.963e-01, fit err 7.6e-15, real ratio roots theta = 1.2405, 2.3562
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 7.029e-01, fit err 5.3e-15, real ratio roots theta = 2.1175, 2.3562
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 1.178e+00, fit err 8.2e-15, real ratio roots theta = 2.3562, 2.6263
+== candidate: phi(x), m = 1 (g has the symmetry, m trivially): PDE residual 0.0e+00; s_min/s_max over ratios: min 0.000e+00 at theta=0.0000; max 2.928e-15; local minima 0.000:0.00e+00, 3.094:6.09e-18, 0.009:6.09e-18, 0.105:1.02e-17, 0.035:1.09e-17, 0.026:1.33e-17
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 2.636e-17, fit err 3.5e-18, real ratio roots theta = 
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 8.103e-18, fit err 7.0e-19, real ratio roots theta = 
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 1.983e-16, fit err 5.3e-17, real ratio roots theta = 
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 3.088e-15, fit err 2.1e-16, real ratio roots theta = 
+== candidate: phi = 0 (flat g), m generic: PDE residual 3.6e-12; s_min/s_max over ratios: min 4.323e-01 at theta=0.3796; max 9.679e-01; local minima 0.380:4.32e-01, 1.322:5.07e-01, 2.090:5.79e-01
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 1.299e+00, fit err 9.2e-15, real ratio roots theta = 0.6083, 1.2048, 1.5794, 3.1273
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 8.788e+00, fit err 8.5e-14, real ratio roots theta = 0.9363, 1.1533, 1.3714, 1.6509
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 2.041e+01, fit err 2.4e-14, real ratio roots theta = 0.2234, 0.3258, 0.9365, 1.6803
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 4.089e+00, fit err 1.6e-14, real ratio roots theta = 0.2702, 0.6867, 1.2655, 1.4920
+== candidate: phi = log m / 2 + 0, m generic (|beta|^2 weighted): PDE residual 7.0e-13; s_min/s_max over ratios: min 3.107e-01 at theta=1.2261; max 5.747e-01; local minima 1.226:3.11e-01
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 1.063e+01, fit err 1.7e-14, real ratio roots theta = 0.2300, 2.7183
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 3.460e-01, fit err 2.2e-15, real ratio roots theta = 0.4186, 2.9605
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 2.339e+01, fit err 2.0e-14, real ratio roots theta = 
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 8.201e+01, fit err 1.5e-13, real ratio roots theta = 0.7758, 1.7637
+== candidate: phi = -log m, m generic: PDE residual 5.7e-13; s_min/s_max over ratios: min 3.340e-01 at theta=3.1110; max 9.091e-01; local minima 3.111:3.34e-01, 2.190:4.79e-01, 1.584:5.95e-01, 0.912:6.38e-01
+   pair (np.int64(22), np.int64(24)),(np.int64(36), np.int64(45)): max|coef| 2.098e-01, fit err 4.0e-15, real ratio roots theta = 
+   pair (np.int64(1), np.int64(6)),(np.int64(39), np.int64(45)): max|coef| 4.910e-03, fit err 1.5e-16, real ratio roots theta = 2.1239, 2.5193
+   pair (np.int64(11), np.int64(14)),(np.int64(41), np.int64(20)): max|coef| 1.135e+01, fit err 3.0e-14, real ratio roots theta = 0.1853, 0.2668, 0.8481, 1.2480
+   pair (np.int64(13), np.int64(39)),(np.int64(12), np.int64(19)): max|coef| 1.042e+01, fit err 4.3e-14, real ratio roots theta = 0.7348, 0.7679, 1.6713, 2.3079

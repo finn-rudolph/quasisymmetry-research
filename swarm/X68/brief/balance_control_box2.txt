@@ -1,0 +1,26 @@
+box 2 primitive directions 75938 pass the support filter 181
+(-1, -1, -1, -1, -1, -1, -2) e -1 BALANCE dim 1
+(-1, 0, 1, 0, 0, -1, -1) e -1 BALANCE dim 4
+(-1, 1, 1, 0, 0, -1, -1) e -1 BALANCE dim 3
+(0, -1, -1, 1, -1, -1, -2) e -1 BALANCE dim 1
+(0, -1, 1, -1, -1, -1, -2) e -1 BALANCE dim 1
+(0, 0, 0, 0, 0, 0, 1) e -1 BALANCE dim 7
+(0, 0, 0, 0, 0, 1, 0) e -1 BALANCE dim 7
+(0, 0, 0, 0, 0, 1, 1) e -1 BALANCE dim 6
+(0, 0, 0, 0, 1, 0, 0) e -1 BALANCE dim 7
+(0, 0, 0, 0, 1, 0, 1) e -1 BALANCE dim 6
+(0, 0, 0, 0, 1, 1, 0) e -1 BALANCE dim 6
+(0, 0, 0, 0, 1, 1, 1) e -1 TIMEOUT
+(0, 0, 0, 1, 0, -1, -1) e -1 BALANCE dim 6
+(0, 0, 1, 0, -1, 0, -1) e -1 BALANCE dim 6
+(0, 1, 0, 0, 0, 0, 0) e -1 BALANCE dim 7
+(0, 1, 0, 0, 0, 0, 1) e -1 BALANCE dim 6
+(0, 1, 0, 0, 0, 1, 0) e -1 BALANCE dim 6
+(0, 1, 0, 0, 0, 1, 1) e -1 TIMEOUT
+(0, 1, 0, 0, 1, 0, 0) e -1 BALANCE dim 6
+(0, 1, 0, 0, 1, 0, 1) e -1 TIMEOUT
+(0, 1, 0, 0, 1, 1, 0) e -1 BALANCE dim 5
+(0, 1, 0, 0, 1, 1, 1) e -1 BALANCE dim 4
+(0, 1, 0, 1, 0, -1, -1) e -1 BALANCE dim 5
+(0, 1, 1, 0, -1, 0, -1) e -1 BALANCE dim 5
+directions with a balance of X alone (or undecided): 24 time 61.9

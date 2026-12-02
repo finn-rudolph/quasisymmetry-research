@@ -1,0 +1,115 @@
+coordinates ('t', 'a', 'c', 'd', 'u', 'v', 'j') K 8 surviving support directions 1925 sample 240
+restricted to 112 directions from swarm/X68/brief/invariant_closure_K8.txt
+(-1, 0, 0, 0, 1, 0, 0) sizes [2, 2, 2] ... e -2 Xh moves ['u', 'j'] -> NOBALANCE 0.11
+(0, 1, 0, -1, 1, 1, 0) sizes [2, 2, 2] ... e -2 Xh moves ['u', 'v'] -> NOBALANCE 0.07
+(-1, 0, 0, 0, 0, 1, 0) sizes [3, 3, 3] ... e -2 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(-1, 1, 0, 0, 1, 0, -1) sizes [3, 3, 3] ... e -2 Xh moves ['a', 'u'] -> NOBALANCE 0.07
+(0, 1, -1, 0, 1, 1, 0) sizes [3, 3, 3] ... e -2 Xh moves ['a', 'u', 'v'] -> NOBALANCE 0.07
+(0, 1, 0, 0, 1, -1, 1) sizes [3, 3, 3] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 1, -1, 0, -1, 0) sizes [3, 3, 3] ... e -5 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, -1, 1, -1, 1, -1) sizes [3, 3, 3] ... e -4 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(1, 1, 0, 1, 1, 1, 1) sizes [3, 3, 3] ... e -5 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, 1, 0, -1, 1, 0) sizes [3, 3, 3] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 0, -1, 1, 0, 1) sizes [4, 4, 4] ... e -2 Xh moves ['u', 'j'] -> NOBALANCE 0.07
+(0, 1, -1, 0, 1, 1, -1) sizes [4, 4, 4] ... e -2 Xh moves ['a', 'u', 'v'] -> NOBALANCE 0.07
+(0, 1, 0, 0, 0, -1, 1) sizes [4, 4, 4] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 0, 1, 0, 1, 0, 0) sizes [5, 5, 5] ... e -2 Xh moves ['u', 'j'] -> NOBALANCE 0.07
+(0, 0, -1, 0, 1, 0, 0) sizes [5, 5, 5] ... e -2 Xh moves ['u'] -> NOBALANCE 0.07
+(0, 0, 0, 0, -1, 1, 1) sizes [5, 5, 5] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, 0, -1, 0, 0, -1) sizes [5, 5, 5] ... e -1 Xh moves ['t', 'a', 'c', 'd', 'u', 'v'] -> NOBALANCE 0.07
+(1, -1, -1, 1, 0, 1, -1) sizes [5, 5, 5] ... e -4 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(1, -1, -1, 1, 1, 1, 1) sizes [5, 5, 5] ... e -6 Xh moves ['j'] -> NOBALANCE 0.07
+(1, -1, 1, -1, 1, 0, 0) sizes [5, 5, 5] ... e -5 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 1, -1, -1, -1, -1) sizes [5, 5, 5] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, 0, 1, 1, 0, 1) sizes [5, 5, 5] ... e -5 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, -1, 1, 1, 0, 0, 0) sizes [4, 4, 5] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, -1, 1, 1, 1, 1, -1) sizes [4, 4, 5] ... e -4 Xh moves ['u', 'v'] -> NOBALANCE 0.07
+(-1, 0, 1, 0, 0, 0, 1) sizes [6, 6, 6] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, -1, 0, 1, 0, -1) sizes [6, 6, 6] ... e -2 Xh moves ['u'] -> NOBALANCE 0.07
+(1, 0, 0, 1, 1, -1, -1) sizes [6, 6, 6] ... e -3 Xh moves ['u', 'j'] -> NOBALANCE 0.07
+(1, 1, 0, 1, 0, 1, 1) sizes [6, 6, 6] ... e -5 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 0, 1, -1, 0, -1) sizes [3, 4, 5] ... e -2 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(0, 1, 0, 1, -1, 1, 0) sizes [3, 4, 5] ... e -3 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(0, 1, 1, 0, 0, -1, 1) sizes [3, 4, 5] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 0, 1, 0, -1, -1) sizes [7, 7, 7] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 0, 0, -1, -1, 1) sizes [4, 5, 6] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, -1, 1, 1, -1, 1, 0) sizes [7, 4, 9] ... e -4 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(1, -1, -1, 1, 0, -1, -1) sizes [8, 8, 8] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, -1, 1, -1, -1, 0, 1) sizes [8, 8, 8] ... e -6 Xh moves ['j'] -> NOBALANCE 0.07
+(1, -1, -1, 1, -1, 0, -1) sizes [9, 9, 9] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, -1, 1, -1, 0, -1, 1) sizes [9, 9, 9] ... e -6 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, 1, 0, 0, 0, 0) sizes [9, 9, 9] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, -1, 1, -1, -1, -1, 1) sizes [13, 13, 13] ... e -6 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, 0, 1, 1, 1, 0) sizes [14, 14, 14] ... e -2 Xh moves ['u', 'v', 'j'] -> NOBALANCE 0.07
+(-1, 1, 1, 1, 0, 1, -1) sizes [5, 9, 9] ... e -3 Xh moves ['v'] -> NOBALANCE 0.07
+(-1, 1, 1, 1, 1, 1, 1) sizes [5, 9, 9] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, 0, -1, 1, 0, 1) sizes [9, 11, 13] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, 1, -1, 0, 1, 1) sizes [10, 12, 14] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 1, 0, 0, 1, 0) sizes [18, 18, 18] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, 1, 1, -1, 1, 1) sizes [8, 11, 14] ... e -6 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, 0, 1, 1, 0, 1) sizes [19, 19, 19] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, 0, 0, 1, 1, 1) sizes [12, 15, 18] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 0, 1, -1, 1, 1, 1) sizes [13, 16, 19] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, 0, -1, 0, 0, 1) sizes [14, 17, 20] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 1, 0, 0, 0, -1) sizes [25, 25, 25] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 0, -1, 1, 0, 1, -1) sizes [10, 14, 18] ... e -3 Xh moves ['v'] -> NOBALANCE 0.07
+(-1, 0, -1, 1, 1, 1, 1) sizes [10, 14, 18] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, -1, 1, 0, 0, 0) sizes [10, 14, 18] ... e -3 Xh moves ['a', 'j'] -> NOBALANCE 0.07
+(-1, 1, -1, 1, 1, 1, -1) sizes [10, 14, 18] ... e -3 Xh moves ['a', 'u', 'v'] -> NOBALANCE 0.07
+(1, 0, 1, 1, 0, 1, -1) sizes [10, 15, 20] ... e -4 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(1, 0, 1, 1, 1, 1, 1) sizes [10, 15, 20] ... e -6 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, 1, 1, 1, 0, 0) sizes [6, 11, 16] ... e -3 Xh moves ['u', 'j'] -> NOBALANCE 0.07
+(-1, 0, 0, -1, 0, 0, 0) sizes [18, 22, 26] ... e -2 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, 1, -1, 0, 0, -1) sizes [18, 22, 26] ... e -1 Xh moves ['t', 'a', 'c', 'd', 'u', 'v', 'j'] -> NOBALANCE 0.07
+(-1, 0, 1, -1, 1, 0, -1) sizes [21, 26, 31] ... e -2 Xh moves ['u'] -> NOBALANCE 0.07
+(-1, 0, 1, 1, 1, 0, 0) sizes [9, 19, 19] ... e -3 Xh moves ['u', 'j'] -> NOBALANCE 0.07
+(1, 1, 1, 1, -1, -1, 1) sizes [18, 24, 30] ... e -6 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, 1, 0, 0, -1, 0) sizes [22, 27, 32] ... e -2 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, -1, 1, 0, -1, 0) sizes [13, 19, 26] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 0, 1, 1, 1, 0) sizes [41, 41, 41] ... e -2 Xh moves ['u', 'v', 'j'] -> NOBALANCE 0.07
+(0, 0, 1, 0, -1, -1, -1) sizes [13, 19, 26] ... e -2 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, -1, 1, 1, -1, 1) sizes [13, 19, 26] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, 1, -1, -1, 1, 0) sizes [13, 19, 26] ... e -3 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(1, 0, -1, 0, 0, -1, 1) sizes [13, 19, 26] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 0, -1, -1, 1, 0) sizes [13, 19, 26] ... e -3 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(1, 1, 0, -1, -1, 0, -1) sizes [13, 19, 26] ... e -2 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(-1, 0, -1, 0, 0, -1, 1) sizes [14, 19, 27] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, -1, 0, 1, -1, 0) sizes [14, 19, 27] ... e -3 Xh moves ['a', 'u', 'j'] -> NOBALANCE 0.07
+(-1, -1, -1, 0, 1, 0, -1) sizes [14, 20, 27] ... e -3 Xh moves ['u'] -> NOBALANCE 0.07
+(-1, -1, 0, 0, -1, 0, 1) sizes [14, 20, 27] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 0, 0, -1, -1, 1, 0) sizes [14, 20, 27] ... e -3 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(-1, 0, 1, -1, -1, 1, -1) sizes [14, 20, 27] ... e -3 Xh moves ['v'] -> NOBALANCE 0.07
+(-1, 1, 0, -1, -1, 0, 1) sizes [14, 20, 27] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, 1, -1, -1, 0, 0) sizes [14, 20, 27] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, 1, 0, -1, 0, 0) sizes [21, 27, 33] ... e -2 Xh moves ['j'] -> NOBALANCE 0.08
+(0, 0, 1, 0, 1, 0, 0) sizes [45, 45, 45] ... e -2 Xh moves ['u', 'j'] -> NOBALANCE 0.07
+(0, -1, 0, -1, -1, 0, 0) sizes [18, 25, 33] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 1, 0, 1, 0, -1) sizes [50, 50, 50] ... e -2 Xh moves ['u'] -> NOBALANCE 0.07
+(-1, 0, 1, 0, 1, -1, 1) sizes [29, 36, 43] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 1, 1, 0, -1, 0) sizes [22, 31, 40] ... e -5 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 1, 0, 0, 0, 1) sizes [55, 55, 55] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 1, 1, 1, 0, -1, 1) sizes [14, 23, 32] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 0, 1, 1, -1, 1) sizes [35, 46, 57] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, 0, 0, 0, 0, -1) sizes [44, 57, 68] ... e -1 Xh moves ['a', 'u', 'v', 'j'] -> NOBALANCE 0.07
+(1, 0, 1, 1, -1, -1, 0) sizes [38, 52, 66] ... e -5 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, -1, 1, -1, 0, 1, 0) sizes [23, 37, 55] ... e -3 Xh moves ['v', 'j'] -> NOBALANCE 0.07
+(-1, -1, 0, 1, 0, 0, -1) sizes [22, 43, 52] ... e -2 Xh moves ['u', 'v', 'j'] -> NOBALANCE 0.07
+(-1, -1, 0, 1, 1, 0, 1) sizes [22, 43, 52] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, 0, -1, 1, 1, -1, 0) sizes [27, 41, 61] ... e -3 Xh moves ['u', 'j'] -> NOBALANCE 0.07
+(1, 0, 0, 0, 1, 0, 1) sizes [62, 82, 101] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, -1, -1, 1, 0, 0, 0) sizes [35, 56, 81] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(-1, -1, -1, 1, 1, 1, -1) sizes [35, 56, 81] ... e -3 Xh moves ['u', 'v'] -> NOBALANCE 0.07
+(0, 1, 1, 1, -1, 1, 1) sizes [26, 47, 75] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 0, 0, 0, -1, -1, 0) sizes [32, 55, 86] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 1, 1, 0, 0, 0) sizes [24, 51, 78] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 0, 1, 1, 1, 1, -1) sizes [24, 51, 78] ... e -3 Xh moves ['u', 'v'] -> NOBALANCE 0.07
+(-1, -1, 0, -1, -1, 0, -1) sizes [44, 70, 104] ... e -2 Xh moves ['v', 'j'] -> NOBALANCE 0.09
+(0, 0, 1, -1, -1, -1, -1) sizes [46, 73, 108] ... e -2 Xh moves ['j'] -> NOBALANCE 0.07
+(0, 1, 1, -1, -1, -1, 1) sizes [46, 73, 108] ... e -4 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, -1, 0, -1, -1, 0) sizes [46, 73, 108] ... e -3 Xh moves ['j'] -> NOBALANCE 0.07
+(1, 1, -1, -1, -1, -1, 1) sizes [52, 78, 116] ... e -4 Xh moves ['j'] -> NOBALANCE 0.16
+(-1, -1, 1, -1, -1, 0, -1) sizes [68, 116, 184] ... e -2 Xh moves ['v', 'j'] -> NOBALANCE 0.09
+(-1, -1, -1, 1, 0, -1, 0) sizes [83, 145, 234] ... e -3 Xh moves ['j'] -> NOBALANCE 0.09
+(0, 0, 1, 1, -1, 0, 1) sizes [70, 141, 243] ... e -4 Xh moves ['j'] -> NOBALANCE 0.09
+(0, 0, 1, 1, 1, -1, 0) sizes [70, 141, 243] ... e -3 Xh moves ['u', 'j'] -> NOBALANCE 0.09
+result counts {'NOBALANCE': 112}

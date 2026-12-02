@@ -1,0 +1,10 @@
+params {'hF': 62412, 'hFF': 16365, 'omF': 52948, 'omG': 2209, 'lFF': 26675, 'lFG': 35213, 'lGG': 26394} delta 19325
+Rstar: terms 312 degree 26 den (8, 0, 6, 6, 0, 0, 0)
+Rstar at the rational Killing control point (expect 0): 0
+Rstar at a random state (expect nonzero): 27276
+slice free ['u', 'v', 'j'] fixed {'t': 65233, 'a': 13282, 'c': 56058, 'd': 36711} k 3 Rstar on slice: terms 7 deg 2
+  control N_1..N_3: {'answer': 'dim=0 vdim=69', 'parsed': True, 'wall': 0.083, 'sampled_KiB': 3820, 'children_peak_KiB': 67444}
+  with Rstar: {'answer': 'dim=-1 vdim=0', 'parsed': True, 'wall': 0.083, 'sampled_KiB': 3824, 'children_peak_KiB': 67444}
+slice free ['a', 'u', 'v', 'j'] fixed {'t': 65233, 'c': 56058, 'd': 36711} k 4 Rstar on slice: terms 24 deg 4
+  control N_1..N_4: {'answer': 'dim=0 vdim=654', 'parsed': True, 'wall': 1.936, 'sampled_KiB': 24628, 'children_peak_KiB': 68568}
+  with Rstar: {'answer': 'dim=-1 vdim=0', 'parsed': True, 'wall': 0.608, 'sampled_KiB': 22228, 'children_peak_KiB': 68568}

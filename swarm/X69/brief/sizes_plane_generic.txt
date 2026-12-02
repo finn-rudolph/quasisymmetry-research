@@ -1,0 +1,19 @@
+names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u'] weights [3, 2, 4, 3, 5, 1, 1] + kappa 1
+generator weighted top degrees [12, 13, 13, 15, 15, 15, 16, 16, 16, 16, 16, 16, 17, 18, 18, 19, 20, 20, 21, 21, 21, 21, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 24, 25, 25, 25, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 31, 31, 31, 31, 34, 34]
+max top 34 ; kappa exponent ranges (top - bottom): [6, 6, 6, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 18, 20, 20, 20, 20, 22, 22]
+Z/2 gradings: dimension 1 (of 7 variables; kappa gets the parity it needs per generator)
+D  30: columns          83904  rows          45827  (dense upper bound 28.6 GB at 8 B)
+D  31: columns         100095  rows          62014  (dense upper bound 46.2 GB at 8 B)
+D  32: columns         118883  rows          82965  (dense upper bound 73.5 GB at 8 B)
+D  33: columns         140606  rows         109827  (dense upper bound 115.1 GB at 8 B)
+D  34: columns         165634  rows         143979  (dense upper bound 177.7 GB at 8 B)
+D  35: columns         194374  rows         187023  (dense upper bound 270.8 GB at 8 B)
+D  36: columns         227275  rows         240864  (dense upper bound 384.9 GB at 8 B)
+D  37: columns         264823  rows         307732  (dense upper bound 522.5 GB at 8 B)
+D  38: columns         307552  rows         390199  (dense upper bound 704.7 GB at 8 B)
+D  39: columns         356044  rows         491253  (dense upper bound 944.5 GB at 8 B)
+D  40: columns         410930  rows         614352  (dense upper bound 1258.1 GB at 8 B)
+D  41: columns         472895  rows         763427  (dense upper bound 1666.2 GB at 8 B)
+D  42: columns         542685  rows         942985  (dense upper bound 2194.2 GB at 8 B)
+D  43: columns         621102  rows        1158166  (dense upper bound 2874.2 GB at 8 B)
+D  44: columns         709016  rows        1414762  (dense upper bound 3745.4 GB at 8 B)

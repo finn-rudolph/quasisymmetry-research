@@ -1,0 +1,5 @@
+[     2 s] D 35 parity 0: 23957 rows, 15348 columns (18 target), 2298 triangular pivot rows; dense block 21659 x 13050 = 1.05 GB
+[   103 s] RESULT D 35 parity 0: 15348 monomials, dim I_D = 7922 (triangular 2298); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[   104 s] D 35 parity 1: 19087 rows, 13392 columns (18 target), 1904 triangular pivot rows; dense block 17183 x 11488 = 0.74 GB
+[   157 s] RESULT D 35 parity 1: 13392 monomials, dim I_D = 6341 (triangular 1904); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[   157 s] DONE D 35: pure monomials none

@@ -1,0 +1,10 @@
+N=32 K=4 G=[[1.0, 0.0], [0.0, 1.0]]: parameters 162, residual rows 159744, |r(sym)|_max = 4.08e-07
+singular values (largest, then the 30 smallest): 5.433e+06
+1.64e+03 1.56e+03 1.38e+03 1.36e+03 1.18e+03 1.16e+03 1.06e+03 9.95e+02 7.76e+02 6.93e+02 6.10e+02 5.71e+02 1.27e-02 7.64e-05 4.67e-05 1.92e-05 8.99e-06 6.48e-06 4.17e-06 1.99e-06 1.34e-06 1.13e-06 8.74e-07 7.52e-07 5.44e-07 4.77e-07 4.56e-07 3.73e-07 3.45e-07 2.57e-07
+nullity at rel. threshold 1e-06: 18
+nullity at rel. threshold 1e-08: 18
+nullity at rel. threshold 1e-09: 17
+nullity at rel. threshold 1e-10: 17
+expected (x-only perturbations of phi and log m): 18
+|J restricted to x-only directions|_max / |J|_max = 8.26e-09
+null vectors' weight outside x-only modes: 3.62e-07 6.33e-10 7.03e-10 4.12e-10 2.00e-10 2.55e-10 2.59e-10 6.33e-11 1.24e-10 1.34e-10 5.48e-11 7.01e-11 8.85e-11 7.88e-11 6.36e-11 3.80e-11 2.08e-11 2.07e-11

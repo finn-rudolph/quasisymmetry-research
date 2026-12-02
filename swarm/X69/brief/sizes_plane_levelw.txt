@@ -1,0 +1,10 @@
+[     7 s] D 14 parity 0: 480 rows, 1790 columns (64 target), 97 triangular pivot rows; dense block 383 x 1693 = 0.00 GB
+[     8 s] D 14 parity 1: 274 rows, 1240 columns (56 target), 59 triangular pivot rows; dense block 215 x 1181 = 0.00 GB
+[     8 s] D 17 parity 0: 2195 rows, 5010 columns (90 target), 379 triangular pivot rows; dense block 1816 x 4631 = 0.06 GB
+[     9 s] D 17 parity 1: 1352 rows, 3594 columns (81 target), 246 triangular pivot rows; dense block 1106 x 3348 = 0.03 GB
+[    10 s] D 20 parity 0: 8207 rows, 12861 columns (121 target), 1240 triangular pivot rows; dense block 6967 x 11621 = 0.60 GB
+[    12 s] D 20 parity 1: 5386 rows, 9472 columns (110 target), 849 triangular pivot rows; dense block 4537 x 8623 = 0.29 GB
+[    14 s] D 22 parity 0: 18273 rows, 23163 columns (144 target), 2550 triangular pivot rows; dense block 15723 x 20613 = 2.41 GB
+[    19 s] D 22 parity 1: 12342 rows, 17321 columns (132 target), 1790 triangular pivot rows; dense block 10552 x 15531 = 1.22 GB
+[    24 s] D 24 parity 0: 38626 rows, 40585 columns (169 target), 5010 triangular pivot rows; dense block 33616 x 35575 = 8.91 GB
+[    36 s] D 24 parity 1: 26740 rows, 30757 columns (156 target), 3594 triangular pivot rows; dense block 23146 x 27163 = 4.68 GB
