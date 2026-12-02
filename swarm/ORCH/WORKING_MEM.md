@@ -26,7 +26,9 @@ so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
   (9/10 UNIT, M60 OOM): OUT rows 21:49; referee addendum for both CONES jobs running (Opus xhigh, cores 14-15).
 - Tooling: `swarm/sw run` takes SW_CORES and SW_THREADS (42c5f71). Suggest to the user a line in `rules/REFEREE.md`
   (theirs): referees run with `SW_CORES=<their cores>`.
-- Next free IDs: M127, X66.
+- M127 (Opus xhigh Agent, cores 16-19, about 2 h, from 21:5x; the user): M120's weights vs M123's grading; on its end: a
+  referee.
+- Next free IDs: M128, X66.
 
 ## Cluster jobs of M120 and M123 (from 30 Nov; still to read)
 
