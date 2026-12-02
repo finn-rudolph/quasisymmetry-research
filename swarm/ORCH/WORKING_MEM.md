@@ -9,11 +9,12 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   setup, its cores); show the briefs to the user and launch on their go; referee prompts name only the lane, cores,
   who runs beside and decisions taken; lanes on cores 0-15, the orchestrator's runs on 16-19; lanes in the repository
   always have the cluster; ideas lanes Fable or Astra, Opus for measurements, brief writers, referees.
-- **Running:** X67 closure of the axis in R^3 at finite W (astra max via codex_lane.sh, cores 0-3, from 10:57, 4 h).
-  On its end: usage in LANES, a referee at once.
-- **Brief writer** (Opus, 16-19) for M132 symmetric (R4) with constants free (Opus, 4-7, 3 GB), X71 pressure near-axis
-  hierarchy (astra, 8-11, 2 GB), M133 symmetric pressure class (Fable, 12-15, 2 GB); 4 h each. Read its briefs
-  critically, show the user, launch on their go.
+- **Running:** M132 symmetric (R4) at all constants, candidate first (Opus xhigh Agent, cores 4-7, from 12:37, 4 h);
+  X72 independent exploration, functional-analytic tools (astra ultra, cores 8-11, ~/Code/lanes/X72, until 16:47;
+  the question as the brief, PROBLEM_STATEMENT.md attached). Referee of X67 (cores 0-3). On each end: usage in
+  LANES, a referee at once (independent lanes: collect first).
+- **Awaiting the user's go:** M134 review lane, footing of Theorem A_p (brief from the template, Opus, 12-15, 3 h).
+- **Not to X67/others until checked:** M132's mod-13 candidate (the user).
 - **Settled today:** Job S ALL KILLING at seed 7, both primes (detector result; refereed, `swarm/M128/REVIEW_JOBS.md`).
   X68-X70 not launched (brief writer's first tests, their BRIEF_NOTES). (N_sigma) at CLAIM for all parameters via
   Theorem 1 (`swarm/ORCH/review_R14_composed_claim.md`). M129-M131, X66 dropped (orchestrator briefs).
@@ -25,7 +26,7 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   (Job S's referee: harmless; "a prime above 2^15"); `rules/REFEREE.md`: referees run with `SW_CORES=<their cores>`.
 - **Watcher:** restart after every exit (current background task in this session).
 - Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
-- Next free IDs: M134, X72. Astra in the repo: `codex_lane.sh`.
+- Next free IDs: M135, X73. Astra in the repo: `codex_lane.sh`.
 
 ## Cluster jobs of M120 and M123
 
