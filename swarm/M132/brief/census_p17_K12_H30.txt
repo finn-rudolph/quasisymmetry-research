@@ -1,0 +1,72 @@
+  built N_2: 487 terms (80 MB)
+  built N_4: 1817 terms (83 MB)
+  built N_6: 5494 terms (99 MB)
+  built N_8: 14457 terms (165 MB)
+  built N_10: 34010 terms (335 MB)
+  built N_12: 73881 terms (652 MB)
+p 17, K 12: polynomials ready in 78.8 s; terms {2: 487, 4: 1817, 6: 5494, 8: 14457, 10: 34010, 12: 73881}; KC terms [3, 3, 11, 31]
+grid: 4352 Fix points x 1419857 constant points = 6.18e+09
+coefficient matrices: {2: 40, 4: 92, 6: 181, 8: 329, 10: 561, 12: 940} monomials in the constants; 7.3 s
+phase 1 (416.0 s): cumulative survivors after [2, 4, 6, 8]: [363537724, 21450748, 1331846, 147764]
+  after N10: 78430 survivors, 73984 Killing, 4446 non-Killing
+  after N12: 74242 survivors, 73984 Killing, 258 non-Killing
+positive control: 73984 Killing grid points (gam bet != 0); all survive N_2..N_12: True (264.6 s)
+Hurwitz check of the 258 non-Killing survivors (orders 14..30, 132.6 s): first failing order -> count {14: 246, 16: 12}
+non-Killing survivors of ALL even orders up to 30: 0
+
+RESULT p=17 K=12: grid 4352 x 1419857; non-Killing survivors of N_2..N_12: 258; random model (cumulative, non-Killing): ['3.63e+08', '2.14e+07', '1.26e+06', '7.4e+04', '4.35e+03', '256']
+  after N2+N4+N6+N8            survivors     147764  Killing    73984  non-Killing      73780
+  after N10                    survivors      78430  Killing    73984  non-Killing       4446
+  after N12                    survivors      74242  Killing    73984  non-Killing        258
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(7), np.int64(9), np.int64(1)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(2), np.int64(11), np.int64(4), np.int64(9))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(10), np.int64(8), np.int64(1)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(2), np.int64(11), np.int64(4), np.int64(9))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(1), np.int64(15), np.int64(8)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(7), np.int64(12), np.int64(14), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(6), np.int64(16), np.int64(7)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(7), np.int64(14), np.int64(7), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(11), np.int64(1), np.int64(7)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(7), np.int64(14), np.int64(7), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(16), np.int64(2), np.int64(8)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(7), np.int64(12), np.int64(14), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(6), np.int64(9), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(8), np.int64(9), np.int64(0), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(11), np.int64(8), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(8), np.int64(9), np.int64(0), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(2), np.int64(13), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(10), np.int64(0), np.int64(2), np.int64(6))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(15), np.int64(4), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(10), np.int64(0), np.int64(2), np.int64(6))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(8), np.int64(6), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(14), np.int64(2), np.int64(11), np.int64(12))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(9), np.int64(11), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(14), np.int64(2), np.int64(11), np.int64(12))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(7), np.int64(2), np.int64(5)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(14), np.int64(4), np.int64(3), np.int64(16))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(10), np.int64(15), np.int64(5)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(14), np.int64(4), np.int64(3), np.int64(16))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(8), np.int64(11), np.int64(15)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(15), np.int64(11), np.int64(2), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(9), np.int64(6), np.int64(15)), (hF, hFF, omF, lFF, lGG) = (np.int64(0), np.int64(15), np.int64(11), np.int64(2), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(4), np.int64(7), np.int64(12)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(0), np.int64(16), np.int64(3), np.int64(16))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(13), np.int64(10), np.int64(12)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(0), np.int64(16), np.int64(3), np.int64(16))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(3), np.int64(1), np.int64(14)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(3), np.int64(3), np.int64(0), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(14), np.int64(16), np.int64(14)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(3), np.int64(3), np.int64(0), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(1), np.int64(4), np.int64(15)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(4), np.int64(1), np.int64(13), np.int64(2))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(4), np.int64(3), np.int64(0)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(4), np.int64(4), np.int64(6), np.int64(4))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(13), np.int64(14), np.int64(0)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(4), np.int64(4), np.int64(6), np.int64(4))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(16), np.int64(13), np.int64(15)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(4), np.int64(1), np.int64(13), np.int64(2))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(5), np.int64(4), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(8), np.int64(6), np.int64(8), np.int64(7))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(12), np.int64(13), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(8), np.int64(6), np.int64(8), np.int64(7))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(5), np.int64(1), np.int64(6)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(9), np.int64(8), np.int64(10), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(12), np.int64(16), np.int64(6)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(9), np.int64(8), np.int64(10), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(6), np.int64(10), np.int64(1)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(13), np.int64(6), np.int64(6), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(11), np.int64(7), np.int64(1)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(13), np.int64(6), np.int64(6), np.int64(15))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(3), np.int64(7), np.int64(14)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(14), np.int64(6), np.int64(10), np.int64(3))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(14), np.int64(10), np.int64(14)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(14), np.int64(6), np.int64(10), np.int64(3))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(5), np.int64(1), np.int64(0)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(16), np.int64(5), np.int64(2), np.int64(1))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(12), np.int64(16), np.int64(0)), (hF, hFF, omF, lFF, lGG) = (np.int64(1), np.int64(16), np.int64(5), np.int64(2), np.int64(1))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(3), np.int64(9), np.int64(0)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(0), np.int64(7), np.int64(6), np.int64(6))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(14), np.int64(8), np.int64(0)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(0), np.int64(7), np.int64(6), np.int64(6))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(6), np.int64(9), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(1), np.int64(3), np.int64(11), np.int64(5))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(11), np.int64(8), np.int64(2)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(1), np.int64(3), np.int64(11), np.int64(5))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(7), np.int64(1), np.int64(13)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(1), np.int64(16), np.int64(10), np.int64(2))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(10), np.int64(16), np.int64(13)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(1), np.int64(16), np.int64(10), np.int64(2))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(6), np.int64(14), np.int64(1)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(3), np.int64(11), np.int64(14), np.int64(3))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(11), np.int64(3), np.int64(1)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(3), np.int64(11), np.int64(14), np.int64(3))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(7), np.int64(16), np.int64(4)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(5), np.int64(1), np.int64(9), np.int64(0))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(10), np.int64(1), np.int64(4)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(5), np.int64(1), np.int64(9), np.int64(0))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(5), np.int64(13), np.int64(3)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(6), np.int64(15), np.int64(9), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(12), np.int64(4), np.int64(3)), (hF, hFF, omF, lFF, lGG) = (np.int64(2), np.int64(6), np.int64(15), np.int64(9), np.int64(14))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(3), np.int64(7), np.int64(6)), (hF, hFF, omF, lFF, lGG) = (np.int64(3), np.int64(2), np.int64(15), np.int64(9), np.int64(8))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(4), np.int64(7), np.int64(14)), (hF, hFF, omF, lFF, lGG) = (np.int64(3), np.int64(2), np.int64(9), np.int64(5), np.int64(8))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(13), np.int64(10), np.int64(14)), (hF, hFF, omF, lFF, lGG) = (np.int64(3), np.int64(2), np.int64(9), np.int64(5), np.int64(8))
+  NON-KILLING SURVIVOR (gam, bet, rho) = (np.int64(14), np.int64(10), np.int64(6)), (hF, hFF, omF, lFF, lGG) = (np.int64(3), np.int64(2), np.int64(15), np.int64(9), np.int64(8))
+total 905.3 s, max RSS 1062 MB
+exit 0

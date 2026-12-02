@@ -24,8 +24,8 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after t
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- With a brief writer (the user, 2 Dec): M132 symmetric (R4) with the constants free (Opus); X71 pressure near-axis
-  hierarchy (astra); M133 symmetric pressure class (Fable)
+- M132: symmetric (R4) at all constants and W (Opus); brief ready (`swarm/M132/BRIEF.md`), awaiting the user's go. The
+  brief writer's census found an unrefereed non-Killing candidate mod 13 (`swarm/M132/BRIEF_NOTES.md`)
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
@@ -37,6 +37,8 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| X71 | Pressure near-axis hierarchy to its first overdetermined level (panel: fable P3) | Planned: astra xhigh, cores 8-11, 2 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: answered by the first test (`swarm/X71/BRIEF_NOTES.md`): first overdetermined level 4 as in vacuum, one profile constant per level, separants as in vacuum; but with pressure level 4 does not force Killing (M23 Thm 6, X31: non-Killing families die at level 6), so the lane would exclude nothing |
+| M133 | Stellarator-symmetric pressure class (panel: opus P2) | Planned: Fable xhigh, cores 12-15, 2 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec (`swarm/M133/BRIEF_NOTES.md`): obstruction counts done (M100, X46); a full-domain (AX_p) run infeasible by the records; the footing of Theorem A_p is referee-sized (2-3 h) |
 | X67 | Closure of the axis in R^3 at finite W (panel: astra P2 + opus P3): an identity along a closed axis from levels <= 4 and closure in R^3 forcing h_F >= 0 at every constant and W, or exactly why not; helix-on-cylinder filter | In the repository; astra (gpt-6.2-astra) max via codex_lane.sh; cores 0-3, 2 GB; brief writer (Opus) | 2 Dec 10:57, 4 h | RUNNING |
 | X68 | Rigidity at level 4 by an argument at infinity (panel: fable P1) | Planned: astra max, cores 4-7, 2 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: the brief writer's first test (`swarm/X68/BRIEF_NOTES.md`): the invariance step adds no condition on 240 directions; X62's step needs algebraic orbits; ends at complex zeros of Q survive; draft kept in `brief/` |
 | X69 | Universal degree of (AX)(i) at stage 11, a measurement (panel: opus P1) | Planned: astra max, cores 8-11, 3 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: answered by the brief writer's first test (`swarm/X69/BRIEF_NOTES.md`): line degree 36 mod 65521, universal expected near 39, M120's dense method about 1.9-5 TB; exact (i) needs new tooling or M93's lift |

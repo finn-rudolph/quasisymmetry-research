@@ -1,0 +1,15 @@
+p 65537, i 256, field term counts [2, 2, 2, 2, 1, 1, 28, 28, 116], M (2, 2, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+N_1 raw terms 1814; on Fix: zero  (0.0 s, 64 MB)
+N_2 raw terms 5403; on Fix (k=1): 515 terms, total degree 12, joint degree in constants 4, degrees {'gam': 6, 'bet': 12, 'rho': 5, 'hF': 3, 'hFF': 3, 'omF': 4, 'lFF': 2, 'lGG': 2} (0.0 s, 64 MB)
+N_3 raw terms 13868; on Fix: zero  (0.1 s, 66 MB)
+N_4 raw terms 33521; on Fix (k=1): 1916 terms, total degree 16, joint degree in constants 6, degrees {'gam': 8, 'bet': 16, 'rho': 7, 'hF': 4, 'hFF': 4, 'omF': 5, 'lFF': 2, 'lGG': 2} (0.2 s, 68 MB)
+N_5 raw terms 74766; on Fix: zero  (0.4 s, 74 MB)
+N_6 raw terms 159039; on Fix (k=1): 5810 terms, total degree 20, joint degree in constants 7, degrees {'gam': 10, 'bet': 20, 'rho': 9, 'hF': 5, 'hFF': 5, 'omF': 6, 'lFF': 3, 'lGG': 3} (0.8 s, 86 MB)
+N_7 raw terms 321158; on Fix: zero  (1.6 s, 118 MB)
+N_8 raw terms 623991; on Fix (k=1): 15302 terms, total degree 24, joint degree in constants 9, degrees {'gam': 12, 'bet': 24, 'rho': 11, 'hF': 6, 'hFF': 6, 'omF': 7, 'lFF': 3, 'lGG': 3} (3.3 s, 153 MB)
+N_9 raw terms 1167666; on Fix: zero  (6.2 s, 215 MB)
+N_10 raw terms 2116708; on Fix (k=1): 36219 terms, total degree 28, joint degree in constants 10, degrees {'gam': 14, 'bet': 28, 'rho': 13, 'hF': 7, 'hFF': 7, 'omF': 9, 'lFF': 4, 'lGG': 4} (11.6 s, 337 MB)
+N_11 raw terms 3727468; on Fix: zero  (20.7 s, 410 MB)
+N_12 raw terms 6391509; on Fix (k=1): 78788 terms, total degree 32, joint degree in constants 12, degrees {'gam': 16, 'bet': 32, 'rho': 15, 'hF': 8, 'hFF': 8, 'omF': 10, 'lFF': 5, 'lGG': 5} (36.0 s, 652 MB)
+total 80.8 s
+exit 0

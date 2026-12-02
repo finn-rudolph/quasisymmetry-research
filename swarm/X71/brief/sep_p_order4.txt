@@ -1,0 +1,25 @@
+first-order terminal R2 is zero: True
+=== X28 order 2 (M126 level 3): 1 conditions c_2..c_1 plus the ODE; 0.0s
+ODE (order 2): terms 58, orders (P,T) = (2,2), constants ['b20', 'b11', 'b02', 'I2', 'pp']
+   separant d/dP2 = 8/3*P0 ; pressure constants in it: [] ; equals vacuum separant: True
+   separant d/dT2 = 8/3*T0 ; pressure constants in it: [] ; equals vacuum separant: True
+   pressure part: terms 14, orders (P,T) = (0,0)
+f2 (algebraic free function, MHS analogue of Lemma 4.2): terms 37, orders (P,T) = (1,1), constants ['b20', 'b11', 'b02', 'I2', 'pp']
+   separant d/dP1 = -L^2*nui*k1 + 5*L*nui*P0 ; pressure constants in it: [] ; equals vacuum separant: True
+   separant d/dT1 = 1/2*L^3 - 1/2*L*nui^2*k1^2 + 4*L*nui*T0 - 1/2*nui^2*k0*P0^2 + nui^2*k1*P0 ; pressure constants in it: [] ; equals vacuum separant: True
+   pressure part: terms 8, orders (P,T) = (0,0)
+=== X28 order 3 (M126 level 4): 2 conditions c_2..c_2 plus the ODE; 1.0s
+c2 (order 3): terms 477, orders (P,T) = (4,4), constants ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'j2', 'I2', 'pp', 'I4']
+   separant d/dP4 = 1/3*nui*k0^2*P0 ; pressure constants in it: [] ; equals vacuum separant: True
+   separant d/dT4 = 1/3*nui*k0^2*T0 ; pressure constants in it: [] ; equals vacuum separant: True
+   pressure part: terms 173, orders (P,T) = (2,2)
+ODE (order 3): terms 1563, orders (P,T) = (5,5), constants ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'j2', 'I2', 'pp', 'I4']
+   separant d/dP5 = -2/3*nui^2*k0^2*P0^2 + 2/3*nui^2*k0*k1*P0 ; pressure constants in it: [] ; equals vacuum separant: True
+   separant d/dT5 = -2/3*nui^2*k0^2*P0*T0 + 2/3*nui^2*k0*k1*T0 ; pressure constants in it: [] ; equals vacuum separant: True
+   pressure part: terms 553, orders (P,T) = (4,4)
+f3 (algebraic free function, MHS analogue of Lemma 4.2): terms 854, orders (P,T) = (4,4), constants ['b20', 'b11', 'b02', 'c30', 'c21', 'c12', 'c03', 'j2', 'I2', 'pp']
+   separant d/dP4 = -4/9*nui^3*k0*P0^2 + 4/9*nui^3*k1*P0 ; pressure constants in it: [] ; equals vacuum separant: True
+   separant d/dT4 = -4/9*nui^3*k0*P0*T0 + 4/9*nui^3*k1*T0 ; pressure constants in it: [] ; equals vacuum separant: True
+   pressure part: terms 315, orders (P,T) = (3,3)
+swarm/sw: line 109: 565909 Killed                     "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 137): most likely above 2 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)

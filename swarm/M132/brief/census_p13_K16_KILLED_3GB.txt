@@ -1,0 +1,10 @@
+  built N_2: 477 terms (80 MB)
+  built N_4: 1763 terms (83 MB)
+  built N_6: 5407 terms (100 MB)
+  built N_8: 14235 terms (157 MB)
+  built N_10: 33473 terms (325 MB)
+  built N_12: 69894 terms (607 MB)
+  built N_14: 143223 terms (1486 MB)
+swarm/sw: line 109: 566242 Killed                     "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 137): most likely above 3 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+exit 137
