@@ -39,3 +39,4 @@ report).
 | 12-02 13:40 | M132/R2 | REQ | - | ladder rung 2 (secondary; only after R1's cost is known) (swarm/M132/cluster/README.md) |
 | 12-02 13:45 | M132/R2 | SUB | 31363490, 31363497 | As requested (swarm/M132/cluster/README.md R2; its condition met: R1 took 84-121 s): ladder rung 2 (constants on a random 2-plane, seed 7, K = 14), one job per prime (65537: 31363490, 65521: 31363497), rung2.sh generates the inputs, checks them against SHA256SUMS_rung2.txt, runs controls and rab; 32 cores, 380G, 48 h, mit_preemptable (no checkpointing: rung 1 took 2 min), from 4ca4bbe. Expected: controls agree; rab [1] at both primes = no non-Killing component over a constant set of codimension <= 2 (CLAIM). |
 | 12-02 13:45 | M132/R2 | REQ | - | rung 2 NOW (R1 took 2 min/4 GB); command cluster/rung.sh in README 'R2, R3, R4' (swarm/M132/cluster/README.md) |
+| 12-02 13:45 | M132/R3 | REQ | - | rung 3 after R2 (README 'R2, R3, R4') (swarm/M132/cluster/README.md) |
