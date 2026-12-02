@@ -182,6 +182,12 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
 - **Heuristic:** the candidate's field Q(sqrt D) with large discriminant and heights about 10^13-10^25 looks like a
   "random" quadratic point of an overdetermined system, not a special symmetric object; the structure is in the
   ansatz (a 7-unknown system with 23 equations that happens to have a quadratic solution pair), not in the numbers.
+- **Exact, a third closure obstruction:** M126's level-2 loop identity (Thm 9 input, result.md of M126:
+  h_F = <(Re g/K)^2> + omega_0^2 <kappa^-4> - 2 omega_0 <tau kappa^-2>, means over any closed axis, omega_0 = W/4)
+  is, on a helical axis (kappa = 1, tau = w, omega_0 = gam = y), the mean of the Riccati equation x' = C - x^2:
+  C = <x^2> >= 0. The real point has C = KC1 = -0.2801 < 0, so the loop identity excludes it directly (besides the
+  helix and the tan pole). Any closed helical-axis germ needs C >= 0, and C > 0 gives x = sqrt(C) tanh(...), not
+  periodic: on closed axes the helical family collapses to C = 0, x = 0, i.e. Killing.
 - **For X67 (closure at finite W):** a real elliptic level-4 solution with W != 0 exists; any closure identity must
   hold for it or exclude it by the axis (it is a helix with tau = 0.0317, which cannot close, and its data have a
   pole at s = 2.968).
