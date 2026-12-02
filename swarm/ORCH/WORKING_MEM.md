@@ -8,21 +8,24 @@ close (ed99654). Its aim is not yet agreed with the user.
 - **Direction (the user, 30 Nov-1 Dec):** off the Taylor/jet route for (AX)(i); geometric and global arguments,
   "geometry and beauty", no patchwork. Lanes at most about 4 h (memory: lane-time-limit). Independent astra-ultra lanes
   with short briefs; referees start at once without asking; lanes only with the user.
-- **No lanes running.** All of R13's lanes and referees ended (X59-X65, M127). The geometric route so far: the
-  degenerate-axis route is closed (X59, X62, X63); bound-free (N) neighbourhoods near non-circular spherical curves (X60)
-  and planar curves passing a closure-moment test (X65, stellarator-symmetric example); (R4) open (X64; the decisive
-  W-free test is beyond a 1 TB node). The frontier: (N) with abs(W) bounded away from 0, which nothing touches yet.
-- **For the next merge** (refereed after ed99654): X64, X65, M127 reviews, M123's CONES addendum (R14 LANES, open items).
-- **Cluster (the user, 2 Dec):** Job S (X64 review) prepared by M128 (cores 0-7, about 1 h; then the user approves the submission); cone_M60 skipped. Job S: msolve, 2 primes x 2 points,
-  64-256 GB, <= 24 h.
+- **Running (2 Dec from 09:2x, 4 h each; the user chose all four panel lanes):** M129 closure at finite W (Opus max,
+  cores 4-7), M130 rigidity at infinity (Fable xhigh, 8-11, gate 1 h), M131 stage-11 universal degree (Opus xhigh,
+  12-19, measurement, job spec not registered), X66 foliation of tori with pressure (astra via codex_lane.sh, 0-3,
+  CODEX_HOURS=4). On each end: LANES usage, a referee at once. Strategy panel: `rounds/R14/strategy/`; referee
+  note on Opus's composed claim: `swarm/ORCH/review_R14_composed_claim.md` (CLAIM holds; for the next merge and the
+  R13 table rows; guide.tex Theorem 1 status paragraph out of date).
+- **Job S** (M128/JOBS, the user: one point): stage 1 31335058 OK (controls 8/8); rab runs 31335059, 31335060 queued
+  (256G, 48 h, CKPT_ONE=1, worktree ../mhd_m128_jobs at 41d2b5a). On the end: OUT rows, readout.py (README Reading),
+  delete ans/<TAG>_rab.ckpt/, then the worktree. A detector only (panel, referee).
+- **For the next merge** (refereed after ed99654): X64, X65, M127, M128 reviews, M123's CONES addendum, the composed-claim note.
   Do not submit PLINE or PUNIV (M127's referee). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
 - `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
-- **Watcher:** background task b675vf13w (restarted 2 Dec after the M128/JOBS REQ row); restart after every exit.
+- **Watcher:** background task by3wfeyld (restarted 2 Dec 09:2x); restart after every exit.
 - Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
 - Tooling (2 Dec): `swarm/sw` refuses a non-integer SW_MEM_GB and warns about a "|" inside a LANES cell (it made R13's
   X63-X65 rows look live); the collect hint says git add -f for ignored evidence. Suggest to the user a line in
   `rules/REFEREE.md` (theirs): referees run with `SW_CORES=<their cores>`.
-- Next free IDs: M129, X66.
+- Next free IDs: M132, X67. Astra in the repo: `codex_lane.sh` (memory astra-via-script).
 
 ## Cluster jobs of M120 and M123
 
