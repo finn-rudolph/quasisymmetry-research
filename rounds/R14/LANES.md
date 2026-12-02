@@ -24,18 +24,20 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after t
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- X67: closure of the axis in R^3 at finite W (panel: astra P2 + opus P3); brief ready (`swarm/X67/BRIEF.md`), awaiting the user's go
+- With a brief writer (the user, 2 Dec): M132 symmetric (R4) with the constants free (Opus); X71 pressure near-axis
+  hierarchy (astra); M133 symmetric pressure class (Fable)
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
 
-Next free IDs: M132 (Claude), X71 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M134 (Claude), X72 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| X67 | Closure of the axis in R^3 at finite W (panel: astra P2 + opus P3): an identity along a closed axis from levels <= 4 and closure in R^3 forcing h_F >= 0 at every constant and W, or exactly why not; helix-on-cylinder filter | In the repository; astra (gpt-6.2-astra) max via codex_lane.sh; cores 0-3, 2 GB; brief writer (Opus) | 2 Dec 10:57, 4 h | RUNNING |
 | X68 | Rigidity at level 4 by an argument at infinity (panel: fable P1) | Planned: astra max, cores 4-7, 2 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: the brief writer's first test (`swarm/X68/BRIEF_NOTES.md`): the invariance step adds no condition on 240 directions; X62's step needs algebraic orbits; ends at complex zeros of Q survive; draft kept in `brief/` |
 | X69 | Universal degree of (AX)(i) at stage 11, a measurement (panel: opus P1) | Planned: astra max, cores 8-11, 3 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: answered by the brief writer's first test (`swarm/X69/BRIEF_NOTES.md`): line degree 36 mod 65521, universal expected near 39, M120's dense method about 1.9-5 TB; exact (i) needs new tooling or M93's lift |
 | X70 | Field and pressure on a foliation of tori (panel: astra P1) | Planned: astra xhigh, cores 12-15, 1 GB, 4 h; brief writer (Opus) | not launched | DROPPED before launch 2 Dec: fails the critic's test (`swarm/X70/BRIEF_NOTES.md`): the all-ratios branch is C6 Lemma 2's (excluded); the ordinary branch is a Grad-Shafranov-type reformulation; Solov'ev control reproduced |
