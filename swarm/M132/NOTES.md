@@ -97,3 +97,9 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
     full field (hz.py knows nothing of the ansatz): 8 random points of the {L3b, L4} family (random y, l_FF; search
     over (w, h_F, l_GG)) all give orbits that are helical to order 20 (K^(n) = (i w)^n, |K|^2 constant), and Xi_4,
     X Xi_4, X^2 Xi_4 from hz agree with the XI rational function at all 8. X^2 Xi_4 != 0 at 7 of 8 (not in V).
+24. Positive control of the Rabinowitsch read-out at the helical constants (`gen_rung.py --d 0 --consts`, p = 65537,
+    the conjugate with gam^2 a square; k = 1 chart, unknowns gam, bet, rho; N_2..N_12; guard weight 1):
+    kill = [1] (no Killing point at these constants in the k = 1 chart, as expected: Killing constants have
+    codimension 1 there); main: vdim 2, basis rho = 18167, gam = -21256 bet, bet^2 = -45901 (the helical pair, reduced;
+    `fixed_helical_p65537_main.txt`); rab (target sum c_i KC_i): NOT unit, vdim 2. So the pipeline sees the helical
+    points when they are on the plane, and V at these constants is exactly the helical pair (mod 65537).

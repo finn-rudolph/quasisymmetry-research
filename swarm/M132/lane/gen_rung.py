@@ -33,6 +33,8 @@ ap.add_argument('--gw', type=int, default=4)
 ap.add_argument('--cache', required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--kinds', default='main,rab,ctl,kill')
+ap.add_argument('--consts', default=None, help='d = 0 only: the five constants mod p, comma separated (e.g. the '
+                'helical point reduced mod p: a positive control of the Rabinowitsch read-out)')
 ap.add_argument('--helguard', action='store_true', help='add the guard f(omF) != 0, f the omega_F minimal polynomial '
                 'of the 4 helical non-Killing points (needed at D = 5, the top, where they lie on the plane)')
 args = ap.parse_args()
@@ -42,6 +44,9 @@ eqs, kcd = pickle.loads(Path(args.cache).read_bytes())
 assert max(eqs) >= K, 'cache has N_j only up to %d' % max(eqs)
 rng = random.Random(args.seed)
 a = [rng.choice([-1, 1]) * rng.randrange(1, 10 ** 6) for _ in range(5)]
+if args.consts:
+    assert d == 0
+    a = [int(v) for v in args.consts.split(',')]
 bs = [[rng.choice([-1, 1]) * rng.randrange(1, 10 ** 6) for _ in range(5)] for _ in range(d)]
 ci = [rng.choice([-1, 1]) * rng.randrange(1, 10 ** 6) for _ in range(4)]
 tn = ['t%d' % (l + 1) for l in range(d)]
@@ -73,7 +78,7 @@ for j, f in zip(range(2, K + 1, 2), N):
     print('  N_%d: %d terms, total degree %d' % (j, len(f), f.total_degree()))
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
-tag = 'rung%d_s%d_p%d_K%d_g%d' % (d, args.seed, p, K, args.gw)
+tag = 'rung%d_s%d_p%d_K%d_g%d' % (d, args.seed, p, K, args.gw) + ('_fixed' if args.consts else '')
 guard = gam * bet
 guards = [guard]
 if args.helguard:

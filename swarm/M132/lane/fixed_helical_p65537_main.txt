@@ -1,0 +1,11 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 65537
+#variable order:       gam, bet, rho, zg0
+#monomial order:       graded reverse lexicographical
+#length of basis:      4 elements sorted by increasing leading monomials
+#---
+[1*zg0^1+43884,
+1*rho^1+47370,
+1*gam^1+21256*bet^1,
+1*bet^2+45901]:

@@ -111,6 +111,12 @@ over C at all constants (the top rung is out of reach; below).
     space (k = 1 chart). Rungs 2, 3, 4 requested (`cluster/rung.sh`, README "R2, R3, R4"); rung 1 being this cheap,
     rung 4 (7 unknowns, K = 18) may be in reach; the helical points (codimension 5) stay invisible up to rung 4.
 
+11. **Positive control of the decisive read-out** (`gen_rung.py --d 0 --consts`, p = 65537): at the helical constants
+    (one conjugate reduced mod p; k = 1 chart; unknowns gam, bet, rho; N_2..N_12) the main system has vdim 2 (the
+    helical pair: rho = 18167, gam = -21256 bet, bet^2 = -45901; `fixed_helical_p65537_main.txt`), there is no
+    Killing point, and the Rabinowitsch run with target sum c_i KC_i is NOT unit. So the rung pipeline does detect
+    such points when they lie on its plane. Exact mod p.
+
 ## Proof that the candidate lies in V (all orders)
 
 **Theorem A.** Let P* be the candidate (k = 1; gam with gam^2, bet = (gam*bet)/gam, rho and the five constants as in
