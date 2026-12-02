@@ -1,0 +1,4 @@
+Dv = 1/2*x^2*u - 1/4*x^2*ui*k*omF + 1/2*x^2*ui*k - 7/4*x^2*ui*hF + 1/2*x^2*ui - 2*x^2 + 3/2*x*ui*v - 1/2*x*ui*k*hF*omG + x*ui*k*omG - 5/2*x*v - x*k*omG - 3/2*u^2 + 1/4*u*hF + 6*u - ui*v^2 + ui*k*hF - 1/4*ui*k*hFF + 1/4*ui*k*omF - 3/4*ui*k + ui*hF^2 - 2*ui*hF + ui - k*omF + 4*k + 9/2*hF - 9/2
+L4_W11 terms 133 v degree 3 top degree 5 top on point 2*(3*v**3 + 26*v**2 + 8*v + 152)
+L4_H03 terms 677 v degree 4 top degree 6 top on point -(v**4 - 57*v**3 - 1362*v**2 - 52*v + 552)/(24*k**2)
+L4_H30 terms 677 v degree 4 top degree 6 top on point -k*(31*v**4 + 153*v**3 - 654*v**2 - 4*v - 120)/24

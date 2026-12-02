@@ -1,0 +1,12 @@
+C3 56 monomials 34 spatial exponents, z degree 3
+degree 9 support [(1, 2, 0, 2), (1, 1, 1, 2), (1, 0, 2, 2), (0, 0, 0, 3)]
+-Z**2*(4*L**2*d*q + 8*L**2*q**2 - 4*L**2*q + 10*L*X*q + L*X - 2*X**2 + 3*Z)/4
+W11 154 monomials 65 spatial exponents, z degree 4
+degree 11 support [(-1, 0, 0, 4), (0, 2, 0, 3), (0, 1, 1, 3), (0, 0, 2, 3)]
+Z**3*(4*L**2*d*q + 8*L**2*q**2 - 4*L**2*q - 3*L*X*q + L*X + 3*X**2 - 2*Z)/2
+W+ 1039 monomials 211 spatial exponents, z degree 6
+degree 16 support [(-2, 0, 0, 6), (-1, 2, 0, 5), (-1, 1, 1, 5), (-1, 0, 2, 5)]
+-Z**5*(13*L**2*d*q - L**2*d + 29*L**2*q**2 - 19*L**2*q + 2*L**2 - 4*L*X*q + L*X + 8*X**2 - 7*Z)/2
+W- 948 monomials 198 spatial exponents, z degree 5
+degree 14 support [(-2, 1, 0, 5), (-2, 0, 1, 5), (-1, 3, 0, 4), (-1, 2, 1, 4), (-1, 1, 2, 4), (-1, 0, 3, 4)]
+Z**4*(48*L**3*d**2*q + 208*L**3*d*q**2 - 40*L**3*d*q + 224*L**3*q**3 - 96*L**3*q**2 - 8*L**3*q - 104*L**2*X*d*q + 6*L**2*X*d - 256*L**2*X*q**2 + 108*L**2*X*q + 2*L**2*X + 170*L*X**2*q - 25*L*X**2 - 122*L*Z*q + 34*L*Z - 97*X**3 + 87*X*Z)/8
