@@ -33,6 +33,8 @@ ap.add_argument('--gw', type=int, default=4)
 ap.add_argument('--cache', required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--kinds', default='main,rab,ctl,kill')
+ap.add_argument('--helguard', action='store_true', help='add the guard f(omF) != 0, f the omega_F minimal polynomial '
+                'of the 4 helical non-Killing points (needed at D = 5, the top, where they lie on the plane)')
 args = ap.parse_args()
 p, d = args.p, args.d
 K = args.K or 2 * d + 10
@@ -73,12 +75,17 @@ out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 tag = 'rung%d_s%d_p%d_K%d_g%d' % (d, args.seed, p, K, args.gw)
 guard = gam * bet
+guards = [guard]
+if args.helguard:
+    omF_t = cons[2]
+    guards.append(omF_t * omF_t * (378254065877 % p) - omF_t * (2889266257719 % p) + S.constant(5509756883844 % p))
+    tag += '_hel'
 kinds = args.kinds.split(',')
 for kind in kinds:
     polys = {'main': N, 'rab': N, 'ctl': N + KC, 'kill': KC}[kind]
     tgt = T if kind == 'rab' else None
     path = out / ('%s_%s.ms' % (tag, kind))
-    w = msolve.write_input(str(path), polys, p, names, guards=[guard], target=tgt, guard_weight=args.gw,
+    w = msolve.write_input(str(path), polys, p, names, guards=guards, target=tgt, guard_weight=args.gw,
                            target_weight=args.gw, keep_unused=True, aux_last=True)
     lint = msolve.lint_file(str(path)).summary()
     print('  %s: %d polys, sha256 %s, lint %s' % (path.name, w.n_polys, w.sha256[:16], lint))

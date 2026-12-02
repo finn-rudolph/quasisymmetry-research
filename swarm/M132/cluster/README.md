@@ -138,3 +138,17 @@ mkdir -p ../out/M132/C61 ../out/M132/C61t && for T in "" t; do for h in 0 1; do 
 Expected: all Killing points survive (control) in every run. C53: exactly 2 non-Killing survivors to order 30, helical
 (the sigma- conjugate; gam^2 is a square mod 53 there); C53t: exactly 2, helical (sigma+). C61, C61t: 0 (D is a
 non-residue mod 61). Anything else is a new candidate.
+
+## R5: the top rung (only if R2-R4 show a growth that makes it plausible)
+
+`cluster/rung.sh 5 P OUTDIR`: D = 5 is an affine chart of the whole constant space (k = 1), K = 20. The helical
+points lie on it and are non-Killing points of V, so the script adds the guard
+f(omega_F) = 378254065877 omega_F^2 - 2889266257719 omega_F + 5509756883844 != 0 (`gen_rung.py --helguard`; tag
+suffix `_hel`). A `[1]` at both primes then says: every point of V with f(omega_F) != 0 is Killing (CLAIM). The slice
+f(omega_F) = 0 needs a second run (f(omega_F) = 0 as an equation and a guard on another coordinate of the helical
+points), which the lane or a successor writes if the first one finishes. Symbolic prolongation to K = 20 with five
+symbolic constants: not measured (more than 3 GB at K = 16).
+
+```bash
+mkdir -p ../out/M132/R5 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=1400G -t 48:00:00 -J M132r5_$P -o ../out/M132/R5/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M132 "bash swarm/M132/cluster/rung.sh 5 $P ../out/M132/R5/p$P"; done
+```

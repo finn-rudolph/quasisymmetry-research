@@ -88,3 +88,6 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
 19. `real_orbit.py 2.5` (`real_orbit_2.5.txt`): float64 DOP853 integration (independent of the Hurwitz code; sympy
     lambdify of the export): Xi_4 constant to 6e-11 on [0, 2.5]; |K| = 1; Re(g/K) = -sqrt(-C) tan(sqrt(-C) s) to 8e-15;
     K = e^{i tau s} to 3e-14. Control rho + 0.001: Xi_4 varies by 2.9.
+20. R2 submitted 13:45 (31363490, 31363497). `gen_rung.py --helguard` and `rung.sh` (D >= 5 adds it): the top rung
+    R5 described in cluster/README.md (conditional on R2-R4).
+21. result.md has the written proof (Theorem A + Lemma), `u1_weights.py` checks the U(1) weights of the export.
