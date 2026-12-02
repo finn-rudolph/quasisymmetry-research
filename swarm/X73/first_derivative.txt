@@ -1,0 +1,10 @@
+order 1 universal terms 2762 content exponents (1, 0, 1, 1, 0, 0, 0)
+order 2 universal terms 8992 content exponents (2, 0, 2, 2, 0, 0, 0)
+order 3 universal terms 25031 content exponents (3, 0, 3, 3, 0, 0, 0)
+Coefficient of u in A = 48*t^3*c^3*d^3
+Highest coefficients on (t,a,c,d,u,v) = (1, 2, 3, 5, None, 7) delta = 1
+order 1 total degrees [14, 12, 10]
+order 2 total degrees [18, 16, 14]
+root of A = 56/3 B at that root = -632661000
+Discriminant squarefree degrees and multiplicities [(6, 1)]
+At u = 1 primitive eta polynomials -424*eta**2 - 27560*eta - 15444869 -327152*eta**2 - 30068944*eta - 7035653341 gcd 1
