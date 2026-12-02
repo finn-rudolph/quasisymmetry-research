@@ -25,8 +25,9 @@ points in the k = 1 chart: the candidate's two Galois conjugates and their sign 
 Singular-certified char-0 Groebner bases.
 
 **Census (no exceptional set in constants or W, F_p-points only):** at p = 13 the non-Killing F_13-rational orbits
-of V are exactly the two helical ones (both charts); at p = 17 there is none (17 is inert in Q(sqrt D)). Cluster
-censuses at p = 29, 37, 41 (both charts) are submitted or requested.
+of V are exactly the two helical ones (both charts); at p = 17 there is none (17 is inert in Q(sqrt D)); at p = 29
+(k = 1 chart, cluster) none. Further cluster censuses (p = 29 twisted, 37, 41, 53, 61, both charts) are running or
+requested.
 
 **Pitfall (affects the brief's census):** the dilation chart k = 1 sees only the F_p-orbits that have an F_p-point
 with k = 1, about half of the F_p-rational orbits. The second conjugate of the candidate at p = 13 is such a missed
@@ -100,6 +101,9 @@ over C at all constants (the top rung is out of reach; below).
    - p = 17, k = 1: the brief (`brief/census_p17_K12_H30.txt`): none. Twisted (`census_out/census_p17_twisted.txt`,
      8 slices, nu = 3): 73,984 Killing points all survive; 256 non-Killing after N_12 (model 256); 246 fail at
      order 14, 10 at 16: **none** survives. So at p = 17 V has no non-Killing F_17-rational orbit (both charts).
+   - p = 29, k = 1 chart (cluster C29, 64 slices, 26 min; `rounds/R14/cluster_out/M132_C29/`): 659,344 Killing
+     points (= 28^2 29^2) all survive N_2..N_12; 850 non-Killing after N_12 (model 784); 816 fail at order 14, 30 at
+     16, 4 at 18: **none** survives (D is a non-residue mod 29: expected).
    Exact mod p (each condition), internally checked; the census statement "no non-Killing non-helical F_p-orbit"
    is a CLAIM per prime.
 10. **Ladder rung 1** (k = 1 chart, constants on a random line; `gen_rung.py`). Inputs at p = 65537 (seed 7): N_2..N_12

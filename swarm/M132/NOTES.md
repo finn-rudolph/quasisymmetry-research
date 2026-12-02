@@ -103,3 +103,6 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
     codimension 1 there); main: vdim 2, basis rho = 18167, gam = -21256 bet, bet^2 = -45901 (the helical pair, reduced;
     `fixed_helical_p65537_main.txt`); rab (target sum c_i KC_i): NOT unit, vdim 2. So the pipeline sees the helical
     points when they are on the plane, and V at these constants is exactly the helical pair (mod 65537).
+25. **C29 done (cluster, 26 min, 75 GB):** p = 29, k = 1 chart, 64 slices: 659,344 Killing points (= 28^2 29^2) all
+    survive N_2..N_12; non-Killing after N_12: 850 (model 784); Hurwitz: 816 fail at 14, 30 at 16, 4 at 18;
+    NO non-Killing survivor to order 30 (expected: D is a non-residue mod 29). `rounds/R14/cluster_out/M132_C29/`.
