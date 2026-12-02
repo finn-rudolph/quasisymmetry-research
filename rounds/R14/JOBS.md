@@ -42,3 +42,4 @@ report).
 | 12-02 13:45 | M132/R3 | REQ | - | rung 3 after R2 (README 'R2, R3, R4') (swarm/M132/cluster/README.md) |
 | 12-02 13:45 | M132/R4 | REQ | - | rung 4 after R3 (README 'R2, R3, R4') (swarm/M132/cluster/README.md) |
 | 12-02 13:48 | M132/C53 | REQ | - | fast census p=53, both charts (expect 2 helical survivors in each chart) (swarm/M132/cluster/README.md) |
+| 12-02 13:48 | M132/C61 | REQ | - | fast census p=61, both charts, 2 jobs each (expect 0) (swarm/M132/cluster/README.md) |
