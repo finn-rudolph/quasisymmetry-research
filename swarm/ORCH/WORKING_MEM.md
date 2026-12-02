@@ -1,85 +1,62 @@
 # Orchestrator working memory
 
-Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.md`), opened 28 Nov 21:02; aim:
-(AX)(ii-a) at every real (h0, g0), then (i) by the same method (`rounds/R13/STRATEGY.md`). R13's close merges
-everything since 7f3423a (named at the top of R13's `LANES.md`).
+Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.md`), opened 28 Nov 21:02. **Closing
+since 1 Dec 21:30** (the user chose the graph merge, 1 Dec): it merges everything since 7f3423a (R12 was never closed,
+so R12 and R13 together; 20 review files incl. `swarm/X59/REVIEW_2.md`).
 
-## Now (30 Nov 19:45)
+## Now (1 Dec 21:35)
 
-- **No lane running.** Lanes start only with the user; referees always start at once, without asking (the user,
-  30 Nov 09:4x). Never without the user: closing the round, graph changes, rules.
-- Side question for the user (not a lane; Opus xhigh, 359k tokens, 23 min): the role of force balance and examples
-  without it, answered in `rounds/R13/FORCE_BALANCE.md` (+ `force_balance_checks.py`), not refereed; reported 19:3x.
-- **Scratch quota incident (30 Nov 10:49-19:40):** a 727 GB core dump of FAMILIES chart_h1_p65519's crashed msolve
-  filled the 1 TB scratch quota; every job writing there failed from about 11:26 (JOBS.md NOTE 19:40). Cores deleted,
-  `shell_job.sbatch` sets `ulimit -c 0` (fa40bf6). ssh was down 10:20-19:30 (the user renewed it).
-- Lane time limit: at most 5 h (the user, 30 Nov). Workstation memory: one 9 GB cap for all agents' runs.
-- Watcher: started 09:2x by this session (background Bash; restart after every exit):
+- **Direction (the user, 30 Nov-1 Dec):** off the Taylor/jet route for (AX)(i); geometric and global arguments,
+  "geometry and beauty", no patchwork. Lanes at most about 4 h (memory: lane-time-limit). Independent astra-ultra lanes
+  with short briefs; referees start at once without asking; lanes only with the user.
+- **Round close in progress** (`rules/ORCH.md`, A round's life): graph-merge agent (Opus xhigh, cores 12-13; given the
+  "For R13's close" notes below by message) and record agent (`rounds/R13/RESULTS.md`, cores 14-15), side by side.
+  Next: the record's referee (`rules/close/RECORD_REFEREE.md`), then the drafter applies its corrections; review diffs
+  (`swarm/sw facts check`), commit; push needs the user (auto-mode denies pushes); then
+  `swarm/ORCH/open_round.sh 14`, which carries X64, X65 and the cluster jobs over.
+- **Write-up agent** (Opus xhigh, cores 16-19): `reports/geometric.tex`, the geometric partial results (M126, X59-X63)
+  with referee grades; guide.tex untouched.
+- **Running lanes:** X64 (cores 0-7, until 23:28; M126's (R4): finite type of levels <= 4 at W != 0, mod p, 1-h gate)
+  and X65 (cores 8-11, until 23:28; where positivity enters). Briefs by the orchestrator. On each end: collect, referee.
+- **The geometric route so far (1 Dec):** degenerate-axis route closed by all referees (X59, X62 solved a_F = a_G = 0;
+  stellarator corner open and not reachable; X63: the limit mechanics does not exist at W != 0). Best new partial
+  result for (N): X60's sign theorem near non-circular spherical curves (no field bounds).
+- **Cluster: status unknown since 30 Nov 19:40.** The watcher is not running and ssh to `engaging` is refused
+  (ControlMaster expired; the user must renew it). Then check CERT21D (31130767), UNIVPURE7 (30972319), CONES 65521
+  (31055221); write OUT rows; restart the watcher:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`.
-  The ssh ControlMaster was renewed 30 Nov 08:2x (24 h); after a drop the watcher stays alive but silent.
-- Next free IDs: M125, X59, S2.
+- Tooling: `swarm/sw run` takes SW_CORES and SW_THREADS (42c5f71). Suggest to the user a line in `rules/REFEREE.md`
+  (theirs): referees run with `SW_CORES=<their cores>`.
+- Next free IDs: M127, X66.
 
-## M123 ((i) at stage 10 by family certificates): ENDED 08:55, refereed 10:17
+## Cluster jobs of M120 and M123 (from 30 Nov; still to read)
 
-- `swarm/M123/REVIEW.md` (8161507): eight rays, four lines ((3,6,s), (3,-12,s), (3,-7,s), (1,-2,s)), two points and
-  the grading ACCEPTED (exact, relative to M119's presentation; REFCHK 31074269 passed); plane runs CLAIM. Its
-  proposed graph changes go to R13's close. Referee ID in `swarm/.state/M123.referee`: resume it with SendMessage for
-  addenda.
-- Each later M123 result: OUT row, then a referee addendum; each new line certificate (CERTIFICATE OK) first gets the
-  REFCHK driver on the cluster (`swarm/M123/cluster/README.md` REFCHK, last paragraph; 64 GB and 6 h for M60gen and
-  lineA), submitted by me from a pinned worktree.
-- Its cluster jobs (result.md §8), after the quota incident:
-  - FAILED, no answer: FAMILIES chart_h1 at both primes (65519 SIGSEGV at 744 GB of 760G, F4 degree 19; 65521 on the
-    quota); the five LINES 1g1, 3g2, hm72, M60gen, lineA (quota; the pinned code cannot resume); PLANE2 (quota, at
-    start). **None resubmitted: the user decides** (patchwork: only chart_h1 bears on every h0 != 0; it needs a bigger
-    node, up to about 1.5 TB).
-  - CONES 65519 (31055222) ended: 9 of 10 planes UNIT, cone_M60 out of memory (398 GB). CONES 65521 (31055221) still
-    running (v0 UNIT 17:06). When it ends: OUT row, then one referee addendum for both CONES jobs.
-  - The local checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB) is superseded; deleting it
-    was refused by the permission check: the user decides.
+- **CERT21D** (31130767, resubmitted 30 Nov 19:41; exact certificate for LUPROBE21B, part (b) at every (h0, g0) with
+  g0 != 0, CLAIM): on CERTIFICATE OK **tell the user first**; then the two-checker run (`swarm/M120/review/refcheck.py`,
+  about 3x the certificate's size in memory), a referee, and PROOF_B.md.
+- UNIVPURE7 (30972319): second engine for degree 19; ranks must match LUCERT18/19. A referee addendum is due for
+  ILINE6 (REFCHK2 passed): batch with CERT21D.
+- CONES 65521 (31055221): when it ends, an OUT row, then one referee addendum for both CONES jobs.
+- FAILED and not resubmitted (the user decides): FAMILIES chart_h1, five LINES, PLANE2. The local checkpoint
+  `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB) is superseded; deleting it needs the user.
 
-## M120 ((ii-a) at finite stages): refereed; cluster jobs still out
+## For R13's close (sent to the merge agent)
 
-- Review `swarm/M120/REVIEW.md` (c8d6c99 and the addendum 898582c): E1-E8 ACCEPTED, ILINE7 and MODELCERT ACCEPTED
-  after REFCHK1; P1-P5 CLAIM. Every later CERTIFICATE OK of M120's jobs needs the same two-checker run (README
-  REFCHK1, `review/refcheck.py`) and a referee. Follow-up lanes proposed to the user (29 Nov 22:00), not agreed.
-- **CERT21D**: the exact certificate for LUPROBE21B's mod-p result (kappa^2 g^17 r2 in the universal stage-17 ideal
-  at degree 21: part (b) at every (h0, g0) with g0 != 0, CLAIM). The first run (31040320) did LU (`abcd.out.lu`,
-  209 GB) and 1000 lifting steps (about 26 s each), then died on the full quota at 11:49; checkpoint at 500 steps.
-  **Resubmitted 19:41 as 31130767** (same command and worktree; continues from step 500; a preemption restarts it
-  the same way). On CERTIFICATE OK: **tell the user first**; then the two-checker run (refcheck.py needs about
-  3 x the certificate's size in memory), a referee, and PROOF_B.md (M120's conditional write-up) to be completed.
-  M123's referee suggests comparing M120's weights with M123's grading: a lower degree for this problem may exist.
-- UNIVPURE7 (30972319, Singular, running since 29 Nov 13:45): second engine for degree 19; its ranks must match
-  LUCERT18/19. A referee addendum is due for ILINE6 (REFCHK2 passed 02:41): batch both with CERT21D.
-- The Singular route (UNIVPURE7B, UNIVCERT7B) duplicates the LUCERT jobs: cancel only if it blocks more urgent jobs
-  (the user, 29 Nov).
-- Tools: M122's resumable probe and LU file, with M124's fixes (`swarm/M122/REVIEW.md`, `swarm/M124/REVIEW.md`):
-  for long jobs at risk of preemption, not a default (the user). M124's small open fixes (old logs under
-  --reuse-probe: compare the whole header incl. --newvars, require a header, hash the commit record) are due before
-  --reuse-probe is used on M120/M122 logs.
+- The batched short referee of 27 Nov (31c0dfc: M93, M107, M108, X43's check, M109) already made its graph changes.
+  M112 and M115 only propose graph changes (old format). X47's review change in 50c48bc is wording only. By the
+  user's decision: M115's three optional side facts, M117's list (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`), M112
+  (AXREPRO checked), M119's review. M120, M122, M123 (changes to [7773d0ac], [0ffe66e9], [1de2d8ff], [73f54d5f] and
+  two new facts), M124. X59's REVIEW_2 fact 13 is superseded by X62.
 
 ## Waiting for the user
 
-1. Follow-up lanes proposed to the user (30 Nov 09:4x, revised 10:2x with M123's referee: A all directions, B the
-   grading at every stage, C (ii-a) after CERT21D), not agreed. Cancel lineA (patchwork, 256 GB)? The user's draft
-   `rounds/R13/MATH_LANE_I_BRIEF.md` (untracked, theirs). Rule wording against patchwork proposed (09:5x). Rule
-   problem to tell the user: REFEREE.md "Do not commit" vs `sw ask`, which commits the lane directory. Next lanes
-   in R13's `LANES.md`: theory of the cokernel at infinity (assessment D5, `rounds/R13/astra_ultra_assessment.md`),
-   held.
-2. Parked: X58's four lanes (STRATEGY.md: none serves (i) or (ii-a) directly); exact Q-models as tool facts.
-
-## For R13's close
-
-- The graph merge reads every review changed since 7f3423a. The batched short referee of 27 Nov (31c0dfc: M93,
-  M107, M108, X43's check, M109) worked under the old rules and already made its graph changes: tell the merge not
-  to repeat them. M112 and M115 changed nothing; their `REVIEW.md` only propose graph changes (old format). The
-  change to `swarm/X47/REVIEW.md` in 50c48bc is wording only. On top, by the user's decision: M115's three optional
-  side facts, M117's list (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`), M112 (AXREPRO checked), M119's review. Also M120's
-  review with its proposed fact texts, M122's and M124's reviews, M123's review (with its proposed changes to
-  [7773d0ac], [0ffe66e9], [1de2d8ff], [73f54d5f] and two new facts).
+- Push (all commits since aba0f89 are local): `! git push origin swarm`, or allow pushes.
+- Renew ssh to the cluster.
+- Older, from 30 Nov, probably overtaken by the move to the geometric route: follow-up lanes A-C on (AX), cancelling
+  lineA, the rule wording against patchwork, the REFEREE.md "Do not commit" vs `sw ask` problem, the held next lane
+  (theory of the cokernel at infinity, D5), X58's parked lanes.
 
 ## Outside the repository
 
-- The experiments of 27-28 Nov: `~/Code/astra-AX`, `astra-AX0` (copied into `swarm/M112/astra/`,
-  `swarm/M115/astra/`), `astra-ultra-AX` (copied into `swarm/M119/lane/`).
+- `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint). The experiments of
+  27-28 Nov: `~/Code/astra-AX`, `astra-AX0`, `astra-ultra-AX` (copied into the swarm).
