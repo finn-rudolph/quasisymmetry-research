@@ -9,11 +9,12 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   setup, its cores); show the briefs to the user and launch on their go; referee prompts name only the lane, cores,
   who runs beside and decisions taken; lanes on cores 0-15, the orchestrator's runs on 16-19; lanes in the repository
   always have the cluster; ideas lanes Fable or Astra, Opus for measurements, brief writers, referees.
+- **Running:** X73 (R5) (astra max via codex_lane.sh, cores 0-3, from 16:38, 4 h). On its end: usage, referee at once.
 - **Paused:** M132 (Opus Agent, cores 4-7) after 1 h 53 of 4 h, waiting for C29t, C37/C37t, C41/C41t, C53/C53t, C61/C61t,
   R2 (then R3, R4 if R2 is quick). Resume it (SendMessage to its agent) when the answers are in, with 2 h 07 left; write
   each answer to `swarm/M132/INBOX.md`. Its referee runs now on cores 12-15 (the finished parts).
 - **X72 done and refereed** (6cc23bb): vacuum neighbourhood rigidity near tori of revolution (in outline), axis theorem and
-  J.B = 0 (ACCEPTED). Second check of M132's level-5 finding running (cores 12-15).
+  J.B = 0 (ACCEPTED). M132's level-5 finding confirmed by a second referee (helical-axis germs are Killing at level 5).
 - **Not to other lanes until checked:** M132's mod-13 candidate (the user).
 - **X67 done and refereed** (3af23fe): (N) at level 4 is (R4) on periodic orbits; proposed next: (R4) near resonant
   helices (asked the user).
@@ -28,7 +29,7 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   (Job S's referee: harmless; "a prime above 2^15"); `rules/REFEREE.md`: referees run with `SW_CORES=<their cores>`.
 - **Watcher:** restart after every exit (current background task in this session).
 - Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
-- Next free IDs: M135, X73. Astra in the repo: `codex_lane.sh`.
+- Next free IDs: M135, X75. Astra in the repo: `codex_lane.sh`.
 
 ## Cluster jobs of M120 and M123
 
