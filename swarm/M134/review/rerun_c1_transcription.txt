@@ -1,0 +1,14 @@
+J_x = 2 Im(beta_w)                               OK
+J_c = i (beta_x - 2 bx_wb)                       OK
+(grad psi x B)_x = 2 Im(psi_w beta)              OK
+(grad psi x B)_c = i (psi_x beta - 2 bx psi_wb)  OK
+div B = bx_x + 2 Re(beta_w)                      OK
+B.grad psi = bx psi_x + 2 Re(beta psi_w)         OK
+X = i (F curl B + P Fu + l F B)_x                OK
+C = (F curl B + P Fu + l F B)_y + i (..)_z       OK
+(Fu)_c = ucn                                     OK
+(Fu)_x = uxn                                     OK
+(F u).grad F = Qn                                OK
+CONTROL (must FAIL): J_c = i (beta_x + 2 bx_wb)  OK
+TRANSCRIPTION CHECK: ALL OK
+exit 0; wall .679693903 s (copy: scratch copy of swarm/M134, swarm/M35)

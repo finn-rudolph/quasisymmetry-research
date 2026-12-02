@@ -1,0 +1,1 @@
+C rest at w^3 wbar^1: re = (-1/3*P0) * E4 + remainder with 0 terms; im = 0

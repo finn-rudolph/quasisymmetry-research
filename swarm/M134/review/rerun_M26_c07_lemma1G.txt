@@ -1,0 +1,12 @@
+PASS (2) b b_zeta = e_x.(B.grad)B on l
+PASS     grad F = F' e_x on l under (L')
+PASS n=2 (1) f = O(rho^(n+2)), [f]_(n+2) = c eta^(n+1)(b_eta eta + b_zeta zeta) + b omega
+PASS n=2 (3) [w(F) - 2B(f) + 2w.(J x B)]_(n+1) = -2 b^2 d_zeta omega
+PASS n=2 (4) Lap_perp [f]_(n+2) = (n+2)(n+1)(c b_eta + b d) eta^n + (n+1) n c b_zeta eta^(n-1) zeta
+PASS n=2 (5) [J.curl w - w.curl J]_n = -(n+1) c (J.e_par) eta^n
+PASS n=3 (1) f = O(rho^(n+2)), [f]_(n+2) = c eta^(n+1)(b_eta eta + b_zeta zeta) + b omega
+PASS n=3 (3) [w(F) - 2B(f) + 2w.(J x B)]_(n+1) = -2 b^2 d_zeta omega
+PASS n=3 (4) Lap_perp [f]_(n+2) = (n+2)(n+1)(c b_eta + b d) eta^n + (n+1) n c b_zeta eta^(n-1) zeta
+PASS n=3 (5) [J.curl w - w.curl J]_n = -(n+1) c (J.e_par) eta^n
+ALL OK
+exit 0; wall 103 s

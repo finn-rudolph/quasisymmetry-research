@@ -1,0 +1,7 @@
+(I1) OK
+(I2) OK
+(I3) OK
+(I4) OK
+(I5) OK
+IDENTITIES: ALL OK
+exit 0; wall .811499601 s (copy: scratch copy of swarm/M134, swarm/M35)

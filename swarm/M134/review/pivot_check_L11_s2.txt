@@ -1,0 +1,7 @@
+seed 2 stage 11 parameters {'h0': '-8', 'g0': '-7/3', 's0': '-2/3', 'p0': '1/2', 'l0': '-3/5'} (12.5 s)
+level  4: coefficient of q_n in Im Qn_(2,1) = 8 * K   (2n = 8) OK
+level  6: coefficient of q_n in Im Qn_(3,2) = 12 * K   (2n = 12) OK
+level  8: coefficient of q_n in Im Qn_(4,3) = 16 * K   (2n = 16) OK
+level 10: coefficient of q_n in Im Qn_(5,4) = 20 * K   (2n = 20) OK
+PIVOT 2 n K: ALL OK
+exit 0; wall 12 s

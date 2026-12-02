@@ -1,0 +1,48 @@
+== 1. engine
+E4_re21 424 terms; degree in KI 0
+E6_re32 16771 terms; degree in KI 2
+E6_re41 17145 terms; degree in KI 2
+E6_im41 11911 terms; degree in KI 1
+== 2. vacuum limit
+VACUUM LEVEL 1 = M25 R1 (up to a unit): True
+== 3. Fact 1_p
+FACT 1_p: ALL OK
+== 4. lin
+   Killing invariance (no nu, nu' terms): OK
+   Killing invariance (no nu, nu' terms): OK
+   Killing invariance (no nu, nu' terms): OK
+   Killing invariance (no nu, nu' terms): OK
+== 5. table
+done (21 s)
+--- assertions ---
+  OK   E4 [X^(j-1)] = -(1/8)(16hh+g0) j s_0, nothing below
+  OK   re32 [X^(j-3)] = (1/192)(32hh+g0) j(j-1)(j-2) s_0, nothing below
+  OK   re41 [X^(j-3)] = -(1/8) hh j(j-1)(j-2) s_0, nothing below
+  OK   im41: nothing below X^(j-2)
+  OK   unknowns at re32, re41 [X^(j-2)] and E4 [X^j] are (mi_0, mr_0, s_0, s_1); at im41 [X^(j-2)]: (mr_0, s_0)
+  OK   re32 [X^(j-2)]: (1/192) j(j-1) [(16hh+g0) mi_0 + 2(32hh^2 - 7hh g0 + 8hh c0 - 2) mr_0 + (32hh+g0)(j+1) s_1]
+  OK   re41 [X^(j-2)]: -(1/64) j(j-1) [4hh mi_0 + (24hh^2 - 3hh g0 + 4hh c0 - 1) mr_0 + 8hh (j+1) s_1]
+  OK   im41 [X^(j-2)]: mr_0 coefficient -(1/12) hh j(j-1)
+  OK   E4 [X^j]: -(1/8)(8hh+g0) mi_0 - (1/4)(8hh^2 - 4hh g0 + 4hh c0 - 1) mr_0 - (1/8)(16hh+g0)(j+1) s_1
+  OK   all coefficients of mi_0, mr_0, s_1 used above and both determinants involve only (j, hh, g0, p0, l0)
+  OK   D4 = g0 hh^2 j^3 (j-1)^3 (j+1) Phi / 1769472, Phi(j=2) = 4(80hh + 3g0)
+  OK   D3 = det[re32, re41, im41 at X^(j-2)] in (mi_0, mr_0, s_1) = -g0 hh^2 j^3 (j-1)^3 (j+1) / 36864
+  OK   hh = 0: re41 [X^(j-2)] = (1/64) j(j-1) mr_0 (no mi_0, s_1)
+  OK   hh = 0: re32 [X^(j-2)] = (1/192) g0 j(j-1) (mi_0 + (j+1) s_1) + (..) mr_0 + (..) s_0
+  OK   hh = 0: im41 [X^(j-1)] has unknowns (mi_0, mr_0, mr_1, s_0, s_1), mr_1 coefficient 0, and with mi_0 = -(j+1) s_1 gives (1/48) j(j+1) s_1
+LEMMA F_p TABLE: ALL OK
+== 6. rem
+E4_re21 (x K^0): Rem >= X^(2j-1) in general, X^(2j+0) if s_0 = 0;  dE.(d - d^lin) >= X^(2j+1);  extremal monom
+E6_re32 (x K^2): Rem >= X^(2j-3) in general, X^(2j-2) if s_0 = 0;  dE.(d - d^lin) >= X^(2j-1);  extremal monom
+E6_re41 (x K^2): Rem >= X^(2j-3) in general, X^(2j-2) if s_0 = 0;  dE.(d - d^lin) >= X^(2j-1);  extremal monom
+E6_im41 (x K^1): Rem >= X^(2j-3) in general, X^(2j-2) if s_0 = 0;  dE.(d - d^lin) >= X^(2j-1);  extremal monom
+E4_re21: weighted degrees [4]
+E6_re32: weighted degrees [6]
+E6_re41: weighted degrees [6]
+E6_im41: weighted degrees [6]
+WEIGHTED HOMOGENEITY: ALL OK
+== 7. fz3
+TABLE VS NONLINEAR EQUATIONS: ALL OK
+== 11. crest
+re : quotient by E4 = -1/3*P0 ; remainder zero: True
+wall 68 s (on a scratch copy of swarm/M35, cores 12-15)

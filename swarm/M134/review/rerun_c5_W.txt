@@ -1,0 +1,5 @@
+checks on the line: grad F parallel to e_x: True ; B perp e_x: True
+W = B.(grad F x grad G) equals 2 k g (b = 1), all jets free: True
+control (W - 2kg - q != 0): True
+M35 g = M26 W/(2 k b^6): ALL OK
+exit 0; wall .147846100 s (copy: scratch copy of swarm/M134, swarm/M35)

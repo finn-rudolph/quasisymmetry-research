@@ -1,0 +1,18 @@
+[   5.8s] peak RSS so far 0.32 GB; engine run to level 6 (verify=True); conditions: {'E4_re21': 424, 'E6_re32': 16771, 'E6_re41': 17145, 'E6_im41': 11911}
+[   9.9s] Cartesian fields built; sizes {'By': 150120, 'Bz': 142646, 'Bx': 13432, 'psi': 39670, 'By_x': 563689, 'psi_x': 160980}
+[  10.8s] residuals computed
+div B        vanishes through normal degree 5: OK
+B.grad psi   vanishes through normal degree 5: OK
+R1_x         vanishes through normal degree 5: OK
+R1_y + i R1_z vanishes at degrees 0, 2 and in the slots p <= q at degrees 4..4: OK; unsolved slots (terms): {(3, 1): 424}
+Qn coefficient of w^1 wbar^0 = 0                            OK
+Qn coefficient of w^2 wbar^1 = E4_re21                      OK
+Qn coefficient of w^3 wbar^0 = 0                            OK
+Qn coefficient of w^3 wbar^2 = E6_re32                      OK
+Qn coefficient of w^4 wbar^1 = E6_re41 + i E6_im41          OK
+Qn coefficient of w^5 wbar^0 = 0                            OK
+other Qn coefficients through degree 5 vanish: OK
+control (E4 + q1 does not match): OK
+[  10.9s] peak RSS 0.59 GB
+[  10.9s] SYMBOLIC CARTESIAN IDENTITY, LEVELS 4..6: ALL OK
+exit 0; wall 11 s

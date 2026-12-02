@@ -1,0 +1,6 @@
+b_01 = (K - i(h + P0 + l0))/2: True
+psi_20 = (a b_10 - q)/2: True
+s_u = h + a'/2 + 2q - K a + (1 - a^2) P0/2 + l0/2: True
+control (s_u + q must differ): True
+LEVEL-2 HAND FORMULAS: ALL OK
+exit 0; wall .149068087 s (copy: scratch copy of swarm/M134, swarm/M35)

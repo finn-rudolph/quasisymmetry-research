@@ -1,0 +1,22 @@
+seed 7 parameters {'h0': '1/2', 'g0': '1', 's0': '-4', 'p0': '1', 'l0': '3/2'}
+(a) div B, B.grad psi, R1_x: non-zero parts (x-deg, normal deg) of total degree <= 9: [] [] []
+    R1_perp: non-zero parts with normal degree <= 2: []
+(b) level 4, w^2 wbar^1, x^0..x^6: agree; engine value at X^0: 2507/2
+(b) level 4, w^3 wbar^0, x^0..x^6: agree; engine value at X^0: 0
+(b) level 6, w^3 wbar^2, x^0..x^4: agree; engine value at X^0: 2830362493/27648
+(b) level 6, w^4 wbar^1, x^0..x^4: agree; engine value at X^0: -2880072155/55296 + i(140220619/6912)
+(b) level 6, w^5 wbar^0, x^0..x^4: agree; engine value at X^0: 0
+(b) level 8, w^4 wbar^3, x^0..x^2: agree; engine value at X^0: 63037212057521/2359296
+(b) level 8, w^5 wbar^2, x^0..x^2: agree; engine value at X^0: -4370178684179057/106168320 + i(53137904029801/8847360)
+(b) level 8, w^6 wbar^1, x^0..x^2: agree; engine value at X^0: 2372023713256171/106168320 + i(-42258347043403/19906560)
+(b) level 8, w^7 wbar^0, x^0..x^2: agree; engine value at X^0: 0
+(b) level 10, w^5 wbar^4, x^0..x^0: agree; engine value at X^0: 3505913954044983831653/244611809280
+(b) level 10, w^6 wbar^3, x^0..x^0: agree; engine value at X^0: -10591160290828714925407/366917713920 + i(72774682359752263907/30576476160)
+(b) level 10, w^7 wbar^2, x^0..x^0: agree; engine value at X^0: 1232265730255779829759/57076088832 + i(-688227906521938378597/214035333120)
+(b) level 10, w^8 wbar^1, x^0..x^0: agree; engine value at X^0: -3871731429965526496333/489223618560 + i(331972563353181907199/428070666240)
+(b) level 10, w^9 wbar^0, x^0..x^0: agree; engine value at X^0: 0
+(c) v_y + i v_z on the line = m_v (x^0..x^4): OK
+    -b S_v(e_x, e_perp)/c = s^ (x^0..x^4): OK
+    (46 Qn coefficients compared; E8 values at X^0: ['3505913954044983831653/244611809280', '-10591160290828714925407/366917713920', '72774682359752263907/30576476160', '1232265730255779829759/57076088832', '-688227906521938378597/214035333120', '-3871731429965526496333/489223618560', '331972563353181907199/428070666240'])
+LEVEL-11 CARTESIAN CHECK (seed 7): ALL OK
+exit 0; wall 48 s
