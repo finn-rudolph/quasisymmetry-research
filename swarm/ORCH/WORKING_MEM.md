@@ -9,14 +9,10 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   setup, its cores); show the briefs to the user and launch on their go; referee prompts name only the lane, cores,
   who runs beside and decisions taken; lanes on cores 0-15, the orchestrator's runs on 16-19; lanes in the repository
   always have the cluster; ideas lanes Fable or Astra, Opus for measurements, brief writers, referees.
-- **Running:** M132 symmetric (R4) at all constants, candidate first (Opus xhigh Agent, cores 4-7, from 12:37, 4 h);
-  X72 independent exploration, functional-analytic tools (astra ultra, cores 8-11, ~/Code/lanes/X72, until 16:47;
-  the question as the brief, PROBLEM_STATEMENT.md attached). On each end: usage in
-  LANES, a referee at once (independent lanes: collect first).
-- **M134 done and refereed** (39e077d): Theorem A_p ACCEPTED (for the next merge: 190c9e49, 992e4afc, 4b2a142b, ac5295d1,
-  4b61b244, K38; texts in `swarm/M134/REVIEW.md`).
-- **M132's cluster jobs:** C29, C41 (2), C37 and the twisted C29t, C41t (2), C37t; R1 done ([1] both primes). Submit
-  further requests at once; write answers into `swarm/M132/INBOX.md`.
+- **Paused:** M132 (Opus Agent, cores 4-7) after 1 h 53 of 4 h, waiting for C29t, C37/C37t, C41/C41t, C53/C53t, C61/C61t,
+  R2 (then R3, R4 if R2 is quick). Resume it (SendMessage to its agent) when the answers are in, with 2 h 07 left; write
+  each answer to `swarm/M132/INBOX.md`. Its referee runs now on cores 12-15 (the finished parts).
+- **Referee of X72** (cores 8-11): X72 ended 14:21, collected (claims rigidity near a torus of revolution).
 - **Not to other lanes until checked:** M132's mod-13 candidate (the user).
 - **X67 done and refereed** (3af23fe): (N) at level 4 is (R4) on periodic orbits; proposed next: (R4) near resonant
   helices (asked the user).
