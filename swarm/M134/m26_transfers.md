@@ -72,8 +72,9 @@ Let Gamma in N be an embedded closed C^2 curve with B tangent to Gamma and grad 
   rotation field, Gamma a circle about its axis (M26 Lemma K, first paragraph, no vacuum used).
 (f) **Not needed by A_p:** the transfers of Lemmas B (X27) and N (M24) (the formula W = -theta^-1 (J grad F).Q(J grad F)
   with pressure). They are also routine (with psi = p, since B x u_o = grad p, and v := u_o - theta B, the proof of
-  Lemma B is word for word), but A_p only needs Lap_perp p(x0) != 0, which (d) gives directly. Also not needed:
-  p''(x0) != 0 (used by Theorem P, not by A_p).
+  Lemma B is word for word), but A_p only needs Lap_perp p(x0) != 0, which (d) gives directly. (For A_p's original
+  hypothesis W(x0) != 0: `c5_W.py` shows W = 2 k g b^6 on the line with M35's g, so W = -16 K^2 q b^6 at a = 0.)
+  Also not needed: p''(x0) != 0 (used by Theorem P, not by A_p).
 
 ## Summary for A_p
 Everything A_p takes from M26's pressure section is sound: T0-T4 are complete arguments, each a few lines, with the

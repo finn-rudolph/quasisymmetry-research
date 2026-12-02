@@ -98,9 +98,10 @@ coordinates with its own polynomial code, and converts to (w, wb) only at the en
   degrees 0, 2 and in the solved slots at degree 4 (the unsolved slot (3,1) at degree 4 has 424 terms, the size of
   E4); Qn = 0 at degree 1, its w^2 wb coefficient IS E4_re21 (424 terms), its w^3 wb^2 coefficient IS E6_re32, its
   w^4 wb coefficient IS E6_re41 + i E6_im41, the slots (3,0), (5,0) vanish; a perturbed control fails. ALL OK.
-- L = 8: see `c4_L8.txt` (if present; result in `result.md`).
+- L = 8: killed on the workstation above 6 GB in the symbolic engine run (`c4_L8_local_killed.txt`); sent to the
+  cluster as CART8 (`cluster/README.md`); the cluster output will be `c4_L8.txt`.
 Since x0 is a general point, these are identities of functions on l. This is the "Cartesian identity with all jets
-symbolic" that M35 REVIEW verdict 2 asked for, at levels 4 and 6 (and 8 where c4_L8 finished).
+symbolic" that M35 REVIEW verdict 2 asked for, at levels 4 and 6.
 
 What c4 shares with the engine: the engine's coefficients (that is what is tested) and the derivation table D (the
 definition of the jet variables, Sec. 2 (c)). Independent of it: the gauge derivative, the real Cartesian operators,
@@ -110,7 +111,7 @@ all products, the profile expansion, and the residuals.
 
 Prop. 1 (a), (b), necessity, is sound at every level, with the added hypothesis P != 0 for the use of Qn (A_p has it).
 The proof is Sec. 1-4: hand arguments plus the transcription identities proved for arbitrary fields (c1), the
-pivots asserted by the code at each run, and the level-independent loop read line by line. At levels 4 and 6 (8),
+pivots asserted by the code at each run, and the level-independent loop read line by line. At levels 4 and 6
 the closed forms are confirmed as symbolic Cartesian identities (c4). Not proved and not needed: sufficiency, and
 that the unsolved slots of C are multiples of lower conditions.
 
