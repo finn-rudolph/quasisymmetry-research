@@ -1,4 +1,4 @@
-Last updated 2026-12-02 13:35 by M132 (Claude Opus 5.5)
+Last updated 2026-12-02 14:10 by M132 (Claude Opus 5.5)
 
 # M132 result: the stellarator-symmetric (R4) at all constants and all W
 
@@ -190,8 +190,8 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
 
 - **Top rung over C:** not reached. Ladder rung 1 (codimension <= 1): ALL KILLING at two primes (CLAIM); rungs 2-4
   requested. A [1] at rung 4 would leave only non-Killing points over isolated constants, as the helical ones.
-- **Census:** p = 13 (both charts), p = 17 (both charts): the non-Killing F_p-rational orbits of V are exactly
-  the helical ones. What can hide: a non-Killing component with no F_p-rational orbit at every tested prime. A
+- **Census:** p = 13 (both charts), p = 17 (both charts), p = 29 (k = 1 chart): the non-Killing F_p-rational orbits
+  of V are exactly the helical ones (none at 17 and 29, where D is a non-residue). What can hide: a non-Killing component with no F_p-rational orbit at every tested prime. A
   component of positive dimension has about p^dim points over F_p when it is defined over Q, so it is excluded at
   these primes with high confidence if it is geometrically irreducible over Q; a component defined only over a number
   field F (conjugate components) has F_p-points only at primes with a degree-1 prime of F. An isolated orbit over a
@@ -203,12 +203,14 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
 - **A non-Killing candidate:** yes, and it is real and elliptic. Level 4 is not rigid in the symmetric class. But the
   candidate fails at closure through its axis (helix) and its blow-up, so the (R4) route to (N_sigma) needs the
   restated (R4_sigma^hel), not level 5. Where a counterexample to (R4_sigma^hel) could live: the hidden orbits of
-  the previous item, and the strata W = 0 or Q = 0 at both symmetry points.
+  the previous item, and the stratum Q = 0 at both symmetry points (W = 0 is not a QS germ, see the scope).
 
 ## The scope (brief item 3)
 
-- W = 0 at a symmetry point: W = 4 Im(Kb g) is a first integral, so W = 0 at one point means W = 0 on the whole
-  germ; X is M126's reduction for W != 0. Not covered; it needs M126's W = 0 equations (not attempted).
+- W = 0 at a symmetry point: W = 4 Im(Kb g) is a first integral of X, so W = 0 at one point means W = 0 on the whole
+  germ. M126 defines a QS germ with W != 0 on the axis (result.md line 133; W != 0 is what identifies u with the
+  field Z built from the near-axis data, line 540), so this stratum contains no QS germ: nothing to close. (For the
+  helical points, W = 0 would also force tau = 51 gam/14 = 0.)
 - Q = 0 at a symmetry point (bet = 0): X has 1/Q, 1/Qb. If Q = 0 only at isolated points of the axis, the other
   symmetry point (or a non-symmetric point, where Q != 0) can be used: a symmetric orbit passes two symmetry points per
   period if periodic, but a non-periodic germ need not pass a second one. A chart with Q not inverted is needed
