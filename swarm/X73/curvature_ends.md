@@ -24,7 +24,7 @@ even at a nonreal place. Thus outside this hypersurface and the lower loci for a
 
 ## Intrinsic equations at the pole
 
-Use a constant spatial dilation to take \(\beta=1\). The quantities \(T,S,\ell^2/k,\omega_F\) are invariant under that dilation, and \(\ell,x,\tau\) have the same scaling weight. The relations on the other profiles are homogeneous as well. Put
+Use a constant spatial dilation to take \(\beta=1\). In \(B(\lambda\,\cdot)\), the spatial scalars \(F,G,H,W\) have respective weights \(0,1,2,3\). Thus \(T,S,\ell^2/k,\omega_F\) are invariant, and \(\ell,x,\tau\) all have weight one. The profile relations below are homogeneous and apply in the original real units after a complex normalization. Put
 \[
  z=k(x^2+Dx-h_F),\qquad i\tau=(1/k-z)/2.
 \]

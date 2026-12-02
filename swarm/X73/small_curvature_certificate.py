@@ -125,6 +125,9 @@ def main():
         equations.append(pol)
     G=s.groebner(equations,L,X)
     assert G.reduce((X**2-1)**3)[1]==0
+    expected=[L+2*X**5/27-25*X**3/108+17*X/108,(X**2-1)**3]
+    assert len(G.polys)==len(expected)
+    for actual,want in zip(G.polys,expected):equal(actual.as_expr(),want)
     print("After removing the quadrupole product, the level-four ideal contains (X^2-1)^3.")
     print("All rational coefficient and weight-cone checks passed.")
 
