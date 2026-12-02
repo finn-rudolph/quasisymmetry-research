@@ -9,7 +9,8 @@ close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R
   setup, its cores); show the briefs to the user and launch on their go; referee prompts name only the lane, cores,
   who runs beside and decisions taken; lanes on cores 0-15, the orchestrator's runs on 16-19; lanes in the repository
   always have the cluster; ideas lanes Fable or Astra, Opus for measurements, brief writers, referees.
-- **Running:** X73 (R5) (astra max via codex_lane.sh, cores 0-3, from 16:38, 4 h). On its end: usage, referee at once.
+- **X73 done and refereed** (632c75b): constant curvature => Killing at level 5 (ACCEPTED); (R5) iff curvature constant;
+  proposed next: curvature poles and zeros at level 5. No lane running now except M132 (paused).
 - **Paused:** M132 (Opus Agent, cores 4-7) after 1 h 53 of 4 h, waiting for C29t, C37/C37t, C41/C41t, C53/C53t, C61/C61t,
   R2 (then R3, R4 if R2 is quick). Resume it (SendMessage to its agent) when the answers are in, with 2 h 07 left; write
   each answer to `swarm/M132/INBOX.md`. Its referee runs now on cores 12-15 (the finished parts).

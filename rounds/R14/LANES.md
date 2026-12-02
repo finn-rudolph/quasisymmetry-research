@@ -24,7 +24,8 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after t
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- Proposed, not agreed: (R4) near resonant helices (second- and third-harmonic obstructions on the
+- Proposed, not agreed: curvature poles and zeros at level 5 (X73 referee; (R5) iff curvature constant); the exceptional
+  tokamaks Q6 (X74 brief writer); (R4) near resonant helices (largely overtaken) (second- and third-harmonic obstructions on the
   resonant helical jets; `swarm/X67/REVIEW.md`, next steps)
 - Held: theory of the cokernel at infinity (assessment D5)
 
