@@ -1,4 +1,4 @@
-STATUS 13:25 | URGENT (exact + CLAIM, unrefereed): (R4_sigma) 'all Killing' is FALSE over R: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric point of V over Q(sqrt D), all orders PROVED exactly (helical-ansatz identities); its axis is a HELIX (kappa=1, tau=(51/14)gam) and g/K has a pole at s~2.97: cannot close. Helical non-Killing solutions at ALL constants = its 2 conjugate orbits (msolve char 0 + 2 primes). PITFALL: the k=1 census misses ~half the F_p-orbits (twisted chart added; p=13 twisted finds the 2nd conjugate) | now: p=17 twisted census, write-up | next: rung-1 inputs? | cluster: C29, C41, C37 submitted; C29t, C41t, C37t requested
+STATUS 13:43 | URGENT (exact, unrefereed): (R4)/(R4_sigma) 'all Killing' is FALSE over R: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric solution over Q(sqrt D), all orders proved; also checked against M126's pre-reduction residuals. Its axis is a HELIX (tau=(51/14)gam) and g/K has a pole at s~2.97: cannot close. Helical non-Killing solutions of the general (R4) at ALL constants = its 2 conjugate orbits (exact, Singular-certified). Census p=13,17 both charts: nothing else. PITFALL: k=1 census chart misses ~half the F_p-orbits | now: result.md, faster census | cluster: C29,C41,C37 running; C29t,C41t,C37t,R1,R2 requested
 # M132 notes
 
 Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me, reused by import).
@@ -75,3 +75,6 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
     target sum c_i KC_i, weight 4): controls kill = ctl (vdim 56 weighted) at 65537; decisive rab killed at the
     2.6 GB cap after 284 s on 4 threads. Cluster request R1 (inputs committed in cluster/in/). Rung 2 inputs (K = 14,
     N_14: 43,673 terms, degree 36) generated in scratch/rung.
+15. Twisted census p = 17 (nu = 3, 8 slices, `census_out/census_p17_twisted.txt`): 73,984 Killing points all survive;
+    256 non-Killing after N_12; all fail by order 16. None. So p = 17: no non-Killing orbit in either chart.
+16. Cluster requests: R1 (rung 1, inputs in cluster/in/), R2 (rung 2, generated on the node; secondary).

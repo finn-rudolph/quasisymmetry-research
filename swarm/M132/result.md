@@ -94,13 +94,16 @@ over C at all constants (the top rung is out of reach; below).
    - p = 13, twisted (`scratch/c13t/`): 24,336 Killing points all survive; 128 non-Killing after N_12; 102 fail at
      14, 24 at 16; **2 survive to order 30, both helical**: the sigma- conjugate, (g, b, rho) = (1, 1, 5),
      c = (8, 0, 10, 4, 10).
-   - p = 17, k = 1: the brief (`brief/census_p17_K12_H30.txt`): none. Twisted: see "Unfinished runs" if not
-     below. [P17T]
+   - p = 17, k = 1: the brief (`brief/census_p17_K12_H30.txt`): none. Twisted (`census_out/census_p17_twisted.txt`,
+     8 slices, nu = 3): 73,984 Killing points all survive; 256 non-Killing after N_12 (model 256); 246 fail at
+     order 14, 10 at 16: **none** survives. So at p = 17 V has no non-Killing F_17-rational orbit (both charts).
    Exact mod p (each condition), internally checked; the census statement "no non-Killing non-helical F_p-orbit"
    is a CLAIM per prime.
 10. **Ladder rung 1** (k = 1 chart, constants on a random line; `gen_rung.py`). Inputs at p = 65537 (seed 7): N_2..N_12
     in (gam, bet, rho, t), at most 6,732 terms, degree <= 32 (Job S: degree up to 47 in four unknowns). Controls
-    `kill` and `ctl`: the same basis (positive control OK). Decisive `rab` on the workstation: [RUNG1].
+    `kill` and `ctl`: the same basis, vdim 56 weighted (positive control OK). Decisive `rab` on the workstation
+    (4 threads): killed at the 2.6 GB cap after 284 s, no answer. Cluster request R1 (both primes, inputs in
+    `../cluster/in/`); rung 2 inputs built (K = 14, N_14: 43,673 terms, degree 36), request R2 (secondary).
 
 ## What this says about the structure (graded)
 
@@ -121,7 +124,7 @@ over C at all constants (the top rung is out of reach; below).
 ## The critic's test
 
 - **Top rung over C:** not reached (below).
-- **Census:** p = 13 (both charts), p = 17 (both charts [P17T]): the non-Killing F_p-rational orbits of V are exactly
+- **Census:** p = 13 (both charts), p = 17 (both charts): the non-Killing F_p-rational orbits of V are exactly
   the helical ones. What can hide: a non-Killing component with no F_p-rational orbit at every tested prime. A
   component of positive dimension has about p^dim points over F_p when it is defined over Q, so it is excluded at
   these primes with high confidence if it is geometrically irreducible over Q; a component defined only over a number
@@ -152,7 +155,8 @@ over C at all constants (the top rung is out of reach; below).
   The helical points must be guarded (they are non-Killing points of V): add the guard
   378254065877 omega_F^2 - 2889266257719 omega_F + 5509756883844 (their omega_F minimal polynomial) to any decisive
   top-rung input, else the expected answer is non-unit.
-- **Rung 1** (k = 1 chart, a line in constants): inputs built and controls pass; the decisive run [RUNG1].
+- **Rung 1** (k = 1 chart, a line in constants): inputs built and controls pass; the decisive run needs more than
+  3 GB (killed at 284 s): cluster R1. Rung 2: R2, secondary.
 - **Structure of V beyond the helical family:** no argument that every point of V has a helical axis.
 
 ## Unfinished runs; pending cluster requests
