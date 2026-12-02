@@ -1,56 +1,69 @@
 # Orchestrator working memory
 
 Only the current state (`rules/ORCH.md`). Current round: R14 (`rounds/R14/LANES.md`), opened 2 Dec 00:48 after R13's
-close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R14/strategy/`, the user's `critic.md`).
+close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R14/strategy/`, the user's `critic.md`:
+every lane answers "if it succeeds, where could a counterexample still live?").
 
-## Now (2 Dec 11:00)
+## Now (2 Dec 18:50; the session that wrote this ended here)
 
-- **Follow `rules/ORCH.md` literally** (the user, 2 Dec): briefs by a brief writer (its prompt: the agreed lines, the
-  setup, its cores); show the briefs to the user and launch on their go; referee prompts name only the lane, cores,
-  who runs beside and decisions taken; lanes on cores 0-15, the orchestrator's runs on 16-19; lanes in the repository
-  always have the cluster; ideas lanes Fable or Astra, Opus for measurements, brief writers, referees.
-- **X73 done and refereed** (632c75b): constant curvature => Killing at level 5 (ACCEPTED); (R5) iff curvature constant;
-  proposed next: curvature poles and zeros at level 5. No lane running now except M132 (paused).
-- **Paused:** M132 (Opus Agent, cores 4-7) after 1 h 53 of 4 h, waiting for C29t, C37/C37t, C41/C41t, C53/C53t, C61/C61t,
-  R2 (then R3, R4 if R2 is quick). Resume it (SendMessage to its agent) when the answers are in, with 2 h 07 left; write
-  each answer to `swarm/M132/INBOX.md`. Its referee runs now on cores 12-15 (the finished parts).
-- **X72 done and refereed** (6cc23bb): vacuum neighbourhood rigidity near tori of revolution (in outline), axis theorem and
-  J.B = 0 (ACCEPTED). M132's level-5 finding confirmed by a second referee (helical-axis germs are Killing at level 5).
-- **Not to other lanes until checked:** M132's mod-13 candidate (the user).
-- **X67 done and refereed** (3af23fe): (N) at level 4 is (R4) on periodic orbits; proposed next: (R4) near resonant
-  helices (asked the user).
-- **Settled today:** Job S ALL KILLING at seed 7, both primes (detector result; refereed, `swarm/M128/REVIEW_JOBS.md`).
-  X68-X70 not launched (brief writer's first tests, their BRIEF_NOTES). (N_sigma) at CLAIM for all parameters via
-  Theorem 1 (`swarm/ORCH/review_R14_composed_claim.md`). M129-M131, X66 dropped (orchestrator briefs).
-- **For the next merge** (refereed after ed99654): X64, X65, M127, M128 (+ REVIEW_JOBS) reviews, M123's CONES
-  addendum, the composed-claim note (R13 table rows; guide.tex Theorem 1 status paragraph out of date), X68's notes.
-- Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user). The beta = 1 grading only if CERT21D
-  fails for resources.
-- **For the user (rules are theirs):** `rules/CLUSTER.md` line 50 "-l 44 at primes in (2^15, 2^16)" excludes 65537
-  (Job S's referee: harmless; "a prime above 2^15"); `rules/REFEREE.md`: referees run with `SW_CORES=<their cores>`.
-- **Watcher:** restart after every exit (current background task in this session).
-- Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
-- Next free IDs: M135, X75. Astra in the repo: `codex_lane.sh`.
+- **Workstation: no lane running.** M132 is PAUSED (1 h 53 of 4 h used, 2 h 07 left; cores 4-7). Its notes have
+  "RESUME HERE"; its INBOX has every cluster answer so far. The Agent of the old session cannot be messaged from a
+  new session: relaunch it as an Opus xhigh Agent with the standard lane prompt ("You are lane M132 ... Read
+  rules/LANE.md. Cores 4-7. Time limit 2 h 07 from <now>"), telling it to resume from NOTES.md and INBOX.md.
+  Its first referee (finished parts) and a second referee are done (`swarm/M132/REVIEW.md` with addendum); when it
+  ends, a referee addendum for the cluster results and whatever it adds.
+- **M132's cluster jobs** (all from M132/cluster/README.md; answers go into `swarm/M132/INBOX.md` plus an OUT row via
+  `swarm/ORCH/cluster_out.py`):
+  - done: C29, C29t, C37, C37t (0 survivors each), C41 (exactly the 4 predicted helical survivors), R1 ([1] both
+    primes);
+  - running (2 Dec 18:46): C41t (31361197, 31361199; expect 0), C53 (31364211) and C53t (31364221; expect 2 helical
+    each), C61 (31364222, 31364223) and C61t (31364224, 31364226; expect 0), R2 (31363490 requeued once, 31363497
+    about 5 h; expect [1]);
+  - held: R3 (after R2), R4 (760G, after R3). Since R2 runs over 6 h and level 4 is overtaken by (R5) (P* dies at
+    level 5; X73), the orchestrator's view: do not submit R4; R3 only if the user wants it. Any new census survivor:
+    test it at level 5 first (`swarm/M132/review/` engines, minutes).
+- **CERT21D** (31130767; exact certificate for M120's LUPROBE21B, (AX)(ii-a) first target; 46 h 50 of 48 h at 18:46,
+  limit at about 19:55): it ends tonight, finished or timed out. On CERTIFICATE OK **tell the user first**; then the
+  two-checker run (`swarm/M120/review/refcheck.py`, about 3x the certificate's size in memory), a referee batched with
+  the ILINE6 and UNIVPURE7 addenda, and PROOF_B.md. On TIMEOUT: tell the user; M127's referee's beta = 1 grading
+  (`swarm/M127/REVIEW.md`, next steps 2) is the fallback only if the user wants (ii-a)(b) exact.
+- **Watcher:** a background task of the old session; start it again in a new session and restart it after every exit:
+  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
-## Cluster jobs of M120 and M123
+## Results of 2 Dec (all refereed; for the next graph merge)
 
-- **CERT21D** (31130767, resubmitted 30 Nov 19:41; RUNNING, 28 h 22 of 48 h at 2 Dec 00:18; exact certificate for LUPROBE21B, part (b) at every (h0, g0) with
-  g0 != 0, CLAIM): on CERTIFICATE OK **tell the user first**; then the two-checker run (`swarm/M120/review/refcheck.py`,
-  about 3x the certificate's size in memory), a referee, and PROOF_B.md.
-- UNIVPURE7 (30972319): second engine for degree 19; ranks must match LUCERT18/19. A referee addendum is due for
-  ILINE6 (REFCHK2 passed): batch with CERT21D.
-- CONES 65521 (31055221): when it ends, an OUT row, then one referee addendum for both CONES jobs.
-- FAILED and not resubmitted (the user decides; low value off the jet route): FAMILIES chart_h1 (needs about 1.5 TB),
-  five LINES, PLANE2. The local checkpoint
-  `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB) is superseded; deleting it needs the user.
+- X64 (R4 feasibility), X65 (planar closure-moment test), M127 (gradings), M128 (Job S packaging) and REVIEW_JOBS (Job S:
+  ALL KILLING at one constant point, a detector result), M123's CONES addendum (88a1b9d).
+- `swarm/ORCH/review_R14_composed_claim.md`: (N_sigma) holds at CLAIM for all parameters via Theorem 1; R13's results
+  table and `reports/guide.tex`'s Theorem 1 status paragraph are out of date.
+- X67: closed embedded elliptic axes through level 3 and the W-equations of level 4; (N) at level 4 is (R4) on periodic
+  orbits.
+- M134 (review lane): Theorem A_p [190c9e49] ACCEPTED; Q4 an ACCEPTED reduction to (AX_p); CART8 checked.
+- X72 (functional analysis): vacuum neighbourhood rigidity near tori of revolution (in outline); axis theorem and
+  J.B = 0 nonexistence (ACCEPTED); published families excluded exactly.
+- M132: (R4) false as posed (P*, real elliptic, helical axis, cannot close); the helical classification at all
+  constants; P* dies at level 5, and every helical-axis germ satisfying the level-5 W-equation is Killing (two
+  referees).
+- X73: constant curvature => Killing at level 5 (ACCEPTED); (R5) iff curvature constant along every level-5 solution;
+  corollary: no (N) pair with W != 0 has constant curvature on an arc.
+- Not launched on their brief writers' first tests (notes kept): X68-X71, M133, X74.
+- The graph texts are in each REVIEW.md. M132's facts before X73's (X73 cites them).
 
-## Waiting for the user
+## Open decisions for the user (asked at the end of the 2 Dec session)
 
-- Older, from 30 Nov, probably overtaken by the move to the geometric route: follow-up lanes A-C on (AX), cancelling
-  lineA, the rule wording against patchwork, the REFEREE.md "Do not commit" vs `sw ask` problem, the held next lane
-  (theory of the cokernel at infinity, D5), X58's parked lanes.
+- Next lanes, none agreed (LANES.md "Next lanes"): curvature poles and zeros at level 5 (X73 referee); the exceptional
+  tokamaks Q6 (X74 brief writer); D5, theory of the cokernel at infinity (held; decide after CERT21D); smaller items:
+  X72 Section 12 write-up to ACCEPTED, X72's aspect-ratio uniformity, the symmetric pressure census (M134 referee).
+- Closing R14 (graph merge of the results above) once M132 has ended.
+- Rules (only the user edits `rules/`): `rules/CLUSTER.md` l. 50 "-l 44 at primes in (2^15, 2^16)" excludes 65537
+  (harmless; "a prime above 2^15"); guard-weight calibration has no rule for parameter-free systems (M128 referee);
+  `rules/REFEREE.md`: referees run with `SW_CORES=<their cores>`; a one-page list of known theorems for bare-question
+  exploration lanes (X72 referee).
+- From 30 Nov, probably overtaken: FAMILIES chart_h1, five LINES, PLANE2 (failed, not resubmitted); deleting the
+  superseded local checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB).
 
-## Outside the repository
+## Notes
 
-- `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint). The experiments of
-  27-28 Nov: `~/Code/astra-AX`, `astra-AX0`, `astra-ultra-AX` (copied into the swarm).
+- Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
+- Next free IDs: M135, X75. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
+- Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint).
