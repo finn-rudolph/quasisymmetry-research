@@ -1,0 +1,13 @@
+cluster_out.py copy of job 31359767 (request M134/CART8), 12-02 13:24 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31359767|M134_CART8|mit_preemptable|COMPLETED|0:0|00:07:36|1-00:00:00|2026-12-02T13:14:36|2026-12-02T13:22:12|0|node1329|1|120G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M134/CART8/cart8.slurm.out
+31359767.batch|batch||COMPLETED|0:0|00:07:36||2026-12-02T13:14:36|2026-12-02T13:22:12||node1329|1||11395024K||
+31359767.extern|extern||COMPLETED|0:0|00:07:37||2026-12-02T13:14:36|2026-12-02T13:22:13||node1329|1||||
+
+== Slurm log cart8.slurm.out (325 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M134/CART8/cart8.slurm.out
+host node1329 job 31359767 restart 0 start 2026-12-02T13:14:40-05:00 checkout a1206884: python3 swarm/M134/c4_cart_symbolic.py 8 > ../out/M134/CART8/c4_L8.txt 2>&1; echo "exit $?" >> ../out/M134/CART8/c4_L8.txt
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+rc=0 end 2026-12-02T13:22:12-05:00
+

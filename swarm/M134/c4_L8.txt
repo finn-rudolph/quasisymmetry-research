@@ -1,0 +1,22 @@
+[ 306.6s] peak RSS so far 7.77 GB; engine run to level 8 (verify=True); conditions: {'E4_re21': 424, 'E6_re32': 16771, 'E6_re41': 17145, 'E6_im41': 11911, 'E8_re43': 282949, 'E8_re52': 285308, 'E8_im52': 242980, 'E8_re61': 293840, 'E8_im61': 254717}
+[ 406.5s] Cartesian fields built; sizes {'By': 3190422, 'Bz': 3104306, 'Bx': 624785, 'psi': 1079624, 'By_x': 9803146, 'psi_x': 3589314}
+[ 447.7s] residuals computed
+div B        vanishes through normal degree 7: OK
+B.grad psi   vanishes through normal degree 7: OK
+R1_x         vanishes through normal degree 7: OK
+R1_y + i R1_z vanishes at degrees 0, 2 and in the slots p <= q at degrees 4..6: OK; unsolved slots (terms): {(3, 1): 424, (5, 1): 29916, (4, 2): 20609}
+Qn coefficient of w^1 wbar^0 = 0                            OK
+Qn coefficient of w^2 wbar^1 = E4_re21                      OK
+Qn coefficient of w^3 wbar^0 = 0                            OK
+Qn coefficient of w^3 wbar^2 = E6_re32                      OK
+Qn coefficient of w^4 wbar^1 = E6_re41 + i E6_im41          OK
+Qn coefficient of w^5 wbar^0 = 0                            OK
+Qn coefficient of w^4 wbar^3 = E8_re43                      OK
+Qn coefficient of w^5 wbar^2 = E8_re52 + i E8_im52          OK
+Qn coefficient of w^6 wbar^1 = E8_re61 + i E8_im61          OK
+Qn coefficient of w^7 wbar^0 = 0                            OK
+other Qn coefficients through degree 7 vanish: OK
+control (E4 + q1 does not match): OK
+[ 449.6s] peak RSS 11.25 GB
+[ 449.6s] SYMBOLIC CARTESIAN IDENTITY, LEVELS 4..8: ALL OK
+exit 0
