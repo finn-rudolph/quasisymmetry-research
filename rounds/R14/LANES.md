@@ -24,11 +24,13 @@ Status: opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after t
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
+- M134: review lane, the footing of Theorem A_p (Opus, cores 12-15, 3 h); brief from the template (`swarm/M134/BRIEF.md`),
+  awaiting the user's go
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
 
-Next free IDs: M134 (Claude), X72 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M135 (Claude), X72 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
