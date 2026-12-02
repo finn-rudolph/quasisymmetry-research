@@ -20,8 +20,8 @@ reason as the Killing ones (M126 Cor. 3.1). **The route (R4) -> (N_sigma) surviv
 "Killing or helical axis".**
 
 **The helical-axis solutions are classified at all constants (exact):** in the general (R4) (all seven constants,
-W != 0, Q != 0) every non-Killing integral curve with a helical axis and Xi_4 constant is one of 4 points in the
-k = 1 chart: the candidate's two Galois conjugates and their sign images; omega_G = l_FG = 0 for all of them.
+W != 0, Q != 0) every non-Killing integral curve with a helical axis and Xi_4 constant is the orbit of one of 4
+points in the k = 1 chart: the candidate's two Galois conjugates and their sign images; omega_G = l_FG = 0 for all of them.
 Singular-certified char-0 Groebner bases.
 
 **Census (no exceptional set in constants or W, F_p-points only):** at p = 13 the non-Killing F_13-rational orbits
@@ -134,7 +134,8 @@ integral curve of X.
 *Proof.* Componentwise, using the equivariance (the right-hand sides at gamma(s) are R-images of those at Phi(x)):
 K = e^{iws}: K' = i w K and g - 2 Kb Q = e^{iws}(u - 2q) = i w K. Kb likewise. g = e^{iws} u:
 g' = e^{iws}(i w u + x') and h_F K - 2 gb Q = e^{iws}(h_F - 2 ub q), with 2 ub q = (x - i y)(x + i y - i w) =
-x^2 + y^2 - i w x - w y, so h_F - 2 ub q = C - x^2 + i w u: equal since x' = C - x^2. gb likewise (ub' = x'). Q = e^{2iws} q: Q' = e^{2iws}(2 i w q + x'/2) = e^{2iws} q1.
+x^2 + y^2 - i w x - w y, so h_F - 2 ub q = C - x^2 + i w u: equal since x' = C - x^2. gb likewise (ub' = x').
+Q = e^{2iws} q: Q' = e^{2iws}(2 i w q + x'/2) = e^{2iws} q1.
 Q1 = e^{2iws} q1: Q1' = e^{2iws}(2 i w q1 + (i w - x) x') = e^{2iws} Q2(Phi(x)) = Q2(gamma) by L3; Qb1 by L3b;
 J = j(x): J' = j'(x) x' = J'(Phi(x)) = J'(gamma) by L4 and weight 0. QED.
 
@@ -197,7 +198,8 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
 
 ## What failed or was not done, with scope
 
-- **Top rung over C** (8 unknowns, K >= 18): not attempted; the brief writer's estimate (10^3-10^4 x Job S) stands.
+- **Top rung over C** (8 unknowns, K >= 18): not attempted. Rung 1 took 2 min (Job S: 5 min), so the brief writer's
+  estimate (10^3-10^4 x Job S) may be pessimistic; R2-R4 measure the growth per rung.
   The helical points must be guarded (they are non-Killing points of V): add the guard
   378254065877 omega_F^2 - 2889266257719 omega_F + 5509756883844 (their omega_F minimal polynomial) to any decisive
   top-rung input, else the expected answer is non-unit.
@@ -207,9 +209,31 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
 ## Unfinished runs; pending cluster requests
 
 - Cluster (`cluster/README.md`): C29, C41 (2 jobs), C37 submitted 13:18 (k = 1 chart); C29t, C41t, C37t (twisted)
-  requested 13:20. Expected: C29, C29t, C37, C37t: 0 non-Killing survivors to order 30; C41: exactly 4, all helical;
-  C41t: 0. Any other survivor is a new candidate: lift it with `newton.py` (change the start point), recognise it
+  submitted 13:24. Expected: C29, C29t, C37, C37t: 0 non-Killing survivors to order 30; C41: exactly 4, all
+  helical; C41t: 0. Requested: R2 (now), R3, R4 (after R2): rungs 2-4, expected [1]; C53, C53t (fast census,
+  expected 2 helical survivors in each chart), C61, C61t (expected 0). Any other survivor is a new candidate: lift it with `newton.py` (change the start point), recognise it
   with `algdep.py`, test it with `orbit_ideal.py`.
+
+## Proposed graph changes (for the merge; after a referee)
+
+- **New fact (exact, pending referee):** "A real elliptic non-Killing stellarator-symmetric solution of levels <= 4
+  (M132)": the point P* over Q(sqrt D), D = 71 * 593 * 1015356247, with h_F = -0.2805, W != 0, Q != 0; all orders
+  (Theorem A); helical axis (curvature 1, torsion (51/14) gam); Re(g/K) = -sqrt(-C) tan(sqrt(-C) s), C = KC1 = -0.2801,
+  so no smooth periodic continuation and no closed axis. Files: `swarm/M132/result.md`, `lane/helical_flint.py`,
+  `lane/helical_check_candidate.py`, `lane/exact_point.json`.
+- **New fact (exact, pending referee):** "Helical-axis solutions of (R4) at all constants (M132)": every integral
+  curve of X (all seven constants, W != 0, Q != 0) with a helical axis along which Xi_4 is constant is Killing or one
+  of the 4 points (P* and its images); omega_G = l_FG = 0 for them. Singular-certified char-0 bases.
+- **(R4) [da2ce361]:** answered as posed: there IS a real non-Killing integral curve with h_F < 0 (P*). The sentence
+  "None with h_F < 0 would make every elliptic QS germ Killing, hence (N)" stays true but its premise is false.
+  Replace the open question by (R4^hel): is every integral curve of X along which Xi_4 is constant Killing or of
+  helical axis? (and the symmetric (R4_sigma^hel)). Evidence: census p = 13, 17 (both charts), rung 1 [1] (two primes),
+  cluster pending; Job S.
+- **(N_sigma) [7f470209]:** the (R4) route needs (R4_sigma^hel) plus "a helical axis does not close" (tau != 0 at
+  P*; the Killing case as in M126); P* itself is excluded from closed axes twice (helix; tan pole).
+- **Pitfall (for COMMON.md, the user's decision):** a census in a chart normalised by a group action (here the
+  dilation, k = 1) sees only the orbits with an F_p-point in the chart; about half of the F_p-rational orbits are
+  twisted. The brief's p = 13 census missed the second conjugate of P* this way.
 
 ## Ideas not pursued; next steps
 
@@ -219,8 +243,8 @@ derivation of the level-<=4 equations; a re-derivation from the QS and vacuum eq
 2. Graph: (R4) [da2ce361] is answered (a real non-Killing solution with h_F < 0 exists, exact), and should be
    restated as (R4_sigma^hel) / (R4^hel) ("Killing or helical axis"); the (N_sigma) route then needs
    (R4_sigma^hel) plus "a helical axis does not close" (tau != 0 for all 4 points; tau = 0 forces y = 0, i.e. W = 0).
-3. A faster census to reach p ~ 60-100: solve N_2 (degree 2 in l_GG) and N_4 for (l_FF, l_GG) by resultants instead
-   of enumerating them (gain about p^2 / 4). Half a day.
+3. The census beyond p = 61: `--fast` (done: N_2 solved for l_GG, about p/3 faster) costs p^7; solving N_2 and N_4
+   for (l_FF, l_GG) by a resultant would cost p^6 (another factor p/8 or so). Half a day.
 4. Other one-parameter ansatze: "|K| constant, tau not constant", or "u on a conic": the orbit-ideal probe
    (`orbit_ideal.py`) applied to any new census survivor shows its structure in minutes.
 5. The general (non-symmetric) (R4) census at all seven constants (10 unknowns in the k = 1 chart): out of reach by
