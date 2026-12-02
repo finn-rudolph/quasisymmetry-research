@@ -1,4 +1,4 @@
-Last updated 2026-12-02 14:59 by the referee of M132 (Claude Opus 5.5)
+Last updated 2026-12-02 15:25 by the second referee of M132 (Claude Opus 5.5): addendum on verdict 2b; before that 14:59 by the referee of M132
 
 # M132 review: the stellarator-symmetric (R4) at all constants and all W (the finished parts)
 
@@ -312,3 +312,143 @@ helical pair when it lies on the plane.
    better, derive the level-5 conditions once more in X64's export form.
 5. M132's own remaining time (2 h 07 min): fold in the cluster results; correct items 1-4 of "Errors"; commit the
    char-0 bases as `.txt`.
+
+## Addendum 2026-12-02 15:25: second referee, verdict 2b (P* at level 5) (Claude Opus 5.5, cores 12-15)
+
+Scope: verdict 2b only (Important item 2). I checked it without the first referee's code: I did not read or run
+`nearaxis_helical*.py`, `check_L5.py`, `m126_engine_L5.py` or `killing_control.py`. After my results were in, I
+compared numbers with their outputs (`check_L5.txt`, `killing_control.txt`) and read their exported family system
+`review/hel_sys_L5.json` as data. Scripts and outputs: `review/second/`. Every run took under 1 s on cores 12-15
+(`SW_CORES=12-15 swarm/sw run M132 swarm/M132/review/second/<script>`), except the geometry test (15 s).
+
+**Verdict 2b: ACCEPTED (exact).** At all four points (P*, its Galois conjugate, their sign images), the level-5
+conditions are inconsistent for every value of the five new constants. So P* is not the level-4 truncation of any QS
+vacuum germ, not even formally to the next order.
+
+*Input I took from others.*
+- The constants of P*: `lane/exact_point.json`.
+- The form of its orbit (Theorem A, verdict 1): a helix with curvature 1 and torsion w = gam - 2 bet. In the Frenet
+  frame its quadrupole is Q~ = (x + i(y - w))/2, with y = gam, x' = C - x^2 and C = h_F - y^2 + 2wy.
+  - I rederived the level-2 part by hand. Put |K| = 1, K'/K = iw, u = g/K. Then (L2) gives Q = K^2(u - iw)/2 and
+    u' = h_F - u ub + iw(ub - u). So Im u is constant and x' = C - x^2: this family is the general level-2 solution
+    on a helical axis.
+- The definition of level n (M126 Sec. 4.1).
+
+Everything else is derived anew.
+
+*Engine* (`frenet_engine.py`). Its formalism differs from M126's, X64's, the lane's and the first referee's:
+- **Coordinates.** It uses real Frenet tube coordinates of the helix, where the metric does not depend on s.
+  - Its grad, Laplacian and det were tested against the metric of an explicit helix, pulled back by sympy
+    (`tube_geometry_check.txt`; all pass).
+- **The potential.** chi = s + chi_2 + ... + chi_5 comes from Laplace's equation. The harmonic part of each chi_n comes
+  from the top harmonic of [W - w(F,G)]_{n-2}.
+- **The fields.** F, G, H and W come straight from their definitions.
+- **The Taylor coefficients of h.** They come from div B = 0, solved as a power series (`divfree_relations.txt`). They
+  agree with M126 Sec. 5 at orders <= 3.
+- **Exact arithmetic over Q(t).** t = gam is a root of m(t) = 378254065877 t^4 + 7952080297 t^2 - 605052. This m is
+  irreducible, and its four roots are the four points. sqrt D = (756508131754 t^2 + 7952080297)/1225.
+- **No silent truncation.** Every series carries its exact range of validity, so no truncated component can enter the
+  conditions. Adding an arbitrary chi_6 leaves the level-5 components unchanged.
+
+*Results at P** (`check_L5_frenet.py`; `check_L5_frenet.txt`):
+- *Data.* 14w = 51y and rho = Q'(0) hold exactly, and W_0 = 4 gam.
+- *Lemma 4.2 reproduced.* The coefficients of c_3, c_4, c_5 are -12i, -24i, -40i in M126's normalisation.
+- *Levels 2 and 3* hold identically in x.
+- *Level 4* holds with h_FFF = -1.38970288619894 (sigma+) and 0.670408717147 (sigma-). These are the lane's Xi_4(P*)
+  and the first referee's values.
+- *Level 5.* There are 58 coefficient equations: 24 from [W - w]_3 and 34 from [H - h]_4. The unknowns are h_FFFF,
+  m_FFF, m_FFG, m_FGG, m_GGG. The system has rank 5 and augmented rank 6, exactly. The first referee found the same
+  (120 equations in their representation).
+  - Numerically, the relative least-squares residual is 0.99996 in the real embeddings and 0.99999 in the complex ones.
+- *Sharper: the W-equation alone is inconsistent.* Its 24 equations in the four m's have rank 4 and augmented rank 5.
+  - It contains no Taylor coefficient of h. So the failure needs neither the H-equation nor div B = 0 at order 4.
+  - With the five order-4 coefficients of h left free (9 unknowns), the full system has rank 9 and augmented rank 10
+    (`check_L5_frenet_free4.txt`).
+- *One coefficient is a certificate.* The m's enter [W - w]_3 only up to x-degree 3, but the equation has x-degree 7.
+  Ten of its coefficients contain no unknown and are nonzero. The coefficient of x^7 y1^2 y2 is the rational number
+  5760.
+
+*Controls* (`controls.py`; `controls.txt`):
+- *Vacuum identity B(W) = det(grad F, grad H, B)* (M126 Prop. 2.2), at random harmonic data, 3 seeds.
+  - It holds in degrees 0-3, which are the degrees level 5 uses, so it tests the Laplace step and F, G, H and W
+    together.
+  - It fails when a non-harmonic term is added to chi_4.
+- *Killing data*, 3 random rational points. Levels 3, 4 and 5 are consistent, with ranks 1, 2 and 3. That is M126's
+  count of n - 2 new conditions at level n, and the first referee's numbers.
+- *Negative controls.* Each datum of P* in turn was moved by 1/1000:
+  - moving C breaks level 2;
+  - moving h_FF or omega_F breaks level 3;
+  - moving l_FF or l_GG breaks level 4;
+  - the unmoved point passes all of them.
+
+**New: no non-Killing germ with a helical axis satisfies level 5, at any constants.** Exact, from two engines; a
+referee's own result, which nobody else has read yet.
+- *Setup* (`helical_family_W3.py`, outputs `helical_family_W3.txt` and `helical_family_W3_sym.txt`). w, y, C and all
+  constants are symbolic, with h_F = C + y^2 - 2wy.
+- *Why x-coefficients.* On a non-Killing member x is not constant, so every x-coefficient of every condition must
+  vanish.
+- *The top x-coefficients* (Frenet basis, curvature 1):
+
+  | level | condition | top x-coefficient | where the new constants enter |
+  |---|---|---|---|
+  | 3 | [H - h]_2 | x^2: -2(7C + omega_F + 2w^2 - 10wy + 3y^2 - 2) | up to x^2 |
+  | 4 | [W - w]_2 | x^4: -8(51y - 14w); x^3: -48 omega_G y | up to x^2 |
+  | 5 | [W - w]_3 | x^7: 5760 (y1^2 y2 + y2^3) | up to x^3 |
+  | 5 | [H - h]_4 | x^8: 480, -8640, -7200 | up to x^4 |
+
+- *Levels 3 and 4 reproduce the lane's layers from scratch.*
+  - The level-3 entry is the lane's L3b relation omega_F = 2 - 7h_F - 2w^2 - 4wy + 4y^2.
+  - The level-4 entries force 14w = 51y and omega_G = 0, the lane's classification relations.
+- *Statement.* Consider a germ with a helical axis and W != 0 that satisfies W - w(F, G) = O(|zeta|^4); every solution
+  of levels <= 5 does. Then it is Killing, at every value of the constants (omega_G and l_FG included), over C.
+  - *Proof.* Use the general level-2 family above. Non-Killing means x is not constant. The x^7 coefficient is
+    5760 != 0.
+  - It uses neither levels 3-4, nor the helical classification (verdict 2), nor the symmetric class.
+- *The second engine.* The first referee's `review/hel_sys_L5.json` is their own derivation (Bishop frame, complex form).
+  It has the same leading coefficients:
+  - W_12: x^7 coefficient 2880 i (the same number in their normalisation);
+  - W_11: -8(51y - 14w);
+  - H_02: the same omega_F relation;
+  - H_04 and the other degree-4 H coefficients: pure numbers at x^8.
+- *Meaning.* x -> infinity is the pole of the Riccati solution, and each top coefficient is the leading Laurent
+  coefficient there. At level 4 that coefficient depends on the parameters, so a sporadic helical solution can exist
+  (14w = 51y). At level 5 it is a number, so none can.
+  - This answers open question 5 for the helical ansatz: the parameter count is not the mechanism; the leading balance
+    at the pole is.
+
+*Corrections to the review above.*
+- Verdict 2b, "Missing for ACCEPTED": this addendum supplies it. Grade: ACCEPTED.
+- Verdict 2b, "Counting": "The excess at level 5 is why P* dies there". More precisely: P* dies at the leading pole
+  order of the W-equation. On the whole helical family, no constant can balance that order.
+- Relation to the graph, first bullet and the fact "Helical-axis solutions of levels <= 4 and <= 5":
+  - "[exact | referee's computation, two engines]" becomes ACCEPTED (exact; three engines, two of them independent of
+    each other's code).
+  - "None of them satisfies level 5" can be replaced by the family statement above, graded "exact, two engines". It
+    does not need the four points.
+- Open question 1. With the family statement, a solution of levels <= 5 is Killing if and only if its axis is helical:
+  a Killing germ has a helical axis by M126 Cor. 3.1, including its non-elliptic remark.
+  - So (R5) is equivalent to "every solution of levels <= 5 has a helical axis".
+  - The helical exception list of (R4^hel) plays no role at level 5.
+
+*Tools.*
+- `frenet_engine.py`: a level-n engine for any helical axis with data polynomial in one function x, where x' is a
+  polynomial in x. It works exactly over Q or a number field, keeps track of the precision of every series, and does
+  levels <= 5 in under 1 s.
+  - It does not handle non-helical axes, because it relies on the metric not depending on s.
+- The leading-order test of an ansatz: compute the top x-coefficients of each level with every constant symbolic. A
+  nonzero constant top coefficient excludes the ansatz at all constants at once.
+  - It is cheap enough for the other one-parameter ansätze of open question 5, and for any new survivor family.
+
+*Important.*
+1. Verdict 2b is ACCEPTED.
+2. New (exact, two engines): no non-Killing germ with a helical axis and W != 0 satisfies the level-5 W-equation, at
+   any constants and over C. The level-4 helical points are therefore a level-4 phenomenon of the whole family, not an
+   accident of P*.
+3. No accepted fact changes.
+
+*Next steps.*
+- Apply the leading-order test to the other one-parameter ansätze: |K| constant with non-constant torsion, and u on a
+  conic.
+- Add the level-5 W-equation as a filter after the census (any new survivor); it removes the helical ones.
+- The first referee's (R5_sigma) lane proposal stands. The level-5 W-equation alone may be the cheapest useful input
+  for it.

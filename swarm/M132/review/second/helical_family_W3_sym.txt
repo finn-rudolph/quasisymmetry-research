@@ -1,0 +1,23 @@
+W_0 = 4*y
+level 2, [H - h]_1: identically zero
+level 3, [W - w]_1 (non-top part): identically zero
+level 3, [H - h]_2: x-degrees 0..2; the unknowns ['h20', 'l10'] enter up to x-degree 2
+   x^2 y1^2 y2^0: -2*(7*C + l10 + 2*w**2 - 10*w*y + 3*y**2 - 2)
+level 4, [W - w]_2 (non-top part): x-degrees 0..4; the unknowns ['h30', 'l20', 'l02'] enter up to x-degree 2
+   x^4 y1^2 y2^0: -8*(-14*w + 51*y)
+   x^4 y1^0 y2^2: -8*(-14*w + 51*y)
+level 4, [H - h]_3: x-degrees 0..5; the unknowns ['h30', 'l20', 'l02'] enter up to x-degree 3
+   x^5 y1^2 y2^1: 8*(-14*w + 51*y)
+   x^5 y1^0 y2^3: 8*(-14*w + 51*y)
+level 5, [W - w]_3 (non-top part): x-degrees 0..7; the unknowns ['h40', 'l30', 'l21', 'l12', 'l03'] enter up to x-degree 3
+   x^7 y1^2 y2^1: 5760
+   x^7 y1^0 y2^3: 5760
+   x^6 y1^3 y2^0: 128*(2*w + 87*y)
+   x^6 y1^1 y2^2: 128*(2*w + 87*y)
+   x^5 y1^2 y2^1: -4*(2447*C - 1098*w**2 + 2220*w*y + 1143*y**2 - 70)
+   x^5 y1^0 y2^3: -4*(2447*C - 1098*w**2 + 2220*w*y + 1143*y**2 - 70)
+level 5, [H - h]_4: x-degrees 0..8; the unknowns ['h40', 'l30', 'l21', 'l12', 'l03'] enter up to x-degree 4
+   x^8 y1^4 y2^0: 480
+   x^8 y1^2 y2^2: -8640
+   x^8 y1^0 y2^4: -7200
+[0.2 s]

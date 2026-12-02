@@ -1,0 +1,19 @@
+1. vacuum identity B(W) = det(grad F, grad H, B) at random harmonic data (3 seeds)
+  seed 1: tau -1, Laplace holds through degree 3: True; B(W) - det(grad F, grad H, B) = 0 in degrees 0..3: True (terms of B(W) per degree [4, 17, 36, 52]); with a non-harmonic term in chi_4 it fails in degrees [2, 3]
+  seed 2: tau -8, Laplace holds through degree 3: True; B(W) - det(grad F, grad H, B) = 0 in degrees 0..3: True (terms of B(W) per degree [3, 16, 33, 52]); with a non-harmonic term in chi_4 it fails in degrees [2, 3]
+  seed 3: tau -2/5, Laplace holds through degree 3: True; B(W) - det(grad F, grad H, B) = 0 in degrees 0..3: True (terms of B(W) per degree [4, 17, 36, 52]); with a non-harmonic term in chi_4 it fails in degrees [2, 3]
+2. Killing control (3 seeds): levels 3, 4, 5 consistent
+  seed 11: w = 5/7, y = 8/7, x0 = 5/4, h_F = 969/784
+    W_0 = 32/7 (4y = 32/7); [H - h]_1 = 0; level 3: 1 equations, rank 1, augmented 1; level 4: 6 equations, rank 2, augmented 2; level 5: 9 equations, rank 3, augmented 3
+  seed 12: w = 2, y = 7/6, x0 = 1, h_F = -83/36
+    W_0 = 14/3 (4y = 14/3); [H - h]_1 = 0; level 3: 1 equations, rank 1, augmented 1; level 4: 6 equations, rank 2, augmented 2; level 5: 9 equations, rank 3, augmented 3
+  seed 13: w = -1/3, y = -2/3, x0 = -1/3, h_F = 1/9
+    W_0 = -8/3 (4y = -8/3); [H - h]_1 = 0; level 3: 1 equations, rank 1, augmented 1; level 4: 6 equations, rank 2, augmented 2; level 5: 9 equations, rank 3, augmented 3
+3. negative controls at P*: one datum perturbed by 1/1000 (unperturbed first)
+  perturb none  by 1/1000: level 2 holds: True; level 3: rank 0/0, level 4: rank 1/1; first failing level: None
+  perturb C     by 1/1000: level 2 holds: False; level 3: rank 0/1; first failing level: 2
+  perturb hFF   by 1/1000: level 2 holds: True; level 3: rank 0/1; first failing level: 3
+  perturb omF   by 1/1000: level 2 holds: True; level 3: rank 0/1; first failing level: 3
+  perturb lFF   by 1/1000: level 2 holds: True; level 3: rank 0/0, level 4: rank 1/2; first failing level: 4
+  perturb lGG   by 1/1000: level 2 holds: True; level 3: rank 0/0, level 4: rank 1/2; first failing level: 4
+ALL CONTROLS AS EXPECTED: True  [0.5 s]
