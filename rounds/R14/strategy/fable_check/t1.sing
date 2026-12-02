@@ -1,0 +1,5 @@
+ring r=65537,(t,a,c,d,u,v,j,z),dp;
+ideal I=t*a-3*c, t^2*a^2-5*c^2, z*t*a*c*d*u*v*j-1;
+ideal G=slimgb(I);
+if (size(G)==1 and deg(G[1])==0) {print("UNIT");} else {print("NONUNIT dim "+string(dim(std(G))));}
+quit;
