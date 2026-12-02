@@ -18,7 +18,7 @@ close (ed99654). Its aim is not yet agreed with the user.
   (256G, 48 h, CKPT_ONE=1, worktree ../mhd_m128_jobs at 41d2b5a). On the end: OUT rows, readout.py (README Reading),
   delete ans/<TAG>_rab.ckpt/, then the worktree. A detector only (panel, referee).
 - **For the next merge** (refereed after ed99654): X64, X65, M127, M128 reviews, M123's CONES addendum, the composed-claim note.
-  Do not submit PLINE or PUNIV (M127's referee). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
+- Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user). The beta = 1 grading (M127 review) only if CERT21D fails for resources.
 - `reports/geometric.tex` (586a07e): the geometric partial results with referee grades; guide.tex untouched.
 - **Watcher:** background task by3wfeyld (restarted 2 Dec 09:2x); restart after every exit.
 - Pushes: the orchestrator pushes after each commit (the user, 2 Dec).
