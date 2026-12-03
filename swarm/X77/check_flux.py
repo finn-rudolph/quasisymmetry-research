@@ -51,6 +51,25 @@ def main():
     second_model = second.subs({c: 1, k: 1, l: 1, w: mode}, simultaneous=True).doit()
     zero(second_model.subs(radial.diff(x), N))
     print("Both single-component shell countermodels solve their asserted full Fourier equation.")
+
+    # Verify the two core-mode equations at positive radius as geometric
+    # identities, without expanding the equilibrium at its axis.
+    r, theta, R = sp.symbols("r theta R", positive=True)
+    axis_l = R + r*sp.cos(theta)
+    F = sp.sqrt(R**2-r**2)
+    JM = F/axis_l + 2*F*sp.diff(axis_l.diff(theta), theta)/r**2
+    phase_derivative = 2*F*sp.cos(theta)/r-F/axis_l
+    zero(JM+phase_derivative)
+    profile_term = ((r**2/axis_l).diff(r)/r - 1/axis_l)
+    zero(profile_term - R/axis_l**2)
+    regular_l = sp.Function("L")(x)
+    j = sp.Function("j")(x)
+    arclength_density = r*regular_l*j
+    meridian_mode = r**2 * regular_l**2 * sp.exp(-sp.I*radial)
+    m = r/(F*regular_l**2)
+    cross = (sp.I*meridian_mode - regular_l**2*(m*meridian_mode).diff(x)/arclength_density)/2
+    zero((cross-sp.I*meridian_mode).subs(radial.diff(x), F*regular_l*j))
+    print("Filled tubes: analytic circle-component mode and smooth meridional phase satisfy their exact equations.")
     print("ALL CHECKS PASSED")
 
 
