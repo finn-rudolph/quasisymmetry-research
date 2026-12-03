@@ -61,6 +61,11 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 - D5 (held; decide after M138's go/no-go).
 
+## Paused by the user (3 Dec 16:06)
+
+No new lanes; the user closes the round later. Candidate 1 of LANES.md (stratum 1 at the top with level-6 rows) was
+agreed at 16:00 and then held by the user before its brief writer started; it stays a candidate.
+
 ## Lane candidates
 
 In `rounds/R15/LANES.md`, Next lanes (at most 10; `rules/ORCH.md`). Not there yet: X75 referee (2) the zero-sum
