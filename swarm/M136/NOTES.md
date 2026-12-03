@@ -1,4 +1,4 @@
-STATUS 09:33 | now: positive control at P*'s constants for the strata; waiting for ST1-3, S1R2 (submitted 09:18) | since last: stratified equations cross-checked against the numeric Hurwitz rows (lane/xcheck_strata.txt); growth on slices: S3 6 unknowns ~ cluster-easy, S2 and S1 hard (S1 with 5 unknowns > 2.6 GB); m-as-unknowns form and Lam chart no gain | next: controls, result.md draft, read cluster answers
+STATUS 09:41 | now: ST3 (top, stratum 3) = [1] at 65537 and S1R2 = [1] at 65537 (cluster); new requests S2R2, S2R3, S1R3 (ladder of the hard strata) | since last: positive control at P* (stratum 1 sees P* at level 4; [1] at level 5); stratum.py --plane reproduces build_l5's rung-1 input byte for byte | next: read ST1, ST2, second primes; result.md
 
 # M136 notes
 

@@ -95,3 +95,22 @@ for J in 1 2 3; do mkdir -p ../out/M136/ST$J && for P in 65537 65521; do sbatch 
 ```bash
 mkdir -p ../out/M136/S1R2 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M136s1r2_$P -o ../out/M136/S1R2/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "TMO=40000 bash swarm/M136/cluster/strat.sh S1d2 $P ../out/M136/S1R2/p$P"; done
 ```
+
+# 3 Dec 09:40: ladder rungs of the two hard strata (fallback measurements if ST1, ST2 stay out of reach)
+
+ST3 (top, stratum 3) at 65537: [1] in 358 s, 24 GB; S1R2 at 65537: [1] in 556 s, 23 GB. Strata 1 and 2 at the top
+(8 and 7 unknowns) may be out of reach (workstation slices: S2 with 5 unknowns and S1 with 5 unknowns exceed 2.6 GB).
+`strat.sh S<j>p<d>` puts the free constants of stratum j on a random integer d-plane (seed 7; `stratum.py --plane`):
+for j = 1 the free constants are all five (the same plane and byte-identical input as `build_l5.py --d d --tgt KC1`,
+checked at d = 1), for j = 2 they are hFF, omF, lFF, lGG (hF = 4 bet gam - gam^2 on KC1 = 0). [1] at rung d excludes
+every non-Killing component of V5 in that stratum whose image in the space of the free constants has codimension
+<= d. Same controls and expected answers as above (rab = [1]).
+
+```bash
+# S2R2 (stratum 2, 2-plane; 6 unknowns with guard and target)
+mkdir -p ../out/M136/S2R2 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M136s2r2_$P -o ../out/M136/S2R2/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "TMO=40000 bash swarm/M136/cluster/strat.sh S2p2 $P ../out/M136/S2R2/p$P"; done
+# S2R3 (stratum 2, 3-plane)
+mkdir -p ../out/M136/S2R3 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136s2r3_$P -o ../out/M136/S2R3/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/strat.sh S2p3 $P ../out/M136/S2R3/p$P"; done
+# S1R3 (stratum 1, 3-plane; by the growth S1R2 -> ST3 it may need more than 380 GB: then report its peak and time)
+mkdir -p ../out/M136/S1R3 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136s1r3_$P -o ../out/M136/S1R3/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/strat.sh S1p3 $P ../out/M136/S1R3/p$P"; done
+```

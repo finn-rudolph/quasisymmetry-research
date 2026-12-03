@@ -28,6 +28,8 @@ ap.add_argument('--gw', type=int, default=4); ap.add_argument('--kinds', default
 ap.add_argument('--run', type=int, default=0); ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--linalg', type=int, default=None); ap.add_argument('--maxgb', type=float, default=2.6)
 ap.add_argument('--tag', default='')
+ap.add_argument('--plane', type=int, default=0, help='rung: the free constants on a random integer plane of this dimension (seed --seed); a ladder rung, not the top')
+ap.add_argument('--seed', type=int, default=7)
 ap.add_argument('--dumpeqs', default=None, help='pickle the equations (dicts over the 8 top names), labels, target')
 ap.add_argument('--lam', action='store_true', help='chart Lam = lFF + omF^2 + gam^2 lGG (stored in the lFF slot; J\' at Fix contains lFF, lGG only so); KC4 is then affine in Lam with a unit coefficient, free of lGG')
 ap.add_argument('--fix', default=None, help='name=value,... : fix these unknowns (a slice; not a decision)')
@@ -133,6 +135,32 @@ def proj(f):
     return {tuple(e[i] for i in kidx): c for e, c in f.to_dict().items()}
 
 
+fv = list(keep)
+if args.plane:
+    import random as _r
+    CON = ('hF', 'hFF', 'omF', 'lFF', 'lGG')
+    free = [n for n in keep if n in CON]
+    assert args.plane < len(free)
+    rg = _r.Random(args.seed)
+    a = {n: rg.choice([-1, 1]) * rg.randrange(1, 10 ** 6) for n in free}
+    b = [{n: rg.choice([-1, 1]) * rg.randrange(1, 10 ** 6) for n in free} for _ in range(args.plane)]
+    fv = [n for n in keep if n not in CON] + ['t%d' % (l + 1) for l in range(args.plane)]
+    ctx2 = nmod_mpoly_ctx.get(fv, modulus=p)
+    G2 = ctx2.gens(); i2 = {n: i for i, n in enumerate(fv)}
+    mp = []
+    for n in names:
+        if n in free:
+            mp.append(ctx2.constant(a[n] % p) + sum((G2[i2['t%d' % (l + 1)]] * (b[l][n] % p) for l in range(args.plane)), ctx2.constant(0)))
+        elif n in fv:
+            mp.append(G2[i2[n]])
+        else:
+            mp.append(ctx2.constant(0))
+    print('  plane: %s = a + sum t_l b_l, a = %s, b = %s' % (free, a, b), flush=True)
+
+    def proj(f):  # noqa: F811
+        return f.compose(*mp, ctx=ctx2).to_dict()
+
+
 for lb, f in zip(labels, eqs):
     dg = f.degrees()
     aff = []
@@ -147,17 +175,17 @@ if args.dumpeqs:
     pickle.dump({'labels': labels, 'eqs': [f.to_dict() for f in eqs], 'target': kcj.to_dict(), 'names': names,
                  'subs': subs_vars, 'lam': args.lam, 'fix': fixd}, open(args.dumpeqs, 'wb'))
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-tag = 'S%d_p%d_X%d_R%d_g%d%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', args.tag)
-guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in keep): 1}
+tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_d%d_s%d' % (args.plane, args.seed) if args.plane else '', args.tag)
+guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in fv): 1}
 files = []
 for kind in args.kinds.split(','):
     path = out / ('%s_%s.ms' % (tag, kind))
     kills = [strip_units(f) for f in KC[J - 1:]]
     pl = {'rab': eqs, 'main': eqs, 'kill': kills, 'ctl': eqs + kills}[kind]
-    w = msolve.write_input(str(path), [proj(f) for f in pl], p, keep, guards=[guard],
+    w = msolve.write_input(str(path), [proj(f) for f in pl], p, fv, guards=[guard],
                            target=proj(kcj) if kind == 'rab' else None, guard_weight=args.gw, target_weight=args.gw,
                            keep_unused=True, aux_last=True)
-    print('%s: %d polys, %d variables, sha256 %s, lint %s' % (path.name, w.n_polys, len(keep) + 1 + (kind == 'rab'),
+    print('%s: %d polys, %d variables, sha256 %s, lint %s' % (path.name, w.n_polys, len(fv) + 1 + (kind == 'rab'),
                                                            w.sha256[:16], msolve.lint_file(str(path)).summary()), flush=True)
     files.append(path)
 res = {}
