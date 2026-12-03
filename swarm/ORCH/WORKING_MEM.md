@@ -15,7 +15,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **M137 RUNNING** from 11:48 (4 h; Opus xhigh Agent, cores 0-3, 3 GB): X75's algebraic (R5) to ACCEPTED. Changes the
   grade, not the frontier (brief writer's critic). **X78 RUNNING** from 12:00 (4 h; Astra ultra, codex_lane.sh, cores 12-15, 3 GB): (T) at level 5, or at levels <= 6 ((R6) suffices for (N), but leaves (R5) open in the transcendental case; told the user). Brief writer's first test: level 6 adds a first-order condition Psi (mod p, unrefereed); rows by `swarm/X78/brief/export_L6.py` (2 min), usable by M136 for its level-6 test.
-- **Memory shares:** M137 3, X78 3, M136 (when resumed) 3 = 9 GB.
+- **M138's brief writer** running (the user, 3 Dec: X69's generic-plane probe at D = 36-37; Opus xhigh, cores 4-7,
+  2 GB, 4 h). Read the brief critically, then launch per ORCH step 3.
+- **Memory shares:** M137 3, X78 3, M138 2, M136 (when resumed) 1 = 9 GB; tell M136 its 1 GB at the resume.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -58,7 +60,6 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
 - X72 referee: Section 12 write-up to ACCEPTED; aspect-ratio uniformity (`swarm/X72/REVIEW.md`).
 - M134 referee: the symmetric pressure census at level 4 with a level-5 filter (`swarm/M134/REVIEW.md`; M133's
   alternative route). With M136's level-5 tooling this may now be cheap.
-- X69 referee: the generic-plane probe at D = 36-37 after CERT21F (`swarm/X69/REVIEW.md`).
 - M135 referee: a small tooling lane for the certificate pipeline's hazards, after CERT21F (`swarm/M135/REVIEW.md`).
 - X75 referee (inside X78's brief; do not launch separately while X78 runs, its brief writer): (2) the zero-sum boundary family (half a day); (3) irregular divisors over the (c, d) plane with the
   degree bound 23 (a day) (`swarm/X75/REVIEW.md`, Next steps; (1) is M137, (4)-(5) are X78).
