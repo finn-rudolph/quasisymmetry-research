@@ -1,0 +1,42 @@
+cluster_out.py copy of job 31491651 (request M138/HLPROBE), 12-03 14:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31491651|M138-HLPROBE|mit_preemptable|COMPLETED|0:0|00:03:33|1-00:00:00|2026-12-03T14:16:28|2026-12-03T14:20:01|0|node1620|32|380G||~/orcd/scratch/orch/mhd_m138_hlp|~/orcd/scratch/orch/mhd_m138_hlp/../out/M138/HLPROBE/slurm.out
+31491651.batch|batch||COMPLETED|0:0|00:03:33||2026-12-03T14:16:28|2026-12-03T14:20:01||node1620|32||10145420K||
+31491651.extern|extern||COMPLETED|0:0|00:03:34||2026-12-03T14:16:28|2026-12-03T14:20:02||node1620|32||||
+
+== Slurm log slurm.out (5059 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138_hlp/../out/M138/HLPROBE/slurm.out
+host node1620 job 31491651 restart 0 start 2026-12-03T14:16:30-05:00 checkout cffab574: bash swarm/M138/cluster/job.sh HLPROBE ../out/M138/HLPROBE
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 HLPROBE: 32 threads, msolve cap 372 GB, out ../out/M138/HLPROBE
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [11] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 1 new conditions, terms [67] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 7 new conditions, terms [112, 44, 150, 112, 67, 222, 35] (0.0s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [368, 232, 571, 383, 239, 72, 614, 191] (0.1s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [981, 436, 1023, 730, 228, 705, 1404, 987, 684, 438, 262, 79, 1533, 1031, 790, 354, 1548, 611] (1.5s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [2466, 1341, 2415, 2146, 1105, 809, 2148, 3599, 2635, 1994, 1368, 814, 369, 3775, 2516, 2192, 3785, 1647] (5.1s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [5822, 1404, 6320, 6181, 3920, 2359, 749, 6352, 6211, 3916, 2349, 6154, 7902, 6013, 4958, 3440, 2220, 1443, 847, 369, 9433, 6584, 6273, 3939, 2509, 1177, 9439, 6592, 6277, 3921, 9421, 3885] (22.6s)
+EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 32.6s -> ../out/M138/HLPROBE/raw_L11_0ss.json
+raw: 85 conditions in 30 names (1.4s)
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; tdeg [8, 6, 8, 9, 12, 10, 12, 12, 8, 6, 13, 16, 12, 16, 13, 10, 13, 17, 16, 12, 6, 16, 16, 10, 17, 12, 20, 16, 20, 17, 14, 13, 17, 20, 16, 13, 10, 20, 20, 16, 23, 16, 23, 21, 20, 17, 13, 23, 21, 20, 17, 21, 23, 20, 20, 16, 16, 13, 10, 24, 23, 21, 20, 17, 14, 23, 21, 20, 24, 20]; terms [106, 40, 106, 124, 481, 226, 481, 480, 106, 40, 796, 1706, 495, 1713, 796, 227, 796, 2612, 1706, 495, 40, 1744, 1713, 253, 2609, 489, 5074, 1711, 5087, 2611, 922, 813, 2611, 5073, 1715, 519, 256, 5087, 7234, 2376, 13289, 1729, 13283, 7341, 5092, 2611, 813, 13288, 7337, 5089, 2612, 7342, 13289, 5089, 5074, 1745, 1729, 535, 256, 18428, 13283, 7341, 4962, 2612, 933, 13288, 7335, 5089, 18429, 7003]; guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (7.5s)
+WROTE ../out/M138/HLPROBE/core_h0_65521.pkl
+corehash ../out/M138/HLPROBE/core_h0_65521.pkl 624af22e218fd1aa0a62e1c543cf937b17131f7fe6cc9341a0d714ea07511459 (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'])
+GEN OK h0
+restricted to 5:7:0: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't']
+corehash ../out/M138/HLPROBE/core_h0_line57.pkl 23d9c529ad6b97793904c785ffefa092194e4fc56e304df7a58bac44e7388d37 (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't'])
+[     5 s] D 27 parity 0: 31390 rows, 20573 columns (14 target), 3389 triangular pivot rows; dense block 28001 x 17184 = 1.79 GB
+[    16 s] RESULT D 27 parity 0: 20573 monomials, dim I_D = 10259 (triangular 3389); K_D dimension 0 of 14 target monomials; pure monomials in I_D: none
+[    16 s] DONE D 27: K_D dimensions by parity {0: 0}; pure monomials none
+[     5 s] D 28 parity 0: 42579 rows, 26072 columns (15 target), 4460 triangular pivot rows; dense block 38119 x 21612 = 3.07 GB
+[    25 s] RESULT D 28 parity 0: 26072 monomials, dim I_D = 13756 (triangular 4460); K_D dimension 0 of 15 target monomials; pure monomials in I_D: none
+[    25 s] DONE D 28: K_D dimensions by parity {0: 0}; pure monomials none
+[     6 s] D 29 parity 0: 57449 rows, 32871 columns (15 target), 5842 triangular pivot rows; dense block 51607 x 27029 = 5.20 GB
+[    44 s] RESULT D 29 parity 0: 32871 monomials, dim I_D = 18309 (triangular 5842); K_D dimension 0 of 15 target monomials; pure monomials in I_D: none
+[    44 s] DONE D 29: K_D dimensions by parity {0: 0}; pure monomials none
+[     8 s] D 30 parity 0: 76805 rows, 41289 columns (16 target), 7594 triangular pivot rows; dense block 69211 x 33695 = 8.69 GB
+[    70 s] RESULT D 30 parity 0: 41289 monomials, dim I_D = 23821 (triangular 7594); K_D dimension 6 of 16 target monomials; pure monomials in I_D: t^14*k^16, t^16*k^14, t^18*k^12, t^20*k^10, t^22*k^8, t^24*k^6
+[    70 s] DONE D 30: K_D dimensions by parity {0: 6}; pure monomials ['t^14*k^16', 't^16*k^14', 't^18*k^12', 't^20*k^10', 't^22*k^8', 't^24*k^6']
+HLPROBE: LINE DEGREE 30
+rc=0 end 2026-12-03T14:20:00-05:00
+

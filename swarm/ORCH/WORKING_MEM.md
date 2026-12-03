@@ -21,8 +21,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X78 RUNNING** (continuation from 13:48, CODEX_HOURS=3, same thread; cores 12-15, 3 GB). Referee: zero-sum family excluded
   ACCEPTED; dominance, degree <= 17, p >= 1 in outline; the g-family CLAIM. The continuation's message: the referee's
   order plus M137's referee's suggestions (real-root rerun, slice2d.py). Then a referee addendum.
-- **M138 PAUSED** 14:00 (3 h 13 left): (P) is a no-go (D_P >= 38; one prime); M112's presentation priced, not cheaper.
-  Resume when (H) answers (HLINE57/23, HAFFW, HLPROBE). Running/pending: AFFW, WSCAN, PLANESEQ (the gap).
+- **M138 RUNNING** again from 14:25 (3 h 13 left): (H) line degree 30 (HLPROBE), so the h0 = 0 core may fit the dense
+  route; (P) a no-go (D_P >= 38; AFFW D_W = 37).
 - **Memory shares:** X79 3, X78 (referee, then lane) 3, M138 2, M136 1 = 9 GB; tell M136 its 1 GB at the resume.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
