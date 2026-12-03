@@ -18,6 +18,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **Brief writers** (Opus, from about 08:00, 3 GB each): X75 (cores 0-3): (R5) non-constant curvature, lane on Astra max
   effort (codex_lane.sh with CODEX_EFFORT=ultra, the user's choice), 4 h; M136 (cores 8-11): the (R5_sigma) census
   with the level-5 filter, Opus xhigh, 4 h. Read their briefs critically, show the user; launch per ORCH.md step 3 (no go needed unless I disagree with a verdict).
+- **X76** (independent, the user's quotient question; Astra ultra, cores 12-15, 2 GB, no time limit: technical bound
+  720 h; started 3 Dec 08:4x). Logs swarm/.state/indep_X76.*; when it ends: --collect, then a referee.
+- **Memory shares:** referee M132 3 + brief writers X75 3, M136 3 + X76 2 = 11 GB until the referee and the brief writers
+  end (the cap is 9 GB); then X75 and M136 lanes 3 GB each with X76 2 GB.
 - **C53t, C61t reruns** (24 h each, submitted 3 Dec 07:50): 31463542 (C53t, 13 slices left), 31463544/46/48 (C61t
   slices 0-31, 32-63, 96-127). Expected C53t exactly 2 helical, C61t 0. Answers into M132's INBOX and OUT rows.
 - **Watcher:** a background task of this session; restart it after every exit:
@@ -33,5 +37,5 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M137, X76. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
+- Next free IDs: M137, X77. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint).
