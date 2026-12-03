@@ -181,3 +181,27 @@ codimension as the order of free Cauchy and profile data tends to infinity.
 If one uses only the real analytic and formal arguments on a non-round axis
 from type/two_step.md, this conclusion already applies to every exceptional
 non-round tokamak without any complex continuation claim.
+
+## Fixed profiles and any prescribed finite Cauchy jet
+
+Assume the continuation statement for all of T (or restrict to a non-round
+axis). Fix both analytic profiles P,I and fix arbitrary finitely many radial
+and normal Cauchy coefficients consistent with T. Within the resulting class,
+stage-15 regular members are dense: this also holds in fixed-disk analytic
+norms allowing arbitrarily small polynomial perturbations of the Cauchy data.
+
+Indeed the parameter list above has a finite real dimension D independent of
+truncation. For every truncation degree, recovering original radial/normal
+flux data from normalized data uses only finite compositions, the ordinary
+profile ODEs, and divisions by the nonzero constants. These coefficient maps
+are rational in the finite input scalars. Choose the truncation high enough
+that the number of still-free original Cauchy coefficients alone is greater
+than D. Project the finite list of rational images onto just these free
+coordinates. Its Zariski closure is proper in that coordinate space, by
+the transcendence-degree bound for rational images; the same dimension bound
+holds after taking the finite union of angular cases. Changing just these
+Cauchy coefficients, by arbitrarily small real polynomial perturbations
+away from that closure, excludes every exceptional member. The lower data,
+axis Hessian and both prescribed profiles can be retained exactly. There
+is also openness in any local topology in which the centre's finite jet
+varies continuously, by nonvanishing of a regular minor there.

@@ -1,0 +1,11 @@
+{"ell": "1", "b": "0", "h": "0", "characteristic": 0, "names": ["g", "h3", "p3", "h4", "p4"]}
+{"m": 3, "pivots": ["f", "e"], "defects": []}
+{"m": 4, "pivots": ["f", "e"], "defects": [{"terms": 3, "degree": 2, "factor": "(2, [(4*g*p3 + 2*g + h3^2, 1)])"}]}
+{"m": 5, "pivots": ["f", "e", "h", "p"], "defects": []}
+{"m": 6, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 24, "degree": 4, "factor": null}]}
+{"m": 7, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 47, "degree": 5, "factor": null}, {"terms": 32, "degree": 5, "factor": null}]}
+{"m": 8, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 85, "degree": 6, "factor": null}, {"terms": 62, "degree": 6, "factor": null}, {"terms": 86, "degree": 6, "factor": null}]}
+{"m": 9, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 144, "degree": 7, "factor": null}, {"terms": 112, "degree": 7, "factor": null}, {"terms": 144, "degree": 7, "factor": null}, {"terms": 112, "degree": 7, "factor": null}]}
+PASS
+FAILED (timeout after 42 s (killed)); script sha256 031dde4543b604d9; Singular 4.4.1 /usr/bin/Singular; 42.0 s; peak 0.04 GB
+UNFINISHED: Groebner computation did not give a complete answer.

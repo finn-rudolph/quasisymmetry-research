@@ -1,0 +1,7 @@
+weight [1, 1, 2, 2, 3, 4] terms [9, 17, 27, 27, 44, 44, 65, 65, 65]
+f3 nonunit
+v0 nonunit
+f4 nonunit
+s1 nonunit
+v1 nonunit
+s2 nonunit

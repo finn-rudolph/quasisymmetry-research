@@ -1,0 +1,14 @@
+swarm/X79/scratch/shear_universal_40009_13.in: sha256 fdd134a026ab1cb9404c436284a90d0bda2678c58b84d4270e00492cef07e696
+unknowns (weight as written) f4:1 s1:1 v1:1 s2:1; parameters ['ell', 'g', 'f3', 'v0']; guards zg0 (row 9, weight 4); median unknown weight 1; lambda* = 5 (K = 5)
+settings: -g 1, -l 44, -m none, 2 threads, timeout 18 s, cap 1.7 GB, slack 3 (min 6 s); guard weights 1,4,16 at scale 1
+L0 (ell, g, f3, v0) = (1281 + 12968 t, 14918 + 25627 t, 21669 + 442 t, 8200 + 1096 t): 10 equations, 6 variables
+  L0  k=1  g=1   unfinished wall    12.2  cpu     21.5    1.75 GB  deg 24  zero 1378    rounds 51     largest 106313 x 185633 (deg 21)  [memory cap: resident 1.75 GB above max_rss_gb 1.70 (killed); limit 18 s]
+  L0  k=1  g=4   unfinished wall    12.6  cpu     22.2    1.70 GB  deg 24  zero 5876    rounds 96     largest 47240 x 121203 (deg 24)  [memory cap: resident 1.70 GB above max_rss_gb 1.70 (killed); limit 18 s]
+  L0  k=1  g=16  unfinished wall    16.8  cpu     30.5    1.80 GB  deg 26  zero 2753    rounds 39     largest 16200 x 89010 (deg 26)  [memory cap: resident 1.80 GB above max_rss_gb 1.70 (killed); limit 18 s]
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1            -   largest 106313 x 185633
+  k=1  g=4            -   largest 47240 x 121203
+  k=1  g=16           -   largest 16200 x 89010
+VERDICT: BOTH: undecided, neither g = 1 nor g = 4 finished on the line; send both forms, or run the check on the cluster (--print-cluster)
+(a line gives the sign, not the size: K70; 42 s in all; files in swarm/X79/scratch/calibration_mid)
+NO ANSWER: on some line no variant finished (unfinished runs are not rankings: more memory or time, or the cluster)

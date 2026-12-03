@@ -1,0 +1,3 @@
+{"round": 1, "degree": 7, "pairs": 1, "new": 0, "total": 2, "failed": 8, "secs": 0.0}
+constant certified False relations 2 pairs 1
+UNFINISHED: this bounded set of modular pivot operations did not certify a constant.

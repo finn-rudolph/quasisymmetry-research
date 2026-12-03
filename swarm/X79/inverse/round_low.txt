@@ -1,0 +1,4 @@
+W3 radial and mixed coefficients: {'c': '-(-g*h**2 + 4*h**2*v - h**2 - 2*h*j + 8*v - 8)/(12*(h**2 + 4))', 'e': '-(-g*h + 2*h*v + h - 2*j)/(2*(h**2 + 4))'}
+projected residual: 4*(g**2*h**2 + 2*g*h**2*v + g*h**2 + 4*g*h*j + 16*g*v + 8*g - 4*h*j*v - 2*h*j + 4*j**2)/(h**2 + 4)
+coefficient on V0: 8*(g*h**2 + 8*g - 2*h*j)/(h**2 + 4)
+at h=0: 4*(4*g*v + 2*g + j**2)

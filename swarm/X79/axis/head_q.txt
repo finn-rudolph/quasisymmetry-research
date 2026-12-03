@@ -1,0 +1,12 @@
+{"m": 2, "defects": [], "elapsed": 0.0}
+{"m": 3, "defects": [], "elapsed": 0.001}
+{"m": 4, "defects": [], "elapsed": 0.001}
+{"m": 5, "defects": [], "elapsed": 0.002}
+{"m": 6, "defects": [], "elapsed": 0.004}
+{"m": 7, "defects": [], "elapsed": 0.009}
+{"m": 8, "defects": [{"y": 7, "terms": 113, "degrees": [4, 7, 3, 3, 2, 1], "total": 7}], "elapsed": 0.023}
+{"m": 9, "defects": [{"y": 7, "terms": 200, "degrees": [5, 8, 3, 4, 2, 2], "total": 8}], "elapsed": 0.064}
+{"m": 10, "defects": [{"y": 7, "terms": 325, "degrees": [6, 9, 4, 4, 2, 2], "total": 9}, {"y": 9, "terms": 325, "degrees": [6, 9, 4, 4, 2, 2], "total": 9}], "elapsed": 0.185}
+{"m": 11, "defects": [{"y": 7, "terms": 506, "degrees": [7, 10, 4, 5, 3, 2], "total": 10}, {"y": 9, "terms": 506, "degrees": [7, 10, 4, 5, 3, 2], "total": 10}], "elapsed": 0.534}
+{"m": 12, "defects": [{"y": 7, "terms": 751, "degrees": [8, 11, 5, 5, 3, 2], "total": 11}, {"y": 9, "terms": 751, "degrees": [8, 11, 5, 5, 3, 2], "total": 11}, {"y": 11, "terms": 751, "degrees": [8, 11, 5, 5, 3, 2], "total": 11}], "elapsed": 1.85}
+PASS

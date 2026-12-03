@@ -54,3 +54,36 @@ a CLAIM for the guarded tilted, zero-axis-value, nonzero-angular-exponent sector
 characteristic zero would still need a certificate. A nonunit at `-l 44` is unread;
 rerun that command with `--exact` for exact `-l 2` and analyze the surviving ideal or
 higher flux degrees. A limit or missing output gives no mathematical answer.
+
+## JTR1, JTR2. Tilted zero-eigenvalue Jordan translation
+
+Run these commands separately from the repository root in the cluster Python environment.
+
+~~~sh
+python swarm/X79/round/cluster_jordan.py 40009 --n 9 --threads 32 --memory 348 --timeout 43200
+python swarm/X79/round/cluster_jordan.py 40031 --n 9 --threads 32 --memory 348 --timeout 43200
+~~~
+
+Request 32 cores, 380 GB and 13 hours per job. Through flux degree nine there are ten
+necessary equations in six variables for this Jordan branch, described in
+`round/tilted_jordan.md`. The normalized axis derivative is the pure axial
+translation and the magnetic axis Hessian is tilted. The guard is
+`ell V0 t g (ell-t)` with weight 16. Every elliptic real candidate with nonzero
+pressure gradient obeys `ell>t>0, g>0, V0!=0`. The driver regenerates the input,
+strictly lints it and computes its SHA-256. For 40009 and 40031 the input hashes are
+`7e4ed6fcfbbdd137d7d7a590b904ba249a55781229772adddd0e8b712e3a460d` and
+`48140cf0efee2018a5c54ee41fa638489ca421883086b5c6dbac869213cfae10`.
+
+The three-Hessian-parameter line calibration at 40009 compared guard weights 1, 4, 16.
+All lines gave unit ideals, taking respectively 0.8, 1.6, 0.6 CPU seconds and
+0.07, 0.09, 0.05 GB. Peak matrix dimensions were 11894 by 15659, 10433 by
+13774 and 5644 by 8439. Both jobs use weight 16. The full 40009 weight-16
+two-thread workstation smoke reached 15 seconds and 1.03 GB without a basis.
+See `round/jordan_cal.txt` and `round/jordan_smoke.txt`.
+
+The expected answer is the unit ideal with msolve -g 1 -l 44. A unit at both primes
+gives a two-prime CLAIM concerning every guarded datum in this branch. Extending
+this elimination to characteristic zero requires a certificate. An apparent nonunit
+has no evidentiary value until the command is rerun with `--exact` for -l 2.
+A cutoff gives no result. Over characteristic zero the branch is already excluded
+for all lower mode and profile data on a nonempty Zariski-open set of Hessians.

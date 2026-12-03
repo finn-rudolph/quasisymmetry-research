@@ -141,6 +141,20 @@ def direct_check(W, A, Z, S, V, beta, g, n, residuals):
     assert not eqs[3].tr(n - 2) - expected
 
 
+def universal(n, p, report):
+    """Universal rows over beta, with beta-unit prefactors removed on this chart."""
+    cast, gen = setup(NAMES, p)
+    Laurent.cast_poly = staticmethod(cast)
+    Laurent.gen = gen[-2]
+    ell_power.cache_clear()
+    *_, rows = run(n, Laurent.cast, list(map(Laurent.cast, gen)), lambda *args: None)
+    output = []
+    for m, j, value in rows:
+        output.append((m, j, value.f))
+        report(m, j, value.f, value.shift)
+    return cast(0).context(), output
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=9)

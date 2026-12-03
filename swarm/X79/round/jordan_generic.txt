@@ -1,0 +1,5 @@
+direct rational cylindrical Jordan and GS identity PASS through degree 7
+universal ring calculation seconds 2.88
+D 6 rows 40 structural columns 49 modular rank 40 augmented structural rank upper bound 41
+D 7 rows 81 structural columns 69 modular rank 69 augmented structural rank upper bound 69
+PASS: unit over generic Hessian parameters by a nonzero modular rank minor and a universal matching upper bound.

@@ -112,6 +112,7 @@ def parse():
     ap.add_argument('--prime',type=int,default=0)
     ap.add_argument('--equations',action='store_true')
     ap.add_argument('--msolve-input')
+    ap.add_argument('--guard-weight',type=int,default=16)
     return ap.parse_args()
 
 def universal(n,p,report):
@@ -154,7 +155,7 @@ if __name__=='__main__':
     if par.msolve_input:
         from qslib.msolve import write_input
         ell,h2,v0,s1,t,g=ctx.gens()
-        guard=v0*g*t*(ell-t)
+        guard=ell*v0*g*t*(ell-t)
         write_input(Path(par.msolve_input),[v.f if isinstance(v,Laurent) else v for _,_,v in output if v],
-                    par.prime,variables=EVENNAMES,guards=[guard],guard_weight=4)
+                    par.prime,variables=EVENNAMES,guards=[guard],guard_weight=par.guard_weight)
     print('PASS',flush=True)

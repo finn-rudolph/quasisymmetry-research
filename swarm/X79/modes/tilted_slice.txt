@@ -1,0 +1,5 @@
+ell, beta, g 3 1 4 flux degree 9
+total degrees [3, 4, 4, 5, 5, 5, 6, 6, 6, 6]
+OK; script sha256 60d66e401bb2cd06; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.03 GB
+basis 1
+PASS: every allowed lower mode/profile triple in this Hessian slice is excluded

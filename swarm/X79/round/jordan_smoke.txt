@@ -1,0 +1,17 @@
+direct rational cylindrical Jordan and GS identity PASS through degree 7
+{"m": 6, "j": 1, "terms": 277, "degree": 13, "degrees": [8, 3, 2, 1, 5, 4], "tau_shift": 1}
+{"m": 7, "j": 1, "terms": 757, "degree": 17, "degrees": [10, 4, 3, 2, 7, 5], "tau_shift": 1}
+{"m": 7, "j": 3, "terms": 496, "degree": 16, "degrees": [9, 4, 3, 2, 6, 5], "tau_shift": 1}
+{"m": 8, "j": 1, "terms": 1739, "degree": 21, "degrees": [13, 5, 4, 2, 8, 6], "tau_shift": 1}
+{"m": 8, "j": 3, "terms": 1387, "degree": 20, "degrees": [12, 5, 3, 2, 8, 6], "tau_shift": 1}
+{"m": 8, "j": 4, "terms": 1330, "degree": 20, "degrees": [12, 5, 3, 2, 8, 6], "tau_shift": 0}
+{"m": 9, "j": 1, "terms": 3625, "degree": 25, "degrees": [15, 6, 4, 3, 10, 7], "tau_shift": 1}
+{"m": 9, "j": 3, "terms": 3011, "degree": 24, "degrees": [14, 6, 4, 3, 10, 7], "tau_shift": 1}
+{"m": 9, "j": 4, "terms": 2996, "degree": 24, "degrees": [14, 6, 4, 3, 10, 7], "tau_shift": 0}
+{"m": 9, "j": 5, "terms": 2427, "degree": 23, "degrees": [14, 6, 4, 3, 9, 7], "tau_shift": 1}
+universal ring calculation seconds 2.28
+PASS
+input jordan_tilt_40009_9.in bytes 379824 sha256 7e4ed6fcfbbdd137d7d7a590b904ba249a55781229772adddd0e8b712e3a460d
+msolve -g 1 -l 44 -t 2
+NO ANSWER (timeout after 15 s (killed)); input sha256 7e4ed6fcfbbdd137; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 15.0 s; peak 1.03 GB
+NO ANSWER: limited run did not return a complete basis.

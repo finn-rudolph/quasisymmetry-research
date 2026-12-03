@@ -57,8 +57,27 @@ nonzero rational number or a power of beta.
 Thus there are only six free scalars `ell,h2,V0,S1,beta,g`. The unused
 interior slots give `1,2,3,4` necessary polynomials at m=6,7,8,9
 respectively. The generator `tilted_shear.py` uses exact polynomial
-arithmetic and checks the original strain and GS through the last freely
-solvable degree at a separately evaluated rational input. Its reported
-polynomial counts and calculation evidence are in the adjacent output
-files when available. The recursion does not assert existence of an
-analytic solution from a truncated root.
+arithmetic and checks the original strain and all original GS defect slots
+through degree seven at a separately evaluated rational input. After
+dividing by monomial powers of beta it checks term by term that the
+remaining exponents of beta are even, permitting use of `t=beta²`.
+
+**Exact characteristic-zero exclusion on a Hessian slice.** At
+`(ell,beta,g)=(3,1,4)`, the ten polynomials in `h2,V0,S1` have total
+degrees `3,4,4,5,5,5,6,6,6,6`. Adding `inv*V0-1` gives the unit ideal
+over Q in fail-closed Singular, excluding all allowed lower and higher
+data in this centred-eigenmode sector at the stated Hessian. Reflection
+`(phi,z)->(-phi,-z)` takes the flux to `w(R,-z)` and the field to the
+negative of the pushed-forward field, preserving the strain equations.
+Multiplying the pushed-forward mode by `-1` keeps its shear normalization.
+This gives the same exclusion for `beta=-1`. Reproduce from the repository
+root with `swarm/sw run X79 swarm/X79/modes/tilted_slice.py --n 9`;
+the completed output is `tilted_slice.txt`. The other angular sectors and
+other Hessians require their own evidence.
+
+The full universal input has 251--3166 terms per row at 40009. Its
+weights 1,4,16 line calibration completed at all three weights with 16
+the fastest and smallest; `tilted_cal_hessian.txt`. A 15-second local
+weight-16 full elimination stopped without an answer, `tilted_smoke.txt`.
+Cluster requests TSC1 and TSC2 run the universal tests at both primes.
+Finite-stage roots, if any, require further compatibility and analyticity.

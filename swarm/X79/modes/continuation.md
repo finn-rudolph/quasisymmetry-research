@@ -68,6 +68,13 @@ just computed and all its degree-two components vanish. A maximal minor
 recovers these components analytically. Thus there is a complete analytic
 first-jet differential system on such a patch and a meromorphic one on the
 complex axis neighbourhood, using any fixed generically nonzero minor.
+The domain `G(n.n)!=0` is independent of the angular matrix, and its
+intersection with a small complex bidisk is path connected (the complement
+of a proper complex analytic divisor). Analytic recovery works in patches
+along every compact path in this domain, as detailed below. Thus a
+starting ordinary germ can first be transported arbitrarily close to the
+axis if a later choice of meromorphic basis requires shrinking the bidisk
+for this particular `L`.
 
 One may pass to the flat part of this meromorphic system as follows. Over
 the fraction field of convergent meridional power series take the common
