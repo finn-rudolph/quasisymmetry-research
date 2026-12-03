@@ -5,7 +5,7 @@ Assume that a level-five orbit is algebraic in the quotient, and take any place 
 T=\lim k/x^2,\qquad z=\lim i\tau/x,\qquad S=z^2,\qquad
 \beta=k(g/K-\bar g/\bar K)/2 .
 \]
-No dilation is applied to the data. The constants are expressed in the original units, in which \(\beta\) is purely imaginary and nonzero for a real orbit with \(w_0\ne0\).
+The next mixed-cubic identity uses the original units, in which \(\beta\) is purely imaginary and nonzero for a real orbit with \(w_0\ne0\).
 
 **Theorem.** At every place over \(k=\infty\) of an algebraic level-five orbit with \(w_0\ne0\), the center slope \(x\) is bounded. This holds over \(\mathbb C\) for all profile constants. The proof excludes each residue of X73's alternative 3 by the third correction to the two level-five mixed cubic equations. It uses the unreduced rows throughout, including on an orbit with a one-sided vanishing quadrupole.
 
@@ -95,6 +95,6 @@ The next table gives four quantities from the other rows. The coefficient of \(t
 
 Every remainder is a nonzero rational constant. The computation keeps \(h_F,h_{FF},h_{FFF},h_{FFFF},\omega_G,\ell_{GG},m_{FFF}\) free until their listed equations are imposed. All eliminated profiles have numerical nonzero coefficients. Thus no specialization escapes the three contradictions. The absence of a first fractional term means they cover every ramification order on the compact normalization. Together with X73's complete list this proves the theorem. \(\square\)
 
-The [exact checker](alt3_certificate.py) and its [transcript](alt3_certificate.txt) use rational arithmetic. From the repository root run:
+The [exact checker](alt3_certificate.py) and its [transcript](alt3_certificate.txt) use rational arithmetic. As an internal control, a second expansion forms the uncollected \(K,\bar K,g,\bar g,Q_j,\bar Q_j\) jets on three representative curves, setting the remaining free parameters to zero after the symbolic eliminations. Evaluating the original harmonic polynomials reproduces the displayed three nonzero remainders and the vanishing \(\mathcal C_3,W_{11}\) coefficients. From the repository root run:
 
     swarm/sw run X75 swarm/X75/alt3_certificate.py --row all --order 3 --concise

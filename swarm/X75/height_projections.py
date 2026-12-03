@@ -171,7 +171,7 @@ def main():
     assert at_point_top(rows[0][2],point)==0 and value
 
 
-def projective(prime, n, first):
+def projective(prime, n, first, hilbert):
     """Homogenize velocity fibers before specializing the state scaling."""
     sys.path.insert(0,str(HERE.parents[1]))
     from qslib import singular
@@ -215,12 +215,36 @@ def projective(prime, n, first):
     text+='ideal Sl=I,'+plane+',u-1; ideal Gl=std(Sl);\n'+singular.emit('slice_length','vdim(Gl)')+'\n'
     text+='ideal Sb=Sl,h; ideal Gb=std(Sb);\n'+singular.emit('slice_boundary_length','vdim(Gb)')+'\n'
     text+='ideal Su=I,'+plane+',u; ideal Gu=std(Su);\n'+singular.emit('u_zero_cone_dimension','dim(Gu)')+'\n'
+    if hilbert:
+        i=m.i
+        if first:
+            text+=f'ideal U1=h,a^2,4*({i}*z^2-u*(u+v))-a*(7*u+v);\n'
+            text+=f'ideal U2=h,a^2,4*({i}*z^2+v*(u+v))+a*(u+7*v);\n'
+            text+='ideal U3=h,a^2,3*(u+v)-2*a; ideal U=intersect(U1,U2,U3);\n'
+        else:
+            text+=f'ideal U=h,a,({i}*z^2-u*(u+v))*({i}*z^2+v*(u+v));\n'
+        text+='ideal Us=std(U); ideal remainder=reduce(I,Us);\n'
+        text+=singular.emit('universal_contains_I','size(remainder)')+'\n'
+        text+=singular.emit('hilb_all','hilb(G,2)')+'\n'+singular.emit('hilb_universal','hilb(Us,2)')+'\n'
+        text+=singular.emit('hilb_h0','hilb(B,2)')+'\n'
+        text+='ideal E=quotient(I,U); ideal Er=radical(E);\n'+singular.emit('residual_support','Er')+'\n'
     result=singular.run(text,timeout=240,max_rss_gb=2)
     print(result.summary(),flush=True)
     if not result.ok:
         print(result.error_lines[:3],flush=True);raise SystemExit(3)
     print('cone, boundary cone, affine dimensions',result.values,flush=True)
     assert int(result.values['boundary'])<=int(result.values['cone'])
+    if first and n==7:
+        assert result.values['slice_length']=='10' and result.values['slice_boundary_length']=='10'
+        assert result.values['u_zero_cone_dimension']=='0'
+    if hilbert:
+        assert result.values['universal_contains_I']=='0'
+        def polynomial(s):
+            coeffs=list(map(int,s.split(',')))
+            d=sum(coeffs)
+            return (d,d-sum(j*cf for j,cf in enumerate(coeffs)))
+        print('projective Hilbert polynomials as (linear,constant)',
+              {k:polynomial(result.values[k]) for k in ('hilb_all','hilb_universal','hilb_h0')},flush=True)
 
 
 def velocity_boundary():
@@ -257,6 +281,17 @@ def velocity_boundary():
         assert sp.simplify((dj-D(spin)).subs({a:0,j:spin}))==0
     F=D(xi)
     print('DXi modulo a² =',F,flush=True)
+    f0=F.subs(a,0)
+    for var,root in [(j,u*(u+v)),(j,-v*(u+v)),(v,-u)]:
+        slope=sp.factor(-F.diff(a).subs(var,root)/f0.diff(var).subs(var,root))
+        # D(root+a*slope) needs only first-order derivatives of the rational slope.
+        tangent=field[var]-sum((root+a*slope).diff(k)*x for k,x in field.items())
+        tangent0=sp.factor(tangent.subs(a,0))
+        tangent1=sp.factor(tangent.diff(a).subs(a,0))
+        residue0=sp.factor(tangent0.subs(var,root))
+        residue1=sp.factor((tangent1+slope*tangent0.diff(var)).subs(var,root))
+        print('double section',var,'=',root,'+ a*',slope,'tangency',residue0,residue1,flush=True)
+        assert residue0==residue1==0
 
 
 if __name__ == '__main__':
@@ -265,7 +300,8 @@ if __name__ == '__main__':
     parser.add_argument('--prime',type=int,default=65537)
     parser.add_argument('--first',type=int,choices=(0,1),default=0)
     parser.add_argument('--boundary-check',action='store_true')
+    parser.add_argument('--hilbert',action='store_true')
     args=parser.parse_args()
     if args.boundary_check:velocity_boundary()
     elif args.projective is None:main()
-    else:projective(args.prime,args.projective,args.first)
+    else:projective(args.prime,args.projective,args.first,args.hilbert)

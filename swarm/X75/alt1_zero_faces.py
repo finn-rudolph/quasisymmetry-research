@@ -15,7 +15,23 @@ def raw():
     f=C.eval("L5_W12"); g=(C.eval("L5_W21")*ki)%C.unit
     pol={"C":(C.eval("C3")*ki**2)%C.unit,"W":C.eval("L4_W11"),
          "P":(f+g)%C.unit,"N":(f-g)%C.unit}
-    return C,{name:C.coefficients(p%C.v["hF"]) for name,p in pol.items()}
+    groups={name:C.coefficients(p%C.v["hF"]) for name,p in pol.items()}
+    check_log_factors(C,groups)
+    return C,groups
+
+
+def check_log_factors(C,rows):
+    """At zero nominal amplitude, every term using that logarithmic derivative is zero."""
+    names=list(C.v)
+    r_indices=[names.index(f"r{j}") for j in range(C.order+1)]
+    t_indices=[names.index(f"t{j}") for j in range(C.order+1)]
+    for groups in rows.values():
+        for (_,_,lp,zp),poly in groups.items():
+            if lp and zp:
+                continue
+            deg=poly.degrees()
+            assert lp or all(deg[j]==0 for j in r_indices)
+            assert zp or all(deg[j]==0 for j in t_indices)
 
 
 def main():
@@ -78,13 +94,18 @@ def main():
                 assert any(s.expand(result-a)==0 for a in (16*(m-1)*(m+2)*(3*m+1),2*(3*m-2)*(3*m-1)))
         if label=="small":
             for ratio in (0,m):
-                print("small ratio",ratio,"N",s.factor(eq["N"].subs({L:1,X:ratio})),flush=True)
+                result=s.factor(eq["N"].subs({L:1,X:ratio}))
+                want=-(2*m**2-m-2)/2 if ratio==0 else -(m-2)*(2*m-1)**2/2
+                assert s.expand(result-want)==0
+                print("small ratio",ratio,"N",result,flush=True)
         if label=="small spin tie":
             Y=s.Symbol("Y")
             for ratio in (0,m):
                 sub={L:1,X:ratio,q:s.Rational(1,2)}
                 es=[s.cancel(eq[key]/(1 if key=="N" else Z)).subs(sub).expand().subs(Z**2,Y) for key in ("W","P","N")]
                 gcd=s.factor(s.gcd(s.resultant(es[0],es[1],Y),s.resultant(es[0],es[2],Y)))
+                want=(2*m-1)/2 if ratio==0 else (4*m-3)*(4*m-1)/16
+                assert s.expand(gcd-want)==0
                 print("small tie ratio",ratio,"resultant gcd",gcd,flush=True)
 
 

@@ -1,0 +1,8 @@
+du -a*(u + v)/4 + j - u**2 - u*v
+dv -a*(u + v)/4 - j - u*v - v**2
+dj 5*a*j/2 - j*(u + v)
+Xi 4*a*c*d*t**2*(-2*j*u + 2*j*v + u**3 + 7*u**2*v + 7*u*v**2 + v**3) + 16*c*d*t**2*(-j + u**2 + u*v)*(j + u*v + v**2)
+DXi modulo a² = -4*a*c*d*t**2*(8*j**2 + 10*j*u**2 - 10*j*v**2 + 3*u**4 + 40*u**3*v + 74*u**2*v**2 + 40*u*v**3 + 3*v**4) - 48*c*d*t**2*(u + v)*(-j + u**2 + u*v)*(j + u*v + v**2)
+double section j = u*(u + v) + a* (7*u + v)/4 tangency 0 0
+double section j = -v*(u + v) + a* -(u + 7*v)/4 tangency 0 0
+double section v = -u + a* 2/3 tangency 0 0

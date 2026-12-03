@@ -1,8 +1,6 @@
-"""r=1 with hF=0: exact faces and their perturbations at u=1/k, beta=1."""
+"""r=1 with hF=0: exact faces at u=1/k, beta=1."""
 from collections import defaultdict
 from functools import lru_cache
-import sys
-from pathlib import Path
 import argparse
 import sympy as s
 
@@ -16,7 +14,6 @@ def profiles(stage=0):
              mFFF=2*o**3-18*o**2+54*o-48,mFFG=-(4*o-10)*l-(2*o**2-8*o+6)*g)
     if stage>=1:d.update(omG=0,lFG=0,mFFG=0)
     if stage>=2:d.update(lGG=0,mFGG=0)
-    if stage>=3:d.update(mGGG=0)
     return d
 
 
@@ -39,51 +36,38 @@ def grouped(row,stage):
 
 
 def environment():
-    X,L,A,B,r=s.symbols("X L A B r")
-    E={"x":(X,A)}
+    X,L=s.symbols("X L")
+    E={"x":X}
     Z=X**2-L*X
-    dZ=2*X*A-B*X-L*(1+r)*A
     for name,sgn in (("Q",1),("Qb",-1)):
         c=(2*X-L+sgn*(1+Z))/4
-        h=(2*A-B+sgn*dZ)/4
         for j in range(7):
-            E[name+str(j)]=c,h
-            h=(-L*(j+1+r)+sgn*(1-Z))*h+(-B*(j+1)-sgn*dZ)*c
+            E[name+str(j)]=c
             c=(-L*(j+1)+sgn*(1-Z))*c
     return E
 
 
-def face(row,variation=False,order=0,stage=0):
+def face(row,stage=0):
     E=environment()
     g=grouped(row,stage)
-    if not g:return 0,s.S.Zero,s.S.Zero
-    degrees=sorted({d for d,_ in g})
-    at=degrees[order]
+    if not g:return 0,s.S.Zero
+    at=min(d for d,_ in g)
     val=0
-    dif=defaultdict(lambda:0)
     for (d,mon),c in g.items():
         if d!=at:continue
-        val+=c*s.prod(E[v][0]**e for v,e in mon)
-        if variation:
-            for j,(v,p) in enumerate(mon):
-                dif[v]+=c*p*s.prod(E[w][0]**(e-int(j==i)) for i,(w,e) in enumerate(mon))
-    res=s.factor(val)
-    der=sum((s.factor(c)*E[v][1] for v,c in dif.items()),s.S.Zero) if variation else 0
-    return at,res,der
+        val+=c*s.prod(E[v]**e for v,e in mon)
+    return at,s.factor(val)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--indicial",action="store_true")
     p.add_argument("--stage",type=int,default=0)
     a=p.parse_args()
     put={}
-    X,L,r,A,B=s.symbols("X L r A B")
+    X,L=s.symbols("X L")
     for name in ("C3","L4_W11","W30","W31",*[f"H{n}{j}" for n in (3,4) for j in range(n+1)]):
-        d,f,h=face(name,a.indicial,stage=a.stage)
+        d,f=face(name,stage=a.stage)
         print(name,d,f,flush=True)
-        if a.indicial:
-            print("  A",s.factor(h.diff(A)),"B",s.factor(h.diff(B)),flush=True)
         put[name]=f
     o=s.Symbol("omF")
     eqs=[put[n] for n in ("C3","H30","H40")]

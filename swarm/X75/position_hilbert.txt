@@ -1,0 +1,1 @@
+projective velocity family; p 65537 orders 1 to 7 lengths [75, 123, 191, 281, 400, 551, 742]

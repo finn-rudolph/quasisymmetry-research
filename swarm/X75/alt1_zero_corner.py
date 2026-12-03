@@ -2,10 +2,14 @@
 import sympy as s
 from alt1_zero_slow import rows_and_limits
 from curvature_pole import at_limits
+from alt2_certificate import certify_unit
+from alt1_zero_faces import check_log_factors
+from qslib import singular
 
 
 def main():
     C,rows,_=rows_and_limits(-1,harmonics=True)
+    check_log_factors(C,rows)
     X,L,Z=s.symbols("X L Z",nonzero=True)
     R,U=s.symbols("R U")
     scalar=(1-R/4)
@@ -49,9 +53,13 @@ def main():
             fs.append(f.as_expr())
     print("profile-free equations",len(fs),flush=True)
     ib=s.Symbol("ib")
-    G=s.groebner(fs+[ib*U*(R-4)-1],ib,U,R,o,order="grevlex")
+    generators=fs+[ib*U*(R-4)-1]
+    G=s.groebner(generators,ib,U,R,o,order="grevlex")
     print("basis degree",len(G.polys),[(f.total_degree(),len(f.terms())) for f in G.polys],flush=True)
     print("basis",G,flush=True)
+    assert len(G.polys)==1 and G.polys[0].as_expr()==1
+    varnames=["ib","U","R","omF"]
+    certify_unit("hF=0, r=1/4, q=1/2",varnames,[singular.poly(f,varnames) for f in generators])
 
 
 if __name__=="__main__":

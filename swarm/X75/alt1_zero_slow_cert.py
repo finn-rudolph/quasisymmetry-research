@@ -4,6 +4,7 @@ import sympy as s
 from alt1_zero_slow import rows_and_limits
 from curvature_pole import at_limits
 from weight_regions import face
+from alt1_zero_faces import check_log_factors
 
 
 def top(C,groups,at,vertices,rays=()):
@@ -15,6 +16,7 @@ def top(C,groups,at,vertices,rays=()):
 def main():
     lo=(F(1,4),F(1,2)); hi=(1,-1)
     C,rows,_=rows_and_limits(0)
+    check_log_factors(C,rows)
     r,q,R,om=s.symbols("r q R omF")
     X,L,Z=s.symbols("X L Z",nonzero=True)
     hFFF,hFFFF=s.symbols("hFFF hFFFF")
@@ -25,7 +27,12 @@ def main():
         f=top(C,rows[n],(1,-1),[lo],[(1,-2)])
         print("strictly r>1/4,",n,f,flush=True)
     C,rows,fixed=rows_and_limits(4)
+    check_log_factors(C,rows)
     print("fixed",fixed,flush=True)
+    mffg,lfg,og=s.symbols("mFFG lFG omG")
+    N=top(C,rows["N"],(1,-1),[(F(1,3),F(1,3))],[(1,-2)])
+    assert s.expand(N-4*(mffg+(4*om-10)*lfg+(2*om**2-8*om+6)*og))==0
+    print("r>1/3, constant of N:",N,flush=True)
     eq=[top(C,rows[n],(F(1,2),0),[lo,hi]) for n in ("C","H","J")]
     # At x=o(k^-r), Z is zero also. The term containing L^2*r cannot vanish.
     assert s.simplify(eq[0].subs({X:0,Z:0})+L**2*r/2)==0
@@ -38,10 +45,16 @@ def main():
     print("univariate in r",uni,flush=True)
     print("rational roots",s.polys.polytools.ground_roots(uni,r),flush=True)
     assert s.polys.polytools.ground_roots(uni,r)=={s.Rational(1,2):1}
-    print("r=1/2 residue basis",s.groebner([f.subs(r,s.Rational(1,2)) for f in rs],R,om,order="lex"),flush=True)
-    for n in ("C","H"):
-        f=top(C,rows[n],(2,-3),[hi],[(1,-2)])
-        print("r>1",n,s.factor(f.subs(om,5)),flush=True)
+    G=s.groebner([f.subs(r,s.Rational(1,2)) for f in rs],R,om,order="lex")
+    assert [f.as_expr() for f in G.polys]==[R-2,om-4]
+    print("r=1/2 residue basis",G,flush=True)
+    w=top(C,rows["W"],(F(1,2),-1),[(F(1,2),0)],[(0,-1)])
+    w=w.subs({om:4,L:2*X})
+    assert s.expand(w-2*X*(4*lfg+10*og))==0
+    print("r=1/2, q<0, W next:",s.factor(w),flush=True)
+    c,h=[top(C,rows[n],(2,-3),[hi],[(1,-2)]) for n in ("C","H")]
+    assert s.expand(c-(5-om))==0 and h.subs(om,5)==s.Rational(1,3)
+    print("r>1, C:",c,"H at omF=5:",h.subs(om,5),flush=True)
 
 
 if __name__=="__main__":

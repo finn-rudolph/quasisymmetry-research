@@ -1,5 +1,5 @@
 """Exact linear substitutions with unit pivots, used before the jet-ideal solve."""
-def eliminate(e,eq,verbose=True):
+def eliminate(e,eq,verbose=True,swaps=None):
     eq=eq.copy()
     names=list(e.vars)
     solved=[]
@@ -28,6 +28,7 @@ def eliminate(e,eq,verbose=True):
         expr=I[j]-p/slope
         if verbose:print("pivot",source,names[j],len(expr),"terms",flush=True)
         assert not expr.derivative(j)
+        if swaps is not None:swaps.append((j,expr))
         changed=[]
         for row,f in eq:
             if f.degrees()[j]:

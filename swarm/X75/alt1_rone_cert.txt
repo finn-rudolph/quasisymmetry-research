@@ -2,4 +2,7 @@ base degrees [(1, 1, 8), (0, 2, 8), (0, 0, 9)]
 test odd-profile determinant GroebnerBasis([1], X, L, omF, domain='QQ', order='lex')
 X and X²−1 nonzero; W11 and W31 force lGG=mFGG=0
 new row L4_W11 4 2*L**3*X + 3*L**2*X**2*omF - 11*L**2*X**2 - 11*L**2*omF + 43*L**2 - 6*L*X**3*omF + 17*L*X**3 - 2*L*X*omF + L*X + 3*X**4*omF - 8*X**4 + 38*X**2*omF - 134*X**2 + 7*omF - 38 unit True
+r=1 odd-profile determinant verified I*A=1; OK; script sha256 dd3c624e9edb64ed; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB
+r=1 X(X²−1) verified I*A=1; OK; script sha256 ab57407e45fa3ab4; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB
+r=1 trace verified I*A=1; OK; script sha256 4d0b874939341b13; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB
 ALL r=1 ENDS CONTRADICT THE LEADING ROWS

@@ -1,5 +1,4 @@
 """Parabolic bounded-speed pole, min decay order 1/2."""
-from fractions import Fraction
 import sympy as s
 from alt1_zero import ZeroBoundary
 from pole_series import Expansion,PARAMS
@@ -11,7 +10,6 @@ def fixed(g):
                 lFF=zero-4,mFFF=zero+8,lFG=-5*G/2,mFFG=9*G)
 
 def initial():
-    from flint import fmpq
     C=ZeroBoundary(6)
     fix=fixed(C.v)
     adjustments={v:(C.ring.constant(a) if isinstance(a,int) else a) for v,a in fix.items()}
@@ -40,9 +38,12 @@ def initial():
             scale=X**m*(2*X)**n
             control+=scale*value
             result+=scale*((m*A/X+n*B/(2*X))*value+d)
+        assert s.expand(control)==0
+        if row=='C':
+            assert s.expand(result+X*(2*A+B*Lam-B)/2)==0
+        if row=='H':
+            assert s.expand(result+X*(34*A+19*B*Lam-17*B)/24)==0
         print(row,'valuation',floor,'base',s.factor(control),'variation',s.factor(result),flush=True)
-
-if __name__=='__main__':initial()
 
 class HalfJets(Expansion):
     """t=k^(-1/2), x=t u, ell=t v, z=t Z, u(0)=1 after dilation."""
@@ -75,8 +76,8 @@ class HalfJets(Expansion):
                 twist=self.product(spin,q)
                 q=[a+sign*c for a,c in zip(der,twist)]
 
-def check_jets(n):
-    from jet_ideal import trim_polys,compress_beta
+def check_jets(n,swaps=None):
+    from jet_ideal import compress_beta
     from triangular import eliminate
     e=HalfJets(n)
     data={}
@@ -91,7 +92,18 @@ def check_jets(n):
                     parity=next(iter(f.terms()))[0][0]%2
                     eq.append((f"{base}({sign},{k})",compress_beta(f,parity,0)))
     eq.append(("beta_guard",e.vars["b"]*e.vars["ib"]-1))
-    eq=eliminate(e,eq)
+    eq=eliminate(e,eq,swaps=swaps)
     for row,p in eq:
         if len(p)<80:print(row,s.factor(str(p).replace('^','**')),flush=True)
     return e,eq
+
+if __name__=='__main__':
+    initial()
+    pivots=[]
+    e,remaining=check_jets(7,pivots)
+    assert any(p.is_constant() and p for _,p in remaining)
+    for j,p in pivots:
+        name=list(e.vars)[j]
+        if name in ("b","u2"):
+            print("pivot equation",name,"=",p,flush=True)
+    print("r=1/2 parabolic pole excluded over Q.")

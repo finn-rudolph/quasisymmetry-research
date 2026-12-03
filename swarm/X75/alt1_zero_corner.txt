@@ -32,3 +32,4 @@ H4_4 fixed U**2*(R - 4)**4*(2*R**4*U - 37*R**3*U + 196*R**2*U - 32*R**2 - 304*R*
 profile-free equations 14
 basis degree 1 [(0, 1)]
 basis GroebnerBasis([1], ib, U, R, omF, domain='QQ', order='grevlex')
+hF=0, r=1/4, q=1/2 verified I*A=1; OK; script sha256 53bf8696e0e98f88; Singular 4.4.1 /usr/bin/Singular; 0.6 s; peak 0.09 GB
