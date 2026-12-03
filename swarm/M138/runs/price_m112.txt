@@ -1,0 +1,22 @@
+24 variables ['b2', 'b3', 'b4', 'b5', 'b6', 'i2', 'i3', 'i4', 'i5', 'i6', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 'r2', 'a', 'b', 'g', 'k'], 29 generators, weighted degrees [4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 12]
+universal D 16: per parity ~ columns   156613 rows    58716; rows x cols x 4 B      34 GB; rows^2 x 4 B      13 GB
+universal D 17: per parity ~ columns   261270 rows   110703; rows x cols x 4 B     108 GB; rows^2 x 4 B      46 GB
+universal D 18: per parity ~ columns   429550 rows   203924; rows x cols x 4 B     326 GB; rows^2 x 4 B     155 GB
+universal D 19: per parity ~ columns   696562 rows   367709; rows x cols x 4 B     954 GB; rows^2 x 4 B     504 GB
+universal D 20: per parity ~ columns  1115262 rows   650255; rows x cols x 4 B    2702 GB; rows^2 x 4 B    1575 GB
+universal D 21: per parity ~ columns  1764280 rows  1129365; rows x cols x 4 B    7423 GB; rows^2 x 4 B    4751 GB
+universal D 22: per parity ~ columns  2759792 rows  1929129; rows x cols x 4 B   19833 GB; rows^2 x 4 B   13864 GB
+universal D 23: per parity ~ columns  4271280 rows  3244560; rows x cols x 4 B   51627 GB; rows^2 x 4 B   39217 GB
+universal D 24: per parity ~ columns  6544682 rows  5378761; rows x cols x 4 B  131139 GB; rows^2 x 4 B  107777 GB
+plane     D 16: per parity ~ columns    64221 rows    28370; rows x cols x 4 B       7 GB; rows^2 x 4 B       3 GB
+plane     D 17: per parity ~ columns   104656 rows    51987; rows x cols x 4 B      20 GB; rows^2 x 4 B      10 GB
+plane     D 18: per parity ~ columns   168280 rows    93221; rows x cols x 4 B      58 GB; rows^2 x 4 B      32 GB
+plane     D 19: per parity ~ columns   267012 rows   163785; rows x cols x 4 B     163 GB; rows^2 x 4 B     100 GB
+plane     D 20: per parity ~ columns   418700 rows   282546; rows x cols x 4 B     441 GB; rows^2 x 4 B     297 GB
+plane     D 21: per parity ~ columns   649017 rows   479110; rows x cols x 4 B    1158 GB; rows^2 x 4 B     855 GB
+plane     D 22: per parity ~ columns   995512 rows   799763; rows x cols x 4 B    2966 GB; rows^2 x 4 B    2383 GB
+plane     D 23: per parity ~ columns  1511488 rows  1315431; rows x cols x 4 B    7407 GB; rows^2 x 4 B    6446 GB
+plane     D 24: per parity ~ columns  2273402 rows  2134201; rows x cols x 4 B   18075 GB; rows^2 x 4 B   16968 GB
+luprobe.py univ 18 --raw raw_i_m6.json --mult 1 --sizes --prime 65521 (exact sizes, both parities):
+parity 0: 203708 rows, 429760 columns (715 target), 96749 triangular pivot rows; dense block 106959 x 333011
+parity 1: 204141 rows, 429340 columns (615 target), 96596 triangular pivot rows; dense block 107545 x 332744

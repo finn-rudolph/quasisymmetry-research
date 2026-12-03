@@ -1,4 +1,4 @@
-STATUS 13:18 | PAUSED for the cluster (10 jobs) | since last: all requests in (WSCAN 13:16); g0 = 0 line J = 0; kappa-evenness; h0 line K_D = 0 to D 26 | next: RESUME HERE below
+STATUS 14:00 | PAUSED for the cluster | since last: PLANE37: K_37 = 0 => K_36 = 0, D_P >= 38: (P) NO-GO; cancel PLANE36/PLANEELIM/HELIM asked; PLANESEQ (gap) asked; M112 presentation priced (not cheaper) | next: RESUME HERE (second)
 
 # M138 notes
 
@@ -49,12 +49,31 @@ before the even-only change), HAFFW 31490099, PLANEELIM 31490106, HELIM 31490107
    before triangular removal; 2.46 TB at 37). The h0 = 0 core's even block: min(r,c) x c x 4 B = 875 GB at D 34,
    1.37 TB at 35, 2.12 TB at 36: (H) fits only if D_H <= 35 (35 marginal).
 
+9. **PLANE37 (31490098, mod 65521, one prime, exact linear algebra mod p): K_37 = 0 in both kappa-blocks** of the
+   generic plane (even: 172,358 rows, 142,409 columns, dim I_D 57,677; odd: 135,374 x 122,414, dim 45,368; 28 min,
+   77 GB; `rounds/R15/cluster_out/M138_PLANE37/`). Its odd block is exactly kappa times PLANE36's even block at 36
+   (same 122,414 columns, 135,374 rows, 361 targets), so K_36 = 0 directly; and t^(37-D) K_D lies in K_37 for D <= 37.
+   **Hence D_P >= 38 (gap >= 2 from the line degree 36), the universal degree is >= 38, and the dense route is a
+   no-go**: the universal even block at 38 has 1,068,424 columns and 949,005 rows (3.8 TB at 32 bits for the probe as
+   built; 2.5 TB already at 37). PLANE36 is redundant (cancel asked), PLANESEQ (D = 38, 39, ..) measures the gap.
+10. **Rank is far below the matrix size at these degrees**: plane D 37 even block: dim I_D = 57,677 = 40 % of the
+   columns, 33 % of the rows; dense rank 39,927 in a 154,608 x 124,659 dense block (26 % / 32 %). Line D 36: 54 % of
+   the columns. A certificate's LU is (rank - triangular)^2; a rank-aware probe would store rank x columns. If the
+   universal's ratio at 38 is like the plane's (heuristic), its certificate LU is about 0.6-1.3 TB (8 B) and a
+   rank-aware probe about 1.2 TB: D = 38 would be marginal, D >= 40 (1.48 M columns) out of reach.
+11. **M120 referee's idea (M112's presentation of (i), raw_i_m6.json, 24 variables) priced** (`price_m112.py`,
+   `runs/price_m112.txt`; luprobe --sizes at D 18 exact: 203,708 rows x 429,760 columns per parity, 96,749
+   triangular): universal per parity at D 20 (its line degree at stage 15): 1.12 M columns, 0.65 M rows; at 21: 1.76 M
+   x 1.13 M; at 22: 2.76 M x 1.93 M. Sizes grow about 1.6x per degree (M60's core: 1.18x). So at gap 0 it is about
+   M60's universal at 37-38; at gap >= 1 it is far worse. Its generic plane already needs 0.44 TB (D 20) and 1.16 TB
+   (D 21) for a dense probe. Not a cheaper route for the dense method.
+
 ## Dead ends
 - Affine elimination (no kappa) on an affine line of the plane: over 2 GB (with and without Kummer weights).
 - `--elim-drl 2`: worse than 0 on the line.
 - A third Z/2 grading: none.
 
-## RESUME HERE (paused 13:18; lane time used 37 min of 4 h)
+## RESUME HERE (first pause 13:18-13:50; resumed 13:50 with 3 h 23; paused again 14:00; time used about 47 min)
 
 Waiting for: PLANE36 31490094, HLINE57 31490095, HLINE23 31490096, AFFW 31490097, PLANE37 31490098, HAFFW 31490099,
 PLANEELIM 31490106, HELIM 31490107, HLPROBE 31491651, WSCAN (registered 13:16). Logs: `rounds/R15/cluster_out/M138_*`.
@@ -67,3 +86,8 @@ How to read each: `cluster/README.md`. What each answer changes:
   L_H (even block sizes in `runs/sizes_even.txt`) next.
 - WSCAN: does any weighting make the universal even block at its line degree much smaller than the Kummer one?
 Then write `result.md` (go/no-go with the numbers; structure: findings 1-8 above; the gap if measured).
+
+Second pause (14:00). Cancel asked: PLANE36, PLANEELIM, HELIM. Running/pending: HLINE57, HLINE23, HAFFW, WSCAN, AFFW,
+HLPROBE, PLANESEQ (asked 13:55). On resume: read what ended; if HLINE gives L_H, decide HLPROBE (second engine) and
+whether (H) can be priced at L_H (even-block sizes in `runs/sizes_even.txt`; rank caveat of finding 10). Then
+result.md: (P) no-go by measurement (finding 9), (H) bound, structure (findings 1-8, 10), M112 pricing (11).
