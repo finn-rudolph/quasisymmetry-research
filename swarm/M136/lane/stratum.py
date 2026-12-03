@@ -1,0 +1,143 @@
+"""M136: exact stratified inputs of the symmetric level-5 system at the top (all constants unknown), stratum j = 1..4.
+
+The m-system along the orbit is linear: rows r_n = (R_FFF,n, R_FGG,n | R_0,n), n = 0..nmax (L5_W12 at Fix and its
+derivatives). Exact chain (lane/chain.py, lane/degenerate.py; mod p, polynomial identities):
+  S1 (generic): the 2x2 coefficient minor of rows 0, 1 is c * KC1 * gam^3 * bet^16.
+  S_j (KC1 = ... = KC_(j-1) = 0): rows 1..j-1 have coefficient parts proportional to row 0 (factor lambda_r, a
+       polynomial in gam, bet), giving pure conditions E_r = R_0,r - lambda_r R_0,0; the minor of rows 0, j is
+       KC_j times a unit (a constant times a monomial in gam, bet).
+On S_j^o = S_j minus {KC_j = 0} the consistency of rows 0..nmax is therefore EQUIVALENT to
+  E_1 = ... = E_(j-1) = 0 and det(r_0, r_j, r_n) = 0 for j < n <= nmax.
+KC_1..KC_(j-1) are imposed by substitution: hF (KC1), rho (KC2), hFF (KC3), lGG (KC4); each is affine in its variable
+with a unit coefficient on the stratum. Equations: N_2..N_Kxi (X^j Xi_4 at Fix) and the above; guard gam*bet; target
+KC_j (restricted, units stripped). [1] for j = 1..4 (two primes) = no non-Killing point of V5 (on gam bet != 0).
+
+Usage: stratum.py PICKLE J OUTDIR [--Kxi 6] [--nmax 7] [--gw 4] [--kinds rab,main] [--run SEC --threads 4 --linalg 44]
+"""
+import argparse, pickle, sys
+from pathlib import Path
+from flint import nmod_mpoly_ctx
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from qslib import msolve
+
+ap = argparse.ArgumentParser()
+ap.add_argument('pickle'); ap.add_argument('j', type=int); ap.add_argument('out')
+ap.add_argument('--Kxi', type=int, default=6); ap.add_argument('--nmax', type=int, default=7)
+ap.add_argument('--gw', type=int, default=4); ap.add_argument('--kinds', default='rab')
+ap.add_argument('--run', type=int, default=0); ap.add_argument('--threads', type=int, default=4)
+ap.add_argument('--linalg', type=int, default=None); ap.add_argument('--maxgb', type=float, default=2.6)
+ap.add_argument('--tag', default='')
+args = ap.parse_args()
+dd = pickle.load(open(args.pickle, 'rb'))
+names = dd['names']; p = dd['p']
+assert tuple(names) == ('gam', 'bet', 'rho', 'hF', 'hFF', 'omF', 'lFF', 'lGG'), 'top-rung dump needed'
+assert max(dd['rows']) >= args.nmax and max(dd['N']) >= args.Kxi
+ctx = nmod_mpoly_ctx.get(names, modulus=p)
+G = ctx.gens(); ix = {n: i for i, n in enumerate(names)}
+gam, bet = G[0], G[1]
+KC = [ctx.from_dict(f) for f in dd['KC']]
+rows = {k: [ctx.from_dict(x) for x in dd['rows'][k]] for k in range(args.nmax + 1)}
+N = {k: ctx.from_dict(dd['N'][k]) for k in range(2, args.Kxi + 1, 2)}
+J = args.j
+assert 1 <= J <= 4
+
+
+def subst(f, var, num, den, D=None):
+    j = ix[var]
+    if D is None:
+        D = f.degrees()[j]
+    parts = {}
+    for e, c in f.to_dict().items():
+        ee = tuple(0 if i == j else x for i, x in enumerate(e))
+        parts.setdefault(e[j], {})[ee] = c
+    out = ctx.constant(0)
+    for k, dct in parts.items():
+        out += ctx.from_dict(dct) * num ** k * den ** (D - k)
+    return out
+
+
+def strip_units(f):
+    d = f.to_dict()
+    if not d:
+        return f
+    m0 = [min(e[i] for e in d) for i in range(2)]
+    return ctx.from_dict({(e[0] - m0[0], e[1] - m0[1]) + e[2:]: c for e, c in d.items()})
+
+
+def is_unit(f):
+    return len(f) == 1 and all(x == 0 for x in f.degrees()[2:])
+
+
+subs_vars = ('hF', 'rho', 'hFF', 'lGG')[:J - 1]
+for i, var in enumerate(subs_vars):
+    kc = strip_units(KC[i])
+    jv = ix[var]
+    coef = kc.derivative(jv)
+    assert kc.degrees()[jv] == 1 and is_unit(coef), (var, coef)
+    num, den = -(kc - coef * G[jv]), coef
+    rows = {k: [subst(x, var, num, den, max(y.degrees()[jv] for y in v)) for x in v] for k, v in rows.items()}
+    N = {k: subst(f, var, num, den) for k, f in N.items()}
+    KC = [subst(f, var, num, den) for f in KC]
+r0 = rows[0]
+E = []
+for r in range(1, J):
+    lam, rem = divmod(rows[r][0], r0[0])
+    assert rem.is_zero(), 'row %d not proportional' % r
+    assert (rows[r][1] - lam * r0[1]).is_zero(), 'row %d not proportional (col 2)' % r
+    E.append(strip_units(rows[r][2] - lam * r0[2]))
+mu = r0[0] * rows[J][1] - r0[1] * rows[J][0]
+kcj = strip_units(KC[J - 1])
+q, rem = divmod(strip_units(mu), kcj)
+assert rem.is_zero() and is_unit(q), 'pivot minor is not KC_%d times a unit' % J
+print('stratum %d: pivot minor of rows 0, %d = KC%d * (%s): checked' % (J, J, J, q), flush=True)
+
+
+def det3(a, b, c):
+    return (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]))
+
+
+D = [strip_units(det3(r0, rows[J], rows[n])) for n in range(J + 1, args.nmax + 1)]
+eqs = [strip_units(f) for f in N.values()] + E + D
+keep = [n for n in names if n not in subs_vars]
+kidx = [ix[n] for n in keep]
+for f in eqs + [kcj]:
+    for n in subs_vars:
+        assert f.degrees()[ix[n]] == 0
+
+
+def proj(f):
+    return {tuple(e[i] for i in kidx): c for e, c in f.to_dict().items()}
+
+
+labels = ['N%d' % k for k in N] + ['E%d' % r for r in range(1, J)] + ['D%d' % n for n in range(J + 1, args.nmax + 1)]
+for lb, f in zip(labels, eqs):
+    print('  %s: %d terms, total degree %d' % (lb, len(f), f.total_degree()), flush=True)
+print('  target KC%d: %s' % (J, kcj if len(kcj) < 20 else '%d terms' % len(kcj)), flush=True)
+out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+tag = 'S%d_p%d_X%d_R%d_g%d%s' % (J, p, args.Kxi, args.nmax, args.gw, args.tag)
+guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in keep): 1}
+files = []
+for kind in args.kinds.split(','):
+    path = out / ('%s_%s.ms' % (tag, kind))
+    kills = [strip_units(f) for f in KC[J - 1:]]
+    pl = {'rab': eqs, 'main': eqs, 'kill': kills, 'ctl': eqs + kills}[kind]
+    w = msolve.write_input(str(path), [proj(f) for f in pl], p, keep, guards=[guard],
+                           target=proj(kcj) if kind == 'rab' else None, guard_weight=args.gw, target_weight=args.gw,
+                           keep_unused=True, aux_last=True)
+    print('%s: %d polys, %d variables, sha256 %s, lint %s' % (path.name, w.n_polys, len(keep) + 1 + (kind == 'rab'),
+                                                           w.sha256[:16], msolve.lint_file(str(path)).summary()), flush=True)
+    files.append(path)
+res = {}
+if args.run:
+    for path in files:
+        try:
+            ex = 'kill' in path.name or 'ctl' in path.name
+            r = msolve.run_msolve(str(path), timeout=args.run, mode='g2' if ex else 'g1', threads=args.threads,
+                                  linalg=2 if ex else args.linalg, max_rss_gb=args.maxgb)
+            print('RUN %s: %s' % (path.name, r.summary()), flush=True)
+            res[path.name.rsplit('_', 1)[1]] = r
+        except Exception as e:  # noqa: BLE001
+            print('RUN %s: no answer (%s: %s)' % (path.name, type(e).__name__, e), flush=True)
+if 'kill.ms' in res and 'ctl.ms' in res:
+    print('CONTROL kill == ctl (reduced bases): %s' % (res['kill.ms'].answer.basis == res['ctl.ms'].answer.basis), flush=True)

@@ -57,3 +57,41 @@ mkdir -p ../out/M136/L3 && for P in 65537 65521; do sbatch -p mit_preemptable -c
 
 **Read-out (all).** The last lines of each `slurm_*.out` (gen_solve prints per target: sha256, command, exit status,
 wall time, peak memory, head of the answer) and the `*.answer` files of `kill`, `ctl`, `rab`.
+
+---
+
+# 3 Dec 09:15: L2's non-unit is an artefact; LT, LTQ, L3 should be cancelled; the exact stratified requests
+
+**Why.** The W_n of L2, LT, LTQ, L3 are det(rows 0, 1, n) of the m-system. Exact identities mod p
+(`lane/degenerate.py`, `lane/chain.py`): the 2x2 coefficient minor of rows 0, 1 is c * KC1 * gam^3 * bet^16, and on
+KC1 = 0 the coefficient parts of rows 0 and 1 are proportional, so W_n = E1 * mu_n there (E1 the m-free combination).
+Hence {KC1 = 0, E1 = 0} (codimension 2) lies in V(W_2, ..., W_n) whatever n: with N_2, N_4, N_6 it is 0-dimensional
+at rung 2 (L2 at 65521: non-unit, 1,692 elements) and 3-dimensional at the top (LT, LTQ cannot give [1]; L3 neither).
+The W_n stay necessary conditions; they are not sufficient on KC1 = 0.
+
+**The exact formulation** (`lane/stratum.py`): the pivot minors peel off the Killing conditions one by one. On the
+stratum S_j = {KC1 = ... = KC_(j-1) = 0} rows 1..j-1 are proportional to row 0 (pure conditions E_1..E_(j-1)) and the
+minor of rows 0, j is KC_j times a unit (gam, bet powers; checked in the generator for every input). So on
+S_j minus {KC_j = 0} the consistency of rows 0..7 is equivalent to E_1..E_(j-1) = 0 and det(rows 0, j, n) = 0
+(n = j+1..7), and V5 minus Killing is the union of these four strata. KC_1..KC_(j-1) are imposed by substitution
+(hF, rho, hFF, lGG: each affine with a unit coefficient), so S_j has 9 - j unknowns; target KC_j, guard gam*bet,
+both weight 4 (line check `qslib.calibrate` on S1: g = 4 uses 4.1x less CPU than g = 1).
+**S4 is already [1] at both primes on the workstation** (0.1 s; controls kill = ctl). S3 was killed at 2.6 GB.
+
+**Expected answers (each ST request).** Controls (top strata): kill and ctl equal reduced bases (the stratum's
+equations vanish on its Killing points). rab = [1] at both primes for S1, S2, S3 (with S4 done): every point of V5
+with gam bet != 0 (k = 1 chart) is Killing, at all symmetric constants (CLAIM, two primes). A non-unit rab at both
+primes on a stratum is a candidate non-Killing point of V5 (no longer an artefact: the equations are exact on the
+stratum for rows 0..7): the lane reads it out (main, exactly) and checks it against more rows and the H-equation.
+
+## ST1, ST2, ST3: strata 1, 2, 3 at the top (all five constants unknown), two primes each (now)
+
+```bash
+for J in 1 2 3; do mkdir -p ../out/M136/ST$J && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136st${J}_$P -o ../out/M136/ST$J/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/strat.sh S$J $P ../out/M136/ST$J/p$P"; done; done
+```
+
+## S1R2: stratum 1 on rung 2 (M132's 2-plane), two primes (now; the sound rung-2 answer for stratum 1, and its cost)
+
+```bash
+mkdir -p ../out/M136/S1R2 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M136s1r2_$P -o ../out/M136/S1R2/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "TMO=40000 bash swarm/M136/cluster/strat.sh S1d2 $P ../out/M136/S1R2/p$P"; done
+```
