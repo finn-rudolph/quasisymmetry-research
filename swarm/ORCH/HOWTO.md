@@ -4,8 +4,12 @@ Commands only; the why is in `rules/ORCH.md`. The orchestrator keeps this file c
 
 ## Agents
 
-Every agent: effort xhigh unless the user chose otherwise. Before launching a lane, write its cores into
-`swarm/.state/<ID>.cores`.
+Every agent: effort xhigh unless the user chose otherwise. Before launching any agent that runs under a lane's ID
+(the lane, its brief writer, its referee), write that agent's cores into `swarm/.state/<ID>.cores`; `swarm/sw run
+<ID>` pins to that file. So a referee gets the ended lane's own block; a late referee (a cluster result, a second
+referee) gets the file rewritten to its cores; a brief writer's first test gets the file before it starts. Never run a
+lane and an agent under its ID on different cores at the same time: resume a paused lane after its referee, on the
+cores its file names.
 
 Workstation memory: all agents' runs share one cap, `swarm.slice` (the RAM less 6 GB, so 9 GB), independent lanes'
 scopes included. When agents run side by side, give each a memory share in its prompt, the shares summing to at most

@@ -55,12 +55,8 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   tokamaks Q6 (X74 brief writer); D5, theory of the cokernel at infinity (held; decide after CERT21D); smaller items:
   X72 Section 12 write-up to ACCEPTED, X72's aspect-ratio uniformity, the symmetric pressure census (M134 referee).
 - Closing R14 (graph merge of the results above) once M132 has ended.
-- Rules (only the user edits `rules/`): `rules/CLUSTER.md` l. 50 "-l 44 at primes in (2^15, 2^16)" excludes 65537
-  (harmless; "a prime above 2^15"); guard-weight calibration has no rule for parameter-free systems (M128 referee);
-  `rules/REFEREE.md`: referees run with `SW_CORES=<their cores>`; a one-page list of known theorems for bare-question
+- A one-page list of known theorems for bare-question
   exploration lanes (X72 referee).
-- From 30 Nov, probably overtaken: FAMILIES chart_h1, five LINES, PLANE2 (failed, not resubmitted); deleting the
-  superseded local checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/` (1.4 GB).
 
 ## Notes
 
