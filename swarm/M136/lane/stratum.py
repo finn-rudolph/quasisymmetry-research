@@ -28,6 +28,9 @@ ap.add_argument('--gw', type=int, default=4); ap.add_argument('--kinds', default
 ap.add_argument('--run', type=int, default=0); ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--linalg', type=int, default=None); ap.add_argument('--maxgb', type=float, default=2.6)
 ap.add_argument('--tag', default='')
+ap.add_argument('--fix', default=None, help='name=value,... : fix these unknowns (a slice; not a decision)')
+ap.add_argument('--drop', default='', help='comma list of equation labels to drop (e.g. D3,D4: a control)')
+ap.add_argument('--order', default=None, help='comma list: msolve variable order (default: gam,bet,... as in the dump)')
 args = ap.parse_args()
 dd = pickle.load(open(args.pickle, 'rb'))
 names = dd['names']; p = dd['p']
@@ -99,10 +102,23 @@ def det3(a, b, c):
 
 D = [strip_units(det3(r0, rows[J], rows[n])) for n in range(J + 1, args.nmax + 1)]
 eqs = [strip_units(f) for f in N.values()] + E + D
-keep = [n for n in names if n not in subs_vars]
+labels = ['N%d' % k for k in N] + ['E%d' % r for r in range(1, J)] + ['D%d' % n for n in range(J + 1, args.nmax + 1)]
+fixd = dict((kv.split('=')[0], int(kv.split('=')[1]) % p) for kv in args.fix.split(',')) if args.fix else {}
+if fixd:
+    fa = [ctx.constant(fixd[n]) if n in fixd else G[i] for i, n in enumerate(names)]
+    eqs = [f.compose(*fa, ctx=ctx) for f in eqs]
+    kcj = kcj.compose(*fa, ctx=ctx)
+    KC = [f.compose(*fa, ctx=ctx) for f in KC]
+drop = set(x for x in args.drop.split(',') if x)
+eqs = [f for lb, f in zip(labels, eqs) if lb not in drop]
+labels = [lb for lb in labels if lb not in drop]
+keep = [n for n in names if n not in subs_vars and n not in fixd]
+if args.order:
+    assert sorted(args.order.split(',')) == sorted(keep), keep
+    keep = args.order.split(',')
 kidx = [ix[n] for n in keep]
 for f in eqs + [kcj]:
-    for n in subs_vars:
+    for n in tuple(subs_vars) + tuple(fixd):
         assert f.degrees()[ix[n]] == 0
 
 
@@ -110,7 +126,6 @@ def proj(f):
     return {tuple(e[i] for i in kidx): c for e, c in f.to_dict().items()}
 
 
-labels = ['N%d' % k for k in N] + ['E%d' % r for r in range(1, J)] + ['D%d' % n for n in range(J + 1, args.nmax + 1)]
 for lb, f in zip(labels, eqs):
     print('  %s: %d terms, total degree %d' % (lb, len(f), f.total_degree()), flush=True)
 print('  target KC%d: %s' % (J, kcj if len(kcj) < 20 else '%d terms' % len(kcj)), flush=True)
