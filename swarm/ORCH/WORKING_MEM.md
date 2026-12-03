@@ -40,8 +40,7 @@ All merged in R14's close (79a77b6).
   tokamaks Q6 (X74 brief writer); D5, theory of the cokernel at infinity (held; decide after CERT21D); smaller items:
   X72 Section 12 write-up to ACCEPTED, X72's aspect-ratio uniformity, the symmetric pressure census (M134 referee).
 - A one-page list of known theorems for bare-question exploration lanes (X72 referee).
-- R15's aim. Rule proposals (R15 LANES.md, open items). The 30-min OMP spin-count benchmark (msolve on AMD v3 and the
-  lifting) to find one wrapper setting for both: offered, not decided.
+- R15's aim.
 
 ## Notes
 

@@ -91,8 +91,10 @@ Details and limits: `rules/CLUSTER.md`.
    -o ../out/<lane>/<REQ>/slurm-%j.out swarm/ORCH/cluster/shell_job.sbatch <lane> '<the request's command>'`.
    The job runs in the conda env `qs` (Singular, python-flint; FLINT headers: `export CPATH=$CONDA_PREFIX/include
    LIBRARY_PATH=$CONDA_PREFIX/lib LD_LIBRARY_PATH=$CONDA_PREFIX/lib` in the command). The wrapper sets
-   `OMP_WAIT_POLICY=PASSIVE` (msolve needs it); a Dixon lifting job not run by M135's code starts its command with
-   `export OMP_WAIT_POLICY=ACTIVE;` (5-50x faster: M135).
+   `OMP_WAIT_POLICY=PASSIVE` (msolve needs it). Set the policy for every submission: a Dixon lifting job not run by
+   M135's code (M120's, M122's or M124's `lucert_auto.py`/`maccert.py`; M123's `affcert.py`, `auto_cert.sh`,
+   `chain_cert.sh`) starts its command with `export OMP_WAIT_POLICY=ACTIVE;` (5-50x faster: M135); if the same command
+   also runs msolve, put the setting on the lifting step only (msolve inherits a caller's policy).
 4. Record it: a `SUB` row in `JOBS.md`: `| MM-DD HH:MM | <lane>/<REQ> | SUB | <job IDs> | what, resources |`.
 5. When it ends: `swarm/ORCH/cluster_out.py <lane>/<REQ> <job IDs> [-o <dir under out/>]` drafts the `OUT` row and
    copies the stripped logs; check the draft, then rerun it with `--meaning "<what it means>" --append`. Resume the

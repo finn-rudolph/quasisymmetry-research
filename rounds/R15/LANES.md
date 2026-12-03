@@ -14,11 +14,9 @@ Status: opened 2 Dec 21:33 after round 14's close. The round's aim: not yet agre
 - M132 PAUSED (2 h 07 left): resume when its census jobs are in (`swarm/ORCH/WORKING_MEM.md`); C41t half 1 (31361199)
   and C61 half 0 (31364222) finished in R14 without an OUT row: write each census's OUT row with both halves. When
   M132 ends: a referee addendum for its cluster results.
-- Rule proposals to the user: a short referee for a first test that stops a lane (ORCH.md step 2, REFEREE.md section);
-  the PASSIVE pitfall in COMMON.md (the wrapper now documents it; `HOWTO.md`); CLUSTER.md: calibration without
-  parameters, 65537 and the `-l 44` interval (M128 REVIEW_JOBS).
 - From R14's referees: X69's generic-plane probe at D = 36-37 after CERT21F (`swarm/X69/REVIEW.md`); a small tooling
-  lane for the certificate pipeline's hazards and dixon_wide.c (`swarm/M135/REVIEW.md`, Next steps).
+  lane for the certificate pipeline's hazards, after CERT21F (`swarm/M135/REVIEW.md`, Next steps 2, items 1-3; the
+  wait policy is set per job at submission instead of porting dixon_wide.c: `HOWTO.md`, Cluster 3).
 
 ## Next lanes
 
