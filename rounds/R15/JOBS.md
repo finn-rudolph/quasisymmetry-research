@@ -91,3 +91,4 @@ report).
 | 12-03 13:57 | M138/PLANEELIM, M138/HELIM | NOTE | 31490106, 31490107 | Cancelled before start, as the lane asked (README 13:55): PLANESEQ measures D_P directly, an 8-variable elimination likely exceeds 380G; HELIM to be decided after HLINE. PLANE36 had already completed (OUT row above) |
 | 12-03 13:57 | M138/PLANESEQ | SUB | 31497128 | As requested (swarm/M138/cluster/README.md, 13:55 section, PLANESEQ): bash swarm/M138/cluster/job.sh PLANESEQ ../out/M138/PLANESEQ in shell_job.sbatch; mit_preemptable, 32 cores, 380G, 12 h, nice=20; pinned worktree ../mhd_m138_seq at e4f1fb6; out ../out/M138/PLANESEQ |
 | 12-03 14:02 | X78/SL21 | REQ | - | Random five-dimensional guarded level-six position-line slice, first prime 65521, testing for a surviving surface (swarm/X78/cluster/README.md) |
+| 12-03 14:02 | X78/SL37 | REQ | - | Same random position-line slice at second prime 65537 for independent finite-field dimension evidence (swarm/X78/cluster/README.md) |
