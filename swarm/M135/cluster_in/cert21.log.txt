@@ -1,0 +1,281 @@
+parity 1: finished earlier; the probe log ../out/M120/LUPROBE21B/luprobe_D21_p1.log is reused
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+~/.conda/envs/qs/bin/python3 <scratch>/orch/mhd_m122_cert21d/swarm/M122/lane/maccert.py univ 21 k^2*g^17*r2 ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert --raw swarm/M120/lane/raw_m7.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2 --cols ../out/M120/LUPROBE21B/cols_D21_p1.txt
+[      2 s] line univ, zero (), extra (): 26 variables, 47 generators, degree 21, parity 1: 720379 columns, 525173 rows; max |coefficient| 47 bits
+[      3 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 438966 (pivot columns from ../out/M120/LUPROBE21B/cols_D21_p1.txt)
+[     60 s] abcd: 525173 rows, 438966 columns, 210252 triangular pivot rows, dense part 228714
+[     68 s]   READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 6
+[     91 s]   SCHUR 314921 x 228714 time 29
+[     94 s]   LU column 1024 (scanned 1024) of 228714 time 3
+[     97 s]   LU column 2048 (scanned 2048) of 228714 time 5
+[    100 s]   LU column 3008 (scanned 3008) of 228714 time 8
+[    103 s]   LU column 4032 (scanned 4032) of 228714 time 11
+[    106 s]   LU column 5056 (scanned 5056) of 228714 time 15
+[    110 s]   LU column 6016 (scanned 6016) of 228714 time 18
+[    113 s]   LU column 7040 (scanned 7040) of 228714 time 22
+[    118 s]   LU column 8000 (scanned 8000) of 228714 time 26
+[    123 s]   LU column 9024 (scanned 9024) of 228714 time 31
+[    130 s]   LU column 10048 (scanned 10048) of 228714 time 38
+[    138 s]   LU column 11008 (scanned 11008) of 228714 time 47
+[    151 s]   LU column 12032 (scanned 12032) of 228714 time 59
+[    164 s]   LU column 13056 (scanned 13056) of 228714 time 73
+[    167 s]   LU column 14016 (scanned 14016) of 228714 time 76
+[    171 s]   LU column 15040 (scanned 15040) of 228714 time 80
+[    176 s]   LU column 16000 (scanned 16000) of 228714 time 84
+[    183 s]   LU column 17024 (scanned 17024) of 228714 time 91
+[    189 s]   LU column 18048 (scanned 18048) of 228714 time 98
+[    201 s]   LU column 19008 (scanned 19008) of 228714 time 110
+[    218 s]   LU column 20032 (scanned 20032) of 228714 time 127
+[    250 s]   LU column 21056 (scanned 21056) of 228714 time 158
+[    263 s]   LU column 22016 (scanned 22016) of 228714 time 171
+[    268 s]   LU column 23040 (scanned 23040) of 228714 time 177
+[    275 s]   LU column 24000 (scanned 24000) of 228714 time 184
+[    284 s]   LU column 25024 (scanned 25024) of 228714 time 193
+[    297 s]   LU column 26048 (scanned 26048) of 228714 time 206
+[    320 s]   LU column 27008 (scanned 27008) of 228714 time 229
+[    353 s]   LU column 28032 (scanned 28032) of 228714 time 261
+[    359 s]   LU column 29056 (scanned 29056) of 228714 time 267
+[    365 s]   LU column 30016 (scanned 30016) of 228714 time 274
+[    376 s]   LU column 31040 (scanned 31040) of 228714 time 285
+[    398 s]   LU column 32000 (scanned 32000) of 228714 time 307
+[    436 s]   LU column 33024 (scanned 33024) of 228714 time 345
+[    442 s]   LU column 34048 (scanned 34048) of 228714 time 351
+[    451 s]   LU column 35008 (scanned 35008) of 228714 time 360
+[    466 s]   LU column 36032 (scanned 36032) of 228714 time 374
+[    504 s]   LU column 37056 (scanned 37056) of 228714 time 413
+[    522 s]   LU column 38016 (scanned 38016) of 228714 time 431
+[    532 s]   LU column 39040 (scanned 39040) of 228714 time 441
+[    549 s]   LU column 40000 (scanned 40000) of 228714 time 458
+[    588 s]   LU column 41024 (scanned 41024) of 228714 time 496
+[    597 s]   LU column 42048 (scanned 42048) of 228714 time 506
+[    633 s]   LU column 43008 (scanned 43008) of 228714 time 542
+[    650 s]   LU column 44032 (scanned 44032) of 228714 time 558
+[    683 s]   LU column 45056 (scanned 45056) of 228714 time 591
+[    710 s]   LU column 46016 (scanned 46016) of 228714 time 618
+[    720 s]   LU column 47040 (scanned 47040) of 228714 time 628
+[    732 s]   LU column 48000 (scanned 48000) of 228714 time 641
+[    744 s]   LU column 49024 (scanned 49024) of 228714 time 652
+[    763 s]   LU column 50048 (scanned 50048) of 228714 time 672
+[    781 s]   LU column 51008 (scanned 51008) of 228714 time 690
+[    811 s]   LU column 52032 (scanned 52032) of 228714 time 719
+[    840 s]   LU column 53056 (scanned 53056) of 228714 time 749
+[    880 s]   LU column 54016 (scanned 54016) of 228714 time 789
+[    946 s]   LU column 55040 (scanned 55040) of 228714 time 855
+[   1027 s]   LU column 56000 (scanned 56000) of 228714 time 935
+[   1039 s]   LU column 57024 (scanned 57024) of 228714 time 948
+[   1052 s]   LU column 58048 (scanned 58048) of 228714 time 961
+[   1082 s]   LU column 59008 (scanned 59008) of 228714 time 990
+[   1113 s]   LU column 60032 (scanned 60032) of 228714 time 1022
+[   1158 s]   LU column 61056 (scanned 61056) of 228714 time 1067
+[   1236 s]   LU column 62016 (scanned 62016) of 228714 time 1145
+[   1355 s]   LU column 63040 (scanned 63040) of 228714 time 1263
+[   1383 s]   LU column 64000 (scanned 64000) of 228714 time 1291
+[   1392 s]   LU column 65024 (scanned 65024) of 228714 time 1300
+[   1419 s]   LU column 66048 (scanned 66048) of 228714 time 1328
+[   1454 s]   LU column 67008 (scanned 67008) of 228714 time 1363
+[   1510 s]   LU column 68032 (scanned 68032) of 228714 time 1419
+[   1624 s]   LU column 69056 (scanned 69056) of 228714 time 1533
+[   1728 s]   LU column 70016 (scanned 70016) of 228714 time 1636
+[   1745 s]   LU column 71040 (scanned 71040) of 228714 time 1654
+[   1760 s]   LU column 72000 (scanned 72000) of 228714 time 1669
+[   1804 s]   LU column 73024 (scanned 73024) of 228714 time 1712
+[   1867 s]   LU column 74048 (scanned 74048) of 228714 time 1776
+[   1971 s]   LU column 75008 (scanned 75008) of 228714 time 1880
+[   2019 s]   LU column 76032 (scanned 76032) of 228714 time 1928
+[   2044 s]   LU column 77056 (scanned 77056) of 228714 time 1952
+[   2079 s]   LU column 78016 (scanned 78016) of 228714 time 1987
+[   2142 s]   LU column 79040 (scanned 79040) of 228714 time 2050
+[   2242 s]   LU column 80000 (scanned 80000) of 228714 time 2151
+[   2265 s]   LU column 81024 (scanned 81024) of 228714 time 2173
+[   2303 s]   LU column 82048 (scanned 82048) of 228714 time 2212
+[   2364 s]   LU column 83008 (scanned 83008) of 228714 time 2272
+[   2441 s]   LU column 84032 (scanned 84032) of 228714 time 2349
+[   2479 s]   LU column 85056 (scanned 85056) of 228714 time 2388
+[   2559 s]   LU column 86016 (scanned 86016) of 228714 time 2468
+[   2612 s]   LU column 87040 (scanned 87040) of 228714 time 2520
+[   2683 s]   LU column 88000 (scanned 88000) of 228714 time 2592
+[   2750 s]   LU column 89024 (scanned 89024) of 228714 time 2658
+[   2801 s]   LU column 90048 (scanned 90048) of 228714 time 2709
+[   2810 s]   LU column 91008 (scanned 91008) of 228714 time 2718
+[   2833 s]   LU column 92032 (scanned 92032) of 228714 time 2741
+[   2867 s]   LU column 93056 (scanned 93056) of 228714 time 2776
+[   2920 s]   LU column 94016 (scanned 94016) of 228714 time 2828
+[   2960 s]   LU column 95040 (scanned 95040) of 228714 time 2868
+[   3031 s]   LU column 96000 (scanned 96000) of 228714 time 2940
+[   3110 s]   LU column 97024 (scanned 97024) of 228714 time 3019
+[   3227 s]   LU column 98048 (scanned 98048) of 228714 time 3135
+[   3321 s]   LU column 99008 (scanned 99008) of 228714 time 3230
+[   3344 s]   LU column 100032 (scanned 100032) of 228714 time 3252
+[   3370 s]   LU column 101056 (scanned 101056) of 228714 time 3279
+[   3405 s]   LU column 102016 (scanned 102016) of 228714 time 3314
+[   3462 s]   LU column 103040 (scanned 103040) of 228714 time 3371
+[   3531 s]   LU column 104000 (scanned 104000) of 228714 time 3439
+[   3635 s]   LU column 105024 (scanned 105024) of 228714 time 3544
+[   3698 s]   LU column 106048 (scanned 106048) of 228714 time 3606
+[   3730 s]   LU column 107008 (scanned 107008) of 228714 time 3638
+[   3773 s]   LU column 108032 (scanned 108032) of 228714 time 3682
+[   3835 s]   LU column 109056 (scanned 109056) of 228714 time 3743
+[   3927 s]   LU column 110016 (scanned 110016) of 228714 time 3835
+[   3990 s]   LU column 111040 (scanned 111040) of 228714 time 3899
+[   4032 s]   LU column 112000 (scanned 112000) of 228714 time 3940
+[   4097 s]   LU column 113024 (scanned 113024) of 228714 time 4006
+[   4190 s]   LU column 114048 (scanned 114048) of 228714 time 4098
+[   4241 s]   LU column 115008 (scanned 115008) of 228714 time 4150
+[   4292 s]   LU column 116032 (scanned 116032) of 228714 time 4201
+[   4373 s]   LU column 117056 (scanned 117056) of 228714 time 4282
+[   4441 s]   LU column 118016 (scanned 118016) of 228714 time 4349
+[   4517 s]   LU column 119040 (scanned 119040) of 228714 time 4425
+[   4640 s]   LU column 120000 (scanned 120000) of 228714 time 4549
+[   4712 s]   LU column 121024 (scanned 121024) of 228714 time 4621
+[   4809 s]   LU column 122048 (scanned 122048) of 228714 time 4718
+[   4884 s]   LU column 123008 (scanned 123008) of 228714 time 4792
+[   4957 s]   LU column 124032 (scanned 124032) of 228714 time 4866
+[   5004 s]   LU column 125056 (scanned 125056) of 228714 time 4912
+[   5045 s]   LU column 126016 (scanned 126016) of 228714 time 4953
+[   5102 s]   LU column 127040 (scanned 127040) of 228714 time 5011
+[   5149 s]   LU column 128000 (scanned 128000) of 228714 time 5058
+[   5212 s]   LU column 129024 (scanned 129024) of 228714 time 5121
+[   5298 s]   LU column 130048 (scanned 130048) of 228714 time 5206
+[   5399 s]   LU column 131008 (scanned 131008) of 228714 time 5307
+[   5456 s]   LU column 132032 (scanned 132032) of 228714 time 5365
+[   5491 s]   LU column 133056 (scanned 133056) of 228714 time 5399
+[   5532 s]   LU column 134016 (scanned 134016) of 228714 time 5441
+[   5583 s]   LU column 135040 (scanned 135040) of 228714 time 5492
+[   5643 s]   LU column 136000 (scanned 136000) of 228714 time 5552
+[   5733 s]   LU column 137024 (scanned 137024) of 228714 time 5641
+[   5826 s]   LU column 138048 (scanned 138048) of 228714 time 5734
+[   5860 s]   LU column 139008 (scanned 139008) of 228714 time 5769
+[   5896 s]   LU column 140032 (scanned 140032) of 228714 time 5805
+[   5941 s]   LU column 141056 (scanned 141056) of 228714 time 5850
+[   6008 s]   LU column 142016 (scanned 142016) of 228714 time 5916
+[   6106 s]   LU column 143040 (scanned 143040) of 228714 time 6015
+[   6155 s]   LU column 144000 (scanned 144000) of 228714 time 6064
+[   6198 s]   LU column 145024 (scanned 145024) of 228714 time 6106
+[   6251 s]   LU column 146048 (scanned 146048) of 228714 time 6159
+[   6321 s]   LU column 147008 (scanned 147008) of 228714 time 6230
+[   6393 s]   LU column 148032 (scanned 148032) of 228714 time 6302
+[   6434 s]   LU column 149056 (scanned 149056) of 228714 time 6342
+[   6500 s]   LU column 150016 (scanned 150016) of 228714 time 6409
+[   6569 s]   LU column 151040 (scanned 151040) of 228714 time 6478
+[   6636 s]   LU column 152000 (scanned 152000) of 228714 time 6545
+[   6709 s]   LU column 153024 (scanned 153024) of 228714 time 6618
+[   6793 s]   LU column 154048 (scanned 154048) of 228714 time 6701
+[   6854 s]   LU column 155008 (scanned 155008) of 228714 time 6763
+[   6875 s]   LU column 156032 (scanned 156032) of 228714 time 6783
+[   6902 s]   LU column 157056 (scanned 157056) of 228714 time 6811
+[   6925 s]   LU column 158016 (scanned 158016) of 228714 time 6833
+[   6952 s]   LU column 159040 (scanned 159040) of 228714 time 6861
+[   6982 s]   LU column 160000 (scanned 160000) of 228714 time 6890
+[   7024 s]   LU column 161024 (scanned 161024) of 228714 time 6932
+[   7070 s]   LU column 162048 (scanned 162048) of 228714 time 6979
+[   7127 s]   LU column 163008 (scanned 163008) of 228714 time 7036
+[   7203 s]   LU column 164032 (scanned 164032) of 228714 time 7112
+[   7221 s]   LU column 165056 (scanned 165056) of 228714 time 7130
+[   7240 s]   LU column 166016 (scanned 166016) of 228714 time 7148
+[   7257 s]   LU column 167040 (scanned 167040) of 228714 time 7166
+[   7287 s]   LU column 168000 (scanned 168000) of 228714 time 7195
+[   7322 s]   LU column 169024 (scanned 169024) of 228714 time 7230
+[   7377 s]   LU column 170048 (scanned 170048) of 228714 time 7286
+[   7407 s]   LU column 171008 (scanned 171008) of 228714 time 7316
+[   7425 s]   LU column 172032 (scanned 172032) of 228714 time 7334
+[   7451 s]   LU column 173056 (scanned 173056) of 228714 time 7359
+[   7488 s]   LU column 174016 (scanned 174016) of 228714 time 7397
+[   7538 s]   LU column 175040 (scanned 175040) of 228714 time 7447
+[   7561 s]   LU column 176000 (scanned 176000) of 228714 time 7470
+[   7601 s]   LU column 177024 (scanned 177024) of 228714 time 7510
+[   7646 s]   LU column 178048 (scanned 178048) of 228714 time 7554
+[   7684 s]   LU column 179008 (scanned 179008) of 228714 time 7592
+[   7729 s]   LU column 180032 (scanned 180032) of 228714 time 7637
+[   7775 s]   LU column 181056 (scanned 181056) of 228714 time 7684
+[   7817 s]   LU column 182016 (scanned 182016) of 228714 time 7726
+[   7833 s]   LU column 183040 (scanned 183040) of 228714 time 7742
+[   7849 s]   LU column 184000 (scanned 184000) of 228714 time 7758
+[   7869 s]   LU column 185024 (scanned 185024) of 228714 time 7777
+[   7896 s]   LU column 186048 (scanned 186048) of 228714 time 7804
+[   7928 s]   LU column 187008 (scanned 187008) of 228714 time 7837
+[   7985 s]   LU column 188032 (scanned 188032) of 228714 time 7893
+[   8015 s]   LU column 189056 (scanned 189056) of 228714 time 7924
+[   8036 s]   LU column 190016 (scanned 190016) of 228714 time 7945
+[   8061 s]   LU column 191040 (scanned 191040) of 228714 time 7969
+[   8091 s]   LU column 192000 (scanned 192000) of 228714 time 7999
+[   8129 s]   LU column 193024 (scanned 193024) of 228714 time 8037
+[   8146 s]   LU column 194048 (scanned 194048) of 228714 time 8055
+[   8168 s]   LU column 195008 (scanned 195008) of 228714 time 8076
+[   8204 s]   LU column 196032 (scanned 196032) of 228714 time 8113
+[   8225 s]   LU column 197056 (scanned 197056) of 228714 time 8134
+[   8259 s]   LU column 198016 (scanned 198016) of 228714 time 8167
+[   8295 s]   LU column 199040 (scanned 199040) of 228714 time 8204
+[   8333 s]   LU column 200000 (scanned 200000) of 228714 time 8242
+[   8350 s]   LU column 201024 (scanned 201024) of 228714 time 8258
+[   8362 s]   LU column 202048 (scanned 202048) of 228714 time 8271
+[   8379 s]   LU column 203008 (scanned 203008) of 228714 time 8288
+[   8413 s]   LU column 204032 (scanned 204032) of 228714 time 8322
+[   8437 s]   LU column 205056 (scanned 205056) of 228714 time 8346
+[   8454 s]   LU column 206016 (scanned 206016) of 228714 time 8363
+[   8488 s]   LU column 207040 (scanned 207040) of 228714 time 8397
+[   8510 s]   LU column 208000 (scanned 208000) of 228714 time 8418
+[   8539 s]   LU column 209024 (scanned 209024) of 228714 time 8447
+[   8558 s]   LU column 210048 (scanned 210048) of 228714 time 8466
+[   8581 s]   LU column 211008 (scanned 211008) of 228714 time 8490
+[   8604 s]   LU column 212032 (scanned 212032) of 228714 time 8513
+[   8615 s]   LU column 213056 (scanned 213056) of 228714 time 8524
+[   8629 s]   LU column 214016 (scanned 214016) of 228714 time 8537
+[   8649 s]   LU column 215040 (scanned 215040) of 228714 time 8558
+[   8666 s]   LU column 216000 (scanned 216000) of 228714 time 8574
+[   8685 s]   LU column 217024 (scanned 217024) of 228714 time 8594
+[   8706 s]   LU column 218048 (scanned 218048) of 228714 time 8615
+[   8721 s]   LU column 219008 (scanned 219008) of 228714 time 8630
+[   8730 s]   LU column 220032 (scanned 220032) of 228714 time 8639
+[   8743 s]   LU column 221056 (scanned 221056) of 228714 time 8652
+[   8753 s]   LU column 222016 (scanned 222016) of 228714 time 8662
+[   8766 s]   LU column 223040 (scanned 223040) of 228714 time 8674
+[   8774 s]   LU column 224000 (scanned 224000) of 228714 time 8683
+[   8782 s]   LU column 225024 (scanned 225024) of 228714 time 8691
+[   8789 s]   LU column 226048 (scanned 226048) of 228714 time 8697
+[   8794 s]   LU column 227008 (scanned 227008) of 228714 time 8703
+[   8797 s]   LU column 228032 (scanned 228032) of 228714 time 8706
+[   8798 s]   LU rank=228714 time 8736
+[   9104 s]   LU saved to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 260 s
+[   9104 s]   READY
+[  22284 s]   BATCH total=500 time 22222
+[  22330 s] abcd: 500 lifting steps, reconstruction not yet
+[  22332 s] abcd: checkpoint after 500 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt
+[  34719 s]   BATCH total=1000 time 34657
+Traceback (most recent call last):
+  File "<scratch>/orch/mhd_m122_cert21d/swarm/M122/lane/maccert.py", line 634, in <module>
+    main()
+  File "<scratch>/orch/mhd_m122_cert21d/swarm/M122/lane/maccert.py", line 563, in main
+    R, den, nums = solve_abcd(names, rows, row, C, cidx, Tp, P, args.threads, args.work or (args.out + ".work"), say,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/orch/mhd_m122_cert21d/swarm/M122/lane/maccert.py", line 424, in solve_abcd
+    dig = array.array("I"); dig.fromfile(fh, r * (total - S))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: read() didn't return enough bytes
+RESULT: maccert.py ended with status 1; no certificate
+parity 1: finished earlier; the probe log ../out/M120/LUPROBE21B/luprobe_D21_p1.log is reused
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+~/.conda/envs/qs/bin/python3 <scratch>/orch/mhd_m122_cert21d/swarm/M122/lane/maccert.py univ 21 k^2*g^17*r2 ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert --raw swarm/M120/lane/raw_m7.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2 --cols ../out/M120/LUPROBE21B/cols_D21_p1.txt
+[      2 s] line univ, zero (), extra (): 26 variables, 47 generators, degree 21, parity 1: 720379 columns, 525173 rows; max |coefficient| 47 bits
+[      4 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 438966 (pivot columns from ../out/M120/LUPROBE21B/cols_D21_p1.txt)
+[     77 s] abcd: 525173 rows, 438966 columns, 210252 triangular pivot rows, dense part 228714
+[     81 s] abcd: checkpoint found: 500 lifting steps done; the lifting continues from there
+[     88 s]   READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 7
+[    487 s]   LU read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 399 s
+[    487 s]   RESUME residual read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+[    487 s]   READY
+parity 1: finished earlier; the probe log ../out/M120/LUPROBE21B/luprobe_D21_p1.log is reused
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+~/.conda/envs/qs/bin/python3 <scratch>/orch/mhd_m122_cert21d/swarm/M122/lane/maccert.py univ 21 k^2*g^17*r2 ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert --raw swarm/M120/lane/raw_m7.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2 --cols ../out/M120/LUPROBE21B/cols_D21_p1.txt
+[      2 s] line univ, zero (), extra (): 26 variables, 47 generators, degree 21, parity 1: 720379 columns, 525173 rows; max |coefficient| 47 bits
+[      3 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 438966 (pivot columns from ../out/M120/LUPROBE21B/cols_D21_p1.txt)
+[     90 s] abcd: 525173 rows, 438966 columns, 210252 triangular pivot rows, dense part 228714
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[     94 s] abcd: checkpoint found: 500 lifting steps done; the lifting continues from there
+[    106 s]   READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 11
+[    440 s]   LU read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 334 s
+[    440 s]   RESUME residual read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+[    440 s]   READY
+[ 127488 s]   BATCH total=500 time 127393
+[ 127534 s] abcd: 1000 lifting steps, reconstruction not yet
+[ 127537 s] abcd: checkpoint after 1000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt
