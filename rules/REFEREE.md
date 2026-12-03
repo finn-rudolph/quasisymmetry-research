@@ -49,7 +49,9 @@ Write `swarm/<ID>/REVIEW.md`:
 
 Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
 
-A brief writer's first test whose result should enter the graph is refereed the same way.
+If you're asked to referee a brief writer's first test: Check that it reproduces and shows what BRIEF_NOTES.md says,
+with its exact scope (parameters, stage, hypotheses). Grade it as usual and write a short swarm/<ID>/REVIEW.md, omitting
+the sections listed above that don't apply.
 
 ## Checking a cluster result
 
