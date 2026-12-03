@@ -19,8 +19,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M136 RUNNING** from 08:45 (Opus xhigh Agent, cores 8-11, 3 GB, 4 h): (R5_sigma) by M132's ladder with the level-5 W
   conditions (the brief writer changed it from the census, answered at M132's primes; I agreed; the user told). Expect
   a rung-2 cluster request at once.
-- **X76** (independent, the user's quotient question; Astra ultra, cores 12-15, 2 GB, no time limit: technical bound
-  720 h; started 3 Dec 08:4x). Logs swarm/.state/indep_X76.*; when it ends: --collect, then a referee.
+- **X76 ENDED** 08:56 by itself (16 min); collected into swarm/X76/lane/. Referee (Opus, cores 12-15, 2 GB) running.
 - **Memory shares:** X75 3, M136 3, X76 2 = 8 GB of 9; a late referee gets at most 1 GB beside them.
 - **C53t, C61t reruns** (24 h each): 31463542 (C53t, 13 slices left), 31463544 (C61t 0-31); 31467305, 31467306 (C61t
   32-63, 96-127; resubmitted 08:58 after an instant failure on node2629, now excluded by hand). Expected C53t exactly
