@@ -11,6 +11,13 @@ On each varying-strength torus with \(F\ne0\), \(\mathcal L_Kg=0\). Hence \(K\) 
 
 For an embedded Euclidean pressure equilibrium with \(F\ne0\) and varying strength on a dense set of tori, this proves that area preservation is **equivalent** to the normalized generator being Killing. Equivalently it suffices that \(|K|\) be constant on each of its orbits. In an analytic elliptic tube it also suffices to have this area property on a sequence of distinct flux tori shrinking to the axis: on analytic transverse rays the strain component has accumulating zeros, hence vanishes on the punctured tube. The conditional conclusion concerns analytic equilibria, independently of any finite-stage assertion about formal data.
 
+The scalar has a physical expression on the full pressure branch. In the normalization \(B\times K=\nabla\Psi,\ p=P(\Psi),\ J=\operatorname{curl}B=-P'K-F'B\), put \(E=|B|^2\). Both \(E\) and \(F=g(B,K)\) are invariant. Therefore
+\[
+ K(|J|^2)=(P')^2K(|K|^2),\qquad
+ K(|\nabla p|^2)=(P')^2 E\,K(|K|^2).
+\]
+Since \(E>0\) and \(P'\ne0\), preserving either current magnitude or pressure-gradient magnitude along the normalized circle orbits is equivalent to preserving flux-torus area. These are orbitwise conditions and allow variation across orbits on the same torus.
+
 ## The normal shift has a scalar unknown on a fixed torus
 
 Write \(I\) for a smooth flux coordinate, \(q=g|_{T_I}\), and \(N=1/|\nabla I|\). In the invariant frame \(B,K\), the squared magnitude of the area form of \(q\) evaluated on that pair is \(E\,g(K,K)-F^2\), where \(E=g(B,B)>0\). The other two metric entries in this frame are already invariant. Consequently torus area preservation, \(K(g(K,K))=0\), and \(\mathcal L_K q=0\) are equivalent. From \(\mu=N\,dI\wedge\operatorname{vol}_q\) one then gets \(K(N)=0\).
@@ -102,3 +109,12 @@ Then \(B^\flat=b\,du+dt+e\,dI,\ dB^\flat=-P' Nl\,dI\wedge du\), and \(\mu=Nl\,dt
 2. **Retain \(\operatorname{Ric}(\nu,\partial_u)=0\).** Take \(l=1,\ N=1+(1/2+I)\cos u,\ b=N^{-1}\), and \(w=N^3\exp(-i\int_0^u N(I,v)\,dv)\). This solves the second equation of (3), since \(d=0\) and its ODE here is \(w'=(3N'/N-iN)w\). The mean part of \(L\) has only a \(uu\) component; it satisfies the second equation as \(l'=0\). The advance \(\int_0^{2\pi}N\,du=2\pi\) closes both this mode and the magnetic lines. The integral of \(b\) is \(2\pi/\sqrt{1-(1/2+I)^2}\), hence \(P'\ne0\). Now \(E=b^2+1,\ B(E)=2b^2 b_u\); \(N,N_u\) are translated polar coordinates of radius \(1/2+I\), and changing from \(N,N_u\) to \(b,b_u\) is invertible. The pair again has rank two everywhere.
 
 For the claimed association between (3) and the components, the first equation is \(\nabla_u L_{tu}-\nabla_t L_{uu}=0\); the second is \(\nabla_u L_{tt}-\nabla_t L_{ut}=0\). Contracted Codazzi pairs the first with \(\partial_t\) and the second with \(\partial_u\). Each model has nonzero curvature somewhere because the theorem forbids satisfying both equations. The models are regular shells and do not prescribe a filled axis.
+
+## The mixed pair without the area hypothesis on a shell
+
+Here is a short vacuum counterexample on a varying-strength regular shell; this last construction has magnetic rank one. Take coordinates \((I,\theta,t)\), \(B=\partial_\theta\), \(K=\partial_t\), and \(\alpha=E(\theta)d\theta+dt\) with \(E>0\) nonconstant and periodic. For any positive periodic \(s(\theta,t)\) that varies with \(t\), put
+\[
+ q=E^{-1}\alpha^2+s^2dt^2,\qquad
+ N=(\sqrt E\,s)^{-1},\qquad g=N^2dI^2+q .
+\]
+Then \(B^\flat=\alpha,\ \operatorname{vol}_g=dt\wedge dI\wedge d\theta,\ i_Ki_B\mu=dI\), and \(d\alpha=0\). The two flux-normal mixed Ricci components both vanish because the \(I\)-tori are totally geodesic. Their area is \(\sqrt E\,s\,d\theta\,dt\) and the \(K\)-loop is nonconstant. For an explicit curved choice take \(s=s(t)>0\) nonconstant. In the orthogonal coordinate \(\chi=t+\int E\,d\theta\) the geometry remains smooth. More directly, if the metric were flat throughout then the totally geodesic torus would be intrinsically flat, and its positive normal lapse would have vanishing intrinsic Hessian by the normal curvature formula for an \(I\)-independent leaf metric. A harmonic function on a compact torus is constant, contradicting the variation of \(N\). Here \(F=\alpha(K)=1\), and \(E,B(E)\) both depend only on \(\theta\). Thus unrestricted torus-area symmetry does not follow from this curvature pair on all regular vacuum shells. Its status on a general rank-two, closed-core, flat Euclidean germ is a separate matter.
