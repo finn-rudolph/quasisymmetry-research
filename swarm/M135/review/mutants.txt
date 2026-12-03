@@ -1,0 +1,33 @@
+== m1
+<                             int64_t ja = i1 + nc * t_ / T_, jb = i1 + nc * (t_ + 1) / T_;
+---
+>                             int64_t ja = i1 + nc * t_ / T_, jb = i1 + nc * (t_ + 1) / T_; if (t_ == T_ - 1 && jb > ja) jb--;
+MUTANT system 1 t4_b100: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 1 t3_b512: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 2 t4_b100: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 2 t3_b512: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 3 t4_b100: status 0, not caught, but its digits are the correct ones: the mutated code is inert on this system
+MUTANT system 3 t3_b512: status 0, not caught, but its digits are the correct ones: the mutated code is inert on this system
+SUMMARY: MUTANT CAUGHT EVERYWHERE
+== m2
+<                             for (int64_t j = i0; j < i; j++) {
+---
+>                             for (int64_t j = i0 + 1; j < i; j++) {
+MUTANT system 1 t4_b100: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 1 t3_b512: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 2 t4_b100: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 2 t3_b512: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 3 t4_b100: status 0, not caught, but its digits are the correct ones: the mutated code is inert on this system
+MUTANT system 3 t3_b512: status 0, not caught, but its digits are the correct ones: the mutated code is inert on this system
+SUMMARY: MUTANT CAUGHT EVERYWHERE
+== m3
+<     for (int64_t e = tptr[c]; e < tptr[c + 1]; e++) {
+---
+>     for (int64_t e = tptr[c] + 1; e < tptr[c + 1]; e++) {
+MUTANT system 1 t4_b100: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 1 t3_b512: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 2 t4_b100: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 2 t3_b512: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 3 t4_b100: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+MUTANT system 3 t3_b512: status 3, caught at step 0 (FAIL the solve mod p is wrong)
+SUMMARY: MUTANT CAUGHT EVERYWHERE

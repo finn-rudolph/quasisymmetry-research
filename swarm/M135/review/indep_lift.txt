@@ -1,0 +1,41 @@
+system 1: READ N=3600 r=3000 r1=1300 r2=1700 p=2147483647 nnz=34392 time 0 | PREDUCE 1300 pivot rows, 3254 entries off the pivots, 15 levels, 3 groups (2 parallel), 0 s | READY
+system 1 t1_b512: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 1, reduce parallel]
+system 1 t2_b3: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 3, threads 2, reduce parallel]
+system 1 t3_b512: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 3, reduce parallel]
+system 1 t4_b1: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 1, threads 4, reduce parallel]
+system 1 t4_b100: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 100, threads 4, reduce parallel]
+system 1 t4_b5000: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 5000, threads 4, reduce parallel]
+system 1 t4_seqred: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 4, reduce sequential]
+system 1 t4_old: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps old, block 512, threads 4, reduce parallel]
+system 1 t7_b64_passive: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 64, threads 7, reduce parallel]
+system 1 t31_b512_passive: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 31, reduce parallel]
+system 1 t4_bound: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 4, reduce parallel]
+system 2: READ N=3200 r=2600 r1=600 r2=2000 p=2147483647 nnz=28046 time 0 | PREDUCE 600 pivot rows, 1504 entries off the pivots, 8 levels, 2 groups (1 parallel), 0 s | READY
+system 2 t1_b512: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 1, reduce parallel]
+system 2 t2_b3: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 3, threads 2, reduce parallel]
+system 2 t3_b512: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 3, reduce parallel]
+system 2 t4_b1: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 1, threads 4, reduce parallel]
+system 2 t4_b100: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 100, threads 4, reduce parallel]
+system 2 t4_b5000: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 5000, threads 4, reduce parallel]
+system 2 t4_seqred: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 4, reduce sequential]
+system 2 t4_old: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps old, block 512, threads 4, reduce parallel]
+system 2 t7_b64_passive: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 64, threads 7, reduce parallel]
+system 2 t31_b512_passive: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 31, reduce parallel]
+system 2 t4_bound: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 4, reduce parallel]
+system 3: READ N=1060 r=900 r1=860 r2=40 p=2147483647 nnz=4850 time 0 | PREDUCE 860 pivot rows, 2196 entries off the pivots, 27 levels, 1 groups (0 parallel), 0 s | READY
+system 3 t1_b512: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 1, reduce parallel]
+system 3 t2_b3: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 3, threads 2, reduce parallel]
+system 3 t3_b512: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 3, reduce parallel]
+system 3 t4_b1: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 1, threads 4, reduce parallel]
+system 3 t4_b100: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 100, threads 4, reduce parallel]
+system 3 t4_b5000: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 5000, threads 4, reduce parallel]
+system 3 t4_seqred: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 4, reduce sequential]
+system 3 t4_old: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps old, block 512, threads 4, reduce parallel]
+system 3 t7_b64_passive: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 64, threads 7, reduce parallel]
+system 3 t31_b512_passive: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 31, reduce parallel]
+system 3 t4_bound: digits of steps 13-21 = flint, residual =, resumed steps 22-28 = flint, residual =, same R True  [sweeps blocked, block 512, threads 4, reduce parallel]
+SUMMARY: ALL AGREE
+
+real	0m59.074s
+user	1m18.764s
+sys	0m4.182s

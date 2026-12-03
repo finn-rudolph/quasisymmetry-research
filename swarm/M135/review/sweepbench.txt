@@ -1,0 +1,6 @@
+PASSIVE old n=16000 threads=4 regions=14976 time=0.104 s (6.9 us per region) hash=3cddc786cb8a7a69
+PASSIVE blocked n=16000 threads=4 regions=0 time=0.031 s (0.0 us per region) hash=3cddc786cb8a7a69
+PASSIVE serial n=16000 threads=4 regions=0 time=0.057 s (0.0 us per region) hash=3cddc786cb8a7a69
+ACTIVE  old n=16000 threads=4 regions=14976 time=0.041 s (2.7 us per region) hash=3cddc786cb8a7a69
+ACTIVE  blocked n=16000 threads=4 regions=0 time=0.031 s (0.0 us per region) hash=3cddc786cb8a7a69
+ACTIVE  serial n=16000 threads=4 regions=0 time=0.062 s (0.0 us per region) hash=3cddc786cb8a7a69
