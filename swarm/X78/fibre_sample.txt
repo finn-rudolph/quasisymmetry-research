@@ -1,0 +1,52 @@
+prime 65521 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+row 0 nterms 76 degree 5 multi (5, 4, 4, 2)
+row 1 nterms 412 degree 11 multi (11, 6, 6, 3)
+row 2 nterms 394 degree 11 multi (11, 6, 6, 3)
+row 3 nterms 232 degree 8 multi (7, 5, 5, 3)
+guard a^4 + 1308*a^3 + 25700*a^2 + 56719*a + 4124
+input fibre_65521_s781337_G_w1.in sha256 e7f1c3b0e2f1d11dab1e8c31a064ab61a84367a469a13cc329207bfc20084a12
+prime 65521 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+row 0 nterms 76 degree 5 multi (5, 4, 4, 2)
+row 1 nterms 412 degree 11 multi (11, 6, 6, 3)
+row 2 nterms 394 degree 11 multi (11, 6, 6, 3)
+row 3 nterms 232 degree 8 multi (7, 5, 5, 3)
+row 4 nterms 686 degree 13 multi (13, 6, 6, 4)
+guard a^4 + 1308*a^3 + 25700*a^2 + 56719*a + 4124
+input fibre_65521_s781337_GP_w1.in sha256 7ef93d428cd7c0572aca8535e34077392b64a75455864504e4e43db524bf89c4
+BASIS (g1, 579 elements); input sha256 e7f1c3b0e2f1d11d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 0.05 GB
+dimension 0 vdim 1226 leading ideal sha256 e4379d3505b951e9081e4721d56691b9855879fe6f1a5c1bfdc76ed6ab7a5c1f
+UNIT (g1, 1 elements); input sha256 7ef93d428cd7c057; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.7 s; peak 0.10 GB
+SOLUTIONS (solve, dimension 0, degree 1226); input sha256 e7f1c3b0e2f1d11d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.8 s; peak 0.05 GB
+dimension 0 degree 1226 sha256 5167f8add1fe5c724fadb5d2dac6c41ff6ffafb04a6c21aac047f1e920d2fa97
+prime 65521 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+guard gcd with w 1
+jacobian gcd with w 1
+psi_numerator gcd with w 1
+psi_denominator gcd with w 1
+p 65521 scheme length 1226 distinct smooth points with Psi nonzero 1226 solve_sha256 5167f8add1fe5c724fadb5d2dac6c41ff6ffafb04a6c21aac047f1e920d2fa97
+prime 65537 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+row 0 nterms 76 degree 5 multi (5, 4, 4, 2)
+row 1 nterms 412 degree 11 multi (11, 6, 6, 3)
+row 2 nterms 394 degree 11 multi (11, 6, 6, 3)
+row 3 nterms 232 degree 8 multi (7, 5, 5, 3)
+guard a^4 + 1308*a^3 + 25700*a^2 + 47615*a + 23964
+input fibre_65537_s781337_G_w1.in sha256 cd1a4685e1979460a94a8e645891288e6bb36bee607f667476173ec011c23ab6
+prime 65537 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+row 0 nterms 76 degree 5 multi (5, 4, 4, 2)
+row 1 nterms 412 degree 11 multi (11, 6, 6, 3)
+row 2 nterms 394 degree 11 multi (11, 6, 6, 3)
+row 3 nterms 232 degree 8 multi (7, 5, 5, 3)
+row 4 nterms 686 degree 13 multi (13, 6, 6, 4)
+guard a^4 + 1308*a^3 + 25700*a^2 + 47615*a + 23964
+input fibre_65537_s781337_GP_w1.in sha256 86f00f79674e36f1fd885cccd4f620e8cfcfb44dfb5dfe6e7e094b3ffc60c1a7
+BASIS (g1, 579 elements); input sha256 cd1a4685e1979460; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.7 s; peak 0.05 GB
+dimension 0 vdim 1226 leading ideal sha256 72161f6a43750df58bbddec638597f14ffced91efa770340e091116b1b73ae9d
+UNIT (g1, 1 elements); input sha256 86f00f79674e36f1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.8 s; peak 0.10 GB
+SOLUTIONS (solve, dimension 0, degree 1226); input sha256 cd1a4685e1979460; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.8 s; peak 0.05 GB
+dimension 0 degree 1226 sha256 9299bc5bfeb86fca5d443cc7bb79d20f426081834da162cc0febfbca6c09b28a
+prime 65537 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+guard gcd with w 1
+jacobian gcd with w 1
+psi_numerator gcd with w 1
+psi_denominator gcd with w 1
+p 65537 scheme length 1226 distinct smooth points with Psi nonzero 1226 solve_sha256 9299bc5bfeb86fca5d443cc7bb79d20f426081834da162cc0febfbca6c09b28a

@@ -1,0 +1,5 @@
+OK; script sha256 62005ea8799e06f8; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB
+syzygy evaluations (10, 11) rank 9 rows ['H30', 'H31', 'H32', 'H33', 'W30', 'W31', 'H40', 'H41', 'H42', 'H43', 'H44']
+Independent variable r=d/c; the first row of the evaluated rational syzygy space has nonzero entries
+[('H30', '1'), ('H43', '16*r**2 - 16'), ('H44', '-32*r**2/3 + 64*r/9 - 32/3')]
+The complete first obstruction is -1/6*c^2 over Q(c,d), with every profile and the center symbolic.

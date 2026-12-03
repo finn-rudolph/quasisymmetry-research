@@ -1,0 +1,16 @@
+H50 weight 13 terms 78
+H51 weight 13 terms 74
+H52 weight 13 terms 74
+H53 weight 13 terms 60
+H54 weight 13 terms 76
+H55 weight 13 terms 76
+W40 weight 12 terms 62
+W41 weight 12 terms 63
+W42 weight 12 terms 52
+OK; script sha256 2dbd3684f9288be1; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.22 GB {'size': '0', 'verify': '0'}
+NF 1 0
+NF 2 0
+lift matrix nonzero entries 8 characters 4987
+L first defect (-6*g + x)*(r + 1)*(17*r**4 + 58*r**3 + 75*r**2 + 47*r + 12)/(131072*g**5*r**3)
+M first defect -(-6*g + x)*(r + 1)*(1514*r**3 + 3765*r**2 + 3195*r + 918)/(65536*g**4*r**2)
+Sigma first defect -(-6*g + x)*(r + 1)*(-17*b*r**4 - 58*b*r**3 - 75*b*r**2 - 47*b*r - 12*b - 3028*g*hF*r**4 - 7530*g*hF*r**3 - 6390*g*hF*r**2 - 1836*g*hF*r + 3028*g*r**4*x**2 + 7530*g*r**3*x**2 + 6390*g*r**2*x**2 + 1836*g*r*x**2)/(131072*g**5*r**3)

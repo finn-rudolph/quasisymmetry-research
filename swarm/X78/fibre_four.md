@@ -45,3 +45,11 @@ Generate the raw level-six file with swarm/X78/brief/export_L6.py if it is absen
     swarm/X78/fibre_etale.py --prime p
 
 Running swarm/X78/fibre_point.py --prime 65521 selects the root of smallest field degree with the displayed direct four-variable certificate. The log is fibre_four.txt.
+
+## Seeded lower and position values
+
+A second pair of computations uses Python's Random(781337) seeded separately for each prime and draws ten integers uniformly via randrange(2,1001). The first seven are the lower values $(230,528,501,938,662,765,346)$ in the order above. The last three give $(t,c,d)=(654,22,329)$. The input rational integers are identical across primes.
+
+At both 65521 and 65537 the complete guarded finite-field $G$ fibre again has length 1226. Its separating $e$ eliminant has degree 1226 and is squarefree. Direct substitution shows $G=0$ and invertibility of the velocity Jacobian, guard, and both parts of $\Psi$ everywhere in the quotient. The reduced fibre with $\Psi$ adjoined is empty. The Hensel argument therefore gives at least 1226 separated smooth characteristic-zero points with $\Psi\ne0$ for this second exact rational specialization as well.
+
+Use --seed 781337 on fibre_ideal.py and fibre_etale.py and replace the input file prefix fibre_p_ by fibre_p_s781337_ in the solver commands. The two-prime transcript and SHA-256 identities are in fibre_sample.txt.

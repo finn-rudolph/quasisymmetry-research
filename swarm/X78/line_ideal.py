@@ -135,7 +135,7 @@ def det(mat,R):
         ans+=term
     return ans.reduced()
 
-def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5)):
+def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=False):
     (t,c,d),R,ts,i=poly_orbit(p,kind,seed,lower=lower,anchor=anchor)
     zero=R.constant(0);one=R.constant(1);a=R.poly(R.r.gen(0));b=a+t
     h=lower[0];Da=h-a*a-2*t*c;Db=h-b*b+2*t*d
@@ -215,6 +215,30 @@ def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5)):
             outer3=a1*(second[3]-4*b1*ba+a1*first[3]-3*db1*(val[3]-val[2])-3*b1*(first[3]-first[2]))-da1*ba
             equations['Nu']=clean(outer1)
             equations['Nv']=clean(outer3)
+            if audit:
+                from proj6_point import evaluate
+                coords=[37,43,47,53,59]
+                def at(f):
+                    value=int(f.n(*coords))
+                    for base,e0 in zip(R.bases,f.ex):
+                        value=value*pow(int(base(*coords)),e0,p)%p
+                    return value
+                tv,cv,dv=map(at,(t,c,d))
+                aa,uu,vv,ee=coords[:4]
+                jraw=ee*cv*dv*pow(i,-1,p)%p
+                ans=evaluate([tv,cv,dv,aa,uu,vv,jraw],lower,p)
+                up=[at(xi),*[at(nums[k])*pow(at(den),-1,p)%p for k in rt.NEW_W],at(hnum)*pow(at(den),-1,p)%p]
+                assert up==[int(v0[0]) for v0 in ans[1]]
+                rr=[int(y[0]) for y in ans[5]]
+                scale=pow(at(den),top,p)
+                nr=lambda j: 2*i*pow(tv,-j,p)*pow(factorial(j)*factorial(4-j),-1,p)%p
+                middle=rr[0]*pow(nr(2),-1,p)%p
+                refs=[middle,at(b1)*(2*rr[1]*pow(nr(1),-1,p)-3*at(a1)*middle)%p,
+                      at(a1)*(2*rr[2]*pow(nr(3),-1,p)+3*at(b1)*middle)%p]
+                observed=[at(z)*pow(scale,-1,p)%p for z in (P,outer1,outer3)]
+                assert refs==observed,(refs,observed)
+                print('raw Bishop independent evaluation',coords,'positions',tv,cv,dv,
+                      'middle and outer values',refs,'all identities checked',flush=True)
     return R.r,equations,guard, (t,c,d)
 
 def primitive(f,guard,p):
@@ -230,6 +254,7 @@ def main():
     ap.add_argument('--kind',choices=['product','coordinate','pencil','line'],default='product')
     ap.add_argument('--seed',type=int,default=7802)
     ap.add_argument('--profile-seed',type=int)
+    ap.add_argument('--audit',action='store_true')
     ap.add_argument('--extra',default='Psi,X2');ap.add_argument('--weight',type=int,default=1)
     a=ap.parse_args();extra=[x for x in a.extra.split(',') if x]
     more=bool({'Nu','Nv'} & set(extra))
@@ -238,7 +263,7 @@ def main():
         rng=random.Random(a.profile_seed)
         lower=tuple(rng.randrange(1,65000) for _ in range(7))
         anchor=tuple(rng.randrange(1,65000) for _ in range(3))
-    R,eq,guard,pos=make(a.prime,a.kind,a.seed,'Psi' in extra or more,more,lower,anchor)
+    R,eq,guard,pos=make(a.prime,a.kind,a.seed,'Psi' in extra or more,more,lower,anchor,a.audit)
     names=['X','U','V','L',*extra]
     print('p',a.prime,'kind',a.kind,'seed',a.seed,'positions',[(str(f.n),f.ex) for f in pos],
           'roots encoded in guard',guard,'profile seed',a.profile_seed,'params',lower,'anchor',anchor,flush=True)

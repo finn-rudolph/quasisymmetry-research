@@ -1,0 +1,32 @@
+stationary 1 2 shift and raw leading equations
+C3 2 -(4*hFF + 4*omF + 8*omG - 27)/4
+H30 2 -(96*hFF*omG + 108*hFF + 32*hFFF + 96*lFF + 256*lFG + 96*lGG + 32*omF*omG + 324*omF + 96*omG**2 + 432*omG - 1359)/24
+H31 3 (4*hFF + 4*omF + 8*omG - 27)/2
+H32 2 (4*hFF + 4*omF + 8*omG - 27)/8
+H40 2 -(3072*hFF*lFG + 1536*hFF*lGG + 1536*hFF*omG**2 + 8640*hFF*omG + 2700*hFF + 1024*hFFF*omG + 1728*hFFF + 256*hFFFF + 1024*lFF*omG + 12096*lFF + 1024*lFG*omF + 6656*lFG*omG + 27648*lFG + 768*lGG*omF + 3072*lGG*omG + 12096*lGG + 1536*mFFF + 5120*mFFG + 3840*mFGG + 1024*mGGG + 256*omF*omG**2 + 5184*omF*omG + 19404*omF + 1024*omG**3 + 12096*omG**2 + 18216*omG - 57645)/384
+H41 3 (96*hFF*omG + 132*hFF + 32*hFFF + 96*lFF + 256*lFG + 96*lGG + 32*omF*omG + 348*omF + 96*omG**2 + 480*omG - 1521)/16
+H42 2 (96*hFF*omG + 132*hFF + 32*hFFF + 96*lFF + 256*lFG + 96*lGG + 32*omF*omG + 348*omF + 96*omG**2 + 480*omG - 1521)/64
+H43 3 -7*(4*hFF + 4*omF + 8*omG - 27)/48
+H44 2 -(4*hFF + 4*omF + 8*omG - 27)/128
+indicial 4x2 [[0, -(r - 3)*(2*r - 3)/2], [-3*(2*r - 3)/4, r*(2*r - 3)/2], [-3*(30*r - 53)/16, 15*r*(2*r - 3)/8], [-3*(2*r - 3)**2/4, r*(2*r - 3)*(4*r - 7)/4]] minor gcd (2*r - 3)/2
+stationary 4 2 shift and raw leading equations
+C3 2 -hFF - omF - 2*omG
+H30 2 -4*(3*hFF*omG + hFFF + 3*lFF + 8*lFG + 3*lGG + omF*omG + 3*omG**2)/3
+H31 3 4*(hFF + omF + 2*omG)
+H32 2 2*(hFF + omF + 2*omG)
+H40 2 -2*(12*hFF*lFG + 6*hFF*lGG + 6*hFF*omG**2 + 4*hFFF*omG + hFFFF + 4*lFF*omG + 4*lFG*omF + 26*lFG*omG + 3*lGG*omF + 12*lGG*omG + 6*mFFF + 20*mFFG + 15*mFGG + 4*mGGG + omF*omG**2 + 4*omG**3)/3
+H41 3 4*(3*hFF*omG + hFFF + 3*lFF + 8*lFG + 3*lGG + omF*omG + 3*omG**2)
+H42 2 2*(3*hFF*omG + hFFF + 3*lFF + 8*lFG + 3*lGG + omF*omG + 3*omG**2)
+H43 3 -14*(hFF + omF + 2*omG)/3
+H44 2 -(hFF + omF + 2*omG)/2
+indicial 4x2 [[3*(r - 3)/2, -(r - 3)*(2*r - 3)], [-3*(3*r - 1), r*(7*r - 9)], [63*(3*r - 1)/4, -21*r*(7*r - 9)/4], [-3*(3*r - 1)*(7*r - 12)/2, r*(2*r - 3)*(11*r - 17)]] minor gcd (r - 2)*(5*r - 3)/5
+stationary 4 4/3 shift and raw leading equations
+C3 2 -hFF - omF - 2*omG + 3
+H30 2 -4*(3*hFF*omG + hFFF + 3*lFF + 8*lFG + 3*lGG + omF*omG + 3*omF + 3*omG**2 + 3*omG - 3)/3
+H32 2 2*(hFF + omF + 2*omG - 3)
+H40 2 -2*(12*hFF*lFG + 6*hFF*lGG + 6*hFF*omG**2 + 6*hFF*omG + 4*hFFF*omG + hFFFF + 4*lFF*omG + 12*lFF + 4*lFG*omF + 26*lFG*omG + 24*lFG + 3*lGG*omF + 12*lGG*omG + 12*lGG + 6*mFFF + 20*mFFG + 15*mFGG + 4*mGGG + omF*omG**2 + 6*omF*omG + 3*omF + 4*omG**3 + 12*omG**2)/3
+H41 3 8*(hFF + omF + 2*omG - 3)/3
+H42 2 2*(3*hFF*omG + hFFF + 3*lFF + 8*lFG + 3*lGG + omF*omG + 3*omF + 3*omG**2 + 3*omG - 3)
+H43 3 -4*(hFF + omF + 2*omG - 3)/9
+H44 2 -(hFF + omF + 2*omG - 3)/2
+indicial 4x2 [[(2*r - 9)/2, -(2*r - 9)*(4*r - 5)/9], [-3*(2*r + 1), 2*(14*r**2 - 11*r + 6)/9], [63*(2*r + 1)/4, -(294*r**2 - 247*r + 142)/18], [-(2*r + 1)*(7*r + 2), 2*(4*r - 1)*(22*r**2 - 5*r + 10)/27]] minor gcd 1

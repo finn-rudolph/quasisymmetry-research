@@ -1,0 +1,5 @@
+compatibility (B - 4)*(L - 2)*(2*B**2*L + B**2 - 14*B*L + 7*B + 6*L - 8)/2 coefficient gcd 1
+stationary three rows [-(L - 2)*(B - 9*L + 8)/4, (L - 2)*(2*B**2*L + 12*B**2 - 122*B*L + 69*B + 267*L - 216)/16, (L - 2)*(4*B**2*L - 5*B**2 - 44*B*L**2 + 104*B*L - 62*B - 4*L**2 + 12*L - 8)/4]
+after excluding L=2 [1]
+survivor L=2,P=1; C3= -(9*B + 4*hFF + 4*omF + 8*omG - 36)/4
+EXIT 0

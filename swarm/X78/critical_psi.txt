@@ -1,0 +1,13 @@
+H50 weight 13 terms 309
+H51 weight 13 terms 292
+H52 weight 13 terms 305
+H53 weight 13 terms 274
+H54 weight 13 terms 307
+H55 weight 13 terms 280
+W40 weight 12 terms 219
+W41 weight 12 terms 220
+W42 weight 12 terms 195
+Psi layer sizes [430, 1797, 5523] leading pulled back to the full g-family 0
+at the g=d-c center, through first order [(0, []), (-9/2048, [(x^2 - hF, 1), (C, 1), (C^4*d*x + 2*C^4*x^2*omF - 8*C^4*x^2 + 4*C^4*x*hF*omG - 10*C^4*hF + 2*C^4*hFF + 2*C^3*D*x^2*omF - 8*C^3*D*x^2 + 4*C^3*D*x*hF*omG - 10*C^3*D*hF + 2*C^3*D*hFF + C^3*x + 2*C^2*D^2*x^2*omF - 8*C^2*D^2*x^2 + 4*C^2*D^2*x*hF*omG - 10*C^2*D^2*hF + 2*C^2*D^2*hFF + C^2*D*x + 2*C*D^3*x^2*omF - 8*C*D^3*x^2 + 4*C*D^3*x*hF*omG - 10*C*D^3*hF + 2*C*D^3*hFF + C*D^2*x + 2*D^4*x^2*omF - 8*D^4*x^2 + 4*D^4*x*hF*omG - 10*D^4*hF + 2*D^4*hFF + D^3*x, 1)])]
+center layer 2 terms 347 factors [(347, '2304*c^2*D^4*x^3 - 2304*c^2*D^4*x*hF + 4608*c*D^4*x^4*omF - 16704*c*D^4*x^4 + 9216*c*D^4*x^3*hF*omG - 4608*c*D^4*x^2*hF*omF - 8640*c*D^4*x^2*hF + 4608*c*D^4*x^2*hFF - 9216*c*D^4*x*hF^2*omG + 25344*c*D', 1)]
+leading linear displacement at center ['(9/1024, [(x^2 - hF, 1), (C, 1), (C^4 + C^3*D + C^2*D^2 + C*D^3 + D^4, 1)])', '(9/1024, [(x^2 - hF, 1), (C, 1), (C^4 + C^3*D + C^2*D^2 + C*D^3 + D^4, 1)])', '(9/128, [(x^2 - hF, 1), (C^5*d - D^4, 1)])']

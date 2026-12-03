@@ -153,6 +153,19 @@ def evaluate(point,constants,p):
     quartic,A6=recover(Ws,sel,U)
     h5=scalar(H,'hFFFFF',U,quartic)
     psi=resid(Ws[1],1,U,quartic)
+    # Evaluate the tensor formula independently without using any recovered N.
+    K,Kb,gg,gb=x[:4]
+    a0=gg*pow(K,-1,p)%p;b0=gb*pow(Kb,-1,p)%p
+    da=(int(Y['g0'][1,0])-a0*int(Y['K0'][1,0]))*pow(K,-1,p)%p
+    db=(int(Y['gb0'][1,0])-b0*int(Y['Kb0'][1,0]))*pow(Kb,-1,p)%p
+    delta_inv=pow((b0-a0)%p,-1,p)
+    w0=2*rt.IU*(K*gb-Kb*gg)%p
+    scales=[w0*pow(K,4-i,p)*pow(Kb,i,p)*pow(math.factorial(i)*math.factorial(4-i),-1,p)%p for i in (1,2,3)]
+    P1,P2,P3=[int(w[None][0,0])*pow(co,-1,p)%p for w,co in zip(Ws,scales)]
+    dlog=2*(int(Y['K0'][1,0])*pow(K,-1,p)+int(Y['Kb0'][1,0])*pow(Kb,-1,p))
+    DP2=(int(Ws[1][None][1,0])*pow(scales[1],-1,p)-dlog*P2)%p
+    tensor_psi=scales[1]*(DP2-2*delta_inv*(da*(P3-P2)+db*(P2-P1)))%p
+    assert tensor_psi==int(psi[0]),(tensor_psi,int(psi[0]))
     outer=[resid(Ws[k],2,U,quartic) for k in (0,2)]
     dh_frozen=resid(H,1,['hFFFFF',*U],[h5,*quartic])
     newrows=[psi,*outer,dh_frozen]
@@ -197,6 +210,10 @@ def verify(p,constants,point,expected):
     gradall=gradG+[chart_gradient(z,x) for z in newrows]
     print('witness',p,point,'fixed named profile',constants,'upper',expected,'actual G',[int(z[0]) for z in trueG],flush=True)
     assert not any(raw5)
+    r3=int(newrows[0][0])*pow(6*rt.IU*x[0],-1,p)%p
+    r4=x[1]*r3*pow(2*x[0],-1,p)%p
+    r5=x[1]*r4*pow(5*x[0],-1,p)%p
+    assert raw6==[0,0,0,0,0,0,r3,r4,r5],raw6
     print('all undifferentiated level-five rows',raw5,'level-six W13 W22 W31 H05 H14 H23 H32 H41 H50',raw6)
     print('quartic',[int(z[0]) for z in N],'h5',int(h5[0]),'Psi, W13[2], W31[2], H23[1]',[int(z[0]) for z in newrows],'DN,Dh5',D6)
     print('fixed-delta G Jacobian',gradG,'minor',first_minor(gradG,4),'actual G minor',first_minor(gradtrue,4))

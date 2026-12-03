@@ -1,0 +1,2 @@
+OK; script sha256 0e674326024374da; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.09 GB
+{'dim': '-1', 'size': '1'} ['BASIS 1']

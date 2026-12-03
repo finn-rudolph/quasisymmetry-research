@@ -24,7 +24,7 @@ def main():
                         threads=args.threads,verbose=2,max_rss_gb=args.memory,log_path=output.with_suffix('.log'))
     print(r.summary(),flush=True)
     if not r.answer.ok:
-        print(r.log_tail[-850:],flush=True)
+        print(r.stderr_tail[-850:],flush=True)
         raise SystemExit(3)
     if args.unit:
         if not r.answer.is_unit: raise SystemExit('rerun with exact linear algebra to read the nonunit answer')
