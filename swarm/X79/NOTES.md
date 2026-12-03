@@ -1,0 +1,3 @@
+STATUS 14:41 | now: reducing the full axis Jacobian and testing exact uniform certificates | since last: read brief and baseline evidence | next: solve for the parameter drop locus, then move exceptional axis data off the axis
+
+The noninteractive lane starts with the primary question E_all intersect T. I am using an exact sparse polynomial approach on the full positive Solov'ev shape family as a baseline, alongside analytic reductions of the general full Jacobian, the round stratum and the strain equations. A characteristic-zero all-parameter result would cover irrational and isolated shapes that a scan of F_p misses. All work is internally checked until refereed. No cluster requests. No inbox at startup.
