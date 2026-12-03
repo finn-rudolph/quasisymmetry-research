@@ -1,0 +1,13 @@
+swarm/X79/scratch/round_compact_40009.in: sha256 e216cde81c9a15c6f3272beda4dceb0ffc2b668470622cbf791168ee95746262
+unknowns (weight as written) K:1 s:1; parameters ['a', 'mu', 'b']; guards zg0 (row 10, weight 4); median unknown weight 1; lambda* = 5 (K = 5)
+settings: -g 1, -l 44, -m none, 2 threads, timeout 8 s, cap 1.6 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (a, mu, b) = (1281 + 12968 t, 14918 + 25627 t, 21669 + 442 t): 11 equations, 4 variables
+  L0  k=1  g=1   UNIT       wall     0.0  cpu      0.0    0.02 GB  deg 20  zero 391     rounds 42     largest 2386 x 2447 (deg 20)
+  L0  k=1  g=4   UNIT       wall     0.0  cpu      0.0    0.02 GB  deg 20  zero 329     rounds 61     largest 1406 x 1467 (deg 20)
+  L0  k=1  g=16  UNIT       wall     0.0  cpu      0.0    0.02 GB  deg 23  zero 234     rounds 35     largest 733 x 807 (deg 20)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1          0.0   largest 2386 x 2447
+  k=1  g=4          0.0   largest 1406 x 1467
+  k=1  g=16         0.0   largest 733 x 807
+VERDICT: WEIGHTED g = 4: within 1.00x of g = 1 (the default holds)
+(a line gives the sign, not the size: K70; 0 s in all; files in swarm/X79/scratch/compact_cal)

@@ -98,3 +98,11 @@ degree eight (X18 stage nine after the finite lift). A member with a persistent
 low-order obstruction may still have a full Jacobian of deficient rank at that
 centre. This is the reason a computation of these two high-tail orders by itself
 does not classify E_all.
+
+## Every stage at a round axis has excess nullity
+
+For any round member of T, at its magnetic axis and for every L≥7,
+
+    dim ker J_L(axis) ≥ 5L+15.
+
+Set n=L−1 and m=n−2≥4. The complete second-obstruction calculation at t=0 gives two independent real degree-m initial terms with all lower terms zero and lifts through degree n. The degree-(n−1) once-prolongable initials independently give five further directions and the top symbols give n+4. The direct sum of these successive graded dimensions lower-bounds the kernel of projection of V_n to its three-jet by 2+5+n+4=n+11. The six affine Killing fields have independent three-jets, hence dim V_n≥n+17. The finite lift adds 4L−1, giving the assertion. This extends the axis-only rank drop at stage nine to all potentially regular stages. Stage growth at a fixed round axis cannot repair the two missing directions even on a regular tokamak.

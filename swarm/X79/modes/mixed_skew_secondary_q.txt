@@ -1,0 +1,33 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+all original strain cross-derivative, divergence, and GS slots: PASS
+boundary units ['g', 't', '8*t^2*g + 8*t^2 - 24*t*g + t + 8*g^2 + 8*g']
+boundary gcd 0 1 (0, 0, 13, 0)
+boundary gcd 0 2 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 0 3 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 0 4 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 0 5 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 0 6 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 0 7 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 1 2 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 1 3 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 1 4 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 1 5 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 1 6 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 1 7 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 2 3 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 2 4 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 2 5 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 2 6 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 2 7 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 3 4 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 3 5 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 3 6 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 3 7 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 4 5 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 4 6 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 4 7 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 5 6 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 5 7 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+boundary gcd 6 7 (1/16, [(16*g^2 - 10*g - 1, 1), (g + 1, 2)])
+OK; script sha256 3144d5960f1e8a6a; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB
+PASS full boundary on the real domain g>0

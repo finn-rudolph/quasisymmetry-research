@@ -1,0 +1,7 @@
+minor 0 ([13, 13, 25], 1201) seconds 0.71
+minor 1 ([15, 15, 27], 1596) seconds 0.76
+minor 2 ([14, 14, 28], 1575) seconds 0.79
+minor 3 ([16, 16, 30], 2054) seconds 0.84
+resultant 0 1 ([0, 195, 420], 46187) seconds 2.66
+resultant 0 2 ([0, 182, 421], 45159) seconds 4.19
+resultant 0 3 ([0, 208, 459], 54631) seconds 6.37

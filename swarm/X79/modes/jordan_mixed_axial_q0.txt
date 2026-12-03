@@ -1,0 +1,9 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+5 real 0 64 8
+6 real 0 129 11
+6 gs 2 107 10
+7 real 4 179 12
+7 real 0 231 14
+7 gs 2 205 13
+FAILED (timeout after 8 s (killed)); script sha256 255be581e9131d03; Singular 4.4.1 /usr/bin/Singular; 8.0 s; peak 0.04 GB
+UNFINISHED: no basis returned ()

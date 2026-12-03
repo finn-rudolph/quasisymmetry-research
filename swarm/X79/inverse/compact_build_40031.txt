@@ -1,0 +1,11 @@
+degree 3 rows []
+degree 4 rows [(9, 4, 1)]
+degree 5 rows []
+degree 6 rows [(107, 8, 2)]
+degree 7 rows [(432, 14, 4), (399, 13, 4)]
+degree 8 rows [(872, 16, 5), (935, 17, 5), (871, 16, 5)]
+degree 9 rows [(1834, 20, 6), (1721, 19, 6), (1834, 20, 6), (1721, 19, 6)]
+even chart variables ['J', 'v', 'K', 's', 't', 'g'] degrees and terms [(3, 9), (6, 107), (9, 432), (9, 399), (11, 872), (11, 935), (11, 871), (13, 1834), (13, 1721), (13, 1834), (13, 1721)]
+compact chart variables ['K', 's', 'a', 'mu', 'b'] degrees and terms [(11, 82), (16, 215), (16, 217), (20, 465), (20, 466), (20, 465), (24, 882), (24, 878), (24, 882), (24, 878)]
+input bdef5bd5772c8a745366d8ddefb0d3d11fef65662eb6af78f0b4e38401e489fa 101074 bytes
+PASS: generated the h!=0 real chart

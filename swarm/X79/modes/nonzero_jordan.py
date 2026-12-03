@@ -184,7 +184,7 @@ def update(m, W, fields, S, V, u, wr, wi, d, extra, mixed):
     return W+top,fields,rows
 
 
-def build(n,cast,d,u,wr,wi,extra,mixed):
+def build(n,cast,d,u,wr,wi,extra,mixed,auto_s=False):
     Poly.scalar=staticmethod(cast)
     Poly.degree=n
     W=mon(d/2,2)+mon(d/2,0,2)
@@ -193,6 +193,13 @@ def build(n,cast,d,u,wr,wi,extra,mixed):
     out=[]
     for m in range(3,n+1):
         Poly.degree=m
+        if auto_s and m==4:
+            scores=[]
+            for trial in [cast(0),cast(1)]:
+                _,_,trial_rows=update(m,W,fields,list(S),list(V),u,wr,wi,d,
+                                      [extra[0],extra[1],trial],True)
+                scores.append(next((v for _,label,j,v in trial_rows if label=="real" and j==0),cast(0)))
+            extra=[extra[0],extra[1],-scores[0]/(scores[1]-scores[0])]
         W,fields,rows=update(m,W,fields,S,V,u,wr,wi,d,extra,mixed)
         out.extend(rows)
     return W,fields,S,V,out
@@ -227,6 +234,7 @@ def main():
     par.add_argument("--p",type=int,default=0)
     for key in ["d","u","r","t"]: par.add_argument("--"+key,type=Q)
     par.add_argument("--std",action="store_true")
+    par.add_argument("--low",action="store_true",help="print the first three universal equations")
     par.add_argument("--secs",type=int,default=8)
     opts=par.parse_args(); mixed=opts.chart=="mixed"
     names=(["r","t","d","j","h","s"] if mixed else ["u","r","d","v","s"])
@@ -265,16 +273,18 @@ def main():
         assert val.f.subs(poly_point)==basic(ref.get((m,l,j),0)/scale)
         polys.append(val.f)
         print(m,l,j,len(val.f),int(val.f.total_degree()),flush=True)
+        if opts.low and m<=4: print(val.f.factor(),flush=True)
     if opts.std:
         from qslib import singular
         guard=V[0].f
         for i,_ in Local.units: guard*=roots[i]
-        ss=singular.ring(opts.p,names+["inv"],name="coeffs")+singular.ideal(polys)
+        ss=singular.ring(opts.p,names+["inv"],name="jring")+singular.ideal(polys)
         if circle: ss+="I=I,"+singular.poly(circle)+";"
         ss+="I=I,inv*("+singular.poly(guard)+")-1; ideal G=std(I);"+singular.emit("G","G")
         ans=singular.run(ss,timeout=opts.secs,max_rss_gb=1.5)
         print(ans.summary(),flush=True)
-        if not ans.ok: print('UNFINISHED: no basis returned');raise SystemExit(3)
+        if not ans.ok:
+            print('UNFINISHED: no basis returned',str(ans.error_lines[:3])[:400]);raise SystemExit(3)
         print('basis',ans.value('G'),flush=True)
     print('PASS',flush=True)
 

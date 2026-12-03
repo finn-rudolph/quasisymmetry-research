@@ -1,0 +1,14 @@
+direct original Jordan equations and GS: PASS, through 4
+3 real 1 4 3
+4 real 1 45 8
+4 real 0 43 7
+5 real 3 136 12
+5 real 1 188 12
+5 real 0 219 12
+6 real 3 481 16
+6 real 1 561 16
+6 real 0 632 16
+6 gs 3 250 14
+6 gs 2 461 15
+FAILED (timeout after 4 s (killed)); script sha256 e18a8da5ca102295; Singular 4.4.1 /usr/bin/Singular; 4.0 s; peak 0.05 GB
+UNFINISHED: no basis returned ()

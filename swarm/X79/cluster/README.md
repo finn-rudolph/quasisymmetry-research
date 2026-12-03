@@ -87,3 +87,16 @@ this elimination to characteristic zero requires a certificate. An apparent nonu
 has no evidentiary value until the command is rerun with `--exact` for -l 2.
 A cutoff gives no result. Over characteristic zero the branch is already excluded
 for all lower mode and profile data on a nonempty Zariski-open set of Hessians.
+
+## ROR1, ROR2. Round rotational angular Jordan, remaining nonzero off-diagonal strain
+
+Run each from the repository root on 24 cores, 128 GB, 8 hours.
+
+```
+python swarm/X79/inverse/rotation_parity.py --compact --solve --p 40009 --n 9 --weight 4 --threads 24 --memory 116 --seconds 25200
+python swarm/X79/inverse/rotation_parity.py --compact --solve --p 40031 --n 9 --weight 4 --threads 24 --memory 116 --seconds 25200
+```
+
+The driver writes the input via qslib and calls msolve `-g 1 -l 44` for unit detection. SHA-256 is e216cde81c9a15c6f3272beda4dceb0ffc2b668470622cbf791168ee95746262 (40009), bdef5bd5772c8a745366d8ddefb0d3d11fef65662eb6af78f0b4e38401e489fa (40031). The ten equations in five parameters cover the entire h≠0 round rotational Jordan chart, including unknown Hessian strength, both free profiles and all admissible Cauchy data. The guard is μ a b(1−b)(−a−2μ(1−a)²). See `inverse/rotation_round.md` for equivalence, proof of the complementary h=0 branch over Q, and the exact proper (h,g) locus already known in this chart.
+
+Calibration via `swarm/sw run X79 -m qslib.calibrate swarm/X79/scratch/round_compact_40009.in --par a,mu,b --guards 1,4,16 --threads 2 --mode g1 --linalg 44 --timeout 8 --cap 1.6` gave unit at all weights in under a tenth of a second, with no clear time winner; keep its selected weight 4. The full 2-thread 10-second smoke reached 0.49 GB at degree 17 and timed out without a basis (`inverse/compact_cal.txt`, `inverse/compact_smoke.txt`). A dual-prime unit is a CLAIM for this branch, requiring a rational certificate. A reported nonunit must be rerun with `--exact` for `-g 1 -l 2` before it is interpreted; retain any finite nonunit factors for exact and real lifting. A cutoff is no result.

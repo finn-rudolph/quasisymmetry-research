@@ -3,9 +3,10 @@
 **Written characteristic-zero proof with an exact finite calculation, internally
 checked.** A non-Killing analytic or formal angular mode whose angular
 derivative is a pure axial translation at a tilted elliptic magnetic axis
-requires the vanishing of a nonzero polynomial in the three normalized
-Hessian parameters. This holds with every higher flux jet, profile jet and
-mode coefficient free. There is also a nontrivial necessary condition on the
+requires its three normalized Hessian parameters to lie in an algebraic set
+of dimension at most one. Equivalently, the Hessian obstruction has
+codimension at least two, even with every higher flux jet, profile jet
+and mode coefficient free. There is also a nontrivial necessary condition on the
 three lower profile/mode coefficients for *each* tilted elliptic Hessian.
 An exact six-variable elimination at all Hessians remains open.
 
@@ -193,5 +194,71 @@ nonzero strength g** is excluded, uniformly in higher Cauchy and profile
 data. In fact every codimension-one component of the maximal-minor
 locus other than g=0 is a cylinder over a shape curve. All its remaining
 components have dimension at most one and their projection is contained
-in finitely many curves or points of the shape plane. This leaves room
-for special shape curves and does not establish codimension two.
+in finitely many curves or points of the shape plane. The next step excludes the remaining divisorial components.
+
+## Codimension at least two for the tilted Hessian
+
+Write D(ell,t,g) for the particular maximal minor with matched order 48
+and uniform actual order at least 49 from the preceding section. Let
+C(ell,t)=[g^49]D. Multiplying D by a fixed nonzero integer to clear row
+denominators has no effect here. Those integer factors are all units modulo
+40009. We know C(3,1) is a unit modulo the prime.
+
+We certify C has bidegree (9,59) and total degree 62. In the dual-scaled
+matrix A(g) with D=g^48 det(A), write A₀=A(0), A₁=A′(0). Then C is the
+linear coefficient of det(A₀+gA₁). For each allowed position of the single
+A₁ entry in a term of that coefficient, bound the remaining degree in ell
+by a maximum-weight matching on the complementary minor of A₀. Doing the
+same for t bounds the bidegree by (27,79). The computation reconstructs
+the degree from the entire integer grid 0≤ell≤27, 0≤t≤79. At each grid
+point where A₀ has rank below 68 the derivative vanishes. At rank 68,
+let u generate the right nullspace and choose any u_j≠0. The derivative
+equals det(A₀ with its j-th column replaced by A₁u)/u_j. Indeed the
+adjugate equals u times a row, and Jacobi's determinant formula gives
+the claim. Both nullspace and determinants use exact integer arithmetic
+after the constant row clearings. The two sets of finite differences
+on the grid give the tensor-product binomial-basis coefficients of C.
+Distinct degree-maximum basis monomials have distinct highest monomials
+in the ordinary basis. The reported bidegree and total degree therefore
+have their ordinary polynomial meanings. On (ell,t)=(3+2x,1+3x) the
+modular univariate degree of C is also 62. The check at x=0 compares C
+to the coefficient of the independently interpolated original determinant,
+including its row-clearing units. See `endpoint_shape.py` and
+`shape_exact.txt`.
+
+Now suppose that a nonconstant irreducible polynomial P divides all
+maximal minors, with P different from the guard g. The preceding section
+proved P is independent of g. It consequently divides each g-coefficient
+of D, in particular C. The preserved total degree of C on the modular
+shape line implies preservation of the total degrees of its primitive
+factors. Thus P(3+2x,1+3x) modulo 40009 has positive degree. Its constant
+term is nonzero because C(3,1) is a unit there.
+
+Substitute (ell,t,g)=(3+2x,1+3x,x) in four full maximal minors. Their
+determinants are interpolated modulo 40009 from sufficiently many values,
+using the Leibniz matching degree bound 532. Their gcd is x^49, shown
+in `line_mixed_gcd.txt`. The positive-degree restricted P must divide
+this gcd and has nonzero constant term, which is impossible. Thus the
+only possible irreducible common Hessian divisor is g. The same holds
+geometrically because a codimension-one component over the algebraic
+closure would give a rational common divisor by taking conjugates.
+It follows that on g≠0 the common maximal-minor locus in affine
+three-space has dimension at most one. Its elliptic real locus obeys
+the same bound. On b,d≠0 the substitution from the normalized physical
+Hessian (a,b,d) to (ell,t,g)=(a/d,b²/d²,d²) is finite, so the same
+dimension bound holds on the physical Hessians. The argument makes no
+pressure guard or periodicity restriction on candidate modes.
+
+Reproduce the three certificate parts from the repository root:
+
+~~~sh
+swarm/sw run X79 swarm/X79/round/line_pencil.py g --symbolic-tail
+swarm/sw run X79 swarm/X79/round/line_pencil.py g --endpoint-shape --exact-grid
+swarm/sw run X79 swarm/X79/round/line_pencil.py line --expect-gcd-power 49
+~~~
+
+A direct mixed-line degree test without the shape polynomial left a gap
+of 53 against the total-degree matching bound. The shape-polynomial
+calculation supplies the required degree preservation for every possible
+common divisor. Curves or isolated points of the rank locus can still
+survive. JTR1 and JTR2 test the full guarded ideal.

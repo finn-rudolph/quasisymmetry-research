@@ -81,3 +81,16 @@ the fastest and smallest; `tilted_cal_hessian.txt`. A 15-second local
 weight-16 full elimination stopped without an answer, `tilted_smoke.txt`.
 Cluster requests TSC1 and TSC2 run the universal tests at both primes.
 Finite-stage roots, if any, require further compatibility and analyticity.
+
+**Generic Hessian, characteristic zero.** At weighted degree 8 in the
+three fibre variables (weights 1,1,2), the corresponding sparse Macaulay
+matrix has 114 rows and 90 columns. Retaining the universal rational
+term supports over Q(ell,t,g), the bipartite matching upper bound for
+the rank after adjoining the constant target row is 89. Evaluating at
+(ell,t,g)=(3,1,4) modulo 40009 finds rank 89 already before adjoining
+that row. Thus the constant lies in the universal row span over
+Q(ell,t,g). Clearing the denominators shows that a centred non-Killing
+mode forces some nonzero polynomial of the Hessian entries alone to
+vanish. Reproduce with
+`swarm/sw run X79 swarm/X79/round/jordan_generic.py --sector centered --prime 40009 --max 9`;
+see `tilted_generic.txt`.

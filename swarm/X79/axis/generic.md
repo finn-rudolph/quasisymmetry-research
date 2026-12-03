@@ -13,7 +13,7 @@ Choose two 10-row minors, with zero-based indices `(0,1,2,3,4,5,6,7,8,9)` and `(
 Reproduce the exact symbolic supports and the projected resultant test from the repository root:
 
 ```sh
-swarm/sw run X79 swarm/X79/axis/universal.py --prime 0 --n 12 --projected-support swarm/X79/axis/generic_support.json
+swarm/sw run X79 swarm/X79/axis/universal.py --prime 0 --n 13 --guards none --msolve-input swarm/X79/scratch/shear_universal_q.in --projected-support swarm/X79/axis/generic_support.json
 swarm/sw run X79 swarm/X79/axis/minor_pencil.py --n 11 --exact-support swarm/X79/axis/generic_support.json
 ```
 

@@ -1,0 +1,8 @@
+round 0 count 9 weights (1, 1, 1, 1, 1, 1) chart None
+dimension 5 basis size 2 unit False
+new degrees [6, 7, 8, 9, 10]
+round 1 count 29 weights (1, 1, 1, 1, 1, 1) chart None
+dimension 5 basis size 24 unit False
+new degrees [9, 10]
+round 2 count 36 weights (1, 1, 1, 1, 1, 1) chart None
+dimension 4 basis size 38 unit False

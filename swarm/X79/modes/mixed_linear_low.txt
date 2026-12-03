@@ -1,0 +1,4 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+leading (-1, [(g, 1), (2*g - 2*l + 3, 1), (2*g + 2*l - 1, 1)])
+degenerate g + 3/2 (1, [(16*t*g^3 + 24*t*g^2 - 10*t*g + 7*t - 16*g^3 - 16*g^2 + 4*g + 4, 1)])
+degenerate -g + 1/2 (2, [(4*g^2 - 4*g + 5, 1), (t, 1)])

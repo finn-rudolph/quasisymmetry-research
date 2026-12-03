@@ -1,0 +1,11 @@
+degree 6 row 3 terms 97 degrees [3, 2, 1, 4, 4] unit shifts 0 -1
+degree 7 row 3 terms 208 degrees [5, 3, 2, 5, 5] unit shifts 0 -1
+degree 7 row 4 terms 234 degrees [5, 3, 2, 5, 5] unit shifts 0 0
+degree 8 row 3 terms 414 degrees [6, 3, 2, 6, 6] unit shifts 0 -1
+degree 8 row 4 terms 505 degrees [6, 4, 2, 6, 7] unit shifts 0 -2
+degree 8 row 5 terms 414 degrees [6, 3, 2, 6, 6] unit shifts 0 -1
+degree 9 row 3 terms 821 degrees [7, 4, 3, 7, 8] unit shifts 0 -3
+degree 9 row 4 terms 903 degrees [7, 5, 3, 7, 8] unit shifts 0 -2
+degree 9 row 5 terms 821 degrees [7, 4, 3, 7, 8] unit shifts 0 -3
+degree 9 row 6 terms 901 degrees [7, 5, 3, 7, 8] unit shifts 0 -2
+direct original strain and GS checks at rational witness PASS

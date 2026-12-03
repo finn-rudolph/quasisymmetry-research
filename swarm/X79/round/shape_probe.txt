@@ -1,0 +1,14 @@
+direct rational cylindrical Jordan and GS identity PASS through degree 7
+universal ring calculation seconds 2.86
+minor 0 degree 167 universal bound 167 valuation 49
+minor 1 degree 144 universal bound 144 valuation 51
+minor 2 degree 151 universal bound 151 valuation 50
+minor 3 degree 147 universal bound 147 valuation 52
+variable g global upper bound 167 modular gcd x^49
+lowest minor number 0 structural lower bound 48 true modular valuation 49
+integer entry polynomials 500
+universal derivative degree bounds ell,t,total [27, 79, 89]
+modular axis 0 actual degree 9 universal bound 27
+modular axis 1 actual degree 59 universal bound 79
+modular axis 2 actual degree 62 universal bound 89
+exact benchmark points 4 seconds 0.043

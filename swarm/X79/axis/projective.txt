@@ -1,0 +1,3 @@
+universal weighted degrees [6, 7, 8, 8, 9, 9, 10, 10, 10]
+boundary cone dimension 2
+boundary-line transverse gcd None sample ranks [1, 1, 1, 1, 1] rank at [0:1] 1

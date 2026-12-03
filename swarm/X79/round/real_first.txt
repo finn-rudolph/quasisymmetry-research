@@ -1,0 +1,7 @@
+degree 6 row 3 terms 97 degrees [3, 2, 1, 4, 4] unit shifts 0 -1
+direct original strain and GS checks at rational witness PASS
+F6 factors [(1, 1), (7, 1)]
+F6 coeff k (-1/12, [(s - 1, 1), (64*h*E + 18*v*E + 56*s*E^2 - 8*s*E - 56*E^2 - 20*E + 1, 1)])
+h,v derivative 2 1 (-4/3, [(s - 1, 1)])
+h,v derivative 3 0 (4, [(59*E - 2, 1), (s - 1, 1)])
+F 6 3 factor [(1, 1), (7, 1)]

@@ -14,6 +14,7 @@ def main():
     ap.add_argument("--zero", default="",help="coordinates set to zero on the boundary")
     ap.add_argument("--chart",help="test only this nonzero projective coordinate")
     ap.add_argument("--basis",action='store_true')
+    ap.add_argument("--components",action='store_true')
     args = ap.parse_args()
     q = msolve.parse_input(Path(args.input).read_text())
     n = len(q.variables)
@@ -38,13 +39,15 @@ def main():
             continue
         addition=','.join([*zero,name+'-1'])
         detail=singular.emit('dimension','dim(G)')+'\n'+singular.emit('ideal','G') if args.basis else ''
+        if args.components:
+            detail+='\nLIB "primdec.lib"; list comp=minAssGTZ(G);\n'+singular.emit('components','comp')
         res = singular.run(ring+"\n"+body+"\nideal J=I,"+addition+"; ideal G=std(J);\n"
                            +singular.emit("basis","G[1]")+'\n'+detail,timeout=8,max_rss_gb=2)
         if not res.ok:
             print(name,res.reason,flush=True)
             continue
         print(name,"unit" if res.values["basis"]=="1" else "nonunit",flush=True)
-        if args.basis:
+        if args.basis or args.components:
             print(res.values,flush=True)
 
 

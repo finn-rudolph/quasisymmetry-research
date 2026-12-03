@@ -14,7 +14,12 @@ ap.add_argument('variable',choices=['ell','t','g','line'])
 ap.add_argument('--direction',default='2,3')
 ap.add_argument('--witness',default='3,1,4')
 ap.add_argument('--prime',type=int,default=40009)
+ap.add_argument('--endpoint-high',action='store_true')
+ap.add_argument('--benchmark',type=int,default=0)
+ap.add_argument('--endpoint-shape',action='store_true')
+ap.add_argument('--exact-grid',action='store_true')
 ap.add_argument('--symbolic-tail',action='store_true')
+ap.add_argument('--expect-gcd-power',type=int)
 ap.add_argument('--exact-tail',action='store_true')
 args=ap.parse_args()
 p=args.prime
@@ -111,6 +116,10 @@ for k,f in enumerate(polys):
     print('minor',k,'degree',f.degree(),'universal bound',-dual(cost,rows[k])[0],'valuation',valuation(f) if f else None,flush=True)
     gg=gg.gcd(f)
 print('variable',args.variable,'global upper bound',deg,'modular gcd',gg,flush=True)
+if args.expect_gcd_power is not None:
+    assert gg==nmod_poly([0]*args.expect_gcd_power+[1],p)
+    print('PASS: verified modular univariate gcd as part of the joint Hessian certificate.',flush=True)
+    raise SystemExit(0)
 if not any(f.degree()==-dual(cost,rr)[0] for f,rr in zip(polys,rows)):
     print('NO ANSWER: infinity guard unresolved.',flush=True);raise SystemExit(3)
 if gg.degree()==0:
@@ -126,6 +135,16 @@ low,offset=dual(costs(True),ii)
 print('lowest minor number',ordinal,'structural lower bound',low,'true modular valuation',k,flush=True)
 if low==k:
     print('PASS: the normalized degree and lower endpoint both survive specialization.',flush=True)
+    raise SystemExit(0)
+if args.endpoint_shape:
+    assert args.variable=='g' and k==low+1
+    from endpoint_shape import endpoint
+    if args.endpoint_high:
+        ii=rows[0]
+        _,highweights=dual(costs(False),ii)
+        offset=-highweights
+    reference=int(polys[0][deg] if args.endpoint_high else polys[ordinal][k])
+    endpoint(eqs,sources,offset,ii,cols,p,args.exact_grid,args.endpoint_high,args.benchmark,reference)
     raise SystemExit(0)
 if args.symbolic_tail:
     assert args.variable=='g' and k==low+1

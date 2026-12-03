@@ -1,0 +1,13 @@
+{"ell": "1", "b": "0", "h": "0", "characteristic": 0, "names": ["g", "h3", "p3", "h4", "p4"]}
+{"m": 3, "pivots": ["f", "e"], "defects": []}
+{"m": 4, "pivots": ["f", "e"], "defects": [{"terms": 3, "degree": 2, "factor": "(2, [(4*g*p3 + 2*g + h3^2, 1)])"}]}
+{"m": 5, "pivots": ["f", "e", "h", "p"], "defects": []}
+{"m": 6, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 24, "degree": 4, "factor": null}]}
+{"m": 7, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 47, "degree": 5, "factor": null}, {"terms": 32, "degree": 5, "factor": null}]}
+{"m": 8, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 85, "degree": 6, "factor": null}, {"terms": 62, "degree": 6, "factor": null}, {"terms": 86, "degree": 6, "factor": null}]}
+{"m": 9, "pivots": ["f", "e", "h", "p"], "defects": [{"terms": 144, "degree": 7, "factor": null}, {"terms": 112, "degree": 7, "factor": null}, {"terms": 144, "degree": 7, "factor": null}, {"terms": 112, "degree": 7, "factor": null}]}
+PASS
+branch nonzero reduced polynomials [(16, 3), (31, 4), (21, 3), (53, 5), (39, 4), (53, 5), (85, 6), (66, 5), (85, 6), (65, 5)]
+(-1/48, [(4716*g^2*t + 11136*g^2 - 48*g*t^2 + 1296*g*t*l - 3732*g*t + 384*g*s - 8464*g + t^3 + 72*t^2*l + 62*t^2 - 144*t*l^2 + 216*t*l - 120*t*s + 292*t - 272*s + 360, 1)])
+(1/384, [(624624*g^3*t + 1304064*g^3 - 45360*g^2*t^2 + 119232*g^2*t*l - 930416*g^2*t + 56832*g^2*s - 2104768*g^2 + 506*g*t^3 + 384*g*t^2*l + 27960*g*t^2 - 32832*g*t*l^2 - 54528*g*t*l - 26656*g*t*s + 148088*g*t - 57024*g*s + 182560*g - 3*t^4 + 36*t^3*l - 94*t^3 + 1152*t^2*l^2 - 288*t^2*l + 248*t^2*s - 1876*t^2 - 576*t*l^2 - 384*t*l*s + 1008*t*l + 5488*t*s - 6568*t - 1280*s^2 + 15744*s - 7872, 1)])
+(-1/480, [(144288*g^3 - 15312*g^2*t + 25920*g^2*l - 195904*g^2 + 1078*g*t^2 - 9528*g*t*l + 5168*g*t - 7872*g*l + 2728*g*s + 9880*g + 27*t^3 - 144*t^2*l - 763*t^2 - 1008*t*l^2 - 2976*t*l + 756*t*s - 4648*t + 1680*l*s - 11616*l + 2024*s - 3628, 1)])

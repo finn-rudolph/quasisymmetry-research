@@ -1,0 +1,19 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+5 real 3 6 3
+5 real 1 6 3
+5 real 0 10 5
+6 real 3 8 4
+6 real 1 8 4
+6 real 0 17 7
+6 gs 3 8 4
+6 gs 2 14 6
+7 real 5 15 6
+7 real 4 18 7
+7 real 3 15 6
+7 real 1 15 6
+7 real 0 24 9
+7 gs 3 14 6
+7 gs 2 20 8
+OK; script sha256 68f9e97c4e614ce9; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB
+basis 1
+PASS

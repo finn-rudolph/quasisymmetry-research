@@ -1,0 +1,15 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+leading (-1, [(g, 1), (2*g - 2*l + 3, 1), (2*g + 2*l - 1, 1)])
+degenerate g + 3/2 (1, [(16*t*g^3 + 24*t*g^2 - 10*t*g + 7*t - 16*g^3 - 16*g^2 + 4*g + 4, 1)])
+degenerate -g + 1/2 (2, [(4*g^2 - 4*g + 5, 1), (t, 1)])
+rational T (4, [(g + 1, 1), (2*g - 1, 1), (2*g + 1, 1)]) (1, [(16*g^3 + 24*g^2 - 10*g + 7, 1)])
+boundary 5 real 3 45 (2, 0, 15, 0)
+boundary 5 real 1 82 (3, 0, 21, 0)
+boundary 5 real 0 97 (3, 0, 25, 0)
+boundary 6 real 3 98 (3, 0, 25, 0)
+boundary 6 real 1 139 (4, 0, 29, 0)
+boundary 6 real 0 158 (4, 0, 33, 0)
+boundary 6 gs 3 86 (3, 0, 22, 0)
+boundary 6 gs 2 139 (4, 0, 29, 0)
+FAILED (timeout after 5 s (killed)); script sha256 a4f45aa65b8a4667; Singular 4.4.1 /usr/bin/Singular; 5.0 s; peak 0.04 GB
+UNFINISHED: no basis
