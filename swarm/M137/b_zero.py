@@ -15,7 +15,7 @@ import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bspec  # noqa: E402
-from b_cert import ROWS, decide, strip_nonzero, X, L, r, Q  # noqa: E402
+from b_cert import ROWS, decide, strip_nonzero, X, L, r, Q, check_stage1_tops, CHECKED  # noqa: E402
 
 t0 = time.time()
 
@@ -85,9 +85,16 @@ for stage2 in (False, True):
                     break
             else:
                 right = (kind == "point" and rv > F(1, 4)) or (kind == "interval" and geom[0] >= F(1, 4))
+                if not stage2 and right:
+                    tops = {}
+                    for n in ROWS:
+                        mm = max(order(k, rv) for k in G[n])
+                        tops[n] = [k for k in G[n] if order(k, rv) == mm]
+                    check_stage1_tops(E, G, syms, tops, rv)
                 verdicts.append(f"{bname}: {'stage 2' if (not stage2 and right) else 'SURVIVES'} "
                                 f"{res if stage2 else ''}")
         desc = f"{kind} {geom if kind == 'interval' else rv}"
         print(f"== {desc}: " + "; ".join(verdicts), flush=True)
         summary.append((2 if stage2 else 1, desc, "; ".join(verdicts)))
+print(f"stage-1 tops checked exactly on {len(CHECKED)} stage-2 strata")
 print(f"total {time.time() - t0:.1f}s")

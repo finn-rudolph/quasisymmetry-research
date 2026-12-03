@@ -97,6 +97,8 @@ class Engine:
 
     def D(self, f):
         out = self.R.constant(0)
+        if f == 0:
+            return out
         deg = f.degrees()
         for n in self.top_corr:
             assert deg[self.idx[n]] == 0, f"raise the number of corrections of {n}"

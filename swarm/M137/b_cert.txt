@@ -84,7 +84,7 @@ stage 1: rows evaluated 0.8s; groups {'C3': 14, 'L4_W11': 24, 'P': 61, 'N': 51, 
    Z=V: C3: -(8*L**4*X**2 + 33*L**3*X**3 - 1242*L**2*X**4 + 4428*L*X**5 + 648*X**6 + 2592*hFF)/2592 | L4_W11: -(4*L**2 - 6*L*X + 9*X**2)/3888 | P: (17*L**2 - 9*L*X + 18*X**2)/279936 | N: (448*L**3 - 1152*L**2*X + 1431*L*X**2 - 540*X**3)/559872 | L4_H03: (74*L**4*X**2 - 779*L**3*X**3 + 1353*L**2*X**4 + 3960*L*X**5 - 108*X**6 + 2592*hFF)/373248 | L5_H04: -(2830*L**4*X**2 - 32217*L**3*X**3 + 81126*L**2*X**4 + 60804*L*X**5 + 5832*X**6 + 46656*hFF)/644972544
    verdict: Z=V: EXCLUDED by C3+L4_H03+L5_H04
 == vertex (r,q)=('1/4', '1/2') [LINE q=1-2r]: the corner r = 1/4, q = 1/2 (excluded elsewhere, ACCEPTED)
-stage 2: rows evaluated 3.4s; groups {'C3': 13, 'L4_W11': 23, 'P': 60, 'N': 51, 'L4_H03': 69, 'L5_H04': 161}
+stage 2: rows evaluated 3.5s; groups {'C3': 13, 'L4_W11': 23, 'P': 60, 'N': 51, 'L4_H03': 69, 'L5_H04': 161}
   31 strata in the clipped triangle
 == cell (1,-1), (2,-3), inf [interior]
    X=0: C3: 5 - omF | L4_W11: 2*omG | P: (12*lFG + 12*omF*omG + 11*omG)/2 | N: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG) | L4_H03: -(6*omF**2 - 41*omF + 51)/12 | L5_H04: -(92*omF**2 - 721*omF + 1185)/96
@@ -110,7 +110,7 @@ stage 2: rows evaluated 3.4s; groups {'C3': 13, 'L4_W11': 23, 'P': 60, 'N': 51, 
    X=0: C3: -r/2 | L4_W11: 2*omG | P: (12*lFG + 12*omF*omG + 11*omG)/2 | N: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG) | L4_H03: -(19*r - 3)/24 | L5_H04: -(6*omF + 279*r - 94)/192
 == cell (1/3,1/3), (1,-1), inf [interior]
    X=rL: C3: -r*(omF*r - 2*r - 1) | L4_W11: 2*(4*lFG*r + 4*omF*omG*r - 8*omG*r + omG) | P: (48*lFG*omF*r + 60*lFG*r + 12*lFG + 24*mFFG*r + 204*omF*omG*r + 12*omF*omG - 456*omG*r + 11*omG)/2 | N: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG) | L4_H03: (4*omF**2*r**2 - 38*omF*r**2 - 2*omF*r + 68*r**2 + 16*r + 1)/8 | L5_H04: -(48*omF**3*r**2 - 636*omF**2*r**2 - 24*omF**2*r + 2859*omF*r**2 + 238*omF*r + 3*omF - 3966*r**2 - 681*r - 47)/96
-   verdict: X=0: EXCLUDED by C3+L4_H03; X=rL: SURVIVES [{'family': ('q',), 'GB': [L*Z*inv - 1, omF - 4], r: 1/2}]
+   verdict: X=0: EXCLUDED by C3+L4_H03; X=rL: SURVIVES [{'family': ('q',), 'GB': [L*Z*inv - 1], r: 1/2}]
 == cell (1/3,1/3), inf, (1/4,1/4) [interior]
    X=0: C3: -r/2 | L4_W11: 2*omG | P: (12*lFG + 12*omF*omG + 11*omG)/2 | N: -(2*r**2 - r - 2)/2 | L4_H03: -(19*r - 3)/24 | L5_H04: -(6*omF + 279*r - 94)/192
 == cell (1/3,1/3), inf, (1/4,1/4) [interior]
@@ -185,6 +185,8 @@ stage 2: rows evaluated 3.4s; groups {'C3': 13, 'L4_W11': 23, 'P': 60, 'N': 51, 
    Z=V: C3: 5 - omF | L4_W11: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG - 2*lGG - 2*omG**2) | P: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG - 24*lGG*omF + 2*lGG - 8*mFGG - 8*omF*omG**2 - 30*omG**2)/2 | N: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG) | L4_H03: -(6*omF**2 - 41*omF + 51)/12 | L5_H04: -(92*omF**2 - 721*omF + 1185)/96
    verdict: Z=V: EXCLUDED by C3+L4_H03
 
+stage-1 tops on the 7 stage-2 strata checked exactly (groups incl. corrections)
+
 SUMMARY
   stage 1: cell (1/3,1/3), inf, inf [interior]: X=0: stage 2 ; X=rL: stage 2 
   stage 1: cell (1/4,1/2), (1/3,1/3), inf, (0,0) [interior]: X=0: EXCLUDED by N; X=rL: EXCLUDED by N
@@ -210,7 +212,7 @@ SUMMARY
   stage 2: cell (2,-3), (3,-5), inf [interior]: X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
   stage 2: cell (3,-5), (6,-11), inf [interior]: X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
   stage 2: cell (6,-11), inf, inf [interior]: X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
-  stage 2: cell (1/3,1/3), (1,-1), inf [interior]: X=0: EXCLUDED by C3+L4_H03; X=rL: SURVIVES [{'family': ('q',), 'GB': [L*Z*inv - 1, omF - 4], r: 1/2}]
+  stage 2: cell (1/3,1/3), (1,-1), inf [interior]: X=0: EXCLUDED by C3+L4_H03; X=rL: SURVIVES [{'family': ('q',), 'GB': [L*Z*inv - 1], r: 1/2}]
   stage 2: cell (1/3,1/3), inf, (1/4,1/4) [interior]: X=0: EXCLUDED by N; X=rL: EXCLUDED by N
   stage 2: cell (1/4,1/2), (1/3,1/3), (1/4,1/4) [interior]: X=0: EXCLUDED by N; X=rL: EXCLUDED by N
   stage 2: edge (1/3,1/3), (1,-1) [LINE q=1-2r]: Z=V: EXCLUDED by C3+L4_H03+L5_H04
@@ -230,4 +232,4 @@ SUMMARY
   stage 2: vertex (r,q)=('3', '-5') [LINE q=1-2r]: Z=V: EXCLUDED by C3+L4_H03
   stage 2: vertex (r,q)=('1/3', '1/3') [LINE q=1-2r]: Z=V: EXCLUDED by C3+L4_H03+L5_H04
   stage 2: vertex (r,q)=('2', '-3') [LINE q=1-2r]: Z=V: EXCLUDED by C3+L4_H03
-total 6.3s
+total 6.6s

@@ -80,9 +80,54 @@ def rational_roots(g, var):
     return sorted(set(rt for rt in sp.roots(P, filter="Q", multiple=True)))
 
 
+PROFILE = set(sp.symbols("hF hFF hFFF hFFFF omF omG lFF lFG lGG mFFF mFFG mFGG mGGG"))
+
+
+def presolve(eqs, guards):
+    """Exact elimination of profile constants that occur linearly with a coefficient c * (monomial in guarded
+    single symbols), c rational: such an equation only fixes that constant, so it is solved and substituted
+    (numerators taken; the coefficient is nonzero by the guards).  Returns (remaining eqs, solved dict)."""
+    gsyms = {g for g in guards if isinstance(g, sp.Symbol)}
+    eqs = [sp.expand(e) for e in eqs if sp.expand(e) != 0]
+    solved = {}
+    changed = True
+    while changed:
+        changed = False
+        for i, f in enumerate(eqs):
+            for c in sorted(f.free_symbols & PROFILE, key=str):
+                P = sp.Poly(f, c)
+                if P.degree() != 1:
+                    continue
+                coef = P.coeff_monomial(c)
+                cc, mon = sp.factor_terms(coef).as_coeff_Mul()
+                if coef.free_symbols - gsyms or not (mon == 1 or all(
+                        b in gsyms for b in sp.Mul.make_args(mon) for b in [b.as_base_exp()[0]])):
+                    continue
+                if cc == 0:
+                    continue
+                val = sp.expand(-(f - coef * c)) / coef
+                solved[c] = val
+                rest = []
+                for j, g in enumerate(eqs):
+                    if j == i:
+                        continue
+                    g2 = sp.expand(sp.numer(sp.together(g.subs(c, val))))
+                    if g2 != 0:
+                        rest.append(g2)
+                eqs = rest
+                changed = True
+                break
+            if changed:
+                break
+    return eqs, solved
+
+
 def decide(eqs, guards, params, member, depth=0, label=""):
     """eqs, guards: sympy polys; params: tuple of free parameters (subset of (r, q)) ordered so that the last is
     eliminated last; member(dict) -> bool tests a rational parameter point.  Returns list of survivors (dicts)."""
+    eqs, _ = presolve(eqs, guards)
+    if any(not e.free_symbols for e in eqs):
+        return []  # a nonzero constant
     eqs = [sp.expand(e) for e in eqs if sp.expand(e) != 0]
     gprod = sp.expand(sp.prod(guards)) if guards else sp.Integer(1)
     vars_ = sorted(set().union(*[e.free_symbols for e in eqs + [gprod]]) - set(params), key=str)
@@ -198,6 +243,29 @@ def describe(kind, geom):
     return f"{kind} " + ", ".join("inf" if p is None else f"({p[0]},{p[1]})" for p in fin)
 
 
+hFF, hFFF, hFFFF, lFF, mFFF, mFFG, lFG, omG = sp.symbols("hFF hFFF hFFFF lFF mFFF mFFG lFG omG")
+EXPECT = {"C3": -hFF, "L4_W11": 4 * (lFF + o ** 2 - 6 * o + 12),
+          "P": 12 * lFF * o + 3 * lFF + 4 * mFFF + 4 * o ** 3 + 3 * o ** 2 - 90 * o + 228,
+          "L4_H03": -(9 * hFF + 2 * hFFF) / 12, "L5_H04": -(75 * hFF + 36 * hFFF + 4 * hFFFF) / 96}
+EXPECT_N = 4 * (lFF * omG + 4 * lFG * o - 10 * lFG + mFFG + 3 * o ** 2 * omG - 14 * o * omG + 18 * omG)
+CHECKED = []
+
+
+def check_stage1_tops(E, G, syms, tops, rc):
+    """On a stratum sent to stage 2: the tops of C3, W11, P, H03, H04 are single groups equal, corrections
+    included, to the constant forms solved in stage 2 (so after the solves they vanish identically); for r > 1/3
+    also N's top is the single group EXPECT_N (it fixes mFFG)."""
+    for n, f in EXPECT.items():
+        assert len(tops[n]) == 1, (n, tops[n])
+        full = E.to_sympy(G[n][tops[n][0]], drop_corr=False, syms=syms)
+        assert sp.expand(full - f) == 0, (n, full)
+    if rc > F(1, 3):
+        assert len(tops["N"]) == 1
+        full = E.to_sympy(G["N"][tops["N"][0]], drop_corr=False, syms=syms)
+        assert sp.expand(full - EXPECT_N) == 0, ("N", full)
+    CHECKED.append(rc)
+
+
 def analyse_stage(stage2):
     bspec.KEEP.clear()
     bspec.KEEP.add("mFFG")
@@ -268,11 +336,14 @@ def main():
                         break
                 else:
                     res = allres[("C3", "L4_H03", "L5_H04")]
+                    if not stage2 and right:
+                        check_stage1_tops(E, G, syms, tops, rc)
                     kept = "stage 2" if (not stage2 and right) else "SURVIVES"
                     verdicts.append(f"{bname}: {kept} {res if stage2 else ''}")
                 print(f"== {desc}\n   {bname}: {txt}", flush=True)
             print("   verdict: " + "; ".join(verdicts), flush=True)
             summary.append((2 if stage2 else 1, desc, "; ".join(verdicts)))
+    print(f"\nstage-1 tops on the {len(CHECKED)} stage-2 strata checked exactly (groups incl. corrections)")
     print("\nSUMMARY")
     for s_ in summary:
         print(f"  stage {s_[0]}: {s_[1]}: {s_[2]}")

@@ -58,7 +58,54 @@ def build_B(G, eng, zero=False):
     return {"x": xi, "l": La * la, "z": z, "Drules": {"xi": G["hF"] - xi * xi + z * kapi ** 2}}
 
 
-if fam == "U":
+def build_U2(G, eng, barred, zero=False):
+    mu, mui, Th, kapi = G["mu"], G["mui"], G["Th"], G["kapi"]
+    xi, la, mm = G["xi"], G["la"], G["m"]
+    x, l = mu * xi, mu * la
+    small = eng.R.constant(0) if zero else Th * G["nu"]
+    z = (2 * x - l - kapi ** 2 - 4 * small) if barred else (4 * small - 2 * x + l - kapi ** 2)
+    Dxi = mui * (G["hF"] - mu * mu * xi * xi + z * kapi ** 2) - mm * mu * la * xi
+    return {"x": x, "l": l, "z": z, "Drules": {"xi": Dxi}}
+
+
+def build_B2(G, eng, barred, zero=False):
+    La, Th, kapi = G["Lam"], G["Th"], G["kapi"]
+    xi, la = G["xi"], G["la"]
+    x, l = xi, La * la
+    small = eng.R.constant(0) if zero else Th * G["nu"]
+    z = (2 * x - l - kapi ** 2 - 4 * small) if barred else (4 * small - 2 * x + l - kapi ** 2)
+    return {"x": x, "l": l, "z": z, "Drules": {"xi": G["hF"] - xi * xi + z * kapi ** 2}}
+
+
+if fam in ("B2b", "B2u", "B2b0", "B2u0"):
+    barred = fam.startswith("B2b")
+    zero = fam.endswith("0")
+    E = Engine([("Lam", "d"), ("Th", "t")], [("xi", 0), ("la", NC)] + ([] if zero else [("nu", NC)]),
+               ["d", "t"], lambda G, e: build_B2(G, e, barred, zero))
+    e1, e2 = d, sp.Symbol("t")
+    tris = [[(F(1, 2), F(1, 2), 1), (1, 1, 0), (0, -1, 0)]]
+
+    def domain(a, b, kind):
+        return a > F(1, 2) and b < a
+
+    def branches(info):
+        return [("x bdd", {}, [L] + ([] if zero else [sp.Symbol("V")]))]
+    subsets = [("C3", "L4_W11"), ("C3", "L4_W11", "P"), ("L4_W11", "P", "N"), ("C3", "L4_W11", "P", "N")]
+elif fam in ("U2b", "U2u", "U2b0", "U2u0"):
+    barred = fam.startswith("U2b")
+    zero = fam.endswith("0")
+    E = Engine([("mu", "m"), ("Th", "t")], [("xi", 0), ("la", NC)] + ([] if zero else [("nu", NC)]),
+               ["m", "t"], lambda G, e: build_U2(G, e, barred, zero))
+    e1, e2 = m, sp.Symbol("t")
+    tris = [[(F(1, 2), F(1, 2), 1), (1, 1, 0), (0, -1, 0)]]
+
+    def domain(a, b, kind):
+        return a > F(1, 2) and b < a
+
+    def branches(info):
+        return [("L=-X/m", {L: -X / m}, [X] + ([] if zero else [sp.Symbol("V")]))]
+    subsets = [("C3", "L4_W11"), ("C3", "L4_W11", "P"), ("L4_W11", "P", "N"), ("C3", "L4_W11", "P", "N")]
+elif fam == "U":
     E = Engine([("mu", "m"), ("Lam", "d")], [("xi", NC), ("la", NC)], ["m", "d"], build_U)
     e1, e2 = m, d
     tris = [[(0, 0, 1), (1, 0, 0), (0, 1, 0)], [(0, 0, 1), (1, 0, 0), (0, -1, 0)]]
@@ -67,7 +114,11 @@ if fam == "U":
         return a > 0
 
     def branches(info):
-        return [("XL", {}, [X, L])]
+        out = [("XL", {}, [X, L])]
+        mv, dv = info["rep"]
+        if mv == dv:  # the stratum d = m: the nominal z coefficient X (X + m L) is nonzero off U1
+            out.append(("X+mL!=0", {}, [X, L, X + m * L]))
+        return out
     subsets = [("C3", "L4_W11"), ("C3", "L4_W11", "P"), ("L4_W11", "P", "N"), ("C3", "L4_W11", "P", "N")]
 elif fam in ("U1", "U10"):
     zero = fam == "U10"
@@ -95,7 +146,7 @@ elif fam in ("B", "B0"):
     def branches(info):
         dv, qv = info["rep"]
         g = [L] + ([] if zero else [Z])
-        if dv <= 0 and qv < 1:
+        if dv <= 0 and (zero or qv < 1):  # z == 0: z/k -> 0, so a0^2 = hF
             return [("hF=X^2", {hF: X ** 2}, g)]
         if dv <= 0:
             return [("hF=X^2-Z", {hF: X ** 2 - Z}, g)]
@@ -107,7 +158,7 @@ else:
 S = E.all_rows(want=WANT, contractions=False)
 print(f"[{fam}] rows {time.time() - t0:.1f}s", {n: len(S[n]) for n in ROWS}, flush=True)
 syms = {n: sp.Symbol(n) for n in E.names}
-syms.update(xi=X, la=L, ze=Z)
+syms.update(xi=X, la=L, ze=Z, nu=sp.Symbol("V"))
 if len(sys.argv) > 2 and sys.argv[2] == "--explore":
     subsets = []
 F_ = Family(fam, E, ROWS, S, e1, e2, syms, tris, branches, subsets, domain)

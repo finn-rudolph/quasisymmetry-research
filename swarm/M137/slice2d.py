@@ -82,9 +82,12 @@ class Family:
                     gs = [sp.expand(sp.sympify(g).subs(psub)) for g in guards]
                     eqs = {}
                     for n in self.rows:
-                        f = sp.expand(faces[n].subs(bsub).subs(psub))
+                        f = sp.expand(sp.numer(sp.together(faces[n].subs(bsub).subs(psub))))
                         eqs[n] = strip_nonzero(f, gs) if f != 0 else f
                     lines.append(f"   {bname}: " + " | ".join(f"{n}: {sp.factor(f)}" for n, f in eqs.items()))
+                    if len(lines) == 1:
+                        log(f"== {desc}")
+                    log(lines[-1])
                     res = None
                     for subset in self.subsets:
                         res = decide([eqs[n] for n in subset], gs, params, member)
@@ -93,9 +96,6 @@ class Family:
                             break
                     else:
                         verdicts.append(f"{bname}: SURVIVES {res}")
-                log(f"== {desc}")
-                for ln in lines:
-                    log(ln)
                 log("   verdict: " + "; ".join(verdicts))
                 out.append((desc, verdicts))
         return out

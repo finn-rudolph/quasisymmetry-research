@@ -100,7 +100,7 @@ stage 1: 50 cut points; 0.3s
 == interval (Fraction(10, 1), Fraction(11, 1)): X=0: stage 2 ; X=rL: stage 2 
 == point 11: X=0: stage 2 ; X=rL: stage 2 
 == interval (Fraction(11, 1), None): X=0: stage 2 ; X=rL: stage 2 
-stage 2: 44 cut points; 3.1s
+stage 2: 44 cut points; 2.9s
 == interval (Fraction(1, 4), Fraction(2, 7)): X=0: EXCLUDED by N; X=rL: EXCLUDED by N
 == point 2/7: X=0: EXCLUDED by N; X=rL: EXCLUDED by N
 == interval (Fraction(2, 7), Fraction(1, 3)): X=0: EXCLUDED by N; X=rL: EXCLUDED by N
@@ -112,7 +112,7 @@ stage 2: 44 cut points; 3.1s
 == interval (Fraction(2, 5), Fraction(3, 7)): X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 == point 3/7: X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 == interval (Fraction(3, 7), Fraction(1, 2)): X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
-== point 1/2: X=0: EXCLUDED by C3+L4_H03; X=rL: SURVIVES [{'GB': [L*inv - 1, (3*lFG + 7*omG)/3, (18*mFFG - 139*omG)/18, omG*(6*omF - 23)/6]}]
+== point 1/2: X=0: EXCLUDED by C3+L4_H03; X=rL: SURVIVES [{'GB': [L*inv - 1, omG*(6*omF - 23)]}]
 == interval (Fraction(1, 2), Fraction(4, 7)): X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 == point 4/7: X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 == interval (Fraction(4, 7), Fraction(3, 5)): X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
@@ -190,4 +190,5 @@ stage 2: 44 cut points; 3.1s
 == interval (Fraction(9, 1), Fraction(10, 1)): X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 == point 10: X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 == interval (Fraction(10, 1), None): X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
-total 4.8s
+stage-1 tops checked exactly on 176 stage-2 strata
+total 4.5s
