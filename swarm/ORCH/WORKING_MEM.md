@@ -24,8 +24,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **C53t, C61t reruns** (24 h each): 31463542 (C53t, 13 slices left), 31463544 (C61t 0-31); 31467305, 31467306 (C61t
   32-63, 96-127; resubmitted 08:58 after an instant failure on node2629, now excluded by hand). Expected C53t exactly
   2 helical, C61t 0. Answers: OUT rows; a late referee (M132 REVIEW addendum, survivors_indep.py).
-- **M136's jobs** (submitted 08:58 from the pinned worktree ../mhd_m136_l5 at 7096d3a): L2 31467287/88, LT 31467289/90,
-  LTQ 31467291/92, L3 31467293/94 (380G, 48 h each). Answers into swarm/M136/INBOX.md and OUT rows.
+- **M136's jobs:** L2 done at both primes (non-unit: an artefact of the W_n pivot rows, the lane's lane/degenerate.py);
+  LT, LTQ, L3 cancelled. Stratified (pinned worktree ../mhd_m136_strat at 11102bc): ST1 31468434/35, ST2 31468436/37,
+  ST3 31468469/70 (380G, 48 h), S1R2 31468471/72 (128G, 12 h). Answers into swarm/M136/INBOX.md and OUT rows.
 - **Watcher:** a background task of this session; restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
