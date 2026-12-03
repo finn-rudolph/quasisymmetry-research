@@ -39,6 +39,7 @@ ap.add_argument('--fix', default=None, help='name=value,... : fix these unknowns
 ap.add_argument('--drop', default='', help='comma list of equation labels to drop (e.g. D3,D4: a control)')
 ap.add_argument('--hrows', default='', help='add the level-5 H rows of the dump (build_l5.py --hrows): with m eliminated by the pivot rows 0, j, each H row is a 3-vector in (hFFF, hFFFF, 1); equations G = 3x3 minors (pivot pair + each other row), e.g. ALL or L5_H22:0,L5_H13:0,..')
 ap.add_argument('--hpairs', type=int, default=1, help='number of pivot pairs for the H minors')
+ap.add_argument('--blowup', action='store_true', help='with --kcchart: blow up the Killing locus {e_j = .. = e_4 = 0} of stratum j in the chart e_j != 0: e_k := e_j w_k (k > j, w_k in e_k\'s slot), and divide every equation by its power of e_j (strict transforms)')
 ap.add_argument('--kcchart', action='store_true', help='chart (gam, bet, e1, e2, e3, omF, lFF, e4): e_i = KC_i replaces hF, rho, hFF, lGG (each affine with a unit coefficient after the previous ones); e_i stored in the replaced slot')
 ap.add_argument('--order', default=None, help='comma list: msolve variable order (default: gam,bet,... as in the dump)')
 args = ap.parse_args()
@@ -191,6 +192,26 @@ if H:
                 print('  G(%s,%s,%s) vanishes identically' % (red[a_][0], red[b_][0], red[c_][0]), flush=True)
                 continue
             eqs.append(strip_units(gg)); labels.append('G%s_%s_%s' % (red[a_][0], red[b_][0], red[c_][0]))
+if args.blowup:
+    assert args.kcchart
+    slots = [ix[v] for v in ('hF', 'rho', 'hFF', 'lGG')]
+    jv = slots[J - 1]
+    bm = list(G)
+    for k in range(J, 4):
+        bm[slots[k]] = G[jv] * G[slots[k]]
+
+    def strict(f):
+        f = f.compose(*bm, ctx=ctx)
+        d = f.to_dict()
+        m = min(e[jv] for e in d)
+        return ctx.from_dict({tuple(x - m if i == jv else x for i, x in enumerate(e)): c for e, c in d.items()}), m
+    neq = []
+    for lb, f in zip(labels, eqs):
+        g_, m = strict(f)
+        neq.append(strip_units(g_))
+        print('  blowup %s: divided by e%d^%d -> %d terms, degree %d' % (lb, J, m, len(g_), g_.total_degree()), flush=True)
+    eqs = neq
+    KC = [f.compose(*bm, ctx=ctx) for f in KC]
 fixd = dict((kv.split('=')[0], int(kv.split('=')[1]) % p) for kv in args.fix.split(',')) if args.fix else {}
 if fixd:
     fa = [ctx.constant(fixd[n]) if n in fixd else G[i] for i, n in enumerate(names)]
@@ -269,7 +290,7 @@ if args.dumpeqs:
     pickle.dump({'labels': labels, 'eqs': [f.to_dict() for f in eqs], 'target': kcj.to_dict(), 'names': names,
                  'subs': subs_vars, 'lam': args.lam, 'fix': fixd}, open(args.dumpeqs, 'wb'))
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', ('_e' if args.echart else ('_kc' if args.kcchart else '')) + ('_H%d' % args.hpairs if args.hrows else ''), '_d%d_s%d' % (args.plane, args.seed) if args.plane else ('_h%s_s%d' % (args.hyper, args.seed) if args.hyper else ''), args.tag)
+tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', ('_e' if args.echart else (('_kcb' if args.blowup else '_kc') if args.kcchart else '')) + ('_H%d' % args.hpairs if args.hrows else ''), '_d%d_s%d' % (args.plane, args.seed) if args.plane else ('_h%s_s%d' % (args.hyper, args.seed) if args.hyper else ''), args.tag)
 guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in fv): 1}
 files = []
 for kind in args.kinds.split(','):

@@ -95,3 +95,11 @@ STATUS 10:30 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md drafted | s
     with E. Redundant; no small certificate.
 20. **Slope = strata, j = 1..4** (lane/slope_strata.py, .txt; D^k a from build_l5.py's prolongation, dump 'afix',
     both primes): on S_j, D^k a = 0 at Fix for k < j and D^j a = KC_j x unit (units 1, 1024, 4, -1024 mod 65537).
+21. **S4 factorization** (scratch/s4fac.py on stratum.py --dumpeqs): on S4 every equation is divisible by KC4 (N's,
+    E's once, D's twice); cofactors small (E1' 13 terms degree 4, N2' 16 terms degree 5); KC4, E1', N2' contain lFF,
+    lGG only through Lam = lFF + omF^2 + gam^2 lGG, E1' with a constant coefficient. A route to an exact (over Q) proof
+    for S4: Lam from E1', then resultants in gam, bet, omF. Not done.
+22. Vanishing orders along the Killing locus in the KC chart: N, E order 1, D order 2 (S1, S2, S3). Blow-up chart
+    (stratum.py --kcchart --blowup: e_k = e_j w_k, strict transforms): same degrees and terms, S1 4-unknown slice
+    6.7 s (5.2 plain), 5-unknown slice still killed. The main system (no target) on the 4-unknown slice costs the same
+    as rab (5.0 s, 24 elements): the cost is intrinsic, not from the Killing component.
