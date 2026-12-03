@@ -6,7 +6,8 @@ Only coefficients near the highest partial degree of a resultant are assembled.
 """
 from functools import lru_cache
 from fractions import Fraction
-from itertools import permutations
+from itertools import permutations, combinations
+from math import comb
 from pathlib import Path
 import argparse
 import json
@@ -131,6 +132,9 @@ def at_point_top(f, point):
 
 def main():
     ring, rows = universal()
+    state_degrees=[max(sum(ex[:6])+j for j,f in enumerate(row) for ex,co in f.terms()) for row in rows]
+    print('universal total state degrees',state_degrees,flush=True)
+    assert state_degrees==[14,18,22]
     indexed = [[(i,j) for j in range(len(r))] for i,r in enumerate(rows)]
     layers = {(i,j): degree_layers(p, MOVING) for i,r in enumerate(rows) for j,p in enumerate(r)}
     gcd = None
@@ -171,7 +175,65 @@ def main():
     assert at_point_top(rows[0][2],point)==0 and value
 
 
-def projective(prime, n, first, hilbert):
+def boundary_support(polys,p,i,first):
+    """Nakayama test along each smooth universal boundary component."""
+    from flint import nmod_poly
+    z=nmod_poly([0,1],p)
+    eta=i*z*z
+    quarter=pow(4,-1,p)
+    third=pow(3,-1,p)
+    which=[('unbarred',2,eta-1,-(6+eta)*quarter),('barred',1,-eta-1,-(6-eta)*quarter)]
+    if first:which.append(('zero sum',2,z*0-1,z*0+2*third))
+    for name,var,w0,w1 in which:
+        if not first:w1=0*z
+        mats=[]
+        for f in polys:
+            # Fixed u=1 or v=1, a=h=0; w is the other velocity.
+            r=[0*z for _ in range(3)]
+            low=[0*z for _ in range(2)]
+            for ex,co in f.terms():
+                a,u,v,j,h=ex
+                pw=ex[var]
+                c=int(co)*z**j
+                if h==1 and a==0:r[0]+=c*w0**pw
+                if h:continue
+                if a==0 and pw:r[1]+=c*pw*w0**(pw-1)
+                target=2 if first else 1
+                if 0<=target-a<=pw:
+                    r[2]+=c*comb(pw,target-a)*w0**(pw-target+a)*w1**(target-a)
+                for k in range(target):
+                    if 0<=k-a<=pw:low[k]+=c*comb(pw,k-a)*w0**(pw-k+a)*w1**(k-a)
+            assert not any(low)
+            mats.append(r)
+        gcd=z*0
+        for x,y,k in combinations(mats,3):
+            det=(x[0]*(y[1]*k[2]-y[2]*k[1])-x[1]*(y[0]*k[2]-y[2]*k[0])+x[2]*(y[0]*k[1]-y[1]*k[0]))
+            gcd=gcd.gcd(det)
+        print('residual-support test',name,'gcd factors',gcd.factor(),flush=True)
+    # At the one omitted point of each affine conic parameterization use a
+    # second coordinate chart, and use z=1 at the omitted point of the line.
+    missing=[('unbarred',1,2,(0,0,1,0,0),-quarter),('barred',2,1,(0,1,0,0,0),-quarter)]
+    if first:missing.append(('zero sum',2,3,(0,0,0,1,0),2*third))
+    for name,var,fixed,point,der1 in missing:
+        matrices=[]
+        for f in polys:
+            row=[0,0,0]
+            for ex,c in f.terms():
+                if any(e and not point[k] for k,e in enumerate(ex) if k not in (0,var,4)):continue
+                a,w,h=ex[0],ex[var],ex[4]
+                if (a,w,h)==(0,0,1):row[0]+=int(c)
+                if (a,w,h)==(0,1,0):row[1]+=int(c)
+                if h==0 and a+w==(2 if first else 1):
+                    row[2]+=int(c)*(der1 if first else 0)**w
+            matrices.append(row)
+        out=0
+        for x,y,k in combinations(matrices,3):
+            out=(x[0]*(y[1]*k[2]-y[2]*k[1])-x[1]*(y[0]*k[2]-y[2]*k[0])+x[2]*(y[0]*k[1]-y[1]*k[0]))%p
+            if out:break
+        print('omitted chart point',name,point,'3-row minor',out,flush=True)
+
+
+def projective(prime, n, first, hilbert, residual, support, full):
     """Homogenize velocity fibers before specializing the state scaling."""
     sys.path.insert(0,str(HERE.parents[1]))
     from qslib import singular
@@ -184,9 +246,12 @@ def projective(prime, n, first, hilbert):
         weight=lambda e:sum(e)+e[-1]
         assert max(weight(e) for e,c in p.terms()) == bound
         return m.ctx.from_dict({e:c for e,c in p.terms() if weight(e)==bound})
-    m.field = [highest(p,sum(m.M)+2+int(i==6)) for i,p in enumerate(m.field)]
-    m.logfield = {i:m.field[i]//m.ctx.gen(i) for i in m.logfield}
-    f=highest(m.num0,8+sum(m.den0))
+    if full:
+        f=m.num0-13*m.ctx.term(exp_vec=m.den0)
+    else:
+        m.field = [highest(p,sum(m.M)+2+int(i==6)) for i,p in enumerate(m.field)]
+        m.logfield = {i:m.field[i]//m.ctx.gen(i) for i in m.logfield}
+        f=highest(m.num0,8+sum(m.den0))
     den=m.den0
     pol=[]
     names=('a','u','v','z','h')
@@ -203,14 +268,17 @@ def projective(prime, n, first, hilbert):
         pol.append(out.from_dict({e:c%prime for e,c in co.items()}))
         if j<n:f,den=m.prolong(f,den)
     pol=pol[first:]
-    print('projective velocity family; p',prime,'orders',first,'to',n,'lengths',list(map(len,pol)),flush=True)
+    print('projective velocity family;', 'full sample' if full else 'ordinary top', 'p',prime,'orders',first,'to',n,'lengths',list(map(len,pol)),flush=True)
+    if full:print('lower sample',m.params,'hFFF',13,flush=True)
+    if support:boundary_support(pol,prime,m.i,first)
     # All coefficients are over Z[1/D], reduced modulo the indicated prime.
     # h=0 slices record directions at infinity separately.
     text=singular.ring(prime,names)+'\n'+singular.ideal(pol,variables=names,char=prime)+'\n'
     text+='ideal G=std(I);\n'+singular.emit('cone','dim(G)')+'\n'
     text+='ideal Ib=I,h; ideal B=std(Ib);\n'+singular.emit('boundary','dim(B)')+'\n'
     text+='ideal Ia=I,h-1; ideal A=std(Ia);\n'+singular.emit('affine','dim(A)')+'\n'
-    text+='LIB "primdec.lib"; ideal R=radical(Ib);\n'+singular.emit('boundary_radical','R')+'\n'
+    if not full:
+        text+='LIB "primdec.lib"; ideal R=radical(Ib);\n'+singular.emit('boundary_radical','R')+'\n'
     plane='a+2*u+v+3*z-7*h'
     text+='ideal Sl=I,'+plane+',u-1; ideal Gl=std(Sl);\n'+singular.emit('slice_length','vdim(Gl)')+'\n'
     text+='ideal Sb=Sl,h; ideal Gb=std(Sb);\n'+singular.emit('slice_boundary_length','vdim(Gb)')+'\n'
@@ -227,14 +295,17 @@ def projective(prime, n, first, hilbert):
         text+=singular.emit('universal_contains_I','size(remainder)')+'\n'
         text+=singular.emit('hilb_all','hilb(G,2)')+'\n'+singular.emit('hilb_universal','hilb(Us,2)')+'\n'
         text+=singular.emit('hilb_h0','hilb(B,2)')+'\n'
-        text+='ideal E=quotient(I,U); ideal Er=radical(E);\n'+singular.emit('residual_support','Er')+'\n'
+        text+='ideal Ax=I,a-1; ideal Gax=std(Ax);\n'+singular.emit('a_axis_length','vdim(Gax)')+'\n'
+        text+='ideal Ax0=Ax,h; ideal Gax0=std(Ax0);\n'+singular.emit('a_axis_h0_length','vdim(Gax0)')+'\n'
+        if residual:
+            text+='ideal E=quotient(I,U); ideal Er=radical(E);\n'+singular.emit('residual_support','Er')+'\n'
     result=singular.run(text,timeout=240,max_rss_gb=2)
     print(result.summary(),flush=True)
     if not result.ok:
-        print(result.error_lines[:3],flush=True);raise SystemExit(3)
+        print('diagnostic only',result.error_lines[:3],result.raw_values,flush=True);raise SystemExit(3)
     print('cone, boundary cone, affine dimensions',result.values,flush=True)
     assert int(result.values['boundary'])<=int(result.values['cone'])
-    if first and n==7:
+    if first and n==7 and not full:
         assert result.values['slice_length']=='10' and result.values['slice_boundary_length']=='10'
         assert result.values['u_zero_cone_dimension']=='0'
     if hilbert:
@@ -292,6 +363,21 @@ def velocity_boundary():
         residue1=sp.factor((tangent1+slope*tangent0.diff(var)).subs(var,root))
         print('double section',var,'=',root,'+ a*',slope,'tangency',residue0,residue1,flush=True)
         assert residue0==residue1==0
+    sys.path.insert(0,str(HERE.parents[1]))
+    from qslib import singular
+    # After a complex linear rescaling of z, eta=z^2 in rational formulas.
+    script=singular.ring(0,('a','u','v','z','h'))+'\n'
+    script+='ideal U1=h,a^2,4*(z^2-u*(u+v))-a*(7*u+v);\n'
+    script+='ideal U2=h,a^2,4*(z^2+v*(u+v))+a*(u+7*v);\n'
+    script+='ideal U3=h,a^2,3*(u+v)-2*a; ideal U=intersect(U1,U2,U3); ideal G=std(U);\n'
+    script+='ideal R=h,a,(z^2-u*(u+v))*(z^2+v*(u+v)); ideal Gr=std(R);\n'
+    script+=singular.emit('doubled','hilb(G,2)')+'\n'+singular.emit('reduced','hilb(Gr,2)')+'\n'
+    result=singular.run(script,timeout=30,max_rss_gb=1)
+    print(result.summary(),flush=True)
+    if not result.ok:raise SystemExit(3)
+    print('universal Hilbert numerators over Q',result.values,flush=True)
+    assert tuple(map(int,result.value('doubled').split(',')))==(1,2,2,2,2,1,0)
+    assert tuple(map(int,result.value('reduced').split(',')))==(1,1,1,1,0)
 
 
 if __name__ == '__main__':
@@ -301,7 +387,10 @@ if __name__ == '__main__':
     parser.add_argument('--first',type=int,choices=(0,1),default=0)
     parser.add_argument('--boundary-check',action='store_true')
     parser.add_argument('--hilbert',action='store_true')
+    parser.add_argument('--residual',action='store_true')
+    parser.add_argument('--support',action='store_true')
+    parser.add_argument('--full',action='store_true')
     args=parser.parse_args()
     if args.boundary_check:velocity_boundary()
     elif args.projective is None:main()
-    else:projective(args.prime,args.projective,args.first,args.hilbert)
+    else:projective(args.prime,args.projective,args.first,args.hilbert,args.residual,args.support,args.full)

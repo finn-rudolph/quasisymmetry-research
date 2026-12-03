@@ -1,0 +1,27 @@
+L5_W12 0 degree 5 terms 78
+L5_W12 1 degree 6 terms 128
+L5_W12 2 degree 7 terms 198
+L5_W21 0 degree 5 terms 78
+L5_W21 1 degree 6 terms 128
+L5_W21 2 degree 7 terms 198
+L5_H04 0 degree 6 terms 128
+L5_H04 1 degree 7 terms 198
+L5_H04 2 degree 8 terms 293
+L5_H13 0 degree 6 terms 128
+L5_H13 1 degree 7 terms 198
+L5_H13 2 degree 8 terms 293
+L5_H22 0 degree 6 terms 114
+L5_H22 1 degree 7 terms 186
+L5_H22 2 degree 8 terms 279
+L5_H31 0 degree 6 terms 128
+L5_H31 1 degree 7 terms 198
+L5_H31 2 degree 8 terms 293
+L5_H40 0 degree 6 terms 128
+L5_H40 1 degree 7 terms 198
+L5_H40 2 degree 8 terms 293
+Xi 0 degree 4 terms 42
+Xi 1 degree 5 terms 76
+Xi 2 degree 6 terms 124
+OK; script sha256 2e0b4b3721505a36; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.15 GB {'cone': '2', 'affine': '-1', 'boundary': '2', 'hilb_full': '1, 3, 6, 10, 14, 15, 9, -7, -36, -75, -10, 56, 18, 0', 'hilb_boundary': '1, 2, 3, 4, 4, 1, -6, -9, 0, 4, 0', 'slice': '4', 'boundary_slice': '4', 'contains_full_conics': '0'}
+hilb_full linear coefficient 4 constant term 54
+hilb_boundary linear coefficient 4 constant term 26

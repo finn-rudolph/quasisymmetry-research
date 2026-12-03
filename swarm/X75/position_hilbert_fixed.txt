@@ -1,0 +1,8 @@
+projective velocity family; p 65537 orders 0 to 7 lengths [41, 75, 123, 191, 281, 400, 551, 742]
+residual-support test unbarred gcd factors (1, [(x, 8)])
+residual-support test barred gcd factors (1, [(x, 8)])
+omitted chart point unbarred (0, 0, 1, 0, 0) 3-row minor 0
+omitted chart point barred (0, 1, 0, 0, 0) 3-row minor 0
+OK; script sha256 b8367be0a95ff975; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.07 GB
+cone, boundary cone, affine dimensions {'cone': '2', 'boundary': '2', 'affine': '-1', 'boundary_radical': 'h,a*z,a*v,a*u,u^3*v+2*u^2*v^2+u*v^3+256*u^2*z^2-256*v^2*z^2+z^4', 'slice_length': '4', 'slice_boundary_length': '4', 'u_zero_cone_dimension': '0', 'universal_contains_I': '0', 'hilb_all': '1, 3, 6, 10, 14, 17, 18, 16, 10, 0, -14, -31, -49, -65, -76, -8, 92, 60, 0', 'hilb_universal': '1, 1, 1, 1, 0', 'hilb_h0': '1, 2, 3, 4, 4, 3, 1, -2, -6, -8, -1, 3, 0', 'a_axis_length': '20', 'a_axis_h0_length': '6'}
+projective Hilbert polynomials as (linear,constant) {'hilb_all': (4, 124), 'hilb_universal': (4, -2), 'hilb_h0': (4, 58)}

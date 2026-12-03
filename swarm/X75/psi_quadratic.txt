@@ -1,6 +1,0 @@
-first log order 2 {'C3': -48*(2*V + 1), 'L4_W11': 0, 'L5_W12': 0, 'L5_W21': 0, 'L4_H03': -(22*V + 13)/2, 'L5_H22': -6*(304*V + 215)}
-coefficient/augmented ranks 1 2
-first log order 3 {'C3': -40*(8*V - 1), 'L4_W11': 120*Z, 'L5_W12': 645*Z, 'L5_W21': -2580*Z, 'L4_H03': -5*(376*V + 15*Z - 47)/48, 'L5_H22': -1755*(8*V - 1)/2}
-coefficient/augmented ranks 2 2
-first log order 4 {'C3': -84*(8*V - 1), 'L4_W11': 560*Z, 'L5_W12': 360*V + 3500*Z - 27, 'L5_W21': 4*(360*V - 3500*Z - 27), 'L4_H03': -7*(324*V + 35*Z - 39)/24, 'L5_H22': -3*(53376*V - 6169)/8}
-coefficient/augmented ranks 2 3

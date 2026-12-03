@@ -1,0 +1,9 @@
+t -2*a*t
+c c*u
+d d*v
+a -a**2
+u a**2*(omF/(16*c*d*t) - 1/(4*c*d*t)) + a*(-u/4 - v/4) + j - u**2 - u*v
+v a**2*(omF/(16*c*d*t) - 1/(4*c*d*t)) + a*(-u/4 - v/4) - j - u*v - v**2
+j a**2*(-5*u/4 + 5*v/4) + 5*a*j/2 - j*u - j*v
+Xi field parameters ['omF']
+Xi at axial point -(omF - 4)*(60*c*d*t - omF + 4)/(16*c*d)

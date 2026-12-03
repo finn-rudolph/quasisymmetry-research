@@ -1,0 +1,11 @@
+L5_W12 unit I*c*d*t terms 44
+L5_W21 unit I*c*d terms 44
+L5_H04 unit c*d*t**3 terms 75
+L5_H13 unit c*d*t**2 terms 75
+L5_H22 unit c*d*t terms 39
+L5_H31 unit c*d terms 75
+L5_H40 unit c*d/t terms 75
+generic OK; script sha256 29631fb9ad29e978; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB {'cone': '2', 'hilbert': '1, 2, 3, 4, 4, 1, -6, -9, 0, 4, 0'}
+generic projective Hilbert polynomial (4, 26)
+zero OK; script sha256 fa8c1a553e1020cb; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.08 GB {'cone': '2', 'hilbert': '1, 2, 3, 4, 4, 1, -6, -7, 0, 2, 0'}
+zero projective Hilbert polynomial (4, 30)
