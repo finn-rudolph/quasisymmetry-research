@@ -6,7 +6,10 @@ every lane answers "if it succeeds, where could a counterexample still live?").
 
 ## Now (2 Dec 20:10; new session from 19:15)
 
-- **Workstation: no lane running.** M132 is PAUSED (1 h 53 of 4 h used, 2 h 07 left; cores 4-7). Its notes have
+- **M135 RUNNING** (Opus xhigh Agent, cores 0-3, 4 GB, 4 h from 2 Dec 20:10; agent ID in `swarm/.state/M135.agent`):
+  CERT21D's lifting diagnosis and the beta = 1 route (the user; no brief writer, `swarm/M135/BRIEF.md`). It may return
+  "QUESTION: ..." (answer, then resume it by SendMessage) or "PAUSED: waiting for ..." (cluster). When it ends: a referee.
+- **M132 not running.** M132 is PAUSED (1 h 53 of 4 h used, 2 h 07 left; cores 4-7). Its notes have
   "RESUME HERE"; its INBOX has every cluster answer so far. Plan (proposed to the user): resume it when its census
   jobs are in, as an Opus xhigh Agent with the standard lane prompt ("You are lane M132 ... Read rules/LANE.md.
   Cores 4-7. Time limit 2 h 07 from <now>"), telling it to resume from NOTES.md and INBOX.md. Its first and second
@@ -21,8 +24,7 @@ every lane answers "if it succeeds, where could a counterexample still live?").
     Any new census survivor: test it at level 5 first (`swarm/M132/review/` engines, minutes).
 - **CERT21D TIMED OUT** (31130767, 12-02 19:57; OUT row in JOBS.md): no certificate; checkpoint at 1000 lifting steps
   of the estimated 20000-35000; 255 s per step in the last start (26 s in the first job; estimate 1.5-3 s); about one
-  of 32 cores busy. Not resubmittable as is. Told the user; decision pending: drop (M127's referee's beta = 1 grading
-  is the fallback only if the user wants (ii-a)(b) exact), or have the lifting's slowness diagnosed first. Its files
+  of 32 cores busy. Not resubmittable as is. The user (20:08): M135 diagnoses the lifting and tries the beta = 1 route. Its files
   on the cluster (LU 195 GB, checkpoint) stay until decided.
 - **Watcher:** a background task of this session (started 20:08); restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
