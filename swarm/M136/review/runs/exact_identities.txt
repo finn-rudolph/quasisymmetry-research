@@ -1,0 +1,52 @@
+== degenerate.py p=65537
+(2) on KC1 = 0: row1 coefficient part = (256*gam*bet^2 + 65025*bet^3) * row0 coefficient part
+    det(rows 0,1,2) = +-E1 * mu_2 on KC1 = 0: True
+    det(rows 0,1,3) = +-E1 * mu_3 on KC1 = 0: True
+    det(rows 0,1,4) = +-E1 * mu_4 on KC1 = 0: True
+    det(rows 0,1,5) = +-E1 * mu_5 on KC1 = 0: True
+    det(rows 0,1,6) = +-E1 * mu_6 on KC1 = 0: True
+    det(rows 0,1,7) = +-E1 * mu_7 on KC1 = 0: True
+    det(rows 0,1,8) = +-E1 * mu_8 on KC1 = 0: True
+    det(rows 0,1,9) = +-E1 * mu_9 on KC1 = 0: True
+    mu_2 = 64 * (gam*bet + 65535*bet^2 + 32769*rho)^1 * (gam)^4 * (bet)^18
+    E1: 307 terms, factors [(307, 12, 1), ('bet', 5)]
+    KC2 on KC1 = 0: 2*gam*bet + 65533*bet^2 + rho
+== chain.py p=65537
+   pivot row 4: minor with row 0 = (gam^2*bet^2 + 38620*gam^2*lGG + 46227*gam^2 + 28084*gam*bet^3 + 42131*gam*bet*omF + 32768*gam*bet + 60856*bet^2*omF + 18724*bet^2 + 38620*omF^2 + 30428*omF + 38620*lFF + 4681)^1 * (gam)^5 * (bet)^21
+   KC4 (units stripped) = (65025*gam^2) * lGG + [11 terms]
+== stratum 5: KC1..KC4 = 0 imposed
+   row 1: proportional to row 0 (factor 8192*gam^3*bet^2 + 49153*gam^2*bet^3); pure condition E: 0 terms, deg -1
+   row 2: proportional to row 0 (factor 65505*gam^4*bet^4 + 128*gam^3*bet^5 + 65409*gam^2*bet^6); pure condition E: 0 terms, deg -1
+   row 3: proportional to row 0 (factor 512*gam^5*bet^6 + 62465*gam^4*bet^7 + 6144*gam^3*bet^8 + 61441*gam^2*bet^9); pure condition E: 0 terms, deg -1
+   row 4: proportional to row 0 (factor 1024*gam^8*bet^8 + 57345*gam^7*bet^9 + 24576*gam^6*bet^10 + 32769*gam^5*bet^11 + 16384*gam^4*bet^12); pure condition E: 0 terms, deg -1
+   row 5: proportional to row 0 (factor 49153*gam^9*bet^10 + 32766*gam^8*bet^11 + 10*gam^7*bet^12 + 65517*gam^6*bet^13 + 20*gam^5*bet^14 + 65529*gam^4*bet^15); pure condition E: 0 terms, deg -1
+   row 6: proportional to row 0 (factor 64*gam^10*bet^12 + 64769*gam^9*bet^13 + 3840*gam^8*bet^14 + 55297*gam^7*bet^15 + 15360*gam^6*bet^16 + 53249*gam^5*bet^17 + 4096*gam^4*bet^18); pure condition E: 0 terms, deg -1
+   row 7: proportional to row 0 (factor 64513*gam^11*bet^14 + 14336*gam^10*bet^15 + 45058*gam^9*bet^16 + 24572*gam^8*bet^17 + 16393*gam^7*bet^18 + 32758*gam^6*bet^19 + 7*gam^5*bet^20 + 65535*gam^4*bet^21); pure condition E: 0 terms, deg -1
+   row 8: proportional to row 0 (factor 63489*gam^14*bet^16 + 32768*gam^13*bet^17 + 32772*gam^12*bet^18 + 65523*gam^11*bet^19 + 35*gam^10*bet^20 + 65481*gam^9*bet^21 + 56*gam^8*bet^22 + 65505*gam^7*bet^23 + 8*gam^6*bet^24); pure condition E: 0 terms, deg -1
+   row 9: proportional to row 0 (factor 32768*gam^15*bet^18 + 9*gam^14*bet^19 + 65465*gam^13*bet^20 + 336*gam^12*bet^21 + 64529*gam^11*bet^22 + 2016*gam^10*bet^23 + 62849*gam^9*bet^24 + 2304*gam^8*bet^25 + 64385*gam^7*bet^26 + 256*gam^6*bet^27); pure condition E: 0 terms, deg -1
+== degenerate.py p=65521
+(2) on KC1 = 0: row1 coefficient part = (24297*gam*bet^2 + 16927*bet^3) * row0 coefficient part
+    det(rows 0,1,2) = +-E1 * mu_2 on KC1 = 0: True
+    det(rows 0,1,3) = +-E1 * mu_3 on KC1 = 0: True
+    det(rows 0,1,4) = +-E1 * mu_4 on KC1 = 0: True
+    det(rows 0,1,5) = +-E1 * mu_5 on KC1 = 0: True
+    det(rows 0,1,6) = +-E1 * mu_6 on KC1 = 0: True
+    det(rows 0,1,7) = +-E1 * mu_7 on KC1 = 0: True
+    det(rows 0,1,8) = +-E1 * mu_8 on KC1 = 0: True
+    det(rows 0,1,9) = +-E1 * mu_9 on KC1 = 0: True
+    mu_2 = 64 * (gam*bet + 65519*bet^2 + 32761*rho)^1 * (gam)^4 * (bet)^18
+    E1: 307 terms, factors [(307, 12, 1), ('bet', 5)]
+    KC2 on KC1 = 0: 2*gam*bet + 65517*bet^2 + rho
+== chain.py p=65521
+   pivot row 4: minor with row 0 = (gam^2*bet^2 + 1170*gam^2*lGG + 64936*gam^2 + 18717*gam*bet^3 + 60841*gam*bet*omF + 32760*gam*bet + 51481*bet^2*omF + 56160*bet^2 + 1170*omF^2 + 58501*omF + 1170*lFF + 14040)^1 * (gam)^5 * (bet)^21
+   KC4 (units stripped) = (56819*gam^2) * lGG + [11 terms]
+== stratum 5: KC1..KC4 = 0 imposed
+   row 1: proportional to row 0 (factor 53000*gam^3*bet^2 + 25042*gam^2*bet^3); pure condition E: 0 terms, deg -1
+   row 2: proportional to row 0 (factor 56787*gam^4*bet^4 + 34936*gam^3*bet^5 + 30585*gam^2*bet^6); pure condition E: 0 terms, deg -1
+   row 3: proportional to row 0 (factor 36073*gam^5*bet^6 + 45646*gam^4*bet^7 + 39750*gam^3*bet^8 + 39021*gam^2*bet^9); pure condition E: 0 terms, deg -1
+   row 4: proportional to row 0 (factor 16312*gam^8*bet^8 + 546*gam^7*bet^9 + 63883*gam^6*bet^10 + 2184*gam^5*bet^11 + 64429*gam^4*bet^12); pure condition E: 0 terms, deg -1
+   row 5: proportional to row 0 (factor 28907*gam^9*bet^10 + 38535*gam^8*bet^11 + 42423*gam^7*bet^12 + 46196*gam^6*bet^13 + 19325*gam^5*bet^14 + 57791*gam^4*bet^15); pure condition E: 0 terms, deg -1
+   row 6: proportional to row 0 (factor 33780*gam^10*bet^12 + 53287*gam^9*bet^13 + 61170*gam^8*bet^14 + 33443*gam^7*bet^15 + 48117*gam^6*bet^16 + 819*gam^5*bet^17 + 65248*gam^4*bet^18); pure condition E: 0 terms, deg -1
+   row 7: proportional to row 0 (factor 22282*gam^11*bet^14 + 15657*gam^10*bet^15 + 37100*gam^9*bet^16 + 51056*gam^8*bet^17 + 28930*gam^7*bet^18 + 30805*gam^6*bet^19 + 23144*gam^5*bet^20 + 30828*gam^4*bet^21); pure condition E: 0 terms, deg -1
+   row 8: proportional to row 0 (factor 6543*gam^14*bet^16 + 26354*gam^13*bet^17 + 12085*gam^12*bet^18 + 17181*gam^11*bet^19 + 55329*gam^10*bet^20 + 3203*gam^9*bet^21 + 62318*gam^8*bet^22 + 48631*gam^7*bet^23 + 36983*gam^6*bet^24); pure condition E: 0 terms, deg -1
+   row 9: proportional to row 0 (factor 51903*gam^15*bet^18 + 48561*gam^14*bet^19 + 4638*gam^13*bet^20 + 43877*gam^12*bet^21 + 64932*gam^11*bet^22 + 1178*gam^10*bet^23 + 42110*gam^9*bet^24 + 48147*gam^8*bet^25 + 8687*gam^7*bet^26 + 27190*gam^6*bet^27); pure condition E: 0 terms, deg -1

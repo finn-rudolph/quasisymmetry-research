@@ -1,0 +1,31 @@
+M136 referee: independent level-5 W rows along X-orbits at Fix (X73 referee engine), S = 14, seed 11, p = 65537
+(V) L5_W12 s-coefficients 0..9 agree between S = 14 and S = 17 (24s); per row (all m = 0): {'K': 15, 'g': 15, 'L4_W11': 12, 'L5_W12': 10, 'L5_W21': 10, 'H2_02': 13, 'H2_11': 14, 'H2_20': 13, 'L4_H03': 11, 'L4_H12': 11, 'L4_H21': 11, 'L4_H30': 11}
+    rows compared: n = 0..9
+point 0: gam -4 bet 7 rho -8 consts {'hF': '-3/2', 'hFF': '-9/4', 'omF': '1/4', 'lFF': '9/2', 'lGG': '7/2'}
+  (0) level 3 (H-h)_2 == 0 along the orbit: True; L4_W11 == 0 along the orbit: True; the four L4_H rows give one Xi_4(s) (orders < 11): True, Xi_4(0) real: True
+  (1) lane row_n == n! bet^e_n * engine row_n (all three columns) for n = 0..9: True; e_n = [7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  W21 = conj(W12) entrywise along the orbit (orders < 10): True
+  (2) N_2, N_4 lane/engine ratios: [(0, 2, 2401), (0, 4, 52112)] (40s)
+point 1: gam -4 bet 7 rho 6 consts {'hF': '-7/4', 'hFF': '-1/4', 'omF': '8', 'lFF': '-1/3', 'lGG': '-2/3'}
+  (0) level 3 (H-h)_2 == 0 along the orbit: True; L4_W11 == 0 along the orbit: True; the four L4_H rows give one Xi_4(s) (orders < 11): True, Xi_4(0) real: True
+  (1) lane row_n == n! bet^e_n * engine row_n (all three columns) for n = 0..9: True; e_n = [7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  W21 = conj(W12) entrywise along the orbit (orders < 10): True
+  (2) N_2, N_4 lane/engine ratios: [(1, 2, 2401), (1, 4, 52112)] (57s)
+point 2: gam -9 bet 9 rho 3 consts {'hF': '3', 'hFF': '-9', 'omF': '-3/2', 'lFF': '-2', 'lGG': '3/4'}
+  (0) level 3 (H-h)_2 == 0 along the orbit: True; L4_W11 == 0 along the orbit: True; the four L4_H rows give one Xi_4(s) (orders < 11): True, Xi_4(0) real: True
+  (1) lane row_n == n! bet^e_n * engine row_n (all three columns) for n = 0..9: True; e_n = [7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  W21 = conj(W12) entrywise along the orbit (orders < 10): True
+  (2) N_2, N_4 lane/engine ratios: [(2, 2, 6561), (2, 4, 7145)] (73s)
+  (2) points 0 and 1 share gam, bet: N ratios equal (lane N = engine N times a unit gam^a bet^b c): True
+stratum 1 trial 0: KC zero [False, False, False, False]; coefficient parts of rows 1..9 proportional to row 0: [False, False, False, False, False, False, False, False, False]; first non-proportional row (pivot) 1 (expected 1): True; pure conditions E_r == 0 on the proportional rows: []; D^k a == 0 at 0 for k = 1..5: [False, False, False, False, False]: True (82s)
+stratum 1 trial 1: KC zero [False, False, False, False]; coefficient parts of rows 1..9 proportional to row 0: [False, False, False, False, False, False, False, False, False]; first non-proportional row (pivot) 1 (expected 1): True; pure conditions E_r == 0 on the proportional rows: []; D^k a == 0 at 0 for k = 1..5: [False, False, False, False, False]: True (90s)
+stratum 2 trial 0: KC zero [True, False, False, False]; coefficient parts of rows 1..9 proportional to row 0: [True, False, False, False, False, False, False, False, False]; first non-proportional row (pivot) 2 (expected 2): True; pure conditions E_r == 0 on the proportional rows: [False]; D^k a == 0 at 0 for k = 1..5: [True, False, False, False, False]: True (99s)
+stratum 2 trial 1: KC zero [True, False, False, False]; coefficient parts of rows 1..9 proportional to row 0: [True, False, False, False, False, False, False, False, False]; first non-proportional row (pivot) 2 (expected 2): True; pure conditions E_r == 0 on the proportional rows: [False]; D^k a == 0 at 0 for k = 1..5: [True, False, False, False, False]: True (112s)
+stratum 3 trial 0: KC zero [True, True, False, False]; coefficient parts of rows 1..9 proportional to row 0: [True, True, False, False, False, False, False, False, False]; first non-proportional row (pivot) 3 (expected 3): True; pure conditions E_r == 0 on the proportional rows: [False, False]; D^k a == 0 at 0 for k = 1..5: [True, True, False, False, False]: True (124s)
+stratum 3 trial 1: KC zero [True, True, False, False]; coefficient parts of rows 1..9 proportional to row 0: [True, True, False, False, False, False, False, False, False]; first non-proportional row (pivot) 3 (expected 3): True; pure conditions E_r == 0 on the proportional rows: [False, False]; D^k a == 0 at 0 for k = 1..5: [True, True, False, False, False]: True (136s)
+stratum 4 trial 0: KC zero [True, True, True, False]; coefficient parts of rows 1..9 proportional to row 0: [True, True, True, False, False, False, False, False, False]; first non-proportional row (pivot) 4 (expected 4): True; pure conditions E_r == 0 on the proportional rows: [False, False, False]; D^k a == 0 at 0 for k = 1..5: [True, True, True, False, False]: True (146s)
+stratum 4 trial 1: KC zero [True, True, True, False]; coefficient parts of rows 1..9 proportional to row 0: [True, True, True, False, False, False, False, False, False]; first non-proportional row (pivot) 4 (expected 4): True; pure conditions E_r == 0 on the proportional rows: [False, False, False]; D^k a == 0 at 0 for k = 1..5: [True, True, True, False, False]: True (155s)
+stratum 5 trial 0: KC zero [True, True, True, True]; coefficient parts of rows 1..9 proportional to row 0: [True, True, True, True, True, True, True, True, True]; first non-proportional row (pivot) None (expected None): True; pure conditions E_r == 0 on the proportional rows: [True, True, True, True, True, True, True, True, True]; D^k a == 0 at 0 for k = 1..5: [True, True, True, True, True]: True (162s)
+stratum 5 trial 1: KC zero [True, True, True, True]; coefficient parts of rows 1..9 proportional to row 0: [True, True, True, True, True, True, True, True, True]; first non-proportional row (pivot) None (expected None): True; pure conditions E_r == 0 on the proportional rows: [True, True, True, True, True, True, True, True, True]; D^k a == 0 at 0 for k = 1..5: [True, True, True, True, True]: True (170s)
+ALL OK (170s)
+exit 0

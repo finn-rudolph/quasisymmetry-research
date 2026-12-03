@@ -24,14 +24,13 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
-- **Memory shares:** X79 3, X78 3, M138 2, M136's referee 1 = 9 GB.
+- **Memory shares:** X79 3, X78 3, M138 2 = 8 GB (1 GB free).
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
-- **M136 ENDED** 14:59 (time limit): strata 3-4 [1] at the top; stratum 2 only isolated points can remain; stratum 1
-  open above rung 2 (top out of reach). Referee running (Opus, cores 8-11, 1 GB). ST2 (both primes) and S1R3 (both)
-  still on the cluster: a referee addendum when they end. M132's C53t/C61t survivors: the W filter not applied (how:
-  M136 result.md).
+- **M136 ENDED and refereed** (REVIEW committed): S3, S4 [1] (CLAIM); S2 a finite set (not 'isolated points of V5':
+  for the merge, use the review's wording); S1 open above rung 2. Addendum when ST2 and S1R3 end (both primes).
+  M132's C53t (done) and C61t: a late referee with M136's W filter. Cores 8-11 free.
 - **X76 ENDED** and refereed (REVIEW.md, 09:20): no errors; three small new results for the graph merge; no new lane on
   the quotient (the referee). Its optional next question (bundle form: which curvature components force the fibre loop
   constant; X65 open question 4) is a proposal for the user.
@@ -63,8 +62,6 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
 
 - X76 referee: a cheap check of a(p) in Theorem A_p against identity (5) (`swarm/X76/REVIEW.md`, Next steps). Small;
   could go to a referee-style check rather than a lane.
-- M136 brief writer: the census at new primes only with the level-5 conditions moved into the enumeration (below
-  p^7 per chart) (`swarm/M136/BRIEF_NOTES.md`). Only if M136's top rung stays out of reach.
 - X72 referee: Section 12 write-up to ACCEPTED; aspect-ratio uniformity (`swarm/X72/REVIEW.md`).
 - M134 referee: the symmetric pressure census at level 4 with a level-5 filter (`swarm/M134/REVIEW.md`; M133's
   alternative route). With M136's level-5 tooling this may now be cheap.
@@ -75,6 +72,10 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
   analyst-days, no cluster; the best follow-up, moderate value. (2) A short lane: does the off-diagonal strain alone
   force Killing; does the one-component argument work order by order (a cheap diagnostic on (AX_p) stage solutions)
   (`swarm/X77/REVIEW.md`). No more curved-model constructions.
+- M136 referee: level-6 rows as extra equations for the S1 top (level 5 made rung 2 far cheaper than level 4); exact
+  certificates over Q for S3, S4 (a Q(i) generator, or a hand proof for S4); the census at new primes with the W
+  conditions in the enumeration (p^6 per chart); the same stratification for non-symmetric (R5); S1 coordinate slices
+  if S1R3 ends well under 380 GB (`swarm/M136/REVIEW.md`). Replaces M136's brief writer's census line.
 - M132 referee (tooling, no lane): an assert in census_merge.py that all slices carry the same twist flag.
 
 ## Notes

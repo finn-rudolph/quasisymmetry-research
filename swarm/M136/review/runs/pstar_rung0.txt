@@ -1,0 +1,20 @@
+  check W_2 at [55643, 7748, 16227]: symbolic == numeric * bet^27: True
+  check W_3 at [55643, 7748, 16227]: symbolic == numeric * bet^29: True
+  check W_4 at [55643, 7748, 16227]: symbolic == numeric * bet^31: True
+  check W_5 at [55643, 7748, 16227]: symbolic == numeric * bet^33: True
+  check W_6 at [55643, 7748, 16227]: symbolic == numeric * bet^35: True
+  check W_7 at [55643, 7748, 16227]: symbolic == numeric * bet^37: True
+  check W_2 at [29261, 8109, 51994]: symbolic == numeric * bet^27: True
+  check W_3 at [29261, 8109, 51994]: symbolic == numeric * bet^29: True
+  check W_4 at [29261, 8109, 51994]: symbolic == numeric * bet^31: True
+  check W_5 at [29261, 8109, 51994]: symbolic == numeric * bet^33: True
+  check W_6 at [29261, 8109, 51994]: symbolic == numeric * bet^35: True
+  check W_7 at [29261, 8109, 51994]: symbolic == numeric * bet^37: True
+  check W_2 at [6500, 28978, 6106]: symbolic == numeric * bet^27: True
+  check W_3 at [6500, 28978, 6106]: symbolic == numeric * bet^29: True
+  check W_4 at [6500, 28978, 6106]: symbolic == numeric * bet^31: True
+  check W_5 at [6500, 28978, 6106]: symbolic == numeric * bet^33: True
+  check W_6 at [6500, 28978, 6106]: symbolic == numeric * bet^35: True
+  check W_7 at [6500, 28978, 6106]: symbolic == numeric * bet^37: True
+RUN l5_d0_s7_p65537_X6_W7_g1_fixed_main.ms: UNIT (g1, 1 elements); input sha256 891ec617bac45c4a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.22 GB
+RUN l4_d0_s7_p65537_K12_fixed_main.ms: BASIS (g1, 4 elements); input sha256 7f89f476a1355717; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.22 GB

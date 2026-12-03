@@ -1,0 +1,10 @@
+stratum 4: pivot minor of rows 0, 4 = KC4 * (65535): checked
+RUN S4_p65537_X6_R7_g4_kill.ms: BASIS (g2, 4 elements); input sha256 c72c5f4b89a009c0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S4_p65537_X6_R7_g4_ctl.ms: BASIS (g2, 4 elements); input sha256 81829d862abbee6f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S4_p65537_X6_R7_g4_rab.ms: UNIT (g1, 1 elements); input sha256 ff5eb9df0f9bebb1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.32 GB
+CONTROL kill == ctl (reduced bases): True
+stratum 4: pivot minor of rows 0, 4 = KC4 * (56785): checked
+RUN S4_p65521_X6_R7_g4_kill.ms: BASIS (g2, 4 elements); input sha256 319fb57526ba586d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S4_p65521_X6_R7_g4_ctl.ms: BASIS (g2, 4 elements); input sha256 2188d36b3d8d9792; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S4_p65521_X6_R7_g4_rab.ms: UNIT (g1, 1 elements); input sha256 2a1cadb561263da6; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.32 GB
+CONTROL kill == ctl (reduced bases): True

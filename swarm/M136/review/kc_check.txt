@@ -1,0 +1,36 @@
+M136 referee: the lane's KC1..KC4 (dump) against KC from the field (r4_exact) at rational points, p = 65537
+stratum 1 trial 0: zero pattern lane [False, False, False, False], here [False, False, False, False]; equal: True; ratios lane/here [1, 1, 65535, 4]
+stratum 1 trial 1: zero pattern lane [False, False, False, False], here [False, False, False, False]; equal: True; ratios lane/here [1, 1, 49154, 28674]
+stratum 1 trial 2: zero pattern lane [False, False, False, False], here [False, False, False, False]; equal: True; ratios lane/here [1, 1, 49154, 28674]
+stratum 2 trial 0: zero pattern lane [True, False, False, False], here [True, False, False, False]; equal: True; ratios lane/here [None, 1, 4, 16]
+stratum 2 trial 1: zero pattern lane [True, False, False, False], here [True, False, False, False]; equal: True; ratios lane/here [None, 1, 32770, 49155]
+stratum 2 trial 2: zero pattern lane [True, False, False, False], here [True, False, False, False]; equal: True; ratios lane/here [None, 1, 43692, 29128]
+stratum 3 trial 0: zero pattern lane [True, True, False, False], here [True, True, False, False]; equal: True; ratios lane/here [None, None, 65530, 49]
+stratum 3 trial 1: zero pattern lane [True, True, False, False], here [True, True, False, False]; equal: True; ratios lane/here [None, None, 2, 4]
+stratum 3 trial 2: zero pattern lane [True, True, False, False], here [True, True, False, False]; equal: True; ratios lane/here [None, None, 1, 1]
+stratum 4 trial 0: zero pattern lane [True, True, True, False], here [True, True, True, False]; equal: True; ratios lane/here [None, None, None, 28673]
+stratum 4 trial 1: zero pattern lane [True, True, True, False], here [True, True, True, False]; equal: True; ratios lane/here [None, None, None, 1]
+stratum 4 trial 2: zero pattern lane [True, True, True, False], here [True, True, True, False]; equal: True; ratios lane/here [None, None, None, 49153]
+stratum 5 trial 0: zero pattern lane [True, True, True, True], here [True, True, True, True]; equal: True; ratios lane/here [None, None, None, None]
+stratum 5 trial 1: zero pattern lane [True, True, True, True], here [True, True, True, True]; equal: True; ratios lane/here [None, None, None, None]
+stratum 5 trial 2: zero pattern lane [True, True, True, True], here [True, True, True, True]; equal: True; ratios lane/here [None, None, None, None]
+generic points with equal gam, bet: ratios lane/here [(1, 1, 32769, 49153), (1, 1, 32769, 49153), (1, 1, 32769, 49153)]; equal: True
+KC CHECK OK
+M136 referee: the lane's KC1..KC4 (dump) against KC from the field (r4_exact) at rational points, p = 65521
+stratum 1 trial 0: zero pattern lane [False, False, False, False], here [False, False, False, False]; equal: True; ratios lane/here [1, 1, 65519, 4]
+stratum 1 trial 1: zero pattern lane [False, False, False, False], here [False, False, False, False]; equal: True; ratios lane/here [1, 1, 49142, 28667]
+stratum 1 trial 2: zero pattern lane [False, False, False, False], here [False, False, False, False]; equal: True; ratios lane/here [1, 1, 49142, 28667]
+stratum 2 trial 0: zero pattern lane [True, False, False, False], here [True, False, False, False]; equal: True; ratios lane/here [None, 1, 4, 16]
+stratum 2 trial 1: zero pattern lane [True, False, False, False], here [True, False, False, False]; equal: True; ratios lane/here [None, 1, 32762, 49143]
+stratum 2 trial 2: zero pattern lane [True, False, False, False], here [True, False, False, False]; equal: True; ratios lane/here [None, 1, 21841, 36401]
+stratum 3 trial 0: zero pattern lane [True, True, False, False], here [True, True, False, False]; equal: True; ratios lane/here [None, None, 65514, 49]
+stratum 3 trial 1: zero pattern lane [True, True, False, False], here [True, True, False, False]; equal: True; ratios lane/here [None, None, 2, 4]
+stratum 3 trial 2: zero pattern lane [True, True, False, False], here [True, True, False, False]; equal: True; ratios lane/here [None, None, 1, 1]
+stratum 4 trial 0: zero pattern lane [True, True, True, False], here [True, True, True, False]; equal: True; ratios lane/here [None, None, None, 28666]
+stratum 4 trial 1: zero pattern lane [True, True, True, False], here [True, True, True, False]; equal: True; ratios lane/here [None, None, None, 1]
+stratum 4 trial 2: zero pattern lane [True, True, True, False], here [True, True, True, False]; equal: True; ratios lane/here [None, None, None, 49141]
+stratum 5 trial 0: zero pattern lane [True, True, True, True], here [True, True, True, True]; equal: True; ratios lane/here [None, None, None, None]
+stratum 5 trial 1: zero pattern lane [True, True, True, True], here [True, True, True, True]; equal: True; ratios lane/here [None, None, None, None]
+stratum 5 trial 2: zero pattern lane [True, True, True, True], here [True, True, True, True]; equal: True; ratios lane/here [None, None, None, None]
+generic points with equal gam, bet: ratios lane/here [(1, 1, 32761, 49141), (1, 1, 32761, 49141), (1, 1, 32761, 49141)]; equal: True
+KC CHECK OK

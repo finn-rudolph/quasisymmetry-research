@@ -1,0 +1,10 @@
+p = 65537, unknowns ['gam', 'bet', 'omF', 'lFF', 'lGG'], equations ['N2', 'N4', 'N6', 'E1', 'E2', 'E3', 'D5', 'D6', 'D7']
+OK; script sha256 03320eab59f1c294; Singular 4.4.1 /usr/bin/Singular; 0.4 s; peak 0.04 GB
+(a) Singular std: 1 in <eqs, 1 - z gam bet KC4>: 1
+(b) power of KC4 dividing each equation: {'N2': '1', 'N4': '1', 'N6': '1', 'E1': '1', 'E2': '1', 'E3': '1', 'D5': '2', 'D6': '2', 'D7': '2'}
+(c) cofactors with guard gam bet only: unit: 1
+p = 65521, unknowns ['gam', 'bet', 'omF', 'lFF', 'lGG'], equations ['N2', 'N4', 'N6', 'E1', 'E2', 'E3', 'D5', 'D6', 'D7']
+OK; script sha256 e32c4702874da06a; Singular 4.4.1 /usr/bin/Singular; 0.4 s; peak 0.04 GB
+(a) Singular std: 1 in <eqs, 1 - z gam bet KC4>: 1
+(b) power of KC4 dividing each equation: {'N2': '1', 'N4': '1', 'N6': '1', 'E1': '1', 'E2': '1', 'E3': '1', 'D5': '2', 'D6': '2', 'D7': '2'}
+(c) cofactors with guard gam bet only: unit: 1

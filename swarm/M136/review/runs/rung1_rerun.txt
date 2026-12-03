@@ -1,0 +1,16 @@
+RUN S1_p65537_X6_R7_g4_d1_s7_kill.ms: BASIS (g2, 15 elements); input sha256 d625f5f21558550c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S1_p65537_X6_R7_g4_d1_s7_ctl.ms: BASIS (g2, 15 elements); input sha256 5d2d6054a03992eb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S1_p65537_X6_R7_g4_d1_s7_rab.ms: UNIT (g1, 1 elements); input sha256 161ba984b633c7d4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 9.2 s; peak 0.67 GB
+CONTROL kill == ctl (reduced bases): True
+RUN S2_p65537_X6_R7_g4_d1_s7_kill.ms: BASIS (g2, 21 elements); input sha256 389ec9441ed91d5a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S2_p65537_X6_R7_g4_d1_s7_ctl.ms: BASIS (g2, 21 elements); input sha256 e7bb64dd2b699c07; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S2_p65537_X6_R7_g4_d1_s7_rab.ms: UNIT (g1, 1 elements); input sha256 30b24561cbaf89f7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 11.6 s; peak 0.48 GB
+CONTROL kill == ctl (reduced bases): True
+RUN S1_p65521_X6_R7_g4_d1_s7_kill.ms: BASIS (g2, 15 elements); input sha256 3e5ffdd3ca88f373; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S1_p65521_X6_R7_g4_d1_s7_ctl.ms: BASIS (g2, 15 elements); input sha256 6333d4cac1dda0e1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S1_p65521_X6_R7_g4_d1_s7_rab.ms: UNIT (g1, 1 elements); input sha256 68f27ddaf51e1978; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 8.6 s; peak 0.64 GB
+CONTROL kill == ctl (reduced bases): True
+RUN S2_p65521_X6_R7_g4_d1_s7_kill.ms: BASIS (g2, 21 elements); input sha256 66942e955bfdeadd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S2_p65521_X6_R7_g4_d1_s7_ctl.ms: BASIS (g2, 21 elements); input sha256 01ae0b4897243e05; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S2_p65521_X6_R7_g4_d1_s7_rab.ms: UNIT (g1, 1 elements); input sha256 b37e85fa9cf13ff3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 10.9 s; peak 0.43 GB
+CONTROL kill == ctl (reduced bases): True
