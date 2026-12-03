@@ -1,0 +1,12 @@
+O2 repaired by slot (1, 8) degree 2 attempt 0
+after O2 repair: next obstruction at order 3 [44174383]
+O3 at two values of slot (2, 7) [55135304, 43218519]
+after O3 repair: next obstruction at order 4 [65220865]
+constant hF -> (order of first obstruction, value): [(2, 46390749), (2, 58015607), (2, 2531628), (2, 25781344)]
+constant hFF -> (order of first obstruction, value): [(2, 36746212), (2, 36746220), (2, 36746228), (2, 36746244)]
+constant omF -> (order of first obstruction, value): [(2, 46719969), (2, 22631830), (2, 65652528), (2, 17476250)]
+constant omG -> (order of first obstruction, value): [(2, 38722516), (2, 11796638), (2, 51979597), (2, 65236678)]
+constant lFF -> (order of first obstruction, value): [(3, 25219396), (3, 26631904), (3, 28044412), (3, 30869428)]
+constant lFG -> (order of first obstruction, value): [(3, 24595293), (3, 61824664), (3, 31945198), (3, 39295103)]
+constant lGG -> (order of first obstruction, value): [(3, 24732036), (3, 61809840), (3, 31778807), (3, 38825578)]
+no single constant repairs O4 here

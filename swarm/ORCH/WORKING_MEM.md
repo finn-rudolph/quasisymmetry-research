@@ -15,9 +15,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M132 ENDED** 08:08 (resumed about 07:58, ran 10 min; result.md final). Its referee addendum for the cluster
   results runs (Opus, cores 4-7, 3 GB; into swarm/M132/REVIEW.md). Then: usage in LANES.md, commit, tell the user.
   C53t/C61t later: a late referee (the expected survivors are in result.md, "Unfinished runs").
-- **Brief writers** (Opus, from about 08:00, 3 GB each): X75 (cores 0-3): (R5) non-constant curvature, lane on Astra max
-  effort (codex_lane.sh with CODEX_EFFORT=ultra, the user's choice), 4 h; M136 (cores 8-11): the (R5_sigma) census
-  with the level-5 filter, Opus xhigh, 4 h. Read their briefs critically, show the user; launch per ORCH.md step 3 (no go needed unless I disagree with a verdict).
+- **X75 RUNNING** from 08:40 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 0-3, 3 GB): (R5) nonconstant curvature,
+  alternative-2 poles first, E_6 secondary. Its brief writer's first test is unrefereed (BRIEF_NOTES.md).
+- **M136 brief writer** (Opus, from about 08:00, cores 8-11, 3 GB): the (R5_sigma) census with the level-5 filter;
+  the lane Opus xhigh, 4 h. Launch per ORCH.md step 3 unless I disagree with its verdict.
 - **X76** (independent, the user's quotient question; Astra ultra, cores 12-15, 2 GB, no time limit: technical bound
   720 h; started 3 Dec 08:4x). Logs swarm/.state/indep_X76.*; when it ends: --collect, then a referee.
 - **Memory shares:** referee M132 3 + brief writers X75 3, M136 3 + X76 2 = 11 GB until the referee and the brief writers

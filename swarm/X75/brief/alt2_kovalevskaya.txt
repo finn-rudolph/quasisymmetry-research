@@ -1,0 +1,18 @@
+Q2 weights present [1, 2, 3]
+Qb2 weights present [1, 2, 3]
+ImQQ3 weights present [2, 3, 4, 5]
+constants in the dominant part of Q2 []
+constants in the dominant part of Qb2 []
+constants in the dominant part of ImQQ3 ['omG']
+J0 from DQ1 = Q2: [0]
+leading residual K0 0
+leading residual Kb0 0
+leading residual g0 0
+leading residual gb0 0
+leading residual Q0 0
+leading residual Qb0 0
+leading residual Q1 0
+leading residual Qb1 0
+leading residual J 0
+characteristic polynomial of the Kovalevskaya matrix: -r**2*(r - 4)*(r - 3)*(r - 2)**2*(r - 1)**2*(r + 1)
+resonances: {4: 1, 3: 1, -1: 1, 2: 2, 1: 2, 0: 2}

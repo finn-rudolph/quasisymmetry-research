@@ -1,0 +1,19 @@
+m = 0 degree with 12 points 11 with 14 points 13
+m = 1 degree with 12 points 1 with 14 points 1
+O4 as a polynomial in lFF: degree 1 roots [51734257]
+lFF = 51734257 : log-free to order 22 -> True None None
+w0 series (constant expected): (0, [48720309, 0, 0, 0, 0, 0], 21)
+k = K Kb: (-2, [67108833, 34338473, 54604300], 21)
+Xi_4 (h_FFF): (0, [55647567, 53483308, 54575681, 25438848], 21)
+row 0 coefficient valuations [-3, -3, -3, -3] rhs -5
+row 1 coefficient valuations [-3, -3, -3, -3] rhs -5
+row 2 coefficient valuations [-4, -4, -4, -4] rhs -6
+row 3 coefficient valuations [-4, -4, -4, -4] rhs -6
+det of the 4x4 cubic system (Lemma 1): (-4, [47232452, 66542195], 7)
+M_FFF: (-8, [59946251, 30942311, 41570169, 32545385], 3)
+M_FFG: (-8, [43054865, 17046342, 25366512, 9587345], 3)
+M_FGG: (-8, [22303538, 18027190, 33452457, 53851606], 3)
+M_GGG: (-8, [9853731, 52016836, 37366546, 25347853], 3)
+H22 parts: ['None', 'hFFFF', 'mFFF', 'mFFG', 'mFGG', 'mGGG']
+L (h_FFFF): (-8, [24594370, 58531464, 54841451, 52327134], 3)
+EXIT 0
