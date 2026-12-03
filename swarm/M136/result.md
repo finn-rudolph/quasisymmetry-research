@@ -1,4 +1,4 @@
-Last updated 2026-12-03 09:55 by M136 (Claude Opus 5.5) -- DRAFT, pending cluster answers ST1, ST2, S1R3, S2R3
+Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluster answers ST1, ST2, S1R3, S2R3
 
 # M136 result: the stellarator-symmetric (R5) at all constants, by exact stratified elimination
 
@@ -6,31 +6,115 @@ Last updated 2026-12-03 09:55 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
 
 1. **The brief's W_n are degenerate on KC1 = 0; L2's non-unit was an artefact.** The 2x2 coefficient minor of the
    pivot rows 0, 1 of the m-system is `2048 * KC1 * gam^3 * bet^16`, and on KC1 = 0 the coefficient parts of rows 0
-   and 1 are proportional, so every W_n = det(rows 0, 1, n) equals `E1 * mu_n` there. Hence
-   {KC1 = 0, E1 = 0} (codimension 2) lies in V(W_2, ..., W_n) for every n: with N_2, N_4, N_6 a 0-dimensional
-   spurious set at rung 2 (L2: non-unit, 1,692 elements at both primes) and a 3-dimensional one at the top. The W_n
-   stay necessary conditions (a [1] with them is still decisive), but they can never give [1] at the top.
-   [exact polynomial identities mod 65537, `lane/degenerate.py`; slice check with exact linear algebra: {E1, N_2,
-   N_4, N_6} not unit, the exact stratum system [1]]
-2. **The exact formulation: four strata peeled off by the Killing conditions.** Put S_j = {KC1 = ... = KC_(j-1) = 0}
-   (KC_i imposed by substituting hF, rho, hFF, lGG in turn; each KC_i is affine in its variable with a unit
-   coefficient there). On S_j the rows 1..j-1 of the m-system have coefficient parts proportional to row 0 (pure
-   conditions E_1..E_(j-1)), and the minor of rows 0, j is KC_j times a unit. On S5 = Killing all rows are
-   proportional and every E vanishes. So V5 minus Killing is the union of S_j minus {KC_j = 0}, j = 1..4, and on each
-   the consistency of rows 0..7 is *equivalent* to E_1..E_(j-1) = 0 and det(rows 0, j, n) = 0, n > j. Structurally:
-   on S_j the slope a = g/K of the Bishop frame is stationary at the symmetry point to order j - 1; Killing =
-   stationary to all orders. [exact mod p, `lane/chain.py`, `lane/stratum.py` (asserts every proportionality and
-   pivot factorisation symbolically); cross-checked against the numeric Hurwitz rows, `lane/xcheck_strata.txt`]
-3. **Strata 3 and 4 are decided at ALL symmetric constants:** every point of V5 with gam bet != 0 and
-   KC1 = KC2 = 0 is Killing. [CLAIM: [1] at 65537 and 65521 each; S4 on the workstation (0.1 s), S3 on the cluster
-   (ST3: 358-494 s, 23-24 GB); controls kill = ctl at both primes]
-4. **Strata 1 and 2 on ladder rungs:** stratum 1 (KC1 != 0, i.e. Da != 0 at the symmetry point) is [1] on M132's
-   line and 2-plane of constants (S1R2: 224-556 s, 20-23 GB, both primes); stratum 2 is [1] on a line (65537) and a
-   2-plane (S2R2: 78-101 s, 9 GB, both primes). PENDING: ST1, ST2 (top), S1R3, S2R3.
-5. **Positive control:** at P*'s constants (rung 0, 65537), stratum 1 with the level-4 equations only (N_2..N_12)
-   is NOT unit (exact): P* lies in S1 and the pipeline sees it; with the level-5 E, D: [1].
-   [`lane/pstar_control.txt`]
+   and 1 are proportional, so every W_n = det(rows 0, 1, n) equals `+-E1 * mu_n` there (E1 the m-free combination of
+   rows 0, 1). Hence {KC1 = 0, E1 = 0} (codimension 2) lies in V(W_2, ..., W_n) for every n: with N_2, N_4, N_6 a
+   0-dimensional spurious set at rung 2 (L2: non-unit, 1,692 elements at both primes) and a 3-dimensional one at the
+   top, so the brief's top-rung input could never give [1]. The W_n stay necessary conditions: a [1] with them is
+   still decisive (the brief writer's rung 0 and rung 1 stand). [exact polynomial identities mod 65537,
+   `lane/degenerate.py`; slice check with exact linear algebra (`scratch` run, NOTES item 3): {E1, N_2, N_4, N_6} with
+   target KC2 is not unit, the exact stratum system on the same slice is [1]]
+2. **The exact formulation: the Killing conditions peel off four strata.** Put S_j = {KC1 = ... = KC_(j-1) = 0}, with
+   KC_i imposed by substituting hF, rho, hFF in turn (each KC_i is affine in its variable with a unit coefficient
+   there). On S_j the rows 1..j-1 of the m-system have coefficient parts proportional to row 0 (factor
+   c bet^(2r) (gam - 2 bet)^r), giving pure conditions E_1..E_(j-1), and the minor of rows 0, j is KC_j times a unit
+   (a constant times gam^a bet^b). On S5 = Killing all rows 0..7 are proportional and every E vanishes. Therefore
 
-## Results, evidence levels, files (`swarm/M136/lane/` unless noted)
+   > V5 minus Killing = union over j = 1..4 of (S_j minus {KC_j = 0}), and on S_j minus {KC_j = 0} the consistency
+   > of rows 0..7 is EQUIVALENT to E_1 = ... = E_(j-1) = 0 and det(rows 0, j, n) = 0 for j < n <= 7.
 
-(to be completed at the end)
+   Geometrically: on S_j the Bishop slope a = g/K is stationary at the symmetry point to order j - 1 (Da ~ KC1 at Fix,
+   as X73 noted); Killing = stationary to all orders, which is the stationary-slope theorem's case. [exact mod p;
+   `lane/chain.py`; `lane/stratum.py` asserts every proportionality and every pivot factorisation symbolically for
+   each input it writes; the E_r, D_n agree with the numeric Hurwitz rows of `brief/l5w.py` at random stratum points
+   up to units, `lane/xcheck_strata.txt`]
+3. **Strata 3 and 4 are decided at ALL symmetric constants:** every point of V5 with gam bet != 0, k = 1 and
+   KC1 = KC2 = 0 is Killing. [CLAIM: [1] at 65537 and 65521; S4 on the workstation, 0.1 s (`lane/s4_top.txt`); S3 on
+   the cluster, ST3: 358 s / 23.7 GB and 494 s / 22.7 GB (`rounds/R15/cluster_out/M136_ST3/`); controls kill = ctl
+   at both primes]
+4. **Strata 1 and 2 on ladder rungs:** stratum 1 (KC1 != 0, i.e. Da != 0 at the symmetry point; P* lives here) is [1]
+   on a line and on M132's 2-plane of constants (S1R2: 224-556 s, 20-23 GB); stratum 2 (KC1 = 0, KC2 != 0) is [1] on
+   a line and a 2-plane of its free constants hFF, omF, lFF, lGG (S2R2: 78-101 s, 9 GB). All at both primes.
+   PENDING: ST1, ST2 (the tops: 8 and 7 unknowns), S1R3, S2R3.
+5. **Positive control:** at P*'s constants (rung 0, 65537) stratum 1 with the level-4 equations only (N_2..N_12) is
+   NOT unit (exact, 5 leading monomials): the stratum-1 pipeline sees P*; with the level-5 E, D: [1]. Stratum 2 at
+   level 4 is [1] there (P* has KC1 != 0). [`lane/pstar_control.txt`]
+6. **Cost.** Level 5 makes the ladder much cheaper than level 4 (rung 2: 20-23 GB against M132's 268-290 GB), and
+   the strata cut the top into pieces of 8, 7, 6, 5 unknowns. Stratum 1 at the top (8 unknowns) is the remaining
+   obstacle: on the workstation its 5-unknown slices already exceed 2.6 GB, and rung 1 -> 2 grew memory about 30-fold.
+
+So (R5_sigma) at all constants is now reduced to two explicit strata: S1 (Da != 0 at the symmetry point) and S2
+(Da = 0 != D^2 a), each excluded on rungs 1 and 2. In S3 and S4 it holds at every constant (CLAIM).
+
+## Results, evidence levels, files (all in `swarm/M136/lane/` unless noted)
+
+1. **Structure of the top-rung system** (`structure.py`, `charts.py`, `subst_test.py`, `subst_test2.py`): unknowns
+   gam, bet, rho, hF, hFF, omF, lFF, lGG (k = 1). N_2, N_4, N_6: degree 12, 16, 20; W_2..W_7: degree 17..27. The only
+   common sign symmetry is (gam, bet) -> -(gam, bet). Dilation weights (from the field equations): k 1, gam 2, bet 1,
+   rho 2, hF 2, hFF 2, omF 0, lFF 0, lGG -2; the charts bet = 1 and gam = 1 have higher degrees than k = 1. lFF, lGG
+   enter J' only as (l(A,B) + omF^2): at Fix lFF + omF^2 + gam^2 lGG; in that chart N_2, N_4, W_2, W_3 are affine in
+   lGG (non-unit coefficients) and KC4 = c gam bet^2 Lam + (no l). [exact mod p, internally checked]
+2. **Non-reduced Killing locus** (`kc_jac.py`): at random Killing points the Jacobian of N_2..N_12, W_2..W_9 has rank
+   3, all from N_2, N_4, N_6; every W_n has zero differential there. [exact mod p, three points]
+3. **Pivot degeneracy and the chain of strata** (`degenerate.py`, `chain.py`): main findings 1, 2.
+4. **Generator** `stratum.py PICKLE J OUT` (input: `build_l5.py --top --nmax 9 --Kxi 8 --dump`; the lane copy of the
+   brief writer's generator with `--top`, `--dump`, `--tgt KC1`). Options: `--plane d` (rung: free constants on a
+   random integer d-plane, seed 7; for j = 1 byte-identical to `build_l5.py --d d --tgt KC1`, checked at d = 1),
+   `--fix`, `--drop` (slices and controls), `--echart`, `--lam`, `--hyper`, `--dumpeqs`. Cluster driver
+   `swarm/M136/cluster/strat.sh`, input hashes `cluster/SHA256SUMS_strat.txt`.
+5. **Decisions** (rab = Rabinowitsch with target KC_j, guard gam bet, weights 4; -l 44, unit answers at p > 2^15
+   sound; controls kill = ctl exact):
+
+   | stratum | unknowns | rung | 65537 | 65521 | cost | file |
+   |---|---|---|---|---|---|---|
+   | S4 | 5 | top | [1] | [1] | 0.1 s, 0.3 GB | `s4_top.txt` |
+   | S3 | 6 | top | [1] | [1] | 358-494 s, 23-24 GB (32 thr) | ST3 logs |
+   | S2 | 4+1 | line | [1] | [1] | 9 s, 0.5 GB (4 thr) | `s2_rung1_p*.txt` |
+   | S2 | 4+2 | 2-plane | [1] | [1] | 78-101 s, 9 GB | S2R2 logs |
+   | S1 | 3+1 | line | [1] | [1] | 4.5-7 s, 0.7 GB | brief writer's `build_l5_d1_W7_sound_p*.txt` (same input) |
+   | S1 | 3+2 | 2-plane | [1] | [1] | 224-556 s, 20-23 GB | S1R2 logs |
+   | S2 | 7 | top | pending | pending | | ST2 |
+   | S1 | 8 | top | pending | pending | | ST1 |
+
+   All CLAIM (two primes each).
+6. **Positive control at P*** (`pstar_control.sh`, `.txt`): main finding 5.
+7. **Line check** (`qslib.calibrate` on the S1 input): guard weight 4 uses 4.1x less CPU than 1.
+
+## What this says about the structure (graded)
+
+- (exact) The m-system's coefficient matrix along the orbit drops rank exactly where the Bishop slope is stationary,
+  and the Killing conditions KC1..KC4 are the successive pivot minors. Any formulation with fixed pivot rows has
+  spurious components on the degeneracy locus; the cure is to stratify by the pivot minors (or to use all minors).
+- (heuristic) S3 and S4 are tiny (the stationarity conditions E_r are strong); S1 is the generic stratum and carries
+  the whole difficulty, as at level 4 (P* lies in S1, with Re a solving a Riccati equation x' = KC1 - x^2).
+- (heuristic) A counterexample to (R5_sigma) with gam bet k != 0 at a symmetry point would have to be a non-Killing
+  component of V5 in S1 or S2 whose constant image has codimension >= 3 (if the pending rung 3 holds: >= 4); on a
+  closed stellarator-symmetric axis the generic symmetry point is in S1.
+
+## What failed, with scope
+
+- The brief's W_n at rungs >= 2 and at the top (L2, LT, LTQ, L3): cannot give [1] (finding 1). LT, LTQ, L3 were
+  cancelled; L2's non-unit is explained, not a result.
+- The sign-group chart (v = gam/bet, B = bet^2): degrees up by one; not run beyond generation (LTQ cancelled).
+- The cubic m kept as unknowns (`mform.py`, the rows themselves instead of determinants): rung 1 killed at 2.6 GB
+  against 4.5 s for the determinant form (the Killing component gains a dimension).
+- Stratum 1 and 2 at the top on the workstation: slices with 5 unknowns already exceed 2.6 GB. Target-variable chart
+  (`--echart`) and the Lam chart gain at most 1.5x on slices; monomial changes at most 2 degrees; equation sets at
+  rung 1 make no difference (the [1] comes from the low-degree equations); every equation is irreducible.
+
+## Scope
+
+The statement needs, at the symmetry point used: k != 0 (the chart k = 1 by the dilation), gam != 0 (W = 4 k gam !=
+0) and bet != 0 (Q != 0). It leaves out the germs for which every symmetry point has K = 0, W = 0 or Q = 0 there.
+It is about V5 (the level-4 Xi conditions and the level-5 W-equation); the H-equation is not used (V5 contains the
+true level-5 set, so [1] statements are unaffected). Rows up to order 7 and N_2..N_6 only: necessary conditions, so
+a [1] is decisive; a non-unit answer would need more rows.
+
+## Unfinished runs and pending requests
+
+ST1 (S1 top), ST2 (S2 top), S1R3, S2R3: submitted (JOBS.md, R15), answers to be written into `INBOX.md` by the
+orchestrator. M132's C53t and C61t (twisted census reruns) were still running at the lane's end: their survivors, if
+any, go through `brief/l5w.py` (the W filter) as the brief asked; by the census corollary none is expected.
+
+## Ideas not pursued, and what I would try next
+
+(to be completed)

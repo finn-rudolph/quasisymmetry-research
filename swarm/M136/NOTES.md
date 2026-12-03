@@ -1,4 +1,4 @@
-STATUS 09:50 | now: cluster: ST3 (top, S3) [1] at both primes; S1R2 [1] at both primes; S2R2 [1] at 65521; ST1, ST2, S1R3, S2R3 running/queued; drafting result.md | since last: target-variable chart (echart) gives ~1.5x on slices; all stratum equations irreducible; monomial changes gain <= 2 degrees | next: read ST1, ST2, S1R3, S2R3; result.md
+STATUS 10:00 | now: waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3; result.md drafted | since last: S2 rung 1 at both primes [1], S4 top transcripts saved; S2R2 [1] at both primes | next: read answers; if ST2 fails, coordinate slices of S2 (positive-dim components); finalize result
 
 # M136 notes
 
