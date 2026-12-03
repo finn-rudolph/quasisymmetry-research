@@ -35,3 +35,4 @@ report).
 | 12-03 09:11 | M136/LT, M136/LTQ, M136/L3 | OUT | 31467289, 31467290, 31467291, 31467292, 31467293, 31467294 | CANCELLED after 2-16 min each, at the lane's request (status 09:06): L2's non-unit is an artefact of the W_n pivot rows (lane/degenerate.py: on KC1 = 0 every W_n = E1 mu_n, so {KC1 = 0, E1 = 0} lies in V(W_2..W_n); 0-dimensional at rung 2, 3-dimensional at the top), so these inputs cannot give [1]. Not results. Corrected stratified requests to follow |
 | 12-03 09:11 | M136/ST1 | REQ | - | stratum 1 (KC1 != 0) of the exact stratified level-5 system at the top, two primes, 380G/48h (swarm/M136/cluster/README.md) |
 | 12-03 09:11 | M136/ST2 | REQ | - | stratum 2 (KC1 = 0, KC2 != 0) at the top, two primes, 380G/48h (swarm/M136/cluster/README.md) |
+| 12-03 09:11 | M136/ST3 | REQ | - | stratum 3 (KC1 = KC2 = 0, KC3 != 0) at the top, two primes, 380G/48h (swarm/M136/cluster/README.md) |
