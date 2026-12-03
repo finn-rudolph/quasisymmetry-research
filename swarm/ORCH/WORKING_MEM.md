@@ -5,13 +5,12 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 ## Now (3 Dec 08:10; session from 07:45)
 
-- **CERT21F** (31411073, job M120-cert21f, submitted 2 Dec 20:50): CERT21D continued with M135's code from the pinned
-  worktree ../mhd_m135_cert21f (b3679a3), in ../out/M120/LUPROBE21B (cert21.log); node4901, about 1.8 s/step; at
-  07:45 22,000 steps, no reconstruction yet (expect 20,000-35,000). M135 REVIEW.md top: a requeue after CERTIFICATE
-  VERIFIED restarts from 0: cancel, run certcheck alone. Preempted or timed out: resubmit the same command from the
-  same worktree (R14 JOBS.md SUB row 12-02 20:50); never M122's code again. On CERTIFICATE OK: tell the user first;
-  then refcheck.py (about 3x the file in memory), a referee batched with the ILINE6 and UNIVPURE7 addenda, PROOF_B.md;
-  then remove the LU file (195 GB) with cluster_rm.sh.
+- **CERT21F: CERTIFICATE VERIFIED** (3 Dec 11:19; 24,500 steps; file 34.1 GB, sha256 c1323f72..; the user told 11:22).
+  REFCHK21 (31478324, 380G, 48 h; pinned ../mhd_m120_refchk21 at 31e4bd6): refcheck.py and certcheck.py. Then: a referee
+  batched with the ILINE6 and UNIVPURE7 addenda (M135 REVIEW Next steps 1: input hash, commit b3679a3, the endings),
+  PROOF_B.md, [7be14893] to proved; then remove the LU file (work_cert_D21_k_2_g_17_r2, the directory is 227 GB) with
+  cluster_rm.sh. A requeue of 31411073 is impossible now (it completed). After that: X69's generic-plane probe and the
+  tooling lane (recommendations list).
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **X75 ENDED** 09:47 by itself (66 min of 4 h): claims the algebraic case of (R5) at all constants (unrefereed).

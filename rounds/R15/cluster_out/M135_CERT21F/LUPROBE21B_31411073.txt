@@ -1,0 +1,184 @@
+cluster_out.py copy of job 31411073 (request M135/CERT21F), 12-03 11:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31411073|M120-cert21f|mit_preemptable|COMPLETED|0:0|14:17:22|2-00:00:00|2026-12-02T21:02:24|2026-12-03T11:19:46|0|node4901|32|1000G||~/orcd/scratch/orch/mhd_m135_cert21f|~/orcd/scratch/orch/mhd_m135_cert21f/../out/M120/CERT21F/slurm-%j.out
+31411073.batch|batch||COMPLETED|0:0|14:17:22||2026-12-02T21:02:24|2026-12-03T11:19:46||node4901|32||470386684K||
+31411073.extern|extern||COMPLETED|0:0|14:17:22||2026-12-02T21:02:24|2026-12-03T11:19:46||node4901|32||||
+
+== Slurm log slurm-31411073.out (16371 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m135_cert21f/../out/M120/CERT21F/slurm-31411073.out
+host node4901 job 31411073 restart 0 start 2026-12-02T21:02:27-05:00 checkout b3679a3a: python3 swarm/M135/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M120/LUPROBE21B/cert21.log
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+parity 1: finished earlier; the probe log ../out/M120/LUPROBE21B/luprobe_D21_p1.log is reused
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+~ ~/orcd/scratch/orch/mhd_m135_cert21f/swarm/M135/lane/maccert.py univ 21 k^2*g^17*r2 ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert --raw swarm/M120/lane/raw_m7.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2 --cols ../out/M120/LUPROBE21B/cols_D21_p1.txt
+[      2 s] line univ, zero (), extra (): 26 variables, 47 generators, degree 21, parity 1: 720379 columns, 525173 rows; max |coefficient| 47 bits
+[      3 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 438966 (pivot columns from ../out/M120/LUPROBE21B/cols_D21_p1.txt)
+[     69 s] abcd: 525173 rows, 438966 columns, 210252 triangular pivot rows, dense part 228714
+[     76 s] abcd: checkpoint (M122 format) found: 1000 lifting steps done; the lifting continues from there
+[     81 s]   READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 6
+[    125 s]   LU read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 43 s (parallel)
+[    125 s]   RESUME residual read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+[    127 s]   COLUMNS of A[R, :]: 88359583 entries, 2.0 GB, 3 s
+[    128 s]   PREDUCE 210252 pivot rows, 13104667 entries off the pivots, 47 levels, 40 groups (39 parallel), 0 s
+[    128 s]   READY
+[   1069 s]   TIMES per step (s): forward 0.893 backward 0.952 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   1069 s]   BATCH total=500 time 994
+[   1138 s] abcd: 1500 lifting steps, reconstruction not yet
+[   1987 s]   TIMES per step (s): forward 0.890 backward 0.909 reduce 0.007 sparse 0.026 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   1987 s]   BATCH total=1000 time 1911
+[   2055 s] abcd: 2000 lifting steps, reconstruction not yet
+[   2876 s]   TIMES per step (s): forward 0.856 backward 0.887 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   2876 s]   BATCH total=1500 time 2801
+[   2946 s] abcd: 2500 lifting steps, reconstruction not yet
+[   3791 s]   TIMES per step (s): forward 0.879 backward 0.910 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   3791 s]   BATCH total=2000 time 3715
+[   3860 s] abcd: 3000 lifting steps, reconstruction not yet
+[   3873 s] abcd: checkpoint after 3000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (6 batch files)
+[   4702 s]   TIMES per step (s): forward 0.878 backward 0.906 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   4702 s]   BATCH total=2500 time 4626
+[   4772 s] abcd: 3500 lifting steps, reconstruction not yet
+[   5616 s]   TIMES per step (s): forward 0.873 backward 0.918 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   5616 s]   BATCH total=3000 time 5540
+[   5685 s] abcd: 4000 lifting steps, reconstruction not yet
+[   6521 s]   TIMES per step (s): forward 0.869 backward 0.904 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   6521 s]   BATCH total=3500 time 6445
+[   6591 s] abcd: 4500 lifting steps, reconstruction not yet
+[   7432 s]   TIMES per step (s): forward 0.875 backward 0.912 reduce 0.007 sparse 0.026 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   7432 s]   BATCH total=4000 time 7357
+[   7503 s] abcd: 5000 lifting steps, reconstruction not yet
+[   7511 s] abcd: checkpoint after 5000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (10 batch files)
+[   8331 s]   TIMES per step (s): forward 0.869 backward 0.891 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   8331 s]   BATCH total=4500 time 8255
+[   8401 s] abcd: 5500 lifting steps, reconstruction not yet
+[   9236 s]   TIMES per step (s): forward 0.863 backward 0.907 reduce 0.007 sparse 0.030 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[   9236 s]   BATCH total=5000 time 9160
+[   9311 s] abcd: 6000 lifting steps, reconstruction not yet
+[  10139 s]   TIMES per step (s): forward 0.851 backward 0.921 reduce 0.007 sparse 0.026 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  10139 s]   BATCH total=5500 time 10064
+[  10213 s] abcd: 6500 lifting steps, reconstruction not yet
+[  11033 s]   TIMES per step (s): forward 0.862 backward 0.888 reduce 0.007 sparse 0.026 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  11033 s]   BATCH total=6000 time 10957
+[  11103 s] abcd: 7000 lifting steps, reconstruction not yet
+[  11939 s]   TIMES per step (s): forward 0.868 backward 0.910 reduce 0.007 sparse 0.026 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  11939 s]   BATCH total=6500 time 11864
+[  12011 s] abcd: 7500 lifting steps, reconstruction not yet
+[  12021 s] abcd: checkpoint after 7500 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (15 batch files)
+[  12849 s]   TIMES per step (s): forward 0.858 backward 0.924 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  12849 s]   BATCH total=7000 time 12774
+[  12923 s] abcd: 8000 lifting steps, reconstruction not yet
+[  13764 s]   TIMES per step (s): forward 0.874 backward 0.917 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  13764 s]   BATCH total=7500 time 13689
+[  13836 s] abcd: 8500 lifting steps, reconstruction not yet
+[  14689 s]   TIMES per step (s): forward 0.858 backward 0.953 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  14689 s]   BATCH total=8000 time 14613
+[  14766 s] abcd: 9000 lifting steps, reconstruction not yet
+[  15604 s]   TIMES per step (s): forward 0.868 backward 0.923 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  15604 s]   BATCH total=8500 time 15528
+[  15680 s] abcd: 9500 lifting steps, reconstruction not yet
+[  15689 s] abcd: checkpoint after 9500 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (19 batch files)
+[  16511 s]   TIMES per step (s): forward 0.861 backward 0.916 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  16511 s]   BATCH total=9000 time 16436
+[  16590 s] abcd: 10000 lifting steps, reconstruction not yet
+[  17419 s]   TIMES per step (s): forward 0.883 backward 0.895 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  17419 s]   BATCH total=9500 time 17344
+[  17498 s] abcd: 10500 lifting steps, reconstruction not yet
+[  18328 s]   TIMES per step (s): forward 0.884 backward 0.895 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  18328 s]   BATCH total=10000 time 18253
+[  18406 s] abcd: 11000 lifting steps, reconstruction not yet
+[  19227 s]   TIMES per step (s): forward 0.868 backward 0.892 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  19227 s]   BATCH total=10500 time 19152
+[  19309 s] abcd: 11500 lifting steps, reconstruction not yet
+[  19317 s] abcd: checkpoint after 11500 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (23 batch files)
+[  20135 s]   TIMES per step (s): forward 0.872 backward 0.907 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  20135 s]   BATCH total=11000 time 20060
+[  20210 s] abcd: 12000 lifting steps, reconstruction not yet
+[  21029 s]   TIMES per step (s): forward 0.867 backward 0.883 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  21029 s]   BATCH total=11500 time 20954
+[  21104 s] abcd: 12500 lifting steps, reconstruction not yet
+[  21930 s]   TIMES per step (s): forward 0.853 backward 0.909 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  21930 s]   BATCH total=12000 time 21855
+[  22007 s] abcd: 13000 lifting steps, reconstruction not yet
+[  22840 s]   TIMES per step (s): forward 0.872 backward 0.909 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  22840 s]   BATCH total=12500 time 22765
+[  22924 s] abcd: 13500 lifting steps, reconstruction not yet
+[  22931 s] abcd: checkpoint after 13500 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (27 batch files)
+[  23755 s]   TIMES per step (s): forward 0.887 backward 0.905 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  23755 s]   BATCH total=13000 time 23680
+[  23834 s] abcd: 14000 lifting steps, reconstruction not yet
+[  24645 s]   TIMES per step (s): forward 0.851 backward 0.891 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  24645 s]   BATCH total=13500 time 24570
+[  24721 s] abcd: 14500 lifting steps, reconstruction not yet
+[  25543 s]   TIMES per step (s): forward 0.873 backward 0.886 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  25543 s]   BATCH total=14000 time 25468
+[  25632 s] abcd: 15000 lifting steps, reconstruction not yet
+[  26433 s]   TIMES per step (s): forward 0.860 backward 0.882 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  26433 s]   BATCH total=14500 time 26358
+[  26520 s] abcd: 15500 lifting steps, reconstruction not yet
+[  27316 s]   TIMES per step (s): forward 0.841 backward 0.884 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  27316 s]   BATCH total=15000 time 27240
+[  27408 s] abcd: 16000 lifting steps, reconstruction not yet
+[  27418 s] abcd: checkpoint after 16000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (32 batch files)
+[  28211 s]   TIMES per step (s): forward 0.852 backward 0.901 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  28211 s]   BATCH total=15500 time 28136
+[  28293 s] abcd: 16500 lifting steps, reconstruction not yet
+[  29109 s]   TIMES per step (s): forward 0.873 backward 0.885 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  29109 s]   BATCH total=16000 time 29034
+[  29214 s] abcd: 17000 lifting steps, reconstruction not yet
+[  30024 s]   TIMES per step (s): forward 0.877 backward 0.914 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  30024 s]   BATCH total=16500 time 29948
+[  30120 s] abcd: 17500 lifting steps, reconstruction not yet
+[  30926 s]   TIMES per step (s): forward 0.864 backward 0.903 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  30926 s]   BATCH total=17000 time 30851
+[  31026 s] abcd: 18000 lifting steps, reconstruction not yet
+[  31033 s] abcd: checkpoint after 18000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (36 batch files)
+[  31839 s]   TIMES per step (s): forward 0.865 backward 0.922 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  31839 s]   BATCH total=17500 time 31763
+[  31939 s] abcd: 18500 lifting steps, reconstruction not yet
+[  32748 s]   TIMES per step (s): forward 0.876 backward 0.905 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  32748 s]   BATCH total=18000 time 32673
+[  32849 s] abcd: 19000 lifting steps, reconstruction not yet
+[  33671 s]   TIMES per step (s): forward 0.894 backward 0.914 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  33671 s]   BATCH total=18500 time 33596
+[  33777 s] abcd: 19500 lifting steps, reconstruction not yet
+[  34590 s]   TIMES per step (s): forward 0.865 backward 0.935 reduce 0.007 sparse 0.027 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  34590 s]   BATCH total=19000 time 34515
+[  34698 s] abcd: 20000 lifting steps, reconstruction not yet
+[  34705 s] abcd: checkpoint after 20000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (40 batch files)
+[  35517 s]   TIMES per step (s): forward 0.900 backward 0.913 reduce 0.007 sparse 0.030 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  35517 s]   BATCH total=19500 time 35442
+[  35626 s] abcd: 20500 lifting steps, reconstruction not yet
+[  36423 s]   TIMES per step (s): forward 0.868 backward 0.905 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  36423 s]   BATCH total=20000 time 36348
+[  36534 s] abcd: 21000 lifting steps, reconstruction not yet
+[  37344 s]   TIMES per step (s): forward 0.876 backward 0.926 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  37344 s]   BATCH total=20500 time 37268
+[  37433 s] abcd: 21500 lifting steps, reconstruction not yet
+[  38262 s]   TIMES per step (s): forward 0.889 backward 0.909 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  38262 s]   BATCH total=21000 time 38187
+[  38354 s] abcd: 22000 lifting steps, reconstruction not yet
+[  38362 s] abcd: checkpoint after 22000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (44 batch files)
+[  39198 s]   TIMES per step (s): forward 0.901 backward 0.930 reduce 0.007 sparse 0.030 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  39198 s]   BATCH total=21500 time 39123
+[  39290 s] abcd: 22500 lifting steps, reconstruction not yet
+[  40118 s]   TIMES per step (s): forward 0.870 backward 0.931 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  40118 s]   BATCH total=22000 time 40043
+[  40236 s] abcd: 23000 lifting steps, reconstruction not yet
+[  41043 s]   TIMES per step (s): forward 0.897 backward 0.914 reduce 0.007 sparse 0.029 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  41043 s]   BATCH total=22500 time 40968
+[  41161 s] abcd: 23500 lifting steps, reconstruction not yet
+[  41961 s]   TIMES per step (s): forward 0.887 backward 0.912 reduce 0.007 sparse 0.026 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  41961 s]   BATCH total=23000 time 41885
+[  42056 s] abcd: 24000 lifting steps, reconstruction not yet
+[  42064 s] abcd: checkpoint after 24000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt (48 batch files)
+[  42882 s]   TIMES per step (s): forward 0.895 backward 0.909 reduce 0.007 sparse 0.028 io 0.001; sweeps blocked, block 512, threads 31, reduce parallel
+[  42882 s]   BATCH total=23500 time 42807
+[  48089 s] abcd: 24500 lifting steps, reconstruction found
+[  49712 s] denominator 379038 bits, largest numerator 379362 bits, 359834 non-zero cofactor coefficients
+[  49712 s] exact check on all 720379 columns: PASSED
+[  49803 s] RESULT: CERTIFICATE VERIFIED: k^2*g^17*r2 lies in the ideal over Q (degree 21); written to ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert, sha256 c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+CERTIFICATE OK: 379038-bit DEN * (k^2*g^17*r2) = sum of 359834 terms NUM * m * F_j; line univ, zero [], extra [], degree [21]; sha256 of the file c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628  ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert
+0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6  swarm/M120/lane/raw_m7.json
+rc=0 end 2026-12-03T11:19:45-05:00
+
