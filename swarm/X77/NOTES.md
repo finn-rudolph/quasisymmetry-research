@@ -1,0 +1,3 @@
+STATUS 09:58 | now: curvature subsystems and closed-fibre constructions | since last: read rules, brief and sources | next: verify Bianchi reductions and solve the mixed-order analytic initial-value problem
+
+The prescribed scope is X77/BRIEF.md. I am testing which omissions from Ricci flatness propagate by the Bianchi identity, and which admit periodic positive-definite models. I will distinguish scalar curvature, transverse Ricci trace and the normal Einstein constraint when the normal Ricci equation is omitted. I will use the X65 coordinates to test curvature on the analytic Cauchy data and extend the construction to pressure. No cluster request. No inbox file at startup.
