@@ -11,13 +11,11 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   REVIEW_JOBS, review_R14_composed_claim, M123 CONES addendum (88a1b9d). Next: the record's referee (rules/close/
   RECORD_REFEREE.md), then the drafter (SendMessage to the record agent) applies corrections; review diffs, facts
   check, commit, push; `swarm/ORCH/open_round.sh 15`; restart the watcher. M132 (paused) and M135 carry into R15.
-  Record written (20:30, `rounds/R14/RESULTS.md`, uncommitted). The user (20:40): one batched referee of the six
-  first tests that stopped lanes (X68-X71, M133, X74; Opus xhigh, cores 12-15, agent a70b7be8c045faa63; REVIEW.md
-  in each). When it ends: the graph merge agent adds those six reviews, the record agent updates its citations,
-  then the record's referee. Proposed to the user (not yet in rules/): ORCH.md step 2 and a REFEREE.md section
-  'A first test that stops a lane'; HOWTO's referee line then needs a variant for it.
-- **M135 ENDED** 20:45 (lifting fix, unrefereed); referee running (Opus xhigh, cores 0-3, agent a2d03138eefa6a95d).
-  Its later review goes to the graph merge of R15 (not this close).
+  21:15: the six first tests refereed (all drops stand) and M135 refereed; the graph merge agent adds those seven
+  reviews, the record agent updates (both resumed by SendMessage, uncommitted). Then the record's referee (cores 0-3
+  or 8-11). Proposed to the user (not yet in rules/): ORCH.md step 2 and a REFEREE.md section 'A first test that stops
+  a lane'; HOWTO's referee line then needs a variant for it.
+- **M135 ENDED** 20:45 and refereed (REVIEW.md; in this close).
 - **CERT21F** (31411073, job M120-cert21f, submitted 20:50): CERT21D continued with M135's code from the pinned
   worktree ../mhd_m135_cert21f (b3679a3), in ../out/M120/LUPROBE21B (cert21.log); node4901, 1.87 s/step, expect about
   26-33 h (M135 REVIEW.md top: a requeue after CERTIFICATE VERIFIED restarts from 0: cancel, run certcheck alone). Preempted or
