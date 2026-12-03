@@ -13,7 +13,9 @@ Frenet section. Not refereed; "independent" is for a referee to say.
 | (B) X75's h_F = 0 classification | h_FF = h_FFF = h_FFFF = 0; r ∈ {1/4 (q = 1/2 only), 1/2, 1}; r = 1/2: X = L/2, ω_F = 4, iτ → 0; r = 1: q = −1, Z = V; ℓ_FF, m_FFF, m_FFG as stated; parametric in (r, q) with strata X = 0, L = 0, V = 0 and z ≡ 0. Sharper: r = 1 with V = 0 or z ≡ 0 excluded, r = 1/2 with V ≠ 0 excluded | exact, internally checked | [`b_proof.md`](b_proof.md), `b_cert.py` → `b_cert.txt`, `b_zero.py` → `b_zero.txt` |
 | (C) X73's zeros of k | A = lim kx, B = lim kℓ finite, (A² − 1)((B − A)² − 1) = 0; faces / H have X73's lex basis exactly | exact, internally checked | [`c_proof.md`](c_proof.md), `c_fam.py`, `c_<family>.txt` (20 families + 4 stage-2 runs) |
 
-Not recomputed (optional in the brief, not used by X75): the h_FFF count and the real elliptic corollary of (A).
+The optional parts of (A) are done too: X73's h_FF formula, the h_FFF count (at most six values) and the real
+elliptic corollary coefficients −8h_Fℓ_FG and −8[81h_Fℓ_FG + 23(h_Fω_F + h_FF)ω_G]/81 agree exactly
+(`a_coroll.py` → `a_coroll.txt`).
 The (B) corner r = 1/4, q = 1/2 is not decided here (excluded elsewhere, ACCEPTED, as the brief says); its faces
 are printed in `b_cert.txt` and give h_FF = h_FFF = h_FFFF = 0 there as well.
 

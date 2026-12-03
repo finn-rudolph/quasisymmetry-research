@@ -1,0 +1,9 @@
+C3(q=0)*2 == C3(q=1/2)|Z=0: True
+H03(q=0)*4 == H03(q=1/2)|Z=0: True
+C3 face = 4 (X73 formula): True
+H03 coefficient of hFFF: -16 (degree 1 )
+R = 1, Y = 0: linear coefficient of f_R (omG = 0): -8*hF*lFG
+R = 4/3, Y = 4: linear coefficient of f_R (omG = 0): -8*hF*lFG
+R = 2: denominator 162*X**2
+R = 2: linear coefficient of f_R: -8*(81*hF*lFG + 23*hF*omF*omG + 23*hFF*omG)/81
+equals -8[81 hF lFG + 23 (hF omF + hFF) omG]/81: True

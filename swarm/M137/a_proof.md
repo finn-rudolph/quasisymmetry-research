@@ -24,8 +24,8 @@ At every place over k = ∞ of a level-five solution with w_0 ≠ 0 whose orbit 
 
 This is X73's theorem ([`curvature_ends.md`](../X73/curvature_ends.md)) restricted to what X75 uses, sharpened in
 two places: in alternative 3 the range 0 < q < 1/2 (and q > 1/2) is excluded, so S = 0 occurs only with q ≤ 0
-or z ≡ 0; and every statement is attached to an explicit exponent stratum. The h_FFF count and the real elliptic
-corollary were not recomputed.
+or z ≡ 0; and every statement is attached to an explicit exponent stratum. The optional parts (X73's h_FF
+formula, the h_FFF count and the real elliptic corollary) are checked at the end.
 
 ## Method
 
@@ -103,7 +103,19 @@ z = o(k^{−1/2}) if the limit is 0; L² = Z² at d = q > 1/2 and its small-comp
 Disagreements: none. Differences of statement: X73 allows S = 0 in alternative 3 for every q < 1/2; the faces
 exclude 0 < q < 1/2 there (edge m = 1/2, 0 < q < 1/2: W11 + P + N inconsistent). This only sharpens the table.
 
+## Optional parts: h_FF formula, h_FFF count, real elliptic corollary
+
+[`a_coroll.py`](a_coroll.py) → [`a_coroll.txt`](a_coroll.txt) reads the faces of family B at the vertices
+(d, q) = (0, 0) and (0, 1/2) from `a_B.txt` (branch h_F = a_0², R = L/a_0, Y = Z²) and checks exactly:
+- the bounded-torsion C3 and H03 faces are the q = 1/2 faces at Y = 0 (times 1/2 and 1/4);
+- C3 = 4(a_0²(6 + 3R/2 − ω_F − 2a_0ω_G − (6R − 3)Y/4) − h_FF), X73's h_FF formula;
+- H03 is linear in h_FFF with constant coefficient −16 and even in Z, so it fixes h_FFF = f_R(a_0): with two
+  choices of a_0 and R ∈ {1, 4/3, 2} (Y fixed by the C3 formula, 6R − 3 ≠ 0) at most six values;
+- for real profiles with h_F < 0 (a_0 imaginary): R = 1 (Y = 0) and R = 4/3 (Y = 4) force ω_G = 0 by the h_FF
+  formula, and the a_0-linear coefficient of f_R (mod a_0² = h_F) is −8h_Fℓ_FG; for R = 2, with Y from C3, it is
+  −8[81h_Fℓ_FG + 23(h_Fω_F + h_FF)ω_G]/81. These are X73's coefficients exactly.
+
 ## Scope and grade
 
-Exact over Q, internally checked, not refereed. The pole part of [58f63063] as X75 uses it is recomputed in full;
-the h_FFF count and the real elliptic corollary are not (not used by X75). Zeros of k: [`c_proof.md`](c_proof.md).
+Exact over Q, internally checked, not refereed. The pole part of [58f63063] is recomputed in full, including the
+optional h_FFF count and real elliptic corollary. Zeros of k: [`c_proof.md`](c_proof.md).
