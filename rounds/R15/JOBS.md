@@ -112,3 +112,4 @@ report).
 | 12-03 15:16 | X79/SHU1 | OUT | 31505830 | FAILED at once (elapsed 1 s, no slurm log) on node2629: the same node fault as C61t at 08:54, not a result. Resubmitted below |
 | 12-03 15:16 | X79/SHU1 | SUB | 31506593 | The same command (cluster_shear.py universal 40009 --n 13 --threads 32 --memory 348 --timeout 43200), --exclude = the driver's list plus node2629, from the same worktree ../mhd_x79_shu at 2450448; 32 cores, 380G, 13 h |
 | 12-03 15:19 | X79/TSC1 | REQ | - | Exact six-parameter necessary system for the tilted centred nonperiodic shear at prime 40009, calibrated g=16; eliminate the all-real-Hessian sector. (swarm/X79/cluster/README.md) |
+| 12-03 15:19 | X79/TSC2 | REQ | - | Second prime 40031 for the same universal tilted angular sector, needed to assess finite-characteristic obstructions. (swarm/X79/cluster/README.md) |
