@@ -14,6 +14,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   M112's presentation (luprobe.py univ --sizes, D = 21-24, a few GB): passed to M138's INBOX.
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
+- **X79's brief writer** running (the user, 3 Dec: the exceptional tokamaks Q6 [f67de93b]; Astra max, cores 0-3, 3 GB,
+  4 h). Read the brief critically, then launch per ORCH step 3.
 - **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
   (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
 - **X78 STOPPED** 12:56 after 56 min (partial; 3 h 04 of its 4 h left): threefolds dominate (t, c, d) with degree <= 17;
@@ -23,7 +25,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M138 PAUSED** 13:18 for the cluster (3 h 23 left; Opus Agent, ID in swarm/.state/M138.agent, cores 4-7, 2 GB).
   Resume when PLANE36 (31490094) or the h0 = 0 lines (HLINE57/23, HLPROBE) answer. Ten jobs (JOBS.md). If PLANE36
   finds forms, cancel PLANE37 (31490098). Note: even at D = 36 the universal even block is 1.58 TB > a 1.5 TB node.
-- **Memory shares:** M137 3, X78 3, M138 2, M136 (when resumed) 1 = 9 GB; tell M136 its 1 GB at the resume.
+- **Memory shares:** X79 3, X78 (referee, then lane) 3, M138 2, M136 1 = 9 GB; tell M136 its 1 GB at the resume.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -53,7 +55,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 ## Open decisions for the user
 
-- Next lanes after X75, M136, X77: the exceptional tokamaks Q6 (X74 brief writer); D5 (held; decide after CERT21F).
+- D5 (held; decide after M138's go/no-go).
 
 ## Lane recommendations from referees
 

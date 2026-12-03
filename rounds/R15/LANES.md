@@ -22,7 +22,6 @@ Status: opened 2 Dec 21:33 after round 14's close. The round's aim (the user, 3 
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- Proposed: the exceptional tokamaks Q6 (X74 brief writer)
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
