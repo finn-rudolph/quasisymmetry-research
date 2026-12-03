@@ -1,0 +1,29 @@
+cluster_out.py copy of job 31130767 (request M120/CERT21D), 12-02 20:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31130767|M120-cert21d|mit_preemptable|TIMEOUT|0:0|2-00:00:13|2-00:00:00|2026-11-30T19:56:52|2026-12-02T19:57:05|1|node5003|32|1000G||~/orcd/scratch/orch/mhd_m122_cert21d|~/orcd/scratch/orch/mhd_m122_cert21d/../out/M120/CERT21D/slurm-%j.out
+31130767.batch|batch||CANCELLED|0:15|2-00:00:15||2026-11-30T19:56:52|2026-12-02T19:57:07||node5003|32||420166860K||
+31130767.extern|extern||COMPLETED|0:0|2-00:00:16||2026-11-30T19:56:52|2026-12-02T19:57:08||node5003|32||||
+
+== Slurm log slurm-31130767.out (2463 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m122_cert21d/../out/M120/CERT21D/slurm-31130767.out
+host node5003 job 31130767 restart 1 start 2026-11-30T19:56:58-05:00 checkout 812916fd: python3 swarm/M122/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M120/LUPROBE21B/cert21.log
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+parity 1: finished earlier; the probe log ../out/M120/LUPROBE21B/luprobe_D21_p1.log is reused
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+~ ~/orcd/scratch/orch/mhd_m122_cert21d/swarm/M122/lane/maccert.py univ 21 k^2*g^17*r2 ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert --raw swarm/M120/lane/raw_m7.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2 --cols ../out/M120/LUPROBE21B/cols_D21_p1.txt
+[      2 s] line univ, zero (), extra (): 26 variables, 47 generators, degree 21, parity 1: 720379 columns, 525173 rows; max |coefficient| 47 bits
+[      3 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 438966 (pivot columns from ../out/M120/LUPROBE21B/cols_D21_p1.txt)
+[     90 s] abcd: 525173 rows, 438966 columns, 210252 triangular pivot rows, dense part 228714
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[     94 s] abcd: checkpoint found: 500 lifting steps done; the lifting continues from there
+[    106 s]   READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 11
+[    440 s]   LU read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 334 s
+[    440 s]   RESUME residual read from ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+[    440 s]   READY
+[ 127488 s]   BATCH total=500 time 127393
+[ 127534 s] abcd: 1000 lifting steps, reconstruction not yet
+[ 127537 s] abcd: checkpoint after 1000 steps written to ../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt
+[2026-12-02T19:57:05.969] error: *** JOB 31130767 ON node5003 CANCELLED AT 2026-12-02T19:57:05 DUE TO TIME LIMIT ***
+

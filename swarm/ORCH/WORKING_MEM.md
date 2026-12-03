@@ -4,29 +4,27 @@ Only the current state (`rules/ORCH.md`). Current round: R14 (`rounds/R14/LANES.
 close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R14/strategy/`, the user's `critic.md`:
 every lane answers "if it succeeds, where could a counterexample still live?").
 
-## Now (2 Dec 18:50; the session that wrote this ended here)
+## Now (2 Dec 20:10; new session from 19:15)
 
 - **Workstation: no lane running.** M132 is PAUSED (1 h 53 of 4 h used, 2 h 07 left; cores 4-7). Its notes have
-  "RESUME HERE"; its INBOX has every cluster answer so far. The Agent of the old session cannot be messaged from a
-  new session: relaunch it as an Opus xhigh Agent with the standard lane prompt ("You are lane M132 ... Read
-  rules/LANE.md. Cores 4-7. Time limit 2 h 07 from <now>"), telling it to resume from NOTES.md and INBOX.md.
-  Its first referee (finished parts) and a second referee are done (`swarm/M132/REVIEW.md` with addendum); when it
-  ends, a referee addendum for the cluster results and whatever it adds.
-- **M132's cluster jobs** (all from M132/cluster/README.md; answers go into `swarm/M132/INBOX.md` plus an OUT row via
-  `swarm/ORCH/cluster_out.py`):
-  - done: C29, C29t, C37, C37t (0 survivors each), C41 (exactly the 4 predicted helical survivors), R1 ([1] both
-    primes);
-  - running (2 Dec 18:46): C41t (31361197, 31361199; expect 0), C53 (31364211) and C53t (31364221; expect 2 helical
-    each), C61 (31364222, 31364223) and C61t (31364224, 31364226; expect 0), R2 at 65537 (31363490, requeued once; expect [1]); R2 at 65521 done: [1], 5.2 h, 268 GB;
-  - held: R3 (after R2), R4 (760G, after R3). Since R2 needed 5.2 h and 268 GB (R3 would not fit 380G) and level 4 is overtaken by (R5) (P* dies at
-    level 5; X73), the orchestrator's view: do not submit R4; R3 only if the user wants it. Any new census survivor:
-    test it at level 5 first (`swarm/M132/review/` engines, minutes).
-- **CERT21D** (31130767; exact certificate for M120's LUPROBE21B, (AX)(ii-a) first target; 46 h 50 of 48 h at 18:46,
-  limit at about 19:55): it ends tonight, finished or timed out. On CERTIFICATE OK **tell the user first**; then the
-  two-checker run (`swarm/M120/review/refcheck.py`, about 3x the certificate's size in memory), a referee batched with
-  the ILINE6 and UNIVPURE7 addenda, and PROOF_B.md. On TIMEOUT: tell the user; M127's referee's beta = 1 grading
-  (`swarm/M127/REVIEW.md`, next steps 2) is the fallback only if the user wants (ii-a)(b) exact.
-- **Watcher:** a background task of the old session; start it again in a new session and restart it after every exit:
+  "RESUME HERE"; its INBOX has every cluster answer so far. Plan (proposed to the user): resume it when its census
+  jobs are in, as an Opus xhigh Agent with the standard lane prompt ("You are lane M132 ... Read rules/LANE.md.
+  Cores 4-7. Time limit 2 h 07 from <now>"), telling it to resume from NOTES.md and INBOX.md. Its first and second
+  referees are done (`swarm/M132/REVIEW.md` with addendum); when it ends, a referee addendum for the cluster results.
+- **M132's cluster jobs** (answers into `swarm/M132/INBOX.md` plus an OUT row via `swarm/ORCH/cluster_out.py`):
+  - done: C29, C29t, C37, C37t (0 survivors each), C41 (exactly 4 helical), C53 (exactly 2 helical), R1 ([1] both
+    primes), R2 at 65521 ([1], 5.2 h, 268 GB);
+  - running at 20:05: C41t (31361197, 31361199; expect 0), C53t (31364221; expect 2 helical), C61 (31364222,
+    31364223) and C61t (31364224, 31364226; expect 0), R2 at 65537 (31363490; preempted twice, last start 19:59,
+    needs about 5 h; expect [1]);
+  - held: R3, R4. The orchestrator's view: do not submit (R3 would not fit 380G; level 4 is overtaken by (R5)).
+    Any new census survivor: test it at level 5 first (`swarm/M132/review/` engines, minutes).
+- **CERT21D TIMED OUT** (31130767, 12-02 19:57; OUT row in JOBS.md): no certificate; checkpoint at 1000 lifting steps
+  of the estimated 20000-35000; 255 s per step in the last start (26 s in the first job; estimate 1.5-3 s); about one
+  of 32 cores busy. Not resubmittable as is. Told the user; decision pending: drop (M127's referee's beta = 1 grading
+  is the fallback only if the user wants (ii-a)(b) exact), or have the lifting's slowness diagnosed first. Its files
+  on the cluster (LU 195 GB, checkpoint) stay until decided.
+- **Watcher:** started 20:04 with setsid (not a task of this session; check with `pgrep -af watch_cluster_local`):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
 ## Results of 2 Dec (all refereed; for the next graph merge)
