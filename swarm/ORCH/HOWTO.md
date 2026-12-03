@@ -90,7 +90,9 @@ Details and limits: `rules/CLUSTER.md`.
    `mkdir -p ../out/<lane>/<REQ> && sbatch -p mit_preemptable -c <n> --mem=<m>G -t <hh:mm:ss> -J <lane>-<req>
    -o ../out/<lane>/<REQ>/slurm-%j.out swarm/ORCH/cluster/shell_job.sbatch <lane> '<the request's command>'`.
    The job runs in the conda env `qs` (Singular, python-flint; FLINT headers: `export CPATH=$CONDA_PREFIX/include
-   LIBRARY_PATH=$CONDA_PREFIX/lib LD_LIBRARY_PATH=$CONDA_PREFIX/lib` in the command).
+   LIBRARY_PATH=$CONDA_PREFIX/lib LD_LIBRARY_PATH=$CONDA_PREFIX/lib` in the command). The wrapper sets
+   `OMP_WAIT_POLICY=PASSIVE` (msolve needs it); a Dixon lifting job not run by M135's code starts its command with
+   `export OMP_WAIT_POLICY=ACTIVE;` (5-50x faster: M135).
 4. Record it: a `SUB` row in `JOBS.md`: `| MM-DD HH:MM | <lane>/<REQ> | SUB | <job IDs> | what, resources |`.
 5. When it ends: `swarm/ORCH/cluster_out.py <lane>/<REQ> <job IDs> [-o <dir under out/>]` drafts the `OUT` row and
    copies the stripped logs; check the draft, then rerun it with `--meaning "<what it means>" --append`. Resume the

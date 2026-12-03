@@ -15,7 +15,10 @@ module load miniforge >/dev/null 2>&1
 eval "$(conda shell.bash hook)"; conda activate qs
 export PYTHONPATH=$PWD/swarm/$LANE:$PWD PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
 # idle OpenMP threads sleep: with the default (active) policy master at 16 threads spent 84 % of a run spinning in the
-# pair update on an AMD v3 node (M88/W11H3T, 11-25); the caller's setting wins
+# pair update on an AMD v3 node (M88/W11H3T, 11-25); the caller's setting wins.
+# But code with many short parallel regions is 5-50x slower under PASSIVE (M135, 2 Dec: the per-row sweeps of the old
+# dixon_abcd.c copies of M120/M122/M124 and M123's dixon_wide.c). M135's maccert.py sets ACTIVE for its own C child;
+# for any other lifting job put `export OMP_WAIT_POLICY=ACTIVE;` at the start of the command.
 export OMP_WAIT_POLICY=${OMP_WAIT_POLICY:-PASSIVE}
 # msolve: this node's master build, on PATH only if it has passed the master suite (qslib.msolve decides: the build of
 # this CPU type, ~/opt/msolve-master-<cpu>, admitted by its fingerprint in qslib/msolve_passes.jsonl; M91, 11-25).
