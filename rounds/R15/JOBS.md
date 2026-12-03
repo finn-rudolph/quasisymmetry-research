@@ -26,3 +26,4 @@ report).
 | 12-03 08:52 | M136/L2 | REQ | - | level-5 symmetric ladder rung 2 (2-plane of constants), two primes, 380G/48h each: growth measurement, brief says submit now (swarm/M136/cluster/README.md) |
 | 12-03 08:52 | M136/LT | REQ | - | level-5 symmetric TOP rung (all 5 constants, 8 unknowns), two primes, 380G/48h each: the decision of (R5_sigma) at all constants (swarm/M136/cluster/README.md) |
 | 12-03 08:52 | M136/LTQ | REQ | - | level-5 symmetric top rung in the sign-group chart (v=gam/bet, B=bet^2), two primes, 380G/48h each: same decision, possibly cheaper F4 (swarm/M136/cluster/README.md) |
+| 12-03 08:52 | M136/L3 | REQ | - | level-5 symmetric ladder rung 3, two primes, 380G/48h each: fallback measurement if the top is out of reach (swarm/M136/cluster/README.md) |
