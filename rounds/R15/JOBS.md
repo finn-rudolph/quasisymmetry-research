@@ -65,3 +65,4 @@ report).
 | 12-03 12:55 | M138/PLANE37 | REQ | - | priority 2: dense probe of the plane at D=37 (32c, 256G, 12h); cancel if PLANE36 finds forms (swarm/M138/cluster/README.md) |
 | 12-03 12:55 | M138/HAFFW | REQ | - | priority 3: msolve -e 14 on the h0=0 core's generic affine line (16c, 192G, 12h): second lower bound for D_H (swarm/M138/cluster/README.md) |
 | 12-03 12:55 | M138/PLANEELIM | REQ | - | priority 3: msolve -e 5 on the whole plane (32c, 380G, 12h): all of J_plane (swarm/M138/cluster/README.md) |
+| 12-03 12:55 | M138/HELIM | REQ | - | priority 3: msolve -e 14 on the whole h0=0 core (32c, 380G, 12h): D_H directly (swarm/M138/cluster/README.md) |
