@@ -1,0 +1,47 @@
+[U T0] edge (Fraction(0, 1), Fraction(0, 1)) -> None: d = m XL: SURVIVES [{'FAMILY': ('m',), 'E': [0]}]
+[U T0] 11 strata examined in the triangle; 4 branch-strata excluded
+[U T1] 7 strata examined in the triangle; 2 branch-strata excluded
+[U1 T0] edge (Fraction(1, 2), Fraction(1, 2)) -> (Fraction(2, 3), Fraction(2, 3)): q = m L=-X/m: SURVIVES [{'FAMILY': ('m',), 'E': [0]}]
+[U1 T0] edge None -> (Fraction(1, 2), Fraction(0, 1)): m = 1/2 L=-X/m: SURVIVES [{'FAMILY': ('q',), 'E': [0]}]
+[U1 T0] edge (Fraction(2, 3), Fraction(2, 3)) -> (Fraction(3, 4), Fraction(3, 4)): q = m L=-X/m: SURVIVES [{'FAMILY': ('m',), 'E': [0]}]
+[U1 T0] edge (Fraction(3, 4), Fraction(3, 4)) -> None: q = m L=-X/m: SURVIVES [{'FAMILY': ('m',), 'E': [0]}]
+[U1 T0] vertex (m,q)=(2/3,2/3) L=-X/m: SURVIVES [{}]
+[U1 T0] vertex (m,q)=(1/2,0) L=-X/m: SURVIVES [{}]
+[U1 T0] vertex (m,q)=(3/4,3/4) L=-X/m: SURVIVES [{}]
+[U1 T0] vertex (m,q)=(1/2,1/2) L=-X/m: SURVIVES [{}]
+[U1 T0] 85 strata examined in the triangle; 63 branch-strata excluded
+[U2b T0] 23 strata examined in the triangle; 11 branch-strata excluded
+[U2u T0] 23 strata examined in the triangle; 11 branch-strata excluded
+[B T0] cell ['(Fraction(0, 1), Fraction(0, 1))', 'None'] hF=X^2: SURVIVES [{'FAMILY': ('q', 'd'), 'E': [0]}]
+[B T0] cell ['(Fraction(-1, 2), Fraction(1, 2))', '(Fraction(0, 1), Fraction(0, 1))', 'None'] hF=X^2: SURVIVES [{'FAMILY': ('q', 'd'), 'E': [0]}]
+[B T0] cell ['(Fraction(-1, 2), Fraction(1, 2))', '(Fraction(-1, 4), Fraction(1, 2))', '(Fraction(0, 1), Fraction(0, 1))'] hF=X^2: SURVIVES [{'FAMILY': ('q', 'd'), 'E': [0]}]
+[B T0] cell ['(Fraction(-1, 4), Fraction(1, 2))', '(Fraction(0, 1), Fraction(0, 1))', '(Fraction(0, 1), Fraction(1, 2))'] hF=X^2: SURVIVES [{'FAMILY': ('q', 'd'), 'E': [0]}]
+[B T0] cell ['(Fraction(-1, 1), Fraction(1, 1))', '(Fraction(0, 1), Fraction(1, 2))', 'None'] hF=X^2: SURVIVES [{'FAMILY': ('q', 'd'), 'E': [0]}]
+[B T0] cell ['(Fraction(-1, 1), Fraction(1, 1))', '(Fraction(-1, 2), Fraction(1, 1))', '(Fraction(0, 1), Fraction(1, 2))'] hF=X^2: SURVIVES [{'FAMILY': ('q', 'd'), 'E': [0]}]
+[B T0] cell ['(Fraction(-1, 2), Fraction(1, 1))', '(Fraction(0, 1), Fraction(1, 1))', '(Fraction(0, 1), Fraction(1, 2))'] hF=X^2: SURVIVES [{'FAMILY': ('q', 'd'), 'E': [0]}]
+[B T0] edge (Fraction(0, 1), Fraction(0, 1)) -> (Fraction(-1, 2), Fraction(1, 2)): q = -d hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(0, 1), Fraction(0, 1)) -> (Fraction(-1, 4), Fraction(1, 2)): q = -2*d hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(0, 1), Fraction(0, 1)) -> None: q = 0 hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(0, 1), Fraction(1, 2)) -> (Fraction(-1, 1), Fraction(1, 1)): q = 1/2 - d/2 hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(-1, 2), Fraction(1, 2)) -> None: q = 1/2 hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(-1, 4), Fraction(1, 2)) -> (Fraction(-1, 2), Fraction(1, 2)): q = 1/2 hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(0, 1), Fraction(1, 2)) -> (Fraction(-1, 2), Fraction(1, 1)): q = 1/2 - d hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(0, 1), Fraction(1, 2)) -> (Fraction(-1, 4), Fraction(1, 2)): q = 1/2 hF=X^2: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T0] edge (Fraction(0, 1), Fraction(0, 1)) -> None: d = 0 hF=X^2: SURVIVES [{'FAMILY': ('q',), 'E': [0]}]
+[B T0] vertex (d,q)=(0,0) hF=X^2: SURVIVES [{}]
+[B T0] vertex (d,q)=(-1/2,1/2) hF=X^2: SURVIVES [{}]
+[B T0] vertex (d,q)=(0,1/2) hF=X^2: SURVIVES [{}]
+[B T0] vertex (d,q)=(-1/4,1/2) hF=X^2: SURVIVES [{}]
+[B T0] 31 strata examined in the triangle; 8 branch-strata excluded
+[B T1] edge None -> (Fraction(1, 2), Fraction(1, 2)): q = d free: SURVIVES [{'FAMILY': ('d',), 'E': [0]}]
+[B T1] edge (Fraction(0, 1), Fraction(0, 1)) -> None: d = 0 hF=X^2: SURVIVES [{'FAMILY': ('q',), 'E': [0]}]
+[B T1] edge (Fraction(1, 2), Fraction(-1, 2)) -> (Fraction(1, 2), Fraction(-1, 1)): d = 1/2 free: SURVIVES [{'FAMILY': ('q',), 'E': [0]}]
+[B T1] edge (Fraction(1, 2), Fraction(1, 2)) -> (Fraction(1, 2), Fraction(-1, 2)): d = 1/2 free: SURVIVES [{q: 0}]
+[B T1] edge (Fraction(1, 2), Fraction(-1, 1)) -> None: d = 1/2 free: SURVIVES [{'FAMILY': ('q',), 'E': [0]}]
+[B T1] vertex (d,q)=(0,0) hF=X^2: SURVIVES [{}]
+[B T1] vertex (d,q)=(0,1/2) hF=X^2: SURVIVES [{}]
+[B T1] vertex (d,q)=(1/2,-1) free: SURVIVES [{}]
+[B T1] 59 strata examined in the triangle; 39 branch-strata excluded
+[B2b T0] 11 strata examined in the triangle; 3 branch-strata excluded
+[B2u T0] 11 strata examined in the triangle; 3 branch-strata excluded
+total 28s

@@ -14,9 +14,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   M112's presentation (luprobe.py univ --sizes, D = 21-24, a few GB): passed to M138's INBOX.
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
-- **M137 ENDED** 12:38 (50 min): (A), (B) and (C) recomputed exactly, no disagreement with X73/X75, sharper in places
-  (unrefereed). Referee running (Opus, cores 0-3, 3 GB). If ACCEPTED: X75's algebraic (R5) and the whole of
-  [58f63063] can become ACCEPTED at the merge.
+- **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
+  (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
 - **X78 STOPPED** 12:56 after 56 min (partial; 3 h 04 of its 4 h left): threefolds dominate (t, c, d) with degree <= 17;
   zero-sum family excluded; (T) open at levels 5-6, a c' = d' = 1/8 residue configuration survives the leading
   equations (unrefereed). Referee running (Opus, cores 12-15, asked what a continuation can build on); then decide on
@@ -74,6 +73,9 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
   analyst-days, no cluster; the best follow-up, moderate value. (2) A short lane: does the off-diagonal strain alone
   force Killing; does the one-component argument work order by order (a cheap diagnostic on (AX_p) stage solutions)
   (`swarm/X77/REVIEW.md`). No more curved-model constructions.
+- M137 referee: rerun M137's certificates with real-root tests instead of rational-root ones (about 1 h, 4 cores,
+  3 GB): lists the pole balances a transcendental orbit could still approach, the input of X78; and M137's
+  two-exponent runner `slice2d.py` for X78-type classifications (`swarm/M137/REVIEW.md`). For X78's continuation.
 - M132 referee (tooling, no lane): an assert in census_merge.py that all slices carry the same twist flag.
 
 ## Notes

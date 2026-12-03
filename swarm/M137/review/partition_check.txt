@@ -1,0 +1,12 @@
+(B) stage 1: 6 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(B) stage 2: 7 cells, area sum 2/5 = triangle 2/5: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) U triangle 0: 2 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) U triangle 1: 1 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) U1 triangle 0: 23 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) U2b triangle 0: 5 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) U2u triangle 0: 5 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) B triangle 0: 7 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) B triangle 1: 13 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) B2b triangle 0: 2 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+(A) B2u triangle 0: 2 cells, area sum 1/2 = triangle 1/2: True; pairwise overlap area 0; single strict top on every open cell: True
+ALL PARTITIONS OK: True

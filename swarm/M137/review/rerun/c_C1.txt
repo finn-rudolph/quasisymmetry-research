@@ -1,0 +1,18 @@
+C3: top kap^-6; corrections in the group: True; face -(A - 1)*(A + 1)*(A - B - 1)*(A - B + 1)*(A**2 - 12*A*B + 16*B**2 - 1)/4
+L4_W11: top kap^-10; corrections in the group: True; face (A - 1)*(A + 1)*(A - B - 1)*(A - B + 1)*(A**4 + 5*A**3*B + 10*A**2*B**2 + 4*A**2 - 16*A*B**3 - 77*A*B - 118*B**2 - 5)/2
+P: top kap^-15; corrections in the group: True; face -(A - 1)*(A + 1)*(A - B - 1)*(A - B + 1)*(2*A**8 + 18*A**7*B + 62*A**6*B**2 + 2*A**6 - 314*A**5*B**3 - 229*A**5*B + 360*A**4*B**4 - 179*A**4*B**2 - 26*A**4 - 128*A**3*B**5 + 3316*A**3*B**3 + 560*A**3*B - 2398*A**2*B**4 + 594*A**2*B**2 + 38*A**2 - 512*A*B**5 - 9362*A*B**3 - 349*A*B - 2842*B**4 - 1197*B**2 - 16)/4
+N: top kap^-15; corrections in the group: True; face -(A - 1)*(A + 1)*(A - B - 1)*(A - B + 1)*(5*A**7 + 53*A**6*B + 193*A**5*B**2 + 25*A**5 - 261*A**4*B**3 - 576*A**4*B - 294*A**3*B**4 - 2232*A**3*B**2 - 65*A**3 + 304*A**2*B**5 + 2102*A**2*B**3 + 213*A**2*B + 4294*A*B**4 + 5639*A*B**2 + 35*A + 176*B**5 + 5479*B**3 + 310*B)/4
+L4_H03: top kap^-13; corrections in the group: True; face -(A - 1)*(A + 1)*(A - B - 1)*(A - B + 1)*(A**6 + 90*A**5*B - 4*A**5 - 411*A**4*B**2 + 182*A**4*B + 33*A**4 + 548*A**3*B**3 - 326*A**3*B**2 - 680*A**3*B + 56*A**3 - 228*A**2*B**4 - 76*A**2*B**3 + 2436*A**2*B**2 - 840*A**2*B - 21*A**2 + 224*A*B**4 - 2284*A*B**3 + 470*A*B**2 + 14*A*B - 52*A - 108*B**4 + 1460*B**3 - 441*B**2 + 82*B - 13)/96
+L5_H04: top kap^-18; corrections in the group: True; face -(A - 1)**2*(A + 1)*(A - B - 1)*(A - B + 1)*(9*A**9 - 360*A**8*B - 13*A**8 + 2610*A**7*B**2 - 1398*A**7*B - 32*A**7 - 7020*A**6*B**3 + 6776*A**6*B**2 - 488*A**6*B - 344*A**6 + 8865*A**5*B**4 - 7886*A**5*B**3 - 16806*A**5*B**2 + 10718*A**5*B - 534*A**5 - 5364*A**4*B**5 - 2823*A**4*B**4 + 67688*A**4*B**3 - 63672*A**4*B**2 + 9788*A**4*B + 534*A**4 + 1260*A**3*B**6 + 9268*A**3*B**5 - 70074*A**3*B**4 + 63764*A**3*B**3 + 27270*A**3*B**2 - 12058*A**3*B + 1128*A**3 - 3924*A**2*B**6 + 6940*A**2*B**5 + 79086*A**2*B**4 - 189300*A**2*B**3 + 93816*A**2*B**2 - 11488*A**2*B + 16*A**2 + 12772*A*B**6 - 81908*A*B**5 + 128505*A*B**4 - 42054*A*B**3 + 7662*A*B**2 + 2738*A*B - 571*A - 7644*B**6 + 110104*B**5 - 181767*B**4 + 73336*B**3 - 16184*B**2 + 2548*B - 193)/768
+   C3 divisible by H: True
+   L4_W11 divisible by H: True
+   P divisible by H: True
+   N divisible by H: True
+   L4_H03 divisible by H: True
+   L5_H04 divisible by H: True
+Q0: rho-order 1, limit (A + 1)*(A - B + 1)/4
+Qb0: rho-order 1, limit -(A - 1)*(A - B - 1)/4
+faces ['C3', 'L4_W11', 'L4_H03'] with H != 0: Groebner basis [1]
+faces ['C3', 'L4_W11', 'P', 'N', 'L4_H03', 'L5_H04'] with H != 0: Groebner basis [1]
+faces / H, lex basis (B, A last): [(8*A**5 - 25*A**3 + 17*A + 108*B)/108, (A - 1)**3*(A + 1)**3]
+total 38.3s

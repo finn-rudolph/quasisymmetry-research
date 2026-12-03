@@ -1,0 +1,216 @@
+[U1] rows 1.1s {'C3': 80, 'L4_W11': 254, 'P': 2069, 'N': 1933, 'L4_H03': 1511, 'L5_H04': 11176}
+[U1] triangle 0: 23 cells, 42 edges, 20 vertices
+== cell ['(Fraction(0, 1), Fraction(1, 1))', '(Fraction(0, 1), Fraction(1, 2))', '(Fraction(3, 4), Fraction(3, 4))', 'None']
+   L=-X/m: C3: -(m + 4*q)*(-2*m + 2*q - 1) | L4_W11: 3*m**2 + 7*m*q - m + 8*q**2 - 4*q | P: -8*m**2 - 17*m*q + 2*m - 29*q**2 + 19*q - 2 | N: -97*m**3 - 322*m**2*q + 31*m**2 - 464*m*q**2 + 148*m*q + 2*m - 224*q**3 + 96*q**2 + 8*q | L4_H03: -3*m**2 - 44*m*q + 10*m + 128*q**2 - 56*q + 8 | L5_H04: -4*m**2 + 134*m*q - 47*m - 760*q**2 + 320*q - 42
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(0, 1), Fraction(1, 2))', '(Fraction(2, 3), Fraction(2, 3))', '(Fraction(3, 4), Fraction(3, 4))']
+   L=-X/m: C3: -(m + 4*q)*(-2*m + 2*q - 1) | L4_W11: 3*m**2 + 7*m*q - m + 8*q**2 - 4*q | P: -8*m**2 - 17*m*q + 2*m - 29*q**2 + 19*q - 2 | N: -97*m**3 - 322*m**2*q + 31*m**2 - 464*m*q**2 + 148*m*q + 2*m - 224*q**3 + 96*q**2 + 8*q | L4_H03: -3*m**2 - 44*m*q + 10*m + 128*q**2 - 56*q + 8 | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(0, 1), Fraction(1, 2))', '(Fraction(1, 2), Fraction(1, 2))', '(Fraction(2, 3), Fraction(2, 3))']
+   L=-X/m: C3: -(m + 4*q)*(-2*m + 2*q - 1) | L4_W11: 3*m**2 + 7*m*q - m + 8*q**2 - 4*q | P: -8*m**2 - 17*m*q + 2*m - 29*q**2 + 19*q - 2 | N: -97*m**3 - 322*m**2*q + 31*m**2 - 464*m*q**2 + 148*m*q + 2*m - 224*q**3 + 96*q**2 + 8*q | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(3, 4), Fraction(1, 2))', '(Fraction(3, 4), Fraction(3, 4))', 'None']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(2, 3), Fraction(1, 2))', '(Fraction(2, 3), Fraction(2, 3))', '(Fraction(3, 4), Fraction(1, 2))', '(Fraction(3, 4), Fraction(3, 4))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 2), Fraction(1, 2))', '(Fraction(2, 3), Fraction(1, 2))', '(Fraction(2, 3), Fraction(2, 3))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 2), Fraction(0, 1))', '(Fraction(2, 3), Fraction(-1, 3))', 'None']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: 4*(lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 1), Fraction(-1, 1))', '(Fraction(3, 4), Fraction(-1, 2))', 'None']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: 4*(lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(2, 3), Fraction(-1, 3))', '(Fraction(3, 4), Fraction(-1, 2))', 'None']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: 4*(lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 1), Fraction(-1, 1))', '(Fraction(1, 1), Fraction(0, 1))', '(Fraction(3, 4), Fraction(-1, 4))', '(Fraction(3, 4), Fraction(0, 1))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(2, 3), Fraction(0, 1))', '(Fraction(3, 4), Fraction(-1, 4))', '(Fraction(3, 4), Fraction(0, 1))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(2, 3), Fraction(-1, 3))', '(Fraction(2, 3), Fraction(0, 1))', '(Fraction(3, 4), Fraction(-1, 2))', '(Fraction(3, 4), Fraction(-1, 4))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 1), Fraction(-1, 1))', '(Fraction(3, 4), Fraction(-1, 2))', '(Fraction(3, 4), Fraction(-1, 4))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 2), Fraction(0, 1))', '(Fraction(2, 3), Fraction(-1, 3))', '(Fraction(2, 3), Fraction(0, 1))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 1), Fraction(-1, 1))', 'None']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(352*m**3 + 107*m**2 - 41*m + 13) | P: -(2*m + 1)*(45056*m**5 + 20048*m**4 - 2018*m**3 + 445*m**2 - 215*m + 178) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 1), Fraction(-1, 1))', '(Fraction(1, 1), Fraction(0, 1))', 'None']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(3, 4), Fraction(0, 1))', '(Fraction(3, 4), Fraction(1, 2))', 'None']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(2, 3), Fraction(0, 1))', '(Fraction(2, 3), Fraction(1, 2))', '(Fraction(3, 4), Fraction(0, 1))', '(Fraction(3, 4), Fraction(1, 2))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 2), Fraction(1, 2))', '(Fraction(2, 3), Fraction(0, 1))', '(Fraction(2, 3), Fraction(1, 2))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: (2*m + 1)*(256*m**5 + 3616*m**4*q + 1500*m**4 + 2128*m**3*q**2 + 1966*m**3*q + 14*m**3 + 514*m**2*q**3 + 669*m**2*q**2 + 226*m**2*q - 76*m**2 + 70*m*q**4 + 53*m*q**3 + 61*m*q**2 - 15*m*q + 3*m + 4*q**5 + 4*q**3 - 2*q**2 - 6*q + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(1, 2), Fraction(0, 1))', '(Fraction(1, 2), Fraction(1, 2))', '(Fraction(2, 3), Fraction(0, 1))']
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: -(2*m + 1)*(-56*m**3 + 54*m**2*q - 11*m**2 + 34*m*q**2 + 15*m*q - 5*m + 4*q**3 + 4*q**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(0, 1), Fraction(0, 1))', '(Fraction(1, 2), Fraction(0, 1))', 'None']
+   L=-X/m: C3: -m*omF + 2*m - 1 | L4_W11: 4*(lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: -(m + 2)*(2*m + 1)**2 | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by L4_W11+P+N
+== cell ['(Fraction(0, 1), Fraction(0, 1))', '(Fraction(0, 1), Fraction(1, 2))', '(Fraction(1, 2), Fraction(1, 2))']
+   L=-X/m: C3: -m*omF + 2*m - 1 | L4_W11: 6*m**2 + 7*m - q**2 + q + 2 | P: 178*m**2 + 205*m - 35*q**2 + 35*q + 58 | N: -(m + 2)*(2*m + 1)**2 | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11+P
+== cell ['(Fraction(0, 1), Fraction(0, 1))', '(Fraction(1, 2), Fraction(0, 1))', '(Fraction(1, 2), Fraction(1, 2))']
+   L=-X/m: C3: -m*omF + 2*m - 1 | L4_W11: 6*m**2 + 7*m - q**2 + q + 2 | P: 4*(3*lGG*omG + mGGG + omG**3) | N: -(m + 2)*(2*m + 1)**2 | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by L4_W11+P+N
+== edge (Fraction(2, 3), Fraction(0, 1)) -> (Fraction(2, 3), Fraction(1, 2)): m = 2/3
+   L=-X/m: C3: -735 | L4_W11: -7*(54*q**3 + 360*q**2 + 459*q - 335) | P: 7*(486*q**5 + 5670*q**4 + 32535*q**3 + 117432*q**2 + 167820*q + 37225) | N: 7232841 | L4_H03: 357357*X**3 - 512*lFG - 256*omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(1, 2)) -> None: q = 1/2
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(112*m**3 - 32*m**2 - 22*m - 3) | P: (2*m + 1)*(2048*m**5 + 26464*m**4 + 12232*m**3 + 2148*m**2 + 174*m + 9) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(0, 1), Fraction(1, 2)) -> (Fraction(2, 3), Fraction(2, 3)): q = m/4 + 1/2
+   L=-X/m: C3: 6*m*(m + 1) | L4_W11: 7*m*(3*m + 2) | P: -(3*m + 2)*(75*m - 2) | N: -28*m*(3*m + 2)*(5*m + 2) | L4_H03: -2*(16*X*lFG*m**2 + 8*X*m**2*omF*omG + 3*Z**4*m**2 - 3*Z**4*m - 6*Z**4) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 2), Fraction(0, 1)) -> (Fraction(2, 3), Fraction(-1, 3)): q = 1 - 2*m
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: 120*X**2*Z*m**4 + 178*X**2*Z*m**3 + 51*X**2*Z*m**2 - 20*X**2*Z*m - 8*X**2*Z + 8*lGG*m**4 + 8*m**4*omG**2 | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(0, 1)) -> (Fraction(3, 4), Fraction(1, 2)): m = 3/4
+   L=-X/m: C3: -500 | L4_W11: -20*(64*q**3 + 472*q**2 + 666*q - 537) | P: 40*(256*q**5 + 3360*q**4 + 21304*q**3 + 84340*q**2 + 133338*q + 32305) | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(2, 3), Fraction(0, 1)) -> (Fraction(3, 4), Fraction(0, 1)): q = 0
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(56*m**2 + 11*m + 5) | P: (2*m + 1)*(256*m**5 + 1500*m**4 + 14*m**3 - 76*m**2 + 3*m + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(-1, 2)) -> (Fraction(3, 4), Fraction(-1, 4)): m = 3/4
+   L=-X/m: C3: -500 | L4_W11: -20*(64*q**3 + 472*q**2 + 666*q - 537) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 2), Fraction(1, 2)) -> (Fraction(2, 3), Fraction(2, 3)): q = m
+   L=-X/m: C3: -5*(2*X*m + X - Z*m)*(2*X*m + X + Z*m) | L4_W11: -(18*m - 5)*(2*X*m + X - Z*m)*(2*X*m + X + Z*m) | P: (2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(3294*X**2*m**4 + 447*X**2*m**3 - 71*X**2*m**2 - 11*X**2*m + 4*X**2 + 108*Z**2*m**4 - 42*Z**2*m**3 + 4*Z**2*m**2) | N: (2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(11520*X**2*m**3 + 4236*X**2*m**2 + 279*X**2*m - 15*X**2 + 1107*Z**2*m**3 - 275*Z**2*m**2 - 10*Z**2*m) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: SURVIVES [{'family': ('m',), 'GB': [X*Z*inv - 1, -4*X*m**2 - 4*X*m - X + Z**3*inv*m**2, (2*X*m + X - Z*m)*(2*X*m + X + Z*m)]}]
+== edge (Fraction(0, 1), Fraction(1, 2)) -> (Fraction(3, 4), Fraction(3, 4)): q = m/3 + 1/2
+   L=-X/m: C3: 4*m*(7*m + 6) | L4_W11: m*(112*m + 69) | P: -608*m**2 - 354*m + 9 | N: -m*(7133*m**2 + 7074*m + 1656) | L4_H03: -31*m**2 + 108*m + 108 | L5_H04: -2*(288*X**2*lFG*m**2*omG + 432*X**2*lGG*m**2*omF + 432*X**2*m**2*mFGG + 144*X**2*m**2*omF*omG**2 + 197*Z**6*m**2 + 570*Z**6*m + 324*Z**6)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(0, 1), Fraction(0, 1)) -> (Fraction(1, 2), Fraction(1, 2)): q = m
+   L=-X/m: C3: -m*omF + 2*m - 1 | L4_W11: 5*m**2 + 8*m + 2 | P: 48*X*lGG*m**2*omG + 16*X*m**2*mGGG + 16*X*m**2*omG**3 + 143*Z*m**2 + 240*Z*m + 58*Z | N: -(m + 2)*(2*m + 1)**2 | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(2, 3), Fraction(0, 1)) -> (Fraction(3, 4), Fraction(-1, 4)): q = 2 - 3*m
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(20*m**3 + 104*m**2 + 31*m - 48) | P: -1240*X**3*Z*m**6 - 5092*X**3*Z*m**5 - 3534*X**3*Z*m**4 + 1205*X**3*Z*m**3 + 2325*X**3*Z*m**2 + 987*X**3*Z*m + 144*X**3*Z + 48*lGG*m**6*omG + 16*m**6*mGGG + 16*m**6*omG**3 | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 2), Fraction(0, 1)) -> (Fraction(2, 3), Fraction(0, 1)): q = 0
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(56*m**2 + 11*m + 5) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(0, 1), Fraction(0, 1)) -> (Fraction(1, 2), Fraction(0, 1)): q = 0
+   L=-X/m: C3: -m*omF + 2*m - 1 | L4_W11: 6*Z*m**2 + 7*Z*m + 2*Z + 4*lGG*m**2 + 4*m**2*omG**2 | P: 4*(3*lGG*omG + mGGG + omG**3) | N: -(m + 2)*(2*m + 1)**2 | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by L4_W11+P+N
+== edge None -> (Fraction(1, 2), Fraction(0, 1)): m = 1/2
+   L=-X/m: C3: -40*X**2 - omF | L4_W11: 4*(lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 8*(9*X**2 + 1)*(583*X**2 - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: SURVIVES [{'family': ('q',), 'GB': [-5247*X**3 - 538*X + 5*Z*inv, (9*X**2 + 1)*(583*X**2 - 5)]}]
+== edge (Fraction(1, 1), Fraction(-1, 1)) -> None: q = -1
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(56*Z*m**3 + 65*Z*m**2 - 14*Z*m + 352*m**3 + 107*m**2 - 41*m + 13) | P: (2*m + 1)*(512*Z*m**5 - 4232*Z*m**4 + 352*Z*m**3 - 294*Z*m**2 + 192*Z*m - 45056*m**5 - 20048*m**4 + 2018*m**3 - 445*m**2 + 215*m - 178) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 2), Fraction(0, 1)) -> (Fraction(1, 2), Fraction(1, 2)): m = 1/2
+   L=-X/m: C3: -40*X**2 - omF | L4_W11: -4*(16*X**2*q**3 + 84*X**2*q**2 + 84*X**2*q - 49*X**2 + q**2 - q - 7) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 8*(9*X**2 + 1)*(583*X**2 - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by L4_W11+P+N
+== edge (Fraction(2, 3), Fraction(1, 2)) -> (Fraction(3, 4), Fraction(1, 2)): q = 1/2
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(112*m**3 - 32*m**2 - 22*m - 3) | P: (2*m + 1)*(2048*m**5 + 26464*m**4 + 12232*m**3 + 2148*m**2 + 174*m + 9) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(0, 1)) -> (Fraction(1, 1), Fraction(0, 1)): q = 0
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(56*m**2 + 11*m + 5) | P: (2*m + 1)*(256*m**5 + 1500*m**4 + 14*m**3 - 76*m**2 + 3*m + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 1), Fraction(0, 1)) -> None: q = 0
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(56*m**2 + 11*m + 5) | P: (2*m + 1)*(256*m**5 + 1500*m**4 + 14*m**3 - 76*m**2 + 3*m + 4) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 2), Fraction(1, 2)) -> (Fraction(2, 3), Fraction(1, 2)): q = 1/2
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(112*m**3 - 32*m**2 - 22*m - 3) | P: (2*m + 1)*(2048*m**5 + 26464*m**4 + 12232*m**3 + 2148*m**2 + 174*m + 9) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(2, 3), Fraction(-1, 3)) -> (Fraction(3, 4), Fraction(-1, 2)): q = 1 - 2*m
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: 120*X**2*Z*m**4 + 178*X**2*Z*m**3 + 51*X**2*Z*m**2 - 20*X**2*Z*m - 8*X**2*Z + 8*lGG*m**4 + 8*m**4*omG**2 | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge None -> (Fraction(1, 1), Fraction(-1, 1)): m = 1
+   L=-X/m: C3: -45 | L4_W11: 1293*X**2 + 120*X*omG + 8*lGG + 8*omG**2 | P: -95241*X**3 - 6312*X**2*omG - 300*X*lGG - 300*X*omG**2 + 48*lGG*omG + 16*mGGG + 16*omG**3 | N: 36045 | L4_H03: 3375 | L5_H04: -432135
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(2, 3), Fraction(2, 3)) -> (Fraction(3, 4), Fraction(3, 4)): q = m
+   L=-X/m: C3: -5*(2*X*m + X - Z*m)*(2*X*m + X + Z*m) | L4_W11: -(18*m - 5)*(2*X*m + X - Z*m)*(2*X*m + X + Z*m) | P: (2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(3294*X**2*m**4 + 447*X**2*m**3 - 71*X**2*m**2 - 11*X**2*m + 4*X**2 + 108*Z**2*m**4 - 42*Z**2*m**3 + 4*Z**2*m**2) | N: (2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(11520*X**2*m**3 + 4236*X**2*m**2 + 279*X**2*m - 15*X**2 + 1107*Z**2*m**3 - 275*Z**2*m**2 - 10*Z**2*m) | L4_H03: -(2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(-884*X**2*m**3 - 269*X**2*m**2 + 20*X**2*m + 8*X**2 + 36*X*Z*m**4 - 172*X*Z*m**3 - 10*X*Z*m**2 + 81*Z**2*m**4 - 46*Z**2*m**3 + 8*Z**2*m**2) | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: SURVIVES [{'family': ('m',), 'GB': [X*Z*inv - 1, -4*X*m**2 - 4*X*m - X + Z**3*inv*m**2, (2*X*m + X - Z*m)*(2*X*m + X + Z*m)]}]
+== edge (Fraction(3, 4), Fraction(1, 2)) -> (Fraction(3, 4), Fraction(3, 4)): m = 3/4
+   L=-X/m: C3: -500 | L4_W11: -20*(64*q**3 + 472*q**2 + 666*q - 537) | P: 40*(256*q**5 + 3360*q**4 + 21304*q**3 + 84340*q**2 + 133338*q + 32305) | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(2, 3), Fraction(1, 2)) -> (Fraction(2, 3), Fraction(2, 3)): m = 2/3
+   L=-X/m: C3: -735 | L4_W11: -7*(54*q**3 + 360*q**2 + 459*q - 335) | P: 7*(486*q**5 + 5670*q**4 + 32535*q**3 + 117432*q**2 + 167820*q + 37225) | N: 7232841 | L4_H03: 357357*X**3 - 512*lFG - 256*omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(3, 4)) -> None: q = m
+   L=-X/m: C3: -5*(2*X*m + X - Z*m)*(2*X*m + X + Z*m) | L4_W11: -(18*m - 5)*(2*X*m + X - Z*m)*(2*X*m + X + Z*m) | P: (2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(3294*X**2*m**4 + 447*X**2*m**3 - 71*X**2*m**2 - 11*X**2*m + 4*X**2 + 108*Z**2*m**4 - 42*Z**2*m**3 + 4*Z**2*m**2) | N: (2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(11520*X**2*m**3 + 4236*X**2*m**2 + 279*X**2*m - 15*X**2 + 1107*Z**2*m**3 - 275*Z**2*m**2 - 10*Z**2*m) | L4_H03: -(2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(-884*X**2*m**3 - 269*X**2*m**2 + 20*X**2*m + 8*X**2 + 36*X*Z*m**4 - 172*X*Z*m**3 - 10*X*Z*m**2 + 81*Z**2*m**4 - 46*Z**2*m**3 + 8*Z**2*m**2) | L5_H04: (2*X*m + X - Z*m)*(2*X*m + X + Z*m)*(23040*X**4*m**6 - 112560*X**4*m**5 - 54996*X**4*m**4 - 3090*X**4*m**3 + 2796*X**4*m**2 + 711*X**4*m + 54*X**4 + 22896*X**3*Z*m**6 - 59376*X**3*Z*m**5 - 19062*X**3*Z*m**4 - 736*X**3*Z*m**3 + 448*X**3*Z*m**2 + 13428*X**2*Z**2*m**6 - 14742*X**2*Z**2*m**5 - 1514*X**2*Z**2*m**4 - 42*X**2*Z**2*m**3 + 96*X**2*Z**2*m**2 + 2862*X*Z**3*m**6 - 1752*X*Z**3*m**5 + 364*X*Z**3*m**4 + 630*Z**4*m**6 - 273*Z**4*m**5 + 42*Z**4*m**4)
+   verdict: L=-X/m: SURVIVES [{'family': ('m',), 'GB': [X*Z*inv - 1, -4*X*m**2 - 4*X*m - X + Z**3*inv*m**2, (2*X*m + X - Z*m)*(2*X*m + X + Z*m)]}]
+== edge None -> (Fraction(3, 4), Fraction(-1, 2)): m = 3/4
+   L=-X/m: C3: -500 | L4_W11: 4*(lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(-1, 4)) -> (Fraction(1, 1), Fraction(-1, 1)): q = 2 - 3*m
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(20*m**3 + 104*m**2 + 31*m - 48) | P: -1240*X**3*Z*m**6 - 5092*X**3*Z*m**5 - 3534*X**3*Z*m**4 + 1205*X**3*Z*m**3 + 2325*X**3*Z*m**2 + 987*X**3*Z*m + 144*X**3*Z + 48*lGG*m**6*omG + 16*m**6*mGGG + 16*m**6*omG**3 | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(2, 3), Fraction(-1, 3)) -> (Fraction(2, 3), Fraction(0, 1)): m = 2/3
+   L=-X/m: C3: -735 | L4_W11: -7*(54*q**3 + 360*q**2 + 459*q - 335) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 7232841 | L4_H03: 357357*X**3 - 512*lFG - 256*omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(-1, 2)) -> (Fraction(1, 1), Fraction(-1, 1)): q = 1 - 2*m
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: 120*X**2*Z*m**4 + 178*X**2*Z*m**3 + 51*X**2*Z*m**2 - 20*X**2*Z*m - 8*X**2*Z + 8*lGG*m**4 + 8*m**4*omG**2 | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: (2*m + 1)**2*(4*m + 1)*(221*m**2 + 12*m - 8) | L5_H04: (2*m + 1)**2*(4*m + 1)*(1920*m**5 - 9860*m**4 - 2118*m**3 + 272*m**2 + 165*m + 18)
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(3, 4), Fraction(-1, 4)) -> (Fraction(3, 4), Fraction(0, 1)): m = 3/4
+   L=-X/m: C3: -500 | L4_W11: -20*(64*q**3 + 472*q**2 + 666*q - 537) | P: 40*(256*q**5 + 3360*q**4 + 21304*q**3 + 84340*q**2 + 133338*q + 32305) | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge None -> (Fraction(2, 3), Fraction(-1, 3)): m = 2/3
+   L=-X/m: C3: -735 | L4_W11: 4*(lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 7232841 | L4_H03: 357357*X**3 - 512*lFG - 256*omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 2), Fraction(1, 2)) -> (Fraction(2, 3), Fraction(0, 1)): q = 2 - 3*m
+   L=-X/m: C3: -5*(2*m + 1)**2 | L4_W11: (2*m + 1)*(20*m**3 + 104*m**2 + 31*m - 48) | P: -1240*X**3*Z*m**6 - 5092*X**3*Z*m**5 - 3534*X**3*Z*m**4 + 1205*X**3*Z*m**3 + 2325*X**3*Z*m**2 + 987*X**3*Z*m + 144*X**3*Z + 48*lGG*m**6*omG + 16*m**6*mGGG + 16*m**6*omG**3 | N: 3*(2*m + 1)**2*(4*m + 1)*(960*m**2 + 113*m - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(1, 1), Fraction(-1, 1)) -> (Fraction(1, 1), Fraction(0, 1)): m = 1
+   L=-X/m: C3: -45 | L4_W11: -3*(4*q**3 + 38*q**2 + 69*q - 72) | P: 3*(4*q**5 + 70*q**4 + 571*q**3 + 2856*q**2 + 5787*q + 1701) | N: 36045 | L4_H03: 3375 | L5_H04: -432135
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== edge (Fraction(0, 1), Fraction(1, 2)) -> (Fraction(1, 2), Fraction(1, 2)): q = 1/2
+   L=-X/m: C3: Z**2*m + 2*Z**2 - 2*m*omF + 4*m - 2 | L4_W11: 6*Z**2*m**2 + 5*Z**2*m + 24*m**2 + 28*m + 9 | P: -64*Z**4*m**2 - 52*Z**4*m + 2*Z**4 - 174*Z**2*m**2 - 249*Z**2*m - 122*Z**2 + 712*m**2 + 820*m + 267 | N: -97*Z**4*m**3 - 130*Z**4*m**2 - 40*Z**4*m - 616*Z**2*m**3 - 956*Z**2*m**2 - 500*Z**2*m - 88*Z**2 - 16*m**3 - 48*m**2 - 36*m - 8 | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11+P
+== vertex (m,q)=(2/3,0)
+   L=-X/m: C3: -735 | L4_W11: 2345 | P: 260575*X**3*Z + 1536*lGG*omG + 512*mGGG + 512*omG**3 | N: 7232841 | L4_H03: 357357*X**3 - 512*lFG - 256*omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(3/4,-1/2)
+   L=-X/m: C3: -500 | L4_W11: 4*(3800*X**2*Z + 81*lGG + 81*omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(1,0)
+   L=-X/m: C3: -45 | L4_W11: 108 | P: 5103 | N: 36045 | L4_H03: 3375 | L5_H04: -432135
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(3/4,1/2)
+   L=-X/m: C3: -500 | L4_W11: 520 | P: 546400 | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(3/4,-1/4)
+   L=-X/m: C3: -500 | L4_W11: 500 | P: 2*(2905*X**3*Z + 162*lGG*omG + 54*mGGG + 54*omG**3) | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(2/3,2/3)
+   L=-X/m: C3: -15*(7*X - 2*Z)*(7*X + 2*Z) | L4_W11: -21*(7*X - 2*Z)*(7*X + 2*Z) | P: 9*(7*X - 2*Z)*(7*X + 2*Z)*(3367*X**2 + 48*Z**2) | N: 21*(7*X - 2*Z)*(7*X + 2*Z)*(7029*X**2 + 256*Z**2) | L4_H03: 357357*X**4 + 47922*X**3*Z - 35052*X**2*Z**2 - 3912*X*Z**3 - 512*X*lFG - 256*X*omF*omG + 480*Z**4 | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: SURVIVES [{'GB': [X*Z*inv - 1, -49*X + 4*Z**3*inv, (7*X - 2*Z)*(7*X + 2*Z)]}]
+== vertex (m,q)=(2/3,-1/3)
+   L=-X/m: C3: -735 | L4_W11: 1575*X**2*Z + 32*lGG + 32*omG**2 | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 7232841 | L4_H03: 357357*X**3 - 512*lFG - 256*omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(3/4,0)
+   L=-X/m: C3: -500 | L4_W11: 3580 | P: 1292200 | N: 1983200 | L4_H03: 401000 | L5_H04: -18562400*X**4 - 486*lFG*omG - 729*lGG*omF - 729*mFGG - 243*omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(1/2,0)
+   L=-X/m: C3: -40*X**2 - omF | L4_W11: 4*(49*X**2*Z + 7*Z + lGG + omG**2) | P: 4*(3*lGG*omG + mGGG + omG**3) | N: 8*(9*X**2 + 1)*(583*X**2 - 5) | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: SURVIVES [{'GB': [-5247*X**3 - 538*X + 5*Z*inv, (9*X**2 + 1)*(583*X**2 - 5)]}]
+== vertex (m,q)=(2/3,1/2)
+   L=-X/m: C3: -735 | L4_W11: 245 | P: 17352097 | N: 7232841 | L4_H03: 357357*X**3 - 512*lFG - 256*omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(1,-1)
+   L=-X/m: C3: -45 | L4_W11: 321*X**2*Z + 1293*X**2 + 120*X*omG + 8*lGG + 8*omG**2 | P: -5205*X**3*Z - 95241*X**3 - 6312*X**2*omG - 300*X*lGG - 300*X*omG**2 + 48*lGG*omG + 16*mGGG + 16*omG**3 | N: 36045 | L4_H03: 3375 | L5_H04: -432135
+   verdict: L=-X/m: EXCLUDED by C3+L4_W11
+== vertex (m,q)=(3/4,3/4)
+   L=-X/m: C3: -5*(10*X - 3*Z)*(10*X + 3*Z) | L4_W11: -17*(10*X - 3*Z)*(10*X + 3*Z) | P: (10*X - 3*Z)*(10*X + 3*Z)*(151889*X**2 + 2394*Z**2) | N: (10*X - 3*Z)*(10*X + 3*Z)*(158656*X**2 + 6503*Z**2) | L4_H03: 5*(10*X - 3*Z)*(10*X + 3*Z)*(25664*X**2 + 3420*X*Z - 549*Z**2) | L5_H04: -890995200*X**6 - 366479200*X**5*Z + 44890968*X**4*Z**2 + 37734228*X**3*Z**3 + 4556574*X**2*Z**4 - 23328*X**2*lFG*omG - 34992*X**2*lGG*omF - 34992*X**2*mFGG - 11664*X**2*omF*omG**2 - 427599*X*Z**5 - 124173*Z**6
+   verdict: L=-X/m: SURVIVES [{'GB': [X*Z*inv - 1, -100*X + 9*Z**3*inv, (10*X - 3*Z)*(10*X + 3*Z)]}]
+== vertex (m,q)=(1/2,1/2)
+   L=-X/m: C3: -80*X**2 + 5*Z**2 - 2*omF | L4_W11: -64*X**2 + 4*Z**2 + 29 | P: 62080*X**4*Z - 3240*X**2*Z**3 - 170*X**2*Z + 48*X*lGG*omG + 16*X*mGGG + 16*X*omG**3 - 40*Z**5 - 290*Z**3 + 855*Z | N: 335808*X**4 - 12716*X**2*Z**2 + 34432*X**2 - 517*Z**4 - 5232*Z**2 - 320 | L4_H03: -2*lFG - omF*omG | L5_H04: -2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
+   verdict: L=-X/m: SURVIVES [{'GB': [-838218304*X*Z + 444559245*inv, 57904*X**2 + 3711, 14476*Z**2 + 119795]}]
+total 6.9s

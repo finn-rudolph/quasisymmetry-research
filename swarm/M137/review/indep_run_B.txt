@@ -1,0 +1,348 @@
+== (B) r=1/5, q=0: faces AGREE with M137 (6 rows); M137 verdict: excluded by N
+   C3: order 2: -hFF
+   L4_W11: order 1: 4*(lFF + omF**2 - 6*omF + 12)
+   P: order 3/2: 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+   N: order 9/10: (53*L**3 - 255*L**2*X + 375*L*X**2 - 100*X**3)/50
+   L4_H03: order 3/2: -(9*hFF + 2*hFFF)/12
+   L5_H04: order 2: -(75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [2s]
+== (B) r=1/5, q=9/20: faces AGREE with M137 (6 rows); M137 verdict: excluded by N
+   C3: order 2: -hFF
+   L4_W11: order 21/20: 3*Z*(57*L**2 - 172*L*X + 160*X**2)/80
+   P: order 31/20: Z*(1005*L**2 - 2972*L*X + 2848*X**2)/64
+   N: order 9/10: (53*L**3 - 255*L**2*X + 375*L*X**2 - 100*X**3)/50
+   L4_H03: order 3/2: -(9*hFF + 2*hFFF)/12
+   L5_H04: order 2: -(75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [3s]
+== (B) r=1/8, q=9/16: faces AGREE with M137 (6 rows); M137 verdict: excluded by W11+P
+   C3: order 2: -hFF
+   L4_W11: order 23/16: -X*Z**3*(11*L - 48*X)/32
+   P: order 33/16: Z**5*(77*L**2 + 320*L*X - 2048*X**2)/512
+   N: order 11/8: -X*Z**4*(187*L**2 - 1130*L*X + 1552*X**2)/128
+   L4_H03: order 13/8: Z**2*hFF/4
+   L5_H04: order 9/4: -3*Z**4*hFF/32
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [4s]
+== (B) r=1/20, q=4/5: faces AGREE with M137 (6 rows); M137 verdict: excluded by C3+H03
+   C3: order 5/2: -Z**2*(44*L**2 + 225*L*X - 50*X**2)/100
+   L4_W11: order 23/10: Z**3*(44*L**2 - 35*L*X + 75*X**2)/50
+   P: order 17/5: -Z**5*(489*L**2 - 220*L*X + 800*X**2)/200
+   N: order 51/20: Z**4*(10472*L**3 - 17895*L**2*X + 27750*L*X**2 - 24250*X**3)/2000
+   L4_H03: order 13/5: Z**4*(367*L**2 + 390*L*X - 25*X**2)/800
+   L5_H04: order 37/10: -Z**6*(13443*L**2 + 6550*L*X + 200*X**2)/38400
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [6s]
+== (B) r=1/10, q=4/5 [line]: faces AGREE with M137 (6 rows); M137 verdict: line: excluded by C3+H03
+   C3: order 12/5: -Z**2*(8*L**2 + 45*L*X - 10*X**2 + 15*Z)/20
+   L4_W11: order 11/5: Z**3*(8*L**2 - 7*L*X + 15*X**2 - 10*Z)/10
+   P: order 33/10: -Z**5*(221*L**2 - 110*L*X + 400*X**2 - 350*Z)/100
+   N: order 12/5: Z**4*(928*L**3 - 1693*L**2*X + 2775*L*X**2 - 1590*L*Z - 2425*X**3 + 2175*X*Z)/200
+   L4_H03: order 5/2: Z**4*(1074*L**2 + 1170*L*X - 75*X**2 + 50*Z)/2400
+   L5_H04: order 18/5: -Z**6*(6633*L**2 + 3275*L*X + 100*X**2 + 125*Z)/19200
+   own verdict Z=V: EXCLUDED (dim -1, size 1)
+   [7s]
+== (B) r=1/5, q=3/5 [line]: faces AGREE with M137 (6 rows); M137 verdict: line: excluded by W11+P
+   C3: order 2: -hFF
+   L4_W11: order 7/5: -Z**3*(4*L*X - 15*X**2 + 10*Z)/10
+   P: order 21/10: Z**5*(8*L**2 + 35*L*X - 200*X**2 + 175*Z)/50
+   N: order 13/10: -Z**4*(352*L**2*X - 1925*L*X**2 + 980*L*Z + 2425*X**3 - 2175*X*Z)/200
+   L4_H03: order 17/10: Z**2*hFF/4
+   L5_H04: order 12/5: -3*Z**4*hFF/32
+   own verdict Z=V: EXCLUDED (dim -1, size 1)
+   [7s]
+== (B) r=1/5, q=2/5: faces AGREE with M137 (6 rows); M137 verdict: edge q=2r: excluded by N
+   C3: order 2: -hFF
+   L4_W11: order 1: (53*L**2*Z - 160*L*X*Z + 150*X**2*Z + 100*lFF + 100*omF**2 - 600*omF + 1200)/25
+   P: order 3/2: (311*L**2*Z - 920*L*X*Z + 890*X**2*Z + 240*lFF*omF + 60*lFF + 80*mFFF + 80*omF**3 + 60*omF**2 - 1800*omF + 4560)/20
+   N: order 9/10: (53*L**3 - 255*L**2*X + 375*L*X**2 - 100*X**3)/50
+   L4_H03: order 3/2: -(9*hFF + 2*hFFF)/12
+   L5_H04: order 2: -(75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [8s]
+== (B) r=1/8, q=1/2: faces AGREE with M137 (6 rows); M137 verdict: edge q=1/2: excluded by W11+P
+   C3: order 2: -hFF
+   L4_W11: order 5/4: -Z*(2*L**2*Z**2 - 35*L**2 + 4*L*X*Z**2 + 104*L*X - 24*X**2*Z**2 - 96*X**2)/16
+   P: order 7/4: Z*(30*L**2*Z**4 - 520*L**2*Z**2 + 1033*L**2 + 32*L*X*Z**4 + 1252*L*X*Z**2 - 3000*L*X - 256*X**2*Z**4 - 696*X**2*Z**2 + 2848*X**2)/64
+   N: order 9/8: -(29*L**3*Z**4 - 592*L**3*Z**2 - 67*L**3 + 18*L**2*X*Z**4 + 2898*L**2*X*Z**2 + 324*L**2*X - 480*L*X**2*Z**4 - 6000*L*X**2*Z**2 - 480*L*X**2 + 776*X**3*Z**4 + 4928*X**3*Z**2 + 128*X**3)/64
+   L4_H03: order 3/2: (3*Z**2*hFF - 9*hFF - 2*hFFF)/12
+   L5_H04: order 2: -(9*Z**4*hFF - 54*Z**2*hFF - 12*Z**2*hFFF + 75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [9s]
+== (B) r=3/10, q=0: faces AGREE with M137 (6 rows); M137 verdict: excluded by N
+   C3: order 2: -hFF
+   L4_W11: order 1: 4*(lFF + omF**2 - 6*omF + 12)
+   P: order 3/2: 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+   N: order 3/5: (106*L**3 - 515*L**2*X + 750*L*X**2 - 200*X**3)/100
+   L4_H03: order 3/2: -(9*hFF + 2*hFFF)/12
+   L5_H04: order 2: -(75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [10s]
+== (B) r=1/10, q=3/5: faces AGREE with M137 (6 rows); M137 verdict: vertex: excluded by N
+   C3: order 2: -(6*L**2*Z**2 + 175*L*X*Z**2 - 50*X**2*Z**2 + 100*hFF)/100
+   L4_W11: order 8/5: Z**3*(6*L**2 - 20*L*X + 75*X**2)/50
+   P: order 23/10: -Z**5*(9*L**2 - 35*L*X + 200*X**2)/50
+   N: order 8/5: Z**4*(528*L**3 - 2465*L**2*X + 9625*L*X**2 - 12125*X**3)/1000
+   L4_H03: order 17/10: Z**2*(474*L**2*Z**2 + 790*L*X*Z**2 - 75*X**2*Z**2 + 600*hFF)/2400
+   L5_H04: order 12/5: -Z**4*(2971*L**2*Z**2 + 2025*L*X*Z**2 + 100*X**2*Z**2 + 1800*hFF)/19200
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [11s]
+== (B) r=1/6, q=2/3 [line]: faces AGREE with M137 (6 rows); M137 verdict: vertex (line): excluded by C3+H03+H04
+   C3: order 2: -(4*L**2*Z**2 + 69*L*X*Z**2 - 18*X**2*Z**2 + 27*Z**3 + 36*hFF)/36
+   L4_W11: order 5/3: Z**3*(4*L**2 - 9*L*X + 27*X**2 - 18*Z)/18
+   P: order 5/2: -Z**5*(17*L**2 - 30*L*X + 144*X**2 - 126*Z)/36
+   N: order 5/3: Z**4*(224*L**3 - 789*L**2*X + 2385*L*X**2 - 1278*L*Z - 2619*X**3 + 2349*X*Z)/216
+   L4_H03: order 11/6: Z**2*(74*L**2*Z**2 + 110*L*X*Z**2 - 9*X**2*Z**2 + 6*Z**3 + 72*hFF)/288
+   L5_H04: order 8/3: -Z**4*(1415*L**2*Z**2 + 879*L*X*Z**2 + 36*X**2*Z**2 + 45*Z**3 + 648*hFF)/6912
+   own verdict Z=V: EXCLUDED (dim -1, size 1)
+   [11s]
+== (B) r=3/20, q=1/2: faces AGREE with M137 (6 rows); M137 verdict: edge q=1/2 (r<1/4): excluded
+   C3: order 2: -hFF
+   L4_W11: order 6/5: -Z*(6*L**2*Z**2 - 87*L**2 + 10*L*X*Z**2 + 260*L*X - 60*X**2*Z**2 - 240*X**2)/40
+   P: order 17/10: Z*(86*L**2*Z**4 - 1316*L**2*Z**2 + 2565*L**2 + 80*L*X*Z**4 + 3130*L*X*Z**2 - 7500*L*X - 640*X**2*Z**4 - 1740*X**2*Z**2 + 7120*X**2)/160
+   N: order 21/20: -(213*L**3*Z**4 - 3566*L**3*Z**2 - 421*L**3 + 55*L**2*X*Z**4 + 17895*L**2*X*Z**2 + 2030*L**2*X - 3000*L*X**2*Z**4 - 37500*L*X**2*Z**2 - 3000*L*X**2 + 4850*X**3*Z**4 + 30800*X**3*Z**2 + 800*X**3)/400
+   L4_H03: order 3/2: (3*Z**2*hFF - 9*hFF - 2*hFFF)/12
+   L5_H04: order 2: -(9*Z**4*hFF - 54*Z**2*hFF - 12*Z**2*hFFF + 75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [12s]
+== (B) r=1/4, q=0: faces AGREE with M137 (6 rows); M137 verdict: interior r=1/4: excluded by N
+   C3: order 2: -hFF
+   L4_W11: order 1: 4*(lFF + omF**2 - 6*omF + 12)
+   P: order 3/2: 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+   N: order 3/4: (17*L**3 - 82*L**2*X + 120*L*X**2 - 32*X**3)/16
+   L4_H03: order 3/2: -(9*hFF + 2*hFFF)/12
+   L5_H04: order 2: -(75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [13s]
+== (B) r=1/4, q=1/2 [line]: faces AGREE with M137 (6 rows); M137 verdict: corner: faces only (C3=-hFF, H03, H04 fix hFF=hFFF=hFFFF=0)
+   C3: order 2: -hFF
+   L4_W11: order 1: -(2*L**2*Z**3 - 17*L**2*Z + 2*L*X*Z**3 + 52*L*X*Z - 12*X**2*Z**3 - 48*X**2*Z + 8*Z**4 - 24*Z**2*omF + 112*Z**2 - 32*lFF - 32*omF**2 + 192*omF - 384)/8
+   P: order 3/2: (26*L**2*Z**5 - 276*L**2*Z**3 + 499*L**2*Z + 16*L*X*Z**5 + 626*L*X*Z**3 - 1500*L*X*Z - 128*X**2*Z**5 - 348*X**2*Z**3 + 1424*X**2*Z + 112*Z**6 - 160*Z**4*omF + 776*Z**4 - 192*Z**2*lFF - 192*Z**2*omF**2 + 1864*Z**2*omF - 5712*Z**2 + 384*lFF*omF + 96*lFF + 128*mFFF + 128*omF**3 + 96*omF**2 - 2880*omF + 7296)/32
+   N: order 3/4: -(13*L**3*Z**4 - 122*L**3*Z**2 - 17*L**3 - 7*L**2*X*Z**4 + 681*L**2*X*Z**2 + 82*L**2*X - 120*L*X**2*Z**4 - 1500*L*X**2*Z**2 - 120*L*X**2 + 54*L*Z**5 - 128*L*Z**3*omF + 1022*L*Z**3 - 192*L*Z*lFF - 192*L*Z*omF**2 + 1208*L*Z*omF - 2528*L*Z + 194*X**3*Z**4 + 1232*X**3*Z**2 + 32*X**3 - 174*X*Z**5 + 160*X*Z**3*omF - 1584*X*Z**3 + 288*X*Z*lFF + 288*X*Z*omF**2 - 1792*X*Z*omF + 3744*X*Z)/16
+   L4_H03: order 3/2: (3*Z**2*hFF - 9*hFF - 2*hFFF)/12
+   L5_H04: order 2: -(9*Z**4*hFF - 54*Z**2*hFF - 12*Z**2*hFFF + 75*hFF + 36*hFFF + 4*hFFFF)/96
+   [14s]
+-- stage-1 tops at r=1/2, q=-1 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=1/2, q=-1: faces AGREE with M137 (6 rows); M137 verdict: X=0 excluded, X=rL survives (o = 4)
+   C3: order 1: -(L**2 - 6*L*X + 4*X**2*omF - 8*X**2)/4
+   L4_W11: order 1/2: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 1: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order 1/2: -(13*L**2 + 12*L*X*omF - 134*L*X - 24*X**2*omF**2 + 228*X**2*omF - 408*X**2)/48
+   L5_H04: order 1: -(12*L**2*omF + 91*L**2 - 96*L*X*omF**2 + 952*L*X*omF - 3282*L*X + 192*X**2*omF**3 - 2544*X**2*omF**2 + 11436*X**2*omF - 15864*X**2)/384
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: survives (dim 2, size 4) elim('omF',): [omF - 4]
+   [15s]
+-- stage-1 tops at r=1/2, q=0 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=1/2, q=0 [line]: faces AGREE with M137 (6 rows); M137 verdict: line: excluded
+   C3: order 1: -(L**2 - 6*L*X + 4*X**2*omF - 8*X**2 + 8*Z*omF - 32*Z)/4
+   L4_W11: order 1/2: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 1: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order 1/2: -(13*L**2 + 12*L*X*omF - 134*L*X - 24*X**2*omF**2 + 228*X**2*omF - 408*X**2 + 120*Z*omF - 480*Z)/48
+   L5_H04: order 1: -(12*L**2*omF + 91*L**2 - 96*L*X*omF**2 + 952*L*X*omF - 3282*L*X + 192*X**2*omF**3 - 2544*X**2*omF**2 + 11436*X**2*omF - 15864*X**2 + 1464*Z*omF - 5856*Z)/384
+   own verdict Z=V: EXCLUDED (dim -1, size 1)
+   [16s]
+-- stage-1 tops at r=3/4, q=-1/2 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=3/4, q=-1/2 [line]: faces AGREE with M137 (6 rows); M137 verdict: line: excluded
+   C3: order 1/2: -(3*L**2 - 12*L*X + 8*X**2*omF - 16*X**2 + 16*Z*omF - 64*Z)/8
+   L4_W11: order 1/4: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 3/4: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order 0: -(45*L**2 + 24*L*X*omF - 268*L*X - 48*X**2*omF**2 + 456*X**2*omF - 816*X**2 + 240*Z*omF - 960*Z)/96
+   L5_H04: order 1/2: -(24*L**2*omF + 461*L**2 - 192*L*X*omF**2 + 1904*L*X*omF - 6564*L*X + 384*X**2*omF**3 - 5088*X**2*omF**2 + 22872*X**2*omF - 31728*X**2 + 2928*Z*omF - 11712*Z)/768
+   own verdict Z=V: EXCLUDED (dim -1, size 1)
+   [16s]
+-- stage-1 tops at r=2/5, q=-1 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=2/5, q=-1: faces AGREE with M137 (6 rows); M137 verdict: excluded
+   C3: order 6/5: -(2*L**2 - 15*L*X + 10*X**2*omF - 20*X**2)/10
+   L4_W11: order 3/5: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 11/10: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order 7/10: -(23*L**2 + 30*L*X*omF - 335*L*X - 60*X**2*omF**2 + 570*X**2*omF - 1020*X**2)/120
+   L5_H04: order 6/5: -(30*L**2*omF + 88*L**2 - 240*L*X*omF**2 + 2380*L*X*omF - 8205*L*X + 480*X**2*omF**3 - 6360*X**2*omF**2 + 28590*X**2*omF - 39660*X**2)/960
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [17s]
+-- stage-1 tops at r=2/5, q=1/5 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=2/5, q=1/5 [line]: faces AGREE with M137 (6 rows); M137 verdict: line: excluded
+   C3: order 6/5: -(2*L**2 - 15*L*X + 10*X**2*omF - 20*X**2 + 20*Z*omF - 80*Z)/10
+   L4_W11: order 3/5: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 11/10: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order 7/10: -(23*L**2 + 30*L*X*omF - 335*L*X - 60*X**2*omF**2 + 570*X**2*omF - 1020*X**2 + 300*Z*omF - 1200*Z)/120
+   L5_H04: order 6/5: -(30*L**2*omF + 88*L**2 - 240*L*X*omF**2 + 2380*L*X*omF - 8205*L*X + 480*X**2*omF**3 - 6360*X**2*omF**2 + 28590*X**2*omF - 39660*X**2 + 3660*Z*omF - 14640*Z)/960
+   own verdict Z=V: EXCLUDED (dim -1, size 1)
+   [19s]
+-- stage-1 tops at r=1, q=-2 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=1, q=-2: faces AGREE with M137 (6 rows); M137 verdict: interior r=1: excluded (C3+H03+H04)
+   C3: order 0: -(L**2 - 3*L*X + 2*X**2*omF - 4*X**2 + 2*omF - 10)/2
+   L4_W11: order 0: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 1/2: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(16*L**2 + 6*L*X*omF - 67*L*X - 12*X**2*omF**2 + 114*X**2*omF - 204*X**2 + 12*omF**2 - 82*omF + 102)/24
+   L5_H04: order 0: -(6*L**2*omF + 185*L**2 - 48*L*X*omF**2 + 476*L*X*omF - 1641*L*X + 96*X**2*omF**3 - 1272*X**2*omF**2 + 5718*X**2*omF - 7932*X**2 + 184*omF**2 - 1442*omF + 2370)/192
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [19s]
+-- stage-1 tops at r=1, q=-1 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=1, q=-1 [line]: faces AGREE with M137 (6 rows); M137 verdict: line vertex: survives
+   C3: order 0: -(L**2 - 3*L*X + 2*X**2*omF - 4*X**2 + 4*Z*omF - 16*Z + 2*omF - 10)/2
+   L4_W11: order 0: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 1/2: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(16*L**2 + 6*L*X*omF - 67*L*X - 12*X**2*omF**2 + 114*X**2*omF - 204*X**2 + 60*Z*omF - 240*Z + 12*omF**2 - 82*omF + 102)/24
+   L5_H04: order 0: -(6*L**2*omF + 185*L**2 - 48*L*X*omF**2 + 476*L*X*omF - 1641*L*X + 96*X**2*omF**3 - 1272*X**2*omF**2 + 5718*X**2*omF - 7932*X**2 + 732*Z*omF - 2928*Z + 184*omF**2 - 1442*omF + 2370)/192
+   own verdict Z=V: survives (dim 0, size 19) elim('omF',): [3168*omF**9 - 117816*omF**8 + 1938768*omF**7 - 18531903*omF**6 + 113408212*omF**5 - 460834598*omF**4 + 1243559496*omF**3 - 2149088496*omF**2 + 2158470224*omF - 960007740]
+   [20s]
+-- stage-1 tops at r=2, q=-5 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=2, q=-5: faces AGREE with M137 (6 rows); M137 verdict: excluded (C3+H03)
+   C3: order 0: 5 - omF
+   L4_W11: order -1: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG - 2*lGG - 2*omG**2)
+   P: order -1/2: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG - 24*lGG*omF + 2*lGG - 8*mFGG - 8*omF*omG**2 - 30*omG**2)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(6*omF**2 - 41*omF + 51)/12
+   L5_H04: order 0: -(92*omF**2 - 721*omF + 1185)/96
+   own verdict X=0: EXCLUDED (nonzero constant)
+   own verdict X=rL: EXCLUDED (nonzero constant)
+   [20s]
+-- stage-1 tops at r=2, q=-3 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=2, q=-3 [line]: faces AGREE with M137 (6 rows); M137 verdict: line vertex: excluded
+   C3: order 0: 5 - omF
+   L4_W11: order -1: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG - 2*lGG - 2*omG**2)
+   P: order -1/2: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG - 24*lGG*omF + 2*lGG - 8*mFGG - 8*omF*omG**2 - 30*omG**2)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(6*omF**2 - 41*omF + 51)/12
+   L5_H04: order 0: -(92*omF**2 - 721*omF + 1185)/96
+   own verdict Z=V: EXCLUDED (nonzero constant)
+   [20s]
+-- stage-1 tops at r=3/2, q=-2 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=3/2, q=-2 [line]: faces AGREE with M137 (6 rows); M137 verdict: line: excluded
+   C3: order 0: 5 - omF
+   L4_W11: order -1/2: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 0: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(6*omF**2 - 41*omF + 51)/12
+   L5_H04: order 0: -(92*omF**2 - 721*omF + 1185)/96
+   own verdict Z=V: EXCLUDED (nonzero constant)
+   [21s]
+-- stage-1 tops at r=3/2, q=-7/2 equal the constant forms (corrections included): True [True, True, True, True, True, True]
+== (B) stage 2 r=3/2, q=-7/2: faces AGREE with M137 (6 rows); M137 verdict: excluded
+   C3: order 0: 5 - omF
+   L4_W11: order -1/2: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 0: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(6*omF**2 - 41*omF + 51)/12
+   L5_H04: order 0: -(92*omF**2 - 721*omF + 1185)/96
+   own verdict X=0: EXCLUDED (nonzero constant)
+   own verdict X=rL: EXCLUDED (nonzero constant)
+   [21s]
+-- stage-1 tops at r=1/3, q=1/3 equal the constant forms (corrections included): True [True, True, True, True, True]
+== (B) stage 2 r=1/3, q=1/3 [line]: faces AGREE with M137 (6 rows); M137 verdict: vertex: excluded
+   C3: order 4/3: -(L**2 - 9*L*X + 6*X**2*omF - 12*X**2 + 12*Z*omF - 48*Z)/6
+   L4_W11: order 2/3: (6*L**2*Z - 19*L*X*Z + 6*L*omG + 18*X**2*Z + 24*X*lFG + 24*X*omF*omG - 48*X*omG + 9*Z**2*omF - 42*Z**2)/3
+   P: order 7/6: (174*L**2*Z - 545*L*X*Z + 72*L*lFG + 72*L*omF*omG + 66*L*omG + 534*X**2*Z + 288*X*lFG*omF + 360*X*lFG + 144*X*mFFG + 1224*X*omF*omG - 2736*X*omG + 267*Z**2*omF - 1278*Z**2)/12
+   N: order 1/2: (19*L**3 - 93*L**2*X + 135*L*X**2 - 60*L*Z*omF + 237*L*Z - 36*X**3 + 72*X*Z*omF - 324*X*Z + 288*lFG*omF - 720*lFG + 72*mFFG + 144*omF**2*omG - 576*omF*omG + 432*omG)/18
+   L4_H03: order 5/6: -(10*L**2 + 18*L*X*omF - 201*L*X - 36*X**2*omF**2 + 342*X**2*omF - 612*X**2 + 180*Z*omF - 720*Z)/72
+   L5_H04: order 4/3: -(6*L**2*omF - L**2 - 48*L*X*omF**2 + 476*L*X*omF - 1641*L*X + 96*X**2*omF**3 - 1272*X**2*omF**2 + 5718*X**2*omF - 7932*X**2 + 732*Z*omF - 2928*Z)/192
+   own verdict Z=V: EXCLUDED (dim -1, size 1)
+   [22s]
+-- stage-1 tops at r=1/3, q=-1 equal the constant forms (corrections included): True [True, True, True, True, True]
+== (B) stage 2 r=1/3, q=-1: faces AGREE with M137 (6 rows); M137 verdict: edge r=1/3: excluded
+   C3: order 4/3: -(L**2 - 9*L*X + 6*X**2*omF - 12*X**2)/6
+   L4_W11: order 2/3: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 7/6: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: (19*L**3 - 93*L**2*X + 135*L*X**2 - 36*X**3 + 288*lFG*omF - 720*lFG + 72*mFFG + 144*omF**2*omG - 576*omF*omG + 432*omG)/18
+   L4_H03: order 5/6: -(10*L**2 + 18*L*X*omF - 201*L*X - 36*X**2*omF**2 + 342*X**2*omF - 612*X**2)/72
+   L5_H04: order 4/3: -(6*L**2*omF - L**2 - 48*L*X*omF**2 + 476*L*X*omF - 1641*L*X + 96*X**2*omF**3 - 1272*X**2*omF**2 + 5718*X**2*omF - 7932*X**2)/192
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [23s]
+-- stage-1 tops at r=3/10, q=-1 equal the constant forms (corrections included): True [True, True, True, True, True]
+== (B) stage 2 r=3/10, q=-1: faces AGREE with M137 (6 rows); M137 verdict: 1/4<r<1/3: excluded by N
+   C3: order 7/5: -(3*L**2 - 30*L*X + 20*X**2*omF - 40*X**2)/20
+   L4_W11: order 7/10: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 6/5: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 3/5: (106*L**3 - 515*L**2*X + 750*L*X**2 - 200*X**3)/100
+   L4_H03: order 9/10: -(27*L**2 + 60*L*X*omF - 670*L*X - 120*X**2*omF**2 + 1140*X**2*omF - 2040*X**2)/240
+   L5_H04: order 7/5: -(60*L**2*omF - 103*L**2 - 480*L*X*omF**2 + 4760*L*X*omF - 16410*L*X + 960*X**2*omF**3 - 12720*X**2*omF**2 + 57180*X**2*omF - 79320*X**2)/1920
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [24s]
+== (B) z==0 r=1/5: faces AGREE with M137 (6 rows); M137 verdict: excluded by N
+   C3: order 2: -hFF
+   L4_W11: order 1: 4*(lFF + omF**2 - 6*omF + 12)
+   P: order 3/2: 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+   N: order 9/10: (53*L**3 - 255*L**2*X + 375*L*X**2 - 100*X**3)/50
+   L4_H03: order 3/2: -(9*hFF + 2*hFFF)/12
+   L5_H04: order 2: -(75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [25s]
+-- z==0 stage-1 tops at r=1/3 equal the constant forms: True [True, True, True, True, True]
+== (B) z==0 stage 2 r=1/3: faces AGREE with M137 (6 rows); M137 verdict: stage 2: excluded
+   C3: order 4/3: -(L**2 - 9*L*X + 6*X**2*omF - 12*X**2)/6
+   L4_W11: order 2/3: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 7/6: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: (19*L**3 - 93*L**2*X + 135*L*X**2 - 36*X**3 + 288*lFG*omF - 720*lFG + 72*mFFG + 144*omF**2*omG - 576*omF*omG + 432*omG)/18
+   L4_H03: order 5/6: -(10*L**2 + 18*L*X*omF - 201*L*X - 36*X**2*omF**2 + 342*X**2*omF - 612*X**2)/72
+   L5_H04: order 4/3: -(6*L**2*omF - L**2 - 48*L*X*omF**2 + 476*L*X*omF - 1641*L*X + 96*X**2*omF**3 - 1272*X**2*omF**2 + 5718*X**2*omF - 7932*X**2)/192
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [25s]
+-- z==0 stage-1 tops at r=1/2 equal the constant forms: True [True, True, True, True, True]
+== (B) z==0 stage 2 r=1/2: faces AGREE with M137 (6 rows); M137 verdict: X=rL survives
+   C3: order 1: -(L**2 - 6*L*X + 4*X**2*omF - 8*X**2)/4
+   L4_W11: order 1/2: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 1: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order 1/2: -(13*L**2 + 12*L*X*omF - 134*L*X - 24*X**2*omF**2 + 228*X**2*omF - 408*X**2)/48
+   L5_H04: order 1: -(12*L**2*omF + 91*L**2 - 96*L*X*omF**2 + 952*L*X*omF - 3282*L*X + 192*X**2*omF**3 - 2544*X**2*omF**2 + 11436*X**2*omF - 15864*X**2)/384
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: survives (dim 1, size 4) elim('omF', 'omG'): [omF - 4]
+   [26s]
+-- z==0 stage-1 tops at r=1 equal the constant forms: True [True, True, True, True, True]
+== (B) z==0 stage 2 r=1: faces AGREE with M137 (6 rows); M137 verdict: excluded
+   C3: order 0: -(L**2 - 3*L*X + 2*X**2*omF - 4*X**2 + 2*omF - 10)/2
+   L4_W11: order 0: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 1/2: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(16*L**2 + 6*L*X*omF - 67*L*X - 12*X**2*omF**2 + 114*X**2*omF - 204*X**2 + 12*omF**2 - 82*omF + 102)/24
+   L5_H04: order 0: -(6*L**2*omF + 185*L**2 - 48*L*X*omF**2 + 476*L*X*omF - 1641*L*X + 96*X**2*omF**3 - 1272*X**2*omF**2 + 5718*X**2*omF - 7932*X**2 + 184*omF**2 - 1442*omF + 2370)/192
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [26s]
+-- z==0 stage-1 tops at r=3/2 equal the constant forms: True [True, True, True, True, True]
+== (B) z==0 stage 2 r=3/2: faces AGREE with M137 (6 rows); M137 verdict: excluded
+   C3: order 0: 5 - omF
+   L4_W11: order -1/2: 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+   P: order 0: (12*L*lFG + 12*L*omF*omG + 11*L*omG + 48*X*lFG*omF + 60*X*lFG + 24*X*mFFG + 204*X*omF*omG - 456*X*omG)/2
+   N: order 1/2: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG)
+   L4_H03: order -1/2: -(6*omF**2 - 41*omF + 51)/12
+   L5_H04: order 0: -(92*omF**2 - 721*omF + 1185)/96
+   own verdict X=0: EXCLUDED (nonzero constant)
+   own verdict X=rL: EXCLUDED (nonzero constant)
+   [26s]
+== (B) z==0 r=1/4: faces AGREE with M137 (6 rows); M137 verdict: excluded by N
+   C3: order 2: -hFF
+   L4_W11: order 1: 4*(lFF + omF**2 - 6*omF + 12)
+   P: order 3/2: 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+   N: order 3/4: (17*L**3 - 82*L**2*X + 120*L*X**2 - 32*X**3)/16
+   L4_H03: order 3/2: -(9*hFF + 2*hFFF)/12
+   L5_H04: order 2: -(75*hFF + 36*hFFF + 4*hFFFF)/96
+   own verdict X=0: EXCLUDED (dim -1, size 1)
+   own verdict X=rL: EXCLUDED (dim -1, size 1)
+   [26s]
+
+ALL FACES AGREE: True   total 26s

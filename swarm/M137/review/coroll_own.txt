@@ -1,0 +1,7 @@
+C3 face at (0,1/2) / (X73 h_FF formula): 1
+C3 face at (0,0) / (formula at Y = 0): 1
+H03 at (0,1/2): degree in hFFF 1 coefficient -1/6 ; even in Z: True
+R = 1, Y = 0: odd part of the h_FF formula: -2*omG X^3 -> omG = 0; linear coefficient of f_R at omG = 0: -8*hF*lFG
+R = 4/3, Y = 4: odd part of the h_FF formula: -2*omG X^3 -> omG = 0; linear coefficient of f_R at omG = 0: -8*hF*lFG
+R = 2 (Y from the h_FF formula): linear coefficient of f_R: -8*(81*hF*lFG + 23*hF*omF*omG + 23*hFF*omG)/81
+  = -8[81 hF lFG + 23 (hF omF + hFF) omG]/81: True

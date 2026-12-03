@@ -1,0 +1,7 @@
+stage 1: rows evaluated 0.8s; groups {'C3': 14, 'L4_W11': 24, 'P': 61, 'N': 51, 'L4_H03': 74, 'L5_H04': 169}
+(B) 2D stage 1: strata sampled so far 20; all agree True [114s]
+stage 2: rows evaluated 115.1s; groups {'C3': 13, 'L4_W11': 23, 'P': 60, 'N': 51, 'L4_H03': 69, 'L5_H04': 161}
+(B) 2D stage 2: strata sampled so far 44; all agree True [152s]
+(B) z==0 stage 1: 101 strata sampled; all agree True [167s]
+(B) z==0 stage 2: 89 strata sampled; all agree True [190s]
+ALL STRATA AGREE: True total 190s
