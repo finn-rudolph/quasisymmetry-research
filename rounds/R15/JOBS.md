@@ -113,3 +113,4 @@ report).
 | 12-03 15:16 | X79/SHU1 | SUB | 31506593 | The same command (cluster_shear.py universal 40009 --n 13 --threads 32 --memory 348 --timeout 43200), --exclude = the driver's list plus node2629, from the same worktree ../mhd_x79_shu at 2450448; 32 cores, 380G, 13 h |
 | 12-03 15:19 | X79/TSC1 | REQ | - | Exact six-parameter necessary system for the tilted centred nonperiodic shear at prime 40009, calibrated g=16; eliminate the all-real-Hessian sector. (swarm/X79/cluster/README.md) |
 | 12-03 15:19 | X79/TSC2 | REQ | - | Second prime 40031 for the same universal tilted angular sector, needed to assess finite-characteristic obstructions. (swarm/X79/cluster/README.md) |
+| 12-03 15:26 | X79/JTR1 | REQ | - | Universal tilted zero-exponent translation Jordan sector, ten necessary rows over all six scalars; calibrated weight-16 unit test at 40009. (swarm/X79/cluster/README.md) |
