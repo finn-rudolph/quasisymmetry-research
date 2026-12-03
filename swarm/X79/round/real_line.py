@@ -41,7 +41,7 @@ def interpolate(ys,p):
 
 def main(a):
     p=a.prime
-    shp,rows,cols=make(9,8,(1,1,2));cols=rankvars(rows,cols,p)
+    shp,rows,allcols=make(9,8,(1,1,2));cols=rankvars(rows,allcols,p)
     size=len(cols);rng=Random(1979)
     def restrictions(poly):
         out=defaultdict(int)
@@ -101,6 +101,41 @@ def main(a):
             possible[hi].append((dd-cost,i,cost,offs))
         print('minor',i,'support',ord0(f)+L,f.degree()+L,'endpoint gaps',possible[False][-1][0],possible[True][-1][0],flush=True)
     print('modular common factors',[(str(f),r) for f,r in gcd.factor()[1]],flush=True)
+    if a.residue:
+        # Any primitive common factor other than x must reduce to one of
+        # these factors once both Laurent endpoint degrees are certified.
+        full={}
+        for rr in rows:
+            for ff in rr.values():
+                if id(ff) not in full:full[id(ff)]=restrictions(ff)
+        shift=min(min(vv) for vv in full.values() if vv)
+        base_full=nmod_mat([[evalp(rr[c],2,4,p) if c in rr else 0 for c in allcols] for rr in rows],p)
+        null,nd=base_full.nullspace()
+        ui=[i for i in range(len(allcols)) if any(null[i,j] for j in range(nd))]
+        allgood=True
+        for fact,mult in gcd.factor()[1]:
+            if fact==nmod_poly([0,1],p):continue
+            field_degree=fact.degree()
+            zeros=[[0]*field_degree for _ in range(field_degree)]
+            reps={}
+            xp=nmod_poly([0,1],p)
+            for ff,vv in full.items():
+                pp=nmod_poly([red(vv.get(k)) for k in range(shift,max(vv,default=shift)+1)],p)%fact
+                rep=[[0]*field_degree for _ in range(field_degree)]
+                for j in range(field_degree):
+                    for i,c in enumerate(pp):rep[i][j]=int(c)
+                    pp=(pp*xp)%fact
+                reps[ff]=rep
+            mat=[]
+            for row in rows:
+                bl=[reps[id(row[c])] if c in row else zeros for c in allcols]
+                for i in range(field_degree):mat.append([v for bb in bl for v in bb[i]])
+            r=nmod_mat(mat,p).rank()
+            keep=[i*field_degree+j for i in ui for j in range(field_degree)]
+            cr=nmod_mat([[row[j] for j in keep] for row in mat],p).rank()
+            print('residue field',str(fact),'full rank',r,'of',87*field_degree,'boundary rank',cr,'of',9*field_degree,flush=True)
+            allgood &= r==87*field_degree
+        if not allgood:print('Some residue factors reduce the maximal-rank bound.',flush=True)
     if not a.exact:return
     # Establish at each endpoint that some nonzero determinant has the
     # same endpoint over Q and F_p. All absolute orders are Laurent orders.
@@ -121,10 +156,14 @@ def main(a):
                 print('exact rational nullity',qdef,flush=True);break
         else:
             print('NO ANSWER: endpoint truncation limit',flush=True);return
-    print('PASS: both fixed-line endpoint degrees lift to Q. Other modular factors require separate validation.',flush=True)
+    if a.residue and allgood:
+        print('PASS: every nonzero real angular exponent on the fixed line is excluded over Q.',flush=True)
+    else:
+        print('PASS: both fixed-line endpoint degrees lift to Q. Other modular factors require separate validation.',flush=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--kind',choices=['g','s','E'],default='g')
     ap.add_argument('--value',type=int,default=4);ap.add_argument('--prime',type=int,default=40009)
     ap.add_argument('--minors',type=int,default=3);ap.add_argument('--exact',action='store_true')
+    ap.add_argument('--residue',action='store_true')
     ap.add_argument('--endpoint-max',type=int,default=5)
     main(ap.parse_args())

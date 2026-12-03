@@ -53,7 +53,7 @@ class Local:
 def unit_power(k):return Local.unit**k
 
 
-def build(n,p,point_check=True):
+def build(n,p,point_check=True,return_state=False):
     names=['h','g','j','v','k','s']
     cast,gens=setup(names,p)
     Local.cast_scalar=staticmethod(cast)
@@ -123,6 +123,7 @@ def build(n,p,point_check=True):
         if point_check and m==4:
             pred=(g*h+2*j)*(g*h+2*j)+(g*h*h+8*g-2*h*j)*(1+2*v)
             assert not (final[0,0]-4*pred.over_unit())
+    if return_state:return names,output,(w,A,Z,S,V)
     return names,output
 
 def main():

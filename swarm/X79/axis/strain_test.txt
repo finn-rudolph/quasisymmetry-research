@@ -6,4 +6,5 @@ L 8 Q meridional rank 82 axis J nullity 57 axis strain image 1
 L 9 Q meridional rank 110 axis J nullity 60 axis strain image 0
 L 10 Q meridional rank 139 axis J nullity 65 axis strain image 0
 arbitrary-radius negative-I check {'L': 9, 'hessian': ['32', '0', '16'], 'meridional_rank': 112, 'full_J_nullity': 58, 'strain_image_dimension': 0, 'verdict': 'regular somewhere'}
+both varying profiles and tilted Hessian: exact normalized direction jets agree with the original squared-radius GS assembly at both primes.
 PASS

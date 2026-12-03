@@ -103,3 +103,57 @@ Reproduce with `swarm/sw run X79 swarm/X79/round/real_fibre.py`.
 The direct Q slice is recorded in `real_slice_q.txt`. The nine-second
 full Singular smoke at 40009 did not complete, `real_full_p.txt`.
 No cluster request was made for this sector.
+
+## At most three spectral squares at fixed strength
+
+**Characteristic-zero bound.** On the round physical Hessian d²=4,
+at most three nonzero complex spectral squares x=λ² away from x=−1
+can support this real pure-shear chart. In particular all possible
+nonzero real λ belong to at most three pairs of opposite signs, uniformly
+over every higher equilibrium jet and mode coefficient. The calculation
+does not decide whether any of the three candidates is realized.
+
+Substitute s=1+x and E=4/x in the matrix M above. Each entry is a
+rational Laurent polynomial in x. At x=1 choose 87 independent columns.
+In those columns select square minors by maximum/minimum support matching
+and three deterministic row permutations. For all maximal minors the
+matching support interval is [−53,113]. Multiply each determinant by x^53
+and interpolate at 167 nonzero consecutive elements of F_40009. Four
+nonzero minors have actual modular Laurent supports [−47,95], [−48,80],
+[−50,85], [−51,85]. Their common modular factors, with multiplicities, are
+
+    x² (x+13626) (x²+23640x+6531).
+
+Both endpoints needed for the characteristic-zero conclusion have
+independent certificates. For the first minor the lower support bound
+−47 is attained modulo the prime. For the second minor, the upper
+matching bound exceeds its observed degree 80 by 17. Set y=1/x,
+and use optimal matching dual row and column weights to express its
+determinant as a Laurent monomial times det C(y), with C polynomial at
+y=0. The matrix for multiplication by C modulo y³ is the 3-by-3 block
+lower-triangular Toeplitz matrix of C₀,C₁,C₂. Its nullity is 17 over Q
+in exact rational arithmetic, matching the modular value. Over the
+formal DVR the nullity is the sum of the smaller of 3 and each Smith
+order of C, hence at most the order of det C. This proves the missing
+17 orders at infinity. The degree of the chosen minor is therefore
+preserved on reduction at 40009.
+
+Every candidate lies in the zero set of all four minors. Remove the
+irrelevant Laurent power of x from their primitive rational gcd. The
+upper degree certificate ensures that gcd retains its degree modulo the
+prime. Divisibility into the lower-endpoint minor with its known power
+of x removed ensures its constant is also preserved as nonzero.
+Therefore its reduction divides the displayed cubic away from zero,
+and its rational degree is at most three. The two displayed modular
+factors should not be read as rational spectral values.
+
+Reproduce from the repository root with
+`swarm/sw run X79 swarm/X79/round/real_line.py --kind g --value 4 --exact --endpoint-max 3`.
+The complete output is in `real_line_g.txt`. The verification
+`real_line_residue.txt` shows that the full degree-eight Macaulay matrix
+drops rank in both remaining residue fields. A degree-nine check and a
+final degree-ten flux/weight check also drop rank on the linear residue;
+see `real_residue_d9.txt` and `real_residue_final.txt`. These are
+failures of the tested maximal-rank certificate, with no implication
+that an analytic candidate exists. Real all-λ exclusion on every
+round strength remains open.
