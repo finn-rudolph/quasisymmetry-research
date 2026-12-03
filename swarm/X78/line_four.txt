@@ -1,0 +1,85 @@
+line4_65521_mixed_build
+prime 65521 source_sha256 8608edea057915bcb3b14d573269541e73eebc1c0eca6df6e5262d40655709eb section seed 78392 equation e = 444*a + 333*u + 388*v + 443*y + 462
+guard degree 6 degrees (4, 0, 0, 4) weight 1
+line4_65521_mixed_e_G_w1.in 20f4ca3aefde916cfd454ae970155bd19d6bd701f6b90d4a8496fd72242d3db2
+line4_65521_mixed_e_GP_w1.in fa7f4f70d11accff6f320e6906da7b75e5c69b81e295f5bbaecc65bb3ea53a69
+line4_65521_mixed_e_full_w1.in 42bef8c5e11e8ba3528727024ced51c5aec7b2c484dfd3dd4558803d375397ef
+
+line4_65537_mixed_build
+prime 65537 source_sha256 f036b2c013d3a38887d53232eb88e9fae8ae05c72095f3a5e5d621dde56b6aec section seed 78392 equation e = 444*a + 333*u + 388*v + 443*y + 462
+guard degree 6 degrees (4, 0, 0, 4) weight 1
+line4_65537_mixed_e_G_w1.in 442d68b24224f0edb0028df3124d579e41e828721c2cf62637367ff114e3b3a6
+line4_65537_mixed_e_GP_w1.in b9ca59df60914b15c0e5abe586123b7ea6be2068860d0076268aafce53c1177a
+line4_65537_mixed_e_full_w1.in 27eb2383a185b241535e82fa309831300450491d59d93036b82857dc35752070
+
+line4_65521_mixed_full_run
+NO ANSWER (timeout after 65 s (killed)); input sha256 42bef8c5e11e8ba3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 65.1 s; peak 1.15 GB
+
+line4_65521_mixed_G_run
+NO ANSWER (timeout after 75 s (killed)); input sha256 20f4ca3aefde916c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 75.1 s; peak 1.02 GB
+
+line4_65521_mixed_raw_run
+NO ANSWER (timeout after 65 s (killed)); input sha256 d04558dd7d0603db; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 65.1 s; peak 0.86 GB
+
+line4_65521_full_joba
+prime 65521 source_sha256 8608edea057915bcb3b14d573269541e73eebc1c0eca6df6e5262d40655709eb section seed 78392 equation a = 462
+guard degree 4 degrees (0, 0, 0, 4) weight 1
+source line4_65521_fixed_a_full_w1.in sha256 63bcffa02dece5adcb3f2bb14ad2fed4f256393275c0552b6a05259edcd82d7a guard degree 4
+input line4_65521_fixed_a_full_w1.balanced1x0.in rows 17 sha256 044097fa478fbe51a791c010b6ef80e1a0f2f21b86c21a5dbd6bca33e105fb4e
+UNIT (g1, 1 elements); input sha256 044097fa478fbe51; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.3 s; peak 0.11 GB
+guarded dimension -1
+leading ideal sha256 6735ab2cffdf4641158d6551d0b7187f4e81018e58a11634776434cf86bd064b
+0 original deg 11 guard-adic length 3 minimal deg 9 selected shifts [1, 2]
+1 original deg 18 guard-adic length 5 minimal deg 12 selected shifts [2, 3]
+2 original deg 18 guard-adic length 5 minimal deg 12 selected shifts [2, 3]
+3 original deg 17 guard-adic length 5 minimal deg 12 selected shifts [1, 2, 3]
+4 original deg 22 guard-adic length 6 minimal deg 14 selected shifts [2, 3, 4]
+5 original deg 26 guard-adic length 7 minimal deg 15 selected shifts [3, 4]
+6 original deg 26 guard-adic length 7 minimal deg 15 selected shifts [3, 4]
+
+line4_fixed_cut_comparisons
+CASE 65537 full
+prime 65537 source_sha256 f036b2c013d3a38887d53232eb88e9fae8ae05c72095f3a5e5d621dde56b6aec section seed 78392 equation a = 462
+guard degree 4 degrees (0, 0, 0, 4) weight 1
+source line4_65537_fixed_a_full_w1.in sha256 52b0c075eea330731ed64171e5190050811ecce4783f518f1b1f1217b07ac292 guard degree 4
+input line4_65537_fixed_a_full_w1.balanced1x0.in rows 17 sha256 fa0905f05709f3107f519b7020680151cb9928b9e899bd9def27cd9726fde454
+UNIT (g1, 1 elements); input sha256 fa0905f05709f310; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.4 s; peak 0.11 GB
+guarded dimension -1
+leading ideal sha256 803b8d5a2bab9b6d8be59cd709e7bcadb899627f263c8c88e7fb767162163714
+CASE 65521 GP
+prime 65521 source_sha256 8608edea057915bcb3b14d573269541e73eebc1c0eca6df6e5262d40655709eb section seed 78392 equation a = 462
+guard degree 4 degrees (0, 0, 0, 4) weight 1
+source line4_65521_fixed_a_GP_w1.in sha256 dcaeabb4b08c1273db99cc642648182884c55c3d23a8be4c621e63d3c684de99 guard degree 4
+input line4_65521_fixed_a_GP_w1.balanced1x0.in rows 13 sha256 10339badf7c69ce1bc34bdb47c618b774b08fae924a37d27cb455bd2a73cfef4
+UNIT (g1, 1 elements); input sha256 10339badf7c69ce1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.3 s; peak 0.11 GB
+guarded dimension -1
+leading ideal sha256 6735ab2cffdf4641158d6551d0b7187f4e81018e58a11634776434cf86bd064b
+CASE 65537 GP
+prime 65537 source_sha256 f036b2c013d3a38887d53232eb88e9fae8ae05c72095f3a5e5d621dde56b6aec section seed 78392 equation a = 462
+guard degree 4 degrees (0, 0, 0, 4) weight 1
+source line4_65537_fixed_a_GP_w1.in sha256 6d6aa56d661b8143ffca23cc35ef32ba7fde7eeb51137f70a28653f86b95a4bd guard degree 4
+input line4_65537_fixed_a_GP_w1.balanced1x0.in rows 13 sha256 ee7ce5a7e7d20f8f1a34b96ca9de6e5fe5083c8d8e5aebcc7412888b0162e397
+UNIT (g1, 1 elements); input sha256 ee7ce5a7e7d20f8f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.4 s; peak 0.11 GB
+guarded dimension -1
+leading ideal sha256 803b8d5a2bab9b6d8be59cd709e7bcadb899627f263c8c88e7fb767162163714
+
+line4_65521_fixed_base
+CASE 65521 G
+prime 65521 source_sha256 8608edea057915bcb3b14d573269541e73eebc1c0eca6df6e5262d40655709eb section seed 78392 equation a = 462
+guard degree 4 degrees (0, 0, 0, 4) weight 1
+source line4_65521_fixed_a_G_w1.in sha256 1df150c8d11db2e87360aa4b661ce42dac20c9dd9175b71f7c7013f6457ea7af guard degree 4
+input line4_65521_fixed_a_G_w1.balanced1x0.in rows 10 sha256 17dd913461cf75ad5952316ef21a503aa7650dc125609f7ec0d37caad84890fb
+BASIS (g1, 561 elements); input sha256 17dd913461cf75ad; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.3 s; peak 0.08 GB
+guarded dimension 0 quotient length 1510
+leading ideal sha256 b1d21ad79bee5f1dccf4ab8e67e64ff00ad850a1a471aba2677215196c868e17
+
+line4_65537_fixed_base
+CASE 65537 G
+prime 65537 source_sha256 f036b2c013d3a38887d53232eb88e9fae8ae05c72095f3a5e5d621dde56b6aec section seed 78392 equation a = 462
+guard degree 4 degrees (0, 0, 0, 4) weight 1
+source line4_65537_fixed_a_G_w1.in sha256 c6cd1a9440cab19e3a898c5bcd1e31949c7d6d25420b3056bd62e213e0427080 guard degree 4
+input line4_65537_fixed_a_G_w1.balanced1x0.in rows 10 sha256 d22ef5cdfa552d025fc0c68947503c3b2eaf25c1451fb58b989cf9edac72bf37
+BASIS (g1, 561 elements); input sha256 d22ef5cdfa552d02; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.3 s; peak 0.09 GB
+guarded dimension 0 quotient length 1510
+leading ideal sha256 9a35fa30cfa180c0a4039a96493057574857f62e368bb801c00c085af83811c8
+

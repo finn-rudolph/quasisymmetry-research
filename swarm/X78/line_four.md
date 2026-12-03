@@ -22,9 +22,9 @@ At $p=65521$ the direct inverse-guard test of all seven mixed-section rows stopp
 
 ## Result on the coordinate section
 
-On $a=462$, the free geometric variables are $u,v,e,y$, with $c=y$ and $d=61163(y-28923)$. At both $p=65521$ and $p=65537$ the guarded ideals $(G,\Psi)$ and $(G,\Psi,N_u,N_v)$ are the unit ideal (CLAIM under the swarm grading). The complete chart was retained, with all recovered upper profiles substituted from the normalized source equations. The upper derivative tests are redundant on this finite-field section once $\Psi$ has been imposed.
+On $a=462$, the free geometric variables are $u,v,e,y$, with $c=y$ and $d=61163(y-28923)$. At both $p=65521$ and $p=65537$, the exact sparse linear-algebra computation for $G$ gives dimension zero and quotient length **1510**. This is scheme length with multiplicity. At those same primes the guarded ideals $(G,\Psi)$ and $(G,\Psi,N_u,N_v)$ are the unit ideal (CLAIM under the swarm grading). The complete chart was retained, with all recovered upper profiles substituted from the normalized source equations. The upper derivative tests are redundant on this finite-field section once $\Psi$ has been imposed.
 
-With span 1, keep every shift whose total degree is at most one above the minimum among the competing shifts for that row. The lowest attainable degrees of the seven rows are $9,12,12,12,14,15,15$. The seven-row calculation has 17 generators including the inverse equation. All four unit tests used msolve -g 1 -l 44 and took 1.3–1.4 seconds with 0.11 GB observed peak RSS.
+With span 1, keep every shift whose total degree is at most one above the minimum among the competing shifts for that row. The lowest attainable degrees of the seven rows are $9,12,12,12,14,15,15$. The seven-row calculation has 17 generators including the inverse equation. The two $G$ leading-ideal calculations used msolve -g 1 -l 2 and returned 561 leading monomials in 1.3 seconds each. All four unit tests used msolve -g 1 -l 44 and took 1.3–1.4 seconds with 0.11 GB observed peak RSS.
 
 From the repository root, run the following through swarm/sw run X78 with p replaced by 65521 and 65537.
 
