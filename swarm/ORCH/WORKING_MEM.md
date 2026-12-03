@@ -13,6 +13,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   tooling lane (recommendations list).
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
+- **Brief writers running** (3 Dec, the user agreed both lanes): M137 (X75 to ACCEPTED: X73's faces and the h_F = 0
+  classification in r; Opus xhigh, cores 0-3, 4 h) and X78 (transcendental orbits in E_6, X75 referee's steps 4-5;
+  Astra max, cores 12-15, 4 h). Read each brief critically, then launch per ORCH step 3.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -57,12 +60,8 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
   alternative route). With M136's level-5 tooling this may now be cheap.
 - X69 referee: the generic-plane probe at D = 36-37 after CERT21F (`swarm/X69/REVIEW.md`).
 - M135 referee: a small tooling lane for the certificate pipeline's hazards, after CERT21F (`swarm/M135/REVIEW.md`).
-- X75 referee: (1) the short upgrade to ACCEPTED: X73's leading faces of [58f63063] by the symbolic-corrections faces
-  method, and the h_F = 0 classification parametric in r with the strata X = 0, L = 0, V = 0 (2-4 h, 4 cores, 3 GB);
-  (2) the zero-sum boundary family (half a day); (3) irregular divisors over the (c, d) plane with the degree bound 23
-  (a day); (4) transcendental orbits through polar points: extend verdict 8 to alternatives 1 and 3, then whether an
-  orbit closure S can avoid k = infinity (then k bounded on S; constant curvature theorem plus a maximum principle);
-  (5) level 6 as a filter on E_6, cheap on the orbit-closure candidates (`swarm/X75/REVIEW.md`, Next steps).
+- X75 referee: (2) the zero-sum boundary family (half a day); (3) irregular divisors over the (c, d) plane with the
+  degree bound 23 (a day) (`swarm/X75/REVIEW.md`, Next steps; (1) is M137, (4)-(5) are X78).
 - M132 referee (tooling, no lane): an assert in census_merge.py that all slices carry the same twist flag.
 
 ## Notes
