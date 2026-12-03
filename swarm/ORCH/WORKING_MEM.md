@@ -17,8 +17,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   (unrefereed). Referee running (Opus, cores 0-3, 3 GB). If ACCEPTED: X75's algebraic (R5) and the whole of
   [58f63063] can become ACCEPTED at the merge.
 - **X78 RUNNING** from 12:00 (4 h; Astra ultra, codex_lane.sh, cores 12-15, 3 GB): (T) at level 5, or at levels <= 6 ((R6) suffices for (N), but leaves (R5) open in the transcendental case; told the user). Brief writer's first test: level 6 adds a first-order condition Psi (mod p, unrefereed); rows by `swarm/X78/brief/export_L6.py` (2 min), usable by M136 for its level-6 test.
-- **M138's brief writer** running (the user, 3 Dec: X69's generic-plane probe at D = 36-37; Opus xhigh, cores 4-7,
-  2 GB, 4 h). Read the brief critically, then launch per ORCH step 3.
+- **M138 RUNNING** from 12:41 (4 h, cluster pauses not counted; Opus xhigh Agent, cores 4-7, 2 GB): X69's plane probe (P),
+  widened by the brief writer to the h0 = 0 core (H); a go needs both. Early cluster requests: dense plane probe at
+  D = 36, 37 (51-76 GB per parity), the generic affine line by elimination, lines of the h0 = 0 core.
 - **Memory shares:** M137 3, X78 3, M138 2, M136 (when resumed) 1 = 9 GB; tell M136 its 1 GB at the resume.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
@@ -74,5 +75,5 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M138, X79. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
+- Next free IDs: M139, X79. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint).

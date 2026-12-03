@@ -1,0 +1,40 @@
+M138 brief writer's first test (3 Dec 2026, about 1 h; cores 4-7, `swarm/sw run M138`, SW_MEM_GB=2). All mod 65521,
+one prime, one engine per line below; internally checked only. Inputs: X69's core pickles (git-ignored, regenerable by
+the commands in swarm/X69/brief/FIRST_TEST.txt):
+  core_all_65521.pkl  sha256 dec1e436951882e0..  (three-parameter core: 52 polys, unknowns s1v nr2 nr3 ni2 ni3)
+  core_plane.pkl      sha256 110cd5cfef876931..  (restrict.py core_all 3:1:5:2:7:4: (h0,g0,s0) = (3x+y, 5x+2y, 7x+4y))
+  core_line357.pkl    sha256 6c57cbfb85eacf6c..  (restrict.py core_all 3:5:7)
+  core_h0_65521.pkl   sha256 3ea3201ba9c64924..  (plane h0 = 0: 70 polys, 14 unknowns, params t = g0, u = s0)
+
+Engine (new): elim_probe.py. The kappa-homogenised ideal I^h (Kummer weights s1v 3, nr2 2, nr3 4, ni2 3, ni3 5;
+parameters and kappa 1; for the h0 = 0 core the level weights) is weighted-homogeneous, so (I^h)_D is the Macaulay
+space I_D of X69's probe, and the pure forms of degree D are the degree-D part of J = I^h cap K[params, kappa].
+J is computed by msolve master -e <#unknowns> --elim-drl 0 -g 2 on the Kummer image (unknown v -> v^w: standard-
+homogeneous, same elimination ideal; qslib/README.md "Weighted inputs", the row "I' cap K[y]", which had no tested run
+before this one). Option --sub a1:b1:a2:b2:a3:b3 restricts I^h to the 2-dim subspace (t,u,kappa) = (a1 m + b1 l,
+a2 m + b2 l, a3 m + b3 l): every pure form of the plane restricts to one of the subspace (or vanishes on it).
+
+Results
+1. Line (3,5,7) of the three-parameter core (input sha256 57f5737b..): BASIS 2624 elements, 59.4 s, peak 1.51 GB.
+   Reduced basis of J: exactly t^(36-2j) k^(2j), j = 0..9, all of degree 36. So J_line = t^18 (t^2, k^2)^9: the
+   line degree 36 and the ten forms of X69's probe (X69 REVIEW verdict 2), and no further generator at any degree.
+   Second engine for X69's line result (shares the core and the homogenisation, not the linear algebra).
+   Same line through core_plane.pkl and --sub 1:0:0:0:0:1 (sha256 a8bcde48..): identical.  runs/core_line357_*.json
+2. Special lines of the plane, through the origin (graded, cheap):
+   h0 = 0, direction (h0,g0,s0) = (0,-1,-5), --sub 1:0:-3:0:0:1: the core collapses to 2 basis elements; J = 0.
+   s0 = 0, direction (5,6,0),  --sub 4:0:-7:0:0:1: 43 basis elements; J = 0.
+   Hence every pure form on the plane is divisible by h0 and by s0 (the core's pivots carry h0, and s0 is a guard).
+   g0 = 0, direction (1,0,-6), --sub 2:0:-5:0:0:1: above 2 GB, killed; not known.
+3. Not run (over 2 GB, killed by the cgroup each time):
+   - a generic 2-dim subspace W not containing the kappa axis (--sub 1:3:4:-2:5:2; an affine line of the plane at
+     kappa = 1 not through the origin, plus its point at infinity): --elim-drl 0, --elim-drl 2, and -m 200 with msolve
+     alone in the cap. It has no Z/2 grading (kappa is the only odd variable; only subspaces containing the kappa axis
+     or kappa = 0 keep it), and its input is 4x the line's (4.05 MB against 0.95 MB). Its pure degree D_W is a lower
+     bound for the plane's: D_W >= 37 would be the no-go, from a 7-variable system.
+   - the line (g0,s0) = x(5,7) of the h0 = 0 core (16 variables, -e 14; input sha256 b6e71b7c..).
+   - the generic plane itself (8 variables) was not tried: it is larger than the generic W.
+4. Sizes of X69's dense probe on the generic plane, both parities together (nnz_plane.py; columns and rows equal
+   swarm/X69/brief/sizes_plane_generic.txt):
+     D 36: columns 227,275  rows 240,864  nonzeros 4.5e8 (sparse input 10 GB at 24 B)  dense block <= 51 GB per parity (4 B)
+     D 37: columns 264,823  rows 307,732  nonzeros 6.0e8 (13.5 GB)                       <= 76 GB per parity
+   Rows exceed columns here, so the block is bounded by rows x columns / 4 per parity, before triangular pivots.

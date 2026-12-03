@@ -1,0 +1,1 @@
+{"tag": "core_plane_W4.0.m7.0.0.1_e5_drl0", "sha256": "51727d372d685ad46e922c10ad20da8cb476c9bbef7f07216e39fc103e94f49c", "summary": "BASIS (g2, 43 elements, eliminating 5); input sha256 51727d372d685ad4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.38 GB", "basis": []}
