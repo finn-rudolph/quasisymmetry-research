@@ -19,7 +19,8 @@ every lane answers "if it succeeds, where could a counterexample still live?").
 - **M135 ENDED** 20:45 (lifting fix, unrefereed); referee running (Opus xhigh, cores 0-3, agent a2d03138eefa6a95d).
   Its later review goes to the graph merge of R15 (not this close).
 - **CERT21F** (31411073, job M120-cert21f, submitted 20:50): CERT21D continued with M135's code from the pinned
-  worktree ../mhd_m135_cert21f (b3679a3), in ../out/M120/LUPROBE21B (cert21.log); expected 16-32 h. Preempted or
+  worktree ../mhd_m135_cert21f (b3679a3), in ../out/M120/LUPROBE21B (cert21.log); node4901, 1.87 s/step, expect about
+  26-33 h (M135 REVIEW.md top: a requeue after CERTIFICATE VERIFIED restarts from 0: cancel, run certcheck alone). Preempted or
   timed out: resubmit the same command from the same worktree (JOBS.md SUB row 12-02 20:50); never M122's code again.
   On CERTIFICATE OK: tell the user first; then refcheck.py (about 3x the file in memory), a referee batched with the
   ILINE6 and UNIVPURE7 addenda, PROOF_B.md; then remove the LU file (195 GB) with cluster_rm.sh.
