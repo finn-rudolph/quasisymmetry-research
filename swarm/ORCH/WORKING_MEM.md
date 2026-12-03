@@ -24,7 +24,7 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   of 32 cores busy. Not resubmittable as is. Told the user; decision pending: drop (M127's referee's beta = 1 grading
   is the fallback only if the user wants (ii-a)(b) exact), or have the lifting's slowness diagnosed first. Its files
   on the cluster (LU 195 GB, checkpoint) stay until decided.
-- **Watcher:** started 20:04 with setsid (not a task of this session; check with `pgrep -af watch_cluster_local`):
+- **Watcher:** a background task of this session (started 20:08); restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
 ## Results of 2 Dec (all refereed; for the next graph merge)
