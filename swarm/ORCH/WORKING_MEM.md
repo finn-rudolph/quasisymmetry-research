@@ -15,9 +15,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **X75 ENDED** 09:47 by itself (66 min of 4 h): claims the algebraic case of (R5) at all constants (unrefereed).
   Referee (Opus, cores 0-3, 3 GB) running. Its idea left for another lane: the zero-sum boundary surface (result.md).
-- **M136 RUNNING** from 08:45 (Opus xhigh Agent, cores 8-11, 3 GB, 4 h): (R5_sigma) by M132's ladder with the level-5 W
-  conditions (the brief writer changed it from the census, answered at M132's primes; I agreed; the user told). Expect
-  a rung-2 cluster request at once.
+- **M136 PAUSED** 11:30 (1 h 15 left; cores 8-11; Opus Agent, its ID in swarm/.state/M136.agent): resume (SendMessage or a
+  new Agent with the standard prompt, "continue from NOTES.md RESUME HERE and INBOX.md", time left) when ST1 or ST2 (or
+  S2R3/S2C, decisive for stratum 2) is in. ST1 at 65521 set to nice=50 (lane's advice).
 - **X76 ENDED** and refereed (REVIEW.md, 09:20): no errors; three small new results for the graph merge; no new lane on
   the quotient (the referee). Its optional next question (bundle form: which curvature components force the fibre loop
   constant; X65 open question 4) is a proposal for the user.
