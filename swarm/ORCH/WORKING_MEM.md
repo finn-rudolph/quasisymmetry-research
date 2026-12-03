@@ -11,7 +11,9 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   REVIEW_JOBS, review_R14_composed_claim, M123 CONES addendum (88a1b9d). Next: the record's referee (rules/close/
   RECORD_REFEREE.md), then the drafter (SendMessage to the record agent) applies corrections; review diffs, facts
   check, commit, push; `swarm/ORCH/open_round.sh 15`; restart the watcher. M132 (paused) and M135 carry into R15.
-  21:15: the six first tests refereed (all drops stand) and M135 refereed; the graph merge agent adds those seven
+  21:25: graph merge (422 facts, check passes) and record both finished incl. the seven reviews; the record's referee
+  runs (Opus xhigh, cores 8-11, agent aa7c1ab5b7933389c). Then: the record agent (a913c4790c3d4d53b) applies its
+  corrections; commit; open_round.sh 15. Earlier: the six first tests refereed (all drops stand) and M135 refereed; the graph merge agent adds those seven
   reviews, the record agent updates (both resumed by SendMessage, uncommitted). Then the record's referee (cores 0-3
   or 8-11). Proposed to the user (not yet in rules/): ORCH.md step 2 and a REFEREE.md section 'A first test that stops
   a lane'; HOWTO's referee line then needs a variant for it.
