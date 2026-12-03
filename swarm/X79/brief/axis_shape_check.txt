@@ -1,0 +1,12 @@
+{"L": 9, "prime": 40009, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23981, "dFxdG": [0, 31956, 0], "case": "a = d, b != 0"}
+{"L": 9, "prime": 40031, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 15988, "dFxdG": [0, 7955, 0], "case": "a = d, b != 0"}
+{"L": 9, "prime": 40009, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 34269, "dFxdG": [0, 39961, 0], "case": "a = d, b != 0"}
+{"L": 9, "prime": 40031, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 11413, "dFxdG": [0, 39983, 0], "case": "a = d, b != 0"}
+{"L": 9, "prime": 40009, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23999, "dFxdG": [0, 35583, 0], "case": "circular R0=3/2 I0=2"}
+{"L": 9, "prime": 40031, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 16006, "dFxdG": [0, 31583, 0], "case": "circular R0=3/2 I0=2"}
+{"L": 9, "prime": 40009, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 7995, "dFxdG": [0, 5023, 0], "case": "near-circular R0=3/2 I0=2"}
+{"L": 9, "prime": 40031, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 32018, "dFxdG": [0, 30527, 0], "case": "near-circular R0=3/2 I0=2"}
+{"L": 9, "prime": 40009, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 9655, "dFxdG": [0, 4817, 0], "case": "circular R0=1/3 I0=-5/4"}
+{"L": 9, "prime": 40031, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 33250, "dFxdG": [0, 4828, 0], "case": "circular R0=1/3 I0=-5/4"}
+{"L": 9, "prime": 40009, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 39662, "dFxdG": [0, 33724, 0], "case": "near-circular R0=1/3 I0=-5/4"}
+{"L": 9, "prime": 40031, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 3227, "dFxdG": [0, 40006, 0], "case": "near-circular R0=1/3 I0=-5/4"}

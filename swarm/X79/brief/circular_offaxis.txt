@@ -1,0 +1,28 @@
+{"case": "solovev c=4", "prime": 40009, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 56, "res": 0, "sec": 0.4}
+{"case": "solovev c=4", "prime": 40009, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 10, "res": 0, "sec": 0.48}
+{"case": "solovev c=4", "prime": 40009, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 12431, "res": 0, "sec": 0.35}
+{"case": "solovev c=4", "prime": 40009, "R": "3/2", "z": "1/5", "rank": 673, "nullity": 58, "G": 36748, "res": 0, "sec": 0.36}
+{"case": "solovev c=4", "prime": 40009, "R": "4/5", "z": "1/3", "rank": 673, "nullity": 58, "G": 13770, "res": 0, "sec": 0.36}
+{"case": "X26 c=2 d=2 e=0", "prime": 40009, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 39993, "res": 0, "sec": 0.4}
+{"case": "X26 c=2 d=2 e=0", "prime": 40009, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 9998, "res": 0, "sec": 0.46}
+{"case": "X26 c=2 d=2 e=0", "prime": 40009, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 22237, "res": 0, "sec": 0.4}
+{"case": "X26 c=3 d=1 e=0", "prime": 40009, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 29, "res": 0, "sec": 0.52}
+{"case": "X26 c=3 d=1 e=0", "prime": 40009, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 3754, "res": 0, "sec": 0.5}
+{"case": "X26 c=3 d=1 e=0", "prime": 40009, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 25323, "res": 0, "sec": 0.42}
+{"case": "X26 c=1 d=4 e=1/24", "prime": 40009, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 39486, "res": 0, "sec": 0.43}
+{"case": "X26 c=1 d=4 e=1/24", "prime": 40009, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 7296, "res": 0, "sec": 0.41}
+{"case": "X26 c=1 d=4 e=1/24", "prime": 40009, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 18874, "res": 0, "sec": 0.47}
+{"case": "solovev c=4", "prime": 40031, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 56, "res": 0, "sec": 0.51}
+{"case": "solovev c=4", "prime": 40031, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 10, "res": 0, "sec": 0.36}
+{"case": "solovev c=4", "prime": 40031, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 6968, "res": 0, "sec": 0.37}
+{"case": "solovev c=4", "prime": 40031, "R": "3/2", "z": "1/5", "rank": 673, "nullity": 58, "G": 3212, "res": 0, "sec": 0.48}
+{"case": "solovev c=4", "prime": 40031, "R": "4/5", "z": "1/3", "rank": 673, "nullity": 58, "G": 2707, "res": 0, "sec": 0.37}
+{"case": "X26 c=2 d=2 e=0", "prime": 40031, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 40015, "res": 0, "sec": 0.43}
+{"case": "X26 c=2 d=2 e=0", "prime": 40031, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 30019, "res": 0, "sec": 0.38}
+{"case": "X26 c=2 d=2 e=0", "prime": 40031, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 36417, "res": 0, "sec": 0.39}
+{"case": "X26 c=3 d=1 e=0", "prime": 40031, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 29, "res": 0, "sec": 0.52}
+{"case": "X26 c=3 d=1 e=0", "prime": 40031, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 6258, "res": 0, "sec": 0.43}
+{"case": "X26 c=3 d=1 e=0", "prime": 40031, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 27758, "res": 0, "sec": 0.43}
+{"case": "X26 c=1 d=4 e=1/24", "prime": 40031, "R": "1", "z": "1/2", "rank": 673, "nullity": 58, "G": 19029, "res": 0, "sec": 0.49}
+{"case": "X26 c=1 d=4 e=1/24", "prime": 40031, "R": "1", "z": "1/4", "rank": 673, "nullity": 58, "G": 7770, "res": 0, "sec": 0.51}
+{"case": "X26 c=1 d=4 e=1/24", "prime": 40031, "R": "1", "z": "1/10", "rank": 673, "nullity": 58, "G": 29109, "res": 0, "sec": 0.45}

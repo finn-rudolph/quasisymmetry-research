@@ -1,0 +1,36 @@
+{"L": 9, "prime": 40009, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 39993, "dFxdG": [0, 39977, 0], "case": "solovev c=4 (circular)", "sec": 0.18}
+{"L": 9, "prime": 40031, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40015, "dFxdG": [0, 39999, 0], "case": "solovev c=4 (circular)", "sec": 0.16}
+{"L": 9, "prime": 40009, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 31111, "dFxdG": [0, 4449, 0], "case": "solovev c=4+1/1000", "sec": 0.16}
+{"L": 9, "prime": 40031, "rank": 673, "nullity": 58, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 29687, "dFxdG": [0, 38718, 0], "case": "solovev c=4+1/1000", "sec": 0.16}
+{"L": 9, "prime": 40009, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23959, "dFxdG": [0, 39913, 0], "case": "circular #0", "sec": 0.22}
+{"L": 9, "prime": 40031, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 15966, "dFxdG": [0, 39935, 0], "case": "circular #0", "sec": 0.21}
+{"L": 9, "prime": 40009, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 19967, "dFxdG": [0, 39937, 0], "case": "circular + up-down #0", "sec": 0.18}
+{"L": 9, "prime": 40031, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 19978, "dFxdG": [0, 39959, 0], "case": "circular + up-down #0", "sec": 0.19}
+{"L": 9, "prime": 40009, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23991, "dFxdG": [0, 7957, 0], "case": "circular #1", "sec": 0.21}
+{"L": 9, "prime": 40031, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 15998, "dFxdG": [0, 31980, 0], "case": "circular #1", "sec": 0.22}
+{"L": 9, "prime": 40009, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 13286, "dFxdG": [0, 39913, 0], "case": "circular + up-down #1", "sec": 0.21}
+{"L": 9, "prime": 40031, "rank": 671, "nullity": 60, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 26637, "dFxdG": [0, 39935, 0], "case": "circular + up-down #1", "sec": 0.19}
+{"L": 10, "prime": 40009, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 39993, "dFxdG": [0, 39977, 0], "case": "solovev c=4 (circular)", "sec": 0.3}
+{"L": 10, "prime": 40031, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40015, "dFxdG": [0, 39999, 0], "case": "solovev c=4 (circular)", "sec": 0.3}
+{"L": 10, "prime": 40009, "rank": 901, "nullity": 63, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 31111, "dFxdG": [0, 4449, 0], "case": "solovev c=4+1/1000", "sec": 0.29}
+{"L": 10, "prime": 40031, "rank": 901, "nullity": 63, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 29687, "dFxdG": [0, 38718, 0], "case": "solovev c=4+1/1000", "sec": 0.32}
+{"L": 10, "prime": 40009, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23959, "dFxdG": [0, 39913, 0], "case": "circular #0", "sec": 0.39}
+{"L": 10, "prime": 40031, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 15966, "dFxdG": [0, 39935, 0], "case": "circular #0", "sec": 0.4}
+{"L": 10, "prime": 40009, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 19967, "dFxdG": [0, 39937, 0], "case": "circular + up-down #0", "sec": 0.35}
+{"L": 10, "prime": 40031, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 19978, "dFxdG": [0, 39959, 0], "case": "circular + up-down #0", "sec": 0.35}
+{"L": 10, "prime": 40009, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23991, "dFxdG": [0, 7957, 0], "case": "circular #1", "sec": 0.39}
+{"L": 10, "prime": 40031, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 15998, "dFxdG": [0, 31980, 0], "case": "circular #1", "sec": 0.38}
+{"L": 10, "prime": 40009, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 13286, "dFxdG": [0, 39913, 0], "case": "circular + up-down #1", "sec": 0.35}
+{"L": 10, "prime": 40031, "rank": 899, "nullity": 65, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 26637, "dFxdG": [0, 39935, 0], "case": "circular + up-down #1", "sec": 0.39}
+{"L": 11, "prime": 40009, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 39993, "dFxdG": [0, 39977, 0], "case": "solovev c=4 (circular)", "sec": 0.54}
+{"L": 11, "prime": 40031, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40015, "dFxdG": [0, 39999, 0], "case": "solovev c=4 (circular)", "sec": 0.52}
+{"L": 11, "prime": 40009, "rank": 1174, "nullity": 68, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 31111, "dFxdG": [0, 4449, 0], "case": "solovev c=4+1/1000", "sec": 0.53}
+{"L": 11, "prime": 40031, "rank": 1174, "nullity": 68, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 29687, "dFxdG": [0, 38718, 0], "case": "solovev c=4+1/1000", "sec": 0.54}
+{"L": 11, "prime": 40009, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23959, "dFxdG": [0, 39913, 0], "case": "circular #0", "sec": 0.76}
+{"L": 11, "prime": 40031, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 15966, "dFxdG": [0, 39935, 0], "case": "circular #0", "sec": 0.71}
+{"L": 11, "prime": 40009, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 19967, "dFxdG": [0, 39937, 0], "case": "circular + up-down #0", "sec": 0.63}
+{"L": 11, "prime": 40031, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 19978, "dFxdG": [0, 39959, 0], "case": "circular + up-down #0", "sec": 0.67}
+{"L": 11, "prime": 40009, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 23991, "dFxdG": [0, 7957, 0], "case": "circular #1", "sec": 0.77}
+{"L": 11, "prime": 40031, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 15998, "dFxdG": [0, 31980, 0], "case": "circular #1", "sec": 0.77}
+{"L": 11, "prime": 40009, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 13286, "dFxdG": [0, 39913, 0], "case": "circular + up-down #1", "sec": 0.73}
+{"L": 11, "prime": 40031, "rank": 1172, "nullity": 70, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 26637, "dFxdG": [0, 39935, 0], "case": "circular + up-down #1", "sec": 0.68}

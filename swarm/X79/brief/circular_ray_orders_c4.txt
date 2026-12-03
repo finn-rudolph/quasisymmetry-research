@@ -1,0 +1,4 @@
+{"order": 0, "new_pivots": 671, "total_rank": 671, "size": [765, 731]}
+{"order": 1, "new_pivots": 0, "total_rank": 671, "size": [94, 60]}
+{"order": 2, "new_pivots": 2, "total_rank": 673, "size": [94, 60]}
+{"DONE": true, "c": "4", "prime": 40009, "ray": "(1,0,t)", "orders": {"0": 671, "2": 2}, "total_rank": 673, "precision": 12, "sec": 3.9}

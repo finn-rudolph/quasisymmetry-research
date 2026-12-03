@@ -1,0 +1,4 @@
+{"family": "solovev", "prime": 10007, "special": {"circular c=4": 4, "d=0 (c=0)": 0, "P1=0 (skipped)": 10003}}
+{"s": 0, "rank": 665}
+{"s": 4, "rank": 671}
+{"DONE": true, "family": "solovev", "prime": 10007, "rank_counts": {"673": 10004, "665": 1, "671": 1, "None": 1}, "drops": [[0, 665], [4, 671]], "sec": 767.9}

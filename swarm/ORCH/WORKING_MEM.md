@@ -14,8 +14,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   M112's presentation (luprobe.py univ --sizes, D = 21-24, a few GB): passed to M138's INBOX.
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
-- **X79's brief writer** running (the user, 3 Dec: the exceptional tokamaks Q6 [f67de93b]; Astra max, cores 0-3, 3 GB,
-  4 h). Read the brief critically, then launch per ORCH step 3.
+- **X79 RUNNING** from 14:39 (4 h; Astra ultra, codex_lane.sh, cores 0-3, 3 GB): the exceptional tokamaks by the axis
+  rank (673 regular); drop only on the round stratum in the first test. Writer's side ideas: E113 obsolete as the
+  working condition (note on [26a5016c] once refereed); the gcd of minors over Q[c] on the Solov'ev line (cheap proof).
 - **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
   (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
 - **X78 PAUSED** 14:34 for SL21/SL37 (2 h 15 left; thread in swarm/.state/X78.thread). Resume with CODEX_THREAD,
@@ -79,5 +80,5 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M139, X79. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
+- Next free IDs: M139, X80. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint).

@@ -1,0 +1,8 @@
+{"case": "generic", "prime": 40009, "rank": 673, "nullity": 58}
+{"case": "generic", "prime": 40031, "rank": 673, "nullity": 58}
+{"case": "circular", "prime": 40009, "rank": 671, "nullity": 60}
+{"case": "circular", "prime": 40031, "rank": 671, "nullity": 60}
+{"case": "solovev c=4", "prime": 40009, "rank": 671, "nullity": 60}
+{"case": "solovev c=4", "prime": 40031, "rank": 671, "nullity": 60}
+{"case": "solovev c=2", "prime": 40009, "rank": 673, "nullity": 58}
+{"case": "solovev c=2", "prime": 40031, "rank": 673, "nullity": 58}

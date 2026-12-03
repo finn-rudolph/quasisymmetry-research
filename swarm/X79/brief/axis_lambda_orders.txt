@@ -1,0 +1,6 @@
+{"case": "solovev c=2", "prime": 40009, "pivots_by_order": {"0": 561, "1": 85, "2": 12, "3": 8, "5": 2, "6": 3, "7": 2}, "total_rank": 673, "precision_left": 17, "sec": 22.5}
+{"case": "generic #0", "prime": 40009, "pivots_by_order": {"0": 561, "1": 85, "2": 12, "3": 8, "5": 3, "6": 2, "7": 2}, "total_rank": 673, "precision_left": 17, "sec": 22.0}
+{"case": "generic #1", "prime": 40009, "pivots_by_order": {"0": 561, "1": 85, "2": 12, "3": 8, "5": 3, "6": 2, "7": 2}, "total_rank": 673, "precision_left": 17, "sec": 21.6}
+{"case": "solovev c=4 (circular)", "prime": 40009, "pivots_by_order": {"0": 561, "1": 85, "2": 5, "3": 14, "4": 1, "5": 1, "6": 2, "7": 2}, "total_rank": 671, "precision_left": 0, "sec": 18.2}
+{"case": "circular #0", "prime": 40009, "pivots_by_order": {"0": 561, "1": 85, "2": 5, "3": 14, "4": 1, "5": 1, "6": 4}, "total_rank": 671, "precision_left": 0, "sec": 22.3}
+{"case": "circular #1", "prime": 40009, "pivots_by_order": {"0": 561, "1": 85, "2": 5, "3": 14, "4": 1, "5": 1, "6": 4}, "total_rank": 671, "precision_left": 0, "sec": 22.4}
