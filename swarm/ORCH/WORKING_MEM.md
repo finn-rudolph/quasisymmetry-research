@@ -16,11 +16,13 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   in each). When it ends: the graph merge agent adds those six reviews, the record agent updates its citations,
   then the record's referee. Proposed to the user (not yet in rules/): ORCH.md step 2 and a REFEREE.md section
   'A first test that stops a lane'; HOWTO's referee line then needs a variant for it.
-- **M135 RUNNING** (Opus xhigh Agent, cores 0-3, 4 GB, 4 h from 2 Dec 20:10; agent ID in `swarm/.state/M135.agent`):
-  CERT21D's lifting diagnosis and the beta = 1 route (the user; no brief writer, `swarm/M135/BRIEF.md`). It may return
-  "QUESTION: ..." (answer, then resume it by SendMessage) or "PAUSED: waiting for ..." (cluster). When it ends: a referee.
-  Direct ssh to the cluster (the user, 20:13) with limits (its INBOX.md): its own M135- jobs, recorded in its
-  cluster/README.md; add their JOBS.md rows from there.
+- **M135 ENDED** 20:45 (lifting fix, unrefereed); referee running (Opus xhigh, cores 0-3, agent a2d03138eefa6a95d).
+  Its later review goes to the graph merge of R15 (not this close).
+- **CERT21F** (31411073, job M120-cert21f, submitted 20:50): CERT21D continued with M135's code from the pinned
+  worktree ../mhd_m135_cert21f (b3679a3), in ../out/M120/LUPROBE21B (cert21.log); expected 16-32 h. Preempted or
+  timed out: resubmit the same command from the same worktree (JOBS.md SUB row 12-02 20:50); never M122's code again.
+  On CERTIFICATE OK: tell the user first; then refcheck.py (about 3x the file in memory), a referee batched with the
+  ILINE6 and UNIVPURE7 addenda, PROOF_B.md; then remove the LU file (195 GB) with cluster_rm.sh.
 - **M132 not running.** M132 is PAUSED (1 h 53 of 4 h used, 2 h 07 left; cores 4-7). Its notes have
   "RESUME HERE"; its INBOX has every cluster answer so far. Plan (proposed to the user): resume it when its census
   jobs are in, as an Opus xhigh Agent with the standard lane prompt ("You are lane M132 ... Read rules/LANE.md.
