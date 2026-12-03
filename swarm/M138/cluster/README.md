@@ -175,3 +175,17 @@ factors of K_D; or `HPROBESEQ: stopped at D d` (D_H >= d).
 Also, if convenient: please copy AFFW's small result file `../out/M138/AFFW/AFFW/core_plane_W1.3.4.m2.5.2_e5_drl0.json`
 (the elimination ideal with coefficients) into `rounds/R15/cluster_out/M138_AFFW/`: its degree-17 saturation gives
 the multiplicities of the bad lines h0, g0, s0 = 0 on the plane.
+
+14:40 addition to HPROBESEQ: please submit it from a checkout at or after 9677a60 (if not yet submitted): job.sh then
+also writes the probe's pivot columns (`HS_cols_D<D>_p0.txt`, the input of maccert's `--cols`), so that a "go" can go
+straight to the certificate. Please keep those files and the `HS_K<D>.json` files. If it was already submitted from
+1f4fc9c, it runs unchanged (no pivot files) and the certificate job will rebuild them.
+
+### For a "go" on (H) (not a request yet): CERTH
+The exact h0 = 0 core exists with the same twelve pivots: `swarm/M138/core60q.py` (core60's elimination in
+fmpq_mpoly) on raw_L11_0ss.json (f33e0798..) gives 70 integer polynomials, coefficients <= 69 bits, 267,716 terms,
+equal to core60's core mod 65521 up to per-polynomial scalars (20 s, under 1 GB; `swarm/M138/runs/core_h0_exact.txt`).
+`swarm/M138/maccert_core.py` runs M120's maccert.py (pivot columns, Dixon lifting with dixon_abcd.c, exact check on
+all columns, certificate file) on that exact core (tested on a toy). The certificate job would be:
+`python swarm/M138/core60q.py RAW 65521 - t u core_h0_exact.pkl --order lin --check core_h0_65521.pkl` then
+`python swarm/M138/maccert_core.py core_h0_exact.pkl D_H "t^a*u^b*k^m" OUT --solver abcd --threads 32 --cols HS_cols_D<D_H>_p0.txt`.
