@@ -25,8 +25,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X76 ENDED** and refereed (REVIEW.md, 09:20): no errors; three small new results for the graph merge; no new lane on
   the quotient (the referee). Its optional next question (bundle form: which curvature components force the fibre loop
   constant; X65 open question 4) is a proposal for the user.
-- **X77 RUNNING** from 09:55 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 4-7, 3 GB): X76's bundle form, widened by
-  the user; the brief writer's first test is unrefereed (item 3 to be rederived by the referee).
+- **X77 ENDED** 11:40 (105 min): K Killing iff current magnitude constant along K-orbits (area-preserving circle
+  action) on flat full-profile pressure shells; one meridional Ricci component suffices on an analytic tube with a
+  nongeodesic elliptic core; smooth counterexample (unrefereed). Referee running (Opus, cores 4-7).
 - **Known-theorems list** written and committed (`statements/KNOWN_THEOREMS.md`, 3 Dec 10:05; 176 lines, 86 graph ids
   checked). Attach it to the briefs of bare-question exploration lanes. Update it after each graph merge (proposed to
   the user for rules/close/). Its X76 entry needs a graph id after the merge.
