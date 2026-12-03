@@ -1,0 +1,20 @@
+prime 65537 lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806) t 7633 S 19488 delta 1
+row X terms 247 degree 5 shift 5
+row U terms 1844 degree 11 shift 8
+row V terms 1775 degree 11 shift 7
+row L terms 980 degree 8 shift 7
+row Psi terms 4083 degree 14 shift 9
+row Nu terms 8575 degree 17 shift 11
+row Nv terms 8452 degree 17 shift 10
+row Dh5 terms 6354 degree 16 shift 10
+balanced guard X degree 5 terms 247 guard power 0 position shift 0
+balanced guard U degree 10 terms 1844 guard power 1 position shift 0
+balanced guard V degree 10 terms 1775 guard power 1 position shift 0
+balanced guard L degree 8 terms 980 guard power 0 position shift 0
+balanced guard Psi degree 12 terms 4044 guard power 1 position shift 0
+balanced guard Nu degree 14 terms 7908 guard power 1 position shift 0
+balanced guard Nv degree 14 terms 7873 guard power 1 position shift 0
+balanced guard Dh5 degree 13 terms 6083 guard power 1 position shift 0
+input torus_product_65537_full0_balanced_guard1.in 3a6e6fe7f430b44da9b69a18206065b6569b4092bbdd0a9aadf346c32690b803
+NO ANSWER (memory cap: resident 2.00 GB above max_rss_gb 2.00 (killed)); input sha256 3a6e6fe7f430b44d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 77.8 s; peak 2.00 GB
+no finished basis

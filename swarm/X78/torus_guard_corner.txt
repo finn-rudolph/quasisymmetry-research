@@ -1,0 +1,13 @@
+t,cd,p 7633 19488 65537 c(a) 60321*a^2 + 5050 d(a) 5216*a^2 + a + 31535 product relation a^4 + 15266*a^3 + 22257*a^2 + 50204*a + 10599
+restricted cd terms 0 degree None
+restricted X terms 87 degree 6
+restricted U terms 238 degree 9
+restricted V terms 224 degree 9
+restricted L terms 190 degree 8
+restricted Psi terms 0 degree None
+restricted Nu terms 0 degree None
+restricted Nv terms 0 degree None
+seven input SHA-256 ee2dd01aff20dc6f054f46b961b91c4e58178c217645f651ff45ba4cf560a268
+UNIT (g1, 1 elements); input sha256 ee2dd01aff20dc6f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+seven dimension -1
+The eight-row double boundary is empty by inclusion.

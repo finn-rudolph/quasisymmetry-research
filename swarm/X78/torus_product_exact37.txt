@@ -1,0 +1,20 @@
+prime 65537 lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806) t 7633 S 19488 delta 1
+row X terms 247 degree 5 shift 5
+row U terms 1844 degree 11 shift 8
+row V terms 1775 degree 11 shift 7
+row L terms 980 degree 8 shift 7
+row Psi terms 4083 degree 14 shift 9
+row Nu terms 8575 degree 17 shift 11
+row Nv terms 8452 degree 17 shift 10
+k 1 terms 247 degree 5 multidegree (5, 5, 5, 4, 4, 2)
+k 2 terms 455 degree 6 multidegree (6, 6, 6, 5, 5, 2)
+k 3 terms 783 degree 7 multidegree (7, 7, 7, 6, 6, 3)
+k 4 terms 1273 degree 8 multidegree (8, 8, 8, 7, 7, 3)
+k 5 terms 1981 degree 9 multidegree (9, 9, 9, 8, 8, 4)
+k 6 terms 2970 degree 10 multidegree (10, 10, 10, 9, 9, 4)
+k 7 terms 4319 degree 11 multidegree (11, 11, 11, 10, 10, 5)
+k 8 terms 6115 degree 12 multidegree (12, 12, 12, 11, 11, 5)
+independent D Xi polynomial identity verified up to a nonzero Laurent unit
+input torus_product_65537_hybrid8_guard0.in f59fcb01042caa6044ec963c9bc9c94b79317b60a3eca4c1a676a901b0d9e125
+UNIT (g1, 1 elements); input sha256 f59fcb01042caa60; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 57.6 s; peak 1.27 GB
+sampled section empty; dimension -1

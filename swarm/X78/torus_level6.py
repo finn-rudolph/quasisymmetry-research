@@ -62,20 +62,20 @@ def proportional(f,g,S,p):
     print('independent D Xi polynomial identity verified up to a nonzero Laurent unit',flush=True)
 
 
-def calculate(p,mode,top,seconds,mem,with_guard,threads,section):
+def calculate(p,mode,top,seconds,mem,with_guard,threads,section,fix_a,exact,weight,balanced_guard=False):
     rng=Random(78361)
     lower=tuple(rng.randrange(1,65000) for _ in range(7))
     anchor=tuple(rng.randrange(1,65000) for _ in range(3))
     t,c0,d0=anchor
     S=c0*d0%p if section=='product' else 1
     print('prime',p,'lower',lower,'anchor',anchor,'t',t%p,'S',S,'delta 1',flush=True)
-    mode6=mode in ('six','hybrid','five')
+    mode6=mode in ('six','full','hybrid','five')
     names=('a','c','d','u','v','e') if section=='product' else ('a','y','iy','u','v','e')
     ctx=nmod_mpoly_ctx.get(names,modulus=p);a,c,d,u,v,e=ctx.gens()
     eq={'cd':c*d-S}
     if mode6:
-        _,rows,guard,_=make(p,section,79231,mode!='five',mode!='five',lower,anchor)
-        six=('X','U','V','L')+(('Psi','Nu','Nv') if mode!='five' else ())
+        _,rows,guard,_=make(p,section,79231,mode!='five',mode!='five',lower,anchor,need_h5=mode=='full')
+        six=('X','U','V','L')+(('Psi','Nu','Nv') if mode!='five' else ())+(('Dh5',) if mode=='full' else ())
         for k in six:
             eq[k],shift=balance(rows[k],ctx,p,S)
             # Pointwise replay of the homogeneous chart conversion.
@@ -98,23 +98,60 @@ def calculate(p,mode,top,seconds,mem,with_guard,threads,section):
             else:eq['Xi'+str(k)]=ff
     ga=lower[0]-a**2-2*t*(c if section=='product' else c0)
     gb=lower[0]-(a+t)**2+2*t*(d if section=='product' else c)
-    path=HERE/'scratch'/f'torus_{section}_{p}_{mode}{top}_guard{int(with_guard)}.in'
-    msolve.write_input(path,list(eq.values()),p,variables=names,guards=[ga*gb] if with_guard else [],guard_weight=1)
+    guard=ga*gb
+    label=''
+    if fix_a:
+        a0=rng.randrange(1,65000)
+        names=names[1:]
+        small=nmod_mpoly_ctx.get(names,modulus=p)
+        env=[small.constant(a0),*small.gens()]
+        eq={k:f.compose(*env,ctx=small) for k,f in eq.items()}
+        guard=guard.compose(*env,ctx=small)
+        label=f'_a{a0}'
+        print('four-dimensional mixed section, fixed a=',a0,flush=True)
+    if balanced_guard:
+        from torus_guard import balanced
+        assert not fix_a and with_guard
+        newctx,eq=balanced(eq,guard,S,weight)
+        names=newctx.names();label+='_balanced'
+    guard_label=str(int(with_guard))+(f'w{weight}' if with_guard and weight!=1 else '')
+    path=HERE/'scratch'/f'torus_{section}_{p}_{mode}{top}{label}_guard{guard_label}.in'
+    msolve.write_input(path,list(eq.values()),p,variables=names,guards=[guard] if with_guard and not balanced_guard else [],guard_weight=weight)
     print('input',path.name,sha256(path.read_bytes()).hexdigest(),flush=True)
     if seconds:
-        dest=path.with_suffix('.out')
-        res=msolve.run_msolve(path,dest,timeout=seconds,max_rss_gb=mem,threads=threads,mode='g1',linalg=44,verbose=2,log_path=path.with_suffix('.log'))
+        dest=path.with_suffix('.exact.out' if exact else '.out')
+        res=msolve.run_msolve(path,dest,timeout=seconds,max_rss_gb=mem,threads=threads,mode='g1',linalg=2 if exact else 44,verbose=2,log_path=path.with_suffix('.log'))
         print(res.summary(),flush=True)
         if not res.answer.ok:
-            print('no finished basis',flush=True);return
+            print('no finished basis',flush=True)
+            return 'crash' if 'SIGSEGV' in res.summary() else 'unfinished'
         if res.answer.is_unit:
-            print('guarded five-dimensional section empty; dimension -1',flush=True)
-        else: print('nonunit indicated; exact rerun required before interpreting its dimension',flush=True)
+            print('sampled section empty; dimension -1',flush=True)
+            return 'unit'
+        elif exact:
+            variables=res.answer.variables
+            support=[{i for i,k in enumerate(next(iter(msolve.parse_polynomial(lm,variables)))) if k} for lm in res.answer.leading_monomials()]
+            height=next(j for j in range(len(variables)+1) if any(all(set(v)&w for w in support) for v in combinations(range(len(variables)),j)))
+            dim=len(variables)-height
+            length='infinite'
+            if dim==0:
+                length=res.answer.vdim()
+                if with_guard:
+                    assert length%weight==0
+                    length//=weight
+            print('section dimension',dim,'vector-space length',length,flush=True)
+            return 'exact'
+        else:
+            print('nonunit indicated; exact rerun required before interpreting its dimension',flush=True)
+            return 'nonunit'
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('prime',type=int)
-    ap.add_argument('mode',choices=('tower','six','five','hybrid'));ap.add_argument('--top',type=int,default=0)
+    ap.add_argument('mode',choices=('tower','six','full','five','hybrid'));ap.add_argument('--top',type=int,default=0)
     ap.add_argument('--seconds',type=int,default=105);ap.add_argument('--memory',type=float,default=2)
     ap.add_argument('--guard',action='store_true');ap.add_argument('--threads',type=int,default=4)
     ap.add_argument('--section',choices=['product','coordinate'],default='product')
-    args=ap.parse_args();calculate(args.prime,args.mode,args.top,args.seconds,args.memory,args.guard,args.threads,args.section)
+    ap.add_argument('--fix-a',action='store_true');ap.add_argument('--exact',action='store_true')
+    ap.add_argument('--weight',type=int,default=1)
+    ap.add_argument('--balanced-guard',action='store_true')
+    args=ap.parse_args();calculate(args.prime,args.mode,args.top,args.seconds,args.memory,args.guard,args.threads,args.section,args.fix_a,args.exact,args.weight,args.balanced_guard)

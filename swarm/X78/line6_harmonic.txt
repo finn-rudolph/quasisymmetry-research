@@ -1,3 +1,4 @@
-row degrees and lengths [('X', (11, 489)), ('U', (21, 3884)), ('V', (21, 3736)), ('L', (18, 2150)), ('X2', (14, 992)), ('Psi', (26, 8103)), ('Hpsi', (26, 8103))]
+row degrees and lengths [('X', (11, 489)), ('U', (21, 3884)), ('V', (21, 3736)), ('L', (18, 2150)), ('X2', (14, 992)), ('Psi', (26, 8103)), ('Dh5', (29, 13512)), ('Hpsi', (26, 8103))]
+same up to a nonzero scalar before reductions False
 remainders after X,L,U,V (26, 18607) (26, 18607)
 equal up to constant after sequential remainders True

@@ -135,7 +135,7 @@ def det(mat,R):
         ans+=term
     return ans.reduced()
 
-def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=False,alternate_quartic=None):
+def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=False,need_h5=False,h5_audit_points=(),alternate_quartic=None):
     (t,c,d),R,ts,i=poly_orbit(p,kind,seed,lower=lower,anchor=anchor)
     zero=R.constant(0);one=R.constant(1);a=R.poly(R.r.gen(0));b=a+t
     h=lower[0];Da=h-a*a-2*t*c;Db=h-b*b+2*t*d
@@ -168,7 +168,7 @@ def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=F
     clean=lambda f: primitive(f,guard,p)
     equations={name:clean(f) for name,f in zip(('X','U','V','L'),G)}
     equations['X2']=clean(d2xi)
-    if need_six:
+    if need_six or need_h5:
         raw6=load_rows()
         upnames={**nums,'hFFFF':hnum}
         # Bucket once. Frozen level-five upper values have common denominator den.
@@ -196,8 +196,14 @@ def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=F
         val={j:collect(j,0) for j in (1,2,3)}
         P=(collect(2,1)-2*(A+B)*val[2]-2*a1*(val[3]-val[2])-2*b1*(val[2]-val[1])).reduced()
         equations['Psi']=clean(P)
+        if need_h5:
+            from line6_scalar import scalar, audit as audit_scalar
+            h5data=scalar(R,ts,i,t,a,b,raw6,xi,upnames,den,top,val,collect,a1,b1,A,B)
+            equations['Dh5']=clean(h5data[0])
+            samples=h5_audit_points or ([(37,43,47,53,59)] if audit else [])
+            for sample in samples:audit_scalar(R,ts,i,t,c,d,lower,sample,h5data)
         if alternate_quartic:
-            equations.update(alternate_quartic(R,ts,i,t,a,b,raw6,xi,upnames,den,top,val,clean))
+            equations.update(alternate_quartic(R,ts,i,t,a,b,raw6,xi,upnames,den,top,val,clean,collect,a1,b1,A,B))
         if more:
             u,v=[R.poly(R.r.gen(k)) for k in (1,2)]
             Dc,Dd=c*(u+B-A),d*(v+A-B)
@@ -265,7 +271,7 @@ def main():
         rng=random.Random(a.profile_seed)
         lower=tuple(rng.randrange(1,65000) for _ in range(7))
         anchor=tuple(rng.randrange(1,65000) for _ in range(3))
-    R,eq,guard,pos=make(a.prime,a.kind,a.seed,'Psi' in extra or more,more,lower,anchor,a.audit)
+    R,eq,guard,pos=make(a.prime,a.kind,a.seed,'Psi' in extra or more,more,lower,anchor,a.audit,need_h5='Dh5' in extra)
     names=['X','U','V','L',*extra]
     print('p',a.prime,'kind',a.kind,'seed',a.seed,'positions',[(str(f.n),f.ex) for f in pos],
           'roots encoded in guard',guard,'profile seed',a.profile_seed,'params',lower,'anchor',anchor,flush=True)

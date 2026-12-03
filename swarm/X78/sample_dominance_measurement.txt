@@ -1,0 +1,23 @@
+draw SHA-256 537f68cabe63f818d2872379bc869f549edb8643402290803f68bf774bf6e026
+declared positions [[1990731576, 731908484, 755557525], [200584678, 1092248420, 1080042858], [1669657536, 1113936575, 549991771]]
+p 2013265921 seed None lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) free ['t', 'c', 'd'] chart test point (2, 3, 5)
+orbit seconds 100.57
+recovery seconds 104.32
+all rows specialize correctly up to guard units
+DXi terms 1438 total degree 14 degrees (5, 4, 4, 2, 7, 7, 7)
+W12 terms 23061 total degree 24 degrees (11, 6, 6, 3, 13, 10, 11)
+W21 terms 20370 total degree 24 degrees (11, 6, 6, 3, 12, 11, 10)
+H22 terms 10143 total degree 22 degrees (7, 5, 5, 3, 11, 10, 10)
+Psi terms 69318 total degree 30 degrees (13, 6, 6, 4, 16, 13, 13)
+input fibre_2013265921_tcd_GP_w1.in bytes 3561976 sha256 543a2b00a0763309f93859e77ed152948ad8791be2aab6a464268fdd0853d625
+seconds 108.37
+global input SHA-256 543a2b00a0763309f93859e77ed152948ad8791be2aab6a464268fdd0853d625
+global total degrees [14, 24, 24, 22, 30]
+draw 1 [1990731576, 731908484, 755557525] input SHA-256 4728a7126bdad6194741406d93930dea048877b9812db9b695f336d54f05d461
+UNIT (g1, 1 elements); input sha256 4728a7126bdad619; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 1.56 GB
+draw 2 [200584678, 1092248420, 1080042858] input SHA-256 deb8b83e6162321f776c0ba2f51980e940d288fce8a4ed0b3da77f74d0ef116e
+UNIT (g1, 1 elements); input sha256 deb8b83e6162321f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 1.56 GB
+draw 3 [1669657536, 1113936575, 549991771] input SHA-256 956fcc2cf829cc23aacf45481a9680d98caa708d3e8cbd2317e2b200d0f6ac24
+UNIT (g1, 1 elements); input sha256 956fcc2cf829cc23; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 1.56 GB
+all three dispositions [True, True, True]
+degree bound 810000 one test 809999/503316480 0.0016093234221140544 three tests 531439031702429999/127503895037480420769792000 4.168021938045193e-09

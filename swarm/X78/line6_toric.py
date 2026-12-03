@@ -10,7 +10,7 @@ from line6_reduce import originals,NAMES,LABELS,stats
 
 def collect(f,p,root):
     groups=defaultdict(dict)
-    for e,cf in f.terms():groups[e[:-1]][e[-1]]=int(cf)
+    for e,cf in f.terms():groups[tuple(map(int,e[:-1]))][int(e[-1])]=int(cf)
     rows=[]
     for m,co in groups.items():
         lo,hi=min(co),max(co)

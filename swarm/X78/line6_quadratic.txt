@@ -1,0 +1,10 @@
+spin quadratic leading coefficient (39802, [(a*y^2 + 32767*u*y^2 + 32767*v*y^2 + 13090*y^3 + 36614*a*y + 10616*u*y + 10616*v*y + 13254*y^2 + 6158*y + 25290, 1), (y, 2), (y + 36614, 2)])
+spin discriminant degree/terms (18, 877)
+linearized L [(24, 3045), (22, 1508)]
+linearized U [(27, 4683), (25, 2405)]
+linearized V [(27, 4595), (25, 2325)]
+linearized Psi [(35, 11689), (33, 6933)]
+linearized Nu [(40, 19847), (38, 12565)]
+linearized Nv [(40, 19848), (38, 12565)]
+chosen spin pivot L (22, 1508)
+conditional four-variable row sizes [('X', (41, 26673)), ('U', (37, 17035)), ('V', (37, 16892)), ('Psi', (43, 31915)), ('Nu', (50, 51691)), ('Nv', (50, 51691))]

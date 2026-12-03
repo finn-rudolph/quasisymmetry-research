@@ -1,0 +1,11 @@
+prime 65537 lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806) t 7633 S 19488 delta 1
+row X terms 247 degree 5 shift 5
+row U terms 1844 degree 11 shift 8
+row V terms 1775 degree 11 shift 7
+row L terms 980 degree 8 shift 7
+row Psi terms 4083 degree 14 shift 9
+row Nu terms 8575 degree 17 shift 11
+row Nv terms 8452 degree 17 shift 10
+input torus_product_65537_six0_guard0.in 9fd23330ad5f791ba0305c8ee5de5edcf809465b7b947f8368663c953c9fc399
+NO ANSWER (timeout after 65 s (killed)); input sha256 9fd23330ad5f791b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 65.1 s; peak 1.68 GB
+no finished basis

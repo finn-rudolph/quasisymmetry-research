@@ -1,0 +1,12 @@
+prime 65537 lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806) t 7633 S 1 delta 1
+row X terms 261 degree 6 shift 2
+row U terms 1797 degree 12 shift 4
+row V terms 1620 degree 12 shift 4
+row L terms 978 degree 9 shift 4
+row Psi terms 3720 degree 15 shift 5
+row Nu terms 7920 degree 19 shift 5
+row Nv terms 7561 degree 19 shift 5
+four-dimensional mixed section, fixed a= 31844
+input torus_coordinate_65537_six0_a31844_guard1.in b899a462b75d377124e3f326e5a83ec159df886fb97ba13e4eae82fbbfa09be9
+UNIT (g1, 1 elements); input sha256 b899a462b75d3771; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.46 GB
+sampled section empty; dimension -1

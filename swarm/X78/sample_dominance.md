@@ -2,6 +2,13 @@
 
 The prime is $p=2013265921$, the normalization is $\delta=1$, and the seven lower constants are the SL37 integer tuple $(21788,6888,19272,13681,21986,33157,57281)$. Let $X$ be the affine zero set of the four global cleared polynomials $G$ and the global cleared numerator of $\Psi$ in the seven coordinates $(a,u,v,e,t,c,d)$ over $\overline{\mathbb F}_p$. A guarded solution is a point of $X$. The hypothesis tested is that some component of $X$ projects dominantly onto all three positions $(t,c,d)$.
 
+All three predeclared unguarded fibres gave the unit ideal with exact linear algebra. Each four-variable solve finished in 0.3 seconds. The regenerated global total degrees are $14,24,24,22,30$. Thus $N=7$, $r=3$, $D=30$, and $\Delta=810000$ in the proof below. Under the dominance hypothesis, the probability of three empty fibres is at most
+\[
+ \left(\frac{809999}{503316480}\right)^3
+ = 4.168021938\ldots\times10^{-9}.
+\]
+This gives one-sided evidence against a dominant component at the specified prime and fixed lower tuple. The geometric assertions proved by the solver are emptiness of those three individual fibres. The test leaves projections of dimension at most two open and gives no characteristic-zero exclusion. Grade **CLAIM**, internally checked. [Full generation, input hashes and exact solve transcript](sample_dominance_measurement.txt)
+
 ## Degree and miss-probability bounds
 
 Let $k$ be an algebraic closure of $\mathbb F_p$ and suppose $X\subset\mathbb A^N_k$ is cut out by polynomials of degrees at most $D$. Write $\pi$ for projection onto $r$ coordinates and assume that some irreducible component $C$ maps dominantly. There exists a nonzero $b\in k[y_1,\ldots,y_r]$ of degree at most $(N-r)(D^{N-r}-1)$ such that every $\pi$-fibre over $b\ne0$ meets $X$. Here $D\ge1$ and $N>r$.

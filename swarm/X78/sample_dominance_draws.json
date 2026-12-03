@@ -1,0 +1,40 @@
+{
+  "prime": 2013265921,
+  "delta": 1,
+  "lower": [
+    21788,
+    6888,
+    19272,
+    13681,
+    21986,
+    33157,
+    57281
+  ],
+  "uniform_sampling": "Each coordinate independently 1 + secrets.randbelow(p-1), with replacement.",
+  "positions": [
+    [
+      1990731576,
+      731908484,
+      755557525
+    ],
+    [
+      200584678,
+      1092248420,
+      1080042858
+    ],
+    [
+      1669657536,
+      1113936575,
+      549991771
+    ]
+  ],
+  "equations": [
+    "DXi",
+    "W12",
+    "W21",
+    "H22",
+    "Psi"
+  ],
+  "guard": "none in solver",
+  "seconds_per_solve": 15
+}
