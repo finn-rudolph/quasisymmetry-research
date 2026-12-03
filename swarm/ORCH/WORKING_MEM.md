@@ -52,6 +52,12 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **Watcher:** a background task of this session; restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
+## Cluster housekeeping
+
+- Scratch has a file-count limit besides the 1 TB (3 Dec 15:20: checkouts failed at about 1M files). Each pinned
+  worktree is about 26k files: remove a job's worktree (cluster_rm.sh --worktree) once its OUT row is written.
+  Remaining: mhd_m85a, mhd_m85c (a 21 MB cached core file each) and the worktrees of running jobs.
+
 ## Open decisions for the user
 
 - D5 (held; decide after M138's go/no-go).
