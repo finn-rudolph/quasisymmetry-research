@@ -1,0 +1,64 @@
+== (1) inputs: sha256 of the system blob at each job's checkout
+raw_m7.json   at b3679a3: 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6
+raw_m7.json   at 31e4bd6: 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6
+raw_m7.json   at ea99be6: 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6
+raw_m7.json   at 4b27873: 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6
+raw_m7.json   at a0cc0ed: 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6
+raw_m7.json   at HEAD: 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6
+raw_i_m6.json at b3d1e63: ce2507bf2da7aacb3350d65c3e215bc2d7aa2ae0f49a6c3d45091204c6c74509
+raw_i_m6.json at 2b7ef7b: ce2507bf2da7aacb3350d65c3e215bc2d7aa2ae0f49a6c3d45091204c6c74509
+raw_i_m6.json at HEAD: ce2507bf2da7aacb3350d65c3e215bc2d7aa2ae0f49a6c3d45091204c6c74509
+system hashes printed by the jobs:
+0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6  swarm/M120/lane/raw_m7.json
+0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6  swarm/M120/lane/raw_m7.json
+ce2507bf2da7aacb3350d65c3e215bc2d7aa2ae0f49a6c3d45091204c6c74509  swarm/M120/lane/raw_i_m6.json
+ce2507bf2da7aacb3350d65c3e215bc2d7aa2ae0f49a6c3d45091204c6c74509  swarm/M120/lane/raw_i_m6.json
+== (2) code: logged command == README command; starts per job; checkout
+LUPROBE21B_31411073.txt: checkout b3679a3a, starts 1, command IDENTICAL (swarm/M135/cluster/README.md)
+REFCHK21_31478324.txt: checkout 31e4bd62, starts 1, command NOT IN README (swarm/M120/cluster/README.md)
+ILINE6_31009628.txt: checkout b3d1e63b, starts 1, command IDENTICAL (swarm/M120/cluster/README.md)
+REFCHK2_31048580.txt: checkout 2b7ef7bf, starts 1, command NOT IN README (swarm/M120/cluster/README.md)
+UNIVPURE7_30972319.txt: checkout ea99be66, starts 1, command IDENTICAL (swarm/M120/cluster/README.md)
+b3679a3 contains 1817fbb (CERT21F's README: 1817fbb or later)
+checkers (sha256 prefix) at REFCHK1 09474da, REFCHK2 2b7ef7b, REFCHK21 31e4bd6, CERT21F b3679a3, HEAD:
+  swarm/M120/review/refcheck.py: b07cf61b3b27 b07cf61b3b27 b07cf61b3b27 b07cf61b3b27 b07cf61b3b27 
+  swarm/M120/lane/certcheck.py: 0f39256985bd 0f39256985bd 0f39256985bd 0f39256985bd 0f39256985bd 
+== (3) reading
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+[  48089 s] abcd: 24500 lifting steps, reconstruction found
+[  49712 s] denominator 379038 bits, largest numerator 379362 bits, 359834 non-zero cofactor coefficients
+[  49712 s] exact check on all 720379 columns: PASSED
+[  49803 s] RESULT: CERTIFICATE VERIFIED: k^2*g^17*r2 lies in the ideal over Q (degree 21); written to ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert, sha256 c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+CERTIFICATE OK: 379038-bit DEN * (k^2*g^17*r2) = sum of 359834 terms NUM * m * F_j; line univ, zero [], extra [], degree [21]; sha256 of the file c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+system swarm/M120/lane/raw_m7.json: 47 generators after restriction (+0 extra); line univ; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 'r2', 'b', 'g', 'k']
+certificate ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert: 359834 lines, 44 generators used, DEN 379038 bits, target k^2*g^17*r2, degree 21; read 75.3 s, products 409.5 s
+REFCHECK OK: DEN * (k^2*g^17*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+refcheck exit 0
+CERTIFICATE OK: 379038-bit DEN * (k^2*g^17*r2) = sum of 359834 terms NUM * m * F_j; line univ, zero [], extra [], degree [21]; sha256 of the file c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+certcheck exit 0
+-- ILINE6 / REFCHK2
+[    128 s] RESULT parity 0: 98720 monomials of degree 19, dim I_D = 59212 (triangular 29026); K_D: dimension 0 (of 10 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[    128 s] RESULT parity 0: monomials mu with mu * 1 in the ideal: none
+[    127 s] RESULT parity 1: 98744 monomials of degree 19, dim I_D = 59303 (triangular 29038); K_D: dimension 0 (of 10 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[    127 s] RESULT parity 1: monomials mu with mu * 1 in the ideal: none
+RESULT: K_D = 0 at degree 19 (mod 2147483647; parities probed: 2 of 2): no form in the parameters times 1 in the ideal
+[    487 s] RESULT parity 0: 151704 monomials of degree 20, dim I_D = 95294 (triangular 47114); K_D: dimension 7 (of 11 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[    487 s] RESULT parity 0: monomials mu with mu * 1 in the ideal: s^20, k^2*s^18, k^4*s^16, k^6*s^14, k^8*s^12, k^10*s^10, k^12*s^8
+[  21470 s] RESULT: CERTIFICATE VERIFIED: s^20 lies in the ideal over Q (degree 20); written to ../out/M120/ILINE6/D20/cert_D20_s_20.cert, sha256 6050e62f01aa18d1b57fe57f0b521fe5a2cf45cac382838b53fc77c4e2c4e7d5
+CERTIFICATE OK: 117078-bit DEN * (s^20) = sum of 72916 terms NUM * m * F_j; line 1:1:1, zero [], extra [], degree [20]; sha256 of the file 6050e62f01aa18d1b57fe57f0b521fe5a2cf45cac382838b53fc77c4e2c4e7d5
+certificate ../out/M120/ILINE6/D20/cert_D20_s_20.cert: 72916 lines, 27 generators used, DEN 117078 bits, target s^20, degree 20; read 10.2 s, products 19.5 s
+REFCHECK OK: DEN * (s^20) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate 6050e62f01aa18d1b57fe57f0b521fe5a2cf45cac382838b53fc77c4e2c4e7d5
+refcheck exit 0
+CERTIFICATE OK: 117078-bit DEN * (s^20) = sum of 72916 terms NUM * m * F_j; line 1:1:1, zero [], extra [], degree [20]; sha256 of the file 6050e62f01aa18d1b57fe57f0b521fe5a2cf45cac382838b53fc77c4e2c4e7d5
+certcheck exit 0
+-- UNIVPURE7 against LUCERT18
+univ D = 18 p = 2147483647: OK; script sha256 845594d1c7f3fdbf; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 76382.3 s; peak 16.88 GB
+K_D: dimension 0 (of 153 monomials of degree 16 in ['k', 'b', 'g']; multiplier r2; extra [])
+parity 0: 181548 monomials of degree 18, dim I_D = 88909
+parity 1: 181442 monomials of degree 18, dim I_D = 89076
+univ D = 19 p = 2147483647: FAILED (timeout after 170000 s (killed)); script sha256 e8836553de688852; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 170000.4 s; peak 10.56 GB
+[   1003 s] RESULT parity 1: 181442 monomials of degree 18, dim I_D = 89076 (triangular 44499); K_D: dimension 0 (of 72 monomials of degree 16 in ['k', 'b', 'g'] with this parity; multiplier r2)
+[    984 s] RESULT parity 0: 181548 monomials of degree 18, dim I_D = 88909 (triangular 44518); K_D: dimension 0 (of 81 monomials of degree 16 in ['k', 'b', 'g'] with this parity; multiplier r2)
+== (4) calibration (CERT21F)
+DEN bits per unknown 0.863; (num + den bits) / log2 p = 24465 steps (found at 24500)
+lifting 1.82 s per step (23500 steps on node4901); REFCHK21 peak 158 GB = 4.6 x the 34.1 GB file

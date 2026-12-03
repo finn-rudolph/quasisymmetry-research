@@ -1,0 +1,8 @@
+swarm/M120/lane/raw_i_m6.json at (a, b) = (1 g, 1 g) vs groups 2-6 of swarm/M120/lane/raw_i_m7_L111.json: 29 of 29 equal up to a non-zero constant; 0 differ
+swarm/M120/lane/raw_i_m6.json at (a, b) = (1 g, 0 g) vs groups 2-6 of swarm/M120/lane/raw_i_m7_L101.json: 29 of 29 equal up to a non-zero constant; 0 differ
+swarm/M120/lane/raw_i_m6.json at (a, b) = (-2 g, 0 g) vs groups 2-6 of swarm/M120/lane/raw_i_m7_Lm201.json: 29 of 29 equal up to a non-zero constant; 0 differ
+swarm/M120/lane/raw_i_m6.json at (a, b) = (0 g, free) vs groups 2-6 of swarm/M120/lane/raw29.json: 29 of 29 equal up to a non-zero constant; 0 differ
+[1.70 s, peak 20576 KB]
+control: swarm/M120/lane/raw_i_m6.json at (a, b) = (1 g, 0 g) vs groups 2-6 of swarm/M120/lane/raw_i_m7_L111.json: 0 of 29 equal up to a non-zero constant; 29 differ
+control: swarm/M120/lane/raw_i_m6.json at (a, b) = (2 g, 1 g) vs groups 2-6 of swarm/M120/lane/raw_i_m7_L111.json: 0 of 29 equal up to a non-zero constant; 29 differ
+control: swarm/M120/lane/raw_i_m6.json at (a, b) = (1 g, 1 g) vs groups 2-6 of swarm/M120/lane/raw_i_m7_L101.json: 0 of 29 equal up to a non-zero constant; 29 differ

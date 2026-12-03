@@ -5,10 +5,13 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 ## Now (3 Dec 08:10; session from 07:45)
 
-- **CERT21F: CERTIFICATE VERIFIED, and REFCHK21 passed** (13:20: REFCHECK OK and CERTIFICATE OK, exit 0 each, sha256
-  as logged). Referee of the cluster results running (Opus, cores 4-7 while M138 is paused, 1 GB; batched with ILINE6,
-  UNIVPURE7). Then PROOF_B.md, [7be14893] to proved at the merge; then remove the LU directory
-  (work_cert_D21_k_2_g_17_r2) with cluster_rm.sh. After that: the M135 tooling lane (recommendations list).
+- **[7be14893] proved** (M120 cluster-result referee, 3 Dec, ACCEPTED exact; REVIEW addendum 2026-12-03): with it
+  [97361f4f] proved, [30948700] unconditional, [4fdfb117] implied; (N_sigma)'s only non-exact input of Theorem 1 is
+  (AX)(i) on pi(E_T(R)) cap D_ell. ILINE6 ACCEPTED (note on [84837dc3]); UNIVPURE7 D = 18 second engine (CLAIM).
+  Graph text in the addendum, for the merge. PROOF_B.md status updated (orchestrator, referee's wording). LU directory
+  deleted (195 GB); the certificate file kept. Open: a durable copy of the 34.1 GB certificate (asked the user).
+  Calibration: refcheck peaks at about 4.6x the file: ask 5x. Referee's idea for (i): price a universal identity in
+  M112's presentation (luprobe.py univ --sizes, D = 21-24, a few GB): passed to M138's INBOX.
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **M137 ENDED** 12:38 (50 min): (A), (B) and (C) recomputed exactly, no disagreement with X73/X75, sharper in places

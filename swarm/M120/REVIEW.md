@@ -1,4 +1,5 @@
-Last updated 2026-11-30 02:20 by M120's cluster-result referee (Claude Opus 5.5): addendum at the end
+Last updated 2026-12-03 13:50 by M120's cluster-result referee (Claude Opus 5.5): addenda at the end (latest:
+2026-12-03, CERT21F: part (b) ACCEPTED, [7be14893] to proved)
 
 # M120 REVIEW: the (ii-a) first target at finite stages; first exact line results on (i)
 
@@ -429,3 +430,227 @@ result" asks. OUT rows: `rounds/R13/JOBS.md` (11-29 23:41, 11-30 00:36, 01:12, 0
     0/1). That is a second engine for the negatives; the parity labels of the two programs agree (test above).
   - UNIVCERT7 waits on it (afterany). With K_18 = K_19 = 0 it can only end with "no monomial target", or with no
     log if UNIVPURE7 hits its time limit. It can be cancelled without loss.
+
+## Addendum 2026-12-03: CERT21F with REFCHK21, ILINE6 with REFCHK2, UNIVPURE7 (cluster-result check)
+
+These results arrived after the review and are checked together (`rules/REFEREE.md`, "Checking a cluster result";
+`swarm/M135/REVIEW.md`, Next steps 1). OUT rows: `rounds/R15/JOBS.md` (12-03 11:23, 13:24) and `rounds/R13/JOBS.md`
+(11-30 02:35, 02:46; 12-01 21:49). Stripped logs (in git): `rounds/R15/cluster_out/{M135_CERT21F,M120_REFCHK21}/`,
+`rounds/R13/cluster_out/{M120_ILINE6,M120_REFCHK2,M120_UNIVPURE7}/`. My script and log: `review/clusterchk_1203.sh`
+-> `review/clusterchk_1203.txt` (2 s); `review/restrict_i_m6.py` -> `review/restrict_i_m6.txt` (2 s, under 0.1 GB;
+cores 4-7). CERT21D (31040320) needs no separate check: its LU and its 1000 lifting steps only fed CERT21F's lifting,
+and the certificate is checked against the system, not against the way it was found.
+
+**Short answer.**
+- **CERT21F: part (b) is proved.** kappa^2 g^17 r2 lies in the kappa-homogenised ideal of the 47 selected stage-17
+  equations with b and g free (`lane/raw_m7.json`), degree 21. Two independent exact checkers passed on the same file.
+- So `PROOF_B.md` Theorem B holds with A = 2, I = 0, C = 17. **ACCEPTED** (exact, computer-assisted; the footing of
+  E2 and E3). [7be14893] can move to proved.
+- ILINE6 is **ACCEPTED** (exact). It gives the line through M112's point at stage 15. That is a cross-check: the
+  graph has this ray at stage 10 already ([5be0037f]).
+- UNIVPURE7 confirms LUCERT18's K_18 = 0 with a second engine (Singular, same prime). Its degree 19 timed out: no
+  answer.
+
+**Input.**
+- CERT21F and REFCHK21 read `lane/raw_m7.json`:
+  - The blob at their checkouts b3679a3 and 31e4bd6 has sha256 0242d497..71b6. Both jobs print that sha256. It is
+    the same blob as at LUPROBE21B's 4b27873, at EXPORTER2's a0cc0ed and at HEAD.
+  - Both checkers refuse a certificate whose header names another system. So the header names this file, as
+    `PROOF_B.md` item (3) asks.
+  - Provenance as in the addendum of 30 Nov:
+    - the lane recorded this sha256 for the output of `sysgen7.py 7`;
+    - EXPORTER2, the second program, reproduces all 47 polynomials exactly and in order (`exporter2.py` compares
+      coefficient by coefficient);
+    - its restrictions to b = g and to b = -g/4 equal the line files, which were regenerated bit for bit.
+  - Not done: a bit-for-bit rerun of `sysgen7.py 7`. It needs 6 GB; I had 1 GB. The exact match with the second
+    exporter makes that rerun optional (Next steps 3).
+- ILINE6 and REFCHK2 read `lane/raw_i_m6.json`, sha256 ce2507bf.. at b3d1e63 and 2b7ef7b, as both jobs print.
+  - No referee had reproduced this file before, and the lane's `exporter2.py --afree` run (29 of 29) has no log in
+    git. Its generator needs more than 1 GB (my run of `sysgen7.py 6 a=free` was stopped at the cap).
+  - So I anchored it by restriction (`review/restrict_i_m6.py`; my own parser):
+    - on ILINE6's line a = b = g, its 29 polynomials equal, polynomial by polynomial and up to non-zero constants,
+      groups 2-6 of `raw_i_m7_L111.json`. The first review regenerated that file bit for bit with `sysgen7.py`, and
+      its second exporter reproduced it (47 of 47);
+    - the same holds on a = g, b = 0 against `raw_i_m7_L101.json`, on a = -2g, b = 0 against
+      `raw_i_m7_Lm201.json`, and at a = 0 (b, g free) against `raw29.json`: 29 of 29 each;
+    - controls with wrong lines ((1, 0), (2, 1) against L111; (1, 1) against L101) give 0 of 29.
+  - The certificate uses only the restriction to a = b = g. So the generators ILINE6 used are those that both
+    exporters give on that line (groups 2-6 at M = 7 are the M = 6 selection, as for raw_m7/raw29).
+- UNIVPURE7 read `raw_m7.json`, the same blob at ea99be6.
+
+**Code.**
+- Each log has exactly one start (restart 0) at the pinned checkout of its SUB row: CERT21F b3679a3a (it contains
+  1817fbb, as its README asks), REFCHK21 31e4bd62, ILINE6 b3d1e63b, REFCHK2 2b7ef7bf, UNIVPURE7 ea99be66.
+- The logged commands of CERT21F, ILINE6 and UNIVPURE7 are, character for character, those of their README sections
+  (`swarm/M135/cluster/README.md` CERT21F; `swarm/M120/cluster/README.md` ILINE6 and UNIVPURE7).
+- REFCHK2 and REFCHK21 have no README section of their own. They run the "same two commands" of REFCHK1's last
+  paragraph: sha256sum, `review/refcheck.py`, `lane/certcheck.py`. Their exact commands are in their logs and SUB rows.
+- `review/refcheck.py` (sha256 b07cf61b..) and `lane/certcheck.py` (0f392569..) are byte-identical at REFCHK1
+  (09474da), REFCHK2, REFCHK21, CERT21F and HEAD. The CERT21F job ran M120's `certcheck.py` itself (M135's
+  `lucert_auto.py` calls `M120/lane/certcheck.py`), after `maccert.py`'s exact check.
+- I read both checkers again for this file, as `PROOF_B.md` items (1)-(4) ask:
+  - **refcheck.py:**
+    - it refuses a header hash that is not the system's;
+    - for "univ" the variable list must be exactly the system's unknowns plus b, g and k;
+    - it requires exponents >= 0, indices in range and DEN != 0;
+    - F_j = c_j * homog(f_j), and DEN * target = sum_j C_j F_j is tested with fmpz_mpoly products.
+  - **certcheck.py:** for "univ", `on_line` is empty, so b and g stay variables; it uses the same homogenisation and
+    scaling, and compares dictionaries.
+  - Soundness at kappa = 1 does not depend on the weights. They only fix the powers of kappa, and both checkers
+    keep them >= 0.
+  - The F_j at kappa = 1 are c_j f_j, so the identity gives DEN g^17 r2 in (f_1, .., f_47) over Q (item 4).
+  - No error found.
+- The lifting code (M135's blocked sweeps, CERT21D's LU and its 1000-step checkpoint) only proposes DEN and the
+  NUM_i. A fault there could only lead to a failed reconstruction or a failed check, never to a false identity.
+
+**Reading.** Every number below is the log's (`review/clusterchk_1203.txt`, section 3).
+- **CERT21F:**
+  - target k^2*g^17*r2 (LUPROBE21B's choice: K_21 of dimension 82, parity 1);
+  - 720379 columns, 438966 unknowns;
+  - lifting from step 1000 to 24500; reconstruction found at 48089 s;
+  - DEN 379038 bits, largest numerator 379362 bits, 359834 terms;
+  - `maccert.py`'s exact check on all 720379 columns PASSED, then `RESULT: CERTIFICATE VERIFIED`;
+  - `CERTIFICATE OK: 379038-bit DEN * (k^2*g^17*r2) = sum of 359834 terms ..; line univ, zero [], extra [], degree
+    [21]; sha256 .. c1323f72..e628`.
+  - The job COMPLETED in 14 h 17 (peak 470 GB, no requeue). So the hazard of M135's review (a requeue after
+    VERIFIED restarts the lifting) did not arise.
+- **REFCHK21** (35 min, 158 GB):
+  - the same file sha256 c1323f72.. and system 0242d497..;
+  - refcheck: 47 generators, +0 extra, line univ, zero [], 44 generators used, DEN 379038 bits, then `REFCHECK OK`,
+    exit 0;
+  - certcheck: `CERTIFICATE OK`, the same line, exit 0.
+- **ILINE6:**
+  - D = 19: K_19 = 0 in both parities (dim I_19 = 59212 / 59303).
+  - D = 20, parity 0: dim I_20 = 95294; K_20 has dimension 7, the monomials s^20, k^2 s^18, .., k^12 s^8.
+  - Target s^20: 8000 steps, DEN 117078 bits, 72916 terms; exact check on all 151704 columns PASSED; `CERTIFICATE
+    OK .. line 1:1:1 .. degree [20]`, sha256 6050e62f..; the loop stopped there (D = 21 not run).
+  - REFCHK2: the same sha256s, then `REFCHECK OK` (27 of 29 generators used) and `CERTIFICATE OK`, exit 0 each.
+  - The line 1:1:1 is (a, b, g) = s (1, 1, 1), so (h0, g0, s0) = (-s, 2s, -s/2).
+- **UNIVPURE7** (Singular through `univ_probe.py`):
+  - D = 18, OK: K_18 = 0 on all 153 forms of degree 16 in (k, b, g); dim I_18 = 88909 (parity 0, 181548 monomials)
+    and 89076 (parity 1, 181442 monomials). LUCERT18's elimination gives exactly the same numbers, parity by parity.
+  - D = 19: `FAILED (timeout after 170000 s (killed))`. That is no answer: LUCERT19's K_19 = 0 keeps one engine.
+  - One prime (2147483647) throughout.
+
+**Grades.**
+1. **Theorem B (`PROOF_B.md`) with A = 2, I = 0, C = 17, D = 21: ACCEPTED** (exact, computer-assisted). For every
+   real (h0, g0) with g0 != 0, h0 = 0 included, every chi in J_17(h0, g0, 0) has nr2 = 0. The identity is
+   DEN * kappa^2 g^17 r2 = sum of 359834 terms NUM_i m_i F_{j_i}; at kappa = 1, g^17 nr2 lies in the ideal of the 47
+   selected stage-17 equations over Q.
+   - Relative to M112's selected equations at cutoff M = 7: PROOF.md Sec. 1-2, two exporters, the truncation tested
+     at one point (verdict 2). This is exactly the footing of E2 and E3 ([c7ef351f], proved).
+   - Evidence: the certificate on the cluster, `../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert`, 34.1 GB, sha256
+     c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628, not in git. It passes both checkers, run by
+     the job and again by REFCHK21. The logs are in git.
+   - Nothing is missing for ACCEPTED. A derivation of the 47 polynomials from T and D (brief (c)) would remove the
+     dependence on M112's formulas; that holds for every result of this lane.
+2. **ILINE6: ACCEPTED** (exact). For every real s != 0, J_15(-s, 2s, -s/2) is empty. At kappa = 1, s^20 lies in the
+   ideal of the 29 selected stage-15 equations with a kept, on (a, b, g) = s (1, 1, 1).
+   - It implies ILINE7 (verdict 9; stage 17 on the same line), because a stage-17 jet truncates to a stage-15 jet.
+   - Relative to M112's equations with a = -2 s0 kept, cutoff 6. The input is anchored as above.
+   - The certificate is on the cluster (`../out/M120/ILINE6/D20/cert_D20_s_20.cert`, sha256 6050e62f..).
+3. **UNIVPURE7:** K_18 = 0 for the universal stage-17 ideal is now found by two engines (M120's elimination and a
+   Singular Groebner basis), with the same dim I_18 per parity. Still **CLAIM** (mod p, one prime). D = 19: no
+   result.
+4. The probe numbers of ILINE6 (K_19 = 0; K_20 in parity 0) stay **CLAIM** (one prime). Only the certificate is
+   decisive.
+
+**What it means.**
+1. **[7be14893] can move to proved.**
+   - [7be14893] gives L = 17 at every real (h0, g0) with g0 != 0. That is the statement of [97361f4f] (first target
+     at finite stages) with a uniform stage, so [97361f4f] is proved as well.
+   - Every assumption of [30948700] (Theorem 1, container form) is then proved: [97361f4f], [dc3f3ff7] and
+     [cefabb8d]. Its conditional clause becomes unconditional: no field as in Theorem 1 has, at any crossing, data
+     outside pi(E_T(R)). Every crossing has s0 != 0, and its data lie in pi(E_T(R)) cap D_ell.
+   - The s0 = 0 piece (pi(E_A(R)) cap D_ell,0) x {0} of [4fdfb117] is empty for such fields. [30948700] now
+     implies [4fdfb117].
+   - [71997388] (AX) at finite stages: "Missing" keeps only (i), [f785685f].
+   - [7f470209] (N_sigma): of the two gaps to exact named in its composed claim, the (ii-a) one ("an exact
+     certificate (CERT21D)") is closed. The only non-exact finite input of Theorem 1 is now (AX)(i), and by
+     [30948700] it is needed only on pi(E_T(R)) cap D_ell.
+2. E2 and E3 ([c7ef351f]) become special cases of Theorem B. E1 ([1656a3b7], stage 15 on h0 = 0) is stronger than
+   Theorem B on h0 = 0 and stands, as do E4 and MODELCERT. [f55883cb] (stage 10) stays open as stated; Theorem B
+   does not decide stage 10.
+3. ILINE6 is new evidence on [84837dc3] (the third line), not a new fact. [5be0037f] already has that ray at stage 10
+   in M119's presentation (another engine), and stage 10 is stronger. ILINE6 is a third presentation that agrees.
+4. Calibration (M135 REVIEW, Next steps 4; R5's table):
+   - CERT21F's DEN is 0.863 bits per unknown. The universal certificates stay at 0.78-0.86 bits per unknown at
+     degrees 17, 18 and 21, while the line certificates grow by about 0.2 per degree. So R5's estimate from lines,
+     45000-53000 steps, was about twice the real number.
+   - (num + den bits) / log2 p = 24465 steps; the reconstruction came at the first check after that, 24500.
+   - Lifting took 1.82 s per step on node4901 (dense part 228714).
+   - refcheck.py peaked at 4.6 times the file (158 GB for 34.1 GB), more than the 3 times assumed. Ask for 5 times
+     the file for later universal certificates.
+
+**Proposed graph text.**
+- **[7be14893]**, status proved:
+  - New evidence line: "[exact | ACCEPTED] Theorem B of `swarm/M120/PROOF_B.md` with A = 2, I = 0, C = 17:
+    kappa^2 g^17 r2 lies in the kappa-homogenised ideal of the 47 selected stage-17 equations (b, g free;
+    `swarm/M120/lane/raw_m7.json`, sha256 0242d497..), degree 21. At kappa = 1, g^17 nr2 lies in their ideal over Q,
+    so nr2 = 0 at every jet over (h0, g0, 0) with g0 != 0, h0 = 0 included. 379038-bit DEN, 359834 terms, 44 of 47
+    generators used.
+  - Certificate: M135/CERT21F (job 31411073; CERT21D's lifting continued with M135's blocked code). On the cluster,
+    `../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert`, 34.1 GB, sha256 c1323f72..e628, not in git.
+  - Checked by `maccert.py`'s exact check on all 720379 columns and `certcheck.py` in the job, and by
+    `swarm/M120/review/refcheck.py` (FLINT) and `certcheck.py` in M120/REFCHK21 (job 31478324), exit 0 each.
+  - Relative to M112's selected equations at cutoff 7, with two exporters (the footing of [c7ef351f]).
+  - Requests: M120/LUPROBE21B, M120/CERT21D, M135/CERT21F, M120/REFCHK21. Files:
+    `rounds/R15/cluster_out/M135_CERT21F/`, `rounds/R15/cluster_out/M120_REFCHK21/`,
+    `rounds/R13/cluster_out/M120_EXPORTER2/`, `swarm/M120/review/clusterchk_1203.txt`. Verdicts:
+    swarm/M120/REVIEW.md#Addendum 2026-12-03."
+  - Remove "Missing".
+  - Add to the CLAIM line P1-P5: "K_18 = 0 also by Singular (M120/UNIVPURE7: the same dim I_18 = 88909 / 89076 per
+    parity; degree 19 timed out, no answer). So the universal pure degree 21 is minimal mod p (one prime)."
+- **[97361f4f]:** proved. Its statement holds with L = 17 at every (h0, g0) with g0 != 0, by [7be14893]. Remove
+  "Missing".
+- **[30948700]:** all assumptions proved. Add a note: "Unconditionally, no field as in Theorem 1 has, at any
+  crossing, data outside pi(E_T(R)) (cap D_ell); in particular s0 != 0 at every crossing."
+- **[4fdfb117]:** a note: "Implied by [30948700] now that [97361f4f] is proved: the s0 = 0 piece is empty."
+- **[71997388]:** Missing: only (i) [f785685f].
+- **[7f470209]:** in the composed claim's note, the (ii-a) input is now exact ([7be14893] proved). The only
+  non-exact input is (i) on pi(E_T(R)) cap D_ell (0ff527cf, d8c90967: the characteristic-0 lift).
+- **[84837dc3]:** a note, [exact | ACCEPTED]: "The third line also at stage 15: s^20 in the ideal of the 29 stage-15
+  equations with a kept on (a, b, g) = s (1, 1, 1) (`swarm/M120/lane/raw_i_m6.json`, sha256 ce2507bf..), degree 20,
+  117078-bit DEN, 72916 terms. Requests: M120/ILINE6 (sha256 6050e62f..), M120/REFCHK2 (both checkers). Files:
+  `rounds/R13/cluster_out/M120_ILINE6/`, `rounds/R13/cluster_out/M120_REFCHK2/`,
+  `swarm/M120/review/restrict_i_m6.txt`. Verdicts: swarm/M120/REVIEW.md#Addendum 2026-12-03. Weaker than
+  [5be0037f]'s stage 10 on this ray."
+
+**Important.**
+1. [7be14893] moves to proved, and with it [97361f4f]; [30948700] becomes unconditional (above). No accepted fact
+   is contradicted.
+2. **`PROOF_B.md` still says "CONDITIONAL .. This is not a proof".** Before it is cited as the proof of
+   [7be14893], its status lines need a dated update (whoever edits M120's files; the referee does not), for
+   example:
+   - "Status on 3 Dec: proved. CERT21F (job 31411073) printed `CERTIFICATE OK: 379038-bit DEN * (k^2*g^17*r2) = sum
+     of 359834 terms NUM * m * F_j; line univ, zero [], extra [], degree [21]; sha256 of the file
+     c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628`.
+   - So A = 2, I = 0, C = 17, D = 21, n = 379038, N = 359834. The file is `../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert`
+     (34.1 GB).
+   - The referee's check: REFCHK21 (job 31478324), REFCHECK OK and CERTIFICATE OK; `swarm/M120/REVIEW.md`,
+     addendum 2026-12-03."
+   - Also: "CERT21B writes into" becomes "CERT21F wrote into"; "Expect 2-10 GB" becomes 34.1 GB.
+3. **Keep the certificate file** `../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert` (34.1 GB) when the LU directory
+   `work_cert_D21_k_2_g_17_r2/` is removed.
+   - It is the only copy of the evidence. A rebuild needs a new LU (CERT21D's) and about 15 h of lifting; with the
+     same pivot columns it should be bit-identical, as the rebuilds of verdict 7 were.
+   - The same applies to ILINE6's, ILINE7's and MODELCERT's files.
+   - If the cluster scratch is purged by age, keep a compressed copy somewhere durable.
+
+**Next steps.**
+1. The graph merge: the texts above.
+2. The M135 tooling lane (already decided). Add: request about 5 times the file's size for refcheck.py.
+3. Optional, cheap: rerun `sysgen7.py 7` bit for bit once 6 GB are free (4 min), or as a 10-minute cluster job.
+   Then raw_m7.json has the same record as the line files. Likewise `sysgen7.py 6 a=free` (about 72 s, over 1 GB)
+   for raw_i_m6.json.
+4. (i) is now the only finite input of Theorem 1 without an exact proof, and only on pi(E_T(R)) cap D_ell.
+   - M138 (paused) measures M60's stage-11 cores, whose lines need pure degree 36.
+   - M120's (i) systems in M112's presentation are another option: stage 15 or 17 with a = -2 s0 kept
+     (`raw_i_m6.json`: 29 equations, parameters a, b, g). Their lines need pure degree only 18-20 (E7, E8, ILINE7,
+     ILINE6).
+   - A universal identity there with a target kappa^x a^y g^z would be the CERT21F of (i). Such a target has no b,
+     and it is non-zero on D_ell cap {s0 != 0}, h0 = 0 included.
+   - Degrees are not comparable across presentations; matrix sizes are. M138's universal even block at D = 36 (0.76
+     M columns) is about CERT21F's size (0.72 M).
+   - So price the universal (i) probe on `raw_i_m6.json` with `luprobe.py univ D .. --mult 1 --sizes` at D = 21-24
+     (a few GB on the workstation). Do this beside M138's WSCAN, before choosing a route for an exact (i).

@@ -1,8 +1,15 @@
 Last updated 2026-11-29 22:05 by M120 (Claude Fable 5.2)
 
-# The first target of (ii-a) at every (h0, g0), at stage 17: CONDITIONAL write-up
+# The first target of (ii-a) at every (h0, g0), at stage 17: write-up (conditional until 3 Dec, now proved)
 
-**Status on 29 Nov, 21:35: no certificate exists yet. This is not a proof.** (Degree 18 is excluded: LUCERT18
+**Status on 3 Dec: proved.** (Added by the orchestrator, in the referee's wording, `swarm/M120/REVIEW.md`, addendum
+2026-12-03, Important 2.) CERT21F (job 31411073) printed `CERTIFICATE OK: 379038-bit DEN * (k^2*g^17*r2) = sum of
+359834 terms NUM * m * F_j; line univ, zero [], extra [], degree [21]; sha256 of the file
+c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628`. So A = 2, I = 0, C = 17, D = 21, n = 379038,
+N = 359834. The file is `../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert` (34.1 GB). The referee's check: REFCHK21
+(job 31478324), REFCHECK OK and CERTIFICATE OK; `swarm/M120/REVIEW.md`, addendum 2026-12-03.
+
+The original status, kept for the record: Status on 29 Nov, 21:35: no certificate exists yet. This is not a proof. (Degree 18 is excluded: LUCERT18
 found no universal form there; the models point to degree 21: `result.md`, P2 and P3.) The lane ends tonight, so the
 write-up is prepared in advance. It becomes a proof when one of the cluster jobs LUCERT19, LUCERT20B, CERT21B
 (after LUPROBE21B), UNIVCERT7 or UNIVCERT7B ends with a line
