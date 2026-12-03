@@ -1,4 +1,4 @@
-STATUS 11:58 | now: reading done; building 2-exponent (r,q) face engine (z independent) for (B) | since last: start | next: (B) cells, then (A)
+STATUS 12:38 | now: (B) certificate script (stage 1 all r>0; stage 2 r>1/4) | since last: (r,q) engine works; all (B) strata classified by hand from b_strata_stage{1,2}.txt, matches X75 | next: b_cert.py, then (A)
 
 # M137 notes
 
