@@ -10,3 +10,4 @@
 - 3 Dec 09:40 (orchestrator): at 65521, ST3 (31468470): rab UNIT (494 s, 22.7 GB), kill = ctl (12 each); S1R2 (31468472): rab UNIT (224 s, 20.5 GB). So ST3 and S1R2 are [1] at both primes. ST1, ST2 and the ladder of strata 1, 2 are still running or queued.
 - 3 Dec 09:45 (orchestrator): S2R2 done at both primes: rab UNIT (65537: 101 s, 9.0 GB; 65521: 78 s, 8.6 GB), kill = ctl (26 elements each). Logs rounds/R15/cluster_out/M136_S2R2/.
 - 3 Dec 09:57 (orchestrator): EQX (31470883 st3, 31470884 s1r2) and S2C (31470904 at 65537, 31470905 at 65521) submitted, from a worktree pinned at 81d854e (SUB rows in JOBS.md).
+- 3 Dec 10:08 (orchestrator): EQX st3 (31470883): rab UNIT in 326 s, 24.3 GB (X6_R7 was 358 s, 23.7 GB); kill = ctl (12 each). The s1r2 half is pending.
