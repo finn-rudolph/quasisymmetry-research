@@ -143,3 +143,35 @@ the triangular part): D 38 165,143 columns x 217,841 rows (134 GB bound; PLANE37
 Expected end: `PLANESEQ: PLANE DEGREE D_P` with the gcd/factors of K_D and the `products` line (restrictions of
 h0^a g0^b s0^c kappa^m in K_D), or `PLANESEQ: stopped at D d` (D_P >= d).
 Meaning: the line-to-plane gap D_P - 36 (M120's (ii-a) gap was 3). Measurement only; no route depends on it now.
+
+## 3 Dec 14:30: AFFW and HLPROBE read; HPROBESEQ
+
+- AFFW (31490097): PURE DEGREE D_W = 37 on the plane's generic affine line W (msolve elimination, 49.6 s, 2.97 GB;
+  23 basis elements, 21 at degree 37). Since D_W <= D_P, this confirms **D_P >= 37 by a second engine** (elimination
+  instead of the dense probe): the universal degree is >= 37 either way, and at 37 the universal even block is
+  already 2.5 TB. The dense probes give D_P >= 38.
+- HLPROBE (31491651): **line degree 30** on the h0 = 0 core's line (g0, s0) = x (5, 7); K_30 = t^14 k^6 (t^2, k^2)^5
+  (six monomials t^14 k^16 .. t^24 k^6; no form with kappa power < 6 at 30). So D_H >= 30 (if the line is generic;
+  HLINE23 checks a second line). At 30 the h0 core's even block is 190,189 columns x 286,350 rows: (H) is open and
+  measurable.
+
+### HPROBESEQ (priority 1: decides (H))
+
+Resources: 32 cores, 1000G, 48 h. The driver with `REQ=HPROBESEQ` (job.sh at or after this commit).
+What: the dense probe on the whole h0 = 0 core (two parameters t = g0, u = s0: its plane is its universal problem),
+even kappa block, D = 30, 31, .., stopping at the first K_D != 0 or when the next block exceeds the job's memory less
+88 GB. A restart skips degrees already done. Sizes of the even block (exact counts; the dense block is smaller by the
+triangular part, about 10 %): D 30 190,189 columns x 286,350 rows (1.2e8 nonzeros; dense about 0.17 TB at 32 bits),
+31 241,805 x 388,502 (about 0.3 TB), 32 306,109 x 523,326 (about 0.5 TB), 33 385,882 x 700,367 (about 0.9 TB);
+34 (about 1.5 TB) will not fit. Time: PLANE37's 155 k x 125 k block took 7 min on 32 cores; expect about 25 min at
+30, 1 h at 31, 3 h at 32, 6 h at 33, plus 10-30 min of Python per degree.
+Expected end: `HPROBESEQ: PURE DEGREE D_H = D` followed by the log's `RESULT` line, whose list `pure monomials in
+I_D: ..` are exactly the certificate targets g0^a s0^b kappa^m (none listed = only non-monomial forms), the gcd and
+factors of K_D; or `HPROBESEQ: stopped at D d` (D_H >= d).
+- D_H <= 33 with a monomial in K_D: **(H) is a go**: an exact certificate on h0 = 0 at that degree (LU of the rank
+  part; the plane's rank was 40 % of the columns at D 37), the next job.
+- No form up to 33: D_H >= 34, and (H) is beyond the probe as built (a rank-aware probe would be needed).
+
+Also, if convenient: please copy AFFW's small result file `../out/M138/AFFW/AFFW/core_plane_W1.3.4.m2.5.2_e5_drl0.json`
+(the elimination ideal with coefficients) into `rounds/R15/cluster_out/M138_AFFW/`: its degree-17 saturation gives
+the multiplicities of the bad lines h0, g0, s0 = 0 on the plane.
