@@ -9,6 +9,8 @@ every lane answers "if it succeeds, where could a counterexample still live?").
 - **M135 RUNNING** (Opus xhigh Agent, cores 0-3, 4 GB, 4 h from 2 Dec 20:10; agent ID in `swarm/.state/M135.agent`):
   CERT21D's lifting diagnosis and the beta = 1 route (the user; no brief writer, `swarm/M135/BRIEF.md`). It may return
   "QUESTION: ..." (answer, then resume it by SendMessage) or "PAUSED: waiting for ..." (cluster). When it ends: a referee.
+  Direct ssh to the cluster (the user, 20:13) with limits (its INBOX.md): its own M135- jobs, recorded in its
+  cluster/README.md; add their JOBS.md rows from there.
 - **M132 not running.** M132 is PAUSED (1 h 53 of 4 h used, 2 h 07 left; cores 4-7). Its notes have
   "RESUME HERE"; its INBOX has every cluster answer so far. Plan (proposed to the user): resume it when its census
   jobs are in, as an Opus xhigh Agent with the standard lane prompt ("You are lane M132 ... Read rules/LANE.md.
@@ -60,5 +62,5 @@ every lane answers "if it succeeds, where could a counterexample still live?").
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M135, X75. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
+- Next free IDs: M136, X75. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint).
