@@ -36,10 +36,7 @@ every lane answers "if it succeeds, where could a counterexample still live?").
     needs about 5 h; expect [1]);
   - held: R3, R4. The orchestrator's view: do not submit (R3 would not fit 380G; level 4 is overtaken by (R5)).
     Any new census survivor: test it at level 5 first (`swarm/M132/review/` engines, minutes).
-- **CERT21D TIMED OUT** (31130767, 12-02 19:57; OUT row in JOBS.md): no certificate; checkpoint at 1000 lifting steps
-  of the estimated 20000-35000; 255 s per step in the last start (26 s in the first job; estimate 1.5-3 s); about one
-  of 32 cores busy. Not resubmittable as is. The user (20:08): M135 diagnoses the lifting and tries the beta = 1 route. Its files
-  on the cluster (LU 195 GB, checkpoint) stay until decided.
+- CERT21D timed out (19:57, no certificate); continued as CERT21F (above).
 - **Watcher:** a background task of this session (started 20:08); restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
