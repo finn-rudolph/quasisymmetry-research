@@ -4,7 +4,7 @@ Last updated 2026-12-02 00:48 by the orchestrator (swarm/ORCH/open_round.sh)
 
 Last merge commit: `ed996540441be944d647aabfa5cb38c766cdc27e` (2026-12-01 22:33, "[ORCH] round 13 closed (rounds 12 and 13): graph merge of 20 reviews and M117's list (248 -> 392 facts; (N) 2f15dd88, (N...").
 
-Status: opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after the strategy panel `strategy/`): the four panel lanes as astra lanes X67-X70 (briefs by one brief writer; the first three at max effort); Job S as a detector (one point).
+Status: CLOSING since 2 Dec 20:20 (the user): graph merge and record running. Opened 2 Dec 00:48 after round 13's close. Aim (the user, 2 Dec, after the strategy panel `strategy/`): the four panel lanes as astra lanes X67-X70 (briefs by one brief writer; the first three at max effort); Job S as a detector (one point).
 
 ## Open items carried over
 

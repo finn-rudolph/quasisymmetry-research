@@ -6,6 +6,11 @@ every lane answers "if it succeeds, where could a counterexample still live?").
 
 ## Now (2 Dec 20:10; new session from 19:15)
 
+- **R14 CLOSING** (the user, 2 Dec ~20:20): graph merge (Opus xhigh, cores 8-11, agent ae8024e74fff0d30a) and record
+  (Opus xhigh, cores 12-15, agent a913c4790c3d4d53b) side by side, last merge ed99654; extra inputs named: M128
+  REVIEW_JOBS, review_R14_composed_claim, M123 CONES addendum (88a1b9d). Next: the record's referee (rules/close/
+  RECORD_REFEREE.md), then the drafter (SendMessage to the record agent) applies corrections; review diffs, facts
+  check, commit, push; `swarm/ORCH/open_round.sh 15`; restart the watcher. M132 (paused) and M135 carry into R15.
 - **M135 RUNNING** (Opus xhigh Agent, cores 0-3, 4 GB, 4 h from 2 Dec 20:10; agent ID in `swarm/.state/M135.agent`):
   CERT21D's lifting diagnosis and the beta = 1 route (the user; no brief writer, `swarm/M135/BRIEF.md`). It may return
   "QUESTION: ..." (answer, then resume it by SendMessage) or "PAUSED: waiting for ..." (cluster). When it ends: a referee.
