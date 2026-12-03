@@ -6,7 +6,6 @@ possible C=0 is divided only at a certified characteristic-zero valuation.
 """
 import argparse
 from collections import defaultdict
-from itertools import combinations
 from random import Random
 import numpy as np
 from scipy.optimize import linear_sum_assignment

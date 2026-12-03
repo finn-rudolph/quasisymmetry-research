@@ -2,7 +2,8 @@
 
 For a universal full-column certificate, extract support over Q before evaluating
 the parameter coordinates. Rows are weight-bounded multiples of the equations.
-When the columns span every occurring monomial, the constant is in the ideal.
+Full column rank, or reaching the augmented structural rank bound after adding
+the constant row, puts the constant in the ideal over the parameter field.
 """
 from collections import defaultdict
 import argparse

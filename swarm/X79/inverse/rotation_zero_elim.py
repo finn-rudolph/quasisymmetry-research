@@ -27,7 +27,7 @@ def determinant(matrix):
     return sign*a[-1][-1]
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--p',type=int,default=0);ap.add_argument('--count',type=int,default=12);ap.add_argument('--rows-only',action='store_true');ap.add_argument('--stop-degree',type=int,default=0);ap.add_argument('--n',type=int,default=9);args=ap.parse_args();p=args.p
+    ap=argparse.ArgumentParser();ap.add_argument('--p',type=int,default=0);ap.add_argument('--count',type=int,default=12);ap.add_argument('--rows-only',action='store_true');ap.add_argument('--n',type=int,default=9);args=ap.parse_args();p=args.p
     _,fs,_=build(args.n,p,'nonzero');ctx=nmod_mpoly_ctx.get(('g','t'),p) if p else fmpq_mpoly_ctx.get(('g','t'));g,t=ctx.gens()
     if args.rows_only:
         for f in fs[:3]:print(f.factor())
