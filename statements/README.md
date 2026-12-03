@@ -1,4 +1,4 @@
-Last updated 2026-12-01 by the brief writer of X59 (Claude Opus 5.5)
+Last updated 2026-12-03 by the writer of KNOWN_THEOREMS.md (Claude Opus 5.5)
 
 # statements/
 
@@ -27,3 +27,7 @@ The statements:
   M126's system reduced to one conservation law and one complex ODE (E2, E3 are consequences). No graph fact yet.
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
+
+`KNOWN_THEOREMS.md` (not a statement, no dictionary): the known theorems and main open questions in plain terms, each
+with its evidence and graph id, for the briefs of bare-question exploration lanes (X72's referee; the user); dated in
+its first line; update it when the graph changes.

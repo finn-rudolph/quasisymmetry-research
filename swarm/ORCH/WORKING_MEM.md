@@ -24,8 +24,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   constant; X65 open question 4) is a proposal for the user.
 - **X77 RUNNING** from 09:55 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 4-7, 3 GB): X76's bundle form, widened by
   the user; the brief writer's first test is unrefereed (item 3 to be rederived by the referee).
-- **Known-theorems list** (the user, 09:55): an Opus agent writes `statements/KNOWN_THEOREMS.md` (one page, for the briefs
-  of bare-question exploration lanes; X72's and X76's referees), cores 16-19, 1 GB. Read it critically, commit.
+- **Known-theorems list** written and committed (`statements/KNOWN_THEOREMS.md`, 3 Dec 10:05; 176 lines, 86 graph ids
+  checked). Attach it to the briefs of bare-question exploration lanes. Update it after each graph merge (proposed to
+  the user for rules/close/). Its X76 entry needs a graph id after the merge.
 - **Memory shares:** X75 3, M136 3, X77 (brief writer, then lane) 3 = 9 GB.
 - **C53t, C61t reruns** (24 h each): 31463542 (C53t, 13 slices left), 31463544 (C61t 0-31); 31467305, 31467306 (C61t
   32-63, 96-127; resubmitted 08:58 after an instant failure on node2629, now excluded by hand). Expected C53t exactly
