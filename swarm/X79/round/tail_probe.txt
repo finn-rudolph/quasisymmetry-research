@@ -1,0 +1,4 @@
+{"case": "solovev2", "prime": 40009, "stage": 9, "tail_dims": [58, 52, 45, 41, 37, 33, 29, 25, 16], "graded_dims": [6, 7, 4, 4, 4, 4, 4, 9, 16]}
+{"case": "solovev4", "prime": 40009, "stage": 9, "tail_dims": [60, 54, 47, 43, 39, 35, 31, 25, 16], "graded_dims": [6, 7, 4, 4, 4, 4, 6, 9, 16]}
+{"case": "random True", "prime": 40009, "stage": 9, "tail_dims": [60, 54, 47, 43, 39, 35, 31, 25, 16], "graded_dims": [6, 7, 4, 4, 4, 4, 6, 9, 16]}
+{"case": "random False", "prime": 40009, "stage": 9, "tail_dims": [58, 52, 45, 41, 37, 33, 29, 25, 16], "graded_dims": [6, 7, 4, 4, 4, 4, 4, 9, 16]}

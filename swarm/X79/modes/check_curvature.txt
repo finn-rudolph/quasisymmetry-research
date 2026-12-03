@@ -1,0 +1,2 @@
+first curvature Matrix([[0, 0], [8*H, -4*A + 4*D]])
+round second curvature Matrix([[0, 0], [-2, 0]])

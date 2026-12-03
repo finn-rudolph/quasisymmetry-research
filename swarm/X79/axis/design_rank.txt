@@ -1,0 +1,7 @@
+{"L": 9, "prime": 40009, "rank": 672, "nullity": 59, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40008, "dFxdG": [0, 40001, 0]}
+{"L": 10, "prime": 40009, "rank": 900, "nullity": 64, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40008, "dFxdG": [0, 40001, 0]}
+{"L": 11, "prime": 40009, "rank": 1174, "nullity": 68, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40008, "dFxdG": [0, 40001, 0]}
+{"L": 9, "prime": 40031, "rank": 672, "nullity": 59, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40030, "dFxdG": [0, 40023, 0]}
+{"L": 10, "prime": 40031, "rank": 900, "nullity": 64, "regular_nullity": 63, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40030, "dFxdG": [0, 40023, 0]}
+{"L": 11, "prime": 40031, "rank": 1174, "nullity": 68, "regular_nullity": 68, "residual_max": 0, "G": 0, "gradp0": [0, 0, 0], "C0": 40030, "dFxdG": [0, 40023, 0]}
+PASS

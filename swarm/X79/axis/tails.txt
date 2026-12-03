@@ -1,0 +1,29 @@
+{"case": "generic", "L": 6, "null_by_order": [28, 25, 20, 16, 14, 9]}
+{"case": "round", "L": 6, "null_by_order": [28, 25, 20, 17, 14, 9]}
+{"case": "Solovev_c2", "L": 6, "null_by_order": [28, 25, 20, 16, 14, 9]}
+{"case": "Solovev_c4", "L": 6, "null_by_order": [28, 25, 20, 17, 14, 9]}
+{"case": "generic", "L": 7, "null_by_order": [28, 25, 20, 16, 15, 15, 10]}
+{"case": "round", "L": 7, "null_by_order": [28, 25, 20, 17, 17, 15, 10]}
+{"case": "Solovev_c2", "L": 7, "null_by_order": [28, 25, 20, 16, 15, 15, 10]}
+{"case": "Solovev_c4", "L": 7, "null_by_order": [28, 25, 20, 17, 17, 15, 10]}
+{"case": "generic", "L": 8, "null_by_order": [24, 21, 16, 16, 16, 16, 16, 11]}
+{"case": "round", "L": 8, "null_by_order": [24, 21, 18, 18, 18, 18, 16, 11]}
+{"case": "Solovev_c2", "L": 8, "null_by_order": [25, 22, 18, 16, 16, 16, 16, 11]}
+{"case": "Solovev_c4", "L": 8, "null_by_order": [26, 23, 19, 18, 18, 18, 16, 11]}
+{"case": "generic", "L": 9, "null_by_order": [23, 20, 17, 17, 17, 17, 17, 17, 12]}
+{"case": "round", "L": 9, "null_by_order": [25, 22, 19, 19, 19, 19, 19, 17, 12]}
+{"case": "Solovev_c2", "L": 9, "null_by_order": [23, 20, 17, 17, 17, 17, 17, 17, 12]}
+{"case": "Solovev_c4", "L": 9, "null_by_order": [25, 22, 19, 19, 19, 19, 19, 17, 12]}
+{"case": "generic", "L": 10, "null_by_order": [24, 21, 18, 18, 18, 18, 18, 18, 18, 13]}
+{"case": "round", "L": 10, "null_by_order": [26, 23, 20, 20, 20, 20, 20, 20, 18, 13]}
+{"case": "Solovev_c2", "L": 10, "null_by_order": [24, 21, 18, 18, 18, 18, 18, 18, 18, 13]}
+{"case": "Solovev_c4", "L": 10, "null_by_order": [26, 23, 20, 20, 20, 20, 20, 20, 18, 13]}
+{"case": "generic", "L": 11, "null_by_order": [25, 22, 19, 19, 19, 19, 19, 19, 19, 19, 14]}
+{"case": "round", "L": 11, "null_by_order": [27, 24, 21, 21, 21, 21, 21, 21, 21, 19, 14]}
+{"case": "Solovev_c2", "L": 11, "null_by_order": [25, 22, 19, 19, 19, 19, 19, 19, 19, 19, 14]}
+{"case": "Solovev_c4", "L": 11, "null_by_order": [27, 24, 21, 21, 21, 21, 21, 21, 21, 19, 14]}
+{"case": "generic", "L": 13, "null_by_order": [27, 24, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 16]}
+{"case": "round", "L": 13, "null_by_order": [29, 26, 23, 23, 23, 23, 23, 23, 23, 23, 23, 21, 16]}
+{"case": "Solovev_c2", "L": 13, "null_by_order": [27, 24, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 16]}
+{"case": "Solovev_c4", "L": 13, "null_by_order": [29, 26, 23, 23, 23, 23, 23, 23, 23, 23, 23, 21, 16]}
+PASS

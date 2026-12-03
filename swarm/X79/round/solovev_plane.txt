@@ -1,0 +1,10 @@
+pivots 100 rows 380 entries 3162 time 0.1
+pivots 200 rows 280 entries 2693 time 0.19
+pivots 300 rows 180 entries 2323 time 0.27
+pivots 400 rows 80 entries 1236 time 0.34
+pivots 465 rows 15 entries 63 time 0.37
+residual 15 9 target 7
+minor 0 terms 667 degree (49, 43) factors [(126, (20, 18), 1), (240, (29, 25), 1)]
+minor 1 terms 639 degree (48, 41) factors [(134, (21, 18), 1), (212, (27, 23), 1)]
+minor 2 terms 922 degree (58, 50) factors [(205, (26, 23), 1), (286, (32, 27), 1)]
+minor 3 terms 798 degree (54, 46) factors [(23, (9, 6), 1), (129, (20, 18), 1), (188, (25, 22), 1)]

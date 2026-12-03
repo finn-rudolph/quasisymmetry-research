@@ -1,0 +1,8 @@
+{"m": 2, "residuals": [], "sec": 0.001}
+{"m": 3, "residuals": [], "sec": 0.001}
+{"m": 4, "residuals": [], "sec": 0.002}
+{"m": 5, "residuals": [], "sec": 0.005}
+{"m": 6, "residuals": [], "sec": 0.013}
+{"m": 7, "residuals": [], "sec": 0.055}
+{"m": 8, "residuals": [{"y": 7, "terms": 1229, "degrees": [5, 5, 3, 3, 2, 1, 13, 7], "total": 20, "ell_shift": -2}], "sec": 0.276}
+PASS

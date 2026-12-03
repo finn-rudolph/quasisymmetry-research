@@ -1,0 +1,4 @@
+{"L": 9, "arithmetic": "Q", "shape": [120, 135], "rank": 111, "J_nullity": 59}
+{"L": 10, "arithmetic": "Q", "shape": [165, 165], "rank": 140, "J_nullity": 64}
+{"L": 11, "arithmetic": "Q", "shape": [220, 198], "rank": 173, "J_nullity": 68}
+PASS
