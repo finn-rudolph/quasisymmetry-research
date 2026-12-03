@@ -16,7 +16,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M137 ENDED** 12:38 (50 min): (A), (B) and (C) recomputed exactly, no disagreement with X73/X75, sharper in places
   (unrefereed). Referee running (Opus, cores 0-3, 3 GB). If ACCEPTED: X75's algebraic (R5) and the whole of
   [58f63063] can become ACCEPTED at the merge.
-- **X78 RUNNING** from 12:00 (4 h; Astra ultra, codex_lane.sh, cores 12-15, 3 GB): (T) at level 5, or at levels <= 6 ((R6) suffices for (N), but leaves (R5) open in the transcendental case; told the user). Brief writer's first test: level 6 adds a first-order condition Psi (mod p, unrefereed); rows by `swarm/X78/brief/export_L6.py` (2 min), usable by M136 for its level-6 test.
+- **X78 STOPPED** 12:56 after 56 min (partial; 3 h 04 of its 4 h left): threefolds dominate (t, c, d) with degree <= 17;
+  zero-sum family excluded; (T) open at levels 5-6, a c' = d' = 1/8 residue configuration survives the leading
+  equations (unrefereed). Referee running (Opus, cores 12-15, asked what a continuation can build on); then decide on
+  a continuation (no brief writer; same ID, after the referee: HOWTO Agents).
 - **M138 RUNNING** from 12:41 (4 h, cluster pauses not counted; Opus xhigh Agent, cores 4-7, 2 GB): X69's plane probe (P),
   widened by the brief writer to the h0 = 0 core (H); a go needs both. Early cluster requests: dense plane probe at
   D = 36, 37 (51-76 GB per parity), the generic affine line by elimination, lines of the h0 = 0 core.
