@@ -127,3 +127,16 @@ the same lists are worth using for strata 1 and 2 at the top.
 mkdir -p ../out/M136/EQX && sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M136eqx_st3 -o ../out/M136/EQX/slurm_st3.out swarm/ORCH/cluster/shell_job.sbatch M136 "KX=8 NM=9 TMO=40000 bash swarm/M136/cluster/strat.sh S3 65537 ../out/M136/EQX/st3"
 sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M136eqx_s1r2 -o ../out/M136/EQX/slurm_s1r2.out swarm/ORCH/cluster/shell_job.sbatch M136 "KX=8 NM=9 TMO=40000 bash swarm/M136/cluster/strat.sh S1p2 65537 ../out/M136/EQX/s1r2"
 ```
+
+# 3 Dec 10:00: S2C, the coordinate slices of stratum 2 (no positive-dimensional component), two primes
+
+If ST2 (stratum 2 at the top, 7 unknowns) stays out of reach, this is the next-best statement for stratum 2. For each
+of its 7 unknowns x (gam, bet, rho, hFF, omF, lFF, lGG) the slice x := a random value (sparse inputs, 6 unknowns each,
+7 targets run one after the other in one job). A positive-dimensional component C of V5 in stratum 2 has some
+coordinate non-constant on C, so a random value of it meets C (outside finitely many values). [1] on all 7 slices
+at both primes: every non-Killing point of V5 in stratum 2 is an isolated point of V5 (CLAIM). Expected cost per
+slice: between S2R2 (9 GB) and ST3 (24 GB).
+
+```bash
+mkdir -p ../out/M136/S2C && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136s2c_$P -o ../out/M136/S2C/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "TMO=20000 bash swarm/M136/cluster/strat.sh S2c $P ../out/M136/S2C/p$P"; done
+```
