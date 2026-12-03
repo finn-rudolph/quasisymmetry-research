@@ -1,0 +1,17 @@
+C3 0 -(L**2 - 4*L*X*omF + 13*L*X + 6*X**2*omF - 20*X**2 + 2*omF - 10)/2
+L4_W11 0 2*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+W30 -1 (12*L*lFG + 12*L*omF*omG + 11*L*omG - 48*X*lFG*omF + 300*X*lFG - 48*X*omF**2*omG + 396*X*omF*omG - 600*X*omG)/2
+W31 1 -2*(L*lGG + L*omG**2 + 12*X*lFG*omG + 8*X*lGG*omF - 16*X*lGG + 4*X*mFGG + 12*X*omF*omG**2 - 24*X*omG**2)
+H30 1 -(16*L**2 - 54*L*X*omF + 173*L*X - 12*X**2*omF**2 + 174*X**2*omF - 444*X**2 + 12*omF**2 - 82*omF + 102)/3
+H31 3 L**2*omG - 4*L*X*lFG - 12*L*X*omF*omG + 36*L*X*omG + 8*X**2*lFG + 20*X**2*omF*omG - 56*X**2*omG + 4*omF*omG - 20*omG
+H32 3 (L*X - X**2 - 1)*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)
+H33 3 -(L - 2*X)*(L*omG + 4*X*lFG + 4*X*omF*omG - 8*X*omG)/3
+H40 0 -(6*L**2*omF + 185*L**2 - 48*L*X*omF**2 - 256*L*X*omF + 1287*L*X + 96*X**2*omF**3 - 1272*X**2*omF**2 + 6450*X**2*omF - 10860*X**2 + 184*omF**2 - 1442*omF + 2370)/12
+H41 2 (12*L**2*lFG + 12*L**2*omF*omG + 35*L**2*omG - 48*L*X*lFG*omF - 24*L*X*lFG - 48*L*X*omF**2*omG - 384*L*X*omF*omG + 1663*L*X*omG - 240*X**2*lFG*omF + 1404*X**2*lFG - 336*X**2*omF**2*omG + 3276*X**2*omF*omG - 6360*X**2*omG + 96*lFG*omF - 480*lFG + 192*omF**2*omG - 1328*omF*omG + 1776*omG)/12
+H42 2 (24*L**2*X*lFG + 24*L**2*X*omF*omG + 2*L**2*X*omG - 96*L*X**2*lFG*omF + 496*L*X**2*lFG - 96*L*X**2*omF**2*omG + 688*L*X**2*omF*omG - 1042*L*X**2*omG - 36*L*lFG - 52*L*omF*omG + 95*L*omG + 96*X**3*lFG*omF - 520*X**3*lFG + 96*X**3*omF**2*omG - 712*X**3*omF*omG + 1040*X**3*omG + 80*X*lFG*omF - 388*X*lFG + 80*X*omF**2*omG - 548*X*omF*omG + 776*X*omG)/8
+H43 2 -(12*L**2*lFG + 12*L**2*omF*omG - 5*L**2*omG - 48*L*X*lFG*omF + 224*L*X*lFG - 48*L*X*omF**2*omG + 312*L*X*omF*omG - 451*L*X*omG + 16*X**2*lFG*omF - 172*X**2*lFG + 16*X**2*omF**2*omG - 204*X**2*omF*omG + 344*X**2*omG)/12
+H44 2 (12*L*lFG - 4*L*omF*omG + 43*L*omG - 112*X*lFG*omF + 428*X*lFG - 112*X*omF**2*omG + 652*X*omF*omG - 856*X*omG)/16
+basis
+-(12617922658176*L*omF**8 - 419379350724672*L*omF**7 + 6064110979541016*L*omF**6 - 49835438128708716*L*omF**5 + 254630436263424619*L*omF**4 - 828408972932623586*L*omF**3 + 1676087018322573162*L*omF**2 - 1928404320452240922*L*omF + 966080971561259528*L - 84611412840*X)/84611412840
+(5432211599*L**2 - 717792768000*omF**8 + 24701523673344*omF**7 - 370188959588544*omF**6 + 3155855507250720*omF**5 - 16739582508901672*omF**4 + 56574068441480340*omF**3 - 118970463447572676*omF**2 + 142327916596104776*omF - 74162068541007360)/5432211599
+(3168*omF**9 - 117816*omF**8 + 1938768*omF**7 - 18531903*omF**6 + 113408212*omF**5 - 460834598*omF**4 + 1243559496*omF**3 - 2149088496*omF**2 + 2158470224*omF - 960007740)/3168

@@ -1,0 +1,13 @@
+hFFF=hFFFF=0, including the endpoint
+strictly r>1/4, W 4*(lFF + omF**2 - 6*omF + 12)
+strictly r>1/4, P 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+fixed {'lFF': -omF^2 + 6*omF - 12, 'mFFF': 2*omF^3 - 18*omF^2 + 54*omF - 48, 'hFFF': 0, 'hFFFF': 0}
+open interval equations
+-(R**2*r - 4*R*omF*r + 16*R*r - 3*R + 6*omF - 20)/2
+-(19*R**2*r - 3*R**2 - 60*R*omF*r + 6*R*omF + 240*R*r - 67*R - 12*omF**2 + 174*omF - 444)/24
+-(6*R**2*omF + 279*R**2*r - 94*R**2 - 48*R*omF**2 - 732*R*omF*r + 476*R*omF + 2928*R*r - 1641*R + 96*omF**3 - 1272*omF**2 + 6450*omF - 10860)/192
+univariate in r (2*r - 1)*(10368*r**5 - 25568*r**4 + 27624*r**3 - 16494*r**2 + 5346*r - 729)/20736
+rational roots {1/2: 1}
+r=1/2 residue basis GroebnerBasis([R - 2, omF - 4], R, omF, domain='QQ', order='lex')
+r>1 C 0
+r>1 H 1/3

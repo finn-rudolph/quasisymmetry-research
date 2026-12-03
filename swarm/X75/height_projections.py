@@ -8,6 +8,8 @@ from functools import lru_cache
 from fractions import Fraction
 from itertools import permutations
 from pathlib import Path
+import argparse
+import json
 import sys
 
 from flint import fmpq_mpoly_ctx
@@ -15,6 +17,7 @@ from flint import fmpq_mpoly_ctx
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'X64' / 'lane'))
 from universal_r4 import universal
+from r4_mod import Model, ROOT
 
 
 MOVING = (1, 4, 5)
@@ -168,5 +171,101 @@ def main():
     assert at_point_top(rows[0][2],point)==0 and value
 
 
+def projective(prime, n, first):
+    """Homogenize velocity fibers before specializing the state scaling."""
+    sys.path.insert(0,str(HERE.parents[1]))
+    from qslib import singular
+    data=json.loads((ROOT/'r4_exact.json').read_text())
+    fast = {'g0':1,'gb0':1,'Q1':1,'Qb1':1,'J':2}
+    for field,bound in [('Q2',2),('Qb2',2),('ImQQ3',3),('Xi',4)]:
+        assert max(sum(e*fast.get(k,0) for k,e in mon) for num,den,mon in data[field])<=bound
+    m=Model(p=prime,delta=1)
+    def highest(p,bound):
+        weight=lambda e:sum(e)+e[-1]
+        assert max(weight(e) for e,c in p.terms()) == bound
+        return m.ctx.from_dict({e:c for e,c in p.terms() if weight(e)==bound})
+    m.field = [highest(p,sum(m.M)+2+int(i==6)) for i,p in enumerate(m.field)]
+    m.logfield = {i:m.field[i]//m.ctx.gen(i) for i in m.logfield}
+    f=highest(m.num0,8+sum(m.den0))
+    den=m.den0
+    pol=[]
+    names=('a','u','v','z','h')
+    from flint import nmod_mpoly_ctx
+    out=nmod_mpoly_ctx.get(names,modulus=prime)
+    for j in range(n+1):
+        co={}
+        for e,c in f.terms():
+            t,a,cc,d,u,v,z=e
+            spatial=a+u+v+2*z
+            assert spatial<=4+j
+            key=(a,u,v,2*z,4+j-spatial)
+            co[key]=co.get(key,0)+int(c)*pow(3,cc,prime)*pow(5,d,prime)
+        pol.append(out.from_dict({e:c%prime for e,c in co.items()}))
+        if j<n:f,den=m.prolong(f,den)
+    pol=pol[first:]
+    print('projective velocity family; p',prime,'orders',first,'to',n,'lengths',list(map(len,pol)),flush=True)
+    # All coefficients are over Z[1/D], reduced modulo the indicated prime.
+    # h=0 slices record directions at infinity separately.
+    text=singular.ring(prime,names)+'\n'+singular.ideal(pol,variables=names,char=prime)+'\n'
+    text+='ideal G=std(I);\n'+singular.emit('cone','dim(G)')+'\n'
+    text+='ideal Ib=I,h; ideal B=std(Ib);\n'+singular.emit('boundary','dim(B)')+'\n'
+    text+='ideal Ia=I,h-1; ideal A=std(Ia);\n'+singular.emit('affine','dim(A)')+'\n'
+    text+='LIB "primdec.lib"; ideal R=radical(Ib);\n'+singular.emit('boundary_radical','R')+'\n'
+    plane='a+2*u+v+3*z-7*h'
+    text+='ideal Sl=I,'+plane+',u-1; ideal Gl=std(Sl);\n'+singular.emit('slice_length','vdim(Gl)')+'\n'
+    text+='ideal Sb=Sl,h; ideal Gb=std(Sb);\n'+singular.emit('slice_boundary_length','vdim(Gb)')+'\n'
+    text+='ideal Su=I,'+plane+',u; ideal Gu=std(Su);\n'+singular.emit('u_zero_cone_dimension','dim(Gu)')+'\n'
+    result=singular.run(text,timeout=240,max_rss_gb=2)
+    print(result.summary(),flush=True)
+    if not result.ok:
+        print(result.error_lines[:3],flush=True);raise SystemExit(3)
+    print('cone, boundary cone, affine dimensions',result.values,flush=True)
+    assert int(result.values['boundary'])<=int(result.values['cone'])
+
+
+def velocity_boundary():
+    """Full velocity-principal field and output through first order in a."""
+    import sympy as sp
+    t,c,d,a,u,v,j=sp.symbols('t c d a u v j',nonzero=True)
+    data=json.loads((ROOT/'r4_exact.json').read_text())
+    values=dict(K0=1,Kb0=1/t,g0=a,gb0=a/t,Q0=t*c,Qb0=d/t,Q1=t*c*u,Qb1=d*v/t,
+            J=-sp.I*c*d*j,I=sp.I,u0=1,ub0=t,q0=1/(t*c),qb0=t/d)
+    fast={'g0':1,'gb0':1,'Q1':1,'Qb1':1,'J':2}
+    def raw(name,wt):
+        ans=0
+        for num,den,mon in data[name]:
+            if sum(e*fast.get(k,0) for k,e in mon)!=wt:continue
+            if sum(e for k,e in mon if k in ('g0','gb0'))>1:continue
+            ans+=sp.Rational(num,den)*sp.prod(values.get(k,sp.Symbol(k))**e for k,e in mon)
+        return sp.expand(ans)
+    def trunc(f):
+        poly=sp.Poly(f,a)
+        return sp.factor(poly.nth(0))+a*sp.factor(poly.nth(1))
+    q2=raw('Q2',2)/(t*c)
+    qb2=raw('Qb2',2)*t/d
+    xi=trunc(raw('Xi',4))
+    du=trunc(q2-u*u)
+    dv=trunc(qb2-v*v)
+    dj=trunc((v*q2-u*qb2)/2+sp.I*raw('ImQQ3',3)/(c*d)-j*(u+v))
+    for key,expr in [('du',du),('dv',dv),('dj',dj),('Xi',xi)]:print(key,expr,flush=True)
+
+    # a=0 is invariant. Computations modulo a^2 therefore commute with D.
+    field={t:-2*t*a,c:c*u,d:d*v,a:0,u:du,v:dv,j:dj}
+    def D(f):return trunc(sp.expand(sum(f.diff(k)*x for k,x in field.items())))
+    for spin in [u*(u+v),-v*(u+v)]:
+        assert sp.simplify(xi.subs({a:0,j:spin}))==0
+        assert sp.simplify((dj-D(spin)).subs({a:0,j:spin}))==0
+    F=D(xi)
+    print('DXi modulo a² =',F,flush=True)
+
+
 if __name__ == '__main__':
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--projective',type=int,metavar='ORDER')
+    parser.add_argument('--prime',type=int,default=65537)
+    parser.add_argument('--first',type=int,choices=(0,1),default=0)
+    parser.add_argument('--boundary-check',action='store_true')
+    args=parser.parse_args()
+    if args.boundary_check:velocity_boundary()
+    elif args.projective is None:main()
+    else:projective(args.prime,args.projective,args.first)

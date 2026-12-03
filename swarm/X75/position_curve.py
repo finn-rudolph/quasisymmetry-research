@@ -16,9 +16,9 @@ sys.path.insert(0, str(HERE.parent/'X73'))
 from pole_symbols import RESIDUALS, PARAMS, initial
 
 
-def cylinder(rows):
+def cylinder(rows,curve=False):
     """Assume c is algebraic in t, d and both base velocities free on the surface."""
-    names = ('t','ti','c','ci','d','y','w','delta')+tuple(f'c{i}' for i in range(1,9))+tuple(sorted(PARAMS))
+    names = ('t','ti','c','ci','d','y','w','delta')+tuple(f'c{i}' for i in range(1,9))+tuple(sorted(PARAMS))+('d0','dR')
     ring = fmpq_mpoly_ctx.get(names)
     vs = dict(zip(names,ring.gens()))
     t,ti,c,ci,d,y,w,delta = ring.gens()[:8]
@@ -31,6 +31,10 @@ def cylinder(rows):
             e=tuple(e)
             raw[e]=raw.get(e,0)+co
         return ring.from_dict(raw)
+    if curve:
+        d=vs['d0']+vs['dR']*ti
+        w=-vs['dR']*ti*y
+        for i in range(1,9):vs[f'c{i}']=ring.constant(0)
     a=c+d-delta*t*fmpq(1,2)-y*fmpq(1,2)
     ab=a+delta*t
     rot=2*(a-2*c)
@@ -61,15 +65,30 @@ def cylinder(rows):
                     val*=env[key]**e
             total+=val
         return reduce(total)
-    jets(2)
-    c30=row('C3')
-    dw=reduce(-t*ci*c30*fmpq(1,8))
-    print('D(w) degree in w',dw.degrees()[6], 'terms',len(dw),flush=True)
-    jets(2)
-    assert not row('C3')
+    if not curve:
+        jets(2)
+        c30=row('C3')
+        dw=reduce(-t*ci*c30*fmpq(1,8))
+        print('D(w) degree in w',dw.degrees()[6], 'terms',len(dw),flush=True)
+        jets(2)
+        assert not row('C3')
     jets(max(int(v[2:] if v.startswith('Qb') else v[1:]) for name in rows for _,_,mon in RESIDUALS[name] for v,e in mon if v.startswith('Q')))
     for name in rows:
         pol=row(name)
+        if curve:
+            coefs={}
+            for ex,co in pol.terms():
+                key=(ex[0]-ex[1],ex[5]);e=list(ex);e[0]=e[1]=e[5]=0
+                coefs.setdefault(key,{})[tuple(e)]=co
+            for key in sorted(coefs):
+                if len(coefs[key])>70:continue
+                expr=sp.sympify(str(ring.from_dict(coefs[key])).replace('^','**')).subs({'ci':1/sp.Symbol('c')})
+                print(name,'[t^%s y^%s]' % key,sp.factor(expr),flush=True)
+            if name=='C3':
+                assert ring.from_dict(coefs[(1,0)])==-4*vs['c']*vs['d0']*delta**2
+            if name=='L4_W11':
+                assert ring.from_dict(coefs[(-2,2)])==72*vs['c']*vs['dR']**2
+            continue
         degree=pol.degrees()[6]
         for z in range(degree,max(degree-2,-1),-1):
             top={}
@@ -77,6 +96,10 @@ def cylinder(rows):
                 if ex[6]!=z:continue
                 e=list(ex);e[6]=0;top[tuple(e)]=co
             expr=sp.sympify(str(ring.from_dict(top)).replace('^','**')).subs({'ti':1/sp.Symbol('t'),'ci':1/sp.Symbol('c')})
+            if name=='L4_W11' and z in (1,2):
+                cx,c1x,dx=sp.symbols('c c1 d')
+                if z==2:assert sp.expand(expr-64*(cx+2*c1x))==0
+                else:assert sp.expand(expr).coeff(dx,2).subs(c1x,-cx/2).expand()==-392*cx
             if len(top)<200:
                 print(name,'[w^',z,']',sp.factor(expr),flush=True)
             else:
@@ -117,11 +140,25 @@ def main(kind):
     for name,terms in RESIDUALS.items():
         top,n,co,pars=initial(terms,weights,values)
         print(name,top,n,pars,co,flush=True)
+        if kind=='curve' and name in ('C3','L4_W11'):
+            def E(f):return sum(f.diff(seq[i])*seq[i+1] for seq in (cs,ds) for i in range(7))
+            if name=='C3':
+                expected=(8*E(E(c*d))+2*E(c*d)+(1-values['omF']/4)/t)/t
+            else:
+                L=c*E(d)-d*E(c)
+                expected=-4*sp.I*(4*E(E(L))+11*E(L)+7*L)
+            assert sp.expand(co-expected)==0
+        if kind=='surface' and name in ('L4_W11','L4_H03'):
+            if name=='L4_W11':
+                assert sp.expand(co+32*sp.I*(h[1]-h[2])/q**2)==0
+            else:
+                reduced=co.subs({h[2]:h[1],h[3]:h[1]})
+                assert sp.expand(reduced+8*t**2*(h[0]-h[1])*(h[0]-h[1]-1)/(3*q**3))==0
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('kind',choices=('curve','surface','cylinder'))
+    p=argparse.ArgumentParser();p.add_argument('kind',choices=('curve','surface','cylinder','affine'))
     p.add_argument('rows',nargs='*',default=['L4_W11'])
     opts=p.parse_args()
-    if opts.kind=='cylinder': cylinder(opts.rows or ['L4_W11'])
+    if opts.kind in ('cylinder','affine'):cylinder(opts.rows or ['L4_W11'],opts.kind=='affine')
     else:main(opts.kind)

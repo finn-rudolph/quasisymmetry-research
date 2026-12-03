@@ -1,0 +1,4 @@
+C valuation 2 base 0 variation -X*(2*A + B*lam - B)/2
+H valuation 2 base 0 variation -X*(34*A + 19*B*lam - 17*B)/24
+J valuation 2 base 0 variation -X*(454*A + 279*B*lam - 227*B)/192
+W valuation 1 base 0 variation -2*omG*(2*A - B)

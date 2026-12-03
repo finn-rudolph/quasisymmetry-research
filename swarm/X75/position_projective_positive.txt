@@ -1,0 +1,3 @@
+projective velocity family; p 65537 orders 1 to 7 lengths [75, 123, 191, 281, 400, 551, 742]
+OK; script sha256 7c4879eaf768b11b; Singular 4.4.1 /usr/bin/Singular; 3.5 s; peak 0.07 GB
+cone, boundary cone, affine dimensions {'cone': '2', 'boundary': '2', 'affine': '-1', 'boundary_radical': 'h,a*z,a*v,a*u,u^4*v+3*u^3*v^2+3*u^2*v^3+u*v^4+256*u^3*z^2+256*u^2*v*z^2-256*u*v^2*z^2-256*v^3*z^2+u*z^4+v*z^4', 'slice_length': '10', 'slice_boundary_length': '10', 'u_zero_cone_dimension': '0'}

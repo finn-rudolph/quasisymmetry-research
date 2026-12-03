@@ -40,6 +40,70 @@ The specialization \(B|_{A=0}\) is nonzero on the irreducible \(H=0\) divisor fo
 
 The height theorem gives the reverse dimension bound for every nonempty component of the three-equation locus on the smooth sevenfold. Finally restrict to the cubic guard and map \(Y_3\) to \((\Xi_4,M,L)\). Every level-five orbit of closure dimension \(r\) gives a fiber of dimension at least \(r\). Stratification by fiber dimension gives the upper-value bounds. The proof neither requires that such fibers exist nor asserts that every positive-dimensional fiber carries a solution.
 
+## How many independent Frenet positions must vary
+
+**Theorem.** Let \(S\) be the closure of a level-five orbit of nonconstant curvature on the chart, and \(B\) the closure of its projection to the three positions \((t,c,d)\). If \(\dim S\ge2\), then \(\dim B\ge2\). If \(\dim S=4\), then \(B\) is the full three-dimensional position torus. The exclusions in this argument already hold on a level-four orbit with nonconstant curvature. The computations use the unreduced C3 and level-four rows. [Velocity-face certificate](position_curve.py)
+
+Indeed \(y=Dt/t\) and the position velocities obey
+
+\[
+ a=c+d-\delta t/2-y/2,\quad u=Dc/c-\delta t-2(c-d),\quad v=Dd/d+\delta t+2(c-d).
+\]
+
+Thus \((a,u,v)\) and the three position velocities are invertible affine functions of each other over the position field. On \(S\), \(\Xi_4=h_{FFF}\) is quadratic in \(\eta\) with nowhere-vanishing top coefficient by [M126, Prop. 7.1](../M126/lane/result.md). So \(\eta\) is algebraic over the positions and velocities. At a general point of \(B\) the velocities belong to its tangent space because \(D\) preserves the ideal of \(S\). Hence \(\dim S\le2\dim B\), with equality implying a Zariski-dense set of velocities in the full tangent bundle of \(B\). We work over the function field of the smooth locus, so ramification or singular fibers of the position projection do not affect these conclusions.
+
+### A position curve cannot carry a surface of orbits
+
+Suppose \(\dim B=1,\ \dim S=2\). Its function field \(K\) is algebraic over \(\mathbb C(t)\) because \(t\) varies. Set \(E=t\,d/dt\) on \(K\). Then \(y\) is transcendental over \(K\) and \(Df=yEf\) for \(f\in K\). Level two gives \(Da=h_F-a^2-2\delta t c\). Substituting the expression for \(a\) above gives \(Dy=y^2/2+O(y)\) as a polynomial in \(y\). In the section \(K_0=1,\bar K_0=1/t\) the top terms of the Bishop quadrupole jets are \(t y^j C_j,\ t^{-1}y^j D_j\), where \(C_0=c,D_0=d\) and \(C_{j+1}=(E+j/2)C_j\), and likewise for \(D_j\). Indeed the frame twists \(\pm 2(a-2c)\) cancel the derivatives of \(t^{\pm1}\) at top degree.
+
+Every coefficient of every residual polynomial in \(y\) vanishes. Put \(q=cd,\ L=cEd-dEc\). The highest coefficients of \(\mathcal C_3,W_{11}/i\) respectively give
+
+\[
+ (8E^2+2E)q=(\omega_F-4)/(4t),\qquad(4E^2+11E+7)L=0.
+\]
+
+For the \(H_{03}\) coefficient of \(y^4\), omit the nonzero factor \(-t^2/6\) and use \(c_j=E^j c,d_j=E^j d\). It gives
+
+\[
+ P=21c_1d+26c_1d_1+8c_1d_2+47c_2d+42c_2d_1+8c_2d_2+34c_3d+16c_3d_1+8c_4d=0.
+\]
+
+The barred equation exchanges \(c,d\). The full coefficients are in the [position-curve transcript](position_curve.txt). Solving the two elementary Euler equations gives, on a common finite cover,
+
+\[
+ q=A+B t^{-1/4}+C t^{-1},\quad C=(\omega_F-4)/24,\qquad L=H t^{-1}+J_0 t^{-7/4}.
+\]
+
+Since \(Ec/c=(Eq-L)/(2q)\) is an algebraic logarithmic derivative, it is bounded at every place over \(t=0\). Thus \(J_0=0\) and \(H=0\) when \(C=0\).
+
+We first show \(B=0\). If \(A\ne0\) and \(B\ne0\), at \(t=\infty\) the limits of \(c,d\) are nonzero and their first corrections are both of order \(t^{-1/4}\), by the logarithmic derivative formula. In \(P\) the coefficient of the first correction in \(c\) contains the polynomial \(p(p+1)(2p+3)(4p+7)\) at \(p=-1/4\), nonzero. If \(A=0\) and \(B\ne0\), the limiting logarithmic slopes of \(c,d\) are both \(-1/8\). On equal leading exponents \(p\) the coefficient in \(P/(cd)\) is \(p(p+1)(4p+3)(8p+7)\), again nonzero. Both cases contradict \(P=0\).
+
+If \(C=0\), then \(q\ne0\) is constant and \(L=0\), so both \(c,d\) are constant. If \(AC\ne0\), the log-derivative equation gives \(c=c_0 q^p,\ d=d_0 q^{1-p}\) for constant \(p\) (and nonzero proportionality constants). At the simple finite zero \(t=-C/A\) of \(q\), the most singular terms of \(P\) have total differentiation order four and are the highest part of \(8E^2(dE^2c)\). In an ordinary coordinate at this nonzero \(t\), their coefficient is a nonzero unit times \(p(p-1)(1-2)(1-3)\). Thus \(p=0\) or \(p=1\). If \(A=0,C\ne0\), then \(c,d\) are monomials in \(t\) with exponents \(p,r\) satisfying \(p+r=-1\). Direct substitution in \(P/(cd)\) gives \(3p(p+1)=0\). In every case, after a possible exchange, \(c\) is a nonzero constant and \(d=d_0+d_R/t\).
+
+Now both \(t,y\) are independent. Determine \(Dy\) from the exact level-two equation for \(a\), differentiate the quadrupoles, and evaluate the raw equations. Two coefficients suffice:
+
+\[
+ [t^{-2}y^2](W_{11}/i)=72c d_R^2,\qquad [t^1y^0]\mathcal C_3=-4c d_0\delta^2.
+\]
+
+They force \(d\equiv0\), outside the chart. [Exact coefficients](position_affine.txt)
+
+### A position surface cannot carry a four-dimensional closure
+
+Suppose \(\dim B=2,\ \dim S=4\). All tangent velocities are then available over its generic position point. Set \(q=cd\). If \(q\) is algebraic over \(\mathbb C(t)\), vary the spin velocity by adding \(c\lambda,-d\lambda\) to \(Dc,Dd\) while keeping \(Dt,Dq\) fixed. Level two changes \(Dy\) by \(2(c-d)\lambda\), through the term \(2D(c+d)\). As \(D^2q=(Dy)Eq+y^2E^2q\), the coefficient of \(\lambda\) in the displayed M126 equation \(\mathcal C_3/k\) is
+
+\[
+ (c-d)(16Eq-1/t)+4\delta t q.
+\]
+
+Since \(\delta t q\ne0\), vanishing determines \(c-d\) algebraically over \(\mathbb C(t)\). Together with \(cd=q\) this contradicts \(\dim B=2\).
+
+If \(t,q\) are algebraically independent, the position field is algebraic over \(\mathbb C(t,q)\). The variables \(Dt,Dq\) are independent velocity coordinates. Take the velocity direction \(Dt=0\) in the highest homogeneous parts. Level two shows the quadratic part of \(D^2t\) is a multiple of \((Dt)^2\): in differentiating \(a=c+d-\delta t/2-y/2\), the derivatives of \(c+d\) are only linear in the velocities. In the displayed \(\mathcal C_3\) of M126, the only term involving a second derivative of positions is \(8kD^2q\), and every other homogeneous quadratic term is divisible by \(Dt\), since the degree-one parts of the two slopes in \(g,\bar g\) are \(-y/2\). Thus the homogeneous part of the position-velocity field preserves the ray \(Dt=0\) with constant \(Dq\). On it the leading Bishop jets equal \(t(Dq)^j\partial_q^j c, t^{-1}(Dq)^j\partial_q^j d\), respectively; the frame twist is lower on this ray.
+
+Write \(h=q\partial_q\log c\), and \(h_i=(q\partial_q)^i h\). The raw level-four rows give \(h_2=h_1\) from \(W_{11}\) and then \((h-h_1)(h-h_1-1)=0\) from \(H_{03}\), using \(h_3=h_1\). [Velocity-surface transcript](position_surface.txt) Therefore \(h=A+Bq\) with \(A\in\{0,1\}\), where \(B\) is constant for \(\partial_q\). Algebraicity of \(c\) over \(\overline{\mathbb C(t)}(q)\) forces \(B=0\), since its Euler logarithmic derivative stays bounded at infinity on an algebraic curve. Consequently either \(c\) or \(d\) is algebraic over \(\mathbb C(t)\) alone. Exchange the components if necessary so \(c=c(t)\).
+
+The remaining position \(d\), and the velocities \(y=Dt/t,w=Dd\), are algebraically independent over \(\mathbb C(t,c)\). Use \(Da=h_F-a^2-2\delta t c\) to determine \(Dy\), then \(\mathcal C_3=0\) to determine \(Dw\) (coefficient \(8c/t\)). This latter acceleration is affine in \(w\). The coefficient of \(w^2\) in the remaining equation \(W_{11}/i\) is \(64(c+2Ec)\). The coefficient of \(w d^2\) is \(-(520c^2+320cEc+128(Ec)^2)/c\). After the first is imposed, the second equals \(-392c\ne0\). [Exact cylinder coefficients](position_cylinder.txt)
+
 ## The equations defining the first-derivative locus
 
 Write \(A=(1,a), B=(1,b)\). X73 recovers the binary cubic \(M\) by requiring that it reproduce the two mixed components \(P,T\) and their first derivatives evaluated with the profile cubic held constant. In particular the rational identity \(P=M(A,A,B)\) holds throughout the guard. Its derivative with \(M\) allowed to vary equals the frozen derivative plus \((DM)(A,A,B)\). The frozen derivative already equals \(DP\) by construction. Applying the same argument to \(T=M(A,B,B)\) gives the rational identities

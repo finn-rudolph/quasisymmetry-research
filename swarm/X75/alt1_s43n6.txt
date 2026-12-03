@@ -14,4 +14,4 @@ pivot C3_4 z2 7 terms
 pivot C3_2 hFF 3 terms
 pivot H30_3 omF 2 terms
 variables [] sizes [8]
-constant residuals ['(245/31)']
+constant residuals [('H40_3', '(245/31)')]

@@ -1,0 +1,50 @@
+fixed {}
+r,q 1/4,1/2
+C -1/2 -(8*L**2*Z**2*q**2 - 4*L**2*Z**2*q*r - 4*L**2*Z**2*q + 2*L**2*r + 10*L*X*Z**2*q + L*X*Z**2 - 6*L*X - 2*X**2*Z**2 + 4*X**2*omF - 8*X**2 + 3*Z**3 + 8*Z*omF - 32*Z)/4
+W 0 (8*L**2*Z**3*q**2 - 4*L**2*Z**3*q*r - 4*L**2*Z**3*q - 2*L**2*Z*q**2 + 2*L**2*Z*q*r + 2*L**2*Z*q - 2*L**2*Z*r + 4*L**2*Z - 3*L*X*Z**3*q + L*X*Z**3 - 2*L*X*Z*q - 12*L*X*Z + 3*X**2*Z**3 + 12*X**2*Z - 2*Z**4 + 6*Z**2*omF - 28*Z**2 + 8*lFF + 8*omF**2 - 48*omF + 96)/2
+P 0 -(116*L**2*Z**5*q**2 - 52*L**2*Z**5*q*r - 76*L**2*Z**5*q + 4*L**2*Z**5*r + 8*L**2*Z**5 - 292*L**2*Z**3*q**2 + 152*L**2*Z**3*q*r + 212*L**2*Z**3*q - 44*L**2*Z**3*r + 28*L**2*Z**3 + 70*L**2*Z*q**2 - 70*L**2*Z*q*r - 70*L**2*Z*q + 70*L**2*Z*r - 116*L**2*Z - 16*L*X*Z**5*q + 4*L*X*Z**5 - 19*L*X*Z**3*q - 147*L*X*Z**3 + 70*L*X*Z*q + 340*L*X*Z + 32*X**2*Z**5 + 87*X**2*Z**3 - 356*X**2*Z - 28*Z**6 + 40*Z**4*omF - 194*Z**4 + 48*Z**2*lFF + 48*Z**2*omF**2 - 466*Z**2*omF + 1428*Z**2 - 96*lFF*omF - 24*lFF - 32*mFFF - 32*omF**3 - 24*omF**2 + 720*omF - 1824)/8
+N 1/4 (224*L**3*Z**4*q**3 - 208*L**3*Z**4*q**2*r - 96*L**3*Z**4*q**2 + 48*L**3*Z**4*q*r**2 + 40*L**3*Z**4*q*r - 8*L**3*Z**4*q - 32*L**3*Z**2*q**3 + 48*L**3*Z**2*q**2*r + 64*L**3*Z**2*q**2 - 16*L**3*Z**2*q*r**2 - 96*L**3*Z**2*q*r + 88*L**3*Z**2*q + 40*L**3*Z**2*r**2 - 80*L**3*Z**2*r + 32*L**3*Z**2 - 8*L**3*r**2 + 4*L**3*r + 8*L**3 - 256*L**2*X*Z**4*q**2 + 104*L**2*X*Z**4*q*r + 108*L**2*X*Z**4*q - 6*L**2*X*Z**4*r + 2*L**2*X*Z**4 - 72*L**2*X*Z**2*q**2 + 36*L**2*X*Z**2*q*r - 340*L**2*X*Z**2*q + 156*L**2*X*Z**2*r - 196*L**2*X*Z**2 - 4*L**2*X*r - 40*L**2*X + 170*L*X**2*Z**4*q - 25*L*X**2*Z**4 + 412*L*X**2*Z**2*q + 544*L*X**2*Z**2 + 60*L*X**2 - 122*L*Z**5*q + 34*L*Z**5 + 96*L*Z**3*omF*q + 16*L*Z**3*omF - 574*L*Z**3*q - 224*L*Z**3 + 64*L*Z*lFF*q + 64*L*Z*lFF + 64*L*Z*omF**2*q + 64*L*Z*omF**2 - 392*L*Z*omF*q - 408*L*Z*omF + 808*L*Z*q + 860*L*Z - 97*X**3*Z**4 - 616*X**3*Z**2 - 16*X**3 + 87*X*Z**5 - 80*X*Z**3*omF + 792*X*Z**3 - 144*X*Z*lFF - 144*X*Z*omF**2 + 896*X*Z*omF - 1872*X*Z)/8
+H 0 -hFFF/6
+J 0 (3*Z**2*hFFF - 9*hFFF - hFFFF)/24
+r,q 2/7,3/7
+C -4/7 -(L**2*r - 3*L*X + 2*X**2*omF - 4*X**2 + 4*Z*omF - 16*Z)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+P 0 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 1/7 (-2*L**3*r**2 + L**3*r + 2*L**3 - L**2*X*r - 10*L**2*X + 15*L*X**2 + 16*L*Z*lFF*q + 16*L*Z*lFF + 16*L*Z*omF**2*q + 16*L*Z*omF**2 - 98*L*Z*omF*q - 102*L*Z*omF + 202*L*Z*q + 215*L*Z - 4*X**3 - 36*X*Z*lFF - 36*X*Z*omF**2 + 224*X*Z*omF - 468*X*Z)/2
+H 0 -hFFF/6
+J 0 -(9*hFFF + hFFFF)/24
+r,q 2/7,1/3
+C -4/7 -(L**2*r - 3*L*X + 2*X**2*omF - 4*X**2)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+P 0 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 1/7 -(2*L**3*r**2 - L**3*r - 2*L**3 + L**2*X*r + 10*L**2*X - 15*L*X**2 + 4*X**3)/2
+H 0 -hFFF/6
+J 0 -(9*hFFF + hFFFF)/24
+r,q 1/3,1/3
+C -2/3 -(L**2*r - 3*L*X + 2*X**2*omF - 4*X**2 + 4*Z*omF - 16*Z)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+P 0 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 (-2*L**3*r**2 + L**3*r + 2*L**3 - L**2*X*r - 10*L**2*X + 15*L*X**2 + 16*L*Z*lFF*q + 16*L*Z*lFF + 16*L*Z*omF**2*q + 16*L*Z*omF**2 - 98*L*Z*omF*q - 102*L*Z*omF + 202*L*Z*q + 215*L*Z - 4*X**3 - 36*X*Z*lFF - 36*X*Z*omF**2 + 224*X*Z*omF - 468*X*Z + 8*lFF*omG + 32*lFG*omF - 80*lFG + 8*mFFG + 24*omF**2*omG - 112*omF*omG + 144*omG)/2
+H 0 -hFFF/6
+J 0 -(9*hFFF + hFFFF)/24
+r,q 1/2,0
+C -1 -(L**2*r - 3*L*X + 2*X**2*omF - 4*X**2 + 4*Z*omF - 16*Z)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+P 0 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -hFFF/6
+J 0 -(9*hFFF + hFFFF)/24
+r,q 1,-1
+C -2 -(L**2*r - 3*L*X + 2*X**2*omF - 4*X**2 + 4*Z*omF - 16*Z + 2*omF - 10)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+P 0 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -hFFF/6
+J 0 -(9*hFFF + hFFFF)/24
+r,q 2,-3
+C -2 5 - omF
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+P 0 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -hFFF/6
+J 0 -(9*hFFF + hFFFF)/24
