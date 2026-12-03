@@ -1,0 +1,18 @@
+jets Q3..Q5 built (0.0s): terms [29, 135, 586, 1792]
+W12 parts built (0.0s): {'None': 1892, 'mFFF': 2, 'mFGG': 3}
+  order 0 done (0.0s, maxrss 0.09 GB): terms {'None': 141, 'mFFF': 1, 'mFGG': 1}
+  order 1 done (0.1s, maxrss 0.09 GB): terms {'None': 243, 'mFFF': 2, 'mFGG': 4}
+  order 2 done (0.1s, maxrss 0.09 GB): terms {'None': 400, 'mFFF': 6, 'mFGG': 10}
+  order 3 done (0.2s, maxrss 0.09 GB): terms {'None': 613, 'mFFF': 16, 'mFGG': 24}
+  order 4 done (0.3s, maxrss 0.09 GB): terms {'None': 916, 'mFFF': 37, 'mFGG': 60}
+  W_2: 740 terms, total degree 17 (0.3s)
+  W_3: 1039 terms, total degree 19 (0.3s)
+  W_4: 1509 terms, total degree 21 (0.3s)
+  N_2: 247 terms, total degree 12 (0.3s)
+  N_4: 617 terms, total degree 16 (0.4s)
+l5_d1_s7_p65537_X4_W4_main.ms: 6 polys, sha256 e447fdc1c8bfb4cf, lint OK
+l5_d1_s7_p65537_X4_W4_rab.ms: 7 polys, sha256 deb3892554572e12, lint OK
+built in 0.5s
+RUN l5_d1_s7_p65537_X4_W4_main.ms: BASIS (g1, 249 elements); input sha256 e447fdc1c8bfb4cf; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 20.3 s; peak 1.17 GB
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 3 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)

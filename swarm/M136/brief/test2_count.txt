@@ -1,0 +1,101 @@
+==== 4 unknowns; pivots [('L5_W12', 0), ('L5_W12', 1), ('L5_W21', 0), ('L5_W21', 1)]
+ point 0: residuals identically zero at this point: []
+  Jacobian ranks (8 coordinates), time 0.4s:
+   N_2..N_2: rank 1
+   N_2..N_4: rank 2
+   N_2..N_6: rank 3
+   N_2..N_8: rank 4
+   N_2..N_10: rank 5
+   N_2..N_12: rank 6
+   W residuals n<=2: rank 1; with N_2..N_2: rank 2
+   W residuals n<=2: rank 1; with N_2..N_4: rank 3
+   W residuals n<=2: rank 1; with N_2..N_6: rank 4
+   W residuals n<=3: rank 2; with N_2..N_2: rank 3
+   W residuals n<=3: rank 2; with N_2..N_4: rank 4
+   W residuals n<=3: rank 2; with N_2..N_6: rank 5
+   W residuals n<=4: rank 3; with N_2..N_2: rank 4
+   W residuals n<=4: rank 3; with N_2..N_4: rank 5
+   W residuals n<=4: rank 3; with N_2..N_6: rank 6
+   W residuals n<=5: rank 4; with N_2..N_2: rank 5
+   W residuals n<=5: rank 4; with N_2..N_4: rank 6
+   W residuals n<=5: rank 4; with N_2..N_6: rank 7
+   W residuals n<=6: rank 5; with N_2..N_2: rank 6
+   W residuals n<=6: rank 5; with N_2..N_4: rank 7
+   W residuals n<=6: rank 5; with N_2..N_6: rank 8
+ point 1: residuals identically zero at this point: []
+  Jacobian ranks (8 coordinates), time 0.4s:
+   N_2..N_2: rank 1
+   N_2..N_4: rank 2
+   N_2..N_6: rank 3
+   N_2..N_8: rank 4
+   N_2..N_10: rank 5
+   N_2..N_12: rank 6
+   W residuals n<=2: rank 1; with N_2..N_2: rank 2
+   W residuals n<=2: rank 1; with N_2..N_4: rank 3
+   W residuals n<=2: rank 1; with N_2..N_6: rank 4
+   W residuals n<=3: rank 2; with N_2..N_2: rank 3
+   W residuals n<=3: rank 2; with N_2..N_4: rank 4
+   W residuals n<=3: rank 2; with N_2..N_6: rank 5
+   W residuals n<=4: rank 3; with N_2..N_2: rank 4
+   W residuals n<=4: rank 3; with N_2..N_4: rank 5
+   W residuals n<=4: rank 3; with N_2..N_6: rank 6
+   W residuals n<=5: rank 4; with N_2..N_2: rank 5
+   W residuals n<=5: rank 4; with N_2..N_4: rank 6
+   W residuals n<=5: rank 4; with N_2..N_6: rank 7
+   W residuals n<=6: rank 5; with N_2..N_2: rank 6
+   W residuals n<=6: rank 5; with N_2..N_4: rank 7
+   W residuals n<=6: rank 5; with N_2..N_6: rank 8
+==== symmetric (mFFF, mFGG); pivots [('L5_W12', 0), ('L5_W12', 1)]
+ point 0: residuals identically zero at this point: [('L5_W21', 0), ('L5_W21', 1)]
+  Jacobian ranks (8 coordinates), time 0.4s:
+   N_2..N_2: rank 1
+   N_2..N_4: rank 2
+   N_2..N_6: rank 3
+   N_2..N_8: rank 4
+   N_2..N_10: rank 5
+   N_2..N_12: rank 6
+   W residuals n<=2: rank 1; with N_2..N_2: rank 2
+   W residuals n<=2: rank 1; with N_2..N_4: rank 3
+   W residuals n<=2: rank 1; with N_2..N_6: rank 4
+   W residuals n<=3: rank 2; with N_2..N_2: rank 3
+   W residuals n<=3: rank 2; with N_2..N_4: rank 4
+   W residuals n<=3: rank 2; with N_2..N_6: rank 5
+   W residuals n<=4: rank 3; with N_2..N_2: rank 4
+   W residuals n<=4: rank 3; with N_2..N_4: rank 5
+   W residuals n<=4: rank 3; with N_2..N_6: rank 6
+   W residuals n<=5: rank 4; with N_2..N_2: rank 5
+   W residuals n<=5: rank 4; with N_2..N_4: rank 6
+   W residuals n<=5: rank 4; with N_2..N_6: rank 7
+   W residuals n<=6: rank 5; with N_2..N_2: rank 6
+   W residuals n<=6: rank 5; with N_2..N_4: rank 7
+   W residuals n<=6: rank 5; with N_2..N_6: rank 8
+ point 1: residuals identically zero at this point: [('L5_W21', 0), ('L5_W21', 1)]
+  Jacobian ranks (8 coordinates), time 0.4s:
+   N_2..N_2: rank 1
+   N_2..N_4: rank 2
+   N_2..N_6: rank 3
+   N_2..N_8: rank 4
+   N_2..N_10: rank 5
+   N_2..N_12: rank 6
+   W residuals n<=2: rank 1; with N_2..N_2: rank 2
+   W residuals n<=2: rank 1; with N_2..N_4: rank 3
+   W residuals n<=2: rank 1; with N_2..N_6: rank 4
+   W residuals n<=3: rank 2; with N_2..N_2: rank 3
+   W residuals n<=3: rank 2; with N_2..N_4: rank 4
+   W residuals n<=3: rank 2; with N_2..N_6: rank 5
+   W residuals n<=4: rank 3; with N_2..N_2: rank 4
+   W residuals n<=4: rank 3; with N_2..N_4: rank 5
+   W residuals n<=4: rank 3; with N_2..N_6: rank 6
+   W residuals n<=5: rank 4; with N_2..N_2: rank 5
+   W residuals n<=5: rank 4; with N_2..N_4: rank 6
+   W residuals n<=5: rank 4; with N_2..N_6: rank 7
+   W residuals n<=6: rank 5; with N_2..N_2: rank 6
+   W residuals n<=6: rank 5; with N_2..N_4: rank 7
+   W residuals n<=6: rank 5; with N_2..N_6: rank 8
+
+==== degree of the first residuals in each coordinate (4 unknowns; others random; finite differences)
+ hF: degree of the augmented 5x5 determinant (pivots n<=1 + one row) in hF: {'L5_W12_2': 6, 'L5_W21_2': 6, 'L5_W12_3': 6}  [1s]
+ hFF: degree of the augmented 5x5 determinant (pivots n<=1 + one row) in hFF: {'L5_W12_2': 3, 'L5_W21_2': 3, 'L5_W12_3': 4}  [1s]
+ omF: degree of the augmented 5x5 determinant (pivots n<=1 + one row) in omF: {'L5_W12_2': 4, 'L5_W21_2': 4, 'L5_W12_3': 5}  [1s]
+ lFF: degree of the augmented 5x5 determinant (pivots n<=1 + one row) in lFF: {'L5_W12_2': 2, 'L5_W21_2': 2, 'L5_W12_3': 2}  [1s]
+ lGG: degree of the augmented 5x5 determinant (pivots n<=1 + one row) in lGG: {'L5_W12_2': 2, 'L5_W21_2': 2, 'L5_W12_3': 2}  [1s]

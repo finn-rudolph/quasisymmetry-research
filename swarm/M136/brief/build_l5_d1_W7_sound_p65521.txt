@@ -1,0 +1,28 @@
+jets Q3..Q5 built (0.0s): terms [29, 135, 586, 1792]
+W12 parts built (0.0s): {'None': 1892, 'mFFF': 2, 'mFGG': 3}
+  order 0 done (0.0s, maxrss 0.09 GB): terms {'None': 141, 'mFFF': 1, 'mFGG': 1}
+  order 1 done (0.1s, maxrss 0.09 GB): terms {'None': 243, 'mFFF': 2, 'mFGG': 4}
+  order 2 done (0.1s, maxrss 0.09 GB): terms {'None': 400, 'mFFF': 6, 'mFGG': 10}
+  order 3 done (0.2s, maxrss 0.09 GB): terms {'None': 613, 'mFFF': 16, 'mFGG': 24}
+  order 4 done (0.4s, maxrss 0.09 GB): terms {'None': 916, 'mFFF': 37, 'mFGG': 60}
+  order 5 done (0.8s, maxrss 0.11 GB): terms {'None': 1294, 'mFFF': 77, 'mFGG': 125}
+  order 6 done (1.7s, maxrss 0.14 GB): terms {'None': 1808, 'mFFF': 147, 'mFGG': 228}
+  order 7 done (2.3s, maxrss 0.14 GB): terms {'None': 2425, 'mFFF': 257, 'mFGG': 383}
+  W_2: 740 terms, total degree 17 (2.3s)
+  W_3: 1039 terms, total degree 19 (2.3s)
+  W_4: 1509 terms, total degree 21 (2.3s)
+  W_5: 2066 terms, total degree 23 (2.3s)
+  W_6: 2812 terms, total degree 25 (2.3s)
+  W_7: 3688 terms, total degree 27 (2.3s)
+  N_2: 247 terms, total degree 12 (2.3s)
+  N_4: 617 terms, total degree 16 (2.4s)
+  N_6: 1298 terms, total degree 20 (2.7s)
+l5_d1_s7_p65521_X6_W7_g4_main.ms: 10 polys, sha256 0b5f891febc5fb5b, lint OK
+l5_d1_s7_p65521_X6_W7_g4_ctl.ms: 14 polys, sha256 8196dbe2973ed1a6, lint OK
+l5_d1_s7_p65521_X6_W7_g4_kill.ms: 5 polys, sha256 a4694f7e9439e3df, lint OK
+l5_d1_s7_p65521_X6_W7_g4_rab.ms: 11 polys, sha256 6516da54435a4acc, lint OK
+built in 3.1s
+RUN l5_d1_s7_p65521_X6_W7_g4_main.ms: BASIS (g1, 37 elements); input sha256 0b5f891febc5fb5b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 4.2 s; peak 0.65 GB
+RUN l5_d1_s7_p65521_X6_W7_g4_ctl.ms: BASIS (g1, 15 elements); input sha256 8196dbe2973ed1a6; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.13 GB
+RUN l5_d1_s7_p65521_X6_W7_g4_kill.ms: BASIS (g1, 15 elements); input sha256 a4694f7e9439e3df; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.13 GB
+RUN l5_d1_s7_p65521_X6_W7_g4_rab.ms: UNIT (g1, 1 elements); input sha256 6516da54435a4acc; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 4.3 s; peak 0.73 GB

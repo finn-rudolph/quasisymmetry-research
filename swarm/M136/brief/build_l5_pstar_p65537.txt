@@ -1,0 +1,45 @@
+jets Q3..Q5 built (0.0s): terms [22, 93, 359, 993]
+W12 parts built (0.0s): {'None': 1030, 'mFFF': 2, 'mFGG': 3}
+  order 0 done (0.0s, maxrss 0.08 GB): terms {'None': 65, 'mFFF': 1, 'mFGG': 1}
+  order 1 done (0.1s, maxrss 0.08 GB): terms {'None': 97, 'mFFF': 2, 'mFGG': 3}
+  order 2 done (0.1s, maxrss 0.08 GB): terms {'None': 147, 'mFFF': 5, 'mFGG': 6}
+  order 3 done (0.1s, maxrss 0.08 GB): terms {'None': 203, 'mFFF': 12, 'mFGG': 14}
+  order 4 done (0.2s, maxrss 0.08 GB): terms {'None': 280, 'mFFF': 23, 'mFGG': 31}
+  order 5 done (0.3s, maxrss 0.08 GB): terms {'None': 365, 'mFFF': 40, 'mFGG': 57}
+  order 6 done (0.6s, maxrss 0.09 GB): terms {'None': 475, 'mFFF': 68, 'mFGG': 93}
+  order 7 done (0.7s, maxrss 0.09 GB): terms {'None': 595, 'mFFF': 105, 'mFGG': 141}
+  check W_2 at [55643, 7748, 16227]: symbolic == numeric * bet^27: True
+  check W_3 at [55643, 7748, 16227]: symbolic == numeric * bet^29: True
+  check W_4 at [55643, 7748, 16227]: symbolic == numeric * bet^31: True
+  check W_5 at [55643, 7748, 16227]: symbolic == numeric * bet^33: True
+  check W_6 at [55643, 7748, 16227]: symbolic == numeric * bet^35: True
+  check W_7 at [55643, 7748, 16227]: symbolic == numeric * bet^37: True
+  check W_2 at [29261, 8109, 51994]: symbolic == numeric * bet^27: True
+  check W_3 at [29261, 8109, 51994]: symbolic == numeric * bet^29: True
+  check W_4 at [29261, 8109, 51994]: symbolic == numeric * bet^31: True
+  check W_5 at [29261, 8109, 51994]: symbolic == numeric * bet^33: True
+  check W_6 at [29261, 8109, 51994]: symbolic == numeric * bet^35: True
+  check W_7 at [29261, 8109, 51994]: symbolic == numeric * bet^37: True
+  check W_2 at [6500, 28978, 6106]: symbolic == numeric * bet^27: True
+  check W_3 at [6500, 28978, 6106]: symbolic == numeric * bet^29: True
+  check W_4 at [6500, 28978, 6106]: symbolic == numeric * bet^31: True
+  check W_5 at [6500, 28978, 6106]: symbolic == numeric * bet^33: True
+  check W_6 at [6500, 28978, 6106]: symbolic == numeric * bet^35: True
+  check W_7 at [6500, 28978, 6106]: symbolic == numeric * bet^37: True
+  W_2: 227 terms, total degree 17 (0.9s)
+  W_3: 299 terms, total degree 19 (0.9s)
+  W_4: 404 terms, total degree 21 (0.9s)
+  W_5: 516 terms, total degree 23 (0.9s)
+  W_6: 660 terms, total degree 25 (0.9s)
+  W_7: 813 terms, total degree 27 (0.9s)
+  N_2: 100 terms, total degree 12 (0.9s)
+  N_4: 206 terms, total degree 16 (0.9s)
+  N_6: 368 terms, total degree 20 (1.0s)
+  N_8: 598 terms, total degree 24 (1.4s)
+  N_10: 908 terms, total degree 28 (2.3s)
+  N_12: 1310 terms, total degree 32 (4.7s)
+l5_d0_s7_p65537_X6_W7_g1_fixed_main.ms: 10 polys, sha256 891ec617bac45c4a, lint OK
+l4_d0_s7_p65537_K12_main.ms: 7 polys, sha256 7f89f476a1355717, lint OK
+built in 4.8s
+RUN l5_d0_s7_p65537_X6_W7_g1_fixed_main.ms: UNIT (g1, 1 elements); input sha256 891ec617bac45c4a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.21 GB
+RUN l4_d0_s7_p65537_K12_main.ms: BASIS (g1, 4 elements); input sha256 7f89f476a1355717; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.21 GB

@@ -1,0 +1,41 @@
+== (a), (d): random Fix points mod 1000037
+random 0: L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: False
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.1s]
+random 1: L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: False
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.1s]
+random 2: L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: False
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.1s]
+
+== (b): symmetric Killing points mod 1000037
+Killing 0: L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]  [0.1s]
+Killing 1: L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]  [0.1s]
+Killing 2: L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]  [0.1s]
+
+== (c): helical census survivors (k = 1 chart; M132 census, INBOX)
+p=13 helical (4,4,9) c=(2, 2, 6, 1, 8): L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.0s]
+p=13 helical (9,9,9) c=(2, 2, 6, 1, 8): L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.0s]
+p=41 helical (11,25,10) c=(10, 40, 33, 20, 32): L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.1s]
+p=41 helical (18,26,39) c=(17, 10, 3, 5, 4): L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.1s]
+p=53 helical (12,22,9) c=(22, 41, 18, 28, 19): L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.1s]
+p=53 helical (41,31,9) c=(22, 41, 18, 28, 19): L4_W11 zero to order 8: True; X^j Xi_4 (j=1..12) zero: True
+   (rank, aug rank) per truncation n=0..8, 4 unknowns: [(2, 2), (4, 4), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5), (4, 5)]
+   (rank, aug rank) per truncation n=0..8, symmetric (mFFF, mFGG): [(1, 1), (2, 2), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3), (2, 3)]  [0.1s]

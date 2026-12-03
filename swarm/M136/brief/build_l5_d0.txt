@@ -1,0 +1,34 @@
+jets Q3..Q5 built (0.0s): terms [22, 93, 359, 993]
+W12 parts built (0.0s): {'None': 1030, 'mFFF': 2, 'mFGG': 3}
+  order 0 done (0.0s, maxrss 0.08 GB): terms {'None': 65, 'mFFF': 1, 'mFGG': 1}
+  order 1 done (0.1s, maxrss 0.08 GB): terms {'None': 97, 'mFFF': 2, 'mFGG': 3}
+  order 2 done (0.1s, maxrss 0.08 GB): terms {'None': 147, 'mFFF': 5, 'mFGG': 6}
+  order 3 done (0.1s, maxrss 0.08 GB): terms {'None': 203, 'mFFF': 12, 'mFGG': 14}
+  order 4 done (0.1s, maxrss 0.08 GB): terms {'None': 280, 'mFFF': 23, 'mFGG': 31}
+  check W_2 at [55643, 7748, 16227]: symbolic == numeric * bet^27: True
+  check W_3 at [55643, 7748, 16227]: symbolic == numeric * bet^29: True
+  check W_4 at [55643, 7748, 16227]: symbolic == numeric * bet^31: True
+  check W_2 at [29261, 8109, 51994]: symbolic == numeric * bet^27: True
+  check W_3 at [29261, 8109, 51994]: symbolic == numeric * bet^29: True
+  check W_4 at [29261, 8109, 51994]: symbolic == numeric * bet^31: True
+  check W_2 at [6500, 28978, 6106]: symbolic == numeric * bet^27: True
+  check W_3 at [6500, 28978, 6106]: symbolic == numeric * bet^29: True
+  check W_4 at [6500, 28978, 6106]: symbolic == numeric * bet^31: True
+  W_2: 227 terms, total degree 17 (0.2s)
+  W_3: 299 terms, total degree 19 (0.2s)
+  W_4: 404 terms, total degree 21 (0.2s)
+  N_2: 100 terms, total degree 12 (0.2s)
+  N_4: 206 terms, total degree 16 (0.3s)
+  N_6: 368 terms, total degree 20 (0.4s)
+  N_8: 598 terms, total degree 24 (0.7s)
+  N_10: 908 terms, total degree 28 (1.7s)
+  N_12: 1310 terms, total degree 32 (4.1s)
+l5_d0_s7_p65537_X4_W4_main.ms: 6 polys, sha256 13d7223045a5fb87, lint OK
+l5_d0_s7_p65537_X4_W4_rab.ms: 7 polys, sha256 f914f231df12aa30, lint OK
+l4_d0_s7_p65537_K12_main.ms: 7 polys, sha256 85d4b1f85b3651d0, lint OK
+l4_d0_s7_p65537_K12_rab.ms: 8 polys, sha256 f9040801b3649069, lint OK
+built in 4.2s
+RUN l5_d0_s7_p65537_X4_W4_main.ms: UNIT (g1, 1 elements); input sha256 13d7223045a5fb87; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.19 GB
+RUN l5_d0_s7_p65537_X4_W4_rab.ms: UNIT (g1, 1 elements); input sha256 f914f231df12aa30; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.5 s; peak 0.19 GB
+RUN l4_d0_s7_p65537_K12_main.ms: UNIT (g1, 1 elements); input sha256 85d4b1f85b3651d0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.19 GB
+RUN l4_d0_s7_p65537_K12_rab.ms: UNIT (g1, 1 elements); input sha256 f9040801b3649069; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.7 s; peak 0.33 GB

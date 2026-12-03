@@ -1,0 +1,28 @@
+jets Q3..Q5 built (0.0s): terms [36, 181, 858, 2830]
+W12 parts built (0.0s): {'None': 3024, 'mFFF': 2, 'mFGG': 3}
+  order 0 done (0.1s, maxrss 0.09 GB): terms {'None': 252, 'mFFF': 1, 'mFGG': 1}
+  order 1 done (0.1s, maxrss 0.09 GB): terms {'None': 493, 'mFFF': 2, 'mFGG': 5}
+  order 2 done (0.2s, maxrss 0.09 GB): terms {'None': 868, 'mFFF': 7, 'mFGG': 15}
+  order 3 done (0.4s, maxrss 0.09 GB): terms {'None': 1464, 'mFFF': 20, 'mFGG': 36}
+  order 4 done (0.9s, maxrss 0.12 GB): terms {'None': 2349, 'mFFF': 53, 'mFGG': 98}
+  order 5 done (1.9s, maxrss 0.15 GB): terms {'None': 3563, 'mFFF': 126, 'mFGG': 223}
+  order 6 done (3.9s, maxrss 0.24 GB): terms {'None': 5311, 'mFFF': 265, 'mFGG': 446}
+  order 7 done (5.6s, maxrss 0.24 GB): terms {'None': 7568, 'mFFF': 515, 'mFGG': 817}
+  W_2: 1876 terms, total degree 17 (5.6s)
+  W_3: 2785 terms, total degree 19 (5.6s)
+  W_4: 4325 terms, total degree 21 (5.6s)
+  W_5: 6286 terms, total degree 23 (5.7s)
+  W_6: 9067 terms, total degree 25 (5.7s)
+  W_7: 12578 terms, total degree 27 (5.7s)
+  N_2: 498 terms, total degree 12 (5.7s)
+  N_4: 1469 terms, total degree 16 (5.9s)
+  N_6: 3569 terms, total degree 20 (6.7s)
+l5_d2_s7_p65537_X6_W7_g4_rab.ms: 11 polys, sha256 ccc4e28495b9d99a, lint OK
+l5_d2_s7_p65537_X6_W7_g4_ctl.ms: 14 polys, sha256 0f539e12589ee516, lint OK
+l5_d2_s7_p65537_X6_W7_g4_kill.ms: 5 polys, sha256 3683462d2e5013bc, lint OK
+l5_d2_s7_p65537_X6_W7_g4_main.ms: 10 polys, sha256 d3a64340054161de, lint OK
+built in 8.0s
+RUN l5_d2_s7_p65537_X6_W7_g4_rab.ms: NO ANSWER (memory cap: resident 2.65 GB above max_rss_gb 2.60 (killed)); input sha256 ccc4e28495b9d99a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 79.4 s; peak 2.65 GB
+RUN l5_d2_s7_p65537_X6_W7_g4_ctl.ms: BASIS (g1, 27 elements); input sha256 0f539e12589ee516; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.23 GB
+RUN l5_d2_s7_p65537_X6_W7_g4_kill.ms: BASIS (g1, 27 elements); input sha256 3683462d2e5013bc; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.23 GB
+RUN l5_d2_s7_p65537_X6_W7_g4_main.ms: NO ANSWER (memory cap: resident 2.60 GB above max_rss_gb 2.60 (killed)); input sha256 d3a64340054161de; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 104.7 s; peak 2.60 GB

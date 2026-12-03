@@ -17,8 +17,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   C53t/C61t later: a late referee (the expected survivors are in result.md, "Unfinished runs").
 - **X75 RUNNING** from 08:40 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 0-3, 3 GB): (R5) nonconstant curvature,
   alternative-2 poles first, E_6 secondary. Its brief writer's first test is unrefereed (BRIEF_NOTES.md).
-- **M136 brief writer** (Opus, from about 08:00, cores 8-11, 3 GB): the (R5_sigma) census with the level-5 filter;
-  the lane Opus xhigh, 4 h. Launch per ORCH.md step 3 unless I disagree with its verdict.
+- **M136 RUNNING** from 08:45 (Opus xhigh Agent, cores 8-11, 3 GB, 4 h): (R5_sigma) by M132's ladder with the level-5 W
+  conditions (the brief writer changed it from the census, answered at M132's primes; I agreed; the user told). Expect
+  a rung-2 cluster request at once.
 - **X76** (independent, the user's quotient question; Astra ultra, cores 12-15, 2 GB, no time limit: technical bound
   720 h; started 3 Dec 08:4x). Logs swarm/.state/indep_X76.*; when it ends: --collect, then a referee.
 - **Memory shares:** referee M132 3 + brief writers X75 3, M136 3 + X76 2 = 11 GB until the referee and the brief writers

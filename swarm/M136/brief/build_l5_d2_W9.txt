@@ -1,0 +1,27 @@
+jets Q3..Q5 built (0.0s): terms [36, 181, 858, 2830]
+W12 parts built (0.0s): {'None': 3024, 'mFFF': 2, 'mFGG': 3}
+  order 0 done (0.1s, maxrss 0.09 GB): terms {'None': 252, 'mFFF': 1, 'mFGG': 1}
+  order 1 done (0.1s, maxrss 0.09 GB): terms {'None': 493, 'mFFF': 2, 'mFGG': 5}
+  order 2 done (0.2s, maxrss 0.09 GB): terms {'None': 868, 'mFFF': 7, 'mFGG': 15}
+  order 3 done (0.4s, maxrss 0.09 GB): terms {'None': 1464, 'mFFF': 20, 'mFGG': 36}
+  order 4 done (0.9s, maxrss 0.12 GB): terms {'None': 2349, 'mFFF': 53, 'mFGG': 98}
+  order 5 done (1.9s, maxrss 0.15 GB): terms {'None': 3563, 'mFFF': 126, 'mFGG': 223}
+  order 6 done (3.9s, maxrss 0.24 GB): terms {'None': 5311, 'mFFF': 265, 'mFGG': 446}
+  order 7 done (7.9s, maxrss 0.34 GB): terms {'None': 7568, 'mFFF': 515, 'mFGG': 817}
+  order 8 done (15.7s, maxrss 0.53 GB): terms {'None': 10695, 'mFFF': 901, 'mFGG': 1388}
+  order 9 done (21.3s, maxrss 0.53 GB): terms {'None': 14571, 'mFFF': 1517, 'mFGG': 2252}
+  W_2: 1876 terms, total degree 17 (21.4s)
+  W_3: 2785 terms, total degree 19 (21.4s)
+  W_4: 4325 terms, total degree 21 (21.4s)
+  W_5: 6286 terms, total degree 23 (21.4s)
+  W_6: 9067 terms, total degree 25 (21.4s)
+  W_7: 12578 terms, total degree 27 (21.5s)
+  W_8: 17271 terms, total degree 29 (21.5s)
+  W_9: 23005 terms, total degree 31 (21.6s)
+  N_2: 498 terms, total degree 12 (21.6s)
+  N_4: 1469 terms, total degree 16 (21.8s)
+  N_6: 3569 terms, total degree 20 (22.5s)
+  N_8: 7573 terms, total degree 24 (25.7s)
+l5_d2_s7_p65537_X8_W9_g4_rab.ms: 14 polys, sha256 b8bb3d5d622533d0, lint OK
+built in 26.7s
+RUN l5_d2_s7_p65537_X8_W9_g4_rab.ms: NO ANSWER (memory cap: resident 2.64 GB above max_rss_gb 2.60 (killed)); input sha256 b8bb3d5d622533d0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 68.3 s; peak 2.64 GB
