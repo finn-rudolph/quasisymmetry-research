@@ -1,0 +1,18 @@
+Part 1 PASS: symbol splits as Raychaudhuri 0 / Codazzi xi_n h(xi_perp,.)/2 / Gauss h(xi_perp,xi_perp) / traceless evolution -xi_n^2 h/2, at a general point for general (A, C)
+Ric(B,B) at the core: no 2nd derivatives; d/dA_x = d/dC_y = 1/2, d/dA_y = d/dC_x = 0
+Ric(B,u) = Ric(u,u) = Ric(B,B) at the core (F = 1, u = B there)
+R at the core: dR/dA_yy = (c_0**2 + w0**2)/a_0**2, dR/dC_yy = -2*c_0/a_0, dR/dA_xx = -1
+DN det {Ric(B,B), R} at (0, X1, Y1): -Y1*(X1**2*a_0**2 + 2*X1*Y1*a_0*c_0 + Y1**2*c_0**2 + Y1**2*w0**2)/(2*a_0**2)
+DN det {Ric(B,B), Ric(B,u)} at (0, X1, Y1): 0
+DN det {Ric(B,B), Ric(u,u)} at (0, X1, Y1): 0
+DN det {Ric(B,B), Ric_00} at (0, X1, Y1): 0
+DN det {Ric(B,B), Ric_01} at (0, X1, Y1): 0
+DN det {Ric(B,B), Ric_02} at (0, X1, Y1): 0
+DN det {Ric(B,B), Ric_11} at (0, X1, Y1): -Y1*(c_0**2 + w0**2)*(X1**2*a_0**2 + 2*X1*Y1*a_0*c_0 + Y1**2*c_0**2 + Y1**2*w0**2)/(4*a_0**3*w0**2)
+DN det {Ric(B,B), Ric_12} at (0, X1, Y1): Y1*c_0*(X1**2*a_0**2 + 2*X1*Y1*a_0*c_0 + Y1**2*c_0**2 + Y1**2*w0**2)/(4*a_0**2*w0**2)
+DN det {Ric(B,B), Ric_22} at (0, X1, Y1): -Y1*(X1**2*a_0**2 + 2*X1*Y1*a_0*c_0 + Y1**2*c_0**2 + Y1**2*w0**2)/(4*a_0*w0**2)
+DONE
+
+real	1m2.186s
+user	1m1.854s
+sys	0m0.137s

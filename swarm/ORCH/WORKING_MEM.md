@@ -22,10 +22,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X76 ENDED** and refereed (REVIEW.md, 09:20): no errors; three small new results for the graph merge; no new lane on
   the quotient (the referee). Its optional next question (bundle form: which curvature components force the fibre loop
   constant; X65 open question 4) is a proposal for the user.
-- **X77 brief writer** (Opus, from 09:40, cores 4-7, 3 GB): X76's referee's question (bundle form: which components of
-  Riem(g) = 0 force the fibre loop constant; X65 open question 4); the lane Astra ultra, 4 h (the user, 3 Dec).
-  Widened by the user (09:55): flatness question as the main angle, but anything the quotient picture gives for (N) or
-  (AX_p), with the graph. Message sent to the brief writer.
+- **X77 RUNNING** from 09:55 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 4-7, 3 GB): X76's bundle form, widened by
+  the user; the brief writer's first test is unrefereed (item 3 to be rederived by the referee).
 - **Known-theorems list** (the user, 09:55): an Opus agent writes `statements/KNOWN_THEOREMS.md` (one page, for the briefs
   of bare-question exploration lanes; X72's and X76's referees), cores 16-19, 1 GB. Read it critically, commit.
 - **Memory shares:** X75 3, M136 3, X77 (brief writer, then lane) 3 = 9 GB.
