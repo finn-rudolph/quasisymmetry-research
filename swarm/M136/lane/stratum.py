@@ -28,6 +28,7 @@ ap.add_argument('--gw', type=int, default=4); ap.add_argument('--kinds', default
 ap.add_argument('--run', type=int, default=0); ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--linalg', type=int, default=None); ap.add_argument('--maxgb', type=float, default=2.6)
 ap.add_argument('--tag', default='')
+ap.add_argument('--hyper', default=None, help='random hyperplane slice: this unknown := random affine form in the other unknowns of the stratum (seed --seed); [1] then excludes every positive-dimensional non-Killing component of the stratum')
 ap.add_argument('--echart', action='store_true', help='replace the target variable of KC_j (hF, rho, hFF, lGG) by e = KC_j (unit coefficient); target e')
 ap.add_argument('--plane', type=int, default=0, help='rung: the free constants on a random integer plane of this dimension (seed --seed); a ladder rung, not the top')
 ap.add_argument('--seed', type=int, default=7)
@@ -154,6 +155,21 @@ def proj(f):
 
 
 fv = list(keep)
+if args.hyper:
+    import random as _r
+    assert not args.plane and args.hyper in keep
+    rg = _r.Random(args.seed)
+    others = [n for n in keep if n != args.hyper]
+    coef = {n: rg.randrange(1, p) for n in others}; c0 = rg.randrange(1, p)
+    fv = others
+    ctx2 = nmod_mpoly_ctx.get(fv, modulus=p)
+    G2 = ctx2.gens(); i2 = {n: i for i, n in enumerate(fv)}
+    lin = ctx2.constant(c0) + sum((G2[i2[n]] * coef[n] for n in others), ctx2.constant(0))
+    mp = [lin if n == args.hyper else (G2[i2[n]] if n in i2 else ctx2.constant(0)) for n in names]
+    print('  hyperplane: %s = %d + %s' % (args.hyper, c0, coef), flush=True)
+
+    def proj(f):  # noqa: F811
+        return f.compose(*mp, ctx=ctx2).to_dict()
 if args.plane:
     import random as _r
     CON = ('hF', 'hFF', 'omF', 'lFF', 'lGG')
@@ -193,7 +209,7 @@ if args.dumpeqs:
     pickle.dump({'labels': labels, 'eqs': [f.to_dict() for f in eqs], 'target': kcj.to_dict(), 'names': names,
                  'subs': subs_vars, 'lam': args.lam, 'fix': fixd}, open(args.dumpeqs, 'wb'))
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_e' if args.echart else '', '_d%d_s%d' % (args.plane, args.seed) if args.plane else '', args.tag)
+tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_e' if args.echart else '', '_d%d_s%d' % (args.plane, args.seed) if args.plane else ('_h%s_s%d' % (args.hyper, args.seed) if args.hyper else ''), args.tag)
 guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in fv): 1}
 files = []
 for kind in args.kinds.split(','):

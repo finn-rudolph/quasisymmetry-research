@@ -1,0 +1,4 @@
+RUN S2_p65537_X6_R7_g4_d1_s7_kill.ms: BASIS (g2, 21 elements); input sha256 389ec9441ed91d5a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S2_p65537_X6_R7_g4_d1_s7_ctl.ms: BASIS (g2, 21 elements); input sha256 e7bb64dd2b699c07; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S2_p65537_X6_R7_g4_d1_s7_rab.ms: UNIT (g1, 1 elements); input sha256 30b24561cbaf89f7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 9.5 s; peak 0.48 GB
+CONTROL kill == ctl (reduced bases): True
