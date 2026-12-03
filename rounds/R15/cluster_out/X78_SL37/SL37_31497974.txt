@@ -1,0 +1,25 @@
+cluster_out.py copy of job 31497974 (request X78/SL37), 12-03 15:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31497974|X78-SL37|mit_preemptable|FAILED|3:0|00:35:16|00:45:00|2026-12-03T14:28:08|2026-12-03T15:03:24|2|node3006|32|128G||~/orcd/scratch/orch/mhd_x78_sl|~/orcd/scratch/orch/mhd_x78_sl/../out/X78/SL37/slurm.out
+31497974.batch|batch||FAILED|3:0|00:35:16||2026-12-03T14:28:08|2026-12-03T15:03:24||node3006|32||50182628K||
+31497974.extern|extern||COMPLETED|0:0|00:35:16||2026-12-03T14:28:08|2026-12-03T15:03:24||node3006|32||||
+
+== Slurm log slurm.out (1177 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_x78_sl/../out/X78/SL37/slurm.out
+host node3006 job 31497974 restart 2 start 2026-12-03T14:28:11-05:00 checkout 112dafd2: python swarm/X78/cluster/line_job.py 65537
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+p 65537 kind pencil seed 79231 positions [('7633', (0, 0)), ('1', (1, 0)), ('61163', (0, 1))] roots encoded in guard a^4*y^2 + 36614*a^4*y + 15266*a^3*y^2 + 49788*a^3*y + 6547*a^2*y^3 + 58567*a^2*y^2 + 35799*a^2*y + 1184*a*y^3 + 15686*a*y^2 + 53017*a*y + 1393*y^4 + 55728*y^3 + 209*y^2 + 49967*y profile seed 78361 params (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806)
+X 489 11 (5, 4, 4, 2, 11)
+U 3884 21 (11, 6, 6, 3, 17)
+V 3736 21 (11, 6, 6, 3, 17)
+L 2150 18 (7, 5, 5, 3, 17)
+Psi 8103 26 (13, 6, 6, 4, 21)
+Nu 17744 31 (17, 8, 8, 4, 25)
+Nv 17743 31 (17, 8, 8, 4, 25)
+input line_pencil_65537_79231_p78361_Psi_Nu_Nv_g4.in bytes 1055581
+input sha256 f036b2c013d3a38887d53232eb88e9fae8ae05c72095f3a5e5d621dde56b6aec
+NO ANSWER (timeout after 2100 s (killed)); input sha256 f036b2c013d3a388; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 2101.7 s; peak 47.51 GB
+Unfinished: no dimension conclusion
+rc=3 end 2026-12-03T15:03:24-05:00
+
