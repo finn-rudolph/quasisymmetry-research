@@ -22,12 +22,13 @@ Status: opened 2 Dec 21:33 after round 14's close. The round's aim (the user, 3 
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- Behind X75 and M136: the exceptional tokamaks Q6 (X74 brief writer)
+- Agreed (the user, 3 Dec), brief writer running from 09:40: X77, X76's referee's question (bundle form, which components of
+  Riem(g) = 0 force the fibre loop constant), Astra max effort, cores 4-7, 4 h. Behind: the exceptional tokamaks Q6
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
 
-Next free IDs: M137 (Claude), X77 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M137 (Claude), X78 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
