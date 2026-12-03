@@ -1,0 +1,8 @@
+direct rational cylindrical Jordan and GS identity PASS through degree 7
+universal ring calculation seconds 2.88
+universal degrees [3, 4, 4, 5, 5, 5, 6, 6, 6, 6]
+at infinity chart h 1
+at infinity chart v v-1
+at infinity chart y 1
+affine without pressure guard 1
+These minors do not certify a projectively empty fibre.

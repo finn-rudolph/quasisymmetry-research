@@ -14,7 +14,7 @@ e, f = identity[0, :], identity[1, :]
 u, w = A * X + H * Y, H * X + D * Y
 
 
-def bottom_from_top(px, qx, qy, source):
+def bottom_from_top(px, qx, source):
     # First curvature row: px_Y-qx_X + px*J − second(P) + source_top.
     return px.diff(Y) - qx.diff(X) + px * J + source[0, :]
 
@@ -28,7 +28,7 @@ px = -u * (f + f) + 2 * w * e
 qx = w * (f + f) + 2 * u * e
 qy = -px
 qx_matrix = qx.col_join(qy)
-px_matrix = px.col_join(bottom_from_top(px, qx, qy, s.zeros(2)))
+px_matrix = px.col_join(bottom_from_top(px, qx, s.zeros(2)))
 curvature = px_matrix.diff(Y) - qx_matrix.diff(X) + commutator(px_matrix, J)
 expected = s.Matrix([[0, 0], [8 * H, 4 * (D - A)]])
 assert zero(curvature - expected)
@@ -44,7 +44,7 @@ px = (1 - X) * e - T1 + N0.diff(X) + N0
 qx = -X * f - U1 + N0.diff(Y) + N0 * J
 qy = -px
 Q2 = qx.col_join(qy)
-P2 = px.col_join(bottom_from_top(px, qx, qy, commutator(L, M)))
+P2 = px.col_join(bottom_from_top(px, qx, commutator(L, M)))
 curvature = P2.diff(Y) - Q2.diff(X) + commutator(P2, J) + commutator(L, M)
 expected = s.Matrix([[0, 0], [-2, 0]])
 assert zero(curvature - expected)

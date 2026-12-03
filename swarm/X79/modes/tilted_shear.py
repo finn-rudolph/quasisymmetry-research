@@ -117,8 +117,8 @@ def run(n, cast, values, report):
     return W, A, Z, S, V, defects
 
 
-def direct_check(W, A, Z, S, V, beta, g, n):
-    """Original strain and GS of a complete rational test, before first defect."""
+def direct_check(W, A, Z, S, V, beta, g, n, residuals):
+    """Original strain and GS of a complete rational test, including all defects."""
     Poly.degree = n
     R, Ri = mon(1) + mon(1, 1), inverse_radius()
     lam = -2 * beta
@@ -135,8 +135,10 @@ def direct_check(W, A, Z, S, V, beta, g, n):
            - (q * Z.dy() * 2 - r * (A.dy() + Z.dx())) * (g * lam),
            q.dx() + r.dy() - Ri * q + compose(S, W) * (1 + e)
            + compose(V, W) * (R * R - 1 - e)]
-    for eq, order in zip(eqs, [n - 2, n - 2, n - 2, n - 2]):
-        assert not eq.tr(order), (n, order, eq.tr(order))
+    for eq in eqs[:3]:
+        assert not eq.tr(n - 2), (n, eq.tr(n - 2))
+    expected = Poly({(m - 2 - j, j): value for m, j, value in residuals if value})
+    assert not eqs[3].tr(n - 2) - expected
 
 
 def main():
@@ -159,9 +161,8 @@ def main():
     vals = list(map(Fraction, [3, 2, -1, 1, 1, 4]))
     quiet = lambda *args: None
     test = run(args.n, Fraction, vals, quiet)
-    truncated = run(5, Fraction, vals, quiet)
-    direct_check(*truncated[:5], vals[-2], vals[-1], 5)
-    print("original rational first-order equations and GS through degree 3: PASS", flush=True)
+    direct_check(*test[:5], vals[-2], vals[-1], args.n, test[-1])
+    print(f"original rational strain and GS defect through degree {args.n-2}: PASS", flush=True)
     expected = {(m, j): v for m, j, v in test[-1]}
     if args.point_only:
         print(json.dumps({str(k): str(v) for k, v in expected.items()}))

@@ -1,0 +1,10 @@
+direct rational cylindrical Jordan and GS identity PASS through degree 4
+universal ring calculation seconds 0.04
+coefficient of S1 factored = (-1/36, [(108*ell^4*t*g^2 - 1044*ell^4*g^2 + 432*ell^3*t^2*g^2 + 5118*ell^3*t*g^2 + 1796*ell^3*g^2 - 108*ell^2*h2*t*g - 360*ell^2*h2*g - 3906*ell^2*t^2*g^2 - 3524*ell^2*t*g^2 - 90*ell^2*t*g - 2244*ell^2*g^2 - 79*ell^2*g - 432*ell*h2*t^2*g - 360*ell*h2*t*g - 144*ell*h2*g - 96*ell*v0*g + 120*ell*t^3*g^2 + 3676*ell*t^2*g^2 - 360*ell*t^2*g + 5550*ell*t*g^2 - 1140*ell*t*g - 636*ell*g^2 + 469*ell*g - 720*h2*t^2*g + 1140*h2*t*g + 360*h2*g - 30*h2 + 840*v0*t*g - 288*v0*g - 1000*t^3*g^2 - 3402*t^2*g^2 - 512*t^2*g - 60*t*g^2 + 611*t*g - 168*g^2 + 135*g - 5, 1)])
+coefficient degrees in h,V0 of [S1]=0 term (8, 3, 2, 0, 5, 4)
+h,V0 derivative 0 2 (-4/9, [(g, 1), (1586*ell^2*g - 852*ell*t*g - 1563*ell*g + 112*t^2*g + 2451*t*g + 420*g + 1, 1)])
+h,V0 derivative 1 1 (2/9, [(g, 1), (180*ell^3*t*g + 47*ell^3*g + 720*ell^2*t^2*g + 8411*ell^2*t*g + 112*ell^2*g - 5042*ell*t^2*g - 3048*ell*t*g - 246*ell*t - 1329*ell*g + 355*ell - 752*t^3*g + 7898*t^2*g - 984*t^2 + 5277*t*g - 1001*t - 42*g + 278, 1)])
+h,V0 derivative 1 2 (-8/3, [(g, 1)])
+h,V0 derivative 2 0 (-2/9, [(1404*ell^4*t*g^2 - 216*ell^4*g^2 + 5616*ell^3*t^2*g^2 - 1494*ell^3*t*g^2 - 1132*ell^3*g^2 + 7902*ell^2*t^2*g^2 + 35220*ell^2*t*g^2 - 1179*ell^2*t*g + 1496*ell^2*g^2 + 704*ell^2*g + 5688*ell*t^3*g^2 - 41612*ell*t^2*g^2 - 4716*ell*t^2*g - 13878*ell*t*g^2 - 2640*ell*t*g - 4380*ell*g^2 - 449*ell*g + 16200*t^3*g^2 + 26806*t^2*g^2 - 2036*t^2*g + 5172*t*g^2 - 1410*t*g - 600*g^2 + 1108*g - 80, 1)])
+h,V0 derivative 2 1 (-4/3, [(g, 1), (39*ell*t - ell + 156*t^2 + 71*t - 17, 1)])
+h,V0 derivative 3 0 (4, [(54*ell^2*t*g + 216*ell*t^2*g + 84*ell*t*g + 72*ell*g + 120*t^2*g + 238*t*g - 8*g + 5, 1)])
