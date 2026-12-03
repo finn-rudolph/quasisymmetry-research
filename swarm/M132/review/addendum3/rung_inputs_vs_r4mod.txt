@@ -1,0 +1,31 @@
+# swarm/sw run M132 swarm/M132/review/addendum3/rung_inputs_vs_r4mod.py <regenerated rab.ms> 14 6 8  (third referee, 3 Dec; exact mod p)
+## p = 65521
+model 0 (gam 57708, t1 8229, t2 2931): orders 2..14 at 8 points, 4 s, max RSS 223 MB
+model 1 (gam 28906, t1 45218, t2 48564): orders 2..14 at 8 points, 4 s, max RSS 243 MB
+model 2 (gam 50080, t1 33914, t2 30249): orders 2..14 at 8 points, 4 s, max RSS 243 MB
+model 3 (gam 21605, t1 59963, t2 17169): orders 2..14 at 8 points, 4 s, max RSS 243 MB
+model 4 (gam 48135, t1 18499, t2 50462): orders 2..14 at 8 points, 4 s, max RSS 257 MB
+model 5 (gam 14418, t1 38814, t2 25840): orders 2..14 at 8 points, 4 s, max RSS 257 MB
+N_2: ratio N_j / (X^j Xi_4) = c gam^0 bet^4 at all 6 x 8 points: OK
+N_4: ratio N_j / (X^j Xi_4) = c gam^0 bet^6 at all 6 x 8 points: OK
+N_6: ratio N_j / (X^j Xi_4) = c gam^0 bet^8 at all 6 x 8 points: OK
+N_8: ratio N_j / (X^j Xi_4) = c gam^0 bet^10 at all 6 x 8 points: OK
+N_10: ratio N_j / (X^j Xi_4) = c gam^0 bet^12 at all 6 x 8 points: OK
+N_12: ratio N_j / (X^j Xi_4) = c gam^0 bet^14 at all 6 x 8 points: OK
+N_14: ratio N_j / (X^j Xi_4) = c gam^0 bet^16 at all 6 x 8 points: OK
+the rab equations N_2..N_14 are X^j Xi_4 (r4_mod) up to c gam^A bet^B at every tested point: True
+## p = 65537
+model 0 (gam 16457, t1 5861, t2 22920): orders 2..14 at 8 points, 4 s, max RSS 224 MB
+model 1 (gam 51629, t1 4609, t2 51684): orders 2..14 at 8 points, 4 s, max RSS 244 MB
+model 2 (gam 24140, t1 14400, t2 39162): orders 2..14 at 8 points, 4 s, max RSS 244 MB
+model 3 (gam 64654, t1 18005, t2 29293): orders 2..14 at 8 points, 4 s, max RSS 244 MB
+model 4 (gam 13611, t1 24475, t2 2723): orders 2..14 at 8 points, 4 s, max RSS 258 MB
+model 5 (gam 5542, t1 19607, t2 12565): orders 2..14 at 8 points, 4 s, max RSS 258 MB
+N_2: ratio N_j / (X^j Xi_4) = c gam^0 bet^4 at all 6 x 8 points: OK
+N_4: ratio N_j / (X^j Xi_4) = c gam^0 bet^6 at all 6 x 8 points: OK
+N_6: ratio N_j / (X^j Xi_4) = c gam^0 bet^8 at all 6 x 8 points: OK
+N_8: ratio N_j / (X^j Xi_4) = c gam^0 bet^10 at all 6 x 8 points: OK
+N_10: ratio N_j / (X^j Xi_4) = c gam^0 bet^12 at all 6 x 8 points: OK
+N_12: ratio N_j / (X^j Xi_4) = c gam^0 bet^14 at all 6 x 8 points: OK
+N_14: ratio N_j / (X^j Xi_4) = c gam^0 bet^16 at all 6 x 8 points: OK
+the rab equations N_2..N_14 are X^j Xi_4 (r4_mod) up to c gam^A bet^B at every tested point: True

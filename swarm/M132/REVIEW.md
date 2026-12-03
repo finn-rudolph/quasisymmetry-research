@@ -1,4 +1,4 @@
-Last updated 2026-12-02 15:25 by the second referee of M132 (Claude Opus 5.5): addendum on verdict 2b; before that 14:59 by the referee of M132
+Last updated 2026-12-03 08:55 by the third referee of M132 (Claude Opus 5.5): addendum on the cluster results and the final result.md; before that 2026-12-02 15:25 by the second referee (addendum on verdict 2b) and 14:59 by the referee of M132
 
 # M132 review: the stellarator-symmetric (R4) at all constants and all W (the finished parts)
 
@@ -452,3 +452,199 @@ referee's own result, which nobody else has read yet.
 - Add the level-5 W-equation as a filter after the census (any new survivor); it removes the helical ones.
 - The first referee's (R5_sigma) lane proposal stands. The level-5 W-equation alone may be the cheapest useful input
   for it.
+
+## Addendum 2026-12-03 08:55: third referee, the cluster results and the final result.md (Claude Opus 5.5, cores 4-7)
+
+Scope: the censuses C29t, C37, C37t, C41, C41t, C53, C61, the ladder rungs R1 and R2, and `result.md` as of 131c34a
+(3 Dec 08:06). Not covered: the reruns of C53t and C61t (still on the cluster; a later addendum). Read: `result.md`,
+`NOTES.md`, `INBOX.md`, `cluster/README.md`, `census.sh`, `rung2.sh`, `census_slice.py` (and its diffs between the
+checkouts that ran), `census_merge.py`, `census_match.py`, `gen_rung.py`, the twelve cluster logs, the JOBS rows.
+All runs through `swarm/sw run M132` on cores 4-7, under 3 GB. Scripts and outputs in `review/addendum3/`:
+
+| script | what it checks | output | time |
+|---|---|---|---|
+| `survivors_indep.py` | reads every committed census log; predicts the census points of P* per prime and chart from the **first referee's** char-0 basis (`review/runs/hel_indep_0_basis.txt`), not from the lane's `exact_point.json` or `coords_mod`; compares exactly; recomputes the table | `survivors_indep.txt` | 3 s |
+| `r2_regen.py` | the six R2 inputs regenerated in a clean `git archive 85c0d57`; sha256 against `cluster/SHA256SUMS_rung2.txt` | `r2_regen.txt` | 2 x 20 min, 1.6 GB |
+| `rung_inputs_vs_r4mod.py` | the seven equations of each R2 `rab` input against X64's quotient model `r4_mod` (another prolongation code, other coordinates) at 48 random points of the plane per prime | `rung_inputs_vs_r4mod.txt` | 25 s per prime |
+| `fast_p17.py` | the `--fast` phase 1 (used by C53, C61, C53t, C61t; smoke-tested by the lane at p = 13 only) at p = 17, both charts, against the committed brute-force p = 17 censuses | `fast_p17.txt` | 2 + 5 min |
+| `guard_polys.py` | the omega_F guard of the top rung and the quartic of gam, as resultants of the first referee's basis | `guard_polys.txt` | 1 s |
+
+### The cluster checks (input, code, read-out)
+
+**Census jobs.**
+- *Input.* No input file: each job builds N_2..N_12 mod p from X64's `r4_exact.json` (`census_slice.py --prepare`,
+  one cache per output directory). The term counts in the logs agree between the two charts at each prime (p = 41:
+  502, 1,881, 5,703, 14,969, 35,445, 76,925 in C41 and C41t; p = 61: 510, 1,893, ... in C61 and C61t).
+- *Code.* The logs show the checkout of each job's last start only: 4175828, baa680d, 4ca4bbe and 85c0d57. Restarts
+  keep the finished slices, so one merge can mix slices from several checkouts. Between these checkouts the census
+  code has three versions: dc5317e, a643e39 (adds `--twist`) and f637b4e (adds `--fast`). I read both diffs.
+  - They only add the twist and fast branches; `build()` and the default path are unchanged.
+  - The twisted jobs were submitted from baa680d, where `--twist` is committed (JOBS row 12-02 13:24), so every start
+    of a twisted job ran twisted code.
+  - The mixed provenance is therefore harmless.
+  - One gap: `census_merge.py` takes the twist flag from the last slice file and does not check that all slices of
+    a directory agree. An assert would close it.
+- *Read-out* (`survivors_indep.py`). Only complete merges are read (64 of 64, 128 of 128). The partial merges in
+  C41_31360499, C41t_31361199 and C61_31364222 were written by the half that finished first, and are skipped.
+  In each complete run:
+  - the control is True with exactly (p-1)^2 p^2 Killing grid points;
+  - the first-failure histogram sums to the N_12 count;
+  - the table of `result.md` item 9 and `census_table.txt` reproduce, entry by entry, including the totals: 316 random
+    passes of N_14 (model 362.4) and 6 of N_16 (model 10.4).
+- *The fast phase 1* (N_2 solved for l_GG).
+  - The code handles all root cases: two roots, a double root counted once, the linear case, and N_2 identically zero
+    in l_GG (all p values).
+  - In fast mode the Killing control counts only the Killing points among the roots of N_2. It found the full
+    (p-1)^2 p^2 at p = 53 and 61, so no Killing point is lost.
+  - Rerun at p = 17 (`fast_p17.txt`, one slice per chart). Both charts are identical to the brute-force censuses
+    stage by stage:
+    - k = 1: 363,537,724 / 21,450,748 / 1,331,846 after N_2 / N_4 / N_6; then 147,764 / 78,430 / 74,242;
+    - twisted: 1,331,944 / 148,590 / 78,312 / 74,240;
+    - the same failure histograms ({14: 246, 16: 12} and {14: 246, 16: 10}).
+  - Observation: on the same machine the twisted chart took 302 s against 116 s, not in phase 1 (78 s and 84 s).
+    This fits the twisted cluster jobs being 2-4 times slower; the cause was not diagnosed.
+
+**R2.**
+- *Input.* Regenerated by `rung2.sh`'s commands in a clean `git archive 85c0d57`, the 65537 job's checkout. 4ca4bbe,
+  the 65521 job's checkout, differs from it only in the `--fast` branch of `census_slice.py`; `qslib/` is unchanged.
+  - All six sha256 equal `cluster/SHA256SUMS_rung2.txt`, which each job also checked (`sha256sum -c`: OK).
+  - Term counts and degrees equal the logs (N_14: 159,902 terms before restriction to the plane, 43,673 on it,
+    degree 36).
+- *The equations, by a second code.* At 6 x 8 random points of the plane per prime, each of the seven `rab`
+  equations equals c_j bet^(j+2) X^j Xi_4, with X^j Xi_4 evaluated by X64's `r4_mod` in quotient coordinates: the same
+  zero pattern and the same ratio. This also checks `gen_rung.py`'s restriction to the plane, its content removal
+  and the msolve formatting.
+  - Guard row: gam bet zg0^4 - 1. Target row: T zt^4 - 1, with T of 37 terms.
+- *Code.* 65521 ran at 4ca4bbe (no restart), 65537 at 85c0d57 (restart 2). Each start regenerated and rechecked its
+  inputs.
+- *Read-out.*
+  - `rab`: "Grobner basis has a single element / No solution", [1] under `-g 1 -l 44`, rc 0, not timed out, at both
+    primes.
+  - `kill` and `ctl`: BASIS with 27 elements each, and the printed heads agree at each prime. The full answers stay
+    on the cluster, so "controls equal" rests on the count and the head (Errors, item 1).
+  - Since `rab` is [1], T vanishes at every Killing point of the plane: these points lie in V(14) and have
+    gam bet != 0. T is not identically zero (verdict 10's run at the helical constants is not unit).
+
+**R1** was checked by the first referee (verdict 9). The logs (checkout 71b9f26, inputs OK, [1] at both primes) agree.
+
+### Verdicts
+
+**12. The censuses C29t, C37, C37t, C41, C41t, C53, C61** (`result.md` items 4 and 9).
+- *Statement.* For p = 29, 37, 41 in both charts and p = 53, 61 in the k = 1 chart: the non-Killing F_p-points of
+  V(30) with gam bet != 0 are exactly the reductions of P*.
+  - There are 4 at p = 41 (k = 1 chart), 2 at p = 53 (k = 1 chart), and none at 29, 37 and 61.
+  - At 37, P* reduces to bet = 0, outside the domain.
+  - In the k = 1 chart alone, only the F_p-orbits with a point at k = 1 are seen: about half (verdict 8).
+- *Grade:* **CLAIM per prime**, as before. Each condition is exact mod p. The code is the brief writer's and the
+  lane's; referees have rerun p = 13 (first referee) and p = 17 in fast mode (here).
+- *Evidence that is independent of the lane.*
+  - The survivors match, coordinate for coordinate, the reductions of P* computed from the first referee's own
+    derivation.
+  - Every prediction is met, including those written in `cluster/README.md` before the runs: 4 and 0 at 41, 2 at 53
+    (k = 1), none at 29, 37 and 61.
+  - For C53t my prediction is the lane's: exactly (g, b, rho) = (9, 43, 1) and (44, 10, 1) at
+    c = (33, 35, 2, 43, 4). For C61t: none.
+- *Missing for more:* a census by an independent engine. The checks above test the read-out and the fast path, not
+  the shared prolongation.
+
+**13. Ladder rung 2** (`result.md` items 5 and 10).
+- *Statement.* Over the random integer 2-plane of seed 7 (k = 1 chart), every point of V(14) with gam bet != 0 is
+  Killing, up to non-Killing points where the one random target T vanishes. Hence no non-Killing component of V(14),
+  and so of V, has an image of codimension <= 2 in the symmetric constant space (generic-plane caveat, about deg/10^6).
+- *Grade:* **CLAIM (two primes).** Input hash, code and read-out check, and the equations agree with a second
+  prolongation code.
+- *Precision.* The result holds for V(14), that is for N_2..N_14 only. This is stronger than the statement for V.
+
+**14. The cost extrapolation** (item 10): rung 3 at about 800-2,500 h and about 20 TB. The arithmetic is right
+(18,567/120 = 155, 27,674/84 = 330, 270 GB x 78). It is **heuristic**, from two points and at K = 2d + 10, and
+correctly labelled. As a reason to stop the plain-F4 ladder it is sound.
+
+**15. The final `result.md`.** The census table, the survivor list, the predictions, the rung timings and memories,
+the guard polynomial and the gam quartic all check (`guard_polys.txt`: each resultant from the first referee's
+basis is a constant times the polynomial of `result.md`; both are irreducible; the discriminant of the guard is
+D times a square). The corrections asked by the first review ("Errors" 1-5) are made. Every file that `result.md`
+cites as evidence is in git.
+
+### Errors and overstatements (`result.md` at 131c34a; all minor)
+
+1. Items 5 and 10, "controls equal" / "`kill` and `ctl` both BASIS with 27 elements": the logs show equal element
+   counts and equal leading elements, not a full comparison. Correct: "kill and ctl: 27 elements each, with the same
+   leading elements in the logs".
+2. Item 4 and the graph proposal: at p = 53 and 61, "the non-Killing F_p-points of V(30) ... are exactly the
+   reductions of P*" holds in the k = 1 chart only. The parenthesis says so; the graph text must keep it ("2 at
+   p = 53" becomes 4 if C53t confirms).
+3. Item 10, the meaning of the rung: add "and up to non-Killing points where the one random target T vanishes" (the
+   Job S design). The result also holds for V(14), not only for V.
+
+### Relation to the graph
+
+- **(R4^hel) [85a384b9], census bullet.** Extend it to the new primes. Proposed text:
+  > p = 13, 17, 29, 37, 41 (both charts) and p = 53, 61 (k = 1 chart): the non-Killing F_p-points of V(30) with
+  > gam bet != 0 are exactly the reductions of P* (2 + 2 at 13, 4 at 41 (k = 1), 2 at 53 (k = 1), none at 17, 29,
+  > 37, 61; at 37 P* reduces to bet = 0). CLAIM per prime.
+  - Every survivor equals, coordinate for coordinate, a reduction predicted from the referee's own char-0 basis.
+  - Every prediction is met, including those written before the runs.
+  - Controls: (p-1)^2 p^2 Killing points, all surviving, in every run.
+  - Engines: M132's census; referees reran p = 13 (brute) and p = 17 (fast phase).
+  - Requests: M132/C37, C37t, C41, C41t, C53, C61.
+  - Files: `rounds/R14/cluster_out/M132_{C37,C37t,C41,C53}/`, `rounds/R15/cluster_out/M132_{C41t,C61}/`,
+    `swarm/M132/lane/census_table.txt`, `swarm/M132/review/addendum3/survivors_indep.txt`.
+  - Verdict: REVIEW.md, addendum 3, verdict 12.
+- **(R4^hel) [85a384b9], new bullet replacing R1's.** Proposed text:
+  > Ladder rung 2 (R2). Over a random integer 2-plane of symmetric constants (seed 7, k = 1 chart, N_2..N_14), every
+  > point with gam bet != 0 is Killing; hence no non-Killing component of V(14), and so of V, has an image of
+  > codimension <= 2 in symmetric constant space (generic-plane and random-target caveats). CLAIM (two primes).
+  - `rab` [1] at 65521 (5.2 h, 268 GB) and 65537 (7.7 h, 290 GB), 32 cores.
+  - The inputs were regenerated in a clean archive (6 of 6 sha256 equal), and their equations agree with X64's
+    `r4_mod` at 96 points.
+  - Rung 3 is out of reach by plain F4: about 20 TB by the measured growth (heuristic).
+  - Requests: M132/R2. Files: `rounds/R14/cluster_out/M132_R2/`, `rounds/R15/cluster_out/M132_R2/`,
+    `swarm/M132/review/addendum3/{r2_regen,rung_inputs_vs_r4mod}.txt`.
+- **(R5) [4033d044].** No change of status. Both bullets bear on it through (R4^hel) => (R5), as the fact already
+  notes.
+- **No accepted fact changes.**
+
+### What it answers
+
+- The cluster results complete M132's level-4 programme. A non-Killing point of V other than the four helical points
+  must satisfy both of the following:
+  - it lies over a constant set of codimension >= 3 (R2);
+  - it has no F_p-point with gam bet != 0 at the seven primes, in the charts run (census).
+  That leaves mainly isolated orbits over number fields without degree-1 primes at the tested primes; the lane's
+  Chebotarev estimates quantify this and are correctly labelled heuristic. Neither (R4_sigma^hel) nor (R5_sigma) is
+  decided over C.
+- This is the right outcome for the brief's question: a measurement towards the top rung, plus a census with no
+  exceptional set in the data. The top rung is out of reach by plain F4.
+- For round 15's aim, (R5): this is level-4 evidence. M136's brief writer derives a corollary
+  (`swarm/M136/BRIEF.md`, "Known" 4): a level-5 solution is a level-4 solution, so the level-5 set lies inside V, and
+  its F_p-points lie inside the census sets checked here.
+  - The inclusion argument is sound.
+  - With verdict 12 it shows that an (R5_sigma) census at these primes and charts would repeat M132's.
+  - A level-5 census can only add primes, or the twisted charts at 53 and 61.
+  - The level-5 conditions as elimination input (M136's choice) is where new information can come from.
+
+### Tools and techniques
+
+1. **Checking a rung input against a second evaluator** (`rung_inputs_vs_r4mod.py`).
+   - At random points of the plane, it compares each equation of a generated msolve input with X^j Xi_4 from an
+     independent prolongation code, and fits the ratio c gam^A bet^B. A wrong restriction, content removal or term
+     would show.
+   - It takes 4 s per model and is generic.
+   - Use it for every future rung input, M136's level-5 inputs included (against X73's export or another engine).
+2. **The fast phase** (N_2 solved for l_GG). Now checked at p = 13 and p = 17, both charts, so it is safe to reuse.
+   The twisted chart is 2-3 times slower on the same machine, outside phase 1. Worth a look before more twisted runs.
+3. **A suggestion for `qslib/cluster/gen_solve.sh`:** print the sha256 of each answer file, so that equal control
+   answers can be read from the log (Errors, item 1).
+
+### Important
+
+1. All the cluster results reviewed here check: input hash, code provenance, read-out, and the meaning as stated
+   (verdicts 12, 13). No accepted fact is shown wrong. The graph merge can extend 85a384b9 with the texts above.
+2. M136's corollary (an (R5_sigma) census at M132's primes is already answered) rests on verdict 12, which holds.
+
+### Next steps
+
+- The C53t and C61t reruns: merge with `census_merge.py`, then run `survivors_indep.py` with their logs added to
+  RUNS. Expected: C53t exactly the two points above, C61t none. Any other survivor goes to level 5 first, with M136's
+  `brief/l5w.py` or the second referee's engine.
+- Add an assert in `census_merge.py` that all slices of a directory carry the same twist flag.

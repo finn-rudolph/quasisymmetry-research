@@ -1,0 +1,36 @@
+# SW_TIMEOUT=3000 swarm/sw run M132 swarm/M132/review/addendum3/r2_regen.py <git archive 85c0d57> <scratch>  (third referee, 3 Dec; cores 4-7)
+prepared /tmp/claude-1000/s/095860134357/scratchpad/r2/polys_p65521_K14.pkl
+census_slice.py p=65521: rc 0, 1194 s, max child RSS 1628 MB
+rung 2, seed 7, p 65521, K 14, gw 4; a = [993909, -414003, -75955, -383453, -953894], b = [[-39318, -454711, 73249, -95120, 61982], [-993474, -661260, -605137, 51999, -48846]], c_KC = [-303678, 151263, -598647, 587473]
+  N_2: 498 terms, total degree 12
+  N_4: 1469 terms, total degree 16
+  N_6: 3569 terms, total degree 20
+  N_8: 7573 terms, total degree 24
+  N_10: 14575 terms, total degree 28
+  N_12: 25994 terms, total degree 32
+  N_14: 43673 terms, total degree 36
+  rung2_s7_p65521_K14_g4_rab.ms: 9 polys, sha256 c232db4d4d41a371, lint OK
+  rung2_s7_p65521_K14_g4_ctl.ms: 12 polys, sha256 6303d78205ecba7f, lint OK
+  rung2_s7_p65521_K14_g4_kill.ms: 5 polys, sha256 1e14aa804b4f660b, lint OK
+gen_rung.py p=65521: rc 0, 3 s, max child RSS 1628 MB
+prepared /tmp/claude-1000/s/095860134357/scratchpad/r2/polys_p65537_K14.pkl
+census_slice.py p=65537: rc 0, 132 s, max child RSS 1628 MB
+rung 2, seed 7, p 65537, K 14, gw 4; a = [993909, -414003, -75955, -383453, -953894], b = [[-39318, -454711, 73249, -95120, 61982], [-993474, -661260, -605137, 51999, -48846]], c_KC = [-303678, 151263, -598647, 587473]
+  N_2: 498 terms, total degree 12
+  N_4: 1469 terms, total degree 16
+  N_6: 3569 terms, total degree 20
+  N_8: 7573 terms, total degree 24
+  N_10: 14576 terms, total degree 28
+  N_12: 25994 terms, total degree 32
+  N_14: 43673 terms, total degree 36
+  rung2_s7_p65537_K14_g4_rab.ms: 9 polys, sha256 611300334985f557, lint OK
+  rung2_s7_p65537_K14_g4_ctl.ms: 12 polys, sha256 3755c950465bb710, lint OK
+  rung2_s7_p65537_K14_g4_kill.ms: 5 polys, sha256 2335076a034d5e94, lint OK
+gen_rung.py p=65537: rc 0, 4 s, max child RSS 1628 MB
+6303d78205ecba7fc6c8fb8d06634ee2562a2b0a74022ae8e5a5f6c34a1cebb1  rung2_s7_p65521_K14_g4_ctl.ms  OK
+1e14aa804b4f660b54cb5223d31c71206d316c1c2426f646240a38960516ff42  rung2_s7_p65521_K14_g4_kill.ms  OK
+c232db4d4d41a3719729c058117e0829649c9efd7654dda9bcc1180868ba3142  rung2_s7_p65521_K14_g4_rab.ms  OK
+3755c950465bb71017b4b153720153f28a3ec8dddcf25be93700e2bb6f17da0b  rung2_s7_p65537_K14_g4_ctl.ms  OK
+2335076a034d5e945cc02c268fd8768ba8a8aa95acfb8f43d4bed707d7da7bb8  rung2_s7_p65537_K14_g4_kill.ms  OK
+611300334985f55767b653e5c9e05ec709f28cabe3e16534f43a73a911d22c96  rung2_s7_p65537_K14_g4_rab.ms  OK
+all six R2 inputs reproduce the committed sha256: True

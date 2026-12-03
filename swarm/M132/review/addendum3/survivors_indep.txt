@@ -1,0 +1,35 @@
+# swarm/sw run M132 swarm/M132/review/addendum3/survivors_indep.py  (third referee, 3 Dec; exact mod p)
+basis elements used: 296551187647568*lGG**2 - 5637080828074962*lGG + 23792348353223299 | 68600*lGG + 20595391*y**2 - 435512 | 14*w - 51*y | 20595391*hF - 494956*lGG + 8908973; 15580580768153145814*hFF - 1428525881727923286*lGG + 21632465149156382715; 918792*lGG + 20595391*omF - 87390765; 54532032688536010349*lFF - 15276646696786477660*lGG + 253630316221075128281
+p = 13 k=1     merge_p13.txt: control True (24336 = (p-1)^2 p^2: True); nonK@N12 130 (model 144); pass N14 14 (model 10.0); random pass N16 2 (model 0.92); survivors 2, predicted 2: MATCH
+   P* mod 13: D a residue mod p
+p = 13 twisted merge_p13.txt: control True (24336 = (p-1)^2 p^2: True); nonK@N12 128 (model 144); pass N14 26 (model 9.8); random pass N16 0 (model 1.85); survivors 2, predicted 2: MATCH
+   P* mod 13: D a residue mod p
+p = 17 k=1     census_p17_K12_H30.txt: control True (73984 = (p-1)^2 p^2: True); nonK@N12 258 (model 256); pass N14 12 (model 15.2); random pass N16 0 (model 0.71); survivors 0, predicted 0: MATCH
+   P* mod 17: D a non-residue (no F_p-rational conjugate) mod p
+p = 17 twisted census_p17_twisted.txt: control True (73984 = (p-1)^2 p^2: True); nonK@N12 256 (model 256); pass N14 10 (model 15.1); random pass N16 0 (model 0.59); survivors 0, predicted 0: MATCH
+   P* mod 17: D a non-residue (no F_p-rational conjugate) mod p
+p = 29 k=1     C29_31360497.txt: control True (659344 = (p-1)^2 p^2: True); nonK@N12 850 (model 784); pass N14 34 (model 29.3); random pass N16 4 (model 1.17); survivors 0, predicted 0: MATCH
+   P* mod 29: D a non-residue (no F_p-rational conjugate) mod p
+p = 29 twisted C29t_31361193.txt: control True (659344 = (p-1)^2 p^2: True); nonK@N12 758 (model 784); pass N14 16 (model 26.1); random pass N16 0 (model 0.55); survivors 0, predicted 0: MATCH
+   P* mod 29: D a non-residue (no F_p-rational conjugate) mod p
+p = 37 k=1     C37_31360501.txt: control True (1774224 = (p-1)^2 p^2: True); nonK@N12 1316 (model 1296); pass N14 24 (model 35.6); random pass N16 0 (model 0.65); survivors 0, predicted 0: MATCH
+   P* mod 37: conjugate lGG = 21: gam^2 = 13, gam bet = 0 mod p: outside the census domain; conjugate lGG = 35: gam^2 = 9, gam bet = 0 mod p: outside the census domain
+p = 37 twisted C37t_31361200.txt: control True (1774224 = (p-1)^2 p^2: True); nonK@N12 1378 (model 1296); pass N14 30 (model 37.2); random pass N16 0 (model 0.81); survivors 0, predicted 0: MATCH
+   P* mod 37: conjugate lGG = 21: gam^2 = 13, gam bet = 0 mod p: outside the census domain; conjugate lGG = 35: gam^2 = 9, gam bet = 0 mod p: outside the census domain
+p = 41 k=1     C41_31360498.txt: control True (2689600 = (p-1)^2 p^2: True); nonK@N12 1584 (model 1600); pass N14 36 (model 38.6); random pass N16 0 (model 0.78); survivors 4, predicted 4: MATCH
+   P* mod 41: D a residue mod p
+  (skipped: rounds/R14/cluster_out/M132_C41/C41_31360499.txt has an incomplete merge, 81 of 128 slices)
+p = 41 twisted C41t_31361197.txt: control True (2689600 = (p-1)^2 p^2: True); nonK@N12 1550 (model 1600); pass N14 42 (model 37.8); random pass N16 0 (model 1.02); survivors 0, predicted 0: MATCH
+   P* mod 41: D a residue mod p
+  (skipped: rounds/R15/cluster_out/M132_C41t/C41t_31361199.txt has an incomplete merge, 64 of 128 slices)
+p = 53 k=1     C53_31364211.txt: control True (7595536 = (p-1)^2 p^2: True); nonK@N12 2650 (model 2704); pass N14 34 (model 50.0); random pass N16 0 (model 0.60); survivors 2, predicted 2: MATCH
+   P* mod 53: D a residue mod p
+  (skipped: rounds/R15/cluster_out/M132_C61/C61_31364222.txt has an incomplete merge, 79 of 128 slices)
+p = 61 k=1     C61_31364223.txt: control True (13395600 = (p-1)^2 p^2: True); nonK@N12 3516 (model 3600); pass N14 48 (model 57.6); random pass N16 0 (model 0.79); survivors 0, predicted 0: MATCH
+   P* mod 61: D a non-residue (no F_p-rational conjugate) mod p
+
+prediction for the twisted chart at p = 53 (C53t, running): [(9, 43, 1, (33, 35, 2, 43, 4)), (44, 10, 1, (33, 35, 2, 43, 4))]; D a residue mod p
+prediction for the twisted chart at p = 61 (C61t, running): no survivor; D a non-residue (no F_p-rational conjugate) mod p
+
+totals over 12 complete runs: random points passing N_14: 316 (model 362.4); random passing N_16: 6 (model 10.4)
+every survivor of every complete run is exactly a predicted reduction of P*, every prediction met, controls True with (p-1)^2 p^2 Killing points: True

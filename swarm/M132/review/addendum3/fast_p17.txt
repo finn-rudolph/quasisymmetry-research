@@ -1,0 +1,12 @@
+# SW_TIMEOUT=2400 swarm/sw run M132 swarm/M132/review/addendum3/fast_p17.py <scratch>  (third referee, 3 Dec; cores 4-7; exact mod 17)
+fast phase 1 (83.5 s): candidates (roots of N_2) and survivors after [2, 4, 6]: [363537724, 21450748, 1331846]; degenerate (N_2 = 0 for all l_GG) grid points: 0
+positive control: 73984 Killing grid points (gam bet != 0); all survive N_2..N_12: True (2.6 s)
+Hurwitz check of the 258 non-Killing survivors (orders 14..30, 12.0 s): first failing order -> count {14: 246, 16: 12}
+non-Killing survivors of ALL even orders up to 30: 0
+k=1 chart, fast: 116 s; Killing grid points 73984 (all survive: True); hist [('after N2+N4+N6', 1331846, 73984, 1257862), ('after N8', 147764, 73984, 73780), ('after N10', 78430, 73984, 4446), ('after N12', 74242, 73984, 258)]; first-fail {'14': 246, '16': 12}; survivors []
+fast phase 1 (78.2 s): candidates (roots of N_2) and survivors after [2, 4, 6]: [363565468, 21453630, 1331944]; degenerate (N_2 = 0 for all l_GG) grid points: 0
+positive control: 73984 Killing grid points (gam bet != 0); all survive N_2..N_12: True (2.4 s)
+Hurwitz check of the 256 non-Killing survivors (orders 14..30, 11.9 s): first failing order -> count {14: 246, 16: 10}
+non-Killing survivors of ALL even orders up to 30: 0
+twisted chart, fast: 302 s; Killing grid points 73984 (all survive: True); hist [('after N2+N4+N6', 1331944, 73984, 1257960), ('after N8', 148590, 73984, 74606), ('after N10', 78312, 73984, 4328), ('after N12', 74240, 73984, 256)]; first-fail {'14': 246, '16': 10}; survivors []
+# committed brute-force references: brief/census_p17_K12_H30.txt (k = 1: phase 1 after [2,4,6,8] = [363537724, 21450748, 1331846, 147764]; N10 78430, N12 74242 = 73984 Killing + 258; first fail {14: 246, 16: 12}); lane/census_out/census_p17_twisted.txt (after N2+N4+N6 1331944, N8 148590, N10 78312, N12 74240 = 73984 + 256; first fail {14: 246, 16: 10}). Identical.

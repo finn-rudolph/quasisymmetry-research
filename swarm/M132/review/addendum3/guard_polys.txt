@@ -1,0 +1,4 @@
+# swarm/sw run M132 swarm/M132/review/addendum3/guard_polys.py  (third referee, 3 Dec; exact over Q)
+omega_F guard: resultant = (332549382267218704) * result.md polynomial: True; irreducible over Q: True
+gam quartic: resultant = (332549382267218704) * result.md polynomial: True; irreducible over Q: True
+discriminant of the omega_F guard / D: {3: 4, 71: 1, 593: 1, 1823: 2, 1015356247: 1} D = 42749544067441 = {71: 1, 593: 1, 1015356247: 1}

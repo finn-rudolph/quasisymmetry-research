@@ -12,9 +12,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   same worktree (R14 JOBS.md SUB row 12-02 20:50); never M122's code again. On CERTIFICATE OK: tell the user first;
   then refcheck.py (about 3x the file in memory), a referee batched with the ILINE6 and UNIVPURE7 addenda, PROOF_B.md;
   then remove the LU file (195 GB) with cluster_rm.sh.
-- **M132 ENDED** 08:08 (resumed about 07:58, ran 10 min; result.md final). Its referee addendum for the cluster
-  results runs (Opus, cores 4-7, 3 GB; into swarm/M132/REVIEW.md). Then: usage in LANES.md, commit, tell the user.
-  C53t/C61t later: a late referee (the expected survivors are in result.md, "Unfinished runs").
+- **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 09:25): all confirmed, CLAIM. C53t/C61t: a late
+  referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **X75 RUNNING** from 08:40 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 0-3, 3 GB): (R5) nonconstant curvature,
   alternative-2 poles first, E_6 secondary. Its brief writer's first test is unrefereed (BRIEF_NOTES.md).
 - **M136 RUNNING** from 08:45 (Opus xhigh Agent, cores 8-11, 3 GB, 4 h): (R5_sigma) by M132's ladder with the level-5 W
@@ -22,8 +21,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   a rung-2 cluster request at once.
 - **X76** (independent, the user's quotient question; Astra ultra, cores 12-15, 2 GB, no time limit: technical bound
   720 h; started 3 Dec 08:4x). Logs swarm/.state/indep_X76.*; when it ends: --collect, then a referee.
-- **Memory shares:** referee M132 3 + brief writers X75 3, M136 3 + X76 2 = 11 GB until the referee and the brief writers
-  end (the cap is 9 GB); then X75 and M136 lanes 3 GB each with X76 2 GB.
+- **Memory shares:** X75 3, M136 3, X76 2 = 8 GB of 9; a late referee gets at most 1 GB beside them.
 - **C53t, C61t reruns** (24 h each, submitted 3 Dec 07:50): 31463542 (C53t, 13 slices left), 31463544/46/48 (C61t
   slices 0-31, 32-63, 96-127). Expected C53t exactly 2 helical, C61t 0. Answers into M132's INBOX and OUT rows.
 - **Watcher:** a background task of this session; restart it after every exit:
