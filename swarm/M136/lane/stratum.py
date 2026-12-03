@@ -28,6 +28,7 @@ ap.add_argument('--gw', type=int, default=4); ap.add_argument('--kinds', default
 ap.add_argument('--run', type=int, default=0); ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--linalg', type=int, default=None); ap.add_argument('--maxgb', type=float, default=2.6)
 ap.add_argument('--tag', default='')
+ap.add_argument('--echart', action='store_true', help='replace the target variable of KC_j (hF, rho, hFF, lGG) by e = KC_j (unit coefficient); target e')
 ap.add_argument('--plane', type=int, default=0, help='rung: the free constants on a random integer plane of this dimension (seed --seed); a ladder rung, not the top')
 ap.add_argument('--seed', type=int, default=7)
 ap.add_argument('--dumpeqs', default=None, help='pickle the equations (dicts over the 8 top names), labels, target')
@@ -103,6 +104,23 @@ kcj = strip_units(KC[J - 1])
 q, rem = divmod(strip_units(mu), kcj)
 assert rem.is_zero() and is_unit(q), 'pivot minor is not KC_%d times a unit' % J
 print('stratum %d: pivot minor of rows 0, %d = KC%d * (%s): checked' % (J, J, J, q), flush=True)
+if args.echart:
+    var = ('hF', 'rho', 'hFF', 'lFF' if args.lam else 'lGG')[J - 1]
+    jv = ix[var]
+    cf = kcj.derivative(jv)
+    assert kcj.degrees()[jv] == 1 and is_unit(cf), (var, cf)
+    num, den = G[jv] - (kcj - cf * G[jv]), cf          # var = (e - rest)/coef, e stored in var's slot
+    rows = {k: [subst(x, var, num, den, max(y.degrees()[jv] for y in v)) for x in v] for k, v in rows.items()}
+    N = {k: subst(f, var, num, den) for k, f in N.items()}
+    KC = [subst(f, var, num, den) for f in KC]
+    r0 = rows[0]
+    E = []
+    for r in range(1, J):
+        lam_, rem = divmod(rows[r][0], r0[0])
+        assert rem.is_zero()
+        E.append(strip_units(rows[r][2] - lam_ * r0[2]))
+    kcj = G[jv]
+    print('  echart: %s replaced by e = KC%d' % (var, J), flush=True)
 
 
 def det3(a, b, c):
@@ -175,7 +193,7 @@ if args.dumpeqs:
     pickle.dump({'labels': labels, 'eqs': [f.to_dict() for f in eqs], 'target': kcj.to_dict(), 'names': names,
                  'subs': subs_vars, 'lam': args.lam, 'fix': fixd}, open(args.dumpeqs, 'wb'))
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_d%d_s%d' % (args.plane, args.seed) if args.plane else '', args.tag)
+tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_e' if args.echart else '', '_d%d_s%d' % (args.plane, args.seed) if args.plane else '', args.tag)
 guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in fv): 1}
 files = []
 for kind in args.kinds.split(','):

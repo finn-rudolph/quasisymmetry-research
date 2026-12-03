@@ -1,4 +1,4 @@
-STATUS 09:41 | now: ST3 (top, stratum 3) = [1] at 65537 and S1R2 = [1] at 65537 (cluster); new requests S2R2, S2R3, S1R3 (ladder of the hard strata) | since last: positive control at P* (stratum 1 sees P* at level 4; [1] at level 5); stratum.py --plane reproduces build_l5's rung-1 input byte for byte | next: read ST1, ST2, second primes; result.md
+STATUS 09:50 | now: cluster: ST3 (top, S3) [1] at both primes; S1R2 [1] at both primes; S2R2 [1] at 65521; ST1, ST2, S1R3, S2R3 running/queued; drafting result.md | since last: target-variable chart (echart) gives ~1.5x on slices; all stratum equations irreducible; monomial changes gain <= 2 degrees | next: read ST1, ST2, S1R3, S2R3; result.md
 
 # M136 notes
 
@@ -52,3 +52,12 @@ STATUS 09:41 | now: ST3 (top, stratum 3) = [1] at 65537 and S1R2 = [1] at 65537 
 10. **Positive control at P*'s constants** (lane/pstar_control.sh, .txt; rung 0, 65537): stratum 1 with level 4
     only (N_2..N_12, target KC1; exact) is NOT unit (5 leading monomials: P*'s helical pair lies in S1, KC1 != 0);
     with E, D added: [1]. Stratum 2 at level 4: [1] (P* is not in S2).
+11. **Cluster answers (rab, -l 44: unit answers sound; controls kill = ctl where run).**
+    - ST3 (stratum 3, TOP, 6 unknowns): [1] at 65537 (358 s, 23.7 GB) and 65521 (494 s, 22.7 GB). CLAIM.
+    - S1R2 (stratum 1 on M132's 2-plane): [1] at 65537 (556 s, 23 GB) and 65521 (224 s, 20.5 GB). CLAIM.
+    - S2R2 (stratum 2 on a 2-plane of hFF, omF, lFF, lGG): [1] at 65521 (78 s, 8.6 GB).
+12. Equation sets at rung 1 (S1, S2): X4..X10 with R5..R9 all within 7-10 s, 0.5-0.7 GB: the [1] comes from the
+    low-degree equations; more equations neither help nor hurt there. All S1/S2 equations are irreducible
+    (lane/factor_eqs.py). Monomial changes x -> x gam^i bet^j (lane/monomial_change.py): best is hF -> gam hF'
+    (D_n degrees -2) for S1; the target-variable chart (stratum.py --echart: e = KC_j replaces hF/rho/hFF/lGG) gives
+    ~1.5x on slices (S3 with lGG fixed: 12.3 s 0.63 GB against 18.6 s 1.1 GB). Not orders of magnitude.
