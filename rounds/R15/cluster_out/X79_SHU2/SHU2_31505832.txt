@@ -1,0 +1,29 @@
+cluster_out.py copy of job 31505832 (request X79/SHU2), 12-03 16:07 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31505832|X79-SHU2|mit_preemptable|FAILED|3:0|00:50:04|13:00:00|2026-12-03T15:15:16|2026-12-03T16:05:20|0|node2902|32|380G||~/orcd/scratch/orch/mhd_x79_shu|~/orcd/scratch/orch/mhd_x79_shu/../out/X79/SHU2/slurm.out
+31505832.batch|batch||FAILED|3:0|00:50:04||2026-12-03T15:15:16|2026-12-03T16:05:20||node2902|32||365835456K||
+31505832.extern|extern||COMPLETED|0:0|00:50:04||2026-12-03T15:15:16|2026-12-03T16:05:20||node2902|32||||
+
+== Slurm log slurm.out (1986 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_x79_shu/../out/X79/SHU2/slurm.out
+host node2902 job 31505832 restart 0 start 2026-12-03T15:15:19-05:00 checkout 24504481: python swarm/X79/axis/cluster_shear.py universal 40031 --n 13 --threads 32 --memory 348 --timeout 43200
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+{"m": 2, "residuals": [], "sec": 0.001}
+{"m": 3, "residuals": [], "sec": 0.003}
+{"m": 4, "residuals": [], "sec": 0.003}
+{"m": 5, "residuals": [], "sec": 0.006}
+{"m": 6, "residuals": [], "sec": 0.015}
+{"m": 7, "residuals": [], "sec": 0.065}
+{"m": 8, "residuals": [{"y": 7, "terms": 1229, "degrees": [5, 5, 3, 3, 2, 1, 13, 7], "total": 20, "ell_shift": -2}], "sec": 0.324}
+{"m": 9, "residuals": [{"y": 7, "terms": 2586, "degrees": [6, 6, 3, 3, 2, 2, 16, 8], "total": 24, "ell_shift": -3}], "sec": 1.655}
+{"m": 10, "residuals": [{"y": 7, "terms": 5029, "degrees": [7, 7, 4, 4, 2, 2, 19, 9], "total": 28, "ell_shift": -4}, {"y": 9, "terms": 5751, "degrees": [7, 7, 4, 4, 2, 2, 20, 9], "total": 29, "ell_shift": -5}], "sec": 7.979}
+{"m": 11, "residuals": [{"y": 7, "terms": 9150, "degrees": [8, 8, 4, 4, 3, 2, 22, 10], "total": 32, "ell_shift": -5}, {"y": 9, "terms": 10296, "degrees": [8, 8, 4, 4, 3, 2, 23, 10], "total": 33, "ell_shift": -6}], "sec": 35.145}
+{"m": 12, "residuals": [{"y": 7, "terms": 15820, "degrees": [9, 9, 5, 5, 3, 2, 25, 11], "total": 36, "ell_shift": -6}, {"y": 9, "terms": 17644, "degrees": [9, 9, 5, 5, 3, 2, 26, 11], "total": 37, "ell_shift": -7}, {"y": 11, "terms": 19464, "degrees": [9, 9, 5, 5, 3, 2, 27, 11], "total": 38, "ell_shift": -8}], "sec": 141.541}
+PASS
+Guarded input shear_universal_40031_13.in bytes 2090240 sha256 0ce9f8ff1ef4333b41ae301ec3bd885fc0aaae1fc325fb9a080a7ba1a1a3b078
+msolve -g 1 -l 44 -t 32
+NO ANSWER (memory cap: resident 348.03 GB above max_rss_gb 348.00 (killed)); input sha256 0ce9f8ff1ef4333b; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 2811.4 s; peak 348.03 GB
+UNFINISHED: elimination produced no complete answer
+rc=3 end 2026-12-03T16:05:20-05:00
+

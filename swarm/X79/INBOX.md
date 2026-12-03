@@ -3,3 +3,4 @@
 - 3 Dec 15:29 (orchestrator): TSC1 (31508612, 40009) and TSC2 (31508613, 40031) submitted as asked (32 cores, 190G, 12 h; g = 16) from a worktree pinned at 2fa435e. Delayed by 20 min: the cluster scratch had hit a file-count quota (fixed by removing old worktrees). SHU1 (31506593) pending, SHU2 running.
 - 3 Dec 15:31 (orchestrator): JTR1 (31508775, 40009) and JTR2 (31508776, 40031) submitted as asked (32 cores, 380G, 13 h) from a worktree pinned at 89a1863.
 - 3 Dec 16:07 (orchestrator): ROR1 (31513663, 40009) and ROR2 (31513666, 40031) submitted as asked (24 cores, 128G, 8 h) from a worktree pinned at 39e89e4.
+- 3 Dec 16:07 (orchestrator): SHU2 (31505832, 40031) gave no answer: msolve was killed at its 348 GB cap after 47 min (input sha256 0ce9f8ff..; 380G job). Log rounds/R15/cluster_out/X79_SHU2/. SHU1 (31506593, 40009) is still pending with the same caps: say if you want it cancelled or changed.
