@@ -362,13 +362,22 @@ T = sum((f * (c % p) for f, c in zip((KC1, KC2, KC3, KC4), ci)), S.constant(0))
 if args.tgt == 'KC1':
     T = KC1
 
+afix = {}
+if args.dump:
+    av = (g('g0')[0], tuple(1 if j == idx['K0'] else 0 for j in range(n)))     # the slope a = g/K
+    for k in range(1, 5):
+        av = D(av)
+        fx = fix(av)
+        afix[k] = (fx[0].to_dict(), fx[1])
 if args.dump:
     import pickle
     dd = {'names': ('gam', 'bet', 'rho') + TN, 'p': p, 'ci': ci,
           'N': {k: v.to_dict() for k, v in NX.items()}, 'W': {k: v.to_dict() for k, v in W.items()},
           'KC': [f.to_dict() for f in (KC1, KC2, KC3, KC4)],
           'rows': {k: [x.to_dict() for x in row_at(k)] for k in range(NM + 1)},
-          'hrows': {nm: [[x.to_dict() for x in r] for r in v] for nm, v in HROWS.items()}}
+          'hrows': {nm: [[x.to_dict() for x in r] for r in v] for nm, v in HROWS.items()},
+          'Qfix': {k: (lambda fx: (fx[0].to_dict(), fx[1]))(fix(J['Q%d' % k])) for k in (2, 3)},
+          'afix': afix}
     pickle.dump(dd, open(args.dump, 'wb'))
     print('dumped to', args.dump, flush=True)
 out = Path(args.out)

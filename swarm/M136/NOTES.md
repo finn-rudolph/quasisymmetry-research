@@ -93,3 +93,5 @@ STATUS 10:30 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md drafted | s
     KC3, KC4 units deeper): L2's non-Killing set is exactly (A), and none of its points is in V5.
 19. S4 subsets (--drop, -l 2): [1] with E + D (no N), with N + E (no D), with N + D (no E); not with E alone or one N
     with E. Redundant; no small certificate.
+20. **Slope = strata, j = 1..4** (lane/slope_strata.py, .txt; D^k a from build_l5.py's prolongation, dump 'afix',
+    both primes): on S_j, D^k a = 0 at Fix for k < j and D^j a = KC_j x unit (units 1, 1024, 4, -1024 mod 65537).

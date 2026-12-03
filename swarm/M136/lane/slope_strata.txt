@@ -1,0 +1,12 @@
+== 65537
+S1: D^k a = 0 at Fix for k < 1: True; D^1 a = KC1 * (1): True
+S2: D^k a = 0 at Fix for k < 2: True; D^2 a = KC2 * (1024): True
+S3: D^k a = 0 at Fix for k < 3: True; D^3 a = KC3 * (4): True
+S4: D^k a = 0 at Fix for k < 4: True; D^4 a = KC4 * (64513): True
+ALL OK
+== 65521
+S1: D^k a = 0 at Fix for k < 1: True; D^1 a = KC1 * (1): True
+S2: D^k a = 0 at Fix for k < 2: True; D^2 a = KC2 * (31667): True
+S3: D^k a = 0 at Fix for k < 3: True; D^3 a = KC3 * (4): True
+S4: D^k a = 0 at Fix for k < 4: True; D^4 a = KC4 * (33854): True
+ALL OK

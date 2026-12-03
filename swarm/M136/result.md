@@ -30,11 +30,11 @@ Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
    > V5 minus Killing = union over j = 1..4 of (S_j minus {KC_j = 0}), and on S_j minus {KC_j = 0} the consistency
    > of rows 0..7 is EQUIVALENT to E_1 = ... = E_(j-1) = 0 and det(rows 0, j, n) = 0 for j < n <= 7.
 
-   Geometrically: the strata are the orders of stationarity of the slope a = g/K at the symmetry point. From the field
-   equations, Da = KC1 at Fix; on KC1 = 0, D^2 a = 4 i gam KC2; on KC1 = KC2 = 0, D^3 a = (4 gam / bet)(Q0 Q2 - Q1^2),
-   the form of KC3 (`lane/slope.py`, `slope.txt`: exact, symbolic, Q2 left as a symbol; j = 4 not checked). So S_j
-   = {a stationary to order j - 1 at the symmetry point, not to order j}, and Killing = stationary to all orders, the
-   case of X73's stationary-slope argument. [exact mod p;
+   Geometrically: **the strata are the orders of stationarity of the slope a = g/K at the symmetry point.** On S_j,
+   D^k a = 0 at Fix for k < j and D^j a = KC_j times a unit, j = 1..4 (`lane/slope_strata.py`, `slope_strata.txt`:
+   D^k a computed with the generator's own prolongation, exact mod 65537 and 65521; by hand: Da = KC1,
+   `lane/slope.py`). So S_j = {a stationary to order j - 1 at the symmetry point, not to order j}, and Killing =
+   D a = ... = D^4 a = 0 there, the case of X73's stationary-slope argument. [exact mod p;
    `lane/chain.py`; `lane/stratum.py` asserts every proportionality and every pivot factorisation symbolically for
    each input it writes; the E_r, D_n agree with the numeric Hurwitz rows of `brief/l5w.py` at random stratum points
    up to units, `lane/xcheck_strata.txt`]
@@ -93,8 +93,9 @@ codimension <= 2). In S3 and S4 it holds at every constant (CLAIM). Isolated poi
    Exact (-l 2) at both primes: the L2 read-out (main finding 1; `l2_readout.txt`).
 6. **Positive control at P*** (`pstar_control.sh`, `.txt`): main finding 5.
 7. **Line check** (`qslib.calibrate` on the S1 input): guard weight 4 uses 4.1x less CPU than 1.
-8. **Slope** (`slope.py`, `slope.txt`): Da = KC1 at Fix; D^2 a = 4 i gam KC2 on KC1 = 0; D^3 a = (4 gam / bet)
-   (Q0 Q2 - Q1^2) on KC1 = KC2 = 0. [exact, symbolic]
+8. **Slope** (`slope_strata.py`, `.txt`; `slope.py`, `.txt`): on S_j, D^k a = 0 (k < j) and D^j a = KC_j x unit at
+   Fix, j = 1..4 (Da = KC1; D^2 a = 4 i gam KC2 on KC1 = 0; D^3 a = (4 gam / bet)(Q0 Q2 - Q1^2) on S3). [exact mod
+   two primes; symbolic for j <= 3]
 9. **H rows** (`hrows_test.txt`, `xcheck_h.txt`): see "What failed". [numeric mod 1000037 and exact mod 65537,
    internally checked]
 
