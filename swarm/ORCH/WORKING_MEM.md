@@ -26,7 +26,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
 - **M136 ENDED and refereed** (REVIEW committed): S3, S4 [1] (CLAIM); S2 a finite set (not 'isolated points of V5':
-  for the merge, use the review's wording); S1 open above rung 2. Addendum when ST2 and S1R3 end (both primes).
+  for the merge, use the review's wording); S1 open above rung 2. Addendum when ST2 and S1R3 end (both primes); ST2 at 65521 OOM at 398 GB (no answer, 18:36).
   M132's C53t (done) and C61t: a late referee with M136's W filter. Cores 8-11 free.
 - **X76 ENDED** and refereed (REVIEW.md, 09:20): no errors; three small new results for the graph merge; no new lane on
   the quotient (the referee). Its optional next question (bundle form: which curvature components force the fibre loop
