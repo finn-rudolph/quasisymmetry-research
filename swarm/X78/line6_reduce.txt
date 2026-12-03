@@ -1,0 +1,15 @@
+X (11, 489) to (11, 489) []
+L (18, 2150) to (18, 2150) []
+U (21, 3884) to (21, 3884) []
+V (21, 3736) to (21, 3736) []
+Psi (26, 8103) to (26, 8103) []
+Nu (31, 17744) to (31, 17744) []
+Nv (31, 17743) to (31, 17743) []
+boundary c U V restricted degrees/terms (6, 23) (6, 21) gcd (2, 4)
+boundary d U V restricted degrees/terms (6, 23) (6, 21) gcd (2, 4)
+boundary Da U V restricted degrees/terms (35, 1823) (35, 1552) gcd (0, 1)
+boundary Db U V restricted degrees/terms (35, 1705) (35, 1823) gcd (0, 1)
+boundary c Nu Nv restricted degrees/terms (10, 43) (10, 43) gcd (6, 12)
+boundary d Nu Nv restricted degrees/terms (10, 43) (10, 43) gcd (6, 12)
+boundary Da Nu Nv restricted degrees/terms (51, 2714) (51, 4438) gcd (43, 2210)
+boundary Db Nu Nv restricted degrees/terms (51, 4438) (51, 2714) gcd (43, 2210)

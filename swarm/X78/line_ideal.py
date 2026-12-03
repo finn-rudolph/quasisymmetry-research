@@ -135,7 +135,7 @@ def det(mat,R):
         ans+=term
     return ans.reduced()
 
-def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=False):
+def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=False,alternate_quartic=None):
     (t,c,d),R,ts,i=poly_orbit(p,kind,seed,lower=lower,anchor=anchor)
     zero=R.constant(0);one=R.constant(1);a=R.poly(R.r.gen(0));b=a+t
     h=lower[0];Da=h-a*a-2*t*c;Db=h-b*b+2*t*d
@@ -196,6 +196,8 @@ def make(p,kind,seed,need_six=True,more=False,lower=LOWER,anchor=(2,3,5),audit=F
         val={j:collect(j,0) for j in (1,2,3)}
         P=(collect(2,1)-2*(A+B)*val[2]-2*a1*(val[3]-val[2])-2*b1*(val[2]-val[1])).reduced()
         equations['Psi']=clean(P)
+        if alternate_quartic:
+            equations.update(alternate_quartic(R,ts,i,t,a,b,raw6,xi,upnames,den,top,val,clean))
         if more:
             u,v=[R.poly(R.r.gen(k)) for k in (1,2)]
             Dc,Dd=c*(u+B-A),d*(v+A-B)
