@@ -10,7 +10,8 @@ Status: opened <date> after round <n-1>'s close. Agreed with the user: <the roun
 
 ## Next lanes
 
-At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
+Lane candidates: proposals from referees, lanes or other agents, at most 10, each removed when launched or dropped
+(`rules/ORCH.md`, A lane's life). Source in brackets.
 
 - <problem; setup>
 
