@@ -1,0 +1,79 @@
+cluster_out.py copy of job 31490097 (request M138/AFFW), 12-03 14:02 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31490097|M138-AFFW|mit_preemptable|COMPLETED|0:0|00:05:11|12:00:00|2026-12-03T13:56:17|2026-12-03T14:01:28|1|node2617|16|128G||~/orcd/scratch/orch/mhd_m138|~/orcd/scratch/orch/mhd_m138/../out/M138/AFFW/slurm.out
+31490097.batch|batch||COMPLETED|0:0|00:05:11||2026-12-03T13:56:17|2026-12-03T14:01:28||node2617|16||3898016K||
+31490097.extern|extern||COMPLETED|0:0|00:05:11||2026-12-03T13:56:17|2026-12-03T14:01:28||node2617|16||||
+
+== Slurm log slurm.out (7520 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138/../out/M138/AFFW/slurm.out
+host node2617 job 31490097 restart 1 start 2026-12-03T13:56:21-05:00 checkout cfe1ac03: bash swarm/M138/cluster/job.sh AFFW ../out/M138/AFFW
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 AFFW: 16 threads, msolve cap 120 GB, out ../out/M138/AFFW
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [23] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 2 new conditions, terms [174, 23] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 8 new conditions, terms [294, 106, 475, 313, 174, 37, 612, 211] (0.1s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [1048, 637, 1718, 1086, 651, 271, 1778, 805] (0.4s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [2814, 1167, 2888, 2288, 635, 2279, 4367, 2935, 1917, 1168, 676, 279, 4853, 3005, 2379, 1065, 4870, 2391] (4.6s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [7809, 4313, 7289, 6976, 3620, 2420, 6978, 11723, 8488, 6430, 4345, 2430, 1090, 12293, 7933, 7032, 12305, 6107] (16.8s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [18279, 4331, 21414, 22478, 14323, 8068, 2030, 21443, 22536, 14318, 8055, 22444, 26861, 19749, 16768, 11240, 6922, 4458, 2464, 1090, 33013, 23045, 22616, 14345, 8385, 3722, 33013, 23042, 22624, 14323, 32960, 14280] (80.3s)
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 114.9s -> ../out/M138/AFFW/raw_L11_sss.json
+raw: 87 conditions in 31 names (5.2s)
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [15, 15, 15, 20, 16, 12, 17, 16, 22, 20, 16, 21, 25, 22, 16, 18, 23, 22, 21, 16, 13, 28, 25, 22, 28, 21, 31, 28, 26, 23, 18, 31, 28, 26, 23, 25, 24, 23, 22, 21, 16, 13, 31, 26, 23, 19, 34, 31, 28, 26, 34, 28]; terms [1830, 1830, 1830, 8020, 3305, 782, 3093, 2399, 14012, 8020, 3305, 8344, 25216, 14197, 3305, 4284, 17864, 14060, 8354, 3305, 1059, 41586, 25216, 14197, 44457, 8345, 72171, 42199, 25803, 14598, 4284, 72655, 42804, 25378, 14679, 30158, 20910, 14659, 14061, 7760, 3305, 1059, 72172, 25773, 14611, 5299, 118051, 72656, 44234, 25379, 118049, 44457]; guards ['v', 't', 'u']; pivots [('a2v', 5), ('s2v', 7), ('a3v', 6), ('nr4', 7), ('s3v', 8), ('a4v', 7), ('ni4', 7), ('nr5', 9), ('s4v', 9), ('a5v', 8), ('ni5', 8), ('nr6', 9), ('s5v', 10), ('a6v', 9), ('ni6', 9), ('nr7', 10), ('s6v', 11), ('a7v', 10), ('ni7', 11), ('nr8', 11), ('a8v', 11), ('s7v', 11)] (86.8s)
+WROTE ../out/M138/AFFW/core_all_65521.pkl
+corehash ../out/M138/AFFW/core_all_65521.pkl b741830e58071cfc2ad53dd880eb097876fb592191bc4c31985d3c2b7c008e58 (52 polys, names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'v'])
+restricted to 3:1:5:2:7:4: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u']
+corehash ../out/M138/AFFW/core_plane.pkl 9462fe7cf751ed7f03388f97bc767d2e1c68422962ffe4f016ddac8211752726 (52 polys, names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u'])
+GEN OK plane
+input core_plane_W1.3.4.m2.5.2_e5_drl0: 52 generators in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'm', 'l'], degrees {12: 1, 13: 2, 15: 3, 16: 6, 17: 1, 18: 2, 19: 1, 20: 2, 21: 4, 22: 5, 23: 5, 24: 1, 25: 3, 26: 4, 28: 6, 31: 4, 34: 2}, sha256 79efc962a1d9bf4d5a2180a37188392452dd6f8e191d81225c7a6865eb9a97d5
+BASIS (g2, 5188 elements, eliminating 5); input sha256 79efc962a1d9bf4d; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 49.6 s; peak 2.97 GB
+RESULT core_plane_W1.3.4.m2.5.2_e5_drl0: elimination ideal in ['m', 'l'] has 23 basis elements; homogeneous True; degrees {37: 21, 38: 1, 40: 1}
+PURE DEGREE 37 (smallest degree of a basis element); elements of that degree: 21
+  deg 37, 18 terms: l^20*m^17 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^19*m^18 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^18*m^19 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^17*m^20 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^16*m^21 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^15*m^22 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^14*m^23 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^13*m^24 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^12*m^25 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^11*m^26 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^10*m^27 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^9*m^28 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^8*m^29 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^7*m^30 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^6*m^31 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^5*m^32 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^4*m^33 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^3*m^34 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^2*m^35 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: l^1*m^36 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 37, 18 terms: m^37 + l^21*m^16 + l^22*m^15 + l^23*m^14 + l^24*m^13 + l^25*m^12 + l^26*m^11 + l^27*m^10 ...
+  deg 38, 17 terms: l^22*m^16 + l^23*m^15 + l^24*m^14 + l^25*m^13 + l^26*m^12 + l^27*m^11 + l^28*m^10 + l^29*m^9 ...
+[64 s] done
+	Command being timed: "python swarm/M138/elim.py ../out/M138/AFFW/core_plane.pkl ../out/M138/AFFW/AFFW --w s1v=3,nr2=2,nr3=4,ni2=3,ni3=5 --sub 1:3:4:-2:5:2 --expect 79efc962a1d9bf4d --elim-drl 0 --threads 16 --timeout 42000 --maxgb 120"
+	User time (seconds): 349.90
+	System time (seconds): 11.54
+	Percent of CPU this job got: 562%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:04.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3115860
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1206127
+	Voluntary context switches: 639283
+	Involuntary context switches: 6917
+	Swaps: 0
+	File system inputs: 770088
+	File system outputs: 770104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+rc=0 end 2026-12-03T14:01:28-05:00
+
