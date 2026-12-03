@@ -6,7 +6,7 @@ group = "(AX)(i)"
 tags = ["AX", "vacuum"]
 status = "partial"
 part_of = "73f54d5f|(AX)(i)"
-updated = "2026-12-01 21:40 by the graph merge of round 13's close (Claude Opus 5.5)"
+updated = "2026-12-02 20:30 by the graph merge of round 14's close (Claude Opus 5.5)"
 statement = """
 (AX)(i) at stage 10 on the lines (t, -7, 2), (3, t, 2), (3, -7, t) and (3 + 5t, -7 + 2t, 2 + 11t): no jet at any
 point with h0 g0 s0 != 0."""
@@ -58,7 +58,25 @@ primes = "65521, 65519"
 engines = "msolve on M119's presentation (lane and referee)"
 files = ["swarm/M123/lane/evidence/msolve_lines.txt", "swarm/M123/review/logs/msolve_lines_referee.txt"]
 depends_on = ["3ba63c5c|M119's stage-10 presentation (alg_jets.py; gen_full.py's numerators)", "cf2727dc|msolve"]
+
+[[evidence]]
+level = "CLAIM"
+grade = "CLAIM"
+verdict = """
+Three of M60's four lines [1de2d8ff] now lie in planes decided at two primes. (3, -7, s0) was already exact. ...
+[1de2d8ff]: add an evidence line: "(3, g0, 2) lies in the plane 2h0 = 3s0, and (h0, -7, 2) in 2g0 = -7s0. Both planes
+are decided at stage 10 mod 65519 and 65521 (M123 CONES), [CLAIM | two primes]." (M123 REVIEW, Addendum 2026-12-01:
+CONES, Short answer, Section 3)"""
+verdict_refs = ["swarm/M123/REVIEW.md#Addendum 2026-12-01: CONES"]
+covers = "the lines (3, t, 2) (in the plane 2h0 = 3s0) and (t, -7, 2) (in the plane 2g0 = -7s0)"
+stage = "10"
+primes = "65519, 65521"
+engines = "msolve master -g 1 -l 44 on M119's presentation (cone families)"
+files = ["rounds/R13/cluster_out/M123_CONES/"]
+requests = ["M123/CONES"]
+depends_on = ["997e8979|(AX)(i) at stage 10 on nine planes through the origin, mod two primes (M123)"]
 +++
 The meeting point (3, -7, 2) is exact (M123 REVIEW verdict 3; on a ray of [[5be0037f|(AX)(i) at stage 10 on eight lines
 through the origin (M123)]]). No exact run finished on (t, -7, 2), (3, t, 2) or the general line (M123's LINES hm72,
-3g2, M60gen; `rounds/R13/JOBS.md`).
+3g2, M60gen; `rounds/R13/JOBS.md`). The general line is the only one of the four not in a plane decided mod p: its
+plane 41 s0 = 81 h0 + 23 g0 ran out of memory at both primes (M123 REVIEW, Addendum, Section 4).

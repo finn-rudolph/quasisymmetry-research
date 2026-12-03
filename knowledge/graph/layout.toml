@@ -59,7 +59,8 @@ groups = ["Q2", "Q2 E_T", "Q2 invariant jets", "Q2 symmetric family", "Q3", "Q4"
 name = "Closed elliptic axes: (N), (N_sigma) (the geometric route, round 13)"
 note = """(N) is the closed-axis conclusion of Theorems G, G* and (with stellarator symmetry) Theorem 1 without their finite
 inputs; parts are classes on which it is proved. The degenerate-axis route is stopped (X62 REVIEW)."""
-groups = ["(N)", "(N) structure", "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0", "Near-axis (round 3)"]
+groups = ["(N)", "(N) structure", "(R4), (R5)", "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0",
+          "Near-axis (round 3)"]
 
 [[sections]]
 name = "Tools and engines (the trust base)"
@@ -106,6 +107,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Degenerate-axis a_F = a_G = 0" = "The degenerate-axis system at a_F = a_G = 0 (settled: only circles, X62)"
 "Degenerate-axis system" = "The degenerate-axis system (M126's small-W limit; statements/degenerate_axis.md; route stopped)"
 "(N) structure" = "(N): the near-axis hierarchy at W != 0 (identities, reductions, what does not lift)"
+"(R4), (R5)" = "(R4), (R5): the local germ questions at W != 0 ((R4) refuted by P*; (R4^hel), (R5) open)"
 "(N)" = "(N), (N_sigma): no exactly QS vacuum field with a closed elliptic axis (M126 brief; statements/N_closed_axis.md)"
 "Q6 exceptional data" = "Q6: exceptional symmetric data (X17-X23)"
 "Q5 class (b)" = "Q5: class (b) on U, rounds 3-5 (magnetic symmetry, rank strata, stage-L conditions, finite type, MHS)"
@@ -127,6 +129,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "26a5016c",  # Near-symmetry rigidity: genericity of the seeds (X26)
   "226f63e0",  # Tail branch: non-symmetric stage-10 jets arbitrarily close to symmetry (X15)
   "c317f52e",  # Truncated jets at symmetric seeds look non-symmetric up to about the 10-jet of B (rounds 1-2)
+  "3a5d9eb7",  # Vacuum QS rigidity near every torus of revolution, in the flux-torus topology (X72 Section 12)
+  "f9b10ec8",  # Vacuum QS rigidity near c grad(phi) in the field topology (M126 open question 5, X72)
+  "fff33442",  # Analytic pressure branches out of the toroidal vacuum are axisymmetric (X72 Section 10)
+  "89b7aa3e",  # Estimate (23): QS equilibria near the toroidal vacuum deviate mainly by a poloidal field (X72)
+  "0b1d2410",  # QS rigidity near axisymmetric equilibria with poloidal field, flux-torus topology (X72)
 ]
 "Theorems Q, K2" = [
   "56696956",  # Theorem Q
@@ -188,6 +195,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "5be0037f",  # (AX)(i) at stage 10 on eight lines through the origin (M123)
   "f8db61a8",  # (AX)(i) at stage 10 at three points and on dense open subsets of two planes and a line (M119)
   "ee476e90",  # (AX)(i) on the planes h0 = s0 and h0 = 1 (M123)
+  "997e8979",  # (AX)(i) at stage 10 on nine planes through the origin, mod two primes (M123)
   "f785685f",  # (AX)(i) at finite stages
   "84837dc3",  # (AX)(i) at stage 17 on three lines (M120)
   "0ff527cf",  # (AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)
@@ -287,6 +295,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "7ffb7d9a",  # (W) closed-line corner: inflection point of B0^(-1/2) (M44)
   "aab386a4",  # (W) closed-line corner: open cases
   "7a162f01",  # |B| is constant along a regular axis with C != 0, so the (W) closed-line branch is not Boozer (L4)
+  "950a3d5f",  # |B| is constant along a regular axis under the finite two-term condition with any C(s) (X72)
   "60a25b24",  # Validated finite zeros of the closed-line (W) jet system, no periodic axis (X1, X14)
   "91e264cc",  # On a closed-line surface every line has the same |B| profile; Bmax - Bmin is a flux function
 ]
@@ -434,8 +443,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "3ba63c5c",  # M119's stage-10 presentation (alg_jets.py; gen_full.py's numerators)
   "5ce237b1",  # M119's referee's direct T/D engine (direct_engine.py)
   "2a6a2474",  # M122's resumable probe and LU file, with M124's fixes and resumable LU
+  "1f1d5e31",  # M135's blocked lifting for M120's certificate pipeline (dixon_abcd.c, maccert.py)
   "1c96d21a",  # astra-AX0's jet system (jet_equations.py; M115)
   "64f35a61",  # M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form)
+  "6ef55225",  # X64's export of M126's field X and of X^k Xi_4 (r4_exact.json, r4_mod.py)
+  "c0286807",  # Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json)
 ]
 "Checkers" = [
   "c7158985",  # M31's SLP checkers
@@ -489,12 +501,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "edee85c6",  # Vacuum fields with B.grad|B| = 0 are symmetric (C7)
   "fc1ac294",  # A non-degenerate elliptic zero-field axis forces axisymmetry (C2, C1)
   "88a3983a",  # Gluing: shells with different symmetries are separated by B = 0 (C8)
+  "de2cb6c8",  # J.B = 0 excludes nested pressure tori around a regular closed axis (X72 Section 8)
 ]
 "(N)" = [
   "2f15dd88",  # (N): no exactly QS vacuum field with a closed elliptic axis
   "7f470209",  # (N_sigma): (N) for stellarator-symmetric fields
   "fca6d7dc",  # (N_sigma) near symmetric helical Killing jets (M126 Theorem 7, Corollary 7.3)
-  "da2ce361",  # (R4): non-Killing solutions of levels <= 4 (M126)
   "9ff16166",  # (N) near the circle without a tube bound (thin tubes; M126 open question 3)
   "bebcf961",  # (N) near the circle for fields bounded on a fixed tube (M126 Theorem 13)
   "0b48df7e",  # Circle isolated among level-<=4 solutions with a frequency bound (M126 Theorem 12)
@@ -506,16 +518,33 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "ec46046f",  # (N) near noncircular planar axes with a bounded sextupole (X60)
   "9379e94a",  # (N) near noncircular curves with tau = (Phi(kappa))', bound-free (X59 referee, X60)
   "20a837b9",  # Closed level-3 axes with constant kappa and |M| are circles (X60)
+  "a136e2f9",  # (N) near noncircular planar axes passing the closure-moment test, bound-free (X65)
+  "b8ef555f",  # (N) near rank-loss planar axes without a sextupole bound (X65 open question 1)
+  "9a2c8571",  # (N) for axes of constant curvature on an arc (X73 referee)
   "1120cdc4",  # Signature: a Killing pair with an elliptic closed axis in R^{2,1} (M126 Theorem 2)
+  "3ce08a68",  # Scalar Bochner is not enough: positive-definite curved QS tubes with h_F < 0 (X65)
 ]
 "(N) structure" = [
   "4e61c220",  # Loop identities (S4.1) and (LM) on a closed QS axis (M126)
   "7f4c1a9f",  # Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)
+  "d5aef20e",  # Level 5 as rational first integrals of the level-<=4 flow X (X73)
+  "4f93b5f8",  # Closed embedded elliptic axes carry the level-<=4 flow X without (III) (X67)
+  "9ca6d183",  # The closure functionals and the mean do not detect (III) (X67)
+  "4334e3e6",  # The signed tangent projection is not a first-power consequence of level 4 (X67)
   "bb2e13e1",  # Level-3 loop identity and its W -> 0 limit criterion (X60)
   "15799ba1",  # Level-4 regularised limit: the degenerate-axis system without assumed bounds (X60 open question 3)
   "bfab2817",  # Level 3 on the curve of metrics at W != 0: the work term (X63)
   "7fe43306",  # No finite-order first integral of level 3 at W != 0 (X63)
   "db986b4a",  # Level-2 sign criterion, strain beats rotation (X63; no QS input beyond level 2)
+]
+"(R4), (R5)" = [
+  "da2ce361",  # (R4): non-Killing solutions of levels <= 4 (M126)
+  "42a45e8c",  # P*: a real elliptic non-Killing stellarator-symmetric solution of levels <= 4 that fails level 5 (M132)
+  "85a384b9",  # (R4^hel): non-Killing solutions of levels <= 4 other than the four helical points (M132)
+  "4033d044",  # (R5): non-Killing solutions of levels <= 5 (X73, M132)
+  "fa5003f0",  # Symmetric level-<=4 solutions at a symmetry point: Fix, a free sign group, Killing points (M128)
+  "145cd31a",  # Level 5: orbits are algebraic off E_6, the upper values have dimension <= 4 (X73)
+  "58f63063",  # Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73)
 ]
 "Degenerate-axis system" = [
   "7e947c5b",  # Degenerate-axis system: is every closed solution a circle?
