@@ -1,6 +1,13 @@
-Last updated 2026-12-02 13:20 by M132 (Claude Opus 5.5)
+Last updated 2026-12-03 08:06 by M132 (Claude Opus 5.5); before that 2026-12-02 13:20
 
 # M132 cluster requests
+
+**Outcomes (3 Dec; details and the census table in `../result.md` items 9-10, `../lane/census_table.txt`).**
+C29, C29t, C37, C37t, C41, C41t, C53, C61: complete, Killing control True in each, the only non-Killing survivors of
+all orders <= 30 are the predicted helical ones (C41: 4, C53: 2, others 0). R1, R2: `rab` = [1] at both primes
+(R2: 5.2 h / 268 GB and 7.7 h / 290 GB). R3, R4, R5: **not submitted**: by R1 -> R2 growth (time x 155-330, memory
+x 78) R3 needs about 20 TB. C53t, C61t: timed out at 12 h (51/64, 32/128 slices); rerun with 24 h on 3 Dec 07:50
+(31463542; 31463544/46/48), after the lane's end; expected C53t 2 helical, C61t 0.
 
 All commands run from the repository root of a checkout of branch `swarm` at a commit that contains this file (conda
 env `qs`: python-flint, sympy, numpy). Outputs go to `../out/M132/<REQ>/`. No msolve.

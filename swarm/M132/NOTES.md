@@ -1,4 +1,4 @@
-STATUS 08:24 | now: rewriting result.md (census table p = 13-61, R2 [1] at both primes, critic, referee corrections) | since last: census_table.py/.txt, twist_test.txt saved | next: README, NOTES, sync, end by 10:19
+STATUS 08:08 | ENDED (result.md final) | since last: all census runs folded in (p = 13-61; every survivor = an exact reduction of P*), R2 [1] at both primes (5-8 h, 270-290 GB; R3 ~20 TB: ladder ends at rung 2) | next: none; C53t, C61t reruns read by a referee addendum
 # M132 notes
 
 Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me, reused by import).
@@ -106,27 +106,22 @@ Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me
 25. **C29 done (cluster, 26 min, 75 GB):** p = 29, k = 1 chart, 64 slices: 659,344 Killing points (= 28^2 29^2) all
     survive N_2..N_12; non-Killing after N_12: 850 (model 784); Hurwitz: 816 fail at 14, 30 at 16, 4 at 18;
     NO non-Killing survivor to order 30 (expected: D is a non-residue mod 29). `rounds/R14/cluster_out/M132_C29/`.
+26. (3 Dec, resumed) All R14 jobs out. Census complete in both charts at p = 13, 17, 29, 37, 41; k = 1 chart at 53, 61
+    (twisted reruns C53t 31463542, C61t 31463544/46/48 with 24 h, after my end). Table: `lane/census_table.py` ->
+    `census_table.txt` (reads the committed merge outputs). Killing control True in all 12 runs; the counts follow the
+    random model (316 random N_14 passes vs 362, 6 N_16 passes vs 10.4; N_14 slightly low, p = 13 twisted high: not
+    understood, harmless).
+27. `lane/census_match.py` -> `census_match.txt`: every census survivor of all orders <= 30 (p = 13 both charts, 41, 53)
+    is exactly a reduction of P* (gam^2, gam bet, bet^2, rho, c match under one root of D); p = 37: bet = 0 mod 37
+    (outside the domain). Prediction for C53t: (g, b, rho) = (9, 43, 1), (44, 10, 1) at c = (33, 35, 2, 43, 4).
+28. R2 = [1] at both primes: 65521 5.2 h / 268 GB, 65537 7.7 h / 290 GB; kill = ctl (27 elements). Growth R1 -> R2:
+    time x 155-330, memory x 78 -> R3 about 20 TB: not submitted; the plain-F4 ladder ends at rung 2.
+29. `lane/twist_test.txt` saved (REVIEW "Errors" 3). The char-0 bases `runs/*.ms.out` are in git (force-added, a457e4b).
+30. result.md rewritten: main findings with the referees' level-5 results; corrections of REVIEW "Errors" 1, 2, 4;
+    census table; rung 2 and the cost; critic's test; scope (Q = 0: X73 8af2d63b closes Q = Qb = 0 on an arc);
+    unfinished runs with what each answer means; graph proposals (evidence under 85a384b9).
 
-## Next steps (for a successor; 14:10)
-- Fold in the cluster results as they come (`swarm/sw jobs M132`; logs in rounds/R14/cluster_out/M132_*):
-  C29t, C37, C37t, C41, C41t (brute force, k = 1 / twisted), C53, C53t, C61, C61t (fast), R2 (rung 2), then decide
-  R3/R4 (cluster/README.md "R2, R3, R4"; R5 the top, conditional). Expected answers are in the README.
-- Any non-Killing survivor of all orders: `NEWTON_P=<p> [NEWTON_TWIST=1] lane/newton.py E J g b rho c1..c5` (any p = 1 mod 4,
-  twisted chart too; tested: the sigma- point lifts in the twisted chart at p = 13), `lane/algdep.py`, `lane/orbit_ideal.py`.
-- Referee: re-derive the level-<=4 equations independently of M126/X64 and re-check Theorem A (result.md).
-- Open: (R4_sigma^hel) at all constants; the Q = 0 stratum at both symmetry points.
-
-## RESUME HERE (paused 14:30; lane time used: 1 h 53 min of 4 h)
-Waiting for: C29t, C37, C37t, C41 (2 jobs), C41t (2 jobs) [brute census], C53, C53t, C61 (2), C61t (2) [fast census],
-R2 (rung 2, both primes). Logs will be in rounds/R14/cluster_out/M132_<REQ>/ (merge lines at the end of slurm.out).
-What each answer changes:
-- Census: expected 0 non-Killing survivors to order 30 everywhere except C41 (exactly 4, helical), C53 (2, helical),
-  C53t (2, helical). Killing control must be True. If so: add the primes to result.md items 9 and "The critic's test"
-  (census then covers p = 13, 17, 29, 37, 41, 53, 61 in both charts). If any non-helical survivor appears: it is a
-  candidate against (R4_sigma^hel) -- lift it (`NEWTON_P=p [NEWTON_TWIST=1] newton.py 256 40 g b rho c1..c5`),
-  recognise (`algdep.py` on the lift json), structure (`orbit_ideal.py`, adapt pick_prime/point to the new point),
-  and put it in the status line at once. If C41 shows fewer than 4: check the reduction table (NOTES item 9).
-- R2: [1] at both primes -> rung 2 excludes non-Killing components of constant-codimension <= 2; record time and
-  memory; if R2 took < 6 h, ask for R3 (README "R2, R3, R4"); else record the cost and stop the ladder there.
-  Non-unit at both primes -> a non-Killing family over a codimension-2 constant set: run `main` exactly (g2) and read.
-Then: finish result.md (update items 9, 10, critic's test, unfinished runs), sync, hand back.
+## Ended (3 Dec 08:08)
+Nothing left to resume. For whoever reads C53t / C61t: merge with `census_merge.py <OUTDIR> <NSLICES>`; expected
+C53t exactly the 2 points of item 27, C61t none; add any survivor to `census_match.py` (it exits 3 if a survivor is
+not a reduction of P*), then follow result.md "Unfinished runs".

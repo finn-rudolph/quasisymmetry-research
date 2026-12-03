@@ -1,0 +1,27 @@
+# swarm/sw run M132 swarm/M132/lane/census_match.py   (3 Dec 2026; exact mod p)
+p = 13, sqrt D -> 4: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (3, 3, 3, 9, 2, 2, 6, 1, 8)
+p = 13, sqrt D -> 9: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (2, 2, 2, 5, 8, 0, 10, 4, 10)
+  survivor k=1     (g, b, rho) = (4, 4, 9), c = (2, 2, 6, 1, 8) -> invariants (3, 3, 3, 9, 2, 2, 6, 1, 8): = P* with sqrt D -> 4
+  survivor k=1     (g, b, rho) = (9, 9, 9), c = (2, 2, 6, 1, 8) -> invariants (3, 3, 3, 9, 2, 2, 6, 1, 8): = P* with sqrt D -> 4
+  survivor twisted (g, b, rho) = (1, 1, 5), c = (8, 0, 10, 4, 10) -> invariants (2, 2, 2, 5, 8, 0, 10, 4, 10): = P* with sqrt D -> 9
+  survivor twisted (g, b, rho) = (12, 12, 5), c = (8, 0, 10, 4, 10) -> invariants (2, 2, 2, 5, 8, 0, 10, 4, 10): = P* with sqrt D -> 9
+  conjugates of P* seen at p = 13: [4, 9] of 2
+p = 41, sqrt D -> 11: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (39, 29, 10, 10, 10, 40, 33, 20, 32)
+p = 41, sqrt D -> 30: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (37, 17, 20, 39, 17, 10, 3, 5, 4)
+  survivor k=1     (g, b, rho) = (11, 25, 10), c = (10, 40, 33, 20, 32) -> invariants (39, 29, 10, 10, 10, 40, 33, 20, 32): = P* with sqrt D -> 11
+  survivor k=1     (g, b, rho) = (30, 16, 10), c = (10, 40, 33, 20, 32) -> invariants (39, 29, 10, 10, 10, 40, 33, 20, 32): = P* with sqrt D -> 11
+  survivor k=1     (g, b, rho) = (18, 26, 39), c = (17, 10, 3, 5, 4) -> invariants (37, 17, 20, 39, 17, 10, 3, 5, 4): = P* with sqrt D -> 30
+  survivor k=1     (g, b, rho) = (23, 15, 39), c = (17, 10, 3, 5, 4) -> invariants (37, 17, 20, 39, 17, 10, 3, 5, 4): = P* with sqrt D -> 30
+  conjugates of P* seen at p = 41: [11, 30] of 2
+p = 37, sqrt D -> 17: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (9, 0, 0, 6, 3, 23, 0, 13, 35)
+p = 37, sqrt D -> 20: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (13, 0, 0, 1, 26, 25, 16, 14, 21)
+  conjugates of P* seen at p = 37: [] of 2
+  conjugate sqrt D -> 17: gam bet = 0 mod p: outside the census domain (gam bet != 0)
+  conjugate sqrt D -> 20: gam bet = 0 mod p: outside the census domain (gam bet != 0)
+p = 53, sqrt D -> 25: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (3, 32, 41, 1, 33, 35, 2, 43, 4)
+p = 53, sqrt D -> 28: P* reduces to (gam^2, gam bet, bet^2, rho, c) = (38, 52, 7, 9, 22, 41, 18, 28, 19)
+  survivor k=1     (g, b, rho) = (12, 22, 9), c = (22, 41, 18, 28, 19) -> invariants (38, 52, 7, 9, 22, 41, 18, 28, 19): = P* with sqrt D -> 28
+  survivor k=1     (g, b, rho) = (41, 31, 9), c = (22, 41, 18, 28, 19) -> invariants (38, 52, 7, 9, 22, 41, 18, 28, 19): = P* with sqrt D -> 28
+  conjugates of P* seen at p = 53: [28] of 2
+  conjugate sqrt D -> 25: gam^2 = 3 a non-square: expected in the twisted chart (nu = 2) as (g, b, rho) = (9, 43, 1) and (44, 10, 1), c = (33, 35, 2, 43, 4)
+every survivor is a reduction of P*: True
