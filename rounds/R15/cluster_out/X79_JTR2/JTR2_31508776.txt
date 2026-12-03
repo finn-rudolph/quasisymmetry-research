@@ -1,0 +1,30 @@
+cluster_out.py copy of job 31508776 (request X79/JTR2), 12-03 18:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31508776|X79-JTR2|mit_preemptable|COMPLETED|0:0|00:10:04|13:00:00|2026-12-03T17:23:08|2026-12-03T17:33:12|0|node2628|32|380G||~/orcd/scratch/orch/mhd_r15_1529|~/orcd/scratch/orch/mhd_r15_1529/../out/X79/JTR2/slurm.out
+31508776.batch|batch||COMPLETED|0:0|00:10:04||2026-12-03T17:23:08|2026-12-03T17:33:12||node2628|32||80074772K||
+31508776.extern|extern||COMPLETED|0:0|00:10:04||2026-12-03T17:23:08|2026-12-03T17:33:12||node2628|32||||
+
+== Slurm log slurm.out (1689 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_r15_1529/../out/X79/JTR2/slurm.out
+host node2628 job 31508776 restart 0 start 2026-12-03T17:23:10-05:00 checkout 89a18638: python swarm/X79/round/cluster_jordan.py 40031 --n 9 --threads 32 --memory 348 --timeout 43200
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+direct rational cylindrical Jordan and GS identity PASS through degree 7
+{"m": 6, "j": 1, "terms": 277, "degree": 13, "degrees": [8, 3, 2, 1, 5, 4], "tau_shift": 1}
+{"m": 7, "j": 1, "terms": 757, "degree": 17, "degrees": [10, 4, 3, 2, 7, 5], "tau_shift": 1}
+{"m": 7, "j": 3, "terms": 496, "degree": 16, "degrees": [9, 4, 3, 2, 6, 5], "tau_shift": 1}
+{"m": 8, "j": 1, "terms": 1739, "degree": 21, "degrees": [13, 5, 4, 2, 8, 6], "tau_shift": 1}
+{"m": 8, "j": 3, "terms": 1387, "degree": 20, "degrees": [12, 5, 3, 2, 8, 6], "tau_shift": 1}
+{"m": 8, "j": 4, "terms": 1330, "degree": 20, "degrees": [12, 5, 3, 2, 8, 6], "tau_shift": 0}
+{"m": 9, "j": 1, "terms": 3625, "degree": 25, "degrees": [15, 6, 4, 3, 10, 7], "tau_shift": 1}
+{"m": 9, "j": 3, "terms": 3011, "degree": 24, "degrees": [14, 6, 4, 3, 10, 7], "tau_shift": 1}
+{"m": 9, "j": 4, "terms": 2996, "degree": 24, "degrees": [14, 6, 4, 3, 10, 7], "tau_shift": 0}
+{"m": 9, "j": 5, "terms": 2427, "degree": 23, "degrees": [14, 6, 4, 3, 9, 7], "tau_shift": 1}
+universal ring calculation seconds 2.45
+PASS
+input jordan_tilt_40031_9.in bytes 379798 sha256 48140cf0efee2018a5c54ee41fa638489ca421883086b5c6dbac869213cfae10
+msolve -g 1 -l 44 -t 32
+UNIT (g1, 1 elements); input sha256 48140cf0efee2018; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 598.2 s; peak 76.14 GB
+UNIT for the guarded tilted Jordan branch over this characteristic.
+rc=0 end 2026-12-03T17:33:12-05:00
+

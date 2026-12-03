@@ -1,0 +1,35 @@
+cluster_out.py copy of job 31497128 (request M138/PLANESEQ), 12-03 18:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31497128|M138-PLANESEQ|mit_preemptable|FAILED|0:53|00:00:00|12:00:00|2026-12-03T17:23:08|2026-12-03T17:23:08|1|node2629|32|380G||~/orcd/scratch/orch/mhd_m138_seq|~/orcd/scratch/orch/mhd_m138_seq/../out/M138/PLANESEQ/slurm.out
+31497128.batch|batch||CANCELLED|0:53|00:00:00||2026-12-03T17:23:08|2026-12-03T17:23:08||node2629|32||||
+31497128.extern|extern||COMPLETED|0:0|00:00:00||2026-12-03T17:23:08|2026-12-03T17:23:08||node2629|32||||
+
+== Slurm log slurm.out (4145 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138_seq/../out/M138/PLANESEQ/slurm.out
+host node2630 job 31497128 restart 0 start 2026-12-03T14:20:20-05:00 checkout e4f1fb62: bash swarm/M138/cluster/job.sh PLANESEQ ../out/M138/PLANESEQ
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 PLANESEQ: 32 threads, msolve cap 372 GB, out ../out/M138/PLANESEQ
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [23] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 2 new conditions, terms [174, 23] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 8 new conditions, terms [294, 106, 475, 313, 174, 37, 612, 211] (0.1s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [1048, 637, 1718, 1086, 651, 271, 1778, 805] (0.4s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [2814, 1167, 2888, 2288, 635, 2279, 4367, 2935, 1917, 1168, 676, 279, 4853, 3005, 2379, 1065, 4870, 2391] (4.5s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [7809, 4313, 7289, 6976, 3620, 2420, 6978, 11723, 8488, 6430, 4345, 2430, 1090, 12293, 7933, 7032, 12305, 6107] (16.8s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [18279, 4331, 21414, 22478, 14323, 8068, 2030, 21443, 22536, 14318, 8055, 22444, 26861, 19749, 16768, 11240, 6922, 4458, 2464, 1090, 33013, 23045, 22616, 14345, 8385, 3722, 33013, 23042, 22624, 14323, 32960, 14280] (80.5s)
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 115.0s -> ../out/M138/PLANESEQ/raw_L11_sss.json
+raw: 87 conditions in 31 names (5.2s)
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [15, 15, 15, 20, 16, 12, 17, 16, 22, 20, 16, 21, 25, 22, 16, 18, 23, 22, 21, 16, 13, 28, 25, 22, 28, 21, 31, 28, 26, 23, 18, 31, 28, 26, 23, 25, 24, 23, 22, 21, 16, 13, 31, 26, 23, 19, 34, 31, 28, 26, 34, 28]; terms [1830, 1830, 1830, 8020, 3305, 782, 3093, 2399, 14012, 8020, 3305, 8344, 25216, 14197, 3305, 4284, 17864, 14060, 8354, 3305, 1059, 41586, 25216, 14197, 44457, 8345, 72171, 42199, 25803, 14598, 4284, 72655, 42804, 25378, 14679, 30158, 20910, 14659, 14061, 7760, 3305, 1059, 72172, 25773, 14611, 5299, 118051, 72656, 44234, 25379, 118049, 44457]; guards ['v', 't', 'u']; pivots [('a2v', 5), ('s2v', 7), ('a3v', 6), ('nr4', 7), ('s3v', 8), ('a4v', 7), ('ni4', 7), ('nr5', 9), ('s4v', 9), ('a5v', 8), ('ni5', 8), ('nr6', 9), ('s5v', 10), ('a6v', 9), ('ni6', 9), ('nr7', 10), ('s6v', 11), ('a7v', 10), ('ni7', 11), ('nr8', 11), ('a8v', 11), ('s7v', 11)] (87.1s)
+WROTE ../out/M138/PLANESEQ/core_all_65521.pkl
+corehash ../out/M138/PLANESEQ/core_all_65521.pkl b741830e58071cfc2ad53dd880eb097876fb592191bc4c31985d3c2b7c008e58 (52 polys, names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'v'])
+restricted to 3:1:5:2:7:4: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u']
+corehash ../out/M138/PLANESEQ/core_plane.pkl 9462fe7cf751ed7f03388f97bc767d2e1c68422962ffe4f016ddac8211752726 (52 polys, names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u'])
+GEN OK plane
+[   114 s] D 38 parity 0: 217841 rows, 165143 columns (400 target), 21680 triangular pivot rows; dense block 196161 x 143463 = 104.84 GB
+[  1164 s] RESULT D 38 parity 0: 165143 monomials, dim I_D = 72758 (triangular 21680); K_D dimension 0 of 400 target monomials; pure monomials in I_D: none
+[  1164 s] DONE D 38: K_D dimensions by parity {0: 0}; pure monomials none
+[   142 s] D 39 parity 0: 273412 rows, 190901 columns (420 target), 26324 triangular pivot rows; dense block 247088 x 164577 = 151.49 GB
+[  1924 s] RESULT D 39 parity 0: 190901 monomials, dim I_D = 91054 (triangular 26324); K_D dimension 0 of 420 target monomials; pure monomials in I_D: none
+[  1924 s] DONE D 39: K_D dimensions by parity {0: 0}; pure monomials none
+[2026-12-03T15:26:22.898] error: *** JOB 31497128 ON node2630 CANCELLED AT 2026-12-03T15:26:22 DUE TO PREEMPTION ***
+

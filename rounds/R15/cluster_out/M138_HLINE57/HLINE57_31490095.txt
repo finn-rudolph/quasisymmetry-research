@@ -1,0 +1,51 @@
+cluster_out.py copy of job 31490095 (request M138/HLINE57), 12-03 18:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31490095|M138-HLINE57|mit_preemptable|COMPLETED|0:0|01:58:34|12:00:00|2026-12-03T15:47:14|2026-12-03T17:45:48|2|node2807|16|128G||~/orcd/scratch/orch/mhd_m138|~/orcd/scratch/orch/mhd_m138/../out/M138/HLINE57/slurm.out
+31490095.batch|batch||COMPLETED|0:0|01:58:34||2026-12-03T15:47:14|2026-12-03T17:45:48||node2807|16||96098100K||
+31490095.extern|extern||COMPLETED|0:0|01:58:34||2026-12-03T15:47:14|2026-12-03T17:45:48||node2807|16||||
+
+== Slurm log slurm.out (2544 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138/../out/M138/HLINE57/slurm.out
+host node2807 job 31490095 restart 2 start 2026-12-03T15:47:17-05:00 checkout cfe1ac03: bash swarm/M138/cluster/job.sh HLINE57 ../out/M138/HLINE57
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 HLINE57: 16 threads, msolve cap 120 GB, out ../out/M138/HLINE57
+corehash ../out/M138/HLINE57/core_h0_65521.pkl 624af22e218fd1aa0a62e1c543cf937b17131f7fe6cc9341a0d714ea07511459 (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'])
+GEN OK h0
+input core_h0_65521_W5.0.7.0.0.1_e14_drl0: 70 generators in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'm', 'l'], degrees {7: 3, 9: 3, 10: 1, 11: 5, 13: 5, 14: 8, 15: 2, 17: 10, 18: 8, 21: 10, 22: 7, 25: 6, 26: 2}, sha256 b6e71b7c43a23130ec5e70eb5e9c3f9c3dd9ed6c1d4ce54618be64dc0c59d105
+BASIS (g2, 8006 elements, eliminating 14); input sha256 b6e71b7c43a23130; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 7097.9 s; peak 90.83 GB
+RESULT core_h0_65521_W5.0.7.0.0.1_e14_drl0: elimination ideal in ['m', 'l'] has 7 basis elements; homogeneous True; degrees {30: 6, 31: 1}
+PURE DEGREE 30 (smallest degree of a basis element); elements of that degree: 6
+  deg 30, 1 terms: l^16*m^14
+  deg 30, 1 terms: l^14*m^16
+  deg 30, 1 terms: l^12*m^18
+  deg 30, 1 terms: l^10*m^20
+  deg 30, 1 terms: l^8*m^22
+  deg 30, 1 terms: l^6*m^24
+  deg 31, 1 terms: l^18*m^13
+[7108 s] done
+	Command being timed: "python swarm/M138/elim.py ../out/M138/HLINE57/core_h0_65521.pkl ../out/M138/HLINE57/HLINE57 --w s1v=3,s2v=5,nr2=2,nr3=4,nr4=6,nr5=8,nr6=10,nr7=12,ni2=3,ni3=5,ni4=7,ni5=9,ni6=11,ni7=13 --sub 5:0:7:0:0:1 --expect b6e71b7c43a23130 --elim-drl 0 --threads 16 --timeout 42000 --maxgb 120"
+	User time (seconds): 50618.69
+	System time (seconds): 1998.09
+	Percent of CPU this job got: 740%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:58:27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 95237584
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 29
+	Minor (reclaiming a frame) page faults: 634687125
+	Voluntary context switches: 12565677
+	Involuntary context switches: 125879
+	Swaps: 0
+	File system inputs: 463944
+	File system outputs: 460208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+rc=0 end 2026-12-03T17:45:47-05:00
+

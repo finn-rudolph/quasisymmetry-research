@@ -1,0 +1,27 @@
+cluster_out.py copy of job 31502107 (request M138/HPROBESEQ), 12-03 18:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31502107|M138-HPROBESEQ|mit_preemptable|FAILED|0:53|00:00:01|2-00:00:00|2026-12-03T17:44:32|2026-12-03T17:44:33|1|node2629|32|1000G||~/orcd/scratch/orch/mhd_m138_hseq2|~/orcd/scratch/orch/mhd_m138_hseq2/../out/M138/HPROBESEQ/slurm.out
+31502107.batch|batch||CANCELLED|0:53|00:00:01||2026-12-03T17:44:32|2026-12-03T17:44:33||node2629|32||||
+31502107.extern|extern||COMPLETED|0:0|00:00:01||2026-12-03T17:44:32|2026-12-03T17:44:33||node2629|32||||
+
+== Slurm log slurm.out (3197 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138_hseq2/../out/M138/HPROBESEQ/slurm.out
+host node2631 job 31502107 restart 0 start 2026-12-03T16:22:53-05:00 checkout b9d416ba: bash swarm/M138/cluster/job.sh HPROBESEQ ../out/M138/HPROBESEQ
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 HPROBESEQ: 32 threads, msolve cap 992 GB, out ../out/M138/HPROBESEQ
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [11] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 1 new conditions, terms [67] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 7 new conditions, terms [112, 44, 150, 112, 67, 222, 35] (0.0s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [368, 232, 571, 383, 239, 72, 614, 191] (0.1s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [981, 436, 1023, 730, 228, 705, 1404, 987, 684, 438, 262, 79, 1533, 1031, 790, 354, 1548, 611] (1.5s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [2466, 1341, 2415, 2146, 1105, 809, 2148, 3599, 2635, 1994, 1368, 814, 369, 3775, 2516, 2192, 3785, 1647] (5.1s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [5822, 1404, 6320, 6181, 3920, 2359, 749, 6352, 6211, 3916, 2349, 6154, 7902, 6013, 4958, 3440, 2220, 1443, 847, 369, 9433, 6584, 6273, 3939, 2509, 1177, 9439, 6592, 6277, 3921, 9421, 3885] (22.5s)
+EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 32.9s -> ../out/M138/HPROBESEQ/raw_L11_0ss.json
+raw: 85 conditions in 30 names (1.5s)
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; tdeg [8, 6, 8, 9, 12, 10, 12, 12, 8, 6, 13, 16, 12, 16, 13, 10, 13, 17, 16, 12, 6, 16, 16, 10, 17, 12, 20, 16, 20, 17, 14, 13, 17, 20, 16, 13, 10, 20, 20, 16, 23, 16, 23, 21, 20, 17, 13, 23, 21, 20, 17, 21, 23, 20, 20, 16, 16, 13, 10, 24, 23, 21, 20, 17, 14, 23, 21, 20, 24, 20]; terms [106, 40, 106, 124, 481, 226, 481, 480, 106, 40, 796, 1706, 495, 1713, 796, 227, 796, 2612, 1706, 495, 40, 1744, 1713, 253, 2609, 489, 5074, 1711, 5087, 2611, 922, 813, 2611, 5073, 1715, 519, 256, 5087, 7234, 2376, 13289, 1729, 13283, 7341, 5092, 2611, 813, 13288, 7337, 5089, 2612, 7342, 13289, 5089, 5074, 1745, 1729, 535, 256, 18428, 13283, 7341, 4962, 2612, 933, 13288, 7335, 5089, 18429, 7003]; guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (7.9s)
+WROTE ../out/M138/HPROBESEQ/core_h0_65521.pkl
+corehash ../out/M138/HPROBESEQ/core_h0_65521.pkl 624af22e218fd1aa0a62e1c543cf937b17131f7fe6cc9341a0d714ea07511459 (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'])
+GEN OK h0
+[2026-12-03T16:25:38.601] error: *** JOB 31502107 ON node2631 CANCELLED AT 2026-12-03T16:25:38 DUE TO PREEMPTION ***
+

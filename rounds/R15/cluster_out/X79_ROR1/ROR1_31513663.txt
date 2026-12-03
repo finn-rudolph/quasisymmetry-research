@@ -1,0 +1,25 @@
+cluster_out.py copy of job 31513663 (request X79/ROR1), 12-03 18:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31513663|X79-ROR1|mit_preemptable|COMPLETED|0:0|00:00:28|08:00:00|2026-12-03T16:27:11|2026-12-03T16:27:39|0|node3401-c1|24|128G||~/orcd/scratch/orch/mhd_x79_ror|~/orcd/scratch/orch/mhd_x79_ror/../out/X79/ROR1/slurm.out
+31513663.batch|batch||COMPLETED|0:0|00:00:28||2026-12-03T16:27:11|2026-12-03T16:27:39||node3401-c1|24||2000800K||
+31513663.extern|extern||COMPLETED|0:0|00:00:28||2026-12-03T16:27:11|2026-12-03T16:27:39||node3401-c1|24||||
+
+== Slurm log slurm.out (1211 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_x79_ror/../out/X79/ROR1/slurm.out
+host node3401-c1 job 31513663 restart 0 start 2026-12-03T16:27:15-05:00 checkout 39e89e4b: python swarm/X79/inverse/rotation_parity.py --compact --solve --p 40009 --n 9 --weight 4 --threads 24 --memory 116 --seconds 25200
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+degree 3 rows []
+degree 4 rows [(9, 4, 1)]
+degree 5 rows []
+degree 6 rows [(107, 8, 2)]
+degree 7 rows [(432, 14, 4), (399, 13, 4)]
+degree 8 rows [(872, 16, 5), (935, 17, 5), (871, 16, 5)]
+degree 9 rows [(1834, 20, 6), (1721, 19, 6), (1834, 20, 6), (1721, 19, 6)]
+even chart variables ['J', 'v', 'K', 's', 't', 'g'] degrees and terms [(3, 9), (6, 107), (9, 432), (9, 399), (11, 872), (11, 935), (11, 871), (13, 1834), (13, 1721), (13, 1834), (13, 1721)]
+compact chart variables ['K', 's', 'a', 'mu', 'b'] degrees and terms [(11, 82), (16, 215), (16, 217), (20, 465), (20, 466), (20, 465), (24, 882), (24, 878), (24, 882), (24, 878)]
+input e216cde81c9a15c6f3272beda4dceb0ffc2b668470622cbf791168ee95746262 101090 bytes
+UNIT (g1, 1 elements); input sha256 e216cde81c9a15c6; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 19.9 s; peak 1.78 GB
+UNIT in characteristic 40009
+rc=0 end 2026-12-03T16:27:39-05:00
+
