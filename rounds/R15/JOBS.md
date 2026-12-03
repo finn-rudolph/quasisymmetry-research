@@ -116,3 +116,4 @@ report).
 | 12-03 15:26 | X79/JTR1 | REQ | - | Universal tilted zero-exponent translation Jordan sector, ten necessary rows over all six scalars; calibrated weight-16 unit test at 40009. (swarm/X79/cluster/README.md) |
 | 12-03 15:26 | X79/JTR2 | REQ | - | Second prime 40031 for universal tilted translational Jordan sector, full Hessian/profile data, calibrated weight 16. (swarm/X79/cluster/README.md) |
 | 12-03 15:28 | X78/TP21 | REQ | - | Smaller complete 8-row level-six first-derivative product section, 65521, 16 cores/32 GB/22 min. Details and exact driver in swarm/X78/cluster/README.md (TP21/TP37) (swarm/X78/cluster/README.md) |
+| 12-03 15:28 | X78/TP37 | REQ | - | Same reduced complete first-derivative section at 65537, 16 cores/32 GB/22 min, replacing any longer SL37 retry. See swarm/X78/cluster/README.md (swarm/X78/cluster/README.md) |
