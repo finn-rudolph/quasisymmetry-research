@@ -51,7 +51,7 @@ need_id() {
   esac
   # lanes: any swarm/<ID>/BRIEF.md (MISSION.md before 28 Nov) with an ID like M41 or X37
   if [[ "${1:-}" =~ ^[A-Z][0-9]+$ ]] && { [ -f "swarm/$1/BRIEF.md" ] || [ -f "swarm/$1/MISSION.md" ]; }; then return 0; fi
-  die "unknown agent id '${1:-}' (no swarm/${1:-}/BRIEF.md)"
+  die "unknown agent id '${1:-}' (no swarm/${1:-}/BRIEF.md; for run, also no swarm/.state/${1:-}.cores)"
 }
 
 remind() {
@@ -292,9 +292,11 @@ case $cmd in
     need_id "$1"; do_commit "$1" "$2" ;;
   run)
     [ $# -ge 1 ] || die "usage: swarm/sw run <ID> script.py [args]"
-    # a brief writer's first test runs under the lane's ID before BRIEF.md exists (rules/BRIEF_REPO.md, First test):
-    # an existing directory swarm/<ID>/, or the ID named in the round's LANES.md (rows or next lanes), is enough for run
-    if [[ "$1" =~ ^[A-Z][0-9]+$ ]] && { [ -d "swarm/$1" ] || grep -qw "$1" "rounds/$ROUND/LANES.md" 2>/dev/null; }; then :
+    # a brief writer's first test runs under the lane's ID before BRIEF.md exists (rules/BRIEF_REPO.md, First test).
+    # What run needs is the ID's core block: the orchestrator writes swarm/.state/<ID>.cores before any agent under the
+    # ID starts (HOWTO.md, Agents), so that file is enough (3 Dec, M138's brief writer); also an existing directory
+    # swarm/<ID>/, or the ID named in the round's LANES.md. An unknown ID without these would fall back to cores 0-1.
+    if [[ "$1" =~ ^[A-Z][0-9]+$ ]] && { [ -f "$STATE/$1.cores" ] || [ -d "swarm/$1" ] || grep -qw "$1" "rounds/$ROUND/LANES.md" 2>/dev/null; }; then :
     else need_id "$1"; fi
     do_run "$@" ;;
   ask)
