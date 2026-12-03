@@ -1,4 +1,4 @@
-STATUS 14:00 | PAUSED for the cluster | since last: PLANE37: K_37 = 0 => K_36 = 0, D_P >= 38: (P) NO-GO; cancel PLANE36/PLANEELIM/HELIM asked; PLANESEQ (gap) asked; M112 presentation priced (not cheaper) | next: RESUME HERE (second)
+STATUS 14:52 | PAUSED for the cluster | since last: AFFW D_W=37 (no-go by 2nd engine); HLPROBE L_H=30; exact h0 core exists (core60q.py); HPROBESEQ (decides (H)) asked; result.md drafted | next: RESUME HERE (third)
 
 # M138 notes
 
@@ -68,6 +68,19 @@ before the even-only change), HAFFW 31490099, PLANEELIM 31490106, HELIM 31490107
    M60's universal at 37-38; at gap >= 1 it is far worse. Its generic plane already needs 0.44 TB (D 20) and 1.16 TB
    (D 21) for a dense probe. Not a cheaper route for the dense method.
 
+12. **AFFW (31490097): D_W = 37** on the plane's generic affine line (msolve elimination; 21 elements at 37, one at
+   38, one at 40; 50 s, 3 GB). D_W <= D_P, so D_P >= 37 by a second engine: the no-go does not rest on the probe alone.
+   PLANE36 (31490094) completed before the cancel: K_36 = 0 both blocks (even: dim I_D 45,368 = PLANE37's odd block).
+13. **HLPROBE (31491651): h0 = 0 core, line x(5,7): line degree 30**; K_30 = t^14 k^6 (t^2, k^2)^5 (six monomials
+   t^14 k^16 .. t^24 k^6; no t^26 k^4, t^28 k^2, t^30). D_H >= 30. (H) is measurable: HPROBESEQ (whole h0 core, even
+   block, D = 30..33 on a 1 TB node) asked at 14:30; job.sh writes pivot columns for maccert from 9677a60 on.
+14. **The exact h0 = 0 core exists with core60's twelve pivots** (`core60q.py`: core60 in fmpq_mpoly; 20 s, < 1 GB):
+   70 integer polynomials, max 69-bit coefficients, 267,716 terms; equal to the mod-p core mod 65521 up to
+   per-polynomial scalars (`runs/core_h0_exact.txt`, content sha256 7d0eb02c..). `maccert_core.py` runs M120's
+   maccert on it (toy-tested: certificates verified at degrees 3, 4). So a "go" on (H) goes straight to a certificate
+   job (README "CERTH"). Missing for an exact proof then: an independent checker of core-based certificates
+   (certcheck.py reads raw JSON only) and a referee's look at the exact core's derivation.
+
 ## Dead ends
 - Affine elimination (no kappa) on an affine line of the plane: over 2 GB (with and without Kummer weights).
 - `--elim-drl 2`: worse than 0 on the line.
@@ -91,3 +104,8 @@ Second pause (14:00). Cancel asked: PLANE36, PLANEELIM, HELIM. Running/pending: 
 HLPROBE, PLANESEQ (asked 13:55). On resume: read what ended; if HLINE gives L_H, decide HLPROBE (second engine) and
 whether (H) can be priced at L_H (even-block sizes in `runs/sizes_even.txt`; rank caveat of finding 10). Then
 result.md: (P) no-go by measurement (finding 9), (H) bound, structure (findings 1-8, 10), M112 pricing (11).
+
+Third pause (14:52). Waiting: HPROBESEQ (asked 14:30, decides (H)), HLINE57, HLINE23, HAFFW, WSCAN, PLANESEQ.
+- HPROBESEQ: D_H <= 33 with a pure monomial g0^a s0^b k^m in K_D: (H) go; ask CERTH (README). D_H with only
+  non-monomial forms: read the gcd/factors. Stopped at 34: D_H >= 34, (H) beyond the probe as built.
+- Then complete result.md (draft written: R1-R8, structure, failures).
