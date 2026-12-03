@@ -158,6 +158,10 @@ census corollary none is expected.
 
 ## Ideas not pursued, and what I would try next
 
+0. **Use the KC chart for every further S1/S2 run** (`stratum.py --kcchart`; `cluster/strat.sh` would need a switch
+   passing it and new input hashes). On identical slices it saves memory (NOTES 24); the top is chart-independent,
+   so ST1/ST2 in this chart answer the same question more cheaply; a rung in this chart is a plane in (e1, e3, omF,
+   lFF, e4) instead of the constants, an equally valid but different family of slices.
 1. **Coordinate slices of stratum 1** (as S2C for stratum 2, mode `S1c` of `cluster/strat.sh` exists and its input
    hashes are in `SHA256SUMS_strat.txt`): 8 slices of 7 unknowns; [1] on all excludes every positive-dimensional
    non-Killing component of S1, leaving isolated points only (for which the census corollary is the evidence).

@@ -1,4 +1,4 @@
-STATUS 10:30 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md drafted | since last: L2 read out exactly (4,646 spurious points, none in V5, both primes); slope = strata order (Da = KC1 ...); H rows tested (no speed-up); EQX: no gain | next: read cluster answers; finalize result by 12:30
+STATUS 11:20 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md near final | since last: strata = slope orders j=1..4 (exact, two primes); S4 = KC4 x empty cofactor system; KC chart saves memory on identical slices (1.3x+); current code regenerates the submitted inputs byte-identically | next: read answers; final result and handback by 12:40
 
 # M136 notes
 
