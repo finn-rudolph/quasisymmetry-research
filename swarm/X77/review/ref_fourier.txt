@@ -1,0 +1,11 @@
+meridional Codazzi component <=> w' = (3n - p - iM) w  [independent derivation]
+Im(circle eq)/(d' + (4n-2p)d) = 1/(k*N(u))
+Re(circle eq) at constant l: -L0*c*Derivative(N(u), (u, 2))/N(u)**3
+F != 0: imaginary part gives d' + (4n-2p)d = 0; at l' = 0 the real part is a multiple of N''.
+F = 0 circle-slot defect: -(-N(u)*l(u)*Derivative(w(u), (u, 2)) - 3*N(u)*Derivative(l(u), u)*Derivative(w(u), u) + l(u)*Derivative(N(u), u)*Derivative(w(u), u))*l(u)/(2*N(u)**2)
+F = 0: circle Codazzi equation is (l^3 w'/N)' = 0, as in flux_tori.md.
+ALL REFEREE FOURIER CHECKS PASSED
+
+real	0m1.421s
+user	0m1.346s
+sys	0m0.052s

@@ -15,8 +15,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **M137 RUNNING** from 11:48 (4 h; Opus xhigh Agent, cores 0-3, 3 GB): X75's algebraic (R5) to ACCEPTED. Changes the
   grade, not the frontier (brief writer's critic). **X78 RUNNING** from 12:00 (4 h; Astra ultra, codex_lane.sh, cores 12-15, 3 GB): (T) at level 5, or at levels <= 6 ((R6) suffices for (N), but leaves (R5) open in the transcendental case; told the user). Brief writer's first test: level 6 adds a first-order condition Psi (mod p, unrefereed); rows by `swarm/X78/brief/export_L6.py` (2 min), usable by M136 for its level-6 test.
-- **Memory shares:** M137 3, X77's referee 3, X78 (writer, then lane) 3 = 9 GB. Before resuming M136, wait for a
-  slot (X77's referee ends) or lower the shares.
+- **Memory shares:** M137 3, X78 3, M136 (when resumed) 3 = 9 GB.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -26,9 +25,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X76 ENDED** and refereed (REVIEW.md, 09:20): no errors; three small new results for the graph merge; no new lane on
   the quotient (the referee). Its optional next question (bundle form: which curvature components force the fibre loop
   constant; X65 open question 4) is a proposal for the user.
-- **X77 ENDED** 11:40 (105 min): K Killing iff current magnitude constant along K-orbits (area-preserving circle
-  action) on flat full-profile pressure shells; one meridional Ricci component suffices on an analytic tube with a
-  nongeodesic elliptic core; smooth counterexample (unrefereed). Referee running (Opus, cores 4-7).
+- **X77 ENDED and refereed** (REVIEW committed 3 Dec): torus-area criterion ACCEPTED (Killing iff the circle action
+  preserves torus area, on flat pressure shells with F != 0 and |B| nonconstant); (N), (AX_p) unchanged. For the
+  graph merge: under Q4 [4b61b244] with a pointer from A_p [190c9e49]; it depends on X76's bundle form. Cores 4-7 free.
 - **Known-theorems list** written and committed (`statements/KNOWN_THEOREMS.md`, 3 Dec 10:05; 176 lines, 86 graph ids
   checked). Attach it to the briefs of bare-question exploration lanes. Update it after each graph merge (proposed to
   the user for rules/close/). Its X76 entry needs a graph id after the merge.
@@ -63,6 +62,10 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
 - M135 referee: a small tooling lane for the certificate pipeline's hazards, after CERT21F (`swarm/M135/REVIEW.md`).
 - X75 referee (inside X78's brief; do not launch separately while X78 runs, its brief writer): (2) the zero-sum boundary family (half a day); (3) irregular divisors over the (c, d) plane with the
   degree bound 23 (a day) (`swarm/X75/REVIEW.md`, Next steps; (1) is M137, (4)-(5) are X78).
+- X77 referee: (1) the area condition with pressure (open question 1), in the flux-torus frame of verdict 1; 1-2
+  analyst-days, no cluster; the best follow-up, moderate value. (2) A short lane: does the off-diagonal strain alone
+  force Killing; does the one-component argument work order by order (a cheap diagnostic on (AX_p) stage solutions)
+  (`swarm/X77/REVIEW.md`). No more curved-model constructions.
 - M132 referee (tooling, no lane): an assert in census_merge.py that all slices carry the same twist flag.
 
 ## Notes

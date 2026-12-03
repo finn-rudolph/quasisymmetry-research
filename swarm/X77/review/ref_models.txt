@@ -1,0 +1,18 @@
+core s=0: dE1/da1 = 0, dE1/dc1 = 1/2, E1 has a2,c2: False
+   dR/da2 = 125/242 (expected 125/242), dR/dc2 = -5/11 (expected -5/11)
+   prolonged determinant = -125/484
+core s=pi/2: dE1/da1 = 0, dE1/dc1 = 1/2, E1 has a2,c2: False
+   dR/da2 = 45/64 (expected 45/64), dR/dc2 = -3/4 (expected -3/4)
+   prolonged determinant = -45/128
+Cauchy determinant of {d_y Ric(B,B), R} at the core confirmed: -(C^2+w^2)/(2A^2).
+evolution tube at {s: 0, x: 0, y: 0}: traceless transverse Ricci = 0; mixed (Ric_sx, Ric_sy) = (0, 5/8)
+evolution tube at {s: 7/5, x: 0, y: 0}: traceless transverse Ricci = 0; mixed (Ric_sx, Ric_sy) = (-3*sin(7/5)/4, 5*cos(7/5)/8)
+evolution tube at {s: 1/3, x: 1/10, y: -1/7}: traceless transverse Ricci = 0; mixed (Ric_sx, Ric_sy) = (-3*sin(1/3)/4 - 15/224 - 15*cos(2/3)/224 - 9*sin(2/3)/160, -3/64 - 25*sin(2/3)/448 + 3*cos(2/3)/64 + 5*cos(1/3)/8)
+evolution tube: K f = 0.
+codazzi shell at {s: 1/3, x: 1/2, y: 2/7}: Ric_sx = Ric_sth = 0; Ric_ss = -74.150072
+codazzi shell at {s: -6/5, x: 3/2, y: 9/4}: Ric_sx = Ric_sth = 0; Ric_ss = -5.9782422
+ALL REFEREE MODEL CHECKS PASSED
+
+real	0m26.080s
+user	0m25.909s
+sys	0m0.039s

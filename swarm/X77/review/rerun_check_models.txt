@@ -1,0 +1,7 @@
+Evolution tube: full transverse trace-free part, mixed pair and normal Ricci agree for general f.
+Evolution tube: H = 2G^2/F - F^3 log F; W = 4ab F^4.
+Codazzi shell: both mixed equations for f=x R(y) cos(s+y) and negative transverse sectional curvature.
+Cone: one potentially nonzero curvature-operator entry for arbitrary conformal fibre metric.
+Pressure: metric determinant, magnetic dual and prolonged Cauchy determinant for every profile slope.
+ALL CHECKS PASSED
+check_models 1.02 s

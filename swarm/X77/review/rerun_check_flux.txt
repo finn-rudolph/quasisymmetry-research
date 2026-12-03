@@ -1,0 +1,5 @@
+General real base coefficients: both Codazzi reductions and d'+(4n-2p)d=0 verified.
+Both single-component shell countermodels solve their asserted full Fourier equation.
+Filled tubes: analytic circle-component mode and smooth meridional phase satisfy their exact equations.
+ALL CHECKS PASSED
+check_flux 0.45 s

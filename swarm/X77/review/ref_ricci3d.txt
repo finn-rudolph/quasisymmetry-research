@@ -1,0 +1,13 @@
+shell 1 (e=0): max |retained| = 4.6425e-61, max |omitted| = 0.39286
+shell 1 (e=free): max |retained| = 2.9656e-61, max |omitted| = 0.44051
+shell 2 (e=0): max |retained| = 9.3598e-61, max |omitted| = 0.2164
+shell 2 (e=free): max |retained| = 1.7985e-60, max |omitted| = 0.099648
+smooth core (e=0): max |retained| = 2.3672e-60, max |omitted| = 11.01
+smooth core (e=free): max |retained| = 3.0589e-61, max |omitted| = 12.756
+pressure core (circle component retained): max |retained| = 3.0053e-61, max |omitted| = 1.5264
+pressure core (circle component retained): max |retained| = 7.4258e-62, max |omitted| = 0.17091
+ALL REFEREE 3D RICCI CHECKS PASSED
+
+real	0m10.745s
+user	0m10.494s
+sys	0m0.117s
