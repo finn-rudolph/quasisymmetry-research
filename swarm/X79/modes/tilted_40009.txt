@@ -1,0 +1,20 @@
+original rational first-order equations and GS through degree 3: PASS
+{"flux_degree": 3, "residuals": [], "seconds": 0.001}
+{"flux_degree": 4, "residuals": [], "seconds": 0.004}
+{"flux_degree": 5, "residuals": [], "seconds": 0.011}
+{"flux_degree": 6, "residuals": [[1, 251, 15, 1]], "seconds": 0.036}
+{"flux_degree": 7, "residuals": [[1, 671, 20, 1], [3, 436, 18, 1]], "seconds": 0.143}
+{"flux_degree": 8, "residuals": [[1, 1533, 24, 1], [3, 1175, 23, 1], [4, 1146, 23, 0]], "seconds": 0.586}
+{"flux_degree": 9, "residuals": [[1, 3166, 29, 1], [3, 2547, 28, 1], [4, 2538, 28, 0], [5, 1970, 26, 1]], "seconds": 2.111}
+degrees [7, 3, 2, 2, 5, 4] total 11
+degrees [9, 4, 3, 2, 7, 5] total 14
+degrees [8, 4, 2, 2, 6, 5] total 13
+degrees [11, 5, 3, 3, 8, 6] total 17
+degrees [10, 5, 3, 2, 8, 6] total 16
+degrees [10, 5, 3, 2, 8, 6] total 16
+degrees [13, 6, 4, 3, 10, 7] total 20
+degrees [12, 6, 4, 3, 10, 7] total 19
+degrees [12, 6, 4, 3, 10, 7] total 19
+degrees [11, 6, 3, 3, 9, 7] total 18
+input SHA256 350bee5f8f8babb7176e2ec07f01940970ade92e67b93cc90644146a2d97d62d
+PASS

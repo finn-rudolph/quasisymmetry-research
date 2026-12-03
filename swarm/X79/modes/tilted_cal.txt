@@ -1,0 +1,13 @@
+swarm/X79/scratch/tilted_tau_40009.in: sha256 350bee5f8f8babb7176e2ec07f01940970ade92e67b93cc90644146a2d97d62d
+unknowns (weight as written) v0:1 s1:1; parameters ['ell', 't', 'g', 'h2']; guards zg0 (row 10, weight 4); median unknown weight 1; lambda* = 4 (K = 4)
+settings: -g 1, -l 44, -m none, 2 threads, timeout 10 s, cap 1.5 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (ell, t, g, h2) = (1281 + 12968 t, 14918 + 25627 t, 21669 + 442 t, 8200 + 1096 t): 11 equations, 4 variables
+  L0  k=1  g=1   UNIT       wall     0.0  cpu      0.1    0.02 GB  deg 16  zero 474     rounds 58     largest 3328 x 3407 (deg 16)
+  L0  k=1  g=4   UNIT       wall     0.0  cpu      0.0    0.02 GB  deg 16  zero 434     rounds 57     largest 1144 x 1223 (deg 16)
+  L0  k=1  g=16  UNIT       wall     0.0  cpu      0.0    0.02 GB  deg 16  zero 261     rounds 46     largest 703 x 782 (deg 16)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1          0.1   largest 3328 x 3407
+  k=1  g=4          0.0   largest 1144 x 1223
+  k=1  g=16         0.0   largest 703 x 782
+VERDICT: WEIGHTED g = 4: 1.67x less CPU than g = 1
+(a line gives the sign, not the size: K70; 0 s in all; files in swarm/X79/scratch/tilted_cal)

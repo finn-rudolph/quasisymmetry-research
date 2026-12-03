@@ -1,0 +1,4 @@
+{"ell": "1", "b": "0", "h": "0", "characteristic": 0, "names": ["g", "h3", "p3", "h4", "p4"]}
+{"m": 3, "pivots": ["f", "e"], "defects": []}
+{"m": 4, "pivots": ["f", "e"], "defects": [{"terms": 3, "degree": 2, "factor": "(2, [(4*g*p3 + 2*g + h3^2, 1)])"}]}
+PASS

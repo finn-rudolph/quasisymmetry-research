@@ -1,4 +1,4 @@
-"""Separate residual components and test their small exact minors by module/ideal reduction."""
+"""Separate connected residual blocks, enumerate minors and change to shape coordinates."""
 from itertools import combinations
 from solovev_plane import a,ctx,clean,determinant
 from flint import nmod_mat

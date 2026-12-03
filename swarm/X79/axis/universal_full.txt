@@ -1,0 +1,14 @@
+{"m": 2, "residuals": [], "sec": 0.001}
+{"m": 3, "residuals": [], "sec": 0.001}
+{"m": 4, "residuals": [], "sec": 0.002}
+{"m": 5, "residuals": [], "sec": 0.005}
+{"m": 6, "residuals": [], "sec": 0.013}
+{"m": 7, "residuals": [], "sec": 0.055}
+{"m": 8, "residuals": [{"y": 7, "terms": 1229, "degrees": [5, 5, 3, 3, 2, 1, 13, 7], "total": 20, "ell_shift": -2}], "sec": 0.276}
+{"m": 9, "residuals": [{"y": 7, "terms": 2586, "degrees": [6, 6, 3, 3, 2, 2, 16, 8], "total": 24, "ell_shift": -3}], "sec": 1.415}
+{"m": 10, "residuals": [{"y": 7, "terms": 5029, "degrees": [7, 7, 4, 4, 2, 2, 19, 9], "total": 28, "ell_shift": -4}, {"y": 9, "terms": 5751, "degrees": [7, 7, 4, 4, 2, 2, 20, 9], "total": 29, "ell_shift": -5}], "sec": 6.83}
+{"m": 11, "residuals": [{"y": 7, "terms": 9150, "degrees": [8, 8, 4, 4, 3, 2, 22, 10], "total": 32, "ell_shift": -5}, {"y": 9, "terms": 10296, "degrees": [8, 8, 4, 4, 3, 2, 23, 10], "total": 33, "ell_shift": -6}], "sec": 30.13}
+{"m": 12, "residuals": [{"y": 7, "terms": 15820, "degrees": [9, 9, 5, 5, 3, 2, 25, 11], "total": 36, "ell_shift": -6}, {"y": 9, "terms": 17644, "degrees": [9, 9, 5, 5, 3, 2, 26, 11], "total": 37, "ell_shift": -7}, {"y": 11, "terms": 19464, "degrees": [9, 9, 5, 5, 3, 2, 27, 11], "total": 38, "ell_shift": -8}], "sec": 122.304}
+PASS
+Guarded input shear_universal_40009_13.in bytes 2090562 sha256 fdd134a026ab1cb9404c436284a90d0bda2678c58b84d4270e00492cef07e696
+BUILD COMPLETE; no elimination requested

@@ -107,6 +107,7 @@ def main():
     ap.add_argument("--d", default="2")
     ap.add_argument("--prime", type=int, default=40009, help="0 for exact characteristic zero")
     ap.add_argument("--msolve-input")
+    ap.add_argument("--guards", choices=["none","all"], default="all")
     args = ap.parse_args()
     a, d, p = Q(args.a), Q(args.d), args.prime
     checkdata = design(args.n, a, d)[-1]
@@ -124,8 +125,9 @@ def main():
     if args.msolve_input:
         from qslib.msolve import write_input
         eqs = [r.to_dict() for _, _, r in defects]
+        guards = [{(0,1,0,0,0,0): 1}] if args.guards == "all" else []
         write_input(Path(args.msolve_input), eqs, p, variables=NAMES,
-                    guards=[{(0,1,0,0,0,0): 1}], guard_weight=4)
+                    guards=guards, guard_weight=4)
     print("PASS")
 
 

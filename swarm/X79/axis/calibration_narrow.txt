@@ -1,0 +1,17 @@
+swarm/X79/scratch/shear_universal_40009_13.in: sha256 fdd134a026ab1cb9404c436284a90d0bda2678c58b84d4270e00492cef07e696
+unknowns (weight as written) v1:1 s2:1; parameters ['ell', 'g', 'f3', 'v0', 'f4', 's1']; guards zg0 (row 9, weight 4); median unknown weight 1; lambda* = 9 (K = 9)
+settings: -g 1, -l 44, -m none, 2 threads, timeout 20 s, cap 1.7 GB, slack 3 (min 8 s); guard weights 1,4,16 at scale 1
+L0 (ell, g, f3, v0, f4, s1) = (1281 + 12968 t, 14918 + 25627 t, 21669 + 442 t, 8200 + 1096 t, 10925 + 6877 t, 9640 + 7741 t): 10 equations, 4 variables
+L1 (ell, g, f3, v0, f4, s1) = (5004 + 21608 t, 24167 + 3989 t, 13309 + 38111 t, 16838 + 25634 t, 21124 + 11244 t, 19603 + 26843 t): 10 equations, 4 variables
+  L0  k=1  g=1   UNIT       wall     0.1  cpu      0.1    0.05 GB  deg 29  zero 597     rounds 69     largest 4137 x 4863 (deg 28)
+  L0  k=1  g=4   UNIT       wall     0.1  cpu      0.2    0.05 GB  deg 29  zero 890     rounds 119    largest 3667 x 4652 (deg 24)
+  L0  k=1  g=16  UNIT       wall     0.1  cpu      0.1    0.05 GB  deg 29  zero 757     rounds 115    largest 2393 x 2575 (deg 23)
+  L1  k=1  g=1   UNIT       wall     0.1  cpu      0.1    0.05 GB  deg 29  zero 597     rounds 69     largest 4137 x 4863 (deg 28)
+  L1  k=1  g=4   UNIT       wall     0.1  cpu      0.1    0.05 GB  deg 29  zero 890     rounds 119    largest 3667 x 4652 (deg 24)
+  L1  k=1  g=16  UNIT       wall     0.1  cpu      0.1    0.05 GB  deg 29  zero 757     rounds 115    largest 2393 x 2575 (deg 23)
+summary (CPU s summed over 2 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1          0.2   largest 4137 x 4863
+  k=1  g=4          0.3   largest 3667 x 4652
+  k=1  g=16         0.2   largest 2393 x 2575
+VERDICT: PLAIN g = 1: 1.83x less CPU than g = 4 (g = 4's largest matrix 1.2x smaller)
+(a line gives the sign, not the size: K70; 2 s in all; files in swarm/X79/scratch/calibration_narrow)

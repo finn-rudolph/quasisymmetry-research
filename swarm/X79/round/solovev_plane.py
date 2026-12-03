@@ -111,7 +111,8 @@ def determinant(mat):
         p=mat[k][k]
         for i in range(k+1,n):
             for j in range(k+1,n):
-                mat[i][j]=(p*mat[i][j]-mat[i][k]*mat[k][j])//last
+                mat[i][j], remainder = divmod(p*mat[i][j]-mat[i][k]*mat[k][j],last)
+                assert not remainder
         last=p
     return sign*mat[-1][-1]
 
