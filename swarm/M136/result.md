@@ -11,8 +11,16 @@ Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
    0-dimensional spurious set at rung 2 (L2: non-unit, 1,692 elements at both primes) and a 3-dimensional one at the
    top, so the brief's top-rung input could never give [1]. The W_n stay necessary conditions: a [1] with them is
    still decisive (the brief writer's rung 0 and rung 1 stand). [exact polynomial identities mod 65537,
-   `lane/degenerate.py`; slice check with exact linear algebra (`scratch` run, NOTES item 3): {E1, N_2, N_4, N_6} with
-   target KC2 is not unit, the exact stratum system on the same slice is [1]]
+   `lane/degenerate.py`]
+
+   **L2 read out exactly** (`lane/l2_readout.py`, `l2_readout.txt`; -l 2, both primes, the same result): by S1R2
+   ([1], same plane and equations, target KC1) every non-Killing point of L2 has KC1 = 0, hence lies in
+   V(N_2, N_4, N_6, KC1, E1) or has KC2 = 0 as well. On L2's plane cut by KC1 = 0 (4 unknowns):
+   (A) {N_2, N_4, N_6, E1} with gam bet T != 0 is zero-dimensional, 4,646 points with multiplicity (vdim 74,336 of
+   the weighted Rabinowitsch ideal = 16 x 4,646; 1,410 leading monomials); (A2) none of them has KC2 = 0: [1];
+   (B) none satisfies stratum 2's exact conditions D_3..D_7: [1]. So L2's non-unit answer is exactly this spurious
+   set, and none of its points lies in V5. [exact at 65537 and 65521 for (A), (A2), (B); "L2's set = (A)" rests on
+   S1R2, a CLAIM]
 2. **The exact formulation: the Killing conditions peel off four strata.** Put S_j = {KC1 = ... = KC_(j-1) = 0}, with
    KC_i imposed by substituting hF, rho, hFF in turn (each KC_i is affine in its variable with a unit coefficient
    there). On S_j the rows 1..j-1 of the m-system have coefficient parts proportional to row 0 (factor

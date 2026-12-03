@@ -1,4 +1,4 @@
-STATUS 10:00 | now: waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3; result.md drafted | since last: S2 rung 1 at both primes [1], S4 top transcripts saved; S2R2 [1] at both primes | next: read answers; if ST2 fails, coordinate slices of S2 (positive-dim components); finalize result
+STATUS 10:30 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md drafted | since last: L2 read out exactly (4,646 spurious points, none in V5, both primes); slope = strata order (Da = KC1 ...); H rows tested (no speed-up); EQX: no gain | next: read cluster answers; finalize result by 12:30
 
 # M136 notes
 
@@ -86,3 +86,10 @@ STATUS 10:00 | now: waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3; resu
     finds the unit.
 17. EQX (cluster, 65537): X8_R9 against X6_R7: ST3 326 s / 24.3 GB (358 s / 23.7 GB), S1R2 195 s / 22.9 GB
     (556 s / 23 GB; node noise: 65521 took 224 s). Memory unchanged: longer lists do not help.
+18. **L2 read out exactly** (lane/l2_readout.py, .txt; -l 2, both primes alike): L2's plane cut by KC1 = 0 (t2 solved;
+    gam, bet, rho, t1): (A) {N2, N4, N6, E1}, gam bet T != 0: 1,410 leading monomials, vdim 74,336 = 16 x 4,646
+    (weights 4 on guard and target): 4,646 points with multiplicity; (A2) + KC2: [1]; (B) + D3..D7 of S2, target KC2:
+    [1]. With S1R2 (KC1 = 0 on L2's non-Killing set) and W_n = +-E1 mu_n on KC1 = 0 (mu_2 = KC2 unit, mu_3, mu_4 =
+    KC3, KC4 units deeper): L2's non-Killing set is exactly (A), and none of its points is in V5.
+19. S4 subsets (--drop, -l 2): [1] with E + D (no N), with N + E (no D), with N + D (no E); not with E alone or one N
+    with E. Redundant; no small certificate.

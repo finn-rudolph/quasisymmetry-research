@@ -1,0 +1,8 @@
+p = 65537; plane a = [993909, -414003, -75955, -383453, -953894]; cut by KC1 = 0 (t2 solved); unknowns ('gam', 'bet', 'rho', 't1')
+A: BASIS (g1, 1410 elements); input sha256 d4a2faceeec47191; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 82.0 s; peak 1.60 GB; vdim (points with gam bet T != 0, with multiplicity) = 74336
+A2: UNIT (g1, 1 elements); input sha256 bf40c10ba875ec56; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.33 GB
+B: UNIT (g1, 1 elements); input sha256 295ba70857ab64f4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.2 s; peak 0.34 GB
+p = 65521; plane a = [993909, -414003, -75955, -383453, -953894]; cut by KC1 = 0 (t2 solved); unknowns ('gam', 'bet', 'rho', 't1')
+A: BASIS (g1, 1410 elements); input sha256 4687c7dbc80d666c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 60.4 s; peak 1.45 GB; vdim (points with gam bet T != 0, with multiplicity) = 74336
+A2: UNIT (g1, 1 elements); input sha256 723899eb43fbec3c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.33 GB
+B: UNIT (g1, 1 elements); input sha256 28f29a0d82025bc1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.3 s; peak 0.33 GB
