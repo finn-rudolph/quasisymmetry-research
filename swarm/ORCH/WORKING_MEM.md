@@ -17,9 +17,8 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   - done: C29, C29t, C37, C37t (0 survivors each), C41 (exactly the 4 predicted helical survivors), R1 ([1] both
     primes);
   - running (2 Dec 18:46): C41t (31361197, 31361199; expect 0), C53 (31364211) and C53t (31364221; expect 2 helical
-    each), C61 (31364222, 31364223) and C61t (31364224, 31364226; expect 0), R2 (31363490 requeued once, 31363497
-    about 5 h; expect [1]);
-  - held: R3 (after R2), R4 (760G, after R3). Since R2 runs over 6 h and level 4 is overtaken by (R5) (P* dies at
+    each), C61 (31364222, 31364223) and C61t (31364224, 31364226; expect 0), R2 at 65537 (31363490, requeued once; expect [1]); R2 at 65521 done: [1], 5.2 h, 268 GB;
+  - held: R3 (after R2), R4 (760G, after R3). Since R2 needed 5.2 h and 268 GB (R3 would not fit 380G) and level 4 is overtaken by (R5) (P* dies at
     level 5; X73), the orchestrator's view: do not submit R4; R3 only if the user wants it. Any new census survivor:
     test it at level 5 first (`swarm/M132/review/` engines, minutes).
 - **CERT21D** (31130767; exact certificate for M120's LUPROBE21B, (AX)(ii-a) first target; 46 h 50 of 48 h at 18:46,

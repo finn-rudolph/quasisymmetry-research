@@ -6,3 +6,4 @@
 - 17:27 (orchestrator): C37t is done (twisted, complete): control True, 1,378 non-Killing after N_12 all fail by order 16, 0 survivors of all orders <= 30.
 - 17:33 (orchestrator): C37 is done (k = 1 chart, complete): control True, 1,316 non-Killing after N_12 all fail by order 16, 0 survivors. p = 37 complete in both charts.
 - 18:04 (orchestrator): C41 is complete (both halves merged): exactly 4 non-Killing survivors of all orders <= 30, all helical (gam, bet, rho = (11,25,10), (30,16,10) at c = (10,40,33,20,32); (18,26,39), (23,15,39) at c = (17,10,3,5,4)), the predicted blind re-finding; no non-helical survivor. Log: `rounds/R14/cluster_out/M132_C41/`.
+- 19:04 (orchestrator): R2 at 65521 is done: rab = [1] (UNIT), 5.2 h, 268 GB peak; inputs sha256 OK, controls ran. The 65537 job was requeued once and still runs. Given this cost, R3/R4 are not submitted unless the user decides otherwise (level 4 is overtaken by (R5): see REVIEW.md and X73).
