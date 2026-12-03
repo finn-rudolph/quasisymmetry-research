@@ -79,18 +79,21 @@ python3 swarm/M135/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swar
   own (steps 501-532), against 255 s per step in CERT21D's last start. Tests S1-S6 (`swarm/M135/tests/results.txt`):
   bit-identical certificates and digits against M122/M120 on a small system, including M122 killed after its
   checkpoint and continued by M135 (CERT21D's case), and kills of M135 after its own checkpoints.
-- Steps needed (heuristic): DEN of 480k-660k bits (1.1-1.5 bits per unknown at r = 438966; the line certificates at
-  degrees 18, 19, 20 have 0.8-0.9, 1.04, 1.23), so about 31000-43000 steps, i.e. 30000-42000 more. At 1.3-1.75 s per
-  step: 11-20 h. Then Python: full reconstruction, the exact check on all 720379 columns, writing the certificate
-  (50-70 GB): about 3-5 h; then M120's certcheck.py: about 2 h and 100 GB. Expected total 16-27 h: one job.
-- Memory: the C program 210 GB (the LU) for the whole run; Python up to about 70 GB of partial solution, and in the
-  final phase the assembled solution (about 70 GB), the numerators (35 GB), the check's column sums (55 GB) and the
-  matrix: about 500 GB at the peak, so 1000 GB as CERT21D (800 GB is probably enough).
+- Steps needed (heuristic): DEN of about 480k-790k bits, so about 31000-51000 steps (30000-50000 more). Basis: bits
+  of DEN per unknown in the earlier certificates: universal models 0.86 (degree 17) and 0.78 (18); lines of the
+  (ii-a) stage-17 system at degree 18: 1.19 and 1.25 (E2, E3); part (i) lines 0.83-0.88 (18), 1.04 (19), 1.23 (20);
+  at r = 438966 unknowns and 1.1-1.8 bits per unknown; Dixon needs about 2 x bits / 31 steps. At 1.3-1.75 s per
+  step: 11-25 h. Then Python: full reconstruction, the exact check on all 720379 columns, writing the certificate
+  (50-90 GB): about 3-5 h; then M120's certcheck.py: about 2 h and 100 GB. Expected total 16-32 h: one 48 h job
+  unless preempted.
+- Memory: the C program 210 GB (the LU) for the whole run; Python up to about 90 GB of partial solution, and in the
+  final phase the assembled solution (up to 90 GB), the numerators (45 GB), the check's column sums (70 GB) and the
+  matrix: about 600 GB at the peak, so 1000 GB as CERT21D.
 - Disk, in `../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/` (now 211 GB): checkpoint batch files written once
-  each, 0.9 GB per 500 steps (up to about 70 GB at 43000 steps; M122's single growing pickle is replaced after the
+  each, 0.9 GB per 500 steps (up to about 90 GB at 51000 steps; M122's single growing pickle is replaced after the
   first hour by a small main pickle); the digit file holds one batch (0.9 GB; M122's grew to 1.2 GB per 680 steps);
-  the certificate (50-70 GB) in `../out/M120/LUPROBE21B/`. So about +140 GB at the end, 350 GB in that directory.
-  Scratch use now about 301 GB of 1 TB.
+  the certificate (50-90 GB) in `../out/M120/LUPROBE21B/`. So up to +180 GB at the end, about 390 GB in that
+  directory. Scratch use now about 301 GB of 1 TB.
 - Preempted or timed out: submit the same command again from the same worktree; it continues from the last hourly
   checkpoint (M135's format). Do NOT go back to M122's code once CERT21F has written a checkpoint: M122's maccert.py
   cannot read M135's format, would ignore it and start the lifting from step 0.
@@ -103,4 +106,4 @@ python3 swarm/M135/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swar
   - `FAIL the solve mod p is wrong ..` or `FAIL inexact division ..`: a bug (never seen in the tests); nothing is
     lost (the checkpoint is intact); tell M135 / the orchestrator;
   - `abcd: N lifting steps, reconstruction not yet` after every batch of 500 steps; `TIMES per step` lines give the
-    speed; at 45000 steps without reconstruction the DEN is larger than estimated: the job just continues.
+    speed; at 51000 steps without reconstruction the DEN is larger than estimated: the job just continues.
