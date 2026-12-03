@@ -13,8 +13,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   tooling lane (recommendations list).
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
-- **M137 RUNNING** from 11:48 (4 h; Opus xhigh Agent, cores 0-3, 3 GB): X75's algebraic (R5) to ACCEPTED. Changes the
-  grade, not the frontier (brief writer's critic). **X78 RUNNING** from 12:00 (4 h; Astra ultra, codex_lane.sh, cores 12-15, 3 GB): (T) at level 5, or at levels <= 6 ((R6) suffices for (N), but leaves (R5) open in the transcendental case; told the user). Brief writer's first test: level 6 adds a first-order condition Psi (mod p, unrefereed); rows by `swarm/X78/brief/export_L6.py` (2 min), usable by M136 for its level-6 test.
+- **M137 ENDED** 12:38 (50 min): (A), (B) and (C) recomputed exactly, no disagreement with X73/X75, sharper in places
+  (unrefereed). Referee running (Opus, cores 0-3, 3 GB). If ACCEPTED: X75's algebraic (R5) and the whole of
+  [58f63063] can become ACCEPTED at the merge.
+- **X78 RUNNING** from 12:00 (4 h; Astra ultra, codex_lane.sh, cores 12-15, 3 GB): (T) at level 5, or at levels <= 6 ((R6) suffices for (N), but leaves (R5) open in the transcendental case; told the user). Brief writer's first test: level 6 adds a first-order condition Psi (mod p, unrefereed); rows by `swarm/X78/brief/export_L6.py` (2 min), usable by M136 for its level-6 test.
 - **M138's brief writer** running (the user, 3 Dec: X69's generic-plane probe at D = 36-37; Opus xhigh, cores 4-7,
   2 GB, 4 h). Read the brief critically, then launch per ORCH step 3.
 - **Memory shares:** M137 3, X78 3, M138 2, M136 (when resumed) 1 = 9 GB; tell M136 its 1 GB at the resume.
