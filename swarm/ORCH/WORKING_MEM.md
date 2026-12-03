@@ -21,9 +21,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X78 RUNNING** (continuation from 13:48, CODEX_HOURS=3, same thread; cores 12-15, 3 GB). Referee: zero-sum family excluded
   ACCEPTED; dominance, degree <= 17, p >= 1 in outline; the g-family CLAIM. The continuation's message: the referee's
   order plus M137's referee's suggestions (real-root rerun, slice2d.py). Then a referee addendum.
-- **M138 PAUSED** 13:18 for the cluster (3 h 23 left; Opus Agent, ID in swarm/.state/M138.agent, cores 4-7, 2 GB).
-  Resume when PLANE36 (31490094) or the h0 = 0 lines (HLINE57/23, HLPROBE) answer. Ten jobs (JOBS.md). If PLANE36
-  finds forms, cancel PLANE37 (31490098). Note: even at D = 36 the universal even block is 1.58 TB > a 1.5 TB node.
+- **M138 RUNNING** again from 13:52 (3 h 23 left; resumed by message). PLANE37: K_37 = 0 on the plane, so D_P >= 38:
+  the dense route on the three-parameter core is a no-go (one prime). The lane decides which jobs to cancel.
 - **Memory shares:** X79 3, X78 (referee, then lane) 3, M138 2, M136 1 = 9 GB; tell M136 its 1 GB at the resume.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
