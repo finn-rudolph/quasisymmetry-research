@@ -1,0 +1,3 @@
+STATUS 12:03 | now: testing regular and irregular primes over t=0 and the level-six position fiber | since last: read the lane brief and X75 reductions | next: exact residue and transverse equations on the zero-sum branch
+
+Work routes. Start with the explicit logarithmically regular zero-sum boundary. Retain all earlier profile constraints, evaluate the new quartic rows and then prolong transversely. In parallel examine the generic irregular position prime, the proper projective level-six velocity comparison, and which singularities can force a formal separatrix. All lane computation shares one lock and runs on the assigned cores. No cluster requests.
