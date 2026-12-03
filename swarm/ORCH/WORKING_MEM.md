@@ -19,8 +19,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   working condition (note on [26a5016c] once refereed); the gcd of minors over Q[c] on the Solov'ev line (cheap proof).
 - **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
   (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
-- **X78 RUNNING** again from 15:09 until about 17:39 (CODEX_HOURS=2.25 plus grace; draft in result_2.md). Then a referee
-  addendum on the continuation (result_2.md and the final result.md).
+- **X78 PAUSED** 15:30 for TP21/TP37 (22 min jobs) and SL21 (1 h 54 left). Resume with CODEX_THREAD, a message file and
+  CODEX_HOURS=1.9 (move a result.md aside first if there is one). Then a referee addendum on the continuation.
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
