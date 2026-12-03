@@ -1,0 +1,57 @@
+cluster_out.py copy of job 31508777 (request X78/TP21), 12-03 15:41 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31508777|X78-TP21|mit_preemptable|COMPLETED|0:0|00:04:24|00:22:00|2026-12-03T15:35:32|2026-12-03T15:39:56|0|node1703|16|32G||~/orcd/scratch/orch/mhd_r15_1529|~/orcd/scratch/orch/mhd_r15_1529/../out/X78/TP21/slurm.out
+31508777.batch|batch||COMPLETED|0:0|00:04:24||2026-12-03T15:35:32|2026-12-03T15:39:56||node1703|16||15239496K||
+31508777.extern|extern||COMPLETED|0:0|00:04:24||2026-12-03T15:35:32|2026-12-03T15:39:56||node1703|16||||
+
+== Slurm log slurm.out (3895 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_r15_1529/../out/X78/TP21/slurm.out
+host node1703 job 31508777 restart 0 start 2026-12-03T15:35:35-05:00 checkout 89a18638: python swarm/X78/cluster/torus_job.py 65521
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+h Taylor coefficients to order 5 derived; orders <= 4 agree with export_L5 (9 formulas)
+  h_GGGGG: 8*lFG*lGG + 2*lFG*omG**2 + 7*lGG*omF*omG + 3*mFGG*omG + 6*mGGG*omF + 4*nFGGG + omF*omG**3
+  h_FGGGG: 3*hF*lGG**2 + 6*hF*lGG*omG**2 + 4*hF*mGGG*omG + hF*nGGGG + hF*omG**4 + 3*lFF*lGG + lFF*omG**2 + 2*lFG**2 + 2*lFG*omF*omG + 2*mFFG*omG + 3*mFGG*omF + 3*nFFGG
+  h_FFGGG: 6*hF*lFG*lGG + 6*hF*lFG*omG**2 + 6*hF*mFGG*omG + 2*hF*nFGGG + 3*hFF*lGG*omG + hFF*mGGG + hFF*omG**3 + 2*lFF*lFG + mFFF*omG + mFFG*omF + 2*nFFFG
+  h_FFFGG: 6*hF*lFG**2 + 6*hF*mFFG*omG + 3*hF*nFFGG + 6*hFF*lFG*omG + 3*hFF*mFGG + hFFF*lGG + hFFF*omG**2 + nFFFF
+  h_FFFFG: 4*hF*nFFFG + 6*hFF*mFFG + 4*hFFF*lFG + hFFFF*omG
+built to degree 5 (1.1s)
+coefficient of O0 in the zb^2 coefficient: -24 i Kb^2 
+C, O solved (2.7s)
+coefficient of V0 in the zb^3 coefficient: -40 i Kb^2 (Lemma 4.2: -40)
+V solved (12.6s); V: 1148 terms
+control: the 12 level-4/5 rows rebuilt here equal res_L45.json term by term (14.4s)
+coefficient of Y0 in the zb^4 coefficient: -60 i Kb^2 
+Y solved (82.2s); Y: 6302 terms
+level-6 residuals built (105.9s): {'L6_W13': 5546, 'L6_W22': 5780, 'L6_W31': 5546, 'L6_H05': 12992, 'L6_H14': 11990, 'L6_H23': 12409, 'L6_H32': 12409, 'L6_H41': 11990, 'L6_H50': 12992}
+variables: ['I', 'K0', 'Kb0', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'Qb5', 'Qb6', 'Qb7', 'Qb8', 'g0', 'gb0', 'hF', 'hFF', 'hFFF', 'hFFFF', 'hFFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'nFFFF', 'nFFFG', 'nFFGG', 'nFGGG', 'nGGGG', 'omF', 'omG', 'u0', 'ub0']
+written scratch/res_L6.json, sha256 c691f0f38bc46a244079fc8483cea46d8eb4d46d28d18ae3a6bc8f06d8993cdc
+done writing (106.6s, max RSS 0.40 GB)
+variables in the level-6 coefficients of the new constants: ['I', 'K0', 'Kb0', 'Q0', 'Qb0', 'g0', 'gb0', 'hF', 'u0', 'ub0']
+variables in the level-5 coefficients of the new constants: ['I', 'K0', 'Kb0', 'Q0', 'Qb0', 'g0', 'gb0', 'hF', 'u0', 'ub0']
+trial 0 (mod 2147483029): coefficient rank of the 9 level-6 rows in the 6 new constants = 6; control: the 7 level-5 rows in their 5 constants = 5
+trial 1 (mod 2147483029): coefficient rank of the 9 level-6 rows in the 6 new constants = 6; control: the 7 level-5 rows in their 5 constants = 5
+trial 2 (mod 2147483029): coefficient rank of the 9 level-6 rows in the 6 new constants = 6; control: the 7 level-5 rows in their 5 constants = 5
+done (107.0s)
+prime 65521 lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806) t 7633 S 3303 delta 1
+row X terms 247 degree 5 shift 5
+row U terms 1844 degree 11 shift 8
+row V terms 1775 degree 11 shift 7
+row L terms 980 degree 8 shift 7
+row Psi terms 4083 degree 14 shift 9
+row Nu terms 8575 degree 17 shift 11
+row Nv terms 8452 degree 17 shift 10
+row Dh5 terms 6354 degree 16 shift 10
+balanced guard X degree 5 terms 247 guard power 0 position shift 0
+balanced guard U degree 10 terms 1844 guard power 1 position shift 0
+balanced guard V degree 10 terms 1775 guard power 1 position shift 0
+balanced guard L degree 8 terms 980 guard power 0 position shift 0
+balanced guard Psi degree 12 terms 4044 guard power 1 position shift 0
+balanced guard Nu degree 14 terms 7908 guard power 1 position shift 0
+balanced guard Nv degree 14 terms 7873 guard power 1 position shift 0
+balanced guard Dh5 degree 13 terms 6083 guard power 1 position shift 0
+input torus_product_65521_full0_balanced_guard1.in 917fdbc5b33047393a5898919bfb5201e691540cda7a19c351cd29ee71b03734
+UNIT (g1, 1 elements); input sha256 917fdbc5b3304739; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 141.4 s; peak 13.94 GB
+sampled section empty; dimension -1
+rc=0 end 2026-12-03T15:39:56-05:00
+

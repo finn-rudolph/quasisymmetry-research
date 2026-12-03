@@ -1,0 +1,25 @@
+cluster_out.py copy of job 31497973 (request X78/SL21), 12-03 15:41 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31497973|X78-SL21|mit_preemptable|FAILED|3:0|00:31:09|00:45:00|2026-12-03T15:05:24|2026-12-03T15:36:33|3|node1911|32|128G||~/orcd/scratch/orch/mhd_x78_sl|~/orcd/scratch/orch/mhd_x78_sl/../out/X78/SL21/slurm.out
+31497973.batch|batch||FAILED|3:0|00:31:09||2026-12-03T15:05:24|2026-12-03T15:36:33||node1911|32||117931796K||
+31497973.extern|extern||COMPLETED|0:0|00:31:09||2026-12-03T15:05:24|2026-12-03T15:36:33||node1911|32||||
+
+== Slurm log slurm.out (1221 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_x78_sl/../out/X78/SL21/slurm.out
+host node1911 job 31497973 restart 3 start 2026-12-03T15:05:28-05:00 checkout 112dafd2: python swarm/X78/cluster/line_job.py 65521
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+p 65521 kind pencil seed 79231 positions [('7633', (0, 0)), ('1', (1, 0)), ('61163', (0, 1))] roots encoded in guard a^4*y^2 + 36598*a^4*y + 15266*a^3*y^2 + 7501*a^3*y + 40679*a^2*y^3 + 32724*a^2*y^2 + 32924*a^2*y + 58080*a*y^3 + 14067*a*y^2 + 43107*a*y + 5017*y^4 + 37940*y^3 + 42732*y^2 + 61938*y profile seed 78361 params (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806)
+X 489 11 (5, 4, 4, 2, 11)
+U 3884 21 (11, 6, 6, 3, 17)
+V 3736 21 (11, 6, 6, 3, 17)
+L 2150 18 (7, 5, 5, 3, 17)
+Psi 8104 26 (13, 6, 6, 4, 21)
+Nu 17744 31 (17, 8, 8, 4, 25)
+Nv 17744 31 (17, 8, 8, 4, 25)
+input line_pencil_65521_79231_p78361_Psi_Nu_Nv_g4.in bytes 1055463
+input sha256 8608edea057915bcb3b14d573269541e73eebc1c0eca6df6e5262d40655709eb
+NO ANSWER (memory cap: resident 112.09 GB above max_rss_gb 112.00 (killed)); input sha256 8608edea057915bc; msolve 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve; 1849.3 s; peak 112.09 GB
+Unfinished: no dimension conclusion
+rc=3 end 2026-12-03T15:36:32-05:00
+
