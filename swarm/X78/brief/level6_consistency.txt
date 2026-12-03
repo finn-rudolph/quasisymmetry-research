@@ -1,0 +1,12 @@
+p = 67108837 seed = 78
+point 0: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (4.2s)
+point 1: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (3.9s)
+point 2: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (3.9s)
+point 3: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (3.9s)
+point 4: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (3.9s)
+point 5: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (3.9s)
+p = 67108709 seed = 79
+point 0: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (4.2s)
+point 1: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (4.0s)
+point 2: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (4.0s)
+point 3: level-5 rows at x with (Xi_4, M, L): all zero (all zero = X73 pointwise consistency); level-6 mixed W rows: undifferentiated (coefficient rank, augmented rank) = (3, 3); with first derivatives = (5, 6) (4.0s)

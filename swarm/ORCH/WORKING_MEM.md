@@ -14,7 +14,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **M137 RUNNING** from 11:48 (4 h; Opus xhigh Agent, cores 0-3, 3 GB): X75's algebraic (R5) to ACCEPTED. Changes the
-  grade, not the frontier (brief writer's critic). **X78's brief writer** running (cores 12-15).
+  grade, not the frontier (brief writer's critic). **X78 RUNNING** from 12:00 (4 h; Astra ultra, codex_lane.sh, cores 12-15, 3 GB): (T) at level 5, or at levels <= 6 ((R6) suffices for (N), but leaves (R5) open in the transcendental case; told the user). Brief writer's first test: level 6 adds a first-order condition Psi (mod p, unrefereed); rows by `swarm/X78/brief/export_L6.py` (2 min), usable by M136 for its level-6 test.
 - **Memory shares:** M137 3, X77's referee 3, X78 (writer, then lane) 3 = 9 GB. Before resuming M136, wait for a
   slot (X77's referee ends) or lower the shares.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
@@ -61,12 +61,12 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
   alternative route). With M136's level-5 tooling this may now be cheap.
 - X69 referee: the generic-plane probe at D = 36-37 after CERT21F (`swarm/X69/REVIEW.md`).
 - M135 referee: a small tooling lane for the certificate pipeline's hazards, after CERT21F (`swarm/M135/REVIEW.md`).
-- X75 referee: (2) the zero-sum boundary family (half a day); (3) irregular divisors over the (c, d) plane with the
+- X75 referee (inside X78's brief; do not launch separately while X78 runs, its brief writer): (2) the zero-sum boundary family (half a day); (3) irregular divisors over the (c, d) plane with the
   degree bound 23 (a day) (`swarm/X75/REVIEW.md`, Next steps; (1) is M137, (4)-(5) are X78).
 - M132 referee (tooling, no lane): an assert in census_merge.py that all slices carry the same twist flag.
 
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M138, X78. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
+- Next free IDs: M138, X79. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint).
