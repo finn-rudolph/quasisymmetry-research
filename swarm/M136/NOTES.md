@@ -1,4 +1,4 @@
-STATUS 14:25 | now: final result.md; ST2, S1R3 still running | since last: ST1 out of memory at 380 GB (degree 22); S2R3, S2C [1] both primes | next: hand back at 14:59 or earlier
+STATUS 14:50 DONE (lane time used) | result.md final; ST2 (top of S2) and S1R3 still running on the cluster, their meaning in RESUME HERE | stratum 2: only isolated non-Killing points (S2R3, S2C [1] both primes); stratum 1: rungs 1-2 [1], top out of memory (ST1, 380 GB, degree 22)
 
 # M136 notes
 
