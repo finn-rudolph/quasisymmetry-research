@@ -1,5 +1,5 @@
 """M135 test S2: the digits and residuals of M122's dixon_abcd.c and of M135's (M122's sweeps with ABCD_OLDSWEEP=1,
-the blocked sweeps with block 7 and 512) on one input: 60 steps from the start, then 30 steps from M122's residual.
+the blocked sweeps with block 7 and 512, and with M122's sequential reduce) on one input: 60 steps from the start, then 30 steps from M122's residual.
 Usage: digits.py INPUT_abcd.in SCRATCH_DIR THREADS.  Prints one line of PASS/FAIL; exit 0 iff all identical."""
 import filecmp
 import os
@@ -14,7 +14,7 @@ for name, src in (("old", "swarm/M122/lane/dixon_abcd.c"), ("new", "swarm/M135/l
     subprocess.run(["cc", "-O3", "-march=native", "-fopenmp", str(root / src), "-o", str(sc / name)], check=True,
                    stderr=subprocess.DEVNULL)
 variants = {"old": ("old", {}), "new_old": ("new", {"ABCD_OLDSWEEP": "1"}), "new_7": ("new", {"ABCD_SWEEP_B": "7"}),
-            "new_512": ("new", {})}
+            "new_512": ("new", {}), "new_seqred": ("new", {"ABCD_PREDUCE": "0"})}
 for v, (exe, extra) in variants.items():
     env = dict(os.environ, ABCD_NO_LUFILE="1", OMP_NUM_THREADS=th, OMP_WAIT_POLICY="ACTIVE", GOMP_SPINCOUNT="100000", **extra)
     (sc / f"{v}.in").write_bytes(inp.read_bytes())
@@ -32,7 +32,7 @@ def same(ext, v):
 
 
 line = (f"digits of 60 steps identical to M122's program: OLDSWEEP {same('out', 'new_old')}, block 7 {same('out', 'new_7')}, "
-        f"block 512 {same('out', 'new_512')}; residuals {same('out.d', 'new_7')} {same('out.d', 'new_512')}; "
+        f"block 512 {same('out', 'new_512')}, sequential reduce {same('out', 'new_seqred')}; residuals {same('out.d', 'new_7')} {same('out.d', 'new_512')}; "
         f"30 more steps from the residual: {same('res', 'new_7')} {same('res', 'new_512')} {same('res.d', 'new_512')}")
 print(line)
 sys.exit(1 if "FAIL" in line else 0)

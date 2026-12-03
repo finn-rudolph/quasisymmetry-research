@@ -1,0 +1,93 @@
+host node3609 job 31409367 restart 0 start 2026-12-02T20:31:49-05:00
+Thread(s) per core:  2
+Core(s) per socket:  48
+Socket(s):           2
+NUMA node(s):        2
+Model name:          AMD EPYC 9474F 48-Core Processor
+L3 cache:            32768K
+NUMA node0 CPU(s):   0-47,96-143
+NUMA node1 CPU(s):   48-95,144-191
+available: 2 nodes (0-1)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143
+node 0 size: 386018 MB
+node 0 free: 94373 MB
+node 1 cpus: 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191
+node 1 size: 387011 MB
+node 1 free: 258488 MB
+node distances:
+node   0   1 
+  0:  10  32 
+  1:  32  10 
+Cpus_allowed_list:	0-31,96-127
+Mems_allowed_list:	0-1
+              total        used        free      shared  buff/cache   available
+Mem:            754          23         344          11         386         715
+f024db9f7d9c0d43d2d02719acc6118ca675a4ee38ebec0a9ec01406c02705cd  dixon_abcd.c
+BW first touch by the readers: 226.2 GB/s with 32 threads (checksum 18446744052234715136)
+BW pages on thread 0's node: 226.7 GB/s with 32 threads (checksum 18446744052234715136)
+== A: batches '10\n-2\n20\n0\n' env OMP_WAIT_POLICY=ACTIVE GOMP_SPINCOUNT=10000000 (2026-12-02T20:31:56-05:00)
+status 0
+READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 5
+LU read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 71 s (parallel)
+RESUME residual read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+COLUMNS of A[R, :]: 88359583 entries, 2.0 GB, 2 s
+PREDUCE 210252 pivot rows, 13104667 entries off the pivots, 47 levels, 40 groups (39 parallel), 0 s
+READY
+TIMES per step (s): forward 0.707 backward 0.731 reduce 0.006 sparse 0.017 io 0.002; sweeps blocked, block 512, threads 32, reduce parallel
+BATCH total=10 time 93
+TIMES per step (s): forward 2.513 backward 2.410 reduce 0.008 sparse 0.016 io 0.012; sweeps old, block 512, threads 32, reduce parallel
+BATCH total=12 time 103
+TIMES per step (s): forward 0.855 backward 0.837 reduce 0.008 sparse 0.019 io 0.002; sweeps blocked, block 512, threads 32, reduce parallel
+BATCH total=32 time 137
+	User time (seconds): 1767.62
+	System time (seconds): 418.91
+	Percent of CPU this job got: 1461%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:29.62
+	Maximum resident set size (kbytes): 209325076
+A: DIGITS IDENTICAL to CERT21D's (steps 501-532, 59699392 bytes)
+== B: batches '5\n-1\n0\n' env OMP_WAIT_POLICY=PASSIVE (2026-12-02T20:34:26-05:00)
+status 0
+READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 5
+LU read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 54 s (parallel)
+RESUME residual read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+COLUMNS of A[R, :]: 88359583 entries, 2.0 GB, 2 s
+PREDUCE 210252 pivot rows, 13104667 entries off the pivots, 47 levels, 40 groups (39 parallel), 0 s
+READY
+TIMES per step (s): forward 0.789 backward 0.924 reduce 0.007 sparse 0.018 io 0.004; sweeps blocked, block 512, threads 32, reduce parallel
+BATCH total=5 time 70
+TIMES per step (s): forward 8.971 backward 8.503 reduce 0.007 sparse 0.018 io 0.020; sweeps old, block 512, threads 32, reduce parallel
+BATCH total=6 time 87
+	User time (seconds): 260.43
+	System time (seconds): 893.64
+	Percent of CPU this job got: 1172%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38.45
+	Maximum resident set size (kbytes): 209327252
+B: DIGITS IDENTICAL to CERT21D's (steps 501-506, 14046928 bytes)
+== C: batches '10\n0\n' env OMP_WAIT_POLICY=ACTIVE GOMP_SPINCOUNT=10000000 OMP_PROC_BIND=close OMP_PLACES=cores (2026-12-02T20:36:04-05:00)
+status 0
+READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 5
+LU read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 55 s (parallel)
+RESUME residual read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+COLUMNS of A[R, :]: 88359583 entries, 2.0 GB, 2 s
+PREDUCE 210252 pivot rows, 13104667 entries off the pivots, 47 levels, 40 groups (39 parallel), 0 s
+READY
+TIMES per step (s): forward 0.551 backward 0.699 reduce 0.006 sparse 0.016 io 0.002; sweeps blocked, block 512, threads 32, reduce parallel
+BATCH total=10 time 75
+	User time (seconds): 417.36
+	System time (seconds): 860.02
+	Percent of CPU this job got: 1487%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:25.86
+	Maximum resident set size (kbytes): 209323932
+C: DIGITS IDENTICAL to CERT21D's (steps 501-510, 21070384 bytes)
+== D: numactl --interleave=all, ACTIVE (2026-12-02T20:37:30-05:00)
+status 0
+READ N=525173 r=438966 r1=210252 r2=228714 p=2147483647 nnz=117224044 time 5
+LU read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.out.lu (194.9 GB) in 65 s (parallel)
+RESUME residual read from ~/orcd/scratch/orch/out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/abcd.ckpt.dres
+COLUMNS of A[R, :]: 88359583 entries, 2.0 GB, 3 s
+PREDUCE 210252 pivot rows, 13104667 entries off the pivots, 47 levels, 40 groups (39 parallel), 0 s
+READY
+TIMES per step (s): forward 0.870 backward 0.930 reduce 0.008 sparse 0.018 io 0.003; sweeps blocked, block 512, threads 32, reduce parallel
+BATCH total=10 time 92
+D: DIGITS IDENTICAL to CERT21D's
+end 2026-12-02T20:39:05-05:00

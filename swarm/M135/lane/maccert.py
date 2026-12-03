@@ -2,8 +2,11 @@
 checkpoint key, the reconstruction and the exact check are M122's):
   - compiles swarm/M135/lane/dixon_abcd.c (blocked sweeps, see its header) to WORK/dixon_abcd_m135, and runs it with
     OMP_WAIT_POLICY=ACTIVE and GOMP_SPINCOUNT (ABCD_SPINCOUNT, default 10^7): the cluster wrapper exports PASSIVE;
+    and, unless set, OMP_PROC_BIND=close and OMP_PLACES=cores (threads bound to cores: 1.25 s per step on CERT21D's
+    LU, against 1.44-1.69 s unbound; swarm/M135/cluster/README.md, LIFTTIME);
   - the digit file holds one batch (the C program resets it): the digits are read from its start;
   - the next batch is started before the digits of the last one are processed (the C program does not wait for Python);
+    with --threads 8 or more the C program gets one thread less, so that Python has a core;
   - the checkpoint keeps each batch of digits in its own file (abcd.ckpt.b<first step>_<steps>), written once, and a
     small main pickle (key, S, R, d, the list of batch files); M122's checkpoint (one pickle with "batches") is read
     and continued.  So an hourly checkpoint no longer rewrites tens of GB.
@@ -392,7 +395,12 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
     env = dict(os.environ)
     env["OMP_WAIT_POLICY"] = "ACTIVE"                          # M135: the barriers of the sweeps spin (PASSIVE: futex)
     env["GOMP_SPINCOUNT"] = os.environ.get("ABCD_SPINCOUNT", "10000000")
-    proc = subprocess.Popen([str(exe), str(fin), str(fout), str(threads)] + extra_args, stdin=subprocess.PIPE,
+    env.setdefault("OMP_PROC_BIND", "close")                   # LIFTTIME: 1.25 s per step bound, 1.44-1.69 unbound
+    env.setdefault("OMP_PLACES", "cores")
+    # M135: one core is left to Python, which works on the digits of a batch while the C program runs the next one
+    # (its 32 threads meet at a barrier every block: one thread slowed by Python would slow them all)
+    cthreads = threads - 1 if threads >= 8 else threads
+    proc = subprocess.Popen([str(exe), str(fin), str(fout), str(cthreads)] + extra_args, stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, text=True, env=env)
 
     def wait_for(word):

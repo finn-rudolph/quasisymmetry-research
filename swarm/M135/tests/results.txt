@@ -1,10 +1,10 @@
-M135 tests, 2026-12-02T20:25:42-05:00, commit c2c3d8e (+ working tree)
+M135 tests, 2026-12-02T20:39:51-05:00, commit 24ec7c1 (+ working tree)
 reference (M120 lucert_auto.py, uninterrupted): CERTIFICATE OK: 2912-bit DEN * (k^2*s^11*r2) = sum of 2460 terms NUM *..; sha256 5eadf38706ffe4e5..
 S1 block 1: status 0, blocked sweeps used PASS, certificate identical PASS, LU file kept PASS, batch files removed PASS
 S1 block 7: status 0, blocked sweeps used PASS, certificate identical PASS, LU file kept PASS, batch files removed PASS
 S1 block 64: status 0, blocked sweeps used PASS, certificate identical PASS, LU file kept PASS, batch files removed PASS
 S1 block 512: status 0, blocked sweeps used PASS, certificate identical PASS, LU file kept PASS, batch files removed PASS
-S2 digits of 60 steps identical to M122's program: OLDSWEEP PASS, block 7 PASS, block 512 PASS; residuals PASS PASS; 30 more steps from the residual: PASS PASS PASS
+S2 digits of 60 steps identical to M122's program: OLDSWEEP PASS, block 7 PASS, block 512 PASS, sequential reduce PASS; residuals PASS PASS; 30 more steps from the residual: PASS PASS PASS
 S3 M122 killed after its checkpoint, continued by M135 (status 0): LU read PASS, M122 checkpoint read PASS (found: 20 lifting), certificate identical PASS
 S4 M135 killed after its checkpoint at 12 steps (3 batch files), restarted (status 0): resumed at 12 PASS, certificate identical PASS
 S5 M122 (checkpoint after 20) -> kill -> M135 (read M122's PASS) -> kill at 60 -> M135 (status 0): resumed at 60 PASS, certificate identical PASS

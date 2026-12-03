@@ -7,7 +7,8 @@
      step at r2 = 228714, each a futex sleep and wake-up under OMP_WAIT_POLICY=PASSIVE: 26-255 s per step on the
      cluster).  ABCD_OLDSWEEP=1 runs M122's sweeps (for timing and for the comparison of the digits).
    - the sparse products of a step (pass B and the exact update of the residual) run by columns of A[R, :] in
-     parallel; the residual mod p is taken in parallel.
+     parallel; the residual mod p is taken in parallel; the two reductions by the triangular pivot rows run in parallel
+     by levels (`preduce`; ABCD_PREDUCE=0 gives M122's sequential `reduce`).
    - the LU file is read in parallel (pread); ABCD_LUFILE may name it, and a file so named is only read: if it does not
      fit, the program stops (FAIL) instead of computing and writing an LU.
    - the digit file OUT holds the digits of the current batch only (it is reset at every batch; ABCD_DIGITS_KEEP=1
@@ -120,6 +121,122 @@ static void reduce(uint64_t *work, int64_t from, uint32_t *u)
             work[col[e]] = lazy(work[col[e]] + (uint64_t) vmod[e] * w);
         work[c] = 0;
     }
+}
+
+/* M135: the reduction by the pivot rows in parallel, for the lifting.  The pivot rows T (r1 x r, row k with its first
+   non-zero entry at column pivcol[k]) are kept by columns; the coefficient of pivot k is
+       coef_k = (w0[c_k] - sum_{k' < k} coef_k' T[k'][c_k]) / T[k][c_k]     (c_k = pivcol[k]),
+   and only pivots k' < k have an entry at c_k (their first entries lie left of it).  The pivots are sorted into levels
+   (level k = 1 + the largest level of the k' it needs), and a level is done in parallel; runs of consecutive small
+   levels go to one thread.  Then the final w on every non-pivot column is a dot product with the coefficients.  Same
+   values mod p as reduce(): the coefficients and the reduced vector are those of the sequential sweep. */
+static int64_t *tptr, *grp, ngrp;      /* grp: [start, end, parallel?] triples over the pivot order lvp */
+static int32_t *tk, *lvp;
+static uint32_t *tv, *coefs;
+
+static void preduce_init(void)
+{
+    double t0_ = now();
+    tptr = calloc(r + 1, 8);
+    for (int64_t k = 0; k < r1; k++) {
+        int64_t i = pivrow[k];
+        for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++) if (col[e] != pivcol[k]) tptr[col[e] + 1]++;
+    }
+    for (int64_t c = 0; c < r; c++) tptr[c + 1] += tptr[c];
+    int64_t nt = tptr[r];
+    tk = malloc((nt + 1) * 4); tv = malloc((nt + 1) * 4);
+    int64_t *fill = malloc((r + 1) * 8);
+    memcpy(fill, tptr, r * 8);
+    for (int64_t k = 0; k < r1; k++) {                 /* in pivot order: each column's entries sorted by k */
+        int64_t i = pivrow[k];
+        for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++) {
+            if (col[e] == pivcol[k]) continue;
+            int64_t q = fill[col[e]]++;
+            tk[q] = (int32_t) k; tv[q] = vmod[e];
+        }
+    }
+    free(fill);
+    int32_t *lev = malloc((r1 + 1) * 4);
+    int32_t nlev = 0;
+    for (int64_t k = 0; k < r1; k++) {
+        int64_t c = pivcol[k];
+        int32_t L = 0;
+        for (int64_t e = tptr[c]; e < tptr[c + 1]; e++) {
+            if (tk[e] >= k) { fprintf(stderr, "preduce: pivot rows not triangular\n"); exit(2); }
+            if (lev[tk[e]] + 1 > L) L = lev[tk[e]] + 1;
+        }
+        lev[k] = L;
+        if (L + 1 > nlev) nlev = L + 1;
+    }
+    int64_t *lcnt = calloc(nlev + 1, 8);
+    for (int64_t k = 0; k < r1; k++) lcnt[lev[k] + 1]++;
+    for (int32_t L = 0; L < nlev; L++) lcnt[L + 1] += lcnt[L];
+    lvp = malloc((r1 + 1) * 4);
+    {
+        int64_t *f2 = malloc((nlev + 1) * 8);
+        memcpy(f2, lcnt, nlev * 8);
+        for (int64_t k = 0; k < r1; k++) lvp[f2[lev[k]]++] = (int32_t) k;     /* levels in order, k ascending inside */
+        free(f2);
+    }
+    const int64_t SMALL = 256;
+    grp = malloc((3 * (nlev + 1) + 3) * 8);
+    ngrp = 0;
+    int64_t nbig = 0;
+    for (int32_t L = 0; L < nlev; ) {
+        int64_t a = lcnt[L], b_ = lcnt[L + 1];
+        if (b_ - a >= SMALL) { grp[3 * ngrp] = a; grp[3 * ngrp + 1] = b_; grp[3 * ngrp + 2] = 1; ngrp++; nbig++; L++; continue; }
+        int32_t L2 = L;
+        while (L2 < nlev && lcnt[L2 + 1] - lcnt[L2] < SMALL) L2++;
+        grp[3 * ngrp] = a; grp[3 * ngrp + 1] = lcnt[L2]; grp[3 * ngrp + 2] = 0; ngrp++;
+        L = L2;
+    }
+    coefs = malloc((r1 + 1) * 4);
+    free(lev); free(lcnt);
+    printf("PREDUCE %ld pivot rows, %ld entries off the pivots, %d levels, %ld groups (%ld parallel), %.0f s\n",
+           (long) r1, (long) nt, nlev, (long) ngrp, (long) nbig, now() - t0_);
+    fflush(stdout);
+}
+
+static inline void preduce_one(const uint64_t *w0, int64_t k)
+{
+    int64_t c = pivcol[k];
+    uint64_t acc = w0[c];
+    for (int64_t e = tptr[c]; e < tptr[c + 1]; e++) {
+        uint32_t ck = coefs[tk[e]];
+        if (ck) acc = lazy(acc + (uint64_t) tv[e] * (pp - ck));
+    }
+    uint64_t a = acc % pp;
+    coefs[k] = a ? (uint32_t) ((a * pivinv[k]) % pp) : 0;
+}
+
+/* w0: r values < 2^63; u (r1 values, or NULL): the coefficients; wnp[c] for every non-pivot column c: the reduced
+   vector mod p (pivot columns: not written). */
+static void preduce(const uint64_t *w0, uint32_t *u, uint64_t *wnp)
+{
+    #pragma omp parallel
+    {
+        for (int64_t g = 0; g < ngrp; g++) {
+            int64_t a = grp[3 * g], b_ = grp[3 * g + 1];
+            if (grp[3 * g + 2]) {
+                #pragma omp for schedule(dynamic, 64)
+                for (int64_t q = a; q < b_; q++) preduce_one(w0, lvp[q]);
+            } else {
+                #pragma omp single
+                for (int64_t q = a; q < b_; q++) preduce_one(w0, lvp[q]);
+            }
+        }
+        #pragma omp for schedule(dynamic, 4096)
+        for (int64_t c = 0; c < r; c++) {
+            if (ispiv[c] >= 0) continue;
+            uint64_t acc = w0[c];
+            for (int64_t e = tptr[c]; e < tptr[c + 1]; e++) {
+                uint32_t ck = coefs[tk[e]];
+                if (ck) acc = lazy(acc + (uint64_t) tv[e] * (pp - ck));
+            }
+            wnp[c] = acc % pp;
+        }
+    }
+    if (u) memcpy(u, coefs, r1 * 4);
 }
 
 /* Blocked elimination of the dense block S (nrest rows of length r2 behind the row pointers S[]; entries < M, lazily
@@ -976,6 +1093,8 @@ int main(int argc, char **argv)
     }
     printf("COLUMNS of A[R, :]: %ld entries, %.1f GB, %.0f s\n", (long) cnnz, cnnz * 24.0 / 1073741824.0, now() - tc0); fflush(stdout);
     int oldsweep = getenv("ABCD_OLDSWEEP") && atol(getenv("ABCD_OLDSWEEP")) > 0;
+    int usepred = !(getenv("ABCD_PREDUCE") && atol(getenv("ABCD_PREDUCE")) == 0);    /* default: the parallel reduction */
+    if (usepred) preduce_init();
     int64_t SWB = getenv("ABCD_SWEEP_B") ? atol(getenv("ABCD_SWEEP_B")) : 512;
     if (SWB < 1) SWB = 512;
     int keepdig = getenv("ABCD_DIGITS_KEEP") && atol(getenv("ABCD_DIGITS_KEEP")) > 0;
@@ -1004,8 +1123,13 @@ int main(int argc, char **argv)
             memcpy(work, dm, r * 8);
             double q1 = now();
             /* pass A: reduce by the pivot rows; the dense part of the right-hand side is left on the non-pivot columns */
-            reduce(work, 0, NULL);
-            for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) b[dcol[c]] = work[c] % pp;
+            if (usepred) {
+                preduce(dm, NULL, work);
+                for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) b[dcol[c]] = work[c];
+            } else {
+                reduce(work, 0, NULL);
+                for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) b[dcol[c]] = work[c] % pp;
+            }
             double q2 = now();
             tm_sp += q1 - q0; tm_red += q2 - q1;
             if (oldsweep) {
@@ -1130,11 +1254,18 @@ int main(int argc, char **argv)
                 work[c] = acc;
             }
             double q5 = now();
-            reduce(work, 0, x);
-            double q6 = now();
             int64_t nbad = 0;
-            #pragma omp parallel for schedule(static) reduction(+:nbad)
-            for (int64_t c = 0; c < r; c++) if (work[c] % pp) nbad++;
+            if (usepred) {
+                memcpy(dm, work, r * 8);                 /* dm (the residual mod p) is not needed any more in this step */
+                preduce(dm, x, work);
+                #pragma omp parallel for schedule(static) reduction(+:nbad)
+                for (int64_t c = 0; c < r; c++) if (ispiv[c] < 0 && work[c]) nbad++;
+            } else {
+                reduce(work, 0, x);
+                #pragma omp parallel for schedule(static) reduction(+:nbad)
+                for (int64_t c = 0; c < r; c++) if (work[c] % pp) nbad++;
+            }
+            double q6 = now();
             if (nbad) { printf("FAIL the solve mod p is wrong at step %ld\n", total); return 3; }
             /* d = (d - x A[R, :]) / p, by columns */
             int64_t ninexact = 0, nnzd = 0;
@@ -1166,9 +1297,9 @@ int main(int argc, char **argv)
         }
         tm_io += now() - q9;
         if (done_)
-            printf("TIMES per step (s): forward %.3f backward %.3f reduce %.3f sparse %.3f io %.3f; sweeps %s, block %ld, threads %d\n",
+            printf("TIMES per step (s): forward %.3f backward %.3f reduce %.3f sparse %.3f io %.3f; sweeps %s, block %ld, threads %d, reduce %s\n",
                    tm_fwd / done_, tm_bwd / done_, tm_red / done_, tm_sp / done_, tm_io / done_, oldsweep ? "old" : "blocked",
-                   (long) SWB, omp_get_max_threads());
+                   (long) SWB, omp_get_max_threads(), usepred ? "parallel" : "sequential");
         printf("BATCH total=%ld time %.0f\n", total, now() - t0); fflush(stdout);
     }
     fclose(out);
