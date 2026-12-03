@@ -60,5 +60,15 @@ case $REQ in
       echo "WSCAN w=$W: $(grep -E 'BASIS|NO ANSWER' "$OUT/w$W.log" | head -1 | cut -c1-160) | line degree ${L:-none}"
       [ -n "$L" ] && python swarm/M138/sizes_even.py "$OUT/core_all_65521.pkl" $L $((L + 3)) --w $WW,t=1,u=1,v=1 | grep "even block"
     done ;;
+  PLANESEQ)  # the plane's pure degree D_P: even block at D = 38, 39, .. until K_D != 0 (K_37 = 0 known: PLANE37)
+    bash swarm/M138/cluster/gen.sh "$OUT" plane || exit 1
+    for D in $(seq 38 42); do
+      if grep -q "RESULT D $D parity 0.*K_D dimension 0 of" "$OUT/PS_D$D.log" 2>/dev/null; then echo "D $D done before (K_D = 0)"; continue; fi
+      OMP_WAIT_POLICY=ACTIVE python swarm/M138/probe.py "$OUT/core_plane.pkl" $D --w $KW,t=1,u=1 --s32 --parity 0 \
+        --threads $NT --maxgb $(( MEMGB - 40 )) --work "$OUT/work" --json "$OUT/PS_K$D.json" --lin 3:1,5:2,7:4 > "$OUT/PS_D$D.log" 2>&1
+      grep -E "parity|RESULT|DONE|over|failed|gcd|products" "$OUT/PS_D$D.log"
+      grep -q "RESULT D $D" "$OUT/PS_D$D.log" || { echo "PLANESEQ: stopped at D $D (no result: size or failure)"; exit 3; }
+      grep -q "K_D dimension 0 of" "$OUT/PS_D$D.log" || { echo "PLANESEQ: PLANE DEGREE $D"; exit 0; }
+    done ;;
   *) echo "unknown request $REQ"; exit 2 ;;
 esac

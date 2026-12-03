@@ -119,3 +119,27 @@ Expected: ten lines `WSCAN w=..: BASIS .. | line degree L`, each followed by fou
 - A weighting whose universal even block at L(w) is far below the Kummer one at 36 (1.58 TB before the triangular
   part) would reopen the dense route under that weighting (its plane then needs a probe). If none is, the no-go
   (if PLANE36 says so) does not hinge on the weights.
+
+## 3 Dec 13:55: PLANE37's answer, cancellations, PLANESEQ
+
+PLANE37 (31490098): K_37 = 0 in both kappa-blocks, mod 65521. Its odd block (135,374 rows, 122,414 columns, 361
+targets) is exactly kappa times PLANE36's even block at D = 36 (`runs/sizes_even.txt`: the plane's even block at 36
+has 122,414 columns and 135,374 rows), so K_36 = 0 (even) is read directly; and a nonzero pure form phi at any
+D <= 37 would give t^(37-D) phi != 0 in K_37. Hence **D_P >= 38**, the universal degree is >= 38, and the universal
+even block there has 1.07 M columns and 0.95 M rows (3.8 TB at 32 bits): **(P) is a no-go for the dense route.**
+
+Please cancel: **PLANE36** (31490094; fully contained in PLANE37), **PLANEELIM** (31490106; PLANESEQ measures D_P
+directly, and an 8-variable elimination is likely over 380G), **HELIM** (31490107; decide after HLINE).
+Still needed: HLINE57, HLINE23, HAFFW, HLPROBE ((H): an exact certificate on h0 = 0 alone would be worth having even
+with (P) closed), AFFW (a second engine: D_W >= 38 would confirm the no-go independently), WSCAN.
+
+### PLANESEQ (priority 2: the line-to-plane gap, M120's open question 2)
+
+Resources: 32 cores, 380G, 12 h. The driver with `REQ=PLANESEQ` (job.sh at or after this commit).
+The plane's even block at D = 38, 39, .. (the odd block at D is kappa times the even one at D - 1, already zero),
+stopping at the first K_D != 0, or when the next block exceeds the job's memory less 48 GB. Sizes (even block, before
+the triangular part): D 38 165,143 columns x 217,841 rows (134 GB bound; PLANE37's real block was 72 GB against a
+91 GB bound), D 39 190,901 x 273,412 (194 GB), D 40 220,029 x 340,940 (279 GB). PLANE37's even block took 14 min.
+Expected end: `PLANESEQ: PLANE DEGREE D_P` with the gcd/factors of K_D and the `products` line (restrictions of
+h0^a g0^b s0^c kappa^m in K_D), or `PLANESEQ: stopped at D d` (D_P >= d).
+Meaning: the line-to-plane gap D_P - 36 (M120's (ii-a) gap was 3). Measurement only; no route depends on it now.
