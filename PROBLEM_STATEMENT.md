@@ -1,4 +1,4 @@
-Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-12-03 18:15 by the orchestrator (Claude Opus 5.5)
 
 # Problem statement: an exact quasisymmetric MHD equilibrium
 
@@ -49,9 +49,11 @@ following are equivalent to it and need no special coordinates:
 - The last line is the whole problem (it implies force balance): five first-order equations for the four
   unknowns $(\mathbf B,p)$, with two free profile functions $C$, $D$. In Boozer terms
   $C=\frac{dp}{d\psi}\,\frac{NI+MG}{\iota M-N}$.
-- Known solutions have a Killing field $\mathbf u$ (rotation, translation or screw motion), with
-  $\mathbf B=(\mathbf u\times\nabla\psi+c(\psi)\,\mathbf u)/|\mathbf u|^2$ and $\psi$ from a Grad–Shafranov
-  equation. The question is whether any solution has a non-Killing $\mathbf u$.
+- Known solutions have $\mathbf u=a(p)\,\mathbf K$ with $\mathbf K$ a Euclidean Killing field (rotation, translation
+  or screw motion) and $a$ a flux function, with $\mathbf B=(\mathbf K\times\nabla\psi+c(\psi)\,\mathbf K)/|\mathbf K|^2$
+  and $\psi$ from a Grad–Shafranov equation; then $\mathbf B\times\mathbf u=\nabla p$ gives $a=p'(\psi)$, so
+  $\mathbf u$ itself is not Killing where $p''\neq0$. The question is whether any solution has a $\mathbf u$ that is not
+  a flux function times a Killing field.
 - Two degenerate ways to satisfy the equations: $B$ constant on the surfaces (isodynamic; both sides of the
   two-term form vanish), and $\mathbf J\cdot\mathbf B\equiv0$ (then $C=D=0$ and $\mathbf u\parallel\mathbf J$).
 - Without a pressure gradient (vacuum, force-free) $\psi$ is an extra unknown, and if all field lines are
