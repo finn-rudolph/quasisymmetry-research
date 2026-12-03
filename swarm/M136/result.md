@@ -88,7 +88,7 @@ codimension <= 2). In S3 and S4 it holds at every constant (CLAIM). Isolated poi
    | S3 | 6 | top | [1] | [1] | 358-494 s, 23-24 GB (32 thr) | ST3 logs |
    | S2 | 4+1 | line | [1] | [1] | 9 s, 0.5 GB (4 thr) | `s2_rung1_p*.txt` |
    | S2 | 4+2 | 2-plane | [1] | [1] | 78-101 s, 9 GB | S2R2 logs |
-   | S1 | 3+1 | line | [1] | [1] | 4.5-7 s, 0.7 GB | brief writer's `build_l5_d1_W7_sound_p*.txt` (same input) |
+   | S1 | 3+1 | line | [1] | [1] | 7-8 s, 0.7 GB (4 thr) | `s1_rung1_p*.txt` |
    | S1 | 3+2 | 2-plane | [1] | [1] | 224-556 s, 20-23 GB | S1R2 logs |
    | S2 | 7 | top | pending | pending | | ST2 |
    | S1 | 8 | top | pending | pending | | ST1 |

@@ -1,0 +1,6 @@
+stratum 1: pivot minor of rows 0, 1 = KC1 * (63334): checked
+  plane: ['hF', 'hFF', 'omF', 'lFF', 'lGG'] = a + sum t_l b_l, a = {'hF': 993909, 'hFF': -414003, 'omF': -75955, 'lFF': -383453, 'lGG': -953894}, b = [{'hF': -39318, 'hFF': -454711, 'omF': 73249, 'lFF': -95120, 'lGG': 61982}]
+RUN S1_p65521_X6_R7_g4_d1_s7_kill.ms: BASIS (g2, 15 elements); input sha256 3e5ffdd3ca88f373; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S1_p65521_X6_R7_g4_d1_s7_ctl.ms: BASIS (g2, 15 elements); input sha256 6333d4cac1dda0e1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.32 GB
+RUN S1_p65521_X6_R7_g4_d1_s7_rab.ms: UNIT (g1, 1 elements); input sha256 68f27ddaf51e1978; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 6.9 s; peak 0.63 GB
+CONTROL kill == ctl (reduced bases): True
