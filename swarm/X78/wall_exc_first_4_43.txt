@@ -4,10 +4,8 @@ L4_W11 terms through order 1 [0, 12]
 W30 terms through order 1 [0, 26]
 W31 terms through order 1 [0, 12]
 H30 terms through order 1 [10, 24]
-H31 terms through order 1 [0, 22]
 H40 terms through order 1 [23, 64]
-H41 terms through order 1 [4, 62]
-remaining equations 6 variables ['b', 'invb', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'mFFF', 'mFFG', 'mFGG', 'omF'] eliminated [("('slope', 1, 0)", 'x1_0'), ("('C3', 0, 0)", 'omG'), ("('C3', 1, 0)", 'z1_0'), ("('L4_W11', 1, 0)", 'l1_0'), ("('H30', 0, 0)", 'lGG'), ("('H40', 0, 0)", 'mGGG')]
-remaining sizes [("('guard', 0, 0)", 2), ("('W30', 1, 0)", 19), ("('W31', 1, 0)", 8), ("('H30', 1, 0)", 8), ("('H40', 1, 0)", 22), ("('H41', 1, 0)", 20)]
-OK; script sha256 8e15a7ceeb39aa9a; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '-1', 'size': '1', 'unit': '1'}
-LAST 0
+remaining equations 5 variables ['b', 'invb', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'mFFF', 'mFFG', 'mFGG', 'omF'] eliminated [("('slope', 1, 0)", 'x1_0'), ("('C3', 0, 0)", 'omG'), ("('C3', 1, 0)", 'z1_0'), ("('L4_W11', 1, 0)", 'l1_0'), ("('H30', 0, 0)", 'lGG'), ("('H40', 0, 0)", 'mGGG')]
+remaining sizes [("('guard', 0, 0)", 2), ("('W30', 1, 0)", 19), ("('W31', 1, 0)", 8), ("('H30', 1, 0)", 8), ("('H40', 1, 0)", 22)]
+OK; script sha256 2e8a3776fe5283a0; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '-1', 'size': '1', 'unit': '1'}
+LAST 245/31*b

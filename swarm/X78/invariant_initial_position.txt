@@ -1,0 +1,16 @@
+input 7a71bdafe21e7a3d928fc8df4814bd33bbecd3c7acddf036b3c1abcb0ba013bd prime 65521 variables ['a', 'u', 'v', 'e', 't', 'c', 'd']
+upper Xi orders -84 142
+upper mFFF orders -26 454
+upper mFFG orders -26 454
+upper mFGG orders -26 454
+upper mGGG orders -26 454
+upper L orders -26 454
+weight (0, -29, -113, -149, 7, 29, 113)
+initial terms [('DXi', 6), ('W12', 11), ('W21', 11), ('H22', 15), ('Psi', 35), ('DDXi', 6), ('DW12', 11), ('DW21', 11), ('DH22', 15), ('DPsi', 35), ('Xi', 6), ('mFFF', 11), ('mFFG', 11), ('mFGG', 11), ('mGGG', 11), ('L', 16)]
+common torus factor a^2 + 1791*a + 791*u*c + 791*v*d + 12656*e*t*c*d + 32166
+cleared field increments [298, 178, 185, 178, 298, 269, 185] active [1, 3]
+initial field u 61457*a^2*t*c*d + 59728*a*t*c*d + 61426*u*t*c^2*d + 61426*v*t*c*d^2 + e*t^2*c^2*d^2 + 57292*t*c*d
+initial field e 65267*a^2*c + 3733*a*c + 61170*u*c^2 + 61170*v*c*d + 61426*e*t*c^2*d + 19961*c
+factor differential quotient 57331*t*c^2*d remainder 0
+Xi numerator quotient 61457*v*c derivative 0
+Xi denominator c*d derivative 0 rate derivative 0

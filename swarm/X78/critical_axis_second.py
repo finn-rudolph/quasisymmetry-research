@@ -71,8 +71,9 @@ def basis_for(rows,m,branch,nf=False):
         body+=f'matrix MH{j}=ev(H{j}); for(i=1;i<={n};i++){{for(j=1;j<=ncols(TT);j++){{for(k=1;k<=ncols(KK);k++){{M[i+{n*j},j]=M[i+{n*j},j]-MH{j}[i,k]*TT[{n*npr}+k,j];}}}}}}\n'
     body+='for(i=1;i<=nrows(M);i++){for(j=1;j<=ncols(M);j++){if(M[i,j]!=0){print("VAL "+string(i)+" "+string(j)+" "+string(M[i,j]));}}}\n'
     out=singular.run(body,timeout=170,max_rss_gb=2)
-    print(out.summary(),out.values,flush=True)
+    print(out.summary(),flush=True)
     if not out.ok: print(out.error_lines[:10]);raise SystemExit(3)
+    print(out.values,flush=True)
     assert all(out.values[k]=='0' for k in ('check1','check2','root',*[f'lift{j}' for j in range(npr)]))
     r=sp.Symbol('r')
     L=sp.zeros(int(out.values['Tcols']),(npr+1)*n)
@@ -91,30 +92,55 @@ def equations(names,branch,nf=False):
     forms,W=basis_for(rows,m,branch,nf)
     if nf:return []
     c,r=sp.symbols('c r')
-    d=c*r
-    if branch=='axial': x=-6*d; u=(1+r)/(8*r); v=0; z=(1+r)/(64*c*r**2)
-    else: x=-6*c; u=0; v=(1+r)/8; z=0
-    syms=[sp.Symbol(k) for k in m.r.names()]
-    vals=[c,1/c,d,1/d,x,u,v,z,*syms[8:]]
-    def ev(f):
-        x=0
-        for e,v in f.terms():
-            y=sp.Rational(int(v.numerator),int(v.denominator))
-            for h,k in zip(vals,e):
-                if k:y*=h**k
-            x+=y
-        return sp.factor(x)
-    q1=[ev(row[1])/c**(w+2) for w,row in zip(W,rows.values())]
-    q2=[ev(row[2])/c**(w+4) for w,row in zip(W,rows.values())]
-    o,h,og,hff=sp.symbols("omF hF omG hFF")
-    terms=[v*k for k in (1,o,h*og/c,h/c**2,hff/c**2) for v in q1]+q2
+    C,ic,D,id_,x,U,V,Z,b=m.r.gens()[:9]
+    sub=list(m.r.gens())
+    if branch=='axial': sub[4:8]=[-6*D,(C+D)*id_/8,m.zero,(C+D)*id_**2/64]
+    else: sub[4:8]=[-6*C,m.zero,(C+D)*ic/8,m.zero]
+    # c and r=d/c are algebraically independent over the fixed profiles after
+    # the first syzygies set x=-6d or -6c. Keep the profile monomials sparse.
+    from sympy.polys.fields import field
+    K,rr=field("r",sp.QQ)
+    names=m.r.names()[8:]
+    def atom(f,w,j):
+        bkt=defaultdict(lambda:K.zero)
+        for e,v in m.red(f.compose(*sub)).terms():
+            de=int(e[2]-e[3])
+            key=(int(e[0]-e[1]+de-w-2*j),tuple(map(int,e[8:])))
+            bkt[key]+=K.domain.convert(sp.Rational(int(v.numerator),int(v.denominator)))*rr**de
+        return dict(bkt)
+    q1=[atom(q[1],w,1) for w,q in zip(W,rows.values())]
+    q2=[atom(q[2],w,2) for w,q in zip(W,rows.values())]
+    terms=[]
+    for prof,delta in zip(PROFILE,DEFICITS):
+        shift=[dict(prof).get(k,0) for k in names]
+        for z in q1:terms.append({(de-delta,tuple(k+j for k,j in zip(ex,shift))):v for (de,ex),v in z.items()})
+    terms.extend(q2)
+    syms=[sp.Symbol(k) for k in names]
     obs=[]
-    for j,v in enumerate(forms):
-        pol=sp.factor(sum(u*f for u,f in zip(v,terms) if u))
-        if pol:
-            print('equation',j,str(pol)[:470],flush=True)
-            obs.append(pol)
-    print('nonzero equations',len(obs),flush=True)
+    for j,vec in enumerate(forms):
+        col=defaultdict(lambda:K.zero)
+        for x,co in zip(vec,terms):
+            if x==0:continue
+            val=K.from_expr(x)
+            for ex,y in co.items():col[ex]+=val*y
+        col={k:v for k,v in col.items() if v}
+        if not col:continue
+        print('syzygy',j,'nonzero (position-weight,profile) coefficients',len(col),flush=True)
+        for d in sorted({k[0] for k in col}):
+            sup=[(ex,v) for (dd,ex),v in col.items() if dd==d]
+            den=K.ring.one
+            for ex,v in sup:den=den.lcm(v.denom)
+            bypow=defaultdict(lambda:sp.Integer(0))
+            for ex,v in sup:
+                coeff=v.numer*den.exquo(v.denom)
+                mon=sp.prod(z**n for z,n in zip(syms,ex))
+                for (e,),x in coeff.terms(): bypow[e]+=K.domain.to_sympy(x)*mon
+            for e,h in sorted(bypow.items()):
+                pol=sp.factor(h)
+                if pol and pol not in obs:
+                    obs.append(pol)
+                    print('profile equation',j,'c power',d,'r power',e,'=',str(pol)[:300],flush=True)
+    print('nonzero profile equations',len(obs),flush=True)
     return obs
 
 

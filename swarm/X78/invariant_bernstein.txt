@@ -1,0 +1,7 @@
+normalized nonempty subset volumes [310, 3421, 3421, 1689, 22305, 22305, 13107, 54736, 41170, 41170, 157654, 122474, 122474, 231721, 491499]
+original mixed volume 1797
+normalized nonempty subset volumes [270, 2925, 2618, 1553, 18523, 16686, 11637, 44937, 36444, 33815, 126497, 105980, 98761, 195568, 407794]
+changed mixed volume 1486
+AFFINE 0 1226
+COORDINATE -1
+WITH PSI -1

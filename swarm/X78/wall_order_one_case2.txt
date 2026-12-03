@@ -1,0 +1,15 @@
+amplitude factor (1, [(9*amp^4 - 40*amp^2 - 32, 1)])
+solve ('slope', 1) for x1_0 pivot 1 numerator monomials 1
+solve ('C3', 0) for omG pivot 2 numerator monomials 4
+solve ('H30', 0) for lGG pivot -4 numerator monomials 12
+solve ('H40', 0) for mGGG pivot 4 numerator monomials 30
+solve ('C3', 1) for z1_0 pivot -1/2 numerator monomials 6
+solve ('L4_W11', 1) for hFFF pivot -2/3 numerator monomials 12
+solve ('W30', 1) for hFFFF pivot -1/3 numerator monomials 31
+solve ('H30', 1) for hFF pivot amp^2 + 4/3 numerator monomials 6
+necessary amplitude polynomial (1, [])
+other excluded pivot factors ['amp^2 + 4/3']
+remaining ('W31', 1) 2 univariate (1/529, [(529*amp^2 + 3692, 1)])
+remaining ('H40', 1) 4 univariate False
+remaining ('H41', 1) 2 univariate (1/13597, [(13597*amp^2 + 4232, 1)])
+remaining ('H43', 1) 2 univariate (1/13597, [(13597*amp^2 + 4232, 1)])

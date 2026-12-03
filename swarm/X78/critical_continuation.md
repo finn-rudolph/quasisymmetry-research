@@ -32,10 +32,23 @@ The row order is \(H_{30},\ldots,H_{33},W_{30},W_{31},H_{40},\ldots,H_{44}\). Co
 \]
 The variable \(r\) is transcendental, so coefficients in its rational function field lift as regular elements at the prime. Take the corresponding polynomial syzygy, multiply its entries by \(c^{-w_i}R_i\) and sum. The zeroth terms cancel as a polynomial identity in the actual coordinates. Division by \(t\) followed by reduction gives the pairing of this vector with \(c^{-w_i}q_i\) in residue. Its value is \(-c^2/6\). This excludes the diagonal at every profile for every ramification index. [Exact evaluated vector and pairing](critical_diagonal.txt), [product and rank checks](critical_syzygy.py), [short coefficient replay](critical_diagonal.py).
 
-For the independently normalized tensor obstruction \(Psi\), its zeroth layer is in the zeroth level-five ideal. Subtract its two exact polynomial lifts before dividing by \(t\). The first necessary equation on this same curve is
+For the independently normalized tensor obstruction \(\Psi\), its zeroth layer is in the zeroth level-five ideal. Subtract its two exact polynomial lifts before dividing by \(t\). The first necessary equation on this same curve is
 \[
  \beta(r-1)(r^2-16r+12)+24g(x^2-h_F)r(25r^2+2r+58)=0 .
 \]
 Here \(Er=(1-r)/(8c)\ne0\); \(r\) is transcendental over the residue constants. The constant coefficient is \(-12\beta\ne0\). On the two axial strata the same test forces \(x=-6d\) if \(g=d\), or \(x=-6c\) if \(g=-c\). The tensor expansions keep the motion of the quartic basis and freeze recovered lower profiles on their constancy locus. [Tensor derivation and first defects](critical_psi.md), [explicit lift matrix](critical_psi_multipliers.txt).
 
 Reproduce after regenerating the Bishop level-six export. Run `swarm/sw run X78 swarm/X78/critical_curve_certificate.py` and `swarm/sw run X78 swarm/X78/critical_diagonal.py`. The tensor commands are given in [the tensor calculation](critical_psi.md).
+
+## The two axial crossings at second order
+
+After the first layer the remaining alignments are \(g=d,\ x=-6d\) and \(g=-c,\ x=-6c\). Write the actual six normalized level-five rows \(H_{30},W_{30},W_{31},H_{40},H_{41},H_{42}\) through \(t^2\). A stored vector of six polynomials cancels their constant layers. Its product with each of the five distinct profile contributions to the first layer belongs to the ideal of the constant layers. Lifting each such product gives an explicit first correction to the stored vector. Its pairing with the actual equations is therefore divisible by \(t^2\) by polynomial identities *before* passing to residue. The proof permits displacements of arbitrary fractional order from either axial crossing.
+
+On either residue, collecting powers of the two algebraically independent positions gives, with \(Y=h_F(\ell_{GG}+\omega_G^2)+\ell_{FF}\),
+\[
+ 8\omega_F-37=0,\qquad 96Y+168\omega_F-313=0,\qquad
+ 384Y+728\omega_F-1473=0 .
+\]
+Subtract four times the middle equation and seven times the first from the last to obtain \(38=0\). The reflected evaluation gives the same coefficients in reversed position order. [Divided-syzygy proof](critical_axis_obstruction.md), [explicit polynomial vector](critical_axis_vector.txt), [raw-row verification](critical_axis_certificate.py), [both evaluations](critical_axis_certificate.txt).
+
+**Conclusion (CLAIM).** Under the preceding critical leading classification, \(p=1\) is impossible at a generic position prime of a dominant threefold whenever \(x\) is bounded. This concerns every fixed profile on the guarded chart and every ramification index. It leaves the \(p=1\) cases with polar centre and the supercritical scales open.

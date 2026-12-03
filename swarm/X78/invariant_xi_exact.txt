@@ -1,0 +1,4 @@
+field degree increments [0, -120, -113, -120, 0, -29, -113] Xi order -226
+P a**2*omF/16 - a**2/4 + a*hF*omG/8 + c*d*e*t + c*u/16 + d*v/16 - 5*hF/16 + hFF/16
+D0(u)/P 1/(c*d*t) D0(e)/P 1/(16*c*d**2*t**2) D0(P)/P 1/(8*d*t)
+initial Xi/P v/d

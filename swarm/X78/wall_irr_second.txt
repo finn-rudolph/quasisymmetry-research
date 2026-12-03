@@ -1,0 +1,17 @@
+rows [('slope', 1, 0), ('slope', 2, 0), ('C3', 0, 0), ('C3', 1, 0), ('C3', 2, 0), ('C3', 2, 1), ('L4_W11', 1, 0), ('L4_W11', 2, 0), ('L4_W11', 2, 1), ('W30', 1, 0), ('W30', 2, 0), ('W30', 2, 1), ('W31', 1, 0), ('W31', 2, 0), ('W31', 2, 1), ('H30', 0, 0), ('H30', 1, 0), ('H30', 2, 0), ('H30', 2, 1), ('H31', 0, 0), ('H31', 1, 0), ('H31', 2, 0), ('H31', 2, 1), ('H32', 0, 0), ('H32', 1, 0), ('H32', 2, 0), ('H32', 2, 1), ('H33', 1, 0), ('H33', 2, 0), ('H33', 2, 1), ('H40', 0, 0), ('H40', 1, 0), ('H40', 2, 0), ('H40', 2, 1), ('H41', 0, 0), ('H41', 1, 0), ('H41', 2, 0), ('H41', 2, 1), ('H42', 0, 0), ('H42', 1, 0), ('H42', 2, 0), ('H42', 2, 1), ('H43', 0, 0), ('H43', 1, 0), ('H43', 2, 0), ('H43', 2, 1), ('H44', 0, 0), ('H44', 1, 0), ('H44', 2, 0), ('H44', 2, 1)] prime 0 log degree 1
+OK; script sha256 658750a76f3b48f2; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.10 GB {'remaining': '14', 'dim': '-1', 'size': '1', 'unit': '1'}
+PIVOT slope 1 x1_0
+PIVOT C3 0 omG
+PIVOT H30 0 lGG
+PIVOT H40 0 mGGG
+PIVOT C3 1 z1_0
+PIVOT L4_W11 1 hFFF
+PIVOT W30 1 hFFFF
+PIVOT H43 1 hFF
+PIVOT H30 1 l1_0
+PIVOT 2 gamma size 2
+PIVOT 6 x2_1 size 3
+PIVOT 9 l2_1 size 2
+PIVOT 12 z2_1 size 1
+CONSTANT 51 -1
+Verified characteristic-zero I*lift(I,1)=1

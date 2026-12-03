@@ -1,0 +1,10 @@
+raw Bishop independent evaluation [37, 43, 47, 53, 59] positions 7633 59 26874 middle and outer values [16450, 15004, 48305] all identities checked
+p 65537 kind pencil seed 79231 positions [('7633', (0, 0)), ('1', (1, 0)), ('61163', (0, 1))] roots encoded in guard a^4*y^2 + 36614*a^4*y + 15266*a^3*y^2 + 49788*a^3*y + 6547*a^2*y^3 + 58567*a^2*y^2 + 35799*a^2*y + 1184*a*y^3 + 15686*a*y^2 + 53017*a*y + 1393*y^4 + 55728*y^3 + 209*y^2 + 49967*y profile seed 78361 params (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806)
+X 489 11 (5, 4, 4, 2, 11)
+U 3884 21 (11, 6, 6, 3, 17)
+V 3736 21 (11, 6, 6, 3, 17)
+L 2150 18 (7, 5, 5, 3, 17)
+Psi 8103 26 (13, 6, 6, 4, 21)
+Nu 17744 31 (17, 8, 8, 4, 25)
+Nv 17743 31 (17, 8, 8, 4, 25)
+input line_pencil_65537_79231_p78361_Psi_Nu_Nv_g4.in bytes 1055581

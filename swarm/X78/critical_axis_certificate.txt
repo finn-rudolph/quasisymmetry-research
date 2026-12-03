@@ -1,0 +1,6 @@
+vector critical_axis_vector.txt sha256 8acd875961c8eb4bb116330aba0d4896f54a97bd885e9e5aa14c245d6524a94b
+OK; script sha256 a0f4effea6f9b7d4; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.09 GB
+checked full polynomial identities {'leading': '0', 'lift0': '0', 'lift1': '0', 'lift2': '0', 'lift3': '0', 'lift4': '0'}
+axial column 1 primitive coefficient triples [Y,omF,1] [(0, 8, -37), (96, 168, -313), (384, 728, -1473), (480, 1416, -3893), (48, -10, 241)] rank 3
+reflected column 1 primitive coefficient triples [Y,omF,1] [(48, -10, 241), (480, 1416, -3893), (384, 728, -1473), (96, 168, -313), (0, 8, -37)] rank 3
+Both residue systems force [Y,omF,1] = [0,0,0].

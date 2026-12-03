@@ -1,0 +1,4 @@
+input 7dd6e35f3e6752b259bb3e42f52e8559df6d5c4f4477c6955fd7c2c819ac34d3 prime 65537 variables ['a', 'u', 'v', 'e']
+weight (-1, -2, -2, -4)
+initial terms [('DXi', 10), ('W12', 42), ('W21', 42), ('H22', 26), ('Psi', 32)]
+common torus factor u^3*v + 2*u^2*v^2 + u^2*e + u*v^3 + 65536*v^2*e + 65536*e^2
