@@ -43,11 +43,14 @@ basis and `products L^a kappa^m in K_D: N; ...`.
   certificate form h0^a g0^b s0^c kappa^m lies in K_36 (N > 0) or only other forms do (N = 0). The universal probe at
   D = 36 becomes the remaining test.
 - `probe failed`, a kill, or no DONE line: no answer; send the log.
+- Every homogenised generator is even in kappa (`swarm/M138/kparity.py`, all four cores), so the kappa-odd block at
+  D is kappa times the even block at D - 1. Here the odd block (b) tests K_35 = 0 on this plane (the premise
+  D_P >= 36 from the lines); the decisive block is the even one (a).
 
 ## PLANE37 (priority 2: the gap)
 
-Resources: 32 cores, 256G, 12 h. The driver with `REQ=PLANE37`. Same at D = 37 (264,823 columns, 307,732 rows,
-6.0e8 nonzeros; dense block at most 76 GB per parity). If PLANE36 has already found forms (a + b > 0), this job is
+Resources: 32 cores, 256G, 12 h. The driver with `REQ=PLANE37`. Same at D = 37, the even block only (its odd block
+is kappa times PLANE36's even one); 264,823 columns and 307,732 rows over both blocks, dense block at most 76 GB. If PLANE36 has already found forms (a + b > 0), this job is
 not needed and may be cancelled. Otherwise: K_37 != 0 gives D_P = 37 (gap 1 from line to plane); K_37 = 0 gives
 D_P >= 38 (gap >= 2; M120's (ii-a) gap was 3).
 
@@ -89,3 +92,16 @@ every generator. HELIM: msolve `-e 14` on the whole h0 = 0 core (17 variables, i
 J_H, hence D_H. Cost unknown: the homogenised plane has as many variables as W11ALL's affine system (161 GiB to [1]).
 msolve's timeout inside is 42,000 s (11.7 h), so no checkpointing is needed. A memory kill or timeout is a measurement
 too (unfinished, not a result): send the log with the peak and the last degree msolve reached.
+
+## HLPROBE (priority 2: (H)'s line degree by the dense probe, second engine for HLINE57)
+
+Added 13:25. Resources: 32 cores, 380G, 24 h. The driver with `REQ=HLPROBE`.
+What: the h0 = 0 core restricted to the line (g0, s0) = x (5, 7) (X69's restrict.py, content hash 23d9c529..), then
+probe.py on the even kappa block at D = 27, 28, .., 40 until K_D != 0 (the odd block at D is kappa times the even
+block at D - 1; see PLANE36). Already known on the workstation: K_D = 0 for D <= 26, both blocks
+(`swarm/M138/runs/h0line57_probe_D18_26.txt`). Even-block dense sizes (32-bit): D 28 3.1 GB, 30 8.7 GB, 32 23.5 GB;
+about x1.65 per degree, so about 175 GB at D = 36; the loop stops when the next block would exceed the job's memory
+less 48 GB (about D = 37). A restart skips the degrees already done.
+Expected end: `HLPROBE: LINE DEGREE L` (then the K_L basis and its gcd/factors in `HL_D<L>.log`, the basis in
+`HL_K<L>.json`), or `HLPROBE: stopped at D d` (no form below d: L >= d).
+- L as in HLINE57: a lower bound for D_H; L >= 36 makes (H) a no-go for the dense route.

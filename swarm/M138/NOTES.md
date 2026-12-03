@@ -1,4 +1,4 @@
-STATUS 13:10 | now: cluster requests registered (PLANE36, HLINE57/23, AFFW, PLANE37, HAFFW, PLANEELIM, HELIM); structure of J while waiting | since last: scripts written and tested locally | next: read the line ideal's structure; wait for PLANE36 and HLINE
+STATUS 12:59 | now: cluster requests registered (PLANE36, HLINE57/23, AFFW, PLANE37, HAFFW, PLANEELIM, HELIM); structure of J while waiting | since last: scripts written and tested locally | next: read the line ideal's structure; wait for PLANE36 and HLINE
 
 # M138 notes
 

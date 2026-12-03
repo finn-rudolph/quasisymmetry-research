@@ -14,8 +14,11 @@ T=; [ -x /usr/bin/time ] && T='/usr/bin/time -v'
 echo "M138 $REQ: $NT threads, msolve cap $MEMGB GB, out $OUT"
 case $REQ in
   PLANE[0-9][0-9]) D=${REQ#PLANE}
+    # every homogenised generator is even in kappa (swarm/M138/kparity.py), so the kappa-odd block at D is kappa
+    # times the even block at D - 1: PLANE36 runs both (its odd block checks K_35 = 0), later degrees the even one
+    PAR=0; [ $D = 36 ] && PAR=both
     bash swarm/M138/cluster/gen.sh "$OUT" plane || exit 1
-    OMP_WAIT_POLICY=ACTIVE $T python swarm/M138/probe.py "$OUT/core_plane.pkl" $D --w $KW,t=1,u=1 --s32 \
+    OMP_WAIT_POLICY=ACTIVE $T python swarm/M138/probe.py "$OUT/core_plane.pkl" $D --w $KW,t=1,u=1 --s32 --parity $PAR \
       --threads $NT --maxgb 1400 --work "$OUT/work_D$D" --json "$OUT/K$D.json" --lin 3:1,5:2,7:4 ;;
   AFFW|PLANEELIM)
     bash swarm/M138/cluster/gen.sh "$OUT" plane || exit 1
@@ -32,5 +35,17 @@ case $REQ in
     esac
     $T python swarm/M138/elim.py "$OUT/core_h0_65521.pkl" "$OUT/$REQ" --w $LW $X --elim-drl 0 \
       --threads $NT --timeout 42000 --maxgb $MEMGB ;;
+  HLPROBE)   # dense probe on the h0 = 0 core's line (g0, s0) = x (5, 7), even kappa block, D = 27, 28, .. until K_D != 0
+    bash swarm/M138/cluster/gen.sh "$OUT" h0 || exit 1
+    python swarm/X69/brief/restrict.py "$OUT/core_h0_65521.pkl" 5:7:0 "$OUT/core_h0_line57.pkl" || exit 1
+    python swarm/M138/corehash.py "$OUT/core_h0_line57.pkl" 23d9c529ad6b9779 || exit 1
+    for D in $(seq 27 40); do
+      if grep -q "RESULT D $D parity 0.*K_D dimension 0 of" "$OUT/HL_D$D.log" 2>/dev/null; then echo "D $D done before (K_D = 0)"; continue; fi
+      OMP_WAIT_POLICY=ACTIVE python swarm/M138/probe.py "$OUT/core_h0_line57.pkl" $D --w $LW,t=1 --s32 --parity 0 \
+        --threads $NT --maxgb $(( MEMGB - 40 )) --work "$OUT/work" --json "$OUT/HL_K$D.json" > "$OUT/HL_D$D.log" 2>&1
+      grep -E "parity|RESULT|DONE|over|failed" "$OUT/HL_D$D.log"
+      grep -q "RESULT D $D" "$OUT/HL_D$D.log" || { echo "HLPROBE: stopped at D $D (no result: size or failure)"; exit 3; }
+      grep -q "K_D dimension 0 of" "$OUT/HL_D$D.log" || { echo "HLPROBE: LINE DEGREE $D"; exit 0; }
+    done ;;
   *) echo "unknown request $REQ"; exit 2 ;;
 esac
