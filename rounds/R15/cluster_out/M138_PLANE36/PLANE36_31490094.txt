@@ -1,0 +1,67 @@
+cluster_out.py copy of job 31490094 (request M138/PLANE36), 12-03 13:57 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31490094|M138-PLANE36|mit_preemptable|COMPLETED|0:0|00:07:45|12:00:00|2026-12-03T13:45:37|2026-12-03T13:53:22|0|node4704|32|192G||~/orcd/scratch/orch/mhd_m138|~/orcd/scratch/orch/mhd_m138/../out/M138/PLANE36/slurm.out
+31490094.batch|batch||COMPLETED|0:0|00:07:45||2026-12-03T13:45:37|2026-12-03T13:53:22||node4704|32||64127700K||
+31490094.extern|extern||COMPLETED|0:0|00:07:45||2026-12-03T13:45:37|2026-12-03T13:53:22||node4704|32||||
+
+== Slurm log slurm.out (5880 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138/../out/M138/PLANE36/slurm.out
+host node4704 job 31490094 restart 0 start 2026-12-03T13:45:39-05:00 checkout cfe1ac03: bash swarm/M138/cluster/job.sh PLANE36 ../out/M138/PLANE36
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 PLANE36: 32 threads, msolve cap 184 GB, out ../out/M138/PLANE36
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [23] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 2 new conditions, terms [174, 23] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 8 new conditions, terms [294, 106, 475, 313, 174, 37, 612, 211] (0.0s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [1048, 637, 1718, 1086, 651, 271, 1778, 805] (0.2s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [2814, 1167, 2888, 2288, 635, 2279, 4367, 2935, 1917, 1168, 676, 279, 4853, 3005, 2379, 1065, 4870, 2391] (2.3s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [7809, 4313, 7289, 6976, 3620, 2420, 6978, 11723, 8488, 6430, 4345, 2430, 1090, 12293, 7933, 7032, 12305, 6107] (8.8s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [18279, 4331, 21414, 22478, 14323, 8068, 2030, 21443, 22536, 14318, 8055, 22444, 26861, 19749, 16768, 11240, 6922, 4458, 2464, 1090, 33013, 23045, 22616, 14345, 8385, 3722, 33013, 23042, 22624, 14323, 32960, 14280] (44.9s)
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 63.4s -> ../out/M138/PLANE36/raw_L11_sss.json
+raw: 87 conditions in 31 names (2.6s)
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [15, 15, 15, 20, 16, 12, 17, 16, 22, 20, 16, 21, 25, 22, 16, 18, 23, 22, 21, 16, 13, 28, 25, 22, 28, 21, 31, 28, 26, 23, 18, 31, 28, 26, 23, 25, 24, 23, 22, 21, 16, 13, 31, 26, 23, 19, 34, 31, 28, 26, 34, 28]; terms [1830, 1830, 1830, 8020, 3305, 782, 3093, 2399, 14012, 8020, 3305, 8344, 25216, 14197, 3305, 4284, 17864, 14060, 8354, 3305, 1059, 41586, 25216, 14197, 44457, 8345, 72171, 42199, 25803, 14598, 4284, 72655, 42804, 25378, 14679, 30158, 20910, 14659, 14061, 7760, 3305, 1059, 72172, 25773, 14611, 5299, 118051, 72656, 44234, 25379, 118049, 44457]; guards ['v', 't', 'u']; pivots [('a2v', 5), ('s2v', 7), ('a3v', 6), ('nr4', 7), ('s3v', 8), ('a4v', 7), ('ni4', 7), ('nr5', 9), ('s4v', 9), ('a5v', 8), ('ni5', 8), ('nr6', 9), ('s5v', 10), ('a6v', 9), ('ni6', 9), ('nr7', 10), ('s6v', 11), ('a7v', 10), ('ni7', 11), ('nr8', 11), ('a8v', 11), ('s7v', 11)] (49.1s)
+WROTE ../out/M138/PLANE36/core_all_65521.pkl
+corehash ../out/M138/PLANE36/core_all_65521.pkl b741830e58071cfc2ad53dd880eb097876fb592191bc4c31985d3c2b7c008e58 (52 polys, names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'v'])
+restricted to 3:1:5:2:7:4: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u']
+corehash ../out/M138/PLANE36/core_plane.pkl 9462fe7cf751ed7f03388f97bc767d2e1c68422962ffe4f016ddac8211752726 (52 polys, names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u'])
+GEN OK plane
+[     2 s] variables ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'k'], weights [3, 2, 4, 3, 5, 1, 1, 1], 52 generators, prime 65521; Z/2 gradings found 3; odd ['k']
+[    32 s] D 36 parity 0: 135374 rows, 122414 columns (361 target), 14449 triangular pivot rows; dense block 120925 x 107965 = 48.64 GB
+[   107 s] input written: ../out/M138/PLANE36/work_D36/m138_probe_D36_p0.in (5.79 GB)
+[   114 s]   dixon: READ N=135374 r=122414 r1=14449 r2=107965 p=65521 nnz=259037324 time 7
+[   118 s]   dixon: SCHUR 120925 x 107965 time 10
+[   193 s]   dixon: PROBE rank=45368 (triangular 14449, dense 30919 of 107965 columns, 120925 rows) target pivots 0 time 86
+[   198 s] RESULT D 36 parity 0: 122414 monomials, dim I_D = 45368 (triangular 14449); K_D dimension 0 of 361 target monomials; pure monomials in I_D: none
+[   220 s] D 36 parity 1: 105490 rows, 104861 columns (342 target), 11682 triangular pivot rows; dense block 93808 x 93179 = 32.56 GB
+[   277 s] input written: ../out/M138/PLANE36/work_D36/m138_probe_D36_p1.in (4.32 GB)
+[   282 s]   dixon: READ N=105490 r=104861 r1=11682 r2=93179 p=65521 nnz=193228952 time 5
+[   284 s]   dixon: SCHUR 93808 x 93179 time 7
+[   320 s]   dixon: PROBE rank=35379 (triangular 11682, dense 23697 of 93179 columns, 93808 rows) target pivots 0 time 44
+[   324 s] RESULT D 36 parity 1: 104861 monomials, dim I_D = 35379 (triangular 11682); K_D dimension 0 of 342 target monomials; pure monomials in I_D: none
+[   324 s] DONE D 36: K_D dimensions by parity {0: 0, 1: 0}; pure monomials none
+[   324 s] K_D written to ../out/M138/PLANE36/K36.json
+	Command being timed: "python swarm/M138/probe.py ../out/M138/PLANE36/core_plane.pkl 36 --w s1v=3,nr2=2,nr3=4,ni2=3,ni3=5,t=1,u=1 --s32 --threads 32 --maxgb 1400 --work ../out/M138/PLANE36/work_D36 --json ../out/M138/PLANE36/K36.json --lin 3:1,5:2,7:4"
+	User time (seconds): 3921.96
+	System time (seconds): 14.24
+	Percent of CPU this job got: 1214%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:24.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 57114776
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 616
+	Minor (reclaiming a frame) page faults: 368139
+	Voluntary context switches: 196478
+	Involuntary context switches: 1787
+	Swaps: 0
+	File system inputs: 21297936
+	File system outputs: 21206400
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+rc=0 end 2026-12-03T13:53:22-05:00
+
