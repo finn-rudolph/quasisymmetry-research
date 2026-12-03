@@ -4,7 +4,7 @@
 \[
 p=\max(0,-v(x),-v(Ds),-v(Dy)).
 \]
-Then \(p\ge1\). If \(m=-v(x)>0\) and \(m=p\), then \(m=p=1\), \(\omega_F=4\), and \(\ell_{FG}=-2\omega_G\). The constants are arbitrary, subject to the stated chart guard. The inputs on the degree of the threefold are [X75's uniform bound of 23](../X75/mixed_velocity.md) and, in the last low-center tie check, [this lane's bound of 17](proj6_projective.md). [Completion of the subcritical tie exclusions](irregular_ties.md)
+Then \(p\ge1\). If \(m=-v(x)>0\) and \(m=p\), then \(m=p=1\), \(\omega_F=4\), and \(\ell_{FG}=-2\omega_G\). The constants are arbitrary, subject to the stated chart guard. Every denominator check, including the final low-center tie check, uses [X75's uniform bound of 23](../X75/mixed_velocity.md). [Completion of the subcritical tie exclusions](irregular_ties.md)
 
 The field at the prime has residues \(\bar s,\bar y\) algebraically independent and residue field finite algebraic over \(\mathbb C(\bar s,\bar y)\). Thus \(\bar y\) is transcendental over any subfield algebraic over \(\mathbb C(\bar s)\). A logarithmic derivation of order \(-p\) lowers values by at most \(p\). In this application one checks this in smooth local coordinates \(t^{1/e},s,y\) at a general point of the prime, taking a local root of the unit if necessary. The coefficient of the first coordinate divided by that coordinate is \(Dt/(et)=2(s-x)/e\). Equivalently use the tame completed extension of the generic position DVR.
 

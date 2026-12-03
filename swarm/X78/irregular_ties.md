@@ -19,7 +19,7 @@ The first two are impossible since \(s\) varies and \(X\ne0\). These derivative 
 L=\ell_{GG}+\omega_G^2,\quad C=3\ell_{GG}\omega_G+m_{GGG}+\omega_G^3,\quad
 T=6\ell_{FG}\omega_G+13L+3m_{FGG}.
 \]
-The successive leading coefficients of \(\xi^{3j}M\) are \(4\beta X^3 C\) and, after fixing \(C=0\), \(4\beta X^2 T\). Both relations fix actual profile constants and can be used in the complete row before taking further coefficients. After also imposing \(T=0\), for \(3m\le1\) the next residue has \(y\)-derivative \(8Xs\), a contradiction. For \(3m>1\) it is \(44\beta X^4 L\); imposing \(L=0\) gives \(4X^2Z(43H+55s)\ne0\). These facts are coefficient identities in \(X,s,y,Z\) after reduction by the initial \(P\) relation. The [exact checker](irregular_tie_deriv.py) verifies all 23 primitive low-\(m\) triples through \(e=17\), using [this lane's degree-17 bound](proj6_projective.md). Its earlier combined sweep was interrupted; the focused check finished. [Transcript](irregular_ties_checked.txt)
+The successive leading coefficients of \(\xi^{3j}M\) are \(4\beta X^3 C\) and, after fixing \(C=0\), \(4\beta X^2 T\). Both relations fix actual profile constants and can be used in the complete row before taking further coefficients. After also imposing \(T=0\), for \(3m\le1\) the next residue has \(y\)-derivative \(8Xs\), a contradiction. For \(3m>1\) it is \(44\beta X^4 L\); imposing \(L=0\) gives \(4X^2Z(43H+55s)\ne0\). These facts are coefficient identities in \(X,s,y,Z\) after reduction by the initial \(P\) relation. The [exact checker](irregular_tie_deriv.py) verifies all 42 primitive low-\(m\) triples through \(e=23\), covering every ramification index allowed by [X75's degree bound](../X75/mixed_velocity.md). [Transcript](irregular_ties_checked.txt)
 
 It remains to take \(m=1/2,\ o=4\). Let \(T_0=X^2\). At \(p<3/4\) the first \(P\) determines \(T_0=-(8s+6H)/(720s+480H)\). At \(p>3/4\) it gives \(T_0=-2/151\). After these substitutions the first normalized \(E\)-coefficient is respectively
 \[
@@ -47,7 +47,7 @@ Combining these exclusions with the regular-prime, bounded-center and maximal-ce
 The two checks use
 
 ~~~sh
-flock -w 600 swarm/X78/scratch/cpu.lock swarm/sw run X78 swarm/X78/irregular_tie_deriv.py --low-only --max-e 17
+flock -w 600 swarm/X78/scratch/cpu.lock swarm/sw run X78 swarm/X78/irregular_tie_deriv.py --low-only --max-e 23
 flock -w 600 swarm/X78/scratch/cpu.lock swarm/sw run X78 swarm/X78/irregular_half_faces.py
 flock -w 600 swarm/X78/scratch/cpu.lock swarm/sw run X78 swarm/X78/irregular_corner.py
 ~~~

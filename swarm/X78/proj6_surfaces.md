@@ -72,7 +72,7 @@ where \(C_*\) is algebraic over \(\mathbb C(q)\). This follows by solving the Eu
 
 Here \(Dy=y^2/2+O(y)\). For \(j\ge1\) the \(y^{j-1}\) coefficient of \(Q_j/Q\) is obtained from that of \(Q_{j-1}/Q\) by \(E_t+(j-2)/2\) for \(j\ge2\), starting at \(u\). The barred jets use \(v\). Keeping the slopes \(a,b\) through their constant terms, the coefficient of \(y^2x^4\) in \(W_{11}/i\) is \(-108cd\delta\ne0\). The distinct powers of \(x\) have coefficients algebraic over \(\mathbb C(q)\), so cannot cancel. As a control, \([y^3x^{12}]H_{03}=9cd\delta\). [Exact extraction](proj6_stationary.py), [transcript](proj6_stationary.txt).
 
-## The real conclusion
+## Real corollary of the complex result proved below
 
 A Zariski closure containing a dense real orbit is stable under conjugation, which fixes \(t,q,C\) and exchanges \(c,d\). If one of \(c,d\) were algebraic over \(\mathbb C(t)\), both would be, contradicting \(\dim B=2\). For \(C\ne0\), let \(z=q-C/t\). An isolated boundary point forces algebraic dependence of \(z,d\) or \(z,c\). If \(z\) is constant then \(q\) is algebraic over \(\mathbb C(t)\), already excluded. If \(z\) varies then conjugation makes both \(c,d\) algebraic over \(\mathbb C(z)\) (a constant component is already excluded). The identity \(t=C/(q-z)\) would make \(t\) algebraic there as well, contradicting \(\dim B=2\). For \(C=0\) the only remaining possibility was the stationary position curve just excluded. Thus a real threefold, if present, must dominate all three positions.
 

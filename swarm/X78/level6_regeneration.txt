@@ -1,0 +1,10 @@
+h Taylor coefficients to order 5 derived; orders <= 4 agree with export_L5 (9 formulas)
+  h_GGGGG: 8*lFG*lGG + 2*lFG*omG**2 + 7*lGG*omF*omG + 3*mFGG*omG + 6*mGGG*omF + 4*nFGGG + omF*omG**3
+  h_FGGGG: 3*hF*lGG**2 + 6*hF*lGG*omG**2 + 4*hF*mGGG*omG + hF*nGGGG + hF*omG**4 + 3*lFF*lGG + lFF*omG**2 + 2*lFG**2 + 2*lFG*omF*omG + 2*mFFG*omG + 3*mFGG*omF + 3*nFFGG
+  h_FFGGG: 6*hF*lFG*lGG + 6*hF*lFG*omG**2 + 6*hF*mFGG*omG + 2*hF*nFGGG + 3*hFF*lGG*omG + hFF*mGGG + hFF*omG**3 + 2*lFF*lFG + mFFF*omG + mFFG*omF + 2*nFFFG
+  h_FFFGG: 6*hF*lFG**2 + 6*hF*mFFG*omG + 3*hF*nFFGG + 6*hFF*lFG*omG + 3*hFF*mFGG + hFFF*lGG + hFFF*omG**2 + nFFFF
+  h_FFFFG: 4*hF*nFFFG + 6*hFF*mFFG + 4*hFFF*lFG + hFFFF*omG
+built to degree 5 (1.3s)
+coefficient of O0 in the zb^2 coefficient: -24 i Kb^2 
+C, O solved (3.5s)
+coefficient of V0 in the zb^3 coefficient: -40 i Kb^2 (Lemma 4.2: -40)
