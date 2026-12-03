@@ -1,0 +1,10 @@
+{"m": 2, "residuals": [], "sec": 0.001}
+{"m": 3, "residuals": [], "sec": 0.001}
+{"m": 4, "residuals": [], "sec": 0.002}
+{"m": 5, "residuals": [], "sec": 0.005}
+{"m": 6, "residuals": [], "sec": 0.013}
+{"m": 7, "residuals": [], "sec": 0.055}
+{"m": 8, "residuals": [{"y": 7, "terms": 1229, "degrees": [5, 5, 3, 3, 2, 1, 13, 7], "total": 20, "ell_shift": -2}], "sec": 0.275}
+PASS
+Guarded input shear_universal_40009_9.in bytes 25086 sha256 4d301f65708a63c0ebccb37211c0ed58383bf34926e017145595c9def91f4687
+BUILD COMPLETE; no elimination requested

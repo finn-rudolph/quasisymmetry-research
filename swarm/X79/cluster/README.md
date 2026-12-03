@@ -1,0 +1,26 @@
+## SHU1, SHU2. Two-Hessian-parameter invariant-shear obstruction
+
+Use the cluster Python environment and msolve on PATH. Run each command separately from the repository root.
+
+~~~sh
+python swarm/X79/axis/cluster_shear.py universal 40009 --n 13 --threads 32 --memory 348 --timeout 43200
+python swarm/X79/axis/cluster_shear.py universal 40031 --n 13 --threads 32 --memory 348 --timeout 43200
+~~~
+
+Request 32 cores, 380 GB and 13 hours for each job. Both leave all eight parameters free, including
+ell = a/d and g = d². All normalized invariant strain modes extending the elliptic axis satisfy
+the nine compatibility equations used here, as shown in axis/design.md and axis/inverse.md.
+Each generated input is strict-linted by qslib.msolve and includes one weight-four Rabinowitsch
+guard ell g V0 ≠ 0. The generator uses Laurent coefficients solely in ell; multiplying any row
+by an ell unit preserves the guarded ideal. Each job prints the input SHA-256 and regenerates
+into the lane's ignored scratch directory.
+
+The primary run is msolve -g 1 -l 44 (expected [1]). A unit at both primes would give a CLAIM
+of elimination over all guarded Hessian/profile data modulo both primes. It would concern
+invariant strain germs extending to the axis and still require a characteristic-zero certificate.
+A nonunit requires the identical command with --exact (msolve -g 1 -l 2). That follow-up can
+resolve the algebraic dimension and whether higher-order compatibility should be imposed. In
+the nonunit case the driver exits 3 with that instruction. A resource cutoff gives no result.
+
+The fixed-Hessian calibration at a = 1 and d = 2 runs locally with all six lower data free;
+its 40009 input digest and completed answer are in axis/higher_smoke.txt.

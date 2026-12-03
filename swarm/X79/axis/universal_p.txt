@@ -4,5 +4,7 @@
 {"m": 5, "residuals": [], "sec": 0.005}
 {"m": 6, "residuals": [], "sec": 0.013}
 {"m": 7, "residuals": [], "sec": 0.055}
-{"m": 8, "residuals": [{"y": 7, "terms": 1229, "degrees": [5, 5, 3, 3, 2, 1, 13, 7], "total": 20, "ell_shift": -2}], "sec": 0.276}
+{"m": 8, "residuals": [{"y": 7, "terms": 1229, "degrees": [5, 5, 3, 3, 2, 1, 13, 7], "total": 20, "ell_shift": -2}], "sec": 0.275}
+{"m": 9, "residuals": [{"y": 7, "terms": 2586, "degrees": [6, 6, 3, 3, 2, 2, 16, 8], "total": 24, "ell_shift": -3}], "sec": 1.41}
+{"m": 10, "residuals": [{"y": 7, "terms": 5029, "degrees": [7, 7, 4, 4, 2, 2, 19, 9], "total": 28, "ell_shift": -4}, {"y": 9, "terms": 5751, "degrees": [7, 7, 4, 4, 2, 2, 20, 9], "total": 29, "ell_shift": -5}], "sec": 6.807}
 PASS

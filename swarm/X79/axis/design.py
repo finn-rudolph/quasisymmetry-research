@@ -140,6 +140,7 @@ def design(n=8, a=Q(1), d=Q(2), initial=None):
     """
     assert a and d and n >= 3
     Poly.degree = n+2
+    Poly.scalar = staticmethod(Q)
     initial = {} if initial is None else initial
     W = mon(a/2, 2) + mon(d/2, 0, 2)
     A = Poly()

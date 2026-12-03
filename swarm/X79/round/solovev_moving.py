@@ -33,5 +33,11 @@ if __name__=='__main__':
         f=QP([fmpq(v) for v in coef])
         r,_=eliminate(rows,cols,target,modulus=f)
         print('degree',f.degree(),'factor',list(map(str,f.coeffs())), 'rank',r,flush=True)
-        if r!=target and f!=j and f!=j-1:sys.exit(3)
+        if r!=target:
+            from sympy import Poly, Symbol, Rational, oo
+            sym=Symbol('A')
+            ff=Poly(sum(Rational(str(v))*sym**i for i,v in enumerate(f.coeffs())),sym)
+            real=ff.count_roots(1,oo)-int(ff.eval(1)==0)
+            print('roots in (1,infinity)',real,flush=True)
+            if real:sys.exit(3)
     print('PASS for all A>1.',flush=True)

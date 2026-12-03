@@ -1,0 +1,16 @@
+{"m": 2, "defects": [], "elapsed": 0.0}
+{"m": 3, "defects": [], "elapsed": 0.001}
+{"m": 4, "defects": [], "elapsed": 0.001}
+{"m": 5, "defects": [], "elapsed": 0.002}
+{"m": 6, "defects": [], "elapsed": 0.003}
+{"m": 7, "defects": [], "elapsed": 0.006}
+{"m": 8, "defects": [{"y": 7, "terms": 107, "degrees": [5, 5, 3, 3, 2, 1], "total": 5}], "elapsed": 0.013}
+{"m": 9, "defects": [{"y": 7, "terms": 179, "degrees": [6, 6, 3, 3, 2, 2], "total": 6}], "elapsed": 0.035}
+{"m": 10, "defects": [{"y": 7, "terms": 284, "degrees": [7, 7, 4, 4, 2, 2], "total": 7}, {"y": 9, "terms": 285, "degrees": [7, 7, 4, 4, 2, 2], "total": 7}], "elapsed": 0.091}
+{"m": 11, "defects": [{"y": 7, "terms": 437, "degrees": [8, 8, 4, 4, 3, 2], "total": 8}, {"y": 9, "terms": 437, "degrees": [8, 8, 4, 4, 3, 2], "total": 8}], "elapsed": 0.233}
+{"m": 12, "defects": [{"y": 7, "terms": 648, "degrees": [9, 9, 5, 5, 3, 2], "total": 9}, {"y": 9, "terms": 648, "degrees": [9, 9, 5, 5, 3, 2], "total": 9}, {"y": 11, "terms": 648, "degrees": [9, 9, 5, 5, 3, 2], "total": 9}], "elapsed": 0.555}
+PASS
+Guarded input shear_fixed_40009_13_1_2.in bytes 59415 sha256 a9d38b4288a56bdd30377401b17413b5edb58577af251357f68bed78c93777a8
+msolve -g 1 -l 44 -t 2
+UNIT (g1, 1 elements); input sha256 a9d38b4288a56bdd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.2 s; peak 0.24 GB
+UNIT: the stated guarded invariant-shear locus is empty modulo this prime.

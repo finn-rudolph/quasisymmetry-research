@@ -1,0 +1,25 @@
+pivots 100 rows 380 entries 3162 time 0.1
+pivots 200 rows 280 entries 2693 time 0.19
+pivots 300 rows 180 entries 2323 time 0.27
+pivots 400 rows 80 entries 1236 time 0.34
+pivots 465 rows 15 entries 63 time 0.37
+block 0 size 7 5 required 4 minors 34
+pair 0 1 resultant degree 186 gcd degree 186 seconds 0.36
+pair 0 2 resultant degree 203 gcd degree 126 seconds 0.87
+pair 1 2 resultant degree 203 gcd degree 126 seconds 1.38
+pair 0 3 resultant degree 205 gcd degree 126 seconds 1.93
+pair 2 3 resultant degree 222 gcd degree 126 seconds 2.69
+pair 0 4 resultant degree 212 gcd degree 126 seconds 3.26
+pair 3 4 resultant degree 232 gcd degree 126 seconds 4.08
+pair 0 5 resultant degree 203 gcd degree 10 seconds 4.66
+pair 4 5 resultant degree 231 gcd degree 10 seconds 5.45
+fibre cleared x + 4
+fibre cleared 11078125*x^9 + (-102756500)*x^8 + 129923600*x^7 + (-1376000)*x^6 + (-908893952)*x^5 + 2946896896*x^4 + (-3482259456)*x^3 + 1629552640*x^2 + (-159252480)*x + (-52428800)
+block 1 size 8 4 required 3 minors 56
+pair 0 1 resultant degree 117 gcd degree 117 seconds 0.05
+pair 0 2 resultant degree 128 gcd degree 85 seconds 0.13
+pair 1 2 resultant degree 130 gcd degree 85 seconds 0.21
+pair 0 3 resultant degree 123 gcd degree 1 seconds 0.29
+pair 2 3 resultant degree 142 gcd degree 1 seconds 0.43
+fibre cleared x + 4
+PASS for a*c*(c-4a)!=0.
