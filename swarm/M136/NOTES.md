@@ -106,3 +106,10 @@ STATUS 10:30 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md drafted | s
 23. **S4 cofactors** (lane/s4_cofactors.py, .txt; both primes, -l 2): dividing out KC4 (N, E once; D twice), the
     cofactor system with guard gam bet only (no target) is [1]: V5 ∩ S4 = {KC4 = 0} ∩ S4 exactly. In the Lam chart
     KC4, N2', E1' depend on (lFF, lGG) only via Lam; N4', N6', E2', E3', D' also on lGG.
+24. **KC chart, fair comparison (correction of 15).** Item 15 compared different slices (lGG fixed in one chart, e4
+    in the other). Fixing only coordinates the chart does not touch (gam, bet, omF, lFF) gives the SAME slice in
+    both charts (the KC chart is a triangular automorphism of the rest). Same slices, 65537, 4 threads, 2.6 GB cap:
+    S1 (bet, omF, lFF fixed): plain 5.6 s 0.58 GB, KC 4.8 s 0.38 GB; S1 (gam, omF, lFF fixed): plain killed at
+    2.72 GB (107 s), KC [1] 40.7 s 2.03 GB; S2 (omF, lFF fixed): plain killed at 2.63 GB (123 s), KC [1] 53.9 s
+    2.26 GB (blow-up chart 65 s 2.22 GB); S2 (gam, omF, lFF fixed): 0.8 s / 0.6 s; S3 (omF, lFF fixed): 0.3 / 0.2 s.
+    So the KC chart saves memory, by 1.3-1.5x where both finish and more where plain fails at the cap.

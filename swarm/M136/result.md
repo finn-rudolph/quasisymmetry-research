@@ -123,7 +123,9 @@ codimension <= 2). In S3 and S4 it holds at every constant (CLAIM). Isolated poi
   against 4.5 s for the determinant form (the Killing component gains a dimension).
 - Strata 1 and 2 at the top on the workstation: slices with 5 unknowns already exceed 2.6 GB. None of these changed
   the growth (all on slices, 65537, 4 threads): the target-variable chart (`--echart`, <= 1.5x), the Lam chart, the
-  full KC chart (`--kcchart`, e_i = KC_i: halves the terms, S2 1.45x faster, S1 2x slower), monomial changes (<= 2
+  full KC chart (`--kcchart`, e_i = KC_i: halves the terms; on identical slices it saves memory, 1.3-1.5x where both
+  charts finish, and it finishes 5-unknown slices of S1 and S2 at 2.0-2.3 GB where the plain chart exceeds 2.6 GB,
+  NOTES 24; useful, not decisive), monomial changes (<= 2
   degrees), extra 3x3 minors (`--minors`), variable orders, longer equation lists (rung 1 and cluster EQX: ST3 and
   S1R2 with X8_R9 used the same memory), a random hyperplane (`--hyper`). Every equation is irreducible.
 - **The H rows** (`hrows_test.py`, `xcheck_h.py`, `build_l5.py --hrows`, `stratum.py --hrows`): X73's L5_H22,
