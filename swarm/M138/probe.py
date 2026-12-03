@@ -19,6 +19,7 @@ ap.add_argument('--maxgb', type=float, default=2.5); ap.add_argument('--sizes', 
 ap.add_argument('--threads', type=int, default=1); ap.add_argument('--s32', action='store_true')
 ap.add_argument('--parity', default='both'); ap.add_argument('--work', default=None)
 ap.add_argument('--json', default=None); ap.add_argument('--lin', default=None)
+ap.add_argument('--cols', default=None)   # PREFIX: pivot columns to PREFIX_p<parity>.txt for maccert --cols (as luprobe.py)
 a = ap.parse_args()
 t0 = time.time()
 def say(m): print('[%6.0f s] %s' % (time.time() - t0, m), flush=True)
@@ -126,6 +127,10 @@ for parity in pieces:
         pc = array.array('q'); pc.fromfile(fh, rank)
         kk = array.array('q'); kk.fromfile(fh, nk * ntg)
     fin.unlink(); fout.unlink()
+    if a.cols:
+        fc = Path('%s_p%d.txt' % (a.cols, parity))
+        fc.write_text("\n".join(",".join(map(str, maccert.unpack(order[j], n))) for j in sorted(pc)) + "\n")
+        say('pivot columns (maccert --cols) written to %s' % fc)
     M = tri_k + [list(kk[i * ntg:(i + 1) * ntg]) for i in range(nk)]
     redm, pcs = [], []
     for v in M:

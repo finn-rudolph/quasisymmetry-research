@@ -75,7 +75,7 @@ case $REQ in
     for D in $(seq 30 36); do
       if grep -q "RESULT D $D parity 0.*K_D dimension 0 of" "$OUT/HS_D$D.log" 2>/dev/null; then echo "D $D done before (K_D = 0)"; continue; fi
       OMP_WAIT_POLICY=ACTIVE python swarm/M138/probe.py "$OUT/core_h0_65521.pkl" $D --w $LW,t=1,u=1 --s32 --parity 0 \
-        --threads $NT --maxgb $(( MEMGB - 80 )) --work "$OUT/work" --json "$OUT/HS_K$D.json" > "$OUT/HS_D$D.log" 2>&1
+        --threads $NT --maxgb $(( MEMGB - 80 )) --work "$OUT/work" --json "$OUT/HS_K$D.json" --cols "$OUT/HS_cols_D$D" > "$OUT/HS_D$D.log" 2>&1
       grep -E "parity|RESULT|DONE|over|failed|gcd|basis form" "$OUT/HS_D$D.log"
       grep -q "RESULT D $D" "$OUT/HS_D$D.log" || { echo "HPROBESEQ: stopped at D $D (no result: size or failure)"; exit 3; }
       grep -q "K_D dimension 0 of" "$OUT/HS_D$D.log" || { echo "HPROBESEQ: PURE DEGREE D_H = $D"; exit 0; }
