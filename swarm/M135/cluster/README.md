@@ -57,3 +57,50 @@ Log: `lifttime_31409367.log.txt` (stripped). Per lifting step on CERT21D's LU (r
 - The parallel reduction by the 210252 triangular pivot rows (47 levels) takes 6-8 ms per step, the sparse products
   16-19 ms; reading the LU file in parallel 54-71 s (M122's single fread: 334-399 s).
 - (The variant E, M122's sequential reduction, was added to the script after the submission and did not run.)
+
+## CERT21F (requested 2 Dec 20:47): CERT21D's lifting continued with M135's code, to the certificate
+
+Priority: high (the exact certificate of (ii-a)(b); `swarm/M120/PROOF_B.md`). It continues CERT21D in its own
+directory: it reads CERT21D's LU file and its checkpoint (1000 steps, M122's format) and writes there.
+
+```bash
+# CERT21F: mit_preemptable, 32 cores, 1000 GB, 48 h; pinned worktree at 1817fbb or later (it must contain
+# swarm/M135/lane/), e.g. git worktree add --detach ../mhd_m135_cert21f <commit>; run from that worktree
+python3 swarm/M135/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M120/LUPROBE21B/cert21.log
+```
+
+- The same command as CERT21D with `swarm/M135/lane/` in place of `swarm/M122/lane/`. It reuses the probe logs,
+  rebuilds the input (as every CERT21D start did), compiles `swarm/M135/lane/dixon_abcd.c` to
+  `work_cert_D21_k_2_g_17_r2/dixon_abcd_m135`, reads `abcd.out.lu` (fingerprint checked; in parallel, about 1 min)
+  and `abcd.ckpt` (M122's format, 1000 steps), and continues the lifting from step 1000. The C program runs with
+  OMP_WAIT_POLICY=ACTIVE, GOMP_SPINCOUNT=10^7 and threads bound to cores (set by maccert.py for its child; the
+  wrapper's PASSIVE stays for everything else) and 31 threads (one core for Python).
+- Why it can finish: LIFTTIME (above): 1.27-1.74 s per step on node3609 with the digits bit-identical to CERT21D's
+  own (steps 501-532), against 255 s per step in CERT21D's last start. Tests S1-S6 (`swarm/M135/tests/results.txt`):
+  bit-identical certificates and digits against M122/M120 on a small system, including M122 killed after its
+  checkpoint and continued by M135 (CERT21D's case), and kills of M135 after its own checkpoints.
+- Steps needed (heuristic): DEN of 480k-660k bits (1.1-1.5 bits per unknown at r = 438966; the line certificates at
+  degrees 18, 19, 20 have 0.8-0.9, 1.04, 1.23), so about 31000-43000 steps, i.e. 30000-42000 more. At 1.3-1.75 s per
+  step: 11-20 h. Then Python: full reconstruction, the exact check on all 720379 columns, writing the certificate
+  (50-70 GB): about 3-5 h; then M120's certcheck.py: about 2 h and 100 GB. Expected total 16-27 h: one job.
+- Memory: the C program 210 GB (the LU) for the whole run; Python up to about 70 GB of partial solution, and in the
+  final phase the assembled solution (about 70 GB), the numerators (35 GB), the check's column sums (55 GB) and the
+  matrix: about 500 GB at the peak, so 1000 GB as CERT21D (800 GB is probably enough).
+- Disk, in `../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/` (now 211 GB): checkpoint batch files written once
+  each, 0.9 GB per 500 steps (up to about 70 GB at 43000 steps; M122's single growing pickle is replaced after the
+  first hour by a small main pickle); the digit file holds one batch (0.9 GB; M122's grew to 1.2 GB per 680 steps);
+  the certificate (50-70 GB) in `../out/M120/LUPROBE21B/`. So about +140 GB at the end, 350 GB in that directory.
+  Scratch use now about 301 GB of 1 TB.
+- Preempted or timed out: submit the same command again from the same worktree; it continues from the last hourly
+  checkpoint (M135's format). Do NOT go back to M122's code once CERT21F has written a checkpoint: M122's maccert.py
+  cannot read M135's format, would ignore it and start the lifting from step 0.
+- At the end: the work files are removed, EXCEPT the LU file `abcd.out.lu` (195 GB), which M135's code never deletes:
+  remove it with `swarm/ORCH/cluster_rm.sh` once the certificate is checked.
+- Endings (as CERT21B/CERT21D):
+  - `CERTIFICATE OK: <bits>-bit DEN * (k^2*g^17*r2) = sum of .. terms ..; line univ .. degree [21]` and certcheck's
+    exit 0: (ii-a)(b) PROVED, exact, pending the referee's check of the file (`swarm/M120/review/refcheck.py`, about
+    3x the file in memory);
+  - `FAIL the solve mod p is wrong ..` or `FAIL inexact division ..`: a bug (never seen in the tests); nothing is
+    lost (the checkpoint is intact); tell M135 / the orchestrator;
+  - `abcd: N lifting steps, reconstruction not yet` after every batch of 500 steps; `TIMES per step` lines give the
+    speed; at 45000 steps without reconstruction the DEN is larger than estimated: the job just continues.
