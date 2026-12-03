@@ -22,8 +22,11 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X76** (independent, the user's quotient question; Astra ultra, cores 12-15, 2 GB, no time limit: technical bound
   720 h; started 3 Dec 08:4x). Logs swarm/.state/indep_X76.*; when it ends: --collect, then a referee.
 - **Memory shares:** X75 3, M136 3, X76 2 = 8 GB of 9; a late referee gets at most 1 GB beside them.
-- **C53t, C61t reruns** (24 h each, submitted 3 Dec 07:50): 31463542 (C53t, 13 slices left), 31463544/46/48 (C61t
-  slices 0-31, 32-63, 96-127). Expected C53t exactly 2 helical, C61t 0. Answers into M132's INBOX and OUT rows.
+- **C53t, C61t reruns** (24 h each): 31463542 (C53t, 13 slices left), 31463544 (C61t 0-31); 31467305, 31467306 (C61t
+  32-63, 96-127; resubmitted 08:58 after an instant failure on node2629, now excluded by hand). Expected C53t exactly
+  2 helical, C61t 0. Answers: OUT rows; a late referee (M132 REVIEW addendum, survivors_indep.py).
+- **M136's jobs** (submitted 08:58 from the pinned worktree ../mhd_m136_l5 at 7096d3a): L2 31467287/88, LT 31467289/90,
+  LTQ 31467291/92, L3 31467293/94 (380G, 48 h each). Answers into swarm/M136/INBOX.md and OUT rows.
 - **Watcher:** a background task of this session; restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
