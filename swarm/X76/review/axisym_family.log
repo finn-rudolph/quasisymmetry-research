@@ -1,0 +1,28 @@
+PASS A1 div B = 0
+PASS A2 B x R0 = grad q
+PASS A3 curl B = -p'(q) R0 - F'(q) B
+PASS A4 J x B = grad p
+PASS A5a u = (C B + grad p x B)/|B|^2 equals p'(q) R0
+PASS A5b curl B = -u - D B
+PASS A5c u.grad|B|^2 = 0
+PASS A5d div u = 0
+PASS A6a q = 0 on the axis (h(x0) = 0)
+PASS A6b grad q = 0 on the axis
+     Hessian of q in (R, Z) on the axis: 2*c*x0 + 2 2 0
+PASS A6c Hessian diag(2 + 2 c x0, 2), positive definite
+     d|B|^2/dR at the axis: -sqrt(2)*F0**2/(2*x0**(3/2))
+PASS A7 d|B|^2/dR = -2 F0^2/R^3 at the axis
+PASS A7' Cartesian |B|^2 = (F^2 + q_R^2 + q_Z^2)/R^2
+PASS A8a strain of -(1+q) R0 equals -(grad q R0^T + R0 grad q^T)/2
+PASS A8b strain nonzero off the axis: S_yz = -R q_Z/2 = -sqrt(2 x0) Z
+PASS A9a B.R0 = F(q)
+PASS A9b D = dF5/dPsi with F5 = tau C, dPsi = tau dp
+PASS A9c D - C'(p) = -F/(1+q) != 0 (D = C'(p) fails here)
+PASS A9d D = (1/tau) d(tau C)/dp
+PASS B1 c=0: h'' - h = c + (2-v)/x at 3 points (max 9.86e-32)
+PASS B2 c=0: h(x0) = h'(x0) = 0, h''(x0) = c + 1/x0
+PASS B3 c=0: numerical force residual 2.11e-26, div B 1.62e-27 at an off-axis point
+PASS B1 c=1: h'' - h = c + (2-v)/x at 3 points (max 3.94e-31)
+PASS B2 c=1: h(x0) = h'(x0) = 0, h''(x0) = c + 1/x0
+PASS B3 c=1: numerical force residual 1.94e-26, div B 1.62e-27 at an off-axis point
+ALL PASS
