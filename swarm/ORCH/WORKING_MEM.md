@@ -14,8 +14,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   then remove the LU file (195 GB) with cluster_rm.sh.
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
-- **X75 RUNNING** from 08:40 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 0-3, 3 GB): (R5) nonconstant curvature,
-  alternative-2 poles first, E_6 secondary. Its brief writer's first test is unrefereed (BRIEF_NOTES.md).
+- **X75 ENDED** 09:47 by itself (66 min of 4 h): claims the algebraic case of (R5) at all constants (unrefereed).
+  Referee (Opus, cores 0-3, 3 GB) running. Its idea left for another lane: the zero-sum boundary surface (result.md).
 - **M136 RUNNING** from 08:45 (Opus xhigh Agent, cores 8-11, 3 GB, 4 h): (R5_sigma) by M132's ladder with the level-5 W
   conditions (the brief writer changed it from the census, answered at M132's primes; I agreed; the user told). Expect
   a rung-2 cluster request at once.
