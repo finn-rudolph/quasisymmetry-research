@@ -40,12 +40,12 @@ Also read `rules/COMMON.md`. Commands: `swarm/ORCH/HOWTO.md`. Current state: `sw
 A lane is one agent on one focused problem.
 
 1. **Agree with the user** on the problem and the setup:
-   - where it runs: **independent** (outside the repository, no history) or **in the repository** (with the graph);
+   - where it runs: **independent** (outside the repository in `~/Code/lanes/`, no history) or **in the repository** 
+     (with the graph);
    - for an independent lane, which known results its brief includes; for every lane, the angle to start from (if
      any);
    - model, cores and memory, time limit (at most 5h). Lanes in the repository always have the cluster and are never 
      denied knowledge, but their briefs carry only what the problem needs.
-
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).
 2. **Brief writer** (`rules/BRIEF_INDEPENDENT.md` or `rules/BRIEF_REPO.md`). Its prompt is those few lines, the
@@ -75,6 +75,10 @@ exist. When you resume a paused lane, give it the time it has left.
 
 A cluster result that arrives after a lane's review is checked by a referee (`rules/REFEREE.md`) before the graph merge
 uses it.
+
+Not all agents need to be lanes and have a lane number assigned. The user tells you in this case. Past examples
+are strategy panels, where different models develop ideas how to proceed, or independent agents assessing some
+aspects of the project.
 
 ## A round's life
 
