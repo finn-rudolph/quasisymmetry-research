@@ -1,4 +1,4 @@
-STATUS 12:59 | now: cluster requests registered (PLANE36, HLINE57/23, AFFW, PLANE37, HAFFW, PLANEELIM, HELIM); structure of J while waiting | since last: scripts written and tested locally | next: read the line ideal's structure; wait for PLANE36 and HLINE
+STATUS 13:35 | now: line degree under other weightings (workstation); waiting for 9 cluster jobs | since last: all requests submitted 13:00 (HLPROBE 13:27); g0 = 0 line has J = 0; kappa-evenness | next: read PLANE36 / HLINE / AFFW when they end
 
 # M138 notes
 
@@ -9,10 +9,47 @@ Start 12:41 on 3 Dec 2026; limit 16:41 (cluster pauses do not count).
   (membership of products of linear forms L_i in K_D: restrictions of h0^a g0^b s0^c kappa^m), gcd/factors of K_D.
   Tested: line (3,5,7) D 36 parity 0: K_36 = the ten t^(36-2j) k^(2j) (27 s, 4 threads); a toy core (t u (3t+u) found).
 - `elim.py`: brief/elim_probe.py with `-l 2` and `--expect` (input sha256 prefix).
-- `corehash.py`: content hash of a core pickle. `gradings.py`: all Z/2 gradings.
+- `corehash.py` (content hash of a core pickle), `gradings.py` (all Z/2 gradings), `kparity.py` (kappa-evenness),
+  `sizes_even.py` (exact sizes of the kappa-even block), `strict.py` (strict transform on a line: divide each
+  generator by t^e), `affline.py` (affine elimination on an affine line; over 2 GB here), `scale_scan.py`.
 - `cluster/gen.sh`, `cluster/job.sh`, `cluster/README.md`: the requests. Inputs' sha256 pinned (README).
 
-## Findings so far
-- Z/2 gradings of every core: exactly two, kappa odd and (s1v, ni*, params) odd. The second plus the first is the
-  weighted degree mod 2, so it gives no further split of the Macaulay matrix: the probe's two parity blocks are all.
-- `--elim-drl 2` on the line (3,5,7): over 1.9 GB after 113 s (drl 0: 59 s, 1.51 GB). Use drl 0.
+## Cluster jobs (submitted 13:00 from the pinned worktree ../mhd_m138 at cfe1ac0; HLPROBE later)
+PLANE36 31490094, HLINE57 31490095, HLINE23 31490096, AFFW 31490097, PLANE37 31490098 (runs both blocks: submitted
+before the even-only change), HAFFW 31490099, PLANEELIM 31490106, HELIM 31490107; HLPROBE (registered 13:27).
+
+## Findings so far (mod 65521, internally checked)
+1. **Every kappa-homogenised generator of every core is even in kappa** (`kparity.py`: core_all, plane, line, h0
+   core). So kappa enters as kappa^2 (weight 2), J is generated in K[params, kappa^2], and the kappa-odd block at D
+   is kappa times the even block at D - 1. Seen in the probes: (D, odd) has the columns and dim I_D of (D-1, even)
+   (X69's line D 36 odd = D 35 even: 15348 columns, 7922; our h0-line runs). A probe needs the even block only; a
+   certificate lives in the even block. The even block is the larger one: universal D 36 even block 760,872 columns,
+   558,806 rows (r x c x 4 B = 1.58 TB before the triangular part; X69 REVIEW's 1.37 TB is after it);
+   `sizes_even.py`, output in `runs/sizes_even.txt`.
+2. Z/2 gradings: exactly two on every core (kappa; s1v, ni*, params). Their sum is the weighted degree mod 2: no
+   further split.
+3. **J_line = (t^18)_{>=36}**: the line ideal x^18 (x^2, k^2)^9 is exactly the degree >= 36 part of its saturation
+   (t^18) (with kappa^2 of weight 2: x^18 times all monomials of weighted degree >= 18). Image multiplicity 18 at
+   the origin, satiety 36.
+4. **Every generator of the three-parameter core lies in m^e_j, m = (h0, g0, s0), e_j = 1..7, with no monomial
+   factor**: all unknowns lie over the parameter origin (the whole unknown space is in V(I) at h0 = g0 = s0 = 0).
+   Top AND bottom weighted-degree terms of every generator are pure parameter terms (`runs/gen_structure.txt`). This is
+   the source of the multiplicity 18 on lines through the origin. The h0 = 0 core is different: 36 of 70 generators
+   have parameter-free terms.
+5. Strict transform on the line (3,5,7) (divide g_j by t^e_j, valid on t != 0): pure degree 31 (three forms at 31,
+   seven monomials t^(14+2i) k^(18-2i) at 32), image multiplicity 14; msolve 2.3 s / 0.17 GB against 59 s / 1.51 GB.
+   Scaling s1v -> t s1v as well: pure degree 37 (worse with fixed weights). Not a universal presentation (m^e has no
+   monomial factor), so a side observation only.
+6. **The line g0 = 0 of the plane (direction (1,0,-6)) has J = 0** (strict transform, 26 s, 1.46 GB): the brief
+   writer's open item. So every pure form on the plane is divisible by h0 g0 s0 (as linear forms in t, u),
+   consistent with the certificate shape h0^a g0^b s0^c kappa^m.
+7. **(H) lower bound: on the h0 = 0 core's line (g0,s0) = x(5,7), K_D = 0 for D <= 26** (both blocks; dense probe,
+   `runs/h0line57_probe_D18_26.txt`). So L_H >= 27 there. D 27 even block needs 1.79 GB (not run here).
+8. Size thresholds (`sizes_even.py`): the universal even block fits a 1.5 TB node at D = 36 only (r x c 1.58 TB
+   before triangular removal; 2.46 TB at 37). The h0 = 0 core's even block: min(r,c) x c x 4 B = 875 GB at D 34,
+   1.37 TB at 35, 2.12 TB at 36: (H) fits only if D_H <= 35 (35 marginal).
+
+## Dead ends
+- Affine elimination (no kappa) on an affine line of the plane: over 2 GB (with and without Kummer weights).
+- `--elim-drl 2`: worse than 0 on the line.
+- A third Z/2 grading: none.

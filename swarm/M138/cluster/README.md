@@ -105,3 +105,17 @@ less 48 GB (about D = 37). A restart skips the degrees already done.
 Expected end: `HLPROBE: LINE DEGREE L` (then the K_L basis and its gcd/factors in `HL_D<L>.log`, the basis in
 `HL_K<L>.json`), or `HLPROBE: stopped at D d` (no form below d: L >= d).
 - L as in HLINE57: a lower bound for D_H; L >= 36 makes (H) a no-go for the dense route.
+
+## WSCAN (priority 3: does the route's fit depend on the weights?)
+
+Added 13:50. Resources: 16 cores, 64G, 8 h. The driver with `REQ=WSCAN`.
+What: the line (3,5,7) of the three-parameter core (restrict.py, content hash a787efd4..), its elimination ideal by
+elim.py under ten weightings of (s1v, nr2, nr3, ni2, ni3) (parameters and kappa 1): the Kummer weights 3,2,4,3,5 as
+the control (expected line degree 36, 59 s), then 1,1,1,1,1; 2,1,3,2,5; 2,1,3,2,4; 1,1,2,1,2; 2,2,2,2,2; 4,3,5,4,6;
+3,3,3,3,3; 5,3,7,5,9; 6,4,8,6,10. For each: the line degree L(w) and the exact sizes of the universal core's
+kappa-even block at L(w) .. L(w) + 3 under the same weights (`sizes_even.py`). On the workstation every non-Kummer
+weighting went over 1.8 GB (18-125 s).
+Expected: ten lines `WSCAN w=..: BASIS .. | line degree L`, each followed by four `D .. even block: ..` lines.
+- A weighting whose universal even block at L(w) is far below the Kummer one at 36 (1.58 TB before the triangular
+  part) would reopen the dense route under that weighting (its plane then needs a probe). If none is, the no-go
+  (if PLANE36 says so) does not hinge on the weights.

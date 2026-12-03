@@ -47,5 +47,18 @@ case $REQ in
       grep -q "RESULT D $D" "$OUT/HL_D$D.log" || { echo "HLPROBE: stopped at D $D (no result: size or failure)"; exit 3; }
       grep -q "K_D dimension 0 of" "$OUT/HL_D$D.log" || { echo "HLPROBE: LINE DEGREE $D"; exit 0; }
     done ;;
+  WSCAN)     # line degree of the line (3,5,7) of the three-parameter core under other weightings, and the universal
+             # even-block size at that degree (does the route's fit depend on the Kummer weights?)
+    bash swarm/M138/cluster/gen.sh "$OUT" plane || exit 1
+    python swarm/X69/brief/restrict.py "$OUT/core_all_65521.pkl" 3:5:7 "$OUT/core_line357.pkl" || exit 1
+    python swarm/M138/corehash.py "$OUT/core_line357.pkl" a787efd405d8a7e5 || exit 1
+    for W in 3,2,4,3,5 1,1,1,1,1 2,1,3,2,5 2,1,3,2,4 1,1,2,1,2 2,2,2,2,2 4,3,5,4,6 3,3,3,3,3 5,3,7,5,9 6,4,8,6,10; do
+      IFS=, read a b c d e <<< "$W"; WW=s1v=$a,nr2=$b,nr3=$c,ni2=$d,ni3=$e
+      python swarm/M138/elim.py "$OUT/core_line357.pkl" "$OUT/w$W" --w $WW --elim-drl 0 --threads $NT --timeout 3000 \
+        --maxgb $MEMGB > "$OUT/w$W.log" 2>&1
+      L=$(grep -oP "PURE DEGREE \K\d+" "$OUT/w$W.log")
+      echo "WSCAN w=$W: $(grep -E 'BASIS|NO ANSWER' "$OUT/w$W.log" | head -1 | cut -c1-160) | line degree ${L:-none}"
+      [ -n "$L" ] && python swarm/M138/sizes_even.py "$OUT/core_all_65521.pkl" $L $((L + 3)) --w $WW,t=1,u=1,v=1 | grep "even block"
+    done ;;
   *) echo "unknown request $REQ"; exit 2 ;;
 esac

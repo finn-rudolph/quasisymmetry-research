@@ -1,0 +1,22 @@
+swarm/sw: line 110: 148312 Killed                     "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 137): most likely above 1 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+swarm/X69/brief/scratch/core_plane.pkl: 52 generators, tops 12..34
+D 34 even block: columns 89513, rows 81533; dense <= min(r,c) x c x 4 B = 27 GB; r x c x 4 B = 27 GB
+D 35 even block: columns 104861, rows 105490; dense <= min(r,c) x c x 4 B = 41 GB; r x c x 4 B = 41 GB
+D 36 even block: columns 122414, rows 135374; dense <= min(r,c) x c x 4 B = 56 GB; r x c x 4 B = 62 GB
+D 37 even block: columns 142409, rows 172358; dense <= min(r,c) x c x 4 B = 76 GB; r x c x 4 B = 91 GB
+D 38 even block: columns 165143, rows 217841; dense <= min(r,c) x c x 4 B = 102 GB; r x c x 4 B = 134 GB
+D 39 even block: columns 190901, rows 273412; dense <= min(r,c) x c x 4 B = 136 GB; r x c x 4 B = 194 GB
+D 40 even block: columns 220029, rows 340940; dense <= min(r,c) x c x 4 B = 180 GB; r x c x 4 B = 279 GB
+swarm/X69/brief/scratch/core_h0_65521.pkl: 70 generators, tops 7..26
+D 26 even block: columns 69384, rows 78127; dense <= min(r,c) x c x 4 B = 18 GB; r x c x 4 B = 20 GB
+D 27 even block: columns 89957, rows 109517; dense <= min(r,c) x c x 4 B = 30 GB; r x c x 4 B = 37 GB
+D 28 even block: columns 116029, rows 152096; dense <= min(r,c) x c x 4 B = 50 GB; r x c x 4 B = 66 GB
+D 29 even block: columns 148900, rows 209545; dense <= min(r,c) x c x 4 B = 83 GB; r x c x 4 B = 116 GB
+D 30 even block: columns 190189, rows 286350; dense <= min(r,c) x c x 4 B = 135 GB; r x c x 4 B = 203 GB
+D 31 even block: columns 241805, rows 388502; dense <= min(r,c) x c x 4 B = 218 GB; r x c x 4 B = 350 GB
+D 32 even block: columns 306109, rows 523326; dense <= min(r,c) x c x 4 B = 349 GB; r x c x 4 B = 597 GB
+D 33 even block: columns 385882, rows 700367; dense <= min(r,c) x c x 4 B = 555 GB; r x c x 4 B = 1007 GB
+D 34 even block: columns 484513, rows 931311; dense <= min(r,c) x c x 4 B = 875 GB; r x c x 4 B = 1681 GB
+D 35 even block: columns 606000, rows 1231131; dense <= min(r,c) x c x 4 B = 1368 GB; r x c x 4 B = 2779 GB
+D 36 even block: columns 755171, rows 1618076; dense <= min(r,c) x c x 4 B = 2124 GB; r x c x 4 B = 4552 GB
