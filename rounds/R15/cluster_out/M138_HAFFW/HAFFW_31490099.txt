@@ -1,0 +1,54 @@
+cluster_out.py copy of job 31490099 (request M138/HAFFW), 12-03 15:55 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31490099|M138-HAFFW|mit_preemptable|FAILED|3:0|02:10:11|12:00:00|2026-12-03T13:44:08|2026-12-03T15:54:19|0|node1300|16|192G||~/orcd/scratch/orch/mhd_m138|~/orcd/scratch/orch/mhd_m138/../out/M138/HAFFW/slurm.out
+31490099.batch|batch||FAILED|3:0|02:10:11||2026-12-03T13:44:08|2026-12-03T15:54:19||node1300|16||193456900K||
+31490099.extern|extern||COMPLETED|0:0|02:10:11||2026-12-03T13:44:08|2026-12-03T15:54:19||node1300|16||||
+
+== Slurm log slurm.out (4766 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138/../out/M138/HAFFW/slurm.out
+host node1300 job 31490099 restart 0 start 2026-12-03T13:44:13-05:00 checkout cfe1ac03: bash swarm/M138/cluster/job.sh HAFFW ../out/M138/HAFFW
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 HAFFW: 16 threads, msolve cap 184 GB, out ../out/M138/HAFFW
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [11] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 1 new conditions, terms [67] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 7 new conditions, terms [112, 44, 150, 112, 67, 222, 35] (0.1s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [368, 232, 571, 383, 239, 72, 614, 191] (0.2s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [981, 436, 1023, 730, 228, 705, 1404, 987, 684, 438, 262, 79, 1533, 1031, 790, 354, 1548, 611] (2.1s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [2466, 1341, 2415, 2146, 1105, 809, 2148, 3599, 2635, 1994, 1368, 814, 369, 3775, 2516, 2192, 3785, 1647] (6.9s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [5822, 1404, 6320, 6181, 3920, 2359, 749, 6352, 6211, 3916, 2349, 6154, 7902, 6013, 4958, 3440, 2220, 1443, 847, 369, 9433, 6584, 6273, 3939, 2509, 1177, 9439, 6592, 6277, 3921, 9421, 3885] (30.6s)
+EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 44.9s -> ../out/M138/HAFFW/raw_L11_0ss.json
+raw: 85 conditions in 30 names (2.3s)
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; tdeg [8, 6, 8, 9, 12, 10, 12, 12, 8, 6, 13, 16, 12, 16, 13, 10, 13, 17, 16, 12, 6, 16, 16, 10, 17, 12, 20, 16, 20, 17, 14, 13, 17, 20, 16, 13, 10, 20, 20, 16, 23, 16, 23, 21, 20, 17, 13, 23, 21, 20, 17, 21, 23, 20, 20, 16, 16, 13, 10, 24, 23, 21, 20, 17, 14, 23, 21, 20, 24, 20]; terms [106, 40, 106, 124, 481, 226, 481, 480, 106, 40, 796, 1706, 495, 1713, 796, 227, 796, 2612, 1706, 495, 40, 1744, 1713, 253, 2609, 489, 5074, 1711, 5087, 2611, 922, 813, 2611, 5073, 1715, 519, 256, 5087, 7234, 2376, 13289, 1729, 13283, 7341, 5092, 2611, 813, 13288, 7337, 5089, 2612, 7342, 13289, 5089, 5074, 1745, 1729, 535, 256, 18428, 13283, 7341, 4962, 2612, 933, 13288, 7335, 5089, 18429, 7003]; guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (12.2s)
+WROTE ../out/M138/HAFFW/core_h0_65521.pkl
+corehash ../out/M138/HAFFW/core_h0_65521.pkl 624af22e218fd1aa0a62e1c543cf937b17131f7fe6cc9341a0d714ea07511459 (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'])
+GEN OK h0
+input core_h0_65521_W1.3.4.m2.5.2_e14_drl0: 70 generators in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'm', 'l'], degrees {7: 3, 9: 3, 10: 1, 11: 5, 13: 5, 14: 8, 15: 2, 17: 10, 18: 8, 21: 10, 22: 7, 25: 6, 26: 2}, sha256 210a9d18bf79d8a06d23163873461d2f33b22d1af2bd220228c1c8840b074337
+NO ANSWER (memory cap: resident 184.05 GB above max_rss_gb 184.00 (killed)); input sha256 210a9d18bf79d8a0; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 7720.8 s; peak 184.06 GB
+NO ANSWER: memory cap: resident 184.05 GB above max_rss_gb 184.00 (killed)
+Command exited with non-zero status 3
+	Command being timed: "python swarm/M138/elim.py ../out/M138/HAFFW/core_h0_65521.pkl ../out/M138/HAFFW/HAFFW --w s1v=3,s2v=5,nr2=2,nr3=4,nr4=6,nr5=8,nr6=10,nr7=12,ni2=3,ni3=5,ni4=7,ni5=9,ni6=11,ni7=13 --sub 1:3:4:-2:5:2 --expect 210a9d18bf79d8a0 --elim-drl 0 --threads 16 --timeout 42000 --maxgb 184"
+	User time (seconds): 91527.15
+	System time (seconds): 1157.96
+	Percent of CPU this job got: 1198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:08:55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 193004296
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 632073
+	Minor (reclaiming a frame) page faults: 498183046
+	Voluntary context switches: 3919965
+	Involuntary context switches: 279901
+	Swaps: 0
+	File system inputs: 9036720
+	File system outputs: 10728
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 3
+rc=3 end 2026-12-03T15:54:19-05:00
+
