@@ -3,7 +3,7 @@
 Only the current state (`rules/ORCH.md`). Current round: R15 (`rounds/R15/LANES.md`), opened 2 Dec 21:33 after R14's
 close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at level 5. The user's critic test (`rounds/R14/critic.md`) is now in `rules/BRIEF_REPO.md`.
 
-## Now (3 Dec 08:00; session from 07:45)
+## Now (3 Dec 08:10; session from 07:45)
 
 - **CERT21F** (31411073, job M120-cert21f, submitted 2 Dec 20:50): CERT21D continued with M135's code from the pinned
   worktree ../mhd_m135_cert21f (b3679a3), in ../out/M120/LUPROBE21B (cert21.log); node4901, about 1.8 s/step; at
@@ -12,9 +12,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   same worktree (R14 JOBS.md SUB row 12-02 20:50); never M122's code again. On CERTIFICATE OK: tell the user first;
   then refcheck.py (about 3x the file in memory), a referee batched with the ILINE6 and UNIVPURE7 addenda, PROOF_B.md;
   then remove the LU file (195 GB) with cluster_rm.sh.
-- **M132 RESUMED** 08:12 (the user) for its last 2 h 07, to 10:19; Opus Agent, cores 4-7, 3 GB. When it ends: a
-  referee addendum for its cluster results (C53t/C61t later: a late referee).
-- **Brief writers** (Opus, from 08:15, 3 GB each): X75 (cores 0-3): (R5) non-constant curvature, lane on Astra max
+- **M132 ENDED** 08:08 (resumed about 07:58, ran 10 min; result.md final). Its referee addendum for the cluster
+  results runs (Opus, cores 4-7, 3 GB; into swarm/M132/REVIEW.md). Then: usage in LANES.md, commit, tell the user.
+  C53t/C61t later: a late referee (the expected survivors are in result.md, "Unfinished runs").
+- **Brief writers** (Opus, from about 08:00, 3 GB each): X75 (cores 0-3): (R5) non-constant curvature, lane on Astra max
   effort (codex_lane.sh with CODEX_EFFORT=ultra, the user's choice), 4 h; M136 (cores 8-11): the (R5_sigma) census
   with the level-5 filter, Opus xhigh, 4 h. Read their briefs critically, show the user; launch on the user's go.
 - **C53t, C61t reruns** (24 h each, submitted 3 Dec 07:50): 31463542 (C53t, 13 slices left), 31463544/46/48 (C61t
