@@ -1,0 +1,59 @@
+# M136 cluster requests
+
+All commands from the repository root of a checkout of branch `swarm` at a commit that contains this file (conda env
+`qs`: python-flint, sympy; the node's admitted msolve master). Outputs to `../out/M136/<REQ>/`.
+
+**What every request runs.** `cluster/l5.sh MODE P OUT`: generates on the node (seconds, < 1 GB) the msolve inputs of
+the stellarator-symmetric level-5 system at Fix, k = 1 chart (`lane/build_l5.py`, the brief writer's generator with
+a `--top` option; `lane/quot.py` for the sign-group chart): unknowns gam, bet, rho and the constants (on a random
+d-plane, seed 7, as M132's ladder; or all five at the top), equations N_2, N_4, N_6 (X^j Xi_4 at Fix) and
+W_2..W_7 (the level-5 W conditions: 3x3 determinants of the rows 0, 1, n of L5_W12 in (m_FFF, m_FGG, 1)), guard
+gam*bet, Rabinowitsch target T = sum c_i KC_i (guard and target weight 4). It checks the sha256 of the inputs against
+`cluster/SHA256SUMS.txt` (exit 4 on a difference), runs the controls `kill` and `ctl` exactly (g2, -l 2; seconds) and
+then the decisive `rab` (g1, -l 44).
+
+**Expected answers and what they mean (every request).**
+- Controls: `kill` and `ctl` give the same reduced basis (the Killing locus satisfies every equation; checked on the
+  workstation for top and topq at both primes: equal, 31 resp. 16 elements).
+- `rab` = `[1]`: every point of V5 on the plane (rung d) or at all constants (top) is Killing; at the top this is
+  (R5_sigma) at all symmetric constants, for gam bet != 0, k != 0 at the symmetry point (CLAIM per prime; two primes
+  needed). A non-unit `rab` at both primes is a candidate non-Killing component of V5: the lane or a referee reads it
+  out (`main`, exactly) and checks it against the full consistency (the W_n are necessary conditions only).
+- NO ANSWER (memory or time): the size of the rung; report peak memory and time.
+
+## L2: rung 2 (constants on a random 2-plane), two primes (now)
+
+The brief writer's rung-2 input (`rab` sha256 ccc4e284... at 65537, same as here) was killed at 2.6 GB on the
+workstation after 70-105 s. At level 4 rung 2 took 5.2-7.7 h and 268-290 GB.
+
+```bash
+mkdir -p ../out/M136/L2 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136l2_$P -o ../out/M136/L2/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/l5.sh d2 $P ../out/M136/L2/p$P"; done
+```
+
+## LT: the top rung (all five constants as unknowns, 8 unknowns), two primes (now)
+
+The decision itself. Inputs: 9 equations of degree 12-27 (N_6: 5,810 terms; W_7: 25,256 terms). No measured
+growth yet: submitted in parallel with L2 so that the answer, or its size, is known as early as possible.
+
+```bash
+mkdir -p ../out/M136/LT && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136lt_$P -o ../out/M136/LT/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/l5.sh top $P ../out/M136/LT/p$P"; done
+```
+
+## LTQ: the top rung in the chart of the sign group, two primes (now)
+
+The only sign symmetry common to all equations is (gam, bet) -> (-gam, -bet) (`lane/structure.py`). In the chart
+v = gam/bet, B = bet^2 (bet != 0 is guarded) the system is the quotient by it: the same decision, a different (possibly
+much cheaper) F4 run. Same expected answers.
+
+```bash
+mkdir -p ../out/M136/LTQ && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136ltq_$P -o ../out/M136/LTQ/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/l5.sh topq $P ../out/M136/LTQ/p$P"; done
+```
+
+## L3: rung 3, two primes (now; the fallback measurement if the top stays out of reach)
+
+```bash
+mkdir -p ../out/M136/L3 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136l3_$P -o ../out/M136/L3/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/l5.sh d3 $P ../out/M136/L3/p$P"; done
+```
+
+**Read-out (all).** The last lines of each `slurm_*.out` (gen_solve prints per target: sha256, command, exit status,
+wall time, peak memory, head of the answer) and the `*.answer` files of `kill`, `ctl`, `rab`.
