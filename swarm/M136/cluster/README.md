@@ -114,3 +114,16 @@ mkdir -p ../out/M136/S2R3 && for P in 65537 65521; do sbatch -p mit_preemptable 
 # S1R3 (stratum 1, 3-plane; by the growth S1R2 -> ST3 it may need more than 380 GB: then report its peak and time)
 mkdir -p ../out/M136/S1R3 && for P in 65537 65521; do sbatch -p mit_preemptable -c 32 --mem=380G -t 48:00:00 -J M136s1r3_$P -o ../out/M136/S1R3/slurm_$P.out swarm/ORCH/cluster/shell_job.sbatch M136 "bash swarm/M136/cluster/strat.sh S1p3 $P ../out/M136/S1R3/p$P"; done
 ```
+
+# 3 Dec 10:00: EQX, does a longer equation list make the expensive runs cheaper? (one prime, two short jobs)
+
+At rung 1 the equation list makes no difference (7-10 s for N_2..N_4 with D up to 5 as for N_2..N_10 with D up to 9).
+Whether more equations lower the degree of regularity matters only for the expensive runs. Two known runs repeated
+with N_2..N_8 and rows 0..9 (`KX=8 NM=9`), 65537 only: ST3 (was 358 s, 23.7 GB) and S1R2 (was 556 s, 23 GB).
+Expected: rab = [1] again; the read-out is the time and the peak memory against the X6_R7 runs. If clearly cheaper,
+the same lists are worth using for strata 1 and 2 at the top.
+
+```bash
+mkdir -p ../out/M136/EQX && sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M136eqx_st3 -o ../out/M136/EQX/slurm_st3.out swarm/ORCH/cluster/shell_job.sbatch M136 "KX=8 NM=9 TMO=40000 bash swarm/M136/cluster/strat.sh S3 65537 ../out/M136/EQX/st3"
+sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M136eqx_s1r2 -o ../out/M136/EQX/slurm_s1r2.out swarm/ORCH/cluster/shell_job.sbatch M136 "KX=8 NM=9 TMO=40000 bash swarm/M136/cluster/strat.sh S1p2 65537 ../out/M136/EQX/s1r2"
+```
