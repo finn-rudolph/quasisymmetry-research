@@ -1,4 +1,4 @@
-Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluster answers ST1, ST2, S1R3, S2R3
+Last updated 2026-12-03 11:30 by M136 (Claude Opus 5.5) -- DRAFT, lane paused for the cluster answers ST1, ST2, S1R3, S2R3, S2C
 
 # M136 result: the stellarator-symmetric (R5) at all constants, by exact stratified elimination
 
@@ -49,7 +49,7 @@ Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
 4. **Strata 1 and 2 on ladder rungs:** stratum 1 (KC1 != 0, i.e. Da != 0 at the symmetry point; P* lives here) is [1]
    on a line and on M132's 2-plane of constants (S1R2: 224-556 s, 20-23 GB); stratum 2 (KC1 = 0, KC2 != 0) is [1] on
    a line and a 2-plane of its free constants hFF, omF, lFF, lGG (S2R2: 78-101 s, 9 GB). All at both primes.
-   PENDING: ST1, ST2 (the tops: 8 and 7 unknowns), S1R3, S2R3.
+   PENDING: ST1, ST2 (the tops: 8 and 7 unknowns), S1R3, S2R3 (rung 3), S2C (coordinate slices of S2).
 5. **Positive control:** at P*'s constants (rung 0, 65537) stratum 1 with the level-4 equations only (N_2..N_12) is
    NOT unit (exact, 5 leading monomials): the stratum-1 pipeline sees P*; with the level-5 E, D: [1]. Stratum 2 at
    level 4 is [1] there (P* has KC1 != 0). [`lane/pstar_control.txt`]
@@ -154,7 +154,10 @@ per unknown: S3 1.1 GB at 5 unknowns -> 24 GB at 6; S2 0.5 GB at 4 -> 9 GB at 5;
 S2R3 and S2C ~ 200 GB (feasible), S1R3 ~ 500 GB (at the 380 GB limit), ST2 ~ several TB, ST1 ~ 100 TB (out of
 reach). These are extrapolations, not measurements. M132's C53t and C61t (twisted census reruns) were still running
 at the lane's end: their survivors, if any, go through `brief/l5w.py` (the W filter) as the brief asked; by the
-census corollary none is expected.
+census corollary none is expected. For twisted-chart survivors the Fix state and constants are those of
+`swarm/M132/lane/census_slice.py` (the `--twist` branch, around line 430), to be passed to `l5w.run_point`; then
+`l5w.consistency(rs, p, N, ms=('mFFF', 'mFGG'), rows=('L5_W12',))` must show augmented rank > rank for a non-Killing
+point to fail level 5 (as for P*'s reductions in `brief/test1_controls.txt`).
 
 ## Ideas not pursued, and what I would try next
 

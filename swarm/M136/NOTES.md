@@ -1,4 +1,4 @@
-STATUS 11:20 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md near final | since last: strata = slope orders j=1..4 (exact, two primes); S4 = KC4 x empty cofactor system; KC chart saves memory on identical slices (1.3x+); current code regenerates the submitted inputs byte-identically | next: read answers; final result and handback by 12:40
+STATUS 11:30 PAUSED (lane time left: 1 h 15 min) | waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3, S2C | no fallback to cancel: S2C and S2R3 are the feasible statements for S2 (est. ~200 GB); ST1 at 65521 could wait until ST1 at 65537 answers (if 65537 runs out of memory, 65521 will too) | RESUME HERE below
 
 # M136 notes
 
@@ -113,3 +113,23 @@ STATUS 11:20 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md near final 
     2.72 GB (107 s), KC [1] 40.7 s 2.03 GB; S2 (omF, lFF fixed): plain killed at 2.63 GB (123 s), KC [1] 53.9 s
     2.26 GB (blow-up chart 65 s 2.22 GB); S2 (gam, omF, lFF fixed): 0.8 s / 0.6 s; S3 (omF, lFF fixed): 0.3 / 0.2 s.
     So the KC chart saves memory, by 1.3-1.5x where both finish and more where plain fails at the cap.
+
+## RESUME HERE (paused 11:30, 1 h 15 min of lane time left)
+
+Done: everything in items 1-24 and `result.md` (near final; header still says DRAFT). Pending cluster answers and
+what each changes (all rab, -l 44; [1] = decisive, CLAIM once at both primes):
+- **ST2** (stratum 2 top, 7 unknowns). [1] at both primes: every V5 point with KC1 = 0 is Killing (S2, S3, S4 all
+  decided) -> result main finding 4 and the table; S2C and S2R3 become superfluous (may be cancelled). If it runs out
+  of memory or time: record the cost; S2 rests on S2R3/S2C.
+- **ST1** (stratum 1 top, 8 unknowns; extrapolated ~100 TB, not expected). [1] at both primes together with ST2:
+  (R5_sigma) holds at all symmetric constants (CLAIM), the brief's top rung. Failure: S1 rests on rungs 1-2 (+ S1R3).
+- **S1R3, S2R3** (rung 3): [1] -> no non-Killing component whose constant image has codimension <= 3, for S1 resp.
+  S2; update the table and the "So (R5_sigma) ..." paragraph. If S1R3 finishes well under 380 GB, S1C (mode `S1c` of
+  cluster/strat.sh, its input hashes are already in SHA256SUMS_strat.txt) becomes worth requesting.
+- **S2C** (7 coordinate slices of S2, values equal at both primes): [1] on all 7 at both primes -> every non-Killing
+  point of V5 in S2 is an isolated point of V5 (CLAIM).
+- **Any non-unit answer**: the strata are exact, so it would be a real candidate: rerun its input with -l 2 locally or
+  on the cluster, read out the points (vdim; pattern of lane/l2_readout.py), check them against the numeric rows
+  (brief/l5w.py: the m-system must be consistent at the point), and against the controls kill = ctl.
+Then: update result.md (header: final, time; table rows; "Unfinished runs"), the status line, sync, and hand back
+(most important first: L2 artefact read out; exact strata = slope orders; S3, S4 top [1]; S1, S2 rungs and tops).
