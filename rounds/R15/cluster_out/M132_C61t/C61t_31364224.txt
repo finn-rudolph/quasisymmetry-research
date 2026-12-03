@@ -1,0 +1,20 @@
+cluster_out.py copy of job 31364224 (request M132/C61t), 12-03 07:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31364224|M132c61t_0|mit_preemptable|TIMEOUT|0:0|12:00:15|12:00:00|2026-12-02T14:08:35|2026-12-03T02:08:50|0|node4417|32|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C61t/slurm_0.out
+31364224.batch|batch||CANCELLED|0:15|12:00:17||2026-12-02T14:08:35|2026-12-03T02:08:52||node4417|32||123070516K||
+31364224.extern|extern||COMPLETED|0:0|12:00:17||2026-12-02T14:08:35|2026-12-03T02:08:52||node4417|32||||
+
+== Slurm log slurm_0.out (619 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C61t/slurm_0.out
+host node4417 job 31364224 restart 0 start 2026-12-02T14:08:38-05:00 checkout 85c0d577: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 0 63 ../out/M132/C61t 32
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+  built N_2: 510 terms (84 MB)
+  built N_4: 1893 terms (89 MB)
+  built N_6: 5722 terms (109 MB)
+  built N_8: 15061 terms (169 MB)
+  built N_10: 35694 terms (356 MB)
+  built N_12: 77636 terms (689 MB)
+prepared ../out/M132/C61t/polys_p61_K12.pkl
+[2026-12-03T02:08:50.622] error: *** JOB 31364224 ON node4417 CANCELLED AT 2026-12-03T02:08:50 DUE TO TIME LIMIT ***
+

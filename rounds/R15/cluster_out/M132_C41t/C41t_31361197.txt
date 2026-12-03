@@ -1,0 +1,22 @@
+cluster_out.py copy of job 31361197 (request M132/C41t), 12-03 07:45 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31361197|M132c41t_0|mit_preemptable|COMPLETED|0:0|08:51:58|12:00:00|2026-12-02T16:38:39|2026-12-03T01:30:37|1|node4801|32|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C41t/slurm_0.out
+31361197.batch|batch||COMPLETED|0:0|08:51:58||2026-12-02T16:38:39|2026-12-03T01:30:37||node4801|32||129337852K||
+31361197.extern|extern||COMPLETED|0:0|08:51:58||2026-12-02T16:38:39|2026-12-03T01:30:37||node4801|32||||
+
+== Slurm log slurm_0.out (958 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C41t/slurm_0.out
+host node4801 job 31361197 restart 1 start 2026-12-02T16:38:41-05:00 checkout 85c0d577: TWIST=1 CHUNK=2048 bash swarm/M132/cluster/census.sh 41 128 0 63 ../out/M132/C41t 32
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+slices present: 128 of 128
+p = 41 TWISTED (nu = 3): Killing grid points 2689600, all survive N_2..N_12: True
+  after N2+N4+N6           survivors    112951228  Killing    2689600  non-Killing  110261628
+  after N8                 survivors      5377858  Killing    2689600  non-Killing    2688258
+  after N10                survivors      2755052  Killing    2689600  non-Killing      65452
+  after N12                survivors      2691150  Killing    2689600  non-Killing       1550
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 1508, '16': 42}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 0
+of which NOT helical: 0
+rc=0 end 2026-12-03T01:30:37-05:00
+

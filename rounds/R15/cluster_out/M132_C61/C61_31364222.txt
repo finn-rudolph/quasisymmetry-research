@@ -1,0 +1,29 @@
+cluster_out.py copy of job 31364222 (request M132/C61), 12-03 07:45 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31364222|M132c61_0|mit_preemptable|COMPLETED|0:0|06:19:29|12:00:00|2026-12-02T14:00:13|2026-12-02T20:19:42|0|node3609|32|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C61/slurm_0.out
+31364222.batch|batch||COMPLETED|0:0|06:19:29||2026-12-02T14:00:13|2026-12-02T20:19:42||node3609|32||123317000K||
+31364222.extern|extern||COMPLETED|0:0|06:19:29||2026-12-02T14:00:13|2026-12-02T20:19:42||node3609|32||||
+
+== Slurm log slurm_0.out (1287 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C61/slurm_0.out
+host node3609 job 31364222 restart 0 start 2026-12-02T14:00:15-05:00 checkout 85c0d577: FAST=1 CHUNK=128  bash swarm/M132/cluster/census.sh 61 128 0 63 ../out/M132/C61 32
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+  built N_2: 510 terms (84 MB)
+  built N_4: 1893 terms (89 MB)
+  built N_6: 5722 terms (108 MB)
+  built N_8: 15061 terms (171 MB)
+  built N_10: 35694 terms (358 MB)
+  built N_12: 77636 terms (691 MB)
+prepared ../out/M132/C61/polys_p61_K12.pkl
+slices present: 79 of 128 (INCOMPLETE: missing [65, 67, 68, 70, 73, 74, 75, 77, 79, 80, 81, 85, 87, 88, 89, 90, 93, 96, 97, 98])
+p = 61: Killing grid points 8261284, all survive N_2..N_12: True
+  after N2+N4+N6           survivors    512580878  Killing    8261284  non-Killing  504319594
+  after N8                 survivors     16519096  Killing    8261284  non-Killing    8257812
+  after N10                survivors      8395572  Killing    8261284  non-Killing     134288
+  after N12                survivors      8263414  Killing    8261284  non-Killing       2130
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 2100, '16': 30}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 0
+of which NOT helical: 0
+rc=0 end 2026-12-02T20:19:41-05:00
+

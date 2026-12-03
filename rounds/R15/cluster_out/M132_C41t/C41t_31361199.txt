@@ -1,0 +1,29 @@
+cluster_out.py copy of job 31361199 (request M132/C41t), 12-03 07:45 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31361199|M132c41t_1|mit_preemptable|COMPLETED|0:0|07:05:54|12:00:00|2026-12-02T13:26:37|2026-12-02T20:32:31|0|node5002|32|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C41t/slurm_1.out
+31361199.batch|batch||COMPLETED|0:0|07:05:54||2026-12-02T13:26:37|2026-12-02T20:32:31||node5002|32||120592980K||
+31361199.extern|extern||COMPLETED|0:0|07:05:54||2026-12-02T13:26:37|2026-12-02T20:32:31||node5002|32||||
+
+== Slurm log slurm_1.out (1295 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C41t/slurm_1.out
+host node5002 job 31361199 restart 0 start 2026-12-02T13:26:40-05:00 checkout baa680db: TWIST=1 CHUNK=2048 bash swarm/M132/cluster/census.sh 41 128 64 127 ../out/M132/C41t 32
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+  built N_2: 502 terms (83 MB)
+  built N_4: 1881 terms (88 MB)
+  built N_6: 5703 terms (104 MB)
+  built N_8: 14969 terms (179 MB)
+  built N_10: 35445 terms (344 MB)
+  built N_12: 76925 terms (684 MB)
+prepared ../out/M132/C41t/polys_p41_K12.pkl
+slices present: 64 of 128 (INCOMPLETE: missing [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19])
+p = 41 TWISTED (nu = 3): Killing grid points 1344842, all survive N_2..N_12: True
+  after N2+N4+N6           survivors     56460088  Killing    1344842  non-Killing   55115246
+  after N8                 survivors      2689638  Killing    1344842  non-Killing    1344796
+  after N10                survivors      1377856  Killing    1344842  non-Killing      33014
+  after N12                survivors      1345638  Killing    1344842  non-Killing        796
+non-Killing survivors of N_2..N_12, first failing Hurwitz order (None = survives all <= 30): {'14': 768, '16': 28}
+NON-KILLING SURVIVORS OF ALL ORDERS <= 30: 0
+of which NOT helical: 0
+rc=0 end 2026-12-02T20:32:30-05:00
+
