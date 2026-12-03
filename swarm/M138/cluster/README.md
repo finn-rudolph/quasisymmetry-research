@@ -1,0 +1,91 @@
+Last updated 2026-12-03 13:05 by M138 (Claude Opus 5.5)
+
+# M138 cluster requests
+
+All commands from the root of the orchestrator's checkout of branch `swarm`, in `shell_job.sbatch` (conda env `qs`,
+msolve master on PATH); `../out/M138/...` is the lane's output directory. Every job first rebuilds its inputs
+(`swarm/M138/cluster/gen.sh`: X69's stage-11 cores mod 65521 by exp60 + core60 `--order lin` + restrict, about 6 min
+and 2 GB for the plane, 3 min for the h0 = 0 core) and stops with exit 1 if the raw export's sha256 or a core's
+content hash (`swarm/M138/corehash.py`) differs from the workstation's. All runs mod 65521, one prime: these are
+measurements for a go/no-go, not statements (CLAIM grade at most). The msolve inputs have no Rabinowitsch guards
+(homogeneous eliminations), so no guard weight applies; every msolve run is `-g 2 -l 2 -e k --elim-drl 0` (exact
+linear algebra, a non-unit answer is read; drl 0 because on the line (3,5,7) `--elim-drl 2` went over 1.9 GB where
+drl 0 finished in 59 s and 1.51 GB). The driver for every job is
+
+    REQ=<name>; OUT=../out/M138/$REQ; mkdir -p $OUT
+    sbatch -p mit_preemptable -c <cores> --mem=<mem> -t <time> -J M138-$REQ -o $OUT/slurm.out \
+      swarm/ORCH/cluster/shell_job.sbatch M138 "bash swarm/M138/cluster/job.sh $REQ $OUT"
+
+`job.sh` reads the thread count from SLURM_CPUS_PER_TASK and caps msolve at the job's memory less 8 GB and at 42,000 s. Please keep
+`$OUT/*.json` (K_D bases, elimination ideals) and send `slurm.out`.
+
+Objects (`swarm/M138/BRIEF.md`): the kappa-homogenised ideal I^h of a core (Kummer weights s1v 3, nr2 2, nr3 4, ni2 3,
+ni3 5 for the three-parameter core; level weights for the h0 = 0 core; parameters and kappa 1). Its **pure degree**
+is the least D at which (I^h)_D holds a nonzero form in the parameters and kappa. Known: 36 on lines through the
+origin of the three-parameter core (X69, exact mod 65521). The dense route to an exact (AX)(i) at stage 11 fits a
+1.5 TB node only if the universal degree is 36 (X69 REVIEW verdict 6).
+
+## PLANE36 (priority 1: decides (P)'s no-go)
+
+Resources: 32 cores, 192G, 12 h. Command: the driver with `REQ=PLANE36`.
+
+What: X69's dense probe (M120's `dixon_abcd.c` in probe mode, 32-bit storage, OMP_WAIT_POLICY=ACTIVE), through
+`swarm/M138/probe.py` (= `swarm/X69/brief/probe_core.py` plus the output of K_D), on the generic plane
+(h0, g0, s0) = (3t+u, 5t+2u, 7t+4u) of the three-parameter core at weighted degree 36, both kappa-parities. Sizes
+(`swarm/M138/brief/FIRST_TEST.txt` 4): 227,275 columns, 240,864 rows, 4.5e8 nonzeros in all; per parity a sparse
+file of about 5 GB and a dense block of at most 51 GB. Python builds the matrix (expect 15-40 min per parity), then
+the elimination (expect under 2 h per parity on 32 cores; the line at D = 36 took 27 s on 4 cores here).
+Expected end: `DONE D 36: K_D dimensions by parity {0: a, 1: b}`, then (if a + b > 0) the gcd and factors of K_D's
+basis and `products L^a kappa^m in K_D: N; ...`.
+- a = b = 0: **D_P >= 37, so the universal degree is >= 37 and the dense route is a no-go** (2.15 TB per parity at
+  D = 37 against 1.5 TB nodes).
+- a + b > 0: D_P = 36 (it is >= 36 by the lines). Then the `products` line says whether the restriction of a
+  certificate form h0^a g0^b s0^c kappa^m lies in K_36 (N > 0) or only other forms do (N = 0). The universal probe at
+  D = 36 becomes the remaining test.
+- `probe failed`, a kill, or no DONE line: no answer; send the log.
+
+## PLANE37 (priority 2: the gap)
+
+Resources: 32 cores, 256G, 12 h. The driver with `REQ=PLANE37`. Same at D = 37 (264,823 columns, 307,732 rows,
+6.0e8 nonzeros; dense block at most 76 GB per parity). If PLANE36 has already found forms (a + b > 0), this job is
+not needed and may be cancelled. Otherwise: K_37 != 0 gives D_P = 37 (gap 1 from line to plane); K_37 = 0 gives
+D_P >= 38 (gap >= 2; M120's (ii-a) gap was 3).
+
+## AFFW (priority 2: second engine for (P))
+
+Resources: 16 cores, 128G, 12 h. The driver with `REQ=AFFW`.
+What: `swarm/M138/elim.py` (the brief writer's `elim_probe.py` with `-l 2` named): msolve master `-e 5` on the Kummer
+image of I^h restricted to the generic 2-dimensional subspace W: (t, u, kappa) = (m + 3l, 4m - 2l, 5m + 2l), which does
+not contain the kappa axis (at kappa = 1 an affine line of the plane not through the origin). 7 variables, input
+sha256 79efc962a1d9bf4d... (4.05 MB). Every pure form of the plane restricts to one of W, so D_W <= D_P.
+On the workstation it went over 2 GB (all three settings tried).
+Expected end: `RESULT ...: elimination ideal in ['m', 'l'] has N basis elements ...` and `PURE DEGREE D_W`.
+- D_W >= 37: no-go, by a second engine (independent of the probe's linear algebra).
+- D_W <= 36: no decision on (P); the forms of J_W go into the structure (where the plane's bad lines meet W).
+- `NO ANSWER` (memory cap, timeout): send the log; the peak memory tells me whether 380G is worth a try.
+
+## HLINE57, HLINE23 (priority 1: lower bound for (H))
+
+Resources: 16 cores, 128G, 12 h each. The driver with `REQ=HLINE57` and `REQ=HLINE23`.
+What: elim.py, msolve master `-e 14` on the h0 = 0 core (70 polynomials, 14 unknowns, level weights) restricted to the
+lines through the origin (g0, s0) = x (5, 7) and x (2, -3), with kappa: 16 variables. Inputs sha256
+b6e71b7c43a23130... and 47e7ffec99925223... (1.56 MB each). Went over 2 GB on the workstation.
+Expected end: `PURE DEGREE L` and the elimination ideal J_line (printed up to L + 2; all of it in the json).
+- L is a lower bound for D_H, the pure degree of the h0 = 0 core (its plane is its universal problem). The dense
+  route on this core fits a 1.5 TB node only up to about D = 35 (1.09 M columns; 1.36 M at 36): **L >= 36 makes (H)
+  a no-go**; L <= 35 leaves (H) open and sizes HELIM.
+
+## HAFFW (priority 3)
+
+Resources: 16 cores, 192G, 12 h. The driver with `REQ=HAFFW`. Like AFFW on the h0 = 0 core: W: (g0, s0, kappa) =
+(m + 3l, 4m - 2l, 5m + 2l), 16 variables, input sha256 210a9d18bf79d8a0... (5.48 MB). D_W <= D_H: a second lower
+bound for (H), from the generic affine line instead of a line through the origin.
+
+## PLANEELIM, HELIM (priority 3: the whole elimination ideal, if msolve can)
+
+Resources: 32 cores, 380G, 12 h each. The driver with `REQ=PLANEELIM` and `REQ=HELIM`.
+PLANEELIM: msolve `-e 5` on the whole plane (8 variables, input e675cda28206ff9c..., 12.5 MB): J_plane, hence D_P and
+every generator. HELIM: msolve `-e 14` on the whole h0 = 0 core (17 variables, input 3a881926079c608f..., 7.9 MB):
+J_H, hence D_H. Cost unknown: the homogenised plane has as many variables as W11ALL's affine system (161 GiB to [1]).
+msolve's timeout inside is 42,000 s (11.7 h), so no checkpointing is needed. A memory kill or timeout is a measurement
+too (unfinished, not a result): send the log with the peak and the last degree msolve reached.
