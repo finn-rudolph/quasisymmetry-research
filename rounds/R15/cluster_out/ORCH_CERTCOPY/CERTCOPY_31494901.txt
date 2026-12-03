@@ -1,0 +1,12 @@
+cluster_out.py copy of job 31494901 (request ORCH/CERTCOPY), 12-03 13:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31494901|ORCH-certcopy|mit_preemptable|COMPLETED|0:0|00:02:14|06:00:00|2026-12-03T13:39:11|2026-12-03T13:41:25|0|node1408|2|4G||~/orcd/scratch/orch/out/ORCH/CERTCOPY|~/orcd/scratch/orch/out/ORCH/CERTCOPY/slurm-%j.out
+31494901.batch|batch||COMPLETED|0:0|00:02:14||2026-12-03T13:39:11|2026-12-03T13:41:25||node1408|2||4193788K||
+31494901.extern|extern||COMPLETED|0:0|00:02:16||2026-12-03T13:39:11|2026-12-03T13:41:27||node1408|2||||
+
+== Slurm log slurm-31494901.out (130 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/out/ORCH/CERTCOPY/slurm-31494901.out
+c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628  ~/orcd/pool/orch/certs/M120/cert_D21_k_2_g_17_r2.cert
+copy-done
+

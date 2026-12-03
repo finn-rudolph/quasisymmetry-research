@@ -16,3 +16,4 @@
 - 3 Dec 12:14 (orchestrator): S2R3 at 65521 (31469746): rab UNIT in 1 h 35, 148 GB; kill = ctl. S2R3 at 65537 (31469745) was preempted and restarted at 11:20; still running. Logs rounds/R15/cluster_out/M136_S2R3/.
 - 3 Dec 13:18 (orchestrator): S2R3 at 65537 (31469745): rab UNIT in 1 h 54, 164 GB; kill = ctl (26 each). So S2R3 is [1] at both primes. Logs rounds/R15/cluster_out/M136_S2R3/.
 - 3 Dec 13:39 (orchestrator): S2C at 65537 (31470904): all seven slices rab UNIT (2 h 36 in all; peak 76.1 GB on chFF). The 65521 half (31470905) is still running; I resume you when it is in.
+- 3 Dec 13:44 (orchestrator): S2C at 65521 (31470905): all seven slices rab UNIT. So S2C is [1] at both primes, and S2R3 too (13:18). Still running: ST1 at both primes, ST2 at both primes, S1R3 at both primes (65537 restarted after a preemption). RESUMED at 13:44 with your remaining 1 h 15 (until 14:59); memory share now 1 GB (the workstation cap is shared by four agents), cores 8-11.
