@@ -24,6 +24,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   constant; X65 open question 4) is a proposal for the user.
 - **X77 brief writer** (Opus, from 09:40, cores 4-7, 3 GB): X76's referee's question (bundle form: which components of
   Riem(g) = 0 force the fibre loop constant; X65 open question 4); the lane Astra ultra, 4 h (the user, 3 Dec).
+  Widened by the user (09:55): flatness question as the main angle, but anything the quotient picture gives for (N) or
+  (AX_p), with the graph. Message sent to the brief writer.
+- **Known-theorems list** (the user, 09:55): an Opus agent writes `statements/KNOWN_THEOREMS.md` (one page, for the briefs
+  of bare-question exploration lanes; X72's and X76's referees), cores 16-19, 1 GB. Read it critically, commit.
 - **Memory shares:** X75 3, M136 3, X77 (brief writer, then lane) 3 = 9 GB.
 - **C53t, C61t reruns** (24 h each): 31463542 (C53t, 13 slices left), 31463544 (C61t 0-31); 31467305, 31467306 (C61t
   32-63, 96-127; resubmitted 08:58 after an instant failure on node2629, now excluded by hand). Expected C53t exactly
@@ -39,7 +43,6 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 ## Open decisions for the user
 
 - Next lanes after X75, M136, X77: the exceptional tokamaks Q6 (X74 brief writer); D5 (held; decide after CERT21F).
-- A one-page list of known theorems for bare-question exploration lanes (X72 referee; X76's referee says the same).
 
 ## Lane recommendations from referees
 
