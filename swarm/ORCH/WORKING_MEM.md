@@ -1,22 +1,11 @@
 # Orchestrator working memory
 
-Only the current state (`rules/ORCH.md`). Current round: R14 (`rounds/R14/LANES.md`), opened 2 Dec 00:48 after R13's
-close (ed99654). Aim (the user, 2 Dec): lanes from the strategy panel (`rounds/R14/strategy/`, the user's `critic.md`:
-every lane answers "if it succeeds, where could a counterexample still live?").
+Only the current state (`rules/ORCH.md`). Current round: R15 (`rounds/R15/LANES.md`), opened 2 Dec 21:33 after R14's
+close (79a77b6). Aim: not yet agreed. The user's critic test (`rounds/R14/critic.md`) is now in `rules/BRIEF_REPO.md`.
 
-## Now (2 Dec 20:10; new session from 19:15)
+## Now (2 Dec 21:40; session from 19:15)
 
-- **R14 CLOSING** (the user, 2 Dec ~20:20): graph merge (Opus xhigh, cores 8-11, agent ae8024e74fff0d30a) and record
-  (Opus xhigh, cores 12-15, agent a913c4790c3d4d53b) side by side, last merge ed99654; extra inputs named: M128
-  REVIEW_JOBS, review_R14_composed_claim, M123 CONES addendum (88a1b9d). Next: the record's referee (rules/close/
-  RECORD_REFEREE.md), then the drafter (SendMessage to the record agent) applies corrections; review diffs, facts
-  check, commit, push; `swarm/ORCH/open_round.sh 15`; restart the watcher. M132 (paused) and M135 carry into R15.
-  21:25: graph merge (422 facts, check passes) and record both finished incl. the seven reviews; the record's referee
-  runs (Opus xhigh, cores 8-11, agent aa7c1ab5b7933389c). Then: the record agent (a913c4790c3d4d53b) applies its
-  corrections; commit; open_round.sh 15. Earlier: the six first tests refereed (all drops stand) and M135 refereed; the graph merge agent adds those seven
-  reviews, the record agent updates (both resumed by SendMessage, uncommitted). Then the record's referee (cores 0-3
-  or 8-11). Proposed to the user (not yet in rules/): ORCH.md step 2 and a REFEREE.md section 'A first test that stops
-  a lane'; HOWTO's referee line then needs a variant for it.
+- R14 CLOSED 21:33 (79a77b6): 392 -> 422 facts; record `rounds/R14/RESULTS.md`. R15 opened (da55cdd).
 - **M135 ENDED** 20:45 and refereed (REVIEW.md; in this close).
 - **CERT21F** (31411073, job M120-cert21f, submitted 20:50): CERT21D continued with M135's code from the pinned
   worktree ../mhd_m135_cert21f (b3679a3), in ../out/M120/LUPROBE21B (cert21.log); node4901, 1.87 s/step, expect about
@@ -38,36 +27,21 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   - held: R3, R4. The orchestrator's view: do not submit (R3 would not fit 380G; level 4 is overtaken by (R5)).
     Any new census survivor: test it at level 5 first (`swarm/M132/review/` engines, minutes).
 - CERT21D timed out (19:57, no certificate); continued as CERT21F (above).
-- **Watcher:** a background task of this session (started 20:08); restart it after every exit:
+- **Watcher:** a background task of this session (restarted 21:40 for R15); restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
-## Results of 2 Dec (all refereed; for the next graph merge)
+## Results of 2 Dec
 
-- X64 (R4 feasibility), X65 (planar closure-moment test), M127 (gradings), M128 (Job S packaging) and REVIEW_JOBS (Job S:
-  ALL KILLING at one constant point, a detector result), M123's CONES addendum (88a1b9d).
-- `swarm/ORCH/review_R14_composed_claim.md`: (N_sigma) holds at CLAIM for all parameters via Theorem 1; R13's results
-  table and `reports/guide.tex`'s Theorem 1 status paragraph are out of date.
-- X67: closed embedded elliptic axes through level 3 and the W-equations of level 4; (N) at level 4 is (R4) on periodic
-  orbits.
-- M134 (review lane): Theorem A_p [190c9e49] ACCEPTED; Q4 an ACCEPTED reduction to (AX_p); CART8 checked.
-- X72 (functional analysis): vacuum neighbourhood rigidity near tori of revolution (in outline); axis theorem and
-  J.B = 0 nonexistence (ACCEPTED); published families excluded exactly.
-- M132: (R4) false as posed (P*, real elliptic, helical axis, cannot close); the helical classification at all
-  constants; P* dies at level 5, and every helical-axis germ satisfying the level-5 W-equation is Killing (two
-  referees).
-- X73: constant curvature => Killing at level 5 (ACCEPTED); (R5) iff curvature constant along every level-5 solution;
-  corollary: no (N) pair with W != 0 has constant curvature on an arc.
-- Not launched on their brief writers' first tests (notes kept): X68-X71, M133, X74.
-- The graph texts are in each REVIEW.md. M132's facts before X73's (X73 cites them).
+All merged in R14's close (79a77b6).
 
-## Open decisions for the user (asked at the end of the 2 Dec session)
+## Open decisions for the user
 
 - Next lanes, none agreed (LANES.md "Next lanes"): curvature poles and zeros at level 5 (X73 referee); the exceptional
   tokamaks Q6 (X74 brief writer); D5, theory of the cokernel at infinity (held; decide after CERT21D); smaller items:
   X72 Section 12 write-up to ACCEPTED, X72's aspect-ratio uniformity, the symmetric pressure census (M134 referee).
-- Closing R14 (graph merge of the results above) once M132 has ended.
-- A one-page list of known theorems for bare-question
-  exploration lanes (X72 referee).
+- A one-page list of known theorems for bare-question exploration lanes (X72 referee).
+- R15's aim. Rule proposals (R15 LANES.md, open items). The 30-min OMP spin-count benchmark (msolve on AMD v3 and the
+  lifting) to find one wrapper setting for both: offered, not decided.
 
 ## Notes
 
