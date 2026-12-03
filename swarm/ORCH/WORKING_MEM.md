@@ -29,9 +29,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
-- **M136 PAUSED** 11:30 (1 h 15 left; cores 8-11; Opus Agent, its ID in swarm/.state/M136.agent): resume (SendMessage or a
-  new Agent with the standard prompt, "continue from NOTES.md RESUME HERE and INBOX.md", time left) when ST1 or ST2 (or
-  S2R3/S2C, decisive for stratum 2) is in. ST1 at 65521 set to nice=50 (lane's advice).
+- **M136 RUNNING** again from 13:45 until 14:59 (resumed by message; 1 GB; cores 8-11). Then its referee (with
+  an addendum for later cluster answers ST1, ST2, S1R3).
 - **X76 ENDED** and refereed (REVIEW.md, 09:20): no errors; three small new results for the graph merge; no new lane on
   the quotient (the referee). Its optional next question (bundle form: which curvature components force the fibre loop
   constant; X65 open question 4) is a proposal for the user.
