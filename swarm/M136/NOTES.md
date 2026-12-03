@@ -1,4 +1,4 @@
-STATUS 11:30 PAUSED (lane time left: 1 h 15 min) | waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3, S2C | no fallback to cancel: S2C and S2R3 are the feasible statements for S2 (est. ~200 GB); ST1 at 65521 could wait until ST1 at 65537 answers (if 65537 runs out of memory, 65521 will too) | RESUME HERE below
+STATUS 13:55 | now: finishing result.md; waiting for ST1, ST2, S1R3 until 14:59 | since last: S2R3 and S2C [1] at both primes: stratum 2 has only isolated non-Killing points (CLAIM) | next: hand back at the limit
 
 # M136 notes
 
@@ -114,7 +114,12 @@ STATUS 11:30 PAUSED (lane time left: 1 h 15 min) | waiting for ST1, ST2 (tops of
     2.26 GB (blow-up chart 65 s 2.22 GB); S2 (gam, omF, lFF fixed): 0.8 s / 0.6 s; S3 (omF, lFF fixed): 0.3 / 0.2 s.
     So the KC chart saves memory, by 1.3-1.5x where both finish and more where plain fails at the cap.
 
-## RESUME HERE (paused 11:30, 1 h 15 min of lane time left)
+## Resumed 13:44 (lane time to 14:59; 1 GB local share)
+S2R3 [1] at both primes (148-164 GB, 1 h 35 - 1 h 54); S2C: all 7 coordinate slices [1] at both primes (4.3-108 GB
+each, 2 h 36 per prime). So stratum 2: only isolated non-Killing points of V5 can remain (CLAIM + slice
+genericity). result.md updated (main finding 4, table, summary paragraph). Still running: ST1, ST2, S1R3.
+
+## RESUME HERE (paused 11:30, 1 h 15 min of lane time left; S2R3, S2C since answered, see above)
 
 Done: everything in items 1-24 and `result.md` (near final; header still says DRAFT). Pending cluster answers and
 what each changes (all rab, -l 44; [1] = decisive, CLAIM once at both primes):

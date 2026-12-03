@@ -1,4 +1,4 @@
-Last updated 2026-12-03 11:30 by M136 (Claude Opus 5.5) -- DRAFT, lane paused for the cluster answers ST1, ST2, S1R3, S2R3, S2C
+Last updated 2026-12-03 13:55 by M136 (Claude Opus 5.5); ST1, ST2 (the tops of strata 1, 2) and S1R3 still running at the lane's end
 
 # M136 result: the stellarator-symmetric (R5) at all constants, by exact stratified elimination
 
@@ -46,21 +46,31 @@ Last updated 2026-12-03 11:30 by M136 (Claude Opus 5.5) -- DRAFT, lane paused fo
    (`lane/s4_cofactors.py`, `.txt`, -l 2, both primes): V5 meets S4 exactly in its Killing hypersurface KC4 = 0.
    The cofactors are small enough (E1' is affine in Lam = lFF + omF^2 + gam^2 lGG with a constant coefficient) that
    an exact proof over Q looks within reach (not done).
-4. **Strata 1 and 2 on ladder rungs:** stratum 1 (KC1 != 0, i.e. Da != 0 at the symmetry point; P* lives here) is [1]
-   on a line and on M132's 2-plane of constants (S1R2: 224-556 s, 20-23 GB); stratum 2 (KC1 = 0, KC2 != 0) is [1] on
-   a line and a 2-plane of its free constants hFF, omF, lFF, lGG (S2R2: 78-101 s, 9 GB). All at both primes.
-   PENDING: ST1, ST2 (the tops: 8 and 7 unknowns), S1R3, S2R3 (rung 3), S2C (coordinate slices of S2).
-5. **Positive control:** at P*'s constants (rung 0, 65537) stratum 1 with the level-4 equations only (N_2..N_12) is
+4. **Stratum 2: only isolated non-Killing points can remain.** Stratum 2 (KC1 = 0, KC2 != 0: Da = 0 != D^2 a at
+   the symmetry point; 7 unknowns gam, bet, rho, hFF, omF, lFF, lGG) is [1] on rungs 1, 2 and 3 of its free constants
+   (hFF, omF, lFF, lGG) and on all seven coordinate slices x = c (S2C, one random integer c per unknown, the same at
+   both primes). A positive-dimensional component of V5 in S2 minus Killing has a coordinate that is not constant on
+   it, and a generic value of that coordinate meets it; so **every non-Killing point of V5 in stratum 2 is an
+   isolated point of V5** (rung 3, also [1], is implied by this). [CLAIM, two primes each;
+   S2C adds the genericity of the slice values (heuristic: an integer chosen at random misses a finite exceptional
+   set). Costs: rung 3 (S2R3) 1 h 35 - 1 h 54, 148-164 GB; the seven slices of S2C 34 s - 56 min, 4.3-108 GB each,
+   2 h 36 per prime (`rounds/R15/cluster_out/M136_S2R3/`, `M136_S2C/`)]
+5. **Stratum 1 on rungs 1 and 2.** Stratum 1 (KC1 != 0, i.e. Da != 0 at the symmetry point; P* lives here) is [1]
+   on a line and on M132's 2-plane of constants (S1R2: 224-556 s, 20-23 GB), at both primes (CLAIM). PENDING at the
+   lane's end: S1R3 (rung 3), ST1 and ST2 (the tops: 8 and 7 unknowns).
+6. **Positive control:** at P*'s constants (rung 0, 65537) stratum 1 with the level-4 equations only (N_2..N_12) is
    NOT unit (exact, 5 leading monomials): the stratum-1 pipeline sees P*; with the level-5 E, D: [1]. Stratum 2 at
    level 4 is [1] there (P* has KC1 != 0). [`lane/pstar_control.txt`]
-6. **Cost.** Level 5 makes the ladder much cheaper than level 4 (rung 2: 20-23 GB against M132's 268-290 GB), and
+7. **Cost.** Level 5 makes the ladder much cheaper than level 4 (rung 2: 20-23 GB against M132's 268-290 GB), and
    the strata cut the top into pieces of 8, 7, 6, 5 unknowns. Stratum 1 at the top (8 unknowns) is the remaining
    obstacle: on the workstation its 5-unknown slices already exceed 2.6 GB, and rung 1 -> 2 grew memory about 30-fold.
 
-So (R5_sigma) at all constants is now reduced to two explicit strata: S1 (Da != 0 at the symmetry point) and S2
-(Da = 0 != D^2 a), each excluded on rungs 1 and 2 (no non-Killing component whose image in the constants has
-codimension <= 2). In S3 and S4 it holds at every constant (CLAIM). Isolated points in S1 or S2 at special constants
-(as P* was at level 4) are not excluded; the census corollary (seven primes, the brief) is the evidence there.
+So (R5_sigma) at all constants (k gam bet != 0 at the symmetry point) now stands as follows (CLAIM throughout):
+it holds on strata 3 and 4 (D a = D^2 a = 0 at the symmetry point) at every constant; on stratum 2 only isolated
+points of V5 can be non-Killing; on stratum 1 (the generic case D a != 0) no non-Killing component has a constant
+image of codimension <= 2. What remains open: isolated points in S1 or S2 at special constants (as P* was at level 4),
+and components of S1 with constant image of codimension >= 3. The census corollary (seven primes, the brief) is the
+evidence against isolated points; ST1, ST2 (running) would close the question.
 
 ## Results, evidence levels, files (all in `swarm/M136/lane/` unless noted)
 
@@ -88,10 +98,13 @@ codimension <= 2). In S3 and S4 it holds at every constant (CLAIM). Isolated poi
    | S3 | 6 | top | [1] | [1] | 358-494 s, 23-24 GB (32 thr) | ST3 logs |
    | S2 | 4+1 | line | [1] | [1] | 9 s, 0.5 GB (4 thr) | `s2_rung1_p*.txt` |
    | S2 | 4+2 | 2-plane | [1] | [1] | 78-101 s, 9 GB | S2R2 logs |
+   | S2 | 3+3 | 3-plane | [1] | [1] | 1 h 35 - 1 h 54, 148-164 GB | S2R3 logs |
+   | S2 | 6 each | 7 coordinate slices | [1] x 7 | [1] x 7 | 2 h 36 per prime, peak 102-108 GB (lFF slice) | S2C logs |
    | S1 | 3+1 | line | [1] | [1] | 7-8 s, 0.7 GB (4 thr) | `s1_rung1_p*.txt` |
    | S1 | 3+2 | 2-plane | [1] | [1] | 224-556 s, 20-23 GB | S1R2 logs |
-   | S2 | 7 | top | pending | pending | | ST2 |
-   | S1 | 8 | top | pending | pending | | ST1 |
+   | S1 | 3+3 | 3-plane | running | running | | S1R3 |
+   | S2 | 7 | top | running | running | | ST2 |
+   | S1 | 8 | top | running | running | | ST1 |
 
    All CLAIM (two primes each).
    Exact (-l 2) at both primes: the L2 read-out (main finding 1; `l2_readout.txt`).
@@ -110,9 +123,9 @@ codimension <= 2). In S3 and S4 it holds at every constant (CLAIM). Isolated poi
   spurious components on the degeneracy locus; the cure is to stratify by the pivot minors (or to use all minors).
 - (heuristic) S3 and S4 are tiny (the stationarity conditions E_r are strong); S1 is the generic stratum and carries
   the whole difficulty, as at level 4 (P* lies in S1, with Re a solving a Riccati equation x' = KC1 - x^2).
-- (heuristic) A counterexample to (R5_sigma) with gam bet k != 0 at a symmetry point would have to be a non-Killing
-  component of V5 in S1 or S2 whose constant image has codimension >= 3 (if the pending rung 3 holds: >= 4); on a
-  closed stellarator-symmetric axis the generic symmetry point is in S1.
+- (heuristic) A counterexample to (R5_sigma) with gam bet k != 0 at a symmetry point would have to be an isolated
+  point of V5 in S1 or S2, or a component of V5 in S1 whose constant image has codimension >= 3 (>= 4 if S1R3 gives
+  [1]); on a closed stellarator-symmetric axis the generic symmetry point is in S1 (Da != 0 there).
 
 ## What failed, with scope
 
@@ -148,11 +161,12 @@ probabilistic linear algebra (-l 44) at p > 2^15, which is sound for [1]; non-un
 
 ## Unfinished runs and pending requests
 
-ST1 (S1 top), ST2 (S2 top), S1R3, S2R3 and S2C (the 7 coordinate slices of stratum 2, values identical at both
-primes): submitted (JOBS.md, R15); answers go to `INBOX.md`. Expected memory from the measured growth (about 20-30x
-per unknown: S3 1.1 GB at 5 unknowns -> 24 GB at 6; S2 0.5 GB at 4 -> 9 GB at 5; S1 0.7 GB at 4 -> 23 GB at 5):
-S2R3 and S2C ~ 200 GB (feasible), S1R3 ~ 500 GB (at the 380 GB limit), ST2 ~ several TB, ST1 ~ 100 TB (out of
-reach). These are extrapolations, not measurements. M132's C53t and C61t (twisted census reruns) were still running
+Still running at the lane's end (14:59, 3 Dec): ST1 (S1 top) and ST2 (S2 top) at both primes, S1R3 at both
+primes (65537 restarted after a preemption); answers go to `INBOX.md`. What each would change is in `NOTES.md`,
+RESUME HERE. Measured growth per unknown: S3 1.1 GB at 5 unknowns -> 24 GB at 6; S2 0.5 GB at 4 -> 9 GB at 5 ->
+148-164 GB at 6 (rung 3; coordinate slices 4-108 GB); S1 0.7 GB at 4 -> 23 GB at 5. Extrapolated (not measured):
+S1R3 ~ 300-500 GB (at the 380 GB limit), ST2 ~ 2-4 TB, ST1 ~ 50-100 TB. So ST2 and ST1 are not expected to finish
+within 380 GB; ST2 in the KC chart (Ideas 0) would be the next attempt for stratum 2's isolated points. M132's C53t and C61t (twisted census reruns) were still running
 at the lane's end: their survivors, if any, go through `brief/l5w.py` (the W filter) as the brief asked; by the
 census corollary none is expected. For twisted-chart survivors the Fix state and constants are those of
 `swarm/M132/lane/census_slice.py` (the `--twist` branch, around line 430), to be passed to `l5w.run_point`; then
