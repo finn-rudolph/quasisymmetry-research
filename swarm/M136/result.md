@@ -41,7 +41,11 @@ Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
 3. **Strata 3 and 4 are decided at ALL symmetric constants:** every point of V5 with gam bet != 0, k = 1 and
    KC1 = KC2 = 0 is Killing. [CLAIM: [1] at 65537 and 65521; S4 on the workstation, 0.1 s (`lane/s4_top.txt`); S3 on
    the cluster, ST3: 358 s / 23.7 GB and 494 s / 22.7 GB (`rounds/R15/cluster_out/M136_ST3/`); controls kill = ctl
-   at both primes]
+   at both primes] On S4 the structure is visible: every equation is KC4 (N, E) or KC4^2 (D) times a small
+   cofactor (degree 4-17), and the cofactors alone, with gam bet != 0 and no target, are already [1]
+   (`lane/s4_cofactors.py`, `.txt`, -l 2, both primes): V5 meets S4 exactly in its Killing hypersurface KC4 = 0.
+   The cofactors are small enough (E1' is affine in Lam = lFF + omF^2 + gam^2 lGG with a constant coefficient) that
+   an exact proof over Q looks within reach (not done).
 4. **Strata 1 and 2 on ladder rungs:** stratum 1 (KC1 != 0, i.e. Da != 0 at the symmetry point; P* lives here) is [1]
    on a line and on M132's 2-plane of constants (S1R2: 224-556 s, 20-23 GB); stratum 2 (KC1 = 0, KC2 != 0) is [1] on
    a line and a 2-plane of its free constants hFF, omF, lFF, lGG (S2R2: 78-101 s, 9 GB). All at both primes.

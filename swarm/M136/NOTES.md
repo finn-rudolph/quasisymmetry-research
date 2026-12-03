@@ -103,3 +103,6 @@ STATUS 10:30 | now: waiting for ST1, ST2, S1R3, S2R3, S2C; result.md drafted | s
     (stratum.py --kcchart --blowup: e_k = e_j w_k, strict transforms): same degrees and terms, S1 4-unknown slice
     6.7 s (5.2 plain), 5-unknown slice still killed. The main system (no target) on the 4-unknown slice costs the same
     as rab (5.0 s, 24 elements): the cost is intrinsic, not from the Killing component.
+23. **S4 cofactors** (lane/s4_cofactors.py, .txt; both primes, -l 2): dividing out KC4 (N, E once; D twice), the
+    cofactor system with guard gam bet only (no target) is [1]: V5 ∩ S4 = {KC4 = 0} ∩ S4 exactly. In the Lam chart
+    KC4, N2', E1' depend on (lFF, lGG) only via Lam; N4', N6', E2', E3', D' also on lGG.

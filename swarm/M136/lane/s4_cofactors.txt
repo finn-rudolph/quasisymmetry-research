@@ -1,0 +1,30 @@
+== 65537
+N2: divisible by KC4^1; cofactor 16 terms, degree 5
+N4: divisible by KC4^1; cofactor 54 terms, degree 9
+N6: divisible by KC4^1; cofactor 151 terms, degree 13
+E1: divisible by KC4^1; cofactor 13 terms, degree 4
+E2: divisible by KC4^1; cofactor 31 terms, degree 7
+E3: divisible by KC4^1; cofactor 54 terms, degree 9
+D5: divisible by KC4^2; cofactor 153 terms, degree 13
+D6: divisible by KC4^2; cofactor 232 terms, degree 15
+D7: divisible by KC4^2; cofactor 353 terms, degree 17
+in the Lam chart, cofactors containing lGG: ['N4', 'N6', 'E2', 'E3', 'D5', 'D6', 'D7'] ; KC4: 0
+(a) cofactors, noTarget, unknowns ('gam', 'bet', 'omF', 'Lam', 'lGG'): UNIT (g1, 1 elements); sha 2b3cf5e5e8e9e0ee; 0.0 s; peak 0.04 GB
+(a) cofactors, targetKC4, unknowns ('gam', 'bet', 'omF', 'Lam', 'lGG'): UNIT (g1, 1 elements); sha 8acb2091c0418352; 0.0 s; peak 0.04 GB
+E1' degree in Lam: 1; coefficient of Lam: 65525
+KC4 in the Lam chart: 28672*gam^2*bet^2 + 256*gam^2 + 36866*gam*bet^3 + 2048*gam*bet*omF + 51201*gam*bet + 6144*bet^2*omF + 40961*bet^2 + 3072*omF + 65025*Lam + 59393
+== 65521
+N2: divisible by KC4^1; cofactor 16 terms, degree 5
+N4: divisible by KC4^1; cofactor 54 terms, degree 9
+N6: divisible by KC4^1; cofactor 151 terms, degree 13
+E1: divisible by KC4^1; cofactor 13 terms, degree 4
+E2: divisible by KC4^1; cofactor 31 terms, degree 7
+E3: divisible by KC4^1; cofactor 54 terms, degree 9
+D5: divisible by KC4^2; cofactor 153 terms, degree 13
+D6: divisible by KC4^2; cofactor 232 terms, degree 15
+D7: divisible by KC4^2; cofactor 353 terms, degree 17
+in the Lam chart, cofactors containing lGG: ['N4', 'N6', 'E2', 'E3', 'D5', 'D6', 'D7'] ; KC4: 0
+(a) cofactors, noTarget, unknowns ('gam', 'bet', 'omF', 'Lam', 'lGG'): UNIT (g1, 1 elements); sha 94ff335d6cc18a69; 0.0 s; peak 0.04 GB
+(a) cofactors, targetKC4, unknowns ('gam', 'bet', 'omF', 'Lam', 'lGG'): UNIT (g1, 1 elements); sha c65aabb387ebfed7; 0.0 s; peak 0.04 GB
+E1' degree in Lam: 1; coefficient of Lam: 42883
+KC4 in the Lam chart: 28665*gam^2*bet^2 + 4351*gam^2 + 36857*gam*bet^3 + 34808*gam*bet*omF + 18428*gam*bet + 38903*bet^2*omF + 40951*bet^2 + 52212*omF + 56819*Lam + 26618
