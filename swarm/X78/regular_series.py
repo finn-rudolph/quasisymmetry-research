@@ -21,7 +21,6 @@ class Model:
         self.zero=C.constant(0);self.one=C.constant(1)
         self.S=self.ser([])
         self.dp=self.ser([x*P])
-        self.dx=self.ser([-x*x,0,2*b*Y]) # overwritten below with t^1 term
         self.dx=self.ser([-x*x,2*b*Y,-b*b])
         self.dY=self.ser([P])
         self.params=dict.fromkeys(PARAMS,0)
@@ -114,6 +113,16 @@ class Model:
 def main():
     N=int(sys.argv[1]) if len(sys.argv)>1 else 3
     m=Model(N);r=m.normalize()
+    if N>=3:
+        c3=r["C3"]
+        assert not c3[0]
+        linear=c3[1]-2*m.b*m.Y
+        assert all(e[2]+e[3]>=2 for e,a in linear.terms())
+        assert all(e[2]+e[3]>=1 for e,a in c3[2].terms())
+        mixed=r["W30"][:4]
+        mixed[3]+=32*m.b**3
+        assert all(n+2*(e[2]+e[3])>=4 for n,f in enumerate(mixed) for e,a in f.terms())
+        print("C3/t forces v(Y)>=2 v(t); W30/t^3 then has residue -32 beta^3.",flush=True)
     # For Y,P=O(sqrt(t)), grade by t degree 2 and each small quadrupole degree 1.
     for name in ("C3","W30","W31","H40"):
         f=r[name]

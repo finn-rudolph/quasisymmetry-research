@@ -57,3 +57,5 @@ def top2(row):
 if __name__=='__main__':
     ww=top2('L4_W11')
     hh=top2('L4_H03')
+    assert s.expand(ww[x**4]+108*s.I*R*delta)==0
+    assert s.expand(hh[x**12]-9*R*delta)==0

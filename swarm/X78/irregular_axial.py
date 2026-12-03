@@ -66,13 +66,15 @@ def main():
     field,(c,w,sm,di)=exact_rows()
     pol=di-deriv(c,field)+(2*js+2*jx)*c
     mix=sm-fmpq(35,4)*w
-    eng=Axial((3,4))
+    eng=Axial((1,1))
     A,B=eng.solve(c,w)
     print("A0",A.get((0,0)),"B0",B.get((0,0)),flush=True)
     pp,mm=eng.eval([(pol,3),(mix,3)],A,B)
-    for tag,dic in (("P",pp),("M",mm)):
-        for ind in sorted(dic):
-            if sum(ind)<=3:print(tag,ind,dic[ind],flush=True)
+    assert (0,0) not in pp
+    hh=V["hF"]*V["omG"]
+    assert pp[(1,0)]==-8*s-6*hh and pp[(0,1)]==-720*s-480*hh
+    assert A[(0,0)]==-3*s-2*hh
+    print("P leading n and L coefficients",pp[(1,0)],pp[(0,1)],flush=True)
     print("EXIT 0")
 
 if __name__=="__main__":main()

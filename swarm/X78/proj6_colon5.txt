@@ -1,0 +1,19 @@
+L6_W13 scale weight 20 selected terms 845 velocity degree 7
+L6_W22 scale weight 20 selected terms 948 velocity degree 7
+L6_W31 scale weight 20 selected terms 845 velocity degree 7
+L6_H05 scale weight 23 selected terms 1462 velocity degree 8
+L6_H14 scale weight 23 selected terms 1450 velocity degree 8
+L6_H23 scale weight 23 selected terms 1664 velocity degree 8
+L6_H32 scale weight 23 selected terms 1664 velocity degree 8
+L6_H41 scale weight 23 selected terms 1450 velocity degree 8
+L6_H50 scale weight 23 selected terms 1462 velocity degree 8
+OK; script sha256 f6827ce34ac36efa; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 0.36 GB
+h colon order, scheme Hilbert polynomial then boundary Hilbert polynomial
+0 (4, 72) (4, 30)
+1 42 28
+2 14 8
+3 6 2
+4 4 2
+5 2 2
+6 0 0
+7 0 0

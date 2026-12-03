@@ -14,13 +14,17 @@ from triangular import eliminate
 
 
 class LogJets(Jets):
-    def __init__(self, order, speed):
+    def __init__(self, order, speed, affine_zero=False):
         self.n = order
         resonance = 2 // speed
         names = ["b", "xa", "L", "z0"]
+        if affine_zero:
+            names.append("zlin")
+        def degree(stem,i):
+            return 2*i+(stem=="z") if affine_zero else i//resonance
         for i in range(1, order + 1):
             for stem in ("v", "z"):
-                names.extend(f"{stem}{i}{d}" for d in range(i // resonance + 1))
+                names.extend(f"{stem}{i}{d}" for d in range(degree(stem,i)+1))
         names.extend(sorted(PARAMS))
         self.ring = ring = fmpq_mpoly_ctx.get(tuple(names))
         self.vars = gen = dict(zip(names, ring.gens()))
@@ -30,9 +34,12 @@ class LogJets(Jets):
         def deriv(p):
             return p.derivative(log_idx)
         def coeff(stem, i):
-            return sum((gen[f"{stem}{i}{d}"]*L**d for d in range(i // resonance + 1)), zero)
+            return sum((gen[f"{stem}{i}{d}"]*L**d for d in range(degree(stem,i)+1)), zero)
         v = [ring.constant(speed)] + [coeff("v", i) for i in range(1, order+1)]
         z = [b*gen["z0"]] + [b*coeff("z", i) for i in range(1, order+1)]
+        if affine_zero:
+            assert speed==2
+            z[0]+=b*gen["zlin"]*L
         x = [one]
         for i in range(1, order + 1):
             source = b*z[i-1] + sum(
@@ -46,9 +53,9 @@ class LogJets(Jets):
                     term = deriv(term)*fmpq(speed,pivot)
                     val += term
             else:
-                assert not deriv(source)
-                self.log_force = source
-                val = gen["xa"] - source*L/speed
+                assert not deriv(deriv(source))
+                val = gen["xa"] - (source*L-deriv(source)*L**2/2)/speed
+                self.log_force = gen["zlin"] if affine_zero else source
             assert pivot*val - speed*deriv(val) == source
             x.append(val)
         env = self.env = {"x": x, **{k:[gen[k]] for k in PARAMS}}
@@ -80,8 +87,9 @@ def main():
     parser.add_argument("--rows",nargs="+",default=("C3","L4_W11","W30","W31","H30","H31","H40","H41"))
     parser.add_argument("--time",type=int,default=90)
     parser.add_argument("--char",type=int,default=0)
+    parser.add_argument("--affine-zero",action="store_true")
     args = parser.parse_args()
-    jets = LogJets(args.order,args.speed)
+    jets = LogJets(args.order,args.speed,args.affine_zero)
     if not hasattr(jets,"log_force"):
         raise SystemExit("reach the resonance before testing the log-force branch")
     eq=[]

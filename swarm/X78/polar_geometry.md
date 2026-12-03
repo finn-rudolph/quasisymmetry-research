@@ -40,6 +40,8 @@ A separate consequence concerns a smooth compact polar leaf with finite holonomy
 
 ## An additive or multiplicative parameter on a regular elliptic polar curve
 
+The argument below records the intermediate obstruction from the residue differential. The [Taylor-flow proof](bounded_speed_divisor.md) subsequently excluded the complete stationary-\(X\) case without restrictions on this differential.
+
 **Proposition.** Let \(\dim S=2\), \(h=h_F\ne0\), suppose \(c,d\) are bounded at the generic point of \(H\), and suppose \(D\) preserves its valuation ring and maximal ideal. Then the nonzero differential \(\alpha_H\) is one of
 \[
  dF,\qquad \gamma\,dF/F

@@ -1,0 +1,2 @@
+Checked half-order cases {'at 3/4': 1, 'below 3/4': 20, 'above 3/4': 20}
+EXIT 0

@@ -1,0 +1,5 @@
+L5_W12 5 -16*I*c*d*t*(10*G**2*u + 14*G**2*v - 7*G*j*u + 5*G*j*v - 3*G*u**3 - 25*G*u**2*v - 35*G*u*v**2 - 9*G*v**3 - 3*j**2*u - 9*j**2*v + 3*j*u**3 + 9*j*u**2*v - 3*j*u*v**2 - 9*j*v**3 + 3*u**4*v + 15*u**3*v**2 + 21*u**2*v**3 + 9*u*v**4)
+L5_W21 5 16*I*c*d*(14*G**2*u + 10*G**2*v - 5*G*j*u + 7*G*j*v - 9*G*u**3 - 35*G*u**2*v - 25*G*u*v**2 - 3*G*v**3 - 9*j**2*u - 3*j**2*v + 9*j*u**3 + 3*j*u**2*v - 9*j*u*v**2 - 3*j*v**3 + 9*u**4*v + 21*u**3*v**2 + 15*u**2*v**3 + 3*u*v**4)
+L4_H03 4 8*c*d*t**2*(G**2 - G*u**2 - 3*G*u*v - G*v**2 - j**2 + j*u**2 - j*v**2 + u**3*v + 2*u**2*v**2 + u*v**3)/3
+translation parameter L, coefficient basis [Poly(B**2 - C**2*A + A, B, C, A, domain='ZZ'), Poly(B*C, B, C, A, domain='ZZ'), Poly(C**3 - C, B, C, A, domain='ZZ')]
+EXIT 0

@@ -1,0 +1,11 @@
+e 3 directions / profile tests 2
+e 4 directions / profile tests 5
+e 5 directions / profile tests 10
+e 6 directions / profile tests 14
+e 7 directions / profile tests 24
+e 8 directions / profile tests 28
+e 9 directions / profile tests 42
+e 10 directions / profile tests 46
+e 11 directions / profile tests 70
+e 12 directions / profile tests 64
+exact first coefficients 305 EXIT 0

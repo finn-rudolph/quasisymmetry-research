@@ -1,0 +1,5 @@
+First determinant (1/393216, [(6*d + x, 2), (4*c + 10*d + x, 2)]) next tangent pivot (1/2473901162496, [(6*d + x, 4), (4*c + 10*d + x, 5)])
+H40 quadratic c coefficient 10368*d^2 + 18688*d*x - 3072*x^2*omF + 16000*x^2 - 6144*x*hF*omG + 15040*hF - 3072*hFF
+H41 quadratic c coefficient 1152*d^2 - 1344*d*x + 256*x^2*omF - 1280*x^2 + 512*x*hF*omG - 1280*hF + 256*hFF
+H42 quadratic c coefficient 3456*d^2 + 3456*d*x - 512*x^2*omF + 2688*x^2 - 1024*x*hF*omG + 2496*hF - 512*hFF
+The two coefficient identities force x=-18d/5 and h_F=1818d²/25, impossible for variable d.

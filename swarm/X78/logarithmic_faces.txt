@@ -1,0 +1,11 @@
+Eliminating z, C3 has joint maximum -T^(-6) x^6/4 over bounded ell-jets.
+C3 interior layer (-2, 2) critical layers [(-2, 2), (0, 3)]
+L4_W11 interior layer (0, 3) critical layers [(0, 3), (2, 4)]
+W30 interior layer (1, 5) critical layers [(1, 5), (3, 6)]
+W31 interior layer (1, 4) critical layers [(1, 4), (3, 5)]
+0<w<1 trace at L=2X is X z1-z2. Mixed sum minus 35/4 trace is -z0*(-3*l0 + 4*x0)*(-l0 + 2*x0)
+Exceptional C3 when speed pivot vanishes (6265*X**4 - 2168*X**2*h + 976*h**2)/(6760*X**2)
+1<w<2 mixed sum -2*(13230*X**8 - 19775*X**6*h + 12712*X**4*h**2 - 1844*X**2*h**3 + 672*h**4)/(169*X**2*(-7*X**2 + 4*h)**2)
+w=2 h 1 gcd of mixed resultants X**2
+w=2 h 0 gcd of mixed resultants X**20
+EXIT 0

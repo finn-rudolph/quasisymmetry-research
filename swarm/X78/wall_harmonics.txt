@@ -1,0 +1,9 @@
+C3 nominal 6 sizes [0, 0, 16, 4, 15]
+L4_W11 nominal 5 sizes [0, 0, 17, 16, 39]
+W30 nominal 6 sizes [0, 0, 28, 53, 114]
+W31 nominal 6 sizes [0, 0, 0, 62, 56]
+H30 nominal 5 sizes [0, 0, 45, 15, 99]
+H31 nominal 5 sizes [0, 0, 0, 57, 33]
+H40 nominal 6 sizes [0, 0, 115, 53, 291]
+H41 nominal 6 sizes [0, 0, 0, 144, 137]
+EXIT 0

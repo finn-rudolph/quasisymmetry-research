@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from qslib import singular
 import sympy as s
 
-rows=['L4_W11','L4_H03','L4_H30','L5_W12','L5_W21','L5_H04','L5_H40']
+rows=['L4_W11','L4_H03','L4_H30','L5_W12','L5_W21']
 polys=[]
 for k in rows:
     top,group=face(k)
@@ -22,3 +22,4 @@ src+='if(G[1]==1){ideal U=1; matrix L=lift(I,U); matrix Z=matrix(I)*L-matrix(U);
 rt=singular.run(src,timeout=200,max_rss_gb=2)
 print(rt.summary(),rt.values,rt.error_lines,flush=True)
 if not rt.ok:raise SystemExit(3)
+assert rt.values=={'basis':'1','identity_error':'0'},rt.values

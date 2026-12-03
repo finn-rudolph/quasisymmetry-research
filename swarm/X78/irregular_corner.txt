@@ -1,0 +1,11 @@
+P 0 k 5 red 0 general 0 H=0 0
+P 1 k 1 red 2*X**3*(32640*H*X**4 + 365*H*X**2 - 2*H + 48960*X**4*s + 1008*X**2*s)/(151*X**2 + 2) general 0 H=0 0
+P 2 k 1 red -2*X**4*(704640*H*X**4 + 9005*H*X**2 - 26*H + 1056960*X**4*s + 21024*X**2*s)/(151*X**2 + 2) general -10*H*X**4*(728*X**2 + 11)/(340*X**2 + 7) H=0 -268569*s/20880250
+P 3 k 1 red 2*X**5*(13559040*H*X**4 + 183475*H*X**2 - 334*H + 20338560*X**4*s + 394416*X**2*s)/(151*X**2 + 2) general 20*H*X**5*(10822*X**2 + 157)/(340*X**2 + 7) H=0 8862777*X*s/20880250
+P 4 k 1 red -2*X**6*(268519680*H*X**4 + 3740995*H*X**2 - 4726*H + 402779520*X**4*s + 7660224*X**2*s)/(151*X**2 + 2) general -10*H*X**6*(522284*X**2 + 7331)/(340*X**2 + 7) H=0 806512707*s/3549642500
+M 0 k 3 red 4*X**3*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 general 4*X**3*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 H=0 -7*X*b*mGGG/85
+M 1 k 1 red -24*X**4*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 general -24*X**4*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 H=0 -147*b*mGGG/14450
+M 2 k 1 red 192*X**5*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 general 192*X**5*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 H=0 588*X*b*mGGG/7225
+M 3 k 1 red -1920*X**6*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 general -1920*X**6*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 H=0 2058*b*mGGG/122825
+M 4 k 1 red 23040*X**7*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 general 23040*X**7*b*(H**3 + 3*H*hF**2*lGG + hF**3*mGGG)/hF**3 H=0 -24696*X*b*mGGG/122825
+EXIT 0

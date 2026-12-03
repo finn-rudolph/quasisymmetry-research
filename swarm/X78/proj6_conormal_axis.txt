@@ -1,0 +1,10 @@
+L5_W12 unit I*c*d*t terms 44
+L5_W21 unit I*c*d terms 44
+L5_H04 unit c*d*t**3 terms 75
+L5_H13 unit c*d*t**2 terms 75
+L5_H22 unit c*d*t terms 39
+L5_H31 unit c*d terms 75
+L5_H40 unit c*d/t terms 75
+point 0 precision 6 omega_F None order 2
+pivot ('Xi', 0) ('Xi', 1) two-minor order 2 three-minor orders {('Xi', 0): 7, ('Xi', 1): 7, ('Xi', 2): 4, ('L5_W12', 0): 4, ('L5_W12', 1): 4, ('L5_W12', 2): 4, ('L5_W21', 0): 4, ('L5_W21', 1): 4, ('L5_W21', 2): 4, ('L5_H04', 0): 4, ('L5_H04', 1): 4, ('L5_H04', 2): 4, ('L5_H13', 0): 4, ('L5_H13', 1): 4, ('L5_H13', 2): 4, ('L5_H22', 0): 5, ('L5_H22', 1): 5, ('L5_H22', 2): 5, ('L5_H31', 0): 4, ('L5_H31', 1): 4, ('L5_H31', 2): 4, ('L5_H40', 0): 4, ('L5_H40', 1): 4, ('L5_H40', 2): 4}
+guaranteed conormal h-image length in original eta coordinates 2

@@ -1,21 +1,3 @@
 A0 -3*s - 2*hF*omG B0 2*z + 2*b*lGG + 2*b*omG^2
-P (0, 1) -720*s - 480*hF*omG
-P (0, 2) 182106*s^2 + 223416*s*hF*omG - 1944*y*z - 2352*y*b*lGG - 2352*y*b*omG^2 - 302*z^2 + 1544*z*b*lGG + 1544*z*b*omG^2 - 864*b^2*lGG^2 - 1728*b^2*lGG*omG^2 - 864*b^2*omG^4 + 68008*hF^2*omG^2
-P (0, 3) -40631760*s^3 - 67374960*s^2*hF*omG - 1525680*s*y^2 + 2207928*s*y*z + 761136*s*y*b*lGG + 761136*s*y*b*omG^2 - 15864*s*z^2 - 476368*s*z*b*lGG - 476368*s*z*b*omG^2 + 169920*s*b^2*lGG^2 + 339840*s*b^2*lGG*omG^2 + 169920*s*b^2*omG^4 - 36572416*s*hF^2*omG^2 - 1017120*y^2*hF*omG + 1418960*y*z*hF*omG + 379616*y*b*hF*lGG*omG + 379616*y*b*hF*omG^3 - 16784*z^2*hF*omG - 239872*z*b*hF*lGG*omG - 239872*z*b*hF*omG^3 + 75776*b^2*hF*lGG^2*omG + 151552*b^2*hF*lGG*omG^3 + 75776*b^2*hF*omG^5 - 6476224*hF^3*omG^3
-P (1, 0) -8*s - 6*hF*omG
-P (1, 1) 824*s^2 + 836*s*hF*omG - 8*y^2 - 16*y*z - 52*y*b*lGG - 52*y*b*omG^2 - 4*z^2 + 32*z*b*lGG + 32*z*b*omG^2 + 192*hF^2*omG^2 + 910*hF - 182*hFF
-P (1, 2) -336960*s^3 - 421600*s^2*hF*omG - 3984*s*y^2 + 7968*s*y*z + 11024*s*y*b*lGG + 11024*s*y*b*omG^2 - 72*s*z^2 - 1536*s*z*b*lGG - 1536*s*z*b*omG^2 - 154432*s*hF^2*omG^2 - 460800*s*hF + 92160*s*hFF - 5728*y^2*hF*omG + 7056*y*z*hF*omG + 1856*y*b*hF*lGG*omG + 1856*y*b*hF*omG^3 - 3552*y*b*lFG - 10992*y*b*omG - 448*z^2*hF*omG + 2320*z*b*lFG + 6264*z*b*omG - 3072*b^2*lFG*lGG - 3072*b^2*lFG*omG^2 - 7616*b^2*lGG*omG - 7616*b^2*omG^3 - 15104*hF^3*omG^3 - 283840*hF^2*omG + 56768*hF*hFF*omG
-P (2, 0) -10*s^2 - 4*s*hF*omG + 10*hF - 2*hFF
-P (2, 1) -892*s^3 - 988*s^2*hF*omG + 124*s*y^2 - 64*s*y*z + 80*s*y*b*lGG + 80*s*y*b*omG^2 - 8*s*z^2 - 256*s*hF^2*omG^2 - 1278*s*hF + 360*s*hFF + 12*y^2*hF*omG + 16*y*z*hF*omG - 88*y*b*lFG - 240*y*b*omG + 64*z*b*lFG + 166*z*b*omG - 24*b^2*lGG*omG - 4*b^2*mGGG - 16*b^2*omG^3 - 532*hF^2*omG + 176*hF*hFF*omG
-P (3, 0) 8*s^3 + 12*s*hF - 2*s*hFF + 2*hF^2*omG
-M (0, 0) 12*b*lGG*omG + 4*b*mGGG + 4*b*omG^3
-M (0, 1) 44*b*lGG + 44*b*omG^2
-M (0, 2) 18660*s*y - 9600*s*z - 1816*s*b*lGG - 1816*s*b*omG^2 + 12440*y*hF*omG - 6400*z*hF*omG - 592*b*hF*lGG*omG - 592*b*hF*omG^3
-M (0, 3) -7178808*s^2*y + 2871312*s^2*z + 27344*s^2*b*lGG + 27344*s^2*b*omG^2 - 8058032*s*y*hF*omG + 3232768*s*z*hF*omG - 41568*s*b*hF*lGG*omG - 41568*s*b*hF*omG^3 + 49824*y^2*z + 79328*y^2*b*lGG + 79328*y^2*b*omG^2 - 17176*y*z^2 - 83152*y*z*b*lGG - 83152*y*z*b*omG^2 + 16096*y*b^2*lGG^2 + 32192*y*b^2*lGG*omG^2 + 16096*y*b^2*omG^4 - 2181440*y*hF^2*omG^2 - 4400*z^3 + 19120*z^2*b*lGG + 19120*z^2*b*omG^2 - 9664*z*b^2*lGG^2 - 19328*z*b^2*lGG*omG^2 - 9664*z*b^2*omG^4 + 879040*z*hF^2*omG^2 + 768*b^3*lGG^3 + 2304*b^3*lGG^2*omG^2 + 2304*b^3*lGG*omG^4 + 768*b^3*omG^6 - 24384*b*hF^2*lGG*omG^2 - 24384*b*hF^2*omG^4
-M (1, 0) 24*b*lFG*omG + 52*b*lGG + 12*b*mFGG + 52*b*omG^2
-M (1, 1) 404*s*y - 132*s*z + 236*s*b*lGG + 236*s*b*omG^2 + 280*y*hF*omG - 92*z*hF*omG + 104*b*hF*lGG*omG + 104*b*hF*omG^3 + 52*b*lFG + 104*b*omG
-M (1, 2) -7548*s^2*y + 4588*s^2*z - 10784*s^2*b*lGG - 10784*s^2*b*omG^2 - 24464*s*y*hF*omG + 8624*s*z*hF*omG - 8688*s*b*hF*lGG*omG - 8688*s*b*hF*omG^3 - 1328*s*b*lFG + 1208*s*b*omG + 284*y^3 + 548*y^2*z + 1240*y^2*b*lGG + 1240*y^2*b*omG^2 + 224*y*z^2 - 1128*y*z*b*lGG - 1128*y*z*b*omG^2 + 480*y*b^2*lGG^2 + 960*y*b^2*lGG*omG^2 + 480*y*b^2*omG^4 - 12576*y*hF^2*omG^2 - 23680*y*hF + 4736*y*hFF - 176*z^3 + 432*z^2*b*lGG + 432*z^2*b*omG^2 + 3584*z*hF^2*omG^2 + 12220*z*hF - 2444*z*hFF - 1728*b*hF^2*lGG*omG^2 - 1728*b*hF^2*omG^4 - 128*b*hF*lFG*omG + 1800*b*hF*lGG + 4120*b*hF*omG^2 - 360*b*hFF*lGG - 360*b*hFF*omG^2
-M (2, 0) 8*s*y - 12*s*b*lGG - 12*s*b*omG^2 + 12*b*lFF*omG + 68*b*lFG + 12*b*mFFG + 112*b*omG
-M (2, 1) -192*s^2*y - 368*s^2*z - 4*s^2*b*lGG - 4*s^2*b*omG^2 + 88*s*y*hF*omG - 240*s*z*hF*omG - 96*s*b*hF*lGG*omG - 96*s*b*hF*omG^3 + 424*s*b*lFG + 916*s*b*omG + 8*y^3 - 8*y^2*z + 12*y^2*b*lGG + 12*y^2*b*omG^2 - 48*y*z*b*lGG - 48*y*z*b*omG^2 + 128*y*hF^2*omG^2 - 560*y*hF + 112*y*hFF + 200*z*hF - 40*z*hFF + 208*b*hF*lFG*omG - 302*b*hF*lGG + 138*b*hF*omG^2 + 52*b*hFF*lGG + 52*b*hFF*omG^2 + 12*b*lFF + 48*b
-M (3, 0) -24*s^2*y - 12*s*b*lFG - 24*s*b*omG + 16*b*lFF + 4*b*mFFF + 32*b
+P leading n and L coefficients -8*s - 6*hF*omG -720*s - 480*hF*omG
 EXIT 0
