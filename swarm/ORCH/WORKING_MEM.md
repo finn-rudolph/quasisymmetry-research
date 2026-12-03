@@ -17,7 +17,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   C53t/C61t later: a late referee (the expected survivors are in result.md, "Unfinished runs").
 - **Brief writers** (Opus, from about 08:00, 3 GB each): X75 (cores 0-3): (R5) non-constant curvature, lane on Astra max
   effort (codex_lane.sh with CODEX_EFFORT=ultra, the user's choice), 4 h; M136 (cores 8-11): the (R5_sigma) census
-  with the level-5 filter, Opus xhigh, 4 h. Read their briefs critically, show the user; launch on the user's go.
+  with the level-5 filter, Opus xhigh, 4 h. Read their briefs critically, show the user; launch per ORCH.md step 3 (no go needed unless I disagree with a verdict).
 - **C53t, C61t reruns** (24 h each, submitted 3 Dec 07:50): 31463542 (C53t, 13 slices left), 31463544/46/48 (C61t
   slices 0-31, 32-63, 96-127). Expected C53t exactly 2 helical, C61t 0. Answers into M132's INBOX and OUT rows.
 - **Watcher:** a background task of this session; restart it after every exit:
