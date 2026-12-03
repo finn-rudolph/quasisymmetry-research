@@ -1,0 +1,22 @@
+[U] rows 4.4s {'C3': 239, 'L4_W11': 811, 'P': 7197, 'N': 6739, 'L4_H03': 4852, 'L5_H04': 38182}
+[U] triangle 0: 2 cells, 5 edges, 4 vertices
+== cell ['(Fraction(0, 1), Fraction(0, 1))', 'None']
+   XL: C3: -1/4 | L4_W11: 1/2 | P: -1/2 | N: -5/4 | L4_H03: -1/96 | L5_H04: -3/256
+   verdict: XL: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(0, 1), Fraction(0, 1))', 'None']
+   XL: C3: -m**2*(d + m + 1)*(3*d + 2*m + 1) | L4_W11: 2*m**3*(d + m + 1)*(3*d + 2*m + 1) | P: -m**5*(42*d**2 + 71*d*m + 51*d + 29*m**2 + 39*m + 12)/2 | N: m**4*(d + m + 1)*(3*d + 2*m + 1)*(20*d + 14*m + 15) | L4_H03: m**4*(40*d**2 + 72*d*m + 57*d + 32*m**2 + 50*m + 20)/24 | L5_H04: -m**6*(438*d**2 + 818*d*m + 647*d + 380*m**2 + 600*m + 241)/384
+   verdict: XL: EXCLUDED by C3+L4_W11+P
+== edge (Fraction(0, 1), Fraction(0, 1)) -> None: d = m
+   XL: C3: -(L*m + X)**2*(40*L**2*m**2 + 28*L**2*m + 4*L**2 + 23*L*X*m + 11*L*X + X**2)/4 | L4_W11: (L*m + X)**3*(40*L**2*m**2 + 28*L**2*m + 4*L**2 - 8*L*X*m - 2*L*X + X**2)/2 | P: -(L*m + X)**5*(142*L**2*m**2 + 90*L**2*m + 12*L**2 - 15*L*X*m - 3*L*X + X**2)/2 | N: (L*m + X)**4*(2720*L**3*m**3 + 3104*L**3*m**2 + 1112*L**3*m + 120*L**3 - 1476*L**2*X*m**2 - 994*L**2*X*m - 146*L**2*X + 183*L*X**2*m + 57*L*X**2 - 10*X**3)/8 | L4_H03: (L*m + X)**4*(576*L**2*m**2 + 428*L**2*m + 80*L**2 + 154*L*X*m + 62*L*X - X**2)/96 | L5_H04: -(L*m + X)**6*(3272*L**2*m**2 + 2494*L**2*m + 482*L**2 + 505*L*X*m + 181*L*X + 9*X**2)/768
+   verdict: XL: SURVIVES [{'family': ('m',), 'GB': [L*X*inv - 1, L**2*m**3 + 3*L*X*m**2 + X**4*inv + 3*X**2*m, (2*m + 1)*(9*m + 4)*(L*m**2 + X**3*inv + 2*X*m)/18, -(L*m + X)**2*(-4*L + 18*X*m + 17*X)/4, (2*m + 1)*(9*m + 4)*(L*m + X)**2/18]}]
+== edge (Fraction(0, 1), Fraction(0, 1)) -> None: d = 0
+   XL: C3: -1/4 | L4_W11: 1/2 | P: -1/2 | N: -5/4 | L4_H03: -1/96 | L5_H04: -3/256
+   verdict: XL: EXCLUDED by C3+L4_W11
+[U] triangle 1: 1 cells, 3 edges, 3 vertices
+== cell ['(Fraction(0, 1), Fraction(0, 1))', 'None']
+   XL: C3: -1/4 | L4_W11: 1/2 | P: -1/2 | N: -5/4 | L4_H03: -1/96 | L5_H04: -3/256
+   verdict: XL: EXCLUDED by C3+L4_W11
+== edge (Fraction(0, 1), Fraction(0, 1)) -> None: d = 0
+   XL: C3: -1/4 | L4_W11: 1/2 | P: -1/2 | N: -5/4 | L4_H03: -1/96 | L5_H04: -3/256
+   verdict: XL: EXCLUDED by C3+L4_W11
+total 5.2s
