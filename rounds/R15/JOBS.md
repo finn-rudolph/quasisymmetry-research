@@ -62,3 +62,4 @@ report).
 | 12-03 12:55 | M138/HLINE57 | REQ | - | priority 1: msolve -e 14 on the h0=0 core's line x(5,7) (16c, 128G, 12h): line degree, lower bound for D_H (swarm/M138/cluster/README.md) |
 | 12-03 12:55 | M138/HLINE23 | REQ | - | priority 1: the same on the line x(2,-3) (16c, 128G, 12h) (swarm/M138/cluster/README.md) |
 | 12-03 12:55 | M138/AFFW | REQ | - | priority 2: msolve -e 5 on the plane's generic affine line W (16c, 128G, 12h): D_W >= 37 => no-go by a second engine (swarm/M138/cluster/README.md) |
+| 12-03 12:55 | M138/PLANE37 | REQ | - | priority 2: dense probe of the plane at D=37 (32c, 256G, 12h); cancel if PLANE36 finds forms (swarm/M138/cluster/README.md) |
