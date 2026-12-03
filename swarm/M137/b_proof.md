@@ -10,7 +10,9 @@ Let a level-five solution with w_0 ≠ 0 and h_F = 0 have a place over k = ∞ o
 Normalize β = 1. Let r > 0 be the decay order of (x, ℓ) in 1/k, X = lim k^r x, L = lim k^r ℓ, V = X(X − rL),
 and let q be the order of z = k(Dx + x²) when z ≢ 0. Then:
 
-1. h_FF = h_FFF = h_FFFF = 0 at every surviving place (also at the corner, where C3's face is −h_FF).
+1. h_FF = h_FFF = h_FFFF = 0 at every surviving place. At the corner too: there C3's face is −h_FF, H03's is
+   (3L²X²h_FF − 24LX³h_FF + 48X⁴h_FF − 144h_FF − 32h_FFF)/192 and H04's is −(… h_FF terms + 9216h_FFF +
+   1024h_FFFF)/24576, all with correction-free top groups (`b_cert.txt`, corner block).
 2. The place is one of:
    - **the corner** r = 1/4, q = 1/2 (V = Z ≠ 0);
    - **r = 1/2**, with V = 0, X = L/2 ≠ 0 (so ℓ ~ 2x), ω_F = 4, and q < 0 or z ≡ 0 (so iτ → 0);

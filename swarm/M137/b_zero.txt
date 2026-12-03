@@ -1,4 +1,4 @@
-stage 1: 50 cut points; 0.3s
+stage 1: 50 cut points; 0.4s
 == interval (Fraction(0, 1), Fraction(1, 8)): X=0: EXCLUDED by N; X=rL: EXCLUDED by N
 == point 1/8: X=0: EXCLUDED by N; X=rL: EXCLUDED by N
 == interval (Fraction(1, 8), Fraction(1, 7)): X=0: EXCLUDED by N; X=rL: EXCLUDED by N
@@ -100,7 +100,7 @@ stage 1: 50 cut points; 0.3s
 == interval (Fraction(10, 1), Fraction(11, 1)): X=0: stage 2 ; X=rL: stage 2 
 == point 11: X=0: stage 2 ; X=rL: stage 2 
 == interval (Fraction(11, 1), None): X=0: stage 2 ; X=rL: stage 2 
-stage 2: 44 cut points; 2.9s
+stage 2: 44 cut points; 3.9s
 == interval (Fraction(1, 4), Fraction(2, 7)): X=0: EXCLUDED by N; X=rL: EXCLUDED by N
 == point 2/7: X=0: EXCLUDED by N; X=rL: EXCLUDED by N
 == interval (Fraction(2, 7), Fraction(1, 3)): X=0: EXCLUDED by N; X=rL: EXCLUDED by N
@@ -191,4 +191,4 @@ stage 2: 44 cut points; 2.9s
 == point 10: X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 == interval (Fraction(10, 1), None): X=0: EXCLUDED by C3+L4_H03; X=rL: EXCLUDED by C3+L4_H03
 stage-1 tops checked exactly on 176 stage-2 strata
-total 4.5s
+total 5.8s

@@ -305,6 +305,9 @@ def main():
             desc = describe(kind, geom) + (" [LINE q=1-2r]" if line else " [interior]")
             if not stage2 and kind == "vertex" and to_rq(geom) == (F(1, 4), F(1, 2)):
                 print(f"== {desc}: the corner r = 1/4, q = 1/2 (excluded elsewhere, ACCEPTED)", flush=True)
+                for n in ROWS:  # faces only, with Z = V = X (X - L/4); not decided here
+                    fz = sp.factor(sp.expand(faces[n].subs(psub).subs(Z, X * (X - L / 4))))
+                    print(f"   face {n}: {fz}   (corrections in the top groups: {corr[n]})", flush=True)
                 summary.append((1, desc, "corner"))
                 continue
             pts = [geom] if kind == "vertex" else list(geom)

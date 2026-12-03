@@ -22,6 +22,8 @@ def solve3(Mt, v):
 
 
 class Family:
+    sign_a = 1  # -1: dominance by the largest order in rho = 1/k (places over k = 0)
+
     def __init__(self, name, E, rows, S, e1, e2, syms, triangles, branches, subsets, domain):
         """branches(point_info) -> list of (bname, subs, guards); point_info has 'e' (sympy params subs),
         'kind'; domain(e1v, e2v) -> True if the exact rational exponent point is a place of the family."""
@@ -37,7 +39,7 @@ class Family:
 
             def hom(key, Gs=Gs):
                 a, b1, b2 = key
-                lin = [F(a, 2) * g[2] + b1 * g[0] + b2 * g[1] for g in Gs]  # value at each generator
+                lin = [self.sign_a * F(a, 2) * g[2] + b1 * g[0] + b2 * g[1] for g in Gs]  # at each generator
                 # point (u, v) = lam1 G1 + lam2 G2 + (1 - lam1 - lam2) G0
                 return (lin[1], lin[2], lin[0])
 

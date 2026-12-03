@@ -1,4 +1,4 @@
-[U] rows 4.7s {'C3': 239, 'L4_W11': 811, 'P': 7197, 'N': 6739, 'L4_H03': 4852, 'L5_H04': 38182}
+[U] rows 5.9s {'C3': 239, 'L4_W11': 811, 'P': 7197, 'N': 6739, 'L4_H03': 4852, 'L5_H04': 38182}
 [U] triangle 0: 2 cells, 5 edges, 4 vertices
 == cell ['(Fraction(0, 1), Fraction(0, 1))', 'None']
    XL: C3: -1 | L4_W11: 1 | P: -1 | N: -5 | L4_H03: -1 | L5_H04: -3
@@ -20,4 +20,4 @@
 == edge (Fraction(0, 1), Fraction(0, 1)) -> None: d = 0
    XL: C3: -1 | L4_W11: 1 | P: -1 | N: -5 | L4_H03: -1 | L5_H04: -3
    verdict: XL: EXCLUDED by C3+L4_W11
-total 5.6s
+total 7.3s

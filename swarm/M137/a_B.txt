@@ -1,4 +1,4 @@
-[B] rows 0.9s {'C3': 80, 'L4_W11': 254, 'P': 2069, 'N': 1933, 'L4_H03': 1511, 'L5_H04': 11176}
+[B] rows 1.1s {'C3': 80, 'L4_W11': 254, 'P': 2069, 'N': 1933, 'L4_H03': 1511, 'L5_H04': 11176}
 [B] triangle 0: 7 cells, 15 edges, 9 vertices
 == cell ['(Fraction(0, 1), Fraction(0, 1))', 'None']
    hF=X^2: C3: -2*X**3*omG - X**2*omF + 6*X**2 - hFF | L4_W11: 4*(X**2*lGG + X**2*omG**2 + 2*X*lFG + 2*X*omF*omG - 4*X*omG + lFF + omF**2 - 6*omF + 12) | P: 12*X**3*lGG*omG + 4*X**3*mGGG + 4*X**3*omG**3 + 24*X**2*lFG*omG + 12*X**2*lGG*omF + 27*X**2*lGG + 12*X**2*mFGG + 12*X**2*omF*omG**2 + 27*X**2*omG**2 + 12*X*lFF*omG + 24*X*lFG*omF + 30*X*lFG + 12*X*mFFG + 12*X*omF**2*omG + 30*X*omF*omG - 84*X*omG + 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228 | N: -4*X**3 | L4_H03: -6*X**4*lGG - 6*X**4*omG**2 - 16*X**3*lFG - 2*X**3*omF*omG - 30*X**3*omG - 6*X**2*lFF - 21*X**2*omF + 78*X**2 - 6*X*hFF*omG - 9*hFF - 2*hFFF | L5_H04: -48*X**5*lGG*omG - 16*X**5*mGGG - 16*X**5*omG**3 - 104*X**4*lFG*omG - 12*X**4*lGG*omF - 204*X**4*lGG - 60*X**4*mFGG - 4*X**4*omF*omG**2 - 204*X**4*omG**2 - 16*X**3*lFF*omG - 16*X**3*lFG*omF - 480*X**3*lFG - 80*X**3*mFFG - 84*X**3*omF*omG - 366*X**3*omG - 24*X**2*hFF*lGG - 24*X**2*hFF*omG**2 - 204*X**2*lFF - 24*X**2*mFFF - 339*X**2*omF + 882*X**2 - 48*X*hFF*lFG - 156*X*hFF*omG - 16*X*hFFF*omG - 75*hFF - 36*hFFF - 4*hFFFF
@@ -226,4 +226,4 @@
 == vertex (d,q)=(4,-11)
    free: C3: 44 | L4_W11: 2593 | P: -883977 | N: -146736 | L4_H03: -3717 | L5_H04: 12167349
    verdict: free: EXCLUDED by C3+L4_W11
-total 7.6s
+total 10.1s

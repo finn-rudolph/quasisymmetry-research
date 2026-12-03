@@ -9,4 +9,4 @@
 == edge None -> (Fraction(1, 1), Fraction(1, 1)): m = 1
    L=-X/m: C3: 1 - omF | L4_W11: 45 | P: -972 | N: -1728 | L4_H03: 72*X*omF - 99*X - 4*lFG - 2*omF*omG | L5_H04: -2448*X**2*omF + 3366*X**2 + 144*X*lFG + 72*X*omF*omG - 2*lFG*omG - 3*lGG*omF - 3*mFGG - omF*omG**2
    verdict: L=-X/m: EXCLUDED by C3+L4_W11
-total 0.3s
+total 0.4s

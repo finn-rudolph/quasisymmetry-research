@@ -1,0 +1,6 @@
+[CB4u0] rows 0.1s {'C3': 18, 'L4_W11': 58, 'P': 416, 'N': 397, 'L4_H03': 157, 'L5_H04': 952}
+[CB4u0] triangle 0: 1 cells, 3 edges, 3 vertices
+== cell ['(Fraction(1, 1), Fraction(1, 1))', 'None']
+   b bdd: C3: -d | L4_W11: -2*(d**2 + d - 1) | P: 2*(6*d**4 - 7*d**3 - d**2 + 8*d - 1) | N: -2*(6*d**4 - 7*d**3 - 7*d**2 + 6*d - 1) | L4_H03: -d*(3*d + 1) | L5_H04: (4*d + 1)*(5*d + 2)*(2*d**2 - d + 1)
+   verdict: b bdd: EXCLUDED by C3+L4_W11
+total 0.2s

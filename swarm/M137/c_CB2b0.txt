@@ -1,0 +1,18 @@
+[CB2b0] rows 0.2s {'C3': 18, 'L4_W11': 60, 'P': 449, 'N': 443, 'L4_H03': 206, 'L5_H04': 1362}
+[CB2b0] triangle 0: 3 cells, 7 edges, 5 vertices
+== cell ['(Fraction(2, 1), Fraction(2, 1))', 'None']
+   A=1: C3: -d | L4_W11: 2*(d**2 + d - 1) | P: -2*(6*d**4 - 7*d**3 - d**2 + 8*d - 1) | N: -2*(6*d**4 - 7*d**3 - 7*d**2 + 6*d - 1) | L4_H03: 6*d**3 - 7*d**2 - 5*d - 2 | L5_H04: -(d - 1)*(120*d**4 - 82*d**3 - 51*d**2 + 13*d + 12)
+   verdict: A=1: EXCLUDED by C3+L4_W11
+== cell ['(Fraction(2, 1), Fraction(2, 1))', '(Fraction(3, 2), Fraction(3, 2))', 'None']
+   A=1: C3: 0 | L4_W11: 0 | P: 0 | N: 0 | L4_H03: 0 | L5_H04: 0
+   verdict: A=1: SURVIVES [{'family': ('t', 'd'), 'GB': [L*inv - 1]}]
+== cell ['(Fraction(1, 1), Fraction(1, 1))', '(Fraction(3, 2), Fraction(3, 2))', 'None']
+   A=1: C3: 0 | L4_W11: 0 | P: 0 | N: 0 | L4_H03: 0 | L5_H04: 0
+   verdict: A=1: SURVIVES [{'family': ('t', 'd'), 'GB': [L*inv - 1]}]
+== edge None -> (Fraction(3, 2), Fraction(3, 2)): d = 3/2
+   A=1: C3: 0 | L4_W11: 0 | P: 0 | N: 0 | L4_H03: 0 | L5_H04: 0
+   verdict: A=1: SURVIVES [{'family': ('t',), 'GB': [L*inv - 1]}]
+== edge None -> (Fraction(2, 1), Fraction(2, 1)): d = 2
+   A=1: C3: -1 | L4_W11: 10 | P: -102 | N: -46 | L4_H03: 2 | L5_H04: -183
+   verdict: A=1: EXCLUDED by C3+L4_W11
+total 0.2s

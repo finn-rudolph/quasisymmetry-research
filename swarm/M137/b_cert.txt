@@ -84,7 +84,13 @@ stage 1: rows evaluated 0.8s; groups {'C3': 14, 'L4_W11': 24, 'P': 61, 'N': 51, 
    Z=V: C3: -(8*L**4*X**2 + 33*L**3*X**3 - 1242*L**2*X**4 + 4428*L*X**5 + 648*X**6 + 2592*hFF)/2592 | L4_W11: -(4*L**2 - 6*L*X + 9*X**2)/3888 | P: (17*L**2 - 9*L*X + 18*X**2)/279936 | N: (448*L**3 - 1152*L**2*X + 1431*L*X**2 - 540*X**3)/559872 | L4_H03: (74*L**4*X**2 - 779*L**3*X**3 + 1353*L**2*X**4 + 3960*L*X**5 - 108*X**6 + 2592*hFF)/373248 | L5_H04: -(2830*L**4*X**2 - 32217*L**3*X**3 + 81126*L**2*X**4 + 60804*L*X**5 + 5832*X**6 + 46656*hFF)/644972544
    verdict: Z=V: EXCLUDED by C3+L4_H03+L5_H04
 == vertex (r,q)=('1/4', '1/2') [LINE q=1-2r]: the corner r = 1/4, q = 1/2 (excluded elsewhere, ACCEPTED)
-stage 2: rows evaluated 3.5s; groups {'C3': 13, 'L4_W11': 23, 'P': 60, 'N': 51, 'L4_H03': 69, 'L5_H04': 161}
+   face C3: -hFF   (corrections in the top groups: False)
+   face L4_W11: (L**5*X**3 - 12*L**4*X**4 + 46*L**3*X**5 - 136*L**3*X - 40*L**2*X**6 + 48*L**2*X**2*omF + 736*L**2*X**2 - 96*L*X**7 - 384*L*X**3*omF - 256*L*X**3 + 128*X**8 + 768*X**4*omF - 2048*X**4 + 1024*lFF + 1024*omF**2 - 6144*omF + 12288)/256   (corrections in the top groups: True)
+   face P: -(13*L**7*X**5 - 266*L**6*X**6 + 2192*L**5*X**7 - 2208*L**5*X**3 - 9120*L**4*X**8 + 320*L**4*X**4*omF + 29952*L**4*X**4 + 19200*L**3*X**9 - 5120*L**3*X**5*omF - 144032*L**3*X**5 + 63872*L**3*X - 15872*L**2*X**10 + 30720*L**2*X**6*omF + 266112*L**2*X**6 + 6144*L**2*X**2*lFF + 6144*L**2*X**2*omF**2 - 59648*L**2*X**2*omF - 264704*L**2*X**2 - 4096*L*X**11 - 81920*L*X**7*omF - 56832*L*X**7 - 49152*L*X**3*lFF - 49152*L*X**3*omF**2 + 477184*L*X**3*omF - 512000*L*X**3 + 8192*X**12 + 81920*X**8*omF - 219136*X**8 + 98304*X**4*lFF + 98304*X**4*omF**2 - 954368*X**4*omF + 2195456*X**4 - 196608*lFF*omF - 49152*lFF - 65536*mFFF - 65536*omF**3 - 49152*omF**2 + 1474560*omF - 3735552)/16384   (corrections in the top groups: True)
+   face N: -(26*L**7*X**4 - 457*L**6*X**5 + 3107*L**5*X**6 - 3904*L**5*X**2 - 9832*L**4*X**7 + 1024*L**4*X**3*omF + 44848*L**4*X**3 + 12192*L**3*X**8 - 13568*L**3*X**4*omF - 174016*L**3*X**4 - 8704*L**3 + 4864*L**2*X**9 + 64512*L**2*X**5*omF + 227584*L**2*X**5 + 24576*L**2*X*lFF + 24576*L**2*X*omF**2 - 154624*L**2*X*omF + 365568*L**2*X - 21760*L*X**10 - 126976*L*X**6*omF + 48128*L*X**6 - 135168*L*X**2*lFF - 135168*L*X**2*omF**2 + 847872*L*X**2*omF - 1835008*L*X**2 + 10240*X**11 + 81920*X**7*omF - 180224*X**7 + 147456*X**3*lFF + 147456*X**3*omF**2 - 917504*X**3*omF + 1933312*X**3)/8192   (corrections in the top groups: True)
+   face L4_H03: (3*L**2*X**2*hFF - 24*L*X**3*hFF + 48*X**4*hFF - 144*hFF - 32*hFFF)/192   (corrections in the top groups: False)
+   face L5_H04: -(9*L**4*X**4*hFF - 144*L**3*X**5*hFF + 864*L**2*X**6*hFF - 864*L**2*X**2*hFF - 192*L**2*X**2*hFFF - 2304*L*X**7*hFF + 6912*L*X**3*hFF + 1536*L*X**3*hFFF + 2304*X**8*hFF - 13824*X**4*hFF - 3072*X**4*hFFF + 19200*hFF + 9216*hFFF + 1024*hFFFF)/24576   (corrections in the top groups: False)
+stage 2: rows evaluated 3.7s; groups {'C3': 13, 'L4_W11': 23, 'P': 60, 'N': 51, 'L4_H03': 69, 'L5_H04': 161}
   31 strata in the clipped triangle
 == cell (1,-1), (2,-3), inf [interior]
    X=0: C3: 5 - omF | L4_W11: 2*omG | P: (12*lFG + 12*omF*omG + 11*omG)/2 | N: 4*(4*lFG*omF - 10*lFG + mFFG + 2*omF**2*omG - 8*omF*omG + 6*omG) | L4_H03: -(6*omF**2 - 41*omF + 51)/12 | L5_H04: -(92*omF**2 - 721*omF + 1185)/96
@@ -232,4 +238,4 @@ SUMMARY
   stage 2: vertex (r,q)=('3', '-5') [LINE q=1-2r]: Z=V: EXCLUDED by C3+L4_H03
   stage 2: vertex (r,q)=('1/3', '1/3') [LINE q=1-2r]: Z=V: EXCLUDED by C3+L4_H03+L5_H04
   stage 2: vertex (r,q)=('2', '-3') [LINE q=1-2r]: Z=V: EXCLUDED by C3+L4_H03
-total 6.6s
+total 6.8s
