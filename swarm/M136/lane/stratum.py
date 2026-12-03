@@ -37,6 +37,7 @@ ap.add_argument('--dumpeqs', default=None, help='pickle the equations (dicts ove
 ap.add_argument('--lam', action='store_true', help='chart Lam = lFF + omF^2 + gam^2 lGG (stored in the lFF slot; J\' at Fix contains lFF, lGG only so); KC4 is then affine in Lam with a unit coefficient, free of lGG')
 ap.add_argument('--fix', default=None, help='name=value,... : fix these unknowns (a slice; not a decision)')
 ap.add_argument('--drop', default='', help='comma list of equation labels to drop (e.g. D3,D4: a control)')
+ap.add_argument('--kcchart', action='store_true', help='chart (gam, bet, e1, e2, e3, omF, lFF, e4): e_i = KC_i replaces hF, rho, hFF, lGG (each affine with a unit coefficient after the previous ones); e_i stored in the replaced slot')
 ap.add_argument('--order', default=None, help='comma list: msolve variable order (default: gam,bet,... as in the dump)')
 args = ap.parse_args()
 dd = pickle.load(open(args.pickle, 'rb'))
@@ -84,6 +85,16 @@ def is_unit(f):
     return len(f) == 1 and all(x == 0 for x in f.degrees()[2:])
 
 
+if args.kcchart:
+    assert not args.lam and not args.echart
+    for i, var in enumerate(('hF', 'rho', 'hFF', 'lGG')):
+        kc = strip_units(KC[i]); jv = ix[var]; cf = kc.derivative(jv)
+        assert kc.degrees()[jv] == 1 and is_unit(cf), (var, cf)
+        num, den = G[jv] - (kc - cf * G[jv]), cf
+        rows = {k: [subst(x, var, num, den, max(y.degrees()[jv] for y in v)) for x in v] for k, v in rows.items()}
+        N = {k: subst(f, var, num, den) for k, f in N.items()}
+        KC = [subst(f, var, num, den) for f in KC]
+    print('  kcchart: hF, rho, hFF, lGG replaced by e1..e4 = KC1..KC4', flush=True)
 subs_vars = ('hF', 'rho', 'hFF', 'lFF' if args.lam else 'lGG')[:J - 1]
 for i, var in enumerate(subs_vars):
     kc = strip_units(KC[i])
@@ -217,7 +228,7 @@ if args.dumpeqs:
     pickle.dump({'labels': labels, 'eqs': [f.to_dict() for f in eqs], 'target': kcj.to_dict(), 'names': names,
                  'subs': subs_vars, 'lam': args.lam, 'fix': fixd}, open(args.dumpeqs, 'wb'))
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_e' if args.echart else '', '_d%d_s%d' % (args.plane, args.seed) if args.plane else ('_h%s_s%d' % (args.hyper, args.seed) if args.hyper else ''), args.tag)
+tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_e' if args.echart else ('_kc' if args.kcchart else ''), '_d%d_s%d' % (args.plane, args.seed) if args.plane else ('_h%s_s%d' % (args.hyper, args.seed) if args.hyper else ''), args.tag)
 guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in fv): 1}
 files = []
 for kind in args.kinds.split(','):

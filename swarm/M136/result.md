@@ -23,8 +23,10 @@ Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
    > of rows 0..7 is EQUIVALENT to E_1 = ... = E_(j-1) = 0 and det(rows 0, j, n) = 0 for j < n <= 7.
 
    Geometrically: the strata are the orders of stationarity of the slope a = g/K at the symmetry point. From the field
-   equations, Da = KC1 at Fix, and on KC1 = 0, D^2 a = 4 i gam KC2 (`lane/slope.py`, `slope.txt`: exact, symbolic;
-   j = 3, 4 not checked); Killing = a stationary to all orders, the case of X73's stationary-slope argument. [exact mod p;
+   equations, Da = KC1 at Fix; on KC1 = 0, D^2 a = 4 i gam KC2; on KC1 = KC2 = 0, D^3 a = (4 gam / bet)(Q0 Q2 - Q1^2),
+   the form of KC3 (`lane/slope.py`, `slope.txt`: exact, symbolic, Q2 left as a symbol; j = 4 not checked). So S_j
+   = {a stationary to order j - 1 at the symmetry point, not to order j}, and Killing = stationary to all orders, the
+   case of X73's stationary-slope argument. [exact mod p;
    `lane/chain.py`; `lane/stratum.py` asserts every proportionality and every pivot factorisation symbolically for
    each input it writes; the E_r, D_n agree with the numeric Hurwitz rows of `brief/l5w.py` at random stratum points
    up to units, `lane/xcheck_strata.txt`]
@@ -118,4 +120,21 @@ any, go through `brief/l5w.py` (the W filter) as the brief asked; by the census 
 
 ## Ideas not pursued, and what I would try next
 
-(to be completed)
+1. **The H-equation as more equations for strata 1 and 2.** V5 uses only the W row L5_W12. The H rows of X73's
+   export (L5_H22, L5_H13, L5_H31 in `swarm/X73/brief/res_L45.json`) are linear in m as well and add the constants
+   hFFF, hFFFF (hFFFF with coefficient -(K Kb)^2/4 in H22, X73's fibers.md). Rows of W12 and H22 together in the
+   linear unknowns (mFFF, mFGG, hFFFF) give 4x4-minor conditions, many more than unknowns: the system becomes much
+   more overdetermined, which is what lowers F4's degree of regularity. It answers (R5_sigma) as well (more necessary
+   conditions of level 5). Needs: the symmetric reduction of the h-derivatives at Fix (which of hFFF, hFFFF survive)
+   and a generalised `build_l5.py` (rows from several export entries). This is my first choice for S1 and S2.
+2. **Coordinate slices of stratum 1** (as S2C for stratum 2): 8 slices of 7 unknowns. Excludes every
+   positive-dimensional non-Killing component of S1. Only if S1R3 (6 unknowns) is cheap; at the rung 1 -> 2 growth
+   (30x in memory) it is not.
+3. **A structural proof for S3 and S4**, which are tiny (S4: 5 unknowns, 0.1 s): on S_j the slope a is stationary to
+   order j - 1, and E_1 .. E_(j-1) are the m-free parts. A hand proof that j - 1 >= 2 forces Killing would replace
+   the two-prime CLAIM by a theorem, and might extend to S2 (one order of stationarity) by the Riccati argument M132
+   used for P*.
+4. Charts tried without decisive gain (all on the workstation, slices only): target-variable chart, Lam chart, the
+   full KC chart (e_i = KC_i, halves the terms; NOTES 15), monomial changes, extra 3x3 minors, variable orders. A
+   chart adapted to the slope jets (a, Da, D^2 a, ... as coordinates in place of hF, rho, hFF) is what the KC chart
+   approximates; it did not change the growth.

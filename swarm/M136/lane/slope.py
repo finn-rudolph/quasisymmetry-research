@@ -15,3 +15,11 @@ D2a = sp.expand(D(D(a)).subs(fix).subs(hF, sp.solve(KC1, hF)[0]))
 print('D^2 a at Fix on KC1 = 0 =', D2a, '   / KC2 =', sp.factor(D2a / KC2))
 D2ab = sp.expand(D(D(gb / Kb)).subs(fix).subs(hF, sp.solve(KC1, hF)[0]))
 print('D^2 b at Fix on KC1 = 0 =', D2ab, '   / KC2 =', sp.factor(D2ab / KC2))
+
+# order 3, with Q2, Qb2 left as symbols (Q1' = Q2): on KC1 = KC2 = 0 compare D^3 a with Q0 Q2 - Q1^2 (KC3's form)
+Q2, Qb2 = sp.symbols('Q2 Qb2')
+F[Q1] = Q2; F[Qb1] = Qb2
+on12 = {hF: sp.solve(KC1, hF)[0]}
+D3a = sp.expand(D(D(D(a))).subs(fix).subs(on12).subs(rho, sp.solve(KC2, rho)[0]))
+print('D^3 a at Fix on KC1 = KC2 = 0 =', sp.factor(D3a))
+print('  compare Q0 Q2 - Q1^2 there =', sp.factor(sp.expand((sp.I * bet * Q2 - rho ** 2).subs(rho, sp.solve(KC2, rho)[0]))))

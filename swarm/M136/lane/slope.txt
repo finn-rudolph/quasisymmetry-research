@@ -1,3 +1,5 @@
 Da at Fix = -4*bet*gam + gam**2 + hF    Da - KC1 = 0
 D^2 a at Fix on KC1 = 0 = -16*I*bet**2*gam + 8*I*bet*gam**2 + 4*I*gam*rho    / KC2 = 4*I*gam
 D^2 b at Fix on KC1 = 0 = 16*I*bet**2*gam - 8*I*bet*gam**2 - 4*I*gam*rho    / KC2 = -4*I*gam
+D^3 a at Fix on KC1 = KC2 = 0 = 4*I*gam*(Q2 + 16*I*bet**3 - 16*I*bet**2*gam + 4*I*bet*gam**2)
+  compare Q0 Q2 - Q1^2 there = I*bet*(Q2 + 16*I*bet**3 - 16*I*bet**2*gam + 4*I*bet*gam**2)

@@ -65,8 +65,13 @@ STATUS 10:00 | now: waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3; resu
     ~1.5x on slices (S3 with lGG fixed: 12.3 s 0.63 GB against 18.6 s 1.1 GB). Not orders of magnitude.
 13. **Slope** (lane/slope.py, slope.txt; symbolic, exact): from the field equations, Da = KC1 at Fix, and on KC1 = 0
     D^2 a = 4 i gam KC2 (D^2 b = -4 i gam KC2). So S1 = {Da != 0}, S2 = {Da = 0, D^2 a != 0} at the symmetry point.
-    j = 3, 4 not checked (would need Q2 and J').
+    On KC1 = KC2 = 0: D^3 a = (4 gam / bet)(Q0 Q2 - Q1^2), KC3's form (Q2 a symbol). j = 4 not checked.
 14. More dead ends: extra 3x3 minors (stratum.py --minors 023,024,123: necessary everywhere) give nothing at S1 rung 1
     (7.4 s plain, 7.7 s with them) and do not save the S1 slice (killed at 2.6 GB). Candidate infinitesimal symmetries
     (d_omF - 2 omF d_lFF, d_lFF, d_lGG - gam^2 d_lFF, d_hFF) do not preserve N_2 or W_2 even up to a factor
     (scratch/symtest.py). The hyperplane slice (stratum.py --hyper lGG) of S3: kill = ctl, rab killed at 2.6 GB.
+15. KC chart (stratum.py --kcchart: hF, rho, hFF, lGG replaced by e1..e4 = KC1..KC4, triangular, unit coefficients,
+    so an automorphism once gam bet is inverted): terms halve (S1 D7 25256 -> 15302, S2 D7 10726 -> 4757), S2 degrees
+    -1, N2, N4, E1, D2/D3 become affine in lFF (non-unit coefficients). Slices: S2 with omF, lFF, e4 fixed 3.1 s
+    (4.5 s plain); S1 with e3, omF, lFF, e4 fixed 11.2 s (5.2 s plain); S2 5-unknown slice still killed at 2.6 GB.
+    No gain worth a new request.
