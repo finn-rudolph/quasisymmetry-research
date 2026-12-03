@@ -5,6 +5,14 @@ where separately identified below. All angular statements are local with
 unit major radius. Derivatives `a,b,d` here are the signed Hessian entries
 of the normalized flux `W=int dpsi/I`. The angular action can be nonperiodic.
 
+**Round-axis theorem (formal and analytic).** At every definite round
+axis in T, the generalized eigenspaces of the local angular derivative
+at +i and -i consist exactly of the Euclidean Killing eigenmodes. The
+ordinary eigenmode result is X25's Theorem 4. The first Jordan step is
+excluded in all strain directions below. A longer Jordan chain would
+contain such a first step. The seven reproducible commands and their
+logs appear at the end of this note.
+
 ## Eigenvectors and first Jordan fields
 
 For angular exponent `lambda` distinct from `0,+i,-i`, let the axis strain
@@ -246,11 +254,11 @@ factors are an irreducible of degree 32 and
 
     q7=400320G^7-1016928G^6+840032G^5-307408G^4+48500G³-826G²-382G+3.
 
-The degree-32 factor retains its degree modulo 40009 and does not divide
-the l-resultant of B0 and B5 there. Thus it cannot correspond to an
-exception over characteristic zero. The rational linear factors give
-negative G, and 4G²-4G+5=(2G-1)²+4. This leaves at most the two number
-fields defined by 20G²-24G+3 or q7.
+The degree-32 factor and 20G²-24G+3 retain their degrees modulo 40009
+and neither divides the l-resultant of B0 and B5 there. Neither can carry
+a possible G in characteristic zero. The rational linear factors give
+negative G, and 4G²-4G+5=(2G-1)²+4. Only q7 remains. The next fibre
+check also covers the quadratic as an independent check.
 
 For each of these two irreducibles q, work exactly in K=Q[G]/q(G).
 Evaluate the B_j in K[l] and divide all powers of l-G-3/2, l+G-1/2,

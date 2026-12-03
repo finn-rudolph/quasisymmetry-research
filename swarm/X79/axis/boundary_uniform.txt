@@ -1,0 +1,5 @@
+weights x,y,u,v [1, 2, 2, 3] degrees [6, 7, 8, 8, 9, 9, 10, 10, 10] terms [33, 51, 83, 107, 113, 142, 164, 202, 240]
+Q chart x,y-1 contains ell
+Q chart x,y,u-1 contains ell^2
+Q chart x,y,u,v-1 contains 1
+PASS: f3=v0=s2=0 intersects the weighted initial cone only at its vertex for all ell*g!=0.

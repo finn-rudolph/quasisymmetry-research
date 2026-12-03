@@ -67,3 +67,39 @@ its S₁ coefficient after the indicated division is
 
 These are exact polynomial identities, reproduced by
 `real_algebra.py --n 6 --inspect` and recorded in `real_first.txt`.
+
+## Characteristic-zero generic spectral and strength obstruction
+
+**Claim with an exact finite proof.** The pairs (s,E) supporting this
+sector are contained in a proper algebraic subset of the plane, with
+all lower profile and mode data free. In particular (s,E)=(2,4)
+admits no solution for any h₂,V₀,S₁; direct characteristic-zero
+Gröbner elimination gives the unit ideal on that slice as an independent
+check. Thus the example corresponds to |λ|=1 and |d|=2. The polynomial
+obstruction transfers to (λ²,d²) by the invertible rational coordinate
+change E=d²/λ² on λ≠0.
+
+To see the generic statement, assign (h₂,V₀,S₁) the weights (1,1,2).
+In the universal ring Q[s,E], take all monomial multiples of the ten
+primitive necessary equations (through m=9) with weighted degree at
+most eight. The 93 rows have 92 distinct monomial columns including the
+constant. The matrix M has rank 87 at (2,4) when reduced modulo 40009;
+appending the coefficient row of the constant polynomial does not
+change this rank there. To bound the augmented rank universally,
+restrict to the 14 high monomials listed in `real_fibre.txt`. On those
+columns only 20 rows of M are nonzero. The constant row vanishes on them.
+Exact fraction-free Bareiss elimination over Q[s,E] verifies rank 9 on
+that 20-by-14 block. Thus 14−9=5 independent column relations persist
+generically and all augmented ranks are at most (92−14)+9=87.
+The witness guarantees a nonzero rational polynomial 87-square minor.
+Where this minor is nonzero, the full augmented and unaugmented ranks
+coincide, so 1 is a linear combination of necessary equations times
+monomials. There can be no simultaneous root, even over the algebraic
+closure and without using the pressure guard. This calculation treats
+the low coordinates uniformly; one empty affine fibre alone would not
+prove the generic conclusion.
+
+Reproduce with `swarm/sw run X79 swarm/X79/round/real_fibre.py`.
+The direct Q slice is recorded in `real_slice_q.txt`. The nine-second
+full Singular smoke at 40009 did not complete, `real_full_p.txt`.
+No cluster request was made for this sector.

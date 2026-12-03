@@ -10,3 +10,14 @@ degree 9 row 5 terms 821 degrees [7, 4, 3, 7, 8] unit shifts 0 -3
 degree 9 row 6 terms 901 degrees [7, 5, 3, 7, 8] unit shifts 0 -2
 direct original strain and GS checks at rational witness PASS
 line g 4 entries bound (-1, 7) global Laurent interval -53 113
+minor 0 support -47 95 endpoint gaps 0 18
+minor 2 support -48 80 endpoint gaps 0 17
+minor 3 support -50 85 endpoint gaps 0 17
+minor 4 support -51 85 endpoint gaps 0 17
+modular common factors [('x + 13626', 1), ('x', 2), ('x^2 + 23640*x + 6531', 1)]
+endpoint degree preserved by support bound False
+endpoint True gap 17 truncation 1 modular nullity 10
+endpoint True gap 17 truncation 2 modular nullity 16
+endpoint True gap 17 truncation 3 modular nullity 17
+exact rational nullity 17
+PASS: both fixed-line endpoint degrees lift to Q. Other modular factors require separate validation.

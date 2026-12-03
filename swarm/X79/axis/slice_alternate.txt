@@ -1,0 +1,2 @@
+weights x,y,u,v [1, 2, 2, 3] degrees [6, 7, 8, 8, 9, 9, 10, 10, 10] terms [43, 69, 114, 138, 161, 190, 236, 274, 312]
+dimension 0 first ell-7085

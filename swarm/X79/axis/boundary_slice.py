@@ -62,10 +62,25 @@ def main():
     ap.add_argument('--chart',choices=['x','y','u','v'])
     ap.add_argument('--timeout',type=int,default=8)
     ap.add_argument('--elimination',action='store_true')
+    ap.add_argument('--verify-three', action='store_true',
+                    help='verify all charts of f3=v0=s2=0 over Q[ell,1/ell]')
     args=ap.parse_args()
     p=args.prime;names,polys,degrees=section(args.input,p,args.cut)
     print('weights x,y,u,v',[1,1,2,3] if args.cut<=2 else [1,2,2,3],
           'degrees',degrees,'terms',[len(q) for q in polys],flush=True)
+    if args.verify_three:
+        assert p==0 and args.cut==3 and args.ratio is None and args.chart is None
+        ring=singular.ring(0,names,order='(dp(4),dp(1))')
+        eqs=singular.ideal(polys,char=0)
+        for i,expect in [(1,'ell'),(2,'ell^2'),(3,'1')]:
+            extra=','.join(list(names[:i])+[names[i]+'-1'])
+            script=ring+'\n'+eqs+'\nideal J=I,'+extra+'; ideal G=std(J);\n'+singular.emit('first','G[1]')
+            ans=singular.run(script,timeout=args.timeout,max_rss_gb=2)
+            assert ans.ok,ans.reason
+            assert ans.values['first']==expect,ans.values
+            print('Q chart',extra,'contains',expect,flush=True)
+        print('PASS: f3=v0=s2=0 intersects the weighted initial cone only at its vertex for all ell*g!=0.')
+        return 0
     ring=singular.ring(p,names,order='(dp(4),dp(1))' if args.elimination else 'dp')
     eqs=singular.ideal(polys,char=p)
     extra=[]

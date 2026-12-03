@@ -35,6 +35,7 @@ def boundary(desc,prime,check_affine,universal_desc):
     for f,F,row in zip(src.polys,full.polys,meta['rows']):
         d=max(wt(e) for e in row['exponents'])
         assert {(e[5],e[7]) for e in F if wt(e)==d}=={(0,1),(1,0)}
+        assert min(e[5]+e[7] for e in F)==1
         proj={}
         for e,c in F.items():
             v=int(c)%prime
