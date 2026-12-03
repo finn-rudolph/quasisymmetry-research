@@ -54,7 +54,9 @@ Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
    obstacle: on the workstation its 5-unknown slices already exceed 2.6 GB, and rung 1 -> 2 grew memory about 30-fold.
 
 So (R5_sigma) at all constants is now reduced to two explicit strata: S1 (Da != 0 at the symmetry point) and S2
-(Da = 0 != D^2 a), each excluded on rungs 1 and 2. In S3 and S4 it holds at every constant (CLAIM).
+(Da = 0 != D^2 a), each excluded on rungs 1 and 2 (no non-Killing component whose image in the constants has
+codimension <= 2). In S3 and S4 it holds at every constant (CLAIM). Isolated points in S1 or S2 at special constants
+(as P* was at level 4) are not excluded; the census corollary (seven primes, the brief) is the evidence there.
 
 ## Results, evidence levels, files (all in `swarm/M136/lane/` unless noted)
 
@@ -70,8 +72,9 @@ So (R5_sigma) at all constants is now reduced to two explicit strata: S1 (Da != 
 4. **Generator** `stratum.py PICKLE J OUT` (input: `build_l5.py --top --nmax 9 --Kxi 8 --dump`; the lane copy of the
    brief writer's generator with `--top`, `--dump`, `--tgt KC1`). Options: `--plane d` (rung: free constants on a
    random integer d-plane, seed 7; for j = 1 byte-identical to `build_l5.py --d d --tgt KC1`, checked at d = 1),
-   `--fix`, `--drop` (slices and controls), `--echart`, `--lam`, `--hyper`, `--dumpeqs`. Cluster driver
-   `swarm/M136/cluster/strat.sh`, input hashes `cluster/SHA256SUMS_strat.txt`.
+   `--fix`, `--drop` (slices and controls), `--echart`, `--lam`, `--kcchart`, `--hyper`, `--minors`, `--hrows`,
+   `--dumpeqs`. Cluster driver `swarm/M136/cluster/strat.sh` (modes S<j> top, S<j>p<d> rung d, S<j>c coordinate
+   slices), input hashes `cluster/SHA256SUMS_strat.txt`.
 5. **Decisions** (rab = Rabinowitsch with target KC_j, guard gam bet, weights 4; -l 44, unit answers at p > 2^15
    sound; controls kill = ctl exact):
 
@@ -87,8 +90,13 @@ So (R5_sigma) at all constants is now reduced to two explicit strata: S1 (Da != 
    | S1 | 8 | top | pending | pending | | ST1 |
 
    All CLAIM (two primes each).
+   Exact (-l 2) at both primes: the L2 read-out (main finding 1; `l2_readout.txt`).
 6. **Positive control at P*** (`pstar_control.sh`, `.txt`): main finding 5.
 7. **Line check** (`qslib.calibrate` on the S1 input): guard weight 4 uses 4.1x less CPU than 1.
+8. **Slope** (`slope.py`, `slope.txt`): Da = KC1 at Fix; D^2 a = 4 i gam KC2 on KC1 = 0; D^3 a = (4 gam / bet)
+   (Q0 Q2 - Q1^2) on KC1 = KC2 = 0. [exact, symbolic]
+9. **H rows** (`hrows_test.txt`, `xcheck_h.txt`): see "What failed". [numeric mod 1000037 and exact mod 65537,
+   internally checked]
 
 ## What this says about the structure (graded)
 
@@ -104,45 +112,57 @@ So (R5_sigma) at all constants is now reduced to two explicit strata: S1 (Da != 
 ## What failed, with scope
 
 - The brief's W_n at rungs >= 2 and at the top (L2, LT, LTQ, L3): cannot give [1] (finding 1). LT, LTQ, L3 were
-  cancelled; L2's non-unit is explained, not a result.
+  cancelled; L2's non-unit is read out and explained (finding 1), it is not a result about V5.
 - The sign-group chart (v = gam/bet, B = bet^2): degrees up by one; not run beyond generation (LTQ cancelled).
 - The cubic m kept as unknowns (`mform.py`, the rows themselves instead of determinants): rung 1 killed at 2.6 GB
   against 4.5 s for the determinant form (the Killing component gains a dimension).
-- Stratum 1 and 2 at the top on the workstation: slices with 5 unknowns already exceed 2.6 GB. Target-variable chart
-  (`--echart`) and the Lam chart gain at most 1.5x on slices; monomial changes at most 2 degrees; equation sets at
-  rung 1 make no difference (the [1] comes from the low-degree equations); every equation is irreducible.
+- Strata 1 and 2 at the top on the workstation: slices with 5 unknowns already exceed 2.6 GB. None of these changed
+  the growth (all on slices, 65537, 4 threads): the target-variable chart (`--echart`, <= 1.5x), the Lam chart, the
+  full KC chart (`--kcchart`, e_i = KC_i: halves the terms, S2 1.45x faster, S1 2x slower), monomial changes (<= 2
+  degrees), extra 3x3 minors (`--minors`), variable orders, longer equation lists (rung 1 and cluster EQX: ST3 and
+  S1R2 with X8_R9 used the same memory), a random hyperplane (`--hyper`). Every equation is irreducible.
+- **The H rows** (`hrows_test.py`, `xcheck_h.py`, `build_l5.py --hrows`, `stratum.py --hrows`): X73's L5_H22,
+  L5_H13, L5_H31 are linear in (mFFF, mFGG, hFFF, hFFFF), hFFF and hFFFF being new profile constants. They add
+  conditions (at random Fix points the augmented rank is reached at truncation n = 1 instead of 2) and Killing
+  points stay consistent (control). With m eliminated by the pivot rows, the new equations are 3x3 minors in
+  (hFFF, hFFFF, 1) of degree 19-24 (the lowest, G(H22_0, H13_0, H13_1), degree 19 against D_2's 17); they agree with
+  the numeric 5x5 determinants up to units (`xcheck_h.txt`). No speed-up: S1 rung 1 7.4 s with and without, the
+  5-unknown slices of S1 and S2 still exceed 2.6 GB. (At Fix H22_1 = 0 and H31_k = +-H13_k.)
 
 ## Scope
 
 The statement needs, at the symmetry point used: k != 0 (the chart k = 1 by the dilation), gam != 0 (W = 4 k gam !=
 0) and bet != 0 (Q != 0). It leaves out the germs for which every symmetry point has K = 0, W = 0 or Q = 0 there.
-It is about V5 (the level-4 Xi conditions and the level-5 W-equation); the H-equation is not used (V5 contains the
-true level-5 set, so [1] statements are unaffected). Rows up to order 7 and N_2..N_6 only: necessary conditions, so
-a [1] is decisive; a non-unit answer would need more rows.
+It is about V5 (the level-4 Xi conditions and the level-5 W-equation); the H-equation is not used in the decisions
+(V5 contains the true level-5 set, so [1] statements hold for it a fortiori). Rows up to order 7 and N_2..N_6 only:
+necessary conditions, so a [1] is decisive; a non-unit answer would need more rows. Unit answers are with
+probabilistic linear algebra (-l 44) at p > 2^15, which is sound for [1]; non-unit read-outs (L2, P* control) with
+-l 2.
 
 ## Unfinished runs and pending requests
 
-ST1 (S1 top), ST2 (S2 top), S1R3, S2R3: submitted (JOBS.md, R15), answers to be written into `INBOX.md` by the
-orchestrator. M132's C53t and C61t (twisted census reruns) were still running at the lane's end: their survivors, if
-any, go through `brief/l5w.py` (the W filter) as the brief asked; by the census corollary none is expected.
+ST1 (S1 top), ST2 (S2 top), S1R3, S2R3 and S2C (the 7 coordinate slices of stratum 2, values identical at both
+primes): submitted (JOBS.md, R15); answers go to `INBOX.md`. Expected memory from the measured growth (about 20-30x
+per unknown: S3 1.1 GB at 5 unknowns -> 24 GB at 6; S2 0.5 GB at 4 -> 9 GB at 5; S1 0.7 GB at 4 -> 23 GB at 5):
+S2R3 and S2C ~ 200 GB (feasible), S1R3 ~ 500 GB (at the 380 GB limit), ST2 ~ several TB, ST1 ~ 100 TB (out of
+reach). These are extrapolations, not measurements. M132's C53t and C61t (twisted census reruns) were still running
+at the lane's end: their survivors, if any, go through `brief/l5w.py` (the W filter) as the brief asked; by the
+census corollary none is expected.
 
 ## Ideas not pursued, and what I would try next
 
-1. **The H-equation as more equations for strata 1 and 2.** V5 uses only the W row L5_W12. The H rows of X73's
-   export (L5_H22, L5_H13, L5_H31 in `swarm/X73/brief/res_L45.json`) are linear in m as well and add the constants
-   hFFF, hFFFF (hFFFF with coefficient -(K Kb)^2/4 in H22, X73's fibers.md). Rows of W12 and H22 together in the
-   linear unknowns (mFFF, mFGG, hFFFF) give 4x4-minor conditions, many more than unknowns: the system becomes much
-   more overdetermined, which is what lowers F4's degree of regularity. It answers (R5_sigma) as well (more necessary
-   conditions of level 5). Needs: the symmetric reduction of the h-derivatives at Fix (which of hFFF, hFFFF survive)
-   and a generalised `build_l5.py` (rows from several export entries). This is my first choice for S1 and S2.
-2. **Coordinate slices of stratum 1** (as S2C for stratum 2): 8 slices of 7 unknowns. Excludes every
-   positive-dimensional non-Killing component of S1. Only if S1R3 (6 unknowns) is cheap; at the rung 1 -> 2 growth
-   (30x in memory) it is not.
-3. **A structural proof for S3 and S4**, which are tiny (S4: 5 unknowns, 0.1 s): on S_j the slope a is stationary to
-   order j - 1, and E_1 .. E_(j-1) are the m-free parts. A hand proof that j - 1 >= 2 forces Killing would replace
-   the two-prime CLAIM by a theorem, and might extend to S2 (one order of stationarity) by the Riccati argument M132
-   used for P*.
-4. Charts tried without decisive gain (all on the workstation, slices only): target-variable chart, Lam chart, the
-   full KC chart (e_i = KC_i, halves the terms; NOTES 15), monomial changes, extra 3x3 minors, variable orders. A
-   chart adapted to the slope jets (a, Da, D^2 a, ... as coordinates in place of hF, rho, hFF) is what the KC chart
-   approximates; it did not change the growth.
+1. **Coordinate slices of stratum 1** (as S2C for stratum 2, mode `S1c` of `cluster/strat.sh` exists and its input
+   hashes are in `SHA256SUMS_strat.txt`): 8 slices of 7 unknowns; [1] on all excludes every positive-dimensional
+   non-Killing component of S1, leaving isolated points only (for which the census corollary is the evidence).
+   Worth requesting only if S1R3 (6 unknowns) finishes well under 380 GB.
+2. **A structural proof for S3 and S4**, which are tiny (S4: 5 unknowns, 0.1 s, and [1] already with N + E, N + D or
+   E + D): on S_j the slope a is stationary to order j - 1 and E_1..E_(j-1) are the m-free parts. A hand proof that
+   two orders of stationarity force Killing would turn the CLAIM into a theorem, and might extend to S2 (one order)
+   along the lines of the Riccati argument used for P* (M132, REVIEW verdict 2b).
+3. **Other splittings of S1.** S1 is the generic stratum. Its cost is that of a system of 9 equations of degree 12-27
+   in 8 unknowns with a non-reduced Killing component removed by saturation. A splitting by a second invariant of
+   the slope (for instance the sign or vanishing of D^2 a at the symmetry point within S1) does not lower the
+   dimension of the open part; a reduction by a hidden symmetry was looked for (four candidate vector fields,
+   `scratch/symtest.py`) and not found.
+4. A slope-jet chart (a, Da, D^2 a, ... at the symmetry point as coordinates in place of hF, rho, hFF, lGG) is what
+   the KC chart approximates; it did not change the growth on slices.
