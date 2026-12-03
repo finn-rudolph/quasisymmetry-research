@@ -1,0 +1,4 @@
+L4_W11 degree 6 terms 0 0
+L4_W11 degree 5 terms 18 -(2*omF - 5)**2*(-4*c**2*delta*omG*t + 16*c**2*q*t + c**2 + 4*delta*omG*q*t + 16*q**2*t + q)/(512*c*delta**3*q**2*t**6)
+L4_H03 degree 8 terms 0 0
+L4_H03 degree 7 terms 24 (2*omF - 5)**3*(-12*c**2*delta*omG*t + 48*c**2*q*t + 3*c**2 + 4*delta*omG*q*t + 16*q**2*t + q)/(393216*c*delta**4*q**3*t**6)

@@ -1,0 +1,12 @@
+order 1: A first unknown at T^2 pivot 4/3*x (sig-free part has zet: 0), W at T^4 pivot -2
+order 2: A first unknown at T^4 pivot 4/3*x (sig-free part has zet: 0), W at T^6 pivot -2
+order 3: A first unknown at T^6 pivot 4/3*x (sig-free part has zet: 0), W at T^8 pivot -2
+residual A orders through [8]
+residual W11 orders []
+C3 T^2 terms with (Y,P)-degree<=1: 2*Y*b
+C3 T^4 terms with (Y,P)-degree<=1: -12*x^2*Y*b + 6*x*P*b
+W30 T^4 terms with (Y,P)-degree<=1: 0
+C3 T^6 terms with (Y,P)-degree<=1: -4140*x^4*Y*b + 1806*x^3*P*b + 132*x^2*b^2 + 2*ix^2*Y*b^3
+W30 T^6 terms with (Y,P)-degree<=1: 28*Y*b^2
+C3 T^8 terms with (Y,P)-degree<=1: -5*ix^2*b^4 - 8*ix*P*b^3 + 26*Y*b^3
+W30 T^8 terms with (Y,P)-degree<=1: 1320*x^2*Y*b^2 - 426*x*P*b^2 - 32*b^3

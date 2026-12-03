@@ -1,0 +1,2 @@
+variables ['H1', 'H2', 'z'] equations ['L4_W11', 'L4_H03', 'L4_H30', 'L5_W12', 'L5_W21']
+OK; script sha256 a0ee15979d29e157; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB {'basis': '1', 'identity_error': '0'} ()

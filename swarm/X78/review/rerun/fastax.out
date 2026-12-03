@@ -1,0 +1,40 @@
+Q2 top 2 1 relative [(2, -1), (1, -1), (0, 0)]
+top powers [1]
+general omega, p-m>1/2, failed inequalities []
+Qb2 top 2 -1 relative [(2, -1), (1, -1), (0, 0)]
+top powers [-1]
+general omega, p-m>1/2, failed inequalities []
+ImQQ3 top 3 0 relative [(3, -2), (2, -2), (1, -1), (0, 0)]
+top powers [0]
+general omega, p-m>1/2, failed inequalities []
+Xi top 4 2 relative [(4, -2), (3, -2), (2, -2), (1, -2), (0, 0)]
+top powers [2]
+L4_H03 top 4 2 relative [(4, -2), (3, -2), (2, -2), (1, -2), (0, 0)]
+top powers [2]
+L5_W12 top 5 1 relative [(5, -2), (4, -2), (3, -2), (2, -2), (1, -1), (0, 0)]
+top powers [1]
+general omega, p-m>1/2, failed inequalities []
+L5_W21 top 5 0 relative [(5, -2), (4, -2), (3, -2), (2, -2), (1, -1), (0, 0)]
+top powers [0]
+general omega, p-m>1/2, failed inequalities []
+L5_H04 top 6 3 relative [(6, -3), (5, -3), (4, -3), (3, -3), (2, -3), (1, -1), (0, 0)]
+top powers [3]
+L5_H13 top 6 2 relative [(6, -3), (5, -3), (4, -3), (3, -3), (2, -3), (1, -1), (0, 0)]
+top powers [2]
+L5_H22 top 6 1 relative [(6, -3), (5, -3), (4, -3), (3, -3), (2, -3), (1, -1), (0, 0)]
+top powers [1]
+L5_H31 top 6 0 relative [(6, -3), (5, -3), (4, -3), (3, -3), (2, -3), (1, -1), (0, 0)]
+top powers [0]
+L5_H40 top 6 -1 relative [(6, -3), (5, -3), (4, -3), (3, -3), (2, -3), (1, -1), (0, 0)]
+top powers [-1]
+L5_W12 unit I*c*d*t terms 44
+L5_W21 unit I*c*d terms 44
+L5_H04 unit c*d*t**3 terms 75
+L5_H13 unit c*d*t**2 terms 75
+L5_H22 unit c*d*t terms 39
+L5_H31 unit c*d terms 75
+L5_H40 unit c*d/t terms 75
+order 0 dimension 1
+order 1 dimension 0
+basis z-2*b,y,b^2
+EXIT 0

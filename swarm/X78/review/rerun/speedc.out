@@ -1,0 +1,15 @@
+T minimum C3 -4 bounded-spin degree -4 terms 7
+T minimum L4_W11 -2 bounded-spin degree -2 terms 19
+T minimum W30 -3 bounded-spin degree -3 terms 37
+T minimum W31 -3 bounded-spin degree -3 terms 10
+R 1 C3 and mixed difference on ell -1/4*r + 3/2 1/8*r^2 - 1 trace and mixed sum on spin -1/4*r^2 -35/16*r^2 - 1
+R 2 C3 and mixed difference on ell -1/2*r + 3/2 1/2*r^2 - 1/2*r trace and mixed sum on spin -r^2 - r -35/4*r^2 - 35/4*r
+The bounded-spin C3 and mixed difference have no spin jets. At R=2 the trace is -z''-z'+constant.
+T minimum C3 -4 bounded-spin degree -4 terms 16
+T minimum L4_W11 -3 bounded-spin degree -2 terms 17
+T minimum W30 -4 bounded-spin degree -3 terms 28
+T minimum W31 -3 bounded-spin degree -3 terms 62
+Fast C3 linearizes as (3-E) d(ell)/2; the pure spin square gives -9/4.
+Fast trace linearizes as E(1-E) dZ. At ell=2+3 Z^2/2 its pure cubic is 15/4.
+At that substitution the mixed sum minus 35/4 trace has pure cubic -3.
+EXIT 0

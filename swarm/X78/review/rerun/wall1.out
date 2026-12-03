@@ -1,0 +1,6 @@
+EU B - U**2 - U*V + 3*U/4 - V/4 + (U/(16*d) + V/(16*c) + 3/(16*d) + 3/(16*c) + hF*omG/(8*c*d))/r
+EV -B - U*V - U/4 - V**2 + 3*V/4 + (U/(16*d) + V/(16*c) + 3/(16*d) + 3/(16*c) + hF*omG/(8*c*d))/r
+EB -B*U - B*V + 9*B/2 - 5*U/4 + 5*V/4 + (B/(16*d) + B/(16*c) - U*V/(16*d) + U*V/(16*c) - 5*U/(64*d) + U/(64*c) - V/(64*d) + 5*V/(64*c) + delta*lGG/(16*c*d) + delta*omG**2/(16*c*d))/r + (U/(256*d**2) - U/(256*c*d) + V/(256*c*d) - V/(256*c**2) + 3/(256*d**2) + hF*omG/(128*c*d**2) - 3/(256*c**2) - hF*omG/(128*c**2*d))/r**2
+strong Xi -2*r**3*(lFG + 2*omG)
+quadratic-position first integral checked
+EXIT 0

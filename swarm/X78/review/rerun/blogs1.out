@@ -1,0 +1,18 @@
+pivot C3_3_0 v31 50 terms
+pivot L4_W11_3_1 z31 118 terms
+pivot L4_W11_3_0 z30 150 terms
+pivot W31_3_0 v30 150 terms
+pivot W31_2_1 v21 3 terms
+pivot L4_W11_2_1 z21 18 terms
+pivot C3_2_0 v20 17 terms
+pivot L4_W11_2_0 z20 51 terms
+pivot C3_1_0 v10 5 terms
+pivot L4_W11_1_0 z10 13 terms
+pivot H30_0_0 hFFF 10 terms
+pivot W30_0_0 mFFF 23 terms
+pivot H40_0_0 hFFFF 28 terms
+pivot L4_W11_0_0 lFF 8 terms
+pivot C3_0_0 hFF 3 terms
+linear pivots 15 remaining sizes [('C3_2_1', 30), ('C3_3_1', 108), ('W30_1_0', 23), ('W30_2_0', 139), ('W30_2_1', 122), ('W30_3_0', 750), ('W30_3_1', 621), ('W31_1_0', 20), ('W31_2_0', 42), ('W31_3_1', 175), ('H30_1_0', 5), ('H30_2_0', 64), ('H30_2_1', 54), ('H30_3_0', 326), ('H30_3_1', 215), ('H31_2_1', 48), ('H31_3_1', 171), ('H40_1_0', 12), ('H40_2_0', 119), ('H40_2_1', 89), ('H40_3_0', 568), ('H40_3_1', 391), ('H41_1_0', 23), ('H41_2_0', 182), ('H41_2_1', 150), ('H41_3_0', 749), ('H41_3_1', 635), ('force', 14)]
+OK; script sha256 d8282bccae7863be; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.13 GB
+Verified I*A=1

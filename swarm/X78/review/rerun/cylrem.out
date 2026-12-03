@@ -1,0 +1,8 @@
+L4_W11 degree 6 terms 0 0
+L4_W11 degree 5 terms 0 0
+L4_W11 degree 4 terms 11 (2*omF - 5)*(-128*c**2*omF**2*t + 864*c**2*omF*t - 1360*c**2*t + 8*c*delta*omF*t**2 - 22*c*delta*t**2 - 8*omF**2 + 54*omF - 85)/(16*c*delta**2*t**4)
+L4_W11 degree 3 terms 14 -(2*omF - 5)*(16*c**2*t - 1)*(-128*c**2*omF**2*t + 864*c**2*omF*t - 1360*c**2*t + 44*c*delta*omF*t**2 - 155*c*delta*t**2 - 8*omF**2 + 54*omF - 85)/(32*c**2*delta**2*t**5)
+L4_H03 degree 8 terms 0 0
+L4_H03 degree 7 terms 0 0
+L4_H03 degree 6 terms 14 -(2*omF - 5)**2*(192*c**2*omF**2*t - 1280*c**2*omF*t + 2000*c**2*t + 4*c*delta*omF*t**2 - 11*c*delta*t**2 + 4*omF**2 - 26*omF + 40)/(384*c*delta**3*t**3)
+L4_H03 degree 5 terms 23 -(2*omF - 5)**2*(-4608*c**4*omF**2*t**2 + 30720*c**4*omF*t**2 - 48000*c**4*t**2 + 1088*c**3*delta*omF*t**3 - 4336*c**3*delta*t**3 + 192*c**2*omF**2*t - 1296*c**2*omF*t + 2040*c**2*t - 8*c*delta*omF*t**2 + 36*c*delta*t**2 + 6*omF**2 - 39*omF + 60)/(768*c**2*delta**3*t**4)

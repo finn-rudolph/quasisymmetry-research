@@ -1,0 +1,15 @@
+pivot L4_W11_1_3 z13 1 terms
+pivot W31_1_2 v12 2 terms
+pivot L4_W11_1_2 z12 10 terms
+pivot C3_1_1 v11 7 terms
+pivot L4_W11_1_1 z11 19 terms
+pivot C3_1_0 v10 10 terms
+pivot L4_W11_1_0 z10 32 terms
+pivot H30_0_0 hFFF 10 terms
+pivot H40_0_0 hFFFF 22 terms
+pivot W30_0_0 mFFF 23 terms
+pivot L4_W11_0_0 lFF 9 terms
+pivot C3_0_0 hFF 3 terms
+linear pivots 12 remaining sizes [('C3_1_2', 4), ('W30_1_0', 54), ('W30_1_1', 46), ('W30_1_2', 24), ('W31_1_0', 27), ('W31_1_1', 8), ('H30_1_0', 18), ('H30_1_1', 13), ('H30_1_2', 9), ('H31_1_2', 6), ('H40_1_0', 36), ('H40_1_1', 26), ('H40_1_2', 17), ('H41_1_0', 65), ('H41_1_1', 50), ('H41_1_2', 27), ('force', 2)]
+OK; script sha256 01c23ecf04de33e7; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB
+Verified I*A=1

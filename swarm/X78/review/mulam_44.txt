@@ -1,0 +1,16 @@
+C3 own lowest T power 0 equal to lane: True | own-lane terms: 0
+L4_W11 own lowest T power 2 equal to lane: True | own-lane terms: 0
+W30 own lowest T power 2 equal to lane: True | own-lane terms: 0
+W31 own lowest T power 2 equal to lane: True | own-lane terms: 0
+A low: {(0, 1): '-4', (1, 0): '-x^2*omF + 4*x^2 - 3*x*s - 2*x*hF*omG + 5*hF - hFF', (1, 1): '-6*x*y'}
+B low: {(1, 0): 'x - 2*s'}
+P orders with i<2: []
+M orders with i<2: []
+P (2, 0) 0 | M (2, 0) 0
+P (2, 1) -4*x - 8*s | M (2, 1) 0
+P (2, 2) 160*y | M (2, 2) -176*x - 640*s
+P (3, 0) -4*x^3*omF + 16*x^3 - 2*x^2*s*omF - 6*x^2*hF*omG - 10*x*s^2 - 4*x*s*hF*omG + 2*x*hF*omF + 2*x*hF - 2*x*hFF + 8*s^3 + 12*s*hF - 2*s*hFF + 2*hF^2*omG | M (3, 0) 12*x^3*b*lGG*omG + 4*x^3*b*mGGG + 4*x^3*b*omG^3 + 24*x^2*b*lFG*omG + 12*x^2*b*lGG*omF + 4*x^2*b*lGG + 12*x^2*b*mFGG + 12*x^2*b*omF*omG^2 + 4*x^2*b*omG^2 + 8*x*s*y - 12*x*s*b*lGG - 12*x*s*b*omG^2 + 12*x*b*lFF*omG + 24*x*b*lFG*omF - 28*x*b*lFG + 12*x*b*mFFG + 12*x*b*omF^2*omG - 28*x*b*omF*omG + 32*x*b*omG - 24*s^2*y - 12*s*b*lFG - 12*s*b*omF*omG + 24*s*b*omG + 12*b*lFF*omF - 32*b*lFF + 4*b*mFFF + 4*b*omF^3 - 32*b*omF^2 + 120*b*omF - 192*b
+P0 is free of y: True ; dM0/dy = 8*s*(-3*s + x)
+M1(3s,s,y,r): y-degree 2 [y^2] = 96*r*s
+first identity [s^2]: -3*(207*omF - 670)/5 ; second identity [s^4]: 18*(8919*omF**2 - 56310*omF + 88700)/25 ; second at the root of the first: [-46120/529]
+rc=0

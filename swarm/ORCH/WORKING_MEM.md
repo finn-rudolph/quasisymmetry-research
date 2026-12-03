@@ -18,10 +18,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   4 h). Read the brief critically, then launch per ORCH step 3.
 - **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
   (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
-- **X78 STOPPED** 12:56 after 56 min (partial; 3 h 04 of its 4 h left): threefolds dominate (t, c, d) with degree <= 17;
-  zero-sum family excluded; (T) open at levels 5-6, a c' = d' = 1/8 residue configuration survives the leading
-  equations (unrefereed). Referee running (Opus, cores 12-15, asked what a continuation can build on); then decide on
-  a continuation (no brief writer; same ID, after the referee: HOWTO Agents).
+- **X78 RUNNING** (continuation from 13:48, CODEX_HOURS=3, same thread; cores 12-15, 3 GB). Referee: zero-sum family excluded
+  ACCEPTED; dominance, degree <= 17, p >= 1 in outline; the g-family CLAIM. The continuation's message: the referee's
+  order plus M137's referee's suggestions (real-root rerun, slice2d.py). Then a referee addendum.
 - **M138 PAUSED** 13:18 for the cluster (3 h 23 left; Opus Agent, ID in swarm/.state/M138.agent, cores 4-7, 2 GB).
   Resume when PLANE36 (31490094) or the h0 = 0 lines (HLINE57/23, HLPROBE) answer. Ten jobs (JOBS.md). If PLANE36
   finds forms, cancel PLANE37 (31490098). Note: even at D = 36 the universal even block is 1.58 TB > a 1.5 TB node.
@@ -74,9 +73,6 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
   analyst-days, no cluster; the best follow-up, moderate value. (2) A short lane: does the off-diagonal strain alone
   force Killing; does the one-component argument work order by order (a cheap diagnostic on (AX_p) stage solutions)
   (`swarm/X77/REVIEW.md`). No more curved-model constructions.
-- M137 referee: rerun M137's certificates with real-root tests instead of rational-root ones (about 1 h, 4 cores,
-  3 GB): lists the pole balances a transcendental orbit could still approach, the input of X78; and M137's
-  two-exponent runner `slice2d.py` for X78-type classifications (`swarm/M137/REVIEW.md`). For X78's continuation.
 - M132 referee (tooling, no lane): an assert in census_merge.py that all slices carry the same twist flag.
 
 ## Notes

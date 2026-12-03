@@ -1,0 +1,15 @@
+rectangle (4, 4) A,B earliest [((0, 1), '-4'), ((1, 0), '-x^2*omF + 4*x^2 - 3*x*s - 2*x*hF*omG + 5*hF - hFF'), ((1, 1), '-6*x*y')] [((1, 0), 'x - 2*s'), ((1, 1), '16*y'), ((2, 0), '2*x^2*y*omF - 8*x^2*y + 2*x^2*b*lGG + 2*x^2*b*omG^2 + 2*x*s*y + 4*x*y*hF*omG + 4*x*b*lFG + 4*x*b*omF*omG - 6*x*b*omG + 8*s^2*y - 2*s*b*omG - 10*y*hF + 2*y*hFF + 2*b*lFF + 2*b*omF^2 - 12*b*omF + 24*b')]
+P -3 lambda orders [] first 
+P -2 lambda orders [] first 
+P -1 lambda orders [1, 2, 3, 4] first -4*x - 8*s
+P 0 lambda orders [0, 1, 2, 3, 4] first -4*x^3*omF + 16*x^3 - 2*x^2*s*omF - 6*x^2*hF*omG - 10*x*s^2 - 4*x*s*hF*omG + 2*x
+P 1 lambda orders [1, 2, 3, 4] first 56*x^5*omF^2 - 772*x^5*omF + 2192*x^5 - 64*x^4*s*omF^2 + 996*x^4*s*omF - 3680*x^
+M -3 lambda orders [] first 
+M -2 lambda orders [] first 
+M -1 lambda orders [2, 3, 4] first -176*x - 640*s
+M 0 lambda orders [0, 1, 2, 3, 4] first 12*x^3*b*lGG*omG + 4*x^3*b*mGGG + 4*x^3*b*omG^3 + 24*x^2*b*lFG*omG + 12*x^2*b*lG
+M 1 lambda orders [1, 2, 3, 4] first 32*x^4*y*omF^2 - 88*x^4*y*omF - 160*x^4*y + 52*x^4*b*lGG*omF - 164*x^4*b*lGG + 5
+P0 2*hF**2*omG + 2*hF*omF*x - 4*hF*omG*s*x - 6*hF*omG*x**2 + 12*hF*s + 2*hF*x - 2*hFF*s - 2*hFF*x - 2*omF*s*x**2 - 4*omF*x**3 - 8*r*s - 4*r*x + 8*s**3 - 10*s**2*x + 16*x**3 r(S) = -(-hF**2*omG - 3*hF*omF*s + 33*hF*omG*s**2 - 9*hF*s + 4*hFF*s + 63*omF*s**3 - 205*s**3)/(10*s)
+M0_Y = 8*s*(-3*s + x) [Y^2]M1 = 96*r*s
+s^2 and s^4 compatibility -3*(207*omF - 670)/5 18*(8919*omF**2 - 56310*omF + 88700)/25 specialized second -46120/529
+EXIT 0

@@ -1,0 +1,18 @@
+L5_W12 unit I*c*d*t terms 44
+L5_W21 unit I*c*d terms 44
+L5_H04 unit c*d*t**3 terms 75
+L5_H13 unit c*d*t**2 terms 75
+L5_H22 unit c*d*t terms 39
+L5_H31 unit c*d terms 75
+L5_H40 unit c*d/t terms 75
+total degree 4 G cap 1 integer matrix 26 2 kernel 0
+total degree 5 G cap 1 integer matrix 99 14 kernel 0
+total degree 6 G cap 1 integer matrix 194 60 kernel 8
+OK; script sha256 2b555654c0a6d599; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.14 GB
+corrections at degree 6 added 4 whole (4, 72) boundary (4, 30)
+total degree 7 G cap 1 integer matrix 302 178 kernel 44
+OK; script sha256 0cc3590516cb0325; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.15 GB
+corrections at degree 7 added 30 whole 46 boundary 28
+total degree 8 G cap 1 integer matrix 442 416 kernel 157
+OK; script sha256 790d1d217e503d1d; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.17 GB
+corrections at degree 8 added 136 whole 42 boundary 28
