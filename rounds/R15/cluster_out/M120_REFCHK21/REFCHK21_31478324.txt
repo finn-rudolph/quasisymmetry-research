@@ -1,0 +1,21 @@
+cluster_out.py copy of job 31478324 (request M120/REFCHK21), 12-03 13:24 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31478324|M120-refchk21|mit_preemptable|COMPLETED|0:0|00:35:19|2-00:00:00|2026-12-03T12:44:54|2026-12-03T13:20:13|0|node2628|4|380G||~/orcd/scratch/orch/mhd_m120_refchk21|~/orcd/scratch/orch/mhd_m120_refchk21/../out/M120/REFCHK21/slurm-%j.out
+31478324.batch|batch||COMPLETED|0:0|00:35:19||2026-12-03T12:44:54|2026-12-03T13:20:13||node2628|4||158022420K||
+31478324.extern|extern||COMPLETED|0:0|00:35:19||2026-12-03T12:44:54|2026-12-03T13:20:13||node2628|4||||
+
+== Slurm log slurm-31478324.out (1502 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_refchk21/../out/M120/REFCHK21/slurm-31478324.out
+host node2628 job 31478324 restart 0 start 2026-12-03T12:44:59-05:00 checkout 31e4bd62: C=../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert; S=swarm/M120/lane/raw_m7.json; sha256sum $C $S; python3 swarm/M120/review/refcheck.py $C $S; echo "refcheck exit $?"; python3 swarm/M120/lane/certcheck.py $C $S; echo "certcheck exit $?"
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628  ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert
+0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6  swarm/M120/lane/raw_m7.json
+system swarm/M120/lane/raw_m7.json: 47 generators after restriction (+0 extra); line univ; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 'r2', 'b', 'g', 'k']
+certificate ../out/M120/LUPROBE21B/cert_D21_k_2_g_17_r2.cert: 359834 lines, 44 generators used, DEN 379038 bits, target k^2*g^17*r2, degree 21; read 75.3 s, products 409.5 s
+REFCHECK OK: DEN * (k^2*g^17*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+refcheck exit 0
+CERTIFICATE OK: 379038-bit DEN * (k^2*g^17*r2) = sum of 359834 terms NUM * m * F_j; line univ, zero [], extra [], degree [21]; sha256 of the file c1323f72033935881750a8d0c7b9750f6752e35bc7b0e14ebba6b60df6abe628
+certcheck exit 0
+rc=0 end 2026-12-03T13:20:13-05:00
+

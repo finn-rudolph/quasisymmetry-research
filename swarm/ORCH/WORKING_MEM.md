@@ -5,12 +5,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 ## Now (3 Dec 08:10; session from 07:45)
 
-- **CERT21F: CERTIFICATE VERIFIED** (3 Dec 11:19; 24,500 steps; file 34.1 GB, sha256 c1323f72..; the user told 11:22).
-  REFCHK21 (31478324, 380G, 48 h; pinned ../mhd_m120_refchk21 at 31e4bd6): refcheck.py and certcheck.py. Then: a referee
-  batched with the ILINE6 and UNIVPURE7 addenda (M135 REVIEW Next steps 1: input hash, commit b3679a3, the endings),
-  PROOF_B.md, [7be14893] to proved; then remove the LU file (work_cert_D21_k_2_g_17_r2, the directory is 227 GB) with
-  cluster_rm.sh. A requeue of 31411073 is impossible now (it completed). After that: X69's generic-plane probe and the
-  tooling lane (recommendations list).
+- **CERT21F: CERTIFICATE VERIFIED, and REFCHK21 passed** (13:20: REFCHECK OK and CERTIFICATE OK, exit 0 each, sha256
+  as logged). Referee of the cluster results running (Opus, cores 4-7 while M138 is paused, 1 GB; batched with ILINE6,
+  UNIVPURE7). Then PROOF_B.md, [7be14893] to proved at the merge; then remove the LU directory
+  (work_cert_D21_k_2_g_17_r2) with cluster_rm.sh. After that: the M135 tooling lane (recommendations list).
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **M137 ENDED** 12:38 (50 min): (A), (B) and (C) recomputed exactly, no disagreement with X73/X75, sharper in places
