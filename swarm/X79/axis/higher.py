@@ -36,7 +36,8 @@ def columns(m, a, d):
     return h, pp, curl(h), curl(pp)
 
 
-def polys(n, a, d, cast, gens, reporter, slope_factor=1, shear_coordinates=False):
+def polys(n, a, d, cast, gens, reporter, slope_factor=1, shear_coordinates=False,
+          verify_slots=True):
     """Propagate the complete finite-parameter normal form through W_n."""
     Poly.degree = n+2
     Poly.scalar = staticmethod(cast)
@@ -84,7 +85,7 @@ def polys(n, a, d, cast, gens, reporter, slope_factor=1, shear_coordinates=False
         else:
             V[(m-2)//2] += v
         hh = -(slots[1]+u*cast(h[1])+v*cast(p[1]))*cast(1/(d*m*(m-1)))
-        if m in heads:
+        if m in heads and verify_slots:
             assert not (hh-heads[m])
         Z += mon(hh, m)
         defects = []
@@ -93,7 +94,8 @@ def polys(n, a, d, cast, gens, reporter, slope_factor=1, shear_coordinates=False
             if j == 1:
                 value += hh*cast(d*m*(m-1))
             if j <= 5:
-                assert not value
+                if verify_slots:
+                    assert not value
             else:
                 defects.append((m, j, value))
         output += defects

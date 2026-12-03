@@ -1,0 +1,42 @@
+{"m": 8, "y": 7, "possible": 21, "observed": 18}
+{"m": 9, "y": 7, "possible": 32, "observed": 25}
+{"m": 10, "y": 7, "possible": 39, "observed": 33}
+{"m": 10, "y": 9, "possible": 39, "observed": 34}
+{"m": 11, "y": 7, "possible": 55, "observed": 46}
+{"m": 11, "y": 9, "possible": 55, "observed": 46}
+{"m": 12, "y": 7, "possible": 66, "observed": 59}
+{"m": 12, "y": 9, "possible": 66, "observed": 59}
+{"m": 12, "y": 11, "possible": 66, "observed": 59}
+{"m": 13, "y": 7, "possible": 89, "observed": 77}
+{"m": 13, "y": 9, "possible": 89, "observed": 77}
+{"m": 13, "y": 11, "possible": 89, "observed": 77}
+{"m": 14, "y": 7, "possible": 105, "observed": 96}
+{"m": 14, "y": 9, "possible": 105, "observed": 96}
+{"m": 14, "y": 11, "possible": 105, "observed": 96}
+{"m": 14, "y": 13, "possible": 105, "observed": 96}
+{"m": 15, "y": 7, "possible": 136, "observed": 121}
+{"m": 15, "y": 9, "possible": 136, "observed": 121}
+{"m": 15, "y": 11, "possible": 136, "observed": 121}
+{"m": 15, "y": 13, "possible": 136, "observed": 121}
+{"m": 16, "y": 7, "possible": 159, "observed": 147}
+{"m": 16, "y": 9, "possible": 159, "observed": 147}
+{"m": 16, "y": 11, "possible": 159, "observed": 147}
+{"m": 16, "y": 13, "possible": 159, "observed": 147}
+{"m": 16, "y": 15, "possible": 159, "observed": 147}
+variables ['f4', 's1', 'v1', 's2'] weights [2, 2, 3, 4] degrees [7, 8, 9, 9, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 15] generation sec 2.52
+D 12 rows 38 cols 89 upper 39 not enough independent rows
+D 13 rows 67 cols 105 upper 68 not enough independent rows
+D 14 rows 103 cols 136 upper 104 not enough independent rows
+D 15 rows 164 cols 159 rank 147 upper 159
+D 16 rows 234 cols 200 rank 175 upper 200
+D 17 rows 344 cols 231 rank 216 upper 231
+D 18 rows 469 cols 284 rank 254 upper 284
+D 19 rows 650 cols 325 rank 307 upper 325
+D 20 rows 851 cols 392 rank 357 upper 392
+D 21 rows 1130 cols 445 rank 423 upper 445
+D 22 rows 1435 cols 528 rank 488 upper 528
+D 23 rows 1842 cols 595 rank 569 upper 595
+D 24 rows 2282 cols 697 rank 651 upper 697
+D 25 rows 2851 cols 780 rank 750 upper 780
+BOUND 26 rows 3462 columns 903 cells 3126186
+UNFINISHED: no generic maximal-rank certificate inside the given caps.

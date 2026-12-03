@@ -125,3 +125,73 @@ swarm/sw run X79 swarm/X79/round/jordan_slice.py
 
 The cluster requests JTR1 and JTR2 cover the remaining candidate Hessians
 by retaining all six scalar parameters and the physical nonvanishing guard.
+
+## A complete one-parameter physical Hessian family
+
+At ell=3 and t=1, **all nonzero complex g** are excluded for all choices of
+h₂,V₀,S₁, including zero pressure slope. This ranges over both tilt signs
+and arbitrary physical strength |d|>0. The computation uses the same
+81-by-69 matrix as above. See `line_pencil.py g --exact-tail` and the
+exact results in `line_g.txt`.
+
+Regard the entries as polynomials in g. The maximal matching sum of the
+entry degrees over all 69-square minors is 167. The Leibniz formula
+therefore gives 167 as a uniform determinant degree bound. The first
+minor uses a row matching attaining this bound. For the other three
+minors choose independent rows after three deterministic row permutations
+at g=4. Compute all four determinants modulo 40009 at 168 consecutive
+values of g and interpolate. Their degrees are 167,144,151,147 and their
+g-orders are 49,51,50,52. Their modular gcd is precisely g^49.
+
+The degree-167 minor has a matching lower bound of 48 for its g-order.
+For its square cost matrix of entry orders, dual matching weights a_i,b_j
+with a_i+b_j≤ord A_ij, equal on the matching, give Σa_i+Σb_j=48.
+Thus C_ij=g^(−a_i−b_j) A_ij are polynomials and det(A)=g^48 det(C).
+The exact rational rank of C(0) is 68. This proves g^49 divides det(A)
+over Q. The first nonzero coefficient of its modular reduction is therefore
+the constant of det(A)/g^49, which is a unit modulo the prime.
+
+Here is the characteristic-zero lifting argument for both boundaries.
+Use integer primitive divisors after clearing coefficient denominators
+that are units at 40009. Since the leading coefficient of det(A) is
+nonzero modulo the prime, every primitive divisor of det(A) preserves
+its degree on reduction. If an irreducible divisor other than g divides
+all the minors, it must also divide det(A)/g^49. Its reduction divides
+the modular gcd g^49 and also a polynomial with nonzero constant.
+It must be constant, contradicting preserved degree. Thus the four
+minors have no common nonzero root over the algebraic closure of Q.
+Over this family the row span contains the constant polynomial for every
+nonzero strength.
+
+The factor g^49 above holds for the **same minor over the entire Hessian
+polynomial ring**. For the limit matrix C(0) before specializing (ell,t),
+permute its matched columns, making the matching diagonal. The strong
+components of its tight-edge directed graph give diagonal blocks after
+a common topological ordering of rows and columns. One block has size 66.
+Matching upper bounds on its entry degrees give bidegree at most (24,74)
+in ell,t for that block determinant. It vanishes in exact rational
+arithmetic at every point of the 25-by-75 grid of consecutive integers
+starting at zero. Tensor-product polynomial interpolation proves that
+the block determinant vanishes identically. Therefore C(0) is singular
+over Q(ell,t), so g^49 divides this minor in Q[ell,t,g]. The grid
+calculation is reproduced by `line_pencil.py g --symbolic-tail`;
+see `line_g_symbolic.txt`.
+
+Consequently any common irreducible Hessian divisor of the maximal
+minors other than g must be independent of g. Indeed the matching
+upper degree 167 and lower divisibility 49 hold over Q[ell,t,g].
+If a common primitive divisor D≠g has positive g-degree, specialize
+at (3,1) and reduce at 40009. Preserved upper degree for the first
+minor preserves deg_g D. But D divides the low minor after removal of
+g^49. Its reduction therefore has to be a common divisor of the
+modular gcd g^49 and a polynomial with nonzero constant. This contradicts
+the positive g-degree. Here primitivity can be taken in Z localized at
+the prime, since at least one coefficient of the high minor is a p-unit.
+
+It follows that for a nonempty Zariski-open set of shapes (ell,t), **each
+nonzero strength g** is excluded, uniformly in higher Cauchy and profile
+data. In fact every codimension-one component of the maximal-minor
+locus other than g=0 is a cylinder over a shape curve. All its remaining
+components have dimension at most one and their projection is contained
+in finitely many curves or points of the shape plane. This leaves room
+for special shape curves and does not establish codimension two.

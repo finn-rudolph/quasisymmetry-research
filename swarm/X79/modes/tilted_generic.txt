@@ -1,0 +1,4 @@
+sector centered
+D 7 rows 60 structural columns 65 modular rank 60 augmented structural rank upper bound 61
+D 8 rows 114 structural columns 90 modular rank 89 augmented structural rank upper bound 89
+PASS: unit over generic Hessian parameters by a nonzero modular rank minor and a universal matching upper bound.

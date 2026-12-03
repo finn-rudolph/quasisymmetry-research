@@ -99,7 +99,7 @@ def extend(W, A, Z, S, V, m, fnew, profnew, h, slope_factor=1):
     slope = (q*q+r*r)*slope_factor
     sw = compose(S, W)
     vw = compose(V, W)
-    rhs = (Ri*q - sw*(1+slope) - vw*(R*R-1-slope)).hom(N-2)
+    rhs = (Ri*q - sw*(1+slope) - vw*(mon(2,1)+mon(1,2)-slope)).hom(N-2)
     top = mon(fnew, N)
     for j in range(0, N-1, 2):
         i = N-2-j

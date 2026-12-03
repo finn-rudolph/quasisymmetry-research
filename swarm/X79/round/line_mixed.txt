@@ -1,0 +1,8 @@
+direct rational cylindrical Jordan and GS identity PASS through degree 7
+universal ring calculation seconds 2.85
+minor 0 degree 479 universal bound 532 valuation 49
+minor 1 degree 395 universal bound 437 valuation 51
+minor 2 degree 423 universal bound 467 valuation 50
+minor 3 degree 405 universal bound 450 valuation 52
+variable line global upper bound 532 modular gcd x^49
+NO ANSWER: infinity guard unresolved.

@@ -1,0 +1,8 @@
+names ['f3', 'f4', 's1'] weights [1, 2, 2] shifts [3, 4] base matrix 17 10
+D 12 shape 78 333 deficit 255
+D 14 shape 211 565 deficit 354
+D 16 shape 453 897 deficit 444
+D 18 shape 838 1349 deficit 511
+D 20 shape 1400 1941 deficit 541
+D 22 shape 2173 2693 deficit 520
+D 24 shape 3191 3625 deficit 434

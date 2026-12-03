@@ -1,0 +1,21 @@
+direct original strain, crossed derivatives, and GS defects: PASS
+4 curl 0 terms 5 degree 2 d shift 0
+4 gs 1 terms 2 degree 2 d shift 0
+5 curl 3 terms 3 degree 2 d shift 0
+5 curl 0 terms 8 degree 3 d shift 0
+5 gs 1 terms 5 degree 3 d shift 0
+6 curl 3 terms 6 degree 3 d shift 0
+6 curl 0 terms 14 degree 4 d shift 0
+6 gs 3 terms 5 degree 3 d shift 0
+6 gs 2 terms 11 degree 4 d shift 0
+6 gs 1 terms 8 degree 4 d shift 0
+7 curl 5 terms 10 degree 4 d shift 0
+7 curl 4 terms 14 degree 4 d shift 0
+7 curl 3 terms 11 degree 4 d shift 0
+7 curl 0 terms 20 degree 5 d shift 0
+7 gs 3 terms 11 degree 5 d shift 0
+7 gs 2 terms 17 degree 5 d shift 0
+7 gs 1 terms 14 degree 5 d shift 0
+OK; script sha256 e611dbe47db305be; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB
+basis 1
+PASS

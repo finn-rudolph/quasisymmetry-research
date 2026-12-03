@@ -98,6 +98,7 @@ def main():
     ap.add_argument("--n", type=int, default=12)
     ap.add_argument("--prime", type=int, default=40009)
     ap.add_argument("--msolve-input")
+    ap.add_argument("--projected-support", help="save exact projected supports in the six non-Hessian coordinates")
     ap.add_argument("--guards", choices=["none", "all"], default="all")
     args = ap.parse_args()
     p = args.prime
@@ -109,8 +110,12 @@ def main():
     ref = design(args.n, a, d, test)[-1]
     values = [Q(2)/d, Q(-3)/d, Q(1)/d, Q(2), Q(-1), Q(-2)*d, a/d, d*d]
     def finite(q):
-        return q.numerator*pow(q.denominator, -1, p)%p if p else q
+        if p:
+            return q.numerator*pow(q.denominator,-1,p)%p
+        from flint import fmpq
+        return fmpq(q.numerator,q.denominator)
     point = dict(zip(VARIABLES, map(finite, values)))
+    supports = []
     def report(m, eq, sec):
         stats = []
         for _, j, v in eq:
@@ -119,7 +124,11 @@ def main():
             assert numeric == Laurent.cast_poly(expected/((a/d)**v.shift))
             stats.append(dict(y=j, terms=len(v.f), degrees=list(map(int,v.f.degrees())),
                               total=int(v.f.total_degree()), ell_shift=v.shift))
+            if args.projected_support:
+                supports.append(dict(m=m,j=j,exponents=sorted({tuple(map(int,e[:6])) for e in v.f.monoms()})))
         print(json.dumps(dict(m=m, residuals=stats, sec=round(sec,3))), flush=True)
+        if args.projected_support:
+            Path(args.projected_support).write_text(json.dumps(dict(prime=p,variables=NAMES,rows=supports),separators=(",",":"))+"\n")
     defects = make(args.n, p, report)
     if args.msolve_input:
         from qslib.msolve import write_input

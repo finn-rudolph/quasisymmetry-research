@@ -1,0 +1,13 @@
+{"m": 8, "y": 7, "possible": 5, "observed": 5}
+{"m": 9, "y": 7, "possible": 6, "observed": 6}
+{"m": 10, "y": 7, "possible": 7, "observed": 6}
+{"m": 10, "y": 9, "possible": 7, "observed": 6}
+{"m": 11, "y": 7, "possible": 8, "observed": 8}
+{"m": 11, "y": 9, "possible": 8, "observed": 8}
+{"m": 12, "y": 7, "possible": 9, "observed": 9}
+{"m": 12, "y": 9, "possible": 9, "observed": 9}
+{"m": 12, "y": 11, "possible": 9, "observed": 9}
+variables ['v1', 's2'] weights [1, 1] degrees [2, 2, 3, 3, 3, 3, 3, 3, 3] generation sec 0.14
+D 2 rows 2 cols 6 upper 3 not enough independent rows
+D 3 rows 13 cols 10 rank 10 upper 10
+PASS: rational-function unit by the structural upper bound and nonzero modular minor.

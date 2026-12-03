@@ -1,0 +1,4 @@
+ell,tau 3 1 all nonzero g; pressure unrestricted; characteristic 40009
+OK; script sha256 f82c3a58e44d56db; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.03 GB
+basis: 1
+PASS: no tilted translational Jordan mode at this shape, for ANY nonzero g.

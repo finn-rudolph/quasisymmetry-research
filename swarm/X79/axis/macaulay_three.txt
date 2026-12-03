@@ -1,0 +1,20 @@
+{"m": 8, "y": 7, "possible": 11, "observed": 10}
+{"m": 9, "y": 7, "possible": 15, "observed": 13}
+{"m": 10, "y": 7, "possible": 18, "observed": 15}
+{"m": 10, "y": 9, "possible": 18, "observed": 16}
+{"m": 11, "y": 7, "possible": 23, "observed": 21}
+{"m": 11, "y": 9, "possible": 23, "observed": 21}
+{"m": 12, "y": 7, "possible": 27, "observed": 25}
+{"m": 12, "y": 9, "possible": 27, "observed": 25}
+{"m": 12, "y": 11, "possible": 27, "observed": 25}
+variables ['s1', 'v1', 's2'] weights [1, 1, 1] degrees [3, 4, 4, 4, 5, 5, 5, 5, 5] generation sec 0.19
+D 3 rows 1 cols 11 upper 2 not enough independent rows
+D 4 rows 7 cols 24 upper 8 not enough independent rows
+D 5 rows 27 cols 43 upper 28 not enough independent rows
+D 6 rows 70 cols 69 rank 59 upper 63
+D 7 rows 145 cols 103 rank 91 upper 97
+D 8 rows 261 cols 146 rank 132 upper 140
+D 9 rows 427 cols 199 rank 183 upper 193
+D 10 rows 652 cols 263 rank 245 upper 257
+D 11 rows 945 cols 339 rank 319 upper 333
+UNFINISHED: no generic maximal-rank certificate inside the given caps.

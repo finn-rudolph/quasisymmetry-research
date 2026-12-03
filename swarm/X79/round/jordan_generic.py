@@ -7,16 +7,23 @@ one occurs, generic Hessian data would then have an empty fibre.
 """
 import argparse
 from collections import defaultdict
-from fractions import Fraction as Q
+from pathlib import Path
+import sys
 from flint import nmod_mat
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import structural_rank
-from tilted_jordan import universal
 ap=argparse.ArgumentParser()
+ap.add_argument('--sector',choices=['jordan','centered'],default='jordan')
 ap.add_argument('--n',type=int,default=9);ap.add_argument('--prime',type=int,default=40009)
 ap.add_argument('--max',type=int,default=12)
 ap.add_argument('--weights',default='1,1,2')
 opts=ap.parse_args()
+if opts.sector=='centered':
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'modes'))
+    from tilted_shear import universal
+else:
+    from tilted_jordan import universal
+print('sector',opts.sector,flush=True)
 _,eqs=universal(opts.n,0,lambda *v:None)
 p=opts.prime
 w=tuple(map(int,opts.weights.split(',')))

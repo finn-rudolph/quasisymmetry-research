@@ -1,0 +1,12 @@
+direct rational cylindrical Jordan and GS identity PASS through degree 7
+universal ring calculation seconds 2.85
+minor 0 degree 195 valuation 0
+minor 1 degree 168 valuation 0
+minor 2 degree 180 valuation 0
+minor 3 degree 173 valuation 0
+variable t global upper bound 245 modular gcd 1
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X79/round/line_pencil.py", line 99, in <module>
+    assert any(f.degree()==deg for f in polys),'infinity guard unresolved'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: infinity guard unresolved

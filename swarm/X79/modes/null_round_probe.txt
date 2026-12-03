@@ -1,0 +1,10 @@
+4 curl 0 terms 14 degree 6 d shift -1
+5 curl 0 terms 27 degree 8 d shift -1
+6 curl 0 terms 50 degree 11 d shift -2
+6 gs 2 terms 44 degree 11 d shift -2
+7 curl 4 terms 62 degree 12 d shift -1
+7 curl 0 terms 83 degree 14 d shift -3
+7 gs 2 terms 72 degree 13 d shift -2
+OK; script sha256 0424850b28943085; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB
+basis 1
+PASS

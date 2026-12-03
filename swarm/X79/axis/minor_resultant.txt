@@ -1,0 +1,4 @@
+variables ['s1', 'f4', 'v1', 's2'] rows 14 columns 10 grid 17 17 minors 16
+tight first-variable degrees 13
+{"certificate": [{"q": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "r": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], "degree": 195, "bound": 195, "gcd_degree": 195}, {"q": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "r": [0, 1, 2, 3, 6, 7, 8, 10, 11, 13], "degree": 182, "bound": 182, "gcd_degree": 0}], "labels": [[0, 0, 0], [0, 0, 1], [0, 1, 0], [1, 0, 0], [1, 0, 1], [1, 1, 0], [2, 0, 0], [2, 0, 1], [2, 1, 0], [3, 0, 0], [3, 0, 1], [3, 1, 0], [4, 0, 0], [5, 0, 0]]}
+PASS: generic exclusion in four unknowns by homogeneous resultants.

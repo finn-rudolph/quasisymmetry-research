@@ -1,0 +1,9 @@
+degree 3 rows []
+degree 4 rows [(9, 4, 1)]
+degree 5 rows []
+degree 6 rows [(107, 8, 2)]
+degree 7 rows [(432, 14, 4), (399, 13, 4)]
+degree 8 rows [(872, 16, 5), (935, 17, 5), (871, 16, 5)]
+degree 9 rows [(1834, 20, 6), (1721, 19, 6), (1834, 20, 6), (1721, 19, 6)]
+unknowns ['j', 'k', 's'] weights (1, 2, 2) params {'h': Fraction(1, 1), 'g': Fraction(3, 1), 'v': Fraction(0, 1)}
+UNFINISHED: chosen monomial bounds did not certify generic emptiness.

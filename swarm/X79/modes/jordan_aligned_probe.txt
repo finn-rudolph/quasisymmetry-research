@@ -1,0 +1,15 @@
+direct original Jordan equations and GS: PASS, through 4
+4 imag 2 7 5
+4 real 2 11 7
+5 imag 3 24 9
+5 imag 2 28 9
+5 real 3 56 13
+5 real 2 39 13
+6 imag 4 85 15
+6 imag 3 86 15
+6 imag 2 94 15
+6 real 4 150 19
+6 real 3 151 19
+6 real 2 120 19
+FAILED (13 error line(s) starting with '?', first: ? error occurred in or before /tmp/qslib_singular_ji1x_xcj/script.sing line 1: `l I = 40008*r^3*d*v+6*r*d^4+40003*r*d^3*); script sha256 b52325904c54a612; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB
+UNFINISHED: no basis returned
