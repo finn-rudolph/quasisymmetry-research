@@ -1,0 +1,18 @@
+row C3: val -7 prec -1 0.0s
+row L4_W11: val -7 prec -1 0.0s
+row L4_H03: val -7 prec -1 0.1s
+row L4_H12: val -7 prec -1 0.1s
+row L4_H21: val -7 prec -1 0.1s
+row L4_H30: val -7 prec -1 0.1s
+row L5_W12: val -9 prec -3 0.3s
+row L5_W21: val -9 prec -3 0.3s
+row L5_H04: val -9 prec -3 0.7s
+row L5_H13: val -9 prec -3 0.7s
+row L5_H22: val -9 prec -3 0.6s
+row L5_H31: val -9 prec -3 0.6s
+row L5_H40: val -9 prec -3 0.7s
+equations 92 4.3s
+eliminated [('K1', 'E1[-2]'), ('Kb1', 'E2[-2]'), ('omF', 'C3[-6]'), ('omG', 'L4_H03[-6]'), ('lGG', 'L5_H04[-8]'), ('mFFG', 'L5_H22[-7]'), ('hF', 'E1[-1]'), ('K2', 'E2[-1]'), ('K3', 'E1[0]'), ('lFF', 'L4_H03[-5]'), ('mFFF', 'L5_H22[-6]'), ('hFF', 'C3[-4]'), ('K4', 'E2[1]'), ('Q4', 'E1[1]'), ('K5', 'E2[2]'), ('Kb5', 'E1[2]'), ('hFFF', 'L4_H03[-3]'), ('Kb4', 'C3[-2]'), ('hFFFF', 'L5_H22[-4]'), ('K6', 'E2[3]'), ('Kb6', 'E1[3]'), ('Qb4', 'L4_W11[-1]'), ('Q5', 'C3[-1]')]
+remaining 47 [8, 13, 26, 33, 33, 33, 33, 37, 37, 37, 37, 37, 37, 39, 56, 58, 58, 58, 83, 83, 99, 105, 105, 105, 105, 116, 134, 134, 134, 134, 192, 192, 202, 202, 202, 202, 225, 225, 225, 225, 345, 345, 346, 382, 382, 382, 382] 5.6s
+alt3 N=6 chart=1 T=-57904/3711 spin=True msolve char 65449 variables 12 equations 47 UNIT UNIT (g2, 1 elements); input sha256 c274b9f94535c8c2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+total 5.8s

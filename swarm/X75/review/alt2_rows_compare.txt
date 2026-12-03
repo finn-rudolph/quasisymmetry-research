@@ -1,0 +1,14 @@
+C3 lane orders -6 .. 4 mine -6 .. 4
+L4_W11 lane orders -5 .. 5 mine -5 .. 5
+L4_H03 lane orders -5 .. 5 mine -5 .. 5
+L4_H12 lane orders -5 .. 5 mine -5 .. 5
+L4_H21 lane orders -5 .. 5 mine -5 .. 5
+L4_H30 lane orders -5 .. 5 mine -5 .. 5
+L5_W12 lane orders -6 .. 4 mine -6 .. 4
+L5_W21 lane orders -6 .. 4 mine -6 .. 4
+L5_H04 lane orders -6 .. 4 mine -6 .. 4
+L5_H13 lane orders -6 .. 4 mine -6 .. 4
+L5_H22 lane orders -6 .. 4 mine -6 .. 4
+L5_H31 lane orders -6 .. 4 mine -6 .. 4
+L5_H40 lane orders -6 .. 4 mine -6 .. 4
+mismatches: 0

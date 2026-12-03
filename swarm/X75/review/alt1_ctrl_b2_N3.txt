@@ -1,0 +1,18 @@
+row C3: val -4 prec -1 0.0s
+row L4_W11: val -4 prec -1 0.0s
+row L4_H03: val -3 prec 0 0.0s
+row L4_H12: val -3 prec 0 0.0s
+row L4_H21: val -3 prec 0 0.0s
+row L4_H30: val -3 prec 0 0.0s
+row L5_W12: val -5 prec -2 0.1s
+row L5_W21: val -5 prec -2 0.1s
+row L5_H04: val -4 prec -1 0.1s
+row L5_H13: val -4 prec -1 0.1s
+row L5_H22: val -4 prec -1 0.1s
+row L5_H31: val -4 prec -1 0.1s
+row L5_H40: val -4 prec -1 0.1s
+equations 50 1.0s
+eliminated [('x1', 'slope[1]'), ('l1', 'C3[-3]'), ('z1', 'L4_W11[-1]'), ('x3', 'slope[3]'), ('hFF', 'C3[-4]'), ('l2', 'C3[-2]'), ('hFFF', 'L4_H03[-3]'), ('hFFFF', 'L5_H04[-4]')]
+remaining 23 [1, 2, 3, 3, 3, 3, 6, 6, 6, 6, 6, 9, 23, 23, 28, 28, 28, 28, 37, 68, 68, 68, 68] 1.0s
+alt1 bounded R=2 N=3 d=1 Z=None p=1 zval=0 msolve char 65521 variables 14 equations 23 not unit, vdim None BASIS (g2, 9 elements); input sha256 41cd97de8c63901f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+total 1.1s

@@ -1,0 +1,76 @@
+r = 3/2: x, ell ~ k^-3/2, z = O(k^-2) with leading V = X(X - 3/2 L)
+rows evaluated N=12 28.2s
+C3       nominal s^-4 first nonzero s^0 (relative 4) terms 2 correction-free True
+C3       nominal s^-4 first nonzero s^2 (relative 6) terms 5 correction-free True
+C3       nominal s^-4 first nonzero s^3 (relative 7) terms 9 correction-free False
+L4_W11   nominal s^-2 first nonzero s^-2 (relative 0) terms 4 correction-free True
+L4_W11   nominal s^-2 first nonzero s^1 (relative 3) terms 4 correction-free True
+L4_W11   nominal s^-2 first nonzero s^2 (relative 4) terms 6 correction-free False
+L4_H03   nominal s^-3 first nonzero s^1 (relative 4) terms 4 correction-free True
+L4_H03   nominal s^-3 first nonzero s^2 (relative 5) terms 8 correction-free True
+L4_H03   nominal s^-3 first nonzero s^3 (relative 6) terms 19 correction-free False
+L4_H12   nominal s^-3 first nonzero s^1 (relative 4) terms 3 correction-free True
+L4_H12   nominal s^-3 first nonzero s^2 (relative 5) terms 4 correction-free True
+L4_H12   nominal s^-3 first nonzero s^3 (relative 6) terms 15 correction-free False
+L4_H21   nominal s^-3 first nonzero s^1 (relative 4) terms 3 correction-free True
+L4_H21   nominal s^-3 first nonzero s^2 (relative 5) terms 4 correction-free True
+L4_H21   nominal s^-3 first nonzero s^3 (relative 6) terms 15 correction-free False
+L4_H30   nominal s^-3 first nonzero s^1 (relative 4) terms 4 correction-free True
+L4_H30   nominal s^-3 first nonzero s^2 (relative 5) terms 8 correction-free True
+L4_H30   nominal s^-3 first nonzero s^3 (relative 6) terms 19 correction-free False
+L5_W12   nominal s^-3 first nonzero s^-3 (relative 0) terms 7 correction-free True
+L5_W12   nominal s^-3 first nonzero s^-1 (relative 2) terms 7 correction-free True
+L5_W12   nominal s^-3 first nonzero s^0 (relative 3) terms 10 correction-free True
+L5_W12   nominal s^-3 first nonzero s^1 (relative 4) terms 15 correction-free False
+L5_W21   nominal s^-3 first nonzero s^-3 (relative 0) terms 7 correction-free True
+L5_W21   nominal s^-3 first nonzero s^-1 (relative 2) terms 7 correction-free True
+L5_W21   nominal s^-3 first nonzero s^0 (relative 3) terms 10 correction-free True
+L5_W21   nominal s^-3 first nonzero s^1 (relative 4) terms 15 correction-free False
+L5_H04   nominal s^-4 first nonzero s^0 (relative 4) terms 7 correction-free True
+L5_H04   nominal s^-4 first nonzero s^1 (relative 5) terms 14 correction-free True
+L5_H04   nominal s^-4 first nonzero s^2 (relative 6) terms 37 correction-free False
+L5_H13   nominal s^-4 first nonzero s^0 (relative 4) terms 7 correction-free True
+L5_H13   nominal s^-4 first nonzero s^1 (relative 5) terms 13 correction-free True
+L5_H13   nominal s^-4 first nonzero s^2 (relative 6) terms 36 correction-free False
+L5_H22   nominal s^-4 first nonzero s^0 (relative 4) terms 6 correction-free True
+L5_H22   nominal s^-4 first nonzero s^2 (relative 6) terms 11 correction-free True
+L5_H22   nominal s^-4 first nonzero s^3 (relative 7) terms 25 correction-free False
+L5_H31   nominal s^-4 first nonzero s^0 (relative 4) terms 7 correction-free True
+L5_H31   nominal s^-4 first nonzero s^1 (relative 5) terms 13 correction-free True
+L5_H31   nominal s^-4 first nonzero s^2 (relative 6) terms 36 correction-free False
+L5_H40   nominal s^-4 first nonzero s^0 (relative 4) terms 7 correction-free True
+L5_H40   nominal s^-4 first nonzero s^1 (relative 5) terms 14 correction-free True
+L5_H40   nominal s^-4 first nonzero s^2 (relative 6) terms 37 correction-free False
+P        nominal s^-3 first nonzero s^-3 (relative 0) terms 7 correction-free True
+P        nominal s^-3 first nonzero s^0 (relative 3) terms 10 correction-free True
+P        nominal s^-3 first nonzero s^1 (relative 4) terms 15 correction-free False
+N        nominal s^-3 first nonzero s^-1 (relative 2) terms 7 correction-free True
+N        nominal s^-3 first nonzero s^2 (relative 5) terms 8 correction-free True
+N        nominal s^-3 first nonzero s^3 (relative 6) terms 11 correction-free False
+H3_0     nominal s^-3 first nonzero s^1 (relative 4) terms 4 correction-free True
+H3_0     nominal s^-3 first nonzero s^3 (relative 6) terms 9 correction-free True
+H3_0     nominal s^-3 first nonzero s^4 (relative 7) terms 19 correction-free False
+H3_1     nominal s^-3 first nonzero s^2 (relative 5) terms 4 correction-free True
+H3_1     nominal s^-3 first nonzero s^3 (relative 6) terms 6 correction-free False
+H3_2     nominal s^-3 first nonzero s^1 (relative 4) terms 4 correction-free True
+H3_2     nominal s^-3 first nonzero s^3 (relative 6) terms 8 correction-free True
+H3_2     nominal s^-3 first nonzero s^4 (relative 7) terms 16 correction-free False
+H3_3     nominal s^-3 first nonzero s^2 (relative 5) terms 8 correction-free True
+H3_3     nominal s^-3 first nonzero s^3 (relative 6) terms 8 correction-free False
+H4_0     nominal s^-4 first nonzero s^0 (relative 4) terms 7 correction-free True
+H4_0     nominal s^-4 first nonzero s^2 (relative 6) terms 16 correction-free True
+H4_0     nominal s^-4 first nonzero s^3 (relative 7) terms 37 correction-free False
+H4_1     nominal s^-4 first nonzero s^1 (relative 5) terms 11 correction-free True
+H4_1     nominal s^-4 first nonzero s^2 (relative 6) terms 17 correction-free False
+H4_2     nominal s^-4 first nonzero s^0 (relative 4) terms 7 correction-free True
+H4_2     nominal s^-4 first nonzero s^2 (relative 6) terms 14 correction-free True
+H4_2     nominal s^-4 first nonzero s^3 (relative 7) terms 31 correction-free False
+H4_3     nominal s^-4 first nonzero s^1 (relative 5) terms 14 correction-free True
+H4_3     nominal s^-4 first nonzero s^2 (relative 6) terms 21 correction-free False
+H4_4     nominal s^-4 first nonzero s^0 (relative 4) terms 7 correction-free True
+H4_4     nominal s^-4 first nonzero s^3 (relative 7) terms 13 correction-free True
+H4_4     nominal s^-4 first nonzero s^4 (relative 8) terms 18 correction-free False
+equations per series {'C3': 2, 'L4_W11': 2, 'L4_H03': 2, 'L4_H30': 2, 'L5_H04': 2, 'L5_H40': 2, 'P': 2, 'N': 2, 'H3_0': 2, 'H3_1': 1, 'H3_2': 2, 'H3_3': 1, 'H4_0': 2, 'H4_1': 1, 'H4_2': 2, 'H4_3': 1, 'H4_4': 2}
+faces used ['C3[0]', 'C3[1]', 'L4_W11[0]', 'L4_W11[1]', 'L4_H03[0]', 'L4_H03[1]', 'L4_H30[0]', 'L4_H30[1]', 'L5_H04[0]', 'L5_H04[1]', 'L5_H40[0]', 'L5_H40[1]', 'P[0]', 'P[1]', 'N[0]', 'N[1]', 'H3_0[0]', 'H3_0[1]', 'H3_1[0]', 'H3_2[0]', 'H3_2[1]', 'H3_3[0]', 'H4_0[0]', 'H4_0[1]', 'H4_1[0]', 'H4_2[0]', 'H4_2[1]', 'H4_3[0]', 'H4_4[0]', 'H4_4[1]', 'guard']
+faces r=3/2 guard=XLV hzero=True all=True char 0 variables 11 ['L', 'X', 'ib', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG'] equations 31 OK; script sha256 c8037d82e4b30f9b; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.10 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+total 28.3s

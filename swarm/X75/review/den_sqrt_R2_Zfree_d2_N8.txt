@@ -1,0 +1,18 @@
+row C3: val -12 prec -4 0.0s
+row L4_W11: val -10 prec -2 0.0s
+row L4_H03: val -10 prec -2 0.1s
+row L4_H12: val -10 prec -2 0.1s
+row L4_H21: val -10 prec -2 0.1s
+row L4_H30: val -10 prec -2 0.1s
+row L5_W12: val -12 prec -4 0.2s
+row L5_W21: val -12 prec -4 0.2s
+row L5_H04: val -12 prec -4 0.5s
+row L5_H13: val -12 prec -4 0.5s
+row L5_H22: val -12 prec -4 0.5s
+row L5_H31: val -12 prec -4 0.5s
+row L5_H40: val -12 prec -4 0.5s
+equations 72 3.2s
+eliminated [('x1', 'slope[1]'), ('x2', 'slope[2]'), ('x3', 'slope[3]'), ('hFF', 'C3[-8]'), ('x5', 'slope[5]'), ('hFFF', 'L4_H03[-6]'), ('x6', 'slope[6]'), ('x7', 'slope[7]'), ('hFFFF', 'L5_H04[-8]'), ('x8', 'slope[8]')]
+remaining 55 [2, 2, 3, 4, 5, 6, 6, 11, 11, 11, 11, 11, 16, 20, 23, 26, 26, 26, 26, 26, 35, 35, 35, 35, 36, 48, 48, 52, 56, 56, 56, 56, 56, 56, 79, 88, 88, 89, 89, 126, 132, 132, 133, 133, 144, 144, 148, 148, 150, 150, 278, 360, 360, 360, 360] 3.4s
+alt1 sqrt R=2 N=8 d=2 Z=None p=1 zval=0 msolve char 65521 variables 22 equations 55 UNIT UNIT (g2, 1 elements); input sha256 e000eb211c806837; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 5.1 s; peak 0.62 GB
+total 8.6s

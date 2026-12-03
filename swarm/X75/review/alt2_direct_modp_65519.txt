@@ -1,0 +1,17 @@
+C3 coefficients 8
+L4_W11 coefficients 16
+W_common coefficients 24
+W_diff coefficients 31
+L4_H03 coefficients 40
+L5_H22 coefficients 49
+linear pivots 23 remaining sizes [('W_common-1', 7), ('W_common0', 6), ('W_common2', 13), ('W_common3', 39), ('W_common4', 31), ('W_diff0', 3), ('W_diff1', 5), ('W_diff2', 22), ('W_diff4', 49), ('L4_H03-1', 5), ('L4_H031', 12), ('L4_H032', 5), ('L4_H033', 22), ('L4_H034', 9), ('L4_H035', 46), ('L5_H22-2', 6), ('L5_H220', 15), ('L5_H221', 5), ('L5_H222', 27), ('L5_H223', 9), ('L5_H224', 51)]
+X=0, beta=1 variables ('v2', 'z0', 'z2', 'z3', 'lGG', 'omF') equations 21 guards 0 -> UNIT UNIT (g2, 1 elements); input sha256 4e42490412e24780; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+C3 coefficients 5
+L4_W11 coefficients 10
+W_common coefficients 15
+W_diff coefficients 19
+L4_H03 coefficients 30
+L5_H22 coefficients 36
+linear pivots 19 remaining sizes [('W_common-2', 20), ('W_common0', 265), ('W_common1', 311), ('W_diff-1', 29), ('W_diff0', 101), ('W_diff1', 443), ('L4_H03e0', 122), ('L4_H03e1', 191), ('L4_H03e2', 404), ('L5_H220', 252), ('L5_H221', 484)]
+X=1 Z=0 variables ('zg0', 'b', 'z0', 'z2', 'omF', 'omG') equations 12 guards 1 -> UNIT UNIT (g2, 1 elements); input sha256 0d8a2d0b6afcedd3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.14 GB
+X=1 Z!=0 variables ('zg0', 'zg1', 'b', 'z0', 'z2', 'omF', 'omG') equations 11 guards 2 -> UNIT UNIT (g2, 1 elements); input sha256 4301060a3a4655ed; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.14 GB

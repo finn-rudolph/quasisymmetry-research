@@ -1,0 +1,11 @@
+row C3: val -6 prec -1 0.0s
+row L4_W11: val -5 prec -1 0.0s
+row L4_H03: val -5 prec -1 0.1s
+row L4_H12: val -5 prec -1 0.0s
+row L4_H21: val -5 prec -1 0.0s
+row L4_H30: val -5 prec -1 0.1s
+equations 37 0.3s
+eliminated [('K1', 'E1[-2]'), ('Kb1', 'chart'), ('hF', 'E1[-1]'), ('Q2', 'E2[-1]'), ('K2', 'L4_W11[-3]'), ('hFF', 'C3[-4]'), ('K3', 'E1[0]'), ('K4', 'E2[1]'), ('Kb4', 'E1[1]'), ('hFFF', 'L4_H03[-3]'), ('Q3', 'C3[-3]'), ('K5', 'E1[2]'), ('Kb5', 'E2[2]'), ('Q4', 'C3[-2]'), ('Q5', 'C3[-1]')]
+remaining 11 [49, 394, 420, 420, 420, 420, 883, 883, 900, 956, 956] 0.6s
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 3 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)

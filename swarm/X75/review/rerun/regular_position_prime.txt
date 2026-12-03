@@ -1,0 +1,6 @@
+Closed residue equations for X,S and the monic mixed cubic verified.
+Nonconstant S forces A=3/4, omega_F=5/2, h_F=0.
+Parabolic mixed row minus 35/4 times trace = 12*X^3*b*lGG*omG + 4*X^3*b*mGGG + 4*X^3*b*omG^3 - 15/2*X^2*Y + 25*X^2*b*lGG + 12*X^2*b*mFGG - 5*X^2*b*omG^2 + 12*X*b*mFFG - 24*X*b*omG + 4*b*mFFF - 199/8*b
+Recovered Y has powers 1,0,-1,-2 in X. The constant coefficient of its trace is 15 beta/4.
+Constant S and varying Y require S=0.
+S=0 variable-X elliptic profiles determined. All retained leading rows vanish for partial²Y=X partial Y.

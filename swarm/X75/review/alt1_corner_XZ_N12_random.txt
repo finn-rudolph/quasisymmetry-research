@@ -1,0 +1,18 @@
+row C3: val -12 prec 0 0.0s
+row L4_W11: val -10 prec 2 0.1s
+row L4_H03: val -10 prec 2 0.2s
+row L4_H12: val -10 prec 2 0.2s
+row L4_H21: val -10 prec 2 0.2s
+row L4_H30: val -10 prec 2 0.2s
+row L5_W12: val -12 prec 0 0.8s
+row L5_W21: val -12 prec 0 0.7s
+row L5_H04: val -12 prec 0 2.2s
+row L5_H13: val -12 prec 0 2.0s
+row L5_H22: val -12 prec 0 2.1s
+row L5_H31: val -12 prec 0 2.1s
+row L5_H40: val -12 prec 0 2.2s
+equations 122 13.1s
+eliminated [('hFF', 'C3[-8]'), ('hFFF', 'L4_H03[-6]'), ('hFFFF', 'L5_H04[-8]'), ('z0', 'slope[2]'), ('z1', 'slope[3]'), ('z2', 'slope[4]'), ('z3', 'slope[5]'), ('z4', 'slope[6]'), ('z5', 'slope[7]'), ('z6', 'slope[8]'), ('z7', 'slope[9]'), ('z8', 'slope[10]'), ('z9', 'slope[11]'), ('lFF', 'L4_W11[-4]'), ('z10', 'slope[12]'), ('mFFF', 'L5_W12[-6]')]
+remaining 89 [3, 10, 18, 22, 22, 22, 22, 30, 36, 46, 46, 46, 46, 46, 47, 47, 47, 47, 58, 63, 64, 64, 94, 101, 101, 101, 101, 102, 104, 104, 104, 104, 112, 144, 144, 144, 196, 197, 197, 197, 197, 225, 227, 233, 233, 234, 234, 298, 298, 304, 362, 362, 363, 363, 422, 471, 471, 472, 472, 492, 562, 562, 606, 606, 607, 607, 773, 888, 888, 893, 893, 963, 963, 1011, 1011, 1026, 1026, 1299, 1548, 1548, 1553, 1553, 1645, 1645, 2193, 2658, 2658, 2666, 2666] 14.3s
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 3 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)

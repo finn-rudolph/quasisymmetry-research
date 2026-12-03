@@ -1,0 +1,30 @@
+r = 1/2: x, ell ~ k^-1/2, z = O(k^0) with leading V = X(X - 1/2 L)
+rows evaluated N=12 284.1s
+C3       nominal s^-4 first nonzero s^-2 (relative 2) terms 5 correction-free True
+L4_W11   nominal s^-3 first nonzero s^-2 (relative 1) terms 4 correction-free True
+L4_H03   nominal s^-3 first nonzero s^-1 (relative 2) terms 9 correction-free True
+L4_H12   nominal s^-3 first nonzero s^-1 (relative 2) terms 9 correction-free True
+L4_H21   nominal s^-3 first nonzero s^-1 (relative 2) terms 9 correction-free True
+L4_H30   nominal s^-3 first nonzero s^-1 (relative 2) terms 9 correction-free True
+L5_W12   nominal s^-4 first nonzero s^-3 (relative 1) terms 7 correction-free True
+L5_W21   nominal s^-4 first nonzero s^-3 (relative 1) terms 7 correction-free True
+L5_H04   nominal s^-4 first nonzero s^-2 (relative 2) terms 16 correction-free True
+L5_H13   nominal s^-4 first nonzero s^-2 (relative 2) terms 16 correction-free True
+L5_H22   nominal s^-4 first nonzero s^-2 (relative 2) terms 11 correction-free True
+L5_H31   nominal s^-4 first nonzero s^-2 (relative 2) terms 16 correction-free True
+L5_H40   nominal s^-4 first nonzero s^-2 (relative 2) terms 16 correction-free True
+P        nominal s^-4 first nonzero s^-3 (relative 1) terms 7 correction-free True
+N        nominal s^-4 first nonzero s^-1 (relative 3) terms 7 correction-free True
+H3_0     nominal s^-3 first nonzero s^-1 (relative 2) terms 9 correction-free True
+H3_1     nominal s^-3 first nonzero s^0 (relative 3) terms 4 correction-free True
+H3_2     nominal s^-3 first nonzero s^-1 (relative 2) terms 8 correction-free True
+H3_3     nominal s^-3 first nonzero s^0 (relative 3) terms 8 correction-free True
+H4_0     nominal s^-4 first nonzero s^-2 (relative 2) terms 16 correction-free True
+H4_1     nominal s^-4 first nonzero s^-1 (relative 3) terms 11 correction-free True
+H4_2     nominal s^-4 first nonzero s^-2 (relative 2) terms 14 correction-free True
+H4_3     nominal s^-4 first nonzero s^-1 (relative 3) terms 14 correction-free True
+H4_4     nominal s^-4 first nonzero s^0 (relative 4) terms 23 correction-free True
+equations per series {'C3': 1, 'L4_W11': 1, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 1, 'N': 1, 'H3_0': 1, 'H3_1': 1, 'H3_2': 1, 'H3_3': 1, 'H4_0': 1, 'H4_1': 1, 'H4_2': 1, 'H4_3': 1, 'H4_4': 1}
+faces used ['C3[0]', 'L4_W11[0]', 'L4_H03[0]', 'L4_H30[0]', 'L5_H04[0]', 'L5_H40[0]', 'P[0]', 'N[0]', 'H3_0[0]', 'H3_1[0]', 'H3_2[0]', 'H3_3[0]', 'H4_0[0]', 'H4_1[0]', 'H4_2[0]', 'H4_3[0]', 'H4_4[0]', 'guard']
+faces r=1/2 guard=XLV hzero=True all=False char 0 variables 9 ['L', 'X', 'ib', 'lFF', 'lFG', 'mFFF', 'mFFG', 'omF', 'omG'] equations 18 OK; script sha256 ee90b7819cfadbc0; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.16 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+total 284.2s

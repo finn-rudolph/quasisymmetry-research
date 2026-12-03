@@ -13,8 +13,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   tooling lane (recommendations list).
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
-- **X75 ENDED** 09:47 by itself (66 min of 4 h): claims the algebraic case of (R5) at all constants (unrefereed).
-  Referee (Opus, cores 0-3, 3 GB) running. Its idea left for another lane: the zero-sum boundary surface (result.md).
+- **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
+  in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
+  now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
 - **M136 PAUSED** 11:30 (1 h 15 left; cores 8-11; Opus Agent, its ID in swarm/.state/M136.agent): resume (SendMessage or a
   new Agent with the standard prompt, "continue from NOTES.md RESUME HERE and INBOX.md", time left) when ST1 or ST2 (or
   S2R3/S2C, decisive for stratum 2) is in. ST1 at 65521 set to nice=50 (lane's advice).
@@ -56,6 +57,12 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
   alternative route). With M136's level-5 tooling this may now be cheap.
 - X69 referee: the generic-plane probe at D = 36-37 after CERT21F (`swarm/X69/REVIEW.md`).
 - M135 referee: a small tooling lane for the certificate pipeline's hazards, after CERT21F (`swarm/M135/REVIEW.md`).
+- X75 referee: (1) the short upgrade to ACCEPTED: X73's leading faces of [58f63063] by the symbolic-corrections faces
+  method, and the h_F = 0 classification parametric in r with the strata X = 0, L = 0, V = 0 (2-4 h, 4 cores, 3 GB);
+  (2) the zero-sum boundary family (half a day); (3) irregular divisors over the (c, d) plane with the degree bound 23
+  (a day); (4) transcendental orbits through polar points: extend verdict 8 to alternatives 1 and 3, then whether an
+  orbit closure S can avoid k = infinity (then k bounded on S; constant curvature theorem plus a maximum principle);
+  (5) level 6 as a filter on E_6, cheap on the orbit-closure candidates (`swarm/X75/REVIEW.md`, Next steps).
 - M132 referee (tooling, no lane): an assert in census_merge.py that all slices carry the same twist flag.
 
 ## Notes

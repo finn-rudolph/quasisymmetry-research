@@ -1,0 +1,7 @@
+alt1 bounded R=2 N=6 d=1 Z=None p=1 zval=0 msolve char 65521 variables 14 equations 56 UNIT UNIT (g2, 1 elements); input sha256 f03fa87eca8874cd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=4/3 N=6 d=1 Z=2 p=1 zval=0 msolve char 65521 variables 12 equations 46 UNIT UNIT (g2, 1 elements); input sha256 15be6c23e4d08e36; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=4/3 N=6 d=1 Z=-2 p=1 zval=0 msolve char 65521 variables 12 equations 46 UNIT UNIT (g2, 1 elements); input sha256 0ee8ba08cfb4b721; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+[sw] killed for memory (exit 143): most likely above 2 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+alt1 sqrt R=2 N=8 d=2 Z=1 p=1 zval=0 msolve char 65521 variables 12 equations 24 UNIT UNIT (g2, 1 elements); input sha256 a3eb7b36b44f662d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=2 N=8 d=2 Z=-1 p=1 zval=0 msolve char 65521 variables 12 equations 24 UNIT UNIT (g2, 1 elements); input sha256 8340af4eccfae519; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+DONE

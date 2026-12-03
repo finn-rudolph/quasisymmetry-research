@@ -1,0 +1,18 @@
+input 42 rows
+pivot C3_20 v10 14 terms
+pivot C3_19 v9 7 terms
+pivot L4_W11_19 z9 7 terms
+pivot L4_W11_18 v8 10 terms
+pivot C3_18 z8 10 terms
+pivot C3_16 v6 4 terms
+pivot L4_W11_16 z6 3 terms
+pivot C3_15 v5 4 terms
+pivot L4_W11_15 z5 9 terms
+pivot C3_13 v3 1 terms
+pivot H30_10 hFFF 6 terms
+pivot H40_10 hFFFF 13 terms
+pivot C3_10 hFF 2 terms
+linear pivots 13 remaining sizes [('kin', 9), ('L4_W11_20', 42), ('W30_15', 14), ('W30_16', 1), ('W30_18', 9), ('W30_19', 1), ('W30_20', 45), ('W31_20', 9), ('H30_15', 9), ('H30_16', 1), ('H30_18', 9), ('H30_19', 1), ('H30_20', 48), ('H40_15', 17), ('H40_16', 3), ('H40_18', 23), ('H40_19', 3), ('H40_20', 121), ('H41_20', 23)]
+variables ['b', 'xa', 'z3', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'ib'] sizes [132, 757, 165, 12, 171, 15, 709, 76, 84, 13, 165, 15, 812, 209, 47, 462, 52, 2316, 252, 6]
+OK; script sha256 d9e0a33aa56b2523; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB
+basis size 1 unit 1

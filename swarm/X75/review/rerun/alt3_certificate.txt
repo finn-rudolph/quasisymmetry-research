@@ -1,0 +1,44 @@
+mixed cubic sum verified; P on spinning branch = -15*T*(57*T + 1864)
+spinning indicial C3: 115808*(lambda + 2)*(14844*A*lambda**2 - 8158*A*lambda + 524755*A + 239590*B*lambda - 598975*B)/13771521
+spinning indicial L4_W11: -4*(7422*A*lambda**4 - 70509*A*lambda**3 + 164756*A*lambda**2 + 2094726*A*lambda - 1679216*A + 14844*B*lambda**3 + 307738*B*lambda**2 - 1128945*B*lambda + 1916720*B)/3711
+spinning indicial P: -(27543042*A*lambda**6 - 179029773*A*lambda**5 + 41603738964*A*lambda**4 - 362543573277*A*lambda**3 + 595515849492*A*lambda**2 + 7186814901202*A*lambda - 10049592124880*A + 55086084*B*lambda**5 + 5980951902*B*lambda**4 - 30370953885*B*lambda**3 + 1894749708312*B*lambda**2 - 4978007815423*B*lambda + 8827395929840*B)/107440872
+spinning indicial N: (55086084*A*lambda**6 + 5540263230*A*lambda**5 - 128200862847*A*lambda**4 + 874887091520*A*lambda**3 - 522925709065*A*lambda**2 - 17682275329796*A*lambda + 16953090039424*A + 889118490*B*lambda**5 - 12892218105*B*lambda**4 + 326285162320*B*lambda**3 - 3874204201985*B*lambda**2 + 10274173611260*B*lambda - 14357878064530*B)/107440872
+spinning rad3 degree 5: (231616*hF*lGG + 231616*hF*omG**2 + 231616*lFF + 18122007)/3711
+spinning rad4 degree 7: 57904*(54251640*hF - 463232*lFF*omG - 926464*mFFG + 76089475*omG)/41314563
+spinning indicial minor gcd: 1
+T=-57904/3711: det1=791338798074851844800/369096745276971, hFF*omG pivot=231616/3711, mFFF=-4627364211/9525208, P.3 remainder=204740771511825982669/104020760442060
+raw-row control T=-57904/3711: C3[-3]=W11[-2]=0, mixed sum[-3] agrees
+zero-spin T = -9
+indicial -9 C3: 9*A*(lambda + 2)*(8*lambda**2 - 11*lambda - 40)
+indicial -9 L4_W11: -2*B*(lambda - 5)*(8*lambda**2 - 59*lambda + 65)
+indicial -9 P: -B*(lambda - 5)*(16*lambda**4 - 262*lambda**3 + 4530*lambda**2 - 25367*lambda + 26573)/18
+indicial -9 N: A*(lambda - 8)*(lambda - 6)*(lambda**2 - 2*lambda - 6)*(8*lambda**2 - 107*lambda + 314)/9
+indicial -9 minor gcd: lambda - 5
+  H3, transverse power 0, degree 5: 4*k*(81*hF*lGG + 81*hF*omG**2 + 81*lFF + 352)/9
+  H3, transverse power 1, degree 5: 0
+  H3, transverse power 2, degree 5: 0
+  H3, transverse power 3, degree 5: 0
+  H4, transverse power 0, degree 7: -8*(81*lFF*omG + 162*mFFG - 800*omG)/3
+  H4, transverse power 1, degree 6: 0
+  H4, transverse power 2, degree 6: -4*(81*hF*lGG + 81*hF*omG**2 + 81*lFF + 352)
+  H4, transverse power 3, degree 6: 0
+  H4, transverse power 4, degree 6: 0
+T=-9: det1=257600/3, hFF*omG pivot=36, mFFF=6272/729, P.3 remainder=-136/135
+raw-row control T=-9: C3[-3]=W11[-2]=0, mixed sum[-3] agrees
+zero-spin T = 583/5
+indicial 583/5 C3: -583*A*(lambda + 2)*(40*lambda**2 - 683*lambda - 200)/25
+indicial 583/5 L4_W11: -2*B*(lambda + 3)*(40*lambda**2 - 1243*lambda + 5529)/5
+indicial 583/5 P: B*(80*lambda**5 - 2966*lambda**4 - 111472*lambda**3 + 3981331*lambda**2 - 4960320*lambda - 58332309)/1166
+indicial 583/5 N: -A*(200*lambda**6 - 9015*lambda**5 + 108610*lambda**4 - 1139814*lambda**3 + 8096424*lambda**2 - 4262392*lambda - 29289920)/2915
+indicial 583/5 minor gcd: 1
+  H3, transverse power 0, degree 5: -4*k*(339889*hF*lGG + 339889*hF*omG**2 + 339889*lFF + 628008)/2915
+  H3, transverse power 1, degree 5: 0
+  H3, transverse power 2, degree 5: 0
+  H3, transverse power 3, degree 5: 0
+  H4, transverse power 0, degree 7: -8*(339889*lFF*omG + 679778*mFFG - 20000*omG)/75
+  H4, transverse power 1, degree 6: 0
+  H4, transverse power 2, degree 6: 36*(339889*hF*lGG + 339889*hF*omG**2 + 339889*lFF + 628008)/2915
+  H4, transverse power 3, degree 6: 0
+  H4, transverse power 4, degree 6: 0
+T=583/5: det1=-7799405840272/1013005, hFF*omG pivot=-2332/5, mFFF=147616240/54042351, P.3 remainder=-297102433852/45885015
+raw-row control T=583/5: C3[-3]=W11[-2]=0, mixed sum[-3] agrees

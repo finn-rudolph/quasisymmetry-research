@@ -1,0 +1,19 @@
+alt2_certificate rc=0 17s
+alt1_r1q rc=0 2s
+alt1_r2q rc=0 1s
+alt1_s43n6 rc=0 1s
+alt1_s2q4 rc=0 1s
+alt1_s2frac2 rc=0 1s
+alt1_s2frac5 rc=0 1s
+alt1_indicial1 rc=0 1s
+alt1_indicial2 rc=0 1s
+alt1_fastspin43 rc=0 0s
+alt1_fastspin2 rc=0 1s
+alt1_zero_faces rc=0 1s
+alt1_zero_slow_cert rc=0 2s
+alt1_zero_corner rc=0 7s
+alt1_half rc=0 1s
+alt1_rone_cert rc=0 2s
+alt3_certificate rc=0 12s
+psi_certificate rc=0 1s
+DONE

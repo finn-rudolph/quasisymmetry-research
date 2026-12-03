@@ -1,0 +1,58 @@
+r = 1/3: x, ell ~ k^-1/3, z = O(k^1/3) with leading V = X(X - 1/3 L)
+rows evaluated N=12 145.0s
+C3       nominal s^-16 first nonzero s^-8 (relative 8) terms 5 correction-free True
+C3       nominal s^-16 first nonzero s^-7 (relative 9) terms 7 correction-free False
+L4_W11   nominal s^-12 first nonzero s^-6 (relative 6) terms 4 correction-free True
+L4_W11   nominal s^-12 first nonzero s^-4 (relative 8) terms 11 correction-free True
+L4_W11   nominal s^-12 first nonzero s^-3 (relative 9) terms 16 correction-free False
+L4_H03   nominal s^-13 first nonzero s^-5 (relative 8) terms 9 correction-free True
+L4_H03   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L4_H12   nominal s^-13 first nonzero s^-5 (relative 8) terms 9 correction-free True
+L4_H12   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L4_H21   nominal s^-13 first nonzero s^-5 (relative 8) terms 9 correction-free True
+L4_H21   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L4_H30   nominal s^-13 first nonzero s^-5 (relative 8) terms 9 correction-free True
+L4_H30   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L5_W12   nominal s^-15 first nonzero s^-9 (relative 6) terms 7 correction-free True
+L5_W12   nominal s^-15 first nonzero s^-7 (relative 8) terms 23 correction-free True
+L5_W12   nominal s^-15 first nonzero s^-6 (relative 9) terms 32 correction-free False
+L5_W21   nominal s^-15 first nonzero s^-9 (relative 6) terms 7 correction-free True
+L5_W21   nominal s^-15 first nonzero s^-7 (relative 8) terms 23 correction-free True
+L5_W21   nominal s^-15 first nonzero s^-6 (relative 9) terms 32 correction-free False
+L5_H04   nominal s^-16 first nonzero s^-8 (relative 8) terms 16 correction-free True
+L5_H04   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+L5_H13   nominal s^-16 first nonzero s^-8 (relative 8) terms 16 correction-free True
+L5_H13   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+L5_H22   nominal s^-16 first nonzero s^-8 (relative 8) terms 11 correction-free True
+L5_H22   nominal s^-16 first nonzero s^-7 (relative 9) terms 15 correction-free False
+L5_H31   nominal s^-16 first nonzero s^-8 (relative 8) terms 16 correction-free True
+L5_H31   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+L5_H40   nominal s^-16 first nonzero s^-8 (relative 8) terms 16 correction-free True
+L5_H40   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+P        nominal s^-15 first nonzero s^-9 (relative 6) terms 7 correction-free True
+P        nominal s^-15 first nonzero s^-7 (relative 8) terms 23 correction-free True
+P        nominal s^-15 first nonzero s^-6 (relative 9) terms 32 correction-free False
+N        nominal s^-15 first nonzero s^-3 (relative 12) terms 20 correction-free True
+N        nominal s^-15: zero through s^-3 (raise N)
+H3_0     nominal s^-13 first nonzero s^-5 (relative 8) terms 9 correction-free True
+H3_0     nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+H3_1     nominal s^-13 first nonzero s^-1 (relative 12) terms 4 correction-free True
+H3_1     nominal s^-13: zero through s^-1 (raise N)
+H3_2     nominal s^-13 first nonzero s^-5 (relative 8) terms 8 correction-free True
+H3_2     nominal s^-13 first nonzero s^-4 (relative 9) terms 12 correction-free False
+H3_3     nominal s^-13 first nonzero s^-1 (relative 12) terms 8 correction-free True
+H3_3     nominal s^-13: zero through s^-1 (raise N)
+H4_0     nominal s^-16 first nonzero s^-8 (relative 8) terms 16 correction-free True
+H4_0     nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+H4_1     nominal s^-16 first nonzero s^-4 (relative 12) terms 11 correction-free True
+H4_1     nominal s^-16: zero through s^-4 (raise N)
+H4_2     nominal s^-16 first nonzero s^-8 (relative 8) terms 14 correction-free True
+H4_2     nominal s^-16 first nonzero s^-7 (relative 9) terms 21 correction-free False
+H4_3     nominal s^-16 first nonzero s^-4 (relative 12) terms 14 correction-free True
+H4_3     nominal s^-16: zero through s^-4 (raise N)
+H4_4     nominal s^-16 first nonzero s^-6 (relative 10) terms 16 correction-free True
+H4_4     nominal s^-16 first nonzero s^-5 (relative 11) terms 28 correction-free False
+equations per series {'C3': 1, 'L4_W11': 2, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 2, 'N': 1, 'H3_0': 1, 'H3_1': 1, 'H3_2': 1, 'H3_3': 1, 'H4_0': 1, 'H4_1': 1, 'H4_2': 1, 'H4_3': 1, 'H4_4': 1}
+faces used ['C3[0]', 'L4_W11[0]', 'L4_W11[1]', 'L4_H03[0]', 'L4_H30[0]', 'L5_H04[0]', 'L5_H40[0]', 'P[0]', 'P[1]', 'N[0]', 'H3_0[0]', 'H3_1[0]', 'H3_2[0]', 'H3_3[0]', 'H4_0[0]', 'H4_1[0]', 'H4_2[0]', 'H4_3[0]', 'H4_4[0]', 'guard']
+faces r=1/3 guard=XLV hzero=True all=True char 0 variables 9 ['L', 'X', 'ib', 'lFF', 'lFG', 'mFFF', 'mFFG', 'omF', 'omG'] equations 20 OK; script sha256 5e08e4e9c09f24b2; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.12 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+total 145.1s

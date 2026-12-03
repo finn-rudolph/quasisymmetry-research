@@ -1,0 +1,17 @@
+X=0, beta=1 variables ('v2', 'z0', 'z2', 'z3', 'lGG', 'omF') equations 21 guards 0 -> UNIT UNIT (g2, 1 elements); input sha256 4e42490412e24780; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+X=1 Z=0 variables ('zg0', 'b', 'z0', 'z2', 'omF', 'omG') equations 12 guards 1 -> UNIT UNIT (g2, 1 elements); input sha256 0d8a2d0b6afcedd3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.14 GB
+X=1 Z!=0 variables ('zg0', 'zg1', 'b', 'z0', 'z2', 'omF', 'omG') equations 11 guards 2 -> UNIT UNIT (g2, 1 elements); input sha256 4301060a3a4655ed; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.14 GB
+alt1 bounded R=1 N=6 d=1 Z=None p=1 zval=0 msolve char 65519 variables 13 equations 35 UNIT UNIT (g2, 1 elements); input sha256 9842646b8bee4587; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 4.9 s; peak 1.10 GB
+alt1 bounded R=2 N=6 d=1 Z=None p=1 zval=0 msolve char 65519 variables 14 equations 56 UNIT UNIT (g2, 1 elements); input sha256 3353061e9deaa3a2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=4/3 N=6 d=1 Z=2 p=1 zval=0 msolve char 65519 variables 12 equations 46 UNIT UNIT (g2, 1 elements); input sha256 68cca45026a82515; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=4/3 N=6 d=1 Z=-2 p=1 zval=0 msolve char 65519 variables 12 equations 46 UNIT UNIT (g2, 1 elements); input sha256 bc8bbb98508a60e4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=2 N=4 d=1 Z=None p=1 zval=0 msolve char 65519 variables 18 equations 29 UNIT UNIT (g2, 1 elements); input sha256 656aa94249818e29; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 4.5 s; peak 0.57 GB
+alt1 sqrt R=2 N=8 d=2 Z=1 p=1 zval=0 msolve char 65519 variables 12 equations 24 UNIT UNIT (g2, 1 elements); input sha256 25c634cc44c4400d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=2 N=8 d=2 Z=-1 p=1 zval=0 msolve char 65519 variables 12 equations 24 UNIT UNIT (g2, 1 elements); input sha256 12d926bb6acd3a67; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 sqrt R=2 N=20 d=5 Z=2 p=1 zval=0 msolve char 65519 variables 13 equations 58 UNIT UNIT (g2, 1 elements); input sha256 ff9c5693a384de99; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.13 GB
+alt1 sqrt R=2 N=20 d=5 Z=-2 p=1 zval=0 msolve char 65519 variables 13 equations 58 UNIT UNIT (g2, 1 elements); input sha256 f158b482306bd098; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.13 GB
+alt1 zero R=0 N=7 d=1 Z=None p=1 zval=0 msolve char 65519 variables 20 equations 79 UNIT UNIT (g2, 1 elements); input sha256 1abc5328752aea05; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 zero R=0 N=7 d=1 Z=None p=1 zval=0 msolve char 65519 variables 20 equations 79 UNIT UNIT (g2, 1 elements); input sha256 f171d18d3653f932; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 zero R=0 N=6 d=1 Z=None p=2 zval=0 msolve char 65519 variables 18 equations 46 UNIT UNIT (g2, 1 elements); input sha256 3336d0d28fb2b51d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+alt1 zero R=0 N=6 d=1 Z=None p=2 zval=0 msolve char 65519 variables 18 equations 46 UNIT UNIT (g2, 1 elements); input sha256 8567e4d94b07c9c9; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+DONE

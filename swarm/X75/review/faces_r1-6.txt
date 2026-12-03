@@ -1,0 +1,49 @@
+r = 1/6: x, ell ~ k^-1/6, z = O(k^2/3) with leading V = X(X - 1/6 L)
+rows evaluated N=12 1214.8s
+C3       nominal s^-22 first nonzero s^-12 (relative 10) terms 5 correction-free True
+C3       nominal s^-22 first nonzero s^-11 (relative 11) terms 8 correction-free False
+L4_W11   nominal s^-20 first nonzero s^-10 (relative 10) terms 6 correction-free True
+L4_W11   nominal s^-20 first nonzero s^-9 (relative 11) terms 11 correction-free False
+L4_H03   nominal s^-21 first nonzero s^-11 (relative 10) terms 7 correction-free True
+L4_H03   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L4_H12   nominal s^-21 first nonzero s^-11 (relative 10) terms 7 correction-free True
+L4_H12   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L4_H21   nominal s^-21 first nonzero s^-11 (relative 10) terms 7 correction-free True
+L4_H21   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L4_H30   nominal s^-21 first nonzero s^-11 (relative 10) terms 7 correction-free True
+L4_H30   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L5_W12   nominal s^-25 first nonzero s^-15 (relative 10) terms 8 correction-free True
+L5_W12   nominal s^-25 first nonzero s^-14 (relative 11) terms 15 correction-free False
+L5_W21   nominal s^-25 first nonzero s^-15 (relative 10) terms 8 correction-free True
+L5_W21   nominal s^-25 first nonzero s^-14 (relative 11) terms 15 correction-free False
+L5_H04   nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+L5_H04   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H13   nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+L5_H13   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H22   nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+L5_H22   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H31   nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+L5_H31   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H40   nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+L5_H40   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+P        nominal s^-25 first nonzero s^-15 (relative 10) terms 8 correction-free True
+P        nominal s^-25 first nonzero s^-14 (relative 11) terms 15 correction-free False
+N        nominal s^-25: zero through s^-13 (raise N)
+H3_0     nominal s^-21 first nonzero s^-11 (relative 10) terms 7 correction-free True
+H3_0     nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+H3_1     nominal s^-21: zero through s^-9 (raise N)
+H3_2     nominal s^-21 first nonzero s^-11 (relative 10) terms 7 correction-free True
+H3_2     nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+H3_3     nominal s^-21: zero through s^-9 (raise N)
+H4_0     nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+H4_0     nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+H4_1     nominal s^-26: zero through s^-14 (raise N)
+H4_2     nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+H4_2     nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+H4_3     nominal s^-26: zero through s^-14 (raise N)
+H4_4     nominal s^-26 first nonzero s^-16 (relative 10) terms 9 correction-free True
+H4_4     nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+equations per series {'C3': 1, 'L4_W11': 1, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 1, 'H3_0': 1, 'H3_2': 1, 'H4_0': 1, 'H4_2': 1, 'H4_4': 1}
+faces used ['C3[0]', 'L4_W11[0]', 'L4_H03[0]', 'L4_H30[0]', 'L5_H04[0]', 'L5_H40[0]', 'P[0]', 'H3_0[0]', 'H3_2[0]', 'H4_0[0]', 'H4_2[0]', 'H4_4[0]', 'guard']
+faces r=1/6 guard=XLV hzero=True all=True char 0 variables 3 ['L', 'X', 'ib'] equations 13 OK; script sha256 e667bbeb9ca329f7; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.12 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+total 1214.9s

@@ -1,0 +1,115 @@
+== r1-3 --d 3 --p 2 --guard XLV --all --N 12
+C3       nominal s^-16 first nonzero s^-7 (relative 9) terms 7 correction-free False
+L4_W11   nominal s^-12 first nonzero s^-3 (relative 9) terms 16 correction-free False
+L4_H03   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L4_H12   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L4_H21   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L4_H30   nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+L5_W12   nominal s^-15 first nonzero s^-6 (relative 9) terms 32 correction-free False
+L5_W21   nominal s^-15 first nonzero s^-6 (relative 9) terms 32 correction-free False
+L5_H04   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+L5_H13   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+L5_H22   nominal s^-16 first nonzero s^-7 (relative 9) terms 15 correction-free False
+L5_H31   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+L5_H40   nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+P        nominal s^-15 first nonzero s^-6 (relative 9) terms 32 correction-free False
+N        nominal s^-15: zero through s^-3 (raise N)
+H3_0     nominal s^-13 first nonzero s^-4 (relative 9) terms 13 correction-free False
+H3_1     nominal s^-13: zero through s^-1 (raise N)
+H3_2     nominal s^-13 first nonzero s^-4 (relative 9) terms 12 correction-free False
+H3_3     nominal s^-13: zero through s^-1 (raise N)
+H4_0     nominal s^-16 first nonzero s^-7 (relative 9) terms 23 correction-free False
+H4_1     nominal s^-16: zero through s^-4 (raise N)
+H4_2     nominal s^-16 first nonzero s^-7 (relative 9) terms 21 correction-free False
+H4_3     nominal s^-16: zero through s^-4 (raise N)
+H4_4     nominal s^-16 first nonzero s^-5 (relative 11) terms 28 correction-free False
+equations per series {'C3': 1, 'L4_W11': 2, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 2, 'N': 1, 'H3_0': 1, 'H3_1': 1, 'H3_2': 1, 'H3_3': 1, 'H4_0': 1, 'H4_1': 1, 'H4_2': 1, 'H4_3': 1, 'H4_4': 1}
+faces r=1/3 guard=XLV hzero=True all=True char 0 variables 9 ['L', 'X', 'ib', 'lFF', 'lFG', 'mFFF', 'mFFG', 'omF', 'omG'] equations 20 OK; script sha256 5e08e4e9c09f24b2; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.12 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+== r2-3 --d 3 --p 4 --guard XLV --all --N 12
+C3       nominal s^-12 first nonzero s^-3 (relative 9) terms 7 correction-free False
+L4_W11   nominal s^-8 first nonzero s^-1 (relative 7) terms 4 correction-free False
+L4_H03   nominal s^-9 first nonzero s^0 (relative 9) terms 13 correction-free False
+L4_H12   nominal s^-9 first nonzero s^0 (relative 9) terms 13 correction-free False
+L4_H21   nominal s^-9 first nonzero s^0 (relative 9) terms 13 correction-free False
+L4_H30   nominal s^-9 first nonzero s^0 (relative 9) terms 13 correction-free False
+L5_W12   nominal s^-11 first nonzero s^-4 (relative 7) terms 10 correction-free False
+L5_W21   nominal s^-11 first nonzero s^-4 (relative 7) terms 10 correction-free False
+L5_H04   nominal s^-12 first nonzero s^-3 (relative 9) terms 23 correction-free False
+L5_H13   nominal s^-12 first nonzero s^-3 (relative 9) terms 23 correction-free False
+L5_H22   nominal s^-12 first nonzero s^-3 (relative 9) terms 15 correction-free False
+L5_H31   nominal s^-12 first nonzero s^-3 (relative 9) terms 23 correction-free False
+L5_H40   nominal s^-12 first nonzero s^-3 (relative 9) terms 23 correction-free False
+P        nominal s^-11 first nonzero s^-4 (relative 7) terms 10 correction-free False
+N        nominal s^-11: zero through s^1 (raise N)
+H3_0     nominal s^-9 first nonzero s^0 (relative 9) terms 13 correction-free False
+H3_1     nominal s^-9 first nonzero s^2 (relative 11) terms 4 correction-free False
+H3_2     nominal s^-9 first nonzero s^0 (relative 9) terms 12 correction-free False
+H3_3     nominal s^-9 first nonzero s^2 (relative 11) terms 8 correction-free False
+H4_0     nominal s^-12 first nonzero s^-3 (relative 9) terms 23 correction-free False
+H4_1     nominal s^-12 first nonzero s^-1 (relative 11) terms 11 correction-free False
+H4_2     nominal s^-12 first nonzero s^-3 (relative 9) terms 21 correction-free False
+H4_3     nominal s^-12 first nonzero s^-1 (relative 11) terms 14 correction-free False
+H4_4     nominal s^-12: zero through s^0 (raise N)
+equations per series {'C3': 1, 'L4_W11': 2, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 2, 'N': 2, 'H3_0': 1, 'H3_1': 1, 'H3_2': 1, 'H3_3': 1, 'H4_0': 1, 'H4_1': 1, 'H4_2': 1, 'H4_3': 1, 'H4_4': 1}
+faces r=2/3 guard=XLV hzero=True all=True char 0 variables 11 ['L', 'X', 'ib', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG'] equations 21 OK; script sha256 747b5877f3fe131e; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.13 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+== r3-2 --d 1 --p 3 --guard XLV --all --N 12
+C3       nominal s^-4 first nonzero s^3 (relative 7) terms 9 correction-free False
+L4_W11   nominal s^-2 first nonzero s^2 (relative 4) terms 6 correction-free False
+L4_H03   nominal s^-3 first nonzero s^3 (relative 6) terms 19 correction-free False
+L4_H12   nominal s^-3 first nonzero s^3 (relative 6) terms 15 correction-free False
+L4_H21   nominal s^-3 first nonzero s^3 (relative 6) terms 15 correction-free False
+L4_H30   nominal s^-3 first nonzero s^3 (relative 6) terms 19 correction-free False
+L5_W12   nominal s^-3 first nonzero s^1 (relative 4) terms 15 correction-free False
+L5_W21   nominal s^-3 first nonzero s^1 (relative 4) terms 15 correction-free False
+L5_H04   nominal s^-4 first nonzero s^2 (relative 6) terms 37 correction-free False
+L5_H13   nominal s^-4 first nonzero s^2 (relative 6) terms 36 correction-free False
+L5_H22   nominal s^-4 first nonzero s^3 (relative 7) terms 25 correction-free False
+L5_H31   nominal s^-4 first nonzero s^2 (relative 6) terms 36 correction-free False
+L5_H40   nominal s^-4 first nonzero s^2 (relative 6) terms 37 correction-free False
+P        nominal s^-3 first nonzero s^1 (relative 4) terms 15 correction-free False
+N        nominal s^-3 first nonzero s^3 (relative 6) terms 11 correction-free False
+H3_0     nominal s^-3 first nonzero s^4 (relative 7) terms 19 correction-free False
+H3_1     nominal s^-3 first nonzero s^3 (relative 6) terms 6 correction-free False
+H3_2     nominal s^-3 first nonzero s^4 (relative 7) terms 16 correction-free False
+H3_3     nominal s^-3 first nonzero s^3 (relative 6) terms 8 correction-free False
+H4_0     nominal s^-4 first nonzero s^3 (relative 7) terms 37 correction-free False
+H4_1     nominal s^-4 first nonzero s^2 (relative 6) terms 17 correction-free False
+H4_2     nominal s^-4 first nonzero s^3 (relative 7) terms 31 correction-free False
+H4_3     nominal s^-4 first nonzero s^2 (relative 6) terms 21 correction-free False
+H4_4     nominal s^-4 first nonzero s^4 (relative 8) terms 18 correction-free False
+equations per series {'C3': 2, 'L4_W11': 2, 'L4_H03': 2, 'L4_H30': 2, 'L5_H04': 2, 'L5_H40': 2, 'P': 2, 'N': 2, 'H3_0': 2, 'H3_1': 1, 'H3_2': 2, 'H3_3': 1, 'H4_0': 2, 'H4_1': 1, 'H4_2': 2, 'H4_3': 1, 'H4_4': 2}
+faces r=3/2 guard=XLV hzero=True all=True char 0 variables 11 ['L', 'X', 'ib', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG'] equations 31 OK; script sha256 c8037d82e4b30f9b; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.10 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+== r1-6 --d 3 --p 1 --guard XLV --all --N 12
+C3       nominal s^-22 first nonzero s^-11 (relative 11) terms 8 correction-free False
+L4_W11   nominal s^-20 first nonzero s^-9 (relative 11) terms 11 correction-free False
+L4_H03   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L4_H12   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L4_H21   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L4_H30   nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+L5_W12   nominal s^-25 first nonzero s^-14 (relative 11) terms 15 correction-free False
+L5_W21   nominal s^-25 first nonzero s^-14 (relative 11) terms 15 correction-free False
+L5_H04   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H13   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H22   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H31   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+L5_H40   nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+P        nominal s^-25 first nonzero s^-14 (relative 11) terms 15 correction-free False
+N        nominal s^-25: zero through s^-13 (raise N)
+H3_0     nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+H3_1     nominal s^-21: zero through s^-9 (raise N)
+H3_2     nominal s^-21 first nonzero s^-10 (relative 11) terms 13 correction-free False
+H3_3     nominal s^-21: zero through s^-9 (raise N)
+H4_0     nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+H4_1     nominal s^-26: zero through s^-14 (raise N)
+H4_2     nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+H4_3     nominal s^-26: zero through s^-14 (raise N)
+H4_4     nominal s^-26 first nonzero s^-15 (relative 11) terms 17 correction-free False
+equations per series {'C3': 1, 'L4_W11': 1, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 1, 'H3_0': 1, 'H3_2': 1, 'H4_0': 1, 'H4_2': 1, 'H4_4': 1}
+faces r=1/6 guard=XLV hzero=True all=True char 0 variables 3 ['L', 'X', 'ib'] equations 13 OK; script sha256 e667bbeb9ca329f7; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.12 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+== r1-2_first --d 1 --p 1 --guard XLV --N 12
+equations per series {'C3': 1, 'L4_W11': 1, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 1, 'N': 1, 'H3_0': 1, 'H3_1': 1, 'H3_2': 1, 'H3_3': 1, 'H4_0': 1, 'H4_1': 1, 'H4_2': 1, 'H4_3': 1, 'H4_4': 1}
+faces r=1/2 guard=XLV hzero=True all=False char 0 variables 9 ['L', 'X', 'ib', 'lFF', 'lFG', 'mFFF', 'mFFG', 'omF', 'omG'] equations 18 OK; script sha256 ee90b7819cfadbc0; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.16 GB {'unit': '1', 'gbsize': '1', 'dim': '-1', 'verified': '1'}
+DONE
+== r1-2_first_guardX --d 1 --p 1 --guard X --N 12 (control: V = 0 allowed)
+equations per series {'C3': 1, 'L4_W11': 1, 'L4_H03': 1, 'L4_H30': 1, 'L5_H04': 1, 'L5_H40': 1, 'P': 1, 'N': 1, 'H3_0': 1, 'H3_1': 1, 'H3_2': 1, 'H3_3': 1, 'H4_0': 1, 'H4_1': 1, 'H4_2': 1, 'H4_3': 1, 'H4_4': 1}
+faces r=1/2 guard=X hzero=True all=False char 0 variables 9 ['L', 'X', 'ib', 'lFF', 'lFG', 'mFFF', 'mFFG', 'omF', 'omG'] equations 18 OK; script sha256 f30ff4d91a77ef4b; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.17 GB {'unit': '0', 'gbsize': '6', 'dim': '3', 'verified': '0'}
