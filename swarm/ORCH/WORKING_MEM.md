@@ -12,7 +12,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   same worktree (R14 JOBS.md SUB row 12-02 20:50); never M122's code again. On CERTIFICATE OK: tell the user first;
   then refcheck.py (about 3x the file in memory), a referee batched with the ILINE6 and UNIVPURE7 addenda, PROOF_B.md;
   then remove the LU file (195 GB) with cluster_rm.sh.
-- **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 09:25): all confirmed, CLAIM. C53t/C61t: a late
+- **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
 - **X75 RUNNING** from 08:40 (Astra ultra, codex_lane.sh, CODEX_HOURS=4; cores 0-3, 3 GB): (R5) nonconstant curvature,
   alternative-2 poles first, E_6 secondary. Its brief writer's first test is unrefereed (BRIEF_NOTES.md).
