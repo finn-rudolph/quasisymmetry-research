@@ -1,0 +1,26 @@
+jets 0.0s
+rows 1.3s; terms {'C3': 134, 'L4_W11': 404, 'L5_W12': 5558, 'L5_W21': 5558, 'L4_H03': 2160, 'L5_H04': 14086, 'P': 2866, 'N': 2692}
+top faces on (Fraction(1, 100), Fraction(1, 4)), no constants fixed
+   C3: no single top on the interval ('C3', (Fraction(1, 100), Fraction(1, 4)), [(6, 6), (4, 0), (4, 2), (4, 3)])
+   L4_W11  on (Fraction(1, 100), Fraction(1, 4)): top k^(6/2 - 8 r); correction-free part -X**3*(L*r - X)**3*(40*L**2*r**2 - 28*L**2*r + 4*L**2 + 8*L*X*r - 2*L*X + X**2)/2; corrections in the group: True
+      on V = 0: X = rL -> 0; X = 0 -> 0
+   P       on (Fraction(1, 100), Fraction(1, 4)): top k^(9/2 - 12 r); correction-free part X**5*(L*r - X)**5*(142*L**2*r**2 - 90*L**2*r + 12*L**2 + 15*L*X*r - 3*L*X + X**2)/2; corrections in the group: True
+      on V = 0: X = rL -> 0; X = 0 -> 0
+   N       on (Fraction(1, 100), Fraction(1, 4)): top k^(7/2 - 11 r); correction-free part -X**4*(L*r - X)**4*(2720*L**3*r**3 - 3104*L**3*r**2 + 1112*L**3*r - 120*L**3 + 1476*L**2*X*r**2 - 994*L**2*X*r + 146*L**2*X + 183*L*X**2*r - 57*L*X**2 + 10*X**3)/8; corrections in the group: True
+      on V = 0: X = rL -> 0; X = 0 -> 0
+   L4_H03: no single top on the interval ('L4_H03', (Fraction(1, 100), Fraction(1, 4)), [(7, 10), (5, 4), (5, 6), (5, 7)])
+   L5_H04: no single top on the interval ('L5_H04', (Fraction(1, 100), Fraction(1, 4)), [(10, 14), (8, 8), (8, 10), (8, 11)])
+top faces on (Fraction(1, 1), Fraction(3, 2)), no constants fixed
+   C3      on (Fraction(1, 1), Fraction(3, 2)): top k^(4/2 - 0 r); correction-free part -hFF; corrections in the group: False
+      on V = 0: X = rL -> -hFF; X = 0 -> -hFF
+   L4_W11  on (Fraction(1, 1), Fraction(3, 2)): top k^(2/2 - 0 r); correction-free part 4*(lFF + omF**2 - 6*omF + 12); corrections in the group: False
+      on V = 0: X = rL -> 4*(lFF + omF**2 - 6*omF + 12); X = 0 -> 4*(lFF + omF**2 - 6*omF + 12)
+   P       on (Fraction(1, 1), Fraction(3, 2)): top k^(3/2 - 0 r); correction-free part 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228; corrections in the group: False
+      on V = 0: X = rL -> 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228; X = 0 -> 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+   N       on (Fraction(1, 1), Fraction(3, 2)): top k^(1/2 - 0 r); correction-free part 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG); corrections in the group: False
+      on V = 0: X = rL -> 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG); X = 0 -> 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+   L4_H03  on (Fraction(1, 1), Fraction(3, 2)): top k^(3/2 - 0 r); correction-free part -(9*hFF + 2*hFFF)/12; corrections in the group: False
+      on V = 0: X = rL -> -(9*hFF + 2*hFFF)/12; X = 0 -> -(9*hFF + 2*hFFF)/12
+   L5_H04  on (Fraction(1, 1), Fraction(3, 2)): top k^(4/2 - 0 r); correction-free part -(75*hFF + 36*hFFF + 4*hFFFF)/96; corrections in the group: False
+      on V = 0: X = rL -> -(75*hFF + 36*hFFF + 4*hFFFF)/96; X = 0 -> -(75*hFF + 36*hFFF + 4*hFFFF)/96
+total 60.9s

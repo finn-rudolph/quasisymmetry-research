@@ -13,9 +13,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   tooling lane (recommendations list).
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
-- **Brief writers running** (3 Dec, the user agreed both lanes): M137 (X75 to ACCEPTED: X73's faces and the h_F = 0
-  classification in r; Opus xhigh, cores 0-3, 4 h) and X78 (transcendental orbits in E_6, X75 referee's steps 4-5;
-  Astra max, cores 12-15, 4 h). Read each brief critically, then launch per ORCH step 3.
+- **M137 RUNNING** from 11:48 (4 h; Opus xhigh Agent, cores 0-3, 3 GB): X75's algebraic (R5) to ACCEPTED. Changes the
+  grade, not the frontier (brief writer's critic). **X78's brief writer** running (cores 12-15).
+- **Memory shares:** M137 3, X77's referee 3, X78 (writer, then lane) 3 = 9 GB. Before resuming M136, wait for a
+  slot (X77's referee ends) or lower the shares.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -31,7 +32,6 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **Known-theorems list** written and committed (`statements/KNOWN_THEOREMS.md`, 3 Dec 10:05; 176 lines, 86 graph ids
   checked). Attach it to the briefs of bare-question exploration lanes. Update it after each graph merge (proposed to
   the user for rules/close/). Its X76 entry needs a graph id after the merge.
-- **Memory shares:** X75 3, M136 3, X77 (brief writer, then lane) 3 = 9 GB.
 - **C53t, C61t reruns** (24 h each): 31463542 (C53t, 13 slices left), 31463544 (C61t 0-31); 31467305, 31467306 (C61t
   32-63, 96-127; resubmitted 08:58 after an instant failure on node2629, now excluded by hand). Expected C53t exactly
   2 helical, C61t 0. Answers: OUT rows; a late referee (M132 REVIEW addendum, survivors_indep.py).
@@ -68,5 +68,5 @@ Raise the sensible ones with the user when planning (the user, 3 Dec). Remove a 
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M137, X78. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
+- Next free IDs: M138, X78. Astra lanes in the repository: `swarm/ORCH/codex_lane.sh`; independent: `independent_lane.sh`.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint).
