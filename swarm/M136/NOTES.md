@@ -75,3 +75,14 @@ STATUS 10:00 | now: waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3; resu
     -1, N2, N4, E1, D2/D3 become affine in lFF (non-unit coefficients). Slices: S2 with omF, lFF, e4 fixed 3.1 s
     (4.5 s plain); S1 with e3, omF, lFF, e4 fixed 11.2 s (5.2 s plain); S2 5-unknown slice still killed at 2.6 GB.
     No gain worth a new request.
+16. **H rows** (X73's L5_H22, L5_H13, L5_H31; lane/hrows_test.py, .txt; numeric Hurwitz rows, 1000037): linear in
+    (mFFF, mFGG, hFFF, hFFFF) (hFFF, hFFFF: new profile constants, constant along the orbit). At random Fix points
+    W12 + H rows reach (rank 4, aug rank 5) at truncation n = 1 (W12 alone: n = 2); Killing points stay consistent
+    (rank = aug rank = 3 at every n): control passes. At Fix, H22_1 = 0 identically and H31_k = +-H13_k (duplicates).
+    Symbolic (build_l5.py --hrows, stratum.py --hrows): m eliminated by rows 0, j; G = 3x3 minors of the reduced
+    (hFFF, hFFFF, 1)-rows. S1: G(H22_0, H13_0, H13_1) degree 19 (D2: 17), others 22-24. Cross-checked against numeric
+    det5 (lane/xcheck_h.py, .txt: ALL OK). No speed-up: S1 4-unknown slice 5.0 s (5.2 plain), rung 1 7.4 s (7.4),
+    S1 and S2 5-unknown slices still killed at 2.6 GB. The extra conditions come at degree >= 19, above where F4
+    finds the unit.
+17. EQX (cluster, 65537): X8_R9 against X6_R7: ST3 326 s / 24.3 GB (358 s / 23.7 GB), S1R2 195 s / 22.9 GB
+    (556 s / 23 GB; node noise: 65521 took 224 s). Memory unchanged: longer lists do not help.

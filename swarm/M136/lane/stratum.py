@@ -37,6 +37,8 @@ ap.add_argument('--dumpeqs', default=None, help='pickle the equations (dicts ove
 ap.add_argument('--lam', action='store_true', help='chart Lam = lFF + omF^2 + gam^2 lGG (stored in the lFF slot; J\' at Fix contains lFF, lGG only so); KC4 is then affine in Lam with a unit coefficient, free of lGG')
 ap.add_argument('--fix', default=None, help='name=value,... : fix these unknowns (a slice; not a decision)')
 ap.add_argument('--drop', default='', help='comma list of equation labels to drop (e.g. D3,D4: a control)')
+ap.add_argument('--hrows', default='', help='add the level-5 H rows of the dump (build_l5.py --hrows): with m eliminated by the pivot rows 0, j, each H row is a 3-vector in (hFFF, hFFFF, 1); equations G = 3x3 minors (pivot pair + each other row), e.g. ALL or L5_H22:0,L5_H13:0,..')
+ap.add_argument('--hpairs', type=int, default=1, help='number of pivot pairs for the H minors')
 ap.add_argument('--kcchart', action='store_true', help='chart (gam, bet, e1, e2, e3, omF, lFF, e4): e_i = KC_i replaces hF, rho, hFF, lGG (each affine with a unit coefficient after the previous ones); e_i stored in the replaced slot')
 ap.add_argument('--order', default=None, help='comma list: msolve variable order (default: gam,bet,... as in the dump)')
 args = ap.parse_args()
@@ -52,6 +54,13 @@ rows = {k: [ctx.from_dict(x) for x in dd['rows'][k]] for k in range(args.nmax + 
 N = {k: ctx.from_dict(dd['N'][k]) for k in range(2, args.Kxi + 1, 2)}
 J = args.j
 assert 1 <= J <= 4
+H = []
+if args.hrows:
+    assert not (args.lam or args.echart or args.kcchart), 'H rows: default chart only'
+    hsel = [(nm, k) for nm, v in dd['hrows'].items() for k in range(len(v))] if args.hrows == 'ALL' else \
+        [(x.split(':')[0], int(x.split(':')[1])) for x in args.hrows.split(',')]
+    H = [((nm, k), [ctx.from_dict(x) for x in dd['hrows'][nm][k]]) for nm, k in hsel]
+    H = [(lb, h) for lb, h in H if not all(x.is_zero() for x in h)]
 if args.lam:
     ls = list(G); ls[ix['lFF']] = G[ix['lFF']] - G[ix['omF']] ** 2 - G[ix['gam']] ** 2 * G[ix['lGG']]
     rows = {k: [x.compose(*ls, ctx=ctx) for x in v] for k, v in rows.items()}
@@ -105,6 +114,7 @@ for i, var in enumerate(subs_vars):
     rows = {k: [subst(x, var, num, den, max(y.degrees()[jv] for y in v)) for x in v] for k, v in rows.items()}
     N = {k: subst(f, var, num, den) for k, f in N.items()}
     KC = [subst(f, var, num, den) for f in KC]
+    H = [(lb, [subst(x, var, num, den, max(y.degrees()[jv] for y in h)) for x in h]) for lb, h in H]
 r0 = rows[0]
 E = []
 for r in range(1, J):
@@ -150,6 +160,37 @@ for tr in [t for t in args.minors.split(',') if t]:
         print('  minor %s vanishes identically on the stratum: skipped' % tr, flush=True)
         continue
     eqs.append(strip_units(mnr)); labels.append('M' + tr)
+if H:
+    rj = rows[J]
+    A1 = r0[1] * rj[2] - r0[2] * rj[1]
+    A2 = r0[2] * rj[0] - r0[0] * rj[2]
+    mu_ = r0[0] * rj[1] - r0[1] * rj[0]
+    red = []
+    for lb, h in H:     # h = (c_mFFF, c_mFGG, c_hFFF, c_hFFFF, c_1); m = (A1, A2)/mu from rows 0, j
+        v = [h[2], h[3], h[0] * A1 + h[1] * A2 + h[4] * mu_]
+        red.append(('%s%d' % (lb[0][-3:], lb[1]), v))
+    print('  H rows used: %s' % [lb for lb, _ in red], flush=True)
+    pairs = []
+    for a_ in range(len(red)):
+        for b_ in range(a_ + 1, len(red)):
+            mn = red[a_][1][0] * red[b_][1][1] - red[a_][1][1] * red[b_][1][0]
+            if not mn.is_zero() and len(pairs) < args.hpairs:
+                pairs.append((a_, b_))
+                print('  H pivot pair %s, %s: 2x2 minor %d terms, degree %d' % (red[a_][0], red[b_][0], len(mn), mn.total_degree()), flush=True)
+    seen = set()
+    for a_, b_ in pairs:
+        for c_ in range(len(red)):
+            if c_ in (a_, b_):
+                continue
+            key = tuple(sorted((a_, b_, c_)))
+            if key in seen:
+                continue
+            seen.add(key)
+            gg = det3(red[a_][1], red[b_][1], red[c_][1])
+            if gg.is_zero():
+                print('  G(%s,%s,%s) vanishes identically' % (red[a_][0], red[b_][0], red[c_][0]), flush=True)
+                continue
+            eqs.append(strip_units(gg)); labels.append('G%s_%s_%s' % (red[a_][0], red[b_][0], red[c_][0]))
 fixd = dict((kv.split('=')[0], int(kv.split('=')[1]) % p) for kv in args.fix.split(',')) if args.fix else {}
 if fixd:
     fa = [ctx.constant(fixd[n]) if n in fixd else G[i] for i, n in enumerate(names)]
@@ -228,7 +269,7 @@ if args.dumpeqs:
     pickle.dump({'labels': labels, 'eqs': [f.to_dict() for f in eqs], 'target': kcj.to_dict(), 'names': names,
                  'subs': subs_vars, 'lam': args.lam, 'fix': fixd}, open(args.dumpeqs, 'wb'))
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', '_e' if args.echart else ('_kc' if args.kcchart else ''), '_d%d_s%d' % (args.plane, args.seed) if args.plane else ('_h%s_s%d' % (args.hyper, args.seed) if args.hyper else ''), args.tag)
+tag = 'S%d_p%d_X%d_R%d_g%d%s%s%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', ('_e' if args.echart else ('_kc' if args.kcchart else '')) + ('_H%d' % args.hpairs if args.hrows else ''), '_d%d_s%d' % (args.plane, args.seed) if args.plane else ('_h%s_s%d' % (args.hyper, args.seed) if args.hyper else ''), args.tag)
 guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in fv): 1}
 files = []
 for kind in args.kinds.split(','):

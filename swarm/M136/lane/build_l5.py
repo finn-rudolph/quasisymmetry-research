@@ -41,6 +41,9 @@ ap.add_argument('--dump', default=None, help='pickle {name: (vars, dict)} of the
 ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--tgt', default='T', help='T (random combination of KC1..KC4) or KC1 (stratum KC1 != 0)')
 ap.add_argument('--maxgb', type=float, default=2.6)
+ap.add_argument('--hrows', default='', help='comma list of level-5 H rows of X73 export (e.g. L5_H22,L5_H13,L5_H31): their '
+                'parts in the linear unknowns (mFFF, mFGG, hFFF, hFFFF, 1) at Fix, orders 0..--hmax, go into the dump')
+ap.add_argument('--hmax', type=int, default=2)
 args = ap.parse_args()
 p = args.p
 from sympy import sqrt_mod
@@ -178,10 +181,10 @@ J = {'Q0': g('Q0'), 'Qb0': g('Qb0'), 'Q1': g('Q1'), 'Qb1': g('Qb1'), 'Q2': (Q2, 
      'K0': g('K0'), 'Kb0': g('Kb0'), 'g0': g('g0'), 'gb0': g('gb0')}
 J['u0'] = (ctx.constant(1), tuple(1 if j == idx['K0'] else 0 for j in range(n)))
 J['ub0'] = (ctx.constant(1), tuple(1 if j == idx['Kb0'] else 0 for j in range(n)))
-for k in range(3, 6):
+for k in range(3, 7 if args.hrows else 6):
     J['Q%d' % k] = D(J['Q%d' % (k - 1)])
     J['Qb%d' % k] = D(J['Qb%d' % (k - 1)])
-print('jets Q3..Q5 built (%.1fs): terms %s' % (time.time() - t00, [len(J['Q%d' % k][0]) for k in range(2, 6)]),
+print('jets built (%.1fs): terms %s' % (time.time() - t00, [len(J['Q%d' % k][0]) for k in range(2, 7 if args.hrows else 6)]),
       flush=True)
 
 row = json.loads((ROOT / 'swarm/X73/brief/res_L45.json').read_text())['L5_W12']
@@ -293,6 +296,46 @@ if d == 0 and not args.top:
             print('  check W_%d at %s: symbolic == numeric * bet^%d: %s' % (k, pt, e, ok), flush=True)
             assert ok
 
+HK = ('mFFF', 'mFGG', 'hFFF', 'hFFFF', None)
+HROWS = {}
+for hname in [x for x in args.hrows.split(',') if x]:
+    hraw = json.loads((ROOT / 'swarm/X73/brief/res_L45.json').read_text())[hname]
+    hp = {}
+    for num, den_, factors in hraw:
+        co = num * pow(den_, -1, p) % p
+        key, cs, at, dead = None, [], [], False
+        for v, e in factors:
+            if v == 'I':
+                co = co * pow(I, e, p) % p
+            elif v in ZERO:
+                dead = True
+            elif v in HK:
+                assert e == 1 and key is None, (hname, factors)
+                key = v
+            elif v in SYM:
+                cs += [SYM.index(v)] * e
+            else:
+                at += [v] * e
+        if dead or co == 0:
+            continue
+        term = const_r(co)
+        for i in cs:
+            term = mulr(term, (CONS[i], tuple([0] * n)))
+        for v in at:
+            term = mulr(term, J[v])
+        hp.setdefault(key, []).append(term)
+    HR = {k: addr(*v) for k, v in hp.items()}
+    hrows = []
+    for k in range(args.hmax + 1):
+        fx = {key: fix(HR[key]) if key in HR else (S.constant(0), 0) for key in HK}
+        e = max(x[1] for x in fx.values())
+        hrows.append([fx[key][0] * bet ** (e - fx[key][1]) for key in HK])
+        if k < args.hmax:
+            HR = {key: D(v) for key, v in HR.items()}
+        print('  %s order %d at Fix: terms %s (%.1fs, maxrss %.2f GB)' % (hname, k, [len(x) for x in hrows[-1]],
+              time.time() - t00, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6), flush=True)
+    HROWS[hname] = hrows
+
 W = {}
 for k in range(2, NM + 1):
     W[k] = strip(det3([r0, r1, row_at(k)]))
@@ -324,7 +367,8 @@ if args.dump:
     dd = {'names': ('gam', 'bet', 'rho') + TN, 'p': p, 'ci': ci,
           'N': {k: v.to_dict() for k, v in NX.items()}, 'W': {k: v.to_dict() for k, v in W.items()},
           'KC': [f.to_dict() for f in (KC1, KC2, KC3, KC4)],
-          'rows': {k: [x.to_dict() for x in row_at(k)] for k in range(NM + 1)}}
+          'rows': {k: [x.to_dict() for x in row_at(k)] for k in range(NM + 1)},
+          'hrows': {nm: [[x.to_dict() for x in r] for r in v] for nm, v in HROWS.items()}}
     pickle.dump(dd, open(args.dump, 'wb'))
     print('dumped to', args.dump, flush=True)
 out = Path(args.out)

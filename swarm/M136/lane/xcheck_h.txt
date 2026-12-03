@@ -1,0 +1,11 @@
+gam, bet = [38000, 10952]  GH220_H130_H131: numeric/symbolic ratio 7270, 7270 -> OK
+gam, bet = [38000, 10952]  GH220_H130_H132: numeric/symbolic ratio 37526, 37526 -> OK
+gam, bet = [38000, 10952]  GH220_H130_H222: numeric/symbolic ratio 37526, 37526 -> OK
+gam, bet = [38000, 10952]  GH220_H131_H132: numeric/symbolic ratio 15143, 15143 -> OK
+gam, bet = [38000, 10952]  GH220_H131_H222: numeric/symbolic ratio 15143, 15143 -> OK
+gam, bet = [3247, 13881]  GH220_H130_H131: numeric/symbolic ratio 15690, 15690 -> OK
+gam, bet = [3247, 13881]  GH220_H130_H132: numeric/symbolic ratio 20392, 20392 -> OK
+gam, bet = [3247, 13881]  GH220_H130_H222: numeric/symbolic ratio 20392, 20392 -> OK
+gam, bet = [3247, 13881]  GH220_H131_H132: numeric/symbolic ratio 23476, 23476 -> OK
+gam, bet = [3247, 13881]  GH220_H131_H222: numeric/symbolic ratio 23476, 23476 -> OK
+ALL OK
