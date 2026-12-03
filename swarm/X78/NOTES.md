@@ -1,4 +1,4 @@
-STATUS 13:51 | now: two-prime level-six dimension count | since last: referee documentation and five certificate reruns complete | next: test Psi on guarded V(G), then prolong the critical family
+STATUS 14:02 | now: two-prime random position-line tests | since last: smooth V(G) component of dimension 3 in characteristic zero with nonzero Psi; four-velocity G fibres of length 1226 killed by Psi at both primes | next: larger slice and transverse obstructions
 
 Work routes. Start with the explicit logarithmically regular zero-sum boundary. Retain all earlier profile constraints, evaluate the new quartic rows and then prolong transversely. In parallel examine the generic irregular position prime, the proper projective level-six velocity comparison, and which singularities can force a formal separatrix. All lane computation shares one lock and runs on the assigned cores. No cluster requests.
 

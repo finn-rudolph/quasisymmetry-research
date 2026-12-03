@@ -1,0 +1,12 @@
+p 13 i 8 delta 1 seed 7812
+point 3 10 12 8 5 3 7 7 4 5 12 1 11
+point 6 11 12 8 9 2 12 5 3 9 6 9 4
+stage counts 51826 44671 3421 19 2
+witness 13 [3, 10, 12, 8, 5, 3, 7] fixed named profile [3, 5, -2, 7, 11, -3, 2] upper [7, 4, 5, 12, 1, 11] actual G [0, 0, 0, 0]
+quartic [4, 4, 12, 6, 0] h5 5 Psi, W13[2], W31[2], H23[1] [3, 2, 9, 5] DN,Dh5 [7, 11, 12, 11, 7, 7]
+fixed-delta G Jacobian [[2, 5, 9, 11, 8, 0, 9], [10, 2, 11, 1, 8, 10, 6], [4, 7, 5, 8, 4, 10, 9], [8, 4, 12, 9, 5, 5, 9]] minor ([0, 1, 2, 3], 4) actual G minor ([0, 1, 2, 3], 5)
+Psi gradient [0, 9, 0, 12, 4, 10, 2] rank(G,Psi) 5 minor ([0, 1, 2, 3, 4], 2) rank all 7
+witness 13 [6, 11, 12, 8, 9, 2, 12] fixed named profile [3, 5, -2, 7, 11, -3, 2] upper [5, 3, 9, 6, 9, 4] actual G [0, 0, 0, 0]
+quartic [2, 12, 12, 10, 11] h5 10 Psi, W13[2], W31[2], H23[1] [9, 11, 4, 10] DN,Dh5 [8, 10, 6, 12, 12, 8]
+fixed-delta G Jacobian [[5, 8, 3, 5, 10, 6, 5], [1, 8, 6, 2, 12, 5, 3], [6, 0, 6, 2, 7, 8, 10], [8, 12, 11, 3, 9, 9, 3]] minor ([0, 1, 2, 3], 4) actual G minor ([0, 1, 2, 3], 1)
+Psi gradient [2, 7, 7, 1, 6, 7, 10] rank(G,Psi) 5 minor ([0, 1, 2, 3, 5], 9) rank all 7
