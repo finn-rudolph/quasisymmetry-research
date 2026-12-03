@@ -1,0 +1,193 @@
+cluster_out.py copy of job 31467288 (request M136/L2), 12-03 09:01 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31467288|M136l2_65521|mit_preemptable|COMPLETED|0:0|00:04:27|2-00:00:00|2026-12-03T08:55:47|2026-12-03T09:00:14|0|node2437|32|380G||~/orcd/scratch/orch/mhd_m136_l5|~/orcd/scratch/orch/mhd_m136_l5/../out/M136/L2/slurm_65521.out
+31467288.batch|batch||COMPLETED|0:0|00:04:27||2026-12-03T08:55:47|2026-12-03T09:00:14||node2437|32||28474860K||
+31467288.extern|extern||COMPLETED|0:0|00:04:27||2026-12-03T08:55:47|2026-12-03T09:00:14||node2437|32||||
+
+== Slurm log slurm_65521.out (6978 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m136_l5/../out/M136/L2/slurm_65521.out
+host node2437 job 31467288 restart 0 start 2026-12-03T08:55:50-05:00 checkout 7096d3a0: bash swarm/M136/cluster/l5.sh d2 65521 ../out/M136/L2/p65521
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+jets Q3..Q5 built (0.0s): terms [36, 181, 858, 2830]
+W12 parts built (0.1s): {'None': 3024, 'mFFF': 2, 'mFGG': 3}
+  order 0 done (0.1s, maxrss 0.09 GB): terms {'None': 252, 'mFFF': 1, 'mFGG': 1}
+  order 1 done (0.1s, maxrss 0.09 GB): terms {'None': 493, 'mFFF': 2, 'mFGG': 5}
+  order 2 done (0.2s, maxrss 0.09 GB): terms {'None': 867, 'mFFF': 7, 'mFGG': 15}
+  order 3 done (0.4s, maxrss 0.10 GB): terms {'None': 1464, 'mFFF': 20, 'mFGG': 36}
+  order 4 done (0.9s, maxrss 0.12 GB): terms {'None': 2349, 'mFFF': 53, 'mFGG': 98}
+  order 5 done (2.0s, maxrss 0.16 GB): terms {'None': 3564, 'mFFF': 126, 'mFGG': 223}
+  order 6 done (4.1s, maxrss 0.25 GB): terms {'None': 5311, 'mFFF': 265, 'mFGG': 446}
+  order 7 done (6.1s, maxrss 0.25 GB): terms {'None': 7567, 'mFFF': 515, 'mFGG': 817}
+  W_2: 1876 terms, total degree 17 (6.1s)
+  W_3: 2785 terms, total degree 19 (6.1s)
+  W_4: 4325 terms, total degree 21 (6.1s)
+  W_5: 6286 terms, total degree 23 (6.1s)
+  W_6: 9067 terms, total degree 25 (6.2s)
+  W_7: 12577 terms, total degree 27 (6.2s)
+  N_2: 498 terms, total degree 12 (6.2s)
+  N_4: 1469 terms, total degree 16 (6.4s)
+  N_6: 3569 terms, total degree 20 (7.2s)
+l5_d2_s7_p65521_X6_W7_g4_rab.ms: 11 polys, sha256 2537c286144cd903, lint OK
+l5_d2_s7_p65521_X6_W7_g4_ctl.ms: 14 polys, sha256 51c8eedd856b7377, lint OK
+l5_d2_s7_p65521_X6_W7_g4_kill.ms: 5 polys, sha256 397ac2c83ce98637, lint OK
+built in 8.2s
+51c8eedd856b737701438ed2efd63ef14925068a5eec86ae25aab0e57f6eaa4d  l5_d2_s7_p65521_X6_W7_g4_ctl.ms
+397ac2c83ce98637e88c87f1cecdd89e981a6a92851a763df74af532105a2878  l5_d2_s7_p65521_X6_W7_g4_kill.ms
+2537c286144cd903a99354da9789730a59a48ebc34f5f74ac896240be5d90034  l5_d2_s7_p65521_X6_W7_g4_rab.ms
+l5_d2_s7_p65521_X6_W7_g4_ctl.ms: OK
+l5_d2_s7_p65521_X6_W7_g4_kill.ms: OK
+l5_d2_s7_p65521_X6_W7_g4_rab.ms: OK
+gen_solve: host node2437 job 31467288 start 2026-12-03T08:56:01-05:00 msolve 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve
+gen_solve: 2 target(s), timeout 3600s each, threads 32 (OMP_WAIT_POLICY PASSIVE), mode g2, pairs 0, elim 0, linalg 2
+gen_solve: Slurm time limit / left: 2-00:00:00 / 1-23:59:46
+== target ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_kill.ms: sha256 397ac2c83ce98637, 1026 bytes
+   input: 6 variables, characteristic 65521, 5 polynomials; lint OK
+   cmd: /orcd~ -f ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_kill.ms -o ../out/M136/L2/p65521/l5_d2_s7_p65521_X6_W7_g4_kill.ms.answer -t 32 -g 2 -l 2 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve
+   rc=0 seconds=0.0 maxrss_kb=25996 timed_out=0 timeout=3600s omp_num_threads=32 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: BASIS (27 elements, mode g2)
+   head: [1*gam^1*bet^1+65519*bet^2+32761*rho^1, 1*gam^2+65513*bet^2+2*rho^1+26203*t1^1+54862*t2^1+11094, 1*rho^1*t1^2+30741*t1^3+56935*bet^2*t2^1+23974*rho^2*t2^1+61440*rho^1*t1^1*t2^1+27520*t1^2*t2^1+32568*rho^1*t2^2+14196*t1^1*t2^2+16302*t2^3+15765*bet^2+29999*rho^2+63687*rho^1*t1^1+56924*t1^2+45007*rho^1*t2^1+15780*t1^1*t2^1+13069*t2^2+38772*rho^1+1165*t1^1+7813*t2^1+6375, 1*gam^1*t1^2+28690*bet^1*t1^2+42641*gam^1*rho^1*t2^1+8554*bet^1*rho^1*t2^1+5565*gam^1*t1^1*t2^1+44383*bet^1*t1^1*t2^1+57785*gam^1*t2^2+54459*bet^1*t2^2+39766*gam^1*rho^1+47643*bet^1*rho^1+32367*gam^1*t1^1+17936*bet^1*t1^1+6357*ga ...
+== target ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_ctl.ms: sha256 51c8eedd856b7377, 1087346 bytes
+   input: 6 variables, characteristic 65521, 14 polynomials; lint OK
+   cmd: /orcd~ -f ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_ctl.ms -o ../out/M136/L2/p65521/l5_d2_s7_p65521_X6_W7_g4_ctl.ms.answer -t 32 -g 2 -l 2 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve
+   rc=0 seconds=0.1 maxrss_kb=39108 timed_out=0 timeout=3600s omp_num_threads=32 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: BASIS (27 elements, mode g2)
+   head: [1*gam^1*bet^1+65519*bet^2+32761*rho^1, 1*gam^2+65513*bet^2+2*rho^1+26203*t1^1+54862*t2^1+11094, 1*rho^1*t1^2+30741*t1^3+56935*bet^2*t2^1+23974*rho^2*t2^1+61440*rho^1*t1^1*t2^1+27520*t1^2*t2^1+32568*rho^1*t2^2+14196*t1^1*t2^2+16302*t2^3+15765*bet^2+29999*rho^2+63687*rho^1*t1^1+56924*t1^2+45007*rho^1*t2^1+15780*t1^1*t2^1+13069*t2^2+38772*rho^1+1165*t1^1+7813*t2^1+6375, 1*gam^1*t1^2+28690*bet^1*t1^2+42641*gam^1*rho^1*t2^1+8554*bet^1*rho^1*t2^1+5565*gam^1*t1^1*t2^1+44383*bet^1*t1^1*t2^1+57785*gam^1*t2^2+54459*bet^1*t2^2+39766*gam^1*rho^1+47643*bet^1*rho^1+32367*gam^1*t1^1+17936*bet^1*t1^1+6357*ga ...
+gen_solve: summary
+   ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_kill.ms: BASIS (27 elements, mode g2)
+   ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_ctl.ms: BASIS (27 elements, mode g2)
+gen_solve: end 2026-12-03T08:56:02-05:00 elapsed 1s; targets without answer: 0 of 2
+gen_solve: host node2437 job 31467288 start 2026-12-03T08:56:02-05:00 msolve 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve
+gen_solve: 1 target(s), timeout 160000s each, threads 32 (OMP_WAIT_POLICY PASSIVE), mode g1, pairs 0, elim 0, linalg 44
+gen_solve: Slurm time limit / left: 2-00:00:00 / 1-23:59:45
+== target ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_rab.ms: sha256 2537c286144cd903, 1087340 bytes
+   input: 7 variables, characteristic 65521, 11 polynomials; lint OK
+   cmd: /orcd~ -f ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_rab.ms -o ../out/M136/L2/p65521/l5_d2_s7_p65521_X6_W7_g4_rab.ms.answer -t 32 -g 1 -l 44 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve
+   rc=0 seconds=251.5 maxrss_kb=28207924 timed_out=0 timeout=160000s omp_num_threads=32 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: BASIS (1692 elements, mode g1) [probabilistic linear algebra: a non-unit answer is not sound]
+   head: [gam^2, bet^1*t1^1*zg0^4, gam^1*bet^1*zg0^4, gam^1*bet^4*t1^1*zt^4, gam^1*bet^5*zt^4, gam^1*bet^9, bet^6*t1^1*zt^4, gam^1*rho^4*t1^2*zg0^4, bet^10*t1^1, bet^10*rho^1, bet^11, bet^3*rho^1*zg0^4*zt^4, gam^1*rho^2*t1^5*zg0^4, rho^4*t1^4*zg0^4, gam^1*rho^3*t1^4*zg0^4, rho^5*t1^3*zg0^4, bet^10*t2^2, bet^9*rho^2*t1^1, gam^1*bet^8*rho^2*t1^1, bet^9*rho^3, gam^1*bet^8*rho^3, gam^1*t1^3*t2^1*zt^8, rho^2*t1^2*t2^1*zt^8, bet^1*rho^1*t1^2*t2^1*zt^8, gam^1*rho^1*t1^2*t2^1*zt^8, bet^2*t1^2*t2^1*zt^8, gam^1*bet^1*t1^2*t2^1*zt^8, rho^3*t1^1*t2^1*zt^8, bet^1*rho^2*t1^1*t2^1*zt^8, gam^1*rho^2*t1^1*t2^1*zt^8, be ...
+gen_solve: summary
+   ../out/M136/L2/p65521/in/l5_d2_s7_p65521_X6_W7_g4_rab.ms: BASIS (1692 elements, mode g1) [probabilistic linear algebra: a non-unit answer is not sound]
+gen_solve: end 2026-12-03T09:00:14-05:00 elapsed 252s; targets without answer: 0 of 1
+rc=0 end 2026-12-03T09:00:14-05:00
+
+== answer head (first 1200 bytes) of l5_d2_s7_p65521_X6_W7_g4_rab.ms.answer (37893 bytes); path ~/orcd/scratch/orch/out/M136/L2/p65521/l5_d2_s7_p65521_X6_W7_g4_rab.ms.answer
+#Leading ideal data
+#---
+#field characteristic: 65521
+#variable order:       gam, bet, rho, t1, t2, zg0, zt
+#monomial order:       graded reverse lexicographical
+#length of basis:      1692 elements sorted by increasing leading monomials
+#---
+[gam^2,
+bet^1*t1^1*zg0^4,
+gam^1*bet^1*zg0^4,
+gam^1*bet^4*t1^1*zt^4,
+gam^1*bet^5*zt^4,
+gam^1*bet^9,
+bet^6*t1^1*zt^4,
+gam^1*rho^4*t1^2*zg0^4,
+bet^10*t1^1,
+bet^10*rho^1,
+bet^11,
+bet^3*rho^1*zg0^4*zt^4,
+gam^1*rho^2*t1^5*zg0^4,
+rho^4*t1^4*zg0^4,
+gam^1*rho^3*t1^4*zg0^4,
+rho^5*t1^3*zg0^4,
+bet^10*t2^2,
+bet^9*rho^2*t1^1,
+gam^1*bet^8*rho^2*t1^1,
+bet^9*rho^3,
+gam^1*bet^8*rho^3,
+gam^1*t1^3*t2^1*zt^8,
+rho^2*t1^2*t2^1*zt^8,
+bet^1*rho^1*t1^2*t2^1*zt^8,
+gam^1*rho^1*t1^2*t2^1*zt^8,
+bet^2*t1^2*t2^1*zt^8,
+gam^1*bet^1*t1^2*t2^1*zt^8,
+rho^3*t1^1*t2^1*zt^8,
+bet^1*rho^2*t1^1*t2^1*zt^8,
+gam^1*rho^2*t1^1*t2^1*zt^8,
+bet^2*rho^1*t1^1*t2^1*zt^8,
+gam^1*bet^1*rho^1*t1^1*t2^1*zt^8,
+bet^3*t1^1*t2^1*zt^8,
+gam^1*bet^2*t1^1*t2^1*zt^8,
+rho^4*t2^1*zt^8,
+bet^1*rho^3*t2^1*zt^8,
+gam^1*rho^3*t2^1*zt^8,
+bet^2*rho^2*t2^1*zt^8,
+gam^1*bet^1*rho^2*t2^1*zt^8,
+bet^3*rho^1*t2^1*zt^8,
+gam^1*bet^2*rho^1*t2^1*zt^8,
+bet^4*t2^1*zt^8,
+gam^1*bet^3*t2^1*zt^8,
+t1^5*zt^8,
+rho^1*t1^4*zt^8,
+bet^1*t1^4*z
+
+== msolve log tail (last 60 lines) of l5_d2_s7_p65521_X6_W7_g4_rab.ms.log (52944 bytes); path ~/orcd/scratch/orch/out/M136/L2/p65521/l5_d2_s7_p65521_X6_W7_g4_rab.ms.log
+ 15     281   15750    8964 x 13741      18.31%        1 new     294 zero         0.07 | 0.44         
+ 15       5   15472    7996 x 13058      19.35%        0 new       5 zero         0.06 | 0.26         
+ 16     245   15467   12934 x 17823      14.83%        0 new     247 zero         0.09 | 0.62         
+ 17     973   15222   19876 x 24202      10.92%      343 new     647 zero         1.02 | 13.41        
+ 14    1235   16011    6073 x 9579       28.15%        0 new    1247 zero         0.04 | 0.35         
+ 15      98   14776    4881 x 9553       23.54%        0 new      98 zero         0.04 | 0.17         
+ 16     102   14678    8483 x 13163      18.87%        0 new     105 zero         0.06 | 0.30         
+ 17     562   14576   18211 x 22569      11.40%      230 new     337 zero         1.02 | 8.18         
+ 14     405   14736    5093 x 9342       26.07%        0 new     405 zero         0.04 | 0.23         
+ 15     160   14331    6161 x 10678      23.02%        0 new     160 zero         0.05 | 0.25         
+ 16     138   14171   12802 x 17359      14.71%        0 new     138 zero         0.08 | 0.47         
+ 17     290   14033   19927 x 24341      10.26%       57 new     236 zero         0.63 | 2.76         
+ 14      60   13984    4312 x 8898       23.51%        0 new      60 zero         0.03 | 0.15         
+ 15      37   13924    7673 x 12282      20.42%        0 new      37 zero         0.05 | 0.25         
+ 16      44   13887    7756 x 12358      20.28%        0 new      44 zero         0.06 | 0.27         
+ 17      77   13843   19800 x 24376      10.11%        7 new      70 zero         0.22 | 1.05         
+ 17      25   13806   15613 x 20234      12.06%        0 new      25 zero         0.10 | 0.62         
+ 18    1609   13781   29246 x 32283       8.15%        0 new    1609 zero         0.16 | 1.92         
+ 19    1061   12172   70457 x 74042       2.34%        0 new    1061 zero         0.28 | 2.78         
+ 20    5899   11111  104137 x 102884      3.57%        0 new    5899 zero         1.05 | 14.08        
+ 21    3140    5212  124871 x 126377      1.97%        0 new    3140 zero         0.86 | 10.55        
+ 22    2069    2072  154092 x 156669      1.12%        0 new    2069 zero         0.65 | 7.50         
+ 23       1       3   56360 x 61005       3.32%        0 new       1 zero         0.22 | 1.72         
+ 25       1       2   92097 x 96742       1.96%        0 new       1 zero         0.32 | 2.52         
+ 27       1       1  117737 x 122382      1.47%        0 new       1 zero         0.54 | 3.32         
+------------------------------------------------------------------------------------------------------
+reduce final basis     1735 x 6381       76.59%     1692 new       0 zero         0.13 | 1.14         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)      250.27 sec
+overall(cpu)         4626.05 sec
+select                  7.48 sec   3.0%
+symbolic prep.          7.55 sec   3.0%
+update                 20.28 sec   8.1%
+convert                 2.23 sec   0.9%
+linear algebra        207.81 sec  83.0%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                  1692
+#terms in basis             7768487
+#pairs reduced               190145
+#GM criterion            1732913230
+#redundant elements           57183
+#rows reduced                385472
+#zero reductions             133026
+max. matrix data             154092 x 156669 (1.117%)
+max. symbolic hash table size  2^25
+max. basis hash table size     2^18
+-----------------------------------------
+
+
+
+------------------------------------------------------------------------------------
+msolve computation time     250.80 sec (elapsed) / 4626.58 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time         250.80 sec (elapsed) / 4626.58 sec (cpu)
+------------------------------------------------------------------------------------
+
