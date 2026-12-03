@@ -39,6 +39,7 @@ ap.add_argument('--linalg', type=int, default=None)
 ap.add_argument('--top', action='store_true', help='constants hF,hFF,omF,lFF,lGG as unknowns (no plane)')
 ap.add_argument('--dump', default=None, help='pickle {name: (vars, dict)} of the polynomials here')
 ap.add_argument('--threads', type=int, default=4)
+ap.add_argument('--tgt', default='T', help='T (random combination of KC1..KC4) or KC1 (stratum KC1 != 0)')
 ap.add_argument('--maxgb', type=float, default=2.6)
 args = ap.parse_args()
 p = args.p
@@ -315,18 +316,21 @@ KC3 = (bet * I) * q2f - rho * rho * bet ** e2      # (Q0 Q2 - Q1^2) * bet^e2
 jpf, _ = fix((field[8], tuple(Mden)))
 KC4 = jpf
 T = sum((f * (c % p) for f, c in zip((KC1, KC2, KC3, KC4), ci)), S.constant(0))
+if args.tgt == 'KC1':
+    T = KC1
 
 if args.dump:
     import pickle
     dd = {'names': ('gam', 'bet', 'rho') + TN, 'p': p, 'ci': ci,
           'N': {k: v.to_dict() for k, v in NX.items()}, 'W': {k: v.to_dict() for k, v in W.items()},
-          'KC': [f.to_dict() for f in (KC1, KC2, KC3, KC4)]}
+          'KC': [f.to_dict() for f in (KC1, KC2, KC3, KC4)],
+          'rows': {k: [x.to_dict() for x in row_at(k)] for k in range(NM + 1)}}
     pickle.dump(dd, open(args.dump, 'wb'))
     print('dumped to', args.dump, flush=True)
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 names = ('gam', 'bet', 'rho') + TN
-tag = ('l5_top' if args.top else 'l5_d%d_s%d' % (d, args.seed)) + '_p%d_X%d_W%d_g%d' % (p, args.Kxi, NM, args.gw) + ('_fixed' if args.consts else '')
+tag = ('l5_top' if args.top else 'l5_d%d_s%d' % (d, args.seed)) + '_p%d_X%d_W%d_g%d' % (p, args.Kxi, NM, args.gw) + ('' if args.tgt == 'T' else '_' + args.tgt) + ('_fixed' if args.consts else '')
 sets = {'l5': [NX[k] for k in range(2, args.Kxi + 1, 2)] + [W[k] for k in range(2, NM + 1)]}
 if args.l4:
     sets['l4'] = [NX[k] for k in range(2, args.l4 + 1, 2)]
