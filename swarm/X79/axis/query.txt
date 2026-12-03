@@ -1,0 +1,4 @@
+{"L": 6, "hessian": ["8", "0", "8"], "meridional_rank": 35, "full_J_nullity": 51, "strain_image_dimension": 2, "verdict": "undecided at this order"}
+{"L": 7, "hessian": ["8", "0", "8"], "meridional_rank": 56, "full_J_nullity": 55, "strain_image_dimension": 2, "verdict": "undecided at this order"}
+{"L": 8, "hessian": ["8", "0", "8"], "meridional_rank": 82, "full_J_nullity": 57, "strain_image_dimension": 1, "verdict": "undecided at this order"}
+{"L": 9, "hessian": ["8", "0", "8"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}

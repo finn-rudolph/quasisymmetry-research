@@ -1,0 +1,12 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+T elim 0 1 size 296 degrees (0, 0, 24, 17)
+T elim 0 2 size 527 degrees (0, 0, 33, 22)
+T elim 0 3 size 540 degrees (0, 0, 33, 23)
+T elim 0 4 size 862 degrees (0, 0, 42, 30)
+T elim 0 5 size 1238 degrees (0, 0, 51, 35)
+T elim 0 6 size 333 degrees (0, 0, 26, 17)
+l elim 0 1 endpoints 20 614 gcd (0, 0, 594, 0)
+l elim 0 2 endpoints 13 622 gcd (0, 0, 55, 0)
+survivors [('4*g + 1', 1), ('8*g + 3', 1), ('20*g^2 - 24*g + 3', 1), ('400320*g^7 - 1016928*g^6 + 840032*g^5 - 307408*g^4 + 48500*g^3 - 826*g^2 - 382*g + 3', 1), ((0, 0, 32, 0), 1), ('4*g^2 - 4*g + 5', 6)]
+exact candidates ['4*g + 1', '8*g + 3', '400320*g^7 - 1016928*g^6 + 840032*g^5 - 307408*g^4 + 48500*g^3 - 826*g^2 - 382*g + 3', '4*g^2 - 4*g + 5']
+PASS: finite rational irreducible candidate set, preserving all required factors

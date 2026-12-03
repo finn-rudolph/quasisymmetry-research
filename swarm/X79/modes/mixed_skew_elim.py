@@ -12,7 +12,9 @@ pa.add_argument("--second",type=int,default=2)
 pa.add_argument("--factor",action="store_true")
 pa.add_argument("--boundary",action="store_true")
 pa.add_argument("--shuffle",action="store_true")
+pa.add_argument("--anchors",help="only these B[0] vs B[j] projections, comma separated")
 pa.add_argument("--write-exact",help="write the first univariate Q projection as primitive integer coefficients")
+pa.add_argument("--certificate",action="store_true",help="retain only exact Q factors with all modular projections")
 op=pa.parse_args()
 rows=skew_generic(op.n,op.p)
 F=[f for _,_,_,f in rows]
@@ -65,6 +67,7 @@ for i,j in combinations(range(len(F)),2):
     B.append(res)
 G=None
 pairs=list(combinations(range(len(B)),2))
+if op.anchors:pairs=[(0,int(j)) for j in op.anchors.split(",")]
 if op.shuffle:
     from random import Random
     Random(79).shuffle(pairs)
@@ -89,3 +92,22 @@ for k,(i,j) in enumerate(pairs):
 if G is not None:
     if 0<G.degrees()[2]<150: print("survivors",[(str(f) if len(f)<12 else f.degrees(),e) for f,e in G.factor()[1]],flush=True)
     elif G.is_constant(): print("PASS unit at characteristic",op.p,flush=True)
+if op.certificate:
+    assert op.p==0 and len(B)>=6 and G is not None
+    from flint import nmod_mpoly_ctx
+    pr=40009
+    mc=nmod_mpoly_ctx.get(("rr","t","g","l"),pr)
+    def red(f):
+        return mc.from_dict({e:int(v.p)*pow(int(v.q),-1,pr)%pr for e,v in f.terms()})
+    r5=red(B[0]).resultant(red(B[5]),"l")
+    assert r5
+    surviving=[]
+    for f,_ in G.factor()[1]:
+        ff=red(f)
+        assert ff.degrees()==f.degrees()
+        if not r5%ff:surviving.append(f)
+    print("exact candidates",list(map(str,surviving)),flush=True)
+    allowed=[4*g+1,8*g+3,4*g**2-4*g+5,20*g**2-24*g+3,
+             400320*g**7-1016928*g**6+840032*g**5-307408*g**4+48500*g**3-826*g**2-382*g+3]
+    assert all(any(f*a.leading_coefficient()==a*f.leading_coefficient() for a in allowed) for f in surviving)
+    print("PASS: finite rational irreducible candidate set, preserving all required factors",flush=True)

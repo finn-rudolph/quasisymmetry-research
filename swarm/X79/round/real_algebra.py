@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 from flint import fmpq
-from real_round import universal,PNAMES
+from real_round import universal,primitive,PNAMES
 from qslib import singular as S
 ap=argparse.ArgumentParser()
 ap.add_argument('--n',type=int,default=9);ap.add_argument('--p',type=int,default=0)
@@ -31,7 +31,7 @@ fixed={}
 for pair in a.fixed.split(','):
     if pair:
         name,value=pair.split('=');fixed[PNAMES.index(name)]=int(value)
-polys=[f.subs(fixed) for m,j,f in rr]
+polys=[f.subs(fixed) for m,j,f in primitive(ctx,rr)]
 guard=(v*s*(s-1)*E).subs(fixed)
 remain=[i for i in range(len(PNAMES)) if i not in fixed]
 names=[PNAMES[i] for i in remain]+['zg']

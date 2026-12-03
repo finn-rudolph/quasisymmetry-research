@@ -1,0 +1,18 @@
+sector real
+degree 6 row 3 terms 97 degrees [3, 2, 1, 4, 4] unit shifts 0 -1
+degree 7 row 3 terms 208 degrees [5, 3, 2, 5, 5] unit shifts 0 -1
+degree 7 row 4 terms 234 degrees [5, 3, 2, 5, 5] unit shifts 0 0
+degree 8 row 3 terms 414 degrees [6, 3, 2, 6, 6] unit shifts 0 -1
+degree 8 row 4 terms 505 degrees [6, 4, 2, 6, 7] unit shifts 0 -2
+degree 8 row 5 terms 414 degrees [6, 3, 2, 6, 6] unit shifts 0 -1
+degree 9 row 3 terms 821 degrees [7, 4, 3, 7, 8] unit shifts 0 -3
+degree 9 row 4 terms 903 degrees [7, 5, 3, 7, 8] unit shifts 0 -2
+degree 9 row 5 terms 821 degrees [7, 4, 3, 7, 8] unit shifts 0 -3
+degree 9 row 6 terms 901 degrees [7, 5, 3, 7, 8] unit shifts 0 -2
+direct original strain and GS checks at rational witness PASS
+D 7 rows 49 structural columns 68 modular rank 49 augmented structural rank upper bound 50
+D 8 rows 93 structural columns 92 modular rank 87 augmented structural rank upper bound 89
+D 9 rows 161 structural columns 123 modular rank 118 augmented structural rank upper bound 120
+D 10 rows 256 structural columns 158 modular rank 153 augmented structural rank upper bound 155
+D 11 rows 385 structural columns 201 modular rank 196 augmented structural rank upper bound 198
+NO ANSWER: missing full column rank through stated weight degree.

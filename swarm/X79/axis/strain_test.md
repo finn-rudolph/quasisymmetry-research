@@ -23,3 +23,13 @@ For a round axis at n=L−1≥6, the high symbols and the six Killing fields in 
 Consequently **ordinary rank minus two is already enough on a round axis**: if dim ker J_L(axis)=5L+15 at even one L≥7, the member is stage-15 regular at a nearby guarded point. At stage nine this says rank 671 at the round magnetic axis suffices. An actual round exception would necessarily have rank ≤670 there, with at least one genuine axis-strain direction in addition to the two high tails. The two-row test can still succeed when the nullity is higher because the extra jets may have zero axis strain. On a non-round axis the highest two degrees and Killing fields give the analogous lower bound 5L+13+δ_(L−1).
 
 For each specified equilibrium δ_n eventually equals the dimension of the axis-strain image of the actual germ space. One cannot infer this value from any fixed number of consecutive equalities at intermediate n. If an exceptional T member exists, there cannot be a uniform bound for deciding all nonexceptional members by this axis test: for any proposed bound preserve all flux and profile coefficients entering it at an exceptional member, and use `../inverse/one_coefficient.md` at a strictly higher degree to produce a regular member with the same test outcomes. This is compatible with the fixed moving-centre stage bound 15.
+
+## Reproduce and apply the test
+
+`query.py` evaluates the two ranks over Q for original (unscaled) rational class-T Cauchy and profile coefficients at any positive rational R₀. Pass a JSON object with keys `R0,f,g,I,P`; use lists of ordinary power coefficients in the variables of the brief, and strings for exact fractions. Higher missing coefficients of the supplied representatives are treated as zero. The code uses GS in length-normalized coordinates and forms W=∫dψ/I divided by R₀. A positive δ reports the stage as undecided. The default example is round Solov'ev c=4, for which δ_(L−1) at L=7,8,9 is 2,1,0, while the corresponding axis nullities are 55,57,60.
+
+    swarm/sw run X79 swarm/X79/axis/query.py --stages 7 8 9
+    swarm/sw run X79 swarm/X79/axis/query.py <data.json> --stages 9 10
+    swarm/sw run X79 swarm/X79/axis/strain_test.py
+
+`query.txt` and `strain_test.txt` give exact outputs, including a radius-two negative-I example checked against its explicit normalized flux.

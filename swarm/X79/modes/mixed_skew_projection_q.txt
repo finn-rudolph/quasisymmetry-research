@@ -1,0 +1,10 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+T elim 0 1 size 296 degrees (0, 0, 24, 17)
+T elim 0 2 size 527 degrees (0, 0, 33, 22)
+T elim 0 3 size 540 degrees (0, 0, 33, 23)
+T elim 0 4 size 862 degrees (0, 0, 42, 30)
+T elim 0 5 size 1238 degrees (0, 0, 51, 35)
+T elim 0 6 size 333 degrees (0, 0, 26, 17)
+l elim 0 1 endpoints 20 614 gcd (0, 0, 594, 0)
+l elim 0 2 endpoints 13 622 gcd (0, 0, 55, 0)
+l elim 0 3 endpoints 23 806 gcd (0, 0, 53, 0)

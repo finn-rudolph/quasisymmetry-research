@@ -189,3 +189,97 @@ the reflected/conjugate mode; uniqueness in each new degree fixes the
 parity of all coefficients. In the d=1 family, j is retained. See
 `jordan_null.py`, `null_round_q.txt`, and `null_round_resonance_q.txt`
 for the two rational unit-ideal tests at degree seven.
+
+**Axial case 2 is empty over the reals.** With the first degree-five
+residual F0, take the three H-resultants with the two degree-six
+residuals and one degree-seven residual. Discard their factors T,G
+which are both nonzero. These three rational polynomials B0,B1,B2 in
+T,G have T-degrees 28,27,35. The two T-resultants R0,R1 formed with B0
+must both vanish. Their reductions at 40009 have gcd G+1/10 after
+stripping pure powers of G. To bound the number of rational common
+factors, use the 55-by-55 Sylvester determinant of R0. On the lower and
+upper G-degree ends, integer minimum-weight matchings on its exact
+support give bounds 212 and 952. Shift rows and columns by the dual
+matching potentials and take the respective constant matrices over Q.
+They have nullities 5 and 1, so the exact determinant has G-order at
+least 217 and degree at most 951. Indeed a polynomial matrix modulo G
+of corank k has determinant divisible by G^k. Both corrected bounds
+are attained at 40009. Consequently each Q factor of R0 after G powers
+retains its degree and nonzero constant coefficient modulo this prime,
+and the Q common gcd can have degree at most one after G powers.
+Finally B0,B1,B2 at G=-1/10 have an exact common linear factor in T,
+so both R0,R1 do vanish there. This is the whole common root set at
+nonzero G, inconsistent with G=d²>0. The computation in
+`mixed_axial_endpoint.py` is recorded in `mixed_axial_endpoint_q.txt`.
+
+**Skew case 1, exceptional divisions.** The quartic real y row is
+linear in rho, with leading coefficient proportional to
+G(2G-2l+3)(2G+2l-1). At l=1/2-G it demands
+T(4G²-4G+5)=0, impossible over the reals. At l=G+3/2 it determines
+
+    T=4(G+1)(2G-1)(2G+1)/(16G³+24G²-10G+7).
+
+The denominator is positive at G>0. The numerator is nonzero since T is.
+The next three residuals of degree five become polynomials in rho,G.
+Eliminating rho gives two G-resultants of degrees 87 and 95 with unit
+gcd after removing the permitted denominator and numerator factors.
+See `mixed_linear.py --n 6 --degenerate --resultants` and
+`mixed_degenerate_res.txt`.
+
+For the remaining quartic-leading chart solve rho=D/C. Substitute it
+in all later residuals, removing only units T,G,2G-2l+3,2G+2l-1,D.
+The two lowest T-degrees are two and three. Their T-resultants acquire
+a further factor 2G+2l+1. On that line, retaining the original residuals,
+T-elimination gives (16G²-10G-1)(G+1)². Adding its necessary equation
+to the residuals over Q and localizing by the nonzero T,G,D,G+1 yields
+the unit ideal. The last guard is permitted because G>0. See
+`mixed_skew_elim.py --p 0 --boundary` and `mixed_skew_secondary_q.txt`.
+
+**Generic skew chart, finite projection.** On the remaining domain
+2G+2l+1!=0, let F0 be the first substituted degree-five residual and
+F1,... be the following rows in generator order. Compute B_j as the
+T-resultant of F0 with F_(j+1), removing only the above permitted units
+that depend on G,l. The l-resultants of B0 with B1 and B2, after removing
+powers of G, have degrees 594 and 609 and exact Q gcd of degree 55.
+In addition to 4G+1, 8G+3, 4G²-4G+5 and 20G²-24G+3, its irreducible
+factors are an irreducible of degree 32 and
+
+    q7=400320G^7-1016928G^6+840032G^5-307408G^4+48500G³-826G²-382G+3.
+
+The degree-32 factor retains its degree modulo 40009 and does not divide
+the l-resultant of B0 and B5 there. Thus it cannot correspond to an
+exception over characteristic zero. The rational linear factors give
+negative G, and 4G²-4G+5=(2G-1)²+4. This leaves at most the two number
+fields defined by 20G²-24G+3 or q7.
+
+For each of these two irreducibles q, work exactly in K=Q[G]/q(G).
+Evaluate the B_j in K[l] and divide all powers of l-G-3/2, l+G-1/2,
+l+G+1/2, already excluded. Reduce these new polynomials at a finite place
+over 40009, retaining only those with a unit leading coefficient.
+The resulting family has univariate gcd 1 in both number fields'
+residue fields. Equivalently its univariate Bezout coefficient matrix
+of sufficiently high degree has full column rank, which lifts to K by
+a nonzero minor. Hence no remaining l exists over either number field's
+algebraic closure. The calculation uses no height or integrality
+assumption on a hypothetical l. This closes every mixed chart and
+therefore **rules out the first non-Killing angular Jordan mode at
+lambda=+i and -i for every real round Hessian in T**, including
+nonperiodic modes, arbitrary meridional asymmetry and all profile/Cauchy
+data. All closures are necessary finite-jet equations, so this exclusion
+already holds for formal axis germs.
+
+Reproduce the component proofs from the repository root, prefixing each
+command with `swarm/sw run X79`:
+
+    swarm/X79/modes/nonzero_jordan.py aligned --n 6 --std
+    swarm/X79/modes/mixed_reduced.py resonant --n 7 --std --no-guard
+    swarm/X79/modes/mixed_axial_endpoint.py
+    swarm/X79/modes/mixed_linear.py --n 6 --degenerate --resultants
+    swarm/X79/modes/mixed_skew_elim.py --p 0 --boundary
+    swarm/X79/modes/mixed_skew_elim.py --p 0 --first 6 --second 2 --anchors 1,2 --certificate
+    swarm/X79/modes/mixed_skew_fibres.py
+
+The corresponding logs are `jordan_aligned_q.txt`,
+`jordan_mixed_resonant_q0.txt`, `mixed_axial_endpoint_q.txt`,
+`mixed_degenerate_res.txt`, `mixed_skew_secondary_q.txt`,
+`mixed_skew_certificate_q.txt` and `mixed_skew_fibres_q.txt`.

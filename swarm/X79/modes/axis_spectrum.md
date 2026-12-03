@@ -205,3 +205,19 @@ specified tokamak, including local Jordan chains. The eigenvalues, their
 multiplicities and the meridional compatibility beyond the test order
 may depend on the profiles. Germs given only off the axis and the full
 one-system jet rank remain outside this argument.
+
+**Formal base field.** The formal argument holds over any real closed field
+K. Replace the angular pencil field by K(i)(t) and the large-frequency
+expansion by its formal Laurent series at t^{-1}=0. The nonround curvature
+row and its product with J have a nonzero determinant because a sum of two
+squares of elements of K vanishes only when both vanish. All other
+divisions use nonzero finite minors, Hessian entries, or ordinary nonzero
+integers. The constant-coefficient angular ODE splits over K(i); its formal
+solutions are exponential polynomials via the usual coefficient recurrence
+in characteristic zero. The rotation representation of the six Euclidean
+Killing fields is semisimple with eigenvalues 0,+i,-i. Thus an eigenvector
+of the full strain space modulo Killing can be lifted so that its source
+under (partial_phi-lambda) is a Killing eigenvector, possibly zero. The
+analytic angle-continuation conclusion is only needed for real-analytic
+base data. This verifies the formal-pair descent step of
+`../inverse/finite_test.md`.

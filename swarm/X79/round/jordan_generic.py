@@ -13,7 +13,7 @@ from flint import nmod_mat
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import structural_rank
 ap=argparse.ArgumentParser()
-ap.add_argument('--sector',choices=['jordan','centered'],default='jordan')
+ap.add_argument('--sector',choices=['jordan','centered','real'],default='jordan')
 ap.add_argument('--n',type=int,default=9);ap.add_argument('--prime',type=int,default=40009)
 ap.add_argument('--max',type=int,default=12)
 ap.add_argument('--weights',default='1,1,2')
@@ -21,6 +21,11 @@ opts=ap.parse_args()
 if opts.sector=='centered':
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'modes'))
     from tilted_shear import universal
+elif opts.sector=='real':
+    from real_round import universal as real_universal,primitive
+    def universal(n,p,report):
+        c,rr=real_universal(n,p)
+        return c,primitive(c,rr)
 else:
     from tilted_jordan import universal
 print('sector',opts.sector,flush=True)
@@ -32,8 +37,14 @@ def wt(e):return sum(int(ee)*ww for ee,ww in zip(e,w))
 polys=[]
 for m,j,f in eqs:
     d=defaultdict(int)
-    for (ell,h,v,s,t,g),co in f.terms():
-        num=int(co.p)*pow(int(co.q),-1,p)*pow(3,int(ell),p)*pow(4,int(g),p)%p
+    for ex,co in f.terms():
+        if opts.sector=='real':
+            h,v,s,tt,ee=ex
+            factor=pow(2,int(tt),p)*pow(4,int(ee),p)
+        else:
+            ell,h,v,s,t,g=ex
+            factor=pow(3,int(ell),p)*pow(4,int(g),p)
+        num=int(co.p)*pow(int(co.q),-1,p)*factor%p
         mon=tuple(map(int,(h,v,s)))
         d[mon]=(d[mon]+num)%p
     polys.append((max(map(wt,d)),dict(d)))

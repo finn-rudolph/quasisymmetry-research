@@ -19,7 +19,10 @@ def determinant(matrix):
             v=a[u][i]
             for j in range(i+1,n):
                 z=pivot*a[u][j]-v*a[i][j]
-                a[u][j]=z if i==0 or not z else z//last
+                if i==0 or not z:a[u][j]=z
+                else:
+                    a[u][j],rem=divmod(z,last)
+                    assert not rem
         last=pivot
     return sign*a[-1][-1]
 

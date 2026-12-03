@@ -145,6 +145,18 @@ def universal(n,p=0):
               'unit shifts',f.s,f.e,flush=True)
     print('direct original strain and GS checks at rational witness PASS',flush=True)
     return ctx,output
+def primitive(ctx,rows):
+    h,v,k,s,E=ctx.gens()
+    output=[]
+    for m,j,f in rows:
+        for unit0 in (s,E,s-1):
+            while f:
+                q,r=divmod(f,unit0)
+                if r:break
+                f=q
+        if f:output.append((m,j,f))
+    return output
+
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--n',type=int,default=8);ap.add_argument('--prime',type=int,default=0)
     ap.add_argument('--equations',action='store_true');a=ap.parse_args()

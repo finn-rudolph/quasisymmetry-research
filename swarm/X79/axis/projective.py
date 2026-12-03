@@ -21,13 +21,31 @@ AXIS='swarm/X79/axis/'
 def wt(e):return sum(a*b for a,b in zip(WEIGHTS,e))
 
 
-def boundary(desc,prime,check_affine):
+def boundary(desc,prime,check_affine,universal_desc):
     src=msolve.parse_input(Path(desc).read_text())
     assert src.char==0 and src.report.ok
     names=src.variables
     meta=json.loads(Path(AXIS+'generic_support.json').read_text())
     assert meta['prime']==0 and tuple(meta['variables'])==names
     assert len(src.polys)==len(meta['rows'])==9
+    full=msolve.parse_input(Path(universal_desc).read_text())
+    assert full.char==0 and full.report.ok and full.variables==tuple(names)+('ell','g')
+    half=pow(2,-1,prime)
+    scales=(half,half,half,1,1,2,half,4)
+    for f,F,row in zip(src.polys,full.polys,meta['rows']):
+        d=max(wt(e) for e in row['exponents'])
+        assert {(e[5],e[7]) for e in F if wt(e)==d}=={(0,1),(1,0)}
+        proj={}
+        for e,c in F.items():
+            v=int(c)%prime
+            for i,t in enumerate(scales):v=v*pow(t,e[i],prime)%prime
+            a=e[:6];proj[a]=(proj.get(a,0)+v)%prime
+        reduced={e:int(c)%prime for e,c in f.items() if int(c)%prime}
+        witness=next(iter(reduced))
+        scale=proj[witness]*pow(reduced[witness],-1,prime)%prime
+        assert scale and {e:c for e,c in proj.items() if c}=={e:c*scale%prime for e,c in reduced.items()}
+    print('nine normalized universal rows agree modulo p with the physical (1,2) rows;',
+          'all normalized boundary forms independent of g after s2=g*c',flush=True)
     if check_affine:
         inp=Path('swarm/X79/scratch/projective_fibre_'+str(prime)+'.in')
         msolve.write_input(inp,src.polys,prime,variables=names)
@@ -87,8 +105,9 @@ def main():
     ap.add_argument('--q-input',default='swarm/X79/scratch/shear_fixed_q.in')
     ap.add_argument('--prime',type=int,default=40009)
     ap.add_argument('--affine',action='store_true')
+    ap.add_argument('--universal-input',default='swarm/X79/scratch/shear_universal_q.in')
     args=ap.parse_args()
-    boundary(args.q_input,args.prime,args.affine)
+    boundary(args.q_input,args.prime,args.affine,args.universal_input)
 
 
 if __name__=='__main__':main()

@@ -1,3 +1,5 @@
+nine normalized universal rows agree modulo p with the physical (1,2) rows; all normalized boundary forms independent of g after s2=g*c
+affine unguarded UNIT (g1, 1 elements); input sha256 f76f1fc45d52c522; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.1 s; peak 0.24 GB
 universal weighted degrees [6, 7, 8, 8, 9, 9, 10, 10, 10]
 boundary cone dimension 2
 boundary-line transverse gcd None sample ranks [1, 1, 1, 1, 1] rank at [0:1] 1

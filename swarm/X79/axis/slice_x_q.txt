@@ -1,0 +1,2 @@
+weights x,y,u,v [1, 2, 2, 3] degrees [6, 7, 8, 8, 9, 9, 10, 10, 10] terms [33, 51, 83, 107, 113, 142, 164, 202, 240]
+UNFINISHED timeout after 6 s (killed)

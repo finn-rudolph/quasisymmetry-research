@@ -1,0 +1,9 @@
+L 4 Q meridional rank 10 axis J nullity 35 axis strain image 2
+L 5 Q meridional rank 20 axis J nullity 44 axis strain image 2
+L 6 Q meridional rank 35 axis J nullity 51 axis strain image 2
+L 7 Q meridional rank 56 axis J nullity 55 axis strain image 2
+L 8 Q meridional rank 82 axis J nullity 57 axis strain image 1
+L 9 Q meridional rank 110 axis J nullity 60 axis strain image 0
+L 10 Q meridional rank 139 axis J nullity 65 axis strain image 0
+arbitrary-radius negative-I check {'L': 9, 'hessian': ['32', '0', '16'], 'meridional_rank': 112, 'full_J_nullity': 58, 'strain_image_dimension': 0, 'verdict': 'regular somewhere'}
+PASS
