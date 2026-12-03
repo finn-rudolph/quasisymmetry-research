@@ -1,0 +1,34 @@
+C3 coefficients 8
+L4_W11 coefficients 16
+W_common coefficients 24
+W_diff coefficients 31
+L4_H03 coefficients 40
+L5_H22 coefficients 49
+pivot C34 v10 54 terms
+pivot C33 v9 31 terms
+pivot L4_W115 z9 85 terms
+pivot C32 v8 25 terms
+pivot L4_W114 z8 64 terms
+pivot C31 v7 12 terms
+pivot L4_W113 z7 35 terms
+pivot C30 v6 12 terms
+pivot L4_W112 z6 22 terms
+pivot C3-1 v5 3 terms
+pivot L4_W111 z5 12 terms
+pivot C3-2 v4 4 terms
+pivot L4_W110 z4 5 terms
+pivot C3-3 v3 0 terms
+pivot L4_H03-3 hFFF 0 terms
+pivot L5_H22-4 hFFFF 0 terms
+pivot W_common-3 mFFF 6 terms
+pivot W_diff-1 mFFG 6 terms
+pivot W_common1 mFGG 23 terms
+pivot W_diff3 mGGG 35 terms
+pivot L4_W11-2 lFF 3 terms
+pivot L4_H030 lFG 3 terms
+pivot L5_H22-1 omG 1 terms
+linear pivots 23 remaining sizes [('W_common-1', 7), ('W_common0', 6), ('W_common2', 13), ('W_common3', 39), ('W_common4', 31), ('W_diff0', 3), ('W_diff1', 5), ('W_diff2', 22), ('W_diff4', 49), ('L4_H03-1', 5), ('L4_H031', 12), ('L4_H032', 5), ('L4_H033', 22), ('L4_H034', 9), ('L4_H035', 46), ('L5_H22-2', 6), ('L5_H220', 15), ('L5_H221', 5), ('L5_H222', 27), ('L5_H223', 9), ('L5_H224', 51)]
+vars ['v2', 'z0', 'z2', 'z3', 'lGG', 'omF'] equations 21
+OK; script sha256 3abb3c34e212fd96; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.11 GB
+dimension -1
+1

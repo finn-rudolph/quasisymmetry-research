@@ -1,0 +1,6 @@
+C3 4 U -(r - 3)/2 V 0
+L4_W11 2 U 2*b*omG V -r*(r + 1)
+W31 3 U r*(r - 1)/2 V 0
+W30 3 U b*(12*lFG + 12*lGG + 12*omF*omG + 12*omG**2 + 11*omG)/2 V -35*r*(r + 1)/4
+H30 3 U -(6*omF + 6*omG + 19*r - 79)/3 V 0
+EXIT 0

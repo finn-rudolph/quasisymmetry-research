@@ -1,0 +1,9 @@
+solve C3 hFF -(2*omF - 15)/2
+solve L4_W11 lFF -lGG - omF**2 + 6*omF - 12
+solve H30 hFFF (12*omF**2 - 102*omF + 235)/4
+solve H40 mFFF -(4*hFFFF - 12*lGG*omF + 180*lGG + 80*mFFG + 60*mFGG + 16*mGGG - 120*omF**2 + 811*omF - 1520)/24
+condition W30 6*Z + 4*b*hFFFF - 12*b*lGG*omF + 8*b*mFFG - 12*b*mFGG - 8*b*mGGG + 48*b*omF**3 - 552*b*omF**2 + 2107*b*omF - 2672*b
+condition H41 6*Z + 4*b*hFFFF - 12*b*lGG*omF + 8*b*mFFG - 12*b*mFGG - 8*b*mGGG + 48*b*omF**3 - 552*b*omF**2 + 2107*b*omF - 2672*b
+condition H42 Z*(6*Z + 4*b*hFFFF - 12*b*lGG*omF + 8*b*mFFG - 12*b*mFGG - 8*b*mGGG + 48*b*omF**3 - 552*b*omF**2 + 2107*b*omF - 2672*b)
+condition H43 6*Z + 4*b*hFFFF - 12*b*lGG*omF + 8*b*mFFG - 12*b*mFGG - 8*b*mGGG + 48*b*omF**3 - 552*b*omF**2 + 2107*b*omF - 2672*b
+EXIT 0

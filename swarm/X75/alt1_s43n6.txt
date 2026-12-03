@@ -1,0 +1,17 @@
+input 34 rows
+pivot C3_6 v4 65 terms
+pivot L4_W11_6 z4 84 terms
+pivot C3_5 v3 28 terms
+pivot L4_W11_5 z3 46 terms
+pivot H30_2 hFFF 9 terms
+pivot H40_2 hFFFF 20 terms
+pivot W30_3 mFFF 24 terms
+pivot L4_W11_3 lFF 10 terms
+pivot C3_3 v1 4 terms
+pivot W31_4 z1 3 terms
+pivot kin v2 7 terms
+pivot C3_4 z2 7 terms
+pivot C3_2 hFF 3 terms
+pivot H30_3 omF 2 terms
+variables [] sizes [8]
+constant residuals ['(245/31)']

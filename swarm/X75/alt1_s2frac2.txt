@@ -1,0 +1,14 @@
+input 22 rows
+pivot C3_8 z4 12 terms
+pivot L4_W11_8 v4 17 terms
+pivot W30_7 v3 0 terms
+pivot H30_4 hFFF 10 terms
+pivot H40_4 hFFFF 22 terms
+pivot C3_6 z2 3 terms
+pivot L4_W11_6 v2 9 terms
+pivot C3_4 hFF 3 terms
+pivot H30_7 z3 0 terms
+linear pivots 9 remaining sizes [('kin', 9), ('W30_6', 23), ('W30_8', 45), ('W31_8', 9), ('H30_6', 9), ('H30_8', 48), ('H40_6', 23), ('H40_8', 100), ('H41_8', 23)]
+variables ['b', 'xa', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'ib'] sizes [134, 249, 815, 89, 100, 925, 336, 2044, 276, 6]
+OK; script sha256 dc0029a0d6edab1d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.10 GB
+basis size 1 unit 1

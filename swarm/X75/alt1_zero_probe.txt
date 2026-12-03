@@ -1,0 +1,127 @@
+support sizes [('C', 23), ('Cd', 22), ('W', 44), ('Wd', 43), ('P', 123), ('N', 104), ('H', 141), ('Hd', 140)]
+x=zero, ell=1/4
+C 0 -hFF
+Cd -1/2 L**2*d**2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1/4 -2*L*d*omG
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 1/4 -L**3*(2*d**2 - d - 2)/2
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1/2 L**2*d*(19*d - 3)/12
+x=zero, ell=1/2
+C 0 -hFF
+Cd -1 L**2*d**2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1/2 -2*L*d*omG
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1 (19*L**2*d**2 - 3*L**2*d + 6*hFF*omG)/12
+x=zero, ell=1
+C 0 -hFF
+Cd -2 L**2*d**2 + 2*omF - 10
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1 -2*L*d*omG
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1 hFF*omG/2
+x=zero, ell=2
+C 0 -hFF
+Cd -2 2*(omF - 5)
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -2 -2*(L*d*omG - 4*lGG - 4*omG**2)
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1 hFF*omG/2
+x=1/9, ell=1/7
+C 1/3 -X**6/4
+Cd 1/3 X**6*(6*m - 1)/4
+W 10/9 X**8/2
+Wd 10/9 -X**8*(4*m - 1)
+P 8/3 -X**12/2
+N 16/9 -5*X**11/4
+H 8/9 -X**10/96
+Hd 8/9 X**10*(5*m - 1)/48
+x=1/7, ell=1/9
+C 17/63 -L**4*X**2*m**2*(d + m - 1)*(3*d + 2*m - 1)
+Cd 17/63 L**4*X**2*m**2*(d + m - 1)*(3*d + 2*m - 1)*(4*d + 2*m - 1)
+W 64/63 -2*L**5*X**3*m**3*(d + m - 1)*(3*d + 2*m - 1)
+Wd 64/63 2*L**5*X**3*m**3*(d + m - 1)*(3*d + 2*m - 1)*(5*d + 3*m - 2)
+P 158/63 L**7*X**5*m**5*(42*d**2 + 71*d*m - 51*d + 29*m**2 - 39*m + 12)/2
+N 104/63 -L**7*X**4*m**4*(d + m - 1)*(3*d + 2*m - 1)*(20*d + 14*m - 15)
+H 16/21 L**6*X**4*m**4*(40*d**2 + 72*d*m - 57*d + 32*m**2 - 50*m + 20)/24
+Hd 16/21 -L**6*X**4*m**4*(3*d + 2*m - 1)*(40*d**2 + 72*d*m - 57*d + 32*m**2 - 50*m + 20)/12
+x=1/3, ell=1/3
+C 0 -hFF
+Cd -2/3 (2*L**2*d**2 - 4*L*X*d*m*omF + 16*L*X*d*m - 3*L*X*d - 4*L*X*m**2*omF + 16*L*X*m**2 - 3*L*X*m + 12*X**2*m*omF - 40*X**2*m)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1/3 -6*L**3*X*d**3*m - 11*L**3*X*d**2*m**2 + 5*L**3*X*d**2*m - 6*L**3*X*d*m**3 + 7*L**3*X*d*m**2 + 5*L**3*X*d*m - L**3*X*m**4 + 2*L**3*X*m**3 + L**3*X*m**2 - 2*L**3*X*m + 6*L**2*X**2*d**2*m - 6*L**2*X**2*d*m**2*omF + 44*L**2*X**2*d*m**2 - 21*L**2*X**2*d*m - 4*L**2*X**2*d - 6*L**2*X**2*m**3*omF + 38*L**2*X**2*m**3 + 3*L**2*X**2*m**2*omF - 37*L**2*X**2*m**2 + 5*L**2*X**2*m + 2*L**2*X**2 + 6*L*X**3*d*m*omF - 24*L*X**3*d*m + 7*L*X**3*d + 18*L*X**3*m**2*omF - 72*L*X**3*m**2 - 6*L*X**3*m*omF + 45*L*X**3*m - 7*L*X**3 - 2*L*d*omG - 12*X**4*m*omF + 32*X**4*m + 3*X**4*omF - 8*X**4 - 8*X*lFG*m - 8*X*m*omF*omG + 16*X*m*omG
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 -(2*L**3*d**2 - L**3*d - 2*L**3 - 16*L**2*X*d*lFF*m - 16*L**2*X*d*m*omF**2 + 98*L**2*X*d*m*omF - 202*L**2*X*d*m + L**2*X*d - 16*L**2*X*lFF*m**2 + 32*L**2*X*lFF*m - 16*L**2*X*m**2*omF**2 + 98*L**2*X*m**2*omF - 202*L**2*X*m**2 + 32*L**2*X*m*omF**2 - 200*L**2*X*m*omF + 417*L**2*X*m + 10*L**2*X - 4*L*X**2*lFF*m - 32*L*X**2*lFF - 4*L*X**2*m*omF**2 + 28*L*X**2*m*omF - 64*L*X**2*m - 32*L*X**2*omF**2 + 200*L*X**2*omF - 432*L*X**2 + 36*X**3*lFF + 36*X**3*omF**2 - 224*X**3*omF + 472*X**3 - 8*lFF*omG - 32*lFG*omF + 80*lFG - 8*mFFG - 24*omF**2*omG + 112*omF*omG - 144*omG)/2
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1/3 -X*hFF*(2*L**2*X*d*m**2 + 2*L**2*X*m**3 - L**2*X*m**2 - 2*L*X**2*d*m - 6*L*X**2*m**2 + 2*L*X**2*m + 4*X**3*m - X**3 - 2*m*omG)/4
+x=1/3, ell=1/4
+C 0 -hFF
+Cd -1/2 L**2*d**2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1/12 -L**3*X*m*(3*d + m - 1)*(2*d**2 + 3*d*m - d + m**2 - m - 2)
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 1/4 -L**3*(2*d**2 - d - 2)/2
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1/6 -L**2*X**2*hFF*m**2*(2*d + 2*m - 1)/4
+x=1/4, ell=1/3
+C 0 -hFF
+Cd -1/2 X**2*(6*X**4*m - X**4 + 24*m*omF - 80*m)/4
+W 0 (X**8 + 6*X**4*omF - 16*X**4 + 8*lFF + 8*omF**2 - 48*omF + 96)/2
+Wd 0 -X**4*(4*m - 1)*(X**4 + 3*omF - 8)
+P 1 -(4*X**12 + 40*X**8*omF - 107*X**8 + 48*X**4*lFF + 48*X**4*omF**2 - 466*X**4*omF + 1072*X**4 - 96*lFF*omF - 24*lFF - 32*mFFF - 32*omF**3 - 24*omF**2 + 720*omF - 1824)/8
+N 1/4 -X**3*(5*X**8 + 40*X**4*omF - 88*X**4 + 72*lFF + 72*omF**2 - 448*omF + 944)/4
+H 0 (3*X**4*hFF - 9*hFF - 2*hFFF)/12
+Hd 0 -X**4*hFF*(4*m - 1)/4
+x=1/2, ell=1/2
+C 0 -hFF
+Cd -1 (2*L**2*d**2 - 4*L*X*d*m*omF + 16*L*X*d*m - 3*L*X*d - 4*L*X*m**2*omF + 16*L*X*m**2 - 3*L*X*m + 12*X**2*m*omF - 40*X**2*m)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1/2 -2*(L*d*omG + 4*X*lFG*m + 4*X*m*omF*omG - 8*X*m*omG)
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1/2 X*hFF*m*omG/2
+x=1, ell=1
+C 0 -hFF
+Cd -2 (2*L**2*d**2 - 4*L*X*d*m*omF + 16*L*X*d*m - 3*L*X*d - 4*L*X*m**2*omF + 16*L*X*m**2 - 3*L*X*m + 12*X**2*m*omF - 40*X**2*m + 4*omF - 20)/2
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1 -2*(L*d*omG + 4*X*lFG*m + 4*X*m*omF*omG - 8*X*m*omG)
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1 hFF*omG*(X*m + 1)/2
+x=2, ell=1
+C 0 -hFF
+Cd -2 L**2*d**2 + 2*omF - 10
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1 -2*L*d*omG
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1 hFF*omG/2
+x=1, ell=2
+C 0 -hFF
+Cd -2 2*(3*X**2*m*omF - 10*X**2*m + omF - 5)
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -1 -8*X*m*(lFG + omF*omG - 2*omG)
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1 hFF*omG*(X*m + 1)/2
+x=2, ell=2
+C 0 -hFF
+Cd -2 2*(omF - 5)
+W 0 4*(lFF + omF**2 - 6*omF + 12)
+Wd -2 -2*(L*d*omG + 4*X*lFG*m + 4*X*m*omF*omG - 8*X*m*omG - 4*lGG - 4*omG**2)
+P 1 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+N 0 4*(lFF*omG + 4*lFG*omF - 10*lFG + mFFG + 3*omF**2*omG - 14*omF*omG + 18*omG)
+H 0 -(9*hFF + 2*hFFF)/12
+Hd -1 hFF*omG/2
