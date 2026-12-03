@@ -11,3 +11,4 @@
 - 3 Dec 09:45 (orchestrator): S2R2 done at both primes: rab UNIT (65537: 101 s, 9.0 GB; 65521: 78 s, 8.6 GB), kill = ctl (26 elements each). Logs rounds/R15/cluster_out/M136_S2R2/.
 - 3 Dec 09:57 (orchestrator): EQX (31470883 st3, 31470884 s1r2) and S2C (31470904 at 65537, 31470905 at 65521) submitted, from a worktree pinned at 81d854e (SUB rows in JOBS.md).
 - 3 Dec 10:08 (orchestrator): EQX st3 (31470883): rab UNIT in 326 s, 24.3 GB (X6_R7 was 358 s, 23.7 GB); kill = ctl (12 each). The s1r2 half is pending.
+- 3 Dec 10:13 (orchestrator): EQX s1r2 (31470884): rab UNIT in 195 s, 22.9 GB (S1R2 with X6_R7 was 556 s, 23 GB); kill = ctl (27 each). Logs rounds/R15/cluster_out/M136_EQX/.
