@@ -49,10 +49,13 @@ A lane is one agent on one focused problem.
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).
 2. **Brief writer** (`rules/BRIEF_INDEPENDENT.md` or `rules/BRIEF_REPO.md`). Its prompt is those few lines, the
-   setup and its cores. Read what it writes
-   critically and show the user. If it finds the problem solved or badly posed, no lane starts.
-3. **Launch** on the user's go: record the cores, add a row to `LANES.md` (problem, setup, model, cores, time limit,
-   start), commit, launch (`HOWTO.md`). A lane that edits shared code works in its own git worktree.
+   setup and its cores. Read what it writes critically. If it finds the problem solved or badly posed, no lane
+   starts. If a first test stops the lane, a short referee checks that test.
+3. **Launch:** No permission of the user needed, except 
+   - you disagree with the brief writer's verdict; or
+   - the model is Fable and the time limit is over 4h. 
+   Record the cores, add a row to `LANES.md` (problem, setup, model, cores, time limit, start), commit, 
+   launch (`HOWTO.md`). A lane that edits shared code works in its own git worktree.
 4. **While it runs:**
    - The watcher wakes you when its status line is older than about 90 minutes or contains `URGENT:`; read it
      then. If two updates show no progress, tell the user or write to its `INBOX.md`. An urgent pitfall goes to the
@@ -69,7 +72,7 @@ A lane is one agent on one focused problem.
    the `INBOX.md` of every running lane that uses it.
 
 A continuation (resuming a lane, or a follow-up on the same problem) needs no brief writer: its brief and notes
-exist. When you resume a paused lane, give it the time it has left.
+exist. When you resume a paused lane, give it the time it has left. Resuming doesn't need permission from the user.
 
 `LANES.md` also lists the next lanes: at most three lines, each removed when launched or dropped.
 
