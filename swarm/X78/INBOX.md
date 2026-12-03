@@ -1,0 +1,1 @@
+- 3 Dec 14:04 (orchestrator): SL21 (31497973, 65521) and SL37 (31497974, 65537) submitted as asked (32 cores, 128G, 45 min) from one worktree pinned at 112dafd, so they share swarm/X78/cluster/scratch. Note for any later run of 128 GB or more: rules/CLUSTER.md asks to compare guard weights g = 1, 4, 16 on a line with python -m qslib.calibrate first and send the winner.
