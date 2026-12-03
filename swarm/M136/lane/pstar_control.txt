@@ -1,0 +1,7 @@
+# swarm/sw run M136 -c "...bash swarm/M136/lane/pstar_control.sh" (3 Dec 09:36)
+RUN S1_p65537_X12_R9_g4_pstar_l4_rab.ms: BASIS (g1, 5 elements); input sha256 f6e665fd55d7f21a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 0.41 GB
+RUN S1_p65537_X12_R9_g4_pstar_l5_rab.ms: UNIT (g1, 1 elements); input sha256 de69da9cdd58db2a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.41 GB
+RUN S2_p65537_X12_R9_g4_pstar_l4_rab.ms: UNIT (g1, 1 elements); input sha256 94415f16d6134d89; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 0.41 GB
+RUN S2_p65537_X12_R9_g4_pstar_l5_rab.ms: UNIT (g1, 1 elements); input sha256 4090dc81ec5cfab1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.41 GB
+# Reading: P* (the level-4 helical point) lies in stratum 1 (KC1 != 0): stratum 1 with level 4 only is NOT unit
+# (exact), so the stratum-1 pipeline sees a non-Killing point when one exists; with the level-5 equations: [1].

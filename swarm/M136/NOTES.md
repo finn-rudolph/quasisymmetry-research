@@ -49,3 +49,6 @@ STATUS 09:33 | now: positive control at P*'s constants for the strata; waiting f
 9. Dead ends: the cubic m as unknowns (lane/mform.py: rows r_n(m) themselves, no determinants) is far worse (rung 1
    killed at 2.6 GB against 4.5 s); the chart Lam = lFF + omF^2 + gam^2 lGG (J' at Fix contains lFF, lGG only so;
    KC4 = c gam bet^2 Lam + ...; N_2, N_4, W_2, W_3 become affine in lGG, coefficients not units) gives no gain on S3.
+10. **Positive control at P*'s constants** (lane/pstar_control.sh, .txt; rung 0, 65537): stratum 1 with level 4
+    only (N_2..N_12, target KC1; exact) is NOT unit (5 leading monomials: P*'s helical pair lies in S1, KC1 != 0);
+    with E, D added: [1]. Stratum 2 at level 4: [1] (P* is not in S2).
