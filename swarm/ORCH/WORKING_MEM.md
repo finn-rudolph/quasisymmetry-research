@@ -20,9 +20,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   zero-sum family excluded; (T) open at levels 5-6, a c' = d' = 1/8 residue configuration survives the leading
   equations (unrefereed). Referee running (Opus, cores 12-15, asked what a continuation can build on); then decide on
   a continuation (no brief writer; same ID, after the referee: HOWTO Agents).
-- **M138 RUNNING** from 12:41 (4 h, cluster pauses not counted; Opus xhigh Agent, cores 4-7, 2 GB): X69's plane probe (P),
-  widened by the brief writer to the h0 = 0 core (H); a go needs both. Early cluster requests: dense plane probe at
-  D = 36, 37 (51-76 GB per parity), the generic affine line by elimination, lines of the h0 = 0 core.
+- **M138 PAUSED** 13:18 for the cluster (3 h 23 left; Opus Agent, ID in swarm/.state/M138.agent, cores 4-7, 2 GB).
+  Resume when PLANE36 (31490094) or the h0 = 0 lines (HLINE57/23, HLPROBE) answer. Ten jobs (JOBS.md). If PLANE36
+  finds forms, cancel PLANE37 (31490098). Note: even at D = 36 the universal even block is 1.58 TB > a 1.5 TB node.
 - **Memory shares:** M137 3, X78 3, M138 2, M136 (when resumed) 1 = 9 GB; tell M136 its 1 GB at the resume.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
