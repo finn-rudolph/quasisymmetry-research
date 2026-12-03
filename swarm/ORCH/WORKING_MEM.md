@@ -11,6 +11,11 @@ every lane answers "if it succeeds, where could a counterexample still live?").
   REVIEW_JOBS, review_R14_composed_claim, M123 CONES addendum (88a1b9d). Next: the record's referee (rules/close/
   RECORD_REFEREE.md), then the drafter (SendMessage to the record agent) applies corrections; review diffs, facts
   check, commit, push; `swarm/ORCH/open_round.sh 15`; restart the watcher. M132 (paused) and M135 carry into R15.
+  Record written (20:30, `rounds/R14/RESULTS.md`, uncommitted). The user (20:40): one batched referee of the six
+  first tests that stopped lanes (X68-X71, M133, X74; Opus xhigh, cores 12-15, agent a70b7be8c045faa63; REVIEW.md
+  in each). When it ends: the graph merge agent adds those six reviews, the record agent updates its citations,
+  then the record's referee. Proposed to the user (not yet in rules/): ORCH.md step 2 and a REFEREE.md section
+  'A first test that stops a lane'; HOWTO's referee line then needs a variant for it.
 - **M135 RUNNING** (Opus xhigh Agent, cores 0-3, 4 GB, 4 h from 2 Dec 20:10; agent ID in `swarm/.state/M135.agent`):
   CERT21D's lifting diagnosis and the beta = 1 route (the user; no brief writer, `swarm/M135/BRIEF.md`). It may return
   "QUESTION: ..." (answer, then resume it by SendMessage) or "PAUSED: waiting for ..." (cluster). When it ends: a referee.
