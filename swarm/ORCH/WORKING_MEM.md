@@ -63,7 +63,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 ## Paused by the user (3 Dec 16:06)
 
-No new lanes; the user closes the round later. Candidate 1 of LANES.md (stratum 1 at the top with level-6 rows) was
+No new lanes; the user closes the round later. X79 and X78's referee finish (the user, 16:10): serve X79's
+cluster requests, referee it when it ends, then the round is ready to close. Candidate 1 of LANES.md (stratum 1 at the top with level-6 rows) was
 agreed at 16:00 and then held by the user before its brief writer started; it stays a candidate.
 
 ## Lane candidates
