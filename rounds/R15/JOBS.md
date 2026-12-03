@@ -114,3 +114,4 @@ report).
 | 12-03 15:19 | X79/TSC1 | REQ | - | Exact six-parameter necessary system for the tilted centred nonperiodic shear at prime 40009, calibrated g=16; eliminate the all-real-Hessian sector. (swarm/X79/cluster/README.md) |
 | 12-03 15:19 | X79/TSC2 | REQ | - | Second prime 40031 for the same universal tilted angular sector, needed to assess finite-characteristic obstructions. (swarm/X79/cluster/README.md) |
 | 12-03 15:26 | X79/JTR1 | REQ | - | Universal tilted zero-exponent translation Jordan sector, ten necessary rows over all six scalars; calibrated weight-16 unit test at 40009. (swarm/X79/cluster/README.md) |
+| 12-03 15:26 | X79/JTR2 | REQ | - | Second prime 40031 for universal tilted translational Jordan sector, full Hessian/profile data, calibrated weight 16. (swarm/X79/cluster/README.md) |
