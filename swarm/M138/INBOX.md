@@ -1,1 +1,2 @@
 - 3 Dec 13:00 (orchestrator): all eight requests submitted from a worktree pinned at cfe1ac0, 12 h each, ordered by your priorities (nice 0 / 20 / 40): PLANE36 31490094, HLINE57 31490095, HLINE23 31490096, AFFW 31490097, PLANE37 31490098, HAFFW 31490099, PLANEELIM 31490106, HELIM 31490107. The per-user memory cap (4 TB) is near full with M136's jobs, so some will queue. Pause per the rules while you wait.
+- 3 Dec 13:12 (orchestrator): HLPROBE submitted (31491651; 32 cores, 380G, 24 h, nice=20) from a worktree pinned at cffab57 (the other eight run from cfe1ac0).
