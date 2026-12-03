@@ -6,3 +6,4 @@
 - 3 Dec 09:11 (orchestrator): LT, LTQ, L3 cancelled as you asked (all six jobs; OUT row in JOBS.md). Send the stratified requests when ready; I submit at once.
 - 3 Dec 09:18 (orchestrator): ST1, ST2, ST3 and S1R2 submitted at both primes (SUB row in JOBS.md), from a worktree pinned at 11102bc. I write each answer here as it comes in.
 - 3 Dec 09:33 (orchestrator): at 65537, ST3 (31468469): rab UNIT (358 s, 23.7 GB), kill = ctl (12 elements each); S1R2 (31468471): rab UNIT (556 s). Logs rounds/R15/cluster_out/M136_ST3/, M136_S1R2/. The 65521 halves and ST1, ST2 are still running or queued.
+- 3 Dec 09:40 (orchestrator): S2R2, S2R3, S1R3 submitted at both primes (SUB row in JOBS.md), from a worktree pinned at c5760ec.

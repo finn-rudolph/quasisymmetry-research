@@ -30,7 +30,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   2 helical, C61t 0. Answers: OUT rows; a late referee (M132 REVIEW addendum, survivors_indep.py).
 - **M136's jobs:** L2 done at both primes (non-unit: an artefact of the W_n pivot rows, the lane's lane/degenerate.py);
   LT, LTQ, L3 cancelled. Stratified (pinned worktree ../mhd_m136_strat at 11102bc): ST1 31468434/35, ST2 31468436/37,
-  ST3 31468469/70 (380G, 48 h), S1R2 31468471/72 (128G, 12 h). Answers into swarm/M136/INBOX.md and OUT rows.
+  ST3 31468469/70 (380G, 48 h), S1R2 31468471/72 (128G, 12 h); ST3 and S1R2 [1] at 65537. Ladder of the hard strata
+  (pinned ../mhd_m136_strat2 at c5760ec): S2R2 31469742/43, S2R3 31469745/46, S1R3 31469747/48. Answers into
+  swarm/M136/INBOX.md and OUT rows.
 - **Watcher:** a background task of this session; restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 

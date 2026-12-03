@@ -43,3 +43,4 @@ report).
 | 12-03 09:35 | M136/S2R2 | REQ | - | stratum 2 on a 2-plane of its free constants, two primes, 128G/12h (swarm/M136/cluster/README.md) |
 | 12-03 09:35 | M136/S2R3 | REQ | - | stratum 2 on a 3-plane, two primes, 380G/48h (swarm/M136/cluster/README.md) |
 | 12-03 09:35 | M136/S1R3 | REQ | - | stratum 1 on a 3-plane, two primes, 380G/48h (may exceed 380 GB: report peak) (swarm/M136/cluster/README.md) |
+| 12-03 09:40 | M136/S2R2, M136/S2R3, M136/S1R3 | SUB | 31469742, 31469743, 31469745, 31469746, 31469747, 31469748 | As requested (swarm/M136/cluster/README.md, 3 Dec 09:40 section): strat.sh S2p2 (S2R2: 31469742 at 65537, 31469743 at 65521; 128G, 12 h, TMO=40000), S2p3 (S2R3: 31469745, 31469746; 380G, 48 h), S1p3 (S1R3: 31469747, 31469748; 380G, 48 h; may exceed 380 GB: report the peak); 32 cores, mit_preemptable; from the pinned worktree ../mhd_m136_strat2 at c5760ec. Expected: rab [1] at both primes |
