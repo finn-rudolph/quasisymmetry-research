@@ -1,0 +1,2 @@
+(0, -1, -1, 1, -1, -1, -2) e -1 -> UNIT (no degenerate end)
+(0, -1, 1, -1, -1, -1, -2) e -1 -> UNIT (no degenerate end)

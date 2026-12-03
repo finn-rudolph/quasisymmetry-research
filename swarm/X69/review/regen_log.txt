@@ -1,0 +1,30 @@
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 186.1s -> $S/raw_L11_sss.json
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:06.33
+	Maximum resident set size (kbytes): 1391232
+5ea8f2d269ec90353d9b3726877c761a57c23e9af439735e82b4bd7e69771f31  $S/raw_L11_sss.json
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [...]; terms [1830, 1830, 1830, 8020, 3305, 782, 3093, 2399, 14012, 8020, 3305, 8344, 25216, 14197, 3305, 4284, 17864, 14060, 8354, 3305, 1059, 41586, 25216, 14197, 44457, 8345, 72171, 42199, 25803, 14598, 4284, 72655, 42804, 25378, 14679, 30158, 20910, 14659, 14061, 7760, 3305, 1059, 72172, 25773, 14611, 5299, 118051, 72656, 44234, 25379, 118049, 44457]; guards ['v', 't', 'u']; pivots [('a2v', 5), ('s2v', 7), ('a3v', 6), ('nr4', 7), ('s3v', 8), ('a4v', 7), ('ni4', 7), ('nr5', 9), ('s4v', 9), ('a5v', 8), ('ni5', 8), ('nr6', 9), ('s5v', 10), ('a6v', 9), ('ni6', 9), ('nr7', 10), ('s6v', 11), ('a7v', 10), ('ni7', 11), ('nr8', 11), ('a8v', 11), ('s7v', 11)] (162.6s)
+WROTE $S/core_all_65521.pkl
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:12.03
+	Maximum resident set size (kbytes): 1910048
+restricted to 3:5:7: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't']
+restricted to 2:7:3: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't']
+[     0 s] variables ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'k'], weights [3, 2, 4, 3, 5, 1, 1], 52 generators, prime 65521; Z/2 gradings found 3; odd ['k']
+[     3 s] D 35 parity 0: 23957 rows, 15348 columns (18 target), 2298 triangular pivot rows; dense block 21659 x 13050 = 1.05 GB
+[   104 s] RESULT D 35 parity 0: 15348 monomials, dim I_D = 7922 (triangular 2298); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[   105 s] D 35 parity 1: 19087 rows, 13392 columns (18 target), 1904 triangular pivot rows; dense block 17183 x 11488 = 0.74 GB
+[   158 s] RESULT D 35 parity 1: 13392 monomials, dim I_D = 6341 (triangular 1904); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[   158 s] DONE D 35: pure monomials none
+[     0 s] variables ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'k'], weights [3, 2, 4, 3, 5, 1, 1], 52 generators, prime 65521; Z/2 gradings found 3; odd ['k']
+[     3 s] D 36 parity 0: 29884 rows, 17553 columns (19 target), 2767 triangular pivot rows; dense block 27117 x 14786 = 1.49 GB
+[   181 s] RESULT D 36 parity 0: 17553 monomials, dim I_D = 9467 (triangular 2767); K_D dimension 10 of 19 target monomials; pure monomials in I_D: t^18*k^18, t^20*k^16, t^22*k^14, t^24*k^12, t^26*k^10, t^28*k^8, t^30*k^6, t^32*k^4, t^34*k^2, t^36
+[   181 s] DONE D 36: pure monomials ['t^18*k^18', 't^20*k^16', 't^22*k^14', 't^24*k^12', 't^26*k^10', 't^28*k^8', 't^30*k^6', 't^32*k^4', 't^34*k^2', 't^36']
+[     0 s] variables ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'k'], weights [3, 2, 4, 3, 5, 1, 1], 52 generators, prime 65521; Z/2 gradings found 3; odd ['k']
+[     2 s] D 35 parity 0: 23957 rows, 15348 columns (18 target), 2298 triangular pivot rows; dense block 21659 x 13050 = 1.05 GB
+[   103 s] RESULT D 35 parity 0: 15348 monomials, dim I_D = 7922 (triangular 2298); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[   104 s] D 35 parity 1: 19087 rows, 13392 columns (18 target), 1904 triangular pivot rows; dense block 17183 x 11488 = 0.74 GB
+[   157 s] RESULT D 35 parity 1: 13392 monomials, dim I_D = 6341 (triangular 1904); K_D dimension 0 of 18 target monomials; pure monomials in I_D: none
+[   157 s] DONE D 35: pure monomials none
+[     0 s] variables ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'k'], weights [3, 2, 4, 3, 5, 1, 1], 52 generators, prime 65521; Z/2 gradings found 3; odd ['k']
+[     3 s] D 36 parity 0: 29884 rows, 17553 columns (19 target), 2767 triangular pivot rows; dense block 27117 x 14786 = 1.49 GB
+[   180 s] RESULT D 36 parity 0: 17553 monomials, dim I_D = 9467 (triangular 2767); K_D dimension 10 of 19 target monomials; pure monomials in I_D: t^18*k^18, t^20*k^16, t^22*k^14, t^24*k^12, t^26*k^10, t^28*k^8, t^30*k^6, t^32*k^4, t^34*k^2, t^36
+[   180 s] DONE D 36: pure monomials ['t^18*k^18', 't^20*k^16', 't^22*k^14', 't^24*k^12', 't^26*k^10', 't^28*k^8', 't^30*k^6', 't^32*k^4', 't^34*k^2', 't^36']

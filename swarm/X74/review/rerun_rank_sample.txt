@@ -1,0 +1,65 @@
+R=    17/50 z=   -1/5 psi=0.7914 rank=673 nullity=58
+R=     7/20 z=  21/50 psi=0.8132 rank=673 nullity=58
+R=    21/25 z=-37/100 psi=0.2799 rank=673 nullity=58
+R=      3/5 z=  -4/25 psi=0.4280 rank=673 nullity=58
+R=     7/20 z=  -1/25 psi=0.7704 rank=673 nullity=58
+R=  121/100 z=  7/100 psi=0.2297 rank=673 nullity=58
+R=    19/25 z= -3/100 psi=0.1795 rank=673 nullity=58
+R=    12/25 z=   -1/5 psi=0.6107 rank=673 nullity=58
+R=    19/25 z=   1/25 psi=0.1803 rank=673 nullity=58
+R=   37/100 z=   9/20 psi=0.8004 rank=673 nullity=58
+R=   63/100 z=  -1/25 psi=0.3650 rank=673 nullity=58
+R=    11/25 z=   4/25 psi=0.6602 rank=673 nullity=58
+R=    28/25 z=  -3/10 psi=0.2905 rank=673 nullity=58
+R=   73/100 z=  -7/25 psi=0.3017 rank=673 nullity=58
+R=    14/25 z=    1/2 psi=0.6279 rank=673 nullity=58
+R=     9/20 z=   3/25 psi=0.6418 rank=673 nullity=58
+R=   19/100 z=  17/50 psi=0.9374 rank=673 nullity=58
+R=      3/5 z= 31/100 psi=0.4788 rank=673 nullity=58
+R=     9/10 z= -11/20 psi=0.5262 rank=673 nullity=58
+R=     8/25 z=  -1/10 psi=0.8077 rank=673 nullity=58
+R=  131/100 z= 31/100 psi=0.8426 rank=673 nullity=58
+R=    53/50 z= -21/50 psi=0.4117 rank=673 nullity=58
+R=    12/25 z=   4/25 psi=0.6041 rank=673 nullity=58
+R=   49/100 z= 39/100 psi=0.6505 rank=673 nullity=58
+R=    23/20 z= -1/100 psi=0.1043 rank=673 nullity=58
+R=  123/100 z=  -3/25 psi=0.3066 rank=673 nullity=58
+R=   31/100 z=-31/100 psi=0.8355 rank=673 nullity=58
+R=    13/25 z= 57/100 psi=0.7080 rank=673 nullity=58
+R=   19/100 z=  -1/25 psi=0.9292 rank=673 nullity=58
+R=      5/4 z=-41/100 psi=0.8417 rank=673 nullity=58
+R=   53/100 z=-21/100 psi=0.5419 rank=673 nullity=58
+R=   83/100 z=   1/20 psi=0.1002 rank=673 nullity=58
+R=   81/100 z=   -1/5 psi=0.1708 rank=673 nullity=58
+R=      1/2 z=-13/100 psi=0.5709 rank=673 nullity=58
+R=   33/100 z=  -7/20 psi=0.8207 rank=673 nullity=58
+R=   49/100 z=  11/50 psi=0.6007 rank=673 nullity=58
+R=   93/100 z=  -2/25 psi=0.0293 rank=673 nullity=58
+R=   63/100 z= 21/100 psi=0.3987 rank=673 nullity=58
+R=   87/100 z=-49/100 psi=0.4226 rank=673 nullity=58
+R=     9/25 z=   4/25 psi=0.7642 rank=673 nullity=58
+R=    32/25 z=-33/100 psi=0.7644 rank=673 nullity=58
+R=   37/100 z=   9/50 psi=0.7538 rank=673 nullity=58
+R=   81/100 z=  -6/25 psi=0.1938 rank=673 nullity=58
+R=      2/5 z=-53/100 psi=0.7955 rank=673 nullity=58
+R=    32/25 z=    1/5 psi=0.5386 rank=673 nullity=58
+R=   27/100 z= 57/100 psi=0.9069 rank=673 nullity=58
+R=   81/100 z=  1/100 psi=0.1184 rank=673 nullity=58
+R=    13/50 z= -9/100 psi=0.8705 rank=673 nullity=58
+R=   53/100 z=-37/100 psi=0.5940 rank=673 nullity=58
+R=    28/25 z=   1/50 psi=0.0657 rank=673 nullity=58
+R=  133/100 z= 23/100 psi=0.7784 rank=673 nullity=58
+R=    19/50 z=   3/25 psi=0.7362 rank=673 nullity=58
+R=    59/50 z= 53/100 psi=0.9362 rank=673 nullity=58
+R=    21/50 z=   1/20 psi=0.6792 rank=673 nullity=58
+R=      4/5 z=   7/20 psi=0.2864 rank=673 nullity=58
+R=  123/100 z= 11/100 psi=0.2997 rank=673 nullity=58
+R=  113/100 z=  -9/25 psi=0.4076 rank=673 nullity=58
+R=      1/2 z=  29/50 psi=0.7307 rank=673 nullity=58
+R=   67/100 z= 43/100 psi=0.4697 rank=673 nullity=58
+R=    39/50 z=  13/50 psi=0.2356 rank=673 nullity=58
+R=    51/50 z=      0 psi=0.0016 rank=673 nullity=58
+R=1021/1000 z=      0 psi=0.0018 rank=673 nullity=58
+R=1397/1000 z=      0 psi=0.9056 rank=673 nullity=58
+R=1021/1000 z=  1/100 psi=0.0020 rank=673 nullity=58
+64 points, prime 40009: 0 with nullity > 58

@@ -1,0 +1,6 @@
+D 34: columns 977681 rows 554351 rows/cols 0.57 | per parity at 4 B: rows-limited 0.54 TB, (cols/2)^2 0.96 TB
+D 35: columns 1172055 rows 741374 rows/cols 0.63 | per parity at 4 B: rows-limited 0.87 TB, (cols/2)^2 1.37 TB
+D 36: columns 1399330 rows 982238 rows/cols 0.70 | per parity at 4 B: rows-limited 1.37 TB, (cols/2)^2 1.96 TB
+D 37: columns 1664153 rows 1289970 rows/cols 0.78 | per parity at 4 B: rows-limited 2.15 TB, (cols/2)^2 2.77 TB
+D 38: columns 1971705 rows 1680169 rows/cols 0.85 | per parity at 4 B: rows-limited 3.31 TB, (cols/2)^2 3.89 TB
+D 39: columns 2327749 rows 2171422 rows/cols 0.93 | per parity at 4 B: rows-limited 5.05 TB, (cols/2)^2 5.42 TB
