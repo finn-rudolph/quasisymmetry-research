@@ -1,0 +1,4 @@
+C3 = L w + A y^2 + B y + C0
+B = c*(-delta*og + 4*e + o/t + 4*q - 5/(2*t)) - 2*delta*e*t + h*og/t + (delta*og*q + 16*e**2 + 4*e*q - e/t + o*q/t + 4*q**2 - 5*q/(2*t))/c
+P2=P1=0 branch: [c^2,c^1,c^0] c B = [(-6*delta*og*t + 5*o + 24*q*t - 11)/(6*t), (delta*o*t - 4*delta*t + 12*h*og)/(12*t), (72*delta*og*q*t**2 + 2*o**2 + 60*o*q*t - 13*o + 288*q**2*t**2 - 132*q*t + 20)/(72*t**2)]
+C3/k formula agrees identically with raw C3 including arbitrary Dw.

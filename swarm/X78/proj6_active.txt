@@ -1,0 +1,2 @@
+L4_W11 y degree 2 largest x powers [(4, '-108*I*R*delta'), (1, '-18*I*W1*(2*R - rho)')]
+L4_H03 y degree 3 largest x powers [(12, '9*R*delta'), (9, '15*W1*(R - rho)/8')]

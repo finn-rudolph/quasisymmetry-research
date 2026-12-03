@@ -1,0 +1,6 @@
+rectangle (1, 47) A,B earliest [((0, 1), '-4'), ((1, 0), '-x^2*omF + 4*x^2 - 3*x*s - 2*x*hF*omG + 5*hF - hFF'), ((1, 1), '-6*x*y')] [((1, 0), 'x - 2*s'), ((1, 1), '16*y')]
+P -3 lambda orders [] first 
+P -2 lambda orders [] first 
+M -3 lambda orders [] first 
+M -2 lambda orders [] first 
+EXIT 0
