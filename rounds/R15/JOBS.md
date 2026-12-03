@@ -36,3 +36,4 @@ report).
 | 12-03 09:11 | M136/ST1 | REQ | - | stratum 1 (KC1 != 0) of the exact stratified level-5 system at the top, two primes, 380G/48h (swarm/M136/cluster/README.md) |
 | 12-03 09:11 | M136/ST2 | REQ | - | stratum 2 (KC1 = 0, KC2 != 0) at the top, two primes, 380G/48h (swarm/M136/cluster/README.md) |
 | 12-03 09:11 | M136/ST3 | REQ | - | stratum 3 (KC1 = KC2 = 0, KC3 != 0) at the top, two primes, 380G/48h (swarm/M136/cluster/README.md) |
+| 12-03 09:12 | M136/S1R2 | REQ | - | stratum 1 on rung 2, two primes, 128G/12h: sound rung-2 answer replacing L2's artefact (swarm/M136/cluster/README.md) |
