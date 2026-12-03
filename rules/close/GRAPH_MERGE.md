@@ -17,5 +17,11 @@ For each review, from its sections Verdicts, Relation to the graph and Open ques
 Then tidy what you touched: merge duplicates, mark restatements with `supersedes`, fix `depends_on` links. Run
 `swarm/sw facts check` until it passes.
 
+Then rewrite `statements/KNOWN_THEOREMS.md` to match the merged graph: add new results that are proved, exact or
+ACCEPTED, change grades and statuses, remove what was refuted, replace "not yet in the record" pointers by fact ids,
+update the open questions and the date in its first line. Keep it under 200 lines: merge entries that a new result
+subsumes and drop the least useful ones rather than shortening every entry. Drop statements rather than make any of 
+them less precise or harder to read. Each entry stays self-contained without lane names or repository paths.
+
 Do not commit. End with a table: fact -> new / evidence added / status changed / opened / contradiction, with the
 reason.
