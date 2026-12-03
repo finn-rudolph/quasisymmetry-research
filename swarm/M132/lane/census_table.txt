@@ -1,0 +1,14 @@
+p   chart    control  nonK@N12 (model (p-1)^2)  pass N14 (model)  pass N16 random (model)  surv<=30 (not helical)  source
+13  k=1      True          130 (   144)                 14 (  10.0)         2 ( 0.92)              2 (0)    swarm/M132/review/census/merge_p13.txt
+13  twisted  True          128 (   144)                 26 (   9.8)         0 ( 1.85)              2 (0)    swarm/M132/review/census/merge_p13.txt
+17  k=1      True          258 (   256)                 12 (  15.2)         0 ( 0.71)              0 (0)    swarm/M132/brief/census_p17_K12_H30.txt
+17  twisted  True          256 (   256)                 10 (  15.1)         0 ( 0.59)              0 (0)    swarm/M132/lane/census_out/census_p17_twisted.txt
+29  k=1      True          850 (   784)                 34 (  29.3)         4 ( 1.17)              0 (0)    rounds/R14/cluster_out/M132_C29/C29_31360497.txt
+29  twisted  True          758 (   784)                 16 (  26.1)         0 ( 0.55)              0 (0)    rounds/R14/cluster_out/M132_C29t/C29t_31361193.txt
+37  k=1      True         1316 (  1296)                 24 (  35.6)         0 ( 0.65)              0 (0)    rounds/R14/cluster_out/M132_C37/C37_31360501.txt
+37  twisted  True         1378 (  1296)                 30 (  37.2)         0 ( 0.81)              0 (0)    rounds/R14/cluster_out/M132_C37t/C37t_31361200.txt
+41  k=1      True         1584 (  1600)                 36 (  38.6)         0 ( 0.78)              4 (0)    rounds/R14/cluster_out/M132_C41/C41_31360498.txt
+41  twisted  True         1550 (  1600)                 42 (  37.8)         0 ( 1.02)              0 (0)    rounds/R15/cluster_out/M132_C41t/C41t_31361197.txt
+53  k=1      True         2650 (  2704)                 34 (  50.0)         0 ( 0.60)              2 (0)    rounds/R14/cluster_out/M132_C53/C53_31364211.txt
+61  k=1      True         3516 (  3600)                 48 (  57.6)         0 ( 0.79)              0 (0)    rounds/R15/cluster_out/M132_C61/C61_31364223.txt
+totals over the complete runs: random points passing N_14: 316 (model 362.4); random passing N_16: 6 (model 10.4)

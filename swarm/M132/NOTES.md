@@ -1,4 +1,4 @@
-STATUS 14:30 | PAUSED for cluster (C29t, C37, C37t, C41, C41t, C53, C53t, C61, C61t, R2) | URGENT (exact, unrefereed): (R4)/(R4_sigma) 'all Killing' FALSE over R: the p=13 candidate is an exact REAL elliptic (h_F=-0.2805) non-Killing symmetric solution over Q(sqrt D), all orders proved (result.md Thm A); axis a HELIX (tau=(51/14)gam), tan pole at s~2.97, loop identity violated: cannot close. Helical solutions of general (R4) at ALL constants = its 2 conjugate orbits (exact). Census p=13,17 (both charts), 29: nothing else; rung 1 [1]. PITFALL: k=1 census chart misses twisted orbits | lane time used 1h53m of 4h
+STATUS 08:24 | now: rewriting result.md (census table p = 13-61, R2 [1] at both primes, critic, referee corrections) | since last: census_table.py/.txt, twist_test.txt saved | next: README, NOTES, sync, end by 10:19
 # M132 notes
 
 Work in `swarm/M132/lane/`. Brief writer's scripts in `brief/` (read-only for me, reused by import).

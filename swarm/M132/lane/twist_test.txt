@@ -1,0 +1,5 @@
+# swarm/sw run M132 swarm/M132/lane/twist_test.py   (3 Dec 2026, cores 4-7; exact mod 13)
+sqrt(D) -> 4: gam^2 = 3 (square)
+sqrt(D) -> 9: gam^2 = 2 (non-square)
+  twisted state (nu = 2, g = 1, b = 1, rho shift 0): X^j Xi_4 for j = 1..30 all zero: True
+  twisted state (nu = 2, g = 1, b = 1, rho shift 1): X^j Xi_4 for j = 1..30 all zero: False
