@@ -18,9 +18,10 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   4 h). Read the brief critically, then launch per ORCH step 3.
 - **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
   (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
-- **X78 RUNNING** (continuation from 13:48, CODEX_HOURS=3, same thread; cores 12-15, 3 GB). Referee: zero-sum family excluded
-  ACCEPTED; dominance, degree <= 17, p >= 1 in outline; the g-family CLAIM. The continuation's message: the referee's
-  order plus M137's referee's suggestions (real-root rerun, slice2d.py). Then a referee addendum.
+- **X78 PAUSED** 14:34 for SL21/SL37 (2 h 15 left; thread in swarm/.state/X78.thread). Resume with CODEX_THREAD,
+  CODEX_RESUME_MSG (the answers) and CODEX_HOURS=2.25 when both are in. Continuation so far: Psi != 0 on a sampled V(G)
+  fibre (1,226 points, two primes); p = 1 family and stationary square-root wall excluded (CLAIM). Then a referee
+  addendum.
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
