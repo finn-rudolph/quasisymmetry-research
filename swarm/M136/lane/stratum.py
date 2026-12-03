@@ -28,6 +28,8 @@ ap.add_argument('--gw', type=int, default=4); ap.add_argument('--kinds', default
 ap.add_argument('--run', type=int, default=0); ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--linalg', type=int, default=None); ap.add_argument('--maxgb', type=float, default=2.6)
 ap.add_argument('--tag', default='')
+ap.add_argument('--dumpeqs', default=None, help='pickle the equations (dicts over the 8 top names), labels, target')
+ap.add_argument('--lam', action='store_true', help='chart Lam = lFF + omF^2 + gam^2 lGG (stored in the lFF slot; J\' at Fix contains lFF, lGG only so); KC4 is then affine in Lam with a unit coefficient, free of lGG')
 ap.add_argument('--fix', default=None, help='name=value,... : fix these unknowns (a slice; not a decision)')
 ap.add_argument('--drop', default='', help='comma list of equation labels to drop (e.g. D3,D4: a control)')
 ap.add_argument('--order', default=None, help='comma list: msolve variable order (default: gam,bet,... as in the dump)')
@@ -44,6 +46,11 @@ rows = {k: [ctx.from_dict(x) for x in dd['rows'][k]] for k in range(args.nmax + 
 N = {k: ctx.from_dict(dd['N'][k]) for k in range(2, args.Kxi + 1, 2)}
 J = args.j
 assert 1 <= J <= 4
+if args.lam:
+    ls = list(G); ls[ix['lFF']] = G[ix['lFF']] - G[ix['omF']] ** 2 - G[ix['gam']] ** 2 * G[ix['lGG']]
+    rows = {k: [x.compose(*ls, ctx=ctx) for x in v] for k, v in rows.items()}
+    N = {k: f.compose(*ls, ctx=ctx) for k, f in N.items()}
+    KC = [f.compose(*ls, ctx=ctx) for f in KC]
 
 
 def subst(f, var, num, den, D=None):
@@ -72,7 +79,7 @@ def is_unit(f):
     return len(f) == 1 and all(x == 0 for x in f.degrees()[2:])
 
 
-subs_vars = ('hF', 'rho', 'hFF', 'lGG')[:J - 1]
+subs_vars = ('hF', 'rho', 'hFF', 'lFF' if args.lam else 'lGG')[:J - 1]
 for i, var in enumerate(subs_vars):
     kc = strip_units(KC[i])
     jv = ix[var]
@@ -127,10 +134,20 @@ def proj(f):
 
 
 for lb, f in zip(labels, eqs):
-    print('  %s: %d terms, total degree %d' % (lb, len(f), f.total_degree()), flush=True)
+    dg = f.degrees()
+    aff = []
+    for n in keep:
+        if dg[ix[n]] == 1:
+            cf = f.derivative(ix[n])
+            aff.append('%s(coef %s)' % (n, ('unit' if is_unit(cf) else '%d terms' % len(cf))))
+    print('  %s: %d terms, total degree %d; per var %s; affine in %s' % (
+        lb, len(f), f.total_degree(), ','.join('%s%d' % (n, dg[ix[n]]) for n in keep), aff), flush=True)
 print('  target KC%d: %s' % (J, kcj if len(kcj) < 20 else '%d terms' % len(kcj)), flush=True)
+if args.dumpeqs:
+    pickle.dump({'labels': labels, 'eqs': [f.to_dict() for f in eqs], 'target': kcj.to_dict(), 'names': names,
+                 'subs': subs_vars, 'lam': args.lam, 'fix': fixd}, open(args.dumpeqs, 'wb'))
 out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
-tag = 'S%d_p%d_X%d_R%d_g%d%s' % (J, p, args.Kxi, args.nmax, args.gw, args.tag)
+tag = 'S%d_p%d_X%d_R%d_g%d%s%s' % (J, p, args.Kxi, args.nmax, args.gw, '_lam' if args.lam else '', args.tag)
 guard = {tuple(1 if n in ('gam', 'bet') else 0 for n in keep): 1}
 files = []
 for kind in args.kinds.split(','):

@@ -1,4 +1,4 @@
-STATUS 09:17 | now: exact stratified formulation (strata S1..S4 along KC1..KC4; lane/stratum.py): S4 = [1] at both primes (workstation); requests ST1, ST2, ST3 (top strata) and S1R2 (rung 2, stratum 1) registered. L2's non-unit = artefact of the W_n pivots on KC1 = 0 (exact identity). PLEASE CANCEL LT, LTQ, L3 (they cannot give [1]) | since last: identity found and checked, line check g = 4 (4.1x better) | next: S3 locally with other formulations, read ST answers
+STATUS 09:33 | now: positive control at P*'s constants for the strata; waiting for ST1-3, S1R2 (submitted 09:18) | since last: stratified equations cross-checked against the numeric Hurwitz rows (lane/xcheck_strata.txt); growth on slices: S3 6 unknowns ~ cluster-easy, S2 and S1 hard (S1 with 5 unknowns > 2.6 GB); m-as-unknowns form and Lam chart no gain | next: controls, result.md draft, read cluster answers
 
 # M136 notes
 
@@ -40,3 +40,12 @@ STATUS 09:17 | now: exact stratified formulation (strata S1..S4 along KC1..KC4; 
 ## Dead ends
 - Sign-group chart (v = gam/bet, B = bet^2): total degrees go UP by 1 (18..28); not pursued.
 - Target KC1 instead of the random combination T at rung 1, 2: no gain (5.2 s at rung 1; rung 2 killed at 2.6 GB).
+7. **Cross-check of the strata** (lane/xcheck_strata.py, transcript lane/xcheck_strata.txt): at random points of S2,
+   S3, S4 the numeric Hurwitz rows (brief/l5w.py, M132's hz.py) show rows 1..j-1 proportional to row 0 and row j not,
+   and every E_r, D_n of stratum.py equals the numeric value times a unit (ratio constant at fixed gam, bet).
+8. **Growth on slices of the strata** (65537, 4 threads, 2.6 GB cap): S3 with 4 / 5 / 6 unknowns: 1.2 s 0.3 GB /
+   18.6 s 1.1 GB / killed; S2 with 4 / 5: 4.4 s / killed; S1 with 5 (omF, lFF, lGG fixed): killed. Slices are not
+   decisions (fixed values), only growth.
+9. Dead ends: the cubic m as unknowns (lane/mform.py: rows r_n(m) themselves, no determinants) is far worse (rung 1
+   killed at 2.6 GB against 4.5 s); the chart Lam = lFF + omF^2 + gam^2 lGG (J' at Fix contains lFF, lGG only so;
+   KC4 = c gam bet^2 Lam + ...; N_2, N_4, W_2, W_3 become affine in lGG, coefficients not units) gives no gain on S3.
