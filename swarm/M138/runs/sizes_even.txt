@@ -1,5 +1,15 @@
-swarm/sw: line 110: 148312 Killed                     "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
-[sw] killed for memory (exit 137): most likely above 1 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+swarm/X69/brief/scratch/core_all_65521.pkl: 52 generators, tops 12..34
+D 30 even block: columns 249080, rows 90998; dense <= min(r,c) x c x 4 B = 84 GB; r x c x 4 B = 84 GB
+D 31 even block: columns 303478, rows 126582; dense <= min(r,c) x c x 4 B = 143 GB; r x c x 4 B = 143 GB
+D 32 even block: columns 367963, rows 173963; dense <= min(r,c) x c x 4 B = 238 GB; r x c x 4 B = 238 GB
+D 33 even block: columns 444084, rows 236409; dense <= min(r,c) x c x 4 B = 391 GB; r x c x 4 B = 391 GB
+D 34 even block: columns 533597, rows 317942; dense <= min(r,c) x c x 4 B = 632 GB; r x c x 4 B = 632 GB
+D 35 even block: columns 638458, rows 423432; dense <= min(r,c) x c x 4 B = 1007 GB; r x c x 4 B = 1007 GB
+D 36 even block: columns 760872, rows 558806; dense <= min(r,c) x c x 4 B = 1584 GB; r x c x 4 B = 1584 GB
+D 37 even block: columns 903281, rows 731164; dense <= min(r,c) x c x 4 B = 2460 GB; r x c x 4 B = 2460 GB
+D 38 even block: columns 1068424, rows 949005; dense <= min(r,c) x c x 4 B = 3777 GB; r x c x 4 B = 3777 GB
+D 39 even block: columns 1259325, rows 1222417; dense <= min(r,c) x c x 4 B = 5735 GB; r x c x 4 B = 5735 GB
+D 40 even block: columns 1479354, rows 1563357; dense <= min(r,c) x c x 4 B = 8153 GB; r x c x 4 B = 8616 GB
 swarm/X69/brief/scratch/core_plane.pkl: 52 generators, tops 12..34
 D 34 even block: columns 89513, rows 81533; dense <= min(r,c) x c x 4 B = 27 GB; r x c x 4 B = 27 GB
 D 35 even block: columns 104861, rows 105490; dense <= min(r,c) x c x 4 B = 41 GB; r x c x 4 B = 41 GB

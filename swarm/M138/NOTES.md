@@ -1,4 +1,4 @@
-STATUS 13:35 | now: line degree under other weightings (workstation); waiting for 9 cluster jobs | since last: all requests submitted 13:00 (HLPROBE 13:27); g0 = 0 line has J = 0; kappa-evenness | next: read PLANE36 / HLINE / AFFW when they end
+STATUS 13:18 | PAUSED for the cluster (10 jobs) | since last: all requests in (WSCAN 13:16); g0 = 0 line J = 0; kappa-evenness; h0 line K_D = 0 to D 26 | next: RESUME HERE below
 
 # M138 notes
 
@@ -53,3 +53,17 @@ before the even-only change), HAFFW 31490099, PLANEELIM 31490106, HELIM 31490107
 - Affine elimination (no kappa) on an affine line of the plane: over 2 GB (with and without Kummer weights).
 - `--elim-drl 2`: worse than 0 on the line.
 - A third Z/2 grading: none.
+
+## RESUME HERE (paused 13:18; lane time used 37 min of 4 h)
+
+Waiting for: PLANE36 31490094, HLINE57 31490095, HLINE23 31490096, AFFW 31490097, PLANE37 31490098, HAFFW 31490099,
+PLANEELIM 31490106, HELIM 31490107, HLPROBE 31491651, WSCAN (registered 13:16). Logs: `rounds/R15/cluster_out/M138_*`.
+How to read each: `cluster/README.md`. What each answer changes:
+- PLANE36 even block K_36 = 0: D_P >= 37, (P) no-go (universal even block at 37: 0.90 M columns, 2.46 TB r x c).
+  Then PLANE37 measures the gap (and AFFW's D_W is a second engine). K_36 != 0: D_P = 36; read the gcd (expect
+  h0 g0 s0 to divide), the products line; the universal probe at 36 (even block 0.76 M columns, 0.56 M rows) is
+  the remaining test.
+- HLINE57/23, HLPROBE: L_H. L_H >= 36: (H) no-go. L_H <= 35: (H) open; HELIM or a dense probe of the h0 core at
+  L_H (even block sizes in `runs/sizes_even.txt`) next.
+- WSCAN: does any weighting make the universal even block at its line degree much smaller than the Kummer one?
+Then write `result.md` (go/no-go with the numbers; structure: findings 1-8 above; the gap if measured).
