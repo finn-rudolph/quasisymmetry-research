@@ -1,4 +1,4 @@
-STATUS 12:45 | now: final review and hand back | since last: optional (A) parts checked (a_coroll.py: hFF formula, hFFF count, elliptic corollary = X73 exactly); result.md written | next: sync, hand back
+STATUS 12:38 | now: done, handing back | since last: optional (A) parts checked (a_coroll.py: hFF formula, hFFF count, elliptic corollary = X73 exactly); result.md written | next: sync, hand back
 
 # M137 notes
 
