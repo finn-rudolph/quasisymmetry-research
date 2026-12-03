@@ -55,9 +55,18 @@ STATUS 10:00 | now: waiting for ST1, ST2 (tops of strata 1, 2), S1R3, S2R3; resu
 11. **Cluster answers (rab, -l 44: unit answers sound; controls kill = ctl where run).**
     - ST3 (stratum 3, TOP, 6 unknowns): [1] at 65537 (358 s, 23.7 GB) and 65521 (494 s, 22.7 GB). CLAIM.
     - S1R2 (stratum 1 on M132's 2-plane): [1] at 65537 (556 s, 23 GB) and 65521 (224 s, 20.5 GB). CLAIM.
-    - S2R2 (stratum 2 on a 2-plane of hFF, omF, lFF, lGG): [1] at 65521 (78 s, 8.6 GB).
+    - S2R2 (stratum 2 on a 2-plane of hFF, omF, lFF, lGG): [1] at 65537 (101 s, 9.0 GB) and 65521 (78 s, 8.6 GB).
+    - Workstation: S4 top [1] at both primes (lane/s4_top.txt); S2 rung 1 [1] at both primes (lane/s2_rung1_p*.txt).
+    - Submitted 09:57: EQX (ST3, S1R2 with X8 R9: does a longer list cut cost?), S2C (7 coordinate slices of S2).
 12. Equation sets at rung 1 (S1, S2): X4..X10 with R5..R9 all within 7-10 s, 0.5-0.7 GB: the [1] comes from the
     low-degree equations; more equations neither help nor hurt there. All S1/S2 equations are irreducible
     (lane/factor_eqs.py). Monomial changes x -> x gam^i bet^j (lane/monomial_change.py): best is hF -> gam hF'
     (D_n degrees -2) for S1; the target-variable chart (stratum.py --echart: e = KC_j replaces hF/rho/hFF/lGG) gives
     ~1.5x on slices (S3 with lGG fixed: 12.3 s 0.63 GB against 18.6 s 1.1 GB). Not orders of magnitude.
+13. **Slope** (lane/slope.py, slope.txt; symbolic, exact): from the field equations, Da = KC1 at Fix, and on KC1 = 0
+    D^2 a = 4 i gam KC2 (D^2 b = -4 i gam KC2). So S1 = {Da != 0}, S2 = {Da = 0, D^2 a != 0} at the symmetry point.
+    j = 3, 4 not checked (would need Q2 and J').
+14. More dead ends: extra 3x3 minors (stratum.py --minors 023,024,123: necessary everywhere) give nothing at S1 rung 1
+    (7.4 s plain, 7.7 s with them) and do not save the S1 slice (killed at 2.6 GB). Candidate infinitesimal symmetries
+    (d_omF - 2 omF d_lFF, d_lFF, d_lGG - gam^2 d_lFF, d_hFF) do not preserve N_2 or W_2 even up to a factor
+    (scratch/symtest.py). The hyperplane slice (stratum.py --hyper lGG) of S3: kill = ctl, rab killed at 2.6 GB.

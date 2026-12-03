@@ -28,6 +28,7 @@ ap.add_argument('--gw', type=int, default=4); ap.add_argument('--kinds', default
 ap.add_argument('--run', type=int, default=0); ap.add_argument('--threads', type=int, default=4)
 ap.add_argument('--linalg', type=int, default=None); ap.add_argument('--maxgb', type=float, default=2.6)
 ap.add_argument('--tag', default='')
+ap.add_argument('--minors', default='', help='extra equations: 3x3 minors of the augmented rows, e.g. 023,024,123 (necessary everywhere; kill the spurious sets of fixed pivots)')
 ap.add_argument('--hyper', default=None, help='random hyperplane slice: this unknown := random affine form in the other unknowns of the stratum (seed --seed); [1] then excludes every positive-dimensional non-Killing component of the stratum')
 ap.add_argument('--echart', action='store_true', help='replace the target variable of KC_j (hF, rho, hFF, lGG) by e = KC_j (unit coefficient); target e')
 ap.add_argument('--plane', type=int, default=0, help='rung: the free constants on a random integer plane of this dimension (seed --seed); a ladder rung, not the top')
@@ -131,6 +132,13 @@ def det3(a, b, c):
 D = [strip_units(det3(r0, rows[J], rows[n])) for n in range(J + 1, args.nmax + 1)]
 eqs = [strip_units(f) for f in N.values()] + E + D
 labels = ['N%d' % k for k in N] + ['E%d' % r for r in range(1, J)] + ['D%d' % n for n in range(J + 1, args.nmax + 1)]
+for tr in [t for t in args.minors.split(',') if t]:
+    i_, j_, k_ = (int(c) for c in tr)
+    mnr = det3(rows[i_], rows[j_], rows[k_])
+    if mnr.is_zero():
+        print('  minor %s vanishes identically on the stratum: skipped' % tr, flush=True)
+        continue
+    eqs.append(strip_units(mnr)); labels.append('M' + tr)
 fixd = dict((kv.split('=')[0], int(kv.split('=')[1]) % p) for kv in args.fix.split(',')) if args.fix else {}
 if fixd:
     fa = [ctx.constant(fixd[n]) if n in fixd else G[i] for i, n in enumerate(names)]

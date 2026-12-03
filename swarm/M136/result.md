@@ -22,8 +22,9 @@ Last updated 2026-12-03 10:00 by M136 (Claude Opus 5.5) -- DRAFT, pending cluste
    > V5 minus Killing = union over j = 1..4 of (S_j minus {KC_j = 0}), and on S_j minus {KC_j = 0} the consistency
    > of rows 0..7 is EQUIVALENT to E_1 = ... = E_(j-1) = 0 and det(rows 0, j, n) = 0 for j < n <= 7.
 
-   Geometrically: on S_j the Bishop slope a = g/K is stationary at the symmetry point to order j - 1 (Da ~ KC1 at Fix,
-   as X73 noted); Killing = stationary to all orders, which is the stationary-slope theorem's case. [exact mod p;
+   Geometrically: the strata are the orders of stationarity of the slope a = g/K at the symmetry point. From the field
+   equations, Da = KC1 at Fix, and on KC1 = 0, D^2 a = 4 i gam KC2 (`lane/slope.py`, `slope.txt`: exact, symbolic;
+   j = 3, 4 not checked); Killing = a stationary to all orders, the case of X73's stationary-slope argument. [exact mod p;
    `lane/chain.py`; `lane/stratum.py` asserts every proportionality and every pivot factorisation symbolically for
    each input it writes; the E_r, D_n agree with the numeric Hurwitz rows of `brief/l5w.py` at random stratum points
    up to units, `lane/xcheck_strata.txt`]
