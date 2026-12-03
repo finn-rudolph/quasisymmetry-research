@@ -4,7 +4,7 @@ Last updated 2026-12-02 21:33 by the orchestrator (swarm/ORCH/open_round.sh)
 
 Last merge commit: `79a77b6425b31930bf7072b05281142b31986e87` (2026-12-02 21:33, "[ORCH] round 14 closed: graph merge of 16 reviews (M132, M128 + Job S, M127, M134, X64, X65, X67, X72, X73, M135, the si...").
 
-Status: opened 2 Dec 21:33 after round 14's close. The round's aim: not yet agreed with the user.
+Status: opened 2 Dec 21:33 after round 14's close. The round's aim (the user, 3 Dec): close (R5) [4033d044], the case of non-constant curvature at level 5; the jet route waits for CERT21F (then its referee and X69's generic-plane probe).
 
 ## Open items carried over
 
@@ -22,14 +22,14 @@ Status: opened 2 Dec 21:33 after round 14's close. The round's aim: not yet agre
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- Proposed, not agreed: curvature poles and zeros at level 5 (X73 referee; (R5) iff curvature constant); the exceptional
-  tokamaks Q6 (X74 brief writer); (R4) near resonant helices (largely overtaken) (second- and third-harmonic obstructions on the
-  resonant helical jets; `swarm/X67/REVIEW.md`, next steps)
+- Agreed (the user, 3 Dec), brief writers running from 08:15: X75, (R5) non-constant curvature (E_6 empty; the curvature
+  zero/pole table on algebraic orbits), Astra max effort, cores 0-3, 4 h; M136, the (R5_sigma) census with the level-5
+  filter, Opus xhigh, cores 8-11, 4 h. Behind them: the exceptional tokamaks Q6 (X74 brief writer)
 - Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
 
-Next free IDs: M136 (Claude), X75 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M137 (Claude), X76 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
