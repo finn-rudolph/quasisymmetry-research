@@ -1,4 +1,4 @@
-STATUS 13:55 | now: finishing result.md; waiting for ST1, ST2, S1R3 until 14:59 | since last: S2R3 and S2C [1] at both primes: stratum 2 has only isolated non-Killing points (CLAIM) | next: hand back at the limit
+STATUS 14:25 | now: final result.md; ST2, S1R3 still running | since last: ST1 out of memory at 380 GB (degree 22); S2R3, S2C [1] both primes | next: hand back at 14:59 or earlier
 
 # M136 notes
 
@@ -117,7 +117,8 @@ STATUS 13:55 | now: finishing result.md; waiting for ST1, ST2, S1R3 until 14:59 
 ## Resumed 13:44 (lane time to 14:59; 1 GB local share)
 S2R3 [1] at both primes (148-164 GB, 1 h 35 - 1 h 54); S2C: all 7 coordinate slices [1] at both primes (4.3-108 GB
 each, 2 h 36 per prime). So stratum 2: only isolated non-Killing points of V5 can remain (CLAIM + slice
-genericity). result.md updated (main finding 4, table, summary paragraph). Still running: ST1, ST2, S1R3.
+genericity). result.md updated (main finding 4, table, summary paragraph). 14:19: ST1 at 65537 killed at 380 GB
+after 4 h 53 in F4 degree 22 (818190 x 2842498); ST1 at 65521 cancelled. Still running: ST2, S1R3 (both primes).
 
 ## RESUME HERE (paused 11:30, 1 h 15 min of lane time left; S2R3, S2C since answered, see above)
 

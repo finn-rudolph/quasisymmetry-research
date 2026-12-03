@@ -1,4 +1,4 @@
-Last updated 2026-12-03 13:55 by M136 (Claude Opus 5.5); ST1, ST2 (the tops of strata 1, 2) and S1R3 still running at the lane's end
+Last updated 2026-12-03 14:25 by M136 (Claude Opus 5.5); ST2 (top of stratum 2) and S1R3 still running at the lane's end; ST1 out of memory
 
 # M136 result: the stellarator-symmetric (R5) at all constants, by exact stratified elimination
 
@@ -56,8 +56,10 @@ Last updated 2026-12-03 13:55 by M136 (Claude Opus 5.5); ST1, ST2 (the tops of s
    set). Costs: rung 3 (S2R3) 1 h 35 - 1 h 54, 148-164 GB; the seven slices of S2C 34 s - 56 min, 4.3-108 GB each,
    2 h 36 per prime (`rounds/R15/cluster_out/M136_S2R3/`, `M136_S2C/`)]
 5. **Stratum 1 on rungs 1 and 2.** Stratum 1 (KC1 != 0, i.e. Da != 0 at the symmetry point; P* lives here) is [1]
-   on a line and on M132's 2-plane of constants (S1R2: 224-556 s, 20-23 GB), at both primes (CLAIM). PENDING at the
-   lane's end: S1R3 (rung 3), ST1 and ST2 (the tops: 8 and 7 unknowns).
+   on a line and on M132's 2-plane of constants (S1R2: 224-556 s, 20-23 GB), at both primes (CLAIM). **The top of
+   stratum 1 is out of reach for plain F4:** ST1 (8 unknowns, 65537) was killed at 380 GB after 4 h 53, in F4 degree
+   22 with a 818,190 x 2,842,498 matrix (degree 21 had run through matrices of 1.6 M columns); ST1 at 65521 was then
+   cancelled (`rounds/R15/cluster_out/M136_ST1/`). Still running at the lane's end: S1R3 (rung 3), ST2 (top of S2).
 6. **Positive control:** at P*'s constants (rung 0, 65537) stratum 1 with the level-4 equations only (N_2..N_12) is
    NOT unit (exact, 5 leading monomials): the stratum-1 pipeline sees P*; with the level-5 E, D: [1]. Stratum 2 at
    level 4 is [1] there (P* has KC1 != 0). [`lane/pstar_control.txt`]
@@ -70,7 +72,8 @@ it holds on strata 3 and 4 (D a = D^2 a = 0 at the symmetry point) at every cons
 points of V5 can be non-Killing; on stratum 1 (the generic case D a != 0) no non-Killing component has a constant
 image of codimension <= 2. What remains open: isolated points in S1 or S2 at special constants (as P* was at level 4),
 and components of S1 with constant image of codimension >= 3. The census corollary (seven primes, the brief) is the
-evidence against isolated points; ST1, ST2 (running) would close the question.
+evidence against isolated points. The top of S1 is beyond plain F4 at 380 GB (ST1 died in degree 22); ST2 (running)
+would settle stratum 2's isolated points.
 
 ## Results, evidence levels, files (all in `swarm/M136/lane/` unless noted)
 
@@ -104,7 +107,7 @@ evidence against isolated points; ST1, ST2 (running) would close the question.
    | S1 | 3+2 | 2-plane | [1] | [1] | 224-556 s, 20-23 GB | S1R2 logs |
    | S1 | 3+3 | 3-plane | running | running | | S1R3 |
    | S2 | 7 | top | running | running | | ST2 |
-   | S1 | 8 | top | running | running | | ST1 |
+   | S1 | 8 | top | out of memory | cancelled | killed at 380 GB after 4 h 53, F4 degree 22 | ST1 log |
 
    All CLAIM (two primes each).
    Exact (-l 2) at both primes: the L2 read-out (main finding 1; `l2_readout.txt`).
@@ -161,12 +164,12 @@ probabilistic linear algebra (-l 44) at p > 2^15, which is sound for [1]; non-un
 
 ## Unfinished runs and pending requests
 
-Still running at the lane's end (14:59, 3 Dec): ST1 (S1 top) and ST2 (S2 top) at both primes, S1R3 at both
-primes (65537 restarted after a preemption); answers go to `INBOX.md`. What each would change is in `NOTES.md`,
+Still running at the lane's end (14:59, 3 Dec): ST2 (S2 top) and S1R3 at both primes (65537 restarted after a
+preemption); answers go to `INBOX.md`. ST1 ran out of memory (380 GB, degree 22) and its second prime was cancelled. What each would change is in `NOTES.md`,
 RESUME HERE. Measured growth per unknown: S3 1.1 GB at 5 unknowns -> 24 GB at 6; S2 0.5 GB at 4 -> 9 GB at 5 ->
 148-164 GB at 6 (rung 3; coordinate slices 4-108 GB); S1 0.7 GB at 4 -> 23 GB at 5. Extrapolated (not measured):
-S1R3 ~ 300-500 GB (at the 380 GB limit), ST2 ~ 2-4 TB, ST1 ~ 50-100 TB. So ST2 and ST1 are not expected to finish
-within 380 GB; ST2 in the KC chart (Ideas 0) would be the next attempt for stratum 2's isolated points. M132's C53t and C61t (twisted census reruns) were still running
+S1R3 ~ 300-500 GB (at the 380 GB limit), ST2 ~ 2-4 TB, ST1 ~ 50-100 TB (confirmed in kind: ST1 died at 380 GB in
+degree 22). So ST2 is not expected to finish within 380 GB; ST2 in the KC chart (Ideas 0) would be the next attempt for stratum 2's isolated points. M132's C53t and C61t (twisted census reruns) were still running
 at the lane's end: their survivors, if any, go through `brief/l5w.py` (the W filter) as the brief asked; by the
 census corollary none is expected. For twisted-chart survivors the Fix state and constants are those of
 `swarm/M132/lane/census_slice.py` (the `--twist` branch, around line 430), to be passed to `l5w.run_point`; then
