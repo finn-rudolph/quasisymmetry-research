@@ -1,0 +1,150 @@
+"""M141: the level-5 filter (X28 order 4, M23's EngineP level(4)) at single census points, exact mod p.
+
+For a census point (k0, P1, T0; nu, b20, b02, I2, pp, c30, c12, j2, I4) mod p, EngineP is run with the level-<=4
+constants numeric (integer representatives; exact over Q, reduced mod p at the end; the only denominators are n <= 5,
+2 and nu) and the level-5 constants e40, e31, e22, e13, e04, j4, pp2 symbolic. The level-5 conditions are
+C42 = c[2], C43 = c[3], Q4 = ode of level(4) (c[1] fixes f4; c[0] enters the ode). Along the census orbit (Hurwitz
+jets from field.py) each condition is a series affine in the level-5 constants; the point passes level 5 to order M
+iff the linear system (all series coefficients up to M) is consistent mod p.
+
+Level-4 check of the same engine: C3 = c[2] and Q3 of level(3) must vanish along the orbit (control).
+Usage: level5.py p M file.json [nmax]   (survivors JSON)
+"""
+import io
+import contextlib
+import json
+import sys
+import time
+from math import comb
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / 'M23'))
+from flint import fmpq  # noqa: E402
+from engine_p import EngineP  # noqa: E402
+import field  # noqa: E402
+
+NEW = ['e40', 'e31', 'e22', 'e13', 'e04', 'j4', 'pp2']
+
+
+class EngineNum(EngineP):
+    def __init__(self, vals, pmax=9):
+        EngineP.__init__(self, pmax=pmax)
+        g = self.g
+        for k, v in vals.items():
+            g[k] = self.one * fmpq(v)
+        self.tau = self.red(g['T0'] + g['I2'] - g['nu'] * g['L'] * g['L'])
+        self.iota = {0: g['nu'], 2: g['j2'], 4: g['j4']}
+
+
+def series_eval(E, poly, jets, p, N):
+    """Hurwitz series (orders 0..N) of an EngineP polynomial along the orbit; returns {new-const exponent: series}.
+    jets: dict generator name -> Hurwitz series (np array, length >= N+1) mod p."""
+    names = E.names
+    out = {}
+    cache = {}
+
+    def mul(a, b):
+        return np.array([sum(comb(m, k) * int(a[k]) * int(b[m - k]) for k in range(m + 1)) % p for m in range(N + 1)],
+                        dtype=object)
+
+    def pw(name, e):
+        key = (name, e)
+        if key not in cache:
+            if e == 1:
+                cache[key] = np.array([int(x) % p for x in jets[name][:N + 1]], dtype=object)
+            else:
+                cache[key] = mul(pw(name, e - 1), pw(name, 1))
+        return cache[key]
+    for m, c in poly.to_dict().items():
+        cv = int(c.p) % p * pow(int(c.q), -1, p) % p
+        if not cv:
+            continue
+        key = tuple(m[names.index(n)] for n in NEW)
+        ser = np.zeros(N + 1, dtype=object)
+        ser[0] = cv
+        for i, e in enumerate(m):
+            if e and names[i] not in NEW:
+                ser = mul(ser, pw(names[i], e))
+        out[key] = (out.get(key, np.zeros(N + 1, dtype=object)) + ser) % p
+    return out
+
+
+def consistent(rows, p):
+    """rows: list of (coeff vector over NEW, constant) mod p; is sum c_i x_i + c0 = 0 solvable?"""
+    A = np.array([list(r[0]) + [r[1]] for r in rows], dtype=object) % p
+    nr, nc = A.shape
+    r = 0
+    for c in range(nc - 1):
+        piv = next((i for i in range(r, nr) if A[i, c] % p), None)
+        if piv is None:
+            continue
+        A[[r, piv]] = A[[piv, r]]
+        A[r] = (A[r] * pow(int(A[r, c]), -1, p)) % p
+        for i in range(nr):
+            if i != r and A[i, c] % p:
+                A[i] = (A[i] - A[i, c] * A[r]) % p
+        r += 1
+    ok = all(A[i, -1] % p == 0 for i in range(r, nr))
+    return ok, r
+
+
+def check(pt, p, M, F):
+    t0 = time.time()
+    vals = {k: pt[k] for k in ('b20', 'b02', 'I2', 'pp', 'c30', 'c12', 'j2', 'I4')}
+    vals.update({'b11': 0, 'c21': 0, 'c03': 0})
+    E = EngineNum(vals)
+    E.setB()
+    E.first_order()
+    c2, Q2 = E.level(2)
+    c3, Q3 = E.level(3)
+    c4, Q4 = E.level(4)
+    t1 = time.time()
+    # orbit jets: k0, P, T from field.py; L = 1/k0; nu, nui constants
+    N = M + 10
+    C = {k: np.array([pt[k]], dtype=np.int64) for k in field.CONST}
+    xi, K, PP, TT = F.run(np.array([pt['k0']]), np.array([pt['P1']]), np.array([pt['T0']]), C, N)
+    Kj, Pj, Tj = K[:, 0], PP[:, 0], TT[:, 0]
+    Lj = np.zeros(N + 1, dtype=np.int64)
+    Lj[0] = pow(int(Kj[0]), -1, p)
+    for n in range(1, N + 1):
+        s = sum(comb(n, k) * int(Lj[k]) * int(Kj[n - k]) for k in range(n)) % p
+        Lj[n] = (-s * int(Lj[0])) % p
+    nu = pt['nu'] % p
+    jets = {'L': Lj, 'k0': Kj, 'k1': Kj[1:], 'nu': np.array([nu] + [0] * N), 'nui': np.array([pow(nu, -1, p)] + [0] * N)}
+    for i in range(E.kmax + 1):
+        jets['P%d' % i] = Pj[i:]
+        jets['T%d' % i] = Tj[i:]
+    res = {}
+    # level-4 control: C3, Q3 vanish along the orbit
+    for nm, poly in (('C3', c3[2]), ('Q3', Q3)):
+        ser = series_eval(E, E.subs(poly, {}) if False else poly, jets, p, M)
+        res[nm] = all((v == 0).all() for v in ser.values())
+    rows = []
+    for nm, poly in (('C42', c4[2]), ('C43', c4[3]), ('Q4', Q4)):
+        ser = series_eval(E, poly, jets, p, M)
+        for n in range(M + 1):
+            vec = []
+            for j in range(len(NEW)):
+                key = tuple(int(i == j) for i in range(len(NEW)))
+                vec.append(int(ser.get(key, np.zeros(M + 1))[n]) % p)
+            c0 = int(ser.get(tuple([0] * len(NEW)), np.zeros(M + 1))[n]) % p
+            bad = [k for k in ser if sum(k) > 1 and ser[k][n] % p]
+            assert not bad, 'level-5 condition not affine in the new constants: %s' % bad
+            rows.append((vec, c0))
+    ok, rank = consistent(rows, p)
+    return {'level4_control': res, 'level5_pass': ok, 'rank': rank, 'time_engine': round(t1 - t0, 1),
+            'time': round(time.time() - t0, 1)}
+
+
+if __name__ == '__main__':
+    p, M = int(sys.argv[1]), int(sys.argv[2])
+    surv = json.load(open(sys.argv[3]))['survivors']
+    nmax = int(sys.argv[4]) if len(sys.argv) > 4 else len(surv)
+    F = field.Field(p)
+    for pt in surv[:nmax]:
+        pt = pt.get('pt', pt)
+        print(pt, check(pt, p, M, F), flush=True)

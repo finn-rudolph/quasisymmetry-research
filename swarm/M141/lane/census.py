@@ -33,6 +33,7 @@ ap.add_argument('--K', type=int, default=24, help='Hurwitz to order K at the non
 ap.add_argument('--slice', type=int, default=0)
 ap.add_argument('--nslices', type=int, default=1)
 ap.add_argument('--bchunk', type=int, default=49)
+ap.add_argument('--k0', type=int, default=0, help='restrict the grid to this k0 (0: all k0 in F_p^*)')
 ap.add_argument('--hbatch', type=int, default=4000)
 ap.add_argument('--out', default=None)
 ap.add_argument('--jets', default=str(HERE / 'scratch' / 'jets_M4.pkl'))
@@ -81,7 +82,8 @@ def split_unknowns(poly, unk=None):
 # A-grid
 kk = np.arange(1, p, dtype=np.int64)
 ff = np.arange(p, dtype=np.int64)
-AG = np.array(list(product(kk, kk, kk, ff, ff)), dtype=np.int64)    # (nA, 5): k0, T0, nu, P1, P3
+K0S = kk if args.k0 == 0 else np.array([args.k0], dtype=np.int64)
+AG = np.array(list(product(K0S, kk, kk, ff, ff)), dtype=np.int64)    # (nA, 5): k0, T0, nu, P1, P3
 nA = len(AG)
 BG = np.array(list(product(ff, ff, ff, ff)), dtype=np.int64)        # (nB, 4)
 nB = len(BG)
@@ -370,13 +372,14 @@ t2 = time.time()
 C = consts(S_a, S_b, S_u)
 # Killing: X(y0) = 0 <=> P1 = 0, P3 = 0, KPP = 0, T2 = 0 at s0
 kill = np.zeros(len(S_a), dtype=bool)
-for s in range(0, len(S_a), 20000):
-    sl = slice(s, min(len(S_a), s + 20000))
+kcand = np.flatnonzero((AG[S_a, 3] == 0) & (AG[S_a, 4] == 0))
+for s in range(0, len(kcand), 5000):
+    sl = kcand[s:s + 5000]
     Cs = {k: v[sl] for k, v in C.items()}
     xi0, Kj, PP, TT = F.run(AG[S_a[sl], 0], AG[S_a[sl], 3], AG[S_a[sl], 1], Cs, 0)
     assert (xi0[0] == 0).all()
     assert (PP[3] == AG[S_a[sl], 4]).all()
-    kill[sl] = (AG[S_a[sl], 3] == 0) & (AG[S_a[sl], 4] == 0) & (Kj[2] == 0) & (TT[2] == 0)
+    kill[sl] = (Kj[2] == 0) & (TT[2] == 0)
 print('Killing survivors: %d; non-Killing: %d (%.1fs)' % (kill.sum(), (~kill).sum(), time.time() - t2), flush=True)
 
 # positive control: the complete Killing set on this slice, counted directly
@@ -388,8 +391,8 @@ KA = np.repeat(ka, len(kb))
 KB = np.tile(kb, len(ka))
 kexp = 0
 kgrid = 0
-for s in range(0, len(KA), 20000):
-    a_, b_ = KA[s:s + 20000], KB[s:s + 20000]
+for s in range(0, len(KA), 5000):
+    a_, b_ = KA[s:s + 5000], KB[s:s + 5000]
     vals = []
     for e in range(5):
         u_ = np.zeros((len(a_), 5), dtype=np.int64)
@@ -427,7 +430,7 @@ first = run_filtered(nk_a, nk_b, nk_u, nk_x, args.K)
 cnt = Counter(first.tolist())
 print('Hurwitz (%.1fs): first failing order -> count: %s' % (time.time() - t2, dict(sorted(cnt.items()))), flush=True)
 surv = np.flatnonzero(first == args.K + 2)
-OUT = {'p': p, 'K': args.K, 'killing_expected': int(kexp), 'killing_found': int(kill.sum()), 'slice': args.slice, 'nslices': args.nslices, 'stage1': dict(stat),
+OUT = {'p': p, 'K': args.K, 'k0': args.k0, 'killing_expected': int(kexp), 'killing_found': int(kill.sum()), 'slice': args.slice, 'nslices': args.nslices, 'stage1': dict(stat),
        'n_stage1': int(len(S_a)), 'n_killing': int(kill.sum()), 'n_nonkilling': int((~kill).sum()),
        'first_fail': {str(k): v for k, v in sorted(cnt.items())},
        'survivors': [{'k0': int(AG[nk_a[i], 0]), 'T0': int(AG[nk_a[i], 1]), 'nu': int(AG[nk_a[i], 2]),
