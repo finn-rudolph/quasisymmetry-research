@@ -1,0 +1,27 @@
+cluster_out.py copy of job 31528138 (request M138/PLANESEQ), 12-03 21:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31528138|M138-PLANESEQ|mit_preemptable|COMPLETED|0:0|02:56:34|12:00:00|2026-12-03T18:32:53|2026-12-03T21:29:27|1|node4208|32|380G||~/orcd/scratch/orch/mhd_m138_seq|~/orcd/scratch/orch/mhd_m138_seq/../out/M138/PLANESEQ/slurm_r2.out
+31528138.batch|batch||COMPLETED|0:0|02:56:34||2026-12-03T18:32:53|2026-12-03T21:29:27||node4208|32||267937364K||
+31528138.extern|extern||COMPLETED|0:0|02:56:35||2026-12-03T18:32:53|2026-12-03T21:29:28||node4208|32||||
+
+== Slurm log slurm_r2.out (2400 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138_seq/../out/M138/PLANESEQ/slurm_r2.out
+host node4208 job 31528138 restart 1 start 2026-12-03T18:32:56-05:00 checkout e4f1fb62: bash swarm/M138/cluster/job.sh PLANESEQ ../out/M138/PLANESEQ
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 PLANESEQ: 32 threads, msolve cap 372 GB, out ../out/M138/PLANESEQ
+corehash ../out/M138/PLANESEQ/core_plane.pkl 9462fe7cf751ed7f03388f97bc767d2e1c68422962ffe4f016ddac8211752726 (52 polys, names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u'])
+GEN OK plane
+D 38 done before (K_D = 0)
+D 39 done before (K_D = 0)
+[   136 s] D 40 parity 0: 340940 rows, 220029 columns (441 target), 31797 triangular pivot rows; dense block 309143 x 188232 = 216.78 GB
+[  3701 s] RESULT D 40 parity 0: 220029 monomials, dim I_D = 113104 (triangular 31797); K_D dimension 0 of 441 target monomials; pure monomials in I_D: none
+[  3701 s] DONE D 40: K_D dimensions by parity {0: 0}; pure monomials none
+[   182 s] D 41 parity 0: 422487 rows, 252866 columns (462 target), 38207 triangular pivot rows; dense block 384280 x 214659 = 307.30 GB
+[  6886 s] RESULT D 41 parity 0: 252866 monomials, dim I_D = 137272 (triangular 38207); K_D dimension 145 of 462 target monomials; pure monomials in I_D: none
+[  6886 s] DONE D 41: K_D dimensions by parity {0: 145}; pure monomials none
+[  6886 s] gcd of the 145 basis forms: degree 17, factors [('t + 39313*u', 4), ('t + 43681*u', 5), ('t + 28081*u', 8)]
+[  6888 s] parity 0: products L^a kappa^m in K_D: 996; (5,4,12) k^20, (5,5,11) k^20, (5,6,10) k^20, (5,7,9) k^20, (5,8,8) k^20, (6,4,11) k^20, (6,5,10) k^20, (6,6,9) k^20, (6,7,8) k^20, (7,4,10) k^20, (7,5,9) k^20, (7,6,8) k^20, (8,4,9) k^20, (8,5,8) k^20, (9,4,8) k^20, (5,4,14) k^18, (5,5,13) k^18, (5,6,12) k^18, (5,7,11) k^18, (5,8,10) k^18, (5,9,9) k^18, (5,10,8) k^18, (6,4,13) k^18, (6,5,12) k^18, (6,6,11) k^18, (6,7,10) k^18, (6,8,9) k^18, (6,9,8) k^18, (7,4,12) k^18, (7,5,11) k^18, (7,6,10) k^18, (7,7,9) k^18, (7,8,8) k^18, (8,4,11) k^18, (8,5,10) k^18, (8,6,9) k^18, (8,7,8) k^18, (9,4,10) k^18, (9,5,9) k^18, (9,6,8) k^18, (10,4,9) k^18, (10,5,8) k^18, (11,4,8) k^18, (5,4,16) k^16, (5,5,15) k^16, (5,6,14) k^16, (5,7,13) k^16, (5,8,12) k^16, (5,9,11) k^16, (5,10,10) k^16, (5,11,9) k^16, (5,12,8) k^16, (6,4,15) k^16, (6,5,14) k^16, (6,6,13) k^16, (6,7,12) k^16, (6,8,11) k^16, (6,9,10) k^16, (6,10,9) k^16, (6,11,8) k^16
+PLANESEQ: PLANE DEGREE 41
+rc=0 end 2026-12-03T21:29:27-05:00
+
