@@ -39,6 +39,7 @@ request, S4 by hand, X72's write-up, P6's map.
   with 1 h (CODEX_HOURS=1; move result.md to result_2.md first).
 - **M141 RUNNING** since 13:28 (Opus, cores 8-11, 3 GB, 4 h): symmetric pressure census at p = 7 (workstation),
   11, 13 (cluster); early test p = 7 complete with controls in 1.5 h.
+- **Theorem B with pressure** (Next lanes; cores 0-3 free): the user waits for X80's result (ends 13:54) before deciding.
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
   cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
 - **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
