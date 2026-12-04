@@ -61,13 +61,13 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 - D5 (held; decide after M138's go/no-go).
 
-## Paused by the user (3 Dec 16:06)
+## Round 15 close (started 3 Dec 20:35; the user: "if the referees are ready, close the round")
 
-No new lanes; the user closes the round later. X79 and X78's referee finish (the user, 16:10): serve X79's
-cluster requests, referee it when it ends, then the round is ready to close. The workstation was suspended about
-16:15-17:45 (the user: the lanes may take that time): X79's limit is about 20:25 (its timeout does not count the
-suspend); X78's referee was cut by an API error and resumed at 18:07 (same agent). Candidate 1 of LANES.md (stratum 1 at the top with level-6 rows) was
-agreed at 16:00 and then held by the user before its brief writer started; it stays a candidate.
+Graph merge (Opus, cores 0-3, 3 GB) and record (Opus, cores 8-11, 3 GB) running side by side since 20:35; last merge
+79a77b6. Then the record's referee (RECORD_REFEREE.md), the record's drafter applies its corrections (resume the
+record agent), review the diffs' scope, `swarm/sw facts check`, commit, push; then `swarm/ORCH/open_round.sh 16`,
+commit, restart the watcher. Carry over: M138 PAUSED (HPROBESEQ 31528139, PLANESEQ 31528138); late cluster results
+for M136 (ST2 at 65537, S1R3 both primes) and M132 (C61t reruns): late referees before a merge uses them.
 
 ## Lane candidates
 
