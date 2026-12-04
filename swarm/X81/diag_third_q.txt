@@ -1,0 +1,8 @@
+pivot s1 slot 4 real 2 den (-108, [(g, 1)])
+pivot v1 slot 6 imag 3 den (11664, [(10*g + 9, 1), (g, 2)])
+pivot s2 slot 6 real 4 den (-559872, [(10*g + 9, 1), (g, 3)])
+pivot v2 slot 7 real 4 den (161243136, [(10*g + 9, 1), (g, 4)])
+remaining ['g', 'v0'] [(5, 2), (6, 2), (9, 3), (10, 3), (10, 3), (11, 4)]
+inner 0 1 degrees (12, 0) terms 13
+inner 0 2 degrees (19, 0) terms 20
+PASS unit

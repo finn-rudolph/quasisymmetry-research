@@ -1,0 +1,21 @@
+names ['ell', 'g', 'h', 's', 'j']
+4 real 0 degree 9 terms 32
+(-1/8, [(240*ell^5*g^4 - 320*ell^4*g^4 - 368*ell^4*g^3 - 160*ell^3*g^4 + 770*ell^3*g^3 + 112*ell^3*g^2 - 64*ell^2*g^4*h + 528*ell^2*g^4 + 100*ell^2*g^3*h - 663*ell^2*g^3 - 124*ell^2*g^2 + 16*ell^2*g + 96*ell*g^4*h - 288*ell*g^4 - 36*ell*g^3*h + 296*ell*g^3 - 60*ell*g^2*h + 8*ell*g^2*s + 44*ell*g^2 - 42*ell*g + 12*g^3*h^2 - 96*g^3*h + 13*g^3 + 76*g^2*h - 8*g^2*s + 16*g^2*j^2 - 16*g^2 - 8*g*h + 8*g*s + 4*g*j^2 + 7*g + 12, 1)])
+4 gs 1 degree 4 terms 6
+(1/2, [(j, 1), (3*ell^2*g - 9*ell*g - 3*ell + 2*g*h + 6*g + 5, 1)])
+5 real 3 degree 8 terms 20
+5 real 0 degree 13 terms 90
+5 gs 1 degree 8 terms 22
+6 real 3 degree 12 terms 60
+6 real 0 degree 18 terms 218
+6 gs 3 degree 11 terms 53
+6 gs 2 degree 16 terms 164
+6 gs 1 degree 12 terms 62
+7 real 5 degree 15 terms 122
+7 real 4 degree 18 terms 259
+7 real 3 degree 16 terms 137
+7 real 0 degree 22 terms 431
+7 gs 3 degree 17 terms 164
+7 gs 2 degree 20 terms 323
+7 gs 1 degree 17 terms 167
+PASS

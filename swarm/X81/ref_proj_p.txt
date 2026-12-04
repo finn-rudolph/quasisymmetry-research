@@ -1,0 +1,6 @@
+chart generic dimensions [(8, 5, 8, 3), (12, 7, 11, 4), (10, 7, 9, 3), (12, 8, 12, 4), (14, 9, 13, 5), (13, 8, 12, 4)]
+project 0 1 terms 10670 geometry degrees (38, 21, 33) k endpoint 33
+specialization gcd degree 33
+project 0 2 terms 7754 geometry degrees (33, 21, 28) k endpoint 28
+specialization gcd degree 0
+PASS generic shape: one fixed k degree and coprime affine specializations

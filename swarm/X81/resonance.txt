@@ -1,0 +1,6 @@
+m 4 both symbolic columns verified
+m 5 both symbolic columns verified
+m 6 both symbolic columns verified
+m 7 both symbolic columns verified
+degree-six rank loss implies degree-five rank loss
+PASS

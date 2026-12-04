@@ -1,0 +1,16 @@
+full angular point 3,1,2,1,1,1 free ['h3', 'p3', 'p4'] weights [1, 1, 2]
+D 9 rows 160 columns 125 rank 123 augmented 123
+GENERIC UNIT: two explicit upper-rank conditions
+rotational Jordan point 3,1,2,0,1,1 free ['h3', 'p3', 'p4'] weights [1, 1, 2]
+D 9 rows 160 columns 125 rank 123 augmented 123
+GENERIC UNIT: two explicit upper-rank conditions
+full angular, pure shear point 3,1,2,1,1,0 free ['h3', 'p3', 'p4'] weights [1, 1, 2]
+D 9 rows 160 columns 125 rank 110 augmented 110
+UNFINISHED for this point
+round angular point 1,0,2,2,1,1 free ['h3', 'p3', 'p4'] weights [1, 1, 2]
+D 9 rows 160 columns 125 rank 120 augmented 120
+UNFINISHED for this point
+untilted nonround rotation point 2,0,2,0,1,1 free ['h3', 'p3', 'h4'] weights [1, 1, 2]
+D 9 rows 160 columns 125 rank 122 augmented 122
+UNFINISHED for this point
+CHECKS COMPLETED

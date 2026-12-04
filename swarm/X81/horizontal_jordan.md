@@ -28,3 +28,14 @@ Reproduce the rational calculations from the repository root:
     swarm/sw run X81 swarm/X81/pure_resultant.py --count 6
 
 All experimental checks and the universal eliminations above are internal. The strict horizontal Killing exponent has no non-Killing solution with zero axis strain by the same first-jet uniqueness argument. In fact a strict representative has u=t_*=0 from its source, hence w=0 by the displayed relation and the reality of d tau.
+
+## Diagonal strain and the dimension of the source space
+
+The same universal recurrence also excludes **w=0** in characteristic zero, at every axis shape. Set u=1. Two direct rational standard-basis attempts reached their 55-second cutoffs. The following smaller eliminants are over Q.
+
+* If tau=0 and ell≠1,1/3, the slots through m=7 eliminate S_1,V_1,S_2,V_2 using only g, ell−1, 3ell−1, 3ell²−2ell+3 and 5ell²−2ell+1 in the pivot denominators. Both quadratic factors are positive on the real line. Six residuals remain in ell,g,V_0 and have degrees 2–4 in V_0. Resultants in V_0 and then g give polynomials of ell-degrees 462 and 495 with gcd one after clearing the stated units, ell and ell+1. At ell=1/3 and 1 separately, pivots use only g and the positive factors 10g+9 or 10g+1. The V_0-resultant gcd in g excludes the entire positive line at both ratios.
+* On tau≠0, eliminate V_0,V_1 using monomial-unit coefficients. Seven lower rows are affine linear in S_1 and independent of S_2. Every physical solution forces the two-column minors of their constant and linear coefficients to vanish. For ell≠1 use the six minors with the first row as anchor, eliminate g then t=tau², and clear only physical units ell,g,t,ell−t,ell−1,ell+1. Two ell-resultants of degree 852 have gcd one. At exactly ell=1, use all pairs of rows as anchors. The g-resultants have gcd one in t on the open interval 0<t<1.
+
+diagonal_exact.py implements the actual rational substitutions, minors, resultants and gcds. Reproduce by passing axis, axis --ell 1, axis --ell 1/3, tilt, and tilt --ell 1 to that script. The five completed logs are diag_axis_res_q.txt, diag_round_q.txt, diag_third_q.txt, diag_tilt_res_q.txt and diag_equal_tilt_q.txt. The original direct modular runs agree at both primes.
+
+Thus on any one equilibrium, the space of first horizontal Jordan representatives modulo Killing has complex dimension at most one at each of i and −i. Evaluation of either u or w is injective on that space. If W is even in z, reflection (phi,z) to (−phi,−z) sends the field to the negative of its push-forward. Composing that isometry with complex conjugation preserves the i sector and maps (u,w) to (conjugate u,−conjugate w). Normalize u=1. Uniqueness on this line implies w is purely imaginary, and the diagonal exclusion implies w≠0. This reduces every possible horizontal generator on every up-down symmetric class-T field to the reflected_jordan.py sector.

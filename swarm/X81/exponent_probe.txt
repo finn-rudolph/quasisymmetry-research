@@ -1,0 +1,8 @@
+point 3,1,2,1,0 free ['h3', 'p3', 'p4'] weights [1, 1, 2]
+rows [(6, 20, 4), (7, 32, 5), (7, 32, 5), (8, 48, 6), (8, 48, 6), (8, 48, 6), (9, 68, 7), (9, 68, 7), (9, 68, 7), (9, 68, 7), (10, 93, 8), (10, 93, 8), (10, 93, 8), (10, 93, 8), (10, 93, 8)]
+D 7 rows 40 columns 70 rank 40 augmented 41
+D 8 rows 86 columns 95 rank 86 augmented 87
+D 9 rows 160 columns 125 rank 123 augmented 123
+D 10 rows 271 columns 161 rank 159 augmented 159
+D 11 rows 425 columns 203 rank 201 augmented 201
+PASS

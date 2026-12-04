@@ -1,0 +1,11 @@
+pivot v0 at 4 imag 2 denominator 8/5 numerator size 14
+pivot v1 at 5 real 3 denominator -32/75*g numerator size 99
+remaining ['t', 'g'] [(5, 5), (5, 5), (6, 6), (6, 6), (7, 7), (7, 7), (7, 7), (6, 6), (7, 7), (7, 7), (8, 8), (8, 8), (8, 8), (7, 7), (7, 7), (8, 8), (7, 7), (8, 8), (8, 8), (9, 9), (9, 9), (9, 9), (9, 9), (9, 9), (9, 9), (10, 10), (10, 10), (10, 10)]
+inner 0 7 degrees (17, 0) terms 18
+inner 0 8 degrees (24, 0) terms 25
+inner 0 9 degrees (24, 0) terms 25
+inner 0 10 degrees (28, 0) terms 29
+inner 0 11 degrees (25, 0) terms 26
+inner 0 12 degrees (28, 0) terms 29
+inner 0 13 degrees (23, 0) terms 24
+PASS unit

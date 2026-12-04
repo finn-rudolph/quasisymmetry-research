@@ -1,0 +1,28 @@
+pivot (4, 'gs', 1) (2, [(g, 1)])
+pivot (4, 'real', 0) (-4, [(g, 1), (4*g + 1, 1)])
+lower rows (ell,g,s) [(5, 'real', 3, (4, 3, 1)), (5, 'real', 0, (8, 6, 1)), (5, 'gs', 1, (5, 4, 1)), (6, 'real', 3, (7, 5, 1)), (6, 'real', 0, (11, 9, 2)), (6, 'gs', 3, (7, 5, 1)), (6, 'gs', 2, (10, 8, 2)), (6, 'gs', 1, (7, 5, 1))]
+s-resultant 5 real 3 5 real 0 bidegree (8, 6)
+s-resultant 5 real 3 5 gs 1 bidegree (5, 4)
+g-resultant degree 37 gcd 37
+s-resultant 5 real 3 6 real 3 bidegree (7, 5)
+g-resultant degree 50 gcd 5
+g-resultant degree 32 gcd 5
+s-resultant 5 real 3 6 real 0 bidegree (11, 9)
+g-resultant degree 86 gcd 5
+g-resultant degree 55 gcd 5
+g-resultant degree 74 gcd 5
+s-resultant 5 real 3 6 gs 3 bidegree (7, 5)
+g-resultant degree 50 gcd 5
+g-resultant degree 32 gcd 5
+g-resultant degree 43 gcd 5
+s-resultant 5 real 3 6 gs 2 bidegree (10, 8)
+g-resultant degree 78 gcd 5
+g-resultant degree 50 gcd 5
+g-resultant degree 67 gcd 5
+s-resultant 5 real 3 6 gs 1 bidegree (7, 5)
+g-resultant degree 51 gcd 5
+g-resultant degree 32 gcd 5
+g-resultant degree 44 gcd 5
+s-resultant 5 real 0 5 gs 1 bidegree (8, 6)
+g-resultant degree 59 gcd 0
+PASS unit on every asymmetric resonant cubic

@@ -1,0 +1,13 @@
+names ['ell', 'g', 'k', 'h', 's']
+4 real 0 degree 9 terms 61
+5 real 0 degree 15 terms 248
+6 real 0 degree 21 terms 689
+6 gs 2 degree 20 terms 511
+7 real 4 degree 23 terms 928
+7 real 0 degree 26 terms 1515
+7 gs 2 degree 24 terms 1162
+8 real 4 degree 28 terms 1921
+8 real 0 degree 32 terms 3142
+8 gs 4 degree 29 terms 2127
+8 gs 2 degree 30 terms 2553
+UNFINISHED FAILED (timeout after 25 s (killed)); script sha256 87eaba625ee7ad13; Singular 4.4.1 /usr/bin/Singular; 25.0 s; peak 0.10 GB

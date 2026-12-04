@@ -1,0 +1,11 @@
+pivot s1 slot 4 real 2 den (33341, [(g, 1), (ell + 40008, 1)])
+pivot v1 slot 5 real 2 den (31118, [(ell + 13336, 1), (ell + 40008, 1), (g, 2)])
+pivot s2 slot 6 real 4 den (33489, [(ell + 13336, 1), (ell + 33026, 1), (ell + 33655, 1), (ell + 40008, 1), (g, 3)])
+pivot v2 slot 7 real 4 den (37210, [(ell + 5361, 1), (ell + 13336, 1), (ell + 18644, 1), (ell + 33026, 1), (ell + 33655, 1), (ell + 40008, 2), (g, 4)])
+remaining ['ell', 'g', 'v0'] [(8, 5, 2), (12, 7, 2), (14, 8, 3), (16, 9, 3), (18, 9, 3), (20, 10, 4)]
+inner 0 1 degrees (25, 14, 0) terms 239
+inner 0 2 degrees (30, 17, 0) terms 365
+outer 462 gcd 462
+inner 0 3 degrees (34, 19, 0) terms 437
+outer 495 gcd 0
+PASS unit

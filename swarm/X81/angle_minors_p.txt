@@ -1,0 +1,5 @@
+matrix (160, 123) pivot factors ['w + 13403', 'w + 26606', 'w + 26673', 'w + 27833', 'w + 7482', 'w + 29163', 'w + 23581'] row contents []
+row-sum degree bounds [1700, 1738, 1724]
+point 400
+point 800
+point 1200

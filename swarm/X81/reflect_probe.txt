@@ -1,0 +1,10 @@
+names ['ell', 'g', 'k', 'h', 's']
+4 real 0 degree 9 terms 61
+(39979, [(ell^5*g^3*k + 28005*ell^4*g^3*k^2 + 8001*ell^4*g^3*k + 17337*ell^4*g^2*k + 5334*ell^4*g^2 + 30010*ell^3*g^3*k^2 + 16002*ell^3*g^3*k + 5335*ell^3*g^2*k^2 + 37008*ell^3*g^2*k + 10670*ell^3*g^2 + 4668*ell^3*g + 12003*ell^2*g^3*k^4 + 36675*ell^2*g^3*k^3 + 8666*ell^2*g^3*k^2 + 2669*ell^2*g^3*k + 17337*ell^2*g^2*k^3 + 20671*ell^2*g^2*k^2 + 19338*ell^2*g^2*k*h + 27673*ell^2*g^2*k + 2667*ell^2*g^2*h + 5335*ell^2*g^2 + 35341*ell^2*g*k + 4001*ell^2*g*h + 38175*ell^2*g + 24005*ell*g^3*k^4 + 30007*ell*g^3*k^3 + 34008*ell*g^3*k^2 + 32007*ell*g^3*k + 9669*ell*g^2*k^3 + 3334*ell*g^2*k^2*h + 10669*ell*g^2*k^2 + 2667*ell*g^2*k*h + 37676*ell*g^2*k + 16004*ell*g^2*h + 40008*ell*g^2 + 29340*ell*g*k^2 + 6668*ell*g*k*h + 14670*ell*g*k*s + 37675*ell*g*k + 11336*ell*g*h + 31007*ell*g + 2334*ell + 22005*g^2*k^4 + 36008*g^2*k^3*h + 5001*g^2*k^3 + 23339*g^2*k^2*h + 3334*g^2*k^2 + 20671*g^2*k*h + 9669*g^2*k + 29340*g*k^2*h + 14670*g*k^2*s + 14170*g*k^2 + 14003*g*k*h + 25339*g*k*s + 9002*g*k + 22005*g*h^2 + 3334*g*h + 24172*g + 23672*k + 22005*h + 38342, 1)])
+5 real 0 degree 15 terms 248
+6 real 0 degree 21 terms 689
+6 gs 2 degree 20 terms 511
+7 real 4 degree 23 terms 928
+7 real 0 degree 26 terms 1515
+7 gs 2 degree 24 terms 1162
+PASS

@@ -1,0 +1,9 @@
+pivot v0 at 4 imag 2 denominator 24007 numerator size 14
+pivot v1 at 5 real 3 denominator 12269*g numerator size 99
+remaining ['ell', 't', 'g'] [(9, 5, 5), (9, 5, 5), (12, 6, 6), (12, 6, 6), (14, 7, 7), (13, 7, 7)]
+inner 0 1 degrees (34, 17, 0) terms 341
+inner 0 2 degrees (48, 24, 0) terms 672
+outer 852 gcd 852
+inner 0 3 degrees (48, 24, 0) terms 672
+outer 852 gcd 0
+PASS unit
