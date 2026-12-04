@@ -29,7 +29,6 @@ Lane candidates: proposals from referees, lanes or other agents, at most 10, eac
   chart); repository, Opus, cluster [`swarm/M134/REVIEW.md`; `swarm/M136/REVIEW.md`, Next steps 4]
 - X77's follow-up (1): the torus-area condition with pressure, in the flux-torus frame, 1-2 analyst-days, no
   cluster, Fable or Astra [`swarm/X77/REVIEW.md`]
-- M140's follow-ups: (1) enumerate the symmetric stratum's Z_4 completely (HomotopyContinuation.jl monodromy, certify, test the order-5 equation): decides Z_5 there and the guarded part of M136's S_1 rung, about half a day; (2) probes of (E'_4) (witness sets of Z'_3, then unit tests on rational lines of constants mod p); (3) the level-6 count; repository, Opus [`swarm/M140/REVIEW.md`, next steps 1-3]
 - (R5): locate the exceptional constants, e.g. a symbolic line of profiles on the cluster; with an r = 2 dominance
   bound at a 31-bit prime and a quantified test at omega_G = l_FG = 0 [`swarm/X78/REVIEW.md`, Addendum 2026-12-03]
 - X72's Section 12 write-up to ACCEPTED; aspect-ratio uniformity [`swarm/X72/REVIEW.md`]

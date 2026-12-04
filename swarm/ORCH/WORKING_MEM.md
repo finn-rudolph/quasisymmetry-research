@@ -27,7 +27,7 @@ request, S4 by hand, X72's write-up, P6's map.
 
 - **M140 ENDED and refereed** (REVIEW.md 11:0x): all decisive claims ACCEPTED; target (E'_4) replaces (E_5); (SI) not
   attempted. Graph facts A, B, C proposed for the merge (cite `swarm/M140/review/`). Cores 8-11 and 3 GB free.
-  Follow-up candidate in Next lanes; asked the user.
+  Follow-up: dropped by the user (4 Dec 13:0x: not the most valuable now).
 - **X81 RUNNING** since 4 Dec 08:39 (Astra xhigh, cores 12-15, 2 GB, 4 h). Turn 1 ended at 09:34 (result_1.md:
   straight-isotropic subfamily regular; k^2 = 1/11 gives one spherical current family, no elliptic axis; URGENT: the
   brief's k^2 = 1 rigidity is mode-dependent). Resumed 09:35 for the remaining 3 h on part 1 (unrestricted class T).
