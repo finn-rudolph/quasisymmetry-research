@@ -1,7 +1,7 @@
-STATUS 10:27 | now: complex Newton probe for excess components of Z'_4, Z'_5 (exceptional constants), generic real Z_4 least squares (backtracking), symmetric Z_4 sampling | since last: symmetric Z_4 point refined to 1e-25 (D^2 k = +4.5426, order-5 equation 1.4e-3 scaled: not in Z_5); a traced generic Z_3 arc runs into the symmetric stratum | next: result.md
+STATUS 09:19 | now: symmetric Z_4 sampling (200 starts), real Z'_J probe (64 starts), generic real Z_4 least squares, more real Z_3 points | since last: complex Z'_J probe seed 1: Z'_4, Z'_5 no zero from 3 starts (floors 8e-5); uniform reformulation hierarchy (E_5) => (D'_4) => ... written | next: D^2 k signs on real Z_4^sigma, result.md
 # M140 notes
 
-## Engine (09:00)
+## Engine (08:50)
 - `lane/series_engine.py`: complex128, batched float version of X73's `rank_test.py` (same inputs: X64's r4_exact.json,
   X73's res_L45.json; same definitions of M (4x4 W-system with frozen derivative, solved over the series ring) and L
   (H22 with h_FFF := Xi_4(x(s)))). D^j Phi = j! [s^j] Phi(s).
@@ -11,7 +11,7 @@ STATUS 10:27 | now: complex Newton probe for excess components of Z'_4, Z'_5 (ex
 - `lane/zj.py`: Z_J equations on the real elliptic chart, 14 real unknowns (frame K = Kb > 0, w_0 = 6,
   hF = -exp(z7)); min-norm Gauss-Newton with forward-difference Jacobians; `lane/run_zj.py` staged driver.
 
-## First observations (09:05)
+## First observations (08:52)
 - J = 2 (seed 0): 5 real non-Killing points, D^2 k of both signs (-0.19, -6.65, +5.2, +4.3, +0.76).
 - J = 3 (seed 0): the one converged point lies on the symmetric stratum (Re g = Re Q = Im Q1 = J = 0,
   omega_G = l_FG = 0): Fix x symmetric constants, where k, Xi_4, L are even and Dk, D^3 k, D Xi_4, ... vanish
@@ -20,7 +20,7 @@ STATUS 10:27 | now: complex Newton probe for excess components of Z'_4, Z'_5 (ex
   generic count 13 - 4J (9, 5, 1, -3). The brief's count misses this excess component; at J = 4 it is expected
   finite, at J = 5 empty: that is M136's stratification (R5_sigma).
 
-## Early test (09:20): both signs at J = 3
+## Early test (08:55): both signs at J = 3
 - `lane/run_zj.py 64 1 3 60` (`lane/runs/zj_seed1.json`): staged from 64 random starts. J = 1: 64/64 converged, D^2 k
   +37/-27. J = 2: 36/64, +14/-22. J = 3: 2/36, D^2 k = -17.289 and +1.388, both non-symmetric (sym distance ~0.5),
   |Da| = 1.9, 3.5 (guard fine), hF = -0.63, -1.69 (elliptic), mixed parts D^j M(A,A,B) ~1e-11 relative (X75's
@@ -30,7 +30,7 @@ STATUS 10:27 | now: complex Newton probe for excess components of Z'_4, Z'_5 (ex
   D^2 k / k = 2h_F - 8(Re c)^2 + 2(beta - 4 Im c)^2 - 4 Re(c u). u is the only state variable not fixed by
   level 2; the level-5 conditions do not force a sign on Re(c u) through order 3.
 
-## 09:30-10:00
+## 08:55-09:00
 - 40-digit refinement (`lane/series_mp.py`, the same engine in mpmath; `lane/refine_mp.py`;
   `lane/runs/refine_seed1_J3.txt`, `lane/runs/zj_seed1_mp_J3.json`): both Z_3 points converge geometrically to
   scaled residual 1e-27; D^2 k = -17.2888890380142 and +1.38806082044333; float points move by 4e-12; smallest
@@ -43,7 +43,7 @@ STATUS 10:27 | now: complex Newton probe for excess components of Z'_4, Z'_5 (ex
   functions only D^4 Xi_4 changes sign (twice) on 400 arc points; the largest scaled one never drops below 1.9e-2.
   Consistent with the count (generic Z_4 empty).
 
-## Dimension reformulation (10:00; argument, internally checked, heuristic only in the counts)
+## Dimension reformulation (09:00; argument, internally checked, heuristic only in the counts)
 Signs are not needed. Let gamma be a closed real non-Killing level-5 orbit on the guarded chart, fixed constants.
 Its Zariski closure S (fixed-w_0, fixed-constant quotient) has dim >= 2 (dim 1 = algebraic = Killing [c398917b]).
 D^j Phi = 0 on gamma, hence on S (rational, Zariski dense). Dk is regular on S and not identically 0 (else Killing,
@@ -60,7 +60,7 @@ would give (T) at all constants; Z'_J has expected dim 14 - 4J (-2 at J = 4), ma
 Both are eliminations in 14 unknowns (not started, per the brief). A numerical probe is cheap: Newton for points of
 Z'_4, Z'_5 over C from random starts; a convergent point would sit on an excess component (exceptional constants).
 
-## 10:25
+## 09:05
 - Symmetric Z_4 point refined (`lane/refine_sym_mp.py`, `lane/runs/zsym_seed2_mp.json`): scaled residual 1.6e-25,
   D^2 k = +4.54264919852295, hF = -0.0867220349861, |Da| = 0.1996; 8 x 8 scaled Jacobian singular values 2.3 .. 7.2e-4
   (isolated regular point); the order-5 equation Im D^5 M(A,A,A), scaled by its gradient: 1.35e-3 (not a Z_5 point).
@@ -69,3 +69,17 @@ Z'_4, Z'_5 over C from random starts; a convergent point would sit on an excess 
   component of dim 3 there, so the 13 x 14 Jacobian drops rank and the trace is not a curve trace past that point).
 - Generic Z_4 least squares from 20 arc points (plain Gauss-Newton, 80 iterations): no zero; scaled residual floors
   3.8e-5 (one start, possibly unconverged), then 1.8e-3 .. 7e-2. Rerun with backtracking: `lane/z4_ls.py`.
+
+## Uniform statements, constants free (09:15; argument internally checked, counts heuristic)
+Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constants free (14 unknowns).
+- Z'_inf (all orders) is X-invariant on the guard and is the union of the level-5 orbits. The chain Z'_J stabilizes.
+- (E_J): Z'_J empty. Then the tower-order-(J-1) level-5 ideal is the unit ideal on the guarded chart (constants
+  free), so (SI) holds with V = 0 (q (Dk)^2 = q (Dk)^2 * 1), and every real level-5 solution with W, Q != 0 on an arc
+  is Killing ((R5) on the chart; X73: every moving orbit has a guarded subarc). (E_4) is FALSE: the real symmetric
+  Z_4 point lies in Z'_4. (E_5) is the first expected (generic 14 - 20, symmetric 8 - 9).
+- (D'_J): dim Z'_J <= 1 implies (T) at all constants (a closure S has dim >= 2 and lies in Z'_J). Expected from J = 4.
+- (D_J): dim Z_J <= 0 implies (N) on the chart (closed axes with a critical point of k where Da != 0).
+- Positivity in (SI) matters only if complex non-Killing level-5 orbits exist at some constants; then the
+  identity must separate them from real recurrent ones.
+- Complex probe seed 1 (`lane/zc.py 32 1 5`, `lane/runs/zc_seed1.txt`): Z'_1 22/32, Z'_2 10/22, Z'_3 3/10 points;
+  Z'_4 and Z'_5 least squares from those 3: no zero (Z'_5 floors 8e-5 .. 4e-4). Too few to mean much.

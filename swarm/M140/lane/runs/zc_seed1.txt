@@ -1,1 +1,6 @@
 === complex Z'_1: converged 22 / 32 (70 s); scaled residual quantiles (finite): [8.10e-16 1.19e-15 7.20e-14]
+=== complex Z'_2: converged 10 / 22 (119 s); scaled residual quantiles (finite): [7.91e-16 4.47e-15 2.05e-04]
+=== complex Z'_3: converged 3 / 10 (301 s); scaled residual quantiles (finite): [4.41e-15 1.04e-14 1.95e-04]
+=== complex Z'_4: converged 0 / 3 (206 s); scaled residual quantiles (finite): [0. 0. 0.]
+no converged points; continue with the least-squares points
+=== complex Z'_5: converged 0 / 3 (203 s); scaled residual quantiles (finite): [8.30e-05 1.51e-04 4.23e-04]

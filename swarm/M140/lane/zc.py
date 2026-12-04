@@ -113,7 +113,7 @@ if __name__ == '__main__':
         fin = np.isfinite(resn)
         print('=== complex Z\'_%d%s: converged %d / %d (%.0f s); scaled residual quantiles (finite): %s' % (
             J, ' with Dk = 0' if withk else '', ok.sum(), len(w), time.time() - t0,
-            np.array2string(np.quantile(resn[fin], [0, 0.1, 0.5]) if fin.any() else np.array([]), precision=2)),
+            ' '.join('%.2e' % v for v in (np.quantile(resn[fin], [0, 0.1, 0.5]) if fin.any() else []))),
             flush=True)
         for i in np.nonzero(ok)[0]:
             rows.append(dict(J=J, w=[[float(v.real), float(v.imag)] for v in w[i]], res=float(resn[i]),
