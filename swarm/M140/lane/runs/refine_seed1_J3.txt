@@ -1,2 +1,10 @@
 pt 0 it 0 scaled residual 3.476e-15 (4 s)
 pt 0 it 1 scaled residual 6.067e-19 (3 s)
+pt 0 it 2 scaled residual 2.314e-23 (2 s)
+pt 0 it 3 scaled residual 9.565e-28 (2 s)
+pt 0: D2k = -17.2888890380142  D3k = -2.636083403  hF = -0.63073494006  |Da| = 1.8978307  shift from float point 3.4e-12  sing. values of scaled Jacobian: max 2.81e+00 min 9.54e-05
+pt 1 it 0 scaled residual 1.309e-15 (2 s)
+pt 1 it 1 scaled residual 9.328e-19 (2 s)
+pt 1 it 2 scaled residual 2.427e-23 (2 s)
+pt 1 it 3 scaled residual 2.493e-27 (2 s)
+pt 1: D2k = 1.38806082044333  D3k = -24.63810804  hF = -1.68858095231  |Da| = 3.5249812  shift from float point 4.3e-12  sing. values of scaled Jacobian: max 3.19e+00 min 5.05e-05

@@ -1,0 +1,6 @@
+branch points 400
+D4Xi         sign changes along branches 2, min |scaled| 4.29e-04, median 7.82e-03
+Re D4M(AAA)  sign changes along branches 0, min |scaled| 1.37e-02, median 2.24e-02
+Im D4M(AAA)  sign changes along branches 0, min |scaled| 1.57e-03, median 2.54e-03
+D4L          sign changes along branches 0, min |scaled| 2.74e-03, median 4.05e-03
+min over branch points of max_j |scaled F4_j|: 1.930e-02

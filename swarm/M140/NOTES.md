@@ -1,4 +1,4 @@
-STATUS 09:27 | now: symmetric stratum Z_J (J<=5), continuation along Z_3, 40-digit refinement of the Z_3 points | since last: EARLY TEST ANSWERED: Z_3 has real non-Killing points with D^2 k of both signs (-17.29, +1.39; float, residual 1e-15) -> (SI_w) has nothing below order 4 | next: order-4 count (generic Z_4 overdetermined by 3, symmetric Z_4 finite), signs there
+STATUS 10:02 | now: symmetric Z_4 points (2 x 200 starts), more generic Z_3 points, generic Z_4 least squares; complex search for excess components of Z'_J queued | since last: 40-digit refinement confirms both Z_3 points (residual 1e-27); traced branches keep the sign of D^2 k; symmetric Z_4 has a real point (D^2 k > 0); dimension reformulation (below) | next: complex Z'_4, Z'_5 search, result.md
 # M140 notes
 
 ## Engine (09:00)
@@ -29,3 +29,33 @@ STATUS 09:27 | now: symmetric stratum Z_J (J<=5), continuation along Z_3, 40-dig
   - 4(c-d)^2 - 2(cu + dv); on real data with a = alpha + i beta, Dk = 0 gives alpha = 2 Re c and
   D^2 k / k = 2h_F - 8(Re c)^2 + 2(beta - 4 Im c)^2 - 4 Re(c u). u is the only state variable not fixed by
   level 2; the level-5 conditions do not force a sign on Re(c u) through order 3.
+
+## 09:30-10:00
+- 40-digit refinement (`lane/series_mp.py`, the same engine in mpmath; `lane/refine_mp.py`;
+  `lane/runs/refine_seed1_J3.txt`, `lane/runs/zj_seed1_mp_J3.json`): both Z_3 points converge geometrically to
+  scaled residual 1e-27; D^2 k = -17.2888890380142 and +1.38806082044333; float points move by 4e-12; smallest
+  singular value of the scaled 13 x 14 Jacobian 1e-4, 5e-5 (regular points of a real curve). Numerical (1e-20).
+- Continuation (`lane/trace.py`, `lane/runs/trace_seed1_*.txt`, 200 steps each way): D^2 k keeps its sign on
+  each traced arc ([-30.3, -8.3] and [0.75, 2.8]); the arcs run off to large |z| (constants grow).
+- Symmetric stratum (`lane/zsym.py`, `lane/runs/zsym_seed2.txt`): J = 1, 2, 3: both signs (48/16, 32/14, 25/14);
+  J = 4 (square, 8 x 8): one real point from 39 starts, D^2 k = +4.54, hF = -0.087, |Da| = 0.2; J = 5: none.
+- Generic Z_4 along the traced Z_3 arcs (`lane/z4_generic.py`, `lane/runs/z4_generic.txt`): of the four order-4
+  functions only D^4 Xi_4 changes sign (twice) on 400 arc points; the largest scaled one never drops below 1.9e-2.
+  Consistent with the count (generic Z_4 empty).
+
+## Dimension reformulation (10:00; argument, internally checked, heuristic only in the counts)
+Signs are not needed. Let gamma be a closed real non-Killing level-5 orbit on the guarded chart, fixed constants.
+Its Zariski closure S (fixed-w_0, fixed-constant quotient) has dim >= 2 (dim 1 = algebraic = Killing [c398917b]).
+D^j Phi = 0 on gamma, hence on S (rational, Zariski dense). Dk is regular on S and not identically 0 (else Killing,
+[90f798f4]); it vanishes at the max of k on gamma, so {Dk = 0} cap S is a nonempty hypersurface of S, dim >= 1, and
+it lies in Z_J for every J. Its component through a real critical point p is not inside the equilibria (p moves) and,
+if Da(p) != 0, not inside the unguarded locus. So:
+  (D_J) dim_C (Z_J minus (Killing u {Da Db = 0})) <= 0, constants free (14 complex unknowns),
+implies no closed real non-Killing level-5 orbit on the chart having a critical point of k with Da != 0. Uniform in
+the constants: an exceptional constant point carrying S would give a positive-dimensional piece of Z_J. Reality and
+closedness enter only through the existence of a critical point. Counts: generic stratum 13 - 4J (-3 at J = 4),
+symmetric stratum 8 - (1,4,5,8,...) (0 at J = 4): (D_4) is the first expected order; the margin is zero on the
+symmetric stratum. Dk-free sibling: S in Z'_J = {D Phi = ... = D^J Phi = 0}, so (D'_J) dim Z'_J off Killing <= 1
+would give (T) at all constants; Z'_J has expected dim 14 - 4J (-2 at J = 4), margin 3.
+Both are eliminations in 14 unknowns (not started, per the brief). A numerical probe is cheap: Newton for points of
+Z'_4, Z'_5 over C from random starts; a convergent point would sit on an excess component (exceptional constants).
