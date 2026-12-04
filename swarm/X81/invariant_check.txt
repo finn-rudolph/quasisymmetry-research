@@ -1,0 +1,1 @@
+Jacobi forcing and xi F verified symbolically with alpha and beta free

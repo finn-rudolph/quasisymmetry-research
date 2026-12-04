@@ -16,7 +16,7 @@ The two twist derivatives are T/(I R) and U/(I R), with T=q(A_z+Z_R)−2r A_R an
 
     I R [∂z(T/(I R))−∂R(U/(I R))] = Δ_* m + [(I I')'+R² P'']m.
 
-To verify, differentiate the products on the left. The derivatives of I give 2I'A/R by the toroidal equation with the appropriate factor I, namely 2I I'A/R. Replace Z_z by −A_R−A/R, and use the two derivatives of the GS equation for w. The remaining difference is 2A[Δ_*w+I I'+R²P']/R, zero identically. physical_shear.py implements the twist and the GS linearization as separate coefficient expressions and checks their equality at each degree in physical_probe.txt.
+To verify, differentiate the products on the left. The derivatives of I give 2I I'A/R by the toroidal equation. Replace Z_z by −A_R−A/R, and use the two derivatives of the GS equation for w. The remaining difference is 2A[Δ_*w+I I'+R²P']/R, zero identically. physical_shear.py implements the twist and the GS linearization as separate coefficient expressions and checks their equality at each degree in physical_probe.txt.
 
 Thus the flux variation induced by this displacement satisfies the scalar GS linearization with **both physical profiles held fixed**. The vertical translation solution w_z satisfies the same linear equation. Their ratio
 

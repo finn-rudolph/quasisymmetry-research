@@ -1,0 +1,16 @@
+names ['d', 'ell', 'tau', 'v0', 's1', 'v1', 's2']
+4 imag 2 18 10 (0,)
+(-1/2, [(9*d^4*ell^3*tau^2 + 3*d^4*ell^3 + 81*d^4*ell^2*tau^4 - 47*d^4*ell^2*tau^2 + 82*d^4*ell^2 + 114*d^4*ell*tau^4 + 39*d^4*ell*tau^2 - 85*d^4*ell + 29*d^4*tau^4 + 255*d^4*tau^2 + 9*d^2*ell^2*tau^2 - 2*d^2*ell^2 + 30*d^2*ell*tau^2 - 6*d^2*ell + 13*d^2*tau^2 - 4*d^2 + 12*d*v0 + 2, 1)])
+4 real 2 26 12 (0,)
+(-1/2, [(tau, 1), (60*d^5*ell^4 - 36*d^5*ell^3*tau^2 - 76*d^5*ell^3 - 2304*d^5*ell^2*tau^4 + 1428*d^5*ell^2*tau^2 + 132*d^5*ell^2 + 48*d^5*ell*tau^4 - 2572*d^5*ell*tau^2 + 12*d^5*ell + 6160*d^5*tau^4 + 28*d^5*tau^2 + 6*d^3*ell^3 - 162*d^3*ell^2*tau^2 + 44*d^3*ell^2 + 240*d^3*ell*tau^2 - 198*d^3*ell + 1226*d^3*tau^2 + 108*d^3 + 48*d^2*ell*v0 + 320*d^2*tau^2*v0 - 32*d^2*v0 - 9*d*ell^2 - 6*d*ell + 4*d*s1 + 55*d + 20*v0, 1)])
+5 imag 3 36 13 (1,)
+5 imag 2 56 15 (0,)
+5 real 3 68 16 (0,)
+5 real 2 73 17 (0,)
+6 imag 4 141 20 (0,)
+6 imag 3 97 19 (0,)
+6 imag 2 142 20 (0,)
+6 real 4 179 23 (-1,)
+6 real 3 165 21 (0,)
+6 real 2 176 23 (-1,)
+PASS

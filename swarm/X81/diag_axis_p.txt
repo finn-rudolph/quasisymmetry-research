@@ -1,0 +1,1 @@
+[sw] only 878 MB of RAM available on this machine: not starting. Wait a minute and retry, or shrink the job.

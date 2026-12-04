@@ -1,0 +1,3 @@
+weighted cutoff 13 matrix 75 66 rank at ell=2 66
+univariate module remainder 0
+PASS

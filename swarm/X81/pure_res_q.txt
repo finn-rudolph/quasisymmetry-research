@@ -1,0 +1,11 @@
+pivot v0 at 4 imag 2 denominator 4/3 numerator size 17
+pivot s1 at 4 real 2 denominator -1/9 numerator size 34
+pivot v1 at 5 real 3 denominator -4/9 numerator size 76
+pivot s2 at 6 real 2 denominator 8/5001*ell*g numerator size 171
+original multidegrees [(5, 3, 3), (5, 3, 4), (6, 4, 4), (7, 5, 5), (7, 5, 5), (7, 5, 5), (9, 6, 6), (9, 6, 7)]
+pair 0 1 bidegree (20, 10) terms 215
+pair 0 2 bidegree (25, 10) terms 270
+outer degree 418 gcd degree 418
+pair 0 3 bidegree (29, 13) terms 404
+outer degree 518 gcd degree 0
+PASS unit

@@ -1,0 +1,5 @@
+full contractions, divergence and GS: ell,tau,u,w 3/2 1/3 0 1 v0 symbolic
+full contractions, divergence and GS: ell,tau,u,w 2/3 0 0 1 v0 symbolic
+full contractions, divergence and GS: ell,tau,u,w 3/2 -1/4 3/5 4/5 v0 symbolic
+full contractions, divergence and GS: ell,tau,u,w 3/2 1/3 1 0 v0 symbolic
+PASS

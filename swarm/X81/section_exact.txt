@@ -1,0 +1,27 @@
+endpoint zero step 0 rank 35 of 66 total divisions 0
+endpoint zero step 1 rank 40 of 66 total divisions 31
+endpoint zero step 2 rank 63 of 66 total divisions 57
+endpoint zero step 3 rank 64 of 66 total divisions 60
+endpoint zero step 4 rank 65 of 66 total divisions 62
+endpoint zero step 5 rank 66 of 66 total divisions 63
+endpoint infinity step 0 rank 17 of 66 total divisions 0
+endpoint infinity step 1 rank 24 of 66 total divisions 49
+endpoint infinity step 2 rank 27 of 66 total divisions 91
+endpoint infinity step 3 rank 35 of 66 total divisions 130
+endpoint infinity step 4 rank 38 of 66 total divisions 161
+endpoint infinity step 5 rank 46 of 66 total divisions 189
+endpoint infinity step 6 rank 50 of 66 total divisions 209
+endpoint infinity step 7 rank 52 of 66 total divisions 225
+endpoint infinity step 8 rank 57 of 66 total divisions 239
+endpoint infinity step 9 rank 59 of 66 total divisions 248
+endpoint infinity step 10 rank 62 of 66 total divisions 255
+endpoint infinity step 11 rank 63 of 66 total divisions 259
+endpoint infinity step 12 rank 65 of 66 total divisions 262
+endpoint infinity step 13 rank 65 of 66 total divisions 263
+endpoint infinity step 14 rank 66 of 66 total divisions 264
+cut 3 square size 66 universal degree bounds [406, 412, 415, 409]
+minor degrees [133, 133, 138, 133] gcd factors (1, [(x + 32924, 1), (x, 66)])
+cut 4 square size 66 universal degree bounds [523, 510, 530, 523]
+minor degrees [248, 238, 254, 248] gcd factors (1, [(x + 8506, 1), (x, 163)])
+combined minor gcd (1, [(x, 66)])
+PASS
