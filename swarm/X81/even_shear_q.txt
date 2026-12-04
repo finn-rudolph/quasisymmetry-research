@@ -9,3 +9,4 @@ outer 843 gcd 42
 outer 1062 gcd 42
 inner 0 4 (59, 25)
 outer 1043 gcd 42
+[sw] stopped after 900s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

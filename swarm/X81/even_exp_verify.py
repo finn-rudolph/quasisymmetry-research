@@ -1,10 +1,13 @@
 """Check reflected nonresonant exponents by restoring all three cylindrical displacement components."""
 from fractions import Fraction as Q
 from even_exponent import build,Local,Poly,mon,inverse_radius,aux,compose
-for ell,d,L,w in [(Q(3,2),Q(2),Q(3,2),Q(2)),(Q(1),Q(-3,2),Q(-3),Q(1,2)),
-                   (Q(2,3),Q(1),Q(2),Q(-4))]:
+for ell,d,L,w,asymmetric in [(Q(3,2),Q(2),Q(3,2),Q(2),False),(Q(1),Q(-3,2),Q(-3),Q(1,2),False),
+                   (Q(2,3),Q(1),Q(2),Q(-4),False),(Q(3,2),Q(2),Q(-2),Q(-2),True),
+                   (Q(1,3),Q(-1),Q(3,2),Q(3,2),True)]:
     g=d*d;v=L*w;X=1/(1+g*L*L)
-    names,rows,(W,ar,ai,zr,zi,S,V)=build(7,0,dict(ell=ell,g=g,v=v,x=X))
+    fixed=dict(ell=ell,g=g,x=X)
+    if not asymmetric:fixed['v']=v
+    names,rows,(W,ar,ai,zr,zi,S,V)=build(7,0,fixed,asymmetric=asymmetric)
     c=Local.cast;Poly.degree=9
     R,Ri=mon(1)+mon(1,1),inverse_radius()
     A=ar+ai*c(w);Z=zr+zi*c(w)+c((v+ell-1)*X/L)

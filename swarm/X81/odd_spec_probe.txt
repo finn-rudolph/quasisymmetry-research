@@ -1,0 +1,17 @@
+m 3 terms/degree []
+m 4 terms/degree [(8, 5), (70, 13)]
+m 5 terms/degree [(37, 11), (39, 11), (227, 19)]
+m 6 terms/degree [(137, 17), (139, 17), (633, 26), (111, 15), (439, 23)]
+4 even 1 degrees (1, 0, 2, 1, 0, 1)
+degree-four row (1, [(2*h*x + 3*ell^2*g*x - 9*ell*g*x - 3*ell*x + 3*ell + 6*g*x + 5*x + 2, 1)])
+4 even 0 degrees (2, 1, 5, 4, 1, 4)
+degree-four row (-1, [(12*h^2*g*x^4 - 12*h^2*g*x^3 - 64*h*ell^2*g^3*x^4 + 100*h*ell^2*g^2*x^4 - 100*h*ell^2*g^2*x^3 + 96*h*ell*g^3*x^4 - 36*h*ell*g^2*x^4 + 36*h*ell*g^2*x^3 - 60*h*ell*g*x^4 + 120*h*ell*g*x^3 - 60*h*ell*g*x^2 - 96*h*g^2*x^4 + 96*h*g^2*x^3 + 76*h*g*x^4 - 180*h*g*x^3 + 104*h*g*x^2 - 8*h*x^4 + 24*h*x^3 - 24*h*x^2 + 8*h*x + 8*s*ell*g^2*x^4 - 8*s*g^2*x^4 + 8*s*g*x^4 - 8*s*g*x^3 + 240*ell^5*g^4*x^4 - 320*ell^4*g^4*x^4 - 368*ell^4*g^3*x^4 + 368*ell^4*g^3*x^3 - 160*ell^3*g^4*x^4 + 770*ell^3*g^3*x^4 - 866*ell^3*g^3*x^3 + 112*ell^3*g^2*x^4 - 224*ell^3*g^2*x^3 + 112*ell^3*g^2*x^2 + 528*ell^2*g^4*x^4 - 663*ell^2*g^3*x^4 + 951*ell^2*g^3*x^3 - 124*ell^2*g^2*x^4 + 248*ell^2*g^2*x^3 - 124*ell^2*g^2*x^2 + 16*ell^2*g*x^4 - 48*ell^2*g*x^3 + 48*ell^2*g*x^2 - 16*ell^2*g*x - 288*ell*g^4*x^4 + 296*ell*g^3*x^4 - 488*ell*g^3*x^3 + 44*ell*g^2*x^4 - 6*ell*g^2*x^3 + 26*ell*g^2*x^2 - 42*ell*g*x^4 + 94*ell*g*x^3 - 62*ell*g*x^2 + 10*ell*g*x + 13*g^3*x^4 + 19*g^3*x^3 + 16*g^2*t*x^4 - 16*g^2*x^4 - 18*g^2*x^3 - 30*g^2*x^2 + 4*g*t*x^4 - 4*g*t*x^3 + 7*g*x^4 + 21*g*x^3 - 15*g*x^2 - 13*g*x + 12*x^4 - 32*x^3 + 24*x^2 - 4, 1)])
+5 even 3 degrees (1, 1, 4, 3, 0, 3)
+5 even 1 degrees (2, 1, 4, 3, 1, 3)
+5 even 0 degrees (3, 1, 7, 6, 1, 6)
+6 even 3 degrees (2, 1, 6, 5, 1, 5)
+6 even 1 degrees (3, 1, 6, 5, 1, 5)
+6 even 0 degrees (4, 2, 10, 8, 2, 8)
+6 gs 3 degrees (2, 1, 6, 4, 1, 4)
+6 gs 2 degrees (3, 1, 9, 7, 2, 7)
+PASS

@@ -1,0 +1,3 @@
+eliminant 1 terms 2241 X degrees universal / specialized 8 8
+eliminant 2 terms 1168 X degrees universal / specialized 6 6
+PASS generic diagonal: all exponents and pressure inputs at a generic Hessian

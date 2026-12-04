@@ -1,0 +1,22 @@
+m 3 terms/degree []
+m 4 terms/degree [(8, 5), (70, 13)]
+m 5 terms/degree [(37, 11), (39, 11), (227, 19)]
+m 6 terms/degree [(137, 17), (139, 17), (633, 26), (111, 15), (439, 23)]
+pivot (4, 'even', 1) coefficient (1, [(x, 1)])
+pivot (4, 'even', 0) coefficient (2, [(g, 1), (g*x + 30007*x + 10002, 1), (x, 3)])
+5 even 3 degrees (4, 3, 3, 1)
+s coefficient (1, [(g, 1), (x, 3)])
+5 even 1 degrees (5, 4, 4, 1)
+s coefficient (1, [(g, 1), (ell*g*x + 40005*g*x + 30007*x + 10002, 1), (x, 3)])
+5 even 0 degrees (8, 6, 6, 1)
+s coefficient (1, [(g, 1), (ell^4*g^3*x^3 + 6686*ell^3*g^3*x^3 + 10004*ell^3*g^2*x^3 + 30005*ell^3*g^2*x^2 + 13306*ell^2*g^3*x^3 + 23*ell^2*g^2*x^3 + 9980*ell^2*g^2*x^2 + 13334*ell^2*g*x^3 + 13341*ell^2*g*x^2 + 13334*ell^2*g*x + 6701*ell*g^3*x^3 + 29941*ell*g^2*x^3 + 3398*ell*g^2*x^2 + 33344*ell*g*x^3 + 40001*ell*g*x^2 + 6673*ell*g*x + 30005*ell*x^3 + 30012*ell*x^2 + 9997*ell*x + 10004*ell + 13323*g^3*x^3 + 26714*g^2*x^3 + 36634*g^2*x^2 + 40006*g*x^3 + 6690*g*x^2 + 33322*g*x + 6669*x^3 + 10001*x^2 + 23339, 1), (x, 3)])
+6 even 3 degrees (7, 5, 5, 1)
+s coefficient (1, [(g, 1), (ell^3*g^2*x^2 + 13313*ell^2*g^2*x^2 + 30005*ell^2*g*x^2 + 10004*ell^2*g*x + 26711*ell*g^2*x^2 + 6655*ell*g*x^2 + 20018*ell*g*x + 23339*ell*x^2 + 33340*ell*x + 23339*ell + 39973*g^2*x^2 + 16700*g*x^2 + 9966*g*x + 6665*x^2 + 36680*x + 36673, 1), (x, 3)])
+6 even 1 degrees (7, 5, 5, 1)
+s coefficient (1, [(g, 1), (ell^3*g^2*x^2 + 15009*ell^2*g^2*x^2 + 33761*ell^2*g*x^2 + 6248*ell^2*g*x + 10060*ell*g^2*x^2 + 12496*ell*g*x^2 + 17513*ell*g*x + 21250*ell*x^2 + 37518*ell*x + 21250*ell + 14994*g^2*x^2 + 28747*g*x^2 + 16261*g*x + 30007*x^2 + 18756*x + 31255, 1), (x, 3)])
+6 even 0 degrees (11, 9, 9, 2)
+6 gs 3 degrees (7, 5, 5, 1)
+s coefficient (1, [(g, 1), (ell^3*g^2*x + 15*ell^2*g^2*x + 40008*ell^2*g*x + ell^2*g + 39951*ell*g^2*x + 25*ell*g*x + 19980*ell*g + 80*g^2*x + 19978*g*x + 25*g + 30007*x + 10002, 1), (x, 4)])
+6 gs 2 degrees (10, 8, 8, 2)
+zero guard remainder OK; script sha256 02dbda43a54da05b; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.04 GB
+PASS
