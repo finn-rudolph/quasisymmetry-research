@@ -50,7 +50,8 @@ request, S4 by hand, X72's write-up, P6's map.
   cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
 - **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
-  31467305, r96 31467306 running) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
+  31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
+  afternotok (2 d); a slice takes about 23 h; worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
   M136 S1R3 (31469747 at 65537 running; 65521 OOM): an addendum; M138 HPROBESEQ (D_H >= 34): a short addendum to
   `swarm/M138/REVIEW.md` (start when agent memory is free).
 - **Watcher:** background task of this session; restart it after every exit:
