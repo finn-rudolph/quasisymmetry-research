@@ -4,7 +4,7 @@ from fractions import Fraction as Q
 from itertools import combinations
 from flint import fmpq_mpoly_ctx,nmod_mpoly_ctx
 from reflected_jordan import build
-from pure_resultant import clean,norm
+from pure_resultant import clean,norm,necessary_res
 from higher import setup
 
 def restrict(f,ix,ctx):
@@ -51,7 +51,7 @@ def generic(p,ell0,g0,count=5,n=7):
     # All projected resultants below are formed before specializing ell or g.
     for i,j in combinations(range(len(fs)),2):
         if i:break
-        R=clean(fs[i].resultant(fs[j],3),units,p)
+        R=clean(necessary_res(fs[i],fs[j],3),units,p)
         if not R:continue
         e0=R.context().constant(ell0);g1=R.context().constant(g0)
         spec=restrict(R.compose(e0,g1,k,h),[2],ctx)

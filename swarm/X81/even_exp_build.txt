@@ -1,0 +1,7 @@
+m 3 terms/degree []
+m 4 terms/degree [(111, 11)]
+m 5 terms/degree [(582, 18)]
+m 6 terms/degree [(1884, 25), (1396, 24)]
+m 7 terms/degree [(2922, 28), (4794, 31), (3704, 29)]
+m 8 terms/degree [(6931, 34), (11109, 38), (7469, 35), (9055, 36)]
+vars ['h', 's', 'ell', 'g', 'v', 'x'] pressure terms 20 PASS

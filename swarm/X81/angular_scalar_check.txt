@@ -1,0 +1,2 @@
+Jacobi forcing with variable angular twist, full twist symbol and its one free second-order slot verified
+PASS

@@ -98,14 +98,14 @@ def solve(branch,p,special,limit):
     projected=[];gcd0=None
     for i,j in combinations(range(len(fs)),2):
         if len(projected)>=limit:break
-        H=clean(fs[i].resultant(fs[j],len(dst)-1),us,p)
+        H=clean(necessary_res(fs[i],fs[j],len(dst)-1),us,p)
         if not H:continue
         print('inner',i,j,'degrees',H.degrees(),'terms',len(H),flush=True)
         if special is not None:
             gcd0=H if gcd0 is None else norm(gcd0.gcd(H),p)
         else:
             for prev in projected[:2]:
-                Z=clean(prev.resultant(H,1),us+[ell+1],p)
+                Z=clean(prenecessary_res(v,H,1),us+[ell+1],p)
                 if not Z:continue
                 gcd0=Z if gcd0 is None else norm(gcd0.gcd(Z),p)
                 print('outer',Z.degrees()[0],'gcd',gcd0.degrees()[0],flush=True)

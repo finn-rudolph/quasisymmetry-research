@@ -1,0 +1,2 @@
+inputs ['ell', 'g', 'x', 'v'] pivots ['ell + 40008', 'ell + 13336', 'ell', 'ell + 32007'] rows [(5, 'imag', 3, 98, 15), (6, 'real', 2, 622, 25), (6, 'imag', 3, 308, 22), (7, 'real', 2, 1554, 34), (7, 'imag', 5, 914, 29), (7, 'imag', 3, 834, 30)]
+UNFINISHED FAILED (timeout after 25 s (killed)); script sha256 2e3e2e91300c9c30; Singular 4.4.1 /usr/bin/Singular; 25.0 s; peak 0.10 GB

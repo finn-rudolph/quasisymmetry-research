@@ -1,0 +1,11 @@
+swarm/X81/scratch/evenexp_9_40009__4.in: sha256 5ebef4f4646043ac68e18382caa9bc9c456302345f671cc70608fd0de0689626
+unknowns (weight as written) h:1 s:1; parameters ['ell', 'g', 'v', 'x']; guards zg0 (row 16, weight 4); median unknown weight 1; lambda* = 2 (K = 2)
+settings: -g 1, -l 44, -m none, 3 threads, timeout 24 s, cap 1.4 GB, slack 3 (min 8 s); guard weights 1,4 at scale 1
+L0 (ell, g, v, x) = (1281 + 12968 t, 14918 + 25627 t, 21669 + 442 t, 8200 + 1096 t): 17 equations, 4 variables
+  L0  k=1  g=1   UNIT       wall     0.0  cpu      0.0    0.06 GB  deg 14  zero 422     rounds 42     largest 876 x 915 (deg 14)
+  L0  k=1  g=4   UNIT       wall     0.0  cpu      0.0    0.06 GB  deg 14  zero 200     rounds 49     largest 480 x 519 (deg 14)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1          0.0   largest 876 x 915
+  k=1  g=4          0.0   largest 480 x 519
+VERDICT: WEIGHTED g = 4: 1.50x less CPU than g = 1
+(a line gives the sign, not the size: K70; 1 s in all; temporary files removed)

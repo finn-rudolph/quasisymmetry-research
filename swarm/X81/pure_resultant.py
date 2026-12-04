@@ -15,11 +15,18 @@ def norm(f,p):
 def clean(f,units,p):
     if not f:return f
     for u in units:
+        assert not u.is_constant()
         while True:
             q,r=divmod(f,u)
             if r:break
             f=q
     return norm(f,p)
+
+def necessary_res(f,g,variable):
+    # FLINT's resultant of two degree-zero polynomials is the empty determinant.
+    # Either original polynomial itself is necessary in that case.
+    if not f.degrees()[variable] and not g.degrees()[variable]:return f
+    return f.resultant(g,variable)
 
 def projected(p,n=6,polar='shear'):
     names,rows=build(n,p,'tilt',polar)
@@ -29,7 +36,7 @@ def projected(p,n=6,polar='shear'):
     print('original multidegrees',[tuple(map(int,f.degrees())) for f in fs],flush=True)
     ctx=nmod_mpoly_ctx.get(('ell','t'),p) if p else fmpq_mpoly_ctx.get(('ell','t'))
     for a,b in combinations(range(len(fs)),2):
-        h=clean(fs[a].resultant(fs[b],1),(ell,t,ell-t),p)
+        h=clean(necessary_res(fs[a],fs[b],1),(ell,t,ell-t),p)
         if h:
             v=ctx.from_dict({(i,k):c for (i,j,k),c in h.terms()})
             print('pair',a,b,'bidegree',v.degrees(),'terms',len(v),flush=True)
@@ -48,7 +55,7 @@ if __name__=='__main__':
             ell,t=h.context().gens()
             # Adjacent lower-degree pairs suffice as necessary equations.
             for z in ps[:2]:
-                r=clean(z.resultant(h,1),(ell,ell+1),a.prime)
+                r=clean(necessary_res(z,h,1),(ell,ell+1),a.prime)
                 if not r:continue
                 out=r if out is None else norm(out.gcd(r),a.prime)
                 print('outer degree',r.degrees()[0],'gcd degree',out.degrees()[0],flush=True)

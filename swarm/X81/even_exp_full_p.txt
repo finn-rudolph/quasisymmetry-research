@@ -1,0 +1,11 @@
+m 3 terms/degree []
+m 4 terms/degree [(111, 11)]
+m 5 terms/degree [(582, 18)]
+m 6 terms/degree [(1884, 25), (1396, 24)]
+m 7 terms/degree [(2922, 28), (4794, 31), (3704, 29)]
+m 8 terms/degree [(6931, 34), (11109, 38), (7469, 35), (9055, 36)]
+names ['h', 's', 'ell', 'g', 'v', 'x'] unit-map 0,0,1,0,0,0/0,0,0,-1,0,1/0,0,0,0,1,0/0,0,0,0,0,-1
+degrees [6, 10, 14, 13, 15, 17, 16, 18, 21, 19, 20] guard 9
+evenexp_8_40009__4.in sha256 fb4b9277d1954a3b185129ec8307fa6ab46582beb76d926c22bda87a3444b3c5
+NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 fb4b9277d1954a3b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 26.6 s; peak 1.23 GB
+UNFINISHED: incomplete or nonunit probabilistic pass

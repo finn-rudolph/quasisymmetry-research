@@ -3,3 +3,7 @@ row-sum degree bounds [1700, 1738, 1724]
 point 400
 point 800
 point 1200
+point 1600
+minor actual degrees [1456, 1501, 1484]
+common factors (1, [(x + 1, 5), (x + 23581, 6), (x + 29163, 24), (x + 7482, 47), (x + 27833, 72), (x + 26673, 159), (x + 13403, 230), (x + 26606, 230), (x^2 + 3078, 1)])
+PASS computed rank locus

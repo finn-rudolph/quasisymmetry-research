@@ -2,7 +2,7 @@
 import argparse
 from itertools import combinations
 from reflected_jordan import build
-from pure_resultant import clean,norm
+from pure_resultant import clean,norm,necessary_res
 from higher import setup
 
 def solve(p,n):
@@ -33,11 +33,11 @@ def solve(p,n):
     out=None
     print('lower rows (ell,g,s)',[(m,k,y,tuple(f.degrees()[i] for i in (0,1,3))) for m,k,y,f in pol],flush=True)
     for (ma,ka,ya,a),(mb,kb,yb,b) in combinations(pol,2):
-        H=clean(a.resultant(b,3),units,p)
+        H=clean(necessary_res(a,b,3),units,p)
         if not H:continue
         print('s-resultant',ma,ka,ya,mb,kb,yb,'bidegree',H.degrees()[:2],flush=True)
         for v in projected[:3]:
-            Z=clean(v.resultant(H,1),units+[ell+1],p)
+            Z=clean(necessary_res(v,H,1),units+[ell+1],p)
             if not Z:continue
             out=Z if out is None else norm(out.gcd(Z),p)
             print('g-resultant degree',Z.degrees()[0],'gcd',out.degrees()[0],flush=True)

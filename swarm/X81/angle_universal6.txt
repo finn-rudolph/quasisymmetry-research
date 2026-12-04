@@ -1,0 +1,6 @@
+m 3 new [] seconds 0.0
+m 4 new [] seconds 0.01
+m 5 new [] seconds 0.09
+m 6 new [(7755, (4, 3, 2, 14, 16, 4, 9))] seconds 1.26
+names ['h', 'v', 's', 'ell', 'b', 'g', 'w'] pivot factors ['w + 13403', 'w + 26606', 'b', 'ell + 13333*b^2 + 40007*b*w + 13336', 'ell^2 + 40003*ell*b^2 + 40007*ell*b*w + 13336*ell + 40001*b^3*w + 26678*b^2']
+PASS

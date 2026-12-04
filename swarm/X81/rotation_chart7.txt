@@ -1,0 +1,7 @@
+degree 3 rows [] seconds 0.01
+degree 4 rows [] seconds 0.04
+degree 5 rows [] seconds 0.44
+degree 6 rows [(0, 7755, 30)] seconds 7.63
+degree 7 rows [(2, 25734, 38), (0, 30223, 38)] seconds 141.97
+names ['h', 'v', 's', 'ell', 't', 'r', 'g'] pivots ['t', 't*r^2 + 1', 'ell + 40007*t*r + 13333*t + 13336', 'ell + 6*t*r + 2*t + 40006', 'r + 1']
+PASS
