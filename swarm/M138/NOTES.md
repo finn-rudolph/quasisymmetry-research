@@ -1,4 +1,4 @@
-STATUS 14:52 | PAUSED for the cluster | since last: AFFW D_W=37 (no-go by 2nd engine); HLPROBE L_H=30; exact h0 core exists (core60q.py); HPROBESEQ (decides (H)) asked; result.md drafted | next: RESUME HERE (third)
+STATUS 22:20 | ENDED (user's decision) | since last: PLANESEQ D_P=41 (gap 5 over lines), so the dense route is NO-GO; WSCAN: no weighting fits at gap 0; HLINE57/23 L_H=30; HAFFW no answer at 184 GB; HPROBESEQ 31528139 still running, late referee; CERTH not built (decision) | next: none; result.md final
 
 # M138 notes
 
@@ -109,3 +109,6 @@ Third pause (14:52). Waiting: HPROBESEQ (asked 14:30, decides (H)), HLINE57, HLI
 - HPROBESEQ: D_H <= 33 with a pure monomial g0^a s0^b k^m in K_D: (H) go; ask CERTH (README). D_H with only
   non-monomial forms: read the gcd/factors. Stopped at 34: D_H >= 34, (H) beyond the probe as built.
 - Then complete result.md (draft written: R1-R8, structure, failures).
+
+## ENDED 22:20, 3 Dec (the user's decision)
+The RESUME HERE sections above are void. result.md is final: dense route NO-GO (D_P = 41). HPROBESEQ (31528139) goes to a late referee; CERTH is not built.
