@@ -1,4 +1,4 @@
-STATUS 18:10 | CANDIDATE (level 4 only, unclassified): C13b leaves 704 non-Killing survivors outside X31 and the helical family (392 kappa, T varying; 312 kappa varying, T constant), tangent dim 2 at 54 of 60 sampled (rank flat at 10 from N_18, below p = 13), so not the saturation artefact; level 5 on 10 of them running | now: level 5 on the C13b others; result.md | since last: C13b complete: Killing 35,644,128 = found, X31 1,232/1,232, helical 1,456/1,456; C11b: 624/624, 792/792, 1,008 others | next: hand over by 18:45; C17b (running) decides whether the 2-dim sets persist
+STATUS 18:14 | now: done; result.md written; C17b (31661490) still running | since last: level 5 at 10 of the 704 C13b others (5 T-const, 5 T-var): all fail, level-4 control true; C11b others: tangent dim 3 at 40 of 40 (rank 9 < 11). Empirical: final rank (p + 7)/2 at p = 7, 11, 13, leftover dims 5, 3, 2 | next (for a successor): read C17b per result.md "Unfinished runs"
 
 # M141 notes
 
@@ -135,3 +135,13 @@ STATUS 18:10 | CANDIDATE (level 4 only, unclassified): C13b leaves 704 non-Killi
   (704 is about 4 p^2), one class with T constant and kappa varying.
 - C11b (33 min; `rounds/R16/cluster_out/M141_C11b/`): Killing 12,884,080 = found; X31 624/624; HEL 792/792;
   1,008 others (all kappa-var T-var).
+
+## 18:14: last checks, hand-over
+- Level 5 at 10 of the C13b others (`runs/level5_c13b_other.txt`, points `runs/c13b_l5.json`): all fail (rank 6),
+  EngineP level-4 control true at all.
+- Jacobian at 40 of the 1,008 C11b others (`runs/jac_c11b_other.txt`): rank 9 (tangent dim 3) at all 40, below
+  p = 11.
+- Reading: final ranks 7, 9, 10 at p = 7, 11, 13 = (p + 7)/2; leftover dimensions 5, 3, 2. A genuine family over Q
+  would keep its dimension; these shrink with p, so probably characteristic-p sets. Predicts dimension 0 at p = 17.
+  C17b decides. [heuristic]
+- result.md written. RESUME HERE (successor): read C17b as in result.md, "Unfinished runs".

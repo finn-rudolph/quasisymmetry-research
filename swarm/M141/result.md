@@ -17,7 +17,14 @@ levels as in `rules/COMMON.md`; "internally checked" means my own checks, no ref
      coordinates is.
    - So a census in d coordinates decides only for p comfortably above d. With pressure (12 coordinates) p = 7
      cannot decide: its full census leaves 10,212 survivors outside the known families, a 5-dimensional set of
-     characteristic-7 artefacts. p = 13 is the first prime that can decide.
+     characteristic-7 artefacts.
+   - At p = 11 and 13 the complete cluster censuses (C11b, C13b) also leave survivors outside the families: 1,008
+     (tangent dimension 3) and 704 (tangent dimension 2, at 54 of 60 sampled). Their ranks stall at 9 and 10, below
+     p. Empirically the final rank is (p + 7)/2 at p = 7, 11, 13 (7, 9, 10), and the leftover dimension is
+     12 - (p + 7)/2. That predicts dimension 0 at p = 17 [heuristic, three primes].
+   - Whether these sets are characteristic-p artefacts or genuine families is open until C17b (running) is read.
+     A genuine family over Q would keep its dimension from prime to prime; these do not (5, 3, 2).
+   - Every one tested fails level 5: 18 at p = 7 and 10 at p = 13 (5 with T constant, 5 with T varying).
    - Evidence: the ranks are exact mod p; the mechanism is heuristic (X^p acts as a derivation in characteristic p;
      the Hurwitz series ring over F_p is F_p[t_0, t_1, ...]/(t_i^p)).
 2. **A new 3-dimensional family of non-Killing level-4 germs with pressure, with helical axes, and it dies at
@@ -40,11 +47,15 @@ levels as in `rules/COMMON.md`; "internally checked" means my own checks, no ref
    - Reading: the pressure analogue of M132's verdict 2b ("every non-Killing germ with a helical axis fails level 5").
      With pressure, the four helical points of vacuum open up into a 3-dimensional family, and level 5 still kills
      it.
-3. **The decisive census at p = 13 and 17 is running on the cluster** (C13b, C17b; the first submissions failed by
-   a naming bug in my driver, now fixed). The last slice of each failed run survived, and it is informative:
-   - p = 17: the slice has only X31 and helical points;
-   - p = 13: it has 8 survivors outside both families.
-   See Results 6 for the outcome.
+3. **The complete p = 13 census (C13b) and the open candidate.**
+   - Controls: every Killing point (35,644,128), every F_13-point of X31 (1,232) and every F_13-point of the
+     helical family (1,456) survives.
+   - It also leaves 704 non-Killing survivors outside both families: 392 with kappa and T varying, and 312 with
+     kappa varying and T constant. None is on the vacuum slice.
+   - Their tangent dimension is 2 at 54 of 60 sampled (3 at 6). All 10 tested fail level 5.
+   - So at p = 13 nothing outside the two families survives level 5 among those tested. The status of the 704 at
+     level 4 (artefact or a new 2-dimensional set) waits for C17b (p = 17, running, about 2 h of 12 at 18:04).
+     The last slice of the first, failed C17 run had none.
 
 ## Results
 
@@ -118,13 +129,23 @@ levels as in `rules/COMMON.md`; "internally checked" means my own checks, no ref
      | 17 | 3.9e8 | 32 | 16 | 16 | 0 |
 
    - Elapsed for the whole grid on 32 cores: 26 min (p = 11), 65 min (p = 13), 90 min (p = 17).
-   - C11b, C13b, C17b (resubmitted 15:57): (PENDING)
+   - C13b (complete, 1 h 40 on 32 cores; `rounds/R16/cluster_out/M141_C13b/`):
+     - grid 8,340,725,952; Killing control 35,644,128 = 35,644,128;
+     - non-Killing alive after N8, N10, ..., N20: 49,348,344, 3,803,936, 296,704, 25,584, 5,280, 3,552, 3,408; then
+       3,392 from N22 to N40;
+     - survivors: 1,456 HEL (all), 1,232 X31 (all), and 704 others (392 kappa-var T-var, 312 kappa-var T-const);
+     - Jacobian at 60 of the others: rank 10 at 54, 9 at 6 (`runs/jac_c13b_other.txt`);
+     - level 5 at 10 of them: all fail, level-4 control true (`runs/level5_c13b_other.txt`).
+   - C11b (complete, 33 min; `rounds/R16/cluster_out/M141_C11b/`):
+     - Killing control 12,884,080 = 12,884,080; X31 624 of 624; HEL 792 of 792;
+     - 1,008 others (kappa-var T-var), tangent dimension 3 at 40 of 40 sampled (`runs/jac_c11b_other.txt`).
+   - C17b (31661490): running at hand-over.
 
 ## The user's question: is decisive evidence as easy with pressure as in vacuum?
 
 **No. It costs more in three ways, but each is affordable:**
-- one cluster job per prime instead of minutes on the workstation;
-- primes from 13 on, because p = 7 and 11 cannot decide;
+- one cluster job per prime (1-2 h on 32 cores) instead of minutes on the workstation;
+- primes from 17 on, because p = 7, 11 and 13 leave positive-dimensional leftovers;
 - level 5 for every decisive statement, because level 4 has positive-dimensional non-Killing families.
 
 The numbers are measured unless marked:
@@ -132,11 +153,11 @@ The numbers are measured unless marked:
 | | vacuum (M132) | pressure (this lane) |
 |---|---|---|
 | census coordinates | 8 | 12 (9 enumerated; lam and P5 solved affinely) |
-| smallest prime that decides | 13 used | 13 (7: no, saturation; 11: artefacts remain) |
+| smallest prime that decides | 13 used | 17 or more (7, 11, 13 leave 5-, 3-, 2-dim leftovers) |
 | grid points at p = 13 | 7e8 | 8.4e9 |
 | census at p = 7 | - | 2.5e7 points, 44 core-min (one core) |
-| census at p = 13 | 3 min, workstation | 65 min on 32 cores (about 35 core-h) |
-| census at p = 17 | done | 9.9e10 points, 90 min on 32 cores |
+| census at p = 13 | 3 min, workstation | 1 h 40 on 32 cores (C13b; about 53 core-h) |
+| census at p = 17 | done | 9.9e10 points; C17b running (the failed C17 took 90 min) |
 | non-Killing level-4 solutions | four helical points (P*) | two 3-dim families (X31, helical) and more? |
 | level 5 | needed for P* | needed always; 20 s per census point, seconds per family |
 
@@ -144,7 +165,15 @@ Per-stage rates on one core:
 - stage 1 (N_0, C_0, N_2, C_2, N_4): about 2.5e5 grid points/s;
 - Hurwitz series: about 1.4e3 points/s to order 40.
 
-What is decided: (PENDING C13b, C17b)
+What is decided, at p = 13 (C13b), for stellarator-symmetric germs with k0 nu T0 != 0 on this chart:
+- every non-Killing F_13-point of levels <= 4 (to order 40) lies on X31's family, on the helical family, or in a
+  704-point set of tangent dimension 2;
+- the helical family fails level 5 (exact); X31's family fails level 5 except a 0-dimensional set (58 points),
+  whose one physical point fails level 6 (X31's result);
+  and the 10 sampled points of the 704 fail level 5.
+
+What is not decided: the 704. If C17b shows nothing outside the two families, they are characteristic-13 sets, and
+p = 17 is the decisive prime. That is two or three cluster jobs per prime, against minutes in vacuum.
 
 ## Structure (graded)
 
@@ -167,7 +196,7 @@ What is decided: (PENDING C13b, C17b)
 
 ## Failures and scope
 
-- **p = 7 does not decide** (main finding 1), and p = 11 leaves artefacts (39 per slice). The p-adic Newton lift
+- **p = 7, 11, 13 do not decide** (main finding 1): leftovers of tangent dimension 5, 3, 2 outside the families. The p-adic Newton lift
   (`lane/lift.py`) is inconclusive at such degenerate points: it fails also at X31's points, which are genuine.
 - **The first cluster runs failed** by my quoting bug (slice names single-quoted inside `sh -c`). Fixed: names
   expanded, JSON written atomically, the merge reads only slice files. Tested on the workstation
@@ -192,9 +221,13 @@ What is decided: (PENDING C13b, C17b)
 
 ## Unfinished runs, pending cluster requests
 
-- C13b (31661489), C17b (31661490), C11b (31661491), submitted 15:57 from a worktree pinned at 612cbf7:
-  (PENDING; see Results 6). Read-out: the merge lines in slurm.out (Killing control; HEL found / enumerated; X31
-  found / enumerated; OTHER count) and `merged_other.json`.
+- **C17b (31661490)**: running at hand-over (submitted 15:57, 12 h limit). Read-out: the merge lines in
+  slurm.out (Killing control; HEL found / enumerated, expected 3,944; X31 found / enumerated, expected 3,088;
+  OTHER count) and `merged_other.json`.
+  - No OTHER: the 704 at p = 13 were characteristic-13 sets, and p = 17 decides level 4 up to the two families.
+  - OTHER present: run `lane/jac.py 17 40` on them. Tangent dimension 2 would make a new family at level 4. Then
+    run `lane/level5.py 17 12` on them.
+- C13b and C11b are complete (Results 6).
 - What to do with OTHER survivors: `lane/jac.py p 40 merged_other.json` (tangent dimension, ranks by order) and
   `lane/level5.py p 12 merged_other.json [nmax]` (20 s per point).
 - Level 6 is not built.
