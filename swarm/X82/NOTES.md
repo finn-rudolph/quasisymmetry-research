@@ -1,0 +1,5 @@
+STATUS 16:01 | now: deriving the two axis tests with current | since last: read the brief and its pressure and vacuum sources | next: check the mixed derivative and its sign in two coordinate systems
+
+The normalized generator is K, the strength squared is H, and F = B·K is the flux profile. Write B=bT and K=aT on a moving core. In the Frenet frame (N,L,T) the candidate obstruction at transverse degree m is m(τ+〈∇_L B,N〉/b). Swapping N and L changes this entry by the tangential current. The L component of grad(BH) selects the same entry. The triple-product identity F W = -Hess Ψ(grad H × B, grad H × B) on the core should give nonvanishing whenever its curvature is nonzero. The Euclidean closed-core hypothesis excludes a straight axis. Check geodesic flat quotients as a scope issue for the conditional reduction.
+
+The proof of the off-diagonal criterion uses only the strength kernel of the strain, the trace condition, and the definite transverse Hessian in a Cartesian normal plane. Write this proof and the two axial functions explicitly. No cluster work planned.
