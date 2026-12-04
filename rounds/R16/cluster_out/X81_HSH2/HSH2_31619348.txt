@@ -1,0 +1,42 @@
+cluster_out.py copy of job 31619348 (request X81/HSH2), 12-04 15:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31619348|X81-HSH2|mit_preemptable|FAILED|3:0|02:44:50|08:00:00|2026-12-04T12:06:07|2026-12-04T14:50:57|1|node2514|32|380G||~/orcd/scratch/orch/mhd_x81_hsh|~/orcd/scratch/orch/mhd_x81_hsh/../out/X81/HSH2/slurm-%j.out
+31619348.batch|batch||FAILED|3:0|02:44:50||2026-12-04T12:06:07|2026-12-04T14:50:57||node2514|32||362156180K||
+31619348.extern|extern||COMPLETED|0:0|02:44:50||2026-12-04T12:06:07|2026-12-04T14:50:57||node2514|32||||
+
+== Slurm log slurm-31619348.out (2367 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_x81_hsh/../out/X81/HSH2/slurm-31619348.out
+host node2514 job 31619348 restart 1 start 2026-12-04T12:06:10-05:00 checkout dba10ad3: python swarm/X81/toric_shear.py 15 --prime 40031 --powers=0,0,0,0,0,0,0 --ell-power 4 --weight 4 --run --threads 32 --memory 344 --timeout 21600
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+flux degree 9 residuals [(3, 924, 20, -1)] seconds 0.34
+flux degree 10 residuals [(3, 1691, 23, -1)] seconds 0.89
+flux degree 11 residuals [(3, 2980, 26, -1), (4, 2814, 26, -2)] seconds 2.24
+flux degree 12 residuals [(3, 5027, 29, -1), (4, 4743, 29, -2)] seconds 5.32
+flux degree 13 residuals [(3, 8151, 32, -1), (4, 7837, 32, -2), (5, 7361, 32, -3)] seconds 11.99
+flux degree 14 residuals [(3, 12827, 35, -1), (4, 12464, 35, -2), (5, 11635, 35, -3)] seconds 25.99
+flux degree 15 residuals [(3, 19695, 38, -1), (4, 19196, 38, -2), (5, 18366, 38, -3), (6, 17104, 38, -4)] seconds 54.58
+powers [0, 0, 0, 0, 0, 0, 0]
+shape 9 3 terms 924 degree 20 -> 20 removed ell power -1
+shape 10 3 terms 1691 degree 23 -> 23 removed ell power -1
+shape 11 3 terms 2980 degree 26 -> 26 removed ell power -1
+shape 11 4 terms 2814 degree 26 -> 26 removed ell power -2
+shape 12 3 terms 5027 degree 29 -> 29 removed ell power -1
+shape 12 4 terms 4743 degree 29 -> 29 removed ell power -2
+shape 13 3 terms 8151 degree 32 -> 32 removed ell power -1
+shape 13 4 terms 7837 degree 32 -> 32 removed ell power -2
+shape 13 5 terms 7361 degree 32 -> 32 removed ell power -3
+shape 14 3 terms 12827 degree 35 -> 35 removed ell power -1
+shape 14 4 terms 12464 degree 35 -> 35 removed ell power -2
+shape 14 5 terms 11635 degree 35 -> 35 removed ell power -3
+shape 15 3 terms 19695 degree 38 -> 38 removed ell power -1
+shape 15 4 terms 19196 degree 38 -> 38 removed ell power -2
+shape 15 5 terms 18366 degree 38 -> 38 removed ell power -3
+shape 15 6 terms 17104 degree 38 -> 38 removed ell power -4
+graph power 4 degrees [11, 13, 14, 14, 16, 16, 17, 17, 17, 19, 19, 19, 20, 20, 20, 20, 4]
+toric_15_40031_0_0_0_0_0_0_0_e4_w4.in sha256 d625125f21b54fe6aa546b4715bef9da1030766e2c3c6a3a7e56d64e0b0ee857
+msolve -g 1 -l 44 -t 32
+NO ANSWER (memory cap: resident 344.33 GB above max_rss_gb 344.00 (killed)); input sha256 d625125f21b54fe6; msolve 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve; 9778.0 s; peak 344.33 GB
+UNFINISHED: nonunit or incomplete pass
+rc=3 end 2026-12-04T14:50:56-05:00
+

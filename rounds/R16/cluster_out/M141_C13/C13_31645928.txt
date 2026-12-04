@@ -1,0 +1,70 @@
+cluster_out.py copy of job 31645928 (request M141/C13), 12-04 15:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31645928|M141c13|mit_preemptable|FAILED|3:0|01:05:37|06:00:00|2026-12-04T14:05:33|2026-12-04T15:11:10|0|node2806|32|96G||~/orcd/scratch/orch/mhd_m141|~/orcd/scratch/orch/mhd_m141/../out/M141/C13/slurm.out
+31645928.batch|batch||FAILED|3:0|01:05:37||2026-12-04T14:05:33|2026-12-04T15:11:10||node2806|32||60605072K||
+31645928.extern|extern||COMPLETED|0:0|01:05:37||2026-12-04T14:05:33|2026-12-04T15:11:10||node2806|32||||
+
+== Slurm log slurm.out (3668 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m141/../out/M141/C13/slurm.out
+host node2806 job 31645928 restart 0 start 2026-12-04T14:05:37-05:00 checkout e8852b81: bash swarm/M141/cluster/census.sh 13 4 ../out/M141/C13 32 40
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+slice k0=1 s=0: no JSON (see ../out/M141/C13/k1_s0.log)
+slice k0=1 s=1: no JSON (see ../out/M141/C13/k1_s1.log)
+slice k0=1 s=2: no JSON (see ../out/M141/C13/k1_s2.log)
+slice k0=1 s=3: no JSON (see ../out/M141/C13/k1_s3.log)
+slice k0=2 s=0: no JSON (see ../out/M141/C13/k2_s0.log)
+slice k0=2 s=1: no JSON (see ../out/M141/C13/k2_s1.log)
+slice k0=2 s=2: no JSON (see ../out/M141/C13/k2_s2.log)
+slice k0=2 s=3: no JSON (see ../out/M141/C13/k2_s3.log)
+slice k0=3 s=0: no JSON (see ../out/M141/C13/k3_s0.log)
+slice k0=3 s=1: no JSON (see ../out/M141/C13/k3_s1.log)
+slice k0=3 s=2: no JSON (see ../out/M141/C13/k3_s2.log)
+slice k0=3 s=3: no JSON (see ../out/M141/C13/k3_s3.log)
+slice k0=4 s=0: no JSON (see ../out/M141/C13/k4_s0.log)
+slice k0=4 s=1: no JSON (see ../out/M141/C13/k4_s1.log)
+slice k0=4 s=2: no JSON (see ../out/M141/C13/k4_s2.log)
+slice k0=4 s=3: no JSON (see ../out/M141/C13/k4_s3.log)
+slice k0=5 s=0: no JSON (see ../out/M141/C13/k5_s0.log)
+slice k0=5 s=1: no JSON (see ../out/M141/C13/k5_s1.log)
+slice k0=5 s=2: no JSON (see ../out/M141/C13/k5_s2.log)
+slice k0=5 s=3: no JSON (see ../out/M141/C13/k5_s3.log)
+slice k0=6 s=0: no JSON (see ../out/M141/C13/k6_s0.log)
+slice k0=6 s=1: no JSON (see ../out/M141/C13/k6_s1.log)
+slice k0=6 s=2: no JSON (see ../out/M141/C13/k6_s2.log)
+slice k0=6 s=3: no JSON (see ../out/M141/C13/k6_s3.log)
+slice k0=7 s=0: no JSON (see ../out/M141/C13/k7_s0.log)
+slice k0=7 s=1: no JSON (see ../out/M141/C13/k7_s1.log)
+slice k0=7 s=2: no JSON (see ../out/M141/C13/k7_s2.log)
+slice k0=7 s=3: no JSON (see ../out/M141/C13/k7_s3.log)
+slice k0=8 s=0: no JSON (see ../out/M141/C13/k8_s0.log)
+slice k0=8 s=1: no JSON (see ../out/M141/C13/k8_s1.log)
+slice k0=8 s=2: no JSON (see ../out/M141/C13/k8_s2.log)
+slice k0=8 s=3: no JSON (see ../out/M141/C13/k8_s3.log)
+slice k0=9 s=0: no JSON (see ../out/M141/C13/k9_s0.log)
+slice k0=9 s=1: no JSON (see ../out/M141/C13/k9_s1.log)
+slice k0=9 s=2: no JSON (see ../out/M141/C13/k9_s2.log)
+slice k0=9 s=3: no JSON (see ../out/M141/C13/k9_s3.log)
+slice k0=10 s=0: no JSON (see ../out/M141/C13/k10_s0.log)
+slice k0=10 s=1: no JSON (see ../out/M141/C13/k10_s1.log)
+slice k0=10 s=2: no JSON (see ../out/M141/C13/k10_s2.log)
+slice k0=10 s=3: no JSON (see ../out/M141/C13/k10_s3.log)
+slice k0=11 s=0: no JSON (see ../out/M141/C13/k11_s0.log)
+slice k0=11 s=1: no JSON (see ../out/M141/C13/k11_s1.log)
+slice k0=11 s=2: no JSON (see ../out/M141/C13/k11_s2.log)
+slice k0=11 s=3: no JSON (see ../out/M141/C13/k11_s3.log)
+slice k0=12 s=0: no JSON (see ../out/M141/C13/k12_s0.log)
+slice k0=12 s=1: no JSON (see ../out/M141/C13/k12_s1.log)
+slice k0=12 s=2: no JSON (see ../out/M141/C13/k12_s2.log)
+slice k0=12 s=3: no JSON (see ../out/M141/C13/k12_s3.log)
+p 13: 1 slice files; grid points 173759040; stage-1 survivors (N_0..N_8) 2154447
+positive control: Killing points expected 1127906, found 1127906, equal in every slice: True
+non-Killing alive after N_k: {'N8': 1026541, 'N10': 79639, 'N12': 6421, 'N14': 599, 'N16': 131, 'N18': 96, 'N20': 94, 'N22': 94, 'N24': 94, 'N26': 94, 'N28': 94, 'N30': 94, 'N32': 94, 'N34': 94, 'N36': 94, 'N38': 94, 'N40': 94}
+non-Killing survivors of all orders <= 40: 94
+      46  notX31 kappa-const T-const P-var
+      40  X31 kappa-var T-var P-var
+       8  notX31 kappa-var T-var P-var
+X31 family points on the census domain (direct enumeration): 1232; found among the survivors: 40
+census.sh: 48 slices missing
+rc=3 end 2026-12-04T15:11:09-05:00
+
