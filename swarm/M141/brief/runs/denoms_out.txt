@@ -1,0 +1,5 @@
+KPP: lcm of denominators = 1 = {}
+T2expr: lcm of denominators = 8 = {2: 3}
+S: lcm of denominators = 1 = {}
+Cb: lcm of denominators = 32 = {2: 5}
+Xh: lcm of denominators = 16 = {2: 4}

@@ -1,0 +1,27 @@
+X31 family: constants ['I4', 'b02', 'b11', 'b20', 'c12', 'c30', 'j2', 'pp']
+(a) X31 family, (A, J, nu, om) = (826705510, 859834258, 185100590, 107485929), symmetry point kappa^2 = A+B: Xi-hat coefficients 0..13 all zero: True
+(a) X31 family, (A, J, nu, om) = (826705510, 859834258, 185100590, 107485929), symmetry point kappa^2 = A-B: Xi-hat coefficients 0..13 all zero: True
+    (b) perturbed P1: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed T0: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed I4: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed c12: first nonzero Xi-hat coefficient at order 0
+(a) X31 family, (A, J, nu, om) = (566886855, 334576869, 895408446, 601575876), symmetry point kappa^2 = A+B: Xi-hat coefficients 0..13 all zero: True
+(a) X31 family, (A, J, nu, om) = (566886855, 334576869, 895408446, 601575876), symmetry point kappa^2 = A-B: Xi-hat coefficients 0..13 all zero: True
+    (b) perturbed P1: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed T0: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed I4: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed c12: first nonzero Xi-hat coefficient at order 0
+(a) X31 family, (A, J, nu, om) = (428425384, 957332464, 210682815, 2650536), symmetry point kappa^2 = A+B: Xi-hat coefficients 0..13 all zero: True
+(a) X31 family, (A, J, nu, om) = (428425384, 957332464, 210682815, 2650536), symmetry point kappa^2 = A-B: Xi-hat coefficients 0..13 all zero: True
+    (b) perturbed P1: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed T0: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed I4: first nonzero Xi-hat coefficient at order 0
+    (b) perturbed c12: first nonzero Xi-hat coefficient at order 0
+time 2.3s
+(c) helix: k0 = 606810604, nu = 318677513: X(y0) = 0: True; Xi-hat coefficients all zero: True
+(c) helix: k0 = 911741778, nu = 282383665: X(y0) = 0: True; Xi-hat coefficients all zero: True
+(c) helix: k0 = 738354908, nu = 834014634: X(y0) = 0: True; Xi-hat coefficients all zero: True
+(d) random symmetric point: zero pattern of the Xi-hat coefficients 0..13: x0x0x0x0x0x0x0
+(d) random symmetric point: zero pattern of the Xi-hat coefficients 0..13: x0x0x0x0x0x0x0
+(d) random symmetric point: zero pattern of the Xi-hat coefficients 0..13: x0x0x0x0x0x0x0
+done 3.3s

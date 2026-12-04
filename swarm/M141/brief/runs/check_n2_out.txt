@@ -1,0 +1,6 @@
+point 0: N_0 agrees True, N_2 agrees True
+point 1: N_0 agrees True, N_2 agrees True
+point 2: N_0 agrees True, N_2 agrees True
+point 3: N_0 agrees True, N_2 agrees True
+point 4: N_0 agrees True, N_2 agrees True
+ALL AGREE

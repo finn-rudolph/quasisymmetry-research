@@ -1,0 +1,22 @@
+EngineP: Q2 58, C3 477, Q3 1563 terms; 0.3s
+lower conditions at order 3 (c0, c1 are used by the recurrence; c2 = C3): [1617, 854, 477]
+T2expr: 57 terms; constants ['b20', 'b11', 'b02', 'I2', 'pp']
+T3..T5 expressions: [207, 1366, 4245] terms; 0.4s
+C3hat: 457 terms, P-order 3; 0.4s
+C3hat = S P3 + Cb; S = Ti*P0^2 + T0 ; Cb 455 terms
+Q3hat P-order 4; Xi = Q3hat - 2 sigma D(C3hat): 2373 terms, P-order 3, degree in P3 1; 0.4s
+Xi-hat: 3439 terms, P-order 2; 0.4s
+  T2expr: degrees in the constants {'b20': 1, 'b11': 1, 'b02': 1, 'I2': 2, 'pp': 1}
+  S: degrees in the constants {}
+  Cb: degrees in the constants {'b20': 1, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 3, 'pp': 2, 'I4': 1}
+  Xi-hat: degrees in the constants {'b20': 2, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 4, 'pp': 2, 'I4': 1}
+  Cb depends on c21, c03 only through c21 - c03: True
+  Xi-hat depends on c21, c03 only through c21 - c03: True
+  parity of T2expr under the reflection: even
+  parity of KPP under the reflection: even
+  parity of S under the reflection: even
+  parity of Cb under the reflection: even
+  parity of C3hat under the reflection: even
+  parity of Xi under the reflection: even
+  parity of Xi-hat under the reflection: even
+saved; done 0.5s

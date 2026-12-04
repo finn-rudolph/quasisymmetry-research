@@ -1,0 +1,4 @@
+N_0: 415 terms with pressure, 147 on the vacuum slice (ratio 2.8)
+N_2: 3843 terms with pressure, 977 on the vacuum slice (ratio 3.9)
+X Xi-hat (full): 9943 terms with pressure, 4054 on the vacuum slice (ratio 2.5)
+X(P3) on Fix is zero (parity): True
