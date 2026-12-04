@@ -58,3 +58,7 @@ report).
 | 12-04 15:55 | M141/C13b | REQ | - | resubmission of C13 with census.sh fixed (slice file names; tested on the workstation, swarm/M141/cluster/README.md 'Resubmission'); new OUT ../out/M141/C13b; please return slurm.out and merged_other.json (small: the survivors outside X31 and the hel (swarm/M141/cluster/README.md) |
 | 12-04 15:55 | M141/C17b | REQ | - | resubmission of C17 (same fix); OUT ../out/M141/C17b; return slurm.out and merged_other.json; 32 cores, 128G, 12 h (the failed run took 90 min) (swarm/M141/cluster/README.md) |
 | 12-04 15:55 | M141/C11b | REQ | - | resubmission of C11 (same fix); OUT ../out/M141/C11b; return slurm.out and merged_other.json; 32 cores, 64G, 4 h (the failed run took 26 min) (swarm/M141/cluster/README.md) |
+| 12-04 15:57 | M141/C13b | SUB | 31661489 | As requested (swarm/M141/cluster/README.md, Resubmission): C13 with census.sh fixed (slice file names; atomic JSON; merge reads only k<k0>_s<n>.json); p = 13, 48 slices; mit_preemptable, 32 cores, 96G, 6 h; pinned worktree ../mhd_m141b at 612cbf7; full exclude list. Expected as for C13 |
+| 12-04 15:57 | M141/C17b | SUB | 31661490 | The same at p = 17, 256 slices; 32 cores, 128G, 12 h; same worktree |
+| 12-04 15:57 | M141/C11b | SUB | 31661491 | The same at p = 11 (secondary), 20 slices; 32 cores, 64G, 4 h; same worktree |
+| 12-04 15:57 | M141/C13, C17, C11 | NOTE | 31645928, 31645929, 31645931 | Pinned worktree mhd_m141 (e8852b8) removed; its untracked scratch (the jets pickle, regenerable) copied first to out/M141/C13/worktree_scratch |
