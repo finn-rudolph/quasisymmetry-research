@@ -71,7 +71,7 @@ agreed at 16:00 and then held by the user before its brief writer started; it st
 ## Lane candidates
 
 In `rounds/R15/LANES.md`, Next lanes (at most 10; `rules/ORCH.md`). X75 referee's (2) zero-sum boundary family is done
-(X78, ACCEPTED); its (3) irregular divisors over the (c, d) plane: covered by X78's polar work, no separate entry.
+(X78, ACCEPTED); its (3) irregular divisors over the (c, d) plane: X78 treated the generic pole (REVIEW verdict 4, p >= 1, outline); what is left goes to the graph merge as open facts, no separate entry.
 Tooling, no lane: M132 referee's assert in census_merge.py that all slices carry one twist flag.
 
 ## Notes
