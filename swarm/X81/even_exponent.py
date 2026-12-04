@@ -4,15 +4,19 @@ from fractions import Fraction as Q
 from reflected_jordan import Local,Poly,mon,setup,aux,compose,inverse_radius,integrate
 from pure_resultant import norm
 
-def build(n,p,fixed=None,verify=True):
+def build(n,p,fixed=None,verify=True,asymmetric=False):
     fixed=fixed or {}
-    names=[k for k in ('h','s','ell','g','v','x') if k not in fixed]
+    keys=('h','s','ell','g','j','x') if asymmetric else ('h','s','ell','g','v','x')
+    names=[k for k in keys if k not in fixed]
     raw,gens=setup(names,p);rr=dict(zip(names,gens));rr.update((k,raw(q)) for k,q in fixed.items())
     Local.modulus=None;Local.cast_base=staticmethod(raw)
     Local.units=[(names.index(k),rr[k]) for k in ('g','v','x') if k in names]
     cast=Local.cast;Poly.scalar=staticmethod(cast);Poly.degree=n
-    H2,S1,ell,g,v,X=[cast(rr[k]) for k in ('h','s','ell','g','v','x')]
-    rho=1/X;mu=rho-1;K=mu/v;L_over_w=K/g
+    H2,S1,ell,g,X=[cast(rr[k]) for k in ('h','s','ell','g','x')]
+    rho=1/X;mu=rho-1
+    v=mu/g if asymmetric else cast(rr['v'])
+    K=g if asymmetric else mu/v
+    L_over_w=K/g
     M=(v+ell-1)*X
     W=mon(ell/2,2)+mon(cast(1)/2,0,2);w2=Poly(W)
     ar=mon(X)+mon(1,1);ai=mon(K*M,0,1)
@@ -38,7 +42,7 @@ def build(n,p,fixed=None,verify=True):
         def at(f,y):return f.get((j-y,y),cast(0))
         top=Poly()
         for (a,b),c in im.items():
-            assert b%2==1
+            assert asymmetric or b%2==1
             top+=mon(-c/(4*(a+1)*(b+1)),a+1,b+1)
         wh=mon(-cast(m-1)/8,m-2,2)
         def diff(f):return (f.dx().dx()-f.dy().dy())*2
@@ -49,6 +53,15 @@ def build(n,p,fixed=None,verify=True):
         gs=(lap(top)-Ri*q+compose(S,W)*(1+sq)+compose(V,W)*(R*R-1-sq)).hom(j)
         pc=mon(2,1) if m%2 else mon(1)
         for _ in range(j//2):pc*=w2
+        if asymmetric:
+            wo=mon(-L_over_w/4,m-1,1)
+            go=lap(wo)
+            co=diff(wo)+mon((m-1)*j,m-3,1)
+            J=cast(rr['j']) if m==3 else -at(gs,1)/at(go,1)
+            top+=wo*J
+            zr+=mon(J,m-1)
+            gs+=go*J
+            re+=co*J
         if m==3:
             H=H2
             f=(at(re-2*gs,0)+H*at(rh-2*gh,0))/(2*at(pc,0))
@@ -61,7 +74,7 @@ def build(n,p,fixed=None,verify=True):
         top+=wh*H;zi+=mon(H,m-1);gs+=gh*H+pc*f;re+=rh*H
         (V if m%2 else S)[j//2]=f
         top+=mon(-at(gs,0)/(m*(m-1)),m);re+=mon(-2*at(gs,0),j);gs+=mon(-at(gs,0),j)
-        if m%2==0:
+        if m%2==0 or asymmetric:
             top+=mon(-at(gs,j)/(m*(m-1)),0,m);re+=mon(2*at(gs,j),0,j);gs+=mon(-at(gs,j),0,j)
         W+=top
         if verify:

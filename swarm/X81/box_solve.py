@@ -51,14 +51,28 @@ def optimizer(fs,idx,units,controls):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--n',type=int,default=8);ap.add_argument('--prime',type=int,default=40009)
     ap.add_argument('--fixed',default='');ap.add_argument('--opt',action='store_true')
+    ap.add_argument('--pure',choices=['diag','shear']);ap.add_argument('--ell',type=Q)
     ap.add_argument('--map',default='');ap.add_argument('--weight',type=int,default=4)
     ap.add_argument('--run',action='store_true');ap.add_argument('--exact',action='store_true')
     ap.add_argument('--threads',type=int,default=4);ap.add_argument('--timeout',type=int,default=40);ap.add_argument('--memory',type=float,default=1.4)
     a=ap.parse_args()
     fixed={k:Q(v) for k,v in (z.split('=') for z in a.fixed.split(',') if z)}
-    names,rows,fields=build(a.n,a.prime,fixed,verify=False)
-    fs=[f for _,_,_,f in rows];ctx=fs[0].context();idx={k:i for i,k in enumerate(names)}
-    units=[k for k in ['ell','g','v','x'] if k in idx];controls=[k for k in ['h','s'] if k in idx]
+    if a.pure:
+        from even_exp_pure import build as pure_build
+        from pure_resultant import clean
+        assert not fixed
+        names,rows,extra=pure_build(a.n,a.prime,a.pure=='diag',a.ell)
+        ctx=rows[0][-1].context()
+        ds=dict(zip(names,ctx.gens()))
+        pressure=ds['v']
+        unit=[ds['g'],ds['x'],ds['x']-1,pressure]+([ds['ell']] if 'ell' in ds else [])+extra
+        fs=[clean(f,unit,a.prime) for _,_,_,f in rows]
+    else:
+        assert a.ell is None
+        names,rows,fields=build(a.n,a.prime,fixed,verify=False)
+        fs=[f for _,_,_,f in rows];pressure=fields[-1][0].f;extra=[]
+    ctx=fs[0].context();idx={k:i for i,k in enumerate(names)}
+    units=[k for k in ['ell','g','v','x'] if k in idx];controls=[k for k in names if k not in units]
     U=[idx[k] for k in units];C=[idx[k] for k in controls]
     if a.opt:
         cost,M=optimizer(fs,idx,units,controls)
@@ -78,13 +92,15 @@ def main():
         mat[:,U]=u
         return ctx.from_dict({tuple(map(int,e)):v for e,v in zip(mat,cs)})
     pol=[convert(f) for f in fs]
-    guard=convert(fields[-1][0].f)
+    guard=convert(pressure) if not a.pure else ctx.constant(1)
+    for z in extra:guard*=convert(z)
     for i in U:guard*=ctx.gen(i)
     if 'x' in idx:guard*=convert(ctx.gen(idx['x'])-1)
     elif fixed.get('x')==1:raise ValueError('zero frequency')
     print('degrees',[int(f.total_degree()) for f in pol],'guard',int(guard.total_degree()),flush=True)
     scratch=HERE/'scratch';scratch.mkdir(exist_ok=True)
-    inp=scratch/f'evenexp_{a.n}_{a.prime}_{a.fixed}_{a.weight}.in'
+    label='evenexp' if not a.pure else 'evenexp_'+a.pure+'_'+str(a.ell).replace('/','over')
+    inp=scratch/f'{label}_{a.n}_{a.prime}_{a.fixed}_{a.weight}.in'
     msolve.write_input(inp,pol,a.prime,variables=names,guards=[guard],guard_weight=a.weight)
     print(inp.name,'sha256',sha256(inp.read_bytes()).hexdigest(),flush=True)
     if a.run:
