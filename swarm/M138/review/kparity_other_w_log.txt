@@ -1,0 +1,6 @@
+w=1,1,1,1,1: (1) generators with an odd kappa power after homogenisation: 52
+w=1,1,1,1,1:     rank of the parity relations 7 of 9 variables; Z/2 gradings: dimension 2; basis (odd variables): [['s1v', 'ni2', 'ni3', 't', 'u', 'v'], ['nr2', 'nr3', 'k']]
+w=2,2,2,2,2: (1) generators with an odd kappa power after homogenisation: 52
+w=2,2,2,2,2:     rank of the parity relations 7 of 9 variables; Z/2 gradings: dimension 2; basis (odd variables): [['s1v', 'ni2', 'ni3', 't', 'u', 'v'], ['s1v', 'ni2', 'ni3', 'k']]
+w=5,3,7,5,9: (1) generators with an odd kappa power after homogenisation: 52
+w=5,3,7,5,9:     rank of the parity relations 7 of 9 variables; Z/2 gradings: dimension 2; basis (odd variables): [['s1v', 'ni2', 'ni3', 't', 'u', 'v'], ['nr2', 'nr3', 'k']]

@@ -1,0 +1,5 @@
+input ref_W2.5.m3.1.7.4_p65519: 52 polys, degrees {12: 1, 13: 2, 15: 3, 16: 6, 17: 1, 18: 2, 19: 1, 20: 2, 21: 4, 22: 5, 23: 5, 24: 1, 25: 3, 26: 4, 28: 6, 31: 4, 34: 2}, sha256 9c8aa401504c8bddbc69f05d041a070502bc881890a17e10ad7086c9fbd1af38
+BASIS (g2, 5188 elements, eliminating 5); input sha256 9c8aa401504c8bdd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 157.3 s; peak 2.90 GB
+RESULT ref_W2.5.m3.1.7.4_p65519: 23 basis elements, degrees {37: 21, 38: 1, 40: 1}; PURE DEGREE 37
+[175 s] done
+EXIT 0

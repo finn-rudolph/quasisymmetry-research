@@ -1,0 +1,30 @@
+S/core_h0_65521.pkl: p 65521, 70 generators, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'], params ['t', 'u'], weights [3, 5, 2, 4, 6, 8, 10, 12, 3, 5, 7, 9, 11, 13, 1, 1]
+(1) generators with an odd kappa power after homogenisation: 0
+    rank of the parity relations 15 of 17 variables; Z/2 gradings: dimension 2; basis (odd variables): [['s1v', 's2v', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'], ['k']]
+    lowest weighted-degree part purely in the parameters: 3 of 70; highest: 0 of 70
+(3) D 26 even block: columns 69384, rows 78127
+(3) D 27 even block: columns 89957, rows 109517
+(3) D 28 even block: columns 116029, rows 152096
+(3) D 29 even block: columns 148900, rows 209545
+(3) D 30 even block: columns 190189, rows 286350
+(3) D 31 even block: columns 241805, rows 388502
+(3) D 32 even block: columns 306109, rows 523326
+(3) D 33 even block: columns 385882, rows 700367
+(3) D 34 even block: columns 484513, rows 931311
+(3) D 35 even block: columns 606000, rows 1231131
+(3) D 36 even block: columns 755171, rows 1618076
+S/core_h0_65519.pkl: p 65519, 70 generators, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'], params ['t', 'u'], weights [3, 5, 2, 4, 6, 8, 10, 12, 3, 5, 7, 9, 11, 13, 1, 1]
+(1) generators with an odd kappa power after homogenisation: 0
+    rank of the parity relations 15 of 17 variables; Z/2 gradings: dimension 2; basis (odd variables): [['s1v', 's2v', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'], ['k']]
+    lowest weighted-degree part purely in the parameters: 3 of 70; highest: 0 of 70
+(3) D 26 even block: columns 69384, rows 78112
+(3) D 27 even block: columns 89957, rows 109492
+(3) D 28 even block: columns 116029, rows 152058
+(3) D 29 even block: columns 148900, rows 209485
+(3) D 30 even block: columns 190189, rows 286261
+(3) D 31 even block: columns 241805, rows 388369
+(3) D 32 even block: columns 306109, rows 523134
+(3) D 33 even block: columns 385882, rows 700089
+(3) D 34 even block: columns 484513, rows 930920
+(3) D 35 even block: columns 606000, rows 1230581
+(3) D 36 even block: columns 755171, rows 1617316

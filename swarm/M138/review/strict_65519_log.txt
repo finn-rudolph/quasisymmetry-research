@@ -1,0 +1,8 @@
+line 1:0:-6, p 65519: 52 polys; divided by x^e, e = [2, 2, 2, 3, 1, 1, 2, 3, 4, 3, 1, 4, 4, 3, 1, 3, 3, 4, 4, 1, 2, 7, 4, 3, 6, 3, 4, 7, 7, 5, 4, 3, 7, 7, 6, 4, 4, 4, 4, 6, 1, 2, 8, 7, 5, 4, 4, 7, 6, 6, 8, 6] (sum 212)
+BASIS (g2, 3782 elements, eliminating 5); input sha256 8cf5de1203681336; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 42.7 s; peak 1.47 GB
+RESULT ref_strict_1.0.m6_p65519: elimination ideal has 0 basis elements (zero ideal)
+[55 s] done
+line 3:5:7, p 65519: 52 polys; divided by x^e, e = [2, 2, 2, 3, 1, 1, 2, 3, 3, 3, 1, 4, 4, 3, 1, 3, 3, 3, 4, 1, 2, 5, 4, 3, 5, 3, 4, 6, 5, 5, 4, 3, 6, 5, 5, 4, 4, 4, 3, 4, 1, 2, 7, 6, 5, 4, 4, 6, 5, 5, 7, 5] (sum 190)
+BASIS (g2, 1911 elements, eliminating 5); input sha256 248455d1121c2b31; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.6 s; peak 1.23 GB
+RESULT ref_strict_3.5.7_p65519: elimination ideal has 10 basis elements: 1*x^27*k^4+59607*x^25*k^6+8762*x^23*k^8+62678*x^21*k^10+8646*x^19*k^12+55820*x^1; 1*x^29*k^2+33458*x^25*k^6+57963*x^23*k^8+65166*x^21*k^10+52634*x^19*k^12+26138*x; 1*x^31+32541*x^25*k^6+17935*x^23*k^8+14926*x^21*k^10+13280*x^19*k^12+24231*x^17*; 1*x^14*k^18; 1*x^16*k^16; 1*x^18*k^14; 1*x^20*k^12; 1*x^22*k^10; 1*x^24*k^8; 1*x^26*k^6
+[8 s] done

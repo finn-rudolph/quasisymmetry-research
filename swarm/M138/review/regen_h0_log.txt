@@ -1,0 +1,9 @@
+f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d  swarm/X45/scratch/raw_L11_0ss.json
+WROTE S/core_h0_65521.pkl
+corehash S/core_h0_65521.pkl 624af22e218fd1aa0a62e1c543cf937b17131f7fe6cc9341a0d714ea07511459 (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'])
+WROTE S/core_h0_65519.pkl
+corehash S/core_h0_65519.pkl c163e88ce65130e17238857539332d9175647cc7d989f3a8f87197371c97d15d (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'])
+exact core: max coefficient bits per polynomial [15, 12, 15, 15, 25, 20, 26, 26, 15, 12, 30, 39, 26, 39, 29, 21, 29, 42, 38, 28, 12, 38, 39, 22, 44, 21, 52, 39, 52, 43, 31, 30, 42, 52, 41, 26, 24, 53,
+CHECK against S/core_h0_65521.pkl: 70 and 70 polynomials; equal mod 65521 up to scalars: True
+core60q: 19.59 s, 971568 KB
+exact core reduced mod 65519 equals core60 at 65519 up to scalars: False (70, 70 polys)

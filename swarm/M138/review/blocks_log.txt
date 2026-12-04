@@ -1,0 +1,10 @@
+weights [3, 2, 4, 3, 5, 1, 1, 1, 1]; grading used (odd variables): ['k']
+D 36: block 0: columns 760872, rows 558806, min(r,c) x c x 4 B = 1.70 TB | block 1: columns 638458, rows 423432, min(r,c) x c x 4 B = 1.08 TB
+weights [5, 3, 7, 5, 9, 1, 1, 1, 1]; grading used (odd variables): ['nr2', 'nr3', 'k']
+D 53: block 0: columns 1302670, rows 969328, min(r,c) x c x 4 B = 5.05 TB | block 1: columns 1295568, rows 963197, min(r,c) x c x 4 B = 4.99 TB
+weights [4, 3, 5, 4, 6, 1, 1, 1, 1]; grading used (odd variables): ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'k']
+D 49: block 0: columns 1761557, rows 988945, min(r,c) x c x 4 B = 6.97 TB | block 1: columns 1761541, rows 988836, min(r,c) x c x 4 B = 6.97 TB
+weights [2, 2, 2, 2, 2, 1, 1, 1, 1]; grading used (odd variables): ['s1v', 'ni2', 'ni3', 'k']
+D 34: block 0: columns 2993265, rows 1232003, min(r,c) x c x 4 B = 14.75 TB | block 1: columns 2991450, rows 1226017, min(r,c) x c x 4 B = 14.67 TB
+weights [1, 1, 1, 1, 1, 1, 1, 1, 1]; grading used (odd variables): ['nr2', 'nr3', 'k']
+D 29: block 0: columns 19325736, rows 2620126, min(r,c) x c x 4 B = 202.54 TB | block 1: columns 19282284, rows 2584309, min(r,c) x c x 4 B = 199.33 TB

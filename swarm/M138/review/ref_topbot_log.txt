@@ -1,0 +1,9 @@
+g0 top 15: 991 terms, 41 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 10, 0, 3) | bot 7: 11 terms, 6 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 2, 0, 3)
+g1 top 15: 991 terms, 41 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 10, 0, 3) | bot 7: 11 terms, 6 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 2, 0, 3)
+g2 top 15: 991 terms, 41 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 10, 0, 3) | bot 7: 11 terms, 6 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 2, 0, 3)
+g3 top 20: 3712 terms, 77 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 14, 0, 4) | bot 8: 9 terms, 6 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 1, 1, 4)
+g4 top 16: 1646 terms, 51 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 11, 0, 3) | bot 6: 9 terms, 6 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 1, 0, 3)
+g5 top 12: 483 terms, 32 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 8, 0, 2) | bot 6: 11 terms, 6 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 2, 0, 2)
+g51 top 28: 16703 terms, 143 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 21, 0, 5) | bot 10: 9 terms, 6 pure-parameter; mixed e.g. (0, 1, 0, 0, 0, 1, 2, 5)
+generators with a pure-parameter term in the top part: 52 of 52; in the bottom part: 52 of 52
+names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'v']
