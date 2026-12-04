@@ -53,3 +53,15 @@ Reproduce with
     SW_MEM_GB=2 swarm/sw run X81 swarm/X81/sphere_exact.py 13
 
 The exact output is sphere_exact.txt. sphere_obstruction.py independently evaluates the quadratic terms in cylindrical coordinates using the brief's linear assembly (sphere_40031.txt and sphere_40039.txt); the projective surviving set again has one point. Those two modular calculations do not supply the rational proof. This eliminates first-order pressure onset at this seed. By itself it leaves open pressure onset at higher contact with the current-carrying family.
+
+## The same current family passes through the P2 mode at k²=1
+
+The apparent singularity of D and delta at k=1 is removable in the physical mode. Near k=1 put A=D F, taking A(1)=1. Then
+
+    F=(1-k²)A/(1-3k²),       W=-2k A H/(1-3k²)+C,
+    P=r A cH,                 r A'=(1+5k²)A/(1-3k²),
+    r C'=2k A,                r k'=k(k²-1)(11k²-1)/(1+k²).
+
+Everything here is regular near k=1. At k=1 take A=r^(-3), C=-2r^(-3)/3. The mode is (P,Q,W)=(r^(-2)cH,0,r^(-3)(1/3-c²)). This is precisely the elementary quadrupole in X17/rotation_spectrum.md, up to scale. Vary k(1); the linear pitch variation now equals a nonzero multiple of r^10, and delta U is nonzero. Thus the assertion of infinitesimal ED rigidity at k²=1 in the brief, if read for all modes, is false. Its finite kernel test selected a representative on a multidimensional mode space. Meridional reflection gives the negative-pitch counterpart.
+
+In fact the interval 1/sqrt(11)<k<1 is a single orbit of the autonomous pitch ODE under translations of log r. Its velocity is negative, with simple zeros at both endpoints. Separation of variables makes the travel time infinite at each simple zero, so the pitch tends to 1 as r tends to zero and to 1/sqrt(11) as r tends to infinity. The F equation is regular where 1-3k²=0, so that intermediate value causes no physical obstruction. The two vacuum resonance pairs are limiting homogeneous directions of this one current-carrying solution up to scale, flux offset and mode normalization.
