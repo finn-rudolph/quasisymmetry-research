@@ -4,7 +4,7 @@ Last updated 2026-12-03 21:22 by the orchestrator (swarm/ORCH/open_round.sh)
 
 Last merge commit: `39d65259d17c1dfd6bf0e2d2eaaeb958926a07e9` (2026-12-03 21:22, "[ORCH] round 15 closed: graph merge of 9 reviews (M120, M132, M136, M137, X75, X76, X77, X78, X79); KNOWN_THEOREMS rewri...").
 
-Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user: not yet set. The strategy agent's assessment is in `rounds/R16/STRATEGY.md` (Fable, the user's prompt); no new lanes on 3 Dec (the user), planning on 4 Dec.
+Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec): the first wave of `rounds/R16/STRATEGY.md` (Sec. 6): the area condition by two independent lanes (M139 Fable xhigh, X80 Astra max; different inputs and angles), signed identities on the axis (M140, Opus xhigh), Q6's direction-field system (X81, Astra xhigh). Brief writers from 07:5x.
 
 ## Open items carried over
 

@@ -22,7 +22,7 @@ Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
-- **Memory shares:** none (9 GB free); no agent running.
+- **Memory shares:** three brief writers, 3 GB each = 9 GB.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -60,12 +60,17 @@ Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.
 
 - D5 (held; decide after M138's go/no-go).
 
-## 3 Dec evening (the user): no new lanes today; we start again on 4 Dec
+## Round 16, first wave (agreed 4 Dec 07:5x)
 
-M138 ENDED 22:4x and refereed (REVIEW committed): dense route NO-GO ACCEPTED (D_P >= 37 exact mod p, two engines);
-proposed texts for 0ff527cf, 7be14893, d8c90967 at the next merge. HPROBESEQ stays on the cluster as a late result (late referee). Tomorrow: plan R16 with the user from
-`rounds/R16/STRATEGY.md`; my proposal was P1 as two lanes (Fable, Astra), P3 (T) (Astra; first a referee-style read of
-X78's C7/C8), P4 Q6 (candidate 3).
+Brief writers running (Opus): M139 + X80 (one writer, cores 0-7), M140 (8-11), X81 (12-15). Then the lanes, after I
+read the briefs and show them to the user:
+- M139: P1 a, the area condition, independent, Fable xhigh; KNOWN_THEOREMS + X77's result and table; angle: the
+  strategy's first step (Gauss and Ricci on whole tori); cores 0-3, 2 GB, 4 h.
+- X80: P1 b, the same, independent, Astra max (ultra); KNOWN_THEOREMS only; no angle; cores 4-7, 2 GB, 4 h.
+- M140: P2, signed identities on the axis, repository, Opus xhigh; cores 8-11, 3 GB, 4 h.
+- X81: P4, Q6's direction-field system, repository, Astra xhigh; cores 12-15, 2 GB, 4 h.
+Late referees pending: M136 S1R3 (65537 still running; 65521 OOM), M132 C61t (r0 done; r32, r96 running), M138's
+HPROBESEQ (D_H >= 34; addendum).
 
 ## Strategy for round 16 (done 3 Dec 22:2x)
 
