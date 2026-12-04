@@ -23,10 +23,10 @@ artefacts (about 200 non-Killing survivors of all orders <= 30 per (b20, b02) sl
 
 ## C13: p = 13 (primary)
 
-Smoke test on the workstation: p = 7 slices (same code) reproduce the Killing control exactly and agree with the
-Hurwitz path (asserts). Cost estimate (measured at p = 7, 11): stage 1 about 2.5e5 grid points/s/core; grid 8.4e9;
-Hurwitz about 2e3 points/s/core on about 4e7 non-Killing stage-1 survivors. So about 9 + 6 = 15 core-hours, 48
-processes of 20-30 min. About 1 GB per process.
+Smoke test on the workstation: p = 7, 11 of 49 slices and one k0-slice (`--k0 3`): the Killing control exact in every
+slice (87,808 Killing points expected and found), the two code paths agree (asserts), the merge runs (`lane/merge.py`).
+Cost (measured at p = 7, 11): stage 1 about 2.5e5 grid points/s/core, Hurwitz about 1.4e3 points/s/core. p = 13: grid
+8.4e9, 48 slices (12 k0 x 4 B-ranges) of about 25 min each; about 1.5 GB per process.
 
 ```bash
 mkdir -p ../out/M141/C13 && sbatch -p mit_preemptable -c 32 --mem=96G -t 06:00:00 -J M141c13 -o ../out/M141/C13/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 13 4 ../out/M141/C13 32 40'
@@ -34,9 +34,8 @@ mkdir -p ../out/M141/C13 && sbatch -p mit_preemptable -c 32 --mem=96G -t 06:00:0
 
 ## C17: p = 17 (primary, larger)
 
-Grid 9.9e10 (12x C13 per k0 slice), about 180 core-hours: 16 k0 x 16 B-ranges = 256 processes of about 40 min,
-2 GB each. Two jobs of 32 cores, each taking every other k0 is not possible with the script as written; one job of
-32 cores for about 6-8 h:
+Grid 9.9e10: 256 slices (16 k0 x 16 B-ranges) of about 45 min each, about 2.5 GB per process; about 6 h on 32
+cores.
 
 ```bash
 mkdir -p ../out/M141/C17 && sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M141c17 -o ../out/M141/C17/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 17 16 ../out/M141/C17 32 40'
@@ -58,5 +57,6 @@ finished slices are skipped).
   the direct enumeration of X31's F_p-points printed by the merge) and the reductions of P* on the vacuum slice
   I2 = pp = I4 = 0 where F_p-rational, and nothing else (random survivors: about 1/p per remaining condition,
   so a handful at most). Any survivor of class `notX31` that is not on the vacuum slice is a NEW candidate: the lane
-  or a referee classifies it (Jacobian rank, lift, level 5).
+  or a referee classifies it (Jacobian rank, lift, level 5). Survivors of class `kappa-const` are non-Killing
+  germs with a helical axis (the pressure analogue of P*); off the vacuum slice they are new and go to level 5.
 - C11: expected a positive-dimensional set of `notX31` survivors (characteristic-11 artefacts), like p = 7.
