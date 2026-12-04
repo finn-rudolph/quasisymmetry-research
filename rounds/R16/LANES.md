@@ -10,8 +10,8 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user: not yet
 
 - M138: ended by the user's decision (3 Dec 22:3x) with a short final turn (no CERTH, as the R16 strategy recommends);
   then its referee. HPROBESEQ (31528139, 1000G, 48 h) stays on the cluster and gets a late referee.
-- Late cluster results, each refereed before a merge uses it: M136's ST2 at 65537 (31468436; ST2 at 65521 OOM, no
-  answer) and S1R3 at both primes (31469747, 31469748): an addendum to `swarm/M136/REVIEW.md`; M132's C61t reruns
+- Late cluster results, each refereed before a merge uses it: M136's ST2 (no answer at both primes, OOM at 398 GB; nothing to
+  referee) and S1R3 at both primes (31469747, 31469748): an addendum to `swarm/M136/REVIEW.md`; M132's C61t reruns
   (31463544, 31467305, 31467306) with C53t (done, 2 survivors as expected): one late referee, rerunning
   `swarm/M132/review/addendum3/survivors_indep.py` and applying M136's W filter.
 - The R16 strategy agent (not a lane; Fable xhigh, cores 8-11) is writing `rounds/R16/STRATEGY.md`.
