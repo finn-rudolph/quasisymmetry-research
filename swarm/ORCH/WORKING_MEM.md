@@ -26,7 +26,9 @@ request, S4 by hand, X72's write-up, P6's map.
 ## Now (4 Dec)
 
 - **M140 RUNNING** since 4 Dec 08:35 (Opus, cores 8-11, 3 GB, 4 h; brief: the strategy's LP test is vacuous, replaced by Z_J).
-- **X81 RUNNING** since 4 Dec 08:40 (Astra xhigh, cores 12-15, 2 GB, 4 h; lead: X19's k^2 = 1/11 profile directions).
+- **X81 RUNNING** since 4 Dec 08:39 (Astra xhigh, cores 12-15, 2 GB, 4 h). Turn 1 ended at 09:34 (result_1.md:
+  straight-isotropic subfamily regular; k^2 = 1/11 gives one spherical current family, no elliptic axis; URGENT: the
+  brief's k^2 = 1 rigidity is mode-dependent). Resumed 09:35 for the remaining 3 h on part 1 (unrestricted class T).
 - **M139, X80 RUNNING** since 4 Dec 08:43 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
   holonomy allowed, so A is the analytic all-level form of (R5)'s conclusion; in R^3 it is (N) with W != 0).
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
