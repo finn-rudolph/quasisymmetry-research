@@ -44,3 +44,6 @@ report).
 | 12-04 13:58 | M141/C13 | REQ | - | pressure census p=13 at all symmetric constants (first prime that can decide: char-p saturation makes p=7, 11 undecidable); 48 slices, ~1 h (swarm/M141/cluster/README.md) |
 | 12-04 13:59 | M141/C17 | REQ | - | pressure census p=17 at all symmetric constants (second prime, with margin); 256 slices, ~6 h on 32 cores (swarm/M141/cluster/README.md) |
 | 12-04 13:59 | M141/C11 | REQ | - | pressure census p=11 (secondary: documents the char-p artefact below the threshold); 20 slices (swarm/M141/cluster/README.md) |
+| 12-04 14:01 | M141/C13 | SUB | 31645928 | As requested (swarm/M141/cluster/README.md): symmetric pressure census at p = 13, all nine symmetric constants, levels <= 4 with N_6, N_8 and Hurwitz follow-up to order 40; 48 slices; mit_preemptable, 32 cores, 96G, 6 h; pinned worktree ../mhd_m141 at e8852b8; full exclude list. Expected: only Killing points (positive control in every slice), X31's points, P* reductions on the vacuum slice; any other non-Killing survivor is a new candidate |
+| 12-04 14:01 | M141/C17 | SUB | 31645929 | The same at p = 17 (second prime, with margin): 256 slices; 32 cores, 128G, 12 h; same worktree |
+| 12-04 14:01 | M141/C11 | SUB | 31645931 | The same at p = 11 (secondary: the characteristic-p artefact below the threshold p >= 13); 32 cores, 64G, 4 h; same worktree |
