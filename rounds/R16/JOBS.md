@@ -43,3 +43,4 @@ report).
 | 12-04 12:45 | X81/ESN1, X81/ESN2 | NOTE | 31628339, 31628341 | Pinned worktree mhd_x81_esn removed after both OUT rows; its job files copied first to out/X81/ESN1/worktree_scratch and out/X81/ESN2/worktree_scratch |
 | 12-04 13:58 | M141/C13 | REQ | - | pressure census p=13 at all symmetric constants (first prime that can decide: char-p saturation makes p=7, 11 undecidable); 48 slices, ~1 h (swarm/M141/cluster/README.md) |
 | 12-04 13:59 | M141/C17 | REQ | - | pressure census p=17 at all symmetric constants (second prime, with margin); 256 slices, ~6 h on 32 cores (swarm/M141/cluster/README.md) |
+| 12-04 13:59 | M141/C11 | REQ | - | pressure census p=11 (secondary: documents the char-p artefact below the threshold); 20 slices (swarm/M141/cluster/README.md) |
