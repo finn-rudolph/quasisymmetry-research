@@ -57,3 +57,4 @@ report).
 | 12-04 15:49 | X81/HSH1, X81/HSH2 | NOTE | 31619338, 31619348 | Pinned worktree mhd_x81_hsh removed after both OUT rows; its job files copied first to out/X81/HSH1/worktree_scratch and out/X81/HSH2/worktree_scratch |
 | 12-04 15:55 | M141/C13b | REQ | - | resubmission of C13 with census.sh fixed (slice file names; tested on the workstation, swarm/M141/cluster/README.md 'Resubmission'); new OUT ../out/M141/C13b; please return slurm.out and merged_other.json (small: the survivors outside X31 and the hel (swarm/M141/cluster/README.md) |
 | 12-04 15:55 | M141/C17b | REQ | - | resubmission of C17 (same fix); OUT ../out/M141/C17b; return slurm.out and merged_other.json; 32 cores, 128G, 12 h (the failed run took 90 min) (swarm/M141/cluster/README.md) |
+| 12-04 15:55 | M141/C11b | REQ | - | resubmission of C11 (same fix); OUT ../out/M141/C11b; return slurm.out and merged_other.json; 32 cores, 64G, 4 h (the failed run took 26 min) (swarm/M141/cluster/README.md) |
