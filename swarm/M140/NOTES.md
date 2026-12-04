@@ -1,4 +1,4 @@
-STATUS 10:25 | now: complex symmetric probes (seeds 11 at J = 6, 12 at J = 4, 13 at J = 3); census script for complex Z_4^sigma points ready | since last: complex symmetric seed 11: 31 complex Z_4^sigma points, none reaches Z_5^sigma (floors 1e-5 .. 5e-5); complex generic Z'_J seed 2: Z'_3 2/16, Z'_4 none; sixth real Z_4^sigma point refined (D^2 k = +2.1339); Z_3 census: 15 real points, none in Z_4 | next: census, result.md item 7, final sync
+STATUS 10:37 | now: complex symmetric seed 13 (J = 4); then final census and result.md | since last: seed 12: 26 complex Z_4^sigma points, none reaches Z_5^sigma (floors 7.4e-6 ..); census of seeds 11 + real: 36 distinct Z_4^sigma points up to conjugation, ninth equation scaled >= 1.6e-5 at each; J = 6 small floors (3.8e-9, 8e-8) only where |Da| -> 0 (pole of M: gradient scaling artefact) | next: finish by ~11:10
 # M140 notes
 
 ## Engine (08:50)
@@ -155,3 +155,14 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
   |Da| = 0.113, order-5 scaled -6.0e-3.
 - `lane/sym4c_census.py`: all Z_4^sigma points found (complex runs + real), conjugates merged, ninth equation scaled
   by its gradient at each. On the six real ones: 1.6e-5, 2.6e-5, 1.3e-4, 1.1e-3, 6.5e-3, 1.0e-2.
+
+## 10:37
+- Seed 12 (`lane/runs/zsymc_seed12.txt`): 120, 111, 85, 26 at J = 1..4; J = 5: 0 / 26 (floors 7.4e-6 .. 1.7e-4);
+  J = 6 from the 8 best: smallest 8.0e-8 at |Da| = 3.4e-3, D^2 k ~ 1e-3.
+- Seed 11 J = 6: smallest 3.8e-9 at |Da| = 1.3e-4. Both are runs toward Da = 0, where det A0 = 0 and M has a pole:
+  the rows' gradients blow up, so the gradient-scaled residual (a distance estimate) goes to 0 without a zero. An
+  artefact of the scaling, outside the guarded chart; not a Z_6^sigma point.
+- Census (`lane/sym4c_census.py`, partial `lane/runs/sym4c_census_partial.txt`): seed 11 + real: 37 finds, 36
+  distinct up to conjugation; only one coincidence, so the complete Z_4^sigma is much larger. Ninth equation scaled
+  >= 1.58e-5 at all (smallest at the two real points with large constants).
+- Workstation memory was short at 10:30 (sw refused to start, < 1 GB available; not my processes, mine ~100 MB each).

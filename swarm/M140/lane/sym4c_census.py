@@ -41,3 +41,5 @@ for i in np.argsort(e9):
         e9[i], np.abs(F5[i, :8] / rn[i, :8]).max(), sv[i], abs(out['Da'][i]), abs(out['detA0'][i]),
         np.round(2 * out['k'][i, 2], 4), real[i]))
 print('min over points of the scaled order-5 equation: %.2e' % e9.min())
+print('min |Da| %.2e, min |det A0| %.2e, min sv of scaled order<=4 Jacobian %.1e' % (
+    np.abs(out['Da']).min(), np.abs(out['detA0']).min(), sv.min()))

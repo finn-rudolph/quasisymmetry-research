@@ -10,14 +10,14 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
 
 1. **(SI_w) has nothing below order 5, and from order 5 on it is an emptiness statement in which the sign plays
    no role.** D^2 k takes both signs on real non-Killing points of Z_3 (generic stratum) and of Z_4 (symmetric
-   stratum):
+   stratum); D^2 k != 0 makes k nonconstant along the orbit, so these points are off the Killing locus:
    - Z_3: a real point with D^2 k in [-17.288889038014204427, -17.288889038014204183] is **certified by an interval
-     Krawczyk test** (50 digits, box radius 1e-18, contraction 0.10; exact, internally checked); a second real point with
-     D^2 k in [+1.3880608204433282, +1.3880608204433284] **is certified the same way** (contraction 0.018); six more
-     float points of both signs.
+     Krawczyk test** (50 digits, box radius 1e-18, contraction 0.10; exact, internally checked); a second real
+     point with D^2 k in [+1.3880608204433282, +1.3880608204433284] **is certified the same way** (contraction
+     0.018); 13 more float points of both signs (6 non-symmetric, 7 symmetric).
    - Z_4: six distinct real points on the symmetric stratum (40 digits, residual <= 1e-25, isolated in the full
-     Z_4), D^2 k = +4.54265, +23.97342, +1.17766, -0.270575, -2.645831, +2.133886; two of them **certified** (Krawczyk on the
-     square 8 x 8 symmetric system; the other nine equations of Z_4 vanish identically on the symmetric stratum and
+     Z_4), D^2 k = +4.54265, +23.97342, +1.17766, -0.270575, -2.645831, +2.133886; two of them **certified**
+     (Krawczyk on the square 8 x 8 symmetric system; the other nine equations of Z_4 vanish identically on the symmetric stratum and
      are enclosed as exactly 0): D^2 k in [4.54264919852295429, 4.54264919852295459] and
      [-2.6458308714648330, -2.6458308714648329]. Exact (interval), internally checked.
    - Z_5: expected empty in both strata (generic 13 - 20, symmetric 8 - 9); no real point found (least-squares
@@ -79,12 +79,14 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
    sign on each arc; three arcs run to large constants, one runs into the symmetric stratum. Numerical.
 4. **Symmetric stratum** (`lane/zsym.py`; `lane/runs/zsym_seed2.txt`, `zsym_seed3.txt`): J = 1, 2, 3 both signs
    (155/45, 101/56, 75/46 of 200 starts). Real Z_4^sigma (`lane/collect_sym4.py`, `lane/runs/sym4_all.json`,
-   refined in `lane/runs/sym4_all_refine.txt`, `sym4_all_mp.json`): five distinct points from zsym and z4_ls, D^2 k = +4.542649198523,
+   refined in `lane/runs/sym4_all_refine.txt`, `sym4_all_mp.json`): five distinct points from zsym and z4_ls,
+   D^2 k = +4.542649198523,
    +23.973417227722, +1.177663979067, -0.270574848122, -2.645830871465 (h_F = -0.0867, -0.188, -1.031, -1.288,
    -0.372; |Da| = 0.20, 0.52, 2.99, 2.84, 0.36); scaled residual <= 1e-25; regular (smallest singular value of the
    scaled 8 x 8 Jacobian 7e-4, 3e-5, 6e-5, 2e-6, 6e-4); the first is isolated in the full 17-equation Z_4 (rank 14,
    `lane/sym_isolated.py`). Numerical (to 1e-20); points 0 and 4 exact (interval, `lane/krawczyk_sym.py`,
-   `lane/runs/krawczyk_sym4_0.txt`, `krawczyk_sym4_4.txt`, contractions 0.0024, 0.015). A sixth point came from the real Z'_4 probe (`lane/runs/sym4_new_refine.txt`): D^2 k = +2.133885790153,
+   `lane/runs/krawczyk_sym4_0.txt`, `krawczyk_sym4_4.txt`, contractions 0.0024, 0.015). A sixth point came from the real Z'_4 probe
+   (`lane/runs/sym4_new_refine.txt`): D^2 k = +2.133885790153,
    h_F = -0.451244, |Da| = 0.113, numerical (to 1e-18). Order-5 equation (scaled by its gradient) at the six
    points: 1.4e-3, 9.8e-3, -2.6e-5, -1.6e-5, 1.9e-4, -6.0e-3; none zero.
 5. **No real non-symmetric point of Z_4 or Z'_4 found.** `lane/z4_generic.py`: along 400 points of the traced Z_3
@@ -94,7 +96,20 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
    others floor at 1e-4; Z'_5: none (floors 4e-5 .. 3e-4). Heuristic (Newton probes).
 6. **No real point of Z_5^sigma or Z_6^sigma** (`lane/sym5_from4.py`, `lane/runs/sym5_from4.txt`): least squares
    from the five Z_4^sigma points, 200 iterations: floors 1e-5 .. 1e-2; one start runs to h_F -> 0^-. Heuristic.
-7. **Complex probes for exceptional constants** (`lane/zc.py`, `lane/zsymc.py`): COMPLEX
+7. **Complex probes for exceptional constants; complex Z_4^sigma** (heuristic: Newton finds what it finds).
+   - Generic complex Z'_J (`lane/zc.py`; `lane/runs/zc_seed1.txt`, `zc_seed2.txt`; 96 random complex starts, constants
+     free): Z'_3 reached by 3 + 2 starts, Z'_4 by none (floors 5e-5 .. 2e-4), Z'_5 none. No excess point off the
+     symmetric stratum.
+   - Complex symmetric stratum (`lane/zsymc.py`; `lane/runs/zsymc_seed11.txt`, `zsymc_seed12.txt`,
+     `zsymc_seed13.txt`; 120 starts each): Z_4^sigma reached by 31, 26, SEED13J4 starts (none real); Z_5^sigma by
+     none (least squares from all of them: floors 7.4e-6 .. 1.7e-4 SEED13J5). At J = 6 one seed-11 iterate reaches
+     3.8e-9, but with |Da| = 1.3e-4 and D^2 k ~ 0: it runs to the guard Da = 0, outside the chart.
+   - Census (`lane/sym4c_census.py`, `lane/runs/sym4c_census.txt`): CENSUSN distinct points of Z_4^sigma up to
+     complex conjugation (6 real), almost all found once, so the complete set is much larger (hundreds is plausible).
+     At each, the ninth (order-5) equation scaled by its gradient norm is >= CENSUSMIN (the smallest values, 1.6e-5
+     and 2.6e-5, at the two real points with large constants); |Da| >= CENSUSDA, |det A0| >= CENSUSDET. So no
+     point of Z_5^sigma among them: evidence for the symmetric part of (E_5) (heuristic; the enumeration is far
+     from complete).
 8. **D^2 k at a critical point** (`lane/check_d2k.py`, 1e-14 against the engine): see Structure.
 
 ## What this says about the structure (graded)
@@ -116,9 +131,9 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
 
 ## What failed, with exact scope
 
-- **(SI_w) at orders <= 4 fails.** Order <= 3 on the generic stratum (certified point with D^2 k < 0 and a 40-digit
-  point with D^2 k > 0, both regular points of a real curve of Z_3) and on the symmetric stratum; order 4 on the
-  symmetric stratum (five real points, both signs). Scope: real elliptic guarded chart (h_F < 0, Da != 0), w_0 = 6
+- **(SI_w) at orders <= 4 fails.** Order <= 3 on the generic stratum (two certified points, D^2 k < 0 and > 0,
+  regular points of real curves of Z_3) and on the symmetric stratum; order 4 on the symmetric stratum (six real
+  points, both signs, one of each sign certified). Scope: real elliptic guarded chart (h_F < 0, Da != 0), w_0 = 6
   (any w_0 > 0 by dilation, w_0 < 0 by reflection), Q != 0, K != 0, constants free. What may still work: order 5,
   where it is the emptiness of real Z_5 off Killing (expected; then the sign is vacuous).
 - **The brief's count "Z_J expected empty for J >= 4 except the Killing locus"** is wrong (symmetric stratum).
@@ -143,9 +158,11 @@ constants.
 - **Symmetric stratum first.** Z_4^sigma is finite (8 equations, 8 unknowns, constants free) and has real points;
   Z_5^sigma empty is equivalent to "the ninth equation vanishes at no point of Z_4^sigma". Enumerating Z_4^sigma
   completely (monodromy, or a modular solve of an 8 x 8 system with the constants free) and evaluating one more
-  equation at each point would decide the symmetric part of (E_5) and of (D_5). The modular route meets M136's wall;
-  a numerical monodromy enumeration with this engine is feasible but uncertified.
+  equation at each point would decide the symmetric part of (E_5) and of (D_5). The modular route meets M136's wall.
+  HomotopyContinuation.jl (on the workstation) needs the equations as a straight-line program: tracing this engine
+  with a recording scalar type (as `lane/krawczyk.py` does with interval duals) and emitting Julia would supply it;
+  the number of complex points may be large (Newton found CENSUSN distinct ones with no sign of saturation).
 - **More probes for exceptional constants:** a few hundred more complex starts of `lane/zc.py` (cheap; the yield at
   J = 3 is about 10 %). A real or complex zero of Z'_5 would locate exceptional constants.
-- **Certify the other points** with `lane/krawczyk.py` (5 min each); a second engine for the rows (X73's referee
+- **Certify the other points** with `lane/krawczyk.py`, `lane/krawczyk_sym.py` (4-5 min each); a second engine for the rows (X73's referee
   engine `swarm/X73/review/indep_engine.py`) would make the Z_3 and Z_4 points independent of the export.
