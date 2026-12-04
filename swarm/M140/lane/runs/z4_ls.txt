@@ -4,3 +4,16 @@ starts 80
   it 40 active 72 converged 8 min res 3.17e-15
   it 60 active 69 converged 11 min res 1.97e-15
   it 80 active 67 converged 13 min res 1.97e-15
+  it 100 active 67 converged 13 min res 1.97e-15
+  it 120 active 67 converged 13 min res 1.97e-15
+  it 140 active 66 converged 14 min res 1.97e-15
+res 1.97e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 4.52e-20
+res 3.17e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 4.82e-20
+res 3.86e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 7.90e-21
+res 4.75e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 3.10e-20
+res 6.04e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 4.74e-21
+res 6.07e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 2.94e-20
+res 6.33e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 3.31e-20
+res 6.83e-15 D2k +1.178e+00 |Da| 2.99e+00 hF -1.0307 |z| 13.1 sym 3.96e-21
+res 8.54e-15 D2k -2.706e-01 |Da| 2.84e+00 hF -1.2881 |z| 23.4 sym 5.69e-21
+res 1.58e-14 D2k -2.646e+00 |Da| 3.59e-01 hF -0.3719 |z| 6.8 sym 5.07e-19

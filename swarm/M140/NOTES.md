@@ -1,4 +1,4 @@
-STATUS 09:37 | now: generic real Z_4 least squares finishing, real Z'_J probe, complex symmetric probe (Z_5^sigma, Z_6^sigma over C) | since last: seed 5: 13 more Z_3 points (non-symmetric D^2 k +4.55 +6.28 -2.11 -12.97 -10.07 -10.75); 200-start symmetric run: Z_4^sigma real points D^2 k = +4.5426 (again) and +23.973, none negative so far; Z_5^sigma none | next: are converged generic Z_4 points symmetric? signs on Z_4^sigma; result.md
+STATUS 09:52 | now: 40-digit refinement of 5 distinct real Z_4^sigma points; interval Krawczyk certificate for a Z_3 point; real Z'_J and complex symmetric probes | since last: generic Z_4 least squares (80 starts from Z_3 arcs): 14 converged, ALL symmetric (Z_4^sigma), with D^2 k = -0.2706, -2.646, +1.178: Z_4^sigma has both signs -> (SI_w) has nothing below order 5, where the pointwise set is expected empty | next: confirm signs at 40 digits; result.md
 # M140 notes
 
 ## Engine (08:50)
@@ -94,3 +94,16 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
   All real Z_4^sigma points found so far have D^2 k > 0 (2 distinct). Too few to suggest a sign.
 - `lane/zsymc.py`: complex symmetric probe (holomorphic forms of the parity-split equations; checked at the real
   point: first 8 equations 1e-13, order-5 one 1.73 unscaled).
+
+## 09:50: Z_4^sigma has both signs
+- `lane/z4_ls.py` (`lane/runs/z4_ls.txt`, `z4_ls.json`): Gauss-Newton with backtracking on the full real Z_4
+  (17 equations) from 80 points of the traced Z_3 arcs: 14 converge (scaled residual <= 2e-14), all on the
+  symmetric stratum (antisymmetric coordinates ~1e-20); no non-symmetric real point of Z_4. D^2 k at them:
+  -0.2706 (several starts), +1.178, -2.646. With the zsym runs: 5 distinct real Z_4^sigma points
+  (`lane/collect_sym4.py`, `lane/runs/sym4_all.json`), D^2 k of both signs. So (SI_w) fails at order 4 on the
+  symmetric stratum as well, and the first order where it could hold is 5, where Z_5 is expected empty in both
+  strata (generic 13 - 20, symmetric 8 - 9): there (SI_w) is the emptiness statement (D_5)/(E_5) and the sign
+  plays no role. Refinement in 40 digits running (`lane/runs/sym4_all_refine.txt`).
+- `lane/krawczyk.py`: interval (mpmath iv, 50 digits) Krawczyk test for Z_3 points, forward-mode interval duals
+  through the same engine (textual substitution); F(centre) enclosed in 15 s (|F| <= 6.7e-27); the dual pass over
+  the box is running.

@@ -36,7 +36,31 @@ quotient, Phi = (w_0, Xi_4, M, L) the level-5 first integrals, constants free. Z
 
 ## Results with evidence levels
 
-RESULTS_LIST
+1. **Engine** (`lane/series_engine.py`; mpmath copy `lane/series_mp.py`). Batched complex series evaluation of
+   Phi and D^j Phi along X from the accepted inputs (X64's r4_exact.json [6ef55225], X73's res_L45.json
+   [c0286807]) with X73's definitions of M and L [d5aef20e]. Controls (`lane/test_engine.py`): level-4 rows vanish
+   at s^0 with h_FFF = Xi_4; all seven level-5 rows vanish at s^0 at (M, L) to 1e-15 relative (X73's compatibility
+   lemma); U(1) invariance 1e-15; Xi_4, M, L real on real data; X75's decomposition (mixed parts of D^j M vanish)
+   holds at every solution found (1e-11 .. 1e-13). About 15 ms per point at J = 3 in float, 2-4 s in 40 digits.
+   Internally checked.
+2. **Z_3 has real non-Killing points with D^2 k of both signs** (generic stratum). Seed 1 (`lane/runs/zj_seed1.json`,
+   `lane/runs/refine_seed1_J3.txt`, `lane/runs/zj_seed1_mp_J3.json`): D^2 k = -17.2888890380142 and
+   +1.38806082044333 at 40 digits (scaled residual 1e-27, Jacobian rank 13, sigma_min 1e-4 and 5e-5). Seed 5
+   (`lane/runs/zj_seed5.txt`, float, residual <= 2e-13): six more non-symmetric points, D^2 k = +4.555, +6.278,
+   -2.109, -12.970, -10.070, -10.754. Numerical (two points to 1e-20, the others float64), internally checked.
+3. **Arcs of Z_3** (`lane/trace.py`, `lane/runs/trace_seed1_*.txt`): continuation 200 steps each way keeps the
+   sign of D^2 k on each arc; three arcs run to large constants, one runs into the symmetric stratum. Numerical.
+4. **Symmetric stratum** (`lane/zsym.py`; `lane/runs/zsym_seed2.txt`, `zsym_seed3.txt`): both signs at J = 1, 2, 3
+   (155/45, 101/56, 75/46 of 200 starts); real points of Z_4^sigma: D^2 k = +4.54264919852295 (40 digits, residual
+   1e-25, isolated: full 17 x 14 Jacobian of rank 14, `lane/sym_isolated.py`; order-5 equation 1.35e-3 scaled, so
+   not in Z_5) and +23.9734 (float); none with D^2 k < 0 found; no real point of Z_5^sigma from either run. SYMC
+5. **Generic Z_4** (`lane/z4_generic.py`, `lane/z4_ls.py`): Z4LS
+6. **Real Z'_J** (no condition on k; `lane/zjp.py`): ZJP
+7. **Complex Z'_J** (`lane/zc.py`, `lane/runs/zc_seed1.txt`): Z'_3 reached from 3 of 32 starts; least squares for
+   Z'_4 and Z'_5 from them: no zero (floors 8e-5 .. 4e-4). Too few starts to weigh.
+8. **Formula** (`lane/check_d2k.py`): D^2 k at Dk = 0 in level-2 terms (below), 1e-14 against the engine.
+9. **Dimension reformulation** (NOTES.md, "Dimension reformulation" and "Uniform statements"): argument, internally
+   checked; counts heuristic.
 
 ## What this says about the structure (graded)
 
