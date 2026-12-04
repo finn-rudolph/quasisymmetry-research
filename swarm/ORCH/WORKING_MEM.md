@@ -60,6 +60,13 @@ Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.
 
 - D5 (held; decide after M138's go/no-go).
 
+## 3 Dec evening (the user): no new lanes today; we start again on 4 Dec
+
+The user agreed to end M138 now: final turn sent 22:3x (result.md, no new jobs, no CERTH); then its referee (Opus,
+cores 4-7). HPROBESEQ stays on the cluster as a late result (late referee). Tomorrow: plan R16 with the user from
+`rounds/R16/STRATEGY.md`; my proposal was P1 as two lanes (Fable, Astra), P3 (T) (Astra; first a referee-style read of
+X78's C7/C8), P4 Q6 (candidate 3).
+
 ## Strategy for round 16 (done 3 Dec 22:2x)
 
 `rounds/R16/STRATEGY.md` (Fable, not refereed; its own ideas are labelled heuristic). Proposals P1-P6 and verdicts on
