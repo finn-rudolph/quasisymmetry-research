@@ -119,8 +119,12 @@ C = chain(C3h, NMAX - 2, 'C') if NMAX >= 2 else {0: fix(C3h)}
 out = {'names': names, 'N': {k: {m: (int(c.p), int(c.q)) for m, c in v.to_dict().items()} for k, v in N.items()},
        'C': {k: {m: (int(c.p), int(c.q)) for m, c in v.to_dict().items()} for k, v in C.items()}}
 (HERE / 'scratch').mkdir(exist_ok=True)
-with open(HERE / 'scratch' / ('jets_M%d.pkl' % M), 'wb') as fh:
+import os  # noqa: E402
+tgt = HERE / 'scratch' / ('jets_M%d.pkl' % M)
+tmp = tgt.with_suffix('.tmp%d' % os.getpid())
+with open(tmp, 'wb') as fh:
     pickle.dump(out, fh)
+os.replace(tmp, tgt)          # atomic: concurrent jobs never read a partial file
 
 LAM = ['c30', 'c12', 'j2', 'I4']
 for lab, dct in (('N', N), ('C', C)):
