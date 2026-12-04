@@ -16,7 +16,10 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
      D^2 k in [+1.3880608204433282, +1.3880608204433284] **is certified the same way** (contraction 0.018); six more
      float points of both signs.
    - Z_4: five distinct real points on the symmetric stratum (40 digits, residual <= 1e-25, isolated in the full
-     Z_4), D^2 k = +4.54265, +23.97342, +1.17766, -0.270575, -2.645831.
+     Z_4), D^2 k = +4.54265, +23.97342, +1.17766, -0.270575, -2.645831; two of them **certified** (Krawczyk on the
+     square 8 x 8 symmetric system; the other nine equations of Z_4 vanish identically on the symmetric stratum and
+     are enclosed as exactly 0): D^2 k in [4.54264919852295429, 4.54264919852295459] and
+     [-2.6458308714648330, -2.6458308714648329]. Exact (interval), internally checked.
    - Z_5: expected empty in both strata (generic 13 - 20, symmetric 8 - 9); no real point found (least-squares
      floors >= 1e-5 from all Z_4 points and from staged searches).
    So the weak form is the pointwise statement "Z_5 has no real point off the Killing locus": (R5) at critical
@@ -30,6 +33,11 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
    - (D'_J) dim Z'_J <= 1 implies (T) [a6f912ca] at all constants (a closure lies in Z'_J);
    - (E_J) Z'_J empty implies (R5) on the chart and (SI) with V = 0 (the tower-order-(J-1) level-5 ideal is the unit
      ideal on the guarded chart), at all constants.
+   Scope of (D_J) => (N): only the critical point p is used (the closure of the analytic arc through p is the
+   closure of the whole orbit), so the axis needs Q, W, K != 0 and Da != 0 at one critical point of kappa, not along
+   the whole axis; the maximum of kappa always has K != 0. A non-Killing arc near p has nonconstant k ([90f798f4]
+   and M126 Cor. 3.1: a closed elliptic axis is never Killing). This is wider than any orbit-integral identity,
+   which needs Q != 0 on the whole axis.
    An exceptional constant point carrying a closure would appear as a positive-dimensional piece of Z_J or Z'_J,
    which is exactly the uniformity (T) lacks (its Missing (1)). Expected: (D_4), (D'_4) (generic margins 3, 3;
    symmetric margins 0, 1) and (E_5) (generic -6, symmetric -1); (E_4) is false (the real Z_4^sigma points lie in Z'_4).
@@ -72,7 +80,8 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
    +23.973417227722, +1.177663979067, -0.270574848122, -2.645830871465 (h_F = -0.0867, -0.188, -1.031, -1.288,
    -0.372; |Da| = 0.20, 0.52, 2.99, 2.84, 0.36); scaled residual <= 1e-25; regular (smallest singular value of the
    scaled 8 x 8 Jacobian 7e-4, 3e-5, 6e-5, 2e-6, 6e-4); the first is isolated in the full 17-equation Z_4 (rank 14,
-   `lane/sym_isolated.py`). Numerical (to 1e-20). A sixth point (h_F = -0.451) came from the Z'_J probe.
+   `lane/sym_isolated.py`). Numerical (to 1e-20); points 0 and 4 exact (interval, `lane/krawczyk_sym.py`,
+   `lane/runs/krawczyk_sym4_0.txt`, `krawczyk_sym4_4.txt`, contractions 0.0024, 0.015). A sixth point (h_F = -0.451) came from the Z'_J probe.
 5. **No real non-symmetric point of Z_4 or Z'_4 found.** `lane/z4_generic.py`: along 400 points of the traced Z_3
    arcs the four order-4 functions never vanish together (largest scaled one >= 1.9e-2). `lane/z4_ls.py`: least
    squares on the full Z_4 from 80 arc points: 14 converge, all on the symmetric stratum. `lane/zjp.py 64 7 5`
@@ -109,9 +118,9 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
   where it is the emptiness of real Z_5 off Killing (expected; then the sign is vacuous).
 - **The brief's count "Z_J expected empty for J >= 4 except the Killing locus"** is wrong (symmetric stratum).
 - **(SI) with a searched shape: not attempted**, for the reason in point 4; nothing is claimed about specific shapes.
-- **Not covered by any statement here:** W = 0 on the axis ((AX0) [67940337]); axes on which Q vanishes somewhere
-  (X and the chart are singular there); closed orbits all of whose critical points of k have Da = 0 (the closure
-  argument needs one guarded critical point; the rows themselves would be needed there); pressure; h_F >= 0.
+- **Not covered by any statement here:** closed axes at every critical point of kappa of which Q = 0, W = 0 or
+  Da = 0 (the closure argument needs one critical point in the guarded chart; at Da = 0 the level-5 rows themselves
+  would be needed; W = 0 is (AX0) [67940337]); pressure; h_F >= 0 (not needed for (N)).
 
 ## Unfinished runs; cluster
 

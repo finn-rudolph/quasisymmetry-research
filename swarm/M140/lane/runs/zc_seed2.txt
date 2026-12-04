@@ -1,0 +1,2 @@
+=== complex Z'_1: converged 51 / 64 (181 s); scaled residual quantiles (finite): 3.43e-16 2.09e-15 3.47e-14
+=== complex Z'_2: converged 16 / 51 (374 s); scaled residual quantiles (finite): 1.46e-15 1.50e-14 2.96e-04

@@ -1,4 +1,4 @@
-STATUS 09:58 | now: complex probes (generic Z'_J seed 2, symmetric seeds 11, 12); result.md drafted | since last: BOTH Z_3 points certified by Krawczyk (D^2 k in [-17.28888903801420443, -17.28888903801420418] and [1.38806082044332821, 1.38806082044332837]); real Z_5^sigma, Z_6^sigma from the Z_4^sigma points: no zero (floors 1e-5 .. 1e-2) | next: complex results into result.md, final sync
+STATUS 10:07 | now: complex probes (generic Z'_J seed 2, symmetric seeds 11, 12); 40-digit refinement of a sixth Z_4^sigma point | since last: two Z_4^sigma points certified by Krawczyk on the square symmetric system, D^2 k in [4.542649198522954294, 4.542649198522954581] and [-2.6458308714648330, -2.6458308714648329]: both signs at order 4 now exact | next: complex results into result.md; final sync
 # M140 notes
 
 ## Engine (08:50)
@@ -132,3 +132,14 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
   drifts to h_F -> 0^- (log(-h_F) = -12).
 - `lane/zjp.py 64 7 5` finished: Z'_4 one zero (symmetric, h_F = -0.451, a sixth Z_4^sigma point), others floor
   1e-4; Z'_5 none (floors 3.6e-5 .. 3.4e-4).
+
+## 10:06: symmetric certificates
+- `lane/krawczyk_sym.py`: Krawczyk on the square 8 x 8 real symmetric system of Z_4^sigma (zsym's equations, J = 4),
+  embedded in zj's coordinates with the antisymmetric ones exactly 0; the nine remaining equations of Z_4 (Dk, odd
+  orders' Xi, Re MA, L, even orders' Im MA) enclosed as exactly [0, 0] at the centre (they vanish identically on the
+  stratum). Point 4 (`lane/runs/krawczyk_sym4_4.txt`): cond 1e5, contraction 0.015, D^2 k in
+  [-2.645830871464833031, -2.645830871464832929]. Point 0 (`krawczyk_sym4_0.txt`): cond 1.5e4, contraction 0.0024,
+  D^2 k in [4.542649198522954294, 4.542649198522954581]. Exact (interval), internally checked.
+- D^2 k != 0 at all these points, so k is not constant along the orbit: they are off the Killing locus.
+- Sixth real Z_4^sigma point (from the real Z'_4 probe, h_F = -0.451) collected (`lane/collect_sym4.py` now also reads
+  zjp runs; `lane/runs/sym4_new.json`); 40-digit refinement running (`lane/runs/sym4_new_refine.txt`).
