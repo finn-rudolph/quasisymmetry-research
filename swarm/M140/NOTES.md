@@ -1,4 +1,4 @@
-STATUS 09:19 | now: symmetric Z_4 sampling (200 starts), real Z'_J probe (64 starts), generic real Z_4 least squares, more real Z_3 points | since last: complex Z'_J probe seed 1: Z'_4, Z'_5 no zero from 3 starts (floors 8e-5); uniform reformulation hierarchy (E_5) => (D'_4) => ... written | next: D^2 k signs on real Z_4^sigma, result.md
+STATUS 09:37 | now: generic real Z_4 least squares finishing, real Z'_J probe, complex symmetric probe (Z_5^sigma, Z_6^sigma over C) | since last: seed 5: 13 more Z_3 points (non-symmetric D^2 k +4.55 +6.28 -2.11 -12.97 -10.07 -10.75); 200-start symmetric run: Z_4^sigma real points D^2 k = +4.5426 (again) and +23.973, none negative so far; Z_5^sigma none | next: are converged generic Z_4 points symmetric? signs on Z_4^sigma; result.md
 # M140 notes
 
 ## Engine (08:50)
@@ -27,7 +27,8 @@ STATUS 09:19 | now: symmetric Z_4 sampling (200 starts), real Z'_J probe (64 sta
   decomposition confirmed numerically), scaled residual 6e-15, 1e-15. Numerical (float64), internally checked.
 - D^2 k formula checked (`lane/check_d2k.py`, 1e-14): at Dk = 0, D^2 k / k = 2h_F - a^2 - b^2 - 4(b-a)(c-d)
   - 4(c-d)^2 - 2(cu + dv); on real data with a = alpha + i beta, Dk = 0 gives alpha = 2 Re c and
-  D^2 k / k = 2h_F - 8(Re c)^2 + 2(beta - 4 Im c)^2 - 4 Re(c u). u is the only state variable not fixed by
+  D^2 k / k = 2h_F + 2 beta^2 - 16 beta Im c - 8 (Re c)^2 + 16 (Im c)^2 - 4 Re(c u) (corrected 09:20;
+  checked against the engine at the symmetric Z_4 point: 0.717 k = 4.5426). u is the only state variable not fixed by
   level 2; the level-5 conditions do not force a sign on Re(c u) through order 3.
 
 ## 08:55-09:00
@@ -83,3 +84,13 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
   identity must separate them from real recurrent ones.
 - Complex probe seed 1 (`lane/zc.py 32 1 5`, `lane/runs/zc_seed1.txt`): Z'_1 22/32, Z'_2 10/22, Z'_3 3/10 points;
   Z'_4 and Z'_5 least squares from those 3: no zero (Z'_5 floors 8e-5 .. 4e-4). Too few to mean much.
+
+## 09:35
+- `lane/runs/zj_seed5.txt` (128 starts): J = 1 126/128, J = 2 77/126 (+35 -42), J = 3 13/77: non-symmetric D^2 k
+  +4.555, +6.278, -2.109, -12.970, -10.070, -10.754; symmetric +6.91, +10.06, +5.79, +12.29, -1.64, -0.85, -0.61.
+  So both signs on many generic Z_3 points (8 in all), not only on the two first ones.
+- `lane/runs/zsym_seed3.txt` (200 starts): J = 1..3 both signs (155/45, 101/56, 75/46); J = 4: 2 of 121: D^2 k =
+  +4.54265 (the seed-2 point again) and +23.9734 (k = 8.86, hF = -0.188, lGG = -48.9); J = 5: none.
+  All real Z_4^sigma points found so far have D^2 k > 0 (2 distinct). Too few to suggest a sign.
+- `lane/zsymc.py`: complex symmetric probe (holomorphic forms of the parity-split equations; checked at the real
+  point: first 8 equations 1e-13, order-5 one 1.73 unscaled).

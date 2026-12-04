@@ -40,11 +40,40 @@ RESULTS_LIST
 
 ## What this says about the structure (graded)
 
-STRUCTURE
+- **Where a sign could come from, and why it does not.** At Dk = 0, level 2 alone gives (checked against the engine,
+  1e-14; `lane/check_d2k.py`)
+  D^2 k / k = 2h_F - a^2 - b^2 - 4(b - a)(c - d) - 4(c - d)^2 - 2(c u + d v),
+  on real data (a = alpha + i beta, alpha = 2 Re c at Dk = 0)
+  D^2 k / k = 2h_F + 2 beta^2 - 16 beta Im c - 8 (Re c)^2 + 16 (Im c)^2 - 4 Re(c u),
+  and on the symmetric stratum (c = i beta_Q, c u = rho) 2h_F + 2 beta^2 - 16 beta beta_Q + 16 beta_Q^2 - 4 rho.
+  u = Q'/Q is the only coordinate level 2 leaves free, and level 5 constrains it only through G (base degree >= 14).
+  Through order 3 the constraints leave both signs. Heuristic: wherever Z_J is positive-dimensional nothing forces
+  a sign; at J = 4 the question becomes a finite set (symmetric points), at J >= 5 it is expected vacuous.
+- **The obstruction to a closed orbit is dimensional, not a sign.** Reality and closedness give one critical point;
+  the transcendental closure (dim >= 2) turns it into a curve of critical points inside Z_inf. So the natural
+  uniform target is a dimension bound with the constants free; it sees exceptional constants because they are
+  unknowns. This is the uniformity that (T) lacks [a6f912ca, Missing (1)].
+- **The symmetric stratum is the bottleneck of every count.** Fix x {omega_G = l_FG = 0} has margin 0 at J = 4
+  (for Z_4 and for Z'_4), and Z_4^sigma has real points; it fails at J = 5 (one extra equation, 8 unknowns): the
+  same place as M136's open S_1 rung of (R5_sigma) [e4580e3d], here with the constants free.
+- **(SI) is (E_J) plus a reality correction.** Positivity in (SI) is needed only at constants that carry complex
+  non-Killing level-5 orbits; the brief writer's remark (V = 0 as a Nullstellensatz certificate at generic constants)
+  extends to all constants iff Z'_J is empty for some J, expected first at J = 5.
 
 ## What failed, with exact scope
 
-FAILED
+- **(SI_w) through order 3: fails** (numerical). Generic stratum: two regular real points of Z_3 with D^2 k of both
+  signs (40 digits), the arcs through them traced 200 steps each way keep their signs; symmetric stratum: both signs
+  at J = 1, 2, 3 (hundreds of points). Scope: real elliptic guarded chart (h_F < 0, Da != 0), w_0 = 6 (any w_0 > 0
+  by dilation; w_0 < 0 by reflection), Q != 0, K != 0. What may still work: order 4, where the real points are the
+  finite set Z_4^sigma (plus generic points, none found); order 5, expected vacuous.
+- **The brief's count "Z_J expected empty for J >= 4 except the Killing locus" is wrong**: Z_4^sigma has real
+  points (one refined to 1e-25), isolated in the full Z_4 (17 x 14 Jacobian of full rank, `lane/sym_isolated.py`).
+- **(SI) with a searched shape: not attempted.** Reason above (no local test; any certificate is at least as hard as
+  (E_J)); nothing is claimed about specific shapes, degrees or tower orders.
+- **Not covered by any statement here:** W = 0 on the axis ((AX0) [67940337]); axes on which Q vanishes somewhere
+  (the chart and X are singular there); closed orbits all of whose critical points of k have Da = 0 (the closure
+  argument needs one guarded critical point; the rows themselves would be needed there); pressure.
 
 ## Unfinished runs; cluster
 
@@ -55,4 +84,15 @@ constants).
 
 ## Ideas not pursued, next steps
 
-NEXT
+- **Uniform targets for a lane with structure (not computation):** (E_5) (Z'_5 empty, constants free) gives (R5)
+  on the chart, (T) and (SI) with V = 0 at all constants; (D'_4) gives (T); (D_4) gives (N) on the chart. All are
+  eliminations in 14 unknowns; none is a cluster job as it stands. Level 6 makes the counts much better: with the
+  eight level-6 first-derivative equations (X78, [051b4d93]) per order, the constants-free count of
+  {D Phi_5 = D Phi_6 = 0 to order J} is 14 - 8J, negative at J = 2; the symmetric stratum needs its own count.
+  A lane could set up the level-6 constants-free count first (symmetric stratum included) before any run.
+- **Symmetric stratum, 8 unknowns:** Z_5^sigma empty (9 equations in 8 unknowns, constants free) is the cheapest
+  piece of (E_5) and of (D_4); it is M136's S_1 problem with all orders of Phi at once. A modular run would meet
+  M136's wall; numerically it can be probed further with this engine (`lane/zsym.py`).
+- **More probes for exceptional constants:** the complex Newton probe (`lane/zc.py`) is cheap but its yield at
+  J = 3 is about 10 %; a few hundred starts across cores (an hour) would make the "no excess component found" negative
+  more meaningful. A real or complex zero of Z'_5 would locate exceptional constants.

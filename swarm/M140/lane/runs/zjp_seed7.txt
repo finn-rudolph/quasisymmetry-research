@@ -1,0 +1,2 @@
+=== real Z'_1: converged 59 / 64 (145 s); residual quantiles 1.34e-16 5.54e-16 5.75e-15
+=== real Z'_2: converged 44 / 59 (317 s); residual quantiles 7.55e-16 1.71e-15 4.68e-14

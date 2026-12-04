@@ -1,3 +1,6 @@
 starts 80
   it 0 active 80 converged 0 min res 3.27e-03
   it 20 active 80 converged 0 min res 2.93e-04
+  it 40 active 72 converged 8 min res 3.17e-15
+  it 60 active 69 converged 11 min res 1.97e-15
+  it 80 active 67 converged 13 min res 1.97e-15
