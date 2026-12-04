@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-28 20:37 by M118 (Claude Opus 5.5)
+# Last updated 2026-12-03 21:15 by the orchestrator (Claude Opus 5.5)
 # Open round R<n> (orchestrator only; why: rules/ORCH.md, A round's life; commands: swarm/ORCH/HOWTO.md, Rounds).
 # It commits nothing.
 #
 #   swarm/ORCH/open_round.sh [--dry-run] [--no-jobs] [--root <dir>] <n> [<last merge commit>]
 #
-# 1. Creates rounds/R<n>/ from rounds/template/.
+# 1. Creates rounds/R<n>/ from rounds/template/. A rounds/R<n>/ that exists already is used if it holds no LANES.md or
+#    JOBS.md (a file put there before the opening, e.g. the strategy agent's STRATEGY.md): its files are kept, the
+#    template adds only what is missing.
 # 2. Its LANES.md: the template with the round number, the date and the next free IDs filled in; at the top, the last
 #    merge commit (default HEAD); the rows of the current round's lanes (rounds/CURRENT) that have not ended or been
 #    dropped (the rows `swarm/sw status --tsv <LANES.md>` lists) and the items of its "Next lanes" section.
@@ -47,7 +49,12 @@ RD=$BASE/rounds NEW=R$N
 CUR=$(cat "$RD/CURRENT" 2>/dev/null) || die "no $RD/CURRENT"
 CL=$RD/$CUR/LANES.md CJ=$RD/$CUR/JOBS.md
 for f in "$CL" "$CJ" "$RD/template/LANES.md" "$RD/template/JOBS.md"; do [ -f "$f" ] || die "no $f"; done
-[ ! -e "$RD/$NEW" ] || die "$RD/$NEW exists"
+PRE=""   # rounds/R<n>/ made before the opening (the user, 3 Dec: R16 held the strategy agent's file): kept, not refused
+if [ -e "$RD/$NEW" ]; then
+  [ -d "$RD/$NEW" ] || die "$RD/$NEW exists and is not a directory"
+  for f in LANES.md JOBS.md; do [ ! -e "$RD/$NEW/$f" ] || die "$RD/$NEW/$f exists: $NEW is open already"; done
+  PRE=$(cd "$RD/$NEW" && find . -mindepth 1 -maxdepth 1 -printf '%f ' | sort); PRE=${PRE% }; PRE=${PRE:-(empty)}
+fi
 PREV=${CUR#R}
 [[ $PREV =~ ^[0-9]+$ ]] || PREV=$((N - 1))
 [ "$N" -eq $((PREV + 1)) ] || warn "the current round is $CUR; opening $NEW"
@@ -184,14 +191,22 @@ WS=$(cd "$BASE/swarm/.state" 2>/dev/null && ls watch_*.txt 2>/dev/null | tr '\n'
 rel() { printf '%s' "${1#"$BASE"/}"; }
 if [ "$DRY" = 1 ]; then
   echo "open_round.sh $N, DRY RUN (nothing is written):"
-  echo "- would create $(rel "$RD/$NEW")/ from $(rel "$RD/template")/ (LANES.md and JOBS.md as below${OTHER:+; copied as they are: $OTHER})"
+  if [ -n "$PRE" ]; then
+    echo "- would fill the existing $(rel "$RD/$NEW")/ (kept: $PRE) from $(rel "$RD/template")/ (LANES.md and JOBS.md as below${OTHER:+; copied where missing: $OTHER})"
+  else
+    echo "- would create $(rel "$RD/$NEW")/ from $(rel "$RD/template")/ (LANES.md and JOBS.md as below${OTHER:+; copied as they are: $OTHER})"
+  fi
 else
-  mkdir "$RD/$NEW" || die "cannot create $RD/$NEW"
-  cp -r "$RD/template/." "$RD/$NEW/" && cp "$T/LANES.md" "$T/JOBS.md" "$RD/$NEW/" || die "copying into $RD/$NEW failed"
+  [ -n "$PRE" ] || mkdir "$RD/$NEW" || die "cannot create $RD/$NEW"
+  for e in $(cd "$RD/template" && find . -mindepth 1 -maxdepth 1 -printf '%f\n'); do   # what is there already stays
+    [ -e "$RD/$NEW/$e" ] || cp -r "$RD/template/$e" "$RD/$NEW/" || die "copying $e into $RD/$NEW failed"
+  done
+  cp "$T/LANES.md" "$T/JOBS.md" "$RD/$NEW/" || die "copying into $RD/$NEW failed"
   printf '%s\n' "$NEW" > "$RD/CURRENT" || die "cannot write $RD/CURRENT"
   [ -z "$WS" ] || (cd "$BASE/swarm/.state" && rm -f -- $WS)
   echo "open_round.sh $N:"
-  echo "- created $(rel "$RD/$NEW")/ from $(rel "$RD/template")/${OTHER:+ (also copied: $OTHER)}"
+  if [ -n "$PRE" ]; then echo "- filled the existing $(rel "$RD/$NEW")/ (kept: $PRE) from $(rel "$RD/template")/${OTHER:+ (also copied where missing: $OTHER)}"
+  else echo "- created $(rel "$RD/$NEW")/ from $(rel "$RD/template")/${OTHER:+ (also copied: $OTHER)}"; fi
 fi
 w() { [ "$DRY" = 1 ] && printf 'would %s' "$1" || printf '%s' "$2"; }
 echo "- $(w record recorded) the last merge commit at the top of LANES.md: $SHA ($CDATE, $SUBJ)$([ -n "${args[1]:-}" ] || echo "; HEAD now, a second argument names another")"

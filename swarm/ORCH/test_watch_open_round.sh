@@ -214,7 +214,15 @@ expect "open_round: Last updated line" 0
 OUT=$(cd "$F" && SW_LANES="$F/lanes" swarm/sw status --tsv | cut -f1 | tr '\n' ' '); RC=$?
 expect "open_round: sw status reads the new round" 0 '^M1 M2 M4 I1 I2 I3 $'
 watch; expect "open_round: the watcher starts afresh on the new round" 0 'I2 .*URGENT' '!new cluster request'
-openr 100; expect "open_round: an existing round is refused" 2 'exists'
+openr 100; expect "open_round: an existing round is refused" 2 'LANES.md exists: R100 is open already'
+rm -rf "$F/rounds"; cp -r "$T/rounds_saved" "$F/rounds"
+mkdir "$F/rounds/R100"; echo 'the strategy' > "$F/rounds/R100/STRATEGY.md"   # a folder made before the opening
+openr --dry-run --no-jobs 100
+expect "open_round --dry-run: an existing folder without LANES.md is used" 0 'would fill the existing rounds/R100/ \(kept: STRATEGY.md\)'
+openr --no-jobs 100
+OUT="$OUT"$'\n'$(cat "$F/rounds/R100/STRATEGY.md"; ls "$F/rounds/R100" | tr '\n' ' ')
+expect "open_round: an existing folder is filled, its files kept" 0 'filled the existing rounds/R100/ \(kept: STRATEGY.md\)' \
+  '^the strategy$' 'JOBS.md LANES.md STRATEGY.md'
 rm -rf "$F/rounds"; cp -r "$T/rounds_saved" "$F/rounds"
 openr --no-jobs 100
 OUT="$OUT"$'\n'$(cat "$F/rounds/R100/JOBS.md")
