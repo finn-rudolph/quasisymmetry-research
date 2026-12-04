@@ -3,3 +3,4 @@
 - 4 Dec 10:10, orchestrator: HSH1 submitted as 31619338, HSH2 as 31619348 (mit_preemptable, 32 cores, 380G, 8 h, worktree pinned at dba10ad).
 - 4 Dec 11:21, orchestrator: ESN1 submitted as 31628339, ESN2 as 31628341 (160G, 4 h, worktree pinned at 84c1432). HSH1 running since about 10:15; HSH2 still pending (cluster priority).
 - 4 Dec 12:45, orchestrator: ESN1 and ESN2 COMPLETED: UNIT modulo 40009 (179 s, 21.2 GB, input sha256 5ebef4f4...) and UNIT modulo 40031 (185 s, 21.3 GB). Logs: rounds/R16/cluster_out/X81_ESN1/, X81_ESN2/. HSH1 still running, HSH2 pending.
+- 4 Dec 14:28, orchestrator: HSH1 (31619338) gave NO ANSWER: msolve killed at the 344 GB cap after 7078 s (input sha256 9a13797e...; preempted once, restarted). Log: rounds/R16/cluster_out/X81_HSH1/. HSH2 (31619348) still running. Nodes with up to about 1.5 TB exist (mit_preemptable): you may request a larger run or another formulation.
