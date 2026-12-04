@@ -25,7 +25,8 @@ request, S4 by hand, X72's write-up, P6's map.
 
 ## Now (4 Dec)
 
-- **M140 RUNNING** since 4 Dec 08:35 (Opus, cores 8-11, 3 GB, 4 h; brief: the strategy's LP test is vacuous, replaced by Z_J).
+- **M140 ENDED** 10:49 (result.md: (SI_w) nothing below order 5; dimension statements (D_J), (D'_J), (E_J)); referee
+  running (Opus, cores 8-11, 3 GB; agent ID in swarm/.state/M140.agent).
 - **X81 RUNNING** since 4 Dec 08:39 (Astra xhigh, cores 12-15, 2 GB, 4 h). Turn 1 ended at 09:34 (result_1.md:
   straight-isotropic subfamily regular; k^2 = 1/11 gives one spherical current family, no elliptic axis; URGENT: the
   brief's k^2 = 1 rigidity is mode-dependent). Resumed 09:35 for the remaining 3 h on part 1 (unrestricted class T).
