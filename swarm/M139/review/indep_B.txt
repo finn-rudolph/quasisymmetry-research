@@ -1,0 +1,53 @@
+== swarm/sw run M139 swarm/M139/review/indep_B.py 
+Ricci done 1.5 s
+components converted 1.7 s
+BB second-order jets present: []
+XN second-order jets present: []
+BN second-order jets present: ['rxz', 'ryz']
+BX second-order jets present: ['rxy', 'ryy']
+NN second-order jets present: ['rxx', 'rxy', 'ryy', 'rzz']
+XX second-order jets present: ['rxx', 'rxy', 'ryy', 'rzz']
+Lemma 4 E11 : hand form / Ricci component = f**2/E**4 | free of r-jets: True
+Lemma 4 E23 : hand form / Ricci component = -f/E**2 | free of r-jets: True
+Lemma 4 E13 : hand form / Ricci component = -f/E**2 | free of r-jets: True
+Lemma 4 E12 : hand form / Ricci component = f**2/E**4 | free of r-jets: True
+Lemma 4 E32 : hand form / Ricci component = f**2/(2*E**2) | free of r-jets: True
+Lemma 4 verified 1.8 s
+linear system in (Dv, Dw, Dk) built 2.0 s
+determinants done 2.0 s
+w = W/Delta with Delta (up to factor) = 4*(-E*p10 + f*m*p01)*(E*p10 + f*m*p01)
+Za, Zb formed 7.1 s
+Z_a : degree in v = 3
+   v^3: m-degrees 6..2, top coefficient -128*E**12*f**4*p01**5*p10**2
+   v^2: m-degrees 8..2, top coefficient 32*E**10*f**6*p01**6*(p01*p10 - p10*s01 - p11)
+   v^1: m-degrees 10..1, top coefficient 128*E**8*f**8*p01**7*s01**2
+   v^0: m-degrees 10..1, top coefficient -8*E**8*f**8*p01**6*s01*(7*p01*p10*s01 - 4*p01*s11 + 5*p10*s01**2 + p11*s01)
+Z_b : degree in v = 3
+   v^3: m-degrees 10..4, top coefficient 128*E**12*f**8*p01**8*p10
+   v^2: m-degrees 12..2, top coefficient 64*E**10*f**10*p01**9*s01
+   v^1: m-degrees 12..1, top coefficient 32*E**10*f**10*p01**8*(2*p01*s11 - 5*p10*s01**2 - 2*p11*s01)
+   v^0: m-degrees 14..1, top coefficient 48*E**8*f**12*p01**9*s01**3
+total 7.8 s
+== swarm/sw run M139 swarm/M139/review/indep_B.py pz0
+Ricci done 1.6 s
+components converted 2.0 s
+BB second-order jets present: []
+XN second-order jets present: []
+BN second-order jets present: ['rxz', 'ryz']
+BX second-order jets present: ['rxy', 'ryy']
+NN second-order jets present: ['rxx', 'rxy', 'ryy', 'rzz']
+XX second-order jets present: ['rxx', 'rxy', 'ryy', 'rzz']
+Lemma 4 verified 2.0 s
+linear system in (Dv, Dw, Dk) built 2.1 s
+determinants done 2.1 s
+w = W/Delta with Delta (up to factor) = 4*E**2*p10
+Za, Zb formed 2.4 s
+Z_a : degree in v = 2
+   v^2: m-degrees 2..2, top coefficient -288*E**10*p10**2*s01
+   v^1: m-degrees 2..2, top coefficient 32*E**10*p10*(7*p10**2*s01 - 2*p10*s01*s10 - 4*p10*s11 + 2*p20*s01)
+   v^0: m-degrees 4..1, top coefficient -40*E**8*f**2*p10**2*s01**3
+Z_b : degree in v = 2
+   v^2: m-degrees 2..2, top coefficient -32*E**12*p10**2*(p10**2 + p10*s10 - p20)
+   v^1: m-degrees 4..1, top coefficient -192*E**10*f**2*p10**3*s01**2
+   v^0: m-degrees 4..1, top coefficient 8*E**10*f**2*p10**2*s01*(11*p10**2*s01 - p10*s01*s10 - 6*p10*s11 + p20*s01)
+total 2.5 s

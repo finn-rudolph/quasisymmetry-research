@@ -1,0 +1,69 @@
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py gen 1
+dimension of first-order relations among ['BB', 'XN', 'BN', 'BX', 'E32'] : 2
+Delta (denominator of w) = 4270*(1936*m**2 - 549)
+Z_a : top total degree in (v,m): mine 15 lane 7 | v-powers on the top edge: mine [0, 1, 2] lane [0, 1, 2] | ratios mine/lane: {45910440162339913033121267712000}
+   per v-power top m-degrees: mine {0: 15, 1: 14, 2: 13, 3: 11} | shift {8} | ratios {45910440162339913033121267712000}
+Z_b : top total degree in (v,m): mine 15 lane 7 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {2203701127792315825589820850176000}
+   per v-power top m-degrees: mine {0: 15, 1: 14, 2: 13, 3: 12} | shift {8} | ratios {2203701127792315825589820850176000}
+Step 3 data of Theorem C reproduced (gen, seed 1): True
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py gen 2
+dimension of first-order relations among ['BB', 'XN', 'BN', 'BX', 'E32'] : 2
+Delta (denominator of w) = 254800*(441*m**2 - 52)
+Z_a : top total degree in (v,m): mine 15 lane 7 | v-powers on the top edge: mine [0, 1, 2] lane [0, 1, 2] | ratios mine/lane: {6137189495583580841914772606250000}
+   per v-power top m-degrees: mine {0: 15, 1: 14, 2: 13, 3: 11} | shift {8} | ratios {6137189495583580841914772606250000}
+Z_b : top total degree in (v,m): mine 15 lane 7 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {69043381825315284471541191820312500}
+   per v-power top m-degrees: mine {0: 15, 1: 14, 2: 13, 3: 12} | shift {8} | ratios {69043381825315284471541191820312500}
+Step 3 data of Theorem C reproduced (gen, seed 2): True
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py gen 3
+dimension of first-order relations among ['BB', 'XN', 'BN', 'BX', 'E32'] : 2
+Delta (denominator of w) = 800*(45*m**2 - 1)
+Z_a : top total degree in (v,m): mine 15 lane 7 | v-powers on the top edge: mine [0, 1, 2] lane [0, 1, 2] | ratios mine/lane: {45712429056000000000}
+   per v-power top m-degrees: mine {0: 15, 1: 14, 2: 13, 3: 11} | shift {8} | ratios {45712429056000000000}
+Z_b : top total degree in (v,m): mine 15 lane 7 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {2925595459584000000000}
+   per v-power top m-degrees: mine {0: 15, 1: 14, 2: 13, 3: 12} | shift {8} | ratios {2925595459584000000000}
+Step 3 data of Theorem C reproduced (gen, seed 3): True
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py P0 1
+dimension of first-order relations among ['BB', 'XN', 'BN', 'BX', 'E32'] : 2
+Delta (denominator of w) = 1
+Z_a : top total degree in (v,m): mine 6 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {-6298154173243998814454415360}
+   per v-power top m-degrees: mine {0: 6, 1: 5, 2: 4, 3: 3} | shift {2} | ratios {-6298154173243998814454415360}
+Z_b : top total degree in (v,m): mine 6 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {-37788925039463992886726492160}
+   per v-power top m-degrees: mine {0: 6, 1: 5, 2: 4, 3: 3} | shift {2} | ratios {-37788925039463992886726492160}
+Step 3 data of Theorem C reproduced (P0, seed 1): True
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py P0 2
+dimension of first-order relations among ['BB', 'XN', 'BN', 'BX', 'E32'] : 2
+Delta (denominator of w) = 1
+Z_a : top total degree in (v,m): mine 6 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {-4175193430136566656000000000}
+   per v-power top m-degrees: mine {0: 6, 1: 5, 2: 4, 3: 3} | shift {2} | ratios {-4175193430136566656000000000}
+Z_b : top total degree in (v,m): mine 6 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {9394185217807274976000000000}
+   per v-power top m-degrees: mine {0: 6, 1: 5, 2: 4, 3: 3} | shift {2} | ratios {9394185217807274976000000000}
+Step 3 data of Theorem C reproduced (P0, seed 2): True
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py P0 3
+dimension of first-order relations among ['BB', 'XN', 'BN', 'BX', 'E32'] : 2
+Delta (denominator of w) = 1
+Z_a : top total degree in (v,m): mine 6 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {-118908518400}
+   per v-power top m-degrees: mine {0: 6, 1: 5, 2: 4, 3: 3} | shift {2} | ratios {-118908518400}
+Z_b : top total degree in (v,m): mine 6 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {-237817036800}
+   per v-power top m-degrees: mine {0: 6, 1: 5, 2: 4, 3: 3} | shift {2} | ratios {-237817036800}
+Step 3 data of Theorem C reproduced (P0, seed 3): True
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py cubic 1 / cubic 2 (log of the earlier runs)
+Z_a : top total degree in (v,m): mine 73 lane 7 | v-powers on the top edge: mine [0, 1, 2] lane [0, 1, 2] | ratios mine/lane: {23185773602126152739627314163767812003762819815178240000000000}
+   per v-power top m-degrees (mine): {0: 73, 1: 72, 2: 71, 3: 69}
+Z_b : top total degree in (v,m): mine 75 lane 7 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {7790419930314387320514777559025984833264307457899888640000000000}
+   per v-power top m-degrees (mine): {0: 75, 1: 74, 2: 73, 3: 72}
+Step 3 data of Theorem C reproduced (cubic, seed 1): True
+Z_a : top total degree in (v,m): mine 73 lane 7 | v-powers on the top edge: mine [0, 1, 2] lane [0, 1, 2] | ratios mine/lane: {27080042485916076552693039689891486336286720000000000}
+   per v-power top m-degrees (mine): {0: 73, 1: 72, 2: 71, 3: 69}
+Z_b : top total degree in (v,m): mine 75 lane 7 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {1949763058985957511793898857672187016212643840000000000}
+   per v-power top m-degrees (mine): {0: 75, 1: 74, 2: 73, 3: 72}
+Step 3 data of Theorem C reproduced (cubic, seed 2): True
+
+[exited with code 0]
+== swarm/sw run M139 swarm/M139/review/indep_C_num.py cubicP0 1
+dimension of first-order relations among ['BB', 'XN', 'BN', 'BX', 'E32'] : 2
+Delta (denominator of w) = 48600*(2989*m**4 - 23520*m**3 + 39312*m**2 + 290304*m + 233280)*(2989*m**4 - 23520*m**3 + 67536*m**2 + 435456*m + 419904)
+Z_a : top total degree in (v,m): mine 62 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {-22947591022565567861297820365885580472023100972484496261120000000000}
+   per v-power top m-degrees (mine): {0: 62, 1: 61, 2: 60, 3: 59}
+Z_b : top total degree in (v,m): mine 64 lane 4 | v-powers on the top edge: mine [0, 1, 2, 3] lane [0, 1, 2, 3] | ratios mine/lane: {-963798822947753850174508455367194379824970240844348842967040000000000}
+   per v-power top m-degrees (mine): {0: 64, 1: 63, 2: 62, 3: 61}
+Step 3 data of Theorem C reproduced (cubicP0, seed 1): True

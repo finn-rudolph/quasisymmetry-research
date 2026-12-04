@@ -31,7 +31,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X81 RUNNING** since 4 Dec 08:39 (Astra xhigh, cores 12-15, 2 GB, 4 h). Turn 1 ended at 09:34 (result_1.md:
   straight-isotropic subfamily regular; k^2 = 1/11 gives one spherical current family, no elliptic axis; URGENT: the
   brief's k^2 = 1 rigidity is mode-dependent). Resumed 09:35 for the remaining 3 h on part 1 (unrestricted class T).
-- **M139 ENDED, X80 RUNNING** since 4 Dec 08:43 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
+- **M139 ENDED and refereed (B ACCEPTED, A open); X80 RUNNING** since 4 Dec 08:43 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
   holonomy allowed, so A is the analytic all-level form of (R5)'s conclusion; in R^3 it is (N) with W != 0).
 - **Suspension 11:38-12:39 (4 Dec):** every running lane gets 1 more hour, but not a lane that had finished on its own
   (the user). M139 had finished (12:42): its resume was stopped 12:54, collected, referee running (cores 0-3, 3 GB).
