@@ -1,4 +1,4 @@
-STATUS 09:57 | now: Krawczyk for the second Z_3 point; real least squares for Z_5^sigma, Z_6^sigma from the 5 Z_4^sigma points (two have order-5 values ~2e-5, suspicious); probes | since last: Krawczyk CERTIFIES the Z_3 point with D^2 k in [-17.28888903801420443, -17.28888903801420418] (interval, 50 digits); 5 real Z_4^sigma points refined: D^2 k = +4.5426, +23.9734, +1.1777, -0.27057, -2.6458 | next: result.md
+STATUS 09:58 | now: complex probes (generic Z'_J seed 2, symmetric seeds 11, 12); result.md drafted | since last: BOTH Z_3 points certified by Krawczyk (D^2 k in [-17.28888903801420443, -17.28888903801420418] and [1.38806082044332821, 1.38806082044332837]); real Z_5^sigma, Z_6^sigma from the Z_4^sigma points: no zero (floors 1e-5 .. 1e-2) | next: complex results into result.md, final sync
 # M140 notes
 
 ## Engine (08:50)
@@ -122,3 +122,13 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
   2e-6, 6e-4. Order-5 equation (scaled): 1.4e-3, 9.8e-3, -2.6e-5, -1.6e-5, 1.9e-4. The two small ones (points 2, 3,
   large constants |y| ~ 13, 23, from the arc that entered the symmetric stratum) are being followed
   (`lane/sym5_from4.py`).
+
+## 09:58
+- Krawczyk point 1 (`lane/runs/krawczyk_seed1_1.txt`): l_FG fixed, box 1e-18, contraction 0.018: CONTAINED;
+  D^2 k in [1.38806082044332821, 1.38806082044332837], h_F = -1.688580952306, |Da| >= 3.525. Both signs of D^2 k
+  on real Z_3 are now exact (interval), internally checked.
+- `lane/sym5_from4.py` (`lane/runs/sym5_from4.txt`): least squares for real Z_5^sigma and Z_6^sigma from the five
+  Z_4^sigma points, 200 iterations: no zero; floors 1.3e-3, 8.5e-3, 2.1e-5, 9.7e-6, 9.2e-5 (J = 5), one start
+  drifts to h_F -> 0^- (log(-h_F) = -12).
+- `lane/zjp.py 64 7 5` finished: Z'_4 one zero (symmetric, h_F = -0.451, a sixth Z_4^sigma point), others floor
+  1e-4; Z'_5 none (floors 3.6e-5 .. 3.4e-4).
