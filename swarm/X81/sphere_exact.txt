@@ -4,11 +4,13 @@ profile dilation [        0,         1,       0,       0]
 [  -10/123,  -211/123,  10/369, -14/369]
 [        0,         0,       0,       1]
 [-5400/451, -3240/451, 119/451,   84/41] characteristic polynomial (1/33, [(3*x + 5, 1), (11*x^3 + (-22)*x^2 + (-7)*x + 2, 1)])
+full dilation characteristic polynomial (1/33, [(x, 1), (3*x + 5, 1), (x + 3, 1), (x + 2, 1), (11*x^3 + (-22)*x^2 + (-7)*x + 2, 1), (x + 1, 2)])
 verified shape, rank 455 462 445
+quadratic rank 6 on 45 monomials
 obstruction [((0, 0), '1'), ((0, 1), '6/5'), ((1, 1), '9/25')]
 obstruction [((0, 2), '1'), ((1, 2), '3/5')]
 obstruction [((0, 3), '1'), ((1, 3), '3/5')]
 obstruction [((2, 2), '1')]
 obstruction [((2, 3), '1')]
 obstruction [((3, 3), '1')]
-PASS seconds 4.32
+PASS seconds 4.11

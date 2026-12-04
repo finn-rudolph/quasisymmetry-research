@@ -1,4 +1,4 @@
-STATUS 09:25 | URGENT: X81 brief rigidity at k²=1 is mode-dependent; the P2 mode has an exact current-carrying deformation | now: classify the endpoint and finish polynomial screens | next: assess general invariant shear
+STATUS 09:34 | URGENT: k²=1 P2 admits an exact current deformation | now: lane closed at context wrap-up | since last: P2 quadratic screen and final report | next: independent review
 
 The fixed-field first-jet connection is a promising way to eliminate the mode for all exponents. I will use the explicit k^2=1/11 mode from X19 rather than choose a nullspace representative at each jet order. This keeps its normalization independent of truncation and permits an eventual characteristic-zero check. In parallel as a mathematical question I will look for a simpler removable-singularity argument on the straight isotropic lines. No runs or cluster requests yet. Inbox absent on initial inspection.
 
@@ -11,3 +11,5 @@ spherical_rigidity.md classifies all formal parameter deformations through X19's
 cylinder_screen.md excludes all angular sectors everywhere in X26's d*Delta!=0 polynomial chart. The other two charts also pass at 40009 and 40031 (poly_batch*): a CLAIM on those, exact in several sectors separately (poly_w_exact.txt, poly_u0_exact.txt). Aim for exact on all. The original full class T is still open. No pending cluster jobs.
 
 The radial-pitch ODE also passes through k=1, on X17's P2 mode; the original background-from-kernel test chooses only one element of a three-dimensional quotient. This does not challenge X19's nonlinear vacuum QS rigidity results. See spherical_family.md, final section. No computation is required for this endpoint, which follows by regularizing the analytic ODE.
+
+Final report and restart map: result.md. The P2 order-18/14 rational run finished; p2_exact.txt records the conjugate quadratic obstruction and the three simple rational weights surviving that finite test. polynomial_screen.md separates the five characteristic-zero charts from the three two-prime exclusions. sectors.md includes rotational, translational and screw-invariant isodynamic fields and the exact pure-toroidal screen. Unrestricted class T and the remaining screens are recorded as open. Closing under the user's context stopping condition. No inbox message, no runs active and no cluster requests.
