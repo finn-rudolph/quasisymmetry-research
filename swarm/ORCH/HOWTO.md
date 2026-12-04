@@ -48,7 +48,7 @@ subagent: no SendMessage and no completion notice from the Agent tool.
   as for the Agent tool and a fresh session id (`uuidgen`):
   ```bash
   ( for v in $(compgen -e | grep -E '^CLAUDE'); do unset "$v"; done
-    ANTHROPIC_API_KEY="$(cat .anthropic_api_key)" claude -p "<prompt>" --model <claude-opus-5-5|claude-fable-5-2> \
+    ANTHROPIC_API_KEY="$(cat ~/.config/.anthropic_api_key)" claude -p "<prompt>" --model <claude-opus-5-5|claude-fable-5-2> \
       --effort xhigh --session-id <uuid> --output-format stream-json --verbose --permission-mode dontAsk \
       --allowedTools "Read Glob Grep Edit Write Bash" --max-budget-usd <cap> < /dev/null \
       >> swarm/.state/api_<ID>.jsonl 2>> swarm/.state/api_<ID>.err )
@@ -57,8 +57,8 @@ subagent: no SendMessage and no completion notice from the Agent tool.
   warns that claude.ai connectors are off, which agents do not need). Write `api:<uuid>` into `swarm/.state/<ID>.agent`.
 - **Message or resume:** the same command with `--resume <uuid>` instead of `--session-id` and the message as prompt.
 - **Usage** for `LANES.md`: the last `"type":"result"` line of the JSONL (`num_turns`, `duration_ms`, `total_cost_usd`).
-- The key is read only at launch: never print it, never pass it on the command line, never commit it
-  (`.anthropic_api_key` is in `.gitignore`). Tested 4 Dec with Haiku: works, about 0.001 USD.
+- The key (`~/.config/.anthropic_api_key`, outside the repository) is read only at launch: never print it, never pass
+  it on the command line, never copy it into the repository. Tested 4 Dec with Haiku: works, about 0.001 USD.
 
 ## Watching lanes
 
