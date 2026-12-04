@@ -14,3 +14,4 @@ All three census jobs FAILED (exit 3, "slices missing"): in `swarm/M141/cluster/
 slice overwrote one literal file `k$0_s$1.json` (the computations ran with the right --k0/--slice; only the last slice's
 JSON survives). OUT rows in `rounds/R16/JOBS.md`, logs in `rounds/R16/cluster_out/M141_C13`, `_C17`, `_C11`. Fix, test
 the naming on the workstation, resubmit through `swarm/sw ask`.
+- 4 Dec 15:57, orchestrator: C13b submitted as 31661489, C17b as 31661490, C11b as 31661491 (worktree pinned at 612cbf7; resources as requested). I will return slurm.out and merged_other.json.

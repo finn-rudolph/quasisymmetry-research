@@ -1,0 +1,9 @@
+p 11: grid nA 121000 x nB 14641 = 1.77e+09 points; coefficient matrices built 29.8s; betas N4 280
+stage 1 (6.5s): {'grid': 1331000, 'rank0': 0, 'rank0_consistent': 0, 'rank1': 0, 'rank1_consistent': 0, 'rank2': 0, 'rank2_consistent': 0, 'rank3': 11660, 'rank3_consistent': 1050, 'rank4': 1319340, 'rank4_consistent': 1319340, 'surv_d2': 19382, 'surv_d1': 1321996}; survivors of N_0, N_2, N_4: 1341378
+Killing survivors: 8712; non-Killing: 1332666 (0.9s)
+positive control: Killing grid points 72, Killing points expected 8712, found by the census 8712: True; P5 = P7 = .. = 0 at all of them: True
+control: 200 Killing survivors, Xi-hat jets to order 12 all zero: True
+Hurwitz (445.3s): first failing order -> count: {6: 1211270, 8: 110352, 10: 10024, 12: 924, 14: 74, 16: 18, 18: 2, 42: 2}
+non-Killing alive after N_k: {'N4': 1332666, 'N6': 121396, 'N8': 11044, 'N10': 1020, 'N12': 96, 'N14': 22, 'N16': 4, 'N18': 2, 'N20': 2, 'N22': 2, 'N24': 2, 'N26': 2, 'N28': 2, 'N30': 2, 'N32': 2, 'N34': 2, 'N36': 2, 'N38': 2, 'N40': 2}
+non-Killing survivors of all orders <= 40: 2
+total 485.4s, max RSS 884 MB

@@ -22,6 +22,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 from engine_hel import EngineHel  # noqa: E402
 from qslib import msolve  # noqa: E402
+from flint import fmpq  # noqa: E402
 
 t0 = time.time()
 FREE_E = '--free-e31-e13' in sys.argv     # keep the odd level-5 constants e31, e13 free (a weaker filter)
@@ -49,6 +50,11 @@ def xcoeffs(p):
         mm[ix] = 0
         out.setdefault(e, {})[tuple(mm)] = c
     return [E.ctx.from_dict(d) for e, d in sorted(out.items())]
+
+
+def xcoeffs_at0(p):
+    d = {m: c for m, c in p.to_dict().items() if m[ix] == 0}
+    return E.ctx.from_dict(d) if d else None
 
 
 EQ = {k: xcoeffs(v) for k, v in conds.items()}
@@ -132,11 +138,23 @@ used = ['L', 'k0', 'nui', 'nu', 'T0', 'b20', 'b02', 'c30', 'c12', 'j2', 'I2', 'p
 if '--no-msolve' in sys.argv:
     sys.exit(0)
 out = {}
+# The exact argument (no level-5 constant enters): the top x-coefficient of Q4 (x^6) and R0 (the helical family's
+# linear residual, helical_solve.py) force nu = 0.
+k0_, T0_, nu_, I2_ = g['k0'], g['T0'], g['nu'], g['I2']
+top = E.red(EQ['Q4'][-1] * nu_ ** 3)
+print('Q4, coefficient of x^6, times nu^3:', top)
+R0 = 13 * I2_ * k0_ ** 2 - 14 * T0_ * k0_ ** 2 - 37 * nu_
+comb = E.red(top * fmpq(5, 108) + 7 * R0)
+print('(5/108) nu^3 [Q4]_x^6 + 7 R0 =', comb, flush=True)
+# msolve: lev5 = all levels <= 5 as identities in x, guards T0, C (non-Killing): [1] expected.
+# kill5 = the positive control: a Killing helix is the single point x = 0 with C = 0, so only the x^0 coefficients
+#   are conditions there; must NOT be [1].  (Levels <= 4 alone on the family, positive-dimensional: killed at 3 GB.)
+X0 = [xcoeffs_at0(v) for v in conds.values()]
+X0 = [e for e in X0 if e is not None]
 tag = '_free' if FREE_E else ''
 for lab, eqs, guards, extra, la, primes, tmo in (
         ('lev5' + tag, LEV5, [g['T0'], C], [], 44, (65521, 1073741789), 1200),
-        ('kill5' + tag, LEV5, [g['T0']], [C], 2, (65521,), 600),
-        ('lev4', LEV4, [g['T0'], C], [], 2, (65521,), 300)):
+        ('kill5' + tag, X0, [g['T0']], [C], 2, (65521, 1073741789), 600)):
     for prime in primes:
         path = HERE / 'runs' / ('helical_%s_p%d.ms' % (lab, prime))
         polys = [e for e in eqs + rel + extra if not e.is_zero()]

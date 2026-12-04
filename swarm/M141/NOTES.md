@@ -1,4 +1,4 @@
-STATUS 16:05 | now: C13b, C17b, C11b being requested (census.sh fixed); helical level 5 by msolve next | since last: census.sh bug (slice names single-quoted in sh -c: all slices overwrote one file) fixed and tested (p = 7, k0 = 3: 7 files, stray file ignored, rerun skips, helical completeness 84/84); census.py writes atomically; merge reads only slice files, tags the helical family exactly, lists the other survivors. Failed runs still informative: last slice p = 13: 46 helical + 40 X31 + 8 other; p = 17: 16 + 16 + 0; p = 11: 54 + 42 + 39 other. Helical family: third residual exact (flint), level 5 fails also with e31, e13 free; p = 7 full census done (49/49) | next: resubmit; p = 7 merge; msolve level 5 on the helical family; level 5 on the p = 13 others when C13b returns
+STATUS 16:01 | now: waiting for C13b (31661489), C17b, C11b (sub 15:57); writing result.md | since last: EXACT: no non-Killing symmetric helical-axis germ with pressure passes level 5: (5/108) nu^3 [Q4]_x^6 + 7 R0 = -320 nu (no level-5 constant enters; msolve [1] at two primes agrees; Killing control passes). p = 7 census complete: Killing 403,368 = 403,368, X31 136/136, helical 168/168, plus 10,212 characteristic-7 artefacts | next: read C11b, C13b (the 8 OTHER per slice at p = 13), level 5 and Jacobian ranks on them; result.md
 
 # M141 notes
 
@@ -91,3 +91,21 @@ STATUS 16:05 | now: C13b, C17b, C11b being requested (census.sh fixed); helical 
   k<k0>_s<n>.json / s<n>.json, tags exact helical points (census.sh runs helical_enum.py first), lists OTHER.
   Test `lane/test_census_sh.py` (p = 7, k0 = 3, NB = 7, 2 processes): exit 0, files k3_s0..6, stray file ignored,
   rerun skips, Killing 100,842 = 100,842, helical 84 of 84 found, X31 34.
+
+## 16:01: the helical family fails level 5, exactly
+- `lane/helical_level5.py` (EngineHel, levels <= 5 as identities in x = P along the orbit x' = x^2 + C):
+  the top coefficient of Q4 (level 5), x^6, contains no level-5 constant:
+  nu^3 [Q4]_x^6 = (10584 k0^2 T0 - 9828 k0^2 I2 - 6588 nu)/5, and (5/108) nu^3 [Q4]_x^6 + 7 R0 = -320 nu.
+  On the family R0 = 0, so level 5 forces nu = 0: no non-Killing stellarator-symmetric helical-axis germ with
+  pressure (C != 0, k0 nu T0 != 0) passes level 5, whatever e40..e04, e31, e13, j4, pp2. [exact over Q, one engine
+  (M23's EngineP with the level-5 sources of engine_g0.py), internally checked]
+  - msolve: all levels <= 5 with guards T0, C (e31, e13 free): [1] mod 65521 and mod 1073741789 (0.0 s; -l 44).
+  - Positive control (`lane/helical_killctl.py`): at 4 Killing points mod 10007 the x^0 rows of levels <= 4 vanish
+    and the level-5 rows are consistent (rank 3 = 3). (A first Killing control that imposed all x-coefficients with
+    C = 0 gave [1]: wrong control, the Killing helix is the single point x = 0; the x^0 version is the right one. The
+    msolve version of it, positive-dimensional, was killed at 3 GB, as was levels <= 4 alone.)
+- p = 7 full census (`runs/p7_merge.txt`): 49 slices, 2,632 s on one core; grid 25,412,184; Killing control 403,368
+  expected = found; non-Killing alive N8 526,016, N10 84,148, N12 20,904, N14 11,924, N16 10,712, N18 10,536,
+  N20..N30 10,516. Classes: 168 HEL (all 168 helical points mod 7), 136 X31 (all 136), 10,212 others (10,132
+  kappa-var T-var, 36 P = 0, 24 kappa-const T-var, 20 T-const): characteristic-7 artefacts (tangent dim 5 where
+  tested, all 18 sampled fail level 5).
