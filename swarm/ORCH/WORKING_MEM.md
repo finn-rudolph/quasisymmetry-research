@@ -22,7 +22,7 @@ Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
-- **Memory shares:** M138 2 (paused) = 2 GB (7 GB free).
+- **Memory shares:** M138's referee 4 GB (5 GB free).
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -62,8 +62,8 @@ Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.
 
 ## 3 Dec evening (the user): no new lanes today; we start again on 4 Dec
 
-The user agreed to end M138 now: final turn sent 22:3x (result.md, no new jobs, no CERTH); then its referee (Opus,
-cores 4-7). HPROBESEQ stays on the cluster as a late result (late referee). Tomorrow: plan R16 with the user from
+M138 ENDED 22:4x (the user's decision; result.md final: dense route NO-GO, D_P = 41); referee (Opus, cores 4-7, 4 GB)
+running. HPROBESEQ stays on the cluster as a late result (late referee). Tomorrow: plan R16 with the user from
 `rounds/R16/STRATEGY.md`; my proposal was P1 as two lanes (Fable, Astra), P3 (T) (Astra; first a referee-style read of
 X78's C7/C8), P4 Q6 (candidate 3).
 
