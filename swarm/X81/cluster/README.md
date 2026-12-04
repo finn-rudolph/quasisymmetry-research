@@ -32,3 +32,11 @@ Run one job per prime, 32 cores, 160 GB allocated, 4 hours requested, using the 
 This asks for the full nonzero, non-Killing angular spectrum (lambda≠0,±i) when both axis strain components are nonzero, for **every** up-down symmetric class-T equilibrium. Both profiles, all allowed Cauchy coefficients, the exponent, both Hessian coordinates and the strain ratio are free. See symmetric_modes.md for the derivation. Six variables, sixteen necessary equations of total degrees 6–24 after an invertible torus transformation, and one weighted guard. The first full input hash is in even_exp_n9.txt. The n=8 workstation attempt stopped at signal 11 with 1.23 GB in use. The n=9 line comparison even_exp_cal.txt returned [1] at weights 1 and 4; weight 4 reduced the largest matrix from 876 by 915 to 480 by 519.
 
 Each command uses -g 1 -l 44. Two units give a two-prime CLAIM on the mixed sector. The pure shear already gives [1] twice locally. The pure diagonal sector and lambda=0,±i are addressed by distinct equations. A nonunit is incomplete until rerun using --exact (-l 2) and then interpreted. A resource cap has no mathematical implication.
+
+## HXL1, full strict invariant shear at the larger memory limit
+
+Run this from the repository root on one of the up-to-1.5-TB nodes authorized on 4 December. Request 32 cores, 1400 GB and 24 hours; the solver uses a 1280 GB resident cap and an 18-hour solver timeout.
+
+    python swarm/X81/toric_shear.py 15 --prime 40009 --powers=0,0,0,0,0,0,0 --ell-power 4 --weight 4 --run --threads 32 --memory 1280 --timeout 64800
+
+This repeats the full HSH1 chart with its calibrated guard (weight four) and exact same input, SHA256 9a13797e0e68542f8e9f3ded1bdfb0109f2920476db7854f400e3d6d049981c9. HSH1 stopped after 7078 seconds at 344 GB. We expect [1] using -g 1 -l 44. A unit with another independent prime would screen the full class-T strict invariant sector and complete the reflected class-T screen across all angular exponents and sources. A nonunit must be replayed with --exact (-l 2) before interpretation. Another cap supplies no mathematical answer. HSH2 is still running at 40031.
