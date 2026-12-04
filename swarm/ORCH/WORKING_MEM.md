@@ -36,8 +36,8 @@ request, S4 by hand, X72's write-up, P6's map.
   holonomy allowed, so A is the analytic all-level form of (R5)'s conclusion; in R^3 it is (N) with W != 0).
 - **Suspension 11:38-12:39 (4 Dec):** every running lane gets 1 more hour, but not a lane that had finished on its own
   (the user). M139 had finished (12:42): its resume was stopped 12:54, collected, referee running (cores 0-3, 3 GB).
-  X80 resumed 12:54 until 13:54 after its final turn. X81 PAUSED 12:46 for HSH1/HSH2: when they answer, resume it
-  with 1 h (CODEX_HOURS=1; move result.md to result_2.md first).
+  X80 resumed 12:54 until 13:54 after its final turn. X81 paused 12:46 for HSH1/HSH2; resumed 14:29 for 1 h after
+  HSH1's no-answer (344 GB cap); HSH2 still running (result_2.md holds the pause's report).
 - **M141 RUNNING** since 13:28 (Opus, cores 8-11, 3 GB, 4 h): symmetric pressure census at p = 7 (workstation),
   11, 13 (cluster); early test p = 7 complete with controls in 1.5 h.
 - **Pressure by X80's local method** (Next lanes; cores 0-7 free): X80 is in; asked the user. For the merge: the X80
