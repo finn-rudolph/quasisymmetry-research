@@ -1,0 +1,11 @@
+U ['-2', '0', '-724763/4', '-82905865/12'] V ['-1', '0', '724763/4']
+{"n": 8, "dimV": 24, "dimW3": 7, "p": 40009, "L": 9, "J_nullity_via_formula1": 59, "V_minus_W": 17, "hess": [1, 0, 2], "sec": 0.2}
+{"n": 9, "dimV": 25, "dimW3": 7, "p": 40009, "L": 10, "J_nullity_via_formula1": 64, "V_minus_W": 18, "hess": [1, 0, 2], "sec": 0.4}
+{"n": 10, "dimV": 25, "dimW3": 6, "p": 40009, "L": 11, "J_nullity_via_formula1": 68, "V_minus_W": 19, "hess": [1, 0, 2], "sec": 0.7}
+{"n": 8, "dimV": 24, "dimW3": 7, "p": 40031, "L": 9, "J_nullity_via_formula1": 59, "V_minus_W": 17, "hess": [1, 0, 2], "sec": 0.2}
+{"n": 9, "dimV": 25, "dimW3": 7, "p": 40031, "L": 10, "J_nullity_via_formula1": 64, "V_minus_W": 18, "hess": [1, 0, 2], "sec": 0.4}
+{"n": 10, "dimV": 25, "dimW3": 6, "p": 40031, "L": 11, "J_nullity_via_formula1": 68, "V_minus_W": 19, "hess": [1, 0, 2], "sec": 0.7}
+
+real	0m2.963s
+user	0m2.792s
+sys	0m0.120s

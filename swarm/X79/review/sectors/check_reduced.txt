@@ -1,0 +1,8 @@
+centred row R with R e_x = T - lA/R: True
+centred row z with R e_y = U - lZ/R: True
+centred e = (gN - A/R)/(g l): True
+centred div gives Z_y = -A_x - gN: True
+jordan row R with e_x = T/R: True
+jordan row z with e_y = U/R - tau/R^2: True
+jordan row phi equals (A - R g N)/R: True
+jordan div: Z_y = -A_x - A/R (trivial) True

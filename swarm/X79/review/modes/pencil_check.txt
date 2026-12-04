@@ -1,0 +1,4 @@
+{"kind": "generic", "seed": 1, "n": 9, "rand1": {"nullity": 11, "P_excess": 0}, "rand2": {"nullity": 11, "P_excess": 0}, "0": {"nullity": 13, "P_excess": 2}, "i": {"nullity": 13, "P_excess": 2}, "-i": {"nullity": 13, "P_excess": 2}}
+{"kind": "generic", "seed": 2, "n": 9, "rand1": {"nullity": 11, "P_excess": 0}, "rand2": {"nullity": 11, "P_excess": 0}, "0": {"nullity": 13, "P_excess": 2}, "i": {"nullity": 13, "P_excess": 2}, "-i": {"nullity": 13, "P_excess": 2}}
+{"kind": "round", "seed": 1, "n": 9, "rand1": {"nullity": 11, "P_excess": 0}, "rand2": {"nullity": 11, "P_excess": 0}, "0": {"nullity": 13, "P_excess": 2}, "i": {"nullity": 13, "P_excess": 2}, "-i": {"nullity": 13, "P_excess": 2}}
+{"kind": "round", "seed": 2, "n": 9, "rand1": {"nullity": 11, "P_excess": 0}, "rand2": {"nullity": 11, "P_excess": 0}, "0": {"nullity": 13, "P_excess": 2}, "i": {"nullity": 13, "P_excess": 2}, "-i": {"nullity": 13, "P_excess": 2}}

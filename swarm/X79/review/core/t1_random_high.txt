@@ -1,0 +1,6 @@
+{"case": "random seed 5", "n": 12, "dimV": 27, "dimW3": 6, "V_minus_W": 21, "n_plus_9": 21}
+{"case": "random seed 5", "n": 13, "dimV": 28, "dimW3": 6, "V_minus_W": 22, "n_plus_9": 22}
+{"case": "random seed 5", "n": 14, "dimV": 29, "dimW3": 6, "V_minus_W": 23, "n_plus_9": 23}
+{"case": "solovev c=2 (1,1/2)", "n": 12, "dimV": 27, "dimW3": 6, "V_minus_W": 21, "n_plus_9": 21}
+{"case": "solovev c=2 (1,1/2)", "n": 13, "dimV": 28, "dimW3": 6, "V_minus_W": 22, "n_plus_9": 22}
+{"case": "solovev c=2 (1,1/2)", "n": 14, "dimV": 29, "dimW3": 6, "V_minus_W": 23, "n_plus_9": 23}

@@ -1,0 +1,22 @@
+{"n": 3, "dimV": 20, "dimW1": 8, "dimW2": 13, "dimW3": 20, "seed": 1, "p": 40009, "nplus9": 12, "sec": 0.0}
+{"n": 4, "dimV": 25, "dimW1": 8, "dimW2": 12, "dimW3": 17, "seed": 1, "p": 40009, "nplus9": 13, "sec": 0.0}
+{"n": 5, "dimV": 28, "dimW1": 8, "dimW2": 12, "dimW3": 14, "seed": 1, "p": 40009, "nplus9": 14, "sec": 0.0}
+{"n": 6, "dimV": 28, "dimW1": 8, "dimW2": 12, "dimW3": 13, "seed": 1, "p": 40009, "nplus9": 15, "sec": 0.1}
+{"n": 7, "dimV": 24, "dimW1": 8, "dimW2": 8, "dimW3": 8, "seed": 1, "p": 40009, "nplus9": 16, "sec": 0.1}
+{"n": 8, "dimV": 23, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 1, "p": 40009, "nplus9": 17, "sec": 0.3}
+{"n": 9, "dimV": 24, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 1, "p": 40009, "nplus9": 18, "sec": 0.7}
+{"n": 10, "dimV": 25, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 1, "p": 40009, "nplus9": 19, "sec": 1.3}
+{"n": 11, "dimV": 26, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 1, "p": 40009, "nplus9": 20, "sec": 2.2}
+{"n": 3, "dimV": 20, "dimW1": 8, "dimW2": 13, "dimW3": 20, "seed": 2, "p": 40009, "nplus9": 12, "sec": 0.0}
+{"n": 4, "dimV": 25, "dimW1": 8, "dimW2": 12, "dimW3": 17, "seed": 2, "p": 40009, "nplus9": 13, "sec": 0.0}
+{"n": 5, "dimV": 28, "dimW1": 8, "dimW2": 12, "dimW3": 14, "seed": 2, "p": 40009, "nplus9": 14, "sec": 0.0}
+{"n": 6, "dimV": 28, "dimW1": 8, "dimW2": 12, "dimW3": 13, "seed": 2, "p": 40009, "nplus9": 15, "sec": 0.1}
+{"n": 7, "dimV": 24, "dimW1": 8, "dimW2": 8, "dimW3": 8, "seed": 2, "p": 40009, "nplus9": 16, "sec": 0.2}
+{"n": 8, "dimV": 23, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 2, "p": 40009, "nplus9": 17, "sec": 0.3}
+{"n": 9, "dimV": 24, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 2, "p": 40009, "nplus9": 18, "sec": 0.7}
+{"n": 10, "dimV": 25, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 2, "p": 40009, "nplus9": 19, "sec": 1.2}
+{"n": 11, "dimV": 26, "dimW1": 6, "dimW2": 6, "dimW3": 6, "seed": 2, "p": 40009, "nplus9": 20, "sec": 2.2}
+
+real	0m9.714s
+user	0m9.383s
+sys	0m0.256s

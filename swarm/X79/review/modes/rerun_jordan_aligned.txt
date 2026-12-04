@@ -1,0 +1,20 @@
+direct original Jordan equations and GS: PASS, through 4
+4 imag 2 7 5
+4 real 2 11 7
+5 imag 3 24 9
+5 imag 2 28 9
+5 real 3 56 13
+5 real 2 39 13
+6 imag 4 85 15
+6 imag 3 86 15
+6 imag 2 94 15
+6 real 4 150 19
+6 real 3 151 19
+6 real 2 120 19
+OK; script sha256 34980f2eaca1fb50; Singular 4.4.1 /usr/bin/Singular; 0.6 s; peak 0.03 GB
+basis 1
+PASS
+
+real	0m1.155s
+user	0m0.936s
+sys	0m0.091s

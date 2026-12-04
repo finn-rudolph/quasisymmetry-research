@@ -1,0 +1,9 @@
+all original strain cross-derivative, divergence, and GS slots: PASS
+all original strain cross-derivative, divergence, and GS slots: PASS
+q 20*x^2 + (-24)*x + 3 finite-place ell gcd degree 0
+q 400320*x^7 + (-1016928)*x^6 + 840032*x^5 + (-307408)*x^4 + 48500*x^3 + (-826)*x^2 + (-382)*x + 3 finite-place ell gcd degree 0
+PASS all finite fibres of the generic skew chart are empty in the real permitted domain
+
+real	0m1.038s
+user	0m0.955s
+sys	0m0.045s

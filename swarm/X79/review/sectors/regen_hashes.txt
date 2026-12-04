@@ -1,0 +1,10 @@
+# referee regeneration of X79 cluster inputs from the job commits (git archive), Thu  3 Dec 20:33:11 EST 2026
+Guarded input shear_universal_40009_13.in bytes 2090562 sha256 fdd134a026ab1cb9404c436284a90d0bda2678c58b84d4270e00492cef07e696
+Guarded input shear_universal_40031_13.in bytes 2090240 sha256 0ce9f8ff1ef4333b41ae301ec3bd885fc0aaae1fc325fb9a080a7ba1a1a3b078
+ROR1 39e89e4 rotation_parity.py --compact --p 40009 --n 9 --weight 4: input e216cde81c9a15c6f3272beda4dceb0ffc2b668470622cbf791168ee95746262 101090 bytes
+ROR2 39e89e4 rotation_parity.py --compact --p 40031 --n 9 --weight 4: input bdef5bd5772c8a745366d8ddefb0d3d11fef65662eb6af78f0b4e38401e489fa 101074 bytes
+TSC1 2fa435e tilted_shear.py --n 9 --prime 40009 --guard-weight 16: input SHA256 aa3ff4b34347fcafb51e047194e591d06faeae30cd46a8faa19bea91b8dfc341
+TSC2 2fa435e tilted_shear.py --n 9 --prime 40031 --guard-weight 16: input SHA256 c6dba9342231c83846ad121f1a44b17582ea5ae99caf191d09f067c125f773e4
+JTR1 89a1863 cluster_jordan.py 40009 --n 9 --build-only: sha256 7e4ed6fcfbbdd137d7d7a590b904ba249a55781229772adddd0e8b712e3a460d
+JTR2 89a1863 cluster_jordan.py 40031 --n 9 --build-only: sha256 48140cf0efee2018a5c54ee41fa638489ca421883086b5c6dbac869213cfae10
+(SHU1/SHU2: 2450448 cluster_shear.py universal <p> --n 13 --build-only, lines above.) All eight equal the hashes in the job logs.

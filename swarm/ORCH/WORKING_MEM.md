@@ -14,7 +14,8 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
   M112's presentation (luprobe.py univ --sizes, D = 21-24, a few GB): passed to M138's INBOX.
 - **M132 ENDED** and refereed (REVIEW.md verdicts 12-15, 3 Dec 08:48): all confirmed, CLAIM. C53t/C61t: a late
   referee when they are in (expected survivors in REVIEW.md addendum; rerun `review/addendum3/survivors_indep.py`).
-- **X79 ENDED** 18:22 (report result_1.md, closing note result.md); referee (Opus, cores 0-3, 3 GB) from 18:27.
+- **X79 ENDED and refereed** (REVIEW committed): main question open; brief's premise refuted (off-round axis drop);
+  [fc7022a9] out of date (Solov'ev: finite-jet neighbourhood theorem, exact): the graph merge updates it.
 - **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
   (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
 - **X78 ENDED and refereed** (addendum committed 3 Dec 20:2x): level-6 rows exact; C1, C2 (level-5 evidence), C3, C7,
@@ -22,7 +23,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
-- **Memory shares:** X79's referee 3, M138 2 = 5 GB (4 GB free).
+- **Memory shares:** M138 2 (paused); the round's close 7.
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.

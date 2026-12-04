@@ -1,0 +1,100 @@
+X79 referee fork: sector (angular-mode) results and cluster jobs. Phase-1 review only. No REVIEW.md, no commit, graph untouched.
+
+== CLUSTER (rules/REFEREE.md "Checking a cluster result") ==
+Regeneration: git archive of each job's pinned commit into the scratchpad. Each generator was rerun without solving (core 2, 1 GB). Hashes are in review/sectors/regen_hashes.txt.
+- All eight inputs reproduce bit for bit:
+  - TSC1/2 aa3ff4b3../c6dba934.. (2fa435e)
+  - JTR1/2 7e4ed6fc../48140cf0.. (89a1863)
+  - ROR1/2 e216cde8../bdef5bd5.. (39e89e4)
+  - SHU1/2 fdd134a0../0ce9f8ff.. (2450448)
+- Generation times on core 2: seconds each for TSC, JTR and ROR; about 7 min each for SHU, under 0.5 GB.
+- Commits: the start-of-job "checkout" line in every slurm log matches the submitted pin (24504481, 2fa435ea, 89a18638, 39e89e4b). All four are ancestors of HEAD.
+- The generators at those pins already contain their own checks against direct rational strain/GS equations at a rational witness. The logs show PASS for each.
+- Answer reading:
+  - TSC1/2, JTR1/2 and ROR1/2: "UNIT (g1, 1 elements)" from msolve -g 1 -l 44 at 40009 and 40031. Per qslib/README.md l.487, a [1] under -l 44 at a prime in (2^15, 2^16) is sound. Guards are Rabinowitsch inverses written by qslib.msolve.write_input, strict-linted:
+    - TSC: ell V0 t g (ell-t), weight 16
+    - JTR: the same, weight 16
+    - ROR: mu a b(1-b)(-a-2mu(1-a)^2), weight 4
+  - Grade: each sector is empty mod both primes = two-prime CLAIM, read correctly in result_1.md and JOBS.md. A characteristic-zero certificate is still missing.
+  - SHU1/2: msolve was killed at its 348 GB cap after 3009 s and 2811 s, exit 3. This is no answer, and result.md reports it as no answer. Correct.
+- Log hygiene: only "~/..." home-relative paths and node names. No user names or e-mails seen.
+
+== SECTOR RESULTS ==
+Independent equation check (review/sectors/check_reduced.py/.txt, sympy, own cylindrical strain formulas). Both first-order reductions follow exactly from div v = 0 and (sym Dv)u = 0 with u = (d w_z, 1, -d w_R):
+- Centred mode v = e^{lam phi}(A, R d e, Z) (tilted_shear.md):
+  - R e_x = T - lA/R and R e_y = U - lZ/R
+  - e = (gN - A/R)/(g l)
+  - Z_y = -A_x - gN
+  - hence the lane's A_x and A_y equations
+- Jordan v = (A, R d e, Z + beta phi) (tilted_jordan.md (1)):
+  - e_x = T/R
+  - e_y = U/R - tau/R^2
+  - the phi-row is (A - RgN)/R
+  - with beta = 0 this is also design.md (2)
+Not independently checked: the higher-degree recursions (slot bookkeeping) and X26's lambda = -2b. The lane's own direct rational residual checks at witnesses PASS on rerun.
+
+1. Round rotational Jordan, h = 0 excluded over Q (inverse/rotation_round.md)
+   - Scope: lambda = 0, source alpha d_phi + beta d_z with alpha != 0, round axis, meridional off-diagonal axis strain h = 0. All g > 0, all profiles, k, s free.
+   - Branch j = 0: guarded Q Groebner basis [1] (Singular, 0.1 s).
+   - Branch j != 0: the 16x10 Macaulay minors are fine (the constant column forces maximal minors to vanish). The gcd in Q[g] of the t-resultants is 1.
+   - Removing the factors g, t, t+2 uses the real region g, t > 0. That is valid for real data only, as stated.
+   - Reruns: rotation_zero.py zero and rotation_zero_elim.py --count 6 both reproduce (rerun_exact_1.txt). rotation_verify.py PASS: all 11 projected rows match the three physical strain contractions at a rational datum.
+   - Grade: ACCEPTED (exact, computer-assisted; reproduced). Missing for full independence: a second implementation of the recursion.
+   - Pressure relation e^2 + C(1+2v0) = 0 at degree 4: shown by round_low.py and the rotation_zero log (h = 0 form 4g p3 + 2g + h3^2). Grade: accepted in outline.
+   - h != 0 chart: two-prime CLAIM (ROR).
+   - Proper (h,g)-only obstruction (degree-46 minors, coprime over Q(h,g)): the argument is sound as written. Not rerun. Grade: accepted in outline.
+
+2. Tilted translational Jordan (round/tilted_jordan.md)
+   - (a) Generic Hessian excluded: universal matching bound 69 plus modular rank 69 at (3,1,4) puts the constant in the row span over Q(ell,t,g).
+     - The logic is valid: specialization rank <= generic rank, and the augmented rank is bounded by the structural matching bound.
+     - Rerun jordan_generic.py PASS (6 s, 0.12 GB).
+     - Grade: ACCEPTED (exact, computer-assisted).
+   - (b) Line (ell,t) = (3,1), all nonzero complex g:
+     - The degree/valuation lifting argument is correct (preserved leading coefficient, g^49 divisibility via the dual-scaled C(0) of exact rank 68).
+     - Evidence: line_g.txt and line_g_symbolic.txt in git. Not rerun by me.
+     - Grade: accepted in outline.
+   - (c) Candidate Hessian set has dimension <= 1:
+     - The chain is generic minor D with g^49 divisibility, shape coefficient C(ell,t) of exact bidegree (9,59) from the grid, and the mixed-line modular gcd x^49. The argument is logically sound.
+     - I reran the mixed-line part: line_pencil.py line --expect-gcd-power 49 PASS (10 s). The symbolic-tail and endpoint-shape grid certificates were not rerun.
+     - Grade: accepted in outline.
+     - Missing for ACCEPTED: rerun of `--symbolic-tail` and `--endpoint-shape --exact-grid`.
+   - JTR1/2: two-prime CLAIM for all remaining Hessians.
+   - Wording, tilted_jordan.md first paragraph: "codimension at least two" means in the 3-dimensional (ell,t,g) space, with g != 0.
+
+3. Centred tilted mode, lambda != 0, zero axis value (modes/tilted_shear.md)
+   - Slice (ell,beta,g) = (3,1,4), and beta = -1 by reflection: Q Singular unit with V0 guard. Rerun tilted_slice.py: basis 1, 0.4 s. Grade: ACCEPTED (exact).
+   - Generic Hessian excluded: weighted-degree-8 Macaulay, modular rank 89 equals the structural bound 89. Rerun jordan_generic.py --sector centered PASS. Grade: ACCEPTED (exact, computer-assisted).
+   - Exponent lambda = -2b and the reduction to six scalars: rest on X26 axis_conditions (19)-(20) and the slot analysis. Grade: accepted in outline.
+   - Full sector: two-prime CLAIM (TSC).
+
+4. Invariant shear lambda = 0 (axis/inverse.md, generic.md, projective.md)
+   - inverse.md: reduction to 8 numbers and nine necessary equations through flux degree 13.
+     - The recursion is plausible; the slot functional (N-4)(N-5)B + 30D was not rechecked.
+     - The design example built from these equations independently has the predicted extra strain jet (the parent's own engine, t3_design).
+     - Grade: accepted in outline.
+   - projective.md uniform finiteness over (f3,V0,S2) at every ell, g != 0:
+     - The exact Q charts contain ell, ell^2 and 1. Rerun boundary_slice.py --verify-three PASS (1 s).
+     - Graded Nakayama plus filtered lifting is correct. Top-form specialization is handled correctly: projective.py uses the universal top weight, so a vanishing coefficient drops out rather than lowering the weight.
+     - Grade: ACCEPTED (exact, computer-assisted). Scope: necessary equations only, so the statement is about candidates, not modes.
+   - projective.md "dim <= 1 at generic Hessian and at (1,2)": affine unit and boundary cone dimension 2 mod 40009 at (ell,g) = (1/2,4), then upper semicontinuity for a proper weighted-projective family. The argument is valid. Not rerun (needs the prime-0 regeneration). Grade: accepted in outline.
+   - "Fibre dimension <= 2 at every strength": accepted in outline.
+   - generic.md resultant propositions (lower data (ell,g,f3,v0,f4) and (ell,g,f3,v0)): the formal-resultant logic is correct. Not rerun. Grade: accepted in outline.
+   - Fixed Hessian (1,2), six inputs free, unit at 40009 and 40031: I reran cluster_shear.py fixed at both primes, UNIT in 3.6 s with identical input hashes (rerun_fixed_shear.txt). Grade: two-prime CLAIM. Emptiness over Q at (1,2) is open, as the lane says.
+   - Universal eight-parameter system: no answer (SHU).
+
+5. Real lambda != 0, pure meridional shear, round axis (round/real_round.md)
+   - Scope: A_x(0) = 0 sub-chart only, as stated.
+   - Generic (s,E) excluded: the augmented rank bound (92-14)+9 = 87 uses the exact Bareiss rank over Q[s,E] on the 20x14 block, with modular rank 87. Valid. Rerun real_fibre.py PASS (2 s). Grade: ACCEPTED (exact, computer-assisted).
+   - Slice (s,E) = (2,4): Q unit (real_slice_q.txt). Not rerun. Grade: accepted in outline.
+   - "At most three lambda^2 at d^2 = 4": an intricate endpoint/degree-preservation argument. Not rerun. Grade: accepted in outline at best; treat as CLAIM until rerun.
+   - The lane correctly records the failed residue certificates. No candidate was constructed.
+
+Overstatements: none material found in the sector files. result_1.md reads all cluster outcomes correctly. Cited evidence files (26 checked) are all in git.
+
+Files: swarm/X79/review/sectors/
+- regen_hashes.txt
+- rerun_exact_1.txt (rotation_zero, rotation_zero_elim, tilted_slice)
+- rerun_exact_2.txt (jordan_generic x2, real_fibre, boundary_slice, rotation_verify)
+- rerun_line_mixed.txt
+- rerun_fixed_shear.txt
+- check_reduced.py / check_reduced.txt

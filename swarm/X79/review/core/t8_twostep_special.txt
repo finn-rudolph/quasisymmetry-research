@@ -1,0 +1,10 @@
+{"case": "random 1", "m0": [3, 3, 3], "m1": [5, 5, 5], "m2": [6, 5, 4], "m3": [7, 5, 2], "m4": [8, 5, 0], "m5": [9, 5, 0], "m6": [10, 5, 0], "m7": [11, 5, 0]}
+{"case": "random 2", "m0": [3, 3, 3], "m1": [5, 5, 5], "m2": [6, 5, 4], "m3": [7, 5, 2], "m4": [8, 5, 0], "m5": [9, 5, 0], "m6": [10, 5, 0], "m7": [11, 5, 0]}
+{"case": "solovev c=2 axis (non-round)", "m0": [3, 3, 3], "m1": [5, 5, 5], "m2": [6, 5, 4], "m3": [7, 5, 2], "m4": [8, 5, 0], "m5": [9, 5, 0], "m6": [10, 5, 0], "m7": [11, 5, 0]}
+{"case": "solovev c=4 axis (round)", "m0": [3, 3, 3], "m1": [5, 5, 5], "m2": [6, 5, 4], "m3": [7, 5, 3], "m4": [8, 5, 2], "m5": [9, 5, 2], "m6": [10, 5, 2], "m7": [11, 5, 2]}
+{"case": "pure trace-free sym M, rest 0, c2=1", "sigma": [2, 0], "Gamma": 2, "m4": 0, "m5": 0, "m6": 0}
+{"case": "M = rotation+shear, T=N=0, c=0 (Gamma from M)", "sigma": [0, 1], "Gamma": 1, "m4": 0, "m5": 0, "m6": 0}
+{"case": "M skew + diag shear, N skew, T random", "sigma": [2, 0], "Gamma": 14, "m4": 0, "m5": 0, "m6": 0}
+{"case": "M trace-free sym off-diag, c1 only", "sigma": [0, 2], "Gamma": 6, "m4": 0, "m5": 0, "m6": 0}
+{"case": "control sigma=0 (M conformal+skew)", "sigma": [0, 0], "Gamma": 14, "m4": 2, "m5": 2, "m6": 2}
+{"case": "control Gamma=0", "sigma": [-2, 6], "Gamma": 0, "m4": 1, "m5": 1, "m6": 1}

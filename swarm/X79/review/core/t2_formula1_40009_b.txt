@@ -1,0 +1,18 @@
+{"case": "solovev c=2", "R": "1", "z": "0", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 15, "n_plus_9": 15, "match": true, "sec": 0.1}
+{"case": "solovev c=2", "R": "1", "z": "1/2", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 15, "n_plus_9": 15, "match": true, "sec": 0.1}
+{"case": "solovev c=4", "R": "1", "z": "0", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 17, "n_plus_9": 15, "match": true, "sec": 0.1}
+{"case": "solovev c=4", "R": "1", "z": "1/2", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 15, "n_plus_9": 15, "match": true, "sec": 0.1}
+{"case": "solovev c=4", "R": "1", "z": "1/10", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 15, "n_plus_9": 15, "match": true, "sec": 0.1}
+{"case": "solovev c=2", "R": "7/5", "z": "0", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 15, "n_plus_9": 15, "match": true, "sec": 0.1}
+{"case": "solovev c=2", "R": "1/2", "z": "0", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 15, "n_plus_9": 15, "match": true, "sec": 0.1}
+{"case": "generic", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 15, "n_plus_9": 15, "match": true, "sec": 0.2}
+{"case": "round a=d=12,b=0", "L": 7, "p": 40009, "x18_nullity": 55, "formula": 55, "dimV": 28, "V_minus_W": 17, "n_plus_9": 15, "match": true, "sec": 0.2}
+{"case": "solovev c=2", "R": "1", "z": "0", "L": 11, "p": 40009, "x18_nullity": 68, "formula": 68, "dimV": 25, "V_minus_W": 19, "n_plus_9": 19, "match": true, "sec": 1.8}
+{"case": "solovev c=2", "R": "1", "z": "1/2", "L": 11, "p": 40009, "x18_nullity": 68, "formula": 68, "dimV": 25, "V_minus_W": 19, "n_plus_9": 19, "match": true, "sec": 1.9}
+{"case": "solovev c=4", "R": "1", "z": "0", "L": 11, "p": 40009, "x18_nullity": 70, "formula": 70, "dimV": 27, "V_minus_W": 21, "n_plus_9": 19, "match": true, "sec": 1.8}
+{"case": "solovev c=4", "R": "1", "z": "1/2", "L": 11, "p": 40009, "x18_nullity": 68, "formula": 68, "dimV": 25, "V_minus_W": 19, "n_plus_9": 19, "match": true, "sec": 1.8}
+{"case": "solovev c=4", "R": "1", "z": "1/10", "L": 11, "p": 40009, "x18_nullity": 68, "formula": 68, "dimV": 25, "V_minus_W": 19, "n_plus_9": 19, "match": true, "sec": 1.9}
+{"case": "solovev c=2", "R": "7/5", "z": "0", "L": 11, "p": 40009, "x18_nullity": 68, "formula": 68, "dimV": 25, "V_minus_W": 19, "n_plus_9": 19, "match": true, "sec": 1.8}
+{"case": "solovev c=2", "R": "1/2", "z": "0", "L": 11, "p": 40009, "x18_nullity": 68, "formula": 68, "dimV": 25, "V_minus_W": 19, "n_plus_9": 19, "match": true, "sec": 1.8}
+{"case": "generic", "L": 11, "p": 40009, "x18_nullity": 68, "formula": 68, "dimV": 25, "V_minus_W": 19, "n_plus_9": 19, "match": true, "sec": 2.3}
+{"case": "round a=d=12,b=0", "L": 11, "p": 40009, "x18_nullity": 70, "formula": 70, "dimV": 27, "V_minus_W": 21, "n_plus_9": 19, "match": true, "sec": 2.3}

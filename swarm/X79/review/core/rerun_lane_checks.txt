@@ -1,0 +1,77 @@
+== type/check.py 
+/home/d92/Code/mhd/.venv/bin/python: can't open file '/home/d92/Code/mhd/check.py': [Errno 2] No such file or directory
+Command exited with non-zero status 2
+0.11 s 12016 KB
+{"case": "ordinary", "m": 2, "prime": 40009, "dimensions": [6, 5, 4]}
+{"case": "ordinary", "m": 2, "prime": 40031, "dimensions": [6, 5, 4]}
+{"case": "ordinary", "m": 3, "prime": 40009, "dimensions": [7, 5, 2]}
+{"case": "ordinary", "m": 3, "prime": 40031, "dimensions": [7, 5, 2]}
+{"case": "ordinary", "m": 4, "prime": 40009, "dimensions": [8, 5, 0]}
+{"case": "ordinary", "m": 4, "prime": 40031, "dimensions": [8, 5, 0]}
+{"case": "ordinary", "m": 5, "prime": 40009, "dimensions": [9, 5, 0]}
+{"case": "ordinary", "m": 5, "prime": 40031, "dimensions": [9, 5, 0]}
+{"case": "ordinary", "m": 6, "prime": 40009, "dimensions": [10, 5, 0]}
+{"case": "ordinary", "m": 6, "prime": 40031, "dimensions": [10, 5, 0]}
+{"case": "shear_free", "m": 2, "prime": 40009, "dimensions": [6, 5, 4]}
+{"case": "shear_free", "m": 2, "prime": 40031, "dimensions": [6, 5, 4]}
+{"case": "shear_free", "m": 3, "prime": 40009, "dimensions": [7, 5, 3]}
+{"case": "shear_free", "m": 3, "prime": 40031, "dimensions": [7, 5, 3]}
+{"case": "shear_free", "m": 4, "prime": 40009, "dimensions": [8, 5, 2]}
+{"case": "shear_free", "m": 4, "prime": 40031, "dimensions": [8, 5, 2]}
+{"case": "shear_free", "m": 5, "prime": 40009, "dimensions": [9, 5, 2]}
+{"case": "shear_free", "m": 5, "prime": 40031, "dimensions": [9, 5, 2]}
+{"case": "shear_free", "m": 6, "prime": 40009, "dimensions": [10, 5, 2]}
+{"case": "shear_free", "m": 6, "prime": 40031, "dimensions": [10, 5, 2]}
+{"case": "gamma_zero", "m": 2, "prime": 40009, "dimensions": [6, 5, 4]}
+{"case": "gamma_zero", "m": 2, "prime": 40031, "dimensions": [6, 5, 4]}
+{"case": "gamma_zero", "m": 3, "prime": 40009, "dimensions": [7, 5, 2]}
+{"case": "gamma_zero", "m": 3, "prime": 40031, "dimensions": [7, 5, 2]}
+{"case": "gamma_zero", "m": 4, "prime": 40009, "dimensions": [8, 5, 1]}
+{"case": "gamma_zero", "m": 4, "prime": 40031, "dimensions": [8, 5, 1]}
+{"case": "gamma_zero", "m": 5, "prime": 40009, "dimensions": [9, 5, 1]}
+{"case": "gamma_zero", "m": 5, "prime": 40031, "dimensions": [9, 5, 1]}
+{"case": "gamma_zero", "m": 6, "prime": 40009, "dimensions": [10, 5, 1]}
+{"case": "gamma_zero", "m": 6, "prime": 40031, "dimensions": [10, 5, 1]}
+PASS
+1.27 s 31792 KB
+== round/shear_free.py 
+/home/d92/Code/mhd/.venv/bin/python: can't open file '/home/d92/Code/mhd/shear_free.py': [Errno 2] No such file or directory
+Command exited with non-zero status 2
+0.12 s 12204 KB
+Y Q on s=0: 2*h*(h**2*t**4 + 6*h**2*t**2 + 16*h**2 + 6*h*t**3 + 28*h*t + 9*t**2 - 2)/(t**2 + 2)**3
+Y Q at axis: h*(8*h**2 - 1)/2
+X Y Q at axis: -h*(4*h**2 + 1)/4
+gcd: h
+1.10 s 66544 KB
+== axis/strain_test.py 
+/home/d92/Code/mhd/.venv/bin/python: can't open file '/home/d92/Code/mhd/strain_test.py': [Errno 2] No such file or directory
+Command exited with non-zero status 2
+0.10 s 12056 KB
+L 4 Q meridional rank 10 axis J nullity 35 axis strain image 2
+L 5 Q meridional rank 20 axis J nullity 44 axis strain image 2
+L 6 Q meridional rank 35 axis J nullity 51 axis strain image 2
+L 7 Q meridional rank 56 axis J nullity 55 axis strain image 2
+L 8 Q meridional rank 82 axis J nullity 57 axis strain image 1
+L 9 Q meridional rank 110 axis J nullity 60 axis strain image 0
+L 10 Q meridional rank 139 axis J nullity 65 axis strain image 0
+arbitrary-radius negative-I check {'L': 9, 'hessian': ['32', '0', '16'], 'meridional_rank': 112, 'full_J_nullity': 58, 'strain_image_dimension': 0, 'verdict': 'regular somewhere'}
+both varying profiles and tilted Hessian: exact normalized direction jets agree with the original squared-radius GS assembly at both primes.
+PASS
+0.58 s 65560 KB
+== axis/query.py --stages 7 8 9
+/home/d92/Code/mhd/.venv/bin/python: can't open file '/home/d92/Code/mhd/query.py': [Errno 2] No such file or directory
+Command exited with non-zero status 2
+0.11 s 12080 KB
+{"L": 7, "hessian": ["8", "0", "8"], "meridional_rank": 56, "full_J_nullity": 55, "strain_image_dimension": 2, "verdict": "undecided at this order"}
+{"L": 8, "hessian": ["8", "0", "8"], "meridional_rank": 82, "full_J_nullity": 57, "strain_image_dimension": 1, "verdict": "undecided at this order"}
+{"L": 9, "hessian": ["8", "0", "8"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+0.24 s 32380 KB
+== axis/rational_rank.py 
+/home/d92/Code/mhd/.venv/bin/python: can't open file '/home/d92/Code/mhd/rational_rank.py': [Errno 2] No such file or directory
+Command exited with non-zero status 2
+0.11 s 12272 KB
+{"L": 9, "arithmetic": "Q", "shape": [120, 135], "rank": 111, "J_nullity": 59}
+{"L": 10, "arithmetic": "Q", "shape": [165, 165], "rank": 140, "J_nullity": 64}
+{"L": 11, "arithmetic": "Q", "shape": [220, 198], "rank": 173, "J_nullity": 68}
+PASS
+0.65 s 33748 KB

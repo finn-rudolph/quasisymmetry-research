@@ -1,0 +1,8 @@
+a=3 d=1
+{"L": 9, "prime": 40009, "rank": 672, "nullity": 59, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 
+{"L": 9, "prime": 40031, "rank": 672, "nullity": 59, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 
+PASS
+a=2 d=5
+{"L": 9, "prime": 40009, "rank": 672, "nullity": 59, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 
+{"L": 9, "prime": 40031, "rank": 672, "nullity": 59, "regular_nullity": 58, "residual_max": 0, "G": 0, "gradp0": [0, 0, 
+PASS

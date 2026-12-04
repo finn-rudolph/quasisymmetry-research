@@ -1,0 +1,15 @@
+{"case": "model", "z": "7/240", "T": "97/120", "p": 40009, "L": 9, "nullity": 59, "regular": 58, "sec": 0.2}
+{"case": "model", "z": "9/380", "T": "161/190", "p": 40009, "L": 9, "nullity": 59, "regular": 58, "sec": 0.2}
+{"case": "model", "z": "7/240", "T": "97/120", "p": 40009, "L": 12, "nullity": 74, "regular": 73, "sec": 1.3}
+{"case": "model", "z": "9/380", "T": "161/190", "p": 40009, "L": 12, "nullity": 74, "regular": 73, "sec": 1.9}
+{"case": "model", "z": "7/240", "T": "97/120", "p": 40009, "L": 15, "nullity": 89, "regular": 88, "sec": 6.5}
+{"case": "model", "z": "9/380", "T": "161/190", "p": 40009, "L": 15, "nullity": 89, "regular": 88, "sec": 5.5}
+{"case": "witness z=1/200", "p": 40009, "L": 9, "nullity": 58, "regular": 58, "sec": 0.2}
+{"case": "model", "z": "7/240", "T": "97/120", "p": 40031, "L": 9, "nullity": 59, "regular": 58, "sec": 0.2}
+{"case": "model", "z": "9/380", "T": "161/190", "p": 40031, "L": 9, "nullity": 59, "regular": 58, "sec": 0.2}
+{"case": "model", "z": "7/240", "T": "97/120", "p": 40031, "L": 12, "nullity": 74, "regular": 73, "sec": 1.2}
+{"case": "model", "z": "9/380", "T": "161/190", "p": 40031, "L": 12, "nullity": 74, "regular": 73, "sec": 1.2}
+{"case": "model", "z": "7/240", "T": "97/120", "p": 40031, "L": 15, "nullity": 89, "regular": 88, "sec": 5.5}
+{"case": "model", "z": "9/380", "T": "161/190", "p": 40031, "L": 15, "nullity": 89, "regular": 88, "sec": 5.4}
+{"case": "witness z=1/200", "p": 40031, "L": 9, "nullity": 58, "regular": 58, "sec": 0.2}
+witness G = 23/4  dF^dG(R,z) = 414

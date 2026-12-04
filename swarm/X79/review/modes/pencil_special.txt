@@ -1,0 +1,4 @@
+{"case": "quadratic round", "rand1": 0, "rand2": 0, "0": 2, "i": 2, "-i": 2}
+{"case": "round times (1+x)", "rand1": 0, "rand2": 0, "0": 2, "i": 2, "-i": 2}
+{"case": "round + y^3", "rand1": 0, "rand2": 0, "0": 2, "i": 2, "-i": 2}
+{"case": "quadratic nonround", "rand1": 0, "rand2": 0, "0": 2, "i": 2, "-i": 2}

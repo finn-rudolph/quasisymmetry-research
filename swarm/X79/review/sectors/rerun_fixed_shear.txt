@@ -1,0 +1,6 @@
+Guarded input shear_fixed_40009_13_1_2.in bytes 59415 sha256 a9d38b4288a56bdd30377401b17413b5edb58577af251357f68bed78c93777a8
+UNIT (g1, 1 elements); input sha256 a9d38b4288a56bdd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.6 s; peak 0.23 GB
+UNIT: the stated guarded invariant-shear locus is empty modulo this prime.
+Guarded input shear_fixed_40031_13_1_2.in bytes 59445 sha256 c90ccd91989263e330829d576107800020a633498c4dfc8545f336fa373c203e
+UNIT (g1, 1 elements); input sha256 c90ccd91989263e3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.6 s; peak 0.23 GB
+UNIT: the stated guarded invariant-shear locus is empty modulo this prime.
