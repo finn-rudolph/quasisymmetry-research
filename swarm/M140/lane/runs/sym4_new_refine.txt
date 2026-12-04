@@ -1,1 +1,5 @@
 pt 0 it 0 scaled residual 1.157e-12
+pt 0 it 1 scaled residual 1.407e-14
+pt 0 it 2 scaled residual 1.493e-16
+pt 0 it 3 scaled residual 1.404e-18
+pt 0: D2k = 2.13388579015326 hF = -0.451243560077 |Da| = 0.11264188; order-5 equation scaled by its gradient: -6.016e-03; singular values of scaled 8x8 Jacobian: 2.60e+00 .. 3.91e-04

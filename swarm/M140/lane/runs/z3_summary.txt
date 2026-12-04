@@ -1,0 +1,16 @@
+zj_seed1.json                          D2k  -17.2889 D3k    -2.636 sym 2.6e+00 |Da| 1.90 order<=3 res 3e-15 order-4 scaled 1.1e-02 2.2e-02 2.5e-03 4.0e-03
+zj_seed1.json                          D2k   +1.3881 D3k   -24.638 sym 2.2e+00 |Da| 3.52 order<=3 res 8e-16 order-4 scaled 8.5e-04 5.8e-03 2.7e-04 2.3e-04
+zj_seed5.json                          D2k   -1.6416 D3k    +0.000 sym 3.0e-20 |Da| 1.62 order<=3 res 1e-15 order-4 scaled 5.5e-03 1.5e-02 6.3e-23 5.4e-04
+zj_seed5.json                          D2k   +4.5549 D3k    -0.721 sym 5.1e-01 |Da| 1.50 order<=3 res 3e-15 order-4 scaled 3.8e-03 1.5e-03 4.5e-04 9.0e-06
+zj_seed5.json                          D2k   +6.9104 D3k    -0.000 sym 8.6e-25 |Da| 0.75 order<=3 res 4e-15 order-4 scaled 1.5e-02 4.6e-02 4.1e-26 1.9e-02
+zj_seed5.json                          D2k   -0.8515 D3k    -0.000 sym 2.3e-15 |Da| 1.17 order<=3 res 2e-14 order-4 scaled 4.8e-02 6.4e-02 8.2e-17 2.5e-02
+zj_seed5.json                          D2k   -2.1093 D3k    +2.108 sym 1.0e+00 |Da| 0.62 order<=3 res 5e-15 order-4 scaled 1.8e-02 8.1e-03 3.9e-03 1.1e-02
+zj_seed5.json                          D2k  -12.9696 D3k    -0.026 sym 5.0e+00 |Da| 1.54 order<=3 res 7e-14 order-4 scaled 1.6e-02 1.4e-02 2.1e-02 3.2e-02
+zj_seed5.json                          D2k  +10.0632 D3k    +0.000 sym 2.5e-16 |Da| 0.71 order<=3 res 2e-14 order-4 scaled 1.1e-02 8.2e-02 7.9e-18 2.1e-02
+zj_seed5.json                          D2k   +5.7928 D3k    +0.000 sym 1.5e-13 |Da| 0.75 order<=3 res 9e-14 order-4 scaled 1.8e-02 3.7e-02 1.6e-15 1.9e-02
+zj_seed5.json                          D2k   -0.6111 D3k    -0.000 sym 2.1e-16 |Da| 1.05 order<=3 res 5e-15 order-4 scaled 3.6e-02 3.3e-02 2.0e-17 3.0e-02
+zj_seed5.json                          D2k  +12.2909 D3k    +0.000 sym 5.7e-20 |Da| 0.71 order<=3 res 3e-15 order-4 scaled 1.9e-02 1.3e-01 1.2e-21 1.5e-04
+zj_seed5.json                          D2k   +6.2779 D3k   -11.813 sym 3.7e-01 |Da| 1.09 order<=3 res 3e-14 order-4 scaled 1.0e-03 3.9e-03 1.2e-03 4.1e-04
+zj_seed5.json                          D2k  -10.0698 D3k    +7.678 sym 1.1e+00 |Da| 0.78 order<=3 res 1e-14 order-4 scaled 3.4e-02 2.5e-03 5.2e-03 3.3e-03
+zj_seed5.json                          D2k  -10.7544 D3k    -0.634 sym 6.0e-01 |Da| 0.84 order<=3 res 9e-15 order-4 scaled 7.7e-03 1.9e-03 7.3e-04 1.3e-03
+total 15 real Z_3 points: non-symmetric +3 -5, symmetric +4 -3; min over points of max order-4: 3.76e-03

@@ -17,7 +17,7 @@ F3 = (F / rn)[:, :13]
 for r, f4, f3 in zip(rows, F4, F3):
     print('%-38s D2k %+9.4f D3k %+9.3f sym %.1e |Da| %.2f order<=3 res %.0e order-4 scaled %s' % (
         r['file'].split('/')[-1], r['D2k'], r['D3k'], r['sym'], r['Da'], np.abs(f3).max(),
-        np.array2string(np.abs(f4), precision=1)))
+        ' '.join('%.1e' % v for v in np.abs(f4))))
 d2 = np.array([r['D2k'] for r in rows]); sym = np.array([r['sym'] for r in rows]) < 1e-8
 print('total %d real Z_3 points: non-symmetric +%d -%d, symmetric +%d -%d; min over points of max order-4: %.2e' % (
     len(rows), ((d2 > 0) & ~sym).sum(), ((d2 < 0) & ~sym).sum(), ((d2 > 0) & sym).sum(), ((d2 < 0) & sym).sum(),

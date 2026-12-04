@@ -1,4 +1,4 @@
-STATUS 10:07 | now: complex probes (generic Z'_J seed 2, symmetric seeds 11, 12); 40-digit refinement of a sixth Z_4^sigma point | since last: two Z_4^sigma points certified by Krawczyk on the square symmetric system, D^2 k in [4.542649198522954294, 4.542649198522954581] and [-2.6458308714648330, -2.6458308714648329]: both signs at order 4 now exact | next: complex results into result.md; final sync
+STATUS 10:25 | now: complex symmetric probes (seeds 11 at J = 6, 12 at J = 4, 13 at J = 3); census script for complex Z_4^sigma points ready | since last: complex symmetric seed 11: 31 complex Z_4^sigma points, none reaches Z_5^sigma (floors 1e-5 .. 5e-5); complex generic Z'_J seed 2: Z'_3 2/16, Z'_4 none; sixth real Z_4^sigma point refined (D^2 k = +2.1339); Z_3 census: 15 real points, none in Z_4 | next: census, result.md item 7, final sync
 # M140 notes
 
 ## Engine (08:50)
@@ -143,3 +143,15 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
 - D^2 k != 0 at all these points, so k is not constant along the orbit: they are off the Killing locus.
 - Sixth real Z_4^sigma point (from the real Z'_4 probe, h_F = -0.451) collected (`lane/collect_sym4.py` now also reads
   zjp runs; `lane/runs/sym4_new.json`); 40-digit refinement running (`lane/runs/sym4_new_refine.txt`).
+
+## 10:25: complex probes
+- `lane/zc.py 64 2 5` (`lane/runs/zc_seed2.txt`): generic complex Z'_J: 51, 16, 2 converged at J = 1, 2, 3; Z'_4 and
+  Z'_5 none (floors 5e-5, 2.6e-5). With seed 1 (3 points at J = 3, none at 4): no excess point of generic Z'_4 found.
+- `lane/zsymc.py 120 11 6` (`lane/runs/zsymc_seed11.txt`): complex symmetric: 120, 116, 96, 31 converged at J = 1..4;
+  J = 5 from the 31 Z_4^sigma points: 0 converged, floors 9.9e-6 .. 4.7e-5. No point of Z_5^sigma.
+- `lane/z3_summary.py` (`lane/runs/z3_summary.txt`): 15 real Z_3 points (non-symmetric 3+, 5-; symmetric 4+, 3-);
+  largest scaled order-4 function >= 3.8e-3 at each.
+- Sixth real Z_4^sigma point refined (`lane/runs/sym4_new_refine.txt`): D^2 k = +2.13388579015, h_F = -0.45124,
+  |Da| = 0.113, order-5 scaled -6.0e-3.
+- `lane/sym4c_census.py`: all Z_4^sigma points found (complex runs + real), conjugates merged, ninth equation scaled
+  by its gradient at each. On the six real ones: 1.6e-5, 2.6e-5, 1.3e-4, 1.1e-3, 6.5e-3, 1.0e-2.

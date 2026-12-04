@@ -1,0 +1,2 @@
+=== complex symmetric J = 1: converged 120 / 120 (40 s), of which real 0; residual quantiles 9.86e-17 2.35e-16 1.09e-15
+=== complex symmetric J = 2: converged 114 / 120 (255 s), of which real 0; residual quantiles 2.39e-16 1.36e-15 1.72e-14

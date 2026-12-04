@@ -15,8 +15,8 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
      Krawczyk test** (50 digits, box radius 1e-18, contraction 0.10; exact, internally checked); a second real point with
      D^2 k in [+1.3880608204433282, +1.3880608204433284] **is certified the same way** (contraction 0.018); six more
      float points of both signs.
-   - Z_4: five distinct real points on the symmetric stratum (40 digits, residual <= 1e-25, isolated in the full
-     Z_4), D^2 k = +4.54265, +23.97342, +1.17766, -0.270575, -2.645831; two of them **certified** (Krawczyk on the
+   - Z_4: six distinct real points on the symmetric stratum (40 digits, residual <= 1e-25, isolated in the full
+     Z_4), D^2 k = +4.54265, +23.97342, +1.17766, -0.270575, -2.645831, +2.133886; two of them **certified** (Krawczyk on the
      square 8 x 8 symmetric system; the other nine equations of Z_4 vanish identically on the symmetric stratum and
      are enclosed as exactly 0): D^2 k in [4.54264919852295429, 4.54264919852295459] and
      [-2.6458308714648330, -2.6458308714648329]. Exact (interval), internally checked.
@@ -70,18 +70,23 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
    (`lane/runs/krawczyk_seed1_1.txt`, l_FG fixed): certified likewise, D^2 k in [1.38806082044332821,
    1.38806082044332837], h_F = -1.688580952306, |Da| >= 3.5249. Seed 5 (`lane/runs/zj_seed5.txt`): six more
    non-symmetric points, D^2 k = +4.555, +6.278, -2.109, -12.970, -10.070, -10.754 (float, residual <= 2e-13).
+   Census of all 15 real Z_3 points found (`lane/z3_summary.py`, `lane/runs/z3_summary.txt`): non-symmetric 3
+   positive, 5 negative; symmetric 4 positive, 3 negative; at every one the largest scaled order-4 function is
+   >= 3.8e-3 (none lies in Z_4).
    All rely on X75's identity that the mixed parts of D^j M vanish once lower orders do (only M(A,A,A) is
    imposed; the mixed parts are 1e-11 .. 1e-13 at all points) and on M(B,B,B) = conj M(A,A,A) on real data.
 3. **Arcs of Z_3** (`lane/trace.py`, `lane/runs/trace_seed1_*.txt`): continuation 200 steps each way; D^2 k keeps its
    sign on each arc; three arcs run to large constants, one runs into the symmetric stratum. Numerical.
 4. **Symmetric stratum** (`lane/zsym.py`; `lane/runs/zsym_seed2.txt`, `zsym_seed3.txt`): J = 1, 2, 3 both signs
    (155/45, 101/56, 75/46 of 200 starts). Real Z_4^sigma (`lane/collect_sym4.py`, `lane/runs/sym4_all.json`,
-   refined in `lane/runs/sym4_all_refine.txt`, `sym4_all_mp.json`): five distinct points, D^2 k = +4.542649198523,
+   refined in `lane/runs/sym4_all_refine.txt`, `sym4_all_mp.json`): five distinct points from zsym and z4_ls, D^2 k = +4.542649198523,
    +23.973417227722, +1.177663979067, -0.270574848122, -2.645830871465 (h_F = -0.0867, -0.188, -1.031, -1.288,
    -0.372; |Da| = 0.20, 0.52, 2.99, 2.84, 0.36); scaled residual <= 1e-25; regular (smallest singular value of the
    scaled 8 x 8 Jacobian 7e-4, 3e-5, 6e-5, 2e-6, 6e-4); the first is isolated in the full 17-equation Z_4 (rank 14,
    `lane/sym_isolated.py`). Numerical (to 1e-20); points 0 and 4 exact (interval, `lane/krawczyk_sym.py`,
-   `lane/runs/krawczyk_sym4_0.txt`, `krawczyk_sym4_4.txt`, contractions 0.0024, 0.015). A sixth point (h_F = -0.451) came from the Z'_J probe.
+   `lane/runs/krawczyk_sym4_0.txt`, `krawczyk_sym4_4.txt`, contractions 0.0024, 0.015). A sixth point came from the real Z'_4 probe (`lane/runs/sym4_new_refine.txt`): D^2 k = +2.133885790153,
+   h_F = -0.451244, |Da| = 0.113, numerical (to 1e-18). Order-5 equation (scaled by its gradient) at the six
+   points: 1.4e-3, 9.8e-3, -2.6e-5, -1.6e-5, 1.9e-4, -6.0e-3; none zero.
 5. **No real non-symmetric point of Z_4 or Z'_4 found.** `lane/z4_generic.py`: along 400 points of the traced Z_3
    arcs the four order-4 functions never vanish together (largest scaled one >= 1.9e-2). `lane/z4_ls.py`: least
    squares on the full Z_4 from 80 arc points: 14 converge, all on the symmetric stratum. `lane/zjp.py 64 7 5`
