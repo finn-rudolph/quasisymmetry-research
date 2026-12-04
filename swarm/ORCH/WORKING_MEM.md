@@ -63,9 +63,9 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 
 ## Strategy agent for round 16 (the user, 3 Dec 20:5x; not a lane)
 
-Fable xhigh, cores 8-11, 3 GB, no time limit; the user's prompt plus setup and sources. Writes `rounds/R16/STRATEGY.md`
-(or `swarm/ORCH/STRATEGY16.md` if R16 is not open yet: then move it), notes in `swarm/ORCH/strategy16/`. Open R16
-after R15's close as usual (it must not create rounds/R16 itself).
+Fable xhigh, cores 8-11, 3 GB, no time limit; the user's prompt plus setup and sources. Writes `rounds/R16/STRATEGY.md` (the
+user made rounds/R16/ at 21:06; open_round.sh now fills an existing folder and keeps its files), notes in
+`swarm/ORCH/strategy16/`. Open R16 after R15's close as usual.
 
 ## Round 15 close (started 3 Dec 20:35; the user: "if the referees are ready, close the round")
 
