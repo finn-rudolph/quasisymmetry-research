@@ -1,0 +1,11 @@
+Both weighted Fischer adjoints, all monomial pairs in degrees 0 through 6: OK
+Cartesian compatibility, m=1: three curvature symbols and m*(tau+D)*c*X**(m-1) OK (D and E independent)
+Cartesian compatibility, m=2: three curvature symbols and m*(tau+D)*c*X**(m-1) OK (D and E independent)
+Cartesian compatibility, m=3: three curvature symbols and m*(tau+D)*c*X**(m-1) OK (D and E independent)
+Cartesian compatibility, m=4: three curvature symbols and m*(tau+D)*c*X**(m-1) OK (D and E independent)
+Exact Solovev pressure equilibrium: upper=-5/2, lower=2, J_T=9/2, b=3, nu=-5/6, W=-1215/2.
+All exact checks passed.
+
+real	0m53.131s
+user	0m52.457s
+sys	0m0.180s

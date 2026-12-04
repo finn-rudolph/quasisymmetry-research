@@ -43,7 +43,7 @@ request, S4 by hand, X72's write-up, P6's map.
   (14:35-15:45; resumed by SendMessage 15:5x). Census jobs C13, C17, C11 lost to a quoting bug in census.sh (OUT
   rows); the lane fixes and resubmits. Its 14:17 status: a new 3-dim family of non-Killing symmetric helical-axis
   germs with pressure at levels <= 4 (vacuum slice = P*); old worktree mhd_m141 (e8852b8) still on the cluster.
-- **X82 ENDED 16:31, referee running (cores 0-3, 3 GB)**; started 4 Dec 16:00 (Astra xhigh, cores 0-3, 2 GB, 4 h): pressure by X80's local method; no brief writer
+- **X82 ENDED 16:31 and refereed: (a), (b), (c) ACCEPTED**; started 4 Dec 16:00 (Astra xhigh, cores 0-3, 2 GB, 4 h): pressure by X80's local method; no brief writer
   (the user), BRIEF.md points to X80's and M139's reviews. For the merge: X80 referee's note W != 0 on every (N)
   axis (W = -Hess psi(grad F x B, grad F x B), kappa > 0 by [d062b43e]) needs a check.
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's

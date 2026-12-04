@@ -1,0 +1,151 @@
+=== swarm/sw run X82 swarm/X82/review/axis_identities.py 4 1
+degree 0: 5 equations, 9 unknowns, rank 5, 4 free (random)
+degree 1: 18 equations, 24 unknowns, rank 17, 7 free (random)
+degree 2: 36 equations, 42 unknowns, rank 33, 9 free (random)
+jet: stage 4 (all conditions of degree <= 2 vanish exactly), p0 = -1, l0 = -7/3, 20 free coefficients drawn at random (seed 1)
+values at 0: b = 1, kappa = 3*sqrt(2)/2, kappa' = -107*sqrt(2)/4, tau = -7/12, A11 = -1/6, A12 = -5/12, A21 = 35/12, J_T = 10/3, nu = -1, sigma = -18, sigma' = 9/2, W = -18
+  -HessPsi(L,L) = -1, -HessPsi(N,L) = -18, S(N,N) = 107/6, S(N,L) = 9/4
+  (2) b(A21-A12) = J_T: exact 0
+  J_T = -p0 - l0 (one-system at 0): exact 0
+  grad H(0) = 2 b^2 kappa N: exact 0
+  (3a) nu = tau + A12 = -HessPsi(L,L)/F0: exact 0
+  (3b) sigma = kappa'/kappa + A11 = -HessPsi(N,L)/F0: exact 0
+  (1) W = 4 b^6 kappa^2 nu: exact 0
+  (5a) S(N,N) = -a kappa'/kappa: exact 0
+  (5b) S(N,L) = -a sigma'/(2 nu): exact 0
+  S(T,.) = 0, tr S = 0: exact 0
+control: tau + A21 + HessPsi(L,L) = 10/3 (= J_T/b: True)
+ALL OK
+
+real	0m3.900s
+user	0m3.724s
+sys	0m0.115s
+exit 0
+=== swarm/sw run X82 swarm/X82/review/axis_identities.py 4 2
+degree 0: 5 equations, 9 unknowns, rank 5, 4 free (random)
+degree 1: 18 equations, 24 unknowns, rank 17, 7 free (random)
+degree 2: 36 equations, 42 unknowns, rank 33, 9 free (random)
+jet: stage 4 (all conditions of degree <= 2 vanish exactly), p0 = -8, l0 = -7/3, 20 free coefficients drawn at random (seed 2)
+values at 0: b = 1, kappa = sqrt(481)/15, kappa' = -16324*sqrt(481)/36075, tau = 45014/7215, A11 = 6739/2405, A12 = -53264/7215, A21 = 7097/2405, J_T = 31/3, nu = -550/481, sigma = -1917/481, sigma' = -2760230/694083, W = -88/9
+  -HessPsi(L,L) = -550/481, -HessPsi(N,L) = -1917/481, S(N,N) = 16324/2405, S(N,L) = -25093/14430
+  (2) b(A21-A12) = J_T: exact 0
+  J_T = -p0 - l0 (one-system at 0): exact 0
+  grad H(0) = 2 b^2 kappa N: exact 0
+  (3a) nu = tau + A12 = -HessPsi(L,L)/F0: exact 0
+  (3b) sigma = kappa'/kappa + A11 = -HessPsi(N,L)/F0: exact 0
+  (1) W = 4 b^6 kappa^2 nu: exact 0
+  (5a) S(N,N) = -a kappa'/kappa: exact 0
+  (5b) S(N,L) = -a sigma'/(2 nu): exact 0
+  S(T,.) = 0, tr S = 0: exact 0
+control: tau + A21 + HessPsi(L,L) = 31/3 (= J_T/b: True)
+ALL OK
+
+real	0m4.274s
+user	0m4.108s
+sys	0m0.104s
+exit 0
+=== swarm/sw run X82 swarm/X82/review/axis_identities.py 4 3
+degree 0: 5 equations, 9 unknowns, rank 5, 4 free (random)
+degree 1: 18 equations, 24 unknowns, rank 17, 7 free (random)
+degree 2: 36 equations, 42 unknowns, rank 33, 9 free (random)
+jet: stage 4 (all conditions of degree <= 2 vanish exactly), p0 = -2/5, l0 = 4, 20 free coefficients drawn at random (seed 3)
+values at 0: b = 1, kappa = sqrt(53)/5, kappa' = -577*sqrt(53)/1325, tau = -409/212, A11 = 837/265, A12 = -213/212, A21 = -4881/1060, J_T = -18/5, nu = -311/106, sigma = 52/53, sigma' = -257197/14045, W = -622/25
+  -HessPsi(L,L) = -311/106, -HessPsi(N,L) = 52/53, S(N,N) = 577/265, S(N,L) = -827/265
+  (2) b(A21-A12) = J_T: exact 0
+  J_T = -p0 - l0 (one-system at 0): exact 0
+  grad H(0) = 2 b^2 kappa N: exact 0
+  (3a) nu = tau + A12 = -HessPsi(L,L)/F0: exact 0
+  (3b) sigma = kappa'/kappa + A11 = -HessPsi(N,L)/F0: exact 0
+  (1) W = 4 b^6 kappa^2 nu: exact 0
+  (5a) S(N,N) = -a kappa'/kappa: exact 0
+  (5b) S(N,L) = -a sigma'/(2 nu): exact 0
+  S(T,.) = 0, tr S = 0: exact 0
+control: tau + A21 + HessPsi(L,L) = -18/5 (= J_T/b: True)
+ALL OK
+
+real	0m3.942s
+user	0m3.767s
+sys	0m0.114s
+exit 0
+=== swarm/sw run X82 swarm/X82/review/axis_identities.py 4 4
+degree 0: 5 equations, 9 unknowns, rank 5, 4 free (random)
+degree 1: 18 equations, 24 unknowns, rank 17, 7 free (random)
+degree 2: 36 equations, 42 unknowns, rank 33, 9 free (random)
+jet: stage 4 (all conditions of degree <= 2 vanish exactly), p0 = -2/3, l0 = -3/2, 20 free coefficients drawn at random (seed 4)
+values at 0: b = 1, kappa = 15/4, kappa' = 3, tau = 191/15, A11 = -41/25, A12 = -664/75, A21 = -1003/150, J_T = 13/6, nu = 97/25, sigma = -21/25, sigma' = 20661/250, W = 873/4
+  -HessPsi(L,L) = 97/25, -HessPsi(N,L) = -21/25, S(N,N) = -4/5, S(N,L) = -213/20
+  (2) b(A21-A12) = J_T: exact 0
+  J_T = -p0 - l0 (one-system at 0): exact 0
+  grad H(0) = 2 b^2 kappa N: exact 0
+  (3a) nu = tau + A12 = -HessPsi(L,L)/F0: exact 0
+  (3b) sigma = kappa'/kappa + A11 = -HessPsi(N,L)/F0: exact 0
+  (1) W = 4 b^6 kappa^2 nu: exact 0
+  (5a) S(N,N) = -a kappa'/kappa: exact 0
+  (5b) S(N,L) = -a sigma'/(2 nu): exact 0
+  S(T,.) = 0, tr S = 0: exact 0
+control: tau + A21 + HessPsi(L,L) = 13/6 (= J_T/b: True)
+ALL OK
+
+real	0m3.560s
+user	0m3.402s
+sys	0m0.106s
+exit 0
+=== swarm/sw run X82 swarm/X82/review/axis_identities.py 4 7 sym
+degree 0: 2 equations, 3 unknowns, rank 2, 1 free (random)
+degree 1: 10 equations, 14 unknowns, rank 10, 4 free (random)
+degree 2: 16 equations, 20 unknowns, rank 14, 6 free (random)
+jet: stage 4 (all conditions of degree <= 2 vanish exactly), p0 = 1/2, l0 = 3, 11 free coefficients drawn at random (seed 7)
+values at 0: b = 1, kappa = 1, kappa' = 0, tau = -119/10, A11 = 0, A12 = 49/10, A21 = 7/5, J_T = -7/2, nu = -7, sigma = 0, sigma' = 2051/10, W = -28
+  -HessPsi(L,L) = -7, -HessPsi(N,L) = 0, S(N,N) = 0, S(N,L) = 293/20
+AX_p parameters of the jet: h0 = 7/5, g0 = -14, s0 = 293/20, p0 = 1/2, l0 = 3
+  (2) b(A21-A12) = J_T: exact 0
+  J_T = -p0 - l0 (one-system at 0): exact 0
+  grad H(0) = 2 b^2 kappa N: exact 0
+  (3a) nu = tau + A12 = -HessPsi(L,L)/F0: exact 0
+  (3b) sigma = kappa'/kappa + A11 = -HessPsi(N,L)/F0: exact 0
+  (1) W = 4 b^6 kappa^2 nu: exact 0
+  (5a) S(N,N) = -a kappa'/kappa: exact 0
+  (5b) S(N,L) = -a sigma'/(2 nu): exact 0
+  S(T,.) = 0, tr S = 0: exact 0
+  crossing: kappa = 1, N = e_x, L = -e_z: exact 0
+  crossing: tau = g0/2 - h0 - p0 - l0: exact 0
+  crossing: nu = g0/2: exact 0
+  crossing: S(N,L) = s0: exact 0
+  crossing: sigma' = -g0 s0: exact 0
+control: tau + A21 + HessPsi(L,L) = -7/2 (= J_T/b: True)
+ALL OK
+
+real	0m2.116s
+user	0m1.972s
+sys	0m0.089s
+exit 0
+=== swarm/sw run X82 swarm/X82/review/axis_identities.py 4 8 sym
+degree 0: 2 equations, 3 unknowns, rank 2, 1 free (random)
+degree 1: 10 equations, 14 unknowns, rank 10, 4 free (random)
+degree 2: 16 equations, 20 unknowns, rank 14, 6 free (random)
+jet: stage 4 (all conditions of degree <= 2 vanish exactly), p0 = -2/3, l0 = 3/2, 11 free coefficients drawn at random (seed 8)
+values at 0: b = 1, kappa = 1, kappa' = 0, tau = -7/3, A11 = 0, A12 = 23/6, A21 = 3, J_T = -5/6, nu = 3/2, sigma = 0, sigma' = -59/4, W = 6
+  -HessPsi(L,L) = 3/2, -HessPsi(N,L) = 0, S(N,N) = 0, S(N,L) = 59/12
+AX_p parameters of the jet: h0 = 3, g0 = 3, s0 = 59/12, p0 = -2/3, l0 = 3/2
+  (2) b(A21-A12) = J_T: exact 0
+  J_T = -p0 - l0 (one-system at 0): exact 0
+  grad H(0) = 2 b^2 kappa N: exact 0
+  (3a) nu = tau + A12 = -HessPsi(L,L)/F0: exact 0
+  (3b) sigma = kappa'/kappa + A11 = -HessPsi(N,L)/F0: exact 0
+  (1) W = 4 b^6 kappa^2 nu: exact 0
+  (5a) S(N,N) = -a kappa'/kappa: exact 0
+  (5b) S(N,L) = -a sigma'/(2 nu): exact 0
+  S(T,.) = 0, tr S = 0: exact 0
+  crossing: kappa = 1, N = e_x, L = -e_z: exact 0
+  crossing: tau = g0/2 - h0 - p0 - l0: exact 0
+  crossing: nu = g0/2: exact 0
+  crossing: S(N,L) = s0: exact 0
+  crossing: sigma' = -g0 s0: exact 0
+control: tau + A21 + HessPsi(L,L) = -5/6 (= J_T/b: True)
+ALL OK
+
+real	0m2.123s
+user	0m2.004s
+sys	0m0.080s
+exit 0
+(stage 5, seed 5: the exact degree-3 linear solve in sympy did not finish in 900 s; not needed, stage 4 determines every quantity tested)
