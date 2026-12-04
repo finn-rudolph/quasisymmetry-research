@@ -65,10 +65,11 @@ def table():
     return result
 
 
-def keys(K):
+def keys(K,jordan=False):
     return [(name,i,d-i) for name,top in [('p',K),('q',K),('w',K),('f',K+1)]
             for d in range(top+1) for i in range(d+1)] + [
-                (name,i,0) for name in ['u','v'] for i in range(K)] + [('ell',0,0)]
+                (name,i,0) for name in ['u','v'] for i in range(K)] + [('ell',0,0)] + (
+                    [('eta',0,0),('theta',0,0)] if jordan else [])
 
 
 def falling(n, k):
@@ -77,10 +78,10 @@ def falling(n, k):
     return factorial(n)//factorial(n-k)
 
 
-def matrix(linear,K):
+def matrix(linear,K,jordan=False):
     mons=[(i,d-i) for d in range(K) for i in range(d+1)]
     rows = {(r,i,j):r*len(mons)+h for r in range(5) for h,(i,j) in enumerate(mons)}
-    cols = keys(K)
+    cols = keys(K,jordan)
     M = fmpq_mat(len(rows),len(cols))
     for row,dy,co,((name,dx0,dy0),) in linear:
         for col,(field,i,j) in enumerate(cols):
@@ -89,6 +90,14 @@ def matrix(linear,K):
             rr=rows.get((row,i-dx0,j-dy0+dy))
             if rr is not None:
                 M[rr,col] += co*falling(i,dx0)*falling(j,dy0)
+    if jordan:
+        # Scaled axial translation has projected angular derivatives
+        # (eta*c,eta,0)*exp(-3x); axial rotation contributes theta*exp(-2x).
+        for row,ydeg,co,rate,col in [(0,0,fmpq(1,2),-3,-2),(0,1,1,-3,-2),
+                                     (1,0,1,-3,-2),(2,0,fmpq(1,11),-3,-2),
+                                     (2,0,2,-2,-1),(3,0,1,-2,-1)]:
+            for i in range(K-ydeg):
+                M[rows[row,i,ydeg],len(cols)+col]=co*fmpq(rate**i,factorial(i))
     return M
 
 
@@ -159,7 +168,7 @@ def lowbasis(ker,ks,K):
 def jets(H,ks):
     vals=[]
     for col in range(H.ncols()):
-        byname={name:{} for name in ('p','q','w','f','u','v','ell')}
+        byname={name:{} for name,_,_ in ks}
         for j,(name,i,h) in enumerate(ks):
             if H[j,col]:
                 byname[name][(i,h)]=H[j,col]
@@ -167,11 +176,15 @@ def jets(H,ks):
     return vals
 
 
-def compute(K,extra):
+def compute(K,extra,jordan):
     ts = monotonic()
     lin,quad=table()
-    hi=Span(matrix(lin,K+extra)).kernel
-    ks=keys(K+extra)
+    hi=Span(matrix(lin,K+extra,jordan)).kernel
+    ks=keys(K+extra,jordan)
+    if jordan:
+        for name in ('eta','theta'):
+            assert all(hi[ks.index((name,0,0)),j]==0 for j in range(hi.ncols()))
+        print('first-order Jordan sources both zero',flush=True)
     H,coords=lowbasis(hi,ks,K)
     fields=jets(H,ks)
     # Radial generator restricted to the four profile coordinates (ordinary Taylor coefficients).
@@ -181,7 +194,7 @@ def compute(K,extra):
         for j in range(4):
             dil[i,j]*=2
     print('profile dilation',dil,'characteristic polynomial',dil.charpoly().factor(),flush=True)
-    span=Span(matrix(lin,K))
+    span=Span(matrix(lin,K,jordan))
     mons=list(combinations_with_replacement(range(len(coords)),2))
     n=K*(K+1)//2
     QQ=fmpq_mat(5*n,len(mons))
@@ -218,5 +231,6 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('K',type=int)
     ap.add_argument('--extra',type=int,default=4)
+    ap.add_argument('--jordan',action='store_true')
     a=ap.parse_args()
-    compute(a.K,a.extra)
+    compute(a.K,a.extra,a.jordan)

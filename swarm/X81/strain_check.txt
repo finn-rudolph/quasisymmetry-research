@@ -1,0 +1,3 @@
+six cylindrical compatibility rows vanish identically for an arbitrary displacement
+unit-shear design (a,d)=(1,2), all compatibility rows vanish through j=6
+PASS

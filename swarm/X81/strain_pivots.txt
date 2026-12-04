@@ -1,0 +1,56 @@
+u
+1 4 0 fresh: l*ratio - 1
+2 3 1 fresh: -1/2
+2 4 0 fresh: 1/2*l*ratio - 1/2
+3 3 2 fresh: ratio
+3 4 0 fresh: l*ratio - 2
+4 3 3 fresh: -2/3
+4 3 2 fresh: ratio
+4 4 3 fresh: -1/3*ratio
+4 4 0 fresh: 1/3*l*ratio - 2/3
+5 3 4 fresh: 5/8*ratio
+5 3 3 fresh: -1/2
+5 3 2 fresh: 9/4*ratio
+5 3 1 fresh: 1/2
+5 4 4 fresh: 1/8
+5 4 3 fresh: -3/2*ratio
+5 4 2 fresh: -3/4
+5 4 0 fresh: 5/8*l*ratio - 15/8
+6 3 5 fresh: -9/16
+6 3 4 fresh: 15/16*ratio
+6 3 3 fresh: -3/8
+6 3 2 fresh: 9/8*ratio
+6 3 1 fresh: 3/16
+6 4 5 fresh: -3/16*ratio
+6 4 4 fresh: 3/16
+6 4 3 fresh: -9/8*ratio
+6 4 2 fresh: -3/8
+6 4 0 fresh: 3/16*l*ratio - 9/16
+w
+1 4 0 fresh: l - ratio
+2 3 1 fresh: -1/2*ratio
+2 4 0 fresh: 1/2*l - 1/2*ratio
+3 3 2 fresh: 1
+3 4 0 fresh: l - 2*ratio
+4 3 3 fresh: -2/3*ratio
+4 3 2 fresh: 1
+4 4 3 fresh: -1/3
+4 4 0 fresh: 1/3*l - 2/3*ratio
+5 3 4 fresh: 5/8
+5 3 3 fresh: -1/2*ratio
+5 3 2 fresh: 9/4
+5 3 1 fresh: 1/2*ratio
+5 4 4 fresh: 1/8*ratio
+5 4 3 fresh: -3/2
+5 4 2 fresh: -3/4*ratio
+5 4 0 fresh: 5/8*l - 15/8*ratio
+6 3 5 fresh: -9/16*ratio
+6 3 4 fresh: 15/16
+6 3 3 fresh: -3/8*ratio
+6 3 2 fresh: 9/8
+6 3 1 fresh: 3/16*ratio
+6 4 5 fresh: -3/16
+6 4 4 fresh: 3/16*ratio
+6 4 3 fresh: -9/8
+6 4 2 fresh: -3/8*ratio
+6 4 0 fresh: 3/16*l - 9/16*ratio

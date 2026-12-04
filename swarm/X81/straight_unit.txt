@@ -1,0 +1,14 @@
+flux degree 3 number of residuals 0
+flux degree 4 number of residuals 0
+flux degree 5 number of residuals 0
+flux degree 6 number of residuals 0
+flux degree 7 number of residuals 1
+flux degree 8 number of residuals 2
+flux degree 9 number of residuals 4
+flux degree 10 number of residuals 6
+flux degree 11 number of residuals 9
+flux degree 12 number of residuals 12
+degree 10 shape (108, 157) augmented rank 109 mod membership False
+degree 11 shape (184, 198) augmented rank 184 mod membership False
+degree 12 shape (292, 248) augmented rank 244 mod membership True
+verified identity over Q, nonzero multipliers 242 sha256 43f6d7b7fa04e43f5fa0eeb67c95548f6daa69f90c3873f04c5c18bbdd9ff269

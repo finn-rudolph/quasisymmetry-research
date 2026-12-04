@@ -1,0 +1,5 @@
+den 3*(2*t - 1)**3*(2*t + 1)**3
+number of coefficient conditions 9 first [-196608*e**3, -8192*e**2*(9*b - 4*e), -1024*e*(72*a*e + 9*b**2 - 12*b*e - 8*e**2 + 204*e), -384*(48*a*b*e - 32*a*e**2 + b**3 - 4*b**2*e - 8*b*e**2 + 96*b*e - 312*e**2)]
+basis [7*b**2 + 120*e, b*e, e**2, 4*a + b + 2*e, e + 2*j]
+guard e specialization {} basis [1]
+guard b specialization {e: 0} basis [1]

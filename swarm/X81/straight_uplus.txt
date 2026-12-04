@@ -1,0 +1,7 @@
+j 1 nonzero 0 largest support 0
+j 2 nonzero 1 largest support 16
+j 3 nonzero 6 largest support 51
+j 4 nonzero 15 largest support 101
+j 5 nonzero 26 largest support 185
+{'guard': '0', 'basis': '1'}
+PASS

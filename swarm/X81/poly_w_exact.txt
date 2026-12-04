@@ -1,0 +1,24 @@
+CHART d0 w nz
+low 1 4 0 -g*ell^2 - 2*g*ell*L + g*ell + 2*g*L + 48*E - 4
+low 2 0 1 g^2*ell^2 + 2*g^2*ell*L - g^2*ell - 2*g^2*L - 48*g*E + 4*g
+low 2 3 1 6*g^2*ell^3 + 19/2*g^2*ell^2*L + 32*g^2*ell^2 - g^2*ell*L^2 - 53/2*g^2*ell*L - 38*g^2*ell + g^2*L^2 + 17*g^2*L - 216*g*ell*E + 24*g*E*L + 216*g*E - 3*g*L - 18*g
+low 2 4 0 14*g^2*ell^4 + 27/2*g^2*ell^3*L - 4*g^2*ell^3 + 7*g^2*ell^2*L^2 - 3/2*g^2*ell^2*L - 10*g^2*ell^2 - 13*g^2*ell*L^2 - 12*g^2*ell*L + 6*g^2*L^2 - 96*g*ell^2*E - 7*g*ell^2 - 312*g*ell*E*L - 312*g*ell*E + 23*g*ell*L + 29*g*ell + 192*g*E*L + 24*g*E - 22*g*L + 3456*E^2 - 336*E + 20
+vars ['g', 'ell', 'E', 'L'] rows 34 sizes [6, 6, 13, 21, 21, 42, 38, 39, 54, 13, 39, 53, 74, 97, 92, 97, 93, 116, 42, 38, 97, 92, 116, 161, 156, 198, 183, 157, 199, 184, 220, 74, 97, 92]
+{'guard': '0'}
+PASS
+CHART d0 w zero
+vars ['g', 'ell', 'E'] rows 6 sizes [17, 32, 33, 50, 59, 60]
+{'guard': '0'}
+PASS
+CHART delta0 w nz
+low 1 4 0 -g*ell^2 - 2*g*ell*L + g*ell + 2*g*L + 48*E + 4*D - 4
+low 2 0 1 g^2*ell^2 + 2*g^2*ell*L - g^2*ell - 2*g^2*L - 48*g*E - 4*g*D + 4*g
+low 2 3 1 6*g^2*ell^3 + 19/2*g^2*ell^2*L + 32*g^2*ell^2 - g^2*ell*L^2 - 53/2*g^2*ell*L - 38*g^2*ell + g^2*L^2 + 17*g^2*L - 216*g*ell*E - 18*g*ell*D + 24*g*E*L + 216*g*E + 2*g*D*L + 24*g*D - 3*g*L - 18*g
+low 2 4 0 14*g^2*ell^4 + 27/2*g^2*ell^3*L - 4*g^2*ell^3 + 7*g^2*ell^2*L^2 - 3/2*g^2*ell^2*L - 10*g^2*ell^2 - 13*g^2*ell*L^2 - 12*g^2*ell*L + 6*g^2*L^2 - 96*g*ell^2*E - 8*g*ell^2*D - 7*g*ell^2 - 312*g*ell*E*L - 312*g*ell*E - 26*g*ell*D*L - 20*g*ell*D + 23*g*ell*L + 29*g*ell + 192*g*E*L + 24*g*E + 20*g*D*L - 22*g*L + 3456*E^2 + 576*E*D - 336*E + 24*D^2 - 44*D + 20
+vars ['g', 'ell', 'E', 'D', 'L'] rows 35 sizes [7, 7, 16, 28, 28, 59, 55, 55, 82, 16, 55, 81, 112, 158, 150, 157, 150, 198, 59, 55, 157, 149, 198, 275, 268, 361, 335, 269, 361, 335, 418, 112, 158, 150, 3]
+{'guard': '0'}
+PASS
+CHART delta0 w zero
+vars ['g', 'ell', 'E', 'D'] rows 7 sizes [26, 60, 60, 97, 124, 124, 3]
+timeout after 30 s (killed) 
+FAILED [('delta0', 'w', 'zero')]

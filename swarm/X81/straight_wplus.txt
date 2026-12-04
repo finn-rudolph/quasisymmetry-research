@@ -1,0 +1,7 @@
+j 1 nonzero 0 largest support 0
+j 2 nonzero 2 largest support 4
+j 3 nonzero 7 largest support 7
+j 4 nonzero 14 largest support 17
+j 5 nonzero 25 largest support 27
+{'guard': '0', 'basis': 'l,400000*g^4+17280*g^3*s-390320*g^3-65040*g^2*s+1600*g*s^2+14742*g^2+870*g*s-6417*g+18*s+387'}
+PASS

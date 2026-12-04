@@ -1,0 +1,10 @@
+flux degree 3 number of residuals 0
+flux degree 4 number of residuals 0
+flux degree 5 number of residuals 0
+flux degree 6 number of residuals 0
+flux degree 7 number of residuals 1
+flux degree 8 number of residuals 2
+flux degree 9 number of residuals 4
+flux degree 10 number of residuals 6
+flux degree 11 number of residuals 9
+timeout after 60 s (killed)

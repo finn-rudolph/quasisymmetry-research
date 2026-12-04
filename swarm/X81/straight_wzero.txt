@@ -1,0 +1,8 @@
+j 1 nonzero 0 largest support 0
+j 2 nonzero 0 largest support 0
+j 3 nonzero 0 largest support 0
+j 4 nonzero 0 largest support 0
+j 5 nonzero 2 largest support 29
+j 6 nonzero 4 largest support 45
+j 7 nonzero 8 largest support 65
+timeout after 40 s (killed) 
