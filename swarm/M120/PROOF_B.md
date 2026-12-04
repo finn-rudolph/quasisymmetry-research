@@ -22,7 +22,7 @@ that line (an exponent that is missing in the line is 0). If no job prints this 
 
 ## Statement
 
-**Theorem B (conditional).** Let (h0, g0) be real or complex with g0 != 0, and h0 != 0 if I > 0. Then every chi in
+**Theorem B (proved on 3 Dec by CERT21F; conditional until then).** Let (h0, g0) be real or complex with g0 != 0, and h0 != 0 if I > 0. Then every chi in
 J_17(h0, g0, 0) (`statements/AX.md`, 4.6) has nr2 = 0.
 
 With Theorem A of `PROOF_A.md` (h0 = 0, stage 15) this gives the first target of (ii-a) at every (h0, g0) with
@@ -42,7 +42,7 @@ Variables: b = -h0, g = g0/2 and the 23 unknowns r_k, i_k (k = 2..7), b_k (k = 2
 Let f_1, .., f_47 in Q[b, g, unknowns] be the polynomials of `raw_m7.json` in the file's order (groups 2..7 with
 1, 2, 5, 8, 13, 18 polynomials). Every jet in J_17(h0, g0, 0) gives a common zero of them with these b, g, r_2.
 
-**Proposition (conditional).** b^I g^C r_2 lies in the ideal (f_1, .., f_47) of Q[b, g, unknowns].
+**Proposition (proved on 3 Dec by CERT21F; conditional until then).** b^I g^C r_2 lies in the ideal (f_1, .., f_47) of Q[b, g, unknowns].
 
 Theorem B follows: at a jet all f_j vanish, so b^I g^C r_2 = 0, and b^I g^C != 0.
 
