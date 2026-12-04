@@ -1,4 +1,4 @@
-STATUS 16:01 | now: waiting for C13b (31661489), C17b, C11b (sub 15:57); writing result.md | since last: EXACT: no non-Killing symmetric helical-axis germ with pressure passes level 5: (5/108) nu^3 [Q4]_x^6 + 7 R0 = -320 nu (no level-5 constant enters; msolve [1] at two primes agrees; Killing control passes). p = 7 census complete: Killing 403,368 = 403,368, X31 136/136, helical 168/168, plus 10,212 characteristic-7 artefacts | next: read C11b, C13b (the 8 OTHER per slice at p = 13), level 5 and Jacobian ranks on them; result.md
+STATUS 16:21 | now: waiting for C11b, C13b, C17b (sub 15:57); result.md drafted | since last: saturation also in vacuum at p = 7 (ranks 1..7 up to N_12, then flat to N_30, also in the 9 vacuum coordinates); X31 at p = 13 rank 9 (true) at 32 of 40 points | next: read C11b, C13b OTHER survivors (Jacobian ranks, level 5 sample), C17b; finish result.md by 18:30
 
 # M141 notes
 
@@ -109,3 +109,10 @@ STATUS 16:01 | now: waiting for C13b (31661489), C17b, C11b (sub 15:57); writing
   N20..N30 10,516. Classes: 168 HEL (all 168 helical points mod 7), 136 X31 (all 136), 10,212 others (10,132
   kappa-var T-var, 36 P = 0, 24 kappa-const T-var, 20 T-const): characteristic-7 artefacts (tangent dim 5 where
   tested, all 18 sampled fail level 5).
+
+## 16:20: saturation in vacuum too; ranks by order
+- p = 7 artefacts on the vacuum slice I2 = pp = I4 = 0: 24 (`runs/p7_vac_other.json`). Jacobian
+  (`lane/jac.py 7 30 ... --vac`, `runs/jac_p7_vac_other.txt`): ranks after N_0, N_2, ..., N_12 are 1, 2, ..., 7,
+  then 7 up to N_30; rank 7 also in the 9 vacuum coordinates. So the conditions of order >= 2p add nothing at these
+  points: the bound "rank <= p" is reached exactly at N_(2p-2), in vacuum as with pressure. [exact mod 7]
+- X31's points at p = 13 (40 of 1,232): rank 9 at 32 (the true codimension), 8 at 8 (degenerate points).
