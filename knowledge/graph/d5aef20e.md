@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(N) structure"
 tags = ["N", "vacuum", "near-axis"]
 status = "proved"
-updated = "2026-12-02 20:30 by the graph merge of round 14's close (Claude Opus 5.5)"
+updated = "2026-12-03 20:45 by the graph merge of round 15's close (Claude Opus 5.5)"
 statement = """
 On M126's chart K Kb Q Qb w_0 != 0, with a = g/K, b = gb/Kb and D(a) D(b) != 0, the five level-5 constants are
 rational functions of the state of the field X of [[7f4c1a9f|Levels <= 4: a flow on 9 dimensions with one conserved
@@ -38,3 +38,6 @@ Refines [[7f4c1a9f|Levels <= 4: a flow on 9 dimensions with one conserved functi
 first integrals of X; the same argument should make every level n >= 5 add rational first integrals (X73 REVIEW,
 Tools; M126 Remark 5.2 structurally). The question it reduces to: (R5) ([[4033d044|(R5): non-Killing solutions of
 levels <= 5 (X73, M132)]]).
+At a symmetry point of a stellarator-symmetric solution the rank formula refines: the first independent W12 row is at
+the order of stationarity of a ([[e4580e3d|(R5_sigma) at a symmetry point, by the order of stationarity of the slope
+(M136)]], (i)).
