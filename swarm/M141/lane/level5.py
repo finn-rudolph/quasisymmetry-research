@@ -39,6 +39,30 @@ class EngineNum(EngineP):
         self.tau = self.red(g['T0'] + g['I2'] - g['nu'] * g['L'] * g['L'])
         self.iota = {0: g['nu'], 2: g['j2'], 4: g['j4']}
 
+    # level-5 sources (beta3, bS[3], IS[5]) exactly as in M23's engine_g0.py (EngineG0.setB, used for M23 Thm 7 and
+    # X31's fourth/fifth-order checks), on the general state of EngineP
+    def Tinv3(self, t):
+        c = lambda i, j: self.coeff_uv(t, i, j)
+        t30, t21, t12, t03 = c(3, 0), c(2, 1), c(1, 2), c(0, 3)
+        u, v = self.u, self.v
+        x21 = t30
+        x12 = -t03
+        x30 = (2 * x12 - t21) / 3
+        x03 = (t12 + 2 * x21) / 3
+        return x30 * u ** 3 + x21 * u * u * v + x12 * u * v * v + x03 * v ** 3
+
+    def setB(self, B=None):
+        EngineP.setB(self, B)
+        g = self.g
+        S, q = self.S, self.q
+        beta1 = self.beta[1]
+        rhs3 = g['pp'] * S[3] + g['pp2'] * q * S[1] - g['j2'] * q * self.T(beta1)
+        beta3 = self.red(self.nui * self.Tinv3(self.red(rhs3)))
+        assert self.red(self.nu * self.T(beta3) - rhs3) == 0
+        self.beta[3] = beta3
+        self.bS[3] = self.red(beta3 + self.beta[2] * S[1] + beta1 * S[2])
+        self.IS[5] = self.red(g['I2'] * q * S[3] + g['I4'] * q * q * S[1])
+
 
 def series_eval(E, poly, jets, p, N):
     """Hurwitz series (orders 0..N) of an EngineP polynomial along the orbit; returns {new-const exponent: series}.
