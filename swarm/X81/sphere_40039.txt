@@ -1,0 +1,9 @@
+p, K, higher K, kernel dimension 40039 15 19 17
+dilation polynomial (1, [(x + 5411, 1), (x + 13348, 1), (x^2 + 34626*x + 35793, 1)])
+eigenvalue, dimension 34628 1
+eigenvalue, dimension 26691 1
+quadrics mons, rank, rref [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)] 6 [[1, 19206, 0, 0, 7792, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 9603, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 9603, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]]
+projective chart 0 [b**2 - 18383*b + 11392, b*c + 10828*c, b*d + 10828*d, c**2, c*d, d**2]
+projective chart 1 [1]
+projective chart 2 [1]
+projective chart 3 [1]
