@@ -1,0 +1,4 @@
+Files of ~/Code/lanes/M139 not copied (over 2 MB): sha256, size in bytes, path (relative to it)
+
+eedc9b21ba1c59c421b541316b66b259238220f73d0d9fd947368c7b8822b6c4  11086688  angleD_sym_1.pkl
+a7eef0765c2c49e00641091f3aac9b60eeec20dc94c2a7c78778fd727bd908d9  14874036  angleD_sym_2.pkl

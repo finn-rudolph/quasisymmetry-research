@@ -1,0 +1,20 @@
+// Newton polygons of Z_a, Z_b in (v, m): for each (i,j) with nonzero coefficient of v^i m^j, print the factorized coefficient
+< "relB.sing";
+proc showcoef(poly Z, string nm)
+{
+  int i; int j; poly c; poly cc;
+  matrix cv = coef(Z, v);
+  for (i = 1; i <= ncols(cv); i++)
+  {
+    matrix cm = coef(cv[2,i], m);
+    for (j = 1; j <= ncols(cm); j++)
+    {
+      nm, ": monomial", cv[1,i]*cm[1,j], " nterms", size(cm[2,j]);
+      if (size(cm[2,j]) <= 12) { factorize(cm[2,j]); }
+    }
+    kill cm;
+  }
+}
+showcoef(Za, "Z_a");
+showcoef(Zb, "Z_b");
+quit;
