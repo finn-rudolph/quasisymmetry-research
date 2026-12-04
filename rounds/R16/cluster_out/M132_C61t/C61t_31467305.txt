@@ -1,0 +1,13 @@
+cluster_out.py copy of job 31467305 (request M132/C61t), 12-04 18:06 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31467305|M132c61t_r32|mit_preemptable|TIMEOUT|0:0|1-00:00:12|1-00:00:00|2026-12-03T16:09:13|2026-12-04T16:09:25|2|node1418|32|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M132/C61t/slurm_r32.out
+31467305.batch|batch||CANCELLED|0:15|1-00:00:13||2026-12-03T16:09:13|2026-12-04T16:09:26||node1418|32||125423500K||
+31467305.extern|extern||COMPLETED|0:0|1-00:00:14||2026-12-03T16:09:13|2026-12-04T16:09:27||node1418|32||||
+
+== Slurm log slurm_r32.out (376 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M132/C61t/slurm_r32.out
+host node1418 job 31467305 restart 2 start 2026-12-03T16:09:17-05:00 checkout 39e89e4b: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 32 63 ../out/M132/C61t 32
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+[2026-12-04T16:09:25.262] error: *** JOB 31467305 ON node1418 CANCELLED AT 2026-12-04T16:09:25 DUE TO TIME LIMIT ***
+
