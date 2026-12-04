@@ -1,0 +1,45 @@
+B=1 L=2 equations 23 vars ['b', 'x1', 'l1', 'z1', 'hFF', 'hFFF', 'hFFFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG']
+B=1 L=2 all rows OK; script sha256 8a972245f7e32fee; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+B=1 L=2 all rows BASIS 1
+B=1 L=2 six rows OK; script sha256 d0f72b6799d29ed6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+B=1 L=2 six rows BASIS 1
+B=1 L=2 six rows without H40 OK; script sha256 2764d81c022c8b98; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '7', 'size': '9'}
+B=1 L=2 six rows without H40 BASIS 46656*lFF-536544*lFG-583200*lGG-93312*mFFF-279936*mFFG-279936*mFGG-93312*mGGG+326209
+B=1 L=2 six rows without H40 BASIS 104976*omG+629856*lFG+629856*lGG+93312*mFFF+279936*mFFG+279936*mFGG+93312*mGGG-233779
+B=1 L=2 six rows without H40 BASIS 104976*omF-629856*lFG-629856*lGG-93312*mFFF-279936*mFFG-279936*mFGG-93312*mGGG-66569
+B=1 L=2 six rows without H40 BASIS 104976*hFF-629856*lFG-629856*lGG-93312*mFFF-279936*mFFG-279936*mFGG-93312*mGGG-174461
+B=1 L=2 six rows without H40 BASIS 29*l1-56*z1
+B=1 L=2 six rows without H40 BASIS 29*x1-36*z1
+B=1 L=2 six rows without H40 BASIS 29*b-36*z1
+B=1 L=2 six rows without H40 BASIS 36*z1*y-29
+B=4 L=2 equations 23 vars ['b', 'x1', 'l1', 'z1', 'hFF', 'hFFF', 'hFFFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG']
+B=4 L=2 all rows OK; script sha256 2ee661739eb2c888; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+B=4 L=2 all rows BASIS 1
+B=4 L=2 six rows OK; script sha256 6ae4ba91d4ab327e; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+B=4 L=2 six rows BASIS 1
+B=4 L=2 six rows without H40 OK; script sha256 c1b3641e75bd6d34; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '7', 'size': '9'}
+B=4 L=2 six rows without H40 BASIS 27*mFFF+81*mFFG+81*mFGG+27*mGGG+70
+B=4 L=2 six rows without H40 BASIS 9*lFF+18*lFG+9*lGG+13
+B=4 L=2 six rows without H40 BASIS 3*omF+3*omG+5
+B=4 L=2 six rows without H40 BASIS 3*hFF+3*omG-5
+B=4 L=2 six rows without H40 BASIS l1-2*z1
+B=4 L=2 six rows without H40 BASIS 4*x1-3*z1
+B=4 L=2 six rows without H40 BASIS 8*b-3*z1
+B=4 L=2 six rows without H40 BASIS 3*z1*y-8
+B=4 L=4/3 equations 22 vars ['b', 'x1', 'l1', 'z1', 'hFF', 'hFFF', 'hFFFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG']
+B=4 L=4/3 all rows OK; script sha256 1a1f52d27719de38; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+B=4 L=4/3 all rows BASIS 1
+B=4 L=4/3 six rows OK; script sha256 502aade1c0f0ac3e; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+B=4 L=4/3 six rows BASIS 1
+B=4 L=4/3 six rows without H40 OK; script sha256 554fbe224574d2a6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '7', 'size': '9'}
+B=4 L=4/3 six rows without H40 BASIS 178746*lFG+178746*lGG+59582*mFFF+178746*mFFG+178746*mFGG+59582*mGGG+24057
+B=4 L=4/3 six rows without H40 BASIS 357492*omG+357492*lFF-357492*lGG-238328*mFFF-714984*mFFG-714984*mFGG-238328*mGGG-184113
+B=4 L=4/3 six rows without H40 BASIS 357492*omF-357492*lFF+357492*lGG+238328*mFFF+714984*mFFG+714984*mFGG+238328*mGGG+28431
+B=4 L=4/3 six rows without H40 BASIS 357492*hFF-357492*lFF+357492*lGG+238328*mFFF+714984*mFFG+714984*mFGG+238328*mGGG-732681
+B=4 L=4/3 six rows without H40 BASIS 2403*l1-1934*z1
+B=4 L=4/3 six rows without H40 BASIS 801*x1-434*z1
+B=4 L=4/3 six rows without H40 BASIS 2403*b-868*z1
+B=4 L=4/3 six rows without H40 BASIS 868*z1*y-2403
+time 45.5 s
+EXIT 0
+46.22 s

@@ -1,0 +1,15 @@
+prime 65537 lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806) t 7633 S 1 delta 1
+row X terms 261 degree 6 shift 2
+row U terms 1797 degree 12 shift 4
+row V terms 1620 degree 12 shift 4
+row L terms 978 degree 9 shift 4
+coordinate tower 1 degree 6 terms 261 shift 3
+independent D Xi polynomial identity verified up to a nonzero Laurent unit
+coordinate tower 2 degree 8 terms 496 shift 3
+coordinate tower 3 degree 9 terms 873 shift 4
+coordinate tower 4 degree 10 terms 1438 shift 5
+coordinate tower 5 degree 11 terms 2264 shift 6
+coordinate tower 6 degree 13 terms 3420 shift 6
+coordinate tower 7 degree 14 terms 5009 shift 7
+coordinate tower 8 degree 15 terms 7128 shift 8
+input torus_coordinate_65537_five8_guard0.in 3653c729172310f72abca55805bdc882d07dcc402101b1b85adf2daa88985062

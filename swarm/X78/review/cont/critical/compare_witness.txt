@@ -1,0 +1,4 @@
+ratio entry 1: 1
+all entries proportional with this ratio: True
+identical: True
+rc=0 wall 1.132437803 s

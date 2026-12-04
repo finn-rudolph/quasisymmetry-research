@@ -1,0 +1,34 @@
+generic L=2 C3 layer 2 [dl, dz, dx] = [(A - 1)*(A + 1)*(r - 3)/2, -A*(r - 3)*(2*r - 3)/2, -2*A**2 - 2*omF - 2*omG + r + 5]
+generic L=2 L4_W11 layer 2 [dl, dz, dx] = [-A*(4*A**2*r + A**2 + 2*r - 10)/4, r*(4*A**2*r - 5*A**2 - 2*r + 2)/2, A*(5*A**2 + 4*r - 10)/2]
+generic L=2 W30 layer 2 [dl, dz, dx] = [A*(44*A**4*r + 16*A**4 - 64*A**2*r - 175*A**2 - 70*r + 318)/16, -r*(52*A**4*r - 64*A**4 - 152*A**2*r + 179*A**2 + 70*r - 70)/8, A*(8*A**4*r - 72*A**4 - 88*A**2*r + 315*A**2 + 140*r - 318)/8]
+generic L=2 W31 layer 3 [dl, dz, dx] = [-(6*A**4*r**2 - 9*A**4*r - 3*A**4 + 8*A**2*r**2 - 29*A**2*r + 30*A**2 - 2*r**2 + 2*r)/4, A*r*(2*r - 3)*(6*A**2*r - 9*A**2 - 2*r + 2)/4, (18*A**4*r - 33*A**4 + 20*A**2*r**2 - 68*A**2*r + 64*A**2 - 4*r**2 + 4*r)/4]
+generic L=2 gcd of the six minors 1
+generic L=2 rate 0 gcd A**2
+generic L=2 rate 1 gcd A**2
+generic L=2 rate 2 gcd (A - 2)*(A + 2)
+generic L=2 rate 3 gcd (5*A**2 - 4)/5
+generic L=2 r-polynomial in ideal (A r (r-2)(r-3) inverted): (2*r - 3)*(5*r - 3)*(4*r**2 - 8*r + 7)*(6*r**2 - 10*r + 3)/240
+generic L=2 expected product in ideal: True
+generic L=2 on 2*r - 3 : [(A - 1)*(A + 1), (2*r - 3)/2]
+generic L=2 on 5*r - 3 : [(A - 2)*(A + 2), (5*r - 3)/5]
+generic L=2 on 4*r**2 - 8*r + 7 : [(3*A**2 + 2*r - 2)/3, (4*r**2 - 8*r + 7)/4]
+generic L=2 on 6*r**2 - 10*r + 3 : [A**2 + 6*r - 8, (6*r**2 - 10*r + 3)/6]
+generic L=2 rank drop at rate 2 : [(A - 2)*(A + 2)]
+generic L=2 rank drop at rate 3 : [(5*A**2 - 4)/5]
+B=1 L=2 C3 layer 2 [dl, dz, dx] = [0, -(r - 3)*(2*r - 3)/2, -2*omF - 2*omG + r + 3]
+B=1 L=2 L4_W11 layer 2 [dl, dz, dx] = [-3*(2*r - 3)/4, r*(2*r - 3)/2, (4*r - 5)/2]
+B=1 L=2 W30 layer 2 [dl, dz, dx] = [-3*(30*r - 53)/16, 15*r*(2*r - 3)/8, 15*(4*r - 5)/8]
+B=1 L=2 W31 layer 3 [dl, dz, dx] = [-3*(2*r - 3)**2/4, r*(2*r - 3)*(4*r - 7)/4, (16*r**2 - 46*r + 31)/4]
+B=1 L=2 gcd of the six minors (2*r - 3)/2
+B=4 L=2 C3 layer 2 [dl, dz, dx] = [3*(r - 3)/2, -(r - 3)*(2*r - 3), -2*omF - 2*omG + r - 3]
+B=4 L=2 L4_W11 layer 2 [dl, dz, dx] = [-3*(3*r - 1), r*(7*r - 9), 2*(2*r + 5)]
+B=4 L=2 W30 layer 2 [dl, dz, dx] = [63*(3*r - 1)/4, -21*r*(7*r - 9)/4, -21*(2*r + 5)/2]
+B=4 L=2 W31 layer 3 [dl, dz, dx] = [-3*(3*r - 1)*(7*r - 12)/2, r*(2*r - 3)*(11*r - 17), 19*r**2 + 5*r - 68]
+B=4 L=2 gcd of the six minors (r - 2)*(5*r - 3)/5
+B=4 L=4/3 C3 layer 2 [dl, dz, dx] = [(2*r - 9)/2, -(2*r - 9)*(4*r - 5)/9, 2*(-3*omF - 3*omG + r)/3]
+B=4 L=4/3 L4_W11 layer 2 [dl, dz, dx] = [-3*(2*r + 1), 2*(14*r**2 - 11*r + 6)/9, 4*(2*r + 15)/3]
+B=4 L=4/3 W30 layer 2 [dl, dz, dx] = [63*(2*r + 1)/4, -(294*r**2 - 247*r + 142)/18, -7*(2*r + 15)]
+B=4 L=4/3 W31 layer 3 [dl, dz, dx] = [-(2*r + 1)*(7*r + 2), 2*(4*r - 1)*(22*r**2 - 5*r + 10)/27, 2*(38*r**2 + 141*r + 201)/9]
+B=4 L=4/3 gcd of the six minors 1
+time 13.1 s
+EXIT 0

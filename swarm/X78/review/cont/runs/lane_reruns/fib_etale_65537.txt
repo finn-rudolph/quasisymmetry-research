@@ -1,0 +1,6 @@
+prime 65537 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+guard gcd with w 1
+jacobian gcd with w 1
+psi_numerator gcd with w 1
+psi_denominator gcd with w 1
+p 65537 scheme length 1226 distinct smooth points with Psi nonzero 1226 solve_sha256 9299bc5bfeb86fca5d443cc7bb79d20f426081834da162cc0febfbca6c09b28a

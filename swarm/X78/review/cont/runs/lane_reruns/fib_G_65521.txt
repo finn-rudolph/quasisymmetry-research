@@ -1,0 +1,7 @@
+prime 65521 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+row 0 nterms 76 degree 5 multi (5, 4, 4, 2)
+row 1 nterms 412 degree 11 multi (11, 6, 6, 3)
+row 2 nterms 394 degree 11 multi (11, 6, 6, 3)
+row 3 nterms 232 degree 8 multi (7, 5, 5, 3)
+guard a^4 + 1308*a^3 + 25700*a^2 + 56719*a + 4124
+input fibre_65521_s781337_G_w1.in sha256 e7f1c3b0e2f1d11dab1e8c31a064ab61a84367a469a13cc329207bfc20084a12

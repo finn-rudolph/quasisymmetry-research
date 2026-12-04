@@ -1,0 +1,54 @@
+own rows 6.3 s
+weights {'H30': -2, 'W30': -3, 'W31': -3, 'H40': -4, 'H41': -4, 'H42': -4}
+first-layer components (c-power, monomial): [(-1, hF*omG), (-2, hF), (-2, hFF), (0, 1), (0, omF)]
+P v = 0 (sympy): True
+OK; script sha256 8109cc27967b1407; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.17 GB
+Singular checks {'Pv': '0', 'chk0': '0', 'F0zero': '1', 'chk1': '0', 'F1zero': '1', 'chk2': '0', 'F2zero': '1', 'chk3': '0', 'F3zero': '1', 'chk4': '0', 'F4zero': '1'}
+axial v at residue nonzero entries 6
+axial c-powers present in S: [-3, -2, -1, 0, 1]
+  axial c^0 coefficient of hF*lGG: 145152*r*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(4*r**3 - 5*r**2 - 4*r - 1)
+  axial c^0 coefficient of hF*omG**2: 145152*r*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(4*r**3 - 5*r**2 - 4*r - 1)
+  axial c^0 coefficient of lFF: 145152*r*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(4*r**3 - 5*r**2 - 4*r - 1)
+  axial c^0 coefficient of omF: -12096*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(10*r**4 + 177*r**3 + 91*r**2 + 21*r + 1)
+  axial c^0 coefficient of 1: 1512*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(1928*r**4 + 3893*r**3 + 1473*r**2 + 313*r + 37)
+  axial denominator 1; equations by powers of r (after clearing):
+     -49896*(8*omF - 37)
+     -3024*(1584*hF*lGG + 1584*hF*omG**2 + 1584*lFF - 664*omF + 10727)
+     1512*(69792*hF*lGG + 69792*hF*omG**2 + 69792*lFF + 70712*omF + 9031)
+     -12096*(35112*hF*lGG + 35112*hF*omG**2 + 35112*lFF + 52606*omF - 76289)
+     -3024*(727584*hF*lGG + 727584*hF*omG**2 + 727584*lFF + 1096648*omF - 1576993)
+     12096*(182160*hF*lGG + 182160*hF*omG**2 + 182160*lFF + 2680*omF + 664483)
+     3024*(8586048*hF*lGG + 8586048*hF*omG**2 + 8586048*lFF + 14986648*omF - 27316273)
+     6048*(4114704*hF*lGG + 4114704*hF*omG**2 + 4114704*lFF + 12505792*omF - 35022941)
+     -1512*(6121920*hF*lGG + 6121920*hF*omG**2 + 6121920*lFF - 18188248*omF + 100918183)
+     -3024*(3243024*hF*lGG + 3243024*hF*omG**2 + 3243024*lFF + 1778552*omF + 6083621)
+     1512*(1392864*hF*lGG + 1392864*hF*omG**2 + 1392864*lFF + 41624*omF + 5613979)
+     -6048*(21696*hF*lGG + 21696*hF*omG**2 + 21696*lFF - 3004*omF + 102629)
+     48384*(48*hF*lGG + 48*hF*omG**2 + 48*lFF - 10*omF + 241)
+  axial monomials [1, omF, lFF, hF*omG**2, hF*lGG] coefficient-matrix rank 3
+  axial rank without constant column 2  -> inconsistent (no profile solves it): True
+reflected v at residue nonzero entries 6
+reflected c-powers present in S: [-3, -2, -1, 0, 1]
+  reflected c^0 coefficient of hF*lGG: 145152*r**3*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(r**3 + 4*r**2 + 5*r - 4)
+  reflected c^0 coefficient of hF*omG**2: 145152*r**3*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(r**3 + 4*r**2 + 5*r - 4)
+  reflected c^0 coefficient of lFF: 145152*r**3*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(r**3 + 4*r**2 + 5*r - 4)
+  reflected c^0 coefficient of omF: 12096*r**3*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(r**4 + 21*r**3 + 91*r**2 + 177*r + 10)
+  reflected c^0 coefficient of 1: -1512*r**3*(r - 33)*(r + 1)**2*(4*r - 1)*(r**2 - 12*r + 1)**2*(37*r**4 + 313*r**3 + 1473*r**2 + 3893*r + 1928)
+  reflected denominator 1; equations by powers of r (after clearing):
+     -399168*(48*hF*lGG + 48*hF*omG**2 + 48*lFF - 10*omF + 241)
+     1512*(345696*hF*lGG + 345696*hF*omG**2 + 345696*lFF - 21992*omF + 1527683)
+     -3024*(1389648*hF*lGG + 1389648*hF*omG**2 + 1389648*lFF + 348280*omF + 4326169)
+     1512*(4645824*hF*lGG + 4645824*hF*omG**2 + 4645824*lFF + 7738904*omF - 12838559)
+     48384*(339210*hF*lGG + 339210*hF*omG**2 + 339210*lFF - 165725*omF + 2090623)
+     -3024*(5130816*hF*lGG + 5130816*hF*omG**2 + 5130816*lFF + 22276072*omF - 71367847)
+     -12096*(2380368*hF*lGG + 2380368*hF*omG**2 + 2380368*lFF + 4975624*omF - 10952861)
+     -3024*(3014304*hF*lGG + 3014304*hF*omG**2 + 3014304*lFF + 4774376*omF - 7797641)
+     -6048*(14832*hF*lGG + 14832*hF*omG**2 + 14832*lFF + 67636*omF - 254735)
+     1512*(239136*hF*lGG + 239136*hF*omG**2 + 239136*lFF + 305080*omF - 262225)
+     -3024*(9840*hF*lGG + 9840*hF*omG**2 + 9840*lFF + 3688*omF + 30427)
+     1512*(384*hF*lGG + 384*hF*omG**2 + 384*lFF - 1096*omF + 6925)
+     6048*(8*omF - 37)
+  reflected monomials [1, omF, lFF, hF*omG**2, hF*lGG] coefficient-matrix rank 3
+  reflected rank without constant column 2  -> inconsistent (no profile solves it): True
+time 103.7 s
+rc=0 wall 104.671387224 s

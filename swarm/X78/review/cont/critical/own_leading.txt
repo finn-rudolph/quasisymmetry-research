@@ -1,0 +1,19 @@
+residue V' = -(16*U*V - U - V + 8*Z*d)/(8*c)
+residue Z' = -(-16*U**2*V + U**2 + U*V - 8*U*Z*d + 16*V*Z*c - Z*c)/(8*c*d)
+symbols in residue layers and field: ['U', 'V', 'Z', 'c', 'd']
+H31 zero residue layer
+H32 zero residue layer
+H33 zero residue layer
+ring variables [U, V, Z] generators 24
+OK; script sha256 8128f79c2db7cc52; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.10 GB
+{'contains0': '0', 'contains1': '0', 'contains2': '0', 'contains3': '0', 'nprimes': '4'}
+PRIME 1 equals A2
+PRIME 1 dim 1 : Z,16*U*V-U-V
+PRIME 2 equals A0
+PRIME 2 dim 1 : V,U+(-8*d)*Z
+PRIME 3 equals A3
+PRIME 3 dim 1 : (64*c)*V^2+(-16*c-8*d)*V+(-64*d^2)*Z+(c+d),(8*d)*U+(8*c)*V+(-c-d)
+PRIME 4 equals A1
+PRIME 4 dim 1 : Z,U
+time 26.2 s
+rc=0 wall 26.992340087 s

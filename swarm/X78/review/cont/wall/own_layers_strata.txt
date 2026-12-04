@@ -1,0 +1,15 @@
+first layer on 9B^2-40B-32 OK; script sha256 8f5f802a40ab5159; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.25 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+first layer on 9B^2-40B-32 BASIS 1
+first layer on B=2 OK; script sha256 bc59c34f9ae00ada; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.25 GB {'dim': '7', 'size': '15'}
+first layer on B=2 BASIS 157216000*lFF-1807984000*lFG-1965200000*lGG-471648000*mFFF-1414944000*mFFG-1414944000*mFGG-471648000*mGGG+415206819
+first layer on B=2 BASIS 235824000*omG+2122416000*lFG+2122416000*lGG+471648000*mFFF+1414944000*mFFG+1414944000*mFGG+471648000*mGGG-317739359
+first layer on B=2 BASIS 235824000*omF-2122416000*lFG-2122416000*lGG-471648000*mFFF-1414944000*mFFG-1414944000*mFGG-471648000*mGGG-38424241
+first layer on B=2 BASIS 235824000*hFF-2122416000*lFG-2122416000*lGG-471648000*mFFF-1414944000*mFFG-1414944000*mFGG-471648000*mGGG-387305041
+first layer on B=2 BASIS 1015*x1-816*l1
+first layer on B=2 BASIS 9037*b-4080*z1
+first layer on B=2 BASIS 4080*z1*y-9037
+first layer on B=2 BASIS 816*l1*y-1015*A
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+Command exited with non-zero status 143
+578.93 s
+(quintic stratum with A as a variable killed by the referee after 9 min; replaced by strata_field)

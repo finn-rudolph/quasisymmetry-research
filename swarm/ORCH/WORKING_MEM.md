@@ -17,11 +17,12 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **X79 ENDED** 18:22 (report result_1.md, closing note result.md); referee (Opus, cores 0-3, 3 GB) from 18:27.
 - **M137 ENDED and refereed** (REVIEW committed): all ACCEPTED; at the merge [58f63063] to ACCEPTED, X75's algebraic
   (R5) fact entered ACCEPTED, item (b) of [4033d044] settled. Cores 0-3 free.
-- **X78 ENDED** 15:43 by itself (1 h 50 unused); referee addendum (Opus, cores 12-15, 4 GB) running since 15:50.
+- **X78 ENDED and refereed** (addendum committed 3 Dec 20:2x): level-6 rows exact; C1, C2 (level-5 evidence), C3, C7,
+  C8 CLAIM; merge the trust-base fact "Level-6 near-axis rows" and C2 as level-5 evidence under [4033d044].
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
-- **Memory shares:** X79's referee 3, X78's referee 4, M138 2 = 9 GB.
+- **Memory shares:** X79's referee 3, M138 2 = 5 GB (4 GB free).
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -69,9 +70,9 @@ agreed at 16:00 and then held by the user before its brief writer started; it st
 
 ## Lane candidates
 
-In `rounds/R15/LANES.md`, Next lanes (at most 10; `rules/ORCH.md`). Not there yet: X75 referee (2) the zero-sum
-boundary family, (3) irregular divisors over the (c, d) plane (`swarm/X75/REVIEW.md`): add whatever X78's referee
-addendum says is left. Tooling, no lane: M132 referee's assert in census_merge.py that all slices carry one twist flag.
+In `rounds/R15/LANES.md`, Next lanes (at most 10; `rules/ORCH.md`). X75 referee's (2) zero-sum boundary family is done
+(X78, ACCEPTED); its (3) irregular divisors over the (c, d) plane: covered by X78's polar work, no separate entry.
+Tooling, no lane: M132 referee's assert in census_merge.py that all slices carry one twist flag.
 
 ## Notes
 

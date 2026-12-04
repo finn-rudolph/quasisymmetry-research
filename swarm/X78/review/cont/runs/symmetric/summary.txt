@@ -1,0 +1,9 @@
+sym_five_prod_65521 gen rc=0 8.492151169 s
+sym_five_prod_65521 solve rc=0 39.301412324 s:    answer: UNIT (1 elements, mode g1)
+sym_five_coord_65521 gen rc=0 7.632629740 s
+sym_five_coord_65521 solve rc=0 38.219122894 s:    answer: UNIT (1 elements, mode g1)
+sym_five_prod_65537 gen rc=0 8.406798620 s
+sym_five_prod_65537 solve rc=0 47.083187704 s:    answer: UNIT (1 elements, mode g1)
+sym_five_coord_65537 gen rc=0 7.592247821 s
+sym_five_coord_65537 solve rc=0 48.687654368 s:    answer: UNIT (1 elements, mode g1)
+DONE3

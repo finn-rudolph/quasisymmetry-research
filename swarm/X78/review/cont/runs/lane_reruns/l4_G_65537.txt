@@ -1,0 +1,21 @@
+prime 65537 source_sha256 f036b2c013d3a38887d53232eb88e9fae8ae05c72095f3a5e5d621dde56b6aec section seed 78392 equation a = 462
+guard degree 4 degrees (0, 0, 0, 4) weight 1
+X nterms 211 deg 11 degrees (4, 4, 2, 11)
+U nterms 724 deg 18 degrees (6, 6, 3, 17)
+V nterms 724 deg 18 degrees (6, 6, 3, 17)
+L nterms 603 deg 17 degrees (5, 5, 3, 17)
+Psi nterms 1145 deg 22 degrees (6, 6, 4, 21)
+Nu nterms 1929 deg 26 degrees (8, 8, 4, 25)
+Nv nterms 1929 deg 26 degrees (8, 8, 4, 25)
+line4_65537_fixed_a_G_w1.in c6cd1a9440cab19e3a898c5bcd1e31949c7d6d25420b3056bd62e213e0427080
+line4_65537_fixed_a_GP_w1.in 6d6aa56d661b8143ffca23cc35ef32ba7fde7eeb51137f70a28653f86b95a4bd
+line4_65537_fixed_a_full_w1.in 52b0c075eea330731ed64171e5190050811ecce4783f518f1b1f1217b07ac292
+source line4_65537_fixed_a_G_w1.in sha256 c6cd1a9440cab19e3a898c5bcd1e31949c7d6d25420b3056bd62e213e0427080 guard degree 4
+0 original deg 11 guard-adic length 3 minimal deg 9 selected shifts [1, 2]
+1 original deg 18 guard-adic length 5 minimal deg 12 selected shifts [2, 3]
+2 original deg 18 guard-adic length 5 minimal deg 12 selected shifts [2, 3]
+3 original deg 17 guard-adic length 5 minimal deg 12 selected shifts [1, 2, 3]
+input line4_65537_fixed_a_G_w1.balanced1x0.in rows 10 sha256 d22ef5cdfa552d025fc0c68947503c3b2eaf25c1451fb58b989cf9edac72bf37
+BASIS (g1, 561 elements); input sha256 d22ef5cdfa552d02; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.2 s; peak 0.09 GB
+guarded dimension 0 quotient length 1510
+leading ideal sha256 9a35fa30cfa180c0a4039a96493057574857f62e368bb801c00c085af83811c8

@@ -1,0 +1,26 @@
+hyb_prod_65521 gen rc=0 20.551283779 s
+hyb_prod_65521 solve rc=0 40.988701047 s:    answer: UNIT (1 elements, mode g1)
+hyb_coord_65521 gen rc=0 18.349917816 s
+hyb_coord_65521 solve rc=0 36.545144239 s:    answer: UNIT (1 elements, mode g1)
+hyb_prod_65537 gen rc=0 20.547967959 s
+hyb_prod_65537 solve rc=0 71.340611859 s:    answer: UNIT (1 elements, mode g1)
+hyb_coord_65537 gen rc=0 18.375941588 s
+hyb_coord_65537 solve rc=0 70.070608257 s:    answer: UNIT (1 elements, mode g1)
+five_prod_65521 gen rc=0 15.180058566 s
+five_prod_65521 solve rc=0 62.953629396 s:    answer: UNIT (1 elements, mode g1)
+five_coord_65521 gen rc=0 12.745763975 s
+five_coord_65521 solve rc=0 56.520248396 s:    answer: UNIT (1 elements, mode g1)
+five_prod_65537 gen rc=0 14.993141795 s
+five_prod_65537 solve rc=0 64.233002548 s:    answer: UNIT (1 elements, mode g1)
+five_coord_65537 gen rc=0 12.917780433 s
+five_coord_65537 solve rc=0 44.978095762 s:    answer: UNIT (1 elements, mode g1)
+tower_prod_65521 gen rc=0 11.120490097 s
+tower_prod_65521 solve rc=0 81.207763707 s:    answer: UNIT (1 elements, mode g1)
+DONE
+tower_coord_65521 gen rc=0 8.343974737 s
+tower_coord_65521 solve rc=143 6819.891864568 s: 
+tower_prod_65537 gen rc=0 10.915485671 s
+tower_prod_65537 solve rc=0 96.177381180 s:    answer: UNIT (1 elements, mode g1)
+tower_coord_65537 gen rc=0 8.140347795 s
+tower_coord_65537 solve rc=143 108.831447619 s: 
+DONE1b

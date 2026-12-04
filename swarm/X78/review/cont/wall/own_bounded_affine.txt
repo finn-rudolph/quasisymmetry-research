@@ -1,0 +1,15 @@
+generic-jet faces (nominal, face index): {'C3': (-4, 0), 'L4_W11': (-4, 2), 'W30': (-5, 2), 'W31': (-5, 2), 'H30': (-3, 0), 'H31': (-3, 2), 'H40': (-4, 0), 'H41': (-4, 2)}
+C3 nominal -4 face 0 first nonzero on the ansatz 0 nonzero offsets used [0, 2]
+L4_W11 nominal -4 face 2 first nonzero on the ansatz 2 nonzero offsets used [2, 4]
+W30 nominal -5 face 2 first nonzero on the ansatz 2 nonzero offsets used [2, 4]
+W31 nominal -5 face 2 first nonzero on the ansatz 4 nonzero offsets used [4]
+H30 nominal -3 face 0 first nonzero on the ansatz 0 nonzero offsets used [0, 2]
+H31 nominal -3 face 2 first nonzero on the ansatz 2 nonzero offsets used [2, 4]
+H40 nominal -4 face 0 first nonzero on the ansatz 0 nonzero offsets used [0, 2]
+H41 nominal -4 face 2 first nonzero on the ansatz 2 nonzero offsets used [2, 4]
+equations 38 variables ['b', 'z00', 'zlin', 'x1_0', 'x1_1', 'x1_2', 'l1_0', 'l1_1', 'l1_2', 'z1_0', 'z1_1', 'z1_2', 'z1_3', 'hFF', 'hFFF', 'hFFFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'y'] guard b*zlin
+R=2 order=1 affine=True OK; script sha256 bae6d90fed7d7f44; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 1.83 GB {'dim': '-1', 'size': '1', 'unitlift': '1'}
+BASIS 1
+time 14.5 s
+EXIT 0
+15.24 s

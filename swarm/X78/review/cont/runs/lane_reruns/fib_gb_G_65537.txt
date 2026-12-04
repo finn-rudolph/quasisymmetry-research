@@ -1,0 +1,2 @@
+BASIS (g1, 579 elements); input sha256 cd1a4685e1979460; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.2 s; peak 0.05 GB
+dimension 0 vdim 1226 leading ideal sha256 72161f6a43750df58bbddec638597f14ffced91efa770340e091116b1b73ae9d

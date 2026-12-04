@@ -1,0 +1,25 @@
+own rows built 9.4 s
+H30 base row vanishes, n-coefficient 0
+W30 base row vanishes, n-coefficient 0
+W31 base row vanishes, n-coefficient 0
+H40 base row vanishes, n-coefficient 0
+H41 base row vanishes, n-coefficient 0
+H42 base row vanishes, n-coefficient 0
+H43 base row vanishes, n-coefficient 0
+H44 base row vanishes, n-coefficient 0
+H30,W30 minor (A,B): -(c + d)*(c + g)**2*(d - g)**2*(c - d + g)/(12288*c**6*d**6)
+W31 det numerator factors [('c - d + g', 1), ('c + g', 2), ('d - g', 2), ('<108 terms>', 1)] denominator 1572864*c**9*d**9
+   remaining factor: c-degree 5 leading coefficient 4*d + 2*g + x | other c-degrees of coefficient polys in d: 5
+H40 det numerator factors [('c - d + g', 1), ('c + d', 1), ('c + g', 2), ('d - g', 2), ('<108 terms>', 1)] denominator 301989888*c**10*d**10
+   remaining factor: c-degree 5 leading coefficient 68*d + 46*g + 19*x | other c-degrees of coefficient polys in d: 5
+H41 det numerator factors [('c - d + g', 1), ('c + g', 2), ('d - g', 2), ('<152 terms>', 1)] denominator 25165824*c**10*d**10
+H42 det numerator factors [('c - d + g', 1), ('c + d', 1), ('c + g', 2), ('d - g', 2), ('<108 terms>', 1)] denominator 50331648*c**10*d**10
+H43 det numerator factors [('c - d + g', 1), ('c + g', 2), ('d - g', 2), ('<152 terms>', 1)] denominator 75497472*c**10*d**10
+H44 det numerator factors [('c - d + g', 1), ('c + d', 1), ('c + g', 2), ('d - g', 2), ('<108 terms>', 1)] denominator 100663296*c**10*d**10
+H40 leading - 19 * W31 leading = -8*(d - g)
+W31 lim_{c->oo} f(c,d(c))/c^5 = (2*J*g + J*x - 6*g - x)/(J - 1)  equals leading coeff at d_inf: True
+H40 lim_{c->oo} f(c,d(c))/c^5 = (46*J*g + 19*J*x - 114*g - 19*x)/(J - 1)  equals leading coeff at d_inf: True
+W31 g=0: limit (K*x - 4)/K
+H40 g=0: limit (19*K*x - 68)/K
+time 63.6 s
+rc=0 wall 64.471945138 s

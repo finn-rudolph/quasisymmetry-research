@@ -524,3 +524,521 @@ All commands run from the repository root with `SW_MEM_GB=3 swarm/sw run X78 ...
 | `review/compare_jets.py` | (stdout; first lines of `mulam_44.txt`) | seconds | lane rows equal own rows |
 | `review/mulam.py 4 4` | `mulam_44.txt` | about 10 min | result 4, mu-lambda rectangle and residue identities |
 | `review/product_case.py` [`--remaining`] | `product_case.txt`, `product_case_remaining.txt` | about 5 and 3 min | result 1, product case |
+
+## Addendum 2026-12-03: the continuation (result_2.md, result.md) and the cluster answers TP21, TP37, SL21, SL37
+
+Referee of the continuation. Read: `result_2.md` (draft of 14:33), `result.md` (final, 15:43), `NOTES.md`, `INBOX.md`,
+`cluster/README.md`; the level-six files they link (`torus_level6.md`, `line6_scalar.md`, `line_four.md`,
+`fibre_four.md`, `proj6_modular.md`, `sample_dominance.md`, `invariant_bounds.md`) and their generators
+(`line_ideal.py`, `torus_level6.py`, `torus_guard.py`, `line6_scalar.py`, `cluster/torus_job.py`,
+`cluster/line_job.py`); the cluster logs `rounds/R15/cluster_out/X78_{TP21,TP37,SL21,SL37}/` and their rows in
+`rounds/R15/JOBS.md`.
+
+- **The two polar exclusions** were checked by two sub-agents of this review, each with its own brief and the code
+  only. A workstation suspension and then an internet outage cut both off before they reported. C7 and C8 are my
+  reading of their scripts and logs, in `review/cont/critical/` and `review/cont/wall/`.
+- **Reruns** used a `git archive` copy of HEAD, leaving the lane's scratch untouched.
+  - X78's code and its imports are unchanged between the TP checkout 89a18638 and HEAD.
+  - `line_ideal.py` changed after the SL checkout 112dafd2, but the SL inputs regenerate identically.
+- **Resources and files.** Cores 12-15, at most 2 GB per run. My scripts and logs are in `review/cont/`
+  (`indep_engine6.py`, `logs/`, `runs/`, `scripts/`). Nothing is committed and the graph is unchanged.
+
+**Summary.**
+
+- **The cluster answers check out.**
+  - TP21 and TP37: both inputs regenerate bit for bit from the code at HEAD; the jobs ran the pinned checkout; a `[1]`
+    from `-g 1 -l 44` at a prime above 2^15 is sound.
+  - SL21 and SL37: no answer (memory cap, time cap). The lane reports them as no result, correctly; their inputs also
+    regenerate bit for bit.
+- **The level-six rows are now confirmed from the equations on (new, this review).**
+  - X73's referee's independent near-axis engine, raised to transverse degree 6 (`review/cont/indep_engine6.py`),
+    agrees exactly with all nine rows of `res_L6.json` at nine random general axes.
+  - Two negative controls fail as they should.
+  - Every level-six statement of the lane, and the brief writer's first test, rests on these rows. Until now they
+    had no independent check.
+- **Level six is not what empties the invariant sections (new, this review).**
+  - The lane's invariant tests on the fixed-(t, c) and fixed-(t, cd) sections used G, Psi, N_u, N_v and
+    D^2 Xi, ..., D^8 Xi.
+  - Without the three level-six rows, G and D^2 Xi, ..., D^8 Xi alone (level five) give the unit ideal on both
+    sections at both primes. On the product section the Xi_4 tower alone (level four) suffices, as X64 found at
+    another profile.
+  - So these runs are sampled evidence for (T), hence (R5), at generic constants; they say nothing specific about
+    level six.
+  - The genuinely level-six measurements are:
+    - TP21/TP37: the first-derivative locus V(G, D Phi_6), without Lie prolongations;
+    - the 1226-point fibres (Psi != 0 on V(G));
+    - the threefold sampling bound.
+- **My own test at symmetric constants.** With omega_G = l_FG = 0 (the constants of the stellarator-symmetric P*)
+  and the other five constants as in the lane's profile, the level-five invariant tests are again the unit ideal on both
+  sections at both primes.
+- **Grades.**
+  - The level-six export: exact, confirmed by this review's own engine (no referee grade, as for the level-five
+    export [c0286807]; trust-base fact proposed below).
+  - Accepted in outline:
+    - Psi != 0 on V(G) with the characteristic-zero lift (C4);
+    - the component witnesses (C5);
+    - the probability bound for dominant components of V(G, Psi) at one prime and profile (C6).
+  - CLAIM, reproduced:
+    - the full level-six first-derivative locus is empty on the product section (C1);
+    - the invariant sections (C2), the four-dimensional sections (C3) and the initial-form bounds (C9).
+  - CLAIM, with the decisive computations reproduced in independent engines: the two polar exclusions (C7, C8).
+  - (T) and (R5) remain open, as the lane says.
+
+### Cluster results (rules/REFEREE.md, Checking a cluster result)
+
+| Job | Input the job solved | Code that ran | Answer | Reading |
+|---|---|---|---|---|
+| TP21 (31508777) | sha256 917fdbc5...; regenerated here from HEAD with `torus_level6.py 65521 full --guard --balanced-guard --seconds 0` (16 s, 0.56 GB), identical; lint clean | checkout 89a18638, no restart; the job regenerated `res_L6.json` with the expected sha256 c691f0f3... | UNIT (g1, 1 element), 141 s, 13.9 GB | sound; the guarded section is empty over the algebraic closure of F_65521 |
+| TP37 (31508778) | 3a6e6fe7...; regenerated the same way, identical | same | UNIT, 156 s, 14.2 GB | the same at 65537 |
+| SL21 (31497973) | 8608edea...; regenerated with `line_ideal.py --prime 65521 --kind pencil --seed 79231 --profile-seed 78361 --extra Psi,Nu,Nv --weight 4` (20 s), identical | checkout 112dafd2, restart 3 | NO ANSWER: msolve killed at its 112 GB cap after 1849 s | no result, as reported |
+| SL37 (31497974) | f036b2c0...; regenerated, identical | 112dafd2, restart 2 | NO ANSWER: 2100 s cap at 47.5 GB | no result, as reported |
+
+- **The guard.**
+  - The Rabinowitsch variable z inverts g_a g_b = (Da)(Db), the physical chart guard.
+  - The other chart factors are units on the section: K = 1, Kb = 1/t, Q = tc, Qb = d/t, cd = S != 0.
+  - The cubic recovery determinant is g_a g_b times a unit, and the H22 and H23 pivots are monomial units (checked in
+    `fibre_ideal.py`, `line_ideal.py`; `line6_scalar.md`).
+  - So the TP section is the whole guarded chart over that (t, cd), not a smaller recovery chart.
+- **The balancing** (`torus_guard.py`) multiplies each row by powers of z and position units. The generator re-expands
+  every emitted row and asserts equality with the original in the localized ring, so the zero set on the chart is the
+  same.
+
+### The level-six rows: an independent engine (new)
+
+- **Engine.** X73's referee wrote `swarm/X73/review/indep_engine.py` from the definitions, exact (rational real and
+  imaginary parts):
+  - Bishop tube coordinates;
+  - harmonic chi;
+  - F, G, H, W;
+  - h from (D).
+
+  The changes for level six (`review/cont/indep_engine6.py`, about 20 lines):
+  - transverse truncation 6;
+  - chi_6 solved from the pure coefficient of (W - w)_4;
+  - h's Taylor coefficients to order 5 from (D), with h_FFFFF and the quartic n of log w;
+  - log w composed to degree 4;
+  - the nine coefficients (W - w)_4 at zeta zb^3, zeta^2 zb^2, zeta^3 zb and (H - h)_5 compared with `res_L6.json`
+    (sha256 asserted).
+
+  One fix to the original: `sp.nsimplify` in its C3 control turned an exact rational into surds at seed 3 and was
+  removed. C3 is exact already.
+- **Result** (`review/cont/logs/indep6_*.txt`).
+  - Seeds 1-9, s-order 18 (seed 8 at 20).
+  - All 24 compared quantities agree exactly: the three coefficients of C3, the twelve level-4/5 rows and the nine
+    level-6 rows.
+  - The pure W_4 coefficients vanish.
+  - c_6 enters with -60 i conj(K)^2 (M126 Lemma 4.2).
+  - 21-36 s per seed, under 1 GB.
+- **Negative controls.**
+  - Perturbing h_FFGGG (order 5) changes exactly the six L6_H rows.
+  - Perturbing h_FFGG changes the five L5_H and the six L6_H rows.
+- **Grade.** Exact, by the standard for an exporter (X73 REVIEW, verdict 0, for `res_L45.json`). As there, this is
+  the referee's own check and names no grade. The same run confirms the level-five rows [c0286807] at nine more axes.
+- **Not covered: the lane's construction of Psi, N_u, N_v, Dh5 from these rows.** That is the recovery of N and
+  h_FFFFF and the frozen Taylor coefficients along the level-4 flow.
+  - It is checked by the lane's two code paths: the polynomials of `line_ideal.py` against the dual numbers of
+    `proj6_point.py`, and `line6_scalar_audit.py`. Both audits rerun identical.
+  - The derivation was read and is correct:
+    - on V(G), differentiating the five recovery identities gives A DN = -(0, Psi, 0, 2Y, 2Z) with the invertible
+      recovery matrix A;
+    - on DN = 0, D h_FFFFF = -H23[1]/C with C = -K^3 Kb^2/12.
+  - The flow is X64's Bishop field ([6ef55225], ACCEPTED). In every generation with both (all but the tower-only
+    runs), X64's D Xi equals the lane's first G row up to a Laurent unit.
+
+### Verdicts
+
+**C1. The full level-six first-derivative locus on the product section (TP21, TP37).**
+
+- **Statement.** Take delta = w_0/(2i) = 1 and the lower constants (21788, 6888, 19272, 13681, 21986, 33157, 57281),
+  over the algebraic closure of F_p, p = 65521 and 65537. On the guarded chart over t = 7633, cd = 44486 * 52806, the
+  eight equations have no common zero. They are G = (D Xi, W12[2], W21[2], H22[1]), Psi, N_u, N_v and Dh5, with
+  a, c, u, v, e free.
+- **Grade.** CLAIM: a unit ideal at two primes on a sampled section.
+- **Evidence.**
+  - The cluster check above.
+  - The rows are confirmed (engine above).
+  - The combination layer is internally double-checked and its derivation read.
+- **Meaning.**
+  - No component of V(G, D Phi_6) on which t and cd are independent covers that point.
+  - It is the only test of the whole first-derivative locus V(G, D Phi_6) on a five-dimensional section; C4 and C6
+    use Psi alone.
+  - For (T) it adds nothing beyond C2.
+  - For a future argument without towers it is the relevant datum: whether V(G, D Phi_6) has dimension <= 1 is open.
+
+**C2. The invariant part on the two sections (the lane's "hybrid" runs).**
+
+- **Statement.** At the same profile and primes:
+  - G, Psi, N_u, N_v and D^k Xi (2 <= k <= 8), without guard, have no common zero on t = 7633, c = 44486 (a, d, u, v,
+    e free);
+  - the same holds on the product section.
+- **Rerun.** All four runs give UNIT, 37-71 s, at most 1.3 GB. The input sha256 are identical to the lane's
+  transcripts: 15befba8..., f59fcb01..., 48dd79f3..., a29ede06....
+- **The same sections with fewer equations (this review).** msolve `-g 1 -l 44`, 2 threads; solve times:
+
+| Equations (all unguarded) | (t, cd), 65521 | (t, cd), 65537 | (t, c), 65521 | (t, c), 65537 |
+|---|---|---|---|---|
+| G, Psi, N_u, N_v, D^2..D^8 Xi (the lane's) | unit, 41 s | unit, 71 s | unit, 37 s | unit, 70 s |
+| G, D^2..D^8 Xi (level five) | unit, 63 s | unit, 64 s | unit, 57 s | unit, 45 s |
+| D Xi, ..., D^8 Xi (level four) | unit, 81 s | unit, 96 s | killed at 2 GB | killed at 2 GB |
+| G, D^2..D^8 Xi at omega_G = l_FG = 0 | unit, 39 s | unit, 47 s | unit, 38 s | unit, 49 s |
+
+- **Grade.** CLAIM.
+- **Every row is necessary on an invariant S.**
+  - S lies in V(G).
+  - Xi_4 is constant on S, so every D^k Xi_4 vanishes there.
+  - D^k Xi comes from X64's field, differentiated before the positions are fixed.
+
+**C3. Four-dimensional sections.**
+
+- **Reproduced at both primes.**
+  - (t, c, a) = (7633, 44486, 31844): G has length 1078, and adding the quartic rows gives the unit ideal. Hashes
+    identical (e96adecd..., b899a462...).
+  - The SL pencil at a = 462: G has length 1510; G + Psi and all seven rows give the unit ideal. Six runs, 2-3 s.
+- **Grade.** CLAIM. These are sub-sections of C1 and C2 and add nothing to them.
+
+**C4. Psi does not vanish on V(G) (`fibre_four.md`).**
+
+- **Reproduced.** All twelve commands for the seeded profile (230, ..., 346), positions (654, 22, 329), at both
+  primes, 1-3 s each, give identical hashes and counts:
+  - length 1226, squarefree e-eliminant;
+  - every gcd with the guard, the Jacobian and both parts of Psi equal to 1;
+  - G + Psi the unit ideal.
+- **The logic was read.** It is correct:
+  - Cramer recovery of M with determinant g_a g_b times a unit;
+  - G' equivalent to D Phi_5 = 0;
+  - Hensel lift over the unramified extension of Z_p[i];
+  - Psi != 0 and the invertible Jacobian persist.
+- **Grade.** Accepted in outline. The finite-field computation and the lift are exact; the implementation of Psi has
+  only the lane's internal double check.
+- **Meaning.** It answers open question 6(a) of the first review: Psi is not identically zero on V(G). It also shows
+  that V(G) has three-dimensional components dominating the positions, which bears on the "Missing (a)" item of
+  [4033d044] (below).
+
+**C5. Component witnesses (`proj6_modular.md`).**
+
+- **Rerun.** `proj6_audit.py` (19 s) and `line6_scalar_audit.py` (62 s), both identical to the transcripts.
+- **Grade.** Accepted in outline, as the component statements the lane calls them.
+- **Content.**
+  - A smooth two-dimensional component of V(G, Psi) carries a nonzero further level-six derivative.
+  - Seven particular combinations have an isolated simple root that the eighth rejects.
+
+**C6. Dominance sampling (`sample_dominance.md`).**
+
+- **Rerun** (112 s). Identical global degrees (14, 24, 24, 22, 30), input hashes and three unit draws.
+- **The bound was read and is correct.**
+  - A component C of codimension c is a component of c generic combinations, so deg C <= D^c by refined Bezout.
+  - Hyperplane sections give an r-dimensional dominant C'.
+  - Each coordinate is integral over k[y, 1/b] with deg b <= (N - r)(Delta - 1).
+  - Lying over and the Schwartz-Zippel bound finish the argument.
+- **The protocol.**
+  - Draws come from OS randomness, written (by the protocol text) to an exclusive-create file before any solve.
+    Git cannot confirm the order: the registration file was committed empty at 15:16 (3d26818), and the draws, the
+    registration and the measurement arrive together in 532c328 (15:28). I take the protocol at its word.
+  - Only "all three unit" counts.
+- **Grade.** Accepted in outline as a probability statement: at p = 2013265921 and this profile, "a component of
+  V(G, Psi) dominates (t, c, d)" has probability <= 4.2e-9 given the observations.
+- **Consequence.** With verdict 1 of the first review (every threefold dominates the positions), a threefold closure
+  at that profile and prime is excluded at the same level. It is CLAIM as evidence for characteristic 0.
+
+**C7. No bounded-centre critical prime at p = 1** (`critical_continuation.md`, `critical_psi.md`,
+`critical_axis_obstruction.md`, `critical_axis_certificate.txt`).
+
+- **Statement** (`result.md`, Polar exclusions 1). At a generic position prime of a dominant threefold there is no
+  prime with p = 1 and bounded centre x, uniformly in profiles and ramification. The steps:
+  - the leading classification of the first part reduces to the curve Ec = (c+g)/(8d), Ed = (d-g)/(8c),
+    Eg = Ex = 0;
+  - on a regular level curve of (c+g)(d-g)/(cd), the top coefficients of two transverse determinants force
+    d_inf = g, which is impossible; g = 0 uses the conserved 1/c - 1/d;
+  - on the diagonal g = d - c a polynomial syzygy gives -c^2/6 = 0, and the first transverse Psi equation has
+    constant term -12 beta;
+  - at the crossings g = d and g = -c a divided identity in six level-five rows gives 38 = 0.
+- **Grade.** CLAIM; the decisive computations are reproduced in an independent engine.
+- **Checked by this review** (`review/cont/critical/`). The engine `own_rows.py` builds the critical-scale rows from
+  the raw rows only (X64's `C3.txt`, X73's `res_L45.json`), with no lane code.
+  - Its rows equal the lane's, layer by layer (`compare_lane.txt`).
+  - The residue layers decompose into four one-dimensional primes, equal to the lane's A0-A3 (`own_leading.txt`).
+    This answers the first missing item of the first review's verdict 6.
+  - The level-curve determinants factor as the lane says. Their leading combination is
+    H40 - 19 W31 = -8(d - g), so d_inf = g is forced (`own_levelcurve.txt`, twice).
+  - The diagonal pairing is -c^2/6 (`own_diagonal.txt`).
+  - At g = d and g = -c the first-layer equations in the five profile monomials have coefficient rank 3, and 2
+    without the constant column, so they are inconsistent (`own_axis2.txt`; the lane's 38 = 0).
+  - The axial witness is identical to the lane's (`compare_witness.txt`).
+  - In the branches away from the g-family (`critical_faces.md` lines 35-45), the affine branch has first-order
+    determinant (r - 1)^2 (r + 1)^6 / (...), with r = 16U - 1. On the stationary branch, the second-order
+    c-coefficients contain 1818 d^3 - 25 d h_F. That is impossible at a generic position prime, where d is
+    transcendental over the constants. This reading is mine; the check ended before its author wrote it up
+    (`own_branches.txt`).
+  - All 22 cited lane commands rerun with exit 0 (`critical/rerun/TIMES*.txt`).
+- **Missing for accepted in outline.** A line-by-line read of the valuation argument: the divisions before
+  reduction to residue, the fractional orders, uniformity in ramification (`critical_continuation.md`,
+  `critical_axis_obstruction.md`). The sub-agent was cut off by an outage before writing its reading.
+
+**C8. No logarithmically regular polar prime with stationary centre at h_F != 0** (`stationary_wall.md`,
+`wall_exceptional.md`, `wall_irr_second.md`).
+
+- **Statement** (`result.md`, Polar exclusions 2). Uniformly in profiles and residue dimension:
+  - on the square-root wall (centre 1, B = conj((Tz)^2)), D_0 B = 0;
+  - at B = 1, 4 the first transverse layer excludes the three equilibria;
+  - elsewhere L = 2, P = 1, and the first layer leaves B = 2 or an irreducible quintic;
+  - the second layer forces beta^2 = 0 on both.
+
+  With the first part, a logarithmically regular polar prime at h_F != 0 has a varying centre and exact
+  square-root spin.
+- **Grade.** CLAIM; the decisive computations are reproduced in an independent engine.
+- **Checked by this review** (`review/cont/wall/`). The engine `own_engine.py`, a Frenet face and Taylor engine,
+  shares only the raw rows with the lane.
+  - The wall determinant is -B(B - 4)(B - 1) (`own_face.txt`), the missing recomputation of the first review's
+    verdict 5. The linear factor forces L = 2, P = 1; the quadratic factor gives the unit ideal over Q(B).
+  - At (B, L) = (1, 2), (4, 2), (4, 4/3), the first transverse layer is the unit ideal with the guard, for all rows
+    and for the six rows (`own_exc.txt`, `own_layers_exc.txt`). Without H40 it is not; H40 is needed.
+  - At L = 2 the first layer kills 9B^2 - 40B - 32. It leaves B = 2 and the quintic, each with a seven-dimensional
+    solution set in the first-layer unknowns and the profiles (`own_layers_strata*.txt`).
+  - The second layer, with one logarithm, gives the unit ideal with the guard on B = 2 and on the quintic, over
+    Q(A) (`own_layers_second_*.txt`).
+  - Its first extraction (`own_transverse.py`) read a row's face at the stationary values. That shifted the window,
+    so it was replaced by `own_layers.py` (faces from generic jets). Only the latter counts.
+  - The lane's raw audit reruns identical to `wall_exceptional_audit.txt` (`wall/rerun/audit.out`).
+- **Missing for accepted in outline.** A line-by-line read of D_0 B = 0 and of the Taylor flow at arbitrary
+  ramification (`stationary_wall.md`). The sub-agent was cut off before writing it. Also an own check of the last
+  logarithmic resonance (`own_bounded_affine.txt` is a start, not a reading).
+
+**C9. Initial forms (`invariant_bounds.md`).**
+
+- **Grade.** CLAIM, incidental.
+- **Rerun.** `invariant_xi_exact.py` gives an identical transcript: in(D^n Xi_4) = (v/d)(1/(8td))^n P at every
+  profile.
+- **Meaning.** At this weight vector the initial-form method cannot separate the Xi tower. This is a useful negative
+  result.
+
+**C10. The five documentation fixes of the first review: all done.**
+
+- `irregular_ties_checked.txt`: 42 triples through e = 23.
+- `proj6_projective.md`, lines 44 and 49: the conormal command and its constant -1536.
+- `proj6_linear_*.txt`: no L6 lines.
+- `irregular_fast_plane.txt`: regenerated.
+- `proj6_surfaces.md`, line 75: the heading now says "Real corollary of the complex result proved below".
+
+### Errors and overstatements
+
+No mathematical error found in what was checked. One placement point:
+
+- **The invariant section tests read as level-six results.**
+  - Where:
+    - `result.md`, "Dimension measurements", the third table row and the paragraph after it;
+    - `torus_level6.md`, "Two projection tests" (title "Two-dimensional position projections ...", inside a
+      level-six report).
+  - The lane lists the equations it used (G, three quartic rows, D^2 Xi, ..., D^8 Xi) and does not claim level six is
+    needed. But nothing says that it is not, and the result sits under level six.
+  - Correct statement: "The invariant part on both sections is empty already with G and D^2 Xi, ..., D^8 Xi (level
+    five); on the product section the Xi_4 tower alone suffices. The level-six rows are not needed there. The
+    level-six measurement on a five-dimensional section is TP21/TP37."
+
+### Relation to the graph
+
+- **The level-six rows: a new trust-base fact (Exporters and engines).** Proposed text:
+
+  > **Level-6 near-axis rows: M126's engine with the sextupole (X78 brief's `export_L6.py`).** The nine rows
+  > L6_W13, L6_W22, L6_W31 ((W - w)_4 at zeta zb^3, zeta^2 zb^2, zeta^3 zb) and L6_H05, ..., L6_H50 ((H - h)_5).
+  > c_6 is eliminated (coefficient -60 i conj(K)^2), and h is taken to order 5 from (D), with new constants h_FFFFF
+  > and the quartic n of log w.
+  >
+  > Output: `swarm/X78/scratch/res_L6.json` (not in git). `swarm/X78/brief/export_L6.py` regenerates it in about
+  > 140 s with sha256 c691f0f3... (`brief/export_L6.txt`, `level6_regeneration.txt`, cluster jobs TP21/TP37).
+  >
+  > Status: proved (exact | no referee grade: the referee's own check, as for [c0286807]).
+  >
+  > Evidence:
+  > - Exact agreement (rational real and imaginary parts) with an independent engine written from the definitions:
+  >   X73's referee's `swarm/X73/review/indep_engine.py`, raised to transverse degree 6 by X78's continuation
+  >   referee (`swarm/X78/review/cont/indep_engine6.py`, logs in `swarm/X78/review/cont/logs/`).
+  > - It agrees at nine random general axes on all nine rows, and on C3 and the twelve level-4/5 rows.
+  > - c_6 comes out as -60 i conj(K)^2 (M126 Lemma 4.2).
+  > - Negative controls: perturbing h_FFGGG changes exactly the six L6_H rows; perturbing h_FFGG changes exactly
+  >   the five L5_H and six L6_H rows.
+  >
+  > Tools: [c0286807], [64f35a61].
+
+- **[4033d044] (R5): new evidence at generic constants.** This is the main graph item of the continuation. Proposed
+  note:
+
+  > **Sampled sections at one random profile (X78 continuation and its referee; CLAIM).**
+  >
+  > Setting: delta = 1, lower constants (21788, 6888, 19272, 13681, 21986, 33157, 57281), modulo 65521 and 65537.
+  > The level-5 invariant equations G = 0 and D^k Xi_4 = 0 (2 <= k <= 8) have no common zero, without the guard
+  > g_a g_b != 0:
+  > - on the section t = 7633, c = 44486 (a, d, u, v, e free);
+  > - on t = 7633, cd = 44486 * 52806 (a, c, u, v, e free). There D^k Xi_4 = 0 (1 <= k <= 8) alone suffice.
+  >
+  > By X75 (CLAIM), a transcendental closure has t nonconstant and a position image of dimension >= 2, so its
+  > (t, c) or (t, cd) projection is dominant. At this profile it can therefore exist only if a sample point lies in
+  > the exceptional set of that projection.
+  >
+  > The same holds at the profile with omega_G = l_FG = 0 (as at P*), the other five constants unchanged.
+  >
+  > This is evidence for (T), hence (R5), at generic constants, and at generic constants with omega_G = l_FG = 0. There is no
+  > probability bound at these primes, and nothing about exceptional constants (compare P* [42a45e8c] at level 4).
+  >
+  > Files: `swarm/X78/torus_level6.md`, `swarm/X78/REVIEW.md` (addendum, verdict C2).
+
+- **[4033d044]: level six on the first-derivative locus.** Proposed second note:
+
+  > **Level 6 on V(G) = {D Phi_5 = 0} (X78 continuation).** On the fixed-w0 chart:
+  > - V(G) has three-dimensional components dominating the positions. On them Psi is nonzero, where Psi is the
+  >   level-6 obstruction, the first-order component (DN)(A,A,B,B) of D Phi_6. The evidence: the fibre over a
+  >   position point has 1226 guarded points, at two rational profiles and two primes, and every one of them lifts to
+  >   characteristic 0 (accepted in outline).
+  > - At delta = 1, the profile above and p = 2013265921, three random position fibres of V(G, Psi) are empty. If a
+  >   component dominated (t, c, d), this would have probability <= 4.2e-9. Grade: accepted in outline as a
+  >   probability statement; CLAIM as evidence for characteristic 0. With the dominance of threefolds (X78), this
+  >   excludes threefold closures at that profile and prime at the same level.
+  > - The full level-6 first-derivative locus V(G, Psi, N_u, N_v, Dh5) on the guarded chart is empty on t = 7633,
+  >   cd = 44486 * 52806 at 65521 and 65537 (cluster TP21/TP37; CLAIM).
+  >
+  > Rows: the level-6 engine fact.
+
+- **Missing (a) of [4033d044]: is dim {D Phi = 0} = 1 at all constants?**
+  - At level five, on the fixed-w0 chart and at the sampled profiles, no: V(G) has three-dimensional components (C4).
+  - The count becomes favourable only with level six: eight first-derivative equations on the sevenfold. TP21/TP37
+    are consistent with it, and open question 2 asks for it.
+- **The first review's proposed note "Transcendental closures (X75, X78)"** (not merged yet). Replace two bullets:
+  - "At p = 1 with bounded center ... g = d - c, c' = d' = 1/8. Grade: CLAIM." becomes: "**At p = 1 with bounded
+    centre there is no such prime** at a generic position prime of a dominant threefold, at every profile and
+    ramification (X78 continuation). Grade: CLAIM; the decisive computations are reproduced in the referee's own
+    engine (REVIEW addendum, C7)."
+  - "At h_F != 0, a logarithmically regular polar prime has exact square-root poles ..." gets the addition: "and its
+    centre is not stationary (X78 continuation; CLAIM, decisive computations reproduced in the referee's own engine,
+    REVIEW addendum, C8)."
+- **Nothing in the graph is contradicted.**
+
+### Open questions
+
+1. **A probability bound for surfaces at the sampled profile.** Repeat C6's protocol with r = 2 on the coordinate
+   projections (t, c) and (t, d). One of them dominates, since t is nonconstant and c, d cannot both be algebraic
+   over C(t). Use G and D^2 Xi, ..., D^8 Xi at a 31-bit prime. Each empty draw contributes a factor
+   5 (D^5 - 1)/(p - 1), with D the largest global degree. How many draws give a useful bound?
+2. **Does V(G, D Phi_6), without Lie prolongations, have dimension <= 1 at generic constants?** Then level six would
+   decide (T) without towers. TP21/TP37 exclude only components dominating (t, cd).
+3. **Where is the exceptional set of profiles for the level-5 invariant sections, and what is its degree?** It is a
+   proper closed set at delta = 1 (C2), not yet located.
+4. **The p = 1 classification without a generic position prime.** C7 assumes a generic position prime of a
+   dominant threefold. Surfaces remain.
+5. **The varying-centre square-root wall at h_F != 0** (C8 leaves only this, with Riccati dynamics), and h_F = 0
+   (first review, open question 3).
+6. **Intermediate centres 0 < -v(x) < 1 at p = 1, and the supercritical tie** (first review, open questions 4 and
+   5). The continuation did not address them.
+
+### What it answers
+
+- **The brief's order.** The continuation was asked (first review, Next steps) for:
+  - the documentation fixes: done (C10);
+  - level six as a count, capped at 60 minutes: done, in about 2 h with cluster help;
+  - the g-family: done (C7);
+  - the stationary square-root wall: done (C8).
+
+  It kept that order and ended with about 1 h 50 unused, with the (t, c) first-derivative locus untested at level six.
+- **Level six as a count.**
+  - The answers, all at sampled profiles:
+    - Psi != 0 on V(G) (C4);
+    - V(G) has three-dimensional components;
+    - V(G, Psi) does not dominate the positions (C6);
+    - V(G, D Phi_6) does not dominate (t, cd) (C1).
+  - The decisive sampled statement for (T), that the invariant part is empty on both sections, does not need level
+    six (C2). Level six was not the missing filter at generic constants: the Lie towers of level five already empty
+    the sections.
+- **At generic constants the evidence now is:**
+  - X64's level-four (t, cd) fibre;
+  - X78's two level-five sections at two primes, also with omega_G = l_FG = 0;
+  - the threefold probability bound.
+
+  Together: no transcendental closure at generic constants, unless sample points fall on exceptional sets. This is
+  CLAIM-level evidence for (T) and (R5) at generic constants.
+- **Where a counterexample can still live:**
+  - (a) at exceptional constants: a proper Zariski-closed set of profiles at delta = 1, not yet located. P* shows
+    that such sets carry real structure at level 4. There only the uniform local analysis applies.
+    - That analysis now excludes, at a generic position prime of a dominant threefold: constant-centre regular polar
+      primes (first review, 3), p = 1 with bounded centre (C7), and the stationary wall at h_F != 0 (C8); the last
+      two are CLAIM.
+    - Left: varying-centre walls, h_F = 0, intermediate centres, the supercritical tie, surfaces and irregular
+      primes.
+  - (b) at the sampled profile, only on exceptional sets of the tested projections (surfaces). Threefolds are
+    excluded with probability 1 - 4.2e-9 at p = 2013265921.
+  - (c) on the strata K Kb = 0 and one-sided Q = 0, outside the lane.
+- **Premise.** The level-six count was the right next step and the continuation answered it. It also showed,
+  without saying so, that the hard part of (T) is uniformity in the constants, not the generic case. Generic
+  sections are cheap with Lie towers: about a minute each, at most 1.3 GB. A brief for (T) should now aim at
+  exceptional constants: their location, or arguments uniform in the constants.
+- **For (N).** Nothing new is proved: (R5) still needs (T) at all constants. The generic-constant evidence is
+  stronger, and quantified for threefolds.
+
+### Tools and techniques
+
+- **The level-six independent engine** (`review/cont/indep_engine6.py`).
+  - It is the second engine for any level-six claim: about 30 s per axis, exact.
+  - Level seven is the same change again: chi_7, h to order 6, the quintic of log w.
+- **Lie towers on sampled sections.** G and D^k Xi up to k = 8 empty a five-dimensional section in about a minute
+  at under 1.3 GB. The eight first-derivative equations alone need 14 GB on the cluster. For sampled tests of
+  invariant loci, towers are the cheap filter.
+- **Balancing with the existing inverse** (`torus_guard.py`). Rows are rewritten with powers of the Rabinowitsch
+  inverse and the torus relation to lower their degrees to 14, with exact back-substitution as the check. This took
+  the eight-equation section from no answer (SL21/SL37, over 112 GB) to 14 GB.
+- **The dominance probability bound** (`sample_dominance.md`). It turns empty random fibres at a 31-bit prime into
+  a quantified exclusion of dominant components at one profile. It extends to r = 2 (open question 1).
+- **The initial-form obstruction** (`invariant_bounds.md`). At the weight vector found there, every iterate of the
+  Xi tower keeps one initial factor at every profile, so this tropical route cannot certify (T).
+- **The referee's own critical-scale and wall engines** (`review/cont/critical/own_rows.py`,
+  `review/cont/wall/own_engine.py`). Each builds the polar layers from the raw rows only. They are reusable for the
+  remaining polar cases: varying centre, intermediate centres.
+
+### Important
+
+1. **The level-six rows are now confirmed by an independent engine.** The proposed trust-base fact should be
+   merged: every level-six claim rests on it (X78 and its brief).
+2. **The invariant sections are level-five statements** (C2). The graph should record them as evidence for (T) and
+   (R5) at generic constants, including generic ones with omega_G = l_FG = 0, not as level-six results.
+3. **TP21/TP37 are read correctly** (UNIT, sound). SL21/SL37 have no answer and need no resubmission: TP21/TP37
+   replace them.
+4. **C7 and C8 stay CLAIM**, with their computations reproduced in independent engines. The line-by-line reading
+   of the two valuation arguments is the missing step for accepted in outline; the outages cut it off.
+5. **Nothing in the graph is contradicted.**
+
+### Next steps
+
+1. **(T) with a probability bound at one profile** (open question 1). Workstation, a few hours:
+   - generate the global G and D^k Xi rows at a 31-bit prime;
+   - draw m random (t, c) and m random (t, d) points;
+   - solve each five-variable section (about a minute, at most 2 GB).
+
+   Together with C6 this gives (T) at that profile with a stated error.
+2. **Exceptional constants**, the real remaining question for (R5). Two routes:
+   - the uniform local programme, with the cases left after C7 and C8 (varying-centre wall, h_F = 0, intermediate
+     centres);
+   - a line of profiles lambda_0 + s lambda_1, s symbolic, on the (t, c) section with D^k Xi (six variables,
+     cluster). The eliminant in s lists the exceptional profiles on that line. Each can then be tested at level six
+     with the confirmed rows.
+3. **Constants with omega_G = l_FG = 0, the setting of P*.** The quantified version of C2 (next step 1) at a random
+   such profile is cheap. It is the closest generic test to P*'s constants, and it may bear on (N_sigma) [7f470209].
+4. **A short reading task for C7 and C8** (about 1 h for a referee): the valuation arguments of
+   `critical_continuation.md` and `stationary_wall.md`, with the computations already reproduced here.
+
+### Reproduction (this addendum)
+
+My runs used a `git archive` copy of HEAD as `$W` (with `swarm/X78/scratch/res_L6.json` regenerated), cores 12-15,
+`swarm/sw run X78`, msolve `-g 1 -l 44 --threads 2`. Scripts are in `review/cont/scripts/` and need `W` and `REPO`
+set.
+
+| Command | Output | Time | For |
+|---|---|---|---|
+| `review/cont/indep_engine6.py <seed> 18 [neg\|neg5]`, seeds 1-9 | `review/cont/logs/indep6_*.txt` | 21-36 s each | the level-six rows |
+| `scripts/gen_tp.sh` (`torus_level6.py p full --guard --balanced-guard`) | `runs/sections/gen_tp_*.out` | 16 s, 0.56 GB | TP21/TP37 input hashes |
+| `scripts/batch2.sh` (`line_ideal.py ... --extra Psi,Nu,Nv --weight 4`) | `runs/lane_reruns/summary.txt` | 20 s | SL21/SL37 input hashes |
+| `scripts/sections.sh`, `batch1b.sh` (`torus_level6.py p hybrid\|five\|tower --top 8 [--section coordinate]`) | `runs/sections/` | 37-96 s per solve | C2 |
+| `scripts/batch3.sh` (`torus_level6_sym.py p five --top 8`, omega_G = l_FG = 0) | `runs/symmetric/` | 38-49 s per solve | C2, symmetric |
+| `scripts/batch2.sh` (`fibre_four`, coord4, line_four a = 462, `line6_scalar_audit.py`, `proj6_audit.py`) | `runs/lane_reruns/` | 1-62 s | C3, C4, C5 |
+| `sample_dominance.py measure` | `runs/lane_reruns/sample_dominance_measure.txt` | 112 s | C6 |
+| `invariant_xi_exact.py` | identical to `invariant_xi_exact.txt` | 1 s | C9 |
+| `review/cont/critical/*.py`, `rerun.sh` | `review/cont/critical/*.txt`, `rerun/` | 1-145 s each | C7 |
+| `review/cont/wall/*.py`, `rerun.sh` | `review/cont/wall/*.txt`, `rerun/` | 13-60 s each | C8 |
+
+The two tower runs on the coordinate section were killed at the 2 GB cap and not repeated. They are not needed: the
+level-five runs on that section are unit.

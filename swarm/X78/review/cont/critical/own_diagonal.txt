@@ -1,0 +1,22 @@
+weights {'H30': -2, 'H31': None, 'H32': None, 'H33': None, 'W30': -3, 'W31': -3, 'H40': -4, 'H41': -4, 'H42': -4, 'H43': -4, 'H44': -4}
+diagonal OK; script sha256 373ba8e7ea6b849c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'ptzero': '0', 'nf': '0', 'nfI': '0', 'syzck': '0', 'nc': '10'}
+diagonal: sum u_i pbar_i in m_P*I (nf 0); in I itself: 0 ; evaluated syzygy rank 9
+diagonal pairing sum u_i c^{-w_i} q_i = -c**2/6
+axial g=d OK; script sha256 5aee71705f54c0f3; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'ptzero': '0', 'syzck': '0', 'nc': '10'}
+axial g=d evaluated syzygy rank 9 nonzero pairings 5
+    13*c*(r + 1)**2*(6*c*r + x)/(32*r**3)
+    5*c*(r + 1)**2*(6*c*r + x)/(32*r**3)
+    -c*(r + 1)*(143*r + 139)*(6*c*r + x)/(32*r**3)
+    c*(r + 1)*(6*c*r + x)/(64*r**3)
+    -c*(r + 1)*(197*r + 181)*(6*c*r + x)/(32*r**3)
+axial g=d gcd of pairing numerators c*(r + 1)*(6*c*r + x)
+reflected g=-c OK; script sha256 66674f068c8c7355; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'ptzero': '0', 'syzck': '0', 'nc': '10'}
+reflected g=-c evaluated syzygy rank 9 nonzero pairings 5
+    -c*(6*c + x)*(r + 1)*(r + 15)/32
+    c*(6*c + x)*(r + 1)*(7*r + 9)/32
+    c*(6*c + x)*(r + 1)*(92*r**2 + 291*r + 193)/32
+    c*(6*c + x)*(r + 1)**2/32
+    c*(6*c + x)*(r + 1)*(8*r**2 + 9*r - 33)/32
+reflected g=-c gcd of pairing numerators c*(6*c + x)*(r + 1)
+time 19.2 s
+rc=0 wall 19.915863746 s

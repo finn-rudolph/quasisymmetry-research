@@ -1,0 +1,2 @@
+SOLUTIONS (solve, dimension 0, degree 1226); input sha256 e7f1c3b0e2f1d11d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.2 s; peak 0.05 GB
+dimension 0 degree 1226 sha256 5167f8add1fe5c724fadb5d2dac6c41ff6ffafb04a6c21aac047f1e920d2fa97

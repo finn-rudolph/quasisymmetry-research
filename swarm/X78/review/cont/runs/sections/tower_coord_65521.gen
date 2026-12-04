@@ -1,0 +1,10 @@
+prime 65521 lower (21788, 6888, 19272, 13681, 21986, 33157, 57281) anchor (7633, 44486, 52806) t 7633 S 1 delta 1
+coordinate tower 1 degree 6 terms 261 shift 3
+coordinate tower 2 degree 8 terms 496 shift 3
+coordinate tower 3 degree 9 terms 873 shift 4
+coordinate tower 4 degree 10 terms 1438 shift 5
+coordinate tower 5 degree 11 terms 2264 shift 6
+coordinate tower 6 degree 13 terms 3420 shift 6
+coordinate tower 7 degree 14 terms 5009 shift 7
+coordinate tower 8 degree 15 terms 7128 shift 8
+input torus_coordinate_65521_tower8_guard0.in 19552f76ffc6c6ae668a38034a5f9a6998b885d17b86706be896857acb75fc8e

@@ -1,0 +1,27 @@
+sqwall rc=0 2.6s SAME :: swarm/X78/square_wall.py 
+harm rc=0 1.6s DIFF :: swarm/X78/wall_harmonics.py 
+inv1 rc=0 5.8s SAME :: swarm/X78/wall_invariant.py 1 --steps 1
+inv2 rc=0 5.8s SAME :: swarm/X78/wall_invariant.py 2 --steps 1
+statchk rc=0 5.9s SAME :: swarm/X78/wall_stationary_check.py 
+invexc rc=0 5.5s noref :: swarm/X78/wall_invariant.py exceptional
+invstat rc=0 5.7s noref :: swarm/X78/wall_invariant.py stationary
+spec rc=0 1.5s SAME :: swarm/X78/wall_spectrum.py 
+ord0 rc=0 2.5s SAME :: swarm/X78/wall_order_one.py 
+ord1 rc=0 2.5s SAME :: swarm/X78/wall_order_one.py --case 1
+ord2 rc=0 2.5s SAME :: swarm/X78/wall_order_one.py --case 2
+rank1 rc=0 3.4s SAME :: swarm/X78/wall_order_one.py --case 1 --log-rank
+rank3 rc=0 3.1s SAME :: swarm/X78/wall_order_one.py --case 3 --log-rank
+irr rc=0 2.9s DIFF :: swarm/X78/wall_irr_second.py --time 45
+irrB2 rc=0 2.8s SAME :: swarm/X78/wall_irr_second.py --B 2 --time 45
+exc rc=0 2.5s SAME :: swarm/X78/wall_exceptional.py 
+excj12 rc=0 1.7s SAME :: swarm/X78/wall_exceptional_jets.py 1 2 1 --last --rows C3 L4_W11 W30 W31 H30 H40
+excj42 rc=0 1.7s SAME :: swarm/X78/wall_exceptional_jets.py 4 2 1 --last --rows C3 L4_W11 W30 W31 H30 H40
+excj443 rc=0 1.8s SAME :: swarm/X78/wall_exceptional_jets.py 4 4/3 1 --last --rows C3 L4_W11 W30 W31 H30 H40
+audit rc=0 14.1s SAME :: swarm/X78/wall_exceptional_audit.py 
+x75 rc=0 1.7s SAME :: swarm/X75/alt1_jets.py 2 4 --fast --time 20
+speedc rc=0 0.9s SAME :: swarm/X78/speed_corner.py 
+blogs1 rc=0 3.8s SAME :: swarm/X78/bounded_logs.py 1 3
+blogs2 rc=0 2.2s SAME :: swarm/X78/bounded_logs.py 2 2
+blogsA rc=0 1.7s SAME :: swarm/X78/bounded_logs.py 2 1 --affine-zero
+logfaces rc=0 2.8s SAME :: swarm/X78/logarithmic_faces.py 
+DONE

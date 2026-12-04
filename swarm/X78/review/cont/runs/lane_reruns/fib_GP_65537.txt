@@ -1,0 +1,8 @@
+prime 65537 seed 781337 lower (230, 528, 501, 938, 662, 765, 346) positions (654, 22, 329)
+row 0 nterms 76 degree 5 multi (5, 4, 4, 2)
+row 1 nterms 412 degree 11 multi (11, 6, 6, 3)
+row 2 nterms 394 degree 11 multi (11, 6, 6, 3)
+row 3 nterms 232 degree 8 multi (7, 5, 5, 3)
+row 4 nterms 686 degree 13 multi (13, 6, 6, 4)
+guard a^4 + 1308*a^3 + 25700*a^2 + 47615*a + 23964
+input fibre_65537_s781337_GP_w1.in sha256 86f00f79674e36f1fd885cccd4f620e8cfcfb44dfb5dfe6e7e094b3ffc60c1a7

@@ -1,0 +1,40 @@
+seed 8 S 20 w0 16 (3.0s)
+c3: coefficient alpha(0) = (-128+-112/3i), /(i conj(K)^2) = (-12+0i)  (Lemma 4.2: -2 n(n-1) = -12)  (8.5s)
+c4: coefficient alpha(0) = (-256+-224/3i), /(i conj(K)^2) = (-24+0i)  (Lemma 4.2: -2 n(n-1) = -24)  (14.3s)
+c5: coefficient alpha(0) = (-1280/3+-1120/9i), /(i conj(K)^2) = (-40+0i)  (Lemma 4.2: -2 n(n-1) = -40)  (18.2s)
+c6: coefficient alpha(0) = (-640+-560/3i), /(i conj(K)^2) = (-60+0i)  (Lemma 4.2: -2 n(n-1) = -60)  (22.8s)
+res_L6.json sha256 c691f0f38bc46a244079fc8483cea46d8eb4d46d28d18ae3a6bc8f06d8993cdc
+Wpure01 zero
+Wpure10 zero
+Wpure02 zero
+Wpure20 zero
+Wpure03 zero
+Wpure30 zero
+Wpure04 zero
+Wpure40 zero
+H2_20 X64 C3 agrees
+H2_11 X64 C3 agrees
+H2_02 X64 C3 agrees
+L4_W11 agrees
+L4_H03 agrees
+L4_H12 agrees
+L4_H21 agrees
+L4_H30 agrees
+L5_W12 agrees
+L5_W21 agrees
+L5_H04 agrees
+L5_H13 agrees
+L5_H22 agrees
+L5_H31 agrees
+L5_H40 agrees
+L6_W13 agrees
+L6_W22 agrees
+L6_W31 agrees
+L6_H05 agrees
+L6_H14 agrees
+L6_H23 agrees
+L6_H32 agrees
+L6_H41 agrees
+L6_H50 agrees
+ALL AGREE (34.3s)
+rc=0 36 s

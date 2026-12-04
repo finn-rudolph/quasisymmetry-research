@@ -1,0 +1,2 @@
+psi_axial_identity2	critical_psi_syz.py --branch axial --identity	rc=0	7.2 s
+syz_diagonal	critical_syzygy.py diagonal	rc=0	2.9 s

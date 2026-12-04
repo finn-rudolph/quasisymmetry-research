@@ -1,0 +1,13 @@
+H30 layers p,q,h equal: [True, True, True]
+H31 layers p,q,h equal: [True, True, True]
+H32 layers p,q,h equal: [True, True, True]
+H33 layers p,q,h equal: [True, True, True]
+W30 layers p,q,h equal: [True, True, True]
+W31 layers p,q,h equal: [True, True, True]
+H40 layers p,q,h equal: [True, True, True]
+H41 layers p,q,h equal: [True, True, True]
+H42 layers p,q,h equal: [True, True, True]
+H43 layers p,q,h equal: [True, True, True]
+H44 layers p,q,h equal: [True, True, True]
+ALL EQUAL
+17.42 s 109072 KB

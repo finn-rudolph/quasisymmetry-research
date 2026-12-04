@@ -1,0 +1,22 @@
+C3 face at relative layer 2 (nominal exponent -6 ) A-power 0 free ['B', 'L', 'P', 'hFF', 'omF', 'omG', 'u', 'v']
+L4_W11 face at relative layer 2 (nominal exponent -5 ) A-power 1 free ['B', 'L', 'P', 'u', 'v']
+W30 face at relative layer 2 (nominal exponent -6 ) A-power 1 free ['B', 'L', 'P', 'u', 'v']
+W31 face at relative layer 3 (nominal exponent -6 ) A-power 0 free ['B', 'L', 'P', 'du', 'dv', 'u', 'v']
+W is affine in (u,v) and free of second derivatives
+M is affine in (u,v) and free of second derivatives
+determinant in (u,v): -B*(B - 4)*(B - 1)
+C3 free symbols ['B', 'L', 'P', 'hFF', 'omF', 'omG', 'u', 'v']
+N numerator factors with L,P: [(1, 1), (2, 1)]
+N other factors: [(B - 1, 1)] 2
+linear factor B*L - B*P - B - 2*L + 4
+D(C) numerator free symbols ['B', 'L', 'P']
+Q(B)-ideal for linear factor: [L - 2, P - 1]
+Q(B)-ideal for quadratic factor: [1]
+stationary compatibility 2v-u at P=L/2: (L - 2)*(2*B**2*L + B**2 - 14*B*L + 7*B + 6*L - 8)/(8*B*(B - 1))
+W,M,N at constant L, P=L/2: [-(L - 2)*(B - 9*L + 8)/4, (L - 2)*(2*B**2*L + 12*B**2 - 122*B*L + 69*B + 267*L - 216)/16, (L - 2)*(4*B**2*L - 5*B**2 - 44*B*L**2 + 104*B*L - 62*B - 4*L**2 + 12*L - 8)/4]
+saturated by B(B-1)(B-4)(L-2): [1]
+C3 at L=2,P=1, u=v=0: -(2*B*L**2 + B*L - B + 4*hFF + 4*omF + 8*omG - 36)/4
+B = 1 {'C3': -(4*hFF + 4*omF + 8*omG - 27)/4, 'L4_W11': 3*(3*L**2 - 9*L + 2*u + 6)/4, 'W30': 3*(49*L**2 - 143*L + 30*u + 90)/16, 'W31': -3*(16*L**3 - 72*L**2 + 24*L*u + 105*L + 4*du - 36*u - 50)/4}
+B = 4 {'C3': -(9*L + 2*hFF + 2*omF + 4*omG + 3*u - 18)/2, 'L4_W11': 3*(3*L**2 - 10*L + 6*u + 8)/4, 'W30': -63*(3*L**2 - 10*L + 6*u + 8)/16, 'W31': -3*(30*L**3 - 142*L**2 + 81*L*u + 220*L + 21*du - 119*u - 112)/2}
+time 15.0 s
+EXIT 0
