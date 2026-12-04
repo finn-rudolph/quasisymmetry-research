@@ -1,0 +1,32 @@
+cluster_out.py copy of job 31528139 (request M138/HPROBESEQ), 12-04 07:42 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31528139|M138-HPROBESEQ|mit_preemptable|FAILED|3:0|13:01:51|2-00:00:00|2026-12-03T18:12:14|2026-12-04T07:14:05|0|node5203|32|1000G||~/orcd/scratch/orch/mhd_m138_hseq2|~/orcd/scratch/orch/mhd_m138_hseq2/../out/M138/HPROBESEQ/slurm_r2.out
+31528139.batch|batch||FAILED|3:0|13:01:51||2026-12-03T18:12:14|2026-12-04T07:14:05||node5203|32||482087544K||
+31528139.extern|extern||COMPLETED|0:0|13:01:51||2026-12-03T18:12:14|2026-12-04T07:14:05||node5203|32||||
+
+== Slurm log slurm_r2.out (2366 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m138_hseq2/../out/M138/HPROBESEQ/slurm_r2.out
+host node5203 job 31528139 restart 0 start 2026-12-03T18:12:21-05:00 checkout b9d416ba: bash swarm/M138/cluster/job.sh HPROBESEQ ../out/M138/HPROBESEQ
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+M138 HPROBESEQ: 32 threads, msolve cap 992 GB, out ../out/M138/HPROBESEQ
+corehash ../out/M138/HPROBESEQ/core_h0_65521.pkl 624af22e218fd1aa0a62e1c543cf937b17131f7fe6cc9341a0d714ea07511459 (70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'])
+GEN OK h0
+[    87 s] D 30 parity 0: 286350 rows, 190189 columns (256 target), 30757 triangular pivot rows; dense block 255593 x 159432 = 151.80 GB
+[  5023 s] RESULT D 30 parity 0: 190189 monomials, dim I_D = 92951 (triangular 30757); K_D dimension 0 of 256 target monomials; pure monomials in I_D: none
+[  5023 s] DONE D 30: K_D dimensions by parity {0: 0}; pure monomials none
+[   105 s] D 31 parity 0: 388502 rows, 241805 columns (272 target), 40585 triangular pivot rows; dense block 347917 x 201220 = 260.80 GB
+[  9896 s] RESULT D 31 parity 0: 241805 monomials, dim I_D = 124731 (triangular 40585); K_D dimension 0 of 272 target monomials; pure monomials in I_D: none
+[  9896 s] DONE D 31: K_D dimensions by parity {0: 0}; pure monomials none
+[   187 s] D 32 parity 0: 523326 rows, 306109 columns (289 target), 53216 triangular pivot rows; dense block 470110 x 252893 = 442.89 GB
+[ 13277 s] RESULT D 32 parity 0: 306109 monomials, dim I_D = 165910 (triangular 53216); K_D dimension 0 of 289 target monomials; pure monomials in I_D: none
+[ 13277 s] DONE D 32: K_D dimensions by parity {0: 0}; pure monomials none
+[   242 s] D 33 parity 0: 700367 rows, 385882 columns (306 target), 69384 triangular pivot rows; dense block 630983 x 316498 = 743.96 GB
+[ 18323 s] RESULT D 33 parity 0: 385882 monomials, dim I_D = 218862 (triangular 69384); K_D dimension 0 of 306 target monomials; pure monomials in I_D: none
+[ 18323 s] DONE D 33: K_D dimensions by parity {0: 0}; pure monomials none
+[   378 s] D 34 parity 0: 931311 rows, 484513 columns (324 target), 89957 triangular pivot rows; dense block 841354 x 394556 = 1236.65 GB
+[   378 s]   over 912.0 GB: not run
+[   378 s] DONE D 34: K_D dimensions by parity {}; pure monomials none
+HPROBESEQ: stopped at D 34 (no result: size or failure)
+rc=3 end 2026-12-04T07:14:05-05:00
+
