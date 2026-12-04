@@ -1,7 +1,6 @@
 # Orchestrator working memory
 
-Only the current state (`rules/ORCH.md`). Current round: R15 (`rounds/R15/LANES.md`), opened 2 Dec 21:33 after R14's
-close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at level 5. The user's critic test (`rounds/R14/critic.md`) is now in `rules/BRIEF_REPO.md`.
+Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.md`), opened 3 Dec 21:22 after R15's close (39d6525). Aim: not set yet (after the strategy agent's STRATEGY.md). The user's critic test (`rounds/R14/critic.md`) is now in `rules/BRIEF_REPO.md`.
 
 ## Now (3 Dec 08:10; session from 07:45)
 
@@ -75,7 +74,7 @@ late referees for M136 (ST2 at 65537, S1R3) and M132 (C61t with C53t); `rounds/R
 
 ## Lane candidates
 
-In `rounds/R15/LANES.md`, Next lanes (at most 10; `rules/ORCH.md`). X75 referee's (2) zero-sum boundary family is done
+In `rounds/R16/LANES.md`, Next lanes (at most 10; `rules/ORCH.md`). X75 referee's (2) zero-sum boundary family is done
 (X78, ACCEPTED); its (3) irregular divisors over the (c, d) plane: X78 treated the generic pole (REVIEW verdict 4, p >= 1, outline); what is left goes to the graph merge as open facts, no separate entry.
 Tooling, no lane: M132 referee's assert in census_merge.py that all slices carry one twist flag.
 
