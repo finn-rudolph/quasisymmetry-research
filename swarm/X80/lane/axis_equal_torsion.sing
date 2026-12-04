@@ -1,0 +1,12 @@
+// The mixed normal Hessian is zero, T=nu.
+execute(read("axis_equations.sing"));
+ring eqr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(v,w,S,l,p,q,r,t5),dp;
+ideal rec=std(v*w-1);proc si(poly f){return(reduce(f,rec));}
+proc der(poly f){return(si((-S^2+v^2-1)*diff(f,S)-2*(l+S)*(v*diff(f,v)-w*diff(f,w))+p*diff(f,l)+q*diff(f,p)+r*diff(f,q)+t5*diff(f,r)));}
+proc jet0(poly f,int h){int j;for(j=1;j<=h;j++){f=der(f);}return(f);}
+map ph=R,0,0,v,w,S,l,p,q,r,0,0,0,v,jet0(v,1),jet0(v,2),jet0(v,3),0,0,0,0,0,0,0;
+ideal ee=si(ph(ode)),si(ph(yy)),si(ph(xx));
+intvec lw=0,0,0,1,1,1,1,1;intvec sw=1,-1,1,0,1,2,3,4;
+proc fc(poly f,int a0,int b0){intvec wt=a0*lw+b0*sw;int hi=deg(f,wt);int j;poly o=0;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==hi){o=o+f[j];}}return(o);}
+execute(read("hessian_zero_faces.sing"));
+print("Exceptional torsion law checked.");

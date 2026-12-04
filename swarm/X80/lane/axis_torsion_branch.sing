@@ -1,0 +1,26 @@
+execute(read("axis_equations.sing"));
+intvec wt=0,0,1,-1,1,1,2,3,4,5,6,7,1,2,3,4,5,6,7,0,0,0,0;
+ideal raw=ode,yy,xx;int N=4;list parts;int ii,ik,ij;
+for(ii=1;ii<=3;ii++){list fl;poly rf=raw[ii];int hi=deg(rf,wt);
+ for(ik=0;ik<=N;ik++){poly zz=0;for(ij=1;ij<=size(rf);ij++){if(deg(rf[ij],wt)==hi-ik){zz=zz+rf[ij];}}fl[ik+1]=zz;kill zz;}parts[ii]=fl;kill fl,rf,hi;
+}
+ring sr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3,d),(t0,z,I,seedaa,seedba,seedca,seedda,seedab,seedbb,seedcb,seedac,seedbc,seedad,T,T1,T2,T3,ps,pl,pl1,pl2,pl3,pt,pt1,pt2,pt3),dp;
+ideal cut=I^2+1;for(ik=0;ik<=N+1;ik++){cut[size(cut)+1]=t0^ik*z^(N+1-ik);}cut=std(cut);
+proc red(poly f){return(reduce(f,cut));}
+proc dc(poly f){return(seedba*diff(f,seedaa)+seedca*diff(f,seedba)+seedda*diff(f,seedca)+seedbb*diff(f,seedab)+seedcb*diff(f,seedbb)+seedbc*diff(f,seedac));}
+proc db(poly f){return(seedab*diff(f,seedaa)+seedbb*diff(f,seedba)+seedcb*diff(f,seedca)+seedac*diff(f,seedab)+seedbc*diff(f,seedbb)+seedad*diff(f,seedac)+T1*diff(f,T)+T2*diff(f,T1)+T3*diff(f,T2));}
+poly inv0=-I/2;for(ik=1;ik<=N;ik++){inv0=red(inv0+(1-2*(I+((1-d)*seedaa-seedba)*z)*inv0)*(-I/2));}
+poly g=I+z*seedaa;poly jj=red((g^2+1-2*T*t0+t0^2+t0*seedab*z)*inv0);
+proc isojets(poly f,int s){int i;for(i=1;i<=s;i++){f=red(t0*db(f)+2*jj*(t0*diff(f,t0)+d*z*diff(f,z)+dc(f)-i*f));}return(f);}
+map ph0=R,0,0,1,1,ps,pl,pl1,pl2,pl3,0,0,0,pt,pt1,pt2,pt3,0,0,0,0,0,0,0;
+ideal vals=g,jj-g,isojets(jj-g,1),isojets(jj-g,2),0,t0*T,t0^2*T1,t0^3*T2,0;
+ii=1;poly resu=0;for(ik=0;ik<=N;ik++){setring R;list fs=parts[ii];poly rf=fs[ik+1];setring sr;resu=resu+t0^ik*ph0(rf);setring R;kill rf,fs;setring sr;}
+for(ij=9;ij>=1;ij--){resu=red(subst(resu,var(17+ij),vals[ij]));}
+proc cf(int a0,int b0){return(subst(subst(resu/(t0^a0*z^b0),t0,0),z,0));}
+for(ii=0;ii<=2;ii++){for(ij=0;ij<=2-ii;ij++){if(cf(ii,ij)!=0){ERROR("lower degree on torsion branches");}}}
+poly lead3=cf(0,3);
+for(ii=5;ii<=13;ii++){lead3=subst(lead3,var(ii),0);}
+if(lead3!=-8*C*I*(2*d-1)*(12*d-11)*seedaa^3){ERROR("indicial powers");}
+if(cf(3,0)!=4*(A-13)){ERROR("constant-angle order three");}
+if(subst(cf(4,0),A,13)!=-32*C*T^2+16*C*I*T1-8*T-16*C){ERROR("constant-angle order four");}
+print("Torsion branch exponents checked.");

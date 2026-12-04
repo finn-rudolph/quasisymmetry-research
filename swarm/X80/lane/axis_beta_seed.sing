@@ -1,0 +1,26 @@
+execute(read("axis_equations.sing"));
+ring eqr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(v,w,S,l,p,q,r,t5,ze,zd,ze2,ze3,ze4),dp;
+ideal rec=std(v*w-1);proc si(poly f){return(reduce(f,rec));}
+proc der(poly f){return(si((-S^2+v^2-2*v*ze-1)*diff(f,S)-2*(l+S)*(v*diff(f,v)-w*diff(f,w))+p*diff(f,l)+q*diff(f,p)+r*diff(f,q)+t5*diff(f,r)+zd*diff(f,ze)+ze2*diff(f,zd)+ze3*diff(f,ze2)+ze4*diff(f,ze3)));}
+proc jet0(poly f,int h){int j;for(j=1;j<=h;j++){f=der(f);}return(f);}
+map ph=R,0,0,v,w,S,l,p,q,r,0,0,0,v-ze,jet0(v,1)-zd,jet0(v,2)-ze2,jet0(v,3)-ze3,0,0,0,0,0,0,0;
+ideal ee=si(ph(ode)),si(ph(yy)),si(ph(xx));
+intvec lw=0,0,0,1,1,1,1,1,1,1,1,1,1;intvec sw=1,-1,1,0,1,2,3,4,0,1,2,3,4;
+proc fc(poly f,int a0,int b0){intvec wt=a0*lw+b0*sw;int hi=deg(f,wt);int j;poly o=0;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==hi){o=o+f[j];}}return(o);}
+intvec tops=3,4,6;int i,h,j;int N=2;list parts;
+for(i=1;i<=3;i++){list fl;poly f=ee[i];if(deg(f,sw)!=tops[i]){ERROR("weights for arbitrary beta jets");}
+ for(h=0;h<=N;h++){poly zz=0;for(j=1;j<=size(f);j++){if(deg(f[j],sw)==tops[i]-h){zz=zz+f[j];}}fl[h+1]=zz;kill zz;}parts[i]=fl;kill fl,f;
+}
+ring forr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(t,I,x,n0,n1,n2,n3,n4,n5,n6),dp;
+ideal cut=std(ideal(t^3,I^2+1));proc red(poly f){return(reduce(f,cut));}
+poly ll=I*n0;poly ee0=x+t*ll;
+proc DD(poly f){int k;poly nn=0;for(k=4;k<=9;k++){nn=nn+var(k+1)*diff(f,var(k));}return(red((1+x^2+2*t*x*ll-2*n0*t-t^2)*diff(f,x)+2*ee0*(t*diff(f,t)+nn)));}
+proc betajet(poly f,int h){int k;for(k=1;k<=h;k++){f=red(DD(f)-2*(k-1)*ee0*f);}return(f);}
+map pp=eqr,1,1,x,ll,betajet(ll,1),betajet(ll,2),betajet(ll,3),0,n0,betajet(n0,1),betajet(n0,2),betajet(n0,3),0;
+for(i=1;i<=3;i++){poly oo=0;for(h=0;h<=N;h++){setring eqr;list ff=parts[i];poly rf=ff[h+1];setring forr;oo=red(oo+t^h*pp(rf));setring eqr;kill ff,rf;setring forr;}
+ if(subst(oo,t,0)!=0 or subst(subst(subst(oo/t,t,0),A,14),B,0)!=0){ERROR("seed identities for variable mixed Hessian");}kill oo;
+}
+setring eqr;
+intvec geom=0,0,0,1,1,1,1,1,0,0,0,0,0;
+for(i=1;i<=3;i++){if(deg(ee[i],sw+geom)!=tops[i]+2){ERROR("open-interval upper degree");}}
+print("Variable mixed normal Hessian seed checked.");

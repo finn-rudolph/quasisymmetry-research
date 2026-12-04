@@ -1,0 +1,22 @@
+execute(read("axis_equations.sing"));
+intvec sigwt=0,0,0,0,1,1,2,3,4,5,6,7,0,0,0,0,0,0,0,0,0,0,0;
+intvec nuwt=0,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+intvec allwt=sigwt+nuwt;
+ideal eq=ode,yy,xx;ideal tv,tu;int ii;int jj;
+for(ii=1;ii<=3;ii++){
+ poly inPoly=eq[ii];int top=deg(inPoly,sigwt);poly highPart=0;
+ for(jj=1;jj<=size(inPoly);jj++){if(deg(inPoly[jj],sigwt)==top){highPart=highPart+inPoly[jj];}}
+ int sec=deg(highPart,nuwt);poly h0=0;
+ for(jj=1;jj<=size(highPart);jj++){if(deg(highPart[jj],nuwt)==sec){h0=h0+highPart[jj];}}
+ if(ii==1 and (top!=4 or sec!=1 or deg(inPoly,allwt)!=5)){ERROR("slope weights");}tv[ii]=h0;
+ highPart=0;for(jj=1;jj<=size(inPoly);jj++){if(deg(inPoly[jj],allwt)==deg(inPoly,allwt)){highPart=highPart+inPoly[jj];}}
+ tu[ii]=highPart;kill inPoly,top,sec,highPart,h0;
+}
+ring scat=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(x,ic),dp;
+map su=R,0,0,1,1,1,x,-x,2*x,-6*x,24*x,-120*x,720*x,0,0,0,0,0,0,0,0,0,0,0;
+ideal vals=su(tv);if(vals[1]!=40*C*x^2*(x+1)){ERROR("large slope coefficient");}
+ideal rec=std(x*ic-1);poly b0=(x+ic)/2;poly j0=b0-x;
+map eqv=R,0,0,1,1,x,j0,-2*b0*j0,8*b0^2*j0,-48*b0^3*j0,384*b0^4*j0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+ideal fl=reduce(eqv(tu),rec);poly ga=0;for(ii=1;ii<=3;ii++){ga=gcd(ga,reduce(x^12*fl[ii],rec));}
+if(ga/leadcoef(ga)!=x^4*(x^2+1)^3){ERROR("linear slope gcd");}
+print("Torsion field large-slope face checked.");

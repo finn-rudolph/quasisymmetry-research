@@ -1,0 +1,77 @@
+// Universal arclength jet equations (9) and (10) in result.md.
+ring R=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(X,Y,v,w,S,l,l1,l2,l3,l4,l5,l6,T,T1,T2,T3,T4,T5,T6,g,t,n,nt),dp;
+ideal rec=v*w-1;
+rec=std(rec);
+proc simp(poly z) {return(reduce(z,rec));}
+proc checkZero(poly z, string msg) {
+   if (simp(z)!=0) { ERROR(msg); }
+}
+poly tau=T;
+poly beta=v-T;
+poly bb=v*(beta-T);
+poly ss=-S^2-1-bb;
+proc ds(poly z) {return(simp(T1*diff(z,T)+T2*diff(z,T1)+T3*diff(z,T2)+T4*diff(z,T3)+T5*diff(z,T4)+T6*diff(z,T5)+2*(l+S)*(w*diff(z,w)-v*diff(z,v))+ss*diff(z,S)+l1*diff(z,l)+l2*diff(z,l1)+l3*diff(z,l2)+l4*diff(z,l3)+l5*diff(z,l4)+l6*diff(z,l5)+t*diff(z,g)+nt*diff(z,n)));}
+proc L(poly z) {return(simp(ds(z)+(S*X+Y)*diff(z,X)+(bb*X-S*Y)*diff(z,Y)));}
+poly f=simp(3+v*C*(-l1-2*tau*beta+l^2+beta^2));
+poly d=simp(2*C*(ds(beta)-2*tau*l));
+poly e=simp(w*C*(l1+2*tau*beta+l^2+beta^2));
+poly F=f*X^2+d*X*Y+e*Y^2;
+poly Z=S*X+Y;
+poly G=g*X^2+(A+B*S-2*f+S*d)*X*Y+(B-d+2*S*e)*(Y^2)/2;
+poly h=-F+H*X^2-B*X*Z+(A+2)*(Z^2)/2;
+poly P=simp(G-L(F)-4*X*((l+S)*X+tau*w*Y));
+poly Q=simp(h-L(G)-4*X*(ss*X+S*((l+S)*X+tau*w*Y)-tau*v*X-(l+S)*Y)-S*P);
+poly eu=simp(diff(P,X)+diff(Q,Y)-2*(-S-2*l)*X+2*(2*tau-v)*w*Y);
+poly ev=simp(v^2*diff(P,Y)-diff(Q,X));
+poly e1=diff(eu,X);
+poly e2=diff(eu,Y);
+poly e3=diff(ev,X);
+poly e4=diff(ev,Y);
+
+// The coefficients of the quadratic gradient of the cubic potential.
+checkZero(e1,"quadratic Laplace equation, X");
+checkZero(e2,"quadratic Laplace equation, Y");
+checkZero(diff(e3,t)-2,"coefficient of g prime");
+checkZero(diff(e4,g)-2,"coefficient of g");
+poly gs=-(e4-2*g)/2;
+poly ode=simp(subst(e3-2*t,g,gs)+2*ds(gs));
+proc flow(poly z){return(L(z));}
+proc deriv(poly z){return(ds(z));}
+proc dtau(poly z) {return(simp(deriv(z)+((l+S)*X+tau*w*Y)*diff(z,X)+(-tau*v*X-(l+S)*Y)*diff(z,Y)));}
+proc dot2(poly z,poly u) {return(simp((w*diff(z,X)*diff(u,X)+v*diff(z,Y)*diff(u,Y))/C));}
+proc transdet(poly z,poly u) {return(simp(diff(z,X)*diff(u,Y)-diff(z,Y)*diff(u,X)));}
+checkZero(transdet(X,Y)-1,"transverse determinant");
+G=simp(subst(G,g,gs));
+poly qtwo=simp(C*v*(-l*X^2+2*beta*w*X*Y+l*w^2*Y^2)/2);
+P=simp(G-flow(F)-4*X*dtau(X));
+h=simp(subst(h,g,gs));
+Q=simp(h-flow(G)-4*X*dtau(Z)-S*P);
+poly qthree=simp(C*(v*X*P+w*Y*Q)/6);
+
+
+poly F3=simp(4*X^3+4*X*dtau(qtwo)+2*flow(qthree));
+// The order-two Jacobian fixes the Y derivative of G3.
+poly w2=simp((A+2)*F+B*G+a*X^2+b*X*Z+d0*Z^2-2*X*((A+2)*X+B*Z));
+poly wy=simp((w2-transdet(F,G)-4*dtau(qtwo)+4*diff(qtwo,Y)*dtau(Z)+4*(diff(qtwo,X)-S*diff(qtwo,Y))*dtau(X))/2-diff(F3,X)+S*diff(F3,Y));
+poly G3=simp(n*X^3+subst(wy,Y,0)*Y+subst(diff(wy,Y),Y,0)*Y^2*1/2+diff(diff(wy,Y),Y)*Y^3*1/6);
+checkZero(diff(G3,Y)-wy,"integration of the Jacobian equation");
+poly H3=simp(-F3+H*X*F-B*(X*G+Z*F)/2+(A+2)*Z*G/2+h0*X^3+h1*X^2*Z+h2*X*Z^2+h3*Z^3);
+proc bg(poly z,poly u,poly d) {return(simp(flow(z)+2*X*dtau(u)+2*(3*X^2+dtau(qtwo))*dtau(d)+dot2(qthree,u)));}
+poly e5=simp(v^2*diff(G3-bg(F3,F,X),Y)-diff(H3-bg(G3,G,Z)-S*(G3-bg(F3,F,X)),X));
+poly eqxx=simp(diff(diff(e5,X),X)/2);
+poly eqxy=simp(diff(diff(e5,X),Y));
+poly eqyy=simp(diff(diff(e5,Y),Y)/2);
+checkZero(diff(eqxx,nt)-3,"coefficient of n prime");
+checkZero(diff(eqxy,n)-6,"coefficient of n");
+checkZero(diff(eqxy,nt),"n prime in XY");
+checkZero(diff(eqyy,n),"n in YY");
+checkZero(diff(eqyy,nt),"n prime in YY");
+poly ns=simp(-(eqxy-6*n)/6);
+poly eqx=simp(subst(eqxx-3*nt,n,ns)+3*deriv(ns));
+
+
+poly ode1=ds(ode);poly ode2=ds(ode1);
+poly yy=simp(eqyy-C*w*ode2/6);
+poly xx=simp(eqx+C*(13*v/6-2*T)*ode2);
+checkZero(diff(yy,l4),"fourth derivative");checkZero(diff(yy,T4),"fourth derivative T");
+checkZero(diff(xx,l4),"fourth derivative");checkZero(diff(xx,T4),"fourth derivative T");

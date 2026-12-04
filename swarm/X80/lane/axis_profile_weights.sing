@@ -1,0 +1,29 @@
+execute(read("axis_equations.sing"));
+poly qnum=simp(-w*subst(ode,l2,0)/(16*C));
+poly rnum=simp(l*subst(ds(qnum),l2,0)+diff(qnum,l1)*qnum-l1*qnum);
+proc clear2(poly f){
+  poly f3=diff(f,l3);
+  f=subst(f,l3,0);
+  poly c2=diff(diff(f,l2),l2)/2;
+  poly c1=subst(diff(f,l2),l2,0);
+  poly c0=subst(f,l2,0);
+  return(simp(l^2*c0+l*c1*qnum+c2*qnum^2+f3*rnum));
+}
+// The reconstruction uses linearity in third derivatives and quadratic
+// dependence on second derivatives when the other jets are held fixed.
+checkZero(diff(diff(yy,l3),l2),"mixed l3 l2 in J");
+checkZero(diff(diff(xx,l3),l2),"mixed l3 l2 in K");
+checkZero(diff(diff(xx,l3),l3),"l3 squared in K");
+checkZero(diff(diff(diff(xx,l2),l2),l2),"l2 cubed in K");
+poly Jc=clear2(yy);poly Kc=clear2(xx);
+intvec wl=0,0,0,0,0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,0,0,0,0;
+if(deg(Jc,wl)!=6 or deg(Kc,wl)!=8 or deg(qnum,wl)!=4 or deg(rnum,wl)!=6){ERROR("large l in the unrestricted jets");}
+intvec sWeight=0,0,1,-1,1,1,2,3,4,5,6,7,1,2,3,4,5,6,7,0,0,0,0;
+proc face0(poly f,intvec wt){int h=deg(f,wt);int m;poly o=0;for(m=1;m<=size(f);m++){if(deg(f[m],wt)==h){o=o+f[m];}}return(o);}
+poly e0=face0(ode,sWeight);poly y0=face0(yy,sWeight);poly k0=face0(xx,sWeight);
+ring outR=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(eta,sl),dp;
+poly k0=eta^2+1-2*sl;
+poly q0=-2*eta*k0;
+map proj=R,0,0,1,1,eta,-eta,k0,q0,-k0*diff(q0,eta),0,0,0,sl,0,0,0,0,0,0,0,0,0,0;
+if(proj(e0)!=8*C*(-(sl^2+2*sl-2)*eta^2+3*sl^3+3*sl^2-6*sl+2)){ERROR("cancelled speed");}
+print("Profile substitution weights checked.");

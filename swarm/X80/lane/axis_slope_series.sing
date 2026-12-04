@@ -1,0 +1,71 @@
+execute(read("profile_polynomials.sing"));
+poly result0=resultant(zJ,zK,p);
+ring loc=(0,I),(u,v,w,z),dp;minpoly=I^2+1;
+map at=fin,1,1,0,u,v,w,z,0,0,0,0,0;
+map shifted=fin,1,1,0,I+u,v,w,z,0,0,0,0,0;
+poly a0=at(result0);poly a1=shifted(result0);
+poly top=jet(a0,deg(a0))-jet(a0,deg(a0)-1);
+int d=0;while(jet(a1,d)==0){d++;}
+poly low=jet(a1,d);
+ring outR=(0,I),(m),dp;minpoly=I^2+1;
+map arg=loc,1,m,m^2,m^3;
+poly fl=arg(low);poly ft=arg(top);
+poly pm=9216*m^4+16064*m^3+14581*m^2+8110*m+1898;
+poly hm=252*m^7+375*m^6-10482*m^5-56296*m^4-119602*m^3-77208*m^2+72292*m+118768;
+if(ft/leadcoef(ft)!=m^4*pm/9216 or fl/leadcoef(fl)!=m^4*(m+2)*hm/252){ERROR("profile slope faces");}
+setring loc;if(d!=14 or deg(top)!=28){ERROR("orders at infinity");}
+ring rational=0,(m),dp;
+poly hm=252*m^7+375*m^6-10482*m^5-56296*m^4-119602*m^3-77208*m^2+72292*m+118768;
+list fac=factorize(hm);if(size(fac[1])!=2 or fac[2][2]!=1){ERROR("rational resonance");}
+
+// Check the displacement equations near x=I. w0=x-I, u=y/w0,
+// vv=delta(y)/w0, hh=delta^2(y)/w0 and sp=delta(p).
+ring sq=0,(w0,u,vv,hh,p,sp,d,I),dp;
+ideal ir=std(I^2+1);
+proc si0(poly f){return(reduce(f,ir));}
+map change=fin,1,1,0,I+w0,w0*u,w0*vv,w0*hh,0,0,0,0,p;
+poly J0=si0(change(zJ))/w0^2;poly K0=si0(change(zK))/w0^3;
+poly S0=si0(2*change(den)*sp-change(dpnum))/w0;
+proc bs0(poly f){return(si0(subst(subst(subst(subst(subst(subst(f,w0,0),u,-2),vv,4),hh,-8),p,-2),sp,0)));}
+ideal eq=J0,K0,S0;
+matrix mtx[3][3];int r0;
+for(r0=1;r0<=3;r0++){
+ poly z=eq[r0];mtx[r0,1]=bs0(diff(z,u)-2*(d+2)*diff(z,vv)+4*(d^2+3*d+3)*diff(z,hh));
+ mtx[r0,2]=bs0(diff(z,p)-2*d*diff(z,sp));mtx[r0,3]=bs0(diff(z,w0));kill z;
+}
+if(si0(mtx[1,1]-16*I*(2*d-1)*(d-1))!=0 or mtx[1,2]!=0 or si0(mtx[2,1]-(2048*d^2-6144*d-5120)*I)!=0 or mtx[2,2]!=7680*I or mtx[3,1]!=8*I*(d-1) or mtx[3,2]!=-8*I*(d-1)){ERROR("indicial matrix");}
+if(si0(J0*w0^2-change(zJ))!=0 or si0(K0*w0^3-change(zK))!=0){ERROR("cleared equations");}
+poly jp=si0(subst(subst(subst(subst(J0,w0,0),u,-2),vv,4),hh,-8));
+if(jp!=-12*I*(p+2)^2){ERROR("limiting speed root");}
+setring fin;intvec wp=0,0,0,0,0,0,0,0,0,0,0,1;
+if(deg(zJ,wp)!=2 or deg(zK,wp)!=4 or diff(diff(diff(diff(zK,p),p),p),p)!=1536*den^3){ERROR("unit quartic after scaling");}
+ring pow=(0,I),(t0,aa,bb),dp;minpoly=I^2+1;
+int N=7;ideal re=std(t0^(N+1));
+proc red(poly f){return(reduce(f,re));}
+proc cf(poly f,int k){int jj;for(jj=1;jj<=k;jj++){f=diff(f,t0)/jj;}return(subst(f,t0,0));}
+poly U=-2;poly P=-2;
+proc atOrder(int k){
+ poly V=red(U^2+t0*U*diff(U,t0)/2);poly H=red(U*V+t0*U*diff(V,t0)/2);poly s1=red(t0*U*diff(P,t0)/2);
+ map sub=sq,t0^2,U,V,H,P,s1,0,I;
+ return(list(cf(red(sub(J0)),k),cf(red(sub(K0)),k),cf(red(sub(S0)),k)));
+}
+ideal obstruct;int n0;int ct=0;number seriesDeg;poly am,bm;list h;poly jf,kf;
+for(n0=1;n0<=N;n0++){
+ seriesDeg=number(n0)/2;h=atOrder(n0);jf=h[1];kf=h[2];
+ if(n0==1){am=aa;}else{if(n0==2){am=bb;}else{am=-jf/(16*I*(2*seriesDeg-1)*(seriesDeg-1));}}
+ bm=-(kf+am*(2048*seriesDeg^2-6144*seriesDeg-5120)*I)/(7680*I);
+ U=U+am*t0^n0;P=P+bm*t0^n0;h=atOrder(n0);
+ if(h[1]!=0){ct++;obstruct[ct]=h[1];}if(h[2]!=0){ct++;obstruct[ct]=h[2];}if(h[3]!=0){ct++;obstruct[ct]=h[3];}
+ option(redSB);ideal sol=std(obstruct);
+ U=reduce(U,sol);P=reduce(P,sol);if(n0==7){if(reduce(aa^2+4*I,sol)!=0 or reduce(bb-3*I,sol)!=0){ERROR("resonant coefficients");}}kill sol;
+}
+// The two candidate Puiseux solutions are actual solutions of the leading system.
+ring circR=0,(x,c,p),dp;
+ideal re=std(2*c^2-x^2-1);
+proc redc(poly f){return(reduce(f,re));}
+poly vel=(1+x^2)*(x+c);poly pp=2*x*(x+c);
+proc logder(poly f){return(redc(vel*diff(f,x)+x*c*(x+c)*diff(f,c)));}
+poly dd0=logder(vel);poly tt0=logder(dd0);
+map ccmap=fin,1,1,0,x,vel,dd0,tt0,0,0,0,0,pp;
+if(redc(ccmap(zJ))!=0 or redc(ccmap(zK))!=0 or redc(ccmap(dpnum)-2*(1+x^2)*logder(pp))!=0){ERROR("circle solution");}
+print("Algebraic slope classification checked.");

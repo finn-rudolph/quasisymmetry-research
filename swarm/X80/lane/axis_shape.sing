@@ -1,0 +1,32 @@
+execute(read("profile_polynomials.sing"));
+ring rt=0,(x,y,z,p,h),dp;
+poly n=1+x^2;poly yy=n*y;poly zz=n*(z+2*x*y^2);poly hh=n*(h+(2+6*x^2)*y^3+6*x*y*z);
+poly pp=p+2*x*y;
+map tr=fin,1,1,0,x,yy,zz,hh,0,0,0,0,pp;
+poly g1=tr(zJ)/n^2;poly g2=tr(zK)/n^3;
+poly pd=tr(dpnum)/(2*n)-2*n*y^2-2*x*z;
+if(tr(zJ)!=n^2*g1 or tr(zK)!=n^3*g2 or tr(dpnum)!=2*n*(pd+2*n*y^2+2*x*z)){ERROR("slope coordinate transfer");}
+poly hd=-subst(g1,h,0)/4;
+if(diff(g1,h)!=4){ERROR("solving for the third derivative");}poly f=subst(g2,h,hd);
+proc D(poly f){return(n*y*diff(f,x)+z*diff(f,y)+hd*diff(f,z)+pd*diff(f,p));}
+poly f1=D(f);poly f2=D(f1);poly f3=D(f2);
+ideal fs=f,f1,f2,f3;int i;
+ring ref=0,(x,y,z,p,h),dp;
+map reverse=rt,-x,-y,-z,p,-h;map direct=rt,x,y,z,p,h;
+ideal neg=reverse(fs);ideal pos=direct(fs);
+setring rt;
+for(i=1;i<=4;i++){if(deg(fs[i])>12){ERROR("degree bound");}}
+setring ref;for(i=1;i<=4;i++){if(neg[i]!=pos[i]){ERROR("reflection");}}
+setring rt;
+ring cr=0,(y,z,p),dp;
+if(!defined(qStart)){int qStart=0;}
+if(!defined(qEnd)){int qEnd=864;}
+int q;int cnt=0;
+for(q=qStart;q<=qEnd;q++){
+ map at=rt,q,y,z,p,0;ideal a=at(f),at(f1),at(f2),at(f3);ideal gb=std(a);
+ poly n=1+number(q)^2;
+ if(reduce(p,gb)!=0 or reduce(2*(y-q)^2-n,gb)!=0 or reduce(z-y*(n+q*(y-q)),gb)!=0){ERROR("special fiber");}
+ kill at,a,gb,n;cnt++;
+}
+if(cnt!=qEnd-qStart+1){ERROR("incomplete fiber range");}
+print("Shape equation fibers checked.");

@@ -1,0 +1,48 @@
+// Nonzero constant mixed component of the normal Hessian.
+execute(read("axis_equations.sing"));
+ring eqr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3,Zeta),(v,w,S,l,p,q,r,t5),dp;
+ideal rec=std(v*w-1);proc si(poly f){return(reduce(f,rec));}
+proc der(poly f){return(si((-S^2+v^2-2*v*Zeta-1)*diff(f,S)-2*(l+S)*(v*diff(f,v)-w*diff(f,w))+p*diff(f,l)+q*diff(f,p)+r*diff(f,q)+t5*diff(f,r)));}
+proc jet0(poly f,int h){int j;for(j=1;j<=h;j++){f=der(f);}return(f);}
+map ph=R,0,0,v,w,S,l,p,q,r,0,0,0,v-Zeta,jet0(v,1),jet0(v,2),jet0(v,3),0,0,0,0,0,0,0;
+ideal ee=si(ph(ode)),si(ph(yy)),si(ph(xx));
+intvec lw=0,0,0,1,1,1,1,1;intvec sw=1,-1,1,0,1,2,3,4;
+proc fc(poly f,int a0,int b0){intvec wt=a0*lw+b0*sw;int hi=deg(f,wt);int j;poly o=0;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==hi){o=o+f[j];}}return(o);}
+ring slim=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3,Zeta),(x,u,k,dk,ddk,m,n,o),dp;
+poly nn=1+x^2;
+poly jj=k^2-2*x*k+dk;
+poly rr=(k-4*x)*jj+nn*diff(jj,x)+dk*diff(jj,k)+ddk*diff(jj,dk);
+map phi=eqr,1,1,x,u,u*k,u*jj,u*rr,0;
+int g0;poly kd;poly rate;intvec ww;
+proc D(poly f){return(nn*diff(f,x)+kd*diff(f,k)-rate*(ww[1]*m*diff(f,m)+ww[2]*n*diff(f,n)+ww[3]*o*diff(f,o)));}
+setring eqr;
+int h,g;setring slim;ideal ff;
+setring eqr;for(g=0;g<=0;g++){
+ for(h=1;h<=3;h++){
+  poly raw=fc(ee[h],-g,2);
+  setring slim;poly orig=phi(raw);ff[h]=subst(subst(subst(orig,C,1),u,1),Zeta,m);
+   poly back=ff[h];int j;poly comb=0;for(j=0;j<=2;j++){poly elm=subst(back/m^j,m,0);comb=comb+elm*Zeta^j*u^(2-j);kill elm;}
+   if(h==1){comb=comb*C;}else{comb=comb*C^2;}
+   if(comb!=orig){ERROR("leading beta normalization");}kill orig,back,j,comb;setring eqr;kill raw;
+ }
+ setring slim;
+ rate=k-g*x;ww=1,0,0;if(g==2){ww[1]=1;}
+ if(diff(ff[1],dk)!=16){ERROR("quadratic solve");}kd=-subst(ff[1],dk,0)/16;
+ poly f=subst(subst(ff[2],ddk,D(kd)),dk,kd);poly z=subst(subst(ff[3],ddk,D(kd)),dk,kd);
+ ideal rows=f,z,D(f),D(z),D(D(f)),D(D(z)),D(D(D(f))),D(D(D(z)));
+ string st="";int gi;for(gi=1;gi<=size(rows);gi++){if(gi>1){st=st+",";}st=st+string(rows[gi]);}
+ ring generic=(0,x),(k,m),dp;execute("ideal aa="+st+";");ideal bs=std(aa);if(reduce(k,bs)!=0 or reduce(m^2+1,bs)!=0){ERROR("isotropic branch");}setring slim;kill generic;kill rows,f,z,st,gi;setring eqr;
+}
+setring eqr;
+for(h=1;h<=3;h++){
+ poly raw=ee[h];poly face=fc(fc(raw,0,1),1,1);
+ if(face!=fc(subst(raw,Zeta,0),0,1) or deg(raw,sw)!=h+2+(h==3) or deg(raw,lw+sw)!=h+4+(h==3)){ERROR("open positive exponent interval");}kill face,raw;
+}
+poly ec=fc(ee[1],0,1);
+for(h=4;h<=8;h++){ec=subst(ec,var(h),0);}
+if(ec!=16*C*Zeta^2*v^3){ERROR("negative exponent coefficient");}
+kill ww,h,D;int mode0;for(mode0=1;mode0<=2;mode0++){
+ execute(read("beta_taylor.sing"));
+ setring eqr;kill bp,pts,ww,heights,N,i,j,h,k,red,D,at0,det3,cf;
+}
+print("Constant mixed normal Hessian checked.");

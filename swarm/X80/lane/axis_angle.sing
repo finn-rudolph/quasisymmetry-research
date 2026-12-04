@@ -1,0 +1,108 @@
+// Affine relation sigma=E*nu+J. Check with: Singular -q axis_angle.sing
+// v=nu, w=1/nu, l is the variable L in the fixed-angle proof, i=1/L.
+// p=L prime. F,G,h denote U_2,G_2,(B G)_2; g and n are free coefficients.
+ring R=(0,C,A,B,H,E,J,a,b,d0,h0,h1,h2,h3),(X,Y,v,w,l,i,p,q,r,g,t,n,nt),dp;
+ideal rec=v*w-1,l*i-1;
+rec=std(rec);
+proc simp(poly z) {return(reduce(z,rec));}
+proc checkZero(poly z, string msg) {
+   if (simp(z)!=0) { ERROR(msg); }
+}
+
+number M=(1+J^2)/(1+E^2);
+poly Om=(v+M*w)/2;poly Gm=(v-M*w)/2;
+poly tau=Om-E*l;
+poly beta=Gm+E*l;
+poly alpha=-l+E*Gm;
+poly S=E*v+J;
+poly ell=l+E*Om+J;
+poly bb=v*(beta-tau);
+poly ss=-2*E*v*ell;
+proc ds(poly z) {return(simp(2*ell*(w*diff(z,w)-v*diff(z,v))+p*diff(z,l)+q*diff(z,p)+r*diff(z,q)+t*diff(z,g)));}
+proc L(poly z) {return(simp(ds(z)+(S*X+Y)*diff(z,X)+(bb*X-S*Y)*diff(z,Y)));}
+poly f=simp(3+v*C*(ds(alpha)-2*tau*beta+alpha^2+beta^2));
+poly d=simp(2*C*(ds(beta)+2*tau*alpha));
+poly e=simp(w*C*(-ds(alpha)+2*tau*beta+alpha^2+beta^2));
+poly F=f*X^2+d*X*Y+e*Y^2;
+poly Z=S*X+Y;
+poly G=g*X^2+(A+B*S-2*f+S*d)*X*Y+(B-d+2*S*e)*(Y^2)/2;
+poly h=-F+H*X^2-B*X*Z+(A+2)*(Z^2)/2;
+poly P=simp(G-L(F)-4*X*(ell*X+tau*w*Y));
+poly Q=simp(h-L(G)-4*X*(ss*X+S*(ell*X+tau*w*Y)-tau*v*X-ell*Y)-S*P);
+poly eu=simp(diff(P,X)+diff(Q,Y)-2*(alpha-ell)*X+2*(2*tau-v)*w*Y);
+poly ev=simp(v^2*diff(P,Y)-diff(Q,X));
+poly e1=diff(eu,X);
+poly e2=diff(eu,Y);
+poly e3=diff(ev,X);
+poly e4=diff(ev,Y);
+
+// The coefficients of the quadratic gradient of the cubic potential.
+checkZero(e1,"quadratic Laplace equation, X");
+checkZero(e2,"quadratic Laplace equation, Y");
+checkZero(diff(e3,t)-2,"coefficient of g prime");
+checkZero(diff(e4,g)-2,"coefficient of g");
+poly gs=-(e4-2*g)/2;
+poly ode=simp(subst(e3-2*t,g,gs)+2*ds(gs));
+checkZero(diff(ode,q)-16*C*v*l*(1+E^2),"coefficient of p prime");
+poly qs=simp(-((ode-16*C*v*l*(1+E^2)*q)*w*i)/(16*C*(1+E^2)));
+proc deriv(poly z) {return(simp(2*ell*(w*diff(z,w)-v*diff(z,v))+p*(diff(z,l)-i^2*diff(z,i))+qs*diff(z,p)+nt*diff(z,n)));}
+proc flow(poly z) {return(simp(deriv(z)+(S*X+Y)*diff(z,X)+(bb*X-S*Y)*diff(z,Y)));}
+proc dtau(poly z) {return(simp(deriv(z)+(ell*X+tau*w*Y)*diff(z,X)+(-tau*v*X-ell*Y)*diff(z,Y)));}
+proc dot2(poly z,poly u) {return(simp((w*diff(z,X)*diff(u,X)+v*diff(z,Y)*diff(u,Y))/C));}
+proc transdet(poly z,poly u) {return(simp(diff(z,X)*diff(u,Y)-diff(z,Y)*diff(u,X)));}
+checkZero(transdet(X,Y)-1,"transverse determinant");
+G=simp(subst(G,g,gs));
+poly qtwo=simp(C*v*(alpha*X^2+2*beta*w*X*Y-alpha*w^2*Y^2)/2);
+P=simp(G-flow(F)-4*X*dtau(X));
+h=simp(subst(h,g,gs));
+Q=simp(h-flow(G)-4*X*dtau(Z)-S*P);
+poly qthree=simp(C*(v*X*P+w*Y*Q)/6);
+checkZero(2*w/C*diff(qthree,X)-P,"cubic potential, X derivative");
+checkZero(2*v/C*diff(qthree,Y)-Q,"cubic potential, Y derivative");
+poly F3=simp(4*X^3+4*X*dtau(qtwo)+2*flow(qthree));
+// The order-two Jacobian fixes the Y derivative of G3.
+poly w2=simp((A+2)*F+B*G+a*X^2+b*X*Z+d0*Z^2-2*X*((A+2)*X+B*Z));
+poly wy=simp((w2-transdet(F,G)-4*dtau(qtwo)+4*diff(qtwo,Y)*dtau(Z)+4*(diff(qtwo,X)-S*diff(qtwo,Y))*dtau(X))/2-diff(F3,X)+S*diff(F3,Y));
+poly G3=simp(n*X^3+subst(wy,Y,0)*Y+subst(diff(wy,Y),Y,0)*Y^2*1/2+diff(diff(wy,Y),Y)*Y^3*1/6);
+checkZero(diff(G3,Y)-wy,"integration of the Jacobian equation");
+poly H3=simp(-F3+H*X*F-B*(X*G+Z*F)/2+(A+2)*Z*G/2+h0*X^3+h1*X^2*Z+h2*X*Z^2+h3*Z^3);
+proc bg(poly z,poly u,poly d) {return(simp(flow(z)+2*X*dtau(u)+2*(3*X^2+dtau(qtwo))*dtau(d)+dot2(qthree,u)));}
+poly e5=simp(v^2*diff(G3-bg(F3,F,X),Y)-diff(H3-bg(G3,G,Z)-S*(G3-bg(F3,F,X)),X));
+poly eqxx=simp(diff(diff(e5,X),X)/2);
+poly eqxy=simp(diff(diff(e5,X),Y));
+poly eqyy=simp(diff(diff(e5,Y),Y)/2);
+checkZero(diff(eqxx,nt)-3,"coefficient of n prime");
+checkZero(diff(eqxy,n)-6,"coefficient of n");
+checkZero(diff(eqxy,nt),"n prime in XY");
+checkZero(diff(eqyy,n),"n in YY");
+checkZero(diff(eqyy,nt),"n prime in YY");
+poly ns=simp(-(eqxy-6*n)/6);
+poly eqx=simp(subst(eqxx-3*nt,n,ns)+3*deriv(ns));
+poly eqyd=deriv(eqyy);
+
+// Test a polynomial identity in (nu,L) on the ray nu=L=lambda at infinity.
+intvec wgt=0,0,1,-1,1,-1,2,0,0,0,0,0,0;
+intvec wp=0,0,0,0,0,0,1,0,0,0,0,0,0;
+if ((deg(eqyy,wgt)!=6) or (deg(eqyd,wgt)!=7) or (deg(eqx,wgt)!=8)) {ERROR("weighted degree");}
+if ((deg(eqyy,wp)!=3) or (deg(eqyd,wp)!=4) or (deg(eqx,wp)!=4)) {ERROR("p degree");}
+proc face(poly z){
+ int hi=deg(z,wgt);int m;poly o=0;
+ for(m=1;m<=size(z);m++){if(deg(z[m],wgt)==hi){o=o+z[m];}}
+ return(subst(subst(subst(subst(o,l,1),i,1),v,1),w,1)/C^2);
+}
+poly c1=face(eqyy);poly c2=face(eqyd);poly c3=face(eqx);
+checkZero(diff(diff(diff(c1,p),p),p)-72*(1+E^2),"leading cubic coefficient");
+// Transfer the faces to an ordinary polynomial ring and verify the transfer.
+string s1=string(c1);string s2=string(c2);string s3=string(c3);
+ring coeff=0,(slope,z),dp;
+poly E=slope;poly p=z;
+execute("poly f1="+s1+";poly f2="+s2+";poly f3="+s3+";");
+setring R;
+map back=coeff,E,p;
+checkZero(back(f1)-c1,"first face transfer");
+checkZero(back(f2)-c2,"second face transfer");
+checkZero(back(f3)-c3,"third face transfer");
+setring coeff;
+poly g0=gcd(resultant(f1,f2,z),resultant(f1,f3,z));
+if (g0/leadcoef(g0)!=(slope^2+1)^7){ERROR("gcd of the two resultants");}
+print("Fixed-angle axis identities checked.");

@@ -1,0 +1,59 @@
+execute(read("axis_equations.sing"));
+
+poly qnum=simp(-w*subst(ode,l2,0)/(16*C));
+poly rnum=simp(l*subst(ds(qnum),l2,0)+diff(qnum,l1)*qnum-l1*qnum);
+proc clear2(poly f){
+  poly f3=diff(f,l3);
+  f=subst(f,l3,0);
+  poly c2=diff(diff(f,l2),l2)/2;
+  poly c1=subst(diff(f,l2),l2,0);
+  poly c0=subst(f,l2,0);
+  return(simp(l^2*c0+l*c1*qnum+c2*qnum^2+f3*rnum));
+}
+// The reconstruction uses linearity in third derivatives and quadratic
+// dependence on second derivatives when the other jets are held fixed.
+checkZero(diff(diff(yy,l3),l2),"mixed l3 l2 in J");
+checkZero(diff(diff(xx,l3),l2),"mixed l3 l2 in K");
+checkZero(diff(diff(xx,l3),l3),"l3 squared in K");
+checkZero(diff(diff(diff(xx,l2),l2),l2),"l2 cubed in K");
+poly Jc=clear2(yy);poly Kc=clear2(xx);
+intvec wl=0,0,0,0,0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,0,0,0,0;
+if(deg(Jc,wl)!=6 or deg(Kc,wl)!=8 or deg(qnum,wl)!=4 or deg(rnum,wl)!=6){ERROR("large l in the unrestricted jets");}
+intvec sWeight=0,0,1,-1,1,1,2,3,4,5,6,7,1,2,3,4,5,6,7,0,0,0,0;
+proc face0(poly f,intvec wt){int h=deg(f,wt);int m;poly o=0;for(m=1;m<=size(f);m++){if(deg(f[m],wt)==h){o=o+f[m];}}return(o);}
+
+poly cj=diff(Jc,T3);poly ck=diff(Kc,T3);poly jc0=subst(Jc,T3,0);poly HH=simp(cj*subst(Kc,T3,0)-ck*jc0);
+if(cj!=8*C^2*v*l*(l^2+(v-T)^2) or diff(jc0,T3)!=0 or diff(ck,T3)!=0){ERROR("solving the regular jet system");}
+intvec wj=0,0,0,0,0,0,1,2,3,4,5,6,0,1,2,3,4,5,6,0,0,0,0;
+poly qq=face0(qnum,wj);poly jj=face0(jc0,wj);
+proc highD(poly f){return(simp(l*cj*(l1*diff(f,l)+T1*diff(f,T)+T2*diff(f,T1))+cj*qq*diff(f,l1)-l*jj*diff(f,T2)));}
+poly top=face0(HH,wj);
+poly hi1=highD(top);poly hi2=highD(hi1);
+poly aa=simp(subst(subst(top,l1,0),T1,1));poly bh=simp(subst(subst(hi1,l1,0),T1,1));poly dd=simp(subst(subst(hi2,l1,0),T1,1));
+if(deg(HH,wj)!=4 or deg(qnum,wj)!=2 or deg(jc0,wj)!=3){ERROR("derivative weights");}
+poly af0=subst(aa,T2,0);poly af1=subst(diff(aa,T2),T2,0);poly af2=diff(diff(aa,T2),T2)/2;
+poly dis=simp(af1^2-4*af0*af2);poly all0=subst(top,T2,0);poly all1=subst(diff(top,T2),T2,0);
+if(simp(all1^2-4*all0*af2)!=-262144*C^8*l^4*(l*l1-(v-T)*T1)^4*v^6){ERROR("joint velocity discriminant");}
+if(dis!=-262144*C^8*l^4*(T-v)^4*v^6){ERROR("real discriminant at large torsion derivative");}
+proc prem(poly f){int j;intvec wt=0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0;for(j=deg(f,wt);j>=2;j--){f=simp(af2*f-(f/T2^j)*T2^(j-2)*aa);}return(f);}
+if(prem(bh)!=0 or prem(dd)!=0){ERROR("two common leading roots");}
+
+intvec qt=0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0;
+if(deg(HH,qt)!=2 or HH/T2^2!=128*C^4*v^3*l*(l^2+(v-T)^2)^2){ERROR("quadratic leading coefficient");}
+jj=face0(jc0,sWeight);qq=face0(qnum,sWeight);
+if(deg(cj,sWeight)!=4 or deg(qnum,sWeight)>4 or deg(jc0,sWeight)>8){ERROR("geometric scaling");}
+proc DD(poly ff){return(simp(l*cj*subst(subst(ds(ff),l2,0),T3,0)+cj*qq*diff(ff,l1)-l*jj*diff(ff,T2)));}
+poly sm0=face0(HH,sWeight);poly sm1=DD(sm0);sm1=face0(sm1,sWeight);
+poly sm2=face0(DD(sm1),sWeight);
+if(deg(sm0,sWeight)!=14 or deg(sm1,sWeight)!=20 or deg(sm2,sWeight)!=26){ERROR("noncanceling top weights");}
+ring sample=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(y,z),dp;
+map ray=R,0,0,1,1,3,2,5,0,0,0,0,0,4,y,z,0,0,0,0,0,0,0,0;
+ideal rows=ray(sm0),ray(sm1),ray(sm2);
+for(int i=1;i<=3;i++){
+ poly f=rows[i]/C^(2+2*i);
+ if(subst(subst(subst(subst(subst(subst(subst(subst(subst(subst(subst(f,C,1),A,0),B,0),H,0),a,0),b,0),d0,0),h0,0),h1,0),h2,0),h3,0)!=f){ERROR("ray depends on free constants");}kill f;
+}
+if(deg(rows[1],intvec(0,1))!=2 or deg(rows[2],intvec(0,1))!=2 or deg(rows[3],intvec(0,1))!=3){ERROR("ray z degrees");}
+poly r1=resultant(rows[1],rows[2],z);poly r2=resultant(rows[1],rows[3],z);
+if(deg(r1)!=8 or deg(r2)!=10 or deg(gcd(r1,r2))!=0){ERROR("ray eliminants");}
+print("Axial dimension bound checked.");

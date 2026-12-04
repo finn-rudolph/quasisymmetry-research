@@ -1,0 +1,59 @@
+// Derive the profile equations at e=infinity and check the horizontal point of the circle.
+execute(read("axis_equations.sing"));
+intvec ew=0,0,0,0,0,1,2,3,4,5,6,7,1,2,3,4,5,6,7,0,0,0,0;
+list raw=ode,yy,xx;
+if(deg(ode,ew)!=4 or deg(yy,ew)!=6 or deg(xx,ew)!=8){ERROR("weight in logarithmic speed");}
+ideal t0p,t1p,t2p,t3p;int ii;int jj;
+for(ii=1;ii<=3;ii++){
+ poly ff0=raw[ii];int hi=deg(ff0,ew);poly u0,u1,u2,u3;
+ for(jj=1;jj<=size(ff0);jj++){
+   int dgr=hi-deg(ff0[jj],ew);
+   if(dgr==0){u0=u0+ff0[jj];} if(dgr==1){u1=u1+ff0[jj];} if(dgr==2){u2=u2+ff0[jj];} if(dgr==3){u3=u3+ff0[jj];}
+   kill dgr;
+ }
+ t0p[ii]=u0;t1p[ii]=u1;t2p[ii]=u2;t3p[ii]=u3;kill ff0,hi,u0,u1,u2,u3;
+}
+ring cc=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(t0,v,w,S,z0,z1,z2,z3,z4,z5,z6,z7,iz,p0),dp;
+ideal re=t0^4,v*w-1,iz*(1+z0^2)-1;re=std(re);
+proc si(poly f){return(reduce(f,re));}
+poly mm=0;
+proc dl(poly f){
+ poly o=-p0*t0*diff(f,t0)-2*(v*diff(f,v)-w*diff(f,w)+v*z0*diff(f,S))+4*z0*z1*iz^2*diff(f,iz)+mm*diff(f,p0);
+ int jj;for(jj=5;jj<=11;jj++){o=o-2*var(jj+1)*diff(f,var(jj));}return(si(o));}
+proc iter0(poly f,int n0){int jj;for(jj=1;jj<=n0;jj++){f=si(jj*p0*f+dl(f));}return(f);}
+poly lu=1-S*t0;poly tt=-z0+(1+S^2+v^2)*w*t0/2;
+proc expr(int nn){
+ map ph=R,0,0,v,w,S,lu,iter0(lu,1),iter0(lu,2),iter0(lu,3),iter0(lu,4),0,0,tt,iter0(tt,1),iter0(tt,2),iter0(tt,3),iter0(tt,4),0,0,0,0,0,0;
+ setring R;poly rf=t0p[nn];poly rs=t1p[nn];poly rs2=t2p[nn];poly rs3=t3p[nn];setring cc;
+ return(si(ph(rf)+t0*ph(rs)+t0^2*ph(rs2)+t0^3*ph(rs3)));
+}
+poly e00=expr(1);
+mm=1;poly dm=si(subst(expr(1)-e00,t0,0));
+if(dm!=16*C*v*(1+z0^2)){ERROR("coefficient of the normalized speed derivative");}
+mm=si(-w*iz*subst(e00,t0,0)/(16*C));poly ee0=si(expr(1));mm=si(mm-w*iz*ee0/(16*C));
+for(ii=1;ii<=2;ii++){mm=si(mm-w*iz*expr(1)/(16*C));}
+if(expr(1)!=0){ERROR("formal solution of the quadratic equation");}
+poly je=expr(2);poly ke=expr(3);
+if(subst(je,t0,0)!=0 or subst(ke,t0,0)!=0 or subst(diff(ke,t0),t0,0)!=0){ERROR("leading cancellations");}
+poly jj0=je/t0;poly kk0=ke/t0^2;
+poly jf=subst(jj0,t0,0);poly kf=subst(kk0,t0,0);poly jk=subst(diff(jj0,t0),t0,0);
+poly jpd=diff(jf,p0);poly kpd=diff(kf,p0);
+execute(read("profile_polynomials.sing"));
+setring cc;map fromfin=fin,v,w,S,z0,z1,z2,z3,z4,z5,z6,z7,p0;
+poly aJ=fromfin(zJ);poly aK=fromfin(zK);poly dpn=fromfin(dpnum);
+intvec izwt=0,0,0,0,0,0,0,0,0,0,0,0,1,0;
+int jpow=deg(jf,izwt);int kpow=deg(kf,izwt);
+if(si(jf*(1+z0^2)^jpow-16*C^2*v*aJ)!=0 or si(kf*(1+z0^2)^kpow-C^2*v^2*aK)!=0){ERROR("profile equations");}
+if(si(subst(mm,t0,0)*(1+z0^2)+dpn)!=0){ERROR("logarithmic derivative of p at leading order");}
+ring con=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(c,p,nu,inv,S),dp;
+ideal rel=std(ideal(2*c^2-1,nu*inv-1));
+ring curves=0,(x,c),dp;
+ideal rel=std(2*c^2-x^2-1);
+poly vel=(1+x^2)*(x+c);
+proc ddx(poly f){return(reduce(vel*diff(f,x)+x*c*(x+c)*diff(f,c),rel));}
+ideal js=x,vel,ddx(vel),ddx(ddx(vel)),ddx(ddx(ddx(vel))),ddx(ddx(ddx(ddx(vel)))),0,0;
+setring con;map at=curves,0,c;ideal vals=at(js);
+map u0=cc,0,nu,inv,S,vals[1],vals[2],vals[3],vals[4],vals[5],vals[6],0,0,1,0;
+if(reduce(u0(jf),rel)!=0 or reduce(u0(kf),rel)!=0 or reduce(u0(jpd),rel)!=0 or reduce(u0(kpd)-224*C^2*nu^2,rel)!=0){ERROR("circle speed root");}
+if(reduce(u0(jk)-32*C^2*(2*c*nu*S+nu^2+S^2+1),rel)!=0){ERROR("horizontal point of circle");}
+print("Profile speed equations checked.");

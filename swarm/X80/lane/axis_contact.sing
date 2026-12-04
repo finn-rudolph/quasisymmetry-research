@@ -1,0 +1,41 @@
+// Finite-contact test and degree bounds for the profile calculations.
+execute(read("axis_equations.sing"));
+// Universal degree bounds used for an algebraic slope profile.
+intvec jetWeight=0,0,0,0,0,0,1,2,3,4,5,6,0,1,2,3,4,5,6,0,0,0,0;
+intvec scaleWeight=0,0,1,-1,1,1,2,3,4,5,6,7,1,2,3,4,5,6,7,0,0,0,0;
+if(deg(ode,jetWeight)!=2 or deg(yy,jetWeight)!=3 or deg(ds(yy),jetWeight)!=4 or deg(xx,jetWeight)!=4){ERROR("jet degrees");}
+if(deg(ode,scaleWeight)!=5 or deg(yy,scaleWeight)!=6 or deg(ds(yy),scaleWeight)!=7 or deg(xx,scaleWeight)!=8){ERROR("scaling degrees");}
+checkZero(diff(ode,l2)-16*C*v*l,"coefficient on l second");
+checkZero(diff(ode,T2)+16*C*v*(v-T),"coefficient on torsion second");
+poly m11=diff(ode1,l3);poly m12=diff(ode1,T3);
+poly m21=diff(yy,l3);poly m22=diff(yy,T3);
+checkZero(simp(m11*m22-m12*m21)-128*C^3*v^2*(l^2+(v-T)^2),"third derivative determinant");
+intvec thirdWeight=0,0,0,0,0,0,0,0,1,10,10,10,0,0,0,1,10,10,10,0,0,0,0;
+intvec secondWeight=0,0,0,0,0,0,0,1,10,10,10,10,0,0,1,10,10,10,10,0,0,0,0;
+if(deg(ode,secondWeight)>1 or deg(yy,thirdWeight)>1 or deg(ode1,thirdWeight)>1){ERROR("jet orders or quasilinearity");}
+
+// Linearize in nv=nu-1 and S=sigma at the constant zero-quadrupole
+// state. The variations are dl=-nv'/2-S, dT=S'/2. For a scalar
+// equation f the following substitution constructs its two symbols.
+proc athelix(poly z){
+  int jj;z=subst(subst(subst(subst(subst(z,v,1),w,1),T,1),l,0),S,0);
+  for(jj=1;jj<=6;jj++){z=subst(subst(z,var(6+jj),0),var(13+jj),0);}
+  return(z);
+}
+proc symbols(poly f){
+  // X is free for use as a symbol after extracting the scalar equations.
+  poly nv=athelix(diff(f,v)-diff(f,w));poly sg=athelix(diff(f,S));
+  poly cl,ct;int jj;
+  for(jj=0;jj<=6;jj++){
+    cl=athelix(diff(f,var(6+jj)));ct=athelix(diff(f,var(13+jj)));
+    nv=nv-cl*(X^(jj+1))/2;
+    sg=sg-cl*(X^jj)+ct*(X^(jj+1))/2;
+  }
+  return(list(nv,sg));
+}
+list qsym=symbols(ode);list ysym=symbols(yy);
+intvec symbolWeight=1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+if(deg(qsym[1]+2*X^2,symbolWeight)>1 or deg(qsym[2],symbolWeight)>1){ERROR("quadratic linear symbol");}
+if(deg(ysym[1],symbolWeight)>2 or deg(ysym[2]-C*X^3,symbolWeight)>2){ERROR("cubic linear symbol");}
+
+print("Single-point strain test checked.");

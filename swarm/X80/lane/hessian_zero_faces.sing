@@ -1,0 +1,88 @@
+// Shared small-amplitude proof when either Frenet quadrupole entry vanishes.
+proc spec(poly f,int branch){
+ if(branch>=2){f=subst(f,A,14);}
+ if(branch==3){f=subst(subst(f,B,0),d0,0);}
+ return(f);
+}
+ring slim=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(x,u,k,dk,ddk,m,n,o,ui),dp;
+ideal reciprocal=std(u*ui-1);
+poly nn=1+x^2;
+poly jj=k^2-2*x*k+dk;
+poly rr=(k-4*x)*jj+nn*diff(jj,x)+dk*diff(jj,k)+ddk*diff(jj,dk);
+map phi=eqr,1,1,x,u,u*k,u*jj,u*rr,0;
+proc norm0(poly f,int g0){
+ poly q0=subst(f,u,0);poly q1=subst(diff(f,u),u,0);poly q2=diff(diff(f,u),u)/2;
+ if(f!=q0+u*q1+u^2*q2){ERROR("weight form");}
+ q2=subst(q2,C,1);q1=subst(q1,C,1);q0=subst(q0,C,1);
+ if(g0==1){q0=subst(q0,A,14+m);}
+ if(g0==2){q1=subst(q1,B,m);q0=subst(subst(q0,B,n),d0,o);q0=q0+(m^2-n^2)*diff(diff(q0,n),n)/2;}
+ if(g0==3){q0=subst(subst(subst(q0,H,-10+m),b,n),h3,0);q0=q0+(o-1)*subst(subst(q0,m,0),n,0);}
+ return(q0+q1+q2);
+}
+poly kd;poly rate;intvec ww;
+proc D(poly f){return(nn*diff(f,x)+kd*diff(f,k)-rate*(ww[1]*m*diff(f,m)+ww[2]*n*diff(f,n)+ww[3]*o*diff(f,o)));}
+setring eqr;
+int h,g;
+// At an interior point of a normal-fan interval, the terms selected are
+// precisely the terms maximizing both endpoint weights.
+intvec endpoints=2,-1,-2,-3;intvec levels=3,4,6;
+for(g=1;g<=3;g++){
+ for(h=1;h<=3;h++){
+  poly raw=spec(ee[h],g);
+  if(deg(raw,endpoints[g]*lw+2*sw)!=2*levels[h]+2*endpoints[g] or deg(raw,endpoints[g+1]*lw+2*sw)!=2*levels[h]+2*endpoints[g+1]){ERROR("Newton interval endpoints");}
+  if(fc(fc(raw,endpoints[g],2),endpoints[g+1],2)!=fc(ee[h],0,1)){ERROR("interior face");}
+  kill raw;
+ }
+}
+setring slim;ideal ff;
+setring eqr;for(g=1;g<=3;g++){
+ for(h=1;h<=3;h++){
+  poly raw=fc(spec(ee[h],g),-g,2);
+  setring slim;poly original=phi(raw);ff[h]=norm0(original,g);poly back=ff[h];
+  if(g==1){back=subst(back,m,(A-14)*ui^2/C);}
+  if(g==2){back=subst(subst(subst(back,m,B*ui/C),n,B*ui^2/C),o,d0*ui^2/C^2);}
+  if(g==3){back=subst(subst(subst(back,m,(H+10)*ui^2/C),n,(b-3*h3)*ui^2/C^2),o,ui^2/C);}
+  if(h==1){back=C*u^2*back;}else{back=C^2*u^2*back;}
+  if(reduce(back-original,reciprocal)!=0){ERROR("normalization of the face");}
+  kill back,original;setring eqr;kill raw;
+ }
+ setring slim;
+ rate=k-g*x;ww=2,2,2;if(g==2){ww[1]=1;}
+ if(diff(ff[1],dk)!=16){ERROR("quadratic solve");}kd=-subst(ff[1],dk,0)/16;
+ poly f=subst(subst(ff[2],ddk,D(kd)),dk,kd);poly z=subst(subst(ff[3],ddk,D(kd)),dk,kd);
+ ideal rows=f,z,D(f),D(z),D(D(f)),D(D(z)),D(D(D(f))),D(D(D(z)));
+ string st="";int gi;for(gi=1;gi<=size(rows);gi++){if(gi>1){st=st+",";}st=st+string(rows[gi]);}
+ ring generic=(0,x),(k,m,n,o),dp;
+ execute("ideal genericIdeal="+st+";");
+ if(std(genericIdeal)[1]!=1){ERROR("exceptional exponent has a prolonged root");}
+ setring slim;kill generic;kill rows,f,z,st,gi;setring eqr;
+}
+// Away from the three breakpoints the same quadratic part occurs.
+setring slim;
+kd=3*x*k/2-2*k^2-1;rate=0;
+setring eqr;
+for(h=1;h<=3;h++){
+ poly raw=fc(ee[h],0,1);
+ setring slim;poly testform=subst(subst(subst(phi(raw),u,1),ddk,D(kd)),dk,kd);
+ if(h==1 and testform!=0){ERROR("quadratic rate equation");}
+ if(h==2 and testform!=-2*C^2*(-108*x^2+137*x*k+4*k^2+78)){ERROR("cubic J face");}
+ if(h==3 and testform!=2*C^2*(45*x^3*k+20*x^2*k^2+32*x*k^3+32*k^4+890*x^2-661*x*k+46*k^2-146)){ERROR("cubic K face");}
+ setring eqr;kill raw;setring slim;kill testform;setring eqr;
+}
+setring slim;
+if(resultant(-108*x^2+137*x*k+4*k^2+78,45*x^3*k+20*x^2*k^2+32*x*k^3+32*k^4+890*x^2-661*x*k+46*k^2-146,k)==0){ERROR("interior roots");}
+// For exponents strictly below a breakpoint only the u-independent
+// terms can survive at its height. Verify the constants forced there.
+setring eqr;
+for(g=1;g<=3;g++){
+ for(h=1;h<=2;h++){
+  poly raw=fc(spec(ee[h],g),-g,2);
+  setring slim;poly pc=subst(phi(raw),u,0);
+  if(g==1 and h==1 and pc!=(14-A)*nn){ERROR("first constant constraint");}
+  if(g==2 and h==1 and pc!=2*B*x){ERROR("second constant constraint E");}
+  if(g==2 and h==2 and subst(pc,B,0)!=d0*nn/2){ERROR("second constant constraint J");}
+  if(g==3 and h==1 and pc!=-2*(H+10)){ERROR("third constant constraint E");}
+  if(g==3 and h==2 and subst(pc,H,-10)!=(b-3*h3)*x-2*C){ERROR("last obstruction");}
+  kill pc;setring eqr;kill raw;
+ }
+}

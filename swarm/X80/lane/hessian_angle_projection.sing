@@ -1,0 +1,43 @@
+intvec wt=lw+sw;
+ring ar=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3,cc),(t,x,y,z,iy,qq,rr),dp;
+map ph=eqr,1,1,x,y,z,qq,rr,0;
+ideal cut=std(ideal(y*iy-1));proc red(poly f){return(reduce(f,cut));}
+int i,h,j;setring eqr;intvec ht=5,6,8;setring ar;ideal eqs;
+for(i=1;i<=3;i++){eqs[i]=0;
+ setring eqr;poly f=ee[i];intvec negwt=-wt;int nh=deg(f,negwt)+ht[i];
+ for(h=0;h<=nh;h++){poly part=0;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==ht[i]-h){part=part+f[j];}}
+  setring ar;eqs[i]=eqs[i]+t^h*ph(part);setring eqr;kill part;}
+ kill f,nh,negwt;setring ar;
+}
+poly qs=red(-iy*subst(eqs[1],qq,0)/(16*C*(1+cc^2)));if(red(subst(eqs[1],qq,qs))!=0){ERROR("Q equation");}
+proc D(poly f){return(red(2*t*(x+y)*diff(f,t)+(1+x^2+2*x*y-2*cc*y-t^2)*diff(f,x)+(z+2*(x+y)*y)*(diff(f,y)-iy^2*diff(f,iy))+(qs+4*(x+y)*z)*diff(f,z)));}
+poly rs=red(D(qs)-6*(x+y)*qs);
+poly f1=red(subst(subst(eqs[2],rr,rs),qq,qs));poly f3=red(subst(subst(eqs[3],rr,rs),qq,qs));
+ideal fs=f1,D(f1),f3,D(f3);
+intvec wi=0,0,0,0,1,0,0;intvec wz=0,0,0,1,0,0,0;intvec wy=0,0,1,0,0,0,0;
+intvec bounds=5,7,8,10;intvec zdegrees=2,3,4,5;
+for(i=1;i<=4;i++){
+ fs[i]=red(fs[i]*y^deg(fs[i],wi));
+ if(deg(fs[i],wz)!=zdegrees[i]){ERROR("eliminant degrees in z");}
+ poly tmp=fs[i];for(j=0;j<=zdegrees[i];j++){
+  if(deg(subst(tmp,z,0),wy)>bounds[i]-2*j){ERROR("eliminant coefficient bound");}tmp=diff(tmp,z);
+ }kill tmp;
+}
+ring fr=0,(y,z,cc,x),dp;
+setring ar;ideal fio=subst(fs,t,0);fio=(1+cc^2)^6*fio/C^2;string st=string(fio);
+setring fr;execute("ideal fo="+st+";");intvec wy2=1,0,0,0;intvec wz2=0,1,0,0;
+intvec ydegree=17,20,25;intvec ypowers=11,12,15;intvec cpowers=35,42,49;
+ideal elimquot;poly leadg=0;intvec reducedeg=6,8,10;
+for(i=2;i<=4;i++){
+ if(deg(fo[i],wz2)!=zdegrees[i] or deg(fo[1],wz2)!=2){ERROR("degree in leading equations");}
+ poly rez=resultant(fo[1],fo[i],z);
+ if(deg(rez,wy2)!=ydegree[i-1]){ERROR("eliminant height");}
+ poly lc=rez/y^ydegree[i-1];leadg=gcd(leadg,gcd(subst(lc,x,0),subst(lc,x,1)));
+ poly deno=y^ypowers[i-1]*(1+cc^2)^cpowers[i-1];elimquot[i-1]=rez/deno;
+ if(elimquot[i-1]*deno!=rez or deg(subst(elimquot[i-1],x,0),wy2)!=reducedeg[i-1]){ERROR("eliminant factors");}kill rez,lc,deno;
+}
+if(leadg==0){ERROR("missing leading coefficients");}
+while(deg(leadg)>0 and leadg/(cc^2+1)*(cc^2+1)==leadg){leadg=leadg/(cc^2+1);}
+if(deg(leadg)!=0){ERROR("exceptional real angles at infinity");}
+ideal s0=subst(elimquot,x,0);
+if(deg(gcd(resultant(s0[1],s0[2],y),resultant(s0[1],s0[3],y)))!=0){ERROR("finite nonzero amplitudes");}

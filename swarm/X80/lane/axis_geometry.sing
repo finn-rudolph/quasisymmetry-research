@@ -1,0 +1,36 @@
+// Check with: Singular -q axis_geometry.sing
+// Here S is variable, l=kappa prime/kappa, and tj is the j-th derivative of torsion.
+// Axis Riccati variable S with geometry v,l,tau prescribed
+ring R=(0,C,A,B,H),(X,Y,v,w,l,l1,l2,l3,l4,t0,t1,t2,t3,t4,S,g,g1),dp;
+ideal rec=std(v*w-1);
+proc simp(poly z) {return(reduce(z,rec));}
+poly beta=v-t0;
+poly b0=v*(beta-t0);
+poly S1=-S^2-1-b0;
+proc ds(poly z){return(simp(2*l*(w*diff(z,w)-v*diff(z,v))+S1*diff(z,S)+l1*diff(z,l)+l2*diff(z,l1)+l3*diff(z,l2)+l4*diff(z,l3)+t1*diff(z,t0)+t2*diff(z,t1)+t3*diff(z,t2)+t4*diff(z,t3)+g1*diff(z,g)));}
+proc L(poly z){return(simp(ds(z)+(S*X+Y)*diff(z,X)+(b0*X-S*Y)*diff(z,Y)));}
+proc D(poly z){return(simp(ds(z)+(l*X+t0*w*Y)*diff(z,X)+(-t0*v*X-l*Y)*diff(z,Y)));}
+poly alpha=S-l;
+poly f=simp(3+v*C*(ds(alpha)-2*t0*beta+alpha^2+beta^2));
+poly d=simp(2*C*(ds(beta)+2*t0*alpha));
+poly e=simp(w*C*(-ds(alpha)+2*t0*beta+alpha^2+beta^2));
+poly F=f*X^2+d*X*Y+e*Y^2;
+poly G=g*X^2+(A+B*S-2*f+S*d)*X*Y+(B-d+2*S*e)*(Y^2)/2;
+poly h=-F+H*X^2-B*X*(S*X+Y)+(A+2)*((S*X+Y)^2)/2;
+poly P=simp(G-L(F)-4*X*D(X));
+poly Q=simp(h-L(G)-4*X*D(S*X+Y)-S*P);
+poly ev=simp(v^2*diff(P,Y)-diff(Q,X));
+poly ex=diff(ev,X);
+poly ey=diff(ev,Y);
+if ((diff(ey,g)!=2) or (diff(ex,g1)!=2)) { ERROR("g or derivative multiplier"); }
+poly gs=-(ey-2*g)/2;
+poly ode=simp(subst(ex-2*g1,g,gs)+2*ds(gs));
+intvec wt=0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0;
+if (deg(ode,wt)!=3) { ERROR("degree of the slope"); }
+proc lcS(poly z,int j){
+  int k;
+  for(k=1;k<=j;k++){z=diff(z,S)/k;}
+  return(subst(z,S,0));
+}
+if (lcS(ode,3)!=64*C*v*l) { ERROR("leading cubic coefficient"); }
+print("Axis-geometry cubic checked.");

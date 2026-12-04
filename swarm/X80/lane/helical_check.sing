@@ -1,0 +1,57 @@
+// Independent check of the near-axis equations on a helical harmonic field.
+execute(read("axis_equations.sing"));
+proc axial(poly f){
+ f=subst(subst(subst(subst(subst(f,v,2),w,1/2),S,1),l,-1),T,3/2);
+ int j;for(j=1;j<=6;j++){f=subst(subst(f,var(6+j),0),var(13+j),0);}
+ return(f);
+}
+string sE=string(axial(ode));string sJ=string(axial(yy));string sK=string(axial(xx));
+ring hr=(0,I),(xx,yy),dp;
+minpoly=I^2-2;
+poly radpos=xx+1/3;
+int N=8;
+proc cfun(poly f,int a0,int b0){
+ int i0;for(i0=1;i0<=a0;i0++){f=diff(f,xx)/i0;}
+ for(i0=1;i0<=b0;i0++){f=diff(f,yy)/i0;}
+ return(subst(subst(f,xx,0),yy,0));
+}
+proc radial(poly f0,poly f1){
+ poly f=f0+f1*xx;int j;
+ for(j=0;j<=N;j++){
+  poly resi=radpos^2*diff(diff(f,xx),xx)+radpos*diff(f,xx)-(1+9*radpos^2)*f;
+  f=f-(9*cfun(resi,j,0))*xx^(j+2)/((j+2)*(j+1));kill resi;
+ }return(f);
+}
+poly fv=radial(I/6,I/3);
+poly gv=radial(1/18,0);
+poly invr=3;poly fz=1;int j;
+for(j=1;j<=N;j++){invr=invr+3*(-3*xx)^j;fz=jet(fz+(-yy^2)^j,N);}
+poly co=jet((1-yy^2)*fz,N);
+poly sn=jet(2*yy*fz,N);
+poly br=jet(diff(fv,xx)*sn+diff(gv,xx)*co,N);
+poly bt=jet(fv*co-gv*sn,N);
+poly brz=jet((invr^2+9)*bt-3*I,N);
+proc dxi(poly f){return(jet((1+yy^2)*diff(f,yy)/2,N));}
+proc db(poly f){return(jet(br*diff(f,xx)+brz*dxi(f),N));}
+poly U=jet(br^2+bt^2*invr^2+(I-3*bt)^2-1,N);
+poly G=db(U);poly Hf=db(G);
+number C=2/9;
+poly CW=jet(C*I*invr*(diff(U,xx)*dxi(G)-dxi(U)*diff(G,xx)),N-1);
+poly ux=cfun(U,1,0);poly uy=cfun(U,0,1);poly gx=cfun(G,1,0);poly gy=cfun(G,0,1);
+poly dj=ux*gy-uy*gx;
+poly xx0=0;poly yy0=0;
+for(j=1;j<=5;j++){
+ map invm=hr,xx0,yy0;
+ poly ex=jet(invm(U)-xx,4);poly ey=jet(invm(G)-yy,4);
+ xx0=xx0+jet((-gy*ex+uy*ey)/dj,4);yy0=yy0+jet((gx*ex-ux*ey)/dj,4);
+ kill ex,ey,invm;
+}
+map fk=hr,xx0,yy0;
+poly wh=jet(fk(CW),3);poly hf=jet(fk(Hf),4);
+if(cfun(wh,0,0)!=4 or cfun(hf,1,0)!=-1 or cfun(hf,0,1)!=0){ERROR("axis normalization");}
+poly A=cfun(wh,1,0)-2;poly B=cfun(wh,0,1);poly H=4*cfun(hf,2,0);
+poly a=4*cfun(wh,2,0);poly b=4*cfun(wh,1,1);poly d0=4*cfun(wh,0,2);
+poly h0=8*cfun(hf,3,0);poly h1=8*cfun(hf,2,1);poly h2=8*cfun(hf,1,2);poly h3=8*cfun(hf,0,3);
+execute("ideal residuals="+sE+","+sJ+","+sK+";");
+if(size(simplify(residuals,2))!=0){ERROR("helical field residuals");}
+print("Independent helical field checked.");

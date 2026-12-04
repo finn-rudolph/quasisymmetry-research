@@ -1,0 +1,234 @@
+// Exact certificate for the algebraic torsion profile theorem in result.md.
+// Check with: Singular -q torsion_profile.sing
+// S=sigma, v=nu, w=1/nu, l=kappa prime/kappa-sigma, i=1/l, p=l prime.
+// T is torsion. T1,...,T6 denote its derivatives under nu*d/dnu.
+// F,G,h in this calculation denote U_2,G_2,(B G)_2, respectively.
+ring R=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(X,Y,v,w,l,i,p,S,q,r,g,t,n,nt,T,T1,T2,T3,T4,T5,T6),dp;
+ideal rec=v*w-1,l*i-1;
+rec=std(rec);
+proc simp(poly z) {return(reduce(z,rec));}
+proc checkZero(poly z, string msg) {
+   if (simp(z)!=0) { ERROR(msg); }
+}
+poly tau=T;
+poly beta=v-T;
+poly bb=v*(beta-T);
+poly ss=-S^2-1-bb;
+proc tdiff(poly z){return(T1*diff(z,T)+T2*diff(z,T1)+T3*diff(z,T2)+T4*diff(z,T3)+T5*diff(z,T4)+T6*diff(z,T5));}
+proc ds(poly z) {return(simp(2*(l+S)*(w*diff(z,w)-v*diff(z,v)-tdiff(z))+ss*diff(z,S)+p*diff(z,l)+q*diff(z,p)+r*diff(z,q)+t*diff(z,g)));}
+proc L(poly z) {return(simp(ds(z)+(S*X+Y)*diff(z,X)+(bb*X-S*Y)*diff(z,Y)));}
+poly f=simp(3+v*C*(-p-2*tau*beta+l^2+beta^2));
+poly d=simp(2*C*(ds(beta)-2*tau*l));
+poly e=simp(w*C*(p+2*tau*beta+l^2+beta^2));
+poly F=f*X^2+d*X*Y+e*Y^2;
+poly Z=S*X+Y;
+poly G=g*X^2+(A+B*S-2*f+S*d)*X*Y+(B-d+2*S*e)*(Y^2)/2;
+poly h=-F+H*X^2-B*X*Z+(A+2)*(Z^2)/2;
+poly P=simp(G-L(F)-4*X*((l+S)*X+tau*w*Y));
+poly Q=simp(h-L(G)-4*X*(ss*X+S*((l+S)*X+tau*w*Y)-tau*v*X-(l+S)*Y)-S*P);
+poly eu=simp(diff(P,X)+diff(Q,Y)-2*(-S-2*l)*X+2*(2*tau-v)*w*Y);
+poly ev=simp(v^2*diff(P,Y)-diff(Q,X));
+poly e1=diff(eu,X);
+poly e2=diff(eu,Y);
+poly e3=diff(ev,X);
+poly e4=diff(ev,Y);
+
+// The coefficients of the quadratic gradient of the cubic potential.
+checkZero(e1,"quadratic Laplace equation, X");
+checkZero(e2,"quadratic Laplace equation, Y");
+checkZero(diff(e3,t)-2,"coefficient of g prime");
+checkZero(diff(e4,g)-2,"coefficient of g");
+poly gs=-(e4-2*g)/2;
+poly ode=simp(subst(e3-2*t,g,gs)+2*ds(gs));
+checkZero(diff(ode,q)-16*C*v*l,"coefficient of p prime");
+poly lzero=simp(subst(subst(subst(ode,l,0),p,0),q,0));
+poly qs=simp(-((ode-16*C*v*l*q)*w*i)/(16*C));
+proc deriv(poly z) {return(simp(2*(l+S)*(w*diff(z,w)-v*diff(z,v)-tdiff(z))+ss*diff(z,S)+p*(diff(z,l)-i^2*diff(z,i))+qs*diff(z,p)+nt*diff(z,n)));}
+proc flow(poly z) {return(simp(deriv(z)+(S*X+Y)*diff(z,X)+(bb*X-S*Y)*diff(z,Y)));}
+proc dtau(poly z) {return(simp(deriv(z)+((l+S)*X+tau*w*Y)*diff(z,X)+(-tau*v*X-(l+S)*Y)*diff(z,Y)));}
+proc dot2(poly z,poly u) {return(simp((w*diff(z,X)*diff(u,X)+v*diff(z,Y)*diff(u,Y))/C));}
+proc transdet(poly z,poly u) {return(simp(diff(z,X)*diff(u,Y)-diff(z,Y)*diff(u,X)));}
+checkZero(transdet(X,Y)-1,"transverse determinant");
+G=simp(subst(G,g,gs));
+poly qtwo=simp(C*v*(-l*X^2+2*beta*w*X*Y+l*w^2*Y^2)/2);
+P=simp(G-flow(F)-4*X*dtau(X));
+h=simp(subst(h,g,gs));
+Q=simp(h-flow(G)-4*X*dtau(Z)-S*P);
+poly qthree=simp(C*(v*X*P+w*Y*Q)/6);
+checkZero(2*w/C*diff(qthree,X)-P,"cubic potential, X derivative");
+checkZero(2*v/C*diff(qthree,Y)-Q,"cubic potential, Y derivative");
+poly F3=simp(4*X^3+4*X*dtau(qtwo)+2*flow(qthree));
+// The order-two Jacobian fixes the Y derivative of G3.
+poly w2=simp((A+2)*F+B*G+a*X^2+b*X*Z+d0*Z^2-2*X*((A+2)*X+B*Z));
+poly wy=simp((w2-transdet(F,G)-4*dtau(qtwo)+4*diff(qtwo,Y)*dtau(Z)+4*(diff(qtwo,X)-S*diff(qtwo,Y))*dtau(X))/2-diff(F3,X)+S*diff(F3,Y));
+poly G3=simp(n*X^3+subst(wy,Y,0)*Y+subst(diff(wy,Y),Y,0)*Y^2*1/2+diff(diff(wy,Y),Y)*Y^3*1/6);
+checkZero(diff(G3,Y)-wy,"integration of the Jacobian equation");
+poly H3=simp(-F3+H*X*F-B*(X*G+Z*F)/2+(A+2)*Z*G/2+h0*X^3+h1*X^2*Z+h2*X*Z^2+h3*Z^3);
+proc bg(poly z,poly u,poly d) {return(simp(flow(z)+2*X*dtau(u)+2*(3*X^2+dtau(qtwo))*dtau(d)+dot2(qthree,u)));}
+poly e5=simp(v^2*diff(G3-bg(F3,F,X),Y)-diff(H3-bg(G3,G,Z)-S*(G3-bg(F3,F,X)),X));
+poly eqxx=simp(diff(diff(e5,X),X)/2);
+poly eqxy=simp(diff(diff(e5,X),Y));
+poly eqyy=simp(diff(diff(e5,Y),Y)/2);
+checkZero(diff(eqxx,nt)-3,"coefficient of n prime");
+checkZero(diff(eqxy,n)-6,"coefficient of n");
+checkZero(diff(eqxy,nt),"n prime in XY");
+checkZero(diff(eqyy,n),"n in YY");
+checkZero(diff(eqyy,nt),"n prime in YY");
+poly ns=simp(-(eqxy-6*n)/6);
+poly eqx=simp(subst(eqxx-3*nt,n,ns)+3*deriv(ns));
+poly eqyd=deriv(eqyy);
+// Weighted leading parts at l -> infinity with p/l^2 fixed.
+intvec wt=0,0,0,0,1,-1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+proc front(poly z) {
+   poly f=0;
+   int d=deg(z,wt);
+   int k;
+   for(k=1;k<=size(z);k++){if(deg(z[k],wt)==d){f=f+z[k];}}
+   return(subst(subst(f,l,1),i,1));
+}
+
+intvec wp=0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+if ((deg(eqyy,wp)!=3) or (deg(eqyd,wp)!=4) or (deg(eqx,wp)!=4)) { ERROR("p degrees"); }
+poly eqxd=deriv(eqx);
+poly faceK=64*p^4-16*p^3+352*p-128;
+poly faceKd=-384*p^5+304*p^4-32*p^3+1056*p^2-1472*p+512;
+checkZero(front(eqx)-C^2*v^2*faceK,"large l face in K");
+checkZero(front(eqxd)-C^2*v^2*faceKd,"large l face in K prime");
+if(deg(gcd(faceK,faceKd))!=0){ERROR("coprime faces");}
+checkZero(diff(eqx,T6),"available geometry derivatives for R4");
+ideal residuals=eqyy,eqyd,eqx,eqxd;
+intvec mainwt=0,0,1,-1,1,-1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0;
+intvec scaledwt=0,0,1,-1,1,-1,2,1,0,0,0,0,0,0,1,1,1,1,1,1,1;
+intvec minwt=0,0,0,0,-1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+intvec heights=6,7,8,9;
+intvec shifts=2,3,2,3;
+intvec jheights=4,5,6,7;
+
+ideal cleared;
+int ix;
+for(ix=1;ix<=4;ix++){
+  if(deg(residuals[ix],scaledwt)!=heights[ix] or deg(residuals[ix],minwt)!=shifts[ix] or deg(residuals[ix],wt)!=jheights[ix]){ERROR("support bound");}
+  cleared[ix]=simp(l^shifts[ix]*residuals[ix]);
+}
+proc scaledpart(poly f,int nn0){
+ int ht=deg(f,scaledwt)-nn0;int m;poly o=0;
+ for(m=1;m<=size(f);m++){if(deg(f[m],scaledwt)==ht){o=o+f[m];}}
+ return(o);
+}
+ring iso=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(j,k,eta,W0,W1,W2,W3,W4,W5,W6,I),dp;
+ideal ci=std(I^2+1);
+poly jb=I*(1-W0);
+poly kb=-2*I*(jb+eta)*(1-W1);
+map isomap=R,0,0,1,1,j,0,k,eta,0,0,0,0,0,0,W0,W1,W2,W3,W4,W5,W6;
+setring R;
+int order0;poly fp;
+for(order0=0;order0<=2;order0++){
+ for(ix=1;ix<=4;ix++){
+  fp=scaledpart(cleared[ix],order0);
+  setring iso;poly value=reduce(subst(subst(isomap(fp),j,jb),k,kb),ci);
+  if(order0==2){value=subst(value,B,0);}
+  if(value!=0){ERROR("isotropic root of the rescaled system");}
+  kill value;setring R;
+ }
+}
+
+setring R;
+ideal V0,V2,V3;
+for(ix=1;ix<=4;ix++){
+ V0[ix]=scaledpart(cleared[ix],0);V2[ix]=scaledpart(cleared[ix],2);V3[ix]=scaledpart(cleared[ix],3);
+}
+poly zeroFace=scaledpart(lzero,0);
+if(deg(lzero,scaledwt)!=5){ERROR("zero branch weight");}
+ring cc=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(j,k,eta,x,I),dp;
+map phi=R,0,0,1,1,j,0,k,eta,0,0,0,0,0,0,x,x,x,x,x,x,x;
+ideal F0=phi(V0);ideal F2=phi(V2);ideal F3=phi(V3);
+
+if(phi(zeroFace)!=-8*C*(-18*eta^2+5*x-3)*(x-1)^2){ERROR("zero branch face");}
+ideal faces;int m;
+for(m=1;m<=4;m++){
+  faces[m]=F0[m]/C^2;
+  poly fc=faces[m];
+    fc=subst(subst(subst(subst(subst(fc,C,1),A,0),B,0),H,0),a,0);
+    fc=subst(subst(subst(subst(subst(subst(fc,b,0),d0,0),h0,0),h1,0),h2,0),h3,0);
+  if(fc!=faces[m]){ERROR("leading polynomials depend on solution constants");}
+  kill fc;
+}
+// In the exceptional case T=nu the remaining nonzero finite j is impossible.
+poly equalGcd=0;
+for(m=2;m<=4;m++){
+  equalGcd=gcd(equalGcd,resultant(subst(faces[1],x,1),subst(faces[m],x,1),k));
+}
+if(equalGcd==0 or equalGcd/leadcoef(equalGcd)!=j^deg(equalGcd)){ERROR("finite torsion-equals-nu roots");}
+if(subst(subst(faces[2],j,0),k,0)!=-(-18*eta^2+5*x-3)*(108*eta^2+16*x^2-54*x+27)*(x-1)^5){ERROR("positive-order j");}
+intvec weightsJK=1,2,0,0,0;
+proc highjk(poly f){
+ int m0;poly out=0;int hi=deg(f,weightsJK);
+ for(m0=1;m0<=size(f);m0++){if(deg(f[m0],weightsJK)==hi){out=out+f[m0];}}
+ return(subst(out,j,1));
+}
+if(highjk(faces[3])!=64*k^4-16*k^3+352*k-128 or highjk(faces[4])!=-384*k^5+304*k^4-32*k^3+1056*k^2-1472*k+512){ERROR("negative-order j");}
+
+// Eliminate k and remove the known factors in j. The degree checks ensure
+// the same Sylvester determinants specialize at eta=0 and eta=1.
+intvec wj=1,0,0,0,0;intvec wk=0,1,0,0,0;
+intvec kdegrees=3,4,4,5;intvec jdegrees=18,18,24;
+ideal rr;poly known=j^4*(j^2+(1-x)^2);poly exc=0;int sam;
+for(m=2;m<=4;m++){
+  poly elimPoly=resultant(faces[1],faces[m],k);
+  rr[m-1]=elimPoly/known;
+  if(rr[m-1]*known!=elimPoly or deg(rr[m-1],wj)!=jdegrees[m-1]){ERROR("first eliminants");}
+  kill elimPoly;
+}
+for(sam=0;sam<=1;sam++){
+  for(m=1;m<=4;m++){
+    if(deg(faces[m],wk)!=kdegrees[m] or deg(subst(faces[m],eta,sam),wk)!=kdegrees[m]){ERROR("degree in k");}
+    if(m<4){if(deg(subst(rr[m],eta,sam),wj)!=jdegrees[m]){ERROR("degree in j");}}
+  }
+  poly r2=resultant(subst(rr[1],eta,sam),subst(rr[2],eta,sam),j);
+  poly r3=resultant(subst(rr[1],eta,sam),subst(rr[3],eta,sam),j);
+  exc=gcd(exc,gcd(r2,r3));kill r2,r3;
+}
+if(exc/leadcoef(exc)!=(x-1)^138){ERROR("exceptional leading slopes");}
+ideal ic=std(I^2+1);
+poly jb=I*(1-x);poly kb=-2*jb*(jb+eta);
+proc bs(poly f,int et0){return(reduce(subst(subst(subst(f,j,jb),k,kb),eta,et0),ic));}
+ring pr=(0,I),(xx,AA),dp;
+minpoly=I^2+1;poly x=xx;poly A=AA;
+poly jacbad=0;poly secbad=0;ideal thirds;
+setring cc;
+matrix HH[4][4];
+proc minor3(intvec rows,int col){
+ int a0=rows[1];int b0=rows[2];int c0=rows[3];
+ return(reduce(HH[a0,1]*(HH[b0,2]*HH[c0,col]-HH[c0,2]*HH[b0,col])-HH[b0,1]*(HH[a0,2]*HH[c0,col]-HH[c0,2]*HH[a0,col])+HH[c0,1]*(HH[a0,2]*HH[b0,col]-HH[b0,2]*HH[a0,col]),ic));
+}
+int et0,ii,kk;int ct=0;string ss;
+for(et0=0;et0<=2;et0++){
+ for(ii=1;ii<=4;ii++){
+  HH[ii,1]=bs(diff(F0[ii],j),et0)/(C^2);
+  HH[ii,2]=bs(diff(F0[ii],k),et0)/(C^2);
+  HH[ii,3]=bs(F2[ii],et0)/(C*B);
+  HH[ii,4]=subst(bs(F3[ii],et0),B,0)/C;
+ }
+ for(ii=1;ii<=3;ii++){
+  for(kk=ii+1;kk<=4;kk++){
+    ss=string(reduce(HH[ii,1]*HH[kk,2]-HH[ii,2]*HH[kk,1],ic));
+    setring pr;execute("jacbad=gcd(jacbad,"+ss+");");setring cc;
+  }
+ }
+ for(ii=1;ii<=4;ii++){
+  intvec rows;
+  if(ii==1){rows=2,3,4;}else{if(ii==2){rows=1,3,4;}else{if(ii==3){rows=1,2,4;}else{rows=1,2,3;}}}
+  ss=string(minor3(rows,3));
+  setring pr;execute("secbad=gcd(secbad,"+ss+");");setring cc;
+  ss=string(minor3(rows,4));ct++;
+  setring pr;execute("thirds["+string(ct)+"]="+ss+";");setring cc;kill rows;
+ }
+}
+setring pr;
+if(jacbad/leadcoef(jacbad)!=(xx-1)^6 or secbad/leadcoef(secbad)!=(xx-1)^10){ERROR("rank minors");}
+poly thirdbad=0;
+for(kk=2;kk<=size(thirds);kk++){thirdbad=gcd(thirdbad,resultant(thirds[1],thirds[kk],AA));}
+if(thirdbad/leadcoef(thirdbad)!=(xx-1)^20){ERROR("third-order obstruction");}
+
+
+print("Algebraic torsion profile identities checked.");

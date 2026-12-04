@@ -1,0 +1,81 @@
+execute(read("axis_equations.sing"));
+intvec wt=0,0,1,-1,1,1,2,3,4,5,6,7,1,2,3,4,5,6,7,0,0,0,0;
+intvec ew=0,0,0,0,0,1,2,3,4,5,6,7,1,2,3,4,5,6,7,0,0,0,0;
+proc top0(poly f,intvec weights){int h=deg(f,weights);poly z=0;int j;for(j=1;j<=size(f);j++){if(deg(f[j],weights)==h){z=z+f[j];}}return(z);}
+ideal ti=top0(ode,wt),top0(yy,wt),top0(xx,wt);poly topE=top0(top0(ode,ew),wt);
+ring sc=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(j0,z0),dp;
+poly c0=j0-z0;poly h0t=(1+z0^2)/2-z0*j0;
+map sub=R,0,0,1,1,z0,c0,-2*j0*c0,8*j0^2*c0,-48*j0^3*c0,0,0,0,h0t,-2*j0*h0t,8*j0^2*h0t,-48*j0^3*h0t,0,0,0,0,0,0,0;
+ideal vf=sub(ti);if(vf[1]!=C*(1+z0^2)*(4*j0^2-4*j0*z0+z0^2+1)*(64*j0^2-24*j0*z0+z0^2+1)){ERROR("leading quadratic equation");}poly known=(2*j0-z0)^2+1;
+ideal qq;int j;for(j=1;j<=3;j++){qq[j]=vf[j]/known;if(qq[j]*known!=vf[j]){ERROR("leading circle");}}
+poly gg=gcd(resultant(qq[1],qq[2],j0),resultant(qq[1],qq[3],j0));if(gg/leadcoef(gg)!=(z0^2+1)^9){ERROR("finite speed ratios");}
+map big=R,0,0,1,1,z0,1,-2*j0,8*j0^2,-48*j0^3,0,0,0,-z0,2*z0*j0,-8*z0*j0^2,48*z0*j0^3,0,0,0,0,0,0,0;
+if(big(topE)!=64*C*j0*(3*j0+1)*(1+z0^2)){ERROR("large speed");}
+
+ring ind=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(ep,d,I,z0),dp;
+ideal cut=std(ideal(ep^2,I^2+1));
+poly j0=(z0+I)/2+ep;
+proc norm(poly f,int steps){int z;for(z=1;z<=steps;z++){f=reduce(2*j0*(d*ep*diff(f,ep)-z*f),cut);}return(f);}
+poly l0=j0-z0;poly tt0=(1+z0^2)/2-z0*j0;
+map branch=R,0,0,1,1,z0,l0,norm(l0,1),norm(l0,2),norm(l0,3),0,0,0,tt0,norm(tt0,1),norm(tt0,2),norm(tt0,3),0,0,0,0,0,0,0;
+ideal uu=reduce(branch(ti),cut);
+ring simpR=(0,I),(s,m),dp;minpoly=I^2+1;
+setring ind;ideal symb;for(j=1;j<=3;j++){symb[j]=diff(uu[j],ep);}
+ring temp=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(zz,dd,I),dp;
+map ph=ind,0,dd,I,zz;
+ideal sy=ph(symb);
+string s1=string(sy[1]/C);string s2=string(sy[2]/C^2);string s3=string(sy[3]/C^2);
+setring simpR;poly zz=s;poly dd=m;
+execute("ideal sm="+s1+","+s2+","+s3+";");
+poly ex=gcd(resultant(sm[1],sm[2],m),resultant(sm[1],sm[3],m));
+if(ex/leadcoef(ex)!=(s-I)^5*(s+I)^14){ERROR("common indicial zeros");}
+poly eo=subst(sm[1],m,1)*subst(sm[1],m,2)*subst(sm[1],m,3);
+if(eo/leadcoef(eo)!=(s-I)^3*(s+I)^6*(s+3*I)*(s-3*I)){ERROR("integer indicial coefficients");}
+
+setring R;
+ideal raw=ode,yy,xx;
+int N=3;list parts;int ii;int ik;int ij;
+for(ii=1;ii<=3;ii++){
+ list fl;poly rf=raw[ii];int hi=deg(rf,wt);
+ for(ik=0;ik<=N;ik++){poly part=0;for(ij=1;ij<=size(rf);ij++){if(deg(rf[ij],wt)==hi-ik){part=part+rf[ij];}}fl[ik+1]=part;kill part;}
+ parts[ii]=fl;kill fl,rf,hi;
+}
+ring sr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3,Zeta),(t0,I,S0,S1,S2,S3,S4,S5,S6,S7,S8,ps,pl,pl1,pl2,pl3,pt,pt1,pt2,pt3),dp;
+ideal cut=std(ideal(t0^(N+1),I^2+1));
+proc red(poly f){return(reduce(f,cut));}
+proc Db(poly f){int k;poly z=0;for(k=3;k<=10;k++){z=z+var(k+1)*diff(f,var(k));}return(z);}
+poly M=1+S0^2+S1;poly j0=(Zeta+I)/2;
+proc normalizedJet(poly f,int steps){int k;for(k=1;k<=steps;k++){f=red(t0*Db(f)+2*j0*(t0*diff(f,t0)-k*f));}return(f);}
+map ph0=R,0,0,1,1,ps,pl,pl1,pl2,pl3,0,0,0,pt,pt1,pt2,pt3,0,0,0,0,0,0,0;
+ideal input;
+for(ii=1;ii<=3;ii++){
+ poly o=0;for(ik=0;ik<=N;ik++){setring R;list fs=parts[ii];poly rf=fs[ik+1];setring sr;o=o+t0^ik*ph0(rf);setring R;kill fs,rf;setring sr;}
+ input[ii]=o;kill o;
+}
+proc ev(int eq,int high){
+ poly l0=j0-Zeta-S0*t0;poly T0=(1+Zeta^2+M*t0^2)/2-Zeta*j0+Zeta*S0*t0;
+ ideal vals=Zeta+S0*t0,l0,normalizedJet(l0,1),normalizedJet(l0,2),normalizedJet(l0,3),T0,normalizedJet(T0,1),normalizedJet(T0,2),normalizedJet(T0,3);
+ poly o=input[eq];int ik;
+ for(ik=9;ik>=1;ik--){o=red(subst(o,var(11+ik),vals[ik]));}return(o);
+}
+proc cf(poly f,int k){int i;for(i=1;i<=k;i++){f=diff(f,t0)/i;}return(subst(f,t0,0));}
+// j_b is the seed with l=i*beta, through the indicated order.
+j0=(Zeta+I)/2+S0*t0+M*t0^2*(Zeta-I)/(2*(Zeta^2+1));
+for(ii=1;ii<=3;ii++){if(cf(ev(ii,1),1)!=0){ERROR("order one");}}
+poly rE,rJ,rK,eE,eJ,eK,obJ,obK;
+for(ik=2;ik<=3;ik++){
+ if(ik==3){for(ii=1;ii<=3;ii++){input[ii]=subst(input[ii],B,0);}}
+ rE=cf(ev(1,ik),ik);rJ=cf(ev(2,ik),ik);rK=cf(ev(3,ik),ik);
+ if(ik==2 and (subst(rE,B,0)!=0 or subst(rJ,B,0)!=0 or subst(rK,B,0)!=0)){ERROR("second order seed");}
+ j0=j0+t0^ik;eE=red(cf(ev(1,ik),ik)-rE);eJ=red(cf(ev(2,ik),ik)-rJ);eK=red(cf(ev(3,ik),ik)-rK);j0=j0-t0^ik;
+ obJ=red(rJ*eE-eJ*rE);obK=red(rK*eE-eK*rE);
+ if(ik==2){string sj2=string(obJ/(C^2*B));}
+}
+string sj3=string(obJ/C^2);string sk3=string(obK/C^2);
+ring dst=0,(zz,AA,u),dp;poly Zeta=zz;poly A=AA;poly I=u;
+execute("poly oj2="+sj2+";poly oj3="+sj3+";poly ok3="+sk3+";");
+poly dd2=gcd(subst(oj2,u,0),diff(oj2,u));if(dd2/leadcoef(dd2)!=(zz^2+1)^2){ERROR("second order consistency");}
+ideal vals=subst(oj3,u,0),diff(oj3,u),subst(ok3,u,0),diff(ok3,u);
+poly exc=0;int k1,k2;for(k1=1;k1<=4;k1++){for(k2=k1+1;k2<=4;k2++){exc=gcd(exc,resultant(vals[k1],vals[k2],AA));}}
+if(exc/leadcoef(exc)!=(zz^2+1)^4){ERROR("third order consistency");}
+print("Differential fields of linear projections checked.");

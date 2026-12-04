@@ -1,0 +1,3 @@
+STATUS 13:52 | now: finished the extended run and verified the report | since last: bounded non-Killing orbit dimension by four, proved reconstruction from four instantaneous invariants and a second-order unparameterized profile, and restricted the exceptional torsion exponents | next: the unresolved four-dimensional stratum, the remaining torsion branches, and a closed-axis integral argument are described in result.md
+
+Question B is proved for all flat holonomy. Question A remains open in general. The report contains the proofs, the exact checks, and directions for further work. The 20 individual certificate checks and both complete fiber batches passed.

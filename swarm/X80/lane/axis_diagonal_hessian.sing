@@ -1,0 +1,41 @@
+// alpha=0. The amplitude called l in this script is beta.
+execute(read("axis_equations.sing"));
+ring eqr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(v,w,S,l,p,q,r,t5),dp;
+ideal rec=std(v*w-1);proc si(poly f){return(reduce(f,rec));}
+proc der(poly f){return(si((-S^2+v^2-2*v*l-1)*diff(f,S)-2*S*(v*diff(f,v)-w*diff(f,w))+p*diff(f,l)+q*diff(f,p)+r*diff(f,q)+t5*diff(f,r)));}
+proc jet0(poly f,int h){int j;for(j=1;j<=h;j++){f=der(f);}return(f);}
+map ph=R,0,0,v,w,S,0,0,0,0,0,0,0,v-l,jet0(v,1)-p,jet0(v,2)-q,jet0(v,3)-r,0,0,0,0,0,0,0;
+ideal ee=si(ph(ode)),si(ph(yy)),si(ph(xx));
+intvec lw=0,0,0,1,1,1,1,1;intvec sw=1,-1,1,0,1,2,3,4;
+proc fc(poly f,int a0,int b0){intvec wt=a0*lw+b0*sw;int hi=deg(f,wt);int j;poly o=0;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==hi){o=o+f[j];}}return(o);}
+intvec wt=lw+sw;
+ring ar=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(t,x,y,z,iy,qq,rr),dp;
+map ph=eqr,1,1,x,y,z,qq,rr,0;
+ideal cut=std(ideal(y*iy-1));proc red(poly f){return(reduce(f,cut));}
+int i,h,j;setring eqr;intvec ht=5,6,8;setring ar;ideal eqs;
+for(i=1;i<=3;i++){eqs[i]=0;
+ setring eqr;poly f=ee[i];intvec negwt=-wt;int nh=deg(f,negwt)+ht[i];
+ for(h=0;h<=nh;h++){poly part=0;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==ht[i]-h){part=part+f[j];}}
+  setring ar;eqs[i]=eqs[i]+t^h*ph(part);setring eqr;kill part;}
+ kill f,nh,negwt;setring ar;
+}
+poly qs=red(-iy*subst(eqs[1],qq,0)/(16*C));if(red(subst(eqs[1],qq,qs))!=0){ERROR("Q equation");}
+proc D(poly f){return(red(2*t*x*diff(f,t)+(1+x^2-2*y-t^2)*diff(f,x)+(z+2*x*y)*(diff(f,y)-iy^2*diff(f,iy))+(qs+4*x*z)*diff(f,z)));}
+poly rs=red(D(qs)-6*x*qs);
+poly f1=red(subst(subst(eqs[2],rr,rs),qq,qs));poly f3=red(subst(subst(eqs[3],rr,rs),qq,qs));
+ideal fs=f1,D(f1),f3,D(f3);
+intvec wi=0,0,0,0,1,0,0;intvec wz=0,0,0,1,0,0,0;intvec wy=0,0,1,0,0,0,0;
+for(i=1;i<=4;i++){fs[i]=red(fs[i]*y^deg(fs[i],wi));}
+if(deg(fs[1],wz)!=2 or deg(fs[2],wz)!=3){ERROR("Sylvester degrees");}
+intvec bound=5,7;for(i=1;i<=2;i++){poly fp=fs[i];for(j=0;j<=deg(fs[i],wz);j++){if(deg(subst(fp,z,0),wy)>bound[i]-2*j){ERROR("Sylvester bound in y");}fp=diff(fp,z);}kill fp;}
+ring fr=(0,x),(y,z),dp;
+setring ar;ideal fio=subst(fs,t,0);fio=fio/C^2;string st=string(fio);
+setring fr;execute("ideal fo="+st+";");intvec wz0=0,1;
+if(deg(fo[1],wz0)!=2 or deg(fo[2],wz0)!=3){ERROR("degrees at the limit");}
+poly gd=0;for(i=2;i<=4;i++){
+ poly rpol=resultant(fo[1],fo[i],z);if(i==2 and deg(rpol)!=17){ERROR("leading eliminant");}gd=gcd(gd,rpol);kill rpol;
+}
+if(gd==0 or gd/leadcoef(gd)!=y^deg(gd)){ERROR("finite projected branch");}
+setring eqr;kill h,i,j,D,st;
+execute(read("hessian_zero_faces.sing"));
+print("Vanishing diagonal normal Hessian checked.");

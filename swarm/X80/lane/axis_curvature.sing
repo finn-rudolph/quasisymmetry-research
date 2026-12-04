@@ -1,0 +1,126 @@
+// Curvature alone generates a differential field over which all axial data are algebraic.
+execute(read("axis_equations.sing"));
+ring kr=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(v,w,S,y,iy,p,q,r,E,E1,E2,E3,E4,E5,E6),dp;
+ideal rel=v*w-1,y*iy-1;rel=std(rel);
+proc simp0(poly f){return(reduce(f,rel));}
+poly up=-S^2-1+v^2-2*v*y;
+proc gd(poly f){int j;poly o=0;for(j=9;j<=14;j++){o=o+var(j+1)*diff(f,var(j));}return(o);}
+proc dr(poly f){return(simp0(2*E*(w*diff(f,w)-v*diff(f,v))+up*diff(f,S)+p*(diff(f,y)-iy^2*diff(f,iy))+q*diff(f,p)+r*diff(f,q)+gd(f)));}
+proc it0(poly f,int n0){int j;for(j=0;j<n0;j++){f=dr(f);}return(f);}
+map phi=R,0,0,v,w,S,E-S,it0(E-S,1),it0(E-S,2),it0(E-S,3),it0(E-S,4),0,0,v-y,it0(v-y,1),it0(v-y,2),it0(v-y,3),it0(v-y,4),0,0,0,0,0,0;
+poly es=simp0(phi(ode));poly js=simp0(phi(yy));poly ks=simp0(phi(xx));
+if(simp0(diff(es,q)-16*C*v*y)!=0){ERROR("highest order");}
+poly qs=simp0(-subst(es,q,0)*w*iy/(16*C));
+poly rs=simp0(subst(dr(qs),q,qs));
+proc reduced(poly f){return(simp0(subst(subst(f,r,rs),q,qs)));}
+poly J0=reduced(js);poly K0=reduced(ks);poly J1=reduced(dr(J0));poly K1=reduced(dr(K0));
+intvec yw=0,0,0,1,-1,2,0,0,0,0,0,0,0,0,0;
+intvec pw=0,0,0,0,0,1,0,0,0,0,0,0,0,0,0;
+proc face(poly f,intvec wt){int hi=deg(f,wt);poly o=0;int j;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==hi){o=o+f[j];}}return(o);}
+// At fixed sigma the maximum powers of beta at each p degree.
+intvec yonly=0,0,0,1,-1,0,0,0,0,0,0,0,0,0,0;
+intvec jm=4,2,0,-2;intvec km=5,3,2,-1,-2;
+proc coeffP(poly f,int h0){int j;for(j=1;j<=h0;j++){f=diff(f,p)/j;}return(subst(f,p,0));}
+int nn;
+for(nn=0;nn<=3;nn++){if(deg(coeffP(J0,nn),yonly)!=jm[nn+1]){ERROR("first projection J support");}}
+for(nn=0;nn<=4;nn++){if(deg(coeffP(K0,nn),yonly)!=km[nn+1]){ERROR("first projection K support");}}
+if(deg(J0,pw)!=3 or deg(K0,pw)!=4){ERROR("first projection p degrees");}
+proc onface(poly f,intvec wt){return(subst(subst(face(f,wt),y,1),iy,1));}
+intvec w32=0,0,0,2,-2,3,0,0,0,0,0,0,0,0,0;
+if(onface(J0,w32)!=-40*C^2*v^2 or onface(K1,yw)!=-384*C^2*v^2*p^5){ERROR("first projection faces");}
+
+// Check bounds on the support for each linear interval of exponents.
+proc exponents(poly f,int n0,int d0,int h0,int slope,int upper){
+ int pw=n0+d0;if(upper==1){pw=2*n0-d0;}
+ intvec wt=0,0,d0,n0,-n0,pw,0,0,0,0,0,0,0,0,0;
+ if(deg(f,wt)!=h0){ERROR("face height");}
+ // The two rays beyond the finite breakpoints also require a slope bound.
+ int j0;intvec le;int a0;
+ if(slope!=0){
+   for(j0=1;j0<=size(f);j0++){le=leadexp(f[j0]);a0=le[4]-le[5]+(1+upper)*le[6];
+     if((slope<0 and a0<slope) or (slope>0 and a0>slope)){ERROR("support slope");}
+   }
+ }
+}
+exponents(K0,1,2,10,-2,0);
+exponents(J0,1,2,9,0,0);exponents(J0,1,1,5,0,0);exponents(J0,2,1,8,0,0);
+exponents(J0,2,1,8,4,1);
+proc scaled(poly f,int n0,int d0){
+ int pwt=n0+d0;if(n0>2*d0){pwt=2*n0-d0;}
+ intvec wt=0,0,d0,n0,-n0,pwt,0,0,0,0,0,0,0,0,0;
+ return(face(f,wt));
+}
+ring outR=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(v,w,zb,ib,rate,E,E1,E2,E3,E4,E5,E6),dp;
+ideal ri=v*w-1,zb*ib-1;ri=std(ri);
+map sub0=kr,v,w,1,zb,ib,-rate*zb,0,0,E,E1,E2,E3,E4,E5,E6;
+map sub2=kr,v,w,1,zb,ib,-rate*zb*(1+2*v*zb),0,0,E,E1,E2,E3,E4,E5,E6;
+map subH=kr,v,w,1,zb,ib,-rate*2*v*zb^2,0,0,E,E1,E2,E3,E4,E5,E6;
+setring kr;
+// Compute the coefficient of the maximal power of sigma. rr is a
+// representative of one open interval, while rate is its symbolic exponent.
+proc assertface(poly f,int nn0,int dd,int spe,string expected){
+ poly u0=scaled(f,nn0,dd);
+ setring outR;poly val;
+ if(nn0<2*dd){val=reduce(sub0(u0),ri);}
+ if(nn0==2*dd){val=reduce(sub2(u0),ri);}
+ if(nn0>2*dd){val=reduce(subH(u0),ri);}
+ if(spe==1){val=subst(val,rate,number(nn0)/dd);}
+ execute("poly need="+expected+";");
+ if(reduce(val-need,ri)!=0){ERROR("second projection face");}
+ setring kr;
+}
+assertface(K0,0,1,0,"256*C^2*v^2*ib^2*E^2");
+assertface(J0,1,2,1,"C^2*v*(304*ib*E-17*zb)");
+assertface(K0,1,2,1,"C^2*v^2*(256*ib^2*E^2+297*zb^2-1632*E)");
+assertface(J0,3,4,0,"-8*C^2*v*zb*(3*rate^3-13*rate^2+28*rate-9)");
+assertface(J0,1,1,1,"-72*C^2*v*zb*(1+zb^2)");
+assertface(J0,3,2,0,"-4*C^2*v*zb^3*(13*rate+5)");
+assertface(J0,2,1,1,"-124*C^2*v*zb^3*(2*v*zb+1)");
+assertface(K0,2,1,1,"C^2*v^2*zb^4*(4096*v^2*zb^2+4336*v*zb+1108)");
+assertface(J0,3,1,0,"-8*C^2*v^2*zb^4*(13*rate+5)");
+setring kr;
+intvec rw=0,0,1,1,-1,2,0,0,0,0,0,0,0,0,0;intvec wy=0,0,0,-1,1,0,0,0,0,0,0,0,0,0,0;
+ideal ee=J0,J1,K0;
+ideal f0,f1,f2,f3;int ii;int jj;int oo;
+for(ii=1;ii<=3;ii++){
+ poly h=ee[ii];int sh=deg(h,wy);int ht=deg(h,rw);
+ if((ii==1 and (sh!=2 or ht!=5)) or (ii==2 and (sh!=3 or ht!=6)) or (ii==3 and (sh!=2 or ht!=6))){ERROR("series weights");}
+
+ h=simp0(h*y^sh);poly tf;int hh=ht+sh;
+ for(oo=0;oo<=3;oo++){
+   tf=0;for(jj=1;jj<=size(h);jj++){if(deg(h[jj],rw)==hh-oo){tf=tf+h[jj];}}
+   if(oo==0){f0[ii]=tf;} if(oo==1){f1[ii]=tf;} if(oo==2){f2[ii]=tf;} if(oo==3){f3[ii]=tf;}
+ }
+ kill h,sh,ht,tf,hh;
+}
+
+ring series=(0,C,A,B,H,a,b,d0,h0,h1,h2,h3),(j,k,I,t0,v0,w0,E0,E1,E2,E3,E4,E5,E6,U,U1,U2,U3,U4),dp;
+ideal tr=t0^7,I^2+1,v0*w0-1;tr=std(tr);
+proc ri(poly f){return(reduce(f,tr));}
+map sc=kr,v0,w0,1,j,0,k,0,0,E0,E1,E2,E3,E4,E5,E6;
+ideal F0=sc(f0);ideal F1=sc(f1);ideal F2=sc(f2);ideal F3=sc(f3);ideal Fs;
+for(ii=1;ii<=3;ii++){Fs[ii]=ri(F0[ii]+F1[ii]*t0^2+F2[ii]*t0^4+F3[ii]*t0^6);}
+proc baseD(poly f){int jj;poly o=-2*E0*(v0*diff(f,v0)-w0*diff(f,w0));
+ for(jj=7;jj<=12;jj++){o=o+var(jj+1)*diff(f,var(jj));}
+ for(jj=14;jj<=17;jj++){o=o+var(jj+1)*diff(f,var(jj));}return(ri(o));
+}
+proc toK(poly jb){return(ri((t0*diff(jb,t0)/2-jb)*(1+2*v0*jb*t0^2+(1-v0^2)*t0^4)+t0^2*baseD(jb)));}
+proc coeff0(poly f,int n0){int jj;for(jj=1;jj<=n0;jj++){f=diff(f,t0)/jj;}return(subst(f,t0,0));}
+proc evaltr(poly f,poly jb,poly kb){poly o=0;int jj;intvec le;for(jj=1;jj<=size(f);jj++){le=leadexp(f[jj]);
+ poly h=subst(subst(f[jj],j,1),k,1);
+ int m;for(m=1;m<=le[1];m++){h=ri(h*jb);} for(m=1;m<=le[2];m++){h=ri(h*kb);}o=o+h;kill h,m;
+ }return(ri(o));}
+
+// Linear correction in t0^d, with t0=sigma^(-1/2).
+proc atseed(poly f){return(ri(subst(subst(f,j,I),k,-I)));}
+if(atseed(F0[1])!=0 or atseed(diff(F0[1],j))!=-180*C^2*v0 or atseed(diff(F0[1],k))!=-36*C^2*v0){ERROR("indicial coefficient");}
+poly jb=I;poly kb=-I;poly co;int dgr;poly am;
+for(dgr=1;dgr<=4;dgr++){
+ kb=toK(jb);co=coeff0(evaltr(Fs[1],jb,kb),dgr);
+ am=ri(co*w0/(C^2*(144+18*dgr)));jb=jb+am*t0^dgr;
+ kb=toK(jb);
+ if(coeff0(evaltr(Fs[1],jb,kb),dgr)!=0){ERROR("first equation on series");}
+}
+if(ri(coeff0(evaltr(Fs[2],jb,kb),4)-C*(42*B*I*v0-8*A+43)/3)!=0){ERROR("order two obstruction in J prime");}
+if(ri(coeff0(evaltr(Fs[3],jb,kb),4)+C*v0*(24*B*I*v0-29*A+364)/6)!=0){ERROR("order two obstruction in K");}
+print("Curvature differential-field identities checked.");

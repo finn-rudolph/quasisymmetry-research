@@ -1,0 +1,8 @@
+execute(read("axis_equations.sing"));
+intvec lw=0,0,0,0,0,1,2,3,4,5,6,7,0,0,0,0,0,0,0,0,0,0,0;
+intvec vw=0,0,1,-1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+intvec aw=lw+vw;
+proc topf(poly f,intvec wt){int hi=deg(f,wt);poly o=0;int j;for(j=1;j<=size(f);j++){if(deg(f[j],wt)==hi){o=o+f[j];}}return(o);}
+poly front=topf(ode,lw);
+if(deg(ode,aw)!=5 or deg(ode,lw)!=4 or deg(front,vw)!=1 or topf(front,vw)!=16*C*v*(-2*l^2*l1+l1^2+l*l2)){ERROR("speed weights");}
+print("Torsion field large-speed face checked.");
