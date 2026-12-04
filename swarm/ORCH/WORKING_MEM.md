@@ -37,6 +37,9 @@ request, S4 by hand, X72's write-up, P6's map.
   (the user). M139 had finished (12:42): its resume was stopped 12:54, collected, referee running (cores 0-3, 3 GB).
   X80 resumed 12:54 until 13:54 after its final turn. X81 PAUSED 12:46 for HSH1/HSH2: when they answer, resume it
   with 1 h (CODEX_HOURS=1; move result.md to result_2.md first).
+- **M141 brief writer running** (Opus, cores 8-11, 2 GB; since 13:1x): the stellarator-symmetric pressure census at
+  small primes (13-31), all constants, levels 4-6, known families as positive controls (M133's proposal). Agreed
+  with the user (4 Dec): in the repository, cluster, Opus xhigh, cores 8-11, 3 GB, 4 h, no extra angle.
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
   cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
 - **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
@@ -69,7 +72,7 @@ slices carry one twist flag.
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M141, X82. Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists:
+- Next free IDs: M142, X82. Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists:
   move it to result_N.md first); independent: `independent_lane.sh`.
 - `statements/KNOWN_THEOREMS.md`: attach to bare-question independent briefs.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint;

@@ -25,8 +25,6 @@ Lane candidates: proposals from referees, lanes or other agents, at most 10, eac
   level 4); repository, Opus, cluster [`swarm/M136/REVIEW.md`, Next steps 2]
 - M136's follow-ups: (a) exact certificates over Q for strata 3 and 4 of (R5_sigma) (a Q(i) generator, or a hand
   proof for S4); (b) the same stratification for non-symmetric (R5); repository, Opus [`swarm/M136/REVIEW.md`, 3, 5]
-- The symmetric pressure census at level 4 with a level-5 filter, the W conditions inside the enumeration (p^6 per
-  chart); repository, Opus, cluster [`swarm/M134/REVIEW.md`; `swarm/M136/REVIEW.md`, Next steps 4]
 - X77's follow-up (1): the torus-area condition with pressure, in the flux-torus frame, 1-2 analyst-days, no
   cluster, Fable or Astra [`swarm/X77/REVIEW.md`]
 - (R5): locate the exceptional constants, e.g. a symbolic line of profiles on the cluster; with an r = 2 dominance
@@ -40,7 +38,7 @@ Lane candidates: proposals from referees, lanes or other agents, at most 10, eac
 
 ## Lanes
 
-Next free IDs: M141 (Claude), X82 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M142 (Claude), X82 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
