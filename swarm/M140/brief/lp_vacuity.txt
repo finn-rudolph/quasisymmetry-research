@@ -1,0 +1,26 @@
+exact: (B v) on the odd coordinates (p, c, n, J) = [-783/52, -35/8, -97/13, 119/104]  A_Xi = -110912365/136448
+exact first-order coefficient of t^2 in oint z dXi_4, z odd: -(Bv)_z A_Xi pi/sigma = [np.float64(-27189.804495254073), np.float64(-7899.975124738571), np.float64(-13473.364168784903), np.float64(2066.1473403162418)]
+N = 20  M = 8  first-order amplitude t = 0.017657045840407472
+it 0: |res| 2.011e-01 -> 1.038e-02
+it 1: |res| 1.038e-02 -> 1.237e-03
+it 2: |res| 1.237e-03 -> 1.750e-07
+it 3: |res| 1.750e-07 -> 2.173e-13
+final residual 2.1732848542360756e-13  half period H = 2.2074004602783535  constants {'hF': -0.75, 'hFF': np.float64(-8.23338323182597), 'hFFF': 0.0, 'omF': 0.0, 'omG': 0.0, 'lFF': np.float64(3.541167256518032), 'lFG': 0.0, 'lGG': np.float64(-9.768288560775595)}
+segment 0: end mismatch 6.58e-12
+segment 1: end mismatch 1.01e-12
+segment 2: end mismatch 1.91e-13
+segment 3: end mismatch 3.28e-14
+segment 4: end mismatch 5.07e-14
+segment 5: end mismatch 3.05e-13
+segment 6: end mismatch 9.30e-14
+last segment: odd coordinates at s = H: [ 5.33427469e-15  8.30585600e-15  1.09435030e-14 -8.85654397e-14]
+k on the orbit: [0.895617, 1.000000]; Xi_4: [59.982579, 81.849362]
+oint (X Xi_4)^2 ds = 5.683115e+02   oint (X k)^2 ds = 1.262921e-02
+degree-1 multipliers a = z on the Xi_4 row: oint z X(Xi_4) ds (odd z; zero for even z by symmetry)
+  z = p: -7.317081e+00  (by parts -7.317081e+00)
+  z = c: -2.258747e+00  (by parts -2.258747e+00)
+  z = n: -4.067078e+00  (by parts -4.067078e+00)
+  z = J: 9.508971e-01  (by parts 9.508971e-01)
+first-order prediction t^2 * coefficient, odd z (p, c, n, J): [np.float64(-8.47699981899822), np.float64(-2.462985260309189), np.float64(-4.200607828571276), np.float64(0.6441653757731726)]
+Hence a = p (or -p) on the Xi_4 row alone makes oint sum a_i X(Phi_i) < 0: the programme is feasible at degree 1 for the whole small-amplitude family; and a = -X(Xi_4) works on every orbit with Xi_4 nonconstant.
+EXIT 0
