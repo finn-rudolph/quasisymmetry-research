@@ -1,0 +1,11 @@
+swarm/X81/scratch/toric_15_40009_0_0_0_0_0_0_0_e4_w4.in: sha256 9a13797e0e68542f8e9f3ded1bdfb0109f2920476db7854f400e3d6d049981c9
+unknowns (weight as written) b2:1 s1:1 v1:1 c:1 E:1; parameters ['ell', 'g', 'b1', 'v0']; guards zg0 (row 17, weight 4); median unknown weight 1; lambda* = 4 (K = 4)
+settings: -g 1, -l 44, -m none, 3 threads, timeout 24 s, cap 1.45 GB, slack 3 (min 8 s); guard weights 1,4 at scale 1
+L0 (ell, g, b1, v0) = (1281 + 12968 t, 14918 + 25627 t, 21669 + 442 t, 8200 + 1096 t): 18 equations, 7 variables
+  L0  k=1  g=1   UNIT       wall    11.0  cpu     26.1    0.59 GB  deg 16  zero 9675    rounds 76     largest 80414 x 90744 (deg 16)
+  L0  k=1  g=4   UNIT       wall     7.4  cpu     17.9    0.39 GB  deg 16  zero 12845   rounds 103    largest 32600 x 41484 (deg 16)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1         26.1   largest 80414 x 90744
+  k=1  g=4         17.9   largest 32600 x 41484
+VERDICT: WEIGHTED g = 4: 1.45x less CPU than g = 1
+(a line gives the sign, not the size: K70; 20 s in all; files in swarm/X81/scratch/univ_cal4)

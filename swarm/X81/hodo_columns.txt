@@ -1,0 +1,13 @@
+flux degree 9 residuals [(3, 924, 20, -1)] seconds 0.59
+flux degree 10 residuals [(3, 1691, 23, -1)] seconds 1.47
+row 9 3
+coefficient (0, 1) terms 61
+coefficient (1, 0) terms 97
+coefficient (1, 1) (2/3, [(ell, 1)])
+coefficient (2, 0) (-1/3, [(ell, 1), (7*ell + 71, 1)])
+row 10 3
+coefficient (0, 1) terms 145
+coefficient (0, 2) (2/9, [(g, 1), (ell, 2)])
+coefficient (1, 0) terms 212
+coefficient (1, 1) (1/9, [(ell, 1), (5*b1 + 86*ell^2*g - 605*ell*g - 12*g - 1, 1)])
+coefficient (2, 0) (-1/18, [(ell, 1), (35*b1*ell - 349*b1 + 651*ell^3*g - 7343*ell^2*g - 11338*ell*g + 761*ell + 6592*g + 1649, 1)])

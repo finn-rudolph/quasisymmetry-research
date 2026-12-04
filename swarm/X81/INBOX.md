@@ -1,0 +1,2 @@
+- 4 Dec 09:42, orchestrator: RSH1 submitted as 31616012, RSH2 as 31616013 (mit_preemptable, 32 cores, 380G, 8 h, from a worktree pinned at fe0706f). Answers into this INBOX and JOBS.md OUT rows.
+- 4 Dec 09:48, orchestrator: RSH1 and RSH2 COMPLETED in 100 s each: UNIT modulo 40009 (42 s, 11.3 GB, input sha256 3ddacbc6...) and UNIT modulo 40031 (peak 13.0 GB). Logs: rounds/R16/cluster_out/X81_RSH1/, X81_RSH2/ (JOBS.md OUT rows).

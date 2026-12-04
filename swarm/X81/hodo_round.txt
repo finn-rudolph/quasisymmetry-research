@@ -1,0 +1,7 @@
+flux degree 9 residuals [(3, 220, 6, 0)] seconds 0.13
+flux degree 10 residuals [(3, 374, 7, 0)] seconds 0.3
+flux degree 11 residuals [(3, 619, 8, 0), (4, 594, 8, 0)] seconds 0.66
+flux degree 12 residuals [(3, 1011, 9, 0), (4, 942, 9, 0)] seconds 1.38
+flux degree 13 residuals [(3, 1549, 10, 0), (4, 1463, 10, 0), (5, 1396, 10, 0)] seconds 2.88
+flux degree 14 residuals [(3, 2333, 11, 0), (4, 2266, 11, 0), (5, 2095, 11, 0)] seconds 5.53
+PASS rows 12

@@ -1,0 +1,18 @@
+flux degree 9 residuals [(3, 924, 20, -1)] seconds 0.5
+flux degree 10 residuals [(3, 1691, 23, -1)] seconds 1.37
+flux degree 11 residuals [(3, 2980, 26, -1), (4, 2814, 26, -2)] seconds 3.33
+flux degree 12 residuals [(3, 5027, 29, -1), (4, 4743, 29, -2)] seconds 7.51
+flux degree 13 residuals [(3, 8150, 32, -1), (4, 7837, 32, -2), (5, 7361, 32, -3)] seconds 16.63
+optimal total degree 30
+powers [0, 2, 0, 3, 5, 6, -1]
+shape 9 3 terms 924 degree 20 -> 18 removed ell power -5
+shape 10 3 terms 1691 degree 23 -> 21 removed ell power -6
+shape 11 3 terms 2980 degree 26 -> 24 removed ell power -7
+shape 11 4 terms 2814 degree 26 -> 23 removed ell power -7
+shape 12 3 terms 5027 degree 29 -> 27 removed ell power -8
+shape 12 4 terms 4743 degree 29 -> 26 removed ell power -8
+shape 13 3 terms 8150 degree 32 -> 30 removed ell power -9
+shape 13 4 terms 7837 degree 32 -> 29 removed ell power -9
+shape 13 5 terms 7361 degree 32 -> 28 removed ell power -9
+toric_13_40009_0_2_0_3_5_6_-1_w4.in sha256 cb9fc9aa099a1954723cf51aa6e589e66a7330d32a14fd7e2f26c8c5472a4c26
+PASS

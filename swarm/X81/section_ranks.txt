@@ -1,0 +1,12 @@
+weighted cutoff 13 matrix 75 66 rank at ell=2 66
+weighted cutoff 14 matrix 108 81 rank at ell=2 81
+weighted cutoff 15 matrix 142 93 rank at ell=2 93
+weighted cutoff 16 matrix 191 111 rank at ell=2 111
+weighted cutoff 17 matrix 240 126 rank at ell=2 126
+weighted cutoff 18 matrix 308 148 rank at ell=2 148
+weighted cutoff 19 matrix 376 166 rank at ell=2 166
+weighted cutoff 20 matrix 465 192 rank at ell=2 192
+weighted cutoff 21 matrix 555 214 rank at ell=2 214
+weighted cutoff 22 matrix 669 244 rank at ell=2 244
+weighted cutoff 23 matrix 783 270 rank at ell=2 270
+PASS

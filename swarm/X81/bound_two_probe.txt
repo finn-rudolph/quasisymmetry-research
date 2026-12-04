@@ -1,0 +1,2 @@
+variables ('y', 'u', 'v', 'ell') supports [33, 51, 83, 107, 113, 142, 164, 202, 240]
+UNFINISHED timeout after 30 s (killed) 

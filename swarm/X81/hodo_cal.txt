@@ -1,0 +1,12 @@
+swarm/X81/scratch/toric_15_40009_0_0_0_0_0_0_0_e4_w4.in: sha256 9a13797e0e68542f8e9f3ded1bdfb0109f2920476db7854f400e3d6d049981c9
+unknowns (weight as written) v0:1 b2:1 s1:1 v1:1 c:1 E:1; parameters ['ell', 'g', 'b1']; guards zg0 (row 17, weight 4); median unknown weight 1; lambda* = 4 (K = 4)
+settings: -g 1, -l 44, -m none, 3 threads, timeout 20 s, cap 1.45 GB, slack 3 (min 8 s); guard weights 1,4 at scale 1
+L0 (ell, g, b1) = (1281 + 12968 t, 14918 + 25627 t, 21669 + 442 t): 18 equations, 8 variables
+  L0  k=1  g=1   unfinished wall    20.1  cpu     53.8    0.98 GB  deg 14  zero 6854    rounds 51     largest 46808 x 107283 (deg 14)  [timeout after 20 s (killed); limit 20 s]
+  L0  k=1  g=4   unfinished wall    20.1  cpu     50.3    0.94 GB  deg 14  zero 5402    rounds 74     largest 24889 x 56986 (deg 13)  [timeout after 20 s (killed); limit 20 s]
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1            -   largest 46808 x 107283
+  k=1  g=4            -   largest 24889 x 56986
+VERDICT: BOTH: undecided, neither g = 1 nor g = 4 finished on the line; send both forms, or run the check on the cluster (--print-cluster)
+(a line gives the sign, not the size: K70; 42 s in all; files in swarm/X81/scratch/univ_cal)
+NO ANSWER: on some line no variant finished (unfinished runs are not rankings: more memory or time, or the cluster)
