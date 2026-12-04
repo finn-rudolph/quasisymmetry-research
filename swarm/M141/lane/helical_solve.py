@@ -75,9 +75,4 @@ Path(HERE / 'runs' / 'helical_p_residuals.json').write_text(json.dumps({'b': {st
                                                                        'residuals': [str(sp.numer(r)) for r in res]}))
 print('residual 6 (full):', res[-1])
 print('det of the chosen lam-minor:', sp.factor(A4.det()))
-for i in range(len(rows)):
-    if i in idx:
-        continue
-    M5 = M.extract(list(idx) + [i], [0, 1, 2, 3, 4])
-    d5 = sp.factor(M5.det(method='berkowitz'))
-    print('5x5 augmented minor with row %d: factors' % i, [f for f, e in sp.factor_list(d5)[1]][:8], flush=True)
+# the bordered 5 x 5 minors (the residuals as polynomials) are computed exactly in helical_exact.py

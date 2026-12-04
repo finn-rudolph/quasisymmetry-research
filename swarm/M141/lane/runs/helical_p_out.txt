@@ -1,0 +1,5 @@
+KPP on the helix with C(k0, T0, nu): 0
+T2: degree 2 in x; 3 coefficient equations
+C3: degree 4 in x; 5 coefficient equations
+Xh: degree 6 in x; 7 coefficient equations
+saved runs/helical_p_eqs.json (C kept as a symbol: C = nu^2 - nu^2/k0^4 + 2 T0 nu/k0^2)

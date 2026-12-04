@@ -14,6 +14,7 @@ Usage: census.py --p 7 [--K 24] [--slice i --nslices n] [--bchunk 49] [--out fil
 """
 import argparse
 import json
+import os
 import pickle
 import resource
 import sys
@@ -444,5 +445,7 @@ for m in range(L0 + 2, args.K + 3, 2):
 print('non-Killing alive after N_k:', OUT['alive_after'])
 print('non-Killing survivors of all orders <= %d: %d' % (args.K, len(surv)))
 if args.out:
-    Path(args.out).write_text(json.dumps(OUT, indent=1))
+    tmp = Path(args.out + '.tmp')                      # atomic: a killed (preempted) slice leaves no partial JSON
+    tmp.write_text(json.dumps(OUT, indent=1))
+    os.replace(tmp, args.out)
 print('total %.1fs, max RSS %.0f MB' % (time.time() - t0, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024))

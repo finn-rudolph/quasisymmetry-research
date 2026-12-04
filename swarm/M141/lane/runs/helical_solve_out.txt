@@ -1,0 +1,13 @@
+nonzero coefficient equations: T2 2, C3 3, Xh 4
+  T2 eq: -4*I2**2*k0**4 + 8*I2*k0**2*nu + 4*T0**2*k0**4 - 16*T0*k0**2*nu - 2*b02*k0**6 + 4*b20*k0**6 + k0**6*pp + 2*k0**6 - 14*k0**4*nu**2 + 4*nu**2
+  T2 eq: (-4*I2**2*T0*k0**6*nu + 2*I2**2*k0**8*nu**2 + 8*I2*T0**2*k0**6*nu - 4*I2*k0**8*nu + 12*T0**3*k0**6*nu - 2*T0**2*k0**8*nu**2 - 48*T0**2*k0**4*nu**2 + 8*T0*b02*k0**8*nu - 16*T0*b20*k0**8*nu - 4*T0*k0**8*nu*pp + 8*T0*k0**8*nu - 36*T0*k0**6*nu**3 + 36*T0*k0**2*nu**3 + 4*b02*k0**10*nu**2 - 2*b02*k0**6*nu**2 - 2*b20*k0**10*nu**2 + 4*b20*k0**6*nu**2 + k0**10*nu**2*pp - k0**10*nu**2 - 8*k0**8*nu**4 + 2*k0**8*pp + k0**6*nu**2*pp + 16*k0**4*nu**4 - 8*nu**4)/k0**4
+T2 -> b20, b02: [{b02: (40*I2**2*T0*k0**6*nu - 8*I2**2*k0**4*nu**2 - 16*I2*T0**2*k0**6*nu - 64*I2*T0*k0**4*nu**2 + 8*I2*k0**8*nu - 8*I2*k0**6*nu**3 + 16*I2*k0**2*nu**3 - 56*T0**3*k0**6*nu + 232*T0**2*k0**4*nu**2 - 32*T0*k0**8*nu + 200*T0*k0**6*nu**3 - 136*T0*k0**2*nu**3 - 3*k0**10*nu**2*pp + 30*k0**8*nu**4 - 4*k0**8*pp + 4*k0**6*nu**2 - 64*k0**4*nu**4 + 24*nu**4)/(6*k0**10*nu**2), b20: (20*I2**2*T0*k0**6*nu + 6*I2**2*k0**8*nu**2 - 4*I2**2*k0**4*nu**2 - 8*I2*T0**2*k0**6*nu - 32*I2*T0*k0**4*nu**2 + 4*I2*k0**8*nu - 16*I2*k0**6*nu**3 + 8*I2*k0**2*nu**3 - 28*T0**3*k0**6*nu - 6*T0**2*k0**8*nu**2 + 116*T0**2*k0**4*nu**2 - 16*T0*k0**8*nu + 124*T0*k0**6*nu**3 - 68*T0*k0**2*nu**3 - 3*k0**10*nu**2*pp - 3*k0**10*nu**2 + 36*k0**8*nu**4 - 2*k0**8*pp + 2*k0**6*nu**2 - 38*k0**4*nu**4 + 12*nu**4)/(6*k0**10*nu**2)}]
+lam-system: 7 equations, 4 unknowns
+rank of the lam-matrix at a random point: 4
+rank of the augmented matrix at a random point: 5
+independent lam-rows: (1, 2, 4, 5)
+residual 0: numerator factors: [(T0, 2), (nu, 2), (k0, 8), (13*I2*k0**2 - 14*T0*k0**2 - 37*nu, 1)]
+residual 3: numerator factors: [(T0, 2), (nu, 4), (k0, 12), (-36*I2**2*k0**4 - 30*I2*T0*k0**4 + 171*I2*k0**2*nu + 78*T0**2*k0**4 + 52*T0*k0**2*nu + 7*k0**6 - 25*k0**4*nu**2 - 227*nu**2, 1)]
+residual 6: numerator factors: []
+residual 6 (full): nan
+det of the chosen lam-minor: -20639121408*T0**8*k0**94*nu**18

@@ -1,4 +1,4 @@
-STATUS 14:17 | now: waiting for C13 (sub 14:01), C11, C17; p = 7 census resumed (18/49) | since last: NEW: a 3-dim family of non-Killing stellarator-symmetric helical-axis germs with pressure (levels <= 4), exact equations R0 = R3 = 0; its vacuum slice is exactly P* (discriminant 9604 D, D = 71*593*1015356247); all tested members fail level 5 (CLAIM). p = 11 sub-slice: random model holds, 2 survivors = helical family | next: C13 read-out; exact closure of the third residual; result.md
+STATUS 16:05 | now: C13b, C17b, C11b being requested (census.sh fixed); helical level 5 by msolve next | since last: census.sh bug (slice names single-quoted in sh -c: all slices overwrote one file) fixed and tested (p = 7, k0 = 3: 7 files, stray file ignored, rerun skips, helical completeness 84/84); census.py writes atomically; merge reads only slice files, tags the helical family exactly, lists the other survivors. Failed runs still informative: last slice p = 13: 46 helical + 40 X31 + 8 other; p = 17: 16 + 16 + 0; p = 11: 54 + 42 + 39 other. Helical family: third residual exact (flint), level 5 fails also with e31, e13 free; p = 7 full census done (49/49) | next: resubmit; p = 7 merge; msolve level 5 on the helical family; level 5 on the p = 13 others when C13b returns
 
 # M141 notes
 
@@ -46,10 +46,10 @@ STATUS 14:17 | now: waiting for C13 (sub 14:01), C11, C17; p = 7 census resumed 
   lam; the three residuals are
     R0 = 13 I2 k0^2 - 14 T0 k0^2 - 37 nu,
     R3 = -36 I2^2 k0^4 - 30 I2 T0 k0^4 + 171 I2 k0^2 nu + 78 T0^2 k0^4 + 52 T0 k0^2 nu + 7 k0^6 - 25 k0^4 nu^2 - 227 nu^2,
-    and a third one, which vanishes on {R0 = R3 = 0} at 6 random points mod 1e9+7 (`lane/helical_check.py`; its exact
-    symbolic form ran out of 1 GB).
-  So: a 3-dimensional family, parameters (k0, nu, pp), T0 from a quadratic, pp free. [exact for R0, R3; the third
-  residual CLAIM]. Every member is an exact integral curve with Xi-hat = 0 identically (as M132 Thm A: the ansatz is
+    and a third one (the 5 x 5 augmented minor with row 6, 12 terms), which is divisible by R3 after substituting I2
+    from R0: exact over Q (`lane/helical_exact.py`, python-flint; also at 6 random points mod 1e9+7,
+    `lane/helical_check.py`).
+  So: a 3-dimensional family, parameters (k0, nu, pp), T0 from a quadratic, pp free. [exact] Every member is an exact integral curve with Xi-hat = 0 identically (as M132 Thm A: the ansatz is
   an orbit), checked by the Hurwitz code at 4 random points mod 10007 to order 24 (`lane/orbit_check.py`).
 - Vacuum slice I2 = pp = I4 = 0 (`lane/helical_vacuum.py`): T0 = -37 nu/(14 k0^2), so the torsion is
   tau = -(51/14) nu/k0^2 (P*: (51/14) gam), and k0^2 = a solves 172872 a^4 - 638661002 a^2 - 3873886095 = 0, whose
@@ -62,3 +62,32 @@ STATUS 14:17 | now: waiting for C13 (sub 14:01), C11, C17; p = 7 census resumed 
   members (k0 = 5, 6 = -5), Jacobian rank 9 (tangent dim 3 = the family's dimension). So at p = 11 no artefact shows in
   this sub-slice; the saturation bound at p = 11 is not reached here.
 - p = 7 sample of 18 survivors (all classes): all fail level 5; EngineP level-4 control passes at all.
+
+## 16:05 (after the outage; time limit 18:45)
+- Helical family closed exactly: the third residual (bordered 5 x 5 minor with row 6, 12 terms) is divisible by R3
+  after I2 from R0 (`lane/helical_exact.py`, flint; `runs/helical_exact_out.txt`). [exact]
+- Independent derivation: EngineHel (`lane/engine_hel.py`, M23's EngineP on kappa, T constant, P = x with
+  x' = x^2 + C) gives level-<=4 equations that vanish at the helical points (0 of 9 nonzero) and not at I2 + 1
+  (9 of 9). Level 5 there: 15 equations in (e40, e22, e04, j4, pp2), rank 4, augmented 5: FAIL at 4 of 4 points; with
+  e31, e13 free (19 equations, 7 unknowns) rank 6, augmented 7: FAIL. So the symmetry assumption e31 = e13 = 0 does
+  not matter here. (`lane/helical_level5.py ... --no-msolve [--free-e31-e13]`) [CLAIM, exact mod 10007 at points]
+- `lane/helical_enum.py p`: all F_p points of the family (p >= 5): 168 (p = 7, all non-Killing; k0 in {3, 4}),
+  880 (p = 11; 792 non-Killing), 1456 (p = 13; 8 values of k0). Hurwitz check of samples (42 at p = 7, 41 at p = 13):
+  all orbits with Xi-hat jets zero to order 30, kappa and T constant. The p = 11 sub-slice survivors are exactly
+  2 of these points.
+- p = 7 census: all 49 slices done (scratch/p7).
+- Cluster C13, C17, C11 FAILED (exit 3): census.sh's slice names were single-quoted inside the sh -c string, so every
+  slice overwrote 'k$0_s$1.json'. The computations ran; only the last slice's JSON survived. Their merges:
+  - C13 (65 min on 32 cores for all 48 slices): last slice 1.7e8 grid points; non-Killing alive N8 1,026,541,
+    N10 79,639, N12 6,421, N14 599, N16 131, N18 96, N20..N40 94; survivors 46 helical shape, 40 X31, 8 OTHER
+    (kappa-var T-var, not X31). Killing control True.
+  - C17 (90 min on 32 cores, 256 slices): last slice 3.9e8 grid points; N14 292, N16 48, N18 34, N20..N40 32;
+    survivors 16 helical shape, 16 X31, nothing else.
+  - C11 (26 min): last slice 8.9e7; N20..N40 135: 54 helical shape, 42 X31, 39 OTHER (characteristic-11 artefacts
+    expected).
+  The 8 OTHER at p = 13 are the open question: artefacts at the borderline prime, or new. Their coordinates were lost
+  (overwritten); C13b will list them (merge prints OTHER lines, writes merged_other.json).
+- Fix: variables exported, sh -c body single-quoted; census.py writes JSON atomically; merge.py reads only
+  k<k0>_s<n>.json / s<n>.json, tags exact helical points (census.sh runs helical_enum.py first), lists OTHER.
+  Test `lane/test_census_sh.py` (p = 7, k0 = 3, NB = 7, 2 processes): exit 0, files k3_s0..6, stray file ignored,
+  rerun skips, Killing 100,842 = 100,842, helical 84 of 84 found, X31 34.

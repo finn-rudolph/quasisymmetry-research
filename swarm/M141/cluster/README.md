@@ -21,6 +21,17 @@ independent conditions, so p = 7 (and probably 11) leave a positive-dimensional 
 the first prime that can decide, p = 17 the first with margin. The p = 7 census (workstation) shows 5-dimensional
 artefacts (about 200 non-Killing survivors of all orders <= 30 per (b20, b02) slice).
 
+## Resubmission (4 Dec 15:5x): C13b, C17b, C11b
+
+The first runs (C13, C17, C11) failed with exit 3: in `census.sh` the slice file names were single-quoted inside the
+`sh -c` string, so `$0`/`$1` never expanded and every slice overwrote one file `k$0_s$1.json`. Fixed (variables
+exported, the `sh -c` body single-quoted and its names double-quoted); also `census.py` now writes its JSON
+atomically (a preempted slice leaves no partial file) and `merge.py` reads only slice files `k<k0>_s<n>.json`.
+Workstation test (`lane/test_census_sh.py`: p = 7, k0 = 3, 7 B-ranges, 2 processes, a stray `k$0_s$1.json`
+planted): files `k3_s0.json` ... `k3_s6.json` and logs written, the stray file ignored by the merge, the rerun skips
+finished slices, exit 0; Killing control 100,842 = 100,842. New output directories (`C13b`, `C17b`, `C11b`), so that
+the old literal file cannot enter a merge. Commands, resources and expected answers as below.
+
 ## C13: p = 13 (primary)
 
 Smoke test on the workstation: p = 7, 11 of 49 slices and one k0-slice (`--k0 3`): the Killing control exact in every
@@ -29,7 +40,7 @@ Cost (measured at p = 7, 11): stage 1 about 2.5e5 grid points/s/core, Hurwitz ab
 8.4e9, 48 slices (12 k0 x 4 B-ranges) of about 25 min each; about 1.5 GB per process.
 
 ```bash
-mkdir -p ../out/M141/C13 && sbatch -p mit_preemptable -c 32 --mem=96G -t 06:00:00 -J M141c13 -o ../out/M141/C13/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 13 4 ../out/M141/C13 32 40'
+mkdir -p ../out/M141/C13b && sbatch -p mit_preemptable -c 32 --mem=96G -t 06:00:00 -J M141c13 -o ../out/M141/C13b/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 13 4 ../out/M141/C13b 32 40'
 ```
 
 ## C17: p = 17 (primary, larger)
@@ -38,13 +49,13 @@ Grid 9.9e10: 256 slices (16 k0 x 16 B-ranges) of about 45 min each, about 2.5 GB
 cores.
 
 ```bash
-mkdir -p ../out/M141/C17 && sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M141c17 -o ../out/M141/C17/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 17 16 ../out/M141/C17 32 40'
+mkdir -p ../out/M141/C17b && sbatch -p mit_preemptable -c 32 --mem=128G -t 12:00:00 -J M141c17 -o ../out/M141/C17b/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 17 16 ../out/M141/C17b 32 40'
 ```
 
 ## C11: p = 11 (secondary; documents the characteristic-p artefact at the prime below the threshold)
 
 ```bash
-mkdir -p ../out/M141/C11 && sbatch -p mit_preemptable -c 32 --mem=64G -t 04:00:00 -J M141c11 -o ../out/M141/C11/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 11 2 ../out/M141/C11 32 40'
+mkdir -p ../out/M141/C11b && sbatch -p mit_preemptable -c 32 --mem=64G -t 04:00:00 -J M141c11 -o ../out/M141/C11b/slurm.out swarm/ORCH/cluster/shell_job.sbatch M141 'bash swarm/M141/cluster/census.sh 11 2 ../out/M141/C11b 32 40'
 ```
 
 **Read-out.** The last lines of `slurm.out` (the merge) and `merged.json`; return `merged.json`, `slurm.out` and the
