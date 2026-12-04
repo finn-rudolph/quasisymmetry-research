@@ -4,3 +4,7 @@ Re D4M(AAA)  sign changes along branches 0, min |scaled| 1.37e-02, median 2.24e-
 Im D4M(AAA)  sign changes along branches 0, min |scaled| 1.57e-03, median 2.54e-03
 D4L          sign changes along branches 0, min |scaled| 2.74e-03, median 4.05e-03
 min over branch points of max_j |scaled F4_j|: 1.930e-02
+least squares J = 4 from 20 branch points: converged 0; scaled residual norms: min 3.808e-05 median 1.227e-02
+[3.81e-05 1.84e-03 3.56e-03 4.20e-03 6.67e-03 7.20e-03 8.80e-03 8.97e-03
+ 9.27e-03 1.03e-02 1.43e-02 1.44e-02 2.91e-02 3.43e-02 4.06e-02 4.44e-02
+ 5.16e-02 5.49e-02 5.80e-02 7.27e-02]

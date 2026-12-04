@@ -1,4 +1,4 @@
-STATUS 10:02 | now: symmetric Z_4 points (2 x 200 starts), more generic Z_3 points, generic Z_4 least squares; complex search for excess components of Z'_J queued | since last: 40-digit refinement confirms both Z_3 points (residual 1e-27); traced branches keep the sign of D^2 k; symmetric Z_4 has a real point (D^2 k > 0); dimension reformulation (below) | next: complex Z'_4, Z'_5 search, result.md
+STATUS 10:27 | now: complex Newton probe for excess components of Z'_4, Z'_5 (exceptional constants), generic real Z_4 least squares (backtracking), symmetric Z_4 sampling | since last: symmetric Z_4 point refined to 1e-25 (D^2 k = +4.5426, order-5 equation 1.4e-3 scaled: not in Z_5); a traced generic Z_3 arc runs into the symmetric stratum | next: result.md
 # M140 notes
 
 ## Engine (09:00)
@@ -59,3 +59,13 @@ symmetric stratum. Dk-free sibling: S in Z'_J = {D Phi = ... = D^J Phi = 0}, so 
 would give (T) at all constants; Z'_J has expected dim 14 - 4J (-2 at J = 4), margin 3.
 Both are eliminations in 14 unknowns (not started, per the brief). A numerical probe is cheap: Newton for points of
 Z'_4, Z'_5 over C from random starts; a convergent point would sit on an excess component (exceptional constants).
+
+## 10:25
+- Symmetric Z_4 point refined (`lane/refine_sym_mp.py`, `lane/runs/zsym_seed2_mp.json`): scaled residual 1.6e-25,
+  D^2 k = +4.54264919852295, hF = -0.0867220349861, |Da| = 0.1996; 8 x 8 scaled Jacobian singular values 2.3 .. 7.2e-4
+  (isolated regular point); the order-5 equation Im D^5 M(A,A,A), scaled by its gradient: 1.35e-3 (not a Z_5 point).
+- Ends of the traced Z_3 arcs (`lane/runs/zj_seed1_trace*.json`): three of four run to large constants
+  (l_FF, l_GG ~ 40); the fourth (from the D^2 k > 0 point) enters the symmetric stratum Z_3^sigma (an excess
+  component of dim 3 there, so the 13 x 14 Jacobian drops rank and the trace is not a curve trace past that point).
+- Generic Z_4 least squares from 20 arc points (plain Gauss-Newton, 80 iterations): no zero; scaled residual floors
+  3.8e-5 (one start, possibly unconverged), then 1.8e-3 .. 7e-2. Rerun with backtracking: `lane/z4_ls.py`.
