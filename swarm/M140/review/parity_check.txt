@@ -1,0 +1,2 @@
+random symmetric points: 40; max |automatic| / max |imposed| per point: max 0.0e+00, median 0.0e+00
+imposed equations: min over points of min |F_i| / max|F|: 4.6e-10

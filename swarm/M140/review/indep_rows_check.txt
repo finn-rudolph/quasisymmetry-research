@@ -1,0 +1,47 @@
+control: random real point 0: scaled frozen rows by order: 9.3e-61 2.7e-01 3.3e-01 4.2e-01 4.7e-01 5.3e-01  (expected: s^0 ~ 0 (compatibility), s^1 not 0)
+control: random real point 1: scaled frozen rows by order: 7.5e-61 1.3e-01 2.0e-01 1.6e-01 1.3e-01 1.4e-01  (expected: s^0 ~ 0 (compatibility), s^1 not 0)
+generic Z_3 point 0 (zj_seed1_mp_J3.json): |Da| 1.8978 |Q| 0.5918  sv(A) 4.72e+01 .. 2.06e-01  J-identity 5.6e-61  (8 s)
+   Dk 6.09e-34  D2k -17.288889038014204 (imag 0.0e+00)  D3k -2.636083
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = -6.56139463+5.9e-60i, 40.63945327-2.5e-58i, 2.07322557+3.1e-58i, 6.53930504-8.7e-59i, -10.54122375-4.4e-58i, -42.32537675+8.0e-58i
+   scaled frozen rows by order s^0..s^5: 4.7e-62 3.7e-34 6.6e-34 5.4e-34 1.1e-03 2.4e-03
+   => levels <= 5 hold through order 3: YES; order 4: 1.1e-03
+generic Z_3 point 1 (zj_seed1_mp_J3.json): |Da| 3.5250 |Q| 0.6785  sv(A) 2.71e+01 .. 2.69e-01  J-identity 5.4e-60  (7 s)
+   Dk 1.89e-32  D2k +1.388060820443328 (imag 0.0e+00)  D3k -24.638108
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = 4.259456158-3.1e-58i, 78.00932362+3.2e-57i, 54.53635715-1.2e-58i, 37.49595724-6.3e-58i, -23.6326372-1.8e-58i, 870.4757572+1.1e-56i
+   scaled frozen rows by order s^0..s^5: 5.4e-62 1.7e-33 6.8e-33 5.8e-33 1.3e-04 3.7e-04
+   => levels <= 5 hold through order 3: YES; order 4: 1.3e-04
+symmetric Z_4 point 0 (sym4_all_mp.json): |Da| 0.1996 |Q| 0.2434  sv(A) 1.32e+02 .. 1.03e-01  J-identity 1.8e-60  (3 s)
+   Dk 0.00e+00  D2k +4.542649198522954 (imag 0.0e+00)  D3k +0.000000
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = 0.9439870184+0.0e+00i, 8.314170569+0.0e+00i, 0+1.5e-58i, 10.52816321+0.0e+00i, 0-2.7e-57i, 1.891459208+0.0e+00i
+   scaled frozen rows by order s^0..s^5: 1.5e-61 3.8e-32 5.3e-31 1.3e-30 4.9e-30 7.5e-04
+   => levels <= 5 hold through order 4: YES; order 5: 7.5e-04
+symmetric Z_4 point 1 (sym4_all_mp.json): |Da| 0.5160 |Q| 0.5264  sv(A) 2.60e+02 .. 1.79e-01  J-identity 1.1e-61  (4 s)
+   Dk 0.00e+00  D2k +23.973417227721953 (imag 0.0e+00)  D3k +0.000000
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = 0.8319850971+0.0e+00i, 4.960412782+0.0e+00i, 0-3.3e-59i, -5.558925244+0.0e+00i, 0-4.9e-57i, 2.456965795+0.0e+00i
+   scaled frozen rows by order s^0..s^5: 3.7e-61 1.8e-35 9.5e-35 8.1e-35 1.9e-34 1.0e-03
+   => levels <= 5 hold through order 4: YES; order 5: 1.0e-03
+symmetric Z_4 point 2 (sym4_all_mp.json): |Da| 2.9915 |Q| 0.7090  sv(A) 1.78e+01 .. 1.30e-01  J-identity 6.2e-60  (4 s)
+   Dk 0.00e+00  D2k +1.177663979066970 (imag 0.0e+00)  D3k +0.000000
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = -12.72621763+0.0e+00i, -46.18154747+0.0e+00i, 0+3.7e-57i, 5.218230078+0.0e+00i, 0+7.5e-58i, 38.67725053+0.0e+00i
+   scaled frozen rows by order s^0..s^5: 1.1e-61 9.3e-28 5.2e-27 1.9e-27 1.3e-26 1.6e-06
+   => levels <= 5 hold through order 4: YES; order 5: 1.6e-06
+symmetric Z_4 point 3 (sym4_all_mp.json): |Da| 2.8351 |Q| 0.6684  sv(A) 2.04e+01 .. 1.17e-01  J-identity 3.2e-60  (4 s)
+   Dk 0.00e+00  D2k -0.270574848121732 (imag 0.0e+00)  D3k +0.000000
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = -48.12016843+0.0e+00i, -205.2252699+0.0e+00i, 0-2.7e-57i, -5.88050927+0.0e+00i, 0+7.3e-58i, -18.03879948+0.0e+00i
+   scaled frozen rows by order s^0..s^5: 6.8e-62 2.3e-30 1.5e-29 1.4e-29 1.2e-28 1.4e-05
+   => levels <= 5 hold through order 4: YES; order 5: 1.4e-05
+symmetric Z_4 point 4 (sym4_all_mp.json): |Da| 0.3585 |Q| 0.0875  sv(A) 4.82e+01 .. 2.91e-01  J-identity 8.9e-61  (4 s)
+   Dk 0.00e+00  D2k -2.645830871464833 (imag 0.0e+00)  D3k +0.000000
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = -4.527515678+0.0e+00i, 11.07555213+0.0e+00i, 0-1.6e-58i, -2.721576461+0.0e+00i, 0+1.4e-57i, -2.575723415+0.0e+00i
+   scaled frozen rows by order s^0..s^5: 3.5e-61 7.1e-30 1.5e-28 3.9e-28 6.5e-28 1.4e-03
+   => levels <= 5 hold through order 4: YES; order 5: 1.4e-03
+symmetric Z_4 point 0 (sym4_new_mp.json): |Da| 0.1126 |Q| 0.6078  sv(A) 1.91e+02 .. 5.20e-02  J-identity 1.9e-59  (4 s)
+   Dk 0.00e+00  D2k +2.133885790153264 (imag 0.0e+00)  D3k +0.000000
+   c* = (hFFF, mFFF, mFFG, mFGG, mGGG, hFFFF) = -2.443550452+0.0e+00i, 8.794313761+0.0e+00i, 0+1.0e-58i, 20.75100604+0.0e+00i, 0+3.6e-57i, 2.314674646+0.0e+00i
+   scaled frozen rows by order s^0..s^5: 5.0e-62 3.4e-25 2.6e-23 3.7e-23 4.5e-22 6.1e-06
+   => levels <= 5 hold through order 4: YES; order 5: 6.1e-06
+ALL AS CLAIMED
+
+real	0m48.747s
+user	0m48.489s
+sys	0m0.046s

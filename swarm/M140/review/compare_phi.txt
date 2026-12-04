@@ -1,0 +1,9 @@
+generic Z_3 point 0 (zj_seed1_mp_J3.json)     max rel. difference 1.1e-13
+generic Z_3 point 1 (zj_seed1_mp_J3.json)     max rel. difference 2.5e-13
+symmetric Z_4 point 0 (sym4_all_mp.json)      max rel. difference 1.3e-13
+symmetric Z_4 point 1 (sym4_all_mp.json)      max rel. difference 2.9e-14
+symmetric Z_4 point 2 (sym4_all_mp.json)      max rel. difference 8.9e-13
+symmetric Z_4 point 3 (sym4_all_mp.json)      max rel. difference 5.7e-12
+symmetric Z_4 point 4 (sym4_all_mp.json)      max rel. difference 9.6e-14
+symmetric Z_4 point 0 (sym4_new_mp.json)      max rel. difference 5.5e-13
+worst 5.7e-12

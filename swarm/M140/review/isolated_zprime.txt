@@ -1,0 +1,6 @@
+point 0 (D2k 4.54264919): Z_4 17x14 smallest sv 7.21e-04, second 1.91e-03 | Z'_4 16x14 smallest sv 7.21e-04, second 1.91e-03 | auto rows without Dk (8) x antisym cols (6): smallest sv 3.63e-03
+point 1 (D2k 23.9734172): Z_4 17x14 smallest sv 2.87e-05, second 4.21e-03 | Z'_4 16x14 smallest sv 2.87e-05, second 3.34e-03 | auto rows without Dk (8) x antisym cols (6): smallest sv 3.34e-03
+point 2 (D2k 1.17766397): Z_4 17x14 smallest sv 5.85e-05, second 6.09e-05 | Z'_4 16x14 smallest sv 3.49e-05, second 5.85e-05 | auto rows without Dk (8) x antisym cols (6): smallest sv 3.49e-05
+point 3 (D2k -0.2705748): Z_4 17x14 smallest sv 2.23e-06, second 5.27e-05 | Z'_4 16x14 smallest sv 2.23e-06, second 4.37e-05 | auto rows without Dk (8) x antisym cols (6): smallest sv 4.37e-05
+point 4 (D2k -2.6458308): Z_4 17x14 smallest sv 6.19e-04, second 3.51e-03 | Z'_4 16x14 smallest sv 6.19e-04, second 3.51e-03 | auto rows without Dk (8) x antisym cols (6): smallest sv 3.75e-03
+point 5 (D2k 2.13388579): Z_4 17x14 smallest sv 3.92e-04, second 7.42e-04 | Z'_4 16x14 smallest sv 3.92e-04, second 7.42e-04 | auto rows without Dk (8) x antisym cols (6): smallest sv 3.69e-03
