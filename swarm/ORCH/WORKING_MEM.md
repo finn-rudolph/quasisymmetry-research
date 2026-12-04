@@ -22,7 +22,7 @@ Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
-- **Memory shares:** M138 2 (paused), strategy agent 3 = 5 GB (4 GB free).
+- **Memory shares:** M138 2 (paused) = 2 GB (7 GB free).
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -60,11 +60,11 @@ Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.
 
 - D5 (held; decide after M138's go/no-go).
 
-## Strategy agent for round 16 (the user, 3 Dec 20:5x; not a lane)
+## Strategy for round 16 (done 3 Dec 22:2x)
 
-Fable xhigh, cores 8-11, 3 GB, no time limit; the user's prompt plus setup and sources. Writes `rounds/R16/STRATEGY.md` (the
-user made rounds/R16/ at 21:06; open_round.sh now fills an existing folder and keeps its files), notes in
-`swarm/ORCH/strategy16/`. Open R16 after R15's close as usual.
+`rounds/R16/STRATEGY.md` (Fable, not refereed; its own ideas are labelled heuristic). Proposals P1-P6 and verdicts on
+the 10 candidates; stop list (dense (AX)(i) certificates incl. CERTH, capped top eliminations, census primes, (AX_p)
+slices). Open for the user: the round's aim and lanes; CERTH against the go-rule (M138).
 
 ## Round 16 (opened 3 Dec 21:22)
 
