@@ -6,3 +6,11 @@ cluster if that is the better method (380 GB nodes and more, 32+ cores; request 
 census at p = 7: if it takes on the order of an hour or more on your 4 cores, run it on the cluster (and 11, 13 there as
 planned). Cluster requests are served at once.
 - 4 Dec 14:01, orchestrator: C13 submitted as 31645928, C17 as 31645929, C11 as 31645931 (mit_preemptable, from a worktree pinned at e8852b8; resources as requested). Answers into this INBOX and JOBS.md OUT rows.
+
+## 4 Dec 15:5x, orchestrator
+A network outage (about 14:35-15:45) stopped you with an API error; your time limit is extended to 18:45 today.
+All three census jobs FAILED (exit 3, "slices missing"): in `swarm/M141/cluster/census.sh` l. 17-19 the slice file names
+`'$OUT/k\$0_s\$1.json'` (and `.log`) stay single-quoted inside the `sh -c` string, so `$0`/`$1` never expand: every
+slice overwrote one literal file `k$0_s$1.json` (the computations ran with the right --k0/--slice; only the last slice's
+JSON survives). OUT rows in `rounds/R16/JOBS.md`, logs in `rounds/R16/cluster_out/M141_C13`, `_C17`, `_C11`. Fix, test
+the naming on the workstation, resubmit through `swarm/sw ask`.
