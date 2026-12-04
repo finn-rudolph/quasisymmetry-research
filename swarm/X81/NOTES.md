@@ -1,4 +1,4 @@
-STATUS 14:30 | now: full strict invariant shear after the 344 GB limit | since last: HSH1 no answer, HSH2 running, both mixed angular jobs unit | next: larger HXL1 and a conic-based formulation
+STATUS 15:47 | now: final report written; lane stopped | since last: HSH1 cap and HXL1 request documented | next: outstanding cluster outcomes belong to the orchestrator
 
 The fixed-field first-jet connection is a promising way to eliminate the mode for all exponents. I will use the explicit k^2=1/11 mode from X19 rather than choose a nullspace representative at each jet order. This keeps its normalization independent of truncation and permits an eventual characteristic-zero check. In parallel as a mathematical question I will look for a simpler removable-singularity argument on the straight isotropic lines. No runs or cluster requests yet. Inbox absent on initial inspection.
 

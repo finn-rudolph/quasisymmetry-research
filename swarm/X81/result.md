@@ -1,0 +1,27 @@
+# X81 final report on exceptional direction fields in class T
+
+**Unrestricted class T remains open. On up-down symmetric class-T equilibria, strict invariant shear is the sole sector left open by the two-prime screens.** Every nonzero angular sector gives the unit ideal at 40009 and 40031. The zero-angular Jordan sectors with a nonzero Killing source have a separate characteristic-zero exclusion. No exceptional class-T member was found. The exact arguments are internally checked and await independent review. [Angular sector derivation](symmetric_modes.md), [horizontal Jordan sectors](reflected_jordan.md), [zero-angular Jordan proof](even_rotation.md).
+
+Both earlier reports form part of this result. The first contains the straight-isotropic regularity argument, the order-eight moving-centre equations, the known-seed screen, and the spherical deformation classification. The second contains the unrestricted and reflected class-T results, with proofs, evidence grades, reproductions, and failed attempts. The cluster statuses below supersede the historical statuses in those reports. [First report](result_1.md), [second report](result_2.md).
+
+## Results and evidence
+
+- **Exact, unrestricted axes.** Flux and mode coefficients through degree six determine every consistent higher coefficient, with degree four sufficient generically. Through degree ten the equations exclude all higher magnetic data at generic joint Hessian, exponent and strain parameters. A separate characteristic-zero argument covers generic rotational Jordan parameters. Exceptional parameter loci still require a decision. [Finite determination](resonance.md), [generic exclusion and rank argument](generic_ed.md).
+- **Exact, strict invariant shear.** For every physical Hessian and strength, fixing two specified lower coordinates leaves finitely many candidates through degree thirteen. A complementary calculation bounds the number explicitly when four lower inputs are fixed. For any fixed (b_1,V_0,b_2,S_1), at most four pairs ((V_1,C_2/g)) survive through degree twelve. The first two obstructions intersect in two conics. At the one value of (b_1) where they can contain a line, a later cubic has nonzero leading coefficient everywhere on the physical domain. Existence with the lower inputs free remains unresolved. [Two-coordinate bound](two_inputs.md), [conic proof](shear_conics.md), [exact cubic check](shear_boundary.txt).
+- **Two-prime CLAIM, reflected fields.** ESN1 and ESN2 completed the mixed-strain case for arbitrary nonzero non-Killing exponent through degree nine, with both profiles and all permitted Cauchy data free. The solver returned the unit ideal in 179 and 185 seconds using about 21.2 GB per run. The separate pure-strain and horizontal Jordan charts complete the nonzero spectrum. For round Hessians, RSH1 and RSH2 also returned units for strict invariant shear. [ESN1 log](../../rounds/R16/cluster_out/X81_ESN1/ESN1_31628339.txt), [ESN2 log](../../rounds/R16/cluster_out/X81_ESN2/ESN2_31628341.txt), [round shear at 40009](../../rounds/R16/cluster_out/X81_RSH1/RSH1_31616012.txt) and [40031](../../rounds/R16/cluster_out/X81_RSH2/RSH2_31616013.txt).
+
+## Failed and outstanding runs
+
+| Request | Scope | Last recorded outcome |
+|---|---|---|
+| HSH1, job 31619338 | Full strict invariant shear at 40009, through flux degree fifteen | No answer. After a preemption and restart, the solver reached its 344 GB resident cap after 7,078 seconds. [Solver log](../../rounds/R16/cluster_out/X81_HSH1/HSH1_31619338.txt) |
+| HSH2, job 31619348 | Same equations at 40031 | Last reported running. The ledger contains no outcome. [Job ledger](../../rounds/R16/JOBS.md) |
+| HXL1 | Larger-node replay of the calibrated HSH1 input at 40009 | Requested at 14:30 with 1,400 GB allocated and a 1,280 GB solver cap. The ledger contains the request without a submission ID. [Request and exact command](cluster/README.md) |
+
+All workstation runs ended. The resource cap leaves the all-Hessian ideal undecided. Units from HSH2 and HXL1 together would complete a two-prime screen of every reflected sector. A nonunit would require exact linear algebra before interpreting any components.
+
+## Lessons and ideas left
+
+The conic calculation identifies where a smaller elimination could save memory. Generically the two high coefficients can be represented in the four-element basis (1,X,X^2,Y). The exceptional lower coefficient is explicit, and the cubic bounds its remaining line. Reducing the higher obstructions in this basis and treating that exceptional value separately was proposed but not implemented. Allow several hours on the workstation to construct the reduction, verify it against the original equations, and measure the reduced system before sizing a cluster run. [Conic equations and exceptional value](shear_conics.md).
+
+For asymmetric equilibria, the remaining cases include general mixed strain, nonround horizontal Jordan fields, and tilted rotational Jordan sources. The strain-pencil minors at one tilted Hessian restrict the directions modulo 40009. To recover a characteristic-zero statement there, the finite pivot roots and infinity need separate rational normalization. The previous estimate was one to two days with 16–64 GB. Further seed questions and their estimated costs are recorded in the first report. [Strain-pencil computation](angle_minors_p.txt), [remaining seed ideas](result_1.md).
