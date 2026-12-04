@@ -25,6 +25,10 @@ The statements:
 - `degenerate_axis.md` states M126's degenerate-axis problem (`swarm/M126/REVIEW.md`, open question 2): are the
   closed solutions of the small-W limit equations circles; first target near a circle without a frequency bound.
   M126's system reduced to one conservation law and one complex ODE (E2, E3 are consequences). No graph fact yet.
+- `area_condition_vacuum.md` states the area condition in vacuum (R16 STRATEGY P1; the vacuum analogue of
+  [5c4e1065], with the companion [2f603818]) for QS vacuum fields on flat (not necessarily Euclidean) tubes around an
+  elliptic axis with W != 0: does flatness force u(|u|^2) = 0; does (L_u g)(u, grad psi) = 0 force Killing. Not a
+  finite-stage statement. For tubes in R^3 question A is (N) (see the dictionary).
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
 

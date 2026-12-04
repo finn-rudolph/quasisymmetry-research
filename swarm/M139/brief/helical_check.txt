@@ -1,0 +1,18 @@
+PASS Delta chi = 0 at p to order 2
+PASS g(u,B) = 1 to order N-1
+PASS B(p) = unit helix tangent
+PASS u(p) = unit helix tangent
+PASS |B|^2(p) = 1
+W(p) = 432*rho/625
+PASS W(p) = 432 rho/625
+PASS alpha(p) = 0
+PASS Hess psi symmetric at p
+Hess_N psi = [[(75*rho - 128)/100, 0], [0, -3*rho/4]]   det = -3*rho*(75*rho - 128)/400
+PASS det Hess_N psi = -h_F (h_F of helical.py)
+U = I_1(r)/I_1(3/4): rho = 1.51658771627665  h_F = -0.162152663222398  W = 1.04826542949042
+PASS regular member: 0 < rho < 128/75 (elliptic axis, W != 0)
+ALL PASS
+
+real	0m0.253s
+user	0m0.209s
+sys	0m0.026s

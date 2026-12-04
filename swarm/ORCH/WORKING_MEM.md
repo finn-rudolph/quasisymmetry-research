@@ -27,15 +27,11 @@ request, S4 by hand, X72's write-up, P6's map.
 
 - **M140 RUNNING** since 4 Dec 08:35 (Opus, cores 8-11, 3 GB, 4 h; brief: the strategy's LP test is vacuous, replaced by Z_J).
 - **X81 RUNNING** since 4 Dec 08:40 (Astra xhigh, cores 12-15, 2 GB, 4 h; lead: X19's k^2 = 1/11 profile directions).
-- **Brief writer** (Opus, background): M139 + X80 (one writer, cores 0-7) running. When they
-  return: read the briefs critically, show the user, launch per ORCH step 3.
-- Launch: M139 `LANE_EFFORT=xhigh swarm/ORCH/independent_lane.sh M139 claude 0-3 2048 4`; X80
-  `LANE_EFFORT=ultra swarm/ORCH/independent_lane.sh X80 codex 4-7 2048 4`; M140 Agent tool (opus), prompt "You are lane
-  M140 ... Read `rules/LANE.md`. Cores 8-11. Time limit 4 h from <start>." (+ memory share; worktree if it edits shared
-  code); X81 `CODEX_HOURS=4 CODEX_EFFORT=xhigh setsid nohup swarm/ORCH/codex_lane.sh X81 12-15 >/dev/null 2>&1 & disown`.
-  Record each agent ID in `swarm/.state/<ID>.agent`; core files are written. Removed from Next lanes when launched: X77
-  follow-up (2) (with M139/X80).
-- **Memory shares** (9 GB in all): while brief writers run, 3 GB each; with all lanes: M139 2, X80 2, M140 3, X81 2.
+- **M139, X80 RUNNING** since 4 Dec 08:45 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
+  holonomy allowed, so A is the analytic all-level form of (R5)'s conclusion; in R^3 it is (N) with W != 0).
+- When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
+  cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
+- **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
   31467305, r96 31467306 running) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
   M136 S1R3 (31469747 at 65537 running; 65521 OOM): an addendum; M138 HPROBESEQ (D_H >= 34): a short addendum to
