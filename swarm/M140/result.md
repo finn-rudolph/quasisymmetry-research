@@ -102,8 +102,11 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
      symmetric stratum.
    - Complex symmetric stratum (`lane/zsymc.py`; `lane/runs/zsymc_seed11.txt`, `zsymc_seed12.txt`,
      `zsymc_seed13.txt`; 120 starts each): Z_4^sigma reached by 31, 26, SEED13J4 starts (none real); Z_5^sigma by
-     none (least squares from all of them: floors 7.4e-6 .. 1.7e-4 SEED13J5). At J = 6 one seed-11 iterate reaches
-     3.8e-9, but with |Da| = 1.3e-4 and D^2 k ~ 0: it runs to the guard Da = 0, outside the chart.
+     none (least squares from all of them: floors 7.4e-6 .. 1.7e-4 SEED13J5). At J = 6 the best iterates of seeds 11
+     and 12 reach 3.8e-9 and 8e-8 with |Da| = 1.3e-4 and 3.4e-3. Followed further (`lane/da_limit.py`,
+     `lane/runs/da_limit.txt`): Da = Db -> 0, D^2 k ~ 100 |Da|^2 -> 0, unscaled residual ~ |Da| -> 0, row gradients
+     up to 5e5, k bounded: the iterates converge to {Da = Db = 0}, consistent with the Killing locus (where every
+     D^j vanishes), which lies in every Z'_J and is excluded by the guard. Not a point of Z_6^sigma in the chart.
    - Census (`lane/sym4c_census.py`, `lane/runs/sym4c_census.txt`): CENSUSN distinct points of Z_4^sigma up to
      complex conjugation (6 real), almost all found once, so the complete set is much larger (hundreds is plausible).
      At each, the ninth (order-5) equation scaled by its gradient norm is >= CENSUSMIN (the smallest values, 1.6e-5

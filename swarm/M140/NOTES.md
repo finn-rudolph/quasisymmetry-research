@@ -159,9 +159,10 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
 ## 10:37
 - Seed 12 (`lane/runs/zsymc_seed12.txt`): 120, 111, 85, 26 at J = 1..4; J = 5: 0 / 26 (floors 7.4e-6 .. 1.7e-4);
   J = 6 from the 8 best: smallest 8.0e-8 at |Da| = 3.4e-3, D^2 k ~ 1e-3.
-- Seed 11 J = 6: smallest 3.8e-9 at |Da| = 1.3e-4. Both are runs toward Da = 0, where det A0 = 0 and M has a pole:
-  the rows' gradients blow up, so the gradient-scaled residual (a distance estimate) goes to 0 without a zero. An
-  artefact of the scaling, outside the guarded chart; not a Z_6^sigma point.
+- Seed 11 J = 6: smallest 3.8e-9 at |Da| = 1.3e-4. First guess (pole artefact) was wrong: `lane/da_limit.py`
+  (`lane/runs/da_limit.txt`) follows both iterates 160 more steps: Da = Db -> 0 (1.8e-5, 3.2e-4), D^2 k ~ 100 |Da|^2,
+  UNscaled residual also -> 0 (~|Da|), row gradients up to 5e5, k bounded (3.7, 10). Convergence to {Da = Db = 0}
+  with all D^j small: consistent with the Killing locus (in every Z'_J, excluded by the guard).
 - Census (`lane/sym4c_census.py`, partial `lane/runs/sym4c_census_partial.txt`): seed 11 + real: 37 finds, 36
   distinct up to conjugation; only one coincidence, so the complete Z_4^sigma is much larger. Ninth equation scaled
   >= 1.58e-5 at all (smallest at the two real points with large constants).
