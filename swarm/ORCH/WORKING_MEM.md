@@ -23,7 +23,7 @@ close (79a77b6). Aim (the user, 3 Dec): close (R5), non-constant curvature at le
 - **M138 PAUSED** 14:52 (2 h 50 left): resume when HPROBESEQ (31502107, 1000G) answers: D_H <= 33 with a monomial
   target is a go for an exact certificate on h0 = 0 (CERTH, README). Missing for an exact proof then: an independent
   checker for core-based certificates, a referee's look at the exact core's derivation.
-- **Memory shares:** M138 2 (paused), record referee 4, strategy agent 3 = 9 GB.
+- **Memory shares:** M138 2 (paused), strategy agent 3 = 5 GB (4 GB free).
 - **X75 ENDED and refereed** (REVIEW committed 3 Dec): algebraic (R5), nonconstant curvature, all constants: accepted
   in outline; to ACCEPTED: X73's table [58f63063] and the h_F = 0 classification in r (referee's Next steps 1). (R5)
   now reduces to transcendental orbits in E_6 with closure of dimension 2-3 (bounds CLAIM). Cores 0-3 free.
@@ -67,13 +67,11 @@ Fable xhigh, cores 8-11, 3 GB, no time limit; the user's prompt plus setup and s
 user made rounds/R16/ at 21:06; open_round.sh now fills an existing folder and keeps its files), notes in
 `swarm/ORCH/strategy16/`. Open R16 after R15's close as usual.
 
-## Round 15 close (started 3 Dec 20:35; the user: "if the referees are ready, close the round")
+## Round 16 (opened 3 Dec 21:22)
 
-Graph merge (Opus, cores 0-3, 3 GB) and record (Opus, cores 8-11, 3 GB) running side by side since 20:35; last merge
-79a77b6. Then the record's referee (RECORD_REFEREE.md), the record's drafter applies its corrections (resume the
-record agent), review the diffs' scope, `swarm/sw facts check`, commit, push; then `swarm/ORCH/open_round.sh 16`,
-commit, restart the watcher. Carry over: M138 PAUSED (HPROBESEQ 31528139, PLANESEQ 31528138); late cluster results
-for M136 (ST2 at 65537, S1R3 both primes) and M132 (C61t reruns): late referees before a merge uses them.
+Round 15 closed at 39d6525 (graph merge of 9 reviews, KNOWN_THEOREMS rewritten, record and its review; 454 facts).
+R16's aim is not set yet: the strategy agent's STRATEGY.md first, then plan with the user. Carried over: M138 (paused),
+late referees for M136 (ST2 at 65537, S1R3) and M132 (C61t with C53t); `rounds/R16/LANES.md`, Open items.
 
 ## Lane candidates
 

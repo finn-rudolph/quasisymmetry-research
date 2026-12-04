@@ -1,0 +1,54 @@
+Last updated 2026-12-03 21:22 by the orchestrator (swarm/ORCH/open_round.sh)
+
+# Round 16: lanes
+
+Last merge commit: `39d65259d17c1dfd6bf0e2d2eaaeb958926a07e9` (2026-12-03 21:22, "[ORCH] round 15 closed: graph merge of 9 reviews (M120, M132, M136, M137, X75, X76, X77, X78, X79); KNOWN_THEOREMS rewri...").
+
+Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user: not yet set; the strategy agent's assessment (`rounds/R16/STRATEGY.md`, Fable, the user's prompt of 3 Dec 20:5x) comes first.
+
+## Open items carried over
+
+- M138 PAUSED (2 h 50 left): resume when HPROBESEQ (31528139, 1000G, 48 h; decides (H)) answers; PLANESEQ (31528138)
+  also running. Its INBOX.md has every answer so far; then its referee (`swarm/ORCH/WORKING_MEM.md`).
+- Late cluster results, each refereed before a merge uses it: M136's ST2 at 65537 (31468436; ST2 at 65521 OOM, no
+  answer) and S1R3 at both primes (31469747, 31469748): an addendum to `swarm/M136/REVIEW.md`; M132's C61t reruns
+  (31463544, 31467305, 31467306) with C53t (done, 2 survivors as expected): one late referee, rerunning
+  `swarm/M132/review/addendum3/survivors_indep.py` and applying M136's W filter.
+- The R16 strategy agent (not a lane; Fable xhigh, cores 8-11) is writing `rounds/R16/STRATEGY.md`.
+
+## Next lanes
+
+Lane candidates: proposals from referees, lanes or other agents, at most 10, each removed when launched or dropped
+(`rules/ORCH.md`, A lane's life). Source in brackets.
+
+- (R5_sigma) stratum 1 at the top rung, with level-6 rows as extra equations (level 5 made rung 2 far cheaper than
+  level 4); repository, Opus, cluster [`swarm/M136/REVIEW.md`, Next steps 2]
+- M136's follow-ups: (a) exact certificates over Q for strata 3 and 4 of (R5_sigma) (a Q(i) generator, or a hand
+  proof for S4); (b) the same stratification for non-symmetric (R5); repository, Opus [`swarm/M136/REVIEW.md`, 3, 5]
+- Q6: the conditions under which a tokamak's field direction carries a non-Killing strain germ (parallel-subbundle
+  conditions on the bundle of rank <= 14, with normalized GS); settle the straight-isotropic subfamily; screen Q6's
+  other seeds with the strain-jet engine (stage 15 in about 5 s) [`swarm/X79/REVIEW.md`, Next steps 1-3]
+- The symmetric pressure census at level 4 with a level-5 filter, the W conditions inside the enumeration (p^6 per
+  chart); repository, Opus, cluster [`swarm/M134/REVIEW.md`; `swarm/M136/REVIEW.md`, Next steps 4]
+- X77's follow-ups: (1) the torus-area condition with pressure, in the flux-torus frame, 1-2 analyst-days, no
+  cluster, Fable or Astra; (2) short: does the off-diagonal strain alone force Killing, the one-component argument
+  order by order [`swarm/X77/REVIEW.md`]
+- (R5): locate the exceptional constants, e.g. a symbolic line of profiles on the cluster; with an r = 2 dominance
+  bound at a 31-bit prime and a quantified test at omega_G = l_FG = 0 [`swarm/X78/REVIEW.md`, Addendum 2026-12-03]
+- X72's Section 12 write-up to ACCEPTED; aspect-ratio uniformity [`swarm/X72/REVIEW.md`]
+- Small tooling lane: the certificate pipeline's hazards, now that CERT21F is done; Opus [`swarm/M135/REVIEW.md`,
+  Next steps 2, items 1-3]
+- Referee-style checks, no lane: a(p) in Theorem A_p against identity (5) [`swarm/X76/REVIEW.md`]; a line-by-line
+  read of the valuation arguments behind X78's C7, C8 (about 1 h) [`swarm/X78/REVIEW.md`, Addendum 2026-12-03]
+- Held: theory of the cokernel at infinity (assessment D5)
+
+## Lanes
+
+Next free IDs: M139 (Claude), X80 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+(independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
+about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
+this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
+
+| ID | Problem | Setup | Started, time limit | State |
+|---|---|---|---|---|
+| M138 | The go/no-go of the dense jet route to an exact (AX)(i) at stage 11, by measurement mod p: (P) the pure degree of the three-parameter core on the generic plane (X69's probe; D_P >= 37 closes the route) and, widened by the brief writer, (H) the pure degree of the h0 = 0 core, which the three-parameter core cannot reach (`swarm/M138/BRIEF.md`) | In the repository; Opus xhigh (Agent); cores 4-7, 2 GB; cluster; brief writer (Opus; first test: an elimination engine (msolve -e) reproduces X69's line ideal at D = 36; on the generic plane every pure form is divisible by h0 and s0; the decisive runs exceed 2 GB, to the cluster; dense plane probe 51-76 GB per parity, unrefereed) | 3 Dec 12:41, 4 h | PAUSED 3 Dec 14:52 for the cluster (about 1 h 10 used, 2 h 50 left): (P) a no-go (D_P >= 38 by the probe, D_W = 37 by elimination; one prime, CLAIM); (H): line degree 30 on x(5,7), the exact h0 = 0 core over Q exists (core60q.py), certificate pipeline on it ready (maccert_core.py, toy-tested); waiting for HPROBESEQ (decides (H)), HLINE57/23, HAFFW, WSCAN, PLANESEQ; `swarm/M138/result.md` drafted |
