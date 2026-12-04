@@ -1,4 +1,4 @@
-STATUS 10:37 | now: complex symmetric seed 13 (J = 4); then final census and result.md | since last: seed 12: 26 complex Z_4^sigma points, none reaches Z_5^sigma (floors 7.4e-6 ..); census of seeds 11 + real: 36 distinct Z_4^sigma points up to conjugation, ninth equation scaled >= 1.6e-5 at each; J = 6 small floors (3.8e-9, 8e-8) only where |Da| -> 0 (pole of M: gradient scaling artefact) | next: finish by ~11:10
+STATUS 10:49 | now: END, result.md written | since last: seed 13: 30 complex Z_4^sigma points, none reaches Z_5^sigma (best floor 1.76e-6 is a stationary local minimum, lane/floor5.py); final census 91 distinct Z_4^sigma points up to conjugation (6 real), ninth equation scaled >= 8.6e-6 at all | next: none (lane done)
 # M140 notes
 
 ## Engine (08:50)
@@ -167,3 +167,11 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
   distinct up to conjugation; only one coincidence, so the complete Z_4^sigma is much larger. Ninth equation scaled
   >= 1.58e-5 at all (smallest at the two real points with large constants).
 - Workstation memory was short at 10:30 (sw refused to start, < 1 GB available; not my processes, mine ~100 MB each).
+
+## 10:49: end
+- Seed 13 (`lane/runs/zsymc_seed13.txt`): 120, 114, 90, 30 at J = 1..4; J = 5: 0 / 30, floors 1.76e-6 .. 9.4e-5.
+  The 1.76e-6 iterate (|Da| = 0.61) stays at 1.758e-6 for 240 more Gauss-Newton steps (`lane/floor5.py`,
+  `lane/runs/floor5.txt`): a local minimum of the 9-equation residual, not a zero.
+- Final census (`lane/runs/sym4c_census.txt`): 93 finds, 91 distinct up to conjugation (6 real), two repeats; ninth
+  equation scaled >= 8.6e-6 (10 % quantile 1.1e-4, median 1.0e-3); |Da| >= 0.044, |det A0| >= 230.
+- result.md complete.

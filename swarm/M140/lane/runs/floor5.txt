@@ -1,0 +1,4 @@
+after  60: scaled residual 1.758e-06 | |Da| 0.614 | D2k (-11.7582+1.384j) | nearest Z_4^sigma point (Newton on 8 eqs) at distance 4.66e-02, converged False
+after 120: scaled residual 1.758e-06 | |Da| 0.614 | D2k (-11.7582+1.384j) | nearest Z_4^sigma point (Newton on 8 eqs) at distance 4.66e-02, converged False
+after 180: scaled residual 1.758e-06 | |Da| 0.614 | D2k (-11.7582+1.384j) | nearest Z_4^sigma point (Newton on 8 eqs) at distance 4.66e-02, converged False
+after 240: scaled residual 1.758e-06 | |Da| 0.614 | D2k (-11.7582+1.384j) | nearest Z_4^sigma point (Newton on 8 eqs) at distance 4.66e-02, converged False

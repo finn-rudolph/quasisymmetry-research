@@ -21,7 +21,8 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
      are enclosed as exactly 0): D^2 k in [4.54264919852295429, 4.54264919852295459] and
      [-2.6458308714648330, -2.6458308714648329]. Exact (interval), internally checked.
    - Z_5: expected empty in both strata (generic 13 - 20, symmetric 8 - 9); no real point found (least-squares
-     floors >= 1e-5 from all Z_4 points and from staged searches).
+     floors >= 1e-5 from all real Z_4 points and from staged searches), and no complex one: the order-5 equation is
+     nonzero (scaled >= 8.6e-6) at all 91 points of Z_4^sigma found (heuristic; that enumeration is incomplete).
    So the weak form is the pointwise statement "Z_5 has no real point off the Killing locus": (R5) at critical
    points of k, the brief's third outcome moved one order up. Not started as an elimination (brief).
 2. **Signs are not the lever; dimension is, uniformly in the constants.** A closed real non-Killing level-5 orbit
@@ -101,16 +102,18 @@ and h_F < 0. Paths are relative to `swarm/M140/`.
      free): Z'_3 reached by 3 + 2 starts, Z'_4 by none (floors 5e-5 .. 2e-4), Z'_5 none. No excess point off the
      symmetric stratum.
    - Complex symmetric stratum (`lane/zsymc.py`; `lane/runs/zsymc_seed11.txt`, `zsymc_seed12.txt`,
-     `zsymc_seed13.txt`; 120 starts each): Z_4^sigma reached by 31, 26, SEED13J4 starts (none real); Z_5^sigma by
-     none (least squares from all of them: floors 7.4e-6 .. 1.7e-4 SEED13J5). At J = 6 the best iterates of seeds 11
+     `zsymc_seed13.txt`; 120 starts each): Z_4^sigma reached by 31, 26, 30 starts (none real); Z_5^sigma by
+     none (least squares from all 87: floors 1.8e-6 .. 1.7e-4; the smallest is a stationary local minimum of the
+     residual, unchanged over 240 more steps, `lane/floor5.py`, `lane/runs/floor5.txt`). At J = 6 the best iterates of seeds 11
      and 12 reach 3.8e-9 and 8e-8 with |Da| = 1.3e-4 and 3.4e-3. Followed further (`lane/da_limit.py`,
      `lane/runs/da_limit.txt`): Da = Db -> 0, D^2 k ~ 100 |Da|^2 -> 0, unscaled residual ~ |Da| -> 0, row gradients
      up to 5e5, k bounded: the iterates converge to {Da = Db = 0}, consistent with the Killing locus (where every
      D^j vanishes), which lies in every Z'_J and is excluded by the guard. Not a point of Z_6^sigma in the chart.
-   - Census (`lane/sym4c_census.py`, `lane/runs/sym4c_census.txt`): CENSUSN distinct points of Z_4^sigma up to
-     complex conjugation (6 real), almost all found once, so the complete set is much larger (hundreds is plausible).
-     At each, the ninth (order-5) equation scaled by its gradient norm is >= CENSUSMIN (the smallest values, 1.6e-5
-     and 2.6e-5, at the two real points with large constants); |Da| >= CENSUSDA, |det A0| >= CENSUSDET. So no
+   - Census (`lane/sym4c_census.py`, `lane/runs/sym4c_census.txt`): 93 finds, 91 distinct points of Z_4^sigma up to
+     complex conjugation (6 real); only two repeats among 87 complex finds, so the complete set is much larger
+     (hundreds at least). At each, the ninth (order-5) equation scaled by its gradient norm is >= 8.6e-6 (10 %
+     quantile 1.1e-4, median 1.0e-3; the real points 1.6e-5 .. 1.0e-2); |Da| >= 0.044, |det A0| >= 230, all regular
+     (smallest singular value of the scaled 8 x 8 Jacobian >= 2e-6). So no
      point of Z_5^sigma among them: evidence for the symmetric part of (E_5) (heuristic; the enumeration is far
      from complete).
 8. **D^2 k at a critical point** (`lane/check_d2k.py`, 1e-14 against the engine): see Structure.
@@ -164,7 +167,7 @@ constants.
   equation at each point would decide the symmetric part of (E_5) and of (D_5). The modular route meets M136's wall.
   HomotopyContinuation.jl (on the workstation) needs the equations as a straight-line program: tracing this engine
   with a recording scalar type (as `lane/krawczyk.py` does with interval duals) and emitting Julia would supply it;
-  the number of complex points may be large (Newton found CENSUSN distinct ones with no sign of saturation).
+  the number of complex points may be large (Newton found 91 distinct ones up to conjugation with two repeats).
 - **More probes for exceptional constants:** a few hundred more complex starts of `lane/zc.py` (cheap; the yield at
   J = 3 is about 10 %). A real or complex zero of Z'_5 would locate exceptional constants.
 - **Certify the other points** with `lane/krawczyk.py`, `lane/krawczyk_sym.py` (4-5 min each); a second engine for the rows (X73's referee
