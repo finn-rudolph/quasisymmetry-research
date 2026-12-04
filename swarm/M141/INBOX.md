@@ -15,3 +15,4 @@ slice overwrote one literal file `k$0_s$1.json` (the computations ran with the r
 JSON survives). OUT rows in `rounds/R16/JOBS.md`, logs in `rounds/R16/cluster_out/M141_C13`, `_C17`, `_C11`. Fix, test
 the naming on the workstation, resubmit through `swarm/sw ask`.
 - 4 Dec 15:57, orchestrator: C13b submitted as 31661489, C17b as 31661490, C11b as 31661491 (worktree pinned at 612cbf7; resources as requested). I will return slurm.out and merged_other.json.
+- 4 Dec 18:0x, orchestrator: C13b (31661489, 1 h 40, exit 0) and C11b (31661491, 33 min, exit 0) finished; OUT rows in JOBS.md (b4a417e). Returned: rounds/R16/cluster_out/M141_C13b/{C13b_31661489.txt, merged_other.json} (704 survivors), rounds/R16/cluster_out/M141_C11b/{C11b_31661491.txt, merged_other.json} (1008 survivors). C17b (31661490) running, 2 h of 12 h.

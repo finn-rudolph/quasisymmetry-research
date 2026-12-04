@@ -1,4 +1,4 @@
-STATUS 17:10 | now: C11b, C13b, C17b not returned yet (sub 15:57); one p = 13 slice (k0 = 4, s0) on the workstation to see the OTHER survivors | since last: X31: 30 of its F_13-points fail level 5 (control true); helical points mod 17: 4,216; P* reductions absent in this chart at p = 7, 11, 13, 17; result.md drafted (pending cluster) | next: OTHER survivors at p = 13: Jacobian ranks, level 5; C17b; result.md final by 18:35
+STATUS 18:10 | CANDIDATE (level 4 only, unclassified): C13b leaves 704 non-Killing survivors outside X31 and the helical family (392 kappa, T varying; 312 kappa varying, T constant), tangent dim 2 at 54 of 60 sampled (rank flat at 10 from N_18, below p = 13), so not the saturation artefact; level 5 on 10 of them running | now: level 5 on the C13b others; result.md | since last: C13b complete: Killing 35,644,128 = found, X31 1,232/1,232, helical 1,456/1,456; C11b: 624/624, 792/792, 1,008 others | next: hand over by 18:45; C17b (running) decides whether the 2-dim sets persist
 
 # M141 notes
 
@@ -123,3 +123,15 @@ STATUS 17:10 | now: C11b, C13b, C17b not returned yet (sub 15:57); one p = 13 sl
 - 17:05: helical points mod 17: 4,216 (3,944 non-Killing; `runs/hel_enum_p17.json`). None on the vacuum slice at
   p = 7, 11, 13, 17, so P*'s reductions do not occur in this chart at these primes (D non-square at 11, 17; further
   roots irrational at 7, 13). The brief's P* control is replaced by the exact vacuum-slice identity.
+
+## 18:10: C13b and C11b
+- C13b (1 h 40 on 32 cores; `rounds/R16/cluster_out/M141_C13b/`): grid 8,340,725,952; Killing control
+  35,644,128 = 35,644,128; alive N8 49,348,344, N10 3,803,936, N12 296,704, N14 25,584, N16 5,280, N18 3,552,
+  N20 3,408, N22..N40 3,392. Survivors: 1,456 HEL (all), 1,232 X31 (all), 392 notX31 kappa-var T-var,
+  312 notX31 kappa-var T-const. None of the 704 others on the vacuum slice.
+- Jacobian at 60 of the 704 (`runs/jac_c13b_other.txt`): rank 10 (tangent dim 2) at 54, rank 9 (dim 3) at 6; the
+  ranks reach their final value by N_18-N_20 and stay flat to N_40, below p = 13. So they are NOT the saturation
+  artefact of p = 7 (which is flat at rank p). Candidate: one or more 2-dimensional sets of non-Killing level-4 germs
+  (704 is about 4 p^2), one class with T constant and kappa varying.
+- C11b (33 min; `rounds/R16/cluster_out/M141_C11b/`): Killing 12,884,080 = found; X31 624/624; HEL 792/792;
+  1,008 others (all kappa-var T-var).
