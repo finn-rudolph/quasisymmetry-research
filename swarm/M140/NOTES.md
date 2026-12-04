@@ -1,4 +1,4 @@
-STATUS 09:52 | now: 40-digit refinement of 5 distinct real Z_4^sigma points; interval Krawczyk certificate for a Z_3 point; real Z'_J and complex symmetric probes | since last: generic Z_4 least squares (80 starts from Z_3 arcs): 14 converged, ALL symmetric (Z_4^sigma), with D^2 k = -0.2706, -2.646, +1.178: Z_4^sigma has both signs -> (SI_w) has nothing below order 5, where the pointwise set is expected empty | next: confirm signs at 40 digits; result.md
+STATUS 09:57 | now: Krawczyk for the second Z_3 point; real least squares for Z_5^sigma, Z_6^sigma from the 5 Z_4^sigma points (two have order-5 values ~2e-5, suspicious); probes | since last: Krawczyk CERTIFIES the Z_3 point with D^2 k in [-17.28888903801420443, -17.28888903801420418] (interval, 50 digits); 5 real Z_4^sigma points refined: D^2 k = +4.5426, +23.9734, +1.1777, -0.27057, -2.6458 | next: result.md
 # M140 notes
 
 ## Engine (08:50)
@@ -107,3 +107,18 @@ Z'_J = {D Phi = ... = D^J Phi = 0} on the guarded chart, w_0 = 6, seven constant
 - `lane/krawczyk.py`: interval (mpmath iv, 50 digits) Krawczyk test for Z_3 points, forward-mode interval duals
   through the same engine (textual substitution); F(centre) enclosed in 15 s (|F| <= 6.7e-27); the dual pass over
   the box is running.
+
+## 09:55: interval certificate; Z_4^sigma refined
+- `lane/krawczyk.py` on `lane/runs/zj_seed1_mp_J3.json` point 0 (`lane/runs/krawczyk_seed1_0.txt`,
+  `zj_seed1_mp_J3_krawczyk0.json`): coordinate 8 (h_FF) fixed at its 50-digit value, box radius 1e-18 in the other
+  13; |F(centre)| <= 6.7e-27; J(X) by interval duals (304 s); K - xc within 0.10 r: CONTAINED, so exactly one real
+  zero of the 13 Z_3 equations in the box. Over the box: D^2 k in [-17.288889038014204427, -17.288889038014204183],
+  D^3 k ~ -2.636, |Da| >= 1.8978, h_F = -0.63073494006. Exact (interval arithmetic), internally checked; same
+  engine source as the float runs (not a second engine). Relies on X75's identity that the mixed parts of D^j M
+  vanish once the lower orders do (only the M(A,A,A) parts are imposed), and on M(B,B,B) = conj M(A,A,A) on real data.
+- 5 real Z_4^sigma points at 40 digits (`lane/runs/sym4_all_refine.txt`, `sym4_all_mp.json`): D^2 k = +4.54265,
+  +23.97342, +1.17766, -0.270575, -2.645831; h_F = -0.0867, -0.188, -1.031, -1.288, -0.372; |Da| = 0.20, 0.52,
+  2.99, 2.84, 0.36; scaled residual <= 1e-25; smallest singular value of the scaled 8 x 8 Jacobian 7e-4, 3e-5, 6e-5,
+  2e-6, 6e-4. Order-5 equation (scaled): 1.4e-3, 9.8e-3, -2.6e-5, -1.6e-5, 1.9e-4. The two small ones (points 2, 3,
+  large constants |y| ~ 13, 23, from the arc that entered the symmetric stratum) are being followed
+  (`lane/sym5_from4.py`).

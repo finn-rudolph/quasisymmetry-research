@@ -7,3 +7,8 @@
   res 1.62e-04 |Da| 9.55e-02 Dk -9.67e-01 sym 1.2e-01 hF -0.575 |z| 7.9
   res 1.84e-04 |Da| 1.31e-01 Dk +8.91e+00 sym 1.1e+00 hF -0.101 |z| 6.1
   res 2.52e-04 |Da| 6.64e-01 Dk -5.69e+00 sym 9.9e-01 hF -0.527 |z| 7.2
+=== real Z'_5: converged 0 / 4 (168 s); residual quantiles 3.63e-05 7.47e-05 2.38e-04
+  res 3.63e-05 |Da| 1.66e-01 Dk -1.87e+00 sym 6.3e-01 hF -0.095 |z| 6.2
+  res 1.64e-04 |Da| 1.44e-01 Dk +7.79e+00 sym 1.2e+00 hF -0.099 |z| 6.2
+  res 3.12e-04 |Da| 5.51e-02 Dk -3.65e-03 sym 1.6e-03 hF -0.434 |z| 12.0
+  res 3.42e-04 |Da| 1.19e-01 Dk -9.23e-01 sym 1.4e-01 hF -0.581 |z| 7.7

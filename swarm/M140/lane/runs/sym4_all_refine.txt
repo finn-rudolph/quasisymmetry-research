@@ -1,3 +1,25 @@
 pt 0 it 0 scaled residual 4.541e-15
 pt 0 it 1 scaled residual 4.496e-18
 pt 0 it 2 scaled residual 8.189e-22
+pt 0 it 3 scaled residual 1.554e-25
+pt 0: D2k = 4.54264919852295 hF = -0.0867220349861 |Da| = 0.19961615; order-5 equation scaled by its gradient: 1.350e-03; singular values of scaled 8x8 Jacobian: 2.30e+00 .. 7.21e-04
+pt 1 it 0 scaled residual 3.757e-15
+pt 1 it 1 scaled residual 1.329e-19
+pt 1 it 2 scaled residual 3.921e-24
+pt 1 it 3 scaled residual 1.170e-28
+pt 1: D2k = 23.973417227722 hF = -0.18819606016 |Da| = 0.51598971; order-5 equation scaled by its gradient: 9.835e-03; singular values of scaled 8x8 Jacobian: 1.98e+00 .. 2.87e-05
+pt 2 it 0 scaled residual 3.838e-13
+pt 2 it 1 scaled residual 2.334e-16
+pt 2 it 2 scaled residual 2.217e-19
+pt 2 it 3 scaled residual 2.143e-22
+pt 2: D2k = 1.17766397906697 hF = -1.03067593872 |Da| = 2.9914824; order-5 equation scaled by its gradient: -2.582e-05; singular values of scaled 8x8 Jacobian: 2.83e+00 .. 5.86e-05
+pt 3 it 0 scaled residual 1.040e-14
+pt 3 it 1 scaled residual 8.185e-18
+pt 3 it 2 scaled residual 3.944e-21
+pt 3 it 3 scaled residual 1.853e-24
+pt 3: D2k = -0.270574848121732 hF = -1.28807188543 |Da| = 2.8351084; order-5 equation scaled by its gradient: -1.579e-05; singular values of scaled 8x8 Jacobian: 2.83e+00 .. 2.23e-06
+pt 4 it 0 scaled residual 1.312e-14
+pt 4 it 1 scaled residual 9.705e-18
+pt 4 it 2 scaled residual 3.205e-21
+pt 4 it 3 scaled residual 1.703e-24
+pt 4: D2k = -2.64583087146483 hF = -0.371902212383 |Da| = 0.35854329; order-5 equation scaled by its gradient: 1.867e-04; singular values of scaled 8x8 Jacobian: 2.60e+00 .. 6.19e-04
