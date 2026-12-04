@@ -33,6 +33,9 @@ request, S4 by hand, X72's write-up, P6's map.
   brief's k^2 = 1 rigidity is mode-dependent). Resumed 09:35 for the remaining 3 h on part 1 (unrestricted class T).
 - **M139, X80 RUNNING** since 4 Dec 08:43 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
   holonomy allowed, so A is the analytic all-level form of (R5)'s conclusion; in R^3 it is (N) with W != 0).
+- **Suspension 11:38-12:39 (4 Dec):** the user gives every running lane 1 more hour. M139 resumed 12:44 until 13:44
+  (it had finished: B proved, A open). X80: stopped 12:43, final turn, then `--resume X80 <msg> 1`. X81: timeout at
+  12:50, final turn, then resume with CODEX_HOURS=1 (move result.md to result_2.md first).
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
   cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
 - **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
