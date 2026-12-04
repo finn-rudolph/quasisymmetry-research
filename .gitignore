@@ -49,3 +49,5 @@ __pycache__/
 
 # User notes
 reports/notes.txt
+
+.anthropic_api_key
