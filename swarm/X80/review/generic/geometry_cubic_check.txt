@@ -1,0 +1,2 @@
+degree in sigma: 3
+sigma^3 coefficient: 64*C*e0*v

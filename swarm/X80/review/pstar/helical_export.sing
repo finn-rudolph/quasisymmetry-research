@@ -1,0 +1,22 @@
+// Referee: restrict X80's universal equations E (ode), J (yy), K (xx) to a helical axis
+// (constant curvature: l = -S, constant torsion T), with sigma = S a free Riccati solution.
+execute(read("../../lane/axis_equations.sing"));
+poly sp=simp(subst(subst(subst(subst(subst(subst(subst(ss,l,-S),T1,0),T2,0),T3,0),T4,0),T5,0),T6,0));
+list sd=S;
+int k;
+for(k=1;k<=6;k++){ sd=insert(sd,simp(diff(sd[k],S)*sp),k); }
+proc hel(poly z){
+  z=subst(z,l,-S);
+  int j;
+  for(j=1;j<=6;j++){ z=subst(z,var(6+j),-sd[j+1]); z=subst(z,var(13+j),0); }
+  z=subst(z,n,0); z=subst(z,nt,0); z=subst(z,g,0); z=subst(z,t,0);
+  return(simp(z));
+}
+poly Eh=hel(ode); poly Jh=hel(yy); poly Kh=hel(xx);
+// the derivative variables must be gone
+if(diff(Eh,l1)!=0 or diff(Jh,l3)!=0 or diff(Kh,l4)!=0){ERROR("substitution");}
+write(":w Eh.txt",Eh); write(":w Jh.txt",Jh); write(":w Kh.txt",Kh);
+// also the Riccati derivative itself, for the record
+write(":w sp.txt",sp);
+print("exported");
+quit;

@@ -1,0 +1,15 @@
+m=1 eq 5_11: lane form matches: True
+m=1 eq 5_12: lane form matches: True
+m=1 eq 5_22: lane form matches: True
+m=1 (5) solutions: [{p0(s): 0, p1(s): 0, q0(s): 0}]
+m=1 (6) after (5): (beta(s) + tau(s))*q1(s)
+m=2 eq 5_11: lane form matches: True
+m=2 eq 5_12: lane form matches: True
+m=2 eq 5_22: lane form matches: True
+m=2 (5) solutions: [{p0(s): 0, p1(s): 0, p2(s): 0, q0(s): 0, q1(s): 0}]
+m=2 (6) after (5): 2*x*(beta(s) + tau(s))*q2(s)
+m=3 eq 5_11: lane form matches: True
+m=3 eq 5_12: lane form matches: True
+m=3 eq 5_22: lane form matches: True
+m=3 (5) solutions: [{p0(s): 0, p1(s): 0, p2(s): 0, p3(s): 0, q0(s): 0, q1(s): 0, q2(s): 0}]
+m=3 (6) after (5): 3*x**2*(beta(s) + tau(s))*q3(s)

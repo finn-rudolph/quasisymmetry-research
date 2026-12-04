@@ -31,8 +31,8 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X81 RUNNING** since 4 Dec 08:39 (Astra xhigh, cores 12-15, 2 GB, 4 h). Turn 1 ended at 09:34 (result_1.md:
   straight-isotropic subfamily regular; k^2 = 1/11 gives one spherical current family, no elliptic axis; URGENT: the
   brief's k^2 = 1 rigidity is mode-dependent). Resumed 09:35 for the remaining 3 h on part 1 (unrestricted class T).
-- **M139 ENDED and refereed (B ACCEPTED, A open); X80 ENDED 13:52 (B proved by a local axis argument, A open),
-  referee running (cores 4-7, 3 GB)**; both since 4 Dec 08:43 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
+- **M139 ENDED and refereed (B ACCEPTED, A open); X80 ENDED 13:52 and refereed (B ACCEPTED, local;
+  A reduced to the axis; (N) for algebraic axes)**; both since 4 Dec 08:43 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
   holonomy allowed, so A is the analytic all-level form of (R5)'s conclusion; in R^3 it is (N) with W != 0).
 - **Suspension 11:38-12:39 (4 Dec):** every running lane gets 1 more hour, but not a lane that had finished on its own
   (the user). M139 had finished (12:42): its resume was stopped 12:54, collected, referee running (cores 0-3, 3 GB).
@@ -40,7 +40,8 @@ request, S4 by hand, X72's write-up, P6's map.
   with 1 h (CODEX_HOURS=1; move result.md to result_2.md first).
 - **M141 RUNNING** since 13:28 (Opus, cores 8-11, 3 GB, 4 h): symmetric pressure census at p = 7 (workstation),
   11, 13 (cluster); early test p = 7 complete with controls in 1.5 h.
-- **Theorem B with pressure** (Next lanes; cores 0-3 free): the user waits for X80's result (ends 13:54) before deciding.
+- **Pressure by X80's local method** (Next lanes; cores 0-7 free): X80 is in; asked the user. For the merge: the X80
+  referee's note that W != 0 on every (N) axis (W = -Hess psi(grad F x B, grad F x B), kappa > 0 by [d062b43e]) needs a check.
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
   cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
 - **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).

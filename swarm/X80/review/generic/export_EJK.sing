@@ -1,0 +1,5 @@
+// Referee: export X80's universal equations E (ode), J (yy), K (xx) as strings.
+execute(read("../../lane/axis_equations.sing"));
+write(":w E.txt",ode); write(":w J.txt",yy); write(":w K.txt",xx);
+print("exported");
+quit;

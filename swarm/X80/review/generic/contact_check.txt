@@ -1,0 +1,4 @@
+(a) True True
+(b) True
+(c) E: constant term at the zero jet = -A - 2*H - 6; linear part = -2*B*G0 - 2*B*V1 + G1*(28 - 2*A) + V0*(2*A - 36) - 2*V2
+(c) J: constant term at the zero jet = -A**2/12 + A*C/3 + A*H/3 - 7*A + 2*C*H/3 - 2*H + a - h2 + 29; linear part = 3*B*C*G2 + C*G3 + G0*(A*B/4 + 8*B*C/3 + B*H/3 - 11*B/2 + b - 3*h3) + G1*(A**2/3 - 5*A*C/2 - 20*A/3 + 11*C*H/3 + 173*C/3 + 28) + V0*(-2*A**2/3 - 6*A*C - 2*A*H/3 + 8*A - 20*C*H/3 + 38*C + 4*H + d0 - 24) + V1*(A*B/3 - 13*B*C/3 - 5*B/2) + V2*(-11*A*C/4 + A/3 + C*H/2 + 241*C/6 - 2)

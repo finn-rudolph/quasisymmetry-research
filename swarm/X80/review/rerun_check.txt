@@ -1,0 +1,26 @@
+Axis-geometry cubic checked.
+Single-point strain test checked.
+Curvature differential-field identities checked.
+Fixed-angle axis identities checked.
+Profile substitution weights checked.
+Algebraic torsion profile identities checked.
+Constant mixed normal Hessian checked.
+Variable mixed normal Hessian seed checked.
+Quadrupole magnitude identity checked.
+Axial dimension bound checked.
+Fields of normal Hessian projections checked.
+Vanishing diagonal normal Hessian checked.
+Exceptional torsion law checked.
+Profile speed equations checked.
+Algebraic slope classification checked.
+Torsion field large-speed face checked.
+Torsion field large-slope face checked.
+Torsion branch exponents checked.
+Differential fields of linear projections checked.
+Independent helical field checked.
+Fixed normal Hessian directions checked.
+Shape equation fibers checked.
+
+real	10m1.009s
+user	24m0.437s
+sys	0m2.129s
