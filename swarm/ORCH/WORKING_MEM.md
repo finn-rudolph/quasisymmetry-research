@@ -37,9 +37,12 @@ request, S4 by hand, X72's write-up, P6's map.
 - **Suspension 11:38-12:39 (4 Dec):** every running lane gets 1 more hour, but not a lane that had finished on its own
   (the user). M139 had finished (12:42): its resume was stopped 12:54, collected, referee running (cores 0-3, 3 GB).
   X80 resumed 12:54 until 13:54 after its final turn. X81 paused 12:46 for HSH1/HSH2; resumed 14:29 for 1 h after
-  HSH1's no-answer (344 GB cap); HSH2 still running (result_2.md holds the pause's report).
-- **M141 RUNNING** since 13:28 (Opus, cores 8-11, 3 GB, 4 h): symmetric pressure census at p = 7 (workstation),
-  11, 13 (cluster); early test p = 7 complete with controls in 1.5 h.
+  HSH1's no-answer (344 GB cap); the outage took most of that hour; final turn 15:44. HSH2 no answer too.
+  HXL1 (31660135, 1400G, 24 h) submitted 15:49: when it answers, resume X81 for 1 h (outage), then its referee.
+- **M141 RUNNING** since 13:28 (Opus, cores 8-11, 3 GB), limit extended to 18:45 after the network outage
+  (14:35-15:45; resumed by SendMessage 15:5x). Census jobs C13, C17, C11 lost to a quoting bug in census.sh (OUT
+  rows); the lane fixes and resubmits. Its 14:17 status: a new 3-dim family of non-Killing symmetric helical-axis
+  germs with pressure at levels <= 4 (vacuum slice = P*); old worktree mhd_m141 (e8852b8) still on the cluster.
 - **Pressure by X80's local method** (Next lanes; cores 0-7 free): X80 is in; asked the user. For the merge: the X80
   referee's note that W != 0 on every (N) axis (W = -Hess psi(grad F x B, grad F x B), kappa > 0 by [d062b43e]) needs a check.
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
