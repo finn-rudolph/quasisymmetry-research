@@ -1,4 +1,4 @@
-STATUS 09:34 | URGENT: k²=1 P2 admits an exact current deformation | now: lane closed at context wrap-up | since last: P2 quadratic screen and final report | next: independent review
+STATUS 09:35 | now: resumed unrestricted class T, invariant shear | since last: retained result_1.md | next: generate higher round-axis residuals and examine their elimination structure
 
 The fixed-field first-jet connection is a promising way to eliminate the mode for all exponents. I will use the explicit k^2=1/11 mode from X19 rather than choose a nullspace representative at each jet order. This keeps its normalization independent of truncation and permits an eventual characteristic-zero check. In parallel as a mathematical question I will look for a simpler removable-singularity argument on the straight isotropic lines. No runs or cluster requests yet. Inbox absent on initial inspection.
 
