@@ -164,11 +164,29 @@ def check(pt, p, M, F):
             'time': round(time.time() - t0, 1)}
 
 
+def _work(args):
+    pt, p, M = args
+    return pt, check(pt, p, M, field.Field(p))
+
+
 if __name__ == '__main__':
-    p, M = int(sys.argv[1]), int(sys.argv[2])
-    surv = json.load(open(sys.argv[3]))['survivors']
-    nmax = int(sys.argv[4]) if len(sys.argv) > 4 else len(surv)
-    F = field.Field(p)
-    for pt in surv[:nmax]:
-        pt = pt.get('pt', pt)
-        print(pt, check(pt, p, M, F), flush=True)
+    # usage: level5.py p M file.json [nmax] [--procs n]   (n worker processes; default 1)
+    argv = [a for a in sys.argv[1:]]
+    procs = 1
+    if '--procs' in argv:
+        i = argv.index('--procs')
+        procs = int(argv[i + 1])
+        del argv[i:i + 2]
+    p, M = int(argv[0]), int(argv[1])
+    surv = json.load(open(argv[2]))['survivors']
+    nmax = int(argv[3]) if len(argv) > 3 else len(surv)
+    pts = [pt.get('pt', pt) for pt in surv[:nmax]]
+    if procs == 1:
+        F = field.Field(p)
+        for pt in pts:
+            print(pt, check(pt, p, M, F), flush=True)
+    else:
+        import multiprocessing as mp
+        with mp.get_context('fork').Pool(procs) as pool:
+            for pt, r in pool.imap(_work, [(pt, p, M) for pt in pts]):
+                print(pt, r, flush=True)

@@ -1,4 +1,4 @@
-STATUS 16:21 | now: waiting for C11b, C13b, C17b (sub 15:57); result.md drafted | since last: saturation also in vacuum at p = 7 (ranks 1..7 up to N_12, then flat to N_30, also in the 9 vacuum coordinates); X31 at p = 13 rank 9 (true) at 32 of 40 points | next: read C11b, C13b OTHER survivors (Jacobian ranks, level 5 sample), C17b; finish result.md by 18:30
+STATUS 17:10 | now: C11b, C13b, C17b not returned yet (sub 15:57); one p = 13 slice (k0 = 4, s0) on the workstation to see the OTHER survivors | since last: X31: 30 of its F_13-points fail level 5 (control true); helical points mod 17: 4,216; P* reductions absent in this chart at p = 7, 11, 13, 17; result.md drafted (pending cluster) | next: OTHER survivors at p = 13: Jacobian ranks, level 5; C17b; result.md final by 18:35
 
 # M141 notes
 
@@ -116,3 +116,10 @@ STATUS 16:21 | now: waiting for C11b, C13b, C17b (sub 15:57); result.md drafted 
   then 7 up to N_30; rank 7 also in the 9 vacuum coordinates. So the conditions of order >= 2p add nothing at these
   points: the bound "rank <= p" is reached exactly at N_(2p-2), in vacuum as with pressure. [exact mod 7]
 - X31's points at p = 13 (40 of 1,232): rank 9 at 32 (the true codimension), 8 at 8 (degenerate points).
+- 16:52: level 5 on 30 of X31's F_13-points (`runs/level5_x31_p13.txt`): all 30 fail, EngineP's level-4 control
+  (C3, Q3) True at all 30; consistent with X31's theorem (level 5 leaves a 0-dimensional set). [internally checked]
+- level5.py has `--procs n` (multiprocessing); with 2 processes each point took 40 s instead of 20 s on my 4 cores
+  (flint threads compete), so it gives nothing here; default 1.
+- 17:05: helical points mod 17: 4,216 (3,944 non-Killing; `runs/hel_enum_p17.json`). None on the vacuum slice at
+  p = 7, 11, 13, 17, so P*'s reductions do not occur in this chart at these primes (D non-square at 11, 17; further
+  roots irrational at 7, 13). The brief's P* control is replaced by the exact vacuum-slice identity.

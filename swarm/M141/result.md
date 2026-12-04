@@ -10,6 +10,11 @@ levels as in `rules/COMMON.md`; "internally checked" means my own checks, no ref
    N_2m = X^(2m) Xi-hat(s0) stop being independent beyond order about 2p.
    - At p = 7 the Jacobian rank of (N_0, N_2, ..., N_30) in the 12 census coordinates is 7 = p at every non-Killing
      survivor of a slice. It is also 7 at X31's points, whose true codimension is 9 (rank 9 there at p = 11, 13).
+   - The rank grows by one per condition, from 1 at N_0 to p at N_(2p-2), and then stays flat to N_30: the
+     conditions of order >= 2p add nothing. The same happens in vacuum: the 24 artefacts on the vacuum slice
+     I2 = pp = I4 = 0 at p = 7 have rank 7 also in the 9 vacuum coordinates (`runs/jac_p7_vac_other.txt`).
+     M132's vacuum census used p >= 13, so it is not affected; any census at a prime below its number of
+     coordinates is.
    - So a census in d coordinates decides only for p comfortably above d. With pressure (12 coordinates) p = 7
      cannot decide: its full census leaves 10,212 survivors outside the known families, a 5-dimensional set of
      characteristic-7 artefacts. p = 13 is the first prime that can decide.
@@ -81,8 +86,12 @@ levels as in `rules/COMMON.md`; "internally checked" means my own checks, no ref
      third is divisible by R3 after substituting I2 from R0 (flint, exact).
    - A second derivation of levels <= 4, EngineHel (`lane/engine_hel.py`, EngineP on the helix), vanishes at the
      family's points and not at nearby non-members.
-   - F_p-points of the family: 168 (p = 7), 880 (p = 11), 1,456 (p = 13). Hurwitz checks of samples: Xi-hat jets
-     vanish to order 30, and kappa and T are constant. [exact]
+   - F_p-points of the family: 168 (p = 7), 880 (p = 11), 1,456 (p = 13), 4,216 (p = 17; 3,944 non-Killing).
+     Hurwitz checks of samples: Xi-hat jets vanish to order 30, and kappa and T are constant. [exact]
+   - P*'s reductions (the brief's second control) are not F_p-rational in this chart at p = 7, 11, 13, 17: no family
+     point lies on the vacuum slice there. At 11 and 17, D is a non-square; at 7 and 13 the further roots
+     (k0^2 = a, then k0) are not rational. So that control is replaced by the exact statement that the family's
+     vacuum slice is P*. [exact mod p]
 5. **Level 5** (`lane/level5.py` at census points; `lane/helical_level5.py` on the helical family).
    - `level5.py` takes EngineP at level(4) with the level-<=4 constants numeric and the level-5 constants e40..e04,
      j4, pp2 symbolic (sources beta3, bS[3], IS[5] from M23's engine_g0.py). It evaluates C42, C43, Q4 as Hurwitz
@@ -94,6 +103,7 @@ levels as in `rules/COMMON.md`; "internally checked" means my own checks, no ref
    - Killing control (`runs/helical_killctl_out.txt`): the helix is then the single point x = 0. At 4 Killing points
      the x^0 rows of levels <= 4 vanish and the level-5 rows are consistent.
    - Point tests: 4 random members mod 10007, the 2 p = 11 survivors and 3 p = 7 helical survivors fail.
+   - X31: 30 of its F_13-points fail level 5, with the level-4 control true at all (`runs/level5_x31_p13.txt`).
    - e31 = e13 = 0 (the brief's "to be checked"): not needed. The failure holds with them free.
    - Level 6 is not built: EngineP lacks the order-5 sources. It was not needed for the families.
 6. **Cluster p = 11, 13, 17.**
@@ -149,10 +159,10 @@ What is decided: (PENDING C13b, C17b)
   - The same mechanism probably decides any family whose orbit is an explicit Riccati or trigonometric curve. X31's
     family (kappa^2 harmonic) is the next candidate for this treatment.
   - [heuristic]
-- **The random model holds below the saturation order.**
-  - Each N_2m cuts by about 1/p up to order about 2p: p = 11 to N12; p = 13 to N14; p = 17 to N16 in the slices
-    above.
-  - Beyond that the counts stall at the families plus the artefacts.
+- **The random model holds until the counts reach the families (plus the artefacts).**
+  - Each N_2m cuts by about 1/p: p = 11 sub-slice to N12; the p = 13 and p = 17 slices to N14 (N8 to N14:
+    1.03e6, 79,639, 6,421, 599 at p = 13; 1.34e6, 78,936, 4,557, 292 at p = 17).
+  - Then the counts stall within a few orders at the family points plus, for p <= 13, the artefacts.
   - [exact counts; reading heuristic]
 
 ## Failures and scope
@@ -182,7 +192,12 @@ What is decided: (PENDING C13b, C17b)
 
 ## Unfinished runs, pending cluster requests
 
-(PENDING)
+- C13b (31661489), C17b (31661490), C11b (31661491), submitted 15:57 from a worktree pinned at 612cbf7:
+  (PENDING; see Results 6). Read-out: the merge lines in slurm.out (Killing control; HEL found / enumerated; X31
+  found / enumerated; OTHER count) and `merged_other.json`.
+- What to do with OTHER survivors: `lane/jac.py p 40 merged_other.json` (tangent dimension, ranks by order) and
+  `lane/level5.py p 12 merged_other.json [nmax]` (20 s per point).
+- Level 6 is not built.
 
 ## Ideas not pursued
 
