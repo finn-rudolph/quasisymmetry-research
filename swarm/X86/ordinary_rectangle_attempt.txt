@@ -16,17 +16,12 @@ DH projected polynomial ((13, 13), 188, 'c88a8163e22af5e0')
 T_DH projected polynomial ((13, 13), 188, 'e0cee460ead96383')
 T_c_sum projected polynomial ((14, 13), 202, '2010190957548792')
 T_d_difference projected polynomial ((13, 14), 202, '2deb28cccc3fae55')
-squarefree rate bound ((35, 0), 35, '19d3e5959ae4fb6f')
-r degree 1 T_DH remaining h degree 2
-r degree 1 T_c_sum remaining h degree 2
-r degree 1 T_d_difference remaining h degree 2
-r degree 1 admissible h degree 0
-r degree 1 T_DH remaining h degree 4
-r degree 1 T_c_sum remaining h degree 4
-r degree 1 T_d_difference remaining h degree 4
-r degree 1 admissible h degree 0
-r degree 1 guard is identically zero
-r degree 2 T_DH remaining h degree 4
-r degree 2 T_c_sum remaining h degree 4
-r degree 2 T_d_difference remaining h degree 4
-r degree 2 admissible h degree 0
+eliminate h T_DH current degree (333, 0)
+eliminate h T_c_sum current degree (217, 0)
+eliminate h T_d_difference current degree (217, 0)
+squarefree r ((35, 0), 35, '19d3e5959ae4fb6f') factor degrees [((1, 0), 1), ((1, 0), 1), ((1, 0), 1), ((2, 0), 1), ((30, 0), 1)]
+eliminate r T_DH current degree (0, 333)
+eliminate r T_c_sum current degree (0, 217)
+eliminate r T_d_difference current degree (0, 217)
+squarefree h ((0, 35), 35, 'f31d3ed31d3c4111') factor degrees [((0, 1), 1), ((0, 1), 1), ((0, 1), 1), ((0, 2), 1), ((0, 30), 1)]
+[Incomplete] X86 interrupted the two-variable standard-basis calculation on the resultant bounds. The completed witness run recomputes the required projection.

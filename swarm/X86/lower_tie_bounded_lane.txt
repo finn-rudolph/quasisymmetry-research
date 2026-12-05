@@ -1,0 +1,7 @@
+W31 5 3*theta**2*(-8*R**2*Z - 5*R*y + 256*Z*o*theta*y - 1024*Z*theta*y)/(512*(c - d)*(c + d))
+H 6 -theta**3*y*(8*K0*y + 1)
+J 10 -theta**4*y*(256*K0*c*theta*y**2 + 256*K0*d*theta*y**2 - 8*R**3*Z - 5*R**2*y + 256*R*Z*o*theta*y - 1024*R*Z*theta*y + 4096*Z**2*c*theta**2 + 4096*Z**2*d*theta**2 + 352*c*theta*y + 352*d*theta*y)/(64*(c + d))
+H41 8 3*Z*theta**4*(c + d)*(-8*R**2*Z - 5*R*y + 256*Z*o*theta*y - 1024*Z*theta*y)/(512*c*d*(c - d))
+H42 8 -3*Z*theta**4*(-8*R**2*Z - 5*R*y + 256*Z*o*theta*y - 1024*Z*theta*y)/(512*c*d)
+B 9 3*theta**4*y*(-8*R**2*Z - 5*R*y + 256*Z*o*theta*y - 1024*Z*theta*y)/(512*(c - d)*(c + d))
+complete

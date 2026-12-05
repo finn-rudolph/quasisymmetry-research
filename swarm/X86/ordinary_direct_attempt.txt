@@ -16,3 +16,4 @@ DH projected polynomial ((13, 13), 188, 'c88a8163e22af5e0')
 T_DH projected polynomial ((13, 13), 188, 'e0cee460ead96383')
 T_c_sum projected polynomial ((14, 13), 202, '2010190957548792')
 T_d_difference projected polynomial ((13, 14), 202, '2deb28cccc3fae55')
+[Incomplete] X86 interrupted the direct rational standard-basis calculation before it returned an answer.
