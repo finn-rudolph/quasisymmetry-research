@@ -4,13 +4,13 @@ The Laurent polynomials for the reduced vector field and for the undifferentiate
 rows come from raw.py. Integrate in the seven invariant coordinates; reconstruct
 the normalized quadrupole jets by (D+u) and (D+v). Scope is derivative orders 0..2.
 """
-import argparse
 from functools import cache
 from math import factorial
 
 from flint import fmpq_mpoly_ctx
 from qslib import singular
 
+from hilbert import EXPONENTS, checked_run, hilbert_commands, polynomial_from_basis
 from raw import INV, OUTPUT, STATE, face, principal_field, row, scores
 
 
@@ -107,38 +107,20 @@ def limit_generators():
     return homogeneous, out
 
 
-def polynomial_from_series(values, dimension_key, series_key):
-    assert int(values[dimension_key]) == 2
-    numerator = [int(x) for x in values[series_key].split(",")]
-    return sum(numerator), sum((1-j)*v for j, v in enumerate(numerator))
-
-
-def checked_run(script, timeout):
-    result = singular.run(script, timeout=timeout, max_rss_gb=2.4)
-    print(result.summary(), flush=True)
-    if not result.ok:
-        print(result.error_lines, result.fatal_lines, flush=True)
-        raise SystemExit(3)
-    print(result.values, flush=True)
-    return result.values
-
-
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--prime", type=int, default=0)
-    parser.add_argument("--timeout", type=int, default=420)
-    args = parser.parse_args()
     ring, polynomials = limit_generators()
     names = ring.names()
-    src = [singular.ring(args.prime, names), singular.ideal(polynomials, names),
+    src = [singular.ring(0, names), singular.ideal(polynomials, names), EXPONENTS,
            "ideal B=std(I); ideal J=I,h; ideal C=std(J);",
-           singular.emit("dimension", "dim(B)"), singular.emit("hilbert", "hilb(B,2)"),
-           singular.emit("boundary_dimension", "dim(C)"), singular.emit("boundary_hilbert", "hilb(C,2)")]
-    values = checked_run("\n".join(src), args.timeout)
-    full = polynomial_from_series(values, "dimension", "hilbert")
-    boundary = polynomial_from_series(values, "boundary_dimension", "boundary_hilbert")
-    print("characteristic", args.prime, "Hilbert polynomials (slope, constant)", full, boundary)
+           singular.emit("h9_zero", "int(reduce(h^9,B)==0)"),
+           singular.emit("h10_zero", "int(reduce(h^10,B)==0)"),
+           *hilbert_commands("B"), *hilbert_commands("C","boundary_")]
+    values = checked_run("\n".join(src), 420)
+    full = polynomial_from_basis(values, len(names))
+    boundary = polynomial_from_basis(values, len(names), "boundary_")
+    print("characteristic 0 Hilbert polynomials (slope, constant)", full, boundary)
     assert full == (4,72) and boundary == (4,30)
+    assert values["h9_zero"] == "0" and values["h10_zero"] == "1"
 
 
 if __name__ == "__main__":

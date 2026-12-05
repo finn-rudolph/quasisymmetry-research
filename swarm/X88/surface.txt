@@ -1,7 +1,9 @@
+full C3 grouping agrees coefficientwise
 [degree 2](t*C3-8*D^2q) = -2*y*Dq + (4-omF)*y^2/(4*t)
 spin derivative of remainder = -(c-d)/t+4*delta*t*c*d; spin derivative of Dy = 2*(c-d)
 on y=0, Dq=1: W11/i = -32*(h1 - h2)/q**2
 H03 after h2=h3=h1 = -8*t**2*(h0 - h1)*(h0 - h1 - 1)/(3*q**3)
+exchange of barred/unbarred inputs: C3 even, W11/i odd
 c=c(t): coefficient of Dw in C3 = 8c/t; solved Dw is affine in w
 [w^2] W11/i = 64*c + 128*c1
 [w*d^2] W11/i = -520*c - 128*ci*c1^2 - 320*c1 ; at Ec=-c/2: -392*c

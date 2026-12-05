@@ -4,8 +4,10 @@ All inputs are normalized raw rows from raw.py. For the cylinder use R_j and
 S_j and the ordinary derivation on t,c,d,y,w, rather than differentiating
 frame-dependent Bishop coordinates.
 """
+from fractions import Fraction
 import sympy as sp
-from raw import PROFILE, TorusRing, evaluate, face, row
+
+from raw import PROFILE, TorusRing, evaluate, face, raw_rows, row
 
 
 def extract(ring, f, **powers):
@@ -25,6 +27,15 @@ def quadratic_and_spin():
     env.update(a=c+d-(delta*t+y)/2, u=U*ci-twist, v=V*di+twist, r2=0*t, s2=0*t)
     # D^2(cd)=cd*(r2+s2+2uv). Both r2 and s2 have cancelled in the difference.
     remainder = ring.normal(t*evaluate(row("C3")[1],env,ring.one) - 16*c*d*env["u"]*env["v"])
+    a, b, u, v = env["a"], env["a"]+delta*t, env["u"], env["v"]
+    q, dq = c*d, d*U+c*V
+    hF, omF = env["hF"], env["omF"]
+    A, B = c*b+d*a, d*b+c*a
+    low = (4*q*(ti-hF)-8*q*A-2*ti*(c*c+d*d)+17*ti*B/2-23*ti*A/2
+           +(5*hF-env["hFF"])*ti+2*omF*ti*(A-B)
+           -env["omG"]*ti*(hF*(a+b)+2*(b-a)*(d*a-c*b)))
+    displayed = 16*(c+d)*dq-ti*(c*u+d*v)+4*q*(b*u+a*v)+(4-omF)*ti*a*b+low
+    assert not ring.normal(remainder-displayed)
     pieces = {}
     for ex, co in remainder.terms():
         degree = sum(ex[6:9])
@@ -36,6 +47,7 @@ def quadratic_and_spin():
     assert spin == -(c-d)*ti+4*delta*t*c*d
     dy = 2*(U+V-delta*t*y/2-env["hF"]+env["a"]**2+2*delta*t*c)
     assert c*dy.derivative(7)-d*dy.derivative(8) == 2*(c-d)
+    print("full C3 grouping agrees coefficientwise")
     print("[degree 2](t*C3-8*D^2q) = -2*y*Dq + (4-omF)*y^2/(4*t)")
     print("spin derivative of remainder = -(c-d)/t+4*delta*t*c*d; spin derivative of Dy = 2*(c-d)")
 
@@ -64,6 +76,18 @@ def ray():
 
 
 def cylinder():
+    swap = {"K0":"Kb0", "u0":"ub0", "g0":"gb0", **{f"Q{j}":f"Qb{j}" for j in range(4)}}
+    swap.update({v:k for k,v in swap.items()})
+    for name, sign in (("C3",1), ("L4_W11",-1)):
+        original, exchanged = {}, {}
+        for n, den, mon in raw_rows()[name]:
+            co = Fraction(n,den)
+            key = tuple(sorted((k,e) for k,e in mon))
+            reflected = tuple(sorted((swap.get(k,k),e) for k,e in mon))
+            original[key] = original.get(key,0) + co
+            exchanged[reflected] = exchanged.get(reflected,0) + sign*co
+        assert original == exchanged
+    print("exchange of barred/unbarred inputs: C3 even, W11/i odd")
     cs = ("c1", "c2", "c3")
     ring = TorusRing(("y", "w", "delta", *cs, *PROFILE))
     names, env = ring.names, ring.env.copy()

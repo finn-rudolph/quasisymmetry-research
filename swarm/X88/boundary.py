@@ -10,8 +10,8 @@ from math import comb
 from flint import fmpq_mpoly_ctx
 from qslib import singular
 
+from hilbert import EXPONENTS, checked_run, hilbert_commands, polynomial_from_basis
 from raw import OUTPUT, face, principal_field, row, scores
-from top import checked_run, polynomial_from_series
 
 
 R = fmpq_mpoly_ctx.get(("a", "u", "v", "eta", "g"))
@@ -89,6 +89,12 @@ def classify(rows, D):
         assert not D(a).compose(*args)
         assert not D(eta-root).compose(*args)
         assert all(not f.compose(*args) for derivatives in rows for f in derivatives)
+        # Two independent normals at a fixed smooth point, uniformly in G.
+        F, DF = rows[0][:2]
+        minor = F.derivative(0)*DF.derivative(3)-F.derivative(3)*DF.derivative(0)
+        sample = minor.compose(*args).compose(zero,one,2*one,zero,g)
+        assert sample and sample.total_degree() == 0
+        print("conic root", root, "normal minor at u=1,v=2", sample)
     print("a=0: Xi/(cdt^2) factorization, 16 row restrictions at order zero, both tangencies: exact")
 
     chart = fmpq_mpoly_ctx.get(("u", "v", "eta", "g"))
@@ -117,10 +123,9 @@ def boundary_hilbert(rows):
         src = [singular.ring(0, cover.names()[:4], params=params)]
         if not params:
             src.append("number g=0;")
-        src.extend([equations, "ideal B=std(I);", singular.emit("dimension", "dim(B)"),
-                    singular.emit("hilbert", "hilb(B,2)")])
+        src.extend([equations, EXPONENTS, "ideal B=std(I);", *hilbert_commands("B")])
         values = checked_run("\n".join(src), 180)
-        result = polynomial_from_series(values, "dimension", "hilbert")
+        result = polynomial_from_basis(values, 4)
         print(label, "boundary Hilbert polynomial (slope, constant)", result, flush=True)
         assert result == (4,constant)
 
