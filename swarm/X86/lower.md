@@ -28,4 +28,30 @@ Corrected \(H\) now gives \(S=-T/6+o(\max(|T|,|S|))\). All static errors are \(o
 \[
  m=1/3,\qquad \overline{t x^3}=-1/(8K_0).
 \]
-This excludes every other lower valuation at all profiles and \(K_0=0\) throughout the lower interval. It gives a fixed residue, with a further transverse test required at the tie.
+This excludes every other lower valuation and \(K_0=0\) throughout the lower interval. [Second raw coefficient check](lower_bound_lane.txt)
+
+## The remaining tie
+
+Write \(v=16U-2,\ h=16V-1,\ y=A/B^2\). The preceding argument gives \(z^2=O(T)\), \(A\asymp B^2\), and \(vz=O(A)\). For this last bound use the preceding \(kz=O(A)\) case, or bound \(kz\) by \(O(z^2+\sqrt{|F|}|z|+|A z|)\), where \(FT=(4-o)A^2\). In particular these estimates hold at \(o=4\).
+
+In the corrected short row \(J/A\), take the coefficient at \(T\). The only prospective orders are \(z^2,\ Bvz,\ T\). To see this, the static linear terms in both normals and the pure \(A\) term vanish identically in the rates. At \(A=0\) the dependence on \(B\) is affine, as in the bound above. In its \(Bz\) coefficient one has \(h-1=-v+O(F+n+v^2)\). Terms \(BFz,Bnz,Bv^2z\) are \(o(T)\) by the two estimates. All terms of order \(A z,A^2\) are also \(o(T)\). The exact coefficients of those three prospective terms are \(-64,0,-11/2\). On the right \(3S/T\) has residue \(-1/2\). Hence
+\[
+ \overline{z^2/T}=-5/64,\qquad v=O(\sqrt B).
+\]
+The second statement follows from \(vz=O(A)\) and \(z^2\asymp T\). [Short symbols in the review rows](short_symbols_review.txt) [Lane rows](short_symbols_lane.txt)
+
+Adjoin \(u=\sqrt B\) and use \(A=yu^4,\ T=yu^6,\ v=uR,\ z=u^3 Z\). The rates \(R,Z\) are bounded and \(Z\) is a unit. After solving \(W_{30}\) for \(n\), the \(u^5\) coefficient of \(W_{31}\) is a unit times
+\[
+ G=-8R^2 Z-5R y+256Z(o-4)y .
+\]
+Consequently, writing \(q=\bar R/\bar Z\), the three leading equations give
+\[
+ \bar y=-64\bar Z^2/5,\qquad K_0=5/(512\bar Z^2),\qquad
+ o=4-5q(q-8)/2048 .
+\]
+No simple-root assumption on \(q\) is needed. For the next equation put \(\hat r=1+uR,\ h_N=1-16F+16n\), so the full shifted rate of \(d\) is \(h_N/\hat r\). On the \(W_{30}\) graph subtract a multiple of \(W_{31}\) from \(\hat r H_{41}\), namely
+\[
+ \left(\frac{c(5h_N+3\hat r)-d(5\hat r^2+3\hat r)}{128cd}
+       + u^3 Z\frac{(c+d)^2}{cd}\right)W_{31}.
+\]
+All coefficients of this expression through weight eight vanish **identically**, before the three leading equations are imposed. At weight nine the substitution just displayed gives \(8\bar Z^3(c+d)/(5cd)\), a unit at the generic positions. Thus the last \(m=1/3\) tie fails its transverse test, including the multiple root and all higher rate corrections. Together with the upper argument this excludes the equal-rate locus for every \(0<m<1\) in the intermediate chart. [Weighted graph](lower_tie.py) [Transverse coefficient](tie_next_review.txt) [Second raw table](tie_next_lane.txt) [Reproduction](tie_next.py)

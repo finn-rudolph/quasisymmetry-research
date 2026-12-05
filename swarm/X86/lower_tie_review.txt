@@ -1,1 +1,2 @@
 W31 5 3*theta**2*(-8*R**2*Z - 5*R*y + 256*Z*o*theta*y - 1024*Z*theta*y)/(512*(c - d)*(c + d))
+[sw] stopped after 900s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
