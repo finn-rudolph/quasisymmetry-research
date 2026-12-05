@@ -53,6 +53,8 @@ not only a second solver of the same system.
 
 - A statement on slices or sample points says nothing about isolated exceptional parameter values.
 - Float64 cannot tell an exact zero from 1e-12.
+- When an engine differentiates a truncated series, truncate at least one order above the highest degree the
+  derivative must see; otherwise terms vanish silently.
 - msolve misreads many input forms without an error: write inputs with `qslib.msolve.write_input` or lint them
   (`python -m qslib.msolve lint`). Its `-S` does not reliably saturate; use an explicit inverse. Reading answers:
   `qslib/README.md`.

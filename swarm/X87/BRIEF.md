@@ -73,3 +73,9 @@ The pole table at levels 5-6 (`REVIEW_1.md`, Next lanes 1): exclude each of the 
 algebraic orbits with varying curvature, the pressure version of X75 [c398917b]. Start with the bounded-tilt,
 bounded-speed type; M23's curves and X31's point must pass level 5 there and fail level 6. Time limit 3 h from 5 Dec
 13:20.
+
+## Continuation 2 (5 Dec 15:15, 4 h)
+
+The bounded curvature poles with r = -1 at level 6 (`REVIEW_2.md`, open question 1, Next steps 1 and 4): exclude
+them, or name the stratum where one survives. M23's class sits at r = -1 and is the control: it must fail there by its
+five-power unit. Time limit 4 h from 5 Dec 15:15.
