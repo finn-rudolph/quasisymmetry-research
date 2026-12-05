@@ -1,0 +1,24 @@
+cluster_out.py copy of job 31689879 (request M141/C19), 12-05 02:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31689879|M141c19_2|mit_preemptable|COMPLETED|0:0|07:10:26|1-00:00:00|2026-12-04T19:34:17|2026-12-05T02:44:43|0|node3008|32|128G||~/orcd/scratch/orch/mhd_m141b|~/orcd/scratch/orch/mhd_m141b/../out/M141/C19/k4_5_6/slurm.out
+31689879.batch|batch||COMPLETED|0:0|07:10:26||2026-12-04T19:34:17|2026-12-05T02:44:43||node3008|32||102596644K||
+31689879.extern|extern||COMPLETED|0:0|07:10:26||2026-12-04T19:34:17|2026-12-05T02:44:43||node3008|32||||
+31689879.0|bash||FAILED|127:0|00:00:01||2026-12-04T19:49:06|2026-12-04T19:49:07||node3008|32||1580K||
+31689879.1|bash||COMPLETED|0:0|00:00:11||2026-12-04T19:49:31|2026-12-04T19:49:42||node3008|32||6812K||
+
+== Slurm log slurm.out (1112 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m141b/../out/M141/C19/k4_5_6/slurm.out
+host node3008 job 31689879 restart 0 start 2026-12-04T19:34:19-05:00 checkout 612cbf77: K0S='4 5 6' bash swarm/M141/cluster/census.sh 19 32 ../out/M141/C19/k4_5_6 32 40
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+p 19: 96 slice files; grid points 45728596332; stage-1 survivors (N_0..N_8) 260372144
+positive control: Killing points expected 133709346, found 133709346, equal in every slice: True
+non-Killing alive after N_k: {'N8': 126662798, 'N10': 6673756, 'N12': 352360, 'N14': 20366, 'N16': 2838, 'N18': 1892, 'N20': 1848, 'N22': 1842, 'N24': 1842, 'N26': 1842, 'N28': 1842, 'N30': 1842, 'N32': 1842, 'N34': 1842, 'N36': 1842, 'N38': 1842, 'N40': 1842}
+non-Killing survivors of all orders <= 40: 1842
+     968  X31 kappa-var T-var P-var
+     874  HEL kappa-const T-const P-var
+X31 family points on the census domain (direct enumeration): 4952; found among the survivors: 968
+helical family: non-Killing points mod p 5396; found among the survivors: 874
+survivors outside X31 and the helical family: 0 (merged_other.json); the first 200:
+rc=0 end 2026-12-05T02:44:42-05:00
+
