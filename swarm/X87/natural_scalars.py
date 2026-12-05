@@ -5,7 +5,6 @@ from flint import fmpq_mpoly_ctx,Ordering
 from qslib import msolve
 
 from pole_system import compact,primitive,NAMES as ORIGINAL
-from pole_paths import SCRATCH
 
 
 NAMES=("c","b","A","d","p","i","N")

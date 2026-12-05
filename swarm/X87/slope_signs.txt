@@ -1,3 +1,5 @@
 23 residual polynomials match under N -> -N through k^-4.
 The sole nonconstant guard is N!=0 in both systems.
+A=1 flux identity recovered without dividing by A-1
+Equation (1) holds at both exceptional nonzero slopes for arbitrary complex profiles.
 COMPLEX_EXCEPTIONAL_SLOPES_IDENTIFIED

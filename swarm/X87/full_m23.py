@@ -1,6 +1,5 @@
 """Compare the raw depth-seven table with original M23 rows at exact Laurent germs."""
 import json
-from pathlib import Path
 
 from flint import Ordering,fmpq,fmpq_mpoly,fmpq_mpoly_ctx
 

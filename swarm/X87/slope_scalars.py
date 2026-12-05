@@ -2,8 +2,7 @@
 import argparse
 import json
 from collections import defaultdict
-from hashlib import sha256
-from flint import fmpq_mpoly,fmpq_mpoly_ctx,Ordering
+from flint import fmpq,fmpq_mpoly,fmpq_mpoly_ctx,Ordering
 from qslib import msolve
 
 from pole_paths import SCRATCH
@@ -59,7 +58,6 @@ def write(slope,depth,physical,path,prime,weight,settings=None):
     ps=rows(slope,depth,physical)
     guard=G["N"]
     if settings:
-        from flint import fmpq
         assert set(settings)<=set(NAMES)
         imgs=[CTX.constant(fmpq(settings[s])) if s in settings else G[s] for s in NAMES]
         guard=guard.compose(*imgs)

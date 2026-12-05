@@ -1,3 +1,4 @@
+Unrestricted raw boundary rows reproduce b02, b20, pp, c30 by unit pivots: [('C32_h1', 'b02'), ('C42_h2', 'b20'), ('C32_h2', 'c30'), ('Q2_h2', 'pp')]
 4 nu I4 = -i p - 2 d p + 6 d i + p - d nu^2 X
 76 raw nonzero coefficients jointly affine in ['e13', 'e31', 'g05', 'g23', 'g41']
 Riccati, Q2 and C32 use no quartic or quintic odd constants.

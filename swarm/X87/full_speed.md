@@ -32,7 +32,7 @@ Use the seven coordinates and the row normalizations of [level6.md](level6.md). 
 |---|---|
 | \(\kappa^4\) | 0 |
 | \(\kappa^2\) | 4 |
-| (1) | 5 if \(B=0\), 6 otherwise |
+| \(1\) | 5 if \(B=0\), 6 otherwise |
 | \(\kappa^{-2}\) | 7 except at \(B=\pm J\), where it is 6 |
 | \(\kappa^{-4}\) | 7 except at \(B=\pm J, C=0\), where it is 6 |
 
@@ -48,7 +48,7 @@ The nonzero leading coefficient of \(H\) therefore determines exactly when the s
 
 On \(X(1-X^2)\ne0\) set \(v=\nu^2 X, R=I_2/(\nu X), U=(P_1+dX-I_2^2)/X, A=X^2\). Thus \(i=vR, p=v(U+2R)\). The remaining equations use \(b=\tilde b_{11},c=\tilde c_{03},d,v,R,U,A\). All other profiles and jets used by the finite system have been eliminated by divisions by units on this chart. The residual equations are even in \(X\) after removal of common unit factors. Each solution of these scalar equations lifts to a solution of the truncated system, by choosing \(X^2=A, \nu^2=v/X\) and substituting into the recorded pivots. Existence of an algebraic orbit requires the subsequent coefficients as well. [Scalar normalization](full_scalar.py) · [Exact compact system](pole_system.py)
 
-There are six residual equations through curvature power zero. One of them is the following necessary relation involving only the profiles and the initial slope
+There are six residual equations through curvature power zero, thirteen through \(\kappa^{-2}\), and twenty-one through \(\kappa^{-4}\). One of them is the following necessary relation involving only the profiles and the initial slope
 \[
  15\nu^2 (d+4p)X+d(17p-18i)+36i^2+540ip-270p^2-16p=0. \tag{1}
 \]
@@ -57,7 +57,7 @@ In the normalized scalar rows let \(D=(Q5_{h5}-C53_{h5})/(16A)\). Exact polynomi
 3D-(40d+120vR+180v-107)Q4_{h4}
 =-10A\{16dR+17dU+15d+36vR^2-540vRU+120vR-270vU^2+60vU-32R-16U\}.
 \]
-Multiplying the brace by \(v\) gives (1). If \(d+4p\ne0\), the pressure, current and transform profiles fix the first tilt correction at every pole in this chart. For physical profiles that correction is real. The eliminated system and its guards impose no reality condition on the place itself. [Identity and guard checks](pole_system.py) · [Transformation to physical scalars](natural_scalars.py)
+Multiplying the brace by \(v\) gives (1). At \(X=\pm1\) direct characteristic-zero row reduction gives the same relation for complex profiles. If \(d+4p\ne0\), the pressure, current and transform profiles fix the first tilt correction at every pole with nonzero initial slope. For physical profiles that correction is real. The eliminated system and its guards impose no reality condition on the place itself. [Identity and guard checks](pole_system.py) · [Transformation to physical scalars](natural_scalars.py) · [Exceptional nonzero slopes](slope_signs.txt)
 
 For real profiles \(b=0\) follows from the boundary equation for \(b_{02}\), since \(J=\pm\mathrm i\). The boundary equation for \(c_{30}\) gives equality of the two physical odd cubic coefficients, so \(c=0\) in the chosen gauge. These constraints follow from reality of the profiles at any complex pole.
 
@@ -85,7 +85,7 @@ Substitute each of these motions into the full lower hierarchy and the four uppe
 
 ## The zero-quadrupole control
 
-On \(P=T=0\), \(l=-x, z=-h\), and Riccati integrates to \((x/J)^2=1-2\alpha h+h^2\). At either pole of M23's physical class \(\alpha>1\), the five local powers \(4,2,0,-2,-4\) imply X31's rational unit. This control passed level 5 and fails level 6 as required. [Five-power argument](g0_local.py) · [Accepted control](REVIEW_2.md) · [Rational certificate](../X31/fifth_theorem.md)
+On \(P=T=0\), \(l=-x, z=-h\), and Riccati integrates to \((x/J)^2=1-2\alpha h+h^2\). At either pole of M23's lower class \(\alpha>1,\ F_4=D_4=0\), the five local powers \(4,2,0,-2,-4\) imply X31's rational unit. This control passed level 5 and fails level 6 as required. [Five-power argument](g0_local.py) · [Accepted control](REVIEW_2.md) · [Rational certificate](../X31/fifth_theorem.md)
 
 The same conic calculation also excludes the complex extension of this class. For \(\alpha(\alpha^2-1)I_2\nu\ne0\), the Laurent coefficients in \(1,x/J\) are independent. X31's elimination divides only by these units, and its Bézout product is an identity over the rationals. At \(\alpha=0\) and on the irreducible conic with \(I_2=0\), a direct two-component reduction gives two further rational Bézout products. At \(\alpha=\pm1\) the two factors give stationary slopes. The exceptional conic checks use all polynomial coefficients on the lower orbit. [Conic equations](full_g0.py) · [Exceptional guard checks](complex_g0.py) · [Rational products](complex_g0.txt)
 
@@ -111,3 +111,38 @@ The order-three pivot gives the independent identity
 It holds at every initial slope. If \(d\ne0\), real profiles force \(X\in\mathbb R\). If \(d=0,\ p\ne0\), equation (1) does the same on the generic chart. The exceptional slopes \(0,\pm1\) are already real. If \(d=p=0\) and \(X\) were nonreal, (1) would give \(i=0\), and the generic real-profile \(Q4_{h4}\) becomes \(18N^3\), where \(N=\nu^2X\ne0\). Thus **every surviving physical full-speed place has real \(X\)**. Real here refers to the Taylor coefficient \(X\) in \(x/J\). The place is still a point on the complex normalization. [Universal \(I_4\) identity](reality.py) · [Coefficient checks](reality.txt) · [Degenerate row](real_pole_system.py)
 
 For real \(X\), \(P_1\) is real by the pressure boundary equation. Riccati, \(Q_2\) and \(C_{32}\) determine the successive state jets over the reals once \(b=c=0\). Their remaining input profiles through cubic order are real, and their pivots are real after the fixed factor \(J\) is removed. The stored odd quartic and quintic strengths are purely imaginary. Every raw row in the five-power window has real coefficients in these stored variables and is jointly affine in them. Taking the real part therefore gives a necessary system with \(\tilde e_{13}=\tilde e_{31}=\tilde g_{05}=\tilde g_{41}=0\) in the chosen gauge. The affine assertion is checked term by term in all 76 nonzero raw coefficients. Thus this restriction applies also to orbits whose physical odd strengths are nonzero. [Verification](reality.py)
+
+On the symmetric necessary system with \(X=0\), the ordinary characteristic-zero standard basis of the equations through \(\kappa^0\) is \([1]\). For \(X\ne0\), put \(A=X^2\) and \(N=\nu^2X\). In the following checks, the \(A=1\) equations are generated on the chart \(X\ne0\) without dividing by \(1-A\). At \(A=1\) polynomial row operations recover (1) with only \(N\) inverted. The square-slope change thus covers both signs. [Real systems](real_pole_system.py) · [Exact checks](physical_cert.py) · [Transcript](physical_cert.txt)
+
+* If \(p=0\), (1) gives \(d=-36N\rho^2/(15-18\rho)\), with \(\rho=i/N\). At \(\rho=5/6\) the equation would give \(25N=0\), so that denominator is a unit. Substitute into the nine symmetric equations and, for \(A\ne1\), the six generic real-profile constraints. At \(A=1\), eliminating \(N\) by pairwise resultants gives gcd \(\rho^4(6\rho-17)\) up to a scalar. At both potential roots the original specialized polynomials in \(N\) have gcd 1 after removing powers of \(N\). On \(A\ne1\), eliminating \(A\) and then \(N\) gives gcd \(\rho^{24}\). At \(\rho=0\) one has \(d=p=i=0\), already excluded by \(18N^3\).
+* If \(15N+17p-18i=0\), set \(u=p/N,\ t=(15+17u)/18=i/N\). Equation (1) gives \(NM=16u\), where \(M=60u+36t^2+540tu-270u^2\). At \(u=0\), \(M=25\), so \(uM\ne0\) throughout this case. Substitute \(N=16u/M,\ p=Nu,\ i=Nt\). At \(A=1\) the pairwise resultants in \(d\) have gcd 1 after removing the units \(u,M\). On \(A\ne1\) the same computation eliminates \(A\) first and again yields gcd 1. Each resultant is necessary even when the specialized degree in the eliminated variable drops. Every gcd and division is over the rationals. [Resultant construction and products](physical_cert.py)
+
+Consequently the exact surviving **necessary real-profile stratum** has \(X\in\mathbb R^\times,\ p\ne0,\ 15N+17p-18i\ne0\). In coordinates \(u=p/N,\ t=i/N\) it has
+\[
+ d=\frac{16u-N(60u+36t^2+540tu-270u^2)}{15+17u-18t},
+ \qquad A=X^2,\quad N=\nu^2X .
+\]
+The nine real-part compatibilities through \(\kappa^0\) still apply throughout. The unrestricted complex finite system through \(\kappa^{-4}\) applies as well. No orbit on this remaining stratum has been constructed.
+
+## Modular evidence and limits
+
+At each of 65521 and 49157 the following saturated ideals have reduced basis \([1]\).
+
+| Initial slope and profile assumptions | Last upper coefficient used |
+|---|---|
+| \(X=0\), all complex profiles | \(\kappa^0\) |
+| \(X=\pm1\), all complex profiles | \(\kappa^{-2}\) |
+| \(X(1-X^2)\ne0\), \(b=c=0\), all other profiles complex | \(\kappa^0\) |
+
+The exceptional systems are generated by specializing the universal raw rows before pivoting. Their only nonconstant guard is \(\nu^2\ne0\). The two signs at \(X=\pm1\) have identical residual polynomials through the five-power window under \(\nu^2\mapsto-\nu^2\) in the normalized complex constants. On the generic chart the guard is \(vA(A-1)\ne0\). All runs used explicit weight-4 inverse variables. At the two primes these results cover every real-profile candidate, including complex places. Their characteristic-zero status is CLAIM outside the exact exclusions above. [Validated inputs and eight modular units](finite_mod.txt) · [Driver](finite_mod.py) · [Sign identity](slope_signs.py) · [Sign comparison](slope_signs.txt)
+
+The unweighted direct rational computations on the unrestricted exceptional systems and on the generic real-profile system did not finish in the short workstation runs. A direct modular basis on the unrestricted generic complex system at \(\kappa^{-2}\) returned no answer on the workstation. The three cluster requests address these cases. [Commands, resources and decision criteria](cluster/README.md)
+
+To reproduce the real-profile certificates, set the odd coefficients \(\tilde b_{11},\tilde c_{21},\tilde c_{03},\tilde e_{13},\tilde e_{31},\tilde g_{41},\tilde g_{05}\) to zero with separate `--set name=0` flags. Run the following with the standard lane launcher, after the raw table has been generated.
+
+| Script and arguments, with those seven flags on the first two lines | Output |
+|---|---|
+| `full_elim.py 7 --set X1=0 --tag sym0_` | symmetric zero-slope equations, SHA-256 `f5d7a32f1d05ab8f298688591b9bdb157568ac360da49ea9bf2b30eeb40a46b6` |
+| `full_elim.py 5 --ix --tag symnonzero_` | symmetric nonzero-slope equations, SHA-256 `a4907b7b403462b74816d5fc6e08f10c55ebfa0e2bdf903caef9acb82c504cb7` |
+| `full_scalar.py symnonzero_5 --keep-discriminant --out symnonzeroscalar` | normalized system, SHA-256 `395985c95f8d5fcb215d2c7af3424115732bc4fce0e65a79154f658a4065caf6` |
+| `physical_cert.py` | rational standard basis and four resultant checks |

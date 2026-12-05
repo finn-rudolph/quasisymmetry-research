@@ -31,7 +31,8 @@ def axis_flux(rows):
     ctx=next(iter(rows.values())).context()
     imgs=[ctx.constant(1) if s=="A" else g for s,g in zip(ctx.names(),ctx.gens())]
     values={name:p.compose(*imgs) for name,p in rows.items()}
-    d,p,i,N=[F[s] for s in ("d","p","i","N")]
+    generators=dict(zip(ctx.names(),ctx.gens()))
+    d,p,i,N=[generators[s] for s in ("d","p","i","N")]
     target=clean(15*N*(d+4*p)+d*(17*p-18*i)+36*i*i+540*i*p-270*p*p-16*p,[N])
     basis={}
     for label,q in sorted(values.items(),key=lambda t:(t[1].total_degree(),len(t[1]),str(t[1].leading_coefficient()),t[0])):
