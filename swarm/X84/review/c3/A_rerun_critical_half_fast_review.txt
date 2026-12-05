@@ -1,0 +1,5 @@
+full physical field and rows at weight four
+positions 2 3 pivot H30 H41
+non-unit positional minors 4 variables [b, hF, hFF, lGG, mFGG, omG]
+basis length 1 unit True
+complete

@@ -1,0 +1,26 @@
+H30 order 6 core 16*W**2 + 4096*W*j - W - 176*j | other symbols []
+W30 order 8 core -384*W**3 - 49152*W**2*j + 40*W**2 + 3712*W*j - W + 12288*j**2 - 80*j | other symbols []
+H41 order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+H42 order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+H40 order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+Tz order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+DH30 order 8 core 16*W**3 + 3840*W**2*j - W**2 - 544*W*j + 256*j**2 + 24*j | other symbols []
+DW30 order 10 core -768*W**4 - 135168*W**3*j + 64*W**3 + 16128*W**2*j - W**2 + 274432*W*j**2 - 1024*W*j - 6912*j**2 + 24*j | other symbols []
+DH41 order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+DH42 order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+DH40 order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+DTz order 8 core -16*W**3 - 2304*W**2*j + W**2 + 64*W*j + 1280*j**2 | other symbols []
+DDH30 order 10 core 3072*W**4 + 491520*W**3*j + 320*W**3 - 39936*W**2*j - 48*W**2 + 17858560*W*j**2 + 12288*W*j + W - 788480*j**2 - 592*j | other symbols []
+DdH41 order 10 core 6144*W**4 + 1032192*W**3*j - 192*W**3 + 22528*W**2*j - 28*W**2 + 212992*W*j**2 - 6656*W*j + W + 7168*j**2 + 176*j | other symbols []
+DdH42 order 10 core -6144*W**4 - 1228800*W**3*j + 64*W**3 + 51200*W**2*j + 36*W**2 + 3063808*W*j**2 - 896*W*j - W - 109568*j**2 + 16*j | other symbols []
+DdH40 order 10 core -55296*W**4 - 9682944*W**3*j + 4416*W**3 + 864256*W**2*j - 44*W**2 + 22528000*W*j**2 - 39936*W*j - W - 865280*j**2 + 784*j | other symbols []
+DiTz order 10 core 3072*W**4 + 98304*W**3*j - 1088*W**3 - 70656*W**2*j + 72*W**2 + 1802240*W*j**2 + 1536*W*j - W - 40960*j**2 + 16*j | other symbols []
+(a) own face ideal over Q, units inverted: dim -1 basis 1
+z pivot -192*id^2*V^3
+(b) H30 / H = j/c**4 | unit monomial: True
+(b) W30 / W = j/c**5 | unit monomial: True
+(b) H41 / B = j**2/(c**7*d) | unit monomial: True
+(b) H42 / B2 = j**2/(c**7*d) | unit monomial: True
+(b) H40 / J = j**2/(c**7*d) | unit monomial: True
+(b) Tz / Z = -d/(c*j) | unit monomial: True
+complete

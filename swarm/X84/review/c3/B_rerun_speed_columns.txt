@@ -1,0 +1,12 @@
+z pivot -192*id^2*V^3
+z pivot -192*id^2*V^3
+sum weight 5 d power 1 other symbols []
+43 weight 5 d power 1 other symbols []
+44 weight 5 d power 1 other symbols []
+x_j on B -16384*(42752*o - 169919)/19683
+x_sigma minus x_B first r 17920/243 first j -65536*(73728*K*o - 294912*K - 35840*o + 166985)/19683
+radial H/j first r -16 first j 2048*(32768*K*o - 131072*K - 2304*o + 9513)/2187
+eliminate r/j -8388608*(105472*K*o - 421888*K - 110880*o + 521955)/531441
+431 j3 at x0 2048*(32768*K*o - 131072*K - 2304*o + 9513)/729
+441 j3 at x0 1024*(32768*K*o - 131072*K - 2304*o + 9513)/729
+complete

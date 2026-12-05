@@ -1,0 +1,12 @@
+z pivot -192*id^2*V^3
+DW30 vs lane DW : in span (c**6/j, {k0: 1, k1: -20})
+DdH41 vs lane DB : in span (c**8/j**2, {k0: 1, k1: -24})
+DdH42 vs lane DB2 : in span (c**8/j**2, {k0: 1, k1: -24})
+DiTz vs lane DZ : in span (c**2*j, {k0: -1, k1: 12})
+DH30 vs lane DH : in span (c**5/j, {k0: 1, k1: -16})
+DDH30 vs lane DDH : NOT in span None
+complete
+
+real	1m16.632s
+user	1m15.575s
+sys	0m0.749s

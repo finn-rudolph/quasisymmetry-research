@@ -1,0 +1,7 @@
+H30 K pivot -96*a*f
+own triple ideal over Q (K solved from H30, a j f inverted): dim -1 basis 1
+complete
+
+real	0m19.200s
+user	0m18.954s
+sys	0m0.156s

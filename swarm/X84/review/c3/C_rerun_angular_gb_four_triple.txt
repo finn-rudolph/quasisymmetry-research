@@ -1,0 +1,4 @@
+z pivot -192*id^2*V^3
+four_triple 0 rows [('W', 20), ('B', 16), ('B2', 16), ('Z', 16), ('DW', 30), ('DB', 31), ('DB2', 31), ('DZ', 31)]
+dim -1 chars 1 basis 1
+complete

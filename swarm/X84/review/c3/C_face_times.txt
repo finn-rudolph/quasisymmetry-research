@@ -1,0 +1,11 @@
+C_face 1 2 3 1 6 general rc=0 8s
+C_face 1 3 5 2 10 general rc=0 4s
+C_face 1 2 4 2 10 general rc=0 7s
+C_face 2 1 4 2 10 general rc=0 6s
+C_face 1 1 2 1 6 general rc=0 60s
+C_face 1 2 3 1 6 omF4 rc=0 4s
+C_face 1 1 2 1 6 omF4 rc=0 10s
+C_face 1 2 4 2 10 omF4 rc=0 4s
+C_face 2 2 6 3 15 general rc=0 5s
+C_face 2 2 6 3 15 omF4 rc=0 2s
+done

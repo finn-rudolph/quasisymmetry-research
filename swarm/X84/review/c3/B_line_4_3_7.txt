@@ -1,0 +1,26 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+p=7/4 m=3/4: v(L)=3/4 v(j)=1/4 order 12 [0s]
+affine W30 P pivot order 9 -1/192*ic^3*V P mod q^4 [2s]
+  on (P,z): W30 None  [2s]
+  on (P,z): W31 None  [2s]
+  on (P,z): H30 10 (-1280*V**2*c**2 + 8*V*X*c + X**2*w4)/(576*c**2) [2s]
+  on (P,z): H31 None  [2s]
+  on (P,z): H32 None  [2s]
+  on (P,z): H33 None  [2s]
+  on (P,z): H40 None  [2s]
+  on (P,z): H41 None  [2s]
+  on (P,z): H42 None  [2s]
+  on (P,z): H43 None  [2s]
+  on (P,z): H44 None  [2s]
+Traceback (most recent call last):
+  File "swarm/X84/review/c3/B_line.py", line 39, in <module>
+    Xs, ox, px = solve_unit(r, on['H42'], 'X', X0, order)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/X84/review/c3/B_last.py", line 132, in solve_unit
+    ipiv = r.inv_monomial(piv)
+           ^^^^^^^^^^^^^^^^^^^
+  File "swarm/X84/review/c2/own_lib.py", line 90, in inv_monomial
+    assert len(terms) == 1, ("not a monomial", f)
+           ^^^^^^^^^^^^^^^
+AssertionError: ('not a monomial', 0)

@@ -1,0 +1,12 @@
+lane cubic forms loaded 3.0 s
+row C3 shifted by q^1 (accurate through q^5)
+pivots C3 8*c W11 32*d
+r = 2: det 117/1048576*ic^3*id^2
+   H41 first q^3: terms 8 | ratio to lane A^3 coefficient: 1
+   H42 first q^3: terms 8 | ratio to lane A^3 coefficient: 1
+   DW30 first q^3: terms 8 | ratio to lane A^3 coefficient: 1
+   DW31 first q^3: terms 8 | ratio to lane A^3 coefficient: 1
+   DH41 first q^3: terms 12 | ratio to lane A^3 coefficient: 1
+   DH42 first q^3: terms 12 | ratio to lane A^3 coefficient: 1
+   time 106.5 s
+complete

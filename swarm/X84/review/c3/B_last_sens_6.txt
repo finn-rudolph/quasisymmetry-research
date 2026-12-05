@@ -1,0 +1,11 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+W31 v(d/dP) 6  v(d/dX) None  v(d/dV) None  v(row at X0) None [5s]
+W30 v(d/dP) 3  v(d/dX) None  v(d/dV) None  v(row at X0) None [6s]
+H30 v(d/dP) 2  v(d/dX) 5  v(d/dV) 5  v(row at X0) 5 [7s]
+H41 v(d/dP) 3  v(d/dX) 6  v(d/dV) 6  v(row at X0) None [9s]
+H42 v(d/dP) 3  v(d/dX) 6  v(d/dV) 6  v(row at X0) None [10s]
+H40 v(d/dP) 3  v(d/dX) 6  v(d/dV) 6  v(row at X0) None [11s]
+H43 v(d/dP) 3  v(d/dX) 6  v(d/dV) 6  v(row at X0) None [12s]
+H44 v(d/dP) 3  v(d/dX) 6  v(d/dV) 6  v(row at X0) None [14s]
+complete [14s]

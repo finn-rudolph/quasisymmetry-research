@@ -1,0 +1,16 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+omega_F 1/2 K0 0 profiles {'b': '18/17', 'hF': '6/23', 'hFF': '13/4', 'hFFF': '-31/18', 'hFFFF': '23/5', 'omG': '-18', 'lFF': '-5/14', 'lFG': '9/2', 'lGG': '-24/7', 'mFFF': '3/23', 'mFFG': '37/17', 'mFGG': '16/3', 'mGGG': '7/11'} [1s]
+numeric c, d, X {'c': '3/7', 'd': '-5/4', 'X': '2/3'} [5s]
+ratio 1/4 V0 56/9 [5s]
+W31 z pivot -179830784/6075 [5s]
+H30 : P pivot order 2 343*(3*w**5 - 3*w**4 + 3*w**3 - 3*w**2 - 5*w - 21)/5832 ; P mod q^7 [5s]
+   before the mu solve: W30 first q-order 6 (37783*w**2 - 452487*w - 1665461)/47628 [5s]
+Traceback (most recent call last):
+  File "swarm/X84/review/c3/B_ftie.py", line 189, in <module>
+    mm, om, pm = solve_small(on[murow], 'w', r.zero, 'S1')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/X84/review/c3/B_ftie.py", line 132, in solve_small
+    assert k > op, ('not a root at the pivot order', var, k, op, to_sympy(r, qcoeff(r, res, k)).factor())
+           ^^^^^^
+AssertionError: ('not a root at the pivot order', 'w', 6, 6, -33989/972)

@@ -1,0 +1,19 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: -32*d
+REFLECTED (stationary d) (p, m) = (3/2, 1), f = 0, s = 1, order 5, branch axial
+joint (W30, W31) determinant in (P, z) -6*ic^3*id^2*V*X^6*w4^3
+P known modulo q^6; P = ['0', '-3/2*c*X', '-14*c^2*V*iw4 + c*V*iX*iw4']
+H30: first nonzero q-order 2; predicted order 2, lower zero True, equal to region_I.md formula True
+H40: first nonzero q-order 3
+H41: first nonzero q-order 3; predicted order 3, lower zero True, equal to region_I.md formula False; equal to minus the formula True
+    got 9/512*ic^3*iV*X^5*w4^2 - 1/8*ic^2*id*V*X^3*w4 - 3/8*ic^2*iV*X^6*w4^3 + 93/256*ic^2*iV*X^6*w4^2 + 5/2*ic*id*V*X^4*w4^2 - 21/8*ic*id*V*X^4*w4 - 147/64*ic*iV*X^7*w4^2 + 133/8*id*V*X^5*w4
+    exp -9/512*ic^3*iV*X^5*w4^2 + 1/8*ic^2*id*V*X^3*w4 + 3/8*ic^2*iV*X^6*w4^3 - 93/256*ic^2*iV*X^6*w4^2 - 5/2*ic*id*V*X^4*w4^2 + 21/8*ic*id*V*X^4*w4 + 147/64*ic*iV*X^7*w4^2 - 133/8*id*V*X^5*w4
+H42: first nonzero q-order 3; predicted order 3, lower zero True, equal to region_I.md formula True
+H43: first nonzero q-order 3
+H44: first nonzero q-order 3
+H31: first nonzero q-order None
+H32: first nonzero q-order None
+H33: first nonzero q-order None
+TP: first nonzero q-order 3; predicted order 3, lower zero True, equal to region_I.md formula True
+time 9.7 s; complete
+10.52 s 144336 KB

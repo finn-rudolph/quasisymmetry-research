@@ -1,0 +1,38 @@
+z pivot -192*id^2*V^3
+H symbols ['K', 'a', 'f', 'j', 'l', 'o', 'w'] terms 20
+W symbols ['a', 'f', 'j', 'l', 'o', 'w'] terms 39
+B symbols ['a', 'f', 'j', 'l', 'o', 'w'] terms 34
+B2 symbols ['a', 'f', 'j', 'l', 'o', 'w'] terms 34
+J symbols ['a', 'f', 'j', 'l', 'o', 'w'] terms 34
+Z symbols ['a', 'f', 'j', 'l', 'o', 'w'] terms 34
+DH symbols ['K', 'a', 'f', 'j', 'l', 'o', 'w'] terms 37
+DW symbols ['a', 'f', 'j', 'l', 'o', 'w'] terms 67
+DB symbols ['K', 'a', 'f', 'j', 'l', 'o', 'w'] terms 73
+DB2 symbols ['K', 'a', 'f', 'j', 'l', 'o', 'w'] terms 73
+DJ symbols ['K', 'a', 'f', 'j', 'l', 'o', 'w'] terms 75
+DZ symbols ['a', 'f', 'j', 'l', 'o', 'w'] terms 71
+DDH symbols ['K', 'a', 'f', 'j', 'l', 'o', 'w'] terms 70
+dominant A (p>2, 1<delta<p/2) symbols on face (all 13 rows) ['w']
+A=sqrt e (p>2, delta=p/2>1) symbols on face (all 13 rows) ['j', 'w']
+dominant e (p>2, delta>p/2) symbols on face (all 13 rows) ['w']
+F=A (p>2, delta=1) symbols on face (all 13 rows) ['f', 'w']
+L=sqrt e (p=2, delta>1) symbols on face (all 13 rows) ['j', 'w']
+triple (p=2, delta=1) symbols on face (all 13 rows) ['K', 'a', 'f', 'j', 'o', 'w']
+    H depends on ['o', 'K']
+    W depends on ['o']
+    B depends on ['o']
+    B2 depends on ['o']
+    J depends on ['o']
+    Z depends on ['o']
+    DH depends on ['o', 'K']
+    DW depends on ['o']
+    DB depends on ['o', 'K']
+    DB2 depends on ['o', 'K']
+    DJ depends on ['o', 'K']
+    DZ depends on ['o']
+    DDH depends on ['o', 'K']
+complete
+
+real	0m21.597s
+user	0m20.754s
+sys	0m0.726s

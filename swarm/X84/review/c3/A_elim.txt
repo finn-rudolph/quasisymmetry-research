@@ -1,0 +1,7 @@
+all position coefficients gcd of chi-resultants (guards removed): 9*r**4 - 192*r**3 + 806*r**2 - 192*r + 9
+   equals the quartic up to a constant: True
+   every polynomial vanishes modulo the quartic at the stated chi: True
+d/c = 1/r gcd of chi-resultants (guards removed): 9*r**4 - 192*r**3 + 806*r**2 - 192*r + 9
+   equals the quartic up to a constant: True
+   every polynomial vanishes modulo the quartic at the stated chi: True
+complete

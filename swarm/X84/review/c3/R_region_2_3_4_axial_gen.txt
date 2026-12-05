@@ -1,0 +1,9 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+(p, m) = (2, 3/2), f = 0, s = 2, order 6, branch axial
+joint (W30, W31) determinant in (P, z) 6*ic^3*id^2*V*X^6*w4^3
+P known modulo q^7; P = ['0', '-3/2*c*X', '-14*c^2*V*iw4']
+H30: first nonzero q-order 2; predicted order 2, lower zero True, equal to region_I.md formula True
+TP: first nonzero q-order 3
+time 2.3 s; complete
+3.17 s 144284 KB

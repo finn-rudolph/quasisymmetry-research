@@ -1,0 +1,8 @@
+H41 AT: actual / graph = 1 | free symbols of actual: ['c', 'd', 'r']
+H42 AT: actual / graph = 1 | free symbols of actual: ['c', 'd', 'r']
+DW30 AT: actual / graph = 1 | free symbols of actual: ['c', 'd', 'r']
+DW31 AT: actual / graph = 1 | free symbols of actual: ['c', 'd', 'r']
+DH41 AT: actual / graph = 1 | free symbols of actual: ['c', 'd', 'r']
+DH42 AT: actual / graph = 1 | free symbols of actual: ['c', 'd', 'r']
+H30 T coefficient / (-(r+1)^4/(16 r (r^2+4r+1))): 1
+complete

@@ -1,0 +1,22 @@
+W30 order 8 core -192*W**3 - 768*W**2*j - 360*W**2 - 1600*W*j - 110*W + 192*j**2 - 1420*j + 459 | other symbols []
+H41 order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+H42 order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+H40 order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+Tz order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+DW30 order 10 core -4224*W**3*j - 27840*W**3 - 125760*W**2*j - 52208*W**2 + 8576*W*j**2 - 264624*W*j - 11096*W + 42112*j**2 - 246808*j + 83115 | other symbols []
+DH41 order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+DH42 order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+DH40 order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+DTz order 8 core -144*W**2*j - 32*W**2 - 432*W*j - 72*W + 80*j**2 - 702*j + 279 | other symbols []
+DdH41 order 10 core 1008*W**3*j + 816*W**3 + 25896*W**2*j + 6396*W**2 + 208*W*j**2 + 73050*W*j + 9785*W - 11240*j**2 + 112993*j - 45711 | other symbols []
+DdH42 order 10 core -4800*W**3*j - 384*W**3 - 95424*W**2*j - 19584*W**2 + 11968*W*j**2 - 283560*W*j - 39052*W + 64192*j**2 - 472184*j + 191565 | other symbols []
+DdH40 order 10 core -3072*W**4 - 37824*W**3*j - 3456*W**3 - 493120*W**2*j - 94496*W**2 + 88000*W*j**2 - 1443528*W*j - 184316*W + 356224*j**2 - 2393680*j + 968841 | other symbols []
+DiTz order 10 core 384*W**3*j + 768*W**3 - 39168*W**2*j - 7776*W**2 + 7040*W*j**2 - 134704*W*j - 28360*W + 38528*j**2 - 269360*j + 111213 | other symbols []
+(a) own face ideal over Q, units inverted: dim -1 basis 1
+z pivot -192*id^2*V^3
+(b) W30 / W = X**6*c*j | unit monomial: True
+(b) H41 / B = X**8*c*j**2/d | unit monomial: True
+(b) H42 / B2 = X**8*c*j**2/d | unit monomial: True
+(b) H40 / J = X**8*c*j**2/d | unit monomial: True
+(b) Tz / Z = -X**2*c*d/j | unit monomial: True
+complete

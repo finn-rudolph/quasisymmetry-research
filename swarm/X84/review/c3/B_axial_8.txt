@@ -1,0 +1,5 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+axial W30 P pivot order 3 -1/96*ic^3*V P mod q^6 [15s]
+swarm/sw: line 110: 282893 Killed                     "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 137): most likely above 1 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)

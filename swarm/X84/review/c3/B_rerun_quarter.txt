@@ -1,0 +1,10 @@
+z pivot -192*id^2*V^3
+H pivot -7/192 common W slope at K=0 3/14 actual first shift -(128*K - 3)/14
+B column ratio -3/4 second -3*K*(512*K - 173)/112 third K=0 -3*(93520*o - 377093)/1568
+B2 column ratio 3/4 second 3*K*(512*K - 173)/112 third K=0 3*(93520*o - 377093)/1568
+DW column ratio (2*f - 1)/8 second -K*(1024*K - 437)/896 third K=0 -15*(162288*o - 663455)/175616
+DB column ratio -(9*f - 5)/64 second -K*(1536*K + 2267)/7168 third K=0 (8226512*o - 36409469)/2107392
+DB2 column ratio (15*f - 7)/64 second K*(512*K + 2977)/7168 third K=0 -(9520112*o - 42743951)/2107392
+Z column ratio -1/64 second -K*(512*K - 173)/1792 third K=0 -(93520*o - 377093)/25088
+quadratic gcd K W2 at K=0 (10192*o - 39085)/6272 third gcd with W2 1
+complete

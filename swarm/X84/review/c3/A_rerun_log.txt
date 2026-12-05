@@ -1,0 +1,38 @@
+affine_vanish.py review -> affine_vanish_review.txt: status 0, 3 s, IDENTICAL
+affine_vanish.py lane -> affine_vanish_lane.txt: status 0, 6 s, IDENTICAL
+critical_graph.py review -> critical_graph_review.txt: status 0, 238 s, IDENTICAL
+critical_mixed.py critical_graph_review.txt -> critical_mixed.txt: status 0, 3 s, IDENTICAL
+critical_jets.py review -> critical_jets_review.txt: status 0, 4 s, IDENTICAL
+critical_elim.py review -> critical_elim_review.txt: status 0, 5 s, IDENTICAL
+critical_transverse.py review 3 -> critical_transverse_review.txt: status 0, 42 s, IDENTICAL
+critical_augmented.py review -> critical_augmented_review.txt: status 0, 6 s, IDENTICAL
+critical_augmented.py lane -> critical_augmented_lane.txt: status 0, 7 s, IDENTICAL
+critical_singular_forcing.py critical_graph_review.txt -> critical_singular_forcing.txt: status 0, 7 s, IDENTICAL
+critical_coeff.py -> critical_coeff.txt: status 0, 23 s, IDENTICAL
+critical_second_factor.py review -> critical_second_factor.txt: status 0, 28 s, IDENTICAL
+critical_half_four.py review -> critical_half_four.txt: status 0, 16 s, IDENTICAL
+critical_four_rate.py review -> critical_four_rate.txt: status 0, 28 s, IDENTICAL
+equal_base.py review -> equal_base_review.txt: status 0, 1 s, IDENTICAL
+equal_base.py lane -> equal_base_lane.txt: status 0, 3 s, IDENTICAL
+intermediate_second.py -> intermediate_second.txt: status 0, 6 s, IDENTICAL
+critical_rows_audit.py -> critical_rows_audit.txt: status 0, 71 s, IDENTICAL
+critical_equal.py review -> critical_equal_review.txt: status 0, 61 s, IDENTICAL
+critical_equal_bounded.py review -> critical_equal_bounded_review.txt: status 0, 17 s, IDENTICAL
+half_rates.py review -> half_rates.txt: status 0, 215 s, IDENTICAL
+half_radial_quick.py review -> half_radial_quick_review.txt: status 0, 39 s, IDENTICAL
+half_rate_curve.py review -> half_rate_curve_review.txt: status 0, 122 s, IDENTICAL
+half_minor_exception.py -> half_minor_exception.txt: status 0, 1 s, IDENTICAL
+critical_half_fast.py review -> critical_half_fast_review.txt: status 0, 41 s, IDENTICAL
+critical_refine.py review -> critical_refine_review.txt: status 0, 780 s, IDENTICAL
+done
+critical_equal_bounded.py review angular -> critical_equal_angular_review.txt: status 0, 29 s, IDENTICAL
+critical_equal_bounded.py review project -> critical_equal_project_review.txt: status 0, 33 s, IDENTICAL
+critical_equal_bounded.py review deep -> critical_equal_deep_review.txt: status 0, 7 s, IDENTICAL
+critical_equal_bounded.py review double -> critical_equal_double_review.txt: status 0, 7 s, IDENTICAL
+critical_equal_dense.py review -> critical_equal_dense_review.txt: status 0, 12 s, IDENTICAL
+critical_equal_bounded.py lane -> critical_equal_bounded_lane.txt: status 0, 36 s, IDENTICAL
+A_gb_singular.py refine: status 1, 425 s
+A_gb_singular.py second: status 1, 20 s
+A_gb_singular.py half: status 0, 23 s
+A_gb_singular.py refine: status 0, 974 s
+A_gb_singular.py second: status 0, 19 s

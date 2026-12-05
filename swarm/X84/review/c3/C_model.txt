@@ -1,0 +1,19 @@
+model consistent: D_e T = -2TA, D_e (A V) = 0 (so h_3 = 0)
+C3 top (x-degree + jet order) 2 | on the model: 0 | with T free: A*(-A*omF + 4*A + 12*T*V*c)
+W11 top (x-degree + jet order) 3 | on the model: 0 | with T free: 0
+W30 top (x-degree + jet order) 5 | on the model: 0 | with T free: 0
+W31 top (x-degree + jet order) 5 | on the model: 0 | with T free: 0
+H30 top (x-degree + jet order) 4 | on the model: 0 | with T free: 0
+H31 top (x-degree + jet order) 4 | on the model: 0 | with T free: 0
+H32 top (x-degree + jet order) 3 | on the model: 0 | with T free: 2*A*T*V*(-A*omF + 4*A + 12*T*V*c)
+H33 top (x-degree + jet order) 4 | on the model: 0 | with T free: 0
+H40 top (x-degree + jet order) 6 | on the model: 0 | with T free: 0
+H41 top (x-degree + jet order) 6 | on the model: 0 | with T free: 0
+H42 top (x-degree + jet order) 6 | on the model: 0 | with T free: 0
+H43 top (x-degree + jet order) 6 | on the model: 0 | with T free: 0
+H44 top (x-degree + jet order) 6 | on the model: 0 | with T free: 0
+complete
+
+real	0m1.498s
+user	0m1.319s
+sys	0m0.123s

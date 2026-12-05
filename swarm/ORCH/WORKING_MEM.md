@@ -62,9 +62,9 @@ request, S4 by hand, X72's write-up, P6's map.
   ACCEPTED (bound 23 generic only; no proof needs all primes). The stop was overstated: it fired at h_F = 0, which (N)
   does not need. Route A taken (the user): P3 rescoped to h_F != 0 (a graph note at the merge, REVIEW Relation 2).
   Graph texts: REVIEW "Relation to the graph".
-- **X84 ENDED 05:02 at its time limit (4 h used):** both p > 1 nodes excluded; frontier at h_F != 0 from 3 to 1
-  (intermediate affine pair at p = 1). Third referee (Opus, cores 0-7, 3 GB) running since 05:0x, also asked what is
-  left for (T) at h_F != 0 and whether a further lane is worthwhile.
+- **X84 ENDED (4 h used) and refereed three times** (REVIEW, REVIEW_2, REVIEW_3): surfaces at h_F != 0 excluded; every
+  threefold node at h_F != 0 closed except the intermediate affine pair at p = 1 (two ratios at 1 < p < 2 CLAIM).
+  Successor lanes in Next lanes; ask the user. Graph texts: the three reviews' "Relation to the graph".
 - **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
   structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
   6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do

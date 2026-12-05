@@ -1,0 +1,18 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+(p, m) = (5/3, 1), f = 1, s = 2, order 11, branch axial
+W31 pivot -192*id^2*V^3
+W30 P-pivot order 3 coefficient -1/32*ic^3*iV^2*X^6*w4^3
+P known modulo q^9; P = ['0', '0', '-3/2*c*X', '-14*c^2*V*iw4 + c*V*iX*iw4']
+H30: first nonzero q-order 5; predicted order 5, lower zero True, equal to region_I.md formula True
+H40: first nonzero q-order 7
+H41: first nonzero q-order 7; predicted order 7, lower zero True, equal to region_I.md formula True
+H42: first nonzero q-order 7; predicted order 7, lower zero True, equal to region_I.md formula True
+H43: first nonzero q-order 7
+H44: first nonzero q-order 7
+H31: first nonzero q-order None
+H32: first nonzero q-order None
+H33: first nonzero q-order None
+TP: first nonzero q-order 5; predicted order 5, lower zero True, equal to region_I.md formula True
+time 60.6 s; complete
+61.46 s 514956 KB

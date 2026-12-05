@@ -1,0 +1,15 @@
+z pivot -192*id^2*V^3
+o=4 triple tie p=2, delta=1 (l=1, a j != 0, f=0) with kt rows with kt: ['DB', 'DB2']
+o=4 triple tie p=2, delta=1 (l=1, a j != 0, f=0) with kt Singular: dim -1 basis 1
+o=4 triple tie p=2, delta=1 (l=1, a j != 0, f=0) with kt sympy mod 1000003: [1]
+o=4 speed-centre tie (l=1, j=0, a != 0, f=0) with kt rows with kt: ['DB', 'DB2']
+o=4 speed-centre tie (l=1, j=0, a != 0, f=0) with kt Singular: dim -1 basis 1
+o=4 speed-centre tie (l=1, j=0, a != 0, f=0) with kt sympy mod 1000003: [1]
+control four_triple (kt=0) rows with kt: []
+control four_triple (kt=0) Singular: dim -1 basis 1
+control four_triple (kt=0) sympy mod 1000003: [1]
+complete
+
+real	2m58.552s
+user	2m57.089s
+sys	0m0.947s

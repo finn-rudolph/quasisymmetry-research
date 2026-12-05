@@ -1,0 +1,14 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+z pivot -192*id^2*V^3
+verified 1 1 2 scale 1 fixed reflected False rows ['W', 'B', 'B2', 'Z', 'H', 'DW', 'DB', 'DB2', 'DZ', 'DH', 'DDH']
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: -32*d
+verified 1 2 3 scale 1 fixed reflected True rows ['W', 'B', 'B2', 'Z', 'H', 'DW', 'DB', 'DB2', 'DZ', 'DH', 'DDH']
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+verified 2 1 4 scale 2 omF4 reflected False rows ['W', 'B', 'B2', 'Z', 'DW', 'DB', 'DB2', 'DZ']
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+verified 4 3 6 scale 2 fixed reflected False rows ['W', 'B', 'B2', 'Z', 'H', 'DW', 'DB', 'DB2', 'DZ', 'DH', 'DDH']
+complete

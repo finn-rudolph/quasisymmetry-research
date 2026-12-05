@@ -1,0 +1,5 @@
+lane run finished: complete
+captured groebner calls: 1
+generators 22 variables ['eta', 'chi', 'r'] order lex sympy basis is [1]: True
+Singular std over Q: size 1 basis 1
+complete

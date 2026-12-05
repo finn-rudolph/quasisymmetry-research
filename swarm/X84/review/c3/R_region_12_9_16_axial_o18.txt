@@ -1,0 +1,10 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+(p, m) = (4/3, 3/4), f = 2, s = 4, order 18, branch axial
+W31 pivot -192*id^2*V^3
+W30 P-pivot order 6 coefficient -1/32*ic^3*iV^2*X^6*w4^3
+P known modulo q^13; P = ['0', '0', '0', '0', '0']
+H30: first nonzero q-order 13; predicted order 13, lower zero True, equal to region_I.md formula True
+TP: first nonzero q-order 13
+time 2.7 s; complete
+3.49 s 144424 KB

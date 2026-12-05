@@ -1,0 +1,21 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+W31 pivot -192*id^2*V^3
+H30 first q-order 6 terms 3 (4/9, [(X, 1), (V, 1), (81*c*X^2 - 96*ic*w^2 - 104*X*w, 1)])
+W30 first q-order 8 terms 4 (2/3, [(X, 1), (V, 1), (459*c*X^3 - 192*ic^2*w^3 - 360*ic*X*w^2 - 110*X^2*w, 1)])
+H41 first q-order 8 terms 3 (-1, [(id, 1), (279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2), (V, 2)])
+H42 first q-order 8 terms 3 (1, [(id, 1), (279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2), (V, 2)])
+H40 first q-order 8 terms 3 (5/6, [(id, 1), (279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2), (V, 2)])
+Tz first q-order 8 terms 3 (1/48, [(iV, 1), (d, 1), (279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2)])
+DH30 first q-order 8 terms 3 (-32/9, [(V, 1), (477*c*X^2 - 451*ic*w^2 - 481*X*w, 1), (X, 2)])
+DW30 first q-order 10 terms 4 (-1/6, [(V, 1), (101475*c*X^3 - 35520*ic^2*w^3 - 66608*ic*X*w^2 - 15496*X^2*w, 1), (X, 2)])
+DH41 first q-order 8 terms 3 (1, [(279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2), (id, 2), (V, 3)])
+DH42 first q-order 8 terms 3 (-1, [(279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2), (id, 2), (V, 3)])
+DH40 first q-order 8 terms 3 (-5/6, [(279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2), (id, 2), (V, 3)])
+DTz first q-order 8 terms 3 (1/48, [(279*c*X^2 - 32*ic*w^2 - 72*X*w, 1), (X, 2)])
+DDH30 first q-order 10 terms 3 (2/27, [(V, 1), (1319139*c*X^2 - 1051752*ic*w^2 - 1107632*X*w, 1), (X, 3)])
+DdH41 first q-order 10 terms 4 (1/3, [(55755*c*X^3 - 816*ic^2*w^3 - 7548*ic*X*w^2 - 12377*X^2*w, 1), (X, 2), (V, 2)])
+DdH42 first q-order 10 terms 4 (-1/12, [(231741*c*X^3 - 384*ic^2*w^3 - 24192*ic*X*w^2 - 49420*X^2*w, 1), (X, 2), (V, 2)])
+DdH40 first q-order 10 terms 5 (-1/72, [(X, 1), (1169721*c*X^4 - 3072*ic^3*w^4 - 3456*ic^2*X*w^3 - 117536*ic*X^2*w^2 - 236156*X^3*w, 1), (V, 2)])
+DiTz first q-order 10 terms 4 (-1/576, [(iV, 1), (131301*c*X^3 + 768*ic^2*w^3 - 10080*ic*X*w^2 - 33544*X^2*w, 1), (X, 2)])
+time 3.0 complete

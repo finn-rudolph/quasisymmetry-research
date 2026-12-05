@@ -1,0 +1,21 @@
+pivots C3 8*c W11 32*d
+r = 2: det 117/1048576*ic^3*id^2
+   H30 first q^3: X^0 part / lane H_T = 1; X^3 part: -4*(2*lFG + omG*w4 + 4*omG)/3; other X-degrees: 0
+   H41 first q^5: 9*X*(7169*c + 20710*d)/(851968*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   H42 first q^5: -9*X*(7169*c - 20710*d)/(851968*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DW30 first q^5: 9*X*(7169*c + 20710*d)/(425984*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DW31 first q^5: -9*X*(7169*c - 20710*d)/(212992*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DH41 first q^5: -9*X*(78859*c**2 - 105144*c*d + 538460*d**2)/(27262976*c**2*d**2) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DH42 first q^5: 9*X*(78859*c**2 - 19116*c*d - 538460*d**2)/(27262976*c**2*d**2) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   time 37.4 s
+pivots C3 8*c W11 32*d
+r = -3: det -1/41472*ic^3*id^2
+   H30 first q^3: X^0 part / lane H_T = 1; X^3 part: -4*(2*lFG + omG*w4 + 4*omG)/3; other X-degrees: 0
+   H41 first q^5: -X*(26*c + 255*d)/(1152*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   H42 first q^5: X*(26*c - 255*d)/(1152*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DW30 first q^5: -X*(26*c + 255*d)/(576*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DW31 first q^5: X*(26*c - 255*d)/(288*c*d) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DH41 first q^5: X*(4*c - 45*d)*(13*c + 102*d)/(27648*c**2*d**2) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   DH42 first q^5: -X*(52*c**2 - 333*c*d + 4590*d**2)/(27648*c**2*d**2) | ratio to lane AT coefficient: 1 | T^2 ratio: 1
+   time 31.7 s
+complete

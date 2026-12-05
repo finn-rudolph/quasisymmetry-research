@@ -1,0 +1,26 @@
+H30 order 6 core 96*W**2 + 104*W - 81 | other symbols []
+W30 order 8 core 192*W**3 + 360*W**2 + 110*W - 459 | other symbols []
+H41 order 8 core 32*W**2 + 72*W - 279 | other symbols []
+H42 order 8 core 32*W**2 + 72*W - 279 | other symbols []
+H40 order 8 core 32*W**2 + 72*W - 279 | other symbols []
+Tz order 8 core 32*W**2 + 72*W - 279 | other symbols []
+DH30 order 8 core 451*W**2 + 481*W - 477 | other symbols []
+DW30 order 10 core 35520*W**3 + 66608*W**2 + 15496*W - 101475 | other symbols []
+DH41 order 8 core 32*W**2 + 72*W - 279 | other symbols []
+DH42 order 8 core 32*W**2 + 72*W - 279 | other symbols []
+DH40 order 8 core 32*W**2 + 72*W - 279 | other symbols []
+DTz order 8 core 32*W**2 + 72*W - 279 | other symbols []
+DDH30 order 10 core 1051752*W**2 + 1107632*W - 1319139 | other symbols []
+DdH41 order 10 core 816*W**3 + 7548*W**2 + 12377*W - 55755 | other symbols []
+DdH42 order 10 core 384*W**3 + 24192*W**2 + 49420*W - 231741 | other symbols []
+DdH40 order 10 core 3072*W**4 + 3456*W**3 + 117536*W**2 + 236156*W - 1169721 | other symbols []
+DiTz order 10 core 768*W**3 - 10080*W**2 - 33544*W + 131301 | other symbols []
+(a) own face ideal over Q, units inverted: dim -1 basis 1
+z pivot -192*id^2*V^3
+(b) H30 / H = V*X**3*c | unit monomial: True
+(b) W30 / W = V*X**4*c | unit monomial: True
+(b) H41 / B = V**2*X**4*c/d | unit monomial: True
+(b) H42 / B2 = V**2*X**4*c/d | unit monomial: True
+(b) H40 / J = V**2*X**4*c/d | unit monomial: True
+(b) Tz / Z = -X**4*c*d/V | unit monomial: True
+complete

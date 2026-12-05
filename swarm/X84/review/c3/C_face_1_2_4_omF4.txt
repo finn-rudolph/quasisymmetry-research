@@ -1,0 +1,18 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+W31 pivot -192*id^2*V^3
+W30 first q-order 8 terms 8 (2/3, [(V, 1), (192*c*V^2 - 1420*c*V*X^2 + 459*c*X^4 - 192*ic^2*X*w^3 - 768*ic*V*w^2 - 360*ic*X^2*w^2 - 1600*V*X*w - 110*X^3*w, 1)])
+H41 first q-order 8 terms 7 (-1, [(id, 1), (80*c*V^2 - 702*c*V*X^2 + 279*c*X^4 - 144*ic*V*w^2 - 32*ic*X^2*w^2 - 432*V*X*w - 72*X^3*w, 1), (V, 2)])
+H42 first q-order 8 terms 7 (1, [(id, 1), (80*c*V^2 - 702*c*V*X^2 + 279*c*X^4 - 144*ic*V*w^2 - 32*ic*X^2*w^2 - 432*V*X*w - 72*X^3*w, 1), (V, 2)])
+H40 first q-order 8 terms 7 (5/6, [(id, 1), (80*c*V^2 - 702*c*V*X^2 + 279*c*X^4 - 144*ic*V*w^2 - 32*ic*X^2*w^2 - 432*V*X*w - 72*X^3*w, 1), (V, 2)])
+Tz first q-order 8 terms 7 (1/48, [(d, 1), (80*c*V + 279*c*iV*X^4 - 702*c*X^2 - 32*ic*iV*X^2*w^2 - 144*ic*w^2 - 72*iV*X^3*w - 432*X*w, 1)])
+DW30 first q-order 10 terms 10 (-1/6, [(V, 1), (42112*c*V^2*X - 246808*c*V*X^3 + 83115*c*X^5 - 4224*ic^2*V*w^3 - 27840*ic^2*X^2*w^3 - 125760*ic*V*X*w^2 - 52208*ic*X^3*w^2 + 8576*V^2*w - 264624*V*X^2*w - 11096*X^4*w, 1)])
+DH41 first q-order 8 terms 7 (1, [(80*c*V^2 - 702*c*V*X^2 + 279*c*X^4 - 144*ic*V*w^2 - 32*ic*X^2*w^2 - 432*V*X*w - 72*X^3*w, 1), (id, 2), (V, 3)])
+DH42 first q-order 8 terms 7 (-1, [(80*c*V^2 - 702*c*V*X^2 + 279*c*X^4 - 144*ic*V*w^2 - 32*ic*X^2*w^2 - 432*V*X*w - 72*X^3*w, 1), (id, 2), (V, 3)])
+DH40 first q-order 8 terms 7 (-5/6, [(80*c*V^2 - 702*c*V*X^2 + 279*c*X^4 - 144*ic*V*w^2 - 32*ic*X^2*w^2 - 432*V*X*w - 72*X^3*w, 1), (id, 2), (V, 3)])
+DTz first q-order 8 terms 7 (1/48, [(80*c*V^2 - 702*c*V*X^2 + 279*c*X^4 - 144*ic*V*w^2 - 32*ic*X^2*w^2 - 432*V*X*w - 72*X^3*w, 1)])
+DdH41 first q-order 10 terms 10 (1/3, [(11240*c*V^2*X - 112993*c*V*X^3 + 45711*c*X^5 - 1008*ic^2*V*w^3 - 816*ic^2*X^2*w^3 - 25896*ic*V*X*w^2 - 6396*ic*X^3*w^2 - 208*V^2*w - 73050*V*X^2*w - 9785*X^4*w, 1), (V, 2)])
+DdH42 first q-order 10 terms 10 (-1/12, [(64192*c*V^2*X - 472184*c*V*X^3 + 191565*c*X^5 - 4800*ic^2*V*w^3 - 384*ic^2*X^2*w^3 - 95424*ic*V*X*w^2 - 19584*ic*X^3*w^2 + 11968*V^2*w - 283560*V*X^2*w - 39052*X^4*w, 1), (V, 2)])
+DdH40 first q-order 10 terms 11 (-1/72, [(356224*c*V^2*X - 2393680*c*V*X^3 + 968841*c*X^5 - 3072*ic^3*X*w^4 - 37824*ic^2*V*w^3 - 3456*ic^2*X^2*w^3 - 493120*ic*V*X*w^2 - 94496*ic*X^3*w^2 + 88000*V^2*w - 1443528*V*X^2*w - 184316*X^4*w, 1), (V, 2)])
+DiTz first q-order 10 terms 10 (-1/576, [(38528*c*V*X + 111213*c*iV*X^5 - 269360*c*X^3 + 768*ic^2*iV*X^2*w^3 + 384*ic^2*w^3 - 7776*ic*iV*X^3*w^2 - 39168*ic*X*w^2 + 7040*V*w - 28360*iV*X^4*w - 134704*X^2*w, 1)])
+time 2.7 complete

@@ -1,0 +1,14 @@
+angular_infinity rc=0 15s : swarm/X84/angular_infinity.py review
+angular_edges rc=0 21s : swarm/X84/angular_edges.py review
+angular_rank rc=0 19s : swarm/X84/angular_rank.py review
+tie_angles rc=0 19s : swarm/X84/tie_angles.py review 5
+angular_gb_four_a rc=0 20s : swarm/X84/angular_gb.py review four_a 0
+angular_gb_four_ea rc=0 20s : swarm/X84/angular_gb.py review four_ea 0
+angular_gb_four_e rc=0 20s : swarm/X84/angular_gb.py review four_e 0
+angular_gb_four_la rc=0 21s : swarm/X84/angular_gb.py review four_la 0
+angular_gb_four_le rc=0 20s : swarm/X84/angular_gb.py review four_le 0
+angular_gb_four_triple rc=0 22s : swarm/X84/angular_gb.py review four_triple 0
+angular_gb_triple rc=0 71s : swarm/X84/angular_gb.py review triple 0
+outer_audit rc=0 109s : swarm/X84/outer_audit.py
+outer_second rc=0 28s : swarm/X84/outer_second.py
+done

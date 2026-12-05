@@ -1,0 +1,18 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+W31 z pivot -192*id^2*V^3 [22s]
+W30 affine root: P pivot order 3 coefficient -1/192*ic^3*V ; P determined modulo q^6 [29s]
+P = ['0', '1/16', '-80*c^2*V + 1/2*c*X + 1/16*iV*X^2*w4 + 1/256*iV', '4096*c^4*V^2 - 3200*c^3*V*X + 176*c^2*X^2*w4 + 22*c^2*X^2 + 11*c^2 + 4*c*d + 2*c*iV*X^3*w4 + 3/8*c*iV*X + 1/16*d*iV*X + 1/256*iV^2*X^2*w4 + 1/4096*iV^2 + 1/8*iV*X*hF*omG'] [29s]
+H42 X pivot order 6 coefficient -27/2*id*V^3 ; X determined modulo q^3 (rows mod q^9) [67s]
+X = ['256/9*c*V', '-700448768/19683*c^3*V^2*w4 - 1982464/2187*c^3*V^2 - 3076/243*c - 16/9*d', '5858060513837056/14348907*c^5*V^3*w4^2 - 1821606762512384/4782969*c^5*V^3*w4 + 37599875956736/531441*c^5*V^3 - 67108864/19683*c^3*d*V*w4*omG - 268435456/19683*c^3*d*V*omG - 134217728/19683*c^3*d*V*lFG + 21025390592/531441*c^3*V*w4 - 33554432/6561*c^3*V*b*omG^3 - 33554432/2187*c^3*V*b*omG*lGG - 33554432/6561*c^3*V*b*mGGG - 121200640/6561*c^3*V + 112721920/59049*c^2*d*V*w4 + 2754560/2187*c^2*d*V + 1441792/2187*c^2*V*b*omG^2 + 1441792/2187*c^2*V*b*lGG - 2392064/729*c^2*V*hF*omG + 16384/81*c*V*b*omG + 3973/26244*c*iV + 893/2916*d*iV'] [67s]
+W30 on the X graph: first q-order None  [70s]
+W31 on the X graph: first q-order None  [73s]
+H30 on the X graph: first q-order 5 -V*(134217728*V**2*c**3*lFG + 67108864*V**2*c**3*omG*w4 + 268435456*V**2*c**3*omG + 4718592*V**2*c**2*w4 - 608256*V**2*c**2 + 2187)/2187 [86s]
+H31 on the X graph: first q-order None  [89s]
+H32 on the X graph: first q-order None  [92s]
+H33 on the X graph: first q-order None  [95s]
+H40 on the X graph: first q-order 8 -V**2*(68719476736*V**2*c**4*lFG*omG + 103079215104*V**2*c**4*lGG*w4 + 412316860416*V**2*c**4*lGG + 103079215104*V**2*c**4*mFGG + 34359738368*V**2*c**4*omG**2*w4 + 137438953472*V**2*c**4*omG**2 + 1207959552*V**2*c**3*lFG + 603979776*V**2*c**3*omG*w4 + 2415919104*V**2*c**3*omG - 127401984*V**2*c**2*w4 + 16422912*V**2*c**2 - 59049)/78732 [100s]
+H41 on the X graph: first q-order 8 -2*V**2*(301989888*V**2*c**3*lFG + 150994944*V**2*c**3*omG*w4 + 603979776*V**2*c**3*omG + 73400320*V**2*c**2*w4 - 48384000*V**2*c**2 + 2835)/2187 [105s]
+H43 on the X graph: first q-order 8 V**2*(201326592*V**2*c**3*lFG + 100663296*V**2*c**3*omG*w4 + 402653184*V**2*c**3*omG + 132644864*V**2*c**2*w4 - 94943232*V**2*c**2 - 891)/6561 [110s]
+H44 on the X graph: first q-order 8 -V**2*(134217728*V**2*c**3*lFG + 67108864*V**2*c**3*omG*w4 + 268435456*V**2*c**3*omG + 4718592*V**2*c**2*w4 - 608256*V**2*c**2 + 2187)/2916 [114s]
+complete [114s]

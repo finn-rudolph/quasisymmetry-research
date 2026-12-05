@@ -1,0 +1,10 @@
+pivots C3 8*c W11 32*d
+r = 2: det 117/1048576*ic^3*id^2
+   H41 first q^5: 9*X*(7169*c + 20710*d)/(851968*c*d) | ratio to lane AT coefficient: 1
+   H42 first q^5: -9*X*(7169*c - 20710*d)/(851968*c*d) | ratio to lane AT coefficient: 1
+   DW30 first q^5: 9*X*(7169*c + 20710*d)/(425984*c*d) | ratio to lane AT coefficient: 1
+   DW31 first q^5: -9*X*(7169*c - 20710*d)/(212992*c*d) | ratio to lane AT coefficient: 1
+   DH41 first q^5: -9*X*(78859*c**2 - 105144*c*d + 538460*d**2)/(27262976*c**2*d**2) | ratio to lane AT coefficient: 1
+   DH42 first q^5: 9*X*(78859*c**2 - 19116*c*d - 538460*d**2)/(27262976*c**2*d**2) | ratio to lane AT coefficient: 1
+   time 24.2 s
+complete

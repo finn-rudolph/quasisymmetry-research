@@ -1,0 +1,6 @@
+rate polynomial 9*r**4 - 192*r**3 + 806*r**2 - 192*r + 9 eta -(3*r**4 + 385*r**3 + 1532*r**2 + 385*r + 3)/(96*r*(r**2 + 4*r + 1))
+zeroth gcd all rows 2 3 9*r**4 - 192*r**3 + 806*r**2 - 192*r + 9
+mixed-direction rank-drop gcd 2 3 1
+zeroth gcd all rows 3 5 9*r**4 - 192*r**3 + 806*r**2 - 192*r + 9
+mixed-direction rank-drop gcd 3 5 1
+complete

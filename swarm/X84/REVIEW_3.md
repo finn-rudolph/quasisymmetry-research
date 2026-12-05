@@ -1,0 +1,360 @@
+# Review of the X84 second continuation (5 Dec 03:16-05:02): both p > 1 nodes closed, one node left
+
+Referee (Opus), 5 Dec. Third review of X84; `REVIEW.md` and `REVIEW_2.md` stay as they are. Read: `BRIEF.md`
+(Second continuation), `result.md`, `NOTES.md`, `INBOX.md`; `region_I.md`, `outer_faces.md`, `speed_faces.md`,
+`intermediate.md` line by line; `fast.md` again (for the upgrades below); the scripts these cite and their
+transcripts. Cores 0-7, at most 3 GB. Three parts were checked by forks of this referee (same instructions, separate
+cores, 1 GB each): A the intermediate pair, B the conic at 1 < p < 2, C the conic at p >= 2. Their reports are
+`review/c3/A_report.md`, `B_report.md`, `C_report.md`; the referee read them and spot-checked their files. Own scripts
+and logs in `review/c3/` (not committed). The graph is unchanged.
+
+**Summary.**
+
+- **The forced tie is closed: ACCEPTED** (local argument). The stationary-quadratic family dies at second order
+  (strict valuations) or at cubic order (p = 3/2, m = 1), at every complex profile with omega_F != 4, in both
+  orientations. With REVIEW_2 verdict 1 (affine pair) nothing is left of the forced tie.
+- **The unforced stationary conic is closed:**
+  - region I (1/2 < delta < 1, 2 delta < p): **ACCEPTED**, uniformly in (p, m) and the profile;
+  - p >= 2 off region I, every omega_F: **ACCEPTED**, with one harmless coding error corrected (K_0 was set to zero
+    at omega_F = 4);
+  - 1 < p < 2 off region I: **accepted in outline**. The decisive last point (p, m) = (3/2, 1/2) is re-derived by a
+    different row choice, conditions and obstruction both (ACCEPTED). Of the three exceptional ratios
+    F/(VL) = 1, -1/3, 1/4 on the tie p = 2 delta, 1/4 is checked at one valuation (accepted in outline); 1 and -1/3
+    are reproduced but not re-derived: **CLAIM**.
+- **Two inputs from the first review are upgraded** (own re-derivation, done here):
+  - REVIEW verdict 4 (every unforced p > 1 conic is one stationary plus one affine position) from CLAIM to
+    **ACCEPTED**: the Euler combination, its support and its two forms, and the 3 x 3 minor of the two-moving conic,
+    all in an own engine;
+  - REVIEW verdict 3 (intermediate node: both positions affine, 16UV = U + V - F_0) from accepted in outline to
+    **ACCEPTED**.
+- **The intermediate pair is narrowed, not closed.** Closed (ACCEPTED): F_0 = 0 with ordinary rates for every
+  0 < m < 1, and the singular factor r^2 + 4r + 1 = 0. Open: the equal rate r = 1 (three loci) and F_0 != 0 (the
+  transverse layer and four singular charts).
+- **Frontier on the h_F != 0 tree: 3 coarse nodes before, 1 after** (the intermediate pair), plus two
+  exceptional ratios at CLAIM level. P3's failure test is not met.
+- **Continuation:** worthwhile, on the intermediate pair only. It does not fit in one 4 h lane (forks' estimate
+  12-20 h for everything). See "Next steps".
+
+## Verdicts
+
+### 1. Region I and the forced stationary-quadratic family (`region_I.md`): ACCEPTED (local argument)
+
+- **Statement.** Stationary position c, moving position d, p > 1, omega_F != 4, every complex profile. Neither root of
+  the transverse equation survives:
+  - region I, 1/2 < delta < 1 and 2 delta < p (F the smallest small quantity), including the tie A = L (m = 1);
+  - delta = 1/2 (F a unit), the axial root: the stationary-quadratic family of the forced tie.
+- **Proof read line by line.**
+  - Scaled chart A = F u, L = F l, T = -b F u^2, e = -b F^2 l u^2 (b = omega_F - 4). The normalized rows are
+    polynomials in (P, z, A, L, F, T, e). I checked that no raw monomial has a positive T power without an L or A
+    factor and that the only negative T powers in the rows used are T^-1 A^2 in C3 (the F term) and T^-1 L A^3 in
+    H30 (the K-term); H40, not used, has T^-1 L^2 A^4 = -L^2 A^2 F/b (`R_pureT.txt`). So after the substitution every row is a polynomial in (F, u, l, w, y): regularity in F
+    is automatic, divisibility by F^k is the content, and the Taylor coefficients computed with F a unit are the
+    scaled ones.
+  - The two roots w = 0, -1/(16V) of H30's quadratic symbol are simple; the W30/W31 graph has unit determinant in the
+    scaled normals (F^3 times a unit monomial in the ordinary ones).
+  - Strict comparisons: v(A) < v(L): the u^2 coefficients 14/3, 175/54 are units. v(L) < v(A): the axial u l
+    coefficient (1/c + 4K/b)/3 is nonzero because c-bar is transcendental over the profile field; the affine one is
+    4K/(3b), and at K = 0 every u l^k coefficient vanishes (the free-L identity of REVIEW_2 verdict 1), so 175/54 u^2
+    leads.
+  - Tie v(A) = v(L): subtracting the H41, H42, T_P cubic coefficients gives B(R) = G(R) = 0 in residue, F small or a
+    unit; B = 0 makes R-bar = c-bar S-bar a complex scalar, the H30 second-order relation 14R + 1 + 4cK/b = 0 then
+    forces K = 0, R = -1/14, b = 33/40, and G = -1728/35 != 0. On the affine root H41 - H42 is a unit times F S^3.
+  - The frozen-speed device is the one accepted in REVIEW_2 verdict 1; the actual-derivation checks below test it
+    again.
+- **Evidence, own** (`review/c3/R_region.py`): the REVIEW_2 fixed-valuation chart with the actual derivation
+  (`review/c2/own_conic.build`, rows `review/eng.py`), every profile symbolic (omega_F = 4 + w4), own normal solve
+  (W31 then W30 at small F; a joint W30/W31 solve at F a unit, where the W31 pivot alone is not a monomial). The
+  region_I.md formulas for H30 (second order), H41, H42 and T_P (cubic, with the C-terms at F a unit) come out
+  exactly at:
+  - (3/2, 1), the forced tie, axial; also reflected (H41 changes sign, as a W-odd row);
+  - (5/3, 1), the region-I tie, both roots, at orders 9 and 11 (stable); reflected at order 9;
+  - (4/3, 3/4), u l leading, both roots, K general (orders 15 and 18) and K = 0 affine (175/54 u^2 at q^16);
+  - (2, 10/7), u^2 leading, delta = 4/7 close to 1/2, both roots (orders 12 and 14);
+  - (2, 3/2) and (5/4, 3/4), forced and strict, axial, K general and K = 0.
+  Together with REVIEW_2's seven T_P samples this checks every coefficient the proof uses, at general profile, in an
+  engine independent from the lane's frozen chart.
+- **Reruns.** `region_certificate.py review / lane / reflected` and `region_second.py` byte-identical (4-6 s).
+- **Scope.** Every p > 1 in region I and on delta = 1/2, every complex profile with omega_F != 4, both
+  orientations. Note: `region_second.py` checked only the lane's "fixed" profile (h_F = -1, most profiles 0); the own
+  runs above cover the general profile.
+- **Missing.** Nothing for the local argument.
+
+### 2. Upgrade of REVIEW verdict 4: unforced conics are stationary-affine: ACCEPTED (local argument)
+
+- **Statement** (`fast.md`, first two sections). At a generic position prime with p > 1 and an unforced valuation
+  (delta > 1/2 for omega_F != 4, delta > 0 for omega_F = 4), on the two conics of X78's plane field, the common part
+  (S = 0, u != 0) and the smooth two-moving part (u S != 0) do not occur. Only one stationary and one affine position
+  remain.
+- **What was missing** (REVIEW verdict 4): an own derivation of the two Euler forms and of the 3 x 3 minor.
+- **Own Euler combination** (`R_euler.py`, 1 s). Built on the referee rows with the referee's own derivation
+  `eng.D`, with W31 in the lane's normalization (eng/t, as `compare_lane_rows.txt` gives):
+  - support: (1,1,5) and (2,0,6) are the only minimal monomials on all of p > 1, delta > 0, at every profile, strictly
+    on delta = 1; and (1,1,5) is the unique minimum at p = 1, 0 < m < 1;
+  - the (1,1,5) part is exactly -16 t x (c5 + d5);
+  - on the crossing c_k = u^k c, d_k = (-u)^k d the two forms are -16 X u^5 (c - d) and -256 c d u^6 (c + d), as in
+    `fast.md`;
+  - control: with the referee's own W31 normalization the support check fails and the forms change, so the test is
+    sensitive.
+  The logic (delta < 1, delta > 1, and delta = 1 where (X + 16cdu) c + (-X + 16cdu) d = 0 forces c d u = 0) was
+  already checked in REVIEW.
+- **Own two-moving chart** (`R_smooth.py`, 3 s). Frozen chart with P = e Dc and V = e Dd both units,
+  n = z/c - u^2, small (n, L, A, F, T), own row normalization:
+  - every row vanishes at n = L = A = F = T = 0 for arbitrary P, V (the conic is exact);
+  - the T column is zero in every row;
+  - the W31 n-column is -192 c d S^3, and the reduced 3 x 3 (H30, W30, H41 in L, A, F) after eliminating n is
+    entry for entry the matrix of `fast.md`;
+  - the 4 x 4 determinant of (W31, H30, W30, H41) in (n, L, A, F) is -32768 S^6 c^2 d^3 u^8; at omega_F = 4 that of
+    (W31, W30, H41) in (n, L, A) is -24576 S^6 c^2 d^3 u^6. Both are unit monomials.
+- **Level of the resulting fact.** The local argument is ACCEPTED. It inherits X78's plane-field reduction (accepted
+  in outline).
+
+### 3. Upgrade of REVIEW verdict 3: intermediate node, both positions affine: ACCEPTED (local argument)
+
+- The missing item was an own derivation of the sole initial monomial -16 X d^5(c + d) of the Euler combination over
+  0 < m < 1. `R_euler.py` gives it (verdict 2). The rest was checked in REVIEW verdict 3.
+- So 16UV = U + V - F_0 with U, V differential constants is ACCEPTED as a local statement; it inherits X78's
+  reduction to the generic position prime (accepted in outline).
+
+### 4. The stationary conic at p >= 2 off region I, and the rate bound (`outer_faces.md`): ACCEPTED (fork C)
+
+- **Statements.**
+  - (a) Rate bound: v(P) >= min{v(A), v(L), v(F), v(e)/2} on the stationary conic, every p > 1, every omega_F.
+  - (b) p > 2, delta > 1 (omega_F != 4) and p > 2, every delta > 0 (omega_F = 4): the three faces (centre leading,
+    centre ~ sqrt(e), sqrt(e) leading) have the unit ideal.
+  - (c) p > 2, delta = 1, omega_F != 4: the face forces f = -12, w = 0; the exact base model c' = 0, d' = V,
+    V' = A V, A' = -A^2, F = -12 c A V; its first L-perturbation needs 32k = 5 and 16 omega_F = 67 with
+    k = c K_0/(4 - omega_F), impossible since c-bar is transcendental.
+  - (d) p = 2: delta > 1 face, the triple tie delta = 1 (omega_F != 4 and = 4), and omega_F = 4 with delta < 1: unit
+    ideals.
+- **Evidence** (fork C, `review/c3/C_*`):
+  - reruns of all 13 transcripts byte-identical (15-109 s);
+  - own engine (eng.py rows with every Laurent term, own solves): the lane's angular polynomials equal the own leading
+    coefficients times unit monomials at (2, 1), general profile; derivative rows agree up to the frozen-speed Euler
+    term beta a (row), which stays in the ideal;
+  - (a): rows vanish on a = l = f = j = 0 (pure conic, no pure positive T powers); column rank 4 (omega_F != 4, also
+    without DDH) and 3 (omega_F = 4);
+  - (b): own unit ideals at (5,3), (4,2), (3,1), general profile, and at an omega_F = 4 sample (Singular, units
+    inverted);
+  - (c): the base model kills the top part of all 13 rows; at (3, 2), both orientations, the face ideal is
+    (W, f + 12), and the own 3 x 3 minors of (dW, df, l-column) vanish only at 512 c K_0 + 15 = 0 and 16 w4 = 3,
+    i.e. 32k = 5, 16 omega_F = 67;
+  - (d): own Groebner bases [1] (the triple tie at (2, 1), general profile, 19 s).
+- **Correction** (fork C): at omega_F = 4 the lane's angular code sets K_0 = 0 (Errors 1). Redone with c K_0 free, the
+  two affected ideals (p = 2 triple tie at omega_F = 4; the A = L tie at omega_F = 4 for 1 < p < 2) are still [1].
+- **Coverage** for p >= 2 is complete: for p > 2, L never leads; v(x) >= 0 lies in delta > 1; x = 0 identically is
+  impossible (Dx = h_F != 0 there); omega_F = 4 covers every delta > 0.
+- **Missing.** Nothing for the local statements.
+
+### 5. The stationary conic for 1 < p < 2 off region I (`speed_faces.md`): accepted in outline; one locus CLAIM (fork B)
+
+Cones (o = omega_F): o != 4: the tie p = 2 delta (F = L < A) and strictly speed-leading (p < 2 delta); o = 4: centre
+leading, the A = L tie, strictly speed-leading. Fork B checked this list: ACCEPTED (for p < 2 the centre never leads
+alone when o != 4).
+
+| Result (hypotheses) | Grade | Evidence |
+|---|---|---|
+| (a) Strictly speed-leading axial sheet, every profile, o = 4 included: needs a/j -> 32, then two incompatible conditions | accepted in outline | own T_P units at (3/2, 0), (5/4, 1/2), (4/3, 2/3) at o = 4; at (3/2, 1/2) an own route (X from H30) gives (24 w4 - 1) in all H4 rows and then T_X = 2048 c^2 V^2 (32 c K_0 + 2 w4 - 1), incompatible by transcendence (orders 7 and 8 agree). Missing: a uniform own derivation |
+| (b) Strictly speed-leading affine sheet: only m = p - 1 with a/j = 256/9 (o = 4 included) | accepted in outline | own: all five H4 rows carry (256 c V - 9 X) at delta = 1, p = 4/3, 3/2, 5/3; unit lowest coefficients at delta != 1; the o = 4 cubic forms (8V - 5X^2), (12V - 7X^2) at (4/3, 2/3). Missing: a uniform own derivation |
+| (c) Equal-correction sheet: K_0 = 0, omega_F = 1657/352, (cV)^2 = -297/370688 and p = 3/2, m = 1/2 | ACCEPTED at p = 3/2; uniform in p accepted in outline | own (X from H42, the lane uses H41): H30, H41, H43 give a rank-3 linear system in (c K_0 y, w4 y, y), y = (cV)^2, with the unique solution of the lane, without transcendence; at p = 4/3 and 5/3 the lane's two entries reappear |
+| (d) The last point (3/2, 1/2): tangency fails, T_X = -764060/294849 and T_V = -796821/(8386816 c) at q^2, both signs, both orientations | ACCEPTED | own route (X from H42, V from H30); the precision is checked: v(dH30/dP) = 2, v(dH42/dP) = 3, v(dH30/dX) = 5 |
+| (e) The tie p = 2 delta with F/(VL) separated from 0, 1, -1/3, 1/4 | accepted in outline | reruns; minors ((f-1)^2), the coefficient -4kf/3, the gcd 8(3f+1)^2(4f-1) reproduced. Own (`B_ftie.py`, (4/3, 2/3), numeric profile with omega_F = 1/2, rows built symbolically and evaluated at rational c, d, X): at nine values of f the lowest affine H30 and H41 coefficients are the lane's H2(f), B3(f) times f-free constants, the axial H30 the lane's axial coefficient; on this slice H2, B3 have no common root. K_0 != 0 kills the affine sheet at first order; the axial sheet does not use K_0. Missing: the third DW coefficient (needed for all omega_F) in a second engine |
+| (f1) F/(VL) = 1/4 | accepted in outline | own (`B_ftie.py ratio=1/4`, same valuation, numeric profile, V = V0 (1 + mu)): W30 on the H30 graph has q^6 coefficient with numerator 49 (10192 omega_F - 39085) at omega_F = 1/2, the lane's coefficient; at omega_F = 39085/10192, mu solved from W30, H41 is nonzero at q^7 (same at orders 9, 10); also with K_0 free. Missing: a second profile or symbolic profiles |
+| (f2) F/(VL) = 1 and -1/3 | CLAIM | reruns identical, argument read. An own solve stops at the vanishing P-pivots; needed: a chart with t = q^6 at -1/3 (n ~ a^(1/2)) and the division by the two base models at 1 (about 1-2 h) |
+
+- Reruns: all 21 transcripts byte-identical (2-293 s).
+- Note: `speed_last.py` hard-codes omega_F, K_0 and sigma^2 from the lane's elimination; its three transcripts
+  certify the obstruction only. Item (c) now certifies the conditions.
+- **Missing for ACCEPTED of the node.** Own checks of (f2), of the third DW coefficient in (e), and uniform own
+  derivations of (a), (b). For accepted in outline throughout: (f2) only.
+
+### 6. The intermediate affine pair (`intermediate.md`) (fork A)
+
+Setting: p = 1, 0 < m < 1, U = res(t Dc), V = res(t Dd); at F_0 = 0, r = 16U - 1 and V = (1 + 1/r)/16. All 32
+certificates rerun byte-identically; the three Groebner certificates [1] are reproduced by Singular std over Q on the
+lane's generator lists; fork A's own chart (`review/c3/A_own.py`, eng.py rows, own solves) reproduces the decisive
+coefficients.
+
+| Result | Grade | Own evidence |
+|---|---|---|
+| V1. Free affine vanishing (six rows zero at 1, A, T, A^2) and the two-normal determinant | ACCEPTED | determinant at 8 rates (equal up to the factor 16V - 1 of the normal choice); vanishing through q^4 at m = 1/3, general profile |
+| V2. 0 < m < 1/2, F_0 = 0, ordinary r: the AT equation has position gcd (r+1)^3 in both alternatives | ACCEPTED | AT coefficients of six rows at 8 rates, general profile (profile- and F-free); T^2 parts at 2 rates; own gcd |
+| V3. 1/2 < m < 1, F_0 = 0, ordinary r: the quartic, chi, then rank 3 in (r - r0, tau, A) | ACCEPTED | cubic forms at 5 rates; own elimination gives the quartic; transverse columns at m = 3/4 (after a chart shift); Singular [1] |
+| V4. m = 1/2, F_0 = 0, ordinary r: the sextic and its transverse kill | ACCEPTED | the full physical weight-4 field equal at r = 2, -3 (all 12 rows); Singular [1] |
+| V5. r^2 + 4r + 1 = 0, F_0 = 0, every 0 < m < 1 | ACCEPTED | H_T, M_AT, M_TT, the radial A^2/T pair and the K_0 term reproduced; Singular [1]; the augmented determinant itself only in the lane's two row generators |
+| V6. F_0 != 0 (m = 1/2, omega_F != 4, K_0 = 0): finitely many rate pairs at each profile on the ordinary chart | accepted in outline (a necessary condition, not a closure) | reruns; logic; no second engine for R or P |
+| V7. r = 1, F_0 = 0, o = 4, K_0 = 0, m >= 1/2: bounded displacements and the simple unbounded roots excluded | accepted in outline | reruns; logic of the weighted bounds checked; no second engine for 3585/3525 and -64 X Z^2/3 |
+| V7. r = 1: the double direction A = o(z^4), r - 1 = 128 c z - 8192 c^2 z^2 + o(z^2) | CLAIM (an identification, not an exclusion) | reruns |
+| V7. The exact static base c' = 1/8 + k c, d' = 1/8 - k d | ACCEPTED | own: all 13 eng rows vanish, a perturbed control does not |
+
+With verdict 3, V1-V5 are local statements resting only on X78's reduction (accepted in outline).
+
+## Errors and overstatements
+
+1. **K_0 = 0 at omega_F = 4 in the angular code** (fork C). `angular_system.py:16` substitutes
+   lFG = ((4 - o) K/c - o omG)/2, which at o = 4 forces K_0 = 2 lFG + 4 omG = 0. The rows DB, DB2 contain
+   -4 c K_0 a^3 l^2 and -2 c K_0 a^3 l^2 at o = 4; they are dropped in `angular_gb_four_triple.txt` (p = 2, delta = 1)
+   and `angular_gb_four_la.txt` (1 < p < 2, A = L). Correct: with c K_0 free both ideals are still [1]
+   (`review/c3/C_four_fix.txt`). `outer_faces.md:7` ("equations free of the singular radial term") holds for H30
+   only. No conclusion changes.
+2. **H40's Laurent term is omitted** in `stationary_chart.py` (fork C): L^2 A^4/T times
+   -(2/3) omF omG^2 - 2 omF lGG - (4/3) omG lFG - 2 mFGG. Harmless: DJ (where it would enter at weight 5) is used
+   only on faces with l a f = 0 and never in a basis or rank. `outer_audit.txt`'s "all 13 coincide" runs both raw
+   tables through the same chart code, so it is not evidence for that term.
+3. **Precision of the last point** (`speed_faces.md:71`). The argument names only the row orders. It also needs
+   v(dH30/dP) = 2 and v(dH41/dP) = 3 on the W30 graph; both hold (fork B).
+4. **`result.md` line 16 and line 38: understatements.** "The earlier reduction of all unforced p > 1 conics to this
+   configuration is still graded CLAIM" and "the intermediate classification accepted in outline": both are now
+   ACCEPTED (verdicts 2, 3).
+5. **`result.md` line 3 and the table, 1 < p < 2: overstatement of the grade only.** "Both p > 1 nodes close locally"
+   holds, but at 1 < p < 2 it rests on two exceptional ratios (verdict 5(f2), CLAIM) and on the sheet reductions
+   (accepted in outline).
+6. **`result.md` line 3, "The equal-rate case and the half-wall with F_0 != 0 are the remaining loci": correct, but
+   the equal-rate locus is larger than the paragraph at line 30 suggests.** The bounded and simple-root exclusions
+   hold only for o = 4, K_0 = 0, m >= 1/2. Open at r = 1: every 0 < m < 1/2 (any o, K_0); 1/2 <= m < 2/3 with
+   K_0 != 0; and the double direction (fork A).
+7. **Minor.** `result.md` line 11 ("fails its normal-graph tangency or its cubic rows"): off the tie the failure is
+   the second-order H30 row on the W graph, not a tangency. `speed_faces.md:49` ("The sole open supercritical
+   location") is an intermediate statement closed later in the same file. `region_second.py` and
+   `outer_second.py` use the "fixed" profile only; the own general-profile runs (verdicts 1, 4) supersede them.
+
+## Relation to the graph
+
+The proposals of X83 REVIEW, X84 REVIEW and REVIEW_2 are not merged yet. The texts below amend X84 REVIEW
+"Relation to the graph" entry 3 (as amended by REVIEW_2) and entry 4.
+
+1. **Entry 3, replace the whole entry by:**
+   - **[ACCEPTED local arguments; inputs accepted in outline] Generic-position configurations of a threefold (X84).**
+     At a prime over the generic point of t = 0 with independent position residues c, d and p >= 1, every complex
+     profile:
+     - p > 1, unforced: only a stationary position with an affine partner (ACCEPTED, X84 REVIEW_3 verdict 2: Euler
+       combination and two-moving minor re-derived in an own engine). This configuration is excluded:
+       - in region I (1/2 < delta < 1, 2 delta < p, omega_F != 4) and for p >= 2 at every omega_F: ACCEPTED
+         (REVIEW_3 verdicts 1, 4; own engines at general profile);
+       - for 1 < p < 2 off region I: accepted in outline (verdict 5), except the two ratios F/(VL) = 1, -1/3 on
+         p = 2 delta, which are CLAIM.
+     - forced tie delta = 1/2, omega_F != 4: excluded (affine pair: REVIEW_2 verdict 1; stationary-quadratic family:
+       REVIEW_3 verdict 1). ACCEPTED.
+     - p = 1, 0 < m < 1: both positions affine with 16UV = U + V - F_0 (ACCEPTED, verdict 3). Excluded for F_0 = 0
+       with r = 16U - 1 != 1 (ordinary rates and r^2 + 4r + 1 = 0), every 0 < m < 1 (ACCEPTED, verdict 6, V1-V5).
+       Open: r = 1, and F_0 != 0 (then m = 1/2, omega_F != 4, K_0 = 0, finitely many rate pairs per profile on the
+       ordinary chart, accepted in outline).
+     - Uses X78's reduction to the generic position prime (accepted in outline, on X75's velocity input).
+2. **[a6f912ca] Missing (1), as proposed in REVIEW Relation 4: replace** "threefolds: the three generic-position
+   configurations of X84 (entry 3)" **by** "threefolds: the intermediate affine pair at p = 1 on r = 1 and on
+   F_0 != 0 (X84 REVIEW_3, open questions 1-2), and the exceptional ratios F/(VL) = 1, -1/3 at 1 < p < 2 (CLAIM)". The rest of
+   that proposal stands (dim S <= 3 is still X75's CLAIM).
+3. **[29f45d4d] (b):** add "the unforced supercritical and forced-tie configurations at a generic position prime are
+   excluded (X84; entry 3)".
+4. No fact is contradicted.
+
+## Open questions
+
+1. **Equal rate r = 1 at the intermediate node** (F_0 = 0, U = V = 1/8). Three loci:
+   - (a) 0 < m < 1/2, every omega_F and K_0: the two-normal determinant has a double zero; nothing is computed.
+   - (b) 1/2 <= m < 2/3 with K_0 != 0 (omega_F = 4): the radial Laurent term S = (4/3) K_0 A^3/T survives.
+   - (c) K_0 = 0, m >= 1/2: the double direction A = o(z^4) near the exact family c' = 1/8 + k c, d' = 1/8 - k d,
+     whose rates are not constant. Does the first centre correction to this family obstruct?
+2. **F_0 != 0** (m = 1/2, omega_F != 4, K_0 = 0):
+   - (a) the transverse layer at the finitely many rate pairs on the curve P (bidegree (13, 13)) and on the minor
+     Phi, uniformly in the remaining profiles;
+   - (b) U = 0 or V = 0;
+   - (c) the normal factors 3hr - h - r - 1 and 4hr + h + r.
+3. **The exceptional ratios** F/(VL) = 1, -1/3 at 1 < p < 2 (verdict 5(f2)): an own re-derivation.
+4. **dim S <= 3** (X75 verdict 9) remains the one CLAIM under the threefold half of (T).
+
+## What it answers
+
+- **The brief** (REVIEW_2's order and stop rule): region I uniformly, including the forced family: done; the tie
+  lines and omega_F = 4: done, and beyond (all of p >= 2 and of 1 < p < 2); the intermediate pair: begun and
+  narrowed. The restated stop rule was applied correctly: every algebraic rate was carried one layer beyond its
+  creation, and no split was counted as a survivor.
+- **P3's test on the h_F != 0 tree.** Not met: 3 coarse nodes before the session, 1 after. The session used its 1.8 h.
+- **Premise.** Right: these are exactly the generic-position configurations (T) needs at h_F != 0.
+- **What follows for (T) at h_F != 0**, on the grades above. (T) at h_F != 0 reduces to:
+  - the intermediate pair on the loci of open questions 1-2;
+  - the exceptional ratios F/(VL) = 1, -1/3 at 1 < p < 2 (CLAIM; an own check is cheap);
+  - the inputs dim S <= 3 (X75, CLAIM), X78's reduction to the generic position prime and the surface exclusion's
+    inputs (both accepted in outline).
+  Every G result here holds at every complex profile, h_F = 0 included; only surfaces used h_F != 0.
+
+## Tools and techniques
+
+- **F as a coefficient in a scaled chart** (`region_I.md`). When the number of F-orders below the test order is
+  unbounded (delta -> 1/2), substitute A = F u, L = F l, T, e as monomials in (F, u, l): the rows become polynomials,
+  the normal graph is regular at F = 0, and Taylor coefficients computed with F a unit are the scaled ones. It
+  unified the forced and unforced families and closed region I uniformly. Reusable wherever a small parameter's
+  valuation can approach zero.
+- **Solving a row for a residue constant** (`speed_last.py`): when a necessary condition fixes a relation among
+  differential constants (here X = (256/9) c V and (cV)^2 = sigma^2), solve one row for that constant as a normal and
+  test the tangency of the resulting graph. A nonzero constant defect closes the locus. The same device should test
+  the exceptional loci left at the intermediate node.
+- **Own fixed-valuation re-derivation with a different normal choice.** Fork B's check of the last point (X from H42
+  instead of H41) re-derived both the necessary conditions (a rank-3 linear system, no transcendence needed) and the
+  obstruction. A cheap pattern for decisive endpoints.
+- **The exact Euler combination** is a profile-uniform exact consequence; at p = 1 its sole initial monomial is
+  -16 t x d^5(c + d). On the exact equal-rate family c' = 1/8 + k c, d' = 1/8 - k d one has
+  d^5(c + d) = k^4 (1/4 + k (c - d)), so its A-linear term is -4 X k^4 A (heuristic: it bounds k against the next
+  weights; the displacement terms of the static rows enter at the same order and must be computed).
+
+## Important
+
+1. **The forced tie and the unforced conic are closed** (verdicts 1, 4, 5): ACCEPTED in region I, on the forced tie
+   and at p >= 2; accepted in outline at 1 < p < 2 except two exceptional ratios (CLAIM).
+2. **Two inputs are upgraded by this review**: REVIEW verdict 4 (CLAIM -> ACCEPTED) and verdict 3 (accepted in
+   outline -> ACCEPTED). `result.md` still lists them at the old grades.
+3. **One coarse node is left at h_F != 0: the intermediate pair**, with a larger equal-rate locus than `result.md`
+   line 30 suggests (Errors 6).
+4. **A coding error with no effect**: K_0 = 0 was imposed at omega_F = 4 in the angular code; the two affected unit
+   ideals hold with K_0 free (Errors 1).
+
+## Next steps
+
+1. **Further lane on the intermediate pair: worthwhile.** It is the last coarse node for the threefold half of (T)
+   at h_F != 0, the method has closed every other node, and each locus has an explicit next computation. It does not
+   fit in one 4 h lane (forks' estimate 12-20 h in all; the lane's own 1-2 h per chart). Proposal:
+   - **Lane 1** (Astra, effort max, repository, 4 h, 3 GB, the cluster; brief by a brief writer), the mechanical
+     loci first, each re-used from an existing script:
+     - open question 1(b): the equal-rate charts with S = (4/3) K_0 A^3/T as an extra column (template:
+       `critical_singular_forcing.py`);
+     - open question 2(b), 2(c): U = 0 or V = 0, and the two normal factors, by augmented three-normal charts
+       (templates: `critical_augmented.py`, `critical_singular_forcing.py`);
+     - open question 1(a): r = 1 at m < 1/2 by a weighted blow-up in (r - 1, z, A, T), first at one valuation
+       (m = 1/3), then uniformly;
+     - stop rule as in REVIEW_2.
+   - **Lane 2** (after lane 1, or beside it on other cores): the two hard loci.
+     - Open question 2(a): the transverse layer at F_0 != 0 at the finitely many rate pairs; rank of the three-column
+       matrix over the function field of each component of P and Phi (full rank at random F_p points first, then
+       the rank-drop locus exactly). Heavy elimination may need the cluster.
+     - Open question 1(c): perturb the exact family c' = 1/8 + k c, d' = 1/8 - k d by the centre; compute the first
+       solvability condition (Melnikov type) in the residue derivation; the Euler combination (Tools) gives one
+       necessary condition.
+   - Second engines ready: `review/c3/A_own.py` (p = 1 chart), `review/c2/own_conic.py` (fixed valuation),
+     `review/eng.py` (rows).
+2. **A short referee-sized check** (Opus, 1-2 h, 2-3 GB): the exceptional ratios F/(VL) = 1, -1/3 at 1 < p < 2
+   (open question 3), extending `review/c3/B_ftie.py` (a t = q^6 chart at -1/3; the division by the two base models
+   at 1). It would make the 1 < p < 2 node accepted in outline throughout.
+3. **Alternative route, exploratory** (REVIEW open question 3, unchanged): the (t, x, c) projection for threefolds.
+   If it excludes the strictly dominant position velocity, it bypasses the intermediate node altogether. Worth one
+   exploratory lane if lane 1 stalls on open question 1(c) or 2(a).
+4. **For the graph merge:** REVIEW Relation 1-4, REVIEW_2 Relation 1-2 and this review's Relation 1-3 together.
+   dim S <= 3 (X75 verdict 9) is the input that most needs an upgrade after the intermediate node.
+
+## Reproduction (this review)
+
+From the repository root, `env SW_CORES=<cores> SW_MEM_GB=1 swarm/sw run X84 swarm/X84/review/c3/<script> <args>`.
+
+| Command | Output | Time | For |
+|---|---|---|---|
+| `R_region.py 2 2 3 5 axial [reflect]` | `R_region_223_axial_refl.txt` | 10 s | verdict 1, forced tie |
+| `R_region.py 3 3 5 9 axial/affine [reflect]`, `... 11 ...` | `R_region_5_3_*.txt`, `R_region_335_*_refl.txt` | 11-138 s (0.9 GB at order 11) | verdict 1, region-I tie |
+| `R_region.py 12 9 16 15/18 axial/affine`, `12 9 16 22 affine Kzero` | `R_region_12_9_16_*.txt` | 2-10 s | verdict 1, u l leading |
+| `R_region.py 7 10 14 12/14 axial/affine` | `R_region_7_10_14_*.txt` | 2 s | verdict 1, u^2 leading |
+| `R_region.py 2 3 4 6 axial`, `4 3 5 8 axial [Kzero]` | `R_region_2_3_4_*.txt`, `R_region_4_3_5_*.txt` | 3-6 s | verdict 1, forced strict |
+| `region_certificate.py review/lane/reflected`, `region_second.py` | `R_rerun_*.txt` (identical) | 4-6 s | verdict 1, reruns |
+| `R_pureT.py` | `R_pureT.txt` | 1 s | verdicts 1, 2 |
+| `R_euler.py lane`, `R_euler.py eng` (control) | `R_euler_lane.txt`, `R_euler_eng.txt` | 1 s | verdicts 2, 3 |
+| `R_smooth.py gen`, `R_smooth.py o4` | `R_smooth_gen.txt`, `R_smooth_o4.txt` | 3 s | verdict 2 |
+| fork A, B, C scripts and reruns | `A_*`, `B_*`, `C_*` (times in `A_rerun_log.txt`, `B_TIMES.txt`, `C_rerun_times.txt`) | 1 s - 16 min | verdicts 4-6 |
+
+No run was stopped by a limit except fork B's and fork C's exploratory runs listed in their reports (killed at the
+1 GB cap; none is used). No cluster request.

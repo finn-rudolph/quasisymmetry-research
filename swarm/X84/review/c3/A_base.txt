@@ -1,0 +1,15 @@
+C3 static terms 5 value on the base: 0
+W11 static terms 6 value on the base: 0
+W30 static terms 6 value on the base: 0
+W31 static terms 8 value on the base: 0
+H30 static terms 7 value on the base: 0
+H31 static terms 6 value on the base: 0
+H32 static terms 19 value on the base: 0
+H33 static terms 6 value on the base: 0
+H40 static terms 9 value on the base: 0
+H41 static terms 8 value on the base: 0
+H42 static terms 9 value on the base: 0
+H43 static terms 8 value on the base: 0
+H44 static terms 9 value on the base: 0
+control (c' = 1/7 + k c) W30: True
+complete
