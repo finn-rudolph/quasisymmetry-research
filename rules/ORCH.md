@@ -77,7 +77,8 @@ exist. When you resume a paused lane, give it the time it has left. Resuming doe
 After an outage, extend the time limit of lanes still working; a lane that finished by itself goes to its referee.
 
 `LANES.md` also lists future lane candidates: Proposals from referees, lanes or other agents, each removed when launched
-or dropped. At most 10 entries. When you add a candidate, also ask the user whether to start any of them.
+or dropped. To be kept clean. When you add a candidate or there are more than 10 entries, suggest to the user which ones
+to start and drop.
 
 A cluster result that arrives after a lane's review is checked by a referee (`rules/REFEREE.md`) before the graph merge
 uses it.
