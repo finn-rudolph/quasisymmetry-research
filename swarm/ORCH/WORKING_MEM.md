@@ -32,14 +32,15 @@ request, S4 by hand, X72's write-up, P6's map.
   the exceptional fibre 2r^2 + 11r - 3 = 0); 9 of 14 closing steps by hand. Continuation in Next lanes
   (the user decides). For the merge: do NOT use REVIEW_3's
   Relation 1 wording "F_0 != 0 (then ... K_0 = 0 ...)"; use X86 REVIEW's Relation 1. Cores 0-7 free.
-- **X81 ENDED** 5 Dec 11:51 (resume took 2 min). Referee RUNNING (Opus, cores 12-15, 3 GB; sessions 1-4:
-  result_1.md, result_2.md, result_3.md, result.md).
+- **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
+  [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
+  a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
 - **M141 cluster (lane ENDED, refereed):** C17b 31661490 (p = 17) running, continuation C17b2 31689876 queued
   afternotok; C19 (p = 19): 5 of 6 k0 groups done and clean (no survivor outside X31 and the helical family;
   merged_other.json in `rounds/R16/cluster_out/M141_C19/`), k1_2_3 31689878 running. When all end: one late referee
   for C17b and C19 (p-curvature test first: `swarm/M141/review/pcurv.py`; successor steps in result.md), then remove
   worktree mhd_m141b after copying its untracked files.
-- **Cores now:** 0-7 free; 8-11 free; 12-15 X81's referee; 16-19 mine. Memory: X81 2.
+- **Cores now:** 0-7 free; 8-11 free; 12-15 free; 16-19 mine. Memory: X81 2.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addendum), X85, X86 when refereed; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
