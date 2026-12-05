@@ -1,4 +1,4 @@
-STATUS 14:08 | now: continuation handoff in result.md | since last: excluded the half-speed bounded-spin pole, localized both controls, proved the fast arclength lemma and checked signed rows with M23 | next: general full-speed and divergent-spin residues remain open
+STATUS 15:13 | now: continuation 2, bounded r=-1 poles | since last: read REVIEW_2 and the new brief | next: calculate the even P,T jets and check the exceptional one-slope class excluded by the control's discriminant guard
 
 Use X85's referee's projected E2 recurrence directly, with an interchangeable axis differential ring. Check both old families against their saved coefficient data, without importing their engines. Work in the original scalar-profile coordinates before simplifying the variation. Check the positive control on a helix with nonzero torsion and pressure.
 
