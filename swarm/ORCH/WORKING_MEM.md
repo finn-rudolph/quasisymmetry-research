@@ -30,9 +30,10 @@ request, S4 by hand, X72's write-up, P6's map.
   (replaces REVIEW_1's two K0 != 0 bullets and its Missing (1)); do NOT use X84 REVIEW_3's Relation 1 wording
   "F_0 != 0 (then ... K_0 = 0 ...)". Its pitfall is in COMMON.md (the user, 15:10).
 - **X87 RUNNING (session 3, continuation 2)** from 15:11, 4 h, cores 8-11, 4 GB: the bounded r = -1 poles at level 6
-  (BRIEF.md "Continuation 2"). Session 2 refereed (REVIEW_2.md, ACCEPTED). For the merge: REVIEW_2.md's new fact text
+  (BRIEF.md "Continuation 2"). Cluster: fullspeed_complex 31804001, 31804012 (10 h), fullspeed_real_q 31804015 (2 h);
+  when they end: OUT rows; resume X87 if it paused for them. Session 2 refereed (REVIEW_2.md, ACCEPTED). For the merge: REVIEW_2.md's new fact text
   and its evidence note on [1c5c866f].
-- **X88 RUNNING** from 15:23, 4 h, Astra max, cores 0-7, 3 GB: (D3) = dim S <= 3 in (T)'s form, then X75's velocity
+- **X88 ENDED** 15:49 (25 min; complete, internal CLAIM); referee RUNNING on API (api:fc60bfeb..., cores 0-7, 3 GB, cap $40). Lane was: (D3) = dim S <= 3 in (T)'s form, then X75's velocity
   inputs to X78 (degree <= 23, velocity-boundary classification). For the merge: dim S <= 3 is NOT the only CLAIM
   input under (T)'s threefold half at h_F != 0 (X78 verdicts 1, 2, 4 reduce to three more X75 claims; [29f45d4d](b)).
 - **X84 V6/V7 checked** (REVIEW_3.md Addendum 2, 15:46, $5.49): both ACCEPTED. For the merge: use Addendum 2's
