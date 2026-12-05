@@ -70,8 +70,8 @@ request, S4 by hand, X72's write-up, P6's map.
 
 ## Cluster housekeeping
 
-- Exclude list for every submission: node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1, node2629
-  (node2629 kills jobs at once; not yet in `rules/CLUSTER.md`).
+- Exclude list for every submission: node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1, node2629,
+  node2016 (all in `rules/CLUSTER.md` and the drivers since 4 Dec).
 - Scratch has a file-count limit (about 1M files) besides the 1 TB; each pinned worktree is about 26k files: once a
   job's OUT row is written, copy untracked job files to out/<lane>/<job>/worktree_scratch and remove the worktree
   (`cluster_rm.sh --worktree`, `--dry-run` first). Kept: mhd_m85a, mhd_m85c (cached core files).
@@ -79,7 +79,7 @@ request, S4 by hand, X72's write-up, P6's map.
 
 ## Open for the user
 
-- Rule suggestions (theirs to apply): node2629 in CLUSTER.md's exclude list; the scratch file-count limit in
+- Rule suggestions (theirs to apply): the scratch file-count limit in
   CLUSTER.md; RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
 
 ## Lane candidates
