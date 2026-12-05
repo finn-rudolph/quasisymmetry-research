@@ -23,15 +23,19 @@ Second wave (later, with the user): P3 (T) after a referee-style reading of X78'
 neighbourhood. Small tasks from STRATEGY.md Sec. 6: referee checks (candidate 9), candidate 6's line as a cluster
 request, S4 by hand, X72's write-up, P6's map.
 
-## Now (5 Dec 14:4x)
+## Now (5 Dec 15:1x)
 
 - **X86 ENDED (session 2) and refereed** (API, 14:35, $7.38): K0 != 0 excluded at all four points, ACCEPTED; the
   intermediate pair at p = 1, h_F != 0 closed for every K0. For the merge: use REVIEW.md's "Relation to the graph"
   (replaces REVIEW_1's two K0 != 0 bullets and its Missing (1)); do NOT use X84 REVIEW_3's Relation 1 wording
-  "F_0 != 0 (then ... K_0 = 0 ...)". Referee's pitfall proposal for COMMON.md (truncated Laurent derivative) reported.
-- **X87 ENDED (session 2) and refereed** (API, 14:55, $5.87): half-speed bounded poles excluded at level 6, ACCEPTED;
-  open r = -1 bounded poles, fast speed, divergent spin, unbounded tilt 0 < a <= 2. For the merge: REVIEW.md's new
-  fact text, and the evidence note on [1c5c866f] (X31's point now fails level 6 by an exact local unit).
+  "F_0 != 0 (then ... K_0 = 0 ...)". Its pitfall is in COMMON.md (the user, 15:10).
+- **X87 RUNNING (session 3, continuation 2)** from 15:11, 4 h, cores 8-11, 4 GB: the bounded r = -1 poles at level 6
+  (BRIEF.md "Continuation 2"). Session 2 refereed (REVIEW_2.md, ACCEPTED). For the merge: REVIEW_2.md's new fact text
+  and its evidence note on [1c5c866f].
+- **X88 brief writer RUNNING** (API, api:3873cc44..., from 15:12, cap $20; log api_X88_brief.jsonl): dim S <= 3. When
+  done: read the brief, show it to the user, launch X88 (Astra max, cores 0-7, 3 GB, 4 h), update its LANES row.
+- **X84 late check RUNNING** (API referee, api:140a1276..., from 15:12, cores 12-15, 2 GB, cap $40): V6 and V7 of
+  REVIEW_3.md, a dated addendum there.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
@@ -40,12 +44,12 @@ request, S4 by hand, X72's write-up, P6's map.
   family; merged_other.json in `rounds/R16/cluster_out/M141_C19/`). When C17b2 ends: one late referee
   for C17b and C19 (p-curvature test first: `swarm/M141/review/pcurv.py`; successor steps in result.md), then remove
   worktree mhd_m141b after copying its untracked files.
-- **Referees of X86 and X87 run on API credits** (the user, 5 Dec 13:3x; Claude usage low until the 4 am reset):
-  HOWTO "Agents on API credits", Opus, xhigh, --max-budget-usd 40 each; write api:<uuid> into the lane's .agent
-  file; usage from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-15 free; 16-19 mine.
+- **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
+  credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
+  from the last result line of swarm/.state/api_<ID>.jsonl.
+- **Cores now:** 0-7 X88 (brief writer, then lane, 3 GB); 8-11 X87 (4 GB); 12-15 X84's check (2 GB); 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
-  REVIEW_3 + addendum), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
+  REVIEW_3 + addendum), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
   censuses need p well above the number of coordinates); P3 rescoped to h_F != 0 (X83 REVIEW Relation 2).
 - **Watcher:** background task of this session; restart it after every exit:
