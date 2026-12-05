@@ -23,60 +23,24 @@ Second wave (later, with the user): P3 (T) after a referee-style reading of X78'
 neighbourhood. Small tasks from STRATEGY.md Sec. 6: referee checks (candidate 9), candidate 6's line as a cluster
 request, S4 by hand, X72's write-up, P6's map.
 
-## Now (4 Dec)
+## Now (5 Dec 10:1x)
 
-- **M140 ENDED and refereed** (REVIEW.md 11:0x): all decisive claims ACCEPTED; target (E'_4) replaces (E_5); (SI) not
-  attempted. Graph facts A, B, C proposed for the merge (cite `swarm/M140/review/`). Cores 8-11 and 3 GB free.
-  Follow-up: dropped by the user (4 Dec 13:0x: not the most valuable now).
-- **X81 RUNNING** since 4 Dec 08:39 (Astra xhigh, cores 12-15, 2 GB, 4 h). Turn 1 ended at 09:34 (result_1.md:
-  straight-isotropic subfamily regular; k^2 = 1/11 gives one spherical current family, no elliptic axis; URGENT: the
-  brief's k^2 = 1 rigidity is mode-dependent). Resumed 09:35 for the remaining 3 h on part 1 (unrestricted class T).
-- **M139 ENDED and refereed (B ACCEPTED, A open); X80 ENDED 13:52 and refereed (B ACCEPTED, local;
-  A reduced to the axis; (N) for algebraic axes)**; both since 4 Dec 08:43 (independent, 4 h; one statement `statements/area_condition_vacuum.md`,
-  holonomy allowed, so A is the analytic all-level form of (R5)'s conclusion; in R^3 it is (N) with W != 0).
-- **Suspension 11:38-12:39 (4 Dec):** every running lane gets 1 more hour, but not a lane that had finished on its own
-  (the user). M139 had finished (12:42): its resume was stopped 12:54, collected, referee running (cores 0-3, 3 GB).
-  X80 resumed 12:54 until 13:54 after its final turn. X81 paused 12:46 for HSH1/HSH2; resumed 14:29 for 1 h after
-  HSH1's no-answer (344 GB cap); the outage took most of that hour; final turn 15:44. HSH2 no answer too.
-  HXL1 (31660135, 1400G, 24 h) submitted 15:49: when it answers, resume X81 for 1 h (outage), then its referee.
-- **M141 cluster:** C17b 31661490 will likely time out at 12 h (a slice takes 3.3 h; 256 slices about 27 h);
-  continuation C17b2 31689876 queued afternotok (24 h). C19 (p = 19, the user, 4 Dec 19:4x): six jobs
-  31689878-83, one per k0 group, out/M141/C19/k*/; about 12 h each. A late referee reads C17b and C19 together
-  (pcurv.py first). Then remove worktree mhd_m141b (copy its untracked files).
-- **M141 ENDED ~18:2x and refereed** (helical family ACCEPTED; census CLAIM per prime; decisive primes p >= 19). C17b (31661490, p = 17) still running: when it ends,
-  OUT row, return slurm.out + merged_other.json, then a late referee (successor steps in result.md, Unfinished runs:
-  jac.py 17 40, level5.py 17 12 on leftovers; first the referee's p-curvature test: review/pcurv.py 17
-  merged_other.json, a candidate only if X^[17] is not parallel to X). Remove worktree mhd_m141b after copying its untracked files. For the
-  merge: char-p saturation pitfall (mod-p jet censuses need p well above the number of coordinates; M132 unaffected).
-- **X82 ENDED 16:31 and refereed: (a), (b), (c) ACCEPTED**; started 4 Dec 16:00 (Astra xhigh, cores 0-3, 2 GB, 4 h): pressure by X80's local method; no brief writer
-  (the user), BRIEF.md points to X80's and M139's reviews. For the merge: X80 referee's note W != 0 on every (N)
-  axis (W = -Hess psi(grad F x B, grad F x B), kappa > 0 by [d062b43e]) needs a check.
-- When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
-  cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
-- **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
-- **Addenda done (for the graph merge):** X78 C7/C8 read (bd42b64: C7, C8 ACCEPTED), X78 verdict-5 read (5(a), 5(b)
-  ACCEPTED; [29f45d4d] clause (c) to ACCEPTED), X76 a(p) check (e9c16f4: verdict 12 ACCEPTED; texts for [190c9e49],
-  [cd3e43ce], [6628b8e7]); graph texts in the addenda.
-- **X83 ENDED 22:49 and refereed (23:3x):** the varying-centre wall at h_F != 0 ACCEPTED (every polar prime over t = 0
-  irregular at h_F != 0); parabolic fan ACCEPTED at its special profile only; unbounded non-generic refinements
-  ACCEPTED (bound 23 generic only; no proof needs all primes). The stop was overstated: it fired at h_F = 0, which (N)
-  does not need. Route A taken (the user): P3 rescoped to h_F != 0 (a graph note at the merge, REVIEW Relation 2).
-  Graph texts: REVIEW "Relation to the graph".
-- **X84 ENDED (4 h used) and refereed three times** (REVIEW, REVIEW_2, REVIEW_3): surfaces at h_F != 0 excluded; every
-  threefold node at h_F != 0 closed except the intermediate affine pair at p = 1 (two ratios at 1 < p < 2 CLAIM).
-  Successor lanes in Next lanes; ask the user. Graph texts: the three reviews' "Relation to the graph".
-- **X86 RUNNING** (lane 1 of X84's REVIEW_3: the mechanical loci of the intermediate pair at p = 1): Astra max, cores
-  0-7, 3 GB, 4 h from 5 Dec 08:27; pointer brief, no brief writer. X84 ratio check DONE (addendum to REVIEW_3.md:
-  F/(VL) = 1, -1/3 accepted in outline).
-- **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
-  structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
-  6 (candidate in Next lanes, ask the user). Graph texts in REVIEW.
-- **M132 late referee DONE** (5 Dec 09:45, addendum 4 in REVIEW.md): C53t, C61t match; census complete in both charts
-  at all seven primes; graph texts for 85a384b9 and 4033d044 in the addendum. Worktree mhd_m132c61 removed.
-- **M138 HPROBESEQ late referee DONE** (5 Dec 09:55, Verdict 12: D_H >= 34, CLAIM mod 65521; graph texts for
-  d8c90967, 7be14893 in the addendum). M138 worktrees removed.
-- **M136 late referee RUNNING** (Opus, cores 8-11, 3 GB, since 5 Dec 09:5x): S1R3 and ST2 without answer at both
-  primes; a short addendum to `swarm/M136/REVIEW.md`. M136 worktrees removed.
+- **X86 RUNNING** (lane 1 of X84's REVIEW_3: the intermediate affine pair at p = 1, the last node of (T) at h_F != 0):
+  Astra max, cores 0-7, 3 GB, 4 h from 5 Dec 08:27; pointer brief. When it ends: usage into LANES.md, referee (Opus,
+  cores 0-7); a continuation renames result.md and REVIEW.md to `_1` first.
+- **X81 PAUSED** (Astra xhigh, cores 12-15, 2 GB) for HXL1 (31660135, 1400G, 24 h from 4 Dec 23:4x). When HXL1 ends:
+  OUT row; copy the untracked files of worktree mhd_x81_hxl, remove it (NOTE row); rename result.md and REVIEW.md
+  (if any) to `_<n>`; resume X81 for 1 h (the outage); then its referee.
+- **M141 cluster (lane ENDED, refereed):** C17b 31661490 (p = 17) running, continuation C17b2 31689876 queued
+  afternotok; C19 (p = 19): 5 of 6 k0 groups done and clean (no survivor outside X31 and the helical family;
+  merged_other.json in `rounds/R16/cluster_out/M141_C19/`), k1_2_3 31689878 running. When all end: one late referee
+  for C17b and C19 (p-curvature test first: `swarm/M141/review/pcurv.py`; successor steps in result.md), then remove
+  worktree mhd_m141b after copying its untracked files.
+- **Cores now:** 0-7 X86; 8-11 free; 12-15 X81 (paused); 16-19 mine. Memory: X86 3, X81 2.
+- **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
+  REVIEW_3 + addendum), X85, X86 when refereed; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
+  (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
+  censuses need p well above the number of coordinates); P3 rescoped to h_F != 0 (X83 REVIEW Relation 2).
 - **Watcher:** background task of this session; restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
