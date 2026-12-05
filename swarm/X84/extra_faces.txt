@@ -1,0 +1,37 @@
+short p,m 3/2 0 exp ([(2, 1, 4), (2, 0, 4)], -64*c*d*u**4*(c + d)) aff 0
+short p,m 2 1 exp ([(2, 1, 4)], 0) aff 0
+short p,m 2 3/2 exp ([(2, 1, 4)], 0) aff 0
+short p,m 3 1 exp ([(2, 1, 4)], 0) aff 0
+short p,m 3 2 exp ([(2, 1, 4)], 0) aff 0
+short p,m 3 8/3 exp ([(2, 1, 4)], 0) aff 0
+euler p,m 3/2 0 exp ([(2, 0, 6)], -256*c*d*u**6*(c + d)) aff 0
+euler p,m 2 1 exp ([(2, 0, 6), (1, 1, 5)], -16*u**5*(X*c - X*d + 16*c**2*d*u + 16*c*d**2*u)) aff 0
+euler p,m 2 3/2 exp ([(1, 1, 5)], -16*X*u**5*(c - d)) aff 0
+euler p,m 3 1 exp ([(2, 0, 6)], -256*c*d*u**6*(c + d)) aff 0
+euler p,m 3 2 exp ([(2, 0, 6), (1, 1, 5)], -16*u**5*(X*c - X*d + 16*c**2*d*u + 16*c*d**2*u)) aff 0
+euler p,m 3 8/3 exp ([(1, 1, 5)], -16*X*u**5*(c - d)) aff 0
+H41D p,m 3/2 0 exp ([(2, 0, 5)], 0) aff 0
+H41D p,m 2 1 exp ([(2, 0, 5)], 0) aff 0
+H41D p,m 2 3/2 exp ([(2, 0, 5), (1, 2, 3)], -4*X**2*u**3*(c + d)*(omF - 4)) aff 0
+H41D p,m 3 1 exp ([(2, 0, 5)], 0) aff 0
+H41D p,m 3 2 exp ([(2, 0, 5)], 0) aff 0
+H41D p,m 3 8/3 exp ([(1, 2, 3)], -4*X**2*u**3*(c + d)*(omF - 4)) aff 0
+H42D p,m 3/2 0 exp ([(2, 0, 5)], 0) aff 0
+H42D p,m 2 1 exp ([(2, 0, 5)], 0) aff 0
+H42D p,m 2 3/2 exp ([(2, 0, 5), (1, 2, 3)], 8*X**2*u**3*(c - d)*(omF - 4)) aff 0
+H42D p,m 3 1 exp ([(2, 0, 5)], 0) aff 0
+H42D p,m 3 2 exp ([(2, 0, 5)], 0) aff 0
+H42D p,m 3 8/3 exp ([(1, 2, 3)], 8*X**2*u**3*(c - d)*(omF - 4)) aff 0
+H43sum p,m 3/2 0 exp ([(2, 0, 5)], 0) aff 0
+H43sum p,m 2 1 exp ([(2, 0, 5)], 0) aff 0
+H43sum p,m 2 3/2 exp ([(2, 0, 5), (1, 2, 3)], -4*X**2*u**3*(c + d)*(omF - 4)) aff 0
+H43sum p,m 3 1 exp ([(2, 0, 5)], 0) aff 0
+H43sum p,m 3 2 exp ([(2, 0, 5)], 0) aff 0
+H43sum p,m 3 8/3 exp ([(1, 2, 3)], -4*X**2*u**3*(c + d)*(omF - 4)) aff 0
+H44sum p,m 3/2 0 exp ([(2, 0, 5)], 0) aff 0
+H44sum p,m 2 1 exp ([(2, 0, 5)], 0) aff 0
+H44sum p,m 2 3/2 exp ([(2, 0, 5), (1, 2, 3)], 2*X**2*u**3*(c - d)*(omF - 4)) aff 0
+H44sum p,m 3 1 exp ([(2, 0, 5)], 0) aff 0
+H44sum p,m 3 2 exp ([(2, 0, 5)], 0) aff 0
+H44sum p,m 3 8/3 exp ([(1, 2, 3)], 2*X**2*u**3*(c - d)*(omF - 4)) aff 0
+complete

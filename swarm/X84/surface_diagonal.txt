@@ -1,0 +1,4 @@
+global syzygies checked, evaluation at r=1 {'check': '0', 'zero': '0', 'n': '11'}
+evaluated coefficient vector [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128/9] defect (-1/6, [(c, 2)])
+rank 9 nonzero defects 1
+complete

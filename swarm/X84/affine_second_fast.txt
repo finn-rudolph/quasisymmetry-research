@@ -1,0 +1,14 @@
+fast first centre denominators (-3072, [])
+W30 A2 0 T 0
+W31 A2 0 T 0
+H41 A2 0 T 0
+H42 A2 0 T 0
+H30 A2 (1503238553600, [(V, 4), (U, 4)]) T 0
+H40 A2 0 T 0
+H41D A2 0 T 0
+H42D A2 0 T 0
+H43sum A2 0 T 0
+H44sum A2 0 T 0
+DW30 A2 0 T 0
+DW31 A2 0 T 0
+complete
