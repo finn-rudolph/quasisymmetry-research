@@ -1,0 +1,15 @@
+C3 first layer T^-4 A-power 0 ratio to lane face: 1
+L4_W11 first layer T^-3 A-power 1 ratio to lane face: 1
+W30 first layer T^-4 A-power 1 ratio to lane face: 1
+W31 first layer T^-3 A-power 0 ratio to lane face: 1
+H30 first layer T^-3 A-power 0 ratio to lane face: 1
+H31 first layer T^-2 A-power 1 ratio to lane face: 1
+H32 first layer T^-3 A-power 2 ratio to lane face: 1
+H33 first layer T^-2 A-power 1 ratio to lane face: 1
+H40 first layer T^-4 A-power 0 ratio to lane face: 1
+H41 first layer T^-3 A-power 1 ratio to lane face: 1
+H42 first layer T^-4 A-power 2 ratio to lane face: 1
+H43 first layer T^-3 A-power 1 ratio to lane face: 1
+H44 first layer T^-4 A-power 4 ratio to lane face: 1
+ALL 13 FACES AGREE UP TO RATIONAL FACTORS
+time 19.8 s

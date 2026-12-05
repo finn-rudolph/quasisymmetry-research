@@ -1,0 +1,15 @@
+C3 layer 2 nominal -6 A-power 0 free ['B', 'L', 'P', 'X', 'hFF', 'omF', 'omG', 'u', 'v']
+L4_W11 layer 2 nominal -5 A-power 1 free ['B', 'L', 'P', 'X', 'u', 'v']
+W30 layer 2 nominal -6 A-power 1 free ['B', 'L', 'P', 'X', 'u', 'v']
+W31 layer 3 nominal -6 A-power 0 free ['B', 'L', 'P', 'X', 'du', 'dv', 'u', 'v']
+H30 layer 2 nominal -5 A-power 0 free ['B', 'L', 'P', 'X', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG', 'u', 'v']
+H31 layer 3 nominal -5 A-power 1 free ['B', 'L', 'P', 'X', 'du', 'dv', 'hFF', 'omF', 'omG', 'u', 'v']
+H32 layer 2 nominal -5 A-power 2 free ['B', 'L', 'P', 'X', 'hFF', 'omF', 'omG', 'u', 'v']
+H33 layer 3 nominal -5 A-power 1 free ['B', 'L', 'P', 'X', 'du', 'dv', 'u', 'v']
+H40 layer 2 nominal -6 A-power 0 free ['B', 'L', 'P', 'X', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'u', 'v']
+H41 layer 3 nominal -6 A-power 1 free ['B', 'L', 'P', 'X', 'du', 'dv', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG', 'u', 'v']
+H42 layer 2 nominal -6 A-power 2 free ['B', 'L', 'P', 'X', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG', 'u', 'v']
+H43 layer 3 nominal -6 A-power 1 free ['B', 'L', 'P', 'X', 'du', 'dv', 'hFF', 'omF', 'omG', 'u', 'v']
+H44 layer 2 nominal -6 A-power 4 free ['B', 'L', 'P', 'X', 'hFF', 'omF', 'omG', 'u', 'v']
+time 6.9 s
+EXIT 0

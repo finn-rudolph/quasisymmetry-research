@@ -1,0 +1,10 @@
+A = 2 : all eps^0 parts vanish; unknowns in the 26 first-order forms: [nu0, nu1, nu2, nu3, tau, w0, w1, w2, w3, w4]
+A = 2 : 9x9 determinant (columns nu0..2, w0..3, beta*tau, m*beta*tau) = -1280*x*(x - 1)*(x + 1)*(118448*x**6 - 96764*x**4 - 69996*x**2 + 37287)/81
+   value at x = 2: -4940587520/9
+A = 2 : 10 unknowns, rank of the 26 forms at x = 7/3, m = 5/11, beta = 1: 10
+A = -2 : all eps^0 parts vanish; unknowns in the 26 first-order forms: [nu0, nu1, nu2, nu3, tau, w0, w1, w2, w3, w4]
+A = -2 : 9x9 determinant (columns nu0..2, w0..3, beta*tau, m*beta*tau) = -1280*x*(x - 1)*(x + 1)*(118448*x**6 - 96764*x**4 - 69996*x**2 + 37287)/81
+   value at x = 2: -4940587520/9
+A = -2 : 10 unknowns, rank of the 26 forms at x = 7/3, m = 5/11, beta = 1: 10
+time 4.5 s
+rc=0

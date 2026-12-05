@@ -1,0 +1,16 @@
+profile (h_F = 0, beta = 1): {'hFF': '0', 'hFFF': '0', 'hFFFF': '0', 'omF': '4', 'omG': '0', 'lFF': '-4', 'lFG': '0', 'lGG': '0', 'mFFF': '8', 'mFFG': '0', 'mFGG': '0', 'mGGG': '0'}
+C3 breakpoints 0,1,2 | flat data obstructed at none
+L4_W11 breakpoints 0,1,2 | flat data obstructed at none
+W30 breakpoints 0,1,2 | flat data obstructed at none
+W31 breakpoints 0,1,2 | flat data obstructed at none
+H30 breakpoints 0,1,2 | flat data obstructed at none
+H31 breakpoints 0,1,2 | flat data obstructed at none
+H32 breakpoints 0,1,2 | flat data obstructed at none
+H33 breakpoints 0,1,2 | flat data obstructed at none
+H40 breakpoints 0,1,2 | flat data obstructed at none
+H41 breakpoints 0,1,2 | flat data obstructed at none
+H42 breakpoints 0,1,2 | flat data obstructed at none
+H43 breakpoints 0,1,2 | flat data obstructed at none
+H44 breakpoints 0,1/2,1,2 | flat data obstructed at none
+SUMMARY: flat data passes every first face for all 0 <= w < 2
+time 7.2 s

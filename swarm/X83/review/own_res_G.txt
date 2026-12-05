@@ -1,0 +1,9 @@
+G8 reduced: affine in a, coefficient -2*B*(B - 4)*(2*B**4 - 7*B**3 - 14*B**2 + 26*B - 4)
+G degrees of J, DJ, D^2J in ['B', 's', 'l'] : [(12, 3, 3), (18, 5, 5), (24, 7, 7)]
+singular ok True  0.7 s peak 0.10 GB
+deg_B, deg_s of R1: 110,12 ; of R2: 151,18
+gcd(R1, R2): 5 factors; degrees in the remaining variable: 0
+factors of the gcd: 1,960*B^11-11520*B^10+66128*B^9-248656*B^8+630546*B^7-1027033*B^6+1029265*B^5-623967*B^4+234512*B^3-53160*B^2+6696*B-432,2*B^4-7*B^3-14*B^2+26*B-4,B,B-4
+product of the factors that involve s and are not guards: 1
+time 16.8 s
+rc=0

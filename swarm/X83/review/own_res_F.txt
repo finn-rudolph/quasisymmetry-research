@@ -1,0 +1,8 @@
+F degrees of J, DJ, D^2J in ['B', 'X', 'L'] : [(7, 5, 5), (9, 6, 6), (11, 7, 7)]
+singular ok True  1.0 s peak 0.08 GB
+deg_B, deg_X of R1: 83,30 ; of R2: 100,35
+gcd(R1, R2): 6 factors; degrees in the remaining variable: 6
+factors of the gcd: 1,B-4,X-1,X+1,B-1,B
+product of the factors that involve X and are not guards: 1
+time 8.7 s
+rc=0

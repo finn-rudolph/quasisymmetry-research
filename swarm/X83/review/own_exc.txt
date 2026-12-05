@@ -1,0 +1,13 @@
+B=1 singular ok True 0.1 s
+B = 1: std over Q(X) of (W30, W31, H33, q''') = 1
+B=4 singular ok True 0.1 s
+B = 4: std over Q(X) of (W30, W31, H33, q''') = 486*L^5+(-6237*X)*L^4+(29880*X^2+2322)*L^3+(-66312*X^3-16812*X)*L^2+(68608*X^4+35328*X^2+1080)*L+(-26752*X^5-22720*X^3-1440*X)
+   factors over Q[X, L]: 2 [1, 4]
+closure0 singular ok True 0.1 s
+   invariant closure step 0: std(g, Dg) over Q(X) = 3*L+(-4*X)
+closure1 singular ok True 0.1 s
+   invariant closure step 1: std(g, Dg) over Q(X) = 3*L+(-4*X)
+   D(L - 4X/3) restricted to L = 4X/3: 0
+profiles singular ok True 0.1 s
+   profile ideal from all 13 faces on (B, L, P) = (4, 4X/3, 2X/3): mGGG,mFGG,mFFG,hFFFF,3*lGG+mFFF,lFG,3*lFF-mFFF,hFFF-3,omG,omF,hFF-3 ; dim 1
+time 1.9 s

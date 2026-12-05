@@ -1,0 +1,5 @@
+det(W11,W30 in u,v) = -B*(B - 4)*(B - 1)
+W31 numerator factors: [(2, 1, 'B*L - B*P - B*X - 2*L + 4*X'), (8, 1, '...')] content 1
+W31 denominator: 16*B**2*(B - 4)**2*(B - 1)
+factor deg 2 reduced: F-ratio -1/sqrt(H)
+factor deg 8 reduced: H-degree 1

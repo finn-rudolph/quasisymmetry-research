@@ -54,16 +54,15 @@ request, S4 by hand, X72's write-up, P6's map.
 - When a lane ends: independent ones `independent_lane.sh --collect <ID>` first; then a referee (Opus, the lane's
   cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
 - **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
-- **Referee addenda running (4 Dec 19:2x, no brief writer, the user):** X78 C7/C8 read DONE (bd42b64: C7 ACCEPTED, C8 ACCEPTED as the stationary square-root wall; verdict 5 CLAIM;
-  graph: [29f45d4d] bullets, text in the addendum),
-  X78 verdict-5 read DONE: 5(a), 5(b) ACCEPTED; log-regular branch at h_F != 0 reduced to the varying-centre
-  square-root wall (graph: [29f45d4d] clause (c) to ACCEPTED, text in the addendum). P3 = X83 ENDED 22:49 by itself (wall closed at h_F != 0, CLAIM; stopped at P3's failure test at h_F = 0),
-  referee running (cores 0-7, 3 GB); started 4 Dec 22:25 (Astra xhigh,
-  cores 0-7, 3 GB, 4 h; brief by a second writer after an API error),
-  X83 URGENT 22:39: the degree-23 ramification bound holds over the generic position DVR only; at non-generic
-  primes ord(t) and position denominators are unbounded (the brief overstated it; [29f45d4d] (b) is scoped to generic
-  primes, X78's tie sweep unaffected). Non-generic primes need a uniform-in-e argument. No graph fact wrong, X76 a(p)
-  check DONE (e9c16f4: ACCEPTED, verdict 12; graph texts for [190c9e49], [cd3e43ce], [6628b8e7] in the addendum); after them: P3 (T) by the uniform programme is the candidate (needs the C7/C8 grade).
+- **Addenda done (for the graph merge):** X78 C7/C8 read (bd42b64: C7, C8 ACCEPTED), X78 verdict-5 read (5(a), 5(b)
+  ACCEPTED; [29f45d4d] clause (c) to ACCEPTED), X76 a(p) check (e9c16f4: verdict 12 ACCEPTED; texts for [190c9e49],
+  [cd3e43ce], [6628b8e7]); graph texts in the addenda.
+- **X83 ENDED 22:49 and refereed (23:3x):** the varying-centre wall at h_F != 0 ACCEPTED (every polar prime over t = 0
+  irregular at h_F != 0); parabolic fan ACCEPTED at its special profile only; unbounded non-generic refinements
+  ACCEPTED (bound 23 generic only; no proof needs all primes). The stop was overstated: it fired at h_F = 0, which (N)
+  does not need. Awaiting the user: route A (rescope P3 to h_F != 0), route B (irregular G nodes at h_F != 0, from
+  m = p = 1; proposed as X83's continuation, 3.5 h left), route C (one distinguished prime). Graph texts: REVIEW
+  "Relation to the graph".
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
   31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
   afternotok (2 d); a slice takes about 23 h; worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;

@@ -1,0 +1,9 @@
+N factors: -B*l + B*p + B + 2*l - 4 ; G degree in H: 1 coefficient of H: 2*B*(B - 4)*(2*B**4 - 7*B**3 - 14*B**2 + 26*B - 4)
+q/X^2 (-B**3*H - 13*B**3*l + 18*B**3 + 18*B**2*H + 2*B**2*l**2 + 40*B**2*l - 61*B**2 - 20*B*H - 4*B*l**2 - 16*B*l + 32*B + 20*l**2 - 80*l + 80)/(4*B*(B - 1)) field [(B - 4)*(l - 2), -(2*B**2*H*l - 3*B**2*H + 2*B**2*l**2 - 9*B**2*l + 9*B**2 - 2*B*H*l + 4*B*H - 4*B*l**2 + 16*B*l - 16*B - 4*l**2 + 16*l - 16)/(2*B*(B - 1)), -2*H*(H - 1)]
+Q3 factors [('deg 11', 1)]
+chart variables ('B', 'l', 'H') base degrees (7, 5, 2)
+pair 1 rhs degrees (9, 6, 3) resultant degrees (83, 0, 15)
+projected gcd degrees (58, 0, 12)
+pair 2 rhs degrees (11, 7, 4) resultant degrees (100, 0, 20)
+projected gcd degrees (0, 0, 0)
+nonzero projected polynomial in B alone: 1

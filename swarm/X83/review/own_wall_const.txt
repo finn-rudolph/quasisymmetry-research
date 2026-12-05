@@ -1,0 +1,7 @@
+det(W11,W30 in u,v) = -B*(B - 4)*(B - 1)
+W31 numerator factors: [(2, 1, 'B*L - B*P - B*X - 2*L + 4*X'), (8, 1, '...')] content 1
+W31 denominator: 16*B**2*(B - 4)**2*(B - 1)
+F = B*L - B*P - B*X - 2*L + 4*X ; deg G8 = 8
+const singular ok True  0.5 s peak 0.07 GB
+constant amplitude: elimination ideal in Q[B,X] has 4 generators; gcd of all X-coefficients factorizes as 1,1
+time 3.4 s

@@ -1,0 +1,16 @@
+profile (h_F = 0, beta = 1): {'hFF': '-33/2', 'hFFF': '-9', 'hFFFF': '13/8', 'omF': '10/7', 'omG': '25/2', 'lFF': '-19/4', 'lFG': '-47/7', 'lGG': '5', 'mFFF': '39/8', 'mFFG': '-4', 'mFGG': '25/2', 'mGGG': '-10'}
+C3 breakpoints 0,1,2 | flat data obstructed at [('0', '33/2'), ('1/2', '33/2'), ('1', '33/2')]
+L4_W11 breakpoints 0,1,2 | flat data obstructed at [('0', '141/49')]
+W30 breakpoints 0,1,2 | flat data obstructed at [('0', '56299/1372')]
+W31 breakpoints 0,1,2 | flat data obstructed at none
+H30 breakpoints 0,1,2 | flat data obstructed at [('0', '111'), ('1/2', '111'), ('1', '-3*(33*A**2 - 148)/4')]
+H31 breakpoints 0,1,2 | flat data obstructed at [('0', '-825')]
+H32 breakpoints 0,1,2 | flat data obstructed at [('0', '-3*A*(539*A + 94)/196'), ('1/2', '-33*A**2/4'), ('1', '-33*A**2/4')]
+H33 breakpoints 0,1,2 | flat data obstructed at none
+H40 breakpoints 0,1,2 | flat data obstructed at [('0', '1555/6'), ('1/2', '1555/6'), ('1', '(2475*A**4 - 22392*A**2 + 49760)/192')]
+H41 breakpoints 0,1,2 | flat data obstructed at [('0', '-6621/7')]
+H42 breakpoints 0,1,2 | flat data obstructed at [('0', '-A*(136857*A + 46429)/2744'), ('1/2', '-399*A**2/8'), ('1', '3*A**2*(121*A**2 - 532)/32')]
+H43 breakpoints 0,1,2 | flat data obstructed at none
+H44 breakpoints 0,1/2,1,2 | flat data obstructed at [('1/2', '33*A**4/64'), ('3/4', '33*A**4/64'), ('1', '33*A**4/64')]
+SUMMARY: obstructed weights: 0; 1/2; 3/4; 1
+time 8.8 s
