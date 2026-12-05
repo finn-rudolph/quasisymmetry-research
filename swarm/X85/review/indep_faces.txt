@@ -1,0 +1,38 @@
+A. bounded T at a pole of x
+  Q3: top weight 6 (expected 6); limit -4*(-13*I2*nui + 37*L**2 + 14*h0*nui); new constants at top: []
+  Q4: top weight 10 (expected 10); limit 108*nui**2*(-91*I2*k0**2*nui + 98*h0*k0**2*nui - 61)/5; new constants at top: []
+  A3 = 13*I2*k0**2 - 14*h0*k0**2 - 37*nu ;  A4 = -91*I2*k0**2 + 98*h0*k0**2 - 61*nu ;  7 A3 + A4 = -320*nu
+B. algebraicity of T over C(x)
+  R: U-degree 3, top weight 9/2, top form at (1,1,v): -3*v**3 + 13*v**2 - 28*v + 9
+  DR: U-degree 4, top weight 11/2, top form at (1,1,v): 15*v**4 - 129*v**3/2 + 229*v**2/2 - 132*v + 22
+  resultant of the top forms: -1538193267/8
+C. growing T
+  0<a<2: top of T*acc has weight 2*a + 2 ; T T'' - top = H**2*(a - 1)*(4*a + 1)/2
+  a=1: R top weight 5 form -9*H*(H**2 + 1)
+  a=2: T*acc top weight 6 ; T T'' - top = k0**4*(mu - 1)**2*(40*mu**2 - 23*mu + 1)/(16*nu**2)
+  a=2: R top weight 8 form -31*k0**6*mu*(mu - 1)**3/(16*nu**3)
+  a>2: top of T*acc: -h1**2  weight 4*a - 2
+  finite x: top of T*acc: -h1**2  weight 4*a + 2
+  => a>2: a(2a-1) = -a^2; finite x: a(2a+1) = -a^2; no positive solution.
+D. T = J x + h at a pole of x
+  max base weight per h-degree: {0: 2, 1: 3, 2: 2, 3: 0}
+  face at weight 3+t (h-linear): 4*H*J*(t - 1)*(2*t + 3)/3
+  => h = O(1/x) at every pole of x; x^2 + T^2 = 2 J x h + h^2 is bounded there.
+  (0.4s)
+E. the conic x^2 + T^2 = A
+  Q2: weight 4; nonzero Laurent coefficients at x^d, d = [2, 1, 0, -1, -2]
+  C3: weight 6; nonzero Laurent coefficients at x^d, d = [4, 3, 2, 1, 0]
+  Q3: weight 8; nonzero Laurent coefficients at x^d, d = [5, 4, 3, 2, 1, 0]
+  [x^2]Q2 = k0**2*(-B + 12*b + 4*y - 4*z - 2)/3
+  [x]Q2 = 2*J*nu*(2*B - 3*b*k0**4 + 6*b + 2*y - 8*z - 4)/3
+  [x^3]C3 = J*k0**2*(-25*B + 6*b*k0**4 + 60*b + 20*y - 260*z - 19)/12
+  [x^4]Q3 = (-12*B*I2*k0**2 - 3*B*k0**4*nu - 440*B*nu + 144*I2*b*k0**2 + 48*I2*k0**2*y - 48*I2*k0**2*z - 24*I2*k0**2 + 204*b*k0**4*nu + 864*b*nu + 12*k0**4*nu*y - 12*k0**4*nu*z - 6*k0**4*nu + 288*nu*y - 3372*nu*z - 132*nu)/(12*nu)
+  [x^-2]Q2 = -b*k0**6*z**2/2
+  lane formula E0: difference 0
+  lane formula E1: difference 0
+  lane formula E2: difference 0
+  lane formula E4: difference 0
+  free symbols of the raw system: ['A', 'I2', 'J', 'b02', 'b11', 'b20', 'k0', 'nu', 'pp']
+  Groebner basis of {five raw coefficients, J^2+1, wk k nu - 1}: [1]
+  => no conic (any A, including A = 0) satisfies levels <= 4 at its pole.  (1.4s)
+ALL REFEREE FACE CHECKS PASSED

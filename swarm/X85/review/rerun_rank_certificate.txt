@@ -1,0 +1,9 @@
+Direct E1-E5 variation and X28 terminal variation agree identically for variable curvature.
+Both give the three displayed normalized rows in level5_structure.md; j4 has zero column.
+Pointwise 3x3 minor = -1080 nu^6. Constant-curvature and stationary-slope kernels verified.
+The explicit rational recovery returns all six constant-curvature profile combinations.
+All pressure level-5 matrix checks passed.
+
+real	0m0.849s
+user	0m0.722s
+sys	0m0.082s

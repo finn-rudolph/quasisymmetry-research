@@ -1,0 +1,7 @@
+Q2: referee 41 terms, lane 41 terms; identical: True
+C3: referee 239 terms, lane 239 terms; identical: True
+Q3: referee 537 terms, lane 537 terms; identical: True
+C42: referee 2284 terms, lane 2284 terms; identical: True
+C43: referee 1227 terms, lane 1227 terms; identical: True
+Q4: referee 3878 terms, lane 3878 terms; identical: True
+ALL SIX ROWS IDENTICAL: True

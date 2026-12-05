@@ -1,0 +1,12 @@
+All six undivided rows agree between X28 and direct E1-E5, full symbolic jets and constants.
+C3 and DC3: full degrees 3,4 and leading resultant -1538193267/8.
+All positive exponent intervals and finite-P torsion poles checked.
+Bounded T: Q3 and Q4 have weights 6,10; normalized limits sum with weights 7,1 to -320 nu.
+T = J P+h: for -1<t<1 the Q2 face is (4/3) J H (t-1)(2t+3).
+Conic: Q3[P^4] = 6+171 z/5 after three coefficient equations.
+Conic: z=-10/57, b k^4=37/38, whereas Q2[P^-2] = -k^6 z^2 b/2. Inconsistent.
+All constant-curvature certificate checks passed over Q and Q[J]/(J^2+1).
+
+real	0m3.542s
+user	0m3.263s
+sys	0m0.224s

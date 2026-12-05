@@ -1,0 +1,1 @@
+full constant-curvature rows: new-constant parts equal M1, M2, M3: [True, True, True]

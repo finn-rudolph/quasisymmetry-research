@@ -1,0 +1,11 @@
+dG4 = -1/4*pp2 ;  dS_d for d<=3 zero: True ; dIS_5 zero: True
+d beta_3 = -2*ni*u^2*v*pp2 - 2*ni*v^3*pp2 ; d beta_1, d beta_2 zero: True
+dZ4 = 0 ;  dX4 = ki*u^4*e40 + 1/4*ki*u^4*pp2 + ki*u^3*v*e31 + ki*u^2*v^2*e22 + 1/2*ki*u^2*v^2*pp2 + ki*u*v^3*e13 + ki*v^4*e04 + 1/4*ki*v^4*pp2
+f, f' appear in c0..c3: [(True, True), (True, False), (False, False), (False, False)]
+the three variations are linear in the new constants, free of j4; built in 0.0s
+X28 ODE form (f=0) equals the after-f form 3 nu c0: True
+M1 = (5 nu/k^2) dC42: True
+M2 = (5 nu/k^2) dC43: True
+M3 = (5/k^2) dQ4    : True
+L_a = 12(4 Du - 8u^2 - 5nu^2 + 2v): True
+ALL LEVEL-5 MATRIX CHECKS PASSED (0.0s)

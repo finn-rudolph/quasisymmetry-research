@@ -65,8 +65,10 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X84 RUNNING** (P3 at h_F != 0: the whole uniform programme on the h_F != 0 tree, routes B and C in scope; the
   user): Astra max (the user), cores 0-7, 3 GB, 4 h from 4 Dec 23:42; no brief writer (the user), BRIEF.md points to
   X83's review.
-- **X85 ENDED 00:47 by itself** (27 min of 4 h): claims (CC_p) in full and a level-5 rank theorem; referee (Opus,
-  cores 8-11, 2 GB) running since 00:5x. Launched by me under the user's standing OK (4 Dec night).
+- **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
+  structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
+  6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do
+  not change the graph) vs knowledge/graph/README.md (referees write facts).
 - **Late referees pending:** M132 C61t (r96b DONE 5 Dec 00:53: slices 96-127 in 5 h; partial merge over 102 of 128
   slices: no non-Killing survivor of all orders <= 30; r32b 31680988 (slices 32-63, 26 missing; preempted once,
   restarted 4 Dec 23:32 on node2106, 2 d); worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
