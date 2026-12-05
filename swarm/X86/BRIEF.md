@@ -32,3 +32,9 @@ If these close with time left, go on to the hard loci (lane 2 there: open questi
 In the repository, with the cluster. Astra (Codex), effort max. Cores 0-7, memory 3 GB on the workstation; heavy
 steps go to the cluster. Time limit 4 h, from 5 Dec 08:27. Write small steps to disk as you go (X84's first session
 lost its context at 92 min). Beside you: the X84 ratio check (Opus, cores 8-11); X81 paused (cores 12-15).
+
+## Continuation (5 Dec 13:20, 2 h)
+
+K0 != 0 at the four rate points left open in `REVIEW_1.md` (the K0 section): (-1, 0) and (0, -1), by a third-order
+test; the two points of the exceptional fibre 2r^2 + 11r - 3 = 0, where K0 != 0 forces z^2 ~ A (a weighted chart with
+z, g, r - x of order sqrt(A)). Check the kappa terms in a second engine. Time limit 2 h from 5 Dec 13:20.

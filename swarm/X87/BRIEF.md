@@ -66,3 +66,10 @@ X87`); heavy steps go to the cluster. Time limit 4 h from 5 Dec 10:10.
 - The validation targets: `swarm/M23/theorem.md` Sec. 6-8; `swarm/X31/fifth_theorem.md`; `swarm/X31/result.md`
   Sec. 3-4.
 - For item 3: graph facts [58f63063], [c398917b] (`swarm/sw facts show <id>`).
+
+## Continuation (5 Dec 13:20, 3 h)
+
+The pole table at levels 5-6 (`REVIEW_1.md`, Next lanes 1): exclude each of the three pole types of the curvature on
+algebraic orbits with varying curvature, the pressure version of X75 [c398917b]. Start with the bounded-tilt,
+bounded-speed type; M23's curves and X31's point must pass level 5 there and fail level 6. Time limit 3 h from 5 Dec
+13:20.
