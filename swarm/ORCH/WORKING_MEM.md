@@ -29,10 +29,10 @@ request, S4 by hand, X72's write-up, P6's map.
   intermediate pair at p = 1, h_F != 0 closed for every K0. For the merge: use REVIEW.md's "Relation to the graph"
   (replaces REVIEW_1's two K0 != 0 bullets and its Missing (1)); do NOT use X84 REVIEW_3's Relation 1 wording
   "F_0 != 0 (then ... K_0 = 0 ...)". Its pitfall is in COMMON.md (the user, 15:10).
-- **X87 RUNNING (session 3, continuation 2)** from 15:11, 4 h, cores 8-11, 4 GB: the bounded r = -1 poles at level 6
-  (BRIEF.md "Continuation 2"). Cluster: fullspeed_complex 31804001, 31804012 (10 h), fullspeed_real_q 31804015 (2 h);
-  when they end: OUT rows; resume X87 if it paused for them. Session 2 refereed (REVIEW_2.md, ACCEPTED). For the merge: REVIEW_2.md's new fact text
-  and its evidence note on [1c5c866f].
+- **X87 RUNNING (session 3, continuation 2)**: paused 16:20 for cluster answers (missed: watcher down 15:51-18:10),
+  resumed 18:12 with 2.85 h left (until about 21:05), cores 8-11, 4 GB. fullspeed_complex: units at both primes;
+  fullspeed_real_q: timed out (inconclusive); fullspeed_exceptional_q 31820058, 31820061 (2 h, from 18:13): when they
+  end, OUT rows; resume X87 if it paused for them.
 - **X88 ENDED and refereed** (API, 16:50, $9.30): all ACCEPTED. For the merge: REVIEW.md's "Relation to the graph"
   ([29f45d4d](b) drops "Level CLAIM"; [145cd31a] top parts recomputed).
 - **X84 V6/V7 checked** (REVIEW_3.md Addendum 2, 15:46, $5.49): both ACCEPTED. For the merge: use Addendum 2's
