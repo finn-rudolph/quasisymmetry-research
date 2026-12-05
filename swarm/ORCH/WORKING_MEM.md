@@ -35,9 +35,9 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
-- **M141 cluster (lane ENDED, refereed):** C17b 31661490 (p = 17) running, continuation C17b2 31689876 queued
-  afternotok; C19 (p = 19): complete (all six k0 groups clean: no survivor outside X31 and the helical family;
-  merged_other.json in `rounds/R16/cluster_out/M141_C19/`). When all end: one late referee
+- **M141 cluster (lane ENDED, refereed):** C17b (p = 17) timed out at 161 of 256 slices; continuation C17b2 31689876
+  running since 11:35. C19 (p = 19): complete (all six k0 groups clean: no survivor outside X31 and the helical
+  family; merged_other.json in `rounds/R16/cluster_out/M141_C19/`). When C17b2 ends: one late referee
   for C17b and C19 (p-curvature test first: `swarm/M141/review/pcurv.py`; successor steps in result.md), then remove
   worktree mhd_m141b after copying its untracked files.
 - **Referees of X86 and X87 run on API credits** (the user, 5 Dec 13:3x; Claude usage low until the 4 am reset):
