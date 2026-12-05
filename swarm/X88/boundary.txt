@@ -1,0 +1,17 @@
+L4_H03 position unit (t,c,d) (2, 1, 1) velocity degree 4
+L5_W12 position unit (t,c,d) (1, 1, 1) velocity degree 5
+L5_W21 position unit (t,c,d) (0, 1, 1) velocity degree 5
+L5_H04 position unit (t,c,d) (3, 1, 1) velocity degree 6
+L5_H13 position unit (t,c,d) (2, 1, 1) velocity degree 6
+L5_H22 position unit (t,c,d) (1, 1, 1) velocity degree 6
+L5_H31 position unit (t,c,d) (0, 1, 1) velocity degree 6
+L5_H40 position unit (t,c,d) (-1, 1, 1) velocity degree 6
+a=0: Xi/(cdt^2) factorization, 16 row restrictions at order zero, both tangencies: exact
+OK; script sha256 5db84d92856cf169; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB
+{'rows_mod_directions': '0', 'directions_mod_rows': '0', 'tangency': '0', 'basis': '3*v+3*eta-2*g,3*u-3*eta-2*g,9*eta^2-4*g^2'}
+OK; script sha256 16f85756bc0de243; Singular 4.4.1 /usr/bin/Singular; 2.7 s; peak 0.09 GB
+{'dimension': '2', 'hilbert': '1, 2, 3, 4, 4, 1, -6, -9, 0, 4, 0'}
+generic boundary Hilbert polynomial (slope, constant) (4, 26)
+OK; script sha256 7173141e0fbdc5bf; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB
+{'dimension': '2', 'hilbert': '1, 2, 3, 4, 4, 1, -6, -7, 0, 2, 0'}
+zero boundary Hilbert polynomial (slope, constant) (4, 30)

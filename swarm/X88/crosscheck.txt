@@ -1,0 +1,10 @@
+full Q2 coefficientwise equal; 35 Laurent monomials
+full Qb2 coefficientwise equal; 35 Laurent monomials
+full ImQQ3 coefficientwise equal; 171 Laurent monomials
+full Xi coefficientwise equal; 767 Laurent monomials
+state limit Q2 coefficientwise equal; 12 Laurent monomials
+state limit Qb2 coefficientwise equal; 12 Laurent monomials
+state limit ImQQ3 coefficientwise equal; 35 Laurent monomials
+state limit Xi coefficientwise equal; 127 Laurent monomials
+All seven state-limit row identities hold before solving the normalized jets.
+Full and state-limit Xi: coefficient of eta^2 is -16*t^2*c*d.

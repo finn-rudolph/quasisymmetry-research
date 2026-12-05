@@ -1,0 +1,28 @@
+state field: variable, nominal degree, universal/leading term counts
+t 2 4 4
+c 2 4 4
+d 2 4 4
+a 2 3 2
+u 2 36 13
+v 2 36 13
+eta 3 142 28
+velocity field: variable, nominal degree, universal/leading term counts
+t 1 4 1
+c 1 4 1
+d 1 4 1
+a 2 3 1
+u 2 36 7
+v 2 36 7
+eta 3 142 5
+C3 and W11 pivots: 16cd/t and 32cd; exact row substitution: both zero
+rows: charge, state degree, velocity degree, state-face terms, velocity-face terms
+C3 0 3 2 13 7
+L4_W11 0 5 3 39 8
+L4_H03 3 8 4 103 9
+L5_W12 1 8 5 248 14
+L5_W21 -1 7 5 232 14
+L5_H04 4 11 6 481 15
+L5_H13 2 10 6 499 15
+L5_H22 0 9 6 486 13
+L5_H31 -2 8 6 424 15
+L5_H40 -4 7 6 399 15
