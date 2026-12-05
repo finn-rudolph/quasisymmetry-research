@@ -1,0 +1,17 @@
+level 3 direct row sizes {'Q2': 3}
+level 3 direct row sizes {'Q2': 0}
+level 4 direct row sizes {'C32': 5, 'Q3': 5}
+level 3 direct row sizes {'Q2': 0}
+level 4 direct row sizes {'C32': 0, 'Q3': 0}
+level 5 direct row sizes {'C42': 5, 'C43': 2, 'Q4': 4}
+level 3 direct row sizes {'Q2': 0}
+level 4 direct row sizes {'C32': 0, 'Q3': 0}
+level 5 direct row sizes {'C42': 0, 'C43': 0, 'Q4': 0}
+level 6 direct row sizes {'C52': 5, 'C53': 3, 'C54': 5, 'Q5': 5}
+level 3 direct row sizes {'Q2': 0}
+level 4 direct row sizes {'C32': 0, 'Q3': 0}
+level 5 direct row sizes {'C42': 0, 'C43': 0, 'Q4': 0}
+level 6 direct row sizes {'C52': 0, 'C53': 0, 'C54': 0, 'Q5': 0}
+kappa=tau=nu=1, sigma=0, I2=2, pp=1; nonzero profile coefficients {'I2': '2', 'pp': '1', 'b20': '-3/2', 'c30': '-13/3', 'j2': '1/4', 'e40': '-2311/72', 'e22': '829/6', 'g50': '-28607/120', 'g32': '45181/24', 'j4': '-4235/32'}
+All ten terminal rows vanish; direct E1--E3 through degree 6, E4 through degree 5, E5 through degree 4 vanish.
+HELICAL_PRESSURE_CONTROL_PASS

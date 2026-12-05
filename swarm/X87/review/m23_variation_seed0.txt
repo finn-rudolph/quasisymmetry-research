@@ -1,0 +1,10 @@
+seed 0 lower constants {'b20': '0', 'b11': '0', 'b02': '0', 'c30': '0', 'c21': '0', 'c12': '0', 'c03': '0', 'e40': '0', 'e31': '0', 'e22': '0', 'e13': '0', 'e04': '0', 'j2': '0', 'I2': '0', 'pp': '0', 'I4': '0', 'pp2': '0'}
+level 3 sizes [50, 20] 27 0s
+level 4 sizes [588, 327, 155] 585 0s
+level 5 sizes [5056, 3233, 1976, 1094] 5386 7s
+swarm/sw: line 110: 366509 Killed                     "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 137): most likely above 4 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+
+real	0m33.554s
+user	0m29.683s
+sys	0m3.777s

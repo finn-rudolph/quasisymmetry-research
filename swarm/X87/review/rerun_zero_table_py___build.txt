@@ -1,0 +1,41 @@
+eliminated_3 Q2 raw terms 126 nominal support points 43
+eliminated_3 C32 raw terms 932 nominal support points 103
+eliminated_3 Q3 raw terms 2734 nominal support points 190
+scratch output eliminated_3.json 44512 bytes
+spin_3 Q2 raw terms 75 nominal support points 39
+spin_3 C32 raw terms 571 nominal support points 127
+spin_3 Q3 raw terms 1787 nominal support points 296
+scratch output spin_3.json 34913 bytes
+shift-eliminated_3 Q2 raw terms 170 nominal support points 50
+shift-eliminated_3 C32 raw terms 1332 nominal support points 112
+shift-eliminated_3 Q3 raw terms 4339 nominal support points 200
+scratch output shift-eliminated_3.json 69097 bytes
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+reduced weights written 353514
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+reduced weights written 303698
+eliminated_3 bc890079df359bcdaf773f47761838b522c41c36d38b4c4fac2a0fe03b1f834e
+spin_3 05ff6f52d216b60c1bf0ea4e1dc00eba7aebbd8e4c709b442443993d61df37d6
+shift-eliminated_3 a6a99b6f24cb41811052398377538a56730104b67cb5b0c9617165b9388712d0
+reduced_3 5b3b529f35ded598b2585a7b775f818fe58c3210f6e89d862bdf2671c02190e6
+reduced_3_cut dee79008ec65eed557c6e6d02ebda8d6974d7c2d03b55e4f76bf8a2d0ceac934
+Unequal exponents beyond the bounded square: only a=-2, b<-2, X^2=-1 remains.
+a=b<-2 angular resultant (a + 1)**3*(5*a + 2)**2*(9*a + 8)*(31*a + 26)**2/2592 so X=aY
+a=b<-2: (tau-I2)/nu has order a, residue squared = -(a+1)^2 Y^2.
+A, c=-a: determinant 56*a**3*(a + 1)**2*(3*a + 2) ; U=0, K=0. A nonzero residue is excluded.
+A, c>=2-a: augmented determinant J*a**4*(a + 1)**2*(a + 2)*(185*a**3 + 378*a**2 + 216*a + 32)/2 ; cubic has no root below -2.
+B excluded for every small-slope order and every q order, including zero q.
+Bounded residues: (X^2+1)((X+2S)^2+1)=0, certified; direct graded and full Euler rows agree.
+ZERO_TABLE_CERTIFIED

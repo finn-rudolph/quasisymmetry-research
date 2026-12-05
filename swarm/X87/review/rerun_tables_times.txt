@@ -1,0 +1,4 @@
+zero_table.py --build: exit 0, 3 s
+pole_table.py --build: exit 0, 2 s
+zero_face.py: exit 0, 3 s
+ALLDONE

@@ -1,0 +1,17 @@
+Q2 terms 14 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('64*S**2 + 24*S*X + X**2 + 1', 1)]
+C32 terms 23 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('-5120*S**4 - 640*S**3*X + 1320*S**2*X**2 - 1752*S**2 + 392*S*X**3 + 392*S*X + 11*X**4 + 22*X**2 + 11', 1)]
+Q3 terms 32 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 6', 1)]
+C42 terms 45 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 8', 1)]
+C43 terms 38 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 7', 1)]
+Q4 terms 58 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 10', 1)]
+C52 terms 75 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 12', 1)]
+C53 terms 66 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 11', 1)]
+C54 terms 60 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 10', 1)]
+Q5 terms 91 factors [('X**2 + 1', 1), ('4*S**2 + 4*S*X + X**2 + 1', 1), ('degree 14', 1)]
+through level 3 common factor (X**2 + 1)*(4*S**2 + 4*S*X + X**2 + 1)*(64*S**2 + 24*S*X + X**2 + 1)/6
+through level 4 common factor (X**2 + 1)*(4*S**2 + 4*S*X + X**2 + 1)/4
+residual lex basis [(216*S - 8*X**5 - 25*X**3 - 17*X)/216, (X**2 + 1)**3]
+through level 5 common factor (X**2 + 1)*(4*S**2 + 4*S*X + X**2 + 1)/4
+residual lex basis [(216*S - 8*X**5 - 25*X**3 - 17*X)/216, (X**2 + 1)**3]
+through level 6 common factor (X**2 + 1)*(4*S**2 + 4*S*X + X**2 + 1)/4
+residual lex basis [(216*S - 8*X**5 - 25*X**3 - 17*X)/216, (X**2 + 1)**3]

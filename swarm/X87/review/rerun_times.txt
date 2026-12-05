@@ -1,0 +1,5 @@
+rank_check.py: exit 0, 0 s
+controls.py helix: exit 0, 0 s
+controls.py g0: exit 0, 94 s
+controls.py double: exit 0, 3 s
+ALLDONE

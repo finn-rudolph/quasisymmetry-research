@@ -1,0 +1,38 @@
+eliminated_3 Q2 raw terms 126 nominal support points 43
+eliminated_3 C32 raw terms 932 nominal support points 103
+eliminated_3 Q3 raw terms 2734 nominal support points 190
+scratch output eliminated_3.json 44512 bytes
+spin_3 Q2 raw terms 75 nominal support points 39
+spin_3 C32 raw terms 571 nominal support points 127
+spin_3 Q3 raw terms 1787 nominal support points 296
+scratch output spin_3.json 34913 bytes
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+reduced weights written 353514
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+C32 multiplied by R^ 3
+converted_3 C32r raw terms 1871 nominal support points 355
+converted_3 C32i raw terms 1930 nominal support points 375
+scratch output converted_3.json 57892 bytes
+eliminated_3 bc890079df359bcdaf773f47761838b522c41c36d38b4c4fac2a0fe03b1f834e
+spin_3 05ff6f52d216b60c1bf0ea4e1dc00eba7aebbd8e4c709b442443993d61df37d6
+reduced_3 5b3b529f35ded598b2585a7b775f818fe58c3210f6e89d862bdf2671c02190e6
+converted_3 1e864568a48642ae4703a06209a89bc0726d0e0a9125142ef774ef64a846fe20
+Unbounded tilt: b=a, X=aY, z=O(k^max(a,1)).
+Unbounded tilt: a>2 excluded. For 1<a<=2 the small quadrupole has exact order 2-a.
+For 1<a<2 a further profile relation is necessary.
+Two residue equations on a=b=1 verified.
+Bounded tilt and speed: X^2=-1, z=O(k); linear and sublinear spin residue conditions verified.
+Bounded tilt, unbounded speed: b=1, 4*nu^2*Y^2=-1, spin is bounded.
+POLE_BOUNDS_CERTIFIED

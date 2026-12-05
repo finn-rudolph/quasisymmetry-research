@@ -1,0 +1,16 @@
+all constants symbolic, levels <= 4
+level 3 done 0s
+level 4 done 13s
+Q2 lowest power -8  generators in coefficient ['A', 'B', 'nu']  divisible by H: True
+    nu**4*(A**2 + 1)*(A**2 + 4*A*B + 4*B**2 + 1)*(A**2 + 24*A*B + 64*B**2 + 1)/6
+C32 lowest power -10  generators in coefficient ['A', 'B', 'nu']  divisible by H: True
+    -nu**5*(A**2 + 1)*(A**2 + 4*A*B + 4*B**2 + 1)*(11*A**4 + 392*A**3*B + 1320*A**2*B**2 + 22*A**2 - 640*A*B**3 + 392*A*B - 5120*B**4 - 1752*B**2 + 11)/48
+Q3 lowest power -14  generators in coefficient ['A', 'B', 'nu']  divisible by H: True
+    nu**6*(A**2 + 1)*(A**2 + 4*A*B + 4*B**2 + 1)*(3*A**6 + 320*A**5*B + 8732*A**4*B**2 + 9*A**4 + 65472*A**3*B**3 + 640*A**3*B + 184928*A**2*B**4 + 9912*A**2*B**2 + 9*A**2 + 179200*A*B**5 + 27072*A*B**3 + 320*A*B - 36512*B**4 + 1180*B**2 + 3)/24
+Q2 face / (nu^4 H (64B^2+24AB+A^2+1)/6) = 1
+cofactors of ['Q2', 'C32', 'Q3'] after dividing by H: lex basis (B > A > nu): [nu**4*(A**2 + 24*A*B + 64*B**2 + 1), -nu**5*(235*A**7 + 6337*A**5 + 18305*A**3 + 12203*A - 152064*B), nu**5*(A**2 + 1)**3*(5*A**2 + 121), nu**6*(A**2 + 1)**3]
+done 13s
+
+real	0m13.397s
+user	0m12.124s
+sys	0m1.213s

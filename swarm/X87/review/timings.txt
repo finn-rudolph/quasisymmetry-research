@@ -1,0 +1,21 @@
+Referee runs (cores 8-11, swarm/sw run X87, 4 GB), 5 Dec 2026.
+
+Lane scripts rerun (transcripts identical to the lane's, `diff` empty):
+  rank_check.py                      < 1 s   rerun_rank_check_py.txt      = rank.txt
+  controls.py helix                  < 1 s   rerun_controls_py_helix.txt  = helix.txt
+  controls.py g0                      94 s   rerun_controls_py_g0.txt     = g0.txt   (Singular lift of X31's Bezout identity)
+  controls.py double                   3 s   rerun_controls_py_double.txt = double.txt
+  zero_table.py --build (on a copy, fresh scratch/)   3 s   = zero_table.txt, all support sha256 identical
+  pole_table.py --build (same copy)                   2 s   = pole_table.txt, all support sha256 identical
+  zero_face.py                                        3 s   = zero_face.txt
+  (rerun_lane.sh, rerun_tables.sh)
+
+Referee's own checks (M23 engine lineage: swarm/M23/engine.py, engine_p.py, engine_g0.py, engine_g0_5.py):
+  m23_variation.py 0                  killed above 4 GB at level 6 (general P,T jets, all lower constants 0)
+  m23_series_variation.py s 30 3      about 2.5 s per seed, seeds 1..13: all four delta rows equal X87's R1..R4 at
+                                      s^0..s^3; truncation N=30 vs 38 agree (m23_series_variation.txt)
+  negative control (R3 perturbed by h*h1*j): MISMATCH detected in C54 only (run once, script not kept)
+  m23_laurent_compare.py              11 s  X87 laurent chart, 10 rows identical, 25 constants symbolic
+  m23_laurent_compare.py skew         75 s  k=t, t'=t+2, sigma=t+3/t, nu=3/2: 10 rows identical
+  m23_zero_face.py                    13 s  zero face a=b=-2 through level 4, all constants symbolic
+  m23_order_spot.py                    3 s  twelve integer exponent faces of Q2 and C32 at zeros and poles

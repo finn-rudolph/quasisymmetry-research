@@ -1,0 +1,18 @@
+chart: X87 laurent, k = t, t' = t, sigma = 0, nu = 1
+M23 lineage done 10s
+X87 exporter done 11s
+C32 terms 75 75 identical: True  opposite: False
+C42 terms 327 327 identical: True  opposite: False
+C43 terms 224 224 identical: True  opposite: False
+C52 terms 1246 1246 identical: True  opposite: False
+C53 terms 962 962 identical: True  opposite: False
+C54 terms 977 977 identical: True  opposite: False
+Q2 terms 19 19 identical: True  opposite: False
+Q3 terms 94 94 identical: True  opposite: False
+Q4 terms 384 384 identical: True  opposite: False
+Q5 terms 1410 1410 identical: True  opposite: False
+LAURENT_FULL_ROWS_IDENTICAL 11s
+
+real	0m11.167s
+user	0m10.048s
+sys	0m1.063s

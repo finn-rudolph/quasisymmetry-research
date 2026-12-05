@@ -1,0 +1,18 @@
+chart: k = t, t' = t + 2, sigma = t + 3/t, nu = 3/2
+M23 lineage done 73s
+X87 exporter done 75s
+C32 terms 236 236 identical: True  opposite: False
+C42 terms 1171 1171 identical: True  opposite: False
+C43 terms 792 792 identical: True  opposite: False
+C52 terms 4608 4608 identical: True  opposite: False
+C53 terms 3461 3461 identical: True  opposite: False
+C54 terms 3309 3309 identical: True  opposite: False
+Q2 terms 61 61 identical: True  opposite: False
+Q3 terms 351 351 identical: True  opposite: False
+Q4 terms 1493 1493 identical: True  opposite: False
+Q5 terms 5391 5391 identical: True  opposite: False
+LAURENT_FULL_ROWS_IDENTICAL 75s
+
+real	1m15.295s
+user	1m10.179s
+sys	0m4.956s
