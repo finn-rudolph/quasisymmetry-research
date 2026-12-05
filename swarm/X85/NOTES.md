@@ -1,0 +1,3 @@
+STATUS 00:21 | now: testing the bounded torsion face with the undivided Boozer rows | since last: read the brief and M141's helical review | next: compute uniform jet weight bounds and compare the two highest helical coefficients
+
+The brief's reduced equations introduce poles on T=0. I will use constant curvature and (K) in the original order-2, 3, 4 equations, retaining the independent torsion jets. If their monomials obey the bounded-torsion weights, the M141 helical leading coefficients extend to arbitrary Puiseux perturbations at once. The direct equations also keep the information lost by the factor S on the isotropic face. No existing lane notes or inbox at startup.
