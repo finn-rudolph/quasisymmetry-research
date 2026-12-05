@@ -1,0 +1,4 @@
+profile functions agree on both position alternatives True True
+coeff curve degree (13, 13) terms 188 multiplicity 1 profile derivatives nonzero [True, True]
+admissible factors 1 all positive-dimensional fixed-profile fibres excluded True
+complete

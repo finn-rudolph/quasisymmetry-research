@@ -1,0 +1,21 @@
+H30 generic fourth residue [('c + d', 1), ('61440*c*R^3 - 6291456*c*R^2*hF*omG + 61440*d*R^3 - 6291456*d*R^2*hF*omG - 4608*R^4*hF*omG^2 - 4608*R^4*hF*lGG - 4608*R^4*lFF - 18464*R^4 - 131072*R^3*hF*omG - 75*R^2*tau + 4194304*R^2*hF^2*omG^2 + 15360*R*tau*hF*omG - 786432*tau*hF^2*omG^2', 1)]
+H41 generic fourth residue []
+H41 singular H=0,Q=0 fourth []
+H41 Z=X=0 fourth []
+H42 generic fourth residue []
+H42 singular H=0,Q=0 fourth []
+H42 Z=X=0 fourth []
+DH41 generic fourth residue []
+DH42 generic fourth residue []
+leading row ratio (-1/3)/(1)
+unreduced fourth numerator -64/3*Z^2*X denominator 1
+fourth DH30 at R=128cZ+512HZ/5, collected in X (-64/3, [(X, 1), (Z, 2)])
+DH30 generic fourth residue [('R', 2)]
+DH30 singular H=0,Q=0 fourth [('X', 1), ('Z', 2)]
+DH30 Z=X=0 fourth []
+DDH30 generic fourth residue []
+DW30 generic fourth residue []
+DW30 singular H=0,Q=0 fourth []
+DW30 Z=X=0 fourth []
+DW31 generic fourth residue []
+complete

@@ -1,0 +1,12 @@
+first row after eliminating n H30 [0, 0, 0, -1/6]
+W30 first normal [-(c - d)*(c + d)/(128*c**3*d**2), (c - d)**2*(c + d)/(16*c**3*d**2), -(c - d)*(c + d)*(4*c - 5*d - 4*hF*omG)/(256*c**3*d**2), (c - d)*(c + d)*(2*c**2 - 2*d**2 - 5*hF + hFF)/(128*c**3*d**2)]
+physical linear n (-4*A*c + 5*A*d + 4*A*hF*omG + 4*T*c**2 - 4*T*d**2 - 10*T*hF + 2*T*hFF + 16*c*z - 16*d*z)/2
+physical residual linear H30 -T/6
+physical residual quadratic at T=0 W31 3*A*(64*A*b*lGG + 64*A*b*omG**2 - 136*A*c - 24*A*d - 64*A*hF*omG + 640*c*z + 512*hF*omG*z - 5*v)/(512*(c - d)*(c + d))
+physical residual quadratic at T=0 H30 A*(64*A*b*lGG + 64*A*b*omG**2 - 1536*A*c*hF*lGG - 1536*A*c*hF*omG**2 - 1536*A*c*lFF - 6584*A*c + 1536*A*d*hF*lGG + 1536*A*d*hF*omG**2 + 1536*A*d*lFF + 6424*A*d - 64*A*hF*omG + 640*c*z + 512*hF*omG*z - 5*v)/(384*(c - d))
+physical residual quadratic at T=0 H41 3*A*(64*A*b*lGG + 64*A*b*omG**2 - 136*A*c - 24*A*d - 64*A*hF*omG + 640*c*z + 512*hF*omG*z - 5*v)/(8192*c*d*(c + d))
+physical residual quadratic at T=0 H42 -3*A*(64*A*b*lGG + 64*A*b*omG**2 - 136*A*c - 24*A*d - 64*A*hF*omG + 640*c*z + 512*hF*omG*z - 5*v)/(8192*c*d*(c - d))
+physical residual quadratic at T=0 DW30 3*A*(64*A*b*lGG + 64*A*b*omG**2 - 136*A*c - 24*A*d - 64*A*hF*omG + 640*c*z + 512*hF*omG*z - 5*v)/(4096*c*d*(c + d))
+physical residual quadratic at T=0 DW31 -3*A*(64*A*b*lGG + 64*A*b*omG**2 - 136*A*c - 24*A*d - 64*A*hF*omG + 640*c*z + 512*hF*omG*z - 5*v)/(2048*c*d*(c - d))
+physical residual quadratic at T=0 DH30 -A*(64*A*b*lGG + 64*A*b*omG**2 - 136*A*c - 24*A*d - 64*A*hF*omG + 640*c*z + 512*hF*omG*z - 5*v)/(512*(c - d)*(c + d))
+complete
