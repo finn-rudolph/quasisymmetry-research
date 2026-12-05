@@ -28,9 +28,8 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X86 ENDED (session 2)** 13:40 (19 min): K0 != 0 excluded at all four points (internal CLAIM). Referee RUNNING on
   API credits (api:19dcca61..., cores 0-7, 3 GB; writes REVIEW.md). For the merge: do NOT use X84 REVIEW_3's
   Relation 1 wording "F_0 != 0 (then ... K_0 = 0 ...)"; use X86's reviews.
-- **X87 RUNNING** (continuation, Astra max, cores 8-11, 4 GB, 3 h from 5 Dec 13:20): the pole table at levels 5-6.
-  Session 1 in result_1.md, REVIEW_1.md (matrix, ranks, recovery ACCEPTED). When it ends: usage, referee
-  (Opus, cores 8-11).
+- **X87 ENDED (session 2)** 14:09 (48 min): one pole type excluded at level 6 (bounded tilt, speed, spin, l/x -> -1/2);
+  the other types open. Referee RUNNING on API credits (api:d151e3fb..., cores 8-11, 4 GB; writes REVIEW.md).
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
@@ -42,7 +41,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **Referees of X86 and X87 run on API credits** (the user, 5 Dec 13:3x; Claude usage low until the 4 am reset):
   HOWTO "Agents on API credits", Opus, xhigh, --max-budget-usd 40 each; write api:<uuid> into the lane's .agent
   file; usage from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 X86's referee (API); 8-11 X87; 12-15 free; 16-19 mine. Memory: X86 3, X87 4.
+- **Cores now:** 0-7 X86's referee (API); 8-11 X87's referee (API); 12-15 free; 16-19 mine. Memory: X86 3, X87 4.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addendum), X85, X86 when refereed; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
