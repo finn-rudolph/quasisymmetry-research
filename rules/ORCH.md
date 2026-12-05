@@ -60,7 +60,8 @@ A lane is one agent on one focused problem.
    - The watcher wakes you when its status line is older than about 90 minutes or contains `URGENT:`; read it
      then. If two updates show no progress, tell the user or write to its `INBOX.md`. An urgent pitfall goes to the
      user and into the `INBOX.md` of every running lane.
-   - Submit its cluster requests at once. A lane waiting for answers pauses; resume it when they are in.
+   - Submit its cluster requests at once, with the memory it asks for. A lane waiting for answers pauses; resume 
+     it when they are in.
    - At its time limit plus a grace period, stop it; a short final turn writes its result.
 5. **When it ends:** for an independent lane, first collect its directory into the repository (`HOWTO.md`). Then a
    fresh referee (`rules/REFEREE.md`). Its prompt names the lane, its cores, who runs beside it and decisions already
@@ -73,8 +74,10 @@ A lane is one agent on one focused problem.
 
 A continuation (resuming a lane, or a follow-up on the same problem) needs no brief writer: its brief and notes
 exist. When you resume a paused lane, give it the time it has left. Resuming doesn't need permission from the user.
+After an outage, extend the time limit of lanes still working; a lane that finished by itself goes to its referee.
 
-`LANES.md` also lists future lane candidates: Proposals from referees, lanes or other agents, each removed when launched or dropped. At most 10 entries. When you add a candidate, also ask the user whether to start any of them.
+`LANES.md` also lists future lane candidates: Proposals from referees, lanes or other agents, each removed when launched
+or dropped. At most 10 entries. When you add a candidate, also ask the user whether to start any of them.
 
 A cluster result that arrives after a lane's review is checked by a referee (`rules/REFEREE.md`) before the graph merge
 uses it.

@@ -11,7 +11,8 @@
 ## Where things are
 
 - What is proved, claimed and open: the knowledge graph (`swarm/sw facts render --index`; `--topic <tag>` and
-  `swarm/sw facts show <id>` for detail). Use it when you need it; nothing in it is required reading.
+  `swarm/sw facts show <id>` for detail). Nothing in it is required reading. Read what you need: the index 
+  and single entries, not the full render, which floods your context.
 - Clean, self-contained statements of open questions: `statements/`.
 - The current round is named in `rounds/CURRENT`; its directory holds `LANES.md` and `JOBS.md`.
 - Lanes live in `swarm/<ID>/`. File map: `INDEX.md`.
