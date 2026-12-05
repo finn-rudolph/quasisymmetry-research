@@ -70,11 +70,9 @@ request, S4 by hand, X72's write-up, P6's map.
   F/(VL) = 1, -1/3 accepted in outline).
 - **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
   structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
-  6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do
-  not change the graph) vs knowledge/graph/README.md (referees write facts).
-- **M132 late referee RUNNING** (Opus, cores 8-11, 3 GB, since 5 Dec 09:3x): C61t complete (r32b 31680988 done 09:20;
-  128 of 128 slices, no non-Killing survivor of all orders <= 30) with C53t; addendum to `swarm/M132/REVIEW.md`. Then
-  remove worktree mhd_m132c61 (copy its untracked files first).
+  6 (candidate in Next lanes, ask the user). Graph texts in REVIEW.
+- **M132 late referee DONE** (5 Dec 09:45, addendum 4 in REVIEW.md): C53t, C61t match; census complete in both charts
+  at all seven primes; graph texts for 85a384b9 and 4033d044 in the addendum. Worktree mhd_m132c61 removed.
 - **Late referees pending:**
   M136 S1R3 (31469747 at 65537 running; 65521 OOM): an addendum; M138 HPROBESEQ (D_H >= 34): a short addendum to
   `swarm/M138/REVIEW.md` (start when agent memory is free).
