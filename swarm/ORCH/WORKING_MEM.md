@@ -60,9 +60,10 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X83 ENDED 22:49 and refereed (23:3x):** the varying-centre wall at h_F != 0 ACCEPTED (every polar prime over t = 0
   irregular at h_F != 0); parabolic fan ACCEPTED at its special profile only; unbounded non-generic refinements
   ACCEPTED (bound 23 generic only; no proof needs all primes). The stop was overstated: it fired at h_F = 0, which (N)
-  does not need. Awaiting the user: route A (rescope P3 to h_F != 0), route B (irregular G nodes at h_F != 0, from
-  m = p = 1; proposed as X83's continuation, 3.5 h left), route C (one distinguished prime). Graph texts: REVIEW
-  "Relation to the graph".
+  does not need. Route A taken (the user): P3 rescoped to h_F != 0 (a graph note at the merge, REVIEW Relation 2).
+  Route C in Next lanes. Graph texts: REVIEW "Relation to the graph".
+- **X84 RUNNING** (route B of X83's review: irregular G nodes at h_F != 0, first m = p = 1): Astra ultra (the user),
+  cores 0-7, 3 GB, 4 h from 4 Dec 23:5x; no brief writer (the user), BRIEF.md points to X83's review.
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
   31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
   afternotok (2 d); a slice takes about 23 h; worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
@@ -93,7 +94,7 @@ slices carry one twist flag.
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M142, X84. Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists:
+- Next free IDs: M142, X85. Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists:
   move it to result_N.md first); independent: `independent_lane.sh`.
 - `statements/KNOWN_THEOREMS.md`: attach to bare-question independent briefs.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint;
