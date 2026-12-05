@@ -1,4 +1,4 @@
-23:39 The lane was restarted at effort max (the user's choice; the first start, 23:37-23:39, ran at effort ultra by
-mistake). The first run's internal collaborators were stopped and are gone. NOTES.md (its first status line),
-maximal.py and maximal_raw.txt are from that first run's two minutes; reuse them or not as you see fit. Your 4 h count
-from this restart.
+23:42 Restart. The task is now all of P3 at h_F != 0 (BRIEF.md rewritten), not route B alone; effort max. Two false
+starts before this one (23:37-23:41: route B only, first at effort ultra) were stopped; their internal collaborators
+are gone. NOTES.md (first status line), maximal.py, maximal_raw.txt and conics.py are from those starts; reuse them
+or not as you see fit. Your 4 h count from this restart.
