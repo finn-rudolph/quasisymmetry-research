@@ -34,9 +34,7 @@ summary. Your work is split into two phases:
      developed? Feel free to introduce your own ideas now. Even if a lane did not answer its question, its
      techniques might be very valuable.
 
-Write `swarm/<ID>/REVIEW.md`. Before a continuation the orchestrator renames the earlier session's files together,
-`result.md` to `result_<n>.md` and `REVIEW.md` to `REVIEW_<n>.md` (n the session's number), so a report and its review
-share a number. No other names: the graph merge reads only these.
+Write `swarm/<ID>/REVIEW.md`:
 - **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
 - **Errors and overstatements:** file and line, and the correct statement.
 - **Relation to the graph:** per result, whether it is new, already known, or contradicts a fact (with the fact's
@@ -51,8 +49,8 @@ share a number. No other names: the graph merge reads only these.
 
 Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
 
-If you're asked to referee a brief writer's first test: Check that it reproduces and shows what BRIEF_NOTES.md says,
-with its exact scope (parameters, stage, hypotheses). Grade it as usual and write a short swarm/<ID>/REVIEW.md, omitting
+If you're asked to referee a brief writer's first test: Check that it reproduces and shows what `BRIEF_NOTES.md` says,
+with its exact scope (parameters, stage, hypotheses). Grade it as usual and write a short `swarm/<ID>/REVIEW.md`, omitting
 the sections listed above that don't apply.
 
 ## Checking a cluster result
