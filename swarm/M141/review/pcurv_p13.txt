@@ -1,0 +1,9 @@
+rounds/R16/cluster_out/M141_C13b/merged_other.json
+    704 points: xi jets zero to order 43: True; rank X: 1; rank [X, X^p]: 1; rank [X, X^p, X^2p-ish]: 1
+swarm/M141/lane/scratch/x31_p13.json
+   1232 points: xi jets zero to order 43: True; rank X: 1; rank [X, X^p]: 1; rank [X, X^p, X^2p-ish]: 1
+swarm/M141/lane/runs/hel_enum_p13.json
+   1456 points: xi jets zero to order 43: True; rank X: 1; rank [X, X^p]: 1; rank [X, X^p, X^2p-ish]: 1
+random points
+      1 points: xi jets zero to order 43: False; rank X: 1; rank [X, X^p]: 1; rank [X, X^p, X^2p-ish]: 1
+    299 points: xi jets zero to order 43: False; rank X: 1; rank [X, X^p]: 2; rank [X, X^p, X^2p-ish]: 2

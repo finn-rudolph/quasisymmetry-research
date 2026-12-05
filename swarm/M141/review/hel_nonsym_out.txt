@@ -1,0 +1,18 @@
+Q2 x^2: odd-constant symbols []; (4*I2**2*k0**4 - 8*I2*k0**2*nu - 4*T0**2*k0**4 + 16*T0*k0**2*nu + 2*b02*k0**6 - 4*b20*k0**6 - k0**6*pp - 2*k0**6 + 14*k0**4*nu**2 - 4*nu**2)/(3*k0**4)
+Q2 x^1: odd-constant symbols ['b11']; 2*b11*(2*T0*k0**2 + k0**4*nu - 2*nu)/k0**2
+Q2 x^0: odd-constant symbols []; -(-4*I2**2*T0*k0**6*nu + 2*I2**2*k0**8*nu**2 + 8*I2*T0**2*k0**6*nu - 4*I2*k0**8*nu + 12*T0**3*k0**6*nu - 2*T0**2*k0**8*nu**2 - 48*T0**2*k0**4*nu**2 + 8*T0*b02*k
+C3 x^4: odd-constant symbols []; (4*I2**2*k0**4 - 112*I2*k0**2*nu - 4*T0**2*k0**4 + 128*T0*k0**2*nu + 2*b02*k0**6 - 4*b20*k0**6 - k0**6*pp - 2*k0**6 + 14*k0**4*nu**2 + 292*nu**2)/(8*k0**2*nu)
+C3 x^3: odd-constant symbols ['b11']; -b11*(2*T0*k0**2 + k0**4*nu - 20*nu)/(2*nu)
+C3 x^2: odd-constant symbols ['b11']; (24*I2**3*k0**6*nu**2 + 48*I2**2*T0*k0**6*nu**2 + 24*I2**2*b02*k0**6*nu + 30*I2**2*k0**8*nu**3 + 12*I2**2*k0**6*nu*pp - 120*I2**2*k0**4*nu**3 - 104*I2*T0**2*k0*
+C3 x^1: odd-constant symbols ['b11', 'c21']; (12*I2*T0*b11*k0**4*nu + 12*I2*b11*k0**6*nu**2 - 12*I2*b11*k0**2*nu**2 + 36*T0**2*b11*k0**4*nu + 12*T0*b02*b11*k0**4 + 20*T0*b11*k0**6*nu**2 + 6*T0*b11*k0**4*pp
+C3 x^0: odd-constant symbols ['b11']; -(-24*I2**3*T0*k0**8*nu**2 + 24*I2**3*k0**10*nu**3 + 88*I2**2*T0**2*k0**8*nu**2 - 24*I2**2*T0*b02*k0**8*nu + 48*I2**2*T0*k0**10*nu**3 - 12*I2**2*T0*k0**8*nu*pp 
+Q3 x^6: odd-constant symbols []; 4*(13*I2*k0**2 - 14*T0*k0**2 - 37*nu)/(k0**2*nu)
+Q3 x^5: odd-constant symbols ['b11']; b11*(2*T0*k0**2 + k0**4*nu - 20*nu)/nu**2
+Q3 x^4: odd-constant symbols []; (48*I2**3*k0**6 + 48*I2**2*T0*k0**6 + 12*I2**2*k0**8*nu - 656*I2**2*k0**4*nu - 48*I2*T0**2*k0**6 + 3072*I2*T0*k0**4*nu + 24*I2*b02*k0**8 - 48*I2*b20*k0**8 - 12*
+Q3 x^3: odd-constant symbols ['b11']; -b11*(9*I2**2*k0**4 - 18*I2*T0*k0**4 - 12*I2*k0**6*nu + 6*I2*k0**2*nu - 43*T0**2*k0**4 - 26*T0*k0**6*nu + 238*T0*k0**2*nu + 6*b02*k0**6 - 12*b20*k0**6 - 3*k0**8
+Q3 x^2: odd-constant symbols ['b11']; (36*I2**4*k0**8*nu + 120*I2**3*T0*k0**8*nu - 120*I2**3*k0**10*nu**2 - 216*I2**3*k0**6*nu**2 - 128*I2**2*T0**2*k0**8*nu - 72*I2**2*T0*k0**10*nu**2 - 1256*I2**2*T
+Q3 x^1: odd-constant symbols ['b11', 'c21']; (4*I2**2*T0*b11*k0**6*nu + 6*I2**2*b11*k0**8*nu**2 - 22*I2**2*b11*k0**4*nu**2 + 152*I2*T0**2*b11*k0**6*nu + 48*I2*T0*b11*k0**8*nu**2 - 220*I2*T0*b11*k0**4*nu**2
+Q3 x^0: odd-constant symbols ['b11']; -(-24*I2**4*T0*k0**10*nu - 12*I2**4*k0**12*nu**2 - 12*I2**4*k0**8*nu**2 + 144*I2**3*T0**2*k0**10*nu + 288*I2**3*T0*k0**12*nu**2 - 24*I2**3*T0*k0**8*nu**2 + 24*I
+--- with b11 = 0 (forced: Q2 x^1 and C3 x^3 give b11 (2 T0 k0^2 + k0^4 nu - 2 nu) = b11 (2 T0 k0^2 + k0^4 nu - 20 nu) = 0)
+C3 x^1: 3*c21*k0**2/2
+Q3 x^1: 3*c21*(2*T0*k0**2 + k0**4*nu - 2*nu)/k0**2

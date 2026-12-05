@@ -1,0 +1,5 @@
+p = 7, K = 40, 20 random points (seed 1)
+  17 points: final rank 12; ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12); odd N vanish: True
+   1 points: final rank 12; ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12); odd N vanish: True
+   1 points: final rank 12; ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12); odd N vanish: True
+   1 points: final rank 12; ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12); odd N vanish: True

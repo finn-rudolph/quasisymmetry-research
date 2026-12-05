@@ -1,0 +1,3 @@
+p = 7, 20000 random points, jets to order 40 (seed 7)
+parallel points: 55; identity N_(n+p) = lam N_(n+1) for all n <= 33 holds at 55, fails at 0
+control (non-parallel points, same lam from one component): identity fails at 200 of 200

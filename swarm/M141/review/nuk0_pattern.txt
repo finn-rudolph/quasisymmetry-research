@@ -1,0 +1,6 @@
+p=13 rounds/R16/cluster_out/M141_C13b/merged_other.json: 704 points; nu^2 k0^2 mod p: {1: 8, 3: 608, 4: 8, 9: 24, 10: 16, 12: 40}; T0/(nu k0^2) mod p: {1: 24, 2: 16, 3: 32, 4: 40, 5: 64, 6: 24, 7: 40, 8: 8, 9: 32, 10: 24, 11: 64, 12: 336}
+p=13 swarm/M141/review/c13b_other_kvar_Tconst.json: 312 points; nu^2 k0^2 mod p: {3: 312}; T0/(nu k0^2) mod p: {12: 312}
+p=13 swarm/M141/review/c13b_other_kvar_Tvar.json: 392 points; nu^2 k0^2 mod p: {1: 8, 3: 296, 4: 8, 9: 24, 10: 16, 12: 40}; T0/(nu k0^2) mod p: {1: 24, 2: 16, 3: 32, 4: 40, 5: 64, 6: 24, 7: 40, 8: 8, 9: 32, 10: 24, 11: 64, 12: 24}
+p=11 rounds/R16/cluster_out/M141_C11b/merged_other.json: 1008 points; nu^2 k0^2 mod p: {1: 188, 3: 164, 4: 240, 5: 212, 9: 204}; T0/(nu k0^2) mod p: {1: 120, 2: 124, 3: 96, 4: 80, 5: 140, 6: 72, 7: 84, 8: 108, 9: 80, 10: 104}
+p=13 swarm/M141/lane/runs/hel_enum_p13.json: 1456 points; nu^2 k0^2 mod p: {1: 208, 3: 208, 4: 312, 9: 312, 10: 208, 12: 208}; T0/(nu k0^2) mod p: {2: 728, 5: 728}
+p=13 swarm/M141/lane/scratch/x31_p13.json: 1232 points; nu^2 k0^2 mod p: {1: 248, 3: 216, 4: 176, 9: 240, 10: 152, 12: 200}; T0/(nu k0^2) mod p: {1: 64, 2: 88, 3: 120, 4: 32, 5: 120, 6: 136, 7: 88, 8: 128, 9: 88, 10: 88, 11: 128, 12: 152}

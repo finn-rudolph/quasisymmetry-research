@@ -1,0 +1,4 @@
+kappa const False, T const False: 392 points -> swarm/M141/review/c13b_other_kvar_Tvar.json
+   most common (k0^4, T0/nu): [(('nu^2 k0^2', 3, 'T0/(nu k0^2)', 11), 56), (('nu^2 k0^2', 3, 'T0/(nu k0^2)', 5), 56), (('nu^2 k0^2', 3, 'T0/(nu k0^2)', 9), 32), (('nu^2 k0^2', 3, 'T0/(nu k0^2)', 4), 32), (('nu^2 k0^2', 3, 'T0/(nu k0^2)', 7), 24), (('nu^2 k0^2', 3, 'T0/(nu k0^2)', 6), 24), (('nu^2 k0^2', 3, 'T0/(nu k0^2)', 3), 24), (('nu^2 k0^2', 3, 'T0/(nu k0^2)', 10), 16)]
+kappa const False, T const True: 312 points -> swarm/M141/review/c13b_other_kvar_Tconst.json
+   most common (k0^4, T0/nu): [(('nu^2 k0^2', 3, 'T0/(nu k0^2)', 12), 312)]

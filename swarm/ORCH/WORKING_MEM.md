@@ -39,9 +39,10 @@ request, S4 by hand, X72's write-up, P6's map.
   X80 resumed 12:54 until 13:54 after its final turn. X81 paused 12:46 for HSH1/HSH2; resumed 14:29 for 1 h after
   HSH1's no-answer (344 GB cap); the outage took most of that hour; final turn 15:44. HSH2 no answer too.
   HXL1 (31660135, 1400G, 24 h) submitted 15:49: when it answers, resume X81 for 1 h (outage), then its referee.
-- **M141 ENDED ~18:2x, referee running (cores 8-11, 3 GB)**. C17b (31661490, p = 17) still running: when it ends,
+- **M141 ENDED ~18:2x and refereed** (helical family ACCEPTED; census CLAIM per prime; decisive primes p >= 19). C17b (31661490, p = 17) still running: when it ends,
   OUT row, return slurm.out + merged_other.json, then a late referee (successor steps in result.md, Unfinished runs:
-  jac.py 17 40, level5.py 17 12 on leftovers). Remove worktree mhd_m141b after copying its untracked files. For the
+  jac.py 17 40, level5.py 17 12 on leftovers; first the referee's p-curvature test: review/pcurv.py 17
+  merged_other.json, a candidate only if X^[17] is not parallel to X). Remove worktree mhd_m141b after copying its untracked files. For the
   merge: char-p saturation pitfall (mod-p jet censuses need p well above the number of coordinates; M132 unaffected).
 - **X82 ENDED 16:31 and refereed: (a), (b), (c) ACCEPTED**; started 4 Dec 16:00 (Astra xhigh, cores 0-3, 2 GB, 4 h): pressure by X80's local method; no brief writer
   (the user), BRIEF.md points to X80's and M139's reviews. For the merge: X80 referee's note W != 0 on every (N)

@@ -1,0 +1,10 @@
+seed 4; engine output: 13.5s
+[E2]_0 == 0: True
+[E2]_1 == 0: True
+[E2]_2 == 0: True
+[E2]_3 - q (level-3 conditions) == 0: True
+[E2]_4 - q (level-4 conditions) == 0: True
+[E2]_5 - q (level-5 conditions) == 0: True
+ODE_4 from [E2]_5: degree 10 in x; top coefficient (x^10) contains level-5 constants: none; top = 10584/5*k0^2*nui^3*T0 - 9828/5*k0^2*nui^3*I2 - 6588/5*nui^2; lane formula (10584 k0^2 T0 - 9828 k0^2 I2 - 6588 nu)/(5 nu^3) = 10584/5*k0^2*nui^3*T0 - 9828/5*k0^2*nui^3*I2 - 6588/5*nui^2; equal: True
+x-exponents present in ODE_4: [0, 1, 2, 4, 6, 8, 10]
+ALL CHECKS HOLD: True  (44.6s)
