@@ -26,11 +26,11 @@ request, S4 by hand, X72's write-up, P6's map.
 ## Now (5 Dec 10:0x)
 
 - **X87 ENDED and refereed** (11:4x): level-6 matrix, orbit ranks 7, recovery ACCEPTED; zeros in outline; poles
-  CLAIM. Graph texts in REVIEW. Proposed to the user: continue X87 (3 h left) on the pole table at levels 5-6
-  (REVIEW Next lanes 1; rename result.md, REVIEW.md to `_1` first). Cores 8-11 free.
+  CLAIM. Graph texts in REVIEW. Continuation in Next lanes (the user decides; rename result.md,
+  REVIEW.md to `_1` first). Cores 8-11 free.
 - **X86 ENDED and refereed** (12:0x): all loci hold under K0 = 0; K0 != 0 open at four rate points ((-1, 0), (0, -1),
-  the exceptional fibre 2r^2 + 11r - 3 = 0); 9 of 14 closing steps by hand. Proposed to the user: continue X86
-  (2 h left) on the four points + a second engine for the kappa check. For the merge: do NOT use REVIEW_3's
+  the exceptional fibre 2r^2 + 11r - 3 = 0); 9 of 14 closing steps by hand. Continuation in Next lanes
+  (the user decides). For the merge: do NOT use REVIEW_3's
   Relation 1 wording "F_0 != 0 (then ... K_0 = 0 ...)"; use X86 REVIEW's Relation 1. Cores 0-7 free.
 - **X81 ENDED** 5 Dec 11:51 (resume took 2 min). Referee RUNNING (Opus, cores 12-15, 3 GB; sessions 1-4:
   result_1.md, result_2.md, result_3.md, result.md).
@@ -63,7 +63,7 @@ request, S4 by hand, X72's write-up, P6's map.
 
 ## Lane candidates
 
-`rounds/R16/LANES.md`, Next lanes (at most 10). Tooling, no lane: M132 referee's assert in census_merge.py that all
+`rounds/R16/LANES.md`, Next lanes (kept clean). Tooling, no lane: M132 referee's assert in census_merge.py that all
 slices carry one twist flag.
 
 ## Notes

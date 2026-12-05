@@ -18,9 +18,15 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec):
 
 ## Next lanes
 
-Lane candidates: proposals from referees, lanes or other agents, at most 10, each removed when launched or dropped
+Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
+- X86 continuation (resume its thread, 2 h left, cores 0-7): K0 != 0 at the four open rate points ((-1, 0), (0, -1)
+  by a third-order test; the exceptional fibre 2r^2 + 11r - 3 = 0 in a weighted chart with z, g, r - x of order
+  sqrt(A)) and a second engine for the kappa check; closes the intermediate node [`swarm/X86/REVIEW.md`, the K0 section]
+- X87 continuation (resume its thread, 3 h left, cores 8-11): the pole table at levels 5-6, the pressure version of
+  X75; first the bounded-tilt, bounded-speed type, calibrated on the two known level-5 orbits (pass level 5, fail
+  level 6) [`swarm/X87/REVIEW.md`, Next lanes 1]
 - M136's follow-ups: (a) exact certificates over Q for strata 3 and 4 of (R5_sigma) (a Q(i) generator, or a hand
   proof for S4); (b) the same stratification for non-symmetric (R5); repository, Opus [`swarm/M136/REVIEW.md`, 3, 5]
 - Upgrade X80's CLAIM results for (N) (curvature with P(kappa, kappa') = 0; constant or algebraic torsion) by a second engine from the exported E, J, K (about 3 h); and X80's exact-fibre method to make X78's dominance sampling for (T) deterministic [`swarm/X80/REVIEW.md`, candidates 2-3]
