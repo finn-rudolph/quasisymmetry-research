@@ -57,7 +57,8 @@ request, S4 by hand, X72's write-up, P6's map.
 - **Referee addenda running (4 Dec 19:2x, no brief writer, the user):** X78 C7/C8 read DONE (bd42b64: C7 ACCEPTED, C8 ACCEPTED as the stationary square-root wall; verdict 5 CLAIM;
   graph: [29f45d4d] bullets, text in the addendum),
   X78 verdict-5 read DONE: 5(a), 5(b) ACCEPTED; log-regular branch at h_F != 0 reduced to the varying-centre
-  square-root wall (graph: [29f45d4d] clause (c) to ACCEPTED, text in the addendum). P3 = X83 RUNNING since 4 Dec 22:25 (Astra xhigh,
+  square-root wall (graph: [29f45d4d] clause (c) to ACCEPTED, text in the addendum). P3 = X83 ENDED 22:49 by itself (wall closed at h_F != 0, CLAIM; stopped at P3's failure test at h_F = 0),
+  referee running (cores 0-7, 3 GB); started 4 Dec 22:25 (Astra xhigh,
   cores 0-7, 3 GB, 4 h; brief by a second writer after an API error),
   X83 URGENT 22:39: the degree-23 ramification bound holds over the generic position DVR only; at non-generic
   primes ord(t) and position denominators are unbounded (the brief overstated it; [29f45d4d] (b) is scoped to generic
