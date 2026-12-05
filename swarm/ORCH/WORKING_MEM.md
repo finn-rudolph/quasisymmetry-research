@@ -65,8 +65,9 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X84 RUNNING** (P3 at h_F != 0: the whole uniform programme on the h_F != 0 tree, routes B and C in scope; the
   user): Astra max (the user), cores 0-7, 3 GB, 4 h from 4 Dec 23:42; no brief writer (the user), BRIEF.md points to
   X83's review.
-- **X85 brief writer running** (Opus, cores 8-11, started 4 Dec 23:47): pressure analogue of X73's constant-curvature
-  theorem; lane: repository, Astra max, cores 8-11, 2 GB, 4 h. Show the brief to the user, then launch.
+- **X85 RUNNING** ((CC_p): constant curvature with pressure, levels <= 5, at all constants): Astra max, cores 8-11,
+  2 GB, 4 h from 5 Dec 00:20; brief writer's verdict: launch (level 4 gives algebraicity and closes growing T except
+  T ~ +-iP; bounded T, T ~ +-iP, T = 0, S = 0 need level 5). Launched by me under the user's standing OK (4 Dec night).
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
   31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
   afternotok (2 d); a slice takes about 23 h; worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;

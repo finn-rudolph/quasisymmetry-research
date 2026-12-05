@@ -1,0 +1,65 @@
+EngineP: Q2 58, C3 477, Q3 1563 terms; 0.8s
+lower conditions at order 3 (c0, c1 are used by the recurrence; c2 = C3): [1617, 854, 477]
+T2expr: 57 terms; constants ['b20', 'b11', 'b02', 'I2', 'pp']
+T3..T5 expressions: [207, 1366, 4245] terms; 0.9s
+C3hat: 457 terms, P-order 3; 0.9s
+C3hat = S P3 + Cb; S = Ti*P0^2 + T0 ; Cb 455 terms
+Q3hat P-order 4; Xi = Q3hat - 2 sigma D(C3hat): 2373 terms, P-order 3, degree in P3 1; 1.0s
+Xi-hat: 3439 terms, P-order 2; 1.0s
+  T2expr: degrees in the constants {'b20': 1, 'b11': 1, 'b02': 1, 'I2': 2, 'pp': 1}
+  S: degrees in the constants {}
+  Cb: degrees in the constants {'b20': 1, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 3, 'pp': 2, 'I4': 1}
+  Xi-hat: degrees in the constants {'b20': 2, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 4, 'pp': 2, 'I4': 1}
+  Cb depends on c21, c03 only through c21 - c03: True
+  Xi-hat depends on c21, c03 only through c21 - c03: True
+  parity of T2expr under the reflection: even
+  parity of KPP under the reflection: even
+  parity of S under the reflection: even
+  parity of Cb under the reflection: even
+  parity of C3hat under the reflection: even
+  parity of Xi under the reflection: even
+  parity of Xi-hat under the reflection: even
+--- M141 reduction rerun: 1.2s ---
+T2cc: 40 terms; deg P0 2, T0 2, Ti 1, T1 2, k0 2, L 8, nu 4, nui 0; constants {'b20': 1, 'b11': 1, 'b02': 1, 'I2': 2, 'pp': 1}
+R1: 268 terms; deg P0 4, T0 4, Ti 2, T1 3, k0 4, L 12, nu 6, nui 2; constants {'b20': 1, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 3, 'pp': 2, 'I4': 1}
+R2: 1622 terms; deg P0 6, T0 6, Ti 3, T1 4, k0 2, L 18, nu 8, nui 2; constants {'b20': 2, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 4, 'pp': 2, 'I4': 1}
+nonzero coefficient equations: T2 2, C3 3, Xh 4
+  T2 eq: -4*I2**2*k0**4 + 8*I2*k0**2*nu + 4*T0**2*k0**4 - 16*T0*k0**2*nu - 2*b02*k0**6 + 4*b20*k0**6 + k0**6*pp + 2*k0**6 - 14*k0**4*nu**2 + 4*nu**2
+  T2 eq: (-4*I2**2*T0*k0**6*nu + 2*I2**2*k0**8*nu**2 + 8*I2*T0**2*k0**6*nu - 4*I2*k0**8*nu + 12*T0**3*k0**6*nu - 2*T0**2*k0**8*nu**2 - 48*T0**2*k0**4*nu**2 + 8*T0*b02*k0**8*nu - 16*T0*b20*k0**8*nu - 4*T0*k0**8*nu*pp + 8*T0*k0**8*nu - 36*T0*k0**6*nu**3 + 36*T0*k0**2*nu**3 + 4*b02*k0**10*nu**2 - 2*b02*k0**6*nu**2 - 2*b20*k0**10*nu**2 + 4*b20*k0**6*nu**2 + k0**10*nu**2*pp - k0**10*nu**2 - 8*k0**8*nu**4 + 2*k0**8*pp + k0**6*nu**2*pp + 16*k0**4*nu**4 - 8*nu**4)/k0**4
+T2 -> b20, b02: [{b02: (40*I2**2*T0*k0**6*nu - 8*I2**2*k0**4*nu**2 - 16*I2*T0**2*k0**6*nu - 64*I2*T0*k0**4*nu**2 + 8*I2*k0**8*nu - 8*I2*k0**6*nu**3 + 16*I2*k0**2*nu**3 - 56*T0**3*k0**6*nu + 232*T0**2*k0**4*nu**2 - 32*T0*k0**8*nu + 200*T0*k0**6*nu**3 - 136*T0*k0**2*nu**3 - 3*k0**10*nu**2*pp + 30*k0**8*nu**4 - 4*k0**8*pp + 4*k0**6*nu**2 - 64*k0**4*nu**4 + 24*nu**4)/(6*k0**10*nu**2), b20: (20*I2**2*T0*k0**6*nu + 6*I2**2*k0**8*nu**2 - 4*I2**2*k0**4*nu**2 - 8*I2*T0**2*k0**6*nu - 32*I2*T0*k0**4*nu**2 + 4*I2*k0**8*nu - 16*I2*k0**6*nu**3 + 8*I2*k0**2*nu**3 - 28*T0**3*k0**6*nu - 6*T0**2*k0**8*nu**2 + 116*T0**2*k0**4*nu**2 - 16*T0*k0**8*nu + 124*T0*k0**6*nu**3 - 68*T0*k0**2*nu**3 - 3*k0**10*nu**2*pp - 3*k0**10*nu**2 + 36*k0**8*nu**4 - 2*k0**8*pp + 2*k0**6*nu**2 - 38*k0**4*nu**4 + 12*nu**4)/(6*k0**10*nu**2)}]
+3 helical-family points mod 10007
+(a) helical point mod 10007 {'k0': 4186, 'nu': 5875, 'T0': 2658}: T2cc, R1, R2 identically 0 in P0: [True, True, True]; I4+1: [False, False]; c12+1: [False, False]
+(a) helical point mod 10007 {'k0': 6092, 'nu': 7686, 'T0': 5840}: T2cc, R1, R2 identically 0 in P0: [True, True, True]; I4+1: [False, False]; c12+1: [False, False]
+(a) helical point mod 10007 {'k0': 9404, 'nu': 4086, 'T0': 7251}: T2cc, R1, R2 identically 0 in P0: [True, True, True]; I4+1: [False, False]; c12+1: [False, False]
+(b) T0*T2cc * T0^m: deg P0 2, T0 3, T1 2
+(b) R1 * T0^m: deg P0 4, T0 6, T1 3
+(b) R2 * T0^m: deg P0 6, T0 9, T1 4
+(b) R1, coefficient of T1^3: 1 terms: -3*P0
+(b) R1, coefficient of T1^2: 6 terms: -L^4*T0*nu^2 - 6*L^2*P0^2*nu + L^2*T0^2*nu + 1/4*k0^2*T0 + 13*P0^2*T0 + T0*nu^2
+(b) R2, coefficient of T1^4: 2 terms: 4*L^2*P0^2 + 16*L^2*T0^2
+(b) R2, coefficient of T1^3: 7 terms: -16*L^6*P0*T0*nu^2 + 12*L^4*P0^3*nu + 64*L^4*P0*T0^2*nu + 4*L^2*P0^3*T0 - 60*L^2*P0*T0^3 + 16*L^2*P0*T0*nu^2 + P0*T0
+(b) a = -1: top form of T0*T2cc, weight 2, 8 terms, constants ['b20', 'b02', 'I2', 'pp']
+(b) a = -1: top form of R1, weight 4, 8 terms, constants ['b20', 'b02', 'I2', 'pp']
+(b) a = -1: top form of R2, weight 6, 35 terms, constants ['b20', 'b02', 'I2', 'pp']
+(b) a = 0: top form of T0*T2cc, weight 2, 13 terms, constants ['b20', 'b02', 'I2', 'pp']
+(b) a = 0: top form of R1, weight 4, 32 terms, constants ['b20', 'b02', 'I2', 'pp']
+(b) a = 0: top form of R2, weight 6, 93 terms, constants ['b20', 'b02', 'I2', 'pp']
+(b) a = 1/2: top form of T0*T2cc, weight 3, 3 terms, constants []: 1/2*P0^2*T0^2 + 5/2*P0*T0*T1 - T1^2
+(b) a = 1/2: top form of R1, weight 11/2, 4 terms, constants []: 9*P0^4*T0^3 - 28*P0^3*T0^2*T1 + 13*P0^2*T0*T1^2 - 3*P0*T1^3
+(b) a = 1/2: top form of R2, weight 8, 5 terms, constants []: 275/2*L^2*P0^6*T0^4 - 337/2*L^2*P0^5*T0^3*T1 - 4*L^2*P0^4*T0^2*T1^2 + 4*L^2*P0^3*T0*T1^3 + 4*L^2*P0^2*T1^4
+(b) a = 1: top form of T0*T2cc, weight 4, 3 terms, constants []: 1/2*P0^2*T0^2 + 5/2*P0*T0*T1 - T1^2
+(b) a = 1: top form of R1, weight 7, 6 terms, constants []: 9*P0^4*T0^3 - 28*P0^3*T0^2*T1 - 5/2*P0^2*T0^5 + 13*P0^2*T0*T1^2 - 13/2*P0*T0^4*T1 - 3*P0*T1^3
+(b) a = 1: top form of R2, weight 10, 13 terms, constants []
+(b) a = 3/2: top form of T0*T2cc, weight 5, 3 terms, constants []: 1/2*P0^2*T0^2 + 5/2*P0*T0*T1 - T1^2
+(b) a = 3/2: top form of R1, weight 19/2, 2 terms, constants []: -5/2*P0^2*T0^5 - 13/2*P0*T0^4*T1
+(b) a = 3/2: top form of R2, weight 14, 3 terms, constants []: -17*L^2*P0^2*T0^8 - 74*L^2*P0*T0^7*T1 + 64*L^2*T0^6*T1^2
+(b) a = 2: top form of T0*T2cc, weight 6, 4 terms, constants []: 3/2*L^2*T0^3*nu + 1/2*P0^2*T0^2 + 5/2*P0*T0*T1 - T1^2
+(b) a = 2: top form of R1, weight 12, 3 terms, constants []: -5*L^2*T0^6*nu - 5/2*P0^2*T0^5 - 13/2*P0*T0^4*T1
+(b) a = 2: top form of R2, weight 18, 4 terms, constants []: -16*L^4*T0^9*nu - 17*L^2*P0^2*T0^8 - 74*L^2*P0*T0^7*T1 + 64*L^2*T0^6*T1^2
+(b) a = 3: top form of T0*T2cc, weight 9, 1 terms, constants []: 3/2*L^2*T0^3*nu
+(b) a = 3: top form of R1, weight 18, 1 terms, constants []: -5*L^2*T0^6*nu
+(b) a = 3: top form of R2, weight 27, 1 terms, constants []: -16*L^4*T0^9*nu
+(c) trial 0: Res_T1(R1, R2) nonzero: True, 388 terms, deg P0 22, T0 30; gcd(R1, R2) degrees 1; 0.0s
+(c) trial 1: Res_T1(R1, R2) nonzero: True, 388 terms, deg P0 22, T0 30; gcd(R1, R2) degrees 1; 0.0s
+(c) trial 2: Res_T1(R1, R2) nonzero: True, 388 terms, deg P0 22, T0 30; gcd(R1, R2) degrees 1; 0.0s
+done 27.3s

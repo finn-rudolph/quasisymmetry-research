@@ -1,0 +1,32 @@
+EngineP: Q2 58, C3 477, Q3 1563 terms; 0.8s
+lower conditions at order 3 (c0, c1 are used by the recurrence; c2 = C3): [1617, 854, 477]
+T2expr: 57 terms; constants ['b20', 'b11', 'b02', 'I2', 'pp']
+T3..T5 expressions: [207, 1366, 4245] terms; 0.8s
+C3hat: 457 terms, P-order 3; 0.8s
+C3hat = S P3 + Cb; S = Ti*P0^2 + T0 ; Cb 455 terms
+Q3hat P-order 4; Xi = Q3hat - 2 sigma D(C3hat): 2373 terms, P-order 3, degree in P3 1; 0.9s
+Xi-hat: 3439 terms, P-order 2; 0.9s
+  T2expr: degrees in the constants {'b20': 1, 'b11': 1, 'b02': 1, 'I2': 2, 'pp': 1}
+  S: degrees in the constants {}
+  Cb: degrees in the constants {'b20': 1, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 3, 'pp': 2, 'I4': 1}
+  Xi-hat: degrees in the constants {'b20': 2, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 4, 'pp': 2, 'I4': 1}
+  Cb depends on c21, c03 only through c21 - c03: True
+  Xi-hat depends on c21, c03 only through c21 - c03: True
+  parity of T2expr under the reflection: even
+  parity of KPP under the reflection: even
+  parity of S under the reflection: even
+  parity of Cb under the reflection: even
+  parity of C3hat under the reflection: even
+  parity of Xi under the reflection: even
+  parity of Xi-hat under the reflection: even
+--- M141 reduction rerun: 1.0s ---
+T2cc: 40 terms; deg P0 2, T0 2, Ti 1, T1 2, k0 2, L 8, nu 4, nui 0; constants {'b20': 1, 'b11': 1, 'b02': 1, 'I2': 2, 'pp': 1}
+R1: 268 terms; deg P0 4, T0 4, Ti 2, T1 3, k0 4, L 12, nu 6, nui 2; constants {'b20': 1, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 3, 'pp': 2, 'I4': 1}
+R2: 1622 terms; deg P0 6, T0 6, Ti 3, T1 4, k0 2, L 18, nu 8, nui 2; constants {'b20': 2, 'b11': 2, 'b02': 2, 'c30': 1, 'c21': 1, 'c12': 1, 'c03': 1, 'j2': 1, 'I2': 4, 'pp': 2, 'I4': 1}
+(vi) K2(T*): degree 2 in T*, constants ['I2', 'b02', 'b20', 'pp']
+(vi) R1_P4(T*): degree 3 in T*, constants ['I2', 'b02', 'b20', 'pp']
+(vi) R2_P6(T*): degree 4 in T*, constants ['I2', 'b02', 'b20', 'pp']
+(vi) K2 = -I2**2/2 + I2*L**2*nu + L**4*nu**2/2 - 2*L**2*Ts*nu + Ts**2/2 - b02*k0**2/4 + b20*k0**2/2 + k0**2*pp/8 + k0**2/4 - 7*nu**2/4
+(vi) random constants: gcd(K2, R1_P4) degree 0
+(vi) random constants: gcd(K2, R1_P4) degree 0
+(vi) Res_T*(K2, R1_P4) = -(4*I2**2*k0**4 - 8*I2*k0**2*nu + 2*b02*k0**6 - 4*b20*k0**6 - k0**6*pp - 2*k0**6 + 14*k0**4*nu**2 - 4*nu**2)**2*(27*I2**2*k0**4 + 1298*I2*k0**2*nu + 98*b02*k0**6 - 196*b20*k0**6 - 49*k0**6*pp - 98*k0**6 + 686*k0**4*nu**2 - 3637*nu**2)/(128*k0**12)

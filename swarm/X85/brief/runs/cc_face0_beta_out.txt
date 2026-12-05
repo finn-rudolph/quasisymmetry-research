@@ -1,0 +1,3 @@
+(vi-b) K2 after b20 -> (beta - pp + 2 b02)/4: symbols among constants ['I2', 'beta']
+(vi-b) R1_P4 after b20 -> (beta - pp + 2 b02)/4: symbols among constants ['I2', 'beta']
+(vi-b) R2_P6 after b20 -> (beta - pp + 2 b02)/4: symbols among constants ['I2', 'beta']
