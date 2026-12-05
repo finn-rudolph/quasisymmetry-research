@@ -1,0 +1,21 @@
+seed 1 Q2 matched 8 coefficients, phase 1
+seed 1 C32 matched 8 coefficients, phase 1
+seed 1 Q3 matched 8 coefficients, phase 1
+seed 1 C42 matched 8 coefficients, phase 1
+seed 1 C43 matched 8 coefficients, phase J
+seed 1 Q4 matched 8 coefficients, phase 1
+seed 1 C52 matched 8 coefficients, phase 1
+seed 1 C53 matched 8 coefficients, phase J
+seed 1 C54 matched 8 coefficients, phase 1
+seed 1 Q5 matched 8 coefficients, phase 1
+seed 2 Q2 matched 8 coefficients, phase 1
+seed 2 C32 matched 8 coefficients, phase 1
+seed 2 Q3 matched 8 coefficients, phase 1
+seed 2 C42 matched 8 coefficients, phase 1
+seed 2 C43 matched 8 coefficients, phase J
+seed 2 Q4 matched 8 coefficients, phase 1
+seed 2 C52 matched 8 coefficients, phase 1
+seed 2 C53 matched 8 coefficients, phase J
+seed 2 C54 matched 8 coefficients, phase 1
+seed 2 Q5 matched 8 coefficients, phase 1
+M23_FULL_SPEED_TWO_EXACT_JETS_MATCH

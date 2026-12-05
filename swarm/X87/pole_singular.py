@@ -5,7 +5,7 @@ from qslib.singular import from_msolve_input,run,emit
 
 
 def check(path,timeout,lift,method,rss):
-    declarations="\n".join(from_msolve_input(path))
+    declarations="\n".join(from_msolve_input(path,ring_name="poleRing"))
     body=declarations+f'\noption(redSB); ideal G={method}(I);\n'+emit("basis","G")
     if lift:
         body+='\nif(size(G)==1 && G[1]==1){matrix T=lift(I,ideal(1)); matrix Z=matrix(I)*T;\n'+emit("product","Z[1,1]")+'\n}\n'

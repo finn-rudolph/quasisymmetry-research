@@ -1,0 +1,7 @@
+Real X=0, all p: ordinary characteristic-zero standard basis [1].
+A=1 flux identity recovered without dividing by A-1
+p=0 A=1 resultant gcd rho^4*(rho-17/6); both specialized systems have gcd 1 with w inverted.
+p=0 A!=0,1 resultant gcd rho^24; rho=0 gives Q4_h4=18 N^3.
+15 N + 17 p - 18 i = 0, A=1 resultant gcd 1.
+15 N + 17 p - 18 i = 0, A!=0,1 resultant gcd 1.
+PHYSICAL_ZERO_SLOPE_AND_BOTH_PROFILE_DIVISORS_CERTIFIED

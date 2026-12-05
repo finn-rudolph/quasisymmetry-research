@@ -1,0 +1,4 @@
+4 nu I4 = -i p - 2 d p + 6 d i + p - d nu^2 X
+76 raw nonzero coefficients jointly affine in ['e13', 'e31', 'g05', 'g23', 'g41']
+Riccati, Q2 and C32 use no quartic or quintic odd constants.
+FULLSPEED_REALITY_AND_AVERAGING_CERTIFIED

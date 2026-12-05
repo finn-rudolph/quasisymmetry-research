@@ -24,3 +24,14 @@ PYTHONPATH="$PWD" python -u swarm/X87/pole_job.py ../out/X87/fullspeed_real_q --
 ```
 
 This is a characteristic-zero Singular `slimgb` of the six unreduced-in-parameters compatibility equations through the curvature power zero, on the real-profile necessary locus b=c=0. The five free variables and the ordinary inverse of v A (A-1) remain symbolic. The same ideal had basis [1] at both primes locally. An exact rational unit excludes this entire chart for real profiles, including complex values of the initial jet. A proper rational basis leaves its candidate locus open. A limit or Singular error is inconclusive. Return `write_rational.txt`, `rational_basis.txt` and `physical_Q.ms`.
+
+## fullspeed_exceptional_q
+
+Launch two independent characteristic-zero jobs. Give each 2 cores, 48 GB and 2 hours. They cover every complex profile on the corresponding exceptional initial-slope stratum.
+
+```sh
+PYTHONPATH="$PWD" python -u swarm/X87/exceptional_jobs.py ../out/X87/fullspeed_exceptional_q/zero 0 --seconds 6600
+PYTHONPATH="$PWD" python -u swarm/X87/exceptional_jobs.py ../out/X87/fullspeed_exceptional_q/unit 1 --seconds 6600
+```
+
+The zero-slope job uses the power-zero window. The second uses the power \(-2\) window at \(X=1\). An exact scalar-polynomial comparison identifies the \(X=-1\) system under \(N\mapsto-N\), where \(N=\nu^2\) in these inputs. The driver rebuilds and hash-checks both the raw jets and the appropriate pre-specialized reduction. It uses the ordinary inverse of \(N\), since this is a rational Singular standard basis. Both systems have basis [1] at two primes. A rational basis [1] gives a characteristic-zero exclusion. A proper basis defines a candidate stratum, and a failed or timed-out job is inconclusive. Return each job's small `write_rational.txt`, `rational_basis.txt` and `exceptional_Q.ms` if smaller than 2 MB. Small-size tests specialize \(N,i,p\) in the same driver.

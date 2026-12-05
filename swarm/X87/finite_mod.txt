@@ -1,0 +1,9 @@
+0 prime 65521 depth 5 input 89469176845f6e7c548d68fd554316ceca8ed3c08d68544a34e4ed99a74b4d6c basis [1]
++1 prime 65521 depth 6 input 9bf5d2071925c81c572478794efa209d3fd1cb740bb67d80fcdcd3d58d7cbe0d basis [1]
+-1 prime 65521 depth 6 input 789823b5930493e1b5d0cc49ef7d717444288d865efe432ec331ba20d6622c98 basis [1]
+generic_real prime 65521 depth 5 input 82584a7b2d3477fdeab3a44fc456a3859a7c4ae2a538a23dacf82a07c93082c4 basis [1]
+0 prime 49157 depth 5 input e72cc995d80945faf9df4a7aa591c96081e7c996521e354944385316b8359b55 basis [1]
++1 prime 49157 depth 6 input 22e33a4aec6646ebb5c14c752a78eaec432c1df109c03199b709e730f28bbd49 basis [1]
+-1 prime 49157 depth 6 input 47eabad79c53c72997fcfd3eb242485107f562aa355930696adba2c37092230c basis [1]
+generic_real prime 49157 depth 5 input c1f7af2cea5ac291a1ddc2aedc3506fd4ef3f270f1d129a5b52f101840383048 basis [1]
+EIGHT_MODULAR_UNITS

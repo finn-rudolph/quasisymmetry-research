@@ -1,0 +1,113 @@
+# Bounded full-speed poles
+
+Use X28's particular branch in the normalization of [the brief](BRIEF.md). Let a varying-curvature algebraic lower orbit have a place with bounded tilt, speed and spin and residue \(r=-1\). The accepted parity and integrality theorem makes the following series convergent in \(h=\kappa^{-2}\). Put \(J=x(0)\), \(J^2=-1\), \(l=\kappa'/(\nu\kappa)\), \(x=-\sigma\), \(z=(\tau-I_2)/\nu\), and introduce the local scalars
+\[
+ x=J(1+\textstyle\sum_{j\ge1}X_jh^j),\quad
+ P/(J\nu)=\textstyle\sum_{j\ge1}P_jh^j,\quad
+ T/\nu=\textstyle\sum_{j\ge1}T_jh^j.
+\]
+Then \(l=P/\nu-x, z=T/\nu-h, D_sh=-2\nu l h\). The new results below are exact arithmetic, internally checked, except where modular evidence is explicitly indicated. [Previous referee review](REVIEW_2.md)
+
+## Five-power coefficient system
+
+For a strength coefficient at odd v-degree, store its physical value divided by \(J\), denoted with a tilde. Let \(d=2j_2/\nu\), \(p=\mathrm{pp}\), \(i=\nu I_2\), and \(X=X_1\). The low equations give
+\[
+\begin{aligned}
+ p&=\nu^2(P_1+dX-I_2^2)+2i,\qquad b_{20}=(d-p+\tilde b_{11}+1)/2,\\
+ b_{02}&=b_{20}-\tilde b_{11}-1/2,\qquad
+ c_{30}=c_{12}+\tilde c_{21}-\tilde c_{03}+1/6 .
+\end{aligned}
+\]
+These relations can equivalently be solved for \(P_1,b_{20},b_{02},c_{30}\) using only \(\nu\ne0\). We use the flux-angle freedoms to set \(\tilde c_{21}=\tilde g_{23}=0\). Higher strengths remain free before imposing their equations. The physical angle shift adds the same multiple to \(c_{21},c_{03}\). [Gauge calculation, §2](../X31/fifth_theorem.md)
+
+Write \(\bar R_m=h^m R_m\) for the scaled coefficients of X28 order \(m\). The first new step solves, in order, the \(h^2\) Riccati equation for \(X_2\) and the \(h^3\) rows \(Q_2,C_{32},Q_3,C_{42},C_{43},Q_4\) for \(P_2,T_1,I_4,e_{40},\tilde e_{31},e_{22}\). At this point all four level-6 rows are identically zero through \(\kappa^4\) for all complex parameters. From \(j=4\) through \(7\), the coefficients of Riccati at \(h^{j-1}\), of \(\bar Q_2\) at \(h^j\) and of \(\bar C_{32}\) at \(h^j\) solve successively for \(X_{j-1},P_{j-1},T_{j-2}\) by unit pivots. Division by a unit and substitution into every earlier pivot preserve the full solution set. The cut \(h^8=0\) is a differential ideal since \(D_sh\) is a multiple of \(h\). Every scaled row is regular in this ring. Thus the coefficients through \(h^7\) are exact. In a level-6 row the coefficients \(h^3,\ldots,h^7\) correspond to \(\kappa^4,\kappa^2,1,\kappa^{-2},\kappa^{-4}\). [Direct recurrence](full_jets.py) · [Term counts and pivots](full_jets.txt) · [Eliminator](full_elim.py)
+
+M23's recurrence, with torsion computed directly from Riccati, agrees at two off-class Gaussian-rational Laurent germs. The test compares eight coefficients in each of ten rows, including their offsets. Both the generic leading slope \(X=2\) and the exceptional leading slope \(X=-1\) are represented. Every row comparison is exact. Only \(C_{43},C_{53}\) carry a factor \(J\) relative to the stored scalar. This is a second-engine test of the exporter on samples. [Comparison](full_m23.py) · [160 coefficient comparisons](full_m23.txt)
+
+## How the upper constants enter
+
+Use the seven coordinates and the row normalizations of [level6.md](level6.md). Set \(B=[h]x=JX\) and \(C=[h^2]x=JX_2\).
+
+| Through curvature power | Upper rank |
+|---|---|
+| \(\kappa^4\) | 0 |
+| \(\kappa^2\) | 4 |
+| (1) | 5 if \(B=0\), 6 otherwise |
+| \(\kappa^{-2}\) | 7 except at \(B=\pm J\), where it is 6 |
+| \(\kappa^{-4}\) | 7 except at \(B=\pm J, C=0\), where it is 6 |
+
+Indeed the four leading rows solve for \(a,b,e,f\) in terms of \(c,d,i_6\), with \(i_6=I_6/\nu\). After subtracting terms from earlier rows, the coefficients of their first derivatives in \(h\) are
+\((\lambda-2i_6,2J\lambda,-\lambda-6i_6,\lambda+6i_6)\), where \(\lambda=B(-2Jc+5d)\). If \(B=0\), the next coefficient has minor 5 in \(c,d\). Otherwise the only kernel line is spanned by \((5J,-10/3,-5J,2,5J,5J,0)\). Its full image in the four normalized rows is
+\[
+ (-5JH,10H,5JH,5\dot H-(5J+10x)H),\qquad
+ H=(x-J)^2+h^2,\quad \dot H=D_sH/\nu .
+\]
+The nonzero leading coefficient of \(H\) therefore determines exactly when the seventh upper coordinate is recovered. \(H\equiv0\) means \(x=J(1\pm h)\) on the germ. The finite condition \(B=\pm J,C=0\) only delays recovery beyond the five-power window. [Symbolic rank proof](full_rank.py) · [Minor and kernel checks](full_rank.txt)
+
+## The generic moving-slope chart
+
+On \(X(1-X^2)\ne0\) set \(v=\nu^2 X, R=I_2/(\nu X), U=(P_1+dX-I_2^2)/X, A=X^2\). Thus \(i=vR, p=v(U+2R)\). The remaining equations use \(b=\tilde b_{11},c=\tilde c_{03},d,v,R,U,A\). All other profiles and jets used by the finite system have been eliminated by divisions by units on this chart. The residual equations are even in \(X\) after removal of common unit factors. Each solution of these scalar equations lifts to a solution of the truncated system, by choosing \(X^2=A, \nu^2=v/X\) and substituting into the recorded pivots. Existence of an algebraic orbit requires the subsequent coefficients as well. [Scalar normalization](full_scalar.py) · [Exact compact system](pole_system.py)
+
+There are six residual equations through curvature power zero. One of them is the following necessary relation involving only the profiles and the initial slope
+\[
+ 15\nu^2 (d+4p)X+d(17p-18i)+36i^2+540ip-270p^2-16p=0. \tag{1}
+\]
+In the normalized scalar rows let \(D=(Q5_{h5}-C53_{h5})/(16A)\). Exact polynomial multiplication gives
+\[
+3D-(40d+120vR+180v-107)Q4_{h4}
+=-10A\{16dR+17dU+15d+36vR^2-540vRU+120vR-270vU^2+60vU-32R-16U\}.
+\]
+Multiplying the brace by \(v\) gives (1). If \(d+4p\ne0\), the pressure, current and transform profiles fix the first tilt correction at every pole in this chart. For physical profiles that correction is real. The eliminated system and its guards impose no reality condition on the place itself. [Identity and guard checks](pole_system.py) · [Transformation to physical scalars](natural_scalars.py)
+
+For real profiles \(b=0\) follows from the boundary equation for \(b_{02}\), since \(J=\pm\mathrm i\). The boundary equation for \(c_{30}\) gives equality of the two physical odd cubic coefficients, so \(c=0\) in the chosen gauge. These constraints follow from reality of the profiles at any complex pole.
+
+## Exclusion of stationary slopes
+
+Assume \(H\equiv0\). Put \(a=\pm1, x=J(1+a h), w=P/(J\nu)\), and \(\partial=D_s/(J\nu)\). Riccati gives \(T/\nu=a w\). The first differential equation \(Q_2\) gives, after two invertible linear changes among the remaining lower constants,
+\[
+ \partial h=2h(1+a h-w),\qquad \partial w=3w+h(m+n w).
+\]
+The differential coefficient of \(Q_2\) before the change is \(-2\nu^2 h/3\). Both new constants \(m,n\) are kept free. After two lower boundary pivots and removal of the common factor \(a\nu^3h^2\), the next scaled row \(\bar C_{32}\) is
+\[
+ K w+Lh-2w^2-2w^3-3mhw-2nhw^2
+       +m(a-n/2)h^2+(2-n^2/2)h^2w .
+\]
+Here \(K,L\) depend on the profiles. The argument can allow arbitrary \(K,L\).
+
+If \(w=\sum_{j\ge1} c_jh^j\), comparison of the flow gives \(c_1=-m\) and
+\[
+ (2j-3)c_j=(n-2a(j-1))c_{j-1}
+       +2\sum_{t=1}^{j-1}(j-t)c_tc_{j-t},\qquad j\ge2 .
+\]
+The cubic forces \(L=Km\) and \(c_2(K+1/2)=0\), with \(c_2=m(2m+2a-n)\). On \(c_2\ne0\) substitute \(K=-1/2\). The coefficients at \(h^3,h^4,h^5\), together with \(s c_2-1\), have Gröbner basis \([1]\) in \(\mathbb Q[s,m,n]\) for each sign. If \(m=0\), the unique series is \(w=0\). In the other case \(n=2m+2a\) and \(w=-mh\) solves the exact flow, so uniqueness gives this affine series. These exhaust the possible motions on the stationary-slope chart.
+
+Substitute each of these motions into the full lower hierarchy and the four upper rows through \(h^7\). The remaining scalar equations, with inverse of \(\nu\), have a rational Bézout identity for each sign and each motion. The verifier multiplies the generated coefficients by their multipliers and checks that the product is 1. This excludes every identically stationary slope at such a place, including complex strength coefficients. [Flow](stationary_full.py) · [Cubic and four axis certificates](stationary_cert.py) · [Exact products](stationary_cert.txt)
+
+## The zero-quadrupole control
+
+On \(P=T=0\), \(l=-x, z=-h\), and Riccati integrates to \((x/J)^2=1-2\alpha h+h^2\). At either pole of M23's physical class \(\alpha>1\), the five local powers \(4,2,0,-2,-4\) imply X31's rational unit. This control passed level 5 and fails level 6 as required. [Five-power argument](g0_local.py) · [Accepted control](REVIEW_2.md) · [Rational certificate](../X31/fifth_theorem.md)
+
+The same conic calculation also excludes the complex extension of this class. For \(\alpha(\alpha^2-1)I_2\nu\ne0\), the Laurent coefficients in \(1,x/J\) are independent. X31's elimination divides only by these units, and its Bézout product is an identity over the rationals. At \(\alpha=0\) and on the irreducible conic with \(I_2=0\), a direct two-component reduction gives two further rational Bézout products. At \(\alpha=\pm1\) the two factors give stationary slopes. The exceptional conic checks use all polynomial coefficients on the lower orbit. [Conic equations](full_g0.py) · [Exceptional guard checks](complex_g0.py) · [Rational products](complex_g0.txt)
+
+## Reproduction
+
+Run commands from the repository root with `SW_MEM_GB=4 swarm/sw run X87` followed by the script path and arguments. The three large tables belong in the ignored scratch directory.
+
+| Script and arguments under `swarm/X87/` | Regenerated SHA-256 |
+|---|---|
+| `full_jets.py 7 --tag full7` | `1241708142652340bfee61fc4c2c4976fdc581ed1b6d7226ef28f6f83ddd4684` |
+| `full_elim.py 7 --ix --disc --set c21=0 --tag fullg` | `d65280132786c85d265dc6238d8cb6fc908e447e040e92ad790cbd99bc75e02f` |
+| `full_scalar.py fullg7` | `725d45bc7e06a16a80b2c10d57fefa0ba67bfb964646293e14e795c4db608894` |
+| `full_elim.py 7 --set X1=0 --set c21=0 --tag exc0_` | `120c6007db90ec2ee12b02b3f7587f9bacb1d734d7501c836b8f34cc593d0d23` |
+| `full_elim.py 7 --set X1=1 --set c21=0 --tag exc1_` | `bc31149f30d2005c50990dd748fcee3900e5c708c6868157bfb827907ee857dd` |
+| `full_elim.py 7 --set X1=-1 --set c21=0 --tag exc-1_` | `a87ff8ae6d05297dfe2bf28d0063443f19e553a20090529f4ea5f63b8315b6d4` |
+
+## Real profiles at a complex place
+
+The order-three pivot gives the independent identity
+\[
+ 4\nu I_4=-ip-2dp+6di+p-d\nu^2X .
+\]
+It holds at every initial slope. If \(d\ne0\), real profiles force \(X\in\mathbb R\). If \(d=0,\ p\ne0\), equation (1) does the same on the generic chart. The exceptional slopes \(0,\pm1\) are already real. If \(d=p=0\) and \(X\) were nonreal, (1) would give \(i=0\), and the generic real-profile \(Q4_{h4}\) becomes \(18N^3\), where \(N=\nu^2X\ne0\). Thus **every surviving physical full-speed place has real \(X\)**. Real here refers to the Taylor coefficient \(X\) in \(x/J\). The place is still a point on the complex normalization. [Universal \(I_4\) identity](reality.py) · [Coefficient checks](reality.txt) · [Degenerate row](real_pole_system.py)
+
+For real \(X\), \(P_1\) is real by the pressure boundary equation. Riccati, \(Q_2\) and \(C_{32}\) determine the successive state jets over the reals once \(b=c=0\). Their remaining input profiles through cubic order are real, and their pivots are real after the fixed factor \(J\) is removed. The stored odd quartic and quintic strengths are purely imaginary. Every raw row in the five-power window has real coefficients in these stored variables and is jointly affine in them. Taking the real part therefore gives a necessary system with \(\tilde e_{13}=\tilde e_{31}=\tilde g_{05}=\tilde g_{41}=0\) in the chosen gauge. The affine assertion is checked term by term in all 76 nonzero raw coefficients. Thus this restriction applies also to orbits whose physical odd strengths are nonzero. [Verification](reality.py)

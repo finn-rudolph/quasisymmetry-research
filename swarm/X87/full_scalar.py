@@ -17,7 +17,7 @@ CTX=fmpq_mpoly_ctx.get(list(NAMES),Ordering.lex)
 G=dict(zip(NAMES,CTX.gens()))
 
 
-def normal(poly,old):
+def normal(poly,old,strip_discriminant=True):
     idx={s:i for i,s in enumerate(old)}
     nonzero={s for s,i in idx.items() if poly.degrees()[i]>0}
     expected={"ix","idisc","nu","ni","I2","d","X1","P1","b11","c03"}
@@ -49,20 +49,24 @@ def normal(poly,old):
             if rem:break
             p=quo
         return p
-    out=divide(divide(divide(out,G["X"]),G["v"]),disc)
+    out=divide(divide(out,G["X"]),G["v"])
+    if strip_discriminant:
+        out=divide(out,disc)
+    else:
+        assert hi==0
     num,den=0,1
     for q in out.coeffs():
         num,den=gcd(num,int(q.p)),lcm(den,int(q.q))
     return out/fmpq(num,den)
 
 
-def load_scalar(tag):
+def load_scalar(tag,strip_discriminant=True):
     data=json.loads((SCRATCH/(tag+".json")).read_text())
     old=data["names"]
     source=fmpq_mpoly_ctx.get(old,Ordering.lex)
     out={}
     for nm,expr in data["remaining"].items():
-        out[nm]=normal(fmpq_mpoly(expr,source),old)
+        out[nm]=normal(fmpq_mpoly(expr,source),old,strip_discriminant)
     return out
 
 
@@ -77,8 +81,9 @@ if __name__=="__main__":
     a=argparse.ArgumentParser()
     a.add_argument("tag")
     a.add_argument("--out",default="fullscalar")
+    a.add_argument("--keep-discriminant",action="store_true")
     o=a.parse_args()
-    polys=load_scalar(o.tag)
+    polys=load_scalar(o.tag,not o.keep_discriminant)
     for nm,p in polys.items():
         print(nm,len(p),list(p.degrees()),flush=True)
         if nm in ("Q4_h4","Q3_h5"):

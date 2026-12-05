@@ -1,0 +1,3 @@
+23 residual polynomials match under N -> -N through k^-4.
+The sole nonconstant guard is N!=0 in both systems.
+COMPLEX_EXCEPTIONAL_SLOPES_IDENTIFIED
