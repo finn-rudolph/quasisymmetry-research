@@ -55,7 +55,7 @@ request, S4 by hand, X72's write-up, P6's map.
   cores); then usage into LANES.md, commit, push, tell the user. Agent IDs: `swarm/.state/<ID>.agent` (M140).
 - **Memory shares** (9 GB in all): M139 2, X80 2, M140 3, X81 2. Repository `.venv` has cvxpy + Clarabel, SCS (4 Dec).
 - **Referee addenda running (4 Dec 19:2x, no brief writer, the user):** X78 C7/C8 read (cores 4-7, 2 GB), X76 a(p)
-  check (cores 8-11, 2 GB); after them: P3 (T) by the uniform programme is the candidate (needs the C7/C8 grade).
+  check DONE (e9c16f4: ACCEPTED, verdict 12; graph texts for [190c9e49], [cd3e43ce], [6628b8e7] in the addendum); after them: P3 (T) by the uniform programme is the candidate (needs the C7/C8 grade).
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
   31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
   afternotok (2 d); a slice takes about 23 h; worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
