@@ -1,0 +1,10 @@
+family ordinary clock A pivots ('W30', 'W31') det -261/(4096*c**3*d**2)
+first increments [(3*d + 8*hF*omG)/4, 3/16, 1]
+2 H30 -(13920*hF*lGG + 13920*hF*omG**2 + 13920*lFF + 14896*o + 2921)/3480
+3 H30 -(835200*beta*c*lGG*omG + 278400*beta*c*mGGG + 278400*beta*c*omG**3 - 556800*beta*d*lGG*omG - 185600*beta*d*mGGG - 185600*beta*d*omG**3 + 42050*beta*lGG + 42050*beta*omG**2 + 1614720*c*o**2 - 8111080*c*o + 5777875*c + 807360*d*o**2 - 2320098*d*o - 4290843*d - 1614720*hF*o**2*omG + 5070592*hF*o*omG + 5322602*hF*omG + 1614720*hFF*o*omG - 6458880*hFF*omG)/126150
+3 H40 (-19200*beta*c*lGG*omG - 6400*beta*c*mGGG - 6400*beta*c*omG**3 + 13440*beta*d*lGG*omG + 4480*beta*d*mGGG + 4480*beta*d*omG**3 - 98304*c*d*hF*lGG*omG - 32768*c*d*hF*mGGG - 32768*c*d*hF*omG**3 - 32768*c*d*lFF*omG - 65536*c*d*mFFG + 16384*c*d*o**2*omG + 5424*c*o - 25686*c + 2000*d*o - 9365*d)/(12288*c*d)
+3 DH40 -(-345600*beta*c**2*lGG*omG - 115200*beta*c**2*mGGG - 115200*beta*c**2*omG**3 - 3840*beta*c*d*lGG*omG - 1280*beta*c*d*mGGG - 1280*beta*c*d*omG**3 + 174720*beta*d**2*lGG*omG + 58240*beta*d**2*mGGG + 58240*beta*d**2*omG**3 + 97632*c**2*o - 462348*c**2 + 24272*c*d*o - 114518*c*d + 26000*d**2*o - 121745*d**2)/(196608*c**2*d**2)
+3 H41 -(-19200*beta*c*lGG*omG - 6400*beta*c*mGGG - 6400*beta*c*omG**3 - 13440*beta*d*lGG*omG - 4480*beta*d*mGGG - 4480*beta*d*omG**3 + 5424*c*o - 25686*c - 2000*d*o + 9365*d)/(10240*c*d)
+3 H42 (-19200*beta*c*lGG*omG - 6400*beta*c*mGGG - 6400*beta*c*omG**3 + 13440*beta*d*lGG*omG + 4480*beta*d*mGGG + 4480*beta*d*omG**3 + 5424*c*o - 25686*c + 2000*d*o - 9365*d)/(10240*c*d)
+3 DH30 -(55680*hF*lGG + 55680*hF*omG**2 + 55680*lFF + 27840*o**2 - 30808*o - 110933)/6960
+complete

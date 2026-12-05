@@ -1,0 +1,8 @@
+C3 terms 16 profile factors ['4 - omF']
+W11 terms 38 profile factors []
+H30 terms 116 profile factors ['-4*eta - 18*omF + 56', '20/3 - 2*omF', '388/3 - 32*omF', '4*omF - 158/3', '4*omF - 44/3']
+W30 terms 223 profile factors ['4*chi']
+W31 terms 233 profile factors []
+H41 terms 438 profile factors ['-112*omF - 510', '-12*eta - 52*omF + 307/2', '-128*omF - 138', '-128*omF - 56', '-16*omF - 81', '-16*omF - 96', '-24*eta - 92*omF + 261', '-24*omF - 218', '-32*omF - 568', '-48*omF - 454', '-64*omF - 80', '108 - 56*omF', '112*omF + 510', '12*eta + 52*omF - 307/2', '12*omF - 147', '128*omF + 138', '128*omF + 56', '128*omF - 1568', '128*omF - 820', '14*omF - 94', '147 - 12*omF', '153 - 24*omF', '154 - 8*omF', '1568 - 128*omF', '16 - 16*omF', '16*omF + 81', '16*omF + 96', '16*omF - 16', '16*omF - 85', '2*omF - 29/2', '20 - 24*omF', '24*eta + 92*omF - 261', '24*omF + 218', '24*omF - 153', '24*omF - 20', '29 - 4*omF', '29/2 - 2*omF', '32*omF + 568', '32*omF - 676', '34 - 4*omF', '4*omF - 29', '4*omF - 34', '48*omF + 454', '56*omF - 108', '64*omF + 80', '676 - 32*omF', '68 - 8*omF', '8*omF - 154', '8*omF - 68', '820 - 128*omF', '85 - 16*omF', '94 - 14*omF']
+H42 terms 465 profile factors ['-24*omF - 872', '-4*chi + 2*omF - 31/4', '-6*eta - 25*omF + 303/4', '12*eta + 50*omF - 303/2', '12*omF + 210', '129/2 - 15*omF', '141 - 48*omF', '19 - 6*omF', '196 - 12*omF', '2 - 16*omF', '2*omF - 10', '20 - 4*omF', '24*omF - 157/2', '32 - 28*omF', '35 - 8*omF', '4*chi + 2*omF - 31/4', '4*omF - 20', '56 - 48*omF', '6*omF - 127/2', '6*omF - 177/2', '60*omF - 76', '65 - 16*omF', '80 - 12*omF', '87/2 - 16*omF', '96*omF - 1108', '96*omF - 632']
+complete

@@ -1,0 +1,10 @@
+affine constant A 0
+A covector denominators [(h + 1)*(r + 1)*(4*h*r + h + r), (h + 1)*(r + 1)*(4*h*r + h + r)]
+A at equal [28*(c - d)/3, 14*(c + d)/3]
+A normal excess after W30 at equal 0
+affine constant T 0
+T covector denominators [(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1), (h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)]
+T at equal [nan, nan]
+T normal excess after W30 at equal 0
+A-only remaining linear term of divided row 0
+complete
