@@ -1,0 +1,7 @@
+z pivot -192*id^2*V^3
+z 2 (-1/32, [(32*c*V*L*T - 36*c*A^2 - 2*ic*iV*P*F - 32*ic*P^2 + 2*ic*P*L - 3*iV*A*F - 48*P*A - 3*A*L, 1)])
+z 3 (1/1536, [(2304*c^2*A*L*T + 1728*c*d*iV*A^3 + 4352*c*d*A*L*T - 180*c*iV*A^2*L + 192*c*iV*L*F*T + 1536*c*P*L*T - 288*c*L^2*T - 6*ic^2*d*iV^3*P*F^2 - 96*ic^2*d*iV^2*P^2*F + 8*ic^2*d*iV^2*P*L*F + 32*ic^2*d*iV*P^2*L - 2*ic^2*d*iV*P*L^2 - 9*ic*d*iV^3*A*F^2 - 176*ic*d*iV^2*P*A*F + 6*ic*d*iV^2*A*L*F - 160*ic*d*iV*P*A*L + 3*ic*d*iV*A*L^2 + 6*ic*iV^2*P*L*F - 192*ic*iV*P*A*L*hF*omG - 6*ic*iV*P*L^2 + 36*d*iV^2*A^2*F + 256*d*iV*P*A^2 - 156*d*iV*A^2*L + 224*d*iV*L*F*T + 2048*d*P*L*T - 352*d*L^2*T + 9*iV^2*A*L*F - 96*iV*P*A*L - 96*iV*A^2*L*b*omG^2 - 96*iV*A^2*L*b*lGG - 192*iV*A^2*L*hF*omG + 9*iV*A*L^2 + 384*A*L*T*b*omG, 1)])
+H30 3 (-1/72, [(10496*c*V^2*A*L*T - 2592*c*V*A^3 + 32*ic^2*V*P^2*L - 2*ic^2*V*P*L^2 + 6*ic^2*iV*P*F^2 + 96*ic^2*P^2*F - 4*ic^2*P*L*F + 3072*ic*V*P^2*A - 448*ic*V*P*A*L + 15*ic*V*A*L^2 + 9*ic*iV*A*F^2 + 352*ic*P*A*F - 24*ic*A*L*F + 8192*V^2*P*L*T - 352*V^2*L^2*T + 3328*V*P*A^2 + 144*V*A^2*L*o - 660*V*A^2*L + 1136*V*L*F*T - 108*A^2*F + 96*A*L*F*kappa, 1)])
+H31 3 (-4, [(L, 1), (A^2*o - 4*A^2 + F*T, 1), (V, 1)])
+H32 3 (4, [(L, 1), (A^2*o - 4*A^2 + F*T, 1), (c^2 + d^2, 1)])
+complete
