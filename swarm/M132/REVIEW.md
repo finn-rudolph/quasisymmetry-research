@@ -1,4 +1,4 @@
-Last updated 2026-12-03 08:55 by the third referee of M132 (Claude Opus 5.5): addendum on the cluster results and the final result.md; before that 2026-12-02 15:25 by the second referee (addendum on verdict 2b) and 14:59 by the referee of M132
+Last updated 2026-12-05 09:45 by the referee of M132's twisted censuses (Claude Opus 5.5): addendum 4 on C53t and C61t; before that 2026-12-03 08:55 by the third referee (addendum on the cluster results and the final result.md); before that 2026-12-02 15:25 by the second referee (addendum on verdict 2b) and 14:59 by the referee of M132
 
 # M132 review: the stellarator-symmetric (R4) at all constants and all W (the finished parts)
 
@@ -648,3 +648,154 @@ cites as evidence is in git.
   RUNS. Expected: C53t exactly the two points above, C61t none. Any other survivor goes to level 5 first, with M136's
   `brief/l5w.py` or the second referee's engine.
 - Add an assert in `census_merge.py` that all slices of a directory carry the same twist flag.
+
+## Addendum 2026-12-05 09:45: the twisted censuses C53t and C61t (referee of M132's cluster results, Claude Opus 5.5, cores 8-11)
+
+Scope: C53t (p = 53, job 31463542, after the timed-out 31364221) and C61t (p = 61, jobs 31463544, 31467305, 31467306,
+31680990, 31680988, after the timed-out 31364224 and 31364226), checked together. As addendum 3 planned: its
+`survivors_indep.py` is rerun with these runs added, and M136's W filter is applied to every survivor. Read: the eleven
+logs, the JOBS rows (R15 23-25, 31-32, 105; R16 13-15, 23, 67-68, 71, 78, 84), `census.sh`, `census_slice.py` (the
+`--twist` branch), `census_merge.py`, M136 `brief/l5w.py`, `brief/test1_controls.py` and `result.md` ("Unfinished
+runs"). Everything ran through `swarm/sw run M132` under 1 GB. Scripts and outputs are in `review/addendum4/`:
+
+| script | what it checks | output | time |
+|---|---|---|---|
+| `survivors_indep.py` | addendum 3's script with C53t and C61t added; logs that have no merge block are skipped | `survivors_indep.txt` | 1 s |
+| `census_match_c53t.py` | the lane's `census_match.py` (P* from `exact_point.json`) with the C53t survivors and p = 61 added: a second route to the same match | `census_match_c53t.txt` | 1 s |
+| `w_filter_twisted.py` | M136's W filter in the twisted chart: a covariance test, Killing controls, and the survivors | `w_filter_twisted.txt` | 19 s |
+| `--prepare` reruns | the census input N_2..N_12 mod 53 and mod 61 regenerated; term counts compared with the logs; code diffs between the checkouts | `inputs_and_code.txt` | 2 x 2 min, 0.7 GB |
+
+### The cluster checks (input, code, read-out)
+
+- *Input* (`inputs_and_code.txt`). The census has no input file: the first start in each output directory builds
+  N_2..N_12 mod p from X64's `r4_exact.json` (jobs 31364221 and 31364224, both at 85c0d57). I regenerated it locally
+  at HEAD with the same command. All six term counts equal the logs at both primes (p = 53: 509, 1,894, 5,690, 15,005,
+  35,597, 77,262; p = 61: 510, 1,893, 5,722, 15,061, 35,694, 77,636, also the counts in the k = 1 run C61). The
+  build does not depend on the chart.
+- *Code.* The logged checkouts are 85c0d57, 81d854e, 31e4bd6, 39e89e4 and b4a417e. `census.sh`, `census_slice.py`,
+  `census_merge.py`, `hz.py` and `r4_exact.json` are byte-identical across all five: their last change, f637b4e,
+  comes before 85c0d57, and every checkout descends from 85c0d57. So the unlogged earlier starts of the restarted jobs
+  ran the same code. `qslib/` is unchanged up to the checkouts.
+  - Every logged start that wrote into `out/M132/C53t` or `out/M132/C61t` ran with TWIST=1.
+  - r32b and r96b ran in the pinned worktree but wrote to the same directory: r96b's merge counts the slices 0-31
+    and 64-95 that the jobs in `mhd` wrote.
+  - The gap in `census_merge.py` that addendum 3 noted (it does not assert one twist flag per directory) is therefore
+    harmless here.
+- *Read-out* (`survivors_indep.txt`). Only the complete merges are read: C53t_31463542 (64 of 64) and C61t_31680988
+  (128 of 128). Five logs end before a merge, and two hold partial merges (64 and 102 of 128). The partial merges grow
+  monotonically into the complete one (non-Killing survivors after N_12: 1,786, then 2,922, then 3,624).
+  - Controls are True with exactly (p-1)^2 p^2 Killing points: 7,595,536 at 53 and 13,395,600 at 61. Both merges print
+    TWISTED (nu = 2), and 2 is the least non-square mod 53 and mod 61.
+  - The first-failure histograms sum to the N_12 counts: C53t {14: 2,826, 16: 64, 18: 2, None: 2} = 2,894; C61t
+    {14: 3,566, 16: 58} = 3,624.
+  - **Survivors.** C53t: exactly (g, b, rho) = (9, 43, 1) and (44, 10, 1) at c = (33, 35, 2, 43, 4). These are the
+    points predicted from the first referee's char-0 basis, and they also match the lane's prediction written
+    before the run (NOTES 27, `result.md` item 9). C61t: none, as predicted (D is a non-residue mod 61).
+  - The lane's `census_match.py`, with these points added, also matches them to P* (sqrt D -> 25). So both conjugates
+    of P* are seen at 53: one in each chart.
+  - The script now reads 14 of the 14 (prime, chart) pairs. Totals: 440 random passes of N_14 (model 476.4) and 8 of
+    N_16 (model 12.6). The two new runs sit near the model (68 vs 54.6; 58 vs 59.4), so `result.md`'s "13% below the
+    model" shrinks to 8% over all runs.
+
+### Verdicts
+
+**16. The twisted censuses C53t and C61t.**
+- *Statement.* For p = 53 and 61 in the twisted chart (gam = sqrt(2) g, bet = sqrt(2) b): the non-Killing F_p-points
+  of V(30) with gam bet != 0 are exactly the reductions of P*. There are 2 at 53, the conjugate with gam^2 = 3, a
+  non-square, and none at 61.
+- *What follows, with verdict 12.* The census is complete in both charts at all seven primes 13, 17, 29, 37, 41, 53
+  and 61. The survivors are 2 + 2 at 13, 4 + 0 at 41 and 2 + 2 at 53, and none at 17, 29, 37 or 61. At 37, P*
+  reduces to bet = 0.
+- *Grade:* **CLAIM per prime**, as in verdict 12. Input, code and read-out check. Every survivor is a predicted
+  reduction of P*, by two derivations (the first referee's basis and the lane's `exact_point.json`), and the
+  predictions were written before the runs.
+- *Missing for more:* as in verdict 12, a census by an independent engine.
+
+**17. M136's W filter on the survivors** (`w_filter_twisted.txt`).
+- *Statement.* Both C53t survivors fail the level-5 W equation, which is inconsistent in (m_FFF, m_FGG) from order
+  n = 2 on: (rank, augmented rank) = (2, 3). This holds for L5_W12 alone (M136's prescription), for both mixed rows,
+  and with all four m. Both survivors satisfy L4_W11 = 0 and X^j Xi_4 = 0 for j <= 30. The twisted survivors of the
+  p = 13 census give the same profile.
+- *Why the twisted state is valid input for the filter:*
+  - (A) Covariance. At p = 1000033, 1000081, 17 and 41 (2 is a square there, 2 = s^2), the twisted state of
+    (g, b, rho, c) and the k = 1 state of (s g, s b, rho, c) give identical rank profiles and identical zero patterns,
+    and their Hurwitz values differ by a geometric factor. This was tested at 12 random points, 8 Killing points and
+    P*'s two reductions mod 41, for both signs of s.
+  - (B) Positive control. Killing points built in the twisted chart at p = 13, 53 and 61 (nu = 2) pass: (1, 1) at
+    every order, 12 of 12.
+- The brief writer's k = 1 test (`brief/test1_controls.py`) reran with identical output (timings aside).
+- *Grade:* **ACCEPTED (exact mod p).** It rests on X73's rows [c0286807] and `hz.py`, which are tested here by
+  controls, not re-derived. It is not decisive and adds nothing new about P*: P* already fails level 5 over C
+  ([828a3af9], the second referee's two engines). The filter shows that the failure survives reduction mod 53 in the
+  twisted chart as well.
+
+### Errors and overstatements (all minor)
+
+1. R15 JOBS row 105 (12-03 15:01) and the merged log label the C53t survivors "(gam, bet, rho)". In the twisted chart
+   `census_slice.py` stores (g, b) under the keys 'gam' and 'bet', with gam = sqrt(2) g. Correct: "(g, b, rho) =
+   (9, 43, 1), (44, 10, 1), with gam = sqrt(2) g, bet = sqrt(2) b". The graph text must say (g, b).
+2. R16 JOBS row 23 (31463544): its counts (1,786 non-Killing after N_12; {14: 1,748, 16: 38}) come from a merge of 64
+   of 128 slices: 0-31 from this job and 64-95 from 31364226. The row does not say that the merge is partial.
+3. `result.md` "Census statistics", "316 vs 362; 13% below": over all 14 runs it is now 440 vs 476.4. The miss
+   estimate in the census item, (1 - delta)^5 (1 - delta/2)^2, becomes (1 - delta)^7 with both charts at seven
+   primes (heuristic): about 0.001 for S_d-type orbits, 0.008 for quadratic ones, 0.06 for cyclic cubic ones, 0.21 for
+   cyclic quintic ones and 0.48 for cyclic ones of degree 10.
+
+### Relation to the graph
+
+- **(R4^hel) [85a384b9], census bullet.** Replace addendum 3's census text with the following proposed text:
+  > p = 13, 17, 29, 37, 41, 53, 61, both charts: the non-Killing F_p-points of V(30) with gam bet != 0 are exactly
+  > the reductions of P* (2 + 2 at 13, 4 + 0 at 41, 2 + 2 at 53 (k = 1 + twisted); none at 17, 29, 37, 61; at 37 P*
+  > reduces to bet = 0). CLAIM per prime.
+  - The C53t survivors are (g, b, rho) = (9, 43, 1), (44, 10, 1) at c = (33, 35, 2, 43, 4), with gam = sqrt(2) g:
+    P*'s conjugate with gam^2 = 3. C61t has none.
+  - Each matches a prediction from the first referee's char-0 basis and from the lane's `exact_point.json`, written
+    before the run.
+  - Controls: (p-1)^2 p^2 Killing points in every run.
+  - Totals over the 14 runs: 440 random passes of N_14 (model 476.4), 8 of N_16 (model 12.6).
+  - Requests: add M132/C53t, M132/C61t. Files: add `rounds/R15/cluster_out/M132_C53t/`,
+    `rounds/R16/cluster_out/M132_C61t/` and `swarm/M132/review/addendum4/survivors_indep.txt`. Verdict: REVIEW.md,
+    addendum 4, verdict 16.
+- **(R5) [4033d044], census corollary bullet.** Proposed changes:
+  - In "Covers", "p = 13, 17, 29, 37, 41 (both charts), 53, 61 (k = 1 chart)" becomes "p = 13, 17, 29, 37, 41, 53,
+    61, both charts".
+  - The parenthesis "the brief writer's test, unrefereed" becomes: "mod p the reductions at 13 and 53 (both charts)
+    and at 41 fail the level-5 W filter: the brief writer's test, rerun by the referee with identical output, and the
+    twisted ones in M132 REVIEW addendum 4, verdict 17, with a covariance check of the twisted state".
+  - "A level-5 census can only add primes or the twisted charts at 53 and 61" becomes "A level-5 census can only add
+    primes".
+  - Files: add `swarm/M132/review/addendum4/w_filter_twisted.txt`.
+- **No accepted fact changes.** Both results are as predicted.
+
+### What it answers
+
+- M132's census programme is complete. At seven primes and in both charts, the only non-Killing F_p-points of
+  V(30) with gam bet != 0 are reductions of P*, which fails level 5. By M136's corollary, the same holds for V5:
+  (R5_sigma) has no non-Killing F_p-point with gam bet != 0 at these primes, in either chart.
+- What the census cannot reach is unchanged: isolated orbits over number fields without a degree-1 prime above the
+  tested primes (now (1 - delta)^7 per orbit, heuristic), points with gam bet = 0 mod p, and the strata outside the
+  domain (Q = 0, W = 0, k gam bet = 0).
+- More primes cost p^7 per chart (C61t's logged starts alone took about 100 h on 32 cores). They would only shrink the
+  heuristic miss rates. Evidence against isolated points must now come from elimination with the level-5 conditions
+  (M136's strata, ST2 or the KC chart).
+
+### Important
+
+1. Both reruns check (input, code, read-out). The census is complete at all seven primes in both charts, and every
+   survivor is a reduction of P*. No accepted fact is shown wrong. The graph merge can widen 85a384b9 and 4033d044
+   with the texts above.
+2. The C53t survivors fail M136's level-5 W filter, as P*'s other reductions do. No candidate goes to level 5 or to a
+   lift.
+
+### Next steps
+
+- No further cluster work for M132. The cluster output directories `out/M132/C53t` and `out/M132/C61t` (slice JSONs)
+  and the worktree `mhd_m132c61` can go: the committed logs hold the merges.
+- Small fixes, if the census code is reused (M141's brief names `census_slice.py` and `census.sh` as its tools):
+  - `census_merge.py`: assert one twist flag per directory;
+  - name the twisted coordinates 'g' and 'b' in the survivor records.
+- Slice cost depends strongly on the node. A twisted slice of this census took about 23 h on node1418 (slice 37,
+  125 GB peak for the job). Each of the other 26 slices of 32-63 finished within 10 h on node2106, and each of 28
+  slices of 96-127 within 5.3 h on node3613 (30 GB peak). A preempted start loses the slices in progress, so 24 h
+  limits with preemption can lose a day per restart. For further censuses, 2-day limits or fewer slices per job are
+  better.

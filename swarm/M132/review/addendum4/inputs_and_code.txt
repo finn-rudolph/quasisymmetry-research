@@ -1,0 +1,42 @@
+M132 referee, addendum 4 (2026-12-05): input and code checks for C53t and C61t. Run at HEAD 77b6fa9, Python 3.12.14.
+
+1. Code. Checkouts in the job logs (each start logs its checkout; slices of one output directory can come from several):
+   C53t_31364221.txt: job 31364221, restart 0, checkout 85c0d57: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 53 64 0 63 ../out/M132/C53t
+   C53t_31463542.txt: job 31463542, restart 1, checkout 81d854e: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 53 64 0 63 ../out/M132/C53t
+   C61t_31364224.txt: job 31364224, restart 0, checkout 85c0d57: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 0 63 ../out/M132/C61t
+   C61t_31364226.txt: job 31364226, restart 0, checkout 85c0d57: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 64 127 ../out/M132/C61t
+   C61t_31463544.txt: job 31463544, restart 1, checkout 31e4bd6: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 0 31 ../out/M132/C61t
+   C61t_31467305.txt: job 31467305, restart 2, checkout 39e89e4: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 32 63 ../out/M132/C61t
+   C61t_31467306.txt: job 31467306, restart 3, checkout 39e89e4: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 96 127 ../out/M132/C61t
+   C61t_31680988.txt: job 31680988, restart 1, checkout b4a417e: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 32 63 ../out/M132/C61t
+   C61t_31680990.txt: job 31680990, restart 0, checkout b4a417e: FAST=1 CHUNK=128 TWIST=1 bash swarm/M132/cluster/census.sh 61 128 96 127 ../out/M132/C61t
+
+   git diff --stat 85c0d57 <c> -- swarm/M132/cluster/census.sh swarm/M132/lane/{census_slice,census_merge,hz}.py swarm/X64/lane/r4_exact.json qslib/
+   85c0d57..81d854e5: (no difference)
+   85c0d57..31e4bd62: (no difference)
+   85c0d57..39e89e4b: (no difference)
+   85c0d57..b4a417e7: (no difference)
+   85c0d57..HEAD:  3 files changed, 118 insertions(+)
+   (HEAD differs only in qslib/cluster/run_slices*.sh and qslib/README.md, which the census does not use.)
+   Earlier starts of the restarted jobs are not logged. The last change to any of these files is f637b4e, before
+   85c0d57; `git log 85c0d57..HEAD` over them is empty, and every logged checkout descends from 85c0d57. So every
+   start of every job, logged or not, ran the same census code.
+
+2. Input. No input file: census.sh --prepare builds N_2..N_12 mod p from swarm/X64/lane/r4_exact.json once per output
+   directory (C53t: job 31364221; C61t: job 31364224, both at 85c0d57; later starts found the cache). Regenerated here:
+   SW_TIMEOUT=3000 swarm/sw run M132 swarm/M132/lane/census_slice.py --p P --K 12 --prepare --cache <scratch>/polys_pP_K12.pkl
+   (about 2 min and 0.7 GB each). Term counts, local vs cluster log:
+   p = 53 local:   N_2: 509 N_4: 1894 N_6: 5690 N_8: 15005 N_10: 35597 N_12: 77262 
+   p = 53 cluster: N_2: 509 N_4: 1894 N_6: 5690 N_8: 15005 N_10: 35597 N_12: 77262  (C53t_31364221.txt) -> EQUAL
+   p = 61 local:   N_2: 510 N_4: 1893 N_6: 5722 N_8: 15061 N_10: 35694 N_12: 77636 
+   p = 61 cluster: N_2: 510 N_4: 1893 N_6: 5722 N_8: 15061 N_10: 35694 N_12: 77636  (C61t_31364224.txt) -> EQUAL
+   p = 61, k = 1 chart (C61_31364222.txt, same prepare): N_2: 510 N_4: 1893 N_6: 5722 N_8: 15061 N_10: 35694 N_12: 77636 
+   sha256 of the local caches (for a later comparison; the cluster's caches were not hashed):
+   78cc94fa5418266b89e4198f48099592e9874b0052b91642f766618faed5a4a3  polys_p53_K12.pkl
+   c4aba126fd4ee622654619b55dac55cf2326f94fd3b92fc0655c60c69f0434ab  polys_p61_K12.pkl
+
+3. Twist flag. Every start that wrote into ../out/M132/C53t or ../out/M132/C61t ran with TWIST=1 (the commands above);
+   both merges print TWISTED (nu = 2); 2 is the least non-square mod 53 and mod 61 (both = 5 mod 8).
+   r32b and r96b ran in the pinned worktree mhd_m132c61; their OUTDIR ../out/M132/C61t is the same directory as the
+   other jobs' (the worktree sits beside mhd), as their merges show: r96b's merge counts the 64 slices 0-31, 64-95
+   written by the jobs in mhd.
