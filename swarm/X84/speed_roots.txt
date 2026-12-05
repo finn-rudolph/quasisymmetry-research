@@ -1,0 +1,14 @@
+H41 root at 0 256/9 first -64*(108*y + 769)/243
+H42 root at 0 256/9 first -64*(108*y + 769)/243
+DW30 root at 0 256/9 first -64*(108*y + 769)/243
+DW31 root at 0 256/9 first -64*(108*y + 769)/243
+DH41 root at 0 256/9 first -64*(108*y + 769)/243
+DH42 root at 0 256/9 first -64*(108*y + 769)/243
+sum root at 0 256/9 first -64*(36*y + 163)/81
+difference from B H42 order 2 coeff -35840*y/729
+difference from B DW30 order 2 coeff -512*y/9
+difference from B DW31 order 2 coeff -15104*y/729
+difference from B DH41 order 2 coeff -22016*y/1215
+difference from B DH42 order 2 coeff -22016*y/1215
+difference from B sum order 1 coeff 17920/243
+complete

@@ -3,14 +3,16 @@ from stationary_chart import Chart,table
 from tie_balance import Ring,PROFILE,Q
 
 class Free(Chart):
-    def __init__(self,engine,order=2):
+    def __init__(self,engine,order=2,pure=False):
         self.engine=engine
+        self.pure=pure
         units=['c','d']
         names=['c','ic','d','id','U','V','L','n','z','A','T','omF']+PROFILE
         self.r=r=Ring(names,units,['n','z','A','T'],order)
         g=r.g;c,d,U,V,L,n,z,A,T=(g[k] for k in ('c','d','U','V','L','n','z','A','T'))
         self.profile={k:g[k] for k in ['omF',*PROFILE]}
         self.F=F=L*(U+V)-16*U*V+n
+        if pure:T=r.zero
         h=g['hF']+2*g['b']*T*(c-d)-g['b']**2*T**2;e=T*L
         self.field={}
         self.put('c',U);self.put('d',V);self.put('U',z);self.put('V',r.zero);self.put('z',r.zero)
@@ -28,6 +30,7 @@ class Free(Chart):
         jets=getattr(self,'jets',None) or self.make_jets()
         for h,l,a,fac,co in table(self.engine,key):
             if h<0:continue
+            if h and getattr(self,'pure',False):continue
             if h+a>r.order:continue
             t=co*g['T']**h*g['L']**l*g['A']**a
             for n,p in fac:

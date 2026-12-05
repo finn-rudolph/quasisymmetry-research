@@ -1,0 +1,8 @@
+H2 numerator terms 131 denominator terms 22
+H41 terms 452 vars ['c', 'd', 'r', 'h', 'omF', 'b', 'omG', 'lGG', 'mGGG']
+H42 terms 452 vars ['c', 'd', 'r', 'h', 'omF', 'b', 'omG', 'lGG', 'mGGG']
+DW30 terms 452 vars ['c', 'd', 'r', 'h', 'omF', 'b', 'omG', 'lGG', 'mGGG']
+DW31 terms 452 vars ['c', 'd', 'r', 'h', 'omF', 'b', 'omG', 'lGG', 'mGGG']
+DH41 terms 764 vars ['c', 'd', 'r', 'h', 'omF', 'b', 'omG', 'lGG', 'mGGG']
+DH42 terms 755 vars ['c', 'd', 'r', 'h', 'omF', 'b', 'omG', 'lGG', 'mGGG']
+complete

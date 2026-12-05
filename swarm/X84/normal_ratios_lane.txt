@@ -1,0 +1,13 @@
+W30 second factor divides
+W31 second factor divides
+H41 second factor divides
+H42 second factor divides
+H43 second factor divides
+H44 second factor divides
+DW30 second factor divides
+DW31 second factor divides
+DH41 second factor divides
+DH42 second factor divides
+DH43 second factor divides
+DH44 second factor divides
+complete
