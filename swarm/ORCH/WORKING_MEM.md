@@ -40,6 +40,11 @@ request, S4 by hand, X72's write-up, P6's map.
   corrected Relation wording (X86 REVIEW Relation 2 drops "X84 V6 and V7"; X86 REVIEW Next steps 3 overstates).
 - **X84/X86 late check RUNNING** (API referee, api:dfc4fa43..., from 16:21, cores 12-15, 2 GB, cap $40; log
   api_X84_X86.jsonl): X84 REVIEW_3 verdict 5, X86 REVIEW_1 verdicts 11, 12; dated addenda to both reviews.
+- **QUEUED (the user, 5 Dec 16:3x): late X78 referee on API credits** on the first free core block (cap $40; X78.cores
+  rewritten). Task: X78 REVIEW.md "Missing for ACCEPTED" of verdicts 1 and 4 (own recomputations: proj6_active
+  coefficients, proj6_one_certificate unit ideal, irregular_axial m = p expansion, irregular_weight tie table); also
+  whether (T)'s h_F != 0 tree uses X78's CLAIM results 5, 6 or only X84/X86's treatment. Dated addendum to X78
+  REVIEW.md.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
