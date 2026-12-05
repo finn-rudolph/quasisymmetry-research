@@ -2,3 +2,8 @@ C3 pivot on q^(2K) D^2 d: 8*c
 W11 pivot on q^(3K) D^3 c: 32*d
 o, (cV)^2 1657/352 -297/370688
 radial coefficient (-1/297, [(V, 1), (370688*c^2*V^2 + 297, 1)])
+TP no obstruction through 2
+TZ no obstruction through 2
+TX order 2 determined to 2 terms 1 factor (-764060/294849, [])
+TV order 2 determined to 2 terms 1 factor (-796821/8386816, [(ic, 1)])
+complete

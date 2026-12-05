@@ -1,0 +1,6 @@
+positions 2 3 rate-inertia pivot H30 H41
+H42 vars ['b', 'hF', 'lGG', 'omG'] terms 16
+H44 vars ['b', 'hF', 'lGG', 'omG'] terms 16
+DW31 vars ['b', 'hF', 'lGG', 'omG'] terms 16
+DH41 vars ['b', 'hF', 'lGG', 'omG'] terms 16
+DH42 vars ['b', 'hF', 'lGG', 'omG'] terms 16

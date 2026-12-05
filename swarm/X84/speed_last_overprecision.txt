@@ -1,0 +1,4 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+o, (cV)^2 1657/352 -297/370688
+radial coefficient (-1/297, [(V, 1), (370688*c^2*V^2 + 297, 1)])

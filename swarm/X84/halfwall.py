@@ -6,6 +6,7 @@ are eliminated coefficient by coefficient; all coefficients are rational functio
 from critical_jets import Rat
 from affine_vanish import Free
 from flint import fmpq, fmpq_mpoly_ctx
+from math import comb
 
 def run(engine,model):
     ch=Free(engine,3,pure=(model=='pure'));r=ch.r
@@ -45,10 +46,15 @@ def run(engine,model):
             sets.setdefault((i,j,a,t),{})[tuple(ee)]=v
         tab={}
         for (i,j,a,t),pol in sets.items():
-            key=(i,j,a+2*t)
             term=convert(r.K.from_dict(pol))
-            if t:term=term*tau
-            tab[key]=tab.get(key,Z)+term
+            if t:term=term*(tau**t)
+            # At fixed U,V on the W graph the exact F is F0+n. Substituting
+            # T=(4-o)A^2/(F0+n) also supplies the n*A^2 term of its Taylor series.
+            lim=3-i-j-a-2*t if t and model=='full' else 0
+            for b0 in range(lim+1):
+                key=(i+b0,j,a+2*t)
+                corr=term if not b0 else term*Rat(one*((-1)**b0)*comb(t+b0-1,b0),F0**b0)
+                tab[key]=tab.get(key,Z)+corr
         cs[k]=tab
     n,z=(1,0,0),(0,1,0)
     get=lambda k,mon:cs[k].get(mon,Z)

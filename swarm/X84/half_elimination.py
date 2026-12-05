@@ -27,8 +27,11 @@ def prepare(engine):
     for k,y in forms.items():
         if not y.n:continue
         orig=s.sympify(str(y.n).replace('^','**'),locals=loc)
+        if k in ('H31','H32','H33'):
+            print('separate lower row',k,'terms',len(y.n),flush=True)
+            continue
         simp=s.expand(orig.subs({b:1,g:0,ll:0,mm:chi}))
-        assert not s.expand(orig-simp.subs(chi,b*(g**3+3*g*ll+mm)))
+        assert not s.expand(orig-simp.subs(chi,b*(g**3+3*g*ll+mm))),k
         pol=s.Poly(simp,c,d)
         assert len({sum(k) for k,_ in pol.terms()})==1
         vals=[strip(y) for y in pol.coeffs()]

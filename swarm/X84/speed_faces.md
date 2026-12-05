@@ -63,3 +63,16 @@ Put \(k=cK_0/(4-o)\) when \(o\ne4\), and interpret \(k(o-4)=-cK_0\) also at \(o=
 Here \(H\) has its angular normalization \(c^2H_{30}/(V L^3)\). On the pure affine curve the exact \(T\) coefficient of the regular radial row at speed one is \(-(1+r)^4/(16r(r^2+4r+1))\). Dividing by \(V_*^2\) gives the entry \(-16r+O(r^2)\). At \(o=4\) the omitted raw term contributes exactly \(-4cK_0 x^3j^2/3\) to \(H\); the same displayed rows result. [Angular coefficient calculations](speed_columns.txt), [radial coefficient before scaling](critical_graph_review.txt).
 
 The nonzero first column forces \(v(r)\ge v(j)\). Its determinant then requires \(105472k(o-4)-110880o+521955=0\) in residue, so \(K_0=0\) by transcendence of \(c\) and \(o=1657/352\). Both second-column entries are then nonzero. Equality of valuations forces \(p=3/2,m=1/2\). Since \(r/j\to 1/(16c^2V^2)\) at this valuation, the only possible squared residue is \((cV)^2=-297/370688\). These are necessary conditions over the complex constants.
+
+At the remaining point let \(t=q^2, E=q^3D, X=q x\). Use the referee's actual field with every other profile coefficient free. First \(W_{31}\) determines \(z\) with a unit pivot, and \(W_{30}\) determines \(P\) with pivot of order three on the affine root \(P=q/16+\cdots\). Next \(H_{41}\) determines \(X\) with pivot order six at \(X=(256/9)cV\). On this graph
+\[
+ [q^5]H_{30}=-V(370688c^2V^2+297)/297.
+\]
+The pivot in \(V\) has order five on each of its two simple unit roots. Adjoin a scalar \(\sigma\) with \(\sigma^2=-297/370688\) and solve the graph through \(q^2\) at \(V=\sigma/c\). The two signs are retained in the quotient ring. The row precisions used are eight for \(W_{30},W_{31},H_{41}\) and seven for \(H_{30}\); the orders after dividing by the respective pivots determine both unit normals through degree two. All lower coefficients of the field consistency tests vanish, and
+\[
+ [q^2](E X_{\rm graph}-(E X)_{\rm field})=-764060/294849,\qquad
+ [q^2](E V_{\rm graph}-(E V)_{\rm field})=-796821/(8386816c).
+\]
+Either contradicts tangency. These coefficients have no remaining profile or square-root dependence. This closes the last stationary conic for \(1<p<2\). [Actual-field computation](speed_last.py), [full-profile transcript](speed_last_general.txt).
+
+The same full-profile point and both scalar-root signs give identical \(q^2\) defects on the reflected referee rows and on the separate lane rows. [Reflected orientation](speed_last_reflected.txt), [lane raw rows](speed_last_lane.txt).
