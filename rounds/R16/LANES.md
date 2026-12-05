@@ -23,6 +23,8 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec):
   one referee on API credits, 5 Dec 17:21-18:12, cores 0-7, 3 GB (68 turns, 50 min, $14.28): X84 REVIEW_3 Addendum 4,
   X75 and X73 REVIEW addenda; all three ACCEPTED. With today's checks every item under (T) at h_F != 0 is ACCEPTED on
   the reviews' grades (surfaces and threefolds); the graph needs one merge of all of them.
+- Theorem 1 chain audit (not a lane; the user): does M24's Theorem 1 [c288533e] hold without (AX) given (T) at h_F != 0,
+  and what is missing; Opus on API credits, 5 Dec 18:4x, cores 12-15, 2 GB, cap $40; `rounds/R16/theorem_1_audit/`.
 - The R16 strategy agent (not a lane; Fable xhigh, cores 8-11) is writing `rounds/R16/STRATEGY.md`.
 
 ## Next lanes
