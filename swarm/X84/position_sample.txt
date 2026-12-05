@@ -1,4 +1,6 @@
 face term counts [('H30', 43), ('W30', 85), ('W31', 62), ('H40', 154), ('H41', 156), ('H42', 151), ('H43', 156), ('H44', 115)]
-{'dimension': '-1', 'size': '1'}
-BASIS 1
+{'dimension': '0', 'size': '3'}
+BASIS 18*v-z-20
+BASIS 9*u-z-20
+BASIS z^2-104*z+760
 complete

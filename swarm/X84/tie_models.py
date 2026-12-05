@@ -25,6 +25,8 @@ def main():
         off=min(2*i+a for i,a,j in ps if a+j==slope)
         assert all(2*i+a-2*(a+j)>=off-2*slope for i,a,j in ps)
         f=sum((p for (i,a,j),p in ps.items() if (2*i+a,a+j)==(off,slope)),R.constant(0))
-        print(k,[evalmodel(str(f),shape) for shape in ('quadratic','reflected','affine')],flush=True)
+        values=[evalmodel(str(f),shape) for shape in ('quadratic','reflected','affine')]
+        assert values==[0,0,0],(k,values)
+        print(k,values,flush=True)
     print('complete')
 if __name__=='__main__':main()
