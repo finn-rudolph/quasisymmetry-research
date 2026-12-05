@@ -25,8 +25,9 @@ request, S4 by hand, X72's write-up, P6's map.
 
 ## Now (5 Dec 10:0x)
 
-- **X87 ENDED** 5 Dec 11:08 by itself (57 min): level-6 orbit rank 7 on real varying-curvature orbits; pole table
-  partial. Referee RUNNING (Opus, cores 8-11, 4 GB).
+- **X87 ENDED and refereed** (11:4x): level-6 matrix, orbit ranks 7, recovery ACCEPTED; zeros in outline; poles
+  CLAIM. Graph texts in REVIEW. Proposed to the user: continue X87 (3 h left) on the pole table at levels 5-6
+  (REVIEW Next lanes 1; rename result.md, REVIEW.md to `_1` first). Cores 8-11 free.
 - **X86 ENDED** 5 Dec 10:20 by itself (113 min): all listed loci excluded (internal CLAIMs); open: K0 = 0 on the
   singular finite-forcing charts. Referee RUNNING (Opus, cores 0-7, 3 GB). Then: a continuation on K0 (2 h left;
   rename result.md, REVIEW.md to `_1` first) if the referee agrees; ask the user.
@@ -38,7 +39,7 @@ request, S4 by hand, X72's write-up, P6's map.
   merged_other.json in `rounds/R16/cluster_out/M141_C19/`), k1_2_3 31689878 running. When all end: one late referee
   for C17b and C19 (p-curvature test first: `swarm/M141/review/pcurv.py`; successor steps in result.md), then remove
   worktree mhd_m141b after copying its untracked files.
-- **Cores now:** 0-7 X86's referee; 8-11 X87's referee; 12-15 X81 (paused); 16-19 mine. Memory: X86 3, X87 4, X81 2.
+- **Cores now:** 0-7 X86's referee; 8-11 free; 12-15 X81 (paused); 16-19 mine. Memory: X86 3, X87 4, X81 2.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addendum), X85, X86 when refereed; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
