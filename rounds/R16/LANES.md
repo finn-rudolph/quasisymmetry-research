@@ -21,8 +21,6 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec):
 Lane candidates: proposals from referees, lanes or other agents, at most 10, each removed when launched or dropped
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
-- (R5_sigma) stratum 1 at the top rung, with level-6 rows as extra equations (level 5 made rung 2 far cheaper than
-  level 4); repository, Opus, cluster [`swarm/M136/REVIEW.md`, Next steps 2]
 - M136's follow-ups: (a) exact certificates over Q for strata 3 and 4 of (R5_sigma) (a Q(i) generator, or a hand
   proof for S4); (b) the same stratification for non-symmetric (R5); repository, Opus [`swarm/M136/REVIEW.md`, 3, 5]
 - Upgrade X80's CLAIM results for (N) (curvature with P(kappa, kappa') = 0; constant or algebraic torsion) by a second engine from the exported E, J, K (about 3 h); and X80's exact-fibre method to make X78's dominance sampling for (T) deterministic [`swarm/X80/REVIEW.md`, candidates 2-3]
@@ -30,12 +28,8 @@ Lane candidates: proposals from referees, lanes or other agents, at most 10, eac
 - (R5): locate the exceptional constants, e.g. a symbolic line of profiles on the cluster; with an r = 2 dominance
   bound at a 31-bit prime and a quantified test at omega_G = l_FG = 0 [`swarm/X78/REVIEW.md`, Addendum 2026-12-03]
 - X72's Section 12 write-up to ACCEPTED; aspect-ratio uniformity [`swarm/X72/REVIEW.md`]
-- Small tooling lane: the certificate pipeline's hazards, now that CERT21F is done; Opus [`swarm/M135/REVIEW.md`,
-  Next steps 2, items 1-3]
 - Referee-style checks, no lane: a(p) in Theorem A_p against identity (5) [`swarm/X76/REVIEW.md`]; a line-by-line
   read of the valuation arguments behind X78's C7, C8 (about 1 h) [`swarm/X78/REVIEW.md`, Addendum 2026-12-03]
-- Held: theory of the cokernel at infinity (assessment D5)
-
 ## Lanes
 
 Next free IDs: M142 (Claude), X83 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
