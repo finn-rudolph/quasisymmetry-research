@@ -1042,3 +1042,331 @@ set.
 
 The two tower runs on the coordinate section were killed at the 2 GB cap and not repeated. They are not needed: the
 level-five runs on that section are unit.
+
+## Addendum 2026-12-04: reading of the valuation arguments behind C7 and C8
+
+Referee of the reading task (addendum 2026-12-03, Next steps 4), the precondition of P3 in `rounds/R16/STRATEGY.md`.
+
+- **Read line by line:**
+  - for C7: `critical_continuation.md`, `critical_axis_first.md`, `critical_axis_obstruction.md`, `critical_faces.md`
+    (all of it except the weight bookkeeping of lines 16-25, which the continuation referee's own engine reproduces
+    layer by layer, `compare_lane.txt`), and in `critical_psi.md` the lift and the division;
+  - for C8: `stationary_wall.md`, `wall_exceptional.md`, `wall_irr_second.md`, and the parts they cite:
+    `bounded_speed_divisor.md` lines 93-107 (the Taylor homomorphism) and `logarithmic_unbounded.md` lines 76-88
+    (the wall faces).
+- **Checked against the text:** `critical_affine.txt`, `critical_axial.txt`, `critical_second.txt`,
+  `critical_curve_certificate.txt`, `wall_order_one.txt`, and the continuation referee's own-engine logs in
+  `review/cont/critical/` and `review/cont/wall/`.
+- **Two new own-engine runs** (that referee's engines, raw rows only) for the two steps that had none. Cores 4-7, at
+  most 2 GB. Scripts and logs in `review/read/`. Nothing committed; the graph is unchanged.
+
+**Summary.**
+
+- **Neither valuation argument has a gap or an error.**
+  - Every division is by the actual element t (or T), and it comes after a polynomial identity in the actual
+    bounded coordinates.
+  - No step expands around residues or assumes integer orders. That makes both arguments independent of ramification
+    and of fractional displacement orders.
+- **The two steps without an own-engine check now have one.**
+  - The reflected stationary branch U = Z = 0 of the critical classification (the lane says "by reflection")
+    gives the mirror image: x = 32cV - 10c - 4d at first order, and h_F = 1818c^2/25 at second order. That is
+    impossible, since c is transcendental over C.
+  - The stationary wall at a free amplitude: the first transverse layer is the unit ideal over Q(A). Its elimination
+    ideal in Q[A] is (A^2 - 2) times the lane's quintic in B = A^2. So the exceptional amplitudes are exactly the
+    lane's, and each of them was checked before.
+- **Grades.**
+  - C7: ACCEPTED.
+  - C8: ACCEPTED, as the statement on the square-root wall.
+  - Its consequence for all logarithmically regular polar primes at h_F != 0 still rests on verdict 5 (CLAIM), which
+    puts the prime on the wall.
+  - Verdict 6 of the first review (the bounded-centre classification at p = 1) is a part of C7 and goes up with it.
+
+### C7: the reading
+
+The setting:
+
+- S is a threefold of [29f45d4d] that is generically finite over the positions (t, c, d).
+- v is a prime over the generic point of t = 0, normalized v(t) = 1, so the residues of c, d are algebraically
+  independent over C.
+- x is in O, and p = 1: U = Ec and V = Ed lie in O, and not both lie in m.
+
+The steps:
+
+1. **E = tD preserves O and m** (`critical_faces.md` line 3). The one-line reason is correct. In full:
+   - Et/t = 2t(c + d - x) lies in tO.
+   - After an étale extension, t = π^e exactly, so Eπ/π = Et/(et) lies in tO.
+   - O is unramified over C(c, d)[π]_(π), and E maps that ring into O. A derivation of an unramified base into O
+     extends uniquely, so E(O) ⊂ O and E(πO) ⊂ πO.
+
+   This step uses that S is generically finite over the positions; on a larger S, p = 1 alone would not give it. Then
+   Z = EU is bounded, and x' = 0 because Ex = tDx lies in tO.
+2. **Taylor polynomials in t** (lines 29-33).
+   - C3 and the trace are solved for EV and EZ with unit pivots. Every row becomes a polynomial in t, c, d, x, U, V,
+     Z, 1/c, 1/d.
+   - Every truncation holds modulo t^n O, the ideal of the actual element t, not modulo a power of m. This makes the
+     whole argument independent of the ramification (line 35 says so explicitly).
+3. **The normal-minor lemma** (lines 35, 45, 64-68).
+   - The statement: suppose the rows vanish on a leading component, and a 2x2 minor of their differentials in the
+     normals is a unit. Then the normals lie in tO. On the double component the same holds for L and n^2.
+   - The proof is correct. If the least valuation μ were below v(t), every other term would have valuation above μ:
+     tC, the quadratic terms in the normals, t times a normal and t^2, and on the double component L^2, Ln and n^3.
+     That contradicts the unit minor.
+   - v(n) = 1/2 is allowed. After division by t the remainder lies in m, so the 3x3 determinants of (A, B, C) vanish
+     in residue.
+4. **The stationary branch V = 0, 8dZ = U** (lines 35-43). Correct.
+   - U - r_0 lies in tO, and the second-order unknowns are actual elements of O.
+   - "x is algebraic over C(d)" uses that the residue field has transcendence degree 2, and it is not needed. c' != 0
+     and d' = x' = 0 already make c transcendental over C(d, x): in characteristic 0, an element algebraic over the
+     constants of a derivation is a constant.
+   - I checked the two identities of `critical_second.txt` by hand. The profile group x^2 omega_F + 2x h_F omega_G
+     + h_FF enters H40, H41 and H42 in the ratio -12 : 1 : -2. Then:
+     - H42 + 2 H41 = 128 (45d^2 + 6dx + x^2 - h_F/2);
+     - (H40 + 12 H41) - 5 (H42 + 2 H41) = -256 d (18d + 5x).
+5. **The reflected branch U = Z = 0** (line 43): this review's run, see the summary
+   (`review/read/own_reflected_branch.txt`, 34 s).
+   - The minor gcd is V^2 (8cV - c - d)^2.
+   - The second-order pivot is (6c + x)^2 (10c + 4d + x)^3 times a Laurent monomial.
+   - Taking d-coefficients and eliminating x gives c (25 h_F - 1818 c^2). That is the mirror image of
+     `own_branches.txt`.
+6. **The affine branch** (line 45).
+   - The normal minors and the first-order 3x3 determinant contain neither x nor the profiles. The determinant is
+     (r - 1)^2 (r + 1)^6 / (2^20 c^3 d^2 r^4).
+   - So the gcd (r - 1)^2 (r + 1)^2 over Q(c, d) leaves no exceptional residue point: r is algebraic over C(c, d),
+     and coprime polynomials over Q(c, d) have no common root in its algebraic closure.
+   - r = -1 gives U = V = 0, which p = 1 excludes. r = 1 is the diagonal of the g-family.
+7. **The g-family off its crossings** (`critical_continuation.md` lines 12-20). Correct.
+   - The minor (c + d)(c - d + g)(c + g)^2(d - g)^2 is a unit exactly off g = d - c, -c, d.
+   - J, g and x are residue constants, and c is transcendental over the constant field k_0.
+   - d = g(c + g)/((1 - J)c + g) lies in k_0(c). The denominator is nonzero because c is not in k_0.
+   - The two determinants vanish identically in an indeterminate c. Their coefficients are polynomials in d, and
+     d -> d_∞ = g/(1 - J) as c -> ∞. So the value at c = ∞ is the leading coefficient at d_∞, which forces J = 0.
+   - At g = 0, d tends to -1/K != 0, with K = 1/c - 1/d.
+8. **The diagonal** (lines 22-33). Correct.
+   - Take a polynomial syzygy s over Q(r) of the eleven leading rows. Then Σ s_i c^(-w_i) R_i = t Σ s_i c^(-w_i) q_i
+     + O(t^2) is an identity in O, so the pairing lies in tO.
+   - The coefficients of s are units because r is transcendental over C. The pairing is -c^2/6 != 0.
+   - The level-six Ψ equation (lines 35-39) is a second, independent exclusion; C7 does not need it.
+9. **The axial crossings** (`critical_axis_first.md`, `critical_axis_obstruction.md`). Correct.
+   - The first division is the same; it gives x = -6d at g = d and x = -6c at g = -c.
+   - The second division. From Pv = 0 and Q_j v = P B_j:
+
+     τ^(-1) (τ^(-1) R v - R Σ a_j B_j) = H v - (Σ a_j Q_j)(Σ a_j B_j) + O(τ).
+
+     Every term is a polynomial in actual bounded elements (X = x/c, r, U, V, z, 1/c).
+   - c and r are algebraically independent over C, so each power of c gives an equation. r is transcendental, so
+     each power of r gives one.
+   - 384Y + 728 omega_F - 1473 - 4(96Y + 168 omega_F - 313) - 7(8 omega_F - 37) = 38.
+
+**The case split is complete.** The four branches meet as follows:
+
+- branch 1 with branch 4 at g = d;
+- branch 2 with branch 4 at g = -c;
+- branch 3 with branch 4 at r = 1, the diagonal;
+- every other intersection has U = V = 0.
+
+**C7, grade ACCEPTED.**
+
+- **Statement.** Let S be a threefold of [29f45d4d] that is generically finite over the positions (t, c, d). At a
+  prime of S over the generic point of t = 0, x bounded and max(-v(Dc), -v(Dd)) = v(t) cannot hold together.
+- **Scope.** Every fixed complex profile, exceptional values included, on the guarded chart, at every ramification
+  index.
+  - Every final contradiction is either free of the constants (-c^2/6, 38, d_∞ = g) or forces a transcendental to be
+    constant (h_F = 1818 d^2/25).
+- **Not covered:**
+  - x unbounded at p = 1: m = p = 1, and 0 < -v(x) < 1;
+  - p > 1;
+  - primes whose position residues are dependent: surfaces, and non-generic primes.
+- **Evidence:**
+  - this reading;
+  - every decisive computation in the continuation referee's own engine (addendum 2026-12-03, C7), and the
+    reflected branch above;
+  - all lane commands rerun identical.
+
+### C8: the reading
+
+1. **The setting** (`stationary_wall.md` lines 1-3). D preserves O and m, h_F != 0, x and l are bounded, and
+   T = k^(-1/2) lies in m. Z = Tz is a unit: this is the conclusion of `logarithmic_unbounded.md` (verdict 5, CLAIM),
+   used here as a hypothesis. The residue X of x is constant.
+   - X^2 = h_F, because Dx = h_F - x^2 + βTZ and βTZ lies in m.
+   - D_0 B = B(2P - L), from D(T^2 z^2) = T^2 z^2 (2 Dz/z - l). P is bounded because Dz/z = DZ/Z + l/2.
+2. **D_0 B = 0** (lines 5-9). Correct, in any residue dimension.
+   - If D_0 B != 0, B is transcendental over C. The residue point satisfies A, C_1, ΔA and ΔC_1, which are
+     polynomials over Q in B, L, P. These pass to Q(B), which embeds in the residue field.
+   - The profiles enter only the constant term of C. So C_1 = num(ΔC), F and Q are free of them (`own_face.txt`), and
+     the computation is uniform in the profiles.
+3. **Constant amplitude** (lines 11-17). Correct.
+   - The constants of a derivation are algebraically closed in the residue field. So "L is algebraic over the
+     residue constants" gives D_0 L = 0 even when B is not in C.
+   - I compared the rows at B = 1 and at B = 4 with `own_face.txt`.
+4. **The Taylor flow** (lines 21-33; `wall_exceptional.md` lines 12-24; `bounded_speed_divisor.md` lines 93-107).
+   Correct.
+   - Θ = -2D/l preserves O and m, since L is 2 or 4/3, and ΘT = T. After adjoining U^(1/m) (étale) and a root, T = p^m
+     with Θp = p/m.
+   - The Taylor map is an injective ring homomorphism into K[[v]][[p]]. It turns Θ into d/dv and sends T to p^m e^v.
+     The coefficient field need not commute with Θ, and the argument does not use that it does.
+   - The p^0 coefficient of the image of f is Σ v^j Θ_0^j(f-bar)/j!. So the p^0 trajectory is exactly (1, L, Z-bar),
+     since X, L and Z-bar are Θ_0-constants (∂Z/Z = P - L/2 = 0).
+   - At each p-order: the linearization has constant coefficients. The slope is triangular, with exponent 4/L. For
+     (l, Z), adjugates and a Bézout combination give the gcd of the six minors as a scalar operator.
+   - All homogeneous exponents have positive real part, and no positive multiple of a noninteger one is an integer.
+     So q^1 arises only from T, at p^m, and it is constant in v (no root at 1).
+   - At B != 1, 4 at most one noninteger rate occurs. The two quadratic families have nonreal amplitudes
+     (B^2 = -1/3) and real ones (B^2 - 6B + 2 = 0), respectively. This agrees with `own_spectrum.txt`.
+5. **The first layer.**
+   - B = 1, 4: the H40 residuals are nonzero (own: `own_layers_exc.txt`).
+   - Free amplitude, L = 2. The lane divides only by constants and by A^2 - 2 and 9A^4 - 40A^2 - 32
+     (`wall_order_one.txt`). The remaining rows reduce to the quintic.
+   - Own checks:
+     - over Q(A) the first layer is the unit ideal (this review, `review/read/own_wall_generic_field.txt`, 16 s);
+     - on 9B^2 - 40B - 32 it is the unit ideal;
+     - on B = 2 and on the quintic it has a seven-dimensional solution set (`own_layers_strata*.txt`).
+   - The elimination ideal in Q[A], with A(A^2 - 1)(A^2 - 4) and β inverted, is generated by
+     (A^2 - 2)(80A^10 + 217A^8 - 3096A^6 - 16976A^4 + 66560A^2 + 1536) (this review,
+     `review/read/own_wall_generic_elim.txt`, 5 min). That is exactly the lane's exceptional set, found independently
+     of its pivots.
+6. **The second layer** (`stationary_wall.md` lines 55-66, `wall_irr_second.md`). Correct.
+   - B = 2 and the quintic avoid 1, 4, 4/5, B^2 = -1/3 and B^2 - 6B + 2 = 0; the quintic is irreducible of degree 5.
+     So the only homogeneous exponent is the slope's 2.
+   - q^1 occurs only at p^m, and there it is constant. So q^2 forcing occurs only at p^(2m), and one integration gives
+     log degree at most 1. At every other p-order the q^2 coefficient is homogeneous and constant.
+   - Dividing the q^j coefficients by p^(jm) gives T-jet coefficients over K((p)), with v = log T up to a constant.
+   - The certificate leaves all these coefficients free. It is the unit ideal on both strata (own:
+     `own_layers_second_*.txt`).
+   - The other route (the rate-2 log rank and X75's `alt1`, lines 41-51) is not needed. I did not read X75's `alt1`.
+
+**C8, grade ACCEPTED (the wall statement).**
+
+- **Statement.** Take a prime over k = ∞ of a fixed-profile level-five invariant variety with h_F != 0, where:
+  - D preserves the valuation ring and its maximal ideal;
+  - x and Dk/k are bounded;
+  - k^(-1/2) z is a unit.
+
+  Then the residue of x is not constant.
+- **Scope.** Every profile, residue dimension and ramification index.
+  - The stationary-wall node splits by the profile combination h_FF + omega_F + 2 omega_G = 9 - 9B/4 into finitely
+    many amplitudes: B = 1, 4, the roots of 9B^2 - 40B - 32, B = 2, and the quintic.
+  - Each is closed by transverse order 2.
+- **Evidence:**
+  - this reading;
+  - the continuation referee's own Frenet face and Taylor engine (addendum 2026-12-03, C8), and the two
+    free-amplitude runs above;
+  - all lane commands rerun identical.
+- **The consequence stays CLAIM.** "No logarithmically regular polar prime at h_F != 0 has a stationary centre" needs
+  verdict 5 (CLAIM) to put the prime on the wall.
+
+### Errors and overstatements
+
+No error. Two remarks on the text:
+
+- **`critical_faces.md` line 39.** "x is algebraic over C(d)" holds for a threefold but is not needed; see C7, step 4.
+  As written the step needs residue transcendence degree 2, and without it the argument works in any residue
+  dimension.
+- **`stationary_wall.md` lines 41-51.** That route needs the rate-2 log rank and X75's `alt1`. The direct second-order
+  certificate (lines 55-66) makes it redundant, and only the latter has an own-engine check.
+
+### Relation to the graph
+
+Updates to [29f45d4d] (bullets in the entry):
+
+- **The bullet "No bounded-centre critical prime at p = 1"** becomes: grade ACCEPTED.
+  - Statement and scope as in C7 above.
+  - Evidence: X78 REVIEW, addendum 2026-12-04 (the reading, and the reflected branch in
+    `swarm/X78/review/read/own_reflected_branch.txt`); addendum 2026-12-03, C7 (own engine
+    `swarm/X78/review/cont/critical/`).
+  - Drop "Missing for accepted in outline".
+  - It supersedes the first review's verdict 6.
+- **The bullet "No logarithmically regular polar prime with stationary centre at h_F != 0"** becomes "The stationary
+  square-root wall": grade ACCEPTED.
+  - Statement as in C8 above.
+  - Evidence: X78 REVIEW, addendum 2026-12-04 (the reading, and `swarm/X78/review/read/own_wall_generic_field.txt`,
+    `own_wall_generic_elim.txt`);
+    addendum 2026-12-03, C8 (`swarm/X78/review/cont/wall/`).
+  - Clause (c) of the entry, "the residue of x is not constant" at every logarithmically regular polar prime with
+    h_F != 0, stays CLAIM through verdict 5.
+- **No graph fact is contradicted.**
+
+### Open questions
+
+1. **C7 without independent position residues.** The C7 proof uses four things:
+   - E = tD preserves O and m;
+   - the residues of c, d are algebraically independent;
+   - x is bounded;
+   - Ec or Ed is a unit.
+
+   On a surface, or at a non-generic prime, the second fails and the first may fail. The normal-minor lemma and the
+   divided syzygies do not need independence. The level curve at infinity and the extraction of c-powers do. Which
+   exclusions survive one algebraic relation between c and d?
+2. **The varying-centre wall at h_F != 0.**
+   - The wall faces (`logarithmic_unbounded.md` lines 76-88) with X varying, ∂X = h_F - X^2, in the residue unknowns
+     B, L, P, X.
+   - Does the elimination of C8, step 2 (solve W, M for D_0 L and D_0 P, then generate A, ΔA, C, ΔC), still force
+     D_0 B = 0, or a contradiction?
+   - This is the first open node of the log-regular branch, and its engines exist (`review/cont/wall/own_face.py`,
+     `own_engine.py`).
+
+### What a lane on (T) by the uniform programme (P3) can build on
+
+The precondition stated in STRATEGY P3 ("the one-hour reading ... since the tree builds on them") is now met.
+
+- **Closed nodes, ACCEPTED:**
+  - constant centre at a logarithmically regular prime with bounded quadrupoles [a5f03b8f];
+  - C7, the generic position prime of a dominant threefold at p = 1 with bounded centre;
+  - C8, the stationary square-root wall at h_F != 0.
+- **Closed nodes, accepted in outline** (on X75's CLAIM inputs):
+  - a threefold dominates the positions, with degree <= 17;
+  - p >= 1 at its generic position prime, with m = p only at m = p = 1, omega_F = 4, l_FG = -2 omega_G (verdicts 1, 2,
+    4).
+- **Reductions that are only CLAIM:**
+  - verdict 5: at h_F != 0 a logarithmically regular prime has bounded positions or lies on the square-root wall, and
+    the stationary bounded-position case is excluded;
+  - X75's velocity-leading field for p > 1.
+
+  A tree that counts the log-regular branch as reduced to the wall rests on verdict 5. Its varying-centre analytic
+  continuation (`logarithmic_unbounded.md` lines 49-68) and its jet certificates (`bounded_logs.py`) have not been
+  read or recomputed.
+- **Open nodes:**
+  - the varying-centre wall at h_F != 0;
+  - h_F = 0;
+  - at p = 1: the polar centres m = p = 1 and 0 < -v(x) < 1;
+  - p > 1, including the supercritical tie p - m_+ = 1/2 with omega_F != 4;
+  - surfaces and non-generic primes;
+  - the strata off the guarded chart.
+- **Tools that are now reliable:**
+  - the normal-minor lemma (reduced and double components, fractional orders);
+  - divided syzygies, once and twice, for crossings and non-reduced components (`review/cont/critical/own_rows.py`,
+    `own_axis2.py`);
+  - the level curve at infinity, for families with a rational first integral;
+  - the Taylor homomorphism with the exponent semigroup and the isolation of q^1;
+  - the log-degree bound at the first resonance;
+  - the residue elimination with Δ before passing to Q(B).
+
+  All of them work at every ramification index, and on the closed nodes they gave contradictions that do not depend
+  on the constants.
+- **For P3's heuristic** (constants enter only through finitely many combinations of lowest weight), the two closed
+  nodes are the pattern it hopes for:
+  - In C7 the constants enter the second axial layer through five profile monomials and Y, and drop out.
+  - In C8 they enter through one combination, which fixes the amplitude B. The node splits into finitely many values
+    of B, each closed at transverse order <= 2, and on B = 2 and the quintic the first layer leaves a
+    seven-dimensional family that the second layer kills.
+- **Suggested first moves:**
+  - read verdict 5's continuation (the same kind of reading task as this one);
+  - then the varying-centre wall (open question 2), as the first node beyond depth 1.
+
+### Important
+
+1. **C7 and C8 (the wall statement) are ACCEPTED.** The graph bullets of [29f45d4d] should be updated (text above).
+   Clause (c) stays CLAIM through verdict 5.
+2. **The log-regular branch of P3's tree rests on verdict 5 (CLAIM).** That is the next reading.
+3. **No error, and no graph fact contradicted.**
+
+### Reproduction (this addendum)
+
+From the repository root, `env REPO=$PWD SW_CORES=4-7 SW_MEM_GB=2 swarm/sw run X78 <script>`. Both scripts import
+the continuation referee's engines (`review/cont/critical/own_rows.py`, `review/cont/wall/own_engine.py`), which read
+only `swarm/X64/lane/polys/C3.txt` and `swarm/X73/brief/res_L45.json`.
+
+| Command | Output | Time | For |
+|---|---|---|---|
+| `swarm/X78/review/read/own_reflected_branch.py` | `review/read/own_reflected_branch.txt` | 34 s, 0.1 GB | C7, reflected branch |
+| `swarm/X78/review/read/own_wall_generic.py field` | `review/read/own_wall_generic_field.txt` | 16 s, 0.25 GB | C8, free amplitude |
+| `swarm/X78/review/read/own_wall_generic.py elim` | `review/read/own_wall_generic_elim.txt` | 5 min, 0.25 GB | C8, exceptional amplitudes |

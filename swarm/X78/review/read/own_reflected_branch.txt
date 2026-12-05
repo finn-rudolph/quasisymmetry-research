@@ -1,0 +1,67 @@
+own rows 8.6 s
+=== reflected stationary branch U=0, Z=0
+nonzero 2x2 minors: 26
+  minor (H30,W30) V**2*(8*V*c - c - d)**2/(24*c**4*d**2)
+gcd of all minor numerators: V**2*(8*V*c - c - d)**2
+  first-order residual W31 -V*(-32*V*c + 10*c + 4*d + x)/(16*c**2)
+  first-order residual H40 V*(160*V*c - d)*(-32*V*c + 10*c + 4*d + x)/(3072*c**3*d)
+  first-order residual H41 -V**2*(-32*V*c + 10*c + 4*d + x)/(16*c**2*d)
+  first-order residual H42 V*(32*V*c - d)*(-32*V*c + 10*c + 4*d + x)/(512*c**3*d)
+  first-order residual H43 V**2*(-32*V*c + 10*c + 4*d + x)/(48*c**2*d)
+  first-order residual H44 -V*(32*V*c - d)*(-32*V*c + 10*c + 4*d + x)/(1024*c**3*d)
+  first-order residual at V=s0 W31 True
+  first-order residual at V=s0 H40 True
+  first-order residual at V=s0 H41 True
+  first-order residual at V=s0 H42 True
+  first-order residual at V=s0 H43 True
+  first-order residual at V=s0 H44 True
+  u1 = c*(c - 2*d + 2*x) 
+  z1 = -(10*c + 4*d + x)/16
+   H30 order1 at s0 zero: True
+   W30 order1 at s0 zero: True
+   W31 order1 at s0 zero: True
+   H40 order1 at s0 zero: True
+   H41 order1 at s0 zero: True
+   H42 order1 at s0 zero: True
+   H43 order1 at s0 zero: True
+   H44 order1 at s0 zero: True
+  second-order pivot det (H30,W30,W31 in u2,z2,w1): (6*c + x)**2*(10*c + 4*d + x)**3/(6291456*c**8*d**2)
+OK; script sha256 930a9e922623af47; Singular 4.4.1 /usr/bin/Singular; 1.8 s; peak 0.10 GB
+  ROW 4 det size 659
+    factor ^1 size 91
+    unit factor x+6*c ^2
+    unit factor x+10*c+4*d ^3
+    unit factor c ^5
+    unit factor d ^5
+  ROW 5 det size 658
+    factor ^1 size 90
+    unit factor x+6*c ^2
+    unit factor x+10*c+4*d ^3
+    unit factor c ^5
+    unit factor d ^5
+  ROW 6 det size 658
+    factor ^1 size 91
+    unit factor x+6*c ^2
+    unit factor x+10*c+4*d ^3
+    unit factor c ^5
+    unit factor d ^5
+  ROW 7 det size 658
+    factor ^1 size 90
+    unit factor x+6*c ^2
+    unit factor x+10*c+4*d ^3
+    unit factor c ^5
+    unit factor d ^5
+  ROW 8 det size 658
+    factor ^1 size 91
+    unit factor x+6*c ^2
+    unit factor x+10*c+4*d ^3
+    unit factor c ^5
+    unit factor d ^5
+  ELIM c,-1818*c^2+25*hF,1,1
+  ELIM c,7272*c*hF*omG-180*hF*omF+5625*hF-1010*hFF,1,1
+  ELIM c,-36*c*hF*omF+20*hF^2*omG+1125*c*hF-202*c*hFF,1,1
+time 33.4 s
+
+real	0m34.302s
+user	0m33.874s
+sys	0m0.200s
