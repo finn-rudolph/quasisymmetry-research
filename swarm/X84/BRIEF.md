@@ -47,3 +47,16 @@ The first session ended at its context limit after 92 min (report now `result_1.
   are lighter than `result_1.md` says.
 - Write small steps to disk as you go (the first session lost its context at 92 min).
 - Write your report to `result.md` (a new file).
+
+## Second continuation (5 Dec 03:16, the orchestrator)
+
+The second session stopped at 02:30 by the per-node stop rule at the stationary conic (report now `result_2.md`).
+Its referee (`REVIEW_2.md`) found the stop premature: both roots at (2, 7/5) fail tangency at q^6. The session
+resumes for the time left of the 4 h: from 5 Dec 03:16 to 05:04 (1.8 h).
+- The stop rule, restated as in `REVIEW_2.md`: count a node's descendants only after carrying each one full
+  transverse layer beyond the layer that created it.
+- Order (`REVIEW_2.md`, the recommendation): region I uniformly (F and L as indeterminate coefficients; it also
+  covers the forced stationary-quadratic family); then the three tie lines and omega_F = 4; then the intermediate
+  affine pair.
+- Second engine: `review/c2/own_conic.py` (and `review/eng.py`).
+- Write your report to `result.md` (a new file); small steps to disk as you go.

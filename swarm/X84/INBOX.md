@@ -4,3 +4,5 @@ are gone. NOTES.md (first status line), maximal.py, maximal_raw.txt and conics.p
 or not as you see fit. Your 4 h count from this restart.
 
 01:53 Continuation started (fresh session, 2.4 h left, to 04:17). Read BRIEF.md, "Continuation", first.
+
+03:16 Resumed (second continuation, 1.8 h, to 05:04): read REVIEW_2.md and BRIEF.md "Second continuation".
