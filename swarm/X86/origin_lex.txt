@@ -1,0 +1,5 @@
+input origin_angular.txt guard o-4 variables ['eta', 'o', 'zi'] equations 21
+size 1
+dimension -1
+basis 1
+complete

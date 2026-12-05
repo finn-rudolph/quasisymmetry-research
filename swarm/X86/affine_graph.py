@@ -119,7 +119,7 @@ def required(keys):
 
 def tables(engine,order,sc,keys):
     need=required(keys)
-    divkeys={"J","I","B"}
+    divkeys={k for k in keys if k.lstrip("D") in ("J","I","B")}
     # Raw E with frozen speed. Actual and frozen derivatives of a normalized
     # un-divided constraint differ by a multiple of that constraint at L=1.
     ch, fs=raw(engine,order+int(bool(divkeys & set(keys))),need)

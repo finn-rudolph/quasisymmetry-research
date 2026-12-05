@@ -1,0 +1,15 @@
+H41 after radial elimination -S*(c + d)/(2048*c**2*d)
+H42 after radial elimination S*(S*d + 4*c - 4*d)/(8192*c**2*d)
+DW30 after radial elimination -S*(c + d)/(1024*c**2*d)
+DW31 after radial elimination S*(S*d + 4*c - 4*d)/(2048*c**2*d)
+DH41 after radial elimination S*(3*S*c*d - 3*S*d**2 + 24*c**2 - 16*c*d + 24*d**2)/(262144*c**3*d**2)
+DH42 after radial elimination -3*S*(c + d)*(S*d + 8*c - 8*d)/(262144*c**3*d**2)
+DJ after radial elimination -3*S**2*(c + d)/(256*c**2)
+DI after radial elimination -S*(c + d)/(1024*c**2*d)
+DB after radial elimination S*(S*d + 4*c - 4*d)/(2048*c**2*d)
+DDJ after radial elimination -S*(11*S*d + 20*c - 20*d)/(4096*c**2*d)
+DDI after radial elimination S*(3*S*c*d - 3*S*d**2 + 24*c**2 - 16*c*d + 24*d**2)/(131072*c**3*d**2)
+DDB after radial elimination -3*S*(c + d)*(S*d + 8*c - 8*d)/(65536*c**3*d**2)
+gcd over generic positions and omega S
+eta at canonical acceleration -(384*o**2 - 4960*o + 15979)/576
+complete

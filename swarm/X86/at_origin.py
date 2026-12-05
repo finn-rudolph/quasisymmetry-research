@@ -9,7 +9,7 @@ def main(engine):
     keys=("W30","W31","H30","J","I","B","H31","H32","H33","H40","H41","H42","H43","H44","DH30")
     t=tables(engine,2,sc,keys)
     n,z,A,c,d=sp.symbols("n z A c d")
-    lin={k:sum(sym(v)*n**i*z**j*A**a for (i,j,a),v in tab.items() if i+j+a==1) for k,tab in t.items()}
+    lin={k:sum((sym(v)*n**i*z**j*A**a for (i,j,a),v in tab.items() if i+j+a==1),sp.S.Zero) for k,tab in t.items()}
     print("linear rows",[(k,sp.factor(p)) for k,p in lin.items()],flush=True)
     pb=next(k for k in ("H30","W30","W31","J") if n in lin[k].free_symbols)
     nb=sp.solve(lin[pb],n)[0]

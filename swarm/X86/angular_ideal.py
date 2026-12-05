@@ -6,17 +6,18 @@ from qslib import singular as sg
 
 
 def main(source,guard,*extra):
-    lines=Path(__file__).with_name(source).read_text().splitlines()
-    assert lines[-1]=="complete"
     eq=[]
-    for line in lines:
-        if " position coefficients " in line:
-            eq.extend(s.sympify(line.split(" position coefficients ",1)[1]))
+    for file in source.split(","):
+        lines=Path(__file__).with_name(file).read_text().splitlines()
+        assert lines[-1]=="complete"
+        for line in lines:
+            if " position coefficients " in line:
+                eq.extend(s.sympify(line.split(" position coefficients ",1)[1]))
     assert eq
     z=s.Symbol("zi")
     eq.append(z*s.sympify(guard)-1)
     eq.extend(s.sympify(p) for p in extra)
-    names=sorted(set().union(*(v.free_symbols for v in eq)),key=lambda p:(p.name in ("r","h"),p.name))
+    names=sorted(set().union(*(v.free_symbols for v in eq)),key=lambda p:(p.name in ("r","h","w"),p.name))
     ns=list(map(str,names))
     code=[sg.ring(0,ns,order="lp",name="rateRing"),sg.ideal(eq,ns),"option(redSB); ideal G=std(I);",
           sg.emit("size","size(G)"),sg.emit("dimension","dim(G)"),sg.emit("basis","G")]

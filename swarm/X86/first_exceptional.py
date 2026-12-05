@@ -7,17 +7,15 @@ import sympy as sp
 import sys
 
 
-def main(engine):
+def main(engine,mode="all"):
     # Only the angular coefficients below are used. They depend exactly on
     # eta, chi, omF, as checked on the full ordinary chart in X84.
     # The homogeneous field also derives this fact directly for these coefficients.
     sc=Scalars({"kap":0,"rho":0})
     keys=("W30","W31","H30","DH30","H41","H42","DW30","DW31","DH41","DH42")
-    t=tables("graded_"+engine,3,sc,keys)
-    _,_,out=graph(t,sc,3,("W30","W31"))
     r,h,x,e,w,c,d=sp.symbols("r h x ep w c d")
     p=2*x**2+11*x-3
-    syms=sp.symbols("x w c d o eta chi")
+    syms=sp.symbols("x w c d o eta chi gamma")
     ring=fmpq_mpoly_ctx.get(tuple(map(str,syms)))
     xx,ww,*_=ring.gens()
     mod=2*xx**2+11*xx-3
@@ -52,13 +50,30 @@ def main(engine):
         assert i is None or i>=j,(i,j)
         if i is None or i>j:return sp.S.Zero
         return sp.factor(n*(3*x-1)**l/(b*(3*x-1)**k))
-    for k in keys[2:]:
-        value=sym(out[2 if k=="H30" else 3][k])
+    if mode=="lower":
+        from halfwall import run
+        from contextlib import redirect_stdout
+        from io import StringIO
+        with redirect_stdout(StringIO()):_,_,rows=run(engine,"full")
+        hf,og,om,gamma,oo=sp.symbols("hF omG omF gamma o")
+        vals={}
+        for k in ("H31","H32","H33"):
+            full=sym(rows[k]).subs(om,oo)
+            v=full.subs({hf:1,og:gamma})
+            assert sp.cancel(v.subs(gamma,hf*og)-full)==0
+            vals[k]=v
+    else:
+        if mode=="short":keys=keys[:6]
+        t=tables("graded_"+engine,3,sc,keys)
+        _,_,out=graph(t,sc,3,("W30","W31"))
+        vals={k:sym(out[2 if k=="H30" else 3][k]) for k in keys[2:]}
+    for k,value in vals.items():
         # Before specializing the position variables take coefficients of the
         # numerator. Its denominator consists of position monomials and rate guards.
         num,den=sp.fraction(value)
         forms=[]
         for power,c0 in sp.Poly(num,c,d).terms():
+            if not c0:continue
             f=limit(sp.factor(c0/den))
             if f:
                 n=sp.factor(sp.rem(sp.fraction(f)[0],p,x))
@@ -67,4 +82,4 @@ def main(engine):
     print("complete")
 
 
-if __name__=="__main__":main(sys.argv[1])
+if __name__=="__main__":main(*sys.argv[1:])

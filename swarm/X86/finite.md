@@ -70,3 +70,26 @@ Set \(Z=z/A,\ N=n/A\). On division by \(A\), \(W_{30},W_{31}\) solve regularly f
  32g(3r-1)Z-4(r-1)p(r)+g(r^2-16r+7)=0.
 \]
 To see the unit, the generic coefficient of \(Z\) is the determinant in \(n,z\) divided by the \(W_{30}\) pivot, with exactly one factor \(g\); the other factors are units here. At \(g=A=0\) the \(r\)-pivot is nonzero by simplicity of \(p\). On this graph the \(A^2\) radial and \(A^3\) nonradial leading coefficients extend from the ordinary chart by density. To obtain them at a fixed \(Z\), take \(r=x+gw,\ h=(1+r+g)/(3r-1)\) in those coefficients and pass to \(g=0\). This gives a coordinate \(w\) affinely equivalent to \(Z\), with nonzero slope independent of the positions. It is an auxiliary coordinate on the exceptional fibre; no relative order between the physical \(g,A\) is required.
+
+The limiting \(A^2\) radial coefficient is a scalar quadratic in \(w\) with nonzero quadratic coefficient at both roots of \(p\). The unrestricted radial coefficient is position-independent and depends on the full profiles only through \(o,\eta\), as in X84's ordinary radial calculation. Thus \(w\) is a complex scalar as well. Setting all position coefficients of the leading homogeneous cubics to zero gives a degree-eight polynomial in \(w\) expressing \(x,o,\eta,\chi\) over it. [Exceptional limits](first_exceptional_review.txt) [Saturated lexicographic basis](first_exceptional_lex.txt)
+
+For the full transverse layer set \(g=\delta_g A,\ Z=Z_0+\delta_Z A\) in the homogeneous field, retaining the previous scalar profiles. Solve \(W_{30}/A,W_{31}/A\) successively in \(N,r\) through the required orders. Subtract the unshifted column from the shifts \((1,0),(0,1)\) to obtain the two differentials in \(g,Z\); the unshifted column is the differential in \(A\). This computes all three columns before imposing any order between the true displacements. At \(c=2,d=3\) the three rows \(H_{30}/A^2,D_eH_{30}/A^3,H_{41}/A^3\) have determinant coprime to the entire degree-eight polynomial. The homogeneous argument therefore gives rank three in the actual positions and excludes the exceptional fibre. This completes \(3hr-h-r-1=0\) under the finite-forcing hypothesis \(K_0=0\). [Quotient and transverse computation](blowup4.py) [Exact rank test](first_exceptional_transverse.txt)
+
+## The origin of the second factor
+
+At \(r=h=0\) solve \(H_{30}=0\) for \(n\), with pivot \(1/(192cd)\). Put \(\widehat H_i=H_i-a_i W_{30}-b_i W_{31}\) for \(i=41,42\), using the unrestricted smooth covectors listed above. Their full degree-one terms in \(n,z,A\) vanish at every nearby rate, by the ordinary first-displacement identities. On the radial graph both start in \((z,A)^2\). At the origin their quadratics, written with \(Z=z/A\) and \(S=32Z-19\), are
+\[
+ \widehat H_{41}:\quad -A^2\,\frac{S(c+d)}{2048c^2d},\qquad
+ \widehat H_{42}:\quad A^2\,\frac{S(Sd+4c-4d)}{8192c^2d}.
+\]
+These are homogeneous polynomials in \(z,A\), so they first apply also for an unbounded ratio. The unit \(z^2\) coefficient in the second equation gives \(z=O(A)\), and the first then gives \(\bar Z=19/32\). [Quadratic calculation](origin_chart.py) [Additional projected rows](origin_quadratic_ideal.txt)
+
+Now \(H_{30}/A,\widehat H_{41}/A^2\) solve for \(N=n/A,Z\) as regular functions of the two unrestricted rates and \(A\). The second pivot after radial elimination is \(-(c+d)/(64c^2d)\). At \(A=0\) the standard first normal displacement is the solution for all nearby rates, by the unrestricted ordinary identities and the unit pivots. Hence \(W_{30}/A^2,J/A^2,\widehat H_{42}/A^3\) are regular on this graph. For the last assertion the quadratic in \(\widehat H_{42}\) only uses the first normal displacement, since its linear part vanishes identically. For the divided row \(J=(3D_eH_{30}+W_{31})/A\) the vanishing of its first coefficient on that displacement also follows directly from the unrestricted calculation. [First-displacement check](origin_symbols.py)
+
+At the origin the position coefficients of these three regular equations include
+\[
+ 48\eta+46o+45=0,\qquad
+ 192\eta-384o^2+5696o-15259=0,\qquad
+ 5376\eta+5214o+3733=0 .
+\]
+The first and third force \(62o=1307\); the second and first require \(384o^2-5512o+15439=0\), incompatible with that rational value. Since \(c,d\) have independent residues, all three equations are necessary. This excludes the origin and completes the second normal factor. [Angular rows](origin_angular.txt) [Lane table](origin_angular_lane.txt) [Exact elimination](origin_lex.txt)

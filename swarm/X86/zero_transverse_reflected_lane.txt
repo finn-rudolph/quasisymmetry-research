@@ -1,0 +1,3 @@
+guarded rate polynomial 9261*r**10 - 94206*r**9 + 204640*r**8 + 702318*r**7 - 1482162*r**6 - 524866*r**5 + 7766016*r**4 + 17735874*r**3 + 10569861*r**2 - 2525040*r + 127008
+positions (2, 3) rows ('H', 'H41', 'H42') remaining rate degree 0
+complete

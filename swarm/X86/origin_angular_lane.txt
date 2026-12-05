@@ -1,0 +1,10 @@
+radial pivot 1/(192*c*d) projected H41 acceleration pivot -(c + d)/(64*c**2*d)
+W30 position coefficients [-48*eta - 46*o - 45, 48*eta + 46*o + 45]
+W31 position coefficients [48*eta + 46*o + 45, 48*eta + 46*o + 45]
+J position coefficients [192*eta - 384*o**2 + 5696*o - 15259]
+H42 position coefficients [39*(48*eta + 46*o + 45), 2*(5376*eta + 5214*o + 3733), 39*(48*eta + 46*o + 45)]
+DW30 position coefficients [-48*eta - 46*o - 45, 48*eta + 46*o + 45]
+DW31 position coefficients [41*(48*eta + 46*o + 45), 2*(5472*eta + 5306*o + 3823), 41*(48*eta + 46*o + 45)]
+DH41 position coefficients [175*(48*eta + 46*o + 45), 22416*eta + 21730*o + 15787, -22416*eta - 21730*o - 15787, -175*(48*eta + 46*o + 45)]
+DH42 position coefficients [-253*(48*eta + 46*o + 45), -2*(14064*eta + 13602*o + 10571), -253*(48*eta + 46*o + 45)]
+complete
