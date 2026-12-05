@@ -40,6 +40,9 @@ request, S4 by hand, X72's write-up, P6's map.
   merged_other.json in `rounds/R16/cluster_out/M141_C19/`), k1_2_3 31689878 running. When all end: one late referee
   for C17b and C19 (p-curvature test first: `swarm/M141/review/pcurv.py`; successor steps in result.md), then remove
   worktree mhd_m141b after copying its untracked files.
+- **Referees of X86 and X87 run on API credits** (the user, 5 Dec 13:3x; Claude usage low until the 4 am reset):
+  HOWTO "Agents on API credits", Opus, xhigh, --max-budget-usd 40 each; write api:<uuid> into the lane's .agent
+  file; usage from the last result line of swarm/.state/api_<ID>.jsonl.
 - **Cores now:** 0-7 X86; 8-11 X87; 12-15 free; 16-19 mine. Memory: X86 3, X87 4.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addendum), X85, X86 when refereed; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
