@@ -46,7 +46,7 @@ request, S4 by hand, X72's write-up, P6's map.
   X75 and X73 REVIEW addenda). For the merge: one unit with X84 (REVIEW..REVIEW_3, addenda 1-4), X86 (REVIEW_1 + addendum,
   REVIEW), X78 addenda, X88, X75 and X73 addenda; replacement texts in the addenda. Caveat in X75's addendum: the formal
   version [29f45d4d](d) assumes D not identically 0 on the curve (unused by (T)). Not committed: regenerable .pkl files.
-- **Theorem 1 chain audit RUNNING** (not a lane; the user, 5 Dec 18:4x; Opus on API, api:56b03ffc..., cores 12-15,
+- **Theorem 1 chain audit RUNNING** (not a lane; the user, 5 Dec 18:22; Opus on API, api:56b03ffc..., cores 12-15,
   2 GB, cap $40; ID T1A; log api_T1A.jsonl): prompt and results in `rounds/R16/theorem_1_audit/` (PROMPT.md, AUDIT.md).
   When done: check it wrote only there, commit, report to the user.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
