@@ -1,0 +1,12 @@
+C3 Laurent part P (row = reg + P/T): -A^2*omF + 4*A^2
+C3 pivot in D2: 8*c  D2 at base: 0
+W11 pivot in C3: 32*d
+W30 terms 1046 Laurent part P: 0
+W31 terms 1030 Laurent part P: 0
+H30 terms 387 Laurent part P: -4/3*A^3*omF*omG - 8/3*A^3*lFG
+H41 terms 2301 Laurent part P: 0
+H42 terms 2348 Laurent part P: 0
+built in 6.3 s
+PEAK_MB 140 SECONDS 7.5
+saved own_rows.pkl J terms 702
+complete

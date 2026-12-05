@@ -1,0 +1,5 @@
+field degree 30 multiplicity 1 free profile coordinates [2]
+T_H profile gcd degree 2
+DH profile gcd degree 2
+T_DH profile gcd degree 0
+complete

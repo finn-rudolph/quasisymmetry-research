@@ -1,0 +1,13 @@
+family U0 clock A pivots ('H30', 'J') det h*(h + 1)/(192*c**2*d)
+first increments [-(56*c**2*h**2*kap + 24*c**2*h*kap - 16*c*d*h*kap - 16*c*d*kap - 9*c*h + 3*c - 32*d**2*kap - 6*d*h + 6*d - 8*h*hF*omG)/(4*h), -(16*d*kap - 3*h - 3)/(16*h), 1]
+1 W30 -kap*(h + 1)*(3*h + 1)/(128*d)
+1 W31 kap*(h + 1)*(3*h + 1)/(64*d)
+1 I -kap*(h + 1)*(3*h + 1)/(128*d)
+1 B kap*(h + 1)*(3*h + 1)/(64*d)
+1 DW30 kap*(h + 1)*(2*h + 1)*(3*h + 1)/(1024*d**2)
+1 DW31 -kap*(h + 1)*(2*h + 1)*(3*h + 1)/(512*d**2)
+1 DH30 -kap*(h + 1)*(3*h + 1)/(192*d)
+1 H41 kap*(h + 1)*(2*h + 1)*(3*h + 1)/(2048*d**2)
+1 H42 -kap*(h + 1)*(2*h + 1)*(3*h + 1)/(2048*d**2)
+PEAK_MB 140 SECONDS 2.4
+complete

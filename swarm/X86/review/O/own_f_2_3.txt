@@ -1,0 +1,13 @@
+r0, h0 = 2 3 U0, V0 = 3/16 1/4 F0 = -5/16 o = 69/16 pivots 8*c 32*d
+face W30, W31: 0 | 0
+row shifts {}
+(n,z) determinant -783/4096*ic^3*id^2
+n, z first q-coefficients ['1/4*d + 2/3*hF*omG', '3/16']
+H first q-order 2 position dependent False
+H coefficient -4*hF*omG^2 - 4*hF*lGG - 4*lFF - 1679/87
+c_sum first q-order 3 position dependent False
+c_sum coefficient 7/8*b*omG^3 + 21/8*b*omG*lGG + 7/8*b*mGGG - 37/256
+d_difference first q-order 3 position dependent False
+d_difference coefficient 5/4*b*omG^3 + 15/4*b*omG*lGG + 5/4*b*mGGG + 459/1024
+time 3.0 s
+complete

@@ -1,0 +1,6 @@
+own z1 3/16 w1 1/4 n1 d/4 + 2*hF*omG/3
+lane z1(r,h) 3/16 lane w1 = z1(h,r) 1/4
+H top position degree 0 own T - lane T: 0 | lane T has 4 terms
+c_sum top position degree 0 own T - lane T: 0 | lane T has 7 terms
+d_difference top position degree 0 own T - lane T: 0 | lane T has 7 terms
+complete

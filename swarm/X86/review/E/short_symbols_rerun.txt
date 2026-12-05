@@ -1,0 +1,8 @@
+J z^2/T -64 v z/A 0 constant -11/2 rhs -1/2
+I z^2/T 0 v z/A 0 constant 0 rhs 0
+B z^2/T 0 v z/A 0 constant 0 rhs 0
+DJ z^2/T 0 v z/A 0 constant 0 rhs 0
+DI z^2/T 0 v z/A 0 constant 0 rhs 0
+DB z^2/T 0 v z/A 0 constant 0 rhs 0
+rank 1 normal rank 1
+complete

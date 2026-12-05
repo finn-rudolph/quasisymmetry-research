@@ -1,0 +1,9 @@
+W30 n-pivot at the equal rate (own_coeffs): 1/5400
+n series lowest order: 3
+W31 first nonzero u-order 5 : 3*(8*R**2*Z + 5*R*y - 256*Z*omF*y + 1024*Z*y)/8192
+H41 combination: nonzero u-orders [9]
+H41 u^9 coefficient on the tie: 64*Z**3/75  lane formula at these positions: 8 Z^3 (c+d)/(5cd)
+H42 combination: nonzero u-orders [9]
+H42 u^9 coefficient on the tie: 16*Z**3/75  lane formula at these positions: -8 Z^3 (c-d)/(5cd)
+PEAK_MB 85 SECONDS 2.1
+complete

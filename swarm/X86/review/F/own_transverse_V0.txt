@@ -1,0 +1,13 @@
+mode V0 params {'o': '-31114216209783*h**9/55085148768256 + 6591647812375861*h**8/1156788124133376 - 2', 'eta': '4418757275659547*h**9/6279706959581184 - 9831302316828132013*h**8/13846753845876', 'chi': '-421101799520231589*h**9/66983540902199296 + 312777867837417037885*h**8/49232902'}
+rate polynomial 9261*h**10 - 94206*h**9 + 204640*h**8 + 702318*h**7 - 1482162*h**6 - 524866*h**5 + 7766016*h**4 + 17735874*h**3 + 10569861*h**2 - 2525040*h + 127008
+rows built {'W30': 502, 'W31': 494, 'H30': 208, 'H41': 1134, 'H42': 1133, 'Jn': 358}
+row W30 top degree -3 terms 304 of 502 profile symbols in top ['mGGG']
+row W31 top degree -3 terms 295 of 494 profile symbols in top []
+row H30 top degree -2 terms 133 of 208 profile symbols in top ['lFF', 'w']
+row H41 top degree -4 terms 693 of 1134 profile symbols in top ['lFF', 'w']
+row H42 top degree -4 terms 697 of 1133 profile symbols in top ['lFF', 'mGGG', 'w']
+row Jn top degree -3 terms 249 of 358 profile symbols in top ['lFF', 'w']
+pivots ('H30', 'J') det mod q nonzero: True | z_1 equals the lane's ordinary z_1: True
+constant terms (angular equations) vanish mod q for PH, P41, P42 at all three shifts
+3x3 determinant (PH, P41, P42) at (2,3) mod q: nonzero True | gcd with q has degree 0
+complete

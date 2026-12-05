@@ -1,0 +1,7 @@
+J numerator at A = 0 (must vanish): 0
+H30 linear (n,z,A) [0, -1/(2*d), 9/(64*d)]
+J linear (n,z,A) [1/(16*c**2), (25*c**2 + 3*c*d + 2*d**2)/(4*c**2*d), -3*(525*c**2 + 98*c*d + 56*d**2 - 192*d)/(896*c**2*d)]
+det(H30,J; n,z) 1/(32*c**2*d) | lane 1/(32*c**2*d) | ratio 1
+first increments n1 3*(35*c + 14*d - 192)/56 z1 9/32 | lane z1 9/32
+W30 first-order residual 0
+complete

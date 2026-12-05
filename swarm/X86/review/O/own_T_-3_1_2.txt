@@ -1,0 +1,6 @@
+own z1 1/2 w1 11/64 n1 5*c/2 - d + 4*hF*omG
+lane z1(r,h) 1/2 lane w1 = z1(h,r) 11/64
+H top position degree 0 own T - lane T: 0 | lane T has 4 terms
+c_sum top position degree 0 own T - lane T: 0 | lane T has 7 terms
+d_difference top position degree 0 own T - lane T: 0 | lane T has 7 terms
+complete

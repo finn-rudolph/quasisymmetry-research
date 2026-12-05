@@ -1,0 +1,18 @@
+rates {'r': -1, 'h': 0} pivots ('W30', 'J') det 3/(32768*c**2*d**2)
+  n1, A1: -4*(c + 2*d) | 0
+  order 2 H30proj: 16*(16*d*kap - 1)/3
+rates {'r': 0, 'h': -1} pivots ('W30', 'J') det 3/(65536*c**3*d)
+  n1, A1: -8*(2*c + d) | 0
+  order 2 H30proj: 64*(16*c*kap - 1)/3
+rates {'h': '(r+1)/(3*r-1)'} pivots ('W30', 'H30') det r*(r - 1)*(r + 1)*(-48*c**2*kap*r**2 + 32*c**2*kap*r + 16*c**2*kap - 24*c*d*kap*r**3 + 56*c*d*kap*r**2 - 40*c*d*kap*r + 8*c*d*kap + 2*c*r**3 + 13*c*r**2 + 8*c*r - 3*c + 108*d**2*kap*r**4 - 144*d**2*kap*r**3 + 24*d**2*kap*r**2 + 16*d**2*kap*r - 4*d**2*kap + 6*d*r**4 + 31*d*r**3 - 20*d*r**2 + 3*d*r)/(49152*c**3*d**2*(3*r - 1)**3)
+  n1, A1: -8*(-2*c + 3*d*r - d)/(3*r - 1) | 0
+  order 2 W31: numerator mod 7r^2+4r+1 = -96*(1904*c*kap*r + 1456*c*kap - 3776*d*kap*r - 1504*d*kap + 897*r + 23)/343
+  order 2 J: numerator mod 7r^2+4r+1 = 256*(112112*c**2*kap*r + 92512*c**2*kap - 302400*c*d*kap*r - 52080*c*d*kap + 91931*c*r + 13685*c - 112112*d**2*kap*r - 92512*d**2*kap + 98509*d*r + 19113*d)/16807
+  order 2 B: numerator mod 7r^2+4r+1 = -96*(1904*c*kap*r + 1456*c*kap - 3776*d*kap*r - 1504*d*kap + 897*r + 23)/343
+  order 2 DW30: numerator mod 7r^2+4r+1 = -48*(109760*c**2*kap*r - 10976*c**2*kap + 160160*c*d*kap*r + 132160*c*d*kap - 61985*c*r - 21413*c - 201280*d**2*kap*r - 64544*d**2*kap + 29095*d*r - 5727*d)/16807
+  order 2 DW31: numerator mod 7r^2+4r+1 = 48*(109760*c**2*kap*r - 10976*c**2*kap - 120960*c*d*kap*r - 20832*c*d*kap - 61985*c*r - 21413*c + 201280*d**2*kap*r + 64544*d**2*kap - 29095*d*r + 5727*d)/16807
+  order 2 DH30: numerator mod 7r^2+4r+1 = 96*(1904*c*kap*r + 1456*c*kap - 3776*d*kap*r - 1504*d*kap + 897*r + 23)/343
+  order 2 H41: numerator mod 7r^2+4r+1 = -48*(109760*c**2*kap*r - 10976*c**2*kap + 160160*c*d*kap*r + 132160*c*d*kap - 61985*c*r - 21413*c - 201280*d**2*kap*r - 64544*d**2*kap + 29095*d*r - 5727*d)/16807
+  order 2 H42: numerator mod 7r^2+4r+1 = 48*(109760*c**2*kap*r - 10976*c**2*kap - 120960*c*d*kap*r - 20832*c*d*kap - 61985*c*r - 21413*c + 201280*d**2*kap*r + 64544*d**2*kap - 29095*d*r + 5727*d)/16807
+PEAK_MB 140 SECONDS 10.4
+complete

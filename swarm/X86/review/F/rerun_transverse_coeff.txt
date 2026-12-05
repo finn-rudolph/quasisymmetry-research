@@ -1,0 +1,8 @@
+first n,z -(c*h**2*r + c*h**2 - 9*c*h*r + 9*c*h + 2*c*r - 4*c + d*h*r**2 - 9*d*h*r + 2*d*h + d*r**2 + 9*d*r - 4*d - 12*h*hF*omG*r + 4*h*hF*omG + 4*hF*omG*r + 4*hF*omG)/(2*(3*h*r - h - r - 1)) -(h*r**2 - 16*h*r + 7*h - 3*r**2 - 8*r + 19)/(32*(3*h*r - h - r - 1))
+H41 linear corrections denominators c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12 c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12
+H42 linear corrections denominators c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12 c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12
+DW30 linear corrections denominators c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12 c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12
+DW31 linear corrections denominators c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12 c*d*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12
+DH41 linear corrections denominators c**2*d**2*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12 c**2*d**2*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12
+DH42 linear corrections denominators c**2*d**2*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12 c**2*d**2*(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/12
+complete

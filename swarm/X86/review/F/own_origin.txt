@@ -1,0 +1,21 @@
+profiles {'b': '-1/6', 'hF': '2/7', 'hFF': '7', 'hFFF': '5/7', 'hFFFF': '-1/3', 'omG': '-4', 'lFF': 'lFF', 'lFG': 'K0zero', 'lGG': '-1/2', 'mFFF': '8', 'mFFG': '9/2', 'mFGG': '-3/2', 'mGGG': '-3/4'}
+covector check H41 at (r,h)=(2,5): [0, 0]
+covector check H42 at (r,h)=(2,5): [0, 0]
+linear (n, z, A) of W30 [-(c - d)/(2048*c**2*d**2), 0, -(c - d)*(7*c + 7*d + 8)/(7168*c**2*d**2)]
+linear (n, z, A) of W31 [(c + d)/(1024*c**2*d**2), 0, (c + d)*(7*c + 7*d + 8)/(3584*c**2*d**2)]
+linear (n, z, A) of H30 [1/(192*c*d), 0, (7*c + 7*d + 8)/(672*c*d)]
+linear (n, z, A) of J [-11/(128*c*d), 0, -11*(7*c + 7*d + 8)/(448*c*d)]
+linear (n, z, A) of Hh41 [0, 0, 0]
+linear (n, z, A) of Hh42 [0, 0, 0]
+quadratic of Hh41 on the radial graph, /A^2: -(32*Z - 19)*(c + d)/(2048*c**2*d)  lane form with S = 32 Z - 19: -S*(c + d)/(2048*c**2*d) | linear part 0
+quadratic of Hh42 on the radial graph, /A^2: (32*Z - 19)*(32*Z*d + 4*c - 23*d)/(8192*c**2*d)  lane form with S = 32 Z - 19: S*(S*d + 4*c - 4*d)/(8192*c**2*d) | linear part 0
+Hhat41 A^2 coefficient on the radial graph: -(32*Z0 - 19)*(c + d)/(2048*c**2*d)
+Z0 roots [19/32]
+N0 -2*(7*c + 7*d + 8)/7 N1 -2*(-819*c**2 - 8064*c*d*lFF + 7392*c*d*w - 60912*c*d + 242*c - 819*d**2 - 626*d - 936*w)/21 Z1 (-44856*c**2*lFF + 42966*c**2*w - 381677*c**2 + 28728*c*d*lFF - 29190*c*d*w + 271375*c*d - 1252*c - 336*d**2*w - 1638*d**2 - 1252*d)/(168*(c + d))
+W30 leading coefficient -(c - d)*(48*eta + 46*o + 45)/(128*c*d)
+W30 position coefficients [-48*eta - 46*o - 45, 48*eta + 46*o + 45]
+J leading coefficient -(-192*eta + 384*o**2 - 5696*o + 15259)/32
+J position coefficients [192*eta - 384*o**2 + 5696*o - 15259]
+Hh42 leading coefficient (1872*c**2*eta + 1794*c**2*o + 1755*c**2 + 10752*c*d*eta + 10428*c*d*o + 7466*c*d + 1872*d**2*eta + 1794*d**2*o + 1755*d**2)/(512*c*d*(c + d))
+Hh42 position coefficients [39*(48*eta + 46*o + 45), 2*(5376*eta + 5214*o + 3733), 39*(48*eta + 46*o + 45)]
+complete

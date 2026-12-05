@@ -1,0 +1,6 @@
+own z1 7/24 w1 7/8 n1 15*c/8 - d/6 - hF*omG
+lane z1(r,h) 7/24 lane w1 = z1(h,r) 7/8
+H top position degree 0 own T - lane T: 0 | lane T has 4 terms
+c_sum top position degree 0 own T - lane T: 0 | lane T has 7 terms
+d_difference top position degree 0 own T - lane T: 0 | lane T has 7 terms
+complete

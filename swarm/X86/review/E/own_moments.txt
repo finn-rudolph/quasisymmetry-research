@@ -1,0 +1,8 @@
+PEAK_MB 140 SECONDS 1.0
+C3 static terms 5 profiles present: []
+H30 static terms 7 profiles present: []
+W31 static terms 8 profiles present: []
+3 H30 + 2 C3'' - 32 (c1 d1)'' = 0
+W31 - C3''' + 32 (c1 d1)''' = 0
+3 H30' + W31 + C3''' = 0
+complete

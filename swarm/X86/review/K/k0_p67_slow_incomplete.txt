@@ -1,0 +1,2 @@
+pivot det at e=0 mod Q: (8*(204624*c**2*kap*x + 129360*c**2*kap - 592368*c*d*kap*x - 133392*c*d*kap + 63917*c*x - 4025*c + 49248*d**2*kap*x - 72192*d**2*kap + 98279*d*x + 40549*d)/117649, 393216*c**3*d**2*(180*x + 31)/49)
+[sw] stopped after 900s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

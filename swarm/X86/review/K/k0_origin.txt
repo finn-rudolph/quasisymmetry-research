@@ -1,0 +1,10 @@
+H30 pivot 1/(192*c*d) | z-coeff 0 | A-coeff (with kap) -(8*c*d*kap - c - d + hF*omG)/(96*c*d)
+H41 projected quadratic in Z: (768*Z*c*d*kap - 32*Z*c - 32*Z*d + 768*c**2*d*kap**2 - 178*c**2*kap - 342*c*d*kap + 19*c + 19*d)/(2048*c**2*d)
+   Z^2 coefficient: 0
+H42 projected quadratic in Z: -(-1024*Z**2*d - 2048*Z*c*d*kap - 128*Z*c + 1344*Z*d + 5120*c**2*d*kap**2 - 1336*c**2*kap + 136*c*d*kap + 76*c - 437*d)/(8192*c**2*d)
+   Z^2 coefficient: 1024*d
+resultant in Z: -4096*c*kap*(884736*c**3*d**3*kap**3 - 247680*c**3*d**2*kap**2 + 7199*c**3*d*kap - 156*c**3 - 247680*c**2*d**3*kap**2 + 49730*c**2*d**2*kap - 1052*c**2*d + 7199*c*d**3*kap - 1052*c*d**2 - 156*d**3)
+c,d coefficients of the resultant numerator: [-3623878656*kap**4, 1014497280*kap**3, -29487104*kap**2, 638976*kap, 1014497280*kap**3, -203694080*kap**2, 4308992*kap, -29487104*kap**2, 4308992*kap, 638976*kap]
+gcd over the coefficients: 4096*kap
+PEAK_MB 140 SECONDS 4.0
+complete

@@ -1,0 +1,19 @@
+all six rows vanish at n=z=A=T=0 for all rates (affine base)
+W30/W31 (n,z) determinant: -(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/(65536*c**3*d**2)
+H30 covector denominators: [3*(4*h*r + h + r), 3*(4*h*r + h + r)]
+corrected H30, A coefficient (identically in rates): 0
+J pure (n,z) monomials with nonzero coefficient (degree<=3): []
+J_A covector denominators: [(h + 1)*(r + 1)*(4*h*r + h + r), (h + 1)*(r + 1)*(4*h*r + h + r)]
+J_A constant (all rates): 0
+corrected J/A, A coefficient (identically in rates): 0
+J_T constant (all rates): 0
+W30 n pivot at equal rate: -(c - d)*(c + d)/(128*c**3*d**2)  n_z: 8*(c - d)  n_A: -(4*c - 5*d - 4*hF*omG)/2
+corrected H on W30 graph at equal rate: z^2 coefficient 0  T coefficient -1/6  (lane: 0, -1/6)
+corrected J/A on W30 graph at equal rate: z^2 coefficient -64  (lane frozen: -64)
+W31 on W30 graph at equal rate, linear coefficients: {'z': 0, 'A': 0, 'T': 0}
+H30 on W30 graph at equal rate, linear coefficients: {'z': 0, 'A': 0, 'T': -1/6}
+J_T z-coefficient on W30 graph at equal rate: 0  (lane frozen: 0)
+short symbols (physical J): z^2/T -64  v z/A 0  T-constant -3/2  rhs 3*(-7)*S/T = 7/2
+  => z^2/T = -5/64  (lane: -5/64; frozen const -11/2, rhs -1/2)
+PEAK_MB 85 SECONDS 6.8
+complete

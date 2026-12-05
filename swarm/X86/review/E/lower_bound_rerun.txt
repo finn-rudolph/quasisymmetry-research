@@ -1,0 +1,5 @@
+H  static covector denominators [12*h*r + 3*h + 3*r, 12*h*r + 3*h + 3*r]
+J A static covector denominators [(h + 1)*(r + 1)*(4*h*r + h + r), (h + 1)*(r + 1)*(4*h*r + h + r)]
+after W30: H quadratic z coefficient 0 H time coefficient -1/6
+after W30: J_A quadratic z coefficient -64 J_T linear z coefficient 0
+complete

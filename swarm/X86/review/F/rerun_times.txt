@@ -1,0 +1,16 @@
+first_cubic rc=0 7s IDENTICAL to first_cubic.txt :: swarm/X86/half_probe.py review first 3 keys=H41,H42,DW30,DW31
+divided rc=0 7s IDENTICAL to divided_review.txt :: swarm/X86/divided.py review
+covectors rc=0 2s IDENTICAL to covectors.txt :: swarm/X86/covectors.py review
+first_points rc=0 8s IDENTICAL to first_points_review.txt :: swarm/X86/first_points.py review
+transverse_coeff rc=0 5s IDENTICAL to transverse_coeff.txt :: swarm/X86/transverse_coeff.py review
+angular_U0 rc=0 30s IDENTICAL to zero_angular.txt :: swarm/X86/angular.py review U0
+angular_V0 rc=0 31s IDENTICAL to reflected_angular.txt :: swarm/X86/angular.py review V0
+angular_second rc=0 429s IDENTICAL to second_angular.txt :: swarm/X86/angular.py review second
+level4_U0 rc=0 7s IDENTICAL to zero_transverse_review.txt :: swarm/X86/level4.py review U0
+level4_V0 rc=0 7s IDENTICAL to zero_transverse_reflected_review.txt :: swarm/X86/level4.py review V0
+level4_second rc=0 60s IDENTICAL to second_transverse_review.txt :: swarm/X86/level4.py review second
+first_exceptional rc=0 32s IDENTICAL to first_exceptional_review.txt :: swarm/X86/first_exceptional.py review
+blowup4 rc=0 8s IDENTICAL to first_exceptional_transverse.txt :: swarm/X86/blowup4.py review first_exceptional_lex.txt
+spatial rc=0 3s IDENTICAL to spatial_review.txt :: swarm/X86/spatial.py review
+origin_symbols rc=0 32s IDENTICAL to origin_symbols_review.txt :: swarm/X86/origin_symbols.py review
+ALL DONE

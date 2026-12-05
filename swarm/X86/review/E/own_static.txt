@@ -1,0 +1,5 @@
+(b) W30 pivot in ne: -(c - d)*(c + d)/(128*c**3*d**2)
+(b) W31 static on W30 graph, eps^0..3: [0, 0, 0, -96*b0**2*c**2*(8*b0 + k)/((c - d)*(c + d))]
+(b) H30 static on W30 graph, eps^0..3: [0, 0, 0, -128*b0**2*c**2*(8*b0 + k)/(3*(c - d))]
+(b) both cubics equal the lane's
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

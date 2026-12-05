@@ -1,0 +1,9 @@
+h 7/4 o 3/5
+H2 own vs lane proportional: True | modulo H2: -
+H41 own vs lane proportional: True | modulo H2: -
+H42 own vs lane proportional: True | modulo H2: -
+DW30 own vs lane proportional: False | modulo H2: True
+DW31 own vs lane proportional: False | modulo H2: True
+DH41 own vs lane proportional: False | modulo H2: True
+DH42 own vs lane proportional: False | modulo H2: True
+complete

@@ -1,0 +1,35 @@
+P equals projected T_H: True
+C+ squarefree r-bound degree 159 factor degrees [1, 1, 1, 2, 30, 124]
+  r degree 1 C+ admissible h degree 0
+  r degree 1 C+ admissible h degree 0
+  r degree 1 guard identically zero
+  r degree 2 C+ admissible h degree 0
+r degree 30 exact forbidden linear root removed with multiplicity 2
+exact norm nonzero: prime 65521 rate image 53235 monic h degree 11 combination 0 determinant residue 62301
+  r degree 30 C+ norm witness True
+  r degree 124 not the minor field: no witness attempted
+C- squarefree r-bound degree 159 factor degrees [1, 1, 1, 2, 30, 124]
+  r degree 1 C- admissible h degree 0
+  r degree 1 C- admissible h degree 0
+  r degree 1 guard identically zero
+  r degree 2 C- admissible h degree 0
+r degree 30 exact forbidden linear root removed with multiplicity 2
+exact norm nonzero: prime 65521 rate image 53235 monic h degree 11 combination 0 determinant residue 54561
+  r degree 30 C- norm witness True
+  r degree 124 not the minor field: no witness attempted
+C+,C- squarefree r-bound degree 35 factor degrees [1, 1, 1, 2, 30]
+  r degree 1 C+,C- admissible h degree 0
+  r degree 1 C+,C- admissible h degree 0
+  r degree 1 guard identically zero
+  r degree 2 C+,C- admissible h degree 0
+r degree 30 exact forbidden linear root removed with multiplicity 2
+exact norm nonzero: prime 65521 rate image 53235 monic h degree 11 combination 0 determinant residue 62301
+  r degree 30 C+,C- norm witness True
+minor: gcd(T_H, DH ) o-degree 2
+minor: gcd(T_H, T_c_sum ) o-degree 0
+minor: gcd(T_H, T_d_difference ) o-degree 0
+minor field degree 30 free [2] gcd(T_H, DH) degree 2
+  with T_c_sum admissible o degree 0
+  with T_d_difference admissible o degree 0
+  with T_DH admissible o degree 0
+complete

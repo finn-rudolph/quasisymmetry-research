@@ -1,0 +1,5 @@
+family ordinary clock A pivots ('W30', 'W31') det -(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/(65536*c**3*d**2)
+first increments [-(c*h**2*r + c*h**2 - 9*c*h*r + 9*c*h + 2*c*r - 4*c + d*h*r**2 - 9*d*h*r + 2*d*h + d*r**2 + 9*d*r - 4*d - 12*h*hF*omG*r + 4*h*hF*omG + 4*hF*omG*r + 4*hF*omG)/(2*(3*h*r - h - r - 1)), -(h*r**2 - 16*h*r + 7*h - 3*r**2 - 8*r + 19)/(32*(3*h*r - h - r - 1)), 1]
+1 H30 kap*(h*r - 1)/12
+1 J kap*(h*r - 1)/4
+complete

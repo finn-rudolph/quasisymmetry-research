@@ -1,0 +1,13 @@
+degree 8
+row W30 top degree -3
+row W31 top degree -3
+row H30 top degree -2
+row DH30 top degree -3
+row H41 top degree -4
+row H42 top degree -4
+angular constant terms vanish mod q8 for H30, DH30, H41, H42
+rows ('H30', 'DH30', 'H41') det nonzero True gcd degree with q8 0
+rows ('H30', 'DH30', 'H42') det nonzero True gcd degree with q8 0
+rows ('H30', 'H41', 'H42') det nonzero True gcd degree with q8 0
+rows ('DH30', 'H41', 'H42') det nonzero True gcd degree with q8 0
+complete

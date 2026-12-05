@@ -1,0 +1,13 @@
+mode second:-3 params {'o': '131272/32279', 'eta': '-3628132819/891933328', 'chi': '25440990365/69570799584'}
+rate polynomial h + 3
+rows built {'W30': 502, 'W31': 494, 'H30': 208, 'H41': 1134, 'H42': 1133, 'Jn': 358}
+row W30 top degree -3 terms 304 of 502 profile symbols in top ['mGGG']
+row W31 top degree -3 terms 295 of 494 profile symbols in top []
+row H30 top degree -2 terms 133 of 208 profile symbols in top ['lFF', 'w']
+row H41 top degree -4 terms 693 of 1134 profile symbols in top ['lFF', 'w']
+row H42 top degree -4 terms 697 of 1133 profile symbols in top ['lFF', 'mGGG', 'w']
+row Jn top degree -3 terms 249 of 358 profile symbols in top ['lFF', 'w']
+pivots ('W30', 'H30') det mod q nonzero: True | z_1 equals the lane's ordinary z_1: True
+constant terms (angular equations) vanish mod q for PH, P41, P42 at all three shifts
+3x3 determinant (PH, P41, P42) at (2,3) mod q: nonzero True | gcd with q has degree 0
+complete

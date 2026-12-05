@@ -1,0 +1,4 @@
+static V-field value 0
+w1 -(h**2*r - 3*h**2 - 16*h*r - 8*h + 7*r + 19)/(32*(3*h*r - h - r - 1))
+w1 - z1(h,r) 0
+complete

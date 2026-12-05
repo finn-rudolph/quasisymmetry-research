@@ -1,0 +1,4 @@
+equations 16 variables ['chi', 'eta', 'o', 'zi', 'h']
+dimension 0 vdim 10
+univariate in h 9261*h**10 - 94206*h**9 + 204640*h**8 + 702318*h**7 - 1482162*h**6 - 524866*h**5 + 7766016*h**4 + 17735874*h**3 + 10569861*h**2 - 2525040*h + 127008
+complete

@@ -1,0 +1,13 @@
+r,h = 2 3 o = 69/16
+  H -4*eta - 1679/87
+  c_sum 7*chi/8 - 37/256
+  d_difference 5*chi/4 + 459/1024
+r,h = 3 5 o = 39/8
+  H -4*eta - 164303/7344
+  c_sum 5*chi/4 - 4999/156672
+  d_difference 2*chi + 3773/8704
+r,h = -3 1/2 o = 123/32
+  H -4*eta - 12097/816
+  c_sum 5553/34816 - chi
+  d_difference 5*chi/16 + 91313/278528
+complete
