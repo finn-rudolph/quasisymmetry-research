@@ -1,0 +1,8 @@
+H30 total degree mine 7 lane 7 ratio -3
+W30 total degree mine 10 lane 10 ratio 1
+W31 total degree mine 8 lane 8 ratio 1
+H40 total degree mine 13 lane 13 ratio -3
+H41 total degree mine 13 lane 13 ratio -1
+H42 total degree mine 13 lane 13 ratio -1
+H43 total degree mine 13 lane 13 ratio -3
+H44 total degree mine 11 lane 11 ratio -1

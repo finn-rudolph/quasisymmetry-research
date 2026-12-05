@@ -1,0 +1,7 @@
+moving 1 normal pivot H30 -144896/3 independent rows ['L4_W11', 'W30', 'W31']
+cleared row determinant -12271867653150167126618669056/27
+moving 1 independent parameter constraints [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+constant 1 normal pivot H30 -256/3 independent rows ['L4_W11', 'W30', 'W31']
+cleared row determinant 1565704557953024/27
+constant 1 independent parameter constraints [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+complete

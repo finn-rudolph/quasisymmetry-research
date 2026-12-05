@@ -1,0 +1,14 @@
+spin_certificate status=0 time=2s
+position_constant status=0 time=2s
+position_transverse status=0 time=4s
+maximal_certificate status=0 time=4s
+conic_certificate status=0 time=3s
+kinematic_certificate status=0 time=1s
+tie_models status=0 time=3s
+affine_second_fast status=0 time=8s
+threefold_position status=0 time=3s
+surface_diagonal status=0 time=2s
+degree_bound status=0 time=2s
+super_faces status=0 time=2s
+position_samples status=0 time=190s
+done

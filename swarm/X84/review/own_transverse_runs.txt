@@ -1,0 +1,52 @@
+== moving 1 12
+moving j0 1 C3 pivot of E n at sigma = n = 0, e = 0: -32
+  C3 zeroth order vanishes through e^5: True | n-coeff at e=0: 0 | sigma-coeff at e=0: 0
+  W11 zeroth order vanishes through e^5: True | n-coeff at e=0: 0 | sigma-coeff at e=0: 2048/5*kk - 7168/5*GG
+  H30 zeroth order vanishes through e^5: True | n-coeff at e=0: -144896/3 | sigma-coeff at e=0: -42357632/15*kk + 4317440/3*bC + 365312/15*GG
+  W30 zeroth order vanishes through e^5: True | n-coeff at e=0: 416768 | sigma-coeff at e=0: 121795328/5*kk - 12446208*bC - 1156608/5*GG
+  W31 zeroth order vanishes through e^5: True | n-coeff at e=0: -114688 | sigma-coeff at e=0: -33918976/5*kk + 3432448*bC + 24576/5*GG
+  cross-product matrix (rows W11, W30, W31; columns k, bC, G):
+    [296747008/15, 0, -1038614528/15]
+    [-1883242496/5, -4034920448/3, -15337521152/15]
+    [-3787456512, 729808896, -7667187712/3]
+  determinant: 12271867653150167126618669056/27
+complete
+== moving 3 12
+moving j0 3 C3 pivot of E n at sigma = n = 0, e = 0: -288/49
+  C3 zeroth order vanishes through e^5: True | n-coeff at e=0: 0 | sigma-coeff at e=0: 0
+  W11 zeroth order vanishes through e^5: True | n-coeff at e=0: 0 | sigma-coeff at e=0: -165888/5831*kk - 1907712/40817*GG
+  H30 zeroth order vanishes through e^5: True | n-coeff at e=0: -5202432/2401 | sigma-coeff at e=0: -59669209728/2000033*kk - 638660352/16807*bC - 269349120/285719*GG
+  W30 zeroth order vanishes through e^5: True | n-coeff at e=0: -129143808/16807 | sigma-coeff at e=0: -1479745366272/14000231*kk - 2269223424/16807*bC - 6785524224/2000033*GG
+  W31 zeroth order vanishes through e^5: True | n-coeff at e=0: -91570176/117649 | sigma-coeff at e=0: -1095980544000/98001617*kk - 11318206464/823543*bC - 21897216/285719*GG
+  cross-product matrix (rows W11, W30, W31; columns k, bC, G):
+    [-863021039616/14000231, 0, -9924741955584/98001617]
+    [155802434273280/686011319, -159334017269760/282475249, -516457321463808/4802079233]
+    [-4853963610390528/4802079233, -399958654058496/1977326743, 19082326239608832/33614554631]
+  determinant: 38396253660591539916964782353102911045632/459986536544739960976801
+complete
+== constant 2 12
+constant j0 2 C3 pivot of E n at sigma = n = 0, e = 0: 8
+  C3 zeroth order vanishes through e^5: True | n-coeff at e=0: 0 | sigma-coeff at e=0: 0
+  W11 zeroth order vanishes through e^5: True | n-coeff at e=0: 0 | sigma-coeff at e=0: 256*bC - 64*GG
+  H30 zeroth order vanishes through e^5: True | n-coeff at e=0: -256/3 | sigma-coeff at e=0: 3200*bC*I - 64*GG*I
+  W30 zeroth order vanishes through e^5: True | n-coeff at e=0: -256*I | sigma-coeff at e=0: 64*kk*I + 10880*bC - 384*GG
+  W31 zeroth order vanishes through e^5: True | n-coeff at e=0: 512 | sigma-coeff at e=0: -128*kk - 3072*bC*I - 256*GG*I
+  cross-product matrix (rows W11, W30, W31; columns k, bC, G):
+    [0, 65536/3, -16384/3]
+    [16384*I/3, 5242880/3, -49152]
+    [-32768/3, 1376256*I, -163840*I/3]
+  determinant: -1565704557953024/27
+complete
+== moving 1 14
+moving j0 1 C3 pivot of E n at sigma = n = 0, e = 0: -32
+  C3 zeroth order vanishes through e^7: True | n-coeff at e=0: 0 | sigma-coeff at e=0: 0
+  W11 zeroth order vanishes through e^7: True | n-coeff at e=0: 0 | sigma-coeff at e=0: 2048/5*kk - 7168/5*GG
+  H30 zeroth order vanishes through e^7: True | n-coeff at e=0: -144896/3 | sigma-coeff at e=0: -42357632/15*kk + 4317440/3*bC + 365312/15*GG
+  W30 zeroth order vanishes through e^7: True | n-coeff at e=0: 416768 | sigma-coeff at e=0: 121795328/5*kk - 12446208*bC - 1156608/5*GG
+  W31 zeroth order vanishes through e^7: True | n-coeff at e=0: -114688 | sigma-coeff at e=0: -33918976/5*kk + 3432448*bC + 24576/5*GG
+  cross-product matrix (rows W11, W30, W31; columns k, bC, G):
+    [296747008/15, 0, -1038614528/15]
+    [-1883242496/5, -4034920448/3, -15337521152/15]
+    [-3787456512, 729808896, -7667187712/3]
+  determinant: 12271867653150167126618669056/27
+complete

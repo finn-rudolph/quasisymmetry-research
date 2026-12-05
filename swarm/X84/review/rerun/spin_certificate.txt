@@ -1,0 +1,10 @@
+C3 unique joint minimal layer (-1, -4)
+H30 unique joint minimal layer (-2, -6)
+W30 unique joint minimal layer (-3, -7)
+H40 unique joint minimal layer (-3, -8)
+trace lower faces (-2,-4),(0,-5); first forcing checked
+weighted forms in (a,P,U,V,B) of weights (1,1,2,3,4):
+W30+3 H30 -> 208 P^2; H30|P=0 -> 32(4a^2+U)/3
+H40|P=0,U=-4a^2 -> 32a^2/3
+E H30 on the remaining face -> 32V/3; E^2 H30 -> -160 beta B/3
+complete

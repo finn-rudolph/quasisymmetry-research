@@ -1,0 +1,14 @@
+C3 weight 1 - 2 p -x^2*omF + 4*x^2 + 4*s*s2 - 4*y*y2 + 4*s1^2 - 4*y1^2
+L4_W11 weight 1 - 3 p 8*s*y3 - 8*y*s3 + 8*s1*y2 - 8*s2*y1
+H30 weight 2 - 4 p -8/3*s*s4 + 8/3*y*y4 - 16/3*s1*s3 - 8/3*s2^2 + 16/3*y1*y3 + 8/3*y2^2
+H31 weight 1 - 4 p 4*s*y4 - 4*y*s4 + 8*s1*y3 - 8*s3*y1
+H32 weight 1 - 3 p -2*x^2*s1*omF + 8*x^2*s1 - 8*s*y*y3 + 8*s*s1*s2 + 8*y^2*s3 - 16*y*s1*y2 + 8*y*s2*y1 + 8*s1^3 - 8*s1*y1^2
+H33 weight 1 - 4 p -4/3*s*y4 + 4/3*y*s4 - 8/3*s1*y3 + 8/3*s3*y1
+W30 weight 2 - 5 p -4*s*y5 + 4*y*s5 - 4*s1*y4 + 4*s4*y1
+W31 weight 2 - 5 p 4*s*s5 - 4*y*y5 + 4*s1*s4 - 8*s2*s3 - 4*y1*y4 + 8*y2*y3
+H40 weight 3 - 6 p 5/6*s*s6 - 5/6*y*y6 + 5/3*s1*s5 + 11/6*s2*s4 + s3^2 - 5/3*y1*y5 - 11/6*y2*y4 - y3^2
+H41 weight 2 - 6 p -2*s*y6 + 2*y*s6 - 4*s1*y5 - 2*s2*y4 + 2*s4*y2 + 4*s5*y1
+H42 weight 2 - 6 p s*s6 - y*y6 + 2*s1*s5 - s2*s4 - 2*s3^2 - 2*y1*y5 + y2*y4 + 2*y3^2
+H43 weight 2 - 6 p 2/3*s*y6 - 2/3*y*s6 + 4/3*s1*y5 + 2/3*s2*y4 - 2/3*s4*y2 - 4/3*s5*y1
+H44 weight 2 - 6 p -1/2*s*s6 + 1/2*y*y6 - s1*s5 + 1/2*s2*s4 + s3^2 + y1*y5 - 1/2*y2*y4 - y3^2
+complete

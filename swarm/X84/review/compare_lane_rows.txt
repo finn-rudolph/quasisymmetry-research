@@ -1,0 +1,13 @@
+C3 terms 31 31 t-shift 0 ratio 1 EQUAL up to scalar
+L4_W11 terms 88 88 t-shift 1 ratio 1 EQUAL up to scalar
+H30 terms 264 264 t-shift 0 ratio 1 EQUAL up to scalar
+H31 terms 215 215 t-shift 1 ratio 1 EQUAL up to scalar
+H32 terms 139 139 t-shift 1 ratio 1 EQUAL up to scalar
+H33 terms 214 214 t-shift 1 ratio 1 EQUAL up to scalar
+W30 terms 610 610 t-shift 1 ratio 1 EQUAL up to scalar
+W31 terms 559 559 t-shift 1 ratio 1 EQUAL up to scalar
+H40 terms 1613 1613 t-shift 0 ratio 1 EQUAL up to scalar
+H41 terms 1498 1498 t-shift 1 ratio 1 EQUAL up to scalar
+H42 terms 1492 1492 t-shift 1 ratio 1 EQUAL up to scalar
+H43 terms 1471 1471 t-shift 1 ratio 1 EQUAL up to scalar
+H44 terms 1324 1324 t-shift 1 ratio 1 EQUAL up to scalar

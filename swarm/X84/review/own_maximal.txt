@@ -1,0 +1,21 @@
+C3 min t-weight -1 | own leading form / table * r^2: 1
+H30 min t-weight -2 | own leading form / table * r^4: 1
+W31 min t-weight -2 | own leading form / table * r^5: 1
+W11 min t-weight -1 | own leading form / table * r^3: 1
+bilinear cancels: True
+single part: -4*(w - 5)*(w - 3)*(4*w**3 - 45*w**2 + 132*w - 71)  = -4(w-5)(w-3)f: True
+profile: pC(3) * (-2H) = 0 ; pH(6) * (-4K) = 132 K
+f irreducible over Q: True  f(3), f(5), f(6): 28 -36 -35
+trace at order RZ: -24*(2*lam**2 - 14*lam + 23)  gcd with f: 1
+C3 on (s, q): 0
+(1) on s with K = -35C/11: 0
+H30 with the stated M: 0
+  T^2 coefficient: 7*Dc**2/4
+  T^24 coefficient: -9*Cc**2*(11*Cc - 1)/2420
+  T^20 coefficient: B**2*(20484*Cc - 1265)/71280
+  with D = B = 0, coefficients: {24: -9*Cc**2*(11*Cc - 1)/2420, 19: Cc*Ic*(11*Cc - 1)/11, 18: -Cc*(90*A*Cc - 9*A - 1100*Cc*G + 100*G - 6*Hs)/1100, 13: Ic*(30*A*Cc - 3*A - 2*Hs)/15, 12: -(3780*A**2*Cc - 297*A**2 - 26400*A*Cc*G + 3960*A*Cc*Hs + 2640*A*G - 396*A*Hs - 118800*Cc**2*F + 8640*Cc*F + 1760*G*Hs - 132*Hs**2)/13200, 7: Ic*(A**2 - 4*F), 6: G*(A**2 - 4*F)}
+C = 0 : Delta = A**2 - 4*F + T**6*(-A/5 - 2*Hs/15)
+C = 1/11 : Delta = A**2 - 4*F + T**6*(-A/55 - 2*Hs/15)
+  trace coefficient of R y at weight 9/2, C = 0 : 3/2
+  trace coefficient of R y at weight 9/2, C = 1/11 : -27/22
+complete

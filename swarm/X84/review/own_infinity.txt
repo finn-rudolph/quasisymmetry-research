@@ -1,0 +1,43 @@
+(a) C3 terms of s-degree 2*dd, leading coefficient: -4*A**2*t*(dd + 1)*(f - 1)*(f + 1)
+    other degrees: [0, 1, 2, 3, dd, dd + 1, dd + 2]  all < 2dd for dd>2: True
+(b) C3 h_max 4 distinct non-jet factors in the top form: [{'t': 1}]
+(b) W11 h_max 5 distinct non-jet factors in the top form: [{'t': 2}]
+(b) W30 h_max 7 distinct non-jet factors in the top form: [{'t': 3}]
+(b) W31 h_max 7 distinct non-jet factors in the top form: [{'t': 3}]
+(b) H30 h_max 6 distinct non-jet factors in the top form: [{'t': 2}]
+(b) H31 h_max 6 distinct non-jet factors in the top form: [{'t': 2}]
+(b) H32 h_max 6 distinct non-jet factors in the top form: [{'t': 2}]
+(b) H33 h_max 6 distinct non-jet factors in the top form: [{'t': 2}]
+(b) H40 h_max 8 distinct non-jet factors in the top form: [{'t': 3}]
+(b) H41 h_max 8 distinct non-jet factors in the top form: [{'t': 3}]
+(b) H42 h_max 8 distinct non-jet factors in the top form: [{'t': 3}]
+(b) H43 h_max 8 distinct non-jet factors in the top form: [{'t': 3}]
+(b) H44 h_max 8 distinct non-jet factors in the top form: [{'t': 3}]
+(b) trace h_max 5 distinct non-jet factors in the top form: [{'t': 2}]
+(c) C3 top form: -4*(-S2s + 2*r*v + r*z - u**2 - 2*u + v**2)  -> S_2 = 2*r*v + r*z - u**2 - 2*u + v**2
+    delta u = 2*r*v + r*z - 3*u**2 - 2*u + v**2
+    W11 numerator coefficient of delta z: -8*(r - 1)*(r + 1)  (denominator 1 )
+    delta z = (4*r**2*u*v + 8*r**2*v + 2*r**2*z - 3*r*u**3 - 4*r*u**2 + 3*r*u*v**2 - 8*r*u - 4*r*v*z + u**2*v + 4*u*z - v**3 - 2*z)/((r - 1)*(r + 1))
+    C3, W11 vanish in the field: True True
+(d) constant ratio: z = [r*u*(-u - 2)]
+    delta u = -u*(3*u + 2)
+    W31 at constant ratio: -32*u*(r - 1)*(r + 1)*(12*u**4 + 31*u**3 + 30*u**2 + 4*u + 8)
+    H30 at constant ratio: 16*(r - 1)*(r + 1)*(16*r**2*u**2 + 14*r**2*u + 8*r**2 - 4*u**4 - u**3 + 22*u + 8)/3
+    W30 at constant ratio: -8*r*(r - 1)*(r + 1)*(6*r**2*u**2 + 28*r**2*u + 16*r**2 - 39*u**4 - 62*u**3 + 54*u**2 + 12*u + 16)
+    H40 at constant ratio: -4*(r - 1)*(r + 1)*(468*r**4*u**2 + 536*r**4*u + 216*r**4 - 258*r**2*u**4 - 552*r**2*u**3 + 908*r**2*u**2 + 976*r**2*u + 384*r**2 - 432*u**6 - 627*u**5 - 316*u**4 - 36*u**3 - 840*u**2 - 72*u + 168)/3
+    at u = 0 : {'W31': 0, 'H30': 128*(r - 1)*(r + 1)*(r**2 + 1)/3}
+    at u = -2/3 : {'W31': 20480*(r - 1)*(r + 1)/81, 'H30': 64*(r - 1)*(r + 1)*(117*r**2 - 145)/243}
+(e) W30 vanishes on the conic: True
+(e) W31 vanishes on the conic: True
+(e) H30 vanishes on the conic: True
+(e) H31 vanishes on the conic: True
+(e) H32 vanishes on the conic: True
+(e) H33 vanishes on the conic: True
+(e) H40 vanishes on the conic: True
+(e) H41 vanishes on the conic: True
+(e) H42 vanishes on the conic: True
+(e) H43 vanishes on the conic: True
+(e) H44 vanishes on the conic: True
+complete
+
+[exited with code 0]

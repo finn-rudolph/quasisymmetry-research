@@ -1,0 +1,7 @@
+H30 after W31: 256/3*c*d^2*u^2*s^4 8192*c^2*d^2*u^2*s^4 256*c*d*u^2*s^3
+W30 after W31: 768*c*d^2*u^3*s^4 24576*c^2*d^2*u^3*s^4 1536*c*d*u^3*s^3
+H41 after W31: -192*c*d^2*u^3*s^5 0 0
+mixed terms with positive T contain additional small factors
+Euler weights: 1-m-5p and 2-6p; exponential faces checked on both sign charts
+critical 0<m<1: only -16*x*s5
+complete

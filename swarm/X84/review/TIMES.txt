@@ -1,0 +1,13 @@
+own_spin.py status=0 time=1.2048s
+own_spin_l2.py status=0 time=.99727s
+own_infinity.py status=0 time=233.61s
+compare_lane_rows.py status=0 time=2.3549s
+compare_limits.py status=0 time=6.5977s
+own_transverse.py moving 1 12 status=0 time=3.1538s
+own_transverse.py moving 3 12 status=0 time=3.6682s
+own_transverse.py constant 1 12 status=0 time=1.0166s
+own_transverse.py constant 2 12 status=0 time=1.0211s
+own_transverse.py moving 1 14 status=0 time=3.8494s
+own_maximal.py status=0 time=6.0371s
+own_faces.py status=0 time=5.9048s
+done

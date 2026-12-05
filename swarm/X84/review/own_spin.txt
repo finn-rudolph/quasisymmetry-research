@@ -1,0 +1,28 @@
+Part 1: layers (I,K)
+C3 joint min (-1, -4) in support: True
+H30 joint min (-2, -6) in support: True
+W30 joint min (-2, -7) in support: True
+H40 joint min (-3, -8) in support: True
+W31 joint min (-1, -7) in support: True
+H41 joint min (-2, -8) in support: True
+trace joint min (-1, -5) in support: False
+  trace layers with i+2k<=-9: [(-1, -4), (1, -5)]  min i -1 min k -5  all i+2k>=-9: True
+  (-1,-4) layer terms: [((3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0), -40), ((2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0), -52)]
+C3 lowest weight 0
+C3 residue: -8*a*P - 4*P^2 - 4*Y2s
+coefficient of Y2 in normalized C3: -4
+Y2 lowest weight 2  weight<=2 part: -2*a*P - P^2
+coefficient of S3 in trace: 8*t^2*a^2 - 8
+S3 lowest weight 4
+C3 in computed field (should be 0 to weight 6 ): True
+trace in computed field (should be 0 to weight 6 ): True
+H30 lowest weight 2 : 128/3*a^2 + 64*a*P + 256/3*P^2 + 32/3*U
+W30 lowest weight 2 : -128*a^2 - 192*a*P - 48*P^2 - 32*U
+H40 lowest weight 2 : -288*a^2 - 640*a*P - 624*P^2 - 224/3*U
+W30+3H30 lowest 2 208*P^2
+E H30 lowest weight 3 ; its form at a=P=U=0: 32/3*V
+E^2 H30 lowest weight 4 ; its form at a=P=U=V=0: -160/3*b*B
+weight-3 layer of E H30 at a=P=U=0: 32/3*V
+weight-4 layer of E^2 H30 at a=P=U=V=0: -160/3*b*B
+filtration: E raises no weight below: Y2 wt 2 S3 wt 4
+complete

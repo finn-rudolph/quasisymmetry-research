@@ -1,0 +1,4 @@
+zd degree <= 7 z3 degree <= 17 polynomial field <= 17
+fixed row state-degree bounds {'C3': 9, 'L4_W11': 25, 'H30': 42, 'H31': 41, 'H32': 26, 'H33': 41, 'W30': 58, 'W31': 58, 'H40': 75, 'H41': 74, 'H42': 74, 'H43': 74, 'H44': 74}
+successive component degree bounds [8, 600, 369600, 136610073600, 18662312211183178137600, 348281897067676763709573587692673535383961600]
+complete

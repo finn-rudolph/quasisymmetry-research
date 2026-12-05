@@ -1,0 +1,4 @@
+moment identities checked for L = 0
+moment identities checked for L = 1
+intermediate critical Euler coefficient -16*x*s5
+complete
