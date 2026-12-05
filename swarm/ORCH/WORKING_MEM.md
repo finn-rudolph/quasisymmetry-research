@@ -39,11 +39,9 @@ request, S4 by hand, X72's write-up, P6's map.
   corrected Relation wording (X86 REVIEW Relation 2 drops "X84 V6 and V7"; X86 REVIEW Next steps 3 overstates).
 - **X84/X86 late check RUNNING** (API referee, api:dfc4fa43..., from 16:21, cores 12-15, 2 GB, cap $40; log
   api_X84_X86.jsonl): X84 REVIEW_3 verdict 5, X86 REVIEW_1 verdicts 11, 12; dated addenda to both reviews.
-- **QUEUED (the user, 5 Dec 16:3x): late X78 referee on API credits** on the first free core block (cap $40; X78.cores
-  rewritten). Task: X78 REVIEW.md "Missing for ACCEPTED" of verdicts 1 and 4 (own recomputations: proj6_active
-  coefficients, proj6_one_certificate unit ideal, irregular_axial m = p expansion, irregular_weight tie table); also
-  whether (T)'s h_F != 0 tree uses X78's CLAIM results 5, 6 or only X84/X86's treatment. Dated addendum to X78
-  REVIEW.md.
+- **X78 late check RUNNING** (API referee, api:a8ffff26..., from 16:45, cores 0-7, 3 GB, cap $40; log api_X78.jsonl):
+  verdicts 1 and 4 to ACCEPTED (X75 inputs now ACCEPTED by X88); does (T)'s h_F != 0 tree use X78 results 5, 6?
+  Dated addendum to X78 REVIEW.md.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
@@ -55,7 +53,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
   credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
   from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 X88 (brief writer, then lane, 3 GB); 8-11 X87 (4 GB); 12-15 the X84/X86 late check (2 GB); 16-19 mine.
+- **Cores now:** 0-7 X78's late check (3 GB); 8-11 X87 (4 GB); 12-15 the X84/X86 late check (2 GB); 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
