@@ -70,7 +70,8 @@ subagent: no SendMessage and no completion notice from the Agent tool.
   resume). Claude in the repository: SendMessage to the ID in `swarm/.state/<ID>.agent`. Independent lanes:
   `independent_lane.sh --stop <ID>`, then `--resume <ID> <file> <hours>` (never a raw `claude --resume`, which
   escapes the memory cap and the core pinning).
-- Resuming a paused Codex lane: rename `swarm/<ID>/result.md` to `result_<n>.md` if it exists; check
+- Resuming a paused Codex lane: rename `swarm/<ID>/result.md` to `result_<n>.md` and `REVIEW.md` to `REVIEW_<n>.md`
+  if they exist (`git mv`; n the session's number, the same for both: `rules/REFEREE.md`); check
   `pgrep -f "^codex exec resume $(cat swarm/.state/<ID>.thread)"` prints nothing; then
   `CODEX_THREAD=$(cat swarm/.state/<ID>.thread) CODEX_RESUME_MSG=<file> setsid nohup swarm/ORCH/codex_lane.sh <ID>
   <a-b> >/dev/null 2>&1 & disown`.

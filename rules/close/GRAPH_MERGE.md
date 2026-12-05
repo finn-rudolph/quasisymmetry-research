@@ -4,7 +4,8 @@ You bring the results of round R<n> of the quasisymmetry swarm (`~/Code/mhd`, br
 graph. Read `rules/COMMON.md` and `knowledge/graph/README.md`. Cores <a-b>. The last merge was commit
 <last merge commit>.
 
-Input: every review that changed since then, addenda and later reviews (`REVIEW_<n>.md`) included:
+Input: every review that changed since then, addenda and the reviews of a lane's earlier sessions (`REVIEW_<n>.md`)
+included:
 `git diff --name-only <last merge commit> -- 'swarm/*/REVIEW.md' 'swarm/*/REVIEW_*.md'`.
 
 For each review, from its sections Verdicts, Relation to the graph and Open questions:

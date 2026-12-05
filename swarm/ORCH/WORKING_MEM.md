@@ -67,7 +67,7 @@ request, S4 by hand, X72's write-up, P6's map.
   Successor lanes in Next lanes; ask the user. Graph texts: the three reviews' "Relation to the graph".
 - **X86 RUNNING** (lane 1 of X84's REVIEW_3: the mechanical loci of the intermediate pair at p = 1): Astra max, cores
   0-7, 3 GB, 4 h from 5 Dec 08:27; pointer brief, no brief writer. **X84 ratio check RUNNING** (Opus, cores 8-11,
-  3 GB, 1-2 h; REVIEW_3 Next steps 2: F/(VL) = 1, -1/3 at 1 < p < 2), writes REVIEW_4.md.
+  3 GB, 1-2 h; REVIEW_3 Next steps 2: F/(VL) = 1, -1/3 at 1 < p < 2), a dated addendum to REVIEW_3.md.
 - **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
   structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
   6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do

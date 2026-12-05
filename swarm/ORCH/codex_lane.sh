@@ -24,7 +24,7 @@
 # (with a time limit: at most CODEX_FINAL_MIN minutes, default 15).
 # Logs: swarm/.state/codex_<ID>.jsonl (events), swarm/.state/codex_<ID>.log (one line per turn),
 #       swarm/.state/<ID>.thread (session id), swarm/.state/<ID>.last.md (last message of the last turn).
-# To continue an existing session (after its referee: rename result.md to result_<n>.md first):
+# To continue a session (after its referee: rename result.md, REVIEW.md to result_<n>.md, REVIEW_<n>.md first):
 #   CODEX_THREAD=<id> CODEX_RESUME_MSG=<file with the focused message> swarm/ORCH/codex_lane.sh ...
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

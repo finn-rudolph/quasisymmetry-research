@@ -34,8 +34,9 @@ summary. Your work is split into two phases:
      developed? Feel free to introduce your own ideas now. Even if a lane did not answer its question, its
      techniques might be very valuable.
 
-Write `swarm/<ID>/REVIEW.md`; if it exists already (a continuation, a second referee), `swarm/<ID>/REVIEW_<n>.md` with
-the next free n (2, 3, ...). No other names: the graph merge reads only these.
+Write `swarm/<ID>/REVIEW.md`. Before a continuation the orchestrator renames the earlier session's files together,
+`result.md` to `result_<n>.md` and `REVIEW.md` to `REVIEW_<n>.md` (n the session's number), so a report and its review
+share a number. No other names: the graph merge reads only these.
 - **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
 - **Errors and overstatements:** file and line, and the correct statement.
 - **Relation to the graph:** per result, whether it is new, already known, or contradicts a fact (with the fact's
@@ -63,4 +64,6 @@ When a cluster result arrives after the lane's review, check:
 - the answer is read correctly (unit, basis or no answer; lint, guards, prime);
 - what it means for the lane's results.
 
-Add a short dated addendum to the lane's `REVIEW.md`. Several results may be checked together.
+Add a short dated addendum to the review of the session that produced the result (`REVIEW.md`, or `REVIEW_<n>.md`
+of an earlier session). Several results may be checked together. A later check of single results of a session (not
+a cluster result) is an addendum in the same way.
