@@ -1,0 +1,50 @@
+cluster_out.py copy of job 31700874 (request ORCH/pin_test), 12-04 22:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31700874|ORCH-pintest-b|mit_preemptable|COMPLETED|0:0|00:00:24|00:05:00|2026-12-04T21:22:01|2026-12-04T21:22:25|0|node1912|32|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/pin_test/b_%j.out
+31700874.batch|batch||COMPLETED|0:0|00:00:24||2026-12-04T21:22:01|2026-12-04T21:22:25||node1912|32||253292K||
+31700874.extern|extern||COMPLETED|0:0|00:00:25||2026-12-04T21:22:01|2026-12-04T21:22:26||node1912|32||||
+
+== Slurm log b_31700874.out (1731 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/pin_test/b_31700874.out
+host node1912 job 31700874 restart 0 start 2026-12-04T21:22:05-05:00 checkout f4edcc23: bash swarm/ORCH/cluster/pin_test.sh 32 20
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+pin: layout node1912: 32 CPUs, 32 cores, numa_balancing 1
+pin: layout node1912: NUMA node 0: 9 of our CPUs, memory 188 GB
+pin: layout node1912: NUMA node 1: 23 of our CPUs, memory 189 GB
+pin: workers pinned, slot order 16 17 30 31 32 45 46 47 84 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 163 168 169 170 171 172 173
+worker 1 cpu 16 cpu-seconds 19.9
+worker 2 cpu 17 cpu-seconds 19.9
+worker 3 cpu 30 cpu-seconds 19.9
+worker 4 cpu 31 cpu-seconds 19.9
+worker 5 cpu 32 cpu-seconds 19.9
+worker 6 cpu 45 cpu-seconds 19.9
+worker 7 cpu 46 cpu-seconds 19.9
+worker 8 cpu 47 cpu-seconds 19.9
+worker 9 cpu 84 cpu-seconds 19.9
+worker 10 cpu 96 cpu-seconds 19.9
+worker 11 cpu 97 cpu-seconds 19.9
+worker 12 cpu 98 cpu-seconds 19.9
+worker 13 cpu 99 cpu-seconds 19.9
+worker 14 cpu 100 cpu-seconds 19.9
+worker 15 cpu 101 cpu-seconds 19.9
+worker 16 cpu 102 cpu-seconds 19.9
+worker 17 cpu 103 cpu-seconds 19.9
+worker 18 cpu 104 cpu-seconds 19.9
+worker 19 cpu 105 cpu-seconds 19.9
+worker 20 cpu 106 cpu-seconds 19.9
+worker 21 cpu 107 cpu-seconds 19.9
+worker 22 cpu 108 cpu-seconds 19.9
+worker 23 cpu 109 cpu-seconds 19.9
+worker 24 cpu 110 cpu-seconds 19.9
+worker 25 cpu 111 cpu-seconds 19.9
+worker 26 cpu 163 cpu-seconds 19.9
+worker 27 cpu 168 cpu-seconds 19.9
+worker 28 cpu 169 cpu-seconds 19.9
+worker 29 cpu 170 cpu-seconds 19.9
+worker 30 cpu 171 cpu-seconds 19.9
+worker 31 cpu 172 cpu-seconds 19.9
+worker 32 cpu 173 cpu-seconds 19.9
+pin_test: 32 workers, mean 19.90 cpu-seconds of 20
+rc=0 end 2026-12-04T21:22:25-05:00
+
