@@ -1,0 +1,32 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+chart N=2 M=5 K=6: m=5/2, p=3, order 3, profile general
+rows built 0.6 s
+ before normals: W30 lowest weight 1
+ before normals: W31 lowest weight 1
+ before normals: H30 lowest weight 1
+ before normals: H31 lowest weight None
+ before normals: H32 lowest weight None
+ before normals: H33 lowest weight None
+ before normals: H40 lowest weight 1
+ before normals: H41 lowest weight 1
+ before normals: H42 lowest weight 1
+ before normals: H43 lowest weight 1
+ before normals: H44 lowest weight 1
+W30,W31 normal determinant in (n, z): -3/4*ic^3*id^2*X^6*w4^3
+  n [q^1] = -1/6*c*iU*X^3*w4 - 8/3*d*U*X
+  n [q^2] = 29/36*c^2*iU^2*X^4*w4 - 26*c*d*X^2 + 1792/9*d^2*U^2*iw4
+  z [q^1] = -1/6*U*X
+  z [q^2] = 119/72*c*X^2 - 224/9*d*U^2*iw4
+H30 after normals: first q-order 2: (-175/54, [(w4, 1), (X, 4)])
+H31 after normals: zero through q^3
+H32 after normals: zero through q^3
+H33 after normals: zero through q^3
+H40 after normals: first q-order 3: (-4025/27648, [(w4, 1), (16*ic*U + id*iU*X^2*w4, 1), (X, 5)])
+H41 after normals: first q-order 3: (-805/4608, [(w4, 1), (16*ic*U - id*iU*X^2*w4, 1), (X, 5)])
+H42 after normals: first q-order 3: (-805/4608, [(w4, 1), (16*ic*U + id*iU*X^2*w4, 1), (X, 5)])
+H43 after normals: first q-order 3: (805/13824, [(w4, 1), (16*ic*U - id*iU*X^2*w4, 1), (X, 5)])
+H44 after normals: first q-order 3: (805/9216, [(w4, 1), (16*ic*U + id*iU*X^2*w4, 1), (X, 5)])
+tangency n: first q-order 3: (-805/1728, [(X, 1), (c^2*iU^2*X^4*w4 - 16*c*d*X^2 + 256*d^2*U^2*iw4, 1)])
+tangency z: first q-order 3: (-805/1728, [(X, 1), (c*X^2 - 32*d*U^2*iw4, 1)])
+complete 0.6 s

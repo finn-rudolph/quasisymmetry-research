@@ -1,0 +1,21 @@
+C3 pivot on e^2 D^2 d: 8*c
+W11 pivot on e^3 D^3 c: 32*d
+W30 least q-power monomials (i, a, j, profile): [(3, 0, 5, ()), (3, 0, 5, ()), (3, 0, 5, ()), (3, 0, 5, ())] ... 6
+  q^0 part at n = z = 0: 0
+W31 least q-power monomials (i, a, j, profile): [(3, 0, 5, ()), (3, 0, 5, ()), (3, 0, 5, ()), (3, 0, 5, ())] ... 8
+  q^0 part at n = z = 0: 0
+H30 least q-power monomials (i, a, j, profile): [(2, 0, 4, ()), (2, 0, 4, ()), (2, 0, 4, ()), (2, 0, 4, ())] ... 7
+  q^0 part at n = z = 0: 0
+H30 raw monomials with h < 0 (i, a, j, jets, profiles, coeff): [(0, 3, 0, (), (('omF', 1), ('omG', 1)), -4/3), (0, 3, 0, (), (('lFG', 1),), -8/3)]
+Laurent part of H30: (-4/3, [(L, 1), (q, 1), (X, 1), (16*U*V*omG - U*omG*L - V*omG*L + 4*X^2*omG + 2*X^2*lFG - n*omG, 1)])
+  equals -(4/3) K q L X^3 with K = 2 lFG + omF omG: True
+W30 at q=n=z=0: 0
+W31 at q=n=z=0: 0
+Hreg at q=n=z=0: 0
+(n, z) minor of W30, W31: (-1/32, [(V, 1), (U, 1), (192*U*V - 16*U*L - 16*V*L + L^2, 1), (512*U*V - 24*U*L - 24*V*L + L^2, 1), (id, 2), (ic, 3)])
+augmented 3x3 determinant (identically in L): 0
+normal determinant at L = 0: -3072*ic^3*id^2*U^3*V^3
+regular H30 after the normal solve, at L = 0: q^1 coefficient 0
+regular H30 after the normal solve, at L = 0: q^2 coefficient -1400/27*U*V*X^2
+complete
+time 1.1 s

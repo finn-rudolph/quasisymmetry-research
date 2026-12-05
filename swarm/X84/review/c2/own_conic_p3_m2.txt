@@ -1,0 +1,18 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+orientation: stationary c
+chart N=1 M=2 K=3: m=2, p=3, p-m=1, order 5, weights P 1 z 2, profile general
+valuations (v(t)=1): F 1  A 1  L 2  q 1
+rows at q = 0, z = P^2/c (pure conic): {'W30': True, 'W31': True, 'H30': True, 'H31': True, 'H32': True, 'H33': True, 'H40': True, 'H41': True, 'H42': True, 'H43': True, 'H44': True}
+W31 pivot on z: -192*id^2*V^3
+Z(0, P) - P^2/c: 0
+Newton polygon of R(q, P) (deg P, deg q), lower hull: [(0, 3), (2, 1), (3, 1), (3, 2)]
+    (0, 3) (1/8, [(288*c*V - ic*iV*X^2*w4^2 - 12*X*w4, 1), (X, 3)])
+    (2, 1) (4/3, [(X, 1), (ic, 1), (ic*X*w4 - 32*V, 1)])
+    (3, 1) (-128/3, [(X, 1), (d, 1), (ic, 2)])
+    (3, 2) (1/36, [(d, 1), (9*ic*d*iV^3*X^4*w4^2 - 232*d*iV^2*X^3*w4 - 16, 1), (ic, 3)])
+edge (0, 3)-(2, 1): P ~ rho q^1
+   edge polynomial in w = rho: (1/72, [(X, 1), (2592*c*V*X^2 - 6*ic^2*iV*X^3*w4^2*w + 96*ic^2*X*w4*w^2 - 3072*ic*V*w^2 - 9*ic*iV*X^4*w4^2 + 352*ic*X^2*w4*w - 3328*V*X*w - 108*X^3*w4, 1)])
+time 1.9 s
+slope 1: edge factor of degree 2 in w (roots algebraic, not lifted): 2592*c*V*X^2 - 6*ic^2*iV*X^3*w4^2*w + 96*ic^2*X*w4*w^2 - 3072*ic*V*w^2 - 9*ic*iV*X^4*w4^2 + 352*ic*X^2*w4*w - 3328*V*X*w - 108*X^3*w4
+complete

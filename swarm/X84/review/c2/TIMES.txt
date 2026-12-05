@@ -1,0 +1,29 @@
+own_tie_balanced.txt exit 0 3 s: swarm/X84/review/c2/own_tie.py 2 2 3 3 general
+own_tie_p2.txt exit 0 1 s: swarm/X84/review/c2/own_tie.py 2 3 4 3 general
+own_tie_p3.txt exit 0 2 s: swarm/X84/review/c2/own_tie.py 2 5 6 3 general
+own_tie_p7_4.txt exit 0 1 s: swarm/X84/review/c2/own_tie.py 4 5 7 5 general
+own_tie_p5_4.txt exit 0 3 s: swarm/X84/review/c2/own_tie.py 4 3 5 5 general
+own_tie_p5_4_K0.txt exit 0 3 s: swarm/X84/review/c2/own_tie.py 4 3 5 5 Kzero
+own_uniform.txt exit 0 2 s: swarm/X84/review/c2/own_uniform.py
+own_conic_7_5_fixed.txt exit 0 1 s: swarm/X84/review/c2/own_conic.py 5 7 10 8 1 2 fixed
+own_conic_7_5_general.txt exit 0 2 s: swarm/X84/review/c2/own_conic.py 5 7 10 8 1 2 general
+own_conic_7_5_reflect.txt exit 0 2 s: swarm/X84/review/c2/own_conic.py 5 7 10 8 1 2 general reflect
+own_conic_4_3_general.txt exit 0 5 s: swarm/X84/review/c2/own_conic.py 3 4 6 7 1 2 general
+own_conic_p3_7_3.txt exit 0 1 s: swarm/X84/review/c2/own_conic.py 3 7 9 6 1 2 general
+own_conic_p3_9_4.txt exit 0 2 s: swarm/X84/review/c2/own_conic.py 4 9 12 10 1 2 general
+own_conic_p3_2_5_6.txt exit 0 59 s: swarm/X84/review/c2/own_conic.py 6 5 9 13 1 2 general
+own_conic_p3_2_5_6_K0.txt exit 0 12 s: swarm/X84/review/c2/own_conic.py 6 5 9 13 1 2 Kzero
+own_conic_p3_m1.txt exit 143 363 s: swarm/X84/review/c2/own_conic.py 1 1 3 6 1 2 general
+own_conic_p3_m2.txt exit 0 2 s: swarm/X84/review/c2/own_conic.py 1 2 3 5 1 2 general
+own_conic_p2_m1.txt exit 0 4 s: swarm/X84/review/c2/own_conic.py 1 1 2 4 1 2 general
+own_conic_omF4.txt exit 0 1 s: swarm/X84/review/c2/own_conic.py 5 7 10 9 1 2 omF4
+own_conic_forced.txt exit 1 3 s: swarm/X84/review/c2/own_conic.py 2 3 4 6 1 2 general
+own_conic_p3_m1.txt (rerun, row check off for symbolic roots) exit 0 18 s: swarm/X84/review/c2/own_conic.py 1 1 3 6 1 2 general
+rerun_split85_lane.txt exit 0 2 s: swarm/X84/conic_split.py lane 8 5 (lane code, lane X78 rows)
+own_conic_p4_3_3_4.txt exit 0 3 s: swarm/X84/review/c2/own_conic.py 12 9 16 15 1 2 general
+own_conic_p7_4_m1.txt exit 0 6 s: swarm/X84/review/c2/own_conic.py 4 4 7 9 1 2 general
+own_conic_p7_4_m1_K0.txt exit 0 4 s: swarm/X84/review/c2/own_conic.py 4 4 7 9 1 2 Kzero
+own_conic_p7_4_m1.txt exit 0 251 s: swarm/X84/review/c2/own_conic.py 4 4 7 12 1 2 general
+own_conic_p7_4_m1_K0.txt exit 0 44 s: swarm/X84/review/c2/own_conic.py 4 4 7 12 1 2 Kzero
+own_conic_p4_3_3_4_K0.txt exit 0 4 s: swarm/X84/review/c2/own_conic.py 12 9 16 17 1 2 Kzero
+own_conic_p4_3_3_4_K0.txt exit 0 6 s: swarm/X84/review/c2/own_conic.py 12 9 16 19 1 2 Kzero

@@ -1,0 +1,30 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+chart N=4 M=5 K=7: m=5/4, p=7/4, order 5, profile general
+rows built 0.7 s
+ before normals: W30 lowest weight 1
+ before normals: W31 lowest weight 1
+ before normals: H30 lowest weight 1
+ before normals: H31 lowest weight None
+ before normals: H32 lowest weight None
+ before normals: H33 lowest weight None
+ before normals: H40 lowest weight 1
+ before normals: H41 lowest weight 1
+ before normals: H42 lowest weight 1
+ before normals: H43 lowest weight 1
+ before normals: H44 lowest weight 1
+W30,W31 normal determinant in (n, z): -3/4*ic^3*id^2*X^6*w4^3
+  n [q^2] = -1/6*c*iU*X^3*w4 - 8/3*d*U*X
+  z [q^2] = -1/6*U*X
+H30 after normals: first q-order 4: (-175/54, [(w4, 1), (X, 4)])
+H31 after normals: zero through q^5
+H32 after normals: zero through q^5
+H33 after normals: zero through q^5
+H40 after normals: zero through q^5
+H41 after normals: zero through q^5
+H42 after normals: zero through q^5
+H43 after normals: zero through q^5
+H44 after normals: zero through q^5
+tangency n: zero through q^5
+tangency z: zero through q^5
+complete 0.8 s

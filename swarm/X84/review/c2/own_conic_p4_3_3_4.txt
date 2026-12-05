@@ -1,0 +1,34 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+orientation: stationary c
+chart N=12 M=9 K=16: m=3/4, p=4/3, p-m=7/12, order 15, weights P 1 z 2, profile general
+valuations (v(t)=1): F 1/6  A 7/12  L 1/3  q 1/12
+rows at q = 0, z = P^2/c (pure conic): {'W30': True, 'W31': True, 'H30': True, 'H31': True, 'H32': True, 'H33': True, 'H40': True, 'H41': True, 'H42': True, 'H43': True, 'H44': True}
+W31 pivot on z: -192*id^2*V^3
+Z(0, P) - P^2/c: 0
+Newton polygon of R(q, P) (deg P, deg q), lower hull: [(0, 11), (1, 4), (2, 2), (11, 4)]
+    (0, 11) (-1/8, [(iV, 1), (ic, 1), (w4, 2), (X, 5)])
+    (1, 4) (-1/12, [(iV, 1), (w4, 2), (ic, 2), (X, 4)])
+    (2, 2) (4/3, [(w4, 1), (X, 2), (ic, 2)])
+    (11, 4) (19/12, [(w4, 2), (X, 4), (d, 10), (iV, 11), (ic, 12)])
+edge (0, 11)-(1, 4): P ~ rho q^7
+   edge polynomial in w = rho: (-1/24, [(iV, 1), (ic, 1), (2*ic*w + 3*X, 1), (w4, 2), (X, 4)])
+edge (1, 4)-(2, 2): P ~ rho q^2
+   edge polynomial in w = rho: (-1/12, [(w, 1), (w4, 1), (iV*X^2*w4 - 16*w, 1), (X, 2), (ic, 2)])
+time 1.3 s
+slope 7, root w = -3/2*c*X, multiplicity 1
+   rows on the graph, first nonzero q-order (symbolic): {'C3': 11, 'W11': 11, 'W30': 15, 'W31': 15, 'H30': 13, 'H31': 13, 'H32': 11, 'H33': 13, 'H40': None, 'H41': None, 'H42': None, 'H43': None, 'H44': None}
+   P known modulo q^12; R_P leading order q^4, coefficient -1/12*ic^2*iV*X^4*w4^2
+   R on the lifted branch: numerically nonzero q-orders []
+   P coefficients: ['0', '0', '0', '0', '0', '0', '0', '-3/2*c*X', '0', '-64*c^2*V*iX*iw4^2*omG - 32*c^2*V*iX*iw4^2*lFG - 16*c^2*V*iX*iw4*omG - 3*c*V*iX*iw4', '0', '128/3*c^2*V^2*iX^3*iw4^3*omG + 64/3*c^2*V^2*iX^3*iw4^3*lFG + 32/3*c^2*V^2*iX^3*iw4^2*omG - 4*c*d*iV*X*iw4*omG - 2*c*d*iV*X*iw4*lFG - c*d*iV*X*omG - c*V^2*iX^3*iw4^2 - 1/4*d*iV*X']
+   T_P: first q-order 11 (numerically nonzero) [DETERMINED]: (-1, [(X, 1), (16*c*iw4*omG + 8*c*iw4*lFG + 4*c*omG + 1, 1)])
+   T_z: first q-order 13 (numerically nonzero) [not determined (needs P beyond the precision)]: (1/16, [(iV, 1), (ic*w4 + 4*w4*omG + 16*omG + 8*lFG, 1), (X, 3)])
+slope 2, root w = 0, multiplicity 1
+slope 2, root w = 1/16*iV*X^2*w4, multiplicity 1
+   rows on the graph, first nonzero q-order (symbolic): {'C3': 11, 'W11': 11, 'W30': 15, 'W31': 15, 'H30': 13, 'H31': 13, 'H32': 11, 'H33': 13, 'H40': None, 'H41': None, 'H42': None, 'H43': None, 'H44': None}
+   P known modulo q^12; R_P leading order q^4, coefficient 1/12*ic^2*iV*X^4*w4^2
+   R on the lifted branch: numerically nonzero q-orders []
+   P coefficients: ['0', '0', '1/16*iV*X^2*w4', '0', '1/16', '0', '1/256*iV^2*X^2*w4', '-1/6*c*X', '1/256*iV', '64*c^2*V*iX*iw4^2*omG + 32*c^2*V*iX*iw4^2*lFG + 16*c^2*V*iX*iw4*omG - 2/9*c*V*iX*iw4 - 1/96*d*iV^2*X^3*w4', '1/4096*iV^3*X^2*w4', '-128/3*c^2*V^2*iX^3*iw4^3*omG - 64/3*c^2*V^2*iX^3*iw4^3*lFG - 32/3*c^2*V^2*iX^3*iw4^2*omG + 4*c*d*iV*X*iw4*omG + 2*c*d*iV*X*iw4*lFG + c*d*iV*X*omG - 2/27*c*V^2*iX^3*iw4^2 + 13/144*c*iV*X + 13/144*d*iV*X + 1/8*iV*X*hF*omG']
+   T_P: first q-order 11 (numerically nonzero) [DETERMINED]: (4, [(4*iw4*omG + 2*iw4*lFG + omG, 1), (X, 1), (c, 1)])
+   T_z: first q-order 13 (numerically nonzero) [not determined (needs P beyond the precision)]: (1/4, [(w4*omG + 4*omG + 2*lFG, 1), (iV, 1), (X, 3)])
+complete

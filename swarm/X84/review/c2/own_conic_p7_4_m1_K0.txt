@@ -1,0 +1,34 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+orientation: stationary c
+chart N=4 M=4 K=7: m=1, p=7/4, p-m=3/4, order 12, weights P 1 z 2, profile Kzero
+valuations (v(t)=1): F 1/2  A 3/4  L 3/4  q 1/4
+rows at q = 0, z = P^2/c (pure conic): {'W30': True, 'W31': True, 'H30': True, 'H31': True, 'H32': True, 'H33': True, 'H40': True, 'H41': True, 'H42': True, 'H43': True, 'H44': True}
+W31 pivot on z: -192*id^2*V^3
+Z(0, P) - P^2/c: 0
+Newton polygon of R(q, P) (deg P, deg q), lower hull: [(0, 7), (1, 4), (2, 2), (8, 4)]
+    (0, 7) (-1/8, [(iV, 1), (ic, 1), (w4, 2), (X, 5)])
+    (1, 4) (-1/12, [(iV, 1), (w4, 2), (ic, 2), (X, 4)])
+    (2, 2) (4/3, [(w4, 1), (X, 2), (ic, 2)])
+    (8, 4) (-13/12, [(w4, 2), (X, 4), (d, 7), (iV, 8), (ic, 9)])
+edge (0, 7)-(1, 4): P ~ rho q^3
+   edge polynomial in w = rho: (-1/24, [(iV, 1), (ic, 1), (2*ic*w + 3*X, 1), (w4, 2), (X, 4)])
+edge (1, 4)-(2, 2): P ~ rho q^2
+   edge polynomial in w = rho: (-1/12, [(w, 1), (w4, 1), (iV*X^2*w4 - 16*w, 1), (X, 2), (ic, 2)])
+time 3.3 s
+slope 3, root w = -3/2*c*X, multiplicity 1
+   rows on the graph, first nonzero q-order (symbolic): {'C3': 6, 'W11': 6, 'W30': 10, 'W31': 11, 'H30': 8, 'H31': 8, 'H32': 6, 'H33': 8, 'H40': 12, 'H41': 12, 'H42': 12, 'H43': 12, 'H44': 12}
+   P known modulo q^9; R_P leading order q^4, coefficient -1/12*ic^2*iV*X^4*w4^2
+   R on the lifted branch: numerically nonzero q-orders []
+   P coefficients: ['0', '0', '0', '-3/2*c*X', '-70*c^2*V*iw4 - 3*c*V*iX*iw4', '-1904/3*c^3*V^2*iX*iw4^2 - 286/3*c^2*V^2*iX^2*iw4^2 + 496/3*c^2*V^2*iX^2*iw4 - c*V^2*iX^3*iw4^2', '26432/9*c^4*V^3*iX^2*iw4^3 - 28480/9*c^3*V^3*iX^3*iw4^3 + 18560/9*c^3*V^3*iX^3*iw4^2 - 886/9*c^2*V^3*iX^4*iw4^3 - 464/9*c^2*V^3*iX^4*iw4^2 - 7/2*c*d*iV*X^2 - 1/3*c*V^3*iX^5*iw4^3 - 1/4*d*iV*X', '-45323264/27*c^5*V^4*iX^3*iw4^4 - 1381568/9*c^4*V^4*iX^4*iw4^4 - 2444288/27*c^4*V^4*iX^4*iw4^3 - 38096/9*c^3*V^4*iX^5*iw4^4 + 34816/27*c^3*V^4*iX^5*iw4^3 + 196/3*c^2*d*X*iw4 - 334/27*c^2*V^4*iX^6*iw4^4 + 2416/27*c^2*V^4*iX^6*iw4^3 + 5/3*c^2*iw4 - 2*c^2 - 3/4*c*d*iw4 + 26/3*c*d - 1/9*c*V^4*iX^7*iw4^4 + 5/24*c*iX*iw4 - c*iw4*b*omG^2 - c*iw4*b*lGG + c*iw4*hF*omG + 1/24*d*iX*iw4', '-4912660480/81*c^6*V^5*iX^4*iw4^5 - 313625600/81*c^5*V^5*iX^5*iw4^5 + 469680128/81*c^5*V^5*iX^5*iw4^4 - 2466688/27*c^4*V^5*iX^6*iw4^5 + 3466240/9*c^4*V^5*iX^6*iw4^4 + 634880/3*c^4*V^5*iX^6*iw4^3 + 18536/3*c^3*d*V*iw4^2 - 100352/81*c^3*V^5*iX^7*iw4^5 + 65408/27*c^3*V^5*iX^7*iw4^4 + 1019/9*c^3*V*iX*iw4^2 - 272*c^3*V*iX*iw4 + 5315/9*c^2*d*V*iX*iw4^2 - 2056/9*c^2*d*V*iX*iw4 - 3238/81*c^2*V^5*iX^8*iw4^5 - 6224/81*c^2*V^5*iX^8*iw4^4 - 48*c^2*V*iX^2*iw4^2*hF*omG^2 - 48*c^2*V*iX^2*iw4^2*hF*lGG - 48*c^2*V*iX^2*iw4^2*lFF - 1085/6*c^2*V*iX^2*iw4^2 - 770/9*c^2*V*iX^2*iw4 - 56*c^2*V*iX*iw4^2*b*omG^2 - 56*c^2*V*iX*iw4^2*b*lGG + 196*c^2*V*iX*iw4^2*hF*omG + 587/36*c*d*V*iX^2*iw4^2 - 122/9*c*d*V*iX^2*iw4 - 1/27*c*V^5*iX^9*iw4^5 + 17/72*c*V*iX^3*iw4^2 - 1/3*c*V*iX^2*iw4^2*b*omG^2 - 1/3*c*V*iX^2*iw4^2*b*lGG + 19/3*c*V*iX^2*iw4^2*hF*omG + 44/3*c*V*iX*iw4*b*omG - 1/16*ic*d^2*iV^3*X^3*w4 - 7/8*d^2*iV^3*X^4*w4 + 7/72*d*V*iX^3*iw4^2']
+   T_P: first q-order 6 (numerically nonzero) [DETERMINED]: (-1, [(X, 1), (14*c*X + 1, 1)])
+   T_z: first q-order 8 (numerically nonzero) [DETERMINED]: (1/16, [(w4, 1), (iV, 1), (ic + 14*X, 1), (X, 3)])
+slope 2, root w = 0, multiplicity 1
+slope 2, root w = 1/16*iV*X^2*w4, multiplicity 1
+   rows on the graph, first nonzero q-order (symbolic): {'C3': 6, 'W11': 6, 'W30': 10, 'W31': 11, 'H30': 8, 'H31': 8, 'H32': 6, 'H33': 8, 'H40': None, 'H41': None, 'H42': None, 'H43': None, 'H44': None}
+   P known modulo q^9; R_P leading order q^4, coefficient 1/12*ic^2*iV*X^4*w4^2
+   R on the lifted branch: numerically nonzero q-orders []
+   P coefficients: ['0', '0', '1/16*iV*X^2*w4', '-1/6*c*X + 1/16', '154/3*c^2*V*iw4 - 2/9*c*V*iX*iw4', '112/3*c^3*V^2*iX*iw4^2 - 14*c^2*V^2*iX^2*iw4^2 - 80*c^2*V^2*iX^2*iw4 - 2/27*c*V^2*iX^3*iw4^2 - 1/96*d*iV^2*X^3*w4 + 1/256*iV^2*X^2*w4', '-198464/9*c^4*V^3*iX^2*iw4^3 - 1600/3*c^3*V^3*iX^3*iw4^3 + 6016/9*c^3*V^3*iX^3*iw4^2 + 746/27*c^2*V^3*iX^4*iw4^3 + 80*c^2*V^3*iX^4*iw4^2 + 29/36*c*d*iV*X^2 - 2/81*c*V^3*iX^5*iw4^3 + 13/144*c*iV*X + 13/144*d*iV*X + 1/8*iV*X*hF*omG + 1/256*iV', '28808192/27*c^5*V^4*iX^3*iw4^4 + 259264/9*c^4*V^4*iX^4*iw4^4 + 4803584/27*c^4*V^4*iX^4*iw4^3 + 6608/9*c^3*V^4*iX^5*iw4^4 + 14336/27*c^3*V^4*iX^5*iw4^3 - 175/9*c^2*d*X*iw4 - 1838/81*c^2*V^4*iX^6*iw4^4 - 80*c^2*V^4*iX^6*iw4^3 - 1/3*c^2*iw4 - 5*c^2 - 133/108*c*d*iw4 - 4*c*d - 2/243*c*V^4*iX^7*iw4^4 - 25/432*c*iX*iw4 - c*iw4*b*omG^2 - c*iw4*b*lGG - 1/3*c*iw4*hF*omG + 1/108*d*iX*iw4', '3327213568/81*c^6*V^5*iX^4*iw4^5 - 26113024/81*c^5*V^5*iX^5*iw4^5 - 243187712/81*c^5*V^5*iX^5*iw4^4 - 186496/3*c^4*V^5*iX^6*iw4^5 - 2679808/9*c^4*V^5*iX^6*iw4^4 - 634880/3*c^4*V^5*iX^6*iw4^3 - 3752/3*c^3*d*V*iw4^2 - 84992/81*c^3*V^5*iX^7*iw4^5 - 40832/27*c^3*V^5*iX^7*iw4^4 - 27*c^3*V*iX*iw4^2 + 904/9*c^3*V*iX*iw4 - 2225/9*c^2*d*V*iX*iw4^2 + 416/3*c^2*d*V*iX*iw4 + 1982/81*c^2*V^5*iX^8*iw4^5 + 80*c^2*V^5*iX^8*iw4^4 + 48*c^2*V*iX^2*iw4^2*hF*omG^2 + 48*c^2*V*iX^2*iw4^2*hF*lGG + 48*c^2*V*iX^2*iw4^2*lFF + 10511/54*c^2*V*iX^2*iw4^2 + 68*c^2*V*iX^2*iw4 - 8*c^2*V*iX*iw4^2*b*omG^2 - 8*c^2*V*iX*iw4^2*b*lGG - 412/3*c^2*V*iX*iw4^2*hF*omG + 23/12*c*d*V*iX^2*iw4^2 + 4*c*d*V*iX^2*iw4 - 2/729*c*V^5*iX^9*iw4^5 - 1/144*c*V*iX^3*iw4^2 - 1/3*c*V*iX^2*iw4^2*b*omG^2 - 1/3*c*V*iX^2*iw4^2*b*lGG + 1/3*c*V*iX^2*iw4^2*hF*omG + 20/3*c*V*iX*iw4*b*omG + 233/1152*d^2*iV^3*X^4*w4 + 1/324*d*V*iX^3*iw4^2 - 5/2304*d*iV^3*X^3*w4 + 1/4096*iV^3*X^2*w4']
+   T_P: first q-order 6 (numerically nonzero) [DETERMINED]: (175/18, [(c, 1), (X, 2)])
+   T_z: first q-order 8 (numerically nonzero) [DETERMINED]: (175/288, [(w4, 1), (iV, 1), (X, 4)])
+complete
