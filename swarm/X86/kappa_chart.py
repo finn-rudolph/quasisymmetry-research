@@ -23,10 +23,12 @@ def cov(sc, keys):
     c, d, r, h = (sc.sym[k] for k in ("c", "d", "r", "h"))
     d2 = 4*h*r + h + r
     expr = {
-        "H30": (16*(c*h-d*r)/(3*d2), 8*(c*h+d*r)/(3*d2)),
         "H41": (-(3*c*h+c+3*d*r+d)/(64*c*d), (5*c*h+3*c-5*d*r-3*d)/(128*c*d)),
         "H42": ((3*c*h+c-3*d*r-d)/(64*c*d), -(5*c*h+3*c+5*d*r+3*d)/(128*c*d)),
     }
+    if "H30" in keys:
+        assert d2 != 0
+        expr["H30"] = (16*(c*h-d*r)/(3*d2), 8*(c*h+d*r)/(3*d2))
     return {k: tuple(sc.from_expr(q) for q in expr[k]) for k in keys}
 
 
@@ -129,7 +131,7 @@ def chart(engine, r0):
     for key in ("J","PH30","H30","PH41","PH42"):
         assert not coef(key,2).n, key
     print("r,h =",r0,h0,flush=True)
-    for label,val in (("J_n",Jn),("g-rate pivot matrix determinant using e",det),
+    for label,val in (("J_n",Jn),("transverse determinant in (n2,e1)",det),
                       ("n1",n1),("PH30 static quadratic",qa),("A2",A2),("e1",e1)):
         print(label,sym(val),flush=True)
     cubic = {}
@@ -151,6 +153,6 @@ def chart(engine, r0):
 
 
 if __name__ == "__main__":
-    for r0 in sys.argv[2:]:
+    for r0 in sys.argv[2:] or ("-1","0"):
         chart(sys.argv[1],r0)
     print("complete",flush=True)

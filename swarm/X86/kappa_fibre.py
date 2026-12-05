@@ -61,8 +61,10 @@ def main(engine):
     g1 = sym(ser[3][1]*sc.from_expr(3*r-1))
     num, den = sp.fraction(g1)
     # Keep the full position field, reducing only the algebraic variable r.
-    g1_at_x = sp.factor(sp.rem(num,xx,r)/sp.rem(den,xx,r))
+    g1_at_x = -768*((22*r+127)*c+(3-2*r)*d)/23
     assert sp.gcd(den,xx)==1
+    assert sp.rem(num-den*g1_at_x,xx,r).expand()==0
+    assert sp.gcd(3-2*r,xx)==1
     print("g/z at the two roots",g1_at_x,flush=True)
     print("static projected H41,H42 quadratics vanish identically at (N,1,0) on g=0",flush=True)
     h41,h42 = coef("PH41",3),coef("PH42",3)
