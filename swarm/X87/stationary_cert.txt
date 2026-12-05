@@ -1,0 +1,87 @@
+lead -2/3*nu^2*h
+original flow -ni^2*h*pp + 2*ni*h*I2 - 4*h*p*b20 + 2*h*p*b11 - 2*h*p*I2^2 - 2*h*p*pp + h*p - 2*h*b20 + h*b11 - h*I2^2 - h*pp + h + 3*p
+param m,n [('m', 'b20'), ('n', 'pp')]
+C32 factor h^ 2 degrees h,p 2 3 terms 41
+Q3 factor h^ 2 degrees h,p 4 3 terms 114
+sign -1 C32 cubic and h^2..h^5 force m*(2*m+2*a-n)=0
+lead -2/3*nu^2*h
+original flow -ni^2*h*pp + 2*ni*h*I2 - 4*h*p*b20 + 2*h*p*b11 - 2*h*p*I2^2 - 2*h*p*pp + h*p - 2*h*b20 + h*b11 - h*I2^2 - h*pp + h + 3*p
+param m,n [('m', 'b20'), ('n', 'pp')]
+level 3 equations 2 unsolved [] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20')]
+level 4 equations 6 unsolved [] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20'), ('Q3h4', 'pp'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12')]
+level 5 equations 8 unsolved [('Q4h6', 4), ('Q4h5', 6), ('Q4h4', 10)] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20'), ('Q3h4', 'pp'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2')]
+Q4h6 -18/5*nu^2*b11 - 6/5*nu^2*I2^2 + 48/5*nu*b11*I2 + 16/5*nu*I2^3
+Q4h5 -9/5*nu^2*b11 - 3/5*nu^2*I2^2 + 3/2*nu^2 + 24/5*nu*b11*I2 + 8/5*nu*I2^3 - 4*nu*I2
+Q4h4 -24/5*nu^4*I2^2 + 9*nu^4 + 72/5*nu^3*I2^3 - 114/5*nu^3*I2 - 81/10*nu^2*b11 + 24/5*nu^2*I2^4 - nu^2 + 72/5*nu*b11*I2 - 72/5*nu*I2^3 + 56/5*nu*I2
+level 6 equations 15 unsolved [('Q4h6', 4), ('C53h7', 4), ('C54h6', 4), ('Q4h5', 6), ('C53h6', 6), ('Q4h4', 10), ('C52h7', 16), ('C52h6', 21), ('Q5h6', 23), ('Q5h7', 23), ('C52h5', 31), ('Q5h5', 31)] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20'), ('Q3h4', 'pp'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2'), ('Q5h4', 'g41'), ('C52h4', 'g50'), ('C54h4', 'g32'), ('C53h4', 'j4'), ('C53h5', 'g14'), ('C54h5', 'I6')]
+Q4h6 -18/5*nu^2*b11 - 6/5*nu^2*I2^2 + 48/5*nu*b11*I2 + 16/5*nu*I2^3
+C53h7 32/5*nu^3*b11 + 32/15*nu^3*I2^2 - 256/15*nu^2*b11*I2 - 256/45*nu^2*I2^3
+C54h6 9/5*nu^3*b11 + 3/5*nu^3*I2^2 - 24/5*nu^2*b11*I2 - 8/5*nu^2*I2^3
+Q4h5 -9/5*nu^2*b11 - 3/5*nu^2*I2^2 + 3/2*nu^2 + 24/5*nu*b11*I2 + 8/5*nu*I2^3 - 4*nu*I2
+C53h6 -37/5*nu^3*b11 - 67/15*nu^3*I2^2 + 7/2*nu^3 + 296/15*nu^2*b11*I2 + 536/45*nu^2*I2^3 - 28/3*nu^2*I2
+Q4h4 -24/5*nu^4*I2^2 + 9*nu^4 + 72/5*nu^3*I2^3 - 114/5*nu^3*I2 - 81/10*nu^2*b11 + 24/5*nu^2*I2^4 - nu^2 + 72/5*nu*b11*I2 - 72/5*nu*I2^3 + 56/5*nu*I2
+slope -1, zero through k^-4 variables ['nu', 'b11', 'c03', 'I2'] generators 13 unit 1
+slope -1, zero through k^-4 rational Bezout product = 1
+level 3 equations 0 unsolved [] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n')]
+level 4 equations 5 unsolved [('Q3h4', 2)] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12')]
+Q3h4 -3/2*nu^2*m + 4*nu*m*I2
+level 5 equations 13 unsolved [('Q3h4', 2), ('C43h5', 4), ('C42h6', 6), ('Q4h8', 8), ('Q4h7', 11), ('C42h5', 12), ('Q4h4', 16), ('Q4h6', 17), ('Q4h5', 23)] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2')]
+Q3h4 -3/2*nu^2*m + 4*nu*m*I2
+C43h5 2/5*nu^3*m^2 - 8/5*nu^3*m - 16/15*nu^2*m^2*I2 + 64/15*nu^2*m*I2
+C42h6 6/5*nu^3*m^3 - 48/5*nu^3*m^2 + 42/5*nu^3*m - 16/5*nu^2*m^3*I2 + 128/5*nu^2*m^2*I2 - 112/5*nu^2*m*I2
+Q4h8 -96*nu^4*m^4 + 1272/5*nu^4*m^3 - 1104/5*nu^4*m^2 + 312/5*nu^4*m + 256*nu^3*m^4*I2 - 3392/5*nu^3*m^3*I2 + 2944/5*nu^3*m^2*I2 - 832/5*nu^3*m*I2
+Q4h7 72/5*nu^4*m^4 - 168*nu^4*m^3 + 1332/5*nu^4*m^2 - 564/5*nu^4*m - 192/5*nu^3*m^4*I2 + 2168/5*nu^3*m^3*I2 - 3456/5*nu^3*m^2*I2 + 296*nu^3*m*I2 + 192/5*nu^2*m^3*I2^2 - 256/5*nu^2*m^2*I2^2 + 64/5*nu^2*m*I2^2
+C42h5 3*nu^3*m^2 - 27/5*nu^3*m - 8*nu^2*m^2*I2 + 66/5*nu^2*m*I2 + 3/5*nu*m^2 + 3/5*nu*m*b11 + 19/5*nu*m*I2^2 - 3/10*nu*m - 8/5*m^2*I2 - 8/5*m*b11*I2 - 8/5*m*I2^3 + 4/5*m*I2
+level 6 equations 16 unsolved [('Q3h4', 2), ('C43h5', 4), ('C42h6', 6), ('Q4h8', 8), ('Q4h7', 11), ('C42h5', 12), ('Q4h4', 16), ('Q4h6', 17), ('Q4h5', 23), ('C54h7', 28), ('C53h7', 32), ('C53h6', 44), ('C54h6', 44), ('C52h5', 61), ('Q5h5', 61), ('C52h7', 76), ('C52h6', 82), ('Q5h6', 84), ('Q5h7', 97)] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2'), ('Q5h4', 'g41'), ('C52h4', 'g50'), ('C54h4', 'g32'), ('C53h4', 'j4'), ('C53h5', 'g14'), ('C54h5', 'I6')]
+Q3h4 -3/2*nu^2*m + 4*nu*m*I2
+C43h5 2/5*nu^3*m^2 - 8/5*nu^3*m - 16/15*nu^2*m^2*I2 + 64/15*nu^2*m*I2
+C42h6 6/5*nu^3*m^3 - 48/5*nu^3*m^2 + 42/5*nu^3*m - 16/5*nu^2*m^3*I2 + 128/5*nu^2*m^2*I2 - 112/5*nu^2*m*I2
+Q4h8 -96*nu^4*m^4 + 1272/5*nu^4*m^3 - 1104/5*nu^4*m^2 + 312/5*nu^4*m + 256*nu^3*m^4*I2 - 3392/5*nu^3*m^3*I2 + 2944/5*nu^3*m^2*I2 - 832/5*nu^3*m*I2
+Q4h7 72/5*nu^4*m^4 - 168*nu^4*m^3 + 1332/5*nu^4*m^2 - 564/5*nu^4*m - 192/5*nu^3*m^4*I2 + 2168/5*nu^3*m^3*I2 - 3456/5*nu^3*m^2*I2 + 296*nu^3*m*I2 + 192/5*nu^2*m^3*I2^2 - 256/5*nu^2*m^2*I2^2 + 64/5*nu^2*m*I2^2
+C42h5 3*nu^3*m^2 - 27/5*nu^3*m - 8*nu^2*m^2*I2 + 66/5*nu^2*m*I2 + 3/5*nu*m^2 + 3/5*nu*m*b11 + 19/5*nu*m*I2^2 - 3/10*nu*m - 8/5*m^2*I2 - 8/5*m*b11*I2 - 8/5*m*I2^3 + 4/5*m*I2
+slope -1, line through k^-4 variables ['nu', 'm', 'b11', 'c03', 'I2'] generators 20 unit 1
+slope -1, line through k^-4 rational Bezout product = 1
+lead -2/3*nu^2*h
+original flow -ni^2*h*pp + 2*ni*h*I2 + 4*h*p*b20 - 2*h*p*b11 - 2*h*p*I2^2 + 2*h*p*pp - h*p + 2*h*b20 - h*b11 - h*I2^2 + h*pp - h + 3*p
+param m,n [('m', 'b20'), ('n', 'pp')]
+C32 factor h^ 2 degrees h,p 2 3 terms 41
+Q3 factor h^ 2 degrees h,p 4 3 terms 114
+sign 1 C32 cubic and h^2..h^5 force m*(2*m+2*a-n)=0
+lead -2/3*nu^2*h
+original flow -ni^2*h*pp + 2*ni*h*I2 + 4*h*p*b20 - 2*h*p*b11 - 2*h*p*I2^2 + 2*h*p*pp - h*p + 2*h*b20 - h*b11 - h*I2^2 + h*pp - h + 3*p
+param m,n [('m', 'b20'), ('n', 'pp')]
+level 3 equations 2 unsolved [] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20')]
+level 4 equations 6 unsolved [] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20'), ('Q3h4', 'pp'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12')]
+level 5 equations 8 unsolved [('Q4h6', 4), ('Q4h5', 6), ('Q4h4', 10)] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20'), ('Q3h4', 'pp'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2')]
+Q4h6 18/5*nu^2*b11 - 6/5*nu^2*I2^2 + 48/5*nu*b11*I2 - 16/5*nu*I2^3
+Q4h5 -9/5*nu^2*b11 + 3/5*nu^2*I2^2 + 3/2*nu^2 - 24/5*nu*b11*I2 + 8/5*nu*I2^3 + 4*nu*I2
+Q4h4 24/5*nu^4*I2^2 + 9*nu^4 + 72/5*nu^3*I2^3 + 114/5*nu^3*I2 + 81/10*nu^2*b11 - 24/5*nu^2*I2^4 + nu^2 + 72/5*nu*b11*I2 + 72/5*nu*I2^3 + 56/5*nu*I2
+level 6 equations 15 unsolved [('Q4h6', 4), ('C53h7', 4), ('C54h6', 4), ('Q4h5', 6), ('C53h6', 6), ('Q4h4', 10), ('C52h7', 16), ('C52h6', 21), ('Q5h6', 23), ('Q5h7', 23), ('C52h5', 31), ('Q5h5', 31)] pivots [('Q2h1', 'b02'), ('Q2h2', 'b20'), ('Q3h4', 'pp'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2'), ('Q5h4', 'g41'), ('C52h4', 'g50'), ('C54h4', 'g32'), ('C53h4', 'j4'), ('C53h5', 'g14'), ('C54h5', 'I6')]
+Q4h6 18/5*nu^2*b11 - 6/5*nu^2*I2^2 + 48/5*nu*b11*I2 - 16/5*nu*I2^3
+C53h7 32/5*nu^3*b11 - 32/15*nu^3*I2^2 + 256/15*nu^2*b11*I2 - 256/45*nu^2*I2^3
+C54h6 -9/5*nu^3*b11 + 3/5*nu^3*I2^2 - 24/5*nu^2*b11*I2 + 8/5*nu^2*I2^3
+Q4h5 -9/5*nu^2*b11 + 3/5*nu^2*I2^2 + 3/2*nu^2 - 24/5*nu*b11*I2 + 8/5*nu*I2^3 + 4*nu*I2
+C53h6 37/5*nu^3*b11 - 67/15*nu^3*I2^2 - 7/2*nu^3 + 296/15*nu^2*b11*I2 - 536/45*nu^2*I2^3 - 28/3*nu^2*I2
+Q4h4 24/5*nu^4*I2^2 + 9*nu^4 + 72/5*nu^3*I2^3 + 114/5*nu^3*I2 + 81/10*nu^2*b11 - 24/5*nu^2*I2^4 + nu^2 + 72/5*nu*b11*I2 + 72/5*nu*I2^3 + 56/5*nu*I2
+slope 1, zero through k^-4 variables ['nu', 'b11', 'c03', 'I2'] generators 13 unit 1
+slope 1, zero through k^-4 rational Bezout product = 1
+level 3 equations 0 unsolved [] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n')]
+level 4 equations 5 unsolved [('Q3h4', 2)] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12')]
+Q3h4 3/2*nu^2*m + 4*nu*m*I2
+level 5 equations 13 unsolved [('Q3h4', 2), ('C43h5', 4), ('C42h6', 6), ('Q4h8', 8), ('Q4h7', 11), ('C42h5', 12), ('Q4h4', 16), ('Q4h6', 17), ('Q4h5', 23)] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2')]
+Q3h4 3/2*nu^2*m + 4*nu*m*I2
+C43h5 -2/5*nu^3*m^2 - 8/5*nu^3*m - 16/15*nu^2*m^2*I2 - 64/15*nu^2*m*I2
+C42h6 -6/5*nu^3*m^3 - 48/5*nu^3*m^2 - 42/5*nu^3*m - 16/5*nu^2*m^3*I2 - 128/5*nu^2*m^2*I2 - 112/5*nu^2*m*I2
+Q4h8 -96*nu^4*m^4 - 1272/5*nu^4*m^3 - 1104/5*nu^4*m^2 - 312/5*nu^4*m - 256*nu^3*m^4*I2 - 3392/5*nu^3*m^3*I2 - 2944/5*nu^3*m^2*I2 - 832/5*nu^3*m*I2
+Q4h7 -72/5*nu^4*m^4 - 168*nu^4*m^3 - 1332/5*nu^4*m^2 - 564/5*nu^4*m - 192/5*nu^3*m^4*I2 - 2168/5*nu^3*m^3*I2 - 3456/5*nu^3*m^2*I2 - 296*nu^3*m*I2 + 192/5*nu^2*m^3*I2^2 + 256/5*nu^2*m^2*I2^2 + 64/5*nu^2*m*I2^2
+C42h5 -3*nu^3*m^2 - 27/5*nu^3*m - 8*nu^2*m^2*I2 - 66/5*nu^2*m*I2 + 3/5*nu*m^2 - 3/5*nu*m*b11 + 19/5*nu*m*I2^2 + 3/10*nu*m + 8/5*m^2*I2 - 8/5*m*b11*I2 + 8/5*m*I2^3 + 4/5*m*I2
+level 6 equations 16 unsolved [('Q3h4', 2), ('C43h5', 4), ('C42h6', 6), ('Q4h8', 8), ('Q4h7', 11), ('C42h5', 12), ('Q4h4', 16), ('Q4h6', 17), ('Q4h5', 23), ('C54h7', 28), ('C53h7', 32), ('C53h6', 44), ('C54h6', 44), ('C52h5', 61), ('Q5h5', 61), ('C52h7', 76), ('C52h6', 82), ('Q5h6', 84), ('Q5h7', 97)] pivots [('m', 'b20'), ('n', 'pp'), ('line', 'n'), ('C32h2', 'c30'), ('Q3h2', 'j2'), ('C32h3', 'I4'), ('Q3h3', 'c12'), ('C43h3', 'e31'), ('Q4h3', 'e40'), ('C42h3', 'e22'), ('C43h4', 'e04'), ('C42h4', 'pp2'), ('Q5h4', 'g41'), ('C52h4', 'g50'), ('C54h4', 'g32'), ('C53h4', 'j4'), ('C53h5', 'g14'), ('C54h5', 'I6')]
+Q3h4 3/2*nu^2*m + 4*nu*m*I2
+C43h5 -2/5*nu^3*m^2 - 8/5*nu^3*m - 16/15*nu^2*m^2*I2 - 64/15*nu^2*m*I2
+C42h6 -6/5*nu^3*m^3 - 48/5*nu^3*m^2 - 42/5*nu^3*m - 16/5*nu^2*m^3*I2 - 128/5*nu^2*m^2*I2 - 112/5*nu^2*m*I2
+Q4h8 -96*nu^4*m^4 - 1272/5*nu^4*m^3 - 1104/5*nu^4*m^2 - 312/5*nu^4*m - 256*nu^3*m^4*I2 - 3392/5*nu^3*m^3*I2 - 2944/5*nu^3*m^2*I2 - 832/5*nu^3*m*I2
+Q4h7 -72/5*nu^4*m^4 - 168*nu^4*m^3 - 1332/5*nu^4*m^2 - 564/5*nu^4*m - 192/5*nu^3*m^4*I2 - 2168/5*nu^3*m^3*I2 - 3456/5*nu^3*m^2*I2 - 296*nu^3*m*I2 + 192/5*nu^2*m^3*I2^2 + 256/5*nu^2*m^2*I2^2 + 64/5*nu^2*m*I2^2
+C42h5 -3*nu^3*m^2 - 27/5*nu^3*m - 8*nu^2*m^2*I2 - 66/5*nu^2*m*I2 + 3/5*nu*m^2 - 3/5*nu*m*b11 + 19/5*nu*m*I2^2 + 3/10*nu*m + 8/5*m^2*I2 - 8/5*m*b11*I2 + 8/5*m*I2^3 + 4/5*m*I2
+slope 1, line through k^-4 variables ['nu', 'm', 'b11', 'c03', 'I2'] generators 20 unit 1
+slope 1, line through k^-4 rational Bezout product = 1
+ALL_FULL_SPEED_STATIONARY_SLOPES_EXCLUDED
