@@ -1,0 +1,34 @@
+# X81 final report, 5 December
+
+**Existence of an exceptional equilibrium in unrestricted class T remains open.** On up-down symmetric class-T equilibria, strict invariant shear is the only sector still open after the two-prime screens. The largest all-Hessian run, HXL1 at 40009, exhausted its 1,280 GB solver limit after 43,109 seconds. Both primes have now returned **no answer** for the full strict invariant ideal. All X81 cluster requests have recorded outcomes. [HXL1 log](../../rounds/R16/cluster_out/X81_HXL1/HXL1_31660135.txt), [job ledger](../../rounds/R16/JOBS.md).
+
+This report incorporates all three earlier reports. The first gives the straight-isotropic regularity argument, the order-eight exceptional-direction-field equations, the spherical deformation classification and the other seed screens. The second gives the unrestricted and reflected results sector by sector, including the rational certificates, two-prime screens and their limitations. The third records the decision to replay the calibrated all-Hessian input at a larger cap. The table below supersedes its outstanding-job list. [First report](result_1.md), [second report](result_2.md), [third report](result_3.md).
+
+## Results and evidence
+
+| Scope | Result | Evidence |
+|---|---|---|
+| Unrestricted definite axes | Flux and mode data through degree six determine every consistent higher coefficient. Generically degree four suffices. The degree-ten equations exclude solutions at generic joint Hessian, exponent and strain parameters with both profiles free. Exceptional parameter loci remain open. | Characteristic-zero arguments with internal symbolic and rank checks. [Finite determination](resonance.md), [generic exclusion](generic_ed.md) |
+| Every up-down symmetric class-T field | The nonzero angular sectors give the unit ideal at 40009 and 40031. ESN1 and ESN2 settled the last mixed-strain chart with the exponent, both profiles and the permitted Cauchy data free. The zero-angular Jordan sectors with nonzero Killing source are excluded over the rationals. | Two-prime CLAIM for the full nonzero spectrum. Internally checked characteristic-zero exclusion for the stated Jordan sources. [Angular charts](symmetric_modes.md), [horizontal Jordan sectors](reflected_jordan.md), [zero-angular proof](even_rotation.md), [ESN1](../../rounds/R16/cluster_out/X81_ESN1/ESN1_31628339.txt), [ESN2](../../rounds/R16/cluster_out/X81_ESN2/ESN2_31628341.txt) |
+| Strict invariant shear at a round Hessian | The guarded degree-fifteen ideal gives the unit at both primes, with strength and all six lower coefficients free. | Two-prime CLAIM. [RSH1](../../rounds/R16/cluster_out/X81_RSH1/RSH1_31616012.txt), [RSH2](../../rounds/R16/cluster_out/X81_RSH2/RSH2_31616013.txt) |
+| Strict invariant shear at any physical Hessian | At fixed Hessian and strength, fixing two specified lower coordinates leaves finitely many candidates through degree thirteen. Separately, fixing the lower quadruple `b1,V0,b2,S1` leaves at most four pairs `(V1,C2/g)` through degree twelve. Existence with the lower data free is undecided. | Internally checked characteristic-zero bounds. [Two-coordinate proof](two_inputs.md), [conic calculation](shear_conics.md), [cubic coefficient](shear_boundary.txt) |
+
+## What the full shear jobs establish
+
+All three attempts used the physical-flux recurrence through degree fifteen, with sixteen obstruction polynomials, the graph equation $E=\ell^4$, and an inverse for the physical guard. The two 40009 jobs used identical input, SHA256 `9a13797e0e68542f8e9f3ded1bdfb0109f2920476db7854f400e3d6d049981c9`. The times below are solver times on the recorded final attempts. [Input construction and commands](cluster/README.md).
+
+| Job | Prime | Solver cap | Elapsed | Outcome |
+|---|---:|---:|---:|---|
+| HSH1, 31619338 | 40009 | 344 GB | 7,078 s | Killed at the resident-memory cap. [Log](../../rounds/R16/cluster_out/X81_HSH1/HSH1_31619338.txt) |
+| HSH2, 31619348 | 40031 | 344 GB | 9,778 s | Killed at the resident-memory cap. [Log](../../rounds/R16/cluster_out/X81_HSH2/HSH2_31619348.txt) |
+| HXL1, 31660135 | 40009 | 1,280 GB | 43,109 s | Solver reached 1,280.07 GB. The batch step peaked at 1,345 GB. [Log](../../rounds/R16/cluster_out/X81_HXL1/HXL1_31660135.txt) |
+
+The larger replay establishes a resource limit for this particular input and solver configuration. Its output supplies neither an ideal basis nor a candidate equilibrium. The all-Hessian shear problem therefore has no modular exclusion at either prime from these runs. In particular, combining HXL1 with the successful round-Hessian or angular jobs cannot close the reflected class. No workstation runs or cluster requests remain pending.
+
+## Structural implication and work left
+
+The recorded conics and the degree-twelve cubic permit a reduction valid even at the exceptional lower coefficient. In the coordinates of the conic calculation the equations are $XY=K$ and $Y^2+\alpha Y+\beta X^2+\gamma X+\sigma=0$. Multiplying the latter by $X$ gives a relation $R=\beta X^3+\gamma X^2+\sigma X+\alpha K+KY=0$. Reduce the cubic obstruction using $XY=K$ first, then the quadratic relation for $Y^2$. It takes the form $H=qX^3+P$, with $P$ a lower-coefficient linear combination of $1,X,X^2,Y$. The coefficient $q$ is the top homogeneous part of the original cubic evaluated on the direction $(1,(7\ell+71)/2)$. [Conic identities](shear_conics.md).
+
+At $\beta=0$, the recorded exact check shows that $q$ specializes to a unit $u$ after inverting only $\ell,g,\ell+1$, all nonzero at a physical Hessian. Since $\ell g\beta$ is linear in $b_1$ with coefficient 176, $q-u=\beta d$ in that localized rational coefficient ring. Thus $H-dR$ has unit coefficient on $X^3$ everywhere in the physical domain. This gives reduction rules for $X^3,XY,Y^2$ over the lower data and shows that $1,X,X^2,Y$ span the quotient, including at $\beta=0$. The four generators may satisfy further relations. This is a characteristic-zero algebraic consequence of the existing coefficient checks. The projected higher obstruction ideal has not been computed. [Linear coefficient check](shear_conics.txt), [degree-twelve coefficient check](shear_boundary.txt).
+
+The untried step is to express the higher obstructions and their multiples in these four generators, retaining their relations, then measure the size of the resulting matrices over the six lower variables. Estimate several hours for implementation and comparison with the original equations on the workstation. The three cap failures give no reliable memory estimate for that different formulation. On asymmetric fields the general mixed-strain and tilted rotational sectors still require separate arguments. The earlier reports list those routes and the seed questions. [Unrestricted sectors and resource estimates](result_2.md), [seed questions](result_1.md).
