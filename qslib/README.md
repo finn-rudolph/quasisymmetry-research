@@ -36,6 +36,7 @@ mathematics of its own.
 | `qslib.lanes` | import an engine from a lane directory by path, pinned by sha256 | standard library |
 | `qslib.acceptance` | acceptance tests of `PROBLEM_STATEMENT.md` for a closed-form candidate | jax, numpy |
 | `qslib/cluster/gen_solve.sh` | generic cluster driver: generator, then msolve on each target, honest exit status | bash, python3, an admitted msolve build |
+| `qslib/cluster/run_slices.sh` | resumable runner for many single-threaded tasks on one node (censuses): one pinned worker per CPU, atomic results `<id>.<ext>`, finished tasks skipped on a rerun, exit 3 with the missing ids; self-test `run_slices_test.sh` | bash, GNU xargs, taskset, python3 (for the CPU layout) |
 | `qslib.engines` | reference jet engines: `pline`, `pcross`, `axis` (M35: symmetry line and axis-type point, vacuum and pressure), `jetsys` (M36: generic points of U) | python-flint (`jetsys`: numpy) |
 
 Scripts run from the repository root (`swarm/sw run` puts it on `PYTHONPATH`): `from qslib import msolve`.
