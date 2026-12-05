@@ -1,0 +1,2 @@
+characteristic 65521 positions 2 3 {'rate_length': '30', 'pre_dimension': '-1', 'size': '1', 'dimension': '-1', 'length': '0', 'basis': '1'}
+complete

@@ -1,3 +1,5 @@
+H41 projected quadratic -(32*Z - 19)*(c + d)/(2048*c**2*d)
+H42 projected quadratic (32*Z - 19)*(32*Z*d + 4*c - 23*d)/(8192*c**2*d)
 radial pivot 1/(192*c*d) projected H41 acceleration pivot -(c + d)/(64*c**2*d)
 W30 position coefficients [-48*eta - 46*o - 45, 48*eta + 46*o + 45]
 W31 position coefficients [48*eta + 46*o + 45, 48*eta + 46*o + 45]

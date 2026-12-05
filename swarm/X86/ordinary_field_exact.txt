@@ -1,0 +1,32 @@
+H profile degrees [(0, 0, 0), (0, 0, 1), (1, 0, 0)] terms 87
+T_H profile degrees [(0, 0, 0), (0, 1, 0), (1, 0, 0), (2, 0, 0)] terms 203
+DH profile degrees [(0, 0, 0), (0, 0, 1), (1, 0, 0), (2, 0, 0)] terms 113
+T_DH profile degrees [(0, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 0, 1), (2, 0, 0)] terms 386
+c_sum profile degrees [(0, 0, 0), (0, 1, 0), (1, 0, 0)] terms 148
+T_c_sum profile degrees [(0, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 0, 1), (2, 0, 0)] terms 627
+d_difference profile degrees [(0, 0, 0), (0, 1, 0), (1, 0, 0)] terms 148
+T_d_difference profile degrees [(0, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 0, 1), (2, 0, 0)] terms 627
+profile rank factor ((4, 4), 21, '138cbc387cbf7d62') r^4*h^3 + 103/161*r^4*h^2 - 16/161*r^4*h + r^3*h^4 + 86/161*r^3*h^3 - 97/161*r^3*h^2 - 124/161*r^3*h + 62/161*r^3 + 103/161*r^2*h^4 - 97/161*r^2*h^3 + 16/161*r^2*h^2 - 79/161*r^2*h + 15/23*r^2 - 16/161*r*h^4 - 124/161*r*h^3 - 79/161*r*h^2 - 270/161*r*h - 31/161*r + 62/161*h^3 + 15/23*h^2 - 31/161*h
+omega numerator and denominator ((6, 6), 46, '7bd65eb9f10ba1fb') ((6, 6), 45, 'b239b2ddd9e3e958')
+chi numerator and denominator ((8, 8), 70, 'f3103c30075a1000') ((7, 7), 60, 'f02fe4182a64b41a')
+eta numerator and denominator ((7, 7), 60, 'c9dff5616866dbfd') ((6, 6), 45, 'b239b2ddd9e3e958')
+additional eta-pivot factors (1, [])
+T_H projected polynomial ((13, 13), 188, 'c88a8163e22af5e0')
+DH projected polynomial ((13, 13), 188, 'c88a8163e22af5e0')
+T_DH projected polynomial ((13, 13), 188, 'e0cee460ead96383')
+T_c_sum projected polynomial ((14, 13), 202, '2010190957548792')
+T_d_difference projected polynomial ((13, 14), 202, '2deb28cccc3fae55')
+squarefree rate bound ((35, 0), 35, '19d3e5959ae4fb6f')
+r degree 1 T_DH remaining h degree 2
+r degree 1 T_c_sum remaining h degree 2
+r degree 1 T_d_difference remaining h degree 2
+r degree 1 admissible h degree 0
+r degree 1 T_DH remaining h degree 4
+r degree 1 T_c_sum remaining h degree 4
+r degree 1 T_d_difference remaining h degree 4
+r degree 1 admissible h degree 0
+r degree 1 guard is identically zero
+r degree 2 T_DH remaining h degree 4
+r degree 2 T_c_sum remaining h degree 4
+r degree 2 T_d_difference remaining h degree 4
+r degree 2 admissible h degree 0

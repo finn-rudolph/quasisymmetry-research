@@ -1,0 +1,5 @@
+H scalar denominator terms 22 numerator terms 131
+DH scalar denominator terms 22 numerator terms 157
+c_sum scalar denominator terms 33 numerator terms 226
+d_difference scalar denominator terms 33 numerator terms 226
+complete

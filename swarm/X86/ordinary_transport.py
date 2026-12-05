@@ -49,7 +49,7 @@ def diff(y,x):
     return Rat(y.n.derivative(x)*y.d-y.n*y.d.derivative(x),y.d**2)
 
 
-def calc(engine,pos,sub=None,angular_only=False):
+def calc(engine,pos,sub=None,angular_only=False,rank=False):
     sc=Direction(pos,sub)
     p=sc.base
     keys=("W30","W31","H30","DH30","H41","H42")
@@ -68,11 +68,16 @@ def calc(engine,pos,sub=None,angular_only=False):
     R=p.from_expr(16)*(zcoef(rr,hh)-p.from_expr(2)*p.val["U"])
     V=p.from_expr(16)*(zcoef(hh,rr)-p.from_expr(2)*p.val["V"])
     ans={}
+    rank_rows={}
     for name,(f,g) in a.items():
         assert not f.s.n,("nonconstant position coefficient",name)
         ans[name]=f.v
         if not angular_only:ans["T_"+name]=diff(f.v,"r")*R+diff(f.v,"h")*V+g.s
-    return p,ans
+        if rank:
+            # At f=0 its denominator is a unit, while derivatives of that
+            # denominator multiply its vanishing numerator.
+            rank_rows[name]=(g.v.d*f.v.n.derivative("r"),g.v.d*f.v.n.derivative("h"),f.v.d*g.v.n)
+    return (p,ans,rank_rows) if rank else (p,ans)
 
 
 def main(engine,c,d):
