@@ -1,0 +1,20 @@
+engine review ring ('chi', 'eta', 'h', 'o', 'r')
+H (o, chi, eta) exponents [(0, 0, 0), (0, 0, 1), (1, 0, 0)]
+c_sum (o, chi, eta) exponents [(0, 0, 0), (0, 1, 0), (1, 0, 0)]
+d_difference (o, chi, eta) exponents [(0, 0, 0), (0, 1, 0), (1, 0, 0)]
+Cramer determinant off the guards: degrees (4, 4), 21 terms
+Phi = r^4*h^3 + 103/161*r^4*h^2 - 16/161*r^4*h + r^3*h^4 + 86/161*r^3*h^3 - 97/161*r^3*h^2 - 124/161*r^3*h + 62/161*r^3 + 103/161*r^2*h^4 - 97/161*r^2*h^3 + 16/161*r^2*h^2 - 79/161*r^2*h + 15/23*r^2 - 16/161*r*h^4 - 124/161*r*h^3 - 79/161*r*h^2 - 270/161*r*h - 31/161*r + 62/161*h^3 + 15/23*h^2 - 31/161*h
+eta coefficient off the guards: 1
+o numerator degrees (6, 6), 46 terms denominator degrees (6, 6), 45 terms
+chi numerator degrees (8, 8), 70 terms denominator degrees (7, 7), 60 terms
+eta numerator degrees (7, 7), 60 terms denominator degrees (6, 6), 45 terms
+minor o,chi raw degrees (48, 48), 2319 terms stripped degrees (18, 18), 348 terms
+minor o,eta raw degrees (56, 56), 3046 terms stripped degrees (17, 17), 292 terms
+minor chi,eta raw degrees (57, 57), 3232 terms stripped degrees (19, 19), 385 terms
+gcd(J_o,chi, J_o,eta): degrees (0, 0), 1 terms
+gcd of all three stripped minors: degrees (0, 0), 1 terms 1
+no common factor: the common zero set of the three minors is finite off the guards and Phi
+J_o,chi stripped factors: [('degrees (18, 18), 348 terms', 1)]
+  factor degrees (18, 18), 348 terms o, chi, eta constant along it: {'o': False, 'chi': False, 'eta': False}
+time 2.0 s
+complete

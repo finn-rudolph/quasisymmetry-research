@@ -1,0 +1,40 @@
+pivots C3 8*c W11 32*d
+shifts {} build+subs 5.9 s
+order 1: n1 = -(-16*X*Z*c + 16*X*Z*d + 4*X*c - 5*X*d - 4*X*hF*omG + 2*w1)/2 | W30 n-pivot -2*(c - d)*(c + d)
+  order 1 W30 0
+  order 1 W31 0
+  order 1 H30 0
+  order 1 H41 0
+  order 1 H42 0
+  order 1 H43 0
+  order 1 H44 0
+order 2: W31 = 3*X*(80*X*Z*d + 64*X*Z*hF*omG + 8*X*b*lGG + 8*X*b*omG**2 + 3*X*c - 28*X*d - 28*X*hF*omG + 10*w1)/(64*(c - d)*(c + d))
+order 2: H30 = (80*X**2*Z*d + 64*X**2*Z*hF*omG + 8*X**2*b*lGG + 8*X**2*b*omG**2 - 192*X**2*c*hF*lGG - 192*X**2*c*hF*omG**2 - 192*X**2*c*lFF - 803*X**2*c + 192*X**2*d*hF*lGG + 192*X**2*d*hF*omG**2 + 192*X**2*d*lFF + 778*X**2*d - 28*X**2*hF*omG + 10*X*w1 - 8*c + 8*d)/(48*(c - d))
+order 2 Jacobian in (w1, lFF): Matrix([[15*X/(32*(c - d)*(c + d)), 0], [5*X/(24*(c - d)), -4*X**2]]) det -15*X**3/(8*(c - d)*(c + d))
+order 2 solution: {lFF: -(96*X**2*hF*lGG + 96*X**2*hF*omG**2 + 403*X**2 + 4)/(96*X**2), w1: -X*(80*Z*d + 64*Z*hF*omG + 8*b*lGG + 8*b*omG**2 + 3*c - 28*d - 28*hF*omG)/10}
+  order 2 W30 0
+  order 2 W31 0
+  order 2 H30 0
+  order 2 H41 0
+  order 2 H42 0
+  order 2 H43 0
+  order 2 H44 0
+order 3 lift: {w2: -(307200*X**4*Z**2*b*c*lGG + 307200*X**4*Z**2*b*c*omG**2 + 307200*X**4*Z**2*b*d*lGG + 307200*X**4*Z**2*b*d*omG**2 + 245760*X**4*Z**2*b*hF*lGG*omG + 245760*X**4*Z**2*b*hF*omG**3 + 115200*X**4*Z**2*c**2 - 960000*X**4*Z**2*c*d - 983040*X**4*Z**2*c*hF*omG - 1075200*X**4*Z**2*d**2 - 1935360*X**4*Z**2*d*hF*omG - 860160*X**4*Z**2*hF**2*omG**2 + 5120*X**4*Z*b**2*lGG**2 + 10240*X**4*Z*b**2*lGG*omG**2 + 5120*X**4*Z*b**2*omG**4 - 133760*X**4*Z*b*c*lGG - 133760*X**4*Z*b*c*omG**2 - 227840*X**4*Z*b*d*lGG - 227840*X**4*Z*b*d*omG**2 - 156160*X**4*Z*b*hF*lGG*omG - 156160*X**4*Z*b*hF*omG**3 - 50880*X**4*Z*c**2 + 396160*X**4*Z*c*d + 423040*X**4*Z*c*hF*omG + 734720*X**4*Z*d**2 + 1218560*X**4*Z*d*hF*omG + 483840*X**4*Z*hF**2*omG**2 + 38400*X**4*b**2*c*lGG**2*omG + 12800*X**4*b**2*c*lGG*mGGG + 51200*X**4*b**2*c*lGG*omG**3 + 12800*X**4*b**2*c*mGGG*omG**2 + 12800*X**4*b**2*c*omG**5 - 38400*X**4*b**2*d*lGG**2*omG - 12800*X**4*b**2*d*lGG*mGGG - 51200*X**4*b**2*d*lGG*omG**3 - 12800*X**4*b**2*d*mGGG*omG**2 - 12800*X**4*b**2*d*omG**5 - 1440*X**4*b**2*lGG**2 - 2880*X**4*b**2*lGG*omG**2 - 1440*X**4*b**2*omG**4 + 14400*X**4*b*c**2*lGG*omG + 4800*X**4*b*c**2*mGGG + 4800*X**4*b*c**2*omG**3 - 148800*X**4*b*c*d*lGG*omG - 49600*X**4*b*c*d*mGGG - 49600*X**4*b*c*d*omG**3 - 134400*X**4*b*c*hF*lGG*omG**2 - 44800*X**4*b*c*hF*mGGG*omG - 44800*X**4*b*c*hF*omG**4 + 19620*X**4*b*c*lGG + 19620*X**4*b*c*omG**2 + 134400*X**4*b*d**2*lGG*omG + 44800*X**4*b*d**2*mGGG + 44800*X**4*b*d**2*omG**3 + 134400*X**4*b*d*hF*lGG*omG**2 + 44800*X**4*b*d*hF*mGGG*omG + 44800*X**4*b*d*hF*omG**4 + 46080*X**4*b*d*lGG + 46080*X**4*b*d*omG**2 + 43280*X**4*b*hF*lGG*omG + 43280*X**4*b*hF*omG**3 + 7560*X**4*c**2 - 55170*X**4*c*d - 56220*X**4*c*hF*omG - 143640*X**4*d**2 - 277480*X**4*d*hF*omG - 133840*X**4*hF**2*omG**2 - 1572864*X**2*Z**3*hF**2*omG**2 - 393216*X**2*Z**2*b*hF*lGG*omG - 393216*X**2*Z**2*b*hF*omG**3 - 768000*X**2*Z**2*c*d - 270336*X**2*Z**2*c*hF*omG - 1572864*X**2*Z**2*d*hF*omG + 98304*X**2*Z**2*hF**2*omG**2 - 24576*X**2*Z*b**2*lGG**2 - 49152*X**2*Z*b**2*lGG*omG**2 - 24576*X**2*Z*b**2*omG**4 + 23808*X**2*Z*b*c*lGG + 23808*X**2*Z*b*c*omG**2 - 177408*X**2*Z*b*d*lGG - 177408*X**2*Z*b*d*omG**2 + 6144*X**2*Z*b*hF*lGG*omG + 6144*X**2*Z*b*hF*omG**3 - 18016*X**2*Z*c**2 + 228832*X**2*Z*c*d - 25216*X**2*Z*c*hF*omG + 19584*X**2*Z*d**2 + 785536*X**2*Z*d*hF*omG + 294912*X**2*Z*hF**2*omG**2 - 768*X**2*b**2*lGG**2 - 1536*X**2*b**2*lGG*omG**2 - 768*X**2*b**2*omG**4 + 76800*X**2*b*c**2*lGG*omG + 25600*X**2*b*c**2*mGGG + 25600*X**2*b*c**2*omG**3 + 76800*X**2*b*c*d*lGG*omG + 25600*X**2*b*c*d*mGGG + 25600*X**2*b*c*d*omG**3 - 4536*X**2*b*c*lGG - 4536*X**2*b*c*omG**2 + 76800*X**2*b*d**2*lGG*omG + 25600*X**2*b*d**2*mGGG + 25600*X**2*b*d**2*omG**3 + 73176*X**2*b*d*lGG + 73176*X**2*b*d*omG**2 - 27904*X**2*b*hF*lGG*omG - 27904*X**2*b*hF*omG**3 + 14400*X**2*b*hFF*lGG*omG + 14400*X**2*b*hFF*omG**3 + 8007*X**2*c**2 - 33099*X**2*c*d - 63404*X**2*c*hF*omG + 5400*X**2*c*hFF*omG - 51708*X**2*d**2 + 125164*X**2*d*hF*omG - 50400*X**2*d*hFF*omG + 188672*X**2*hF**2*omG**2 - 50400*X**2*hF*hFF*omG**2 - 12800*Z*c**2 - 12800*Z*c*d - 12800*Z*d**2 - 24000*Z*hF + 4800*Z*hFF - 600*b*omG + 3600*c**2 + 6600*c*d + 4000*c*hF*omG + 6600*d**2 + 800*d*hF*omG + 10500*hF - 2100*hFF)/1500, x1: X**2*(7680*X**2*Z**2*c + 7680*X**2*Z**2*d + 6144*X**2*Z**2*hF*omG + 128*X**2*Z*b*lGG + 128*X**2*Z*b*omG**2 - 3392*X**2*Z*c - 5248*X**2*Z*d - 3456*X**2*Z*hF*omG + 960*X**2*b*c*lGG*omG + 320*X**2*b*c*mGGG + 320*X**2*b*c*omG**3 - 960*X**2*b*d*lGG*omG - 320*X**2*b*d*mGGG - 320*X**2*b*d*omG**3 - 36*X**2*b*lGG - 36*X**2*b*omG**2 + 504*X**2*c + 1026*X**2*d + 956*X**2*hF*omG - 160*Z*c + 160*Z*d + 345*c + 255*d - 1600*hF*omG + 360*hFF*omG)/30}
+  order 3 W30 0
+  order 3 W31 0
+  order 3 H30 0
+  order 3 H41 X*(-128*X**2*Z*c - 128*X**2*Z*d + 384*X**2*b*c*lGG*omG + 128*X**2*b*c*mGGG + 128*X**2*b*c*omG**3 + 384*X**2*b*d*lGG*omG + 128*X**2*b*d*mGGG + 128*X**2*b*d*omG**3 + 21*X**2*c + 51*X**2*d - 64*Z*c - 64*Z*d + 18*c + 18*d)/(512*c*d)
+  order 3 H42 -X*(-128*X**2*Z*c + 128*X**2*Z*d + 384*X**2*b*c*lGG*omG + 128*X**2*b*c*mGGG + 128*X**2*b*c*omG**3 - 384*X**2*b*d*lGG*omG - 128*X**2*b*d*mGGG - 128*X**2*b*d*omG**3 + 21*X**2*c - 51*X**2*d - 64*Z*c + 64*Z*d + 18*c - 18*d)/(512*c*d)
+  order 3 H43 -X*(-128*X**2*Z*c - 128*X**2*Z*d + 384*X**2*b*c*lGG*omG + 128*X**2*b*c*mGGG + 128*X**2*b*c*omG**3 + 384*X**2*b*d*lGG*omG + 128*X**2*b*d*mGGG + 128*X**2*b*d*omG**3 + 21*X**2*c + 51*X**2*d - 64*Z*c - 64*Z*d + 18*c + 18*d)/(1536*c*d)
+  order 3 H44 X*(-128*X**2*Z*c + 128*X**2*Z*d + 384*X**2*b*c*lGG*omG + 128*X**2*b*c*mGGG + 128*X**2*b*c*omG**3 - 384*X**2*b*d*lGG*omG - 128*X**2*b*d*mGGG - 128*X**2*b*d*omG**3 + 21*X**2*c - 51*X**2*d - 64*Z*c + 64*Z*d + 18*c - 18*d)/(1024*c*d)
+eta on the order-2 solution: -(403*X**2 + 4)/(96*X**2) | lane's eta(tau0): -(403*X**2 + 4)/(96*X**2) | equal: True
+H41 own / lane form c(M - 3585) + d(M - 3525): X**3/(1024*c*d)
+H42 own / lane form c(M - 3585) - d(M - 3525): -X**3/(1024*c*d)
+H43 own / lane form c(M - 3585) + d(M - 3525): -X**3/(3072*c*d)
+H44 own / lane form c(M - 3585) - d(M - 3525): X**3/(2048*c*d)
+P = (H41 - H42)/2 * 1024cd/X^3 = 2*c*(-128*X**2*Z + 384*X**2*b*lGG*omG + 128*X**2*b*mGGG + 128*X**2*b*omG**3 + 21*X**2 - 64*Z + 18)/X**2
+Q = (H41 + H42)/2 * 1024cd/X^3 = 2*d*(-128*X**2*Z + 384*X**2*b*lGG*omG + 128*X**2*b*mGGG + 128*X**2*b*omG**3 + 51*X**2 - 64*Z + 18)/X**2
+P/c - Q/d = -60
+mGGG-resultant of the H41, H42 numerators: 7680*X**6*b*c*d
+time 42.4 s
+complete

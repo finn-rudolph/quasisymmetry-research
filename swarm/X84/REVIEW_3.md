@@ -431,3 +431,125 @@ K_0 = 479/48); c, d, X at two rational points; both orientations.
 
 **Reproduction.** `bash swarm/X84/review/c4/RUN.sh` (17 runs, 2 s - 76 s each, 2.8 min in all, within the 3 GB cap). A rerun
 of all 17 runs with the final script gives transcripts identical to the first runs (times excepted).
+
+## Addendum 2 2026-12-05: V6 and V7 of verdict 6 (X86 REVIEW, Next steps 3)
+
+Late referee (Opus), cores 12-15, 2 GB. These are the two checks proposed in X86 `REVIEW.md` Next steps 3 (also X86
+`REVIEW_1.md` open questions 3-4). Own scripts and transcripts are in `review/c5/` (`RUN.sh`). Rows come from
+`review/eng.py`; charts from `review/c2/own_lib.py` and `review/c3/A_own.py`. X86 fork O's `own_f.py` is extended and
+fork E's `own_double.py` is rerun. The lane's equations enter in one place only: the three angular coefficients in V6.
+The graph is unchanged.
+
+**V6: the profile map (o, chi, eta)(r, h) contracts no curve. V6: accepted in outline -> ACCEPTED** (by a route
+that needs neither R nor P).
+- Setting: F_0 != 0, m = 1/2, o != 4, K_0 = 0, on the ordinary chart (r+1)(h+1)(rh-1)(3rh-r-h-1)(4rh+r+h) != 0.
+- Inputs: the three position-free angular coefficients of X86 `ordinary.md`:
+  - f_H, of H30/A^2;
+  - f_c, of c(H41 + H42)/A^3;
+  - f_d, of d(H41 - H42)/A^3.
+
+  They are taken from X86 `ordinary_transport.calc`, on both raw tables; the two outputs are identical.
+- Structure (`V6_contract.py`):
+  - f_H is affine in (o, eta); f_c and f_d are affine in (o, chi).
+  - Their denominators are guard products only, (hr-1)(4hr+h+r)(3hr-h-r-1)^k (`V6_dens.txt`).
+  - The Cramer determinant of (f_c, f_d) in (o, chi) is X84's Phi, of bidegree (4, 4), times guards.
+  - The eta coefficient of f_H is a guard product.
+  - So off Phi the map (r, h) -> (o, chi, eta) is regular. Bidegrees: o is (6,6)/(6,6), chi (8,8)/(7,7), eta
+    (7,7)/(6,6).
+- Test (2-3 s):
+  - A curve contracted by the map lies in the common zero set of the three 2 x 2 Jacobian minors (at its smooth points
+    all three gradients are normal to it).
+  - The minor numerators, with every factor shared with the guards, Phi or o - 4 removed, have bidegrees (18, 18),
+    (17, 17) and (19, 19).
+  - Already gcd(J_{o,chi}, J_{o,eta}) = 1 over Q, hence over C. So the common zero set is finite and no curve is
+    contracted.
+  - Second test: J_{o,chi} is irreducible over Q, and none of o, chi, eta is constant along it.
+- Consequence:
+  - At a fixed complex profile the fibre off the guards and Phi is finite. So the residue rates of any solution are
+    algebraic over C, hence complex scalars.
+  - On Phi, X86's length-30 scheme gives the same (X86 `REVIEW_1.md` verdict 5).
+  - This is exactly the input X86 `ordinary.md` takes from X84 ("the two residue rates are complex scalars").
+  - X84's own route (the radial eliminant R, the curve P(13, 13), o nonconstant along P) is no longer needed. It still
+    has no second engine.
+- Own engine for the inputs (`V6_own.py`, `V6_own_runs.txt`):
+  - Setup: eng rows, the A_own chart, every raw monomial kept, the actual derivation, all profiles other than o
+    symbolic.
+  - o is made free by fixing X = X0 after the build, with o = 4 - F_0/X0^2. Fork O had X0 = 1 only, so o was tied to
+    the rates.
+  - At 8 rate pairs and X0 = 1, 2, 1/3 (24 runs, 5-7 s each), the own coefficients are position-free. They equal the
+    lane's f_H, f_c, f_d times X0^2, X0^3, X0^3: 24 of 24.
+  - Sample points only, not an identity in (r, h); X86 verdict 5 uses the same standard.
+  - A first attempt that wrote o = 4 - F_0 iX^2 with X symbolic was wrong: E then acts on the profile through iX.
+    It is not used.
+
+**V7: the bounded chart and the simple unbounded roots. V7 (first row): accepted in outline -> ACCEPTED.**
+- Setting: r = 1, F_0 = 0, o = 4, K_0 = 0, m >= 1/2.
+- **Own bounded chart** (`V7_bounded.py`, orders 4 and 5 give identical transcripts, 42-44 s each):
+  - Chart: eng rows, the A_own chart at m = 1/2: t = q^2, A = X q, T = q^2, so tau = 1/X^2 is free. U = V = 1/8,
+    lFG = -2 omG; c, d, X and every profile symbolic.
+  - The normals are chosen differently from the lane:
+    - W30 solves the displacement of c's rate (the lane displaces V);
+    - W31 solves the displacement of d's rate (the lane solves R);
+    - H30 solves the profile lFF at a free X at order 2, and the correction of X at order 3 (the lane solves tau);
+    - z = Z X q.
+  - Every row vanishes at orders 0 and 1.
+  - Order 2:
+    - The (W31, H30) Jacobian in (w1, lFF) has determinant -15X^3/(8(c-d)(c+d)), a unit.
+    - The solution reproduces the lane's leading values exactly: (r-1)/A = R0 (all six terms) and
+      eta = -(403 + 4 tau)/96, i.e. tau0 = -24 eta - 403/4.
+    - H41..H44 vanish.
+  - Order 3: after lifting, W30 = W31 = H30 = 0. H41, H42, H43, H44 are X^3/(1024cd), -X^3/(1024cd),
+    -X^3/(3072cd), X^3/(2048cd) times c(M - 3585) +, -, +, - d(M - 3525), with the lane's M exactly.
+  - Without the lane's form: P = (H41 - H42) 512cd/X^3 and Q = (H41 + H42) 512cd/X^3 satisfy P/c - Q/d = -60.
+    So H41 = H42 = 0 is impossible at unit c, d.
+  - In tau: M - 3585 = 2(128 chi - 128 Z + 21 + tau(18 - 64 Z)) and M - 3525 has 51 in place of 21. The decisive
+    number is 2(51 - 21) = 60. The constants 3585 = 3627 - 42 and 3525 = 3627 - 102 come from writing tau through
+    eta.
+  - Uniformity in m >= 1/2: these are polynomial identities in tau (after the factor X^3), so they hold at
+    tau0 = 0 (m > 1/2) as in the lane's tau-uniform chart. Corrections smaller than A do not reach order A^3.
+- **Gamma and the weight-four identity** (-64 X Z^2/3, i.e. J = 3 E H30 + W31 -> -64 A z^2 in fork E's
+  normalization):
+  - Fork E's engine (eng rows, own physical chart, profiles and (v, z, A, T) symbolic) was run at six more position
+    pairs (`V7_own_double_more_full.txt`), eight in all with (2, 3) and (3, 7).
+  - J vanishes below weight 4 and its weight-4 part is exactly -64 A z^2 at all eight.
+  - W31's weight-3 form is a constant times Gamma (with 128c) at all eight (`V7_gamma_check.txt`).
+  - Positions are numeric: sample points, not an identity in (c, d). The lane's engine has the identity
+    symbolically.
+- **Dense-chart identity** (J vanishes through A^2 on the ordinary W graph, every rate, profile and tau; the lane had
+  no second engine) (`V7_dense.py`, `V7_dense_runs.txt`):
+  - Chart: eng rows, the A_own chart at m = 1/2, o = 4, K_0 = 0, the (n, z) graph of W30 and W31. E H30 is formed in
+    the full chart, then restricted to the graph.
+  - The q^0, q^1, q^2 coefficients are zero at r = 2, -3, 1/2, 5, 7/3, -2/5, with c, d, X and every profile
+    symbolic. Orders 4 and 5 agree at r = 2.
+  - Since X is free, the q^k coefficient keeps the A^a T^t terms apart.
+- **Grade.** The bounded-displacement exclusion and the simple-root exclusion: ACCEPTED (local argument). The weighted
+  bounds were checked by fork A. The double-direction rows of V7 are superseded by X86 `REVIEW_1.md` verdict 4.
+
+**Effect.**
+- The X86 `REVIEW_1.md` and `REVIEW.md` Relation entries that cite "X84 V6" and "X84 V7, accepted in outline" now read
+  ACCEPTED:
+  - "F_0 != 0, K_0 = 0, ordinary chart: ACCEPTED (uses X84 V6, ACCEPTED, REVIEW_3 addendum 2)";
+  - "F_0 = 0, r = 1, K_0 = 0, m >= 1/2: ACCEPTED (X86 `REVIEW_1.md` verdict 4 with X84 REVIEW_3 V7, addendum 2)".
+- X86 `REVIEW.md` Relation 2, "What stays": drop "X84 V6 and V7" from the inputs accepted in outline.
+- **Correction to X86 `REVIEW.md` Next steps 3** ("with both, the h_F != 0 tree would rest on X78's reduction and
+  dim S <= 3 only"): this overstates. The tree at h_F != 0 now rests on:
+  - dim S <= 3 (X75, CLAIM);
+  - X78's reduction (accepted in outline);
+  - three local items, all accepted in outline:
+    - this review's verdict 5, the stationary conic at 1 < p < 2 off region I (items (a), (b), (e), (f1), and the
+      ratios of addendum 1);
+    - X86 `REVIEW_1.md` verdict 11, the open second factor 4hr + h + r = 0 at K_0 = 0;
+    - X86 `REVIEW_1.md` verdict 12, the exceptional fibre 2r^2 + 11r - 3 = 0 at K_0 = 0.
+- No error is found in `intermediate.md` on V6 or V7.
+
+**Tools.** Showing that a profile map from a rate plane contracts no curve (gcd of the Jacobian minors, after
+removing guards) gives "rates are complex scalars" in one exact step, with no eliminant curve. It applies wherever
+rates are fixed by profile equations; here it took 2 s.
+
+**Next steps.** Referee-sized checks of the three local items above. For verdict 5 these are: uniform own derivations
+of (a) and (b), and the third DW coefficient in (e). For X86 verdicts 11 and 12: an own rank test over Q(r) with the
+pole ideal, and the completeness of the degree-8 list. After them the h_F != 0 tree would rest on dim S <= 3 and X78's
+reduction only.
+
+**Reproduction.** `bash swarm/X84/review/c5/RUN.sh` (281 s in all, within 2 GB). A full rerun reproduced every transcript in `review/c5/`
+exactly (times excepted).
