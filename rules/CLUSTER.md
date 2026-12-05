@@ -31,8 +31,9 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
 - At most 256 queued or running jobs per user, array tasks counted: split censuses into waves (`index_wave.sh`).
 - Running jobs share 4 TB of memory per user, so a large request delays the other lanes' jobs. The cluster costs no
   money; the cost is the user's fair share.
-- Exclude the nodes where jobs died at once: node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1 (the
-  drivers do; a command-line `--exclude` replaces their list, so pass them all).
+- Exclude the nodes where jobs died at once: node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1; and
+  node2016 (NUMA nodes without memory: a 32-worker census ran 3x slower, M141/C17b, 4 Dec). The drivers do; a
+  command-line `--exclude` replaces their list, so pass them all.
 - A restarted job runs whatever the checkout holds at the restart. A resumable job whose code may change meanwhile is
   submitted from a pinned worktree (`git worktree add --detach ../mhd_<name> <commit>`).
 - Users cannot raise a pending job's time limit: cancel and resubmit. To continue after a likely timeout, queue a
@@ -44,6 +45,10 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
   string; logs the commit at every start), `msolve_job.sbatch`, and the generic `qslib/cluster/gen_solve.sh`
   (generator, then msolve on each target with timeout, lint and answer parsing). Never edit a driver that queued or
   running jobs use: add a mode or copy it.
+- A job that runs many single-threaded workers (`xargs -P`) pins one worker per CPU: `. swarm/ORCH/cluster/pin.sh`,
+  then `xargs -P <n> --process-slot-var=PIN_SLOT -L 1 swarm/ORCH/cluster/pin_run.sh <command>`. Unpinned workers pile
+  onto a few CPUs on nodes with memoryless NUMA nodes (node2016: 17 of 32 CPUs busy). A `PIN WARNING` in the log
+  names such a node: add it to the exclude list.
 - msolve:
   - The master build (commit 0ae16f24) for every run; the tooling uses a binary only after it has passed the master
     suite, per CPU type. It cannot see scale: a decisive mod-p step gets a second prime.
