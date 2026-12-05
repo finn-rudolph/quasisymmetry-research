@@ -1,0 +1,5 @@
+prime 65521 depth 6 generator SHA-256 b38c45891baa1139004ec3bcbfe9664a64b481e28c10f8035e63eb609db9e679 returned basis [1]
+prime 49157 depth 6 generator SHA-256 006b33af2c920a5071070b39f915823d8386f41c7b92a3ed58f3c043e358f56b returned basis [1]
+Q depth 5 generator SHA-256 01f37345749d317244f276c09ee661d96021b0ee1b5720054d7434c0756404e6 6600 s limit reached, no basis
+RETURNED_FULLSPEED_SYSTEMS_MATCH
+[sw] 113 min since your last sync: update the status line of swarm/X87/NOTES.md, read swarm/X87/INBOX.md, then run  swarm/sw sync X87
