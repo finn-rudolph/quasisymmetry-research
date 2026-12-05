@@ -65,6 +65,9 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X84 ENDED (4 h used) and refereed three times** (REVIEW, REVIEW_2, REVIEW_3): surfaces at h_F != 0 excluded; every
   threefold node at h_F != 0 closed except the intermediate affine pair at p = 1 (two ratios at 1 < p < 2 CLAIM).
   Successor lanes in Next lanes; ask the user. Graph texts: the three reviews' "Relation to the graph".
+- **X86 RUNNING** (lane 1 of X84's REVIEW_3: the mechanical loci of the intermediate pair at p = 1): Astra max, cores
+  0-7, 3 GB, 4 h from 5 Dec 08:27; pointer brief, no brief writer. **X84 ratio check RUNNING** (Opus, cores 8-11,
+  3 GB, 1-2 h; REVIEW_3 Next steps 2: F/(VL) = 1, -1/3 at 1 < p < 2), writes REVIEW_4.md.
 - **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
   structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
   6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do
@@ -99,7 +102,7 @@ slices carry one twist flag.
 ## Notes
 
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M142, X86. Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists:
+- Next free IDs: M142, X87. Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists:
   move it to result_N.md first); independent: `independent_lane.sh`.
 - `statements/KNOWN_THEOREMS.md`: attach to bare-question independent briefs.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint;
