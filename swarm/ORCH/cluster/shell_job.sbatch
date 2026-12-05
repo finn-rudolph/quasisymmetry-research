@@ -28,6 +28,8 @@ else MSL="msolve: none admitted on this node, not on PATH ($(python -B -m qslib.
 # a preempted job restarts with whatever the checkout holds then: log the commit at every start (M81/ARCS check, 11-24)
 echo "host $(hostname) job ${SLURM_JOB_ID:-none} restart ${SLURM_RESTART_COUNT:-0} start $(date -Is) checkout $(git rev-parse --short HEAD 2>/dev/null || echo none)$(git diff --quiet HEAD 2>/dev/null || echo +dirty): $*"
 echo "$MSL (OMP_WAIT_POLICY=$OMP_WAIT_POLICY)"
+# bad nodes name themselves: CPUs on memoryless NUMA nodes, two threads per core (pin_layout.py; ORCH, 4 Dec)
+[ -f swarm/ORCH/cluster/pin_layout.py ] && python -B swarm/ORCH/cluster/pin_layout.py --quiet >/dev/null
 bash -c "$*"; rc=$?
 echo "rc=$rc end $(date -Is)"
 exit $rc   # ORCH 18 Nov: propagate the exit status, so that a failed command makes the job FAILED (afternotok fires)
