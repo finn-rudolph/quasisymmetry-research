@@ -67,9 +67,9 @@ request, S4 by hand, X72's write-up, P6's map.
   X83's review.
 - **X85 ENDED 00:47 by itself** (27 min of 4 h): claims (CC_p) in full and a level-5 rank theorem; referee (Opus,
   cores 8-11, 2 GB) running since 00:5x. Launched by me under the user's standing OK (4 Dec night).
-- **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
-  31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
-  afternotok (2 d); a slice takes about 23 h; worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
+- **Late referees pending:** M132 C61t (r96b DONE 5 Dec 00:53: slices 96-127 in 5 h; partial merge over 102 of 128
+  slices: no non-Killing survivor of all orders <= 30; r32b 31680988 (slices 32-63, 26 missing; preempted once,
+  restarted 4 Dec 23:32 on node2106, 2 d); worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
   M136 S1R3 (31469747 at 65537 running; 65521 OOM): an addendum; M138 HPROBESEQ (D_H >= 34): a short addendum to
   `swarm/M138/REVIEW.md` (start when agent memory is free).
 - **Watcher:** background task of this session; restart it after every exit:
