@@ -72,9 +72,10 @@ request, S4 by hand, X72's write-up, P6's map.
   structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
   6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do
   not change the graph) vs knowledge/graph/README.md (referees write facts).
-- **Late referees pending:** M132 C61t (r96b DONE 5 Dec 00:53: slices 96-127 in 5 h; partial merge over 102 of 128
-  slices: no non-Killing survivor of all orders <= 30; r32b 31680988 (slices 32-63, 26 missing; preempted once,
-  restarted 4 Dec 23:32 on node2106, 2 d); worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;
+- **M132 late referee RUNNING** (Opus, cores 8-11, 3 GB, since 5 Dec 09:3x): C61t complete (r32b 31680988 done 09:20;
+  128 of 128 slices, no non-Killing survivor of all orders <= 30) with C53t; addendum to `swarm/M132/REVIEW.md`. Then
+  remove worktree mhd_m132c61 (copy its untracked files first).
+- **Late referees pending:**
   M136 S1R3 (31469747 at 65537 running; 65521 OOM): an addendum; M138 HPROBESEQ (D_H >= 34): a short addendum to
   `swarm/M138/REVIEW.md` (start when agent memory is free).
 - **Watcher:** background task of this session; restart it after every exit:
