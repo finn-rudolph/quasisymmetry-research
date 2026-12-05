@@ -94,3 +94,4 @@ report).
 | 12-05 15:47 | X87/fullspeed_real_q | REQ | - | Characteristic-zero Singular basis, generic slope with real profiles, six local conditions through k^0. Both prime bases are units. One 2-core 48-GB job in cluster/README.md. (swarm/X87/cluster/README.md) |
 | 12-05 15:55 | X87/fullspeed_complex | SUB | 31804001, 31804012 | pole_job.py --mode complex at 65521 and 49157 (as in swarm/X87/cluster/README.md); 16 cores, 96 GB, 10 h each; mit_preemptable |
 | 12-05 15:55 | X87/fullspeed_real_q | SUB | 31804015 | pole_job.py --mode rational (as in swarm/X87/cluster/README.md); 2 cores, 48 GB, 2 h; mit_preemptable |
+| 12-05 16:16 | X87/fullspeed_exceptional_q | REQ | - | Exact rational bases on the two unrestricted exceptional charts X=0 and X=1; the sign involution covers X=-1. Two 2-core 48-GB jobs, 2 hours each, in cluster/README.md. (swarm/X87/cluster/README.md) |
