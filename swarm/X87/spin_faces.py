@@ -9,7 +9,7 @@ from euler_rows import collect_rows,euler_ring
 from reduced_faces import derive
 
 
-def build():
+def converted_rows():
     src,rows=derive()
     r,jets=euler_ring("spin",3,complex_frame=True)
     g=r.g
@@ -31,7 +31,12 @@ def build():
     re=r.red(out-J*im)
     assert im.degrees()[r.idx["J"]]<=0 and re.degrees()[r.idx["J"]]<=0
     print("C32 multiplied by R^",depth,flush=True)
-    collect_rows(r,jets,[{"C32r":re,"C32i":im}],"converted_3")
+    return r,jets,{"C32r":re,"C32i":im}
+
+
+def build():
+    r,jets,rows=converted_rows()
+    collect_rows(r,jets,[rows],"converted_3")
 
 
 if __name__=="__main__":

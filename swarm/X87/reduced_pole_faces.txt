@@ -1,0 +1,17 @@
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+M23 complete signed chart Q2 49 terms
+M23 complete signed chart C32 279 terms
+M23 complete signed chart Q3 1765 terms
+M23 complete signed chart Xi 1697 terms
+M23 complete signed chart Wp 1467 terms
+M23 complete signed chart H 1652 terms
+a>2 augmented determinant J*a**4*(a + 1)**2*(a + 2)*(185*a**3 + 378*a**2 + 216*a + 32)/2
+1<a<2 profile condition 5*K*b11 + 12*b11*b20 + 6*b11*pp - 4*c03 + 4*c21
+a=1 2*(t - 2)*(16*Y**2*nu**2*t**2 - 64*Y**2*nu**2*t + 29) = 0; either t=2 or K=169/4.
+M23_UNBOUNDED_TILT_EDGE_CHECKED

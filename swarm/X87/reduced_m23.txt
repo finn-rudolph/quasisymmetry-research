@@ -1,0 +1,23 @@
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+M23 complete signed chart Q2 49 terms
+M23 complete signed chart C32 279 terms
+M23 complete signed chart Q3 1765 terms
+M23 complete signed chart Xi 1697 terms
+M23 complete signed chart Wp 1467 terms
+M23 complete signed chart H 1652 terms
+Q2 separant 4/3*nu^4 terms after solving 48
+C32 279 terms, highest R jet 3
+Q3 1765 terms, highest R jet 4
+Xi 1697 terms, highest R jet 3
+W 1608 terms, highest R jet 3
+Wp 1467 terms, highest R jet 3
+H 1652 terms, highest R jet 2
+C32 multiplied by R^ 3
+M23 signed pullbacks match both full converted rows, at both choices of J.
+M23_ALL_REDUCED_AND_CONVERTED_ROWS_MATCH

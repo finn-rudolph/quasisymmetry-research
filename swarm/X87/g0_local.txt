@@ -1,0 +1,6 @@
+local [k^-2] c2 = (10*A**3*I2**4*nu + 148*A**3*I2**2*nu**3 + 5*A**2*I2**2*nu - 190*A**2*nu**3 - 20*A*I2**4*nu + 16*A*I2**2*nu**3 - 60*A*I2*nu**2 - 5*A*nu + 20*I2**3*nu**2 - 20*I2**2*nu + 20*I2 + 5*nu**3)/(60*A**2*nu) * F4 - J*nu*(1-A^2)/2 * 3*(g23 - 2*g41)
+local [k^-2] c4 = -I2**2*nu**2/(5*A) * F4 - J*nu*(1-A^2)/2 * 5*(2*g05 - g23)/6
+C53 has zero pure part at b=d=0; its k^4 and k^2 coefficients recover the k^3*w and k*w rows.
+The local rows imply both Q5 numerators and both upper-constant compatibilities of the rational unit ideal.
+Required powers at one infinity: 4, 2, 0, -2, -4.
+G0_LOCAL_FIVE_POWERS_CERTIFIED

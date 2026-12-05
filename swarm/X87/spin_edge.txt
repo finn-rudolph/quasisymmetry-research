@@ -1,0 +1,4 @@
+Normalized Q2 speed separant 2*w^5*U^4*nu^2*x^2 + 4*w^5*U^4*nu^2*x*ell + 2*w^5*U^4*nu^2*ell^2 + 2*w^3*U^4*nu^2 + 1 terms 80
+edge speed 2*U^2*nu^2*x^2 + 2*U^2*nu^2*x*ell + 5*U^2*nu^2*x*H1 + 4*U^2*nu^2*ell*H1 - 2*U^2*nu^2*H2 - U^2*nu^2 + 2*x^2*b20 - x^2*b02 + 1/2*x^2*pp + x^2 + 3*x*ell - 3*x*b11 - b20 + 2*b02 + 1/2*pp - 1/2
+Q2 edge residue /3 = 4*U^2*nu^2*x*ell - U^2*nu^2 + x*ell - x*b11 - b20 + b02 - 1/2
+DIVERGENT_SPIN_SPEED_SEPARANT_CERTIFIED
