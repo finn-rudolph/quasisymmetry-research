@@ -1,0 +1,20 @@
+C3 bilinear 4*w*(2*w - 1) linear -w profile -2*hF*omG/r
+H30 bilinear -8*(w - 3)*(2*w - 7)*(-2*P + w**2 - 2*w)/3 linear 2*(w - 3)*(w**2 - 10*w + 22)/3 profile -4*(hF*lGG + hF*omG**2 + lFF + 4)/r**2
+W31 bilinear 4*(w - 5)*(2*w - 13)*(-4*P*w + 14*P + w**3 - 5*w**2 + 6*w) linear -(w - 8)*(w - 6)*(w - 5)*(w - 3) profile 0
+H42 bilinear (w - 6)*(w - 5)*(2*w - 13)*(-4*P*w + 14*P + w**3 - 5*w**2 + 6*w) linear -(w - 8)*(w - 6)**2*(w - 5)*(w - 3)/4 profile 0
+H40 bilinear (w - 6)*(2*w - 13)*(16*P**2 - 20*P*w**2 + 138*P*w - 286*P + 5*w**4 - 50*w**3 + 155*w**2 - 150*w)/6 linear -(w - 6)*(w - 5)*(w - 3)*(5*w**2 - 86*w + 344)/24 profile -8*(3*hF*lGG*omG + hF*mGGG + hF*omG**3 + lFF*omG + 2*mFFG - 8*omG)/(3*r**3)
+L4_W11 bilinear 8*(w - 2)*(2*w - 7) linear -2*(w - 5)*(w - 3) profile 4*b*(lGG + omG**2)/r
+H31 bilinear 4*(w - 3)*(w - 2)*(2*w - 7) linear -(w - 5)*(w - 3)**2 profile 0
+W30 bilinear -4*(w - 5)*(2*w - 13)*(-2*P + w**2 - 5*w + 6) linear (w - 5)*(w - 3)*(w**2 - 16*w + 61) profile 4*b*(3*lGG*omG + mGGG + omG**3)/r**2
+H41 bilinear -2*(w - 6)*(w - 5)*(2*w - 13)*(-2*P + w**2 - 5*w + 6) linear (w - 6)*(w - 5)*(w - 3)*(w**2 - 16*w + 61)/2 profile 0
+s size (5, 3) rank 3
+relation [2*(w - 5)*(w - 4)*(w - 3)*(w - 2)*(2*w - 13), 3*(w - 5)*(2*w - 13)*(2*w - 1), 2*(w - 3)*(2*w - 1), 0, 0] linear -4*(w - 5)*(w - 3)*(4*w**3 - 45*w**2 + 132*w - 71)
+forcing 132*(hF*lGG + hF*omG**2 + lFF + 4)/r**2
+relation [2*(w - 6)*(w - 5)*(w - 4)*(w - 3)*(w - 2)*(2*w - 13), 3*(w - 6)*(w - 5)*(2*w - 13)*(2*w - 1), 0, 8*(w - 3)*(2*w - 1), 0] linear -4*(w - 6)*(w - 5)*(w - 3)*(4*w**3 - 45*w**2 + 132*w - 71)
+forcing 0
+y size (4, 2) rank 2
+relation [-(w - 3)/2, 1, 0, 0] linear 0
+forcing 0
+relation [0, 0, -(w - 6)/2, 1] linear 0
+forcing 0
+complete

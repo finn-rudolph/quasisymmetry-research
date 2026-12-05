@@ -1,0 +1,7 @@
+H33sum input -2 19 40*x^2*s^2*y1 - 40*x^2*s*y*s1 + 8*x^2*s*b*lGG + 8*x^2*s*b*omG^2 - 40*x*s^2*y2 + 40*x*s*y*s2 - 8*x*s*s1*y1 + 16*x*s*y1 + 8*x*y*y1^2 + 8*x*y1*hF*omG + 16*s^2*y3 - 16*s*y*s3 + 16*s*s1*y2 - 32*s*s2*y1 - 4*s*y2 + 16*y*y1*y2 - 16*s1^2*y1 + 4*s1*y1 + 16*y1^3
+H43sum input -3 69 
+H44sum input -3 67 
+H33sum reduced length 0 factor (0, [])
+H43sum reduced length 283 factor long
+H44sum reduced length 287 factor long
+complete

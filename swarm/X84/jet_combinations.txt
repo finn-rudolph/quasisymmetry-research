@@ -1,0 +1,45 @@
+short o4 0 p,m 1 1/4 w -9/4 weights [(2, 1, 4), (1, 1, 3)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 5*x*s3 - 24*x*y1*y3 - 20*x*y2^2
+short o4 0 p,m 1 1/2 w -5/2 weights [(2, 1, 4), (1, 1, 3)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 5*x*s3 - 24*x*y1*y3 - 20*x*y2^2
+short o4 0 p,m 1 3/4 w -3 weights [(0, 4, 0)] face 24*x^4*lFG + 12*x^4*omF*omG
+short o4 0 p,m 1 11/12 w -11/3 weights [(0, 4, 0)] face 24*x^4*lFG + 12*x^4*omF*omG
+short o4 0 p,m 5/4 0 w -3 weights [(2, 1, 4), (2, 0, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2 - 32*s^2*s4 + 72*s*y*y4 + 168*s*s1*s3 + 200*s*s2^2 + 24*s*y1*y3 - 48*s*y2^2 - 40*y^2*s4 + 8*y*s1*y3 - 152*y*s2*y2 - 200*y*s3*y1 + 496*s1^2*s2 - 288*s1*y1*y2 - 208*s2*y1^2
+short o4 0 p,m 2 0 w -6 weights [(2, 1, 4), (2, 0, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2 - 32*s^2*s4 + 72*s*y*y4 + 168*s*s1*s3 + 200*s*s2^2 + 24*s*y1*y3 - 48*s*y2^2 - 40*y^2*s4 + 8*y*s1*y3 - 152*y*s2*y2 - 200*y*s3*y1 + 496*s1^2*s2 - 288*s1*y1*y2 - 208*s2*y1^2
+short o4 0 p,m 3/2 3/4 w -19/4 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 0 p,m 3/2 1 w -5 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 0 p,m 2 3/2 w -15/2 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 0 p,m 3 2 w -12 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 0 p,m 3 11/4 w -51/4 weights [(2, 1, 4), (1, 5, 0)] face 24*x^5*omF - 96*x^5 + 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 1 p,m 1 1/4 w -9/4 weights [(2, 1, 4), (1, 1, 3)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 5*x*s3 - 24*x*y1*y3 - 20*x*y2^2
+short o4 1 p,m 1 1/2 w -5/2 weights [(2, 1, 4), (1, 1, 3)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 5*x*s3 - 24*x*y1*y3 - 20*x*y2^2
+short o4 1 p,m 1 3/4 w -3 weights [(0, 4, 0)] face 24*x^4*lFG + 48*x^4*omG
+short o4 1 p,m 1 11/12 w -11/3 weights [(0, 4, 0)] face 24*x^4*lFG + 48*x^4*omG
+short o4 1 p,m 5/4 0 w -3 weights [(2, 1, 4), (2, 0, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2 - 32*s^2*s4 + 72*s*y*y4 + 168*s*s1*s3 + 200*s*s2^2 + 24*s*y1*y3 - 48*s*y2^2 - 40*y^2*s4 + 8*y*s1*y3 - 152*y*s2*y2 - 200*y*s3*y1 + 496*s1^2*s2 - 288*s1*y1*y2 - 208*s2*y1^2
+short o4 1 p,m 2 0 w -6 weights [(2, 1, 4), (2, 0, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2 - 32*s^2*s4 + 72*s*y*y4 + 168*s*s1*s3 + 200*s*s2^2 + 24*s*y1*y3 - 48*s*y2^2 - 40*y^2*s4 + 8*y*s1*y3 - 152*y*s2*y2 - 200*y*s3*y1 + 496*s1^2*s2 - 288*s1*y1*y2 - 208*s2*y1^2
+short o4 1 p,m 3/2 3/4 w -19/4 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 1 p,m 3/2 1 w -5 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 1 p,m 2 3/2 w -15/2 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 1 p,m 3 2 w -12 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+short o4 1 p,m 3 11/4 w -51/4 weights [(2, 1, 4)] face 4*x*s*s4 - 4*x*y*y4 + 24*x*s1*s3 + 20*x*s2^2 - 24*x*y1*y3 - 20*x*y2^2
+euler o4 0 p,m 1 1/4 w -17/4 weights [(1, 1, 5)] face -16*x*s5
+euler o4 0 p,m 1 1/2 w -9/2 weights [(1, 1, 5)] face -16*x*s5
+euler o4 0 p,m 1 3/4 w -19/4 weights [(1, 1, 5)] face -16*x*s5
+euler o4 0 p,m 1 11/12 w -59/12 weights [(1, 1, 5)] face -16*x*s5
+euler o4 0 p,m 5/4 0 w -11/2 weights [(2, 0, 6)] face -192*s^2*s6 + 352*s*y*y6 - 256*s*s1*s5 + 1728*s*s2*s4 + 1632*s*s3^2 + 1056*s*y1*y5 + 1056*s*y2*y4 + 352*s*y3^2 - 160*y^2*s6 + 640*y*s1*y5 - 256*y*s2*y4 - 1984*y*s3*y3 - 2528*y*s4*y2 - 1440*y*s5*y1 + 2912*s1^2*s4 + 16800*s1*s2*s3 - 160*s1*y1*y4 - 3680*s1*y2*y3 + 4768*s2^3 - 5024*s2*y1*y3 - 4768*s2*y2^2 - 8096*s3*y1*y2 - 2752*s4*y1^2
+euler o4 0 p,m 2 0 w -10 weights [(2, 0, 6)] face -192*s^2*s6 + 352*s*y*y6 - 256*s*s1*s5 + 1728*s*s2*s4 + 1632*s*s3^2 + 1056*s*y1*y5 + 1056*s*y2*y4 + 352*s*y3^2 - 160*y^2*s6 + 640*y*s1*y5 - 256*y*s2*y4 - 1984*y*s3*y3 - 2528*y*s4*y2 - 1440*y*s5*y1 + 2912*s1^2*s4 + 16800*s1*s2*s3 - 160*s1*y1*y4 - 3680*s1*y2*y3 + 4768*s2^3 - 5024*s2*y1*y3 - 4768*s2*y2^2 - 8096*s3*y1*y2 - 2752*s4*y1^2
+euler o4 0 p,m 3/2 3/4 w -29/4 weights [(1, 1, 5)] face -16*x*s5
+euler o4 0 p,m 3/2 1 w -15/2 weights [(1, 1, 5)] face -16*x*s5
+euler o4 0 p,m 2 3/2 w -21/2 weights [(1, 1, 5)] face -16*x*s5
+euler o4 0 p,m 3 2 w -16 weights [(2, 0, 6), (1, 1, 5)] face -16*x*s5 - 192*s^2*s6 + 352*s*y*y6 - 256*s*s1*s5 + 1728*s*s2*s4 + 1632*s*s3^2 + 1056*s*y1*y5 + 1056*s*y2*y4 + 352*s*y3^2 - 160*y^2*s6 + 640*y*s1*y5 - 256*y*s2*y4 - 1984*y*s3*y3 - 2528*y*s4*y2 - 1440*y*s5*y1 + 2912*s1^2*s4 + 16800*s1*s2*s3 - 160*s1*y1*y4 - 3680*s1*y2*y3 + 4768*s2^3 - 5024*s2*y1*y3 - 4768*s2*y2^2 - 8096*s3*y1*y2 - 2752*s4*y1^2
+euler o4 0 p,m 3 11/4 w -67/4 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 1 1/4 w -17/4 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 1 1/2 w -9/2 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 1 3/4 w -19/4 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 1 11/12 w -59/12 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 5/4 0 w -11/2 weights [(2, 0, 6)] face -192*s^2*s6 + 352*s*y*y6 - 256*s*s1*s5 + 1728*s*s2*s4 + 1632*s*s3^2 + 1056*s*y1*y5 + 1056*s*y2*y4 + 352*s*y3^2 - 160*y^2*s6 + 640*y*s1*y5 - 256*y*s2*y4 - 1984*y*s3*y3 - 2528*y*s4*y2 - 1440*y*s5*y1 + 2912*s1^2*s4 + 16800*s1*s2*s3 - 160*s1*y1*y4 - 3680*s1*y2*y3 + 4768*s2^3 - 5024*s2*y1*y3 - 4768*s2*y2^2 - 8096*s3*y1*y2 - 2752*s4*y1^2
+euler o4 1 p,m 2 0 w -10 weights [(2, 0, 6)] face -192*s^2*s6 + 352*s*y*y6 - 256*s*s1*s5 + 1728*s*s2*s4 + 1632*s*s3^2 + 1056*s*y1*y5 + 1056*s*y2*y4 + 352*s*y3^2 - 160*y^2*s6 + 640*y*s1*y5 - 256*y*s2*y4 - 1984*y*s3*y3 - 2528*y*s4*y2 - 1440*y*s5*y1 + 2912*s1^2*s4 + 16800*s1*s2*s3 - 160*s1*y1*y4 - 3680*s1*y2*y3 + 4768*s2^3 - 5024*s2*y1*y3 - 4768*s2*y2^2 - 8096*s3*y1*y2 - 2752*s4*y1^2
+euler o4 1 p,m 3/2 3/4 w -29/4 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 3/2 1 w -15/2 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 2 3/2 w -21/2 weights [(1, 1, 5)] face -16*x*s5
+euler o4 1 p,m 3 2 w -16 weights [(2, 0, 6), (1, 1, 5)] face -16*x*s5 - 192*s^2*s6 + 352*s*y*y6 - 256*s*s1*s5 + 1728*s*s2*s4 + 1632*s*s3^2 + 1056*s*y1*y5 + 1056*s*y2*y4 + 352*s*y3^2 - 160*y^2*s6 + 640*y*s1*y5 - 256*y*s2*y4 - 1984*y*s3*y3 - 2528*y*s4*y2 - 1440*y*s5*y1 + 2912*s1^2*s4 + 16800*s1*s2*s3 - 160*s1*y1*y4 - 3680*s1*y2*y3 + 4768*s2^3 - 5024*s2*y1*y3 - 4768*s2*y2^2 - 8096*s3*y1*y2 - 2752*s4*y1^2
+euler o4 1 p,m 3 11/4 w -67/4 weights [(1, 1, 5)] face -16*x*s5
+complete

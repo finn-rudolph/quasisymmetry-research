@@ -1,0 +1,29 @@
+C3 jmax 2 normal 0 curvature 0
+L4_W11 jmax 3 normal 0 curvature 0
+H30 jmax 4 normal -64*c*d*s**2/3 curvature -4*d*s**2*u/3
+H31 jmax 4 normal 0 curvature 0
+H32 jmax 3 normal 0 curvature 0
+H33 jmax 4 normal 0 curvature 0
+W30 jmax 5 normal 96*c*d*s**2*(s - 2*u) curvature 2*d*s**2*u*(3*s - 7*u)
+W31 jmax 5 normal -192*c*d*s**3 curvature -4*d*s**2*u*(3*s - u)
+H40 jmax 6 normal 32*c*d*s**2*(5*s**2 - 2*s*u + 2*u**2) curvature d*s**2*u*(60*s**2 - 44*s*u + 27*u**2)/6
+H41 jmax 6 normal -96*c*d*s**3*(2*s - 3*u) curvature -d*s**2*u*(12*s**2 - 22*s*u + 5*u**2)
+H42 jmax 6 normal 192*c*d*s**4 curvature d*s**2*u*(2*s - u)*(6*s + u)
+H43 jmax 6 normal 32*c*d*s**3*(2*s - 3*u) curvature d*s**2*u*(12*s**2 - 22*s*u + 5*u**2)/3
+H44 jmax 6 normal -96*c*d*s**4 curvature -d*s**2*u*(2*s - u)*(6*s + u)/2
+det C3 0
+det L4_W11 0
+det H30 0
+det H31 0
+det H32 0
+det H33 0
+det W30 128*c*d**2*s**4*u**2/3
+det W31 -256*c*d**2*s**4*u**2/3
+det H40 32*c*d**2*s**4*u**2*(20*s - 3*u)/9
+det H41 -64*c*d**2*s**4*u**2*(4*s - 5*u)/3
+det H42 64*c*d**2*s**4*u**2*(4*s + u)/3
+det H43 64*c*d**2*s**4*u**2*(4*s - 5*u)/9
+det H44 -32*c*d**2*s**4*u**2*(4*s + u)/3
+N/lambda = -u/(16*c)
+tangency error -u**2/(16*c)
+complete
