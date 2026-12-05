@@ -1,0 +1,6 @@
+jets done 0.1 s; terms of Q4, Qb4: 583 273
+C3 y-degrees: [0, 1]
+C3 [y^1]: coefficient of Wt = 8*rho0/x**4 ; of Wg = -2*rho0/x**4
+  unit = x**(-4) ; B_d x-powers: [(8,), (12,), (16,)]
+  B_d = -2*C*delta + 4*R**2/d + 4*R*d - R*delta*omG/d + d*delta*omG + (28*C*R/d + 24*C*d - C*delta*omG/d + 3*R/(2*d) + 3*d/2 + hF*omG)/x**4 + (40*C**2/d + 5*C/(2*d))/x**8
+time 0.3 s

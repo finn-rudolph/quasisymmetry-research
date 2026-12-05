@@ -1,0 +1,26 @@
+stat_c3 rc=0 0.5s :: swarm/X78/review/late/own_stationary.py c3
+compare own_stationary_c3.txt: SAME
+stat_w11 rc=0 3.1s :: swarm/X78/review/late/own_stationary.py w11
+compare own_stationary_w11.txt: SAME
+act_c3 rc=0 0.5s :: swarm/X78/review/late/own_active.py c3
+compare own_active_c3.txt: SAME
+act_w11 rc=0 3.6s :: swarm/X78/review/late/own_active.py w11
+compare own_active_w11.txt: SAME
+onepos rc=0 2.7s :: swarm/X78/review/late/own_oneposition.py
+compare own_oneposition.txt: SAME
+frenet rc=0 1.3s :: swarm/X78/review/late/own_frenet.py --compare-lane
+compare own_frenet_compare.txt: SAME
+axial_sym rc=0 1.2s :: swarm/X78/review/late/own_axial.py --omF-symbolic
+axial rc=0 1.2s :: swarm/X78/review/late/own_axial.py 2
+compare own_axial.txt: SAME
+ties_lo rc=0 4.7s :: swarm/X78/review/late/own_ties.py 3 12
+ties_hi rc=0 48.5s :: swarm/X78/review/late/own_ties.py 13 23
+compare own_ties.txt: SAME
+ties_diag rc=0 13.2s :: swarm/X78/review/late/own_ties.py --diag
+compare own_ties_diag.txt: SAME
+lines rc=0 16.0s :: swarm/X78/review/late/own_tiederiv.py lines 23
+half rc=0 11.3s :: swarm/X78/review/late/own_tiederiv.py half
+corner rc=0 14.0s :: swarm/X78/review/late/own_tiederiv.py corner
+compare own_tiederiv.txt: SAME
+support rc=0 1.7s :: swarm/X78/review/late/own_support.py
+compare own_support.txt: SAME

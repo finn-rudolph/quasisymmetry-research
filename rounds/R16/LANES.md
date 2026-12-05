@@ -15,7 +15,9 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec):
   (31463544, 31467305, 31467306) with C53t (done, 2 survivors as expected): one late referee, rerunning
   `swarm/M132/review/addendum3/survivors_indep.py` and applying M136's W filter.
 - X78 (R15) late check: verdicts 1 and 4 to ACCEPTED (X75 inputs ACCEPTED by X88) and whether (T) at h_F != 0 uses
-  results 5, 6; referee on API credits, 5 Dec 16:45, cores 0-7, 3 GB, cap $40; a dated addendum to `swarm/X78/REVIEW.md`.
+  results 5, 6; referee on API credits, 5 Dec 16:45-17:20, cores 0-7, 3 GB (137 turns, 35 min, $10.97): addendum
+  2026-12-05 in `swarm/X78/REVIEW.md`; verdicts 1 and 4 ACCEPTED (own code for every computation); result 5 not used by
+  the threefold half, result 6 only as C7 (ACCEPTED); graph [29f45d4d] behind the reviews (texts in the addendum).
 - The R16 strategy agent (not a lane; Fable xhigh, cores 8-11) is writing `rounds/R16/STRATEGY.md`.
 
 ## Next lanes

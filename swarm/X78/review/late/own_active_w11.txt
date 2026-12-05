@@ -1,0 +1,10 @@
+jets done 2.3 s; terms of Q4, Qb4: 6482 2374
+L4_W11 y-degree 2 terms per y-power {0: 1084, 1: 178, 2: 24}
+  [y^2] x-powers: [-12, -8, -4, -3, 0, 1, 4]
+  [y^2 x^4] = -108*R*delta
+  [y^2 x^1] = -18*W1_0*(2*R - rho0)
+L4_H03 y-degree 3 terms per y-power {0: 7008, 1: 1388, 2: 213, 3: 18}
+  [y^3] x-powers: [-4, 0, 5, 8, 9, 12]
+  [y^3 x^12] = 9*R*delta
+  [y^3 x^9] = 15*W1_0*(R - rho0)/8
+time 4.2 s

@@ -1,0 +1,5 @@
+jets done 0.0 s; terms of Q4, Qb4: 212 313
+C3 [y^1] = (-4*Wg*c*d*x**4 + 16*Wt*c*d*x**4 + 8*c**2*d*x**4 + 8*c*d**2*x**4 - 2*c*delta*omG*x**4 + 3*c + 2*d*delta*omG*x**4 + 3*d + 2*hF*omG)/(2*x**8)
+C3 [y^0] = -(-8*Wg**2*c*d*x**4 - 8*Wg*Wq*c*d*x**4 - 20*Wg*c**2*d*x**4 - 20*Wg*c*d**2*x**4 - 4*Wg*c*d*delta*r0*x**8 + 2*Wg*c*d*delta*x**8 + Wg*c*r0 - Wg*d*r0 + Wg*d + 8*c**3*d*x**4 + 16*c**2*d**2*x**4 + 12*c**2*d*delta*x**8 - 2*c**2*delta*omG*x**4 + 3*c**2 + 8*c*d**3*x**4 - 12*c*d**2*delta*x**8 + 4*c*d*delta**2*x**12 + 4*c*d*hF*x**4 + 6*c*d - c*delta**2*omG*x**8 + c*delta*x**4 + 2*c*hF*omG + 2*d**2*delta*omG*x**4 + 3*d**2 - d*delta**2*omG*x**8 - d*delta*x**4 + 2*d*hF*omG - 5*hF + hFF)/x**8
+C3 [y^1] / lane Euler form = c*d/x**4
+time 0.2 s

@@ -1702,3 +1702,439 @@ From the repository root, `env SW_CORES=4-7 SW_MEM_GB=2 swarm/sw run X78 <script
 | `review/v5/own_v5_faces.py wfaces` | `review/v5/own_v5_faces_wfaces.txt` | 3 s | 1 < w <= 2 |
 | `review/v5/own_v5_faces.py parity` | `review/v5/own_v5_faces_parity.txt` | 1 s | even T-powers |
 | `review/v5/rerun.sh` | `review/v5/rerun/TIMES.txt` | 30 s | lane reruns |
+
+## Addendum 2026-12-05: late check of verdicts 1 and 4, and what (T)'s threefold half at h_F != 0 uses of results 5 and 6
+
+Late check of single results (rules/REFEREE.md, "Checking a cluster result", last paragraph). The task:
+
+- verdicts 1 and 4: the items listed there as "Missing for ACCEPTED", now that X75's inputs to them are ACCEPTED by
+  X88's review (`swarm/X88/REVIEW.md`);
+- whether (T)'s threefold half at h_F != 0 (the tree of X84 and X86) uses X78's results 5 and 6, graded CLAIM in the
+  first review, or only X84's and X86's treatment of those nodes.
+
+- **Read:**
+  - `swarm/X88/REVIEW.md`, verdicts 1, 2, 5, 6 and 7 (the new grades of the inputs);
+  - line by line, the parts the first review read only in outline: `irregular_position.md` lines 84-183 (the case
+    m = p, the slope table, the support test, p > 1) and all 53 lines of `irregular_ties.md`;
+  - `swarm/X75/regular_position_prime.md` lines 1-23, the corollary used for p = 0. The proof of the proposition
+    (lines 24-109) was read line by line in the addendum 2026-12-04 (second);
+  - for the second question:
+    - `swarm/X83/tree.md`;
+    - X84 `REVIEW.md`, `REVIEW_2.md`, and `REVIEW_3.md` with its addenda 1 and 2;
+    - X86 `REVIEW_1.md` and `REVIEW.md`;
+    - every link to X78 in the proof files of X84 and X86.
+- **Own engine** (`review/late/`). It covers every computation that the first review listed as missing, and the
+  parts it read in outline. The code is new. It shares with the lane only these inputs:
+  - the raw rows `swarm/X64/lane/polys/C3.txt` and `swarm/X73/brief/res_L45.json`;
+  - for the support test and for p >= 1:
+    - the flow exports Q_2, Qb_2, Im(Qb Q_3) and Xi of `swarm/X64/lane/r4_exact.json`. These agree coefficientwise
+      with X88's own derivation (X88 REVIEW, verdict 7);
+    - the X88 referee's velocity faces `swarm/X88/review/own_boundary_3.json`, which come from the raw rows only,
+      with no X75 or X78 code.
+  - I re-derived the dictionary from level 2 of `swarm/X64/lane/polys/README.md`:
+    - a = g/K, b = gb/Kb, c = Q Kb/K, d = Qb K/Kb, k = K Kb;
+    - Dt/t = 2(c + d) - a - b and Da = h_F - a^2 - 2c(b - a).
+
+    Both the Bishop section (K = 1) and the Frenet section (K = Kb = sqrt(k)) are built from it.
+  - Lane code is imported only for comparisons: `own_frenet.py --compare-lane`, and the parsing of the lane's
+    transcript in `own_oneposition.py`.
+- **Rerun.** `review/late/rerun.sh` reruns all 15 own commands on HEAD. Every transcript is the same apart from
+  timing lines (`review/late/rerun/TIMES.txt`, about 2 min in all).
+- Cores 0-7, at most 3 GB, every run through `swarm/sw run X78`. Nothing was committed, and the graph is unchanged.
+
+**Summary.**
+
+- **Verdict 1: ACCEPTED.**
+  - X88 verdicts 2 and 6 (ACCEPTED) supply its two X75 inputs.
+  - The own engine recomputes, with the lane's values:
+    - the coefficients -108 c d delta (stationary curve) and -108 R delta (active directions);
+    - the unit ideal of the five one-position polynomials, together with the polynomials themselves.
+- **Verdict 4: ACCEPTED.**
+  - X88 verdicts 5 and 6 (ACCEPTED) supply the degree bound 23 and the velocity-leading field.
+  - Every computation is now reproduced in the own engine:
+    - the m = p axial expansion;
+    - the whole slope table: 2393 identities, all primitive triples with e <= 23;
+    - the three tie lines with the M chain, the half wall and the corner;
+    - the support inequalities;
+    - the m = p = 1 face;
+    - the p > 1 bases and factorizations.
+  - The parts read in outline before are now read line by line. No gap and no error.
+- **The second question.** The threefold half at h_F != 0 does not use result 5. It uses result 6 only in its final
+  form C7, which has been ACCEPTED since the addendum 2026-12-04 and supersedes verdict 6. In detail:
+  - **C7** closes the node (G, p = 1, m <= 0) of X83's tree. X84 and X86 do not treat that node. Their proof files
+    cite only `irregular_position.md` and `irregular_jets.py` from X78, that is, verdict 4 and its rows.
+  - **Result 5** concerns logarithmically regular primes, the R rows. A threefold needs only the G rows, at a generic
+    position prime selected through verdict 1 (X83 `tree.md` line 25).
+    - Result 5 enters (T) only through the surface half: X84 REVIEW verdict 1 uses X83's R exclusion, which uses
+      5(b), C8 and X83's wall.
+    - 5(a) and 5(b) are ACCEPTED anyway (addendum 2026-12-04, second).
+  - The other X78 inputs of the threefold half are:
+    - verdict 1, to select the prime;
+    - verdict 4, for the G rows p < 1 and m = p > 0, and for the conic reduction at p > 1.
+
+    Both are ACCEPTED here.
+- **Consequence for (T) at h_F != 0.** X84 REVIEW_3, addendum 2, lists what the threefold tree at h_F != 0 rests on:
+  dim S <= 3, X78's reduction and three local items.
+  - The first two are now ACCEPTED: dim S <= 3 by X88 verdict 1, X78's reduction by this addendum.
+  - Below ACCEPTED remain only the three local items, all accepted in outline:
+    - X84 REVIEW_3 verdict 5: the stationary conic at 1 < p < 2 off region I, with the ratios of its addendum 1;
+    - X86 REVIEW_1 verdict 11: the open second factor 4hr + h + r = 0 at K_0 = 0;
+    - X86 REVIEW_1 verdict 12: the exceptional fibre 2r^2 + 11r - 3 = 0 at K_0 = 0.
+  - A late check of these three items is running beside this one (the referee of X84 and X86). I did not read its
+    output.
+- **The graph is behind the reviews** (Important 1).
+
+### Verdict 1: the missing items
+
+The first review (line 84) listed:
+
+- X75 verdict 9 upgraded;
+- an own recomputation of -108 c d delta and -108 R delta, and of the unit ideal of the five one-position
+  polynomials.
+
+1. **The X75 inputs, now ACCEPTED by X88.**
+   - "Lower-dimensional images were excluded by X75" (line 57) is now X88 verdict 2, dim S <= 2 dim B, ACCEPTED. A
+     threefold therefore has a position image of dimension at least two.
+   - The velocity-boundary classification is X88 verdict 6, ACCEPTED at every complex profile, h_F = 0 and
+     omega_F = 4 included:
+     - the two conics eta = u(u+v) and eta = -v(u+v) at a = 0;
+     - at a = 1, the ideal (3(U+V) - 4G, 2E - (U-V), UV), which gives the two isolated directions.
+
+     This is exactly what `proj6_surfaces.md` uses.
+   - Verdict 1 has no other external input.
+2. **The stationary curve** (`own_stationary.py`, omega_F = 4).
+   - Own setting:
+     - c and d are functions of q, and D = y E_t + W E_q;
+     - W = 2(c+d) - delta g(c-d)/(2q) + (3(c+d) + 2Hg)/(20qt) + C_0 x;
+     - Dy follows from level two.
+   - C3 has y-degree 1. Its y-coefficient is (c d/x^4) times the lane's Euler form (exact quotient).
+   - W11/i has y-degree 2. Its y^2 coefficient has x-powers -4, 0, 1, 4, and [y^2 x^4] = -108 c d delta.
+   - H03 has [y^3 x^12] = 9 c d delta.
+3. **The active isolated directions** (`own_active.py`).
+   - Own setting:
+     - q = R + C/t, c = q/d and omega_F = 4 + 24C;
+     - W = W_-8 x^-8 + W_-4 x^-4 + W_0 + W_1 x, with arbitrary coefficients and their E_d-jets.
+   - The y^2 coefficient of C3 vanishes. The y coefficient is (rho(8 W_t - 2W) + B_d)/x^4, and B_d equals the lane's
+     B exactly.
+   - W11/i has [y^2 x^4] = -108 R delta, with x-powers -12, -8, -4, -3, 0, 1, 4.
+   - H03 has [y^3 x^12] = 9 R delta.
+4. **The one-position case** (`own_oneposition.py`).
+   - Own setting: c(t) with jets H_j, and d, y, w. Dw is solved from C3, with pivot 8c/t.
+   - Own weighted degrees, with weights 1, 1, 2 for d, y, w:
+     - Dt <= 1, Dd <= 2, Dy <= 2 and Dw <= 3;
+     - Q_j has degree j, and Qb_j has degree j + 1.
+   - The top components of the exact rows have degrees W11 4, H03 5, H30 5, W12 6 and W21 6. Each is a
+     (t, c)-monomial times a polynomial in H_1, H_2, z that is free of delta and of every profile.
+   - At r = 0 each top component equals the lane's polynomial (ratio 1).
+   - The Groebner basis over Q (sympy) is [1]. It is still [1] with any one of the five rows dropped.
+   - The cylinder step (`proj6_surfaces.md` line 115) uses X75's `position_cylinder.txt`. Own values:
+     - [w^2] W11/i = 64c(2H_1 + 1), which is the lane's 64(c + 2c_1);
+     - at H_1 = -1/2, the top coefficient of [w y^0] is -392 c d^2;
+     - [w^0 y^0] has d-degree 4 and [w y^0] has d-degree 2.
+5. **The product case** was re-derived in the first review, in the own Bishop engine (`review/product_case.py`).
+6. **Logic.** The first review read the whole argument. Nothing in this check changes that reading.
+
+**Verdict 1, grade ACCEPTED.**
+
+- **Statement.** At every choice of the complex profiles and w0 != 0, a level-five D-invariant threefold S with
+  t c d != 0 and t nonconstant projects dominantly to (t, c, d).
+- **Scope.** Every complex profile, including h_F = 0 and omega_F = 4. The proof excludes:
+  - position images of dimension at most one, by X88 verdict 2;
+  - each of the four kinds of two-dimensional image (first review, line 50).
+- **Evidence:**
+  - the first review: the reading, the reruns and the product case;
+  - this addendum: the own stationary, active and one-position computations;
+  - X88 verdicts 2 and 6.
+
+### Verdict 4: the missing items
+
+The first review (line 222) listed an own recomputation of the m = p axial expansion and of the tie table, and the
+X75 inputs upgraded. Beyond that list, two things were not done:
+
+- the case m = p, the tie table and the support checks were read only in outline;
+- `irregular_ties.md` (tie lines, half wall, corner), the support test and the p > 1 bases had reruns but no own
+  computation.
+
+All of this is done here.
+
+1. **Inputs.**
+   - **The degree bound 23** limits the ramification denominators. It is X88 verdict 5, ACCEPTED (21 at
+     omega_F = 4).
+   - **The velocity-leading field and the boundary at a = 0 and a = 1** are used for p > 1. They are X88 verdict 6,
+     ACCEPTED.
+   - **p = 0** rests on X75 `regular_position_prime.md`.
+     - Lines 10-18: if the three rates are bounded, pi, c and d are local coordinates at a general point of the
+       divisor, and D is regular and tangent there.
+     - The proposition, in the sharp form read in the addendum 2026-12-04 (second), then gives one of two cases:
+       - the residue S_0 of c + d is 0;
+       - X is constant, so X^2 = h_F, and S_0 = X/2.
+
+       In both cases S_0 is algebraic over C.
+     - The residues of c and d are algebraically independent at a generic position prime, a contradiction.
+     - This is correct.
+   - **x bounded with 0 < p < 1** was re-derived in the first review's own mu-lambda engine, with its logic read
+     line by line.
+2. **The rows** (`own_frenet.py`). The own normalized Frenet rows C, W, W_30 and W_31 come from the raw rows.
+   - The section is K = Kb = 1/T with T^2 = t, and:
+     - P_0 = (s+y)/2, Pb_0 = (s-y)/2, P_{j+1} = (D ± 2(beta t - y)) P_j;
+     - Dt = 2t(s - x) and Dx = h_F - x^2 + 2 beta t y - beta^2 t^2.
+   - They equal the lane's rows (X75 `alt1_faces`, through `irregular_jets.py`) term for term: 31, 88, 610 and 559
+     terms. Every check below uses the own rows.
+3. **m = p forces omega_F = 4** (`own_support.py` (1)).
+   - The t^0 part of C is F - s_1, with F = (4 - o)x^2 - 3xs - 2 h_F omega_G x + 5h_F - h_FF.
+   - Every t^k term with k >= 1 has x-degree plus jet order at most 2.
+   - So (4 - o)x^2 is the only term at order -2p (line 86).
+4. **m = p < 1: the axial expansion** (`own_axial.py`).
+   - Own substitution:
+     - n = 1/x, L = tx, E = nD;
+     - Dn = 1 - h n^2 - 2 beta y n^3 L + beta^2 n^4 L^2;
+     - E(n^i L^j) = n^i L^j ((i - j) Dn + j(2ns - 2));
+     - Z_{k+1} = (E - k Dn) Z_k.
+   - With omega_F symbolic, the only negative power in nC is (4 - omega_F)/n.
+   - At omega_F = 4: A_00 = -3s - 2 h_F omega_G and B_00 = 2z + 2 beta(l_GG + omega_G^2). These are the lane's
+     constant terms -A - 3s - 2hg and -2B + 4z + 4 beta(l_GG + g^2), solved.
+   - The diagonal holds through total degree 2: nC = -A + (higher) and n^2 W = -2B + (higher). So A and B are
+     unique, degree by degree.
+   - n^3 P has no constant term. Its linear part is (-8s - 6 h_F omega_G) n + (-720s - 480 h_F omega_G) L, the
+     lane's.
+   - **Logic (line 98).**
+     - For p != 1/2, one linear term dominates and makes s-bar algebraic over C.
+     - For p = 1/2, let R = res(L/n) = -(8 s-bar + 6hg)/(720 s-bar + 480hg). Then E-bar log R = -4 and
+       E-bar s-bar = -3 s-bar - 2hg.
+     - Since s-bar is transcendental, (-3 s-bar - 2hg) R'(s-bar) = -4 R(s-bar) must hold as an identity of rational
+       functions. It fails at s-bar = infinity: the left side tends to 0 and the right side to 4/90.
+     - Correct, hg = 0 included (there R = -1/90 is constant).
+5. **m = p > 1** (`own_support.py` (2) and (4)).
+   - **The support test.** I applied it with my own code to the exported data in the Bishop section. Q_2, Qb_2,
+     Im(Qb Q_3), L5_W12 and L5_W21 satisfy q - q_* >= d - d_*, with a unique q_* at the top degree. Xi and H03 fail
+     at omega_F = 4, as the lane says; they are not used.
+   - **The faces.** The X88 referee's faces of W12 and W21 at prolongation orders 0 and 1, in the chart a = 1 with
+     G = 0, have reduced basis [e^2, u - e, v + e] over Q (e = eta).
+     - So u/a, v/a and eta/a^2 all tend to 0.
+     - The lane's basis, Z - 2H, U, H^2 in U = (u+v)/a, Z = (u-v)/a, H = eta/a^2, has the same radical.
+     - Orders 0 alone do not give a zero-dimensional ideal, so the first derivatives are needed, as the lane says.
+   - **Logic (lines 100-110).** The residue derivation of D/a kills c-bar, d-bar and the finite residue extension,
+     while (D/a) log(t^p a) tends to -2p - 1. Correct. The tame root extension is harmless.
+6. **m = p = 1** (`own_support.py` (3)).
+   - Substitute a = r/t, u = Ua, v = Va, eta = B a^2 in the flow export. At the minimal t-order -3 the Xi face is
+     -2r^3(l_FG + 2 omega_G), so l_FG = -2 omega_G.
+   - The field EU, EV, EH and the first integral of `irregular_wall_one.py` are not part of verdict 4 and were not
+     recomputed.
+7. **The slope table for 0 < m < p < 1** (`own_ties.py`).
+   - Own substitution, derived from Dt and Dx:
+     - E xi/xi = (2/e)(xi^j s - xi^(j-i) X);
+     - EX = (2i/e) xi^j s X - (1 + 2i/e) xi^(j-i) X^2 + xi^(j+i) h + 2 beta xi^(j+i+e) y - beta^2 xi^(j+i+2e);
+     - Z_{k+1} = (E - kj E xi/xi) Z_k.
+   - The check covers every primitive triple 0 < i < j < e <= 23, with omega_F both symbolic and 4 when 2i <= j.
+     - The whole first coefficient of xi^(3j) P equals the sum the table selects, and every earlier order vanishes.
+     - 305 identities for e = 3-12 and 2088 for e = 13-23, with the lane's count for each e.
+   - **The diagonal.** A perturbation of A at order k changes xi^j C by -dA at order k and nothing below it.
+     Likewise, a perturbation of B changes xi^(2j) W by -2 dB. Checked:
+     - on 283 rays (e <= 12), four orders each;
+     - on 52 rays (e <= 8), every order from 0 to the cap.
+
+     So the solved A and B are unique.
+   - **Logic (lines 117-152).**
+     - At o = 4, or when 2i < j, the maximality of p gives A-bar = B-bar = 0 and Z-bar != 0.
+     - o != 4 forces 2i <= j. The case 2i = j already fails on row 1 alone, since m < 1/2.
+     - Rows 2-5 are nonzero, since s-bar is transcendental and X-bar, Z-bar != 0.
+     - The comparison of orders gives the three lines and m = 1/2.
+     - Correct.
+8. **The tie exclusions** (`own_tiederiv.py lines 23`).
+   - Apply E to the exact equation xi^(3j - j_0) P = 0, and reduce the first coefficient by the leading P relation.
+     For all primitive triples with e <= 23:
+     - o != 4, p = m + 1/2: 170 X^4 (o - 4)^2, on 41 triples;
+     - o = 4, m > 1/2: 32640 X^5 (2H + 3s)/151, on 42 triples;
+     - o = 4, m < 1/2: -2 X^3 H, on 42 triples.
+   - At H = 0 the M chain follows. Its first coefficient is 4 beta X^3 C, and after C = 0 it is 4 beta X^2 T. After
+     T = 0:
+     - for 3m <= 1, the residue has y-derivative 8Xs (29 triples);
+     - for 3m > 1, it is 44 beta X^4 L, and after L = 0 it is 4X^2 Z (43H + 55s) (13 triples).
+   - **Logic, read.**
+     - On the lines, E-bar kills X-bar, s-bar and Z-bar, and E-bar y-bar = Z-bar != 0. So y-bar is transcendental
+       over the field generated by X-bar, s-bar, Z-bar and the constants.
+     - C, T and L are conditions on profile constants alone. So imposing them in the whole row before taking the
+       next coefficient is legitimate.
+     - beta != 0, since w0 != 0.
+     - Correct.
+9. **The half wall m = 1/2, o = 4** (`own_tiederiv.py half`). The check covers every even e <= 22 and every
+   p in (1/2, 1). It gives:
+   - below 3/4, 20 cases: X(3H + 4s)(13H + 16s)/(60(2H + 3s));
+   - above 3/4, 20 cases: 3744 Z^2/22801;
+   - at 3/4, one case: 2X^3((32640T^2 + 365T - 2)H + (48960T^2 + 1008T)s)/(151T + 2), with T = X^2.
+
+   All three are as in the lane.
+10. **The corner (4, 3, 2)** (`own_tiederiv.py corner`).
+    - P_0 = 0, and P_1, P_2 are as in `irregular_ties.md`.
+    - Substituting s from P_1 into P_2 gives -10 H T^2 (728T + 11)/(340T + 7).
+    - At H = 0, P_1 forces T = -7/340. There the s-coefficient of P_2 is 21924/1445 != 0, and the H-coefficient of
+      P_1 is 1469/340 != 0.
+    - So the lane's case analysis (lines 39-43) is correct.
+11. **p > 1 with m < p: the conic classification** (`own_support.py` (2) and (5)).
+    - The general-o inequality 2(q - q_* + d_* - d) + a_0 >= 0 holds in the same five rows (own code).
+    - On a = 0 the X88 referee's W12 and W21 faces are -48(u + 3v) C_1 C_2 and 48(3u + v) C_1 C_2, with
+      C_1 = -eta + u(u+v) and C_2 = eta + v(u+v). This is the lane's factorization, and it is free of G.
+    - By the maximality of p, (U, V) != (0, 0), so C_1 C_2 = 0. The residues therefore lie on one of X88's two
+      conics, where X88 verdict 6 gives the field.
+    - Lines 170-177 add that the residue dynamics on c and Q have constant coefficients. The argument compares the
+      simple poles of dlog c with the multiple pole of dQ. I read it, and it is correct; it is not part of the
+      verdict.
+
+**Verdict 4, grade ACCEPTED.**
+
+- **Statement.** As in the first review (line 176). Let a fixed-profile level-five threefold dominate the positions.
+  At a prime over the generic point of t = 0:
+  - p >= 1;
+  - m = p > 0 forces m = p = 1, omega_F = 4 and l_FG = -2 omega_G;
+  - for p > 1, outside the tie p - m_+ = 1/2 with omega_F != 4, the residues obey X75's plane field on one of the
+    two conics.
+- **Scope.** Every fixed complex profile, at every ramification index allowed by X88's bound 23.
+- **Inputs:**
+  - X88 verdicts 5 and 6, ACCEPTED;
+  - X75's proposition, for p = 0 (read in the addendum 2026-12-04, second);
+  - the mu-lambda case (first review).
+- **Evidence:**
+  - the first review: the mu-lambda engine, the reading of the cases p <= 1/2, 1/2 < p < 1 and p = 2/3, and the
+    reruns;
+  - this addendum: the reading of `irregular_position.md` lines 84-183 and of `irregular_ties.md`, and the own
+    engine for every computation.
+
+**Verdict 2** (degree 17) was not part of the task and stays accepted in outline. Nothing uses it: see the first
+review's note to verdict 2. The tie check runs on X88's bound 23.
+
+### The second question: results 5 and 6 in (T)'s threefold half at h_F != 0
+
+- **Which rows a threefold needs.**
+  - dim S <= 3 (X88 verdict 1) splits (T) into a threefold half and a surface half.
+  - A threefold dominates the positions (verdict 1). So it has primes over the generic point of t = 0, and X83's G
+    rows alone decide it (`tree.md` line 25).
+  - The R rows (logarithmically regular primes) and the I row (dependent positions) are needed only for surfaces and
+    for non-generic primes.
+- **Each G node and its X78 input:**
+
+| Node (X83 `tree.md`) | X78 input | Grade of the X78 input | Treatment by X84/X86 |
+|---|---|---|---|
+| p < 1 | verdict 4 | ACCEPTED (this addendum) | none needed |
+| p = 1, m <= 0 | C7 (the final form of result 6) | ACCEPTED (addendum 2026-12-04) | none |
+| p = 1, 0 < m < 1 | the rows of `irregular_position.md` only | - | X84 `intermediate.md` and X86 (X84 REVIEW_3 verdict 6; X86 REVIEW_1, REVIEW) |
+| m = p > 0 | verdict 4: only m = p = 1, omega_F = 4, l_FG = -2 omega_G remains | ACCEPTED | X84 `maximal.md` (X84 REVIEW verdict 2) |
+| p > 1, m < p | verdict 4: conic reduction and the tie | ACCEPTED | X84 (`fast.md`, `tie.md`, `region_I.md`, `outer_faces.md`, `speed_faces.md`; REVIEW, REVIEW_2, REVIEW_3) |
+
+- **How this was checked.**
+  - The links to X78 in the proof files of X84 and X86:
+    - `fast.md`, `maximal.md` and `tie.md` cite `irregular_position.md`, that is, verdict 4;
+    - `projection.md` cites `irregular_jets.py`, that is, the rows.
+    - None cites `critical_faces.md`, `critical_continuation.md`, `bounded_speed_divisor.md` or
+      `logarithmic_unbounded.md`.
+  - X84 `surface.md` uses C7's computations, but that belongs to the surface half.
+  - At p = 1, 0 < m < 1, X83 `tree.md` line 36 records that C7's divided rows do not continue. X84 and X86 work
+    there with their own engines.
+- **Answer.**
+  - **Result 6** (verdict 6, `critical_faces.md`) enters the threefold half only as part of C7, at the node
+    p = 1, m <= 0. C7 is ACCEPTED, supersedes verdict 6, and is X78's own treatment. It is not X84's or X86's.
+  - **Result 5** (verdicts 5(a) and 5(b)) is not used by the threefold half. It enters (T) only through the surface
+    half: X84 REVIEW verdict 1 uses X83's R exclusion, which uses 5(b), C8 and X83's wall. It is ACCEPTED anyway
+    (addendum 2026-12-04, second).
+  - So the threefold half rests on ACCEPTED X78 results only (verdicts 1 and 4, and C7), together with X84's and
+    X86's own treatment of the remaining G nodes.
+
+### Errors and overstatements
+
+1. **This review, verdict 1, "Missing for ACCEPTED" (line 87).** It attributes the coefficients -108 c d delta and
+   -108 R delta to `proj6_active.py`. Only -108 R delta is there. -108 c d delta belongs to the stationary curve: it
+   is printed (as -108 i c d delta in W11) by `proj6_stationary.py` in `proj6_stationary.txt`.
+2. **This review, verdict 4, "Missing for ACCEPTED" (lines 222-226).** The list was incomplete. An ACCEPTED grade
+   also needed:
+   - a line-by-line reading of the case m = p, the slope table and the support test, which had been read in outline
+     (line 211);
+   - own computations for `irregular_ties.md` (tie lines, M chain, half wall, corner), for the support test, and for
+     the m = p = 1 and p > 1 faces.
+
+   All are done in this addendum.
+3. No error in the lane's files.
+   - `irregular_position.md` line 108 states the p > 1 basis in coordinates other than the X88 faces. The radical is
+     the same (item 5 above).
+
+### Relation to the graph
+
+In [29f45d4d], the second evidence block (covers "(b) except the last clause") becomes two blocks:
+
+- **[ACCEPTED] Verdicts 1 and 4.**
+  - level "exact", grade "ACCEPTED".
+  - verdict: "Every threefold dominates the positions ... (X78 REVIEW, verdict 1; ACCEPTED in the addendum
+    2026-12-05); The generic pole of a threefold: p >= 1; m = p > 0 forces m = p = 1, omega_F = 4,
+    l_FG = -2 omega_G; for p > 1 outside the tie p - m_+ = 1/2 with omega_F != 4 the residues lie on one of the two
+    velocity conics (X78 REVIEW, verdict 4; ACCEPTED in the addendum 2026-12-05)".
+  - verdict_refs: "swarm/X78/REVIEW.md#1. Every threefold dominates", "swarm/X78/REVIEW.md#4. The generic pole of a
+    threefold", "swarm/X78/REVIEW.md#Addendum 2026-12-05".
+  - covers: "(b) except the last clause (bounded centre) and the degree bound 17".
+  - note: "Inputs ACCEPTED in X88 REVIEW: dim S <= 2 dim B (verdict 2), degree <= 23 (verdict 5), velocity-leading
+    field and boundary classification (verdict 6); X75's position-divisor proposition for p = 0 (X78 REVIEW,
+    addendum 2026-12-04 (second)). Own recomputations in `swarm/X78/review/late/`: the stationary and active
+    coefficients -108 c d delta and -108 R delta; the unit ideal of the five one-position polynomials; the Frenet
+    rows; the m = p axial expansion; the slope table for all primitive triples with e <= 23 (2393 identities); the
+    tie lines, M chain, half wall and corner; the support inequalities; the m = p = 1 face; the p > 1 bases and
+    factorizations from the X88 referee's own faces."
+  - files: `swarm/X78/proj6_surfaces.md`, `swarm/X78/irregular_position.md`, `swarm/X78/irregular_ties.md`,
+    `swarm/X78/review/late/`.
+  - Drop the "Level CLAIM: a reduction to X75's CLAIM inputs ..." sentence of the old note.
+- **[accepted in outline] Verdict 2** (degree <= 17), unchanged. It is not needed by any other result.
+
+[a6f912ca]: in its list of reductions, verdicts 1 and 4 are now ACCEPTED. The threefold half at h_F != 0 uses X78
+only through verdicts 1 and 4 and C7, all ACCEPTED.
+
+No graph fact is contradicted.
+
+### Open questions
+
+None new. The open nodes of the h_F != 0 threefold tree are X84's and X86's, and they are listed in X84 REVIEW_3,
+addendum 2.
+
+### What it answers
+
+- **(a)** Verdicts 1 and 4 have nothing missing any more. Both are ACCEPTED.
+- **(b)** The threefold half at h_F != 0 does not use result 5. It uses result 6 only through C7, which is ACCEPTED
+  and is X78's treatment, not X84's or X86's.
+- **For (T) at h_F != 0.** With X88 and this addendum, the threefold tree's inputs from X75 and X78 are all
+  ACCEPTED. What stands below ACCEPTED is X84's and X86's three local items, all accepted in outline.
+
+### Important
+
+1. **The graph is behind the reviews.** [29f45d4d] (updated 2026-12-03) still shows:
+   - C7, C8 and verdict 5 as CLAIM. They are ACCEPTED in the addenda 2026-12-04 and 2026-12-04 (second);
+   - verdicts 1 and 4 as accepted in outline, on CLAIM X75 inputs. They are ACCEPTED here, on X88's ACCEPTED
+     verdicts.
+
+   X88's merge (dim S <= 3 and the velocity-boundary inputs) is also pending. The merges should be done together,
+   with the proposed texts of the three X78 addenda and of X88's review.
+2. **What (T) at h_F != 0 still rests on, below ACCEPTED,** is only:
+   - X84 REVIEW_3 verdict 5;
+   - X86 REVIEW_1 verdicts 11 and 12.
+
+   All three are accepted in outline, and their late check is running.
+
+### Next steps
+
+1. Finish the referee checks of X84 REVIEW_3 verdict 5 and X86 REVIEW_1 verdicts 11 and 12, which are already
+   running. If all three become ACCEPTED, (T)'s threefold half at h_F != 0 is ACCEPTED.
+2. Then merge into the graph: the X78 addenda of 2026-12-04, 2026-12-04 (second) and 2026-12-05, X88's review, and
+   the X84 and X86 reviews.
+
+### Reproduction (this addendum)
+
+From the repository root, run `env SW_CORES=0-7 SW_MEM_GB=3 swarm/sw run X78 swarm/X78/review/late/<script> <args>`.
+To run all of it: `REPO=$PWD swarm/X78/review/late/rerun.sh` (output in `review/late/rerun/`, about 2 min).
+
+| Command | Output | Time | For |
+|---|---|---|---|
+| `own_stationary.py c3` | `own_stationary_c3.txt` | 1 s | verdict 1: the Euler form |
+| `own_stationary.py w11` | `own_stationary_w11.txt` | 3 s | verdict 1: -108 c d delta, 9 c d delta |
+| `own_active.py c3` | `own_active_c3.txt` | 1 s | verdict 1: B_d |
+| `own_active.py w11` | `own_active_w11.txt` | 4 s | verdict 1: -108 R delta, 9 R delta |
+| `own_oneposition.py` | `own_oneposition.txt` | 3 s | verdict 1: top components, unit ideal, cylinder |
+| `own_frenet.py --compare-lane` | `own_frenet_compare.txt` | 1 s | verdict 4: rows |
+| `own_axial.py --omF-symbolic`, then `own_axial.py 2` | `own_axial.txt` | 1 s each | verdict 4: m = p < 1 |
+| `own_ties.py 3 12`, then `own_ties.py 13 23` | `own_ties.txt` | 5 s, 49 s | verdict 4: slope table |
+| `own_ties.py --diag` | `own_ties_diag.txt` | 13 s | verdict 4: uniqueness of A, B |
+| `own_tiederiv.py lines 23`, `half`, `corner` | `own_tiederiv.txt` | 16 s, 11 s, 14 s | verdict 4: ties, half wall, corner |
+| `own_support.py` | `own_support.txt` | 2 s | verdict 4: C at t^0, supports, m = p = 1, p > 1 |

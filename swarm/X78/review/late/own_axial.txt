@@ -1,0 +1,9 @@
+n C, negative n-powers with omF symbolic: {(-1, 0, ()): '-omF + 4'}
+at n = L = 0, before solving: n C = -3*s - 2*hF*omG | n^2 W = 4*z + 4*b*omG^2 + 4*b*lGG
+solved in 3 iterations; A00 = -3*s - 2*hF*omG ; B00 = 2*z + 2*b*omG^2 + 2*b*lGG
+diagonal: n C = -A + (higher), n^2 W = -2B + (higher), checked through total degree 2
+n^3 P (0, 1) -720*s - 480*hF*omG
+n^3 P (1, 0) -8*s - 6*hF*omG
+constant term of n^3 P: 0
+lane's n^3 P = (-8s - 6 hF omG) n + (-720 s - 480 hF omG) L + O(2): confirmed
+time 1.3 s

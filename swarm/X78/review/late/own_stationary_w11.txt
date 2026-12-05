@@ -1,0 +1,14 @@
+jets done 2.3 s; terms of Q4, Qb4: 5063 5877
+C3 y-degrees present: [0]
+  C3 [y^0] terms: 78 
+L4_W11 y-degree 2 terms per y-power {0: 941, 1: 142, 2: 17}
+  [y^2] x-powers: [-4, 0, 1, 4]
+  [y^2 x^4] = -108*c*d*delta
+  [y^1] x-powers: [-8, -4, -3, 0, 1, 2, 4, 5]
+  [y^1 x^4] = -4*delta*(12*c**2*d + 12*c*d**2 - 17*c*delta*omG + 17*d*delta*omG)
+L4_H03 y-degree 3 terms per y-power {0: 4762, 1: 983, 2: 151, 3: 10}
+  [y^3] x-powers: [0, 8, 9, 12]
+  [y^3 x^12] = 9*c*d*delta
+  [y^2] x-powers: [0, 4, 5, 8, 9, 10, 12, 13, 16]
+  [y^2 x^12] = delta*(76*c**2*d*r0 - 92*c**2*d + 76*c*d**2*r0 + 112*c*d**2 - 19*c*delta*omG*r0 - 16*c*delta*omG + 19*d*delta*omG*r0 + 17*d*delta*omG)/4
+time 3.4 s

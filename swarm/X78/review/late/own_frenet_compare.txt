@@ -1,0 +1,8 @@
+C3 normalized by kappa^4 terms 31
+L4_W11 normalized by kappa^2 terms 88
+W30 normalized by kappa^3 terms 610
+W31 normalized by kappa^3 terms 559
+C3 own == lane: True | own terms 31 lane terms 31
+L4_W11 own == lane: True | own terms 88 lane terms 88
+W30 own == lane: True | own terms 610 lane terms 610
+W31 own == lane: True | own terms 559 lane terms 559

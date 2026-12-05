@@ -1,0 +1,2 @@
+diagonal checked on 283 rays with e <= 12 (orders base..base+3)
+diagonal checked at every order 0..cap on 52 rays with e <= 8, omF = 4

@@ -1,0 +1,31 @@
+e 3 {'3m <= 1: y-derivative 8Xs': 1, 'omF = 4, m < 1/2': 1} 0.0 s
+e 4 {'3m <= 1: y-derivative 8Xs': 1, 'omF = 4, m < 1/2': 1, 'omF != 4, p = m + 1/2': 1} 0.0 s
+e 5 {'3m <= 1: y-derivative 8Xs': 2, 'omF = 4, m < 1/2': 2, 'omF != 4, p = m + 1/2': 1, 'omF = 4, m > 1/2': 1} 0.1 s
+e 6 {'3m <= 1: y-derivative 8Xs': 2, 'omF = 4, m < 1/2': 2, 'omF != 4, p = m + 1/2': 3, 'omF = 4, m > 1/2': 2} 0.2 s
+e 7 {'3m <= 1: y-derivative 8Xs': 3, 'omF = 4, m < 1/2': 4, 'omF != 4, p = m + 1/2': 3, 'omF = 4, m > 1/2': 3, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 1} 0.2 s
+e 8 {'3m <= 1: y-derivative 8Xs': 4, 'omF = 4, m < 1/2': 5, 'omF != 4, p = m + 1/2': 5, 'omF = 4, m > 1/2': 4, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 1} 0.4 s
+e 9 {'3m <= 1: y-derivative 8Xs': 5, 'omF = 4, m < 1/2': 6, 'omF != 4, p = m + 1/2': 5, 'omF = 4, m > 1/2': 6, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 1} 0.5 s
+e 10 {'3m <= 1: y-derivative 8Xs': 5, 'omF = 4, m < 1/2': 7, 'omF != 4, p = m + 1/2': 9, 'omF = 4, m > 1/2': 7, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 2} 0.8 s
+e 11 {'3m <= 1: y-derivative 8Xs': 7, 'omF = 4, m < 1/2': 10, 'omF != 4, p = m + 1/2': 9, 'omF = 4, m > 1/2': 9, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 3} 0.9 s
+e 12 {'3m <= 1: y-derivative 8Xs': 8, 'omF = 4, m < 1/2': 11, 'omF != 4, p = m + 1/2': 11, 'omF = 4, m > 1/2': 10, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 3} 1.3 s
+e 13 {'3m <= 1: y-derivative 8Xs': 10, 'omF = 4, m < 1/2': 14, 'omF != 4, p = m + 1/2': 11, 'omF = 4, m > 1/2': 13, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 4} 1.4 s
+e 14 {'3m <= 1: y-derivative 8Xs': 11, 'omF = 4, m < 1/2': 15, 'omF != 4, p = m + 1/2': 17, 'omF = 4, m > 1/2': 15, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 4} 2.3 s
+e 15 {'3m <= 1: y-derivative 8Xs': 12, 'omF = 4, m < 1/2': 17, 'omF != 4, p = m + 1/2': 17, 'omF = 4, m > 1/2': 17, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 5} 2.4 s
+e 16 {'3m <= 1: y-derivative 8Xs': 13, 'omF = 4, m < 1/2': 19, 'omF != 4, p = m + 1/2': 21, 'omF = 4, m > 1/2': 19, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 6} 3.7 s
+e 17 {'3m <= 1: y-derivative 8Xs': 16, 'omF = 4, m < 1/2': 23, 'omF != 4, p = m + 1/2': 21, 'omF = 4, m > 1/2': 23, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 7} 3.8 s
+e 18 {'3m <= 1: y-derivative 8Xs': 17, 'omF = 4, m < 1/2': 25, 'omF != 4, p = m + 1/2': 27, 'omF = 4, m > 1/2': 24, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 8} 6.2 s
+e 19 {'3m <= 1: y-derivative 8Xs': 20, 'omF = 4, m < 1/2': 30, 'omF != 4, p = m + 1/2': 27, 'omF = 4, m > 1/2': 28, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 10} 6.4 s
+e 20 {'3m <= 1: y-derivative 8Xs': 22, 'omF = 4, m < 1/2': 32, 'omF != 4, p = m + 1/2': 31, 'omF = 4, m > 1/2': 30, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 10} 10.1 s
+e 21 {'3m <= 1: y-derivative 8Xs': 24, 'omF = 4, m < 1/2': 34, 'omF != 4, p = m + 1/2': 31, 'omF = 4, m > 1/2': 34, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 10} 10.2 s
+e 22 {'3m <= 1: y-derivative 8Xs': 25, 'omF = 4, m < 1/2': 36, 'omF != 4, p = m + 1/2': 41, 'omF = 4, m > 1/2': 37, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 11} 16.7 s
+e 23 {'3m <= 1: y-derivative 8Xs': 29, 'omF = 4, m < 1/2': 42, 'omF != 4, p = m + 1/2': 41, 'omF = 4, m > 1/2': 42, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 13} 17.0 s
+tie lines: {'3m <= 1: y-derivative 8Xs': 29, 'omF = 4, m < 1/2': 42, 'omF != 4, p = m + 1/2': 41, 'omF = 4, m > 1/2': 42, '3m > 1: 44 b X^4 L, then 4 X^2 Z (43H + 55s)': 13}
+time 17.0 s; EXIT 0
+half wall: {'at 3/4': 1, 'below 3/4': 20, 'above 3/4': 20}
+time 11.9 s; EXIT 0
+corner P 0 order 5 reduced: 0
+corner P 1 order 1 reduced: 2*X**3*(32640*H*X**4 + 365*H*X**2 - 2*H + 48960*X**4*s + 1008*X**2*s)/(151*X**2 + 2)
+corner P 2 order 1 reduced: -2*X**4*(704640*H*X**4 + 9005*H*X**2 - 26*H + 1056960*X**4*s + 21024*X**2*s)/(151*X**2 + 2)
+corner: second at s from the first = -10*H*X**4*(728*X**2 + 11)/(340*X**2 + 7)
+corner, H = 0: first forces T = -7/340 (48960 T^2 + 1008 T = 0, T != 0); second's s-coefficient there: 21924/1445 ; first's H-coefficient at T = -7/340: 1469/340
+time 13.8 s; EXIT 0
