@@ -1,0 +1,23 @@
+ordinary pivot -(h + 1)*(r + 1)*(4*h*r + h + r)*(3*h*r - h - r - 1)/(65536*c**3*d**2)
+ordinary H30 coefficient of A kap*(h*r - 1)/12
+ordinary J coefficient of A kap*(h*r - 1)/4
+U0 pivot h*(h + 1)/(192*c**2*d)
+U0 W30 coefficient of A -kap*(h + 1)*(3*h + 1)/(128*d)
+V0 pivot -r*(r + 1)/(192*c**2*d)
+V0 W30 coefficient of A kap*(r + 1)*(3*r + 1)/(128*c)
+D2 pivot r*(r + 1)*(3*r + 1)*(-c + 4*d*r + d)*(7*r**2 + 4*r + 1)/(24576*c**3*d**2*(4*r + 1)**3)
+D2 J coefficient of A -kap*(r**2 + 4*r + 1)/(8*(4*r + 1))
+D2 alternate pivot r*(r + 1)*(3*r + 1)*(c + 4*d*r + d)*(7*r**2 + 4*r + 1)/(12288*c**3*d**2*(4*r + 1)**3)
+D2 alternate J coefficient of A -kap*(r**2 + 4*r + 1)/(8*(4*r + 1))
+P1 normal pivot -1/(864*c**2*d) two rate slopes minor kap**2/(6144*c*d)
+P1 (W30,W31,DW30) three-column minor -kap**3*(8*c**2*kap + 48*c*d*kap - 18*c - 144*d**2*kap + 25*d)/(1179648*c**2*d**2)
+P2 normal pivot 1/(864*c**2*d) two rate slopes minor kap**2/(6144*c*d)
+P2 (W30,W31,DW30) three-column minor -kap**3*(144*c**2*kap - 48*c*d*kap - 25*c - 8*d**2*kap + 18*d)/(1179648*c**2*d**2)
+P5 PH41 quadratic (768*Z*c*d*kap - 32*Z*c - 32*Z*d + 768*c**2*d*kap**2 - 178*c**2*kap - 342*c*d*kap + 19*c + 19*d)/(2048*c**2*d)
+P5 PH42 quadratic -(-1024*Z**2*d - 2048*Z*c*d*kap - 128*Z*c + 1344*Z*d + 5120*c**2*d*kap**2 - 1336*c**2*kap + 136*c*d*kap + 76*c - 437*d)/(8192*c**2*d)
+P5 monic gcd of position coefficients of the resultant kap
+P6/P7 normal determinant position monomial and coefficient in numerator ((2, 0), 384*kap*(87*r + 55)/2401) denominator ((3, 2), 393216*(180*r + 31)/49)
+P6/P7 determinant times transverse slope of J/z position monomial and coefficient in numerator ((1, 0), 96*kap*(31*r - 8)/2401) denominator ((3, 2), -196608*(39*r + 1)/7)
+P6/P7 determinant times transverse slope of W31/z zero at both roots; denominator witness ((3, 2), -393216*(39*r + 1)/7)
+P6/P7 determinant times W31 quadratic position monomial and coefficient in numerator ((1, 0), 2304*kap*(37*r - 87)/16807) denominator ((3, 2), -49152*(2769*r + 757)/343)
+complete
