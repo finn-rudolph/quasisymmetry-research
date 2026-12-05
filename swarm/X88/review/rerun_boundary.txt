@@ -1,0 +1,22 @@
+L4_H03 position unit (t,c,d) (2, 1, 1) velocity degree 4
+L5_W12 position unit (t,c,d) (1, 1, 1) velocity degree 5
+L5_W21 position unit (t,c,d) (0, 1, 1) velocity degree 5
+L5_H04 position unit (t,c,d) (3, 1, 1) velocity degree 6
+L5_H13 position unit (t,c,d) (2, 1, 1) velocity degree 6
+L5_H22 position unit (t,c,d) (1, 1, 1) velocity degree 6
+L5_H31 position unit (t,c,d) (0, 1, 1) velocity degree 6
+L5_H40 position unit (t,c,d) (-1, 1, 1) velocity degree 6
+conic root u^2 + u*v normal minor at u=1,v=2 -124416
+conic root -u*v - v^2 normal minor at u=1,v=2 497664
+a=0: Xi/(cdt^2) factorization, 16 row restrictions at order zero, both tangencies: exact
+OK; script sha256 5db84d92856cf169; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB
+{'rows_mod_directions': '0', 'directions_mod_rows': '0', 'tangency': '0', 'basis': '3*v+3*eta-2*g,3*u-3*eta-2*g,9*eta^2-4*g^2'}
+OK; script sha256 d7228da3ce28c493; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.09 GB
+{'dimension': '2', 'hilbert': '1, 2, 3, 4, 4, 1, -6, -9, 0, 4, 0', 'exponents': '4,0,0,0|1,4,0,0|2,3,0,0|3,2,0,0|0,3,3,0|1,2,3,0|2,1,3,0|3,0,3,0|1,3,2,0|2,2,2,0|3,1,2,0|1,1,1,4|2,1,0,4|3,0,0,4|1,2,2,2|2,1,2,2|3,0,2,2|1,3,1,2|2,2,1,2|3,1,1,2|2,0,0,6|2,0,2,4|1,3,0,4|1,2,0,6|0,3,2,4|1,0,3,6|0,3,1,6'}
+standard monomials: 27 minimal generators; numerator [1, 2, 3, 4, 4, 1, -6, -9, 0, 4]
+generic boundary Hilbert polynomial (slope, constant) (4, 26)
+OK; script sha256 14499f1a488cc81b; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB
+{'dimension': '2', 'hilbert': '1, 2, 3, 4, 4, 1, -6, -7, 0, 2, 0', 'exponents': '3,1,0,0|4,0,1,0|1,4,0,0|2,3,0,0|2,2,0,2|0,3,3,0|1,2,3,0|2,1,3,0|3,0,3,0|1,3,2,0|2,2,2,0|2,0,1,4|2,1,0,4|3,0,0,4|1,2,2,2|2,1,2,2|3,0,2,2|1,3,1,2|1,1,0,6|2,0,0,6|1,2,1,4|1,3,0,4|1,0,0,8|0,3,2,4|0,3,1,6'}
+standard monomials: 25 minimal generators; numerator [1, 2, 3, 4, 4, 1, -6, -7, 0, 2]
+zero boundary Hilbert polynomial (slope, constant) (4, 30)
+boundary 3.22 s 91456 KB

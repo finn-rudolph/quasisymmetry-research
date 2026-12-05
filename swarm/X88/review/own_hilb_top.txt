@@ -1,0 +1,6 @@
+OK; script sha256 a7b445f36aec2768; Singular 4.4.1 /usr/bin/Singular; 318.9 s; peak 0.04 GB
+dimension (affine cone) 2 ; h^9 in I: 0 ; h^10 in I: 1
+affine chart h=1 ideal: 1
+hs: Hilbert polynomial 4n + 72; Hilbert function = polynomial from n = 11; HF(4..14) = [69, 118, 176, 227, 242, 182, 121, 116, 120, 124, 128]
+hsh: Hilbert polynomial 4n + 30; Hilbert function = polynomial from n = 8; HF(4..14) = [34, 49, 58, 60, 62, 66, 70, 74, 78, 82, 86]
+top 319.07 s 46728 KB

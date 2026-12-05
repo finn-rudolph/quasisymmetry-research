@@ -1,0 +1,12 @@
+first face at a=0 equals 16 (u s - e)(e + v s): False
+all 24 faces vanish on the conic a=0, e = u^2 + u*v : True
+all 24 faces vanish on the conic a=0, e = -u*v - v^2 : True
+OK; script sha256 51f904bf6318064e; Singular 4.4.1 /usr/bin/Singular; 24.9 s; peak 0.03 GB
+generic dimension 2
+hs: Hilbert polynomial 4n + 26; Hilbert function = polynomial from n = 8; HF(4..14) = [34, 49, 58, 58, 58, 62, 66, 70, 74, 78, 82]
+OK; script sha256 5d754b5fe9b11954; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.03 GB
+zero dimension 2
+hs: Hilbert polynomial 4n + 30; Hilbert function = polynomial from n = 8; HF(4..14) = [34, 49, 58, 60, 62, 66, 70, 74, 78, 82, 86]
+OK; script sha256 5704902ad454973f; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB
+a=1 chart: rows in (3(u+v)-4G, 2e-(u-v), uv): True ; converse: True ; basis 3*v+3*e-2*G,3*u-3*e-2*G,9*e^2-4*G^2
+boundary 25.20 s 36488 KB

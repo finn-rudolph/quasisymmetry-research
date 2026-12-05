@@ -1,0 +1,39 @@
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+L4_H03 charge 3 terms [680, 2337, 6840] 0.2s
+L5_W12 charge 1 terms [2364, 6836, 17463] 0.6s
+L5_W21 charge -1 terms [2354, 6827, 17450] 0.6s
+L5_H04 charge 4 terms [6988, 17821, 41539] 2.5s
+L5_H13 charge 2 terms [6980, 17791, 41447] 2.3s
+L5_H22 charge 0 terms [6520, 17140, 40415] 2.4s
+L5_H31 charge -2 terms [6979, 17792, 41447] 2.2s
+L5_H40 charge -4 terms [6986, 17821, 41533] 2.6s
+L4_H03 0 velocity face: position unit (2, 1, 1) terms 24
+L4_H03 1 velocity face: position unit (2, 1, 1) terms 44
+L4_H03 2 velocity face: position unit (2, 1, 1) terms 70
+L5_W12 0 velocity face: position unit (1, 1, 1) terms 47
+L5_W12 1 velocity face: position unit (1, 1, 1) terms 76
+L5_W12 2 velocity face: position unit (1, 1, 1) terms 117
+L5_W21 0 velocity face: position unit (0, 1, 1) terms 47
+L5_W21 1 velocity face: position unit (0, 1, 1) terms 76
+L5_W21 2 velocity face: position unit (0, 1, 1) terms 117
+L5_H04 0 velocity face: position unit (3, 1, 1) terms 77
+L5_H04 1 velocity face: position unit (3, 1, 1) terms 117
+L5_H04 2 velocity face: position unit (3, 1, 1) terms 172
+L5_H13 0 velocity face: position unit (2, 1, 1) terms 77
+L5_H13 1 velocity face: position unit (2, 1, 1) terms 117
+L5_H13 2 velocity face: position unit (2, 1, 1) terms 172
+L5_H22 0 velocity face: position unit (1, 1, 1) terms 57
+L5_H22 1 velocity face: position unit (1, 1, 1) terms 99
+L5_H22 2 velocity face: position unit (1, 1, 1) terms 148
+L5_H31 0 velocity face: position unit (0, 1, 1) terms 77
+L5_H31 1 velocity face: position unit (0, 1, 1) terms 117
+L5_H31 2 velocity face: position unit (0, 1, 1) terms 172
+L5_H40 0 velocity face: position unit (-1, 1, 1) terms 77
+L5_H40 1 velocity face: position unit (-1, 1, 1) terms 117
+L5_H40 2 velocity face: position unit (-1, 1, 1) terms 172
+sample point: positions {'t': 23/4, 'c': 5, 'd': 23/6} omF 11 dl 23 G 21/5290
+wrote swarm/X88/review/own_boundary_3.json
+wrote swarm/X88/review/own_sample_3.json
+21.08 s 318200 KB

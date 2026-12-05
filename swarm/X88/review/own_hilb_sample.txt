@@ -1,0 +1,5 @@
+sample G = 21/5290
+FAILED (timeout after 1800 s (killed)); script sha256 95d707398075f280; Singular 4.4.1 /usr/bin/Singular; 1800.0 s; peak 0.06 GB
+() ()
+Command exited with non-zero status 3
+sample 1800.19 s 61332 KB

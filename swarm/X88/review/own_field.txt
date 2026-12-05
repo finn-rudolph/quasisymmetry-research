@@ -1,0 +1,13 @@
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+Dt: terms 4, velocity degree 1, velocity-leading part = X88 (3): True; state degree 2 (bound 2), state-leading profile-free: True
+Dc: terms 4, velocity degree 1, velocity-leading part = X88 (3): True; state degree 2 (bound 2), state-leading profile-free: True
+Dd: terms 4, velocity degree 1, velocity-leading part = X88 (3): True; state degree 2 (bound 2), state-leading profile-free: True
+Da: terms 3, velocity degree 2, velocity-leading part = X88 (3): True; state degree 2 (bound 2), state-leading profile-free: True
+Du: terms 36, velocity degree 2, velocity-leading part = X88 (3): True; state degree 2 (bound 2), state-leading profile-free: True
+Dv: terms 36, velocity degree 2, velocity-leading part = X88 (3): True; state degree 2 (bound 2), state-leading profile-free: True
+De: terms 142, velocity degree 3, velocity-leading part = X88 (3): True; state degree 3 (bound 3), state-leading profile-free: True
+H03 charge 3 ; coefficient of e^2 in 6 H03 + hFFF: -16*t^2*c*d
+hFFF absent from Xi: True
+0.35 s 92156 KB

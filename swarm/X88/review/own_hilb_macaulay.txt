@@ -1,0 +1,6 @@
+n=9: 746 x 715 Macaulay matrix mod 1000003, rank 533, HF = 182
+n=10: 1468 x 1001 Macaulay matrix mod 1000003, rank 880, HF = 121
+n=11: 2633 x 1365 Macaulay matrix mod 1000003, rank 1249, HF = 116
+n=12: 4397 x 1820 Macaulay matrix mod 1000003, rank 1700, HF = 120
+n=13: 6940 x 2380 Macaulay matrix mod 1000003, rank 2256, HF = 124
+macaulay 11.21 s 478492 KB

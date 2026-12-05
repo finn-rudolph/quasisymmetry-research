@@ -1,0 +1,3 @@
+velocity degrees present: [0, 1, 2]
+quadratic part = -2y(dU+cV) + (4-omF) y^2/(4t): True
+spin derivative = -(c-d)/t + 4 dl t c d: True

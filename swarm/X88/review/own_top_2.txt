@@ -1,0 +1,36 @@
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+L4_H03 charge 3 terms [479, 1445, 3583] 0.1s
+L5_W12 charge 1 terms [1414, 3548, 7906] 0.4s
+L5_W21 charge -1 terms [1405, 3541, 7896] 0.3s
+L5_H04 charge 4 terms [3612, 8033, 16384] 1.5s
+L5_H13 charge 2 terms [3610, 8032, 16398] 1.4s
+L5_H22 charge 0 terms [3376, 7789, 16056] 1.2s
+L5_H31 charge -2 terms [3608, 8032, 16397] 1.2s
+L5_H40 charge -4 terms [3610, 8032, 16383] 1.3s
+L4_H03 0 state face terms 127 top generator terms 41
+L4_H03 1 state face terms 294 top generator terms 75
+L4_H03 2 state face terms 582 top generator terms 123
+L5_W12 0 state face terms 277 top generator terms 77
+L5_W12 1 state face terms 568 top generator terms 126
+L5_W12 2 state face terms 1062 top generator terms 197
+L5_W21 0 state face terms 273 top generator terms 77
+L5_W21 1 state face terms 562 top generator terms 126
+L5_W21 2 state face terms 1057 top generator terms 197
+L5_H04 0 state face terms 576 top generator terms 127
+L5_H04 1 state face terms 1067 top generator terms 197
+L5_H04 2 state face terms 1855 top generator terms 292
+L5_H13 0 state face terms 573 top generator terms 127
+L5_H13 1 state face terms 1068 top generator terms 197
+L5_H13 2 state face terms 1857 top generator terms 292
+L5_H22 0 state face terms 513 top generator terms 110
+L5_H22 1 state face terms 996 top generator terms 182
+L5_H22 2 state face terms 1768 top generator terms 275
+L5_H31 0 state face terms 571 top generator terms 127
+L5_H31 1 state face terms 1068 top generator terms 197
+L5_H31 2 state face terms 1857 top generator terms 292
+L5_H40 0 state face terms 574 top generator terms 127
+L5_H40 1 state face terms 1067 top generator terms 197
+L5_H40 2 state face terms 1855 top generator terms 292
+wrote swarm/X88/review/own_top_2.json

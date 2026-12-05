@@ -1,0 +1,13 @@
+L4_H03 state/velocity degrees 8 4 terms at orders 0,1,2 41 75 123
+L5_W12 state/velocity degrees 8 5 terms at orders 0,1,2 77 126 197
+L5_W21 state/velocity degrees 7 5 terms at orders 0,1,2 77 126 197
+L5_H04 state/velocity degrees 11 6 terms at orders 0,1,2 127 197 292
+L5_H13 state/velocity degrees 10 6 terms at orders 0,1,2 127 197 292
+L5_H22 state/velocity degrees 9 6 terms at orders 0,1,2 110 182 275
+L5_H31 state/velocity degrees 8 6 terms at orders 0,1,2 127 197 292
+L5_H40 state/velocity degrees 7 6 terms at orders 0,1,2 127 197 292
+OK; script sha256 96c0e81e77140c4f; Singular 4.4.1 /usr/bin/Singular; 44.8 s; peak 0.11 GB
+X88 top generators reduce to zero modulo own ideal (nonzero count): 0
+own top generators reduce to zero modulo X88 ideal (nonzero count): 0
+generator-by-generator identical (own index list): [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+compare 45.55 s 114588 KB

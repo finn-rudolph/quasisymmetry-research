@@ -1,0 +1,7 @@
+OK; script sha256 c497961bf54c6368; Singular 4.4.1 /usr/bin/Singular; 3.5 s; peak 0.03 GB
+X: Hilbert polynomial 4n + 72
+X cap {h=0}: Hilbert polynomial 4n + 30
+sat(X, a): part off a=0: Hilbert polynomial 0n + 18
+sat(X, a) cap {h=0}: Hilbert polynomial 0n + 4
+sat(X, (a,u,v)): Hilbert polynomial 4n + 72
+affine chart h=1: vdim 0 first generator 1

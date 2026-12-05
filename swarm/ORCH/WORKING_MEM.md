@@ -33,9 +33,8 @@ request, S4 by hand, X72's write-up, P6's map.
   (BRIEF.md "Continuation 2"). Cluster: fullspeed_complex 31804001, 31804012 (10 h), fullspeed_real_q 31804015 (2 h);
   when they end: OUT rows; resume X87 if it paused for them. Session 2 refereed (REVIEW_2.md, ACCEPTED). For the merge: REVIEW_2.md's new fact text
   and its evidence note on [1c5c866f].
-- **X88 ENDED** 15:49 (25 min; complete, internal CLAIM); referee RUNNING on API (api:fc60bfeb..., cores 0-7, 3 GB, cap $40). Lane was: (D3) = dim S <= 3 in (T)'s form, then X75's velocity
-  inputs to X78 (degree <= 23, velocity-boundary classification). For the merge: dim S <= 3 is NOT the only CLAIM
-  input under (T)'s threefold half at h_F != 0 (X78 verdicts 1, 2, 4 reduce to three more X75 claims; [29f45d4d](b)).
+- **X88 ENDED and refereed** (API, 16:50, $9.30): all ACCEPTED. For the merge: REVIEW.md's "Relation to the graph"
+  ([29f45d4d](b) drops "Level CLAIM"; [145cd31a] top parts recomputed).
 - **X84 V6/V7 checked** (REVIEW_3.md Addendum 2, 15:46, $5.49): both ACCEPTED. For the merge: use Addendum 2's
   corrected Relation wording (X86 REVIEW Relation 2 drops "X84 V6 and V7"; X86 REVIEW Next steps 3 overstates).
 - **X84/X86 late check RUNNING** (API referee, api:dfc4fa43..., from 16:21, cores 12-15, 2 GB, cap $40; log
