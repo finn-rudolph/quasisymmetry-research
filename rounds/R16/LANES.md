@@ -28,8 +28,6 @@ Lane candidates: proposals from referees, lanes or other agents, at most 10, eac
 - (R5): locate the exceptional constants, e.g. a symbolic line of profiles on the cluster; with an r = 2 dominance
   bound at a 31-bit prime and a quantified test at omega_G = l_FG = 0 [`swarm/X78/REVIEW.md`, Addendum 2026-12-03]
 - X72's Section 12 write-up to ACCEPTED; aspect-ratio uniformity [`swarm/X72/REVIEW.md`]
-- Referee-style checks, no lane: a(p) in Theorem A_p against identity (5) [`swarm/X76/REVIEW.md`]; a line-by-line
-  read of the valuation arguments behind X78's C7, C8 (about 1 h) [`swarm/X78/REVIEW.md`, Addendum 2026-12-03]
 - Pressure census at p = 19 (first prime without char-p artefacts; about 2.7e11 grid points, 4-8 h on 32 cores, a cluster job) with the p-curvature test on survivors, and a short lane on M141's T-constant class (exact ansatz with constant T, a restricted census at p = 23) [`swarm/M141/REVIEW.md`, Next steps 2-3]
 - Pressure analogue of X73's constant-curvature theorem (constant curvature, varying torsion) [`swarm/M141/REVIEW.md`, Next steps 4; STRATEGY P5]
 ## Lanes
