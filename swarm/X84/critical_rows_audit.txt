@@ -1,0 +1,4 @@
+identical complete critical field, ten rows, all first derivatives 3 pure False
+identical complete critical field, ten rows, all first derivatives 4 pure True
+identical complete critical field, ten rows, all first derivatives 4 pure False
+complete

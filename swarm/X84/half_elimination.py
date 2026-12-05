@@ -48,7 +48,7 @@ def solve(engine,target,char):
     pol=cc if target=='coeff' else dd
     pol+=[s.prod(guards)*z-1]
     names=list(map(str,var))
-    script=[sg.ring(char,names),sg.ideal(pol,names),'option(redSB); ideal G=std(I);',sg.emit('dim','dim(G)'),sg.emit('size','size(G)'),sg.emit('basis','G')]
+    script=[sg.ring(char,names,name='rateRing'),sg.ideal(pol,names),'option(redSB); ideal G=std(I);',sg.emit('dim','dim(G)'),sg.emit('size','size(G)'),sg.emit('basis','G')]
     ret=sg.run('\n'.join(script),timeout=120,max_rss_gb=2)
     if not ret.ok:
         print('unfinished',ret.reason,flush=True);return 3

@@ -8,10 +8,13 @@ from affine_vanish import Free
 from flint import fmpq, fmpq_mpoly_ctx
 from math import comb
 
-def run(engine,model):
+def run(engine,model,extra=False):
     ch=Free(engine,3,pure=(model=='pure'));r=ch.r
     fs={k:ch.row(k) for k in ('W30','W31','H30','H31','H32','H33','H41','H42','H43','H44')}
     for k in ('W30','W31','H41','H42','H43','H44'):fs['D'+k]=ch.E(fs[k])
+    if extra:
+        for k in ('H30','DW30','DW31'):fs['D'+k]=ch.E(fs[k])
+        fs['DDH30']=ch.E(fs['DH30'])
     prof=[k for k in ch.profile if k not in ['omF','lFG']]
     names=['c','ic','d','id','r','h','tau','omF']+prof
     K=fmpq_mpoly_ctx.get(tuple(names));g=dict(zip(names,K.gens()))

@@ -49,11 +49,15 @@ class Critical(Chart):
             out+=t
         return r.red(out)
 
-def calculate(engine,order=4,pure=True):
+def calculate(engine,order=4,pure=True,extra=False):
     ch=Critical(engine,order,pure);r=ch.r
     keys=['W30','W31','H30','H41','H42','H43','H44']
+    if extra:keys+=['H31','H32','H33']
     fs={k:ch.row(k) for k in keys}
     for k in ('W30','W31','H41','H42','H43','H44'):fs['D'+k]=ch.E(fs[k])
+    if extra:
+        for k in ('H30','H31','H32','H33','DW30','DW31'):fs['D'+k]=ch.E(fs[k])
+        fs['DDH30']=ch.E(fs['DH30'])
     names=['c','d','r','tau']+PROFILE
     K=fmpq_mpoly_ctx.get(tuple(names));g=dict(zip(names,K.gens()))
     one=K.constant(1);zero=K.constant(0);O=Rat(one,one);Z=Rat(zero,one)

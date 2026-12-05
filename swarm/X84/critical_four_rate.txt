@@ -1,0 +1,13 @@
+H2 -(192*eta*r**3 + 768*eta*r**2 + 192*eta*r + 3*r**4*tau + 6*r**4 + 12*r**3*tau + 770*r**3 + 18*r**2*tau + 3064*r**2 + 12*r*tau + 770*r + 3*tau + 6)/(48*r*(r**2 + 4*r + 1))
+rational half-wall tau -(9*r**4 - 192*r**3 + 806*r**2 - 192*r + 9)/((r - 1)**2*(23*r**2 + 42*r + 23)) chi -(r + 1)**3*(81*r**6 - 438*r**5 - 20057*r**4 + 32028*r**3 - 20057*r**2 - 438*r + 81)/(512*r**2*(r - 1)**3*(23*r**2 + 42*r + 23))
+rank-drop gcd 512*r**3*(r - 1)**3*(r + 1)*(r**2 + 4*r + 1)*(23*r**2 + 42*r + 23)
+eta -(111*r**6 + 17710*r**5 - 4063*r**4 - 31036*r**3 - 4063*r**2 + 17710*r + 111)/(192*r*(r - 1)**2*(23*r**2 + 42*r + 23))
+DH30 3 vars ['hF', 'lFF', 'lGG', 'omG', 'r', 'tau']
+coeff common factor (r + 1)**2*(81*r**6 - 1041*r**5 - 2425*r**4 + 5010*r**3 - 2425*r**2 - 1041*r + 81) terms 1
+DDH30 3 vars ['b', 'c', 'd', 'lGG', 'mGGG', 'omG', 'r', 'tau']
+DDH30 3 vanishes
+DDW30 3 vars ['b', 'c', 'd', 'lGG', 'mGGG', 'omG', 'r', 'tau']
+DDW30 3 vanishes
+DDW31 3 vars ['b', 'c', 'd', 'lGG', 'mGGG', 'omG', 'r', 'tau']
+DDW31 3 vanishes
+complete
