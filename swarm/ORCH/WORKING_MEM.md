@@ -37,8 +37,9 @@ request, S4 by hand, X72's write-up, P6's map.
   ([29f45d4d](b) drops "Level CLAIM"; [145cd31a] top parts recomputed).
 - **X84 V6/V7 checked** (REVIEW_3.md Addendum 2, 15:46, $5.49): both ACCEPTED. For the merge: use Addendum 2's
   corrected Relation wording (X86 REVIEW Relation 2 drops "X84 V6 and V7"; X86 REVIEW Next steps 3 overstates).
-- **X84/X86 late check RUNNING** (API referee, api:dfc4fa43..., from 16:21, cores 12-15, 2 GB, cap $40; log
-  api_X84_X86.jsonl): X84 REVIEW_3 verdict 5, X86 REVIEW_1 verdicts 11, 12; dated addenda to both reviews.
+- **X84/X86 late check done** (API, 17:18, $17.90): X84 REVIEW_3 Addendum 3 and X86 REVIEW_1 addendum; verdict 5
+  (a, b, c, e) and X86 verdicts 11, 12 ACCEPTED; ratios still in outline. For the merge: the corrected Relation texts in
+  both addenda (Addendum 2's list of what the tree rests on overstated). Not committed: regenerable .pkl files.
 - **X78 late check RUNNING** (API referee, api:a8ffff26..., from 16:45, cores 0-7, 3 GB, cap $40; log api_X78.jsonl):
   verdicts 1 and 4 to ACCEPTED (X75 inputs now ACCEPTED by X88); does (T)'s h_F != 0 tree use X78 results 5, 6?
   Dated addendum to X78 REVIEW.md.
@@ -53,7 +54,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
   credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
   from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 X78's late check (3 GB); 8-11 X87 (4 GB); 12-15 the X84/X86 late check (2 GB); 16-19 mine.
+- **Cores now:** 0-7 X78's late check (3 GB); 8-11 X87 (4 GB); 12-15 free; 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet

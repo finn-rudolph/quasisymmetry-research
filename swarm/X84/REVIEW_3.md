@@ -553,3 +553,126 @@ reduction only.
 
 **Reproduction.** `bash swarm/X84/review/c5/RUN.sh` (281 s in all, within 2 GB). A full rerun reproduced every transcript in `review/c5/`
 exactly (times excepted).
+
+## Addendum 3 2026-12-05: verdict 5, items (a), (b), (c), (e) (Addendum 2, Next steps)
+
+Late referee (Opus, API credits), cores 12-15, 2 GB. This is the check of the X84 half of Addendum 2's Next steps.
+- A fork of this referee did the computations on cores 12-13 at 1 GB. Its scripts and transcripts are in `review/c6/`
+  (`RUN.sh`).
+- The referee read the transcripts and re-derived the item (c) determinant by hand. A referee rerun of
+  `angular_own.py 5`, `analyse.py 5` and `extra.py` reproduced the transcripts (times excepted; 170 s).
+- Engine (`review/c6/free.py`): rows from `review/eng.py`, an own frozen-speed chart, o and all 13 profiles symbolic.
+  No lane code is used; the lane's polynomials enter only as data to compare with.
+- The graph is unchanged.
+
+**Engine checks** (`laurent_probe.txt`):
+- The only negative T powers are T^-1 A^a with a >= 2, and their profile factor is divisible by (4 - o).
+- H30's K_0 term is written with k = c K_0/(4 - o).
+- The pivots are 8c (C3), 32d (W11) and -192 V^3/d^2 (W31 in z), as in the lane.
+
+**Charts:**
+- weighted in s = L, for the angular polynomials at s -> 0;
+- exact in L and F;
+- exact in L, F and P, for the pure-speed models;
+- P and L exact with F = L(P + V) - 16PV + n: the unconstrained affine chart.
+
+**Uniformity in p.** The claims "identically in s, f" are checked as polynomial identities, exact in L. The decisive
+leading coefficients are nonzero at s = 0, so they stay nonzero for small s. This is what fork B's fixed valuations
+did not give.
+
+**(a) The strictly speed-leading axial sheet: accepted in outline -> ACCEPTED.**
+- The pure-speed models, the axial one and the affine one P(16V - L) = LV - F, solve every row and E V, E z, exactly in
+  L and F (`lin_exact.txt`).
+- On the W30/W31 graph at F = 0, with A = TcVx, exactly in L:
+  - the T coefficients of H30, H41, H42, DW30, DW31, DH30, DH41, DH42 and DDW30 all carry the factor
+    10Lc + 4Ld + Vcx - 32Vc;
+  - so they vanish at x_0(L) = 32 - (10c + 4d)L/(cV), term for term as in `axial_free.txt`;
+  - DW31 stands for Z1: a graph derivative differs from the plain one by a multiple of E W31.
+- At s = 0 (`analyse_5.txt`):
+  - DW = a/256 - j/8, which is proportional to a - 32j, with x-pivot 1/256.
+  - On the DW graph at x = 32 the second coefficients are -32(24o - 97) (B), -32(3o - 2)/3 (DB),
+    -8(12o - 89)/3 (DB2) and -2(24o - 97)/3 (Z), as in `l_checks.txt`.
+  - They generate [1] in Q[o]. They contain no k and no other profile, so o = 4 is included.
+
+**(b) The strictly speed-leading affine sheet: accepted in outline -> ACCEPTED.**
+- On the unconstrained affine chart, exactly in L, P and the profiles, before the f relation (`affine_exact.txt`):
+  - H41, H42, DW30, DW31, DH41 and DH42 have zero coefficients at 1, A, T and A^2;
+  - regular H30 has zero A coefficient.
+- So B and DW lie in (a^3, aj, j^2) for every s and f. Before this, that rested only on the lane's `affine_vanish.py`.
+- At s = f = 0: B = (3/2)(9x - 256)j^2 and DW = (1/4)(9x - 256)j^2 for every o.
+- At o = 4 with j = y a^2 the cubic coefficients are 27(8y - 5)/16 and 3(12y - 7)/16, as in `l_interior.txt`.
+
+**(c) The equal-correction sheet: from "ACCEPTED at p = 3/2, uniform in p accepted in outline" to ACCEPTED.**
+- Both roots x_B and x_Sigma have residue 256/9.
+- x_Sigma - x_B = (17920/243) r + 1024(5186c + 99d)/(6561c) r^2 + ..., exact in L on the P-exact chart
+  (`affine_r.txt`, 107 s). The first coefficient is the lane's (`speed_roots.txt`).
+- The remaining entries (`extra.txt`), all equal to `speed_columns.txt`, normalization included:
+  - the j-entry of x_Sigma - x_B: -(65536/19683)[73728k(o - 4) - 35840o + 166985];
+  - the j-entry of H/j: (2048/2187)[32768k(o - 4) - 2304o + 9513];
+  - the r-entry of H/j: -16.
+- A first run carried the affine root's s-correction only to t^0 and gave a wrong r-entry. It was corrected before any
+  result was used.
+- The determinant, worked by hand from these entries, is -(8388608/531441)(105472k(o - 4) - 110880o + 521955): the
+  lane's eliminant.
+- The rest is logic, read: transcendence of c gives K_0 = 0 and o = 1657/352; equal valuations give p = 3/2, m = 1/2.
+- With (d) (ACCEPTED), the strict-speed affine sheet at 1 < p < 2 is closed: ACCEPTED.
+
+**(e) The tie p = 2 delta, F/(VL) separated from 0, 1, -1/3, 1/4: accepted in outline -> ACCEPTED.**
+- Axial point (`speed_faces.md`:11), with j = (4 - o)a^2/f (`extra.txt`):
+  - W, B, B2, Z, DW, DB, DB2 and DZ vanish at w = a = 0. This is exact in L and F, by the axial model.
+  - Their (w, a) columns carry no o and no profile.
+  - The 25 nonzero 2 x 2 minors generate ((f - 1)^2) in Q[f], as in `angular_rank.txt`.
+- Affine sheet, with o, f and all profiles symbolic (`analyse_5.txt`):
+  - the W pivot is -(f - 1)(3f + 1)(4f - 1)/192;
+  - H's first a coefficient is -4fk/3, which forces K_0 = 0;
+  - H2, B3 and the third DW coefficient DW3 equal `l_cubic.txt` (ratio 1).
+- Elimination of o:
+  - Res_o(H2, B3) and Res_o(H2, DW3) are 8(3f + 1)^2(4f - 1) times coprime factors of degree 6 and 7;
+  - their gcd is 8(3f + 1)^2(4f - 1), as in `l_checks.txt`;
+  - with f(f - 1)(3f + 1)(4f - 1) inverted, (H2, B3, DW3) is the unit ideal.
+- The lower powers vanish for every s by the identities in (b).
+
+**Unchanged:**
+- The exceptional ratios stay accepted in outline: f = 1/4 (verdict 5 (f1)) and f = 1, -1/3 (Addendum 1). They were
+  checked at fixed valuations with numeric profiles, and at f = 1 there is no run with s >> a.
+- The fork's estimate for these in the same chart is 30-60 min: the weighted chart's leading polynomials at those f,
+  and the P-exact chart near f = 1 for s >> a.
+- The frozen-speed device (REVIEW_2 verdict 1) was not checked again.
+
+**Verdict 5 now:**
+
+| Item | Before | Now |
+|---|---|---|
+| (a), (b) | accepted in outline | ACCEPTED |
+| (c) | ACCEPTED at p = 3/2; uniform in p in outline | ACCEPTED |
+| (d) | ACCEPTED | ACCEPTED |
+| (e), including the axial minors | accepted in outline | ACCEPTED |
+| (f1) f = 1/4; Addendum 1: f = 1, -1/3 | accepted in outline | accepted in outline |
+
+- The node (the stationary conic at 1 < p < 2 off region I) stays accepted in outline. The only reason left is the three
+  exceptional ratios on p = 2 delta.
+- For ACCEPTED: own checks of those three ratios, uniform in s, with symbolic profiles.
+
+**Correction to Addendum 2** (its Next steps, and its correction of X86 `REVIEW.md` Next steps 3):
+- Its list for verdict 5 left out two items: the uniformity of (c), and the exceptional ratios. Addendum 1 itself grades
+  f = 1, -1/3 at fixed valuations only.
+- It also left out the surface exclusion's inputs ("What it answers"; X84 `REVIEW.md` verdict 1, accepted in outline).
+- So "after them the h_F != 0 tree would rest on dim S <= 3 and X78's reduction only" overstated.
+- With this addendum and the X86 `REVIEW_1.md` addendum of the same date, the generic-position threefold tree at
+  h_F != 0 rests on:
+  - dim S <= 3 (X75, CLAIM);
+  - X78's reduction to the generic position prime (accepted in outline);
+  - the surface exclusion's inputs (accepted in outline);
+  - the ratios F/(VL) = 1/4, 1, -1/3 at 1 < p < 2 (accepted in outline).
+- Every other local item of the tree is ACCEPTED.
+
+**Relation entry 1** (as amended by Addendum 1): replace the bullet "for 1 < p < 2 off region I: accepted in outline
+(verdict 5), ..." by "for 1 < p < 2 off region I: ACCEPTED, except the ratios F/(VL) = 1/4, 1, -1/3 on p = 2 delta,
+which are accepted in outline (verdict 5; REVIEW_3 addenda 1 and 3)". The p = 1 item of the same entry is replaced as
+in the X86 `REVIEW_1.md` addendum of this date.
+
+**Next steps.** A referee-sized check of the three ratios in the `review/c6/` chart (about 1 h). After it the tree at
+h_F != 0 would rest only on dim S <= 3, X78's reduction and the surface exclusion's inputs.
+
+**Reproduction.** Run `bash swarm/X84/review/c6/RUN.sh`. It makes 7 runs of 13-107 s each, all within 1 GB. The
+`.pkl` files are regenerable: `angular_own.py` writes them.

@@ -1,0 +1,22 @@
+=== (1) axial point on p = 2 delta, f a unit ===
+W at w = a = 0: 0 | columns (w, a): [(f - 1)*(3*f**2 + 2*f + 1)/96, (f - 1)*(3*f**2 + 4*f - 3)/64]
+B at w = a = 0: 0 | columns (w, a): [-3*f**2*(f - 1)/64, -3*f*(f - 1)*(3*f + 2)/128]
+B2 at w = a = 0: 0 | columns (w, a): [3*f**2*(f - 1)/64, 3*f*(f - 1)*(3*f + 2)/128]
+Z at w = a = 0: 0 | columns (w, a): [-f**2*(f - 1)/1024, -f*(f - 1)*(3*f + 2)/2048]
+DW at w = a = 0: 0 | columns (w, a): [f**2*(f - 1)*(f + 1)/256, (f - 1)*(3*f - 1)*(f**2 + 2*f + 2)/512]
+DB at w = a = 0: 0 | columns (w, a): [-(f - 1)*(3*f + 1)*(6*f**2 - 2*f - 1)/3072, -(f - 1)*(18*f**3 + 12*f**2 + 11*f + 5)/2048]
+DB2 at w = a = 0: 0 | columns (w, a): [(f - 1)*(36*f**3 - 6*f**2 - 5*f - 1)/3072, (f - 1)*(36*f**3 + 18*f**2 + 11*f + 1)/2048]
+DZ at w = a = 0: 0 | columns (w, a): [-(f - 1)*(63*f**3 - 33*f**2 - 5*f - 1)/147456, -(f - 1)*(63*f**3 + 9*f**2 - 7*f + 1)/98304]
+number of nonzero minors 25 | free symbols {f}
+ideal of the minors in Q[f]: [f**2 - 2*f + 1]
+lane (angular_rank.txt): [(f - 1)**2]
+=== (2) item (c): affine sheet on m = p - 1, a = x t, j = t, f = (4 - o) x^2 t ===
+x_B residue 256/9 | x_Sigma residue 256/9
+x_Sigma - x_B, j-entry at r = 0: -65536*(73728*k*o - 294912*k - 35840*o + 166985)/19683
+lane (speed_columns.txt): -65536*(73728*K*o - 294912*K - 35840*o + 166985)/19683
+H: t^0, t^1: 0 0 | H/j j-entry at x = 256/9: 2048*(32768*k*o - 131072*k - 2304*o + 9513)/2187
+s-correction of the affine root: t^0 1/256 | t^1 (32*hF*omG*x + o*x**2 - 4*x**2 + 112*x + 3840)/256
+H: s^1 t^0 coefficient 0 | s^1 t^1 at x = 256/9: -1 | r-entry (x16): -16
+H row ratio r-entry / j-entry, own: -2187/(128*(32768*k*o - 131072*k - 2304*o + 9513))
+lane ratio -16 / ((2048/2187) [32768 k (o - 4) - 2304 o + 9513]): -2187/(128*(32768*k*o - 131072*k - 2304*o + 9513))
+complete

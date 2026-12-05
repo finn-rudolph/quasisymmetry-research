@@ -1,0 +1,16 @@
+axial1: C3, W11 pivots 8*c 32*d
+(i) axial model P = z = A = T = 0, every row zero for all L, F: True | E z there: 0
+det (P, z) of W30, W31: -(F - L*V)*(24*F**2*L*c*d + 192*F**2*V*c**2 - 2*F*L**3*c*d - F*L**3*d**2 - 24*F*L**2*V*c**2 - 8*F*L**2*V*c*d + 128*F*L*V**2*c**2 + L**4*V*c**2 + 2*L**4*V*c*d + L**4*V*d**2 - 16*L**3*V**2*c**2 - 16*L**3*V**2*c*d + 64*L**2*V**3*c**2)/(32*c**5*d**2)
+W30 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: 0
+W31 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: 0
+H30 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: -L**2*V*(10*L*c + 4*L*d + V*c*x - 32*V*c)/(12*c)
+H41 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: -L**4*V*(c - d)*(10*L*c + 4*L*d + V*c*x - 32*V*c)/(1024*c**3*d)
+H42 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: L**4*V*(c + d)*(10*L*c + 4*L*d + V*c*x - 32*V*c)/(1024*c**3*d)
+DW30 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: -L**4*V*(c - d)*(10*L*c + 4*L*d + V*c*x - 32*V*c)/(512*c**3*d)
+DW31 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: L**4*V*(c + d)*(10*L*c + 4*L*d + V*c*x - 32*V*c)/(256*c**3*d)
+DH41 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: -L**4*V*(10*L*c + 4*L*d + V*c*x - 32*V*c)*(L*c**2 + L*c*d - 2*L*d**2 - 40*V*c**2 - 32*V*c*d)/(8192*c**4*d**2)
+DH42 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: L**4*V*(10*L*c + 4*L*d + V*c*x - 32*V*c)*(L*c**2 + 3*L*c*d + 2*L*d**2 - 40*V*c**2 - 32*V*c*d)/(8192*c**4*d**2)
+DH30 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: -L**3*V*(10*L*c + 4*L*d + V*c*x - 32*V*c)/(48*c**2)
+DDW30 T coefficient (A = T c V x, F = 0) vanishes at x0(L): True | factored: -L**4*V*(10*L*c + 4*L*d + V*c*x - 32*V*c)*(L*c**2 + L*c*d - 2*L*d**2 - 40*V*c**2 - 32*V*c*d)/(4096*c**4*d**2)
+(i) affine model P(16V - L) = LV - F, z = A = T = 0: every row zero for all L, P: True | E V, E z there: 0 0
+time 27.8

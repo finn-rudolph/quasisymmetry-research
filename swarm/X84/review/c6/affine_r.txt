@@ -1,0 +1,6 @@
+B root free symbols: ['L', 'V', 'c', 'd'] [83s]
+Sigma root free symbols: ['L', 'V', 'c', 'd'] [106s]
+x_B at r -> 0: 256/9
+x_Sigma - x_B =  0 + ( 17920/243 ) r + ( 1024*(5186*c + 99*d)/(6561*c) ) r^2 + ...
+lane (speed_roots.txt): first r coefficient 17920/243
+time 106.8

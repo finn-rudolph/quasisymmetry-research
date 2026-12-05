@@ -448,3 +448,123 @@ All runs: `SW_CORES=<cores> SW_MEM_GB=1 swarm/sw run X86 <script> <args>` from t
   - `k0_fast.py review P3|P4|P67` (30 s, 30 s, 203 s), `k0_p34_order3.py review P3` (unfinished, stopped).
   - `k0_p34.py` and `k0_p67.py` are slower first versions of `k0_fast.py`, stopped by the referee; their partial
     output is `k0_p67_slow_incomplete.txt`.
+
+## Addendum 2026-12-05: verdicts 11 and 12 (X84 REVIEW_3 Addendum 2, Next steps)
+
+Late referee (Opus, API credits), cores 12-15, 2 GB.
+- Two helpers did the computations, both on cores 14-15 at 1 GB: a fork of this referee for verdict 11, a sub-agent
+  for verdict 12. Scripts and transcripts are in `review/L/`: `RUN.sh` for verdict 11, `exc_RUN.sh` for verdict 12.
+- The referee read the transcripts and reran the decisive chains: `exc_lim.py P1 2 3`, `exc_elim.py` and `trans.py`.
+  All reproduced (times excepted; 220 s).
+- Engine: fork F's `review/F/own_fin.py`, unchanged (X84 referee rows `eng.py`, physical E = tD). The Q(r)
+  arithmetic is own (`qr.py`).
+- No lane chart code is used. The lane's formulas enter only as data to compare with, except the covectors, which are
+  re-derived below. The graph is unchanged.
+
+**Covectors** (`cov.py`, 7 s): the own static linear parts are computed symbolically in U, V, c, d. Rows: W30, W31,
+H30, H41, H42, DW30, DW31, DH30, DH41, DH42, with the D rows from the physical E. They equal `covectors.txt` exactly and
+are free of the profiles.
+
+**Verdict 11: the open second factor 4hr + h + r = 0, K_0 = 0. Accepted in outline -> ACCEPTED** (local argument).
+- **Angular equations** (`ang.py`, `ang_solve.py`; 13-56 s each):
+  - Setting: r symbolic, h = -r/(4r+1); o, eta, chi symbolic; W30, H30 solved for (n, z) with clock A.
+  - Positions are set to (2,3), (3,5) and (1,4). Each is a specialization of the position-coefficient equations, so
+    the 19 equations obtained are necessary conditions.
+  - The pivot determinant is proportional to r(r+1)(3r+1)(d(4r+1) - c)(7r^2+4r+1)/(4r+1)^3. Its position roots
+    12r + 1, 10r + 1, 16r + 3 differ between the samples, so each is covered by the other samples.
+  - Order 5 gives the same equations as order 4.
+  - A second profile set (b = 2/3, omG = 3/5, lGG = -4/7, the other profiles changed) gives identical equations, 21 of
+    21. So they depend on the profiles only through (o, eta, chi).
+- **The radial equation fixes o:**
+  - H2 = -r^2(4r+1)^2 [16(7r^2+4r+1)^2(13r^4+32r^3+24r^2+8r+1) o - N_o(r)].
+  - The own o(r) equals the lane's (`second_params.txt`).
+  - r is a complex scalar: as a polynomial in r, H2/r^2 has leading coefficient proportional to 10192 o - 39085 and
+    constant term proportional to 16 o + 325, which never vanish together.
+- **eta and chi:** with o = o(r), the 18 nonradial equations are affine in (eta, chi). Their unique solution is the
+  lane's eta(r), chi(r). The lane's parametrization annihilates every own equation identically in r (`ang_solve.txt`).
+- **Exceptional rates** (own list, `ang_poles.txt`). The gcd of the 2 x 2 (eta, chi) minors is proportional to
+  r^2(4r+1)^3(7r^2+4r+1)^6(39r^2+356r+89)(13r^4+...)^2.
+  - 13r^4 + ...: the o coefficient of H2 vanishes but its o-free part does not, so there is no solution. Singular on all
+    own equations, with guards and denominators inverted, gives [1].
+  - 39r^2 + 356r + 89: the (eta, chi) columns have rank 1 and the augmented matrix rank 2, so the system is
+    inconsistent. Singular gives [1], as `second_param_poles.txt`.
+  - The guards are handled elsewhere:
+    - r = -1 and r = -1/3, i.e. U = 0 and V = 0: verdict 8;
+    - 7r^2 + 4r + 1: verdict 10;
+    - r = 0, the origin: verdict 13;
+    - r^2 + 4r + 1, i.e. F_b = 0, so F_0 = 0: X84 REVIEW_3 verdict 6;
+    - 4r + 1: not on the curve;
+    - o = 4: excluded by hypothesis.
+- **Rank test over Q(r)** (`trans.py`, 201 s):
+  - Own top homogeneous rows, DH41 from the physical E, with the parametrization substituted.
+  - The angular constant terms vanish identically in r, at all three shifts and at both positions.
+  - At (2,3), after the guards are removed and the position-pivot factor kept, the determinants have degree 59
+    (P_H, P41, P42) and 61 (P_H, P41, P_DH41). Their gcd is 12r + 1, the (2,3) pivot root.
+  - Adding (P_H, P41, P42) at (3,5) brings the gcd to degree 0.
+  - This is `second_transverse_review.txt` exactly (59, 1, 0).
+  - The step to the top homogeneous field is verdict 14 (ACCEPTED).
+- No error in `finite.md` lines 44 and 58.
+
+**Verdict 12: the exceptional fibre 2r^2 + 11r - 3 = 0 of 3hr - h - r - 1 = 0, K_0 = 0. Accepted in outline -> ACCEPTED**
+(local argument).
+- **Own limit equations** (`exc_lim.py`, 169-337 s per run):
+  - Top homogeneous part, arithmetic in Q[x]/(p); every divisor is asserted invertible mod p.
+  - Chart: g = dg A with dg symbolic, Z = Z0(w) with w symbolic. Unknowns: N = n/A and the full rate r, with
+    h = (1+r+g)/(3r-1). W30/A and W31/A are solved for (N, r).
+  - The N pivot and the 2 x 2 Jacobian are nonzero constants of Q(x) at every sample, free of w, o, eta, chi and dg.
+  - The dg w coefficient of r_1 is 1: this is the lane's r = x + g w.
+  - The limit equations do not depend on dg.
+- **Structure.** Each position gives 8 equations: the A^2 coefficient of H30 and the A^3 coefficients of DH30, H41,
+  H42, DW30, DW31, DH41 and DH42.
+  - H30: quadratic in w with a nonzero leading coefficient in Q(x), linear in eta and o, free of chi. It is
+    Q(x)-proportional to the lane's.
+  - DH30: in the Q(x)-span of the lane's DH30 and H30 (a normalization difference).
+  - The six nonradial rows: cubic in w, linear in chi and o.
+  - o != 4 is the only guard; no 1/(4 - o) survives.
+- **Elimination** (`exc_elim.py`; Singular via `qslib.singular.run` in Q[chi, eta, o, w, x, zi] with p(x) and
+  zi(o - 4) - 1; 2 s):
+  - At each of (2,3), (3,5) and (1,4), and with all three together: dimension 0, vdim 8.
+  - Each lane basis polynomial reduces to 0 in the own ideal and conversely, so the two ideals are equal: q8, and x, o,
+    eta, chi over it (`first_exceptional_lex.txt`).
+  - The lane ideal is radical (radical vdim 8), so there are exactly 8 points.
+  - At (2,3), H30, DH30, H41 and DH41 alone already give the same ideal.
+  - The second profile set gives identical equations.
+- **Transversality.** Fork F's `own_exc.py` showed the 8 points fail every 3-row transverse test in Q[w]/(q8). With it,
+  the fibre is closed in the own engine.
+- **Regularity in (g, A)** of H30/A^2 and of the nonradial rows over A^3 (`finite.md` lines 70-72; this is what makes
+  the limit valid at every relative order of g and A):
+  - exact at first order for all rates: the (n, z, A) linear part of every row depends on those of W30 and W31,
+    identically (`exc_cov_P1.txt`, `exc_cov_P2.txt`);
+  - near the fibre: through total order 5 for H30 and 4 for the nonradial rows (dg degrees in `exc_lim_*.txt`);
+  - away from the fibre: at 8 sample rate pairs (`exc_ord_*.txt`).
+  - To all orders it is the lane's density argument from the ordinary-chart identities at 1, A, T, A^2. Those
+    identities are X84 REVIEW_3 verdict 6, V1 (ACCEPTED), and they are also re-derived exactly in all rates in X84
+    `review/c6/affine_exact.txt` (X84 REVIEW_3 addendum 3). The argument was read and holds.
+
+**Effect.**
+- Verdicts 11 and 12 are ACCEPTED.
+- X84 REVIEW_3 Addendum 2 made X84 V6 and V7 ACCEPTED, which makes verdicts 4 and 5 here ACCEPTED, inputs included.
+  So every verdict of this review and of `REVIEW.md` is now ACCEPTED (local arguments).
+- The intermediate affine pair at p = 1, h_F != 0 is excluded at every rate pair and every K_0: ACCEPTED. It rests only
+  on X78's reduction to the generic position prime (accepted in outline).
+- **For the merge**, the p = 1 item of X84 REVIEW_3 Relation 1 (as amended by Relation 1 here and by `REVIEW.md`
+  Relation 1) becomes:
+  - p = 1, 0 < m < 1: both positions are affine with 16UV = U + V - F_0 (ACCEPTED, X84 REVIEW_3 verdict 3).
+  - The configuration is excluded at every complex profile, every K_0 and every rate pair. ACCEPTED (local arguments):
+    - F_0 = 0, r != 1: X84 REVIEW_3 verdict 6, V1-V5;
+    - F_0 = 0, r = 1: X86 `REVIEW_1.md` verdicts 1-4 (verdict 4 with X84 REVIEW_3 V7, Addendum 2);
+    - F_0 != 0 (then m = 1/2, omega_F != 4), K_0 = 0: the ordinary chart by X86 `REVIEW_1.md` verdict 5 (with X84 V6,
+      X84 REVIEW_3 Addendum 2); the singular strata by verdicts 6-14 (11 and 12 by this addendum);
+    - F_0 != 0, K_0 != 0: X86 `REVIEW.md` Relation 1 (K_0 = 0 forced off nine rate points; the nine points excluded).
+  - It uses X78's reduction to the generic position prime (accepted in outline).
+- `REVIEW.md` Relation 1, last bullet: the inputs are now X78's reduction only.
+- `REVIEW.md` Relation 2, "What stays", the inputs accepted in outline become:
+  - X78's reduction;
+  - the surface exclusion's inputs (X84 `REVIEW.md` verdict 1);
+  - the ratios F/(VL) = 1/4, 1, -1/3 at 1 < p < 2 (X84 REVIEW_3 verdict 5, addenda 1 and 3).
+
+  dim S <= 3 (X75) stays the one CLAIM.
+
+**Reproduction.** From the repository root, `bash swarm/X86/review/L/RUN.sh` (7 runs, about 6 min) and
+`bash swarm/X86/review/L/exc_RUN.sh` (12 runs, about 12 min), all within 1 GB. The `.pkl` files are regenerable:
+`ang.py` and `ang_solve.py` write them.

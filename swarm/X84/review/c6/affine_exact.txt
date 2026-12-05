@@ -1,0 +1,10 @@
+affine2: C3, W11 pivots 8*c 32*d
+det terms 9 | rows at origin zero: True
+H30 det^3 R|graph: coefficient zero at 1: True  A: True  T: False  A^2: False | A T, T^2 nonzero: True True
+H41 det^3 R|graph: coefficient zero at 1: True  A: True  T: True  A^2: True | A T, T^2 nonzero: True True
+H42 det^3 R|graph: coefficient zero at 1: True  A: True  T: True  A^2: True | A T, T^2 nonzero: True True
+DW30 det^3 R|graph: coefficient zero at 1: True  A: True  T: True  A^2: True | A T, T^2 nonzero: True True
+DW31 det^3 R|graph: coefficient zero at 1: True  A: True  T: True  A^2: True | A T, T^2 nonzero: True True
+DH41 det^3 R|graph: coefficient zero at 1: True  A: True  T: True  A^2: True | A T, T^2 nonzero: True True
+DH42 det^3 R|graph: coefficient zero at 1: True  A: True  T: True  A^2: True | A T, T^2 nonzero: True True
+time 14.6

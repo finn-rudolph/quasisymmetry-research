@@ -1,0 +1,29 @@
+rows built {'W30': 442, 'W31': 435, 'H30': 194, 'H41': 962, 'H42': 967, 'DW30': 913, 'DW31': 918, 'DH41': 1854, 'DH42': 1834} 3.5s
+positions (2, 3) pivot det (W30, H30) = r*(r + 1)*(3*r + 1)*(12*r + 1)*(7*r**2 + 4*r + 1)/(1769472*(4*r + 1)**3) 8.2s
+  equations at (2, 3) done 8.2s
+positions (3, 5) pivot det (W30, H30) = r*(r + 1)*(3*r + 1)*(10*r + 1)*(7*r**2 + 4*r + 1)/(8294400*(4*r + 1)**3) 12.5s
+  equations at (3, 5) done 12.5s
+positions (1, 4) pivot det (W30, H30) = r*(r + 1)*(3*r + 1)*(16*r + 3)*(7*r**2 + 4*r + 1)/(393216*(4*r + 1)**3) 17.1s
+  equations at (1, 4) done 17.1s
+(2, 3, 'H2') symbols ['r', 'w'] terms 2
+(2, 3, 'H41') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(2, 3, 'H42') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(2, 3, 'DW30') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(2, 3, 'DW31') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(2, 3, 'DH41') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(2, 3, 'DH42') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(3, 5, 'H2') symbols ['r', 'w'] terms 2
+(3, 5, 'H41') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(3, 5, 'H42') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(3, 5, 'DW30') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(3, 5, 'DW31') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(3, 5, 'DH41') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(3, 5, 'DH42') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(1, 4, 'H2') symbols ['r', 'w'] terms 2
+(1, 4, 'H41') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(1, 4, 'H42') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(1, 4, 'DW30') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(1, 4, 'DW31') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(1, 4, 'DH41') symbols ['chi', 'eta', 'r', 'w'] terms 4
+(1, 4, 'DH42') symbols ['chi', 'eta', 'r', 'w'] terms 4
+complete 18.0s

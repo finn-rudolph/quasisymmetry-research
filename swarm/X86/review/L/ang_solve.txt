@@ -1,0 +1,19 @@
+1. order 5 equals order 4 at (2, 3): all 7 equations
+   P2 equals P1 up to a constant per equation: all 21 equations (ratios ['1'] )
+2. H2 at (2, 3) = -r**2*(4*r + 1)**2*(10192*o*r**8 + 36736*o*r**7 + 53728*o*r**6 + 44800*o*r**5 + 23776*o*r**4 + 8320*o*r**3 + 1888*o*r**2 + 256*o*r + 16*o - 39085*r**8 - 141848*r**7 - 227846*r**6 - 192064*r**5 - 728*r**4 + 65224*r**3 + 29702*r**2 + 5200*r + 325)
+2. H2 at (3, 5) = -r**2*(4*r + 1)**2*(10192*o*r**8 + 36736*o*r**7 + 53728*o*r**6 + 44800*o*r**5 + 23776*o*r**4 + 8320*o*r**3 + 1888*o*r**2 + 256*o*r + 16*o - 39085*r**8 - 141848*r**7 - 227846*r**6 - 192064*r**5 - 728*r**4 + 65224*r**3 + 29702*r**2 + 5200*r + 325)
+2. H2 at (1, 4) = -r**2*(4*r + 1)**2*(10192*o*r**8 + 36736*o*r**7 + 53728*o*r**6 + 44800*o*r**5 + 23776*o*r**4 + 8320*o*r**3 + 1888*o*r**2 + 256*o*r + 16*o - 39085*r**8 - 141848*r**7 - 227846*r**6 - 192064*r**5 - 728*r**4 + 65224*r**3 + 29702*r**2 + 5200*r + 325)
+   own o(r) = (39085*r**8 + 141848*r**7 + 227846*r**6 + 192064*r**5 + 728*r**4 - 65224*r**3 - 29702*r**2 - 5200*r - 325)/(16*(7*r**2 + 4*r + 1)**2*(13*r**4 + 32*r**3 + 24*r**2 + 8*r + 1))
+   equals lane o(r): True
+   H2/r^2 as a polynomial in r: degree 10 leading coefficient -16*(10192*o - 39085) constant term -16*o - 325 -> nonzero for every o (no common root): True
+   o-coefficient of H2: -16*r**2*(4*r + 1)**2*(7*r**2 + 4*r + 1)**2*(13*r**4 + 32*r**3 + 24*r**2 + 8*r + 1) | o-free part: -r**2*(4*r + 1)**2*(39085*r**8 + 141848*r**7 + 227846*r**6 + 192064*r**5 + 728*r**4 - 65224*r**3 - 29702*r**2 - 5200*r - 325)
+   at r = 0 the o-free part reduces to 0 -> H2 is void
+   at 4*r + 1 = 0 the o-free part reduces to 0 -> H2 is void
+   at 7*r**2 + 4*r + 1 = 0 the o-free part reduces to nonzero poly -> H2 has no solution
+   at 13*r**4 + 32*r**3 + 24*r**2 + 8*r + 1 = 0 the o-free part reduces to nonzero poly -> H2 has no solution
+3. denominators of the nonradial equations after o(r) (factor, position): [('13*r**4 + 32*r**3 + 24*r**2 + 8*r + 1', (1, 4)), ('13*r**4 + 32*r**3 + 24*r**2 + 8*r + 1', (2, 3)), ('13*r**4 + 32*r**3 + 24*r**2 + 8*r + 1', (3, 5)), ('4*r + 1', (1, 4)), ('4*r + 1', (2, 3)), ('4*r + 1', (3, 5)), ('7*r**2 + 4*r + 1', (1, 4)), ('7*r**2 + 4*r + 1', (2, 3)), ('7*r**2 + 4*r + 1', (3, 5)), ('r', (1, 4)), ('r', (2, 3)), ('r', (3, 5))]
+   own eta(r) equals lane: True | own chi(r) equals lane: True
+   every nonradial equation vanishes at the solution: True
+   gcd of all 2x2 (eta, chi) minors (rank drop): 49152*r**2*(4*r + 1)**3*(7*r**2 + 4*r + 1)**6*(39*r**2 + 356*r + 89)*(13*r**4 + 32*r**3 + 24*r**2 + 8*r + 1)**2
+   lane (o, eta, chi)(r) annihilates all own equations identically in r: True
+complete

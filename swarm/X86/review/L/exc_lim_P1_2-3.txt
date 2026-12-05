@@ -1,0 +1,25 @@
+profile P1 rows built 2.5 s
+position ('2', '3')
+  N-pivot of W30/A constant: True value 289/32768*x + (-497/98304)
+  Jacobian det constant: True value 115/8388608*x + 3565/50331648
+  r1 = {(0, 0, 0, 0, 0, 0): 879/115*x + 13347/115, (0, 0, 1, 0, 0, 0): (-23896/115)*x + 4872/115, (2, 0, 0, 0, 0, 0): 180240/23*x + 1019400/23, (1, 0, 0, 0, 0, 0): 20040/23*x + 102720/23, (1, 1, 0, 0, 0, 0): 1}
+  H30: A^2 coefficient terms 5, dg-degree 0, deg wf 2, deg eta 1, deg chi 0, deg w 1, deg iw 0; A^3 coefficient dg-degree 1
+  H30 A^4 dg-degree 2 (A-analytic needs <= 2)
+  H30 A^5 dg-degree 3 (A-analytic needs <= 3)
+  DH30: A^3 coefficient terms 7, dg-degree 0, deg wf 2, deg eta 1, deg chi 0, deg w 2, deg iw 0; A^4 coefficient dg-degree 1
+  H41: A^3 coefficient terms 7, dg-degree 0, deg wf 3, deg eta 0, deg chi 1, deg w 1, deg iw 0; A^4 coefficient dg-degree 1
+  H42: A^3 coefficient terms 7, dg-degree 0, deg wf 3, deg eta 0, deg chi 1, deg w 1, deg iw 0; A^4 coefficient dg-degree 1
+  DW30: A^3 coefficient terms 7, dg-degree 0, deg wf 3, deg eta 0, deg chi 1, deg w 1, deg iw 0; A^4 coefficient dg-degree 1
+  DW31: A^3 coefficient terms 7, dg-degree 0, deg wf 3, deg eta 0, deg chi 1, deg w 1, deg iw 0; A^4 coefficient dg-degree 1
+  DH41: A^3 coefficient terms 7, dg-degree 0, deg wf 3, deg eta 0, deg chi 1, deg w 1, deg iw 0; A^4 coefficient dg-degree 1
+  DH42: A^3 coefficient terms 7, dg-degree 0, deg wf 3, deg eta 0, deg chi 1, deg w 1, deg iw 0; A^4 coefficient dg-degree 1
+equations 8 time 168.5 s
+EQ H30@2,3 -4*eta - 4759*o/690 - 134125*wf^2*x/1472 - 4636375*wf^2/8832 - 24935*wf*x/2208 - 286855*wf/4416 - 95*x/276 + 57223/5520
+EQ DH30@2,3 24*eta - 4*o^2 + 185*o*wf*x + 2105*o*wf/2 + 10*o*x + 101323*o/690 + 4479775*wf^2*x/2944 + 154854925*wf^2/17664 - 429805*wf*x/736 - 14619095*wf/4416 - 26505*x/736 - 570539/1380
+EQ H41@2,3 chi*x/32 - 7*chi/24 + 2943*o*wf*x/11776 + 103877*o*wf/70656 - 14015*o*x/70656 - 12427*o/35328 + 2002468125*wf^3*x/753664 + 23070098125*wf^3/1507328 + 311014125*wf^2*x/753664 + 10749484375*wf^2/4521984 + 2930773*wf*x/188416 + 100574647*wf/1130496 + 1054345*x/1130496 + 2326471/1130496
+EQ H42@2,3 5*chi*x/32 + 17*chi/48 - 4251*o*wf*x/11776 - 144425*o*wf/70656 - 21863*o*x/353280 + 46807*o/88320 - 2788730625*wf^3*x/753664 - 32128320625*wf^3/1507328 - 460575825*wf^2*x/753664 - 15918580675*wf^2/4521984 - 5187181*wf*x/188416 - 180009775*wf/1130496 - 629483*x/5652480 - 24813377/5652480
+EQ DW30@2,3 chi*x/16 - 7*chi/12 + 2943*o*wf*x/5888 + 103877*o*wf/35328 - 14015*o*x/35328 - 12427*o/17664 + 2002468125*wf^3*x/376832 + 23070098125*wf^3/753664 + 311014125*wf^2*x/376832 + 10749484375*wf^2/2260992 + 2930773*wf*x/94208 + 100574647*wf/565248 + 1054345*x/565248 + 2326471/565248
+EQ DW31@2,3 5*chi*x/8 + 17*chi/12 - 4251*o*wf*x/2944 - 144425*o*wf/17664 - 21863*o*x/88320 + 46807*o/22080 - 2788730625*wf^3*x/188416 - 32128320625*wf^3/376832 - 460575825*wf^2*x/188416 - 15918580675*wf^2/1130496 - 5187181*wf*x/47104 - 180009775*wf/282624 - 629483*x/1413120 - 24813377/1413120
+EQ DH41@2,3 685*chi*x/18432 - 4025*chi/18432 + 620755*o*wf*x/3391488 + 7341695*o*wf/6782976 - 2224189*o*x/13565952 - 3185371*o/13565952 + 141496709375*wf^3*x/72351744 + 1630160959375*wf^3/144703488 + 69133002125*wf^2*x/217055232 + 796471040125*wf^2/434110464 + 756510305*wf*x/54263808 + 8657626645*wf/108527616 + 186657521*x/217055232 + 425826569/217055232
+EQ DH42@2,3 1733*chi*x/18432 + 2627*chi/18432 - 22781*o*wf*x/147456 - 5861039*o*wf/6782976 - 969989*o*x/13565952 + 3325585*o/13565952 - 113233889375*wf^3*x/72351744 - 1304539099375*wf^3/144703488 - 54590430125*wf^2*x/217055232 - 27344400875*wf^2/18874368 - 566185313*wf*x/54263808 - 6577157389*wf/108527616 + 40778881*x/217055232 - 365798015/217055232
+complete

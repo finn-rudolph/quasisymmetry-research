@@ -1,0 +1,19 @@
+top W30 n-entry nonzero: True (n,z) minor of W30, W31 nonzero: True
+top H30 linear part zero: False det with W30, W31 identically zero: True
+top DH30 linear part zero: False det with W30, W31 identically zero: True
+top H41 linear part zero: False det with W30, W31 identically zero: True
+top H42 linear part zero: False det with W30, W31 identically zero: True
+top DW30 linear part zero: False det with W30, W31 identically zero: True
+top DW31 linear part zero: False det with W30, W31 identically zero: True
+top DH41 linear part zero: False det with W30, W31 identically zero: True
+top DH42 linear part zero: False det with W30, W31 identically zero: True
+full W30 n-entry nonzero: True (n,z) minor of W30, W31 nonzero: True
+full H30 linear part zero: False det with W30, W31 identically zero: True
+full DH30 linear part zero: False det with W30, W31 identically zero: True
+full H41 linear part zero: False det with W30, W31 identically zero: True
+full H42 linear part zero: False det with W30, W31 identically zero: True
+full DW30 linear part zero: False det with W30, W31 identically zero: True
+full DW31 linear part zero: False det with W30, W31 identically zero: True
+full DH41 linear part zero: False det with W30, W31 identically zero: True
+full DH42 linear part zero: False det with W30, W31 identically zero: True
+complete

@@ -1,0 +1,9 @@
+proportional DH30@2,3 True
+proportional DH41@2,3 True
+proportional DH42@2,3 True
+proportional DW30@2,3 True
+proportional DW31@2,3 True
+proportional H30@2,3 True
+proportional H41@2,3 True
+proportional H42@2,3 True
+complete

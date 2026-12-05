@@ -1,0 +1,19 @@
+C3 j0 2 min exp -2 pure-face min exp -2 terms below: 0
+W11 j0 3 min exp -1 pure-face min exp -1 terms below: 0
+W30 j0 5 min exp -2 pure-face min exp -2 terms below: 0
+W31 j0 5 min exp -2 pure-face min exp -2 terms below: 0
+H30 j0 4 min exp -3 pure-face min exp -2 terms below: 2
+    (0, 3, 0, (), (('omF', 1), ('omG', 1)), -4/3)
+    (0, 3, 0, (), (('lFG', 1),), -8/3)
+H31 j0 4 min exp -2 pure-face min exp -2 terms below: 0
+H32 j0 3 min exp -2 pure-face min exp -2 terms below: 0
+H33 j0 4 min exp -2 pure-face min exp -2 terms below: 0
+H40 j0 6 min exp -4 pure-face min exp -3 terms below: 4
+    (0, 4, 0, (), (('omF', 1), ('omG', 2)), -2/3)
+    (0, 4, 0, (), (('omF', 1), ('lGG', 1)), -2)
+    (0, 4, 0, (), (('omG', 1), ('lFG', 1)), -4/3)
+    (0, 4, 0, (), (('mFGG', 1),), -2)
+H41 j0 6 min exp -3 pure-face min exp -3 terms below: 0
+H42 j0 6 min exp -3 pure-face min exp -3 terms below: 0
+H43 j0 6 min exp -3 pure-face min exp -3 terms below: 0
+H44 j0 6 min exp -3 pure-face min exp -3 terms below: 0

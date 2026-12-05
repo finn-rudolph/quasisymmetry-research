@@ -1,0 +1,6 @@
+lane rows and numbers of position coefficients {'H30': 1, 'DH30': 1, 'H41': 2, 'H42': 2, 'DW30': 2, 'DW31': 2, 'DH41': 3, 'DH42': 3}
+H30 own K-proportional to lane's [True]
+DH30 own K-proportional to lane's [False]
+own DH30 in K-span of lane DH30 and H30: True
+own H30 wf^2 coefficient mod p: -134125*x/1472 - 4636375/8832
+complete

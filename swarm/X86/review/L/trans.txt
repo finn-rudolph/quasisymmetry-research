@@ -1,0 +1,17 @@
+row W30 top degree -3 profile symbols ['mGGG']
+row W31 top degree -3 profile symbols []
+row H30 top degree -2 profile symbols ['lFF', 'w']
+row H41 top degree -4 profile symbols ['lFF', 'w']
+row H42 top degree -4 profile symbols ['lFF', 'mGGG', 'w']
+row DH41 top degree -5 profile symbols ['lFF', 'w']
+positions (2, 3) top-field pivot det = r*(r + 1)*(3*r + 1)*(12*r + 1)*(7*r**2 + 4*r + 1)/(1769472*(4*r + 1)**3) 33s
+  angular constant terms vanish at all shifts (identically in r) 102s
+   (2, 3) ('PH', 'P41', 'P42') det nonzero: True | numerator degree 58 | after pivot factor and guard removal: degree 59
+   (2, 3) ('PH', 'P41', 'PDH41') det nonzero: True | numerator degree 60 | after pivot factor and guard removal: degree 61
+positions (3, 5) top-field pivot det = r*(r + 1)*(3*r + 1)*(10*r + 1)*(7*r**2 + 4*r + 1)/(8294400*(4*r + 1)**3) 131s
+  angular constant terms vanish at all shifts (identically in r) 201s
+   (3, 5) ('PH', 'P41', 'P42') det nonzero: True | numerator degree 58 | after pivot factor and guard removal: degree 59
+   (3, 5) ('PH', 'P41', 'PDH41') det nonzero: True | numerator degree 60 | after pivot factor and guard removal: degree 61
+gcd at (2,3) of both triples: 4778066642187619033344*(12*r + 1) degree 1
+gcd with (3,5) (PH, P41, P42): degree 0
+complete 201s
