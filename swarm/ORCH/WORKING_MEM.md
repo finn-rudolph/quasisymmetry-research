@@ -62,9 +62,9 @@ request, S4 by hand, X72's write-up, P6's map.
   ACCEPTED (bound 23 generic only; no proof needs all primes). The stop was overstated: it fired at h_F = 0, which (N)
   does not need. Route A taken (the user): P3 rescoped to h_F != 0 (a graph note at the merge, REVIEW Relation 2).
   Graph texts: REVIEW "Relation to the graph".
-- **X84 RUNNING, second continuation** (5 Dec 03:16-05:04, the time left of its 4 h; the second session resumed):
-  REVIEW_2 found the conic stop premature (closes at q^6); forced-tie affine pair ACCEPTED. Order: region I uniformly,
-  the tie lines and omega_F = 4, the intermediate affine pair; restated stop rule. Then a third referee.
+- **X84 ENDED 05:02 at its time limit (4 h used):** both p > 1 nodes excluded; frontier at h_F != 0 from 3 to 1
+  (intermediate affine pair at p = 1). Third referee (Opus, cores 0-7, 3 GB) running since 05:0x, also asked what is
+  left for (T) at h_F != 0 and whether a further lane is worthwhile.
 - **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
   structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
   6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do
