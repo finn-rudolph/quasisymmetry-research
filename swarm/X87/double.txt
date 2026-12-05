@@ -2,6 +2,9 @@ level 3 direct row sizes {'Q2': 22}
 level 4 direct row sizes {'C32': 103, 'Q3': 179}
 level 5 direct row sizes {'C42': 659, 'C43': 355, 'Q4': 950}
 level 6 direct row sizes {'C52': 3125, 'C53': 2045, 'C54': 2018, 'Q5': 4028}
+All degree-six row germs at k=0 have powers >= -20 and at k=infinity powers <= 6
+Norm test at either sheet: zero-place powers -20 through 32 ; pole-place powers -46 through 6
+All lower Laurent coefficients reduce to precisely the three certified point equations.
 C52_k4 90 terms, exact polynomial match; certified value [0.0040233205596589627492361 +/- 7.70e-26]
 C53_k3w 89 terms, exact polynomial match; certified value [-0.00778663448787503661779178 +/- 8.44e-27]
 C54_k4 87 terms, exact polynomial match; certified value [8.509375280072112197767e-5 +/- 6.39e-27]

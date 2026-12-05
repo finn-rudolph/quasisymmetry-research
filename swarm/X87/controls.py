@@ -27,6 +27,19 @@ def collect(r,p):
     return {key:r.ctx.from_dict(terms) for key,terms in blocks.items()}
 
 
+def place_bounds(r,rows):
+    """Finite local windows at either sheet of either end, from the norm to Q(k)."""
+    support = set()
+    for name in ("C52","C53","C54","Q5"):
+        support.update(collect(r,rows[name]))
+    low = min(k-w for k,w in support)
+    high = max(k+w for k,w in support)
+    print("All degree-six row germs at k=0 have powers >=",low,
+          "and at k=infinity powers <=",high)
+    print("Norm test at either sheet: zero-place powers",low,"through",2*high-low,
+          "; pole-place powers",2*low-high,"through",high)
+
+
 def build(r,levels=5,constants=None):
     field = Geometry(r,Sources(r,constants))
     field.first()
@@ -65,6 +78,7 @@ def localized(expr,rc,inv):
 def g0():
     r = ellipse(1)
     _,rows = build(r)
+    place_bounds(r,rows)
     model = json.loads((RUNS/"fifth_model.json").read_text())
     rc = fmpq_mpoly_ctx.get(model["names"])
     g = dict(zip(rc.names(),rc.gens()))
@@ -114,6 +128,20 @@ def g0():
             raise AssertionError(key)
     assert seen == {"F4","D4"} and len(lower) == 3
     print(f"All {n_all} raw Laurent coefficients compared after the lower substitution: {len(comp)} nonzero, identical in Q[A,+/- inverses of A and nu,I2,upper].")
+    # The downstream reduction is X31's. Check its saved generators and multiply the lift over Q again.
+    from qslib.singular import emit,run
+    sat,A,x,rho=sp.symbols("sat A x r")
+    script=(RUNS.parent/"fifth_certificate.sing").read_text()
+    ring,ideal=script.split("ideal I=",1)
+    generators=ideal.split(";",1)[0]
+    stored=json.loads((RUNS/"fifth_complete.json").read_text())["conditions"]
+    expect=list(map(sp.sympify,stored))+[sat*A*x*rho*(A**2-1)-1]
+    actual=[sp.sympify(s.replace("^","**")) for s in generators.split(",")]
+    assert len(actual)==len(expect)==7 and all(sp.expand(v-w)==0 for v,w in zip(actual,expect))
+    lift=ring+"ideal I="+generators+";\nmatrix T=lift(I,ideal(1));\nmatrix Z=matrix(I)*T;\n"
+    cert=run(lift+emit("product","Z[1,1]"),timeout=300)
+    assert cert.ok and cert.values=={"product":"1"},cert.reason
+    print("X31's seven saturation generators match; exact rational Bezout product = 1.")
     print("G0_FULL_ROW_MATCH")
 
 
@@ -130,9 +158,39 @@ def evaluate(expr,variables,values):
     return val(num)/val(den)
 
 
+def double_lower(r,rows,p3,p4):
+    """All earlier coefficients on the three-equation physical-point chart."""
+    rc=fmpq_mpoly_ctx.get(["Ai","omi","A","J","om"])
+    g=dict(zip(rc.names(),rc.gens()))
+    A,J,om,n=sp.symbols("A J om nu")
+    def loc(expr):
+        return localized(expr,rc,{"A":"Ai","om":"omi"})
+    def red(p):
+        for v,w in [("A","Ai"),("om","omi")]:
+            p=divmod(p,g[v]*g[w]-1)[1]
+        return p
+    env=dict(g,I2=g["J"]+g["om"]*g["A"])
+    for group in ("Q2","Q3"):
+        for nm,p in p3[group].items():
+            env[nm]=loc(sp.sympify(p).subs(n,2*om))
+    env.update({nm:loc(p) for nm,p in p4["solutions"].items()})
+    sub=[env.get(nm,rc.constant(0)) for nm in r.names]
+    expect={("Q3",0,0):red(loc(om*sp.sympify(p4["H"]))),
+            ("Q4",-2,0):red(loc(p4["residuals"][0])),("Q4",0,0):red(loc(p4["residuals"][1]))}
+    present={}
+    for name in ("Q2","C32","Q3","C42","C43","Q4"):
+        for (power,w),co in collect(r,rows[name]).items():
+            val=red(co.compose(*sub,ctx=rc))
+            if val:
+                present[name,power,w]=val
+    assert present==expect,sorted(set(present)^set(expect))
+    print("All lower Laurent coefficients reduce to precisely the three certified point equations.")
+
+
 def doubled():
     r = ellipse(2)
     _,rows = build(r)
+    place_bounds(r,rows)
     chosen = {"C52_k4":("C52",(4,0)), "C53_k3w":("C53",(3,1)),
               "C54_k4":("C54",(4,0)), "Q5_k4":("Q5",(4,0))}
     expected = json.loads((RUNS/"pressure_fifth_exact_coefficients.json").read_text())
@@ -145,6 +203,7 @@ def doubled():
     vals = dict(A=A,om=om,omi=1/om,I2=J+om*A,c21=arb(0),c03=arb(0))
     p3 = json.loads((RUNS/"pressure_frequency_solutions.json").read_text())
     p4 = json.loads((RUNS/"pressure_frequency_double.json").read_text())
+    double_lower(r,rows,p3,p4)
     symbols = sp.symbols("A J om nu")
     for group in ["Q2","Q3"]:
         for nm,expr in p3[group].items():

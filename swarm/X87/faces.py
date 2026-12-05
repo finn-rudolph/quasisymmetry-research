@@ -20,7 +20,12 @@ def support(chart,order):
     return {nm:{tuple(map(int,key.split())):value for key,value in groups.items()} for nm,groups in data.items()}
 
 
-def face(rows,name,side,weights,zero=()):
+@cache
+def parse_coefficient(value):
+    return sp.sympify(value.replace("^","**"),locals={s.name:s for s in abc})
+
+
+def face(rows,name,side,weights,zero=(),sub=None):
     points = {w:val for w,val in rows[name].items() if not any(w[j+1] for j in zero)}
     if not points:
         return (),sp.S.Zero
@@ -28,8 +33,9 @@ def face(rows,name,side,weights,zero=()):
         return w[0]+sum(n*t for n,t in zip(w[1:],weights))
     value = (min if side=="zero" else max)(map(weight,points))
     top = [w for w in points if weight(w)==value]
-    expr = sum(sp.sympify(points[w].replace("^","**"),locals={s.name:s for s in abc})
-               *sp.prod(t**n for t,n in zip(amplitudes,w[1:])) for w in top)
+    sub = sub or {}
+    expr = sum(parse_coefficient(points[w]).xreplace(sub)
+               *sp.prod(sub.get(t,t)**n for t,n in zip(amplitudes,w[1:])) for w in top)
     return tuple(sorted(top)),sp.factor(expr.subs(ni,1/nu))
 
 

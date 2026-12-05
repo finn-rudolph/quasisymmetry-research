@@ -24,6 +24,7 @@ def derive():
     k,ki,n,ni,J,s,G,G1,G2,R,Ri = (g[t] for t in ("k","ki","nu","ni","J","s","F0","F1","F2","R0","Ri"))
     r.k,r.ki,r.nu,r.ni = k,ki,n,ni
     r.rules = [k*ki-1,n*ni-1,R*Ri-1,J**2+1]
+    r.last_jets.append(f"R{DORDER}")
     q = G*Ri
     x = s+J*ki**2
     ell = (R+q)/2-x
@@ -45,6 +46,11 @@ def derive():
     rows = field.level(3)
     rows["Xi"] = r.red(rows["Q3"]+2*x*r.D(rows["C32"]))
     rows["W"] = r.red(rows["Xi"]-2*n*s*R*rows["C32"])
+    rows["Wp"] = r.red(rows["W"]-2*n*s*q*rows["C32"])
+    assert rows["C32"].derivative(r.idx["R3"]) == r.red(J*Ri*n**5*G)
+    multiplier = r.red(-J*R*ni**5*rows["Xi"].derivative(r.idx["R3"]))
+    rows["H"] = r.red(G*rows["Xi"]-multiplier*rows["C32"])
+    assert rows["H"].derivative(r.idx["R3"]) == 0
     print("Q2 separant",lead,"terms after solving",len(r.derivatives["F1"]),flush=True)
     for name,p in rows.items():
         print(name,len(p),"terms, highest R jet",max(j for j in range(DORDER+1) if p.degrees()[r.idx[f"R{j}"]]>0),flush=True)
@@ -113,4 +119,5 @@ def reduced_face(nm,side,weights,exps,amps,absent=(),cut=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--cut",action="store_true")
-    store_rows(parser.parse_args().cut)
+    opts=parser.parse_args()
+    store_rows(opts.cut)

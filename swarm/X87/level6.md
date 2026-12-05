@@ -54,7 +54,7 @@ Here is the kernel calculation.
 \[
  (a,b,c,d,e,f,i)=e(\lambda^4,-2\lambda^3/3,\lambda^2,-2\lambda/5,1,-\lambda^6,0).
 \]
-No division by \(\lambda\) occurs. The fixed case follows directly from the pointwise minor.
+No division by \(\lambda\) occurs. On a fixed orbit the offsets are constant, so the pointwise minor also gives a level-six completion for every such lower orbit.
 
 ## Rational recovery
 

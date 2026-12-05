@@ -2,8 +2,11 @@ level 3 direct row sizes {'Q2': 11}
 level 4 direct row sizes {'C32': 60, 'Q3': 87}
 level 5 direct row sizes {'C42': 431, 'C43': 216, 'Q4': 651}
 level 6 direct row sizes {'C52': 2439, 'C53': 1487, 'C54': 1429, 'Q5': 3220}
+All degree-six row germs at k=0 have powers >= -16 and at k=infinity powers <= 8
+Norm test at either sheet: zero-place powers -16 through 32 ; pole-place powers -40 through 8
 surviving lower row ('C43', 1, 1) = 1/(60*A**2*nu) * D4
 surviving lower row ('Q4', -4, 0) = 2*I2**2*nu/(5*A) * F4
 surviving lower row ('Q4', -2, 0) = (2*A*I2**2*nu - 5*nu)/(10*A) * F4
 All 82 raw Laurent coefficients compared after the lower substitution: 27 nonzero, identical in Q[A,+/- inverses of A and nu,I2,upper].
+X31's seven saturation generators match; exact rational Bezout product = 1.
 G0_FULL_ROW_MATCH

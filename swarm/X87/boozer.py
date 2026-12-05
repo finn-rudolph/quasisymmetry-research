@@ -31,6 +31,7 @@ class AxisRing:
         self.q = self.u**2 + self.v**2
         self.rules = []
         self.derivatives = {"F": self.g["Fp"]}
+        self.last_jets = ["Fp"]
 
     def red(self, p):
         for rule in self.rules:
@@ -41,7 +42,8 @@ class AxisRing:
         if not p:
             return self.zero
         degrees = p.degrees()
-        assert degrees[self.idx["Fp"]] <= 0, "free jet differentiated twice"
+        for name in self.last_jets:
+            assert degrees[self.idx[name]] <= 0, f"derivative beyond available jet {name}"
         return self.red(sum((p.derivative(self.idx[s]) * val for s, val in self.derivatives.items()
                              if degrees[self.idx[s]] > 0), self.zero))
 
@@ -92,6 +94,7 @@ class AxisRing:
 
     def check_geometry(self, I2):
         assert self.red(self.k * self.ki - 1) == self.red(self.nu * self.ni - 1) == 0
+        assert self.D(self.nu) == 0, "nu must be constant on the orbit"
         for rule in self.rules:
             assert self.D(rule) == 0, "derivation does not descend to the quotient"
         ric = self.D(self.sigma) + self.nu * (1 + self.sigma**2 + self.ki**4)
@@ -107,7 +110,10 @@ class Sources:
     def __init__(self, r, constants=None):
         c = {nm: r.g[nm] for nm in PROFILES}
         if constants:
+            if not set(constants) <= set(c):
+                raise ValueError("unknown profile coefficient")
             c.update({nm: r.ctx.constant(v) if isinstance(v, (int, fmpq)) else v for nm, v in constants.items()})
+            assert all(r.D(c[nm]) == 0 for nm in constants), "profile coefficient varies along orbit"
         self.constants = c
         r.check_geometry(c["I2"])
         q, z = r.q, r.zero
@@ -278,6 +284,7 @@ def general_variation():
     r = AxisRing(["L","ni","k","nu","x","x1","h1","x2","h2"])
     L,ni,k,n,x,x1,h1,x2,h2 = (r.g[s] for s in ("L","ni","k","nu","x","x1","h1","x2","h2"))
     r.rules = [L*k-1,ni*n-1]
+    r.last_jets += ["x2","h2"]
     r.derivatives.update(k=-n*k**3*h1/2,L=n*k*h1/2,x=n*x1,x1=n*x2,h1=n*h2)
     r.k,r.ki,r.nu,r.ni,r.sigma = k,L,n,ni,-x
     r.tau = r.red(r.g["I2"]+n*k**2*(x1-1-x*x-L**4)/2)
