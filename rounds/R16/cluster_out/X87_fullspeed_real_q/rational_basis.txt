@@ -1,0 +1,1 @@
+FAILED (timeout after 6600 s (killed)); script sha256 5c93f5e33c40eae8; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 6600.5 s; peak 9.67 GB

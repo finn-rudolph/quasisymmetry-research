@@ -1,0 +1,20 @@
+cluster_out.py copy of job 31804001 (request X87/fullspeed_complex), 12-05 18:11 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31804001|X87-fullspeed_c65521|mit_preemptable|COMPLETED|0:0|00:04:14|10:00:00|2026-12-05T15:54:55|2026-12-05T15:59:09|0|node1321|16|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X87/fullspeed_complex/slurm-%j.out
+31804001.batch|batch||COMPLETED|0:0|00:04:14||2026-12-05T15:54:55|2026-12-05T15:59:09||node1321|16||10412012K||
+31804001.extern|extern||COMPLETED|0:0|00:04:47||2026-12-05T15:54:55|2026-12-05T15:59:42||node1321|16||||
+
+== Slurm log slurm-31804001.out (588 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X87/fullspeed_complex/slurm-31804001.out
+host node1321 job 31804001 restart 0 start 2026-12-05T15:55:02-05:00 checkout a6065afc: PYTHONPATH="$PWD" python -u swarm/X87/pole_job.py ../out/X87/fullspeed_complex/65521 --mode complex --prime 65521 --threads 16 --seconds 7200
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+running full_jets
+running full_elim
+running full_scalar
+running write_6
+running solve_6_44
+UNIT (g2, 1 elements); input sha256 b38c45891baa1139; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 84.2 s; peak 9.70 GB
+unit True basis length 1
+rc=0 end 2026-12-05T15:58:54-05:00
+

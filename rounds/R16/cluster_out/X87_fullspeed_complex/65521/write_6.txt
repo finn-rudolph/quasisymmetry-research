@@ -1,0 +1,14 @@
+C42_h5 356 degree 13
+C42_h6 3216 degree 21
+C43_h6 3215 degree 21
+C52_h6 3267 degree 21
+C53_h5 198 degree 12
+C53_h6 3266 degree 21
+Q3_h5 320 degree 13
+Q3_h6 1575 degree 19
+Q4_h4 36 degree 7
+Q4_h5 117 degree 11
+Q4_h6 3243 degree 21
+Q5_h5 10 degree 3
+Q5_h6 3267 degree 21
+input ('zg0', 'c', 'b', 'd', 'v', 'R', 'U', 'A') 14 b38c45891baa1139004ec3bcbfe9664a64b481e28c10f8035e63eb609db9e679

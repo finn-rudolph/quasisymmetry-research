@@ -1,0 +1,2 @@
+UNIT (g2, 1 elements); input sha256 b38c45891baa1139; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 84.2 s; peak 9.70 GB
+unit True basis length 1
