@@ -45,23 +45,18 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
   string; logs the commit at every start), `msolve_job.sbatch`, and the generic `qslib/cluster/gen_solve.sh`
   (generator, then msolve on each target with timeout, lint and answer parsing). Never edit a driver that queued or
   running jobs use: add a mode or copy it.
-- A job that runs many single-threaded workers (`xargs -P`) pins one worker per CPU: `. swarm/ORCH/cluster/pin.sh`,
-  then `xargs -P <n> --process-slot-var=PIN_SLOT -L 1 swarm/ORCH/cluster/pin_run.sh <command>`. Unpinned workers pile
-  onto a few CPUs on nodes with memoryless NUMA nodes (node2016: 17 of 32 CPUs busy). A `PIN WARNING` in the log
-  names such a node: add it to the exclude list.
+- Check every request against `rules/LANE.md`, Cluster (the command, msolve's flags, resumability) before
+  submitting; ask the lane to fix what is missing.
+- A census runs under `qslib/cluster/run_slices.sh` (pinned workers, resumable). Unpinned workers pile onto a few
+  CPUs on nodes with memoryless NUMA nodes (node2016: 17 of 32 CPUs busy). A `PIN WARNING` in a job log names such
+  a node: add it to the exclude list. Other jobs with many single-threaded workers pin them with
+  `swarm/ORCH/cluster/pin.sh` (usage at its top).
 - msolve:
   - The master build (commit 0ae16f24) for every run; the tooling uses a binary only after it has passed the master
     suite, per CPU type. It cannot see scale: a decisive mod-p step gets a second prime.
-  - Expected answer `[1]` at a prime in (2^15, 2^16): `-l 44`. Where a non-unit answer is read: exact `-l 2`.
-  - Exact Gröbner runs: `-g 2 -m 2000`.
-  - Two or more symbolic parameters, or expected above 32 GB: weight the guards, g = 4 by default; before a run of
-    128 GB or more, compare g = 1, 4, 16 on a line with `python -m qslib.calibrate` and send the winner.
-    Never weight solve mode; read a weighted run's bases, leading ideals and vdim as the weighted ideal's
-    (`qslib/README.md`, "Weighted inputs").
-  - For `-e` runs set `--elim-drl` explicitly. Record the binary's path (master's `msolve -V` prints 0.11.0).
-  - Over about 12 h: the checkpointing driver `swarm/M84/cluster/msolve_ckpt.sbatch`, images every 2-4 h, room for
-    two images. Delete `<tag>.ckpt/` after the run, also after a cancel.
-  - Lint every input.
+  - Record the binary's path (master's `msolve -V` prints 0.11.0).
+  - Checkpointing runs (`swarm/M84/cluster/msolve_ckpt.sbatch`): images every 2-4 h, room for two images. Delete
+    `<tag>.ckpt/` after the run, also after a cancel.
 - When an answer gates a lane or a statement, submit both primes at once.
 - Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
 

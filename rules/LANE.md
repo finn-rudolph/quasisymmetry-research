@@ -42,10 +42,22 @@ computation that has no structural proof in sight. Requests of tens or hundreds 
 fitting one into the workstation. Limits per job: 32 cores, 380 GB (nodes up to 1.5 TB), 48 h.
 
 1. Write the request as a section of `swarm/<ID>/cluster/README.md`: the exact command from the repository root,
-   resources, the expected answer and what each answer means. In every msolve command name the linear algebra:
-   `-l 44` where the expected answer is `[1]`, exact `-l 2` where a non-unit answer is read. A run with two or more
-   symbolic parameters, or expected above 32 GB, weights its guards (g = 4 by default; `python -m qslib.calibrate`
-   compares weights on a line).
+   resources, the expected answer and what each answer means, and the files to return (outputs go under
+   `../out/<ID>/<request>/`).
+   - Run the exact command on the workstation at a small size first.
+   - The job runs in the conda env `qs` (python-flint, sympy, numpy, Singular), not the workstation's `.venv`.
+   - Many single-threaded tasks (a census): `qslib/cluster/run_slices.sh` (resumable, pinned workers, atomic
+     results; usage at its top). Keep each task to minutes or a few hours: jobs are preempted and restart, and last
+     at most 48 h. Any other job longer than a few hours writes partial results it can resume from.
+   - msolve: in every command name the linear algebra: `-l 44` where the expected answer is `[1]` (at a prime in
+     (2^15, 2^16)), exact `-l 2` where a non-unit answer is read. Exact Gröbner runs: `-g 2 -m 2000`. `-e` runs:
+     `--elim-drl`. Lint every input. A run with two or more symbolic parameters, or expected above 32 GB, weights
+     its guards (g = 4 by default; before a run of 128 GB or more compare g = 1, 4, 16 on a line with
+     `python -m qslib.calibrate`); never weight solve mode, and read a weighted run's bases, leading ideals and vdim
+     as the weighted ideal's (`qslib/README.md`, "Weighted inputs"). Over about 12 h: the checkpointing driver
+     `swarm/M84/cluster/msolve_ckpt.sbatch`.
+   - When an answer decides something, request two primes at once.
+   - At most 256 jobs at a time and 1 TB of scratch: split large censuses into waves; write no large outputs.
 2. Register it: `swarm/sw ask <ID> <request> "<what and why>"`. `swarm/sw jobs <ID>` shows its job IDs and outcome.
 3. If your next step depends on the answer, pause: write `RESUME HERE` in `NOTES.md` (what each answer changes, what
    to do next), sync, and return "PAUSED: waiting for <requests>". Work that does not depend on the answer may go on

@@ -1,0 +1,36 @@
+cluster_out.py copy of job 31708730 (request ORCH/rs_test), 12-04 22:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31708730|ORCH-rstest|mit_preemptable|COMPLETED|0:0|00:00:51|00:10:00|2026-12-04T22:53:06|2026-12-04T22:53:57|0|node2000|32|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/pin_test/rs_%j.out
+31708730.batch|batch||COMPLETED|0:0|00:00:51||2026-12-04T22:53:06|2026-12-04T22:53:57||node2000|32||310360K||
+31708730.extern|extern||COMPLETED|0:0|00:00:51||2026-12-04T22:53:06|2026-12-04T22:53:57||node2000|32||||
+
+== Slurm log rs_31708730.out (1996 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/pin_test/rs_31708730.out
+host node2000 job 31708730 restart 0 start 2026-12-04T22:53:10-05:00 checkout 7e6a1a44: bash qslib/cluster/run_slices_test.sh ../out/ORCH/pin_test/rs_out 32 15
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+pin: layout node2000: 32 CPUs, 32 cores, numa_balancing 1
+pin: layout node2000: NUMA node 0: 7 of our CPUs, memory 62 GB
+pin: layout node2000: NUMA node 1: 4 of our CPUs, memory 63 GB
+pin: layout node2000: NUMA node 2: 8 of our CPUs, memory 63 GB
+pin: layout node2000: NUMA node 3: 6 of our CPUs, memory 63 GB
+pin: layout node2000: NUMA node 4: 7 of our CPUs, memory 63 GB
+pin: workers pinned, slot order 5 6 8 9 10 11 14 22 23 30 31 38 39 40 41 42 43 45 46 52 53 57 58 60 62 68 69 70 73 74 75 77
+run_slices: 64 tasks, 0 done before, 32 workers, out ../out/ORCH/pin_test/rs_out, start 2026-12-04T22:53:10-05:00
+run_slices: 63 of 64 tasks done, end 2026-12-04T22:53:41-05:00
+run_slices: 1 missing (logs ../out/ORCH/pin_test/rs_out/<id>.log; rerun the same command to retry only these): t3
+run_slices_test: run 1 exit 3
+pin: layout node2000: 32 CPUs, 32 cores, numa_balancing 1
+pin: layout node2000: NUMA node 0: 7 of our CPUs, memory 62 GB
+pin: layout node2000: NUMA node 1: 4 of our CPUs, memory 63 GB
+pin: layout node2000: NUMA node 2: 8 of our CPUs, memory 63 GB
+pin: layout node2000: NUMA node 3: 6 of our CPUs, memory 63 GB
+pin: layout node2000: NUMA node 4: 7 of our CPUs, memory 63 GB
+pin: workers pinned, slot order 5 6 8 9 10 11 14 22 23 30 31 38 39 40 41 42 43 45 46 52 53 57 58 60 62 68 69 70 73 74 75 77
+run_slices: 64 tasks, 63 done before, 32 workers, out ../out/ORCH/pin_test/rs_out, start 2026-12-04T22:53:41-05:00
+run_slices: 63 of 64 tasks done, end 2026-12-04T22:53:56-05:00
+run_slices: 1 missing (logs ../out/ORCH/pin_test/rs_out/<id>.log; rerun the same command to retry only these): t3
+run_slices_test: run 2 exit 3
+run_slices_test: 63 results, each on one CPU: True, CPU seconds min 14.87 mean 14.91
+rc=0 end 2026-12-04T22:53:56-05:00
+

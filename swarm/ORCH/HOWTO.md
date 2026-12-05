@@ -116,7 +116,8 @@ Details and limits: `rules/CLUSTER.md`.
    M135's code (M120's, M122's or M124's `lucert_auto.py`/`maccert.py`; M123's `affcert.py`, `auto_cert.sh`,
    `chain_cert.sh`) starts its command with `export OMP_WAIT_POLICY=ACTIVE;` (5-50x faster: M135); if the same command
    also runs msolve, put the setting on the lifting step only (msolve inherits a caller's policy).
-   Jobs that run many single-threaded workers (censuses under `xargs -P`): pin one worker per CPU with
+   A census runs under `qslib/cluster/run_slices.sh` (pinned, resumable; self-test `run_slices_test.sh`, passed 4 Dec
+   on 32 workers). Other jobs that run many single-threaded workers under `xargs -P`: pin one worker per CPU with
    `swarm/ORCH/cluster/pin.sh` (`. swarm/ORCH/cluster/pin.sh`, then `xargs -P <n> --process-slot-var=PIN_SLOT -L 1
    swarm/ORCH/cluster/pin_run.sh <command>`): unpinned workers pile onto few CPUs on nodes with memoryless NUMA
    nodes (M141/C17b on node2016: 17 of 32 CPUs busy). Every `shell_job.sbatch` log names such nodes (`PIN WARNING`).
