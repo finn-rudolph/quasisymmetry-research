@@ -58,7 +58,10 @@ request, S4 by hand, X72's write-up, P6's map.
   graph: [29f45d4d] bullets, text in the addendum),
   X78 verdict-5 read DONE: 5(a), 5(b) ACCEPTED; log-regular branch at h_F != 0 reduced to the varying-centre
   square-root wall (graph: [29f45d4d] clause (c) to ACCEPTED, text in the addendum). P3 = X83 RUNNING since 4 Dec 22:25 (Astra xhigh,
-  cores 0-7, 3 GB, 4 h; brief by a second writer after an API error), X76 a(p)
+  cores 0-7, 3 GB, 4 h; brief by a second writer after an API error),
+  X83 URGENT 22:39: the degree-23 ramification bound holds over the generic position DVR only; at non-generic
+  primes ord(t) and position denominators are unbounded (the brief overstated it; [29f45d4d] (b) is scoped to generic
+  primes, X78's tie sweep unaffected). Non-generic primes need a uniform-in-e argument. No graph fact wrong, X76 a(p)
   check DONE (e9c16f4: ACCEPTED, verdict 12; graph texts for [190c9e49], [cd3e43ce], [6628b8e7] in the addendum); after them: P3 (T) by the uniform programme is the candidate (needs the C7/C8 grade).
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
   31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
