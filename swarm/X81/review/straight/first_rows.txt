@@ -1,0 +1,4 @@
+chart u variables ['g', 'l', 'ratio', 'v0', 's1']
+  j 1 row 4 ypow 0 : -l^2 + l*ratio*v0 - 1/2*l*ratio - v0 - 1/2
+chart w variables ['g', 'l', 'ratio', 'v0', 's1']
+  j 1 row 4 ypow 0 : -l^2*ratio + l*v0 - 1/2*l - ratio*v0 - 1/2*ratio

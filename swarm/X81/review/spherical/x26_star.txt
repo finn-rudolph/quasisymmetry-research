@@ -1,0 +1,17 @@
+R^1 row 2: C1(z)*h0(z) + Derivative(B0(z), z)/2
+R^2 row 0: 3*A1(z)*h0(z) + B1(z) - C1(z)*Q0(z)
+R^2 row 1: A1(z) + B1(z)*h0(z) - Q0(z)*Derivative(B0(z), z)/2
+R^2 row 3: 4*A1(z) + Derivative(C1(z), z)
+R^3 row 2: C1(z)*h1(z) + 2*C2(z)*h0(z) - Q0(z)*Derivative(C1(z), z) + h0(z)*Derivative(A1(z), z)/2 + Derivative(B1(z), z)/2
+R^4 row 0: 3*A1(z)*h1(z) + 5*A2(z)*h0(z) + 2*B2(z) - C1(z)*Q1(z) - 2*C2(z)*Q0(z) - Q0(z)*Derivative(A1(z), z)/2
+R^4 row 1: A2(z) + B1(z)*h1(z) + 2*B2(z)*h0(z) - Q0(z)*Derivative(B1(z), z)/2 - Q1(z)*Derivative(B0(z), z)/2
+R^4 row 3: 6*A2(z) + Derivative(C2(z), z)
+R^5 row 2: C1(z)*h2(z) + 2*C2(z)*h1(z) + 3*C3(z)*h0(z) - Q0(z)*Derivative(C2(z), z) - Q1(z)*Derivative(C1(z), z) + h0(z)*Derivative(A2(z), z)/2 + h1(z)*Derivative(A1(z), z)/2 + Derivative(B2(z), z)/2
+seconds 0.4
+L = -8*Q0(z)*h0(z)/(3*h0(z)**2 - 1)
+obstruction general (h_i, Q_i): 379 ops; seconds 6.8
+denominator: 3*(z - 1)*(z + 1)*(2*z - 1)**3*(2*z + 1)**3
+number of coefficient conditions 9
+own basis over Q: [120*E + 7*b**2, E*b, E**2, 2*E + 4*a + b, E + 2*j]
+with j invertible: [1]
+seconds 27.5

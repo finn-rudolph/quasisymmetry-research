@@ -1,0 +1,4 @@
+ell 1 char 0 all parameters symbolic; first ratio -1/84 second remainder ratio -1/28
+ell 3/2 char 0 all parameters symbolic; first ratio -1/126 second remainder ratio -1/42
+ell 2/3 char 0 all parameters symbolic; first ratio -1/56 second remainder ratio -3/56
+PASS

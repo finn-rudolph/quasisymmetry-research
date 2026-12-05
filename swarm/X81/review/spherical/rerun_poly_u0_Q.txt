@@ -1,0 +1,15 @@
+CHART d0 u zero
+low 1 4 0 -3*g*ell^3 + 2*g*ell^2 + g*ell + 4*ell + 48*E - 4
+low 2 3 1 16*g^2*ell^4 - 4*g^2*ell^3 - 4*g^2*ell^2 - 8*g^2*ell + 24*g*ell^2*E - 26*g*ell^2 + 48*g*ell*E - 20*g*ell - 72*g*E + 12*g + 192*E
+low 2 4 0 24*g^2*ell^5 - 16*g^2*ell^4 - 4*g^2*ell^3 - 4*g^2*ell^2 - 69*g*ell^3 - 456*g*ell^2*E + 32*g*ell^2 + 48*g*ell*E + 15*g*ell + 24*g*E + 4*ell + 336*E - 4
+vars ['g', 'ell', 'E', 't'] rows 21 sizes [6, 11, 13, 17, 23, 23, 21, 38, 32, 39, 33, 39, 38, 50, 62, 59, 62, 62, 60, 62, 58]
+{'guard': '0'}
+PASS
+CHART delta0 u zero
+low 1 4 0 -3*g*ell^3 + 2*g*ell^2 + g*ell + 4*ell + 48*E + 2*D - 4
+low 2 3 1 16*g^2*ell^4 - 4*g^2*ell^3 - 4*g^2*ell^2 - 8*g^2*ell + 24*g*ell^2*E + 2*g*ell^2*D - 26*g*ell^2 + 48*g*ell*E + 15*g*ell*D - 20*g*ell - 72*g*E - 3*g*D + 12*g + 192*E
+low 2 4 0 24*g^2*ell^5 - 16*g^2*ell^4 - 4*g^2*ell^3 - 4*g^2*ell^2 - 69*g*ell^3 - 456*g*ell^2*E - g*ell^2*D + 32*g*ell^2 + 48*g*ell*E - 9*g*ell*D + 15*g*ell + 24*g*E + 4*ell + 336*E + 6*D - 4
+vars ['g', 'ell', 'E', 'D', 't'] rows 22 sizes [7, 14, 16, 26, 34, 34, 30, 64, 60, 65, 60, 65, 58, 97, 114, 124, 111, 114, 124, 111, 96, 3]
+{'guard': '0'}
+PASS
+FAILED []

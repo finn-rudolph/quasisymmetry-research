@@ -1,0 +1,13 @@
+equations through R^3: 12
+   (2*h0(z) + I)*a1(z)/2
+   I*a1(z)*h0(z)/2 + a1(z) + I*b1(z)
+   c1(z)*h0(z)/2 + I*c1(z)/2 + h0(z)*Derivative(A(z), z)/2 + I*Derivative(A(z), z)/2
+   2*a1(z) + I*b1(z)
+   -Q0(z)*c1(z)/2 - Q0(z)*Derivative(A(z), z)/2 + 2*a2(z)*h0(z) + I*a2(z)/2 + b2(z)/2
+   -I*Q0(z)*c1(z)/2 - I*Q0(z)*Derivative(A(z), z)/2 + I*a2(z)*h0(z)/2 + a2(z) + b2(z)*h0(z)/2 + I*b2(z)
+   c2(z)*h0(z) + I*c2(z)/2 + h0(z)*Derivative(a1(z), z)/2 + Derivative(b1(z), z)/2
+   3*a2(z) + I*b2(z) + Derivative(c1(z), z)
+   -Q0(z)*c2(z) - Q0(z)*Derivative(a1(z), z)/2 + a1(z)*h1(z) + 3*a3(z)*h0(z) + I*a3(z)/2 + b3(z)
+   -I*Q0(z)*c2(z)/2 - Q0(z)*Derivative(b1(z), z)/2 + I*a1(z)*h1(z)/2 + I*a3(z)*h0(z)/2 + a3(z) + b3(z)*h0(z) + I*b3(z)
+   -Q0(z)*Derivative(c1(z), z) + c1(z)*h1(z)/2 + 3*c3(z)*h0(z)/2 + I*c3(z)/2 + h0(z)*Derivative(a2(z), z)/2 + h1(z)*Derivative(A(z), z)/2 + Derivative(b2(z), z)/2
+   4*a3(z) + I*b3(z) + Derivative(c2(z), z)

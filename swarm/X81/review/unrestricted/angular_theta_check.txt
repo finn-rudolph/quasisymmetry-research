@@ -1,0 +1,2 @@
+I R curl(T/(IR),U/(IR)) - [L_psi u - 2 theta R^2 P' + n.grad theta] = 0
+PASS

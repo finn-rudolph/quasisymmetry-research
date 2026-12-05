@@ -1,0 +1,7 @@
+cost (26, 187)
+names ['ell', 'g', 'x', 'v'] unit-map 1,0,0,0/-1,1,0,0/0,0,0,1/0,0,-1,0
+degrees [8, 15, 12, 21, 18, 17, 26, 26, 23, 21] guard 8
+evenexp_diag_None_8_40031__4.in sha256 0644b1dd63110761755fb488b2f9374a4bc7a1fb9e67a8e4661e1357a4183996
+UNIT (g1, 1 elements); input sha256 0644b1dd63110761; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 17.7 s; peak 0.19 GB
+UNIT modulo 40031
+PASS

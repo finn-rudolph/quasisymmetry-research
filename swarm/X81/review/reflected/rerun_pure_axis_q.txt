@@ -1,0 +1,8 @@
+pivot v0 at 4 imag 2 denominator 4 numerator size 7
+pivot s1 at 5 imag 2 denominator 28/173*ell numerator size 16
+pivot v1 at 5 real 3 denominator -28/649*ell numerator size 24
+pivot s2 at 6 real 3 denominator 56/38671*ell^2 numerator size 39
+pivot v2 at 7 real 3 denominator -2352/12507937*ell^3*g numerator size 63
+vars ['ell', 'g'] rows [(6, 'imag', 4, 32, 13), (6, 'imag', 2, 30, 13), (7, 'imag', 4, 50, 16), (7, 'imag', 2, 47, 16), (7, 'real', 5, 71, 19)]
+{'remainder': '0'}
+PASS

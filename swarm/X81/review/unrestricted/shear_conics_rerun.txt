@@ -1,0 +1,6 @@
+flux degree 9 residuals [(3, 924, 20, -1)] seconds 0.73
+flux degree 10 residuals [(3, 1691, 23, -1)] seconds 1.81
+ell*g times X^2 coefficient 176*b1 + 2552*ell^2*g - 6665*ell*g - 192*ell - 1861*g - 430
+b1 coefficient 176
+support F [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0)] G [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (2, 0)]
+PASS

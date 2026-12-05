@@ -1,0 +1,19 @@
+flux degree 9 residuals [(3, 924, 20, -1)] seconds 0.73
+flux degree 10 residuals [(3, 1691, 23, -1)] seconds 1.81
+flux degree 11 residuals [(3, 2980, 26, -1), (4, 2814, 26, -2)] seconds 4.31
+flux degree 12 residuals [(3, 5027, 29, -1), (4, 4743, 29, -2)] seconds 9.86
+flux degree 13 residuals [(3, 8151, 32, -1), (4, 7837, 32, -2), (5, 7361, 32, -3)] seconds 22.15
+11 3 highest degree 2 support size 30 degrees (0, 1, 1, 1, 0, 0, 6, 2)
+leading (1, [(743424*v0*ell^3*g - 471361792*v0*ell^2*g + 209893376*v0*ell*g + 30852096*v0*ell - 4677376*v0*g + 2106368*v0 - 743424*b2*ell^2 + 11275264*b2*ell + 371712*b2 + 743424*s1*ell^2 + 4088832*s1*ell - 371712*s1 + 127264896*ell^6*g^2 - 2333689952*ell^5*g^2 - 18450432*ell^5*g + 9647252314*ell^4*g^2 + 247394880*ell^4*g + 663552*ell^4 - 10747952175*ell^3*g^2 + 294052216*ell^3*g - 8206848*ell^3 - 9108813163*ell^2*g^2 - 2155204732*ell^2*g - 43680216*ell^2 - 1658246209*ell*g^2 - 754059904*ell*g - 33254156*ell - 24098271*g^2 - 9725836*g - 1737964, 1)])
+11 4 highest degree 2 support size 23 degrees (0, 1, 1, 1, 0, 0, 5, 2)
+leading (1, [(867328*v0*ell^2*g + 20010496*v0*ell*g + 91131392*v0*g - 12638208*v0 - 867328*b2*ell - 1486848*b2 + 867328*s1*ell + 1486848*s1 + 148475712*ell^5*g^2 - 1312143536*ell^4*g^2 - 21525504*ell^4*g - 698608307*ell^3*g^2 - 107904160*ell^3*g + 774144*ell^3 + 1793070678*ell^2*g^2 + 78463388*ell^2*g + 16609536*ell^2 + 205532525*ell*g^2 + 565994924*ell*g + 24054228*ell - 95051708*g^2 + 23910080*g + 8471792, 1)])
+12 3 highest degree 3 support size 1 degrees (0, 0, 0, 0, 0, 0, 0, 0)
+leading (1, [])
+12 4 highest degree 2 support size 51 degrees (0, 1, 1, 1, 0, 0, 7, 3)
+13 3 highest degree 3 support size 5 degrees (0, 0, 0, 0, 0, 0, 2, 1)
+leading (-1, [(4411*ell^2*g + 191508*ell*g + 1781*ell + 7011*g - 11867, 1)])
+13 4 highest degree 3 support size 5 degrees (0, 0, 0, 0, 0, 0, 2, 1)
+leading (-1, [(4479*ell^2*g - 17216*ell*g - 996*ell + 1169*g - 68, 1)])
+13 5 highest degree 3 support size 3 degrees (0, 0, 0, 0, 0, 0, 1, 1)
+leading (1, [(289*ell*g + 1169*g - 68, 1)])
+PASS everywhere: higher obstruction degree 12 3 bounds the line by 3

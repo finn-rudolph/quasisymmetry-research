@@ -1,0 +1,7 @@
+cost (12, 100)
+names ['g', 'x', 'v', 'v1'] unit-map 1,0,0,0/0,0,1,0/0,-1,0,0
+degrees [6, 5, 8, 7, 10, 9, 9, 12, 12, 11, 11] guard 4
+evenexp_diag_1over3_8_40009__4.in sha256 ad4b5258195a8b154525696a4d249226a5c77b0f3b07047ca9d5aec509ed6657
+UNIT (g1, 1 elements); input sha256 ad4b5258195a8b15; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+UNIT modulo 40009
+PASS

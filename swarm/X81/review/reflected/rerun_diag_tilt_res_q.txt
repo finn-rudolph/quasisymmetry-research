@@ -1,0 +1,11 @@
+pivot v0 at 4 imag 2 denominator 8/5 numerator size 14
+pivot v1 at 5 real 3 denominator -32/75*g numerator size 99
+remaining ['ell', 't', 'g'] [(9, 5, 5), (9, 5, 5), (12, 6, 6), (12, 6, 6), (14, 7, 7), (13, 7, 7)]
+Traceback (most recent call last):
+  File "swarm/X81/diagonal_exact.py", line 123, in <module>
+    if not solve(a.branch,a.prime,a.ell,a.count):raise SystemExit(3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/X81/diagonal_exact.py", line 101, in solve
+    H=clean(necessary_res(fs[i],fs[j],len(dst)-1),us,p)
+            ^^^^^^^^^^^^^
+NameError: name 'necessary_res' is not defined

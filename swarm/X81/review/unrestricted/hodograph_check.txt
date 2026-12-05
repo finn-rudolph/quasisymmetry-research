@@ -1,0 +1,6 @@
+K' object: Derivative(K(psi(R, z)), psi(R, z))
+Jacobi identity residual mod GS (divergence built in, toroidal used once): 0
+(1) I R [d_z(T/(IR)) - d_R(U/(IR))] = Delta_* m + [(I I')' + R^2 P''] m  mod divergence, GS, toroidal: OK
+(2) meridional strain along (r,-q) = r [S a_x + S_x a/2 - q h_x]: True
+    divergence = r (a_x + a/R + h_t): True
+PASS

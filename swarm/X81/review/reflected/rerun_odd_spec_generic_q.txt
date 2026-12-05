@@ -1,0 +1,24 @@
+m 3 terms/degree []
+m 4 terms/degree [(8, 5), (70, 13)]
+m 5 terms/degree [(37, 11), (39, 11), (227, 19)]
+m 6 terms/degree [(137, 17), (139, 17), (633, 26), (111, 15), (439, 23)]
+pivot (4, 'even', 1) coefficient (2, [(x, 1)])
+pivot (4, 'even', 0) coefficient (-4, [(g, 1), (4*g*x + x - 1, 1), (x, 3)])
+5 even 3 degrees (4, 3, 3, 1)
+s coefficient (-4, [(g, 1), (x, 3)])
+5 even 1 degrees (5, 4, 4, 1)
+s coefficient (4, [(g, 1), (4*ell*g*x - 16*g*x + x - 1, 1), (x, 3)])
+5 even 0 degrees (8, 6, 6, 1)
+s coefficient (-8, [(g, 1), (12*ell^4*g^3*x^3 + 214*ell^3*g^3*x^3 + 21*ell^3*g^2*x^3 - 21*ell^3*g^2*x^2 - 364*ell^2*g^3*x^3 + 276*ell^2*g^2*x^3 - 267*ell^2*g^2*x^2 - 28*ell^2*g*x^3 + 56*ell^2*g*x^2 - 28*ell^2*g*x + 394*ell*g^3*x^3 - 789*ell*g^2*x^3 + 767*ell*g^2*x^2 + 38*ell*g*x^3 - 96*ell*g*x^2 + 58*ell*g*x - 21*ell*x^3 + 63*ell*x^2 - 63*ell*x + 21*ell - 160*g^3*x^3 + 496*g^2*x^3 - 491*g^2*x^2 - 36*g*x^3 + 262*g*x^2 - 226*g*x + 10*x^3 - 15*x^2 + 5, 1), (x, 3)])
+6 even 3 degrees (7, 5, 5, 1)
+s coefficient (-4, [(g, 1), (12*ell^3*g^2*x^2 - 280*ell^2*g^2*x^2 - 21*ell^2*g*x^2 + 21*ell^2*g*x + 460*ell*g^2*x^2 - 158*ell*g*x^2 + 162*ell*g*x + 5*ell*x^2 - 10*ell*x + 5*ell - 432*g^2*x^2 + 355*g*x^2 - 435*g*x - 38*x^2 + 61*x - 23, 1), (x, 3)])
+6 even 1 degrees (7, 5, 5, 1)
+s coefficient (4, [(g, 1), (32*ell^3*g^2*x^2 + 180*ell^2*g^2*x^2 + 109*ell^2*g*x^2 - 109*ell^2*g*x + 1848*ell*g^2*x^2 - 218*ell*g*x^2 + 290*ell*g*x - 153*ell*x^2 + 306*ell*x - 153*ell - 300*g^2*x^2 - 303*g*x^2 + 235*g*x + 8*x^2 + 57*x - 65, 1), (x, 3)])
+6 even 0 degrees (11, 9, 9, 2)
+6 gs 3 degrees (7, 5, 5, 1)
+s coefficient (-4, [(g, 1), (4*ell^3*g^2*x + 60*ell^2*g^2*x - 4*ell^2*g*x + 4*ell^2*g - 232*ell*g^2*x + 100*ell*g*x - 98*ell*g + 320*g^2*x - 106*g*x + 100*g + x - 1, 1), (x, 4)])
+6 gs 2 degrees (10, 8, 8, 2)
+X degrees universal/special 4 4
+X degrees universal/special 6 6
+generic unit with all exponents
+PASS

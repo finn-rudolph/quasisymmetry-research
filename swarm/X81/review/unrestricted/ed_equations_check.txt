@@ -1,0 +1,9 @@
+phi combination: (A + lam Bv)/R = d^2 N            OK
+divergence: A_x + Z_y + (A + lam Bv)/R               OK
+R, z rows: Bv_x - Bv/R + lam A/R = dT, Bv_y + lam Zphys/R = dU   OK
+A_x, A_y, Z_y equations = -lam*(R row), -lam*(z row), divergence      OK
+d_y(A_x eq) - d_x(A_y eq) + rho/R (A_y eq) = +g L * twist            OK
+L=0: phi combination: A + alpha R = R d^2 N  (so A = R(u + g N), u = -alpha)   OK
+L=0: divergence - phi combination = Z_y + A_x + g N              OK
+L=0: curl of grad(Bv/R) = (d/R) * twist(L=0) with M = beta/d       OK
+PASS

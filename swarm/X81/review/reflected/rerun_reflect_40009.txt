@@ -1,0 +1,5 @@
+degrees [6, 9, 12, 11, 13, 15, 14, 16, 18, 16, 17] pressure guard terms 13
+reflect_8_40009__4.in sha256 c40d728a72212b827113ebc19c9a41769ff9f71fb302ff2c52fc0202cf82ce8d
+UNIT (g1, 1 elements); input sha256 c40d728a72212b82; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 9.0 s; peak 0.29 GB
+UNIT modulo 40009
+PASS

@@ -1,0 +1,20 @@
+== strain_check.py
+six cylindrical compatibility rows vanish identically for an arbitrary displacement
+unit-shear design (a,d)=(1,2), all compatibility rows vanish through j=6
+PASS
+0.85 s 65292 KB
+== straight_sectors.py u+ 5 --basis
+j 5 nonzero 26 largest support 185
+{'guard': '0', 'basis': '1'}
+PASS
+3.95 s 36532 KB
+== straight_sectors.py u0 5 --basis
+j 5 nonzero 14 largest support 5
+{'guard': '0', 'basis': '1'}
+PASS
+0.54 s 36760 KB
+== straight_sectors.py w+ 5 --basis
+j 5 nonzero 25 largest support 27
+{'guard': '0', 'basis': 'l,400000*g^4+17280*g^3*s-390320*g^3-65040*g^2*s+1600*g*s^2+14742*g^2+870*g*s-6417*g+18*s+387'}
+PASS
+0.58 s 36448 KB

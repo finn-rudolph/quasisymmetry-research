@@ -1,0 +1,13 @@
+pivot s1 slot 4 real 2 den (-108, [(g, 1)])
+pivot v1 slot 6 imag 3 den (11664, [(10*g + 9, 1), (g, 2)])
+pivot s2 slot 6 real 4 den (-559872, [(10*g + 9, 1), (g, 3)])
+pivot v2 slot 7 real 4 den (161243136, [(10*g + 9, 1), (g, 4)])
+remaining ['g', 'v0'] [(5, 2), (6, 2), (9, 3), (10, 3), (10, 3), (11, 4)]
+Traceback (most recent call last):
+  File "swarm/X81/diagonal_exact.py", line 123, in <module>
+    if not solve(a.branch,a.prime,a.ell,a.count):raise SystemExit(3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/X81/diagonal_exact.py", line 101, in solve
+    H=clean(necessary_res(fs[i],fs[j],len(dst)-1),us,p)
+            ^^^^^^^^^^^^^
+NameError: name 'necessary_res' is not defined

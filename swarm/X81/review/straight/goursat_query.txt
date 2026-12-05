@@ -1,0 +1,58 @@
+== args 1 1,1 0,-3
+input {"R0": "1", "f": ["0", "0", "1/2", "7/8", "19/64", "-85/1536", "-337/92160", "-371/122880", "16891/5898240", "-136009/73400320", "5768429/4404019200", "-153139933/158544691200", "555985691/761014517760", "-1911807329/3382286745600"], "g": [], "I": ["1", "1"], "P": ["0", "-3"]}
+{"L": 9, "hessian": ["1", "0", "1"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["1", "0", "1"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["1", "0", "1"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+5.56 s 78952 KB
+== args 2 1,0 0,-1,5
+input {"R0": "2", "f": ["0", "0", "1", "5/8", "-307/128", "-17923/6144", "1096117/737280", "5226689/1179648", "294929261/188743680", "-46338449723/18119393280", "-79030502239/28991029248", "-32084648497/231928233984", "1339544012161/962072674304", "36681985749416201/41145924134633472"], "g": [], "I": ["1", "0"], "P": ["0", "-1", "5"]}
+{"L": 9, "hessian": ["2", "0", "2"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["2", "0", "2"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["2", "0", "2"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+5.82 s 79432 KB
+== args 3/2 -1,2,1 0,-2,3,-7
+usage: goursat_query.py [-h] [--stages STAGES [STAGES ...]] R0 I P
+goursat_query.py: error: the following arguments are required: P
+Command exited with non-zero status 2
+0.49 s 64128 KB
+== args 1 2,-1,3 0,-1,1/3,2
+input {"R0": "1", "f": ["0", "0", "3/4", "7/16", "-75/128", "-3475/9216", "134731/552960", "277087/6635520", "-40756819/106168320", "-6776091671/35672555520", "80557601689/237817036800", "1752321388127/5136847994880", "-76609972092887/616421759385600", "-5247150250658531/23247906353971200"], "g": [], "I": ["2", "-1", "3"], "P": ["0", "-1", "1/3", "2"]}
+{"L": 9, "hessian": ["3/2", "0", "3/2"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["3/2", "0", "3/2"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["3/2", "0", "3/2"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+13.74 s 85396 KB
+== args 5/3 1,1/2,-2 0,-4,-1,1,3
+input {"R0": "5/3", "f": ["0", "0", "191/72", "991/480", "2025199/1036800", "35005843/20736000", "7729358371/67184640000", "-301350078107/149299200000", "-29526576637191197/1934917632000000", "-3278036548444749829/90296156160000000", "-5603888061460063719857/97519848652800000000", "-145017337411244611480579/1950396973056000000000", "-189462728379570139488321779/2527714477080576000000000", "-2794692187663624030646959897/61788576106414080000000000"], "g": [], "I": ["1", "1/2", "-2"], "P": ["0", "-4", "-1", "1", "3"]}
+{"L": 9, "hessian": ["191/36", "0", "191/36"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["191/36", "0", "191/36"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["191/36", "0", "191/36"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+32.36 s 167284 KB
+== args 1/2 1,0,0 0,-7/3
+input {"R0": "1/2", "f": ["0", "0", "7/48", "35/96", "91/384", "-7/1536", "91/15360", "-49/6144", "2723/245760", "-10381/655360", "18277/786432", "-54901/1572864", "336833/6291456", "-2105831/25165824"], "g": [], "I": ["1", "0", "0"], "P": ["0", "-7/3"]}
+{"L": 9, "hessian": ["7/24", "0", "7/24"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["7/24", "0", "7/24"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["7/24", "0", "7/24"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+5.27 s 78688 KB
+== args 1 1,3 0,-5,0,0,11
+input {"R0": "1", "f": ["0", "0", "1/2", "11/8", "19/64", "-307/512", "-229/2048", "983/8192", "-40541/655360", "-53601869/73400320", "-3537636961/1468006400", "-23731236507/5872025600", "-137223723433/46976204800", "107113914527/161061273600"], "g": [], "I": ["1", "3"], "P": ["0", "-5", "0", "0", "11"]}
+{"L": 9, "hessian": ["1", "0", "1"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["1", "0", "1"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["1", "0", "1"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+24.32 s 166000 KB
+== args 7/4 -2,1,1/5 0,-1/2,9,-4
+usage: goursat_query.py [-h] [--stages STAGES [STAGES ...]] R0 I P
+goursat_query.py: error: the following arguments are required: P
+Command exited with non-zero status 2
+0.49 s 63880 KB
+== args 3/2 -1,2,1 0,-2,3,-7
+input {"R0": "3/2", "f": ["0", "0", "13/8", "49/48", "-1069/768", "-14155/6912", "1108129/414720", "76058411/9953280", "1167933461/477757440", "-178135797239/20065812480", "-3979953511673/601974374400", "212639666939573/14447384985600", "8791509098180329/346737239654400", "-33504715333830611/15256438544793600"], "g": [], "I": ["-1", "2", "1"], "P": ["0", "-2", "3", "-7"]}
+{"L": 9, "hessian": ["13/4", "0", "13/4"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["13/4", "0", "13/4"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["13/4", "0", "13/4"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+13.79 s 85656 KB
+== args 7/4 -2,1,1/5 0,-1/2,9,-4
+input {"R0": "7/4", "f": ["0", "0", "113/128", "309/896", "-12110981/4014080", "-71637947/21073920", "1172461132727/283233484800", "36655238253979/3965268787200", "-6800990841019783/5921468055552000", "-3187200840549147493/207251381944320000", "-2555440487348566588037/435227902083072000000", "3255160037290592698139231/146236575099912192000000", "20645509176272219278094384197/982709784671409930240000000", "-1988960080770223767133552243159/75668653419698564628480000000"], "g": [], "I": ["-2", "1", "1/5"], "P": ["0", "-1/2", "9", "-4"]}
+{"L": 9, "hessian": ["113/64", "0", "113/64"], "meridional_rank": 110, "full_J_nullity": 60, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 10, "hessian": ["113/64", "0", "113/64"], "meridional_rank": 139, "full_J_nullity": 65, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+{"L": 11, "hessian": ["113/64", "0", "113/64"], "meridional_rank": 171, "full_J_nullity": 70, "strain_image_dimension": 0, "verdict": "regular somewhere"}
+14.24 s 87288 KB

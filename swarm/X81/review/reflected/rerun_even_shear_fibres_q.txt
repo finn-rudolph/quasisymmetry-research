@@ -1,0 +1,12 @@
+pivot v denominator (-12, [(x, 1), (g, 1)])
+pivot s denominator (84, [(g, 1), (ell, 1), (x, 2)])
+shape e,g,x [(8, 5, 3), (8, 5, 3), (10, 6, 4), (10, 6, 4), (12, 7, 5)]
+inner 0 1 (36, 17)
+inner 0 2 (45, 21)
+outer 811 gcd 811
+inner 0 3 (47, 22)
+outer 843 gcd 42
+inner 0 4 (59, 25)
+shape factor degrees [(1, 42)]
+g-fibre full at factor degree 1 p 40009 ell 1
+PASS unit all shear exponents

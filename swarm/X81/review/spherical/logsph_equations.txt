@@ -1,0 +1,9 @@
+weight 2 row 0: own/lane = k0*r**3
+weight 2 row 1: own/lane = k0*r**4*(1 - c**2)
+weight 2 row 2: own/lane = r**4*(1 - c**2)
+weight 2 row 3: own/lane = r**2
+weight -3 row 0: own/lane = r**(-2)
+weight -3 row 1: own/lane = (1 - c**2)/r
+weight -3 row 2: own/lane = (1 - c**2)/r
+weight -3 row 3: own/lane = r**(-3)
+PASS: own Lie-derivative rows are nonzero multiples of the lane rows (both seeds)

@@ -1,0 +1,9 @@
+(1) family residuals (strain r,t,phi; div): [0, 0, 0, 0]
+(1b) ansatz equations solved for (k', F', C'): [{Cp: 2*(3*k(r)**2 - 1)*F(r)*k(r)/(r*(k(r) - 1)*(k(r) + 1)), Fp: (13*k(r)**2 + 1)*F(r)/(r*(k(r)**2 + 1)), kp: (k(r) - 1)*(k(r) + 1)*(11*k(r)**2 - 1)*k(r)/(r*(k(r)**2 + 1))}]
+(2) Delta_* s - s'' = 0
+    |grad s|^2 - s'^2 = 0
+(3) regularised family residuals: [0, 0, 0, 0]
+(3b) P2 mode at k = 1 residuals: [0, 0, 0, 0]
+    G'(1) = 10  G'(1/sqrt 11) = -5/3
+    L_v g of the P2 mode nonzero: True
+seconds 2.0

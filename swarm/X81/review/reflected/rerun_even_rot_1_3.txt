@@ -1,0 +1,17 @@
+vars ['g', 'v', 'v1'] pivots ['g', 'v'] rows [(5, 0, (3, 2, 0)), (6, 0, (4, 3, 1)), (7, 2, (5, 3, 1)), (8, 4, (6, 5, 2)), (8, 2, (6, 5, 2)), (9, 4, (7, 6, 2)), (9, 2, (7, 6, 2)), (10, 6, (8, 7, 2)), (10, 4, (8, 7, 2)), (10, 2, (8, 7, 2))]
+res 0 1 degrees (3, 2)
+res 0 2 degrees (3, 2)
+res 0 3 degrees (6, 4)
+res 0 4 degrees (6, 4)
+res 0 5 degrees (6, 4)
+res 0 6 degrees (6, 4)
+res 0 7 degrees (6, 4)
+res 0 8 degrees (6, 4)
+res 0 9 degrees (6, 4)
+res 1 2 degrees (6, 4)
+outer 14 gcd 14
+outer 14 gcd 14
+outer 28 gcd 14
+res 1 3 degrees (8, 7)
+outer 21 gcd 0
+PASS unit

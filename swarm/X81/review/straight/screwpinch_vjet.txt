@@ -1,0 +1,24 @@
+screw pinch c=2 n 5 dimV 28 dimV-(n+9) 14 dimW3 14
+screw pinch c=2 n 6 dimV 28 dimV-(n+9) 13 dimW3 12
+screw pinch c=2 n 7 dimV 29 dimV-(n+9) 13 dimW3 11
+screw pinch c=2 n 8 dimV 31 dimV-(n+9) 14 dimW3 11
+screw pinch c=2 n 9 dimV 33 dimV-(n+9) 15 dimW3 11
+screw pinch c=2 n 10 dimV 35 dimV-(n+9) 16 dimW3 11
+screw pinch c=2 n 11 dimV 37 dimV-(n+9) 17 dimW3 11
+screw pinch c=2 n 12 dimV 39 dimV-(n+9) 18 dimW3 11
+screw pinch c=0 (helix) n 5 dimV 28 dimV-(n+9) 14 dimW3 14
+screw pinch c=0 (helix) n 6 dimV 29 dimV-(n+9) 14 dimW3 11
+screw pinch c=0 (helix) n 7 dimV 31 dimV-(n+9) 15 dimW3 11
+screw pinch c=0 (helix) n 8 dimV 33 dimV-(n+9) 16 dimW3 11
+screw pinch c=0 (helix) n 9 dimV 35 dimV-(n+9) 17 dimW3 11
+screw pinch c=0 (helix) n 10 dimV 37 dimV-(n+9) 18 dimW3 11
+screw pinch c=0 (helix) n 11 dimV 39 dimV-(n+9) 19 dimW3 11
+screw pinch c=0 (helix) n 12 dimV 41 dimV-(n+9) 20 dimW3 11
+perturbed control n 5 dimV 28 dimV-(n+9) 14 dimW3 14
+perturbed control n 6 dimV 28 dimV-(n+9) 13 dimW3 13
+perturbed control n 7 dimV 24 dimV-(n+9) 8 dimW3 8
+perturbed control n 8 dimV 23 dimV-(n+9) 6 dimW3 6
+perturbed control n 9 dimV 24 dimV-(n+9) 6 dimW3 6
+perturbed control n 10 dimV 25 dimV-(n+9) 6 dimW3 6
+perturbed control n 11 dimV 26 dimV-(n+9) 6 dimW3 6
+perturbed control n 12 dimV 27 dimV-(n+9) 6 dimW3 6
