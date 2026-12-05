@@ -1,0 +1,8 @@
+exact axial model for all F,L, EV= 1/8*ic*V*L - 1/8*ic*F
+exact affine model for all F,L, 16PV=L(P+V)-F
+normal minor ((-6, [(V, 1), (F, 3)]), c^3*d^2)
+H30 A^2 ((-28, [(V, 1), (F, 4)]), c^3*d^2) AL ((-2, [(V, 1), (4*c*b4*omG + 16*c*omG + 8*c*lFG + b4, 1), (F, 4)]), c^4*d^2*b4)
+H40 A^2 0 AL 0
+H41 A^2 0 AL 0
+H42 A^2 0 AL 0
+complete

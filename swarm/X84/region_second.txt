@@ -1,0 +1,10 @@
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+verified 3 3 5 axial H30 order 5 H41 order 7 P precision 6
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+verified 3 3 5 affine H30 order 5 H41 order 7 P precision 6
+C3 pivot on q^(2K) D^2 d: 8*c
+W11 pivot on q^(3K) D^3 c: 32*d
+verified 2 2 3 axial H30 order 2 H41 order 3 P precision 4
+complete

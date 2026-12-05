@@ -1,0 +1,18 @@
+z pivot -192*id^2*V^3
+root 0 degree 2 H x*(-4*K*y + 14*x + y)/3
+root 0 degree 2 B 0
+root 0 degree 2 Z 0
+root 0 degree 2 DH 0
+root 0 degree 3 H x*(704*o*x*y + 1960*x**2 - 3278*x*y - 19*y**2)/36
+root 0 degree 3 B x*(20*o*x*y + 133*x**2 - 101*x*y - y**2)/8
+root 0 degree 3 Z x*(20*o*x*y + 133*x**2 - 101*x*y - y**2)/384
+root 0 degree 3 DH -x*(192*K*x*y + 32*o*x*y + 448*x**2 - 182*x*y + 5*y**2)/144
+root -1/16 degree 2 H x*(-72*K*y + 175*x)/54
+root -1/16 degree 2 B 0
+root -1/16 degree 2 Z 0
+root -1/16 degree 2 DH 0
+root -1/16 degree 3 H x**2*(3888*o*y + 35532*x - 16319*y)/648
+root -1/16 degree 3 B -805*x**3/288
+root -1/16 degree 3 Z -805*x**3/13824
+root -1/16 degree 3 DH -x**2*(864*K*y + 8239*x)/648
+complete

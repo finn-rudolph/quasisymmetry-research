@@ -1,4 +1,6 @@
-# Two transverse configurations of the same stationary conic
+# Two finite transverse jets of the same stationary conic
+
+**Correction, 5 December.** Both roots at \(p=2,m=7/5\) fail tangency at \(q^6=A^2/X^2\). The finite jets below are valid through \(q^5\). Counting them as surviving descendants and stopping at that precision was premature. The referee proved the exclusion at every \(\omega_F\ne4\) in both stationary orientations. [Second review, verdict 2](REVIEW_2.md).
 
 Fix \(h_F=-1\), all other profile coefficients zero, and \(\beta=1\). At the generic position divisor normalize \(v(t)=1\). Take \(p=2,\ m=7/5,\ t=q^5\), and the unforced conic whose stationary position is \(c\). Both position residues are algebraically independent. Write
 \[
@@ -53,7 +55,7 @@ For a direct check, compute all derivatives of \(c,d\) from this derivation on t
 \]
 Deriving a checked residual by \(E\) preserves this congruence. The direct check also verifies that \(\beta\) drops out of these orders, so the same finite jets work for any nonzero \(\beta\), including \(\beta=i/4\) for real \(w_0=1\). The field \(\mathbb Q(c,d)(q)\) used for the witnesses has ramification five over the base \(t\) divisor.
 
-**Interpretation.** A fixed stationary orientation already gives two distinct descendants of the unforced node. They have the same \(p,m,\bar X,\bar V,h_F\), and their different \(Dc\) pole orders survive the other rows at the stated precision. The new data are compatible through a finite layer. Existence of a full invariant variety or of an infinite lift on either descendant remains open. This is the per-node stopping condition in the continuation brief. [Stop rule](REVIEW.md), [original conic](fast.md).
+**Interpretation after review.** A fixed stationary orientation gives two simple roots with the same \(p,m,\bar X,\bar V,h_F\). Their different \(Dc\) pole orders satisfy the displayed finite equations. The next determined tangency coefficient excludes both, so this valuation has zero surviving descendants. [Tangency calculation](REVIEW_2.md), [original conic](fast.md).
 
 **Evidence.** Exact, internally checked. Run `swarm/sw run X84 swarm/X84/conic_witness.py lane` and again with `review`. Both runs generate the two normal determinants, integrate the coefficient field, and check the full raw rows with their own Frenet generator. Their outputs agree byte for byte. [Finite-jet checker](conic_witness.py), [lane output](conic_witness_lane.txt), [referee-engine output](conic_witness_review.txt).
 

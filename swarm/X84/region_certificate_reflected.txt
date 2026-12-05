@@ -1,0 +1,8 @@
+exact axial model for all F,L, EV= 1/8*ic*V*L - 1/8*ic*F
+exact affine model for all F,L, 16PV=L(P+V)-F
+axial normal determinant -6*ic^3*id^2*V*F^3
+axial equal orders: b4 33/40 G(-1/14) -1728/35
+axial verified quadratic H30, vanishing lower rows and cubic identities
+affine normal determinant 12*ic^3*id^2*V*F^3
+affine verified quadratic H30, vanishing lower rows and cubic identities
+complete
