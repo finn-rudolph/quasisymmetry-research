@@ -1,0 +1,17 @@
+L4_W11 [t^-4 y^0] -12*dR**3*(24*c*dR + 1)
+L4_W11 [t^-3 y^0] -2*dR**2*(384*c**2*dR + 376*c*d0*dR + 8*c + 16*d0 + 14*dR*delta*omG + delta*lGG + delta*omG**2)
+L4_W11 [t^-3 y^1] 2*dR**2*(320*c*dR - 1)
+L4_W11 [t^-2 y^0] -4*dR*(168*c**3*dR + 340*c**2*d0*dR - c**2 + 148*c*d0**2*dR + 6*c*d0 - 58*c*dR**2*delta + 13*c*dR*delta*omG - 76*c*dR*hF + c*delta*lGG + c*delta*omG**2 + 7*d0**2 + 21*d0*dR*delta*omG + d0*delta*lGG + d0*delta*omG**2 + 5*dR*delta*omF - 18*dR*delta + delta*lFG + delta*omF*omG - 2*delta*omG - hF)
+L4_W11 [t^-2 y^1] 2*dR*(352*c**2*dR + 408*c*d0*dR + 3*c - 5*d0 + 6*dR*delta*omG + delta*lGG + delta*omG**2)
+L4_W11 [t^-2 y^2] 72*c*dR**2
+L4_W11 [t^-1 y^0] -2*(96*c**4*dR + 328*c**3*d0*dR - 4*c**3 + 272*c**2*d0**2*dR - 4*c**2*d0 + 136*c**2*dR**2*delta + 26*c**2*dR*delta*omG - 88*c**2*dR*hF + c**2*delta*lGG + c**2*delta*omG**2 + 40*c*d0**3*dR + 4*c*d0**2 - 96*c*d0*dR**2*delta + 52*c*d0*dR*delta*omG - 104*c*d0*dR*hF + 2*c*d0*delta*lGG + 2*c*d0*delta*omG**2 + 8*c*dR*delta*omF - 18*c*dR*delta + 2*c*delta*lFG + 2*c*delta*omF*omG - 4*c*delta*omG + 4*d0**3 + 42*d0**2*dR*delta*omG + d0**2*delta*lGG + d0**2*delta*omG**2 + 20*d0*dR*delta*omF - 70*d0*dR*delta + 2*d0*delta*lFG + 2*d0*delta*omF*omG - 4*d0*delta*omG - 8*dR**2*delta**2*omG - 4*dR*delta*hF*omG + delta*lFF + delta*omF**2 - 6*delta*omF + 12*delta)
+L4_W11 [t^-1 y^1] 256*c**3*dR + 560*c**2*d0*dR + 4*c**2 + 176*c*d0**2*dR - 48*c*dR**2*delta + 36*c*dR*delta*omG + 8*c*dR*hF + 2*c*delta*lGG + 2*c*delta*omG**2 - 4*d0**2 + 36*d0*dR*delta*omG + 2*d0*delta*lGG + 2*d0*delta*omG**2 - 6*dR*delta*omF + 25*dR*delta + 2*delta*lFG + 2*delta*omF*omG - 3*delta*omG
+L4_W11 [t^-1 y^2] -(32*c**2*dR + 24*c*d0*dR - 2*dR*delta*omG + delta*lGG + delta*omG**2)/2
+L4_W11 [t^0 y^0] -48*c**4*d0 - 48*c**3*d0**2 - 248*c**3*dR*delta - 28*c**3*delta*omG + 48*c**2*d0**3 - 496*c**2*d0*dR*delta - 52*c**2*d0*delta*omG + 32*c**2*d0*hF - 20*c**2*delta*omF + 68*c**2*delta + 48*c*d0**4 - 248*c*d0**2*dR*delta - 52*c*d0**2*delta*omG - 32*c*d0**2*hF - 16*c*d0*delta*omF + 40*c*d0*delta + 8*c*dR**2*delta**2 - 8*c*dR*delta*hF + 8*c*delta*hF*omG - 28*d0**3*delta*omG - 20*d0**2*delta*omF + 68*d0**2*delta + 32*d0*dR*delta**2*omG + 8*d0*delta*hF*omG - 2*dR*delta**2*omF + 12*dR*delta**2 - delta*hF
+L4_W11 [t^0 y^1] 64*c**3*d0 + 48*c**2*dR*delta + 24*c**2*delta*omG - 64*c*d0**3 + 224*c*d0*dR*delta + 32*c*d0*delta*omG + 6*c*delta*omF - 21*c*delta + 24*d0**2*delta*omG + 6*d0*delta*omF - 21*d0*delta
+L4_W11 [t^0 y^2] -5*(4*c**2*d0 - 4*c*d0**2 + 2*c*dR*delta + c*delta*omG + d0*delta*omG)
+L4_W11 [t^1 y^0] -delta*(416*c**3*d0 + 576*c**2*d0**2 + 256*c**2*dR*delta + 32*c**2*delta*omG + 416*c*d0**3 - 440*c*d0*dR*delta - 192*c*d0*hF - 4*c*delta*omF + 26*c*delta - 32*d0**2*delta*omG + 4*d0*delta*omF - 26*d0*delta + 2*dR*delta**2*omG - delta**2*lGG - delta**2*omG**2)/2
+L4_W11 [t^1 y^1] 2*delta*(100*c**2*d0 + 100*c*d0**2 + 18*c*dR*delta + 3*c*delta*omG - 3*d0*delta*omG)
+L4_W11 [t^1 y^2] -108*c*d0*delta
+L4_W11 [t^2 y^0] -delta**2*(196*c**2*d0 - 196*c*d0**2 + 26*c*dR*delta + c*delta*omG + d0*delta*omG)
+L4_W11 [t^3 y^0] -52*c*d0*delta**3

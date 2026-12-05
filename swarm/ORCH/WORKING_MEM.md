@@ -32,8 +32,9 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X87 RUNNING (session 3, continuation 2)** from 15:11, 4 h, cores 8-11, 4 GB: the bounded r = -1 poles at level 6
   (BRIEF.md "Continuation 2"). Session 2 refereed (REVIEW_2.md, ACCEPTED). For the merge: REVIEW_2.md's new fact text
   and its evidence note on [1c5c866f].
-- **X88 brief writer RUNNING** (API, api:3873cc44..., from 15:12, cap $20; log api_X88_brief.jsonl): dim S <= 3. When
-  done: read the brief, show it to the user, launch X88 (Astra max, cores 0-7, 3 GB, 4 h), update its LANES row.
+- **X88 RUNNING** from 15:3x, 4 h, Astra max, cores 0-7, 3 GB: (D3) = dim S <= 3 in (T)'s form, then X75's velocity
+  inputs to X78 (degree <= 23, velocity-boundary classification). For the merge: dim S <= 3 is NOT the only CLAIM
+  input under (T)'s threefold half at h_F != 0 (X78 verdicts 1, 2, 4 reduce to three more X75 claims; [29f45d4d](b)).
 - **X84 late check RUNNING** (API referee, api:140a1276..., from 15:12, cores 12-15, 2 GB, cap $40): V6 and V7 of
   REVIEW_3.md, a dated addendum there.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close

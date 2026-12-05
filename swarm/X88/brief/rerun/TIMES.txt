@@ -1,0 +1,16 @@
+position_curve rc=0 1s
+position_surface rc=0 0s
+position_cylinder rc=0 1s
+position_affine rc=0 0s
+mixed_velocity_65537 rc=0 1s
+mixed_velocity_65521 rc=0 1s
+mixed_velocity_full rc=0 1s
+velocity_ends rc=0 1s
+velocity_ends_axial rc=0 0s
+velocity_ends_integrate rc=0 1s
+velocity_ends_double rc=0 1s
+velocity_ends_finite rc=0 1s
+velocity_boundary_hilbert rc=0 1s
+height_projections rc=0 0s
+projective_slice rc=0 1s
+DONE
