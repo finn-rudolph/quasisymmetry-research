@@ -11,7 +11,8 @@ about two pages.
 - Point to the lanes' files and reviews; do not restate them.
 
 Sources: `rounds/R<n>/LANES.md`, the lanes' reports (`result.md`, and `result_<n>.md` of earlier sessions), their
-reviews (`REVIEW.md`, `REVIEW_<n>.md`), and `git log` of the round. Grades come from the reviews, never from a lane's own summary.
+reviews (`REVIEW.md`, `REVIEW_<n>.md`), and `git log` of the round. Grades come from the reviews, never from a lane's
+own summary.
 
 Do not commit. When the record's referee has written `rounds/R<n>/RESULTS_REVIEW.md`, you will be asked to apply its
 corrections.
