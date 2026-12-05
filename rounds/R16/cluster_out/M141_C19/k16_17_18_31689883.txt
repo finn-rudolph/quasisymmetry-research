@@ -1,0 +1,22 @@
+cluster_out.py copy of job 31689883 (request M141/C19), 12-05 02:12 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31689883|M141c19_6|mit_preemptable|COMPLETED|0:0|03:26:05|1-00:00:00|2026-12-04T22:46:21|2026-12-05T02:12:26|1|node3607|32|128G||~/orcd/scratch/orch/mhd_m141b|~/orcd/scratch/orch/mhd_m141b/../out/M141/C19/k16_17_18/slurm.out
+31689883.batch|batch||COMPLETED|0:0|03:26:05||2026-12-04T22:46:21|2026-12-05T02:12:26||node3607|32||98516560K||
+31689883.extern|extern||COMPLETED|0:0|03:26:05||2026-12-04T22:46:21|2026-12-05T02:12:26||node3607|32||||
+
+== Slurm log slurm.out (1119 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m141b/../out/M141/C19/k16_17_18/slurm.out
+host node3607 job 31689883 restart 1 start 2026-12-04T22:46:23-05:00 checkout 612cbf77: K0S='16 17 18' bash swarm/M141/cluster/census.sh 19 32 ../out/M141/C19/k16_17_18 32 40
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+p 19: 96 slice files; grid points 45728596332; stage-1 survivors (N_0..N_8) 215831562
+positive control: Killing points expected 89139564, found 89139564, equal in every slice: True
+non-Killing alive after N_k: {'N8': 126691998, 'N10': 6669200, 'N12': 352568, 'N14': 20116, 'N16': 2472, 'N18': 1564, 'N20': 1504, 'N22': 1500, 'N24': 1500, 'N26': 1500, 'N28': 1500, 'N30': 1500, 'N32': 1500, 'N34': 1500, 'N36': 1500, 'N38': 1500, 'N40': 1500}
+non-Killing survivors of all orders <= 40: 1500
+     912  HEL kappa-const T-const P-var
+     588  X31 kappa-var T-var P-var
+X31 family points on the census domain (direct enumeration): 4952; found among the survivors: 588
+helical family: non-Killing points mod p 5396; found among the survivors: 912
+survivors outside X31 and the helical family: 0 (merged_other.json); the first 200:
+rc=0 end 2026-12-05T02:12:26-05:00
+
