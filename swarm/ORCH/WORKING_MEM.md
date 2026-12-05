@@ -76,7 +76,8 @@ request, S4 by hand, X72's write-up, P6's map.
 - **M138 HPROBESEQ late referee RUNNING** (Opus, cores 8-11, 3 GB, since 5 Dec 09:4x): a short addendum to
   `swarm/M138/REVIEW.md`.
 - **Late referees pending:**
-  M136 S1R3 (31469747 at 65537 running; 65521 OOM): an addendum;
+  M136 S1R3 and ST2 (no answer at both primes: 65537 timeout 44 h, 348 GB; 65521 OOM): a short addendum to
+  `swarm/M136/REVIEW.md` (Opus, cores 8-11, after M138's referee). M136 worktrees removed.
 - **Watcher:** background task of this session; restart it after every exit:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 
