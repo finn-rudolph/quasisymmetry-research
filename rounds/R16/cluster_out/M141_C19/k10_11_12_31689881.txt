@@ -1,0 +1,23 @@
+cluster_out.py copy of job 31689881 (request M141/C19), 12-05 04:38 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31689881|M141c19_4|mit_preemptable|COMPLETED|0:0|09:02:23|1-00:00:00|2026-12-04T19:34:17|2026-12-05T04:36:40|0|node4106|32|128G||~/orcd/scratch/orch/mhd_m141b|~/orcd/scratch/orch/mhd_m141b/../out/M141/C19/k10_11_12/slurm.out
+31689881.batch|batch||COMPLETED|0:0|09:02:23||2026-12-04T19:34:17|2026-12-05T04:36:40||node4106|32||95528520K||
+31689881.extern|extern||COMPLETED|0:0|09:02:23||2026-12-04T19:34:17|2026-12-05T04:36:40||node4106|32||||
+31689881.0|bash||COMPLETED|0:0|00:00:13||2026-12-04T19:49:56|2026-12-04T19:50:09||node4106|32||5628K||
+
+== Slurm log slurm.out (1118 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m141b/../out/M141/C19/k10_11_12/slurm.out
+host node4106 job 31689881 restart 0 start 2026-12-04T19:34:19-05:00 checkout 612cbf77: K0S='10 11 12' bash swarm/M141/cluster/census.sh 19 32 ../out/M141/C19/k10_11_12 32 40
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+p 19: 96 slice files; grid points 45728596332; stage-1 survivors (N_0..N_8) 260413068
+positive control: Killing points expected 133709346, found 133709346, equal in every slice: True
+non-Killing alive after N_k: {'N8': 126703722, 'N10': 6668608, 'N12': 351934, 'N14': 20526, 'N16': 2830, 'N18': 1878, 'N20': 1834, 'N22': 1832, 'N24': 1832, 'N26': 1832, 'N28': 1832, 'N30': 1832, 'N32': 1832, 'N34': 1832, 'N36': 1832, 'N38': 1832, 'N40': 1832}
+non-Killing survivors of all orders <= 40: 1832
+     920  X31 kappa-var T-var P-var
+     912  HEL kappa-const T-const P-var
+X31 family points on the census domain (direct enumeration): 4952; found among the survivors: 920
+helical family: non-Killing points mod p 5396; found among the survivors: 912
+survivors outside X31 and the helical family: 0 (merged_other.json); the first 200:
+rc=0 end 2026-12-05T04:36:40-05:00
+
