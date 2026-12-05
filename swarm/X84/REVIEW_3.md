@@ -358,3 +358,76 @@ From the repository root, `env SW_CORES=<cores> SW_MEM_GB=1 swarm/sw run X84 swa
 
 No run was stopped by a limit except fork B's and fork C's exploratory runs listed in their reports (killed at the
 1 GB cap; none is used). No cluster request.
+
+## Addendum 2026-12-05: the ratios F/(VL) = 1 and -1/3 (verdict 5 (f2), open question 3)
+
+Late referee (Opus), cores 8-11, 3 GB; the check proposed in "Next steps" 2. Own scripts in `review/c4/`:
+`D_exc.py` (extends `review/c3/B_ftie.py`, which is unchanged), `RUN.sh`, transcripts, `TIMES.txt`. Rows from
+`review/eng.py`, chart from `review/c2/own_lib.py` (the build of `own_conic.py` copied, with a q weight option and
+extra small symbols). No lane code. The graph is unchanged.
+
+**Chart.** t = q^N, x = X q^-M, D = q^-K E on the tie K = 2M: L = q^(K-N), a = cA/L = c X q^(N-M), and
+f = F/(VL) = (4 - o) X^2/V exactly. With V = V0 (1 + mu), V0 = (4 - o) X^2/f0, one has f = f0/(1 + mu) with mu a free
+small unknown of any valuation. Profiles: fork B's sample (o = 1/2, K_0 = 0) and a second one (o = 7/3,
+K_0 = 479/48); c, d, X at two rational points; both orientations.
+
+**f = -1/3: accepted in outline** (was CLAIM).
+- P = L (phi + n) with the exact affine rate phi = (1 - f)/(16 - L/V). After z <- W31, W30 at q = 0 is
+  n (7 mu + 48 n) times a unit: no term linear in n alone (the degenerate w-pivot), while the a-coefficient is a unit.
+  So W30 is q-regular of order N - M, and H41 is reduced modulo W30 by Weierstrass division (the lane's IFT in a).
+- On W30 = 0, H41 = n^3 (b + O(n, mu)): every term is divisible by n^3, through weight 7 at p = 4/3 (mu^4 n^3
+  included) and through weight 4-5 at the other valuations. The normalization-free ratio
+  [n^3]/(a-coefficient) is -6912/49 = (8/7)/(-7/864), the lane's limit 8/7 over its column -7/864 in
+  `meet_forms.txt`. The same ratio holds:
+  - at p = 6/5 (s >> a, q weight 1), 4/3 (s ~ a), 3/2 and 8/5 (s << a);
+  - at both profiles, K_0 = 0 and K_0 != 0;
+  - at the second point, and in the reflected orientation.
+  H42, H43 and H44 give the same ratio. H30 gives [n^2]/(a-coefficient) = 72/7 = (16/63)/(2/81).
+- So H41 = 0 forces n = 0, hence a = 0: the ratio is excluded. Side remark: at p = 6/5, H40 on W30 = 0 has n^2 q mu^2
+  terms (weight 5). H40 is not used.
+
+**f = 1: accepted in outline** (was CLAIM).
+- Method. The units stay symbolic for the derivative rows: E is the actual derivation with z eliminated, and the
+  lane's normalization is used (DW = E(W30), DB = E(d H41), DB2 = E(d H42)). Then c, d, X are made numeric and
+  omega_F = 4 + w4 is kept symbolic.
+- Base pair. Every row and derivative row at q = 0 (a = s = 0) is divisible by b0 = w (16 (1 + mu) w - mu), which
+  vanishes on both base rates.
+- Graph. G_R = (C_W R - C_R W)/q. G_H41 has the unit w-pivot -67228 w4^3/295245, and its graph at q = 0 is the affine
+  rate mu/(16(1 + mu)). Any solution lies on this graph.
+- K_0. G_H30 at the meeting point is nonzero at both K_0 != 0 profiles and zero at K_0 = 0, which forces K_0 = 0.
+- Coefficients on the graph (K_0 = 0). W = q^2 O(q, mu). G_DW, G_DB, G_DB2 and H30 itself are q^2 times
+  -16807 w4^2 (8 w4 + 3)/1062882, 2401 w4^3 (3280 w4 + 2907)/57395628, -2401 w4^3 (2608 w4 + 2655)/57395628 and
+  -128 w4 (10 w4 + 3)/729. These factors are 8o - 29, 3280o - 10213, 2608o - 7777 and 10o - 37: exactly the lane's
+  four roots (`meet_certificate.txt`). The same four factors appear:
+  - at p = 4/3 and p = 3/2;
+  - at the second point;
+  - in the reflected orientation.
+- Degree check. Up to (q, mu)-degree 5 (order 11) every term of G_DW, G_DB and G_DB2 has the factor q^2, so there is
+  no mu^k or q mu^k term.
+- Conclusion. The roots are pairwise distinct, so the ratio is excluded.
+- Side remark: G of E(H30) has different second coefficients at p = 4/3 (590 w4 + 237) and at p = 3/2 (670 w4 + 261).
+  It picks up s-terms. It is not used.
+
+**Scope and what is missing for ACCEPTED.**
+- Fixed valuations only, as for f = 1/4 in verdict 5 (f1). For f = 1 there are no own runs at p < 4/3 (s >> a): the
+  division by the base pair at a = 0 with s != 0 needs L as an indeterminate (a free-L chart, as in
+  `review/c2/own_uniform.py`).
+- Identities "for all s, f". They are checked only through the printed degrees. To all orders they rest on the
+  lane's unrestricted-speed certificate (`affine_vanish.py`, rerun on the referee rows) and on fork B's generic-f
+  samples.
+- Two numeric profile samples are used, not symbolic profiles.
+
+**Effect on this review.**
+- Verdict 5 (f2): CLAIM -> accepted in outline. The stationary conic at 1 < p < 2 off region I is now accepted in
+  outline throughout, with all three exceptional ratios included.
+- ACCEPTED still needs the items listed under verdict 5 "Missing" other than (f2): the third DW coefficient in (e)
+  and uniform own derivations of (a) and (b).
+- Relation entry 1: replace "except the two ratios F/(VL) = 1, -1/3 on p = 2 delta, which are CLAIM" by "including
+  the ratios F/(VL) = 1, -1/3, 1/4 on p = 2 delta (REVIEW_3 addendum)".
+- Relation entry 2: drop "and the exceptional ratios F/(VL) = 1, -1/3 at 1 < p < 2 (CLAIM)".
+- Open question 3 is answered at this grade. (T) at h_F != 0 now reduces to the intermediate pair (open questions
+  1-2) and the inputs listed in "What it answers".
+- No error is found in `speed_faces.md` on these two ratios.
+
+**Reproduction.** `bash swarm/X84/review/c4/RUN.sh` (17 runs, 2 s - 76 s each, 2.8 min in all, within the 3 GB cap). A rerun
+of all 17 runs with the final script gives transcripts identical to the first runs (times excepted).
