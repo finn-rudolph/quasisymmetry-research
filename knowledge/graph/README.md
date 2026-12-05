@@ -8,7 +8,7 @@ stay in the lanes' `theorem.md`, `result.md`, `REVIEW.md`; job IDs and running s
 
 ## Commands (`swarm/facts.py`, standard library only)
 
-    swarm/sw facts render --index             # one line per fact: the start read of every agent
+    swarm/sw facts render --index             # one line per fact, for orientation
     swarm/sw facts render [--topic T] [--group G] [--tag T] [--open] [--tools] [--out FILE]   # full entries
     swarm/sw facts check                      # before every commit that touches knowledge/graph/
     swarm/sw facts show <id | id prefix | title or a unique part of it>
