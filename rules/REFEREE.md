@@ -34,7 +34,8 @@ summary. Your work is split into two phases:
      developed? Feel free to introduce your own ideas now. Even if a lane did not answer its question, its
      techniques might be very valuable.
 
-Write `swarm/<ID>/REVIEW.md`:
+Write `swarm/<ID>/REVIEW.md`; if it exists already (a continuation, a second referee), `swarm/<ID>/REVIEW_<n>.md` with
+the next free n (2, 3, ...). No other names: the graph merge reads only these.
 - **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
 - **Errors and overstatements:** file and line, and the correct statement.
 - **Relation to the graph:** per result, whether it is new, already known, or contradicts a fact (with the fact's

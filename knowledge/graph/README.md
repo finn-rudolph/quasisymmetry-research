@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:36 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-12-05 by the orchestrator (Claude Opus 5.5)
 
 # The fact graph: schema and conventions
 
@@ -39,14 +39,13 @@ stay in the lanes' `theorem.md`, `result.md`, `REVIEW.md`; job IDs and running s
 
 ## Who writes facts
 
-- Lanes never edit the graph (their results are unrefereed, and parallel lanes would collide on shared facts). They
-  state results in `result.md` / `theorem.md`.
-- Referees, the fresh agents that check cluster results and the agents of a round's close write the facts directly, each
-  within its review's scope: new facts (title, kind, group, statement with hypotheses, evidence entries quoting their
-  verdict with its number), and evidence entries or statuses to add or change in existing facts, by id. They run
-  `swarm/sw facts check` until it passes and list the changed facts in their `REVIEW.md`. Every changed file gets a new
-  `updated`.
-- The orchestrator reviews the diff, sends the writer back for anything it objects to, and commits.
+- The graph changes only at a round's close (`rules/ORCH.md`). The graph merge (`rules/close/GRAPH_MERGE.md`) writes
+  new facts, evidence and statuses from the round's reviews; the record's referee checks every change against a
+  verdict (`rules/close/RECORD_REFEREE.md`).
+- Lanes, brief writers and referees (late referees of cluster results included) never edit the graph. Lanes state
+  results in `result.md`; referees propose the text in their review's "Relation to the graph" (`rules/REFEREE.md`).
+- Between closes the orchestrator touches a fact only when an accepted fact is shown wrong or incomplete: it marks it
+  disputed in its body, pointing to the review (`rules/ORCH.md`, A lane's life 7).
 
 ## A fact
 
@@ -163,8 +162,8 @@ implications that assume it (neither is affected).
 - New fact: compute the id (`swarm/sw facts id "<statement>"`, or write any id and copy the hash `check` reports),
   write `<id>.md`, give it its edges (`part_of`, `assumes`, `depends_on`, `checked_by`) and, if its group is new, a
   place in `layout.toml`; run `swarm/sw facts check`.
-- A referee's verdict changes `status` and the evidence in place, quoting the verdict with its file and number;
-  update `updated`. A restated statement is a new fact (Ids).
+- The graph merge, applying a verdict, changes `status` and the evidence in place, quoting the verdict with its file
+  and number; update `updated`. A restated statement is a new fact (Ids).
 - One home per fact: a fact's state lives in its own file only. Wholes, implications and open questions point to
   their parts and inputs; the overview renders their statuses (`Parts:`, `Assumes:`, references).
 - Terse, for agents: lines at most about 120 characters (`check` warns above 120); details stay in the lanes' files.
