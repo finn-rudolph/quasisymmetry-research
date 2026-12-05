@@ -1,0 +1,20 @@
+L4_W11 : free symbols ['L', 'X', 'u0']
+W30 : free symbols ['L', 'X', 'u0']
+W31 : free symbols ['L', 'X', 'u0', 'u1']
+C3 : free symbols ['X', 'q0']
+H31 : free symbols ['L', 'X', 'q0', 'u0', 'u1']
+H32 : free symbols ['L', 'X', 'q0', 'u0']
+H33 : free symbols ['L', 'X', 'u0', 'u1']
+H43 : free symbols ['L', 'X', 'q0', 'q1', 'u0', 'u1']
+H44 : free symbols ['L', 'X', 'q0', 'u0']
+H30 : free symbols ['L', 'X', 'q0', 'q1', 'q2', 'r0', 'u0']
+H41 : free symbols ['L', 'X', 'q0', 'q1', 'q2', 'r0', 'u0', 'u1']
+H42 : free symbols ['L', 'X', 'q0', 'q1', 'q2', 'r0', 'u0']
+variables: ['L', 'X', 'q0', 'q1', 'q2', 'r0', 'r1', 'r2', 'r3', 'r4', 'u0', 'u1', 'u2', 'u3', 'u4']
+OK; script sha256 2a22a35cba3b99f3; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.07 GB
+B = 1 | prolongations 3 | char 0 | Krull dim with Zg: -1 -> UNIT
+elimination ideal in X (nonzero: X algebraic over the constants, contradiction with X varying): 1
+component 1: dim -2: 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+
+time 2.7 s
+EXIT 0

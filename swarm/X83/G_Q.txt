@@ -1,0 +1,9 @@
+N factors: -B*l + B*p + B + 2*l - 4 ; G degree in H: 1 coefficient of H: 2*B*(B - 4)*(2*B**4 - 7*B**3 - 14*B**2 + 26*B - 4)
+tangency factors [(14, 1)]
+H43 factors []
+chart variables ('B', 'l', 'p') base degrees [(12, 3, 3)]
+pair 1 rhs degrees (18, 5, 5) resultant degrees (110, 0, 12)
+projected gcd degrees (80, 0, 12)
+pair 2 rhs degrees (24, 7, 7) resultant degrees (151, 0, 18)
+projected gcd degrees (11, 0, 0)
+nonzero projected polynomial in B alone; no solution with B varying

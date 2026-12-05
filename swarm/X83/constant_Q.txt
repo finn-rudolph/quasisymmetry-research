@@ -1,0 +1,3 @@
+N factors: -B*l + B*p + B + 2*l - 4 ; G degree in H: 1 coefficient of H: 2*B*(B - 4)*(2*B**4 - 7*B**3 - 14*B**2 + 26*B - 4)
+constant amplitude: gcd of all H coefficients 32*B**2*(B - 4)*(B - 1)**2
+no constant amplitude off the guard
