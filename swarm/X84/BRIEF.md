@@ -35,3 +35,15 @@ the lane (the review's count: 9 nodes before X83, 8 after).
 
 In the repository, with the cluster. Astra (Codex), effort max (the user's choice). Cores 0-7, memory 3 GB on the
 workstation; heavy steps go to the cluster. Time limit 4 h from the launch. Beside you: X81 (paused, cores 12-15).
+
+## Continuation (5 Dec 01:53, the orchestrator)
+
+The first session ended at its context limit after 92 min (report now `result_1.md`) and was refereed
+(`REVIEW.md`). This session continues the same problem for the time left: from 5 Dec 01:53 to 04:17 (2.4 h).
+- Task: the remaining threefold configurations at the generic position prime, in the order and with the stop rule of
+  `REVIEW.md`, Next steps 1; the review's open question 1 and `result_1.md`'s "Ideas not pursued".
+- Use the referee's engine `review/eng.py` as the second engine for every closing determinant.
+- Read the review's "Errors and overstatements" first: the frontier on the h_F != 0 tree is 3 nodes, and the inputs
+  are lighter than `result_1.md` says.
+- Write small steps to disk as you go (the first session lost its context at 92 min).
+- Write your report to `result.md` (a new file).

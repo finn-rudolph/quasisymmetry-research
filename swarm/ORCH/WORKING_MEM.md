@@ -62,9 +62,9 @@ request, S4 by hand, X72's write-up, P6's map.
   ACCEPTED (bound 23 generic only; no proof needs all primes). The stop was overstated: it fired at h_F = 0, which (N)
   does not need. Route A taken (the user): P3 rescoped to h_F != 0 (a graph note at the merge, REVIEW Relation 2).
   Graph texts: REVIEW "Relation to the graph".
-- **X84 ENDED 01:15 by itself** (92 min of 4 h): claims surfaces excluded at h_F != 0 and threefold m = p = 1 closed;
-  (T) open for threefolds. Referee (Opus, cores 0-7, 3 GB) running since 01:2x; asked also whether a continuation on
-  the surviving threefold cases is worthwhile.
+- **X84 refereed** (surfaces at h_F != 0 excluded, m = p = 1 closed; frontier at h_F != 0 from 5 to 3) and
+  **CONTINUING** (fresh session, BRIEF.md "Continuation"): Astra max, cores 0-7, 3 GB, 5 Dec 01:53-04:17 (the time left
+  of its 4 h); the three threefold configurations in REVIEW's order. Then a referee.
 - **X85 ENDED and refereed (01:2x):** (CC_p) ACCEPTED (exact, all constants, no symmetry, complex and real); level-5
   structure with pressure ACCEPTED; pressure (R5) false at level 5 ([1c5c866f]), so chains with pressure run at level
   6 (candidate in Next lanes, ask the user). Graph texts in REVIEW. Rules note for the user: REFEREE.md (referees do
