@@ -11,13 +11,20 @@ import sympy as s
 
 from cc_jets import CCJets
 
-t, H, J, k, n, I = s.symbols('t H J k n I')
+t, H, J, k, n, current = s.symbols('t H J k n I2')
 
 
 def symbols(E):
     vals = {v: s.Symbol(v) for v in E.names}
-    vals.update(x=1, k0=k, L=1/k, nu=n, nui=1/n, J=J, I2=I)
+    vals.update(x=1, k0=k, L=1/k, nu=n, nui=1/n, J=J, I2=current)
     return vals
+
+
+def tosym(E, poly, vals):
+    factors = [vals[name] for name in E.names]
+    return sum((s.Rational(int(c.p), int(c.q)) *
+                s.prod(a**int(e) for a, e in zip(factors, powers) if e)
+                for powers, c in poly.to_dict().items()), s.S.Zero)
 
 
 def form(E, groups, face, exponent=t):

@@ -1,6 +1,0 @@
-Q2: Boozer residual and recurrence agree, 41 symbolic monomials
-C3: Boozer residual and recurrence agree, 239 symbolic monomials
-Q3: Boozer residual and recurrence agree, 537 symbolic monomials
-C42: Boozer residual and recurrence agree, 2284 symbolic monomials
-C43: Boozer residual and recurrence agree, 1227 symbolic monomials
-Q4: Boozer residual and recurrence agree, 3878 symbolic monomials

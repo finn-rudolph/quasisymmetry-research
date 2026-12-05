@@ -2,12 +2,7 @@
 
 from math import comb
 
-import sympy as s
 from flint import fmpq
-
-from cc_jets import CCJets
-from conic import tosym, A, b20, b02, b11, pp, B
-from puiseux import symbols, k, n, J, I
 
 
 def product(E, a, b, size):
@@ -64,22 +59,3 @@ def pole_coefficients(E, row, order):
         for l, c in enumerate(ser):
             out[d-l] += coeff*c
     return {d: E.red(p) for d, p in sorted(out.items(), reverse=True)}
-
-
-def main():
-    E = CCJets('iso', extra=['A'])
-    vals = symbols(E)
-    vals.update(I2=s.Symbol('I2'), J=s.I, b11=-s.I*s.Symbol('b')*k**2)
-    for name, row in E.rows():
-        co = pole_coefficients(E, row, 5)
-        print(name, flush=True)
-        for d, p in co.items():
-            e = s.expand(tosym(E, p, vals).subs(b20, (B+2*b02-pp)/4))
-            if len(s.Add.make_args(e)) < 32:
-                print(f'  {d}  {s.factor(e)}', flush=True)
-            else:
-                print(f'  {d}  {len(s.Add.make_args(e))} terms', flush=True)
-
-
-if __name__ == '__main__':
-    main()
