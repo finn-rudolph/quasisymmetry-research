@@ -1,0 +1,5 @@
+primitive degrees [('H30', 7, (6, 4, 4, 2)), ('W30', 10, (9, 5, 5, 2)), ('W31', 8, (6, 5, 5, 2)), ('H40', 13, (12, 6, 6, 2)), ('H41', 13, (12, 6, 6, 3)), ('H42', 13, (12, 6, 6, 2)), ('H43', 13, (12, 6, 6, 3)), ('H44', 11, (8, 6, 6, 2))]
+component degree <= 2197
+range 2 14 reduced two-point rational-parameter fibres 12
+elapsed seconds 0.4
+complete

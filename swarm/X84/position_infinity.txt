@@ -1,0 +1,2 @@
+face term counts [('H30', 43), ('W30', 85), ('W31', 62), ('H40', 154), ('H41', 156), ('H42', 151), ('H43', 156), ('H44', 115)]
+FAILED (timeout after 105 s (killed)); script sha256 18033222ccecdac4; Singular 4.4.1 /usr/bin/Singular; 105.0 s; peak 0.13 GB ()

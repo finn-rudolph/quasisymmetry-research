@@ -1,0 +1,13 @@
+ROW 1 1
+ROW 2 1
+ROW 3 1
+ROW 4 1
+ROW 5 1
+ROW 6 1
+ROW 7 1
+ROW 8 1
+ORIG 18*v-z-20,9*u-z-20,z^2-104*z+760
+CLEAR 18*v-z-20,9*u-z-20,z^2-104*z+760
+LOOP 2 18*v-z-20,9*u-z-20,z^2-104*z+760
+LOOP 3 38*v-z-60,38*u-3*z-180,z^2-336*z+5120
+complete
