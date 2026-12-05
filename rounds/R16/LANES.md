@@ -18,6 +18,9 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec):
   results 5, 6; referee on API credits, 5 Dec 16:45-17:20, cores 0-7, 3 GB (137 turns, 35 min, $10.97): addendum
   2026-12-05 in `swarm/X78/REVIEW.md`; verdicts 1 and 4 ACCEPTED (own code for every computation); result 5 not used by
   the threefold half, result 6 only as C7 (ACCEPTED); graph [29f45d4d] behind the reviews (texts in the addendum).
+- Late check of the last in-outline items under (T) at h_F != 0: the ratios F/(VL) = 1/4, 1, -1/3 (X84 REVIEW_3
+  Addendum 3) and the surface exclusion's inputs (X75's transverse-divisor reduction; X73 one_slope.md complex case);
+  one referee on API credits, 5 Dec 17:21, cores 0-7, 3 GB, cap $40; addenda to X84 REVIEW_3, X75 REVIEW, X73 REVIEW.
 - The R16 strategy agent (not a lane; Fable xhigh, cores 8-11) is writing `rounds/R16/STRATEGY.md`.
 
 ## Next lanes
@@ -32,9 +35,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   route: X78's corrected generators, or h-adic analysis at the embedded points on the two conics; a few hours
   [`swarm/X88/REVIEW.md`, Next steps 2]
 - Small referee task: an independent rank-8 minor for [145cd31a] Proposition 3 [`swarm/X88/REVIEW.md`, Next steps 3]
-- Referee-sized check of the three ratios F/(VL) = 1/4, 1, -1/3 at 1 < p < 2 in `swarm/X84/review/c6/`'s chart (about
-  1 h); with it and X78's late check, the h_F != 0 tree rests only on X78's reduction (if not upgraded) and the surface
-  exclusion's inputs (X84 REVIEW verdict 1, in outline) [`swarm/X84/REVIEW_3.md`, Addendum 3, Next steps]
 - Toward a readable proof of the intermediate node: write the top-degree "large-position" limit system (seven rows,
   three profile combinations o, eta, chi) in closed form and exclude the generic strata on it directly; exploratory
   [`swarm/X86/REVIEW_1.md`, hand-or-computer table; `REVIEW.md` Next steps 4]
