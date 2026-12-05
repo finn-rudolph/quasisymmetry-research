@@ -53,19 +53,36 @@ def main():
     _,raw=irr.exact_rows(ROWS)
     gen=irr.NAMES
     reg={}
+    general={}
     for key,f in zip(ROWS,raw):
+        all_terms=defaultdict(set)
         supp=defaultdict(set)
         for ex,cf in f.terms():
             # t^i x^a, order-p derivative loss on bounded positions s,y.
             n=sum(j*(ex[gen.index('s'+str(j))]+ex[gen.index('y'+str(j))]) for j in range(1,irr.MAXJET+1))
             v=(int(ex[gen.index('t')]),int(ex[gen.index('x')]),int(n))
-            for k in names_in(ex,gen): supp[k].add(v)
+            counts=tuple(int(sum(ex[gen.index(name)] for name in [root]+[root+str(j) for j in range(1,irr.MAXJET+1)])) for root in ("s","y"))
+            for k in names_in(ex,gen):
+                supp[k].add(v)
+                all_terms[k].add((*v,*counts))
+        general[key]={k:sorted(vals) for k,vals in all_terms.items()}
         reg[key]={k:pareto(vals) for k,vals in supp.items()}
     print("Generic position. Weights in units of ord(t), after X78's pure curvature normalization.")
     for m,p in [(1,1),(Fraction(1,2),1),(Fraction(3,2),2),(0,2)]:
         print("m+,p =",m,p)
         for key,vals in reg.items(): print(key,format_minima(vals,(m,p)))
-    out={"log_regular_h0":rows,"generic_position":reg}
+    # Check the three regimes of the intermediate-centre C3 explicitly.
+    for m in (1,2,3):
+        layer={}
+        level=None
+        for ex,coeff in raw[0].terms():
+            order=sum(j*(ex[gen.index('s'+str(j))]+ex[gen.index('y'+str(j))]) for j in range(1,irr.MAXJET+1))
+            weight=4*ex[gen.index('t')]-m*ex[gen.index('x')]-4*order
+            if level is None or weight<level:
+                level,layer=weight,{}
+            if weight==level: layer[ex]=coeff
+        print("critical C3 at m =",m,"/4:",irr.R.from_dict(layer))
+    out={"log_regular_h0":rows,"generic_position":reg,"arbitrary_position":general}
     (OUT/"face_weights.json").write_text(json.dumps(out,sort_keys=True,separators=(',',':'))+'\n')
     print("complete")
 if __name__=="__main__": main()

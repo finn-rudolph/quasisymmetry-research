@@ -112,4 +112,7 @@ H41 -10:*  -6:hF,omF,omG  -5:hFF  -3:lFF,lFG,lGG  -2:hFFF  0:mFFF,mFFG,mFGG,mGGG
 H42 -10:*  -6:hF,omF,omG  -5:hFF  -3:lFF,lFG,lGG  -2:hFFF  0:mFFF,mFFG,mFGG,mGGG
 H43 -10:*  -6:hF,omF,omG  -5:hFF  -3:lFF,lFG,lGG  0:mFFF,mFFG,mFGG,mGGG
 H44 -10:*  -6:hF,omF,omG  -3:hFF,lFF,lFG,lGG  1:mFFF,mFFG,mFGG,mGGG
+critical C3 at m = 1 /4: 4*t*s*s2 - 4*t*y*y2 + 4*t*s1^2 - 4*t*y1^2 - s1
+critical C3 at m = 2 /4: 4*t*s*s2 - 4*t*y*y2 + 4*t*s1^2 - 4*t*y1^2 - x^2*omF + 4*x^2 - s1
+critical C3 at m = 3 /4: -x^2*omF + 4*x^2
 complete

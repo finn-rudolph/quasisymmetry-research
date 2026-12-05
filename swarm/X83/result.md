@@ -1,0 +1,29 @@
+# X83 closes the varying-centre wall
+
+**(T) remains open.**
+
+**Exact, internally checked.** At every fixed complex profile with \(h_F\ne0,\ w_0\ne0\), a fixed-profile level-five invariant variety on the guarded chart has **no logarithmically regular divisorial prime over \(t=1/k=0\)**. This closes X78's varying-centre square-root wall in every residue dimension and at every ramification index. It uses X78's ACCEPTED 5(b) and C8. X83's new exclusion awaits independent review. It does not require X75's degree bound. [Written proof, guards and replay commands](wall.md).
+
+* On the ordinary wall, exact resultants in the ratios \(L/X,P/X,1/X^2\) exclude both \(F\) and \(G_8\) for varying \(B\). The \(G_8\) branch needs only the three mixed equations and tangency. Constant \(B\) is covered separately, even in an enlarged residue constant field. [F calculation](F_Q.txt), [G calculation](G_Q.txt), [constant amplitudes](constant_Q.txt).
+* On \(B=1\) the invariant divisor gcd over \(\mathbb Q(X)\) is 1. On \(B=4\) the only trajectory is \(L=4X/3,\ P=2X/3\) on precisely the one-parameter stratum proposed in the brief. Its first transverse equations have a nine-column determinant evaluating to \(-4940587520/9\) at \(X=2\) for both amplitude signs. It is consequently a unit at the varying residue. The valuation minimum gives the contradiction for every remaining parameter. [Profile ideal](exceptional.txt), [normal minors](normal.txt).
+
+**Exact residue calculation, internally checked.** At \(h_F=0,\ \beta=1,\ \omega_F=4,\ell_{FF}=-4,\ m_{FFF}=8\), with every other profile constant zero, all thirteen specialized initial rows admit \(X=L=0\), nonzero spin amplitude and zero normalized positive spin jets at **every rational spin weight \(0\le w<2\)**. The slope was imposed before collecting the rows. At this one profile the bounded, sub-square-root, square-root and super-square-root children of the parabolic node all survive the first faces. No formal lift or invariant variety has been constructed. [Finite lower-envelope calculation](parabolic_fan.py), [transcript](parabolic_fan.txt).
+
+**Written deduction, internally checked.** The non-generic surface-prime refinement by individual pole orders is unbounded. Primitive monomial valuations on the position base itself already give any prescribed rational pole order \(M/N\) for an independent position relative to \(t\). Also, over a general polar point, successive monomial blowups can delay the first nonconstant coefficient of any fixed finite list of positions and jets to arbitrarily large order. The bound 23 controls relative extension ramification and supports X78's generic-divisor sweep. It does not bound the order of \(t\) on an arbitrary position-base valuation. [Both constructions and their hypotheses](tree.md).
+
+## What failed and where the programme stops
+
+The depth-two tree records every log-regular node, the generic threefold branches, the dependent-position boundary and the global surface restrictions, with inherited referee grades. It gives the first unresolved equations and an exact input-weight catalogue indexed by row, profile and valuation. The parabolic open frontier increases from one node to four at the same profile. This meets P3's stated stop test. The first face fan is finite, while an all-prime enumeration by denominators or by the order of first residue variation has no uniform bound at the dependent-position node. A different finite proof using selected primes or whole intervals remains possible. This last assessment of strategy is heuristic. [Case tree and finiteness verdict](tree.md), [profile weights](face_weights.json), [sample readings](face_weights.txt).
+
+Thus any putative survivor at \(h_F\ne0\) has exclusively irregular polar primes. At \(h_F=0\) both irregular primes and the recorded log-regular strata remain. Generic C7 still needs independent position residues and bounded centre at \(p=1\). Neither the full (T), (R5), nor (N) follows. X75 verdict 9 and the supercritical velocity inputs keep their prior CLAIM grade.
+
+A direct four-variable invariant-ideal trial using \(G_8,H_{43}\) stopped at its 45-second limit modulo 32003. A direct characteristic-zero five-jet decomposition at \(B=4\) was interrupted. The rational charts, univariate gcds and normal minors above supersede both attempts. The brief's affine slice tests are unnecessary for the new exclusions. [Trial log](off_probe.txt).
+
+## Run state and ideas left to the orchestrator
+
+No active workstation runs or pending cluster requests. Every calculation used the lane runner. The time and resource estimates below are heuristic; these projects were not started.
+
+* Choose a distinguished surface prime over the generic \(t=0\) divisor in a two-position projection, then bound the degree of the remaining position over that projection. A proof of such a bound could avoid the non-generic blowup family. Estimate half a day of mathematical work before sizing an elimination.
+* On the parabolic flat data, compare the actual orders of \(x,\ell,Dz/z,T^{2}z\) and use the first nonvanishing transverse equations on an entire cone. The profile where every first face passes is a concrete test case. Estimate one workstation day, 1–3 GB, for the next layer.
+* On the generic \(p=m=1\) wall, exploit \(E\log r=-3\) to remove constants by differentiating in the varying \(r\), as on the varying-centre wall. The two unforced supercritical conics and the forced tie need separate equations. Estimate a half-day on the workstation for the first rank and degree measurements.
+* An independent referee can rederive the four wall face equations used off \(B=1,4\) and the nine normal rows at \(B=4\) from the raw Bishop equations. Estimate 1–2 hours and 3 GB. The first replay command in the proof regenerates the supplied thirteen faces byte-for-byte.

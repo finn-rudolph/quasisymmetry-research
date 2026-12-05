@@ -1,0 +1,30 @@
+w = 0 x and ell have zero residue, all normalized positive jets zero
+C3 -4 -hFF
+L4_W11 -2 4*(lFF + omF**2 - 6*omF + 12)
+W30 -3 12*lFF*omF + 3*lFF + 4*mFFF + 4*omF**3 + 3*omF**2 - 90*omF + 228
+H30 -3 -2*(9*hFF + 2*hFFF)/3
+H31 -1 4*hFF*omG
+H32 -1 A*(A*hFF - 4*lFF - 4*omF**2 + 24*omF - 48)/2
+H40 -4 -(75*hFF + 36*hFFF + 4*hFFFF)/6
+H41 -2 4*(6*hFF*lFG + 6*hFF*omF*omG - 3*hFF*omG + 2*hFFF*omG)/3
+H42 -2 A*(11*A*hFF + 2*A*hFFF - 24*lFF*omF + 14*lFF - 8*mFFF - 8*omF**3 + 14*omF**2 + 60*omF - 216)/4
+at all-zero profile, surviving obstructions [(1, 48), (2, 228), (6, -24*A), (10, -54*A)]
+w = 1/2 x and ell have zero residue, all normalized positive jets zero
+C3 -4 -hFF
+H30 -3 -2*(9*hFF + 2*hFFF)/3
+H32 -2 A**2*hFF/2
+H40 -4 -(75*hFF + 36*hFFF + 4*hFFFF)/6
+H42 -3 A**2*(11*hFF + 2*hFFF)/4
+H44 -2 -A**4*hFF/32
+at all-zero profile, surviving obstructions []
+w = 1 x and ell have zero residue, all normalized positive jets zero
+C3 -4 -hFF
+H30 -3 (9*A**2*hFF - 36*hFF - 8*hFFF)/6
+H32 -3 A**2*hFF/2
+H40 -4 -(75*A**4*hFF - 600*A**2*hFF - 144*A**2*hFFF + 1200*hFF + 576*hFFF + 64*hFFFF)/96
+H42 -4 -A**2*(11*A**2*hFF - 44*hFF - 8*hFFF)/16
+H44 -4 -A**4*hFF/32
+at all-zero profile, surviving obstructions []
+w = 3/2 x and ell have zero residue, all normalized positive jets zero
+at all-zero profile, surviving obstructions []
+complete

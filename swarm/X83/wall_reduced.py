@@ -2,18 +2,18 @@
 import argparse
 from pathlib import Path
 import sympy as sp
-from qslib import singular
 
 ap=argparse.ArgumentParser()
 ap.add_argument('branch',choices=['F','G','constant'])
 ap.add_argument('--show',action='store_true')
-ap.add_argument('--prime',type=int,default=0)
 a=ap.parse_args()
 X,B,L,P,u,v,du,dv=sp.symbols('X B L P u v du dv')
 l,p,H=sp.symbols('l p H')
 state=(B,l,p,H)
 source={k:sp.sympify(e) for k,e in (line.split('|') for line in Path('swarm/X83/brief/vwall_faces.txt').read_text().splitlines())}
 W,M=(source[k] for k in ('L4_W11','W30'))
+det=sp.Matrix([[sp.diff(f,z) for z in (u,v)] for f in (W,M)]).det()
+assert sp.factor(det+B*(B-1)*(B-4))==0
 fu,fv=next(iter(sp.linsolve((W,M),(u,v))))
 def scaled(f,d):
     # f/X^d is a rational function of H=1/X^2 after scaling.
@@ -36,6 +36,8 @@ N=fn(source['W31'],3)
 factors=sp.factor_list(sp.fraction(N)[0])[1]
 F,G=[f for f,e in sorted(factors,key=lambda k:sp.Poly(k[0],*state).total_degree()) if f.has(l,p)]
 omF,omG,hFF=sp.symbols('omF omG hFF')
+complete_C=source['C3']
+assert sp.expand(complete_C-complete_C.subs({hFF:0,omF:0,omG:0}) + hFF + 2*omG*X + omF*X**2)==0
 q=fn(source['C3'].subs({omF:0,omG:0,hFF:0}),2)
 print('N factors:',F,'; G degree in H:',sp.degree(G,H),'coefficient of H:',sp.factor(G.coeff(H)),flush=True)
 def on_chart(g,sub): return sp.factor(sp.cancel(g.subs(sub)))
@@ -57,6 +59,7 @@ if a.branch=="constant":
     raise SystemExit(0)
 if a.branch=='F':
     sub={p:sp.solve(F,p)[0]}
+    assert on_chart(D(F),sub)==0
     q=on_chart(q,sub)
     var=(B,l,H)
     field=[on_chart(A[i],sub) for i in (0,1,3)]
@@ -68,7 +71,7 @@ if a.branch=='F':
     main=numerator(cur)
     print('q/X^2',q,'field',field,flush=True)
     print('Q3 factors',[(str(f) if sp.Poly(f,*var).total_degree()<5 else 'deg '+str(sp.Poly(f,*var).total_degree()),e) for f,e in sp.factor_list(main)[1]],flush=True)
-    base=[main]
+    equation=main
     gd=B*(B-1)*(B-4)*H*(H-1)
 else:
     # The G equation is affine in the weight-two ratio H.
@@ -78,15 +81,9 @@ else:
     var=(B,l,p)
     field=[on_chart(A[i],sub) for i in (0,1,2)]
     tangent=on_chart(D(G),sub)
-    q1=sp.cancel(2*q+D(q)/(H-1))
-    # H43 uses q(X) and d q/dX, after eliminating hFF,omG,omF.
-    q0s,q1s=sp.symbols('q0s q1s')
-    f=sp.expand(source['H43'].subs({hFF:X**2*(q0s-q1s),omF:0,omG:X*q1s/2}))
-    hh=on_chart(fn(f,3).subs({q0s:q,q1s:q1}),sub)
     gd=numerator(B*(B-1)*(B-4)*co)*numerator(sub[H])*numerator(sub[H]-1)
-    base=[numerator(tangent),numerator(hh)]
-    print('tangency factors',[(f if sp.Poly(f,*var).total_degree()<3 else sp.Poly(f,*var).total_degree(),e) for f,e in sp.factor_list(base[0])[1]],flush=True)
-    print('H43 factors',[(f if sp.Poly(f,*var).total_degree()<3 else sp.Poly(f,*var).total_degree(),e) for f,e in sp.factor_list(base[1])[1]],flush=True)
+    equation=numerator(tangent)
+    print('tangency degree',sp.Poly(equation,*var).total_degree(),flush=True)
 if a.show: raise SystemExit(0)
 from wall_resultants import check
-check(var,field,base,gd)
+check(var,field,equation,gd)

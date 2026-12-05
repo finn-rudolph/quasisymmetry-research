@@ -12,3 +12,4 @@ H41 : free symbols ['L', 'X', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG', 
 H42 : free symbols ['L', 'X', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG', 'u0']
 H40 : free symbols ['L', 'X', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'u0']
 variables: ['L', 'X', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'u0', 'u1', 'u2', 'u3', 'u4', 'u5', 'u6']
+INTERRUPTED by lane while computing the jet decomposition (exit 130). No answer from this run. Exact replacement: wall_exceptional.py.

@@ -9,7 +9,7 @@ import sys
 import sympy as s
 
 sys.path.insert(0, str(Path("swarm/X78/review/cont/wall").resolve()))
-from own_engine import load_raw, polarized, make_face, evaluate, PROF
+from own_engine import load_raw, polarized, make_face, evaluate
 
 X,T,free,b=s.symbols("X T free b")
 n=s.symbols("n0:9")           # jets D^i(l-4x/3)
@@ -77,38 +77,28 @@ def main():
             assert s.expand(col-b*col.subs(b,1))==0
             row=row.subs(b,1)   # final T column represents bT
             rows[key]=row
-        print('A',A,'free parameter in', [key for key,row in rows.items() if row.has(free)], flush=True)
-        # Forcing may depend on the remaining profile. Treat each monomial
-        # free^j bT as an extra independent column.
-        rows={key:row for key,row in rows.items() if not row.subs(T,0).has(free)}
-        print("retained", list(rows), flush=True)
-        for order in range(2,7):
-            system=[]
-            tags=[]
-            for key,f in rows.items():
-                g=f
-                for j in range(order+1):
-                    if any(g.has(z) for z in (*n[order+1:],*v[order+1:])): break
-                    if not g: break
-                    system.append(g)
-                    tags.append((key,j))
-                    g=linD(g)
-            cols=[z for z in normal if any(f.has(z) for f in system)]
-            point=2
-            extra=max(s.degree(s.diff(f,T),free) for f in system)
-            extra=max(0,extra)
-            M=s.Matrix([[s.diff(f,z).subs({X:point,free:0}) for z in cols]
-                        + [s.expand(s.diff(f,T)).coeff(free,j).subs(X,point) for j in range(1,extra+1)] for f in system])
-            cols += [free**j*T for j in range(1,extra+1)]
-            rr,idx=M.T.rref()
-            print('order',order,'size',M.shape,'rank',len(idx), flush=True)
-            if len(idx)==len(cols):
-                assert all(z in cols for z in (T,n[0],v[0]))
-                det=M[list(idx),:].det()
-                assert det!=0
-                print('X =',point,'columns',cols,'rows',[tags[i] for i in idx],'det',det,flush=True)
-                break
-        else:
-            print('NO FULL MINOR'); raise SystemExit(3)
+        selected=[]
+        tags=[]
+        for key in ('C3','L4_W11','W30','W31','H30'):
+            selected.append(rows[key])
+            tags.append((key,0))
+            if key!='W31':
+                selected.append(linD(rows[key]))
+                tags.append((key,1))
+        cols=(*n[:3],*v[:4],T)
+        matrix=[]
+        for form in selected:
+            # Check the claimed linear representation as a polynomial identity
+            # before evaluating a single coefficient at X=2.
+            linear_coeffs=[s.diff(form,k).subs(free,0) for k in cols]
+            mcoeff=s.expand(s.diff(form,T)).coeff(free,1)
+            model=sum(c*k for c,k in zip(linear_coeffs,cols)) + mcoeff*T*free
+            assert s.expand(model-form)==0
+            matrix.append(linear_coeffs+[mcoeff])
+        mat=s.Matrix(matrix)
+        assert mat.free_symbols<={X}
+        det=mat.subs(X,2).det()
+        assert det==-s.Rational(4940587520,9)
+        print("A",A,"X = 2","columns",[*cols,free*T],"rows",tags,"det",det,flush=True)
     print('verified both signs')
 if __name__=='__main__': main()
