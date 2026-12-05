@@ -46,9 +46,10 @@ request, S4 by hand, X72's write-up, P6's map.
   X75 and X73 REVIEW addenda). For the merge: one unit with X84 (REVIEW..REVIEW_3, addenda 1-4), X86 (REVIEW_1 + addendum,
   REVIEW), X78 addenda, X88, X75 and X73 addenda; replacement texts in the addenda. Caveat in X75's addendum: the formal
   version [29f45d4d](d) assumes D not identically 0 on the curve (unused by (T)). Not committed: regenerable .pkl files.
-- **Theorem 1 chain audit RUNNING** (not a lane; the user, 5 Dec 18:22; Opus on API, api:56b03ffc..., cores 12-15,
-  2 GB, cap $40; ID T1A; log api_T1A.jsonl): prompt and results in `rounds/R16/theorem_1_audit/` (PROMPT.md, AUDIT.md).
-  When done: check it wrote only there, commit, report to the user.
+- **Theorem 1 chain audit done** (18:39, $5.95; `rounds/R16/theorem_1_audit/AUDIT.md`): on the reviews' grades,
+  (T) at h_F != 0 => (N) (so (N_sigma), Theorem 1's conclusion without (AX)); missing only M1 (a referee reads the
+  nine-step composition, CLAIM) and M2 (graph merge; fix (T)'s wording: Da Db guard, D not identically 0).
+  Proposed to the user: M1's referee, a different model (Fable on API).
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
@@ -60,7 +61,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
   credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
   from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 free; 8-11 X87 (4 GB); 12-15 the Theorem 1 audit (2 GB); 16-19 mine.
+- **Cores now:** 0-7 free; 8-11 X87 (4 GB); 12-15 free; 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
