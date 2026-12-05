@@ -42,10 +42,10 @@ request, S4 by hand, X72's write-up, P6's map.
   both addenda (Addendum 2's list of what the tree rests on overstated). Not committed: regenerable .pkl files.
 - **X78 late check done** (API, 17:20, $10.97): verdicts 1 and 4 ACCEPTED. For the merge: X78 REVIEW.md's three
   addenda together with X88 and X84/X86 (proposed [29f45d4d] text in the 2026-12-05 addendum).
-- **(T) at h_F != 0, still below ACCEPTED:** the ratios F/(VL) = 1/4, 1, -1/3 (X84 REVIEW_3 Addendum 3); the surface
-  exclusion's inputs (X84 REVIEW verdict 1): X75's transverse-divisor reduction (= [29f45d4d](d), X78 7(a)) and X73
-  one_slope.md complex case (X73 verdict 2). Referee RUNNING on these (the user; API, api:ee4af860..., from 17:21,
-  cores 0-7, 3 GB, cap $40; log api_X84_surface.jsonl): addenda to X84 REVIEW_3, X75 REVIEW, X73 REVIEW.
+- **(T) at h_F != 0: every item ACCEPTED on the reviews' grades** (last checks 18:12, $14.28: X84 REVIEW_3 Addendum 4,
+  X75 and X73 REVIEW addenda). For the merge: one unit with X84 (REVIEW..REVIEW_3, addenda 1-4), X86 (REVIEW_1 + addendum,
+  REVIEW), X78 addenda, X88, X75 and X73 addenda; replacement texts in the addenda. Caveat in X75's addendum: the formal
+  version [29f45d4d](d) assumes D not identically 0 on the curve (unused by (T)). Not committed: regenerable .pkl files.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
@@ -57,7 +57,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
   credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
   from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 the ratios/surface referee (3 GB); 8-11 X87 (4 GB); 12-15 free; 16-19 mine.
+- **Cores now:** 0-7 free; 8-11 X87 (4 GB); 12-15 free; 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet

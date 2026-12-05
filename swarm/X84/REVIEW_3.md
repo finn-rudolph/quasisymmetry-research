@@ -676,3 +676,146 @@ h_F != 0 would rest only on dim S <= 3, X78's reduction and the surface exclusio
 
 **Reproduction.** Run `bash swarm/X84/review/c6/RUN.sh`. It makes 7 runs of 13-107 s each, all within 1 GB. The
 `.pkl` files are regenerable: `angular_own.py` writes them.
+
+## Addendum 4 2026-12-05: the ratios F/(VL) = 1/4, 1, -1/3, and the surface exclusion's inputs (Addendum 3, Next steps)
+
+Late referee (Opus, API credits), cores 0-7, 3 GB. These are the last items under (T) at h_F != 0 still accepted in
+outline. A fork of this referee did the ratio computations on cores 0-3 at 1 GB. Its scripts, transcripts, `RUN.sh`,
+`TIMES.txt` and report are in `review/c7/`.
+- The referee read the report and the transcripts, checked the argument below, and reran `ratios.py plain` (25 s) and
+  `lam_exact.py` (4 s). Both transcripts are identical (times excepted).
+- The two surface inputs were checked by the referee: X75 `REVIEW.md` and X73 `REVIEW.md`, addenda of this date.
+- The graph is unchanged.
+
+**Engine.**
+- The engine is `review/c6/free.py` (Addendum 3) with rows from `review/eng.py`. o, k = c K_0/(4 - o) and all 13
+  profiles are symbolic, and c, d, V are symbolic.
+- No lane code is used. `speed_faces.md`, `meet_certificate.txt` and `quarter.txt` serve only as data for comparison.
+- In the s -> 0 limit, each effective row (W, H, B, B2, H43, H44, Z and their derivatives) is a monomial in c, d, V
+  times a polynomial in (a, j, f, w, o, k) (`ang_plain.txt`, 89 s). So the decisive numbers are free of positions and
+  of the other profiles.
+- The reflected orientation gives the same polynomials, up to the sign of the W-odd rows (`ang_reflect.txt`).
+
+**Uniformity in s.** For each ratio the conclusion reads "a test row on a regular graph = (small variable)^m times a
+unit". Two parts give it:
+- (S0) The graph pivot and the leading coefficient at s = 0, f = f0, from the polynomials above.
+- (U) The lower Taylor coefficients vanish identically in (s, f - f0).
+  - At generic (s, f) they vanish by identities that are exact in L. These are the base models (`c6/lin_exact.py`)
+    and the unrestricted-speed identities (`c6/affine_exact.py`); both were rerun here and are identical. At
+    f = 1/4 one more identity is needed: lambda_B, done exactly here.
+  - The graphs at f0 are regular in (small variable, s, f - f0) jointly. On the generic set they are reparametrizations
+    of the ordinary simple-root graph, so the coefficients continue analytically.
+  - Example, f = -1/3. Near f0 the a-graph and the ordinary w-graph are one curve. Off f0 it has a simple zero
+    a = A_1 n + ... with A_1 != 0, so B = O(a^3) = O(n^3) there. Hence b_0 = b_1 = b_2 = 0 off f0, so identically.
+  - Since every graph is regular jointly in s, this covers s >> a, s ~ a and s << a at once, i.e. every 1 < p < 2.
+
+**f = -1/3 (affine sheet): ACCEPTED** (`ratios_plain.txt`).
+- W at a = 0 is -n^2/9 + ... in n = w - phi, with no linear term. The a-pivot is 7/648, and the graph is
+  a = (72/7) n^2 + ..., with a = 0 at n = 0 for all s, f (the base model).
+- On this graph B, B2, H43, H44, Z, DW, DB, DB2 and DZ vanish through n^2. Their n^3 coefficients are pure numbers,
+  for example B: 8/7, the lane's limit.
+- So B = n^3 times a unit, which gives n = 0 and a = 0.
+- K_0 stays free, and no transcendence is used.
+- Sample checks: at f = -1/3 + 1/97 and -1/3 - 2/89, B again vanishes through n^2.
+
+**f = 1/4 (radial graph): ACCEPTED.**
+- At the base, H's w-pivot is -7/192 and W's w-derivative is 0.
+- lambda_B exactly in L, all profiles (`lam_exact.txt`): D_B = D_W (L(c + d) - 24(Ud + Vc))/(32c). So
+  lambda_B = (L(c + d) - 24(Pd + Vc))/(32c) is a polynomial, regular for every s, and -3/4 at s = 0. The lane's factor
+  512UV - 24L(U + V) + L^2 divides D_B.
+- (R - lambda_R W) on the H graph has zero a^0 and a^1 coefficients for every row.
+- The a^2 coefficient of the B combination is -3k(512k - 173)/112, and the gcd over all rows is k (as the lane says).
+  K_0 = 0 follows from B alone by the transcendence of c-bar, the device of verdicts 1 and 4. At s = 0 it also follows
+  from B together with DW, whose coefficient is k(1024k - 437).
+- At k = 0 two coefficients are the lane's exactly (ratio 1):
+  - W on the H graph: a^2 (10192o - 39085)/6272;
+  - the B combination: a^3 (-3(93520o - 377093)/1568).
+
+  Their resultant in o is 564307968.
+- Verdict 5 (f1) was at fixed valuation with a numeric profile. It is now checked for every s, with symbolic profiles.
+
+**f = 1 (the base rates meet): ACCEPTED.**
+- Every row at a = 0 is divisible by b0 = w(16w - (1 - f)), with f symbolic. At the meeting point C_W = 1/16, and
+  G_B's w-pivot is -9/128 (the lane's value).
+- On the G_B graph, G_H has constant term -k/12, so K_0 = 0.
+- At k = 0, H, G_DW, G_DB and G_DB2 vanish through a^1. Their a^2 coefficients are:
+
+  | Row | a^2 coefficient |
+  |---|---|
+  | H | 8(10o - 37)/9 |
+  | G_DW | -7(8o - 29)/768 |
+  | G_DB | -(3280o - 10213)/18432 |
+  | G_DB2 | (2608o - 7777)/18432 |
+
+  These are Addendum 1's four factors and `meet_certificate.txt`'s. Their Groebner basis in Q[o] is [1].
+- The divisibility by the base pair holds for every s: both base rates solve every row exactly (`lin_exact`), so the
+  quotient C_R is regular, including where the rates meet. With (U) this covers s >> a (p < 4/3). Addendum 1 had no
+  run there.
+
+**Errors.**
+- None, in `speed_faces.md` or in Addenda 1 and 3.
+- Precision (`speed_faces.md`:47, "the quadratic coefficients at f = 1/4, s = 0 have gcd k"): B alone also allows
+  k = 173/512. The gcd needs a second row, or the transcendence of c-bar.
+
+**Not machine-checked.**
+- The continuation step (U). It is written out above and read; it is the lane's argument.
+- lambda_DW for every s. It is not needed, given the transcendence.
+- The frozen-speed device. It is ACCEPTED in REVIEW_2 verdict 1 and is not checked again.
+
+**Grade.**
+- Verdict 5 (f1) and Addendum 1 (f = 1, -1/3): accepted in outline -> **ACCEPTED** (local arguments).
+- With Addendum 3, verdict 5 is ACCEPTED in all items. The stationary conic at 1 < p < 2 off region I is **ACCEPTED**.
+
+**The surface exclusion's inputs** (X84 `REVIEW.md` verdict 1, Inputs and "Level of the resulting fact"):
+- **X75's transverse-divisor reduction: ACCEPTED** (X75 `REVIEW.md`, addendum 2026-12-05).
+  - It is a proof check, and its inputs are ACCEPTED: the pole part of [58f63063] (M137) and [c398917b].
+  - On a transverse disc the arclength lemma needs no global n = 1 step.
+  - Side note for [29f45d4d](d), X78 7(a), which is not used here: the formal version needs D not identically 0 on the
+    curve. A curve of stationary states inside S would escape it.
+- **X73 `one_slope.md`, complex case: ACCEPTED** (X73 `REVIEW.md`, addendum 2026-12-05).
+  - Own exact faces on model curves with symbolic exponents and a correction symbol:
+    - for d > 0: -4L^2(d + 1), -8L^2(L + 1), -4L^3 d(d + 1);
+    - for l ~ -k: 1/2, (4V + 1)/2 with -2(20V - 1), and 2Vm^2.
+  - The bounded case was cross-checked (Groebner basis [1]).
+  - The section was derived from the level-two equations, and the bar exchange was checked on all 13 rows.
+- So the surface exclusion at h_F != 0 (verdict 1) is **ACCEPTED** as a fact: it was ACCEPTED as an argument, and
+  all its inputs are now ACCEPTED (X83 verdict 1 was already).
+
+**Effect on (T) at h_F != 0.** Addendum 3 listed four items still below ACCEPTED:
+- dim S <= 3: ACCEPTED, by X88 verdict 1 (X78 `REVIEW.md`, addendum 2026-12-05);
+- X78's reduction to the generic position prime: ACCEPTED, by the same X78 addendum;
+- the surface exclusion's inputs: ACCEPTED here;
+- the ratios: ACCEPTED here.
+
+Every local item of the tree was already ACCEPTED, including X86 `REVIEW_1.md` verdicts 11 and 12 (addendum
+2026-12-05). So, on the reviews' grades, **(T) at h_F != 0 holds at ACCEPTED level in both halves**: surfaces (X84
+verdict 1) and threefolds (X78 verdicts 1 and 4, C7; X84; X86). The graph does not show this yet. It needs the
+pending merges together: X84 REVIEW to REVIEW_3 with all addenda, X86, X78's addenda, X88, and the X73 and X75
+addenda of this date.
+
+**Relation to the graph.** These texts amend the earlier proposals.
+- Entry 1, as amended by Addenda 1 and 3: replace "for 1 < p < 2 off region I: ACCEPTED, except the ratios
+  F/(VL) = 1/4, 1, -1/3 on p = 2 delta, which are accepted in outline" by "for 1 < p < 2 off region I: ACCEPTED,
+  including the ratios F/(VL) = 1/4, 1, -1/3 on p = 2 delta (REVIEW_3 verdict 5; addenda 1, 3, 4; uniform in s,
+  symbolic profiles, `review/c7/`)".
+- X84 REVIEW Relation 1 ("No invariant surface at h_F != 0"):
+  - in the heading, replace "[ACCEPTED argument; inputs accepted in outline]" by "[ACCEPTED]";
+  - under "Uses", replace "(X75 `orbit_closure.md`, last section; accepted in outline, X84 REVIEW)" by "(X75
+    `orbit_closure.md`, last section; ACCEPTED, X75 REVIEW addendum 2026-12-05)";
+  - replace "X73 `one_slope.md`, complex case (accepted in outline)" by "X73 `one_slope.md`, complex case (ACCEPTED,
+    X73 REVIEW addendum 2026-12-05)";
+  - replace "**Level.** Accepted in outline." by "**Level.** ACCEPTED (X84 REVIEW_3 addendum 4)".
+- [29f45d4d]: the evidence entry for "every divisor over k = infinity is invariant" proposed in the X75 addendum.
+- [d5aef20e]: the note change proposed in the X73 addendum.
+
+**Next steps.**
+- Graph merge of the whole (T) chain at h_F != 0 in one pass. The reviews carry the texts. After it, the
+  graph's (T) entry at h_F != 0 can be marked ACCEPTED.
+- Optional: make step (U) a machine check (Taylor coefficients with f - f0 symbolic). A sympy attempt hit the time
+  limit; flint would do it.
+- For X78 7(a) (not needed for (T)): close the stationary-curve case named above.
+
+**Reproduction.** Run `bash swarm/X84/review/c7/RUN.sh`. It makes 9 runs of 15-89 s each, about 6 min in all, at
+1 GB. A full rerun by the fork reproduced every transcript (times excepted). The `.pkl` files are regenerable:
+`ang.py` writes them. One exploratory run with f - f0 symbolic was stopped at the time limit; it is unfinished and not
+used.

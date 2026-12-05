@@ -433,3 +433,82 @@ From the repository root; times on the workstation, cores 0-3:
 - `swarm/X75/review/faces_samples.sh` and `swarm/X75/review/denominators.sh`: samples.
 
 msolve inputs were written outside the repository; some exceed 2 MB.
+
+## Addendum 2026-12-05: "Transverse divisors give ordinary Puiseux ends" (`orbit_closure.md`, last section): ACCEPTED
+
+Late referee (Opus, API credits), cores 0-7. Requested as an input of X84's surface exclusion (X84 `REVIEW.md` verdict 1,
+Inputs: accepted in outline there). X78 verdict 7(a) and [29f45d4d](d) state the formal-curve version of the same
+step. This is a proof check; there is no new computation. The graph is unchanged.
+
+**Statement as used.** Fix complex constants. Let S be an irreducible D-invariant subvariety of the guarded chart
+(K Kbar Q Qbar w_0 != 0) with D not identically 0 on S, on which the level <= 5 rows hold in C(S), and on which
+k = K Kbar is nonconstant. This holds for the Zariski closure of a moving orbit and for X84's surfaces. Let S~ be a
+smooth proper model on which k: S~ -> P^1 is a morphism. Then every prime divisor H over k = infinity is invariant for
+the saturated foliation of D. The section states this in all dimensions; X84 uses it for surfaces, with t = 1/k.
+
+**Proof read line by line.** Each step was checked:
+1. **Saturation.** On a smooth variety, the saturation of O D in the tangent sheaf is reflexive of rank 1, hence a line
+   bundle. Its local generator v vanishes only in codimension >= 2, so v(p) != 0 at a general point p of H.
+   - Invariance of H means v(u) is in (u) for a local equation u of H. It depends only on the DVR O_{S~,H} and D. So it
+     is a property of the divisorial valuation and not of the model. X84 needs this: its prime is a divisorial
+     valuation, which is a divisor on some smooth proper model where k is a morphism.
+   - If H is not invariant, v(u)(p) != 0 at a general p.
+2. **General point.** Choose p away from:
+   - the other components of the divisors of the finitely many functions used (state functions, row denominators,
+     guards);
+   - the factor f in D = f v.
+
+   Each of these meets H in a proper closed subset. Near p every such function is u^e times a unit.
+3. **The leaf.** The leaf Delta through p is a holomorphic disc. Since v(u)(p) != 0, t = u|Delta is a coordinate on
+   Delta. On Delta:
+   - every function is t^e times a unit;
+   - the guards are nonzero and the rows hold on Delta \ {p};
+   - k = t^(-N) times a unit, with N = ord_H(1/k) >= 1;
+   - D|Delta = f v(u) d/dt, and f v(u) = t^e times a unit is nonzero, so l = Dk/k is not identically 0.
+
+   After t -> t * unit^(1/N), all functions are convergent Puiseux series in k^(-1/N), and D = l k d/dk.
+4. **This is exactly the setting of the pole classification.** M137 `a_proof.md` (the ACCEPTED proof of the pole part of
+   [58f63063], M137 REVIEW verdict 1) starts from "every function is a Puiseux series in k at the place, and D = l E,
+   E = k d/dk, l not identically 0". It uses nothing global. So the end of Delta is of type 1, 2 or 3.
+5. **The exclusions are local.**
+   - Alternatives 1 and 3 (`alt1.md`, `alt1_zero.md`, `alt1_half.md`, `alt1_rone.md`, `alt3.md`) use first-exponent
+     recurrences and finite-jet identities in the Puiseux field.
+   - Alternative 2 needs `arclength.md`. On Delta, ord_t k = -2n, so sigma = t^n times a unit. A local square root of k
+     exists. Torsion is bounded (type 2), so exp(int i tau d sigma) is a holomorphic unit and gives the Bishop lift. The
+     Kovalevskaya argument (integer spectrum -1, 0, 0, 1, 1, 2, 2, 3, 4) puts the Bishop state in C((sigma)) for any n.
+   - Only the last paragraph of `arclength.md` (n = 1, by a uniformizer of the global function field) is global, and
+     it is not needed. `alt2.md` uses only the Laurent expansions in sigma; its line 7 says so.
+   - So [c398917b] excludes the end at every choice of constants. A transverse H is impossible.
+
+**Inputs and their grades:**
+- the pole part of [58f63063]: ACCEPTED (M137 REVIEW verdict 1);
+- [c398917b]: ACCEPTED (this review's verdicts 2-6; for h_F = 0, M137 REVIEW verdict 2);
+- `arclength.md` without its last paragraph: ACCEPTED (verdict 2).
+
+The X84 referee's "accepted in outline" and X78's "inherits the grades of [58f63063] and of X75's verdicts 1-6" were
+set before M137 upgraded those inputs.
+
+**Grade.** The reduction: **ACCEPTED**, for prime divisors over k = infinity, at all constants (so h_F != 0 as X84
+needs, and h_F = 0 too). A transverse divisor over k = 0 gives the zero restrictions ([58f63063] (C), ACCEPTED by
+M137 verdict 3) by the same argument. Those are restrictions, not an exclusion.
+
+**A precision for the formal version** ([29f45d4d](d), X78 7(a); not used by X84, not regraded here).
+- Step 3 used f|Delta != 0. That holds because p is general on a transverse divisor.
+- For a formal invariant curve through a point of the polar fibre, the corresponding assumption is that D does not
+  vanish identically on the curve. X78's "the unit of proportionality to D is a nonzero Laurent series" assumes this.
+- A curve of stationary (Killing) states inside S along which k varies would be invariant with D = 0 on it. The guards
+  do not exclude it. Such a curve is algebraic, so it is not a divergent branch.
+- X78's tree-fibre argument (7(c)) should say that it excludes this case, or why it cannot occur.
+
+**Relation to the graph.**
+- [29f45d4d] (a) bundles "every divisor of S over k = infinity is invariant" with the CLAIM items of verdict 9. Proposed:
+  move that clause into its own evidence entry, "[proved | ACCEPTED] Transverse divisors give ordinary Puiseux ends:
+  for an irreducible D-invariant subvariety of the guarded chart on which levels <= 5 hold and k varies, every prime
+  divisor over k = infinity on a smooth proper model with k a morphism is invariant for the saturated foliation, at all
+  constants (X75 `orbit_closure.md`, last section; X75 REVIEW addendum 2026-12-05). Uses [58f63063] (pole part),
+  [c398917b]."
+- The rest of (a) stays CLAIM. (d) is unchanged.
+
+**Effect.** This is the first input of X84's surface exclusion (X84 `REVIEW.md` verdict 1). With X73's `one_slope.md`
+(X73 REVIEW addendum of this date, ACCEPTED) and X83 verdict 1 (ACCEPTED), the surface exclusion at h_F != 0 is
+ACCEPTED. See the X84 `REVIEW_3.md` addendum of this date.

@@ -253,3 +253,79 @@ M132's results (P*, the helical level-5 statement) are not yet in the graph; X73
 4. **Level 6 as a filter.** If level 5 leaves exceptional loci, test them at level 6 with the independent engine
    (raised to degree 6) or M126's engine extended by c_6; each level adds first integrals (Tools, first item).
 5. Graph merge: the proposed texts above; M132's facts first, since X73's statements cite them.
+
+## Addendum 2026-12-05: verdict 2, complex case (`one_slope.md`): accepted in outline -> ACCEPTED
+
+Late referee (Opus, API credits), cores 4-7, 1 GB. Requested as an input of X84's surface exclusion (X84 `REVIEW.md`
+verdict 1, Inputs; X84 `REVIEW_3.md` Addendum 3). Own script `review/late/os_faces.py`, transcript `os_faces.txt`,
+`RUN.sh`. It uses the rows of verdict 0 (X64 C3, `brief/res_L45.json`) and the row evaluator of `review/cc_indep.py`
+(copied); no lane code. The graph is unchanged.
+
+**What was missing** (verdict 2): an own recomputation of the d > 0 faces and of the l ~ -k table.
+
+**Route.** Not the lane's term lists. The unreduced rows are evaluated exactly on a model curve with a symbolic
+exponent, and with a correction symbol:
+- part A: l = L k^d (1 + E k^-s);
+- part B: v = 2 Qbar_0 = V k^m (1 + E k^-s), i.e. l = U/k + 2a - k - v/k;
+- with D k = k l, D k^d = d l k^d, D k^-s = -s l k^-s.
+
+The E-free part gives the leading coefficient on each exponent range; all breakpoints of the exponent lines are
+checked. On every range, no term containing E has exponent (at s = 0) above that leading exponent. So each leading
+coefficient holds for every Puiseux series with the given leading term, including the case where a nominal jet
+coefficient vanishes.
+
+**Results** (`os_faces.txt`, 1 s):
+- **Part A, unreduced C3, l ~ L k^d.** C3 = -2k^2 (Dn - P), so these are the lane's faces times -2k^2:
+  - 0 < d < 1: leading coefficient -4L^2(d + 1) at k^(3+2d);
+  - d = 1: -8L^2(L + 1);
+  - d > 1: -4L^3 d(d + 1) at k^(2+3d).
+
+  So only d = 1, L = -1 remains, as in `one_slope.md`.
+- **Part B, l ~ -k.**
+  - m < 1: C3 has 1/2 at k^4.
+  - m = 1: C3 has (4V + 1)/2; L4_W11/i has -2(20V - 1). They have no common root.
+  - 1 < m < 2: C3 has 2V m^2 at k^(3+m).
+
+  This is the lane's table exactly. W11 at 1 < m < 2 (4V(m^3 + m^2 - 4m - 8), no root there) is not needed.
+- **Bounded l, a cross-check by the same route** (l = L + E k^-s). The leading coefficients of unreduced C3, W11/i and
+  H03 are the lane's three equations, up to factors:
+  - 4U + 3a^2 - 11aL - 4L^2;
+  - 4(a^2 - 2aL + 4L^2);
+  - -(6U + 7a^2 - 62aL - 80L^2)/6.
+
+  With U inverted, the lex Groebner basis is [1].
+- **The section from level two.** The section is K = 1, Q_0 = 1/2, Qbar_0 = (U + k(2a - k - l))/2, twist 2(a - k). It
+  is derived from the level-two equations of `review/indep_engine.py` (D K = g - 2 Kbar Q, D g = h_F K - 2 gbar Q and
+  the barred pair), written in invariants:
+  - D K/K = a - 2kq and D Kbar/Kbar = b - 2 qbar/k;
+  - D a = h_F - a^2 - 2kq(b - a) and D b = h_F - b^2 - 2(qbar/k)(a - b);
+  - here b = a + U/k and q = Q/K^2, qbar = Qbar K^2.
+
+  D a = 0 gives q = 1/2. l = D K/K + D Kbar/Kbar gives qbar. The barred g equation then holds identically. The four
+  residuals are 0. delta = K gbar - Kbar g is constant on solutions (direct computation), so the dilation to
+  delta/U = 1 is legitimate.
+- **The bar exchange** (K <-> Kbar, g <-> gbar, u <-> ubar, Q_j <-> Qbar_j, i -> -i, constants fixed) maps each of the
+  13 raw rows to its partner with sign +: C3 and W11 to themselves, H_pq to H_qp, W12 to W21. This is the step "exchanging the barred
+  variables" for gbar/Kbar constant.
+
+**Logic, read again.**
+- The algebraicity step (resultant 1357824) and the bounded equations were already re-derived by `os_indep.py`.
+- In the bounded case the n-terms are of lower order: the weights (k, l, n) = (1, 1, 2) bound the k-power of every
+  n-term by the leading k-power, and the cross-check above confirms it.
+- Places over k = infinity exist in the function field C(k, l, n), and D = k l d/dk acts termwise. The three cases
+  (bounded l; l ~ L k^d with d > 0; l ~ -k with v = o(k^2), m < 2) cover every place.
+
+**Grade.** Verdict 2, complex case: accepted in outline -> **ACCEPTED**. Every step now has an own check: the
+algebraicity resultant, the bounded case, the d > 0 faces, the l ~ -k table, the section and the exchange.
+
+**Relation to the graph.** [d5aef20e] note: replace "The complex case of the stationary slope is accepted in outline
+(verdict 2; missing: an own recomputation of the d > 0 faces and of the l ~ -k table)" by "The complex case of the
+stationary slope is ACCEPTED (X73 REVIEW verdict 2 and its 2026-12-05 addendum: own exact model-curve faces,
+`review/late/os_faces.txt`)". In the verdict text, "Real case ... ACCEPTED (verdict 2)" becomes "Real and complex
+case ACCEPTED (verdict 2, addendum 2026-12-05)". Add `swarm/X73/review/late/os_faces.txt` to its files.
+
+**Effect.** This is one of the two inputs of X84's surface exclusion (X84 `REVIEW.md` verdict 1); see the X84
+`REVIEW_3.md` addendum of this date.
+
+**Reproduction.** `bash swarm/X73/review/late/RUN.sh` (1 s, 90 MB). A rerun gives an identical transcript (times
+excepted).

@@ -1,0 +1,62 @@
+== bar exchange (K<->Kb, g<->gb, u<->ub, Q_j<->Qb_j, i -> -i) on the raw rows; partner row H_pq <-> H_qp, W_pq <-> W_qp
+  G-odd constants flipped = False: C3->C3:+ L4_W11->L4_W11:+ L4_H03->L4_H30:+ L4_H12->L4_H21:+ L4_H21->L4_H12:+ L4_H30->L4_H03:+ L5_W12->L5_W21:+ L5_W21->L5_W12:+ L5_H04->L5_H40:+ L5_H13->L5_H31:+ L5_H22->L5_H22:+ L5_H31->L5_H13:+ L5_H40->L5_H04:+
+  G-odd constants flipped = True: C3:NO L4_W11:NO L4_H03:NO L4_H12:NO L4_H21:NO L4_H30:NO L5_W12:NO L5_W21:NO L5_H04:NO L5_H13:NO L5_H22:NO L5_H31:NO L5_H40:NO
+
+== section of one_slope.md from level two (a constant, delta = k (b - a) = U, h_F = a^2 + U)
+   D a = 0 (fixes q = 1/2): residual 0
+   l = D K/K + D Kb/Kb (fixes qb): residual 0
+   D b from the barred g equation: residual 0
+   twist D K/K = a - k: residual 0
+
+== part A: l ~ L k^d, d > 0 (curve l = L k^d (1 + E k^-s)); unreduced C3
+-- part A, C3: 79 terms, 23 (e, mu, nu) groups, 0.0 s
+   d in (0, 1/3): leading k^(3 + 2 d): -4*L**2*(d + 1);  E-terms above it: none
+   d in (1/3, 1/2): leading k^(3 + 2 d): -4*L**2*(d + 1);  E-terms above it: none
+   d in (1/2, 1): leading k^(3 + 2 d): -4*L**2*(d + 1);  E-terms above it: none
+   d in x = 1: leading k^5: -8*L**2*(L + 1);  E-terms above it: none
+   d in (1, 2): leading k^(2 + 3 d): -4*L**3*d*(d + 1);  E-terms above it: none
+   d in (2, None): leading k^(2 + 3 d): -4*L**3*d*(d + 1);  E-terms above it: none
+
+== part B: l ~ -k, v = 2 Qbar0 = V k^m (1 + E k^-s), m < 2; unreduced C3 and L4_W11
+-- part B, C3: 140 terms, 27 (e, mu, nu) groups, 0.0 s
+   m in (None, -2): leading k^(4 + 0 m): 1/2;  E-terms above it: none
+   m in (-2, -1): leading k^(4 + 0 m): 1/2;  E-terms above it: none
+   m in (-1, 0): leading k^(4 + 0 m): 1/2;  E-terms above it: none
+   m in (0, 1/2): leading k^(4 + 0 m): 1/2;  E-terms above it: none
+   m in (1/2, 2/3): leading k^(4 + 0 m): 1/2;  E-terms above it: none
+   m in (2/3, 1): leading k^(4 + 0 m): 1/2;  E-terms above it: none
+   m in x = 1: leading k^4: (4*V + 1)/2;  E-terms above it: none
+   m in (1, 4/3): leading k^(3 + 1 m): 2*V*m**2;  E-terms above it: none
+   m in (4/3, 3/2): leading k^(3 + 1 m): 2*V*m**2;  E-terms above it: none
+   m in (3/2, 5/3): leading k^(3 + 1 m): 2*V*m**2;  E-terms above it: none
+   m in (5/3, 2): leading k^(3 + 1 m): 2*V*m**2;  E-terms above it: none
+-- part B, L4_W11 (divided by i): 608 terms, 51 (e, mu, nu) groups, 0.1 s
+   m in (None, -4): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (-4, -3): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (-3, -2): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (-2, -1): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (-1, -1/2): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (-1/2, 0): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (0, 1/3): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (1/3, 1/2): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (1/2, 2/3): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (2/3, 3/4): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in (3/4, 1): leading k^(4 + 0 m): 2;  E-terms above it: none
+   m in x = 1: leading k^4: -2*(20*V - 1);  E-terms above it: none
+   m in (1, 5/4): leading k^(3 + 1 m): 4*V*(m**3 + m**2 - 4*m - 8);  E-terms above it: none
+   m in (5/4, 4/3): leading k^(3 + 1 m): 4*V*(m**3 + m**2 - 4*m - 8);  E-terms above it: none
+   m in (4/3, 3/2): leading k^(3 + 1 m): 4*V*(m**3 + m**2 - 4*m - 8);  E-terms above it: none
+   m in (3/2, 5/3): leading k^(3 + 1 m): 4*V*(m**3 + m**2 - 4*m - 8);  E-terms above it: none
+   m in (5/3, 7/4): leading k^(3 + 1 m): 4*V*(m**3 + m**2 - 4*m - 8);  E-terms above it: none
+   m in (7/4, 2): leading k^(3 + 1 m): 4*V*(m**3 + m**2 - 4*m - 8);  E-terms above it: none
+
+== part C (cross-check of the bounded case): l = L + E k^-s; unreduced C3, L4_W11, L4_H03 (M absent)
+-- part C, C3: 56 terms, 11 (e, mu, nu) groups, 0.0 s
+   x in (None, 0): leading k^(3 + 0 x): -4*L**2 - 11*L*a + 4*U + 3*a**2;  E-terms above it: none
+-- part C, L4_W11 (divided by i): 201 terms, 20 (e, mu, nu) groups, 0.0 s
+   x in (None, 0): leading k^(3 + 0 x): 16*L**2 - 8*L*a + 4*a**2;  E-terms above it: none
+-- part C, L4_H03: 519 terms, 29 (e, mu, nu) groups, 0.1 s
+   x in (None, 0): leading k^(2 + 0 x): 40*L**2/3 + 31*L*a/3 - U - 7*a**2/6;  E-terms above it: none
+   Groebner basis of the three leading coefficients with U invertible: [1]
+
+total 0.7 s

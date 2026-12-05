@@ -1,0 +1,9 @@
+ang_plain.txt: 89 s
+ang_reflect.txt: 49 s
+ratios_plain.txt: 20 s
+ratios_reflect.txt: 25 s
+ratios_plain_fp_1_97.txt: 32 s
+ratios_plain_fp_-2_89.txt: 30 s
+lam_exact.txt: 15 s
+lin_exact_rerun.txt: 63 s
+affine_exact_rerun.txt: 23 s

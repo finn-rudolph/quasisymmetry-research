@@ -20,7 +20,9 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec):
   the threefold half, result 6 only as C7 (ACCEPTED); graph [29f45d4d] behind the reviews (texts in the addendum).
 - Late check of the last in-outline items under (T) at h_F != 0: the ratios F/(VL) = 1/4, 1, -1/3 (X84 REVIEW_3
   Addendum 3) and the surface exclusion's inputs (X75's transverse-divisor reduction; X73 one_slope.md complex case);
-  one referee on API credits, 5 Dec 17:21, cores 0-7, 3 GB, cap $40; addenda to X84 REVIEW_3, X75 REVIEW, X73 REVIEW.
+  one referee on API credits, 5 Dec 17:21-18:12, cores 0-7, 3 GB (68 turns, 50 min, $14.28): X84 REVIEW_3 Addendum 4,
+  X75 and X73 REVIEW addenda; all three ACCEPTED. With today's checks every item under (T) at h_F != 0 is ACCEPTED on
+  the reviews' grades (surfaces and threefolds); the graph needs one merge of all of them.
 - The R16 strategy agent (not a lane; Fable xhigh, cores 8-11) is writing `rounds/R16/STRATEGY.md`.
 
 ## Next lanes

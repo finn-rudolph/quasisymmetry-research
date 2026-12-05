@@ -1,0 +1,14 @@
+exactL: C3, W11 pivots 8*c 32*d
+rows at the base vanish: True
+W31_z at the base: -(-L**2*P*d**3 + L**2*V*c**3 + 40*L*P**2*d**3 - 40*L*V**2*c**3 - 384*P**3*d**3 + 384*V**3*c**3)/(2*c**3*d**2)
+D_W (P = U): U*V*(L - 16*V)*(L**2 - 24*L*U - 24*L*V + 512*U*V)*(L**2 - 16*L*U - 16*L*V + 192*U*V)/(32*c**3*d**2)
+D_B (P = U): U*V*(L - 16*V)*(L**2 - 24*L*U - 24*L*V + 512*U*V)*(L**2 - 16*L*U - 16*L*V + 192*U*V)*(L*c + L*d - 24*U*d - 24*V*c)/(1024*c**4*d**2)
+lambda_B = D_B / D_W, cancelled: (L*c + L*d - 24*P*d - 24*V*c)/(32*c)
+  at P = phi L: (L**2*c + L**2*d - 40*L*V*c - 24*L*V*d*f + 8*L*V*d + 384*V**2*c)/(32*c*(L - 16*V))
+  denominator at L = 0, f = 1/4: -512*V*c
+  value at L = 0: -3*V/4 | angular normalization (times c^3/V^2 / (c^3/V)): -3/4
+lambda_B2 = D_B2 / D_W, cancelled: -(L*c - L*d + 24*P*d - 24*V*c)/(32*c)
+  at P = phi L: -(L**2*c - L**2*d - 40*L*V*c + 24*L*V*d*f - 8*L*V*d + 384*V**2*c)/(32*c*(L - 16*V))
+  denominator at L = 0, f = 1/4: -512*V*c
+  value at L = 0: 3*V/4 | angular normalization (times c^3/V^2 / (c^3/V)): 3/4
+time 10.8
