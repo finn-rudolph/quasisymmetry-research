@@ -1,0 +1,5 @@
+z pivot -192*id^2*V^3
+H pivot -4*a*f/3
+triple 0 rows [('W', 39), ('B', 34), ('B2', 34), ('Z', 34), ('DW', 67), ('DB', 71), ('DB2', 71), ('DZ', 71), ('DH', 36), ('DDH', 68)]
+dim -1 chars 1 basis 1
+complete

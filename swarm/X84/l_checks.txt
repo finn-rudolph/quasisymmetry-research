@@ -1,0 +1,6 @@
+z pivot -192*id^2*V^3
+pure L axial after solving DW and x=32, second coefficients [-32*(24*o - 97), -32*(3*o - 2)/3, -8*(12*o - 89)/3, -2*(24*o - 97)/3]
+ideal GroebnerBasis([1], o, domain='QQ', order='lex')
+generic F/L affine cubic using just H,B,DW GroebnerBasis([1], z, o, f, domain='ZZ', order='lex')
+resultant gcd 8*(3*f + 1)**2*(4*f - 1)
+complete

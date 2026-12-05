@@ -45,12 +45,13 @@ class Weighted(Ring):
 
 class Stationary(Chart):
     def __init__(self,engine,order):
-        self.engine=engine
+        self.reflected=engine=='reflected'
+        self.engine='review' if self.reflected else engine
         self.r=r=Weighted(order)
         g=r.g
         c,d,V,P,z,A,L,F,T,e=(g[s] for s in ('c','d','V','P','z','A','L','F','T','e'))
         self.profile={s:g[s] for s in PROFILE};self.profile['omF']=g['o']
-        h=g['hF']+2*g['b']*T*(c-d)-g['b']**2*T**2
+        h=g['hF']+2*g['b']*T*((d-c) if self.reflected else (c-d))-g['b']**2*T**2
         self.field={}
         self.put('c',P)
         self.put('d',V)
@@ -66,6 +67,16 @@ class Stationary(Chart):
         assert all(r.weight(ex)>=r.weights[r.index[k]] for k in r.small if k in self.field for ex,_ in self.field[k].terms())
         assert not self.row('C3') and not self.row('W11')
         self.jets=self.make_jets()
+
+    def make_jets(self):
+        jets=super().make_jets()
+        if self.reflected:
+            for i in range(7):
+                c,d='c'+str(i),'d'+str(i)
+                jets[c],jets[d]=jets[d],jets[c]
+                y='y'+(str(i) if i else '')
+                jets[y]=-jets[y]
+        return jets
 
     def row(self,name):
         r=self.r;g=r.g
@@ -86,6 +97,8 @@ class Stationary(Chart):
         if name=='C3':out+=g['F']
         if name=='H32':out+=2*g['F']*jets['s1']
         if name=='H30':out-=Q(4,3)*g['kappa']*g['L']*g['A']*g['F']
+        if self.reflected and name in ('W11','W30','H31','H33','H41','H43'):
+            out=-out
         return r.red(out)
 
 

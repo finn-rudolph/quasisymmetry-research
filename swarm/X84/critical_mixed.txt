@@ -1,0 +1,15 @@
+H41 position degrees {1} other symbols set()
+coeff gcd (r + 1)**3 along d/c=1/r -4*(r + 1)**3*(9*r**6 - 25*r**5 - 133*r**4 - 182*r**3 - 133*r**2 - 25*r + 9)
+H42 position degrees {1} other symbols set()
+coeff gcd (r + 1)**3 along d/c=1/r -6*(r - 1)*(r + 1)**4*(3*r**4 - 22*r**3 - 2*r**2 - 22*r + 3)
+DW30 position degrees {1} other symbols set()
+coeff gcd (r + 1)**3 along d/c=1/r -4*(r + 1)**3*(9*r**6 - 25*r**5 - 133*r**4 - 182*r**3 - 133*r**2 - 25*r + 9)
+DW31 position degrees {1} other symbols set()
+coeff gcd (r + 1)**3 along d/c=1/r -6*(r - 1)*(r + 1)**4*(3*r**4 - 22*r**3 - 2*r**2 - 22*r + 3)
+DH41 position degrees {2} other symbols set()
+coeff gcd (r + 1)**3 along d/c=1/r 6*(r + 1)**4*(21*r**6 - 78*r**5 - 221*r**4 - 404*r**3 - 221*r**2 - 78*r + 21)
+DH42 position degrees {2} other symbols set()
+coeff gcd (r + 1)**3 along d/c=1/r 2*(r - 1)*(r + 1)**3*(63*r**6 - 290*r**5 - 911*r**4 - 1084*r**3 - 911*r**2 - 290*r + 63)
+common rate factor for variable d/c (r + 1)**3
+common rate factor for d/c=1/r 2*(r + 1)**3
+complete
