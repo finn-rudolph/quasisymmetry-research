@@ -62,8 +62,8 @@ request, S4 by hand, X72's write-up, P6's map.
   ACCEPTED (bound 23 generic only; no proof needs all primes). The stop was overstated: it fired at h_F = 0, which (N)
   does not need. Route A taken (the user): P3 rescoped to h_F != 0 (a graph note at the merge, REVIEW Relation 2).
   Route C in Next lanes. Graph texts: REVIEW "Relation to the graph".
-- **X84 RUNNING** (route B of X83's review: irregular G nodes at h_F != 0, first m = p = 1): Astra ultra (the user),
-  cores 0-7, 3 GB, 4 h from 4 Dec 23:37; no brief writer (the user), BRIEF.md points to X83's review.
+- **X84 RUNNING** (route B of X83's review: irregular G nodes at h_F != 0, first m = p = 1): Astra max (the user),
+  cores 0-7, 3 GB, 4 h from 4 Dec 23:39; no brief writer (the user), BRIEF.md points to X83's review.
 - **Late referees pending:** M132 C61t (r0 done: 1786 non-Killing survivors, all fail Hurwitz order 14 or 16; r32
   31467305 TIMEOUT (6 of 32 slices), continued as r32b 31680988 (2 d); r96 31467306 running, r96b 31680990 queued
   afternotok (2 d); a slice takes about 23 h; worktree mhd_m132c61) with C53t: rerun `swarm/M132/review/addendum3/survivors_indep.py`, M136's W filter;

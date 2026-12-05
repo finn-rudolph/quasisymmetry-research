@@ -28,5 +28,5 @@ the lane (the review's count: 9 nodes before X83, 8 after).
 
 ## Setup
 
-In the repository, with the cluster. Astra (Codex), effort ultra (the user's choice). Cores 0-7, memory 3 GB on the
+In the repository, with the cluster. Astra (Codex), effort max (the user's choice). Cores 0-7, memory 3 GB on the
 workstation; heavy steps go to the cluster. Time limit 4 h from the launch. Beside you: X81 (paused, cores 12-15).
