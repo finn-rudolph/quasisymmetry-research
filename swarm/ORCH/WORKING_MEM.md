@@ -39,6 +39,10 @@ request, S4 by hand, X72's write-up, P6's map.
   X80 resumed 12:54 until 13:54 after its final turn. X81 paused 12:46 for HSH1/HSH2; resumed 14:29 for 1 h after
   HSH1's no-answer (344 GB cap); the outage took most of that hour; final turn 15:44. HSH2 no answer too.
   HXL1 (31660135, 1400G, 24 h) submitted 15:49: when it answers, resume X81 for 1 h (outage), then its referee.
+- **M141 cluster:** C17b 31661490 will likely time out at 12 h (a slice takes 3.3 h; 256 slices about 27 h);
+  continuation C17b2 31689876 queued afternotok (24 h). C19 (p = 19, the user, 4 Dec 19:4x): six jobs
+  31689878-83, one per k0 group, out/M141/C19/k*/; about 12 h each. A late referee reads C17b and C19 together
+  (pcurv.py first). Then remove worktree mhd_m141b (copy its untracked files).
 - **M141 ENDED ~18:2x and refereed** (helical family ACCEPTED; census CLAIM per prime; decisive primes p >= 19). C17b (31661490, p = 17) still running: when it ends,
   OUT row, return slurm.out + merged_other.json, then a late referee (successor steps in result.md, Unfinished runs:
   jac.py 17 40, level5.py 17 12 on leftovers; first the referee's p-curvature test: review/pcurv.py 17
