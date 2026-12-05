@@ -1,4 +1,4 @@
-Last updated 2026-12-03 by the referee of X76 (Claude Opus 5.5)
+Last updated 2026-12-04 by a referee of X76 (Claude Opus 5.5): addendum, verdict 12
 
 # X76 review: the quotient of the toroidal domain by the symmetry field u
 
@@ -266,3 +266,64 @@ p'' != 0 (verdict 6). The graph already states the conclusions as "u = a(p) K, K
   definiteness, forces the fibre loop constant; compare with X65's open question 4 first.
 - Cheap check for the next (AX_p) lane or referee: the factor a(p) in Theorem A_p's conclusion should be
   C(p) exp(-int D(p)/C(p) dp) up to a constant factor (verdict 7).
+
+## Addendum 4 Dec 2026: the factor a(p) in Theorem A_p (the cheap check of Next steps)
+
+By a referee of X76 (Claude Opus 5.5), cores 8-11. Read: `swarm/M134/theorem_Ap.md` l. 9-15 (statement), l. 28-30
+(step 1), l. 36 (normal form), l. 48 (step 7); `swarm/M134/line_formulas.md` l. 23-25 (c = exp int l dpsi);
+`swarm/M134/m26_transfers.md` l. 21, 40-45 (v = u_o/a(p) in T1, T3); `swarm/M26/stellarator_vacuum.tex` l. 1719-1737
+(Lemma P1); `statements/AXp.md` l. 84-92 (4.2). All in git. Script: `review/ap_factor.py`, `review/ap_factor.txt`
+(`swarm/sw run X76`, 1.2 s, ALL PASS); `review/axisym_family.py` rerun (12.6 s, ALL PASS, output identical to
+`review/axisym_family.log`; its check A5a, u_o = p'(q) R0, is used by B1-B2 below).
+
+**Verdict 12 (the factor a(p)). ACCEPTED (hand, and exact: `ap_factor.py` A1-A5, B1-B3).** The prediction of
+verdict 7 holds exactly, and with the constant fixed. In Theorem A_p, a(p) is not a free function: the proof defines the
+Killing field as v = u_o/a(p) with a from M26 Lemma P1, a'/a = (C' - D)/C (tex l. 1723; m26_transfers T1, T3), and
+equivalently as v = c(psi) u with u = u_o/C, psi = Psi(p), Psi' = 1/C, l(psi(p)) = D(p), c = exp(int l dpsi)
+(theorem_Ap.md steps 1 and 7: a = C/c(psi)). Since d log c/dp = l Psi' = D/C, both give
+
+    a(p) = C(p) exp( - int_{p(x0)}^{p} D(s)/C(s) ds ),
+
+where the constant is fixed by the normal form c(psi(x0)) = 1 (step 3). A1 checks Lemma P1's ODE for generic C, D;
+A2 that S_v B = 0 exactly for that ODE (Lemma P1's strain line); A3 the change of variables through psi on concrete
+profiles (C = 1 + p^2, D = p^3 + 2: Psi = atan p inverted, c computed in psi); A4 that this v is the field
+v = c(psi) u of `statements/AXp.md` 4.2; B1 that on the explicit family of verdict 6 the formula gives
+a = F0 p'(q), so v = R0/F0 is Killing.
+
+What identity (5) adds (A5, an identity for any positive tau): (log tau a)' = ((1/tau) d(tau C)/dp - D)/C. So, where
+C != 0, identity (5) is equivalent to tau a = constant, i.e. v = u_o/a(p) is a constant multiple of X76's
+period-normalized K = tau u_o (B2 on the family: tau a = -F0). Consequences:
+- On every regular shell of a one-system solution with C != 0 and |B| nonconstant on a dense set of tori, the field
+  that Theorem A_p and (AX_p) test for the Killing property (v of AXp.md 4.2) already has a constant period on the
+  shell, with no (AX_p) and no symmetry assumed; equivalently, in the (AX_p) normalization, l = (log T_u)'(psi) with
+  T_u the period of u (the note of [cd3e43ce]).
+- A_p's conclusion "u_o/a(p) is Killing" and X76's "K is Killing" (the target of X77's criterion [6628b8e7]) are the
+  same condition on such shells, exactly and not up to a flux-function factor (a nonconstant flux-function multiple
+  of a nonzero Killing field is not Killing). So [6628b8e7]'s note "the first reformulation of the conclusion of
+  Theorem A_p" is exact.
+- Conversely, where A_p's corollary applies, v is a rotation field, so it has a constant period, and (5) follows:
+  a second derivation of (5) in the symmetric case (A9 and B3 are instances).
+- Outside A_p's scope (C with zeros on a regular shell): (5) at a zero of C gives D = C' there, and the normalization
+  that stays smooth through zeros of C is a = const/tau; C exp(-int D/C) is its form where C != 0.
+
+Nothing in the graph is shown wrong, no status changes, and (AX_p) is not affected: its statement already uses this v.
+
+**Proposed graph text.**
+- [190c9e49] (Theorem A_p), the statement and the first evidence line: "Then u_o = a(p) K with K a Killing field" ->
+  "Then K := u_o/a(p) is a Killing field, with a'/a = (C' - D)/C, i.e. a(p) = C(p) exp(-int_{p(x0)}^p D/C)
+  (M26 Lemma P1; theorem_Ap.md step 7, a = C/c(psi)); K is the field v = c(psi) u of `statements/AXp.md` 4.2". In
+  its notes, replace "The profile identity of [cd3e43ce] predicts a(p) = C(p) exp(-int D/C dp) up to a constant
+  factor." by: "The profile identity of [cd3e43ce] is equivalent, where C != 0, to tau a = constant: on regular shells
+  with |B| nonconstant on a dense set of tori, A_p's K = u_o/a(p) is a constant multiple of the period-normalized
+  K = tau u_o of [cd3e43ce], so the two Killing conditions coincide exactly (X76 REVIEW, addendum 4 Dec, verdict 12,
+  ACCEPTED; `swarm/X76/review/ap_factor.py`)."
+- [cd3e43ce], first note: replace "it predicts u_o = a(p) K with a(p) = C(p) exp(-int D/C dp) up to a constant factor,
+  consistent with its conclusion (a cheap check for the next (AX_p) lane or referee; X76 REVIEW, Next steps)" by "the
+  factor is a(p) = C(p) exp(-int D/C dp), exactly the a of M26 Lemma P1 that the proof of A_p uses, and identity (5)
+  is equivalent to tau a = constant: A_p's Killing field u_o/a(p) is a constant multiple of K, so it has a constant
+  period on every such shell without (AX_p) (X76 REVIEW, addendum 4 Dec, verdict 12, ACCEPTED). At a zero of C,
+  (5) gives D = C'." Add `swarm/X76/review/ap_factor.py` and `ap_factor.txt` to its files.
+- [6628b8e7], the note "The first reformulation of the conclusion of Theorem A_p (u = a(p) K, K Killing)": append
+  "exactly: A_p's u_o/a(p) is a constant multiple of this K (X76 REVIEW, addendum 4 Dec, verdict 12)".
+
+The Next steps item "Cheap check for the next (AX_p) lane or referee" is done.
