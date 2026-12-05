@@ -1,0 +1,17 @@
+M138 late referee, 2026-12-05: HPROBESEQ (31528139) input and matrix sizes, rerun on the workstation (cores 8-11, swarm/sw run M138).
+S = session scratchpad (not kept). LW = s1v=3,s2v=5,nr2=2,nr3=4,nr4=6,nr5=8,nr6=10,nr7=12,ni2=3,ni3=5,ni4=7,ni5=9,ni6=11,ni7=13
+
+$ sha256sum swarm/X45/scratch/raw_L11_0ss.json
+f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d  (= R0 pinned in cluster/gen.sh)
+$ swarm/M60/core60.py swarm/X45/scratch/raw_L11_0ss.json 65521 - t u S/core_h0_65521.pkl --order lin    20.5 s, 0.85 GB
+$ swarm/M138/corehash.py S/core_h0_65521.pkl
+corehash S/core_h0_65521.pkl 624af22e218fd1aa0a62e1c543cf937b17131f7fe6cc9341a0d714ea07511459 (70 polys)   (= the job's log)
+
+$ swarm/M138/probe.py S/core_h0_65521.pkl 30 --w $LW,t=1,u=1 --s32 --parity 0 --sizes --work S/work    128 s, 0.56 GB
+[     5 s] variables [..., 't', 'u', 'k'], 70 generators, prime 65521; Z/2 gradings found 3; odd ['k']
+[   127 s] D 30 parity 0: 286350 rows, 190189 columns (256 target), 30757 triangular pivot rows; dense block 255593 x 159432 = 151.80 GB
+$ swarm/M138/probe.py S/core_h0_65521.pkl 34 --w $LW,t=1,u=1 --s32 --parity 0 --sizes --work S/work    524 s, 0.58 GB
+[   523 s] D 34 parity 0: 931311 rows, 484513 columns (324 target), 89957 triangular pivot rows; dense block 841354 x 394556 = 1236.65 GB
+
+Both lines are identical to the job's log (rounds/R16/cluster_out/M138_HPROBESEQ/HPROBESEQ_31528139.txt).
+Target counts: kappa-even monomials t^a u^b k^c (c even) of degree D: D 30..34 -> 256, 272, 289, 306, 324 (= the log).

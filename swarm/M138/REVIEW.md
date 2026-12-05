@@ -1,4 +1,4 @@
-Last updated 2026-12-03 23:05 by the referee of M138 (Claude Opus 5.5)
+Last updated 2026-12-05 09:55 by the late referee of M138 (Claude Opus 5.5): addendum on HPROBESEQ; before that 2026-12-03 23:05 by the referee of M138
 
 # M138 review: the dense Macaulay route to an exact (AX)(i) at stage 11
 
@@ -243,3 +243,58 @@ pure parameter terms": Errors 1. Strict transform 36 -> 31 on (3, 5, 7): reprodu
   the analogous division lowered 36 to 31; first test, the affine-line elimination of Verdict 11 in the chart (needs
   new weights, since g', s' get weight 0), a few minutes; (b) before any probe, measure the fixed part and residual on
   affine lines (Tools).
+
+## Addendum 2026-12-05 09:55: HPROBESEQ (job 31528139) (late referee, Claude Opus 5.5, cores 8-11)
+
+Scope: the log `rounds/R16/cluster_out/M138_HPROBESEQ/HPROBESEQ_31528139.txt` (in git), JOBS rows R15 101-104, 143,
+145 and R16 20, 25, `cluster/README.md` (HPROBESEQ request), `cluster/job.sh`, `cluster/gen.sh`, `probe.py`,
+`swarm/M120/lane/maccert.py` (`monomials`, `rows_of`, `pack`), the allocation in `dixon_abcd.c`. My rerun log:
+`review/hprobeseq_sizes_log.txt`.
+
+**Cluster checks.**
+- *Input.* `gen.sh` pins raw `f33e0798..` and the core hash `624af22e218fd1aa`; the log prints `624af22e..1459` and
+  `GEN OK h0`. I regenerated the core (core60 on X45's raw, `f33e0798..`; 20 s, 0.85 GB) and got the same hash.
+- *Code.* One start (restart 0), checkout b9d416ba, the commit of the SUB row. `probe.py`, `job.sh`, `gen.sh`,
+  `corehash.py`, `maccert.py`, `dixon_abcd.c` and `core60.py` are identical at b9d416b and HEAD. `probe.py` differs
+  from the cfe1ac0 code behind Verdict 1 only by `--cols`, which writes pivot columns after the elimination. The first
+  job 31502107 in the same directory ran 3 min and finished no degree; the log has no "done before" line, so D = 30-33
+  were all computed in this job.
+- *Read-out.* Each of D = 30-33 prints `RESULT .. K_D dimension 0 of N target monomials`, N = 256, 272, 289, 306, the
+  kappa-even monomials t^a u^b k^c of degree D (checked); `probe.py` exits 3 without a RESULT line on any failure. Rows,
+  columns, targets, triangular pivots and the dense block at D = 30 and D = 34 rerun with `probe.py --sizes` on my
+  core: identical to the log (128 s and 524 s, 0.6 GB). Rows and columns at 30-34 also equal Verdict 8's counts.
+  Prime 65521, 32-bit storage, exponents packed in 7 bits (at most 34 here). D = 34 was refused by the size guard
+  (1,236.65 GiB > 912): not a result.
+
+**Verdict 12 (R10, the job's result): the kappa-homogenised h0 = 0 core has no pure form in (g0, s0, kappa) of degree
+<= 33, so D_H >= 34.** **CLAIM, cluster result checked** (mod 65521, one engine). The job ran only the even block at
+30-33; the rest follows. `rows_of` takes every multiple of every generator, so the span at D is the degree-D part of
+the homogenised ideal, and multiplication by t (kappa-even) maps K_D injectively into K_{D+1}. Hence K^even_33 = 0
+gives K^even_D = 0 for all D <= 33. The odd block at D is kappa times the even block at D - 1 (Verdict 4), so
+K^odd_D = 0 for D <= 34. A pure form of degree 34, if any, is kappa-even. Missing for ACCEPTED: a second prime or
+engine. The affine-line elimination HAFFW found nothing at 184 GB, and D = 33 alone needs a 744 GiB block. Not worth
+asking for: CERTH is not built.
+
+**What it means.**
+- Open question 3 is answered as the lane's request foresaw (README, "No form up to 33"): D_H >= 34, beyond the probe
+  as built. At 34 the kappa-even block is 931,311 x 484,513 (dense 841,354 x 394,556, 1,237 GiB at 32 bits).
+- Aside: the guard counts the allocation, but the peak RSS at 33 was 460 GiB (sacct 482,087,544 KiB; the JOBS row's
+  "482 GB" reads KiB as kB), 62 % of the 744 GiB block, since `calloc` pages are touched only as rows fill. D = 34 might
+  run on a 1.5 TB node in about 8 h (the time grew 1.3-1.4x per degree from 31 to 33). Not worth it.
+- On h0 = 0 the line degree is 30 (two lines, Verdict 6) and D_H >= 34: a gap of at least 4. The three-parameter
+  core's plane has a gap of 5 (36 to 41). This fits the gap note proposed for 7be14893.
+- No earlier verdict changes. Verdict 6 stays CLAIM, and the NO-GO for the dense route does not depend on (H). An exact
+  certificate g0^a s0^b kappa^m on h0 = 0 by this route needs degree >= 34.
+
+**Graph.** In the proposed note for d8c90967 (Relation to the graph above), replace "D_H pending (HPROBESEQ)" with:
+
+> D_H >= 34: the kappa-homogenised core has no pure form in (g0, s0, kappa) of degree <= 33. Evidence: a dense probe
+> of the kappa-even block at D = 30-33 (job 31528139, mod 65521, one engine); lower degrees and the odd block follow by
+> multiplication with t and kappa. CLAIM. D = 34 was not run (dense block 1,237 GiB). `swarm/M138/REVIEW.md`,
+> verdict 12.
+
+In the proposed note for 7be14893, add: "On the h0 = 0 core the lines through the origin have degree 30 and the
+core's (g0, s0) plane has degree >= 34 (CLAIM)."
+
+**Next steps.** None. The pivot columns `HS_cols_D30..33_p0.txt` stay in the cluster's output directory; they are
+not needed while CERTH is not built.
