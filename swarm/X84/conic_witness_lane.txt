@@ -1,0 +1,32 @@
+q=0 full conic for arbitrary P: all 13 rows zero, z=P^2/c
+W31 z pivot -192*id^2*V^3
+z/q^2 leading (1/4, [(w, 1), (iV*X^2 + 4*w, 1), (ic, 1)])
+H30/q^3 (-4/3, [(w, 1), (iV*X^2 + 4*w, 1), (X, 2), (ic, 2)])
+divided normal determinant at w = 0 : 256*ic^2*id^2*V^2*X^4
+divided normal determinant at w = -1/4*iV*X^2 : -256*ic^2*id^2*V^2*X^4
+branch 0 E0=d/dd X0=V0=1
+X 0 1
+X 3 -19/5*d
+X 4 -19/20*ic*d^2
+X 5 -19/40*ic^2*d^3
+V 0 1
+V 1 -1/2*ic*d
+V 2 -1/8*ic^2*d^2
+V 3 -1/16*ic^3*d^3 - 3/2*d
+V 4 -5/128*ic^4*d^4 + 9/5*ic*d^2
+V 5 -35*c*d - 7/256*ic^5*d^5 + 71/60*ic^2*d^3 + 1/8*ic*d
+P 3 -3/2*c
+P 5 35/2*c^2
+13 complete normalized rows zero modulo q^6; scaled slope zero modulo q^6
+branch 1 E0=d/dd X0=V0=1
+X 0 1
+X 3 -19/5*d
+V 0 1
+V 3 -25/6*d
+V 5 77/3*c*d
+P 1 -1/4
+P 3 -1/6*c
+P 4 9/10*d
+P 5 -77/6*c^2 + 1/16
+13 complete normalized rows zero modulo q^6; scaled slope zero modulo q^6
+complete

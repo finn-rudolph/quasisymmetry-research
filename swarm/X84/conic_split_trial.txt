@@ -1,0 +1,41 @@
+W31 z pivot -192*id^2*V^3
+H30/q^3 (-4/3, [(w, 1), (iV*X^2 + 4*w, 1), (X, 2), (ic, 2)])
+branch 0 P/q = 0
+P through q^3 ['0', '0', '-3/2*c*X', '35/2*c^2*V']
+z through q^3 ['0', '0', '0', '0']
+EV through q^3 ['0', '-1/2*ic*X^2', '-3/2*V*X', '-35*c*V^2 + 1/8*ic*V']
+C3 first order 4 coefficient -112*c*d*X^2
+W11 first order 4 coefficient -672*c*V*X^2
+H30 first order 5 coefficient 224/3*X^4
+H31 first order 5 coefficient 336*X^4
+H32 first order 4 coefficient 672*c^2*V*X^2 - 896*c*d*V*X^2
+H33 first order 5 coefficient -112*X^4
+W30 first order 6 coefficient -336*ic*iV*X^6
+W31 first order 7 coefficient 588*ic^2*d*iV^3*X^8 - 3*ic^2*iV*X^5 + 1687*X^5
+H40 first order 7 coefficient 147/2*ic^2*iV^2*X^8
+H41 first order 7 coefficient -714*ic^2*iV^2*X^8
+H42 first order 7 coefficient 147*ic^2*iV^2*X^8
+H43 first order 7 coefficient 238*ic^2*iV^2*X^8
+H44 first order 7 coefficient -147/2*ic^2*iV^2*X^8
+tangency P first order 4
+tangency z first order 5
+branch 1 P/q = -1/4*iV*X^2
+P through q^3 ['0', '-1/4*iV*X^2', '-1/6*c*X', '-77/6*c^2*V + 1/24*d*iV^2*X^3 + 1/16']
+z through q^3 ['0', '0', '0', '1/24*iV*X^3']
+EV through q^3 ['0', '0', '-25/6*V*X', '77/3*c*V^2']
+C3 first order 4 coefficient 700/9*c*d*X^2
+W11 first order 4 coefficient 1400/3*c*V*X^2
+H30 first order 5 coefficient 700/27*X^4
+H31 first order 5 coefficient -1750/9*X^4
+H32 first order 4 coefficient -1400/3*c^2*V*X^2 + 5600/9*c*d*V*X^2
+H33 first order 5 coefficient 1750/27*X^4
+W30 first order 6 coefficient -175/9*ic*iV*X^6
+W31 first order 7 coefficient -6115/54*X^5
+H40 first order None coefficient 
+H41 first order None coefficient 
+H42 first order None coefficient 
+H43 first order None coefficient 
+H44 first order None coefficient 
+tangency P first order 4
+tangency z first order 5
+complete

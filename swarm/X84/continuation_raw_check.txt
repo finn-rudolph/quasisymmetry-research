@@ -1,0 +1,3 @@
+All 13 independently regenerated raw Frenet rows and normalization powers equal the referee cache.
+regenerable cache sha256 ca6a54dcc906eed861f092b566013962a1c7832f282b3b2c5f4596cf7ee0c4bc
+complete
