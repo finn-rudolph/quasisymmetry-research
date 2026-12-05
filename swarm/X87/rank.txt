@@ -1,0 +1,5 @@
+All four normalized rows match the full variable-curvature variation.
+Constant coordinate change rank = 7; quintic strength gauge = (0,1,0,2,0,1). Pointwise pivot determinant = 3.
+Distinct-root eliminant = -5(4p0+p1^2)d/4.
+Stationary slope kernel including lambda=0 verified. Pivot determinant using d/dx = -120*sign
+LEVEL_SIX_RANK_CHECK_PASS
