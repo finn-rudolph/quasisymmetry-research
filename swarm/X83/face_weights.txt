@@ -1,0 +1,115 @@
+Log-regular, hF=0. Weights in units of ord(T); * is the whole row.
+w = 0
+C3 -4:*,hFF,omF  -2:omG
+L4_W11 -2:*,lFF,lFG,lGG,omF,omG
+W30 -3:*,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omF,omG
+W31 -3:*  -1:lFF,lFG,lGG,mFFG,mFGG,mGGG,omF,omG
+H30 -3:*,hFF,hFFF,lFF,lFG,omF,omG  -1:lGG
+H31 -1:*,hFF,lFF,lFG,omF,omG  1:lGG
+H32 -1:*,hFF,lFF,lFG,lGG,omF,omG
+H33 -1:*,lFF,lFG,lGG,omF,omG
+H40 -4:*,hFF,hFFF,hFFFF,lFF,lFG,lGG,mFFF,mFFG,mFGG,omF,omG  -2:mGGG
+H41 -2:*,hFF,hFFF,lFF,lFG,lGG,mFFF,mFFG,mFGG,omF,omG  0:mGGG
+H42 -2:*,hFF,hFFF,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omF,omG
+H43 -2:*,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omF,omG  0:hFF
+H44 -2:*  0:hFF,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omF,omG
+w = 1/2
+C3 -4:*,hFF,omF  -5/2:omG
+L4_W11 -5/2:*  -2:lFF,lFG,lGG,omF,omG
+W30 -7/2:*  -3:lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omF,omG
+W31 -3:*  -3/2:lFF,lFG,lGG,omF,omG  -1:mFFG,mFGG,mGGG
+H30 -3:*,hFF,hFFF,lFF,lFG,omF,omG  -3/2:lGG
+H31 -3/2:*,hFF,omF  -1:lFF,lFG,omG  1/2:lGG
+H32 -2:*,hFF,omF  -3/2:lFF,lFG,lGG,omG
+H33 -3/2:*  -1:lFF,lFG,lGG,omF,omG
+H40 -4:*,hFF,hFFF,hFFFF,lFF,lFG,lGG,mFFF,mFFG,mFGG,omF,omG  -5/2:mGGG
+H41 -5/2:*,hFF,hFFF,lFF,lFG,omF,omG  -2:lGG,mFFF,mFFG,mFGG  -1/2:mGGG
+H42 -3:*,hFF,hFFF,lFF,lFG,omF,omG  -5/2:lGG,mFFF,mFFG,mFGG,mGGG
+H43 -5/2:*,omF  -2:lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omG  -3/2:hFF
+H44 -2:*,hFF,omF  -3/2:lFF,lFG,lGG,omG  0:mFFF,mFFG,mFGG,mGGG
+w = 1
+C3 -4:*,hFF,omF  -3:omG
+L4_W11 -3:*  -2:lFF,lFG,lGG,omF,omG
+W30 -4:*  -3:lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omF,omG
+W31 -3:*  -2:lFF,lFG,lGG,omF,omG  -1:mFFG,mFGG,mGGG
+H30 -3:*,hFF,hFFF,lFF,lFG,omF,omG  -2:lGG
+H31 -2:*,hFF,omF  -1:lFF,lFG,omG  0:lGG
+H32 -3:*,hFF,omF  -2:lFF,lFG,lGG,omG
+H33 -2:*  -1:lFF,lFG,lGG,omF,omG
+H40 -4:*,hFF,hFFF,hFFFF,lFF,lFG,lGG,mFFF,mFFG,mFGG,omF,omG  -3:mGGG
+H41 -3:*,hFF,hFFF,lFF,lFG,omF,omG  -2:lGG,mFFF,mFFG,mFGG  -1:mGGG
+H42 -4:*,hFF,hFFF,lFF,lFG,omF,omG  -3:lGG,mFFF,mFFG,mFGG,mGGG
+H43 -3:*,hFF,omF  -2:lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,omG
+H44 -4:*,hFF,omF  -3:lFF,lFG,lGG,omG  0:mFFF,mFFG,mFGG,mGGG
+w = 3/2
+C3 -5:*  -4:hFF,omF  -7/2:omG
+L4_W11 -9/2:*  -3:omF,omG  -2:lFF,lFG,lGG
+W30 -13/2:*  -5:omF,omG  -4:lFF,lFG,lGG  -3:mFFF,mFFG,mFGG,mGGG
+W31 -5:*  -7/2:omF,omG  -5/2:lFF,lFG,lGG  -1:mFFG,mFGG,mGGG
+H30 -5:*  -4:hFF,omF  -7/2:omG  -3:hFFF,lFF,lFG  -5/2:lGG
+H31 -7/2:*  -5/2:hFF,omF  -2:omG  -1:lFF,lFG  -1/2:lGG
+H32 -5:*  -4:hFF,omF  -7/2:omG  -5/2:lFF,lFG,lGG
+H33 -7/2:*  -2:omF,omG  -1:lFF,lFG,lGG
+H40 -7:*  -6:hFF,omF  -11/2:omG  -5:hFFF,lFF,lFG  -9/2:lGG  -4:hFFFF,mFFF,mFFG,mFGG  -7/2:mGGG
+H41 -11/2:*  -9/2:hFF,omF  -4:omG  -7/2:hFFF,lFF,lFG  -3:lGG  -2:mFFF,mFFG,mFGG  -3/2:mGGG
+H42 -7:*  -6:hFF,omF  -11/2:omG  -5:hFFF,lFF,lFG  -9/2:lGG  -7/2:mFFF,mFFG,mFGG,mGGG
+H43 -11/2:*  -9/2:hFF,omF  -4:omG  -3:lFF,lFG,lGG  -2:mFFF,mFFG,mFGG,mGGG
+H44 -7:*  -6:hFF,omF  -11/2:omG  -9/2:lFF,lFG,lGG  0:mFFF,mFFG,mFGG,mGGG
+Generic position. Weights in units of ord(t), after X78's pure curvature normalization.
+m+,p = 1 1
+C3 -2:*,omF  -1:hF,omG  0:hFF
+L4_W11 -2:*,lGG,omG  -1:lFG,omF  0:hF,lFF
+W30 -3:*,lGG,mGGG,omG  -2:lFG,mFGG,omF  -1:hF,lFF,mFFG  0:mFFF
+W31 -3:*  -2:lGG,omG  -1:hF,lFG,mGGG,omF  0:lFF,mFGG  1:mFFG
+H30 -3:*,lFG,omF,omG  -2:hF,lFF,lGG  -1:hFF  0:hFFF
+H31 -3:*,omF  -2:hF,lFG,omG  -1:hFF,lFF,lGG
+H32 -3:*,omF  -2:hF,lGG,omG  -1:hFF,lFG  0:lFF
+H33 -3:*  -2:lFG,lGG,omF,omG  -1:hF,lFF
+H40 -4:*,lFG,lGG,mFGG,omF,omG  -3:hF,lFF,mFFG,mGGG  -2:hFF,mFFF  -1:hFFF  0:hFFFF
+H41 -4:*,lFG,omF,omG  -3:hF,lFF,lGG,mFGG  -2:hFF,mFFG,mGGG  -1:hFFF,mFFF
+H42 -4:*,lFG,omF,omG  -3:hF,lFF,lGG,mGGG  -2:hFF,mFGG  -1:hFFF,mFFG  0:mFFF
+H43 -4:*,omF  -3:hF,lFG,lGG,mFGG,mGGG,omG  -2:hFF,lFF,mFFG  -1:mFFF
+H44 -4:*  -3:lGG,omF,omG  -2:hF,lFG  -1:hFF,lFF,mFGG,mGGG  0:mFFG  1:mFFF
+m+,p = 1/2 1
+C3 -1:*,omF  -1/2:hF,omG  0:hFF
+L4_W11 -2:*  -1:lGG,omG  -1/2:lFG,omF  0:hF,lFF
+W30 -3:*  -3/2:lGG,mGGG,omG  -1:hF,lFG,mFGG,omF  -1/2:lFF,mFFG  0:mFFF
+W31 -3:*  -3/2:omG  -1:hF,lGG,omF  -1/2:lFG  0:lFF,mGGG  1/2:mFGG  1:mFFG
+H30 -2:*  -3/2:lFG,omF,omG  -1:hF,lFF,lGG  -1/2:hFF  0:hFFF
+H31 -3:*  -2:omF  -3/2:hF,omG  -1:hFF,lFG  -1/2:lFF,lGG
+H32 -2:*,omF  -3/2:hF,omG  -1:hFF,lGG  -1/2:lFG  0:lFF
+H33 -3:*  -3/2:omG  -1:hF,lFG,lGG,omF  -1/2:lFF
+H40 -3:*  -2:lFG,lGG,mFGG,omF,omG  -3/2:hF,lFF,mFFG,mGGG  -1:hFF,mFFF  -1/2:hFFF  0:hFFFF
+H41 -4:*  -3:omF  -5/2:hF,lFG,omG  -2:hFF,lFF,lGG  -3/2:mFGG  -1:hFFF,mFFG,mGGG  -1/2:mFFF
+H42 -4:*  -3:omF  -5/2:hF,lFG,omG  -2:hFF,lFF,lGG  -3/2:mGGG  -1:hFFF,mFGG  -1/2:mFFG  0:mFFF
+H43 -4:*  -3:omF  -5/2:hF,omG  -2:hFF,lGG  -3/2:lFG,mFGG,mGGG  -1:lFF,mFFG  -1/2:mFFF
+H44 -4:*  -5/2:omG  -2:hF,lGG,omF  -3/2:lFG  -1:hFF,lFF  0:mFGG,mGGG  1/2:mFFG  1:mFFF
+m+,p = 3/2 2
+C3 -3:*,omF  -3/2:hF,omG  0:hFF
+L4_W11 -5:*  -3:lGG,omG  -3/2:lFG,omF  -1:hF  0:lFF
+W30 -8:*  -11/2:omG  -9/2:lGG,mGGG  -4:hF,omF  -3:lFG,mFGG  -3/2:lFF,mFFG  0:mFFF
+W31 -8:*  -11/2:omG  -4:hF,lGG,omF  -5/2:lFG  -2:mGGG  -1:lFF  -1/2:mFGG  1:mFFG
+H30 -6:*  -9/2:lFG,omF,omG  -3:hF,lFF,lGG  -3/2:hFF  0:hFFF
+H31 -7:*  -5:omF  -9/2:omG  -7/2:hF  -3:lFG  -2:hFF  -3/2:lFF,lGG
+H32 -5:*,omF  -7/2:hF,omG  -3:lGG  -2:hFF  -3/2:lFG  0:lFF
+H33 -7:*  -9/2:omG  -3:hF,lFG,lGG,omF  -3/2:lFF
+H40 -9:*  -7:omF  -13/2:omG  -6:lFG,lGG,mFGG  -11/2:hF  -9/2:lFF,mFFG,mGGG  -4:hFF  -3:mFFF  -3/2:hFFF  0:hFFFF
+H41 -10:*  -8:omF  -15/2:omG  -13/2:hF,lFG  -6:lGG  -5:hFF,lFF  -9/2:mFGG  -3:mFFG,mGGG  -2:hFFF  -3/2:mFFF
+H42 -10:*  -8:omF  -15/2:omG  -13/2:hF,lFG  -6:lGG  -5:hFF,lFF  -9/2:mGGG  -3:mFGG  -2:hFFF  -3/2:mFFG  0:mFFF
+H43 -10:*  -8:omF  -15/2:omG  -13/2:hF  -6:lGG  -5:hFF  -9/2:lFG,mFGG,mGGG  -3:lFF,mFFG  -3/2:mFFF
+H44 -10:*  -15/2:omG  -6:hF,lGG,omF  -9/2:lFG  -3:hFF,lFF  -2:mFGG,mGGG  -1/2:mFFG  1:mFFF
+m+,p = 0 2
+C3 -3:*  0:hF,hFF,omF,omG
+L4_W11 -5:*  -1:hF,omF,omG  0:lFF,lFG,lGG
+W30 -8:*  -4:hF,omF,omG  -1:lFF,lFG,lGG  0:mFFF,mFFG,mFGG,mGGG
+W31 -8:*  -4:hF,omF,omG  -1:lFF,lFG,lGG  1:mFFG,mFGG,mGGG
+H30 -6:*  -2:hF,omF,omG  -1:hFF  0:hFFF,lFF,lFG,lGG
+H31 -7:*  -3:hF,omF,omG  -2:hFF  0:lFF,lFG,lGG
+H32 -5:*  -2:hF,hFF,omF,omG  0:lFF,lFG,lGG
+H33 -7:*  -3:hF,omF,omG  0:lFF,lFG,lGG
+H40 -9:*  -5:hF,omF,omG  -4:hFF  -2:lFF,lFG,lGG  -1:hFFF  0:hFFFF,mFFF,mFFG,mFGG,mGGG
+H41 -10:*  -6:hF,omF,omG  -5:hFF  -3:lFF,lFG,lGG  -2:hFFF  0:mFFF,mFFG,mFGG,mGGG
+H42 -10:*  -6:hF,omF,omG  -5:hFF  -3:lFF,lFG,lGG  -2:hFFF  0:mFFF,mFFG,mFGG,mGGG
+H43 -10:*  -6:hF,omF,omG  -5:hFF  -3:lFF,lFG,lGG  0:mFFF,mFFG,mFGG,mGGG
+H44 -10:*  -6:hF,omF,omG  -3:hFF,lFF,lFG,lGG  1:mFFF,mFFG,mFGG,mGGG
+complete
