@@ -1,0 +1,30 @@
+# M136 referee addendum 2026-12-05: inputs of ST2 (mode S2) and S1R3 (mode S1p3) regenerated from HEAD 652218c, as strat.sh does on the node:
+#   build_l5.py --top --p P --nmax 9 --Kxi 8 --gw 4 --kinds kill --dump top_pP_X8_R9.pkl  (P = 65537, 65521)
+#   stratum.py top_pP_X8_R9.pkl 2 OUT --Kxi 6 --nmax 7 --kinds kill,ctl,rab
+#   stratum.py top_pP_X8_R9.pkl 1 OUT --Kxi 6 --nmax 7 --plane 3 --seed 7 --kinds kill,ctl,rab
+# (swarm/sw run M136, SW_MEM_GB=1; < 1 min per prime). sha256:
+a93fde33dcaa9bd0769f57f491fabc732724017d0d6af75962ef8234ee6be544  S2_p65521_X6_R7_g4_kill.ms
+8067be4863b8cbd4d8985cae7d68cc10fc81c2f6898c46da4a47fede243e7fdd  S2_p65537_X6_R7_g4_kill.ms
+7ee5acfef3dd870817ac429c603322f07ee5ac680efc528f4f6f87d6d1efb4ac  S2_p65521_X6_R7_g4_ctl.ms
+3329b89ccb20db1c8df470cf5a1765fbfdcc33de723de56c2499ac5641e1db6d  S2_p65537_X6_R7_g4_ctl.ms
+805e43432dbd73fbaafbecfd47224b73103c69bf5d0b0d0d54f031d4cdda5f75  S2_p65521_X6_R7_g4_rab.ms
+56d9c48db0e36c1b5fd33252f752a8f5b24096321a86b61cf2a253c50ebc5d47  S2_p65537_X6_R7_g4_rab.ms
+b7cc1ed08fca41954ef4a8a7b1eb864111b5bd1f8e8fdce4f23c4103039683e3  S1_p65521_X6_R7_g4_d3_s7_kill.ms
+71f41a5fc0ea2be3c60c94cf0ddf9a0b27b9a6d686f26a3f0fcace3ab0a855c8  S1_p65537_X6_R7_g4_d3_s7_kill.ms
+0fb6bc6633e4955ce0133baed0b011c8d1c849882a34e6edfac7d84108394be0  S1_p65521_X6_R7_g4_d3_s7_ctl.ms
+f0c906f14e1ab977eed1bd73e65386812e69fc491bd8f25a856dd072c7165dab  S1_p65537_X6_R7_g4_d3_s7_ctl.ms
+072d0abead08ef13509d5e4de503717efd1a85487021c2535b207e8af44222dd  S1_p65521_X6_R7_g4_d3_s7_rab.ms
+fd4bb2ca97bbd80d1a0a9fe8a5b3b12a9d3175662424943bdfdee4bc5171a66d  S1_p65537_X6_R7_g4_d3_s7_rab.ms
+# sha256sum -c --ignore-missing swarm/M136/cluster/SHA256SUMS_strat.txt:
+S2_p65521_X6_R7_g4_ctl.ms: OK
+S2_p65521_X6_R7_g4_kill.ms: OK
+S2_p65521_X6_R7_g4_rab.ms: OK
+S2_p65537_X6_R7_g4_ctl.ms: OK
+S2_p65537_X6_R7_g4_kill.ms: OK
+S2_p65537_X6_R7_g4_rab.ms: OK
+S1_p65521_X6_R7_g4_d3_s7_ctl.ms: OK
+S1_p65521_X6_R7_g4_d3_s7_kill.ms: OK
+S1_p65521_X6_R7_g4_d3_s7_rab.ms: OK
+S1_p65537_X6_R7_g4_d3_s7_ctl.ms: OK
+S1_p65537_X6_R7_g4_d3_s7_kill.ms: OK
+S1_p65537_X6_R7_g4_d3_s7_rab.ms: OK

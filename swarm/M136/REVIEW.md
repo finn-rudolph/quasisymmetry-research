@@ -1,4 +1,5 @@
-Last updated 2026-12-03 15:11 by the referee of M136 (Claude Opus 5.5, cores 8-11)
+Last updated 2026-12-05 10:05 by the late referee of M136 (Claude Opus 5.5, cores 8-11): addendum on ST2 and S1R3 (no
+answer); before that 2026-12-03 15:11 by the referee of M136
 
 # M136 review: the stellarator-symmetric (R5) at all constants, by stratified elimination
 
@@ -290,3 +291,72 @@ No error found in the decisive computations.
    D_n for two unknowns cuts the cost from p^7 to about p^6 per chart; it tests isolated points of S1 at new primes.
 5. The non-symmetric (R5) by the same stratification (open question 4): a brief writer's first test can count the
    strata and the sizes at rung 1 in minutes.
+
+## Addendum 2026-12-05 10:05: ST2 and S1R3, no answer at either prime
+
+Logs `rounds/R15/cluster_out/M136_ST2/ST2_31468437.txt` (65521), `rounds/R16/cluster_out/M136_ST2/ST2_31468436.txt`
+(65537), `rounds/R16/cluster_out/M136_S1R3/S1R3_31469748.txt` (65521) and `S1R3_31469747.txt` (65537); OUT rows in
+`rounds/R15/JOBS.md` (12-03 18:37) and `rounds/R16/JOBS.md` (12-03 22:33, 12-04 07:42, 12-05 09:46).
+
+**Checks.**
+- *Code.* Each of the four jobs was preempted once and restarted from scratch; the start that was read ran the pinned
+  checkout of its SUB row: ST2 11102bcc, S1R3 c5760ecc.
+- *Inputs.* On the node `strat.sh` printed the sha256 of the 12 inputs (kill, ctl, rab per job) and `sha256sum -c`
+  against `cluster/SHA256SUMS_strat.txt` passed; the printed values are the lines of that file. Regenerated here from
+  HEAD with the commands of `strat.sh` (< 1 min per prime, 1 GB): 12 of 12 equal (`review/runs/regen_st2_s1r3.txt`).
+  The decisive inputs: ST2 `S2_p<P>_X6_R7_g4_rab.ms` (56d9c48d.. at 65537, 805e4343.. at 65521; 9 variables: the 7
+  unknowns of S2, guard, target KC2); S1R3 `S1_p<P>_X6_R7_g4_d3_s7_rab.ms` (fd4bb2ca.., 072d0abe..; 8 variables: gam,
+  bet, rho, t1..t3, guard, target KC1).
+- *Read-out.* Controls (exact, -l 2): kill = ctl with 28 = 28 (ST2) and 30 = 30 (S1R3) elements at both primes,
+  equal heads; they only show that the Killing component is in the input. The decisive rab (g1, -l 44) gave no answer
+  in any of the four runs (empty answer files):
+
+  | job | prime | stopped by | msolve time | peak | F4 where it stopped |
+  |---|---|---|---|---|---|
+  | ST2 31468437 | 65521 | the memory limit | 6 h 57 | 380 GiB | round of degree 20 (39,115 pairs, matrix 715,306 x 1,205,285) |
+  | ST2 31468436 | 65537 | the memory limit | 11 h 09 | 380 GiB | the same round (715,206 x 1,205,187) |
+  | S1R3 31469748 | 65521 | the memory limit | 11 h 59 | 380 GiB | past its largest matrix (degree 23, 605,814 x 899,397), in rounds of degree 20 down to 18, 271,560 pairs in the list |
+  | S1R3 31469747 | 65537 | msolve timeout (160,000 s) | 44 h 27 | 332 GiB | third round of degree 20 after the same degree-23 step |
+
+  "398 GB" in the JOBS rows is sacct's MaxRSS in kB (398.46e6 KiB = 380.0 GiB), i.e. the requested limit, not an
+  overrun. In each job the two primes follow the same F4 path (equal pair counts, matrix sizes within 0.1 %). S1R3 at
+  65537 ran on a slower node (another msolve build: its degree-23 step took 12.5 h against 2.9 h at 65521) and stopped
+  at an earlier point of that path than the one where the 65521 run reached 380 GiB; more time alone would not have
+  answered it at 380 GiB (heuristic, from the common path).
+
+**What the missing answers mean for the verdicts.**
+- No new result and no grade changes. Verdicts 1-5, 8 and 10 do not depend on these runs and stand as written.
+- Verdict 6 stays as corrected: V5 meets {KC1 = 0 != KC2} in a finite set (CLAIM, two primes). ST2 would have shown
+  that set empty; stratum 2 is not decided, and open question 1 stays open.
+- Verdict 7 stays: no non-Killing component of V5 in S1^o whose image in the constants has codimension <= 2 (CLAIM).
+  Codimension 3 is not measured; open question 2 stays open.
+- Verdict 9: the extrapolations (heuristic) agree with what was measured: S1R3 (estimated 300-500 GB) needs more than
+  380 GiB, ST2 (estimated 2-4 TB) more than 380 GiB already in degree 20. Per stratum: S1 0.7 GB (4 unknowns), 23 GB
+  (5), > 380 GiB (6); S2 0.5 GB (4), 9 GB (5), 148-164 GB (6), > 380 GiB (7). With ST1 (killed in degree 22), plain F4
+  at 380 GiB and 48 h reaches neither top (S1, S2) nor rung 3 of S1.
+- The evidence named under "Relation to the graph", "Missing" for the finite set of S2 (the census corollary) is
+  heuristic for that set: the census sees a point of it only through an F_p-rational reduction at one of its seven
+  primes, and a Galois orbit of size d has one at a random prime with probability only about 1/d (at least 1/d, by
+  Chebotarev and the orbit-counting lemma).
+
+**Graph.** The proposed fact (R5_sigma) keeps (i)-(iv) as written. In its evidence line for (iv), replace "The top of S1
+is out of reach for plain F4 (killed at 380 GB in degree 22)." by:
+> Plain F4 (msolve, 380 GiB, 48 h) reaches neither the top of S1 (ST1, killed in degree 22) nor rung 3 of S1 (S1R3)
+> nor the top of S2 (ST2, killed in degree 20), at either prime; so (iii) is not sharpened to "empty" and (iv) not to
+> codimension >= 3 (M136 REVIEW, addendum 2026-12-05).
+
+and add `rounds/R15/cluster_out/M136_ST2/` and `rounds/R16/cluster_out/M136_{ST2,S1R3}/` to its files. Open questions
+1 and 2 go into the graph as open (not as "running").
+
+**Next steps** (replaces item 1 of "Next steps").
+- Do not request S1c: its 8 slices have 7 unknowns each, the size of ST2, and the lane's own condition for it (S1R3
+  finishing well under 380 GB) failed. Do not resubmit ST2 or S1R3 at 380 GiB: they would stop at the same place. The
+  KC chart (lane, Ideas 0; 1.3-1.5x on slices) is unlikely to close the gap of ST2 (estimated 5-10x; heuristic).
+- If nodes with about 1 TB are available, S1R3 is the run nearest to an answer (it got past its largest matrix);
+  ST2 would be the more valuable answer (all of stratum 2) but is estimated at 2-4 TB.
+- Otherwise the open parts (the finite set of S2, codimension >= 3 in S1) need another formulation, not a bigger F4
+  run: the hand proof (lane, Ideas 2; open question 3: S4 and S3 first, then S2 with one order of stationarity),
+  level-6 rows as extra equations (Next steps 2), and the census with the W conditions inside the enumeration (Next
+  steps 4). An idea for the finite set of S2 alone: a census of S2 only (hF from KC1 = 0, then N_2 and E_1 solved for
+  two unknowns, five enumerated) costs about p^5 per chart against p^7 for the full census (Next steps 4), so it can
+  go to larger and more primes; it still sees only F_p-rational reductions (evidence, not a decision).
