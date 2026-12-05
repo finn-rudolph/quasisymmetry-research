@@ -29,8 +29,9 @@ request, S4 by hand, X72's write-up, P6's map.
   intermediate pair at p = 1, h_F != 0 closed for every K0. For the merge: use REVIEW.md's "Relation to the graph"
   (replaces REVIEW_1's two K0 != 0 bullets and its Missing (1)); do NOT use X84 REVIEW_3's Relation 1 wording
   "F_0 != 0 (then ... K_0 = 0 ...)". Referee's pitfall proposal for COMMON.md (truncated Laurent derivative) reported.
-- **X87 ENDED (session 2)** 14:09 (48 min): one pole type excluded at level 6 (bounded tilt, speed, spin, l/x -> -1/2);
-  the other types open. Referee RUNNING on API credits (api:d151e3fb..., cores 8-11, 4 GB; writes REVIEW.md).
+- **X87 ENDED (session 2) and refereed** (API, 14:55, $5.87): half-speed bounded poles excluded at level 6, ACCEPTED;
+  open r = -1 bounded poles, fast speed, divergent spin, unbounded tilt 0 < a <= 2. For the merge: REVIEW.md's new
+  fact text, and the evidence note on [1c5c866f] (X31's point now fails level 6 by an exact local unit).
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
@@ -42,9 +43,9 @@ request, S4 by hand, X72's write-up, P6's map.
 - **Referees of X86 and X87 run on API credits** (the user, 5 Dec 13:3x; Claude usage low until the 4 am reset):
   HOWTO "Agents on API credits", Opus, xhigh, --max-budget-usd 40 each; write api:<uuid> into the lane's .agent
   file; usage from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 8-11 X87's referee (API); 0-7, 12-15 free; 16-19 mine. Memory: X87 4.
+- **Cores now:** 0-15 free; 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
-  REVIEW_3 + addendum), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW when done), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
+  REVIEW_3 + addendum), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
   censuses need p well above the number of coordinates); P3 rescoped to h_F != 0 (X83 REVIEW Relation 2).
 - **Watcher:** background task of this session; restart it after every exit:

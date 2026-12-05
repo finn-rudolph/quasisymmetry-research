@@ -1,0 +1,35 @@
+# Referee timings, X87 session 2 (5 Dec 2026), cores 8-11, swarm/sw run X87, 3 GB cap
+
+## Lane scripts rerun on a clean copy (git archive HEAD -> /tmp/x87s2), rerun.sh; all transcripts identical to the lane's
+bounded_residues.py: exit 0, 29 s
+bounded_one.py: exit 0, 3 s
+jet_precision.py: exit 0, 1 s
+bounded_six.py: exit 0, 8 s
+half_m23.py: exit 0, 6 s
+half_control.py: exit 0, 1 s
+g0_local.py: exit 0, 7 s
+fast_indicial.py: exit 0, 4 s
+spin_edge.py: exit 0, 1 s
+reduced_m23.py: exit 0, 7 s
+reduced_pole_faces.py: exit 0, 7 s
+fast_pole.py 7 --order 4: exit 0, 20 s
+ALLDONE
+
+## Referee second engine (M23 lineage), m23_pole2.py
+unit_seed1 (--r=-1/2 --nu=3/2 --seed 1): exit 0, 103 s  [m23_pole2_seed1.txt; earlier revision of the script, same unit-mode logic]
+unit_s2 (--r=-1/2 --nu=-2/7 --seed 2): exit 0, 78 s
+unit_s3 (--r=-1/2 --nu=5 --seed 3): exit 0, 58 s
+unit_s4 (--r=-1/2 --nu=11/3 --seed 4): exit 0, 54 s
+res_r1 (--r=-3 --nu=7/2 --S 4 --deg 5 --seed 11): exit 0, 28 s
+res_r2 (--r=1/5 --nu=-3 --S 4 --deg 5 --seed 12): exit 0, 29 s
+res_r3 (--r=-7/4 --nu=2/9 --S 4 --deg 5 --seed 13): exit 0, 28 s
+res_r4 (--r=3/2 --nu=-1 --S 4 --deg 5 --seed 14): exit 0, 28 s
+res_r5 (--r=-1/3 --nu=4/3 --S 4 --deg 5 --seed 15): exit 0, 30 s
+res_r6 (--r=-1 --nu=5/3 --S 4 --deg 5 --seed 16): exit 0, 25 s
+res_r7 (--r=-1/2 --nu=-7/5 --S 4 --deg 5 --seed 17): exit 0, 28 s
+res_r0 (--r=2/3 --nu=-5/4 --S 4 --deg 5 --seed 7): exit 0, 12 s
+rminus1_s21 (--r=-1 --nu=7/3 --S 7 --seed 21): exit 0, 115 s
+rminus1_level6_s22 (--r=-1 --nu=7/3 --S 6 --seed 22 --zero l3): exit 0, 71 s
+unit_s5_upper (--r=-1/2 --nu=-9/4 --seed 5 --upper): exit 0, 75 s
+
+## Superseded (killed for memory, no result): m23_pole.py fully symbolic germ and constants: level 4 at 1 GB (odd jets, T cut 10); level 6 at 3 GB (even jets, weight cut 6, 11 symbolic constants).

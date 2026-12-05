@@ -1,0 +1,45 @@
+r = -3, nu = 7/2, seed 11; random constants {'b20': '-1/5', 'b11': '-3/17', 'c21': '7', 'c12': '-37/17', 'e13': '0', 'e04': '-16/5', 'I2': '-22/5', 'pp': '-49/2', 'pp2': '16/13'}
+pass A: symbolic germ to T^5, weight cut 5, levels <= 4
+  level 3 built, 1s, terms [277]
+  level 4 built, 19s, terms [881, 1281]
+  z pole k^2: 0
+  z pole k^1: x1
+  scaled 0 Q2: 0
+  scaled 0 C32: 0
+  scaled 0 Q3: 0
+  scaled 1 Q2: 0
+  scaled 1 C32: 0
+  scaled 1 Q3: 0
+  scaled 2 Q2: b02
+  scaled 2 C32: 0
+  scaled 2 Q3: 0
+  scaled 3 Q2: 0
+  scaled 3 C32: 0
+  scaled 3 Q3: 0
+  scaled 4 Q2: l2
+  scaled 4 C32: c30
+  scaled 4 Q3: j2
+  pass A pivots: [('z_k1', 'x1'), ('Q2_s2', 'b02'), ('Q2_s4', 'l2'), ('C32_s4', 'c30'), ('Q3_s4', 'j2')]
+  odd jet x1 = 0
+  unsolved: []
+  pass A coefficients at scaled order j have jet weight <= j: True
+  free germ coefficients: ['x2', 'x3', 'x4', 'x5', 'l1', 'l3', 'l4', 'l5']
+  random values: {'x2': '-1/2', 'x3': '19', 'x4': '46/17', 'x5': '-26', 'l1': '-8', 'l3': '13/2', 'l4': '16', 'l5': '13/5'}
+  unpivoted constant I4 set to -19/15
+  unpivoted constant c03 set to 15/7
+  unsolved pass-A equations at the random point: []
+  Z = 2*J*x2 = (0, -1)
+pass B: exact numeric germ, e40, e31, e22 symbolic, levels <= 6
+  level 3 built, 19s, terms [49]
+  level 4 built, 19s, terms [69, 89]
+  level 5 built, 20s, terms [128, 106, 185]
+  level 6 built, 27s, terms [291, 251, 211, 351]
+  C42: scaled 0..3 zero True; scaled 4 = 686; lane h^2 formula MATCH
+  C43: scaled 0..3 zero True; scaled 4 = 686/3*J; lane h^2 formula MATCH
+  Q4: scaled 0..3 zero True; scaled 4 = -21609; lane h^2 formula MATCH
+  C52: scaled 0..3 zero True; scaled 4 = 1058841/4; lane h^2 formula MATCH
+  C53: scaled 0..3 zero True; scaled 4 = -9764867/36*J; lane h^2 formula MATCH
+  C54: scaled 0..3 zero True; scaled 4 = -1294139/72; lane h^2 formula MATCH
+  Q5: scaled 0..3 zero True; scaled 4 = -488360999/6; lane h^2 formula MATCH
+  RESIDUES_MATCH
+done 27s

@@ -1,0 +1,53 @@
+r = -1, nu = 7/3, seed 21; random constants {'b20': '-39/14', 'b11': '2', 'c21': '21/10', 'c12': '1/7', 'e13': '41/16', 'e04': '43/17', 'I2': '-37/17', 'pp': '7/8', 'pp2': '40'}
+pass A: symbolic germ to T^7, weight cut 7, levels <= 4
+  level 3 built, 3s, terms [653]
+  level 4 built, 85s, terms [2257, 3494]
+  z pole k^2: 0
+  z pole k^1: x1
+  scaled 0 Q2: 0
+  scaled 0 C32: 0
+  scaled 0 Q3: 0
+  scaled 1 Q2: 0
+  scaled 1 C32: 0
+  scaled 1 Q3: 0
+  scaled 2 Q2: b02
+  scaled 2 C32: 0
+  scaled 2 Q3: 0
+  scaled 3 Q2: l1
+  scaled 3 C32: 0
+  scaled 3 Q3: 0
+  scaled 4 Q2: l2
+  scaled 4 C32: c30
+  scaled 4 Q3: j2
+  scaled 5 Q2: x3
+  scaled 5 C32: 0
+  scaled 5 Q3: 0
+  scaled 6 Q2: l4
+  scaled 6 C32: I4
+  scaled 6 Q3: x4
+  scaled 7 Q2: x5
+  scaled 7 C32: l5
+  scaled 7 Q3: LEFT(2 terms)
+  pass A pivots: [('z_k1', 'x1'), ('Q2_s2', 'b02'), ('Q2_s3', 'l1'), ('Q2_s4', 'l2'), ('C32_s4', 'c30'), ('Q3_s4', 'j2'), ('Q2_s5', 'x3'), ('Q2_s6', 'l4'), ('C32_s6', 'I4'), ('Q3_s6', 'x4'), ('Q2_s7', 'x5'), ('C32_s7', 'l5')]
+  odd jet x1 = 0
+  odd jet l1 = 0
+  odd jet x3 = 0
+  odd jet x5 = -2/3*J*x2*l3 - 3/49*J*l3 - 148/357*l3
+  odd jet l5 = -3923/336*J*x2*l3 + 62941/139944*J*l3 - 13/3*x2*l3 + 6443761/679728*l3
+  unsolved: [('Q3_s7', 2)]
+    Q3_s7 = -5915/144*J*l3 - 49/3*l3
+  pass A coefficients at scaled order j have jet weight <= j: True
+  free germ coefficients: ['x2', 'x6', 'x7', 'l3', 'l6', 'l7']
+  random values: {'x2': '-59/12', 'x6': '59/14', 'x7': '-52/5', 'l3': '41/8', 'l6': '57/8', 'l7': '14'}
+  unpivoted constant c03 set to -5/14
+  unsolved pass-A equations at the random point: [('Q3_s7', '-242515/1152*J - 2009/24')]
+  Z = 0 = (0, 0)
+pass B: exact numeric germ, e40, e31, e22 symbolic, levels <= 6
+  level 3 built, 86s, terms [68]
+  level 4 built, 86s, terms [96, 126]
+  level 5 built, 89s, terms [187, 151, 264]
+  level 6 built, 115s, terms [410, 354, 298, 494]
+  pass B pivots: [('C42_s6', 'e40'), ('C43_s6', 'e31'), ('Q4_s6', 'e22')]  unsolved: []
+  [k^-1]Q3 = -242515/1152*J - 2009/24, [k^1]C42 = 1360093/4320*J + 14063/90, l3 = 41/8
+  5 [k]C42 + 4 nu [k^-1]Q3 + 6 J nu^3 l3 = 0  -> MATCH
+done 115s

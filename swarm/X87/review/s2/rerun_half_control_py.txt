@@ -1,0 +1,6 @@
+at either infinity [k^4] C52 [0.00402332055965896274923605408 +/- 3.45e-30]
+at either infinity [k^4] C53/J [0.001170919347618212005790019550 +/- 7.63e-31]
+at either infinity [k^4] C54 [8.5093752800721121977665904e-5 +/- 4.56e-31]
+at either infinity [k^4] Q5 [-0.00549933164322922182648701090 +/- 1.43e-30]
+Each local enclosure is contained in X31's class enclosure after converting w/k.
+HALF_CONTROL_LOCAL_PASS

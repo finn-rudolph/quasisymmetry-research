@@ -1,0 +1,46 @@
+r = 1/5, nu = -3, seed 12; random constants {'b20': '0', 'b11': '24/17', 'c21': '25/12', 'c12': '-42/13', 'e13': '-59/12', 'e04': '1/9', 'I2': '22/15', 'pp': '7/2', 'pp2': '11'}
+pass A: symbolic germ to T^5, weight cut 5, levels <= 4
+  level 3 built, 1s, terms [283]
+  level 4 built, 19s, terms [887, 1294]
+  z pole k^2: 0
+  z pole k^1: x1
+  scaled 0 Q2: 0
+  scaled 0 C32: 0
+  scaled 0 Q3: 0
+  scaled 1 Q2: 0
+  scaled 1 C32: 0
+  scaled 1 Q3: 0
+  scaled 2 Q2: b02
+  scaled 2 C32: 0
+  scaled 2 Q3: 0
+  scaled 3 Q2: l1
+  scaled 3 C32: 0
+  scaled 3 Q3: 0
+  scaled 4 Q2: l2
+  scaled 4 C32: c30
+  scaled 4 Q3: j2
+  pass A pivots: [('z_k1', 'x1'), ('Q2_s2', 'b02'), ('Q2_s3', 'l1'), ('Q2_s4', 'l2'), ('C32_s4', 'c30'), ('Q3_s4', 'j2')]
+  odd jet x1 = 0
+  odd jet l1 = 0
+  unsolved: []
+  pass A coefficients at scaled order j have jet weight <= j: True
+  free germ coefficients: ['x2', 'x3', 'x4', 'x5', 'l3', 'l4', 'l5']
+  random values: {'x2': '24/5', 'x3': '-1/3', 'x4': '-40/11', 'x5': '55/7', 'l3': '-53/7', 'l4': '-3', 'l5': '27/11'}
+  unpivoted constant I4 set to 27/13
+  unpivoted constant c03 set to 14
+  unsolved pass-A equations at the random point: []
+  Z = -6/5*J*x2 = (0, -144/25)
+pass B: exact numeric germ, e40, e31, e22 symbolic, levels <= 6
+  level 3 built, 19s, terms [49]
+  level 4 built, 20s, terms [69, 89]
+  level 5 built, 21s, terms [128, 106, 182]
+  level 6 built, 29s, terms [285, 245, 205, 345]
+  C42: scaled 0..3 zero True; scaled 4 = 27216/625; lane h^2 formula MATCH
+  C43: scaled 0..3 zero True; scaled 4 = 9072/625*J; lane h^2 formula MATCH
+  Q4: scaled 0..3 zero True; scaled 4 = 1061424/3125; lane h^2 formula MATCH
+  C52: scaled 0..3 zero True; scaled 4 = 65685816/78125; lane h^2 formula MATCH
+  C53: scaled 0..3 zero True; scaled 4 = 3959928/15625*J; lane h^2 formula MATCH
+  C54: scaled 0..3 zero True; scaled 4 = 210924/3125; lane h^2 formula MATCH
+  Q5: scaled 0..3 zero True; scaled 4 = 1531879776/390625; lane h^2 formula MATCH
+  RESIDUES_MATCH
+done 29s

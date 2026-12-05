@@ -1,0 +1,80 @@
+r = -1/2, nu = 11/3, seed 4; random constants {'b20': '-3', 'b11': '-47/13', 'c21': '1/5', 'c12': '-49/3', 'e13': '-58/13', 'e04': '1', 'I2': '21', 'pp': '-32/17', 'pp2': '2/3'}
+pass A: symbolic germ to T^7, weight cut 7, levels <= 4
+  level 3 built, 1s, terms [678]
+  level 4 built, 38s, terms [2287, 3508]
+  z pole k^2: 0
+  z pole k^1: x1
+  scaled 0 Q2: 0
+  scaled 0 C32: 0
+  scaled 0 Q3: 0
+  scaled 1 Q2: 0
+  scaled 1 C32: 0
+  scaled 1 Q3: 0
+  scaled 2 Q2: b02
+  scaled 2 C32: 0
+  scaled 2 Q3: 0
+  scaled 3 Q2: l1
+  scaled 3 C32: 0
+  scaled 3 Q3: 0
+  scaled 4 Q2: l2
+  scaled 4 C32: c30
+  scaled 4 Q3: j2
+  scaled 5 Q2: l3
+  scaled 5 C32: x3
+  scaled 5 Q3: 0
+  scaled 6 Q2: l4
+  scaled 6 C32: I4
+  scaled 6 Q3: LEFT(8 terms)
+  pass A pivots: [('z_k1', 'x1'), ('Q2_s2', 'b02'), ('Q2_s3', 'l1'), ('Q2_s4', 'l2'), ('C32_s4', 'c30'), ('Q3_s4', 'j2'), ('Q2_s5', 'l3'), ('C32_s5', 'x3'), ('Q2_s6', 'l4'), ('C32_s6', 'I4')]
+  odd jet x1 = 0
+  odd jet l1 = 0
+  odd jet l3 = 0
+  odd jet x3 = 0
+  unsolved: [('Q3_s6', 8)]
+  pass A coefficients at scaled order j have jet weight <= j: True
+  free germ coefficients: ['x2', 'x4', 'x5', 'x6', 'x7', 'l5', 'l6', 'l7']
+  random values: {'x2': '-25/6', 'x4': '45/4', 'x5': '-27/7', 'x6': '60', 'x7': '46/9', 'l5': '14/3', 'l6': '-6', 'l7': '-21/10'}
+  Q3_s6 solved for c03 at the random point: c03 = -95390420653387/42726106800*J - 2098069321496/306852975
+  unsolved pass-A equations at the random point: [('Q3_s6', '0')]
+  Z = -1/2*J*x2 = (0, 25/12)
+pass B: exact numeric germ, e40, e31, e22 symbolic, levels <= 6
+  level 3 built, 38s, terms [69]
+  level 4 built, 38s, terms [97, 125]
+  level 5 built, 39s, terms [178, 148, 257]
+  level 6 built, 54s, terms [400, 344, 288, 484]
+  scaled 6 C42: e40
+  scaled 6 C43: e31
+  scaled 6 Q4: e22
+  pass B pivots: [('C42_s6', 'e40'), ('C43_s6', 'e31'), ('Q4_s6', 'e22')]  unsolved: []
+  levels <= 4 at scaled <= 6 vanish on the numeric germ: True
+  level 6 C52 scaled 0: 0
+  level 6 C52 scaled 1: 0
+  level 6 C52 scaled 2: 0
+  level 6 C52 scaled 3: 0
+  level 6 C52 scaled 4: 0
+  level 6 C52 scaled 5: 0
+  level 6 C53 scaled 0: 0
+  level 6 C53 scaled 1: 0
+  level 6 C53 scaled 2: 0
+  level 6 C53 scaled 3: 0
+  level 6 C53 scaled 4: 0
+  level 6 C53 scaled 5: 0
+  level 6 C54 scaled 0: 0
+  level 6 C54 scaled 1: 0
+  level 6 C54 scaled 2: 0
+  level 6 C54 scaled 3: 0
+  level 6 C54 scaled 4: 0
+  level 6 C54 scaled 5: 0
+  level 6 Q5 scaled 0: 0
+  level 6 Q5 scaled 1: 0
+  level 6 Q5 scaled 2: 0
+  level 6 Q5 scaled 3: 0
+  level 6 Q5 scaled 4: 0
+  level 6 Q5 scaled 5: 0
+  [k^4] level-6 rows: {'C52': '25889281/18954*J + 2568830/1377', 'C53': '10252693/8262*J - 25889281/28431', 'C54': '-25889281/113724*J - 568337/1836', 'Q5': '-1139128364/85293*J - 453358565/24786'}
+  12 [k^4]C52 + 18 J [k^4]C53 = 1331/27 ; nu^3 = 1331/27 ; equal: True
+  lane formula [k^4]C52: MATCH
+  lane formula [k^4]C53: MATCH
+  lane formula [k^4]C54: MATCH
+  lane formula [k^4]Q5: MATCH
+done 55s

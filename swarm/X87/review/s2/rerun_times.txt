@@ -1,0 +1,13 @@
+bounded_residues.py: exit 0, 29 s
+bounded_one.py: exit 0, 3 s
+jet_precision.py: exit 0, 1 s
+bounded_six.py: exit 0, 8 s
+half_m23.py: exit 0, 6 s
+half_control.py: exit 0, 1 s
+g0_local.py: exit 0, 7 s
+fast_indicial.py: exit 0, 4 s
+spin_edge.py: exit 0, 1 s
+reduced_m23.py: exit 0, 7 s
+reduced_pole_faces.py: exit 0, 7 s
+fast_pole.py 7 --order 4: exit 0, 20 s
+ALLDONE

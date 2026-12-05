@@ -1,0 +1,75 @@
+r = -1, nu = 7/3, seed 22; random constants {'b20': '56/5', 'b11': '-29', 'c21': '6/5', 'c12': '-37/4', 'e13': '17/6', 'e04': '41/3', 'I2': '-31/9', 'pp': '-54/11', 'pp2': '8/3'}
+pass A: symbolic germ to T^7, weight cut 7, levels <= 4
+  level 3 built, 2s, terms [653]
+  level 4 built, 56s, terms [2257, 3494]
+  z pole k^2: 0
+  z pole k^1: x1
+  scaled 0 Q2: 0
+  scaled 0 C32: 0
+  scaled 0 Q3: 0
+  scaled 1 Q2: 0
+  scaled 1 C32: 0
+  scaled 1 Q3: 0
+  scaled 2 Q2: b02
+  scaled 2 C32: 0
+  scaled 2 Q3: 0
+  scaled 3 Q2: l1
+  scaled 3 C32: 0
+  scaled 3 Q3: 0
+  scaled 4 Q2: l2
+  scaled 4 C32: c30
+  scaled 4 Q3: j2
+  scaled 5 Q2: x3
+  scaled 5 C32: 0
+  scaled 5 Q3: 0
+  scaled 6 Q2: l4
+  scaled 6 C32: I4
+  scaled 6 Q3: x4
+  pass A pivots: [('z_k1', 'x1'), ('Q2_s2', 'b02'), ('Q2_s3', 'l1'), ('Q2_s4', 'l2'), ('C32_s4', 'c30'), ('Q3_s4', 'j2'), ('Q2_s5', 'x3'), ('Q2_s6', 'l4'), ('C32_s6', 'I4'), ('Q3_s6', 'x4')]
+  odd jet x1 = 0
+  odd jet l1 = 0
+  odd jet x3 = 0
+  unsolved: []
+  pass A coefficients at scaled order j have jet weight <= j: True
+  free germ coefficients: ['x2', 'x5', 'x6', 'x7', 'l3', 'l5', 'l6', 'l7']
+  random values: {'x2': '59/14', 'x5': '15', 'x6': '13', 'x7': '5/3', 'l3': '0', 'l5': '-3/2', 'l6': '-6', 'l7': '12'}
+  unpivoted constant c03 set to 14/17
+  unsolved pass-A equations at the random point: []
+  Z = 0 = (0, 0)
+pass B: exact numeric germ, e40, e31, e22 symbolic, levels <= 6
+  level 3 built, 56s, terms [69]
+  level 4 built, 56s, terms [97, 123]
+  level 5 built, 58s, terms [183, 149, 257]
+  level 6 built, 71s, terms [400, 344, 288, 484]
+  scaled 6 C42: e40
+  scaled 6 C43: e31
+  scaled 6 Q4: e22
+  pass B pivots: [('C42_s6', 'e40'), ('C43_s6', 'e31'), ('Q4_s6', 'e22')]  unsolved: []
+  levels <= 4 at scaled <= 6 vanish on the numeric germ: True
+  level 6 C52 scaled 0: 0
+  level 6 C52 scaled 1: 0
+  level 6 C52 scaled 2: 0
+  level 6 C52 scaled 3: 0
+  level 6 C52 scaled 4: 0
+  level 6 C52 scaled 5: 0
+  level 6 C53 scaled 0: 0
+  level 6 C53 scaled 1: 0
+  level 6 C53 scaled 2: 0
+  level 6 C53 scaled 3: 0
+  level 6 C53 scaled 4: 0
+  level 6 C53 scaled 5: 0
+  level 6 C54 scaled 0: 0
+  level 6 C54 scaled 1: 0
+  level 6 C54 scaled 2: 0
+  level 6 C54 scaled 3: 0
+  level 6 C54 scaled 4: 0
+  level 6 C54 scaled 5: 0
+  level 6 Q5 scaled 0: 0
+  level 6 Q5 scaled 1: 0
+  level 6 Q5 scaled 2: 0
+  level 6 Q5 scaled 3: 0
+  level 6 Q5 scaled 4: 0
+  level 6 Q5 scaled 5: 0
+  [k^4] level-6 rows: {'C52': '0', 'C53': '0', 'C54': '0', 'Q5': '0'}
+  12 [k^4]C52 + 18 J [k^4]C53 = 0 ; nu^3 = 343/27 ; equal: False
+done 71s
