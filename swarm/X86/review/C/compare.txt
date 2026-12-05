@@ -1,0 +1,6 @@
+order 2 rows W30 W31 H30 H41 H42 DW30 DW31 DH30 J I B equal coefficients including zeros 110
+det(H30,J;n,z) (-h + r)*(3*h*r - h - r - 1)/(768*c**2*d)
+projected H30 linear A kap*(h*r - 1)/12
+projected H41,H42 all unrestricted linear coefficients zero
+order 3 rows W30 W31 H30 H41 H42 equal coefficients including zeros 100
+complete

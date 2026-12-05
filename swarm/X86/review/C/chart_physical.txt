@@ -1,0 +1,25 @@
+r,h = -1 0
+J_n 1/(16*c**2)
+transverse determinant in (n2,e1) -1/(192*c**2*d)
+n1 -4*(c + 2*d)
+PH30 static quadratic -16/3
+A2 -64/kap
+e1 12*(16*d*kap - 1)/kap
+PH41 cubic 6*(c - 2*d)/(c*d)
+PH42 cubic -2*(3*c + 16*d)/(c*d)
+W30 quadratic 0
+W31 quadratic 0
+closing cubic combination -44/c
+r,h = 0 -1
+J_n -1/(32*c*d)
+transverse determinant in (n2,e1) 1/(768*c**2*d)
+n1 -8*(2*c + d)
+PH30 static quadratic -64/3
+A2 -256/kap
+e1 96*(16*c*kap - 1)/kap
+PH41 cubic 48*(2*c - d)/(c*d)
+PH42 cubic -16*(16*c + 3*d)/(c*d)
+W30 quadratic 0
+W31 quadratic 0
+closing cubic combination 352/d
+complete

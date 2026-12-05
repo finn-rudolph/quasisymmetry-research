@@ -1,0 +1,6 @@
+chart_physical status=0 time=5s
+fibre_physical status=0 time=4s
+screen status=0 time=8s
+chart_lane status=0 time=20s
+fibre_lane status=0 time=14s
+compare status=0 time=29s
