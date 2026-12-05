@@ -1,0 +1,10 @@
+speedc rc=0 0.9s SAME :: swarm/X78/speed_corner.py
+blogs1 rc=0 3.3s SAME :: swarm/X78/bounded_logs.py 1 3
+blogs2 rc=0 1.9s SAME :: swarm/X78/bounded_logs.py 2 2
+blogsA rc=0 1.5s SAME :: swarm/X78/bounded_logs.py 2 1 --affine-zero
+logfaces rc=0 2.4s SAME :: swarm/X78/logarithmic_faces.py
+faces_bounded rc=0 1.2s SAME :: swarm/X78/review/v5/own_v5_faces.py bounded
+faces_sqrt rc=0 2.9s SAME :: swarm/X78/review/v5/own_v5_faces.py sqrt
+faces_xpole rc=0 0.7s SAME :: swarm/X78/review/v5/own_v5_faces.py xpole
+faces_wfaces rc=0 3.3s DIFF :: swarm/X78/review/v5/own_v5_faces.py wfaces
+faces_parity rc=0 0.7s DIFF :: swarm/X78/review/v5/own_v5_faces.py parity

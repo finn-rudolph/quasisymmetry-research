@@ -1,0 +1,15 @@
+C3 bounded-spin normalized face at T^-4
+L4_W11 bounded-spin normalized face at T^-2
+W30 bounded-spin normalized face at T^-3
+W31 bounded-spin normalized face at T^-3
+T^0 faces: C, N free of spin jets; W, P affine in spin jets
+l-jets in C: ['l0', 'l1']  coefficient of l1: 1/2
+R=1 linearizations (r = d/dv, D = -(R/2) d/dv): [('C_l', -(r - 6)/4), ('N_l', (r**2 - 8)/8), ('W_z', -r**2/4), ('P_z', -(35*r**2 + 16)/16)]
+R=2 linearizations (r = d/dv, D = -(R/2) d/dv): [('C_l', -(r - 3)/2), ('N_l', r*(r - 1)/2), ('W_z', -r*(r + 1)), ('P_z', -35*r*(r + 1)/4)]
+R=2 trace at x=1, l=2: spin part z1 - z2 (z1 - z2 is -z'' - z'), constant part 4*b*(lFF + 2*lFG + lGG + omF**2 + 2*omF*omG - 6*omF + omG**2 - 3*omG + 12)
+spin part of P - 35W/4 (general x0, l-jets): -z0*(-3*l0 + 4*x0)*(-l0 + 2*x0)
+trace spin part on l = 2x (all l-jets = 2 D^k x): x0*z1 - z2
+P - 35W/4 spin part on l = 2x: 0
+C on l = 2x: -2*h*omG*x0 + 5*h - hFF - omF*x0**2 + 4*x0**2
+time 0.5 s
+EXIT 0

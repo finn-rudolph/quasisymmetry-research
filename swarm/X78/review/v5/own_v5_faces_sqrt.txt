@@ -1,0 +1,20 @@
+C3 Z-variables: first nonzero layer T^-4 (nominal -4)
+L4_W11 Z-variables: first nonzero layer T^-3 (nominal -4)
+W30 Z-variables: first nonzero layer T^-4 (nominal -5)
+W31 Z-variables: first nonzero layer T^-3 (nominal -5)
+C3 square-root face: free symbols besides v: []
+L4_W11 square-root face: free symbols besides v: []
+W30 square-root face: free symbols besides v: []
+W31 square-root face: free symbols besides v: []
+C parity in the B-jets: even
+W parity in the B-jets: odd
+P parity in the B-jets: odd
+N parity in the B-jets: even
+C linearization in dL (at L=2, B=0): -(r - 3)/2
+W, P linearizations in dB: -r*(r - 1) -35*r*(r - 1)/4  ratio P/W: 35/4
+C linear part in B (should be 0): 0 ; W linear part in L (should be 0): 0
+C on constant L=2, B=b0: -9*b0**2/4
+so [p^2d](L-2) = 3/2 * b0^2
+normalized (W linear part = r(1-r)): W cubic 15*b0**3/4  (P - ratio*W) cubic -3*b0**3
+time 2.2 s
+EXIT 0

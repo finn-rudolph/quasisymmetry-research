@@ -1,0 +1,10 @@
+C3 parity of the number of T^(+-1) factors: {0}
+L4_W11 parity of the number of T^(+-1) factors: {0}
+W30 parity of the number of T^(+-1) factors: {1}
+W31 parity of the number of T^(+-1) factors: {1}
+H30 parity of the number of T^(+-1) factors: {1}
+H31 parity of the number of T^(+-1) factors: {1}
+H40 parity of the number of T^(+-1) factors: {0}
+H41 parity of the number of T^(+-1) factors: {0}
+time 0.0 s
+EXIT 0

@@ -1,0 +1,12 @@
+generic faces (nominal, offset), slope substituted: {'C3': (-4, 0), 'L4_W11': (-4, 2), 'W30': (-5, 2), 'W31': (-5, 2), 'H30': (-3, 0), 'H31': (-3, 2), 'H40': (-4, 0), 'H41': (-4, 2)}
+generic faces (nominal, offset), x-jets free      : {'C3': (-4, 0), 'L4_W11': (-4, 2), 'W30': (-5, 2), 'W31': (-5, 2), 'H30': (-3, 0), 'H31': (-3, 2), 'H40': (-4, 0), 'H41': (-4, 2)}
+window equations built, 5.9 s
+truncation check: ansatz order 4 gives the identical window equations (new unknowns ['l4_0', 'l4_1', 'l4_2', 'x4_0', 'x4_1', 'x4_2', 'z4_0', 'z4_1', 'z4_2'] absent), 9.8 s
+R=1 order=3 mode=log: 51 equations from ['C3', 'H30', 'H31', 'H40', 'H41', 'L4_W11', 'W30', 'W31', 'slope']
+window offsets per row: {'C3': [0, 2, 4, 6], 'H30': [0, 2, 4, 6], 'H31': [0, 2, 4, 6], 'H40': [0, 2, 4, 6], 'H41': [0, 2, 4, 6], 'L4_W11': [0, 2, 4, 6], 'W30': [0, 2, 4, 6], 'W31': [2, 4, 6], 'slope': [2, 4, 6]}
+variables ['b', 'z00', 'x1_0', 'l1_0', 'z1_0', 'x2_0', 'x2_1', 'l2_0', 'l2_1', 'z2_0', 'z2_1', 'x3_0', 'x3_1', 'l3_0', 'l3_1', 'z3_0', 'z3_1', 'hFF', 'hFFF', 'hFFFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'y'] guard b*x2_1
+OK; script sha256 91bfa4bf5e87d5c4; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.10 GB {'dim': '-1', 'unit': '1', 'unitlift': '1'}
+BASIS 1
+UNIT ideal, lift I*A = 1 verified
+time 10.0 s
+EXIT 0

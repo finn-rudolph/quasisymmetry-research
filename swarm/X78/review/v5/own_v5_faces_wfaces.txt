@@ -1,0 +1,22 @@
+C3 layers (T-exp, spin degree): 11
+L4_W11 layers (T-exp, spin degree): 17
+W30 layers (T-exp, spin degree): 34
+W31 layers (T-exp, spin degree): 30
+C3 1<w<2 face [(-2, 2)]  w=2 face [(-2, 2), (0, 3)]  0<w<1 face [(-4, 0)]
+L4_W11 1<w<2 face [(0, 3)]  w=2 face [(0, 3), (2, 4)]  0<w<1 face [(-2, 1)]
+W30 1<w<2 face [(1, 5)]  w=2 face [(1, 5), (3, 6)]  0<w<1 face [(-3, 1)]
+W31 1<w<2 face [(1, 4)]  w=2 face [(1, 4), (3, 5)]  0<w<1 face [(-3, 0)]
+0<w<1: P - 35W/4 spin-linear face: -z0*(-3*l0 + 4*x0)*(-l0 + 2*x0)
+C, W combination giving 13XP - 5X^2 + h + 5B: [{a1: -4, a2: -2}]
+C face jets: ['l0', 'x0', 'z1', 'z2']
+C face (scaled as the lane's -4 C): coefficient of L = (40*B - 7*X**2 + 4*h)/(13*X)
+on 40B - 7X^2 + 4h = 0 the C face is (6265*X**4 - 2168*X**2*h + 976*h**2)/(6760*X**2)
+  at h = 11X^2/12: 1147*X**2/1521
+P3, N3 faces use jets up to order 3
+free symbols of the P3, N3 faces after substitution: {B, h, X}
+1<w<2: P3 face -2*(13230*X**8 - 19775*X**6*h + 12712*X**4*h**2 - 1844*X**2*h**3 + 672*h**4)/(169*X**2*(-7*X**2 + 4*h)**2)
+  at h = X^2: -1110*X**2/169 ; at h = 0: -540*X**2/169
+w=2, h=1: gcd of Res_B(F,G), Res_B(F,dF): X**2
+w=2, h=0: gcd of Res_B(F,G), Res_B(F,dF): X**20
+time 2.6 s
+EXIT 0

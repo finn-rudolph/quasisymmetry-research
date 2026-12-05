@@ -1370,3 +1370,335 @@ only `swarm/X64/lane/polys/C3.txt` and `swarm/X73/brief/res_L45.json`.
 | `swarm/X78/review/read/own_reflected_branch.py` | `review/read/own_reflected_branch.txt` | 34 s, 0.1 GB | C7, reflected branch |
 | `swarm/X78/review/read/own_wall_generic.py field` | `review/read/own_wall_generic_field.txt` | 16 s, 0.25 GB | C8, free amplitude |
 | `swarm/X78/review/read/own_wall_generic.py elim` | `review/read/own_wall_generic_elim.txt` | 5 min, 0.25 GB | C8, exceptional amplitudes |
+
+## Addendum 2026-12-04 (second): reading of verdict 5
+
+Referee of the next reading task of the 2026-12-04 addendum (Important 2, "Suggested first moves"): verdict 5, so
+that a lane on (T) by the uniform programme (`rounds/R16/STRATEGY.md`, P3) knows whether the log-regular branch is
+reduced to the square-root wall.
+
+- **Read line by line:**
+  - `bounded_speed_divisor.md`, all 76 lines;
+  - `logarithmic_unbounded.md` lines 1-70, the whole proof of the theorem, with the varying-centre continuation
+    (lines 49-68). Lines 72-74 (a corollary on surfaces) were read in outline; lines 76-88 were read for C8;
+  - the inputs they use: X75's position-divisor proposition (`swarm/X75/regular_position_prime.md` lines 24-109,
+    with its elliptic step redone by hand) and X75's bounded-spin proposition (`swarm/X75/alt1.md` lines 11-84,
+    ACCEPTED in X75 REVIEW, verdict 5).
+- **Own engine for every computation of verdict 5** (scripts and logs in `review/v5/`). It shares only the raw rows
+  with the lane (`swarm/X64/lane/polys/C3.txt`, `swarm/X73/brief/res_L45.json`, read by the loader of
+  `review/cont/wall/own_engine.py`). The Laurent arithmetic and the Frenet dictionary are new. I re-derived the
+  dictionary from level 2 of `swarm/X64/lane/polys/README.md`; it reproduces D x = h_F - x^2 + beta t z.
+  - `own_logjets.py`: the polynomial-log jet certificates;
+  - `own_v5_faces.py`: every exact face, linearization and elimination of the two proofs.
+- **Reruns:** the five lane commands give identical transcripts (`review/v5/rerun/TIMES.txt`, each under 4 s).
+- Cores 4-7, at most 2 GB. Nothing committed; the graph is unchanged.
+
+**Summary.**
+
+- **Verdict 5 has no gap and no error.** One step of the varying-centre continuation is stated too briefly: on a
+  varying baseline the slope is coupled to the new l-coefficient. The conclusion does not change (Errors 1).
+- **Every computation is reproduced in the own engine, with the lane's numbers.** This includes:
+  - the three jet certificates (unit ideal over Q, lift multiplied back);
+  - the linearization table;
+  - the square-root faces and the cubic -3 b_d^3;
+  - the x-pole top term -T^(-6) x^6/4;
+  - the faces for 1 < w <= 2 and their eliminations, with the resultant gcds X^2 and X^20;
+  - the sub-square-root spin part (-8X^2 + 10XL - 3L^2) z;
+  - the trace X Dz - D^2 z on the varying baseline L = 2X.
+- **Grades.** Verdict 5(a) ACCEPTED; verdict 5(b) ACCEPTED.
+- **Consequences.**
+  - Together with C8 (addendum 2026-12-04), clause (c) of [29f45d4d] is ACCEPTED in full.
+  - The log-regular branch at h_F != 0 reduces, ACCEPTED, to a single node: the square-root wall with a varying
+    centre.
+
+### The reading of (a), `bounded_speed_divisor.md`
+
+1. **The stationary baseline (line 7).**
+   - X75's proposition with constant X gives h_F = X^2 and res(c + d) in {0, X/2}. After X = 1 that means
+     R = res l = 2(X - res(c+d)) in {2, 1}.
+   - At R = 1 the spin residue is constant, because P - 35W/4 = -z + constant there. Own: P_z - 35 W_z/4 = -1 at
+     R = 1.
+   - At R = 2, h_FF = 9 - omega_F - 2 omega_G. Own: the C face at x = 1, l = 2.
+2. **The time change and the cover (line 9).**
+   - E = -2D/l preserves O and m, since l is a unit (R = 1, 2).
+   - Write t = pi^m U. Adjoining U^(1/m) is étale, and p = (pi U^(1/m))^(1/2) is a uniformizer of the next
+     extension, with p^(2m) = t, T = ±p^m and Ep = p/m. E extends uniquely and preserves both valuation rings and
+     their maximal ideals.
+3. **The Taylor homomorphism (lines 11-20).**
+   - T(f) = sum v^j E^j f / j! is a ring homomorphism O -> K[[p]][[v]], by Leibniz. It is injective, since its v^0
+     coefficient is f.
+   - It intertwines E with d/dv and sends T to p^m e^v.
+   - The coefficient field need not commute with E, and nothing uses that it does.
+4. **Exponent bounds (lines 22-39).**
+   - At each p-order the new coefficients solve the T^0 linearization about the p^0 trajectory, in triangular
+     order:
+     - the slope, for x_n;
+     - C and N, for l_n. Own: these are free of spin at T^0;
+     - the trace, for z_n. Own: it is affine in spin at T^0, with a constant-coefficient operator on the baseline.
+   - On the constant baseline the slope has no l_n term, since X' = 0.
+   - Every new coefficient is an exponential polynomial over K with rational exponents.
+   - **R = 1.** The normalized rows are polynomials in T^2 (own: every raw row has a single parity in the number of
+     factors T^(±1)). The only homogeneous mode is r = 4, from the slope: C and N have no common root, and neither
+     have W and P. So every positive p-order carries only positive even q-exponents.
+   - **R = 2.** The exponents are integers, bounded below by 0, 0, -1 for x, l, z:
+     - the only homogeneous spin modes are the common roots 0, -1 of W_z and P_z;
+     - the Laurent bounds give forcings >= 0 for the slope, C and N, and >= -1 for the trace.
+5. **The q^(-1) spin (lines 41-47).**
+   - The q^0 coefficients of x, l, Z = T z lie in K[v][[p]]. Taking q^0 commutes with products, because all three
+     have q-exponents >= 0. The q^0 coefficients obey the T^0 faces of the Z-normalized rows.
+   - B = [q^0] Z has p-order >= m, since T = p^m q. Let b_d be its first nonzero coefficient. Then:
+     - C forces L - 2 = O(p^(2d)) and [p^(2d)](L - 2) = 3 b_d^2/2;
+     - the odd trace forces B' = O(p^(3d));
+     - at p^(3d), P - 35W/4 has no linear part. Only b_d^3 and b_d [p^(2d)]L contribute, since every other
+       product has higher order. The result is -3 b_d^3 != 0.
+6. **L = 2 and odd exponents (line 49).** At the least odd exponent every equation is homogeneous, with symbol
+   j + d/dv. That symbol is invertible on polynomials.
+7. **Polynomial-log jets (lines 51-67).**
+   - Regrouping q^(2j) into u^j = p^(2mj) q^(2j) gives coefficients in K((p))[Lambda]. The log degree is bounded by
+     floor(j/j*) at every p-order, by an induction on j that runs p-order by p-order.
+   - The degree bounds hold:
+     - the slope operator 2 - Rj - R d/dLambda is invertible except at j*, where one integration of a constant
+       forcing adds one log;
+     - C and N have coprime symbols (at R = 1, u^3 the C symbol vanishes at r = 6, and the N row is used there);
+     - the trace has a nonzero scalar term for j > 0;
+     - floor is superadditive.
+   - The case split is complete:
+     - R = 1, resonant log force != 0: certificate `bounded_logs.py 1 3`;
+     - R = 1, resonant log force = 0: constant coefficients, X75 `alt1_jets.py 1 3`;
+     - R = 2, leading spin affine and nonconstant: certificate `--affine-zero`;
+     - R = 2, constant leading spin z0 != 0 (the resonant force is beta^2 z0): certificate `bounded_logs.py 2 2`;
+     - R = 2, z0 = 0: X75 `alt1_jets.py 2 3`.
+   - The unit identities hold over Q in free unknowns, so they hold over K((p)).
+
+### The reading of (b), `logarithmic_unbounded.md`
+
+1. **x is bounded (line 9), at every h.**
+   - Substitute z = k(Dx - h + x^2) in C3. Every monomial then has T-exponent >= -6 and x-jet degree <= 6, and
+     -T^(-6) x^6/4 is the only monomial at both extremes (own).
+   - Under log regularity v(D^j x) >= v(x). So that monomial strictly dominates at any pole of x.
+2. **1 < w <= 2 (lines 11-37).**
+   - The layers are as stated (own): C (-2,2), W (0,3), P (1,5), N (1,4), and at w = 2 one extra layer
+     (i+2, j+1) each.
+   - The lane's test "the interior face is the intersection of the two endpoint faces" is a complete proof. The
+     weight line of that layer meets the concave minimum at w = 1 and w = 2, hence on all of [1, 2], and it is the
+     only layer that does so inside.
+   - All residue identities reproduce (own):
+     - -4C - 2W = 13XP - 5X^2 + h + 5B;
+     - the L-coefficient of the C face is (40B - 7X^2 + 4h)/(13X);
+     - the P3 face at B = 0, and its values at h = X^2 and at h = 0;
+     - the exceptional quartic 6265X^4 - 2168X^2 h + 976h^2;
+     - the resultant gcds X^2 at h = 1 and X^20 at h = 0.
+   - The resultant step is valid, since each resultant is a polynomial combination of its two arguments.
+   - Scope: w = 2 is excluded at every h. The interval 1 < w < 2 is excluded at h != 0, and at h = 0 when X != 0.
+3. **0 < w < 1 (lines 39-49).**
+   - The normalized C and N have spin-free T^0 layers and spin degree <= 2j at t^j. So their residue equations are
+     X75's leading pair:
+     - the elliptic step (S_0 varies => h = 0) was redone by hand;
+     - so S_0 is constant, with X constant and S_0 in {0, X/2}, or X varying and S_0 = 0.
+   - The re-expressed rows carry p^((2m-2a)j) at t^j, with 0 < a < m.
+   - The p^0 spin part of P - 35W/4 is -(4X - 3L)(2X - L) z at general jets (own). It excludes L = X, so L = 2X.
+   - Constant X: the speed-two proof applies, with B = p^(m-a)[q^(-1)] z-hat of positive p-order.
+4. **The varying-centre continuation (lines 51-68).**
+   - **The p^0 trajectory.** X^2 = h + C q^2, with C != 0 since X varies, and z-hat_0 = A + B_0 X/q. Own: on
+     l = 2x, with all l-jets equal to 2 D^k x, the trace's spin part is X Dz - D^2 z, and P - 35W/4 has none.
+   - **The embedding.** The coefficients generate a countably generated field over Q. Embedding it in C over the
+     profiles is injective and keeps every identity at every order.
+   - **Along the path.** Slope, C and trace form a linear system with unit leading coefficients X, -L/4 and -X^2.
+     Own: C contains l only through l and Dl, with Dl/2. So the formal series are the Taylor series of the analytic
+     solutions with the same initial data, and the other rows continue by analytic continuation.
+   - **At q = 0.**
+     - The singular point is regular singular, with indicial roots 2, 3 and 0, -1.
+     - The solutions are convergent Laurent series with log polynomials and integral exponents, bounded below by
+       0, 0, -1.
+     - The q^0 coefficients lie in C[log q][[p]] and take the values 1, 2, 0 at p = 0. They obey the same Z-faces,
+       with d/dv replaced by d/d log q.
+     - The cubic removes q^(-1). So B_0 = 0 and the baseline is even in q (X(q)), or constant (z-hat_0 = A). The
+       odd-exponent step therefore applies unchanged.
+     - The u-jets have coefficients in C((p)), and the three certificates apply.
+   - Correct, apart from Errors 1.
+5. **Bounded z** is finished by (a) and verdict 3. Hence w = 1 (line 70).
+
+### Own engine (`review/v5/`)
+
+| Check | Own result | Lane |
+|---|---|---|
+| `own_logjets.py 1 3 log` | unit over Q, lift I*A = 1; 51 equations, 30 unknowns, guard b * (log coefficient of x_2) | `bounded_logs_1.txt` |
+| `own_logjets.py 2 2 log` | unit over Q, lift I*A = 1; 51 equations, guard b * (log coefficient of x_1) | `bounded_logs_2.txt` |
+| `own_logjets.py 2 1 affine` | unit over Q, lift I*A = 1; 38 equations, guard b * zlin | `bounded_logs_affine.txt` |
+| faces, bounded spin | C, N spin-free; W, P affine in spin; C uses only l, Dl (with Dl/2); the table at R = 1, 2 exactly; R = 2 trace z1 - z2 + constant | `speed_corner.txt` |
+| faces, Z-variables | first layers T^-4, T^-3, T^-4, T^-3; faces free of profiles and beta at hFF = 9 - omF - 2 omG; C, N even and W, P odd in B; (3 - r)/2, r(1 - r), ratio 35/4; -9/4; cubics 15/4 and -3 | `speed_corner.txt` |
+| x-pole | min T-exponent -6, max x-degree 6, joint part -x0^6/4 | `logarithmic_faces.txt` |
+| w-faces and eliminations | all layers and identities of (b), step 2; sub-root spin part; gcds X^2, X^20 | `logarithmic_faces.txt` |
+| parity | every raw row has one T-parity | (line 37) |
+
+How the certificates were built:
+
+- The ansatz has free polynomial coefficients of the proof's log degrees, and the slope is imposed as equations.
+- Each row's window starts at its generic face.
+  - That face was computed with free x-jets and again with the slope substituted; both give
+    C3 -4, W11 -2, W30 -3, W31 -3, H30 -3, H31 -1, H40 -4, H41 -2.
+  - So the coefficients of u^j enter a row only at T-exponent >= face + 2j, and the window is exact. A rerun with
+    the ansatz one order longer gives the identical equations.
+- The constant-coefficient complement (X75 `alt1_jets.py 1 3`, `2 3`) is ACCEPTED in X75 REVIEW, verdict 5, with
+  that referee's own engine (mod two primes, through t^6 = u^3). It is not needed again for the grade.
+  - My direct std of it in the own engine (`own_logjets.py 1 3 const`, `2 3 const`) exceeded the 1.5 GB watchdog,
+    over Q and mod 32003.
+  - A greedy linear pre-elimination (`--pivot`) produced equations of up to 10^5 terms, and I stopped it.
+  - These runs are unfinished, not results. Their logs were not kept.
+
+### Verdicts
+
+**5(a), ACCEPTED.**
+
+- **Statement.** Take a prime over t = 1/k = 0 of a level-five invariant variety. Assume:
+  - D preserves the valuation ring and its maximal ideal;
+  - c and d are bounded;
+  - h_F != 0.
+
+  Then the residue X of x is not constant.
+- **Scope.** Every fixed complex profile, w0 != 0, every residue dimension and ramification index.
+- **Evidence:** the reading above; own engine for every computation (`review/v5/`); lane reruns identical; inputs
+  ACCEPTED (X75 verdict 5; X75's leading pair, re-derived in verdict 3).
+
+**5(b), ACCEPTED.**
+
+- **Statement.** Same prime and hypotheses on D, at h_F != 0. Then:
+  - x and l = Dk/k are bounded;
+  - z = 2(c - d) - beta t has exactly the pole order of sqrt(k);
+  - equivalently, c + d is bounded and c, d have poles of order exactly sqrt(k), with opposite leading
+    coefficients.
+- **Scope.** As in 5(a).
+- **Evidence:** as for 5(a).
+
+**By-products at h_F = 0** (the same computations, ACCEPTED). At every log-regular polar prime:
+
+- x and Dk/k are bounded;
+- the spin pole order w is at most 2, and w = 2 is impossible;
+- 1 < w < 2 forces the residue X = 0.
+
+**The corollary on surfaces (lines 72-74): CLAIM, incidental.** It was read in outline, with no gap seen.
+
+### Errors and overstatements
+
+1. **`logarithmic_unbounded.md` line 60.** "The three linearized equations ... can be chosen as the slope, C, and
+   the trace, in that order. Against the time-dependent baseline L = 2X, the slope operator on its unknown is
+   X(2 - q d/dq)."
+   - On a varying baseline the linearized slope also contains -(l_n/2) q dX/dq, and q dX/dq = C q^2/X != 0. So
+     the slope and C form a coupled 2x2 first-order system for (x_n, l_n); they are not solved in order.
+   - Correct statement: slope and C form a linear first-order system with leading coefficients X and -L/4, both
+     units along the path. At q = 0 the coupling vanishes to order q^2, so the system is regular singular, with a
+     triangular leading matrix and indicial roots 2, 3. Its solutions are convergent Laurent-log series with
+     integral exponents, and the lower bound 0 holds.
+   - The rest of the continuation is unchanged.
+2. **This review, addendum 2026-12-04, C8 step 4 and "Read line by line".** These cite
+   "`bounded_speed_divisor.md` lines 93-107". The file has 76 lines. The Taylor homomorphism is lines 9-20, the
+   exponent bounds lines 22-39.
+
+### Relation to the graph
+
+In [29f45d4d], the bullet "[CLAIM] Stationary center at h_F != 0 and the square-root spin ...; No logarithmically
+regular polar prime with stationary centre at h_F != 0 ..." becomes:
+
+- **[ACCEPTED] Logarithmically regular polar primes at h_F != 0** (X78 verdicts 5(a), 5(b) and C8).
+  - **Statement.** Take a prime over k = infinity of a fixed-profile level-five invariant variety. Assume D
+    preserves the valuation ring and its maximal ideal, and h_F != 0. Then:
+    - (i) x and Dk/k are bounded, and z = 2(c - d) - beta t has exactly the pole order of sqrt(k). So c + d is
+      bounded, and c, d have poles of order sqrt(k) with opposite leading coefficients;
+    - (ii) the residue of x is not constant. By (i), the prime lies on the square-root wall, where C8 excludes a
+      constant residue.
+  - **At h_F = 0:** x and Dk/k are bounded; z has no pole of the order of k; a spin pole order strictly between
+    sqrt(k) and k forces the residue of x to vanish.
+  - **Scope.** Every fixed complex profile, w0 != 0, every residue dimension and ramification index.
+  - **Evidence.**
+    - X78 REVIEW, addendum 2026-12-04 (second): the line-by-line reading; the own engine
+      `swarm/X78/review/v5/own_logjets.py` (`own_logjets_1_3_log.txt`, `own_logjets_2_2_log.txt`,
+      `own_logjets_2_1_affine.txt`) and `own_v5_faces.py` (`own_v5_faces_*.txt`); the lane reruns
+      (`review/v5/rerun/`).
+    - X78 REVIEW, addendum 2026-12-04 (C8).
+  - **Covers:** (c).
+  - **Remaining in this branch:** the square-root wall with varying centre (open question 1 below).
+  - Drop "Missing for accepted in outline".
+
+No graph fact is contradicted. The ACCEPTED fact [a5f03b8f] (verdict 3) is an input of (b), for bounded z.
+
+### Open questions
+
+1. **The square-root wall with varying centre at h_F != 0.**
+   - This is the only open node of the log-regular branch at h_F != 0.
+   - The question: is there a log-regular polar prime at h_F != 0 with x and Dk/k bounded, Z = T z a unit and X
+     nonconstant?
+   - The residue system:
+     - unknowns X, B = Z^2, L, P;
+     - partial X = h - X^2 and partial B = B(2P - L);
+     - the faces of `logarithmic_unbounded.md` lines 76-88, with X varying.
+   - Does C8's elimination (solve W and M for partial L and partial P, then A, Delta A, C, Delta C) force
+     partial B = 0, or a contradiction? (Addendum 2026-12-04, open question 2.)
+2. **h_F = 0 at log-regular primes.** Open:
+   - X = 0 with 1 < w < 2;
+   - 0 < w < 1;
+   - the wall w = 1;
+   - bounded positions with X = 0.
+
+   Verdict 3 makes X constant for bounded positions, and h = 0 then gives X = 0.
+
+### What it answers
+
+- **The task's question.** Yes: the log-regular branch at h_F != 0 is reduced, ACCEPTED, to the square-root wall.
+  With C8 it is reduced to the varying-centre wall alone. A P3 tree may count this node as closed except for that
+  one child.
+- **For P3's heuristic.** The node behaves as P3 hopes:
+  - the constants enter only through h_F, scaled to 1, and at R = 2 through h_FF + omega_F + 2 omega_G = 9;
+  - the square-root faces are free of every other profile and of beta;
+  - the certificates are uniform in the remaining profiles.
+
+### Tools and techniques
+
+- **The varying-centre continuation** (`logarithmic_unbounded.md` lines 51-68), now checked. It turns a varying
+  residue trajectory into a stationary limit:
+  - embed the countably generated coefficient field in C;
+  - continue the p-order linear ODEs from the ordinary point q = 1 to the regular singular point q = 0, where the
+    centre tends to ±sqrt(h);
+  - take q^0 coefficients there.
+
+  It needs a p^0 trajectory that is explicitly integrable, with a regular singular limit. On the varying-centre wall
+  the residue flow is not integrable in closed form: dX/dv = -2(h - X^2)/L with L unknown. So it is not a direct
+  tool for open question 1, but it is the natural first idea there.
+- **Exact windows from free-jet faces.** If a row's generic face is the same with free x-jets as with the slope
+  substituted, then the u^j coefficients enter only from face + 2j on. That proves the truncation exact without
+  numerical checks. `own_logjets.py` builds and decides each certificate in about 10 s and 0.5 GB, and is reusable
+  for the wall nodes.
+
+### Important
+
+1. **Verdict 5(a) and 5(b) are ACCEPTED.**
+   - Together with C8, clause (c) of [29f45d4d] is ACCEPTED (proposed text above).
+   - The log-regular branch at h_F != 0 is reduced to the varying-centre square-root wall.
+2. **No error.**
+   - One imprecision: the slope is coupled to l on a varying baseline (Errors 1). It does not affect the result.
+   - One wrong line citation in this review's 2026-12-04 addendum (Errors 2).
+
+### Next steps
+
+1. **The varying-centre square-root wall** (open question 1). It is the first node beyond depth 1 of P3's tree in
+   this branch.
+   - Engines: `review/cont/wall/own_face.py` and `own_engine.py` for the faces; `review/v5/own_logjets.py` for
+     transverse jets.
+   - The C8 elimination with X varying is a short computation and should come first.
+2. **Enter the h_F = 0 by-products** (verdict 5 above) as nodes of P3's tree, next to open question 2.
+
+### Reproduction (this addendum)
+
+From the repository root, `env SW_CORES=4-7 SW_MEM_GB=2 swarm/sw run X78 <script> <args>`, or all of it with
+`REPO=$PWD swarm/X78/review/v5/rerun.sh`.
+
+| Command | Output | Time | For |
+|---|---|---|---|
+| `review/v5/own_logjets.py 1 3 log --trunc 1` | `review/v5/own_logjets_1_3_log.txt` | 10 s | certificate, R = 1 |
+| `review/v5/own_logjets.py 2 2 log --trunc 1` | `review/v5/own_logjets_2_2_log.txt` | 10 s | certificate, R = 2 |
+| `review/v5/own_logjets.py 2 1 affine --trunc 1` | `review/v5/own_logjets_2_1_affine.txt` | 8 s | certificate, affine spin |
+| `review/v5/own_v5_faces.py bounded` | `review/v5/own_v5_faces_bounded.txt` | 1 s | table, sub-root, varying trace |
+| `review/v5/own_v5_faces.py sqrt` | `review/v5/own_v5_faces_sqrt.txt` | 3 s | Laurent bounds, cubic |
+| `review/v5/own_v5_faces.py xpole` | `review/v5/own_v5_faces_xpole.txt` | 1 s | x bounded |
+| `review/v5/own_v5_faces.py wfaces` | `review/v5/own_v5_faces_wfaces.txt` | 3 s | 1 < w <= 2 |
+| `review/v5/own_v5_faces.py parity` | `review/v5/own_v5_faces_parity.txt` | 1 s | even T-powers |
+| `review/v5/rerun.sh` | `review/v5/rerun/TIMES.txt` | 30 s | lane reruns |
