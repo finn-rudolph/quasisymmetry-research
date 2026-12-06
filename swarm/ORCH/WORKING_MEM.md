@@ -51,6 +51,11 @@ request, S4 by hand, X72's write-up, P6's map.
   Theorem 1's conclusion without (AX), on the 5 Dec review grades. For the merge: REVIEW.md's proposed text; record
   the restricted, guarded (T) (eight rows, D nonzero) with the implication; keep complex (R5), h_F = 0 and (AX)
   separately scoped. sw run needs IDs of a letter plus digits (T1R failed; the referee ran no script).
+- **R16 CLOSE agreed (the user, 5 Dec 19:3x): after X87.** Order: X87 ends (about 21:05; resume it if it pauses for
+  fullspeed_exceptional_q) -> X87's referee (Opus, API) -> close per `rules/close/` with Opus on API credits: GRAPH_MERGE
+  and RECORD side by side, then RECORD_REFEREE, then the drafter's corrections; last merge commit 39d65259 (LANES.md
+  line 5); review diffs, facts check, commit, push; then `open_round.sh 17` (carries Next lanes, C17b2), restart the
+  watcher. COMMON.md: (AX) dropped from the main open questions (the user, 19:3x).
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
