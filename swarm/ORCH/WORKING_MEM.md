@@ -56,6 +56,11 @@ request, S4 by hand, X72's write-up, P6's map.
   drafter (session e9c35d89-e562-429e-8d72-58107403e7cf, --resume) to apply it; commit graph, KNOWN_THEOREMS, R16
   files; push; open_round.sh 17; restart the watcher. For the user: d1f7594a and 9ff16166 statuses (merge left them
   open); COMMON.md still lists (N) as open (rules: the user).
+- **New goal after R16 (the user, 5 Dec 22:0x):** make the proof of (N) understandable, simpler and ready to formalize;
+  geometric routes and insight first; pressure is not the main goal now (the user will adjust the guidelines' wording).
+  R17's working list: `rounds/R17/lane_candidates.md` (temporary, 6 candidates); R16's Next lanes stay untouched
+  (pressure candidates there). At opening, open_round.sh carries R16's Next lanes into R17's LANES.md: ask the user
+  how to reconcile with lane_candidates.md.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
