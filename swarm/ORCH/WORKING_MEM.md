@@ -44,8 +44,8 @@ request, S4 by hand, X72's write-up, P6's map.
   X75 and X73 REVIEW addenda). For the merge: one unit with X84 (REVIEW..REVIEW_3, addenda 1-4), X86 (REVIEW_1 + addendum,
   REVIEW), X78 addenda, X88, X75 and X73 addenda; replacement texts in the addenda. Caveat in X75's addendum: the formal
   version [29f45d4d](d) assumes D not identically 0 on the curve (unused by (T)). Not committed: regenerable .pkl files.
-- **Theorem 1 chain: M1 ACCEPTED** (audit 18:39, Opus $5.95; referee Astra xhigh 19:16-19:28, 6.3M input tokens;
-  `rounds/R16/theorem_1_audit/` AUDIT.md, REVIEW.md): guarded (T) at h_F != 0 => (N), hence (N_sigma) and M24's
+- **M142, Theorem 1 chain: the composition ACCEPTED** (audit 18:39, Opus $5.95; referee Astra xhigh 19:16-19:28, 6.3M input tokens;
+  `swarm/M142/` result.md, REVIEW.md; moved there as lane M142 by the user): guarded (T) at h_F != 0 => (N), hence (N_sigma) and M24's
   Theorem 1's conclusion without (AX), on the 5 Dec review grades. For the merge: REVIEW.md's proposed text; record
   the restricted, guarded (T) (eight rows, D nonzero) with the implication; keep complex (R5), h_F = 0 and (AX)
   separately scoped. sw run needs IDs of a letter plus digits (T1R failed; the referee ran no script).

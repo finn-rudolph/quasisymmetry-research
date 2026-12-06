@@ -1,6 +1,6 @@
 You audit one chain of implications for the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). You are not a lane
 and not a lane's referee. Read `rules/COMMON.md` (safety, pitfalls). Work and write only in
-`rounds/R16/theorem_1_audit/`; change nothing else (no graph edits, no commits). Cores 12-15, memory 2 GB: if you run
+`swarm/M142/`; change nothing else (no graph edits, no commits). Cores 12-15, memory 2 GB: if you run
 anything, `SW_MEM_GB=2 swarm/sw run T1A <script>`. Graph facts: `swarm/sw facts show <id>`; read only those you need.
 
 **Question.** Does the conclusion of Theorem 1 hold without (AX), once (T) holds at h_F != 0? "Theorem 1" is M24's
@@ -34,7 +34,7 @@ exactly: real or complex, regularity, chart, sign of h_F, w_0, symmetry.
    - the 5 Dec addenda of `swarm/X75/REVIEW.md` and `swarm/X73/REVIEW.md`.
    Name every node whose coverage you cannot trace to a review.
 
-**Write `rounds/R16/theorem_1_audit/AUDIT.md`:**
+**Write `swarm/M142/result.md`:**
 - the chain as numbered links: statement, source (file and section, or fact id), grade, hypothesis match;
 - the smallest set of statements still missing for Theorem 1's conclusion without (AX), each with its grade and
   what it would take;

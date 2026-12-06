@@ -33,13 +33,13 @@ unchanged. Grades are quoted from the graph and the reviews, dated addenda inclu
 - **The graph does not show this yet.** (T) [a6f912ca] is "open"; (R5) [4033d044] and (N_sigma) are "partial";
   c288533e says (N_sigma) is proved only on classes.
 - **No mathematical statement is missing.** Two things are missing:
-  - M1: the composition itself, written out and read by a referee. It is a pointer argument (next section). Today it
+  - (a) the composition itself, written out and read by a referee. It is a pointer argument (next section). Today it
     is CLAIM, composed here.
-  - M2: the graph merge, with (T) stated in the form the reviews prove.
+  - (b) the graph merge, with (T) stated in the form the reviews prove.
 - (N) needs (T) only at h_F < 0. Of (T)'s pieces only the surface half uses h_F != 0 (X83 verdict 1). By the reviews
   the threefold half and dim S <= 3 hold at every complex profile.
 
-## The composed argument (for the referee of M1)
+## The composed argument (for the referee)
 
 Let (B, u) be as in M24 Theorem 1 (Sec. 5). The symmetry sigma is never used.
 
@@ -229,14 +229,14 @@ Hence no pair as in (N) exists, and in particular no field as in M24 Theorem 1.
 On the reviews' grades nothing mathematical is missing for Theorem 1's conclusion without (AX). Two items stand
 between the reviews and a graph entry.
 
-1. **M1. The composition "(T) at h_F != 0 => (N)"**, hence (N_sigma) and Theorem 1's conclusion without (AX).
+1. **(a) The composition "(T) at h_F != 0 => (N)"**, hence (N_sigma) and Theorem 1's conclusion without (AX).
    - Grade today: CLAIM (composed in this audit; every input ACCEPTED).
    - What it takes: a referee reads the nine steps above against the cited verdicts, as the R14 composed claim was
      read (read-only, about an hour).
    - Pieces exist in four places, none complete: the X73 brief's "Scope" (Q = 0 and zeros of Q), X75 verdict 1 (K Kb
      != 0 for real data), the d5aef20e text (every moving real orbit has a subarc with Da Db != 0), and X83 Relation 2
      (h_F != 0 suffices).
-2. **M2. (T) at h_F != 0 as a graph fact.**
+2. **(b) (T) at h_F != 0 as a graph fact.**
    - Grade on the reviews: ACCEPTED (X84 REVIEW_3 addendum 4; X78 addendum 2026-12-05; X86 REVIEW_1 addendum; X88
      verdict 1).
    - In the graph: "open". What it takes: the pending merges, with the statement fixed as in Errors 1.
@@ -256,7 +256,7 @@ between the reviews and a graph entry.
 2. **a6f912ca, grade and Missing.** "open", and Missing (1)-(3) (exceptional constants; varying-centre walls,
    surfaces and irregular primes at h_F != 0; sampled sections) are behind the reviews at h_F != 0.
 3. **c288533e, last note, and 7f470209, Missing.** "Without (AX) the conclusion is (N_sigma) ..., proved on the
-   classes listed there", and "at CLAIM through Theorem 1, exact only off S0". Both are superseded once M1 is
+   classes listed there", and "at CLAIM through Theorem 1, exact only off S0". Both are superseded once the composition is
    refereed: (N_sigma) follows from (N).
 4. **`rounds/R16/STRATEGY.md`, "Three readings", second bullet.** The hypotheses match line by line (Link 1). "Wherever
    W != 0 at the crossing" is vacuous, since W != 0 on the whole axis.
@@ -292,11 +292,11 @@ between the reviews and a graph entry.
      profile-uniformity of the threefold half (Errors 7).
 3. **(R5) [4033d044].** Add "real data at h_F != 0: proved", via Link 4 and Link 5. Missing becomes: over C, (T) at
    h_F = 0 and the strata of Missing (c). Add to (c): "real data never meet these strata".
-4. **New fact for M1, once refereed: "(N) from (T) at h_F != 0".**
+4. **New fact for the composition, once refereed: "(N) from (T) at h_F != 0".**
    - Uses: a6f912ca (the h_F != 0 part), c398917b, 90f798f4, d5aef20e, 5c076437, 8af2d63b, 9a2c8571, Lemma N (in
      c288533e's footing), and (N) <=> (N_h) as 2f15dd88 states it (M126 REVIEW, "The loop identity" (1)).
    - Then 2f15dd88 (N) and 7f470209 (N_sigma) become proved, and c288533e's note "Without (AX) ..." changes.
-   - Do not enter (N) as proved before a referee has read M1 (COMMON.md: a decisive claim needs a referee).
+   - Do not enter (N) as proved before a referee has read the composition (COMMON.md: a decisive claim needs a referee).
 5. **Regularity note for (N), optional.** X53 verdict 4 uses no symmetry. (N) therefore holds with a C^1 witness and
    definiteness at one point, as Theorem 1 does.
 6. **Consequences beyond this audit.** These are for the orchestrator and the user; I did not act on them.
