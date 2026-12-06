@@ -36,6 +36,10 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   `SHA256SUMS.txt`; run it before the referee). Logs: `swarm/.state/indep_<ID>.*`. Codex's sandbox limits writes
   only: the lane could read outside its directory, and only its rules tell it not to; when withholding matters, use
   Claude.
+- **Agents that are not lanes** (audits, checks): give each an ID of one capital letter and digits (`swarm/sw`'s
+  pattern, e.g. `A1`) and write `swarm/.state/<ID>.cores`; IDs like `T1R` are refused by `swarm/sw run`. A Codex
+  agent outside codex_lane.sh: `codex exec -C <repo> -c sandbox_mode=\"workspace-write\" -c model_reasoning_effort=...
+  -c model=\"gpt-6.2-astra\" --json -o swarm/.state/<ID>.last.md "<prompt>"` as a background task (as in codex_lane.sh).
 - **Referee:** Agent tool, opus. Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
 
