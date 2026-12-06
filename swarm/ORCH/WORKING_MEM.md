@@ -52,13 +52,11 @@ request, S4 by hand, X72's write-up, P6's map.
   separately scoped. sw run needs IDs of a letter plus digits (T1R failed; the referee ran no script).
 - **New goal after R16 (the user, 5 Dec 22:0x):** make the proof of (N) understandable, simpler and ready to formalize;
   geometric routes and insight first; pressure is not the main goal now (the user will adjust the guidelines' wording).
-  R17's working list: `rounds/R17/lane_candidates.md` (temporary, 6 candidates); R16's Next lanes stay untouched
-  (pressure candidates there). At opening, open_round.sh carries R16's Next lanes into R17's LANES.md: ask the user
-  how to reconcile with lane_candidates.md.
+  R17's candidates: rounds/R17/LANES.md, Next lanes; R16's Next lanes stay untouched (pressure candidates there).
 - **R16 CLOSED (c468a64, 21:59).** The user's decisions after the record's referee: 9ff16166 stays open (candidate 7 in
-  R17/lane_candidates.md); df5cb0e8 stays as is; C17b's survivors stay out of the graph until M141's late referee.
-  Asked the user: drop "and rules/REFEREE.md" from rules/close/RECORD_REFEREE.md line 4 (REFEREE.md forbids graph
-  changes). R17 NOT YET OPENED: waiting for the user on Next lanes (R16's 10 vs lane_candidates.md) and the aim line.
+  R17/LANES.md); df5cb0e8 stays as is; C17b's survivors stay out of the graph until M141's late referee.
+  RECORD_REFEREE.md now reads only COMMON.md (the user). R17 OPEN (22:03): aim, open items and the seven candidates
+  in rounds/R17/LANES.md (lane_candidates.md folded in and removed); R16's Next lanes untouched.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.

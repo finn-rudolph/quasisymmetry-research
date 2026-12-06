@@ -1,8 +1,24 @@
-# R17 lane candidates (temporary)
+Last updated 2026-12-05 22:03 by the orchestrator (swarm/ORCH/open_round.sh)
 
-Goal after R16: make the proof of (N) [2f15dd88] understandable, simpler and ready to formalize. Geometric routes,
-simplifications and insight come first. Sorted by the orchestrator with the user, 5 Dec; R16's own list stays in
-`rounds/R16/LANES.md` (Next lanes), pressure candidates included.
+# Round 17: lanes
+
+Last merge commit: `c468a647392c71dcb2e119a1a5d34111ba83518e` (2026-12-05 21:59, "[ORCH] round 16 closed: graph merge (N and N_sigma proved via (T) at h_F != 0 and M142's composition; X87, X85, X81, X80...").
+
+Status: opened 5 Dec 22:03 after round 16's close. Agreed with the user: make the proof of (N) [2f15dd88]
+understandable, simpler and ready to formalize; geometric routes and insight first.
+
+## Open items carried over
+
+- M141's late referee (C17b at p = 17: 944 survivors outside X31 and the helical family; C19 at p = 19: none),
+  running on API credits since 5 Dec 21:2x; addendum to `swarm/M141/REVIEW.md`; its result goes to this round's merge.
+  Until then C17b stays out of the graph. [`rounds/R16/JOBS.md`, OUT row 12-05 21:18]
+- After it: remove the cluster worktree mhd_m141b (copy its untracked files first). [`swarm/ORCH/WORKING_MEM.md`]
+- R16's Next lanes stay in `rounds/R16/LANES.md` (pressure candidates among them); not carried here.
+
+## Next lanes
+
+Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
+(`rules/ORCH.md`, A lane's life). Source in brackets. Sorted with the user, 5 Dec.
 
 1. **N = 0 uniformly.** The generic affine velocity fibre is empty at every profile. With X78 verdict 1 (every
    threefold dominates the positions, ACCEPTED) it excludes all threefolds at once, in place of the X84/X86
@@ -32,3 +48,13 @@ simplifications and insight come first. Sorted by the orchestrator with the user
    isolated among level-<=4 solutions without the frequency bound, does not follow from (N). Decide whether the stated
    equivalence holds; if not, split the fact. Referee-sized, reading only. [R16 record's referee,
    `rounds/R16/RESULTS_REVIEW.md`; M126 Theorems 12-13]
+
+## Lanes
+
+Next free IDs: M143 (Claude), X89 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+(independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
+about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
+this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
+
+| ID | Problem | Setup | Started, time limit | State |
+|---|---|---|---|---|
