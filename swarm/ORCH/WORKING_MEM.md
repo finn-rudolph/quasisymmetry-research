@@ -29,10 +29,8 @@ request, S4 by hand, X72's write-up, P6's map.
   intermediate pair at p = 1, h_F != 0 closed for every K0. For the merge: use REVIEW.md's "Relation to the graph"
   (replaces REVIEW_1's two K0 != 0 bullets and its Missing (1)); do NOT use X84 REVIEW_3's Relation 1 wording
   "F_0 != 0 (then ... K_0 = 0 ...)". Its pitfall is in COMMON.md (the user, 15:10).
-- **X87 RUNNING (session 3, continuation 2)**: paused 16:20 for cluster answers (missed: watcher down 15:51-18:10),
-  resumed 18:12 with 2.85 h left (until about 21:05), cores 8-11, 4 GB. fullspeed_complex: units at both primes;
-  fullspeed_real_q: timed out (inconclusive); fullspeed_exceptional_q 31820058, 31820061 (2 h, from 18:13): when they
-  end, OUT rows; resume X87 if it paused for them.
+- **X87 ENDED (session 3)** 20:08: real-profile bounded poles all excluded at level 6 (internal CLAIM). Referee RUNNING
+  (API, api:aff2e06d..., from 20:1x, cores 8-11, 8 GB, cap $40; log api_X87_s3.jsonl; writes REVIEW.md). Then the close.
 - **X88 ENDED and refereed** (API, 16:50, $9.30): all ACCEPTED. For the merge: REVIEW.md's "Relation to the graph"
   ([29f45d4d](b) drops "Level CLAIM"; [145cd31a] top parts recomputed).
 - **X84 V6/V7 checked** (REVIEW_3.md Addendum 2, 15:46, $5.49): both ACCEPTED. For the merge: use Addendum 2's
@@ -67,7 +65,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
   credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
   from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 free; 8-11 X87 (4 GB); 12-15 free; 16-19 mine.
+- **Cores now:** 0-7 free; 8-11 X87's referee (8 GB); 12-15 free; 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet

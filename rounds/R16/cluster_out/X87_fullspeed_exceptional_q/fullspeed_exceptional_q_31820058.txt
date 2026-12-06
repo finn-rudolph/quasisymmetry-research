@@ -1,0 +1,19 @@
+cluster_out.py copy of job 31820058 (request X87/fullspeed_exceptional_q), 12-05 20:12 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31820058|X87-fsexc_zero|mit_preemptable|FAILED|3:0|01:53:07|02:00:00|2026-12-05T18:15:33|2026-12-05T20:08:40|0|node1375|2|48G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X87/fullspeed_exceptional_q/slurm-%j.out
+31820058.batch|batch||FAILED|3:0|01:53:07||2026-12-05T18:15:33|2026-12-05T20:08:40||node1375|2||981700K||
+31820058.extern|extern||COMPLETED|0:0|01:53:07||2026-12-05T18:15:33|2026-12-05T20:08:40||node1375|2||||
+
+== Slurm log slurm-31820058.out (541 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X87/fullspeed_exceptional_q/slurm-31820058.out
+host node1375 job 31820058 restart 0 start 2026-12-05T18:15:44-05:00 checkout b18f64b2: PYTHONPATH="$PWD" python -u swarm/X87/exceptional_jobs.py ../out/X87/fullspeed_exceptional_q/zero 0 --seconds 6600
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+running full_jets
+running full_elim
+running write_rational
+running rational_basis
+FAILED (timeout after 6600 s (killed)); script sha256 4fa7a731e572cb38; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 6600.1 s; peak 0.59 GB
+
+rc=3 end 2026-12-05T20:08:40-05:00
+

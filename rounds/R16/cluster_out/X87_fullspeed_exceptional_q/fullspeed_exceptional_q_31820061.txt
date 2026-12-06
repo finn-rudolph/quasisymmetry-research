@@ -1,0 +1,20 @@
+cluster_out.py copy of job 31820061 (request X87/fullspeed_exceptional_q), 12-05 20:12 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31820061|X87-fsexc_unit|mit_preemptable|FAILED|3:0|01:52:11|02:00:00|2026-12-05T18:15:33|2026-12-05T20:07:44|0|node2006|2|48G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X87/fullspeed_exceptional_q/slurm-%j.out
+31820061.batch|batch||FAILED|3:0|01:52:11||2026-12-05T18:15:33|2026-12-05T20:07:44||node2006|2||1064956K||
+31820061.extern|extern||COMPLETED|0:0|01:52:11||2026-12-05T18:15:33|2026-12-05T20:07:44||node2006|2||||
+
+== Slurm log slurm-31820061.out (674 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X87/fullspeed_exceptional_q/slurm-31820061.out
+host node2006 job 31820061 restart 0 start 2026-12-05T18:15:36-05:00 checkout b18f64b2: PYTHONPATH="$PWD" python -u swarm/X87/exceptional_jobs.py ../out/X87/fullspeed_exceptional_q/unit 1 --seconds 6600
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2006: 2 of 2 CPUs are on NUMA nodes without memory (7): remote memory for workers there; consider excluding node2006
+running full_jets
+running full_elim
+running write_rational
+running rational_basis
+FAILED (timeout after 6600 s (killed)); script sha256 8c63a894a64de198; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 6600.1 s; peak 0.79 GB
+
+rc=3 end 2026-12-05T20:07:43-05:00
+
