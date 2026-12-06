@@ -1,0 +1,11 @@
+c-pivot candidate -3221225472*S
+linear pivot C43_h5 c03 coefficient -3221225472*S
+linear pivot flux d coefficient 768*S^2 + 832*S + 928
+S!=0,L=0,E!=0: two univariate degrees [137, 137] gcd 1
+S!=0,L=0,E=0: final polynomial degree 1 coprime to 24*S^2 + 26*S + 29
+c-pivot candidate 412316860416*S
+linear pivot C43_h5 c03 coefficient 412316860416*S
+linear pivot Q4_h4 b11 coefficient 294912*S^2 + 319488*S + 356352
+flux d coefficient zero: constant term and N coefficient are coprime in S
+linear pivot flux N coefficient 29388*S^2 + 72948*S + 22227
+S!=0,L!=0,flux d coefficient zero: univariate degrees [46, 65] gcd 1

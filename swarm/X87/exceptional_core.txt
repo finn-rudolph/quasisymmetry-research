@@ -1,0 +1,20 @@
+z=i=0: 5(3d-2)-3(5d-4)=2
+linear pair ['C42_h5', 'C43_h5'] ['e13', 'e04'] determinant -139968000*W^2
+linear pivot Q4_h4 b coefficient -72*i
+linear pivot C43_h4 c12 coefficient -576*i^3
+linear pivot C54_h5 c03 coefficient 4320*i^4
+Macaulay degree 10 reducer Q3_h4 matrix 131 x 106 build seconds 0.0
+selected order 103 elapsed 0.0
+exact solve seconds 0.0
+multiplier terms 184 largest coefficient bits 494
+multiplier SHA-256 cb116bd6fa93cd9752f0b17ae60ad5e9971db19acc138da2f69f146c55e2e402
+RATIONAL_MACAULAY_PRODUCT W^4*ht^6
+linear pair ['C42_h5', 'C43_h5'] ['e13', 'e04'] determinant -139968000*W^2
+linear pair ['C43_h4', 'Q4_h4'] ['c12', 'c03'] determinant 864*z^2
+linear pivot Q3_h4 b coefficient -3*z
+Macaulay degree 18 reducer C52_h5 matrix 2957 x 2707 build seconds 0.4
+selected order 2451 elapsed 4.3
+exact solve seconds 22.6
+multiplier terms 4345 largest coefficient bits 15847
+multiplier SHA-256 957503bfd64b63836d8d51cba43bcd947efa99adc5f6610a5a2723150c553e9b
+RATIONAL_MACAULAY_PRODUCT W*ht^17

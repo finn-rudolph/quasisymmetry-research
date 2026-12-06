@@ -138,6 +138,35 @@ The earlier accepted half-speed obstruction now combines with this calculation t
 
 ## Modular evidence and limits
 
+### Zero slope with unrestricted complex profiles
+
+**At \(X=0\), the coefficients through \(\kappa^0\) exclude every choice of complex profile constants over characteristic zero.** Put \(s=p-2i\), \(W=\nu^4\ne0\). The specialized equations contain only even powers of \(\nu^2\). The \(C42,C43\) coefficients at \(h^5\) determine \(\tilde e_{13},e_{04}\) with determinant \(-139968000W^2\). All calculations below start with the unrestricted exceptional rows.
+
+* On \(s\ne0\), the \(C43,Q4\) coefficients at \(h^4\) determine \(c_{12},\tilde c_{03}\) with determinant \(864s^2\). The \(Q3\) coefficient at \(h^4\) has coefficient \(-3s\) on \(\tilde b_{11}\). Use \(t=i/s,\ w=W/s^2\). Five equations remain in \(d,s,t,w\). Polynomial row remainders and cancellation of powers of \(s,w\) give degrees \(3,6,8,8,11\). After ordinary homogenization with \(H\), the verifier reconstructs rational multipliers with product \(wH^{17}\). Taking \(H=1\) contradicts \(w\ne0\).
+* On \(s=0,\ i\ne0\), the \(h^4\) row \(Q4-4C43\) determines \(\tilde b_{11}\). The next pivots determine \(c_{12},\tilde c_{03}\). Their respective three pivot coefficients are \(-72i,-576i^3,4320i^4\). The remaining five homogenized forms have a rational multiplier product \(W^4H^6\), which excludes this chart.
+* On \(s=i=0\), \(Q3\) and \(Q4-4C43\) at \(h^4\) give \(3d-2=5d-4=0\) after cancelling \(W\) and numerical factors. Five times the first equation minus three times the second equals 2.
+
+The exact checks run with `exceptional_core.py`, `macaulay_pole.py e0closed 'W^4*ht^6'` and `macaulay_pole.py e0open 'W*ht^17'`. The open-chart identity has 4,345 nonzero multiplier terms. [Specialized equations and elimination](exceptional_core.py) · [All three rational checks and digests](exceptional_core.txt)
+
+### The nonzero exceptional slopes
+
+The sign identity reduces \(X=\pm1\) to \(X=1\). Here \(N=\nu^2\ne0\). Set
+\[
+ S=(p-2i)/N-1/2,\qquad L=16i/N+9+4S-12S^2,\qquad
+ E=15+17(p-2i)/N+16i/N .
+\]
+Thus \(2E=2L+24S^2+26S+29\). The following excludes every point on \(SLE=0\) over \(\mathbb C\) in characteristic zero.
+
+The \(Q4\) coefficient at \(h^4\) is linear in \(\tilde b_{11}\) with coefficient a nonzero scalar times \(L\) after powers of \(N\) are removed. A constant linear combination of \(C42,C43\) at \(h^5\) has coefficient a unit times \(S\) on \(\tilde c_{03}\). At \(S=0\), a combination of \(C42,C52\) at the same order instead has coefficient a unit times \(L\). The rows involving \(e_{04}\) at \(h^6\) are affine in it. The verifier aligns powers of \(N\) in its coefficients, computes linear relations over \(\mathbb Q\) among them, and keeps those combinations of the original equations. Each retained row is necessary at every profile value, including where every coefficient of \(e_{04}\) vanishes. [Equations and exact eliminations](exceptional_unit.py)
+
+* At \(S=L=0\), polynomial row operations and cancellation of powers of \(N\) give the constant 1. At \(S=0,\ L\ne0\), the two pivots above remove \(\tilde c_{03},\tilde b_{11}\). The rational multiplier verifier gives \(LH^{10}\) at degree 11. These cases use the upper coefficients through \(\kappa^{-2}\). [Two exact checks](exceptional_unit.txt) · [Rational verifier](macaulay_pole.py)
+* At \(L=0,\ S\ne0\), (1) is linear in \(d\) with coefficient proportional to \(E_0=24S^2+26S+29\). If \(E_0\ne0\), eliminate \(d\), then \(\tilde b_{11}\) and \(N\) by resultants. The resulting two degree-137 polynomials in \(S\) have gcd 1 after cancellation of the units \(S,E_0\). On \(E_0=0\), reduce modulo \(E_0\) after each resultant. The last linear polynomial in \(S\) is coprime to \(E_0\). Both cases use the upper coefficients through \(\kappa^0\).
+* At \(SL\ne0,\ E=0\), use \((S,E)\) as the two slope/profile coordinates. The coefficients of the flux equation as an affine polynomial in \(N\) are coprime polynomials in \(S\). Its leading coefficient must therefore be nonzero at a solution. Solve for \(N\) and eliminate \(d\). Two univariate polynomials of degrees 46 and 65 have gcd 1 after removal of the known units. This also uses coefficients through \(\kappa^0\). [Resultant constructions](unit_resultants.py) · [Exact gcds](unit_resultants.txt)
+
+The remaining exceptional nonzero-slope chart has \(SLE\ne0\). Here the same two pivots and (1) solve successively for \(\tilde c_{03},\tilde b_{11},d\), with the other conditions expressed in \(S,E,N\). No complex solution on that chart is known.
+
+### Unrestricted modular systems
+
 At each of 65521 and 49157 the following saturated ideals have reduced basis \([1]\).
 
 | Initial slope and profile assumptions | Last upper coefficient used |

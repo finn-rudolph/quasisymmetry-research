@@ -26,6 +26,12 @@ def chart_rows(chart,depth):
         return ps
     if chart in ("e0","e1"):
         return exceptional_rows(int(chart[1]),depth)
+    if chart in ("e0open","e0closed"):
+        from exceptional_core import reduced_zero
+        return reduced_zero(chart=="e0closed",depth)
+    if chart in ("e100","e101","e110","e111"):
+        from exceptional_unit import chart_one
+        return chart_one(depth,chart[-2]=="1",chart[-1]=="1")[0]
     if chart=="complex":
         return generic_rows(depth)
     raise ValueError(chart)
@@ -141,10 +147,15 @@ def linear_check(ctx,ps,target,prime=65521,mod_only=False,selected=None):
 
 if __name__=="__main__":
     a=argparse.ArgumentParser()
-    a.add_argument("chart",choices=["real","axis","e0","e1","complex"])
+    a.add_argument("chart",choices=["real","axis","e0","e1","e0open","e0closed",
+                                   "e100","e101","e110","e111","complex"])
     a.add_argument("target",help="Polynomial in the homogeneous scalar coordinates, for example N^4*ht^6")
     a.add_argument("--depth",type=int,default=5);a.add_argument("--mod-only",action="store_true")
     o=a.parse_args();ctx,ps=homogeneous(chart_rows(o.chart,o.depth))
     target=fmpq_mpoly(o.target,ctx)
     assert len({sum(m) for m in target.monoms()})==1
-    linear_check(ctx,ps,target,mod_only=o.mod_only)
+    if any(p==1 for p in ps.values()):
+        assert target==1
+        print("RATIONAL_CONSTANT_ROW",next(k for k,p in ps.items() if p==1),1)
+    else:
+        linear_check(ctx,ps,target,mod_only=o.mod_only)
