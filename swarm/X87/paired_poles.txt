@@ -1,0 +1,4 @@
+generic d=p=i=0, b=c=0: Q4_h4 = 18*N^3
+X=1 d=p=i=0, b=c=0: Q4_h4 = 18*N^3
+X=-1 d=p=i=0, b=c=0: Q4_h4 = -18*N^3
+OPPOSITE_RESIDUE_DEGENERACY_EXCLUDED

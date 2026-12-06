@@ -1,5 +1,4 @@
 """Characteristic-zero reductions at X=1, in normalized slope coordinates."""
-from itertools import combinations
 from flint import fmpq,fmpq_mpoly_ctx,fmpz_mat,Ordering
 from exceptional_core import reduce_rows,single
 from physical_cert import clean
@@ -96,3 +95,9 @@ def chart_one(depth,zero_s,zero_l,extra=True,natural=False,compress=True,
     lower=reduce_rows({k:p for k,p in ps.items() if k=="flux" or k.endswith(("4","5"))},guards)
     lower.update({k:p for k,p in ps.items() if k!="flux" and not k.endswith(("4","5"))})
     return reduce_rows(lower,guards),guards
+
+
+def open_unit_native(depth=6):
+    """S=p-2i-N/2, L=i; both S and the quadratic b pivot are nonzero."""
+    ps,guards=chart_one(depth,False,False,natural=True,short_lower=True,compress=False)
+    return reduce_rows(ps,guards,5)

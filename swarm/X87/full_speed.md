@@ -61,6 +61,28 @@ Multiplying the brace by \(v\) gives (1). At \(X=\pm1\) direct characteristic-ze
 
 For real profiles \(b=0\) follows from the boundary equation for \(b_{02}\), since \(J=\pm\mathrm i\). The boundary equation for \(c_{30}\) gives equality of the two physical odd cubic coefficients, so \(c=0\) in the chosen gauge. These constraints follow from reality of the profiles at any complex pole.
 
+### Recovery of the odd lower strengths
+
+On the generic chart define
+\[
+ B_0=3U^2-4R-4U-1,\qquad D_0=(3U+1)A+U-3 .
+\]
+Direct differentiation of the compact rows gives
+\[
+ \partial_b Q4_{h4}=-9AB_0,\qquad
+ \partial_c C53_{h5}=30A^2B_0,\qquad
+ \partial_c(C42_{h5}+Q3_{h5})=96AD_0 .
+\]
+The indicated dependences are affine. **The whole divisor \(B_0=0\) is excluded in characteristic zero, even for arbitrary complex profiles.** Consequently both odd strengths are uniquely recovered at any candidate: first \(b\) from \(Q4_{h4}\), then \(c\) from \(C53_{h5}\). This uses (1) and only one lower coefficient at \(h^6\), namely \(Q3_{h6}\), in addition to the rows through \(h^5\). The control uses the separate five-power certificate below. [Unit pivots and their exceptional intersection](generic_face.py) · [Checks](generic_face.txt)
+
+To verify the divisor exclusion, set \(u=U,\ R=(3u^2-4u-1)/4\), and \(E_0=12u^2+u+11\).
+
+* If \(D_0=0\), \(A=(3-u)/(3u+1)\) since \(3u+1=0\) would give \(D_0=-10/3\). The three remaining rows used in the elimination of \(b\) have degrees at most one in \(b\). On \(E_0\ne0\), (1) solves for \(d\). The pairwise resultants in \(b\), then the resultants with \(Q4_{h4}\) in \(v\), leave the gcd \(u-1\) after removing the original units. At \(u=1\) two scalar equations in \(v\) have degrees 4 and 1 and gcd 1. At \(E_0=0\), reduce modulo the quadratic after each resultant. The final gcd with \(E_0\) is 1. [Univariate calculations](generic_face.txt)
+* If \(D_0\ne0\), the row \(C42_{h5}+Q3_{h5}\) solves for \(c\). Write \(Q4_{h4}=a_1A+a_0\) at \(B_0=0\). For \(E_0a_1\ne0\), use (1) to solve for \(d\), then solve for \(A\). Five pairwise resultants in \(b\) are now polynomials in \(v,u\). Three resultants in \(v\) have degrees 792, 808 and 1078 in \(u\), and their gcd has five distinct irreducible factors of degrees \(1,1,4,5,13\). For each factor \(f\) the verifier works in the number field \(\mathbb Q[u]/(f)\). From one nonzero polynomial in \(v\) it removes factors shared with the known units, with multiplicity. The remaining common gcd with the other equations is 1 in all five fields.
+* At \(a_1=0\), the constant coefficient of \(Q4_{h4}\) forces \((9u+4)d=6u+3\). These two coefficients in \(u\) are coprime. After solving for \(d\), the coefficients of (1) as an affine equation in \(v\) are coprime as well. The condition \(a_1=0\) then gives one degree-13 field, in which the remaining polynomials in \(A\) have gcd 1 away from their units. At \(E_0=0,\ a_1\ne0\), (1) instead fixes \(v\) in the quadratic field. The polynomials in \(d\) after \(A\) is recovered have common gcd 1 there. [Exact projections and number-field arithmetic](generic_boundary.py) · [Degrees and rational gcd checks](generic_boundary.txt)
+
+For \(B_0\ne0\), one can keep \(Y=1/A,\ s=p-2i,\ i=\nu I_2,\ N=\nu^2X\) and \(d\). The two eliminations use only \(N,\ Y,\ Y-1\) and \(3s^2-4(s+i)N-N^2\) as units. The four remaining equations through \(h^5\) have degrees \(3,3,2,0\) in \(Y\), respectively. [Reduced equations](generic_reduced.py) · [Degrees through the next power](generic_reduced.txt)
+
 ## Exclusion of stationary slopes
 
 Assume \(H\equiv0\). Put \(a=\pm1, x=J(1+a h), w=P/(J\nu)\), and \(\partial=D_s/(J\nu)\). Riccati gives \(T/\nu=a w\). The first differential equation \(Q_2\) gives, after two invertible linear changes among the remaining lower constants,
@@ -136,7 +158,7 @@ The verifier generates the forms from the raw equations. It reduces degree-14 mu
 
 The earlier accepted half-speed obstruction now combines with this calculation to exclude the bounded-tilt, bounded-speed, bounded-spin curvature poles on physical algebraic orbits. The new full-speed result is exact and internally checked, pending referee review. [Half-speed proof and review](REVIEW_2.md)
 
-## Modular evidence and limits
+## Exceptional slopes and arithmetic evidence
 
 ### Zero slope with unrestricted complex profiles
 
@@ -155,7 +177,7 @@ The sign identity reduces \(X=\pm1\) to \(X=1\). Here \(N=\nu^2\ne0\). Set
  S=(p-2i)/N-1/2,\qquad L=16i/N+9+4S-12S^2,\qquad
  E=15+17(p-2i)/N+16i/N .
 \]
-Thus \(2E=2L+24S^2+26S+29\). The following excludes every point on \(SLE=0\) over \(\mathbb C\) in characteristic zero.
+Thus \(2E=2L+24S^2+26S+29\). **Every point on these two exceptional slopes is excluded over \(\mathbb C\) in characteristic zero.**
 
 The \(Q4\) coefficient at \(h^4\) is linear in \(\tilde b_{11}\) with coefficient a nonzero scalar times \(L\) after powers of \(N\) are removed. A constant linear combination of \(C42,C43\) at \(h^5\) has coefficient a unit times \(S\) on \(\tilde c_{03}\). At \(S=0\), a combination of \(C42,C52\) at the same order instead has coefficient a unit times \(L\). The rows involving \(e_{04}\) at \(h^6\) are affine in it. The verifier aligns powers of \(N\) in its coefficients, computes linear relations over \(\mathbb Q\) among them, and keeps those combinations of the original equations. Each retained row is necessary at every profile value, including where every coefficient of \(e_{04}\) vanishes. [Equations and exact eliminations](exceptional_unit.py)
 
@@ -163,7 +185,17 @@ The \(Q4\) coefficient at \(h^4\) is linear in \(\tilde b_{11}\) with coefficien
 * At \(L=0,\ S\ne0\), (1) is linear in \(d\) with coefficient proportional to \(E_0=24S^2+26S+29\). If \(E_0\ne0\), eliminate \(d\), then \(\tilde b_{11}\) and \(N\) by resultants. The resulting two degree-137 polynomials in \(S\) have gcd 1 after cancellation of the units \(S,E_0\). On \(E_0=0\), reduce modulo \(E_0\) after each resultant. The last linear polynomial in \(S\) is coprime to \(E_0\). Both cases use the upper coefficients through \(\kappa^0\).
 * At \(SL\ne0,\ E=0\), use \((S,E)\) as the two slope/profile coordinates. The coefficients of the flux equation as an affine polynomial in \(N\) are coprime polynomials in \(S\). Its leading coefficient must therefore be nonzero at a solution. Solve for \(N\) and eliminate \(d\). Two univariate polynomials of degrees 46 and 65 have gcd 1 after removal of the known units. This also uses coefficients through \(\kappa^0\). [Resultant constructions](unit_resultants.py) · [Exact gcds](unit_resultants.txt)
 
-The remaining exceptional nonzero-slope chart has \(SLE\ne0\). Here the same two pivots and (1) solve successively for \(\tilde c_{03},\tilde b_{11},d\), with the other conditions expressed in \(S,E,N\). No complex solution on that chart is known.
+On the whole open chart \(SL\ne0\), use native scalars \(s=p-2i-N/2,\ i=\nu I_2,\ N=\nu^2\). Write \(B_1=12s^2-4sN-16iN-9N^2\), so \(s=NS\) and \(B_1=-N^2L\). The same two pivots remove the odd cubic and quadratic strengths. A rational multiplier identity for the homogenized remaining equations is
+\[
+                  \sum_j m_jf_j=s^3N^3 B_1^3H^8 .
+\]
+At \(H=1\) its right side is nonzero. This uses the coefficients through \(\kappa^{-2}\), and needs no division by \(E\). The full product was checked over \(\mathbb Q\) with 8,773 multiplier terms. Its degree is 20 and the selected integer system has order 2,517. In the verifier's command, `S` stores \(s\) and `L` stores \(i\). Run `macaulay_pole.py e1main 'S^3*N^3*(12*S^2-4*S*N-16*L*N-9*N^2)^3*ht^8' --depth 6`. [Native coordinate reduction](exceptional_unit.py) · [Rational product and digest](exceptional_unit.txt)
+
+### Opposite residues on a complex orbit
+
+Even allowing arbitrary complex profiles, **the same level-6 orbit cannot have two bounded full-speed poles with opposite values of \(J\)**. The boundary formula for \(b_{02}\) at the two poles gives \(b_{11}/J=-b_{11}/J\). The cubic boundary formula gives \(c_{21}=c_{03}\) in physical coordinates. Fixing one common gauge sets both odd cubic coefficients to zero. Both initial slopes \(X\) are nonzero by the zero-slope certificate. The common \(I_4\) identity gives equality of the two \(X\)'s if \(d\ne0\). If \(d=0,\ p\ne0\), subtract (1) at the two places. If \(d=p=0\), (1) gives \(i=0\), and the \(Q4\) row at \(h^4\) is a unit times \(N^3\) on every nonzero slope. [Three degeneracy checks](paired_poles.txt) · [Verifier](paired_poles.py)
+
+With \(X\) equal, \(P_1\) and the successive scalar state jets through this window agree by their unit pivot equations. The fixed even strengths have the same values at the two poles. The stored odd quartic and quintic strengths change sign with \(J\). Adding the two sets of raw equations and dividing by 2 cancels all those odd terms by joint affinity. The nine symmetric equations and (1) therefore hold at the common \(A,N\), and the rational product \(N^5\) excludes the pair. This argument uses complex addition alone. [Joint affinity and jet equations](reality.py) · [Symmetric rational product](macaulay_pole.txt)
 
 ### Unrestricted modular systems
 
