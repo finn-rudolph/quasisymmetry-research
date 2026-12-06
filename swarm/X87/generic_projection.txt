@@ -1,0 +1,9 @@
+linear pivot C53_h5 c coefficient -47185920*u^2 - 3932160*u + 3932160*e - 43253760
+linear pivot Q4_h4 b coefficient 55296*u^2 + 4608*u - 4608*e + 50688
+linear pivot Q5_h5 d coefficient 64*e
+Q3_h5 inner resultant generic v range 2 17 divided degree 15
+C42_h5 inner resultant generic v range 2 17 divided degree 15
+Q3_h6 inner resultant generic v range 3 24 divided degree 21
+exterior resultant at u=2,e=3 is nonzero; numerator bits 9325 SHA-256 d850c3c2a6e4e8c6e1c9bb2f9502f117a5f710e5569e166e0e16d11a3e065268
+exterior resultant at u=2,e=3 is nonzero; numerator bits 13119 SHA-256 021c028facedc124b697d6482c193cbd15a0e27f87610ab2ca25c101e933c044
+GENERIC_PROFILE_ELIMINANT_NONZERO

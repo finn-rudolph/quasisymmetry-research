@@ -1,0 +1,13 @@
+input full7 1241708142652340bfee61fc4c2c4976fdc581ed1b6d7226ef28f6f83ddd4684
+input fullg7 d65280132786c85d265dc6238d8cb6fc908e447e040e92ad790cbd99bc75e02f
+input fullscalar 725d45bc7e06a16a80b2c10d57fefa0ba67bfb964646293e14e795c4db608894
+linear pivot C53_h5 c coefficient -47185920*u^2 - 3932160*u - 43253760
+linear pivot Q4_h4 b coefficient 18432*u^2 + 1536*u + 16896
+linear pivot Q5_h5 v coefficient 7347*u^2 + 10890*u - 1725
+Macaulay degree 31 reducer Q4_h5 matrix 3 x 56 build seconds 0.0
+selected order 3 elapsed 0.0
+exact solve seconds 0.0
+multiplier terms 6 largest coefficient bits 288
+multiplier SHA-256 bb324be95bcbd87847b4206bb3440e770a1c16187f604155e88ee7087d469e94
+RATIONAL_MACAULAY_PRODUCT 3721*ht^31
+SMALL_SPECIALIZATION_PRODUCT_VERIFIED
