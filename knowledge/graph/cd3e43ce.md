@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Q4"
 tags = ["pressure", "sym", "Q5"]
 status = "proved"
-updated = "2026-12-03 20:45 by the graph merge of round 15's close (Claude Opus 5.5)"
+updated = "2026-12-05 21:25 by the graph merge of round 16 (Claude Opus 5.5)"
 statement = """
 Let B, p, u satisfy B x u = grad p, div B = div u = 0 and u.grad|B| = 0 on a shell of regular compact pressure tori on
 which |B| is nonconstant on a dense set of tori. Then on each torus all u-orbits are closed with one least period T(p),
@@ -33,12 +33,15 @@ explicit Grad-Shafranov family (`review/axisym_family.py`, A9; 30-digit quadratu
 substance: the circle action of Burby, Kallinikos, MacKay, Section 8 (under L_u B^flat = 0, u.B != 0; X76 gets the
 common period for (W) by the rational-direction argument) and their current decomposition J = -p'(psi) u - C'(psi) B
 (`thm:qmBJ`)."""
-files = ["swarm/X76/lane/result.md", "swarm/X76/review/axisym_family.py", "swarm/X76/review/axisym_family.log"]
+files = ["swarm/X76/lane/result.md", "swarm/X76/review/axisym_family.py", "swarm/X76/review/axisym_family.log",
+         "swarm/X76/review/ap_factor.py", "swarm/X76/review/ap_factor.txt"]
 +++
 - In the (AX_p) normalization of `statements/AXp.md` (u.B = 1, curl B = -P(psi) u - l(psi) B) the same computation gives
   l = (log T)'(psi): the Killing candidate is exp(int l dpsi) u. For the one-system u_o = C u of [[190c9e49|Theorem
-  A_p]] it predicts u_o = a(p) K with a(p) = C(p) exp(-int D/C dp) up to a constant factor, consistent with its
-  conclusion (a cheap check for the next (AX_p) lane or referee; X76 REVIEW, Next steps).
+  A_p]] the factor is a(p) = C(p) exp(-int D/C dp), exactly the a of M26 Lemma P1 that the proof of A_p uses, and
+  identity (5) is equivalent to tau a = constant: A_p's Killing field u_o/a(p) is a constant multiple of K, so it has a
+  constant period on every such shell without (AX_p) (X76 REVIEW, addendum 4 Dec, verdict 12, ACCEPTED; exact checks
+  `swarm/X76/review/ap_factor.py`, `ap_factor.txt`). At a zero of C, (5) gives D = C'.
 - The raw quotient by the flow of u can fail to be T1 (an isodynamic torus with irrational u-direction) and can be
   non-Hausdorff (a degenerate pressure axis, X76 Section 3 with c = 0). In every axisymmetric equilibrium with p'' != 0
   the one-system u = p'(psi) K is not Killing (X76 REVIEW, verdict 6, ACCEPTED, exact on an explicit family); the graph

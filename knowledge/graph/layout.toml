@@ -56,11 +56,12 @@ groups = ["Q2", "Q2 E_T", "Q2 invariant jets", "Q2 symmetric family", "Q3", "Q4"
           "Q5 general axis jets", "Q6-Q9", "Q6 exceptional data"]
 
 [[sections]]
-name = "Closed elliptic axes: (N), (N_sigma) (the geometric route, round 13)"
+name = "Closed elliptic axes: (N), (N_sigma) (the geometric route, round 13; proved in round 16)"
 note = """(N) is the closed-axis conclusion of Theorems G, G* and (with stellarator symmetry) Theorem 1 without their finite
-inputs; parts are classes on which it is proved. The degenerate-axis route is stopped (X62 REVIEW)."""
-groups = ["(N)", "(N) structure", "(R4), (R5)", "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0",
-          "Near-axis (round 3)"]
+inputs. It is proved (round 16) through (T) at h_F != 0, a finite case tree on the level-5 orbit closures; its parts
+are the classes on which it was proved before. The degenerate-axis route is stopped (X62 REVIEW)."""
+groups = ["(N)", "(N) structure", "Area condition", "(R4), (R5)", "(T) tree", "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0",
+          "Near-axis (round 3)", "Near-axis pressure"]
 
 [[sections]]
 name = "Tools and engines (the trust base)"
@@ -104,11 +105,14 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q5 general axis jets" = "Q5: structure of the stage-L conditions at general axis-type jets (behind (AXG'_L), (A*_L))"
 "Checkers" = "Certificate checkers"
 "Near-axis (round 3)" = "Near-axis expansion about closed axes (rounds 1-7: X28, M23, X30, X31, X35, X8; QA floors)"
+"Near-axis pressure" = "Near-axis hierarchy with pressure, levels 5-6 (X28's particular branch; (CC_p), (R6_p); X85, X87, M141)"
 "Degenerate-axis a_F = a_G = 0" = "The degenerate-axis system at a_F = a_G = 0 (settled: only circles, X62)"
 "Degenerate-axis system" = "The degenerate-axis system (M126's small-W limit; statements/degenerate_axis.md; route stopped)"
 "(N) structure" = "(N): the near-axis hierarchy at W != 0 (identities, reductions, what does not lift)"
-"(R4), (R5)" = "(R4), (R5): the local germ questions at W != 0 ((R4) refuted by P*; (R4^hel), (R5) open)"
-"(N)" = "(N), (N_sigma): no exactly QS vacuum field with a closed elliptic axis (M126 brief; statements/N_closed_axis.md)"
+"Area condition" = "The area condition and the off-diagonal criterion on flat vacuum tubes (M139, X80)"
+"(R4), (R5)" = "(R4), (R5): the local germ questions at W != 0 ((R4) refuted by P*; (R5) proved for real data at h_F != 0)"
+"(T) tree" = "(T): the case tree at a fixed profile (X78, X83, X84, X86, X88; composed in M142): proved at h_F != 0"
+"(N)" = "(N), (N_sigma): no exactly QS vacuum field with a closed elliptic axis (proved; M126 brief; statements/N_closed_axis.md)"
 "Q6 exceptional data" = "Q6: exceptional symmetric data (X17-X23) and exceptional tokamaks of class T (X79)"
 "Q5 class (b)" = "Q5: class (b) on U, rounds 3-5 (magnetic symmetry, rank strata, stage-L conditions, finite type, MHS)"
 "Degenerate branches" = "Degenerate branches closed by proof (rounds 1-3; their gaps: Q9)"
@@ -281,6 +285,10 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "6628b8e7",  # Torus-area criterion for the symmetry of a full-profile equilibrium (X77)
   "5c4e1065",  # The area condition with pressure: does flatness force K(|K|^2) = 0? (X77)
   "2f603818",  # Off-diagonal strain criterion: does flatness with (L_K g)(K, grad Psi) = 0 force K Killing?
+  "c4785b0e",  # Off-diagonal strain criterion with pressure on analytic filled tubes (X82)
+  "256043c4",  # Killing from the axis with pressure: the area condition is two axis functions (X82)
+  "f169f79b",  # Single-point test with pressure (X82)
+  "00ab7b15",  # Pressure chain: every analytic full-profile tube on X28 Theorem B's branch? (X82)
   "6bac4c5a",  # One meridional Codazzi equation and area preservation force K Killing on an analytic filled tube
   "8c538d6a",  # Bianchi reductions of the flatness system in the bundle form (X77)
   "67e22ac9",  # Odd sector of the pressure jet system at the crossing has vacuum's shape (X46 check)
@@ -459,6 +467,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "6ef55225",  # X64's export of M126's field X and of X^k Xi_4 (r4_exact.json, r4_mod.py)
   "c0286807",  # Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json)
   "195cd454",  # Level-6 near-axis rows: M126's engine with the sextupole (X78 brief's export_L6.py)
+  "7c5a2042",  # X80's Frenet near-axis equations E, J, K, levels <= 4 (axis_equations.sing)
+  "a6ca8763",  # Level-6 near-axis rows with pressure: X87's direct exporter, agreeing with M23's engine lineage (X87)
 ]
 "Checkers" = [
   "c7158985",  # M31's SLP checkers
@@ -503,8 +513,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "5d807133",  # Rigidity at X17's inverse-Gaussian translation seed and its certified family (X17)
   "4aa51ce0",  # Axisymmetric vacuum exception k^2 = 1/11: complete nonlinear rigidity (X19)
   "05e4f39e",  # Axisymmetric vacuum exception k^2 = 1 (chi = phi + arsinh(z/R)): rigidity except one direction
+  "bebf5a9c",  # Spherical force-free exceptional family (X81)
+  "2361a749",  # P2 mode at k^2 = 1: do the weights -4, -2 and the -1 eigenspace integrate? (X81 open question 5)
   "b5a948c8",  # Exceptional symmetric equilibria with pressure exist; the Gaussian pressure seed is rigid (X20, X22)
   "e58c2c58",  # Separable and multipole axisymmetric vacuum profiles are non-exceptional on U (X23)
+  "176e14b0",  # Symmetric isodynamic fields have infinite-dimensional V(B) (X81)
+  "5057053f",  # Is there an isodynamic symmetric equilibrium with nested toroidal flux surfaces? (X81 open question 6)
   "54ffed61",  # Exceptional tokamaks: E_all = E_15, and exceptional iff an actual non-Killing V(B) germ (X79)
   "cb872ec6",  # Q6 for tokamaks: does a member of class T carry an actual analytic non-Killing V(B) germ? (X79)
   "96de3ac4",  # X18's stage-L criterion in strain form: dim ker J_L = 4L - 1 + dim V_(L-1)(B) (X79)
@@ -513,8 +527,13 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "0f918f54",  # Two-row axis test for class T (X79)
   "deae1a77",  # Off-round stage-9 axis rank drops in class T (X79)
   "d458f1f4",  # Round axes of class T: excess nullity 5L + 15 at every stage (X79)
+  "638b32fe",  # Axis strain germs in class T, every member: spectrum, continuation, data (X79, X81)
   "8e514852",  # Non-Killing strain germs at the axis of class T: angular spectrum, continuation, data (X79)
   "6d396765",  # Angular sectors of a non-Killing axis germ in class T (X79)
+  "54fb1e1b",  # Angular sectors in class T, every member: generic exclusion, Jordan at +-i, invariant-shear fibres (X81)
+  "2492410d",  # Up-down symmetric members of class T: every angular sector but non-round strict invariant shear ...
+  "beabaee1",  # Class T: strict invariant shear at a non-round Hessian (X81 open question 1)
+  "5b51296f",  # Class T: the exceptional loci of the generic sector exclusion (X81 open question 2)
   "464b3852",  # Finite sampling cannot certify exceptionality in class T (X79)
   "5362666b",  # Class T: are there members whose normalized flux is divisible by (R - rho)^2 + z^2? (X79)
   "c3599c9c",  # Class T: is there a uniform order n0 with delta_(n0) = 0 at every regular member? (X79)
@@ -530,6 +549,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(N)" = [
   "2f15dd88",  # (N): no exactly QS vacuum field with a closed elliptic axis
   "7f470209",  # (N_sigma): (N) for stellarator-symmetric fields
+  "aaa52484",  # (T) at h_F != 0 gives (N) (M142)
   "fca6d7dc",  # (N_sigma) near symmetric helical Killing jets (M126 Theorem 7, Corollary 7.3)
   "9ff16166",  # (N) near the circle without a tube bound (thin tubes; M126 open question 3)
   "bebcf961",  # (N) near the circle for fields bounded on a fixed tube (M126 Theorem 13)
@@ -545,6 +565,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "a136e2f9",  # (N) near noncircular planar axes passing the closure-moment test, bound-free (X65)
   "b8ef555f",  # (N) near rank-loss planar axes without a sextupole bound (X65 open question 1)
   "9a2c8571",  # (N) for axes of constant curvature on an arc (X73 referee)
+  "44cf2841",  # (N) for algebraic axes and algebraic fields (X80)
+  "9307579c",  # W != 0 at every point of an axis as in (N) (X80, M142)
   "1120cdc4",  # Signature: a Killing pair with an elliptic closed axis in R^{2,1} (M126 Theorem 2)
   "3ce08a68",  # Scalar Bochner is not enough: positive-definite curved QS tubes with h_F < 0 (X65)
   "3533ee53",  # Two scalar curvature equations are not enough: curved non-Killing tubes with Ric(B, B) = R = 0
@@ -561,22 +583,55 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "bfab2817",  # Level 3 on the curve of metrics at W != 0: the work term (X63)
   "7fe43306",  # No finite-order first integral of level 3 at W != 0 (X63)
   "db986b4a",  # Level-2 sign criterion, strain beats rotation (X63; no QS input beyond level 2)
+  "43a6f663",  # No signed identity at critical points of k below order 5 of the level-5 integrals (M140)
+  "73fb89f3",  # Finite uniform forms of (N), (T), (R5) on the guarded level-5 chart (M140)
+  "c1e7083a",  # The symmetric stratum is an excess component of the level-5 loci Z'_J (M140)
+]
+"Area condition" = [
+  "d1f7594a",  # The area condition in vacuum on flat tubes (Question A; M139, X80)
+  "79ea58dd",  # Killing from the axis on flat QS vacuum tubes (X80)
+  "065f135c",  # Single-point test for the area condition on flat vacuum tubes (X80)
+  "2b5e496e",  # Off-diagonal strain forces Killing on flat QS vacuum tubes (M139 Theorem B, X80)
+  "2f12e9fa",  # Off-diagonal strain forces Killing on flat vacuum shells (M139 Theorem B')
+  "f1cc4d3d",  # A constant strain angle forces L_u g = 0 on the axis, any metric (M139 Proposition 7)
+  "958cc407",  # Strain angle constant along u-orbits, or an analytic strain graph, forces Killing (M139)
+  "46fd0f2d",  # Degenerate branches of the vacuum strain criteria (M139 open questions 3-5)
 ]
 "(R4), (R5)" = [
   "da2ce361",  # (R4): non-Killing solutions of levels <= 4 (M126)
   "42a45e8c",  # P*: a real elliptic non-Killing stellarator-symmetric solution of levels <= 4 that fails level 5 (M132)
   "85a384b9",  # (R4^hel): non-Killing solutions of levels <= 4 other than the four helical points (M132)
   "4033d044",  # (R5): non-Killing solutions of levels <= 5 (X73, M132)
+  "38754102",  # (R5) for real solutions with h_F != 0 (M142)
   "a6f912ca",  # (T): no transcendental level-5 orbit closure (X78)
   "c398917b",  # (R5) for algebraic orbits (X75)
   "e4580e3d",  # (R5_sigma) at a symmetry point, by the order of stationarity of the slope (M136)
   "7e390078",  # (R5_sigma) on the stratum D a = 0 != D^2 a: is V5 empty there? (M136)
+  "a728cf66",  # (R5_sigma) on the stratum D a != 0: a non-Killing component of codimension >= 3, or isolated ...
+  "2c0a7c6b",  # (E'_4): is Z'_4 cap {Dk != 0} empty on the guarded level-5 chart? (M140)
+  "fe3b2be2",  # Z_5^sigma: does the order-5 equation vanish at a point of Z_4^sigma? (M140)
   "fa5003f0",  # Symmetric level-<=4 solutions at a symmetry point: Fix, a free sign group, Killing points (M128)
   "145cd31a",  # Level 5: orbits are algebraic off E_6, the upper values have dimension <= 4 (X73)
   "58f63063",  # Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73)
   "29f45d4d",  # Restrictions on a transcendental level-5 closure (X75, X78)
   "a5f03b8f",  # Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78)
   "051b4d93",  # Level 6 at generic constants: does V(G, D Phi_6) have dimension <= 1? (X78)
+]
+"(T) tree" = [
+  "a282cf5c",  # (T) at h_F != 0
+  "30ee138c",  # (T) at h_F = 0
+  "bd5c8b3e",  # dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88)
+  "beca9ab9",  # The velocity boundary of the fixed-profile level-5 rows (X88)
+  "b400eeac",  # Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are invariant (X75)
+  "0d12eb98",  # Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving centre (X78)
+  "1acb4528",  # No logarithmically regular polar prime at h_F != 0 (X83)
+  "0e11e0c0",  # No invariant surface at h_F != 0 (X84)
+  "5d4db2d5",  # A level-5 invariant threefold dominates the positions; p >= 1 at its generic position prime (X78)
+  "28d6e278",  # No bounded-centre critical prime at p = 1 on a level-5 invariant threefold (X78 C7)
+  "669e3fa2",  # No prime with m = p = 1 on a level-5 invariant threefold (X84)
+  "5e09f856",  # No prime with p = 1, 0 < m < 1 on a level-5 invariant threefold (X84, X86)
+  "935284c5",  # No prime with p > 1 on a level-5 invariant threefold (X84)
+  "866bc8b6",  # N = 0: is the generic affine velocity fibre empty at every profile? (X88)
 ]
 "Degenerate-axis system" = [
   "7e947c5b",  # Degenerate-axis system: is every closed solution a circle?
@@ -618,4 +673,21 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "1c5c866f",  # Both explicit families of third-order closed axes with pressure fail at fifth order (M23, X31)
   "358b7994",  # Exact vacuum fields near precise QA stall at a near-axis floor (L1, M5, M13)
   "b328041e",  # Vacuum near-axis tower about a non-planar QA axis: third order not met (X8)
+]
+"Near-axis pressure" = [
+  "c94dfb8a",  # (R6_p): with pressure, is every germ of levels <= 6 Killing? (X85)
+  "121e6f10",  # (CC_p): with pressure, germs of levels <= 5 with constant curvature on an arc are Killing (X85)
+  "1685d63f",  # Helical-axis germs with pressure: a 3-dimensional level-4 family, none at level 5 (M141)
+  "f485e47f",  # Level 5 with pressure: new-constant matrix, orbit ranks, level 5 as constancy of rational functions
+  "384b89d8",  # Level 6 with pressure: new-constant matrix, orbit ranks, level 6 as constancy of rational functions
+  "ebb25eb6",  # Stationary complex slope with pressure: varying curvature with -sigma +- i/kappa^2 constant?
+  "e8042d77",  # (R6_p) for algebraic orbits: with pressure, are germs of levels <= 6 on algebraic lower orbits Killing?
+  "7beb21a4",  # Pressure, level 6: no half-speed bounded pole on an algebraic orbit; level 5 leaves residues -1, -1/2
+  "eff94faa",  # Pressure, level 6, real profiles: no bounded curvature pole on an algebraic lower orbit (X87)
+  "aa7fb221",  # Pressure, level 6, complex profiles: no full-speed bounded pole at tilt correction 0, +-1, or paired
+  "316f73f3",  # Pressure, level 6, complex profiles: are full-speed bounded poles excluded at generic tilt correction?
+  "c2950829",  # Pressure, levels <= 4: curvature zeros on an algebraic orbit have (A^2 + 1)((A + 2B)^2 + 1) = 0
+  "0b7ac780",  # (T_p): with pressure, is there a germ of levels <= 6 on a transcendental lower orbit? (X87)
+  "3fc450df",  # Pressure census, levels <= 4: are the non-Killing symmetric germs X31's family and the helical family?
+  "df5cb0e8",  # Characteristic-p lemma for symmetric mod-p jet censuses: the artefact locus L_p (M141 referee)
 ]

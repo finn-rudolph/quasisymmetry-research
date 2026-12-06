@@ -1,6 +1,6 @@
 # Known results and open questions on exact quasisymmetric equilibria
 
-State of 3 December 2026, after round 15. What is marked proved or exact below is known: use it and cite it, do not
+State of 5 December 2026, after round 16. What is marked proved or exact below is known: use it and cite it, do not
 re-prove it. The main open questions are in Section 6. Ids in brackets are for the referee; you need not use them.
 
 **Evidence.** *proved*: a written proof; *exact*: an exact computation (over Q, or a certificate). Then a referee's
@@ -46,8 +46,6 @@ slices). *numerical*, *heuristic*. "Given X": the implication is proved; X is op
   For every closed curve and elliptic near-axis data on it (Sec. 3), a positive-definite curved metric on a tube,
   matching the curve along its core, carries a non-Killing normalised QS harmonic field with Ric(B, B) = 0 [3ce08a68].
   Both proved, ACCEPTED: a proof near an axis must use that the metric is Euclidean, beyond the scalar Bochner identity.
-  Ric(B, B) = 0 and scalar curvature 0 together are not enough either, also with magnetic shear and with pressure
-  (proved, in outline) [3533ee53].
 - Truncations have spurious solutions: non-symmetric stage-10 vacuum jets arbitrarily close to symmetric ones,
   non-symmetric only in their top orders (exact, ACCEPTED) [226f63e0]; a real, elliptic, stellarator-symmetric,
   non-Killing solution of the near-axis levels <= 4 (Sec. 3) that fails level 5 (exact, ACCEPTED) [42a45e8c].
@@ -75,10 +73,6 @@ slices). *numerical*, *heuristic*. "Given X": the implication is proved; X is op
 - Tests. Local (W) forces T = 0, and on U it is equivalent to T = 0 (proved, ACCEPTED) [3d5d4760]. For an open dense set
   of solid-torus domains (C^m, m >= 8, every knot type) the vacuum field tangent to the boundary has T != 0 somewhere,
   hence is QS on no open set (proved, in outline) [d67d502a].
-- Orbits of u. An analytic QS equilibrium with u.B != 0, |B| not constant along lines and compact tori is axisymmetric
-  if the u-orbits lie in parallel planes [56696956]; with a dense set of tori carrying dense lines, also if they lie on
-  concentric spheres [56696956] or are trigonometric curves of degree <= 2 [68ab61b5]. Solutions equivariant under a
-  homothety or a spiral similarity have no compact flux surface [a2f1e8ff]. All proved, ACCEPTED.
 - The circle action and the bundle form (pressure). On a shell of pressure tori with |B| nonconstant on a dense set, a
   (W) generator u has closed orbits of one period T(p) on each torus; K = T u/(2 pi) is a free circle action with
   annulus quotient. Under the full system curl B = -u - D(p) B, B.u = C(p): L_K B^flat = 0 and D = C' + C (log T)'
@@ -86,55 +80,57 @@ slices). *numerical*, *heuristic*. "Given X": the implication is proved; X is op
   and g(B, .) = a + F dt; every positive such g solves the equations for g, and K is Killing iff g does not depend on
   the fibre angle [bfb4fc4c]. For a Euclidean one with F = B.K != 0 and |B| nonconstant on dense tori: K is Killing iff
   K preserves the area of every torus, iff K(|K|^2) = 0, iff (P' != 0) |J| is constant along K-orbits [6628b8e7]. All
-  proved, ACCEPTED. On an analytic filled tube with F != 0 on its curved core, area preservation and the one meridional
-  Codazzi equation force K Killing (proved, in outline) [6bac4c5a].
-- Finite type. Vacuum QS germs on U with S_u != 0, off an umbilic locus, are determined by their 5-jet (proved, in
-  outline) [b3921fdc]; with pressure and free profiles this fails (proved, in outline) [b43c8219].
+  proved, ACCEPTED. On a flat analytic tube (any holonomy) about a nondegenerate elliptic pressure axis, B, K and Psi
+  analytic up to the axis (B x K = grad Psi), (L_K g)(K, grad Psi) = 0 near an arc forces K Killing [c4785b0e]. With
+  curl B = -P'(Psi) K - F'(Psi) B, F != 0 on the axis and an arc with kappa > 0 (both automatic for a closed embedded
+  Euclidean axis): K is Killing iff K preserves the area of every torus, iff kappa and Hess Psi(N, L) (N the normal, L
+  the binormal) are constant along the axis [256043c4]. Both proved, ACCEPTED.
 - Near symmetric solutions. A QS germ (vacuum or MHS) whose jet at a point of U is close to that of a symmetric solution
   meeting an explicit rank condition is symmetric [795c032a]. An analytic equilibrium whose jet at one point is close to
   that of Solov'ev's equilibrium (c = 2) or of a generic analytic tokamak-like one is symmetric, about a rotation axis
   if it has a compact regular pressure surface [bc834f11, 2abeef12]. All proved, ACCEPTED. Every positive Solov'ev
   equilibrium psi = a(R^2 - R0^2)^2 + c R^2 z^2 (a, c, R0 > 0, I != 0 constant) meets the rank condition arbitrarily
-  close to its axis, so the same holds near it (exact, ACCEPTED) [b7775a90]. Formal QS families through any Solov'ev
-  equilibrium stay axisymmetric (proved, in outline) [95164b5b]. Class T: axisymmetric analytic Grad-Shafranov
-  equilibria with a circular magnetic axis, I(0) != 0, P'(0) != 0 and definite axis Hessian. A member meets the rank
-  condition at some stage iff it does at stage 15 next to its axis, iff it carries no analytic non-Killing germ of V(B)
-  = {v : div v = 0, (sym Dv) B = 0} (proved, in outline) [54ffed61].
+  close to its axis, so the same holds near it (exact, ACCEPTED) [b7775a90]. Class T: axisymmetric analytic
+  Grad-Shafranov equilibria with a circular magnetic axis, I(0) != 0, P'(0) != 0 and definite axis Hessian. A member
+  meets the rank condition at some stage iff it does at stage 15 next to its axis, iff it carries no analytic
+  non-Killing germ of V(B) = {v : div v = 0, (sym Dv) B = 0} (proved, in outline) [54ffed61]; an exceptional member has
+  one at its axis, fixed by its flux and mode data through flux degree 6, and a two-row rank test at the axis decides
+  regularity (exact, in outline) [638b32fe, 0f918f54, 5362666b].
 - Near the toroidal vacuum c grad(phi). For each solid torus of revolution there is a C^80-neighbourhood of embeddings
   in which a nonzero vacuum field tangent to the boundary and QS ((W) suffices) on a boundary collar is c grad(phi) on a
-  solid of revolution; no axis or analyticity assumed (proved, in outline) [3a5d9eb7]. No analytic family of vacuum QS
-  fields with elliptic closed axes starts at an axisymmetric field (exact, ACCEPTED) [eb26a91d]. With pressure: analytic
-  QS branches from c grad(phi) are axisymmetric, and a nearby QS equilibrium deviates mainly by an axisymmetric poloidal
+  solid of revolution; no axis or analyticity assumed (proved, in outline) [3a5d9eb7]. With pressure: analytic QS
+  branches from c grad(phi) are axisymmetric, and a nearby QS equilibrium deviates mainly by an axisymmetric poloidal
   field (proved, in outline) [fff33442, 89b7aa3e].
 
 ## 3. Vacuum fields with a closed elliptic axis
 
 (N): no vacuum field with a normalised witness u near a closed embedded curve Gamma, B != 0 tangent to Gamma, u || B on
 Gamma, Gamma elliptic. (N_sigma): the same with stellarator symmetry. A Killing u would be a rotation and psi would have
-no strict extremum, so (N) says: u must be Killing. Proved on the classes below, open in general [2f15dd88].
+no strict extremum, so (N) says: u must be Killing. **(N) holds** for C^2 fields (exact, ACCEPTED) [2f15dd88, aaa52484].
+Hence (N_sigma) holds, which is the conclusion of Theorem 1 (Sec. 4) without its finite input; there a C^1 witness and
+definiteness of the Hessian at one point of Gamma suffice [7f470209]. Not covered: degenerate axes (semidefinite
+Hessian), pressure, non-Euclidean metrics (Sec. 1). The proof uses the near-axis levels:
 
-W is constant on Gamma; below W != 0 there. Then H = h(F, G), W = w(F, G) near Gamma for analytic h, w; with |B| = 1 on
-Gamma, Gamma is elliptic iff h_F < 0. Level n: these identities to order n - 1 and n - 2 in the distance from Gamma, a
-system of ODEs for the axis data (curvature, torsion, normal Hessian of chi) with the Taylor constants of h, w. Killing
-solutions have helical axes. An elliptic axis with W != 0 is not:
-- planar; and it has -h_F <= <tau/kappa^2>^2/<kappa^-4>, <.> the mean over Gamma (proved, ACCEPTED) [4e61c220];
-- of constant curvature on an arc (exact, ACCEPTED) [9a2c8571]; with zero normal Hessian of chi on an arc (proved,
-  ACCEPTED) [5c076437];
-- in bound-free H^4-neighbourhoods (nothing assumed on the field or the constants) of noncircular analytic closed curves
-  on a sphere (exact, ACCEPTED) [545314ce], of noncircular curves with kappa > 0 and tau = (Phi(kappa))' under a
-  nondegeneracy condition (exact, in outline) [9379e94a], of noncircular planar curves passing an explicit
-  closure-moment test (exact, ACCEPTED) [a136e2f9]; with a sextupole bound, near every noncircular planar curve of
-  positive curvature (exact, in outline) [ec46046f];
-- near a circle, for fields bounded on a tube of fixed radius or in finite-dimensional analytic families with bounded
-  sextupole and octupole (proved, in outline) [bebcf961, 58c23834]; near nondegenerate Killing axis jets, and with
-  stellarator symmetry near the helical Killing jets (exact, ACCEPTED) [07a01a20, fca6d7dc].
-
-Levels <= 4 are the integral curves of an explicit vector field on 9 dimensions with one conserved function (exact,
-ACCEPTED) [7f4c1a9f], and are not rigid (Sec. 1, [42a45e8c]). Solutions of levels <= 5 with constant curvature on an arc
-are Killing at all constants [90f798f4]; real solutions of levels <= 4 with zero normal Hessian of chi on an arc are
-Killing [8af2d63b]; solutions of levels <= 5 whose orbit in the frame quotient is algebraic are Killing at all constants
-(real; complex with k = K Kb not identically 0) [c398917b] (all exact, ACCEPTED). So a non-Killing level-5 solution lies
-on a transcendental orbit or, over C, on the stratum k = 0 [4033d044].
+On Gamma, W = -Hess psi(grad F x B, grad F x B) with grad F = 2|B|^2 kappa N, so W is a nonzero constant there (proved,
+ACCEPTED) [9307579c, d062b43e]. Then H = h(F, G), W = w(F, G) near Gamma for analytic h, w; with |B| = 1 on Gamma, Gamma
+is elliptic iff h_F < 0. Level n: these identities to order n - 1 and n - 2 in the distance from Gamma, a system of ODEs
+for the axis data (curvature, torsion, normal Hessian of chi) with the Taylor constants of h, w (w_0 = W on Gamma among
+them). Killing solutions have helical axes.
+- Levels <= 4 are the integral curves of an explicit vector field on 9 dimensions with one conserved function
+  [7f4c1a9f], and are not rigid (Sec. 1, [42a45e8c]); level 5 makes rational first integrals Phi = (w_0, Xi_4, M, L) of
+  this flow constant along the orbit [d5aef20e] (both exact, ACCEPTED).
+- A solution of levels <= 5 is Killing if its curvature is constant on an arc [90f798f4], if it is real with zero normal
+  Hessian of chi on an arc (levels <= 4 suffice) [8af2d63b], or if its orbit in the frame quotient is algebraic (real;
+  complex with k = K Kb not identically 0) [c398917b]; constant curvature on an arc of a closed elliptic axis is
+  impossible [9a2c8571] (all exact, ACCEPTED).
+- (T) at h_F != 0 (exact, ACCEPTED) [a282cf5c]: fix all constants, complex, with w_0 h_F != 0. On the frame quotient of
+  the level-<=4 phase space, where K Kb, Q Kb/K and Qb K/Kb are nonzero, no irreducible invariant subvariety of
+  dimension >= 2 on which the flow is nonzero satisfies level 5; so the Zariski closure of a moving level-5 orbit there
+  is a curve. Proof by a finite case tree: such a variety has dimension <= 3 [bd5c8b3e]; it is no surface, its
+  logarithmically regular polar primes being excluded [1acb4528, 0e11e0c0]; a threefold dominates the positions, and its
+  generic prime over k = infinity is excluded case by case [5d4db2d5, 28d6e278, 669e3fa2, 5e09f856, 935284c5].
+- Hence every real solution of levels <= 5 with h_F != 0 is Killing (exact, ACCEPTED) [38754102]; an (N) field gives
+  such a solution, with h_F < 0, on every arc [aaa52484].
 
 ## 4. Reductions to finite statements
 
@@ -143,57 +139,59 @@ point) solve the stage-L system for every L. Each theorem: if a finite statement
 parameter must vanish, or more coefficients must), then u is Killing near x0. The implications are proved, ACCEPTED; the
 finite statements are the open inputs.
 - Theorem 1 [c288533e]: vacuum, stellarator symmetry, nested tori around an elliptic axis, C^1 normalised witness: no QS
-  field, given (AX) [71997388]. Of (AX), every part but (i) is exact, ACCEPTED, at stage 17 or below on its whole real
-  domain [7be14893, 97361f4f]. Hence, unconditionally, every crossing of a field as in Theorem 1 has s0 != 0 and data
-  (h0, g0, s0) in an explicit real set pi(E_T(R)) cap D_ell of dimension <= 2 [30948700, 4fdfb117]; (AX)(i) is needed
-  only there [f785685f]. (AX)(i) is CLAIM on its whole real domain (modulo primes), exact generically and on many lines
-  and planes. So (N_sigma) holds at CLAIM level, and exactly for every field whose crossing data avoid that set
-  [7f470209].
+  field, given (AX) [71997388]. The conclusion is now proved without (AX) (Sec. 3) [7f470209].
 - Theorem A_p [190c9e49]: analytic, pressure, stellarator symmetry, u.B != 0 near the axis, a closed symmetric axis with
   definite transverse Hessian of p: axisymmetric, given (AX_p) [5120c321]; (AX_p) is CLAIM on parameter slices.
 - Theorems A0, B [881d8f5d, 0aaac2d6]: vacuum, stellarator symmetry, W = 0 at the crossing (A0: a simple zero along the
-  symmetry line) or a degenerate axis allowed (B): no QS field, given other finite statements (CLAIM; exact on parts).
+  symmetry line, so the axis Hessian has rank one) or a degenerate axis allowed (B): no QS field, given other finite
+  statements (CLAIM; exact on parts).
 - Theorems G, G* [6493f896, d9e8e3c6]: vacuum, no symmetry: a closed axis with W != 0 is a round circle with indefinite
-  Hessian, given (AXG'_L) or (A*_L) for some L [1da07e86, 2a32ce71]; both open, both false at L = 9.
+  Hessian, given (AXG'_L) or (A*_L) for some L [1da07e86, 2a32ce71]; both open, both false at L = 9. By (N) the axis is
+  not elliptic, without them.
 
 ## 5. Near-axis expansion, numerics, literature
 
-- Garren-Boozer expansion about a closed axis. Vacuum: third order is a flow on 7 numbers; generic helices are isolated
-  solutions; zero-quadrupole axes fail unless helical (proved, in outline) [5b666e97, b353ee87, 999338b7]. Pressure:
-  closed non-planar axes pass third order (exact, ACCEPTED) [e9ddaa30]; both explicit families of them fail fifth order
-  (exact, in outline) [1c5c866f].
-- About 370000 least-squares runs found no real stage-10 vacuum jet with S_u != 0 at a point of U; isolated zeros with
-  small basins are not excluded (numerical) [b4e9106f].
-- Published and known to the project (not in the record): the circle action of u on non-isodynamic surfaces (for (W) in
-  Sec. 2) and the QS Grad-Shafranov equation (Burby, Kallinikos, MacKay); minimal conditions on u (Rodríguez, Helander,
-  Bhattacharjee); overdetermination at third order (Garren, Boozer); no global quasi-axisymmetric vacuum perturbation of
-  the toroidal field at first order beyond shifts and tilts (Plunk, Helander).
+- Garren-Boozer expansion about a closed axis [5b666e97], with pressure (B0 = 1, nu != 0, on its phi-independent
+  particular branch). Closed non-planar axes pass third order (exact, ACCEPTED) [e9ddaa30]; both explicit families of
+  them fail fifth order (level 6), but a real non-Killing point of them with varying curvature and an algebraic orbit
+  passes level 5, so the analogue of (R5) fails at level 5 (exact, in outline) [1c5c866f]. A germ of levels <= 5 whose
+  curvature is constant on an arc is Killing, at all profile constants and any torsion; level 4 is not enough:
+  helical-axis germs form a 3-dimensional level-4 family, containing the vacuum solution of Sec. 1 [42a45e8c], none of
+  which satisfies level 5 [121e6f10, 1685d63f]. Levels 5 and 6 are affine in their new constants, of rank 6 and 7 on
+  real orbits of varying curvature, and say that 6, resp. 7, rational functions of the lower state are constant
+  [f485e47f, 384b89d8]. With real profile constants, level 6 excludes every curvature pole with bounded tilt, speed and
+  spin on an algebraic lower orbit of varying curvature [7beb21a4, eff94faa]. All exact, ACCEPTED.
+- Published (not in the record): the QS Grad-Shafranov equation (Burby, Kallinikos, MacKay); minimal conditions on u
+  (Rodríguez, Helander, Bhattacharjee); overdetermination at third order (Garren, Boozer); no global quasi-axisymmetric
+  vacuum perturbation of the toroidal field at first order beyond shifts and tilts (Plunk, Helander).
 
 ## 6. Main open questions
 
 1. The problem itself: no theorem covers the general case, in vacuum or with pressure [8ecf4f4c].
-2. (N), (N_sigma) in general [2f15dd88, 7f470209]. In particular: is every solution of the near-axis levels <= 5
-   Killing, equivalently of constant curvature? [4033d044]. Left: the closure of a transcendental orbit (dimension >= 2,
-   the level-5 first integrals constant on it); sampled sections at random constants show none (CLAIM) [a6f912ca]; over
-   C also k = 0, and one-sided Q = 0 on transcendental orbits. With stellarator symmetry and K g Q != 0 at a symmetry
-   point: a finite set where the slope a = g/K has D a = 0 != D^2 a, and sets of codimension >= 3 in the constants
-   (CLAIM) [e4580e3d, 7e390078]. Near the circle without a tube bound [9ff16166]; near planar curves where the moment
-   test fails (rotational symmetry of order >= 2, constant width) [b8ef555f]; the case W = 0 on the axis.
-3. The finite inputs of Sec. 4, exactly: (AX)(i) on pi(E_T(R)) cap D_ell [f785685f], (AX_p) [5120c321], (AX0)
-   [67940337], (AXG'_L), (A*_L) [1da07e86, 2a32ce71].
-4. Pressure. The stellarator-symmetric elliptic case waits on (AX_p) [4b61b244]. In general, on the full-profile branch:
-   does flatness force K(|K|^2) = 0? On shells with F != 0 and |B| nonconstant on a dense set of tori this is K Killing
-   (Sec. 2) [5c4e1065]. Near an axisymmetric equilibrium with poloidal field (Solov'ev, tokamaks): is every QS
-   equilibrium bounded by a nearby regular flux torus axisymmetric? Resonant surfaces n + m iota = 0 are the obstacle
-   [0b1d2410]. Near c grad(phi): must the non-axisymmetric part vanish? [89b7aa3e]
+2. Vacuum near an axis, beyond (N). Degenerate axes and W = 0 on the axis (Theorems A0, B; (AX0) [67940337]). The
+   near-axis levels beyond real data with h_F != 0: is every solution of levels <= 5 Killing [4033d044]? Left: (T) at
+   h_F = 0 [30ee138c] (surfaces with a logarithmically regular polar prime and a transcendental centre residue; the
+   threefold steps are stated at every h_F, their composition at h_F = 0 is unrefereed), and over C the strata k = 0 and
+   one-sided Q = 0. Flat metrics with holonomy: is every flat analytic QS vacuum tube Killing [d1f7594a]? Real (R5)
+   [38754102] with the flat-tube criterion [79ea58dd] should give it (not refereed).
+3. The finite inputs of Sec. 4, exactly: (AX_p) [5120c321], (AX0) [67940337], (AXG'_L), (A*_L) [1da07e86, 2a32ce71].
+4. Pressure. The stellarator-symmetric elliptic case waits on (AX_p) [4b61b244]. In general: on an analytic flat tube
+   about an elliptic pressure axis, are kappa and Hess Psi(N, L) constant along the axis (Sec. 2) [5c4e1065]? Routes: a
+   pressure analogue of (R5), at level 6 since level 5 fails: (R6_p) [c94dfb8a], with its cases algebraic lower orbits
+   [e8042d77], transcendental lower orbits [0b7ac780] and complex orbits with -sigma +- i/kappa^2 constant [ebb25eb6];
+   it needs the hierarchy's branch to cover every such tube [00ab7b15]. Or a single-point test at the axis [f169f79b].
+   Near an axisymmetric equilibrium with poloidal field (Solov'ev, tokamaks): is every QS equilibrium bounded by a
+   nearby regular flux torus axisymmetric? Resonant surfaces n + m iota = 0 are the obstacle [0b1d2410]. Near c
+   grad(phi): must the non-axisymmetric part vanish? [89b7aa3e]
 5. Vacuum near c grad(phi) on a fixed solid torus, the flux tori not assumed close to tori of revolution [f9b10ec8].
-6. Far from symmetry: a real stage-10 vacuum jet with S_u != 0 at a point of U? [b4e9106f]. Exceptional symmetric data:
-   symmetric solutions with a non-symmetric linearised deformation to all orders exist (translation-invariant vacuum,
+6. Far from symmetry: a real stage-10 vacuum jet with S_u != 0 at a point of U? About 370000 least-squares runs found
+   none; isolated zeros with small basins are not excluded (numerical) [b4e9106f]. Exceptional symmetric data: symmetric
+   solutions with a non-symmetric linearised deformation to all orders exist (translation-invariant vacuum,
    hyperboloidal pressure surfaces; obstructed at second order where tested: proved and exact, ACCEPTED [906451f7,
-   b5a948c8]); open with nested tori: does a tokamak of class T carry an analytic non-Killing germ of V(B) (Sec. 2)
-   [cb872ec6]? Isodynamic seeds [f67de93b]. u-orbits trigonometric of degree >= 3 [7d3c277d].
+   b5a948c8]); so does a spherical force-free family with an invariant non-Killing V(B) mode, without an elliptic axis
+   (exact, ACCEPTED) [bebf5a9c, 2361a749]. Open with nested tori: does a tokamak of class T carry an analytic
+   non-Killing germ of V(B) [cb872ec6]? On up-down symmetric members only strict invariant shear at a non-round axis
+   Hessian is left (CLAIM at two primes, exact on parts) [2492410d, beabaee1]; on all members the sectors are excluded
+   off a Zariski-closed set (exact, in outline) [54fb1e1b, 5b51296f]. Isodynamic seeds [f67de93b, 5057053f].
 7. Outside every theorem [06d4c149]: degenerate or zero-field axes (B = O(r^m), m >= 2), u.B = 0 on a degenerate axis,
    smooth non-analytic fields, shells without an axis, J.B = 0 with a null axis or constant p.
-8. Side question (no answer, but of interest): an exact field that is (W) and not QS, such as closed lines around a
-   regular axis along which |B| varies (finite jets exist, no periodic axis known) [60a25b24, aab386a4]; does the bent
-   branch of Gómez-Serrano, Liehr and Taylor stay (W)? [2e5d241d]

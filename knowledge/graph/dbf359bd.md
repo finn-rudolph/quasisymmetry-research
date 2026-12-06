@@ -5,7 +5,7 @@ kind = "side result"
 group = "Q5 class (b)"
 tags = ["Q5", "MHS"]
 status = "open"
-updated = "2026-12-01 22:13 by the record's referee of round 13's close (Claude Opus 5.5)"
+updated = "2026-12-05 22:40 by the graph merge of round 16 (Claude Opus 5.5)"
 statement = """
 At symmetric seeds with C != 0 a flux-torus identity adds nothing to local rigidity at the linear level, and no
 identity of differential order <= 2 in u gives a sign or a vanishing (the obstruction sits at about the 8-jet). Only
@@ -41,3 +41,7 @@ files = ["swarm/P2/identities.md (I4, I5)"]
 +++
 Not shown: nonlinear identities on class-(b) backgrounds (referee_round3 M4: they would need O_2 or class-(b) jets).
 Reopen with an identity built for class-(b) jets or a multiplier search at order >= 8.
+On the axis (round 16, the R16 strategy's P2): the weak signed form at critical points of k has nothing below derivative
+order 5 of the level-5 integrals ([[43a6f663|No signed identity at critical points of k below order 5 of the level-5
+integrals (M140)]]); an identity with a structured multiplier (lifts of M126's (S4.1), (LM) to level 5) was not
+tested, so "reopen with a multiplier search" still has no answer on the axis (M140 REVIEW, What it answers, Important).

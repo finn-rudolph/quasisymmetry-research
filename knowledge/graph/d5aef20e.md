@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(N) structure"
 tags = ["N", "vacuum", "near-axis"]
 status = "proved"
-updated = "2026-12-03 20:45 by the graph merge of round 15's close (Claude Opus 5.5)"
+updated = "2026-12-05 21:20 by the graph merge of round 16 (Claude Opus 5.5)"
 statement = """
 On M126's chart K Kb Q Qb w_0 != 0, with a = g/K, b = gb/Kb and D(a) D(b) != 0, the five level-5 constants are
 rational functions of the state of the field X of [[7f4c1a9f|Levels <= 4: a flow on 9 dimensions with one conserved
@@ -20,15 +20,16 @@ grade = "ACCEPTED"
 verdict = """
 Cubic recovery and the compatibility lemma ... along an X-orbit in that set, levels <= 5 <=> Phi = (w_0, Xi_4, M, L)
 constant. ... ACCEPTED (proof read line by line; inputs confirmed by verdict 0) (X73 REVIEW, verdict 1); Stationary
-slope (one_slope.md). Real case (b = conj(a)): elementary, ACCEPTED (verdict 2)"""
-verdict_refs = ["swarm/X73/REVIEW.md#1", "swarm/X73/REVIEW.md#2"]
+slope (one_slope.md). Real and complex case ACCEPTED (verdict 2, addendum 2026-12-05: "Verdict 2, complex case:
+accepted in outline -> ACCEPTED")"""
+verdict_refs = ["swarm/X73/REVIEW.md#1", "swarm/X73/REVIEW.md#2", "swarm/X73/REVIEW.md#Addendum 2026-12-05"]
 note = """
 The proof uses the vacuum identity {F, R} = B(E) - h_G E + w_G R (from M126 Prop. 2.2 and div B = 0), re-derived by
 the referee; `compatibility_check.py` reproduces ranks 3, 4, 4, 5 on the four strata. Level exact, not proved: it
-rests on 7f4c1a9f and the exported rows. The complex case of the stationary slope is accepted in outline (verdict 2;
-missing: an own recomputation of the d > 0 faces and of the l ~ -k table)."""
+rests on 7f4c1a9f and the exported rows. The complex case of the stationary slope is ACCEPTED (X73 REVIEW verdict 2
+and its 2026-12-05 addendum: own exact model-curve faces, review/late/os_faces.txt)."""
 files = ["swarm/X73/fibers.md (Lemma 1)", "swarm/X73/one_slope.md", "swarm/X73/compatibility_check.py",
-         "swarm/X73/compatibility_check.txt", "swarm/X73/review/os_indep.txt"]
+         "swarm/X73/compatibility_check.txt", "swarm/X73/review/os_indep.txt", "swarm/X73/review/late/os_faces.txt"]
 depends_on = [
   "7f4c1a9f|Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)",
   "c0286807|Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json)",

@@ -5,7 +5,7 @@ kind = "side result"
 group = "Q4"
 tags = ["pressure", "sym", "N"]
 status = "proved"
-updated = "2026-12-03 20:45 by the graph merge of round 15's close (Claude Opus 5.5)"
+updated = "2026-12-05 21:25 by the graph merge of round 16 (Claude Opus 5.5)"
 statement = """
 Let a real-analytic full-profile bundle as in [[bfb4fc4c|Bundle form: a full-profile equilibrium is planar data plus a
 fibre-periodic metric (X76 Section 4)]] over a disk carry a free analytic circle action through a nondegenerate elliptic
@@ -43,3 +43,8 @@ depends_on = [
 - Open (X77 REVIEW, open question 3): does area preservation to all orders with the formal meridional equation force the
   formal strain to vanish? Then the area condition would be a jet statement at the axis, testable on (AX_p)'s stage-L
   solutions.
+- Its conclusion for flat metrics (area preservation forces K Killing on an analytic filled tube with F != 0 on a
+  non-geodesic core) also follows from X82's propagation (ACCEPTED): [[256043c4|Killing from the axis with pressure: the
+  area condition is two axis functions (X82)]]. X82 uses full flatness, X77 one Ricci component, so the general
+  statement stays in outline (X82 REVIEW, Relation to the graph). For X77's open question 3 above: in flat metrics the
+  area condition is a jet statement at the axis, at quadratic order (X80 in vacuum, X82 with pressure).
