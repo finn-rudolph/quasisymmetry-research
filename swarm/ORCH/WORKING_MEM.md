@@ -1,104 +1,89 @@
 # Orchestrator working memory
 
-Only the current state (`rules/ORCH.md`). Current round: R16 (`rounds/R16/LANES.md`), opened 3 Dec 21:22; last merge
-39d6525 (R15's close).
+Only the current state (`rules/ORCH.md`). Current round: R17 (`rounds/R17/LANES.md`), opened 5 Dec 22:03; last merge
+c468a64 (R16's close, 5 Dec 21:59). Written 5 Dec 22:1x for the next orchestrator.
 
-## Aim of round 16
+## Aim of round 17 (the user, 5 Dec)
 
-Certificate-free mechanisms instead of more dense certificates (`rounds/R16/STRATEGY.md`, Fable, not refereed; its own
-ideas are labelled heuristic). The only non-exact input of Theorem 1 [c288533e] is (AX)(i) [f785685f], CLAIM mod two
-primes; the dense jet route to an exact (AX)(i) is a NO-GO (M138, refereed). Stop list: dense (AX)(i) certificates
-(incl. CERTH), memory-capped top eliminations, census primes, (AX_p) slices, exact polishing. The user hopes for
-certificate-free proofs.
+(N) [2f15dd88] and (N_sigma) [7f470209] are proved (R16 merge: (T) at h_F != 0 [a282cf5c] via the X78/X83/X84/X86/X88
+case tree, plus M142's composition [aaa52484]; real (R5) at h_F != 0 [38754102]). The main goal is now to make the
+proof of (N) understandable, simpler and ready to formalize. Geometric routes, simplifications and insight come first;
+pressure is not the main goal now (its candidates stay in `rounds/R16/LANES.md`, Next lanes; the user knows).
+The user will adjust the wording of the general guidelines (rules) to this goal.
 
-First wave (agreed 4 Dec 07:5x):
-- **M139:** P1 a, the area condition, independent, Fable xhigh; KNOWN_THEOREMS + X77's result and table; angle: the
-  strategy's first step (Gauss and Ricci on whole tori); cores 0-3, 2 GB, 4 h.
-- **X80:** P1 b, the same question, independent, Astra max (`LANE_EFFORT=ultra`); KNOWN_THEOREMS only; no angle; cores
-  4-7, 2 GB, 4 h.
-- **M140:** P2, signed identities on the axis, repository, Opus xhigh; cores 8-11, 3 GB, 4 h.
-- **X81:** P4, Q6's direction-field system, repository, Astra xhigh; cores 12-15, 2 GB, 4 h.
+## Now (5 Dec 22:1x)
 
-Second wave (later, with the user): P3 (T) after a referee-style reading of X78's C7/C8; P5 pressure; X72's tokamak
-neighbourhood. Small tasks from STRATEGY.md Sec. 6: referee checks (candidate 9), candidate 6's line as a cluster
-request, S4 by hand, X72's write-up, P6's map.
-
-## Now (5 Dec 15:1x)
-
-- **X86 ENDED (session 2) and refereed** (API, 14:35, $7.38): K0 != 0 excluded at all four points, ACCEPTED; the
-  intermediate pair at p = 1, h_F != 0 closed for every K0. For the merge: use REVIEW.md's "Relation to the graph"
-  (replaces REVIEW_1's two K0 != 0 bullets and its Missing (1)); do NOT use X84 REVIEW_3's Relation 1 wording
-  "F_0 != 0 (then ... K_0 = 0 ...)". Its pitfall is in COMMON.md (the user, 15:10).
-- **X87 ENDED (session 3) and refereed** (API, 21:08, $11.18): bounded r = -1 poles excluded for real profiles,
-  ACCEPTED; the bounded pole type is closed for physical data. For the merge: REVIEW.md's proposed text (X87's facts
-  of sessions 1-3 are all still outside the graph).
-- **X88 ENDED and refereed** (API, 16:50, $9.30): all ACCEPTED. For the merge: REVIEW.md's "Relation to the graph"
-  ([29f45d4d](b) drops "Level CLAIM"; [145cd31a] top parts recomputed).
-- **X84 V6/V7 checked** (REVIEW_3.md Addendum 2, 15:46, $5.49): both ACCEPTED. For the merge: use Addendum 2's
-  corrected Relation wording (X86 REVIEW Relation 2 drops "X84 V6 and V7"; X86 REVIEW Next steps 3 overstates).
-- **X84/X86 late check done** (API, 17:18, $17.90): X84 REVIEW_3 Addendum 3 and X86 REVIEW_1 addendum; verdict 5
-  (a, b, c, e) and X86 verdicts 11, 12 ACCEPTED; ratios still in outline. For the merge: the corrected Relation texts in
-  both addenda (Addendum 2's list of what the tree rests on overstated). Not committed: regenerable .pkl files.
-- **X78 late check done** (API, 17:20, $10.97): verdicts 1 and 4 ACCEPTED. For the merge: X78 REVIEW.md's three
-  addenda together with X88 and X84/X86 (proposed [29f45d4d] text in the 2026-12-05 addendum).
-- **(T) at h_F != 0: every item ACCEPTED on the reviews' grades** (last checks 18:12, $14.28: X84 REVIEW_3 Addendum 4,
-  X75 and X73 REVIEW addenda). For the merge: one unit with X84 (REVIEW..REVIEW_3, addenda 1-4), X86 (REVIEW_1 + addendum,
-  REVIEW), X78 addenda, X88, X75 and X73 addenda; replacement texts in the addenda. Caveat in X75's addendum: the formal
-  version [29f45d4d](d) assumes D not identically 0 on the curve (unused by (T)). Not committed: regenerable .pkl files.
-- **M142, Theorem 1 chain: the composition ACCEPTED** (audit 18:39, Opus $5.95; referee Astra xhigh 19:16-19:28, 6.3M input tokens;
-  `swarm/M142/` result.md, REVIEW.md; moved there as lane M142 by the user): guarded (T) at h_F != 0 => (N), hence (N_sigma) and M24's
-  Theorem 1's conclusion without (AX), on the 5 Dec review grades. For the merge: REVIEW.md's proposed text; record
-  the restricted, guarded (T) (eight rows, D nonzero) with the implication; keep complex (R5), h_F = 0 and (AX)
-  separately scoped. sw run needs IDs of a letter plus digits (T1R failed; the referee ran no script).
-- **New goal after R16 (the user, 5 Dec 22:0x):** make the proof of (N) understandable, simpler and ready to formalize;
-  geometric routes and insight first; pressure is not the main goal now (the user will adjust the guidelines' wording).
-  R17's candidates: rounds/R17/LANES.md, Next lanes; R16's Next lanes stay untouched (pressure candidates there).
-- **R16 CLOSED (c468a64, 21:59).** The user's decisions after the record's referee: 9ff16166 stays open (candidate 7 in
-  R17/LANES.md); df5cb0e8 stays as is; C17b's survivors stay out of the graph until M141's late referee.
-  RECORD_REFEREE.md now reads only COMMON.md (the user). R17 OPEN (22:03): aim, open items and the seven candidates
-  in rounds/R17/LANES.md (lane_candidates.md folded in and removed); R16's Next lanes untouched.
-- **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
-  [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
-  a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
-- **M141 cluster: both censuses complete.** C19 (p = 19): none outside X31 and the helical family. C17b (p = 17,
-  256 slices): 944 outside (likely char-p). Late referee RUNNING (API, see M141.agent, from 21:2x, cores 12-15, 3 GB,
-  cap $40; log api_M141_late.jsonl; p-curvature test first; addendum to M141 REVIEW.md); its result goes to R17's merge
-  (the R16 merge was told not to use C17b/C19). After it: remove worktree mhd_m141b (copy its untracked files first).
-- **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
-  credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
-  from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 record's referee; 8-11 free; 12-15 M141's late referee (3 GB); 16-19 mine.
-- **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
-  REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
-  (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
-  censuses need p well above the number of coordinates); P3 rescoped to h_F != 0 (X83 REVIEW Relation 2).
-- **Watcher:** background task of this session; restart it after every exit:
+- **No lanes running. No cluster jobs running.**
+- **Proposed to the user, not yet agreed** (the user went to sleep before answering): start candidates 1 (N = 0
+  uniformly, Codex astra max) and 2 (proof map of (N), Opus on API credits) with brief writers; candidates 6 and 7 as
+  two small referee-sized tasks on API credits; 3-5 after the proof map. Briefs are shown to the user before launch.
+  Also proposed earlier: an R17 strategy agent (API credits) once the user has rewritten the guidelines.
+- **M141's late referee RUNNING** (API, Opus xhigh, session 5be06515-ffa0-40d7-bc0f-d529eb6f7337 in M141.agent, started
+  5 Dec 21:2x, cores 12-15, 3 GB, cap $40; log `swarm/.state/api_M141_late.jsonl`). Task: C17b (p = 17: 944 survivors
+  outside X31 and the helical family, `rounds/R16/cluster_out/M141_C17b/C17b2_merged_other.json`) and C19 (p = 19:
+  none outside); p-curvature test first; dated addendum to `swarm/M141/REVIEW.md`. It was started as a background task
+  of the old orchestrator session: if that session was closed, the process may have died. Check: a `"type":"result"`
+  line in the log, `pgrep -fa 5be06515`. If dead without a result: resume it with `claude -p "<continue>" --resume
+  5be06515-...` (same env as HOWTO "Agents on API credits"). Its working files (untracked): `swarm/M141/review/late/`,
+  `ctl_points.py`, `pcurv_p17*.txt`: commit them with its addendum (check paths, no home paths, sizes < 2 MB).
+  Likely cause of the 944: char-p effect (p = 17 close to the 14 coordinates); not evidence until refereed. Its result
+  goes to R17's merge; until then C17b stays out of the graph and KNOWN_THEOREMS (the user).
+- **After it:** remove cluster worktree mhd_m141b: `git status --short --ignored` there, copy untracked files to
+  `out/M141/<REQ>/worktree_scratch/`, `cluster_rm.sh --dry-run --worktree mhd_m141b`, the real run, a NOTE row in
+  `rounds/R17/JOBS.md`.
+- **Watcher:** start it at session start, and restart it after every exit, without exception (missing one exit cost
+  X87 two hours on 5 Dec):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
+  (run_in_background).
+- **Cores now:** 12-15 M141's late referee; 0-11 free; 16-19 the orchestrator's.
+
+## Decisions of the user (5 Dec, after R16's close)
+
+- 9ff16166 stays open; verify later (candidate 7). df5cb0e8 (M141 referee's own lemma, ACCEPTED) stays as is.
+- d1f7594a (Question A, flat tubes) stays open until refereed (candidate 6).
+- `rules/close/RECORD_REFEREE.md` reads only COMMON.md now (REFEREE.md forbade graph changes). COMMON.md: (AX) line
+  removed; the differentiation pitfall added. (N) was never in the rules' big open questions.
+- All Claude agents except the orchestrator run on API credits (`swarm/ORCH/HOWTO.md`, "Agents on API credits"; Opus
+  5.5, xhigh; caps: referees $40, brief writers $20, graph merge $80; write api:<uuid> into `swarm/.state/<ID>.agent`;
+  cost from the last result line of `swarm/.state/api_<ID>.jsonl`; check `apiKeySource: ANTHROPIC_API_KEY` in the
+  init line). Launch them as tracked background tasks (run_in_background), never with setsid/nohup: only tracked tasks
+  notify on exit. Codex agents outside lanes: HOWTO "Agents that are not lanes" (IDs: one capital letter plus digits,
+  `swarm/sw run` refuses others).
+- R16 close costs (API): graph merge $27.24, record $3.70 + $6.06, record's referee $22.34.
+
+## Tooling, no lane (from the R16 merge and its referee)
+
+- X81's `diagonal_exact.py` is broken at HEAD (by fdfe005); the graph cites it at a5303ca.
+- `swarm/X79/scratch/shear_universal_q.in` is untracked although cited.
+- M139's `run_checks.sh` silently skips checks when `angleD_sym_2.pkl` is missing.
+- X80's `.sing` scripts have no `quit;`.
+- X87's result.md says the exceptional jobs gave no answer; they timed out.
+- Fork B's pressure facts lack `depends_on` 5b666e97; the P2 mode at k^2 = 1 may be pinned to the wrong X17 seed
+  (906451f7 instead of 05e4f39e): for a referee.
+- M132 referee's assert in census_merge.py that all slices carry one twist flag.
 
 ## Cluster housekeeping
 
 - Exclude list for every submission: node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1, node2629,
-  node2016 (all in `rules/CLUSTER.md` and the drivers since 4 Dec).
+  node2016 (in `rules/CLUSTER.md` and the drivers).
 - Scratch has a file-count limit (about 1M files) besides the 1 TB; each pinned worktree is about 26k files: once a
   job's OUT row is written, copy untracked job files to out/<lane>/<job>/worktree_scratch and remove the worktree
   (`cluster_rm.sh --worktree`, `--dry-run` first). Kept: mhd_m85a, mhd_m85c (cached core files).
-- `cluster_out.py ... --append` writes the OUT row (without `--append` it only prints).
+- `cluster_out.py <lane>/<REQ> <jobs>` drafts the OUT row; rerun with `--meaning "..." --append` to write it.
+- Char-p pitfall for mod-p jet censuses: p well above the number of coordinates.
 
 ## Open for the user
 
-- Rule suggestions (theirs to apply): the scratch file-count limit in
-  CLUSTER.md; RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-
-## Lane candidates
-
-`rounds/R16/LANES.md`, Next lanes (kept clean). Tooling, no lane: M132 referee's assert in census_merge.py that all
-slices carry one twist flag.
+- Rule suggestions (theirs to apply): the scratch file-count limit in CLUSTER.md; RECORD.md's grade source for paused
+  lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
+- The guidelines' wording for the new goal (the user's).
 
 ## Notes
 
+- Next free IDs: M143 (Claude), X89 (Codex).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
-- Next free IDs: M142, X87. Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists:
-  move it to result_N.md first); independent: `independent_lane.sh`.
+- Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
+  result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.
 - `statements/KNOWN_THEOREMS.md`: attach to bare-question independent briefs.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint;
   no SDP solver).
