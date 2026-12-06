@@ -50,11 +50,12 @@ request, S4 by hand, X72's write-up, P6's map.
   Theorem 1's conclusion without (AX), on the 5 Dec review grades. For the merge: REVIEW.md's proposed text; record
   the restricted, guarded (T) (eight rows, D nonzero) with the implication; keep complex (R5), h_F = 0 and (AX)
   separately scoped. sw run needs IDs of a letter plus digits (T1R failed; the referee ran no script).
-- **R16 CLOSE RUNNING** (the user agreed, 19:3x): from 21:1x on API credits (Opus xhigh): graph merge (cores 0-7, cap $80,
-  log api_R16merge.jsonl) and record (cores 8-11, cap $40, log api_R16record.jsonl) side by side; session ids in
-  swarm/.state/R16close.agents; merge prompt = rules/close/GRAPH_MERGE.md filled in plus the orchestrator's notes.
-  Next: check diffs (graph scope, facts check), then RECORD_REFEREE (Opus, API), then the record's drafter applies
-  RESULTS_REVIEW.md (resume e9c35d89...), commit, push, `open_round.sh 17`, restart the watcher.
+- **R16 CLOSE RUNNING:** graph merge done (21:37, $27.24; uncommitted; facts check passes; (N), (N_sigma) proved) and
+  record done (RESULTS.md, $3.70; uncommitted). Record's referee RUNNING (API, session in R16recref.agent, cores 0-7,
+  log api_R16recref.jsonl): checks the merge, writes RESULTS_REVIEW.md and STATUS.md. Then resume the record's
+  drafter (session e9c35d89-e562-429e-8d72-58107403e7cf, --resume) to apply it; commit graph, KNOWN_THEOREMS, R16
+  files; push; open_round.sh 17; restart the watcher. For the user: d1f7594a and 9ff16166 statuses (merge left them
+  open); COMMON.md still lists (N) as open (rules: the user).
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
@@ -65,7 +66,7 @@ request, S4 by hand, X72's write-up, P6's map.
 - **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
   credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
   from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 graph merge; 8-11 record; 12-15 M141's late referee (3 GB); 16-19 mine.
+- **Cores now:** 0-7 record's referee; 8-11 free; 12-15 M141's late referee (3 GB); 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
