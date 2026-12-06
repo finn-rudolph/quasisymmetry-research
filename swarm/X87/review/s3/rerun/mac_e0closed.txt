@@ -1,0 +1,10 @@
+linear pair ['C42_h5', 'C43_h5'] ['e13', 'e04'] determinant -139968000*W^2
+linear pivot Q4_h4 b coefficient -72*i
+linear pivot C43_h4 c12 coefficient -576*i^3
+linear pivot C54_h5 c03 coefficient 4320*i^4
+Macaulay degree 10 reducer Q3_h4 matrix 131 x 106 build seconds 0.0
+selected order 103 elapsed 0.0
+exact solve seconds 0.0
+multiplier terms 184 largest coefficient bits 494
+multiplier SHA-256 cb116bd6fa93cd9752f0b17ae60ad5e9971db19acc138da2f69f146c55e2e402
+RATIONAL_MACAULAY_PRODUCT W^4*ht^6

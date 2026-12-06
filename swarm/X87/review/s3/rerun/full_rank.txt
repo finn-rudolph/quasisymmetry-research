@@ -1,0 +1,6 @@
+k^2 rank 4. Through k^0 rank 6 for A!=0, rank 5 for A=0; A=[h]x.
+At A=0 the h^2 minor in (c,d) is 5, and the rank reaches 7 at k^-2.
+At A!=0 the last column is proportional to H=(x-J)^2+h^2; its first nonzero coefficient gives rank 7.
+At A^2!=-1 this occurs at k^-2. At A=+/-J, write x=J+A h+B h^2+..., then H=2 A B h^3+...
+The rank through k^-4 is 6 precisely at A=+/-J, B=0; otherwise 7.
+FULL_POLE_UPPER_RANK_CERTIFIED

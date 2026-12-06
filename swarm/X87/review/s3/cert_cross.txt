@@ -1,0 +1,7 @@
+real10 prime 65521: [1] | UNIT (g2, 1 elements); input sha256 eaf8b6f928fd5b76; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.07 GB
+real9 prime 65521: [1] | UNIT (g2, 1 elements); input sha256 c62fc33401a1f978; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.07 GB
+real10 prime 49157: [1] | UNIT (g2, 1 elements); input sha256 5660161a4ab84deb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.07 GB
+real9 prime 49157: [1] | UNIT (g2, 1 elements); input sha256 cbccbe56af05fd74; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.07 GB
+zero prime 65521: [1] | UNIT (g2, 1 elements); input sha256 e38e4c37a6c5e485; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+zero prime 49157: [1] | UNIT (g2, 1 elements); input sha256 233e385e466e3658; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+Singular std over Q, ten forms + w N - 1: NO ANSWER: FAILED (timeout after 900 s (killed)); script sha256 45a1123b5b01ce0d; Singular 4.4.1 /usr/bin/Singular; 900.0 s; peak 0.71 GB 900 s

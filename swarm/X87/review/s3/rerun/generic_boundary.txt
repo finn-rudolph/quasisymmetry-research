@@ -1,0 +1,11 @@
+univariate degree 792 running gcd degree 792
+univariate degree 808 running gcd degree 646
+univariate degree 1078 running gcd degree 279
+fiber degree 5 saturated anchor degree 7 common gcd 1
+fiber degree 1 saturated anchor degree 7 common gcd 1
+fiber degree 4 saturated anchor degree 6 common gcd 1
+fiber degree 1 saturated anchor degree 6 common gcd 1
+fiber degree 13 saturated anchor degree 5 common gcd 1
+fiber degree 13 saturated anchor degree 3 common gcd 1
+fiber degree 2 saturated anchor degree 8 common gcd 1
+GENERIC_B_ZERO_WITH_H_NONZERO_EXCLUDED

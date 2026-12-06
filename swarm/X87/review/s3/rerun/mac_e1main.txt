@@ -1,0 +1,9 @@
+c-pivot candidate 6144*S*N^2
+linear pivot C43_h5 c03 coefficient 6144*S*N^2
+linear pivot Q4_h4 b11 coefficient -216*S^2 + 72*S*N + 288*L*N + 162*N^2
+Macaulay degree 20 reducer C54_h5 matrix 3108 x 2749 build seconds 4.1
+selected order 2517 elapsed 13.9
+exact solve seconds 190.0
+multiplier terms 8773 largest coefficient bits 19940
+multiplier SHA-256 c649548e6cc1761ed257c996fc8f0d153c2f9cc0d7257d1ec9015e99161b9326
+RATIONAL_MACAULAY_PRODUCT 1728*S^9*N^3*ht^8 - 1728*S^8*N^4*ht^8 - 6912*S^7*L*N^4*ht^8 - 3312*S^7*N^5*ht^8 + 4608*S^6*L*N^5*ht^8 + 9216*S^5*L^2*N^5*ht^8 + 2528*S^6*N^6*ht^8 + 9600*S^5*L*N^6*ht^8 - 3072*S^4*L^2*N^6*ht^8 - 4096*S^3*L^3*N^6*ht^8 + 2484*S^5*N^7*ht^8 - 3456*S^4*L*N^7*ht^8 - 6912*S^3*L^2*N^7*ht^8 - 972*S^4*N^8*ht^8 - 3888*S^3*L*N^8*ht^8 - 729*S^3*N^9*ht^8

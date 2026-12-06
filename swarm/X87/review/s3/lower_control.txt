@@ -1,0 +1,4 @@
+lower6 ['C42_h5', 'C43_h4', 'C43_h5', 'Q3_h5', 'Q4_h4', 'Q4_h5'] -> not unit: 57 elements, leading ('zg0^1*N^1', 'i^2', 'A^1*d^1*N^1', 'zg0^1*A^1*p^1', 'A^1*p^2*i^1', 'd^2*p^1*i^1'), vdim None
+lower6+C53 ['C42_h5', 'C43_h4', 'C43_h5', 'C53_h5', 'Q3_h5', 'Q4_h4', 'Q4_h5'] -> not unit: 44 elements, leading ('zg0^1*N^1', 'i^2', 'A^1*d^1*N^1', 'd^2*p^1', 'A^1*d^1*p^1', 'zg0^1*A^1*p^1'), vdim None
+lower6+C54 ['C42_h5', 'C43_h4', 'C43_h5', 'C54_h5', 'Q3_h5', 'Q4_h4', 'Q4_h5'] -> not unit: 54 elements, leading ('zg0^1*N^1', 'i^2', 'A^1*d^1*N^1', 'zg0^1*A^1*p^1', 'zg0^2*p^1', 'd^3'), vdim 57
+lower6+Q5 ['C42_h5', 'C43_h4', 'C43_h5', 'Q3_h5', 'Q4_h4', 'Q4_h5', 'Q5_h5'] -> not unit: 54 elements, leading ('zg0^1*N^1', 'i^2', 'A^1*d^1*N^1', 'zg0^1*A^1*p^1', 'zg0^2*p^1', 'd^3'), vdim 57

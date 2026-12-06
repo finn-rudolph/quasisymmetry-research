@@ -1,0 +1,7 @@
+C42_h5 356 degree 13
+C53_h5 198 degree 12
+Q3_h5 320 degree 13
+Q4_h4 36 degree 7
+Q4_h5 117 degree 11
+Q5_h5 10 degree 3
+input ('zg0', 'c', 'b', 'd', 'v', 'R', 'U', 'A') 7 30ebc7c9d857f0f5fd3d725f874b1860c0dcaff89755980cf74422555c641a59

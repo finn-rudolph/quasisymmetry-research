@@ -1,0 +1,6 @@
+Macaulay degree 14 reducer flux matrix 4277 x 3022 build seconds 1.0
+selected order 2721 elapsed 8.9
+exact solve seconds 26.9
+multiplier terms 3157 largest coefficient bits 8617
+multiplier SHA-256 31200a8357ac2f217b7489beb06580292501968e432d6f306ab6bd746c2f27fd
+RATIONAL_MACAULAY_PRODUCT N^5*ht^9

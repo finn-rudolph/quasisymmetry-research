@@ -1,0 +1,9 @@
+c-pivot candidate 6039797760*L
+linear pivot C52_h5 c03 coefficient 6039797760*L
+linear pivot Q4_h4 b11 coefficient -9216*L
+Macaulay degree 11 reducer flux matrix 186 x 194 build seconds 0.0
+selected order 175 elapsed 0.1
+exact solve seconds 0.4
+multiplier terms 308 largest coefficient bits 10304
+multiplier SHA-256 b4aefcf83c06e346e50673aa92749a79e107357dc0d1ba88dce7f82d99c49c86
+RATIONAL_MACAULAY_PRODUCT L*ht^10

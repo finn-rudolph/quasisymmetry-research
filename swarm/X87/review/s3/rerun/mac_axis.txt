@@ -1,0 +1,6 @@
+Macaulay degree 10 reducer flux matrix 455 x 392 build seconds 0.1
+selected order 359 elapsed 0.3
+exact solve seconds 0.4
+multiplier terms 629 largest coefficient bits 1962
+multiplier SHA-256 33b1771e64a01bf9da9f05c7465a5dd68c7f0252e67a320216ac6d10ab97badc
+RATIONAL_MACAULAY_PRODUCT N^4*ht^6

@@ -1,0 +1,23 @@
+chain sym0_7 depth 5 seed 1 free point {'nu': '-37/2', 'X1': '0', 'I2': '31/11', 'd': '7', 'P1': '2/7', 'b11': '0', 'c03': '0'}, zero ['b11', 'c03', 'c21', 'e13', 'e31', 'g05', 'g23', 'g41']
+lane-free profile constants set to random values: {'e04': '9/2', 'pp2': '-21'}
+pass A built 15s, symbols ['x4', 'x6', 'x8', 'l4', 'l6', 'l8', 'b20', 'b02', 'c30', 'c12', 'e40', 'e22', 'pp', 'I4']
+presentation pivots [('Q2_h1', 'b02'), ('Q2_h2', 'pp'), ('C32_h2', 'b20'), ('Q3_h2', 'c30')] left []
+lane presentation formulas reproduced: {'pp': True, 'b20': True, 'b02': True, 'c30': True}
+pass A pivots [('Q2_h3', 'l4'), ('C32_h3', 'x4'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('Q4_h3', 'e22'), ('Q2_h4', 'l6'), ('C32_h4', 'x6'), ('C43_h3', 'c12'), ('Q2_h5', 'l8'), ('C32_h5', 'x8')]
+lower quantities not solved (stay symbolic): []
+4 nu I4 = -i p - 2 d p + 6 d i + p - d nu^2 X: True
+pass B built 17s, symbols ['g50', 'g32', 'g14', 'j4', 'I6']
+pass B: lane's lower pivot rows and all rows at h^0..h^2 (level 6: h^0..h^3) vanish: True
+pass B pivots [('Q5_h4', 'g32'), ('C53_h4', 'g14'), ('C54_h4', 'j4'), ('C52_h4', 'g50'), ('C52_h5', 'I6')]
+  C42_h4  symbols [], 1 coefficient(s); lane -6782006188281758002843/107917 | M23 (-6782006188281758002843/10791782712480, 0) | MATCH phase 1
+  C43_h4  symbols [], 1 coefficient(s); lane 5229609490495681/3615741360 | M23 (0, 5229609490495681/3615741360) | MATCH phase J
+  Q3_h4   symbols [], 1 coefficient(s); lane 178925017/344729 | M23 (178925017/344729, 0) | MATCH phase 1
+  Q4_h4   symbols [], 1 coefficient(s); lane -4092952737949446153305/116667 | M23 (-4092952737949446153305/116667921216, 0) | MATCH phase 1
+  C42_h5  symbols [], 1 coefficient(s); lane 943104399765132128898942256680 | M23 (94310439976513212889894225668001/297619237015241433600, 0) | MATCH phase 1
+  C43_h5  symbols [], 1 coefficient(s); lane 232578672238786940324067955696 | M23 (0, 23257867223878694032406795569603/446428855522862150400) | MATCH phase J
+  C53_h5  symbols [], 1 coefficient(s); lane -29275574116203575365721385321 | M23 (0, -29275574116203575365721385321539/130439402636336640) | MATCH phase J
+  C54_h5  symbols [], 1 coefficient(s); lane 143195830256052435832208894918 | M23 (14319583025605243583220889491817999/57915094770533468160, 0 | MATCH phase 1
+  Q3_h5   symbols [], 1 coefficient(s); lane 151687528235680832175250079097 | M23 (151687528235680832175250079097/26218837546580792960, 0) | MATCH phase 1
+  Q4_h5   symbols [], 1 coefficient(s); lane -94376920455284714632337683991 | M23 (-94376920455284714632337683991681/16087526325148185600, 0) | MATCH phase 1
+  Q5_h5   symbols [], 1 coefficient(s); lane -16949895296499137925074455876 | M23 (-16949895296499137925074455876940101/782636415818019840, 0) | MATCH phase 1
+CHAIN_MATCH 17s

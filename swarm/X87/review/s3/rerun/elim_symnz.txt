@@ -1,0 +1,18 @@
+reduced 0 [] constraints []
+after 0 pivots [] remainder []
+sha c44412481949df80d8398856d2184032247a8d412b3cdacf10abb2e6648ef3a8 symnonzero_0.json 643
+reduced 1 [] constraints []
+after 1 pivots [] remainder []
+sha c44412481949df80d8398856d2184032247a8d412b3cdacf10abb2e6648ef3a8 symnonzero_1.json 643
+reduced 2 [] constraints []
+after 2 pivots [] remainder []
+sha c44412481949df80d8398856d2184032247a8d412b3cdacf10abb2e6648ef3a8 symnonzero_2.json 643
+reduced 3 [('Ric_h2', 'X2'), ('Q2_h3', 'P2'), ('C32_h3', 'T1'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('Q4_h3', 'e22')] constraints [('C43_h3', 23), ('C52_h3', 22), ('C53_h3', 22), ('C54_h3', 22), ('Q5_h3', 22)]
+after 3 pivots [('Ric_h2', 'X2'), ('Q2_h3', 'P2'), ('C32_h3', 'T1'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('Q4_h3', 'e22')] remainder [('C43_h3', 22), ('C52_h3', 22), ('C53_h3', 22), ('C54_h3', 22), ('Q5_h3', 22)]
+sha c05bf30a687c9ec6facd2f25a35e51034a3ce9054a70cc63c9ab58c51d1e7485 symnonzero_3.json 4532
+reduced 4 [('Ric_h2', 'X2'), ('Q2_h3', 'P2'), ('C32_h3', 'T1'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('Q4_h3', 'e22'), ('Ric_h3', 'X3'), ('Q2_h4', 'P3'), ('C32_h4', 'T2')] constraints [('Q3_h4', 19), ('C42_h4', 49), ('C43_h4', 47), ('Q4_h4', 49), ('C52_h4', 75), ('C53_h4', 85), ('C54_h4', 85), ('Q5_h4', 73)]
+after 4 pivots [('Ric_h2', 'X2'), ('Q2_h3', 'P2'), ('C32_h3', 'T1'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('Q4_h3', 'e22'), ('Ric_h3', 'X3'), ('Q2_h4', 'P3'), ('C32_h4', 'T2'), ('Q3_h4', 'c12'), ('C43_h3', 'e04'), ('C42_h4', 'pp2'), ('C53_h4', 'g32'), ('C54_h4', 'g14'), ('Q5_h4', 'j4'), ('C52_h4', 'g50')] remainder [('C43_h4', 35), ('Q4_h4', 57)]
+sha 300ae2f9568050b770506a5e4acf2595de0e535bf01d0e055ca08b95df9c2723 symnonzero_4.json 24356
+reduced 5 [('Ric_h2', 'X2'), ('Q2_h3', 'P2'), ('C32_h3', 'T1'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('Q4_h3', 'e22'), ('Ric_h3', 'X3'), ('Q2_h4', 'P3'), ('C32_h4', 'T2'), ('Q3_h4', 'c12'), ('C43_h3', 'e04'), ('C42_h4', 'pp2'), ('C53_h4', 'g32'), ('C54_h4', 'g14'), ('Q5_h4', 'j4'), ('C52_h4', 'g50'), ('Ric_h4', 'X4'), ('Q2_h5', 'P4'), ('C32_h5', 'T3')] constraints [('Q3_h5', 259), ('C42_h5', 259), ('C43_h5', 262), ('Q4_h5', 263), ('C52_h5', 307), ('C53_h5', 274), ('C54_h5', 308), ('Q5_h5', 308)]
+after 5 pivots [('Ric_h2', 'X2'), ('Q2_h3', 'P2'), ('C32_h3', 'T1'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('Q4_h3', 'e22'), ('Ric_h3', 'X3'), ('Q2_h4', 'P3'), ('C32_h4', 'T2'), ('Q3_h4', 'c12'), ('C43_h3', 'e04'), ('C42_h4', 'pp2'), ('C53_h4', 'g32'), ('C54_h4', 'g14'), ('Q5_h4', 'j4'), ('C52_h4', 'g50'), ('Ric_h4', 'X4'), ('Q2_h5', 'P4'), ('C32_h5', 'T3'), ('C52_h5', 'I6')] remainder [('C43_h4', 35), ('Q4_h4', 57), ('Q3_h5', 259), ('C42_h5', 259), ('C43_h5', 262), ('Q4_h5', 263), ('C53_h5', 274), ('C54_h5', 306), ('Q5_h5', 307)]
+sha a4907b7b403462b74816d5fc6e08f10c55ebfa0e2bdf903caef9acb82c504cb7 symnonzero_5.json 119176

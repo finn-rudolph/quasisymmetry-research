@@ -1,0 +1,18 @@
+chain fullg7 depth 5 seed 2 free point {'nu': '-3', 'X1': '11/2', 'I2': '17/10', 'd': '-39', 'P1': '-28/11', 'b11': '33/5', 'c03': '-1/3'}, zero ['c21', 'g23']
+lane-free profile constants set to random values: {'g05': '3'}
+pass A built 19s, symbols ['x4', 'x6', 'x8', 'l4', 'l6', 'l8', 'b20', 'b02', 'c30', 'c12', 'e40', 'e31', 'e22', 'e13', 'e04', 'pp', 'I4', 'pp2']
+presentation pivots [('Q2_h1', 'b02'), ('Q2_h2', 'b20'), ('C32_h2', 'c30'), ('Q3_h2', 'pp')] left []
+lane presentation formulas reproduced: {'pp': True, 'b20': True, 'b02': True, 'c30': True}
+pass A pivots [('Q2_h3', 'l4'), ('C32_h3', 'x4'), ('Q3_h3', 'I4'), ('C42_h3', 'e40'), ('C43_h3', 'e31'), ('Q4_h3', 'e22'), ('Q2_h4', 'l6'), ('C32_h4', 'x6'), ('Q3_h4', 'c12'), ('C43_h4', 'e13'), ('C42_h4', 'pp2'), ('Q2_h5', 'l8'), ('C32_h5', 'x8'), ('C43_h5', 'e04')]
+lower quantities not solved (stay symbolic): []
+4 nu I4 = -i p - 2 d p + 6 d i + p - d nu^2 X: True
+pass B built 20s, symbols ['g50', 'g41', 'g32', 'g14', 'j4', 'I6']
+pass B: lane's lower pivot rows and all rows at h^0..h^2 (level 6: h^0..h^3) vanish: True
+pass B pivots [('Q5_h4', 'g41'), ('C53_h4', 'g32'), ('C54_h4', 'j4'), ('C52_h4', 'g50'), ('C54_h5', 'g14'), ('C52_h5', 'I6')]
+  Q4_h4   symbols [], 1 coefficient(s); lane 80573262037855089/457531250 | M23 (80573262037855089/457531250, 0) | MATCH phase 1
+  C42_h5  symbols [], 1 coefficient(s); lane 670818411231299982936539/88578 | M23 (670818411231299982936539/8857805000000, 0) | MATCH phase 1
+  C53_h5  symbols [], 1 coefficient(s); lane 5937351417297150523042759/3188 | M23 (0, 5937351417297150523042759/31888098000000) | MATCH phase J
+  Q3_h5   symbols [], 1 coefficient(s); lane 1938721926125749618563977/1195 | M23 (1938721926125749618563977/119580367500000, 0) | MATCH phase 1
+  Q4_h5   symbols [], 1 coefficient(s); lane -1966231577354358965472297/885 | M23 (-1966231577354358965472297/8857805000000, 0) | MATCH phase 1
+  Q5_h5   symbols [], 1 coefficient(s); lane -5879676284100888323425991/132 | M23 (-5879676284100888323425991/1328670750000, 0) | MATCH phase 1
+CHAIN_MATCH 20s
