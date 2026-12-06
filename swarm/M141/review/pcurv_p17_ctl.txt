@@ -1,0 +1,6 @@
+swarm/M141/review/late/x31_p17_sample.json
+    400 points: xi jets zero to order 55: True; rank X: 1; rank [X, X^p]: 1; rank [X, X^p, X^2p-ish]: 1
+swarm/M141/review/late/hel_p17_sample.json
+    400 points: xi jets zero to order 55: True; rank X: 1; rank [X, X^p]: 1; rank [X, X^p, X^2p-ish]: 1
+random points
+    300 points: xi jets zero to order 55: False; rank X: 1; rank [X, X^p]: 2; rank [X, X^p, X^2p-ish]: 2

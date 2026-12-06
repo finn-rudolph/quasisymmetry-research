@@ -1,0 +1,40 @@
+== swarm/M141/review/c13b_other_kvar_Tconst.json  p = 13: 312 points; on 4 nu^2 k0^2 = -1: 312
+   off: nu^2 k0^2 values []
+   k0 values (on): [(1, 26), (2, 26), (3, 26), (4, 26), (5, 26), (6, 26), (7, 26), (8, 26), (9, 26), (10, 26), (11, 26), (12, 26)]
+   k0^4 of k0 values (on): [1, 3, 9]  -1 = 12
+   (P1, P3, P5) (on): [((10, 5, 10), 104), ((3, 5, 3), 104), ((6, 7, 11), 52), ((7, 7, 2), 52)]
+   2 nu k0 values (on): Counter({8: 156, 5: 156})
+   I2 per (k0, nu) (on): Counter({13: 24})
+   points per (k0, nu) (on): Counter({13: 24})
+== swarm/M141/review/late/c17b_other_kvar_Tconst.json  p = 17: 408 points; on 4 nu^2 k0^2 = -1: 408
+   off: nu^2 k0^2 values []
+   k0 values (on): [(1, 34), (3, 34), (4, 34), (5, 34), (6, 34), (7, 34), (10, 34), (11, 34), (12, 34), (13, 34), (14, 34), (16, 34)]
+   k0^4 of k0 values (on): [1, 4, 13]  -1 = 16
+   (P1, P3, P5) (on): [((7, 13, 14), 136), ((10, 13, 3), 136), ((9, 9, 2), 68), ((8, 9, 15), 68)]
+   2 nu k0 values (on): Counter({4: 204, 13: 204})
+   I2 per (k0, nu) (on): Counter({17: 24})
+   points per (k0, nu) (on): Counter({17: 24})
+== swarm/M141/review/c13b_other_kvar_Tvar.json  p = 13: 392 points; on 4 nu^2 k0^2 = -1: 296
+   off: nu^2 k0^2 values [(12, 40), (9, 24), (10, 16), (4, 8), (1, 8)]
+   k0 values (on): [(1, 22), (2, 22), (3, 22), (4, 30), (5, 22), (6, 30), (7, 30), (8, 22), (9, 30), (10, 22), (11, 22), (12, 22)]
+   k0^4 of k0 values (on): [1, 3, 9]  -1 = 12
+   (P1, P3, P5) (on): [((6, 9, 4), 16), ((12, 0, 8), 16), ((7, 9, 9), 16), ((1, 0, 5), 16), ((8, 10, 2), 12), ((5, 10, 11), 12)]
+   2 nu k0 values (on): Counter({5: 148, 8: 148})
+   I2 per (k0, nu) (on): Counter({8: 8, 11: 8, 7: 8})
+   points per (k0, nu) (on): Counter({11: 16, 15: 8})
+== swarm/M141/review/late/c17b_other_kvar_Tvar.json  p = 17: 536 points; on 4 nu^2 k0^2 = -1: 536
+   off: nu^2 k0^2 values []
+   k0 values (on): [(1, 32), (2, 42), (3, 20), (4, 32), (5, 20), (6, 40), (7, 40), (8, 42), (9, 42), (10, 40), (11, 40), (12, 20), (13, 32), (14, 20), (15, 42), (16, 32)]
+   k0^4 of k0 values (on): [1, 4, 13, 16]  -1 = 16
+   (P1, P3, P5) (on): [((0, 11, 0), 24), ((0, 6, 7), 16), ((0, 6, 10), 16), ((4, 7, 11), 16), ((13, 7, 6), 16), ((16, 4, 13), 12)]
+   2 nu k0 values (on): Counter({13: 268, 4: 268})
+   I2 per (k0, nu) (on): Counter({11: 8, 12: 8, 9: 8, 10: 8})
+   points per (k0, nu) (on): Counter({20: 8, 10: 8, 16: 8, 21: 8})
+== rounds/R16/cluster_out/M141_C11b/merged_other.json  p = 11: 1008 points; on 4 nu^2 k0^2 = -1: 0
+   off: nu^2 k0^2 values [(4, 240), (5, 212), (9, 204), (1, 188), (3, 164)]
+   k0 values (on): []
+   k0^4 of k0 values (on): []  -1 = 10
+   (P1, P3, P5) (on): []
+   2 nu k0 values (on): Counter()
+   I2 per (k0, nu) (on): Counter()
+   points per (k0, nu) (on): Counter()

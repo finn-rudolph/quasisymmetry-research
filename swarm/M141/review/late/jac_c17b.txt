@@ -1,0 +1,5 @@
+  32 points: Jacobian rank 9 (tangent dim 3); ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
+  16 points: Jacobian rank 10 (tangent dim 2); ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10)
+ 360 points: Jacobian rank 10 (tangent dim 2); ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10)
+  40 points: Jacobian rank 10 (tangent dim 2); ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10)
+ 496 points: Jacobian rank 10 (tangent dim 2); ranks after N_0, N_2, ...: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10)

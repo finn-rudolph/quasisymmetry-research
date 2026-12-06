@@ -1,0 +1,6 @@
+c17b_other_kvar_Tvar.json (p = 17): 536 of 536 points on the quartic with this P1
+c17b_other_kvar_Tconst.json (p = 17): 408 of 408 points on the quartic with this P1
+c13b_Tvar_quartic_lifted.json (p = 13): 248 of 248 points on the quartic with this P1
+c13b_Tvar_quartic.json (p = 13): 272 of 296 points on the quartic with this P1
+../c13b_other_kvar_Tconst.json (p = 13): 312 of 312 points on the quartic with this P1
+c13b_Tvar_offquartic.json (p = 13): 0 of 96 points on the quartic with this P1

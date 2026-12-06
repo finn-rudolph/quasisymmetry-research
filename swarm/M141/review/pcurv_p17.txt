@@ -1,0 +1,2 @@
+rounds/R16/cluster_out/M141_C17b/C17b2_merged_other.json
+    944 points: xi jets zero to order 55: True; rank X: 1; rank [X, X^p]: 1; rank [X, X^p, X^2p-ish]: 1

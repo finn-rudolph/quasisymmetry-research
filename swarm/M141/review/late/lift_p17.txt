@@ -1,0 +1,36 @@
+== late/x31_p17_sample
+      1 , np.int64(7), np.int64(6), np.int64(5), np.int64(9), np.int64(12), np.int64(2), np.int64(4), np.int64(15), np.int64(12), np.int64(1), np.int64(11)): lifted to p^3
+      1 , np.int64(11), np.int64(16), np.int64(16), np.int64(7), np.int64(11), np.int64(6), np.int64(12), np.int64(1), np.int64(2), np.int64(9), np.int64(9)): lifted to p^3
+      1 , np.int64(13), np.int64(1), np.int64(3), np.int64(10), np.int64(9), np.int64(16), np.int64(16), np.int64(10), np.int64(5), np.int64(8), np.int64(3)): lifted to p^3
+      1 , np.int64(13), np.int64(12), np.int64(8), np.int64(13), np.int64(15), np.int64(9), np.int64(9), np.int64(14), np.int64(5), np.int64(12), np.int64(16)): FAILS at step 2 (residual not in the row space mod p; rank 8)
+      1 , np.int64(9), np.int64(1), np.int64(16), np.int64(1), np.int64(2), np.int64(8), np.int64(5), np.int64(8), np.int64(8), np.int64(4), np.int64(8)): lifted to p^3
+      1 , np.int64(12), np.int64(15), np.int64(4), np.int64(1), np.int64(4), np.int64(10), np.int64(10), np.int64(12), np.int64(9), np.int64(15), np.int64(4)): lifted to p^3
+      1 , np.int64(3), np.int64(8), np.int64(10), np.int64(13), np.int64(14), np.int64(2), np.int64(2), np.int64(7), np.int64(7), np.int64(6), np.int64(12)): lifted to p^3
+      1 , np.int64(2), np.int64(13), np.int64(2), np.int64(13), np.int64(13), np.int64(9), np.int64(9), np.int64(16), np.int64(6), np.int64(1), np.int64(8)): lifted to p^3
+== late/hel_p17_sample
+      1 , np.int64(12), np.int64(7), np.int64(13), np.int64(16), np.int64(9), np.int64(13), np.int64(13), np.int64(6), np.int64(15), np.int64(11), np.int64(16)): lifted to p^3
+      1 , np.int64(14), np.int64(1), np.int64(15), np.int64(15), np.int64(0), np.int64(8), np.int64(11), np.int64(16), np.int64(11), np.int64(4), np.int64(10)): lifted to p^3
+      1 , np.int64(4), np.int64(4), np.int64(1), np.int64(1), np.int64(10), np.int64(6), np.int64(14), np.int64(7), np.int64(2), np.int64(3), np.int64(9)): lifted to p^3
+      1 , np.int64(16), np.int64(9), np.int64(6), np.int64(7), np.int64(3), np.int64(3), np.int64(6), np.int64(9), np.int64(8), np.int64(1), np.int64(11)): lifted to p^3
+      1 , np.int64(3), np.int64(7), np.int64(1), np.int64(12), np.int64(0), np.int64(11), np.int64(1), np.int64(2), np.int64(7), np.int64(2), np.int64(3)): lifted to p^3
+      1 , np.int64(2), np.int64(2), np.int64(9), np.int64(13), np.int64(13), np.int64(16), np.int64(8), np.int64(12), np.int64(5), np.int64(6), np.int64(16)): lifted to p^3
+      1 , np.int64(4), np.int64(16), np.int64(1), np.int64(3), np.int64(8), np.int64(1), np.int64(11), np.int64(3), np.int64(11), np.int64(3), np.int64(7)): lifted to p^3
+      1 , np.int64(1), np.int64(11), np.int64(12), np.int64(8), np.int64(3), np.int64(2), np.int64(3), np.int64(11), np.int64(10), np.int64(13), np.int64(1)): lifted to p^3
+== late/c17b_Tconst_s12
+      1 , np.int64(7), np.int64(7), np.int64(14), np.int64(2), np.int64(5), np.int64(1), np.int64(10), np.int64(13), np.int64(4), np.int64(14), np.int64(5)): lifted to p^3
+      1 , np.int64(9), np.int64(8), np.int64(8), np.int64(8), np.int64(3), np.int64(14), np.int64(13), np.int64(0), np.int64(6), np.int64(11), np.int64(0)): lifted to p^3
+      1 , np.int64(7), np.int64(14), np.int64(7), np.int64(10), np.int64(13), np.int64(8), np.int64(11), np.int64(14), np.int64(7), np.int64(4), np.int64(9)): lifted to p^3
+      1 , np.int64(8), np.int64(15), np.int64(2), np.int64(12), np.int64(2), np.int64(15), np.int64(8), np.int64(7), np.int64(14), np.int64(4), np.int64(6)): lifted to p^3
+      1 , np.int64(7), np.int64(14), np.int64(7), np.int64(9), np.int64(3), np.int64(13), np.int64(15), np.int64(9), np.int64(10), np.int64(3), np.int64(0)): lifted to p^3
+      1 , np.int64(10), np.int64(5), np.int64(6), np.int64(15), np.int64(12), np.int64(10), np.int64(8), np.int64(14), np.int64(16), np.int64(3), np.int64(5)): lifted to p^3
+      1 , np.int64(7), np.int64(3), np.int64(10), np.int64(10), np.int64(13), np.int64(3), np.int64(11), np.int64(10), np.int64(12), np.int64(1), np.int64(4)): lifted to p^3
+      1 , np.int64(7), np.int64(10), np.int64(3), np.int64(6), np.int64(3), np.int64(4), np.int64(9), np.int64(14), np.int64(9), np.int64(6), np.int64(4)): lifted to p^3
+== late/c17b_Tvar_s12
+      1 , np.int64(1), np.int64(6), np.int64(15), np.int64(10), np.int64(4), np.int64(12), np.int64(13), np.int64(5), np.int64(15), np.int64(3), np.int64(3)): lifted to p^3
+      1 , np.int64(2), np.int64(16), np.int64(6), np.int64(15), np.int64(14), np.int64(13), np.int64(0), np.int64(10), np.int64(0), np.int64(5), np.int64(15)): lifted to p^3
+      1 , np.int64(12), np.int64(5), np.int64(16), np.int64(11), np.int64(7), np.int64(5), np.int64(3), np.int64(6), np.int64(9), np.int64(16), np.int64(9)): lifted to p^3
+      1 , np.int64(10), np.int64(9), np.int64(8), np.int64(15), np.int64(2), np.int64(9), np.int64(14), np.int64(16), np.int64(15), np.int64(8), np.int64(2)): lifted to p^3
+      1 , np.int64(11), np.int64(8), np.int64(11), np.int64(13), np.int64(6), np.int64(2), np.int64(11), np.int64(12), np.int64(2), np.int64(13), np.int64(10)): lifted to p^3
+      1 , np.int64(3), np.int64(10), np.int64(4), np.int64(4), np.int64(4), np.int64(3), np.int64(1), np.int64(8), np.int64(0), np.int64(2), np.int64(0)): lifted to p^3
+      1 , np.int64(0), np.int64(16), np.int64(2), np.int64(10), np.int64(0), np.int64(6), np.int64(12), np.int64(14), np.int64(12), np.int64(3), np.int64(15)): lifted to p^3
+      1 , np.int64(6), np.int64(2), np.int64(11), np.int64(2), np.int64(5), np.int64(16), np.int64(10), np.int64(8), np.int64(6), np.int64(3), np.int64(9)): lifted to p^3

@@ -9,9 +9,12 @@ understandable, simpler and ready to formalize; geometric routes and insight fir
 
 ## Open items carried over
 
-- M141's late referee (C17b at p = 17: 944 survivors outside X31 and the helical family; C19 at p = 19: none),
-  running on API credits since 5 Dec 21:2x; addendum to `swarm/M141/REVIEW.md`; its result goes to this round's merge.
-  Until then C17b stays out of the graph. [`rounds/R16/JOBS.md`, OUT row 12-05 21:18]
+- M141's late referee DONE (5 Dec 23:28, API $11.49; addendum 2026-12-05 23:40 in `swarm/M141/REVIEW.md`): the 944
+  C17b survivors are not char-p artefacts but points of two further 2-dimensional complex families without real
+  points (on 4 nu^2 k0^2 = -1; the T-constant one in closed form; both fail level 5 at all 32 tested points);
+  CLAIM per prime. Census question [3fc450df] over C: "no" (CLAIM); nothing new for real germs. "p = 19
+  decides" is wrong as stated ([df5cb0e8] note, [3fc450df]); old verdict 5 wrong at p = 13. For this round's merge;
+  R16's RESULTS.md Sec. 1.3 and Sec. 3 item 6 are outdated on this. Proposals in the addendum's Next steps.
 - After it: remove the cluster worktree mhd_m141b (copy its untracked files first). [`swarm/ORCH/WORKING_MEM.md`]
 - R16's Next lanes stay in `rounds/R16/LANES.md` (pressure candidates among them); not carried here.
 

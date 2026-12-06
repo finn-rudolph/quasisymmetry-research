@@ -18,16 +18,13 @@ The user will adjust the wording of the general guidelines (rules) to this goal.
   uniformly, Codex astra max) and 2 (proof map of (N), Opus on API credits) with brief writers; candidates 6 and 7 as
   two small referee-sized tasks on API credits; 3-5 after the proof map. Briefs are shown to the user before launch.
   Also proposed earlier: an R17 strategy agent (API credits) once the user has rewritten the guidelines.
-- **M141's late referee RUNNING** (API, Opus xhigh, session 5be06515-ffa0-40d7-bc0f-d529eb6f7337 in M141.agent, started
-  5 Dec 21:2x, cores 12-15, 3 GB, cap $40; log `swarm/.state/api_M141_late.jsonl`). Task: C17b (p = 17: 944 survivors
-  outside X31 and the helical family, `rounds/R16/cluster_out/M141_C17b/C17b2_merged_other.json`) and C19 (p = 19:
-  none outside); p-curvature test first; dated addendum to `swarm/M141/REVIEW.md`. It was started as a background task
-  of the old orchestrator session: if that session was closed, the process may have died. Check: a `"type":"result"`
-  line in the log, `pgrep -fa 5be06515`. If dead without a result: resume it with `claude -p "<continue>" --resume
-  5be06515-...` (same env as HOWTO "Agents on API credits"). Its working files (untracked): `swarm/M141/review/late/`,
-  `ctl_points.py`, `pcurv_p17*.txt`: commit them with its addendum (check paths, no home paths, sizes < 2 MB).
-  Likely cause of the 944: char-p effect (p = 17 close to the 14 coordinates); not evidence until refereed. Its result
-  goes to R17's merge; until then C17b stays out of the graph and KNOWN_THEOREMS (the user).
+- **M141's late referee DONE** (5 Dec 23:28, $11.49; addendum in `swarm/M141/REVIEW.md`, committed with its files):
+  the 944 C17b survivors are two further 2-dim complex families (no real points; on 4 nu^2 k0^2 = -1; T-constant
+  one in closed form; lift test passes, p = 29 recurrence); level 5 fails at all 32 tested points. Census question
+  [3fc450df] over C: "no" (CLAIM). Corrections for R17's merge: [df5cb0e8]'s note and [3fc450df] ("p = 19
+  decides" wrong), old verdict 5 at p = 13. Its Next steps: a short lane for the T-constant family exactly and
+  level 5 on all of it; T-varying family at p = 29 (cluster, minutes); lift test with controls in census briefs;
+  census.sh to log the jets pickle's sha256. Not yet shown to the user in detail; off R17's main aim.
 - **After it:** remove cluster worktree mhd_m141b: `git status --short --ignored` there, copy untracked files to
   `out/M141/<REQ>/worktree_scratch/`, `cluster_rm.sh --dry-run --worktree mhd_m141b`, the real run, a NOTE row in
   `rounds/R17/JOBS.md`.
@@ -35,7 +32,7 @@ The user will adjust the wording of the general guidelines (rules) to this goal.
   X87 two hours on 5 Dec):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 12-15 M141's late referee; 0-11 free; 16-19 the orchestrator's.
+- **Cores now:** 0-15 free; 16-19 the orchestrator's.
 
 ## Decisions of the user (5 Dec, after R16's close)
 

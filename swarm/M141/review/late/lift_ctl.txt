@@ -1,0 +1,8 @@
+== p 13 late/c13b_Tvar_offquartic_s8
+      8 FAILS at step 1 (residual not in the row space mod p; rank 10)
+== p 11 late/c11b_s8
+      8 FAILS at step 1 (residual not in the row space mod p; rank 9)
+== p 13 late/c13b_Tvar_quartic_s8
+      8 lifted to p^3
+== p 13 late/c13b_Tconst_s8
+      8 lifted to p^3

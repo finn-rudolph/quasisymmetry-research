@@ -1,5 +1,6 @@
-Last updated 2026-12-04 19:30 (EST) by the referee of M141 (Claude Opus 5.5). C17b (31661490) was still running; a
-late referee reads it (Next steps 1).
+Last updated 2026-12-05 23:40 (EST) by the late referee of M141 (Claude Opus 5.5): addendum on C17b and C19 at the
+end. It corrects Important 1, verdict 5 and Next steps 1-2 below. The review of 2026-12-04 19:30 is otherwise
+unchanged.
 
 # M141 review: the stellarator-symmetric pressure census at level 4, with a level-5 filter
 
@@ -304,3 +305,183 @@ regenerates the outputs, about 15 min):
    here, constant curvature with varying torsion is the next explicit class.
 5. **Write the lemma into `qslib` or a census note.** Every census brief should state d, m and the decisive prime
    p > 2(d - m) + 1.
+
+## Addendum 2026-12-05 23:40 (EST): late referee of C17b (p = 17) and C19 (p = 19)
+
+By the late referee of M141 (Claude Opus 5.5), cores 12-15, all runs through `swarm/sw run M141` (3 GB). Read: the rows
+of `rounds/R16/JOBS.md` (C17b 31661490 and its continuation 31689876; C19 31689878-83), the logs and
+`*merged_other.json` in `rounds/R16/cluster_out/M141_C17b/` and `M141_C19/`. Scripts and outputs: `review/late/` and
+`review/pcurv_p17.txt`, `review/pcurv_p17_ctl.txt`, `review/ctl_points.py`.
+
+### Important (also in the final message)
+
+1. **The 944 C17b leftovers are not characteristic-p artefacts.** They are the F_17-points of two 2-dimensional
+   families of level-4 germs on the quartic 4 nu^2 k0^2 + 1 = 0, defined over Q(i) and with no real points. C19 cannot
+   see them, because -1 is not a square mod 19. Grade: CLAIM (exact mod p at 13, 17 and, for the T-constant family, 29;
+   p-adic lifts; the T-constant family in closed form).
+   - All 944 lie on 4 nu^2 k0^2 = -1: 408 with T constant and 536 with T varying. So do 608 of the 704 C13b leftovers
+     (the "nu^2 k0^2 = 3 mod 13" of Important 3: 3 = -1/4 mod 13), and none of C11b's (-1 is not a square mod 11).
+   - The p-curvature test (the decision taken) does not separate them. X^[17] is parallel to X at all 944, but also at
+     400 of 400 sampled X31 points and 400 of 400 helical points; it fails at all 300 random points. Genuine families
+     with algebraic orbits lie on L_p (verdict 3, corollary), so parallelism is no classifier.
+   - What separates them is the lane's p-adic lift (`lane/lift.py p 40 k`), now with controls:
+     - **Fail at step 1:** all 96 C13b leftovers off the quartic (rank 10) and all 1,008 C11b leftovers (rank 9).
+       These are artefacts.
+     - **Lift:** the helical family 8 of 8 and X31 7 of 8 at p = 17 (the failure is at a point of Jacobian rank 8, at
+       step 2).
+     - **The quartic points at p = 17:** 8 + 8 sampled T-constant/T-varying points lift to 17^3. In file order, the
+       first 276 of the 944 give 268 lifts to 17^4 (136 T-varying, 132 T-constant). The 8 failures (step 2 or 3) are
+       all T-constant points of Jacobian rank 9, where the lift is inconclusive, as at X31's rank-8 point. Every rank-10
+       point lifted. I stopped the run there; the rest needs about 4 h.
+     - **The quartic points at p = 13:** 8 of 8 T-constant points lift, and 248 of the 296 T-varying ones. Of the
+       others, 32 fail at step 1 with rank 10 (artefacts that also lie on the quartic) and 16 at step 2 at rank 9.
+   - Dimension: tangent dimension 2 at all 536 T-varying and 376 T-constant points at p = 17 (3 at 32). At p = 17, L_17
+     has expected dimension 0 and the stall would come only at rank (p + 7)/2 = 12, so this is not the lemma's artefact
+     dimension, which shrinks from 2 at p = 13 to 0 at p = 17. These classes keep dimension 2.
+   - Recurrence: a restricted census at p = 29 (i = 12) finds the T-constant family again, exactly one point per
+     (nu, I2) at k0 = 2: 8 of 8. They have tangent dimension 2 (rank 10 from N_18 to N_40; at p = 29 no stall below rank
+     18 is possible), and all fail level 5.
+2. **Consequence for the census question [3fc450df]:** over C the answer is **no** (CLAIM): besides X31's and the
+   helical family there are (at least) these two non-real 2-dimensional families at level 4. For **real** germs:
+   at p = 17 and p = 19, every non-Killing F_p-point of V(40) in the chart lies on X31's family, on the helical family,
+   or on the quartic 4 nu^2 k0^2 + 1 = 0, which has no real points (CLAIM per prime, exact mod p). Nothing real is new
+   at these primes.
+3. **"p = 19 decides" is wrong as stated** (Important 1, What it answers, Next steps 2; copied into [df5cb0e8] and
+   [3fc450df]). p > 2(d - m) + 1 makes L_p expected empty; it does not make the prime see every component. A census at
+   p sees only components with F_p-points. C19's "none outside the two families" is blind to the quartic families
+   (they have no F_19-points); it is consistent with them, not evidence against them. The same holds for any family
+   defined over a number field in which 19 has no prime of degree 1.
+4. **Verdict 5 is wrong for p = 13**: the T-varying C13b leftovers are not all characteristic-13 artefacts. The 96 off
+   the quartic are (all fail the lift). At least 248 of the 296 on it are points of the T-varying quartic family (they
+   lift and satisfy its P1-law, below). Open question 1 (the T-constant class) is answered by the closed form below.
+   R16's `RESULTS.md` Sec. 3 item 6 ("unexplained specials": M141's nu^2 k0^2 = 3 mod 13) is explained.
+
+### Checks of the cluster results
+
+- **Input.** The census has no input file: each job builds `lane/scratch/jets_M4.pkl` with `lane/jets.py 4` and
+  enumerates its own grid. `jets.py`, `census.py`, `field.py`, `merge.py`, `helical_enum.py`, `x31.py` and
+  `cluster/census.sh` are unchanged from 612cbf77 to HEAD (`git diff --stat`). The cluster's pickle hash is not logged.
+  Instead, a copy of `census.py` with grid filters only (`review/late/census_r.py`) and the workstation's pickle
+  (sha256 d0c04261449df0a4c83a78953329a88d8e4dfa9e5abf9a1e0b1bc43732d4428b) reproduce at p = 17 (k0 = 1, quartic, T0 = -nu, I2 in {0, 1, 2}) exactly the 6 C17b
+  survivors of that subdomain (105 s).
+- **Code.** Every logged start ran checkout 612cbf77 (31661490 restart 2; 31689876 restart 2; the six C19 jobs,
+  restarts 0-2). Earlier starts' lines were overwritten in slurm.out, but the worktree was pinned at 612cbf7 (JOBS rows
+  of 15:57 and 19:27), and the census code is the same at HEAD.
+- **Reading.** No msolve or Singular in the census; the prime is in each log. Then:
+  - Grids: 98,867,482,624 = 16^3 17^6 at p = 17, and 6 x 45,728,596,332 = 18^3 19^6 at p = 19.
+  - Killing controls equal the closed form (#k0 with k0^4 != 1)(p - 1)p^5: 272,612,544 at p = 17, and 713,116,512 at
+    p = 19 (the sum of the six groups: 2 x 89,139,564 + 4 x 133,709,346).
+  - X31 3,088 = 3,088 and helical 3,944 = 3,944 at p = 17. At p = 19 the groups' found counts sum to the direct
+    enumerations (X31 4,952; helical 5,396), and the groups k0 <-> -k0 have identical counts.
+  - The six C19 `merged_other.json` are `{"p": 19, "survivors": []}`.
+- **Verdict: C17b and C19 are read correctly: CLAIM per prime (exact mod p).** At p = 17 the non-Killing survivors of
+  orders <= 40 are X31's (all), the helical family's (all) and the 944 quartic points. At p = 19 they are X31's and the
+  helical family's (all), and nothing else.
+
+### The two quartic families (new, referee)
+
+- **T-constant family (closed form; CLAIM).** At all 312 points (p = 13), 408 (p = 17) and 8 (p = 29), checked by
+  Taylor coefficients to order p - 2 (`late/tconst_form.py`):
+  - nu = +-i/(2 k0) and T = T0 = -nu k0^2, constant;
+  - P' = P^2 + a with a = P1 = -(1 + k0^4)/(4 k0^2) = nu^2 (1 + k0^4), so P = sqrt(a) tan(sqrt(a)(s - s0));
+  - kappa^2 = k0^2 - 4 P^2.
+
+  The free parameters are k0 and I2; the other constants are determined (one point per (k0, nu, I2) at p = 13, 17, 29).
+  At k0^4 = -1 we have a = 0, the Killing point (these k0 are the ones missing at p = 17).
+  It is an explicit-orbit family like the helical one (P is the same Riccati orbit, but kappa varies).
+- **T-varying family (CLAIM; no closed form).** At all 536 points at p = 17 and at the 248 lifting ones at p = 13:
+  4 nu^2 k0^2 = -1 and P1 = 4 T0^2 + (4 nu k0^2 - 2 nu/k0^2) T0 + nu^2 (k0^4 - 1) (`late/tvar_p1.py`).
+  - The law fails at all 96 off-quartic artefacts at p = 13. It holds at 24 of the 48 non-lifting points on the quartic.
+  - It also holds at all 408 + 312 T-constant points: at T0 = -nu k0^2 it gives that family's P1.
+  - The two families probably meet there: the 32 T-constant points of tangent dimension 3 at p = 17.
+  - Per (k0, nu) the points form a curve (T0 varying, 1-3 values of I2 each), so it is 2-dimensional.
+  - P is not Riccati and kappa^(+-2), kappa^(+-4) are not polynomials of degree <= 5 in P (`late/orbit_form.py`, 6
+    points).
+  - Not tested at p = 29 (about 3 h on one core: Next steps).
+- **Level 5: all tested points fail**: 8 T-constant at p = 29, and 12 T-constant + 12 T-varying at p = 17
+  (`lane/level5.py p 12`, level-4 control true at all; `late/level5_r29_tc.txt`, `late/level5_c17b_s12.txt`). CLAIM per
+  point. It does not show that the whole families fail.
+- **No real points**: 4 nu^2 k0^2 + 1 >= 1 for real nu, k0.
+
+### Errors and overstatements (of this review and the graph texts taken from it)
+
+- Important 1, last bullets, and Next steps 1: "An OTHER point at p = 17 is a candidate only if X^[17](y0) is NOT
+  parallel to X(y0), or if it recurs at another prime"; "Off L_17, a point is a real candidate". Correct: parallelism
+  does not classify, since genuine algebraic-orbit families lie on L_p (X31, helical, both quartic families). Classify
+  survivors on L_p by the p-adic lift, at a prime where the Jacobian reaches the codimension (here p >= 13), with
+  positive and negative controls. The lemma (verdict 3) stands as proved.
+- Important 1 ("The first prime where L_p is expected empty is p = 19"), What it answers ("needs p >= 19"), Next
+  steps 2 ("what 'decisive' means in this chart"): necessary, not sufficient (Important 3 above). A decisive census
+  needs primes from several residue classes: here at least one p = 1 mod 4 with the lift test.
+- Important 1: "at p = 17 ... isolated characteristic-17 points may survive". None did: all 944 lie on 2-dimensional
+  sets that lift.
+- Verdict 5 and open question 1: see Important 4 above. Important 3's "3 is not a square mod 17, so C17b cannot test the
+  constant 3": the constant is -1/4, which is 4 mod 17. C17b shows it.
+- `result.md` Failures and scope: "The p-adic Newton lift (`lane/lift.py`) is inconclusive at such degenerate points: it
+  fails also at X31's points". This holds at p = 7, where the Jacobian stalls below the codimension. At p >= 13 the lift
+  is the classifier (controls above).
+
+### Relation to the graph
+
+- **[3fc450df] (open question; update).** Its `missing` and evidence should say:
+  - C17b and C19 are refereed: CLAIM per prime, exact mod p (this addendum).
+  - Over C the answer is no: two non-real 2-dimensional families on 4 nu^2 k0^2 = -1 (new fact below).
+  - For real germs: at p = 17 and 19 nothing outside X31's family, the helical family and the non-real quartic
+    (CLAIM per prime).
+  - The census sees only components with F_p-points.
+  - Primes: add 17 and 19.
+- **New fact (proposed; CLAIM): "With pressure, two non-real 2-dimensional families of level-4 germs on
+  4 nu^2 kappa(s0)^2 = -1 (M141 late referee)".**
+  - Proposed text: on M23's chart of X28's pressure hierarchy (particular beta branch, eta = B0 = 1,
+    stellarator-symmetric, k0 nu T0 != 0), the non-Killing F_p-points of V(40) at p = 13 and 17 include two
+    2-dimensional sets on 4 nu^2 k0^2 + 1 = 0. These are reductions of families over Q(i): they lift p-adically and keep
+    tangent dimension 2 at p = 13 and 17; the T-constant one recurs at p = 29 with tangent dimension 2.
+  - (T) T = -nu k0^2 constant, P' = P^2 + a, a = -(1 + k0^4)/(4 k0^2), kappa^2 = k0^2 - 4 P^2, with k0 and I2 free.
+  - (V) T varying, with P'(s0) = 4 T0^2 + (4 nu k0^2 - 2 nu/k0^2) T0 + nu^2 (k0^4 - 1) at the symmetry point.
+  - They have no real points. Every tested point fails level 5 (8 at p = 29, 24 at p = 17).
+  - Grade: CLAIM (exact mod p at 13, 17, 29; internally checked by the referee, no exact derivation).
+  - Files: `swarm/M141/REVIEW.md` (this addendum), `swarm/M141/review/late/`, `rounds/R16/cluster_out/M141_C17b/`.
+- **[df5cb0e8] (lemma; its note).**
+  - "Use: survivors of a mod-p census off L_p are the candidates" should read: survivors on L_p include genuine
+    families with algebraic orbits; classify them by the p-adic lift.
+  - "Such a census can be decisive only for p > 2(d - m) + 1" stays, as a necessary condition.
+  - Add: a prime sees only components with F_p-points.
+- No contradiction with a proved fact: [1685d63f] (helical family) and the lemma stand.
+
+### Open questions
+
+1. Derive the T-constant family exactly (characteristic 0): an EngineHel-type identity in x = P, with x' = x^2 + a,
+   kappa^2 = k0^2 - 4 x^2, T = T0. Does all of it fail level 5 (as the helical family does by one top coefficient)?
+2. A closed form for the T-varying family. Is it explicit (an orbit polynomial in some variable)? Does it fail level 5
+   as a whole?
+3. Why 4 nu^2 kappa(s0)^2 = -1? On the T-constant family, kappa^2 + 4 P^2 = k0^2 = -1/(4 nu^2) along the orbit.
+   Is there a complex symmetry or degeneracy of the reduced system behind it?
+4. Do other number fields hide families? The leftovers at p = 11 (all fail the lift) and at p = 13 (the 96 off the
+   quartic fail; 16 singular ones are inconclusive) show none; p = 7 is untested. Primes split in other quadratic
+   fields (e.g. Q(sqrt 3): 3 is a non-square mod 17 and 19) are covered only by p = 11, 13.
+
+### Next steps
+
+1. **A short lane on the T-constant family** (about 2 h): the exact orbit identity and level 5 by top coefficients.
+   The family is non-real, so this settles the census question over C and tests the method, not physics.
+2. **The T-varying family at p = 29**: `review/late/census_r.py --p 29 --k0 2 --quartic --nus 3 --I2 1` (about
+   5.7e8 points, about 3 h on one core or minutes on the cluster); expected about one point per I2 if genuine.
+3. **Census practice** (for M136's level-5 plan and every census brief): classify survivors on L_p by the lift
+   (`lane/lift.py`) with a positive and a negative control. Choose primes from several residue classes (at least one
+   p = 1 mod 4 here). State the result as "every non-Killing F_p-point lies on ...", never "p decides".
+4. **Graph and record**: update [3fc450df], the note of [df5cb0e8], and R16 `RESULTS.md` Sec. 1.3 (M141 bullet) and
+   Sec. 3 item 6.
+
+Commands and times (cores 12-15, one thread):
+- `review/pcurv.py 17` on the 944: 81 s. The controls: `review/ctl_points.py 17 400 review/late`, then `pcurv.py`
+  on the X31 and helical samples and `--random 300`, about 1 min each.
+- `review/late/split_c17b.txt`: `review/split_class.py 17 ...`, 30 s.
+- `review/late/pattern.py`, `fit_p1.py`, `tvar_p1.py`: seconds.
+- `lane/jac.py 17 40` on both classes: 1 min.
+- `review/late/census_r.py --p 29 --K 40 --k0 2 --quartic --tconst --I2 1,2` (and `3,4`): 1,404 s each.
+- `lane/jac.py 29 40`: 2 s. `lane/level5.py 29 12`: 221 s. `lane/level5.py 17 12` on 24 points: about 11 min.
+- `lane/lift.py`: 24 points per 1-8 min, in chunks of 24 for memory (120 points at once was killed at 3 GB). The
+  samples are in `late/lift_p17.txt` and `late/lift_ctl.txt`; the full runs come from `late/lift_runs.sh c17b | c13off
+  | c13q | c11b`.
+- `late/tconst_form.py`, `late/orbit_form.py`: seconds. `late/census_r.py --p 17 --K 40 --k0 1 --quartic --tconst
+  --I2 0,1,2`: 105 s.
