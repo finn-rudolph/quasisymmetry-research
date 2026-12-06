@@ -58,15 +58,14 @@ request, S4 by hand, X72's write-up, P6's map.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
-- **M141 cluster (lane ENDED, refereed):** C17b (p = 17) timed out at 161 of 256 slices; continuation C17b2 31689876
-  running since 11:35. C19 (p = 19): complete (all six k0 groups clean: no survivor outside X31 and the helical
-  family; merged_other.json in `rounds/R16/cluster_out/M141_C19/`). When C17b2 ends: one late referee
-  for C17b and C19 (p-curvature test first: `swarm/M141/review/pcurv.py`; successor steps in result.md), then remove
-  worktree mhd_m141b after copying its untracked files.
+- **M141 cluster: both censuses complete.** C19 (p = 19): none outside X31 and the helical family. C17b (p = 17,
+  256 slices): 944 outside (likely char-p). Late referee RUNNING (API, see M141.agent, from 21:2x, cores 12-15, 3 GB,
+  cap $40; log api_M141_late.jsonl; p-curvature test first; addendum to M141 REVIEW.md); its result goes to R17's merge
+  (the R16 merge was told not to use C17b/C19). After it: remove worktree mhd_m141b (copy its untracked files first).
 - **All Claude agents except the orchestrator run on API credits** (the user, 5 Dec 15:10): HOWTO "Agents on API
   credits", Opus, xhigh; caps: referees $40, brief writers $20; write api:<uuid> into the lane's .agent file; usage
   from the last result line of swarm/.state/api_<ID>.jsonl.
-- **Cores now:** 0-7 graph merge; 8-11 record; 12-15 free; 16-19 mine.
+- **Cores now:** 0-7 graph merge; 8-11 record; 12-15 M141's late referee (3 GB); 16-19 mine.
 - **For the graph merge** (the reviews carry the texts): M139, M140, X80, X82, M141, X83, X84 (REVIEW, REVIEW_2,
   REVIEW_3 + addenda 1, 2), X85, X86 (REVIEW_1, REVIEW), X87 (REVIEW_1, REVIEW_2), X81; addenda of X76, X78, M132 (addendum 4), M138 (Verdict 12), M136
   (ST2/S1R3). Notes: X80 referee's W != 0 on every (N) axis needs a check; char-p saturation pitfall (mod-p jet
