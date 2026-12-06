@@ -27,3 +27,8 @@ simplifications and insight come first. Sorted by the orchestrator with the user
 6. **Question A on flat tubes [d1f7594a].** Check whether real (R5) at h_F != 0 [38754102] with Killing from the axis
    on flat tubes [79ea58dd] settles the vacuum area condition on elliptic axes (the R16 record's own composition and
    the graph merge's remark, both unrefereed). Referee-sized, reading only. [`rounds/R16/RESULTS.md`]
+7. **(N) near the circle without a tube bound [9ff16166].** Verify what (N) [2f15dd88] now gives: its field form
+   (no QS vacuum field near the circle without the tube bound) should follow; its stated equivalent, the circle
+   isolated among level-<=4 solutions without the frequency bound, does not follow from (N). Decide whether the stated
+   equivalence holds; if not, split the fact. Referee-sized, reading only. [R16 record's referee,
+   `rounds/R16/RESULTS_REVIEW.md`; M126 Theorems 12-13]

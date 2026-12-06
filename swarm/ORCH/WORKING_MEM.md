@@ -50,17 +50,15 @@ request, S4 by hand, X72's write-up, P6's map.
   Theorem 1's conclusion without (AX), on the 5 Dec review grades. For the merge: REVIEW.md's proposed text; record
   the restricted, guarded (T) (eight rows, D nonzero) with the implication; keep complex (R5), h_F = 0 and (AX)
   separately scoped. sw run needs IDs of a letter plus digits (T1R failed; the referee ran no script).
-- **R16 CLOSE RUNNING:** graph merge done (21:37, $27.24; uncommitted; facts check passes; (N), (N_sigma) proved) and
-  record done (RESULTS.md, $3.70; uncommitted). Record's referee RUNNING (API, session in R16recref.agent, cores 0-7,
-  log api_R16recref.jsonl): checks the merge, writes RESULTS_REVIEW.md and STATUS.md. Then resume the record's
-  drafter (session e9c35d89-e562-429e-8d72-58107403e7cf, --resume) to apply it; commit graph, KNOWN_THEOREMS, R16
-  files; push; open_round.sh 17; restart the watcher. For the user: d1f7594a and 9ff16166 statuses (merge left them
-  open); COMMON.md still lists (N) as open (rules: the user).
 - **New goal after R16 (the user, 5 Dec 22:0x):** make the proof of (N) understandable, simpler and ready to formalize;
   geometric routes and insight first; pressure is not the main goal now (the user will adjust the guidelines' wording).
   R17's working list: `rounds/R17/lane_candidates.md` (temporary, 6 candidates); R16's Next lanes stay untouched
   (pressure candidates there). At opening, open_round.sh carries R16's Next lanes into R17's LANES.md: ask the user
   how to reconcile with lane_candidates.md.
+- **R16 CLOSED (c468a64, 21:59).** The user's decisions after the record's referee: 9ff16166 stays open (candidate 7 in
+  R17/lane_candidates.md); df5cb0e8 stays as is; C17b's survivors stay out of the graph until M141's late referee.
+  Asked the user: drop "and rules/REFEREE.md" from rules/close/RECORD_REFEREE.md line 4 (REFEREE.md forbids graph
+  changes). R17 NOT YET OPENED: waiting for the user on Next lanes (R16's 10 vs lane_candidates.md) and the aim line.
 - **X81 ENDED and refereed** (13:0x; one review for sessions 1-4). For the merge: graph texts in REVIEW (close
   [5362666b]; drop the straight-isotropic exception from [0f918f54], [8e514852](b)); cite diagonal_exact.py at
   a5303ca (broken at HEAD by fdfe005; tooling fix, no lane); never resubmit the all-Hessian strict shear input.
