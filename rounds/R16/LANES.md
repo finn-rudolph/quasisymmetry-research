@@ -31,6 +31,9 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
 - Upgrade X80's CLAIM results for (N) (curvature with P(kappa, kappa') = 0; constant or algebraic torsion) by a second engine from the exported E, J, K (about 3 h); and X80's exact-fibre method to make X78's dominance sampling for (T) deterministic [`swarm/X80/REVIEW.md`, candidates 2-3]
+- Question A, the vacuum area condition on flat tubes [d1f7594a]: check whether real (R5) at h_F != 0 [38754102] with
+  Killing from the axis on flat tubes [79ea58dd] settles it on elliptic axes (the R16 record's own composition and the
+  graph merge's remark, both unrefereed); referee-sized, reading only [`rounds/R16/RESULTS.md`; R16 graph merge report]
 - Single-point test with pressure: port X80's test to M23's engine_p, first at a symmetric crossing; it gives axial (AX_p) targets (sigma'(0), kappa''(0), sigma'''(0)); about a workstation day; with a short reading task: do analytic full-profile tubes lie on X28 Theorem B's branch, so that M141's census bears on [5c4e1065] [`swarm/X82/REVIEW.md`, Next lanes 1-2]
 - N = 0 uniformly: the generic affine velocity fibre is empty at every profile; with X78 verdict 1 it excludes every
   threefold, a second proof of (T)'s threefold half at h_F != 0 and the first at h_F = 0 (only surfaces left there);
