@@ -1,0 +1,5 @@
+sw: unknown agent id 'T1R' (no swarm/T1R/BRIEF.md; for run, also no swarm/.state/T1R.cores)
+
+real	0m0.012s
+user	0m0.005s
+sys	0m0.006s

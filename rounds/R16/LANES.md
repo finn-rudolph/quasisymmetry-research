@@ -27,7 +27,8 @@ Status: opened 3 Dec 21:22 after round 15's close. Agreed with the user (4 Dec):
   and what is missing; Opus on API credits, 5 Dec 18:22-18:39, cores 12-15, 2 GB (76 turns, 17 min, $5.95);
   `rounds/R16/theorem_1_audit/AUDIT.md`: yes on the reviews' grades, and for (N) itself; missing a referee of the
   composition (M1) and the graph merge (M2). Referee of the audit (M1): Astra xhigh (the user), codex exec, 5 Dec 19:16,
-  cores 12-15, 2 GB, 2 h; `REFEREE_PROMPT.md`, writes `REVIEW.md` there.
+  cores 12-15, 2 GB, 2 h; `REFEREE_PROMPT.md`; ended 19:28 (12 min; 6.3M input tokens, 0.02M output): M1 ACCEPTED
+  (`REVIEW.md`, with proposed graph text and the guarded statement of (T)).
 - The R16 strategy agent (not a lane; Fable xhigh, cores 8-11) is writing `rounds/R16/STRATEGY.md`.
 
 ## Next lanes
