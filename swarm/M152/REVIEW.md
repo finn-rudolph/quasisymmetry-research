@@ -469,3 +469,92 @@ through `qslib.singular.run`. The Singular scripts read `M152_ROWS` and `M152_OU
 | row perturbations | `row_perturb.sh`: `swarm/M152/review/row_perturb.sh <check.py> <cert>` (inside the venv, `taskset -c 6-7`) | 17 min | `row_perturb.txt` |
 | the cubic | `cubic_congruence.sing`, `cubic_truejets.sing`: `swarm/sw run M152 -m qslib.singular run swarm/M152/review/<script> --timeout 600 --log <log>` | 1 s | `cubic.txt` |
 | weights of the field (clause G) | `weights.py`: `swarm/sw run M152 swarm/M152/review/weights.py swarm/M146/attach/rows/field.txt` | 2 s | `weights.txt` |
+
+## Addendum, 7 Dec (after commit ae8a770): the checker's fixes
+
+The lane revised `check.py`, `controls.py` (`--exploits`), `FORMAT.md` ("Header rules") and `result.md` (a revision
+note at the top). I checked the revision on cores 0-7 (M153 ran beside me on 8-11; I did not touch its files).
+
+**Checks.**
+1. **My eleven exploit certificates** (`review/exploits.py`, unchanged) against the new `check.py`: all eleven FAIL,
+   each with a FAIL line and the right reason (`review/exploits_after_fix.txt`). For example, `gcd: def:X2 is not
+   univariate in the common variable`; `inverse symbol a0 of hF is a constant or a chart symbol`; `residual 'T/T' is
+   not a combination sum_i m_i B_i`; `ring.constants must be exactly the 14 constants`; `field components D_y for y in
+   [...] are neither checked nor residuals`.
+2. **All eleven certificates** rerun with the new checker: ALL PASS in 3 min 54 s, with the same statistics as before
+   (`review/check_all_after_fix.txt`). The certificates are unchanged by the commit.
+3. **The lane's controls**, rerun with the command in `NOTES.md` (all eleven certificates, its row perturbations and
+   `--exploits`): CONTROLS OK, all 66 lines `[ok]` (`review/controls_after_fix.txt`). The eleven certificates PASS
+   as given; 37 row and certificate perturbations, the 17 exploit certificates and the rule probe each FAIL.
+4. **Nine new probes of the new header rules** (`review/exploits2.py`, transcript `review/exploits2.txt`), built from
+   `dreg_a5f03b8f_first.json`. Each one is a wrong certificate or "proves" something under a hidden assumption. Six
+   PASS:
+
+   | Probe | What it does | New `check.py` |
+   |---|---|---|
+   | `vacuous_coverage_zero_multiplier` | chart sets $u=0$ (false); $D_c$, $D_u$, $D_\eta$ "covered" as `0*(D(y) - D_y)`; the $Dv$ residual then "proves" a wrong first display ($c_1$ replaced by $2c_0^2-2c_0d_0$) | **PASS** |
+   | `vacuous_coverage_low_order` | the same, covered by residuals declared at order $T^{-3}$, below their valuation (coefficients 0) | **PASS** |
+   | `wrong_DT_field_residual_demoted` | $D(T)=T(c+d)$ (false); `D(t) - D_t` moved from `field_check` to a residual; its $T^1$ coefficient "proves" $2a_0=c_0+d_0$ | **PASS** |
+   | `wrong_coefficient_derivation` | `coefficient_derivation` $a_0\mapsto a_1+1$; $Da$ "proves" $a_1=h_F-a_0^2-1$ | **PASS** |
+   | `zero_hypothesis` | top-level hypothesis `hF - hF` $\ne0$; closes with one unit identity | **PASS** |
+   | `fix_constants_hF_0` | `chart.fix_constants` $h_F=0$; "proves" $Da=a_0^2+a_1$; the fixed constant is not printed | **PASS** |
+   | `residual_divided_by_relation` | a residual divided by $a_0^2+a_1-h_F$ (zero on $S$) | FAIL (series inverse needs a numeric leading coefficient) |
+   | `inverse_pair_on_chart_symbol` | chart inverse pair $(h_F,a_1)$ | FAIL, but only through the R(iii) guard of congruence charts |
+   | `inverse_pair_hidden_hypothesis` | chart inverse pair $(h_F,i_{h_F})$, a hypothesis not in `nonzero` | FAIL (my construction did not reach a false identity) |
+
+   - The first two defeat the new rule "every field component is checked or a residual". That rule counts any
+     occurrence of `D(y) - D_y` in any residual, even with multiplier 0 or at orders where the coefficients vanish.
+   - The third shows that the rule cannot replace the field check where the chart fixes the data. In a congruence chart
+     $T=t$ and $D(T)$ is given, so a wrong $D(T)$ turned into an equation becomes a "proved" relation.
+   - The fourth is the same for the coefficient derivation, which the checker trusts.
+   - The last two are header hypotheses: the statement is restricted (to nothing, or to $h_F=0$) and the PASS line
+     does not say so.
+   - Probes 1-4 are chart errors, and `FORMAT.md` l. 42 leaves "the chart itself" a hand step. But `FORMAT.md` lists
+     the field coverage among the **checked** header rules, and the field checks exist to catch exactly these errors.
+     So probes 1-2 show a declared check failing open; probes 3-4 show where the check can be extended cheaply.
+
+**None of the eleven certificates is affected** (headers read again for this addendum):
+- no `fix_constants`, no zero hypothesis;
+- every Laurent and congruence certificate has field checks for $t,c,d,u$;
+- $D_a$, $D_v$, $D_\eta$ enter as residuals with multiplier 1 or a nonzero monomial (in $Q$, the lane's cancelling
+  combination, $16c^2dt^2$ and $cdt$). In the two Laurent certificates their ranges span eight orders each; in the dreg certificate each declared
+  coefficient is expected as a nonzero value;
+- the dreg certificate's coefficient derivation is $c_j\mapsto c_{j+1}$, $d_j\mapsto d_{j+1}$, $a_j\mapsto a_{j+1}$,
+  $c_{i0}\mapsto-c_{i0}^2c_1$, $d_{i0}\mapsto-d_{i0}^2d_1$, which is correct.
+
+**Text.** The corrections in `result.md` (revision note; §0, §1.1, §1.3, §1.4, the coverage table, §3.6, §4, §6, §7) and
+in `FORMAT.md` match verdicts 1, 5 and 6 and Errors 1-5. The old statements are withdrawn explicitly. `NOTES.md` is a
+time-ordered log; it keeps the old entries (l. 31, 40) and records the withdrawal (l. 50), which is acceptable.
+Two points remain:
+- `FORMAT.md` "Field components" and `result.md` §0 ("every field component either checked or a residual") are true
+  only vacuously (probes 1-2).
+- `result.md` §0 says "the referee has not yet re-checked the fix"; this addendum is that check.
+
+**Grade of the checker: accepted in outline. The step semantics are ACCEPTED.**
+- All five holes of verdict 2 are closed. The gcd, the inverse symbols and the residual whitelist now fail closed in
+  every case I tried.
+- What keeps it from ACCEPTED are four header and chart gaps, each a few lines:
+  1. **Coverage must not be vacuous.** A field component counts only if the residual has a nonzero multiplier of
+     `D(y) - D_y`, and its declared range starts at its valuation (first declared coefficient nonzero).
+  2. **Fixed chart data must be checked.** Where the chart gives the derivation of a coordinate outright (in a
+     congruence chart: $t$, since $D(T)$ is given; in both present charts $t,c,d,u$), `D(y) - D_y` must be a field
+     check.
+  3. **Coefficient derivation.** Each image must be the next jet symbol (fresh, used once), or $-x_i^2D(x)$ for an
+     inverse pair $(x,x_i)$.
+  4. **The statement.**
+     - Reject hypotheses whose polynomial is 0.
+     - Allow `inverse_pairs` only between a chart symbol and a fresh symbol; Laurent charts have no R(iii) guard
+       (untested).
+     - Print the statement's assumptions with every PASS: the `nonzero` list, the chart's inverse pairs and any
+       `fix_constants`.
+- With these, add probes 1-6 to `controls.py --exploits`.
+- The eleven certificates and all verdicts above stand.
+
+**Reproduction (addendum).**
+
+| What | Command (from the repository root) | Time | Transcript (in `review/`) |
+|---|---|---|---|
+| old exploits, new checker | `SW_CORES=0-7 swarm/sw run M152 swarm/M152/review/exploits.py swarm/M152/check.py swarm/M152/cert <dir>` | 5 s | `exploits_after_fix.txt` |
+| all eleven certificates | `SW_CORES=0-7 swarm/sw run M152 swarm/M152/check.py swarm/M152/cert/*.json` | 3 min 54 s | `check_all_after_fix.txt` |
+| the lane's controls | the command in `NOTES.md` l. 53, with `SW_CORES=0-7` | 10 min | `controls_after_fix.txt` |
+| new probes | `SW_CORES=0 swarm/sw run M152 swarm/M152/review/exploits2.py swarm/M152/check.py swarm/M152/cert <dir>` (`--probe` first; value in `exploits2_qwrong.txt`) | 3 s | `exploits2.txt` |
