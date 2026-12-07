@@ -18,15 +18,6 @@
 - Lanes live in `swarm/<ID>/`. File map: `INDEX.md`.
 - One home per fact: point to sources instead of restating them.
 
-## Current big open questions
-
-The main open questions on the way to the goal, each a finite-stage statement:
-
-- (AX0) [67940337]: vacuum, a crossing where W has a simple zero on the line
-- (AX_p) [5120c321]: with pressure, on the elliptic region with p0 != 0
-
-The open parts of each are tracked in the graph.
-
 ## Git
 
 - Never commit cluster user names, cluster home paths or e-mail addresses. Strip them from logs first.
