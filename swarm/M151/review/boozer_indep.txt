@@ -1,0 +1,15 @@
+(1) (H - h)_1 == 2 r (L^2 B1 - hF B1): True
+    QS1 B1 = etabar cos chi: W_0 = -4*etabar**2*lam ; (H-h)_1 = -etabar*(hF + lam**2)*(z**2 + 1)/z
+(2) constant B2 with the dictionary solves level 3: True
+    cubic part absent from level 3: True
+    Fourier content: (W-w)_1 harmonics [-1, 1]  (H-h)_2 harmonics [-2, 0, 2]
+(3) m = 1 relabeling: r^2 change of |B| (B20, B2c, B2s) = (-2*a*etabar*cos(beta), a*etabar*cos(beta), a*etabar*sin(beta)) ; solves the homogeneous level-3 system: True ; nonzero: True
+(3) m = 3 relabeling: r^2 change of |B| (B20, B2c, B2s) = (0, -a*etabar*cos(3*beta), -a*etabar*sin(3*beta)) ; solves the homogeneous level-3 system: True ; nonzero: True
+    m = 2 at order r^2: first-order (in a) change of |B| at order r = -etabar*cos(al - beta) (al = chi - beta; i.e. -etabar cos(chi - 2 beta), the second level-2 mode)
+(4) Taylor order 8: unknowns 27, rank 23, nullity 4; rank of the solutions projected to the 4-jets: 4
+(4) Taylor order 12: unknowns 39, rank 35, nullity 4; rank of the solutions projected to the 4-jets: 4
+(4) Taylor order 16: unknowns 51, rank 47, nullity 4; rank of the solutions projected to the 4-jets: 4
+
+real	1m22.507s
+user	1m21.021s
+sys	0m1.117s

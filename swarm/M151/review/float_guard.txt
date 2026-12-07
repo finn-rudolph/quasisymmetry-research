@@ -1,0 +1,49 @@
+=== vs_c3
+FIX=False inst 0 perturb 0: consistent False
+FIX=False inst 0 perturb 1/10: consistent False
+FIX=False inst 1 perturb 0: consistent False
+FIX=False inst 1 perturb 1/10: consistent False
+FIX=True inst 0 perturb 0: consistent True
+FIX=True inst 0 perturb 1/10: consistent False
+FIX=True inst 1 perturb 0: consistent True
+FIX=True inst 1 perturb 1/10: consistent False
+GUARD OK: no float entered; S objects built: 101212, xl calls checked: 392
+=== derive
+checks 9.7s
+other harmonics zero: True True
+equation count 9 ; derivatives of unknowns present: ['du2', 'du3', 'du4', 'du5']
+max kappa derivative: 3 ; sigma derivatives: [0]
+symbolic 12.8s
+phi31 from the Laplace equation:
+instance 0  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 52, consistent: True
+instance 0  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 1  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 52, consistent: True
+instance 1  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+done 20.1s
+GUARD OK: no float entered; S objects built: 42704, xl calls checked: 256
+=== derive_printed
+checks 10.3s
+other harmonics zero: True True
+equation count 9 ; derivatives of unknowns present: ['du2', 'du3', 'du4', 'du5']
+max kappa derivative: 3 ; sigma derivatives: [0]
+symbolic 13.5s
+phi31 as printed in JSL eq. (phi23qs):
+instance 0  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 0  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 1  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 1  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+done 20.3s
+GUARD OK: no float entered; S objects built: 43060, xl calls checked: 256
+=== converse
+instance 0, kappa_6 + 2/10  first nonzero residual at order 3
+instance 0, kappa_7 + 1/10  first nonzero residual at order 4
+instance 0, order-3 residual affine in kappa_6 with slope != 0: True
+instance 0, det d(kappa''', kappa'''', kappa^(5))/d(b20, b11, b02) at s = 0: 107917496018431/162570240000 (nonzero: True)
+instance 0, jets agree with the series: [True, True, True]
+instance 1, kappa_6 + 1/10  first nonzero residual at order 3
+instance 1, kappa_6 + 2/10  first nonzero residual at order 3
+instance 1, kappa_7 + 1/10  first nonzero residual at order 4
+instance 1, order-3 residual affine in kappa_6 with slope != 0: True
+instance 1, det d(kappa''', kappa'''', kappa^(5))/d(b20, b11, b02) at s = 0: -5351449573583/11333560500000 (nonzero: True)
+instance 1, jets agree with the series: [True, True, True]
+GUARD OK: no float entered; S objects built: 94390, xl calls checked: 346

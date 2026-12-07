@@ -1,0 +1,9 @@
+(a) Laplace at rho^1 gives phi31^c = -(-nu*kappa(s)*sigma(s) + 2*Derivative(kappa(s), s))/8 ;  phi31^s = -(nu + 2*kappa(s)**2*tau(s))/(8*kappa(s))
+    = corrected (pi B0 F0 sigma - kappa'/kappa) form: True ; = printed (pi B0 F0 - kappa'/kappa) form: False ; sin part as printed: True
+(b) sin(3 theta) part at rho^3: coefficient of psi33s' = 1 ; psi33s' = ( -3*(nu*kappa(s)**4*sigma(s)**2 + nu*kappa(s)**4 + nu + 2*kappa(s)**2*tau(s))/(2*kappa(s)**2) ) psi33c + ...
+    equals (3/2) kappa^2 sigma' (Riccati): True ; equals printed (3/2) kappa^2 sigma: False
+    coefficient of psi33s in the same equation (printed M3[4,4] = 0): 0
+
+real	0m49.443s
+user	0m48.893s
+sys	0m0.321s

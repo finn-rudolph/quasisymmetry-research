@@ -1,0 +1,1 @@
+C3.txt == Y + Ybar + Z of the statement: True

@@ -1,0 +1,9 @@
+c3_vs_q2 rc=0 time=1s
+boozer_level3 rc=0 time=16s
+boozer_gauge rc=0 time=4s
+degrees rc=0 time=1s
+jsl_vs_c3 rc=0 time=44s
+jsl_derive rc=0 time=21s
+jsl_compare rc=0 time=33s
+jsl_converse rc=0 time=42s
+ALLDONE
