@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 02:51.
+22:03 on merge c468a64. Written 7 Dec 04:52.
 
 ## Aim of round 17 (the user)
 
@@ -10,14 +10,13 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** M152 (S2-5, valuation lemma and certificate format; in the repository, Opus xhigh, cores 0-7, 4 GB),
-  since 02:50, until 06:50 plus a short final turn; agent ID in `swarm/.state/M152.agent`. Then its referee.
+- **Running:** the referee of M152 (S2-5; Opus, cores 0-7), since 04:51; `swarm/.state/M152-ref.agent`. M152 ended
+  04:50, last commit 9ce86c2.
 - **Next, without asking:** S2-6 (formalization scoping, Opus): its brief writer once M152's referee
-  has reported. Everything else needs the user's go first
-  (below).
+  has reported. Everything else needs the user's go first (below).
 - **Ended this round:** S2, M143, M144, M145, M147, M146, M148, M149, M151, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-7 M152, 8-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-7 M152's referee, 8-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
