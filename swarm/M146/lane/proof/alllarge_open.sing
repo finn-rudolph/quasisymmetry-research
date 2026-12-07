@@ -1,0 +1,20 @@
+// Proposition D: the leading forms P_0..P_7 of the rows and their first leading prolongations D_top(P_l)
+// have no common zero with T*c*d != 0.  Chart T = 1 (weighted homogeneous, T has weight 1), Rabinowitsch w*c*d = 1.
+// Run from proof/ after  python3 alllarge_top.py :   Singular -q < alllarge_open.sing     (set CHAR below)
+int CHAR = 0;
+if (defined(USECHAR)) { CHAR = USECHAR; }
+ring S = CHAR, (T,c,d,a,u,v,e), dp;
+execute(read("Ptop.txt"));
+execute(read("Ftop.txt"));
+proc Dtop(poly f) { return(diff(f,T)*F[1]+diff(f,c)*F[2]+diff(f,d)*F[3]+diff(f,a)*F[4]+diff(f,u)*F[5]+diff(f,v)*F[6]+diff(f,e)*F[7]); }
+int i;
+ideal P1 = P;
+for (i=1;i<=8;i++) { P1 = P1, Dtop(P[i]); }
+ring S1 = CHAR, (c,d,a,u,v,e,w), dp;
+map ps = S, 1, c, d, a, u, v, e;
+ideal J = ps(P1), w*c*d-1;
+int tm = rtimer;
+ideal G = slimgb(J);
+"characteristic", CHAR, ": Groebner basis of (P_l, D_top P_l at T=1, w*c*d-1):"; G;
+"unit ideal:", G[1] == 1, "  time", rtimer-tm;
+quit;

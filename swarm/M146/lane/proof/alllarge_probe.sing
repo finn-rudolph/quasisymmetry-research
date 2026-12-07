@@ -1,0 +1,19 @@
+// Probe (exploration): dimensions of the ideals (P_0..P_7 at T=1, w*c*d-1) + first prolongations added one at a time.
+int CHAR = 32003; if (defined(USECHAR)) { CHAR = USECHAR; }
+ring S = CHAR, (T,c,d,a,u,v,e), dp;
+execute(read("Ptop.txt"));
+execute(read("Ftop.txt"));
+proc Dtop(poly f) { return(diff(f,T)*F[1]+diff(f,c)*F[2]+diff(f,d)*F[3]+diff(f,a)*F[4]+diff(f,u)*F[5]+diff(f,v)*F[6]+diff(f,e)*F[7]); }
+int i; ideal DP; for (i=1;i<=8;i++) { DP[i] = Dtop(P[i]); }
+ring S1 = CHAR, (c,d,a,u,v,e,w), dp;
+map ps = S, 1, c, d, a, u, v, e;
+ideal P0 = ps(P); ideal DP0 = ps(DP);
+int tm = timer;
+"terms of P_l:", size(P0[1]), size(P0[2]), size(P0[3]), size(P0[4]), size(P0[5]), size(P0[6]), size(P0[7]), size(P0[8]);
+"terms of D P_l:", size(DP0[1]), size(DP0[2]), size(DP0[3]), size(DP0[4]), size(DP0[5]), size(DP0[6]), size(DP0[7]), size(DP0[8]);
+ideal G = std(P0 + ideal(w*c*d-1));
+"char", CHAR, ": (P_l, wcd-1): dim", dim(G), "; time", timer - tm;
+for (i=1; i<=8; i++) {
+  if (dim(G) > -1) { G = std(G + ideal(DP0[i])); "  + D P_" + string(i-1) + ": dim", dim(G), ", vdim", vdim(G), "; time", timer - tm; }
+}
+quit;

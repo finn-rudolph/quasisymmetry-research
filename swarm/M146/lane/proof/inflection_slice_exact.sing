@@ -1,0 +1,20 @@
+// Inflection stratum on the slice (see inflection_slice.sing), EXACT over Q, organised so that the Groebner bases
+// stay small: first the conditions that do not contain the five constants (they cut out finitely many (a0,u0,eta0)),
+// then the others, which are affine in (mFGG,mGGG,mFFG,hFFF,mFFF).   Run from proof/:  Singular -q < inflection_slice_exact.sing
+if (!defined(SLICEFILE)) { string SLICEFILE = "inflection_slice.txt"; }
+ring T = 0, (mFFF,mFFG,hFFF,mFGG,mGGG,pa,pu,pe), dp;
+execute(read(SLICEFILE));
+int q; int l; int t0 = timer; ideal ALL; poly f; intvec wm = 1,1,1,1,1,0,0,0;
+ideal FREE; ideal REST; int dmax = 0;
+for (q=3; q<=6; q++) { for (l=0; l<=7; l++) {
+  execute("f = N" + string(q) + "_" + string(l) + ";");
+  if (f != 0) { if (deg(f, wm) == 0) { FREE = FREE, f; } else { REST = REST, f; if (deg(f,wm) > dmax) { dmax = deg(f,wm); } } }
+} }
+FREE = simplify(FREE, 2); REST = simplify(REST, 2);
+"conditions of orders 3..6 without the five constants:", size(FREE), "; with them:", size(REST), "; their degree in the five constants jointly is at most", dmax;
+ideal G0 = std(FREE);
+"the conditions without the constants: dim (8 variables) =", dim(G0), " (5 = finitely many (a0,u0,eta0)); time", timer - t0;
+ideal G = std(G0 + REST);
+"all conditions of orders 3..6: dim =", dim(G), "; time", timer - t0;
+if (dim(G) == -1) { "UNIT IDEAL over Q: nothing survives order 6 on the slice, for any value of the five constants"; }
+quit;

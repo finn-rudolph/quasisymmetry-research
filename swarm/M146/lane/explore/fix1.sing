@@ -1,0 +1,27 @@
+// projective fixed points of Dtop in {T c d != 0}:  Dtop X = mu * Euler X
+ring S = 0, (T,c,d,a,u,v,e,mu), dp;
+execute(read("Ptop.txt"));
+execute(read("Ftop.txt"));
+int i;
+// F = DT,Dc,Dd,Da,Du,Dv,De
+ideal Fix = F[1]-mu*T, F[2]-mu*c, F[3]-mu*d, F[4]-mu*a, F[5]-mu*u, F[6]-mu*v, F[7]-2*mu*e;
+// --- mu = 1
+ideal I1 = Fix, mu-1;
+I1 = sat(I1, ideal(T*c*d))[1];
+ideal G1 = std(I1);
+"mu=1: dim", dim(G1), "vdim", vdim(G1);
+ideal rows1;
+for (i=1;i<=8;i++) { rows1[i] = reduce(P[i], G1); }
+"rows reduced on fixed points (mu=1):"; 
+for (i=1;i<=8;i++) { "P",i-1, rows1[i]==0, size(rows1[i]); }
+ideal B1 = std(G1 + P);
+"fixed points with all rows: dim", dim(B1), "vdim", vdim(B1);
+B1;
+// --- mu = 0
+ideal I0 = Fix, mu;
+I0 = sat(I0, ideal(T*c*d))[1];
+ideal G0 = std(I0);
+"mu=0: dim", dim(G0); G0;
+ideal B0 = std(G0 + P);
+"stationary with rows: dim", dim(B0); 
+quit;

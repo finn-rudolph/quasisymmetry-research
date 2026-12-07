@@ -1,0 +1,11 @@
+ring S = 32003, (T,c,d,a,u,v,e), (wp(1,1,1,1,1,1,2));
+execute(read("Ptop.txt"));
+execute(read("Ftop.txt"));
+int i;
+for (i=1;i<=8;i++) { "P",i-1,": size", size(P[i]), "deg", deg(P[i]); }
+"P0 =", P[1];
+proc Dtop(poly f) { return(diff(f,T)*F[1]+diff(f,c)*F[2]+diff(f,d)*F[3]+diff(f,a)*F[4]+diff(f,u)*F[5]+diff(f,v)*F[6]+diff(f,e)*F[7]); }
+int tm = timer;
+ideal G = std(P);
+"dim V(P) (affine cone):", dim(G), " mult:", mult(G), "size", size(G), "time", timer-tm;
+quit;

@@ -1,0 +1,29 @@
+// Proposition C: ray solutions of the leading (all-large) vector field with T*c*d != 0, and the leading row forms.
+// Run from proof/ after  python3 alllarge_top.py :     Singular -q < alllarge_fix.sing
+// F = (F_T,F_c,F_d,F_a,F_u,F_v,F_e): leading form of D (T = dl*t);  P = (P_0..P_7): leading forms of the rows.
+ring S = 0, (T,c,d,a,u,v,e,mu,w), dp;
+execute(read("Ptop.txt"));
+execute(read("Ftop.txt"));
+ideal Fix = F[1]-mu*T, F[2]-mu*c, F[3]-mu*d, F[4]-mu*a, F[5]-mu*u, F[6]-mu*v, F[7]-2*mu*e;
+// (1) the hand elimination used in the text
+poly uu = mu - T - 2*(c-d);  poly vv = mu + T + 2*(c-d);  poly aa = c + d - (T+mu)/2;
+poly ee = (uu-vv)*(mu+uu+vv)/2;
+"identities of the hand elimination (four zeros expected):";
+F[1]-mu*T + 2*T*(a-aa);
+F[2]-mu*c - c*(u-uu);
+F[3]-mu*d - d*(v-vv);
+(F[5]-mu*u) - (F[6]-mu*v) - 2*(e-ee) + (u-uu)*(u+uu+mu) - (v-vv)*(v+vv+mu);
+// (2) the fixed points: remaining equations in (T,c,d,mu)
+map ps = S, T,c,d,aa,uu,vv,ee,mu,w;
+ideal J = ps(Fix);  J = simplify(J,2);
+"remaining equations in (T,c,d,mu):"; J;
+ideal G = std(J + ideal(w*T*c*d-1));
+"fixed points with T*c*d != 0:"; G;
+"mu = 0 is impossible on them:", std(G + ideal(mu))[1] == 1;
+// (3) no fixed point satisfies the leading forms of the rows; test each row alone
+int i; ideal K;
+for (i=1; i<=8; i++) {
+  K = Fix, P[i], w*T*c*d-1;
+  "P",i-1,": ideal(fixed point equations, P_l, w*T*c*d-1) is the unit ideal:", std(K)[1] == 1;
+}
+quit;

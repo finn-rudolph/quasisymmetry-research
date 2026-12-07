@@ -1,0 +1,36 @@
+// Inflection stratum, first order beyond the leading one (result.md 6.2).  All constants are ring variables,
+// so every identity below holds for all values of the constants.
+// Run from proof/ after  python3 inflection_sub.py :   Singular -q < inflection_sub.sing
+ring r = 0, (lam,e,u,v,a,x,y,w,dl,hF,omF,omG), dp;
+execute(read("inflection_sub.txt"));
+poly Om = omF + a*omG;
+poly Lam = 4*y + dl*(4*Om-17) - 8*x*(dl+4*y)*u - 32*x*y*v + 16*x*y*a;
+poly phi = dl - 2*y;
+ideal LL = L_u, L_v, L_e, L_R0, L_R1, L_R2, L_R3, L_R4, L_R5, L_R6, L_R7;
+ideal MM = M_u, M_v, M_e, M_R0, M_R1, M_R2, M_R3, M_R4, M_R5, M_R6, M_R7;
+list nm = "D(u)","D(v)","D(eta)","R0","R1","R2","R3","R4","R5","R6","R7";
+ideal G = std(ideal(Lam));
+int i; ideal K;
+for (i=1; i<=11; i++) { if (reduce(LL[i],G) != 0) { "NOT divisible", i; } K[i] = LL[i]/Lam; }
+"top layers divisible by Lam: checked (11).  K_u = K_v:", K[1]==K[2], "  K_u =", K[1], "  K_eta =", K[3];
+// first-order equations: Lam(X(zeta)) = lam*zeta + ...,  K_f*lam + M_f = 0 for f = D(eta), R0..R7
+ideal E1;
+for (i=3; i<=11; i++) { E1[i-2] = K[i]*lam + MM[i]; }
+// the equation that determines lam from the flow (sh_u = sh_v = x*y):
+poly lameq = phi*sh_u*lam - ( sh_u*( diff(Lam,x)*x*(u-2*a) + diff(Lam,y)*y*(v+2*a) + diff(Lam,a)*(hF-a^2-2*dl*x) )
+                              + diff(Lam,u)*(K[1]*lam+MM[1]) + diff(Lam,v)*(K[2]*lam+MM[2]) );
+"coefficient of lam in the lam-equation, modulo Lam:"; factorize(reduce(diff(lameq,lam),G));
+poly th = reduce(subst(lameq,lam,0),G);
+"lam-independent part of the lam-equation, modulo Lam:", size(th), "terms";
+ideal B = std(ideal(Lam, lameq));
+"each first-order equation, times a monomial in x, y, phi, dl, lies in (Lam, lam-equation):";
+poly q; int j; int ok;
+for (i=1; i<=9; i++) {
+  ok = 0;
+  for (j=0; j<=6 and ok==0; j++) {
+    q = E1[i]*(x*y*phi*dl)^j;
+    if (reduce(q,B)==0) { ok = 1; "  ", nm[i+2], ": (x*y*phi*dl)^", j, "* equation in (Lam, lameq): 1"; }
+  }
+  if (ok==0) { "  ", nm[i+2], ": NOT found up to exponent 6"; }
+}
+quit;

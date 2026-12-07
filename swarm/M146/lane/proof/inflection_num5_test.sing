@@ -1,0 +1,19 @@
+// Inflection stratum, orders 3, 4, 5 for NUMERIC constants (dl,hF,hFF,omF,omG,lFF,lFG,lGG) = (3,5,7,2,11,13,17,19),
+// (mFGG,mGGG,mFFG,hFFF) = (23,29,31,37), with the whole point P0 = (pa,pu,pe,px,py) unknown.
+// Uses inflection_num5.txt written by inflection_num5.sing.   Run from proof/:
+//   Singular -q < inflection_num5_test.sing                                         (over Q, exact for these constants)
+//   (echo 'int USECHAR = 32003;'; cat inflection_num5_test.sing) | Singular -q       (modulo 32003)
+if (!defined(USECHAR)) { int USECHAR = 0; }
+ring T = USECHAR, (pa,pu,pe,px,py,w), dp;
+execute(read("inflection_num5.txt"));
+ideal N4 = N4_0, N4_1, N4_2, N4_3, N4_4, N4_5, N4_6, N4_7;
+ideal N5 = N5_0, N5_1, N5_2, N5_3, N5_4, N5_5, N5_6, N5_7;
+poly unit = w*px*py*(3-2*py) - 1;        // x0*y0*phi != 0
+int t0 = timer;
+ideal G = std(ideal(Theta3, unit) + N4);
+"orders 3, 4: dim of the set of leading data P0 =", dim(G), "; time", timer - t0;
+G = std(G + N5);
+"orders 3, 4, 5: dim =", dim(G), "; time", timer - t0;
+if (dim(G) == -1) { "unit ideal: for these constants no leading data survive order 5"; }
+if (dim(G) == 0) { "number of solutions with multiplicity:", vdim(G); }
+quit;

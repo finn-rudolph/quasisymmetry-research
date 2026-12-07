@@ -1,0 +1,1 @@
+ideal F = -T2+2Tc+2Td-2Ta,Tc+2c2-2cd+cu,-Td-2cd+2d2+dv,-2Tc-a2,1/2Tc+1/2ca+1/2da-1/4Tu-cu-du-1/4au-u2-cv-dv-1/4av-uv+e,1/2Tc+1/2ca+1/2da-1/4Tu-cu-du-1/4au-cv-dv-1/4av-uv-v2-e,5/8T2c+10Tcd-15/8Tca+25/8Tda-5/2ca2+5/2da2-25/16T2u+1/4Tcu-25/4Tdu-45/16Tau+13/2cau-5dau-5/4a2u-3cu2-5/4Tcv-25/4Tdv-5/16Tav+5cav-13/2dav+5/4a2v-1/2Tuv-3cuv+3duv+3dv2+5/4Te+5/2ae-ue-ve;

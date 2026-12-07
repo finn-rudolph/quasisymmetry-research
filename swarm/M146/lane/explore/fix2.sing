@@ -1,0 +1,30 @@
+LIB "elim.lib"; LIB "primdec.lib";
+ring S = 0, (T,c,d,a,u,v,e,mu), dp;
+execute(read("Ptop.txt"));
+execute(read("Ftop.txt"));
+int i;
+ideal Fix = F[1]-mu*T, F[2]-mu*c, F[3]-mu*d, F[4]-mu*a, F[5]-mu*u, F[6]-mu*v, F[7]-2*mu*e;
+ring S3 = 0, (T,c,d), dp;
+// substitute a,u,v,e for mu = 1 and mu = 0
+proc analyse(int m)
+{
+  poly uu = m - T - 2*(c-d); poly vv = m + T + 2*(c-d); poly aa = c + d - (T+m)/2;
+  poly ee = (uu-vv)*(m+uu+vv)/2;
+  map ps = S, T,c,d,aa,uu,vv,ee,m;
+  ideal J = ps(Fix);
+  J = simplify(J,2);
+  "mu =", m, ": remaining equations:", size(J);
+  ideal Js = sat(J, T*c*d)[1];
+  Js = std(Js);
+  "   fixed points in Tcd!=0: dim", dim(Js), "vdim", vdim(Js);
+  Js;
+  ideal PP = ps(P);
+  ideal B = std(Js + PP);
+  "   with the eight top forms: dim", dim(B), "vdim", vdim(B);
+  B;
+  for (i=1;i<=8;i++) { "   P",i-1," vanishes on all fixed points:", reduce(PP[i], Js)==0; }
+  if (dim(Js) == 0) { list pd = primdecGTZ(Js); "   components:"; pd; }
+}
+analyse(1);
+analyse(0);
+quit;

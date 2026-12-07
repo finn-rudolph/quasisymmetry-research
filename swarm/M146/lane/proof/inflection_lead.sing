@@ -1,0 +1,16 @@
+// First open case: every leading form on the inflection stratum is a multiple of one polynomial Lam.
+// Run from proof/ after  python3 inflection_lead.py :   Singular -q < inflection_lead.sing
+ring r = 0, (t,x,d,a,u,v,e,dl,omF,omG), dp;
+execute(read("inflection_lead.txt"));
+// T = dl*t, Om = omF + a*omG
+poly T = dl*t;  poly Om = omF + a*omG;
+poly Lam = 4*d + T*(4*Om-17) - 8*x*(T+4*d)*u - 32*x*d*v + 16*x*d*a;
+ideal G = std(ideal(Lam));
+list nm = "D(u)","D(v)","D(eta)","R0","R1","R2","R3","R4","R5","R6","R7";
+ideal LL = L_u, L_v, L_e, L_R0, L_R1, L_R2, L_R3, L_R4, L_R5, L_R6, L_R7;
+int i;
+for (i=1; i<=11; i++) {
+  "leading form of", nm[i], ": divisible by Lam:", reduce(LL[i], G) == 0;
+  if (reduce(LL[i], G) == 0) { "    cofactor (up to the monomial cleared):", factorize(LL[i]/Lam)[1]; }
+}
+quit;

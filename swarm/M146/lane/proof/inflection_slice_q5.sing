@@ -1,0 +1,20 @@
+// Slice of result.md s6.2a: dimension of the zero set of the conditions of orders 3..QMAX (QMAX = 4 or 5), EXACT over Q,
+// with a block ordering that eliminates the constants first (the conditions are affine in them).
+// Variables: (mFFG,hFFF,mFGG,mGGG ; a0,u0,eta0);  mFFF does not occur up to order 5 and is a free eighth coordinate.
+//   Singular -q < inflection_slice_q5.sing          (optionally first:  int QMAX = 4;  or  string SLICEFILE = "inflection_slice_b.txt";)
+if (!defined(SLICEFILE)) { string SLICEFILE = "inflection_slice.txt"; }
+if (!defined(QMAX)) { int QMAX = 5; }
+if (!defined(USECHAR)) { int USECHAR = 0; }
+ring T = USECHAR, (mFFF,mFFG,hFFF,mFGG,mGGG,pa,pu,pe), dp;
+execute(read(SLICEFILE));
+int q; int l; int t0 = timer; poly f; ideal J;
+for (q=3; q<=QMAX; q++) { for (l=0; l<=7; l++) { execute("f = N" + string(q) + "_" + string(l) + ";"); J = J, f; } }
+J = simplify(J, 2);
+"conditions of orders 3.." + string(QMAX) + ":", size(J), "; mFFF occurs in them:", size(diff(J, mFFF)) > 0;
+ring T5 = USECHAR, (mFFG,hFFF,mFGG,mGGG,pa,pu,pe), (dp(4),dp(3));
+ideal J = imap(T, J);
+ideal G = std(J);
+"characteristic", USECHAR, ": dimension in the 7 variables (mFFG,hFFF,mFGG,mGGG,a0,u0,eta0):", dim(G), "; in the 8 variables of the table:", dim(G) + 1, "; time", timer - t0;
+ideal E = eliminate(G, mFFG*hFFF*mFGG*mGGG);
+"its projection to (a0,u0,eta0): dimension", dim(std(E)) - 4, "; time", timer - t0;
+quit;

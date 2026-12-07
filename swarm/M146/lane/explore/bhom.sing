@@ -1,0 +1,18 @@
+// homogeneous, degree-truncated: is (T*c*d)^N in the ideal J_h = (P_l, Dtop P_l) ?   (char p exploration)
+ring S = 32003, (T,c,d,a,u,v,e), wp(1,1,1,1,1,1,2);
+execute(read("../proof/Ptop.txt"));
+execute(read("../proof/Ftop.txt"));
+proc Dtop(poly f) { return(diff(f,T)*F[1]+diff(f,c)*F[2]+diff(f,d)*F[3]+diff(f,a)*F[4]+diff(f,u)*F[5]+diff(f,v)*F[6]+diff(f,e)*F[7]); }
+int i;
+ideal J = P;
+for (i=1;i<=8;i++) { J = J, Dtop(P[i]); }
+int DB; int tm; int N; ideal G;
+for (DB = 9; DB <= 18; DB = DB + 3) {
+  tm = rtimer;
+  degBound = DB;
+  G = std(J);
+  degBound = 0;
+  "degBound", DB, ": size", size(G), "time", rtimer - tm;
+  for (N = 1; 3*N <= DB; N++) { "   (Tcd)^", N, "in J_h:", reduce((T*c*d)^N, G) == 0; }
+}
+quit;

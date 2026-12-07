@@ -1,0 +1,16 @@
+// open stratum of the universal boundary: P_l = 0 and prolongations, T c d != 0 ; char p exploration, chart T = 1
+ring S = 32003, (T,c,d,a,u,v,e), dp;
+execute(read("../proof/Ptop.txt"));
+execute(read("../proof/Ftop.txt"));
+proc Dtop(poly f) { return(diff(f,T)*F[1]+diff(f,c)*F[2]+diff(f,d)*F[3]+diff(f,a)*F[4]+diff(f,u)*F[5]+diff(f,v)*F[6]+diff(f,e)*F[7]); }
+int i;
+ideal P1 = P;
+for (i=1;i<=8;i++) { P1 = P1, Dtop(P[i]); }
+ring S1 = 32003, (c,d,a,u,v,e,w), dp;
+map ps = S, 1, c, d, a, u, v, e;
+ideal J = ps(P1), w*c*d-1;
+int tm = timer;
+ideal G = slimgb(J);
+"dim", dim(G), "size", size(G), "time", timer-tm;
+if (size(G) < 30) { G; }
+quit;

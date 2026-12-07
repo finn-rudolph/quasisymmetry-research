@@ -1,0 +1,70 @@
+// Case (2,1): surfaces over a position curve.  Run from proof/:   Singular -q < fam21.sing
+// Family 1:  d=d0, c=c0+kap/t, v=sigma   (omF = 4+24*d0*kap);  (t,a) are free coordinates.
+// Family 2:  c=c0, d=d0+kap/t, u=-sigma  (omF = 4+24*c0*kap).
+// Output: for each family the ideal I of coefficients (in t,a) of the two identities
+//   C1: D(u_S)   = A+e-u^2  (family 1)   resp.  D(v_S) = A-e-v^2  (family 2)
+//   C2: D(e_S)   = D_e
+// and the check that d0^N (resp. c0^N) lies in I, with cofactors (lift), verified by multiplication.
+ring R = 0, (t,ti,c,ci,d,di,a,u,v,e,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+execute(read("../rows/field.txt"));
+ring Q = (0,t,a,c0,d0,kap,dl,hF,hFF,omG,lFF,lFG,lGG), x, dp;
+number DtS; number DaS;
+proc DS(number g) { return( diff(g,t)*DtS + diff(g,a)*DaS ); }
+
+// ---------- family 1 ----------
+number cS = c0 + kap/t;  number dS = d0;  number omFS = 4 + 24*d0*kap;
+number sig = dl*t + 2*(cS-dS);
+DtS = t*(2*(cS+dS-a)-dl*t);  DaS = hF - a^2 - 2*dl*t*cS;
+number DcS = -kap/t^2*DtS;
+number uS = DcS/cS - sig;  number vS = sig;
+map f0 = R, t,1/t,cS,1/cS,dS,1/dS,a,uS,vS,0, dl,hF,hFF,0,0,omFS,omG,lFF,lFG,lGG,0,0,0,0;
+number AS = number(f0(A));                       // A does not contain e
+number eS = AS - vS^2 - (dl*DtS + 2*DcS);        // from D(v - sigma) = 0
+map f = R, t,1/t,cS,1/cS,dS,1/dS,a,uS,vS,eS, dl,hF,hFF,0,0,omFS,omG,lFF,lFG,lGG,0,0,0,0;
+number C1 = DS(uS) - (AS + eS - uS^2);
+number C2 = DS(eS) - number(f(D_e));
+number N11 = numerator(C1); number N12 = numerator(C2);
+"family 1 denominators:"; denominator(C1); denominator(C2);
+
+// ---------- family 2 ----------
+cS = c0;  dS = d0 + kap/t;  omFS = 4 + 24*c0*kap;
+sig = dl*t + 2*(cS-dS);
+DtS = t*(2*(cS+dS-a)-dl*t);  DaS = hF - a^2 - 2*dl*t*cS;
+number DdS = -kap/t^2*DtS;
+vS = DdS/dS + sig;  uS = -sig;
+map g0 = R, t,1/t,cS,1/cS,dS,1/dS,a,uS,vS,0, dl,hF,hFF,0,0,omFS,omG,lFF,lFG,lGG,0,0,0,0;
+AS = number(g0(A));
+eS = uS^2 - AS - (dl*DtS + 2*(-DdS));            // from D(u + sigma) = 0:  A+e-u^2 = -D(sigma)
+map g = R, t,1/t,cS,1/cS,dS,1/dS,a,uS,vS,eS, dl,hF,hFF,0,0,omFS,omG,lFF,lFG,lGG,0,0,0,0;
+C1 = DS(vS) - (AS - eS - vS^2);
+C2 = DS(eS) - number(g(D_e));
+number N21 = numerator(C1); number N22 = numerator(C2);
+"family 2 denominators:"; denominator(C1); denominator(C2);
+
+ring P = 0, (t,a,c0,d0,kap,dl,hF,hFF,omG,lFF,lFG,lGG), dp;
+proc coeffideal(poly N1, poly N2)
+{
+  matrix M1 = coef(N1, t*a); matrix M2 = coef(N2, t*a);
+  ideal I = M1[2,1..ncols(M1)], M2[2,1..ncols(M2)];
+  return(simplify(I,2));
+}
+proc certify(ideal I, poly w, string nm)
+{
+  ideal G = std(I);
+  int N = 1;
+  while (reduce(w^N, G) != 0) { N++; if (N > 12) { "NOT IN RADICAL"; return(0); } }
+  matrix T = lift(I, w^N);
+  poly chk = w^N;
+  int i;
+  for (i = 1; i <= ncols(I); i++) { chk = chk - T[i,1]*I[i]; }
+  printf("%s: %s generators; %s^%s in I: cofactor check residual = %s", nm, ncols(I), w, N, chk);
+  return(N);
+}
+ideal I1 = coeffideal(imap(Q,N11), imap(Q,N12));
+ideal I2 = coeffideal(imap(Q,N21), imap(Q,N22));
+int n1 = certify(I1, d0, "family 1");
+int n2 = certify(I2, c0, "family 2");
+// where does dl enter?  d0^2*dl^2 in I1 and c0^2*dl^2 in I2 as well:
+"d0^2*dl^2 in I1:", reduce(d0^2*dl^2, std(I1)) == 0, "   c0^2*dl^2 in I2:", reduce(c0^2*dl^2, std(I2)) == 0;
+quit;

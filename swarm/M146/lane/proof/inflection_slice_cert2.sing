@@ -1,0 +1,74 @@
+// EXACT certificate for the slice statement of result.md, s6.2a ("nothing survives order 6 on the slice").
+// Input: inflection_slice.txt (exact numerators N{q}_{l} of the rho_{l,q}, 3<=q<=6, written by inflection_slice.sing).
+//   FREE = the conditions without the five constants m = (mFFF,mFFG,hFFF,mFGG,mGGG)  (polynomials in a0,u0,eta0);
+//   REST = M*m + b, the others (affine in m).  A point (a0,u0,eta0) with FREE = 0 and REST = 0 for some m in C^5 is a
+//   common zero of FREE and of all 6x6 minors of [M | b].
+// Certificate: f_1..f_r = FREE and some of these minors, with integer coefficients; F_i = their homogenizations
+// with a new variable z, for the weights WT of (a0,u0,eta0) and weight 1 of z.  If the F_i modulo the prime p have
+// only the trivial common zero (Krull dimension 0), then by Nakayama z^n is in (F_1..F_r) Z_(p)[a0,u0,eta0,z] for
+// large n, and z = 1 gives 1 in (f_1..f_r) Q[a0,u0,eta0]:  NO such point exists over C  (result.md, s6.2a).
+//   Singular -q < inflection_slice_cert2.sing
+if (!defined(SLICEFILE)) { string SLICEFILE = "inflection_slice.txt"; }
+if (!defined(PRIME)) { int PRIME = 32003; }
+if (!defined(WT)) { intvec WT = 1,1,2; }
+ring T = 0, (mFFF,mFFG,hFFF,mFGG,mGGG,pa,pu,pe), dp;
+execute(read(SLICEFILE));
+int q; int l; int i; int j; int t0 = timer; poly f; intvec wm = 1,1,1,1,1,0,0,0;
+ideal FREE; ideal REST; intvec ordv = 0;
+for (q=3; q<=6; q++) { for (l=0; l<=7; l++) {
+  execute("f = N" + string(q) + "_" + string(l) + ";");
+  if (f != 0) { if (deg(f, wm) == 0) { FREE = FREE, f; } else { if (deg(f,wm) > 1) { "NOT AFFINE"; } REST = REST, f; ordv = ordv, q; } }
+} }
+FREE = simplify(FREE, 2); REST = simplify(REST, 2);
+int nr = size(REST);
+"conditions without the five constants:", size(FREE), "; affine in them:", nr, "; their orders:", string(ordv[2..nr+1]);
+matrix AUG[nr][6];
+for (i=1; i<=nr; i++) {
+  for (j=1; j<=5; j++) { AUG[i,j] = diff(REST[i], var(j)); }
+  f = REST[i]; for (j=1; j<=5; j++) { f = subst(f, var(j), 0); } AUG[i,6] = f;
+  // check: REST[i] = sum_j AUG[i,j]*m_j + AUG[i,6]
+  f = AUG[i,6]; for (j=1; j<=5; j++) { f = f + AUG[i,j]*var(j); }
+  if (f != REST[i]) { "DECOMPOSITION FAILS in row", i; }
+}
+if (!defined(PAIRMAX)) { int PAIRMAX = 10; }     // pairs of rows among 8..PAIRMAX
+intvec base = 1,3,4,5; intvec rw; matrix SUBM[6][6]; ideal MIN; int k = 0; int p1; int p2;
+for (p1=8; p1<PAIRMAX; p1++) { for (p2=p1+1; p2<=PAIRMAX; p2++) {
+  rw = base, p1, p2;
+  for (i=1; i<=6; i++) { for (j=1; j<=6; j++) { SUBM[i,j] = AUG[rw[i],j]; } }
+  f = det(SUBM);
+  if (f != 0) { k++; MIN[k] = f; "minor of rows", string(rw), ": terms", size(f), ", degree", deg(f); }
+} }
+// exact preparation over Q: a Groebner basis G1 of FREE for the weighted degree ordering, and the normal forms of the
+// minors modulo G1.  These are elements of the ideal (FREE, minors) of Q[a0,u0,eta0]; they are used as the f_i.
+ring H1 = 0, (pa,pu,pe), wp(WT[1],WT[2],WT[3]);
+ideal FREE = imap(T, FREE); ideal MIN = imap(T, MIN);
+ideal G1 = std(FREE);
+"over Q: Groebner basis of FREE:", size(G1), "elements, dim", dim(G1), "; time", timer - t0;
+ideal NFM;
+for (i=1; i<=size(MIN); i++) { NFM[i] = reduce(MIN[i], G1); }
+NFM = simplify(NFM, 2);
+"over Q: normal forms of the minors modulo it:", size(NFM), "nonzero; time", timer - t0;
+ring H0 = 0, (pa,pu,pe,z), wp(WT[1],WT[2],WT[3],1);
+ideal J = imap(H1, G1), imap(H1, NFM);
+proc whom(poly f) { int d = deg(f); poly g = 0; poly m; while (f != 0) { m = lead(f); g = g + m*z^(d - deg(m)); f = f - m; } return(g); }
+ideal JH; int ok = 1;
+for (i=1; i<=size(J); i++) {
+  J[i] = cleardenom(J[i]);
+  JH[i] = whom(J[i]);
+  if (subst(JH[i], z, 1) != J[i]) { ok = 0; }
+  if (homog(JH[i]) == 0) { ok = 0; }
+  if (cleardenom(JH[i]) != JH[i]) { ok = 0; }   // integer coefficients without common factor
+}
+"generators:", size(J), "; weights of (a0,u0,eta0,z):", string(WT), ",1 ; homogenizations are weighted homogeneous, integer, and give back the f_i at z = 1:", ok;
+int ngen = size(JH);
+ring HP = PRIME, (pa,pu,pe,z), wp(WT[1],WT[2],WT[3],1);
+ideal JP = imap(H0, JH);
+"generators that vanish modulo", PRIME, ":", ngen - size(simplify(JP, 2));
+ideal GP = std(JP);
+"modulo", PRIME, ": Krull dimension of (F_1..F_r) in F_p[a0,u0,eta0,z] =", dim(GP), "; vector space dimension of the quotient =", vdim(GP), "; time", timer - t0;
+if (dim(GP) == 0) {
+  int n = 1; while (reduce(z^n, GP) != 0) { n++; }
+  "smallest n with z^n in (F_i) mod p:", n;
+  "CERTIFICATE HOLDS: 1 is in (f_1..f_r) Q[a0,u0,eta0]; nothing survives order 6 on the slice, for any complex values of the five constants";
+}
+quit;

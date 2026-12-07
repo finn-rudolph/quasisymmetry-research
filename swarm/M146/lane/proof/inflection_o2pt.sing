@@ -1,0 +1,43 @@
+// Inflection stratum, orders 1 and 2 at random points (numeric constants and point, modulo 32003): EXPLORATION.
+// The formal solution through a point P0 of {zeta = 0, Lam = 0} is computed order by order (all steps linear),
+// then the coefficients of zeta^1, zeta^2 of the cleared rows are evaluated.
+// Run from proof/ after  python3 inflection_layers.py 5 :
+//   for k in 1 2 3; do (echo "int trial = $k;"; cat inflection_o2pt.sing) | Singular -q; done
+ring r = 32003, (x2,y2,a2,u2,v2,x1,y1,a1,u1,v1,e1,e,u,v,a,x,y,z), dp;
+if (!defined(trial)) { int trial = 1; }
+poly dl = 7+trial; poly hF = 11*trial; poly hFF = 13+5*trial; poly omF = 17-trial; poly omG = 19+3*trial; poly lFG = 23*trial+1; poly lGG = 29-trial;
+poly hFFF=3; poly hFFFF=5; poly lFF=2; poly mFFF=7; poly mFFG=9; poly mFGG=4; poly mGGG=6;
+execute(read("inflection_layers.txt"));
+poly Om = omF + a*omG;
+poly Lam = 4*y + dl*(4*Om-17) - 8*x*(dl+4*y)*u - 32*x*y*v + 16*x*y*a;
+// random point: x,y,a,u,e numeric, v from Lam = 0
+poly x0 = 3+trial; poly y0 = 5*trial+2; poly a0 = 2*trial+9; poly u0 = 31-trial; poly e0 = 40+trial;
+poly Lv = subst(subst(subst(subst(Lam,x,x0),y,y0),a,a0),u,u0);
+poly v0 = -leadcoef(subst(Lv,v,0))/leadcoef(diff(Lv,v));
+map ser = r, x2,y2,a2,u2,v2,x1,y1,a1,u1,v1,e1, e0+e1*z, u0+u1*z+u2*z^2, v0+v1*z+v2*z^2, a0+a1*z+a2*z^2, x0+x1*z+x2*z^2, y0+y1*z+y2*z^2, z;
+poly xs = x0+x1*z+x2*z^2; poly ys = y0+y1*z+y2*z^2; poly as = a0+a1*z+a2*z^2; poly us = u0+u1*z+u2*z^2; poly vs = v0+v1*z+v2*z^2; poly es = e0+e1*z;
+poly Dz = dl - 2*ys + 2*as*z - 2*xs*z^2;
+poly Fx = Dz*diff(xs,z) - xs*(4*xs*z - 2*as + us);
+poly Fy = Dz*diff(ys,z) - ys*(vs + 2*as - 4*xs*z);
+poly Fa = Dz*diff(as,z) - (hF - as^2 - 2*dl*xs);
+poly Fu = ser(sh_u)*z*Dz*diff(us,z) - ser(Z_u);
+poly Fv = ser(sh_v)*z*Dz*diff(vs,z) - ser(Z_v);
+poly Fe = ser(sh_e)*z^2*Dz*diff(es,z) - ser(Z_e);
+matrix C;
+ideal FL;
+C = coeffs(Fx,z); FL = FL, C[1,1], C[2,1];
+C = coeffs(Fy,z); FL = FL, C[1,1], C[2,1];
+C = coeffs(Fa,z); FL = FL, C[1,1], C[2,1];
+C = coeffs(Fu,z); "trial", trial, ": order 0 of u-equation (should be 0):", C[1,1]; FL = FL, C[2,1], C[3,1];
+C = coeffs(Fv,z); FL = FL, C[2,1], C[3,1];
+C = coeffs(Fe,z); "   order 0 of eta-equation (should be 0):", C[1,1]; FL = FL, C[2,1], C[3,1];
+ideal SF = std(FL);
+"   flow to second order: dim, vdim, basis size (18 variables, 11 linear equations: expect 7, -1, 11):", dim(SF), vdim(SF), size(SF);
+ideal RR = Z_R0, Z_R1, Z_R2, Z_R3, Z_R4, Z_R5, Z_R6, Z_R7;
+ideal RS = ser(RR);
+int i;
+for (i=1;i<=8;i++) {
+  C = coeffs(RS[i],z);
+  "   row", i-1, ": order 0:", C[1,1], "  order 1 mod flow:", reduce(C[2,1],SF), "  order 2 mod flow:", reduce(C[3,1],SF);
+}
+quit;

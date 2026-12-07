@@ -1,0 +1,18 @@
+// Inflection stratum on the slice (field constants (3,5,7,2,11,13,17,19), x0 = 2, y0 = 5), orders 3, 4, 5, EXACT over Q.
+// Unknowns: a0,u0,eta0 (pa,pu,pe) and the constants mFGG, mGGG, mFFG, hFFF.
+// Uses inflection_slice5.txt written by inflection_slice5.sing.   Run from proof/:  Singular -q < inflection_slice5_test.sing
+//   (over Q; for a quick check modulo 32003:  (echo 'int USECHAR = 32003;'; cat inflection_slice5_test.sing) | Singular -q )
+if (!defined(USECHAR)) { int USECHAR = 0; }
+ring T = USECHAR, (mFFG,hFFF,mFGG,mGGG,pa,pu,pe), dp;
+execute(read("inflection_slice5.txt"));
+ideal N4 = N4_0, N4_1, N4_2, N4_3, N4_4, N4_5, N4_6, N4_7;
+ideal N5 = N5_0, N5_1, N5_2, N5_3, N5_4, N5_5, N5_6, N5_7;
+int i; int t0 = timer;
+"degrees of the order-5 numerators in (mFGG,mGGG,mFFG,hFFF) jointly:"; for (i=1;i<=8;i++) { deg(N5[i], intvec(1,1,1,1,0,0,0)); }
+ideal G4 = std(ideal(Theta3) + N4);
+"orders 3 and 4: dim (7 variables) =", dim(G4), "; time", timer - t0;
+ideal G5 = std(G4 + N5);
+"orders 3, 4 and 5: dim =", dim(G5), "; basis size", size(G5), "; time", timer - t0;
+if (dim(G5) == -1) { "the ideal of the conditions of orders 3, 4, 5 on the slice is the unit ideal"; }
+if (dim(G5) == 0) { "number of solutions (with multiplicity):", vdim(G5); }
+quit;

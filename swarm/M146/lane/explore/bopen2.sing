@@ -1,0 +1,11 @@
+// mod p: rows only (no prolongations), chart T=1, c*d != 0
+ring S = 32003, (T,c,d,a,u,v,e), dp;
+execute(read("../proof/Ptop.txt"));
+ring S1 = 32003, (c,d,a,u,v,e,w), dp;
+map ps = S, 1, c, d, a, u, v, e;
+ideal J = ps(P), w*c*d-1;
+int tm = rtimer;
+ideal G = slimgb(J);
+"rows only: dim", dim(G), "size", size(G), "time", rtimer-tm;
+if (size(G) < 10) { G; }
+quit;

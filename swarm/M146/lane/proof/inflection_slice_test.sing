@@ -1,0 +1,19 @@
+// Inflection stratum on the slice (field constants (3,5,7,2,11,13,17,19), x0 = 2, y0 = 5): dimension of the set of
+// (a0,u0,eta0; mFGG,mGGG,mFFG,hFFF,mFFF) satisfying the conditions of orders 3..q, for q = 3..NO.
+// Uses inflection_slice.txt written by inflection_slice.sing.  Run from proof/:
+//   Singular -q < inflection_slice_test.sing                                             (over Q, exact)
+//   (echo 'int USECHAR = 32003;'; cat inflection_slice_test.sing) | Singular -q           (modulo 32003)
+if (!defined(USECHAR)) { int USECHAR = 0; }
+if (!defined(NO)) { int NO = 6; }
+ring T = USECHAR, (mFFF,mFFG,hFFF,mFGG,mGGG,pa,pu,pe), dp;
+execute(read("inflection_slice.txt"));
+int q; int l; int t0 = timer; ideal G; ideal NQ;
+for (q=3; q<=NO; q++) {
+  NQ = 0;
+  for (l=0; l<=7; l++) { execute("NQ[l+1] = N" + string(q) + "_" + string(l) + ";"); }
+  G = std(G + NQ);
+  "conditions of orders 3 .. " + string(q) + ": dim (8 variables) =", dim(G), "; time", timer - t0;
+  if (dim(G) == 0) { "   number of solutions with multiplicity:", vdim(G); }
+  if (dim(G) == -1) { "   unit ideal: nothing survives order " + string(q) + " on the slice, for any value of the five constants"; }
+}
+quit;

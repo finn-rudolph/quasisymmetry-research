@@ -1,0 +1,16 @@
+LIB "elim.lib"; LIB "primdec.lib";
+ring S = 0, (T,c,d,a,u,v,e,mu), dp;
+execute(read("Ptop.txt"));
+execute(read("Ftop.txt"));
+int i;
+ideal Fix = F[1]-mu*T, F[2]-mu*c, F[3]-mu*d, F[4]-mu*a, F[5]-mu*u, F[6]-mu*v, F[7]-2*mu*e;
+ring S3 = 0, (T,c,d), dp;
+int m = 1;
+poly uu = m - T - 2*(c-d); poly vv = m + T + 2*(c-d); poly aa = c + d - (T+m)/2;
+poly ee = (uu-vv)*(m+uu+vv)/2;
+map ps = S, T,c,d,aa,uu,vv,ee,m;
+ideal J = ps(Fix);
+J;
+ideal G = std(J); "dim", dim(G); G;
+list pd = primdecGTZ(J); pd;
+quit;

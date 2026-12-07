@@ -1,0 +1,16 @@
+// Properties of Theta3 (result.md 6.2a).  Run from proof/:  Singular -q < theta_info.sing
+ring q0 = 0, (pa,pu,pe,px,py,dl,hF,hFF,omF,omG,lFF,lFG,lGG,mFGG,mGGG), dp;
+execute(read("inflection_theta3.txt"));
+int i; intvec w;
+"Theta3:", size(Theta3), "terms; total degree", deg(Theta3);
+for (i=1;i<=15;i++) { w = 0:15; w[i] = 1; "  degree in", var(i), ":", deg(Theta3, w); }
+// scaling weights: zeta=1/t: 2, x: -1, y: 3, a,u: 1, e: 2, dl: 3, hF,hFF: 2, omG,lFG: -1, lGG: -2, omF,lFF: 0
+"coefficient of the top power of pe:"; matrix C = coeffs(Theta3, pe); factorize(C[nrows(C),1]);
+"coefficient of lFF:"; factorize(diff(Theta3, lFF));
+w = 0:15; w[8] = 1; w[11] = 1; w[12] = 1; w[13] = 1;
+"degree jointly in (hFF, lFF, lFG, lGG):", deg(Theta3, w);
+"coefficients of hFF, lFG, lGG (factorized, number of terms of the last factor):";
+list f1 = factorize(diff(Theta3,hFF)); f1[2]; size(f1[1][size(f1[1])]);
+list f2 = factorize(diff(Theta3,lFG)); f2[2]; size(f2[1][size(f2[1])]);
+list f3 = factorize(diff(Theta3,lGG)); f3[2]; size(f3[1][size(f3[1])]);
+quit;

@@ -1,0 +1,32 @@
+ring R = 0, (t,ti,c,ci,d,di,a,u,v,e), dp;
+execute(read("top_alllarge.txt"));
+ideal TOR = t*ti-1, c*ci-1, d*di-1;
+intvec nu = 2,1,0,3,2,1,0,-1;
+ideal TT = T0,T1,T2,T3,T4,T5,T6,T7;
+ideal PPI; int i; poly q;
+ideal G0 = std(TOR);
+for (i=1;i<=8;i++) {
+  q = TT[i]*ci*di;
+  if (nu[i] >= 0) { q = q*ti^(nu[i]); } else { q = q*t^(-nu[i]); }
+  PPI[i] = reduce(q, G0);
+}
+ideal FLD = T_t, T_c, T_d, T_a, T_u, T_v, T_e;
+ring S = 0, (T,c,d,a,u,v,e), (wp(1,1,1,1,1,1,2));
+map phi = R, T, 0, c, 0, d, 0, a, u, v, e;
+ideal P = phi(PPI);
+ideal F = phi(FLD);
+for (i=1;i<=8;i++) { "P",i-1,": size", size(P[i]), "deg", deg(P[i]); }
+proc Dtop(poly f) { return(diff(f,T)*F[1]+diff(f,c)*F[2]+diff(f,d)*F[3]+diff(f,a)*F[4]+diff(f,u)*F[5]+diff(f,v)*F[6]+diff(f,e)*F[7]); }
+write(":w Ptop.txt", "ideal P = " + string(P) + ";");
+write(":w Ftop.txt", "ideal F = " + string(F) + ";");
+"P0 =", P[1];
+option(redSB);
+ideal G = std(P);
+"dim V(P) (affine cone):", dim(G), " mult:", mult(G);
+ideal P1 = P;
+for (i=1;i<=8;i++) { P1 = P1, Dtop(P[i]); }
+ideal G1 = std(P1);
+"with first prolongation: dim", dim(G1), "mult", mult(G1);
+"size of G1:", size(G1);
+write(":w G1top.txt", "ideal G1 = " + string(G1) + ";");
+quit;

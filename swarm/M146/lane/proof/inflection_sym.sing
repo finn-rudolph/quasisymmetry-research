@@ -1,0 +1,114 @@
+// Inflection stratum (result.md 6.2a), EXACT: the formal solution through the generic point of {zeta=0, Lam=0},
+// to order NO, with all constants and the point symbolic, and the coefficients rho_{l,q} of
+//      zeta^{N_l} * R_l(X(zeta)) = sum_q rho_{l,q} zeta^q      for the eight rows.
+// Run from proof/:   python3 inflection_layers.py 5 ; Singular -q < inflection_sym.sing        (NO = 4)
+//               or   (echo 'int NO = 3;'; cat inflection_sym.sing) | Singular -q               (NO = 3, faster)
+// Parameters: the constants that occur in the layers used, and the point (px,py,pa,pu,pe); v at the point is
+// solved from Lam = 0.  The unknown series coefficients X(k),Y(k),A(k),U(k),V(k),E(k) carry weight k and z weight 1
+// (a solved coefficient is stored as value*z^k), so the coefficient of zeta^q is the part of weighted degree q.
+if (!defined(NO)) { int NO = 4; }
+ring r = (0,dl,hF,hFF,omF,omG,lFF,lFG,lGG,mFGG,mGGG,px,py,pa,pu,pe),
+         (x,y,a,u,v,e,z,X(1..NO),Y(1..NO),A(1..NO),U(1..NO),V(1..NO),E(1..NO)), dp;
+intvec W = 1,1,1,1,1,1,1; int i; int k; int n;
+for (i=1;i<=6;i++) { for (k=1;k<=NO;k++) { W = W,k; } }
+poly hFFF=0; poly hFFFF=0; poly mFFF=0; poly mFFG=0;      // do not occur in the layers used (q <= 4)
+execute(read("inflection_layers.txt"));
+option(redSB);
+number pv = (4*py + dl*(4*(omF+pa*omG)-17) - 8*px*(dl+4*py)*pu + 16*px*py*pa)/(32*px*py);
+proc hpart(poly f, int q) { return(jet(f,q,W) - jet(f,q-1,W)); }
+// truncated substitution of the series S[1..6] (for x,y,a,u,v,e) into a polynomial f in x,y,a,u,v,e,z
+proc tsub(poly f, list S) {
+  int i; int j; list PW; list one; poly t; poly s; intvec ev; poly res = 0;
+  intvec mxe = 0,0,0,0,0,0; poly g = f;
+  while (g != 0) { ev = leadexp(g); g = g - lead(g); for (i=1;i<=6;i++) { if (ev[i] > mxe[i]) { mxe[i] = ev[i]; } } }
+  for (i=1;i<=6;i++) { one = list(poly(1)); for (j=1;j<=mxe[i];j++) { one[j+1] = jet(one[j]*S[i], NO, W); } PW[i] = one; }
+  while (f != 0) {
+    t = lead(f); f = f - t; ev = leadexp(t);
+    if (ev[7] <= NO) {
+      s = leadcoef(t)*z^ev[7];
+      for (i=1;i<=6;i++) { if (ev[i] > 0) { s = jet(s*PW[i][ev[i]+1], NO, W); } }
+      res = res + s;
+    }
+  }
+  return(jet(res, NO, W));
+}
+// current images of the unknowns: IMG[i][k] for the k-th coefficient of the i-th series (x,y,a,u,v,e)
+list IMG; ideal J;
+J = X(1..NO); IMG[1] = J; J = Y(1..NO); IMG[2] = J; J = A(1..NO); IMG[3] = J;
+J = U(1..NO); IMG[4] = J; J = V(1..NO); IMG[5] = J; J = E(1..NO); IMG[6] = J;
+list BASE = poly(px), poly(py), poly(pa), poly(pu), poly(pv), poly(pe);
+proc ser(int i) { poly s = BASE[i]; int k; for (k=1;k<=NO;k++) { s = s + IMG[i][k]; } return(s); }
+proc dser(int i) { poly s = 0; int k; for (k=1;k<=NO;k++) { s = s + k*IMG[i][k]; } return(s); }
+proc resid() {
+  list S = ser(1), ser(2), ser(3), ser(4), ser(5), ser(6);
+  poly Dz = dl - 2*S[2] + 2*S[3]*z - 2*S[1]*z^2;
+  ideal F;
+  F[1] = jet(Dz*dser(1) - z*S[1]*(4*S[1]*z - 2*S[3] + S[4]), NO, W);
+  F[2] = jet(Dz*dser(2) - z*S[2]*(S[5] + 2*S[3] - 4*S[1]*z), NO, W);
+  F[3] = jet(Dz*dser(3) - z*(hF - S[3]^2 - 2*dl*S[1]), NO, W);
+  F[4] = jet(tsub(sh_u,S)*Dz*dser(4), NO, W) - tsub(Z_u,S);
+  F[5] = jet(tsub(sh_v,S)*Dz*dser(5), NO, W) - tsub(Z_v,S);
+  F[6] = jet(tsub(sh_e,S)*z*Dz*dser(6), NO, W) - tsub(Z_e,S);
+  return(F);
+}
+ideal F; ideal G; ideal EQ; int t0 = timer; ideal DENS; poly DN; ideal UNK; ideal DETN; ideal DETD;
+F = resid();
+"order 0 (Lam = 0 at the point): ", hpart(F[4],0), hpart(F[5],0), hpart(F[6],0);
+for (n=1; n<=NO; n++) {
+  F = resid();
+  EQ = hpart(F[1],n), hpart(F[2],n), hpart(F[3],n), hpart(F[4],n), hpart(F[5],n);
+  if (n >= 2) { EQ = EQ, hpart(F[6],n); }
+  EQ = subst(EQ, z, 1);
+  // determinant of the linear system of this order
+  UNK = X(n), Y(n), A(n), U(n), V(n); if (n >= 2) { UNK = UNK, E(n-1); }
+  matrix MM[size(UNK)][size(UNK)];
+  for (i=1;i<=size(UNK);i++) { for (k=1;k<=size(UNK);k++) { MM[i,k] = diff(EQ[i], UNK[k]); } }
+  DN = det(MM); DETN[n] = numerator(leadcoef(DN)); DETD[n] = denominator(leadcoef(DN)); kill MM;
+  G = std(EQ);
+  if (n == 1) { "the eta-equation at order zeta^(-1), modulo the others:", reduce(subst(hpart(F[6],1),z,1), G); }
+  IMG[1][n] = reduce(X(n),G)*z^n; IMG[2][n] = reduce(Y(n),G)*z^n; IMG[3][n] = reduce(A(n),G)*z^n;
+  IMG[4][n] = reduce(U(n),G)*z^n; IMG[5][n] = reduce(V(n),G)*z^n;
+  if (n >= 2) { IMG[6][n-1] = reduce(E(n-1),G)*z^(n-1); }
+  // common denominator of the solved coefficients of this order (the determinant of the linear system, up to units)
+  DN = 1; for (i=1;i<=5;i++) { DN = DN*denominator(leadcoef(IMG[i][n])); }
+  if (n >= 2) { DN = DN*denominator(leadcoef(IMG[6][n-1])); }
+  DENS[n] = DN;
+  "order", n, "solved (", size(G), "linear equations ); time", timer - t0;
+}
+list S = ser(1), ser(2), ser(3), ser(4), ser(5), ser(6);
+ideal RR = Z_R0, Z_R1, Z_R2, Z_R3, Z_R4, Z_R5, Z_R6, Z_R7;
+poly rho; int q; int l; string st;
+ideal NUM3; ideal DEN3; ideal NUM4; ideal DEN4;
+for (l=1; l<=8; l++) {
+  rho = tsub(RR[l], S);
+  st = "R" + string(l-1) + ": rho_q = 0 for q =";
+  for (q=0; q<=NO; q++) { if (hpart(rho,q) == 0) { st = st + " " + string(q); } }
+  st; 
+  NUM3[l] = numerator(leadcoef(hpart(rho,3))); DEN3[l] = denominator(leadcoef(hpart(rho,3)));
+  if (hpart(rho,3) == 0) { NUM3[l] = 0; DEN3[l] = 1; }
+  if (NO >= 4) { NUM4[l] = numerator(leadcoef(hpart(rho,4))); DEN4[l] = denominator(leadcoef(hpart(rho,4)));
+                 if (hpart(rho,4) == 0) { NUM4[l] = 0; DEN4[l] = 1; } }
+  "   time", timer - t0;
+}
+ring q0 = 0, (pa,pu,pe,px,py,dl,hF,hFF,omF,omG,lFF,lFG,lGG,mFGG,mGGG), dp;
+ideal NUM3 = imap(r, NUM3); ideal DEN3 = imap(r, DEN3); ideal DENS = imap(r, DENS);
+"irreducible factors of the denominators of the solved series coefficients (the points where one of them vanishes are excluded):";
+for (l=1; l<=NO; l++) { "  order", l, ":", factorize(DENS[l], 1); }
+ideal DETN = imap(r, DETN); ideal DETD = imap(r, DETD);
+"determinants of the linear systems (numerator factors; denominator factors):";
+for (l=1; l<=NO; l++) { "  order", l, ": numerator:"; factorize(DETN[l]); "     denominator:", factorize(DETD[l], 1); }
+"Theta3 := numerator of rho_{0,3}:", size(NUM3[1]), "terms, degree", deg(NUM3[1]), "; denominator:"; factorize(DEN3[1]);
+"order 3: rho_{l,3} = (cofactor) * Theta3 ?";
+for (l=2; l<=8; l++) {
+  if (NUM3[l] == 0) { "  R" + string(l-1) + ": rho_3 = 0"; }
+  else { "  R" + string(l-1) + ": numerator divisible by Theta3:", reduce(NUM3[l], std(NUM3[1])) == 0, "; quotient and denominator:";
+         factorize(NUM3[l]/NUM3[1]); factorize(DEN3[l]); }
+}
+write(":w inflection_theta.txt", "poly Theta3 = " + string(NUM3[1]) + ";");
+if (NO >= 4) {
+  ideal NUM4 = imap(r, NUM4); ideal DEN4 = imap(r, DEN4);
+  for (l=1; l<=8; l++) { "  R" + string(l-1) + ": numerator of rho_4:", size(NUM4[l]), "terms, degree", deg(NUM4[l]);
+    write(":a inflection_theta.txt", "poly N4_" + string(l-1) + " = " + string(NUM4[l]) + ";"); }
+}
+"total time", timer - t0;
+quit;

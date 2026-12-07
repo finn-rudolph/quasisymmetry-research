@@ -1,0 +1,7 @@
+ring P = 0, (t,a,c0,d0,kap,dl,hF,hFF,hFFF,omG,lFF,lFG,lGG), dp;
+execute("ideal I = " + read("fam21_coeffs.txt") + ";");
+ideal J = sat(I, d0*dl*hF)[1];
+"saturation by d0*dl*hF:"; J;
+ideal G = std(I);
+"std I:"; G;
+quit;

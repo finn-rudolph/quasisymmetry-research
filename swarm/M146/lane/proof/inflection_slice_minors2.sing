@@ -1,0 +1,40 @@
+// Variant of inflection_slice_minors.sing (same mathematics, see there): the three 6x6 minors of [M | b] with rows
+// (1,3,4,5; two of 8,9,10) are expanded WITHOUT reduction modulo the constant-free conditions, and one Groebner basis
+// of  FREE + (these minors)  in k[a0,u0,eta0] is computed.  Unit ideal  ==>  nothing survives order 6 on the slice,
+// whatever the five constants are.      Singular -q < inflection_slice_minors2.sing        (over Q)
+//                                       (echo 'int USECHAR = 32003;'; cat inflection_slice_minors2.sing) | Singular -q
+if (!defined(SLICEFILE)) { string SLICEFILE = "inflection_slice.txt"; }
+if (!defined(USECHAR)) { int USECHAR = 0; }
+ring T = USECHAR, (mFFF,mFFG,hFFF,mFGG,mGGG,pa,pu,pe), dp;
+execute(read(SLICEFILE));
+int q; int l; int i; int j; int t0 = timer; poly f; intvec wm = 1,1,1,1,1,0,0,0;
+ideal FREE; ideal REST;
+for (q=3; q<=6; q++) { for (l=0; l<=7; l++) {
+  execute("f = N" + string(q) + "_" + string(l) + ";");
+  if (f != 0) { if (deg(f, wm) == 0) { FREE = FREE, f; } else { if (deg(f,wm) > 1) { "NOT AFFINE"; } REST = REST, f; } }
+} }
+FREE = simplify(FREE, 2); REST = simplify(REST, 2);
+int nr = size(REST);
+matrix AUG[nr][6];
+for (i=1; i<=nr; i++) {
+  for (j=1; j<=5; j++) { AUG[i,j] = diff(REST[i], var(j)); }
+  f = REST[i]; for (j=1; j<=5; j++) { f = subst(f, var(j), 0); } AUG[i,6] = f;
+}
+"characteristic", USECHAR, "; rows", nr, "; terms of b in rows 1,3,4,5,8,9,10:", size(AUG[1,6]), size(AUG[3,6]), size(AUG[4,6]), size(AUG[5,6]), size(AUG[8,6]), size(AUG[9,6]), size(AUG[10,6]);
+// 4x4 block of rows 1,3,4,5 in the columns (mFFG,hFFF,mFGG,mGGG); the column mFFF vanishes in these rows
+intvec base = 1,3,4,5; intvec rw; matrix SUBM[6][6]; ideal MIN; int k;
+list PR = intvec(8,9), intvec(9,10), intvec(8,10);
+for (k=1; k<=3; k++) {
+  rw = base, PR[k];
+  for (i=1; i<=6; i++) { for (j=1; j<=6; j++) { SUBM[i,j] = AUG[rw[i],j]; } }
+  f = det(SUBM); f = f / leadcoef(f);
+  MIN[k] = f;
+  "minor of rows", string(rw), ": terms", size(f), ", degree", deg(f), "; time", timer - t0;
+}
+ring T3 = USECHAR, (pa,pu,pe), dp;
+ideal J = imap(T, FREE), imap(T, MIN);
+"generators:", size(J), "; computing the Groebner basis in k[a0,u0,eta0] ...";
+ideal G = slimgb(J);
+"dim =", dim(G), "; time", timer - t0;
+if (dim(G) == -1) { "UNIT IDEAL in characteristic " + string(USECHAR) + ": nothing survives order 6 on the slice, whatever the five constants are"; }
+quit;

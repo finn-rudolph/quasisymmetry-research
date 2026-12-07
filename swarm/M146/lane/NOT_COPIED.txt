@@ -1,0 +1,6 @@
+Files of ~/Code/lanes/M146 not copied (over 2 MB): sha256, size in bytes, path (relative to it)
+
+243ae8e49c95c03b7c3432e30f1d4e54a35e734497ba4ccd5695b4fbdadecbb1  2378752  explore/alive_pole.npy
+c8375550554b2968767262f0baf1f6ecfd592a2bc0a7ab346551fd0a698c47cb  2901526  explore/trop1_pole.out
+66aec051e485486dca6f1987398f56236ce8e707d75a9dd1730c73fa0fe122ef  15652835  explore/trop2_pole.sing
+b7b2d0ab43eccdffcbcff681065464b55c2f59d381add907b956d565e9b9d6d5  8525468  explore/trop2_zero.sing

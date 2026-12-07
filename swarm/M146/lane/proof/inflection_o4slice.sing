@@ -1,0 +1,21 @@
+// Inflection stratum, order 4 (result.md 6.2a): the conditions of orders 3 and 4 on a slice, EXACT over Q.
+// The constants and (x0,y0) are fixed rational numbers; the unknowns are a0, u0, eta0 (pa,pu,pe).
+// Uses inflection_theta4.txt (numerators of rho_{l,3}, rho_{l,4} from inflection_sym.sing with NO = 4).
+// Run from proof/:  Singular -q < inflection_o4slice.sing
+ring T = 0, (pa,pu,pe), dp;
+poly dl = 3; poly hF = 5; poly hFF = 7; poly omF = 2; poly omG = 11; poly lFF = 13; poly lFG = 17; poly lGG = 19;
+poly mFGG = 23; poly mGGG = 29; poly px = 2; poly py = 5;                 // phi = dl - 2*py = -7, x0*y0*phi != 0
+execute(read("inflection_theta4.txt"));
+ideal N = N4_0, N4_1, N4_2, N4_3, N4_4, N4_5, N4_6, N4_7;
+int i;
+ideal G = std(ideal(Theta3, N[1]));
+"slice x0 = 2, y0 = 5: dim {Theta3 = 0} =", dim(std(Theta3)), ";  dim {Theta3 = rho_{0,4} = 0} =", dim(G), ", degree", mult(G);
+"rho_{l,4} in the ideal (Theta3, rho_{0,4}) for l = 1,3,4,5,6:";
+for (i=2;i<=7;i++) { if (i != 3) { "   l =", i-1, ":", reduce(N[i], G) == 0; } }
+"rho_{2,4}, rho_{7,4} in that ideal:", reduce(N[3], G) == 0, reduce(N[8], G) == 0;
+ideal G2 = std(G + ideal(N[3]));
+"dim {Theta3 = rho_{0,4} = rho_{2,4} = 0} =", dim(G2), ", number of points (with multiplicity)", vdim(G2);
+"rho_{7,4} in the ideal (Theta3, rho_{0,4}, rho_{2,4}):", reduce(N[8], G2) == 0;
+ideal G3 = std(G2 + ideal(N[8])); "dim after adding rho_{7,4}:", dim(G3), ", number of points", vdim(G3);
+ideal G4 = std(G + ideal(N[8])); "dim {Theta3 = rho_{0,4} = rho_{7,4} = 0} =", dim(G4), ", number of points", vdim(G4);
+quit;
