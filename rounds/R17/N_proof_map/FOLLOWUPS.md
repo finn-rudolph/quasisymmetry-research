@@ -8,7 +8,7 @@ open item here (the user, 6 Dec).
 |---|---|---|---|
 | (X89) | N = 0 uniformly (threefold half; not planned by S2) | X89 | running since 6 Dec 21:21 |
 | S2-1 | One argument for invariant curves and surfaces | M146 (independent, Fable) | brief writer |
-| S2-2 | The rows, certified and written down | M145 (Opus) | brief writer |
+| S2-2 | The rows, certified and written down | M145 (Opus) | running since 6 Dec 21:51 (the brief writer's first test did the symbolic comparison) |
 | S2-3 | Geometric dominance (X88 open question 2) | - | open; after or beside X89 |
 | S2-4 | The composition as a short text | M147 (Opus) | running since 6 Dec 21:48 |
 | S2-5 | A valuation lemma and a certificate format | - | open; after S2-1 to S2-3 |

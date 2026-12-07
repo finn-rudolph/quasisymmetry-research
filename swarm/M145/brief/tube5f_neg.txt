@@ -1,0 +1,66 @@
+== neg hFFGG
+n=3: pure coefficient of X_n = -12 i Kb^2 (M126 Lemma 4.2: -12 i Kb^2)
+n=4: pure coefficient of X_n = -24 i Kb^2 (M126 Lemma 4.2: -24 i Kb^2)
+n=5: pure coefficient of X_n = -40 i Kb^2 (M126 Lemma 4.2: -40 i Kb^2)
+level 3: (H - h)_2 = C3 (Z^2/(2K^2) + Z Zb/(K Kb) + Zb^2/(2Kb^2)), C3 of X64
+level 3: (W - w)_1 = 0 after the sextupole
+L4_W11 agrees symbolically (126 terms)
+L4_H03 agrees symbolically (363 terms)
+L4_H12 agrees symbolically (331 terms)
+L4_H21 agrees symbolically (331 terms)
+L4_H30 agrees symbolically (363 terms)
+L5_W12 agrees symbolically (990 terms)
+L5_W21 agrees symbolically (990 terms)
+L5_H04 DIFFERS: 1 terms of difference
+L5_H13 DIFFERS: 2 terms of difference
+L5_H22 DIFFERS: 3 terms of difference
+L5_H31 DIFFERS: 2 terms of difference
+L5_H40 DIFFERS: 1 terms of difference
+W03 zero after the quintupole
+W30 zero after the quintupole
+MISMATCH
+exit 1
+== neg laplace
+n=3: pure coefficient of X_n = -12 i Kb^2 (M126 Lemma 4.2: -12 i Kb^2)
+n=4: pure coefficient of X_n = -24 i Kb^2 (M126 Lemma 4.2: -24 i Kb^2)
+n=5: pure coefficient of X_n = -40 i Kb^2 (M126 Lemma 4.2: -40 i Kb^2)
+level 3: C3 DIFFERS
+level 3: (W - w)_1 = 0 after the sextupole
+L4_W11 DIFFERS: 32 terms of difference
+L4_H03 DIFFERS: 85 terms of difference
+L4_H12 DIFFERS: 76 terms of difference
+L4_H21 DIFFERS: 76 terms of difference
+L4_H30 DIFFERS: 85 terms of difference
+L5_W12 DIFFERS: 239 terms of difference
+L5_W21 DIFFERS: 239 terms of difference
+L5_H04 DIFFERS: 680 terms of difference
+L5_H13 DIFFERS: 624 terms of difference
+L5_H22 DIFFERS: 567 terms of difference
+L5_H31 DIFFERS: 624 terms of difference
+L5_H40 DIFFERS: 680 terms of difference
+W03 zero after the quintupole
+W30 zero after the quintupole
+MISMATCH
+exit 1
+== neg area
+n=3: pure coefficient of X_n = -12 i Kb^2 (M126 Lemma 4.2: -12 i Kb^2)
+n=4: pure coefficient of X_n = -24 i Kb^2 (M126 Lemma 4.2: -24 i Kb^2)
+n=5: pure coefficient of X_n = -40 i Kb^2 (M126 Lemma 4.2: -40 i Kb^2)
+level 3: (H - h)_2 = C3 (Z^2/(2K^2) + Z Zb/(K Kb) + Zb^2/(2Kb^2)), C3 of X64
+level 3: (W - w)_1 = 0 after the sextupole
+L4_W11 DIFFERS: 4 terms of difference
+L4_H03 DIFFERS: 7 terms of difference
+L4_H12 DIFFERS: 2 terms of difference
+L4_H21 DIFFERS: 2 terms of difference
+L4_H30 DIFFERS: 7 terms of difference
+L5_W12 DIFFERS: 75 terms of difference
+L5_W21 DIFFERS: 75 terms of difference
+L5_H04 DIFFERS: 190 terms of difference
+L5_H13 DIFFERS: 99 terms of difference
+L5_H22 DIFFERS: 66 terms of difference
+L5_H31 DIFFERS: 99 terms of difference
+L5_H40 DIFFERS: 190 terms of difference
+W03 zero after the quintupole
+W30 zero after the quintupole
+MISMATCH
+exit 1
