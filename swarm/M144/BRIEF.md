@@ -1,3 +1,10 @@
+# M144: the status of [9ff16166], (N) near the circle without a tube bound; a reading check
+
+Started 2026-12-06 21:14 as checking agent Q2 (Claude Opus 5.5, xhigh; no brief writer); made a lane by the user
+before its referee. The text below is Q2's prompt unchanged. Its output, written as
+`rounds/R17/check_9ff16166/REVIEW.md`, is now `swarm/M144/result.md`. Cores 14-15, no time limit set (it ended
+after about 13 minutes).
+
 You are Q2, a checking agent of round 17 of the quasisymmetry swarm (repository `~/Code/mhd`, branch `swarm`). You
 are not a lane: you referee the status of one fact, reading only.
 

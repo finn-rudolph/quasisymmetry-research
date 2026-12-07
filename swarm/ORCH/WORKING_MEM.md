@@ -24,9 +24,9 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Q1 -> lane M143** (ended 21:24, moved to `swarm/M143/`: BRIEF.md, result.md): Question A answered yes, composition
   ACCEPTED by its own reading; proposes [d1f7594a] proved and a new fact. Referee running (Agent tool, Opus xhigh,
   cores 14-15).
-- **Q2** (checking agent, Opus xhigh, cores 14-15, started 21:14): [9ff16166], `rounds/R17/check_9ff16166/`. When it
-  ends: `git mv` to `swarm/M144/` (PROMPT.md -> BRIEF.md with a header as M143's; its REVIEW.md -> result.md; review/
-  -> work/), a row in the lanes table, then the usual referee (the user's decision).
+- **Q2 -> lane M144** (ended 21:28, moved to `swarm/M144/`): field form of [9ff16166] follows from (N) (ACCEPTED by its
+  own reading); "equivalently" rejected as graph text; proposes a split (F) proved, (L) open, optional (D) open.
+  Referee running (Agent tool, Opus xhigh, cores 14-15).
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:

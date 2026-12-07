@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:24 by the orchestrator
+Last updated 2026-12-06 21:27 by the orchestrator
 
 # Round 17: lanes
 
@@ -11,7 +11,7 @@ Agents that are not lanes: **S2** (the user, 6 Dec): strategy agent, Opus xhigh,
 (no gap found; 302k tokens, 83 tool uses, 17 min); a short LaTeX proof map of (N) (statements, implication diagram, hand vs. computer, length estimate, simplification
 potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (the user, 6 Dec): checking agents
 (candidates 6 and 7), Opus xhigh, cores 14-15 shared, started 6 Dec 21:14; each becomes a lane before its referee
-(the user): Q1 is M143 (Question A on flat tubes [d1f7594a]); Q2 (`rounds/R17/check_9ff16166/`) will be M144.
+(the user): Q1 is M143 (Question A on flat tubes [d1f7594a]), Q2 is M144 ([9ff16166]).
 
 ## Open items carried over
 
@@ -56,3 +56,4 @@ this table: the ID in the first column, the State in the last, starting with END
 |---|---|---|---|---|
 | X89 | N = 0 uniformly: the generic affine velocity fibre is empty at every profile; a uniform, readable replacement for (T)'s threefold case tree ([866bc8b6]) | in the repository, Astra max, cores 0-13, 6 GB, cluster | 2026-12-06 21:21, 5 h | RUNNING: brief `swarm/X89/BRIEF.md` (first test mod p: fibre empty in 16 cases; obstruction at q0) |
 | M143 | Question A on flat tubes [d1f7594a]: does real (R5) at h_F != 0 with X80's Killing from the axis settle it? (reading check) | in the repository, started as checking agent Q1 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:24) | REFEREE: result: composition ACCEPTED (by hand), A answered yes; referee running (`swarm/M143/`) |
+| M144 | The status of [9ff16166], (N) near the circle without a tube bound: does (N) give it; is the stated equivalence right? (reading check) | in the repository, started as checking agent Q2 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:28) | REFEREE: result: field form follows from (N), ACCEPTED; equivalence rejected as graph text; split proposed; referee running (`swarm/M144/`) |
