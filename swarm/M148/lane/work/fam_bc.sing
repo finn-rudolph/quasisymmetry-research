@@ -1,0 +1,71 @@
+// Families (b) and (c): leading and next forms of rows R0, R1 (and the leading forms of all rows) in the coordinates
+//   side 1 (family (b)): (a, u, V = v, rho = r2 = A + e),  X = d      [v large]
+//   side 2 (family (c)): (a, V = u, u' = v, rho = s2 = A - e), X = c  [u large]
+// for the weights  (a, small, V, rho) = (1,1,2,2), (2,2,3,4), (3,3,4,6).
+// "small" is the bounded-slope variable (u on side 1, v on side 2), "V" the large one.
+// Checks (each prints OK or FAIL):
+//  C1  weights (1,1,2,2): leading form of row l = cof_l * Lam, Lam = 9a^2+12a*small+8small^2+8*X*V-8rho,
+//      cof_l = (monomial in t,c,d) * V^j  (times (3a+4small)*3/4 for row 5)
+//  C2  weights (1,1,2,2), point (a,small,V,rho) = (1,u1,mu,rho2), rho2 = X*mu+u1^2+3/2*u1+9/8 (Lam = 0 there):
+//      N_1*cof_0 - N_0*cof_1 = (unit) * mu^4 * Theta,  Theta = 256*u1*mu*X+96*u1^2+328*mu*X+104*u1-81
+//  C3  weights (2,2,3,4) and (3,3,4,6): leading form of row l = cof_l * Lam4, Lam4 = 9a^2+12a*small+8small^2-8rho;
+//      point (1,u1,mu,u1^2+3/2*u1+9/8):  N_1*cof_0 - N_0*cof_1 = (unit) * mu^4 * (96*u1^2+104*u1-81)
+//  C4  96u^3-632u^2-1293u-288 and 96u^2+104u-81 are irreducible over Q
+ring R = 0,(z,rho,a,u,v,e,u1,mu,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+map sb1 = R, z,rho,a,u,v,rho-A,u1,mu,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map sb2 = R, z,rho,a,u,v,A-rho,u1,mu,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+ideal SUBROWS1; ideal SUBROWS2; poly p, g;
+int l;
+for (l=1;l<=8;l++) { p = ROWS[l]; g = sb1(p); SUBROWS1[l] = reduce(g,TOR); g = sb2(p); SUBROWS2[l] = reduce(g,TOR); }
+
+proc lead2(poly g, int ws, int wV, int wrho, int side)
+{ // returns list(leading form, next form, weight)
+  def Rr = basering;
+  poly gg;
+  if (side==1) { map gr = Rr, z,rho*z^wrho,a*z^ws,u*z^ws,v*z^wV,e,u1,mu,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; gg = gr(g); }
+  else         { map gr2 = Rr, z,rho*z^wrho,a*z^ws,u*z^wV,v*z^ws,e,u1,mu,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; gg = gr2(g); }
+  matrix cf = coeffs(gg, z); int n = nrows(cf);
+  return(list(cf[n,1], cf[n-1,1], n-1));
+}
+
+int side, k, ok; list L0, L1, Ll; poly Lam, Lam4, sm, V, X, cof0, cof1, n0, n1, q, Theta, lhs, quo;
+intvec WS = 1,2,3; intvec WV = 2,3,4; intvec WR = 2,4,6;
+for (side=1; side<=2; side++)
+{
+  printf("================ side %s (family %s) ================", side, "bc"[side]);
+  if (side==1) { sm = u; V = v; X = d; } else { sm = v; V = u; X = c; }
+  Lam  = 9*a^2+12*a*sm+8*sm^2+8*X*V-8*rho;
+  Lam4 = 9*a^2+12*a*sm+8*sm^2-8*rho;
+  for (k=1; k<=3; k++)
+  {
+    printf("--- weights (a, small, V, rho) = (%s,%s,%s,%s)", WS[k], WS[k], WV[k], WR[k]);
+    ok = 1;
+    for (l=1; l<=8; l++)
+    {
+      if (side==1) { Ll = lead2(SUBROWS1[l], WS[k], WV[k], WR[k], side); } else { Ll = lead2(SUBROWS2[l], WS[k], WV[k], WR[k], side); }
+      if (k==1) { q = Ll[1] / Lam; if (q*Lam != Ll[1]) { ok = 0; } } else { q = Ll[1] / Lam4; if (q*Lam4 != Ll[1]) { ok = 0; } }
+      printf("row %s: weight %s, cofactor %s", l-1, Ll[3], q);
+      if (l==1) { L0 = Ll; cof0 = q; }
+      if (l==2) { L1 = Ll; cof1 = q; }
+    }
+    if (ok) { "C1/C3 leading forms divisible by Lam resp. Lam4: OK"; } else { "C1/C3: FAIL"; }
+    // the point
+    if (k==1) { q = X*mu+u1^2+3/2*u1+9/8; } else { q = u1^2+3/2*u1+9/8; }
+    if (side==1) { map pt = R, z,q,1,u1,mu,e,u1,mu,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+    else         { map pt = R, z,q,1,mu,u1,e,u1,mu,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+    n0 = L0[2]; n1 = L1[2];
+    lhs = reduce(pt(n1)*pt(cof0) - pt(n0)*pt(cof1), TOR);
+    if (k==1) { Theta = 256*u1*mu*X+96*u1^2+328*mu*X+104*u1-81; } else { Theta = 96*u1^2+104*u1-81; }
+    quo = lhs / Theta;
+    if (quo*Theta == lhs and quo != 0) { printf("C2/C3 comparison of rows 0,1: N1*cof0 - N0*cof1 = (%s) * (%s): OK", quo, Theta); }
+    else { "C2/C3 comparison: FAIL"; lhs; }
+    printf("    cof0 = %s, cof1 = %s at the point", pt(cof0), pt(cof1));
+  }
+}
+"C4:"; factorize(96*u1^3-632*u1^2-1293*u1-288); factorize(96*u1^2+104*u1-81);
+quit;

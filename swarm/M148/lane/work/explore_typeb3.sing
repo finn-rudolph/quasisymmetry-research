@@ -1,0 +1,63 @@
+// EXPLORATION (not relied on), continuation of explore_typeb.sing, with SYMBOLIC constants (Groebner basis of the invariance conditions):
+// is the curve {G(a,v) = 0} D-invariant?  Remainder of DG modulo G with respect to v:  r1(a) v + r0(a).
+// If Gamma = {G = 0} (G irreducible in v) then r1 = r0 = 0 identically in a and in the free coordinate d.
+ring R = 0,(a,v,lam,l1,l2,l3,t,ti,c,ci,d,di,u,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+execute(read("../rows/field.txt"));
+ring R2 = 0,(a,v,d,di,lam,l1,l2,l3,t,ti,c,ci,u,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+map num = R, a,v,lam,l1,l2,l3,t,ti,c,ci,d,di,u,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly D_t = num(D_t); poly D_c = num(D_c); poly D_d = num(D_d); poly D_a = num(D_a);
+poly D_u = num(D_u); poly D_v = num(D_v); poly D_e = num(D_e);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+poly tau0 = 2*(c+d) - dl*t; poly tau = -2*a + tau0; poly sig = dl*t + 2*(c-d);
+poly Da = -a^2 - 2*c*dl*t + hF;
+proc DB(poly g)
+{
+  poly th = t*(diff(g,t) - ti^2*diff(g,ti)) + lam*c*(diff(g,c) - ci^2*diff(g,ci)) + l1*diff(g,lam) + l2*diff(g,l1) + l3*diff(g,l2);
+  poly dd = d*(diff(g,d) - di^2*diff(g,di));
+  return(reduce(th*tau + dd*(v - sig), TOR));
+}
+proc DAV(poly F, poly Dv)      // D of a polynomial in a, v with coefficients on B
+{
+  poly r = diff(F,a)*Da + diff(F,v)*Dv;
+  matrix ca = coeffs(F, a); int i, j; matrix cv; poly co;
+  for (i=1; i<=nrows(ca); i++)
+  {
+    cv = coeffs(ca[i,1], v);
+    for (j=1; j<=nrows(cv); j++) { co = cv[j,1]; if (co != 0) { r = r + a^(i-1)*v^(j-1)*DB(co); } }
+  }
+  return(reduce(r, TOR));
+}
+poly ub = lam*tau - sig;
+poly Dub = reduce(diff(ub,a)*Da + DB(subst(ub,a,0)) + a*DB(diff(ub,a)), TOR);
+poly rho = reduce(Dub + ub^2, TOR);
+poly Apol = D_u - e + u^2;
+map f0 = R2, a,v,d,di,lam,l1,l2,l3,t,ti,c,ci,ub,0,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly etab = reduce(rho - f0(Apol), TOR);
+map f = R2, a,v,d,di,lam,l1,l2,l3,t,ti,c,ci,ub,etab,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly Dv = reduce(f(D_v), TOR);
+poly G = reduce(DAV(etab, Dv) - f(D_e), TOR);
+"number of terms of G:"; size(G);
+poly DG = DAV(G, Dv);
+"number of terms of DG, degree in v:"; size(DG), deg(DG, intvec(0,1));
+matrix cg = coeffs(G, v); matrix ch = coeffs(DG, v);
+poly g0 = cg[1,1]; poly g1 = cg[2,1]; poly g2 = cg[3,1];
+poly h0 = ch[1,1]; poly h1 = ch[2,1]; poly h2 = ch[3,1]; poly h3 = 0; if (nrows(ch) > 3) { h3 = ch[4,1]; }
+poly k2 = reduce(g2*h2 - h3*g1, TOR); poly k1 = reduce(g2*h1 - h3*g0, TOR); poly k0 = reduce(g2*h0, TOR);
+poly r1 = reduce(g2*k1 - k2*g1, TOR); poly r0 = reduce(g2*k0 - k2*g0, TOR);
+"terms of r1, r0; degrees in a:"; size(r1), size(r0), deg(r1, intvec(1)), deg(r0, intvec(1));
+// coefficients with respect to a, d, di
+matrix c1 = coef(r1, a*d*di); matrix c0 = coef(r0, a*d*di);
+"number of coefficient conditions from r1, r0:"; ncols(c1), ncols(c0);
+ideal I; int j;
+for (j=1; j<=ncols(c1); j++) { I[size(I)+1] = c1[2,j]; }
+for (j=1; j<=ncols(c0); j++) { I[size(I)+1] = c0[2,j]; }
+I = I + ideal(t*ti-1, c*ci-1);
+"shortest conditions:";
+for (j=1; j<=size(I); j++) { if (size(I[j]) <= 3) { I[j]; } }
+option(redSB);
+"Groebner basis of all conditions, SYMBOLIC constants (variables lam,l1,l2,l3,t,ti,c,ci and the constants):";
+ideal GB = std(I); size(GB);
+for (j=1; j<=size(GB); j++) { if (size(GB[j]) <= 8) { GB[j]; } }
+"is 2*lam+1 in the ideal (remainder must be 0):"; reduce(2*lam+1, GB);
+quit;

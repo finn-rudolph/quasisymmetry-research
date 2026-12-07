@@ -1,0 +1,51 @@
+// Tangency of zeta to the surface  B_0 = {c - k/(2td) = 0} = {tcd = k/2} = {Y = 2}  (the case k1 = 0 of dir_tan_Bk.sing;
+// the same surface for both directions), GENERAL k != 0 and general constants.   ki = 1/k.
+// zeta(tcd) = tcd*(tau0 + u0 + v0) = 0, i.e.  D1 + D2 + tau0*Del = 0 on B_0  (Cramer solution of rows 0,1,2).
+ring R = 0,(z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,ki),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21;
+intvec dg = 4,5,5; intvec nu = 2,1,0;
+map gr = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a*z,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,ki;
+map pt1 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,Y+h*u0,h*v0,Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,ki;
+map pt2 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,h*u0,Y+h*v0,-Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,ki;
+// B_0: Y = 2, c = k/(2td)
+map sp = R, 0,0,0,0,0,2,k,t,ti,k/2*ti*di,2*ki*t*d,d,di,0,0,0,0,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,ki;
+int l, dir, j; poly p, g, T, N, val, q, Del, D1, D2, tau0, T3; matrix cf;
+ideal F; matrix M[3][3]; matrix M1[3][3]; ideal CO;
+tau0 = 2*(c+d) - dl*t;
+ring P = 0,(k,ki,dl,hF,hFF,hFFF,hFFFF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal CO;
+setring R;
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  for (l=1; l<=3; l++)
+  {
+    p = ROWS[l]; g = gr(p); cf = coeffs(g, z);
+    T = cf[dg[l]+1,1]; N = cf[dg[l],1];
+    if (dir==1) { val = pt1(T) + h*pt1(N); } else { val = pt2(T) + h*pt2(N); }
+    val = reduce(val, TOR); val = reduce(val, std(h^2));
+    q = subst(diff(val,h),h,0);
+    F[l] = reduce(q*ti^(nu[l])*ci*di, TOR);
+  }
+  for (l=1;l<=3;l++) { M[l,1] = diff(F[l],u0); M[l,2] = diff(F[l],v0); M[l,3] = diff(F[l],e1); }
+  Del = det(M);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,1] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D1 = reduce(det(M1),TOR);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,2] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D2 = reduce(det(M1),TOR);
+  T3 = D1 + D2 + tau0*Del;
+  q = sp(Del); "Del on B_0 (must be a non-zero number):"; reduce(reduce(q, TOR), std(k*ki-1));
+  q = sp(T3); q = reduce(q, TOR); q = reduce(q*t^12*d^12, TOR);
+  if (subst(subst(q,ti,0),di,0) != q) { "denominators not cleared"; }
+  cf = coef(q, t*d); CO = 0;
+  for (j=1;j<=ncols(cf);j++) { CO[j] = cf[2,j]; }
+  printf("tangency condition on B_0 = {Y = 2}: %s coefficient conditions; those with at most 2 terms:", ncols(cf));
+  for (j=1;j<=size(CO);j++) { if (size(CO[j]) <= 2) { CO[j]; } }
+  "all conditions: monomial in (t,d) [after multiplication by t^12*d^12], then its coefficient:";
+  for (j=1;j<=ncols(cf);j++) { printf("%s :  %s", cf[1,j], reduce(cf[2,j], std(k*ki-1))); }
+  setring P; CO = imap(R,CO);
+  "Groebner basis of the conditions on (k, constants), with k*ki = 1:"; std(CO + ideal(k*ki-1));
+  setring R;
+}
+quit;

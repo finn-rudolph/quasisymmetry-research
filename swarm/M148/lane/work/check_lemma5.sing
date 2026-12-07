@@ -1,0 +1,59 @@
+// Mechanical check of Lemma 5 (the system (5.1)) from the FIELD only (rows/field.txt), both directions.
+// The line bundle  u = U a + u0, v = V a + v0, e = (U-V)/2 a^2 + e1 a + e0,  (U,V) = (Y,0) resp. (0,Y),  Y = k/(tcd).
+// For g in {u0,v0,e1,e0}:  D g = a * xg + zg   (xg = xi g,  zg = zeta g: independent symbols).
+// P1 = D(u) - D_u,  P2 = D(v) - D_v,  P3 = D(e) - D_e  on the line bundle are polynomials in a; all their coefficients vanish
+// on an invariant line bundle.  The script checks:
+//   top coefficients (a^2 of P1, P2; a^3 of P3) vanish identically;
+//   a^1(P1+P2), a^1(P1-P2), a^2(P3)  are exactly the three lines of (5.1)  (printed differences must be 0).
+// b_E is computed independently: velocity-degree-2 part of D_e at the point p = (1,U,V,(U-V)/2).
+ring R = 0,(z,a,u0,v0,e1,e0,xu0,xv0,xe1,xe0,zu0,zv0,ze1,ze0,k,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+poly Y = k*ti*ci*di;
+poly tau0 = 2*(c+d) - dl*t;
+poly ala = 1/8*ti*ci*di*hF*omG + 3/4*k*dl*ci*di + 1/8*dl*omG*(ci-di) + 3/16*ti*(ci+di) + 1/2*(c+d);
+poly alu = 1/16*ti*di - 1/4*dl*t - c - d;
+poly alv = 1/16*ti*ci - c - d;
+poly s0 = u0+v0; poly m0 = u0-v0;
+int dir; poly uL, vL, eL, DY, Da, P1, P2, P3, q, bE, E2, sg; matrix cf;
+map gr = R, z,a*z,u0,v0,e1,e0,xu0,xv0,xe1,xe0,zu0,zv0,ze1,ze0,k,t,ti,c,ci,d,di,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+cf = coeffs(gr(D_e), z); E2 = cf[3,1];        // velocity-degree-2 part of E
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  if (dir==1) { uL = Y*a+u0; vL = v0; eL = Y/2*a^2+e1*a+e0; sg = 1; }
+  else        { uL = u0; vL = Y*a+v0; eL = -Y/2*a^2+e1*a+e0; sg = -1; }
+  map f = R, z,a,u0,v0,e1,e0,xu0,xv0,xe1,xe0,zu0,zv0,ze1,ze0,k,t,ti,c,ci,d,di,uL,vL,eL,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+  map pt = R, z,1,u0,v0,e1,e0,xu0,xv0,xe1,xe0,zu0,zv0,ze1,ze0,k,t,ti,c,ci,d,di,subst(uL,a,1,u0,0),subst(vL,a,1,v0,0),sg*Y/2,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+  bE = reduce(pt(E2), TOR);
+  DY = reduce(-Y*(f(D_t)*ti + f(D_c)*ci + f(D_d)*di), TOR);
+  Da = f(D_a);
+  if (dir==1)
+  {
+    P1 = DY*a + Y*Da + a*xu0 + zu0 - f(D_u);
+    P2 = a*xv0 + zv0 - f(D_v);
+  }
+  else
+  {
+    P1 = a*xu0 + zu0 - f(D_u);
+    P2 = DY*a + Y*Da + a*xv0 + zv0 - f(D_v);
+  }
+  P3 = sg*(1/2*DY*a^2 + Y*a*Da) + (a*xe1+ze1)*a + e1*Da + a*xe0 + ze0 - f(D_e);
+  P1 = reduce(P1, TOR); P2 = reduce(P2, TOR); P3 = reduce(P3, TOR);
+  printf("degrees in a of P1, P2, P3: %s, %s, %s", deg(P1,intvec(0,1)), deg(P2,intvec(0,1)), deg(P3,intvec(0,1)));
+  cf = coeffs(P1, a); if (nrows(cf) > 2) { "FAIL: a^2-coefficient of P1 is NOT 0"; } else { "a^2-coefficient of P1: 0"; }
+  q = cf[2,1];
+  cf = coeffs(P2, a); if (nrows(cf) > 2) { "FAIL: a^2-coefficient of P2 is NOT 0"; } else { "a^2-coefficient of P2: 0"; }
+  // first line of (5.1)
+  if (dir==1) { printf("line 1 (must be 0): %s", reduce(q + cf[2,1] - ((xu0+xv0) - (-(1/2+Y)*s0 + Y*tau0 + 2*ala + 2*Y*alu)), TOR)); }
+  else        { printf("line 1 (must be 0): %s", reduce(q + cf[2,1] - ((xu0+xv0) - (-(1/2+Y)*s0 + Y*tau0 + 2*ala + 2*Y*alv)), TOR)); }
+  // second line
+  printf("line 2 (must be 0): %s", reduce(q - cf[2,1] - ((xu0-xv0) - (2*e1 - Y*m0 + sg*Y*tau0)), TOR));
+  cf = coeffs(P3, a);
+  if (nrows(cf) > 3) { "FAIL: a^3-coefficient of P3 is NOT 0"; } else { "a^3-coefficient of P3: 0"; }
+  printf("line 3 (must be 0): %s", reduce(cf[3,1] - (xe1 - ((7/2-Y)*e1 - 5/4*m0 + sg*Y/2*tau0 + bE)), TOR));
+  printf("b_E: degree in t = %s (must be <= 0)", deg(bE, intvec(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1)));
+  kill f, pt;
+}
+quit;

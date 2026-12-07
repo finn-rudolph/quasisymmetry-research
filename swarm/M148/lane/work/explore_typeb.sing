@@ -1,0 +1,45 @@
+// EXPLORATION (not relied on): type (b), B = C_0 x C*_d, u = lam*tau - sig on S (exact, (3.1)).
+// From the field only: rho = Du + u^2, eta = rho - A, and then  G(a,v) := D(eta) - E  must vanish on S.
+// lam = theta(c)/c on C_0, l1 = theta(lam), l2 = theta(l1) are symbols.  D g = [t g_t + lam c g_c] tau + d g_d (v - sig).
+ring R = 0,(a,v,lam,l1,l2,t,ti,c,ci,d,di,u,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+poly tau0 = 2*(c+d) - dl*t; poly tau = -2*a + tau0; poly sig = dl*t + 2*(c-d);
+poly Da = -a^2 - 2*c*dl*t + hF;
+// derivation on Laurent polynomials in t,c,d,lam,l1 (positions on B) : returns D g as polynomial in a, v
+proc DB(poly g)
+{
+  poly th = t*(diff(g,t) - ti^2*diff(g,ti)) + lam*c*(diff(g,c) - ci^2*diff(g,ci)) + l1*diff(g,lam) + l2*diff(g,l1);
+  poly dd = d*(diff(g,d) - di^2*diff(g,di));
+  return(reduce(th*tau + dd*(v - sig), TOR));
+}
+poly ub = lam*tau - sig;
+// D(ub): ub is a polynomial in a with coefficients on B
+poly Dub = reduce(diff(ub,a)*Da + DB(subst(ub,a,0)) + a*DB(diff(ub,a)), TOR);
+poly rho = reduce(Dub + ub^2, TOR);
+poly Apol = D_u - e + u^2;                       // A(a,u,v), no eta
+if (diff(Apol,e) != 0) { "A contains eta ?!"; }
+map f0 = R, a,v,lam,l1,l2,t,ti,c,ci,d,di,ub,0,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly etab = reduce(rho - f0(Apol), TOR);
+map f = R, a,v,lam,l1,l2,t,ti,c,ci,d,di,ub,etab,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly Dv = reduce(f(D_v), TOR);
+// consistency: D(v) must be a polynomial in a,v (it is); D(c) = c(u+sig) = c*lam*tau
+"check Dc/c - lam*tau (must be 0):"; reduce(f(D_c)*ci - lam*tau, TOR);
+// D(etab): polynomial in a, v with coefficients on B
+poly G = diff(etab,a)*Da + diff(etab,v)*Dv;
+matrix ca = coeffs(etab, a); int i, j; matrix cv; poly co;
+for (i=1; i<=nrows(ca); i++)
+{
+  cv = coeffs(ca[i,1], v);
+  for (j=1; j<=nrows(cv); j++) { co = cv[j,1]; if (co != 0) { G = G + a^(i-1)*v^(j-1)*DB(co); } }
+}
+G = reduce(G - f(D_e), TOR);
+"G == 0 ?"; G == 0;
+"degrees of G in a, v:"; deg(G, intvec(1,0)), deg(G, intvec(0,1));
+"support of G in (a,v) [monomial : number of terms of its coefficient]:";
+matrix cg = coef(G, a*v);
+for (j=1; j<=ncols(cg); j++) { printf("  %s : %s terms", cg[1,j], size(cg[2,j])); }
+"coefficients of the top monomials:";
+for (j=1; j<=ncols(cg); j++) { if (size(cg[2,j]) <= 12) { printf("  %s : %s", cg[1,j], factorize(cg[2,j])); } }
+quit;

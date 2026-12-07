@@ -1,0 +1,38 @@
+// Independent cross-checks (direct substitution):
+//  Part 1: Lemma 2.  With s = lam*tau, D lam = lam1*tau, u = (s+m)/2, v = (s-m)/2:
+//          (2A - u^2 - v^2) - (lam*Dtau + lam1*tau^2) is affine in m with m-coefficient
+//          beta_m = (c-d)(1/(16tcd) - lam) - dl*t/4.
+//  Part 2: Prop. 6(ii).  omF = 4, line u = u0, v = v0, eta = e1*a + e0: the a^(dl-1)-coefficients of rows 0,1,2 give
+//          u0+v0 = s0 and 2e1-(u0-v0) = n0 with the formulas of result.md (symbolic in t,c,d and the constants).
+ring R = 0,(a,m,lam,lam1,u0,v0,e1,e0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+poly p, q; matrix cf;
+// ---- Part 1
+poly tau = 2*(c+d-a) - dl*t; poly sig = dl*t + 2*(c-d);
+poly S = lam*tau; poly U = (S+m)/2; poly V = (S-m)/2;
+map f = R, a,m,lam,lam1,u0,v0,e1,e0,t,ti,c,ci,d,di,U,V,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+"D_u + D_v - (2A - u^2 - v^2) (must be 0):"; reduce(D_u + D_v - (2*A - u^2 - v^2), TOR);
+"D_u - D_v - (2e - u^2 + v^2) (must be 0):"; reduce(D_u - D_v - (2*e - u^2 + v^2), TOR);
+"D_c - c(u+sig), D_d - d(v-sig), D_t - t*tau (must be 0):"; reduce(D_c - c*(u+sig), TOR), reduce(D_d - d*(v-sig), TOR), reduce(D_t - t*tau, TOR);
+poly lhs = 2*A - u^2 - v^2; lhs = f(lhs);
+poly Dtau = 2*c*(U+sig) + 2*d*(V-sig) - 2*(hF - a^2 - 2*dl*t*c) - dl*t*tau;
+poly dif = reduce(lhs - lam*Dtau - lam1*tau^2, TOR);
+cf = coeffs(dif, m);
+printf("degree in m: %s", nrows(cf)-1);
+"m-coefficient minus beta_m (must be 0):"; reduce(cf[2,1] - ((c-d)*(1/16*ti*ci*di - lam) - 1/4*dl*t), TOR);
+printf("degree in a of the m-free part Q: %s", nrows(coeffs(cf[1,1],a))-1);
+// ---- Part 2
+map g = R, a,m,lam,lam1,u0,v0,e1,e0,t,ti,c,ci,d,di,u0,v0,e1*a+e0,dl,hF,hFF,hFFF,hFFFF,4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+p = R0_Xi; q = reduce(g(p), TOR); cf = coeffs(q, a); printf("R0 on the line (omF=4): degree in a = %s", nrows(cf)-1);
+poly L0 = cf[4,1];
+p = R1_W12; q = reduce(g(p), TOR); cf = coeffs(q, a); printf("R1: degree in a = %s", nrows(cf)-1); poly L1 = cf[5,1];
+p = R2_W21; q = reduce(g(p), TOR); cf = coeffs(q, a); printf("R2: degree in a = %s", nrows(cf)-1); poly L2 = cf[5,1];
+poly s0 = 2/45*(2*omG+lFG)*ti^2*ci*di + 1/10*hF*omG*ti*ci*di + 3/20*ti*(ci+di) + 1/2*dl*omG*(ci-di) + 2*(c+d);
+poly n0 = -1/4*dl*(omG^2+lGG)*ti*ci*di - 1/2*dl*omG*(ci+di) + 2*(c-d);
+"row 0: a^3-coefficient / (t^2 c d) - 45*(u0+v0-s0) (must be 0):"; reduce(L0*ti^2*ci*di - 45*(u0+v0-s0), TOR);
+"rows 1,2: (a^4-coeff of R1)/(t c d) + (a^4-coeff of R2)/(c d) - 18*((u0-v0) - 2 e1 + n0) (must be 0):";
+reduce(L1*ti*ci*di + L2*ci*di - 18*((u0-v0) - 2*e1 + n0), TOR);
+quit;

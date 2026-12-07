@@ -1,0 +1,43 @@
+// Independent cross-checks of the hand formulas and of the leading-form computations of Props. 2 and 3,
+// by direct substitution of a branch at infinity into the rows (no weights, no leading-form extraction).
+ring R = 0,(a,lam,lam1,u1,uc,mu,mu1,mu0,rho2,rho1,rho0,s1,s0,e3,e2,e1,e0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+poly p, q; matrix cf;
+// ---- Part 1: formula (3.2).  u = lam*tau - sig on S (type (b)), D lam = lam1*tau.
+poly tau = 2*(c+d-a) - dl*t; poly sig = dl*t + 2*(c-d);
+"D_a - (hF - a^2 - 2 dl t c) (must be 0):"; reduce(D_a - (hF - a^2 - 2*dl*t*c), TOR);
+poly Dt = t*tau; poly Dc = c*lam*tau; poly Dd = d*(v-sig);
+poly Dtau = 2*Dc + 2*Dd - 2*D_a - dl*Dt; poly Dsig = dl*Dt + 2*Dc - 2*Dd;
+poly uu = lam*tau - sig;
+poly rho = lam1*tau^2 + lam*Dtau - Dsig + uu^2;
+"(3.2): coefficient of v in rho minus 2d(1+lam) (must be 0):"; reduce(diff(rho,v) - 2*d*(1+lam), TOR);
+cf = coeffs(subst(rho,v,0), a);
+"(3.2): a^2-coefficient of rho minus (4 lam^2 + 2 lam + 4 lam1) (must be 0):"; cf[3,1] - (4*lam^2+2*lam+4*lam1);
+"(3.1): a-coefficient of u plus 2 lam (must be 0):"; diff(uu,a) + 2*lam;
+// ---- Part 2: type (b), theta = 2.  u = u1 a + uc, v = mu a^2 + mu1 a + mu0, rho = rho2 a^2 + rho1 a + rho0, eta = rho - A.
+poly U = u1*a + uc; poly V = mu*a^2 + mu1*a + mu0; poly RH = rho2*a^2 + rho1*a + rho0;
+map f = R, a,lam,lam1,u1,uc,mu,mu1,mu0,rho2,rho1,rho0,s1,s0,e3,e2,e1,e0,t,ti,c,ci,d,di,U,V,0,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly Asub = f(A);
+map g = R, a,lam,lam1,u1,uc,mu,mu1,mu0,rho2,rho1,rho0,s1,s0,e3,e2,e1,e0,t,ti,c,ci,d,di,U,V,RH-Asub,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+p = R0_Xi; q = reduce(g(p), TOR); cf = coeffs(q, a);
+printf("R0 on the branch: degree in a = %s", nrows(cf)-1);
+poly c6 = cf[7,1]; poly c5 = cf[6,1];
+"R0: a^6-coefficient minus 2 t^2 c d mu^2 * Lam(1,u1,mu,rho2) (must be 0):"; c6 - 2*t^2*c*d*mu^2*(9+12*u1+8*u1^2+8*d*mu-8*rho2);
+p = R1_W12; q = reduce(g(p), TOR); cf = coeffs(q, a);
+printf("R1 on the branch: degree in a = %s", nrows(cf)-1);
+poly c8 = cf[9,1]; poly c7 = cf[8,1];
+"R1: a^8-coefficient minus (-18 t c d mu^3) * Lam(1,u1,mu,rho2) (must be 0):"; c8 + 18*t*c*d*mu^3*(9+12*u1+8*u1^2+8*d*mu-8*rho2);
+poly r2 = d*mu + u1^2 + 3/2*u1 + 9/8;
+poly E = subst(2*t^2*c*d*mu^2*c7 + 18*t*c*d*mu^3*c5, rho2, r2);
+poly Theta = (256*u1+328)*mu*d + 96*u1^2 + 104*u1 - 81;
+"cof0*c7(R1) - cof1*c5(R0) at Lam = 0, minus (-6 mu^4 t^3 c^2 d^2 Theta) (must be 0):"; reduce(E + 6*mu^4*t^3*c^2*d^2*Theta, TOR);
+// ---- Part 3: type (a).  s = s1 a + s0, m = mu a^2 + mu1 a + mu0, eta = e3 a^3 + e2 a^2 + e1 a + e0.
+poly Sx = s1*a + s0; poly Mx = mu*a^2 + mu1*a + mu0; poly Ex = e3*a^3 + e2*a^2 + e1*a + e0;
+map ga = R, a,lam,lam1,u1,uc,mu,mu1,mu0,rho2,rho1,rho0,s1,s0,e3,e2,e1,e0,t,ti,c,ci,d,di,(Sx+Mx)/2,(Sx-Mx)/2,Ex,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+p = R3_H04; q = reduce(ga(p), TOR); cf = coeffs(q, a); printf("R3 on the branch of type (a): degree in a = %s", nrows(cf)-1); poly t3 = cf[11,1];
+p = R5_H22; q = reduce(ga(p), TOR); cf = coeffs(q, a); printf("R5 on the branch of type (a): degree in a = %s", nrows(cf)-1); poly t5 = cf[11,1];
+"64 t^2 c10(R5) - 384 c10(R3) + 8 mu^5 t^3 c d (c+d) (must be 0):"; reduce(64*t^2*t5 - 384*t3 + 8*mu^5*t^3*c*d*(c+d), TOR);
+quit;

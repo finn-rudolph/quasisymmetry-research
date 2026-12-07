@@ -1,0 +1,16 @@
+// Family (a): coordinates (a, s = u+v, m = u-v, e), weights a:1, s:1, m:2, e:3.
+// Check: the leading (top-weight) forms T3, T5 of rows R3, R5 have weight 10 and satisfy
+//        64*t^2*T5 - 384*T3 = -8*m^5*t^3*c*d*(c+d).
+ring R = 0,(z,s,m,a,u,v,e,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/rows_chart.txt"));
+map sb = R, z,s,m,a,(s+m)/2,(s-m)/2,e,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map gr = R, z,s*z,m*z^2,a*z,u,v,e*z^3,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly g; matrix cf; int n;
+g = sb(R3_H04); g = gr(g); cf = coeffs(g, z); n = nrows(cf); poly T3 = cf[n,1]; printf("row 3: weight %s", n-1);
+g = sb(R5_H22); g = gr(g); cf = coeffs(g, z); n = nrows(cf); poly T5 = cf[n,1]; printf("row 5: weight %s", n-1);
+"T3 ="; T3; "T5 ="; T5;
+poly chk = reduce(64*t^2*T5 - 384*T3 + 8*m^5*t^3*c*d*(c+d), TOR);
+if (chk == 0) { "64*t^2*T5 - 384*T3 = -8*m^5*t^3*c*d*(c+d): OK"; } else { "FAIL"; chk; }
+quit;

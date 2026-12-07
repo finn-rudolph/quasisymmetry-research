@@ -1,0 +1,27 @@
+// Checks on the derivation used in result.md:
+//  F1  velocity degrees (a,u,v: 1; e: 2) of Dt,Dc,Dd,Da,Du,Dv,De are <= 1,1,1,2,2,2,3
+//  F2  the top-degree parts are formula (2) of the brief, with G = (omF-4)/(16 t c d)
+//  F3  Du = A + e - u^2, Dv = A - e - v^2, and the degree-1 part of A (used in section 6)
+ring R = 0,(z,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+map gr = R, z,t,ti,c,ci,d,di,a*z,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+ideal FLD = D_t, D_c, D_d, D_a, D_u, D_v, D_e;
+intvec dg = 1,1,1,2,2,2,3;
+poly G = (omF-4)/16*ti*ci*di; poly s = u+v;
+ideal TOP = -2*a*t, c*u, d*v, -a^2, G*a^2-1/4*a*s+e-u*s, G*a^2-1/4*a*s-e-v*s, 5/4*a^2*(v-u)+5/2*a*e-e*s;
+int i; poly g, p; matrix cf; int ok = 1;
+for (i=1;i<=7;i++)
+{
+  p = FLD[i]; g = gr(p); cf = coeffs(g, z);
+  if (nrows(cf)-1 > dg[i]) { ok = 0; printf("degree of component %s too large", i); }
+  if (nrows(cf)-1 == dg[i]) { if (reduce(cf[dg[i]+1,1] - TOP[i], TOR) != 0) { ok = 0; printf("top part of component %s differs", i); } }
+  else { if (TOP[i] != 0) { ok = 0; printf("top part of component %s differs", i); } }
+}
+if (ok) { "F1, F2: OK"; } else { "F1/F2: FAIL"; }
+if (D_u - (A + e - u^2) == 0 and D_v - (A - e - v^2) == 0) { "F3: Du, Dv: OK"; } else { "F3: FAIL"; }
+g = gr(A); cf = coeffs(g, z);
+"degree-1 part of A:"; cf[2,1];
+"coefficient of u minus coefficient of v in A (degree 1):"; diff(cf[2,1],u) - diff(cf[2,1],v);
+quit;

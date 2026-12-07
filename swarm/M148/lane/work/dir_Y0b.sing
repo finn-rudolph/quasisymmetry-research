@@ -1,0 +1,28 @@
+// omF = 4, lFG = -2 omG (case E0): the invariance conditions at order a^1 (a^2 for eta) on the bundle
+//   u = u0, v = v0, eta = e1 a + e0   (u0, v0, e1, e0 in L),   D|_L = a*xi + zeta,  xi = -2 t d/dt.
+// s0 = u0+v0 and n0 = 2 e1 - (u0-v0) are known from the second order (dir_Y0.sing).
+//   Du = A + eta - u^2, Dv = A - eta - v^2 at order a:   xi s0 = -1/2 s0 + 2 alpha_a,   xi m0 = m0 + n0
+//   D eta = E at order a^2 (with xi m0 = m0 + n0):        xi n0 = 5/2 n0 + 2 E2
+// alpha_a = coefficient of a in A(a,0,0), E2 = coefficient of a^2 in E(a,0,0,0).
+ring R = 0,(t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+map sp = R, t,ti,c,ci,d,di,a,0,0,0,dl,hF,hFF,hFFF,hFFFF,4,omG,lFF,-2*omG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly p = A; poly A0 = reduce(sp(p), TOR);
+p = D_e; poly E0 = reduce(sp(p), TOR);
+matrix cA = coeffs(A0, a); matrix cE = coeffs(E0, a);
+"A(a,0,0) at omF=4: degree in a, a^2-coefficient:"; nrows(cA)-1; cA[3,1];
+"E(a,0,0,0) at omF=4: degree in a, a^3-coefficient:"; nrows(cE)-1; if (nrows(cE) > 3) { cE[4,1]; }
+poly alpha = cA[2,1]; poly E2 = cE[3,1];
+"alpha_a ="; alpha;
+"E2 ="; E2;
+poly s0 = 1/10*hF*omG*ti*ci*di + 1/2*dl*omG*(ci-di) + 3/20*ti*(ci+di) + 2*(c+d);
+poly n0 = -1/4*dl*(omG^2+lGG)*ti*ci*di - 1/2*dl*omG*(ci+di) + 2*(c-d);
+proc xi(poly f) { return(reduce(diff(f,t)*(-2*t) + diff(f,ti)*(2*ti), TOR)); }
+"condition for s0:  xi s0 + 1/2 s0 - 2 alpha_a ="; reduce(xi(s0) + 1/2*s0 - 2*alpha, TOR);
+poly Z = reduce(xi(n0) - 5/2*n0 - 2*E2, TOR);
+"condition for n0:  Z = xi n0 - 5/2 n0 - 2 E2 ="; Z;
+"Z * t^2*c^2*d^2 factorised:"; factorize(reduce(Z*t^2*c^2*d^2, TOR));
+"coefficients of Z with respect to t:"; matrix cz = coef(reduce(Z*t^3,TOR), t); cz;
+quit;

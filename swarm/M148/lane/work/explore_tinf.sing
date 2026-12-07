@@ -1,0 +1,27 @@
+// exploration: growth of the Cramer solution (u0,v0) along a xi_1-orbit as Y -> 0 (t -> infinity), generic constants
+ring R = 0,(a,u0,v0,e1,e0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21;
+intvec dg = 4,5,5;
+number k = 3/10;
+number Ndl = 3/7; number NhF = -5/3; number NomG = 2/5; number NlGG = 7/11; number NlFG = 9/13;
+number NhFF = 1/3; number NhFFF = -2/7; number NhFFFF = 5/13; number NlFF = 3/17;
+number NmFFF = 1/19; number NmFFG = -4/23; number NmFGG = 6/29; number NmGGG = -8/31;
+number NomF = 12*k+4;
+number Nd = 5/9; number NX = 7/3;
+number NY, Nt, Nc, sig; int l, i; poly p, q; matrix cf; ideal LIN, S;
+for (i=1; i<=3; i++)
+{
+  NY = 1/1000; if (i==2) { NY = 1/100000; } if (i==3) { NY = 1/10000000; }
+  Nt = k*(2-NY)/(2*Nd*NX*NY); Nc = 2*NX/(2-NY); sig = Ndl*Nt + 2*(Nc-Nd);
+  map f = R, a,u0,v0,e1,e0,Nt,1/Nt,Nc,1/Nc,Nd,1/Nd, NY*a+u0, v0, NY/2*a^2+e1*a+e0, Ndl,NhF,NhFF,NhFFF,NhFFFF,NomF,NomG,NlFF,NlFG,NlGG,NmFFF,NmFFG,NmFGG,NmGGG;
+  for (l=1; l<=3; l++) { p = ROWS[l]; q = f(p); cf = coeffs(q, a); LIN[l] = cf[dg[l],1]; }
+  S = std(LIN);
+  // S[3] = alpha*u0 + ..., reduce the monomials
+  printf("Y = %s:  u0/(dl*t) = %s", NY, reduce(u0, S)/(Ndl*Nt));
+  printf("          v0/(dl*t) = %s", reduce(v0, S)/(Ndl*Nt));
+  printf("          e1/(dl*t) = %s", reduce(e1, S)/(Ndl*Nt));
+  kill f;
+}
+quit;

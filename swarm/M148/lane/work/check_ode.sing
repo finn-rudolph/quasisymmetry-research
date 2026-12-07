@@ -1,0 +1,29 @@
+// The linear system satisfied by (s0, m0, e1) along the xi-orbits, from the FIELD only (rows/field.txt; no rows):
+// a^1-coefficients of Du+Dv, Du-Dv and the a^2-coefficient of D(eta) = E on the line
+//   u = U a + u0, v = V a + v0, eta = (U-V)/2 a^2 + e1 a + e0,  (U,V) = (Y,0) resp. (0,Y).
+// Prints the a^2-coefficient of E on the line: its linear part in (u0,v0,e1) and its constant part b_E, and the part of
+// b_E (with Y = k/(tcd)) that has a non-negative power of t.
+ring R = 0,(a,u0,v0,e1,e0,Y,k,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+int dir; poly q, c2, c3, b, lin; matrix cf;
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  if (dir==1) { map f = R, a,u0,v0,e1,e0,Y,k,t,ti,c,ci,d,di, Y*a+u0, v0, Y/2*a^2+e1*a+e0, dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+  else        { map f = R, a,u0,v0,e1,e0,Y,k,t,ti,c,ci,d,di, u0, Y*a+v0, -Y/2*a^2+e1*a+e0, dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+  q = f(D_e); cf = coeffs(q, a);
+  c3 = cf[4,1]; c2 = cf[3,1];
+  printf("a^3-coefficient of E on the line, with Y = k/(tcd), minus (-Y^2/2) resp. (+Y^2/2)  (must be 0): %s", reduce(subst(c3 + (3-2*dir)*Y*Y/2, Y, k*ti*ci*di), TOR));
+  lin = diff(c2,u0)*u0 + diff(c2,v0)*v0 + diff(c2,e1)*e1;
+  printf("a^2-coefficient of E, linear part: (%s)*u0 + (%s)*v0 + (%s)*e1", diff(c2,u0), diff(c2,v0), diff(c2,e1));
+  b = c2 - lin;
+  if (diff(b,e0) != 0 or diff(b,u0) != 0 or diff(b,v0) != 0 or diff(b,e1) != 0) { "FAIL: not affine"; }
+  b = reduce(subst(b, Y, k*ti*ci*di), TOR);
+  printf("constant part b_E with Y = k/(tcd): number of terms %s; degree in t: %s", size(b),
+         deg(b, intvec(0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)));
+  printf("part of b_E without 1/t: %s", subst(b, ti, 0));
+  kill f;
+}
+quit;

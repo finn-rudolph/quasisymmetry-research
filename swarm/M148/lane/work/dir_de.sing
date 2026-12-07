@@ -1,0 +1,63 @@
+// Second-order boundary analysis at the two boundary directions with a != 0 of (K3)   [families (d), (e)]
+//   dir 1: (u/a, v/a, e/a^2) -> (Y, 0,  Y/2),   dir 2: (0, Y, -Y/2),   Y = (omF-4)/(12 t c d) = k/(t c d).
+// Velocity degree: a,u,v: 1; e: 2.  For a row R of degree dg:  R = T + N + (degree <= dg-2).
+// On a branch  a = 1/h, u = (U + h*u0)/h, v = (V + h*v0)/h, e = (E + h*e1)/h^2 + O(1):
+//   h^dg * R = T(1,U,V,E) + h*( dT(1,U,V,E).(u0,v0,e1) + N(1,U,V,E) ) + O(h^2).
+// Output: (i) T(1,U,V,E) = 0 for all rows (check of (K3));  (ii) the linear forms ORD1_l(u0,v0,e1);
+// (iii) the 3x3 minors of the linear part (polynomials in Y) and their gcd; (iv) the 4x4 minors of the
+// augmented matrix, factorised, after Y = k/(t c d) and clearing denominators.
+ring R = 0,(z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+intvec dg = 4,5,5,6,6,6,6,6;
+intvec nu = 2,1,0,3,2,1,0,-1;      // top part of row l is t^nu*c*d times a polynomial in a,u,v,e,G
+map gr = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a*z,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt1 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,Y+h*u0,h*v0,Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*t*c*d*Y+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt2 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,h*u0,Y+h*v0,-Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*t*c*d*Y+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map sY = R, z,h,u0,v0,e1,k*ti*ci*di,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+int l, dir, j; poly p, g, T, N, val, q; matrix cf;
+ideal ORD1; ideal m3; ideal m4; poly gg;
+matrix M[8][4]; matrix ML[8][3];
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  for (l=1; l<=8; l++)
+  {
+    p = ROWS[l]; g = gr(p);
+    cf = coeffs(g, z);
+    if (nrows(cf) > dg[l]+1) { printf("row %s: degree larger than nominal!", l-1); }
+    T = cf[dg[l]+1,1]; N = cf[dg[l],1];
+    if (dir==1) { val = pt1(T) + h*pt1(N); } else { val = pt2(T) + h*pt2(N); }
+    val = reduce(val, TOR); val = reduce(val, std(h^2));
+    if (subst(val,h,0) != 0) { printf("row %s: top part does NOT vanish at the direction", l-1); }
+    q = subst(diff(val,h),h,0);
+    // normalise by the position monomial t^nu*c*d
+    if (nu[l] >= 0) { q = reduce(q*ti^(nu[l])*ci*di, TOR); } else { q = reduce(q*t^(-nu[l])*ci*di, TOR); }
+    ORD1[l] = q;
+    M[l,1] = diff(q,u0); M[l,2] = diff(q,v0); M[l,3] = diff(q,e1);
+    M[l,4] = subst(subst(subst(q,u0,0),v0,0),e1,0);
+    ML[l,1] = M[l,1]; ML[l,2] = M[l,2]; ML[l,3] = M[l,3];
+    printf("row %s: top part vanishes at the direction; linear part (%s, %s, %s); constant part: %s terms", l-1, M[l,1], M[l,2], M[l,3], size(M[l,4]));
+  }
+  matrix M3[3][3] = ML[1,1],ML[1,2],ML[1,3],ML[2,1],ML[2,2],ML[2,3],ML[3,1],ML[3,2],ML[3,3];
+  "Delta = determinant of the linear part of rows 0,1,2, factorised:"; factorize(det(M3)); kill M3;
+  m3 = minor(ML,3); m3 = simplify(m3,2);
+  gg = m3[1]; for (j=2;j<=size(m3);j++) { gg = gcd(gg, m3[j]); }
+  printf("gcd of the 3x3 minors of the linear part: %s", gg);
+  m4 = minor(M,4); m4 = simplify(m4,2);
+  printf("number of nonzero 4x4 minors of the augmented 8x4 matrix: %s", size(m4));
+  // Y = k/(tcd), clear denominators
+  for (j=1;j<=size(m4);j++) { q = m4[j]; q = sY(q); m4[j] = reduce(q*(t*c*d)^8, TOR); }
+  m4 = simplify(m4,2+4+8);   // remove zeros, scalar multiples
+  printf("after Y = k/(tcd), up to scalars: %s distinct minors", size(m4));
+  write(":w minors_dir"+string(dir)+".txt", "ideal m4 = " + string(m4) + ";");
+  // look for small factors
+  for (j=1;j<=size(m4);j++)
+  {
+    printf("minor %s: %s terms", j, size(m4[j]));
+    if (size(m4[j]) < 60) { printf("minor %s factorised:", j); factorize(m4[j]); }
+  }
+}
+quit;

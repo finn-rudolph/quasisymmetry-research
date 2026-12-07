@@ -1,0 +1,61 @@
+// Families (d),(e), second step.  Input: minors_dir1.txt, minors_dir2.txt (from dir_de.sing): the five 4x4 minors of
+// the augmented second-order system, after Y = k/(tcd), k = (omF-4)/12, denominators cleared.  All must vanish on B.
+// Minor 5 = const * (monomial) * Psi * Phi,  Psi = 15(tcd)^2 - 170 k tcd + 34 k^2,  Phi linear in c (dir 1) / d (dir 2).
+// (1) case 64k != 1: on Phi = 0 eliminate c (resp. d); the other minors become polynomials in t,d (resp. t,c);
+//     their coefficients are conditions on the constants.
+// (2) case 64k = 1: Phi = 0 reads d = d0 (resp. c = c0) with a quadratic equation for d0; same procedure.
+LIB "elim.lib";
+ring S = 0,(z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal m4; ideal N; ideal NUM; ideal CO; poly Phi, Psi, x, cA, cB, s, q; matrix cf; int l, j, dir;
+ring P = 0,(k,dl,hF,omG,lGG,lFG,d0),dp;
+ideal CO; ideal G; poly quad;
+setring S;
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  execute(read("minors_dir"+string(dir)+".txt"));
+  Psi = 15*t^2*c^2*d^2-170*k*t*c*d+34*k^2;
+  if (dir==1) { x = c;
+    Phi = 45*t*d*dl*omG^2-128*k*t*c*d-864*k*t*d^2+36*k*t*dl*omG+18*t*d*hF*omG+45*t*d*dl*lGG+2*t*c*d+27*t*d^2+64*k^2-k; }
+  else { x = d;
+    Phi = 45*t*c*dl*omG^2+864*k*t*c^2+128*k*t*c*d+36*k*t*dl*omG-18*t*c*hF*omG+45*t*c*dl*lGG-27*t*c^2-2*t*c*d-64*k^2+k; }
+  q = m4[5] / (Phi*Psi);
+  if (q*Phi*Psi != m4[5]) { "minor 5 is NOT divisible by Phi*Psi"; } else { printf("minor 5 = (%s) * Psi * Phi", q); }
+  cA = diff(Phi,x); cB = subst(Phi,x,0);
+  printf("Phi = (%s) * x + (%s)", cA, cB);
+  // ---- case 64k != 1
+  CO = 0;
+  for (l=1;l<=4;l++)
+  {
+    cf = coeffs(m4[l], x); s = 0;
+    for (j=1;j<=nrows(cf);j++) { s = s + cf[j,1]*(-cB)^(j-1)*cA^(nrows(cf)-j); }
+    if (dir==1) { cf = coef(s, t*d); } else { cf = coef(s, t*c); }
+    for (j=1;j<=ncols(cf);j++) { CO[size(CO)+1] = cf[2,j]; }
+  }
+  setring P;
+  CO = imap(S,CO);
+  G = std(CO);
+  G = sat(G, k*(64*k-1));
+  "case 64k != 1: conditions on the constants (saturated by k(64k-1)):"; G;
+  setring S;
+  // ---- case 64k = 1: x-free Phi, the other variable equals d0
+  CO = 0;
+  for (l=1;l<=4;l++)
+  {
+    s = subst(m4[l], k, 1/64);
+    if (dir==1) { s = subst(s, d, omF); cf = coef(s, t*c); } else { s = subst(s, c, omF); cf = coef(s, t*d); }   // omF used as d0
+    for (j=1;j<=ncols(cf);j++) { CO[size(CO)+1] = cf[2,j]; }
+  }
+  s = subst(cB, k, 1/64);
+  if (dir==1) { s = subst(s, d, omF); } else { s = subst(s, c, omF); }
+  s = subst(s, t, 1);
+  setring P;
+  map f = S, 0,0,0,0,0,0,k,0,0,0,0,0,0,0,0,0,0,dl,hF,0,0,0,d0,omG,0,lFG,lGG,0,0,0,0;
+  CO = f(CO); quad = f(s);
+  printf("case 64k = 1: Phi/t = %s", quad);
+  G = std(CO + ideal(quad));
+  G = sat(G, d0);
+  "case 64k = 1: conditions (with the equation for d0, saturated by d0):"; G;
+  setring S;
+}
+quit;

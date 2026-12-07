@@ -1,0 +1,74 @@
+// Tangency of zeta to the surfaces  B_k1 = {x*y = k1}  (the surfaces left by the limit t -> infinity, result.md Lemma 7),
+// general k = (omF-4)/12 != 0, general constants, k1 != 0, at the Cramer solution (u0,v0) of rows 0,1,2:
+//   dir 1: x = c - k/(2td), y = d;   dir 2: x = d - k/(2tc), y = c;   X(y) = k1/y,  XP = y*dX/dy = -k1/y.
+//   dir 1:  c*(D1 + sig*Del) + k/(2td)*((tau0-sig)*Del + D2) - XP*(D2 - sig*Del) = 0
+//   dir 2:  d*(D2 - sig*Del) + k/(2tc)*((tau0+sig)*Del + D1) - XP*(D1 + sig*Del) = 0
+//   On B: Y and y are coordinates, t = k(2-Y)/(2 y X Y), x-variable (c resp. d) = 2X/(2-Y).   ki = 1/k.
+ring R = 0,(z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+LIB "elim.lib";
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21;
+intvec dg = 4,5,5; intvec nu = 2,1,0;
+map gr = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a*z,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt1 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,Y+h*u0,h*v0,Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt2 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,h*u0,Y+h*v0,-Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+int l, dir, j; poly p, g, T, N, val, q, Del, D1, D2, sig, tau0; matrix cf;
+ideal F; matrix M[3][3]; matrix M1[3][3];
+sig = dl*t + 2*(c-d); tau0 = 2*(c+d) - dl*t;
+ring Q = 0,(Y,Yi,W,Wi,X,Xi,y,yi,k,ki,k1,dl,hF,hFF,hFFF,hFFFF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal TOR2 = std(ideal(Y*Yi-1,W*Wi-1,X*Xi-1,y*yi-1));
+proc dgv(poly p, int i) { intvec w = 0:nvars(basering); w[i] = 1; return(deg(p,w)); }
+poly q, XofY, XP, qD1, qD2, qDel, qsig, qtau, T1; matrix cf; ideal CO; int j;
+ring P = 0,(k,ki,k1,dl,hF,hFF,hFFF,hFFFF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal CO;
+setring R;
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  for (l=1; l<=3; l++)
+  {
+    p = ROWS[l]; g = gr(p); cf = coeffs(g, z);
+    T = cf[dg[l]+1,1]; N = cf[dg[l],1];
+    if (dir==1) { val = pt1(T) + h*pt1(N); } else { val = pt2(T) + h*pt2(N); }
+    val = reduce(val, TOR); val = reduce(val, std(h^2));
+    q = subst(diff(val,h),h,0);
+    F[l] = reduce(q*ti^(nu[l])*ci*di, TOR);
+  }
+  for (l=1;l<=3;l++) { M[l,1] = diff(F[l],u0); M[l,2] = diff(F[l],v0); M[l,3] = diff(F[l],e1); }
+  Del = det(M);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,1] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D1 = reduce(det(M1),TOR);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,2] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D2 = reduce(det(M1),TOR);
+  setring Q;
+  if (dir==1)
+  {
+    map f = R, 0,0,0,0,0,Y,k,k/2*W*yi*Xi*Yi,2*ki*y*X*Y*Wi,2*X*Wi,1/2*W*Xi,y,yi,0,0,0,0,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+    XofY = k1*yi;
+    XP   = -k1*yi;
+  }
+  else
+  {
+    map f = R, 0,0,0,0,0,Y,k,k/2*W*yi*Xi*Yi,2*ki*y*X*Y*Wi,y,yi,2*X*Wi,1/2*W*Xi,0,0,0,0,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+    XofY = k1*yi;
+    XP   = -k1*yi;
+  }
+  qD1 = reduce(f(D1),TOR2); qD2 = reduce(f(D2),TOR2); qDel = reduce(f(Del),TOR2); qsig = f(sig); qtau = f(tau0);
+  q = subst(reduce(qDel*ki^8*k^8,TOR2), W, 2-Y);
+  if (dir==1) { T1 = 2*X*Wi*(qD1 + qsig*qDel) + Y*X*Wi*((qtau-qsig)*qDel + qD2) - XP*(qD2 - qsig*qDel); }
+  else        { T1 = 2*X*Wi*(qD2 - qsig*qDel) + Y*X*Wi*((qtau+qsig)*qDel + qD1) - XP*(qD1 + qsig*qDel); }
+  q = reduce(T1, TOR2);
+  q = reduce(q*Y^(dgv(q,2))*W^(dgv(q,4))*X^(dgv(q,6))*y^(dgv(q,8)), TOR2);
+  printf("degrees in Y, W, X, y after clearing: %s, %s, %s, %s; inverse variables left: %s", dgv(q,1), dgv(q,3), dgv(q,5), dgv(q,7), dgv(q,2)+dgv(q,4)+dgv(q,6)+dgv(q,8));
+  q = subst(q, W, 2-Y); q = subst(q, X, XofY); q = reduce(q, TOR2);
+  q = reduce(q*y^(dgv(q,8)), TOR2);
+  cf = coef(q, Y*y); CO = 0;
+  for (j=1;j<=ncols(cf);j++) { CO[j] = cf[2,j]; }
+  printf("tangency condition on B_k1 = {x*y = k1}: %s coefficient conditions", ncols(cf));
+  setring P; CO = imap(Q,CO);
+  "Groebner basis of the conditions on (k, k1, constants), with k*ki = 1:"; ideal G = std(CO + ideal(k*ki-1)); G;
+  "the same, saturated by k1:"; G = sat(G, k1); G;
+  "the same, saturated by k1 and dl:"; G = sat(G, dl); G; kill G;
+  setring R;
+}
+quit;

@@ -1,0 +1,132 @@
+// Families (d),(e): tangency of the order-a^0 part of D to B, on the line bundle of Prop. 4.
+//   dir 1: u = Y a + u0, v = v0;   dir 2: u = u0, v = Y a + v0;   (u0,v0,e1) = Cramer solution of rows 0,1,2 (second order).
+// For g in K_B:  Dg = a*xi(g) + zeta(g),  zeta = t*tau0 d/dt + c*(u0+sig) d/dc + d*(v0-sig) d/dd,
+//   tau0 = 2(c+d) - dl*t, sig = dl*t + 2(c-d).   zeta must be tangent to B.
+// (E1): k = 7/88, lFG = -109/44 omG, B = {x = X(y)}; dir 1: x = c - k/(2td), y = d; dir 2: x = d - k/(2tc), y = c.
+//       zeta(x - X(y)) = 0, times Del:
+//   dir 1:  c*(D1 + sig*Del) + k/(2td)*((tau0-sig)*Del + D2) - XP*(D2 - sig*Del) = 0,   XP = y*dX/dy
+//   dir 2:  d*(D2 - sig*Del) + k/(2tc)*((tau0+sig)*Del + D1) - XP*(D1 + sig*Del) = 0
+//   On B: Y and y are coordinates, t = k(2-Y)/(2 y X Y), x-variable (c resp. d) = 2X/(2-Y).
+// (E2): k = 1/64, B = {d = d0} (dir 1): v0 = sig, i.e. D2 - sig*Del = 0;  B = {c = c0} (dir 2): D1 + sig*Del = 0.
+ring R = 0,(z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R6_H31;
+intvec dg = 4,5,5,6,6; intvec nu = 2,1,0,3,0;
+map gr = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a*z,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt1 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,Y+h*u0,h*v0,Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt2 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,h*u0,Y+h*v0,-Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+proc dgv(poly p, int i) { intvec w = 0:nvars(basering); w[i] = 1; return(deg(p,w)); }
+int l, dir, j; poly p, g, T, N, val, q, Del, D1, D2, D3, T1, T2, XP, sig, tau0, CH3, CH6; matrix cf;
+ideal F; matrix M[3][3]; matrix M1[3][3];
+sig = dl*t + 2*(c-d); tau0 = 2*(c+d) - dl*t;
+number k1 = 7/88; number k2 = 1/64;
+// ring for B in case (E1): coordinates Y, y; W = 2-Y; X = X(y)
+ring Q = 0,(Y,Yi,W,Wi,X,Xi,y,yi,dl,hF,hFF,hFFF,hFFFF,omG,lFF,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal TOR2 = std(ideal(Y*Yi-1,W*Wi-1,X*Xi-1,y*yi-1));
+proc dgv(poly p, int i) { intvec w = 0:nvars(basering); w[i] = 1; return(deg(p,w)); }
+number k1 = 7/88; poly q, XofY; matrix cf; ideal CO; int j;
+ring P = 0,(dl,hF,hFF,hFFF,hFFFF,omG,lFF,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal CO;
+// ring for case (E2): d0 (resp. c0) and its inverse
+ring Q2 = 0,(t,ti,x,xi,d0,d0i,dl,hF,hFF,hFFF,hFFFF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal TOR3 = std(ideal(t*ti-1,x*xi-1,d0*d0i-1));
+number k2 = 1/64; poly q; matrix cf; ideal CO; int j;
+ring P2 = 0,(d0,d0i,dl,hF,hFF,hFFF,hFFFF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+ideal CO; ideal E2eq;
+setring R;
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  for (l=1; l<=5; l++)
+  {
+    p = ROWS[l]; g = gr(p); cf = coeffs(g, z);
+    T = cf[dg[l]+1,1]; N = cf[dg[l],1];
+    if (dir==1) { val = pt1(T) + h*pt1(N); } else { val = pt2(T) + h*pt2(N); }
+    val = reduce(val, TOR); val = reduce(val, std(h^2));
+    q = subst(diff(val,h),h,0);
+    F[l] = reduce(q*ti^(nu[l])*ci*di, TOR);
+  }
+  for (l=1;l<=3;l++) { M[l,1] = diff(F[l],u0); M[l,2] = diff(F[l],v0); M[l,3] = diff(F[l],e1); }
+  Del = det(M);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,1] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D1 = reduce(det(M1),TOR);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,2] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D2 = reduce(det(M1),TOR);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,3] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D3 = reduce(det(M1),TOR);
+  printf("sizes of Del, D1, D2, D3: %s, %s, %s, %s", size(Del), size(D1), size(D2), size(D3));
+  // sanity check of the description of B: rows 3 and 6 at the Cramer solution (times Del) must vanish on B
+  CH3 = reduce(diff(F[4],u0)*D1 + diff(F[4],v0)*D2 + diff(F[4],e1)*D3 + Del*subst(subst(subst(F[4],u0,0),v0,0),e1,0), TOR);
+  CH6 = reduce(diff(F[5],u0)*D1 + diff(F[5],v0)*D2 + diff(F[5],e1)*D3 + Del*subst(subst(subst(F[5],u0,0),v0,0),e1,0), TOR);
+  // ---------------- case (E1) ----------------
+  if (dir==1)
+  {
+    XP = -(27*(1-32*k1)*d - 36*k1*dl*omG*di)/(2*(1-64*k1));
+    T1 = c*(D1 + sig*Del) + k1/2*ti*di*((tau0-sig)*Del + D2) - XP*(D2 - sig*Del);
+  }
+  else
+  {
+    XP = (-27*(1-32*k1)*c - 36*k1*dl*omG*ci)/(2*(1-64*k1));
+    T1 = d*(D2 - sig*Del) + k1/2*ti*ci*((tau0+sig)*Del + D1) - XP*(D1 + sig*Del);
+  }
+  T1 = reduce(T1, TOR);
+  setring Q;
+  if (dir==1)
+  {
+    map f = R, 0,0,0,0,0,Y,k1,k1/2*W*yi*Xi*Yi,2/k1*y*X*Y*Wi,2*X*Wi,1/2*W*Xi,y,yi,0,0,0,0,dl,hF,hFF,hFFF,hFFFF,12*k1+4,omG,lFF,-109/44*omG,lGG,mFFF,mFFG,mFGG,mGGG;
+    XofY = -(27*(1-32*k1)*y + 45*dl*omG^2+18*hF*omG+45*dl*lGG + 36*k1*dl*omG*yi)/(2*(1-64*k1));
+  }
+  else
+  {
+    map f = R, 0,0,0,0,0,Y,k1,k1/2*W*yi*Xi*Yi,2/k1*y*X*Y*Wi,y,yi,2*X*Wi,1/2*W*Xi,0,0,0,0,dl,hF,hFF,hFFF,hFFFF,12*k1+4,omG,lFF,-109/44*omG,lGG,mFFF,mFFG,mFGG,mGGG;
+    XofY = (-27*(1-32*k1)*y + 45*dl*omG^2-18*hF*omG+45*dl*lGG + 36*k1*dl*omG*yi)/(2*(1-64*k1));
+  }
+  q = f(CH3); q = reduce(q, TOR2); q = reduce(q*Y^(dgv(q,2))*W^(dgv(q,4))*X^(dgv(q,6))*y^(dgv(q,8)), TOR2);
+  q = subst(q, W, 2-Y); q = subst(q, X, XofY); q = reduce(q, TOR2);
+  if (q == 0) { "(E1): sanity check, row 3 at the Cramer solution vanishes on B: OK"; } else { "(E1): sanity check row 3 FAILED"; }
+  q = f(CH6); q = reduce(q, TOR2); q = reduce(q*Y^(dgv(q,2))*W^(dgv(q,4))*X^(dgv(q,6))*y^(dgv(q,8)), TOR2);
+  q = subst(q, W, 2-Y); q = subst(q, X, XofY); q = reduce(q, TOR2);
+  if (q == 0) { "(E1): sanity check, row 6 at the Cramer solution vanishes on B: OK"; } else { "(E1): sanity check row 6 FAILED"; }
+  q = f(Del); q = reduce(q, TOR2); q = subst(q, W, 2-Y); q = reduce(q, TOR2);
+  "(E1): Del on B, factorised:"; factorize(q);
+  q = f(T1); q = reduce(q, TOR2);
+  q = reduce(q*Y^(dgv(q,2))*W^(dgv(q,4))*X^(dgv(q,6))*y^(dgv(q,8)), TOR2);
+  printf("(E1): degrees in Y, W, X, y after clearing: %s, %s, %s, %s; inverse variables left: %s", dgv(q,1), dgv(q,3), dgv(q,5), dgv(q,7), dgv(q,2)+dgv(q,4)+dgv(q,6)+dgv(q,8));
+  q = subst(q, W, 2-Y); q = subst(q, X, XofY); q = reduce(q, TOR2);
+  q = reduce(q*y^(dgv(q,8)), TOR2);
+  cf = coef(q, Y*y); CO = 0;
+  for (j=1;j<=ncols(cf);j++) { CO[j] = cf[2,j]; }
+  printf("(E1): tangency condition on B: %s coefficient conditions", ncols(cf));
+  setring P; CO = imap(Q,CO);
+  "(E1): the coefficient conditions with at most 3 terms:"; for (j=1;j<=size(CO);j++) { if (size(CO[j]) <= 3) { CO[j]; } }
+  "(E1): Groebner basis of the conditions on the constants:"; std(CO);
+  setring R;
+  // ---------------- case (E2) ----------------
+  if (dir==1) { T2 = D2 - sig*Del; } else { T2 = D1 + sig*Del; }
+  T2 = reduce(T2, TOR);
+  setring Q2;
+  if (dir==1) { map f2 = R, 0,0,0,0,0,k2*ti*xi*d0i,k2,t,ti,x,xi,d0,d0i,0,0,0,0,dl,hF,hFF,hFFF,hFFFF,12*k2+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+  else        { map f2 = R, 0,0,0,0,0,k2*ti*xi*d0i,k2,t,ti,d0,d0i,x,xi,0,0,0,0,dl,hF,hFF,hFFF,hFFFF,12*k2+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+  q = f2(T2); q = reduce(q, TOR3);
+  q = reduce(q*t^(dgv(q,2))*x^(dgv(q,4)), TOR3);
+  cf = coef(q, t*x); CO = 0;
+  for (j=1;j<=ncols(cf);j++) { CO[j] = cf[2,j]; }
+  printf("(E2): tangency condition on B: %s coefficient conditions", ncols(cf));
+  setring P2; CO = imap(Q2,CO);
+  if (dir==1)
+  {
+    E2eq = d0*d0i-1, 27/2*d0^2 + (45*dl*omG^2+18*hF*omG+45*dl*lGG)*d0 + 9/16*dl*omG, 2144*omG*d0+1024*lFG*d0+15,
+      118*dl*omG^2+128*dl*omG*lFG-60*hF*omG-150*dl*lGG-45*d0,
+      163840*dl*lFG^2*d0+718240*dl*lGG*d0-137216*hF*lFG*d0+3953*dl*omG+2400*dl*lFG+215472*d0^2-2010*hF;
+  }
+  else
+  {
+    E2eq = d0*d0i-1, -27/2*d0^2 + (45*dl*omG^2-18*hF*omG+45*dl*lGG)*d0 + 9/16*dl*omG, 2144*omG*d0+1024*lFG*d0+15,
+      118*dl*omG^2+128*dl*omG*lFG+60*hF*omG-150*dl*lGG+45*d0,
+      163840*dl*lFG^2*d0+718240*dl*lGG*d0+137216*hF*lFG*d0+3953*dl*omG+2400*dl*lFG-215472*d0^2+2010*hF;
+  }
+  "(E2): the coefficient conditions with at most 3 terms:"; for (j=1;j<=size(CO);j++) { if (size(CO[j]) <= 3) { CO[j]; } }
+  "(E2): Groebner basis of the tangency conditions alone:"; std(CO + ideal(d0*d0i-1));
+  "(E2): Groebner basis of the tangency conditions together with (5.4):"; std(CO + E2eq);
+  setring R;
+}
+quit;

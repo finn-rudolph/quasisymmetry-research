@@ -1,0 +1,29 @@
+// EXPLORATION: dl = 0, omF = 4.  Candidate invariant threefold inside the symmetric locus Z = {c = d, u = v, eta = 0}:
+//    S0 = { c = d, u = v = u0(t,c), eta = 0 },   u0 = 2c + (hF*omG/(20 c^2) + 3/(20 c))/t     (from (5.1), first line)
+// coordinates on S0: (t, c, a).  Conditions on the remaining constants for
+//   (i)  D-invariance of S0:  D(u - u0) = 0 on S0   (D(c-d), D(u-v), D(eta) vanish on Z already),
+//   (ii) all eight rows vanish on S0.
+ring R = 0,(a,w,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+poly u0 = 2*c + (1/20*hF*omG*ci^2 + 3/20*ci)*ti;
+map z = R, a,w,t,ti,c,ci,c,ci,u0,u0,0,0,hF,hFF,hFFF,hFFFF,4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+// D(u0) on S0: u0 = u0(t,c):  D t = t*tau, D c = c*(u + sig), restricted to S0
+poly Dt = z(D_t); poly Dc = z(D_c);
+poly Du0 = (diff(u0,t) - ti^2*diff(u0,ti))*Dt + (diff(u0,c) - ci^2*diff(u0,ci))*Dc;
+poly inv = reduce(Du0 - z(D_u), TOR);
+"(i) D(u0) - Du on S0: degree in a, number of terms:"; deg(inv, intvec(1)), size(inv);
+ideal CO; matrix cf; int j, l; poly p;
+cf = coef(inv, a*t*ti*c*ci); for (j=1; j<=ncols(cf); j++) { CO[size(CO)+1] = cf[2,j]; }
+"   conditions from invariance (Groebner basis):"; option(redSB); ideal G1 = std(CO); G1;
+"(ii) rows on S0: number of terms:";
+for (l=1; l<=8; l++)
+{
+  p = ROWS[l]; p = reduce(z(p), TOR); printf("   row %s: %s terms", l-1, size(p));
+  if (p != 0) { cf = coef(p, a*t*ti*c*ci); for (j=1; j<=ncols(cf); j++) { CO[size(CO)+1] = cf[2,j]; } }
+}
+"   all conditions (invariance + rows), Groebner basis:"; ideal G2 = std(CO); G2;
+quit;

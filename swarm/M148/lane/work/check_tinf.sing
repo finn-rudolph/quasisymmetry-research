@@ -1,0 +1,45 @@
+// Behaviour of the Cramer solution (u0,v0) of rows 0,1,2 at t = infinity along the xi-orbits (Lemma 7 of result.md).
+// Rows as in dir_tan.sing (omF = 12k+4; Y and k, t, c, d kept as independent variables; on the positions Y = k/(tcd)).
+// After the substitution Y = k/(tcd) the determinants Del, D1, D2, D3 are Laurent polynomials in t, c, d.
+// Check:  D1, D2, D3 contain only NEGATIVE powers of t (no t^0, no positive powers), and
+//         Del = -90720*k/(tcd) + (higher powers of 1/t).
+// Hence u0 = D1/Del, v0 = D2/Del, e1 = D3/Del are regular at 1/t = 0 (for c, d in C^*).
+ring R = 0,(z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21;
+intvec dg = 4,5,5; intvec nu = 2,1,0;
+map gr = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a*z,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt1 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,Y+h*u0,h*v0,Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt2 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,h*u0,Y+h*v0,-Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+proc dgv(poly p, int i) { intvec w = 0:nvars(basering); w[i] = 1; return(deg(p,w)); }
+int l, dir, j; poly p, g, T, N, val, q, Del, D1, D2, D3; matrix cf;
+ideal F; matrix M[3][3]; matrix M1[3][3];
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  for (l=1; l<=3; l++)
+  {
+    p = ROWS[l]; g = gr(p); cf = coeffs(g, z);
+    T = cf[dg[l]+1,1]; N = cf[dg[l],1];
+    if (dir==1) { val = pt1(T) + h*pt1(N); } else { val = pt2(T) + h*pt2(N); }
+    val = reduce(val, TOR); val = reduce(val, std(h^2));
+    q = subst(diff(val,h),h,0);
+    F[l] = reduce(q*ti^(nu[l])*ci*di, TOR);
+    printf("row %s: degree in t of the normalised second-order form: %s", l-1, dgv(F[l],8));
+  }
+  for (l=1;l<=3;l++) { M[l,1] = diff(F[l],u0); M[l,2] = diff(F[l],v0); M[l,3] = diff(F[l],e1); }
+  Del = reduce(det(M),TOR);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,1] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D1 = reduce(det(M1),TOR);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,2] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D2 = reduce(det(M1),TOR);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,3] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D3 = reduce(det(M1),TOR);
+  map sY = R, z,h,u0,v0,e1,k*ti*ci*di,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+  Del = reduce(sY(Del),TOR); D1 = reduce(sY(D1),TOR); D2 = reduce(sY(D2),TOR); D3 = reduce(sY(D3),TOR);
+  "parts of Del, D1, D2, D3 without negative powers of t (must be 0, 0, 0, 0):";
+  subst(Del,ti,0), subst(D1,ti,0), subst(D2,ti,0), subst(D3,ti,0);
+  "coefficient of 1/t in Del (must be a non-zero multiple of k/(cd)):"; subst(reduce(Del*t,TOR),ti,0);
+  "coefficients of 1/t in D1, D2, D3:"; subst(reduce(D1*t,TOR),ti,0); subst(reduce(D2*t,TOR),ti,0); subst(reduce(D3*t,TOR),ti,0);
+  kill sY;
+}
+quit;

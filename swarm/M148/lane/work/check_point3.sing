@@ -1,0 +1,26 @@
+// Independent cross-check of Prop. 6(i), case (E2), direction 1, at one rational point by direct substitution:
+// k = 1/64, random constants, B = {d = d0}; the line u = Y a + u0, v = v0, eta = Y/2 a^2 + e1 a + e0.
+// Rows 0,1,2 at order a^(dl-1) determine (u0,v0,e1); tangency to {d = d0} would need v0 = sig.
+ring R = 0,(a,u0,v0,e1,e0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21;
+intvec dg = 4,5,5;
+number k = 1/64;
+number Ndl = 3/7; number NhF = -5/3; number NomG = 2/5; number NlGG = 7/11; number NlFG = 9/13;
+number NhFF = 1/3; number NhFFF = -2/7; number NhFFFF = 5/13; number NlFF = 3/17;
+number NmFFF = 1/19; number NmFFG = -4/23; number NmFGG = 6/29; number NmGGG = -8/31;
+number NomF = 12*k+4;
+number Nd = 5/9; number Nt = 2/3; number Nc = -7/5; number NY = k/(Nt*Nc*Nd);
+map f = R, a,u0,v0,e1,e0,Nt,1/Nt,Nc,1/Nc,Nd,1/Nd, NY*a+u0, v0, NY/2*a^2+e1*a+e0, Ndl,NhF,NhFF,NhFFF,NhFFFF,NomF,NomG,NlFF,NlFG,NlGG,NmFFF,NmFFG,NmFGG,NmGGG;
+int l; poly p, q; matrix cf; ideal LIN;
+for (l=1; l<=3; l++)
+{
+  p = ROWS[l]; q = f(p); cf = coeffs(q, a);
+  if (nrows(cf) == dg[l]+1) { if (cf[dg[l]+1,1] != 0) { "top coefficient not 0"; } }
+  LIN[l] = cf[dg[l],1];
+}
+ideal S = std(LIN);
+number sig = Ndl*Nt + 2*(Nc-Nd);
+"v0 - sig at the point (non-zero => zeta is not tangent to {d = d0} there):"; reduce(v0 - sig, S);
+quit;

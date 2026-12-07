@@ -1,0 +1,52 @@
+// Prop. 6(i), Step B by hand: checks of the two formulas used there.  Only the FIELD (rows/field.txt) is used, no rows.
+//  (1) the a^1-coefficient of  Du + Dv  on the line  u = U a + u0, v = V a + v0  ((U,V) = (Y,0) resp. (0,Y)) is
+//          -(1/2 + 2Y)(u0+v0) + 2 alpha_a + 2 Y alpha_u     (direction 1),    ... + 2 Y alpha_v   (direction 2);
+//      together with  D(Y a + s0) = ... + a*( xi s0 - Y(tau0+s0) ) + ...  this is the equation
+//          xi s0 = -(1/2+Y) s0 + Y tau0 + 2 alpha_a + 2 Y alpha_{u|v}                                    (6.3)
+//  (2) inserting the tangency  s0 = -(Y/2) tau0  (6.2) gives  Xi := 9/4 Y tau0 + Y^2 c + Y dl t + 2 alpha_a + 2 Y alpha_u = 0
+//      (direction 2:  9/4 Y tau0 + Y^2 d + Y dl t + 2 alpha_a + 2 Y alpha_v).  The script prints
+//        - the limit of Xi at t = infinity on B_k1 (c = k1/d), as a Laurent polynomial in d;
+//        - Xi on B_0 = {Y = 2, c = k/(2td)}, as a Laurent polynomial in (t,d).
+ring R = 0,(a,u0,v0,Y,k,k1,k1i,ki,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1,k*ki-1,k1*k1i-1));
+execute(read("../rows/field.txt"));
+poly tau0 = 2*(c+d) - dl*t;
+poly ala = 1/8*ti*ci*di*hF*omG + 3/4*k*dl*ci*di + 1/8*dl*omG*(ci-di) + 3/16*ti*(ci+di) + 1/2*(c+d);
+poly alu = 1/16*ti*di - 1/4*dl*t - c - d;
+poly alv = 1/16*ti*ci - c - d;
+poly S = D_u + D_v;      // = 2A - u^2 - v^2  (eta cancels)
+if (diff(S,e) != 0) { "FAIL: eta does not cancel"; }
+int dir; poly q, c1, Xi, lim, yt; matrix cf; int j;
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  if (dir==1) { map f = R, a,u0,v0,Y,k,k1,k1i,ki,t,ti,c,ci,d,di, Y*a+u0, v0, e, dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+  else        { map f = R, a,u0,v0,Y,k,k1,k1i,ki,t,ti,c,ci,d,di, u0, Y*a+v0, e, dl,hF,hFF,hFFF,hFFFF,12*k+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; }
+  q = f(S); cf = coeffs(q, a); c1 = cf[2,1];
+  if (dir==1) { q = c1 - ( -(1/2+2*Y)*(u0+v0) + 2*ala + 2*Y*alu ); } else { q = c1 - ( -(1/2+2*Y)*(u0+v0) + 2*ala + 2*Y*alv ); }
+  printf("(1) a^1-coefficient of Du+Dv minus the formula (must be 0): %s", reduce(q, TOR));
+  // the a^2-coefficient must be  2*(3Y/4) - Y/2 - Y^2 = Y - Y^2  (G = 3Y/4 is not substituted in the field: check with Y = k/(tcd))
+  q = subst(cf[3,1] - (Y - Y^2), Y, k*ti*ci*di);
+  printf("    a^2-coefficient minus (Y - Y^2), with Y = k/(tcd) (must be 0): %s", reduce(q, TOR));
+  if (dir==1) { Xi = 9/4*Y*tau0 + Y^2*c + Y*dl*t + 2*ala + 2*Y*alu; } else { Xi = 9/4*Y*tau0 + Y^2*d + Y*dl*t + 2*ala + 2*Y*alv; }
+  // limit at t = infinity: Y = k/(tcd); no positive powers of t may remain
+  q = reduce(subst(Xi, Y, k*ti*ci*di), TOR);
+  if (deg(q, intvec(0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)) > 0) { "FAIL: positive power of t"; }
+  lim = subst(subst(q, ti, 0), t, 0);
+  printf("(2a) limit of Xi at t = infinity (function of c,d): %s", lim);
+  q = reduce(subst(subst(lim, c, k1*di), ci, k1i*d), TOR);
+  "     on B_k1 (c = k1/d): coefficients of the Laurent polynomial in d:";
+  cf = coef(q, d*di); for (j=1;j<=ncols(cf);j++) { printf("       %s :  %s", cf[1,j], cf[2,j]); }
+  // B_0: Y = 2, c = k/(2td)
+  q = subst(Xi, Y, 2); q = reduce(subst(subst(q, c, k/2*ti*di), ci, 2*ki*t*d), TOR);
+  "(2b) Xi on B_0 = {Y = 2, c = k/(2td)}: coefficients of the Laurent polynomial in (t,d):";
+  cf = coef(q, t*ti*d*di); for (j=1;j<=ncols(cf);j++) { printf("       %s :  %s", cf[1,j], cf[2,j]); }
+  // (3) derivation of Xi: insert s0 = -(Y/2) tau0 into (6.3)/(5.1), with xi = -2t d/dt + Y c d/dc (dir 1), -2t d/dt + Y d d/dd (dir 2)
+  yt = k*ti*ci*di; q = -yt/2*tau0;
+  if (dir==1) { lim = -2*t*(diff(q,t) - ti^2*diff(q,ti)) + yt*c*(diff(q,c) - ci^2*diff(q,ci)); c1 = -(1/2+yt)*q + yt*tau0 + 2*ala + 2*yt*alu; }
+  else        { lim = -2*t*(diff(q,t) - ti^2*diff(q,ti)) + yt*d*(diff(q,d) - di^2*diff(q,di)); c1 = -(1/2+yt)*q + yt*tau0 + 2*ala + 2*yt*alv; }
+  printf("(3) [right side - left side of the s0-equation at s0 = -(Y/2)tau0] - Xi (must be 0): %s", reduce(c1 - lim - subst(Xi, Y, yt), TOR));
+  kill f;
+}
+quit;

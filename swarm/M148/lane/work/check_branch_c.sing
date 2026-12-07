@@ -1,0 +1,37 @@
+// Type (c) version of check_branch.sing (the mirror is not an exact symmetry of the system when dl != 0, so it is
+// checked separately):  v = lam*tau + sig = v1 a + vc,  rho = s2 = A - eta = Dv + v^2,  u large.
+ring R = 0,(a,lam,lam1,v1,vc,mu,mu1,mu0,rho2,rho1,rho0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+poly p, q; matrix cf;
+// ---- Part 1: mirror of (3.1), (3.2).  B = C0 x C*_c, D d = d*lam*tau, D lam = lam1*tau, v = lam*tau + sig.
+poly tau = 2*(c+d-a) - dl*t; poly sig = dl*t + 2*(c-d);
+poly Dt = t*tau; poly Dc = c*(u+sig); poly Dd = d*lam*tau;
+poly Dtau = 2*Dc + 2*Dd - 2*D_a - dl*Dt; poly Dsig = dl*Dt + 2*Dc - 2*Dd;
+poly vv = lam*tau + sig;
+poly rho = lam1*tau^2 + lam*Dtau + Dsig + vv^2;
+"mirror (3.2): coefficient of u in rho minus 2c(1+lam) (must be 0):"; reduce(diff(rho,u) - 2*c*(1+lam), TOR);
+cf = coeffs(subst(rho,u,0), a);
+"mirror (3.2): a^2-coefficient of rho minus (4 lam^2 + 2 lam + 4 lam1) (must be 0):"; cf[3,1] - (4*lam^2+2*lam+4*lam1);
+"mirror (3.1): a-coefficient of v plus 2 lam (must be 0):"; diff(vv,a) + 2*lam;
+// ---- Part 2: theta = 2.  v = v1 a + vc, u = mu a^2 + mu1 a + mu0, rho = rho2 a^2 + rho1 a + rho0, eta = A - rho.
+poly V = v1*a + vc; poly U = mu*a^2 + mu1*a + mu0; poly RH = rho2*a^2 + rho1*a + rho0;
+map f = R, a,lam,lam1,v1,vc,mu,mu1,mu0,rho2,rho1,rho0,t,ti,c,ci,d,di,U,V,0,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly Asub = f(A);
+map g = R, a,lam,lam1,v1,vc,mu,mu1,mu0,rho2,rho1,rho0,t,ti,c,ci,d,di,U,V,Asub-RH,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+p = R0_Xi; q = reduce(g(p), TOR); cf = coeffs(q, a);
+printf("R0 on the branch: degree in a = %s", nrows(cf)-1);
+poly c6 = cf[7,1]; poly c5 = cf[6,1];
+poly LamP = 9+12*v1+8*v1^2+8*c*mu-8*rho2;
+"R0: a^6-coefficient minus 2 t^2 c d mu^2 * Lam'(1,v1,mu,rho2) (must be 0):"; c6 - 2*t^2*c*d*mu^2*LamP;
+p = R1_W12; q = reduce(g(p), TOR); cf = coeffs(q, a);
+printf("R1 on the branch: degree in a = %s", nrows(cf)-1);
+poly c8 = cf[9,1]; poly c7 = cf[8,1];
+"R1: a^8-coefficient minus (-6 t c d mu^3) * Lam'(1,v1,mu,rho2) (must be 0):"; c8 + 6*t*c*d*mu^3*LamP;
+poly r2 = c*mu + v1^2 + 3/2*v1 + 9/8;
+poly E = subst(2*t^2*c*d*mu^2*c7 + 6*t*c*d*mu^3*c5, rho2, r2);
+poly Theta = (256*v1+328)*mu*c + 96*v1^2 + 104*v1 - 81;
+"cof0*c7(R1) - cof1*c5(R0) at Lam' = 0, minus (-2 mu^4 t^3 c^2 d^2 Theta') (must be 0):"; reduce(E + 2*mu^4*t^3*c^2*d^2*Theta, TOR);
+quit;

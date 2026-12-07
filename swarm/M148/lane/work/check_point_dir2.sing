@@ -1,0 +1,50 @@
+// DIRECTION 2 version of check_point.sing.
+// Independent check of Prop. 5 (E1) and Prop. 6(i) at one rational point, by direct substitution (no velocity grading,
+// no parametrisation of B):  constants (E1) with random rational values, a point P = (t,c,d) on B = {Phi_2 = 0},
+// the line  u = u0, v = Y a + v0, eta = -Y/2 a^2 + e1 a + e0;  B = {Phi_2 = 0}, x = d - k/(2tc) = X(c).
+//  (1) coefficient of a^dl of every row vanishes;  (2) coefficients of a^(dl-1): rows 0,1,2 determine (u0,v0,e1),
+//  and rows 3..7 then vanish as well (this is the special property of (E1) and of B);
+//  (3) zeta(Phi_2) = t*tau0*dPhi/dt + c*(u0+sig)*dPhi/dc + d*(v0-sig)*dPhi/dd  is NOT zero at P.
+ring R = 0,(a,u0,v0,e1,e0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+intvec dg = 4,5,5,6,6,6,6,6;
+number k = 7/88;
+// random constants
+number Ndl = 3/7; number NhF = -5/3; number NomG = 2/5; number NlGG = 7/11; number NlFG = -109/44*NomG;
+number NhFF = 1/3; number NhFFF = -2/7; number NhFFFF = 5/13; number NlFF = 3/17;
+number NmFFF = 1/19; number NmFFG = -4/23; number NmFGG = 6/29; number NmGGG = -8/31;
+number NomF = 12*k+4;
+// a point of B: choose c and Y, then X = X(c), t = k(2-Y)/(2 c X Y), d = 2X/(2-Y)
+number Nc = 5/9; number NY = 3/4;
+number C0 = 45*Ndl*NomG^2 - 18*NhF*NomG + 45*Ndl*NlGG;
+number NX = (-27*(1-32*k)*Nc + C0 + 36*k*Ndl*NomG/Nc)/(2*(1-64*k));
+number Nt = k*(2-NY)/(2*Nc*NX*NY); number Nd = 2*NX/(2-NY);
+"point (t,c,d):"; Nt, Nc, Nd;
+"check Y = k/(tcd):"; k/(Nt*Nc*Nd) - NY;
+number Phi = -2*(1-64*k)*(Nd - k/(2*Nt*Nc)) - 27*(1-32*k)*Nc + C0 + 36*k*Ndl*NomG/Nc;
+"Phi_2 at the point:"; Phi;
+map f = R, a,u0,v0,e1,e0,Nt,1/Nt,Nc,1/Nc,Nd,1/Nd, u0, NY*a+v0, -NY/2*a^2+e1*a+e0, Ndl,NhF,NhFF,NhFFF,NhFFFF,NomF,NomG,NlFF,NlFG,NlGG,NmFFF,NmFFG,NmFGG,NmGGG;
+int l; poly p, q; matrix cf; ideal LIN; ideal TOP;
+for (l=1; l<=8; l++)
+{
+  p = ROWS[l]; q = f(p); cf = coeffs(q, a);
+  if (nrows(cf) > dg[l]+1) { printf("row %s: degree in a too large", l-1); }
+  if (nrows(cf) == dg[l]+1) { TOP[l] = cf[dg[l]+1,1]; } else { TOP[l] = 0; }
+  if (nrows(cf) >= dg[l]) { LIN[l] = cf[dg[l],1]; } else { LIN[l] = 0; }
+}
+"(1) coefficients of a^dl (must all be 0):"; TOP;
+ideal S = std(ideal(LIN[1],LIN[2],LIN[3]));
+"(2) solution of rows 0,1,2 at order a^(dl-1):"; S;
+"    rows 3..7 at order a^(dl-1), reduced modulo the solution (must be 0):"; for (l=4;l<=8;l++) { printf("    row %s: %s", l-1, reduce(LIN[l], S)); }
+// (3) tangency
+number tau0 = 2*(Nc+Nd) - Ndl*Nt; number sig = Ndl*Nt + 2*(Nc-Nd);
+// t*dPhi/dt = -2(1-64k)*k/(2 t c);  d*dPhi/dd = -2(1-64k) d;  c*dPhi/dc = -2(1-64k) k/(2tc) - 27(1-32k) c - 36 k dl omG/c
+number Pt = -2*(1-64*k)*k/(2*Nt*Nc); number Pd = -2*(1-64*k)*Nd;
+number Pc = -2*(1-64*k)*k/(2*Nt*Nc) - 27*(1-32*k)*Nc - 36*k*Ndl*NomG/Nc;
+poly Z = Pt*tau0 + Pc*(u0+sig) + Pd*(v0-sig);
+"(3) zeta(Phi_2) at the point (must be NON-zero for Prop. 6):"; reduce(Z, S);
+// the same with a second point and other constants would be a different run; here also the xi_1-tangency (must be 0):
+"    xi_2(Phi_2) = -2*t*dPhi/dt + Y*d*dPhi/dd (must be 0):"; -2*Pt + NY*Pd;
+quit;

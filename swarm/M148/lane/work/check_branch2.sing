@@ -1,0 +1,29 @@
+// Independent cross-check of the fractional cases theta = 3/2, 4/3 of Prop. 3 (type (b)), by direct substitution of
+// a Puiseux branch into R0, R1:   a = al^n, u = u1 al^n + uc, v = mu al^(n+1) + (lower), rho = r0 al^(2n) + r1 al^(2n-1) + (lower),
+// n = 2 (theta = 3/2) and n = 3 (theta = 4/3); eta = rho - A.
+ring R = 0,(al,u1,uc,mu,mu1,mu0,r0,r1,r2,r3,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+poly p, q, Asub, AA, U, V, RH, top0, nxt0, top1, nxt1, E; matrix cf; int n, N;
+for (n=2; n<=3; n++)
+{
+  printf("======== a = al^%s, v ~ mu*al^%s ========", n, n+1);
+  AA = al^n; U = u1*al^n + uc; V = mu*al^(n+1) + mu1*al^n + mu0*al^(n-1);
+  RH = r0*al^(2*n) + r1*al^(2*n-1) + r2*al^(2*n-2) + r3;
+  map f = R, al,u1,uc,mu,mu1,mu0,r0,r1,r2,r3,t,ti,c,ci,d,di,AA,U,V,0,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+  Asub = f(A);
+  map g = R, al,u1,uc,mu,mu1,mu0,r0,r1,r2,r3,t,ti,c,ci,d,di,AA,U,V,RH-Asub,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+  p = R0_Xi; q = reduce(g(p), TOR); cf = coeffs(q, al); N = nrows(cf)-1; top0 = cf[N+1,1]; nxt0 = cf[N,1];
+  printf("R0: degree in al = %s (expected %s)", N, 4*n+2);
+  "R0: top coefficient minus 2 t^2 c d mu^2 (9+12u1+8u1^2-8 r0) (must be 0):"; top0 - 2*t^2*c*d*mu^2*(9+12*u1+8*u1^2-8*r0);
+  p = R1_W12; q = reduce(g(p), TOR); cf = coeffs(q, al); N = nrows(cf)-1; top1 = cf[N+1,1]; nxt1 = cf[N,1];
+  printf("R1: degree in al = %s (expected %s)", N, 5*n+3);
+  "R1: top coefficient plus 18 t c d mu^3 (9+12u1+8u1^2-8 r0) (must be 0):"; top1 + 18*t*c*d*mu^3*(9+12*u1+8*u1^2-8*r0);
+  E = subst(2*t^2*c*d*mu^2*nxt1 + 18*t*c*d*mu^3*nxt0, r0, u1^2+3/2*u1+9/8);
+  "cof0*next(R1) - cof1*next(R0) at Lam4 = 0, plus 6 mu^4 t^3 c^2 d^2 (96u1^2+104u1-81) (must be 0):";
+  reduce(E + 6*mu^4*t^3*c^2*d^2*(96*u1^2+104*u1-81), TOR);
+  kill f, g;
+}
+quit;

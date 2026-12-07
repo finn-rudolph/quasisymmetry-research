@@ -1,0 +1,46 @@
+// Independent cross-check of Lemma 5.2 (limit values of u0, v0, e1 at t = infinity) by direct substitution of the line
+// into rows 0,1,2 at rational points with large t (generic constants, k = 3/10, c = 4/7, d = 5/9; t = 10^3, 10^6, 10^9).
+// For each direction the script prints  t * (u0 - u0lim),  t * (v0 - v0lim),  t * (e1 - e1lim)  as decimal numbers:
+// they must stay bounded as t grows (i.e. the differences are O(1/t)).
+//   direction 1:  u0lim = dl*omG/(2c) + 2d,  v0lim = -dl*omG/(2d) + 2c,              e1lim =  k*dl/(2cd)
+//   direction 2:  u0lim = dl*omG/(2c) + 2d,  v0lim = k*dl/(cd) - dl*omG/(2d) + 2c,   e1lim = -k*dl/(2cd)
+ring R = 0,(a,u0,v0,e1,e0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21;
+intvec dg = 4,5,5;
+number k = 3/10;
+number Ndl = 3/7; number NhF = -5/3; number NomG = 2/5; number NlGG = 7/11; number NlFG = 9/13;
+number NhFF = 1/3; number NhFFF = -2/7; number NhFFFF = 5/13; number NlFF = 3/17;
+number NmFFF = 1/19; number NmFFG = -4/23; number NmFGG = 6/29; number NmGGG = -8/31;
+number NomF = 12*k+4;
+number Nd, NY, Nt, Nc, ul, vl, el; int l, pnt, dir; poly p, q, U, V, E; matrix cf; ideal LIN, S;
+Nc = 4/7; Nd = 5/9;
+ring Fl = (real,12),x,dp;
+setring R;
+for (pnt=1; pnt<=3; pnt++)
+{
+  Nt = 1000; if (pnt==2) { Nt = 1000000; } if (pnt==3) { Nt = 1000000000; }
+  NY = k/(Nt*Nc*Nd);
+  for (dir=1; dir<=2; dir++)
+  {
+    if (dir==1) { map f = R, a,u0,v0,e1,e0,Nt,1/Nt,Nc,1/Nc,Nd,1/Nd, NY*a+u0, v0, NY/2*a^2+e1*a+e0, Ndl,NhF,NhFF,NhFFF,NhFFFF,NomF,NomG,NlFF,NlFG,NlGG,NmFFF,NmFFG,NmFGG,NmGGG; }
+    else        { map f = R, a,u0,v0,e1,e0,Nt,1/Nt,Nc,1/Nc,Nd,1/Nd, u0, NY*a+v0, -NY/2*a^2+e1*a+e0, Ndl,NhF,NhFF,NhFFF,NhFFFF,NomF,NomG,NlFF,NlFG,NlGG,NmFFF,NmFFG,NmFGG,NmGGG; }
+    for (l=1; l<=3; l++)
+    {
+      p = ROWS[l]; q = f(p); cf = coeffs(q, a);
+      if (nrows(cf) == dg[l]+1) { if (cf[dg[l]+1,1] != 0) { "top coefficient NOT 0"; } }
+      LIN[l] = cf[dg[l],1];
+    }
+    S = std(LIN);
+    ul = Ndl*NomG/(2*Nc) + 2*Nd;
+    if (dir==1) { vl = -Ndl*NomG/(2*Nd) + 2*Nc; el = k*Ndl/(2*Nc*Nd); }
+    else        { vl = k*Ndl/(Nc*Nd) - Ndl*NomG/(2*Nd) + 2*Nc; el = -k*Ndl/(2*Nc*Nd); }
+    U = Nt*reduce(u0 - ul, S); V = Nt*reduce(v0 - vl, S); E = Nt*reduce(e1 - el, S);
+    setring Fl;
+    printf("t = 10^%s, direction %s:  t*(u0-u0lim) = %s,  t*(v0-v0lim) = %s,  t*(e1-e1lim) = %s", 3*pnt, dir, imap(R,U), imap(R,V), imap(R,E));
+    setring R;
+    kill f;
+  }
+}
+quit;

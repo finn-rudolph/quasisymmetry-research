@@ -1,0 +1,47 @@
+// Independent cross-check of "all 4x4 minors vanish on B  =>  Psi*Phi_1 = 0" (Prop. 5), by direct substitution of the
+// line u = Y a + u0, v = v0, eta = Y/2 a^2 + e1 a + e0 into rows 0,1,2,3,6 at rational points, GENERIC constants
+// (k = 3/10, lFG random):  the five 4x4 minors of the 5x4 augmented matrix of the a^(dl-1)-coefficients.
+//  point 1: on {Phi_1 = 0};   point 2: on {Psi = 0} is irrational, so instead point 2: a random point;
+// expected: at point 1 exactly the minor of rows {0,1,2,?}.. that equals m5 vanishes; at point 2 none vanishes, and
+// (minor that vanished at point 1)/(Psi*Phi_1) is compared with the prediction 441/4 k^3 t c^2 d * (t d) * (row normalisation).
+ring R = 0,(a,u0,v0,e1,e0,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R6_H31;
+intvec dg = 4,5,5,6,6;
+number k = 3/10;
+number Ndl = 3/7; number NhF = -5/3; number NomG = 2/5; number NlGG = 7/11; number NlFG = 9/13;
+number NhFF = 1/3; number NhFFF = -2/7; number NhFFFF = 5/13; number NlFF = 3/17;
+number NmFFF = 1/19; number NmFFG = -4/23; number NmFGG = 6/29; number NmGGG = -8/31;
+number NomF = 12*k+4;
+number C0 = 45*Ndl*NomG^2 + 18*NhF*NomG + 45*Ndl*NlGG;
+number Nd, NY, NX, Nt, Nc, Phi, Psi;
+int l, pnt, i, j; poly p, q; matrix cf; ideal LIN; matrix M[5][4]; matrix M4[4][4];
+for (pnt=1; pnt<=2; pnt++)
+{
+  if (pnt==1) { Nd = 5/9; NY = 3/4; NX = -(27*(1-32*k)*Nd + C0 + 36*k*Ndl*NomG/Nd)/(2*(1-64*k));
+                Nt = k*(2-NY)/(2*Nd*NX*NY); Nc = 2*NX/(2-NY); }
+  else        { Nd = 5/9; Nt = 2/3; Nc = -7/5; NY = k/(Nt*Nc*Nd); }
+  Phi = 2*(1-64*k)*(Nc - k/(2*Nt*Nd)) + 27*(1-32*k)*Nd + C0 + 36*k*Ndl*NomG/Nd;
+  Psi = 15*(Nt*Nc*Nd)^2 - 170*k*Nt*Nc*Nd + 34*k^2;
+  printf("======== point %s: (t,c,d) = (%s, %s, %s), Y = %s, Phi_1 = %s, Psi = %s", pnt, Nt, Nc, Nd, NY, Phi, Psi);
+  map f = R, a,u0,v0,e1,e0,Nt,1/Nt,Nc,1/Nc,Nd,1/Nd, NY*a+u0, v0, NY/2*a^2+e1*a+e0, Ndl,NhF,NhFF,NhFFF,NhFFFF,NomF,NomG,NlFF,NlFG,NlGG,NmFFF,NmFFG,NmFGG,NmGGG;
+  for (l=1; l<=5; l++)
+  {
+    p = ROWS[l]; q = f(p); cf = coeffs(q, a);
+    if (nrows(cf) > dg[l]) { if (nrows(cf) == dg[l]+1) { if (cf[dg[l]+1,1] != 0) { printf("row: top coefficient not 0"); } } }
+    LIN[l] = cf[dg[l],1];
+    M[l,1] = diff(LIN[l],u0); M[l,2] = diff(LIN[l],v0); M[l,3] = diff(LIN[l],e1);
+    M[l,4] = subst(subst(subst(LIN[l],u0,0),v0,0),e1,0);
+  }
+  for (i=1; i<=5; i++)
+  {
+    // minor omitting row i
+    int r = 0;
+    for (l=1; l<=5; l++) { if (l != i) { r++; for (j=1;j<=4;j++) { M4[r,j] = M[l,j]; } } }
+    printf("minor without row index %s (rows 0,1,2,3,6 -> index 1..5): %s", i, det(M4));
+    kill r;
+  }
+  kill f;
+}
+quit;

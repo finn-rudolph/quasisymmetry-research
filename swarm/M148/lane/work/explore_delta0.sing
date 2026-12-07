@@ -1,0 +1,18 @@
+// EXPLORATION: is delta != 0 necessary?  For dl = 0 look at the symmetric locus  Z = {c = d, u = v, eta = 0}.
+// (1) is Z D-invariant?  D(c-d), D(u-v), D(eta) restricted to Z.
+// (2) the eight rows restricted to Z (coordinates t, c, a, w = u = v): their common factor / the ideal they generate.
+ring R = 0,(a,w,t,ti,c,ci,d,di,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+map z = R, a,w,t,ti,c,ci,c,ci,w,w,0,0,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+"(1) D(c-d), D(u-v), D(eta) on Z for dl = 0 (general omF):";
+reduce(z(D_c) - z(D_d), TOR); reduce(z(D_u) - z(D_v), TOR); factorize(reduce(z(D_e), TOR));
+"(2) rows on Z, dl = 0, general omF: number of terms:";
+ideal RZ; int l; poly p;
+for (l=1; l<=8; l++) { p = ROWS[l]; RZ[l] = reduce(z(p), TOR); printf("row %s: %s terms, degree in w: %s, in a: %s", l-1, size(RZ[l]), deg(RZ[l],intvec(0,1)), deg(RZ[l],intvec(1,0))); }
+"row 0 on Z factorised:"; factorize(RZ[1]);
+"row 3 on Z factorised:"; factorize(RZ[4]);
+quit;

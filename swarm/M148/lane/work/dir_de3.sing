@@ -1,0 +1,97 @@
+// Families (d),(e), third step: the invariance conditions at order a^1 (a^2 for eta) on the line bundle
+//   dir 1:  u = Y a + u0, v = v0,       eta =  Y/2 a^2 + e1 a + e0
+//   dir 2:  u = u0,       v = Y a + v0, eta = -Y/2 a^2 + e1 a + e0
+// (u0,v0,e1) is the solution of the second-order linear system of rows 0,1,2 (Cramer), xi = -2t d/dt + Y c d/dc (dir 1),
+// xi = -2t d/dt + Y d d/dd (dir 2).  With Br(F) = coefficient of h in h^deg F(branch):
+//   dir 1: I1: xi v0 = Br(A) - e1;  I2: xi u0 = Y(2(c+d) - dl t + u0 + v0) + Br(A) + e1 - 2 Y u0;
+//          I3: xi e1 = e1 + Y/2 (2(c+d) - dl t + u0 + v0) + Br(E)
+//   dir 2: I1: xi u0 = Br(A) + e1;  I2: xi v0 = Y(2(c+d) - dl t + u0 + v0) + Br(A) - e1 - 2 Y v0;
+//          I3: xi e1 = e1 - Y/2 (2(c+d) - dl t + u0 + v0) + Br(E)
+// The conditions are restricted to the special constants (S1): k = 7/88, lFG = -109/44 omG, and to B = B_* (Phi = 0).
+ring R = 0,(z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("../rows/field.txt"));
+execute(read("../rows/rows_chart.txt"));
+ideal FS = R0_Xi, R1_W12, R2_W21, A, D_e;
+intvec dg = 4,5,5,2,3;
+map gr = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,a*z,u*z,v*z,e*z^2,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt1 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,Y+h*u0,h*v0,Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*t*c*d*Y+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map pt2 = R, z,h,u0,v0,e1,Y,k,t,ti,c,ci,d,di,1,h*u0,Y+h*v0,-Y/2+h*e1,dl,hF,hFF,hFFF,hFFFF,12*t*c*d*Y+4,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+// special constants (S1) and Y = k/(tcd)
+map spec = R, z,h,u0,v0,e1,7/88*ti*ci*di,7/88,t,ti,c,ci,d,di,a,u,v,e,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,-109/44*omG,lGG,mFFF,mFFG,mFGG,mGGG;
+
+proc xi(poly f, int dir)
+{ // derivation: t -> -2t, ti -> 2ti, Y -> Y(2-Y); dir 1: c -> cY, ci -> -ci Y; dir 2: d -> dY, di -> -di Y
+  poly r = diff(f,t)*(-2*t) + diff(f,ti)*(2*ti) + diff(f,Y)*Y*(2-Y);
+  if (dir==1) { r = r + diff(f,c)*c*Y - diff(f,ci)*ci*Y; } else { r = r + diff(f,d)*d*Y - diff(f,di)*di*Y; }
+  return(r);
+}
+
+int l, dir, j; poly p, g, T, N, val, q, Del, D1, D2, D3, BrA, BrE, I1, I2, I3, w, Phi, cA, cB, x, s; matrix cf;
+ideal F; matrix M[3][3]; matrix M1[3][3]; ideal CO; ideal II;
+ring P = 0,(dl,hF,hFF,omG,lGG,lFF),dp;
+ideal CO; ideal G;
+setring R;
+for (dir=1; dir<=2; dir++)
+{
+  printf("================ direction %s ================", dir);
+  for (l=1; l<=5; l++)
+  {
+    p = FS[l]; g = gr(p); cf = coeffs(g, z);
+    T = cf[dg[l]+1,1]; N = cf[dg[l],1];
+    if (dir==1) { val = pt1(T) + h*pt1(N); } else { val = pt2(T) + h*pt2(N); }
+    val = reduce(val, TOR); val = reduce(val, std(h^2));
+    F[l] = subst(diff(val,h),h,0);
+  }
+  // Cramer for rows 0,1,2:  F[l] = M[l,1] u0 + M[l,2] v0 + M[l,3] e1 + b_l
+  for (l=1;l<=3;l++) { M[l,1] = diff(F[l],u0); M[l,2] = diff(F[l],v0); M[l,3] = diff(F[l],e1); }
+  Del = det(M);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,1] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D1 = det(M1);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,2] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D2 = det(M1);
+  M1 = M; for (l=1;l<=3;l++) { M1[l,3] = -subst(subst(subst(F[l],u0,0),v0,0),e1,0); } D3 = det(M1);
+  Del = reduce(Del,TOR); D1 = reduce(D1,TOR); D2 = reduce(D2,TOR); D3 = reduce(D3,TOR);
+  printf("sizes: Del %s, D1 %s, D2 %s, D3 %s", size(Del), size(D1), size(D2), size(D3));
+  // Br(A), Br(E) with u0 = D1/Del etc., multiplied by Del
+  BrA = Del*subst(subst(subst(F[4],u0,0),v0,0),e1,0) + diff(F[4],u0)*D1 + diff(F[4],v0)*D2 + diff(F[4],e1)*D3;
+  BrE = Del*subst(subst(subst(F[5],u0,0),v0,0),e1,0) + diff(F[5],u0)*D1 + diff(F[5],v0)*D2 + diff(F[5],e1)*D3;
+  w = Y*((2*(c+d)-dl*t)*Del + D1 + D2);
+  // conditions times Del^2:  xi(Di/Del)*Del^2 = xi(Di)*Del - Di*xi(Del)
+  if (dir==1)
+  {
+    I1 = xi(D2,dir)*Del - D2*xi(Del,dir) - Del*(BrA - D3);
+    I2 = xi(D1,dir)*Del - D1*xi(Del,dir) - Del*(w + BrA + D3 - 2*Y*D1);
+    I3 = xi(D3,dir)*Del - D3*xi(Del,dir) - Del*(D3 + w/2 + BrE);
+  }
+  else
+  {
+    I1 = xi(D1,dir)*Del - D1*xi(Del,dir) - Del*(BrA + D3);
+    I2 = xi(D2,dir)*Del - D2*xi(Del,dir) - Del*(w + BrA - D3 - 2*Y*D2);
+    I3 = xi(D3,dir)*Del - D3*xi(Del,dir) - Del*(D3 - w/2 + BrE);
+  }
+  II = reduce(I1,TOR), reduce(I2,TOR), reduce(I3,TOR);
+  printf("sizes of I1, I2, I3 (general constants): %s, %s, %s", size(II[1]), size(II[2]), size(II[3]));
+  // specialise to (S1), clear denominators, restrict to Phi = 0
+  if (dir==1) { x = c;
+    Phi = 45*t*d*dl*omG^2-128*k*t*c*d-864*k*t*d^2+36*k*t*dl*omG+18*t*d*hF*omG+45*t*d*dl*lGG+2*t*c*d+27*t*d^2+64*k^2-k; }
+  else { x = d;
+    Phi = 45*t*c*dl*omG^2+864*k*t*c^2+128*k*t*c*d+36*k*t*dl*omG-18*t*c*hF*omG+45*t*c*dl*lGG-27*t*c^2-2*t*c*d-64*k^2+k; }
+  Phi = spec(Phi); cA = diff(Phi,x); cB = subst(Phi,x,0);
+  CO = 0;
+  for (l=1;l<=3;l++)
+  {
+    q = II[l]; q = spec(q); q = reduce(q*(t*c*d)^40, TOR);
+    if (deg(q, intvec(0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)) > 0) { "denominators not cleared"; }
+    cf = coeffs(q, x); s = 0;
+    for (j=1;j<=nrows(cf);j++) { s = s + cf[j,1]*(-cB)^(j-1)*cA^(nrows(cf)-j); }
+    if (dir==1) { cf = coef(s, t*d); } else { cf = coef(s, t*c); }
+    for (j=1;j<=ncols(cf);j++) { CO[size(CO)+1] = cf[2,j]; }
+    printf("I%s on B_*, special constants (S1): %s coefficient conditions", l, ncols(cf));
+  }
+  setring P;
+  CO = imap(R,CO);
+  G = std(CO);
+  "conditions on (dl,hF,hFF,omG,lGG,lFF) in case (S1):"; G;
+  setring R;
+}
+quit;
