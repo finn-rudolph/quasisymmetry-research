@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 10:24.
+22:03 on merge c468a64. Written 7 Dec 10:53.
 
 ## Aim of round 17 (the user)
 
@@ -10,15 +10,16 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** one lane and one referee (the user's go, 7 Dec). When each ends: its referee (Opus xhigh) on its cores.
-  - M154's referee (cores 0-5, 12-15), since 10:23; `swarm/.state/M154-ref.agent`. M154 ended 10:19, claiming
-    (T) at h_F = 0, hence (D), at CLAIM level (two nodes CLAIM). Decisive review.
+- **Running:** one lane and one short continuation (the user's go, 7 Dec). When each ends: its referee (Opus xhigh) on its cores.
+  - M154 continuation (cores 0-5, 10:52, at most 30 min): cited evidence into git as `.txt`, the referee's small
+    fixes. M154's referee (10:48): (T) at h_F = 0 proved; (D) accepted in outline only.
   - M155 = M152-a: the remaining certificates, in a copy of the checker. Opus xhigh, cores 6-11, 3 GB, 09:20-13:20;
     `swarm/.state/M155.agent`.
 - **Next:** every new lane needs the user's go first (below).
-- **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, M156, X89 (refereed);
+- **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, M154, M156, X89
+  (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-5 and 12-15 M154's referee, 6-11 M155, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-5 M154's fixes, 6-11 M155, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -65,7 +66,7 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
     (M148's and M149's cited outputs are not in git; their referees).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
     RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- Other lane candidates (`rounds/R17/LANES.md`): X89-a, X89-b, M145-a, M145-b, M148-a, M149-a, M151-a, M151-b, T-a
+- Other lane candidates (`rounds/R17/LANES.md`): X89-a, X89-b, M145-a, M145-b, M148-a, M149-a, M151-a, M151-b, M154-a, T-a
   (Singular runner, tooling); M153-b parked (no Lean this round).
 
 ## Notes
