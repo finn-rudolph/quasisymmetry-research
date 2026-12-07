@@ -1,4 +1,4 @@
-STATUS 00:19 | now: result.md written (first full version), proofreading | since last: C3 = (3/2) kappa^2 Q2(M23) exact; level 2 = QS1 up to an r^2 flux relabeling (boozer_gauge.py extended); group 5 verdicts; ADH/OPV/LT21/BDM21/BDKM26 read | next: proofread, final sync, handback
+STATUS 00:30 | now: result.md complete, final checks | since last: group 0 extended (RSB22 weak QS all orders without force balance; SPWB21; arXiv API sweep of plasm-ph QS papers to Jan 2024: only DZW26 relevant); (R4) form row added; JSL20b printed-equation check scoped (2 h, not done) | next: final sync, handback
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
@@ -94,3 +94,12 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
   (boozer_gauge.py, added). Level 2 <=> QS1 in some label; closed axis: unique iff 2 iota0 not in Z.
   Overall closed-axis condition through level 3: iota0 not in (1/2)Z or (1/3)Z (formal first integral unique).
 - GB pdf page headers: third-order count and Sec IV A on p.2826; circular-axis count p.2825.
+
+## Group 0 extension (00:22-00:28)
+- RSB22 arXiv:2110.13703 (abstract+intro read): weak QS solvable to all orders, "does not consider force balance";
+  needs toroidal current / iota profile choice. RELATED (vacuum is the decisive hypothesis of (N)).
+- SPWB21 arXiv:2011.08149 (abstract via fetch summary): exact vacuum QS near a flux surface. RELATED.
+- arXiv API sweep (plasm-ph, QS in abstract, 50 newest back to Jan 2024): only DZW26 is rigidity/non-existence.
+  RJB24 arXiv:2411.04352: vacuum near-axis expansion ill-posed/divergent (abstract).
+- JSL20b eqs (12)-(17), (31)-(34) are the printed 2nd order in potential-multipole variables; pdftotext garbles them;
+  a check against C3.txt needs the LaTeX source and ~2 h. Not done.

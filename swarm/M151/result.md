@@ -31,8 +31,8 @@ only *internally checked*. Evidence labels as in `rules/COMMON.md`. Papers downl
 3. **Group 1: no criterion applies at every value of the constants.** Effective bounds exist: Gabrielov 1997 Thm 3,
    Novikov-Yakovenko 1999 Thm 4, Ovchinnikov-Pogudin-Vo. They make form (b) of (T\*) a finite computation in
    principle (REPLACE in principle), but the orders are astronomical (about $10^{43}$, or doubly exponential in
-   $n^2\ln n$ with $n=10$). X75's own finite truncation (5547 derivatives) already uses the same mechanism: a chain of
-   derivative ideals, a stopping rule, and a length bound.
+   $n^2\ln n$ with $n=10$). X75's own finite truncation (5547 derivatives) already uses an argument of the same kind: a
+   chain of derivative ideals, a stopping rule, and a length bound.
 4. **Groups 2 and 3: PART or RELATED only.** No theorem closes a case of the curve or surface half for M146. Two
    points are useful:
    - Aschenbrenner-van den Dries-van der Hoeven's *small derivation* is exactly our "$D$-regular place". Their
@@ -54,10 +54,11 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
 
 | Node / group | Verdict | Best reference (how read) | Decisive hypothesis: status | Checked against |
 |---|---|---|---|---|
-| (N), group 0 | NONE | Dai-Zhang-Wu arXiv:2612.03976, Thm 2 (full text); Plunk-Helander JPP 2018, eq. (34) and Sec. 5 (full text) | Both are perturbations of a circular axis with base field $\mathbf e_\varphi/R$, and quasi-axisymmetric only. (N) allows any closed loop and any helicity: **fails** | `statements/N_proof_nodes.md` Sec. 1 |
+| (N), group 0 | NONE | Dai-Zhang-Wu arXiv:2612.03976, Thm 2 (full text); Plunk-Helander JPP 2018, eq. (34) and the conclusion (full text) | Both are perturbations of a circular axis with base field $\mathbf e_\varphi/R$, and quasi-axisymmetric only. (N) allows any closed loop and any helicity: **fails** | `statements/N_proof_nodes.md` Sec. 1 |
 | (T\*) form (b) with an explicit order | REPLACE in principle; useless in practice | Novikov-Yakovenko 1999, Thm 4 (full text); Gabrielov 1997, Thm 3 (full text) | Polynomial vector field on $\mathbb C^n$: **holds** on $\mathbb C^{10}$ (`checks/degrees.txt`: $D$ has degree $\le7$, rows $\le14$). NY has one seed polynomial; we have 8 rows. Gabrielov is pointwise and needs $\xi(0)\neq0$. Bound about $10^{43}$ | (T\*)(b); X75 `orbit_closure.md` l.153 |
 | (T\*), stopping rule for the chain | elementary (no citation needed) | NY 1999 p.570 (context only) | $I_\ell=I_{\ell+1}$ for $I_\ell=(D^kR_j)_{k\le\ell}$ makes $I_\ell$ a $D$-ideal: **holds**, product rule | X75 `orbit_closure.md` l.153 uses exactly this |
 | (T\*), elimination and Nullstellensatz bounds | RELATED | Ovchinnikov-Pogudin-Vo arXiv:1610.04022, Thms 1-3 (Sec. 2 read) | Elimination of unknowns, not invariant subvarieties inside $Z$; bound $d^{(\dots)^{2^{m+1}}}$ | (T\*)(b) |
+| (T\*) in the (R4) form: orbits in fibres of $(\Xi_4,\Phi)$ | NONE | none found (M150 the same) | Constancy of $\Xi_4,\Phi$ along an orbit is $D\Xi_4=D\Phi=0$ on $S$: the same shape as $Z$ (a non-invariant subvariety). Jouanolou-type finiteness is codimension one | N_proof_nodes (R4) |
 | (T\*), model-theory criteria | RELATED | as M150 (FJM, Hrushovski/Freitag-Moosa, Coutinho-Pereira; not re-read) | Codimension one or generic constants: **fails** | M150 result.md Table |
 | (P4), exponent facts | PART | Chiba arXiv:1407.1511, Lemma 2.3, Thm 2.5 (full text) | (A1) polynomial quasi-homogeneous field: **fails formally** (our field is rational with unit denominators at the balance). The proofs are local and go through | X75 `arclength.md` |
 | (P4), Darboux / Yoshida-type | RELATED | Llibre-Valls RCD 2017, Thm 2; Llibre-Tian JMAA 2021, Thm 22 (full texts) | $\mathbb Z$- or $\mathbb N$-independent exponents: **fails** (exponents $-1,0,0,1,1,2,2,3,4$) | X75 `arclength.md` |
@@ -83,8 +84,7 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
 1. **Use the group-4 equivalence (cost: a referee's hour).** In the formal proof and in the paper, say that level 3 is
    the published second-order quasisymmetry. Cite GB 1991 and LS19, and give the dictionary of Sec. 3.4 with its
    gauge caveat: the flux label at orders $r^2,r^3$, unique on a closed axis iff $\iota_0\notin\frac12\mathbb Z\cup
-   \frac13\mathbb Z$. A referee
-   should rerun `checks/c3_vs_q2.py` and `checks/boozer_level3.py` (seconds each) and check the Bishop/Frenet
+   \frac13\mathbb Z$. A referee should rerun `checks/c3_vs_q2.py` and `checks/boozer_level3.py` (seconds each) and check the Bishop/Frenet
    dictionary by hand (half a page). Then (L2) has an outside check. The remaining link from M23's $Q_2$ to the
    printed GB equations goes through X28 (refereed in round 3, not in the graph). The definition-level check does not
    need that link.
@@ -117,13 +117,22 @@ Verdict **NONE**. The search is in Sec. 4.
 - **Dai, Zhang and Wu, arXiv:2612.03976v1 (2 Dec 2026)**, Theorem 2 (toroidal vacuum, base $\mathbf B=\mathbf
   e_\varphi/R$): "In particular, exact quasi-axisymmetry through degree three forces $F=G=0$ at first order." Their
   Theorem 3: "there exists a single Zariski-open dense subset U" of ten circular-axis parameters such that "for every
-  integer |m| ≥ 2, a first-order non-rigid kernel, if present, is obstructed at 2m at second order". This is local rigidity of quasi-axisymmetry near a circle, for
-  first-order deformations (abstract: "we construct a single Zariski-open dense set on which every non-rigid resonant
+  integer |m| ≥ 2, a first-order non-rigid kernel, if present, is obstructed at 2m at second order". This is local
+  rigidity of quasi-axisymmetry near a circle, for first-order deformations (abstract: "we construct a single Zariski-open dense set on which every non-rigid resonant
   mode is obstructed at 2m"). It is not non-existence for a general closed loop. RELATED.
 - **Burby, Duignan, Klotz and Meiss, arXiv:2609.09517 (8 Sep 2026)**, Theorem 2: "Every positive, analytic function
   B : A → R+ and set of given analytic coefficients F, G, K, L : (ψl, ψu) → R that satisfy ∆ > 0 is locally realizable
   in Boozer coordinates." There is no force balance, and they assume $\nabla\psi\neq0$ ("extra care needs to be taken
   near the axis"). It does not bear on (N), which concerns vacuum fields along an axis. RELATED.
+- **Rodríguez, Sengupta and Bhattacharjee 2022** (arXiv:2110.13703, abstract and introduction): "We show that the
+  equations satisfied by weakly quasisymmetric magnetic fields can be solved to arbitrarily high order in powers of the
+  distance from the magnetic axis. This demonstration does not consider force balance. The existence of solutions
+  requires an appropriate choice of parameters, most notably the toroidal current or rotational transform profiles."
+  - Without force balance there is no obstruction to all orders. In vacuum the current profile is not free.
+  - This is consistent with (N), whose decisive hypothesis is $\operatorname{curl}\mathbf B=0$. RELATED.
+- **Sengupta, Paul, Weitzner and Bhattacharjee 2021** (arXiv:2011.08149, abstract via a fetch summary only): exact
+  vacuum quasisymmetry near a flux surface (not an axis), near an axisymmetric surface. Local in the surface's normal
+  direction, no axis. RELATED.
 
 ### 3.1 Group 1: (T\*) as a whole
 
@@ -149,8 +158,9 @@ redo that.
   $2^{2n-1}\sum_{k=1}^n[p+(k-1)(q-1)]^{2n}$." Here $\mu$ is the multiplicity of the zero of $P$ on the trajectory
   through a nonsingular point.
   - With $n=10$, $p=14$, $q=7$ this is about $10^{43}$ (`checks/degrees.py`).
-  - It bounds a pointwise order of contact. It gives form (a) of (T\*) at points where $D\neq0$, after an argument I
-    have not written.
+  - It bounds a pointwise order of contact. So the trajectory through a point $p$ with $D(p)\neq0$ lies in $Z$ iff
+    $D^kR_j(p)=0$ for all $j$ and all $k$ up to that bound. That is an explicit order for form (b), pointwise, and only
+    off the zeros of $D$.
 - **Ovchinnikov, Pogudin and Vo**, Theorems 1-3. Theorem 3 (full elimination): $\sqrt{\langle F\rangle^{(\infty)}}\cap
   k[y^\beta]=\sqrt{\langle F\rangle^{(B)}}\cap k[y^\beta]$ with $B=d^{(|\alpha|+|\beta|-m+1)^{2^{m+1}}}$. This is about
   elimination for DAEs, not invariant subvarieties inside $Z$. RELATED, and just as costly.
@@ -159,10 +169,18 @@ redo that.
 $D(I_\ell)\subseteq I_{\ell+1}=I_\ell$ by the product rule, so $I_\ell=J$. This is elementary and mine.
 - NY's remark on p.570 says something else. Seidenberg's and Moreno's bounds stop "until the first equality", while
   Theorem 4 bounds "complete stabilization". So the rule is not to be cited from NY.
-- X75 `orbit_closure.md` l.153 uses this rule in a localized ring, together with a Bézout length bound (5544). That is
-  the same mechanism as Gabrielov's multiplicity bound, done locally and much more sharply.
+- X75 `orbit_closure.md` l.153 uses this rule in a localized ring, together with a Bézout length bound (5544). This
+  is a length argument of the same kind as the multiplicity bounds, made local and much sharper. I did not compare it
+  with Gabrielov's proof.
 - For $\sqrt J$, as in form (b), the plain stopping rule does not transfer: $\sqrt{I_\ell}=\sqrt{I_{\ell+1}}$ does not
-  make $\sqrt{I_\ell}$ a $D$-ideal. X75 works with lengths, which avoids this.
+  make $\sqrt{I_\ell}$ a $D$-ideal. X75 bounds dimensions through lengths of the ideals themselves, which avoids this.
+
+**Fibres of rational functions, (R4).** Off $\{Da\,Db=0\}$ the orbits in $Z$ are the orbits along which $\Xi_4$ and
+$\Phi$ are constant, that is, $D$-invariant $S$ with $D\Xi_4=D\Phi_i=0$ on $S$. A criterion for "no invariant
+subvariety inside the fibres of given rational functions that are not first integrals" would be a criterion for
+invariant subvarieties inside the non-invariant subvariety $\{D\Xi_4=D\Phi=0\}$: the same problem. The results that
+exist are of Jouanolou's type: finitely many invariant hypersurfaces unless there is a rational first integral (M150's
+Hrushovski/Freitag-Moosa row). They are codimension one. NONE.
 
 **Algorithmic replacements, not pursued.** Thomas decomposition and Rosenfeld-Gröbner over the parameters would give
 explicit exceptional sets. With rows of up to 9443 terms in 10 variables and symbolic constants they are infeasible
@@ -281,8 +299,9 @@ the levels are used, not our rows.
   \omega_G=-\frac{3B_{2s}}{\bar\eta^2\lambda},\quad h_{FF}=-\lambda^2\Big(\frac92+\frac{3B_{2c}-B_{20}}{\bar\eta^2}\Big).$$
 
   This confirms M150's hand dictionary exactly. It is invertible for $\lambda\bar\eta\neq0$.
-- The homogeneous equations have a four-dimensional solution space: the minors have gcd $32\lambda^4(\mu^2+1)(\mu^2+9)$.
-  The modes are $e^{\pm i(\iota_0-N)\varphi}$ and $e^{\pm3i(\iota_0-N)\varphi}$.
+- The homogeneous equations have a four-dimensional solution space. For deviations $\propto e^{s(\iota_0-N)\varphi}$
+  the $3\times3$ minors have gcd $32\lambda^4(s^2+1)(s^2+9)$, so the modes are $e^{\pm i(\iota_0-N)\varphi}$ and
+  $e^{\pm3i(\iota_0-N)\varphi}$.
 - In LS19's gauge ($B_{2c},B_{2s}$ constant), $(W-w)_1[x]$ forces $B_{20}$ to be constant.
 
 **Result B (exact to first order in $a$; `checks/boozer_gauge.py`, `.txt`).** The four level-3 modes are exactly the
@@ -364,7 +383,9 @@ Checked against M147 `composition.tex` `prop:field` (l.166-216), `prop:box` (l.2
     is why $W$ is used.
   - $\nabla F=2F\,T'$ on $\Gamma$ is the classical vacuum identity $\nabla(B^2/2)=\mathbf B\cdot\nabla\mathbf B$.
   - $\kappa>0$: GB 1991 Sec. IV A.1, "The curvature of the magnetic axis must never vanish for plasma equilibria that
-    are quasihelically symmetric". That is a statement inside the near-axis expansion. PART at most.
+    are quasihelically symmetric". That is a statement inside the near-axis expansion. LS19 l.267 likewise: QS fields to
+    first order "can be parameterized by the shape of the axis - which can be any curve for which κ never vanishes",
+    citing Landreman-Sengupta 2018 (not read here). PART at most.
 - **(F1)(c): NONE.** In Boozer form $W|_\Gamma=-4\bar\eta^2\lambda$ (Result A). So (F1)(c) says that a closed elliptic
   QS axis has $\bar\eta\neq0$ and $\iota_0\neq N$. I found neither statement in print as a theorem.
 - **(F2): RELATED.** Burby-Duignan-Meiss 2021, Theorem 2.3: "Suppose B is an MHS integrable magnetic field with
@@ -411,8 +432,8 @@ Checked against M147 `composition.tex` `prop:field` (l.166-216), `prop:box` (l.2
 - [Gab] A. Gabrielov, "Multiplicity of a zero of an analytic function on a trajectory of a vector field",
   arXiv:math/9702229 (1997). Theorem 3. Read: full text (the published version is not verified here).
 - [GB91] D. A. Garren, A. H. Boozer, "Existence of quasihelically symmetric stellarators", Phys. Fluids B 3, 2822-2834
-  (1991); DOI 10.1063/1.859916. Sec. IV A.1-2 and the third-order count (p.2826), the circular-axis count (p.2825). Read: full text (`refs/garren-
-  boozer.pdf`).
+  (1991); DOI 10.1063/1.859916. Sec. IV A.1-2 and the third-order count (p.2826), the circular-axis count
+  (p.2825). Read: full text (`refs/garren-boozer.pdf`).
 - [GS91] D. Yu. Grigoriev, M. F. Singer, "Solving ordinary differential equations in terms of series with real
   exponents", Trans. AMS 327 (1991) 329-351. Read: abstract only.
 - [JSL20a] R. Jorge, W. Sengupta, M. Landreman, "Near-axis expansion of stellarator equilibrium at arbitrary order in
@@ -434,6 +455,13 @@ Checked against M147 `composition.tex` `prop:field` (l.166-216), `prop:box` (l.2
   equations", arXiv:1610.04022v7 (2020; the journal version is not verified here). Theorems 1-3. Read: Sec. 2 in full.
 - [PH18] G. G. Plunk, P. Helander, "Quasi-axisymmetric magnetic fields: weakly non-axisymmetric case in a vacuum", J.
   Plasma Phys. 84, 905840205 (2018); arXiv:1801.02990. Eq. (34) and the conclusion. Read: full text.
+- [RJB24] M. Ruth, R. Jorge, D. Bindel, "The high-order magnetic near-axis expansion: ill-posedness and
+  regularization", arXiv:2411.04352 (2024). Read: abstract only.
+- [RSB22] E. Rodríguez, W. Sengupta, A. Bhattacharjee, "Weakly quasisymmetric near-axis solutions to all orders",
+  Phys. Plasmas (2022), DOI 10.1063/5.0076583 (volume not verified); arXiv:2110.13703. Read: abstract and introduction.
+- [SPWB21] W. Sengupta, E. J. Paul, H. Weitzner, A. Bhattacharjee, "Vacuum magnetic fields with exact quasisymmetry
+  near a flux surface. Part 1: Solutions near an axisymmetric surface", J. Plasma Phys. (2021), DOI
+  10.1017/S0022377821000039; arXiv:2011.08149. Read: abstract, through a fetch summary only (not verbatim).
 - [RHB20] E. Rodríguez, P. Helander, A. Bhattacharjee, "Necessary and sufficient conditions for quasisymmetry", Phys.
   Plasmas 27, 062501 (2020); arXiv:2004.11431. l.218-239 of the tex in `refs/`. Read: that section.
 
@@ -449,6 +477,17 @@ Web searches (2019-2026 emphasized):
 - "Burby quasisymmetry vacuum magnetic field rigidity theorem magnetic axis Killing field nonexistence": BKM-type papers
   only.
 - An arXiv API query for Burby, Duignan and Meiss: BDM21 and BDKM26 (Sec. 3.0, 3.5).
+- arXiv API, `cat:physics.plasm-ph AND abs:(quasisymmetry OR quasisymmetric OR quasi-symmetric)`, the 50 newest (back to
+  Jan 2024), titles read. The only rigidity or non-existence paper is DZW26.
+  - Also seen: Ruth-Jorge-Bindel arXiv:2411.04352, abstract: the vacuum near-axis expansion "diverges in vacuum due to
+    ill-posedness".
+  - Also seen: Sengupta et al. arXiv:2606.04122 (perturbative quasi-axisymmetry), Fu-Bhattacharjee arXiv:2607.06903
+    (variational framework).
+  - All RELATED at most.
+- "near-axis expansion vacuum quasisymmetry third order explicit equations closed magnetic axis 2025 2026": found RSB22
+  (weak QS, all orders, no force balance), SPWB21 (vacuum, near a surface), arXiv:2505.20475 (anisotropic pressure),
+  arXiv:2008.04715 (Rodríguez et al., overdetermination with pressure; not read). No explicit vacuum third-order
+  equations for a general closed axis.
 - "algebraic solutions polynomial vector field Kovalevskaya exponents balances algebraic solution Puiseux pole
   weight-homogeneous nonexistence theorem invariant algebraic curve dimension n": only planar results (Demina's
   Puiseux-series method, arXiv:1810.01241, not read) and LT21. Nothing for invariant curves in dimension $n$ with
@@ -457,8 +496,11 @@ Web searches (2019-2026 emphasized):
   free (Sec. 6).
 - "Grigoriev Singer ... Newton polygon": abstract only.
 
-In the files at hand: grep for "quadrupole", "elliptic" and "never vanish" in GB 1991, LS19, JSL 2020 (both), BKM
-2020, RHB 2020 and BKMPP25. Nothing for (L6), (F1)(c) or the ellipticity criterion of (F2).
+In the files at hand (GB 1991, LS19, JSL 2020 both, BKM 2020, RHB 2020, BKMPP25), I grepped three terms. None of the
+hits bears on (L6), (F1)(c) or the ellipticity criterion of (F2).
+- "quadrupole": no hits.
+- "elliptic": only elliptical cross-sections and elliptic PDEs.
+- "never vanish": GB Sec. IV A.1, and LS19 l.267 (the $\kappa\neq0$ remark under (F1)(b)).
 
 A wasted download: the MSRI volume 39 file I fetched for differential fields was Marker's "Introduction to model
 theory", not useful.
@@ -490,7 +532,12 @@ theory", not useful.
 **Ideas not pursued.**
 - A Thomas decomposition of (T\*) over the parameters. It gives explicit exceptional sets, but it is infeasible at
   this size (heuristic).
-- A term-by-term LS19 comparison, about 1-2 h, not needed now.
+- The cleanest comparison of `C3.txt` with *printed* equations: JSL20b's second-order equations (12)-(17) and
+  (31)-(34). Their variables are the potential's multipoles along the axis, as ours are: $(\eta,\delta,u)$ for $Q$,
+  $\phi_{33}^{c,s}$ for $C$, $F_0,F_1$ for $(h,w)$.
+  - pdftotext garbles these equations, so take them from the arXiv LaTeX source (arXiv:2003.06388).
+  - Eliminate $\Psi_3$ (a linear ODE system with algebraic constraints).
+  - About 2 h, too long for the time left. A term-by-term LS19 comparison is similar (nonlocal $B_{20}$).
 - Ghorbal-Platzer-style differential radical invariants (search only planned).
 - Goriely's book, Thm 5.7 (Sec. 6).
 
