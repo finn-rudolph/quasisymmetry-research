@@ -1,0 +1,25 @@
+# swarm/sw run M152 -m qslib.singular run swarm/M152/review/cubic_congruence.sing --timeout 600 --log <log>  (chart-form rows: the lane's negative finding, reproduced; Singular 4.4.1, OK, 0.7 s)
+Da: order 0, lowest = a0^2+a1-hF
+Dv * (c0 d0)^1: order -1; lowest = -1/8 * L * (1) remainder 0
+R1_W12 * (c0 d0)^3: 2707 terms, T-order -2, lowest has 32 terms; NF mod (L, Da) = 0 terms
+R2_W21 * (c0 d0)^3: 2707 terms, T-order -3, lowest has 32 terms; NF mod (L, Da) = 0 terms
+gcd(lowest R1, lowest R2) has 9 terms; lowest R1 / gcd: 7/32*c0^2+1/8*c0*d0-1/128*c0*a0+1/64*c1 ; lowest R2 / gcd: -1/32*c0^2-1/8*c0*d0+11/128*c0*a0-3/64*c1
+cancelling combination: T-order -1 (was -2, -3)
+next coefficient mod (L, Da): 454 terms
+variables of it: c0,c1,c2,d0,d1,a0,a1,dl,hF,hFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG
+is the cubic a factor? NF of next mod (L, Da, cubic) = 4649 terms
+
+# swarm/sw run M152 -m qslib.singular run swarm/M152/review/cubic_truejets.sing --timeout 600 --log <log>  (rows_jet.txt with the true jet recursion; Singular 4.4.1, OK, 0.2 s)
+R1_W12 (true jets) * (c0 d0)^0: T-order -1, lowest 52 terms; mod (L, Da): 63 terms; mod (L, Da, cubic): 69 terms
+   variables of the lowest coefficient mod (L, Da): c0,c1,c2,d0,d1,d2,a0,a1,dl,hF,hFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG
+R2_W21 (true jets) * (c0 d0)^0: T-order -2, lowest 52 terms; mod (L, Da): 63 terms; mod (L, Da, cubic): 69 terms
+   variables of the lowest coefficient mod (L, Da): c0,c1,c2,d0,d1,d2,a0,a1,dl,hF,hFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG
+orders: R1 -1, R2 -2
+gcd of the two lowest coefficients mod (L, Da): 1
+  R1/gcd = a0*a1*dl*omG^3-3*a0*dl*omF^2*omG+9/2*c0*a0*dl*omG^2+9/2*d0*a0*dl*omG^2+5/2*a1*dl*omF*omG^2-5/2*dl*hF*omF*omG^2+3*a0*a1*dl*omG*lGG-dl*omF^3+3*c0*dl*omF*omG+3*d0*dl*omF*omG-21/2*a0*dl*omF*omG+1/2*c1*dl*omG^2+1/2*d1*dl*omG^2+47/4*a1*dl*omG^2-57/4*dl*hF*omG^2+1/2*dl*hFF*omG^2-3*a0*dl*omG*lFF-6*a0*dl*omF*lFG+6*a1*dl*omG*lFG-6*dl*hF*omG*lFG+15/2*c0*a0*dl*lGG+15/2*d0*a0*dl*lGG+3/2*a1*dl*omF*lGG-3/2*dl*hF*omF*lGG+a0*a1*dl*mGGG-a0*dl*hF*mGGG+54*c0^3+46*c0^2*d0-70*c0*d0^2-62*d0^3-29*c0^2*a0+4*c0*d0*a0+33*d0^2*a0-3/4*dl*omF^2+11/4*c0*dl*omG+11/4*d0*dl*omG+73/4*a0*dl*omG-3*dl*omF*lFF+3*c0*dl*lFG+3*d0*dl*lFG-21/2*a0*dl*lFG+3/2*c1*dl*lGG+3/2*d1*dl*lGG+63/4*a1*dl*lGG-93/4*dl*hF*lGG+3/2*dl*hFF*lGG-3*a0*dl*mFFG+3*a1*dl*mFGG-3*dl*hF*mFGG-36*c0*c1-c1*d0-c0*d1+34*d0*d1+37/4*c1*a0-33/4*d1*a0+1/2*c0*a1+1/2*d0*a1+45/2*dl*omF-3/4*dl*lFF-dl*mFFF-33/4*c2+37/4*d2-57*dl
+  R2/gcd = a0*a1*dl*omG^3-3*a0*dl*omF^2*omG+9/2*c0*a0*dl*omG^2+9/2*d0*a0*dl*omG^2+5/2*a1*dl*omF*omG^2-5/2*dl*hF*omF*omG^2+3*a0*a1*dl*omG*lGG-dl*omF^3+3*c0*dl*omF*omG+3*d0*dl*omF*omG-21/2*a0*dl*omF*omG+1/2*c1*dl*omG^2+1/2*d1*dl*omG^2+47/4*a1*dl*omG^2-57/4*dl*hF*omG^2+1/2*dl*hFF*omG^2-3*a0*dl*omG*lFF-6*a0*dl*omF*lFG+6*a1*dl*omG*lFG-6*dl*hF*omG*lFG+15/2*c0*a0*dl*lGG+15/2*d0*a0*dl*lGG+3/2*a1*dl*omF*lGG-3/2*dl*hF*omF*lGG+a0*a1*dl*mGGG-a0*dl*hF*mGGG+62*c0^3+70*c0^2*d0-46*c0*d0^2-54*d0^3-33*c0^2*a0-4*c0*d0*a0+29*d0^2*a0-3/4*dl*omF^2+11/4*c0*dl*omG+11/4*d0*dl*omG+73/4*a0*dl*omG-3*dl*omF*lFF+3*c0*dl*lFG+3*d0*dl*lFG-21/2*a0*dl*lFG+3/2*c1*dl*lGG+3/2*d1*dl*lGG+63/4*a1*dl*lGG-93/4*dl*hF*lGG+3/2*dl*hFF*lGG-3*a0*dl*mFFG+3*a1*dl*mFGG-3*dl*hF*mFGG-34*c0*c1+c1*d0+c0*d1+36*d0*d1+33/4*c1*a0-37/4*d1*a0-1/2*c0*a1-1/2*d0*a1+45/2*dl*omF-3/4*dl*lFF-dl*mFFF-37/4*c2+33/4*d2-57*dl
+W31 analogue (lowest coefficient of R2 - R1/T): 8*c0^3+24*c0^2*d0+24*c0*d0^2+8*d0^3-4*c0^2*a0-8*c0*d0*a0-4*d0^2*a0+c0*a0^2+d0*a0^2+2*c0*c1+2*c1*d0+2*c0*d1+2*d0*d1-c1*a0-d1*a0-c0*hF-d0*hF-c2-d2
+W31 analogue modulo (L, Da, L', Da'): 8*c0^3+24*c0^2*d0+24*c0*d0^2+8*d0^3-4*c0^2*a0-8*c0*d0*a0-4*d0^2*a0+2*c0*c1+2*c1*d0+2*c0*d1+2*d0*d1-c1*a0-d1*a0-c0*a1-d0*a1-c2-d2
+its variables: c0,c1,c2,d0,d1,d2,a0,a1
+X75's cubic: -2*c0*a0^2*omF-2*d0*a0^2*omF-4*a0^3*omF-4*c0*a0*hF*omG-4*d0*a0*hF*omG-6*a0^2*hF*omG+8*c0^3+24*c0^2*d0+24*c0*d0^2+8*d0^3-10*c0^2*a0-20*c0*d0*a0-10*d0^2*a0+16*a0^3+2*a0*hF*omF+2*hF^2*omG+12*c0*hF+12*d0*hF+2*a0*hF-2*c0*hFF-2*d0*hFF-2*a0*hFF
+W31 analogue mod (L,Da,L',Da') + CUB = 16*c0^3+48*c0^2*d0+48*c0*d0^2+16*d0^3-8*c0^2*a0-16*c0*d0*a0-8*d0^2*a0+4*c0*c1+4*c1*d0+4*c0*d1+4*d0*d1-2*c1*a0-2*d1*a0-2*c0*a1-2*d0*a1-2*c2-2*d2 ;  - CUB: 0

@@ -1,0 +1,133 @@
+# probe_checker.py on cert/curve_ii_full.json
+CERTIFICATE curve_ii_full.json: type-ii/all-hF  node 58f63063 pole part, type (ii) (x bounded, l unbounded), all constants with dl != 0; contains c398917b alt. 2 (h_F != 0) as the branch x0 = 1
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 0, precision 8
+  field identity D(t) - D_t: zero through p^8
+  field identity D(c) - D_c: zero through p^5
+  field identity D(d) - D_d: zero through p^5
+  field identity D(u) - D_u: zero through p^5
+  Da: valuation >= 0, precision 7; coefficients p^-1..p^6 (0.0 s)
+  Dv: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.0 s)
+  De: valuation >= -1, precision 5; coefficients p^-3..p^4 (0.1 s)
+  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.2 s)
+  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.7 s)
+  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.7 s)
+  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (1.8 s)
+  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (1.9 s)
+  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (1.9 s)
+  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (1.8 s)
+  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (1.8 s)
+  [root/x0=0] 1 = sum(cofactor * generator) over 12 generators: OK (276 cofactor terms)
+  [root/x0=1/W0=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+PASS type-ii/all-hF: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 135.9}
+STATS {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 135.9}
+[root] split  : 67 equations
+[root/x0=0] unit  : 61 equations
+[root/x0=1] split  : 58 equations
+[root/x0=1/W0=0] resultant r0 : 59 equations
+[root/x0=1/W0=0] resultant Y45 : 61 equations
+[root/x0=1/W0=0] resultant r1 : 62 equations
+[root/x0=1/W0=0] gcd over ['r0', 'r1']: variables [['omF'], ['omF']] degrees [10, 32]
+[root/x0=1/W0=0] gcd g : 63 equations
+[root/x0=1/W0=0] unit  : 64 equations
+[root/x0=1/W0!=0] resultant RVY3P : 5 equations
+[root/x0=1/W0!=0] resultant RVY34 : 6 equations
+[root/x0=1/W0!=0] resultant RVY45 : 7 equations
+[root/x0=1/W0!=0] split  : 8 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RVzY3P : 9 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RUzY3P : 10 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RVzY34 : 11 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RUzY34 : 12 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RVzY45 : 13 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RUzY45 : 14 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] gcd over ['RUzY3P', 'RUzY34', 'RUzY45']: variables [['W0'], ['W0'], ['W0']] degrees [16, 24, 32]
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] gcd g : 15 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] unit  : 16 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] resultant RUY3PY34 : 8 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] resultant RUY3PY45 : 9 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] gcd over ['RUY3PY34', 'RUY3PY45']: variables [['W0'], ['W0']] degrees [408, 509]
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] gcd g : 10 equations
+[root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] unit  : 11 equations
+NO PROBLEMS FOUND
+
+
+# probe_checker.py on cert/curve_ii_alt2.json
+CERTIFICATE curve_ii_alt2.json: c398917b/alt2/type-ii  node c398917b, h_F != 0 part: X75 alternative 2 (= X73 pole type (ii) of [58f63063])
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 0, precision 8
+  field identity D(t) - D_t: zero through p^8
+  field identity D(c) - D_c: zero through p^5
+  field identity D(d) - D_d: zero through p^5
+  field identity D(u) - D_u: zero through p^5
+  Da: valuation >= 0, precision 7; coefficients p^-1..p^6 (0.0 s)
+  Dv: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.0 s)
+  De: valuation >= -1, precision 5; coefficients p^-3..p^4 (0.1 s)
+  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.3 s)
+  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.8 s)
+  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.7 s)
+  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (1.9 s)
+  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (1.9 s)
+  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (1.9 s)
+  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (1.8 s)
+  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (1.8 s)
+  [root/W0=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/W0!=0/160*U^2 - 1262*U + 2491=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/W0!=0/160*U^2 - 1262*U + 2491!=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+PASS c398917b/alt2/type-ii: {"identities": 3, "identity_terms": 3, "pivots": 38, "recomputations": 17, "branches": 3, "expectations": 2, "splits": 3, "seconds": 136.0}
+STATS {"identities": 3, "identity_terms": 3, "pivots": 38, "recomputations": 17, "branches": 3, "expectations": 2, "splits": 3, "seconds": 136.0}
+[root/W0=0] resultant r0 : 59 equations
+[root/W0=0] resultant Y45 : 61 equations
+[root/W0=0] resultant r1 : 62 equations
+[root/W0=0] gcd over ['r0', 'r1']: variables [['omF'], ['omF']] degrees [10, 32]
+[root/W0=0] gcd g : 63 equations
+[root/W0=0] unit  : 64 equations
+[root/W0!=0] resultant RVY3P : 5 equations
+[root/W0!=0] resultant RVY34 : 6 equations
+[root/W0!=0] resultant RVY45 : 7 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RVzY3P : 9 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RUzY3P : 10 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RVzY34 : 11 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RUzY34 : 12 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RVzY45 : 13 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] resultant RUzY45 : 14 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] gcd over ['RUzY3P', 'RUzY34', 'RUzY45']: variables [['W0'], ['W0'], ['W0']] degrees [16, 24, 32]
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] gcd g : 15 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491=0] unit  : 16 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491!=0] resultant RUY3PY34 : 8 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491!=0] resultant RUY3PY45 : 9 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491!=0] gcd over ['RUY3PY34', 'RUY3PY45']: variables [['W0'], ['W0']] degrees [408, 509]
+[root/W0!=0/160*U^2 - 1262*U + 2491!=0] gcd g : 10 equations
+[root/W0!=0/160*U^2 - 1262*U + 2491!=0] unit  : 11 equations
+NO PROBLEMS FOUND
+
+
+# the nine small certificates (the same probe; lines PASS/FAIL/PROBLEM only)
+# probe_checker.py on cert/dreg_a5f03b8f_first.json
+PASS a5f03b8f/first-step/congruence: {"identities": 1, "identity_terms": 1, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 3, "splits": 0, "seconds": 0.3}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M146_6.4_scaling.json
+PASS M146-6.4/scaling: {"identities": 1, "identity_terms": 1, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 6, "splits": 0, "seconds": 5.3}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M148_prop2.json
+PASS 5d4db2d5/M148-Prop2/type-a: {"identities": 1, "identity_terms": 2, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 0, "seconds": 2.8}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M148_prop3_side1_w1.json
+PASS 5d4db2d5/M148-Prop3/side1/w1: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M148_prop3_side1_w2.json
+PASS 5d4db2d5/M148-Prop3/side1/w2: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M148_prop3_side1_w3.json
+PASS 5d4db2d5/M148-Prop3/side1/w3: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M148_prop3_side2_w1.json
+PASS 5d4db2d5/M148-Prop3/side2/w1: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M148_prop3_side2_w2.json
+PASS 5d4db2d5/M148-Prop3/side2/w2: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.8}
+NO PROBLEMS FOUND
+# probe_checker.py on cert/static_M148_prop3_side2_w3.json
+PASS 5d4db2d5/M148-Prop3/side2/w3: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
+NO PROBLEMS FOUND

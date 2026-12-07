@@ -1,0 +1,4 @@
+field identities D(t)-D_t, D(c)-D_c, D(d)-D_d, D(u)-D_u: all 32 computed coefficients are 0
+88 equal, 0 different, 0 not computed by the referee: []
+referee coefficients beyond the checker's orders (not used): 0
+nominal valuations (referee): {'Da': -1, 'Dv': -2, 'De': -3, 'R0_Xi': -2, 'R1_W12': -5, 'R2_W21': -7, 'R3_H04': -2, 'R4_H13': -4, 'R5_H22': -6, 'R6_H31': -8, 'R7_H40': -10}

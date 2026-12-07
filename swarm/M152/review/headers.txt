@@ -1,0 +1,145 @@
+== curve_ii_alt2.json  id=c398917b/alt2/type-ii
+   constants: the 14 of the statements
+   nonzero: {'dl': 'idl', 'hF': 'ihF'}
+   chart kind: laurent
+   chart.uniformizer: "p"
+   chart.ramification: "t = -p^2/4 (index 2 over t; p = sqrt(-4t) exists by Hensel, residue field C)"
+   chart.D_form: "D = V(p) d/dp, V = 1 + v1 p + ... (transversal order 0; V(0) = 1 is the type-(ii) normalization l^2/k -> -1 with the sign of p chosen)"
+   chart.series: {"V": {"val": 0, "coeffs": ["1", "v1", "v2", "v3", "v4", "v5", "v6", "v7"]}, "x": {"val": 0, "coeffs": ["x0", "x1", "x2", "x3", "x4", "x5", "x6", "x7"]}, "w": {"val": 0, "coeffs": ["w0", "w1", "w2", "w3", "w4", "w5", "w6", "w7"]}}
+   chart.D_uniformizer: "V"
+   chart.canonical_in_definitions: ["A"]
+   chart.define: [["t", "-1/4*p^2"], ["ti", "1/t"], ["c", "(V/p + x + w)/2"], ["d", "(V/p + x - w)/2"], ["ci", "1/c"], ["di", "1/d"], ["a", "x - dl*t/2"], ["sigma", "dl*t + 2*(c - d)"], ["u", "D(c)/c - sigma"], ["v", "D(d)/d + sigma"], ["e", "D(u) + u^2 - A"], ["r2", "A + e"], ["s2", "A - e"], ["r3", "D(r2) + u*r2"], ["s3", "D(s2) + v*s2"], ["r4", "D(r3) + u*r3"], ["s4", "D(s3) + v*s3"], ["r5", "D(r4) + u*r4"], ["s5", "D(s4) + v*s4"], ["r6", "D(r5) + u*r5"], ["s6", "D(s5) + v*s5"]]
+   chart.field_check: ["D(t) - D_t", "D(c) - D_c", "D(d) - D_d", "D(u) - D_u"]
+   residual Da: D(a) - D_a  [field residual [('a', 'a')]]  orders=[-1, 6]
+   residual Dv: D(v) - D_v  [field residual [('v', 'v')]]  orders=[-2, 5]
+   residual De: D(e) - D_e  [field residual [('e', 'e')]]  orders=[-3, 4]
+   residual R0_Xi: R0_Xi  [row R0_Xi]  orders=[-2, 5]
+   residual R1_W12: R1_W12  [row R1_W12]  orders=[-5, 2]
+   residual R2_W21: R2_W21  [row R2_W21]  orders=[-7, 0]
+   residual R3_H04: R3_H04  [row R3_H04]  orders=[-2, 5]
+   residual R4_H13: R4_H13  [row R4_H13]  orders=[-4, 3]
+   residual R5_H22: R5_H22  [row R5_H22]  orders=[-6, 1]
+   residual R6_H31: R6_H31  [row R6_H31]  orders=[-8, -1]
+   residual R7_H40: R7_H40  [row R7_H40]  orders=[-10, -3]
+== curve_ii_full.json  id=type-ii/all-hF
+   constants: the 14 of the statements
+   nonzero: {'dl': 'idl'}
+   chart kind: laurent
+   chart.uniformizer: "p"
+   chart.ramification: "t = -p^2/4 (index 2 over t; p = sqrt(-4t) exists by Hensel, residue field C)"
+   chart.D_form: "D = V(p) d/dp, V = 1 + v1 p + ... (transversal order 0; V(0) = 1 is the type-(ii) normalization l^2/k -> -1 with the sign of p chosen)"
+   chart.series: {"V": {"val": 0, "coeffs": ["1", "v1", "v2", "v3", "v4", "v5", "v6", "v7"]}, "x": {"val": 0, "coeffs": ["x0", "x1", "x2", "x3", "x4", "x5", "x6", "x7"]}, "w": {"val": 0, "coeffs": ["w0", "w1", "w2", "w3", "w4", "w5", "w6", "w7"]}}
+   chart.D_uniformizer: "V"
+   chart.canonical_in_definitions: ["A"]
+   chart.define: [["t", "-1/4*p^2"], ["ti", "1/t"], ["c", "(V/p + x + w)/2"], ["d", "(V/p + x - w)/2"], ["ci", "1/c"], ["di", "1/d"], ["a", "x - dl*t/2"], ["sigma", "dl*t + 2*(c - d)"], ["u", "D(c)/c - sigma"], ["v", "D(d)/d + sigma"], ["e", "D(u) + u^2 - A"], ["r2", "A + e"], ["s2", "A - e"], ["r3", "D(r2) + u*r2"], ["s3", "D(s2) + v*s2"], ["r4", "D(r3) + u*r3"], ["s4", "D(s3) + v*s3"], ["r5", "D(r4) + u*r4"], ["s5", "D(s4) + v*s4"], ["r6", "D(r5) + u*r5"], ["s6", "D(s5) + v*s5"]]
+   chart.field_check: ["D(t) - D_t", "D(c) - D_c", "D(d) - D_d", "D(u) - D_u"]
+   residual Da: D(a) - D_a  [field residual [('a', 'a')]]  orders=[-1, 6]
+   residual Dv: D(v) - D_v  [field residual [('v', 'v')]]  orders=[-2, 5]
+   residual De: D(e) - D_e  [field residual [('e', 'e')]]  orders=[-3, 4]
+   residual R0_Xi: R0_Xi  [row R0_Xi]  orders=[-2, 5]
+   residual R1_W12: R1_W12  [row R1_W12]  orders=[-5, 2]
+   residual R2_W21: R2_W21  [row R2_W21]  orders=[-7, 0]
+   residual R3_H04: R3_H04  [row R3_H04]  orders=[-2, 5]
+   residual R4_H13: R4_H13  [row R4_H13]  orders=[-4, 3]
+   residual R5_H22: R5_H22  [row R5_H22]  orders=[-6, 1]
+   residual R6_H31: R6_H31  [row R6_H31]  orders=[-8, -1]
+   residual R7_H40: R7_H40  [row R7_H40]  orders=[-10, -3]
+== dreg_a5f03b8f_first.json  id=a5f03b8f/first-step/congruence
+   constants: the 14 of the statements
+   nonzero: {}
+   chart kind: congruence
+   chart.uniformizer: "T"
+   chart.series: {"c": {"val": 0, "coeffs": ["c0"], "tail": "exact"}, "d": {"val": 0, "coeffs": ["d0"], "tail": "exact"}, "a": {"val": 0, "coeffs": ["a0"], "tail": "exact"}, "ci": {"val": 0, "coeffs": ["ci0"], "tail": "exact"}, "di": {"val": 0, "coeffs": ["di0"], "tail": "exact"}}
+   chart.D_uniformizer: "T*(2*(c + d - a) - dl*T)"
+   chart.coefficient_derivation: {"c0": "c1", "c1": "c2", "c2": "c3", "c3": "c4", "c4": "c5", "c5": "c6", "d0": "d1", "d1": "d2", "d2": "d3", "d3": "d4", "d4": "d5", "d5": "d6", "a0": "a1", "a1": "a2", "a2": "a3", "a3": "a4", "a4": "a5", "a5": "a6", "ci0": "-ci0^2*c1", "di0": "-di0^2*d1"}
+   chart.inverse_pairs: [["c0", "ci0"], ["d0", "di0"]]
+   chart.canonical_in_definitions: ["A"]
+   chart.define: [["t", "T"], ["ti", "1/T"], ["sigma", "dl*t + 2*(c - d)"], ["u", "D(c)*ci - sigma"], ["v", "D(d)*di + sigma"], ["e", "D(u) + u^2 - A"]]
+   chart.field_check: ["D(t) - D_t", "D(c) - D_c", "D(d) - D_d", "D(u) - D_u"]
+   chart.D_form: "D-regular: D(O) in O, D(m) in m; T = t in m with D(t)/t = 2(c+d-a) - dl t in O; the symbols c_j, d_j, a_j stand for D^j c, D^j d, D^j a (elements of O), so ev: A -> O is a differential homomorphism (lemma R(ii))"
+   residual Da: D(a) - D_a  [field residual [('a', 'a')]]  orders=[0, 0]
+   residual Dv: c*d*t*(D(v) - D_v)  [field residual [('v', 'v')]]  orders=[0, 0]
+   residual Q: 16*c^2*d*t^2*(D(e) - D_e) + c*d*t*(D(v) - D_v)  [field residual [('e', 'e'), ('v', 'v')]]  orders=[1, 1]
+== static_M146_6.4_scaling.json  id=M146-6.4/scaling
+   constants: the 14 of the statements
+   nonzero: {}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "u", "v": "v", "e": "e"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution [] <- []: linear and invertible: True
+   residual L0: R0_Xi  [row R0_Xi]  weights={"t": -2, "ti": 2, "c": 1, "ci": -1, "d": 1, "di": -1, "a": 1, "u": 1, "v": 1, ", top_weight=3
+   residual L3: R3_H04  [row R3_H04]  weights={"t": -2, "ti": 2, "c": 1, "ci": -1, "d": 1, "di": -1, "a": 1, "u": 1, "v": 1, ", top_weight=4
+   residual L4: R4_H13  [row R4_H13]  weights={"t": -2, "ti": 2, "c": 1, "ci": -1, "d": 1, "di": -1, "a": 1, "u": 1, "v": 1, ", top_weight=6
+   residual L5: R5_H22  [row R5_H22]  weights={"t": -2, "ti": 2, "c": 1, "ci": -1, "d": 1, "di": -1, "a": 1, "u": 1, "v": 1, ", top_weight=8
+   residual L6: R6_H31  [row R6_H31]  weights={"t": -2, "ti": 2, "c": 1, "ci": -1, "d": 1, "di": -1, "a": 1, "u": 1, "v": 1, ", top_weight=10
+   residual L7: R7_H40  [row R7_H40]  weights={"t": -2, "ti": 2, "c": 1, "ci": -1, "d": 1, "di": -1, "a": 1, "u": 1, "v": 1, ", top_weight=12
+== static_M148_prop2.json  id=5d4db2d5/M148-Prop2/type-a
+   constants: the 14 of the statements
+   nonzero: {}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "(s+m)/2", "v": "(s-m)/2", "e": "e"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution ['u', 'v'] <- ['m', 's']: linear and invertible: True
+   residual T3: R3_H04  [row R3_H04]  weights={"a": 1, "s": 1, "m": 2, "e": 3}, top_weight=10
+   residual T5: R5_H22  [row R5_H22]  weights={"a": 1, "s": 1, "m": 2, "e": 3}, top_weight=10
+== static_M148_prop3_side1_w1.json  id=5d4db2d5/M148-Prop3/side1/w1
+   constants: the 14 of the statements
+   nonzero: {'a': 'ia', 'v': 'iV', 't': 'ti', 'c': 'ci', 'd': 'di'}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "u", "v": "v", "e": "rho - A"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution ['e'] <- ['rho']: linear and invertible: True
+   residual L0: R0_Xi  [row R0_Xi]  weights={"a": 1, "u": 1, "v": 2, "rho": 2, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=6
+   residual L1: R1_W12  [row R1_W12]  weights={"a": 1, "u": 1, "v": 2, "rho": 2, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=8
+   residual X: R1_W12*(2*v^2*t^2*c*d) - R0_Xi*(-18*v^3*t*c*d)  [row R1_W12,R0_Xi]  weights={"a": 1, "u": 1, "v": 2, "rho": 2, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=11
+== static_M148_prop3_side1_w2.json  id=5d4db2d5/M148-Prop3/side1/w2
+   constants: the 14 of the statements
+   nonzero: {'a': 'ia', 'v': 'iV', 't': 'ti', 'c': 'ci', 'd': 'di'}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "u", "v": "v", "e": "rho - A"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution ['e'] <- ['rho']: linear and invertible: True
+   residual L0: R0_Xi  [row R0_Xi]  weights={"a": 2, "u": 2, "v": 3, "rho": 4, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=10
+   residual L1: R1_W12  [row R1_W12]  weights={"a": 2, "u": 2, "v": 3, "rho": 4, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=13
+   residual X: R1_W12*(2*v^2*t^2*c*d) - R0_Xi*(-18*v^3*t*c*d)  [row R1_W12,R0_Xi]  weights={"a": 2, "u": 2, "v": 3, "rho": 4, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=18
+== static_M148_prop3_side1_w3.json  id=5d4db2d5/M148-Prop3/side1/w3
+   constants: the 14 of the statements
+   nonzero: {'a': 'ia', 'v': 'iV', 't': 'ti', 'c': 'ci', 'd': 'di'}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "u", "v": "v", "e": "rho - A"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution ['e'] <- ['rho']: linear and invertible: True
+   residual L0: R0_Xi  [row R0_Xi]  weights={"a": 3, "u": 3, "v": 4, "rho": 6, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=14
+   residual L1: R1_W12  [row R1_W12]  weights={"a": 3, "u": 3, "v": 4, "rho": 6, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=18
+   residual X: R1_W12*(2*v^2*t^2*c*d) - R0_Xi*(-18*v^3*t*c*d)  [row R1_W12,R0_Xi]  weights={"a": 3, "u": 3, "v": 4, "rho": 6, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=25
+== static_M148_prop3_side2_w1.json  id=5d4db2d5/M148-Prop3/side2/w1
+   constants: the 14 of the statements
+   nonzero: {'a': 'ia', 'u': 'iV', 't': 'ti', 'c': 'ci', 'd': 'di'}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "u", "v": "v", "e": "A - rho"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution ['e'] <- ['rho']: linear and invertible: True
+   residual L0: R0_Xi  [row R0_Xi]  weights={"a": 1, "v": 1, "u": 2, "rho": 2, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=6
+   residual L1: R1_W12  [row R1_W12]  weights={"a": 1, "v": 1, "u": 2, "rho": 2, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=8
+   residual X: R1_W12*(2*u^2*t^2*c*d) - R0_Xi*(-6*u^3*t*c*d)  [row R1_W12,R0_Xi]  weights={"a": 1, "v": 1, "u": 2, "rho": 2, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=11
+== static_M148_prop3_side2_w2.json  id=5d4db2d5/M148-Prop3/side2/w2
+   constants: the 14 of the statements
+   nonzero: {'a': 'ia', 'u': 'iV', 't': 'ti', 'c': 'ci', 'd': 'di'}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "u", "v": "v", "e": "A - rho"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution ['e'] <- ['rho']: linear and invertible: True
+   residual L0: R0_Xi  [row R0_Xi]  weights={"a": 2, "v": 2, "u": 3, "rho": 4, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=10
+   residual L1: R1_W12  [row R1_W12]  weights={"a": 2, "v": 2, "u": 3, "rho": 4, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=13
+   residual X: R1_W12*(2*u^2*t^2*c*d) - R0_Xi*(-6*u^3*t*c*d)  [row R1_W12,R0_Xi]  weights={"a": 2, "v": 2, "u": 3, "rho": 4, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=18
+== static_M148_prop3_side2_w3.json  id=5d4db2d5/M148-Prop3/side2/w3
+   constants: the 14 of the statements
+   nonzero: {'a': 'ia', 'u': 'iV', 't': 'ti', 'c': 'ci', 'd': 'di'}
+   chart kind: static
+   chart.substitution: {"t": "t", "ti": "ti", "c": "c", "ci": "ci", "d": "d", "di": "di", "a": "a", "u": "u", "v": "v", "e": "A - rho"}
+   chart.inverse_pairs: [["t", "ti"], ["c", "ci"], ["d", "di"]]
+   substitution ['e'] <- ['rho']: linear and invertible: True
+   residual L0: R0_Xi  [row R0_Xi]  weights={"a": 3, "v": 3, "u": 4, "rho": 6, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=14
+   residual L1: R1_W12  [row R1_W12]  weights={"a": 3, "v": 3, "u": 4, "rho": 6, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=18
+   residual X: R1_W12*(2*u^2*t^2*c*d) - R0_Xi*(-6*u^3*t*c*d)  [row R1_W12,R0_Xi]  weights={"a": 3, "v": 3, "u": 4, "rho": 6, "t": 0, "ti": 0, "c": 0, "ci": 0, "d": 0, "di, top_weight=25
+all headers: constants = 14, residuals rows or field residuals, substitutions invertible: True

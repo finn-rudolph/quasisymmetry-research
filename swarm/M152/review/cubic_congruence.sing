@@ -1,0 +1,96 @@
+// M152 referee: X75's cubic in the canonical chart?  D-regular prime over t = 0 with c, d in O (lemma clause R).
+// Free differential symbols c_j = D^j c, d_j, a_j; T = t with D T = T*(2(c0+d0-a0) - dl*T); Ti = 1/T, ci0 = 1/c0,
+// di0 = 1/d0 (normal form modulo TOR).  u = c1*ci0 - sigma, v = d1*di0 + sigma, e = D(u) + u^2 - A (statements Sec. 4).
+// Rows in CHART form (rows_chart.txt).  Prints the T-valuation and the lowest coefficient of Dv, R1, R2 (times
+// c0^k d0^k to clear inverses), and tests whether they lie in the ideal of the first display L.
+ring R0 = 0, (t,ti,c,ci,d,di,a,u,v,e,
+              dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+string ROWS = system("getenv", "M152_ROWS"); if (ROWS == "") { ROWS = "swarm/M146/attach/rows/"; }  // path parameterized after the run
+execute(read(ROWS + "field.txt"));
+execute(read(ROWS + "rows_chart.txt"));
+ring RR = 0, (T,Ti,ci0,di0,c0,c1,c2,c3,c4,c5,d0,d1,d2,d3,d4,d5,a0,a1,a2,a3,a4,a5,
+              dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+ideal TOR = std(ideal(T*Ti-1, c0*ci0-1, d0*di0-1));
+poly LAM = 2*(c0+d0-a0) - dl*T;
+proc DD(poly f)
+{
+  poly r = diff(f,T)*T*LAM - diff(f,Ti)*Ti*LAM - diff(f,ci0)*ci0^2*c1 - diff(f,di0)*di0^2*d1;
+  int j;
+  for (j = 0; j <= 4; j++)
+  {
+    execute("r = r + diff(f,c" + string(j) + ")*c" + string(j+1) + " + diff(f,d" + string(j) + ")*d" + string(j+1)
+            + " + diff(f,a" + string(j) + ")*a" + string(j+1) + ";");
+  }
+  return(reduce(r, TOR));
+}
+poly SIG = dl*T + 2*(c0 - d0);
+poly U = reduce(c1*ci0 - SIG, TOR);
+poly VV = reduce(d1*di0 + SIG, TOR);
+map phiA = R0, T, Ti, c0, ci0, d0, di0, a0, U, VV, 0, dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly AA = reduce(phiA(A), TOR);
+poly EE = reduce(DD(U) + U^2 - AA, TOR);
+map phi = R0, T, Ti, c0, ci0, d0, di0, a0, U, VV, EE, dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+// lowest T-coefficient: returns list(order, coefficient) of a polynomial in normal form (no T*Ti terms)
+proc lowest(poly f)
+{
+  matrix Mi = coeffs(f, Ti);
+  int k = nrows(Mi) - 1;
+  if (k > 0) { return(list(-k, Mi[k+1,1])); }
+  matrix Mt = coeffs(f, T);
+  int j; for (j = 1; j <= nrows(Mt); j++) { if (Mt[j,1] != 0) { return(list(j-1, Mt[j,1])); } }
+  return(list(0, poly(0)));
+}
+proc coefat(poly f, int m)
+{
+  if (m < 0) { matrix Mi = coeffs(f, Ti); if (-m+1 <= nrows(Mi)) { return(Mi[-m+1,1]); } return(poly(0)); }
+  matrix Mt = coeffs(f, T); if (m+1 <= nrows(Mt)) { return(Mt[m+1,1]); } return(poly(0));
+}
+// clear inverse symbols: multiply by c0^k d0^k until ci0, di0 are gone
+proc clear(poly f)
+{
+  int k = 0;
+  while ((deg(f, intvec(0,0,1,0:33)) > 0) || (deg(f, intvec(0,0,0,1,0:32)) > 0)) { f = reduce(f*c0*d0, TOR); k++; }
+  return(list(k, f));
+}
+poly L = c1 + d1 - ((4 - omF)*a0^2 - 3*a0*(c0 + d0) + 5*hF - hFF - 2*omG*hF*a0);
+poly Da = reduce(DD(a0) - phi(D_a), TOR);
+list ld = lowest(Da); "Da: order " + string(ld[1]) + ", lowest = " + string(ld[2]);
+list cv = clear(reduce(phi(D_v), TOR) - VV*0);
+poly DV = reduce(DD(VV) - phi(D_v), TOR);
+list cDV = clear(DV); list lv = lowest(cDV[2]);
+"Dv * (c0 d0)^" + string(cDV[1]) + ": order " + string(lv[1]) + "; lowest = -1/8 * L * (" + string(lv[2] / (-1/8*L)) + ") remainder " + string(reduce(lv[2], std(L)));
+ideal IL = std(ideal(L, a1 - hF + a0^2));
+list RN = "R1_W12", "R2_W21";
+int k; list lows; list clr;
+for (k = 1; k <= 2; k++)
+{
+  poly F; execute("F = reduce(phi(" + RN[k] + "), TOR);");
+  list cf = clear(F);
+  list lw = lowest(cf[2]);
+  clr[k] = cf; lows[k] = lw;
+  "" + RN[k] + " * (c0 d0)^" + string(cf[1]) + ": " + string(size(cf[2])) + " terms, T-order " + string(lw[1]) +
+     ", lowest has " + string(size(lw[2])) + " terms; NF mod (L, Da) = " + string(size(reduce(lw[2], IL))) + " terms";
+  kill F;
+}
+// the T-orders and the proportionality of the two lowest coefficients
+poly g1 = lows[1][2]; poly g2 = lows[2][2];
+poly gg = gcd(g1, g2);
+"gcd(lowest R1, lowest R2) has " + string(size(gg)) + " terms; lowest R1 / gcd: " + string(g1/gg) + " ; lowest R2 / gcd: " + string(g2/gg);
+// the exactly cancelling combination  (g2/gg) * R1' - (g1/gg) * R2'  aligned in T, and its next coefficient
+int o1 = lows[1][1]; int o2 = lows[2][1];
+poly P1 = clr[1][2]; poly P2 = clr[2][2];
+if (o1 > o2) { P2 = reduce(P2 * T^(o1-o2), TOR); } else { P1 = reduce(P1 * T^(o2-o1), TOR); }
+poly P = reduce((g2/gg)*P1 - (g1/gg)*P2, TOR);
+list lp = lowest(P);
+"cancelling combination: T-order " + string(lp[1]) + " (was " + string(o1) + ", " + string(o2) + ")";
+poly nxt = lp[2];
+// residue relations: L (dS), Da (dX); the cubic of X75 in S = c0 + d0, X = a0, with Y = c0 - d0 and its derivatives free
+poly NX = reduce(nxt, IL);
+"next coefficient mod (L, Da): " + string(size(NX)) + " terms";
+"variables of it: " + string(variables(NX));
+poly S = c0 + d0; poly X = a0; poly o = omF; poly h = hF; poly f = hFF; poly g = omG;
+poly CUB = 8*S^3-10*X*S^2-2*o*X^2*S+(16-4*o)*X^3-6*h*g*X^2-4*h*g*X*S+(2*h*o+2*h-2*f)*X+(12*h-2*f)*S+2*h^2*g;
+"is the cubic a factor? NF of next mod (L, Da, cubic) = " + string(size(reduce(NX, std(ideal(L, a1 - hF + a0^2, CUB))))) + " terms";
+string OUTF = system("getenv", "M152_OUT"); if (OUTF == "") { OUTF = "cubic_next.txt"; }
+link OUT = ":w " + OUTF;
+write(OUT, string(NX)); close(OUT);

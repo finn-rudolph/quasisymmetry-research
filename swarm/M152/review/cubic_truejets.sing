@@ -1,0 +1,80 @@
+// M152 referee: the level-5 W rows at a D-regular prime with c, d in O, in the canonical chart, evaluated with the
+// TRUE jets r_{j+1} = D r_j + u r_j (r_1 = u), s_{j+1} = D s_j + v s_j (s_1 = v), instead of the C3-solved
+// r2 = A + e, s2 = A - e of rows_chart.txt.  Both are elements of I(S) (on S the field equations make them equal).
+// Free differential symbols c_j, d_j, a_j; T = t, D T = T*(2(c0+d0-a0) - dl*T); Ti = 1/T, ci0 = 1/c0, di0 = 1/d0.
+ring R0 = 0, (t,ti,c,ci,d,di,a,u,v,r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+              dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+string ROWS = system("getenv", "M152_ROWS"); if (ROWS == "") { ROWS = "swarm/M146/attach/rows/"; }  // path parameterized after the run
+execute(read(ROWS + "rows_jet.txt"));
+ring RR = 0, (T,Ti,ci0,di0,c0,c1,c2,c3,c4,c5,c6,c7,d0,d1,d2,d3,d4,d5,d6,d7,a0,a1,a2,a3,a4,a5,a6,a7,
+              dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+ideal TOR = std(ideal(T*Ti-1, c0*ci0-1, d0*di0-1));
+poly LAM = 2*(c0+d0-a0) - dl*T;
+proc DD(poly f)
+{
+  poly r = diff(f,T)*T*LAM - diff(f,Ti)*Ti*LAM - diff(f,ci0)*ci0^2*c1 - diff(f,di0)*di0^2*d1;
+  int j;
+  for (j = 0; j <= 6; j++)
+  {
+    execute("r = r + diff(f,c" + string(j) + ")*c" + string(j+1) + " + diff(f,d" + string(j) + ")*d" + string(j+1)
+            + " + diff(f,a" + string(j) + ")*a" + string(j+1) + ";");
+  }
+  if (diff(f, c7) != 0 || diff(f, d7) != 0 || diff(f, a7) != 0) { ERROR("jet order exceeded"); }
+  return(reduce(r, TOR));
+}
+poly SIG = dl*T + 2*(c0 - d0);
+poly U = reduce(c1*ci0 - SIG, TOR);
+poly VV = reduce(d1*di0 + SIG, TOR);
+list RJ = U; list SJ = VV; int j;
+for (j = 2; j <= 6; j++) { RJ[j] = reduce(DD(RJ[j-1]) + U*RJ[j-1], TOR); SJ[j] = reduce(DD(SJ[j-1]) + VV*SJ[j-1], TOR); }
+map phi = R0, T, Ti, c0, ci0, d0, di0, a0, U, VV, RJ[2], RJ[3], RJ[4], RJ[5], RJ[6], SJ[2], SJ[3], SJ[4], SJ[5], SJ[6],
+          dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+proc lowest(poly f)
+{
+  matrix Mi = coeffs(f, Ti);
+  int k = nrows(Mi) - 1;
+  if (k > 0) { return(list(-k, Mi[k+1,1])); }
+  matrix Mt = coeffs(f, T);
+  int j; for (j = 1; j <= nrows(Mt); j++) { if (Mt[j,1] != 0) { return(list(j-1, Mt[j,1])); } }
+  return(list(0, poly(0)));
+}
+proc clear(poly f)
+{
+  int k = 0;
+  while ((deg(f, intvec(0,0,1,0:nvars(basering)-3)) > 0) || (deg(f, intvec(0,0,0,1,0:nvars(basering)-4)) > 0))
+  { f = reduce(f*c0*d0, TOR); k++; }
+  return(list(k, f));
+}
+poly L = c1 + d1 - ((4 - omF)*a0^2 - 3*a0*(c0 + d0) + 5*hF - hFF - 2*omG*hF*a0);
+ideal IL = std(ideal(L, a1 - hF + a0^2));
+poly S = c0 + d0; poly X = a0; poly o = omF; poly h = hF; poly f = hFF; poly g = omG;
+poly CUB = 8*S^3-10*X*S^2-2*o*X^2*S+(16-4*o)*X^3-6*h*g*X^2-4*h*g*X*S+(2*h*o+2*h-2*f)*X+(12*h-2*f)*S+2*h^2*g;
+list RN = "R1_W12", "R2_W21"; list lows; list clr; int k;
+for (k = 1; k <= 2; k++)
+{
+  poly F; execute("F = reduce(phi(" + RN[k] + "), TOR);");
+  list cf = clear(F); list lw = lowest(cf[2]);
+  clr[k] = cf; lows[k] = lw;
+  poly NL = reduce(lw[2], IL);
+  "" + RN[k] + " (true jets) * (c0 d0)^" + string(cf[1]) + ": T-order " + string(lw[1]) + ", lowest " + string(size(lw[2]))
+     + " terms; mod (L, Da): " + string(size(NL)) + " terms; mod (L, Da, cubic): " + string(size(reduce(NL, std(ideal(L, a1-hF+a0^2, CUB))))) + " terms";
+  "   variables of the lowest coefficient mod (L, Da): " + string(variables(NL));
+  if (size(NL) < 60) { "   = " + string(factorize(NL)); }
+  kill F, cf, lw, NL;
+}
+// W31 = W21 - W12 and W30 = W12 + W21 in X73's gauge K = Kb: here, try every combination
+//   alpha * R1 * T^s + beta * R2 with constant alpha, beta by comparing the lowest coefficients
+poly g1 = reduce(lows[1][2], IL); poly g2 = reduce(lows[2][2], IL);
+"orders: R1 " + string(lows[1][1]) + ", R2 " + string(lows[2][1]);
+if (g1 != 0 && g2 != 0) { poly gg = gcd(g1, g2); "gcd of the two lowest coefficients mod (L, Da): " + string(gg); "  R1/gcd = " + string(g1/gg); "  R2/gcd = " + string(g2/gg); }
+// the W31 analogue: R2 - Ti*R1 (both cleared with (c0 d0)^0), lowest coefficient at T^-2 = low(R2) - low(R1)
+poly W31 = lows[2][2] - lows[1][2];
+"W31 analogue (lowest coefficient of R2 - R1/T): " + string(W31);
+poly Lp = DD(L);                       // the prolongation of L (a residue relation by lemma R(iii))
+poly Dap = DD(a1 - hF + a0^2);
+ideal IR = std(ideal(L, a1 - hF + a0^2, Lp, Dap));
+poly CW = reduce(W31, IR);
+"W31 analogue modulo (L, Da, L', Da'): " + string(CW);
+"its variables: " + string(variables(CW));
+"X75's cubic: " + string(CUB);
+"W31 analogue mod (L,Da,L',Da') + CUB = " + string(reduce(CW + CUB, IR)) + " ;  - CUB: " + string(reduce(CW - CUB, IR));

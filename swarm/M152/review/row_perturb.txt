@@ -1,0 +1,13 @@
+R0_Xi:a^2 -> FAIL <S>/swarm/M152/cert/curve_ii_full.json: CheckError: [root/x0=0] sum of cofactors * generators != target (39 terms differ)
+R5_H22:c^3*d^3 -> FAIL <S>/swarm/M152/cert/curve_ii_full.json: CheckError: [root/x0=0] sum of cofactors * generators != target (157 terms differ)
+D_e:a^3 -> FAIL <S>/swarm/M152/cert/curve_ii_full.json: CheckError: [root/x0=1] pivot De[1]: coefficient of lFF is not a nonzero number times 1: -22/21*dl
+R2_W21:u^7 -> FAIL <S>/swarm/M152/cert/curve_ii_full.json: CheckError: [root/x0=0] sum of cofactors * generators != target (294 terms differ)
+R7_H40:omF*a^10 -> PASS type-ii/all-hF: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 147.4}
+A:u^2*omG*dl -> FAIL <S>/swarm/M152/cert/curve_ii_full.json: CheckError: field equation D(u) - D_u has a nonzero coefficient below precision 6: v=-2
+R6_H31:hF*c^2*d^2*a^2 -> PASS type-ii/all-hF: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 147.2}
+
+# R6_H31:hF*c^2*d^2*a^2 passes: probe_checker.py with PROBE_MUTATE_ROW (same perturbation), compared with the plain probe:
+#   raw coefficient equations changed: R6_H31[-4], R6_H31[-3], R6_H31[-2], R6_H31[-1]
+#   state at the split (after the 23 common pivots): the same four differ
+#   state at the unit of root/x0=0 (the stored lift): no generator differs (h_F has become 2*x0^2 = 0 there)
+#   the branch x0=1 uses no R6 coefficient above p^-6.  R7_H40:omF*a^10 changes R7 only from p^0; R7 is used through p^-3.

@@ -1,0 +1,27 @@
+# M152 referee: the type-(ii) system modulo primes WITHOUT any step of the certificate
+# input: type2_singular_jet.out (referee's own Singular derivation; 88 coefficient equations, 72 nonzero; sha256 50224be1...)
+
+## homogeneity (homog.py): all 72 equations weighted homogeneous for the dilation weights -> own split legitimate
+##   branch A: x0 = 0 and dl = 1 (dl != 0, weight 3);  branch B: x0 = 1 (x0 != 0, weight 1);  or no split: dl = 1
+
+## own pivoting (own_pivots.py, python-flint, own code; Markowitz order), branches A and B:
+   72 equations
+   x0eq1: 27 pivots x7[0] v1[0] x2[53] x6[80] hF[120] hFFFF[148] x4[155] x3[164] x5[280] hFF[290] w1[0] x1[56] hFFF[232] v3[235] mFFF[286] v4[380] v5[406] w0[405] v2[1935] w4[4185] mFGG[14421] mFFG[22080] v7[22203] v6[41616] w6[7679] w5[16440] mGGG[71951]; 36 generators left in ['dl', 'lFF', 'lFG', 'lGG', 'omF', 'omG', 'w2', 'w3'] (12.2 s)
+   x0eq0_dl1: 27 pivots x7[0] v1[0] x2[0] hFFFF[16] x6[50] hF[59] hFF[57] w1[0] x1[0] x4[0] v3[0] hFFF[0] w0[40] v5[56] x5[57] v7[63] lFF[120] mFFF[88] v4[148] lFG[69] w4[104] omG[23] w6[119] mFFG[130] mFGG[130] v6[176] w5[28]; 26 generators left in ['omF', 'v2', 'w2', 'w3', 'x3'] (1.0 s)
+
+## Singular std of what is left (full_modp.py --pivoted), branch A:
+   x0eq0_dl1_mod32003: 0 s; std = 1
+   x0eq0_dl1_mod65521: 0 s; std = 1
+
+## branch B (x0 != 0) and the unsplit system: NOT decided (stopped), the same wall X75 and the lane met
+   - plain Singular std of all 72 equations + dl*idl - 1, mod 32003: stopped by the referee at > 2 GB (about 7 min)
+   - Singular-side pivoting (first-found, then shortest-first), whole and split: stopped after 12, 8 and 5 min (2.2 GB / CPU-bound in subst)
+   - own pivoting, branch B: 36 generators in 8 variables but 15.9 MB (with a 60-term cap: 49 generators in 21 variables, 4.7 MB); Singular std stopped
+   - own pivoting with dl = 1 only (no split): 23 pivots, 39 generators in 12 variables, 106 KB:
+       72 equations
+       dl1: 23 pivots x7[0] v1[0] x2[53] x6[80] hF[120] hFFFF[148] x4[155] x3[164] x5[280] hFF[290] w1[0] x1[56] hFFF[232] v3[235] v4[380] lFF[396] v5[406] mFFF[468] v7[486] w4[520] v6[684] w6[539] w5[690]; 39 generators left in ['lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'v2', 'w0', 'w2', 'w3', 'x0'] (3.2 s)
+     Singular std mod 32003: dl1_mod32003: Singular run not ok: timeout after 900 s (killed) (900 s)
+     msolve -g 2 -t 8 mod 32003 (to_msolve.py): stopped by the referee at 3.3 GB RSS after 3 min 58 s (memory limit 4 GB)
+
+## what decides branch B instead: the checker's post-pivot system of x0 = 1 is the unit ideal mod 32003 and 65521 (closing.txt, modp),
+## and every closing step of x0 = 1 was recomputed in Singular (closing.txt)

@@ -1,0 +1,38 @@
+# closing_singular.py: closing steps recomputed in Singular 4.4.1 from the probe's equation sets (qslib.singular.run)
+== x0zero
+QSLIB_VALUE_BEGIN x0zero_identity
+1
+== w0zero
+QSLIB_VALUE_BEGIN w0zero_info
+r0 vars 1 deg_omF 10; r1 vars 1 deg_omF 32; Y45 deg_dl 0
+QSLIB_VALUE_BEGIN w0zero_gcd
+1
+== qzero
+QSLIB_VALUE_BEGIN qzero_info
+ RU1: vars 1 deg_W0 16 RU2: vars 1 deg_W0 24 RU3: vars 1 deg_W0 32
+QSLIB_VALUE_BEGIN qzero_gcd
+1
+== qnonzero
+QSLIB_VALUE_BEGIN qnonzero_info
+ RV1: q^2 removed, deg_U 22 deg_W0 9 (0 s) RV2: q^1 removed, deg_U 25 deg_W0 14 (0 s) RV3: q^1 removed, deg_U 30 deg_W0 18 (0 s) | Res_U(RV3P,RV34): vars 1 deg_W0 408 (32 s) | Res_U(RV3P,RV45): vars 1 deg_W0 509 (96 s)
+QSLIB_VALUE_BEGIN qnonzero_gcd
+1
+== modp
+QSLIB_VALUE_BEGIN x0one_all_mod32003
+1
+QSLIB_VALUE_BEGIN w0nonzero_final_mod32003
+1
+QSLIB_VALUE_BEGIN x0one_all_mod65521
+1
+QSLIB_VALUE_BEGIN w0nonzero_final_mod65521
+1
+
+# timings
+== qnonzero: ok=True 97 s
+   qnonzero_info:  RV1: q^2 removed, deg_U 22 deg_W0 9 (0 s) RV2: q^1 removed, deg_U 25 deg_W0 14 (0 s) RV3: q^1 removed, deg_U 30 deg_W0 18 (0 s) | Res_U(RV3P,RV34): vars 1 deg_W0 408 (32 s) | Res_U(RV3P,RV45): vars 1 deg_W0 509 (96 s)
+   qnonzero_gcd: 1
+== modp: ok=True 9 s
+   x0one_all_mod32003: 1
+   w0nonzero_final_mod32003: 1
+   x0one_all_mod65521: 1
+   w0nonzero_final_mod65521: 1
