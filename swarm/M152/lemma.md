@@ -197,7 +197,12 @@ identification $\hat{\mathcal O}=K[[p]]$ by a coefficient field it is X78's map 
 *Proof.* $D^n(fg)=\sum_j\binom njD^jfD^{n-j}g$ gives multiplicativity; $\partial_v\mathcal T(f)=\mathcal T(Df)$ termwise;
 $v=0$ recovers $f$. $\square$
 
-**Are log terms needed?** Only [0d12eb98] 5(a) (X78 `bounded_speed_divisor.md`) uses F. There, F supplies a formal
+**Are log terms needed?** Three leaves use F (corrected 7 Dec after M153's referee, `swarm/M153/REVIEW.md`; the
+first version said "only 5(a)"): [0d12eb98] 5(a) (X78 `bounded_speed_divisor.md`), [0d12eb98] 5(b) (X78
+`logarithmic_unbounded.md` l. 43, on the finite cover of 5(a)'s Taylor-flow proof) and C8 (X78 `stationary_wall.md`
+l. 23, 51: the Taylor flow of $E=-2D/\ell$ into $K[[v]][[p]]$, and induction on $p$-order in it). C8 is not needed in
+the closure of (N): there [1acb4528] is used only through [0e11e0c0](i), at the generic prime over $t=0$ of the
+$(t,x)$-projection, where the constant-centre case C8 does not arise (M153 REVIEW). In 5(a), F supplies a formal
 solution $v$ of $\bar\partial v=1$ and the grading by $q=e^v$-exponents that separates the homogeneous modes of the
 constant-coefficient operators in its table; in $\kappa$ alone such a primitive need not exist, and R's congruences
 give the same equations but not the separation by exponents. So I keep F as a separate, short clause. It is the only
@@ -226,7 +231,7 @@ $\kappa(v)$) is open; I did not try.
 | [0e11e0c0] (i), (iii); one-slope theorem | E, S, G (and R for the transverse layer) | surface, generic prime over $t=0$ (tame ramification), prime over $s=\infty$ |
 | [1acb4528] | E, G, R | surface, $D$-regular prime over $t=0$, moving centre, any ramification |
 | [0d12eb98] 5(a) | E, G, R, **F** | surface, $D$-regular prime, $c,d$ bounded |
-| [0d12eb98] 5(b), C8 | E, G, R | surface, $D$-regular prime, square-root wall |
+| [0d12eb98] 5(b), C8 | E, G, R, **F** | surface, $D$-regular prime, square-root wall (C8 not needed for (N); M153 REVIEW) |
 | [a5f03b8f] | E, G, R | surface, $D$-regular prime, $c,d$ bounded |
 | [5d4db2d5] dominance (M148) | S (Props. 2, 3, (L)), G ($k>-\sigma$: Prop. 1's vector field at infinity) | places of the generic fibre over $K_B$ |
 | [866bc8b6] step at $q$ (X89) | S | Newton polygon of a plane curve branch |

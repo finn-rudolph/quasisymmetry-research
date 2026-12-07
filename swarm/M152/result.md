@@ -16,29 +16,55 @@ must. The referee's report is `REVIEW.md`.
 
   The old statements are withdrawn below.
 
+**Second revision (07 Dec, 07:07-07:52, after the addendum of `REVIEW.md`).** The referee re-checked the first
+revision: the five holes were closed, but six of nine new header probes still passed (vacuous field coverage, a wrong
+$D(T)$ or coefficient derivation moved out of the field checks, a zero hypothesis, a fixed constant). The checker now
+also:
+- requires `D(y) - D_y` as a field check where the chart gives $D(y)$ outright (always $t,c,d,u$);
+- counts a residual for field coverage only with a nonzero multiplier of `D(y) - D_y` and a declared range that
+  reaches its valuation (the addendum asked for a range *starting* there; the two curve certificates start one or two
+  orders below, with zero coefficients, so the rule is "the lowest nonzero coefficient is declared"; `FORMAT.md`),
+  and only if the term $m_y(D(y)-D_y)$ itself has a nonzero declared coefficient;
+- checks the coefficient derivation (the jet shift; $-x_i^2D(x)$ for an inverse pair);
+- rejects zero hypotheses and `fix_constants`;
+- allows inverse pairs only between a chart symbol and a fresh symbol (none in Laurent charts);
+- prints the statement's assumptions with every PASS (`nonzero`, chart inverse pairs, fixed constants, numeric series
+  coefficients).
+
+All nine addendum probes, two variants of its probes 1-2, and six probes of mine from a 10-minute self-probe (five on the
+Laurent chart header: exact series, inverse pair, a `define` shadowing a constant, a row in the definitions, `D(u)`
+demoted; one coverage term above the range) are negative controls; each FAILs. The self-probe also found that a
+number added to a series failed with an internal error in a congruence chart (fail-closed, now fixed). All eleven
+certificates still PASS. This is internally checked. Known limits (in `FORMAT.md`): Laurent field checks hold only
+through their precision, and the `D(y)` scan does not follow aliases.
+
 ## 0. Summary
 
 1. **The lemma** (`lemma.md`): Lemma 0 (the graded derivation at a divisorial place, shift $k$, residue derivation
    $\bar\partial$, multiplier $\phi$), then six clauses. E: ramification of any index. S: static leading forms
    (M148's (L)). G: leading forms of the derivation, three cases $k>-\sigma$, $k=-\sigma$, $k<-\sigma$. C: curve places,
    recursion with resonances and free parameters, precision Lemma C1. R: $D$-regular places as congruences mod
-   $t^n\mathcal O$ in a free differential algebra, lowest coefficients only. F: the Taylor flow; only [0d12eb98] 5(a)
-   needs it. Each clause has a proof. Sec. 7 lists what each leaf must check; Sec. 8 lists which leaf uses which clause.
+   $t^n\mathcal O$ in a free differential algebra, lowest coefficients only. F: the Taylor flow; [0d12eb98] 5(a),
+   5(b) and C8 use it (corrected after M153's referee; C8 is not needed for (N)). Each clause has a proof. Sec. 7 lists what each leaf must check; Sec. 8 lists which leaf uses which clause.
    Logs: R needs none. F is kept as a separate clause for 5(a) (Sec. 6 says why); I did not rewrite 5(a).
-2. **The format** (`FORMAT.md`, "M152/1") and **the checker** (`check.py`, 1212 lines, python-flint). The checker
+2. **The format** (`FORMAT.md`, "M152/1") and **the checker** (`check.py`, 1333 lines, python-flint). The checker
    reads only the canonical rows (verified by sha256) and the certificate. It has its own parser of the row files and
    its own truncated Laurent series with absolute precision tracking. A requested coefficient beyond the precision is
    an error, and so is anything unknown. It does no search; resultants and univariate gcds are counted as
    recomputations.
-   - Since the revision it also checks the step semantics and the header:
+   - Since the two revisions it also checks the step semantics and the header:
      - `gcd` only over one common variable;
      - inverse symbols fresh and distinct;
      - residuals only from a whitelist: $\sum_i m_iB_i$ with $B_i$ a canonical row or $D(y)-D_y$;
      - the 14 constants fixed;
-     - every field component either checked or a residual;
+     - `D(y) - D_y` a field check where the chart gives $D(y)$ outright ($t,c,d,u$), every other field component a
+       field check or a residual with a nonzero multiplier and a range reaching its valuation;
+     - the coefficient derivation the jet shift; inverse pairs only between a chart symbol and a fresh symbol;
+     - no zero hypothesis, no fixed constant; the assumptions printed with every PASS;
      - static substitutions a change of coordinates.
-   - It fails closed against perturbed data, perturbed rows, all 17 exploit certificates and the rule probe
-     (`controls.txt`). This is internally checked; the referee has not yet re-checked the fix.
+   - It fails closed against perturbed data, perturbed rows, all 34 exploit certificates and the rule probe
+     (`controls.txt`). The referee re-checked the first revision (addendum of `REVIEW.md`); the second revision,
+     which closes the addendum's probes, is internally checked.
    - `controls.py` runs the negative controls; transcripts are in `controls.txt` and `controls_clauseR.txt`.
 3. **Certificates** (`cert/`). Eleven certificates, all PASS.
    - The curve pilot [c398917b] alt. 2 is closed **exactly over $\mathbb Q$ in both branches**.
@@ -174,8 +200,10 @@ must. The referee's report is `REVIEW.md`.
 - one perturbed copy per kind of stored datum (first `expect`, `lincomb` multiplier, `reduce` remainder, inline
   cofactor, each $+1$) must FAIL.
 
-- with `--exploits`: 17 wrong certificates and one rule probe. Eleven are the referee's (`review/exploits.py`, rebuilt
-  in `controls.py`) and six are mine; each must FAIL with a FAIL line.
+- with `--exploits`: 34 wrong certificates and one rule probe; each must FAIL with a FAIL line. Eleven are the
+  referee's (`review/exploits.py`), six are mine, nine are the referee's addendum probes (`review/exploits2.py`), two
+  are its probes 1-2 with a correct chart, and one more coverage probe and five on the Laurent chart header are
+  mine (all rebuilt in `controls.py`; list in `FORMAT.md`, "Negative controls").
 
 All controls behave as required. The final run was after the revision of `check.py`, with all eleven certificates and
 `--exploits` in one transcript.
@@ -206,7 +234,7 @@ count them separately. Paths in `controls.txt` are written relative to the repos
 | [0e11e0c0] (i), (iii), one-slope | E, S, G, R | surface, prime over $t=0$ / $s=\infty$ | Newton polygon, 3×3 determinants | – | not done |
 | [1acb4528] | E, G, R | $D$-regular, moving centre | determinant, resultants, Bézout, 9×9 minor | – | not done (the congruence chart of 1.3 is the natural one) |
 | [0d12eb98] 5(a) | E, G, R, F | $D$-regular, $c,d$ bounded | Taylor flow, polynomial-log jets | – | not done; lemma keeps F |
-| [0d12eb98] 5(b), C8 | E, G, R | $D$-regular, square-root wall | residue relations, faces | – | not done |
+| [0d12eb98] 5(b), C8 | E, G, R, F | $D$-regular, square-root wall | residue relations, faces | – | not done |
 | [a5f03b8f] | E, R | congruence chart (1.3), rows at the true jets | $t$-adic recursion to $n=3$ | `dreg_a5f03b8f_first.json` 5 KB | first step, first display PASS. The cubic is available in the canonical chart (review verdict 5, not certified here); the rest is open |
 | [5d4db2d5] M148 Prop. 1 | G ($k>-\sigma$) | static at infinity | vector field at infinity | – | not done |
 | [5d4db2d5] M148 Prop. 2 | S | static $(a,s,m,\eta)$, $(1,1,2,3)$ | identity, 2 cofactors | `static_M148_prop2.json` 2.9 KB | PASS |

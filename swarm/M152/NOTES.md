@@ -1,4 +1,4 @@
-STATUS 06:50 | now: done (continuation after REVIEW.md) | since last: check.py fails closed on verdict 2's five holes (+ inverse weights in dilations); all 11 certs PASS (check_all.txt); controls OK incl. 17 exploits + 1 rule probe, 66/66 (controls.txt); result.md/FORMAT.md corrected | next: referee re-check
+STATUS 07:40 | now: done (second continuation, REVIEW.md addendum) | since last: check.py closes the addendum's six passing probes (field checks t,c,d,u; non-vacuous coverage; jet-shift coefficient derivation; inverse pairs chart->fresh; no zero hypothesis, no fix_constants; assumptions on every PASS) + Laurent header rules; all 11 certs PASS (check_all.txt); controls OK 83/83 incl. 34 exploits + 1 rule probe (controls.txt); lemma.md F users (5(b), C8), FORMAT.md modular-step rule | next: referee re-check
 
 # M152 notes
 
@@ -49,6 +49,20 @@ Start 02:50, limit 06:50. Files: `lemma.md` (the lemma), `FORMAT.md` (format), `
 - 06:25 continuation (REVIEW.md): check.py header/step rules; controls.py --exploits (referee's 11 + 6 mine);
   text fixes in result.md, FORMAT.md. Withdrawn: "X75 alt2 only mod p", "covers [58f63063](ii)", "cubic not found",
   "rows outside the canonical eight".
+- 07:07 second continuation (REVIEW.md addendum, 9 probes, 6 passed): check.py requires field checks for t,c,d,u
+  (+ any y with D(y) in a definition), coverage only with a nonzero multiplier and a range reaching the valuation
+  (the literal "starting at" rejects both curve certs: their ranges start 1-2 orders below, zero coefficients),
+  coefficient derivation = jet shift, inverse pairs chart symbol -> fresh (none in Laurent charts), no zero
+  hypothesis, no fix_constants, assumptions on every PASS line; Laurent header: no exact series, define/series names
+  not constants/canonical, canonical_in_definitions only A. controls --exploits: + 9 addendum probes, 2 variants of
+  probes 1-2 with a correct chart, 5 Laurent header probes, 1 coverage term above the range (34 wrong + 1 rule probe).
+  First final run aborted by me (curve certs failed the literal rule); killed my own PIDs, rule changed. Second run
+  aborted by me to add the term rule (self-probe: R0_Xi + p^50*(D(e) - D_e) covered e); Ser.scalar now makes numbers
+  constant polynomials (a number + series crashed under Laurent normalization, fail-closed). Third run final.
+- 07:32 coordinator, from M153's referee: lemma.md Sec. 6 / Sec. 8 (and result.md Sec. 0, coverage table) now list
+  5(b) and C8 as users of clause F (C8 not needed for (N)); FORMAT.md: modular gcd / unit ideal guarded only by a
+  priori degree/order bounds is not a valid step (alt. 2, W0 != 0, q != 0: degree 413/516, order 5/7 vs Sylvester
+  445/554, 2/3).
 - Final controls command (from the repository root; output paths rewritten to ./ and TMP/):
   `C=swarm/M152/cert; SW_TIMEOUT=3600 swarm/sw run M152 swarm/M152/controls.py $C/static_M148_prop2.json $C/static_M146_6.4_scaling.json $C/static_M148_prop3_side1_w1.json $C/static_M148_prop3_side1_w2.json $C/static_M148_prop3_side1_w3.json $C/static_M148_prop3_side2_w1.json $C/static_M148_prop3_side2_w2.json $C/static_M148_prop3_side2_w3.json $C/dreg_a5f03b8f_first.json $C/curve_ii_alt2.json $C/curve_ii_full.json 'R3_H04:u^5' 'R0_Xi:a^3*omF' 'R0_Xi:t^2*c*d*v^2*a^2' 'R0_Xi:t^2*c*d*v^2*a^2' 'R0_Xi:t^2*c*d*v^2*a^2' 'R0_Xi:t^2*c*d*u^2*a^2' 'R0_Xi:t^2*c*d*u^2*a^2' 'R0_Xi:t^2*c*d*u^2*a^2' 'D_v:ti*ci*di*a^2' 'R1_W12:a^5' 'R1_W12:a^5' --exploits`
 ## Dead ends

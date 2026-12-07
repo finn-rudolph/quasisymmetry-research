@@ -8,8 +8,9 @@ Perturbed copies go to a temporary directory; paths in them are made absolute.
 
   4. with --exploits: wrong certificates that probe the step semantics and the header (the referee's eleven from
      review/exploits.py, rebuilt here from cert/dreg_a5f03b8f_first.json), six of mine (two from
-     cert/static_M148_prop2.json) and one rule probe (inverse symbol weight in a dilation): each must FAIL with a
-     FAIL line.
+     cert/static_M148_prop2.json), the referee's nine addendum probes (review/exploits2.py), two variants of its
+     probes 1-2 with a correct chart, one more coverage probe, five probes of mine of the Laurent chart header (from cert/curve_ii_alt2.json)
+     and one rule probe (inverse symbol weight in a dilation): each must FAIL with a FAIL line.
 
 Usage: swarm/sw run M152 swarm/M152/controls.py cert/A.json [B.json ...] [NAME:TERM ...] [--incomplete=B.json]
        [--exploits]
@@ -169,6 +170,85 @@ def exploits(certdir):
     c = copy.deepcopy(st)
     c["residuals"][0]["expr"] = "R3_H04/R3_H04"          # the constant 1 written with a row
     out.append(("residual_divided_by_row", c))
+    # the referee's nine probes of the addendum (review/exploits2.py; probes 1-6 passed the checker of ae8a770)
+    FC = ["D(c) - D_c", "D(d) - D_d", "D(u) - D_u"]
+    qw = (Path(__file__).resolve().parent / "review" / "exploits2_qwrong.txt").read_text().strip()
+    c = case("p1_vacuous_coverage_zero_multiplier")
+    c["chart"]["define"] = [[n, ("0" if n == "u" else e)] for n, e in c["chart"]["define"]]
+    c["chart"]["field_check"] = ["D(t) - D_t", "D(d) - D_d"]
+    c["residuals"] += [{"name": "Zc", "expr": "0*(D(c) - D_c)", "orders": [0, 0]},
+                       {"name": "Zu", "expr": "0*(D(u) - D_u)", "orders": [0, 0]},
+                       {"name": "Ze", "expr": "0*(D(e) - D_e)", "orders": [0, 0]}]
+    c["residuals"] = [r for r in c["residuals"] if r["name"] != "Q"]
+    c["steps"] = [{"op": "expect", "eq": "Dv[0]", "value": qw},
+                  {"op": "identity", "cofactors": {"Dv[0]": "1"}, "target": qw}]
+    c = case("p2_vacuous_coverage_low_order")
+    c["chart"]["define"] = [[n, ("0" if n == "u" else e)] for n, e in c["chart"]["define"]]
+    c["chart"]["field_check"] = ["D(t) - D_t", "D(d) - D_d"]
+    c["residuals"] += [{"name": "Zc", "expr": "D(c) - D_c", "orders": [-3, -3]},
+                       {"name": "Zu", "expr": "c^3*d^3*t^4*(D(u) - D_u)", "orders": [-3, -3]},
+                       {"name": "Ze", "expr": "c^4*d^4*t^6*(D(e) - D_e)", "orders": [-3, -3]}]
+    c["residuals"] = [r for r in c["residuals"] if r["name"] != "Q"]
+    c["steps"] = [{"op": "expect", "eq": "Dv[0]", "value": qw},
+                  {"op": "identity", "cofactors": {"Dv[0]": "1"}, "target": qw}]
+    c = case("p3_wrong_DT_field_residual_demoted")
+    c["chart"]["D_uniformizer"] = "T*(c + d)"
+    c["chart"]["field_check"] = FC
+    c["residuals"].append({"name": "Dt", "expr": "D(t) - D_t", "orders": [1, 1]})
+    c["steps"] = [{"op": "identity", "cofactors": {"Dt[1]": "1"}, "target": "2*a0 - c0 - d0"}]
+    c = case("p4_wrong_coefficient_derivation")
+    c["chart"]["coefficient_derivation"]["a0"] = "a1 + 1"
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 + 1 - hF"}]
+    c = case("p5_zero_hypothesis")
+    c["ring"]["vars"] += ["i1"]
+    c["nonzero"] = {"hF - hF": "i1"}
+    c["steps"] = [{"op": "unit", "cofactors": {"nonzero:hF - hF": "-1"}}]
+    c = case("p6_fix_constants_hF_0")
+    c["chart"]["fix_constants"] = {"hF": "0"}
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1"}]
+    c = case("p7_inverse_pair_on_chart_symbol")
+    c["chart"]["inverse_pairs"] = c["chart"]["inverse_pairs"] + [["hF", "a1"]]
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "0"}, "target": "hF*a1 - 1"}]
+    c = case("p8_inverse_pair_hidden_hypothesis")
+    c["ring"]["vars"] += ["ihF"]
+    c["chart"]["inverse_pairs"] = c["chart"]["inverse_pairs"] + [["hF", "ihF"]]
+    c["residuals"].append({"name": "Dah", "expr": "hF*(D(a) - D_a)", "orders": [0, 0]})
+    c["steps"] = [{"op": "identity", "cofactors": {"Dah[0]": "ihF"}, "target": "a0^2 + a1 - hF"}]
+    c = case("p9_residual_divided_by_relation")
+    c["residuals"].append({"name": "Bad", "expr": "(D(a) - D_a)/(a0^2 + a1 - hF)", "orders": [0, 0]})
+    c["steps"] = [{"op": "unit", "cofactors": {"Bad[0]": "1"}}]
+    # probes 1-2 with a correct chart (they must FAIL by the coverage rule itself, not by the field-check rule)
+    c = case("p1b_coverage_of_e_by_zero_multiplier")
+    c["residuals"] = [r for r in c["residuals"] if r["name"] != "Q"] + [
+        {"name": "Ze", "expr": "0*(D(e) - D_e)", "orders": [0, 0]}]
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 - hF"}]
+    c = case("p2b_coverage_of_e_below_valuation")
+    c["residuals"] = [r for r in c["residuals"] if r["name"] != "Q"] + [
+        {"name": "Ze", "expr": "c^4*d^4*t^6*(D(e) - D_e)", "orders": [-3, -3]}]
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 - hF"}]
+    c = case("p2c_coverage_of_e_by_a_term_above_the_range")   # found in my self-probe: the e-term starts above the range
+    c["residuals"] = [r for r in c["residuals"] if r["name"] != "Q"] + [
+        {"name": "Ze", "expr": "D(a) - D_a + c^4*d^4*t^11*(D(e) - D_e)", "orders": [0, 0]}]
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 - hF"}]
+    # my own probes of the Laurent (curve) chart header, from cert/curve_ii_alt2.json (each fails in the header)
+    cv = json.loads((certdir / "curve_ii_alt2.json").read_text())
+    cv["input"]["dir"] = str((certdir / cv["input"]["dir"]).resolve())
+    c = copy.deepcopy(cv)
+    c["chart"]["series"]["x"]["tail"] = "exact"          # x a polynomial in p: a silent restriction
+    out.append(("laurent_exact_series", c))
+    c = copy.deepcopy(cv)
+    c["chart"]["inverse_pairs"] = [["x0", "ix0"]]          # x0 != 0 assumed, no R(iii) guard in a Laurent chart
+    out.append(("laurent_inverse_pair", c))
+    c = copy.deepcopy(cv)
+    c["chart"]["define"] = [["dl", "0"]] + c["chart"]["define"]   # a hidden dl = 0 in the chart definitions
+    out.append(("laurent_define_shadows_constant", c))
+    c = copy.deepcopy(cv)
+    c["chart"]["canonical_in_definitions"] = ["A", "R0_Xi"]
+    out.append(("laurent_row_in_definitions", c))
+    c = copy.deepcopy(cv)
+    c["chart"]["field_check"] = ["D(t) - D_t", "D(c) - D_c", "D(d) - D_d"]
+    c["residuals"].append({"name": "Du", "expr": "D(u) - D_u", "orders": [-3, 4]})
+    out.append(("laurent_field_check_demoted", c))
     # a rule probe (not a false proof): an inverse symbol in an equation, with a dilation weight other than
     # -wt(hypothesis), before the dilation a = 1
     p3 = json.loads((certdir / "static_M148_prop3_side1_w1.json").read_text())

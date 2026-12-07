@@ -12,7 +12,8 @@ reject.
 ## Header rules (checked)
 
 - `ring.constants` must be exactly the 14 constants `dl hF hFF hFFF hFFFF omF omG lFF lFG lGG mFFF mFFG mFGG mGGG`.
-  They have $D=0$; a `coefficient_derivation` may not give one an image.
+  They have $D=0$; a `coefficient_derivation` may not give one an image. `chart.fix_constants` is rejected: a fixed
+  constant restricts the statement, and no certificate uses it.
 - **Residuals** come from a whitelist: a sum $\sum_i m_iB_i$.
   - Each $B_i$ is a canonical row `R0_Xi`…`R7_H40`, or a field residual `D(y) - D_y` for a coordinate
     $y\in\{t,c,d,a,u,v,e\}$ written as a complete summand.
@@ -20,11 +21,35 @@ reject.
     chart names, with `+ - * / ^`. It contains no row, no `D(...)` and no other canonical name.
   - A basic residual may not be divided by, raised to a power, multiplied by another one, or added to a multiplier.
   - So every residual lies in the ideal of $S$ times functions.
-- **Field components.** In Laurent and congruence charts, each of the seven field components $D_y$ must be either a
-  `field_check` (exactly `D(y) - D_y`, verified to vanish to the computed precision) or a basic residual in some
-  residual.
-- **Chart series.** A series coefficient is a number or a single ring variable. That variable is not a constant, and
-  it is used only once.
+- **Field components** (Laurent and congruence charts; addendum of `REVIEW.md`).
+  - Where the chart gives $D(y)$ outright, `D(y) - D_y` must be a `field_check` (exactly `D(y) - D_y`, verified to
+    vanish to the computed precision). That is always $t,c,d,u$: $t$ is a function of the uniformizer, whose
+    derivation the chart gives, and $u,v,\eta$ are defined from $D(c),D(d),D(u)$. The checker also adds every
+    coordinate $y$ that is defined from the uniformizer, numbers and constants alone, or with `D(y)` in a definition.
+  - Every other component must be a `field_check` or enter some residual **non-vacuously**: the multiplier of
+    `D(y) - D_y` (the residual with that field residual replaced by 1 and every other basic residual by 0) is nonzero,
+    and the residual's declared range reaches its valuation: its lowest nonzero coefficient is a declared one. (The
+    addendum asked for a range *starting* at the valuation. The two curve certificates declare their residuals from
+    one or two orders below the valuation, e.g. $D_a$ at $p^{-1}..p^6$ with valuation 0; those coefficients are zero equations,
+    harmless, and the certificates are not to be changed. A range wholly below the valuation, or a zero residual,
+    does not count.) Moreover the term $m_y\,(D(y)-D_y)$ itself must have a nonzero coefficient at a declared order, so
+    `R0_Xi + p^50*(D(e) - D_e)` does not cover $\eta$ (found in my self-probe).
+- **Chart series and names.** A series coefficient is a number or a single ring variable. That variable is not a
+  constant, and it is used only once. Numeric coefficients (normalizations such as $V_0=1$) are printed with the PASS
+  line. In a Laurent chart every series has an unknown tail (an exact series would restrict the place silently). The
+  uniformizer, series names and `define` names may not be constants or canonical names; `define` names may not be
+  ring variables either. `canonical_in_definitions` may contain only `A`.
+- **Coefficient derivation** (congruence charts). Each image is the next jet symbol ($x_k\mapsto x_{k+1}$, written as
+  that symbol): a ring variable that is no constant, no inverse symbol, no series coefficient and the image of one
+  key only. For an inverse pair $(x,x_i)$ the image of $x_i$ must be $-x_i^2D(x)$.
+- **Inverse pairs.** Only congruence and static charts may declare them.
+  - Congruence: $x$ is a series coefficient; $x_i$ is a ring variable, no constant, in no other pair, not itself
+    inverted, and at most the only coefficient of one exact series (as `ci0` in `ci`).
+  - Static: $x$ is a coordinate; $x_i$ is a ring variable that is no coordinate and no constant, in no other pair.
+- **Hypotheses.** A hypothesis polynomial (top-level `nonzero`, `split` `zero_nonzero`, `nonzero_divisor`) may not be
+  0 (after Laurent normalization).
+- **The statement.** Every PASS line prints its assumptions: the top-level `nonzero` list, the chart's inverse pairs
+  (each a hypothesis $x\ne0$), the fixed constants (none) and, for series charts, the numeric series coefficients.
 - **Static substitution.** Every coordinate and every inverse-pair symbol is substituted, and the images of an inverse
   pair multiply to 1. The seven coordinate images involve exactly seven non-constant ring variables. Their Jacobian
   determinant is a nonzero number (with $d(y_i)/dy=-y_i^2$ for inverse pairs).
@@ -39,8 +64,18 @@ reject.
   For `normalize` and the dilation split there is one more rule. An inverse symbol that occurs in an equation must
   have weight $-\mathrm{wt}(h)$ for its hypothesis $h$, because the dilation rescales it as $1/h$.
 
-What stays a hand step: the chart itself (the normal form of the place), `case_split`, `ramification`, `D_form`,
-`conclusion`.
+**Modular steps need exact data.** A gcd or a unit ideal computed modulo a prime and guarded only by a priori
+(support-based) degree or order bounds is not a valid certificate step. On alt. 2's branch $W_0\ne0$, $q\ne0$ the exact
+eliminants have degree 413/516 and order 5/7, against Sylvester bounds 445/554 and 2/3, and the drop depends on the
+coefficients (M153 finding 1, ACCEPTED). A modular step needs the exact degree and order stored as data, or the
+eliminants themselves.
+
+What stays a hand step: the chart itself (the normal form of the place, i.e. that every place of the given type has
+this form), `case_split`, `ramification`, `D_form`, `conclusion`. Limits of the checked rules:
+- a Laurent field check is verified only through its precision ("zero through $p^k$" in the transcript); a chart
+  error at a higher order is not seen there;
+- the scan for `D(y)` in definitions sees the coordinate's own name only, not an alias (`cc = c`, then `D(cc)`); this
+  is why $t,c,d,u$ are required in any case.
 
 ## Top-level keys
 
@@ -125,10 +160,17 @@ certificate must then FAIL. `controls.py CERT.json ... NAME:TERM ... [--incomple
 as it is (PASS, or INCOMPLETE if so declared), one perturbed row (the i-th NAME:TERM; must FAIL), and one perturbed
 certificate per kind of stored datum (first `expect` value, `lincomb` multiplier, `reduce` remainder, inline cofactor,
 each $+1$; must FAIL). The row term should have the row's (R2) weight, else a weighted-homogeneity check catches it
-trivially. With `--exploits` it also runs 17 wrong certificates and one rule probe.
+trivially. With `--exploits` it also runs 34 wrong certificates and one rule probe.
 - Eleven are the referee's (`review/exploits.py`), rebuilt in `controls.py`.
 - Six are mine: freshness inside the step tree, a malformed field check, a non-invertible static substitution, and a
   residual divided by a row.
+- Nine are the referee's addendum probes (`review/exploits2.py`): vacuous coverage (zero multiplier, orders below the
+  valuation), a wrong $D(T)$ demoted to a residual, a wrong coefficient derivation, a zero hypothesis, a fixed
+  constant, two chart inverse pairs with hidden hypotheses, a residual divided by a relation.
+- Two are its probes 1-2 with a correct chart, so that they fail by the coverage rule itself; one more coverage
+  probe of mine has the $\eta$-term wholly above the declared range.
+- Five are mine on the Laurent chart header (`curve_ii_alt2.json`): an exact series, an inverse pair, a `define` that
+  shadows a constant, a row in `canonical_in_definitions`, `D(u) - D_u` demoted to a residual.
 - The rule probe: an inverse symbol in a dilation with the wrong weight.
 
 Each must FAIL. Transcript: `controls.txt`.

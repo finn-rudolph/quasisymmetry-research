@@ -6,9 +6,12 @@ shares no code with the generators in gen/ (its own parser, its own series arith
 substitutes, expands, multiplies and compares.  The only recomputations are those a certificate names explicitly
 (op "resultant", "gcd"), and they are counted separately.  Any failed comparison, unknown key, malformed input or
 other error raises, and the run exits with status 1 ("FAIL").  The header is checked too (after review M152, verdict
-2): the 14 constants are fixed, residuals come from a whitelist (sum of multiples of rows and field residuals), every
-field component is checked or a residual, static substitutions are changes of coordinates, inverse symbols are fresh
-and distinct, gcd only in one common variable.  See FORMAT.md, "Header rules".
+2 and its addendum): the 14 constants are fixed (no fix_constants), residuals come from a whitelist (sum of multiples
+of rows and field residuals), D(y) - D_y is a field check wherever the chart gives D(y) outright (at least t, c, d,
+u), every other field component enters a residual with a nonzero multiplier and a range reaching its valuation,
+the coefficient derivation is the jet shift, inverse pairs join a chart symbol to a fresh symbol, hypotheses are
+nonzero polynomials, static substitutions are changes of coordinates, inverse symbols are fresh and distinct, gcd only
+in one common variable.  Every PASS line prints the statement's assumptions.  See FORMAT.md, "Header rules".
 
 Usage:  python check.py CERT.json [CERT.json ...]        (from anywhere; paths in a certificate are relative to it)
         python check.py --mutate-row NAME:TERM CERT.json negative control: the monomial TERM (canonical syntax, e.g.
@@ -116,6 +119,8 @@ class Ser:
 
     @staticmethod
     def scalar(x):
+        if isinstance(x, (int, fmpq)):
+            x = Ser.ctx.constant(x)     # a number as a constant polynomial (Laurent normalization needs one)
         return Ser(0, [x], INF)
 
     def __add__(self, o):
@@ -557,9 +562,8 @@ class Checker:
              "ring.constants must be exactly the 14 constants of the canonical system")
         self.const_names = set(CONSTANTS)
         self.fixed_consts = {}
-        for k, val in chart.get("fix_constants", {}).items():
-            need(k in self.const_names, f"fix of a non-constant {k}")
-            self.fixed_consts[k] = self.poly(val)
+        # a fixed constant restricts the statement to a special system; no certificate uses it (addendum, item 4)
+        need(not chart.get("fix_constants"), "chart.fix_constants is not allowed (it restricts the statement)")
 
     def chart_laurent(self, chart):
         """Curve places (lemma clause C) and D-regular congruences (clause R): series in the uniformizer."""
@@ -568,24 +572,55 @@ class Checker:
         Ser.cap = int(chart.get("inverse_precision", 40))
         env = {}
         self.chart_symbols = set()
+        series_of = {}      # coefficient symbol -> (series name, its spec)
+        reserved = set(CONSTANTS) | set(self.canon)
+        need(p not in reserved and p not in self.gen, f"uniformizer {p} is a constant, canonical name or ring variable")
+        self.normalizations = []
         for name, spec in chart["series"].items():
+            need(name not in reserved and name != p, f"series name {name} is a constant or a canonical name")
+            # a Laurent chart (a place on a curve) has no exact series: an exact tail would silently restrict it
+            need(chart["kind"] == "congruence" or spec.get("tail", "unknown") == "unknown",
+                 f"series {name}: an exact series in a Laurent chart")
             co = [self.poly(x) for x in spec["coeffs"]]
-            for x, f in zip(spec["coeffs"], co):
+            for k, (x, f) in enumerate(zip(spec["coeffs"], co)):
                 if f.is_constant():
+                    self.normalizations.append(f"{name}[{spec['val'] + k}] = {x}")
                     continue
                 need(len(f) == 1 and f.leading_coefficient() == 1 and f.total_degree() == 1,
                      f"series {name}: coefficient {x} is neither a number nor a single symbol")
                 need(x not in CONSTANTS, f"series {name}: coefficient {x} is a constant")
                 need(x not in self.chart_symbols, f"series {name}: symbol {x} used twice")
                 self.chart_symbols.add(x)
+                series_of[x] = (name, spec)
             pr = spec["val"] + len(co) if spec.get("tail", "unknown") == "unknown" else INF
             env[name] = Ser(spec["val"], co, pr)
         env[p] = Ser(1, [self.ctx.constant(1)], INF)
 
         Ser.norm = None
-        if chart["kind"] == "congruence":
-            # inverse symbols of the coefficient ring (c0*ci0 = 1): coefficients are kept Laurent-normalized
+        self.inverse_pairs, self.inverse_symbols = [], set()
+        if chart["kind"] != "congruence":
+            # a Laurent chart has no clause R(iii) guard: it may not declare inverse symbols (addendum, item 4)
+            need("inverse_pairs" not in chart, "inverse_pairs are allowed only in congruence charts")
+        else:
+            # inverse symbols of the coefficient ring (c0*ci0 = 1): coefficients are kept Laurent-normalized.
+            # A pair joins a series coefficient x to a fresh symbol xi: xi is no constant, in no other pair, no
+            # coefficient-derivation image, and occurs at most as the only coefficient of one exact series.
             self.inverse_pairs = [tuple(x) for x in chart.get("inverse_pairs", [])]
+            seen = set()
+            for pr in self.inverse_pairs:
+                need(len(pr) == 2 and pr[0] != pr[1], f"inverse pair {pr}: not a pair of two symbols")
+                x, xi = pr
+                need(x in series_of, f"inverse pair ({x}, {xi}): {x} is not a series coefficient of the chart")
+                need(xi in self.gen and xi not in CONSTANTS, f"inverse pair ({x}, {xi}): {xi} is a constant or unknown")
+                need(x not in seen and xi not in seen, f"inverse pair ({x}, {xi}): a symbol in two pairs")
+                seen |= {x, xi}
+                if xi in series_of:
+                    sname, sspec = series_of[xi]
+                    need(sspec.get("tail") == "exact" and sspec["coeffs"] == [xi],
+                         f"inverse pair ({x}, {xi}): {xi} is not fresh (a coefficient of series {sname})")
+            for x, xi in self.inverse_pairs:
+                need(xi not in {a for a, _ in self.inverse_pairs},
+                     f"inverse pair ({x}, {xi}): {xi} is itself inverted")
             self.inverse_symbols = {b for _, b in self.inverse_pairs}
             self.chart_symbols |= {x for pr in self.inverse_pairs for x in pr}
             if self.inverse_pairs:
@@ -596,6 +631,26 @@ class Checker:
 
             dconst = set(CONSTANTS)
             need(not (set(cd) & dconst), "coefficient derivation of a constant (constants have D = 0)")
+            # each image is the next jet symbol (x_k -> x_{k+1}, fresh: no constant, no inverse symbol, the image
+            # of one key only), or -xi^2 * D(x) for an inverse pair (x, xi) (addendum, item 3)
+            inv_of = {b: a for a, b in self.inverse_pairs}
+            used = set()
+            for k, txt in cd.items():
+                need(k in self.gen, f"coefficient derivation: {k} is not a ring variable")
+                if k in inv_of:
+                    x = inv_of[k]
+                    need(x in images and images[k] == -self.gen[k] ** 2 * images[x],
+                         f"coefficient derivation: D({k}) must be -{k}^2*D({x}) for the inverse pair ({x}, {k})")
+                    continue
+                m = re.fullmatch(r"([A-Za-z_]*[A-Za-z_])(\d+)", k)
+                need(m is not None, f"coefficient derivation: {k} is not a jet symbol <name><index>")
+                nxt = f"{m.group(1)}{int(m.group(2)) + 1}"
+                need(txt.strip() == nxt and nxt in self.gen and images[k] == self.gen[nxt],
+                     f"coefficient derivation: D({k}) = {txt} is not the next jet symbol {nxt}")
+                need(nxt not in CONSTANTS and nxt not in self.inverse_symbols and nxt not in used,
+                     f"coefficient derivation: image {nxt} is a constant, an inverse symbol or used twice")
+                need(nxt not in series_of, f"coefficient derivation: image {nxt} is a series coefficient (not fresh)")
+                used.add(nxt)
             self.chart_symbols |= set(cd)
 
             def cder(x):
@@ -633,13 +688,32 @@ class Checker:
         need(isinstance(Ser.Dp, Ser), "D(p) must be a series")
         self.say(f"chart: uniformizer {p}, D({p}) = series of valuation {Ser.Dp.v}, precision {Ser.Dp.pr}")
         self.allowed_canon = set(chart.get("canonical_in_definitions", []))
+        need(self.allowed_canon <= {"A"}, "canonical_in_definitions: only A is allowed")
         for name, text in chart["define"]:
             need(name not in env, f"redefinition of {name}")
+            need(name not in reserved and name not in self.gen and name != p,
+                 f"define {name}: a constant, canonical name, ring variable or the uniformizer")
             val = Expr(text, look, D).run()
             if not isinstance(val, Ser):
                 val = Ser.scalar(val if not isinstance(val, fmpq) else self.ctx.constant(val))
             env[name] = val
         self.look, self.Dfun = look, D
+        # coordinates whose derivation the chart gives outright (addendum, item 2): the uniformizer's coordinate
+        # (defined from the uniformizer, numbers and constants only), and every y with D(y) in a definition.  For
+        # these D(y) - D_y must be a field check, not a residual.
+        # at least t, c, d, u: in the lemma's charts (clauses C and R) t is a function of the uniformizer, and u, v, e
+        # are defined from D(c), D(d), D(u); the scan below adds any other coordinate y with D(y) in a definition
+        self.given_D = {"t", "c", "d", "u"} | (set(COORDS) & {p})
+        for name, text in chart["define"]:
+            toks = tokenize(text)
+            ids = {v for k, v in toks if k == "id"}
+            if name in COORDS and ids <= {p} | set(CONSTANTS):
+                self.given_D.add(name)
+            for i in range(len(toks) - 3):
+                if toks[i] == ("id", "D") and toks[i + 1] == ("op", "(") and toks[i + 3] == ("op", ")") \
+                        and toks[i + 2][0] == "id" and toks[i + 2][1] in COORDS:
+                    self.given_D.add(toks[i + 2][1])
+        self.say(f"chart gives D(y) outright for y in {sorted(self.given_D)}: these must be field checks")
 
     def eval_canon(self, name):
         one = Ser.scalar(self.ctx.constant(1))
@@ -653,6 +727,12 @@ class Checker:
         """Static clause S: polynomial substitution, weights, leading forms."""
         self.setup_constants(chart)
         self.inverse_pairs = [tuple(x) for x in chart.get("inverse_pairs", [])]
+        seen = set()
+        for pr in self.inverse_pairs:
+            # a pair joins a coordinate y to a fresh symbol yi (no coordinate, no constant, in no other pair)
+            need(len(pr) == 2 and pr[0] in COORDS and pr[1] in self.gen and pr[1] not in set(COORDS) | set(CONSTANTS)
+                 and not ({pr[0], pr[1]} & seen), f"inverse pair {pr}: not a coordinate and a fresh symbol")
+            seen |= set(pr)
         self._pow = {}
         self.subs = {}
         one = self.ctx.constant(1)
@@ -748,7 +828,7 @@ class Checker:
         for item in self.cert["residuals"]:
             name, text = item["name"], item["expr"]
             need(name not in eqs and not any(k.startswith(name + "[") for k in eqs), f"residual name {name} repeated")
-            self.field_residuals |= Shape(text, self.multiplier_name).run()
+            fields = Shape(text, self.multiplier_name).run()
             if mode == "static":
                 one = self.ctx.constant(1)
 
@@ -786,9 +866,37 @@ class Checker:
                     need(s.coeff(e) == 0, f"{name}: nonzero coefficient at p^{e} below the declared range")
                 for e in range(lo, hi + 1):
                     eqs[f"{name}[{e}]"] = s.coeff(e)
+                # coverage (addendum, item 1): D(y) - D_y counts only with a nonzero multiplier and a declared range
+                # that reaches the valuation: the lowest nonzero coefficient is a declared one (declared orders below
+                # it are zero equations, harmless; a range wholly below it, or a zero residual, does not count)
+                # and the term m_y (D(y) - D_y) itself has a nonzero coefficient at a declared order (so that
+                # R0_Xi + p^50*(D(e) - D_e) does not cover e)
+                for y in sorted(fields):
+                    m = self.field_multiplier(text, y)
+                    nz = bool(m.c) if isinstance(m, Ser) else m != 0
+                    ty = self.field_multiplier(text, y, keep=True) if nz else None
+                    reach = isinstance(ty, Ser) and any(e < ty.pr and ty.coeff(e) != 0 for e in range(lo, hi + 1))
+                    if nz and reach and s.c and lo <= s.v <= hi and s.coeff(s.v) != 0:
+                        self.field_residuals.add(y)
+                    else:
+                        self.say(f"{name}: D({y}) - D_{y} not counted for coverage (zero multiplier, or the range "
+                                 f"does not reach the valuation)")
                 self.say(f"{name}: valuation >= {s.v}, precision {s.pr}; coefficients p^{lo}..p^{hi} "
                          f"({time.time()-t0:.1f} s)")
         return eqs
+
+    def field_multiplier(self, text, y, keep=False):
+        """the multiplier m_y of D(y) - D_y in sum_i m_i B_i: the residual with D(y) - D_y replaced by 1 and every
+        other basic residual by 0 (the Shape whitelist makes the residual linear in the basic residuals); with keep,
+        the term m_y (D(y) - D_y) itself"""
+        out = []
+        for tok in field_tokens(tokenize(text)):
+            if tok[0] == "res" or (tok[0] == "id" and tok[1] in ROWS):
+                one = f"D({y}) - D_{y}" if keep else "1"
+                out += ["(", one if tok == ("res", y) else "0", ")"]
+            else:
+                out.append(str(tok[1]))
+        return Expr(" ".join(out), self.look_res, self.Dfun).run()
 
     def look_res(self, n):
         if n in self.canon:
@@ -889,7 +997,7 @@ class Checker:
                 iv = st["inverse"]
                 need(st["poly"] not in nonzero, f"[{label}] {st['poly']} is already a hypothesis")
                 self.inverse_ok(st["poly"], iv, eqs, [f for f, _ in nonzero.values()] + [g],
-                                {v for _, v in nonzero.values()}, label)
+                                {v for _, v in nonzero.values()}, label, g)
                 nonzero[st["poly"]] = (g, iv)
             elif op == "normalize":
                 # dilation: all equations and nonzero polynomials weighted homogeneous, var a unit of nonzero weight
@@ -992,10 +1100,11 @@ class Checker:
                 raise CheckError(f"[{label}] unknown op {op}")
         raise CheckError(f"[{label}] branch ends without a closing step (unit or split)")
 
-    def inverse_ok(self, key, iv, eqs, hyp_polys, in_use, label):
+    def inverse_ok(self, key, iv, eqs, hyp_polys, in_use, label, h=None):
         """a new hypothesis key != 0 with inverse symbol iv: iv must be a ring variable, distinct from every inverse
         symbol in use, and fresh (in no equation and no hypothesis polynomial), or else the chart's own Laurent
         inverse of the variable key (an inverse pair (key, iv))"""
+        need(h is not None and self.laurent_normalize(h) != 0, f"[{label}] hypothesis {key} != 0 with {key} = 0")
         need(iv in self.gen, f"[{label}] inverse symbol {iv} of {key} is not a ring variable")
         need(iv not in in_use, f"[{label}] inverse symbol {iv} of {key} is already the inverse of another hypothesis")
         if (key, iv) in {tuple(x) for x in getattr(self, "inverse_pairs", []) or []}:
@@ -1005,6 +1114,16 @@ class Checker:
         j = self.vars.index(iv)
         need(all(f.degrees()[j] <= 0 for f in eqs.values()) and all(h.degrees()[j] <= 0 for h in hyp_polys),
              f"[{label}] inverse symbol {iv} of {key} is not fresh (it occurs in an equation or a hypothesis)")
+
+    def assumptions(self):
+        """the statement's hypotheses, printed with every PASS (addendum, item 4)"""
+        nz = ", ".join(self.cert.get("nonzero", {})) or "none"
+        pairs = ", ".join(f"{a}*{b} = 1" for a, b in getattr(self, "inverse_pairs", [])) or "none"
+        fixed = ", ".join(f"{k} = {v}" for k, v in self.fixed_consts.items()) or "none"
+        out = f"[assuming nonzero: {nz}; chart inverse pairs: {pairs}; fixed constants: {fixed}"
+        if self.cert["chart"]["kind"] != "static":
+            out += f"; numeric series coefficients: {', '.join(getattr(self, 'normalizations', [])) or 'none'}"
+        return out + "]"
 
     def units(self, nonzero):
         return {n for n, (h, iv) in nonzero.items() if n in self.gen and h == self.gen[n]}
@@ -1060,7 +1179,7 @@ class Checker:
             iv = st["inverse"]
             need(st["poly"] not in nonzero, f"[{label}] split on {st['poly']}, which is already a hypothesis")
             self.inverse_ok(st["poly"], iv, eqs, [h for h, _ in nonzero.values()] + [f],
-                            {v for _, v in nonzero.values()}, label)
+                            {v for _, v in nonzero.values()}, label, f)
             e0 = dict(eqs)
             e0[f"[{st['poly']}=0]"] = f
             self.run_steps(st["zero"], e0, nonzero, f"{label}/{st['poly']}=0")
@@ -1175,19 +1294,21 @@ class Checker:
         eqs = self.residuals()
         if chart["kind"] in ("laurent", "congruence"):
             # every component of D enters: as an identity of the chart, or as a residual (review verdict 2, item 5)
+            need(self.given_D <= checked, f"D(y) - D_y for y in {sorted(self.given_D - checked)} must be field checks "
+                 f"(the chart gives D(y) outright)")
             missing = set(COORDS) - checked - self.field_residuals
             need(not missing, f"field components D_y for y in {sorted(missing)} are neither checked nor residuals")
         hyps = [(name, self.poly(name), iv) for name, iv in self.cert.get("nonzero", {}).items()]
         nonzero = {}
         for name, h, iv in hyps:
-            self.inverse_ok(name, iv, eqs, [g for _, g, _ in hyps], {v for _, v in nonzero.values()}, "root")
+            self.inverse_ok(name, iv, eqs, [g for _, g, _ in hyps], {v for _, v in nonzero.values()}, "root", h)
             nonzero[name] = (h, iv)
         self.run_steps(self.cert["steps"], eqs, nonzero, "root")
         self.stats["seconds"] = round(time.time() - t0, 1)
         if self.stats.get("open_branches"):
             print(f"INCOMPLETE {self.cert['id']}: {json.dumps(self.stats)}", flush=True)
             raise CheckError(f"{self.stats['open_branches']} open branch(es)")
-        print(f"PASS {self.cert['id']}: {json.dumps(self.stats)}", flush=True)
+        print(f"PASS {self.cert['id']} {self.assumptions()}: {json.dumps(self.stats)}", flush=True)
         return self.stats
 
 
