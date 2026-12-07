@@ -111,13 +111,11 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
 - Test (`checks/jsl_vs_c3.py`): level-3 Taylor solution ($Q_2=0$, random rationals) -> $\psi_{31}^s$ from (34),
   integrate rows 1, 3, 4 of (35), row 2 is the compatibility on 3 initial values.
   - As printed: inconsistent, level-3 and control alike.
-  - With $M_3[4,3]$ $\sigma	o\sigma'$: consistent (level 3), inconsistent (control). Two instances.
-- Own derivation in Mercier coordinates (`checks/jsl_derive.py`): Laplace, $
-abla\phi\cdot
-abla\psi$, QS ratio. The
+  - With $M_3[4,3]$ $\sigma\to\sigma'$: consistent (level 3), inconsistent (control). Two instances.
+- Own derivation in Mercier coordinates (`checks/jsl_derive.py`): Laplace, $\nabla\phi\cdot\nabla\psi$, QS ratio. The
   first order holds identically. The second-order system is consistent on level 3 and fails on the controls.
 - `checks/jsl_compare.py`: derived = printed (32)-(35), App. A, on the constraint (34), except $M_3[4,3]$. The second
-  typo is the cos coefficient of $\phi_{31}$ in eq. (30) ($\pi B_0F_0	o\pi B_0F_0\sigma$). It is display only:
+  typo is the cos coefficient of $\phi_{31}$ in eq. (30) ($\pi B_0F_0\to\pi B_0F_0\sigma$). It is display only:
   (34) matches the corrected value.
 - URGENT-type pitfall, mine and fixed: `sp.lambdify` (8/3) and `sp.sstr` (a constant 1/7) give Python floats. With
   Fractions this silently produced near-zero but nonzero residuals of about 1e-15, so everything read "inconsistent".
