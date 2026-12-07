@@ -1,24 +1,24 @@
 PASS c398917b/alt1/R1/first-exponent [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 1, w(0) = w0; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity_terms": 3, "pivots": 5, "recomputations": 1, "branches": 1, "expectations": 0, "splits": 0, "seconds": 1.0}
-  alt1_R1_first_exponent: wall 1.10 s, max rss 115808 KB
+  alt1_R1_first_exponent: wall 1.12 s, max rss 115920 KB
 PASS c398917b/alt1/R1/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 1; jets: twisted (built by the checker)]: {"identities": 3, "identity_terms": 114, "pivots": 17, "recomputations": 11, "branches": 3, "expectations": 0, "splits": 2, "seconds": 1.5}
-  alt1_R1_finite: wall 1.66 s, max rss 108844 KB
+  alt1_R1_finite: wall 1.63 s, max rss 108540 KB
 PASS c398917b/alt1/R2/first-exponent [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 2, w(0) = w0; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity_terms": 3, "pivots": 4, "recomputations": 1, "branches": 1, "expectations": 0, "splits": 0, "seconds": 1.0}
-  alt1_R2_first_exponent: wall 1.13 s, max rss 115480 KB
+  alt1_R2_first_exponent: wall 1.11 s, max rss 115564 KB
 PASS c398917b/alt1/R2/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 2; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 5887, "pivots": 15, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 1.1}
-  alt1_R2_finite: wall 1.25 s, max rss 84256 KB
+  alt1_R2_finite: wall 1.23 s, max rss 84160 KB
 PASS c398917b/alt1/R4/3/sqrt-spin/first-exponent [assuming nonzero: dl, W; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 4/3, Wt(0) = W; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity_terms": 127, "pivots": 4, "recomputations": 1, "branches": 1, "expectations": 0, "splits": 0, "seconds": 1.6}
-  alt1_R4_3_sqrt_first_exponent: wall 1.76 s, max rss 112568 KB
+  alt1_R4_3_sqrt_first_exponent: wall 1.75 s, max rss 112464 KB
 PASS c398917b/alt1/R4/3/sqrt-spin/finite-N8 [assuming nonzero: dl, W0; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 4/3; jets: twisted (built by the checker)]: {"identities": 2, "identity_terms": 2, "pivots": 39, "recomputations": 0, "branches": 2, "expectations": 0, "splits": 1, "seconds": 8.0}
-  alt1_R4_3_sqrt_finite: wall 8.18 s, max rss 204180 KB
+  alt1_R4_3_sqrt_finite: wall 8.18 s, max rss 203736 KB
 PASS c398917b/alt1/R2/sqrt-spin/first-exponent [assuming nonzero: dl, W; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 2, Wt(0) = W; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1, 3/5> on root/W^2 - 1=0; <1> on root/W^2 - 1!=0/4*W^2 - 1=0; <1> on root/W^2 - 1!=0/4*W^2 - 1!=0]: {"identities": 3, "identity_terms": 3833, "pivots": 4, "recomputations": 1, "branches": 3, "expectations": 0, "splits": 2, "seconds": 2.0}
-  alt1_R2_sqrt_first_exponent: wall 2.22 s, max rss 114296 KB
-PASS c398917b/alt1/R2/sqrt-spin/finite-N8_W2ne1 [assuming nonzero: dl, W0, W0^2 - 1; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 2; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 865, "pivots": 21, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 5.7}
-  alt1_R2_sqrt_finite_W2ne1: wall 5.88 s, max rss 182028 KB
+  alt1_R2_sqrt_first_exponent: wall 2.17 s, max rss 114120 KB
+PASS c398917b/alt1/R2/sqrt-spin/finite-N8_W2ne1 [assuming nonzero: dl, W0, W0^2 - 1; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 2; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 865, "pivots": 21, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 5.8}
+  alt1_R2_sqrt_finite_W2ne1: wall 5.89 s, max rss 182360 KB
 PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0p1 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, x[1] = 0, x[2] = 0, x[4] = 0, x[7] = 0, l[0] = 2, l[1] = 0, l[2] = 0, l[4] = 0, l[7] = 0, Wt[0] = 1, Wt[1] = 0, Wt[2] = 0, Wt[4] = 0, Wt[7] = 0; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 1, "pivots": 26, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 3.5}
-  alt1_R2_sqrt_finite_W0p1: wall 3.69 s, max rss 209180 KB
+  alt1_R2_sqrt_finite_W0p1: wall 3.68 s, max rss 209232 KB
 PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0m1 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, x[1] = 0, x[2] = 0, x[4] = 0, x[7] = 0, l[0] = 2, l[1] = 0, l[2] = 0, l[4] = 0, l[7] = 0, Wt[0] = -1, Wt[1] = 0, Wt[2] = 0, Wt[4] = 0, Wt[7] = 0; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 1, "pivots": 26, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 3.6}
-  alt1_R2_sqrt_finite_W0m1: wall 3.74 s, max rss 209108 KB
+  alt1_R2_sqrt_finite_W0m1: wall 3.73 s, max rss 209156 KB
 PASS c398917b/alt3/first-exponent [assuming nonzero: dl, X0; chart inverse pairs: none; fixed constants: none; numeric series coefficients: X(0) = X0, M(0) = M0, Wt(0) = W0; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity_terms": 2551, "pivots": 5, "recomputations": 1, "branches": 1, "expectations": 0, "splits": 0, "seconds": 1.2}
-  alt3_first_exponent: wall 1.38 s, max rss 114992 KB
+  alt3_first_exponent: wall 1.36 s, max rss 115008 KB
 PASS c398917b/alt3/finite [assuming nonzero: dl, X0; chart inverse pairs: none; fixed constants: none; numeric series coefficients: none; jets: twisted (built by the checker)]: {"identities": 5, "identity_terms": 922, "pivots": 38, "recomputations": 0, "branches": 5, "expectations": 0, "splits": 3, "seconds": 10.7}
-  alt3_finite: wall 10.87 s, max rss 888444 KB
+  alt3_finite: wall 10.89 s, max rss 887784 KB

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """row 2 (alt. 3) finite closing: unit pivots (strip_units), then split W0 = 0 / W0 != 0 and the factor splits of the
-leading equations (X73's three residues), each branch closed by unit pivots and an exact Singular lift of 1.
+leading equations (X73's three residues and the branch W0 = +-2 X0), each branch closed by unit pivots and an exact Singular lift of 1.
 usage: close_tree.py EQS.json OUT.json [--explore]   (EQS.json from alt3.py finite)"""
 import copy
 import json

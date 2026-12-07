@@ -861,6 +861,13 @@ class Checker:
                  f"series {name}: leading value {spec['leading']} is neither a number nor a single symbol")
             need(all(e == 0 for v, e in zip(self.vars, lead.degrees()) if v in self.chart_symbols or v in av or v == rho),
                  f"series {name}: leading value {spec['leading']} is a jet, an amplitude or the exponent")
+            if not lead.is_constant():
+                # M155-a (review X3, X4): a symbolic leading value is a fresh symbol of its own: not a profile
+                # constant, and not shared with another series (either would restrict the place silently)
+                sym = [v for v, e in zip(self.vars, lead.degrees()) if e][0]
+                need(sym not in CONSTANTS, f"series {name}: leading value {sym} is a constant")
+                need(all(sym not in [u for u, e in zip(self.vars, q.degrees()) if e] for q in self.leading.values()),
+                     f"series {name}: leading value {sym} is shared with another series")
             self.leading[name] = lead
             self.normalizations.append(f"{name}(0) = {spec['leading']}")
             env[name] = Ser(0, [self.gen[js[0]]], fe_pr)
@@ -1590,6 +1597,7 @@ class Checker:
                 # dilation: all equations and nonzero polynomials weighted homogeneous, var a unit of nonzero weight
                 x = st["var"]
                 w = {k: fmpq(Fraction(v).numerator, Fraction(v).denominator) for k, v in st["weights"].items()}
+                self.fe_weight_ok(w, label)
                 need(w.get(x, 0) != 0, f"[{label}] normalize: {x} has weight 0")
                 need(x in self.units(nonzero), f"[{label}] normalize: {x} is not a declared unit")
                 need(x not in {v for _, v in nonzero.values()}, f"[{label}] normalize: {x} is an inverse symbol")
@@ -1720,6 +1728,9 @@ class Checker:
                     self.say(f"    scope (generator's note, not checked): {st['scope']}")
                 return
             elif op in ("unit", "identity"):
+                # M155-a (review X2): a first-exponent branch ends only with exponent_identity, unit or open
+                need(op == "unit" or self.cert["chart"]["kind"] != "first_exponent",
+                     f"[{label}] identity closes no branch of a first-exponent chart (exponent_identity, unit or open)")
                 self.unit(st, eqs, nonzero, label)
                 return
             elif op == "resultant":
@@ -1844,6 +1855,14 @@ class Checker:
         args = [val if j == i else g for j, g in enumerate(self.ctx.gens())]
         return h.compose(*args)
 
+    def fe_weight_ok(self, w, label):
+        """M155-a (review X1): a dilation or normalize in a first-exponent chart must give the exponent weight 0,
+        else the rational roots of g(rho) are those of a rescaled exponent"""
+        if self.cert["chart"]["kind"] == "first_exponent":
+            need(w.get(self.exponent, 0) == 0,
+                 f"[{label}] dilation/normalize in a first-exponent chart with the exponent {self.exponent} of weight "
+                 f"{w.get(self.exponent)} (must be 0)")
+
     def split(self, st, eqs, nonzero, label):
         kind = st["kind"]
         if kind == "zero_nonzero":
@@ -1861,6 +1880,7 @@ class Checker:
         elif kind in ("dilation", "normalize"):
             x = st["var"]
             w = {k: fmpq(Fraction(v).numerator, Fraction(v).denominator) for k, v in st["weights"].items()}
+            self.fe_weight_ok(w, label)
             need(w.get(x, 0) != 0, f"[{label}] dilation variable {x} has weight 0")
             need(x not in {v for _, v in nonzero.values()}, f"[{label}] dilation on {x}, an inverse symbol")
             for n, h in list(eqs.items()) + [(k, v[0]) for k, v in nonzero.items()]:

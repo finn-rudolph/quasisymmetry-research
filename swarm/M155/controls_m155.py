@@ -179,6 +179,73 @@ def controls():
         c = load(MINE / "alt3_first_exponent.json")
         del c["chart"]["D_shift"]
         out.append(("P13 alt3: D_shift removed (D(p) = -M/2 is not p*Phi)", c, "D(p) must be p times a polynomial"))
+    out.extend(referee_probes())
+    return out
+
+
+def referee_probes():
+    """M155-a: the referee's probes (review/exploits_m155.py, M155 REVIEW verdict 3), rebuilt here"""
+    from flint import fmpq_mpoly_ctx
+    out = []
+    # X1: normalize W -> 1 with the exponent of weight 1 rescales rho (branch W^2 = 1, sub-branch W = -1)
+    ctx = fmpq_mpoly_ctx.get(("rho", "W"), "degrevlex")
+    rho, W = ctx.gens()
+    h = (5 * rho + 3 * W) * (rho + 3 * W) * (rho + 2 * W) ** 2
+    g0 = (5 * rho - 3) * (rho - 3) * (rho - 2) ** 2
+    q, r = divmod(h - g0, W + 1)
+    assert r == 0
+    h1 = (5 * rho + 3) * (rho + 3) * (rho + 2) ** 2
+    c = load(MINE / "alt1_R2_sqrt_first_exponent.json")
+    sp = [st for st in c["steps"] if st["op"] == "split"][0]
+    lz = sp["zero"][0]
+    c["ring"]["vars"] += ["iWp1"]
+    sp["zero"] = [
+        {"op": "lincomb", "name": "g0", "terms": [[k, v] for k, v in lz["cofactors"].items()],
+         "expect": str(g0).replace(" ", "")},
+        {"op": "split", "kind": "zero_nonzero", "poly": "W + 1", "inverse": "iWp1",
+         "zero": [{"op": "lincomb", "name": "h", "terms": [["g0", "1"], ["[W + 1=0]", str(q).replace(" ", "")]],
+                   "expect": str(h).replace(" ", "")},
+                  {"op": "keep", "eqs": ["h"]},
+                  {"op": "normalize", "var": "W", "weights": {"W": "1", "rho": "1"}},
+                  {"op": "exponent_identity", "target": str(h1).replace(" ", ""), "cofactors": {"h": "1"},
+                   "semigroup": ["1"], "conclusion": "WRONG"}],
+         "nonzero": [dict(lz, cofactors={"g0": "1"})]}]
+    out.append(("X1 normalize in a first-exponent chart, rho of weight 1 (referee)", c, "must be 0"))
+    # X2: a first-exponent branch closed by identity (no exponent test; the target has the root 3/5)
+    c = load(MINE / "alt1_R2_sqrt_first_exponent.json")
+    sp = [st for st in c["steps"] if st["op"] == "split"][0]
+    z = sp["zero"][0]
+    sp["zero"] = [{"op": "identity", "target": z["target"], "cofactors": z["cofactors"], "conclusion": "WRONG"}]
+    out.append(("X2 first-exponent branch closed by identity (referee)", c, "identity closes no branch"))
+    # X3, X4: leading values shared between series, or a profile constant
+    c = load(MINE / "alt1_R2_sqrt_first_exponent.json")
+    c["chart"]["series"]["x"]["leading"] = "W"
+    out.append(("X3 two series share the leading symbol W (referee)", c, "shared with another series"))
+    c = load(MINE / "alt1_R2_sqrt_first_exponent.json")
+    c["chart"]["series"]["x"]["leading"] = "hF"
+    out.append(("X4 leading value is the constant hF (referee)", c, "is a constant"))
+    # X5: t perturbed: q^31 is beyond every declared coefficient (PASS, legitimately); q^13 is caught
+    c = load(MINE / "alt1_R2_sqrt_finite_W0p1.json")
+    c["chart"]["define"] = [[n, ("q^10 + q^31" if n == "t" else v)] for n, v in c["chart"]["define"]]
+    out.append(("X5 t = q^10 + q^31 in the r-chart: beyond the declared coefficients (referee; PASS is right)", c,
+                None))
+    c = load(MINE / "alt1_R2_sqrt_finite_W0p1.json")
+    c["chart"]["define"] = [[n, ("q^10 + q^13" if n == "t" else v)] for n, v in c["chart"]["define"]]
+    out.append(("X5b t = q^10 + q^13 (referee)", c, "D(t) - D_t"))
+    # X6: D_shift fractional; D_shift 0 with D(p) = -M p/2
+    c = load(MINE / "alt3_first_exponent.json")
+    c["chart"]["D_shift"] = -0.5
+    out.append(("X6 D_shift = -0.5 (referee)", c, "D_shift must be an integer"))
+    c = load(MINE / "alt3_first_exponent.json")
+    c["chart"]["D_shift"] = 0
+    c["chart"]["D_uniformizer"] = "-M*" + c["chart"]["uniformizer"] + "/2"
+    out.append(("X6b D_shift 0 with D(p) = -M p/2 (referee)", c, "D(t) - D_t"))
+    # X7: a minors row fabricated by lincomb (a duplicate row: zero minors only; PASS is right)
+    c = load(MINE / "alt1_R2_first_exponent.json")
+    mi = [i for i, st in enumerate(c["steps"]) if st["op"] == "minors"][0]
+    c["steps"].insert(mi, {"op": "lincomb", "name": "fake[rho]", "terms": [["R1_W12[rho]", "1"]]})
+    c["steps"][mi + 1]["rows"] = c["steps"][mi + 1]["rows"] + ["fake[rho]"]
+    out.append(("X7 a duplicated minors row from lincomb (referee; PASS is right)", c, None))
     return out
 
 

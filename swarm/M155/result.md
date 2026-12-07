@@ -5,6 +5,24 @@ Lane M155, 7 Dec 2026, 09:20-13:20, cores 6-11. Everything below is **internally
 controls that fail as they must (25 rule controls, three per certificate). The referee should read
 `lemma_addendum.md` (clauses T, P) and the new checker code listed in `FORMAT_M155.md`.
 
+**M155-a (7 Dec, 16:20-17:05, cores 0-3): the referee's fixes, nothing new.** Internally checked.
+- `check.py` closes the referee's fail-open rules (M155 REVIEW verdict 3):
+  - X1: `normalize` and the `dilation`/`normalize` splits in a first-exponent chart need weight 0 for $\rho$;
+  - X2: a first-exponent branch ends only with `exponent_identity`, `unit` or `open` (no `identity`);
+  - X3, X4: a symbolic leading value is neither a constant nor shared with another series.
+- The referee's nine probes (`review/exploits_m155.py`) are now controls X1-X7 in `controls_m155.py`. X1-X4, X5b, X6
+  and X6b FAIL; X5 ($q^{31}$ beyond every declared coefficient) and X7 (a duplicated minors row) PASS, as the
+  referee says they should.
+- Texts corrected: errors 1-3 here (§0, §1.5, §2), with M157 REVIEW's reading of error 1; the `stratum` and
+  `case_split` of `cert/alt3_first_exponent.json` (and `gen/row2/fe_cert.py`); `lemma_addendum.md` l. 102
+  ($D(p)=p^{1+\kappa}\Phi$); `FORMAT_M155.md` §3 (the new rules, and why dilations are sound only at weight 0).
+- Reruns with this checker:
+  - all twelve certificates PASS, 1.1-10.9 s, at most 0.89 GB (`work/check_all_m155.txt`);
+  - `controls_m155.py --certs`: 67 of 67 ok, that is 58 as before plus the 9 probes (`work/controls_m155_final.txt`);
+  - M152's controls: 83 of 83 ok, including 35 exploits (`work/controls_m152_final.txt`).
+- No certificate changed except the two text fields of `alt3_first_exponent.json`. The referee counted no
+  `normalize`, `dilation` or `identity` in any first-exponent tree.
+
 ## 0. Summary
 
 - **Checker** `check.py`, format "M155/1" (reads "M152/1"). The three checker items of M152 REVIEW (second addendum)
@@ -14,7 +32,7 @@ controls that fail as they must (25 rule controls, three per certificate). The r
   `exponent_identity` (a symbolic first exponent $\rho$ outside a semigroup). M152's eleven certificates still PASS;
   their row and certificate perturbations and all 35 exploits of M152's `controls.py --exploits` FAIL as before
   (83 of 83, with the final checker). 25 new negative controls cover the new rules, and each of the eleven distinct
-  new certificates gets three more (58 of 58 behave as required).
+  new certificates gets three more. The referee's 9 probes were added in M155-a (67 of 67 behave as required).
 - **Lemma addendum** `lemma_addendum.md`: clause T (twisted jets) and clause P (first exponent outside a semigroup
   $\Gamma\ni1$, by an exact formal-jet expansion), with proofs and the hand hypotheses of a leaf.
 - **Row 1 is done: ten certificates, all PASS, exact over $\mathbb Q$, 0.9 MB in total, each checked in 1-8 s.**
@@ -30,14 +48,19 @@ controls that fail as they must (25 rule controls, three per certificate). The r
   where $D$ has a pole); clause P's proof is unchanged (`lemma_addendum.md`).
 - **Finding (no URGENT item).** Rows 1 and 2 fit the canonical chart and the eight rows. The full row set is
   stronger than X75's first-exponent tables: for square-root spin $R=2$ it removes X75's $r=3/2$ ($Z^2=1$) and the
-  quadratic roots; only $W^2=1$ keeps a fractional exponent ($3/5$). X75's $g$ factors reappear exactly when only the
-  rows $\{R_0,R_1,C_3,W_{11},D_a\}$ are used (§3.1).
+  quadratic roots; only $W^2=1$ keeps a fractional exponent ($3/5$). X75's $g$ factors reappear only with subsets of
+  the rows, and no single subset gives all of them: $\{R_0,R_1,C_3,W_{11},D_a\}$ gives $4\rho^2-8\rho+7$,
+  $\{R_1,R_3,C_3,W_{11},D_a\}$ gives $(2\rho-3)(6\rho^2-10\rho+3)$ (§3.1; corrected after M155 REVIEW, error 3).
 - **Row 2 is done** (by a fork of mine): two certificates, PASS, exact over $\mathbb Q$ (743 KB, 1.4 s and 10.9 s).
   At a type-(iii) pole ($t=p^2$; $x,\ell,w\sim p^{-1}$) the leading equations reproduce X73's relations and the three
-  residues $T=-9,\ 583/5,\ -57904/3711$ inside one certificate tree; one first-exponent step covers all residues
-  ($g(\rho)$ of degree 15, only positive rational root 5), and coefficients through $p^1$ give the unit ideal in five
-  branches, including the spinning end ($\beta^2=S$) and the branches $W_0=\pm2X_0$ where $c$ or $d$ vanishes at the
-  place. So the modular check at the spinning end and X75's reality argument are no longer needed.
+  residues $T=-9,\ 583/5,\ -57904/3711$ inside one certificate tree, and also the branch $W_0=\pm2X_0$ ($S=4$,
+  $T=-154$, $\omega_F=0$), which is not in X73's table (corrected after M155 REVIEW, error 1, and M157 REVIEW: the raw
+  $W_{11}$ excludes it, lowest coefficient $\pm116X_0^3$; M146's set carries $W_{11}$ only through its cleared $D_e$,
+  whose leading coefficient has X88's pivot $c_0d_0=(4X_0^2-W_0^2)/4$). One first-exponent step covers all leading
+  data ($g(\rho)$ of degree 15, only positive rational root 5), and coefficients through $p^1$ give the unit ideal in
+  five branches, including the spinning end ($\beta^2=S$) and the branches $W_0=\pm2X_0$, where the $p^{-1}$
+  coefficient of $c$ or of $d$ vanishes (one Frenet quadrupole has no pole there; the function itself need not
+  vanish). So the modular check at the spinning end and X75's reality argument are no longer needed.
 - **Rows 3-8: not started** (time; §4).
 
 ## 1. Results
@@ -53,8 +76,9 @@ controls that fail as they must (25 rule controls, three per certificate). The r
 | 3. aliases | in a coordinate's definitions `D(...)` only of a coordinate name | controls A1 (`cc = c`), A2 (D of a series) FAIL; A3 (helper `Dc = D(c)`) PASSes as it should |
 | twisted jets | `jets: "twisted"`; residual = scale $\cdot c^md^nt^g\cdot$ basic, the checker converts and fails on a negative exponent | T1-T6 FAIL; cross-check: the checker's equations equal the brief writer's independent engine, 44 of 44 (`gen/compare_brief.py`) |
 | first exponent | `kind: first_exponent`: exact formal jets, `name[m*]`, `name[rho]`, `minors`, `exponent_identity` with `semigroup`; `D_shift` (row 2); the PASS line prints the semigroup proved on each branch | P1-P13 FAIL (P11, P12: the real $W^2=1$ branch with a wrong semigroup; P13: alt. 3 without `D_shift`) |
+| M155-a (review X1-X4) | first-exponent charts: dilations only with $\rho$ of weight 0; branch ends `exponent_identity`/`unit`/`open`; leading symbols not constants, not shared | the referee's X1-X4, X5b, X6, X6b FAIL; X5, X7 PASS (sound) |
 
-Transcripts (final checker): `work/controls_m155_final.txt` (58 ok), `work/controls_m152_final.txt` (M152's eleven
+Transcripts (M155-a checker): `work/controls_m155_final.txt` (67 ok), `work/controls_m152_final.txt` (M152's eleven
 certificates as is, their row and certificate perturbations, 35 exploits: 83 ok), `work/check_all_m155.txt` (all
 twelve M155 certificates, PASS lines with counts, wall time, memory). `controls_m152_copy.py` is M152's `controls.py` with two paths pointed at
 M152's directory.
@@ -108,10 +132,13 @@ data the closing uses.
 | Certificate | Chart | Closing | Size | Check |
 |---|---|---|---|---|
 | `alt3_first_exponent.json` | first exponent, $t=p^2$, $x=X/p$, $\ell=M/p$, $w=W_t/p$, $D(p)=-M/2$ (`D_shift` $-1$); leading values $X_0\ne0$, $M_0$, $W_0$ symbols | 5 pivots on leading equations ($M_0=-2X_0$, $\omega_F=10W_0^2-40X_0^2$, $\ell_{FG}$, $m_{FGG}$, $m_{GGG}$: X73's relations), one `lincomb`, the minors, one identity: $g(\rho)$ of degree 15 from the minor of rows $C_3,W_{11},D_a$; only positive rational root 5 | 427 KB | 1.4 s, 0.12 GB |
-| `alt3_finite.json` | Laurent, $t=p^2$, integral exponents | coefficients through $p^1$; $W_{11}$'s leading factor $W_0(W_0-2X_0)(W_0+2X_0)(16W_0^2-64X_0^2+29)$ split: $W_0=0$: $R_1-R_2\propto(9X_0^2+1)(583X_0^2-5)$, two lifts (2.3, 3.7 KB); $W_0=\pm2X_0$ (c or d vanishes at the place): a constant or two small equations; spinning end: `lincomb` gives $57904X_0^2+3711$, `reduce` modulo both quadratics, pivots, lift (109 KB; 2.5 MB without the reduction) | 316 KB | 10.9 s, 0.89 GB |
+| `alt3_finite.json` | Laurent, $t=p^2$, integral exponents | coefficients through $p^1$; the leading factor $W_0(W_0-2X_0)(W_0+2X_0)(16W_0^2-64X_0^2+29)$ of the row $W_{11}$ of M146's set (= M146's cleared $D_e$; the factor $c_0d_0$ is X88's pivot, M157 REVIEW) split: $W_0=0$: $R_1-R_2\propto(9X_0^2+1)(583X_0^2-5)$, two lifts (2.3, 3.7 KB); $W_0=\pm2X_0$ (the $p^{-1}$ coefficient of $c$ or $d$ vanishes): a constant or two small equations; spinning end: `lincomb` gives $57904X_0^2+3711$, `reduce` modulo both quadratics, pivots, lift (109 KB; 2.5 MB without the reduction) | 316 KB | 10.9 s, 0.89 GB |
 
 Dictionary (from (R1) of `statements/N_proof_nodes.md`, input): $x=a+\delta t/2$, $\ell=-Dt/t=2(a-c-d)+\delta t$,
-$T=1/X_0^2$, $S=W_0^2/X_0^2$. The leading equations give X73's three residues; nothing outside X73's table appears.
+$T=1/X_0^2$, $S=W_0^2/X_0^2$. The leading equations of M146's twelve residuals leave X73's three residues and the
+branch $W_0=\pm2X_0$ ($T=-154$, $\omega_F=0$), which the next order excludes (`alt3_finite.json`, at $p^{-2}$). It is
+not in X73's table because the raw $W_{11}$ excludes it at the lowest order (M157 REVIEW); M146's set has $W_{11}$
+only through $D_e$, whose leading coefficient carries the pivot $c_0d_0$. (Corrected after M155 REVIEW, error 1.)
 X75's indicial gcds ($\lambda-5$ at $T=-9$, $1$ at $T=583/5$) agree with the root 5. Hand steps in `case_split`: the
 type-(iii) normal form of [58f63063] (poles of $x,\ell,w$ of order $\nu(t)/2$, $T\ne0$; not regenerated, row 5) and
 the Hensel choice $p=t^{1/2}$. Transcript: `work/row2/check.txt`; reproduction: §8.
@@ -125,7 +152,7 @@ the M155 brief are marked.
 |---|---|---|---|---|---|
 | [58f63063] pole type (i) (brief row 5) | E, S, C | Laurent | M137 faces / lex GB → – | – | not done (input of row 1) |
 | [58f63063] pole type (ii) (row 5) | E, C | type-(ii) normal form | M137 → – | – (input of `curve_ii_full.json`) | not done |
-| [58f63063] pole type (iii) (row 5) | E, S, G | static $(-2,1,1,1,1,1,2)$ | M146 §6.4 | `static_M146_6.4_scaling.json` (M152) 4 KB | first constraints PASS; the relations for $\omega_F,\ell_{FG},m_{FGG},m_{GGG}$ and the three residues $T$ now come out of the leading equations inside the row-2 certificates; the valuations of the normal form stay input |
+| [58f63063] pole type (iii) (row 5) | E, S, G | static $(-2,1,1,1,1,1,2)$ | M146 §6.4 | `static_M146_6.4_scaling.json` (M152) 4 KB | first constraints PASS; the relations for $\omega_F,\ell_{FG},m_{FGG},m_{GGG}$ and the three residues $T$ (with the extra branch $W_0=\pm2X_0$, closed at $p^{-2}$) now come out of the leading equations inside the row-2 certificates; the valuations of the normal form stay input |
 | [c398917b] $h_F\ne0$, alt. 2 (and all $h_F$) | E, C, S | Laurent $t=-p^2/4$ | (M152) pivots, eliminations, resultants, gcds | `curve_ii_alt2.json`, `curve_ii_full.json` (M152) | **PASS** (also under "M155/1") |
 | **[c398917b] alt. 1 to its $h_F=0$ split (row 1)** | E, T, P, C | first exponent / Laurent in $t$, $t^{1/2}$, $t^{1/10}$ | X75: first-exponent tables, unit ideals (referee: mod 2 primes) → minors and $g(\rho)$ with stored cofactors; pivots, factor splits, stored lifts, resultants, gcds (exact over $\mathbb Q$) | ten files, 0.9 MB (§1.3), 1-8 s each, < 210 MB | **PASS, all cases** |
 | **[c398917b] alt. 3 (row 2)** | E, T, P ($\kappa=-1$), C | first exponent / Laurent, $t=p^2$, $x,\ell,w\sim p^{-1}$ | X75: indicial gcds over $\mathbb Q[\lambda]$, order-3 recursion (spinning end mod primes), reality → leading equations, one $g(\rho)$, five-branch unit ideal through $p^1$ (exact over $\mathbb Q$) | `alt3_first_exponent.json` 427 KB, `alt3_finite.json` 316 KB; 1.4 s, 10.9 s | **PASS, all three residues** |

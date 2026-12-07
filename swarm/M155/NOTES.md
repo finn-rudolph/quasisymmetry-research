@@ -1,4 +1,4 @@
-STATUS 11:26 | now: wrap-up (result.md final, sync, handback) | since last: final transcripts with the final checker: 12 M155 certificates PASS (work/check_all_m155.txt), controls_m155 58/58, M152 controls 83/83 incl. 35 exploits (work/controls_m152_final.txt); PASS line prints the semigroup proved per branch | next: handback
+STATUS 16:30 | now: M155-a done (sync, handback) | since last: check.py closes X1 (dilations need rho weight 0 in first-exponent charts), X2 (fe branch ends exponent_identity/unit/open), X3/X4 (leading symbols not constants, not shared); referee probes in controls_m155.py; texts corrected (result.md errors 1-3 with M157's reading, alt3 fe stratum/case_split + generator, lemma l.102, FORMAT §3); reruns: 12/12 PASS, controls_m155 67/67, M152 controls 83/83 (work/*.txt); INBOX: none
 
 # M155 notes
 
