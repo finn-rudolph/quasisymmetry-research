@@ -1,0 +1,30 @@
+B_3P = RV_3P/q^2: 192 terms, deg_U 22, deg_W0 9, max coefficient 135 bits
+B_34 = RV_34/q^1: 322 terms, deg_U 25, deg_W0 14, max coefficient 165 bits
+B_45 = RV_45/q^1: 480 terms, deg_U 30, deg_W0 18, max coefficient 212 bits
+parse+divide 2.9 s
+Res_U(B_3P, B_34): Sylvester order 47; assignment bounds deg <= 445, ord >= 2; row-max 533
+Res_U(B_3P, B_45): Sylvester order 52; assignment bounds deg <= 554, ord >= 3; row-max 666
+p=2147483647: Rbar_3P34 deg 413 ord 5; Rbar_3P45 deg 516 ord 7; gcd of W0-stripped reductions: degree 0 (1.28 s)
+p=2147483629: Rbar_3P34 deg 413 ord 5; Rbar_3P45 deg 516 ord 7; gcd of W0-stripped reductions: degree 0 (1.11 s)
+p=2147483587: Rbar_3P34 deg 413 ord 5; Rbar_3P45 deg 516 ord 7; gcd of W0-stripped reductions: degree 0 (1.16 s)
+p=2147483579: Rbar_3P34 deg 413 ord 5; Rbar_3P45 deg 516 ord 7; gcd of W0-stripped reductions: degree 0 (1.12 s)
+p=2147483563: Rbar_3P34 deg 413 ord 5; Rbar_3P45 deg 516 ord 7; gcd of W0-stripped reductions: degree 0 (1.14 s)
+p=65521: Rbar_3P34 deg 413 ord 5; Rbar_3P45 deg 516 ord 7; gcd of W0-stripped reductions: degree 0 (1.42 s)
+generic trial 0: random on supp(B_3P), supp(B_34): deg 445 ord 2 (bounds 445, 2); random on supp(B_3P), supp(B_45): deg 554 ord 3 (bounds 554, 3)
+generic trial 1: random on supp(B_3P), supp(B_34): deg 445 ord 2 (bounds 445, 2); random on supp(B_3P), supp(B_45): deg 554 ord 3 (bounds 554, 3)
+generic trial 2: random on supp(B_3P), supp(B_34): deg 445 ord 2 (bounds 445, 2); random on supp(B_3P), supp(B_45): deg 554 ord 3 (bounds 554, 3)
+exact Res_U(B_3P, B_34) by CRT: Hadamard 7077 bits, 229 primes < 2^31; degree 413, order 5, max coefficient 4678 bits; 93.1 s
+exact Res_U(B_3P, B_45) by CRT: Hadamard 8794 bits, 284 primes < 2^31; degree 516, order 7, max coefficient 5945 bits; 164.2 s
+exact guards: p=65521 keeps both leading coefficients: True; gcd mod p of R_i/W0^ord_i: degree 0
+exact guards: p=2147483647 keeps both leading coefficients: True; gcd mod p of R_i/W0^ord_i: degree 0
+nz_RU 3P34: degree 434, order 0
+   gcd with exact Res_U(B_3P, B_34): degree 408
+   gcd with exact Res_U(B_3P, B_45): degree 0
+nz_RU 3P45: degree 543, order 0
+   gcd with exact Res_U(B_3P, B_34): degree 0
+   gcd with exact Res_U(B_3P, B_45): degree 509
+DONE 273.5 s
+
+real	4m34.712s
+user	4m8.702s
+sys	0m25.389s

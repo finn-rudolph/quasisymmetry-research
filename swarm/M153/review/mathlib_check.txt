@@ -1,0 +1,57 @@
+Referee spot-check of M153's library map against mathlib4 master d22dddb (2026-12-07) (shallow clone; grep of Mathlib/, nothing compiled).
+Claimed present -> first file(s) containing the name:
+  [found] def toOpenPartialHomeomorph (hf : HasStrictFDerivAt :: Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean 
+  [found] def toOpenPartialHomeomorph (hf : ContDiffAt :: Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean 
+  [found] theorem contDiffAt_implicitFunction :: Mathlib/Analysis/Calculus/ImplicitContDiff.lean 
+  [found] IsPicardLindelof :: Mathlib/Analysis/ODE/ExistUnique.lean Mathlib/Analysis/ODE/PicardLindelof.lean 
+  [found] ODE_solution_unique :: Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean Mathlib/Analysis/ODE/ExistUnique.lean 
+  [found] gronwallBound :: Mathlib/Analysis/ODE/Gronwall.lean 
+  [found] naturalParameterization :: Mathlib/Analysis/ConstantSpeed.lean 
+  [found] HasUnitSpeedOn :: Mathlib/Analysis/ConstantSpeed.lean 
+  [found] homogeneousComponent :: Mathlib/RingTheory/MvPowerSeries/Substitution.lean Mathlib/RingTheory/MvPowerSeries/Order.lean 
+  [found] theorem HarmonicAt.analyticAt :: Mathlib/Analysis/Complex/Harmonic/Analytic.lean 
+  [found] def laplacianWithin :: Mathlib/Analysis/InnerProductSpace/Laplacian.lean 
+  [found] theorem vanishingIdeal_zeroLocus_eq_radical (I : Ideal (MvPolynomial :: Mathlib/RingTheory/Nullstellensatz.lean 
+  [found] isJacobsonRing_localization :: Mathlib/RingTheory/Jacobson/Ring.lean 
+  [found] ringKrullDim_of_isNoetherianRing :: Mathlib/RingTheory/KrullDimension/Polynomial.lean 
+  [found] def Algebra.trdeg :: Mathlib/RingTheory/AlgebraicIndependent/Basic.lean 
+  [found] exists_finite_inj_algHom_of_fg :: Mathlib/RingTheory/NoetherNormalization.lean 
+  [found] Derivation.liftOfSurjective :: Mathlib/RingTheory/Derivation/Basic.lean Mathlib/FieldTheory/Differential/Basic.lean 
+  [found] def uniqueDifferentialAlgebraFiniteDimensional :: Mathlib/FieldTheory/Differential/Basic.lean 
+  [found] exists_le_valuationSubring :: Mathlib/RingTheory/Valuation/LocalSubring.lean 
+  [found] ramificationIdx :: Mathlib/RingTheory/RamificationInertia/Ramification.lean Mathlib/RingTheory/RamificationInertia/Basic.lean 
+  [found] def ord (f : X.functionField) :: Mathlib/AlgebraicGeometry/OrderOfVanishing/Basic.lean 
+  [found] theorem exists_isWeierstrassFactorization :: Mathlib/RingTheory/PowerSeries/WeierstrassPreparation.lean 
+  [found] class HenselianLocalRing :: Mathlib/RingTheory/Henselian.lean 
+  [found] IsAdicComplete.henselianRing :: Mathlib/RingTheory/Henselian.lean 
+  [found] of_isProper_of_locallyQuasiFinite :: Mathlib/AlgebraicGeometry/ZariskisMainTheorem.lean 
+  [found] resultant_eq_zero_iff :: Mathlib/RingTheory/Polynomial/Resultant/Basic.lean 
+  [found] exists_mul_add_mul_eq_C_resultant :: Mathlib/RingTheory/Polynomial/Resultant/Basic.lean 
+  [found] def lieBracket (V W : E → E) :: Mathlib/Analysis/Calculus/VectorField.lean 
+  [found] ringOfIntegers F K) := :: Mathlib/NumberTheory/FunctionField.lean 
+  [found] IsDedekindDomain (ringOfIntegers F K) :: Mathlib/NumberTheory/FunctionField.lean 
+Claimed missing -> grep (case-insensitive) hits in Mathlib/:
+  'frenet': none
+  'torsion of a curve': none
+  'puiseux': none
+  'newton polygon': none
+  'newtonPolygon': none
+  'weyl's lemma': none
+  'poincare lemma': none
+  'poincaré lemma': Mathlib/MeasureTheory/Integral/CurveIntegral/Basic.lean Mathlib/MeasureTheory/Integral/CurveIntegral/Poincare.lean 
+  Harmonic/: Basic.lean Constructions.lean HarmonicContOnCl.lean  (analyticity only in Mathlib/Analysis/Complex/Harmonic/Analytic.lean, for functions on C)
+  ODE analytic: 546:TODO: Extend to the analytic `n = ⊤` case. -/
+  Hilbert polynomials: 41:## TODO 42- 
+  Note: 'poincaré lemma' hit is real: Mathlib/MeasureTheory/Integral/CurveIntegral/Poincare.lean proves the Poincare
+  lemma for closed 1-forms on convex sets (exists_forall_hasFDerivAt_of_fderiv_symmetric, l. 380) and homotopy
+  invariance of curve integrals for C^2 homotopies; so M153's "Poincare lemma on convex sets is present" holds.
+  Not in M153's map: FunctionField.ringOfIntegers with an IsDedekindDomain instance (separable case, so char 0)
+  gives finite places of a one-variable function field (with IsDedekindDomain.HeightOneSpectrum.valuation); L-CURVEF
+  is partial, not missing.
+External (web, 2026-12-07): arXiv 2604.13514 (Shen, Guo, Liu, Zhi, "Automated Tactics for Polynomial Reasoning in
+  Lean 4": certificate-based, SageMath/SymPy + Lean check; no timings in the abstract) and 2602.12772 ("Formalizing
+  Groebner Basis Theory in Lean") exist; github.com/WuProver/MonomialOrderedPolynomial, WuProver/groebner_proj,
+  Verified-zkEVM/CompPoly answer HTTP 200; Lean Zulip "Do better than grind/grobner" (7-10 Jan 2026): Sage
+  certificates "several hundreds of KB", linear_combination and a hand-written kernel-reduced checker overflowed the
+  stack, native_decide worked (3 min build); AFP Formal_Puiseux_Series (Eberl) is dated 17 Feb 2021 (M153 right; the
+  brief notes' "Feb 2026" is wrong).

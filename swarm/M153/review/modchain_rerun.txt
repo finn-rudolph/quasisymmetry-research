@@ -1,0 +1,21 @@
+B_3P = RV_3P/(W0^0 q^2): 192 terms, degrees (U, W0) = (22, 9), max coefficient 135 bits, total 2 KB
+B_34 = RV_34/(W0^0 q^1): 322 terms, degrees (U, W0) = (25, 14), max coefficient 165 bits, total 5 KB
+B_45 = RV_45/(W0^0 q^1): 480 terms, degrees (U, W0) = (30, 18), max coefficient 212 bits, total 10 KB
+Res_U(B_3P, B_34): Sylvester order 47; formal W0-degree bound D = 445 (row-max bound 533); formal W0-order bound L = 2; so S := R / W0^L has formal degree 443
+Res_U(B_3P, B_45): Sylvester order 52; formal W0-degree bound D = 554 (row-max bound 666); formal W0-order bound L = 3; so S := R / W0^L has formal degree 551
+  p=65521: Rbar_3P34: degree 413 (bound 445: NOT attained), order at W0=0 5 (bound 2: NOT attained)
+  p=65521: Rbar_3P45: degree 516 (bound 554: NOT attained), order at W0=0 7 (bound 3: NOT attained)
+  p=65521: gcd(Sbar1, Sbar2) degree 3; one degree bound attained: False; one order bound attained: False; reduce 0.00 s, resultants+gcd 0.08 s; MODULAR CERTIFICATE FAILS
+  p=4294967291: Rbar_3P34: degree 413 (bound 445: NOT attained), order at W0=0 5 (bound 2: NOT attained)
+  p=4294967291: Rbar_3P45: degree 516 (bound 554: NOT attained), order at W0=0 7 (bound 3: NOT attained)
+  p=4294967291: gcd(Sbar1, Sbar2) degree 3; one degree bound attained: False; one order bound attained: False; reduce 0.00 s, resultants+gcd 0.12 s; MODULAR CERTIFICATE FAILS
+exact Res_U(B_3P, B_34) over Z: degree 413, order at 0 5, max coefficient 4678 bits, 44.5 s
+exact Res_U(B_3P, B_45) over Z: degree 516, order at 0 7, max coefficient 5945 bits, 90.5 s
+DONE 135.2 s
+Res_U(B_3P, B_34): Hadamard bound 7077 bits -> 115 primes of 62 bits for CRT; (A) one integer Sylvester determinant (order 47) at w = 1..5: 31.8 ms, 446 points: 14.2 s natively (flint)
+Res_U(B_3P, B_45): Hadamard bound 8794 bits -> 142 primes of 62 bits for CRT; (A) one integer Sylvester determinant (order 52) at w = 1..5: 45.8 ms, 555 points: 25.4 s natively (flint)
+DONE --eval 135.6 s
+
+real	2m16.341s
+user	2m16.327s
+sys	0m0.351s
