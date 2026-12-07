@@ -1,0 +1,12 @@
+p_v (1, 3, 5) family T (4 fields, image rank 4): hF: yes [-1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_v (1, 3, 5) family T+L (14 fields, image rank 14): hF: yes [-1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_v (1, 2, 3) family T (4 fields, image rank 4): hF: yes [-1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_v (1, 2, 3) family T+L (14 fields, image rank 14): hF: yes [-1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_v (2, 3, 7) family T (4 fields, image rank 4): hF: yes [-1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_v (2, 3, 7) family T+L (14 fields, image rank 14): hF: yes [-1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_u (1, 3, 5) family T (4 fields, image rank 4): hF: yes [1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_u (1, 3, 5) family T+L (14 fields, image rank 14): hF: yes [1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_u (1, 2, 3) family T (4 fields, image rank 4): hF: yes [1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_u (1, 2, 3) family T+L (14 fields, image rank 14): hF: yes [1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_u (2, 3, 7) family T (4 fields, image rank 4): hF: yes [1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no
+p_u (2, 3, 7) family T+L (14 fields, image rank 14): hF: yes [1/2 h^2 d_eta]; omG: no; g: no; depth3@omF=4: no

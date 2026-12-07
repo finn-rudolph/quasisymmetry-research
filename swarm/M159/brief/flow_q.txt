@@ -1,0 +1,15 @@
+fields with constant coefficients allowed: False
+[g = k = 0] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[g = 0, k != 0] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[random (g != 0)] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[zero profile (g = -4)] q: orbit tangent rank 20; flow through z^7: 1:0 2:0 3:OBSTRUCTED (constant term: the point moves)
+fields with constant coefficients allowed: True
+[g = k = 0] q: orbit tangent rank 23; flow through z^7: 1:0 2:OBSTRUCTED
+[g = 0, k != 0] q: orbit tangent rank 23; flow through z^7: 1:0 2:OBSTRUCTED
+[random (g != 0)] q: orbit tangent rank 23; flow through z^7: 1:0 2:OBSTRUCTED
+[zero profile (g = -4)] q: orbit tangent rank 23; flow through z^7: 1:0 2:0 3:OBSTRUCTED (constant term: the point moves)
+fields with constant coefficients allowed: False
+[g = k = 0] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[g = 0, k != 0] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[random (g != 0)] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[zero profile (g = -4)] q: orbit tangent rank 20; flow through z^7: 1:0 2:0 3:OBSTRUCTED (constant term: the point moves)

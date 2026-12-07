@@ -1,112 +1,110 @@
 # M159 brief notes: the radial model (S3-2)
 
-Brief writer: Claude Opus 5.5, 7 Dec 2026, cores 4-7, 1 GB. **No `BRIEF.md` was written:** the first test speaks
-against the lane as posed (`rules/BRIEF_REPO.md`, first section). Alternatives are at the end.
+Brief writer: Claude Opus 5.5, 7 Dec 2026, cores 4-7, 1 GB. Corrected after the referee's review of the first test
+(`swarm/M159/REVIEW.md`), with the follow-up tests its Next steps 1-2 asked for. **No `BRIEF.md`:** the
+recommendation is to fold the readings into X89-a (end of this file).
 
 ## Closest earlier work
 
-- **X89, N = 0** [866bc8b6], ACCEPTED (`swarm/X89/proof.md` §3-5, `REVIEW.md` open questions 1-2). It has two
+- **X89, N = 0** [866bc8b6], ACCEPTED (`swarm/X89/proof.md` §3-5; `REVIEW.md` open questions 1-2). It has two
   universal symbolic steps:
-  - the four-jet ranks at the conic branch points p_u, p_v (an echelon over Q(t,c,d, 13 profiles), with dims 17, 10,
-    16, 17);
-  - the faces at the collision point q (only k, resp. only g, survives).
-- **S3**, `rounds/R18/strategy/strategy.tex` §3.1 items 2-3 and route 2, unrefereed (`weights.py`, `weights.txt`).
-  It reads the radial grading as a filtration in which every constant has positive depth. In the velocity-top layer
-  the profile enters only through G a^2, with G = (omega_F - 4)/(16tcd).
-- **X88's velocity boundary** [beca9ab9]: two G-free conics at a = 0, and at a = 1 the pair of points
-  3(U+V) = 4G, UV = 0.
-- **M148**: its isolated directions (U,V) = (Y,0), (0,Y), with Y = (omega_F - 4)/(12tcd).
-- **M160** (brief being written now): recomputes X89's jets with subsets of the rows. Its first test gets the same
-  dims 17, 10, 16, 17 with 7 rows.
+  - the four-jet ranks at the conic branch points p_u, p_v;
+  - the faces at the collision point q.
+- **S3**, `rounds/R18/strategy/strategy.tex` §3.1 and route 2.
+- **X88's boundary** [beca9ab9].
+- **M148**, (K3) and its isolated directions with Y = 4G/3.
+- **M160** (running): N = 0 with fewer rows. It recomputes the same four-jets.
 
 ## What is new
 
-Nothing new is proved. The problem asks for explanations and a smaller proof of an accepted result. The question
-"where could a counterexample still live" does not arise.
+Nothing is proved. The problem explains, and possibly shrinks, an accepted proof. No counterexample territory is
+involved.
 
-## First test
+## First test and follow-ups
 
-All scripts and outputs are in `swarm/M159/brief/`. The rows come from `gen_rows.py`: X89's 24 generators from the
-X88 referee's engine `own.py`, with the same sha256 as `swarm/X89/verify.txt`. Regenerate them with
-`swarm/sw run M159 swarm/M159/brief/gen_rows.py <dir>`. Part 1 is exact and symbolic. The rest is computed mod
-2^61-1 at random rational points, one or two seeds each, so it is CLAIM-level and internally checked.
+Scripts and outputs are in `swarm/M159/brief/`. The referee's independent checks are in `swarm/M159/review/`.
+Rows: X89's 24 generators (`gen_rows.py`, sha256 as in `swarm/X89/verify.txt`). Mod-p results are at one or two
+random points, two primes in the referee's runs. A rank deficiency found mod p is a generic statement, so the
+non-memberships and the dimension drops are effectively exact (REVIEW verdict 2). Rank equalities stay CLAIM.
 
-1. **S3's two claims hold on X89's 24 generators** (`radial_jets.txt`, Part 1). This is a second check with other
-   rows and other code, but it is unrefereed.
-   - Depth 0 is profile-free and depth 1 is empty.
-   - The first depths are hF, omG: 2; omF: 3; lGG: 4; hFF, lFG: 5; lFF, mGGG: 6; mFGG: 7; hFFF, mFFG: 8; mFFF: 9;
-     hFFFF: 11.
-   - The h^0 layer contains no constant except omF. After omF = 4 + 16tcd G it is a polynomial in G. Its G^j part is
-     divisible by a^(2j), and its G^0 part is exactly the depth-0 part.
-2. **S3's test ("at p_u, p_v, do the profile terms leave the four-jet lengths unchanged by degree alone?"): no**
-   (`radial_jets.txt`, Part 2).
-   - In every row, the positive-depth part P+ has local order 1 at p_u and p_v. It contains h, h*a, h*s, h*eta in
-     layer h^1, and G a^2 and h^2 at order 2.
-   - The largest monomial ideal inside the state limit's jet ideal I0 + m^5 contains only h^3, h^2*m and h*m^3.
-   - P+ lies outside I0 + m^5 in all 24 rows. So the four-jet ideal moves with the profile, and only its colength
-     stays fixed.
-   - Each h-layer of P+ added alone changes the dims: layer 0 gives 16, 10, 15, 16 and layer 1 gives 15, 10, 15, 15.
-3. **The invariance is a cancellation between radial depths** (`radial_depth.txt`, two seeds;
-   `radial_zeromodel.txt`). The test adds the depth-delta layers to the state limit, or the profile terms to the
-   full zero-profile system:
-   - delta = 2, 4 or 5 added alone keeps 17, 10, 16, 17.
-   - delta = 3 added alone drops the dims to 15, 10, 14, 15. This also happens at the zero profile, with only the
-     pure numbers. At omega_F = 4 it drops them to 16, 10, 16, 16.
-   - delta = 6 added alone also drops the dims.
-   - All depths up to 6 together restore 17, 10, 16, 17.
-   - So omega_F enters non-linearly: its first order (depth 3) breaks the jet and its second order (depth 6) repairs
-     it.
-   - Every depth >= 7 layer lies in I0 + m^5 (`radial_absorb.txt`), so the deep constants are invisible here.
-4. **The structure of the length-7 module hO at p_u, p_v** (`hmodule.txt`).
-   - Its m-adic Hilbert function is (1, 3, 3) at the random, zero and omega_F = 4 profiles.
-   - So I:h is three quadrics plus m^3 in (a, s, h). It is not curvilinear, so no single-arc argument gives the
-     length 7.
-5. **G is not a shear of the boundary** (`shear.txt`).
-   - No eta -> eta - lam G a^2 removes G^1 from the h^0 layer.
-   - Consistent with [beca9ab9], G is the separation of the two finite boundary points at a = 1,
-     (U,V) = (4G/3, 0) and (0, 4G/3), which collide at q iff g = 0.
+1. **S3's observations: ACCEPTED, exact** (REVIEW verdict 1).
+   - Depth 0 is profile-free and depth 1 is empty. The constants first appear at depths hF, omG 2; omF 3; lGG 4;
+     hFF, lFG 5; lFF, mGGG 6; mFGG 7; hFFF, mFFG 8; mFFF 9; hFFFF 11.
+   - The velocity-top layer equals t^nu c d f(a,u,v,eta,G), and a^(2j) divides its G^j part.
+2. **S3's test (four-jets at p_u, p_v profile-free by degree alone): no** (`radial_jets.txt`; verdict 2).
+   - In rows 0-14 and 18-23 the positive-depth part P+ has a term h·1 of local order 1. In rows 15-17 its order is 2.
+   - The order-2 terms include h·a, h·s, h·eta, G a^2 and h^2.
+   - The monomial part of the state limit's I0 + m^5 is (h^3, h^2 m, h m^3).
+   - P+ lies outside I0 + m^5 in 24/24 rows.
+   - Adding h-layer 0, 1 or 2 of P+ alone changes the dims; layer 3 alone does not.
+   - Exception: every term of depth >= 7 has its local monomial in (h^3, h^2 m, h m^3) (exact). So the deep layers do
+     go by degree.
+3. **The mechanism is a coordinate flow, not a coincidence** (REVIEW verdict 3, CLAIM at two primes).
+   - The full and state-limit four-jets have the same m-adic Hilbert function [1, 4, 8, 12, 17].
+   - Depths 2, 3, 4 and 5 are each first-order trivial modulo the 25-dimensional orbit tangent of h-preserving,
+     point-fixing coordinate changes.
+   - An explicit flow psi_2..psi_6 carries the radial family to I0 + m^5 through z^6. The depth-6 layer is the
+     second-order Taylor term of the depth-3 flow.
+   - The orbit dimension is 25 at both ends.
+   - My earlier reading ("only the colength stays fixed; a cancellation among eight constants") was wrong.
+4. **The first-order fields, exactly over Q** (`fields_v.txt`, `natural_fields.txt`). Positions (1,3,5), (1,2,3),
+   (2,3,7), both centres. First-order triviality of depths 2 and 3 holds exactly at these rational points. In a
+   canonical normal form modulo the stabiliser (earliest independent fields in a fixed order; two orders tried):
+   - **h_F:** a single, position-independent term, -(1/2) h^2 d_eta at p_v and +(1/2) h^2 d_eta at p_u. This is the
+     translation eta -> eta -+ (h_F/2) h^2, i.e. the affine eta shifted by -+h_F/2.
+   - **omega_G, g = omega_F - 4, and the depth-3 part at omega_F = 4:** 22-25 terms each in either order, with
+     position-dependent rational coefficients of 15-25 digits.
+   - None of them lies in the span of 14 natural fields: the affine velocity translations; the point-fixing linear
+     maps of (a,u,v); eta -> eta + quadratic; eta scaling.
+   - So the profile acts at p_u, p_v by coordinate changes. Only h_F's is recognisable so far.
+5. **At q the orbit method does not apply** (`flow_q.txt`, `q_split.txt`; chart a = 1, five-jets, n = 5).
+   - The family is not flat at q. The state limit has dims [9, 2, 4, 6]; the actual rows at g = k = 0 have
+     [3, 2, 3, 3]; for g != 0, q is not on V(I) at all (the two boundary points separate).
+   - So no coordinate change carries the state limit's local algebra at q to the generic one.
+   - A relative flow is obstructed at order z^2, by h_F alone and by omega_G alone, and by the pure-number depth-3
+     layer at g = 0. Point-moving fields do not help.
+   - This reflects the non-flatness X89 analyses at q (closed-fibre length 7, generic rank 0 or 1). It does not
+     decide open question 2.
+   - Deciding open question 2 needs a relative comparison of two non-flat families with equal (g, k), which was not
+     done.
+6. **The dictionary** (REVIEW verdict 4).
+   - The Newton slopes at q are depth(k)/4 = 5/4 and depth(g)/2 = 3/2. This is a reading, not an explanation of why
+     the faces see only k or g.
+   - M148's Y = 4G/3 = X89's U, and M148's isolated directions (d), (e) are X89's two boundary points at a = 1. They
+     collide at q iff g = 0.
+   - M148's a = 0 types are p_v, p_u and the conic crossing.
+   - G is not removable by any coordinate change: two reduced points versus one double point.
+7. **Observation (C), accepted in outline** (REVIEW verdict 5).
+   - X89's finite family over A = C[[C-C0, D-D0, z]] excludes non-dominant threefolds over a position surface that
+     reaches t = infinity in a good direction.
+   - The residual (monomial (1,1,1)-top part, or the bad locus) holds the hard cases. A remark, not a lane.
 
-## Likely failure point (if launched as posed)
+## Likely failure point (for a write-up lane restricted to p_u, p_v, q)
 
-The likely failure point is X89 open question 1 (and with it the "shrink" goal at p_u, p_v).
-- The four-jet lengths are profile-free only through a non-linear cancellation among depths 2-6.
-- That involves the eight constants hF, omG, omF, lGG, hFF, lFG, lFF, mGGG and the depth-3 and depth-6 pure numbers.
-- A hand proof would need a profile-dependent normal form at p_v about as large as the elimination it replaces.
-
-Open question 2 at q is similar. The X89 referee found that each single minor D_1j carries other profiles on the
-face, and only the combination D_* isolates g. The hope "the threefold half = a profile-free model plus g and k" is
-false at the level of the local algebras at p_u, p_v.
-
-## What the radial model does explain
-
-These readings are worth putting into a readable N = 0 text:
-1. **One grading.** X89's state limit is the radial top at the model profile.
-2. **The slopes at q.** The Newton slopes 5/4 and 3/2 are depth(k)/4 and depth(g)/2 (k ~ h^4 and g ~ h^2 on the
-   faces).
-3. **One boundary pair.** M148's Y = 4G/3 = X89's U, so M148's isolated directions (d), (e) and X89's q are the same
-   pair of boundary points. M148's a = 0 types have the (a:u:v) of p_v, p_u and the conic crossing.
-4. **Depth >= 7 is invisible** in the jets at p_u, p_v.
+- At p_u, p_v the explanation is "the profile acts by an h-preserving coordinate change" (CLAIM).
+  - A uniform proof needs the fields for omega_G and omega_F in closed form in (C, D) and the profiles, or a symbolic
+    orbit-dimension equality.
+  - Only h_F's field is short. The others are 22-25-term normal forms with large coefficients and no natural
+    meaning found.
+  - X89's echelon it would replace has only 35 columns. So "shrink" is not served, and "explain" is served by one
+    sentence plus a CLAIM.
+- At q the method does not apply (non-flat), so open question 2 stays as it is.
 
 ## Recommendation
 
-**Do not launch S3-2 as posed; no brief.** Its central mechanism (profile-freeness by degree) fails at the first
-test, and what remains is already a candidate elsewhere.
+**Fold the readings into X89-a; no separate S3-2 write-up lane.** X89-a is the readable N = 0 text: three lemmas and
+a certificate table. Its text should add:
+- (i) the one grading;
+- (ii) at p_u, p_v: the jets are carried to the state limit by a coordinate flow (CLAIM, REVIEW verdict 3); h_F acts
+  by the eta-translation -+h_F/2; depths >= 7 go by degree;
+- (iii) the slopes at q as depth(k)/4 and depth(g)/2;
+- (iv) the q-pair dictionary with M148.
 
-- **A. X89-a, the readable N = 0 text** (three lemmas, the certificate table, readings 1-4 above). Two ways:
-  - add it to M160's write-up if M160 proves N = 0 with fewer rows (the certificates would change anyway);
-  - otherwise run it as a small Opus writing lane after M160 (about 2 h).
-- **B. M148-a's conceptual part** (field-only exclusion of the a = 0 types, the parabola bundle) stays a separate
-  candidate. The radial frame does not touch it: on a = 0, G a^2 vanishes to second order and the conics are G-free.
-- **C. An observation, not yet a lane.** X89's finite family Z over A = C[[C-C0, D-D0, z]] also constrains
-  non-dominant threefolds S.
-  - If a position surface B reaches t = infinity in a direction (C0, D0) in (C*)^2 where X89's corrected closed fibre
-    is finite, the fibre of S over a formal branch of B there is a curve inside a finite fibre of Z. That is
-    impossible.
-  - So dominance [5d4db2d5] reduces to the surfaces B whose (1,1,1)-top part is a monomial, or whose directions lie
-    in the bad locus.
-  - That residual contains the hard cases (for example cd ~ t^k with k != 2). There X89 found anisotropic
-    degenerations to be non-finite, so by itself this does not shorten dominance.
-  - First test if wanted: the bad-direction locus of the corrected closed fibre, and which of X78's and M148's cases
-    fall into the residual.
-- For S3-7 (the meaning of g): G is not a coordinate artefact of the boundary. It is the separation of the two
-  finite boundary points at a = 1.
+Timing: write X89-a after M160 (which may change the rows and certificates), or as part of M160's write-up.
+
+Two research questions remain, for a later lane or for S3-7 (the meaning of g):
+- what are the coordinate changes of omega_G and omega_F at p_u, p_v (for instance fields induced by the
+  velocity-leading part of D);
+- the relative comparison at q.
+
+M148-a (B) stands unchanged. Observation (C) stays a remark under [5d4db2d5].

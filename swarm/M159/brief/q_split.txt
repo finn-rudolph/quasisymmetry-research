@@ -1,0 +1,7 @@
+[only hF (and omF = 4)] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[only omG (and omF = 4)] q: orbit tangent rank 20; flow through z^7: 1:0 2:OBSTRUCTED
+[all constants 0 except omF = 4 (g = k = 0), move=False] q: orbit tangent rank 20; flow through z^7: 1:0 2:0 3:OBSTRUCTED
+[all constants 0 except omF = 4 (g = k = 0), move=True] q: orbit tangent rank 23; flow through z^7: 1:0 2:0 3:OBSTRUCTED
+[g = k = 0] q, n = 5: dims state limit [9, 2, 4, 6]; full rows at the position [3, 2, 3, 3]
+[random] q, n = 5: dims state limit [9, 2, 4, 6]; full rows at the position unit ideal (24 rows nonzero at q)
+[zero] q, n = 5: dims state limit [9, 2, 4, 6]; full rows at the position unit ideal (24 rows nonzero at q)
