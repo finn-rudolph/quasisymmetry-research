@@ -1,5 +1,5 @@
-"""M154 second derivation, step 1b: layers k0, k0+1, k0+2 of each chart equation (times c^Nc d^Nd) at h_F = 0, in
-residue variables.  Substitution (residue derivation d, dX = -X^2):
+"""M154 second derivation, step 1b: layers k0, k0+1, k0+2 of each chart equation (times c^Nc d^Nd) at h_F = argv[1] (default 0), in
+residue variables.  Substitution (residue derivation d, dX = h_F - X^2):
   x -> X, l_k -> d^k L (L, u, du, ddu, ...), Z_k -> d^k A with dA = A (P - L/2), dP = v, dv = dv, ...
 A is the residue of Z = T z (B = A^2).  b = beta is kept.  Output lines: name|layer index|T-exponent|polynomial (sympy syntax).
 The lowest layer is the wall face of the equation; higher layers are needed for combinations whose lowest layers cancel.
@@ -11,12 +11,13 @@ from flint import fmpq, fmpq_mpoly_ctx
 from chart_engine import build, evaluate, equations, NAMES, RING, PROF
 
 N = 5
+HV = int(sys.argv[1]) if len(sys.argv) > 1 else 0   # h_F (0 or 1)
 t0 = time.time()
 eng, val = build(N)
 RN = ["X", "L", "u", "du", "ddu", "dddu", "ddddu", "A", "P", "v", "dv", "ddv", "dddv", "ddddv", "b"] + PROF
 R2 = fmpq_mpoly_ctx.get(tuple(RN))
 H = dict(zip(RN, R2.gens()))
-chain = {"X": -H["X"] * H["X"], "L": H["u"], "u": H["du"], "du": H["ddu"], "ddu": H["dddu"], "dddu": H["ddddu"],
+chain = {"X": HV - H["X"] * H["X"], "L": H["u"], "u": H["du"], "du": H["ddu"], "ddu": H["dddu"], "dddu": H["ddddu"],
          "A": H["A"] * (H["P"] - fmpq(1, 2) * H["L"]), "P": H["v"], "v": H["dv"], "dv": H["ddv"], "ddv": H["dddv"],
          "dddv": H["ddddv"]}
 
@@ -30,7 +31,7 @@ def dres(p):
     return out
 
 
-img = {"x": H["X"], "b": H["b"], "h": R2.constant(0)}
+img = {"x": H["X"], "b": H["b"], "h": R2.constant(HV)}
 lj = [H["L"], H["u"], H["du"], H["ddu"], H["dddu"], H["ddddu"]]
 for k in range(6):
     img[f"l{k}"] = lj[k]
@@ -76,5 +77,5 @@ for name, monos in equations().items():
         used = sorted(n for n, e in zip(RN, [max(col) for col in zip(*q.to_dict().keys())]) if e) if q else []
         print(f"{name} layer {k} T^{s.m + k} Nc {Nc} Nd {Nd}: {len(q)} terms, variables {used} [{time.time()-t0:.1f} s]", flush=True)
         out.append(f"{name}|{k - k0}|{s.m + k}|{pstr(q)}")
-Path("swarm/M154/lane/second/chartlayers_h0.txt").write_text("\n".join(out) + "\n")
+Path(f"swarm/M154/lane/second/chartlayers_h{HV}.txt").write_text("\n".join(out) + "\n")
 print("time %.1f s" % (time.time() - t0))

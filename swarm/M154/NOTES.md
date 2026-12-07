@@ -1,4 +1,4 @@
-STATUS 09:48 | now: writing the proof of the sub-wall closure (0<w<1, varying X, every h_F) | since last: sub-wall node CLOSED by a 3x3 determinant at first transverse order (two engines agree); two forks running (second derivation of w=1; pointer table done) | next: proof text, result.md table and ledger, wait for the w=1 fork
+STATUS 10:08 | now: result.md (table, ledger, h_F=0 composition, page count); waiting for the fork on w=1 and the chart re-derivation | since last: subwall.md written (proof, every h_F, any dimension); symbolic-h run; second engine agrees | next: integrate the fork, finish result.md, sync
 
 # M154 notes
 
