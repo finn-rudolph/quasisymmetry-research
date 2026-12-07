@@ -54,6 +54,10 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Decisions of the user
 
+- 6 Dec 23:43 (the user, before sleeping): the standing go covers only S2's proof-map follow-ups (left: S2-5 once
+  S2-1 and S2-3 have their referees' verdicts; S2-6 after S2-5). Any other new lane (X89-a, X89-b, M145-a, M145-b,
+  a referee's or lane's suggestion) needs the user's go **before its brief writer starts**. Launching a lane whose
+  brief writer recommends it stays allowed without asking.
 - 6 Dec: Fable only for genuinely new, hard research questions; everything else Opus (M147, M151 moved to Opus).
 - 6 Dec, later: PDFs are build products, never committed. No opt-in sandbox setting for the venv: an independent lane
   that needs Python gets its tools as an environment in its own directory (HOWTO). Literature lanes run in the
