@@ -12,9 +12,10 @@ with $h_{FFFF}$ replaced by the function $\Xi_5=h_{FFFF}+4t^2R_5$.
 For the genuine rows the identity also settles the bookkeeping M145 REVIEW (Errors 2) asked for: every certificate
 of (T) reruns with the four genuine outputs.
 
-With rows 0-8, the surface half also goes through except at one input; new computations close X84's case (i), X83's
-$B=4$ survivor and X84's varying-ratio census without $H_{40}$. That input is the transverse-divisor reduction
-[b400eeac], which rests on the curve-leaf pole exclusions [c398917b]. Those use $\Xi_5=h_{FFFF}$. $Q\equiv0$ over
+With rows 0-8 the surface half also goes through, except at one input. New computations close X84's case (i), X83's
+$B=4$ survivor and X84's varying-ratio census without $H_{40}$. The input that remains is the transverse-divisor
+reduction [b400eeac], which rests on the curve-leaf pole exclusions [c398917b]. As written, those use
+$\Xi_5=h_{FFFF}$. $Q\equiv0$ over
 $\mathbb C$ [8af2d63b] fails with rows 0-8: there is an explicit moving curve with $H_{03}=W_{12}=W_{21}=0$ and
 $\Xi_5$ varying, off X88's chart.
 
@@ -160,12 +161,12 @@ $W_{21}$, $H_{22}$ vanish.
   - $\dim B\le1$ gives $\dim S\le2$.
 
 **Surface half with rows 0-8.** Every part of [0e11e0c0] goes through with rows 0-8 and the $h_{FFFF}$-free
-combinations, except one: the transverse-divisor input [b400eeac], which needs the curve-leaf closings. That includes
-the varying-ratio census, rerun without $H_{40}$ (all 2198 fibres of length 2).
+combinations, except one: the transverse-divisor input [b400eeac], which needs the curve-leaf closings. The
+varying-ratio census is among the parts that go through: rerun without $H_{40}$, all 2198 fibres have length 2.
 
-So (T) with rows 0-8 is equivalent to the following open statement: on a 9-row invariant surface, $\Xi_5$ is
-constant along the leaves of the transverse divisors at $k=\infty$. That is the remaining place where the first
-integral $\Xi_5$ might be needed.
+So (T) with rows 0-8 reduces to one open question. Do the local exclusions of X75's alternatives 1-3 [c398917b]
+hold for the 9-row system, i.e. with $h_{FFFF}$ replaced by a Puiseux series $\Xi_5$ along the leaf? That is the
+remaining place where the first integral $\Xi_5$ might be needed.
 
 ## 6. Unfinished, pending, not pursued
 

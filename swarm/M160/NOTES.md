@@ -1,4 +1,4 @@
-STATUS 17:01 | now: deciding whether the curve-leaf closings need Xi_5 (hFFFF -> series) | since last: X83 B=4 survivor and X84 varying-ratio census closed without H40; result.md written | next: curve certificate probe (bounded), final sync
+STATUS 17:15 | now: curve probe mod 32003 (alt1_R1_finite: 8-row sanity and 9-row system) | since last: over Q the pre-pivoted std did not finish in 7 min (stopped) | next: read probe, finalize result.md, sync, hand back
 
 # M160 notes
 
@@ -88,3 +88,9 @@ So case (i) holds with rows 0-8 (H03 to order 3 and W12+W21 to order 3, free on 
 ## Reformulation used for the curve probe
 On a 9-row S: R_j(hFFFF := phi) = E_j with phi = Xi_5 = hFFFF + 4t^2 R5 a function on S. So a 9-row curve is an
 8-row curve with hFFFF replaced by a series phi(t); the curve certificates treat hFFFF as a constant.
+## Curve probe (`curve/probe9.py`, `curve/probe9p.py` for char p)
+M155's checker builds the 48 residual coefficient equations of `alt1_R1_finite` (12 rows x orders 0-3); steps not
+run. 9-row version: R_j[k] += sum_i phi_i dR_j[k-i]/dhFFFF (hFFFF -> hFFFF + phi1 p + phi2 p^2 + phi3 p^3).
+Pre-pivot with the certificate's first 13 linear pivots (and phi_k from R5_H22[k] in the 9-row case): 8 rows leave
+25 equations, 9 rows 22, both in (dl, lFF, lFG, lGG, mFFG, mFGG, mGGG, omF, omG, w0, x2). Then Singular std
+(+ dl*idl - 1). Over Q the 8-row std was still running after 3 min (17:10).
