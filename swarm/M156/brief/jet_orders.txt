@@ -1,0 +1,17 @@
+swarm/X64/lane/polys/C3.txt 56ef5b1555b608c436e0f51b1341bdbdba52027a045a77e1e8c99a92cbab9a18
+swarm/X73/brief/res_L45.json 70534653b03d4a100f7fe35520bf0beb3d5820c6697d27b6298309d1081eabfc
+C3       max Q-jet order 2   constants ['hF', 'hFF', 'omF', 'omG']
+L4_W11   max Q-jet order 3   constants ['hF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+L4_H03   max Q-jet order 4   constants ['hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+L4_H12   max Q-jet order 4   constants ['hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+L4_H21   max Q-jet order 4   constants ['hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+L4_H30   max Q-jet order 4   constants ['hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+L5_W12   max Q-jet order 5   constants ['hF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+L5_W21   max Q-jet order 5   constants ['hF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+L5_H04   max Q-jet order 6   constants ['hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+L5_H13   max Q-jet order 6   constants ['hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+L5_H22   max Q-jet order 5   constants ['hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+L5_H31   max Q-jet order 6   constants ['hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+L5_H40   max Q-jet order 6   constants ['hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+other variables: ['I', 'K0', 'Kb0', 'g0', 'gb0', 'u0', 'ub0']
+JET ORDER TEST DONE
