@@ -1,4 +1,4 @@
-STATUS 22:03 | now: writing result.md | since last: composition.tex + pdf (7 pp) written and compiled | next: result.md, final sync
+STATUS 22:12 | now: waiting for internal critical read of the text | since last: result.md written; dependency closure computed (check/closure.py) | next: apply reader findings, final sync
 
 # M147 notes
 

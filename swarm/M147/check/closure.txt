@@ -1,0 +1,9 @@
+new closure size 23 old 27
+4e61c220 in new: False in old: True
+9a2c8571 in new: False in old: True
+5c076437 in new: False in old: True
+d5aef20e in new: True in old: True
+7f4c1a9f in new: True in old: True
+90f798f4 in new: True in old: True
+old minus new: ['4e61c220', '5c076437', '9a2c8571', 'aaa52484']
+new minus old: []
