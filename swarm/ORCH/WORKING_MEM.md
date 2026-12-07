@@ -38,7 +38,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   BRIEF_NOTES). When it ends: `--collect M146`, then its referee.
 - **M147 ENDED** (referee 22:26): composition ACCEPTED, stronger form ACCEPTED, (T) at h_F = 0 => (D) ACCEPTED as
   an implication (upgrades M144 v5). Merge items A-F in `swarm/M147/REVIEW.md`; also "twelve constants" wording in
-  [4033d044], [c398917b]. PDFs are gitignored (only reports/guide.pdf tracked): asked the user.
+  [4033d044], [c398917b]; and [d5aef20e]'s consistency remark needs R0 = 0 on the chart (M150's brief writer). PDFs are gitignored (only reports/guide.pdf tracked): asked the user.
 - **M149** (independent, Fable, cores 14-15, 1.5 GB; started 12-06 22:45, 4 h): S2-9, periodic orbits at level 5.
 - **M150** (independent, Fable, cores 14-15, 1 GB, web; started 12-06 22:45, 3 h): S2-8, literature. If X89's referee
   accepts N = 0, tell M150 through its INBOX.md to skip the threefold cases (P2.x) (its brief writer's request).
@@ -90,6 +90,10 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Open for the user
 
+- Rule suggestion (M150's brief writer): `rules/INDEPENDENT_LANE.md` ("Prove rigorously") has no variant for reading
+  lanes; M150's brief overrides it in one sentence.
+- PDFs: `*.pdf` is gitignored (only reports/guide.pdf tracked); composition.pdf and proof_map.pdf are on disk only.
+  Force-add or treat as build products? (asked 6 Dec)
 - Independent Claude lanes cannot use `~/Code/lanes/.venv` (no sympy, flint): the sandbox in `independent_lane.sh`
   hides $HOME, and the venv's python lives in `~/.local/share/uv/python`. Fix: allowRead for both (asked the user).
 - Rule suggestions (theirs to apply): the scratch file-count limit in CLUSTER.md; RECORD.md's grade source for paused
