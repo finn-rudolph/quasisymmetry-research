@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 16:10.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 16:19.
 
 ## Aim of round 18
 
@@ -10,11 +10,14 @@ never get it).
 
 ## Now
 
-- **Running:** nothing. S3 ended 16:09 (`rounds/R18/strategy/strategy.tex`; follow-ups S3-1 to S3-7 in R18's Next
-  lanes).
-- **Next:** the user decides which lanes start (proposal: S3-1 after M155-a, S3-2, S3-3, S3-4; drop M149-a, park
-  M151-a; M155-c, X89-a, M148-a, M145-a absorbed). Every new lane needs the user's go before its brief writer.
-- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Running (the user's go 16:17):** M155-a, M155's agent resumed (checker fixes), cores 0-3, 1 GB, 16:20-17:05;
+  then its referee's addendum (`swarm/.state/M155-ref.agent`). Brief writers since 16:19: M158 = S3-1 (cone table;
+  cores 0-3), M159 = S3-2 (radial model; 4-7), M160 = S3-3 (fewest rows; 8-11), M161 = S3-4 (M149-b screening;
+  12-15); `swarm/.state/M15x-brief.agent`. Planned lanes: Opus xhigh, 2 GB each, 4 h / 3 h / 2 h / 2 h; M158 starts
+  after M155-a. Launch when the brief writer recommends; check memory first (the desktop takes about 12 GB).
+- **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
+  M155-c, X89-a, M148-a, M145-a, M149-b. Waiting: S3-6, S3-7.
+- **Cores:** 0-3 M155-a and M158, 4-7 M159, 8-11 M160, 12-15 M161, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -75,5 +78,5 @@ never get it).
 - My own practice: take every time from `date` or git, never estimate (I wrote times up to 30 min off on 7 Dec).
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M158 (Claude), X90 (Codex), S4 (strategy agents), Q3 (checking agents).
+- Next free IDs: M162 (Claude), X90 (Codex), S4 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
