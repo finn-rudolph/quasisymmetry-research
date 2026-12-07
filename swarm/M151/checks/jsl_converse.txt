@@ -1,0 +1,12 @@
+instance 0, kappa_6 + 1/10  first nonzero residual at order 3
+instance 0, kappa_6 + 2/10  first nonzero residual at order 3
+instance 0, kappa_7 + 1/10  first nonzero residual at order 4
+instance 0, order-3 residual affine in kappa_6 with slope != 0: True
+instance 0, det d(kappa''', kappa'''', kappa^(5))/d(b20, b11, b02) at s = 0: 107917496018431/162570240000 (nonzero: True)
+instance 0, jets agree with the series: [True, True, True]
+instance 1, kappa_6 + 1/10  first nonzero residual at order 3
+instance 1, kappa_6 + 2/10  first nonzero residual at order 3
+instance 1, kappa_7 + 1/10  first nonzero residual at order 4
+instance 1, order-3 residual affine in kappa_6 with slope != 0: True
+instance 1, det d(kappa''', kappa'''', kappa^(5))/d(b20, b11, b02) at s = 0: -5351449573583/11333560500000 (nonzero: True)
+instance 1, jets agree with the series: [True, True, True]

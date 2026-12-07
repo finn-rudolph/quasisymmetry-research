@@ -1,4 +1,4 @@
-STATUS 00:57 | now: Result D written into result.md; final proofread | since last: JSL20b printed second-order system checked against level 3 (exact rationals, 2 instances): consistent after correcting typo M3[4,3] sigma->sigma', controls fail; own Mercier derivation agrees, finds 2nd typo in JSL eq. (30) (display only); float bug in my own scripts (lambdify/sstr print rationals as floats) found and fixed | next: sync, handback
+STATUS 01:01 | now: final proofread of result.md | since last: Result D extended by the converse near the instances (jsl_converse.py: JSL compat solved by kappa^(6), Jacobian of (b20,b11,b02) -> 5-jet invertible) | next: sync, handback by ~01:30
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
@@ -120,3 +120,7 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
 - URGENT-type pitfall, mine and fixed: `sp.lambdify` (8/3) and `sp.sstr` (a constant 1/7) give Python floats. With
   Fractions this silently produced near-zero but nonzero residuals of about 1e-15, so everything read "inconsistent".
   The exact printer `xl` in `jsl_vs_c3.py` fixes it. Results A-C do not use lambdify.
+
+- 00:58 converse (`checks/jsl_converse.py`): changing only kappa_6 first breaks the corrected JSL condition at order 3
+  (affine, slope != 0); changing kappa_7 first breaks it at order 4; det d(kappa''',kappa'''',kappa^(5))/d(b) != 0 at
+  both instances. So near the instances, JSL-QS2 = level 3.

@@ -20,6 +20,7 @@ import jsl_parse as J
 N = 16  # Taylor order of kappa
 DIAG = True
 FIX = False
+LASTRES = []
 
 
 class S:
@@ -76,7 +77,7 @@ def xl(args, expr):
     return eval('lambda ' + ','.join(names) + ': ' + _ExactPrinter().doprint(e), {'_F': Fr})
 
 
-def run(nu, kap0, kap1, kap2, sig0, tau_poly, b20, b11, b02, perturb=0, return_series=False):
+def run(nu, kap0, kap1, kap2, sig0, tau_poly, b20, b11, b02, perturb=0, return_series=False, kick=None):
     nu = Fr(nu)
     # symbolic right-hand sides
     k, k1, k2, k3, sg, ta, t1, t2 = sp.symbols('k k1 k2 k3 sg ta t1 t2')
@@ -125,6 +126,8 @@ def run(nu, kap0, kap1, kap2, sig0, tau_poly, b20, b11, b02, perturb=0, return_s
         s1 = S1f(S(kc[:L]), Sgt, Tt)
         sc[m + 1] = s1.c[m] / (m + 1)
     M = N - 3
+    if kick is not None:   # change one Taylor coefficient of kappa after the fact (jsl_converse.py)
+        kc[kick[0]] += kick[1]
     if return_series:
         return kc[:M], sc[:M], tau.c[:M]
     K = S(kc[:M]); Sg = S(sc[:M])
@@ -181,6 +184,7 @@ def run(nu, kap0, kap1, kap2, sig0, tau_poly, b20, b11, b02, perturb=0, return_s
         sol = Mx[:3, :].LUsolve(rhsv[:3, :]) if Mx[:3, :].rank() == 3 else None
         if sol is not None:
             res = Mx * sol - rhsv
+            LASTRES[:] = list(res)
             print('   residuals by order:', [0 if x == 0 else '%.3g (num %d bits, den %d bits)' % (float(x), sp.Rational(x).p.bit_length(), sp.Rational(x).q.bit_length()) for x in res[:5]])
     return nrow, Mx.rank(), Mx.row_join(rhsv).rank()
 

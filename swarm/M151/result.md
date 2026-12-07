@@ -26,7 +26,9 @@ only *internally checked*. Evidence labels as in `rules/COMMON.md`. Papers downl
      first-principles derivation of that system in Mercier coordinates, which reproduces JSL's printed equations
      apart from two typos.
    - Exact rational arithmetic, two random instances, 8-9 Taylor orders. The controls ($Q_2\neq0$) fail.
-   - Scope: one direction, on instances. This tests X28's link from outside; it is not a proof.
+   - The converse also holds near the instances. JSL's condition is solved by $\kappa^{(6)}$, and
+     $(b_{20},b_{11},b_{02})\mapsto(\kappa''',\kappa'''',\kappa^{(5)})$ has an invertible Jacobian.
+   - Scope: this is numerical, on instances, and not a proof. It tests X28's link from outside.
 
    The equivalence also covers level 2, which is first-order QS in some flux label. It
    closes the converse that M150 left open. The constants dictionary is exact: $h_F=-\lambda^2$, $w_0=-4\bar\eta^2\lambda$, with
@@ -77,7 +79,7 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
 | (P3.2), no $D$-regular place | NONE | Briot-Bouquet / Poincaré-Dulac (method only) | Nothing found at $h_F\neq0$ that replaces X83/X78 | X83 `wall.md`, X78 `stationary_wall.md` |
 | (L2) level 3 = published QS2 | equivalence, exact (definition level) | Garren-Boozer 1991; Landreman-Sengupta 2019 eq. (BoozerCoords), l.284-292, 488-520 (full texts) | Vacuum Boozer form with $I=\beta=0$: **holds** near an elliptic axis with $\lambda,\bar\eta\neq0$. Flux label unique iff $\iota_0\notin\frac12\mathbb Z\cup\frac13\mathbb Z$ (closed axis); on arcs, local | `checks/boozer_level3.py`, `boozer_gauge.py` |
 | (L2), $\mathcal C_3$ coefficients | identity, exact | M23 Thm 2 (internal; GB form by X28 Thm A) | Dictionary below: **holds**, $\mathcal C_3=\frac32\kappa^2Q_2$ | `source_rows/C3.txt`; `checks/c3_vs_q2.py` |
-| (L2), against printed local QS2 | PART (the target is printed; the link is ours, on instances) | Jorge-Sengupta-Landreman NF 2020, eqs. (30)-(36), App. A (PDF and arXiv LaTeX source, full) | $\bar\eta=B_0=1$, $\nu=2\pi B_0F_0$: **holds** on 2 random instances once $M_3[4,3]$ is corrected ($\sigma\to\sigma'$). As printed it **fails**, for the controls too | `checks/jsl_vs_c3.py`, `jsl_derive.py`, `jsl_compare.py` |
+| (L2), against printed local QS2 | PART (the target is printed; the link is ours, on instances) | Jorge-Sengupta-Landreman NF 2020, eqs. (30)-(36), App. A (PDF and arXiv LaTeX source, full) | $\bar\eta=B_0=1$, $\nu=2\pi B_0F_0$: **holds** near 2 random instances, both directions, once $M_3[4,3]$ is corrected ($\sigma\to\sigma'$). As printed it **fails**, for the controls too | `checks/jsl_vs_c3.py`, `jsl_derive.py`, `jsl_compare.py`, `jsl_converse.py` |
 | (L3)-(L5), third order and beyond | NONE beyond counts | GB 1991 p.2826; Jorge-Sengupta-Landreman NF 2020 Sec. 3.4 (full texts) | Only equation counts at order 3 and higher | — |
 | (F1)(a) | CITE | Burby-Kallinikos-MacKay JMP 2020, Thm alt(iii) and Thm main (full text) | $L_{\mathbf u}\Omega=0$, $L_{\mathbf u}\mathbf B=0$, $L_{\mathbf u}B^\flat=d(\mathbf u\cdot\mathbf B)=0$: **holds** for a pair | M147 `prop:field`(a), l.166-190 |
 | (F1)(a), $\mathbf u\parallel\mathbf B$ on the axis | RELATED (our hypothesis) | Burby et al. JPP 2025 (arXiv:2403.03352), l.480 ("well-known", no proof) | — (it is a hypothesis of our pair) | N_proof_nodes Sec. 1 |
@@ -411,9 +413,21 @@ constraint (34), apart from **two typos**:
   eq. (34) agrees with the corrected value and not with the printed one, so the typo is only in the display.
 - In eq. (36), $M_3[4,3]$, as above.
 
-*Scope.* This is one direction (level-3 solutions satisfy JSL's QS2), on two instances; it is not a proof. The
-converse is a jet count: given $\sigma_0$ and $\tau$, both families are parametrized at a point by
-$\kappa,\dots,\kappa^{(5)}$ (heuristic, not checked). With Result C this tests X28's derivation from outside.
+*Converse at the instances (`checks/jsl_converse.py`, `.txt`).* Two facts, at both instances:
+- **(a) JSL's condition is solved by $\kappa^{(6)}$.** In the corrected compatibility condition, $\kappa^{(6)}$ is the
+  leading derivative and has a nonzero coefficient.
+  - Changing only the Taylor coefficient $\kappa_6$ of a level-3 solution first breaks consistency at order 3, and
+    the order-3 residual is affine in $\kappa_6$ with nonzero slope.
+  - Changing only $\kappa_7$ first breaks it at order 4.
+- **(b) The constants reach every nearby 5-jet.** The Jacobian of $(\kappa''',\kappa'''',\kappa^{(5)})(0)$ with
+  respect to $(b_{20},b_{11},b_{02})$ along $Q_2=0$ is invertible (exact determinants $\approx0.66$ and $-0.47$).
+
+Hence, near each instance's jet, with fixed $\sigma_0$ and $\tau$: a formal solution of JSL's condition is fixed by
+$\kappa,\dots,\kappa^{(5)}$. By (b) there is a level-3 solution with the same 5-jet, and it satisfies JSL's condition
+by the forward check. So the two families coincide there.
+
+*Scope.* Both directions, but only near two random instances, with exact arithmetic and finitely many Taylor orders
+(numerical). It is not a symbolic identity. With Result C this tests X28's derivation from outside.
 
 *A pitfall of my own, fixed.* The first runs said "inconsistent" for everything. The cause: `sp.lambdify` prints
 `Rational(8,3)` as `8/3`, and `sp.sstr` prints a constant `Rational(1,7)` as `1/7`; both are Python floats. These
@@ -587,10 +601,10 @@ theory", not useful.
   the homogeneous modes.
 - `boozer_gauge.py` / `.txt`: Result B. The modes are flux-label changes.
 - `c3_vs_q2.py` / `.txt`: Result C. $\mathcal C_3=\frac32\kappa^2Q_2$ identically.
-- `jsl_vs_c3.py` / `.txt`, `jsl_derive.py` / `.txt`, `jsl_compare.py` / `.txt` (with `jsl_parse.py` and
-  `jsl_derive_data.py`): Result D. Exact rational arithmetic on two instances (numerical). They need the LaTeX source
-  in `scratch/M151/jsl_src/main.tex`, which is not in git: `jsl_vs_c3.py` and `jsl_compare.py` need it,
-  `jsl_derive.py` does not.
+- `jsl_vs_c3.py` / `.txt`, `jsl_derive.py` / `.txt`, `jsl_compare.py` / `.txt`, `jsl_converse.py` / `.txt` (with
+  `jsl_parse.py` and `jsl_derive_data.py`): Result D. Exact rational arithmetic on two instances (numerical). They
+  need the LaTeX source in `scratch/M151/jsl_src/main.tex`, which is not in git: `jsl_vs_c3.py`, `jsl_compare.py`
+  and `jsl_converse.py` need it, `jsl_derive.py` does not.
 - `degrees.py` / `.txt`: degrees of $D$ and of the rows on $\mathbb C^{10}$, used for the bounds of Sec. 3.1.
 
 **Structure.** In the order of the brief:
@@ -604,8 +618,9 @@ theory", not useful.
 **Failures, with exact scope.**
 - No term-by-term comparison with LS19's printed second-order ODEs. Result C goes through M23/X28 instead. Result A is
   definition-level and independent of both.
-- Result D (JSL) covers one direction only, on two random instances. It is not a symbolic identity between JSL's
-  compatibility condition and $\mathcal C_3,\mathcal C_3',\mathcal C_3'',\mathcal C_3'''$.
+- Result D (JSL) holds only near two random instances, through finitely many Taylor orders: forward, plus the
+  converse jet argument of `jsl_converse.py`. It is not a symbolic identity between JSL's compatibility condition and
+  $\mathcal C_3,\mathcal C_3',\mathcal C_3'',\mathcal C_3'''$.
 - Gabrielov's bound is not turned into a proof of form (a). The multi-seed version of NY Thm 4 is not checked.
 - Baum-Bott and GSV were not read beyond the survey.
 
@@ -616,7 +631,7 @@ theory", not useful.
   this size (heuristic).
 - The symbolic version of Result D: eliminate $\Psi_3$ from JSL's corrected system ($L_0,\dots,L_3$) and show that
   the result lies in the differential ideal of $\mathcal C_3$ with the constants eliminated. That would make D exact
-  in both directions. Probably an hour of sympy; not done. A term-by-term LS19 comparison is harder (nonlocal
+  everywhere, not only near instances. Probably an hour or more of sympy; not done. A term-by-term LS19 comparison is harder (nonlocal
   $B_{20}$).
 - Ghorbal-Platzer-style differential radical invariants (search only planned).
 - Goriely's book, Thm 5.7 (Sec. 6).
