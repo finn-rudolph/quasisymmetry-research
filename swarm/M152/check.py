@@ -1,0 +1,821 @@
+#!/usr/bin/env python3
+"""M152: the independent checker of leaf certificates (format "M152/1", see FORMAT.md).
+
+It reads only the canonical rows (swarm/M146/attach/rows/*.txt, verified by sha256) and the certificate files.  It
+shares no code with the generators in gen/ (its own parser, its own series arithmetic).  It does no search: it
+substitutes, expands, multiplies and compares.  The only recomputations are those a certificate names explicitly
+(op "resultant", "gcd"), and they are counted separately.  Any failed comparison, unknown key or malformed input
+raises, and the run exits with status 1 ("FAIL").
+
+Usage:  python check.py CERT.json [CERT.json ...]        (from anywhere; paths in a certificate are relative to it)
+        python check.py --mutate-row NAME:TERM CERT.json negative control: the monomial TERM (canonical syntax, e.g.
+                                                         "R3_H04:u^5") is added to the canonical polynomial NAME in
+                                                         memory; the check must fail
+"""
+import hashlib
+import json
+import re
+import sys
+import time
+from fractions import Fraction
+from pathlib import Path
+
+from flint import fmpq, fmpq_mpoly_ctx, fmpz
+
+INF = 10 ** 9
+MUTATE_ROW = False
+
+
+class CheckError(Exception):
+    pass
+
+
+def need(cond, msg):
+    if not cond:
+        raise CheckError(msg)
+
+
+# ---------------------------------------------------------------- canonical files: a parser of their own
+_TERM = re.compile(r"([+-]?)([^+-]+)")
+
+
+def parse_poly_file(path):
+    """{name: [(Fraction, {var: exp}), ...]} from lines 'poly NAME = t1+t2-...;' (no parentheses in these files)."""
+    return parse_poly_file_text(Path(path).read_text(), path)
+
+
+def parse_poly_file_text(text, path="<text>"):
+    out = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("poly "):
+            continue
+        name, _, body = line[5:].partition("=")
+        body = body.strip()
+        need(body.endswith(";"), f"{path}: unterminated line {name}")
+        body = body[:-1].replace(" ", "")
+        terms = []
+        pos = 0
+        while pos < len(body):
+            m = _TERM.match(body, pos)
+            need(m and m.end() > pos, f"{path}: cannot parse near {body[pos:pos+30]}")
+            sign, txt = m.group(1), m.group(2)
+            co = Fraction(-1 if sign == "-" else 1)
+            mono = {}
+            for fac in txt.split("*"):
+                if re.fullmatch(r"\d+(/\d+)?", fac):
+                    co *= Fraction(fac)
+                else:
+                    mm = re.fullmatch(r"([A-Za-z][A-Za-z0-9_]*)(\^(\d+))?", fac)
+                    need(mm, f"{path}: bad factor {fac}")
+                    v = mm.group(1)
+                    mono[v] = mono.get(v, 0) + int(mm.group(3) or 1)
+            terms.append((co, mono))
+            pos = m.end()
+        out[name.strip()] = terms
+    return out
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------- truncated Laurent series with precision
+class Ser:
+    """sum_{j} c[j] p^(v+j) + O(p^pr).  v is a lower bound of the valuation (leading zeros stripped);
+    coefficients beyond v+len(c) and below pr are zero; pr = INF means exact."""
+    __slots__ = ("v", "c", "pr")
+    ctx = None          # the coefficient ring (fmpq_mpoly_ctx)
+    cder = None         # derivation of the coefficient ring (None: zero), for D-regular congruences
+    Dp = None           # the series D(p)
+    cap = 40            # relative precision for inverses of exact non-monomials
+
+    def __init__(self, v, c, pr):
+        zero = Ser.ctx.constant(0)
+        c = list(c)
+        if pr < INF:
+            c = c[: max(0, pr - v)]
+        k = 0
+        while k < len(c) and c[k] == zero:
+            k += 1
+        v += k
+        c = c[k:]
+        while c and c[-1] == zero:
+            c.pop()
+        if not c:
+            v = pr if pr < INF else 0
+        self.v, self.c, self.pr = v, c, pr
+
+    @staticmethod
+    def scalar(x):
+        return Ser(0, [x], INF)
+
+    def __add__(self, o):
+        if not isinstance(o, Ser):
+            o = Ser.scalar(o)
+        if not self.c:
+            return Ser(o.v, o.c, min(o.pr, self.pr))
+        if not o.c:
+            return Ser(self.v, self.c, min(o.pr, self.pr))
+        v = min(self.v, o.v)
+        pr = min(self.pr, o.pr)
+        top = max(self.v + len(self.c), o.v + len(o.c))
+        if pr < INF:
+            top = min(top, pr)
+        c = [Ser.ctx.constant(0)] * max(0, top - v)
+        for s in (self, o):
+            for j, x in enumerate(s.c):
+                k = s.v + j - v
+                if k < len(c):
+                    c[k] = c[k] + x
+        return Ser(v, c, pr)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Ser(self.v, [-x for x in self.c], self.pr)
+
+    def __sub__(self, o):
+        return self + (-o if isinstance(o, Ser) else -o)
+
+    def __rsub__(self, o):
+        return (-self) + o
+
+    def __mul__(self, o):
+        if not isinstance(o, Ser):
+            return Ser(self.v, [x * o for x in self.c], self.pr)
+        v = self.v + o.v
+        pr = min(self.pr + o.v if self.pr < INF else INF, o.pr + self.v if o.pr < INF else INF)
+        if not self.c or not o.c:
+            return Ser(v, [], pr)
+        n = len(self.c) + len(o.c) - 1
+        if pr < INF:
+            n = min(n, pr - v)
+        c = [Ser.ctx.constant(0)] * max(0, n)
+        for i, x in enumerate(self.c):
+            if i >= n:
+                break
+            for j in range(min(len(o.c), n - i)):
+                c[i + j] = c[i + j] + x * o.c[j]
+        return Ser(v, c, pr)
+
+    __rmul__ = __mul__
+
+    def inv(self):
+        need(self.c, "inverse of a series with no known nonzero coefficient")
+        a0 = self.c[0]
+        need(a0.is_constant() and a0 != 0, f"inverse: leading coefficient {a0} is not a nonzero number")
+        a0i = fmpq(1) / a0.leading_coefficient()
+        if self.pr >= INF and len(self.c) == 1:
+            return Ser(-self.v, [Ser.ctx.constant(a0i)], INF)
+        rel = (self.pr - self.v) if self.pr < INF else Ser.cap
+        out = [Ser.ctx.constant(a0i)]
+        for k in range(1, rel):
+            s = Ser.ctx.constant(0)
+            for j in range(1, min(k, len(self.c) - 1) + 1):
+                s = s + self.c[j] * out[k - j]
+            out.append(-s * a0i)
+        return Ser(-self.v, out, -self.v + rel)
+
+    def __truediv__(self, o):
+        if not isinstance(o, Ser):
+            return self * (fmpq(1) / o)
+        return self * o.inv()
+
+    def dp(self):  # d/dp
+        return Ser(self.v - 1, [x * (self.v + j) for j, x in enumerate(self.c)],
+                   self.pr - 1 if self.pr < INF else INF)
+
+    def D(self):
+        out = self.dp() * Ser.Dp
+        if Ser.cder is not None:
+            out = out + Ser(self.v, [Ser.cder(x) for x in self.c], self.pr)
+        return out
+
+    def coeff(self, e):
+        need(e < self.pr, f"coefficient p^{e} requested beyond the precision {self.pr}")
+        k = e - self.v
+        return self.c[k] if 0 <= k < len(self.c) else Ser.ctx.constant(0)
+
+    def __pow__(self, n):
+        need(isinstance(n, int), "non-integer power")
+        if n < 0:
+            return self.inv() ** (-n)
+        r = Ser.scalar(Ser.ctx.constant(1))
+        b = self
+        while n:
+            if n & 1:
+                r = r * b
+            n >>= 1
+            if n:
+                b = b * b
+        return r
+
+
+# ---------------------------------------------------------------- certificate expressions
+_TOK = re.compile(r"\s*(?:(\d+)|([A-Za-z_][A-Za-z0-9_]*)|(\*\*|[-+*/^(),\[\]]))")
+
+
+def tokenize(s):
+    toks, pos = [], 0
+    s = s.strip()
+    while pos < len(s):
+        m = _TOK.match(s, pos)
+        need(m and m.end() > pos, f"cannot tokenize {s[pos:pos+30]!r}")
+        if m.group(1):
+            toks.append(("num", int(m.group(1))))
+        elif m.group(2):
+            toks.append(("id", m.group(2)))
+        else:
+            toks.append(("op", "^" if m.group(3) == "**" else m.group(3)))
+        pos = m.end()
+        while pos < len(s) and s[pos].isspace():
+            pos += 1
+    return toks
+
+
+class Expr:
+    """Recursive-descent evaluation: + - * / ^ (integer exponents), parentheses, D(...), numbers, names.
+    env(name) returns a value; values support + - * and, if divisible, /; numbers are fmpq."""
+
+    def __init__(self, text, env, D=None):
+        self.t = tokenize(text)
+        self.i = 0
+        self.env, self.Dfun, self.text = env, D, text
+
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else (None, None)
+
+    def take(self, kind=None, val=None):
+        tok = self.peek()
+        need(tok[0] is not None and (kind is None or tok[0] == kind) and (val is None or tok[1] == val),
+             f"syntax error in {self.text!r} at token {self.i}")
+        self.i += 1
+        return tok
+
+    def run(self):
+        x = self.sum()
+        need(self.i == len(self.t), f"trailing tokens in {self.text!r}")
+        return x
+
+    def sum(self):
+        if self.peek() == ("op", "-"):
+            self.take()
+            x = -self.prod()
+        else:
+            if self.peek() == ("op", "+"):
+                self.take()
+            x = self.prod()
+        while self.peek() in (("op", "+"), ("op", "-")):
+            op = self.take()[1]
+            y = self.prod()
+            x = x + y if op == "+" else x - y
+        return x
+
+    def prod(self):
+        x = self.power()
+        while self.peek() in (("op", "*"), ("op", "/")):
+            op = self.take()[1]
+            y = self.power()
+            if op == "*":
+                x = x * y
+            else:
+                x = divide(x, y)
+        return x
+
+    def power(self):
+        x = self.atom()
+        if self.peek() == ("op", "^"):
+            self.take()
+            neg = False
+            if self.peek() == ("op", "-"):
+                self.take()
+                neg = True
+            n = self.take("num")[1]
+            x = x ** (-n if neg else n)
+        return x
+
+    def atom(self):
+        tok = self.take()
+        if tok[0] == "num":
+            return fmpq(tok[1])
+        if tok == ("op", "("):
+            x = self.sum()
+            self.take("op", ")")
+            return x
+        if tok == ("op", "-"):
+            return -self.power()
+        if tok[0] == "id":
+            if tok[1] == "D" and self.peek() == ("op", "("):
+                need(self.Dfun is not None, "D(...) not available here")
+                self.take()
+                x = self.sum()
+                self.take("op", ")")
+                return self.Dfun(x)
+            return self.env(tok[1])
+        raise CheckError(f"syntax error in {self.text!r}")
+
+
+def divide(x, y):
+    if isinstance(y, fmpq):
+        return x * (fmpq(1) / y)
+    if isinstance(y, Ser):
+        if not isinstance(x, Ser):
+            x = Ser.scalar(x if not isinstance(x, fmpq) else Ser.ctx.constant(x))
+        return x / y
+    # polynomial division: only by a nonzero constant
+    need(y.is_constant() and y != 0, f"division by the non-constant {y}")
+    return x * (fmpq(1) / y.leading_coefficient())
+
+
+# ---------------------------------------------------------------- the checker
+class Checker:
+    def __init__(self, cert_path):
+        self.path = Path(cert_path).resolve()
+        self.base = self.path.parent
+        self.cert = json.loads(self.path.read_text())
+        self.stats = {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0,
+                      "expectations": 0, "splits": 0}
+        self.log = []
+
+    def say(self, *a):
+        msg = " ".join(str(x) for x in a)
+        self.log.append(msg)
+        print("  " + msg, flush=True)
+
+    # -- input
+    def load_inputs(self):
+        cert = self.cert
+        need(cert.get("format") == "M152/1", "unknown format")
+        root = (self.base / cert["input"]["dir"]).resolve()
+        self.files = {}
+        for fname, digest in cert["input"]["sha256"].items():
+            p = root / fname
+            got = sha256(p)
+            need(got == digest, f"sha256 of {fname}: {got} != {digest}")
+            self.files[fname] = parse_poly_file(p)
+        self.say("inputs: " + ", ".join(f"{k} sha256 {v[:8]}.. OK" for k, v in cert["input"]["sha256"].items()))
+        self.canon = {}
+        for fname in self.files:
+            for name, terms in self.files[fname].items():
+                need(name not in self.canon, f"duplicate canonical name {name}")
+                self.canon[name] = terms
+        if MUTATE_ROW:
+            name, _, term = MUTATE_ROW.partition(":")
+            need(name in self.canon, f"mutation target {name} unknown")
+            extra = parse_poly_file_text(f"poly X = {term};")["X"]
+            self.canon[name] = self.canon[name] + extra
+            self.say(f"NEGATIVE CONTROL: the term {term} added to {name}")
+
+    # -- ring
+    def make_ring(self):
+        ring = self.cert["ring"]
+        self.vars = list(ring["vars"])
+        need(len(set(self.vars)) == len(self.vars), "repeated ring variable")
+        self.ctx = fmpq_mpoly_ctx.get(tuple(self.vars), "degrevlex")
+        Ser.ctx = self.ctx
+        self.gen = dict(zip(self.vars, self.ctx.gens()))
+
+    def poly(self, text, extra=None):
+        def env(n):
+            if extra and n in extra:
+                return extra[n]
+            need(n in self.gen, f"unknown name {n} in {text!r}")
+            return self.gen[n]
+        x = Expr(text, env).run()
+        if isinstance(x, fmpq):
+            x = self.ctx.constant(x)
+        return x
+
+    # -- evaluation of a canonical polynomial at an environment of values (series or polynomials)
+    def evaluate(self, name, value_of, one):
+        terms = self.canon[name]
+        groups = {}
+        for co, mono in terms:
+            key = tuple(sorted((v, e) for v, e in mono.items() if v not in self.const_names))
+            sc = self.ctx.constant(fmpq(co.numerator, co.denominator))
+            for v, e in mono.items():
+                if v in self.const_names:
+                    sc = sc * self.const_value(v) ** e
+            groups[key] = groups.get(key, self.ctx.constant(0)) + sc
+        cache = {(): one}
+
+        def prod(key):
+            if key in cache:
+                return cache[key]
+            head, (v, e) = key[:-1], key[-1]
+            r = prod(head) * self.power(v, e, value_of)
+            cache[key] = r
+            return r
+
+        total = None
+        for key in sorted(groups):
+            sc = groups[key]
+            if sc == 0:
+                continue
+            term = prod(key) * sc
+            total = term if total is None else total + term
+        return total if total is not None else one * self.ctx.constant(0)
+
+    def power(self, v, e, value_of):
+        k = (v, e)
+        if k not in self._pow:
+            self._pow[k] = value_of(v) if e == 1 else self.power(v, e - 1, value_of) * value_of(v)
+        return self._pow[k]
+
+    def const_value(self, name):
+        if name in self.fixed_consts:
+            return self.fixed_consts[name]
+        need(name in self.gen, f"constant {name} is neither fixed nor a ring variable")
+        return self.gen[name]
+
+    # -- charts
+    def setup_constants(self, chart):
+        self.const_names = set(self.cert["ring"]["constants"])
+        self.fixed_consts = {}
+        for k, val in chart.get("fix_constants", {}).items():
+            need(k in self.const_names, f"fix of a non-constant {k}")
+            self.fixed_consts[k] = self.poly(val)
+
+    def chart_laurent(self, chart):
+        """Curve places (lemma clause C) and D-regular congruences (clause R): series in the uniformizer."""
+        self.setup_constants(chart)
+        p = chart["uniformizer"]
+        Ser.cap = int(chart.get("inverse_precision", 40))
+        env = {}
+        for name, spec in chart["series"].items():
+            co = [self.poly(x) for x in spec["coeffs"]]
+            pr = spec["val"] + len(co) if spec.get("tail", "unknown") == "unknown" else INF
+            env[name] = Ser(spec["val"], co, pr)
+        env[p] = Ser(1, [self.ctx.constant(1)], INF)
+
+        if "coefficient_derivation" in chart:
+            cd = chart["coefficient_derivation"]
+            images = {k: self.poly(v) for k, v in cd.items()}
+
+            def cder(x):
+                out = self.ctx.constant(0)
+                for k, img in images.items():
+                    out = out + x.derivative(k) * img
+                return out
+            Ser.cder = cder
+        else:
+            Ser.cder = None
+
+        def look(n):
+            if n in env:
+                return env[n]
+            if n in self.canon:
+                need(n in self.allowed_canon, f"{n} not allowed in a chart definition")
+                return self.eval_canon(n)
+            if n in self.const_names:
+                return Ser.scalar(self.const_value(n))
+            need(n in self.gen, f"unknown name {n}")
+            return Ser.scalar(self.gen[n])
+
+        def D(x):
+            if not isinstance(x, Ser):
+                return Ser(0, [], INF)
+            return x.D()
+
+        self._pow = {}
+        self.env = env
+        self.allowed_canon = set()
+        Ser.Dp = Expr(chart["D_uniformizer"], look, D).run()
+        need(isinstance(Ser.Dp, Ser), "D(p) must be a series")
+        self.say(f"chart: uniformizer {p}, D({p}) = series of valuation {Ser.Dp.v}, precision {Ser.Dp.pr}")
+        self.allowed_canon = set(chart.get("canonical_in_definitions", []))
+        for name, text in chart["define"]:
+            need(name not in env, f"redefinition of {name}")
+            val = Expr(text, look, D).run()
+            if not isinstance(val, Ser):
+                val = Ser.scalar(val if not isinstance(val, fmpq) else self.ctx.constant(val))
+            env[name] = val
+        self.look, self.Dfun = look, D
+
+    def eval_canon(self, name):
+        one = Ser.scalar(self.ctx.constant(1))
+
+        def value_of(v):
+            need(v in self.env, f"chart gives no value to {v} (needed by {name})")
+            return self.env[v]
+        return self.evaluate(name, value_of, one)
+
+    def chart_static(self, chart):
+        """Static clause S: polynomial substitution, weights, leading forms."""
+        self.setup_constants(chart)
+        self.subs = {k: self.poly(v) for k, v in chart["substitution"].items()}
+        self.inverse_pairs = [tuple(x) for x in chart.get("inverse_pairs", [])]
+        self._pow = {}
+
+    def laurent_normalize(self, f):
+        """Cancel x*xi for declared inverse pairs (x, xi): the Laurent normal form."""
+        if not self.inverse_pairs:
+            return f
+        idx = [(self.vars.index(a), self.vars.index(b)) for a, b in self.inverse_pairs]
+        out = {}
+        for ex, co in f.to_dict().items():
+            ex = list(ex)
+            for i, j in idx:
+                m = min(ex[i], ex[j])
+                ex[i] -= m
+                ex[j] -= m
+            ex = tuple(ex)
+            out[ex] = out.get(ex, 0) + co
+        return self.ctx.from_dict({k: v for k, v in out.items() if v != 0})
+
+    # -- residual equations
+    def residuals(self):
+        eqs = {}
+        mode = self.cert["chart"]["kind"]
+        for item in self.cert["residuals"]:
+            name, text = item["name"], item["expr"]
+            if mode == "static":
+                one = self.ctx.constant(1)
+
+                def value_of(v):
+                    need(v in self.subs, f"no substitution for {v}")
+                    return self.subs[v]
+                val = self.laurent_normalize(self.evaluate_text(text, value_of, one))
+                if "weights" in item:
+                    w = {k: fmpq(Fraction(x).numerator, Fraction(x).denominator) for k, x in item["weights"].items()}
+                    top, form = self.top_form(val, w)
+                    need(top == fmpq(Fraction(item["top_weight"]).numerator, Fraction(item["top_weight"]).denominator),
+                         f"{name}: top weight {top} != {item['top_weight']}")
+                    eqs[name] = form
+                    self.say(f"{name}: {len(val)} terms, weighted leading form of weight {top}: {len(form)} terms")
+                else:
+                    eqs[name] = val
+            else:
+                t0 = time.time()
+                s = Expr(text, self.look_res, self.Dfun).run()
+                need(isinstance(s, Ser), f"{name} is not a series")
+                lo, hi = item["orders"]
+                need(hi < s.pr, f"{name}: order {hi} requested, precision only {s.pr} (exclusive)")
+                need(lo <= s.v or all(s.coeff(e) == 0 for e in range(lo, s.v)), "internal")
+                for e in range(min(s.v, lo), lo):
+                    need(s.coeff(e) == 0, f"{name}: nonzero coefficient at p^{e} below the declared range")
+                for e in range(lo, hi + 1):
+                    eqs[f"{name}[{e}]"] = s.coeff(e)
+                self.say(f"{name}: valuation >= {s.v}, precision {s.pr}; coefficients p^{lo}..p^{hi} "
+                         f"({time.time()-t0:.1f} s)")
+        return eqs
+
+    def look_res(self, n):
+        if n in self.canon:
+            return self.eval_canon(n)
+        return self.look(n)
+
+    def evaluate_text(self, text, value_of, one):
+        """A residual expression of the static clause: canonical names combined with + - * and polynomials."""
+        def env(n):
+            if n in self.canon:
+                return self.evaluate(n, value_of, one)
+            if n in self.const_names:
+                return self.const_value(n)
+            need(n in self.gen, f"unknown name {n}")
+            return self.gen[n]
+        x = Expr(text, env).run()
+        return x if not isinstance(x, fmpq) else self.ctx.constant(x)
+
+    def top_form(self, f, w):
+        best, terms = None, []
+        for ex, co in f.to_dict().items():
+            wt = sum((w.get(v, fmpq(0)) * e for v, e in zip(self.vars, ex)), fmpq(0))
+            if best is None or wt > best:
+                best, terms = wt, [(ex, co)]
+            elif wt == best:
+                terms.append((ex, co))
+        return best, self.ctx.from_dict(dict(terms))
+
+    # -- the steps
+    def run_steps(self, steps, eqs, nonzero, label):
+        eqs = dict(eqs)
+        nonzero = dict(nonzero)
+        for st in steps:
+            op = st["op"]
+            if op == "expect":
+                got = eqs[st["eq"]]
+                want = self.poly(st["value"])
+                need(got == want, f"[{label}] expect {st['eq']}: got {got}")
+                self.stats["expectations"] += 1
+            elif op == "expect_zero":
+                for n in st["eqs"]:
+                    need(eqs[n] == 0, f"[{label}] {n} is not zero: {eqs[n]}")
+                    self.stats["expectations"] += 1
+            elif op == "drop_zero":
+                for n in [n for n, f in eqs.items() if f == 0]:
+                    del eqs[n]
+            elif op == "keep":
+                keep = set(st["eqs"])
+                need(keep <= set(eqs), f"[{label}] keep: unknown equations {keep - set(eqs)}")
+                eqs = {n: f for n, f in eqs.items() if n in keep}
+            elif op == "pivot":
+                f = eqs.pop(st["eq"])
+                x = st["var"]
+                g = self.gen[x]
+                need(f.degrees()[self.vars.index(x)] == 1, f"[{label}] pivot {st['eq']} not linear in {x}")
+                rest = f.subs({x: 0})
+                slope = f - rest
+                q, r = divmod(slope, g)
+                need(r == 0 and q.is_constant() and q != 0,
+                     f"[{label}] pivot {st['eq']}: coefficient of {x} is not a nonzero number: {q}")
+                val = -rest * (fmpq(1) / q.leading_coefficient())
+                if "value" in st:
+                    need(val == self.poly(st["value"]), f"[{label}] pivot {x}: value differs")
+                eqs = {n: self.substitute(h, x, val) for n, h in eqs.items()}
+                nonzero = {n: (self.substitute(h, x, val), iv) for n, (h, iv) in nonzero.items()}
+                self.stats["pivots"] += 1
+            elif op == "lincomb":
+                acc = self.ctx.constant(0)
+                for n, co in st["terms"]:
+                    acc = acc + eqs[n] * self.poly(co)
+                eqs[st["name"]] = acc
+                if "expect" in st:
+                    need(acc == self.poly(st["expect"]), f"[{label}] lincomb {st['name']}: got {acc}")
+                    self.stats["expectations"] += 1
+            elif op == "divide":
+                f = eqs[st["eq"]]
+                m = self.poly(st["by"])
+                for v, e in zip(self.vars, m.degrees()):
+                    if e:
+                        need(v in nonzero, f"[{label}] divide by {v}, which is not declared nonzero")
+                need(len(m) == 1, f"[{label}] divide: {st['by']} is not a monomial")
+                q, r = divmod(f, m)
+                need(r == 0, f"[{label}] divide {st['eq']} by {st['by']}: not exact")
+                eqs[st["eq"]] = q
+            elif op == "split":
+                self.stats["splits"] += 1
+                self.split(st, eqs, nonzero, label)
+                return
+            elif op in ("unit", "identity"):
+                self.unit(st, eqs, nonzero, label)
+                return
+            elif op == "resultant":
+                a, b = eqs[st["a"]], eqs[st["b"]]
+                r = a.resultant(b, st["var"])
+                self.stats["recomputations"] += 1
+                if "degree" in st:
+                    d = r.degrees()[self.vars.index(st["in"])]
+                    need(d == st["degree"], f"[{label}] resultant degree {d} != {st['degree']}")
+                eqs[st["name"]] = r
+            elif op == "gcd":
+                # gcd of polynomials in ONE variable lies in the ideal (Bezout in a PID)
+                g = None
+                for n in st["eqs"]:
+                    f = eqs[n]
+                    nz = [i for i, e in enumerate(f.degrees()) if e]
+                    need(len(nz) <= 1, f"[{label}] gcd: {n} is not univariate")
+                    g = f if g is None else g.gcd(f)
+                self.stats["recomputations"] += 1
+                eqs[st["name"]] = g
+            elif op == "reduce":
+                # replace each listed f by r with f - r divisible by the generator h (so (f,h) = (r,h))
+                h = eqs[st["mod"]]
+                for n, rtxt in st["remainders"].items():
+                    r = self.poly(rtxt)
+                    q, rem = divmod(eqs[n] - r, h)
+                    need(rem == 0, f"[{label}] reduce {n} mod {st['mod']}: not divisible")
+                    eqs[n] = r
+            else:
+                raise CheckError(f"[{label}] unknown op {op}")
+        raise CheckError(f"[{label}] branch ends without a closing step (unit or split)")
+
+    def substitute(self, h, x, val):
+        i = self.vars.index(x)
+        if h.degrees()[i] == 0:
+            return h
+        args = [val if j == i else g for j, g in enumerate(self.ctx.gens())]
+        return h.compose(*args)
+
+    def split(self, st, eqs, nonzero, label):
+        kind = st["kind"]
+        if kind == "zero_nonzero":
+            f = self.poly(st["poly"])
+            iv = st["inverse"]
+            need(iv in self.gen and all(self.substitute(h, iv, self.ctx.constant(0)) == h for h in eqs.values()),
+                 f"[{label}] split: inverse variable {iv} must be fresh")
+            e0 = dict(eqs)
+            e0[f"[{st['poly']}=0]"] = f
+            self.run_steps(st["zero"], e0, nonzero, f"{label}/{st['poly']}=0")
+            n1 = dict(nonzero)
+            n1[st["poly"]] = (f, iv)
+            self.run_steps(st["nonzero"], eqs, n1, f"{label}/{st['poly']}!=0")
+        elif kind in ("dilation", "normalize"):
+            x = st["var"]
+            w = {k: fmpq(Fraction(v).numerator, Fraction(v).denominator) for k, v in st["weights"].items()}
+            need(w.get(x, 0) != 0, f"[{label}] dilation variable {x} has weight 0")
+            for n, h in list(eqs.items()) + [(k, v[0]) for k, v in nonzero.items()]:
+                self.homogeneous(h, w, f"[{label}] {n}")
+            if kind == "dilation":
+                e0 = {n: self.substitute(h, x, self.ctx.constant(0)) for n, h in eqs.items()}
+                z0 = {k: (self.substitute(h, x, self.ctx.constant(0)), iv) for k, (h, iv) in nonzero.items()}
+                self.run_steps(st["zero"], e0, z0, f"{label}/{x}=0")
+            else:
+                need(x in nonzero and nonzero[x][0] == self.gen[x], f"[{label}] normalize: {x} not declared nonzero")
+            e1 = {n: self.substitute(h, x, self.ctx.constant(1)) for n, h in eqs.items()}
+            z1 = {k: (self.substitute(h, x, self.ctx.constant(1)), iv) for k, (h, iv) in nonzero.items()}
+            z1 = {k: v for k, v in z1.items() if not v[0].is_constant()}
+            for k, (h, iv) in nonzero.items():
+                if self.substitute(h, x, self.ctx.constant(1)).is_constant():
+                    need(self.substitute(h, x, self.ctx.constant(1)) != 0, f"[{label}] {k} becomes 0")
+            self.run_steps(st["one"], e1, z1, f"{label}/{x}=1")
+        elif kind == "factors":
+            f = eqs[st["eq"]]
+            facs = [(self.poly(h), m) for h, m in st["factors"]]
+            prod = self.ctx.constant(1)
+            for h, m in facs:
+                prod = prod * h ** m
+            need(not prod.is_constant(), "")
+            q, r = divmod(f, prod)
+            need(r == 0 and q.is_constant() and q != 0, f"[{label}] {st['eq']} is not a multiple of the product")
+            need(len(st["branches"]) == len(facs), f"[{label}] one branch per factor")
+            for (h, m), (htxt, _), br in zip(facs, st["factors"], st["branches"]):
+                e0 = dict(eqs)
+                e0[f"[{htxt}=0]"] = h
+                self.run_steps(br, e0, nonzero, f"{label}/{htxt}=0")
+        else:
+            raise CheckError(f"[{label}] unknown split kind {kind}")
+
+    def homogeneous(self, h, w, where):
+        wts = set()
+        for ex, co in h.to_dict().items():
+            wts.add(sum((w.get(v, fmpq(0)) * e for v, e in zip(self.vars, ex)), fmpq(0)))
+        need(len(wts) <= 1, f"{where} is not weighted homogeneous: weights {sorted(wts)[:5]}")
+
+    def unit(self, st, eqs, nonzero, label):
+        cof = st["cofactors"]
+        if isinstance(cof, str):
+            cpath = self.base / cof
+            data = json.loads(cpath.read_text())
+            need("sha256" not in st or sha256(cpath) == st["sha256"], f"[{label}] cofactor file sha256")
+            cof = data[st.get("key", label)]
+        gens = dict(eqs)
+        for k, (h, iv) in nonzero.items():
+            gens[f"nonzero:{k}"] = h * self.gen[iv] - 1
+        acc = self.ctx.constant(0)
+        nterms = 0
+        for n, txt in cof.items():
+            need(n in gens, f"[{label}] cofactor for an unknown generator {n}")
+            c = self.poly(txt)
+            nterms += len(c)
+            acc = acc + c * gens[n]
+        target = self.poly(st["target"]) if st["op"] == "identity" else self.ctx.constant(1)
+        if self.cert["chart"]["kind"] == "static":
+            acc = self.laurent_normalize(acc)
+            target = self.laurent_normalize(target)
+        need(acc == target, f"[{label}] sum of cofactors * generators != target ({len(acc - target)} terms differ)")
+        self.stats["identities"] += 1
+        self.stats["identity_terms"] += nterms
+        self.stats["branches"] += 1
+        what = "1" if st["op"] == "unit" else st["target"]
+        self.say(f"[{label}] {what} = sum(cofactor * generator) over {len(cof)} generators: OK ({nterms} cofactor terms)")
+        if "conclusion" in st:
+            self.say(f"[{label}] conclusion (hand): {st['conclusion']}")
+
+    def run(self):
+        t0 = time.time()
+        print(f"CERTIFICATE {self.path.name}: {self.cert['id']}  node {self.cert['node']}", flush=True)
+        self.load_inputs()
+        self.make_ring()
+        chart = self.cert["chart"]
+        if chart["kind"] == "static":
+            self.chart_static(chart)
+        elif chart["kind"] in ("laurent", "congruence"):
+            self.chart_laurent(chart)
+        else:
+            raise CheckError("unknown chart kind")
+        for chk in chart.get("field_check", []):
+            s = Expr(chk, self.look_res, self.Dfun).run()
+            need(isinstance(s, Ser), "field check is not a series")
+            need(not s.c, f"field equation {chk} has a nonzero coefficient below precision {s.pr}: v={s.v}")
+            self.say(f"field identity {chk}: zero through p^{s.pr - 1}")
+        eqs = self.residuals()
+        nonzero = {}
+        for name, iv in self.cert.get("nonzero", {}).items():
+            nonzero[name] = (self.poly(name), iv)
+        self.run_steps(self.cert["steps"], eqs, nonzero, "root")
+        self.stats["seconds"] = round(time.time() - t0, 1)
+        print(f"PASS {self.cert['id']}: {json.dumps(self.stats)}", flush=True)
+        return self.stats
+
+
+def main(argv):
+    global MUTATE_ROW
+    args = list(argv)
+    if args and args[0] == "--mutate-row":
+        MUTATE_ROW = args[1]
+        args = args[2:]
+    ok = True
+    for a in args:
+        try:
+            Checker(a).run()
+        except (CheckError, KeyError, ValueError, AssertionError) as e:
+            print(f"FAIL {a}: {type(e).__name__}: {e}", flush=True)
+            ok = False
+    print("ALL PASS" if ok else "SOME FAILED", flush=True)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
