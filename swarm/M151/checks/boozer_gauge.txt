@@ -4,3 +4,6 @@ m = 1  flux check (should be 0 through r^3): 0
 m = 3  flux check (should be 0 through r^3): 0
    d|B| at order r^2 = -etabar*rp**2*cos(3*beta - 2*chip)
    equals the level-3 mode -etabar*rp**2*cos(3*beta - 2*chip) : True
+quadratic relabeling: flux check (0 to first order in a): 0
+   d|B| at order r = -etabar*rp*cos(2*beta - chip) ; equals -a-free mode -etabar r cos(chi - 2 beta): True
+   solves level 2 with hF = -lam^2: True True

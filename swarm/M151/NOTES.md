@@ -1,13 +1,17 @@
-STATUS 00:09 | now: writing result.md | since last: group 4 coefficient check C3 = (3/2) kappa^2 Q2(M23 Thm 2) exact (checks/c3_vs_q2.py); group 5 verdicts; ADH Lemma 4.4.2 = D-regular is small derivation; OPV, Llibre-Tian read | next: result.md, final sync
+STATUS 00:19 | now: result.md written (first full version), proofreading | since last: C3 = (3/2) kappa^2 Q2(M23) exact; level 2 = QS1 up to an r^2 flux relabeling (boozer_gauge.py extended); group 5 verdicts; ADH/OPV/LT21/BDM21/BDKM26 read | next: proofread, final sync, handback
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
 
 ## Done
+- Groups 0-5 searched and written up in result.md (00:15). Group 4 settled at two levels (definition, coefficients).
 
 ## Dead ends
+- Marker MSRI 39 download was the model-theory introduction, not differential fields. NY's p.570 remark is NOT the
+  stopping rule (it contrasts first equality vs complete stabilization); the stopping rule is elementary.
 
 ## Next
+- Optional: term-by-term comparison with LS19's printed second-order ODEs (1-2 h), not needed after Results A, C.
 
 ## Group 0 (done 00:05)
 - NONE: no published statement implies (N). Closest: Plunk-Helander 2018 (arXiv:1801.02990, JPP 84 905840205):
@@ -83,3 +87,10 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
   implies d(O) in O; definition of small derivation and differential residue field. => our "D-regular" = small.
 - OPV (arXiv:1610.04022, Ovchinnikov-Pogudin-Vo) Thms 1-3: elimination bounds for DAEs, RELATED to group 1.
 - Llibre-Tian 2021 survey (JMAA 504, 125576) Thm 22: Darboux polynomials vs Z-/N-independent exponents; silent.
+
+## Level 2 refinement (00:16)
+- (H-h)_1 is L^2 B1 = hF B1; W0 automatically constant. Two rotating modes; in the helicity frame where one is
+  stationary, the other is r cos(chi - 2 beta) = the order-r^2 flux relabeling psi -> psi + a r^2 cos(2chi-2beta)
+  (boozer_gauge.py, added). Level 2 <=> QS1 in some label; closed axis: unique iff 2 iota0 not in Z.
+  Overall closed-axis condition through level 3: iota0 not in (1/2)Z or (1/3)Z (formal first integral unique).
+- GB pdf page headers: third-order count and Sec IV A on p.2826; circular-axis count p.2825.
