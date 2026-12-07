@@ -109,3 +109,5 @@ aspects of the project.
 - `WORKING_MEM.md` holds only the current state and is rewritten at every change. Keep it clean, only record lanes
   there that are running or still need attention for some reason. Your memory outside the repository points to
   `INDEX.md` and `WORKING_MEM.md`.
+
+NEVER REWRITE GIT HISTORY WITHOUT THE USER'S GO.
