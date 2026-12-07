@@ -1,0 +1,339 @@
+{
+ "format": "M155/1",
+ "id": "c398917b/alt1/R2/first-exponent",
+ "node": "c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin",
+ "stratum": "a type-(i) place of a D-invariant curve with spin R = 2 (bounded spin), h_F != 0, dl != 0; the first exponent of x, l, w outside the integers (if any)",
+ "case_split": "[58f63063] (X73's pole table; input, not regenerated) gives at a type-(i) pole of a D-invariant curve: nu(t) > 0, x and l = 2(a-c-d)+dl t bounded with limits X and R X, w = c - d bounded (bounded spin); h_F != 0 gives X^2 = h_F != 0 (Da at t^0), and the dilation of (R2) normalizes X = 1 (hand). The spin values R = 1, 2 are from the table (input). Puiseux series in t (x, l, w in C[[t^(1/N)]]); D = -l t d/dt. This certificate: no first non-integral exponent rho > 0, so all exponents are integers (clause P).",
+ "lemma_clause": "E, P (first non-integral exponent), C (leading data)",
+ "input": {
+  "dir": "../../M146/attach/rows",
+  "sha256": {
+   "field.txt": "6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a",
+   "rows_jet.txt": "bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8"
+  }
+ },
+ "ring": {
+  "vars": [
+   "w0",
+   "AA",
+   "UU",
+   "WW",
+   "rho",
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG",
+   "idl"
+  ],
+  "constants": [
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ]
+ },
+ "nonzero": {
+  "dl": "idl"
+ },
+ "chart": {
+  "kind": "first_exponent",
+  "jets": "twisted",
+  "uniformizer": "p",
+  "ramification": "p = t; x, l, w Puiseux series in t (any ramification, clause E)",
+  "D_form": "D(t) = -l t (l = -Dt/t), so D = -l p d/dp; l(0) = R (spin), x(0) = 1 (dilation)",
+  "series": {
+   "x": {
+    "val": 0,
+    "coeffs": [
+     "1"
+    ]
+   },
+   "l": {
+    "val": 0,
+    "coeffs": [
+     "2"
+    ]
+   },
+   "w": {
+    "val": 0,
+    "coeffs": [
+     "w0"
+    ]
+   }
+  },
+  "D_uniformizer": "-l*p",
+  "define": [
+   [
+    "t",
+    "p"
+   ],
+   [
+    "c",
+    "(x - l/2 + w)/2"
+   ],
+   [
+    "d",
+    "(x - l/2 - w)/2"
+   ],
+   [
+    "a",
+    "x - dl*t/2"
+   ]
+  ],
+  "field_check": [
+   "D(t) - D_t",
+   "D(c) - D_c",
+   "D(d) - D_d"
+  ],
+  "exponent": "rho",
+  "amplitudes": {
+   "x": "AA",
+   "l": "UU",
+   "w": "WW"
+  }
+ },
+ "residuals": [
+  {
+   "name": "R0_Xi",
+   "basic": "R0_Xi",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R1_W12",
+   "basic": "R1_W12",
+   "clear": [
+    0,
+    0,
+    1
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R2_W21",
+   "basic": "R2_W21",
+   "clear": [
+    0,
+    0,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R3_H04",
+   "basic": "R3_H04",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R4_H13",
+   "basic": "R4_H13",
+   "clear": [
+    0,
+    0,
+    1
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R5_H22",
+   "basic": "R5_H22",
+   "clear": [
+    0,
+    0,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R6_H31",
+   "basic": "R6_H31",
+   "clear": [
+    0,
+    0,
+    3
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R7_H40",
+   "basic": "R7_H40",
+   "clear": [
+    0,
+    0,
+    4
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "C3",
+   "basic": "D(u) - D_u",
+   "clear": [
+    1,
+    1,
+    1
+   ],
+   "scale": "-1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Cv",
+   "basic": "D(v) - D_v",
+   "clear": [
+    1,
+    1,
+    1
+   ],
+   "scale": "-1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "W11",
+   "basic": "D(e) - D_e",
+   "clear": [
+    2,
+    2,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Da",
+   "basic": "D(a) - D_a",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "op": "pivot",
+   "eq": "Da[0]",
+   "var": "hF"
+  },
+  {
+   "op": "pivot",
+   "eq": "C3[0]",
+   "var": "hFF"
+  },
+  {
+   "op": "pivot",
+   "eq": "R0_Xi[0]",
+   "var": "hFFF"
+  },
+  {
+   "op": "pivot",
+   "eq": "R3_H04[0]",
+   "var": "hFFFF"
+  },
+  {
+   "op": "minors",
+   "rows": [
+    "R0_Xi[rho]",
+    "R1_W12[rho]",
+    "R2_W21[rho]",
+    "R3_H04[rho]",
+    "R4_H13[rho]",
+    "R5_H22[rho]",
+    "R6_H31[rho]",
+    "R7_H40[rho]",
+    "C3[rho]",
+    "Cv[rho]",
+    "W11[rho]",
+    "Da[rho]"
+   ],
+   "amplitudes": [
+    "AA",
+    "UU",
+    "WW"
+   ],
+   "prefix": "M"
+  },
+  {
+   "op": "exponent_identity",
+   "target": "2*rho^3-rho^2-rho",
+   "cofactors": {
+    "M:1,2,11": "-1/105",
+    "M:2,9,11": "32/105*rho+32/105"
+   },
+   "conclusion": "no first non-integral exponent: x, l, w are power series in t (clause P)"
+  }
+ ]
+}

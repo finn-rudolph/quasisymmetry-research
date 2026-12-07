@@ -1,0 +1,26 @@
+CERTIFICATE curve_ii_alt2.json: c398917b/alt2/type-ii  node c398917b, h_F != 0 part: X75 alternative 2 (= X73 pole type (ii) of [58f63063])
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 0, precision 8
+  genericity: d(c,d,a)/d(V,x,w) has determinant 1/2*p^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't', 'u']: these must be field checks
+  field identity D(t) - D_t: zero through p^8
+  field identity D(c) - D_c: zero through p^5
+  field identity D(d) - D_d: zero through p^5
+  field identity D(u) - D_u: zero through p^5
+  precision cut: residuals computed with t + O(p^10) (exact data beyond the field checks)
+  Da: valuation >= 0, precision 7; coefficients p^-1..p^6 (0.0 s)
+  Dv: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.0 s)
+  De: valuation >= -1, precision 5; coefficients p^-3..p^4 (0.2 s)
+  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.3 s)
+  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.7 s)
+  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.7 s)
+  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (1.9 s)
+  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (2.0 s)
+  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (2.0 s)
+  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (1.8 s)
+  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (1.8 s)
+  [root/W0=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/W0!=0/160*U^2 - 1262*U + 2491=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/W0!=0/160*U^2 - 1262*U + 2491!=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+PASS c398917b/alt2/type-ii [assuming nonzero: dl, hF; chart inverse pairs: none; fixed constants: none; numeric series coefficients: V[0] = 1]: {"identities": 3, "identity_terms": 3, "pivots": 38, "recomputations": 17, "branches": 3, "expectations": 2, "splits": 3, "seconds": 132.4}
+ALL PASS
