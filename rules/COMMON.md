@@ -2,8 +2,10 @@
 
 ## Principles
 
-- The goal (`PROBLEM_STATEMENT.md`): an exact quasisymmetric MHD equilibrium, or a proof that none exists.
-- You have a task, but keep the goal in mind. Notice where your work and tools matter elsewhere, and
+- Read before you start:
+  - the goal (`PROBLEM_STATEMENT.md`): an exact quasisymmetric MHD equilibrium, or a proof that none exists
+  - the current round's aim (`cat rounds/$(cat rounds/CURRENT)/aim.md`)
+- You have a task, but keep the overall goal in mind. Notice where your work and tools matter elsewhere, and
   question rules and processes that get in the way.
 - If you find something important outside your task, say so.
 - Only the user edits `rules/`. If a rule seems wrong or missing, say so in your final message.

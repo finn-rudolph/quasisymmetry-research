@@ -45,6 +45,7 @@ Point to the mathematics and the rules, never to earlier `REVIEW.md` files "to s
 - **What is new** in the problem (or: nothing).
 - **First test:** what you ran and what it showed.
 - **Likely failure point,** from what is known, and why.
-- **Recommendation:** launch or not, and why; what the brief changed against the problem as given, and why.
+- **Recommendation:** launch or not, and why; how it serves the round's aim; what the brief changed against the
+  problem as given, and why.
 
 Scripts go into `swarm/<ID>/brief/`. Do not commit.

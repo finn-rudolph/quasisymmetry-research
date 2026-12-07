@@ -41,7 +41,7 @@ Write `swarm/<ID>/REVIEW.md`:
   id); for an independent lane, translated through the dictionary. For a new result or new evidence, write the
   proposed text: the statement with its hypotheses and exact scope, the grade, the evidence. The graph merge copies it.
 - **Open questions:** precise questions the lane's work raises; the graph merge may add them to the graph as open facts.
-- **What it answers:** How the results relate to the open questions; the premise check.
+- **What it answers:** How the results relate to the open questions and the round's aim; the premise check.
 - **Tools and techniques:** Only what is new and possibly relevant in the future. Be selective.
 - **Important:** anything that should be done now, above all an accepted fact that the lane's work shows wrong or
   incomplete. Put it in your final message too.

@@ -42,19 +42,18 @@ A lane is one agent on one focused problem.
 1. **Agree with the user** on the problem and the setup:
    - where it runs: **independent** (outside the repository in `~/Code/lanes/`, no history) or **in the repository** 
      (with the graph);
-   - for an independent lane, which known results its brief includes; for every lane, the angle to start from (if
-     any);
-   - model, cores and memory, time limit (at most 5h). Lanes in the repository always have the cluster and are never 
+   - for an independent lane, which known results its brief includes; for every lane, the angle to start from (if any);
+   - model, cores and memory, time limit (at most 5h). Lanes in the repository always have the cluster and are never
      denied knowledge, but their briefs carry only what the problem needs.
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).
 2. **Brief writer** (`rules/BRIEF_INDEPENDENT.md` or `rules/BRIEF_REPO.md`). Its prompt is those few lines, the
    setup and its cores. Read what it writes critically. If it finds the problem solved or badly posed, no lane
    starts. If a first test stops the lane, a short referee checks that test.
-3. **Launch:** No permission of the user needed, except 
+3. **Launch:** No permission of the user needed, except
    - you disagree with the brief writer's verdict; or
-   - the model is Fable and the time limit is over 4h. 
-   Record the cores, add a row to `LANES.md` (problem, setup, model, cores, time limit, start), commit, 
+   - the model is Fable and the time limit is over 4h.
+   Record the cores, add a row to `LANES.md` (problem, setup, model, cores, time limit, start), commit,
    launch (`HOWTO.md`). A lane that edits shared code works in its own git worktree.
 4. **While it runs:**
    - The watcher wakes you when its status line is older than about 90 minutes or contains `URGENT:`; read it
@@ -100,6 +99,7 @@ aspects of the project.
 - Opening: `swarm/ORCH/open_round.sh <n>` creates `rounds/R<n>/` from the template, carries the running and paused
   lanes and the next lanes into its `LANES.md` and the running jobs into its `JOBS.md`, records the merge commit,
   updates `rounds/CURRENT` and resets the watcher's state. Restart the watcher, commit.
+- Aim: before opening a round, ask the user for its aim and write it in their words to `rounds/R<n>/aim.md`.
 
 ## Your files
 
