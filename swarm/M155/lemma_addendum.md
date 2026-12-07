@@ -105,9 +105,15 @@ earlier first-exponent certificate, or $\mathbb Z_{\ge0}$).
 
 | Certificate | Clauses | What the PASS proves |
 |---|---|---|
-| `alt1_R{1,2}_first_exponent.json` | E, T, P ($\Gamma=\mathbb Z_{\ge0}$) | at a type-(i) pole with bounded spin $R$, $x,\ell,w\in\mathbb C[[t]]$; so $t$ is a uniformizer |
+| `alt1_R{1,2}_first_exponent.json` | E, T, P ($\Gamma=\mathbb Z_{\ge0}$, $p=t$) | at a type-(i) pole with bounded spin $R$, $x,\ell,w\in\mathbb C[[t]]$; so $t$ is a uniformizer |
 | `alt1_R{1,2}_finite.json` | E, T, C | with integral exponents, the coefficient equations through $t^3$ generate the unit ideal |
+| `alt1_R4_3_sqrt_first_exponent.json` | E, T, P ($\Gamma=\mathbb Z_{\ge0}$, $q=t^{1/2}$) | square-root spin $R=4/3$: $x,\ell,W_t=qw\in\mathbb C[[q]]$ |
+| `alt1_R2_sqrt_first_exponent.json` | E, T, P (three branches) | square-root spin $R=2$: $W^2\ne1$: exponents in $\mathbb Z_{\ge0}$ (in $q$); $W^2=1$: in $\langle1,3/5\rangle$ |
+| `alt1_R4_3_sqrt_finite.json`, `alt1_R2_sqrt_finite_W2ne1.json` | E, T, C ($q$ a uniformizer) | unit ideal |
+| `alt1_R2_sqrt_finite_W0{p,m}1.json` | E, T, C ($r=t^{1/10}$, exponents in $\langle3,5\rangle$) | unit ideal for $W_0=\pm1$ |
 
-The link "first-exponent certificate $\Rightarrow$ integral chart of the finite certificate" is a hand step (one line,
-in `case_split`): the value group of the function field is $\nu(t)\mathbb Z$ when all coordinates lie in
-$\mathbb C((t))$, so $\nu(t)=1$.
+The link "first-exponent certificate $\Rightarrow$ chart of the finite certificate" is a hand step (one line, in
+`case_split` and `ramification`): if all coordinates lie in $\mathbb C((p))$ with exponents in $\Gamma$, take
+$F'=F(p)$ ($p=t^{1/e}$); the expansions embed $F'$ in $\mathbb C((p))$, so $p$ is a uniformizer of the induced place of
+$F'$ over the place of $F$ (clause E, any index), and clause C applies to the chart in $p$ with the coefficients at
+exponents outside $\Gamma$ set to $0$. For $\Gamma=\mathbb Z_{\ge0}$ and $p=t$ this is "$\nu(t)=1$".

@@ -99,6 +99,7 @@ class Ser:
     __slots__ = ("v", "c", "pr")
     ctx = None          # the coefficient ring (fmpq_mpoly_ctx)
     cder = None         # derivation of the coefficient ring (None: zero), for D-regular congruences
+    cshift = 0          # M155: the coefficient derivation part of D carries p^cshift (first-exponent charts, D(p) = p^(1+k) Phi)
     Dp = None           # the series D(p)
     cap = 40            # relative precision for inverses of exact non-monomials
     norm = None         # Laurent normalization of coefficients (congruence charts with inverse symbols)
@@ -210,7 +211,8 @@ class Ser:
     def D(self):
         out = self.dp() * Ser.Dp
         if Ser.cder is not None:
-            out = out + Ser(self.v, [Ser.cder(x) for x in self.c], self.pr)
+            k = Ser.cshift
+            out = out + Ser(self.v + k, [Ser.cder(x) for x in self.c], self.pr + k if self.pr < INF else INF)
         return out
 
     def coeff(self, e):
@@ -957,6 +959,7 @@ class Checker:
             Ser.cder = cder
         else:
             Ser.cder = None
+        Ser.cshift = 0
 
         def look(n):
             if n in env:
@@ -979,10 +982,14 @@ class Checker:
         self.allowed_canon = set()
         Dp = Expr(chart["D_uniformizer"], look, D).run()
         if fe:
-            # clause P: D(p) = p Phi with Phi a polynomial in the series S_k (= their jets J0) and constants, so
-            # D = Phi theta, D(theta^j S) = Phi theta^(j+1) S: the coefficient derivation J_j -> Phi J_(j+1)
-            need(isinstance(Dp, Ser) and len(Dp.c) == 1 and Dp.v == 1 and Dp.pr > 1,
-                 "first-exponent chart: D(p) must be p times a polynomial in the series")
+            # clause P: D(p) = p^(1+k) Phi with Phi a polynomial in the series S_k (= their jets J0) and constants
+            # and k = chart "D_shift" (default 0), so D = p^k Phi theta, D(theta^j S) = p^k Phi theta^(j+1) S: the
+            # coefficient derivation J_j -> Phi J_(j+1), carried by p^k
+            ksh = chart.get("D_shift", 0)
+            need(isinstance(ksh, int), "first-exponent chart: D_shift must be an integer")
+            need(isinstance(Dp, Ser) and len(Dp.c) == 1 and Dp.v == 1 + ksh and Dp.pr > Dp.v,
+                 f"first-exponent chart: D(p) must be p{'' if ksh == 0 else f'^({1 + ksh})'} times a polynomial in "
+                 f"the series")
             phi = Dp.c[0]
             j0 = {js[0] for js in self.jets_of.values()}
             for v, e in zip(self.vars, phi.degrees()):
@@ -1003,6 +1010,7 @@ class Checker:
                     out = out + x.derivative(v) * phi * self.gen[nxt[v]]
                 return out
             Ser.cder = cder
+            Ser.cshift = ksh
         Ser.Dp = Dp
         need(isinstance(Ser.Dp, Ser), "D(p) must be a series")
         say(f"chart: uniformizer {p}, D({p}) = series of valuation {Ser.Dp.v}, precision {Ser.Dp.pr}")

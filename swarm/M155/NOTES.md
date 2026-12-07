@@ -1,4 +1,4 @@
-STATUS 10:50 | now: transcripts, coverage table, result.md; then row 3 (a5f03b8f cubic) if time | since last: ROW 1 COMPLETE: 10 certificates PASS (bounded spin R=1,2: first exponent + finite; sqrt spin R=4/3: first exponent + finite; R=2: first exponent with splits W^2=1 / 4W^2=1, finite for W^2!=1 and for W^2=1 in r=t^(1/10), W0=+-1); controls_m155 46/46 ok; M152 11 certs + 35 exploits as before | next: result.md, sync
+STATUS 10:47 | now: fork on row 2 (alt3, type (iii); until 12:25); result.md drafted | since last: result.md (coverage table, counts), lemma addendum leaf table, row-1 transcripts (work/check_row1.txt); row 3 assessed: needs quotient symbols + valuation argument, not started | next: integrate row 2, final regression, sync
 
 # M155 notes
 

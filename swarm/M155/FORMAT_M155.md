@@ -12,11 +12,10 @@ unchanged (transcripts `check_m152.txt`, `controls_m152.txt`). This file lists o
 | 2. precision cut | Laurent and first-exponent charts: every exact coordinate with a field check (in practice $t$) is cut to an unknown tail at $K=\max(P-v(D(p))+1,\ \nu(t)+1)$, $P$ the field check's verified precision, and all residuals are computed in the cut chart (a second pass). Every declared coefficient must stay within precision. Reason: an error $\varepsilon p^K$ in $t$ ($K>\nu(t)$) changes $D(t)-D_t$ first at $p^{K-1+v(D(p))}$ with coefficient $(K-\nu(t))\,\varepsilon\,\mathrm{lc}(D(p))\neq0$; the leading coefficient of $t$ is the Hensel normalization of the uniformizer (hand, clause E). | `Checker.run`, "precision cut" |
 | 3. aliases | In every definition on which a coordinate depends (transitively), `D(...)` may be applied only to a coordinate name. So `cc = c; u = D(cc)/cc - sigma` and derivatives of series inside coordinates fail; the scan for given $D(y)$ is then complete. | `Checker.define_rules` |
 
-Observed effect on the existing certificates: all eleven M152 certificates pass the three rules unchanged. The cut never
-binds in them or in the new certificates (each declared coefficient has the same precision with and without the cut:
-the residuals' precision is limited by the same series that limit the field check of $t$). I found no chart of the
-lemma's kinds in which it binds; so limit (a) of M152's `FORMAT.md` does not reach the data of any certificate, and
-the rule now proves that per certificate.
+Observed effect on the existing certificates: all eleven M152 certificates pass the three rules unchanged, and so do
+the ten new ones; the cut rule is enforced in each (second pass), so limit (a) of M152's `FORMAT.md` is now a check
+per certificate instead of a stated limit. (In alt. 2 the cut leaves $t+O(p^{10})$; I did not compare the
+precisions with and without the cut coefficient by coefficient.)
 
 ## 2. Twisted jets (clause T of `lemma_addendum.md`): `chart.jets = "twisted"`
 
