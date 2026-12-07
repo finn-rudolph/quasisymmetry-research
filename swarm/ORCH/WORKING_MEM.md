@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 13:35.
+22:03 on merge c468a64. Written 7 Dec 13:45.
 
 ## Aim of round 17 (the user)
 
@@ -10,12 +10,14 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** nothing. M155 and its referee ended (13:30; `swarm/M155/REVIEW.md`).
+- **Running:** the brief writer of M157 = M155-b (is the pole table [58f63063] complete at small Frenet quadrupoles,
+  m <= 1/2?; the user's go 7 Dec 13:40), cores 0-11, since 13:42; `swarm/.state/M157-brief.agent`. Planned lane:
+  repository, Opus xhigh, cores 0-11, 3 GB, 3 h. Then close R17.
 - **Next (the user, 7 Dec):** let the running lanes finish, close R17, then a big-scope proof-map strategy agent for
   R18 with R18's aim (`rounds/R18/aim.md`). Every new lane needs the user's go first (below).
 - **Ended this round:** S2, M143-M149, M151-M156, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-11 M157, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -65,7 +67,6 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
     (M148's and M149's cited outputs are not in git; their referees).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
     RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- M155-b (completeness of the pole table at small quadrupoles; an input of (N)): recommended before the close.
 - Other lane candidates (`rounds/R17/LANES.md`): M149-b (global mechanism; for R18, the user), M155-a, M155-c, X89-a, M145-a,
   M148-a, M149-a, M151-a; T-a (Singular runner,
   tooling; not for the strategy agent); M153-b parked (no Lean this round).
@@ -74,5 +75,5 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M157 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M158 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.

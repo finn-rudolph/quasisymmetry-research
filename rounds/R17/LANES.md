@@ -63,9 +63,7 @@ absorb the old candidates 3-5:
 - M155-a. **Checker fixes** (continuation of M155, about 30 min; before any further certificate in format M155/1):
   close X1-X4, add the referee's probes to the controls, correct the texts, rerun the 12 certificates.
   [`swarm/M155/REVIEW.md`, Important 1, 3]
-- M155-b. **Completeness of the pole table** [58f63063] **at small Frenet quadrupoles** (m <= 1/2; S = 4 was missed
-  by X73 and M137): an input of (N). [`swarm/M155/REVIEW.md`, Important 2, open question 1]
-- M155-c. **Certificates for the pole table and rows 3-8** in M155's format (after M155-a; M155-b first).
+- M155-c. **Certificates for the pole table and rows 3-8** in M155's format (after M155-a and M157).
   [`swarm/M155/REVIEW.md`, Next steps 2-3]
 - M153-b. **Lean pilots** (parked: no Lean this round, the user, 7 Dec): M153's pilots P1-P3 and a calibration pilot (formalize F1, measure Lean lines per word);
   needs a Lean toolchain installed (the user's call). [`swarm/M153/scoping.tex` Sec. 3.4; `swarm/M153/REVIEW.md`]
@@ -77,7 +75,7 @@ absorb the old candidates 3-5:
   `swarm/M145/REVIEW.md`, Next steps 2]
 ## Lanes
 
-Next free IDs: M152 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M158 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
