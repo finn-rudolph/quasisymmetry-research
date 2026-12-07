@@ -1,0 +1,37 @@
+base: field checks verified through p^(pr-1), pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; 88 declared coefficients (11 s)
+t_error_p9: t = -p^2/4 + p^9 (a wrong ramification; D(t) - D_t is off by (K-2) p^(K-1) V)
+    header REJECTED: field equation D(t) - D_t has a nonzero coefficient below precision 9 (0 s)
+t_error_p10: t = -p^2/4 + p^10 (a wrong ramification; D(t) - D_t is off by (K-2) p^(K-1) V)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+t_error_p11: t = -p^2/4 + p^11 (a wrong ramification; D(t) - D_t is off by (K-2) p^(K-1) V)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+t_error_p12: t = -p^2/4 + p^12 (a wrong ramification; D(t) - D_t is off by (K-2) p^(K-1) V)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+t_error_p14: t = -p^2/4 + p^14 (a wrong ramification; D(t) - D_t is off by (K-2) p^(K-1) V)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+u_error_p7: u = D(c)/c - sigma + p^7 (wrong; D(c) - D_c is off by c p^7)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+u_error_p8: u = D(c)/c - sigma + p^8 (wrong; D(c) - D_c is off by c p^8)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+u_error_p9: u = D(c)/c - sigma + p^9 (wrong; D(c) - D_c is off by c p^9)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+u_error_p10: u = D(c)/c - sigma + p^10 (wrong; D(c) - D_c is off by c p^10)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+c_error_p7: c = (V/p + x + w)/2 + p^7 (wrong; D(t) - D_t is off at p^9)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+c_error_p8: c = (V/p + x + w)/2 + p^8 (wrong; D(t) - D_t is off at p^10)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+alias_correct: cc = c defined after c, u = D(cc)/cc - sigma (the scan for D(y) misses the alias)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 0 [] (11 s)
+alias_wrong_u: as alias_correct, but u = D(cc)/cc - sigma + 1 (wrong)
+    header REJECTED: field equation D(c) - D_c has a nonzero coefficient below precision 6 (0 s)
+a_equals_c: a = c instead of a = x - dl*t/2 (a wrong normal form: a restriction of the place)
+    header REJECTED: field equation D(t) - D_t has a nonzero coefficient below precision 9 (0 s)
+
+w0_zero (separate run): curve_ii_alt2.json with w[0] = 0 (a restriction c0 = d0 of the place; w0 removed from ring.vars) and
+    one trivial identity (target 0) as its only step; check.py prints the restriction with the PASS line:
+    PASS c398917b/alt2/type-ii [assuming nonzero: dl, hF; chart inverse pairs: none; fixed constants: none; numeric series coefficients: V[0] = 1, w[0] = 0]: {"identities": 1, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 6.2}
+
+w_equals_x (separate run, laurent_probes.py ... w_equals_x):
+w_equals_x: c = (V/p + x + x)/2, d = (V/p + x - x)/2: the series w replaced by x (a restriction d = V/(2p) of the place, not a numeric coefficient)
+    header ACCEPTED; field checks pr = {'t': 9, 'c': 6, 'd': 6, 'u': 6}; declared coefficients that differ from the base: 63 ['Da[2]', 'Da[3]', 'Da[4]', 'Da[5]', 'Da[6]', 'De[-1]', 'De[0]', 'De[1]', 'De[2]', 'De[3]', 'De[4]', 'Dv[1]'] (4 s)

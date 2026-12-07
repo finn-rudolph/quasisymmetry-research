@@ -558,3 +558,99 @@ Two points remain:
 | all eleven certificates | `SW_CORES=0-7 swarm/sw run M152 swarm/M152/check.py swarm/M152/cert/*.json` | 3 min 54 s | `check_all_after_fix.txt` |
 | the lane's controls | the command in `NOTES.md` l. 53, with `SW_CORES=0-7` | 10 min | `controls_after_fix.txt` |
 | new probes | `SW_CORES=0 swarm/sw run M152 swarm/M152/review/exploits2.py swarm/M152/check.py swarm/M152/cert <dir>` (`--probe` first; value in `exploits2_qwrong.txt`) | 3 s | `exploits2.txt` |
+
+## Second addendum, 7 Dec (after commit 97b20ed): final check of the checker
+
+The lane's second and last fix round implements the six items of the first addendum, adds my nine probes and eight
+of its own to `controls.py --exploits` (34 wrong certificates and one rule probe), and corrects the text (`result.md`
+second revision note, `FORMAT.md` "Header rules", `lemma.md` clause F users after M153's referee). I checked it on
+cores 0-7.
+
+**Reruns.**
+1. `review/exploits.py` (my first 11) and `review/exploits2.py` (my 9 addendum probes) against the final
+   `check.py`: all 20 FAIL, each at the intended rule (`review/exploits_final.txt`, `review/exploits2_final.txt`).
+   - Addendum probes 1-3 now fail at the new rule "the chart gives $D(y)$ outright for $t,c,d,u$, so these must be
+     field checks".
+   - Probe 4 fails at the jet-shift rule, 5 at "hypothesis 0", 6 at `fix_constants`.
+   - Probes 7-8 fail at "inverse pair: not a series coefficient", and 9 at the series inverse, as before.
+2. All eleven certificates: ALL PASS in 3 min 42 s, with the same statistics as before (`review/check_all_final.txt`).
+   Every PASS line now prints its assumptions, for example `[assuming nonzero: dl, hF; chart inverse pairs: none;
+   fixed constants: none; numeric series coefficients: V[0] = 1]` for alt. 2. The full type-(ii) certificate
+   assumes only `nonzero: dl` (with $V(0)=1$), as verdict 1 states.
+3. The lane's controls, with the command in `NOTES.md` l. 67: CONTROLS OK in 9 min 56 s, all 83 lines `[ok]`. The eleven
+   certificates PASS as given; 37 row and certificate perturbations, 34 exploit certificates and the rule probe each
+   FAIL (`review/controls_final.txt`).
+
+**Laurent probes of my own** (`review/laurent_probes.py`, `review/laurent_probes.txt`). They perturb the chart of
+`curve_ii_alt2.json` and compute its field checks and its 88 declared residual coefficients with `check.py`'s own
+classes. The field checks verify $D(t)-D_t$ through $p^8$, and $D(c)-D_c$, $D(d)-D_d$, $D(u)-D_u$ through $p^5$.
+
+| Probe | Header | Declared coefficients changed |
+|---|---|---|
+| $t=-p^2/4+p^9$ (wrong ramification) | rejected (field check $t$) | – |
+| $t=-p^2/4+p^K$, $K=10,11,12,14$ (error beyond the field check's precision) | accepted | **0 of 88** |
+| $u=D(c)/c-\sigma+p^K$, $K=7..10$ (wrong, beyond precision) | accepted | **0 of 88** |
+| $c=(V/p+x+w)/2+p^K$, $K=7,8$ (wrong, beyond precision) | accepted | **0 of 88** |
+| alias `cc = c`, $u=D(cc)/cc-\sigma$ (correct) | accepted | 0 |
+| alias, $u=D(cc)/cc-\sigma+1$ (wrong) | rejected (field check $c$) | – |
+| $a=c$ (wrong normal form) | rejected (field check $t$) | – |
+| $w_0=0$ (a restriction $c_0=d_0$) | accepted; **printed** in the PASS line (`w[0] = 0`) | – |
+| $w$ replaced by $x$ (a restriction $d=V/(2p)$, not numeric) | accepted, **not printed** | 63 of 88 |
+
+**The deviation** (coverage: "the lowest nonzero coefficient is declared", not "the range starts at the
+valuation"): **accepted**.
+- A declared coefficient below the valuation is the equation $0=0$. It is harmless, and the two curve certificates
+  have such coefficients.
+- The extra condition (the term $m_y(D(y)-D_y)$ has a nonzero declared coefficient) closes the case
+  `R0_Xi + p^50*(D(e) - D_e)`.
+- Coverage is in any case a completeness rule, not a soundness rule. A residual only adds equations, and dropping
+  equations is sound for exclusions. What blocked my addendum probes 1-3 is the new field-check rule for
+  $t,c,d,u$, not coverage.
+
+**The two listed limits: accepted as stated.**
+- **(a) Laurent field checks hold only through their precision.** In alt. 2's chart, ten wrong charts with
+  errors just beyond that precision (in $t$, $u$ and $c$) left all 88 declared coefficients unchanged. So here the
+  limit does not reach the data the proof uses. This is an observation for one certificate, not a theorem.
+- **(b) The `D(y)` scan does not follow aliases.** This is harmless for $t,c,d,u$, which are always field checks: the
+  wrong-alias probe fails at the field check of $c$. For $a,v,\eta$, an alias inside a definition is a claim about
+  the normal form, which is a hand step anyway.
+
+**What remains a hand step**, as `FORMAT.md` says: the chart's normal form, i.e. that every place of the given type
+has this form. The field checks catch every wrong normal form I tried that breaks a field relation ($a=c$, wrong
+$t$, wrong $u$). A *restriction* of the place that respects the field passes: numeric ones are printed (`w[0] = 0`),
+but a relation between series is not ($w\to x$, the last probe). A referee must therefore still read the chart:
+- the `define` list;
+- that every series coefficient is a free symbol.
+
+**Final grade of the checker (`check.py`, format M152/1): ACCEPTED.**
+- **Statement.** A PASS proves the certificate's conclusion at every place whose chart has the given form,
+  under the assumptions printed on the PASS line. `case_split`, the normal form (`ramification`, `D_form`, the
+  definitions) and the `conclusion` text remain hand steps.
+- **Evidence:**
+  - 20 referee exploits FAIL;
+  - 34 lane exploits and its rule probe FAIL;
+  - 37 row and certificate perturbations FAIL;
+  - the 11 certificates PASS;
+  - 16 Laurent chart probes behave as above.
+- **Not checked by me:** `check.py`'s new code line by line. I checked it by behaviour only.
+
+**For candidate M152-a** (not fixes for this lane):
+1. **A genericity check of Laurent and congruence charts.** Every declared series must enter the coordinates, and
+   the leading Jacobian of the free coordinates ($c,d,a$) with respect to the series ($V,x,w$) must be invertible,
+   as for static substitutions. This would turn the restriction in the last probe into a FAIL.
+2. **Limit (a) as a check.** Recompute the residuals with the chart's exact data cut to an unknown tail at the
+   field checks' verified precision, and require every declared coefficient to stay within precision.
+3. **Limit (b).** Expand `define` aliases before the `D(y)` scan, or forbid `D(...)` of a defined name in a
+   coordinate's definition.
+4. **Clause R at true jets.** Certify X75's cubic for [a5f03b8f] (verdict 5), with the rows at the true jets.
+5. **Type (ii) from the minimal hypothesis** (open question 1).
+
+**Reproduction (second addendum).** All from the repository root.
+
+| What | Command | Time | Transcript (in `review/`) |
+|---|---|---|---|
+| old exploits | `SW_CORES=0 swarm/sw run M152 swarm/M152/review/exploits.py swarm/M152/check.py swarm/M152/cert <dir>` | 5 s | `exploits_final.txt` |
+| addendum probes | `SW_CORES=0 swarm/sw run M152 swarm/M152/review/exploits2.py swarm/M152/check.py swarm/M152/cert <dir>` (`<dir>/qwrong.txt` from `exploits2_qwrong.txt`) | 3 s | `exploits2_final.txt` |
+| all eleven certificates | `SW_CORES=0-7 swarm/sw run M152 swarm/M152/check.py swarm/M152/cert/*.json` | 3 min 42 s | `check_all_final.txt` |
+| the lane's controls | the command in `NOTES.md` l. 67, with `SW_CORES=0-7` | 10 min | `controls_final.txt` |
+| Laurent probes | `SW_CORES=7 swarm/sw run M152 swarm/M152/review/laurent_probes.py swarm/M152/check.py swarm/M152/cert <dir> [case ...]` (the `w[0] = 0` run is described in the transcript) | 2.5 min | `laurent_probes.txt` |
