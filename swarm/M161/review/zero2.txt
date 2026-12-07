@@ -1,0 +1,21 @@
+scales: det 5.579e+8, dR0.v 3.514e+8
+residual at the brief writer's zero: ['9.09e-14', '3.2e-13', '-1.54e-13', '8.56e-12', '1.07e-6']
+Newton (5x5): u = (t0, qR, qI, omF, nu) =
+   1.59409500592951084868119529549
+   -1.45566318483729155614314545788
+   -1.21260942553989211425060646207
+   5.32658141551717363742815992948
+   0.863911007712047881463959064643
+   residual: ['1.55e-40', '2.4e-40', '3.43e-39', '7.18e-39', '4.43e-33'] [16s]
+   hF=-1.7973761747516 hFF=-195.037772617184 lFF=-151.790102538821 hFFF=16038.3001300491
+   beta = (8.23097e-27 + 2.03782e-27j), g2 = 1856236.3, det M(0) = (725418.81 - 1.7333369e-33j)
+   shift from the brief writer's point: 2.95e-11, -3.73e-11, -3.99e-11, -8.28e-11, -1.8e-10
+   singular values of the 5x5 Jacobian: ['4.086e+5', '0.1645', '0.05437', '0.000276', '9.843e-6'] [24s]
+   omF*+0.001: beta/g2 = 0.47356685 (Im beta/g2 1.9e-34; family residual 2.8e-40; hF=-1.7974236)
+   omF*-0.001: beta/g2 = -0.47310944 (Im beta/g2 -3.7e-34; family residual 1.0e-39; hF=-1.7973287) [70s]
+   omF*+0.01: beta/g2 = 4.7563659 (Im beta/g2 4.4e-29; family residual 1.3e-34; hF=-1.7978511)
+   omF*-0.01: beta/g2 = -4.710623 (Im beta/g2 9.2e-29; family residual 2.7e-34; hF=-1.7969022) [115s]
+   omF*+0.03: beta/g2 = 14.409118 (Im beta/g2 -1.1e-34; family residual 2.2e-40; hF=-1.7988036)
+   omF*-0.03: beta/g2 = -13.99733 (Im beta/g2 2.5e-35; family residual 1.7e-40; hF=-1.7959569) [170s]
+   omF*+0.1: beta/g2 = 49.742639 (Im beta/g2 8.8e-30; family residual 2.4e-35; hF=-1.8021675)
+   omF*-0.1: beta/g2 = -45.154236 (Im beta/g2 -2.5e-34; family residual 5.2e-40; hF=-1.7926757) [230s]
