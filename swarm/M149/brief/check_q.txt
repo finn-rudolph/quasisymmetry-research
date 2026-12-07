@@ -1,0 +1,6 @@
+(a) q-form D = chart D on C3, W11 (both 0) and on R0..R7, at 2 random chart points: PASS
+(b) iota(R0) = R0 (q-form) at the same chart points: PASS
+(c) trial 0: omega=-3/2, t=5/2, q=(1+4i), tau=-47/4, h_F=-1121/16; hFF, lFF, hFFF real; level 5: real rank 3, augmented 3
+(c) trial 1: omega=6, t=4/3, q=(1/2+9/5i), tau=22/5, h_F=-27/5; hFF, lFF, hFFF real; level 5: real rank 3, augmented 3
+(c) trial 2: omega=-3, t=7, q=(3+9/5i), tau=-123/5, h_F=-2781/5; hFF, lFF, hFFF real; level 5: real rank 3, augmented 3
+(c) real Killing points with h_F < 0 satisfy all ten q-form rows at real constants: PASS

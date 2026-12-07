@@ -1,0 +1,10 @@
+// M149 brief writer: divergence of the level-<=4 field D on the 7-dimensional chart (exact, symbolic).
+< "load.sing";
+proc pdx(poly f, poly x, poly xi) { return(diff(f,x) - xi^2*diff(f,xi)); }
+ideal TS = std(TOR);
+poly divD = pdx(D_t,t,ti) + pdx(D_c,c,ci) + pdx(D_d,d,di) + diff(D_a,a) + diff(D_u,u) + diff(D_v,v) + diff(D_e,e);
+divD = reduce(divD, TS);
+"div D ="; divD;
+poly logt = reduce(ti*D_t, TS); poly logc = reduce(ci*D_c, TS); poly logd = reduce(di*D_d, TS);
+"Dt/t ="; logt; "Dc/c ="; logc; "Dd/d ="; logd;
+quit;

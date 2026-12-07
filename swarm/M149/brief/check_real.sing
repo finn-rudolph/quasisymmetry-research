@@ -1,0 +1,56 @@
+// M149 brief writer: the real structure. Complex conjugation of real data acts on the chart and on the q-form as the
+// ring involution iota: c <-> d, u <-> v, e -> -e, r_j <-> s_j, q_j <-> qb_j, a -> b = a + dl*t, dl -> -dl, t and the
+// thirteen constants fixed (real). Checks, exact and symbolic in all constants:
+//  (1) iota(D x) = D(iota x) for the seven chart coordinates (the real slice is invariant);
+//  (2) every chart row and every q-form row goes to sign * t^k * (a row), and which.
+// Run from swarm/M149/attach/rows:  Singular -q ../../brief/check_real.sing
+< "load.sing";
+ideal TS = std(TOR);
+map io = R, t, ti, d, di, c, ci, a+dl*t, v, u, -e, s2,s3,s4,s5,s6, r2,r3,r4,r5,r6,
+            -dl, hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+proc Z(poly f) { return(reduce(f, TS) == 0); }
+"(1) field:";
+"t", Z(io(D_t) - D_t); "c", Z(io(D_c) - D_d); "d", Z(io(D_d) - D_c);
+"a", Z(io(D_a) - (D_a + dl*D_t)); "u", Z(io(D_u) - D_v); "v", Z(io(D_v) - D_u); "e", Z(io(D_e) + D_e);
+list NM = "R0_Xi","R1_W12","R2_W21","R3_H04","R4_H13","R5_H22","R6_H31","R7_H40";
+proc partner(poly f, ideal RR, list nm)
+{
+  int i, k, sg; poly g = reduce(io(f), TS);
+  for (i = 1; i <= size(RR); i++) {
+    for (k = -5; k <= 5; k++) {
+      for (sg = -1; sg <= 1; sg = sg + 2) {
+        if (k >= 0) { if (reduce(g - sg*t^k*RR[i], TS) == 0) { return(string(sg) + " t^" + string(k) + " " + nm[i]); } }
+        else { if (reduce(g - sg*ti^(-k)*RR[i], TS) == 0) { return(string(sg) + " t^" + string(k) + " " + nm[i]); } }
+      }
+    }
+  }
+  return("NO PARTNER");
+}
+"(2) chart rows: iota(row) =";
+int i;
+for (i = 1; i <= 8; i++) { NM[i], "->", partner(ROWS[i], ROWS, NM); }
+// q-form
+ring RQ = 0, (t,ti,a,q0,q1,q2,q3,q4,q5,q6,qb0,qb1,qb2,qb3,qb4,qb5,qb6,
+              dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+ideal TQ = std(t*ti-1);
+execute(read("rows_q.txt"));
+ideal QR = C3, W11, R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+list QN = "C3","W11","R0_Xi","R1_W12","R2_W21","R3_H04","R4_H13","R5_H22","R6_H31","R7_H40";
+map iq = RQ, t, ti, a+dl*t, qb0,qb1,qb2,qb3,qb4,qb5,qb6, q0,q1,q2,q3,q4,q5,q6,
+             -dl, hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+proc partnerq(poly f)
+{
+  int i, k, sg; poly g = reduce(iq(f), TQ);
+  for (i = 1; i <= size(QR); i++) {
+    for (k = -5; k <= 5; k++) {
+      for (sg = -1; sg <= 1; sg = sg + 2) {
+        if (k >= 0) { if (reduce(g - sg*t^k*QR[i], TQ) == 0) { return(string(sg) + " t^" + string(k) + " " + QN[i]); } }
+        else { if (reduce(g - sg*ti^(-k)*QR[i], TQ) == 0) { return(string(sg) + " t^" + string(k) + " " + QN[i]); } }
+      }
+    }
+  }
+  return("NO PARTNER");
+}
+"(3) q-form rows: iota(row) =";
+for (i = 1; i <= 10; i++) { if (i == 3) { "R0_Xi (q-form) -> real only modulo C3, W11 and their derivatives: checked at chart points in check_q.py"; } else { QN[i], "->", partnerq(QR[i]); } }
+quit;

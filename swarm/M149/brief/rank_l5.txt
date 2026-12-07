@@ -1,0 +1,4 @@
+trial 0: Da = 44/5; rank 5, augmented 6
+trial 1: Da = -157/20; rank 5, augmented 6
+trial 2: Da = -1619/180; rank 5, augmented 6
+trial 3: Da = 0; rank 4, augmented 5

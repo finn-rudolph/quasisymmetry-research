@@ -1,0 +1,17 @@
+trial 0: omega=-7/2 t=2 q=(1+9i) tau=-25 h_F=-297  (kappa^2+tau^2 = 625.5)
+  ker J (stationary directions at fixed constants): dim 0
+  flow D alone: dim V = 7; eigenvalues of J|V: +0.6736-50.35i, +0.6736+50.35i, -1.518-12.95i, -1.518+12.95i, -1.527+2.744e-15i, -38.11-4.487e-15i, +41.32+4.505e-14i
+  level <= 4 (R0): dim V = 0; eigenvalues of J|V: 
+  level <= 5 (R0..R7): dim V = 0; eigenvalues of J|V: 
+trial 1: omega=7 t=4 q=(-8/3+2i) tau=24 h_F=-4784/9  (kappa^2+tau^2 = 576.25)
+  ker J (stationary directions at fixed constants): dim 0
+  flow D alone: dim V = 7; eigenvalues of J|V: +5.001-18.03i, +5.001+18.03i, -12.45-44.71i, -12.45+44.71i, +24.88-1.715e-13i, +65.55+1.114e-13i, -75.55+5.199e-14i
+  level <= 4 (R0): dim V = 0; eigenvalues of J|V: 
+  level <= 5 (R0..R7): dim V = 0; eigenvalues of J|V: 
+trial 2: omega=2 t=5/4 q=(3/4+-3/2i) tau=11/2 h_F=-19  (kappa^2+tau^2 = 31.05)
+  ker J (stationary directions at fixed constants): dim 0
+  flow D alone: dim V = 7; eigenvalues of J|V: -0.8729-3.187i, -0.8729+3.187i, +1.052-12.64i, +1.052+12.64i, -2.982+9.587e-16i, -8.961+1.696e-15i, +11.64+1.402e-14i
+  level <= 4 (R0): dim V = 0; eigenvalues of J|V: 
+  level <= 5 (R0..R7): dim V = 0; eigenvalues of J|V: 
+
+[exited with code 0]

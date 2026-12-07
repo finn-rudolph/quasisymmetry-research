@@ -1,0 +1,2 @@
+qform.py self-check passed: at random chart points C3 = W11 = 0 and R0..R7 (q-form) = R0..R7 (chart)
+

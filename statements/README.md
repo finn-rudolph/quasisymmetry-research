@@ -1,4 +1,4 @@
-Last updated 2026-12-06 by the brief writer of M146 (Claude Opus 5.5)
+Last updated 2026-12-06 by the brief writer of M150 (Claude Opus 5.5)
 
 # statements/
 
@@ -37,6 +37,14 @@ The statements:
   delta != 0, a D-invariant threefold with t not constant and the eight rows dominates the positions (t, c, d).
   Already proved, restated for M148's geometric lane. Same chart, field and rows as `invariant_curves_surfaces.md`
   (attached files `swarm/M146/attach/rows/`).
+- `N_proof_nodes.md` states, without proofs, the nodes of the proof of (N) [2f15dd88] in S2's map (R17): the field
+  step, the levels with the printed level-3 condition C3, the reduced system with facts (R1)-(R5), the core (T*) and
+  its parts (P1)-(P5). Written for M150's literature lane (S2-8); reusable for formalization scoping. Attachments:
+  `swarm/M146/attach/rows/`, `swarm/M150/attach/source_rows/` (staged by `swarm/M150/brief/stage.sh`).
+- `N_periodic.md` states (P): every real-analytic periodic solution (t, q) of the level-<=5 near-axis system at real
+  constants with h_F < 0 is constant (the frame-quotient state of a closed axis; closure in R^3 dropped). (N)
+  [2f15dd88] follows from it by the endgame; it follows from [38754102]. Written in the q-form (rows regular where
+  Q = 0); its rows are attached files (`swarm/M149/attach/rows/`). For M149's periodic-orbit lane.
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
 

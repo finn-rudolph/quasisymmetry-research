@@ -1,0 +1,8 @@
+div D =
+1/8*ti*ci+1/8*ti*di-t*dl+2*c+2*d-2*a-3*u-3*v
+Dt/t =
+-t*dl+2*c+2*d-2*a
+Dc/c =
+t*dl+2*c-2*d+u
+Dd/d =
+-t*dl-2*c+2*d+v
