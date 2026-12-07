@@ -1,0 +1,36 @@
+faces (curve place, X = h = 1, P = wL/2): B-degrees  [min, max]
+  C3      B-degrees [0, 1]
+  L4_W11  B-degrees [0, 1]
+  W30     B-degrees [0, 1, 2]
+  W31     B-degrees [0, 1, 2]
+  H30     B-degrees [0, 1, 2]
+  H31     B-degrees [0, 1]
+  H32     B-degrees [0, 1]
+  H33     B-degrees [0, 1]
+  H40     B-degrees [0, 1, 2, 3]
+  H41     B-degrees [0, 1, 2]
+  H42     B-degrees [0, 1, 2]
+  H43     B-degrees [0, 1, 2]
+  H44     B-degrees [0, 1]
+
+lowest-B coefficients that are free of P (hence of w): ['C3', 'W31', 'H30', 'H40']
+
+== cone w < 1 (lowest B-coefficients): 13 nonzero initial forms
+   profile-free part of the lex basis (profiles > L > w):
+     L - 2
+     w*(w - 1)
+
+== cone w = 1 (whole faces, B != 0): 14 nonzero initial forms
+   profile-free part of the lex basis (profiles > L > w):
+     (L - 2)*(3*L - 4)
+     (B - 4)*(L - 2)
+     (L - 2)*(4*y - 1)
+     B*y - 1
+
+== cone w > 1 (highest B-coefficients): 13 nonzero initial forms
+   profile-free part of the lex basis (profiles > L > w):
+     1
+
+== M154's own reading of R.0: C3 and W31 lowest-B faces only
+   C3 (3*L - 2*hFF - 2*omF - 4*omG + 12)/2
+   W31 -(L - 2)**2*(L - 1)
