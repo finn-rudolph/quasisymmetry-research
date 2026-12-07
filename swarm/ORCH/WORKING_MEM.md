@@ -1,52 +1,41 @@
 # Orchestrator working memory
 
 Only the current state (`rules/ORCH.md`). Current round: R17 (`rounds/R17/LANES.md`), opened 5 Dec 22:03; last merge
-c468a64 (R16's close, 5 Dec 21:59). Written 5 Dec 22:1x for the next orchestrator.
+c468a64 (R16's close, 5 Dec 21:59). Written 6 Dec 21:1x.
 
 ## Aim of round 17 (the user, 5 Dec)
 
 (N) [2f15dd88] and (N_sigma) [7f470209] are proved (R16 merge: (T) at h_F != 0 [a282cf5c] via the X78/X83/X84/X86/X88
-case tree, plus M142's composition [aaa52484]; real (R5) at h_F != 0 [38754102]). The main goal is now to make the
-proof of (N) understandable, simpler and ready to formalize. Geometric routes, simplifications and insight come first;
-pressure is not the main goal now (its candidates stay in `rounds/R16/LANES.md`, Next lanes; the user knows).
-The user will adjust the wording of the general guidelines (rules) to this goal.
+case tree, plus M142's composition [aaa52484]). The main goal now: make the proof of (N) understandable, simpler and
+ready to formalize. Geometric routes, simplifications and insight first; pressure is not the main goal now (its
+candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.md's "Current big open questions"
+(finite-stage statements, obsolete), 6 Dec.
 
-## Now (5 Dec 22:1x)
+## Now (6 Dec 21:1x)
 
-- **No lanes running. No cluster jobs running.**
-- **Proposed to the user, not yet agreed** (the user went to sleep before answering): start candidates 1 (N = 0
-  uniformly, Codex astra max) and 2 (proof map of (N), Opus on API credits) with brief writers; candidates 6 and 7 as
-  two small referee-sized tasks on API credits; 3-5 after the proof map. Briefs are shown to the user before launch.
-  Also proposed earlier: an R17 strategy agent (API credits) once the user has rewritten the guidelines.
-- **M141's late referee DONE** (5 Dec 23:28, $11.49; addendum in `swarm/M141/REVIEW.md`, committed with its files):
-  the 944 C17b survivors are two further 2-dim complex families (no real points; on 4 nu^2 k0^2 = -1; T-constant
-  one in closed form; lift test passes, p = 29 recurrence); level 5 fails at all 32 tested points. Census question
-  [3fc450df] over C: "no" (CLAIM). Corrections for R17's merge: [df5cb0e8]'s note and [3fc450df] ("p = 19
-  decides" wrong), old verdict 5 at p = 13. Its Next steps: a short lane for the T-constant family exactly and
-  level 5 on all of it; T-varying family at p = 29 (cluster, minutes); lift test with controls in census briefs;
-  census.sh to log the jets pickle's sha256. Not yet shown to the user in detail; off R17's main aim.
-- **After it:** remove cluster worktree mhd_m141b: `git status --short --ignored` there, copy untracked files to
-  `out/M141/<REQ>/worktree_scratch/`, `cluster_rm.sh --dry-run --worktree mhd_m141b`, the real run, a NOTE row in
-  `rounds/R17/JOBS.md`.
-- **Watcher:** start it at session start, and restart it after every exit, without exception (missing one exit cost
-  X87 two hours on 5 Dec):
+- **S2** (strategy agent, not a lane; Agent tool, Opus xhigh, cores 14-15, 1 GB; started 6 Dec 21:07): short LaTeX
+  proof map of (N) in `rounds/R17/N_proof_map/` (statements, TikZ implication diagram, hand vs. computer, length
+  estimate, simplification potential, literature suspicions without searching, ranked follow-ups). Prompt written by
+  the orchestrator from the user's instructions; no brief writer. When it ends: show the user, commit its directory.
+- **X89 brief writer** (Agent tool, Opus xhigh, cores 0-13, 6 GB; started 6 Dec 21:07): "N = 0 uniformly" (candidate
+  1); the user's point: get rid of the computer-algebra case tree of (T)'s threefold half. Lane setup: in the
+  repository, Astra max, cores 0-13, 5 h, cluster. Show the brief to the user before launch.
+- **Not now (the user, 6 Dec):** candidates 6 and 7 (reading checks); candidate C (fresh independent geometric lane)
+  dropped; M141's follow-ups parked.
+- **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-15 free; 16-19 the orchestrator's.
+- **Cores now:** 0-13 X89 (brief writer, then the lane), 14-15 S2, 16-19 the orchestrator's.
+- No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
-## Decisions of the user (5 Dec, after R16's close)
+## Decisions of the user
 
-- 9ff16166 stays open; verify later (candidate 7). df5cb0e8 (M141 referee's own lemma, ACCEPTED) stays as is.
-- d1f7594a (Question A, flat tubes) stays open until refereed (candidate 6).
-- `rules/close/RECORD_REFEREE.md` reads only COMMON.md now (REFEREE.md forbade graph changes). COMMON.md: (AX) line
-  removed; the differentiation pitfall added. (N) was never in the rules' big open questions.
-- All Claude agents except the orchestrator run on API credits (`swarm/ORCH/HOWTO.md`, "Agents on API credits"; Opus
-  5.5, xhigh; caps: referees $40, brief writers $20, graph merge $80; write api:<uuid> into `swarm/.state/<ID>.agent`;
-  cost from the last result line of `swarm/.state/api_<ID>.jsonl`; check `apiKeySource: ANTHROPIC_API_KEY` in the
-  init line). Launch them as tracked background tasks (run_in_background), never with setsid/nohup: only tracked tasks
-  notify on exit. Codex agents outside lanes: HOWTO "Agents that are not lanes" (IDs: one capital letter plus digits,
-  `swarm/sw run` refuses others).
-- R16 close costs (API): graph merge $27.24, record $3.70 + $6.06, record's referee $22.34.
+- Agents run on the normal subscription again (6 Dec); no API credits.
+- 9ff16166 stays open (candidate 7, later). df5cb0e8 (M141 referee's own lemma, ACCEPTED) stays as is. d1f7594a
+  (Question A, flat tubes) stays open until refereed (candidate 6, later).
+- Launch agents as tracked background tasks, never with setsid/nohup for agents outside `codex_lane.sh`: only tracked
+  tasks notify on exit. Codex agents outside lanes: HOWTO "Agents that are not lanes" (IDs: one capital letter plus
+  digits).
 
 ## Tooling, no lane (from the R16 merge and its referee)
 
@@ -58,6 +47,7 @@ The user will adjust the wording of the general guidelines (rules) to this goal.
 - Fork B's pressure facts lack `depends_on` 5b666e97; the P2 mode at k^2 = 1 may be pinned to the wrong X17 seed
   (906451f7 instead of 05e4f39e): for a referee.
 - M132 referee's assert in census_merge.py that all slices carry one twist flag.
+- M141 addendum: census briefs need the lift test with controls; census.sh should log the jets pickle's sha256.
 
 ## Cluster housekeeping
 
@@ -73,14 +63,15 @@ The user will adjust the wording of the general guidelines (rules) to this goal.
 
 - Rule suggestions (theirs to apply): the scratch file-count limit in CLUSTER.md; RECORD.md's grade source for paused
   lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- The guidelines' wording for the new goal (the user's).
 
 ## Notes
 
-- Next free IDs: M143 (Claude), X89 (Codex).
+- Next free IDs: M143 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.
 - `statements/KNOWN_THEOREMS.md`: attach to bare-question independent briefs.
 - Outside the repository: `~/Code/lanes/` (independent lanes; `.venv` with numpy, scipy, sympy, mpmath, python-flint;
   no SDP solver).
+- Workstation memory: desktop applications took about 11 GB on 6 Dec 21:05 (3 GB free, 5 GB cache); check `free -g`
+  before giving memory shares.
