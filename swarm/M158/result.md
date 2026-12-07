@@ -1,7 +1,8 @@
 # M158 result: the curve ends at $t=0$ as one computed table of cones (S3-1)
 
-Lane M158, 7 Dec 2026, 16:32-20:30, cores 0-3. Everything is **exact over $\mathbb Q$, internally checked** (two
-engines of my own for the rows; one enumerator; Singular through `qslib.singular`). Files: `swarm/M158/fan/`.
+Lane M158, 7 Dec 2026, 16:32-20:30, cores 0-3. Everything is **exact over $\mathbb Q$, internally checked**: two
+engines for the rows in every chart, one enumerator with an exact tiling check, and two decision routes (Singular
+through `qslib.singular`; sympy). Files: `swarm/M158/fan/`.
 Regenerable data (pickles, full JSON) in `scratch/M158/`; compact cell lists in `fan/curve_cells.json`,
 `fan/refined_cells.json`.
 
@@ -11,33 +12,41 @@ Regenerable data (pickles, full JSON) in `scratch/M158/`; compact cell lists in 
    has exactly the surviving cones of [58f63063]: types (i), (ii), (iii) with M137's/X73's leading data. Nothing for
    a gap in (N).
 2. **The case split is now a computation** (curves, $h_F\ne0$). Exponents $(m,d,w)$ = pole orders of $x,\ell,z$ in
-   units of $\nu(T)$, $T=\sqrt t$. Five raw rows decide everything: the slope row $D(a)-D_a$, $C_3$, $W_{11}$,
+   units of $\nu(T)$, $T=\sqrt t$. Five raw rows decide everything: the slope row ($D(a)-D_a$, i.e.
+   $Dx=h_F-x^2+\beta tz$), $C_3$, $W_{11}$,
    $W_{30}$, $W_{31}$ (the coarsest deciding fan: 161 cells; $H_{30},H_{40}$ cut nothing more, $H_{44}$ is not used).
-   Every cell is either excluded by finite algebra (Singular: unit ideal, or no rational exponent in the open cell),
-   or is one of
+   Every cell is either excluded by finite algebra, or is one of the cells listed below. The exclusions are by a unit
+   ideal (93), or because no rational exponent lies in the open cell (47). All 140 are decided twice: by Singular
+   after a presolve, and by sympy over $\mathbb Q$ without one (`fan/decide2.py`, `.txt`). Positive controls on the
+   21 survivors (`decide2_controls.txt`): the second route finds the two exponents $w=0$ and non-unit ideals on 16
+   more; 3 time out at 60 s. The cells that are not excluded are
    - 14 leaf cells: type (i) bounded spin and $z\equiv0$ ($R\in\{1,2\}$), the wall $w=1$ ($R=2$, or $R=\tfrac43$ with
      $Z^2=4$), type (ii) ($d=1$, $L^2=-1$, $m\in\{0,-1\}$, $w\in\{0\}\cup(-\infty,-1)$ or $z\equiv0$), type (iii)
      ($m=d=1$; the three residues, including $57904X^2+3711=0$ at $w=1$);
    - 7 **cancellation cells** ($w=d>1$, one Frenet quadrupole $c$ or $d$ has no pole of the nominal order). Two are
      M137's U2/B2 loci ($(m,m,m)$, $m>1$; $(0,d,d)$, $d>1$); the other five are the same cancellation with $x\to0$ or
-     $x\equiv0$. They are closed by two **quadrupole charts** (primary $x,\ell,c$ or
-     $x,\ell,d$), computed the same way, and an exact cross-chart check.
+     $x\equiv0$. They are closed by two **quadrupole charts** (primary $x,\ell,c$ or $x,\ell,d$; with $x\equiv0$
+     also), computed the same way, and an exact cross-chart check. The check passes with either of two engines for
+     the quadrupole charts.
    Exhaustiveness is a rerunnable, exact statement (§6). In every plane the pieces of the refinement are checked to
    tile the domain (positive areas that add up, pairwise disjoint interiors, one top group per row on each closed
    piece). Every cell is then a piece, an edge piece or a vertex, and all of them are sampled. A random coverage test
    agrees (0 misses).
 3. **Two engines agree key by key.** Engine 1 (X78's face engine + an exact curve substitution) and engine 2 (frame
    rows at the section $K=1$, own parser, symbolic exponents, Euler jets) give identical group dictionaries for all
-   13 raw rows (up to the gauge power of $T$; factor 1), and so for the polarized rows the fan uses. So every face, and
-   every leading equation of every cell, is computed twice. The enumerator and the decisions are shared (§4).
+   13 raw rows (up to the gauge power of $T$; factor 1), and so for the polarized rows the fan uses. The quadrupole
+   charts have their own pair of engines (2c and 3, §3). So every face, and every leading equation of every cell, is
+   computed twice. The enumerator is shared (§4).
 4. **Closings.** Each leaf family is closed by existing certificates (12 of M155 in format M155/1,
    `curve_ii_full.json` of M152 in format M152/1; all 13 PASS with today's `check.py`, `fan/check_certs.txt`). Each
    certificate's normal form contains its cells (§5.1). Format limits:
    - M155/1's basic residuals are R0..R7 and $D(y)-D_y$, $y\in\{u,v,e,a\}$ (`FORMAT_M155.md` §2). $C_3$ enters raw
      ($D(u)-D_u=-C_3$), but $W_{11}$ enters only through the solved $D_e$. Clearing may multiply by $c^md^nt^g$ but
-     never divide (clause T(iii)). $D_e$ carries the pivot $c_0d_0$ (brief; M157), and $c_0d_0=0$ is exactly the
-     cancellation cells of item 2. `alt3_finite`'s extra branches $W_0=\pm2X_0$ sit there (at type (iii),
-     $c+d\sim2X$, so $c_0d_0=0$ means $c-d\sim\pm2X$). They are closed inside the certificate, so it stays valid.
+     never divide (clause T(iii)). $D_e$ carries the pivot $c_0d_0$ (brief; M157). $c_0d_0$ vanishes identically on
+     the 7 cancellation cells of item 2. `alt3_finite`'s extra branches $W_0=\pm2X_0$ are the locus $c_0d_0=0$ at
+     type (iii): there $c+d\sim2X$, so $c_0d_0=0$ means $c-d\sim\pm2X$. In the raw-row fan these points are
+     already excluded at leading order: on the cell $(1,1,1)$, $E_1$ gives $Z^2\ne(2X-L)^2$. The certificate
+     closes them at higher order, so it stays valid.
    - M155/1 has no step that certifies a subdivision of exponent space. The fan is therefore a checked program,
      not a certificate (§8).
 5. **Structure.** The top split is the tropical (Newton-Puiseux) geometry of five rows; the only place where the
@@ -116,15 +125,35 @@ On each cancellation cell $w=d>1$, and $E_1$ forces $c_0d_0=0$, where $c_0,d_0=\
 
 The chart $c$ takes $x$ (exact, $Dx$ by the canonical field $D_a+\tfrac\delta2D_t$), $\ell$ and $c=T^{-g}\kappa$
 (Euler jets) as primary; $d=x-\ell/2-c$ and $z$ are derived; chart $d$ likewise; charts $c_0,d_0$ with $x\equiv0$.
-Each is complete. Rows on the frame at $K=1$, exact jets, limits at the end (exact key sets). The slope row has up to
+Each is complete: $c,d\not\equiv0$ because the canonical chart lives on $U=\{tcd\ne0\}$ (clause T), so every place
+has some order $g$ of $c$ and of $d$. Rows on the frame at $K=1$, exact jets, limits at the end (exact key sets). The slope row has up to
 seven groups here, so all 21 tie planes are generated (44 planes in all). Result (`fan/refined.txt`): stage 1 202
 cells, 148 excluded; stage 2 54 cells, 20 excluded, 34 survive; coverage 0 misses. **No survivor of a quadrupole
 chart contains a point with $d>1$ and $g<d$** (`fan/cross_check.txt`, exact). Hence no place on a cancellation cell.
 
+**Second engine for the quadrupole charts** (`fan/engine3c.py`, `.txt`). Engine 3 substitutes the charts into
+engine 1's exact rows (X78's section), with its own derivation code; it shares nothing with `engine2c.py`. Results:
+- charts $c$, $d$: the raw rows $C_3$, $W_{11}$, $W_{12}$, $W_{21}$ give equal group dictionaries in the two engines
+  (34, 78, 265, 265 groups; offsets $0,0,-1,1$, factor 1);
+- slope rows: equal to the hand formula in all four charts (`fan/slope3c.py`, `.txt`);
+- charts $c_0$, $d_0$ ($x\equiv0$): the rows differ, legitimately. Engine 1 eliminated the derivatives of $x$ by the
+  field, so at $x\equiv0$ its rows differ from the true ones by multiples of the slope row $h_F+\beta tz$ and its
+  derivatives. Both are valid rows at such places.
+
+So the whole quadrupole fan was rerun on engine 3 (`fan/refined_fan3.py`, `refined3.txt`):
+- stage 1: 202 cells, 148 excluded;
+- stage 2: 54 cells, 28 excluded, 26 survive. This differs from engine 2c because $W_{30},W_{31}$ come from
+  another section;
+- the tiling check passes, and the coverage test has 0 misses;
+- **the cross-chart check passes again** (`fan/cross_check3.txt`).
+
 Consistency between the charts (different coordinates, engine 1 against `engine2c.py`): at type (iii), $w=1$, chart
 $c$'s leading equation $64L^2Z_c+192LZ_c^2+128Z_c^3+29L+58Z_c$ with $Z_c=X+Z/4$ vanishes modulo chart A's ideal.
 
-## 4. Two engines (`fan/engine2.py`, `fan/engine2_raw.txt`, `fan/engine2.txt`)
+## 4. Two engines (`fan/engine2.py`, `fan/engine2_raw.txt`)
+
+(`fan/engine2.txt` is an earlier comparison of the polarized rows. It disagrees because those rows depend on the
+section, and the run was stopped by the memory cap at the $H$ rows; it is superseded by `polar_check.txt`.)
 
 Engine 2 shares only the raw files (X64 `C3.txt`, X73 `res_L45.json`) with engine 1: own parser, the section of
 M157's `fj.py` ($K_0=u_0=1$, $\bar K_0=1/t$, twisted jets $c_{[j]},d_{[j]}$ in the canonical chart $t,c,d,a$), own
@@ -137,7 +166,8 @@ gauge offset). So the rows the fan uses are rebuilt from engine 2's raw groups w
 $W_{30}=W_{12}+W_{21}$, $W_{31}=W_{21}-W_{12}$, $H_{30}$, $H_{40}$ then equal engine 1's polarized groups exactly
 (`fan/polar_check.py`, `.txt`: 211, 198, 133, 376 groups). The slope row needs no engine: $D_a+\tfrac\delta2D_t$ is identically
 $h_F-x^2+\beta tz$ (checked symbolically, one line). Its groups follow from that identity by hand (§1).
-Not independent: the enumerator and the Singular decisions are one program; the quadrupole charts have one engine.
+Not independent: the enumerator is one program (with the exact tiling check of §6). The quadrupole charts have two
+engines (§3), and every exclusion has two decision routes (`decide2.py`).
 
 ## 5. The table: cones × (curve closing, surface closing)
 
@@ -173,10 +203,16 @@ means that every element of the elimination ideal must vanish identically in $X$
 | R.0: $w=0$ | (i) bounded | survives at the face level (one face left in $A,L_0$; elimination ideal 0) | [a5f03b8f] |
 | R.1: $0<w<1$ | excluded | survives at the face level (one face left in $L_0$) | [e7997b82] (`swarm/M154/subwall.md`) |
 | R.2: $w=1$ | (i) wall, $R=2$ or $\tfrac43$ | survives at the face level for $A$ off finitely many values (one face left in $A,L_0,S_1$) | [1acb4528] |
-| R.3: $1<w<2$ | excluded | survives: every face fixes a free jet ($S_1,S_2,S_3,L_1$) | [0d12eb98] 5(b) |
+| R.3: $1<w<2$ | excluded | survives: every face fixes a free jet ($S_1,S_2,S_3,L_1$). $w=2$ is not tested: there $\beta tz$ enters $dX$ | [0d12eb98] 5(b) ($1<w\le2$) |
 | II | (ii) | not computed | [b400eeac], or M154 §2.4 ($x_0^2=h_F/2$, accepted in outline) |
 | Lo | does not occur on curves | not computed | [0e11e0c0](i) (X84 `slope_projection.md`) |
 | III | (iii) | does not occur ($x\in\mathcal O$) | – |
+
+Rows used by the surface closings, as named in their knowledge-graph nodes (I did not read the proofs):
+- R.0 [a5f03b8f]: $C_3$, $W_{30}$;
+- R.1 [e7997b82]: $C_3$, $H_{30}$, $H_{40}$ ("the eight rows");
+- R.2 [1acb4528]: $W_{11}$, $W_{30}$, $W_{31}$;
+- R.3 [0d12eb98], II [b400eeac], Lo [0e11e0c0]: no row is named ("rows of levels $\le5$").
 
 So on surfaces finite algebra of the initial forms decides almost nothing. Only R.0 with $w<0$ or $z\equiv0$ is
 excluded, and only off a codimension-3 set of constants. Every surface cone needs the residue derivation, which is
@@ -192,8 +228,15 @@ and resultant/Bézout steps over $\mathbb Q(b)$ (R.2) (as in the brief). I did n
     swarm/sw run M158 swarm/M158/fan/polar_check.py            # the polarized rows of the fan from engine 2's raw rows
     swarm/sw run M158 swarm/M158/fan/curve_fan.py "C3,L4_W11;W30,W31;H30,H40" scratch/M158/curve_s3.json
     swarm/sw run M158 swarm/M158/fan/table.py scratch/M158/curve_s3.json
+    swarm/sw run M158 swarm/M158/fan/decide2.py scratch/M158/curve_s3.json   # second decision route (sympy)
     swarm/sw run M158 swarm/M158/fan/refined_fan.py c,d,c0,d0 "C3,L4_W11;W30,W31" scratch/M158/refined.json
     .venv/bin/python swarm/M158/fan/cross_check.py scratch/M158/refined.json
+    swarm/sw run M158 swarm/M158/fan/decide2.py scratch/M158/curve_s3.json 60 controls
+    swarm/sw run M158 swarm/M158/fan/decide2.py scratch/M158/refined.json 90 quad
+    swarm/sw run M158 swarm/M158/fan/engine3c.py               # quadrupole charts: engine 3 against engine 2c
+    swarm/sw run M158 swarm/M158/fan/slope3c.py                # their slope rows against the hand formula
+    swarm/sw run M158 swarm/M158/fan/refined_fan3.py c,d,c0,d0 "C3,L4_W11;W30,W31" scratch/M158/refined3.json
+    .venv/bin/python swarm/M158/fan/cross_check.py scratch/M158/refined3.json
     swarm/sw run M158 swarm/M158/fan/surface_wline.py          # surfaces, D-regular w-line
 
 What the programs check:
@@ -209,7 +252,9 @@ What the programs check:
   So the closed pieces cover the domain, each with one signature. Every cell of the subdivision (2-, 1-, 0-dim)
   then contains a piece centroid, a midpoint of a split edge, or a vertex, and `sample_points` takes all of these;
 - a random coverage test as a second, independent sample (0 misses);
-- every decision: Singular fails closed, and rational roots are exact.
+- every decision: Singular fails closed, and rational roots are exact. Every exclusion is decided a second time by
+  sympy, with no presolve and no Singular (`decide2.py`): the 140 of chart A (`decide2.txt`) and the 168 of the
+  quadrupole charts (`decide2_quad.txt`); all agree.
 
 What stays a hand step:
 - the chart list (xz, x, z; the five tie planes; the quadrupole charts);
@@ -227,8 +272,9 @@ Each is a few lines. The decisions of the 161 cells are not stored as cofactors;
   roots of the initial forms. Of the 157 + 41 cells, 140 are excluded by finite algebra of the initial forms alone.
 - The only non-generic phenomenon is the **cancellation of a Frenet quadrupole** ($c_0d_0=0$): there the initial
   forms vanish on a component, and the right coordinate is the quadrupole itself. It is one mechanism (seven cells,
-  a broken line in exponent space), and one modification decides it. The same factor $c_0d_0$ is the pivot of $D_e$;
-  this is why solved residuals create spurious branches exactly there (M157).
+  a broken line in exponent space), and one modification decides it. The same factor $c_0d_0$ is the pivot of $D_e$.
+  This is why solved residuals create spurious branches on $c_0d_0=0$ (M157; alt3's $W_0=\pm2X_0$), which the raw
+  rows exclude at leading order.
 - Curves and surfaces share the cones (the polygons do not see the residue derivation) and differ in the residue
   rules: rigid $\ell_k\to k!(d/2)^kL^{k+1}$, $Z_j/Z\to\prod(w-1+sd)L/2$ on curves; free residues at a tangent prime.
   This is the reason the surface closings need the derivation (§5.2).
@@ -243,22 +289,29 @@ Each is a few lines. The decisions of the 161 cells are not stored as cofactors;
   checker reruns the tiling check of §6, (c) per cell a stored Gröbner certificate (cofactors) or rational-root
   certificate. I did not write it.
 - **Raw $W_{11}$ is not expressible in M155/1** (basic residuals: R0..R7 and $D(y)-D_y$; $W_{11}$ only through the
-  solved $D_e$, and clause T(iii) allows no division by $c,d$). On the cancellation loci the pivot $c_0d_0$ of $D_e$
-  vanishes, and the certificates carry extra branches there (alt3's $W_0=\pm2X_0$). The certificates remain valid
+  solved $D_e$, and clause T(iii) allows no division by $c,d$). Where the pivot $c_0d_0$ of $D_e$ vanishes, the
+  certificates carry extra branches (alt3's $W_0=\pm2X_0$ at type (iii); the raw-row fan excludes these points at
+  leading order). The certificates remain valid
   (every branch is closed), so regenerating them is not needed for soundness, and I did not regenerate them. A raw
   basic residual `W11` (from X64/X73's files, cleared by $c^md^nt^g$) would remove the artifact.
 - **Surfaces:** no surface certificate (§5.2: the chart kind is missing). The pole cones II and Lo are not
   computed. They need the orders of $x$ and $\ell$ at a tangent prime and the residue rules for their jets there,
   and I did not set these up.
-- **Independence:** two engines for the rows and faces, but one enumerator and one decision program (Singular).
-  The quadrupole charts have one engine only (`engine2c.py`), which is consistent with chart A at type (iii) and
-  with M137's U2/B2 (all excluded there too). The surface test has one engine.
+- **Independence:**
+  - two engines for the rows and faces in every chart (chart A: engines 1, 2; quadrupole charts: engines 2c, 3,
+    with the cross-chart check passing on both);
+  - two decision routes for every exclusion (Singular, sympy);
+  - but one enumerator, and one engine for the surface test.
+  - The quadrupole charts are also consistent with chart A at type (iii) and with M137 (U2*, B2*: every stratum
+    excluded).
 
-## 9. Not done; next steps
+## 9. Unfinished runs; not done; ideas
+
+Unfinished runs: none (every run above finished; no process of this lane is left).
+
 
 - A "fan" chart kind for the checker (above): about a day; it would make [58f63063]'s case split a checked certificate.
-- A second enumerator (e.g. full 3D cells by an exact LP, or M137's `cells.py` per plane) and a second decision
-  route (msolve at two primes or sympy) for the 161 + 256 cells: about 2 hours.
-- The surface pole cones II and Lo in the same language: weights from clause G with the shift as a further
-  exponent; half a day.
+- A second enumerator (e.g. full 3D cells by an exact LP, or M137's `cells.py` per plane): about 2 hours.
+- The surface pole cones II and Lo in the same language. This needs their residue rules at a tangent prime; I
+  estimate half a day.
 - $h_F=0$ (out of scope): the program would need $h$ as a free variable (no dilation normalization).

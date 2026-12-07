@@ -1,0 +1,520 @@
+[c] slope keys: [(-4, 0, 0, 0), (-2, 0, 0, 1), (-2, 0, 1, 0), (-2, 1, 0, 0), (0, 0, 0, 0), (0, 1, 1, 0), (0, 2, 0, 0)]
+[d] slope keys: [(-4, 0, 0, 0), (-2, 0, 0, 1), (-2, 0, 1, 0), (-2, 1, 0, 0), (0, 0, 0, 0), (0, 1, 1, 0), (0, 2, 0, 0)]
+[c0] slope keys: [(-4, 0, 0, 0), (-2, 0, 0, 1), (-2, 0, 1, 0), (0, 0, 0, 0)]
+[d0] slope keys: [(-4, 0, 0, 0), (-2, 0, 0, 1), (-2, 0, 1, 0), (0, 0, 0, 0)]
+44 planes
+
+######## stage 1: rows ['S', 'C3', 'L4_W11']
+  plane c:m0: 25 cells (0.2 s)
+  plane c:(-4, 0, 0, 0)=(-2, 0, 0, 1): 0 cells (0.0 s)
+  plane c:(-4, 0, 0, 0)=(-2, 0, 1, 0): 0 cells (0.0 s)
+  plane c:(-4, 0, 0, 0)=(-2, 1, 0, 0): 0 cells (0.0 s)
+  plane c:(-4, 0, 0, 0)=(0, 1, 1, 0): 0 cells (0.0 s)
+  plane c:(-4, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane c:(-2, 0, 0, 1)=(-2, 0, 1, 0): 4 cells (0.0 s)
+  plane c:(-2, 0, 0, 1)=(-2, 1, 0, 0): 0 cells (0.0 s)
+  plane c:(-2, 0, 0, 1)=(0, 0, 0, 0): 6 cells (0.0 s)
+  plane c:(-2, 0, 0, 1)=(0, 1, 1, 0): 6 cells (0.0 s)
+  plane c:(-2, 0, 0, 1)=(0, 2, 0, 0): 2 cells (0.0 s)
+  plane c:(-2, 0, 1, 0)=(-2, 1, 0, 0): 0 cells (0.0 s)
+  plane c:(-2, 0, 1, 0)=(0, 0, 0, 0): 8 cells (0.0 s)
+  plane c:(-2, 0, 1, 0)=(0, 1, 1, 0): 8 cells (0.0 s)
+  plane c:(-2, 0, 1, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane c:(-2, 1, 0, 0)=(0, 0, 0, 0): 0 cells (0.0 s)
+  plane c:(-2, 1, 0, 0)=(0, 1, 1, 0): 0 cells (0.0 s)
+  plane c:(-2, 1, 0, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane c:(0, 0, 0, 0)=(0, 1, 1, 0): 14 cells (0.0 s)
+  plane c:(0, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane c:(0, 1, 1, 0)=(0, 2, 0, 0): 10 cells (0.1 s)
+  plane d:m0: 25 cells (0.2 s)
+  plane d:(-4, 0, 0, 0)=(-2, 0, 0, 1): 0 cells (0.0 s)
+  plane d:(-4, 0, 0, 0)=(-2, 0, 1, 0): 0 cells (0.0 s)
+  plane d:(-4, 0, 0, 0)=(-2, 1, 0, 0): 0 cells (0.0 s)
+  plane d:(-4, 0, 0, 0)=(0, 1, 1, 0): 0 cells (0.0 s)
+  plane d:(-4, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane d:(-2, 0, 0, 1)=(-2, 0, 1, 0): 4 cells (0.0 s)
+  plane d:(-2, 0, 0, 1)=(-2, 1, 0, 0): 0 cells (0.0 s)
+  plane d:(-2, 0, 0, 1)=(0, 0, 0, 0): 6 cells (0.0 s)
+  plane d:(-2, 0, 0, 1)=(0, 1, 1, 0): 6 cells (0.0 s)
+  plane d:(-2, 0, 0, 1)=(0, 2, 0, 0): 2 cells (0.0 s)
+  plane d:(-2, 0, 1, 0)=(-2, 1, 0, 0): 0 cells (0.0 s)
+  plane d:(-2, 0, 1, 0)=(0, 0, 0, 0): 8 cells (0.0 s)
+  plane d:(-2, 0, 1, 0)=(0, 1, 1, 0): 8 cells (0.0 s)
+  plane d:(-2, 0, 1, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane d:(-2, 1, 0, 0)=(0, 0, 0, 0): 0 cells (0.0 s)
+  plane d:(-2, 1, 0, 0)=(0, 1, 1, 0): 0 cells (0.0 s)
+  plane d:(-2, 1, 0, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane d:(0, 0, 0, 0)=(0, 1, 1, 0): 14 cells (0.0 s)
+  plane d:(0, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.0 s)
+  plane d:(0, 1, 1, 0)=(0, 2, 0, 0): 10 cells (0.1 s)
+  plane c0:all: 37 cells (0.2 s)
+  plane d0:all: 37 cells (0.2 s)
+  tiling check (exact): 22 planes, 294 pieces, 396 overlapping-box pairs disjoint, areas add up, one top per row on every piece
+  coverage self-check: 2405 random points, 0 with a signature not enumerated
+  [c/c] dim 2 free ['d', 'm'] pt ['-106', '106', '106']: excluded: the exponent conditions miss the cell (rational roots of 3*d**2 - 2*d)
+  [c/c] dim 1 free ['m'] pt ['-106', '2', '2']: survives
+      E1: L+2*Z,2*Z*b+1
+      E2: 0
+  [c/c] dim 0 free [] pt ['-2', '2', '2']: survives
+      E1: L+2*Z,2*X*Z-2*Z*b-1
+      E2: 0
+  [c/c] dim 1 free ['d'] pt ['-2', '106', '106']: survives
+      E1: X*L+L*b+4*Z*b,3*L*d^2+6*Z*d^2-2*L*d-4*Z*d,3*X*d^2-3*b*d^2-2*X*d+2*b*d
+      E2: 0
+  [c/c] dim 2 free ['d', 'm'] pt ['-101', '-101', '2']: excluded: unit ideal
+  [c/c] dim 1 free ['m'] pt ['-101', '0', '2']: excluded: unit ideal
+  [c/c] dim 2 free ['d', 'm'] pt ['-607/6', '1/3', '2']: excluded: the exponent conditions miss the cell (rational roots of d + 2)
+  [c/c] dim 1 free ['m'] pt ['-5/6', '5/6', '2']: excluded: no rational exponent root in the cell
+  [c/c] dim 2 free ['d', 'm'] pt ['-1', '251/2', '253/2']: survives on an exponent curve: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+      E1: 2*m^2+5*m*d+3*d^2+6*m+8*d+4,X*L*m-8*Z*b,3*X*L*d^2+16*Z*b*m+8*X*L*d+40*Z*b*d+4*X*L+48*Z*b
+      E2: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+  [c/c] dim 2 free ['d', 'm'] pt ['250/3', '500/3', '252']: survives on an exponent curve: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+      E1: 2*m^2+5*m*d+3*d^2+6*m+8*d+4,X*L*m-8*Z*b,3*X*L*d^2+16*Z*b*m+8*X*L*d+40*Z*b*d+4*X*L+48*Z*b
+      E2: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+  [c/c] dim 1 free ['m'] pt ['125', '125', '252']: excluded: no rational exponent root in the cell
+  [c/c] dim 2 free ['d', 'm'] pt ['197', '-197/2', '396']: excluded: unit ideal
+  [c/c] dim 1 free ['m'] pt ['-134', '2', '0']: excluded: unit ideal
+  [c/c] dim 2 free ['w', 'm'] pt ['-134', '2', '1/2']: excluded: unit ideal
+  [c/c] dim 2 free ['w', 'm'] pt ['-134', '2', '-133']: excluded: unit ideal
+  [c/c] dim 0 free [] pt ['-2', '2', '0']: excluded: unit ideal
+  [c/c] dim 1 free ['w'] pt ['-2', '2', '3/2']: excluded: unit ideal
+  [c/c] dim 1 free ['w'] pt ['-2', '2', '-133']: excluded: unit ideal
+  [c/c] dim 1 free ['d'] pt ['-2', '86', '-84']: excluded: no rational exponent root in the cell
+  [c/c] dim 2 free ['w', 'd'] pt ['-2', '86', '1']: excluded: no rational exponent point in the cell
+  [c/c] dim 2 free ['w', 'd'] pt ['-2', '429/5', '-512/5']: excluded: unit ideal
+  [c/c] dim 1 free ['m'] pt ['-3/2', '3/2', '3/2']: survives
+      E1: 3*L*m+6*Z*m+2*L+4*Z,3*X*Z*m+X*L+2*X*Z+3,X*L^2+2*X*L*Z+3*L+6*Z
+      E2: 0
+  [c/c] dim 0 free [] pt ['-1', '1', '1']: survives
+      E1: L+4*Z,X+8*Z,16*Z^2+1
+      E2: 0
+  [c/c] dim 1 free ['m'] pt ['-1/2', '1/2', '1']: excluded: no rational exponent root in the cell
+  [c/c] dim 2 free ['w', 'm'] pt ['-7/20', '7/20', '37/30']: survives on an exponent curve: m*w-2*w^2+2*w
+      E1: m*w-2*w^2+2*w,X*L*m-2,X*L*w^2-X*L*w-w
+      E2: m*w-2*w^2+2*w
+  [c/c] dim 1 free ['m'] pt ['-3/2', '3/2', '1/2']: excluded: no rational exponent root in the cell
+  [c/c] dim 2 free ['w', 'm'] pt ['-5/3', '5/3', '1']: excluded: no rational exponent point in the cell
+  [c/c] dim 1 free ['m'] pt ['-1/2', '1/2', '1/2']: excluded: unit ideal
+  [c/c] dim 2 free ['w', 'm'] pt ['-1/3', '1/3', '5/9']: excluded: unit ideal
+  [c/c] dim 2 free ['w', 'm'] pt ['-1', '1', '-659/5']: excluded: unit ideal
+  [c/c] dim 1 free ['m'] pt ['171/2', '171/2', '171/2']: survives
+      E1: 2*X-L-2*Z,L*m+L+2*Z
+      E2: 0
+  [c/c] dim 0 free [] pt ['1', '1', '1']: survives
+      E1: 2*X+L,64*L^2*Z+192*L*Z^2+128*Z^3+29*L+58*Z
+      E2: 0
+  [c/c] dim 2 free ['w', 'm'] pt ['854/15', '854/15', '344/5']: excluded: no rational exponent point in the cell
+  [c/c] dim 1 free ['m'] pt ['2/3', '2/3', '1']: survives
+      E1: L*m+2*X,24*Z^2*m^2+40*Z^2*m+6*m^2+14*m+9,48*X*Z^2*m+80*X*Z^2+12*X*m+28*X-9*L,96*X^2*Z^2-80*X*L*Z^2+24*X^2-28*X*L+9*L^2
+      E2: 0
+  [c/c] dim 2 free ['w', 'm'] pt ['341/3', '341/3', '1']: survives on an exponent curve: 13*m^2*w-13*m*w^2-12*m^2+51*m*w-13*w^2-36*m+38*w-24;13*m^3-13*m*w^2+35*m^2+30*m*w-13*w^2+14*m+30*w-8;1521*m*w^3-12168*m*w^2+1521*w^3+3648*m^2+22040*m*w-12168*w^2-5280*m+22040*w-8928
+      E1: L*m+2*X,13*m^2*w-13*m*w^2-12*m^2+51*m*w-13*w^2-36*m+38*w-24,26*X*m*w-26*X*w^2+13*L*w^2-24*X*m+102*X*w-38*L*w-72*X+24*L,13*m^3-13*m*w^2+35*m^2+30*m*w-13*w^2+14*m+30*w-8,26*X*m^2-26*X*w^2+13*L*w^2+70*X*m+60*X*w-30*L*w+28*X+8*L,26*X^2*m-26*X^2*w+21*X*L*w-4*L^2*w+94*X^2-50*X*L+8*L^2,1521*m*w^3-12168*m*w^2+1521*w^3+3648*m^2+22040*m*w-12168*w^2-5280*m+22040*w-8928,3042*X*w^3-1521*L*w^3-24336*X*w^2+12168*L*w^2+7296*X*m+44080*X*w-22040*L*w-10560*X+8928*L,26*X*L*w^2-13*L^2*w^2+52*X^2*w-102*X*L*w+38*L^2*w-48*X^2+72*X*L-24*L^2,6084*X^2*w^2-1521*L^2*w^2-30420*X^2*w+12998*X*L*w+1106*L^2*w+37488*X^2-23784*X
+      E2: 13*m^2*w-13*m*w^2-12*m^2+51*m*w-13*w^2-36*m+38*w-24,13*m^3-13*m*w^2+35*m^2+30*m*w-13*w^2+14*m+30*w-8,1521*m*w^3-12168*m*w^2+1521*w^3+3648*m^2+22040*m*w-12168*w^2-5280*m+22040*w-8928
+  [c/c] dim 1 free ['m'] pt ['171/2', '171/2', '-167/2']: survives
+      E1: L*m+2*X,256*X*Z*m^3+448*X*Z*m^2-5*m^3-320*X*Z+64*L*Z-21*m^2-24*m-8,256*X^2*Z*m^2+448*X^2*Z*m+160*X*L*Z-32*L^2*Z-5*X*m^2-21*X*m-24*X+4*L,256*X^3*Z*m+448*X^3*Z-80*X*L^2*Z+16*L^3*Z-5*X^2*m-21*X^2+12*X*L-2*L^2,512*X^4*Z-448*X^3*L*Z+80*X*L^3*Z-16*L^4*Z-10*X^3+21*X^2*L-12*X*L^2+2*L^3
+      E2: 0
+  [c/c] dim 1 free ['m'] pt ['5/6', '5/6', '5/6']: survives
+      E1: L*m+2*X,5*X*m^2-10*Z*m^2+21*X*m-32*Z*m+24*X-4*L-16*Z,5*X^2*m-10*X*Z*m+21*X^2-12*X*L+2*L^2-32*X*Z+8*L*Z,10*X^3-21*X^2*L+12*X*L^2-2*L^3-20*X^2*Z+32*X*L*Z-8*L^2*Z
+      E2: 0
+  [c/c] dim 2 free ['w', 'm'] pt ['4/7', '4/7', '37/42']: survives on an exponent curve: 6*m^2-w^2+14*m+2*w+8
+      E1: 6*m^2-w^2+14*m+2*w+8,L*m+2*X,L*w^2+12*X*m-2*L*w+28*X-8*L
+      E2: 6*m^2-w^2+14*m+2*w+8
+  [c/c] dim 2 free ['w', 'm'] pt ['1031/15', '1031/15', '-203/3']: excluded: the exponent conditions miss the cell (rational roots of 5*m**3 + 21*m**2 + 24*m + 8)
+  [c/c:m0] dim 0 free [] pt ['0', '0', '2']: survives
+      E1: 52*L^2+52*Z*b+5,13*X*L-4,X^2-4*Z*b-1,52*L*Z*b-4*X+13*L,52*X*Z*b+5*X+16*L,2704*Z^2*b^2+936*Z*b+129
+      E2: 0
+  [c/c:m0] dim 1 free ['d'] pt ['0', '-1', '2']: excluded: unit ideal
+  [c/c:m0] dim 1 free ['d'] pt ['0', '1', '3']: excluded: unit ideal
+  [c/c:m0] dim 1 free ['d'] pt ['0', '42', '86']: excluded: unit ideal
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '20', '86']: excluded: unit ideal
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '84', '114']: excluded: unit ideal
+  [c/c:m0] dim 1 free ['w'] pt ['0', '0', '7/6']: excluded: no rational exponent root in the cell
+  [c/c:m0] dim 0 free [] pt ['0', '0', '1']: survives
+      E1: X^2-1,9*X*L^2+32*X*Z^2-16*L*Z^2+16*X-26*L,16*X*L*Z^2+26*X*L-9*L^2-32*Z^2-16,512*X*Z^4-256*L*Z^4+81*L^3+1088*X*Z^2-544*L*Z^2+416*X-532*L,256*L^2*Z^4-81*L^4+256*L^2*Z^2-1024*Z^4+388*L^2-1024*Z^2-256
+      E2: 0
+  [c/c:m0] dim 0 free [] pt ['0', '0', '0']: survives
+      E1: X^2-1
+      E2: 0
+  [c/c:m0] dim 1 free ['w'] pt ['0', '0', '-85']: survives
+      E1: X^2-1
+      E2: 0
+  [c/c:m0] dim 1 free ['w'] pt ['0', '0', '5/6']: survives
+      E1: X^2-1,L^2*w^2+2*X*L*w-2*L^2*w+24*X*L-8*L^2-16
+      E2: 0
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '-5/12', '7/6']: excluded: unit ideal
+  [c/c:m0] dim 1 free ['d'] pt ['0', '-1/2', '1']: survives
+      E1: 2*Z^2+1,X^2-1
+      E2: 0
+  [c/c:m0] dim 1 free ['d'] pt ['0', '-87', '0']: survives
+      E1: X^2-1
+      E2: 0
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '-1', '-85']: survives
+      E1: X^2-1
+      E2: 0
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '-5/6', '1/3']: excluded: unit ideal
+  [c/c:m0] dim 1 free ['d'] pt ['0', '87', '87']: survives
+      E1: 3*L*d^2+6*Z*d^2-2*L*d-4*Z*d
+      E2: 0
+  [c/c:m0] dim 0 free [] pt ['0', '1', '1']: survives
+      E1: L+4*Z,16*Z^2+1
+      E2: 0
+  [c/c:m0] dim 1 free ['d'] pt ['0', '3/4', '1']: excluded: no rational exponent root in the cell
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '25/24', '4/3']: survives on an exponent curve: d*w+2*w^2-2*w
+      E1: d*w+2*w^2-2*w
+      E2: d*w+2*w^2-2*w
+  [c/c:m0] dim 1 free ['d'] pt ['0', '171/2', '-167/2']: excluded: no rational exponent root in the cell
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '341/3', '-166/3']: excluded: no rational exponent point in the cell
+  [c/c:m0] dim 1 free ['d'] pt ['0', '1/2', '1/2']: excluded: no rational exponent root in the cell
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '7/15', '3/5']: excluded: no rational exponent point in the cell
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '341/5', '-507/5']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '102', '102']: excluded: no rational exponent root in the cell
+  [c0/c0:all] dim 0 free [] pt ['0', '2', '2']: survives
+      E1: L+2*Z,2*Z*b+1
+      E2: 0
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '-1/2', '2']: excluded: unit ideal
+  [c0/c0:all] dim 0 free [] pt ['0', '0', '2']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '1/2', '2']: excluded: no rational exponent root in the cell
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '50', '102']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '-76', '102']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '76', '102']: excluded: unit ideal
+  [c0/c0:all] dim 0 free [] pt ['0', '2', '0']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['w'] pt ['0', '2', '1/2']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['w'] pt ['0', '2', '-1']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '103', '-2']: excluded: unit ideal
+  [c0/c0:all] dim 0 free [] pt ['0', '4', '-2']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['w'] pt ['0', '4', '-102']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '103', '-102']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '3', '-1']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '416/5', '0']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '3', '-102']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['w'] pt ['0', '0', '7/6']: excluded: unit ideal
+  [c0/c0:all] dim 0 free [] pt ['0', '0', '1']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '-17/4', '1']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '-1/6', '10/9']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '3/2', '3/2']: excluded: unit ideal
+  [c0/c0:all] dim 0 free [] pt ['0', '1', '1']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '2/3', '1']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '1', '3/2']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '3/2', '1/2']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '5/3', '2/3']: excluded: unit ideal
+  [c0/c0:all] dim 0 free [] pt ['0', '0', '0']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['w'] pt ['0', '0', '-101']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['w'] pt ['0', '0', '5/6']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '-5/2', '0']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '-1/2', '-101']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '-1/3', '1/3']: excluded: unit ideal
+  [c0/c0:all] dim 1 free ['d'] pt ['0', '1/2', '1/2']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '5/12', '7/12']: excluded: unit ideal
+  [c0/c0:all] dim 2 free ['w', 'd'] pt ['0', '1', '-403/5']: excluded: unit ideal
+  [d/d] dim 2 free ['d', 'm'] pt ['-106', '106', '106']: excluded: the exponent conditions miss the cell (rational roots of 3*d**2 - 2*d)
+  [d/d] dim 1 free ['m'] pt ['-106', '2', '2']: survives
+      E1: L+2*Z,2*Z*b-1
+      E2: 0
+  [d/d] dim 0 free [] pt ['-2', '2', '2']: survives
+      E1: L+2*Z,2*X*Z+2*Z*b-1
+      E2: 0
+  [d/d] dim 1 free ['d'] pt ['-2', '106', '106']: survives
+      E1: X*L-L*b-4*Z*b,3*L*d^2+6*Z*d^2-2*L*d-4*Z*d,3*X*d^2+3*b*d^2-2*X*d-2*b*d
+      E2: 0
+  [d/d] dim 2 free ['d', 'm'] pt ['-101', '-101', '2']: excluded: unit ideal
+  [d/d] dim 1 free ['m'] pt ['-101', '0', '2']: excluded: unit ideal
+  [d/d] dim 2 free ['d', 'm'] pt ['-607/6', '1/3', '2']: excluded: the exponent conditions miss the cell (rational roots of d + 2)
+  [d/d] dim 1 free ['m'] pt ['-5/6', '5/6', '2']: excluded: no rational exponent root in the cell
+  [d/d] dim 2 free ['d', 'm'] pt ['-1', '251/2', '253/2']: survives on an exponent curve: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+      E1: 2*m^2+5*m*d+3*d^2+6*m+8*d+4,X*L*m+8*Z*b,3*X*L*d^2-16*Z*b*m+8*X*L*d-40*Z*b*d+4*X*L-48*Z*b
+      E2: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+  [d/d] dim 2 free ['d', 'm'] pt ['250/3', '500/3', '252']: survives on an exponent curve: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+      E1: 2*m^2+5*m*d+3*d^2+6*m+8*d+4,X*L*m+8*Z*b,3*X*L*d^2-16*Z*b*m+8*X*L*d-40*Z*b*d+4*X*L-48*Z*b
+      E2: 2*m^2+5*m*d+3*d^2+6*m+8*d+4
+  [d/d] dim 1 free ['m'] pt ['125', '125', '252']: excluded: no rational exponent root in the cell
+  [d/d] dim 2 free ['d', 'm'] pt ['197', '-197/2', '396']: excluded: unit ideal
+  [d/d] dim 1 free ['m'] pt ['-134', '2', '0']: excluded: unit ideal
+  [d/d] dim 2 free ['w', 'm'] pt ['-134', '2', '1/2']: excluded: unit ideal
+  [d/d] dim 2 free ['w', 'm'] pt ['-134', '2', '-133']: excluded: unit ideal
+  [d/d] dim 0 free [] pt ['-2', '2', '0']: excluded: unit ideal
+  [d/d] dim 1 free ['w'] pt ['-2', '2', '3/2']: excluded: unit ideal
+  [d/d] dim 1 free ['w'] pt ['-2', '2', '-133']: excluded: unit ideal
+  [d/d] dim 1 free ['d'] pt ['-2', '86', '-84']: excluded: no rational exponent root in the cell
+  [d/d] dim 2 free ['w', 'd'] pt ['-2', '86', '1']: excluded: no rational exponent point in the cell
+  [d/d] dim 2 free ['w', 'd'] pt ['-2', '429/5', '-512/5']: excluded: unit ideal
+  [d/d] dim 1 free ['m'] pt ['-3/2', '3/2', '3/2']: survives
+      E1: 3*L*m+6*Z*m+2*L+4*Z,3*X*Z*m+X*L+2*X*Z+3,X*L^2+2*X*L*Z+3*L+6*Z
+      E2: 0
+  [d/d] dim 0 free [] pt ['-1', '1', '1']: survives
+      E1: L+4*Z,X+8*Z,16*Z^2+1
+      E2: 0
+  [d/d] dim 1 free ['m'] pt ['-1/2', '1/2', '1']: excluded: no rational exponent root in the cell
+  [d/d] dim 2 free ['w', 'm'] pt ['-7/20', '7/20', '37/30']: survives on an exponent curve: m*w-2*w^2+2*w
+      E1: m*w-2*w^2+2*w,X*L*m-2,X*L*w^2-X*L*w-w
+      E2: m*w-2*w^2+2*w
+  [d/d] dim 1 free ['m'] pt ['-3/2', '3/2', '1/2']: excluded: no rational exponent root in the cell
+  [d/d] dim 2 free ['w', 'm'] pt ['-5/3', '5/3', '1']: excluded: no rational exponent point in the cell
+  [d/d] dim 1 free ['m'] pt ['-1/2', '1/2', '1/2']: excluded: unit ideal
+  [d/d] dim 2 free ['w', 'm'] pt ['-1/3', '1/3', '5/9']: excluded: unit ideal
+  [d/d] dim 2 free ['w', 'm'] pt ['-1', '1', '-659/5']: excluded: unit ideal
+  [d/d] dim 1 free ['m'] pt ['171/2', '171/2', '171/2']: survives
+      E1: 2*X-L-2*Z,L*m+L+2*Z
+      E2: 0
+  [d/d] dim 0 free [] pt ['1', '1', '1']: survives
+      E1: 2*X+L,64*L^2*Z+192*L*Z^2+128*Z^3+29*L+58*Z
+      E2: 0
+  [d/d] dim 2 free ['w', 'm'] pt ['854/15', '854/15', '344/5']: excluded: no rational exponent point in the cell
+  [d/d] dim 1 free ['m'] pt ['2/3', '2/3', '1']: survives
+      E1: L*m+2*X,24*Z^2*m^2+40*Z^2*m+6*m^2+14*m+9,48*X*Z^2*m+80*X*Z^2+12*X*m+28*X-9*L,96*X^2*Z^2-80*X*L*Z^2+24*X^2-28*X*L+9*L^2
+      E2: 0
+  [d/d] dim 2 free ['w', 'm'] pt ['341/3', '341/3', '1']: survives on an exponent curve: 13*m^2*w-13*m*w^2-12*m^2+51*m*w-13*w^2-36*m+38*w-24;13*m^3-13*m*w^2+35*m^2+30*m*w-13*w^2+14*m+30*w-8;1521*m*w^3-12168*m*w^2+1521*w^3+3648*m^2+22040*m*w-12168*w^2-5280*m+22040*w-8928
+      E1: L*m+2*X,13*m^2*w-13*m*w^2-12*m^2+51*m*w-13*w^2-36*m+38*w-24,26*X*m*w-26*X*w^2+13*L*w^2-24*X*m+102*X*w-38*L*w-72*X+24*L,13*m^3-13*m*w^2+35*m^2+30*m*w-13*w^2+14*m+30*w-8,26*X*m^2-26*X*w^2+13*L*w^2+70*X*m+60*X*w-30*L*w+28*X+8*L,26*X^2*m-26*X^2*w+21*X*L*w-4*L^2*w+94*X^2-50*X*L+8*L^2,1521*m*w^3-12168*m*w^2+1521*w^3+3648*m^2+22040*m*w-12168*w^2-5280*m+22040*w-8928,3042*X*w^3-1521*L*w^3-24336*X*w^2+12168*L*w^2+7296*X*m+44080*X*w-22040*L*w-10560*X+8928*L,26*X*L*w^2-13*L^2*w^2+52*X^2*w-102*X*L*w+38*L^2*w-48*X^2+72*X*L-24*L^2,6084*X^2*w^2-1521*L^2*w^2-30420*X^2*w+12998*X*L*w+1106*L^2*w+37488*X^2-23784*X
+      E2: 13*m^2*w-13*m*w^2-12*m^2+51*m*w-13*w^2-36*m+38*w-24,13*m^3-13*m*w^2+35*m^2+30*m*w-13*w^2+14*m+30*w-8,1521*m*w^3-12168*m*w^2+1521*w^3+3648*m^2+22040*m*w-12168*w^2-5280*m+22040*w-8928
+  [d/d] dim 1 free ['m'] pt ['171/2', '171/2', '-167/2']: survives
+      E1: L*m+2*X,256*X*Z*m^3+448*X*Z*m^2-5*m^3-320*X*Z+64*L*Z-21*m^2-24*m-8,256*X^2*Z*m^2+448*X^2*Z*m+160*X*L*Z-32*L^2*Z-5*X*m^2-21*X*m-24*X+4*L,256*X^3*Z*m+448*X^3*Z-80*X*L^2*Z+16*L^3*Z-5*X^2*m-21*X^2+12*X*L-2*L^2,512*X^4*Z-448*X^3*L*Z+80*X*L^3*Z-16*L^4*Z-10*X^3+21*X^2*L-12*X*L^2+2*L^3
+      E2: 0
+  [d/d] dim 1 free ['m'] pt ['5/6', '5/6', '5/6']: survives
+      E1: L*m+2*X,5*X*m^2-10*Z*m^2+21*X*m-32*Z*m+24*X-4*L-16*Z,5*X^2*m-10*X*Z*m+21*X^2-12*X*L+2*L^2-32*X*Z+8*L*Z,10*X^3-21*X^2*L+12*X*L^2-2*L^3-20*X^2*Z+32*X*L*Z-8*L^2*Z
+      E2: 0
+  [d/d] dim 2 free ['w', 'm'] pt ['4/7', '4/7', '37/42']: survives on an exponent curve: 6*m^2-w^2+14*m+2*w+8
+      E1: 6*m^2-w^2+14*m+2*w+8,L*m+2*X,L*w^2+12*X*m-2*L*w+28*X-8*L
+      E2: 6*m^2-w^2+14*m+2*w+8
+  [d/d] dim 2 free ['w', 'm'] pt ['1031/15', '1031/15', '-203/3']: excluded: the exponent conditions miss the cell (rational roots of 5*m**3 + 21*m**2 + 24*m + 8)
+  [d/d:m0] dim 0 free [] pt ['0', '0', '2']: survives
+      E1: 52*L^2-52*Z*b+5,13*X*L-4,X^2+4*Z*b-1,52*L*Z*b+4*X-13*L,52*X*Z*b-5*X-16*L,2704*Z^2*b^2-936*Z*b+129
+      E2: 0
+  [d/d:m0] dim 1 free ['d'] pt ['0', '-1', '2']: excluded: unit ideal
+  [d/d:m0] dim 1 free ['d'] pt ['0', '1', '3']: excluded: unit ideal
+  [d/d:m0] dim 1 free ['d'] pt ['0', '42', '86']: excluded: unit ideal
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '20', '86']: excluded: unit ideal
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '84', '114']: excluded: unit ideal
+  [d/d:m0] dim 1 free ['w'] pt ['0', '0', '7/6']: excluded: no rational exponent root in the cell
+  [d/d:m0] dim 0 free [] pt ['0', '0', '1']: survives
+      E1: X^2-1,9*X*L^2+32*X*Z^2-16*L*Z^2+16*X-26*L,16*X*L*Z^2+26*X*L-9*L^2-32*Z^2-16,512*X*Z^4-256*L*Z^4+81*L^3+1088*X*Z^2-544*L*Z^2+416*X-532*L,256*L^2*Z^4-81*L^4+256*L^2*Z^2-1024*Z^4+388*L^2-1024*Z^2-256
+      E2: 0
+  [d/d:m0] dim 0 free [] pt ['0', '0', '0']: survives
+      E1: X^2-1
+      E2: 0
+  [d/d:m0] dim 1 free ['w'] pt ['0', '0', '-85']: survives
+      E1: X^2-1
+      E2: 0
+  [d/d:m0] dim 1 free ['w'] pt ['0', '0', '5/6']: survives
+      E1: X^2-1,L^2*w^2+2*X*L*w-2*L^2*w+24*X*L-8*L^2-16
+      E2: 0
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '-5/12', '7/6']: excluded: unit ideal
+  [d/d:m0] dim 1 free ['d'] pt ['0', '-1/2', '1']: survives
+      E1: 2*Z^2+1,X^2-1
+      E2: 0
+  [d/d:m0] dim 1 free ['d'] pt ['0', '-87', '0']: survives
+      E1: X^2-1
+      E2: 0
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '-1', '-85']: survives
+      E1: X^2-1
+      E2: 0
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '-5/6', '1/3']: excluded: unit ideal
+  [d/d:m0] dim 1 free ['d'] pt ['0', '87', '87']: survives
+      E1: 3*L*d^2+6*Z*d^2-2*L*d-4*Z*d
+      E2: 0
+  [d/d:m0] dim 0 free [] pt ['0', '1', '1']: survives
+      E1: L+4*Z,16*Z^2+1
+      E2: 0
+  [d/d:m0] dim 1 free ['d'] pt ['0', '3/4', '1']: excluded: no rational exponent root in the cell
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '25/24', '4/3']: survives on an exponent curve: d*w+2*w^2-2*w
+      E1: d*w+2*w^2-2*w
+      E2: d*w+2*w^2-2*w
+  [d/d:m0] dim 1 free ['d'] pt ['0', '171/2', '-167/2']: excluded: no rational exponent root in the cell
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '341/3', '-166/3']: excluded: no rational exponent point in the cell
+  [d/d:m0] dim 1 free ['d'] pt ['0', '1/2', '1/2']: excluded: no rational exponent root in the cell
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '7/15', '3/5']: excluded: no rational exponent point in the cell
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '341/5', '-507/5']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '102', '102']: excluded: no rational exponent root in the cell
+  [d0/d0:all] dim 0 free [] pt ['0', '2', '2']: survives
+      E1: L+2*Z,2*Z*b-1
+      E2: 0
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '-1/2', '2']: excluded: unit ideal
+  [d0/d0:all] dim 0 free [] pt ['0', '0', '2']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '1/2', '2']: excluded: no rational exponent root in the cell
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '50', '102']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '-76', '102']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '76', '102']: excluded: unit ideal
+  [d0/d0:all] dim 0 free [] pt ['0', '2', '0']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['w'] pt ['0', '2', '1/2']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['w'] pt ['0', '2', '-1']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '103', '-2']: excluded: unit ideal
+  [d0/d0:all] dim 0 free [] pt ['0', '4', '-2']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['w'] pt ['0', '4', '-102']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '103', '-102']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '3', '-1']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '416/5', '0']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '3', '-102']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['w'] pt ['0', '0', '7/6']: excluded: unit ideal
+  [d0/d0:all] dim 0 free [] pt ['0', '0', '1']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '-17/4', '1']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '-1/6', '10/9']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '3/2', '3/2']: excluded: unit ideal
+  [d0/d0:all] dim 0 free [] pt ['0', '1', '1']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '2/3', '1']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '1', '3/2']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '3/2', '1/2']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '5/3', '2/3']: excluded: unit ideal
+  [d0/d0:all] dim 0 free [] pt ['0', '0', '0']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['w'] pt ['0', '0', '-101']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['w'] pt ['0', '0', '5/6']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '-5/2', '0']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '-1/2', '-101']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '-1/3', '1/3']: excluded: unit ideal
+  [d0/d0:all] dim 1 free ['d'] pt ['0', '1/2', '1/2']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '5/12', '7/12']: excluded: unit ideal
+  [d0/d0:all] dim 2 free ['w', 'd'] pt ['0', '1', '-403/5']: excluded: unit ideal
+  stage 1: examined 202, excluded 148, surviving 54, skipped (parent excluded) 0  [17 s]
+
+######## stage 2: rows ['S', 'C3', 'L4_W11', 'W30', 'W31']
+  plane c:m0: 29 cells (1.3 s)
+  plane c:(-4, 0, 0, 0)=(-2, 0, 0, 1): 0 cells (0.1 s)
+  plane c:(-4, 0, 0, 0)=(-2, 0, 1, 0): 0 cells (0.1 s)
+  plane c:(-4, 0, 0, 0)=(-2, 1, 0, 0): 0 cells (0.1 s)
+  plane c:(-4, 0, 0, 0)=(0, 1, 1, 0): 0 cells (0.2 s)
+  plane c:(-4, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.1 s)
+  plane c:(-2, 0, 0, 1)=(-2, 0, 1, 0): 4 cells (0.1 s)
+  plane c:(-2, 0, 0, 1)=(-2, 1, 0, 0): 0 cells (0.1 s)
+  plane c:(-2, 0, 0, 1)=(0, 0, 0, 0): 12 cells (0.3 s)
+  plane c:(-2, 0, 0, 1)=(0, 1, 1, 0): 6 cells (0.2 s)
+  plane c:(-2, 0, 0, 1)=(0, 2, 0, 0): 2 cells (0.2 s)
+  plane c:(-2, 0, 1, 0)=(-2, 1, 0, 0): 0 cells (0.1 s)
+  plane c:(-2, 0, 1, 0)=(0, 0, 0, 0): 8 cells (0.2 s)
+  plane c:(-2, 0, 1, 0)=(0, 1, 1, 0): 8 cells (0.2 s)
+  plane c:(-2, 0, 1, 0)=(0, 2, 0, 0): 0 cells (0.2 s)
+  plane c:(-2, 1, 0, 0)=(0, 0, 0, 0): 0 cells (0.1 s)
+  plane c:(-2, 1, 0, 0)=(0, 1, 1, 0): 0 cells (0.1 s)
+  plane c:(-2, 1, 0, 0)=(0, 2, 0, 0): 0 cells (0.1 s)
+  plane c:(0, 0, 0, 0)=(0, 1, 1, 0): 16 cells (0.3 s)
+  plane c:(0, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.2 s)
+  plane c:(0, 1, 1, 0)=(0, 2, 0, 0): 12 cells (0.7 s)
+  plane d:m0: 29 cells (1.3 s)
+  plane d:(-4, 0, 0, 0)=(-2, 0, 0, 1): 0 cells (0.1 s)
+  plane d:(-4, 0, 0, 0)=(-2, 0, 1, 0): 0 cells (0.1 s)
+  plane d:(-4, 0, 0, 0)=(-2, 1, 0, 0): 0 cells (0.1 s)
+  plane d:(-4, 0, 0, 0)=(0, 1, 1, 0): 0 cells (0.2 s)
+  plane d:(-4, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.1 s)
+  plane d:(-2, 0, 0, 1)=(-2, 0, 1, 0): 4 cells (0.1 s)
+  plane d:(-2, 0, 0, 1)=(-2, 1, 0, 0): 0 cells (0.1 s)
+  plane d:(-2, 0, 0, 1)=(0, 0, 0, 0): 12 cells (0.3 s)
+  plane d:(-2, 0, 0, 1)=(0, 1, 1, 0): 6 cells (0.2 s)
+  plane d:(-2, 0, 0, 1)=(0, 2, 0, 0): 2 cells (0.2 s)
+  plane d:(-2, 0, 1, 0)=(-2, 1, 0, 0): 0 cells (0.1 s)
+  plane d:(-2, 0, 1, 0)=(0, 0, 0, 0): 8 cells (0.2 s)
+  plane d:(-2, 0, 1, 0)=(0, 1, 1, 0): 8 cells (0.2 s)
+  plane d:(-2, 0, 1, 0)=(0, 2, 0, 0): 0 cells (0.2 s)
+  plane d:(-2, 1, 0, 0)=(0, 0, 0, 0): 0 cells (0.1 s)
+  plane d:(-2, 1, 0, 0)=(0, 1, 1, 0): 0 cells (0.1 s)
+  plane d:(-2, 1, 0, 0)=(0, 2, 0, 0): 0 cells (0.1 s)
+  plane d:(0, 0, 0, 0)=(0, 1, 1, 0): 16 cells (0.3 s)
+  plane d:(0, 0, 0, 0)=(0, 2, 0, 0): 0 cells (0.1 s)
+  plane d:(0, 1, 1, 0)=(0, 2, 0, 0): 12 cells (0.7 s)
+  plane c0:all: 53 cells (0.8 s)
+  plane d0:all: 53 cells (0.8 s)
+  tiling check (exact): 22 planes, 390 pieces, 540 overlapping-box pairs disjoint, areas add up, one top per row on every piece
+  coverage self-check: 2468 random points, 0 with a signature not enumerated
+  [c/c] dim 1 free ['m'] pt ['-230', '2', '2']: survives
+      E1: L+2*Z,2*Z*b+1
+      E2: 0
+  [c/c] dim 0 free [] pt ['-2', '2', '2']: survives
+      E1: L+2*Z,2*X*Z-2*Z*b-1
+      E2: 0
+  [c/c] dim 1 free ['d'] pt ['-2', '230', '230']: survives
+      E1: L*d+2*Z*d,X*d-b*d,X*L+L*b+4*Z*b,4*X*Z^2-L^2*b-6*L*Z*b-12*Z^2*b,X^2*Z-2*X*Z*b+L*b^2+3*Z*b^2,L^3+6*L^2*Z+16*L*Z^2+16*Z^3,X^3-X^2*b+X*b^2-b^3
+      E2: 0
+  [c/c] dim 2 free ['d', 'm'] pt ['-1', '571/2', '573/2']: excluded: no rational exponent point in the cell
+  [c/c] dim 2 free ['d', 'm'] pt ['190', '380', '572']: excluded: no rational exponent point in the cell
+  [c/c] dim 1 free ['m'] pt ['-3/2', '3/2', '3/2']: survives
+      E1: L+2*Z,X*Z*m+1
+      E2: 0
+  [c/c] dim 0 free [] pt ['-1', '1', '1']: survives
+      E1: L+4*Z,X+8*Z,16*Z^2+1
+      E2: 0
+  [c/c] dim 2 free ['w', 'm'] pt ['-7/20', '7/20', '37/30']: excluded: no rational exponent point in the cell
+  [c/c] dim 1 free ['m'] pt ['395/2', '395/2', '395/2']: survives
+      E1: 2*X-L-2*Z,L*m+L+2*Z
+      E2: 0
+  [c/c] dim 0 free [] pt ['1', '1', '1']: survives
+      E1: 2*X+L,64*L^2*Z+192*L*Z^2+128*Z^3+29*L+58*Z,115808*L^3-694848*L*Z^2-463232*Z^3-75263*L-150526*Z,441923328*Z^4-146667213*L^2-118198940*L*Z+395583484*Z^2-421120,220961664*L*Z^3+46543959*L^2+74720390*L*Z-82047568*Z^2+421120
+      E2: 0
+  [c/c] dim 1 free ['m'] pt ['2/3', '2/3', '1']: excluded: no rational exponent root in the cell
+  [c/c] dim 2 free ['w', 'm'] pt ['263', '263', '1']: excluded: the exponent conditions miss the cell (rational roots of 3*m**2 + 5*m + 2)
+  [c/c] dim 1 free ['m'] pt ['395/2', '395/2', '-391/2']: excluded: no rational exponent root in the cell
+  [c/c] dim 1 free ['m'] pt ['1/4', '1/4', '1/4']: excluded: no rational exponent root in the cell
+  [c/c] dim 2 free ['w', 'm'] pt ['4/7', '4/7', '37/42']: excluded: no rational exponent point in the cell
+  [c/c:m0] dim 0 free [] pt ['0', '0', '2']: excluded: unit ideal
+  [c/c:m0] dim 0 free [] pt ['0', '0', '1']: survives
+      E1: 10*X*L-3*L^2-8,X^2-1,8*X*Z^2-4*L*Z^2-2*X+L,9*L^3+80*X-76*L,4*L^2*Z^2-L^2-16*Z^2+4
+      E2: 0
+  [c/c:m0] dim 0 free [] pt ['0', '0', '0']: survives
+      E1: X^2-1,5*X*L^2-L^3+4*X-8*L,L^4+36*X*L-17*L^2-20
+      E2: 0
+  [c/c:m0] dim 1 free ['w'] pt ['0', '0', '-197']: survives
+      E1: X^2-1,5*X*L^2-L^3+4*X-8*L,L^4+36*X*L-17*L^2-20
+      E2: 0
+  [c/c:m0] dim 1 free ['w'] pt ['0', '0', '5/6']: excluded: no rational exponent root in the cell
+  [c/c:m0] dim 1 free ['d'] pt ['0', '-199', '1']: excluded: unit ideal
+  [c/c:m0] dim 1 free ['d'] pt ['0', '-199', '0']: excluded: unit ideal
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '-1', '-197']: excluded: unit ideal
+  [c/c:m0] dim 1 free ['d'] pt ['0', '199', '199']: survives
+      E1: L*d+2*Z*d,L^4+10*L^3*Z+40*L^2*Z^2+80*L*Z^3+64*Z^4
+      E2: 0
+  [c/c:m0] dim 0 free [] pt ['0', '1', '1']: survives
+      E1: L+4*Z,16*Z^2+1
+      E2: 0
+  [c/c:m0] dim 2 free ['w', 'd'] pt ['0', '25/24', '4/3']: excluded: no rational exponent point in the cell
+  [c0/c0:all] dim 0 free [] pt ['0', '2', '2']: survives
+      E1: L+2*Z,2*Z*b+1
+      E2: 0
+  [d/d] dim 1 free ['m'] pt ['-230', '2', '2']: survives
+      E1: L+2*Z,2*Z*b-1
+      E2: 0
+  [d/d] dim 0 free [] pt ['-2', '2', '2']: survives
+      E1: L+2*Z,2*X*Z+2*Z*b-1
+      E2: 0
+  [d/d] dim 1 free ['d'] pt ['-2', '230', '230']: survives
+      E1: L*d+2*Z*d,X*d+b*d,X*L-L*b-4*Z*b,4*X*Z^2+L^2*b+6*L*Z*b+12*Z^2*b,X^2*Z+2*X*Z*b+L*b^2+3*Z*b^2,L^3+6*L^2*Z+16*L*Z^2+16*Z^3,X^3+X^2*b+X*b^2+b^3
+      E2: 0
+  [d/d] dim 2 free ['d', 'm'] pt ['-1', '571/2', '573/2']: excluded: no rational exponent point in the cell
+  [d/d] dim 2 free ['d', 'm'] pt ['190', '380', '572']: excluded: no rational exponent point in the cell
+  [d/d] dim 1 free ['m'] pt ['-3/2', '3/2', '3/2']: survives
+      E1: L+2*Z,X*Z*m+1
+      E2: 0
+  [d/d] dim 0 free [] pt ['-1', '1', '1']: survives
+      E1: L+4*Z,X+8*Z,16*Z^2+1
+      E2: 0
+  [d/d] dim 2 free ['w', 'm'] pt ['-7/20', '7/20', '37/30']: excluded: no rational exponent point in the cell
+  [d/d] dim 1 free ['m'] pt ['395/2', '395/2', '395/2']: survives
+      E1: 2*X-L-2*Z,L*m+L+2*Z
+      E2: 0
+  [d/d] dim 0 free [] pt ['1', '1', '1']: survives
+      E1: 2*X+L,64*L^2*Z+192*L*Z^2+128*Z^3+29*L+58*Z,115808*L^3-694848*L*Z^2-463232*Z^3-75263*L-150526*Z,441923328*Z^4-146667213*L^2-118198940*L*Z+395583484*Z^2-421120,220961664*L*Z^3+46543959*L^2+74720390*L*Z-82047568*Z^2+421120
+      E2: 0
+  [d/d] dim 1 free ['m'] pt ['2/3', '2/3', '1']: excluded: no rational exponent root in the cell
+  [d/d] dim 2 free ['w', 'm'] pt ['263', '263', '1']: excluded: the exponent conditions miss the cell (rational roots of 3*m**2 + 5*m + 2)
+  [d/d] dim 1 free ['m'] pt ['395/2', '395/2', '-391/2']: excluded: no rational exponent root in the cell
+  [d/d] dim 1 free ['m'] pt ['1/4', '1/4', '1/4']: excluded: no rational exponent root in the cell
+  [d/d] dim 2 free ['w', 'm'] pt ['4/7', '4/7', '37/42']: excluded: no rational exponent point in the cell
+  [d/d:m0] dim 0 free [] pt ['0', '0', '2']: excluded: unit ideal
+  [d/d:m0] dim 0 free [] pt ['0', '0', '1']: survives
+      E1: 10*X*L-3*L^2-8,X^2-1,8*X*Z^2-4*L*Z^2-2*X+L,9*L^3+80*X-76*L,4*L^2*Z^2-L^2-16*Z^2+4
+      E2: 0
+  [d/d:m0] dim 0 free [] pt ['0', '0', '0']: survives
+      E1: X^2-1,5*X*L^2-L^3+4*X-8*L,L^4+36*X*L-17*L^2-20
+      E2: 0
+  [d/d:m0] dim 1 free ['w'] pt ['0', '0', '-197']: survives
+      E1: X^2-1,5*X*L^2-L^3+4*X-8*L,L^4+36*X*L-17*L^2-20
+      E2: 0
+  [d/d:m0] dim 1 free ['w'] pt ['0', '0', '5/6']: excluded: no rational exponent root in the cell
+  [d/d:m0] dim 1 free ['d'] pt ['0', '-199', '1']: excluded: unit ideal
+  [d/d:m0] dim 1 free ['d'] pt ['0', '-199', '0']: excluded: unit ideal
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '-1', '-197']: excluded: unit ideal
+  [d/d:m0] dim 1 free ['d'] pt ['0', '199', '199']: survives
+      E1: L*d+2*Z*d,L^4+10*L^3*Z+40*L^2*Z^2+80*L*Z^3+64*Z^4
+      E2: 0
+  [d/d:m0] dim 0 free [] pt ['0', '1', '1']: survives
+      E1: L+4*Z,16*Z^2+1
+      E2: 0
+  [d/d:m0] dim 2 free ['w', 'd'] pt ['0', '25/24', '4/3']: excluded: no rational exponent point in the cell
+  [d0/d0:all] dim 0 free [] pt ['0', '2', '2']: survives
+      E1: L+2*Z,2*Z*b-1
+      E2: 0
+  stage 2: examined 54, excluded 28, surviving 26, skipped (parent excluded) 208  [40 s]
+total 39.8 s

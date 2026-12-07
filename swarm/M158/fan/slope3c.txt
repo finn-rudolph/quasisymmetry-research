@@ -1,0 +1,5 @@
+[c] slope row: hand 7 groups, engine2c 7 groups, equal: True
+[d] slope row: hand 7 groups, engine2c 7 groups, equal: True
+[c0] slope row: hand 4 groups, engine2c 4 groups, equal: True
+[d0] slope row: hand 4 groups, engine2c 4 groups, equal: True
+SLOPE ROWS AGREE

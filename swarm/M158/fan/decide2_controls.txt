@@ -1,0 +1,27 @@
+groups built 0.4 s
+  DISAGREE x/x stage 2 point ['-1', '1', '0']: sympy basis not unit
+  TIMEOUT x/x stage 2 point ['0', '0', '0']
+  DISAGREE x/x stage 2 point ['1', '1', '0']: sympy basis not unit
+  DISAGREE x/x stage 2 point ['0', '1', '0']: sympy basis not unit
+  DISAGREE xz/xz0 stage 2 point ['0', '0', '1']: sympy basis not unit
+  TIMEOUT xz/xz0 stage 2 point ['0', '0', '0']
+  TIMEOUT xz/xz0 stage 2 point ['0', '0', '-1']
+  DISAGREE xz/xz0 stage 2 point ['0', '259', '259']: sympy basis not unit
+  DISAGREE xz/xz0 stage 2 point ['0', '1', '-15/2']: sympy basis not unit
+  DISAGREE xz/xz0 point ['0', '1', '-1/2']: rational exponent point(s) inside [{'w': Fraction(0, 1)}]
+  DISAGREE xz/xzP stage 2 point ['-342', '2', '2']: sympy basis not unit
+  DISAGREE xz/xzP stage 2 point ['-2', '2', '2']: sympy basis not unit
+  DISAGREE xz/xzP stage 2 point ['-2', '342', '342']: sympy basis not unit
+  DISAGREE xz/xzP stage 2 point ['-3/2', '3/2', '3/2']: sympy basis not unit
+  DISAGREE xz/xzP stage 2 point ['-1', '1', '-510']: sympy basis not unit
+  DISAGREE xz/xzP point ['-1', '1', '0']: rational exponent point(s) inside [{'w': Fraction(0, 1)}]
+  DISAGREE xz/xzP stage 2 point ['515/2', '515/2', '515/2']: sympy basis not unit
+  DISAGREE xz/xzP stage 2 point ['1', '1', '1']: sympy basis not unit
+  DISAGREE xz/xzP stage 2 point ['1', '1', '0']: sympy basis not unit
+  DISAGREE xz/xzP stage 2 point ['1', '1', '-15/2']: sympy basis not unit
+  DISAGREE z/z stage 2 point ['0', '2', '2']: sympy basis not unit
+CONTROLS on the stage-2 survivors: each DISAGREE line above is the expected outcome (a survivor is not
+excluded by the second route); a survivor counted under 'agree' would be a failure of the controls.
+unit-ideal exclusions re-decided by sympy: 0 agree, 16 disagree
+exponent-condition exclusions re-decided by sympy: 0 agree, 2 disagree
+timeouts: 3; not re-decided (positive-dimensional exponent conditions): 0  [181 s]

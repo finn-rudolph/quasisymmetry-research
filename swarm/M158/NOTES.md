@@ -1,4 +1,4 @@
-STATUS 17:36 | now: second decision route (sympy) for the 93 unit-ideal exclusions | since last: exact tiling check in curve_fan.py (both runs pass, same cells), box bound fixed for rational planes, polar_check (polarized rows from engine 2 = engine 1), surface w-line by finite algebra, result.md nearly final | next: decide2 result into result.md, final sync, handback
+STATUS 17:49 | now: done; result.md final | since last: decide2 controls (16 non-unit + 2 exponent points found on the 21 survivors, 3 timeouts), surface rows of the hand closings from the graph nodes | next: handback
 
 # M158 notes
 
@@ -60,3 +60,11 @@ STATUS 17:36 | now: second decision route (sympy) for the 93 unit-ideal exclusio
 - surface_wline.py: tangent prime, D-regular w-line: z==0 and w<0 excluded off a codim-3 constants locus (cubic in X);
   w=0, 0<w<1, w=1 (generic A), 1<w<2 survive at the face level.
 - table.py rerun; curve_cells.json, refined_cells.json regenerated.
+
+## Done (17:50)
+- engine3c.py: quadrupole charts by substitution into engine 1's exact raw rows; charts c, d equal engine2c's groups
+  (C3, W11, W12, W21; offsets 0,0,-1,1); c0, d0 differ by multiples of the slope row (engine 1 eliminated Dx by the
+  field), legitimately. refined_fan3.py (engine 3 rows, X78 polarization): 202/148, 54/28/26, tiling + coverage OK,
+  cross_check3 PASS.
+- slope3c.py: slope rows of c, d, c0, d0 by hand = engine2c.
+- decide2.py: sympy, no presolve: 93 + 47 chart-A exclusions agree; 112 + 56 quadrupole exclusions agree.
