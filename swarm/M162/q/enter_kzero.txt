@@ -1,0 +1,76 @@
+line (1,3,5), weights (2,3), k = 0; ring ('z', 'h', 'g', 'b', 'hF', 'hFF', 'hFFF', 'hFFFF', 'omG', 'lFF', 'lGG', 'mFFF', 'mFFG', 'mGGG'); top 27 [27s]
+solved [83s]
+v0    lowest 3: g:6, omG:7, hF:10, lGG:14, hFF:16, lFF:18, mGGG:21, b:26
+v1    lowest 0: omG:7, g:9, lGG:11, hF:13, mGGG:18, hFF:19, lFF:21, b:23
+e0    lowest 3: g:6, omG:7, hF:10, lGG:11, hFF:16, lFF:18, mGGG:18, b:23
+e1    lowest 0: omG:7, g:9, lGG:11, hF:13, lFF:18, mGGG:18, hFF:19, b:23
+s0    lowest 6: g:9, omG:10, hF:13, lGG:14, hFF:16, lFF:18, mGGG:21, b:26
+s1    lowest 3: g:6, omG:7, hF:10, lGG:11, hFF:16, lFF:18, mGGG:18, b:23
+disc  lowest 12: g:12, omG:14, hF:14, lGG:14, hFF:16, lFF:18, mGGG:21, b:26
+A1    lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, hFF:16, mGGG:18, b:23
+B1    lowest 6: g:6, omG:8, lGG:8, hF:10, mGGG:15, hFF:16, lFF:18, b:20
+A2    lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, hFF:16, mGGG:18, b:23
+B2    lowest 6: g:6, omG:8, lGG:8, hF:10, mGGG:15, hFF:16, lFF:18, b:20
+A4    lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B4    lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A5    lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B5    lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A7    lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B7    lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A8    lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B8    lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A9    lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:17, mFFG:22
+B9    lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A10   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20, mFFG:22
+B10   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A11   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B11   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A12   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:17, mFFG:22
+B12   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A13   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20, mFFG:22
+B13   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A14   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B14   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A15   lowest 12: g:12, omG:14, lGG:14, hF:16, b:17, lFF:18, mGGG:18, hFF:19, mFFG:22
+B15   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:18, mGGG:18, hFF:19, b:23
+A16   lowest 12: g:12, omG:14, lGG:14, hF:16, lFF:18, mGGG:18, hFF:19, b:20, mFFG:22
+B16   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:18, mGGG:18, hFF:19, b:23
+A17   lowest 12: g:12, omG:14, lGG:14, hF:16, lFF:18, mGGG:18, hFF:19, b:23
+B17   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:18, mGGG:18, hFF:19, b:20
+A18   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:17, mFFG:22
+B18   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A19   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20, mFFG:22
+B19   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A20   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B20   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A21   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:17, mFFG:22
+B21   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A22   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20, mFFG:22
+B22   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+A23   lowest 9: g:9, omG:11, lGG:11, hF:13, lFF:15, mGGG:15, hFF:16, b:20
+B23   lowest 6: g:6, omG:8, lGG:8, hF:10, lFF:15, mGGG:15, hFF:16, b:20
+N1    lowest 24: g:24
+N2    lowest 24: g:24
+N4    lowest 24: g:24
+N7    lowest 24: g:24
+D12   lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:24
+D14   lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D15   lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D17   lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D18   lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D19   lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21, b:23
+D110  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D111  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D112  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21, b:23
+D113  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D114  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D115  lowest 23: g:23, b:23, hF:24, omG:24, lGG:24, lFF:24, mGGG:24
+D116  lowest 24: g:24, hF:24, omG:24, lGG:24, lFF:24, mGGG:24
+D117  lowest 24: g:24, hF:24, omG:24, lGG:24, lFF:24, mGGG:24
+D118  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21, b:23
+D119  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D120  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D121  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21, b:23
+D122  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+D123  lowest 21: g:21, hF:21, omG:21, lGG:21, lFF:21, mGGG:21
+done [84s]
