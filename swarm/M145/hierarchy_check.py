@@ -584,6 +584,17 @@ for m in (1, 2, 3):
     check(okh, '(16)', f'degree {m}: top-row coefficients = 2i(K d_Z - Kb d_Zb) and S\' + 2(Qb Z d_Zb + Q Zb d_Z) '
           f'(hand); the lower-row remainder Lambda has {lam} terms',
           'top-row coefficients differ from the hand formula')
+    if m == 2:                              # the hand form of Lambda_2 = [F_2, R_2] - w0 omG R_2
+        R2s = s_part(Rsym, 2)
+        lam2 = s_add(area(s_part(F, 2), R2s, 2), s_neg(s_scale(R2s, w0 * cr(V['omG']))))
+        top = {}
+        for k in set(t) | set(ht):
+            acc = CZERO
+            for r in TOPROWS[m]:
+                acc = acc + ht.get(k, {}).get(r, CZERO) * Vr[r]
+            top[k] = acc
+        check(s_eq(s_add(top, s_neg(t)), lam2), '(16)', 'degree 2: Lambda_2 = [F_2, R_2] - w0 omG R_2, '
+              'a multiple of C3 alone', 'Lambda_2')
     tot = {}
     for k, v in t.items():
         acc = CZERO
@@ -593,6 +604,34 @@ for m in (1, 2, 3):
             tot[k] = acc
     check(not tot, '(16)', f'degree {m}: (4) holds exactly on the file rows (C3.txt, res_L45.json)',
           f'degree {m}: {s_len(tot)} terms on the files')
+
+# ---------- (16): the solved forms printed in the text (pure algebra on the hand coefficients)
+import sympy as sp
+K_, Kb_, Q_, Qb_, W11_, W11d_, W12_, W21_, W12d_, W21d_, H03_, H22_, Z_, Zb_ = sp.symbols(
+    'K Kb Q Qb W11 W11d W12 W21 W12d W21d H03 H22 Z Zb')
+I_ = sp.I
+H12_ = 3 * Kb_ / K_ * H03_ - I_ / K_ * Q_ * W11_
+H21_ = Kb_ / K_ * H12_ - I_ / (4 * K_) * W11d_
+H30_ = (Kb_ * H21_ - I_ * Qb_ * W11_) / (3 * K_)
+H13_ = (2 * K_ * H22_ + I_ / 2 * (W12d_ + 4 * Q_ * W21_)) / (3 * Kb_)
+H04_ = (K_ * H13_ + I_ * Q_ * W12_) / (4 * Kb_)
+H31_ = (2 * Kb_ * H22_ - I_ / 2 * (W21d_ + 4 * Qb_ * W12_)) / (3 * K_)
+H40_ = (Kb_ * H31_ - I_ * Qb_ * W21_) / (4 * K_)
+eqs = [2 * Q_ * W11_ - 2 * I_ * (K_ * H12_ - 3 * Kb_ * H03_), W11d_ - 4 * I_ * (K_ * H21_ - Kb_ * H12_),
+       2 * Qb_ * W11_ - 2 * I_ * (3 * K_ * H30_ - Kb_ * H21_),
+       2 * Q_ * W12_ - 2 * I_ * (K_ * H13_ - 4 * Kb_ * H04_), W12d_ + 4 * Q_ * W21_ - 2 * I_ * (2 * K_ * H22_ - 3 * Kb_ * H13_),
+       W21d_ + 4 * Qb_ * W12_ - 2 * I_ * (3 * K_ * H31_ - 2 * Kb_ * H22_), 2 * Qb_ * W21_ - 2 * I_ * (4 * K_ * H40_ - Kb_ * H31_)]
+ok = all(sp.simplify(e) == 0 for e in eqs)
+F1_ = K_ * Zb_ + Kb_ * Z_
+z0 = {W11_: 0, W11d_: 0, W12_: 0, W21_: 0, W12d_: 0, W21d_: 0}
+R3_ = sp.Poly(sp.expand(H03_ / K_ ** 3 * F1_ ** 3), Z_, Zb_)
+R4_ = sp.Poly(sp.expand(H22_ / (6 * K_ ** 2 * Kb_ ** 2) * F1_ ** 4), Z_, Zb_)
+ok &= all(sp.simplify(R3_.coeff_monomial(Z_ ** a * Zb_ ** (3 - a)) - [H03_, H12_, H21_, H30_][a].subs(z0)) == 0
+          for a in range(4))
+ok &= all(sp.simplify(R4_.coeff_monomial(Z_ ** a * Zb_ ** (4 - a)) - [H04_, H13_, H22_, H31_, H40_][a].subs(z0)) == 0
+          for a in range(5))
+check(ok, '(16)', 'the solved forms for H12, H21, H30, H13, H04, H31, H40 satisfy (16) with Lambda = 0 and give '
+      'R_3 = (H03/K^3) F_1^3, R_4 = H22/(6K^2Kb^2) F_1^4 when the W rows vanish', 'solved forms')
 
 # ---------- (17): the genuine rows without the quintupole
 Rf, Sf = free5.R, free5.S
@@ -607,5 +646,7 @@ gen = [('C3', C3f), ('W11', rows['L4_W11']), ('H03', rows['L4_H03']), ('W12', ro
 log('(17)', 'genuine rows up to sigma:', {k: len(v) for k, v in gen}, 'total', sum(len(v) for _, v in gen),
     'terms; all thirteen rows:', len(C3f) + sum(len(v) for v in rows.values()))
 
+import resource
+log('maxrss', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, 'MB')
 log('ALL CHECKS PASS' if not FAIL else f'{len(FAIL)} CHECKS FAIL: ' + '; '.join(FAIL))
 sys.exit(0 if not FAIL else 1)

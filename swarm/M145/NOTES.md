@@ -1,4 +1,4 @@
-STATUS 22:31 | now: writing hierarchy.md | since last: hierarchy_check.py written and run: all 13 rows agree, transport identity (4) exact at degrees 0-3 on engine AND on the file rows, hand top-row coefficients confirmed, W12/W21/H22 free of the quintupole; 4 negative controls fail as they should | next: text, result.md
+STATUS 22:20 | now: final read of hierarchy.md, result.md written | since last: hierarchy.md (243 lines, eqs (1)-(17)) + checker aligned (ALL PASS, 18 s; 4 neg controls fail as stated); genuine rows free of c_5; eight rows <=> four on D-invariant S | next: sync, final check, end
 
 # M145 notes
 
@@ -14,7 +14,7 @@ STATUS 22:31 | now: writing hierarchy.md | since last: hierarchy_check.py writte
   - observation to check: c_5 enters only H04, H13, H31, H40 (and pure W_3), not W12, W21, H22 (h_G(1,0) = 0).
     Then the genuine rows need only P_5, not the quintupole.
 
-## Done (22:31)
+## Done (22:05; checker)
 
 - `hierarchy_check.py` (rewrite of brief/tube5f.py; 18 s, small memory). Transcripts `hierarchy_check.txt` (ALL CHECKS
   PASS) and `hierarchy_check_neg.txt` (hFFGG, laplace, area, row: each fails where expected). Internally checked.
@@ -24,3 +24,12 @@ STATUS 22:31 | now: writing hierarchy.md | since last: hierarchy_check.py writte
   - (17) W12, W21, H22 contain no quintupole (built with X_5 free, equal to the files). c_5 enters H13, H31 (no
     derivative) and H04, H40 (with derivative).
   - genuine rows up to sigma: C3 35, W11 126, H03 363, W12 990, H22 2281 = 3795 terms (all 13 rows: 15182).
+
+## Done (22:20; text)
+
+- `hierarchy.md`: Theorem (H) (the brief's iff, for any harmonic chi and profile pair with (D)), (H') genuine rows,
+  Lemmas B, M, L, K, relations (16) with solved forms, corollary for (T)'s eight rows, smallest certified input,
+  hand/machine split, conventions. `result.md` written.
+- Checker extended: Lambda_2 = [F_2,R_2] - w0 omG R_2 (multiple of C3 only); sympy check of the solved forms.
+- Dead ends: none. Not done: machine check of Lemma B for P_j; corollary not rerun on X88's field.
+- Next (if continued): level 6 with the same checker; (T)'s generators with four rows instead of eight.
