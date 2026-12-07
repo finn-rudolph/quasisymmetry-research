@@ -1,0 +1,16 @@
+C3      T-exponents -4..6  terms 53  N=40 vs N+6 equal: True  top 6 zero: True
+L4_W11  T-exponents -3..10  terms 131  N=40 vs N+6 equal: True  top 6 zero: True
+W30     T-exponents -4..15  terms 722  N=40 vs N+6 equal: True  top 6 zero: True
+W31     T-exponents -3..13  terms 672  N=40 vs N+6 equal: True  top 6 zero: True
+H30     T-exponents -3..13  terms 348  N=40 vs N+6 equal: True  top 6 zero: True
+H31     T-exponents -2..11  terms 294  N=40 vs N+6 equal: True  top 6 zero: True
+H32     T-exponents -3..13  terms 281  N=40 vs N+6 equal: True  top 6 zero: True
+H33     T-exponents -2..11  terms 288  N=40 vs N+6 equal: True  top 6 zero: True
+H40     T-exponents -4..18  terms 1837  N=40 vs N+6 equal: True  top 6 zero: True
+H41     T-exponents -3..16  terms 1679  N=40 vs N+6 equal: True  top 6 zero: True
+H42     T-exponents -4..18  terms 1703  N=40 vs N+6 equal: True  top 6 zero: True
+H43     T-exponents -3..16  terms 1662  N=40 vs N+6 equal: True  top 6 zero: True
+H44     T-exponents -4..18  terms 1533  N=40 vs N+6 equal: True  top 6 zero: True
+names: ['x', 'b', 'h', 'l0', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'Z0', 'Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z6', 'Z7', 'Z8', 'hFF', 'hFFF', 'hFFFF', 'omF', 'omG', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG']
+EXACT
+sha256 80a721d605e44e45b62f6ae951772a65a991b2e7d011e1354ca59c7f1bf00387 25.8 s

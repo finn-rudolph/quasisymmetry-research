@@ -1,0 +1,12 @@
+jets built 0.1 s
+frame limits 0.1 s; keys per Q4: 80
+C3      engine 2: 61 keys (34 nonzero); engine 1: 34 keys; agree: True (offset 0, factor 1)  [0 s]
+L4_W11  engine 2: 123 keys (65 nonzero); engine 1: 65 keys; agree: True (offset 0, factor 1)  [0 s]
+W30     engine 2: 560 keys (475 nonzero); engine 1: 211 keys; agree: False (no offset/factor found)  [1 s]
+W31     engine 2: 560 keys (475 nonzero); engine 1: 198 keys; agree: False (no offset/factor found)  [2 s]
+H30     engine 2: 525 keys (456 nonzero); engine 1: 133 keys; agree: False (no offset/factor found)  [2 s]
+H31     engine 2: 525 keys (456 nonzero); engine 1: 110 keys; agree: False (no offset/factor found)  [2 s]
+H32     engine 2: 525 keys (456 nonzero); engine 1: 122 keys; agree: False (no offset/factor found)  [2 s]
+H33     engine 2: 525 keys (456 nonzero); engine 1: 109 keys; agree: False (no offset/factor found)  [2 s]
+swarm/sw: line 110: 545920 Killed                     "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 137): most likely above 1 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
