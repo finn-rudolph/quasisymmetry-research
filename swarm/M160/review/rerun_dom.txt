@@ -1,0 +1,15 @@
+=== spin9.py  18:03:44
+exit 0 after 2 s
+identical to swarm/M160/dom/spin9.txt (timings ignored)
+=== spin9_t0.py  18:03:46
+exit 0 after 1 s
+identical to swarm/M160/dom/spin9_t0.txt (timings ignored)
+=== wall9.py  18:03:47
+exit 0 after 1 s
+identical to swarm/M160/dom/wall9.txt (timings ignored)
+=== wall9_normal.py  18:03:48
+exit 0 after 5 s
+DIFFERS from swarm/M160/dom/wall9_normal.txt
+=== census9.py free  18:03:53
+exit 0 after 189 s
+identical to swarm/M160/dom/census9_free.txt (timings ignored)

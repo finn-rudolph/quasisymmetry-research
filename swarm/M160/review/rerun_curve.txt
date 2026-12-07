@@ -1,0 +1,42 @@
+=== wall9_normal.py 2  18:07:09
+identical to wall9_normal.txt
+alt1_R2_N4 copy equal to the lane scratch copy (input dir ignored): True
+alt1_R1_N4 copy equal to the lane scratch copy (input dir ignored): False
+alt1_R2_sqrt_finite_W0p1_H11 copy equal to the lane scratch copy (input dir ignored): True
+alt1_R2_sqrt_finite_W0m1_H11 copy equal to the lane scratch copy (input dir ignored): True
+=== swarm/M160/curve/probe9e.py swarm/M155/cert/alt1_R4_3_sqrt_finite.json 600 0 greedy  18:07:17
+9-row system: 58 equations in ['W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'dl', 'l1', 'l2', 'l3', 'l4', 'l5', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'x3']
+9 rows, E-form, char 0: unit ideal: 1 dim in the variables that occur: -18 OK; script sha256 3135383e40f6ea59; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.19 GB
+  [3 s]
+=== swarm/M160/curve/probe9e.py /tmp/claude-1000/s/846515430040/scratchpad/curve/alt1_R2_sqrt_finite_W0p1_H11.json 600 0 greedy  18:07:20
+9-row system: 34 equations in ['W10', 'W11', 'W3', 'dl', 'l10', 'l11', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'x10']
+9 rows, E-form, char 0: unit ideal: 1 dim in the variables that occur: -89 OK; script sha256 6fd54e7c49436d33; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.80 GB
+  [11 s]
+=== swarm/M160/curve/probe9e.py /tmp/claude-1000/s/846515430040/scratchpad/curve/alt1_R2_sqrt_finite_W0m1_H11.json 600 0 greedy  18:07:31
+9-row system: 34 equations in ['W10', 'W11', 'W3', 'dl', 'l10', 'l11', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'x10']
+9 rows, E-form, char 0: unit ideal: 1 dim in the variables that occur: -89 OK; script sha256 de034250783ffab3; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.80 GB
+  [12 s]
+=== swarm/M160/curve/probe9e.py swarm/M155/cert/alt1_R2_sqrt_finite_W0p1.json 600 32003 greedy  18:07:43
+9-row system: 26 equations in ['W3', 'dl', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+9 rows, E-form, char 32003: unit ideal: 0 dim in the variables that occur: 7 OK; script sha256 6ceb6b4c5a995aff; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.19 GB
+  [3 s]
+=== swarm/M160/curve/probe9p.py /tmp/claude-1000/s/846515430040/scratchpad/curve/alt1_R2_N4.json 600 32003  18:07:46
+8 rows (certificate's system, pre-pivoted): unit ideal: 1 dim -1 (dim in the 17 variables that occur: -12 ) OK; script sha256 747d4f7ba53ac535; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 0.11 GB
+9 rows (hFFFF -> series, pre-pivoted): unit ideal: 1 dim -1 (dim in the 17 variables that occur: -23 ) OK; script sha256 36c1c6ff4a1c5d7f; Singular 4.4.1 /usr/bin/Singular; 0.7 s; peak 0.11 GB
+  [11 s]
+=== swarm/M160/curve/probe9p.py /tmp/claude-1000/s/846515430040/scratchpad/curve/alt1_R1_N4.json 600 32003  18:07:57
+8 rows (certificate's system, pre-pivoted): unit ideal: 1 dim -1 (dim in the 15 variables that occur: -15 ) OK; script sha256 6980aff7d0724653; Singular 4.4.1 /usr/bin/Singular; 6.5 s; peak 0.14 GB
+9 rows (hFFFF -> series, pre-pivoted): unit ideal: 1 dim -1 (dim in the 15 variables that occur: -26 ) OK; script sha256 9eb1c9fa8740d1ae; Singular 4.4.1 /usr/bin/Singular; 95.8 s; peak 0.14 GB
+  [110 s]
+=== swarm/M160/curve/probe9e.py /tmp/claude-1000/s/846515430040/scratchpad/curve/alt1_R1_N4.json 600 1000003 pre  18:09:47
+9-row system: 33 equations in ['dl', 'l4', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'w4', 'x2', 'x4']
+9 rows, E-form, char 1000003: unit ideal: 1 dim in the variables that occur: -15 OK; script sha256 d3147a78a5b71813; Singular 4.4.1 /usr/bin/Singular; 105.2 s; peak 0.14 GB
+  [110 s]
+=== swarm/M160/curve/probe9e.py swarm/M155/cert/alt1_R2_sqrt_finite_W2ne1.json 800 0 greedy  18:11:37
+9-row system: 51 equations in ['W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'dl', 'l1', 'l2', 'l3', 'l4', 'l5', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'x2']
+9 rows, E-form, char 0: unit ideal: 1 dim in the variables that occur: -17 OK; script sha256 91728e12738c2b22; Singular 4.4.1 /usr/bin/Singular; 259.9 s; peak 0.18 GB
+  [263 s]
+=== swarm/M160/curve/probe9p.py /tmp/claude-1000/s/846515430040/scratchpad/curve/alt1_R2_N4.json 800 0  18:16:00
+9 rows (hFFFF -> series, pre-pivoted): unit ideal: 1 dim -1 (dim in the 17 variables that occur: -23 ) OK; script sha256 ee9235ac9c16d253; Singular 4.4.1 /usr/bin/Singular; 315.5 s; peak 0.23 GB
+  [324 s]
+all done 18:21:24

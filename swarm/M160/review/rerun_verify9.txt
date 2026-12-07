@@ -1,0 +1,96 @@
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+00 L4_H03 0 768 d048ff14b4a5f80c8e408a1f93f5ba30049a9f46c4d8d7647f76bd8806c00921
+01 L4_H03 1 2762 6a5130fb70e812190c75d9ad15ac4d59ff118867b18059c897c0345dfeae3732
+02 L4_H03 2 8992 2f2f0667bfce5316432f8164266eda918ce36dd236e1521e96352cff5438dc38
+03 L5_W12 0 2902 3e519f782de8fa441afa3431119fe77c30aa50eccf643f3a00fbf04bbcaf1624
+04 L5_W12 1 9189 20d934a3d84a281968edb6c7af9a50d209744faddea4812f2cfab4707d27cf08
+05 L5_W12 2 25894 fb08a45c5afc67c702c1c81d524f8e8e0e50e00d15620b81dc774729f9b48ae6
+06 L5_W21 0 2895 b90f01b82884384aafdf06ce64c0c227d6c7428cac6e8efbc38975beb1e2fdc9
+07 L5_W21 1 9188 4c212c789333fcefdfc1e0873dc86d89f6f74b3ed79b26562ef15535632eedf0
+08 L5_W21 2 25890 453f44694ca55c1212f7760aaea5cfd1bd0a1b744c39b37c4258415099eb021d
+09 L5_H04 0 9424 5c2c2d39c856febdf575bea56d3429cd24eb5633764e8a7f8a54d40cfd0d06b6
+10 L5_H04 1 26614 2911bcc378867655794bbb0b46799f3e9bdf6c0c8ca7b3617780afddee8b971a
+11 L5_H04 2 70231 e366c1b14c18aab9f909b36987b69b463c00e7392186cef2daae99115f52e8e8
+12 L5_H13 0 9382 f0c7a71e84194c338d8362f976715fbf29203bf70faf5c18fe37c9b27a6db8dc
+13 L5_H13 1 26547 4bd78d1508e15d2b6c296c71a3c00d99bc60987a02008f614ec09ceb6bfa4fb0
+14 L5_H13 2 69834 949ab60e53a0ae8e1ba73366c98bae2ba9a907a16b885cc0aaacbdff59a9fbee
+15 L5_H22 0 8720 e4eca3d96628b3337f6dd512923e78d86e95b06e0c577daf5bbefd95d269f76a
+16 L5_H22 1 25528 cd37c5c0c41cb045fb604606b08c8af6b2784f6d40494a99c1a14e7c9a38f5d7
+17 L5_H22 2 68011 793f8a532ca6cb2b8c587a73fff3399f75b846f058012b1d2b1246cee4312c6e
+18 L5_H31 0 9409 13ba05c12cceb569eb46eb8d09ecd4412ef40a38b42652a1a3cb64e032e55919
+19 L5_H31 1 26591 2528ff7ea7d88057fba82917968c9afd810dc40914872a63a04245ca996f032e
+20 L5_H31 2 70030 5b734a3122a6fef3ec15f1fb36dab4e9d5d3cda3bb9c3f456b1f2baedd03b514
+21 L5_H40 0 9443 b8a9b7c5fa139e6418e87a8d062342bbb5059e3688dbaaea48a5d7d8a6a81f10
+22 L5_H40 1 26642 5f6ebb881795f5a7a483c7c536e9794a0b7101b58dd682826de293a35ed133dd
+23 L5_H40 2 70443 f901aa1c9e9464ee33a51b70e01c156a2b99b8aaaa0acb189fa5fb06fff8140b
+rows [0, 1, 2, 3, 4, 5, 6, 7, 8] hash as in X89 verify.txt
+direction (1, 3, 5) rows [0, 1, 2, 3, 4, 5, 6, 7, 8] lift sizes [27, 28, 62, 79, 79]
+degree 10, matrix 742 x 581, integer minor 560 x 560, 7934 bits, residue 11206 mod 65521, unsigned sha256 beb90e0ebcdb2bf4b00c3031a6bc164067ba69ee0cab6e4818833d9448b93661
+degree 10, matrix 336 x 161, integer minor 161 x 161, 2158 bits, residue 1036 mod 65521, unsigned sha256 0e98e53cc951933366d9766f3d524067229d45dee1a764e546d4336efe5c9b58
+degree 11, matrix 512 x 203, integer minor 203 x 203, 2577 bits, residue 4856 mod 65521, unsigned sha256 9065bee709433d896c596deed3b99c0940717d05ccf6256586dd954c0c012540
+centre u columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre v columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre a columns 126 dimensions (whole, mod h, h^2, h^3) [9, 2, 4, 6]
+direction (1, 2, 3) rows [0, 1, 2, 3, 4, 5, 6, 7, 8] lift sizes [27, 28, 62, 79, 79]
+degree 10, matrix 742 x 581, integer minor 560 x 560, 7477 bits, residue 30122 mod 65521, unsigned sha256 1e3e5c0d6157f46d619eea93e499caa7c395dc5693258e5149efb819cf765e62
+degree 10, matrix 336 x 161, integer minor 161 x 161, 2025 bits, residue 1885 mod 65521, unsigned sha256 2942a53bfe82bb0de1776ce8041bdccb52b732ddbdd55e84644e562a4bf27fc4
+degree 11, matrix 512 x 203, integer minor 203 x 203, 2423 bits, residue 54693 mod 65521, unsigned sha256 d3949c95f1b60fe48188d0608c045494663e8cede001c723f8219ff90e1ae0ee
+centre u columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre v columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre a columns 126 dimensions (whole, mod h, h^2, h^3) [9, 2, 4, 6]
+centre u implicit eta verified, 8 remaining rows
+extra h power 0 rank 18 dimension 17 standard exponents [(0, 0, 0), (0, 0, 1), (1, 0, 0), (0, 1, 0), (0, 1, 1), (2, 0, 0), (1, 1, 0), (0, 2, 0), (3, 0, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (4, 0, 0), (3, 1, 0), (2, 2, 0), (1, 3, 0), (0, 4, 0)]
+extra h power 1 rank 25 dimension 10 standard exponents [(0, 0, 0), (1, 0, 0), (0, 1, 0), (2, 0, 0), (1, 1, 0), (0, 2, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (0, 4, 0)]
+extra h power 2 rank 19 dimension 16 standard exponents [(0, 0, 0), (0, 0, 1), (1, 0, 0), (0, 1, 0), (0, 1, 1), (2, 0, 0), (1, 1, 0), (0, 2, 0), (3, 0, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (3, 1, 0), (2, 2, 0), (1, 3, 0), (0, 4, 0)]
+extra h power 3 rank 18 dimension 17 standard exponents [(0, 0, 0), (0, 0, 1), (1, 0, 0), (0, 1, 0), (0, 1, 1), (2, 0, 0), (1, 1, 0), (0, 2, 0), (3, 0, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (4, 0, 0), (3, 1, 0), (2, 2, 0), (1, 3, 0), (0, 4, 0)]
+centre v implicit eta verified, 8 remaining rows
+extra h power 0 rank 18 dimension 17 standard exponents [(0, 0, 0), (0, 0, 1), (1, 0, 0), (0, 1, 0), (0, 1, 1), (2, 0, 0), (1, 1, 0), (0, 2, 0), (3, 0, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (4, 0, 0), (3, 1, 0), (2, 2, 0), (1, 3, 0), (0, 4, 0)]
+extra h power 1 rank 25 dimension 10 standard exponents [(0, 0, 0), (1, 0, 0), (0, 1, 0), (2, 0, 0), (1, 1, 0), (0, 2, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (0, 4, 0)]
+extra h power 2 rank 19 dimension 16 standard exponents [(0, 0, 0), (0, 0, 1), (1, 0, 0), (0, 1, 0), (0, 1, 1), (2, 0, 0), (1, 1, 0), (0, 2, 0), (3, 0, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (3, 1, 0), (2, 2, 0), (1, 3, 0), (0, 4, 0)]
+extra h power 3 rank 18 dimension 17 standard exponents [(0, 0, 0), (0, 0, 1), (1, 0, 0), (0, 1, 0), (0, 1, 1), (2, 0, 0), (1, 1, 0), (0, 2, 0), (3, 0, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0), (4, 0, 0), (3, 1, 0), (2, 2, 0), (1, 3, 0), (0, 4, 0)]
+g=k=0: all 9 constant first-h remainders (rows [0, 1, 2, 3, 4, 5, 6, 7, 8]) vanish on the boundary point
+normalization (tcd)^4; derivatives of (v0,e0,s0) 2*t^4*c^5*d^4 + 2*t^4*c^4*d^5 - 1/2*t^4*c^4*d^3*omG + 1/2*t^4*c^3*d^4*omG + 3/20*t^3*c^4*d^3 + 3/20*t^3*c^3*d^4 + 1/10*t^3*c^3*d^3*hF*omG -2*t^4*c^4*d^5 - 1/2*t^4*c^3*d^4*omG - 3/40*t^3*c^4*d^3 - 3/40*t^3*c^3*d^4 - 1/20*t^3*c^3*d^3*hF*omG - 1/8*t^3*c^3*d^3*omG^2 - 1/8*t^3*c^3*d^3*lGG 0
+normalized constant matrix
+[  45,   0,  -4]
+[-414, -18, -20]
+[ 396, -18,  20]
+k != 0, (1,3,5): F/(k^2) and D12/(H^3 k) at z=1, Y=H^4/k
+42245543994977157120*Y**2/49 + 1058599010304*Y/245 + 81/16
+-533313500219965440*Y/7 - 14487026688/35
+P(root of Q)/P(0) = 3579721133916709935803/2575906572970517190075
+k=0, position (1, 3, 5) integer multipliers of minors (12,14,17) [20, -9, 9]
+P(0,g) = 49*g**2*(43*g + 42)*(47*g - 6) ; resultant = -(188960459*g**2 - 125216643*g + 15558498)**2*(24461175192551805863035846552753*g**8 - 89372518067456337417120041908464*g**7 + 139075215866245863350981679502932*g**6 - 120167807429029791716862137589744*g**5 + 62348527187693814907956246728256*g**4 - 19540410602706904940592461718912*g**3 + 3503964772875087379956070725120*g**2 - 306620763472393517448184651776*g + 7758441869633816752406568960)
+coefficients P, degrees Y=0..4
+99029*g**4 + 84084*g**3 - 12348*g**2
+80945424000*g**3 - 17472672000*g**2 + 17556134400*g - 2656281600
+5543607361536000*g**2 + 4108229458329600*g - 294320082124800
+413166673754062848000*g + 34797869427326976000
+5069465279397258854400000
+coefficients Q, degrees Y=0..3
+41636*g**3 - 86184*g**2 + 39753*g - 5670
+-2815856280*g**2 - 1375516080*g + 476357760
+62755654348800 - 202892389401600*g
+-28638333665280000
+g=k=0: z^3 coefficient in B1(z,0) = 18 ; Q(0,0) = -5670
+k=0, position (1, 2, 3) integer multipliers of minors (12,14,17) [20, -9, 9]
+P(0,g) = 49*g**2*(22*g + 15)*(164*g - 15) ; resultant = -(467357024*g**2 - 311627451*g + 39517758)**2*(194942689802349828987961804324864*g**8 - 705261697654896362862941383426048*g**7 + 1087098075177084476158900938866688*g**6 - 923233230189727785721844179329024*g**5 + 462553663600219920660687338597376*g**4 - 134692288457957798209885580538240*g**3 + 20301151691741937429557539969200*g**2 - 953058468865012650657131936400*g - 58896553273978642202840772375)
+coefficients P, degrees Y=0..4
+176792*g**4 + 104370*g**3 - 11025*g**2
+17566956288*g**3 - 1215448416*g**2 + 2879634240*g - 419126400
+238690414559232*g**2 + 132720701313024*g - 4700390446080
+2413133950759206912*g + 284467571074400256
+5253456367599665283072
+coefficients Q, degrees Y=0..3
+1053248*g**3 - 2162160*g**2 + 993825*g - 141750
+-11397814272*g**2 - 5226004224*g + 1855846080
+37796780556288 - 125137339416576*g
+-14778540453003264
+gcd of the two full guards = g**2
+collision certificate read rows [0, 1, 2, 3, 4, 6, 7]
+All rows-0-8 checks finished.
+
+real	0m59.636s
+user	0m58.273s
+sys	0m1.224s

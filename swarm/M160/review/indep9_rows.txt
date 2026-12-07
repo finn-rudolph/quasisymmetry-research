@@ -1,0 +1,12 @@
+field and jets through 6: 0.7s
+second exporter: rows 0-8 cached, term counts [768, 2762, 8992, 2902, 9189, 25894, 2895, 9188, 25890] [21s]
+row 0: equal to the lane's row: True
+row 1: equal to the lane's row: True
+row 2: equal to the lane's row: True
+row 3: equal to the lane's row: True
+row 4: equal to the lane's row: True
+row 5: equal to the lane's row: True
+row 6: equal to the lane's row: True
+row 7: equal to the lane's row: True
+row 8: equal to the lane's row: True
+done

@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 18:09.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 18:23.
 
 ## Aim of round 18
 
@@ -12,8 +12,8 @@ never get it).
 
 - **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum (16:40): the checker is ACCEPTED.
   **M158** = S3-1 (cone table) ENDED 17:48; its referee since 17:50, cores 0-3
-  (`swarm/.state/M158-ref.agent`). **M160** = S3-3 (fewest rows) ENDED 17:44; its referee since 17:44, cores 8-11 (8-15 until 17:58)
-  (`swarm/.state/M160-ref.agent`). Then X89-a (the user: after M160) and the M148-a decision. M159 = S3-2: its referee (16:55) rejects the brief writer's
+  (`swarm/.state/M158-ref.agent`). **M160** = S3-3 (fewest rows) ENDED 17:44; REFEREE 18:21: all eight verdicts ACCEPTED or as
+  graded, nothing in the graph wrong (`swarm/M160/REVIEW.md`); new candidates M160-a, M160-b. Then X89-a (the user: after M160) and the M148-a decision. M159 = S3-2: its referee (16:55) rejects the brief writer's
   negative reading (the profile acts by a coordinate change, CLAIM); ended without a lane: fold the readings into X89-a (referee's
   addendum 17:10 agrees); X89-a and M148-a back on the candidate list: X89-a waits
   for M160 (the user); M148-a to decide after M160. **M162** = S3-7 (meaning of g and k; the user's go 17:38): lane RUNNING since 18:09, Opus xhigh, cores 4-7, 2 GB, 3 h
@@ -21,7 +21,7 @@ never get it).
   S3's form at any degree (exact); M149-b open only in variants and at level 5; closed by the user (17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
   M155-c, M145-a. Closed by the user: M149-b. Waiting: S3-6.
-- **Cores:** 0-3 M158's referee, 4-7 M162, 8-11 M160's referee, 12-15 M163's brief writer, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 M158's referee, 4-7 M162, 8-11 free, 12-15 M163's brief writer, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -52,8 +52,8 @@ never get it).
 - qslib: a shared exact printer (M151's `xl`) with a float guard (M151 referee).
 - `swarm/.gitignore`: `*/scratch/` ignores only `swarm/<ID>/scratch`, not deeper ones such as `swarm/<ID>/brief/scratch`
   (M160's brief writer).
-- `swarm/sw run`: a Singular run of M160 peaked at 2.96 GB under a 2 GB share, and the 0.3 GB watchdog missed it
-  (M160 NOTES.md): is the scope's MemoryMax applied to Singular children?
+- `qslib.singular.run`: its `max_rss_gb` watchdog polls and can be overshot (M160's 2.96 GB peak under a 2 GB share);
+  only `sw run`'s SW_MEM_GB cgroup cap is hard (M160 referee).
 - `swarm/sw`: SW_MEM_GB accepts only whole numbers (M155 referee); `sw changed <ID>` refuses without BRIEF.md, so a
   no-brief outcome leaves the ID half-registered (M157's brief writer).
 - census_merge.py: assert that all slices carry one twist flag (M132 referee). census.sh: log the jets pickle's sha256;

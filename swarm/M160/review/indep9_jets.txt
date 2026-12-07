@@ -1,0 +1,12 @@
+jets rows 0-8, centre v: 70 columns, 315 multiples [0s]
+  extra h^0: rank 53, dimension 17 [1s]
+  extra h^1: rank 60, dimension 10 [1s]
+  extra h^2: rank 54, dimension 16 [1s]
+  extra h^3: rank 53, dimension 17 [2s]
+done
+jets rows 0-8, centre u: 70 columns, 315 multiples [0s]
+  extra h^0: rank 53, dimension 17 [1s]
+  extra h^1: rank 60, dimension 10 [1s]
+  extra h^2: rank 54, dimension 16 [1s]
+  extra h^3: rank 53, dimension 17 [2s]
+done

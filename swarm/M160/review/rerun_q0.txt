@@ -1,0 +1,3 @@
+W12 = W21 = 0 identically in k (delta != 0) iff [{mFFF: 317/32, mFFG: 0, mFGG: -5*lGG, omG: 0}]
+there H04 = -(35*delta**2 + 64*hFFFF*k**2)/(1536*k**2) ; H22 = -(35*delta**2 + 64*hFFFF*k**2)/256 ; H04/H22 = 1/(6*k**2)
+so H03 = W12 = W21 = 0 (and all level-4 rows) on a moving curve where H22 != 0 and Xi_5 varies with k

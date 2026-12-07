@@ -1,0 +1,15 @@
+own boundary forms of rows 0-8: single unit t^nu c d at symbolic positions verified
+lift 0: 27 terms, rows [0, 1, 2, 3, 4, 5, 6, 7, 8], homogeneous True, sum A_i b_i == 0: True
+lift 1: 28 terms, rows [0, 1, 2, 3, 4, 6, 7], homogeneous True, sum A_i b_i == 0: True
+lift 2: 62 terms, rows [0, 1, 2, 3, 4, 5, 6, 7, 8], homogeneous True, sum A_i b_i == 0: True
+lift 3: 79 terms, rows [0, 1, 2, 3, 4, 5, 6, 7], homogeneous True, sum A_i b_i == 0: True
+lift 4: 79 terms, rows [0, 1, 2, 3, 4, 5, 6, 7], homogeneous True, sum A_i b_i == 0: True
+OK; script sha256 fb89c5cda2ffe5a3; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.31 GB
+chart a=1, rows 0-8 tops vs (3(U+V)-4G, 2E-(U-V), UV): nonzero reductions T mod K 0, K mod T 0 (0, 0 = equal ideals); K mod rows 0,3,6 only: 3
+a=0: top of row 0 == 16(us-eta)(eta+vs): True
+a=0: all rows 0-8 vanish on both conics: True
+OK; script sha256 283ed83e79a0ee64; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.55 GB
+boundary on the cover at G=0, mod 32003: Hilbert function at n=40,41: rows 0-8: 192 196; 24 rows: 190 194
+OK; script sha256 f5c925d1a35d9bbc; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.55 GB
+boundary on the cover at G=7/3, mod 32003: Hilbert function at n=40,41: rows 0-8: 188 192; 24 rows: 186 190
+done
