@@ -1,0 +1,6 @@
+profile random, p_v: depth layer in I0+m^5? 2:out(rows 0,1,2,3,4,5...) 3:out(rows 0,1,2,3,4,5...) 4:out(rows 0,1,2,3,4,5...) 5:out(rows 0,1,2,3,4,5...) 6:out(rows 0,1,2,3,4,5...) 7:in 8:in 9:in 10:in 11:in 12:in
+profile random, p_u: depth layer in I0+m^5? 2:out(rows 0,1,2,3,4,5...) 3:out(rows 0,1,2,3,4,5...) 4:out(rows 0,1,2,3,4,5...) 5:out(rows 0,1,2,3,4,5...) 6:out(rows 0,1,2,3,4,5...) 7:in 8:in 9:in 10:in 11:in 12:in
+profile zero, p_v: depth layer in I0+m^5? 3:out(rows 0,1,2,3,4,5...) 6:out(rows 0,1,2,3,4,5...) 9:in 12:in
+profile zero, p_u: depth layer in I0+m^5? 3:out(rows 0,1,2,3,4,5...) 6:out(rows 0,1,2,3,4,5...) 9:in 12:in
+profile omF=4, p_v: depth layer in I0+m^5? 2:out(rows 0,1,2,3,4,5...) 3:out(rows 0,1,2,3,4,5...) 4:out(rows 0,1,2,3,4,5...) 5:out(rows 0,1,2,3,4,5...) 6:out(rows 0,1,2,3,4,5...) 7:in 8:in 9:in 10:in 11:in 12:in
+profile omF=4, p_u: depth layer in I0+m^5? 2:out(rows 0,1,2,3,4,5...) 3:out(rows 0,1,2,3,4,5...) 4:out(rows 0,1,2,3,4,5...) 5:out(rows 0,1,2,3,4,5...) 6:out(rows 0,1,2,3,4,5...) 7:in 8:in 9:in 10:in 11:in 12:in

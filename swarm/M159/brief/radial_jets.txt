@@ -1,0 +1,91 @@
+== Part 1: S3's claims, symbolic, from X89's rows (X88 referee engine)
+row  0 L4_H03 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10]; h^0 layer: constants other than omF: none; G-degree 2; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  1 L4_H03 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; h^0 layer: constants other than omF: none; G-degree 2; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  2 L4_H03 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  3 L5_W12 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; h^0 layer: constants other than omF: none; G-degree 2; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  4 L5_W12 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  5 L5_W12 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  6 L5_W21 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; h^0 layer: constants other than omF: none; G-degree 2; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  7 L5_W21 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  8 L5_W21 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row  9 L5_H04 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 10 L5_H04 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 11 L5_H04 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]; h^0 layer: constants other than omF: none; G-degree 4; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 12 L5_H13 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 13 L5_H13 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 14 L5_H13 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]; h^0 layer: constants other than omF: none; G-degree 4; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 15 L5_H22 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 16 L5_H22 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 17 L5_H22 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]; h^0 layer: constants other than omF: none; G-degree 4; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 18 L5_H31 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 19 L5_H31 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 20 L5_H31 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]; h^0 layer: constants other than omF: none; G-degree 4; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 21 L5_H40 j=0: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 22 L5_H40 j=1: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; h^0 layer: constants other than omF: none; G-degree 3; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+row 23 L5_H40 j=2: depths [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]; h^0 layer: constants other than omF: none; G-degree 4; G^j without a^(2j): 0; G^0 part = depth-0 part: True
+first depth of each constant: {'omG': 2, 'hF': 2, 'omF': 3, 'lGG': 4, 'lFG': 5, 'hFF': 5, 'lFF': 6, 'mGGG': 6, 'mFGG': 7, 'hFFF': 8, 'mFFG': 8, 'mFFF': 9, 'hFFFF': 11}
+claim (b) holds in all 24 rows: True
+
+== Part 2: seed 1, position (1, C, D), random profile, mod 2^61-1
+centre p_v: dims (I, +h, +h^2, +h^3) full [17, 10, 16, 17], state limit [17, 10, 16, 17]
+  monomials in I0+m^5 below degree 5: ['h3', 'etah2', 'sh2', 'ah2', 'h4', 'etah3', 'eta2h2', 'eta3h', 'sh3', 'setah2', 'seta2h', 's2h2', 's2etah', 's3h', 'ah3', 'aetah2', 'aeta2h', 'ash2', 'asetah', 'as2h', 'a2h2', 'a2etah', 'a2sh', 'a3h']
+  row  0: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 16 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*seta', 'h^1*s2'] ...; P+ in I0+m^5: False
+  row  1: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 19 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  2: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 20 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  3: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 20 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  4: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  5: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  6: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 20 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  7: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  8: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  9: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 10: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 11: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 12: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 13: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 14: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 15: P+ local order by h-layer {0: 3, 1: 2, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 18 ['h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^1*eta2', 'h^1*seta', 'h^1*s2', 'h^1*aeta'] ...; P+ in I0+m^5: False
+  row 16: P+ local order by h-layer {0: 3, 1: 2, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 19 ['h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^1*eta2', 'h^1*seta', 'h^1*s2', 'h^1*aeta'] ...; P+ in I0+m^5: False
+  row 17: P+ local order by h-layer {0: 3, 1: 2, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 19 ['h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^1*eta2', 'h^1*seta', 'h^1*s2', 'h^1*aeta'] ...; P+ in I0+m^5: False
+  row 18: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 19: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 20: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 21: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 22: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 23: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  all P+ in I0+m^5 (then I+m^5 = I0+m^5): False
+  state limit + P+ of h-layer 0 only: dims [16, 10, 15, 16]
+  state limit + P+ of h-layer 1 only: dims [15, 10, 15, 15]
+  state limit + P+ of h-layer 2 only: dims [16, 10, 16, 16]
+  state limit + P+ of h-layer 3 only: dims [17, 10, 16, 17]
+centre p_u: dims (I, +h, +h^2, +h^3) full [17, 10, 16, 17], state limit [17, 10, 16, 17]
+  monomials in I0+m^5 below degree 5: ['h3', 'etah2', 'sh2', 'ah2', 'h4', 'etah3', 'eta2h2', 'eta3h', 'sh3', 'setah2', 'seta2h', 's2h2', 's2etah', 's3h', 'ah3', 'aetah2', 'aeta2h', 'ash2', 'asetah', 'as2h', 'a2h2', 'a2etah', 'a2sh', 'a3h']
+  row  0: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 16 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*seta', 'h^1*s2'] ...; P+ in I0+m^5: False
+  row  1: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 19 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  2: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 20 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  3: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 20 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  4: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  5: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  6: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 20 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  7: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  8: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row  9: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 10: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 11: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 12: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 13: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 14: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 15: P+ local order by h-layer {0: 3, 1: 2, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 18 ['h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^1*eta2', 'h^1*seta', 'h^1*s2', 'h^1*aeta'] ...; P+ in I0+m^5: False
+  row 16: P+ local order by h-layer {0: 3, 1: 2, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 19 ['h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^1*eta2', 'h^1*seta', 'h^1*s2', 'h^1*aeta'] ...; P+ in I0+m^5: False
+  row 17: P+ local order by h-layer {0: 3, 1: 2, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 19 ['h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^1*eta2', 'h^1*seta', 'h^1*s2', 'h^1*aeta'] ...; P+ in I0+m^5: False
+  row 18: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 19: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 20: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 21: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 22: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  row 23: P+ local order by h-layer {0: 2, 1: 1, 2: 2, 3: 3, 4: 4}; monomials outside Mon: 21 ['h^1*1', 'h^2*1', 'h^1*eta', 'h^1*s', 'h^1*a', 'h^0*a2', 'h^1*eta2', 'h^1*seta'] ...; P+ in I0+m^5: False
+  all P+ in I0+m^5 (then I+m^5 = I0+m^5): False
+  state limit + P+ of h-layer 0 only: dims [16, 10, 15, 16]
+  state limit + P+ of h-layer 1 only: dims [15, 10, 15, 15]
+  state limit + P+ of h-layer 2 only: dims [16, 10, 16, 16]
+  state limit + P+ of h-layer 3 only: dims [17, 10, 16, 17]

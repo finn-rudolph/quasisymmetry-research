@@ -1,0 +1,22 @@
+p_v: zero-profile model dims [17, 10, 16, 17]
+  depth 2 (hF, omG): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 3 (omF): cumulative [15, 10, 14, 15], alone [15, 10, 14, 15], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 4 (hF, lGG, omG): cumulative [15, 10, 14, 15], alone [17, 10, 16, 17], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 5 (hF, hFF, lFG, omF, omG): cumulative [15, 10, 14, 15], alone [17, 10, 16, 17], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 6 (hF, lFF, lGG, mGGG, omF, omG): cumulative [17, 10, 16, 17], alone [15, 10, 14, 15], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 7 (hF, hFF, lFG, lGG, mFGG, omF, omG): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 8 (hF, hFF, hFFF, lFF, lFG, lGG, mFFG, mGGG...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 9 (hF, hFF, lFF, lFG, lGG, mFFF, mFGG, mGGG...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 10 (hF, hFF, hFFF, lFF, lFG, lGG, mFFG, mFGG...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 11 (hF, hFF, hFFF, hFFFF, lFF, lFG, lGG, mFFF...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+p_u: zero-profile model dims [17, 10, 16, 17]
+  depth 2 (hF, omG): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 3 (omF): cumulative [15, 10, 14, 15], alone [15, 10, 14, 15], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 4 (hF, lGG, omG): cumulative [15, 10, 14, 15], alone [17, 10, 16, 17], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 5 (hF, hFF, lFG, omF, omG): cumulative [15, 10, 14, 15], alone [17, 10, 16, 17], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 6 (hF, lFF, lGG, mGGG, omF, omG): cumulative [17, 10, 16, 17], alone [15, 10, 14, 15], absorbed in I(0)+m^5: no, rows 0,1,2,3,4
+  depth 7 (hF, hFF, lFG, lGG, mFGG, omF, omG): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 8 (hF, hFF, hFFF, lFF, lFG, lGG, mFFG, mGGG...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 9 (hF, hFF, lFF, lFG, lGG, mFFF, mFGG, mGGG...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 10 (hF, hFF, hFFF, lFF, lFG, lGG, mFFG, mFGG...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
+  depth 11 (hF, hFF, hFFF, hFFFF, lFF, lFG, lGG, mFFF...): cumulative [17, 10, 16, 17], alone [17, 10, 16, 17], absorbed in I(0)+m^5: yes
