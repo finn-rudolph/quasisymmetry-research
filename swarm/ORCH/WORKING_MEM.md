@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 13:45.
+22:03 on merge c468a64. Written 7 Dec 14:10.
 
 ## Aim of round 17 (the user)
 
@@ -10,9 +10,9 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** the brief writer of M157 = M155-b (is the pole table [58f63063] complete at small Frenet quadrupoles,
-  m <= 1/2?; the user's go 7 Dec 13:40), cores 0-11, since 13:42; `swarm/.state/M157-brief.agent`. Planned lane:
-  repository, Opus xhigh, cores 0-11, 3 GB, 3 h. Then close R17.
+- **Running:** the referee of M157's first test (cores 0-11), since 14:08; `swarm/.state/M157-ref.agent`. M157's
+  brief writer wrote no brief: the pole table [58f63063] is complete; M155 REVIEW's S = 4 note is a chart artifact
+  of De. Then close R17.
 - **Next (the user, 7 Dec):** let the running lanes finish, close R17, then a big-scope proof-map strategy agent for
   R18 with R18's aim (`rounds/R18/aim.md`). Every new lane needs the user's go first (below).
 - **Ended this round:** S2, M143-M149, M151-M156, X89 (refereed);
