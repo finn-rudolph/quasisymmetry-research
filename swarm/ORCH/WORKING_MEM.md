@@ -32,14 +32,14 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   M145 = S2-2 (the rows certified; in the repository, Opus, 4 h; lane cores 14-15 or 0-13 after X89) and M146 = S2-1
   (invariant curves and surfaces; independent in `~/Code/lanes/M146/`, Fable, 4 h, cores 14-15, 2 GB). Launch when the brief
   writer recommends it (no need to show the user).
-- **M147 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 6 Dec 21:40): S2-4, the composition as a
-  short text; lane: in the repository, Opus (the user), 2 h, cores 14-15, 1 GB.
+- **M147** (lane, Agent tool, Opus xhigh, cores 14-15 shared, 1 GB; started 12-06 21:48, 2 h): S2-4, the composition as a
+  short text. Referee when it ends.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-13 X89, 14-15 the brief writers of M145, M146, M147 (reading), 16-19 the orchestrator's.
+- **Cores now:** 0-13 X89, 14-15 M147 and the brief writers of M145, M146 (reading), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
@@ -56,6 +56,8 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   digits).
 
 ## Tooling, no lane (from the R16 merge and its referee)
+
+- M142's interface check had never run (`swarm/sw run` rejected its ID); M147's brief writer ran it, it passes.
 
 - X81's `diagonal_exact.py` is broken at HEAD (by fdfe005); the graph cites it at a5303ca.
 - `swarm/X79/scratch/shear_universal_q.in` is untracked although cited.

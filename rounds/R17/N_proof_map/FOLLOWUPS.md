@@ -10,7 +10,7 @@ open item here (the user, 6 Dec).
 | S2-1 | One argument for invariant curves and surfaces | M146 (independent, Fable) | brief writer |
 | S2-2 | The rows, certified and written down | M145 (Opus) | brief writer |
 | S2-3 | Geometric dominance (X88 open question 2) | - | open; after or beside X89 |
-| S2-4 | The composition as a short text | M147 | brief writer |
+| S2-4 | The composition as a short text | M147 (Opus) | running since 6 Dec 21:48 |
 | S2-5 | A valuation lemma and a certificate format | - | open; after S2-1 to S2-3 |
 | S2-6 | Formalization scoping | - | open; after S2-2, S2-4, S2-5 |
 | S2-7 | The top-degree limit system | - | only if X89 fails |
