@@ -1,6 +1,6 @@
-import sys
+import os, sys
 sys.argv = [sys.argv[0]] + sys.argv[1:]
-sys.path.insert(0, "/home/d92/Code/mhd/swarm/M159/brief")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import random
 import flow_q as FQ
 rows = [FQ.RJ.load(sys.argv[1], i) for i in range(24)]
