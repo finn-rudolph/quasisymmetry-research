@@ -33,23 +33,22 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **M145 ENDED** (referee 22:42): `hierarchy.md` ACCEPTED (exact), second engine by the referee; for the merge:
   [c0286807] ACCEPTED (exact), new evidence on [64f35a61], a genuine-rows fact, notes on [7f4c1a9f], [a282cf5c]
   (`swarm/M145/REVIEW.md`). The soft spot of S2's map is gone.
-- **M150 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 22:21): S2-8, literature lane; lane:
-  independent, Fable, 3 h, web search, cores 14-15, 1 GB.
 - **M146** (independent lane, `independent_lane.sh`, Fable xhigh, cores 14-15, 2 GB; started 6 Dec 21:57, until 01:57
   plus the final turn): S2-1, invariant curves and surfaces; rows copied into `~/Code/lanes/M146/rows` (hashes as in
   BRIEF_NOTES). When it ends: `--collect M146`, then its referee.
 - **M147 ENDED** (referee 22:26): composition ACCEPTED, stronger form ACCEPTED, (T) at h_F = 0 => (D) ACCEPTED as
   an implication (upgrades M144 v5). Merge items A-F in `swarm/M147/REVIEW.md`; also "twelve constants" wording in
   [4033d044], [c398917b]. PDFs are gitignored (only reports/guide.pdf tracked): asked the user.
-- **M149 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 22:12): S2-9 (closed axis, periodic orbits
-  at level 5); lane: independent, Fable, 4 h, cores 0-9 after X89's referee, 2 GB. The orchestrator picked S2-9 for
-  the slot M147 freed (S2-5, S2-6 wait for others; S2-7 only if X89 fails; S2-8 next).
+- **M149** (independent, Fable, cores 14-15, 1.5 GB; started 12-06 22:45, 4 h): S2-9, periodic orbits at level 5.
+- **M150** (independent, Fable, cores 14-15, 1 GB, web; started 12-06 22:45, 3 h): S2-8, literature. If X89's referee
+  accepts N = 0, tell M150 through its INBOX.md to skip the threefold cases (P2.x) (its brief writer's request).
+  Both: `--collect`, then the referee, when they end.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, the brief writers of M149 and M150 (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, M149, M150 (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user

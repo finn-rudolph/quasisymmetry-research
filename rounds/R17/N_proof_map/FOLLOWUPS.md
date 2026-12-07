@@ -14,5 +14,5 @@ open item here (the user, 6 Dec).
 | S2-5 | A valuation lemma and a certificate format | - | open; after S2-1 to S2-3 |
 | S2-6 | Formalization scoping | - | open; after S2-2, S2-4, S2-5 |
 | S2-7 | The top-degree limit system | - | only if X89 fails |
-| S2-8 | A literature reading lane | M150 (independent, Fable) | brief writer |
-| S2-9 | Exploratory: use the closed axis earlier | M149 (independent, Fable) | brief writer |
+| S2-8 | A literature reading lane | M150 (independent, Fable) | running since 6 Dec 22:45 |
+| S2-9 | Exploratory: use the closed axis earlier | M149 (independent, Fable) | running since 6 Dec 22:45 |
