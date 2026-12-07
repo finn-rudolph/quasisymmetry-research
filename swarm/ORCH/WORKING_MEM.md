@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 01:58.
+22:03 on merge c468a64. Written 7 Dec 02:00.
 
 ## Aim of round 17 (the user)
 
@@ -10,16 +10,15 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running** (two lanes and one short continuation):
+- **Running** (two lanes):
   - M146 (independent, Fable, cores 14-15; until about 02:00 plus final turn): S2-1, invariant curves and surfaces.
   - M149 (independent, Fable, cores 14-15; until about 02:45 plus final turn): S2-9, periodic orbits at level 5.
-  - M151 resumed 01:55 (cores 0-1, at most 30 min) for its referee's five small fixes; no new referee needed.
   - When an independent lane ends: `independent_lane.sh --collect <ID>`, commit, then its referee on its cores.
 - **Next, without asking:** S2-5 (valuation lemma, certificate format) once M146's referee has reported (M148's
   has); S2-6 (formalization scoping) after S2-5. Everything else needs the user's go first (below).
 - **Ended this round:** S2, M143, M144, M145, M147, M148, M151, X89 (refereed), M150 (stopped, replaced by M151). Their
   merge items are in their REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-1 M151's fixes, 2-13 free, 14-15 M146 and M149, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-13 free, 14-15 M146 and M149, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
