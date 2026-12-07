@@ -1,0 +1,350 @@
+### swarm/M155/review/twist_rows.py
+OK; script sha256 642205b2daca470c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.03 GB
+field checks (must be 0,0,0,0): 0,0,0,0
+R0_Xi: minimal clearing (ci,di,ti degrees) 0,0,0; lane (0, 0, 0); after clearing: inverse degree, terms = 0,331
+R1_W12: minimal clearing (ci,di,ti degrees) 0,0,1; lane (0, 0, 1); after clearing: inverse degree, terms = 0,840
+R2_W21: minimal clearing (ci,di,ti degrees) 0,0,2; lane (0, 0, 2); after clearing: inverse degree, terms = 0,818
+R3_H04: minimal clearing (ci,di,ti degrees) 0,0,0; lane (0, 0, 0); after clearing: inverse degree, terms = 0,2235
+R4_H13: minimal clearing (ci,di,ti degrees) 0,0,1; lane (0, 0, 1); after clearing: inverse degree, terms = 0,2151
+R5_H22: minimal clearing (ci,di,ti degrees) 0,0,2; lane (0, 0, 2); after clearing: inverse degree, terms = 0,2044
+R6_H31: minimal clearing (ci,di,ti degrees) 0,0,3; lane (0, 0, 3); after clearing: inverse degree, terms = 0,2019
+R7_H40: minimal clearing (ci,di,ti degrees) 0,0,4; lane (0, 0, 4); after clearing: inverse degree, terms = 0,2097
+Du: minimal clearing (ci,di,ti degrees) 1,1,1; lane (1, 1, 1); after clearing: inverse degree, terms = 0,36
+Dv: minimal clearing (ci,di,ti degrees) 1,1,1; lane (1, 1, 1); after clearing: inverse degree, terms = 0,36
+De: minimal clearing (ci,di,ti degrees) 2,2,2; lane (2, 2, 2); after clearing: inverse degree, terms = 0,148
+Da: minimal clearing (ci,di,ti degrees) 0,0,0; lane (0, 0, 0); after clearing: inverse degree, terms = 0,4
+written swarm/M155/review/twisted_rows.json
+    (wall 0.36 s, max rss 27948 KB)
+### swarm/M155/review/fe.py R1
+R0_Xi: formal order 0 (scaled index 0, shift 0); P 19 terms; (i) 13 terms; (ii) 15 terms; 0.0 s
+R1_W12: formal order 0 (scaled index 0, shift 0); P 51 terms; (i) 26 terms; (ii) 33 terms; 0.0 s
+R2_W21: formal order 0 (scaled index 0, shift 0); P 51 terms; (i) 26 terms; (ii) 33 terms; 0.0 s
+R3_H04: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.2 s
+R4_H13: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.2 s
+R5_H22: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.1 s
+R6_H31: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.1 s
+R7_H40: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.1 s
+Du: formal order 0 (scaled index 0, shift 0); P 8 terms; (i) 5 terms; (ii) 6 terms; 0.0 s
+Dv: formal order 0 (scaled index 0, shift 0); P 8 terms; (i) 5 terms; (ii) 6 terms; 0.0 s
+De: formal order 0 (scaled index 0, shift 0); P 8 terms; (i) 5 terms; (ii) 11 terms; 0.0 s
+Da: formal order 0 (scaled index 0, shift 0); P 3 terms; (i) 2 terms; (ii) 2 terms; 0.0 s
+    (wall 1.04 s, max rss 153168 KB)
+### swarm/M155/review/fe.py R2
+R0_Xi: formal order 0 (scaled index 0, shift 0); P 19 terms; (i) 13 terms; (ii) 15 terms; 0.0 s
+R1_W12: formal order 0 (scaled index 0, shift 0); P 51 terms; (i) 23 terms; (ii) 35 terms; 0.0 s
+R2_W21: formal order 0 (scaled index 0, shift 0); P 51 terms; (i) 23 terms; (ii) 35 terms; 0.0 s
+R3_H04: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.2 s
+R4_H13: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.2 s
+R5_H22: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.1 s
+R6_H31: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.1 s
+R7_H40: formal order 0 (scaled index 0, shift 0); P 46 terms; (i) 32 terms; (ii) 40 terms; 0.1 s
+Du: formal order 0 (scaled index 0, shift 0); P 8 terms; (i) 5 terms; (ii) 6 terms; 0.0 s
+Dv: formal order 0 (scaled index 0, shift 0); P 8 terms; (i) 5 terms; (ii) 6 terms; 0.0 s
+De: formal order 0 (scaled index 0, shift 0); P 8 terms; (i) 5 terms; (ii) 11 terms; 0.0 s
+Da: formal order 0 (scaled index 0, shift 0); P 3 terms; (i) 2 terms; (ii) 2 terms; 0.0 s
+    (wall 1.05 s, max rss 153116 KB)
+### swarm/M155/review/fe.py S43
+R0_Xi: formal order 0 (scaled index 6, shift 6); P 46 terms; (i) 20 terms; (ii) 39 terms; 0.0 s
+R1_W12: formal order -1 (scaled index 6, shift 7); P 30 terms; (i) 5 terms; (ii) 23 terms; 0.1 s
+R2_W21: formal order -1 (scaled index 6, shift 7); P 30 terms; (i) 5 terms; (ii) 23 terms; 0.1 s
+R3_H04: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R4_H13: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R5_H22: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R6_H31: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R7_H40: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+Du: formal order 0 (scaled index 4, shift 4); P 17 terms; (i) 7 terms; (ii) 13 terms; 0.0 s
+Dv: formal order 0 (scaled index 4, shift 4); P 17 terms; (i) 7 terms; (ii) 13 terms; 0.0 s
+De: formal order -1 (scaled index 6, shift 7); P 29 terms; (i) 12 terms; (ii) 30 terms; 0.0 s
+Da: formal order 0 (scaled index 1, shift 1); P 3 terms; (i) 2 terms; (ii) 2 terms; 0.0 s
+    (wall 0.98 s, max rss 111420 KB)
+### swarm/M155/review/fe.py S2
+R0_Xi: formal order 0 (scaled index 6, shift 6); P 46 terms; (i) 20 terms; (ii) 39 terms; 0.0 s
+R1_W12: formal order -1 (scaled index 6, shift 7); P 30 terms; (i) 4 terms; (ii) 22 terms; 0.1 s
+R2_W21: formal order -1 (scaled index 6, shift 7); P 30 terms; (i) 4 terms; (ii) 22 terms; 0.1 s
+R3_H04: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R4_H13: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R5_H22: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R6_H31: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+R7_H40: formal order 0 (scaled index 8, shift 8); P 120 terms; (i) 52 terms; (ii) 111 terms; 0.1 s
+Du: formal order 0 (scaled index 4, shift 4); P 17 terms; (i) 7 terms; (ii) 13 terms; 0.0 s
+Dv: formal order 0 (scaled index 4, shift 4); P 17 terms; (i) 7 terms; (ii) 13 terms; 0.0 s
+De: formal order -1 (scaled index 6, shift 7); P 29 terms; (i) 12 terms; (ii) 30 terms; 0.0 s
+Da: formal order 0 (scaled index 1, shift 1); P 3 terms; (i) 2 terms; (ii) 2 terms; 0.0 s
+    (wall 0.96 s, max rss 111208 KB)
+### swarm/M155/review/fe.py III
+R0_Xi: formal order -3 (scaled index 3, shift 6); P 2 terms; (i) 2 terms; (ii) 2 terms; 0.0 s
+R1_W12: formal order -3 (scaled index 4, shift 7); P 841 terms; (i) 60 terms; (ii) 365 terms; 0.1 s
+R2_W21: formal order -3 (scaled index 4, shift 7); P 841 terms; (i) 60 terms; (ii) 365 terms; 0.1 s
+R3_H04: formal order -4 (scaled index 4, shift 8); P 4 terms; (i) 4 terms; (ii) 4 terms; 0.1 s
+R4_H13: formal order -4 (scaled index 4, shift 8); P 4 terms; (i) 4 terms; (ii) 4 terms; 0.1 s
+R5_H22: formal order -4 (scaled index 4, shift 8); P 4 terms; (i) 4 terms; (ii) 4 terms; 0.1 s
+R6_H31: formal order -4 (scaled index 4, shift 8); P 4 terms; (i) 4 terms; (ii) 4 terms; 0.1 s
+R7_H40: formal order -4 (scaled index 4, shift 8); P 4 terms; (i) 4 terms; (ii) 4 terms; 0.1 s
+Du: formal order -2 (scaled index 2, shift 4); P 35 terms; (i) 12 terms; (ii) 36 terms; 0.0 s
+Dv: formal order -2 (scaled index 2, shift 4); P 35 terms; (i) 12 terms; (ii) 36 terms; 0.0 s
+De: formal order -3 (scaled index 4, shift 7); P 204 terms; (i) 31 terms; (ii) 163 terms; 0.0 s
+Da: formal order -2 (scaled index 0, shift 2); P 3 terms; (i) 2 terms; (ii) 4 terms; 0.0 s
+    (wall 0.93 s, max rss 127900 KB)
+### swarm/M155/review/fe_elim.py R1
+OK; script sha256 f013a500c78685de; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.04 GB
+fac: 1,rho-2,35*rho^2+4,1,1,1
+nmin: 103
+E: 35*rho^3-70*rho^2+4*rho-8
+0.9 s
+    (wall 1.09 s, max rss 40584 KB)
+### swarm/M155/review/fe_elim.py R2
+OK; script sha256 3bb21afd188777a7; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.03 GB
+fac: 1,rho,rho-1,2*rho+1,1,1,1,1
+nmin: 103
+E: 2*rho^3-rho^2-rho
+0.2 s
+    (wall 0.35 s, max rss 32356 KB)
+### swarm/M155/review/fe_elim.py S43
+OK; script sha256 2320439e11634815; Singular 4.4.1 /usr/bin/Singular; 0.7 s; peak 0.13 GB
+nmin: 180
+E: rho-3,W^2-1
+0.8 s
+    (wall 0.96 s, max rss 132728 KB)
+### swarm/M155/review/fe_elim.py S2
+OK; script sha256 dce7da41ebb86d8d; Singular 4.4.1 /usr/bin/Singular; 101.5 s; peak 0.26 GB
+nmin: 180
+E: rho^2*W^2-5*rho*W^2-rho^2+6*W^2+5*rho-6,5*rho^4-38*rho^3+101*rho^2-108*rho+36,80*rho*W^6-160*W^6-101*rho*W^4+202*W^4+22*rho*W^2-44*W^2-rho+2
+101.6 s
+    (wall 101.73 s, max rss 270464 KB)
+### swarm/M155/review/fe_elim.py III rows=Du,De,Da g=14693580800*rho^15-1123349585920*rho^14+33947645517312*rho^13-523752606332032*rho^12+4345253960400132*rho^11-16885023669349924*rho^10-4165586595659317*rho^9+283339330354100473*rho^8-783411168160684572*rho^7-541212975337635590*rho^6+4975608405269520615*rho^5-3090086493153011375*rho^4-9119099297360508250*rho^3+7397145872971380000*rho^2+2777776223742000000*rho
+OK; script sha256 2315cf64bb0d80a6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.03 GB
+fac: 1,rho,rho-5,rho+2,rho+3,8*rho^2-59*rho+65,8*rho^2-11*rho-40,40*rho^2-1243*rho+5529,40*rho^2-683*rho-200,143492*rho^3-2805516*rho^2+16999595*rho-32205205,1,1,1,1,1,1,1,1,1,1
+nmin: 1
+E: 14693580800*rho^15-1123349585920*rho^14+33947645517312*rho^13-523752606332032*rho^12+4345253960400132*rho^11-16885023669349924*rho^10-4165586595659317*rho^9+283339330354100473*rho^8-783411168160684572*rho^7-541212975337635590*rho^6+4975608405269520615*rho^5-3090086493153011375*rho^4-9119099297360508250*rho^3+7397145872971380000*rho^2+2777776223742000000*rho
+g0_in: 0
+0.2 s
+    (wall 0.31 s, max rss 32248 KB)
+### swarm/M155/review/fe_elim.py III
+OK; script sha256 d6e11084eae3296b; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.09 GB
+fac: 1,rho-5,1,1
+nmin: 100
+E: rho-5
+1.0 s
+    (wall 1.14 s, max rss 95900 KB)
+### swarm/M155/review/finite.py R1 prec
+R0_Xi: shift 0, M 4, orders 0..3 (0.0 s)
+R1_W12: shift 0, M 4, orders 0..3 (0.1 s)
+R2_W21: shift 0, M 4, orders 0..3 (0.1 s)
+R3_H04: shift 0, M 4, orders 0..3 (0.1 s)
+R4_H13: shift 0, M 4, orders 0..3 (0.1 s)
+R5_H22: shift 0, M 4, orders 0..3 (0.1 s)
+R6_H31: shift 0, M 4, orders 0..3 (0.1 s)
+R7_H40: shift 0, M 4, orders 0..3 (0.1 s)
+Du: shift 0, M 4, orders 0..3 (0.0 s)
+Dv: shift 0, M 4, orders 0..3 (0.0 s)
+De: shift 0, M 4, orders 0..3 (0.0 s)
+Da: shift 0, M 4, orders 0..3 (0.0 s)
+coefficient symbols used: ['l1', 'l2', 'l3', 'w0', 'w1', 'w2', 'w3', 'x1', 'x2', 'x3']
+symbols beyond the lane's chart: none
+    (wall 0.89 s, max rss 47332 KB)
+### swarm/M155/review/finite.py R2 prec
+R0_Xi: shift 0, M 4, orders 0..3 (0.0 s)
+R1_W12: shift 0, M 4, orders 0..3 (0.0 s)
+R2_W21: shift 0, M 4, orders 0..3 (0.0 s)
+R3_H04: shift 0, M 4, orders 0..3 (0.1 s)
+R4_H13: shift 0, M 4, orders 0..3 (0.1 s)
+R5_H22: shift 0, M 4, orders 0..3 (0.1 s)
+R6_H31: shift 0, M 4, orders 0..3 (0.1 s)
+R7_H40: shift 0, M 4, orders 0..3 (0.1 s)
+Du: shift 0, M 4, orders 0..3 (0.0 s)
+Dv: shift 0, M 4, orders 0..3 (0.0 s)
+De: shift 0, M 4, orders 0..3 (0.0 s)
+Da: shift 0, M 4, orders 0..3 (0.0 s)
+coefficient symbols used: ['l1', 'l2', 'l3', 'w0', 'w1', 'w2', 'w3', 'x1', 'x2', 'x3']
+symbols beyond the lane's chart: none
+    (wall 0.74 s, max rss 41888 KB)
+### swarm/M155/review/finite.py S43 prec
+R0_Xi: shift 6, M 12, orders 0..5 (0.1 s)
+R1_W12: shift 7, M 12, orders -1..4 (0.2 s)
+R2_W21: shift 7, M 12, orders -1..4 (0.2 s)
+R3_H04: shift 8, M 14, orders 0..5 (0.5 s)
+R4_H13: shift 8, M 14, orders 0..5 (0.5 s)
+R5_H22: shift 8, M 14, orders 0..5 (0.4 s)
+R6_H31: shift 8, M 14, orders 0..5 (0.4 s)
+R7_H40: shift 8, M 14, orders 0..5 (0.4 s)
+Du: shift 4, M 10, orders 0..5 (0.0 s)
+Dv: shift 4, M 10, orders 0..5 (0.0 s)
+De: shift 7, M 12, orders -1..4 (0.0 s)
+Da: shift 1, M 8, orders 0..6 (0.0 s)
+coefficient symbols used: ['l1', 'l2', 'l3', 'l4', 'l5', 'w0', 'w1', 'w2', 'w3', 'w4', 'w5', 'x1', 'x2', 'x3', 'x4', 'x5', 'x6']
+symbols beyond the lane's chart: none
+    (wall 2.90 s, max rss 124284 KB)
+### swarm/M155/review/finite.py S2nz prec
+R0_Xi: shift 6, M 12, orders 0..5 (0.1 s)
+R1_W12: shift 7, M 12, orders -1..4 (0.2 s)
+R2_W21: shift 7, M 12, orders -1..4 (0.1 s)
+R3_H04: shift 8, M 14, orders 0..5 (0.4 s)
+R4_H13: shift 8, M 14, orders 0..5 (0.4 s)
+R5_H22: shift 8, M 14, orders 0..5 (0.3 s)
+R6_H31: shift 8, M 14, orders 0..5 (0.3 s)
+R7_H40: shift 8, M 14, orders 0..5 (0.3 s)
+Du: shift 4, M 10, orders 0..5 (0.0 s)
+Dv: shift 4, M 10, orders 0..5 (0.0 s)
+De: shift 7, M 12, orders -1..4 (0.0 s)
+Da: shift 1, M 8, orders 0..6 (0.0 s)
+coefficient symbols used: ['l1', 'l2', 'l3', 'l4', 'l5', 'w0', 'w1', 'w2', 'w3', 'w4', 'w5', 'x1', 'x2', 'x3', 'x4', 'x5', 'x6']
+symbols beyond the lane's chart: none
+    (wall 2.39 s, max rss 116024 KB)
+### swarm/M155/review/finite.py S2p1 prec
+R0_Xi: shift 30, M 40, orders 0..9 (0.1 s)
+R1_W12: shift 35, M 40, orders -5..4 (0.3 s)
+R2_W21: shift 35, M 40, orders -5..4 (0.3 s)
+R3_H04: shift 40, M 50, orders 0..9 (0.7 s)
+R4_H13: shift 40, M 50, orders 0..9 (0.7 s)
+R5_H22: shift 40, M 50, orders 0..9 (0.7 s)
+R6_H31: shift 40, M 50, orders 0..9 (0.7 s)
+R7_H40: shift 40, M 50, orders 0..9 (0.7 s)
+Du: shift 20, M 30, orders 0..9 (0.0 s)
+Dv: shift 20, M 30, orders 0..9 (0.0 s)
+De: shift 35, M 40, orders -5..4 (0.1 s)
+Da: shift 5, M 20, orders 0..14 (0.0 s)
+coefficient symbols used: ['l3', 'l5', 'l6', 'l8', 'l9', 'l10', 'l11', 'w3', 'w5', 'w6', 'w8', 'w9', 'x3', 'x5', 'x6', 'x8', 'x9', 'x10', 'x11', 'x12', 'x13', 'x14']
+symbols beyond the lane's chart: none
+    (wall 4.73 s, max rss 254384 KB)
+### swarm/M155/review/finite.py S2m1 prec
+R0_Xi: shift 30, M 40, orders 0..9 (0.1 s)
+R1_W12: shift 35, M 40, orders -5..4 (0.3 s)
+R2_W21: shift 35, M 40, orders -5..4 (0.3 s)
+R3_H04: shift 40, M 50, orders 0..9 (0.8 s)
+R4_H13: shift 40, M 50, orders 0..9 (0.7 s)
+R5_H22: shift 40, M 50, orders 0..9 (0.7 s)
+R6_H31: shift 40, M 50, orders 0..9 (0.7 s)
+R7_H40: shift 40, M 50, orders 0..9 (0.7 s)
+Du: shift 20, M 30, orders 0..9 (0.0 s)
+Dv: shift 20, M 30, orders 0..9 (0.0 s)
+De: shift 35, M 40, orders -5..4 (0.1 s)
+Da: shift 5, M 20, orders 0..14 (0.0 s)
+coefficient symbols used: ['l3', 'l5', 'l6', 'l8', 'l9', 'l10', 'l11', 'w3', 'w5', 'w6', 'w8', 'w9', 'x3', 'x5', 'x6', 'x8', 'x9', 'x10', 'x11', 'x12', 'x13', 'x14']
+symbols beyond the lane's chart: none
+    (wall 4.83 s, max rss 254348 KB)
+### swarm/M155/review/finite.py III prec
+R0_Xi: shift 6, M 8, orders -3..1 (0.1 s)
+R1_W12: shift 7, M 9, orders -3..1 (0.4 s)
+R2_W21: shift 7, M 9, orders -3..1 (0.4 s)
+R3_H04: shift 8, M 10, orders -4..1 (1.1 s)
+R4_H13: shift 8, M 10, orders -4..1 (1.1 s)
+R5_H22: shift 8, M 10, orders -4..1 (1.1 s)
+R6_H31: shift 8, M 10, orders -4..1 (1.0 s)
+R7_H40: shift 8, M 10, orders -4..1 (1.0 s)
+Du: shift 4, M 6, orders -2..1 (0.0 s)
+Dv: shift 4, M 6, orders -2..1 (0.0 s)
+De: shift 7, M 9, orders -3..1 (0.1 s)
+Da: shift 2, M 4, orders -2..1 (0.0 s)
+coefficient symbols used: ['l0', 'l1', 'l2', 'l3', 'l4', 'w0', 'w1', 'w2', 'w3', 'w4', 'x0', 'x1', 'x2', 'x3', 'x4', 'x5']
+symbols beyond the lane's chart: none
+    (wall 6.31 s, max rss 321740 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R1_first_exponent.json swarm/M155/review/fe_R1.json fe
+alt1_R1_first_exponent.json: 24 equations equal, 0 different (checker's dump vs my engine)
+    (wall 1.17 s, max rss 114856 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R2_first_exponent.json swarm/M155/review/fe_R2.json fe
+alt1_R2_first_exponent.json: 24 equations equal, 0 different (checker's dump vs my engine)
+    (wall 1.17 s, max rss 114984 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R4_3_sqrt_first_exponent.json swarm/M155/review/fe_S43.json fe
+alt1_R4_3_sqrt_first_exponent.json: 24 equations equal, 0 different (checker's dump vs my engine)
+    (wall 1.81 s, max rss 106192 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R2_sqrt_first_exponent.json swarm/M155/review/fe_S2.json fe
+alt1_R2_sqrt_first_exponent.json: 24 equations equal, 0 different (checker's dump vs my engine)
+    (wall 1.80 s, max rss 105844 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt3_first_exponent.json swarm/M155/review/fe_III.json fe
+alt3_first_exponent.json: 24 equations equal, 0 different (checker's dump vs my engine)
+    (wall 1.39 s, max rss 110296 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R1_finite.json swarm/M155/review/fin_R1.json no xlW
+Traceback (most recent call last):
+  File "swarm/M155/review/compare_dump.py", line 72, in <module>
+    ok = main(a[0], a[1], len(a) > 2 and a[2] == "fe", a[3] if len(a) > 3 else None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/M155/review/compare_dump.py", line 60, in main
+    B = to_poly(ctx, m["eqs"][f"{mn}[{idx}]"]) * sc
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/M155/review/compare_dump.py", line 24, in to_poly
+    t = t * g[(ren or {}).get(v, v)] ** e
+            ~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'W0'
+Command exited with non-zero status 1
+    (wall 1.09 s, max rss 107068 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R2_finite.json swarm/M155/review/fin_R2.json no xlW
+Traceback (most recent call last):
+  File "swarm/M155/review/compare_dump.py", line 72, in <module>
+    ok = main(a[0], a[1], len(a) > 2 and a[2] == "fe", a[3] if len(a) > 3 else None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/M155/review/compare_dump.py", line 60, in main
+    B = to_poly(ctx, m["eqs"][f"{mn}[{idx}]"]) * sc
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "swarm/M155/review/compare_dump.py", line 24, in to_poly
+    t = t * g[(ren or {}).get(v, v)] ** e
+            ~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'W0'
+Command exited with non-zero status 1
+    (wall 0.91 s, max rss 82500 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R4_3_sqrt_finite.json swarm/M155/review/fin_S43.json no xlW
+alt1_R4_3_sqrt_finite.json: 73 equations equal, 0 different (checker's dump vs my engine)
+    (wall 3.82 s, max rss 201828 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R2_sqrt_finite_W2ne1.json swarm/M155/review/fin_S2nz.json no xlW
+alt1_R2_sqrt_finite_W2ne1.json: 73 equations equal, 0 different (checker's dump vs my engine)
+    (wall 3.48 s, max rss 180380 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R2_sqrt_finite_W0p1.json swarm/M155/review/fin_S2p1.json no xlW
+alt1_R2_sqrt_finite_W0p1.json: 125 equations equal, 0 different (checker's dump vs my engine)
+    (wall 3.44 s, max rss 208816 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R2_sqrt_finite_W0m1.json swarm/M155/review/fin_S2m1.json no xlW
+alt1_R2_sqrt_finite_W0m1.json: 125 equations equal, 0 different (checker's dump vs my engine)
+    (wall 3.50 s, max rss 209108 KB)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt3_finite.json swarm/M155/review/fin_III.json no XMW
+alt3_finite.json: 62 equations equal, 0 different (checker's dump vs my engine)
+    (wall 10.13 s, max rss 882052 KB)
+### swarm/M155/review/close.py R2 hyp=dl
+OK; script sha256 e97294727210a1d7; Singular 4.4.1 /usr/bin/Singular; 1.0 s; peak 0.03 GB
+R2 hyp=['dl'] extra=[]: 48 equations; G[1] = 1; size 1; UNIT IDEAL (1.1 s)
+    (wall 1.20 s, max rss 34584 KB)
+### swarm/M155/review/close.py S43 hyp=dl,w0 gb=3
+OK; script sha256 dfe45ecbd76c8a8f; Singular 4.4.1 /usr/bin/Singular; 1.8 s; peak 0.08 GB
+S43 hyp=['dl', 'w0'] extra=[]: 73 equations; G[1] = 1; size 1; UNIT IDEAL (1.8 s)
+    (wall 2.00 s, max rss 87596 KB)
+### swarm/M155/review/close.py S2p1 hyp=dl gb=3
+OK; script sha256 e097f13a54c4ff7d; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.02 GB
+S2p1 hyp=['dl'] extra=[]: 77 equations; G[1] = 1; size 1; UNIT IDEAL (0.1 s)
+    (wall 0.28 s, max rss 21636 KB)
+### swarm/M155/review/close.py S2m1 hyp=dl gb=3
+OK; script sha256 56ac30f75a563ed1; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.02 GB
+S2m1 hyp=['dl'] extra=[]: 77 equations; G[1] = 1; size 1; UNIT IDEAL (0.1 s)
+    (wall 0.27 s, max rss 21460 KB)
+### swarm/M155/review/pivot.py R1 hyp=dl units=dl
+R1: 13 unit pivots ['hF', 'x1', 'hFF', 'w1', 'x3', 'l1', 'hFFF', 'l2', 'hFFFF', 'w0', 'w2', 'w3', 'l3']; 25 equations left, 785295 terms (16.5 s)
+variables left: ['dl', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'x2']
+    (wall 17.42 s, max rss 419296 KB)
+### swarm/M155/review/close_piv.py R1 gb=3.8
+OK; script sha256 0b808b84c3c34883; Singular 4.4.1 /usr/bin/Singular; 6.5 s; peak 0.20 GB
+R1: 25 equations after 13 pivots, hypotheses ['dl'], extra []: UNIT IDEAL (6.6 s)
+    (wall 6.87 s, max rss 207696 KB)
+### swarm/M155/review/pivot.py S2nz hyp=dl,w0,w0^2-1 units=dl,w0
+S2nz: 21 unit pivots ['hF', 'x1', 'l1', 'x3', 'hFF', 'omF', 'x4', 'w2', 'lFF', 'hFFF', 'lFG', 'mFFF', 'x5', 'mFFG', 'lGG', 'w4', 'x6', 'mFGG', 'w5', 'hFFFF', 'mGGG']; 39 equations left, 13212 terms (2.9 s)
+variables left: ['dl', 'l2', 'l3', 'l4', 'l5', 'omG', 'w0', 'w1', 'w3', 'x2']
+    (wall 3.58 s, max rss 37684 KB)
+### swarm/M155/review/close_piv.py S2nz gb=3
+OK; script sha256 2e6a835a13bd8083; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.03 GB
+S2nz: 39 equations after 21 pivots, hypotheses ['dl', 'w0', 'w0^2 - 1'], extra []: UNIT IDEAL (0.8 s)
+    (wall 0.97 s, max rss 30256 KB)
+### swarm/M155/review/pivot.py III hyp=dl,x0 units=dl,x0 avoid=x0,w0
+III: 14 unit pivots ['lFG', 'mFGG', 'l0', 'x1', 'omF', 'x2', 'x3', 'mFFG', 'lFF', 'mGGG', 'hFF', 'mFFF', 'hFFF', 'hFFFF']; 38 equations left, 5539 terms (1.1 s)
+variables left: ['dl', 'hF', 'l1', 'l2', 'l3', 'l4', 'lGG', 'omG', 'w0', 'w1', 'w2', 'w3', 'w4', 'x0', 'x4']
+    (wall 1.78 s, max rss 37924 KB)
+### swarm/M155/review/close_piv.py III gb=3.8
+OK; script sha256 8c80a491f853797d; Singular 4.4.1 /usr/bin/Singular; 8.9 s; peak 0.05 GB
+III: 38 equations after 14 pivots, hypotheses ['dl', 'x0'], extra []: UNIT IDEAL (8.9 s)
+    (wall 9.06 s, max rss 50484 KB)
+### swarm/M155/review/residues_III.py
+leading equations: ['Da[-2]', 'De[-3]', 'Du[-2]', 'Dv[-2]', 'R0_Xi[-3]', 'R1_W12[-3]', 'R2_W21[-3]', 'R3_H04[-4]', 'R4_H13[-4]', 'R5_H22[-4]', 'R6_H31[-4]', 'R7_H40[-4]'] variables: ['dl', 'l0', 'lFG', 'lGG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'x0']
+OK; script sha256 3f428ae04cf875cc; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.02 GB
+elimination to (x0, w0), dl*x0 != 0: 8158*x0^2*w0-230*w0^3+47*w0,20988*x0^4-3179*x0^2*w0^2-517*w0^4+2152*x0^2-1308*w0^2-20,84713552*w0^5-448086308*x0^2*w0+190093417*w0^3+1970688*w0
+elimination to (x0, w0), dl*x0*w0 != 0: 8158*x0^2-230*w0^2+47,4458608*w0^4+35911516*x0^2+8327563*w0^2+446484
+    (wall 0.28 s, max rss 21180 KB)
+DONE
+### rerun of the two bounded comparisons above with the corrected letters argument (xlw; the KeyError was my script's argument, see run_review.sh)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R1_finite.json swarm/M155/review/fin_R1.json no xlw
+alt1_R1_finite.json: 48 equations equal, 0 different (checker's dump vs my engine)
+### swarm/M155/review/compare_dump.py swarm/M155/cert/alt1_R2_finite.json swarm/M155/review/fin_R2.json no xlw
+alt1_R2_finite.json: 48 equations equal, 0 different (checker's dump vs my engine)

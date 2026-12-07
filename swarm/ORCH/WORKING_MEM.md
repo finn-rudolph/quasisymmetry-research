@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 12:20.
+22:03 on merge c468a64. Written 7 Dec 13:35.
 
 ## Aim of round 17 (the user)
 
@@ -10,14 +10,12 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** the referee of M155 (cores 0-11), since 11:29; `swarm/.state/M155-ref.agent`. M155 ended 11:25 (rows 1-2,
-  12 certificates; last commit 986ed87). No lanes.
+- **Running:** nothing. M155 and its referee ended (13:30; `swarm/M155/REVIEW.md`).
 - **Next (the user, 7 Dec):** let the running lanes finish, close R17, then a big-scope proof-map strategy agent for
   R18 with R18's aim (`rounds/R18/aim.md`). Every new lane needs the user's go first (below).
-- **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, M154, M156, X89
-  (refereed);
+- **Ended this round:** S2, M143-M149, M151-M156, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-11 M155's referee, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -44,6 +42,7 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 - qslib: a helper for M146's "finishing modulo p" lemma (unit ideal mod p plus an exact zero-dimensional Gröbner
   basis gives a proof over Q; M146 referee).
 - qslib: a shared exact printer (M151's `xl`) with a float guard (M151 referee).
+- `swarm/sw`: SW_MEM_GB accepts only whole numbers (M155 referee).
 - census_merge.py: assert that all slices carry one twist flag (M132 referee). census.sh: log the jets pickle's sha256;
   census briefs need the lift test with controls (M141 addendum).
 
@@ -59,15 +58,15 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Open for the user
 
-- The round's aim (`rounds/R<n>/aim.md`; `open_round.sh` refuses without it; independent lanes never get it): the
-  user edited COMMON.md, ORCH.md, REFEREE.md (not committed yet); open: BRIEF_REPO.md (how the lane serves the aim:
-  "is it promising", the brief's "what is wanted", the notes' recommendation).
 - Rule suggestions:
+  - COMMON.md: agents cannot wait in the foreground beyond about 180 s (the harness moves the command to the
+    background; M155 referee); wait on a PID, never with a `pgrep -f` loop (it matches itself; M155's lane hung so).
   - `rules/INDEPENDENT_LANE.md`: save cited outputs as `.txt`, since `.gitignore` ignores `*.out`, `*.log`, `*.pkl`
     (M148's and M149's cited outputs are not in git; their referees).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
     RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- Other lane candidates (`rounds/R17/LANES.md`): M149-b (global mechanism; for R18, the user), X89-a, M145-a,
+- M155-b (completeness of the pole table at small quadrupoles; an input of (N)): recommended before the close.
+- Other lane candidates (`rounds/R17/LANES.md`): M149-b (global mechanism; for R18, the user), M155-a, M155-c, X89-a, M145-a,
   M148-a, M149-a, M151-a; T-a (Singular runner,
   tooling; not for the strategy agent); M153-b parked (no Lean this round).
 

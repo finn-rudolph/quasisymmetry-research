@@ -1,0 +1,30 @@
+equations: 1612 rank: 27 unknowns: 27 inconsistent rows: 0
+free unknowns: []
+  dl = 3
+  hF = 2
+  hFF = 2
+  hFFF = 2
+  hFFFF = 2
+  omF = 0
+  omG = -1
+  lFF = 0
+  lFG = -1
+  lGG = -2
+  mFFF = 0
+  mFFG = -1
+  mFGG = -2
+  mGGG = -3
+  wt = -2
+  row:R0_Xi = 2
+  row:R1_W12 = 3
+  row:R2_W21 = 3
+  row:R3_H04 = 2
+  row:R4_H13 = 2
+  row:R5_H22 = 2
+  row:R6_H31 = 2
+  row:R7_H40 = 2
+  row:Du = 2
+  row:Dv = 2
+  row:De = 3
+  row:Da = 2
+HOMOGENEOUS
