@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 06:28.
+22:03 on merge c468a64. Written 7 Dec 06:52.
 
 ## Aim of round 17 (the user)
 
@@ -13,13 +13,13 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 - **Running:**
   - M152 continuation (cores 0-7, 06:25-07:55): close the checker's five fail-open holes and fix its text (referee,
     `swarm/M152/REVIEW.md`). When done, send the fixes to M152's referee (`swarm/.state/M152-ref.agent`) to check.
-  - The brief writer of M153 (S2-6, formalization scoping; Opus, cores 8-11), since 06:26;
-    `swarm/.state/M153-brief.agent`. Planned setup: in the repository, Opus xhigh, web, cores 8-11, 2 GB, 3 h. Launch
-    when it recommends.
-- **Next:** S2-6 is the last of S2's follow-ups. After it, every new lane needs the user's go first (below).
+  - M153 (S2-6, formalization scoping; in the repository, Opus xhigh, web, cores 8-11, 2 GB), since 06:50, until
+    09:50 plus a short final turn; `swarm/.state/M153.agent`. Then its referee.
+- **Next:** S2's follow-ups are all started; every new lane needs the user's go first (below). Installing a proof
+  assistant (elan, mathlib cache) is the user's call (M153's brief writer).
 - **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-7 M152, 8-11 M153's brief writer, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-7 M152, 8-11 M153, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
