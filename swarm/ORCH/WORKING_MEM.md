@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 07:00.
+22:03 on merge c468a64. Written 7 Dec 07:08.
 
 ## Aim of round 17 (the user)
 
@@ -11,15 +11,15 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 ## Now
 
 - **Running:**
-  - M152's referee (cores 0-7), since 07:00: checks the lane's checker fixes (ae8a770); addendum to
-    `swarm/M152/REVIEW.md`. `swarm/.state/M152-ref.agent`.
+  - M152's second (last) continuation (cores 0-7, 07:07-07:52): the referee addendum's six checker fixes. Then a
+    short final check by its referee (`swarm/.state/M152-ref.agent`); anything left after that goes to M152-a.
   - M153 (S2-6, formalization scoping; in the repository, Opus xhigh, web, cores 8-11, 2 GB), since 06:50, until
     09:50 plus a short final turn; `swarm/.state/M153.agent`. Then its referee.
 - **Next:** S2's follow-ups are all started; every new lane needs the user's go first (below). Installing a proof
   assistant (elan, mathlib cache) is the user's call (M153's brief writer).
 - **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-7 M152's referee, 8-11 M153, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-7 M152, 8-11 M153, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
