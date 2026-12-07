@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 16:41.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 16:43.
 
 ## Aim of round 18
 
@@ -13,8 +13,9 @@ never get it).
 - **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum (16:40): the checker is ACCEPTED.
   **M158** = S3-1 (cone table) RUNNING, cores 0-3, 2 GB,
   16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. M159 = S3-2 ended without a brief; the referee of its
-  first test since 16:41, cores 4-7 (`swarm/.state/M159-ref.agent`). Brief writers since 16:19: M161 = S3-4 (M149-b screening;
-  12-15); `swarm/.state/M15x-brief.agent`. Planned lanes: Opus xhigh, 2 GB each, 4 h / 3 h / 2 h / 2 h;  Launch when the brief writer recommends; check memory first (the desktop takes about 12 GB).
+  first test since 16:41, cores 4-7 (`swarm/.state/M159-ref.agent`). M161 = S3-4 (M149-b screening) ended without a brief:
+  M149-b closed for R18 unless its referee disagrees; the referee of its first test since 16:43, cores 12-15
+  (`swarm/.state/M161-ref.agent`).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
   M155-c, X89-a, M148-a, M145-a, M149-b. Waiting: S3-6, S3-7.
 - **Cores:** 0-3 M155-a and M158, 4-7 M159, 8-11 M160, 12-15 M161, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
