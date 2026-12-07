@@ -1,0 +1,15 @@
+Referee replay (2026-12-07) of the first test and of the lane's scripts, in an isolated copy
+(scratch/M154review/replay/, symlinks to swarm/X78, X83, X64, X73, X75, M146, M152, X84, qslib; outputs stay in the copy).
+Scripts: replay_firsttest.sh (first test + lane subwall scripts, 45 s), replay_second.sh (lane/second, 32 s).
+Comparison of each regenerated file with the lane's file (cmp):
+  IDENTICAL brief/faces_h0.txt, brief/faces_h1.txt (and h=1 faces identical to X83 brief/vwall_faces.txt),
+            brief/wall_h0_polys.txt, brief/wall_normal_h0_*.txt (four), brief/wall_h0.out, wall_h0_branches.out,
+            wall_h0_const.out, wall_normal_h0.out, wall_normal_h0_uniform.out
+  DIFFERS only in the timing line: brief/faces_h0.out
+  IDENTICAL lane/supports.txt, lane/supports_h.txt, lane/faces_hsym.txt, lane/subwall_first.txt, lane/subwall_first_h.txt,
+            lane/second/subwall_chart.txt
+  DIFFERS only by one harness line ("[sw] 60 min since your last sync ...") captured in the lane's file: lane/subwall_engine2.txt,
+            lane/second/compare_H.out
+  IDENTICAL lane/second/compare_h0.out, compare_h1.out, reduce_own.out, controls_own.out, special_own.out, strata_own.out,
+            compare_transverse.out
+  DIFFERS only in timing lines: lane/second/layers_chart.out, conclude_own.out, transverse_own.out

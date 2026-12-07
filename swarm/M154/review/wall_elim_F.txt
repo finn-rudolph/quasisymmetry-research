@@ -1,0 +1,7 @@
+F = -b*l + b*p + b + 2*l - 4 -> p = (b*(l - 1) - 2*l + 4)/b
+J|F, EJ|F computed 1.7s
+degrees in l: 4 5
+Res_l(J|F, EJ|F): zero? False 1.7s
+degree in b 99 ; after removing guards 30 {'b': 29, 'b - 1': 6, 'b - 4': 34}
+factors of the stripped resultant (degrees): [(30, 1)]
+done 1.8s

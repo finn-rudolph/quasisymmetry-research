@@ -1,0 +1,7 @@
+G0 degrees (b,l,p): (6, 2, 2)  EG0: (9, 3, 3)  J: (10, 4, 4)
+r1 = Res_l(G0, EG0) degrees (34, 0, 6) 0.4s
+r2 = Res_l(G0, J) degrees (42, 0, 8) 0.4s
+gcd(r1, r2) degrees: (6, 0, 0) 16*b^6 - 160*b^5 + 528*b^4 - 640*b^3 + 256*b^2
+Res_p(r1, r2): zero? False 0.6s
+degree in b 500 ; after removing guards 366 {'b': 62, 'b - 1': 34, 'b - 4': 38}
+done 1.0s

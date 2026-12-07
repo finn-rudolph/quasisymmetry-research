@@ -1,0 +1,12 @@
+N degrees (b, l): (6, 3)
+J degrees (b, l): (10, 4)
+T degrees (b, l): (2, 2)
+Fix degrees (b, l): (2, 2)
+l moving: gcd of all l-coefficients of N, J, 2V-U at p = l/2: 1
+Res_l(U + l, N) degree 18
+Res_l(U + l, J) degree 28
+Res_l(U + l, T) degree 8
+l fixed: gcd of the three resultants: b**2
+  (each root must be checked: guards b, b-1, b-4, or leading coefficients of U + l)
+  leading coefficient of Fix in l: -2*(b**2 + b - 3)
+done 0.4s

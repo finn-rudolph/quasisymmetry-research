@@ -1,0 +1,17 @@
+swarm/M154/lane/second/layers_chart.out: exit 0 0.68 s 85748 kB
+swarm/M154/lane/second/layers_chart_h1.out: exit 0 0.68 s 84000 kB
+swarm/M154/lane/second/compare_h0.out: exit 0 2.13 s 76552 kB
+swarm/M154/lane/second/compare_h1.out: exit 0 3.35 s 82968 kB
+swarm/M154/lane/second/compare_H.out: exit 0 4.26 s 82784 kB
+swarm/M154/lane/second/reduce_own.out: exit 0 4.47 s 80564 kB
+swarm/M154/lane/second/conclude_own.out: exit 0 1.19 s 74084 kB
+swarm/M154/lane/second/controls_own.out: exit 0 0.56 s 73856 kB
+swarm/M154/lane/second/special_own.out: exit 0 1.93 s 77472 kB
+swarm/M154/lane/second/strata_own.out: exit 0 2.31 s 79016 kB
+swarm/M154/lane/second/transverse_own.out: exit 0 9.78 s 107700 kB
+swarm/M154/lane/second/compare_transverse.out: exit 0 0.60 s 65672 kB
+done
+
+real	0m32.032s
+user	0m31.048s
+sys	0m0.751s

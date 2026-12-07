@@ -1,0 +1,21 @@
+=== B = 1
+ W11 pivot in dL: -3/1024
+ U(l) = dL/X^2 = -(3*l**2 - 9*l + 10)/2
+ R1: 3*X**2*(l**2 - 2*l + 2)/8
+ R1-R2: -3*X**3*(4*l**3 - 18*l**2 + 28*l - 17)/8
+ J: 0
+ fixed point U + l: -(l - 2)*(3*l - 5)/2
+ l moving excluded iff one of these is a nonzero polynomial in l: ['R1', 'R1-R2']
+ l constant: gcd(W30, W31, J, U + l) = 1
+=== B = 4
+ W11 pivot in dL: -9/256
+ U(l) = dL/X^2 = -(3*l**2 - 10*l + 16)/6
+ R1: 0
+ R1-R2: 0
+ J: -(l - 4)*(3*l - 4)*(27*l**2 - 144*l + 104)/72
+ fixed point U + l: -(l - 4)*(3*l - 4)/6
+ l moving excluded iff one of these is a nonzero polynomial in l: ['J']
+ l constant: gcd(W30, W31, J, U + l) = (l - 4)*(3*l - 4)/3
+  survivor l = 4: L = 4 X, P = L/2, B = 4
+  survivor l = 4/3: L = 4/3 X, P = L/2, B = 4
+done 0.3s

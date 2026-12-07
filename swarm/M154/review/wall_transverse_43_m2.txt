@@ -1,0 +1,9 @@
+series ready 0.5s
+columns: ['T', 'n0', 'n1', 'n2', 'n3', 'v0', 'v1', 'v2', 'v3', 'v4'] 8.4s
+non-T columns free of profiles and b: True
+rank of the non-T columns over Q(x): 9 of 9
+left-kernel dimension: 17
+number of conditions (x-coefficients) for the T column to lie in the span: 62
+ideal of rank < full over Q(x), with b != 0 (profiles omG, lGG, mGGG and b): [1]
+LAM = 4/3, A = -2: full column rank 10 for every profile and every b != 0: True
+done 9.4s

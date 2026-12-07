@@ -1,0 +1,5 @@
+N ratio own / first test: -1
+J ratio own / first test: 1
+f ratio own / first test: 1
+El: own U + l vs first test El: True
+Ep: own V + p vs first test Ep: True

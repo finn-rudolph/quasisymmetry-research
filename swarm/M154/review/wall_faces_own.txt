@@ -1,0 +1,30 @@
+E1 lowest T^ -2
+E2 lowest T^ -5
+R0 lowest T^ 0
+R1 lowest T^ -3
+R2 lowest T^ -5
+R3 lowest T^ 0
+R4 lowest T^ -2
+R5 lowest T^ -4
+R6 lowest T^ -6
+R7 lowest T^ -8
+  lowest layers proportional: R1 = 1 * T^2 R2
+    -> combination lowest T^-2 (gap 1)
+  lowest layers proportional: R3 = 1 * T^8 R7
+    -> combination lowest T^1 (gap 1)
+  lowest layers proportional: R4 = 1 * T^4 R6
+    -> combination lowest T^-1 (gap 1)
+E1: even, 11 terms, jets ['dL', 'dP'], profiles ['hFF', 'omF']
+E2: odd, 19 terms, jets ['dL', 'dP'], profiles ['hFF', 'omF']
+R0: even, 29 terms, jets ['dL', 'dP'], profiles ['hFF', 'hFFF', 'lFF', 'lFG', 'omF', 'omG']
+R1: odd, 24 terms, jets ['dL', 'dP'], profiles []
+R2: odd, 24 terms, jets ['dL', 'dP'], profiles []
+R3: even, 73 terms, jets ['dL', 'dP'], profiles ['hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG']
+R4: even, 72 terms, jets ['dL', 'dP'], profiles ['hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG']
+R5: even, 73 terms, jets ['dL', 'dP'], profiles ['hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG']
+R6: even, 72 terms, jets ['dL', 'dP'], profiles ['hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG']
+R7: even, 73 terms, jets ['dL', 'dP'], profiles ['hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'omF', 'omG']
+R1-R2: even, 40 terms, jets ['d2L', 'd2P', 'dL', 'dP'], profiles []
+R3-R7: odd, 88 terms, jets ['d2L', 'd2P', 'dL', 'dP'], profiles ['hFF', 'hFFF', 'lFF', 'lFG', 'omF', 'omG']
+R4-R6: odd, 87 terms, jets ['d2L', 'd2P', 'dL', 'dP'], profiles ['hFF', 'hFFF', 'lFF', 'lFG', 'omF', 'omG']
+done 3.7s

@@ -1,0 +1,47 @@
+faces computed, 6.0s
+== parity and jets of the layers (Lemma 1 inputs)
+E1: lowest T^-2; Z-degrees of layers 0..3: ['0..2e', '1..3o', '0..0e', '1..1o']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+E2: lowest T^-5; Z-degrees of layers 0..3: ['1..5o', '2..6e', '1..3o', '0..4e']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R0: lowest T^0; Z-degrees of layers 0..3: ['0..4e', '1..5o', '0..4e', '1..3o']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R1: lowest T^-3; Z-degrees of layers 0..3: ['1..5o', '0..6e', '1..5o', '0..4e']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R2: lowest T^-5; Z-degrees of layers 0..3: ['1..5o', '0..6e', '1..5o', '0..4e']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R3: lowest T^0; Z-degrees of layers 0..3: ['0..6e', '1..7o', '0..6e', '1..5o']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R4: lowest T^-2; Z-degrees of layers 0..3: ['0..6e', '1..7o', '0..6e', '1..5o']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R5: lowest T^-4; Z-degrees of layers 0..3: ['0..6e', '1..7o', '0..4e', '1..5o']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R6: lowest T^-6; Z-degrees of layers 0..3: ['0..6e', '1..7o', '0..6e', '1..5o']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+R7: lowest T^-8; Z-degrees of layers 0..3: ['0..6e', '1..7o', '0..6e', '1..5o']; jets of layer 0: ['l0', 'l1', 'p0', 'p1']; b in layer 0: False
+W: lowest T^-2; Z-degrees of layers 0..3: ['0..4e', '1..5o', '0..4e']; jets of layer 0: ['l0', 'l1', 'l2', 'p0', 'p1', 'p2']; b in layer 0: False
+== Step 1: odd rows at B = 0
+E2 Z^1 coefficient of layer 0 at the residue: -(-3*L*X + 2*X**2*omF - 4*X**2 + 4*X*h*omG - dL - 8*h + 2*hFF)/1024
+R1 Z^1 coefficient of layer 0 at the residue: -(-58*L**2 - 35*L*P + 170*L*X + 35*P**2 + 35*P*X - 178*X**2 - 35*dL + 35*dP + 70*h)/8
+R2 Z^1 coefficient of layer 0 at the residue: -(-58*L**2 - 35*L*P + 170*L*X + 35*P**2 + 35*P*X - 178*X**2 - 35*dL + 35*dP + 70*h)/8
+derivative-free combination condition: [{a1: -4480*a2}]
+  combination = (58*L**2 + 35*L*P - 275*L*X - 35*P**2 - 35*P*X + 70*X**2*omF + 38*X**2 + 140*X*h*omG - 35*dP - 350*h + 70*hFF)/8
+== the even combination W = R1 - T^2 R2 (lowest layer)
+W: lowest T^ -2 ; Z-degrees of layer 0: [0, 2, 4] ; layer 1: [1, 3, 5]
+  jets in spin-free part of W: ['l0', 'l1', 'l2']
+  spin-free W at L = 4X/3: -2*X*(-5*X**2 + 3*h)/27
+  (profile-dependent?  False )
+== trace at L = 2X
+  E2 at B=0, L=2X: -(X**2*omF - 4*X**2 + 2*X*h*omG - 5*h + hFF)/512
+  R1 at B=0, L=2X: -35*(P**2 - P*X + dP)/8
+== Step 2: spin-free parts of the even rows at l = 2x (as polynomials in x)
+  E1: jets ['l0', 'l1']; x-coefficients: 3
+  R0: jets ['l0', 'l1']; x-coefficients: 4
+  R3: jets ['l0', 'l1']; x-coefficients: 5
+  R4: jets ['l0', 'l1']; x-coefficients: 5
+  R5: jets ['l0', 'l1']; x-coefficients: 5
+  R6: jets ['l0', 'l1']; x-coefficients: 5
+  R7: jets ['l0', 'l1']; x-coefficients: 5
+  W: jets ['l0', 'l1', 'l2']; x-coefficients: 0
+  stratum ideal (h_F = 0): [hFF, hFFF, hFFFF, omF - 4, -mFFG/6 + omG, lFF + 4, lFG + mFFG/3, lGG + mFGG/4, mFFF - 8]
+  stratum ideal (h_F symbolic): [-5*h + hFF, -11*h + hFFF, -6*h + hFFFF, omF - 4, -h*mGGG/12 - mFFG/6 + omG, -h*mFGG/4 + lFF + 4, h*mGGG/6 + lFG + mFFG/3, lGG + mFGG/4, 3*h*mFGG/4 + mFFF - 8, h*mFFG, h**2*mGGG]
+== Step 3: first order in (n0, n1, B) for the even rows
+  E1: jets of f1: ['l0', 'p0', 'p1']; zeroth order (must vanish on the stratum): 3 x-coefficients
+  R0: jets of f1: ['l0', 'p0', 'p1']; zeroth order (must vanish on the stratum): 4 x-coefficients
+  R3: jets of f1: ['l0', 'l1', 'p0', 'p1']; zeroth order (must vanish on the stratum): 5 x-coefficients
+  R4: jets of f1: ['l0', 'l1', 'p0', 'p1']; zeroth order (must vanish on the stratum): 5 x-coefficients
+  R5: jets of f1: ['l0', 'l1', 'p0', 'p1']; zeroth order (must vanish on the stratum): 5 x-coefficients
+  R6: jets of f1: ['l0', 'l1', 'p0', 'p1']; zeroth order (must vanish on the stratum): 5 x-coefficients
+  R7: jets of f1: ['l0', 'l1', 'p0', 'p1']; zeroth order (must vanish on the stratum): 5 x-coefficients
+done 11.0s

@@ -1,0 +1,20 @@
+swarm/M154/brief/faces_h1.out: exit 0 4.42 s 160480 kB
+h=1 faces identical to X83
+swarm/M154/brief/faces_h0.out: exit 0 4.31 s 161100 kB
+swarm/M154/brief/wall_h0.out: exit 0 3.22 s 76100 kB
+swarm/M154/brief/wall_h0_branches.out: exit 0 2.73 s 84572 kB
+swarm/M154/brief/wall_h0_const.out: exit 0 0.96 s 71712 kB
+swarm/M154/brief/wall_normal_h0.out: exit 0 7.24 s 256540 kB
+swarm/M154/brief/wall_normal_h0_uniform.out: exit 0 2.22 s 72344 kB
+swarm/M154/lane/supports.out: exit 0 4.82 s 256352 kB
+swarm/M154/lane/supports_h.out: exit 0 4.82 s 256536 kB
+swarm/M154/lane/faces_hsym.out: exit 0 4.70 s 163876 kB
+swarm/M154/lane/subwall_first.out: exit 0 0.62 s 68500 kB
+swarm/M154/lane/subwall_first_h.out: exit 0 1.65 s 71992 kB
+swarm/M154/lane/subwall_engine2.out: exit 0 0.58 s 87612 kB
+swarm/M154/lane/second/subwall_chart.out: exit 0 2.77 s 118712 kB
+done
+
+real	0m45.217s
+user	0m44.179s
+sys	0m0.847s

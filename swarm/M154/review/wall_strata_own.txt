@@ -1,0 +1,31 @@
+  L = 4/3 X, E1: 2 X-coefficients
+  L = 4/3 X, E2: 2 X-coefficients
+  L = 4/3 X, R0: 4 X-coefficients
+  L = 4/3 X, R1: 0
+  L = 4/3 X, R2: 0
+  L = 4/3 X, R3: 5 X-coefficients
+  L = 4/3 X, R4: 5 X-coefficients
+  L = 4/3 X, R5: 5 X-coefficients
+  L = 4/3 X, R6: 5 X-coefficients
+  L = 4/3 X, R7: 5 X-coefficients
+  L = 4/3 X, R1-R2: 0
+  L = 4/3 X, R3-R7: 2 X-coefficients
+  L = 4/3 X, R4-R6: 2 X-coefficients
+L = 4/3 X: stratum ideal [hFF, hFFF, hFFFF, omF, lFF, lFG, mFFF, mFFG, mFGG]
+   free profiles (not a leading term): [omG, lGG, mGGG]
+  L = 4 X, E1: 2 X-coefficients
+  L = 4 X, E2: 2 X-coefficients
+  L = 4 X, R0: 4 X-coefficients
+  L = 4 X, R1: 0
+  L = 4 X, R2: 0
+  L = 4 X, R3: 5 X-coefficients
+  L = 4 X, R4: 5 X-coefficients
+  L = 4 X, R5: 5 X-coefficients
+  L = 4 X, R6: 5 X-coefficients
+  L = 4 X, R7: 5 X-coefficients
+  L = 4 X, R1-R2: 0
+  L = 4 X, R3-R7: 4 X-coefficients
+  L = 4 X, R4-R6: 4 X-coefficients
+L = 4 X: stratum ideal [hFF, hFFF, hFFFF, omF + 8, -mFFG/22 + omG, lFF + 12, lFG - 2*mFFG/11, lGG - mFGG/8, mFFF + 36]
+   free profiles (not a leading term): [mFFG, mFGG, mGGG]
+done 0.3s

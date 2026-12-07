@@ -1,0 +1,9 @@
+profile part of E1: -(X**2*omF + hFF)/8 | of E2: -(4*B + 1)*(X**2*omF + hFF)/512
+ratio E2/E1 of the profile parts: (4*B + 1)/64
+W11 (profile-free E2 - r E1, numerator): 14 terms
+det of (W11, W30) in (dL, dP): B**2*(B - 4)*(B - 1)/1024
+N numerator factors: [(2, 1, -b*l + b*p + b + 2*l - 4), (7, 1, '')] | denominator 16*b**2*(b - 4)**2*(b - 1)
+E1 profile part / X^2 structure: -(X**2*omF + hFF)/8
+k = -1/8
+J numerator factors: [(13, 1)] | denominator 32*b**3*(b - 4)**3*(b - 1)**3
+done 2.5s
