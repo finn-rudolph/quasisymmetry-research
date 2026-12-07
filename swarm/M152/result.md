@@ -13,7 +13,7 @@ must. Nothing here has been checked by anyone else.
    $t^n\mathcal O$ in a free differential algebra, lowest coefficients only. F: the Taylor flow; only [0d12eb98] 5(a)
    needs it. Each clause has a proof. Sec. 7 lists what each leaf must check; Sec. 8 lists which leaf uses which clause.
    Logs: R needs none. F is kept as a separate clause for 5(a) (Sec. 6 says why); I did not rewrite 5(a).
-2. **The format** (`FORMAT.md`, "M152/1") and **the checker** (`check.py`, 985 lines, python-flint). The checker
+2. **The format** (`FORMAT.md`, "M152/1") and **the checker** (`check.py`, 996 lines, python-flint). The checker
    reads only the canonical rows (verified by sha256) and the certificate. It has its own parser of the row files and
    its own truncated Laurent series with absolute precision tracking. A requested coefficient beyond the precision is
    an error, and so is anything unknown. It does no search; resultants and univariate gcds are counted as
@@ -30,8 +30,8 @@ must. Nothing here has been checked by anyone else.
 | `static_M148_prop3_side{1,2}_w{1,2,3}.json` (6) | [5d4db2d5] M148 Prop. 3, `fam_bc.sing` C1-C3, families (b), (c), weights $(k,k,k+1,2k)$ | S twice (the second on $R_1\mathrm{cof}_0-R_0\mathrm{cof}_1$), E for $k=2,3$; static | pivot $\rho$ on $L_0=\mathrm{cof}_0\Lambda$, dilation $a=1$, identity (next form) $=$ unit$\cdot\Theta$ | 3.6 KB each | 2 s | PASS |
 | `static_M146_6.4_scaling.json` | [58f63063] type (iii), first constraints (M146 §6.4) | S, static, weights $(-2,1,1,1,1,1,2)$ | 6 stored leading forms; $2\ell_{FG}+\omega_F\omega_G=0$, $3m_{FGG}+\dots=0$ | 4.2 KB | 5 s | PASS |
 | `dreg_a5f03b8f_first.json` | [a5f03b8f], first step (X75 `regular_position_prime.md`: level two and the first display) | R, congruence chart (new) | 3 stored lowest coefficients, identity with cofactor $-8$ | 4.9 KB | 0.2 s | PASS |
-| `curve_ii_full.json` | [58f63063] pole type (ii), all constants with $\delta\ne0$ (contains the previous row as the branch $x_0=1$) | as alt. 2 | the same pivots; dilation split $x_0=0$ / $x_0=1$. $x_0=0$ ($h_F=0$): $\delta=1$, 6 pivots, a Singular lift over $\mathbb Q$ with 12 stored cofactors (276 terms). $x_0=1$: as alt. 2 | 199 KB | 104 s | PASS |
 | `curve_ii_alt2.json` | [c398917b] $h_F\ne0$, X75 alt. 2 = pole type (ii) | E, C (S for the leading stage); Laurent chart $t=-p^2/4$, $D=V\,d/dp$, $N=7$ | 36 pivots, dilation $x_0=1$; $W_0=0$: 2 combinations, 3 resultants, 1 gcd (constant); $W_0\ne0$: $\delta$ and $W_2$ eliminated with stored data, then split on $q(U)$, 11 resultants, 2 gcds (constant) | 157 KB | 104 s | PASS |
+| `curve_ii_full.json` | [58f63063] pole type (ii), all constants with $\delta\ne0$ (contains the previous row as the branch $x_0=1$) | as alt. 2 | the same pivots; dilation split $x_0=0$ / $x_0=1$. $x_0=0$ ($h_F=0$): $\delta=1$, 6 pivots, a Singular lift over $\mathbb Q$ with 12 stored cofactors (276 terms). $x_0=1$: as alt. 2 | 199 KB | 104 s | PASS |
 
 ## 1. Results
 
@@ -78,8 +78,8 @@ must. Nothing here has been checked by anyone else.
   generate. Two other routes failed:
   - exact Singular `lift`: mod 32003 the cofactors already have degree 28 and 67010 terms; over $\mathbb Q$ it was
     killed at 3.5 min, while still growing;
-  - X75's direct resultant chain: without the split on $q$, $\mathrm{Res}_U(RV_a,RV_b)$ is identically 0, because of
-    the common factor $q$.
+  - a plain resultant chain in $U,V$: without the split on $q$, $\mathrm{Res}_U(RV_a,RV_b)$ is identically 0,
+    because of the common factor $q$.
 
 - **All $h_F$: type (ii) of [58f63063]** (`cert/curve_ii_full.json`, generator flag `--full`). The common pivots never
   divide by $h_F$; afterwards $h_F=2x_0^2$. Without the hypothesis $h_F\ne0$, the certificate replaces
@@ -166,7 +166,7 @@ not reach the coefficients used. The perturbed cofactor in that branch fails, as
 | Leaf | Clauses | Chart | Closing step (original → here) | Certificate | Status |
 |---|---|---|---|---|---|
 | [58f63063] pole type (i) | E, S, C (order 1, $\nu(t)=1$) | Laurent, $t=p$, $D=pV\,d/dp$ | M137 faces / lex GB → – | – | not done |
-| [58f63063] pole type (ii) | E, C, S | as alt. 2 | M137 faces / lex GB → pivots, dilation split on $x_0$, lift ($x_0=0$), alt. 2's resultant closing ($x_0=1$) | `curve_ii_full.json` 199 KB | **PASS**, all constants with $\delta\ne0$ (the hand step is the chart normalization, `D_form`) |
+| [58f63063] pole type (ii) | E, C, S | as alt. 2 | M137 faces / lex GB → pivots, dilation split on $x_0$, lift ($x_0=0$), alt. 2's resultant closing ($x_0=1$) | `curve_ii_full.json` 199 KB | **PASS**, all constants with $\delta\ne0$ (hand steps: the chart normalization in `ramification`, `D_form`; X75 `arclength.md` states it for all constants) |
 | [58f63063] pole type (iii) | E, S, G | static weights $(-2,1,1,1,1,1,2)$ | M146 §6.4 leading forms | `static_M146_6.4_scaling.json` 4 KB | first constraints PASS; $T,\omega_F$ values not done |
 | [c398917b] $h_F\ne0$, alt. 2 | E, C, S | Laurent $t=-p^2/4$ | unit identities mod $p$ → pivots, stored eliminations, resultants, univariate gcds (exact over $\mathbb Q$) | `curve_ii_alt2.json` 157 KB | **PASS**, both branches $W_0=0$, $W_0\ne0$ (first exact derivation of this leaf) |
 | [c398917b] alt. 1 (to its $h_F=0$ split), alt. 3, arclength | E, C (alt. 3 also a reality argument, not algebraic) | Laurent | mod $p$ unit identities, reality | – | not done |
@@ -218,13 +218,26 @@ not reach the coefficients used. The perturbed cofactor in that branch fails, as
 5. **Unchecked hand steps remain in every certificate.** They are listed in `case_split`, `D_form`, `ramification`
    and `conclusion`: the covering of a node by strata, the type-(ii) normalization $V(0)=1$, and conclusions such
    as "$\mu\ne0$, so $\Theta=0$". The format records them but cannot check them.
+6. **Some original arguments use rows that are not among the eight canonical files.** Examples:
+   - X75's cubic for [a5f03b8f] comes from W31;
+   - X78's 5(a) uses $\mathcal C_3$, $W_{11}$, $W_{30}$, $W_{31}$;
+   - [90f798f4] uses W11 and H03.
+
+   On a $D$-invariant $S$ the eight rows are equivalent to H03, W12, W21, H22 (M145 verdict 8), so H03 is
+   available. I did not check whether the others follow from the eight rows and the field. A canonical-chart
+   regeneration of these leaves has to settle this first. Both type-(ii) certificates use only the eight rows and
+   the field, and they close.
 
 ## 4. Failures and open items (with scope)
 
 - **X75's cubic in the canonical chart** (1.3): not found. The [a5f03b8f] pilot covers level two and the first display only.
 - **Not regenerated:** pole types (i) and the rest of (iii); alt. 1, alt. 3, arclength; [90f798f4]; [0e11e0c0];
-  [1acb4528]; [0d12eb98] 5(a), 5(b); M148 Prop. 1; [866bc8b6]. The reason is time; I found no obstruction. The log
-  leaf 5(a) was not attempted; the lemma keeps clause F for it.
+  [1acb4528]; [0d12eb98] 5(a), 5(b); M148 Prop. 1; [866bc8b6]. The reason is time; I found no obstruction in the
+  chart.
+  - **The log-leaf pilot that the brief asks for** ([0d12eb98] 5(a), because the lemma keeps F) **was not done.**
+    Besides time, 5(a) works with X78's polarized rows; see Sec. 3.6.
+  - Types (i) and (iii), alt. 1 and alt. 3 are case trees in Puiseux exponents (M137: strata in $d,q,R$). Each
+    stratum is a chart of the kind used here, but there are many, and I did not start them.
 - The lemma is proved by hand (in `lemma.md`) and checked only by me. Clause C's precision Lemma C1 and clause R(iii)
   are also enforced by the checker; clauses E and G are not exercised by any certificate beyond E's choice of
   uniformizer.
@@ -239,6 +252,7 @@ None. Regenerable data are in `scratch/M152/` (not needed by the checker):
 - `curve_ii_eqs_7.pkl`: the generator's series cache, rebuilt by `gen/curve_ii.py 7` in 31 s;
 - `curve_ii_state_7.pkl`, `curve_ii_after_pivots_7.pkl`;
 - `nz_*.pkl`: intermediate $W_0\ne0$ systems, as strings: the reduced equations, the pairs $Y_{ij}$, $RV_k$, $RU$;
+- `x0zero_piv.pkl`, `x0zero_cof26.pkl`: the $x_0=0$ branch of `curve_ii_full.json` (exploration);
 - `dreg_low.pkl`.
 
 ## 6. Ideas and next steps
@@ -260,10 +274,11 @@ None. Regenerable data are in `scratch/M152/` (not needed by the checker):
 
 ## 7. Files and reproduction
 
-- `lemma.md`, `FORMAT.md`, `check.py`, `controls.py`, `controls.txt`, `controls_clauseR.txt`, `cert/*.json`,
+- `lemma.md`, `FORMAT.md`, `check.py`, `controls.py`, `controls.txt`, `controls_clauseR.txt`, `check_all.txt`, `cert/*.json`,
   `gen/*.py`, `NOTES.md`.
 - Check all certificates: `swarm/sw run M152 swarm/M152/check.py swarm/M152/cert/*.json`. All PASS, in about
-  4 min in total (the two type-(ii) certificates take 104 s each).
+  4 min in total (the two type-(ii) certificates take 104 s each). The transcript of the final run (04:47) is
+  `check_all.txt`.
 - Generators:
   - `swarm/sw run M152 swarm/M152/gen/curve_ii.py 7 --emit --resultants` (`SW_TIMEOUT=1800`, about 3.5 min).
     Without `--resultants` it writes the open version; with `--close-nonzero` it tries an exact Singular lift,

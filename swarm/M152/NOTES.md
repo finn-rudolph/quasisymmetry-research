@@ -1,4 +1,4 @@
-STATUS 04:44 | now: sync; then exploring [58f63063] type (iii) in the curve chart (x with a pole) | since last: alt2 W0!=0 closed exactly; NEW curve_ii_full.json: type (ii) for ALL h_F (dilation split x0=0/x0=1; x0=0 by 6 pivots + exact lift, 276 cofactor terms), PASS 104 s, controls OK; all 11 certs PASS | next: type (iii) exploration (time-boxed), final result.md, sync, handback by 06:35
+STATUS 04:52 | now: final sync and handback | since last: all 11 certs PASS in one checker run (check_all.txt); controls OK; result.md final (coverage, S2-6 counts, open items: types (i)/(iii), alt1/alt3, 5(a) log pilot not done, non-canonical rows used by some leaves) | next: none (lane done)
 
 # M152 notes
 
