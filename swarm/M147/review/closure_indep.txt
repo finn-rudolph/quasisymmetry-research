@@ -1,0 +1,33 @@
+old 26 new 23
+old - new ['4e61c220', '5c076437', '9a2c8571']
+new - old []
+d5aef20e True True
+7f4c1a9f True True
+90f798f4 True True
+9307579c False False
+4e61c220 False True
+direct users of d5aef20e in new closure: ['0e11e0c0', 'a282cf5c']
+direct users of 7f4c1a9f in new closure: ['d5aef20e']
+0d12eb98 proved | Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving c
+0e11e0c0 proved | No invariant surface at h_F != 0 (X84)
+1acb4528 proved | No logarithmically regular polar prime at h_F != 0 (X83)
+28d6e278 proved | No bounded-centre critical prime at p = 1 on a level-5 invariant threefold (X78 C7)
+58f63063 proved | Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73)
+5d4db2d5 proved | A level-5 invariant threefold dominates the positions; p >= 1 at its generic position prim
+5e09f856 proved | No prime with p = 1, 0 < m < 1 on a level-5 invariant threefold (X84, X86)
+64f35a61 proved | M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form)
+669e3fa2 proved | No prime with m = p = 1 on a level-5 invariant threefold (X84)
+6ef55225 proved | X64's export of M126's field X and of X^k Xi_4 (r4_exact.json, r4_mod.py)
+7f4c1a9f proved | Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)
+8940ea6a open | Singular
+8af2d63b proved | Quadrupole-free axes at every sign of h_F: Killing at level 4 (real), at level 5 (complex)
+90f798f4 proved | (R5) for constant curvature: solutions of levels <= 5 with constant curvature are Killing 
+935284c5 proved | No prime with p > 1 on a level-5 invariant threefold (X84)
+a282cf5c proved | (T) at h_F != 0
+a5f03b8f proved | Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78)
+b400eeac proved | Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are in
+bd5c8b3e proved | dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88)
+beca9ab9 proved | The velocity boundary of the fixed-profile level-5 rows (X88)
+c0286807 proved | Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json)
+c398917b proved | (R5) for algebraic orbits (X75)
+d5aef20e proved | Level 5 as rational first integrals of the level-<=4 flow X (X73)

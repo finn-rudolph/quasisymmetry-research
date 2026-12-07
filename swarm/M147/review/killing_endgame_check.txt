@@ -1,0 +1,5 @@
+h_F from (L2) on Killing data: 4*q_i**2 + 4*q_r**2 - tau0**2
+M126 Lemma 6.1(i) h_F = 4|Q~|^2 - tau0^2: True ; w0 = 4 kappa0^2 (tau0 + 2 Im Q~): True
+chart: Im a = omega t and Im(a - 2c) = tau0: True ; Lemma 6 with x' = 0 equals h_F: True
+at tau0 = 0: h_F = 4*q_i**2 + 4*q_r**2 (> 0 since w0 = 8 kappa0^2 Im Q~ != 0)
+KILLING ENDGAME CROSS-CHECK PASSED
