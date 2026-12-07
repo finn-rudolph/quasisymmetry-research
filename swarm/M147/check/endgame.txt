@@ -1,0 +1,2 @@
+b = conj(a); Im a = omega t preserved; h_F = (Re a)' + |a|^2 - 2 omega tau t; (tau T + kappa m)' = 0: True
+ENDGAME CHECK PASSED
