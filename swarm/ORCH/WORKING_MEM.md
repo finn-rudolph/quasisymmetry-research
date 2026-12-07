@@ -43,7 +43,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   M146, M148, M149: `--collect`, then the referee, when they end.
 - **M150 STOPPED** (the user, 22:52): final turn running; then `independent_lane.sh --collect M150`, commit; no referee
   (replaced). **M151 brief writer** (Agent tool, Opus xhigh, cores 14-15; started 22:52): S2-8 in the repository,
-  Fable, 3 h, web, cores 14-15, 1 GB. Launch when M150's final turn has ended.
+  Opus (the user), 3 h, web, cores 14-15, 1 GB. Launch when M150's final turn has ended.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
@@ -54,6 +54,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Decisions of the user
 
+- 6 Dec: Fable only for genuinely new, hard research questions; everything else Opus (M147, M151 moved to Opus).
 - 6 Dec, later: PDFs are build products, never committed. No opt-in sandbox setting for the venv: an independent lane
   that needs Python gets its tools as an environment in its own directory (HOWTO). Literature lanes run in the
   repository, not independent (M150 stopped, M151 instead).
