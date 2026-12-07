@@ -1,0 +1,13 @@
+sizes 9424 2235 142
+Du check 0
+row 0 jet - chart: 0
+row 1 jet - chart: 0
+row 2 jet - chart: 0
+row 3 jet - chart: 0
+row 4 jet - chart: 0
+row 5 jet - chart: 0
+row 6 jet - chart: 0
+row 7 jet - chart: 0
+END
+
+load.sing: all 8 jet rows = chart rows in Singular; D(u) = A + e - u^2

@@ -1,0 +1,42 @@
+ring r = 0, (c0,d0,k,dl,hF,hFF,omG,lFF,lFG,lGG,hFFF,hFFFF,mFFF,mFFG,mFGG,mGGG), dp;
+option(redSB);
+ideal I = 27/2*c0^2*d0^2*dl,
+-1/2*c0^2*d0*dl^2,
+9/2*c0^2*d0^2*dl^3,
+4*d0*k^4 + 1/4*k^3,
+95/8*c0^2*d0^2*dl^2,
+-10*d0*k^3 - 5/8*k^2,
+-13/2*d0^2*k^3 + 5/32*d0*k^2,
+-36*d0^2*k^5 + d0*k^4 + 1/64*k^3,
+51*d0^2*k^4 - 19/16*d0*k^3 - 5/128*k^2,
+8*c0*d0*k^3 + 1/2*c0*k^2 + 4*d0^2*k^3 + 1/4*d0*k^2,
+c0^3*d0*dl - 2*c0^2*d0^2*dl - c0*d0*k*dl^2 + 1/4*c0*d0*dl^2*omG,
+-c0^3*d0 - c0^2*d0^2 - 1/4*c0^2*dl*omG - 1/2*c0*d0*k*dl + 1/4*c0*d0*dl*omG,
+-17*c0*d0*k^2 - c0*k - 6*d0^2*k^2 - 3/8*d0*k - 1/4*k^2*dl*omG - 1/4*k*hF*omG,
+-23/2*c0^3*d0^2*dl^2 - 3/2*c0^2*d0^3*dl^2 + 13/2*c0*d0^2*k*dl^3 + 1/2*c0*d0^2*dl^3*omG,
+-116*c0*d0^2*k^4 + 13/4*c0*d0*k^3 + 1/32*c0*k^2 - 56*d0^3*k^4 + 7/4*d0^2*k^3 + 1/64*d0*k^2,
+-17/4*c0^3*d0^2 + 3/4*c0^2*d0^3 + 3/16*c0^2*d0*dl*omG + 111/8*c0*d0^2*k*dl + 17/16*c0*d0^2*dl*omG,
+-11*c0*d0*k^2*dl + c0*d0*k*hF - 1/4*c0*k*dl + 5/8*c0*hF - 1/8*c0*hFF - 5/16*d0*k*dl - 1/8*k*dl*hF*omG,
+-59/4*c0^3*d0^2*dl - 33/2*c0^2*d0^3*dl + 1/4*c0^2*d0*dl^2*omG + 57/4*c0*d0^2*k*dl^2 + 25/16*c0*d0^2*dl^2*omG,
+-8*c0^2*d0*k - 3/8*c0^2 - 7*c0*d0^2*k - 3/8*c0*d0 - 1/2*c0*k*dl*omG - 1/4*c0*hF*omG - 1/2*d0*k^2*dl + 1/4*d0*k*dl*omG,
+4*c0^2*d0*k^2 + 1/4*c0^2*k + 4*c0*d0^2*k^2 + 1/4*c0*d0*k - 7*d0*k^3*dl + 3/2*d0*k^2*hF - 3/16*k^2*dl + 5/8*k*hF - 1/8*k*hFF,
+-3*c0^2*d0*k*dl - 1/2*c0^2*d0*hF - 1/16*c0^2*dl - 2*c0*d0^2*k*dl - 5/16*c0*d0*dl - 1/8*c0*dl*hF*omG - 1/2*d0*k^2*dl^2 + 1/4*d0*k*dl^2*omG,
+-41/4*c0*d0^2*k^2 - 1/8*c0*d0*k - 5/2*d0^3*k^2 - 9/32*d0^2*k - 5/16*d0*k^2*dl*omG + 1/16*d0*k*dl*omG^2 + 1/16*d0*k*dl*lGG - 3/16*d0*k*hF*omG,
+121*c0*d0^2*k^3 - 33/16*c0*d0*k^2 - 1/16*c0*k + 21*d0^3*k^3 - 37/16*d0^2*k^2 + 5/4*d0*k^3*dl*omG + 1/4*d0*k^2*hF*omG - 3/128*d0*k - 1/64*k^2*dl*omG - 1/64*k*hF*omG,
+-8*c0^2*d0^2*k - 9/32*c0^2*d0 - 7/4*c0*d0^3*k - 9/32*c0*d0^2 - 1/8*c0*d0*k*dl*omG + 1/16*c0*d0*dl*omG^2 + 1/16*c0*d0*dl*lGG - 3/16*c0*d0*hF*omG + 3/8*d0^2*k^2*dl + 17/16*d0^2*k*dl*omG,
+5*c0^4*d0^2*dl + 17*c0^3*d0^3*dl + 4*c0^2*d0^4*dl - 37/2*c0^2*d0^2*k*dl^2 - 5/4*c0^2*d0^2*dl^2*omG - 3*c0^2*d0^2*dl*hF - 3/32*c0^2*d0*dl^2 + 3*c0*d0^3*k*dl^2 + 3/4*c0*d0^3*dl^2*omG + 1/4*c0*d0^2*dl^2 + 2*d0^2*k^2*dl^3 + 1/2*d0^2*k*dl^3*omG,
+-132*c0^2*d0^2*k^3 + 4*c0^2*d0*k^2 + 1/64*c0^2*k - 136*c0*d0^3*k^3 + 15/4*c0*d0^2*k^2 + 1/64*c0*d0*k - 28*d0^4*k^3 + 1/4*d0^3*k^2 + 51*d0^2*k^4*dl - d0^2*k^3*dl*omG - 13/2*d0^2*k^3*hF - 1/2*d0*k^3*dl - 1/16*d0*k^2*dl*omG - 11/32*d0*k^2*hF + 1/8*d0*k^2*hFF - 3/256*k^2*dl + 5/128*k*hF - 1/128*k*hFF,
+3*c0^4*d0^2 + 3/4*c0^3*d0*dl*omG - 3*c0^2*d0^4 - 81/4*c0^2*d0^2*k*dl - 3/2*c0^2*d0^2*dl*omG - 5/8*c0^2*d0^2*hF + 19/64*c0^2*d0*dl - 3*c0*d0^3*k*dl + 3/4*c0*d0^3*dl*omG - 1/64*c0*d0^2*dl + 1/4*c0*d0*k*dl^2*omG + 1/16*c0*d0*dl^2*omG^2 + 1/16*c0*d0*dl^2*lGG - 1/32*c0*d0*dl*hF*omG + 19/8*d0^2*k^2*dl^2 + 25/16*d0^2*k*dl^2*omG,
+92*c0^2*d0^2*k^2 - 13/16*c0^2*d0*k - 3/128*c0^2 + 31*c0*d0^3*k^2 - 25/8*c0*d0^2*k + 13/4*c0*d0*k^2*dl*omG + 1/2*c0*d0*k*hF*omG - 3/128*c0*d0 - 1/32*c0*k*dl*omG - 1/64*c0*hF*omG - 6*d0^4*k^2 - 7/8*d0^3*k - 57/4*d0^2*k^3*dl + 3*d0^2*k^2*dl*omG + 7/8*d0^2*k^2*hF - 3/4*d0^2*k*hF*omG + 39/64*d0*k^2*dl + 21/64*d0*k*dl*omG + 1/8*d0*k*dl*lFG + 5/32*d0*k*hF - 1/32*d0*k*hFF,
+32*c0^3*d0^2*k*dl + 5/2*c0^3*d0^2*hF + 1/4*c0^3*d0*dl + 29*c0^2*d0^3*k*dl - 3/2*c0^2*d0^3*hF + 3/8*c0^2*d0^2*dl + 1/8*c0^2*d0*dl*hF*omG + 16*c0*d0^4*k*dl - 11/16*c0*d0^3*dl - 25/2*c0*d0^2*k^2*dl^2 - 1/2*c0*d0^2*k*dl^2*omG - 3*c0*d0^2*k*dl*hF - 7/8*c0*d0^2*dl*hF*omG - 1/8*c0*d0*k*dl^2 + 11/64*c0*d0*dl^2*omG + 1/16*c0*d0*dl^2*lFG - 9/32*c0*d0*dl*hF + 1/16*c0*d0*dl*hFF + 9/2*d0^3*k^2*dl^2 + 3/4*d0^3*k*dl^2*omG + 1/4*d0^2*k*dl^2,
+25*c0^3*d0^2*k + 1/16*c0^3*d0 + 10*c0^2*d0^3*k - 13/16*c0^2*d0^2 + 11/4*c0^2*d0*k*dl*omG + 1/4*c0^2*d0*hF*omG - 1/64*c0^2*dl*omG - 9*c0*d0^4*k - 7/8*c0*d0^3 - 79/4*c0*d0^2*k^2*dl + 3/2*c0*d0^2*k*dl*omG + 1/4*c0*d0^2*k*hF - 3/4*c0*d0^2*hF*omG + 29/32*c0*d0*k*dl + 21/64*c0*d0*dl*omG + 1/8*c0*d0*dl*lFG + 5/32*c0*d0*hF - 1/32*c0*d0*hFF + 27/2*d0^3*k^2*dl + 3/4*d0^3*k*dl*omG - 1/64*d0^2*k*dl + 1/16*d0*k*dl^2*omG^2 + 1/16*d0*k*dl^2*lGG - 1/32*d0*k*dl*hF*omG,
+-60*c0^3*d0^2*k^2 + 9/4*c0^3*d0*k - 104*c0^2*d0^3*k^2 + 5/2*c0^2*d0^2*k - 52*c0*d0^4*k^2 - 1/4*c0*d0^3*k + 124*c0*d0^2*k^3*dl - 2*c0*d0^2*k^2*dl*omG - 21/2*c0*d0^2*k^2*hF - 5/8*c0*d0*k^2*dl - 1/8*c0*d0*k*dl*omG - 13/16*c0*d0*k*hF + 1/4*c0*d0*k*hFF - 1/64*c0*k*dl + 5/128*c0*hF - 1/128*c0*hFF - 8*d0^5*k^2 - 1/2*d0^4*k + 53*d0^3*k^3*dl - d0^3*k^2*dl*omG + 3/2*d0^3*k^2*hF + 3*d0^2*k^2*dl - 1/16*d0^2*k*dl*omG + 33/16*d0^2*k*hF - 3/8*d0^2*k*hFF + 1/8*d0*k^2*dl*hF*omG + 1/16*d0*k*dl*lFF + 59/256*d0*k*dl + 1/8*d0*k*hF^2*omG - 1/128*k*dl*hF*omG,
+-8*c0^4*d0^2*k + 1/2*c0^4*d0 - 24*c0^3*d0^3*k + 1/2*c0^3*d0^2 - 24*c0^2*d0^4*k - 1/2*c0^2*d0^3 + 100*c0^2*d0^2*k^2*dl - c0^2*d0^2*k*dl*omG - 3/2*c0^2*d0^2*k*hF + 1/8*c0^2*d0*k*dl - 1/16*c0^2*d0*dl*omG - 15/32*c0^2*d0*hF + 1/8*c0^2*d0*hFF - 1/256*c0^2*dl - 8*c0*d0^5*k - 1/2*c0*d0^4 + 65*c0*d0^3*k^2*dl - c0*d0^3*k*dl*omG + 27/8*c0*d0^2*k*dl - 1/16*c0*d0^2*dl*omG + 33/16*c0*d0^2*hF - 3/8*c0*d0^2*hFF + 1/4*c0*d0*k*dl*hF*omG + 1/16*c0*d0*dl*lFF + 59/256*c0*d0*dl + 1/8*c0*d0*hF^2*omG - 1/128*c0*dl*hF*omG + 12*d0^4*k^2*dl - 11/16*d0^3*k*dl - 11/2*d0^2*k^3*dl^2 + 3/4*d0^2*k^2*dl^2*omG - 7/8*d0^2*k*dl*hF*omG - 1/32*d0*k^2*dl^2 + 11/64*d0*k*dl^2*omG + 1/16*d0*k*dl^2*lFG - 9/32*d0*k*dl*hF + 1/16*d0*k*dl*hFF;
+LIB "elim.lib";
+def L = sat(I, d0*dl*hF);
+ideal J; if (typeof(L) == "list") { J = L[1]; } else { J = L; }
+ideal S = std(J);
+"dim", dim(S); "size", size(S);
+if (size(S) <= 12) { S; }
+"END";
+quit;

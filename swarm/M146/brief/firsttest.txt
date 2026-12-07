@@ -1,0 +1,94 @@
+######## firsttest.py 1 -1
+case 1: E1 69 terms, conditions built 0.7s
+  E1-E2: 11 coefficient equations
+11 equations in the constants; deciding in Singular  0.7s
+--- case1_d0dl (saturated by d0*dl):
+dim 14
+size 10
+S[1]=c0
+S[2]=9*k*hF-4*k*hFF
+S[3]=2*k^2-k*omG
+S[4]=8*k*hFF*omG+45*d0*k
+S[5]=9*k*dl*omG-8*k*hFF
+S[6]=8*d0*k*omG+k
+S[7]=64*d0*k*hFF+9*k*dl
+S[8]=405*d0*k*dl+64*k*hFF^2
+S[9]=45*d0^2*k-k*hFF
+S[10]=4096*k*hFF^3-3645*k*dl^2
+END
+--- case1_d0dlhF (saturated by d0*dl*hF):
+dim 14
+size 10
+S[1]=c0
+S[2]=9*k*hF-4*k*hFF
+S[3]=2*k^2-k*omG
+S[4]=8*k*hFF*omG+45*d0*k
+S[5]=9*k*dl*omG-8*k*hFF
+S[6]=8*d0*k*omG+k
+S[7]=64*d0*k*hFF+9*k*dl
+S[8]=405*d0*k*dl+64*k*hFF^2
+S[9]=45*d0^2*k-k*hFF
+S[10]=4096*k*hFF^3-3645*k*dl^2
+END
+done 0.9s
+######## firsttest.py 1 0
+case 1: E1 69 terms, conditions built 0.7s
+  E1-E2: 11 coefficient equations
+  De: 24 coefficient equations
+35 equations in the constants; deciding in Singular  0.8s
+--- case1_d0dl (saturated by d0*dl):
+dim 14
+size 2
+S[1]=k
+S[2]=c0
+END
+--- case1_d0dlhF (saturated by d0*dl*hF):
+dim 14
+size 2
+S[1]=k
+S[2]=c0
+END
+done 1.0s
+######## firsttest.py 2 0
+case 2: E1 44 terms, conditions built 0.8s
+  E1-E2: 11 coefficient equations
+  De: 21 coefficient equations
+32 equations in the constants; deciding in Singular  0.8s
+--- case2_d0dl (saturated by d0*dl):
+dim 14
+size 2
+S[1]=k
+S[2]=c0
+END
+--- case2_d0dlhF (saturated by d0*dl*hF):
+dim 14
+size 2
+S[1]=k
+S[2]=c0
+END
+done 1.0s
+######## firsttest.py 1 8
+case 1: E1 69 terms, conditions built 0.8s
+  R0_Xi: 2050 terms  0.8s
+  R1_W12: 7144 terms  0.9s
+  R2_W21: 7152 terms  1.0s
+  R3_H04: 21434 terms  1.5s
+  R4_H13: 21286 terms  2.0s
+  R5_H22: 18562 terms  2.5s
+  R6_H31: 21255 terms  3.0s
+  R7_H40: 21341 terms  3.5s
+  E1-E2: 11 coefficient equations
+  De: 24 coefficient equations
+  R0_Xi: 43 coefficient equations
+  R1_W12: 65 coefficient equations
+  R2_W21: 65 coefficient equations
+  R3_H04: 90 coefficient equations
+  R4_H13: 90 coefficient equations
+  R5_H22: 75 coefficient equations
+  R6_H31: 90 coefficient equations
+  R7_H40: 90 coefficient equations
+642 equations in the constants; deciding in Singular  10.0s
+
+######## Note (brief writer): the runs "1 8" and "2 8" (all eight rows) were stopped by hand after about 5 minutes
+######## in Singular (642 equations); they are not results. They are not needed: adding rows only adds generators, so the
+######## runs "1 0" and "2 0" (field only: E1 = E2 and De) already give the variety V(k, c0), off the chart (c = 0 on B).

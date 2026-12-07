@@ -1,4 +1,4 @@
-Last updated 2026-12-03 by the writer of KNOWN_THEOREMS.md (Claude Opus 5.5)
+Last updated 2026-12-06 by the brief writer of M146 (Claude Opus 5.5)
 
 # statements/
 
@@ -29,6 +29,10 @@ The statements:
   [5c4e1065], with the companion [2f603818]) for QS vacuum fields on flat (not necessarily Euclidean) tubes around an
   elliptic axis with W != 0: does flatness force u(|u|^2) = 0; does (L_u g)(u, grad psi) = 0 force Killing. Not a
   finite-stage statement. For tubes in R^3 question A is (N) (see the dictionary).
+- `invariant_curves_surfaces.md` states the dimension-1 and -2 part of the proof of (N): at fixed complex constants
+  with delta h_F != 0, no D-invariant curve or surface with t not constant, D != 0 and the eight rows (the surface
+  half of [a282cf5c] and [c398917b] at h_F != 0; already proved, restated for M146's single-argument lane). Its rows
+  are attached files (`swarm/M146/attach/rows/`).
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
 

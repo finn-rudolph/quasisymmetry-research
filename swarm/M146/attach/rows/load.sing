@@ -1,0 +1,21 @@
+// Singular loader: a ring with the chart, the jets, the inverses and the constants; reads the three files.
+// Usage: from this directory, < "load.sing"; at the start of your own script.
+// Laurent variables: ti = 1/t, ci = 1/c, di = 1/d; reduce modulo std(TOR) to normalize.
+ring R = 0, (t,ti,c,ci,d,di,a,u,v,e,r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+ideal TOR = t*ti-1, c*ci-1, d*di-1;
+execute(read("field.txt"));
+execute(read("rows_jet.txt"));
+// rows_jet.txt and rows_chart.txt use the same names R0_Xi..R7_H40; the jet forms are kept as J0..J7.
+poly J0 = R0_Xi; poly J1 = R1_W12; poly J2 = R2_W21; poly J3 = R3_H04;
+poly J4 = R4_H13; poly J5 = R5_H22; poly J6 = R6_H31; poly J7 = R7_H40;
+kill R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+execute(read("rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+// D on polynomials in t,ti,c,ci,d,di,a,u,v,e (the constants have D = 0)
+proc Dx(poly f)
+{
+  poly Dti = -ti^2*D_t; poly Dci = -ci^2*D_c; poly Ddi = -di^2*D_d;
+  return(diff(f,t)*D_t + diff(f,ti)*Dti + diff(f,c)*D_c + diff(f,ci)*Dci + diff(f,d)*D_d + diff(f,di)*Ddi
+         + diff(f,a)*D_a + diff(f,u)*D_u + diff(f,v)*D_v + diff(f,e)*D_e);
+}
