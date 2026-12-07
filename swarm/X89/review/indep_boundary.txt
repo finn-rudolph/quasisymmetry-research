@@ -1,0 +1,9 @@
+field and jets through 6: 0.6s
+boundary: single unit t^nu c d verified for all 24 rows at symbolic positions
+five lifts.json syzygies vanish on own boundary forms; sizes [27, 28, 62, 75, 79]
+3x3 matrix at q, rows 0,3,6 (normalized boundary, G=0): [['45', '0', '-4'], ['-414', '-18', '-20'], ['396', '-18', '20']] det -90720
+boundary rows vanish on the two isolated directions (x^2=Ux, v=U-x, e=x-U/2) for all 24: True
+g=k=0 first-h identity at q, symbolic positions and remaining profiles: all 24 vanish: True ; d s0/dh = 0
+  dv0/dh = 1/10*ti*ci*di*hF*omG + 3/20*ti*ci + 3/20*ti*di + 2*c + 1/2*ci*omG + 2*d - 1/2*di*omG
+  de0/dh = -1/20*ti*ci*di*hF*omG - 1/8*ti*ci*di*omG^2 - 1/8*ti*ci*di*lGG - 3/40*ti*ci - 3/40*ti*di - 1/2*ci*omG - 2*d
+done

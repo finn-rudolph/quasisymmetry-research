@@ -1,0 +1,30 @@
+field and jets through 6: 0.6s
+00 L4_H03 order 0 terms 768 (X89 768) velocity degree 4 (nominal 4) equal True sorted-sha 3c26915992129eeb 0.6s
+01 L4_H03 order 1 terms 2762 (X89 2762) velocity degree 5 (nominal 5) equal True sorted-sha 527e5d0d26968c8f 0.7s
+02 L4_H03 order 2 terms 8992 (X89 8992) velocity degree 6 (nominal 6) equal True sorted-sha 3cab9de06ddaadb8 0.9s
+03 L5_W12 order 0 terms 2902 (X89 2902) velocity degree 5 (nominal 5) equal True sorted-sha 07af1ec224c5992a 1.0s
+04 L5_W12 order 1 terms 9189 (X89 9189) velocity degree 6 (nominal 6) equal True sorted-sha fbc383392514fd0e 1.3s
+05 L5_W12 order 2 terms 25894 (X89 25894) velocity degree 7 (nominal 7) equal True sorted-sha 734d84e93f2d48db 2.2s
+06 L5_W21 order 0 terms 2895 (X89 2895) velocity degree 5 (nominal 5) equal True sorted-sha 67cb773c210bb61d 2.3s
+07 L5_W21 order 1 terms 9188 (X89 9188) velocity degree 6 (nominal 6) equal True sorted-sha 4fa6607667d9c904 2.5s
+08 L5_W21 order 2 terms 25890 (X89 25890) velocity degree 7 (nominal 7) equal True sorted-sha ec257170bc4b250f 3.3s
+09 L5_H04 order 0 terms 9424 (X89 9424) velocity degree 6 (nominal 6) equal True sorted-sha f97316bd5cdfb235 4.0s
+10 L5_H04 order 1 terms 26614 (X89 26614) velocity degree 7 (nominal 7) equal True sorted-sha 92d3e298585bc70b 5.0s
+11 L5_H04 order 2 terms 70231 (X89 70231) velocity degree 8 (nominal 8) equal True sorted-sha 0b69ee1d070f252b 7.5s
+12 L5_H13 order 0 terms 9382 (X89 9382) velocity degree 6 (nominal 6) equal True sorted-sha f2faa77bb27c593f 8.1s
+13 L5_H13 order 1 terms 26547 (X89 26547) velocity degree 7 (nominal 7) equal True sorted-sha c91f8f7f3bdff90a 9.2s
+14 L5_H13 order 2 terms 69834 (X89 69834) velocity degree 8 (nominal 8) equal True sorted-sha 404474f063baaeea 11.7s
+15 L5_H22 order 0 terms 8720 (X89 8720) velocity degree 6 (nominal 6) equal True sorted-sha a2617f53f763cf64 12.4s
+16 L5_H22 order 1 terms 25528 (X89 25528) velocity degree 7 (nominal 7) equal True sorted-sha b1e7e7101455cffd 13.2s
+17 L5_H22 order 2 terms 68011 (X89 68011) velocity degree 8 (nominal 8) equal True sorted-sha 94b2b9572379da3f 15.5s
+18 L5_H31 order 0 terms 9409 (X89 9409) velocity degree 6 (nominal 6) equal True sorted-sha 22ea2106a1d9bea8 16.2s
+19 L5_H31 order 1 terms 26591 (X89 26591) velocity degree 7 (nominal 7) equal True sorted-sha d8a3d8a4d126c930 17.0s
+20 L5_H31 order 2 terms 70030 (X89 70030) velocity degree 8 (nominal 8) equal True sorted-sha 135724440d6c9276 19.3s
+21 L5_H40 order 0 terms 9443 (X89 9443) velocity degree 6 (nominal 6) equal True sorted-sha 59bf40fc9f3e7cee 19.9s
+22 L5_H40 order 1 terms 26642 (X89 26642) velocity degree 7 (nominal 7) equal True sorted-sha 5087ccef29d8ec50 20.7s
+23 L5_H40 order 2 terms 70443 (X89 70443) velocity degree 8 (nominal 8) equal True sorted-sha eab0b6fbc2ece28f 23.1s
+ALL 24 ROWS EQUAL
+
+real	0m23.452s
+user	0m22.235s
+sys	0m1.137s

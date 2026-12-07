@@ -1,0 +1,24 @@
+field and jets through 6: 0.7s
+OK; script sha256 5a95b0a4be0bf705; Singular 4.4.1 /usr/bin/Singular; 31.7 s; peak 0.50 GB
+closed fibre (1,3,5), char 0: corrected scheme on the cover: dim(cone) 1, degree 42
+done
+field and jets through 6: 0.6s
+OK; script sha256 036822ae66352d6f; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.50 GB
+  (1,3,5) char 0 p_v: local length of J0 7 (before the cover)
+OK; script sha256 ceec5195d83ae08d; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.50 GB
+  (1,3,5) char 0 p_u: local length of J0 7 (before the cover)
+OK; script sha256 2db06f4bb319119f; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.50 GB
+  (1,3,5) char 0 q: local length of J0 7 (before the cover)
+done
+field and jets through 6: 0.8s
+OK; script sha256 4b2f57f8fcdc85bb; Singular 4.4.1 /usr/bin/Singular; 31.0 s; peak 0.50 GB
+closed fibre (1,2,3), char 0: corrected scheme on the cover: dim(cone) 1, degree 42
+done
+field and jets through 6: 0.6s
+OK; script sha256 7f241e76385e28a2; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.50 GB
+  (1,2,3) char 0 p_v: local length of J0 7 (before the cover)
+OK; script sha256 26ffd5a354eaa2be; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.50 GB
+  (1,2,3) char 0 p_u: local length of J0 7 (before the cover)
+OK; script sha256 d0fae1c0e3c3aa6d; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.50 GB
+  (1,2,3) char 0 q: local length of J0 7 (before the cover)
+done

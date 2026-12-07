@@ -1,0 +1,128 @@
+branch case rand (g,k)=('-5/3', '-38/297') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case zero (g,k)=('-4', '0') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case hF0 (g,k)=('-5/3', '-38/297') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case g0 (g,k)=('0', '-86/99') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case k0 (g,k)=('-5/3', '0') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case gk0 (g,k)=('0', '0') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 1, 0, 0 (before the cover); I:h + m^20 at the origin 1
+branch case gk0hF0 (g,k)=('0', '0') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 1, 0, 0 (before the cover); I:h + m^20 at the origin 1
+branch case curv (g,k)=('4/9', '0') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case bad35 (g,k)=('6/47', '0') position ('2/3', '5/7', '-3/11') char 32003
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+done
+branch case rand (g,k)=('-5/3', '-38/297') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case zero (g,k)=('-4', '0') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case hF0 (g,k)=('-5/3', '-38/297') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case g0 (g,k)=('0', '-86/99') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case k0 (g,k)=('-5/3', '0') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case gk0 (g,k)=('0', '0') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 1, 0, 0 (before the cover); I:h + m^20 at the origin 1
+branch case gk0hF0 (g,k)=('0', '0') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 1, 0, 0 (before the cover); I:h + m^20 at the origin 1
+branch case curv (g,k)=('4/9', '0') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+branch case bad35 (g,k)=('6/47', '0') position ('2/3', '5/7', '-3/11') char 65521
+  affine chart h=1: vdim 0 (0: empty)
+  chart v=1 (p_v): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart u=1 (p_u): lengths of I:h, I:h^2, I:h^3 = 7, 1, 0 (before the cover); I:h + m^20 at the origin 7
+    four-jet T_4, /h, /h^2, /h^3 = 17, 10, 16, 17
+  chart a=1 (q): lengths of I:h, I:h^2, I:h^3 = 0, 0, 0 (before the cover); I:h + m^20 at the origin 0
+done

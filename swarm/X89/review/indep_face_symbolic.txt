@@ -1,0 +1,9 @@
+symbolic profiles, line (1,3,5), weights (4,5), k free: lowest weight of F 40, face == k^2 P(H^4/k): True; lowest weight of D12 35, face == H^3 k Q(H^4/k): True  [36s]
+symbolic profiles, line (1,3,5), weights (2,3), k = 0: lowest weight of F 24, face == 1/5880000 * P(H^2,g) printed: True; D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21, face == 16/875 * H Q(H^2,g) printed: True; single D12, D14, D17 faces involve profiles other than g: [True, True, True]
+   B1: z^3 h^0 coefficient at g = 0: [((0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), '18')]; A_i(z,0) at g = 0 vanish for all i: True  [51s]
+symbolic profiles, line (1,2,3), weights (2,3), k = 0: lowest weight of F 24, face == 1/3763200 * P(H^2,g) printed: True; D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21, face == 1/2800 * H Q(H^2,g) printed: True; single D12, D14, D17 faces involve profiles other than g: [True, True, True]
+   B1: z^3 h^0 coefficient at g = 0: [((0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), '9')]; A_i(z,0) at g = 0 vanish for all i: True  [53s]
+
+real	2m36.904s
+user	2m35.460s
+sys	0m0.945s

@@ -17,9 +17,9 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   level-5 rows ([c0286807], grade none, checked at 7 points), sample-only second engines, cofactors not stored.
   About 140 pages as written; X89 would cut to 75-110. Its 9 follow-ups are the Next lanes (S2-1 ... S2-9). To the
   user for a decision on which to start.
-- **X89** ended 22:05 (44 min): claims N = 0 at every complex profile, h_F = 0 included (CLAIM; char-0 certificates,
-  still computer algebra but one uniform set). Referee running since 22:09 (Agent tool, Opus xhigh, cores 0-9 via
-  `swarm/.state/X89.cores`, 3 GB).
+- **X89 ENDED** (referee 23:33): N = 0 ACCEPTED (exact) at every complex profile. For the merge: [866bc8b6] proved,
+  [30ee138c] missing shrinks to surfaces, a second proof of [a282cf5c]'s threefold half, [bd5c8b3e] (IV)/(V)
+  superseded for dominant S, [29f45d4d](b) moot (`swarm/X89/REVIEW.md`). At M151's launch: threefold cases moot.
 - **M148** (independent lane, Fable xhigh, cores 10-13, 1.5 GB; started 6 Dec 22:36, until 01:36 plus the final
   turn): S2-3, geometric dominance; rows copied into `~/Code/lanes/M148/rows`. When it ends: `--collect M148`, then
   its referee.
@@ -50,7 +50,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, M149, (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 free, 10-13 M148, 14-15 M146, M149, (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user

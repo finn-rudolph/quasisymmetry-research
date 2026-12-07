@@ -1,0 +1,56 @@
+case rand (g,k)=(-5/3,-38/297) line (1,3,5) weights (4,5): lowest weight of F 40
+   F face == k^2 P(H^4/k) (printed P): True
+   D12 lowest weight 35 face == H^3 k Q(H^4/k): True
+case g0 (g,k)=(0,-86/99) line (1,3,5) weights (4,5): lowest weight of F 40
+   F face == k^2 P(H^4/k) (printed P): True
+   D12 lowest weight 35 face == H^3 k Q(H^4/k): True
+case hF0 (g,k)=(-5/3,-38/297) line (1,3,5) weights (4,5): lowest weight of F 40
+   F face == k^2 P(H^4/k) (printed P): True
+   D12 lowest weight 35 face == H^3 k Q(H^4/k): True
+case k0 (g,k)=(-5/3,0) line (1,3,5) weights (2,3): lowest weight of F 24
+   F face at weight 24 proportional to printed P(H^2,g): True factor 1/5880000
+   D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21 face proportional to H Q(H^2,g): True factor 16/875
+   D12: lowest weight 21, 4 face terms
+   D14: lowest weight 21, 4 face terms
+   D17: lowest weight 21, 4 face terms
+case k0 (g,k)=(-5/3,0) line (1,2,3) weights (2,3): lowest weight of F 24
+   F face at weight 24 proportional to printed P(H^2,g): True factor 1/3763200
+   D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21 face proportional to H Q(H^2,g): True factor 1/2800
+   D12: lowest weight 21, 4 face terms
+   D14: lowest weight 21, 4 face terms
+   D17: lowest weight 21, 4 face terms
+case zero (g,k)=(-4,0) line (1,3,5) weights (2,3): lowest weight of F 24
+   F face at weight 24 proportional to printed P(H^2,g): True factor 1/5880000
+   D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21 face proportional to H Q(H^2,g): True factor 16/875
+   D12: lowest weight 21, 4 face terms
+   D14: lowest weight 21, 4 face terms
+   D17: lowest weight 21, 4 face terms
+case curv (g,k)=(4/9,0) line (1,3,5) weights (2,3): lowest weight of F 24
+   F face at weight 24 proportional to printed P(H^2,g): True factor 1/5880000
+   D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21 face proportional to H Q(H^2,g): True factor 16/875
+   D12: lowest weight 21, 4 face terms
+   D14: lowest weight 21, 4 face terms
+   D17: lowest weight 21, 4 face terms
+case bad35 (g,k)=(6/47,0) line (1,2,3) weights (2,3): lowest weight of F 24
+   F face at weight 24 proportional to printed P(H^2,g): True factor 1/3763200
+   D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21 face proportional to H Q(H^2,g): True factor 1/2800
+   D12: lowest weight 21, 4 face terms
+   D14: lowest weight 21, 4 face terms
+   D17: lowest weight 21, 4 face terms
+case bad23 (g,k)=(15/164,0) line (1,3,5) weights (2,3): lowest weight of F 24
+   F face at weight 24 proportional to printed P(H^2,g): True factor 1/5880000
+   D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21 face proportional to H Q(H^2,g): True factor 16/875
+   D12: lowest weight 21, 4 face terms
+   D14: lowest weight 21, 4 face terms
+   D17: lowest weight 21, 4 face terms
+case gk0 (g,k)=(0,0) line (1,3,5) weights (2,3): lowest weight of F 24
+   F face at weight 24 proportional to printed P(H^2,g): True factor 1/5880000
+   D* = 20 D12 - 9 D14 + 9 D17: lowest weight 21 face proportional to H Q(H^2,g): True factor 16/875
+   D12: lowest weight 21, 4 face terms
+   D14: lowest weight 21, 4 face terms
+   D17: lowest weight 21, 4 face terms
+   g=k=0: B1(z,0) coefficients {3: '18', 4: '-179/24'} ; A_i(z,0)=0 for all i: True
+
+real	1m6.530s
+user	1m5.398s
+sys	0m0.962s

@@ -1,0 +1,18 @@
+centre v: 70 columns, 780 multiples  [18s]
+  extra h^0: rank 53, dimension 17  [20s]
+  extra h^1: rank 60, dimension 10  [20s]
+  extra h^2: rank 54, dimension 16  [21s]
+  extra h^3: rank 53, dimension 17  [22s]
+
+real	0m22.486s
+user	0m21.426s
+sys	0m0.965s
+centre u: 70 columns, 780 multiples  [18s]
+  extra h^0: rank 53, dimension 17  [20s]
+  extra h^1: rank 60, dimension 10  [20s]
+  extra h^2: rank 54, dimension 16  [21s]
+  extra h^3: rank 53, dimension 17  [22s]
+
+real	0m22.141s
+user	0m21.180s
+sys	0m0.889s
