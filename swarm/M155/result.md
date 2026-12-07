@@ -2,8 +2,8 @@
 
 Lane M155, 7 Dec 2026, 09:20-13:20, cores 6-11. Everything below is **internally checked**: one checker
 (`check.py`, a copy of M152's accepted checker with additions), generators of my own and of a fork of mine, negative
-controls that fail as they must (24 rule controls, three per certificate). The referee should read `lemma_addendum.md` (clauses T, P) and the new checker code
-listed in `FORMAT_M155.md`.
+controls that fail as they must (25 rule controls, three per certificate). The referee should read
+`lemma_addendum.md` (clauses T, P) and the new checker code listed in `FORMAT_M155.md`.
 
 ## 0. Summary
 
@@ -12,8 +12,9 @@ listed in `FORMAT_M155.md`.
   New: **twisted jets** (the checker builds $c_{[j]},d_{[j]}$ itself; no division by $c$, $d$, so symbolic or zero
   leading coefficients of $c,d$ are fine) and a **first-exponent chart** with the steps `minors` and
   `exponent_identity` (a symbolic first exponent $\rho$ outside a semigroup). M152's eleven certificates still PASS;
-  their row and certificate perturbations and all 35 exploits of M152's `controls.py --exploits` FAIL as before. 22
-  new negative controls cover the new rules, and each new certificate gets three more (46 of 46 behave as required).
+  their row and certificate perturbations and all 35 exploits of M152's `controls.py --exploits` FAIL as before
+  (83 of 83, with the final checker). 25 new negative controls cover the new rules, and each of the eleven distinct
+  new certificates gets three more (58 of 58 behave as required).
 - **Lemma addendum** `lemma_addendum.md`: clause T (twisted jets) and clause P (first exponent outside a semigroup
   $\Gamma\ni1$, by an exact formal-jet expansion), with proofs and the hand hypotheses of a leaf.
 - **Row 1 is done: ten certificates, all PASS, exact over $\mathbb Q$, 0.9 MB in total, each checked in 1-8 s.**
@@ -27,7 +28,7 @@ listed in `FORMAT_M155.md`.
   So the modular check of X75's referee for alt. 1 is replaced by exact certificates in the canonical chart.
 - **Checker change for row 2:** a chart key `D_shift` $\kappa$ ($D(p)=p^{1+\kappa}\Phi$; $\kappa=-1$ at type (iii),
   where $D$ has a pole); clause P's proof is unchanged (`lemma_addendum.md`).
-- **Finding (no URGENT item).** All of row 1 fits the canonical chart and the eight rows. The full row set is
+- **Finding (no URGENT item).** Rows 1 and 2 fit the canonical chart and the eight rows. The full row set is
   stronger than X75's first-exponent tables: for square-root spin $R=2$ it removes X75's $r=3/2$ ($Z^2=1$) and the
   quadratic roots; only $W^2=1$ keeps a fractional exponent ($3/5$). X75's $g$ factors reappear exactly when only the
   rows $\{R_0,R_1,C_3,W_{11},D_a\}$ are used (§3.1).
@@ -48,13 +49,14 @@ listed in `FORMAT_M155.md`.
 | Item | Rule | Evidence |
 |---|---|---|
 | 1. genericity | free coordinates among $t,c,d,a$ (minus those defined from the uniformizer alone; minus $t$ in congruence charts) = number of series; every series enters; the Jacobian determinant has a nonzero **numerical** leading coefficient (forward differentiation `JSer`) | controls G1 (referee's last probe $w\to x$), G2, G3 FAIL; M152's eleven PASS (e.g. alt. 2: determinant $\tfrac12p^{-1}$) |
-| 2. precision cut | exact coordinates with a field check (in practice $t$) cut to an unknown tail at $K=\max(P-v(D(p))+1,\nu(t)+1)$; all residuals recomputed in the cut chart; every declared coefficient must stay within precision | enforced in every Laurent and first-exponent chart; all certificates (M152's eleven, my ten) PASS with it |
+| 2. precision cut | exact coordinates with a field check (in practice $t$) cut to an unknown tail at $K=\max(P-v(D(p))+1,\nu(t)+1)$; all residuals recomputed in the cut chart; every declared coefficient must stay within precision | enforced in every Laurent and first-exponent chart; all certificates (M152's eleven, my twelve) PASS with it |
 | 3. aliases | in a coordinate's definitions `D(...)` only of a coordinate name | controls A1 (`cc = c`), A2 (D of a series) FAIL; A3 (helper `Dc = D(c)`) PASSes as it should |
 | twisted jets | `jets: "twisted"`; residual = scale $\cdot c^md^nt^g\cdot$ basic, the checker converts and fails on a negative exponent | T1-T6 FAIL; cross-check: the checker's equations equal the brief writer's independent engine, 44 of 44 (`gen/compare_brief.py`) |
-| first exponent | `kind: first_exponent`: exact formal jets, `name[m*]`, `name[rho]`, `minors`, `exponent_identity` with `semigroup` | P1-P10 FAIL |
+| first exponent | `kind: first_exponent`: exact formal jets, `name[m*]`, `name[rho]`, `minors`, `exponent_identity` with `semigroup`; `D_shift` (row 2); the PASS line prints the semigroup proved on each branch | P1-P13 FAIL (P11, P12: the real $W^2=1$ branch with a wrong semigroup; P13: alt. 3 without `D_shift`) |
 
-Transcripts: `work/controls_m155_raw.txt` (46 ok), `work/controls_m152_certs.txt` (M152's eleven, 48 lines ok),
-`work/controls_m152_exploits.txt` (35 ok). `controls_m152_copy.py` is M152's `controls.py` with two paths pointed at
+Transcripts (final checker): `work/controls_m155_final.txt` (58 ok), `work/controls_m152_final.txt` (M152's eleven
+certificates as is, their row and certificate perturbations, 35 exploits: 83 ok), `work/check_all_m155.txt` (all
+twelve M155 certificates, PASS lines with counts, wall time, memory). `controls_m152_copy.py` is M152's `controls.py` with two paths pointed at
 M152's directory.
 
 ### 1.2 Lemma addendum (internally checked; for the referee)
@@ -64,7 +66,8 @@ monomial in $c,d,t$ is a polynomial in $t,c,d,a,Dt,Da,c_{[j]},d_{[j]}$. Clause P
 outside $\Gamma$, the first one, $\rho$, makes all maximal minors of the first-variation matrix vanish at the leading
 data; a $g(\rho)$ in the ideal with no positive rational root outside $\Gamma$ proves all exponents in $\Gamma$. The
 formal order must be computed with the jets as independent symbols: a valuation bound from the series alone is too
-low for square-root spin (all rows gave $0=0$; §4).
+low for square-root spin (all rows gave $0=0$; §4). Clause P allows $D(p)=p^{1+\kappa}\Phi$ for any fixed integer
+$\kappa$ (the formal orders stay integral); row 2 uses $\kappa=-1$.
 
 ### 1.3 Row 1 certificates (all PASS, exact over $\mathbb Q$, internally checked)
 
@@ -90,12 +93,12 @@ How the case tree closes:
 - square-root spin $R=2$: first exponent with $W^2=1$ / $W^2\ne1$ $\Rightarrow$ `_W2ne1` (hypothesis
   $W_0^2\ne1$) and `_W0p1`, `_W0m1` ($W=\pm1$ by hand; exponents in $\langle1,3/5\rangle$).
 
-All transcripts: `work/check_row1.txt` (PASS lines with counts, wall time, memory).
+All transcripts: `work/check_all_m155.txt` (PASS lines with counts, wall time, memory).
 
 ### 1.4 Controls of the new certificates (internally checked)
 
-For each of the eight distinct certificates (the two $W_0=\pm1$ files are the same up to a sign): as is PASS; the row
-$R_1$ perturbed by $t^{-1}c^3$ FAILs; the first stored cofactor $+1$ FAILs (`work/controls_m155_raw.txt`). The row
+For each of the eleven distinct certificates (the two $W_0=\pm1$ files are the same up to a sign): as is PASS; the
+row $R_1$ perturbed by $t^{-1}c^3$ FAILs; the first stored cofactor $+1$ FAILs (`work/controls_m155_final.txt`). The row
 perturbation $a^2h_F$ of $R_0$ (order above the formal order) and $R_2$ in the $R=1$ first-exponent certificate
 (a row its closing does not use) do not change the result, as expected; the controls use a term that reaches the
 data the closing uses.
@@ -122,7 +125,7 @@ the M155 brief are marked.
 |---|---|---|---|---|---|
 | [58f63063] pole type (i) (brief row 5) | E, S, C | Laurent | M137 faces / lex GB → – | – | not done (input of row 1) |
 | [58f63063] pole type (ii) (row 5) | E, C | type-(ii) normal form | M137 → – | – (input of `curve_ii_full.json`) | not done |
-| [58f63063] pole type (iii) (row 5) | E, S, G | static $(-2,1,1,1,1,1,2)$ | M146 §6.4 | `static_M146_6.4_scaling.json` (M152) 4 KB | first constraints PASS; $T,\omega_F$ not done |
+| [58f63063] pole type (iii) (row 5) | E, S, G | static $(-2,1,1,1,1,1,2)$ | M146 §6.4 | `static_M146_6.4_scaling.json` (M152) 4 KB | first constraints PASS; the relations for $\omega_F,\ell_{FG},m_{FGG},m_{GGG}$ and the three residues $T$ now come out of the leading equations inside the row-2 certificates; the valuations of the normal form stay input |
 | [c398917b] $h_F\ne0$, alt. 2 (and all $h_F$) | E, C, S | Laurent $t=-p^2/4$ | (M152) pivots, eliminations, resultants, gcds | `curve_ii_alt2.json`, `curve_ii_full.json` (M152) | **PASS** (also under "M155/1") |
 | **[c398917b] alt. 1 to its $h_F=0$ split (row 1)** | E, T, P, C | first exponent / Laurent in $t$, $t^{1/2}$, $t^{1/10}$ | X75: first-exponent tables, unit ideals (referee: mod 2 primes) → minors and $g(\rho)$ with stored cofactors; pivots, factor splits, stored lifts, resultants, gcds (exact over $\mathbb Q$) | ten files, 0.9 MB (§1.3), 1-8 s each, < 210 MB | **PASS, all cases** |
 | **[c398917b] alt. 3 (row 2)** | E, T, P ($\kappa=-1$), C | first exponent / Laurent, $t=p^2$, $x,\ell,w\sim p^{-1}$ | X75: indicial gcds over $\mathbb Q[\lambda]$, order-3 recursion (spinning end mod primes), reality → leading equations, one $g(\rho)$, five-branch unit ideal through $p^1$ (exact over $\mathbb Q$) | `alt3_first_exponent.json` 427 KB, `alt3_finite.json` 316 KB; 1.4 s, 10.9 s | **PASS, all three residues** |
@@ -142,7 +145,7 @@ resultants and gcds recomputed by the checker).
 |---|---|---|---|---|---|
 | alt1 R1 first exponent | 1 (3) | 1 (74 minors) | 5 | – | 0 / 1 |
 | alt1 R2 first exponent | 1 (3) | 1 | 4 | – | 0 / 1 |
-| alt1 R1 finite | 3 (114) | 11 (9 resultants, 1 gcd, 1 more) | 17 | 4 `lincomb` (multipliers, 308 KB in one), `reduce` remainders (838 terms), `divide`s | 2 / 3 |
+| alt1 R1 finite | 3 (114) | 11 (resultants and one gcd) | 17 | 4 `lincomb` (multipliers, 308 KB in one), `reduce` remainders (838 terms), `divide`s | 2 / 3 |
 | alt1 R2 finite | 1 (5887) | 0 | 15 | – | 0 / 1 |
 | alt1 R4/3 sqrt first exponent | 1 (127) | 1 (180 minors) | 4 | – | 0 / 1 |
 | alt1 R4/3 sqrt finite | 2 (2) | 0 | 39 | 1 `divide` by $W_0^3$ | 1 / 2 |
@@ -207,7 +210,7 @@ but $(\rho,W)$ from the leading equations and all 180 minors (`gen/alt1.py sqrt_
 
 ## 5. Unfinished runs
 
-[Updated at the end.]
+None. Every certificate and control run above finished with the final checker (transcripts in `work/`).
 
 ## 6. Pending cluster requests
 

@@ -1,4 +1,4 @@
-STATUS 11:02 | now: final controls (M152 exploits, M155 with all 12 certificates) | since last: ROW 2 DONE (fork): alt3_first_exponent (g deg 15, only root 5, all residues) + alt3_finite (5 branches, through p^1), PASS; checker key D_shift (D(p) = p^(1+k) Phi, type (iii) k = -1), lemma/format addenda updated; all 12 M155 certificates PASS (work/check_all_m155.txt) | next: final transcripts, result.md, sync, handback
+STATUS 11:26 | now: wrap-up (result.md final, sync, handback) | since last: final transcripts with the final checker: 12 M155 certificates PASS (work/check_all_m155.txt), controls_m155 58/58, M152 controls 83/83 incl. 35 exploits (work/controls_m152_final.txt); PASS line prints the semigroup proved per branch | next: handback
 
 # M155 notes
 

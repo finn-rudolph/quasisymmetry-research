@@ -62,7 +62,9 @@ precisions with and without the cut coefficient by coefficient.)
   the other factor's precision; unchanged for `Ser` itself).
 - `M155_DUMP=file` (environment): at an `open` step the branch's equations are written to `file` (a generator aid; an
   open branch is INCOMPLETE anyway).
-- The PASS line also prints `jets: twisted` and, for first-exponent charts, the clause-P assumption.
+- The PASS line also prints `jets: twisted` and, for first-exponent charts, the clause-P assumption and the semigroup
+  proved on each branch (`proved: exponents in <1, 3/5> on root/W^2 - 1=0; ...`), so the hand link to the next
+  chart can be read off.
 
 ## 5. What stays a hand step
 
