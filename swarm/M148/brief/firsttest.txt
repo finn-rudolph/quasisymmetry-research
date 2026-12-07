@@ -1,0 +1,85 @@
+######## case_alpha.py 
+constants {'dl': '-19/13', 'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+U 7, Eta 66, W 283 terms  0.0s
+D Xi_4 on the chart: 2762 terms  0.0s
+trial 0: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+trial 1: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+trial 2: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+done 0.1s
+######## case_alpha.py --dl0
+constants {'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+U 5, Eta 41, W 145 terms  0.0s
+D Xi_4 on the chart: 2762 terms  0.0s
+trial 0: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+trial 1: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+trial 2: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+done 0.1s
+######## case_alpha.py --const
+constants {'dl': '-19/13', 'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+U 7, Eta 66, W 283 terms  0.0s
+D Xi_4 on the chart: 2762 terms  0.0s
+trial 0: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (1/986059156992, [(10541750856*a^3 - 2218633103232*a^2*v + 33769933273713*a^2 + 72173175971988*a*v - 975417828361431*a - 18735123982848*v^2 + 300051907715560*v + 2120657467802438, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+trial 1: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (-1/63779788800, [(717522624*a^3 + 143504524800*a^2*v - 1088223992856*a^2 - 1349724108096*a*v - 18382872279408*a + 382678732800*v^2 + 15894639403552*v + 18070846717725, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+trial 2: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (1/2113697634048, [(53056811808*a^3 - 4755819676608*a^2*v + 66023178265044*a^2 - 72354950684016*a*v - 1001034459912123*a + 6533247232512*v^2 + 179521370400736*v + 2597575378840940, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+done 0.1s
+######## case_alpha.py --half
+constants {'dl': '-19/13', 'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+U 7, Eta 66, W 283 terms  0.0s
+D Xi_4 on the chart: 2762 terms  0.1s
+trial 0: deg W (a,v) = (3, 1), deg D Xi4| = (5, 3), deg Xi4| = (4, 2), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (-1/986059156992, [(228945204488*a^3 + 7148928888192*a^2*v - 100223891122537*a^2 - 63161194546268*a*v + 761829312604633*a - 175220528080416*v + 2303139568190330, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+trial 1: deg W (a,v) = (3, 1), deg D Xi4| = (5, 3), deg Xi4| = (4, 2), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (-1/2296072396800, [(617069456640*a^3 + 16646524876800*a^2*v + 98782167556800*a^2 - 65800651408128*a*v - 1071837903423924*a + 40343197894272*v - 1178001121213325, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+trial 2: deg W (a,v) = (3, 1), deg D Xi4| = (5, 3), deg Xi4| = (4, 2), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (-1/69752021923584, [(14519880831456*a^3 + 505702158945984*a^2*v + 4227795178146540*a^2 + 1048945227810480*a*v + 2668926122503641*a + 3560086198120452*v + 17490647628969146, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+done 0.1s
+######## case_alpha.py --dl0 --const
+constants {'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+U 5, Eta 41, W 145 terms  0.0s
+D Xi_4 on the chart: 2762 terms  0.0s
+trial 0: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (1/29184, [(312*a^3 - 65664*a^2*v + 113616*a^2 + 2681964*a*v - 52398757*a - 554496*v^2 + 14680312*v - 64314612, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+trial 1: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (-1/51200, [(576*a^3 + 115200*a^2*v + 638320*a^2 - 2017728*a*v - 4273072*a + 307200*v^2 + 7924064*v + 1440587, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+trial 2: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+   W factors: (1/3817792, [(95832*a^3 - 8590032*a^2*v - 30603320*a^2 - 35947384*a*v - 266969413*a + 11800448*v^2 + 155085968*v + 536886834, 1)])
+   gcd(W, Xi4| - const) via resultant in v, deg in a: (11, 0)
+done 0.1s
+######## case_gamma.py 
+constants {'dl': '-19/13', 'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+Rel: 58 terms, degree in u = 1  0.0s
+L = 19/26*t + 1/8*ti*c*kpi - 1/8*ti*ci - 2*c*k1 + 2*ci*kp*k1
+N: 53 terms
+D'Rel: 302 terms, degree in e 1  0.0s
+D'^2 Rel: 1298 terms  0.0s
+D Xi_4 chart: 2762 terms  0.1s
+trial 0: D'^2 Rel = 1.488e+07 (zero: False), D Xi4| = -1.016e+12 (zero: False)
+trial 1: D'^2 Rel = -8.887e+08 (zero: False), D Xi4| = 5.463e+14 (zero: False)
+trial 2: D'^2 Rel = 7.043e+06 (zero: False), D Xi4| = -1.413e+12 (zero: False)
+trial 3: D'^2 Rel = 1.601e+08 (zero: False), D Xi4| = 6.941e+13 (zero: False)
+done 0.2s
+######## case_gamma.py --dl0
+constants {'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+Rel: 36 terms, degree in u = 1  0.0s
+L = 1/8*ti*c*kpi - 1/8*ti*ci - 2*c*k1 + 2*ci*kp*k1
+N: 32 terms
+D'Rel: 162 terms, degree in e 1  0.0s
+D'^2 Rel: 620 terms  0.0s
+D Xi_4 chart: 2762 terms  0.0s
+trial 0: D'^2 Rel = 2.936e+07 (zero: False), D Xi4| = -2.306e+12 (zero: False)
+trial 1: D'^2 Rel = -1.762e+10 (zero: False), D Xi4| = 6.885e+16 (zero: False)
+trial 2: D'^2 Rel = 3.556e+06 (zero: False), D Xi4| = -1.183e+12 (zero: False)
+trial 3: D'^2 Rel = 1.984e+08 (zero: False), D Xi4| = 9.817e+13 (zero: False)
+done 0.2s
+######## case_alpha.py --jets: see case_alpha_jets.txt (the modular std ran out of the 1 GB cap; not a result)

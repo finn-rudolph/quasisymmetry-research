@@ -1,0 +1,15 @@
+constants {'dl': '-19/13', 'hF': '-9/2', 'hFF': '25/8', 'omF': '3', 'omG': '-1/2', 'lFF': '-29/7', 'lFG': '20/13', 'lGG': '-23/8'}
+U 7, Eta 66, W 283 terms  0.0s
+D Xi_4 on the chart: 2762 terms  0.0s
+trial 0: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+trial 1: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+trial 2: deg W (a,v) = (3, 2), deg D Xi4| = (5, 4), deg Xi4| = (4, 3), gcd(W, D Xi4|) = 1  0.1s
+jets symbolic at t=-4/3, d=3/8: W 103 terms, D Xi4| 618 terms  0.1s
+resultant in v: 17611 terms, deg (12, 0, 22, 0, 14, 6, 4, 0)  0.2s
+13 coefficient polynomials in the jets
+  [a^12] 233 terms; factors: const 1/64, (2*g1 + 1)^1; (10 terms, deg (0, 0, 0, 0, 3, 2, 1, 0))^1; (60 terms, deg (0, 0, 2, 0, 4, 4, 3, 0))^1; (gm)^8
+  [a^11] 467 terms; factors: const -1/79872, (2*g1 + 1)^1; (389 terms, deg (0, 0, 4, 0, 9, 6, 4, 0))^1; (gm)^7
+  [a^10] 699 terms; factors: const 1/348880896, (2*g1 + 1)^1; (590 terms, deg (0, 0, 6, 0, 10, 6, 4, 0))^1; (gm)^6
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 1 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+EXIT 143

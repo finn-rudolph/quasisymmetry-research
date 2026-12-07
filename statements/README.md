@@ -33,6 +33,10 @@ The statements:
   with delta h_F != 0, no D-invariant curve or surface with t not constant, D != 0 and the eight rows (the surface
   half of [a282cf5c] and [c398917b] at h_F != 0; already proved, restated for M146's single-argument lane). Its rows
   are attached files (`swarm/M146/attach/rows/`).
+- `threefold_dominance.md` states the dominance part of [5d4db2d5] (X78 verdict 1): at fixed complex constants with
+  delta != 0, a D-invariant threefold with t not constant and the eight rows dominates the positions (t, c, d).
+  Already proved, restated for M148's geometric lane. Same chart, field and rows as `invariant_curves_surfaces.md`
+  (attached files `swarm/M146/attach/rows/`).
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
 

@@ -1,0 +1,14 @@
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+field and A: equal to the X88 referee's own derivation (exact, symbolic)
+R0_Xi: charge 3, 768 terms, equal to own engine (exact, symbolic)  0.7s
+R1_W12: charge 1, 2902 terms, equal to own engine (exact, symbolic)  1.0s
+R2_W21: charge -1, 2895 terms, equal to own engine (exact, symbolic)  1.2s
+R3_H04: charge 4, 9424 terms, equal to own engine (exact, symbolic)  3.0s
+R4_H13: charge 2, 9382 terms, equal to own engine (exact, symbolic)  4.5s
+R5_H22: charge 0, 8720 terms, equal to own engine (exact, symbolic)  6.3s
+R6_H31: charge -2, 9409 terms, equal to own engine (exact, symbolic)  7.6s
+R7_H40: charge -4, 9443 terms, equal to own engine (exact, symbolic)  9.2s
+laurent.py: jet form with the recurrence = chart form at 3 random rational points, all 8 rows
+done 27.7s
