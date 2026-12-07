@@ -233,8 +233,7 @@ Algebraic and unchanged: fix all complex profile values (the thirteen constants 
 there is no irreducible $D$-invariant subvariety $S$ of dimension $\ge2$ on which the eight fixed-profile rows hold in
 $\C(S)$ and $D$ is nonzero as a derivation of $\C(S)$. (The dilation to $\delta=1$ happens inside the proofs of (T).)
 \emph{Ideal form} (equivalent, by the Nullstellensatz and $\dim=\trdeg$; not used): no $D$-stable prime
-$I\subset\Lam$ that contains $R_1,\dots,R_8$ has $D\neq0$ on $\Frac(\Lam/I)$ and $\trdeg_\C\Frac(\Lam/I)\ge2$. The proofs of
-(T) argue at primes and places of $\C(S)$, so they give the ideal form directly. The text keeps the graph's variety form
+$I\subset\Lam$ that contains $R_1,\dots,R_8$ has $D\neq0$ on $\Frac(\Lam/I)$ and $\trdeg_\C\Frac(\Lam/I)\ge2$. The text keeps the graph's variety form
 and uses the Nullstellensatz once, in Proposition~\ref{prop:const}.
 
 \item[\textbf{(C5)}] \textbf{(R5) for algebraic orbits} [c398917b], its part at $h_F\neq0$ (exact $|$ ACCEPTED).
@@ -244,8 +243,8 @@ rows, with $w_0\neq0$, $h_F\neq0$ and $Q\neq0$. If the Zariski closure of $P(J)$
 Frenet quadrupole $\tilde Q=c$ are constant on $J$. \emph{Why the proof gives this:} X75 (\texttt{result.md}) works on
 the compact normalization of the orbit closure $S$. A nonconstant $k=K\Kb\in\C(S)$ has a pole; X73's table
 (\texttt{curvature\_ends.md}) classifies the places of $\C(S)$ over $k=\infty$; X75 excludes each. The holomorphic
-expansions of X75 \texttt{arclength.md} are at a place of the complex curve: complex arclength $d\sigma=dt/v$ and a
-meromorphic Bishop lift in a uniformizer. They are not expansions of the real data. So $k\in\C$ in $\C(S)$, that is, $k$
+expansions of X75 \texttt{arclength.md} are at a place of the complex curve: complex arclength $d\sigma=dz/v$ for a uniformizer $z$, and a
+meromorphic Bishop lift in $z$. They are not expansions of the real data. So $k\in\C$ in $\C(S)$, that is, $k$
 is constant on $J$. The constant-curvature theorem [90f798f4] (X73 \texttt{constant\_curvature.md}) argues in $\C(S)$
 too. ``$x$ moves'' means $x\notin\C$, ``a subarc where $u\neq0$'' means $u\neq0$ in $\C(S)$, and its algebraicity step is a
 resultant identity in $\C(S)$. Reality enters only through $K\Kb\not\equiv0$, which holds on $M$. No step uses analyticity of
@@ -289,7 +288,8 @@ B/F$. So $\mathbf B(F)=F\mathbf u(F)=0$ there, $F$ is constant on $\Gamma$, $G=0
 
 (b) By (a), $\mathbf u\perp\nabla F,\nabla G$. Where $\nabla F\times\nabla G\neq0$, $\mathbf u=\lambda\nabla F\times\nabla G$ and
 $\mathbf u\cdot\mathbf B=1$ give $\lambda W=1$. Where $\nabla F\times\nabla G=0$, both sides vanish. Then
-$0=\operatorname{div}(\nabla F\times\nabla G)=\mathbf u(W)+W\operatorname{div}\mathbf u=\mathbf u(W)$ ($F,G\in C^2$). As
+$0=\operatorname{div}(\nabla F\times\nabla G)=\operatorname{div}(W\mathbf u)=\mathbf u(W)+W\operatorname{div}\mathbf
+u=\mathbf u(W)$ ($F,G\in C^2$, $W\in C^1$). As
 $\mathbf u$ is tangent and nonzero on $\Gamma$, $W$ is constant there. $\nabla\mathbf B$ is symmetric, so
 $dF(v)=2(\nabla_{\mathbf B}\mathbf B)\cdot v$, and $\nabla_{\mathbf B}\mathbf B=b^2T'$ on $\Gamma$.
 

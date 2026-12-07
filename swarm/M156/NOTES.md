@@ -1,4 +1,4 @@
-STATUS 09:30 | now: critical read of composition.tex by a sub-agent | since last: composition.tex written and built (10 pp), count/jet_count.py run (k_raw = 4,5,6 for levels 3,4,5), result.md drafted | next: fix what the read finds, final sync
+STATUS 09:27 | now: waiting for the critical read of composition.tex (sub-agent) | since last: text fixes (div(Wu), (C5) uniformizer name, (C4) unverified sentence removed), rebuilt | next: apply findings, final sync
 
 # M156 notes
 
