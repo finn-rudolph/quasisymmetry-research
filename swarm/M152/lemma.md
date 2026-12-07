@@ -60,8 +60,11 @@ whatever the type.
 ## 1. Clause E: extension and ramification (any index)
 
 **E.** Let $\nu$ be a place of $F$ with shift $\ge k$, and $\nu'$ a place of a finite extension $F'$ over $\nu$ with
-ramification index $e$ (any $e\ge1$; $\nu'$ normalized). Then $D$ has shift $\ge ek$ at $\nu'$. In particular $D$-regular
-places stay $D$-regular, and a transversal place of order $k+1$ with $k\ne0$... stays of shift $ek$.
+ramification index $e$ (any $e\ge1$; $\nu'$ normalized). Then $D$ has shift $\ge ek$ at $\nu'$; if the shift at $\nu$
+is exactly $k$, the shift at $\nu'$ is exactly $ek$ ($\nu'=e\nu$ on $F$). $D$-regular places stay $D$-regular. A transversal
+place of order $k+1$ stays transversal, of order $ek+1$: the residue derivation at $\nu'$ is $0$ (it extends
+$\bar\partial=0$ to the finite extension $\kappa'/\kappa$), and $\phi'=\phi\,\bar\varepsilon^{\,-k}/e\ne0$ (as $z^k=w^{ek}\varepsilon^{-k}$) by the next formula.
+For $k=0$ (order 1) the order does not change; for type (ii) the chart is already on the curve ($\nu(t)=2$, order 0).
 If $w\in F'$ with $w^e=z\varepsilon$, $\varepsilon\in\mathcal O_{\nu'}^\times$, then $Dw/w=\frac1e(Dz/z+D\varepsilon/\varepsilon)$.
 
 *Proof.* Pass to completions: $\hat F'$ is finite over $\hat F=\kappa((z))$, $\hat{\mathcal O}'=\hat{\mathcal O}[\beta][w]$

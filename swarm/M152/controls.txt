@@ -1,0 +1,4 @@
+static_M148_prop2.json: as is -> PASS: PASS 5d4db2d5/M148-Prop2/type-a: {"identities": 1, "identity_terms": 2, "pivots": 0, "recomputations": 0, "bra  [ok]
+static_M148_prop2.json: row R3_H04:u^5 -> FAIL: FAIL /home/d92/Code/mhd/swarm/M152/cert/static_M148_prop2.json: CheckError: [root] expect T3: got 1/24*m^5*t^4  [ok]
+static_M148_prop2.json: certificate (expect T3 + 1) -> FAIL: FAIL /tmp/m152ctlq4jjxtgo/perturbed0_static_M148_prop2.json: CheckError: [root] expect T3: got 1/24*m^5*t^4*c*  [ok]
+static_M148_prop2.json: certificate (identity: cofactor of T5 + 1) -> FAIL: FAIL /tmp/m152ctlq4jjxtgo/perturbed1_static_M148_prop2.json: CheckError: [root] sum of cofactors * generators   [ok]

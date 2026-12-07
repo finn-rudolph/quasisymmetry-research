@@ -1,0 +1,200 @@
+{
+ "format": "M152/1",
+ "id": "5d4db2d5/M148-Prop3/side1/w1",
+ "node": "5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 3: no place of type (b) or (c); fam_bc.sing C1-C3, family (b), weights (a, small, V, rho) = (1,1,2,2)",
+ "stratum": "a place at infinity of type (b) of the generic fibre with residues (1, u1, mu, rho2) of (a, u, v, rho) eps^w, mu != 0 (theta = 2)",
+ "case_split": "M148 Prop. 1 (centres), the Newton polygon of (3.5) (theta in {2, 3/2, 4/3}, Lam_2 = 0 if theta != 2) and the rationality arguments after (3.7) are hand steps",
+ "lemma_clause": "S (static leading forms, twice: R0 and the combination R1 cof0 - R0 cof1, whose leading forms cancel by construction); E for k = 2, 3 (a^(1/k))",
+ "input": {
+  "dir": "../../M146/attach/rows",
+  "sha256": {
+   "field.txt": "6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a",
+   "rows_chart.txt": "481d57c755ffbd508d0554a00a93cf348301452b2a494715463c305a978a723d"
+  }
+ },
+ "ring": {
+  "vars": [
+   "rho",
+   "a",
+   "u",
+   "v",
+   "t",
+   "ti",
+   "c",
+   "ci",
+   "d",
+   "di",
+   "ia",
+   "iV",
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ],
+  "constants": [
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ]
+ },
+ "nonzero": {
+  "a": "ia",
+  "v": "iV",
+  "t": "ti",
+  "c": "ci",
+  "d": "di"
+ },
+ "chart": {
+  "kind": "static",
+  "substitution": {
+   "t": "t",
+   "ti": "ti",
+   "c": "c",
+   "ci": "ci",
+   "d": "d",
+   "di": "di",
+   "a": "a",
+   "u": "u",
+   "v": "v",
+   "e": "rho - A"
+  },
+  "inverse_pairs": [
+   [
+    "t",
+    "ti"
+   ],
+   [
+    "c",
+    "ci"
+   ],
+   [
+    "d",
+    "di"
+   ]
+  ]
+ },
+ "residuals": [
+  {
+   "name": "L0",
+   "expr": "R0_Xi",
+   "weights": {
+    "a": 1,
+    "u": 1,
+    "v": 2,
+    "rho": 2,
+    "t": 0,
+    "ti": 0,
+    "c": 0,
+    "ci": 0,
+    "d": 0,
+    "di": 0
+   },
+   "top_weight": 6
+  },
+  {
+   "name": "L1",
+   "expr": "R1_W12",
+   "weights": {
+    "a": 1,
+    "u": 1,
+    "v": 2,
+    "rho": 2,
+    "t": 0,
+    "ti": 0,
+    "c": 0,
+    "ci": 0,
+    "d": 0,
+    "di": 0
+   },
+   "top_weight": 8
+  },
+  {
+   "name": "X",
+   "expr": "R1_W12*(2*v^2*t^2*c*d) - R0_Xi*(-18*v^3*t*c*d)",
+   "weights": {
+    "a": 1,
+    "u": 1,
+    "v": 2,
+    "rho": 2,
+    "t": 0,
+    "ti": 0,
+    "c": 0,
+    "ci": 0,
+    "d": 0,
+    "di": 0
+   },
+   "top_weight": 11
+  }
+ ],
+ "steps": [
+  {
+   "op": "expect",
+   "eq": "L0",
+   "value": "(2*v^2*t^2*c*d)*(9*a^2+12*a*u+8*u^2+8*d*v-8*rho)",
+   "what": "C1/C3 for R0"
+  },
+  {
+   "op": "expect",
+   "eq": "L1",
+   "value": "(-18*v^3*t*c*d)*(9*a^2+12*a*u+8*u^2+8*d*v-8*rho)",
+   "what": "C1/C3 for R1"
+  },
+  {
+   "op": "pivot",
+   "eq": "L0",
+   "var": "rho",
+   "unit": "t^2*c*d*v^2",
+   "what": "the residue of rho/a^2 from Lam = 0 (clause S on R0)"
+  },
+  {
+   "op": "drop_zero"
+  },
+  {
+   "op": "keep",
+   "eqs": [
+    "X"
+   ]
+  },
+  {
+   "op": "normalize",
+   "var": "a",
+   "weights": {
+    "a": 1,
+    "u": 1,
+    "v": 2,
+    "rho": 2
+   },
+   "what": "residues (1, ...): a eps^k -> 1"
+  },
+  {
+   "op": "identity",
+   "kind": "identity with stored cofactors",
+   "cofactors": {
+    "X": "1"
+   },
+   "target": "(-6*v^6*t^5*c^3*d^3)*(256*u*v*d+96*u^2+328*v*d+104*u-81)",
+   "conclusion": "clause S on X = R1 cof0 - R0 cof1: its leading form vanishes at the residues; the unit factor (-6*v^6*t^5*c^3*d^3) is nonzero (t, c, d in K_B^*, mu != 0), so Theta = 256*u*v*d+96*u^2+328*v*d+104*u-81 = 0 (M148 (C2)/(C3); the contradiction is M148's hand argument with (3.6), (3.7) and lambda in Q)"
+  }
+ ]
+}

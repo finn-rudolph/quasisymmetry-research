@@ -1,0 +1,3 @@
+FAIL <tmp>/neg1.json: CheckError: Dv: a coefficient contains an inverse symbol (not in A[T^-1]; multiply first)
+FAIL <tmp>/neg2.json: CheckError: Dv: clause R(iii) allows only the lowest coefficient
+(neg1: Dv residual multiplied by c*t only, d missing; neg2: Dv orders [0,1], two coefficients) both must FAIL

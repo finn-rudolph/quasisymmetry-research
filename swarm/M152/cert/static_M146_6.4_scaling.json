@@ -1,0 +1,238 @@
+{
+ "format": "M152/1",
+ "id": "M146-6.4/scaling",
+ "node": "58f63063, pole type (iii) (x unbounded): the first constraints (M146 lane/result.md Sec. 6.4, ACCEPTED); the rest of type (iii) (M137 faces, residue polynomials, lex Groebner) is not in this certificate",
+ "stratum": "a place with nu(t) = 2n, nu(c) = nu(d) = nu(a) = -n, nu(u), nu(v) >= -n, nu(eta) >= -2n (n > 0)",
+ "case_split": "none inside; that type (iii) has these valuations is X73's/M146's hand reading",
+ "lemma_clause": "S (static weighted leading forms; weights (t,c,d,a,u,v,eta) = (-2,1,1,1,1,1,2))",
+ "input": {
+  "dir": "../../M146/attach/rows",
+  "sha256": {
+   "rows_chart.txt": "481d57c755ffbd508d0554a00a93cf348301452b2a494715463c305a978a723d"
+  }
+ },
+ "ring": {
+  "vars": [
+   "t",
+   "ti",
+   "c",
+   "ci",
+   "d",
+   "di",
+   "a",
+   "u",
+   "v",
+   "e",
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ],
+  "constants": [
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ]
+ },
+ "chart": {
+  "kind": "static",
+  "substitution": {
+   "t": "t",
+   "ti": "ti",
+   "c": "c",
+   "ci": "ci",
+   "d": "d",
+   "di": "di",
+   "a": "a",
+   "u": "u",
+   "v": "v",
+   "e": "e"
+  },
+  "inverse_pairs": [
+   [
+    "t",
+    "ti"
+   ],
+   [
+    "c",
+    "ci"
+   ],
+   [
+    "d",
+    "di"
+   ]
+  ]
+ },
+ "residuals": [
+  {
+   "name": "L0",
+   "expr": "R0_Xi",
+   "weights": {
+    "t": -2,
+    "ti": 2,
+    "c": 1,
+    "ci": -1,
+    "d": 1,
+    "di": -1,
+    "a": 1,
+    "u": 1,
+    "v": 1,
+    "e": 2
+   },
+   "top_weight": 3
+  },
+  {
+   "name": "L3",
+   "expr": "R3_H04",
+   "weights": {
+    "t": -2,
+    "ti": 2,
+    "c": 1,
+    "ci": -1,
+    "d": 1,
+    "di": -1,
+    "a": 1,
+    "u": 1,
+    "v": 1,
+    "e": 2
+   },
+   "top_weight": 4
+  },
+  {
+   "name": "L4",
+   "expr": "R4_H13",
+   "weights": {
+    "t": -2,
+    "ti": 2,
+    "c": 1,
+    "ci": -1,
+    "d": 1,
+    "di": -1,
+    "a": 1,
+    "u": 1,
+    "v": 1,
+    "e": 2
+   },
+   "top_weight": 6
+  },
+  {
+   "name": "L5",
+   "expr": "R5_H22",
+   "weights": {
+    "t": -2,
+    "ti": 2,
+    "c": 1,
+    "ci": -1,
+    "d": 1,
+    "di": -1,
+    "a": 1,
+    "u": 1,
+    "v": 1,
+    "e": 2
+   },
+   "top_weight": 8
+  },
+  {
+   "name": "L6",
+   "expr": "R6_H31",
+   "weights": {
+    "t": -2,
+    "ti": 2,
+    "c": 1,
+    "ci": -1,
+    "d": 1,
+    "di": -1,
+    "a": 1,
+    "u": 1,
+    "v": 1,
+    "e": 2
+   },
+   "top_weight": 10
+  },
+  {
+   "name": "L7",
+   "expr": "R7_H40",
+   "weights": {
+    "t": -2,
+    "ti": 2,
+    "c": 1,
+    "ci": -1,
+    "d": 1,
+    "di": -1,
+    "a": 1,
+    "u": 1,
+    "v": 1,
+    "e": 2
+   },
+   "top_weight": 12
+  }
+ ],
+ "steps": [
+  {
+   "op": "expect",
+   "eq": "L0",
+   "value": "-a^3*(2*lFG + omF*omG)",
+   "what": "M146 Sec. 6.4: lead R0_Xi"
+  },
+  {
+   "op": "expect",
+   "eq": "L3",
+   "value": "-1/24*a^4*(3*mFGG + 2*omG*lFG + 3*omF*lGG + omF*omG^2)",
+   "what": "M146 Sec. 6.4: lead R3_H04"
+  },
+  {
+   "op": "expect",
+   "eq": "L4",
+   "value": "-1/6*ti^1*a^4*(3*mFGG + 2*omG*lFG + 3*omF*lGG + omF*omG^2)",
+   "what": "M146 Sec. 6.4: lead R4_H13"
+  },
+  {
+   "op": "expect",
+   "eq": "L5",
+   "value": "-1/4*ti^2*a^4*(3*mFGG + 2*omG*lFG + 3*omF*lGG + omF*omG^2)",
+   "what": "M146 Sec. 6.4: lead R5_H22"
+  },
+  {
+   "op": "expect",
+   "eq": "L6",
+   "value": "-1/6*ti^3*a^4*(3*mFGG + 2*omG*lFG + 3*omF*lGG + omF*omG^2)",
+   "what": "M146 Sec. 6.4: lead R6_H31"
+  },
+  {
+   "op": "expect",
+   "eq": "L7",
+   "value": "-1/24*ti^4*a^4*(3*mFGG + 2*omG*lFG + 3*omF*lGG + omF*omG^2)",
+   "what": "M146 Sec. 6.4: lead R7_H40"
+  },
+  {
+   "op": "identity",
+   "kind": "identity with stored cofactors",
+   "cofactors": {
+    "L0": "-1"
+   },
+   "target": "a^3*(2*lFG + omF*omG)",
+   "conclusion": "clause S at a place with nu(t) = 2n, nu(a) = -n exactly, nu(c), nu(d), nu(u), nu(v) >= -n, nu(eta) >= -2n (n > 0): the leading forms are monomials in a, t times a constant factor, so 2 lFG + omF omG = 0 (from L0) and 3 mFGG + 2 omG lFG + 3 omF lGG + omF omG^2 = 0 (from each of L3..L7: the expects above)"
+  }
+ ]
+}

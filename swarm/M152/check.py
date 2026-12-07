@@ -89,10 +89,11 @@ class Ser:
     cder = None         # derivation of the coefficient ring (None: zero), for D-regular congruences
     Dp = None           # the series D(p)
     cap = 40            # relative precision for inverses of exact non-monomials
+    norm = None         # Laurent normalization of coefficients (congruence charts with inverse symbols)
 
     def __init__(self, v, c, pr):
         zero = Ser.ctx.constant(0)
-        c = list(c)
+        c = list(c) if Ser.norm is None else [Ser.norm(x) for x in c]
         if pr < INF:
             c = c[: max(0, pr - v)]
         k = 0
@@ -465,11 +466,23 @@ class Checker:
             env[name] = Ser(spec["val"], co, pr)
         env[p] = Ser(1, [self.ctx.constant(1)], INF)
 
+        Ser.norm = None
+        if chart["kind"] == "congruence":
+            # inverse symbols of the coefficient ring (c0*ci0 = 1): coefficients are kept Laurent-normalized
+            self.inverse_pairs = [tuple(x) for x in chart.get("inverse_pairs", [])]
+            self.inverse_symbols = {b for _, b in self.inverse_pairs}
+            if self.inverse_pairs:
+                Ser.norm = self.laurent_normalize
         if "coefficient_derivation" in chart:
             cd = chart["coefficient_derivation"]
             images = {k: self.poly(v) for k, v in cd.items()}
 
+            dconst = set(self.cert["ring"]["constants"])
+
             def cder(x):
+                for v, e in zip(self.vars, x.degrees()):
+                    need(e <= 0 or v in images or v in dconst,
+                         f"coefficient derivation: no image for {v} (and it is not a constant)")
                 out = self.ctx.constant(0)
                 for k, img in images.items():
                     out = out + x.derivative(k) * img
@@ -520,8 +533,26 @@ class Checker:
     def chart_static(self, chart):
         """Static clause S: polynomial substitution, weights, leading forms."""
         self.setup_constants(chart)
-        self.subs = {k: self.poly(v) for k, v in chart["substitution"].items()}
         self.inverse_pairs = [tuple(x) for x in chart.get("inverse_pairs", [])]
+        self._pow = {}
+        self.subs = {}
+        one = self.ctx.constant(1)
+
+        def value_of(v):
+            need(v in self.subs, f"substitution: canonical value needs {v}, not yet substituted (order matters)")
+            return self.subs[v]
+
+        def env(n):
+            # a canonical name (e.g. A) in a substitution: evaluated at the substitution made so far
+            if n in self.canon:
+                return self.laurent_normalize(self.evaluate(n, value_of, one))
+            if n in self.const_names:
+                return self.const_value(n)
+            need(n in self.gen, f"substitution: unknown name {n}")
+            return self.gen[n]
+        for k, v in chart["substitution"].items():
+            x = Expr(v, env).run()
+            self.subs[k] = x if not isinstance(x, fmpq) else self.ctx.constant(x)
         self._pow = {}
 
     def laurent_normalize(self, f):
@@ -567,6 +598,16 @@ class Checker:
                 s = Expr(text, self.look_res, self.Dfun).run()
                 need(isinstance(s, Ser), f"{name} is not a series")
                 lo, hi = item["orders"]
+                if mode == "congruence":
+                    # lemma R(iii): the residual must lie in A[T^-1] (no inverse symbols in ANY coefficient, exact
+                    # series), and only its lowest coefficient is an equation of the residue field
+                    need(s.pr >= INF, f"{name}: congruence residuals must be exact series")
+                    need(lo == hi, f"{name}: clause R(iii) allows only the lowest coefficient")
+                    iv = [self.vars.index(x) for x in getattr(self, "inverse_symbols", set())]
+                    for x in s.c:
+                        ds = x.degrees()
+                        need(all(ds[i] <= 0 for i in iv),
+                             f"{name}: a coefficient contains an inverse symbol (not in A[T^-1]; multiply first)")
                 need(hi < s.pr, f"{name}: order {hi} requested, precision only {s.pr} (exclusive)")
                 need(lo <= s.v or all(s.coeff(e) == 0 for e in range(lo, s.v)), "internal")
                 for e in range(min(s.v, lo), lo):
@@ -721,6 +762,12 @@ class Checker:
             elif op == "open":
                 self.stats["open_branches"] = self.stats.get("open_branches", 0) + 1
                 self.say(f"[{label}] OPEN: branch not closed ({len(eqs)} equations)")
+                for n, f in sorted(eqs.items()):
+                    used = [v for v, e in zip(self.vars, f.degrees()) if e > 0]
+                    fp = hashlib.sha256(str(f).encode()).hexdigest()[:16]
+                    self.say(f"    {n}: {len(f)} terms in {','.join(used)}; sha256(str) {fp}")
+                if "scope" in st:
+                    self.say(f"    scope (generator's note, not checked): {st['scope']}")
                 return
             elif op in ("unit", "identity"):
                 self.unit(st, eqs, nonzero, label)
@@ -903,7 +950,7 @@ class Checker:
             s = Expr(chk, self.look_res, self.Dfun).run()
             need(isinstance(s, Ser), "field check is not a series")
             need(not s.c, f"field equation {chk} has a nonzero coefficient below precision {s.pr}: v={s.v}")
-            self.say(f"field identity {chk}: zero through p^{s.pr - 1}")
+            self.say(f"field identity {chk}: " + ("exactly zero" if s.pr >= INF else f"zero through p^{s.pr - 1}"))
         eqs = self.residuals()
         nonzero = {}
         for name, iv in self.cert.get("nonzero", {}).items():

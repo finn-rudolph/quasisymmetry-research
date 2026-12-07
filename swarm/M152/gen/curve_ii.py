@@ -285,7 +285,7 @@ def main():
         cofs = {}
         # a minimal subset (found modulo 32003 by deletion, scratch script subset.py), for smaller cofactors
         zero = zero_branch_resultants(E, names)
-        nonz = [{"op": "open"}]
+        nonz = nonzero_branch_reduce(E, names)
         if "--close-nonzero" in sys.argv:
             E2 = Elim(E.eqs, ctx, names, dict(E.nonzero, W0=(G["W0"], "iW0")), frozen=E.frozen)
             cofs["W0!=0"] = close_branch("W0!=0", E2, {}, timeout=3000)
@@ -293,9 +293,10 @@ def main():
                      "key": "W0!=0"}]
         closing = [{"op": "split", "kind": "zero_nonzero", "poly": "W0", "inverse": "iW0", "zero": zero,
                     "nonzero": nonz}]
-        cpath = ROOT / "swarm/M152/cert/curve_ii_alt2.cof.json"
-        cpath.write_text(json.dumps(cofs, indent=0) + "\n")
-        print("cofactors", cpath.stat().st_size, "bytes", flush=True)
+        if cofs:
+            cpath = ROOT / "swarm/M152/cert/curve_ii_alt2.cof.json"
+            cpath.write_text(json.dumps(cofs, indent=0) + "\n")
+            print("cofactors", cpath.stat().st_size, "bytes", flush=True)
         emit(N, E, names, closing)
     pickle.dump((E.steps, {k: str(v) for k, v in E.eqs.items()}, {k: (str(h), iv) for k, (h, iv) in E.nonzero.items()}),
                 open(SCR / f"curve_ii_after_pivots_{N}.pkl", "wb"))
@@ -362,6 +363,80 @@ def zero_branch_resultants(E, names):
     assert g.is_constant() and g != 0
     steps.append({"op": "gcd", "name": "g", "eqs": ["r0", "r1"]})
     steps.append({"op": "unit", "kind": "a nonzero constant in the ideal", "cofactors": {"g": str(1 / g.leading_coefficient())}})
+    return steps
+
+
+def nonzero_branch_reduce(E, names):
+    """W0 != 0: eliminate dl with R1_W12[-1] = a dl^2 - C (a = 12/5 W0^2) by `reduce` steps, kill the odd parts of
+    R0_Xi[3], R0_Xi[4], R5_H22[0] modulo the reduced R1_W12[0], replace R1_W12[1] = R_e + dl R_o by its norm
+    a R_e^2 - C R_o^2.  Leaves 5 equations in W2, W0, omF, omG; the branch stays OPEN (exact closing not found)."""
+    G, ctx = E.G, E.ctx
+    jW0, jdl = names.index("W0"), names.index("dl")
+    e1 = E.eqs["R1_W12[-1]"]
+    s1 = dl_split(e1, jdl)
+    assert set(s1) == {0, 2}
+    a, C = s1[2], -s1[0]
+    assert a == fmpq(12, 5) * G["W0"] ** 2, a
+    atxt = "12/5*W0^2"
+    steps = []
+
+    def w0strip(f):
+        m = min(ex[jW0] for ex in f.monoms())
+        return m
+
+    def reduce_dl(n):
+        f = E.eqs[n]
+        parts = dl_split(f, jdl)
+        d = max(k // 2 for k in parts)
+        r = ctx.constant(0)
+        for k, fk in parts.items():
+            r += fk * a ** (d - k // 2) * C ** (k // 2) * G["dl"] ** (k % 2)
+        name = f"M:{n}"
+        steps.append({"op": "lincomb", "name": name, "terms": [[n, f"({atxt})^{d}"]]})
+        steps.append({"op": "reduce", "mod": "R1_W12[-1]", "remainders": {name: str(r)},
+                      "what": f"dl^2 -> C/a in {n}"})
+        m = w0strip(r)
+        if m:
+            steps.append({"op": "divide", "eq": name, "by": f"W0^{m}"})
+            r = divmod(r, G["W0"] ** m)[0]
+        return name, r
+
+    nF, F2 = reduce_dl("R1_W12[0]")
+    assert F2.degrees()[jdl] <= 0
+    kept = [nF]
+    for n in ["R0_Xi[3]", "R0_Xi[4]", "R5_H22[0]"]:
+        name, r = reduce_dl(n)
+        sp = dl_split(r, jdl)
+        assert set(sp) <= {0, 1}
+        q, rem = divmod(sp.get(1, ctx.constant(0)), F2)
+        assert rem == 0, n
+        Re = sp[0]
+        steps.append({"op": "reduce", "mod": nF, "remainders": {name: str(Re)},
+                      "what": f"the dl-odd part of {name} is {q} * dl * {nF}"})
+        m = w0strip(Re)
+        if m:
+            steps.append({"op": "divide", "eq": name, "by": f"W0^{m}"})
+            Re = divmod(Re, G["W0"] ** m)[0]
+        kept.append(name)
+    name, r = reduce_dl("R1_W12[1]")
+    sp = dl_split(r, jdl)
+    Re, Ro = sp[0], sp[1]
+    Nm = a * Re ** 2 - C * Ro ** 2
+    steps.append({"op": "lincomb", "name": "N:R1_W12[1]",
+                  "terms": [[name, str((Re - G["dl"] * Ro) * a)], ["R1_W12[-1]", str(Ro ** 2)]],
+                  "what": "norm: a (R_e - dl R_o)(R_e + dl R_o) + R_o^2 (a dl^2 - C) = a R_e^2 - C R_o^2"})
+    m = w0strip(Nm)
+    if m:
+        steps.append({"op": "divide", "eq": "N:R1_W12[1]", "by": f"W0^{m}"})
+        Nm = divmod(Nm, G["W0"] ** m)[0]
+    kept.append("N:R1_W12[1]")
+    steps.append({"op": "keep", "eqs": kept})
+    steps.append({"op": "open", "scope": "the ideal of these 5 equations in Q[W2, W0, omF, omG] with W0 invertible: "
+                  "unit ideal modulo 32003 (Singular std, generator side, 2 s); without the norm N:R1_W12[1] it is "
+                  "zero-dimensional of degree 172 modulo 32003 (W0-eliminant factors 1+3+4+20+27+117); exact std "
+                  "over Q timed out (150 s). X75 closed this case modulo 65521 and 65519 only."})
+    print("  W0!=0 reduced:", [(n, len(E.eqs.get(n, ctx.constant(0)))) for n in kept], "norm", len(Nm),
+          Nm.degrees(), flush=True)
     return steps
 
 

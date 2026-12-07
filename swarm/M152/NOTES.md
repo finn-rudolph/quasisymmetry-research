@@ -1,4 +1,4 @@
-STATUS 03:45 | now: curve pilot alt2, branch W0!=0 (exact closing); W0=0 branch closed and checked | since last: lemma.md, FORMAT.md, check.py, controls.py, static pilot PASS + controls OK | next: W0!=0 closing (modular lift / cluster), D-regular pilot, coverage table
+STATUS 04:03 | now: final controls run; result.md and coverage table | since last: W0!=0 reduced to 5 explicit eqs (checked, open over Q); static certs M146 6.4 + M148 Prop. 3 (6) PASS; D-regular pilot a5f03b8f first step PASS (congruence chart); controls OK | next: result.md, coverage table, cubic of X75 in canonical chart if time
 
 # M152 notes
 
@@ -19,6 +19,17 @@ Start 02:50, limit 06:50. Files: `lemma.md` (the lemma), `FORMAT.md` (format), `
   - W0 = 0: closed by 2 stored-multiplier combinations, 3 resultants, 1 gcd (constant): certificate 10 KB; PASS.
   - W0 != 0: unit ideal mod 32003 (1 s); exact std over Q timed out (360 s); exact lift of the W0=0 subset
     gave 3.4 MB cofactors (too big; replaced by the resultant route).
+- W0 != 0 (04:00): dl eliminated exactly in the certificate (R1_W12[-1] = (12/5) W0^2 dl^2 - C; `reduce` steps,
+  the dl-odd parts of R0_Xi[3], R0_Xi[4], R5_H22[0] are multiples of the reduced R1_W12[0]; R1_W12[1] -> its norm):
+  5 equations in W2, W0, omF, omG remain (checker prints their sha256). Unit ideal mod 32003 (2 s); without the
+  norm 0-dimensional of degree 172 mod 32003; exact std over Q > 150 s. OPEN. Certificate 464 KB.
+- Static: cert/static_M146_6.4_scaling.json (type (iii) first constraints), cert/static_M148_prop3_side{1,2}_w{1,2,3}.json
+  (M148 C1-C3: L0 = cof0 Lam, pivot rho, normalize a = 1, next form of R1 cof0 - R0 cof1 = unit * Theta). PASS.
+- D-regular (clause R), cert/dreg_a5f03b8f_first.json: congruence chart in canonical coordinates, free symbols
+  c_j, d_j, a_j, T = t, inverse symbols ci0, di0, residuals multiplied by c^al d^be t^g; lowest coefficients:
+  Da -> dX = h - X^2, c d t Dv -> X75's first display dS = (4-o)X^2 - 3XS + 5h - f - 2ghX (exact match). PASS.
+  The cubic (X75's second display) is not found: the lowest coefficients of R1, R2, De are all multiples of the
+  same L; the next coefficient of 33 c0 R1' - 37 R2' and of 16 De' + Dv' contain dY, d^2Y, dl and the l's.
 ## Dead ends
 - Exact `std`/`lift` over Q on the full W0 != 0 system: > 6 min (coefficient growth), cofactors MB-size.
 - Resultant chain dl -> omG -> W0 for W0 != 0: degree 24 in each variable after the dl step; the omG step did not

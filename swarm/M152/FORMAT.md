@@ -25,9 +25,12 @@ certificate `INCOMPLETE` (also a failure).
 
 ## Charts
 
-- `kind: "static"` (clause S). `substitution`: each chart coordinate as a polynomial in the ring (e.g. $u=(s+m)/2$);
-  `inverse_pairs` for the Laurent variables ($t\cdot t_i=1$). A residual with `weights` is replaced by its weighted
-  leading form, which the checker computes and whose weight it compares with `top_weight`.
+- `kind: "static"` (clause S). `substitution`: each chart coordinate as a polynomial in the ring (e.g. $u=(s+m)/2$),
+  in order; an entry may use canonical names, evaluated at the substitution made so far (M148 Prop. 3:
+  $\eta=\rho-A$ after $t,\dots,v$); `inverse_pairs` for the Laurent variables ($t\cdot t_i=1$). A residual is an
+  expression in canonical names and ring polynomials (e.g. $R_1\,\mathrm{cof}_0-R_0\,\mathrm{cof}_1$); with `weights`
+  it is replaced by its weighted leading form, which the checker computes and whose weight it compares with
+  `top_weight`.
 - `kind: "laurent"` (clauses E, C). `uniformizer` $p$; `series`: the unknown series (valuation, list of coefficient
   polynomials; the tail beyond the list is unknown, so the series has finite precision); `D_uniformizer`: $D(p)$;
   `define`: the chart, as an ordered list of assignments in the language below (this is the substitution from the
@@ -62,7 +65,8 @@ Each step is marked by its type; the counts go into the checker's summary line (
 | `resultant`, `gcd` | deterministic recomputation (flint), marked in the count | recomputation |
 | `unit` | $\sum_i a_i g_i=1$ with stored cofactors $a_i$ (inline or in a cofactor file) over equations and hypothesis generators; closes the branch | identity with stored cofactors |
 | `identity` | the same with a stored target instead of 1 (a static conclusion such as M148's $-8m^5t^3cd(c+d)$) | identity with stored cofactors |
-| `open` | marks a branch that is not closed (the certificate is then INCOMPLETE) | — |
+| `keep` | keeps only the listed equations (dropping equations is always sound) | — |
+| `open` | marks a branch that is not closed (the certificate is then INCOMPLETE); the checker prints each remaining equation's size, variables and the sha256 of its printed form, so the open problem is pinned down; `scope` is the generator's note | — |
 
 A branch ends with `unit`, `identity`, `open` or `split`. A certificate PASSes when every branch is closed.
 
@@ -77,5 +81,8 @@ A branch ends with `unit`, `identity`, `open` or `split`. A certificate PASSes w
 ## Negative controls
 
 `python check.py --mutate-row NAME:TERM CERT.json` adds a monomial to one canonical polynomial in memory; a correct
-certificate must then FAIL. `controls.py` runs the controls of all certificates (a perturbed row, a perturbed
-cofactor, a perturbed stored leading form).
+certificate must then FAIL. `controls.py CERT.json ... NAME:TERM ... [--incomplete=CERT.json]` runs, per certificate:
+as it is (PASS, or INCOMPLETE if so declared), one perturbed row (the i-th NAME:TERM; must FAIL), and one perturbed
+certificate per kind of stored datum (first `expect` value, `lincomb` multiplier, `reduce` remainder, inline cofactor,
+each $+1$; must FAIL). The row term should have the row's (R2) weight, else a weighted-homogeneity check catches it
+trivially. Transcript: `controls.txt`.
