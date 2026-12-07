@@ -41,10 +41,6 @@ absorb the old candidates 3-5:
 
 - X89-a. **N = 0 as a readable text:** three lemmas plus a certificate table; try to shrink the two universal
   symbolic steps (face polynomials at q, four-jet ranks at the branch points). Opus, small. [`swarm/X89/REVIEW.md`]
-- M154-a. **(D) ACCEPTED:** trace M144 REVIEW verdict 5 node by node, so that (T) => (D) becomes ACCEPTED; about 1-2 h
-  of reading. [`swarm/M154/REVIEW.md`, Important] The user said start (7 Dec 11:00); NOT started: already done by
-  M147 REVIEW verdict 8, which ACCEPTED "(T) at h_F = 0 => (D)" as an implication (by hand), upgrading M144 verdict 5.
-  M154's referee missed it. Asked the user whether to drop it or run a short independent check.
 - M148-a. **Dominance proof for the graph:** a short development lane that turns M148's main line (Props. 1-4,
   Lemmas 5-6, Prop. 6) into the project's dominance proof with certificate files; optionally exclude the three a = 0
   types with the field and (K3) alone (the lane's "parabola bundle" lead, §9). [`swarm/M148/REVIEW.md`]
