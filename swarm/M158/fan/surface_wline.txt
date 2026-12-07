@@ -1,0 +1,20 @@
+-- z == 0: solved linearly for ['L1', 'L2']; 2 faces left, unknowns ['L0']
+   elimination ideal: 1 generator(s) of X-degree [3]; 4 X-coefficients
+== z == 0: faces 2; survives only on a constants locus of dimension 11 (in the 14 constants b, profiles; std: y2*b-1,108*lFG^2*lGG^2+216*omF*lGG^3-108*lFF*lGG^3+54*lGG^3*mFFF-162*lFG*lGG^2*mFFG+60*omG^2*lGG*mFGG-18*omG*lFG*lGG*mFGG+189*lFG^2*lGG*mFGG+18*omF*lGG^2*mFGG-27*lFF*lGG^2*mFGG+27*omG*lGG*mFFG*mFGG-54*omG*lFG*mFGG^2-60*omG^2*lFG*mGGG-36*omG*lFG^2*mGGG-81*lFG^3*mGGG-108*omF*omG*lGG*mGGG+54*omG*lFF*lG)  [0.2 s]
+   elimination ideal in (profiles, b, X, w): 2*omG^4*X^3+6*omF*omG^3*X^2+3*omG^2*lGG*X^3+6*omF^2*omG^2*X-16*omG^3*X^2+3*omG^2*lFG*X^2+6*omF*omG*lGG*X^2+3*lGG^2*X^3-omG*mGGG*X^3+2*omF^3*omG-32*omF*omG^2*X+6*omF*omG*lFG*X+3*omF^2*lGG*X-16*omG*lGG*X^2+9*lFG*lGG*X^2-3*omG*mFGG*X^2-16*omF^2*omG+3*omF^2*lFG+46*omG^2*X-14*omG*lFG*X+6*lFG^2*X-18*omF*lGG*X+3*lFF*lGG*X-3*omG*mFFG*X+42*omF*omG+2*omG*lFF-18*omF*lFG+3*lFF*lFG-omG*mFFF+36*lGG*X-24*omG+36*
+-- w < 0: solved linearly for ['L1', 'L2']; 2 faces left, unknowns ['L0']
+   elimination ideal: 1 generator(s) of X-degree [3]; 4 X-coefficients
+== w < 0: faces 2; survives only on a constants locus of dimension 11 (in the 14 constants b, profiles; std: y2*b-1,108*lFG^2*lGG^2+216*omF*lGG^3-108*lFF*lGG^3+54*lGG^3*mFFF-162*lFG*lGG^2*mFFG+60*omG^2*lGG*mFGG-18*omG*lFG*lGG*mFGG+189*lFG^2*lGG*mFGG+18*omF*lGG^2*mFGG-27*lFF*lGG^2*mFGG+27*omG*lGG*mFFG*mFGG-54*omG*lFG*mFGG^2-60*omG^2*lFG*mGGG-36*omG*lFG^2*mGGG-81*lFG^3*mGGG-108*omF*omG*lGG*mGGG+54*omG*lFF*lG)  [0.2 s]
+   elimination ideal in (profiles, b, X, w): 2*omG^4*X^3+6*omF*omG^3*X^2+3*omG^2*lGG*X^3+6*omF^2*omG^2*X-16*omG^3*X^2+3*omG^2*lFG*X^2+6*omF*omG*lGG*X^2+3*lGG^2*X^3-omG*mGGG*X^3+2*omF^3*omG-32*omF*omG^2*X+6*omF*omG*lFG*X+3*omF^2*lGG*X-16*omG*lGG*X^2+9*lFG*lGG*X^2-3*omG*mFGG*X^2-16*omF^2*omG+3*omF^2*lFG+46*omG^2*X-14*omG*lFG*X+6*lFG^2*X-18*omF*lGG*X+3*lFF*lGG*X-3*omG*mFFG*X+42*omF*omG+2*omG*lFF-18*omF*lFG+3*lFF*lFG-omG*mFFF+36*lGG*X-24*omG+36*
+-- w = 0: solved linearly for ['L1', 'S2', 'L2']; 1 faces left, unknowns ['A', 'L0']
+== w = 0: faces 1; survives at the face level (elimination ideal 0)  [0.1 s]
+   elimination ideal in (profiles, b, X, w): 0
+-- 0 < w < 1: solved linearly for ['L1', 'S2', 'L2']; 1 faces left, unknowns ['L0']
+== 0 < w < 1: faces 1; survives at the face level (elimination ideal 0)  [0.0 s]
+   elimination ideal in (profiles, b, X, w): 0
+-- w = 1: (for A off the zeros of ['-(2*A - 1)*(2*A + 1)/2', '-A**4*(2*A - 1)*(2*A + 1)*(3*A**2 - 1)/2']: an exclusion below would hold only there)
+-- w = 1: solved linearly for ['S2', 'L1', 'S3']; 1 faces left, unknowns ['A', 'L0', 'S1']
+== w = 1: faces 1; survives at the face level (elimination ideal 0)  [0.0 s]
+   elimination ideal in (profiles, b, X, w): 0
+-- 1 < w < 2: solved linearly for ['S2', 'S1', 'L1', 'S3']; 0 faces left, unknowns []
+== 1 < w < 2: every face determines a free jet: survives at the face level (finite algebra cannot exclude)

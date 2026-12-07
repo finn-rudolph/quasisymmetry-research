@@ -1,0 +1,18 @@
+raw C3     : offset 0
+raw L4_W11 : offset 0
+raw L4_H03 : offset -3
+raw L4_H12 : offset -1
+raw L4_H21 : offset 1
+raw L4_H30 : offset 3
+raw L5_W12 : offset -1
+raw L5_W21 : offset 1
+raw L5_H04 : offset -4
+raw L5_H13 : offset -2
+raw L5_H22 : offset 0
+raw L5_H31 : offset 2
+raw L5_H40 : offset 4
+polarized W30: engine 2 (offsets removed) 211 nonzero groups, engine 1 211: equal True
+polarized W31: engine 2 (offsets removed) 198 nonzero groups, engine 1 198: equal True
+polarized H30: engine 2 (offsets removed) 133 nonzero groups, engine 1 133: equal True
+polarized H40: engine 2 (offsets removed) 376 nonzero groups, engine 1 376: equal True
+POLARIZED ROWS AGREE

@@ -1,0 +1,2 @@
+groups built 0.5 s
+unit-ideal exclusions re-decided by sympy: 93 agree, 0 disagree, 0 timeouts [0 s]

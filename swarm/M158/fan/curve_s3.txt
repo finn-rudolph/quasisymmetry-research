@@ -2,13 +2,14 @@ groups built 0.3 s
 
 ######## stage 1: rows ['S', 'C3', 'L4_W11']
   plane xz0: 33 cells (0.2 s)
-  plane xzAB: 20 cells (0.0 s)
+  plane xzAB: 20 cells (0.1 s)
   plane xzAC: 18 cells (0.1 s)
   plane xzAE: 8 cells (0.0 s)
   plane xzBE: 8 cells (0.0 s)
   plane xzCE: 2 cells (0.0 s)
   plane x: 39 cells (0.1 s)
   plane z: 37 cells (0.2 s)
+  tiling check (exact): 8 planes, 216 pieces, 317 overlapping-box pairs disjoint, areas add up, one top per row on every piece
   coverage self-check: 1387 random points, 0 with a signature not enumerated
   [x/x] dim 0 free [] pt ['-1', '1', '0']: survives
       E1: X-2*L,L^2+1
@@ -241,17 +242,18 @@ groups built 0.3 s
   [z/z] dim 1 free ['d'] pt ['0', '1/2', '-1/2']: excluded: unit ideal
   [z/z] dim 2 free ['w', 'd'] pt ['0', '5/9', '-7/9']: excluded: unit ideal
   [z/z] dim 2 free ['w', 'd'] pt ['0', '1/2', '1/4']: excluded: unit ideal
-  stage 1: examined 157, excluded 120, surviving 37, skipped (parent excluded) 0  [13 s]
+  stage 1: examined 157, excluded 120, surviving 37, skipped (parent excluded) 0  [11 s]
 
 ######## stage 2: rows ['S', 'C3', 'L4_W11', 'W30', 'W31']
-  plane xz0: 35 cells (0.8 s)
-  plane xzAB: 20 cells (0.2 s)
-  plane xzAC: 22 cells (0.5 s)
-  plane xzAE: 8 cells (0.1 s)
+  plane xz0: 35 cells (1.0 s)
+  plane xzAB: 20 cells (0.3 s)
+  plane xzAC: 22 cells (0.6 s)
+  plane xzAE: 8 cells (0.2 s)
   plane xzBE: 14 cells (0.2 s)
   plane xzCE: 2 cells (0.1 s)
-  plane x: 53 cells (0.4 s)
-  plane z: 51 cells (0.6 s)
+  plane x: 53 cells (0.5 s)
+  plane z: 51 cells (0.8 s)
+  tiling check (exact): 8 planes, 241 pieces, 373 overlapping-box pairs disjoint, areas add up, one top per row on every piece
   coverage self-check: 1383 random points, 0 with a signature not enumerated
   [x/x] dim 0 free [] pt ['-1', '1', '0']: survives
       E1: X-2*L,L^2+1
@@ -336,17 +338,18 @@ groups built 0.3 s
   [z/z] dim 0 free [] pt ['0', '2', '2']: survives
       E1: Z*b+1,L^2-Z^2
       E2: 0
-  stage 2: examined 41, excluded 20, surviving 21, skipped (parent excluded) 156  [23 s]
+  stage 2: examined 41, excluded 20, surviving 21, skipped (parent excluded) 156  [20 s]
 
 ######## stage 3: rows ['S', 'C3', 'L4_W11', 'W30', 'W31', 'H30', 'H40']
-  plane xz0: 35 cells (1.5 s)
-  plane xzAB: 20 cells (0.5 s)
-  plane xzAC: 50 cells (1.6 s)
-  plane xzAE: 8 cells (0.3 s)
-  plane xzBE: 14 cells (0.4 s)
+  plane xz0: 35 cells (1.9 s)
+  plane xzAB: 20 cells (0.6 s)
+  plane xzAC: 50 cells (2.0 s)
+  plane xzAE: 8 cells (0.4 s)
+  plane xzBE: 14 cells (0.5 s)
   plane xzCE: 2 cells (0.3 s)
-  plane x: 77 cells (1.1 s)
-  plane z: 51 cells (1.0 s)
+  plane x: 77 cells (1.6 s)
+  plane z: 51 cells (1.5 s)
+  tiling check (exact): 8 planes, 302 pieces, 557 overlapping-box pairs disjoint, areas add up, one top per row on every piece
   coverage self-check: 1410 random points, 0 with a signature not enumerated
   [x/x] dim 0 free [] pt ['-1', '1', '0']: survives
       E1: X-2*L,L^2+1
@@ -423,5 +426,5 @@ groups built 0.3 s
   [z/z] dim 0 free [] pt ['0', '2', '2']: survives
       E1: Z*b+1,L^2-Z^2
       E2: 0
-  stage 3: examined 25, excluded 0, surviving 25, skipped (parent excluded) 224  [37 s]
-total 37.1 s
+  stage 3: examined 25, excluded 0, surviving 25, skipped (parent excluded) 224  [35 s]
+total 35.3 s

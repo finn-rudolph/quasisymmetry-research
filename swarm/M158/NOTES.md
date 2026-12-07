@@ -1,4 +1,4 @@
-STATUS 17:15 | now: writing result.md and the table | since last: cancellation cells closed by quadrupole charts (cross_check PASS), coverage self-checks 0 misses, 13 raw rows agree in two engines, 13 certificates PASS | next: result.md, surfaces section, sync
+STATUS 17:36 | now: second decision route (sympy) for the 93 unit-ideal exclusions | since last: exact tiling check in curve_fan.py (both runs pass, same cells), box bound fixed for rational planes, polar_check (polarized rows from engine 2 = engine 1), surface w-line by finite algebra, result.md nearly final | next: decide2 result into result.md, final sync, handback
 
 # M158 notes
 
@@ -51,3 +51,12 @@ STATUS 17:15 | now: writing result.md and the table | since last: cancellation c
 - `fan/check_certs.txt`: the 12 M155 certificates and M152 curve_ii_full PASS with the current check.py.
 - weights.py: dilation weights (h weight 2), so h = 1 is a valid normalization.
 - wline_four.txt: the brief's fan_rows.py with C3, W11, W30, W31 only: breakpoints {0,1,2}, same results.
+
+## Done (17:36)
+- curve_fan.py: exact tiling check per plane and stage (positive areas, disjoint interiors of bbox-overlapping
+  pairs, areas add up, one top per row on every closed piece); bound_box with a common denominator (rational planes
+  of the quadrupole charts). Reruns: curve_s3.txt and refined.txt pass, same cell counts; cross_check PASS.
+- polar_check.py: W30, W31, H30, H40 rebuilt from engine 2's raw groups (offsets removed) = engine 1's, exactly.
+- surface_wline.py: tangent prime, D-regular w-line: z==0 and w<0 excluded off a codim-3 constants locus (cubic in X);
+  w=0, 0<w<1, w=1 (generic A), 1<w<2 survive at the face level.
+- table.py rerun; curve_cells.json, refined_cells.json regenerated.

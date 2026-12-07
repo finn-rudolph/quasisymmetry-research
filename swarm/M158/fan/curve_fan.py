@@ -90,8 +90,57 @@ def bound_box(rows, chart, mp):
             for g in fs:
                 amax = max(amax, abs(f[1] - g[1]), abs(f[2] - g[2]))
                 cmax = max(cmax, abs(f[0] - g[0]))
-    Bx = 4 * amax * cmax + 10
+    # with rational data (planes of the quadrupole charts), scale to integers: a common denominator D of all the
+    # coefficients; a vertex then has |coordinate| <= 2 (D amax)(D cmax), a line without vertices passes within
+    # D cmax of the origin
+    from math import lcm
+    D = 1
+    for r in rows:
+        for k in G3[chart][r]:
+            for c in restrict(k, mp):
+                D = lcm(D, Fr(c).denominator)
+    Bx = 4 * (D * amax) * (D * cmax) + 10
     return [(-Bx, -Bx), (Bx, -Bx), (Bx, Bx), (-Bx, Bx)]
+
+
+TILING = {"planes": 0, "pieces": 0, "pairs": 0}
+
+
+def check_tiling(rowfuncs, dom, polys):
+    """exact: the pieces have positive area, pairwise disjoint interiors, total area = area(dom) (so their closures
+    cover dom), and on each piece every row has one function that is >= every other at all vertices (so one top
+    group per row on the whole closed piece, by convexity)"""
+    tot = Fr(0)
+    for P in polys:
+        a = FL.area(P)
+        assert a > 0, "piece with nonpositive area"
+        tot += a
+        c = FL.centroid(P)
+        for fs in rowfuncs:
+            vals = [FL.lin(f, c) for f in fs]
+            mx = max(vals)
+            cands = [g for g, v in zip(fs, vals) if v == mx]     # the top on the piece must be top at its centroid
+            assert any(all(FL.lin(g, v) >= FL.lin(f, v) for f in fs for v in P) for g in cands), \
+                "piece without a single top"
+    assert tot == FL.area(dom), "areas do not add up"
+    bb = [(min(v[0] for v in P), max(v[0] for v in P), min(v[1] for v in P), max(v[1] for v in P)) for P in polys]
+    for i in range(len(polys)):
+        for j in range(i + 1, len(polys)):
+            if bb[i][1] <= bb[j][0] or bb[j][1] <= bb[i][0] or bb[i][3] <= bb[j][2] or bb[j][3] <= bb[i][2]:
+                continue
+            Q = polys[i]
+            P = polys[j]
+            n = len(P)
+            for k in range(n):        # clip Q by the inner half-planes of P's edges (P is ccw)
+                a_, b_ = P[k], P[(k + 1) % n]
+                hf = (a_[0] * b_[1] - a_[1] * b_[0], a_[1] - b_[1], b_[0] - a_[0])
+                Q = FL.clip(Q, hf)
+                if len(Q) < 3:
+                    break
+            assert len(Q) < 3 or FL.area(Q) == 0, "overlapping pieces"
+            TILING["pairs"] += 1
+    TILING["planes"] += 1
+    TILING["pieces"] += len(polys)
 
 
 def enumerate_plane(plane, rows):
@@ -111,6 +160,7 @@ def enumerate_plane(plane, rows):
     if len(dom) < 3 or FL.area(dom) == 0:
         return {}
     polys = FL.refine(rowfuncs, dom)
+    check_tiling(rowfuncs, dom, polys)
     pts = FL.sample_points(polys)
     cells = {}
     allrows = rows + (["sgn_m"] if drop_m0 else [])
@@ -472,6 +522,10 @@ def main(STAGES, OUT, planes=None):
                 tested += 1
                 if key not in allcells:
                     miss += 1
+        print(f"  tiling check (exact): {TILING['planes']} planes, {TILING['pieces']} pieces, {TILING['pairs']} "
+              f"overlapping-box pairs disjoint, areas add up, one top per row on every piece", flush=True)
+        for k_ in TILING:
+            TILING[k_] = 0
         print(f"  coverage self-check: {tested} random points, {miss} with a signature not enumerated", flush=True)
         if miss:
             print("  COVERAGE FAILURE", flush=True)
