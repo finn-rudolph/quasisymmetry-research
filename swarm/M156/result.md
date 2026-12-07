@@ -18,7 +18,7 @@ Text: `swarm/M156/composition.tex` (10 pages). `composition.pdf` is a build prod
 
 | # | Result | Evidence | File |
 |---|---|---|---|
-| 1 | Theorem 1 (k = 6): a C^6 pair along a closed curve with W(p) != 0 at one point has W = w_0 != 0 on Gamma. If h_F != 0, the frame quotient (t, a, c) is constant on all of Gamma, Gamma is a circle, and h_F > 0. Corollary 2: (N) for C^6 pairs, elliptic at one point. Corollary 3: (N) for C^2 (indeed C^1) pairs via Weyl's lemma. | proof, internally checked (one critical read by a sub-agent); an implication from (C1)-(C6) in their C^6 form | `composition.tex` |
+| 1 | Theorem 1 (k = 6): a C^6 pair along a closed curve with W(p) != 0 at one point has W = w_0 != 0 on Gamma. If h_F != 0, the frame quotient (t, a, c) is constant on all of Gamma, Gamma is a circle, and h_F > 0. Corollary 2: (N) for C^6 pairs, elliptic at one point. Corollary 3: (N) for C^2 (indeed C^1) pairs via Weyl's lemma. | proof, internally checked. A critical read by a sub-agent re-derived every step by hand and found no substantive error; its 7 small gaps are fixed in the text. An implication from (C1)-(C6) in their C^6 form | `composition.tex` |
 | 2 | k = 6: the raw identities of levels <= 3, 4, 5 are classical exactly from k = 4, 5, 6. The binding entries are q_4 with three s-derivatives and q_5 with one in H_4, and the floor m + 2 from H, h in C^(k-2). | exact symbolic count (copy of M145's engine), internally checked | `count/jet_count.py`, `count/jet_count.txt` (53 s) |
 | 3 | The bootstrap (Lemma 10): on an arc with Q != 0, (L2), C3 and W_11 give P in C^1 with P' = D(P). So P, K, g and Q are C^infinity, and all 13 rows are classical. At Q = 0 on an arc, (L2) is linear. | proof (a few lines), internally checked | `composition.tex` §4 |
 | 4 | psi-free ellipticity. beta_p(v, w) = <D_v(B x u)(p), w> is symmetric because alpha = (B x u).dx is closed. G = alpha(Z) gives W(p) = -beta_p(Z_p, Z_p). In the flow box, symmetry gives h_G(1, 0) = 0, and beta_p = (h_F dF^2 - dG^2)/w_0. | proof, internally checked | `composition.tex` Props. 6, 8 |
@@ -69,6 +69,8 @@ checked by this lane.
     are at a place of the complex curve.
   - The constant-curvature theorem [90f798f4] argues in C(S): "x moves" means x not in C, and "a subarc where u != 0"
     means u != 0 in C(S).
+  - The helical branch (X73's u = c - d = 0 in C(S)) uses M132's helical mixed-cubic identity. It is polynomial in x
+    (the critical reader found its x^7 coefficient 5760 in M132 REVIEW's addendum), hence algebraic too.
   - Reality enters only as K Kb not identically 0, which is automatic on M.
   - **No use of analyticity of the real data was found.**
 - **(C6) [8af2d63b].** The source's statement, read for C^infinity data, with the conclusion on the whole arc.
@@ -156,6 +158,9 @@ form.
   - X73 `constant_curvature.md` and `zero_quadrupole.md`.
   The pole exclusions (X75 `alt1*.md`, `alt2.md`, `alt3.md`) were not read line by line. They are place computations
   in C(S), by their own description.
+- "(T) at h_F = 0 implies (D)" for C^6 pairs also needs the h_F = 0 part of [c398917b] read for C^infinity data.
+  This lane checked only the h_F != 0 reading.
+- The bootstrap alone needs only k = 4 (C3 and W_11); (C6) needs k = 5 (levels <= 4); the field step needs k = 3.
 - Theorem 1(iii) (Killing) is not available for C^k pairs. That is expected: it determines chi from all of its jets.
 
 ## Unfinished runs, pending requests

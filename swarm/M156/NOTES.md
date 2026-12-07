@@ -1,4 +1,4 @@
-STATUS 09:27 | now: waiting for the critical read of composition.tex (sub-agent) | since last: text fixes (div(Wu), (C5) uniformizer name, (C4) unverified sentence removed), rebuilt | next: apply findings, final sync
+STATUS 09:36 | now: wrapping up | since last: critical read (sub-agent) found no substantive error, 7 small gaps; all fixed in composition.tex, rebuilt (10 pp, no warnings); result.md updated | next: handback
 
 # M156 notes
 
@@ -25,3 +25,10 @@ Start 2026-12-07 08:48, limit 10:48.
   without the bootstrap k would be 8. Matches brief/jet_orders.txt after cancellation.
 - `result.md` drafted.
 - Dead ends: none. Not read line by line: X75's pole exclusions (alt*.md) -- place computations by description.
+
+## Critical read (09:35, sub-agent, internally checked)
+No substantive error. Fixed: Laplace typo (k >= 4); closedness of alpha is used only for symmetry of beta_p
+(= Hess psi), not in G = alpha(Z); (C5)'s helical branch (M132 identity, algebraic) added; dim = trdeg and
+Nullstellensatz, C^1 flow dependence, Poincare lemma added to the tools list; h_F = 0 implication now also needs the
+h_F = 0 part of [c398917b] read for C^infinity data (not checked here); open subarcs in Step 1; bookkeeping bounds
+phrased as bookkeeping; bootstrap needs k = 4 only; (C3)(ii) needs Q in C^6 for R_j(P) = 0; more rows hold on A_0.

@@ -124,7 +124,7 @@ component. (N) does not use this remark.
 \textbf{Axis data.} Let $A_0$ be a compact arc of a field line with $|\mathbf B|=1$ on $A_0$. Take arclength $s$, a positively
 oriented parallel (Bishop) frame $(T,e_1,e_2)$, $\zeta=y_1+iy_2$ for $x=\gamma(s)+y_1e_1+y_2e_2$, and
 $K=\kappa_1+i\kappa_2=\kappa e^{i\Theta}$ with $T'=\kappa_1e_1+\kappa_2e_2$ and $\Theta'=\tau$ (the Frenet torsion, where
-$\kappa>0$). The frame is unique up to a constant rotation. Near $A_0$, $\mathbf B=\nabla\chi$ with $\chi=s+\sum_{n\ge2}q_n$,
+$\kappa>0$). The frame is unique up to a constant rotation. Near $A_0$, $\mathbf B=\nabla\chi$ with $\chi=s+\sum_{2\le n\le k+1}q_n+o(|y|^{k+1})$,
 $q_n$ the part of $\chi(\gamma(s)+y)$ homogeneous of degree $n$ in $\zeta,\bar\zeta$, and
 $q_n=P_n+\frac12(c_n\bar\zeta^n+\bar c_n\zeta^n)$ with $P_n$ divisible by $\zeta\bar\zeta$; $Q:=c_2$, $g:=K'+2\Kb Q$. For a
 real field $\Kb,\Qb,\gb$ are the complex conjugates of $K,Q,g$. In (C3)--(C6) the barred symbols are independent, and
@@ -139,7 +139,7 @@ so levels $\le5$ hold; Lemma~\ref{lem:reg} shows that these fibre parts exist. T
 thirteen constants are $h_F,h_{FF},h_{FFF},h_{FFFF}$ ($\partial_F^jh(1,0)$), $\omega_F,\omega_G$, $\ell_{FF},\ell_{FG},\ell_{GG}$,
 $m_{FFF},m_{FFG},m_{FGG},m_{GGG}$ (the derivatives of orders $1,2,3$ of $L=\log(w/w_0)$); the lower seven are
 $h_F,h_{FF},\omega_F,\omega_G,\ell_{FF},\ell_{FG},\ell_{GG}$. The other derivatives of $h$ to order $4$ are fixed by the
-profile relation (D) of M145 \S1, $h_G=GL_F+hL_G$, which is $\operatorname{div}\mathbf B=0$ in the box and holds for $C^1$
+profile relation of M145 \S1, (2): $h_G=GL_F+hL_G$, which is $\operatorname{div}\mathbf B=0$ in the box and holds for $C^1$
 functions $h,w$.
 
 \begin{lemma}[regularity]\label{lem:reg}
@@ -152,7 +152,7 @@ $(\chi,F,G)\in C^{k-1}$ and $h,w\in C^{k-2}$.
 \item[(d)] For $k=6$, every fibre-part identity that levels $\le5$ use is an identity of continuous functions of $s$ in
 which every derivative that occurs exists. These identities are M145's tube formulas (7), (9), Laplace (8) at degrees
 $\le3$, and the parts $R_m$ ($m\le4$) and $S_m$ ($m\le3$). For $k=5$ the same holds for levels $\le4$. Both bounds are
-attained.
+sharp for this bookkeeping: some coefficient needs exactly that $k$.
 \end{itemize}
 \end{lemma}
 
@@ -168,7 +168,7 @@ $\partial_s$ for $C^{m+1}$ functions (Schwarz). $H=\mathbf B\cdot\nabla G$ with 
 $m\le k-2$, and so on down to $F$. The derivative count is \texttt{count/jet\_count.py}. With the $q_j$ as free functions
 (the classical form), the highest $s$-derivatives in $R_4$ are $3,3,3,1$ for $q_2,q_3,q_4,q_5$. These need
 $k\ge4,5,6,5$, since $q_j\in C^{k+1-j}$. In $S_3$ they are $3,2,2,0$. The levels $\le3,4,5$ need $k=4,5,6$, which equals
-the floor $m+2$ set by $H,h\in C^{k-2}$ at fibre degree $m=2,3,4$. Laplace at degrees $\le3$ needs $k\le4$.
+the floor $m+2$ set by $H,h\in C^{k-2}$ at fibre degree $m=2,3,4$. Laplace at degrees $\le3$ needs only $k\ge4$.
 \end{proof}
 
 \begin{itemize}
@@ -200,7 +200,7 @@ $A_0$. On every subarc $J\subset A_0$ on which $K$ and $Q$ are $C^\infty$, all t
 M145's normalization (13). \emph{Why:} Lemma~\ref{lem:reg}(d) makes the raw identities $R_m=0$, $S_m=0$ classical. A
 row is obtained from them by $c_j\mapsto c_j^*$ and $c_j^{(i)}\mapsto D^ic_j^*$. Counted before cancellation, this
 substitution needs $Q$-derivatives of order $2$ for C3 and $3$ for $W_{11}$, both available ($Q\in C^5$). For
-$H_{03},H_{30},W_{12},W_{21},H_{22}$ it needs order $5$, for $H_{13},H_{31}$ order $6$, and for $H_{04},H_{40}$ order $7$
+$H_{12},H_{21}$ it needs order $4$, for $H_{03},H_{30},W_{12},W_{21},H_{22}$ order $5$ (so these too hold on all of $A_0$), for $H_{13},H_{31}$ order $6$, and for $H_{04},H_{40}$ order $7$
 (\texttt{count/jet\_count.txt}, item~4). On $J$ every $c_j=c_j^*$ and every $P_j$ is $C^\infty$, by (C1) and induction on
 $j$. Then all of M145 \S2--4 consists of identities of smooth functions, (L2) makes evaluation a differential
 homomorphism, and M145's induction (its ``only if'' direction) applies verbatim. Only finitely many jets of the axis
@@ -224,7 +224,7 @@ Dt=t\big(2(c+d-a)-\delta t\big),\quad Da=h_F-a^2-2\delta tc,\quad Dc=c(u+\sigma)
 with $\sigma=\delta t+2(c-d)$; $Du,Dv$ come from C3 (pivot $16cd/t$) and $D\eta$ from $W_{11}$ (pivot $32cd$). \emph{$C^k$
 statement:} let $K,\Kb,g,\gb\in C^1$ and $Q,\Qb\in C^3$ on an interval satisfy (L2) and its barred form,
 $\delta:=K\gb-\Kb g\neq0$ constant, C3 $=W_{11}=0$, and $K\Kb Q\Qb\neq0$. Then $P=(t,c,d,a,u,v,\eta)$ is $C^1$ and $P'=D(P)$.
-If moreover the eight rows hold, then $R_j(P)=0$. \emph{Why:} X88's derivation substitutes jets into
+If moreover $Q\in C^6$ and the eight rows hold, then $R_j(P)=0$. \emph{Why:} X88's derivation substitutes jets into
 polynomials. It solves C3 for $(r_2+s_2)/2$ and $W_{11}$ for $D\eta$, using $r_{j+1}=(D+u)r_j$ with $r_j=Q^{(j)}/Q$, which is
 the chain rule. $D$ and the $R_j$ do not change under constant frame rotations.
 
@@ -232,7 +232,7 @@ the chain rule. $D$ and the $R_j$ do not change under constant frame rotations.
 Algebraic and unchanged: fix all complex profile values (the thirteen constants and $w_0$) with $w_0h_F\neq0$. On $M$
 there is no irreducible $D$-invariant subvariety $S$ of dimension $\ge2$ on which the eight fixed-profile rows hold in
 $\C(S)$ and $D$ is nonzero as a derivation of $\C(S)$. (The dilation to $\delta=1$ happens inside the proofs of (T).)
-\emph{Ideal form} (equivalent, by the Nullstellensatz and $\dim=\trdeg$; not used): no $D$-stable prime
+\emph{Ideal form} (equivalent, by the Nullstellensatz and $\dim=\trdeg$): no $D$-stable prime
 $I\subset\Lam$ that contains $R_1,\dots,R_8$ has $D\neq0$ on $\Frac(\Lam/I)$ and $\trdeg_\C\Frac(\Lam/I)\ge2$. The text keeps the graph's variety form
 and uses the Nullstellensatz once, in Proposition~\ref{prop:const}.
 
@@ -246,8 +246,10 @@ the compact normalization of the orbit closure $S$. A nonconstant $k=K\Kb\in\C(S
 expansions of X75 \texttt{arclength.md} are at a place of the complex curve: complex arclength $d\sigma=dz/v$ for a uniformizer $z$, and a
 meromorphic Bishop lift in $z$. They are not expansions of the real data. So $k\in\C$ in $\C(S)$, that is, $k$
 is constant on $J$. The constant-curvature theorem [90f798f4] (X73 \texttt{constant\_curvature.md}) argues in $\C(S)$
-too. ``$x$ moves'' means $x\notin\C$, ``a subarc where $u\neq0$'' means $u\neq0$ in $\C(S)$, and its algebraicity step is a
-resultant identity in $\C(S)$. Reality enters only through $K\Kb\not\equiv0$, which holds on $M$. No step uses analyticity of
+too. ``$x$ moves'' means $x\notin\C$, ``a subarc where $u\neq0$'' means $u\neq0$ in $\C(S)$ (X73's $u=c-d$, not $Q'/Q$), and its algebraicity step is a
+resultant identity in $\C(S)$. Its other branch, $u=0$ in $\C(S)$ (a helical axis), uses M132's helical mixed-cubic identity
+(M132 REVIEW, addendum): on a helical axis the conditions are polynomials in $x$, with a nonzero top coefficient, so
+$x\notin\C$ is impossible. That is algebraic as well. Reality enters only through $K\Kb\not\equiv0$, which holds on $M$. No step uses analyticity of
 the real data; the data enter only through the rows in $\C(S)$.
 
 \item[\textbf{(C6)}] \textbf{Quadrupole-free axes} [8af2d63b] (exact $|$ ACCEPTED, X73 REVIEW v6). \emph{$C^k$ statement
@@ -353,8 +355,9 @@ $\bar c_n=\overline{c_n}$, the real curvature vector gives $\Kb=\overline K$, he
 has no zero on $\Delta$, so the constants are real.
 \end{proof}
 
-This replaces M147's $\psi$ and $\tilde\psi$. Closedness of $\alpha$ is used twice: in the symmetry of $\beta_p$, which gives
-$h_G(1,0)=0$, and in $G=\alpha(Z)$.
+This replaces M147's $\psi$ and $\tilde\psi$. $G=\alpha(Z)$ and $dG_p=\beta_p(\cdot,Z_p)$ need only $\alpha(p)=0$. Closedness of
+$\alpha$ makes $\beta_p$ symmetric, which identifies it with $\Hess\psi_p$ (the graph's definition) and is one route to
+$h_G(1,0)=0$; the other is M145's profile relation (2) at $(1,0)$.
 
 \section*{4. The chart, the Riccati identity and the orbit}
 
@@ -418,9 +421,9 @@ Cover $\Gamma$ by finitely many compact arcs $A_0$, consecutive ones overlapping
 
 \emph{Case $Q(s_1)\neq0$.} Take an arc $A\ni s_1$ inside some $A_0$ with $Q\neq0$ on $A$; Lemma~\ref{lem:orbit}(a) gives $P$.
 
-\emph{Step 1 (the prime; M153 (a)).} For subarcs $J\subset A$ let $I_J=\{f\in\Lam:f\circ P\equiv0\text{ on }J\}$, with all
+\emph{Step 1 (the prime; M153 (a)).} For nonempty open subarcs $J\subset A$ let $I_J=\{f\in\Lam:f\circ P\equiv0\text{ on }J\}$, with all
 constants at the field's values. $J'\subset J$ implies $I_J\subset I_{J'}$. $\Lam$ is Noetherian, so some $I_J$ is maximal in this
-family. Then $I_{J'}=I_J$ for every subarc $J'\subset J$. Fix such a $J$.
+family. Then $I_{J'}=I_J$ for every open subarc $J'\subset J$. Fix such a $J$.
 \begin{itemize}
 \item $I_J$ is prime. $1\notin I_J$. If $fg\in I_J$ and $f\notin I_J$, then $f\circ P(s_0)\neq0$ for some $s_0\in J$, hence on a
 subarc $J'\ni s_0$, where $g\circ P\equiv0$. So $g\in I_{J'}=I_J$.
@@ -513,16 +516,18 @@ strain). Corollary~\ref{cor:N2} cites Weyl's lemma. Neither is used by Corollary
 
 \textbf{What the top layer uses.} $C^k$ calculus, Taylor's theorem with Peano remainder, the inverse function theorem,
 existence and uniqueness of $C^1$ solutions of ODEs with locally Lipschitz right-hand side (linear ones for the frames),
-the Frenet frame of a closed $C^3$ curve with $\kappa>0$, Noetherianity of $\Lam$, the Nullstellensatz (once, to put
-(C4) and (C5) in their variety form), and B\'ezout for a line or conic, inside (C6). Ellipticity enters twice, in
+$C^1$ dependence of the flow of a $C^1$ field on initial data, the Poincar\'e lemma on balls ($\mathbf B=\nabla\chi$),
+the Frenet frame of a closed $C^3$ curve with $\kappa>0$, Noetherianity of $\Lam$, the Nullstellensatz and
+$\dim S=\trdeg\C(S)$ (once, in Step~2, to pass from the ideal $I_J$ to the variety form of (C4) and (C5)), and B\'ezout
+for a line or conic, inside (C6). Ellipticity enters twice, in
 Corollary~\ref{cor:N}. Reality gives $K\Kb=\kappa^2>0$, $d=\bar c$, and the hypotheses of (C5) and (C6). Closedness is
 used for $\kappa>0$ (Proposition~\ref{prop:field}(c)), for $\Gamma$ connected and compact in Step~3, and for $\tau=0$.
 
 \textbf{The value of $k$.} $k=6$ is set by the level-five rows alone. They contain $h_{FFFF}$ and the fibre-degree-4
 part of $R=H-h(F,G)$. For $\mathbf B\in C^k$, $H$ and $h$ are $C^{k-2}$, and $H_4$ contains $q_4'''$ with $q_4\in C^{k-3}$
-(\texttt{count/jet\_count.txt}). For general $C^5$ fields these level-five data do not exist. Below $k=6$ only elliptic
-regularity, which a harmonic $\mathbf B$ has, would provide them. Levels $\le4$, which the bootstrap and (C6) need, require
-$k=5$. The field step needs $k=3$.
+(\texttt{count/jet\_count.txt}). For $\mathbf B\in C^5$ the classical bookkeeping does not provide these level-five data. They exist anyway, but only by
+elliptic regularity (a curl- and divergence-free field is analytic), which the top layer does not use. The bootstrap needs
+only C3 and $W_{11}$, so $k=4$; levels $\le4$, which (C6) needs, require $k=5$. The field step needs $k=3$.
 
 \textbf{Corrections to M147.}
 (1) (C3)'s grade: the level-4/5 rows [c0286807] are ACCEPTED (exact), through M145's Theorem (H) with two engines. M147
@@ -538,7 +543,8 @@ bootstrap on $\{Q\neq0\}$.
 \textbf{What Theorem~\ref{thm:main} leaves open} for $C^6$ pairs along a closed curve: $W\equiv0$ on $\Gamma$ (equivalently
 $W=0$ at one point), and $W\neq0$ with $h_F=0$, the open fact (D). At $h_F=0$ the proof runs unchanged except at $n\ge2$,
 which is (T) at $h_F=0$ [30ee138c], and at $n=1$, which needs the $h_F=0$ part of [c398917b]. The endgame then gives
-$h_F>0$, a contradiction. So (T) at $h_F=0$ implies (D), for $C^6$ pairs.
+$h_F>0$, a contradiction. So (T) at $h_F=0$, together with the $h_F=0$ part of [c398917b] read for $C^\infty$ data as in (C5) (not checked
+here), implies the open fact (D), for $C^6$ pairs.
 
 \textbf{Where a counterexample to (N) could still live.} If the text is right, only in an error inside (C1)--(C6). That
 means M145's hierarchy and its $C^6$ reading, the rows and the field of (C3), the case tree of (T), [c398917b] at
