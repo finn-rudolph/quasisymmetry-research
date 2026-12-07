@@ -1,0 +1,6 @@
+m = 1  flux check (should be 0 through r^3): 0
+   d|B| at order r^2 = etabar*rp**2*(-2*cos(beta) + cos(beta - 2*chip))
+   equals the level-3 mode -etabar*rp**2*(2*cos(beta) - cos(beta - 2*chip)) : True
+m = 3  flux check (should be 0 through r^3): 0
+   d|B| at order r^2 = -etabar*rp**2*cos(3*beta - 2*chip)
+   equals the level-3 mode -etabar*rp**2*cos(3*beta - 2*chip) : True

@@ -53,3 +53,21 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
   JSL 2020 (arXiv:2003.06388) Sec. 3.3-3.4: explicit 2nd order (eqs 32-35, potential eq 30), 3rd order counted only.
   Also GB Sec IV A: "curvature must never vanish" (first order), "constant torsion and curvature ... straight
   helix ... cannot form a closed curve" (for group 5).
+- 00:05 checks/boozer_gauge.py/.txt (exact, mine): the 4 modes are EXACTLY the change of local flux label
+  psi -> psi + a r^3 cos(chi-beta), a r^3 cos(3chi-3beta) (homogeneous solutions of (d_phi+iota0 d_theta)dpsi=0) with
+  the induced Boozer-angle change (area preservation; phi_B = potential/G0 fixed). Eigenvectors match by hand.
+  => Level 3 <=> "exists a flux label in which |B| is QS through r^2" = GB/LS second-order QS, with exact constant
+  dictionary; on a closed axis the flux label is unique at this order iff iota0-N, 3(iota0-N) not in Z (cf. JSL 2020:
+  psi_3 needs iota0 not a multiple of 1/3). Definition-level check; NOT a coefficient check of C3.txt.
+## Group 5 (00:10)
+- BKM 2020 (refs tex, full): Thm 3.2 (QS iff L_u|B|=0, L_u beta=0, L_u b-flat=0), Thm 3.3 (=> L_u B-flat=0,
+  div u=0, [u,B]=0), Thm alt (iii) (L_u Omega=0, L_uB=0, L_uB-flat=0); Thm add (L_u(u.B)=0, ...); Thm killingqs
+  (QS u Killing iff L_u u-flat=0); l.449 "conjecture of GB is equivalent to u being a Killing field".
+  => (F1)(a) u(F)=0: CITE (vacuum: L_uB-flat=d(u.B)=0, so the pair is a QS in BKM's sense). u(G),u(H): one line.
+- RHB 2020 (refs/quasisymmetry_conditions.tex l.218-239): triple product (grad psi x grad B).grad(B.grad B)=0,
+  u = grad psi x grad B/(B.grad B): RELATED to (F1)(b) W u = grad F x grad G and (F2) H=h(F,G).
+- Burby et al. 2024 (refs/admissible_quasisymmetries.tex l.480): "well-known that u is parallel to B along a
+  magnetic axis".
+- GB 1991 Sec IV A 1-2 (refs pdf, p.2827): curvature never vanishes (QS1); constant kappa,tau => straight helix,
+  not closed. (F3)(a): CITE (classical + GB). (F1)(b) kappa>0: PART (GB, Boozer setting).
+- (F3)(b), (L6), (F1)(c), (F2) ellipticity criterion: NONE found.
