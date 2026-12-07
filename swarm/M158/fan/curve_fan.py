@@ -337,9 +337,10 @@ def analyse(cell_key, y, rows):
     ineqs = cell_ineqs(chart, sig, expr, plane)
     if ineqs is None:
         return {"status": "excluded: outside the domain", "chart": chart, "plane": plane}
+    ineqs_txt = [[str(c), {k: str(a) for k, a in l.items()}] for c, l in ineqs]
     res = {"chart": chart, "plane": plane, "dim": len(free), "free": free, "point": [str(v) for v in y],
            "hull": {v: [str(c), {k: str(a) for k, a in l.items()}] for v, (c, l) in expr.items()},
-           "tops": {r: [list(k) for k in tops] for r, tops in sig}, "faces": facetxt}
+           "tops": {r: [list(k) for k in tops] for r, tops in sig}, "faces": facetxt, "ineqs": ineqs_txt}
     if any(f != 0 and f.is_constant() for f in faces):
         res["status"] = "excluded: constant face"
         return res
@@ -450,6 +451,30 @@ def main(STAGES, OUT, planes=None):
             for k, y in cells.items():
                 allcells.setdefault(k, y)
             print(f"  plane {plane[0]}: {len(cells)} cells ({time.time()-t1:.1f} s)", flush=True)
+        # coverage self-check: random rational points of every plane (inside its clip region, m != 0 where
+        # required) must have a signature that the enumeration found
+        import random
+        rnd = random.Random(158 + si)
+        miss = tested = 0
+        for plane in planes:
+            pname, chart, mp, clips, drop_m0, pn = plane
+            allrows = used + (["sgn_m"] if drop_m0 else [])
+            for _ in range(300):
+                p_ = (Fr(rnd.randint(-4000, 4000), rnd.randint(1, 60)), Fr(rnd.randint(-4000, 4000), rnd.randint(1, 60)))
+                ok = all(FL.lin((restrict(t_, mp)[0] - restrict(o_, mp)[0], restrict(t_, mp)[1] - restrict(o_, mp)[1],
+                                 restrict(t_, mp)[2] - restrict(o_, mp)[2]), p_) >= 0 for t_, o_ in clips)
+                ok = ok and all(FL.lin(restrict(dk, mp), p_) >= 0 for dk in DOMAIN.get(pname, []))
+                y = to3(mp, p_)
+                if not ok or (drop_m0 and y[0] == 0):
+                    continue
+                sig = signature(allrows, chart, y)
+                key = (chart, pname if (pname in EXTRA or pname in DOMAIN) else ("xzP" if chart == "xz" else chart), sig)
+                tested += 1
+                if key not in allcells:
+                    miss += 1
+        print(f"  coverage self-check: {tested} random points, {miss} with a signature not enumerated", flush=True)
+        if miss:
+            print("  COVERAGE FAILURE", flush=True)
         nexts = set()
         n_ex = n_sv = n_skip = 0
         for key in sorted(allcells, key=lambda k: (k[0], k[1], str(k[2]))):

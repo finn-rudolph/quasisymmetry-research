@@ -272,12 +272,20 @@ def compare(G1d, G2d):
 
 
 if __name__ == "__main__":
-    rows = sys.argv[1].split(",") if len(sys.argv) > 1 else FL.ROWS13
-    names, raw = FL.load_rows()
+    RAWMODE = len(sys.argv) > 1 and sys.argv[1] == "raw"
+    if RAWMODE:          # the 13 unpolarized raw rows, against engine 1's rows_exact_raw.pkl (rows_exact.py 26 raw)
+        names, raw = FL.load_rows("scratch/M158/rows_exact_raw.pkl")
+        rows = list(raw)
+        for r in rows:
+            POL[r] = [(r, 1)]
+    else:
+        rows = sys.argv[1].split(",") if len(sys.argv) > 1 else FL.ROWS13
+        names, raw = FL.load_rows()
     out = {}
     allok = True
     for r in rows:
         G2d = combine(POL[r])
+        _cache.clear()
         out[r] = G2d
         G1d = FL.groups_of(names, raw[r], "xz")
         ok, msg = compare(G1d, G2d)

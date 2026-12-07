@@ -1,4 +1,4 @@
-STATUS 17:55 | now: curve fan done in chart (x,l,z) + quadrupole charts c,d; cross-chart check, then table & certificates | since last: engines 1,2 built; fan reproduces M137 (types i-iii, R, T values) with 5 rows S,C3,W11,W30,W31; H30,H40 add nothing | next: cross-check, engine-2 raw-row comparison, table vs certificates, surfaces
+STATUS 17:15 | now: writing result.md and the table | since last: cancellation cells closed by quadrupole charts (cross_check PASS), coverage self-checks 0 misses, 13 raw rows agree in two engines, 13 certificates PASS | next: result.md, surfaces section, sync
 
 # M158 notes
 
@@ -36,3 +36,18 @@ STATUS 17:55 | now: curve fan done in chart (x,l,z) + quadrupole charts c,d; cro
 - Quadrupole charts (`fan/engine2c.py`, `fan/refined_fan.py`, transcript `fan/refined.txt`): primary x, l and c (or
   d); exact jets. Every survivor has the quadrupole at its nominal order; none has gamma < d where chart A has a
   cancellation cell. So every cancellation cell is closed (cross-chart argument; script to write).
+
+## Done (17:15)
+- curve_fan.py rerun with a coverage self-check (random rational points of every plane; 0 misses at every stage),
+  JSON with cell inequalities: scratch/M158/curve_s3.json (regenerable). `fan/curve_s3.txt`.
+- table.py (`fan/table.txt`): coarsest deciding fan = 120 cells excluded by S, C3, W11 + 41 cells of the W30/W31
+  refinement (20 excluded, 21 survive). Survivors: 2+1 (i) bounded/z==0, 1 wall, 6 (ii), 4 (iii), 7 cancellation
+  cells; for each cancellation cell w = d > 1 and c0*d0 in rad(E1) (Singular).
+- refined_fan.py + cross_check.py (`fan/refined.txt`, `fan/cross_check.txt`): quadrupole charts c, d, c0, d0, 44
+  planes, coverage 0 misses; no survivor with d > 1 and g < d: every cancellation cell closed.
+- engine2.py raw (`fan/engine2_raw.txt`): all 13 raw rows agree with engine 1 key by key (offsets = gauge powers
+  of T, factor 1).
+- Consistency chart A vs chart c at type (iii), w = 1: chart c's leading equation vanishes mod chart A's ideal.
+- `fan/check_certs.txt`: the 12 M155 certificates and M152 curve_ii_full PASS with the current check.py.
+- weights.py: dilation weights (h weight 2), so h = 1 is a valid normalization.
+- wline_four.txt: the brief's fan_rows.py with C3, W11, W30, W31 only: breakpoints {0,1,2}, same results.

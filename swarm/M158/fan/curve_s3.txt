@@ -9,6 +9,7 @@ groups built 0.3 s
   plane xzCE: 2 cells (0.0 s)
   plane x: 39 cells (0.1 s)
   plane z: 37 cells (0.2 s)
+  coverage self-check: 1387 random points, 0 with a signature not enumerated
   [x/x] dim 0 free [] pt ['-1', '1', '0']: survives
       E1: X-2*L,L^2+1
       E2: 0
@@ -240,7 +241,7 @@ groups built 0.3 s
   [z/z] dim 1 free ['d'] pt ['0', '1/2', '-1/2']: excluded: unit ideal
   [z/z] dim 2 free ['w', 'd'] pt ['0', '5/9', '-7/9']: excluded: unit ideal
   [z/z] dim 2 free ['w', 'd'] pt ['0', '1/2', '1/4']: excluded: unit ideal
-  stage 1: examined 157, excluded 120, surviving 37, skipped (parent excluded) 0  [10 s]
+  stage 1: examined 157, excluded 120, surviving 37, skipped (parent excluded) 0  [13 s]
 
 ######## stage 2: rows ['S', 'C3', 'L4_W11', 'W30', 'W31']
   plane xz0: 35 cells (0.8 s)
@@ -251,6 +252,7 @@ groups built 0.3 s
   plane xzCE: 2 cells (0.1 s)
   plane x: 53 cells (0.4 s)
   plane z: 51 cells (0.6 s)
+  coverage self-check: 1383 random points, 0 with a signature not enumerated
   [x/x] dim 0 free [] pt ['-1', '1', '0']: survives
       E1: X-2*L,L^2+1
       E2: 0
@@ -334,7 +336,7 @@ groups built 0.3 s
   [z/z] dim 0 free [] pt ['0', '2', '2']: survives
       E1: Z*b+1,L^2-Z^2
       E2: 0
-  stage 2: examined 41, excluded 20, surviving 21, skipped (parent excluded) 156  [17 s]
+  stage 2: examined 41, excluded 20, surviving 21, skipped (parent excluded) 156  [23 s]
 
 ######## stage 3: rows ['S', 'C3', 'L4_W11', 'W30', 'W31', 'H30', 'H40']
   plane xz0: 35 cells (1.5 s)
@@ -345,6 +347,7 @@ groups built 0.3 s
   plane xzCE: 2 cells (0.3 s)
   plane x: 77 cells (1.1 s)
   plane z: 51 cells (1.0 s)
+  coverage self-check: 1410 random points, 0 with a signature not enumerated
   [x/x] dim 0 free [] pt ['-1', '1', '0']: survives
       E1: X-2*L,L^2+1
       E2: 0
@@ -420,5 +423,5 @@ groups built 0.3 s
   [z/z] dim 0 free [] pt ['0', '2', '2']: survives
       E1: Z*b+1,L^2-Z^2
       E2: 0
-  stage 3: examined 25, excluded 0, surviving 25, skipped (parent excluded) 224  [26 s]
-total 26.3 s
+  stage 3: examined 25, excluded 0, surviving 25, skipped (parent excluded) 224  [37 s]
+total 37.1 s

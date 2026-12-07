@@ -1,0 +1,1 @@
+[{wD: -wT, wZ: 0, w_hFF: -2*wT, w_hFFF: -2*wT, w_hFFFF: -2*wT, w_lFF: 0, w_lFG: wT, w_lGG: 2*wT, w_mFFF: 0, w_mFFG: wT, w_mFGG: 2*wT, w_mGGG: 3*wT, w_omF: 0, w_omG: wT, wb: -3*wT, wh: -2*wT, wx: -wT}]

@@ -1,0 +1,340 @@
+CERTIFICATE alt1_R1_finite.json: c398917b/alt1/R1/finite-N3  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 5
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^4
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^5) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R1_W12: 583 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R2_W21: 558 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  C3: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  W11: 111 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  [root/48*w0^2 + 13*w0*dl - 246=0/dl - 36=0] 1 = sum(cofactor * generator) over 6 generators: OK (54 cofactor terms)
+  [root/48*w0^2 + 13*w0*dl - 246=0/dl + 36=0] 1 = sum(cofactor * generator) over 6 generators: OK (54 cofactor terms)
+  [root/48*w0^2 + 13*w0*dl - 246!=0] 1 = sum(cofactor * generator) over 4 generators: OK (6 cofactor terms)
+PASS c398917b/alt1/R1/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 1; jets: twisted (built by the checker)]: {"identities": 3, "identity_terms": 114, "pivots": 17, "recomputations": 11, "branches": 3, "expectations": 0, "splits": 2, "seconds": 1.5}
+ALL PASS
+CERTIFICATE alt1_R1_first_exponent.json: c398917b/alt1/R1/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 19 terms; leading equation 13 terms, first variation 15 terms (0.0 s)
+  R1_W12: 583 twisted terms; formal order 0 (precision 1000000000): P has 51 terms; leading equation 26 terms, first variation 33 terms (0.0 s)
+  R2_W21: 558 twisted terms; formal order 0 (precision 1000000000): P has 51 terms; leading equation 26 terms, first variation 33 terms (0.0 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.2 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.2 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.1 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.1 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.2 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 8 terms; leading equation 5 terms, first variation 6 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 8 terms; leading equation 5 terms, first variation 6 terms (0.0 s)
+  W11: 111 twisted terms; formal order 0 (precision 1000000000): P has 8 terms; leading equation 5 terms, first variation 11 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] minors: 74 nonzero 3x3 minors of the 12 x 3 first-variation matrix
+  [root] 35*rho^3-70*rho^2+4*rho-8 = sum(cofactor * generator) over 2 generators: OK (3 cofactor terms)
+  [root] conclusion (hand): no first non-integral exponent: x, l, w are power series in t (clause P)
+  [root] rho-polynomial 35*rho^3 - 70*rho^2 + 4*rho - 8 = 1 * (x + (-2))^1 * (35*x^2 + 4)^1; rational roots ['2']: none is positive outside the semigroup generated by 1
+PASS c398917b/alt1/R1/first-exponent [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 1, w(0) = w0; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity_terms": 3, "pivo
+ALL PASS
+CERTIFICATE alt1_R2_finite.json: c398917b/alt1/R2/finite-N3  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 5
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^4
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^5) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R1_W12: 583 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R2_W21: 558 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  C3: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  W11: 111 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  [root] 1 = sum(cofactor * generator) over 9 generators: OK (5887 cofactor terms)
+PASS c398917b/alt1/R2/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 2; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 5887, "pivots": 15, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 1.1}
+ALL PASS
+CERTIFICATE alt1_R2_first_exponent.json: c398917b/alt1/R2/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 19 terms; leading equation 13 terms, first variation 15 terms (0.0 s)
+  R1_W12: 583 twisted terms; formal order 0 (precision 1000000000): P has 51 terms; leading equation 23 terms, first variation 35 terms (0.0 s)
+  R2_W21: 558 twisted terms; formal order 0 (precision 1000000000): P has 51 terms; leading equation 23 terms, first variation 35 terms (0.0 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.2 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.2 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.1 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.1 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 32 terms, first variation 40 terms (0.2 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 8 terms; leading equation 5 terms, first variation 6 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 8 terms; leading equation 5 terms, first variation 6 terms (0.0 s)
+  W11: 111 twisted terms; formal order 0 (precision 1000000000): P has 8 terms; leading equation 5 terms, first variation 11 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] minors: 74 nonzero 3x3 minors of the 12 x 3 first-variation matrix
+  [root] 2*rho^3-rho^2-rho = sum(cofactor * generator) over 2 generators: OK (3 cofactor terms)
+  [root] conclusion (hand): no first non-integral exponent: x, l, w are power series in t (clause P)
+  [root] rho-polynomial 2*rho^3 - rho^2 - rho = 1 * (2*x + 1)^1 * (x + (-1))^1 * (x)^1; rational roots ['-1/2', '1', '0']: none is positive outside the semigroup generated by 1
+PASS c398917b/alt1/R2/first-exponent [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 2, w(0) = w0; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity_terms": 3, "pivo
+ALL PASS
+CERTIFICATE alt1_R2_sqrt_finite_W0m1.json: c398917b/alt1/R2/sqrt-spin/finite-N24_W0m1  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), square-root spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 26
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-5 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^29
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^30) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.1 s)
+  R1_W12: 583 twisted terms; valuation >= -5, precision 5; p^-5..p^4 (0.2 s)
+  R2_W21: 558 twisted terms; valuation >= -5, precision 5; p^-5..p^4 (0.2 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.4 s)
+  C3: 31 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.0 s)
+  W11: 111 twisted terms; valuation >= -5, precision 5; p^-5..p^4 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 25; p^0..p^14 (0.0 s)
+  [root] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0m1 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, x[1] = 0, x[2] = 0, x[4] = 0, x[7] = 0, l[0] = 2, l[1] = 0, l[2] = 0, l[4] = 0, l[7] = 0, Wt[0] = -1, Wt[1] = 0, Wt[2] = 0, Wt[4] = 0, Wt[7] = 0; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 1, "pivots": 26, "r
+ALL PASS
+CERTIFICATE alt1_R2_sqrt_finite_W0p1.json: c398917b/alt1/R2/sqrt-spin/finite-N24_W0p1  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), square-root spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 26
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-5 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^29
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^30) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.1 s)
+  R1_W12: 583 twisted terms; valuation >= -5, precision 5; p^-5..p^4 (0.2 s)
+  R2_W21: 558 twisted terms; valuation >= -5, precision 5; p^-5..p^4 (0.2 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.5 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.4 s)
+  C3: 31 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 10; p^0..p^9 (0.0 s)
+  W11: 111 twisted terms; valuation >= -5, precision 5; p^-5..p^4 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 25; p^0..p^14 (0.0 s)
+  [root] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0p1 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, x[1] = 0, x[2] = 0, x[4] = 0, x[7] = 0, l[0] = 2, l[1] = 0, l[2] = 0, l[4] = 0, l[7] = 0, Wt[0] = 1, Wt[1] = 0, Wt[2] = 0, Wt[4] = 0, Wt[7] = 0; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 1, "pivots": 26, "re
+ALL PASS
+CERTIFICATE alt1_R2_sqrt_finite_W2ne1.json: c398917b/alt1/R2/sqrt-spin/finite-N8_W2ne1  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), square-root spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 10
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^9
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^10) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.1 s)
+  R1_W12: 583 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.1 s)
+  R2_W21: 558 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.1 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.3 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.3 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.3 s)
+  C3: 31 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.0 s)
+  W11: 111 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 9; p^0..p^6 (0.0 s)
+  [root] 1 = sum(cofactor * generator) over 7 generators: OK (865 cofactor terms)
+PASS c398917b/alt1/R2/sqrt-spin/finite-N8_W2ne1 [assuming nonzero: dl, W0, W0^2 - 1; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 2; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 865, "pivots": 21, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 6.0}
+ALL PASS
+CERTIFICATE alt1_R2_sqrt_first_exponent.json: c398917b/alt1/R2/sqrt-spin/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.0 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 4 terms, first variation 22 terms (0.1 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 4 terms, first variation 22 terms (0.1 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] minors: 180 nonzero 3x3 minors of the 12 x 3 first-variation matrix
+  [root/W^2 - 1=0] 5*rho^4-38*rho^3+101*rho^2-108*rho+36 = sum(cofactor * generator) over 2 generators: OK (14 cofactor terms)
+  [root/W^2 - 1=0] conclusion (hand): W^2 = 1 (X75's Z^2 = 4): all exponents of x, l, Wt lie in the semigroup <1, 3/5> (q units)
+  [root/W^2 - 1=0] rho-polynomial 5*rho^4 - 38*rho^3 + 101*rho^2 - 108*rho + 36 = 1 * (x + (-3))^1 * (5*x + (-3))^1 * (x + (-2))^2; rational roots ['3', '3/5', '2']: none is positive outside the semigroup generated by 1, 3/5
+  [root/W^2 - 1!=0/4*W^2 - 1=0] rho-2 = sum(cofactor * generator) over 6 generators: OK (171 cofactor terms)
+  [root/W^2 - 1!=0/4*W^2 - 1=0] conclusion (hand): W^2 = 1/4 (X75's Z^2 = 1): all exponents of x, l, Wt in q are integers
+  [root/W^2 - 1!=0/4*W^2 - 1=0] rho-polynomial rho - 2 = 1 * (x + (-2))^1; rational roots ['2']: none is positive outside the semigroup generated by 1
+  [root/W^2 - 1!=0/4*W^2 - 1!=0] (rho-3)*(rho-2)*(24*rho^6-112*rho^5+222*rho^4-228*rho^3+115*rho^2-21*rho) = sum(cofactor * generator) over 5 generators: OK (3648 cofactor terms)
+  [root/W^2 - 1!=0/4*W^2 - 1!=0] conclusion (hand): W^2 not in {1, 1/4}: all exponents of x, l, Wt in q are integers
+  [root/W^2 - 1!=0/4*W^2 - 1!=0] rho-polynomial 24*rho^8 - 232*rho^7 + 926*rho^6 - 2010*rho^5 + 2587*rho^4 - 1964*rho^3 + 795*rho^2 - 126*rho = 1 * (x)^1 * (x + (-2))^1 * (x + (-3))^1 * (x + (-1))^1 * (6*x^2 + (-10)*x + 3)^1 * (4*x^2 + (-8)*x + 7)^1; rational roots ['0', '2', '3', '1']: none is positive outside the semigroup generated by 1
+PASS c398917b/alt1/R2/sqrt-spin/first-exponent [assuming nonzero: dl, W; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 2, Wt(0) = W; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1, 3/5> on root/W^2 - 1=0; <1> on root/W^2 -
+ALL PASS
+CERTIFICATE alt1_R4_3_sqrt_finite.json: c398917b/alt1/R4/3/sqrt-spin/finite-N8  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), square-root spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 10
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^9
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^10) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.1 s)
+  R1_W12: 583 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.1 s)
+  R2_W21: 558 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.1 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.5 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  C3: 31 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.0 s)
+  W11: 111 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 9; p^0..p^6 (0.0 s)
+  [root/W0 - 1=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/W0 + 1=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+PASS c398917b/alt1/R4/3/sqrt-spin/finite-N8 [assuming nonzero: dl, W0; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 4/3; jets: twisted (built by the checker)]: {"identities": 2, "identity_terms": 2, "pivots": 39, "recomputations": 0, "branches": 2, "expectations": 0, "splits": 1, "seconds": 8.2}
+ALL PASS
+CERTIFICATE alt1_R4_3_sqrt_first_exponent.json: c398917b/alt1/R4/3/sqrt-spin/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.0 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.1 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.1 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.3 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.2 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.2 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] minors: 180 nonzero 3x3 minors of the 12 x 3 first-variation matrix
+  [root] rho-3 = sum(cofactor * generator) over 7 generators: OK (127 cofactor terms)
+  [root] conclusion (hand): all exponents of x, l, Wt in q are integers
+  [root] rho-polynomial rho - 3 = 1 * (x + (-3))^1; rational roots ['3']: none is positive outside the semigroup generated by 1
+PASS c398917b/alt1/R4/3/sqrt-spin/first-exponent [assuming nonzero: dl, W; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x(0) = 1, l(0) = 4/3, Wt(0) = W; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity
+ALL PASS
+CERTIFICATE alt3_finite.json: c398917b/alt3/finite  node c398917b, h_F != 0 part: X75 alternative 3 (= pole type (iii) of [58f63063])
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 0, precision 7
+  genericity: d(c,d,a)/d(X,M,Wt) has determinant 1/4*p^-3 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^7
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^9) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= -3, precision 4; p^-3..p^1 (0.1 s)
+  R1_W12: 583 twisted terms; valuation >= -3, precision 4; p^-3..p^1 (0.5 s)
+  R2_W21: 558 twisted terms; valuation >= -3, precision 4; p^-3..p^1 (0.5 s)
+  R3_H04: 1237 twisted terms; valuation >= -4, precision 3; p^-4..p^1 (1.5 s)
+  R4_H13: 1257 twisted terms; valuation >= -4, precision 3; p^-4..p^1 (1.6 s)
+  R5_H22: 1248 twisted terms; valuation >= -4, precision 3; p^-4..p^1 (1.5 s)
+  R6_H31: 1123 twisted terms; valuation >= -4, precision 3; p^-4..p^1 (1.4 s)
+  R7_H40: 1094 twisted terms; valuation >= -4, precision 3; p^-4..p^1 (1.3 s)
+  C3: 31 twisted terms; valuation >= -2, precision 5; p^-2..p^1 (0.0 s)
+  Cv: 31 twisted terms; valuation >= -2, precision 5; p^-2..p^1 (0.0 s)
+  W11: 111 twisted terms; valuation >= -3, precision 4; p^-3..p^1 (0.1 s)
+  Da: 4 twisted terms; valuation >= -2, precision 5; p^-2..p^1 (0.0 s)
+  [root/W0=0/9*X0^2 + 1=0] 1 = sum(cofactor * generator) over 9 generators: OK (82 cofactor terms)
+  [root/W0=0/583*X0^2 - 5=0] 1 = sum(cofactor * generator) over 9 generators: OK (82 cofactor terms)
+  [root/W0!=0/W0 - 2*X0=0] 1 = sum(cofactor * generator) over 2 generators: OK (2 cofactor terms)
+  [root/W0!=0/W0 + 2*X0=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/W0!=0/16*W0^2 - 64*X0^2 + 29=0] 1 = sum(cofactor * generator) over 9 generators: OK (755 cofactor terms)
+PASS c398917b/alt3/finite [assuming nonzero: dl, X0; chart inverse pairs: none; fixed constants: none; numeric series coefficients: none; jets: twisted (built by the checker)]: {"identities": 5, "identity_terms": 922, "pivots": 38, "recomputations": 0, "branches": 5, "expectations": 0, "splits": 3, "seconds": 10.8}
+ALL PASS
+CERTIFICATE alt3_first_exponent.json: c398917b/alt3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 3 (= pole type (iii) of [58f63063])
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 0, precision 1000000000
+  genericity: d(c,d,a)/d(X,M,Wt) has determinant 1/4*p^-3 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order -3 (precision 1000000000): P has 2 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  R1_W12: 583 twisted terms; formal order -3 (precision 1000000000): P has 841 terms; leading equation 60 terms, first variation 365 terms (0.1 s)
+  R2_W21: 558 twisted terms; formal order -3 (precision 1000000000): P has 841 terms; leading equation 60 terms, first variation 365 terms (0.1 s)
+  R3_H04: 1237 twisted terms; formal order -4 (precision 1000000000): P has 4 terms; leading equation 4 terms, first variation 4 terms (0.2 s)
+  R4_H13: 1257 twisted terms; formal order -4 (precision 1000000000): P has 4 terms; leading equation 4 terms, first variation 4 terms (0.2 s)
+  R5_H22: 1248 twisted terms; formal order -4 (precision 1000000000): P has 4 terms; leading equation 4 terms, first variation 4 terms (0.2 s)
+  R6_H31: 1123 twisted terms; formal order -4 (precision 1000000000): P has 4 terms; leading equation 4 terms, first variation 4 terms (0.2 s)
+  R7_H40: 1094 twisted terms; formal order -4 (precision 1000000000): P has 4 terms; leading equation 4 terms, first variation 4 terms (0.2 s)
+  C3: 31 twisted terms; formal order -2 (precision 1000000000): P has 35 terms; leading equation 12 terms, first variation 36 terms (0.0 s)
+  Cv: 31 twisted terms; formal order -2 (precision 1000000000): P has 35 terms; leading equation 12 terms, first variation 36 terms (0.0 s)
+  W11: 111 twisted terms; formal order -3 (precision 1000000000): P has 204 terms; leading equation 31 terms, first variation 163 terms (0.0 s)
+  Da: 4 twisted terms; formal order -2 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 4 terms (0.0 s)
+  [root] minors: 16 nonzero 3x3 minors of the 6 x 3 first-variation matrix
+  [root] 14693580800*rho^15-1123349585920*rho^14+33947645517312*rho^13-523752606332032*rho^12+4345253960400132*rho^11-16885023669349924*rho^10-4165586595659317*rho^9+283339330354100473*rho^8-783411168160684572*rho^7-541212975337635590*rho^6+4975608405269520615*rho^5-3090086493153011375*rho^4-9119099297360508250*rho^3+7397145872971380000*rho^2+2777776223742000000*rho = sum(cofactor * generator) ove
+  [root] conclusion (hand): all exponents of X, M, Wt in p = t^(1/2) are integers (clause P with D_shift -1)
+  [root] rho-polynomial 14693580800*rho^15 - 1123349585920*rho^14 + 33947645517312*rho^13 - 523752606332032*rho^12 + 4345253960400132*rho^11 - 16885023669349924*rho^10 - 4165586595659317*rho^9 + 283339330354100473*rho^8 - 783411168160684572*rho^7 - 541212975337635590*rho^6 + 4975608405269520615*rho^5 - 3090086493153011375*rho^4 - 9119099297360508250*rho^3 + 7397145872971380000*rho^2 + 277777622374
+PASS c398917b/alt3/first-exponent [assuming nonzero: dl, X0; chart inverse pairs: none; fixed constants: none; numeric series coefficients: X(0) = X0, M(0) = M0, Wt(0) = W0; jets: twisted (built by the checker); first exponent rho outside the semigroup of the closing step with amplitudes AA, UU, WW not all zero (clause P); proved: exponents in <1> on root]: {"identities": 1, "identity_terms": 2551
+ALL PASS
+CERTIFICATE curve_ii_full.json: type-ii/all-hF  node 58f63063 pole part, type (ii) (x bounded, l unbounded), all constants with dl != 0; contains c398917b alt. 2 (h_F != 0) as the branch x0 = 1
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 0, precision 8
+  genericity: d(c,d,a)/d(V,x,w) has determinant 1/2*p^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't', 'u']: these must be field checks
+  field identity D(t) - D_t: zero through p^8
+  field identity D(c) - D_c: zero through p^5
+  field identity D(d) - D_d: zero through p^5
+  field identity D(u) - D_u: zero through p^5
+  precision cut: residuals computed with t + O(p^10) (exact data beyond the field checks)
+  Da: valuation >= 0, precision 7; coefficients p^-1..p^6 (0.0 s)
+  Dv: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.0 s)
+  De: valuation >= -1, precision 5; coefficients p^-3..p^4 (0.1 s)
+  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.1 s)
+  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.3 s)
+  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.3 s)
+  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.9 s)
+  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (0.9 s)
+  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (0.9 s)
+  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (0.8 s)
+  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (0.8 s)
+  [root/x0=0] 1 = sum(cofactor * generator) over 12 generators: OK (276 cofactor terms)
+  [root/x0=1/W0=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+  [root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
+PASS type-ii/all-hF [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: V[0] = 1]: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 62.7}
+ALL PASS
+PASS type-ii/all-hF [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: V[0] = 1]: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 62.5}
+ALL PASS

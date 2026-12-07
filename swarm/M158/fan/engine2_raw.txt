@@ -1,0 +1,16 @@
+jets built 0.1 s
+frame limits 0.1 s; keys per Q4: 80
+C3      engine 2: 61 keys (34 nonzero); engine 1: 34 keys; agree: True (offset 0, factor 1)  [0 s]
+L4_W11  engine 2: 123 keys (65 nonzero); engine 1: 65 keys; agree: True (offset 0, factor 1)  [0 s]
+L4_H03  engine 2: 223 keys (185 nonzero); engine 1: 185 keys; agree: True (offset -3, factor 1)  [0 s]
+L4_H12  engine 2: 223 keys (186 nonzero); engine 1: 186 keys; agree: True (offset -1, factor 1)  [1 s]
+L4_H21  engine 2: 223 keys (186 nonzero); engine 1: 186 keys; agree: True (offset 1, factor 1)  [1 s]
+L4_H30  engine 2: 223 keys (185 nonzero); engine 1: 185 keys; agree: True (offset 3, factor 1)  [1 s]
+L5_W12  engine 2: 363 keys (302 nonzero); engine 1: 302 keys; agree: True (offset -1, factor 1)  [2 s]
+L5_W21  engine 2: 363 keys (302 nonzero); engine 1: 302 keys; agree: True (offset 1, factor 1)  [2 s]
+L5_H04  engine 2: 577 keys (500 nonzero); engine 1: 500 keys; agree: True (offset -4, factor 1)  [5 s]
+L5_H13  engine 2: 577 keys (500 nonzero); engine 1: 500 keys; agree: True (offset -2, factor 1)  [7 s]
+L5_H22  engine 2: 567 keys (372 nonzero); engine 1: 372 keys; agree: True (offset 0, factor 1)  [9 s]
+L5_H31  engine 2: 577 keys (500 nonzero); engine 1: 500 keys; agree: True (offset 2, factor 1)  [12 s]
+L5_H40  engine 2: 577 keys (500 nonzero); engine 1: 500 keys; agree: True (offset 4, factor 1)  [14 s]
+ALL ROWS AGREE
