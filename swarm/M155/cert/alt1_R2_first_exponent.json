@@ -4,7 +4,7 @@
  "node": "c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin",
  "stratum": "a type-(i) place of a D-invariant curve with spin R = 2 (bounded spin), h_F != 0, dl != 0; the first exponent of x, l, w outside the integers (if any)",
  "case_split": "[58f63063] (X73's pole table; input, not regenerated) gives at a type-(i) pole of a D-invariant curve: nu(t) > 0, x and l = 2(a-c-d)+dl t bounded with limits X and R X, w = c - d bounded (bounded spin); h_F != 0 gives X^2 = h_F != 0 (Da at t^0), and the dilation of (R2) normalizes X = 1 (hand). The spin values R = 1, 2 are from the table (input). Puiseux series in t (x, l, w in C[[t^(1/N)]]); D = -l t d/dt. This certificate: no first non-integral exponent rho > 0, so all exponents are integers (clause P).",
- "lemma_clause": "E, P (first non-integral exponent), C (leading data)",
+ "lemma_clause": "E, T (twisted jets), P (first exponent outside Z, lemma_addendum.md)",
  "input": {
   "dir": "../../M146/attach/rows",
   "sha256": {

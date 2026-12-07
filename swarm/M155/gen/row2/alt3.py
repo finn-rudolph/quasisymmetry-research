@@ -79,8 +79,21 @@ AVOID = {"AA", "UU", "WW", "rho", "dl", "idl", "X0", "W0", "iX0", "M0"} | set(je
 
 def base_steps(cert):
     """Da[-2] = X0 (X0 + M0/2): divide by X0 (hypothesis), pivot M0 (M0 = -2 X0, X73's l/x -> -2), unit pivots"""
-    steps = [{"op": "divide", "eq": "Da[-2]", "by_nonzero": [["X0", 1]]}, {"op": "pivot", "eq": "Da[-2]", "var": "M0"}]
-    return alt1.choose_pivots(cert, steps, avoid=AVOID)
+    S = True
+    steps = [{"op": "divide", "eq": "Da[-2]", "by_nonzero": [["X0", 1]]},
+             {"op": "pivot", "eq": "Da[-2]", "var": "M0", "strip_units": S},
+             # C3: 5/2 X0^2 - 5/8 W0^2 + omF/16 (X73: T omF = 10 S - 40)
+             {"op": "pivot", "eq": "C3[-2]", "var": "omF", "strip_units": S},
+             # R0: omF omG + 2 lFG (X73: 2 lFG + omF omG = 0)
+             {"op": "pivot", "eq": "R0_Xi[-3]", "var": "lFG", "strip_units": S},
+             # R3: omF omG^2 + 2 omG lFG + 3 omF lGG + 3 mFGG (X73)
+             {"op": "pivot", "eq": "R3_H04[-4]", "var": "mFGG", "strip_units": S},
+             # the sum of the mixed cubic rows contains mGGG with coefficient -2 X0 dl (after stripping X0^2)
+             {"op": "lincomb", "name": "R12sum", "terms": [["R1_W12[-3]", "1"], ["R2_W21[-3]", "1"]]},
+             {"op": "divide", "eq": "R12sum", "by_nonzero": [["X0", 2]]},
+             {"op": "pivot", "eq": "R12sum", "var": "mGGG", "unit": "X0*dl", "strip_units": S},
+             {"op": "drop_zero"}]
+    return steps
 
 
 if __name__ == "__main__" and sys.argv[1] == "explore2":
@@ -108,3 +121,27 @@ if __name__ == "__main__" and sys.argv[1] == "explore2":
         if line.startswith("FAC") or line.startswith("EF"):
             print(line[:700])
     print("E =", r.values.get("E", "")[:1500])
+
+ROWS_FE = [f"{n}[rho]" for n in alt1.ROWN + ["C3", "Cv", "W11", "Da"]]
+
+
+def fe_steps():
+    cert = fe_header(nonzero={"X0": "iX0"}, extra_vars=["iX0"])
+    orders = alt1.find_orders(cert)
+    cert["residuals"] = residual_specs(lambda n: [orders.get(n, 0)] * 2)
+    steps = base_steps(cert)
+    d = dump_open(cert, steps)
+    rows = [n for n in ROWS_FE if n in d["eqs"] and d["eqs"][n] != "0"]
+    steps.append({"op": "minors", "rows": rows, "amplitudes": ["AA", "UU", "WW"], "prefix": "M"})
+    d = dump_open(cert, steps)
+    return cert, steps, d, rows
+
+
+if __name__ == "__main__" and sys.argv[1] == "fe_dump":
+    cert, steps, d, rows = fe_steps()
+    (LANE / "work" / "row2" / "fe_steps.json").write_text(json.dumps({"cert": cert, "steps": steps}))
+    (LANE / "work" / "row2" / "fe_all.json").write_text(json.dumps(d))
+    print("rows", list(enumerate(rows)))
+    for n in rows:
+        pass
+    print(len(d["eqs"]), "equations")

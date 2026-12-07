@@ -4,7 +4,7 @@
  "node": "c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin",
  "stratum": "a type-(i) place of a D-invariant curve with spin R = 1 (bounded spin), h_F != 0, dl != 0; x, l, w power series in t (integral exponents)",
  "case_split": "[58f63063] (X73's pole table; input, not regenerated) gives at a type-(i) pole of a D-invariant curve: nu(t) > 0, x and l = 2(a-c-d)+dl t bounded with limits X and R X, w = c - d bounded (bounded spin); h_F != 0 gives X^2 = h_F != 0 (Da at t^0), and the dilation of (R2) normalizes X = 1 (hand). The spin values R = 1, 2 are from the table (input). Puiseux series in t (x, l, w in C[[t^(1/N)]]); D = -l t d/dt. This certificate: integral exponents (from alt1_R1_first_exponent.json), coefficients through t^3; unit ideal.",
- "lemma_clause": "E, C",
+ "lemma_clause": "E, T, C",
  "input": {
   "dir": "../../M146/attach/rows",
   "sha256": {

@@ -46,3 +46,15 @@ STATUS 10:47 | now: fork on row 2 (alt3, type (iii); until 12:25); result.md dra
 - lemma_addendum.md (clauses T, P), FORMAT_M155.md, controls_m155.py (22 negative controls + per-cert controls).
 - cert/alt1_R4_3_sqrt_first_exponent.json PASS (g = rho - 3, 7 generators, 127 terms).
 - M152's 11 certificates: as is PASS, row and certificate perturbations FAIL, as in M152 (work/controls_m152_certs.txt).
+
+## Dead ends (10:50)
+- DSer (a + p^rho b with a valuation bound for the formal order): bound too low for square-root spin, all rows 0 = 0.
+  Replaced by exact formal jets (clause P as in lemma_addendum.md).
+- Singular lift over all 188 generators of the sqrt first-exponent system (> 1.5 GB); over 20 minors of 6 rows
+  (> 1.5 GB); Singular lift of the full g in the W^2 generic branch: 1.1 MB; with rho != 2, 3 hypotheses: 83 MB.
+  Working: lift g0 over the two 2x2-minor quotients P1, P2 (57 KB), sqrt_res.py.
+- R = 4/3 integral: lift without the W0 = +-1 split: 32 MB of cofactors. Unit pivots with dl-power slopes and no
+  strip_units: dl^3306.
+- Row 3 (a5f03b8f, X78 regular_center.md) and row 6 (X73 constant_curvature.md) assessed at 10:45: row 3 needs
+  quotient symbols s = S/t, coefficient comparison in a transcendental residue X and a valuation argument; row 6 needs
+  exponent intervals (u ~ U x^p, p real) and a Frenet-to-canonical dictionary. Not started (time).

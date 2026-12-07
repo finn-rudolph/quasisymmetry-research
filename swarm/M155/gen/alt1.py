@@ -123,7 +123,7 @@ def header(R, N, fe, extra_vars):
                               "integers (clause P)." if fe else
                               f" This certificate: integral exponents (from alt1_R{R}_first_exponent.json), "
                               f"coefficients through t^{N}; unit ideal."),
-        "lemma_clause": "E, P (first non-integral exponent), C (leading data)" if fe else "E, C",
+        "lemma_clause": "E, T (twisted jets), P (first exponent outside Z, lemma_addendum.md)" if fe else "E, T, C",
         "input": {"dir": "../../M146/attach/rows", "sha256": {"field.txt": sha(ROWS / "field.txt"),
                                                             "rows_jet.txt": sha(ROWS / "rows_jet.txt")}},
         "ring": {"vars": vars_, "constants": CONST},
