@@ -1,0 +1,38 @@
+setup 0.0s; vals: c -1 u -1 v -1 eta -2 A -2
+field residuals 0.0s
+  Da           [p^-1] = 0
+  Da           [p^0] = x0^2 + x1 - hF
+  Da           [p^1] = v1*x1 + 2*x0*x1 + 2*x2
+  Da           [p^2] = v2*x1 + x1^2 + 2*v1*x2 + 2*x0*x2 - 1/4*w0*dl + 3*x3
+  Dv (C3)      [p^-2] = 0
+  Dv (C3)      [p^-1] = 0
+  Dv (C3)      [p^0] = 2*x0^2*omF + 4*x0*hF*omG - 2*v1^2 - 9*v1*x0 - 10*x0^2 + 2*x1 - 21/2*hF + 2*hFF
+  Dv (C3)      [p^1] = -4*v1*x0^2*omF - 4*x0^3*omF - 8*v1*x0*hF*omG - 8*x0^2*hF*omG + 2*v1^3 + 12*v1^2*x0 + w0^2*x0 + 27*v1*x0^2 + 17*x0^3 + 4*x0*x1*omF + 4*x1*hF*omG - 4*w0*w1 - 2*v2*x0 - 5*v1*x1 - 15*x0*x1 + 20*v1*hF + 20*x0*hF - 4*v1*hFF - 4*x0*hFF + 4*v3 + 8*x2
+  Deta (W11)   [p^-3] = 0
+  Deta (W11)   [p^-2] = 0
+  Deta (W11)   [p^-1] = -x0^2*omF - 2*x0*hF*omG + v1^2 + 6*v1*w0 + 9/2*v1*x0 + 5*x0^2 + 2*w1 - x1 + 21/4*hF - hFF
+  Deta (W11)   [p^0] = x0^2*dl*omG^2 - v1*x0^2*omF - 5*w0*x0^2*omF - 3/2*x0^3*omF - 2*v1*x0*hF*omG - 10*w0*x0*hF*omG - 3*x0^2*hF*omG + 2*x0*dl*omF*omG + v1^3 + 4*v1^2*w0 + 6*v1^2*x0 + 21*v1*w0*x0 + 47/4*v1*x0^2 + 26*w0*x0^2 + 15/2*x0^3 + 11/19*x0^2*dl + dl*omF^2 + v1*dl*omG - 9/2*x0*dl*omG + 5*v1*w1 + 5/2*w1*x0 - v1*x1 - 7*w0*x1 - 3/2*x0*x1 - 14/17*x0*dl + 21/4*v1*hF + 105/4*w0*hF + 63/8*x0*hF - v1*hFF - 5*w0*hFF - 3/2*x0*hFF - 31/4*dl*omF + 249/13*dl
+R0_Xi: 768 terms, evaluated in 0.5s
+  R0_Xi    [p^-2] = 0
+  R0_Xi    [p^-1] = 0
+  R0_Xi    [p^0] = -x0^3*omF*omG - 3*x0^2*hF*omG^2 + 14/17*x0^3 - 33/19*x0^2*hF - 3*v1*x0*omF - 15/4*x0^2*omF - 3*v1*hF*omG + 9/4*x0*hF*omG - 3*x0*hFF*omG + 17/4*v1^2 + 123/8*v1*x0 + 145/52*x0^2 + 42/17*x0*hF - 297/16*hF + 6*hFF - 3/7
+  R0_Xi    [p^1] = -3*x0^2*x1*omF*omG - 6*x0*x1*hF*omG^2 - 3*v1^2*x0*omF - 5/2*v1*x0^2*omF + 5/2*w0*x0^2*omF - 11/8*x0^3*omF - 3*v1^2*hF*omG - 1/2*v1*x0*hF*omG + 5*w0*x0*hF*omG - 7/4*x0^2*hF*omG + 19/4*v1^3 - 5/2*v1^2*w0 - 9/2*v1*w0^2 + 115/8*v1^2*x0 - 45/4*v1*w0*x0 + 1/2*w0^2*x0 + 77/16*v1*x0^2 - 25/2*w0*x0^2 - 1/8*x0^3 + 42/17*x0^2*x1 - 66/19*x0*x1*hF - 3*v1*x1*omF - 9/2*x0*x1*omF - 1/2*x0*hF*omF + 21/4*x1*hF*omG - 1/2*hF^2*omG - 3*x1*hFF*omG - 3*v1*v2 - w0*w1 - 5*v2*x0 + 31/8*v1*x1 + 5/2*w0*x1 - 1539/104*x0*x1 - 61/8*v1*hF - 105/8*w0*hF + 227/32*x0*hF + 42/17*x1*hF + 2*v1*hFF + 5/2*w0*hFF - 3/8*x0*hFF
+R1_W12: 2902 terms, evaluated in 0.7s
+  R1_W12   [p^-5] = 0
+  R1_W12   [p^-4] = -60*v1
+  R1_W12   [p^-3] = 48*x0^2*omF + 96*x0*hF*omG - 264*v1^2 - 36*v1*w0 - 402*v1*x0 - 252*x0^2 + 60*x1 - 252*hF + 48*hFF
+  R1_W12   [p^-2] = 4*x0^3*dl*omG^3 + 12*x0^2*dl*omF*omG^2 + 132/19*x0^3*dl*omG + 12*x0*dl*omF^2*omG + 12*v1*x0*dl*omG^2 - 2*x0^2*dl*omG^2 - 8/37*x0^3*dl + 132*v1*x0^2*omF + 24*w0*x0^2*omF + 226*x0^3*omF + 132/19*x0^2*dl*omF + 4*dl*omF^3 - 168/17*x0^2*dl*omG + 264*v1*x0*hF*omG + 48*w0*x0*hF*omG + 416*x0^2*hF*omG + 12*v1*dl*omF*omG - 43*x0*dl*omF*omG - 450*v1^3 - 162*v1^2*w0 + 36*v1*w0^2 - 1459*v1^2*x0 - 264*v1*w0*x0 + 15*w0^2*x0 - 2028*v1*x0^2 - 134*w0*x0^2 - 1217*x0^3 + 132/19*v1*x0*dl + 2282/589*x0^2*dl + 96*x0*x1*omF - 168/17*x0*dl*omF - 36*x0*hF*omF - 41*dl*omF^2 - 27*v1*dl*omG + 843/13*x0*dl*omG + 96*x1*hF*o ...(57 terms)
+R2_W21: 2895 terms, evaluated in 0.9s
+  R2_W21   [p^-7] = 0
+  R2_W21   [p^-6] = -240*v1
+  R2_W21   [p^-5] = 192*x0^2*omF + 384*x0*hF*omG - 1056*v1^2 + 144*v1*w0 - 1608*v1*x0 - 1008*x0^2 + 240*x1 - 1008*hF + 192*hFF
+  R2_W21   [p^-4] = -16*x0^3*dl*omG^3 - 48*x0^2*dl*omF*omG^2 - 528/19*x0^3*dl*omG - 48*x0*dl*omF^2*omG - 48*v1*x0*dl*omG^2 + 8*x0^2*dl*omG^2 + 32/37*x0^3*dl + 576*v1*x0^2*omF - 96*w0*x0^2*omF + 824*x0^3*omF - 528/19*x0^2*dl*omF - 16*dl*omF^3 + 672/17*x0^2*dl*omG + 1152*v1*x0*hF*omG - 192*w0*x0*hF*omG + 1504*x0^2*hF*omG - 48*v1*dl*omF*omG + 172*x0*dl*omF*omG - 1848*v1^3 + 648*v1^2*w0 + 144*v1*w0^2 - 5972*v1^2*x0 + 1056*v1*w0*x0 + 60*w0^2*x0 - 7992*v1*x0^2 + 536*w0*x0^2 - 4468*x0^3 - 528/19*v1*x0*dl - 9128/589*x0^2*dl + 384*x0*x1*omF + 672/17*x0*dl*omF - 144*x0*hF*omF + 164*dl*omF^2 + 108*v1*dl*omG - 3372/13*x0*dl* ...(57 terms)
+R5_H22: 8720 terms, evaluated in 1.5s
+  R5_H22   [p^-6] = 0
+  R5_H22   [p^-5] = 60*v1
+  R5_H22   [p^-4] = -4*x0^4*omF*omG^2 - 16*x0^3*hF*omG^3 - 132/19*x0^4*omF + 56/17*x0^4*omG - 528/19*x0^3*hF*omG - 24*v1*x0^2*omF*omG - 112*x0^3*omF*omG - 48*v1*x0*hF*omG^2 - 258*x0^2*hF*omG^2 - 24*x0^2*hFF*omG^2 - 156/31*x0^4 + 32/37*x0^3*hF + 112/17*x0^3*omF - 32/13*x0^3*omG + 672/17*x0^2*hF*omG + 336/17*v1*x0^2 + 47104/493*x0^3 - 528/19*v1*x0*hF - 99834/589*x0^2*hF - 264/19*x0^2*hFF - 12*v1^2*omF - 236*v1*x0*omF - 305*x0^2*omF - 158*v1*hF*omG + 22*x0*hF*omG - 24*v1*hFF*omG - 180*x0*hFF*omG + 615*v1^2 + 70791/52*v1*x0 + 122916/299*x0^2 + 336/17*v1*hF + 75528/493*x0*hF + 336/17*x0*hFF - 48/7*x0*omG - 60*x1 - 452 ...(38 terms)
+  R5_H22   [p^-3] = -16*x0^3*x1*omF*omG^2 - 48*x0^2*x1*hF*omG^3 - 24*v1^2*x0^2*omF*omG - 30*v1*x0^3*omF*omG - 4*x0^4*omF*omG - 48*v1^2*x0*hF*omG^2 - 54*v1*x0^2*hF*omG^2 - 528/19*x0^3*x1*omF + 8*x0^3*omF^2 + 224/17*x0^3*x1*omG - 1584/19*x0^2*x1*hF*omG - 48*v1*x0*x1*omF*omG - 312*x0^2*x1*omF*omG + 24*x0^2*hF*omF*omG - 48*v1*x1*hF*omG^2 - 468*x0*x1*hF*omG^2 + 16*x0*hF^2*omG^2 - 48*x0*x1*hFF*omG^2 + 336/17*v1^2*x0^2 + 420/17*v1*x0^3 + 56/17*x0^4 - 624/31*x0^3*x1 - 528/19*v1^2*x0*hF - 594/19*v1*x0^2*hF + 96/37*x0^2*x1*hF - 24*v1^3*omF - 274*v1^2*x0*omF - 849/2*v1*x0^2*omF + 152*w0*x0^2*omF - 380*x0^3*omF + 336/17*x0^2 ...(84 terms)
+DONE 1.5s
+CHECK [p^-4] R1_W12 = -60 v1 (X75: [t^-5] W12 = -60 v1): OK
+CHECK at v1 = 0, x1 = hF - x0^2 (the a-equation): [p^-3] R1_W12 - 24 [p^0] C3 = 12 (hF - 2 x0^2) (X75: 12 (hF - 2 X^2)): OK
+CHECK at hF = 2 x0^2: [p^0] C3 = 2 (hFF - x0^2 (29/2 - omF - 4 x0 omG)) (X75: 16 {X^2(29/2 - omF - 4X omG) - hFF}): OK

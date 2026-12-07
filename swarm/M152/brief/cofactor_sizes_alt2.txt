@@ -1,0 +1,12 @@
+Leading rows force v1=z1=0, hF=2X^2 and hFF=X^2(29/2-omF-4X omG).
+X=0, beta=1: 21 generators in 6 variables; input 387 terms, 6948 chars; cofactors 242 terms, 31468 chars; OK; script sha256 aef269776f49cfd7; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.12 GB
+X=1, Z=0: 13 generators in 6 variables; input 2625 terms, 62619 chars; cofactors 1376 terms, 849327 chars; OK; script sha256 bb7ca619329e9cd1; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.13 GB
+S=B Z^2 = 40*U^3 + 40*U^2*V - 1111/2*U^2 - 631/2*U*V + 30289/12*U + 2491/4*V - 30079/8
+V resultant W_diff0_L4_H03e0 W_common0_W_diff0 degree 386 gcd degree 386
+V resultant W_diff0_L4_H03e0 W_common0_L4_H03e0 degree 419 gcd degree 155
+V resultant W_diff0_L4_H03e1 W_common1_W_diff0 degree 556 gcd degree 35
+X=1, Z!=0, factor 160*U^2 - 1262*U + 2491: 17 generators in 3 variables; input 436 terms, 40434 chars; cofactors 135 terms, 647806 chars; OK; script sha256 a774118b4933c451; Singular 4.4.1 /usr/bin/Singular; 0.6 s; peak 0.14 GB
+X=1, Z!=0, factor 12*U - 53: 17 generators in 3 variables; input 197 terms, 13548 chars; cofactors 38 terms, 29137 chars; OK; script sha256 2c18fee36fb2759c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.14 GB
+X=1, Z!=0, factor 224*U^2 - 1738*U + 3393: 17 generators in 3 variables; input 392 terms, 40832 chars; cofactors 142 terms, 538417 chars; OK; script sha256 d37c6dd275a8e64f; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 0.14 GB
+X=1, Z!=0, factor 2184*U^2 - 17876*U + 36297: 17 generators in 3 variables; input 490 terms, 92039 chars; cofactors 160 terms, 861263 chars; OK; script sha256 1c487b87eab78876; Singular 4.4.1 /usr/bin/Singular; 1.0 s; peak 0.14 GB
+DONE 6 unit identities measured
