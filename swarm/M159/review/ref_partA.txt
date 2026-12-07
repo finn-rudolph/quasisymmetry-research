@@ -1,0 +1,32 @@
+== Part A (exact): radial depths and the velocity-top layer
+row  0 L4_H03/0: vdeg 4=nominal True, depths 0..10, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 2
+row  1 L4_H03/1: vdeg 5=nominal True, depths 0..13, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 2
+row  2 L4_H03/2: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row  3 L5_W12/0: vdeg 5=nominal True, depths 0..13, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 2
+row  4 L5_W12/1: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row  5 L5_W12/2: vdeg 7=nominal True, depths 0..19, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row  6 L5_W21/0: vdeg 5=nominal True, depths 0..13, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 2
+row  7 L5_W21/1: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row  8 L5_W21/2: vdeg 7=nominal True, depths 0..19, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row  9 L5_H04/0: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 10 L5_H04/1: vdeg 7=nominal True, depths 0..19, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 11 L5_H04/2: vdeg 8=nominal True, depths 0..22, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 4
+row 12 L5_H13/0: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 13 L5_H13/1: vdeg 7=nominal True, depths 0..19, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 14 L5_H13/2: vdeg 8=nominal True, depths 0..22, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 4
+row 15 L5_H22/0: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 16 L5_H22/1: vdeg 7=nominal True, depths 0..19, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 17 L5_H22/2: vdeg 8=nominal True, depths 0..22, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 4
+row 18 L5_H31/0: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 19 L5_H31/1: vdeg 7=nominal True, depths 0..19, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 20 L5_H31/2: vdeg 8=nominal True, depths 0..22, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 4
+row 21 L5_H40/0: vdeg 6=nominal True, depths 0..16, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 22 L5_H40/1: vdeg 7=nominal True, depths 0..19, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 3
+row 23 L5_H40/2: vdeg 8=nominal True, depths 0..22, d0 profile-free True, d1 empty True; top layer: other consts -, top = t^nu cd f(a,u,v,eta,G) True, a^(2j)|G^j True, G^0=depth0 True, G-deg 4
+first depths: {'hF': 2, 'omG': 2, 'omF': 3, 'lGG': 4, 'hFF': 5, 'lFG': 5, 'lFF': 6, 'mGGG': 6, 'mFGG': 7, 'hFFF': 8, 'mFFG': 8, 'mFFF': 9, 'hFFFF': 11}
+depth of g = omF-4: 3; of k = 2 lFG + omF omG: min(5, 3+2) = 5
+PART A ALL OK
+
+real	0m1.002s
+user	0m0.859s
+sys	0m0.112s

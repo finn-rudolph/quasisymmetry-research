@@ -1,0 +1,6 @@
+exact support, p_v: terms of depth >= 7 and local degree <= 4: 4059; outside (h^3,h^2m,hm^3): 0
+exact support, p_u: terms of depth >= 7 and local degree <= 4: 4059; outside (h^3,h^2m,hm^3): 0
+[zero] p_v prime 998244353: [(2, 'already in I0+m^5'), (3, 'solved, psi_3 has 23 terms'), (4, 'already in I0+m^5'), (5, 'already in I0+m^5'), (6, 'solved, psi_6 has 16 terms')]
+[random] p_v prime 998244353: [(2, 'solved, psi_2 has 23 terms'), (3, 'solved, psi_3 has 23 terms'), (4, 'solved, psi_4 has 16 terms'), (5, 'solved, psi_5 has 16 terms'), (6, 'solved, psi_6 has 16 terms')]
+[zero] p_u prime 998244353: [(2, 'already in I0+m^5'), (3, 'solved, psi_3 has 23 terms'), (4, 'already in I0+m^5'), (5, 'already in I0+m^5'), (6, 'solved, psi_6 has 16 terms')]
+[random] p_u prime 998244353: [(2, 'solved, psi_2 has 23 terms'), (3, 'solved, psi_3 has 23 terms'), (4, 'solved, psi_4 has 16 terms'), (5, 'solved, psi_5 has 16 terms'), (6, 'solved, psi_6 has 16 terms')]

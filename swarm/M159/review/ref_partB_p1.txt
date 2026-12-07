@@ -1,0 +1,28 @@
+
+== Part B, prime 998244353, general position (t0,c0,d0) random
+[random] p_v: dims full [17, 10, 16, 17] state-limit [17, 10, 16, 17]; Hilbert R/(I+m^j) full [1, 4, 8, 12, 17] state-limit [1, 4, 8, 12, 17]
+   monomials in I0+m^5: 24; equal to (h^3, h^2 m, h m^3)+m^5: True
+   P+ local order per row: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1]; rows with P+ not in I0+m^5: 24/24
+   state limit + P+ of h-layer k alone, k=0..3: [[16, 10, 15, 16], [15, 10, 15, 15], [16, 10, 16, 16], [17, 10, 16, 17]]
+   depth >= 7 support (at this point) inside the monomial part of I0+m^5: True
+   contact tangent space (xi(h) in (h): True): rank 25 of 242 fields in 408; depth layer trivial to first order: [(2, True), (3, True), (4, True), (5, True), (6, False)]; P+ as a whole: False
+   contact tangent space (xi(h) in (h): False): rank 30 of 276 fields in 408; depth layer trivial to first order: [(2, True), (3, True), (4, True), (5, True), (6, False)]; P+ as a whole: False
+[random] p_u: dims full [17, 10, 16, 17] state-limit [17, 10, 16, 17]; Hilbert R/(I+m^j) full [1, 4, 8, 12, 17] state-limit [1, 4, 8, 12, 17]
+   monomials in I0+m^5: 24; equal to (h^3, h^2 m, h m^3)+m^5: True
+   P+ local order per row: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1]; rows with P+ not in I0+m^5: 24/24
+   state limit + P+ of h-layer k alone, k=0..3: [[16, 10, 15, 16], [15, 10, 15, 15], [16, 10, 16, 16], [17, 10, 16, 17]]
+   depth >= 7 support (at this point) inside the monomial part of I0+m^5: True
+   contact tangent space (xi(h) in (h): True): rank 25 of 242 fields in 408; depth layer trivial to first order: [(2, True), (3, True), (4, True), (5, True), (6, False)]; P+ as a whole: False
+   contact tangent space (xi(h) in (h): False): rank 30 of 276 fields in 408; depth layer trivial to first order: [(2, True), (3, True), (4, True), (5, True), (6, False)]; P+ as a whole: False
+[zero] p_v: dims full [17, 10, 16, 17] state-limit [17, 10, 16, 17]; Hilbert R/(I+m^j) full [1, 4, 8, 12, 17] state-limit [1, 4, 8, 12, 17]
+   alone [(3, [15, 10, 14, 15]), (6, [15, 10, 14, 15]), (9, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
+   cumul [(3, [15, 10, 14, 15]), (6, [17, 10, 16, 17]), (9, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
+[zero] p_u: dims full [17, 10, 16, 17] state-limit [17, 10, 16, 17]; Hilbert R/(I+m^j) full [1, 4, 8, 12, 17] state-limit [1, 4, 8, 12, 17]
+   alone [(3, [15, 10, 14, 15]), (6, [15, 10, 14, 15]), (9, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
+   cumul [(3, [15, 10, 14, 15]), (6, [17, 10, 16, 17]), (9, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
+[omF=4] p_v: dims full [17, 10, 16, 17] state-limit [17, 10, 16, 17]; Hilbert R/(I+m^j) full [1, 4, 8, 12, 17] state-limit [1, 4, 8, 12, 17]
+   alone [(2, [17, 10, 16, 17]), (3, [16, 10, 16, 16]), (4, [17, 10, 16, 17]), (5, [17, 10, 16, 17]), (6, [16, 10, 16, 16]), (7, [17, 10, 16, 17]), (8, [17, 10, 16, 17]), (9, [17, 10, 16, 17]), (10, [17, 10, 16, 17]), (11, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
+   cumul [(2, [17, 10, 16, 17]), (3, [16, 10, 16, 16]), (4, [16, 10, 16, 16]), (5, [16, 10, 16, 16]), (6, [17, 10, 16, 17]), (7, [17, 10, 16, 17]), (8, [17, 10, 16, 17]), (9, [17, 10, 16, 17]), (10, [17, 10, 16, 17]), (11, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
+[omF=4] p_u: dims full [17, 10, 16, 17] state-limit [17, 10, 16, 17]; Hilbert R/(I+m^j) full [1, 4, 8, 12, 17] state-limit [1, 4, 8, 12, 17]
+   alone [(2, [17, 10, 16, 17]), (3, [16, 10, 16, 16]), (4, [17, 10, 16, 17]), (5, [17, 10, 16, 17]), (6, [16, 10, 16, 16]), (7, [17, 10, 16, 17]), (8, [17, 10, 16, 17]), (9, [17, 10, 16, 17]), (10, [17, 10, 16, 17]), (11, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
+   cumul [(2, [17, 10, 16, 17]), (3, [16, 10, 16, 16]), (4, [16, 10, 16, 16]), (5, [16, 10, 16, 16]), (6, [17, 10, 16, 17]), (7, [17, 10, 16, 17]), (8, [17, 10, 16, 17]), (9, [17, 10, 16, 17]), (10, [17, 10, 16, 17]), (11, [17, 10, 16, 17]), (12, [17, 10, 16, 17])]
