@@ -22,7 +22,10 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   repository, Astra max, cores 0-13, 5 h, cluster. Show the brief to the user before launch.
 - **Q1, Q2** (checking agents, not lanes; Agent tool, Opus xhigh, cores 14-15 shared with S2, 1 GB each; started 6 Dec
   21:2x): candidates 6 (Question A on flat tubes [d1f7594a]) and 7 ([9ff16166]); prompts and REVIEW.md in
-  `rounds/R17/check_question_A/`, `rounds/R17/check_9ff16166/`. Their graph proposals go to the round's merge.
+  `rounds/R17/check_question_A/`, `rounds/R17/check_9ff16166/`. **They become lanes (the user, 6 Dec):** when each
+  ends, before its referee: `git mv` its directory to `swarm/M143/` (Q1) or `swarm/M144/` (Q2), PROMPT.md to BRIEF.md,
+  its REVIEW.md to result.md, its review/ to work/ (the referee writes REVIEW.md and review/); a row in the lanes
+  table; then the usual lane referee (`rules/REFEREE.md`) on cores 14-15.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
@@ -69,7 +72,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Notes
 
-- Next free IDs: M143 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M145 (Claude; M143, M144 reserved for Q1, Q2), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.
