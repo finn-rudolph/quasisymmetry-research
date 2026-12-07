@@ -20,8 +20,9 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **X89** ended 22:05 (44 min): claims N = 0 at every complex profile, h_F = 0 included (CLAIM; char-0 certificates,
   still computer algebra but one uniform set). Referee running since 22:09 (Agent tool, Opus xhigh, cores 0-9 via
   `swarm/.state/X89.cores`, 3 GB).
-- **M148 brief writer** (Agent tool, Opus xhigh, cores 10-13, 1 GB; started 22:09): S2-3, geometric dominance;
-  lane: independent, Fable, 3 h, cores 10-13, 1.5 GB.
+- **M148** (independent lane, Fable xhigh, cores 10-13, 1.5 GB; started 6 Dec 22:36, until 01:36 plus the final
+  turn): S2-3, geometric dominance; rows copied into `~/Code/lanes/M148/rows`. When it ends: `--collect M148`, then
+  its referee.
 - **M143 ENDED** (referee 21:37): Question A answered yes, ACCEPTED. For the merge: [d1f7594a] proved, the new
   local-form fact, and [79ea58dd]'s citation (M126 Theorem 3, not 4; also `swarm/X80/REVIEW.md` l. 74, 149). Its
   pressure proposal is parked in LANES.md.
@@ -47,7 +48,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-9 X89's referee, 10-13 M148's brief writer, 14-15 M146, the referee of M145, the brief writers of M149 and M150 (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, the referee of M145, the brief writers of M149 and M150 (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
