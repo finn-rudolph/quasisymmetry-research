@@ -1,0 +1,60 @@
+walk 0: end point beta/scale=-0.0496 hF=-1.0175 [3s]
+--- walk 0: beta = 0 not solved; distance 0.620: par (t,cR,cI,omF,omG,lFG,lGG) = [ 1.7600369461, -0.9947916952, -0.2556158925,  1.5713997778, -4.7176359735,
+  0.0613536537, -0.4549740177]
+    hF=-0.93886164 hFF=-41.054915 lFF=-110.381027 hFFF=1937.042028 (imag parts of solved constants <= 2.1e-11)
+    |D(P0)|=8.7e-13  real-structure defect 2.2e-15  |R0(P0)|=7.6e-12  Im dR0 3.1e-11  Im R0'' 4.7e-11
+    eigenvalues of J: [-9.00994e+00+0.j      -3.55133e-01-0.72844j -3.55133e-01+0.72844j
+ -3.04976e-08-2.40568j -3.04976e-08+2.40568j  1.84204e+00+0.j
+  7.74423e+00+0.j     ]  (min |ev| 0.810)
+    centre pair nu=2.40568185 (Re -3.0e-08); |dR0.V|/|dR0| = 1.9e-05
+    beta=-3.242445e-05  (terms: R0'' part -2.3381e+02, J^-1 D'' part -2.3381e+02; beta/scale=-6.934e-08);  <g2>=4.0862e-01;  Lam(P0) = <g2>/beta = -1.2602e+04
+walk 1: end point beta/scale=-0.0463 hF=-3.9585 [6s]
+--- walk 1: beta = 0 not solved; distance 2.880: par (t,cR,cI,omF,omG,lFG,lGG) = [ 3.91529586  , -0.1823270814,  0.3425464874,  1.2263042834,  3.1676672209,
+ -0.054114059 , -0.2344297096]
+    hF=-9.83188564 hFF=123.137212 lFF=1371.212450 hFFF=35375.626714 (imag parts of solved constants <= 1.2e-10)
+    |D(P0)|=4.0e-11  real-structure defect 5.7e-14  |R0(P0)|=8.2e-11  Im dR0 3.5e-10  Im R0'' 4.9e-10
+    eigenvalues of J: [-6.76635e+00+0.j      -3.75376e+00-5.22875j -3.75376e+00+5.22875j
+ -1.52203e-04-3.95913j -1.52203e-04+3.95913j  4.26707e+00+0.j
+  9.92980e+00+0.j     ]  (min |ev| 3.959)
+    centre pair nu=3.95913485 (Re -1.5e-04); |dR0.V|/|dR0| = 4.5e-04
+    beta=-4.641285e+01  (terms: R0'' part 1.1601e+03, J^-1 D'' part 1.2065e+03; beta/scale=-1.961e-02);  <g2>=1.7739e-01;  Lam(P0) = <g2>/beta = -3.8219e-03
+walk 2: end point beta/scale=-0.0516 hF=-1.0927 [10s]
+--- walk 2: beta = 0 not solved; distance 0.407: par (t,cR,cI,omF,omG,lFG,lGG) = [ 1.7744460955, -1.0011514474, -0.2571376545,  1.497319052 , -4.8058008144,
+  0.0407815966,  0.0611971498]
+    hF=-0.96454969 hFF=-42.192051 lFF=-116.645901 hFFF=2067.692824 (imag parts of solved constants <= 1.4e-11)
+    |D(P0)|=2.0e-12  real-structure defect 1.4e-14  |R0(P0)|=4.5e-12  Im dR0 5.1e-11  Im R0'' 1.0e-10
+    eigenvalues of J: [-9.08003e+00+0.j      -3.54633e-01-0.7302j  -3.54633e-01+0.7302j
+  4.29518e-15-2.43014j  4.29518e-15+2.43014j  1.85611e+00+0.j
+  7.80117e+00+0.j     ]  (min |ev| 0.812)
+    centre pair nu=2.43014371 (Re 4.3e-15); |dR0.V|/|dR0| = 5.8e-05
+    beta=3.055334e-11  (terms: R0'' part -2.3823e+02, J^-1 D'' part -2.3823e+02; beta/scale=6.413e-14);  <g2>=4.0737e-01;  Lam(P0) = <g2>/beta = 1.3333e+10
+walk 3: end point beta/scale=-0.0365 hF=-4.3102 [14s]
+--- walk 3: beta = 0 not solved; distance 2.275: par (t,cR,cI,omF,omG,lFG,lGG) = [ 3.4381005508, -0.1228975291,  0.3266674989,  1.7888524057,  2.8843721683,
+  0.1345050761, -0.0186044078]
+    hF=-7.26765735 hFF=50.842232 lFF=578.885344 hFFF=12786.684708 (imag parts of solved constants <= 5.8e-11)
+    |D(P0)|=1.8e-11  real-structure defect 2.8e-14  |R0(P0)|=5.8e-11  Im dR0 8.7e-11  Im R0'' 3.5e-10
+    eigenvalues of J: [-5.18243+0.j      -3.85653-4.092j   -3.85653+4.092j    0.01802-3.65488j
+  0.01802+3.65488j  3.53254+0.j       9.25355+0.j     ]  (min |ev| 3.533)
+    centre pair nu=3.65488406 (Re 1.8e-02); |dR0.V|/|dR0| = 3.7e-05
+    beta=-2.090007e+01  (terms: R0'' part 4.8247e+02, J^-1 D'' part 5.0337e+02; beta/scale=-2.120e-02);  <g2>=1.7127e-01;  Lam(P0) = <g2>/beta = -8.1947e-03
+walk 4: end point beta/scale=-0.0549 hF=-1.0270 [18s]
+--- walk 4: beta = 0 SOLVED; distance 5.926: par (t,cR,cI,omF,omG,lFG,lGG) = [ 1.5940950059, -1.4556631848, -1.2126094255,  5.3265814156, -8.572711979 ,
+  1.2144280255, -1.5558272885]
+    hF=-1.79737617 hFF=-195.037773 lFF=-151.790103 hFFF=16038.300130 (imag parts of solved constants <= 8.0e-10)
+    |D(P0)|=4.9e-12  real-structure defect 8.5e-14  |R0(P0)|=2.5e-10  Im dR0 6.4e-10  Im R0'' 7.0e-10
+    eigenvalues of J: [-1.15385e+01+0.j      -4.85265e-01-4.19432j -4.85265e-01+4.19432j
+ -1.01016e-13-0.86391j -1.01016e-13+0.86391j  2.67472e+00+0.j
+  9.77069e+00+0.j     ]  (min |ev| 0.864)
+    centre pair nu=0.86391101 (Re -1.0e-13); |dR0.V|/|dR0| = 9.9e-15
+    beta=1.276590e-09  (terms: R0'' part -9.8787e+02, J^-1 D'' part -9.8787e+02; beta/scale=6.461e-13);  <g2>=2.8760e-02;  Lam(P0) = <g2>/beta = 2.2529e+07
+walk 5: end point beta/scale=-0.0511 hF=-3.6461 [21s]
+--- walk 5: beta = 0 not solved; distance 5.724: par (t,cR,cI,omF,omG,lFG,lGG) = [5.8502060612, 0.0586038178, 0.4437389471, 4.5452036847, 2.3312483534,
+ 0.4042369802, 0.3615174316]
+    hF=-23.82731622 hFF=451.715452 lFF=9443.903940 hFFF=331935.349133 (imag parts of solved constants <= 2.3e-10)
+    |D(P0)|=8.7e-10  real-structure defect 5.7e-14  |R0(P0)|=1.2e-10  Im dR0 3.7e-09  Im R0'' 3.7e-09
+    eigenvalues of J: [-1.35765e+01+0.j      -2.12467e+00-5.63712j -2.12467e+00+5.63712j
+  1.49866e-02-7.43671j  1.49866e-02+7.43671j  2.11711e+00+0.j
+  1.56913e+01+0.j     ]  (min |ev| 2.117)
+    centre pair nu=7.43671461 (Re 1.5e-02); |dR0.V|/|dR0| = 2.6e-04
+    beta=-3.069411e+01  (terms: R0'' part 2.2373e+03, J^-1 D'' part 2.2680e+03; beta/scale=-6.813e-03);  <g2>=2.2957e-01;  Lam(P0) = <g2>/beta = -7.4792e-03
+[done in 30s]

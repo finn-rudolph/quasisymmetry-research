@@ -1,0 +1,6 @@
+D_u: 31 terms; exponents min [-1 -1 -1  0  0  0  0] max [1 1 1 2 2 1 1]; radial weight in [-3, 2]
+D_e: 105 terms; exponents min [-2 -2 -2  0  0  0  0] max [2 1 1 2 2 2 1]; radial weight in [-5, 3]
+R0: 479 terms; exponents min [ 0 -1 -1  0  0  0  0] max [5 4 4 4 3 3 2]; radial weight in [-2, 8]
+D^1 R0: 1438 terms; exponents min [-1 -2 -2  0  0  0  0] max [6 5 5 5 4 4 2]; radial weight in [-4, 9]
+D^2 R0: 3562 terms; exponents min [-2 -3 -3  0  0  0  0] max [7 6 6 6 5 5 2]; radial weight in [-6, 10]
+D^3 R0: 7925 terms; exponents min [-3 -4 -4  0  0  0  0] max [8 7 7 7 6 6 3]; radial weight in [-8, 11]
