@@ -1,0 +1,3 @@
+STATUS 21:23 | now: testing position degenerations and local charts | since last: read brief, raw engines and existing bounds | next: identify a small special fibre with a uniform comparison
+
+The target is [866bc8b6] for the 24 specified generators, at all fixed profiles. I will first look for a torus weight that preserves the velocity boundary while simplifying the affine rows. At the two conic branches the cover can be taken last: the ordinary charts in eta have half the local finite lengths. The isotropic state degeneration and the X78 corrected equations remain available if the alternative weights leave affine points. The brief's finite-field samples are diagnostics only.
