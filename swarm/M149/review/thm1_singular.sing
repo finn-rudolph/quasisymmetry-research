@@ -1,0 +1,40 @@
+// Referee check of (A1), (A1'), (A2), (A2') of M149 result.md Theorem 1, in Singular (second engine).
+// Reads the chart field and rows from swarm/M149/attach/rows (byte copies of M146's).
+ring R = 0, (t,ti,c,ci,d,di,a,u,v,e,r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+short = 0;
+ideal TOR = t*ti-1, c*ci-1, d*di-1;
+ideal STOR = std(TOR);
+execute(read("/home/d92/Code/mhd/swarm/M149/attach/rows/field.txt"));
+execute(read("/home/d92/Code/mhd/swarm/M149/attach/rows/rows_chart.txt"));
+proc Dx(poly f)
+{
+  poly Dti = -ti^2*D_t; poly Dci = -ci^2*D_c; poly Ddi = -di^2*D_d;
+  return(diff(f,t)*D_t + diff(f,ti)*Dti + diff(f,c)*D_c + diff(f,ci)*Dci + diff(f,d)*D_d + diff(f,di)*Ddi
+         + diff(f,a)*D_a + diff(f,u)*D_u + diff(f,v)*D_v + diff(f,e)*D_e);
+}
+// own check that the first four components of D are as in the statement
+poly sg = dl*t + 2*(c-d);
+"Dt ok:", reduce(D_t - t*(2*(c+d-a)-dl*t), STOR) == 0;
+"Dc ok:", reduce(D_c - c*(u+sg), STOR) == 0;
+"Dd ok:", reduce(D_d - d*(v-sg), STOR) == 0;
+"Da ok:", reduce(D_a - (hF - a^2 - 2*dl*t*c), STOR) == 0;
+poly b = a + dl*t;
+poly mu  = c*u - 2*c*d - dl*omG/6;
+poly mub = d*v - 2*c*d + dl*omG/6;
+poly nu  = ti*(10*c*u - 2*d*v - 16*c*d - 2*dl*omG);
+poly nub = ti*(10*d*v - 2*c*u - 16*c*d + 2*dl*omG);
+poly A1  = R4_H13 - 4*ti*R3_H04 - t*c*R1_W12 + mu*R0_Xi;
+"A1 residual size:", size(reduce(A1, STOR));
+poly A1b = R6_H31 - 4*t*R7_H40 + d*R2_W21 + mub*ti^2*R0_Xi;
+"A1' residual size:", size(reduce(A1b, STOR));
+poly A2  = Dx(R1_W12) + (a+4*c)*R1_W12 + 4*t*c*R2_W21 + 24*ti^2*R3_H04 - 4*R5_H22 - nu*R0_Xi;
+"A2 residual size:", size(reduce(A2, STOR));
+poly A2b = -t*Dx(R2_W21) - D_t*R2_W21 - t*(b+4*d)*R2_W21 - 4*d*R1_W12 + 24*t^2*R7_H40 - 4*R5_H22 - nub*R0_Xi;
+"A2' residual size:", size(reduce(A2b, STOR));
+// controls: a wrong multiplier must give a nonzero residual
+"control (A1 with mu+1):", size(reduce(A1 + R0_Xi, STOR));
+"control (A2 without the R3 term):", size(reduce(A2 - 24*ti^2*R3_H04, STOR));
+// R0 does not involve the five level-5 constants; R1..R7 are affine in them
+"R0 free of level-5 constants:", (diff(R0_Xi,hFFFF)==0) && (diff(R0_Xi,mFFF)==0) && (diff(R0_Xi,mFFG)==0) && (diff(R0_Xi,mFGG)==0) && (diff(R0_Xi,mGGG)==0);
+"D free of hFFF and level-5 constants:", (diff(D_e,hFFF)==0) && (diff(D_e,hFFFF)==0) && (diff(D_e,mFFF)==0) && (diff(D_e,mGGG)==0) && (diff(D_u,hFFF)==0);

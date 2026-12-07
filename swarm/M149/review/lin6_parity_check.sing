@@ -1,0 +1,46 @@
+// Referee check of two relations claimed in M149 result.md Prop. 9 (lin6.sing prints wrong checks for them).
+// Run from a copy of swarm/M149/lane after 'Singular -q < work/q0/lin3.sing' (which writes work/q0/lin3.out):
+//   Singular -q < lin6_parity_check.sing
+// Reversible case at the quadrupole-free helix: the five real conditions for a periodic mode e^{i nu s},
+// nu != 0, nu^2 != 4 mu^2, as polynomials in (N = nu^2, mu, omF, lGG, mFGG).  Written to lin6.out and lin6.ms.
+ring S = 0,(I,lam,nu,mu,mui,omF,omG,lFG,lGG,mFFF,mFFG,mFGG,mGGG,hFFFF,N),dp;
+execute(read("work/q0/lin3.out"));
+ideal rel = I^2+1, mu*mui-1; rel = std(rel);
+proc rev(poly f) {
+  poly g = subst(f, omG, 0); g = subst(g, lFG, 0); g = subst(g, mFFG, 0); g = subst(g, mGGG, 0); g = subst(g, lam, I*nu);
+  return(reduce(g, rel));
+}
+proc rpart(poly f) { return(subst(f, I, 0)); }
+proc ipart(poly f) { return(subst(f - subst(f, I, 0), I, 1)); }
+poly b1 = ipart(rev(r1b));                              // = (2 mui) mFFF + ...
+poly MFFF = reduce(-(b1 - 2*mui*mFFF)*mu/2, rel);
+poly b5 = rpart(reduce(subst(rev(r5b), mFFF, MFFF), rel));   // = -(1/4) mui^2 hFFFF + ...
+poly HFFFF = reduce(4*mu^2*(b5 + mui^2*hFFFF/4), rel);
+proc sb(poly f) { return(reduce(subst(subst(rev(f), mFFF, MFFF), hFFFF, HFFFF), rel)); }
+"check base R1, R2, R5:"; sb(r1b); sb(r2b); sb(r5b);
+poly c3q = sb(c3Q); poly c3qb = sb(c3Qb);
+proc mnr(poly rQ, poly rQb) { return(reduce((sb(rQ)*c3qb - sb(rQb)*c3q)*mu^8, rel)); }
+proc strip(poly f, int withnu) {
+  // divide by nu (if withnu) and by (nu^2 - 4 mu^2); result must be exact
+  poly g = f;
+  if (withnu) { g = g / nu; }
+  g = g / (nu^2 - 4*mu^2);
+  return(g);
+}
+poly G4 = ipart(mnr(w11Q, w11Qb)); poly G0 = rpart(mnr(r0Q, r0Qb)); poly G1 = ipart(mnr(r1Q, r1Qb)); poly G2 = ipart(mnr(r2Q, r2Qb)); poly G5 = rpart(mnr(r5Q, r5Qb));
+"mui-free:"; deg(G4, intvec(0,0,0,0,1,0,0,0,0,0,0,0,0,0,0)), deg(G0, intvec(0,0,0,0,1,0,0,0,0,0,0,0,0,0,0)), deg(G1, intvec(0,0,0,0,1,0,0,0,0,0,0,0,0,0,0)), deg(G5, intvec(0,0,0,0,1,0,0,0,0,0,0,0,0,0,0));
+poly e4 = strip(G4, 1); poly e0 = strip(G0, 1); poly e1 = strip(G1, 0); poly e2 = strip(G2, 0); poly e5 = strip(G5, 1);
+"exactness of the divisions:"; G4 - e4*nu*(nu^2-4*mu^2), G0 - e0*nu*(nu^2-4*mu^2), G1 - e1*(nu^2-4*mu^2), G5 - e5*nu*(nu^2-4*mu^2);
+// even/odd parts in nu
+proc evp(poly f) { return((f + subst(f, nu, -nu))/2); }
+proc odp(poly f) { return((f - subst(f, nu, -nu))/2); }
+"parities: e4 odd part, e5 odd part, e2 + e1(-nu):"; odp(e4), odp(e5), e2 + subst(e1, nu, -nu);
+poly f1 = e4;                 // even
+poly f2 = evp(e0);            // even part of e0  (odd part of e0 is a multiple of nu*e4, checked below)
+proc evp(poly f) { return((f + subst(f, nu, -nu))/2); }
+proc odp(poly f) { return((f - subst(f, nu, -nu))/2); }
+poly e1m = subst(e1, nu, -nu);
+"R2 minor vs R1 minor: e2*mu + e1(-nu) =", e2*mu + e1m;
+"lin6.sing's own check e2 + e1(-nu) has size", size(e2 + e1m);
+list Lq = division(odp(e0), nu*e4);
+"R0: odd part of e0 = q * nu * e4 with q =", Lq[1][1,1], "remainder", Lq[2][1];

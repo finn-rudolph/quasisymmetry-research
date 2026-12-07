@@ -15,4 +15,4 @@ open item here (the user, 6 Dec).
 | S2-6 | Formalization scoping | - | open; after S2-2, S2-4, S2-5 |
 | S2-7 | The top-degree limit system | - | dropped: X89 succeeded |
 | S2-8 | A literature lane | M151 (in the repository, Opus; replaces the stopped independent M150) | done: referee 7 Dec 01:28 (no published statement implies (N); levels 2-3 = published QS1/QS2 up to the flux label; two cites; one published lemma = D-regular place); five small fixes by the lane |
-| S2-9 | Exploratory: use the closed axis earlier | M149 (independent, Fable) | ended 7 Dec 02:02, (P) not proved (local rigidity only); referee running |
+| S2-9 | Exploratory: use the closed axis earlier | M149 (independent, Fable) | done: (P) not proved (referee 7 Dec 02:33); local rigidity near helices with q != 0 ACCEPTED; the linearisation is not rigid at six q = 0 helices (ACCEPTED); no further lane recommended |

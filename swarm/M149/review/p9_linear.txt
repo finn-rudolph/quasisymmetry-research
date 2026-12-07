@@ -1,0 +1,41 @@
+parsed and truncated the ten q-form rows: 24.6 s
+base relation from C3: hFF = -mu**2*omF - mu**2
+base relation from W11: lFF = -lGG*mu**2 + mu**3/2 - omF**2 + 6*omF - 12
+base relation from R0_Xi: hFFF = 2*lGG*mu**4 - mu**5/2 + 3*mu**2*omF**2 - 31*mu**2*omF + 66*mu**2
+base relation from R1_W12: mFFF = lGG*mu**2 - mFGG*mu**2 - 4*mu**3*omF**2 + 51*mu**3*omF/2 - 73*mu**3/2 + 2*omF**3 - 18*omF**2 + 54*omF - 48
+base relation from R5_H22: hFFFF = -lGG*mu**4*omF + 26*lGG*mu**4 + 3*mFGG*mu**4 + 36*mu**5*omF**2 - 296*mu**5*omF + 1205*mu**5/2 - 4*mu**2*omF**2 + 26*mu**2*omF - 42*mu**2
+base value of C3 after the five relations: 0
+base value of W11 after the five relations: 0
+base value of R0_Xi after the five relations: 0
+base value of R1_W12 after the five relations: 0
+base value of R2_W21 after the five relations: 0
+base value of R3_H04 after the five relations: 0
+base value of R4_H13 after the five relations: 0
+base value of R5_H22 after the five relations: 0
+base value of R6_H31 after the five relations: 0
+base value of R7_H40 after the five relations: 0
+lane's formula for hFF agrees: True
+lane's formula for lFF agrees: True
+lane's formula for hFFF agrees: True
+lane's formula for mFFF agrees: True
+lane's formula for hFFFF agrees: True
+linear forms built: 42.1 s
+helix 1: mu=0.0918619676444 nu=0.0813827733058 omF=3.95164994491 lGG=2.55443855974 mFGG=-10.1013903124 hF=-0.0084386211  |all 18 real residuals|=9.43e-50
+   normalised minors (W11, R0..R7): ['1.86e-50', '1.27e-50', '2.57e-50', '2.67e-50', '3.34e-50', '2.5e-50', '5.19e-50', '4.01e-50', '3.11e-50']
+   C3 form coefficients (cQ, cQb): (0.0 + 13.503528j) (0.0 - 31.631455j)
+helix 2: mu=0.534945774492 nu=0.824971253361 omF=4.75735340231 lGG=-1.90036578516 mFGG=6.22835349008 hF=-0.28616698  |all 18 real residuals|=2.38e-49
+   normalised minors (W11, R0..R7): ['9.27e-50', '2.46e-50', '1.23e-49', '7.09e-50', '8.14e-50', '1.19e-49', '4.15e-51', '7.01e-50', '3.8e-50']
+   C3 form coefficients (cQ, cQb): (0.0 - 3.2084135j) (0.0 - 13.327477j)
+helix 3: mu=0.54818612623 nu=0.644421439205 omF=4.45651681888 lGG=-2.60919960944 mFGG=9.9620625541 hF=-0.30050803  |all 18 real residuals|=3.13e-49
+   normalised minors (W11, R0..R7): ['1.53e-49', '1.78e-49', '1.1e-49', '6.33e-50', '6.26e-50', '1.4e-49', '5.11e-50', '2.01e-50', '1.81e-50']
+   C3 form coefficients (cQ, cQb): (0.0 - 0.77816683j) (0.0 - 6.5021392j)
+helix 4: mu=0.664700818399 nu=0.18565644251 omF=4.60949687905 lGG=-2.49228947724 mFGG=11.0493931984 hF=-0.44182718  |all 18 real residuals|=8.4e-50
+   normalised minors (W11, R0..R7): ['1.9e-50', '5.25e-50', '2.67e-50', '2.54e-50', '5.9e-51', '9.36e-51', '2.43e-50', '2.64e-50', '3.41e-50']
+   C3 form coefficients (cQ, cQb): (0.0 + 0.5300452j) (0.0 - 1.8928599j)
+helix 5: mu=0.673524746913 nu=5.48276735532 omF=6.01931000092 lGG=-69.1972135991 mFGG=-825.058713917 hF=-0.45363558  |all 18 real residuals|=1.08e-48
+   normalised minors (W11, R0..R7): ['1.6e-50', '1.07e-50', '4.7e-50', '1.05e-48', '3.6e-50', '1.48e-50', '1.95e-49', '1.08e-49', '4.97e-50']
+   C3 form coefficients (cQ, cQb): (0.0 - 19.926677j) (0.0 - 1.1101983j)
+helix 6: mu=1.54587508471 nu=3.53276728881 omF=4.25673466847 lGG=0.0826489802793 mFGG=-23.5704106722 hF=-2.3897298  |all 18 real residuals|=2.71e-47
+   normalised minors (W11, R0..R7): ['5.11e-49', '1.28e-48', '9.86e-49', '9.29e-49', '1.04e-48', '9.88e-49', '9.56e-48', '1.3e-47', '2.17e-47']
+   C3 form coefficients (cQ, cQb): (0.0 - 0.69383492j) (0.0 + 0.22079964j)
+done: 45.1 s

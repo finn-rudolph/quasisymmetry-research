@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 02:06.
+22:03 on merge c468a64. Written 7 Dec 02:36.
 
 ## Aim of round 17 (the user)
 
@@ -10,17 +10,15 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running** (no lanes; two referees):
+- **Running** (no lanes; one referee):
   - Referee of M146 (S2-1, invariant curves and surfaces; Opus, cores 4-13), since 01:34;
     `swarm/.state/M146-ref.agent`. M146 ended 01:32 without the full statement, collected 7af7bf5.
-  - Referee of M149 (S2-9, periodic orbits; Opus, cores 0-3 and 14-15), since 02:05; `swarm/.state/M149-ref.agent`.
-    M149 ended 02:02 without (P), collected 740e7af.
   - When an independent lane ends: `independent_lane.sh --collect <ID>`, commit, then its referee on its cores.
 - **Next, without asking:** S2-5 (valuation lemma, certificate format) once M146's referee has reported (M148's
   has); S2-6 (formalization scoping) after S2-5. Everything else needs the user's go first (below).
-- **Ended this round:** S2, M143, M144, M145, M147, M148, M151, X89 (refereed); M146, M149 (referees running);
+- **Ended this round:** S2, M143, M144, M145, M147, M148, M149, M151, X89 (refereed); M146 (referee running);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-3 and 14-15 M149's referee, 4-13 M146's referee, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-3 and 14-15 free, 4-13 M146's referee, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -61,12 +59,15 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Open for the user
 
-- Rule suggestions: `rules/INDEPENDENT_LANE.md` should tell lanes to save cited outputs as `.txt`, since
-  `.gitignore` ignores `*.out` (M148's outputs are not in git; M148 referee); ORCH.md Models wording (Fable only for
-  new, hard research); the scratch file-count limit in CLUSTER.md; RECORD.md's grade source for paused lanes and late
-  cluster results; KNOWN_THEOREMS update in rules/close/.
+- Rule suggestions:
+  - `rules/INDEPENDENT_LANE.md`: save cited outputs as `.txt`, since `.gitignore` ignores `*.out`, `*.log`, `*.pkl`
+    (M148's and M149's cited outputs are not in git; their referees).
+  - A fail-closed Singular runner in the independent-lane package (M149 referee: a `?` error line went unnoticed).
+  - Brief writers check lanes accepted earlier in the same round (M149 referee: M145's reduction was re-derived).
+  - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
+    RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
 - New lane candidates awaiting the user's go: X89-a, X89-b, M145-a, M145-b, M148-a, M148-b,
-  M151-a, M151-b (`rounds/R17/LANES.md`); suggestion of which to start and drop given 7 Dec 01:30.
+  M149-a, M151-a, M151-b (`rounds/R17/LANES.md`); suggestion of which to start and drop given 7 Dec 01:30.
 
 ## Notes
 

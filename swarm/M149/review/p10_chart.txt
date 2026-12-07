@@ -1,0 +1,55 @@
+parsed: 0.8 s; terms per row: [768, 2902, 2895, 9424, 9382, 8720, 9409, 9443]
+
+=== helix A: qI = 0.085; lane's values (t, omF, lGG, mFGG, nu) = [0.6003041756328, 4.573678672619, -1.5340733071299, 5.5995042422511, 0.9825853313887]
+  at the lane's values: sigma_min/sigma_max of [J - i nu; dR0,1,2,5] = 1.36e-15, next 5.70e-03
+  refined: t=0.6003041756339 omF=4.5736786725945 lGG=-1.5340733071443 mFGG=5.5995042422820 nu=0.9825853313966  residual 3.1e-13
+  constants: {'hF': (-0.1562616836+0j), 'hFF': (-0.9408703502+0j), 'lFF': (-5.0548011204+0j), 'hFFF': (-2.7161507126+0j), 'mFFF': (11.8162906751+0j), 'hFFFF': (-2.9783084484+0j)}
+  max |Im| of the solved constants: 0.0
+  |D_i(P*)|/scale: ['0e+00', '0e+00', '0e+00', '4e-17', '0e+00', '0e+00', '3e-18']
+  |R_i(P*)|/scale: ['7e-19', '0e+00', '0e+00', '2e-18', '6e-18', '5e-20', '4e-18', '3e-17']
+  eigenvalues of dD: +0.000000-3.063747i, +0.000000-0.982585i, -0.000000-0.398087i, +0.000000+0.000000i, -0.000000+0.398087i, -0.000000+0.982585i, +0.000000+3.063747i
+  eigenvalue i nu: -0.0000000000+0.9825853314j; distance to the rest of the spectrum 0.584; distance of 2 i nu from the spectrum 0.983
+  on the i nu eigenvector, |dR_i v| / sum|v_j d_j R_i|, i = 0..7: ['1e-13', '2e-13', '1e-12', '6e-12', '2e-13', '3e-12', '1e-11', '1e-11']
+  other centre eigenvalue 0.000000-3.063747j: max_i in (0,1,2,5) of the same ratio = 0.781
+  other centre eigenvalue 0.000000-0.982585j: max_i in (0,1,2,5) of the same ratio = 0.000
+  other centre eigenvalue -0.000000-0.398087j: max_i in (0,1,2,5) of the same ratio = 0.262
+  other centre eigenvalue 0.000000+0.000000j: max_i in (0,1,2,5) of the same ratio = 0.333
+  other centre eigenvalue -0.000000+0.398087j: max_i in (0,1,2,5) of the same ratio = 0.262
+  other centre eigenvalue 0.000000+3.063747j: max_i in (0,1,2,5) of the same ratio = 0.781
+  second harmonic: |dR_i Y + R_i''(v,v)/4| / (|dR_i Y| + |R_i''(v,v)/4|), i = 0,1,2,5: ['0.911', '1.000', '0.456', '1.000']
+
+=== helix B: qI = 0.1; lane's values (t, omF, lGG, mFGG, nu) = [0.7133480252, 10.65519242, -257.2581133, 107.1625005, 5.199136699]
+  at the lane's values: sigma_min/sigma_max of [J - i nu; dR0,1,2,5] = 5.38e-15, next 1.50e-06
+  refined: t=0.7133480252398 omF=10.6551924152842 lGG=-257.2581133434131 mFGG=107.1625004755622 nu=5.1991366990959  residual 1.1e-13
+  constants: {'hF': (-0.223526195+0j), 'hFF': (-0.9515604356+0j), 'lFF': (70.8811957919+0j), 'hFFF': (34.2395234483+0j), 'mFFF': (779.3632377931+0j), 'hFFFF': (2875.0452736961+0j)}
+  max |Im| of the solved constants: 0.0
+  |D_i(P*)|/scale: ['0e+00', '5e-17', '5e-17', '1e-16', '0e+00', '0e+00', '0e+00']
+  |R_i(P*)|/scale: ['0e+00', '2e-18', '3e-17', '2e-17', '1e-17', '0e+00', '2e-17', '2e-17']
+  eigenvalues of dD: +0.000000-7.528161i, -0.000000-6.618185i, +0.000000-5.199137i, -0.000000-0.000000i, -0.000000+5.199137i, -0.000000+6.618185i, +0.000000+7.528161i
+  eigenvalue i nu: -0.0000000000+5.1991366991j; distance to the rest of the spectrum 1.419; distance of 2 i nu from the spectrum 2.870
+  on the i nu eigenvector, |dR_i v| / sum|v_j d_j R_i|, i = 0..7: ['1e-15', '5e-14', '1e-14', '3e-15', '4e-13', '2e-14', '2e-13', '9e-14']
+  other centre eigenvalue 0.000000-7.528161j: max_i in (0,1,2,5) of the same ratio = 0.634
+  other centre eigenvalue -0.000000-6.618185j: max_i in (0,1,2,5) of the same ratio = 0.772
+  other centre eigenvalue 0.000000-5.199137j: max_i in (0,1,2,5) of the same ratio = 0.000
+  other centre eigenvalue -0.000000-0.000000j: max_i in (0,1,2,5) of the same ratio = 1.000
+  other centre eigenvalue -0.000000+6.618185j: max_i in (0,1,2,5) of the same ratio = 0.446
+  other centre eigenvalue 0.000000+7.528161j: max_i in (0,1,2,5) of the same ratio = 0.450
+  second harmonic: |dR_i Y + R_i''(v,v)/4| / (|dR_i Y| + |R_i''(v,v)/4|), i = 0,1,2,5: ['0.504', '0.742', '0.268', '0.427']
+
+=== helix C: qI = -0.2; lane's values (t, omF, lGG, mFGG, nu) = [0.5057917448224, 5.3367598771701, -8.6745521599196, 26.5480476238729, 0.6958439412274]
+  at the lane's values: sigma_min/sigma_max of [J - i nu; dR0,1,2,5] = 5.30e-16, next 3.65e-03
+  refined: t=0.5057917448224 omF=5.3367598771696 lGG=-8.6745521599202 mFGG=26.5480476238910 nu=0.6958439412272  residual 2.6e-14
+  constants: {'hF': (-0.660458685+0j), 'hFF': (-4.0869343847+0j), 'lFF': (-5.174573254+0j), 'hFFF': (-13.4765863319+0j), 'mFFF': (8.1695883545+0j), 'hFFFF': (-19.9421328566+0j)}
+  max |Im| of the solved constants: 0.0
+  |D_i(P*)|/scale: ['0e+00', '8e-17', '8e-17', '8e-17', '0e+00', '0e+00', '2e-18']
+  |R_i(P*)|/scale: ['3e-19', '3e-19', '3e-18', '8e-20', '8e-18', '4e-20', '4e-18', '6e-18']
+  eigenvalues of dD: +0.000000-2.044568i, +0.000000-0.695844i, +3.054583-0.000000i, -3.054583-0.000000i, +0.000000+0.000000i, -0.000000+0.695844i, +0.000000+2.044568i
+  eigenvalue i nu: -0.0000000000+0.6958439412j; distance to the rest of the spectrum 0.696; distance of 2 i nu from the spectrum 0.653
+  on the i nu eigenvector, |dR_i v| / sum|v_j d_j R_i|, i = 0..7: ['9e-16', '5e-15', '2e-14', '3e-14', '1e-13', '9e-14', '7e-14', '8e-14']
+  other centre eigenvalue 0.000000-2.044568j: max_i in (0,1,2,5) of the same ratio = 0.380
+  other centre eigenvalue 0.000000-0.695844j: max_i in (0,1,2,5) of the same ratio = 0.000
+  other centre eigenvalue 0.000000+0.000000j: max_i in (0,1,2,5) of the same ratio = 0.478
+  other centre eigenvalue 0.000000+2.044568j: max_i in (0,1,2,5) of the same ratio = 0.393
+  second harmonic: |dR_i Y + R_i''(v,v)/4| / (|dR_i Y| + |R_i''(v,v)/4|), i = 0,1,2,5: ['0.096', '0.311', '0.881', '0.165']
+
+done: 470.7 s

@@ -1,0 +1,9 @@
+real roots: 14
+  mu=0.091861968 nu=0.081382773 omF=3.951649945 lGG=2.554438560 mFGG=-10.101390312  (interval widths < 2.4e-55)
+  mu=0.534945774 nu=0.824971253 omF=4.757353402 lGG=-1.900365785 mFGG=6.228353490  (interval widths < 9.0e-54)
+  mu=0.548186126 nu=0.644421439 omF=4.456516819 lGG=-2.609199609 mFGG=9.962062554  (interval widths < 5.6e-53)
+  mu=0.664700818 nu=0.185656443 omF=4.609496879 lGG=-2.492289477 mFGG=11.049393198  (interval widths < 1.6e-58)
+  mu=0.673524747 nu=5.482767355 omF=6.019310001 lGG=-69.197213599 mFGG=-825.058713917  (interval widths < 1.5e-49)
+  mu=1.545875085 nu=3.532767289 omF=4.256734668 lGG=0.082648980 mFGG=-23.570410672  (interval widths < 4.7e-53)
+with mu > 0 and N > 0: 6
+msolve -f lin8.ms -p 96 -t 2: 0.7 s; output byte-identical to the lane's lin8.real; parametrisation (-P 1): dimension 0, degree 114

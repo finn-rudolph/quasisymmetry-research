@@ -1,0 +1,4 @@
+0 0 -16*nu^5*mu^8*omF^2+528*nu^4*mu^9*omF^2-720*nu^3*mu^10*omF^2+400*nu^2*mu^11*omF^2+1984*nu*mu^12*omF^2-2112*mu^13*omF^2-16*nu^6*mu^7*omF+104*nu^5*mu^8*omF-4288*nu^4*mu^9*omF+5276*nu^3*mu^10*omF-230
+R2 minor vs R1 minor: e2*mu + e1(-nu) = 0
+lin6.sing's own check e2 + e1(-nu) has size 122
+R0: odd part of e0 = q * nu * e4 with q = 1/4*mu^2 remainder 0

@@ -1,0 +1,22 @@
+# Rerun of swarm/M149/lane/check_identities.py on a copy of the lane directory (rows from swarm/M149/attach/rows), referee, 7 Dec.
+# Command: SW_CORES=0-3,14-15 swarm/sw run M149 runin.py <copy> check_identities.py   (runin.py: chdir to the copy, run the script)
+(I1) div D = D(t)/t - 3 D(c)/c - 3 D(d)/d + (c+d)/(8 t c d)   : exact
+(I2a) R1_W12 = -(delta/t) m(a,a,b) + ..., R2_W21 = -(delta/t^2) m(a,b,b) + ...   : exact
+(I2b) W11 = -(2 delta/t) (lFF + (a+b) lFG + a b lGG) + ...   : exact
+(I2c) coefficient of hFFFF in H_{j,4-j} is -binom(4,j)/(24 t^j)   : exact
+(I3) t^2 C3 |_{q=0} = (4-omF) a b - hF omG (a+b) + 5 hF - hFF   : exact
+(I4) top jets: C3 ~ (8/t)(qb0 q2 + q0 qb2), W11 ~ 16 (qb0 q3 - q0 qb3), R0 ~ -8 t^2 qb0 q4   : exact
+(I5) (1/t)(4 q0 qb0 + sigma^2/4 - hF) = (Dt)^2/(4t^3) - D((a + delta t/2)/t)   : exact
+(I6) t C3 = 8 D^2(q0 qb0) + 16 (q0+qb0) D(q0 qb0) + ... (compact form, see the comment in the script)   : exact
+(A1)  R4 - (4/t) R3 - t c R1 + (c u - 2 c d - delta omG/6) R0 = 0   : exact
+(A1') R6 - 4 t R7 + d R2 + (d v - 2 c d + delta omG/6) R0 / t^2 = 0   : exact
+(A2)  D R1 + (a + 4c) R1 + 4 t c R2 + (24/t^2) R3 - 4 R5 - ((10cu - 2dv - 16cd - 2 delta omG)/t) R0 = 0   : exact
+(A2') -t D R2 - D(t) R2 - t (b + 4d) R2 - 4 d R1 + 24 t^2 R7 - 4 R5 - ((10dv - 2cu - 16cd + 2 delta omG)/t) R0 = 0   : exact
+(I7) R5_H22 = -(1/(4t^2)) h4(l_a,l_a,l_b,l_b) + ..., h4 = 4th derivative of h with h_G = G lam_F + h lam_G   : exact
+(I8) R4_H13 = -(1/(6t)) h4(a,a,a,b) - (delta d/3) m(a,a,a) + ...;  R3_H04 = -(1/24) h4(a,a,a,a) - (Da/8) m(a,a,b) + (delta t (c/4 - d/12 - a/8) + Da/8) m(a,a,a) + ...   : exact
+(I9) constants in 4 R5 - (24/t^2) R3: -(delta/t) [ (L_V m)(l_a,l_a,l_b) + 6 c m(l_a,l_a,l_b) - 2 d m(l_a,l_a,l_a) ]   : exact
+(I10) reversal grading: every q-form row is homogeneous: C3 even, W11 odd, R0_Xi even, R1_W12 odd, R2_W21 odd, R3_H04 even, R4_H13 even, R5_H22 even, R6_H31 even, R7_H40 even   : exact
+all identity checks passed
+	Command being timed: "env SW_CORES=0-3,14-15 swarm/sw run M149 /tmp/claude-1000/s/846515430040/scratchpad/runin.py /tmp/claude-1000/s/846515430040/scratchpad/lane check_identities.py"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.08
+	Maximum resident set size (kbytes): 58280

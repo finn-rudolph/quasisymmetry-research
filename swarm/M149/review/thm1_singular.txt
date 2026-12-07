@@ -1,0 +1,14 @@
+singular: OK; script sha256 523c070e74922f15; Singular 4.4.1 /usr/bin/Singular; 1.5 s; peak 0.06 GB
+Dt ok: 1
+Dc ok: 1
+Dd ok: 1
+Da ok: 1
+A1 residual size: 0
+A1' residual size: 0
+A2 residual size: 0
+A2' residual size: 0
+control (A1 with mu+1): 768
+control (A2 without the R3 term): 9424
+R0 free of level-5 constants: 1
+D free of hFFF and level-5 constants: 1
+QSLIB_END_4ff286452070d559

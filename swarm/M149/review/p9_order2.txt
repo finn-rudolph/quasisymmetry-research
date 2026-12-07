@@ -1,0 +1,32 @@
+gradients and Hessians at the helix: 195.1 s
+helix 1:
+mu=0.09186196764 nu=0.08138277331: base residual 0.0, first-order residual 7.5e-37, eps^2 first harmonic 0
+   singular values of the 66x9 normalised second-order matrix L: max 0.347, min 0.000176
+   min_x |Q + L x| / |Q| (all eleven equations, harmonics 0, +-2): 0.28214
+   harmonic 0 alone (3 unknowns): 0.468424;  harmonics +-2 alone (6 unknowns): 0.0984586
+helix 2:
+mu=0.5349457745 nu=0.8249712534: base residual 0.0, first-order residual 3.7e-38, eps^2 first harmonic 0
+   singular values of the 66x9 normalised second-order matrix L: max 4.62, min 0.066
+   min_x |Q + L x| / |Q| (all eleven equations, harmonics 0, +-2): 0.893221
+   harmonic 0 alone (3 unknowns): 0.848722;  harmonics +-2 alone (6 unknowns): 0.92622
+helix 3:
+mu=0.5481861262 nu=0.6444214392: base residual 0.0, first-order residual 3.1e-38, eps^2 first harmonic 0
+   singular values of the 66x9 normalised second-order matrix L: max 5.27, min 0.0668
+   min_x |Q + L x| / |Q| (all eleven equations, harmonics 0, +-2): 0.984887
+   harmonic 0 alone (3 unknowns): 0.994392;  harmonics +-2 alone (6 unknowns): 0.793352
+helix 4:
+mu=0.6647008184 nu=0.1856564425: base residual 0.0, first-order residual 1.5e-38, eps^2 first harmonic 0
+   singular values of the 66x9 normalised second-order matrix L: max 3.29, min 0.0328
+   min_x |Q + L x| / |Q| (all eleven equations, harmonics 0, +-2): 0.834762
+   harmonic 0 alone (3 unknowns): 0.996021;  harmonics +-2 alone (6 unknowns): 0.740165
+helix 5:
+mu=0.6735247469 nu=5.482767355: base residual 0.0, first-order residual 1.0e-37, eps^2 first harmonic 0
+   singular values of the 66x9 normalised second-order matrix L: max 4.04, min 1.27
+   min_x |Q + L x| / |Q| (all eleven equations, harmonics 0, +-2): 0.486076
+   harmonic 0 alone (3 unknowns): 0.427772;  harmonics +-2 alone (6 unknowns): 0.559776
+helix 6:
+mu=1.545875085 nu=3.532767289: base residual 0.0, first-order residual 9.3e-36, eps^2 first harmonic 0
+   singular values of the 66x9 normalised second-order matrix L: max 0.425, min 0.115
+   min_x |Q + L x| / |Q| (all eleven equations, harmonics 0, +-2): 0.634039
+   harmonic 0 alone (3 unknowns): 0.950777;  harmonics +-2 alone (6 unknowns): 0.388613
+done: 199.9 s
