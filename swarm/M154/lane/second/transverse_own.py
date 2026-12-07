@@ -137,7 +137,7 @@ def run(tag, r, prof, A):
     const = [c for c in conds if not c.free_symbols]
     print("   among them nonzero constants (a nonzero constant already gives the unit ideal):", len(const))
     script = singular.ring(0, ["omG", "lGG", "mGGG"]) + "\n" + singular.ideal(conds, name="Iq") + "\nideal G = std(Iq);\n" + singular.emit("std", "G")
-    res = singular.run(script, timeout=600, max_rss_gb=0.9, log_path=f"swarm/M154/lane/second/sing_transverse_{'a' if r != 4 else 'b'}_{A}.log")
+    res = singular.run(script, timeout=600, max_rss_gb=0.9, log_path=f"swarm/M154/lane/second/sing_transverse_{'a' if r != 4 else 'b'}_{A}.txt")
     print("   Singular ok:", res.ok, "; Groebner basis of the conditions for rank < 8 in Q[omG, lGG, mGGG]:", res.values["std"] if res.ok else res.reason, flush=True)
 
 

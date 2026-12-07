@@ -1,0 +1,9 @@
+L=4X/3 A 2 rows kept (only these columns) 21 [('C3', 0), ('C3', 1), ('L4_W11', 0), ('L4_W11', 1), ('W30', 0), ('W30', 1), ('W31', 0), ('H30', 0), ('H30', 1), ('H31', 0), ('H32', 0), ('H32', 1), ('H33', 0), ('H40', 0), ('H40', 1), ('H41', 0), ('H42', 0), ('H42', 1), ('H43', 0), ('H44', 0), ('H44', 1)] rank of [n0..n2, v0..v3, T] at 3 random points: [8, 8, 8]
+   rank without T column at one point: [7]
+L=4X/3 A -2 rows kept (only these columns) 21 [('C3', 0), ('C3', 1), ('L4_W11', 0), ('L4_W11', 1), ('W30', 0), ('W30', 1), ('W31', 0), ('H30', 0), ('H30', 1), ('H31', 0), ('H32', 0), ('H32', 1), ('H33', 0), ('H40', 0), ('H40', 1), ('H41', 0), ('H42', 0), ('H42', 1), ('H43', 0), ('H44', 0), ('H44', 1)] rank of [n0..n2, v0..v3, T] at 3 random points: [8, 8, 8]
+   rank without T column at one point: [7]
+L=4X A 2 rows kept (only these columns) 21 [('C3', 0), ('C3', 1), ('L4_W11', 0), ('L4_W11', 1), ('W30', 0), ('W30', 1), ('W31', 0), ('H30', 0), ('H30', 1), ('H31', 0), ('H32', 0), ('H32', 1), ('H33', 0), ('H40', 0), ('H40', 1), ('H41', 0), ('H42', 0), ('H42', 1), ('H43', 0), ('H44', 0), ('H44', 1)] rank of [n0..n2, v0..v3, T] at 3 random points: [8, 8, 8]
+   rank without T column at one point: [7]
+L=4X A -2 rows kept (only these columns) 21 [('C3', 0), ('C3', 1), ('L4_W11', 0), ('L4_W11', 1), ('W30', 0), ('W30', 1), ('W31', 0), ('H30', 0), ('H30', 1), ('H31', 0), ('H32', 0), ('H32', 1), ('H33', 0), ('H40', 0), ('H40', 1), ('H41', 0), ('H42', 0), ('H42', 1), ('H43', 0), ('H44', 0), ('H44', 1)] rank of [n0..n2, v0..v3, T] at 3 random points: [8, 8, 8]
+   rank without T column at one point: [7]
+EXIT 0

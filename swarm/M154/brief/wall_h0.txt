@@ -1,0 +1,10 @@
+det(W11, W30 in u, v) = -B*(B - 4)*(B - 1)
+C3 profile part: -X**2*omF - hFF
+N numerator factors: [('-b*l + b*p + b + 2*l - 4', 1), ('deg 7', 1)] | denominator 16*b**2*(b - 4)**2*(b - 1)
+M numerator factors: [] | denominator 1
+J numerator factors: [('deg 13', 1)] | denominator 32*b**3*(b - 4)**3*(b - 1)**3
+Eb numerator factors: [('b', 1), ('-l + 2*p', 1)] | denominator 1
+El numerator factors: [('deg 5', 1)] | denominator 4*b*(b - 4)*(b - 1)
+Ep numerator factors: [('deg 5', 1)] | denominator 4*b*(b - 4)*(b - 1)
+f numerator factors: [('deg 5', 1)] | denominator 8*b*(b - 4)*(b - 1)
+done

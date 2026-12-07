@@ -1,0 +1,17 @@
+N = const * F * G0;  F = b*l - b*p - b - 2*l + 4 ; G0 total degree 7 degrees (6, 2, 2)
+den*E F = ( 4*b^3*l - 12*b^3*p + 4*b^3 - 8*b^2*l + 36*b^2*p - 22*b^2 + 16*b*l - 24*b*p + 2*b - 12*l + 16 ) * F + remainder 0  (F = 0 is invariant iff remainder 0)
+[F] ok=True reason='' seconds=0.1
+[F] Groebner basis over Q(b) of 3 generators: 1 ; dim -1 ; vdim 0
+[G0] ok=True reason='' seconds=0.1
+[G0] Groebner basis over Q(b) of 4 generators: 1 ; dim -1 ; vdim 0
+[G0_short] ok=True reason='' seconds=0.1
+[G0_short] Groebner basis over Q(b) of 3 generators: 1 ; dim -1 ; vdim 0
+constant b: degrees of N, J, 2Ep-El at p = l/2: [(7, 3), (10, 4), (3, 2)]
+[const] ok=True reason='' seconds=0.1
+[const] Groebner basis over Q of (N, J, 2Ep-El)|p=l/2 + (y b (b-1)(b-4) - 1): 1
+[const_NK] ok=True reason='' seconds=0.1
+[const_NK] dim 0 vdim 11 basis 300397115126446*bq*lq^2+414491101011888*lq^3-508571014348800*yq^2-1033900743385608*yq*bq-159278938735644*bq^2-1352957718040608*yq*lq-1927433072220645*bq*lq-2032
+[const_JK] ok=True reason='' seconds=0.0
+[const_JK] dim 0 vdim 18 basis 37566240619697568*yq^2*bq+409872894647052756*yq*bq^2-6484334883710112*bq^3-9072118984500288*yq^2*lq+592389971805853992*yq*bq*lq-37183310955156528*bq^2*lq+412980
+[const_NJ] ok=True reason='' seconds=0.1
+[const_NJ] dim 0 vdim 34 basis yq*bq^3-5*yq*bq^2+4*yq*bq-1,620546125011346288027837601486277407842334640414798307031173201388602407902973693131254951552261982676864*lq^5-174836724692091087414

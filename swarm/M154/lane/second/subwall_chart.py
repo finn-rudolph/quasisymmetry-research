@@ -117,7 +117,7 @@ script = singular.ring(0, PROF) + "\noption(redSB);\n" + singular.ideal(conds, n
 script += singular.ideal(parent, name="Fq") + "\n"
 script += singular.emit("std", "G") + singular.emit("dim", "dim(G)")
 script += singular.emit("me_in_parent", "size(reduce(Iq, std(Fq)))") + singular.emit("parent_in_me", "size(reduce(Fq, G))")
-res = singular.run(script, timeout=600, max_rss_gb=0.9, log_path="swarm/M154/lane/second/sing_subwall_stratum.log")
+res = singular.run(script, timeout=600, max_rss_gb=0.9, log_path="swarm/M154/lane/second/sing_subwall_stratum.txt")
 print("Singular ok:", res.ok)
 if not res.ok:
     print("NOT OK:", res.reason); sys.exit(3)

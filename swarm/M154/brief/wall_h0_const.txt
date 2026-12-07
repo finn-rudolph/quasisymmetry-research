@@ -1,0 +1,9 @@
+(a) l varying, constant b: gcd over Q[b] of all l-coefficients of 2V-U, N, J on p = l/2: 1
+(b) fixed points on p = l/2 off the guard: Groebner basis [1]
+B 1 W pivot 3/2 DL -(3*L**2 - 9*L*X + 10*X**2)/2
+  monic common invariant divisor in Q(X)[L]: 1
+B 4 W pivot 9/2 DL -(3*L**2 - 10*L*X + 16*X**2)/6
+  monic common invariant divisor in Q(X)[L]: (L - 4*X)*(3*L - 4*X)/3
+  L = 4*X : reduced profile ideal [hFF, omF + 8, -mFFG + 22*omG, hFFF, lFF + 12, 11*lFG - 2*mFFG, 8*lGG - mFGG, hFFFF, mFFF + 36]
+  L = 4*X/3 : reduced profile ideal [hFF, omF, hFFF, lFF, lFG, hFFFF, mFFF, mFFG, mFGG]
+EXIT 0

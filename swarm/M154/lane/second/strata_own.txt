@@ -1,0 +1,8 @@
+L = 4/3 X: 27 coefficient conditions; Singular ok = True
+   reduced Groebner basis: mFGG,mFFG,mFFF,lFG,lFF,omF,hFFFF,hFFF,hFF
+   dimension of the stratum in the 12 profile constants: 3
+   own ideal inside the first test's ideal (0 = yes): 0 ; first test's ideal inside own (0 = yes): 0
+L = 4 X: 29 coefficient conditions; Singular ok = True
+   reduced Groebner basis: mFFF+36,8*lGG-mFGG,11*lFG-2*mFFG,lFF+12,22*omG-mFFG,omF+8,hFFFF,hFFF,hFF
+   dimension of the stratum in the 12 profile constants: 3
+   own ideal inside the first test's ideal (0 = yes): 0 ; first test's ideal inside own (0 = yes): 0

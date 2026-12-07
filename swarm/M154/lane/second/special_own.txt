@@ -1,0 +1,23 @@
+B = 1: pivot of U in w11 = 3/2; U(l) = -3*l**2/2 + 9*l/2 - 5
+   a = w30/X^2 = 3*(l**2 - 2*l + 2)/4
+   c = w31/X^3 = 3*(4*l**3 - 18*l**2 + 28*l - 17)/8
+   j = 0
+   U + l = -(l - 2)*(3*l - 5)/2
+   gcd(a, c, j) = 1 ; all three nonzero polynomials: True True False
+   gcd(a, c, j, U + l) = 1  roots: none
+B = 4: pivot of U in w11 = 9/2; U(l) = -l**2/2 + 5*l/3 - 8/3
+   a = w30/X^2 = 0
+   c = w31/X^3 = 0
+   j = (l - 4)*(3*l - 4)*(27*l**2 - 144*l + 104)/72
+   U + l = -(l - 4)*(3*l - 4)/6
+   gcd(a, c, j) = x^4 + (-32/3)*x^3 + 1016/27*x^2 + (-3968/81)*x + 1664/81 ; all three nonzero polynomials: False False True
+   gcd(a, c, j, U + l) = x^2 + (-16/3)*x + 16/3  roots: {4: 1, 4/3: 1}
+   survivor l = 4/3: U = -4/3, f = 0: c3 = X^2 (f - omF) - hFF = 0 for transcendental X forces omF = 0, hFF = 0
+   survivor l = 4: U = -4, f = -8: c3 = X^2 (f - omF) - hFF = 0 for transcendental X forces omF = -8, hFF = 0
+B = 2: pivot of U in w11 = 5/2; U(l) = -9*l**2/10 + 14*l/5 - 18/5
+   a = w30/X^2 = (7*l**2 - 19*l + 18)/10
+   c = w31/X^3 = (83*l**3 - 359*l**2 + 528*l - 287)/50
+   j = 9*(9*l**2 - 38*l + 36)*(27*l**2 - 114*l + 94)/1000
+   U + l = -(9*l**2 - 38*l + 36)/10
+   gcd(a, c, j) = 1 ; all three nonzero polynomials: True True True
+   gcd(a, c, j, U + l) = 1  roots: none

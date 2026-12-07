@@ -34,7 +34,7 @@ the last section; the X84, X78, X83 files have lines of 500-1500 characters).
   U; bounded: B). Every place is transversal (M146 Fact 1; M152 Lemma 0(c)).
 - Surfaces: t, x independent -> the generic prime over t = 0 of the (t,x) projection, X transcendental; the split
   G-reg / G-tr / G-loss by the pole orders of Dt/t and Dx is exhaustive (X84 `slope_projection.md` l. 7-9). At a D-regular
-  prime there, DX = h_F - X^2 != 0, so the shift is exactly 0 and the prime is tangent. x algebraic over C(t) -> A.
+  prime there, DX = h_F - X^2 != 0 for w < 2 (at w = 2: DX = h_F - X^2 + beta res(tz)), so the shift is exactly 0 and the prime is tangent. x algebraic over C(t) -> A.
 - G-reg sub-rows at transcendental X: a (x, l polar; w > 2), b (w = 2), c (1 < w < 2), d (w = 1), e (0 < w < 1), f (w <= 0,
   z = 0 included). Rows a-c, f hold at every h_F; d, e carry all the dependence on h_F.
 

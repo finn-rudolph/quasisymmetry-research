@@ -1,0 +1,17 @@
+(1) second-order harmonic faces
+   rank over Q(B) of the five layer-2 faces g_j: 3
+   relation sum lam_j g_j = 0: lam = [0, -B**3/6144, 0, B**3/6144, 0]
+   relation sum lam_j g_j = 0: lam = [-B**3/6144, 0, 0, 0, B**3/6144]
+   1*H40 = sum c_j g_j with c = [2, 2, 1, 0, 0]; check 0 (nullspace dim 3)
+   B*H42 = sum c_j g_j with c = [12, 0, -2, 0, 0]; check 0 (nullspace dim 3)
+   B**2*H44 = sum c_j g_j with c = [2, -2, 1, 0, 0]; check 0 (nullspace dim 3)
+(2) third-order harmonic faces H41, H43
+   1*H41: lam = [-4, -2, 0, 2, 4]
+      multipliers of X g_j, L g_j, P g_j: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      identity check 0; layer-2 cancellation check 0; solution space dim 7
+   1*H43: lam = [-4, 2, 0, -2, 4]
+      multipliers of X g_j, L g_j, P g_j: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      identity check 0; layer-2 cancellation check 0; solution space dim 7
+(3) level-4 third-order faces H31, H33
+   H31 = 0 dC3 + 1/2 dW11 + 0 dH30 + multipliers (X,L,P)x(C3,W11,H30) [4, -2, -2, 1, 0, 1/2, 0, 0, 0]; check 0; dim 1
+   H33 = 0 dC3 + -1/6 dW11 + 0 dH30 + multipliers (X,L,P)x(C3,W11,H30) [0, 0, 0, 1/3, -1/3, -1/6, 0, 0, 0]; check 0; dim 1

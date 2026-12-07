@@ -25,18 +25,18 @@ c^Nc d^Nd (units times T^-1) to clear inverse powers.
 
 | Step | What was shown | Result | Transcript |
 |---|---|---|---|
-| Faces, h_F = 0 | all 13 faces of `brief/faces_h0.txt` rebuilt from chart layers | 13 of 13 identical polynomials | `compare_h0.out`, `reduce_own.out`, `compare_H.out` |
-| Faces, h_F = 1 | the same against X83's `brief/vwall_faces.txt` | 13 of 13 identical | `compare_h1.out` |
-| Reduced system | N, J, E b, E l, E p, f from chart faces against `wall_h0_polys.txt` | all ratios 1; N = F * G0, det = -B(B-1)(B-4) | `reduce_own.out` |
-| Moving b, branch F | Gröbner basis of (F, J, den EJ) over Q(b) | (1) | `conclude_own.out` |
-| Moving b, branch G0 | Gröbner basis of (G0, den EG0, J) over Q(b), also with den EJ | (1) | `conclude_own.out` |
-| Constant b not in {0,1,4} | (N, J, 2Ep - El) at p = l/2, plus y b(b-1)(b-4) - 1, over Q | (1) | `conclude_own.out` |
-| Controls | (F, J), (G0, J) over Q(b); pairs of the constant-b generators | vdim 4, 8; 11, 18, 34 (not units) | `controls_own.out`, `conclude_own.out` |
-| B = 1 | gcd in Q[l] of w30, w31, j (P = L/2, U(l) from w11) | 1: no survivor | `special_own.out` |
-| B = 4 | the same, with the fixed-point condition U + l | (l - 4)(3l - 4): L = 4X/3 and L = 4X | `special_own.out` |
-| Profile strata | reduced Gröbner basis of the X-coefficients of all chart faces on each survivor | equal to the first test's ideals (both inclusions), dimension 3 | `strata_own.out` |
-| First transverse order | 23 linear forms in n0..n2, v0..v3, T for each survivor and A = ±2 | rank 8 for every (omG, lGG, mGGG): the ideal of rank < 8 is (1) | `transverse_own.out` |
-| Transverse rows | 8 row types against `wall_normal_h0_*.txt`, all 8 columns | identical, 4 cases | `compare_transverse.out` |
+| Faces, h_F = 0 | all 13 faces of `brief/faces_h0.txt` rebuilt from chart layers | 13 of 13 identical polynomials | `compare_h0.txt`, `reduce_own.txt`, `compare_H.txt` |
+| Faces, h_F = 1 | the same against X83's `brief/vwall_faces.txt` | 13 of 13 identical | `compare_h1.txt` |
+| Reduced system | N, J, E b, E l, E p, f from chart faces against `wall_h0_polys.txt` | all ratios 1; N = F * G0, det = -B(B-1)(B-4) | `reduce_own.txt` |
+| Moving b, branch F | Gröbner basis of (F, J, den EJ) over Q(b) | (1) | `conclude_own.txt` |
+| Moving b, branch G0 | Gröbner basis of (G0, den EG0, J) over Q(b), also with den EJ | (1) | `conclude_own.txt` |
+| Constant b not in {0,1,4} | (N, J, 2Ep - El) at p = l/2, plus y b(b-1)(b-4) - 1, over Q | (1) | `conclude_own.txt` |
+| Controls | (F, J), (G0, J) over Q(b); pairs of the constant-b generators | vdim 4, 8; 11, 18, 34 (not units) | `controls_own.txt`, `conclude_own.txt` |
+| B = 1 | gcd in Q[l] of w30, w31, j (P = L/2, U(l) from w11) | 1: no survivor | `special_own.txt` |
+| B = 4 | the same, with the fixed-point condition U + l | (l - 4)(3l - 4): L = 4X/3 and L = 4X | `special_own.txt` |
+| Profile strata | reduced Gröbner basis of the X-coefficients of all chart faces on each survivor | equal to the first test's ideals (both inclusions), dimension 3 | `strata_own.txt` |
+| First transverse order | 23 linear forms in n0..n2, v0..v3, T for each survivor and A = ±2 | rank 8 for every (omG, lGG, mGGG): the ideal of rank < 8 is (1) | `transverse_own.txt` |
+| Transverse rows | 8 row types against `wall_normal_h0_*.txt`, all 8 columns | identical, 4 cases | `compare_transverse.txt` |
 
 No disagreement with the first test was found.
 
@@ -88,20 +88,20 @@ symbolic.
 
 ~~~sh
 R="SW_CORES=4-5 SW_MEM_GB=1 swarm/sw run M154"; S=swarm/M154/lane/second
-$R $S/layers_chart.py 0 > $S/layers_chart.out          # writes chartlayers_h0.txt
-$R $S/layers_chart.py 1 > $S/layers_chart_h1.out       # writes chartlayers_h1.txt
-$R $S/compare_h1.py 0 > $S/compare_h0.out
-$R $S/compare_h1.py 1 > $S/compare_h1.out
-$R $S/compare_H.py > $S/compare_H.out
-$R $S/reduce_own.py > $S/reduce_own.out                # writes own_polys.txt
-$R $S/conclude_own.py > $S/conclude_own.out
-$R $S/controls_own.py > $S/controls_own.out
-$R $S/special_own.py > $S/special_own.out
-$R $S/strata_own.py > $S/strata_own.out
-$R $S/transverse_own.py > $S/transverse_own.out        # writes transverse_{a,b}_{2,-2}.txt
-$R $S/compare_transverse.py > $S/compare_transverse.out
+$R $S/layers_chart.py 0 > $S/layers_chart.txt          # writes chartlayers_h0.txt
+$R $S/layers_chart.py 1 > $S/layers_chart_h1.txt       # writes chartlayers_h1.txt
+$R $S/compare_h1.py 0 > $S/compare_h0.txt
+$R $S/compare_h1.py 1 > $S/compare_h1.txt
+$R $S/compare_H.py > $S/compare_H.txt
+$R $S/reduce_own.py > $S/reduce_own.txt                # writes own_polys.txt
+$R $S/conclude_own.py > $S/conclude_own.txt
+$R $S/controls_own.py > $S/controls_own.txt
+$R $S/special_own.py > $S/special_own.txt
+$R $S/strata_own.py > $S/strata_own.txt
+$R $S/transverse_own.py > $S/transverse_own.txt        # writes transverse_{a,b}_{2,-2}.txt
+$R $S/compare_transverse.py > $S/compare_transverse.txt
 $R $S/subwall_chart.py > $S/subwall_chart.txt
 ~~~
 
-`faces_chart.py` (optional) lists the raw lowest layers in x, l_k, Z_k (`chartfaces_raw_h0.txt`). The `sing_*.log`
+`faces_chart.py` (optional) lists the raw lowest layers in x, l_k, Z_k (`chartfaces_raw_h0.txt`). The `sing_*.txt`
 files are the Singular transcripts of the runs above.

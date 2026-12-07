@@ -1,4 +1,4 @@
-STATUS 10:19 | now: finished; result.md and subwall.md are final | since last: exact check of the type-(ii) relation 2 x0^2 = h_F from M152's series (result.md 2.4); reread subwall.md against the transcripts | next: a referee for subwall.md and for the first test; then the graph (X89-b, R.1 at h_F != 0)
+STATUS 10:57 | now: finished (continuation after REVIEW.md: its Errors fixed, no new mathematics) | since last: transcripts saved as .txt, ledger and section 5 of result.md corrected, (F1) proved in subwall.md, harness line removed | next: nothing in this lane; the graph (orchestrator)
 
 # M154 notes
 
@@ -49,6 +49,26 @@ transcendental, spin z = 2(c-d) - beta t with a pole of order w in (0,1) in unit
 - `lane/shared_faces.py/.txt`: the same face file with residue derivation 0 gives M137's curve table of type (i).
 - `result.md`: summary, framework, the case table, the ledger, the h_F = 0 composition, the second derivation, the
   page count, failures, ideas.
+
+## Continuation after the review (10:52-10:57)
+
+The referee accepted both nodes (exact) and the X89-b composition (`REVIEW.md`). Fixed its Errors:
+1. Transcripts in git: `brief/wall_h0.txt`, `wall_h0_branches.txt`, `wall_h0_const.txt`, `wall_normal_h0.txt`,
+   `wall_normal_h0_uniform.txt`, `run_firsttest_log.txt`, `faces_h0_run.txt`, `faces_h1_run.txt` are copies of the
+   first test's `*.out` / `.log`. `lane/second/*.out` -> `*.txt`, `sing_*.log` -> `sing_*.txt`; the four scripts that
+   write Singular transcripts and the README now use `.txt`; I replayed those four, transcripts unchanged. The old
+   `*.out` / `*.log` files are still on disk (ignored by git); I did not delete anything.
+2. Ledger and `subwall.md` Remark 3: the curve argument for R-lead / R.1 needs h_F != 0 (X != 0); at h_F = 0 it is
+   M137's `b_proof.md` branch.
+3. Ledger: delta enters entry II through the type-(ii) normal form and [b400eeac]; the identities contain no delta.
+4. dX = h_F - X^2 only for w < 2 (`result.md` 1, table row R; `lane/table_draft.md` l. 37).
+5. `subwall.md`: (P) polynomial layers stated; (F1) proved by the invariance up to sign under (T, Z_j) -> (-T, -Z_j);
+   the one finite input (one parity of the degree in the six odd Frenet variables over all monomials of each raw
+   row) is checked completely in `lane/parity_raw.py/.txt`.
+6. `lane/subwall_engine2.txt` regenerated (identical except for the captured harness line); the harness line is
+   also left out of `lane/second/compare_H.txt`.
+7. `result.md` 5: branch 0 (t constant) by [90f798f4].
+Grades in `result.md` and `subwall.md` now quote the referee's verdicts.
 
 ## For whoever continues
 

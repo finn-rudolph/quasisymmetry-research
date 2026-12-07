@@ -52,7 +52,7 @@ for r in (sp.Rational(4, 3), sp.Integer(4)):
     script += singular.emit("std", "G") + singular.emit("dim", "dim(G)")
     script += "ideal Fq = " + first[str(r)].replace("**", "^") + ";\n"
     script += singular.emit("me_in_first", "size(reduce(Iq, std(Fq)))") + singular.emit("first_in_me", "size(reduce(Fq, G))")
-    res = singular.run(script, timeout=600, max_rss_gb=0.9, log_path=f"swarm/M154/lane/second/sing_strata_{r.p}_{r.q}.log")
+    res = singular.run(script, timeout=600, max_rss_gb=0.9, log_path=f"swarm/M154/lane/second/sing_strata_{r.p}_{r.q}.txt")
     print(f"L = {r} X: {len(conds)} coefficient conditions; Singular ok = {res.ok}")
     if res.ok:
         vv = res.values

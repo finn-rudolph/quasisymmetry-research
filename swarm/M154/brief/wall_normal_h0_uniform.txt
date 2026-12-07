@@ -1,0 +1,4 @@
+wall_normal_h0_a_-2.txt : non-T columns profile-free: True ; rank of non-T columns over Q(X): 7 ; left-kernel dim 14 ; profile ideal for rank < 8: [1]
+wall_normal_h0_a_2.txt : non-T columns profile-free: True ; rank of non-T columns over Q(X): 7 ; left-kernel dim 14 ; profile ideal for rank < 8: [1]
+wall_normal_h0_b_-2.txt : non-T columns profile-free: True ; rank of non-T columns over Q(X): 7 ; left-kernel dim 14 ; profile ideal for rank < 8: [1]
+wall_normal_h0_b_2.txt : non-T columns profile-free: True ; rank of non-T columns over Q(X): 7 ; left-kernel dim 14 ; profile ideal for rank < 8: [1]

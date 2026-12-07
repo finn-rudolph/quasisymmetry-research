@@ -1,0 +1,27 @@
+C3: 35 monomials, degree in the odd variables is even in all of them
+L4_H03: 363 monomials, degree in the odd variables is odd in all of them
+L4_H12: 331 monomials, degree in the odd variables is odd in all of them
+L4_H21: 331 monomials, degree in the odd variables is odd in all of them
+L4_H30: 363 monomials, degree in the odd variables is odd in all of them
+L4_W11: 126 monomials, degree in the odd variables is even in all of them
+L5_H04: 2417 monomials, degree in the odd variables is even in all of them
+L5_H13: 2269 monomials, degree in the odd variables is even in all of them
+L5_H22: 2281 monomials, degree in the odd variables is even in all of them
+L5_H31: 2269 monomials, degree in the odd variables is even in all of them
+L5_H40: 2417 monomials, degree in the odd variables is even in all of them
+L5_W12: 990 monomials, degree in the odd variables is odd in all of them
+L5_W21: 990 monomials, degree in the odd variables is odd in all of them
+polarized C3: raw rows ['C3'] all of parity 0
+polarized L4_W11: raw rows ['L4_W11'] all of parity 0
+polarized W30: raw rows ['L5_W12', 'L5_W21'] all of parity 1
+polarized W31: raw rows ['L5_W12', 'L5_W21'] all of parity 1
+polarized H30: raw rows ['L4_H03', 'L4_H12', 'L4_H21', 'L4_H30'] all of parity 1
+polarized H31: raw rows ['L4_H03', 'L4_H12', 'L4_H21', 'L4_H30'] all of parity 1
+polarized H32: raw rows ['L4_H03', 'L4_H12', 'L4_H21', 'L4_H30'] all of parity 1
+polarized H33: raw rows ['L4_H03', 'L4_H12', 'L4_H21', 'L4_H30'] all of parity 1
+polarized H40: raw rows ['L5_H04', 'L5_H13', 'L5_H22', 'L5_H31', 'L5_H40'] all of parity 0
+polarized H41: raw rows ['L5_H04', 'L5_H13', 'L5_H31', 'L5_H40'] all of parity 0
+polarized H42: raw rows ['L5_H04', 'L5_H22', 'L5_H40'] all of parity 0
+polarized H43: raw rows ['L5_H04', 'L5_H13', 'L5_H31', 'L5_H40'] all of parity 0
+polarized H44: raw rows ['L5_H04', 'L5_H13', 'L5_H22', 'L5_H31', 'L5_H40'] all of parity 0
+every raw row and every polarized row is invariant up to a sign under (T, Z_j) -> (-T, -Z_j)

@@ -10,4 +10,3 @@ lGG = -g^2 + -5/2, mGGG = 2 g^3 + 11/7: t-coefficient of Lambda = 10*x^3*Y*b*g -
 lGG = -g^2 + 3, mGGG = 2 g^3 + -4/9: t-coefficient of Lambda = -12*x^3*Y*b*g + 16/27*x^3*Y*b - 8/3*x^2*Y^2 + 9*x^2*Y*b
     C3 : -6*x*Y*P - 12*x*Y*b*g - x*s0 + 2*Y*b - 4*P^2 - s1
     H30: 4/3*x^2*Y^2 - 12*x^2*Y*b - 196/3*x*Y*P - 448/3*x*Y*b*g - 34/3*x*s0 + 76/3*Y*b - 152/3*P^2 - 38/3*s1
-[sw] 60 min since your last sync: update the status line of swarm/M154/NOTES.md, read swarm/M154/INBOX.md, then run  swarm/sw sync M154

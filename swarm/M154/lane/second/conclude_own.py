@@ -60,7 +60,7 @@ def sing(f):
 
 
 def run(tag, script, timeout=900):
-    r = singular.run(script, timeout=timeout, max_rss_gb=0.9, log_path=f"swarm/M154/lane/second/sing_{tag}.log")
+    r = singular.run(script, timeout=timeout, max_rss_gb=0.9, log_path=f"swarm/M154/lane/second/sing_{tag}.txt")
     print(f"[{tag}] ok={r.ok} reason={getattr(r, 'reason', '')!r} seconds={r.seconds:.1f}")
     if not r.ok:
         print(f"[{tag}] NOT OK: unfinished, no result")

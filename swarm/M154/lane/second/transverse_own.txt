@@ -1,0 +1,31 @@
+layers built 6.3 s
+lowest layers of (R1, T^2 R2), (T^2 R4, T^6 R6), (R3, T^8 R7) are identical raw polynomials
+L=4X/3 A=2: 23 linear forms in the 8 columns: ['E1_A', 'E1_A^D', 'E2_De', 'E2_De^D', 'H41c', 'H43c', 'R0_Xi', 'R0_Xi^D', 'R1_W12', 'R1_W12^D', 'R2_W21', 'R2_W21^D', 'R3_H04', 'R3_H04^D', 'R4_H13', 'R4_H13^D', 'R5_H22', 'R5_H22^D', 'R6_H31', 'R6_H31^D', 'R7_H40', 'R7_H40^D', 'W31c']
+   symbols besides X: all columns ['lGG', 'mGGG', 'omG']; non-T columns []
+   rank of the 7 non-T columns over Q(X): 7
+   rows R: [('E1_A', 0), ('E1_A', 1), ('E2_De', 0), ('E2_De', 1), ('H41c', 0), ('H43c', 0), ('R0_Xi', 0)] ; 7x7 minor of the non-T columns: 1425*X**6/131072
+   8x8 minors det(R + row i): X-coefficients collected: 64
+   among them nonzero constants (a nonzero constant already gives the unit ideal): 16
+   Singular ok: True ; Groebner basis of the conditions for rank < 8 in Q[omG, lGG, mGGG]: 1
+L=4X/3 A=-2: 23 linear forms in the 8 columns: ['E1_A', 'E1_A^D', 'E2_De', 'E2_De^D', 'H41c', 'H43c', 'R0_Xi', 'R0_Xi^D', 'R1_W12', 'R1_W12^D', 'R2_W21', 'R2_W21^D', 'R3_H04', 'R3_H04^D', 'R4_H13', 'R4_H13^D', 'R5_H22', 'R5_H22^D', 'R6_H31', 'R6_H31^D', 'R7_H40', 'R7_H40^D', 'W31c']
+   symbols besides X: all columns ['lGG', 'mGGG', 'omG']; non-T columns []
+   rank of the 7 non-T columns over Q(X): 7
+   rows R: [('E1_A', 0), ('E1_A', 1), ('E2_De', 0), ('E2_De', 1), ('H41c', 0), ('H43c', 0), ('R0_Xi', 0)] ; 7x7 minor of the non-T columns: 1425*X**6/131072
+   8x8 minors det(R + row i): X-coefficients collected: 64
+   among them nonzero constants (a nonzero constant already gives the unit ideal): 16
+   Singular ok: True ; Groebner basis of the conditions for rank < 8 in Q[omG, lGG, mGGG]: 1
+L=4X A=2: 23 linear forms in the 8 columns: ['E1_A', 'E1_A^D', 'E2_De', 'E2_De^D', 'H41c', 'H43c', 'R0_Xi', 'R0_Xi^D', 'R1_W12', 'R1_W12^D', 'R2_W21', 'R2_W21^D', 'R3_H04', 'R3_H04^D', 'R4_H13', 'R4_H13^D', 'R5_H22', 'R5_H22^D', 'R6_H31', 'R6_H31^D', 'R7_H40', 'R7_H40^D', 'W31c']
+   symbols besides X: all columns ['lGG', 'mGGG', 'omG']; non-T columns []
+   rank of the 7 non-T columns over Q(X): 7
+   rows R: [('E1_A', 0), ('E1_A', 1), ('E2_De', 0), ('E2_De', 1), ('H41c', 0), ('H43c', 0), ('R0_Xi', 0)] ; 7x7 minor of the non-T columns: 4815*X**6/131072
+   8x8 minors det(R + row i): X-coefficients collected: 64
+   among them nonzero constants (a nonzero constant already gives the unit ideal): 16
+   Singular ok: True ; Groebner basis of the conditions for rank < 8 in Q[omG, lGG, mGGG]: 1
+L=4X A=-2: 23 linear forms in the 8 columns: ['E1_A', 'E1_A^D', 'E2_De', 'E2_De^D', 'H41c', 'H43c', 'R0_Xi', 'R0_Xi^D', 'R1_W12', 'R1_W12^D', 'R2_W21', 'R2_W21^D', 'R3_H04', 'R3_H04^D', 'R4_H13', 'R4_H13^D', 'R5_H22', 'R5_H22^D', 'R6_H31', 'R6_H31^D', 'R7_H40', 'R7_H40^D', 'W31c']
+   symbols besides X: all columns ['lGG', 'mGGG', 'omG']; non-T columns []
+   rank of the 7 non-T columns over Q(X): 7
+   rows R: [('E1_A', 0), ('E1_A', 1), ('E2_De', 0), ('E2_De', 1), ('H41c', 0), ('H43c', 0), ('R0_Xi', 0)] ; 7x7 minor of the non-T columns: 4815*X**6/131072
+   8x8 minors det(R + row i): X-coefficients collected: 64
+   among them nonzero constants (a nonzero constant already gives the unit ideal): 16
+   Singular ok: True ; Groebner basis of the conditions for rank < 8 in Q[omG, lGG, mGGG]: 1
+time 9.6 s

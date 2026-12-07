@@ -1,0 +1,14 @@
+h_F = 1: rebuilt C3 - engine C3 = 0
+h_F = 1: rebuilt L4_W11 - engine L4_W11 = 0
+h_F = 1: rebuilt W30 - engine W30 = 0
+h_F = 1: rebuilt W31 - engine W31 = 0
+h_F = 1: rebuilt H30 - engine H30 = 0
+h_F = 1: rebuilt H31 - engine H31 = 0
+h_F = 1: rebuilt H32 - engine H32 = 0
+h_F = 1: rebuilt H33 - engine H33 = 0
+h_F = 1: rebuilt H40 - engine H40 = 0
+h_F = 1: rebuilt H41 - engine H41 = 0
+h_F = 1: rebuilt H42 - engine H42 = 0
+h_F = 1: rebuilt H43 - engine H43 = 0
+h_F = 1: rebuilt H44 - engine H44 = 0
+h_F = 1: 13 of 13 faces identical
