@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Last updated 2026-12-03 21:15 by the orchestrator (Claude Opus 5.5)
+# Last updated 2026-12-07 11:45 by the orchestrator (Claude Opus 5.5)
 # Open round R<n> (orchestrator only; why: rules/ORCH.md, A round's life; commands: swarm/ORCH/HOWTO.md, Rounds).
 # It commits nothing.
 #
 #   swarm/ORCH/open_round.sh [--dry-run] [--no-jobs] [--root <dir>] <n> [<last merge commit>]
 #
+# 0. Refuses to open without rounds/R<n>/aim.md, the round's aim in the user's words (the user, 7 Dec 2026: ask the
+#    user for it before the opening and write it there); --dry-run only warns.
 # 1. Creates rounds/R<n>/ from rounds/template/. A rounds/R<n>/ that exists already is used if it holds no LANES.md or
-#    JOBS.md (a file put there before the opening, e.g. the strategy agent's STRATEGY.md): its files are kept, the
-#    template adds only what is missing.
+#    JOBS.md (a file put there before the opening, e.g. aim.md or the strategy agent's STRATEGY.md): its files are kept,
+#    the template adds only what is missing.
 # 2. Its LANES.md: the template with the round number, the date and the next free IDs filled in; at the top, the last
 #    merge commit (default HEAD); the rows of the current round's lanes (rounds/CURRENT) that have not ended or been
 #    dropped (the rows `swarm/sw status --tsv <LANES.md>` lists) and the items of its "Next lanes" section.
@@ -189,6 +191,11 @@ WS=$(cd "$BASE/swarm/.state" 2>/dev/null && ls watch_*.txt 2>/dev/null | tr '\n'
 
 # --- report, and write ------------------------------------------------------------------------------------------------
 rel() { printf '%s' "${1#"$BASE"/}"; }
+AIM=$RD/$NEW/aim.md   # the round's aim, written with the user before the opening (the user, 7 Dec 2026)
+if ! grep -q '[^[:space:]]' "$AIM" 2>/dev/null; then
+  [ "$DRY" = 1 ] || die "no $(rel "$AIM") (or it is empty): ask the user for the round's aim and write it there first"
+  warn "no $(rel "$AIM") (or it is empty): the opening will refuse; ask the user for the round's aim first"
+fi
 if [ "$DRY" = 1 ]; then
   echo "open_round.sh $N, DRY RUN (nothing is written):"
   if [ -n "$PRE" ]; then

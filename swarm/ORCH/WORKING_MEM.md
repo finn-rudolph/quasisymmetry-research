@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 11:30.
+22:03 on merge c468a64. Written 7 Dec 11:55.
 
 ## Aim of round 17 (the user)
 
@@ -59,6 +59,10 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Open for the user
 
+- Rule suggestions for the round's aim (scripts done 7 Dec: `open_round.sh` refuses without `rounds/R<n>/aim.md`,
+  independent lanes get `AIM.md`): COMMON.md "read the current round's `aim.md` first; only the user writes it";
+  ORCH.md "ask the user for the aim before opening a round"; the two brief-writer rules "one line on how the
+  problem serves the aim"; REFEREE.md phase 2 "judge the placement against the aim".
 - Rule suggestions:
   - `rules/INDEPENDENT_LANE.md`: save cited outputs as `.txt`, since `.gitignore` ignores `*.out`, `*.log`, `*.pkl`
     (M148's and M149's cited outputs are not in git; their referees).

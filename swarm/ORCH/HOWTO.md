@@ -96,6 +96,10 @@ status lines.
 
 ## Rounds
 
+- Aim: before the opening, ask the user for the round's aim and write it, in their words, to `rounds/R<n>/aim.md`
+  (the user, 7 Dec 2026). `open_round.sh` refuses without it; `independent_lane.sh` copies the current round's aim
+  into the lane's directory as `AIM.md` (`LANE_NO_AIM=1` leaves it out, e.g. when the aim states results the brief
+  withholds). WORKING_MEM's aim section then only points to the file.
 - Opening: `swarm/ORCH/open_round.sh [--dry-run] [--no-jobs] <n> [<merge commit>]` right after committing the
   close (the merge commit defaults to HEAD; `--no-jobs` without a Duo session, then add the NOTE rows by hand). It
   prints what is left to fill in. `git add rounds/R<n> rounds/CURRENT`, commit, restart the watcher.

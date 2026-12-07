@@ -4,8 +4,10 @@
 #
 #   swarm/ORCH/independent_lane.sh <ID> codex|claude <cores> <memory MB> <hours>
 #       Creates ~/Code/lanes/<ID>/ (SW_LANES=<dir> for another place) with BRIEF.md (swarm/<ID>/BRIEF.md and a setup
-#       section: start, time limit, cores, memory), RULES.md (rules/INDEPENDENT_LANE.md), empty NOTES.md and INBOX.md,
-#       and starts the agent there, detached from the caller's session; returns at once. <hours>: a number (decimals
+#       section: start, time limit, cores, memory), RULES.md (rules/INDEPENDENT_LANE.md), AIM.md (the current round's
+#       rounds/R<n>/aim.md, named in the first message; the user, 7 Dec 2026; LANE_NO_AIM=1 leaves it out, e.g. when
+#       the aim states results the brief withholds), empty NOTES.md and INBOX.md, and starts the agent there, detached
+#       from the caller's session; returns at once. <hours>: a number (decimals
 #       allowed), or <n>m for minutes.
 #   swarm/ORCH/independent_lane.sh --message <ID> <file>    a running lane: append the message to its INBOX.md, stop the
 #       current turn and resume the session with the message; the deadline stays (a message that can wait: just
@@ -141,8 +143,9 @@ supervise() {
   total=$(( $(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo) - 6 )); [ "$total" -ge 4 ] || total=4
   systemctl --user set-property --runtime swarm.slice "MemoryMax=${total}G" MemorySwapMax=0 2>/dev/null || true
   if [ "$kind" = new ]; then
-    run_turn new "You are working alone on a problem. Read RULES.md (how you work) and BRIEF.md (the problem and your \
-setup) in this directory, then work on it. You started at $(hm "$START"); your time limit ends at $(hm "$DEADLINE") \
+    aimtxt=""; [ -f "$DIR/AIM.md" ] && aimtxt=", AIM.md (the aim of the project's current round)"
+    run_turn new "You are working alone on a problem. Read RULES.md (how you work)$aimtxt and BRIEF.md (the problem and \
+your setup) in this directory, then work on it. You started at $(hm "$START"); your time limit ends at $(hm "$DEADLINE") \
 (workstation time; the command date shows it). Nobody will answer questions: decide for yourself." \
       $(( DEADLINE + GRACE - $(date +%s) )); rc=$?
   else
@@ -233,6 +236,10 @@ launch() {
 - Cores: $n ($CORES). Memory: $MB MB for all your processes together.
 EOF
   cp "$rules" "$DIR/RULES.md"
+  aimf=rounds/$(cat rounds/CURRENT 2>/dev/null)/aim.md   # the current round's aim (the user, 7 Dec 2026)
+  if [ "${LANE_NO_AIM:-0}" = 1 ]; then echo "independent_lane: LANE_NO_AIM=1: the lane gets no AIM.md"
+  elif grep -q '[^[:space:]]' "$aimf" 2>/dev/null; then cp "$aimf" "$DIR/AIM.md"
+  else echo "independent_lane: warning: no $aimf (or it is empty): the lane gets no AIM.md"; fi
   : > "$DIR/NOTES.md"; : > "$DIR/INBOX.md"
   rm -f "$S/indep_$ID".{stop,msg,resume,last.md,unit}
   echo "$CORES" > "$S/$ID.cores"

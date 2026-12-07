@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-28 20:37 by M118 (Claude Opus 5.5)
+# Last updated 2026-12-07 11:45 by the orchestrator (Claude Opus 5.5)
 # Tests of swarm/ORCH/watch_cluster_local.sh and swarm/ORCH/open_round.sh (and `swarm/sw status --tsv`) in a scratch
 # repository with a fake ssh and fake independent-lane launchers: no cluster, nothing in this repository changes.
 #   bash swarm/ORCH/test_watch_open_round.sh        (about a minute; exit 1 if a check fails)
@@ -181,7 +181,7 @@ H=$(git -C "$F" rev-parse HEAD) H1=$(git -C "$F" rev-parse HEAD~1)
 printf '30000002 M1-reqa PENDING\n29000001 X1-old RUNNING\n31000005_[3-4] M2-arr PENDING\n31000005_1 M2-arr RUNNING\n31000005_2 M2-arr RUNNING\n32000000 M9-what RUNNING\n' > "$T/q.txt"
 ls "$F/swarm/.state"/watch_*.txt > "$T/ws_before"
 openr --dry-run 100
-expect "open_round --dry-run: reports" 0 "would record the last merge commit .*$H" \
+expect "open_round --dry-run: reports" 0 "would record the last merge commit .*$H" 'warning: no rounds/R100/aim.md' \
   'would carry from R99.s LANES.md the rows of the lanes not ended or dropped: M1, M2, M4, I1, I2$' \
   'would carry 1 item' 'next free IDs: M9, X3' 'would write 4 NOTE row' 'no request found for: 32000000' \
   'would write rounds/CURRENT: R100 \(now R99\)' 'would delete .*watch_nreq.txt watch_queue.txt watch_status.txt' \
@@ -198,9 +198,13 @@ openr 100 nonsense; expect "open_round: a bad commit is refused" 2 'not a commit
 touch "$T/fail"; openr 100; rm "$T/fail"
 [ -e "$F/rounds/R100" ] && RC="$RC, R100 created"
 expect "open_round: ssh down: refuses, nothing written" 2 'squeue over ssh failed'
+openr 100 HEAD~1
+[ -e "$F/rounds/R100" ] && RC="$RC, R100 created"
+expect "open_round: no aim.md: refuses, nothing written" 2 'no rounds/R100/aim.md .*ask the user'
+mkdir -p "$F/rounds/R100"; echo 'the aim' > "$F/rounds/R100/aim.md"   # the round's aim, written before the opening
 cp -r "$F/rounds" "$T/rounds_saved"
 openr 100 HEAD~1
-expect "open_round: opens R100" 0 'created rounds/R100/' "$H1" 'wrote rounds/CURRENT: R100 \(was R99\)' 'git add rounds/R100 rounds/CURRENT'
+expect "open_round: opens R100" 0 'filled the existing rounds/R100/ \(kept: aim.md\)' "$H1" 'wrote rounds/CURRENT: R100 \(was R99\)' 'git add rounds/R100 rounds/CURRENT'
 L=$F/rounds/R100/LANES.md J=$F/rounds/R100/JOBS.md
 OUT=$(cat "$L" "$J" "$F/rounds/CURRENT"; ls "$F/swarm/.state"); RC=0
 expect "open_round: the new files" 0 "^Last merge commit: \`$H1\` \(.*\"first\"\)" '^# Round 100: lanes' \
@@ -216,13 +220,13 @@ expect "open_round: sw status reads the new round" 0 '^M1 M2 M4 I1 I2 I3 $'
 watch; expect "open_round: the watcher starts afresh on the new round" 0 'I2 .*URGENT' '!new cluster request'
 openr 100; expect "open_round: an existing round is refused" 2 'LANES.md exists: R100 is open already'
 rm -rf "$F/rounds"; cp -r "$T/rounds_saved" "$F/rounds"
-mkdir "$F/rounds/R100"; echo 'the strategy' > "$F/rounds/R100/STRATEGY.md"   # a folder made before the opening
+mkdir -p "$F/rounds/R100"; echo 'the strategy' > "$F/rounds/R100/STRATEGY.md"   # a folder made before the opening
 openr --dry-run --no-jobs 100
-expect "open_round --dry-run: an existing folder without LANES.md is used" 0 'would fill the existing rounds/R100/ \(kept: STRATEGY.md\)'
+expect "open_round --dry-run: an existing folder without LANES.md is used" 0 'would fill the existing rounds/R100/ \(kept: (STRATEGY.md aim.md|aim.md STRATEGY.md)\)' '!warning: no rounds/R100/aim.md'
 openr --no-jobs 100
 OUT="$OUT"$'\n'$(cat "$F/rounds/R100/STRATEGY.md"; ls "$F/rounds/R100" | tr '\n' ' ')
-expect "open_round: an existing folder is filled, its files kept" 0 'filled the existing rounds/R100/ \(kept: STRATEGY.md\)' \
-  '^the strategy$' 'JOBS.md LANES.md STRATEGY.md'
+expect "open_round: an existing folder is filled, its files kept" 0 'filled the existing rounds/R100/ \(kept: (STRATEGY.md aim.md|aim.md STRATEGY.md)\)' \
+  '^the strategy$' 'JOBS.md' 'LANES.md' 'STRATEGY.md' 'aim.md'
 rm -rf "$F/rounds"; cp -r "$T/rounds_saved" "$F/rounds"
 openr --no-jobs 100
 OUT="$OUT"$'\n'$(cat "$F/rounds/R100/JOBS.md")
