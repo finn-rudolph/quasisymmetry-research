@@ -25,3 +25,4 @@ nonzero: {'dl': 'idl'}
 rows with an hFFFF correction: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40']
 after pivots: 8 rows: 37 equations in ['dl', 'l4', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'w4', 'x2', 'x4']
 after pivots: 9 rows: 33 equations in ['dl', 'l4', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'w4', 'x2', 'x4']
+9 rows (hFFFF -> series, pre-pivoted): SINGULAR FAILED or stopped: resident memory above 1.5 GB (killed by the watchdog) ()

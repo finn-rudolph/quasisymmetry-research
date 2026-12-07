@@ -1,4 +1,4 @@
-STATUS 17:43 | now: alt1_R1 N4 over Q (last open char-0 run) | since last: char 0 for W2ne1, R4_3, W0p1; result.md §4 table final except alt1_R1 | next: final sync, hand back
+STATUS 17:47 | now: final sync and hand-back | since last: W0m1 over Q (1); alt1_R1 over Q not reachable within 1.5 GB (mod p only) | next: done
 
 # M160 notes
 
@@ -132,3 +132,8 @@ Pre-pivot with the certificate's first 13 linear pivots (and phi_k from R5_H22[k
   GB). So over Q: alt1_R2 (N4), W2ne1, R4_3_sqrt, W0p1 (H11). Mod p only: alt1_R1 (N4), W0m1 (H11).
   `curve/extend_h.py` reproduces the W0 copies (checked byte-identical for W0p1). probe9p.py over Q now runs only
   the 9-row test. 17:39: alt1_R1 N4 over Q (phi form) running, cap 1.5 GB, 20 min.
+- 17:42 alt1_R1 N4 over Q (phi form): killed by the 1.5 GB watchdog. W0m1 with H to 11 over Q: (1) (0.0 s, peak
+  0.80 GB). Over Q now: alt1_R2 (N4), W2ne1, R4_3_sqrt, W0p1 (H11), W0m1 (H11); mod p only: alt1_R1 (N4).
+  Last try: alt1_R1 N4 over Q, E-form with greedy pivots, cap 1.5 GB, 15 min.
+- 17:46 alt1_R1 N4 over Q, E-form greedy: the Python elimination passed 1.2 GB within a minute, so I killed it
+  by PID. alt1_R1 stays mod p only (two primes, two encodings). No processes of mine are left running.
