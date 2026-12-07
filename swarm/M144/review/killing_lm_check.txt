@@ -1,0 +1,4 @@
+(1) h_F from level 2: [4*qi**2 + 4*qr**2 - t0**2]  expected 4*qi**2 + 4*qr**2 - t0**2
+    4 Im(conj(K) g) = 4*k0**2*(2*qi + t0)  expected 4*k0**2*(2*qi + t0)
+(2) samples with h_F <= 0: 3179; max |W|/(8 sup|tau| sup k^2) = 0.9450, max |c1|/(2 sup|tau|) = 0.4736
+OK

@@ -24,9 +24,10 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **M143 ENDED** (referee 21:37): Question A answered yes, ACCEPTED. For the merge: [d1f7594a] proved, the new
   local-form fact, and [79ea58dd]'s citation (M126 Theorem 3, not 4; also `swarm/X80/REVIEW.md` l. 74, 149). Its
   pressure proposal is parked in LANES.md.
-- **Q2 -> lane M144** (ended 21:28, moved to `swarm/M144/`): field form of [9ff16166] follows from (N) (ACCEPTED by its
-  own reading); "equivalently" rejected as graph text; proposes a split (F) proved, (L) open, optional (D) open.
-  Referee running (Agent tool, Opus xhigh, cores 14-15).
+- **M144 ENDED** (referee 21:37): for the merge, supersede [9ff16166] by the split (F) proved, (L) open, (D) open, with
+  the referee's amendments; the new Killing-circle result (closed axis, W h_F != 0, no ellipticity) ACCEPTED; (T) at
+  h_F = 0 => (D) in outline. Asked the user: a tracked open fact for closed axes with W = 0? M146's brief writer told
+  to assess h_F = 0 as a secondary aim (the user decides).
 - **Brief writers** (Agent tool, Opus xhigh, cores 14-15, 1.5 GB each; started 6 Dec 21:32; the user agreed):
   M145 = S2-2 (the rows certified; in the repository, Opus, 4 h; lane cores 14-15 or 0-13 after X89) and M146 = S2-1
   (invariant curves and surfaces; independent in `~/Code/lanes/M146/`, Fable, 4 h, cores 14-15, 2 GB). Show the briefs
@@ -36,7 +37,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-13 X89, 14-15 the referee of M144 and the brief writers of M145, M146 (reading), 16-19 the orchestrator's.
+- **Cores now:** 0-13 X89, 14-15 the brief writers of M145, M146 (reading), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
