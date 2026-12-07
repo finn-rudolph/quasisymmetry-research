@@ -21,12 +21,12 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   21:21): N = 0 uniformly (brief `swarm/X89/BRIEF.md`; the brief writer's first test: fibre empty in 16 cases mod p,
   the obstruction at q0). Expect fewer, profile-free certificates rather than a hand proof (told the user). Referee
   when it ends (`rules/REFEREE.md`, cores 0-13).
-- **Q1, Q2** (checking agents, not lanes; Agent tool, Opus xhigh, cores 14-15 shared with S2, 1 GB each; started 6 Dec
-  21:14): candidates 6 (Question A on flat tubes [d1f7594a]) and 7 ([9ff16166]); prompts and REVIEW.md in
-  `rounds/R17/check_question_A/`, `rounds/R17/check_9ff16166/`. **They become lanes (the user, 6 Dec):** when each
-  ends, before its referee: `git mv` its directory to `swarm/M143/` (Q1) or `swarm/M144/` (Q2), PROMPT.md to BRIEF.md,
-  its REVIEW.md to result.md, its review/ to work/ (the referee writes REVIEW.md and review/); a row in the lanes
-  table; then the usual lane referee (`rules/REFEREE.md`) on cores 14-15.
+- **Q1 -> lane M143** (ended 21:24, moved to `swarm/M143/`: BRIEF.md, result.md): Question A answered yes, composition
+  ACCEPTED by its own reading; proposes [d1f7594a] proved and a new fact. Referee running (Agent tool, Opus xhigh,
+  cores 14-15).
+- **Q2** (checking agent, Opus xhigh, cores 14-15, started 21:14): [9ff16166], `rounds/R17/check_9ff16166/`. When it
+  ends: `git mv` to `swarm/M144/` (PROMPT.md -> BRIEF.md with a header as M143's; its REVIEW.md -> result.md; review/
+  -> work/), a row in the lanes table, then the usual referee (the user's decision).
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:

@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:23 by the orchestrator
+Last updated 2026-12-06 21:24 by the orchestrator
 
 # Round 17: lanes
 
@@ -10,8 +10,8 @@ understandable, simpler and ready to formalize; geometric routes and insight fir
 Agents that are not lanes: **S2** (the user, 6 Dec): strategy agent, Opus xhigh, cores 14-15, 6 Dec 21:07-21:24, ENDED
 (no gap found; 302k tokens, 83 tool uses, 17 min); a short LaTeX proof map of (N) (statements, implication diagram, hand vs. computer, length estimate, simplification
 potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (the user, 6 Dec): checking agents
-(candidates 6 and 7), Opus xhigh, cores 14-15 shared, started 6 Dec 21:1x; prompts and reviews in
-`rounds/R17/check_question_A/` (Question A on flat tubes [d1f7594a]) and `rounds/R17/check_9ff16166/`.
+(candidates 6 and 7), Opus xhigh, cores 14-15 shared, started 6 Dec 21:14; each becomes a lane before its referee
+(the user): Q1 is M143 (Question A on flat tubes [d1f7594a]); Q2 (`rounds/R17/check_9ff16166/`) will be M144.
 
 ## Open items carried over
 
@@ -55,3 +55,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
 | X89 | N = 0 uniformly: the generic affine velocity fibre is empty at every profile; a uniform, readable replacement for (T)'s threefold case tree ([866bc8b6]) | in the repository, Astra max, cores 0-13, 6 GB, cluster | 2026-12-06 21:21, 5 h | RUNNING: brief `swarm/X89/BRIEF.md` (first test mod p: fibre empty in 16 cases; obstruction at q0) |
+| M143 | Question A on flat tubes [d1f7594a]: does real (R5) at h_F != 0 with X80's Killing from the axis settle it? (reading check) | in the repository, started as checking agent Q1 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:24) | REFEREE: result: composition ACCEPTED (by hand), A answered yes; referee running (`swarm/M143/`) |

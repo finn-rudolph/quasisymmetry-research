@@ -1,3 +1,10 @@
+# M143: Question A on flat tubes [d1f7594a], a reading check
+
+Started 2026-12-06 21:14 as checking agent Q1 (Claude Opus 5.5, xhigh; no brief writer); made a lane by the user
+before its referee. The text below is Q1's prompt unchanged. Its output, written as
+`rounds/R17/check_question_A/REVIEW.md`, is now `swarm/M143/result.md`. Cores 14-15, no time limit set (it ended
+after about 10 minutes).
+
 You are Q1, a checking agent of round 17 of the quasisymmetry swarm (repository `~/Code/mhd`, branch `swarm`). You
 are not a lane: you referee one composition of known results, reading only.
 
