@@ -14,7 +14,7 @@ never get it).
   **M158** = S3-1 (cone table) RUNNING, cores 0-3, 2 GB,
   16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. M159 = S3-2 ended without a brief; the referee of its
   first test since 16:41, cores 4-7 (`swarm/.state/M159-ref.agent`). M161 = S3-4 (M149-b screening) ended without a brief:
-  M149-b closed for R18 unless its referee disagrees; the referee of its first test since 16:43, cores 12-15
+  its brief writer recommends closing M149-b for R18 (the user's candidate: the user decides, after the referee); the referee of its first test since 16:43, cores 12-15
   (`swarm/.state/M161-ref.agent`).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
   M155-c, X89-a, M148-a, M145-a, M149-b. Waiting: S3-6, S3-7.
