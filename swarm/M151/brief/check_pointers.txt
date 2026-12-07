@@ -1,0 +1,71 @@
+ok    rules/LANE.md
+ok    rules/COMMON.md
+ok    PROBLEM_STATEMENT.md
+ok    statements/N_proof_nodes.md
+ok    statements/N_proof_nodes.dictionary.md
+ok    statements/invariant_curves_surfaces.md
+ok    rounds/R17/N_proof_map/proof_map.tex
+ok    rounds/R17/N_proof_map/FOLLOWUPS.md
+ok    swarm/M146/attach/rows/README.md
+ok    swarm/M146/attach/rows/field.txt
+ok    swarm/M146/attach/rows/rows_chart.txt
+ok    swarm/M146/attach/rows/rows_jet.txt
+ok    swarm/M150/attach/source_rows/README.md
+ok    swarm/M150/attach/source_rows/C3.txt
+ok    swarm/M147/composition.tex
+ok    swarm/M145/hierarchy.md
+ok    swarm/X89/result.md
+ok    swarm/X89/proof.md
+ok    swarm/M126/REVIEW.md
+ok    swarm/X28/theorem.md
+ok    swarm/M23/theorem.md
+ok    swarm/M150/BRIEF.md
+ok    swarm/M150/BRIEF_NOTES.md
+ok    refs/garren-boozer.pdf
+ok    refs/near_axis_quasisymmetry.tex
+ok    refs/quasisymmetry_mathematics.tex
+ok    swarm/X73/curvature_ends.md
+ok    swarm/X75/arclength.md
+ok    swarm/X75/alt1.md
+ok    swarm/X75/alt2.md
+ok    swarm/X75/orbit_closure.md
+ok    swarm/X84/slope_projection.md
+ok    swarm/X84/algebraic_centre.md
+ok    swarm/X83/wall.md
+ok    swarm/X84/maximal.md
+ok    swarm/X78/bounded_speed_divisor.md
+ok    swarm/X78/logarithmic_unbounded.md
+ok    swarm/X78/stationary_wall.md
+ok    swarm/X78/wall_exceptional.md
+ok    swarm/X78/regular_center.md
+ok    swarm/X78/critical_axis_first.md
+ok    swarm/X88/proof.md
+ok    swarm/.state/M151.cores
+ok    [2f15dd88]
+ok    [5d4db2d5]
+ok    [c398917b]
+ok    [58f63063]
+ok    [0e11e0c0]
+ok    [1acb4528]
+ok    [0d12eb98]
+ok    [a5f03b8f]
+ok    [b400eeac]
+ok    [30ee138c]
+note  swarm/M150/lane/ not yet collected (M150's final turn)
+cores: 14-15
+--- rounds/R17/N_proof_map/proof_map.tex l. 235-235: \section{The nodes}
+--- rounds/R17/N_proof_map/proof_map.tex l. 355-355: \paragraph{Possibly in the literature} (suspicions with reasons, not searched).
+--- rounds/R17/N_proof_map/proof_map.tex l. 429-429: \item \textbf{A literature reading lane} (independent, reading only). The items above: Painlev\'e--K
+--- swarm/M126/REVIEW.md l. 311-311: - *The Riccati equation is the sigma equation.* In the elliptic case, the Riccati equation of Theore
+--- swarm/M126/REVIEW.md l. 399-399: **Overlap with round 3 (not in the graph).** The round-3 near-axis lanes M23, X28, X30 and X31 were 
+--- swarm/X75/orbit_closure.md l. 191-191: ## Transverse divisors give ordinary Puiseux ends, in all dimensions
+78:## References in `refs/`
+23:**First test.**
+40:\section*{0. Setting and results}
+83:\section*{1. The cited results}
+164:\section*{2. The field step}
+256:\section*{3. The chart and the Riccati identity}
+297:\section*{4. The trichotomy}
+334:\section*{5. The endgame}
+359:\section*{6. Proof of Theorem 1}
+375:\section*{7. Remarks}

@@ -41,8 +41,8 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   [4033d044], [c398917b]; and [d5aef20e]'s consistency remark needs R0 = 0 on the chart (M150's brief writer).
 - **M149** (independent, Fable, cores 14-15, 1.5 GB; started 12-06 22:45, 4 h): S2-9, periodic orbits at level 5.
   M146, M148, M149: `--collect`, then the referee, when they end.
-- **M150 STOPPED** (the user, 22:52): final turn running; then `independent_lane.sh --collect M150`, commit; no referee
-  (replaced). **M151 brief writer** (Agent tool, Opus xhigh, cores 14-15; started 22:52): S2-8 in the repository,
+- **M150 STOPPED** (the user, 22:52), collected into `swarm/M150/lane/` (rows, source_rows, refs not committed: copies
+  of tracked files); no referee (replaced). **M151 brief done** (recommends launch; `swarm/M151/BRIEF.md`): S2-8 in the repository,
   Opus (the user), 3 h, web, cores 14-15, 1 GB. **Hold the launch:** the user checks whether Astra (web search,
   computer use) fits better.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
@@ -50,7 +50,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, M149, M150's final turn, M151's brief writer (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, M149, (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user

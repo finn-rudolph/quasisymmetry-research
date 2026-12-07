@@ -1,11 +1,12 @@
-Last updated 2026-12-06 by the brief writer of M150 (Claude Opus 5.5)
+Last updated 2026-12-06 by the brief writer of M151 (Claude Opus 5.5)
 
 # Dictionary for `N_proof_nodes.md`
 
 **What it states.** The nodes of the proof of (N) [2f15dd88] as S2's map lists them (`rounds/R17/N_proof_map/
-proof_map.tex`), in the top-layer form of M147 (`swarm/M147/composition.tex`, CLAIM, referee running), without
-proofs, for a literature lane (M150, S2-8). Everything it calls proved is ACCEPTED in the graph unless noted; the
-statement adds no new mathematics except the equivalent forms of (T\*) (elementary) and the weights (R2) (checked).
+proof_map.tex`), in the top-layer form of M147 (`swarm/M147/composition.tex`, ACCEPTED), without
+proofs, for a literature lane (M150, then M151 in the repository; S2-8). Everything it calls proved is ACCEPTED in the
+graph unless noted; the statement adds no new mathematics except the equivalent forms of (T\*) (elementary) and the
+weights (R2) (checked).
 
 | Statement | Graph fact / source | Remarks |
 |---|---|---|

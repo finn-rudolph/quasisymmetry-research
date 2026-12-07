@@ -1,0 +1,1 @@
+STATUS 23:13 | now: stopped by time limit; result.md written | since last: groups 1-2 searched in part, group 4 dictionary by hand, groups 3 and 5 not reached; no URGENT finding | next: check C_3 against B20 constant (result.md 3.4), then groups 3 and 5
