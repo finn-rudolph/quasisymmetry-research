@@ -167,3 +167,41 @@ if exact:
         print(f"exact Res_U(B_{a}, B_{b}) over Z: degree {max(ws)}, order at 0 {min(ws)}, max coefficient {bits} "
               f"bits, {time.time() - t0:.1f} s", flush=True)
 print(f"DONE {time.time() - T0:.1f} s")
+
+# --- cost of the two sound alternatives (run with --eval) -------------------------------------------------------
+# (A) stored integer eliminants R_i, verified by evaluating the formal Sylvester determinant at D_i + 1 integer points
+#     (a polynomial of degree <= D is determined by D + 1 values); (B) CRT: R_i mod enough primes to exceed twice a
+#     Hadamard bound on its coefficients (then the extreme coefficients, hence deg and ord, are known exactly).
+if "--eval" in sys.argv:
+    import math
+    for a, b in pairs:
+        f, g = coeffs_in_U(B[a]), coeffs_in_U(B[b])
+        m, n = len(f) - 1, len(g) - 1
+        N = m + n
+        D, L = bounds[(a, b)]
+        # Hadamard bound on the coefficients of R(W0): |coeff| <= max_{|w|=1} |R(w)| <= prod_rows ||row||_2,
+        # each entry bounded by its l1 norm on |w| = 1.
+        l1f = [sum(abs(c) for c in cd.values()) for cd in f]
+        l1g = [sum(abs(c) for c in cd.values()) for cd in g]
+        lg = n * 0.5 * math.log2(sum(x * x for x in l1f)) + m * 0.5 * math.log2(sum(x * x for x in l1g))
+        nprimes = math.ceil((lg + 2) / 62)
+        t0 = time.time()
+        pts = list(range(1, 6))
+        for w in pts:
+            rows = []
+            for r in range(n):
+                row = [0] * N
+                for i in range(m + 1):
+                    row[r + i] = sum(c * w ** e for e, c in f[m - i].items())
+                rows.append(row)
+            for r in range(m):
+                row = [0] * N
+                for i in range(n + 1):
+                    row[r + i] = sum(c * w ** e for e, c in g[n - i].items())
+                rows.append(row)
+            flint.fmpz_mat(rows).det()
+        per = (time.time() - t0) / len(pts)
+        print(f"Res_U(B_{a}, B_{b}): Hadamard bound {lg:.0f} bits -> {nprimes} primes of 62 bits for CRT; "
+              f"(A) one integer Sylvester determinant (order {N}) at w = 1..5: {per * 1000:.1f} ms, "
+              f"{D + 1} points: {per * (D + 1):.1f} s natively (flint)", flush=True)
+    print(f"DONE --eval {time.time() - T0:.1f} s")

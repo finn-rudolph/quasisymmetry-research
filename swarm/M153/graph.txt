@@ -1,0 +1,32 @@
+nodes: 63 (18 library); edges: 92 uses, 72 library
+topological order: L-CALC DEF F1 L-IFT F2 L-ODE L-CURVE L-TUBE HAN C2 L-CERT HROW HGEN C3 ORB L-DIM L-DER X88I VB L-PROJ X88III L-VAL L-CURVEF DOM X89a X89b L-CLR X89c X89d X89e L-PUIS X89f X89g X89 PL POLE ALT1 SW5a CC L-FUCHS SW5b LR ARC ALT2 ALT3 ALG L-SURF PE OS KIL SURF C4 C5 C6 L-NULL TRI RIC END THM N D5 L-REG L-ANA
+
+== closure of (N), as written: 60 nodes; not in closure: ['D5', 'L-ANA', 'L-REG']
+  T         10750 -  28300 Lean lines
+  core       3000 -   8000 Lean lines
+  curve     13000 -  31500 Lean lines
+  hier       8750 -  21600 Lean lines
+  library   44650 - 112200 Lean lines
+  surf      10100 -  25800 Lean lines
+  top        2590 -   5720 Lean lines
+  TOTAL     92840 - 233120
+  critical path (upper estimates, 69850 lines): N <- THM <- TRI <- C4 <- SURF <- PE <- L-SURF <- L-VAL
+
+== closure of (N), restated (PE by a formal leaf, SW5b algebraic): 58 nodes; not in closure: ['D5', 'L-ANA', 'L-FUCHS', 'L-REG', 'L-SURF']
+  T         10750 -  28300 Lean lines
+  core       3000 -   8000 Lean lines
+  curve     13000 -  31500 Lean lines
+  hier       8750 -  21600 Lean lines
+  library   21650 -  46200 Lean lines
+  surf      10100 -  25800 Lean lines
+  top        2590 -   5720 Lean lines
+  TOTAL     69840 - 167120
+  critical path (upper estimates, 59450 lines): N <- THM <- TRI <- C4 <- SURF <- LR <- SW5b <- SW5a <- ALT1 <- POLE <- C3 <- HGEN <- HROW <- HAN <- L-TUBE <- L-CURVE <- L-CALC
+
+machine steps (restated closure), by class (a step with two classes counts in both): {'I': 5, 'Rel': 18, 'Rev': 26, 'H': 1, 'M': 4}
+library nodes in the restated closure: [('L-CALC', 'partial', [500, 1500]), ('L-CERT', 'partial', [5000, 10000]), ('L-CLR', 'partial', [1000, 2500]), ('L-CURVE', 'missing', [1000, 2500]), ('L-CURVEF', 'missing', [2000, 4000]), ('L-DER', 'partial', [800, 2000]), ('L-DIM', 'partial', [2000, 4000]), ('L-IFT', 'present', [0, 200]), ('L-NULL', 'present', [50, 200]), ('L-ODE', 'partial', [300, 800]), ('L-PROJ', 'partial', [1500, 3500]), ('L-PUIS', 'missing', [1500, 3000]), ('L-TUBE', 'missing', [3000, 6000]), ('L-VAL', 'partial', [3000, 6000])]
+M1 top layer, (C1)-(C6) axioms: 6440-14920 lines; nodes ['DEF', 'END', 'F1', 'F2', 'L-CALC', 'L-CURVE', 'L-DIM', 'L-IFT', 'L-NULL', 'L-ODE', 'N', 'ORB', 'RIC', 'THM', 'TRI']; axioms ['C2', 'C3', 'C4', 'C5', 'C6']
+M2 chart algebra + dimension (I),(III) + velocity boundary: 11500-25000 lines; nodes ['L-CERT', 'L-DER', 'L-DIM', 'L-PROJ', 'VB', 'X88I', 'X88III']; axioms ['C3']
+M3 place lemma + curve leaves (C5): 27800-63300 lines; nodes ['ALG', 'ALT1', 'ALT2', 'ALT3', 'ARC', 'C5', 'KIL', 'L-CERT', 'L-CURVEF', 'L-DER', 'L-PUIS', 'L-VAL', 'PL', 'POLE']; axioms ['C3']
+M4 threefolds (X89 + dominance): 27550-63300 lines; nodes ['C4', 'DOM', 'L-CERT', 'L-CLR', 'L-CURVEF', 'L-DER', 'L-DIM', 'L-PROJ', 'L-PUIS', 'L-VAL', 'VB', 'X88I', 'X88III', 'X89', 'X89a', 'X89b', 'X89c', 'X89d', 'X89e', 'X89f', 'X89g']; axioms ['C3', 'SURF']
+M5 hierarchy from the PDE: 19900-45450 lines; nodes ['C2', 'C3', 'DEF', 'F1', 'F2', 'HAN', 'HGEN', 'HROW', 'L-CALC', 'L-CERT', 'L-CURVE', 'L-IFT', 'L-ODE', 'L-TUBE']; axioms []

@@ -1,4 +1,4 @@
-STATUS 07:00 | now: target graph + trust base; modular-guard measurement on M152 alt-2 | since last: read target docs, library survey back (sub-agent) | next: write scoping.tex, graph.py/graph.json
+STATUS 07:13 | now: writing scoping.tex | since last: graph.py/json/dot/txt (63 nodes), modchain.txt (exact: guard bounds not attained; eval/CRT costs), both step-classification sub-agents back | next: scoping.tex, result.md
 # M153 notes
 
 (Scoping a formalization of the proof of (N); brief `swarm/M153/BRIEF.md`.)
@@ -34,3 +34,17 @@ STATUS 07:00 | now: target graph + trust base; modular-guard measurement on M152
 - Ellipticity without psi: Hess psi_p = symmetric derivative of the 1-form B x u at p (closed form, zero on Gamma).
 - Scope: rows form (Phi-free) of (T); dominance by M148 (ACCEPTED, M152 certs exist); four genuine rows from the
   PDE + identity (16) at degree 3 so that 8-row certificates are reused.
+
+## 07:13
+- modchain.txt (exact, final): exact R1, R2 over Z: deg 413/516, ord 5/7, 4678/5945-bit coefficients (43 s, 91 s);
+  formal Sylvester bounds 445/554, 2/3 not attained. Sound routes: (A) stored eliminants (~0.6 MB) verified at D+1
+  points (1001 integer determinants of order 47/52: ~39 s natively) then gcd mod p with exact guards; (B) CRT,
+  115 + 142 primes (Hadamard 7077, 8794 bits), ~13 s natively, nothing stored.
+- graph.py -> graph.json, graph.dot, graph.txt. Totals (restated): ~70k-167k Lean lines, library 22k-46k;
+  as written (with L-SURF for b400eeac) 93k-233k. Estimates: 1-3 Lean lines per word of proof text (heuristic).
+- Sub-agent findings to carry into the doc: proofs use raw rows (bridge dictionary needed); C8 and h_F=0 parts not
+  needed for surfaces; clause F also used by 5(b) and C8 (correction to M152 lemma Sec. 6); [0e11e0c0] graph text:
+  r=+-i is excluded by (iii), not by one-slope; 5(b3) analytic continuation is the one non-algebraic step;
+  census 2198 GBs (nothing stored); parametric-exponent steps (M137 210 strata, indicial tables, weight intervals)
+  are a format gap of M152; [8af2d63b] lives at Q=0 (outside U), uses PDE rows; d5aef20e not used by any leaf;
+  (III) needs only one inclusion of (6) and R0's top form.
