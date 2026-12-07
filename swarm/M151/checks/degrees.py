@@ -7,10 +7,10 @@ Two polynomial models of the chart U = {tcd != 0}:
 Constants are treated as numbers (degree 0). Used only to evaluate Gabrielov's multiplicity bound (result.md, group 1).
 """
 import sys
-sys.path.insert(0, "swarm/M150/lane/rows")
+sys.path.insert(0, "swarm/M146/attach/rows")
 import laurent
 
-L = laurent.load("swarm/M150/lane/rows")
+L = laurent.load("swarm/M146/attach/rows")
 nchart = 7
 
 

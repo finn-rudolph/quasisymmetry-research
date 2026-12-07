@@ -1,4 +1,4 @@
-STATUS 01:01 | now: done; final sync and handback | since last: result.md proofread (Result D text, header); INBOX empty | next: none (lane finished early, 1.5 h before the limit)
+STATUS 01:33 | now: review fixes done | since last: REVIEW.md errors 1-5 fixed (GB IV A.3 p.2827 for (F3)(a); converse = CLAIM conditional; X28/M23 in graph [5b666e97]; instances hand-picked, tau polynomial; c3_vs_q2.py, degrees.py on tracked inputs, outputs identical); Gabrielov 2.8e42; nsimplify removed from jsl_converse.py, output identical | next: none
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
@@ -22,7 +22,7 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
 ## Group 1 (in progress)
 - Full texts: Novikov-Yakovenko 1999 (AIF 49, Thm 4 chain length), Gabrielov 1997/99 (arXiv:math/9702229 Thm 3).
 - checks/degrees.py: in C^10 (t,c,d,ti,ci,di,a,u,v,e) D has degree 7, rows degree <= 14. Gabrielov bound
-  ~ 2^19 * sum_k [14+6(k-1)]^20 ~ 1e43 prolongations: form (b) with explicit order, useless numerically.
+  ~ 2^19 * sum_k [14+6(k-1)]^20 ~ 2.8e42 prolongations (corrected after review): form (b) with explicit order, useless numerically.
 ## Group 2 (first pass 23:50)
 - Llibre-Valls 2017 RCD 22:543 (UAB preprint, full text): Thm 1, 2 (Darboux polynomials = codim 1; Thm 2 needs
   Z- or N-independent K-exponents). Our exponents -1,0,0,1,1,2,2,3,4: silent. RELATED.
@@ -72,8 +72,8 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
   u = grad psi x grad B/(B.grad B): RELATED to (F1)(b) W u = grad F x grad G and (F2) H=h(F,G).
 - Burby et al. 2024 (refs/admissible_quasisymmetries.tex l.480): "well-known that u is parallel to B along a
   magnetic axis".
-- GB 1991 Sec IV A 1-2 (refs pdf, p.2827): curvature never vanishes (QS1); constant kappa,tau => straight helix,
-  not closed. (F3)(a): CITE (classical + GB). (F1)(b) kappa>0: PART (GB, Boozer setting).
+- GB 1991 Sec IV A.1 and IV A.3 (refs pdf, p.2827): curvature never vanishes (QS1, IV A.1); constant kappa,tau =>
+  straight helix, not closed (IV A.3). (F3)(a): CITE (classical + GB Sec. IV A.3, p.2827; corrected 01:35 after review). (F1)(b) kappa>0: PART (GB, Boozer setting).
 - (F3)(b), (L6), (F1)(c), (F2) ellipticity criterion: NONE found.
 
 ## Group 4, coefficient check (00:05)

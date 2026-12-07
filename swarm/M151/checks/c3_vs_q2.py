@@ -28,7 +28,7 @@ conj = lambda e: e.subs(I, -I)
 B20, B2c, B2s = (b20 + b02) / 2, (b20 - b02) / 2, b11 / 2
 sub = dict(K0=kap, Kb0=kap, g0=g, gb0=conj(g), Q0=A0, Q1=A1, Q2=A2, Qb0=conj(A0), Qb1=conj(A1), Qb2=conj(A2),
            hF=-nu**2, hFF=-nu**2 * (sp.Rational(9, 2) + 3 * B2c - B20), omF=3 + B20 + 3 * B2c, omG=-3 * B2s / nu)
-src = open('/home/d92/Code/mhd/swarm/M150/lane/source_rows/C3.txt').read()
+src = open('/home/d92/Code/mhd/swarm/M150/attach/source_rows/C3.txt').read()
 names = {k: sp.Symbol(k) for k in sub}
 C3 = sp.sympify(src, locals=names)
 C3d = sp.expand(C3.subs({names[k]: v for k, v in sub.items()}, simultaneous=True))

@@ -2,8 +2,8 @@
 
 Lane M151, 2026-12-06 23:39 to 02:39, in the repository. A reading lane. The few computations are mine and are run
 through `swarm/sw run M151`. Results A-C are exact (sympy, rational or Gaussian-rational coefficients, all constants
-symbolic). Result D uses exact rational arithmetic on random instances. All are only *internally checked*. Evidence
-labels as in `rules/COMMON.md`. Papers downloaded to `scratch/M151/` (not in git).
+symbolic). Result D uses exact rational arithmetic on two hand-picked instances. All are only *internally checked*.
+Evidence labels as in `rules/COMMON.md`. Papers downloaded to `scratch/M151/` (not in git).
 
 **Findings, most important first.**
 1. **Group 4 is settled, in both directions (exact, internally checked).** Level 3 (the sextupole relation together
@@ -27,9 +27,14 @@ labels as in `rules/COMMON.md`. Papers downloaded to `scratch/M151/` (not in git
      typo there is corrected: $M_3[4,3]$ has $\sigma$ where $\sigma'$ belongs. They also satisfy my own
      first-principles derivation of that system in Mercier coordinates, which reproduces JSL's printed equations
      apart from two typos.
-   - Exact rational arithmetic, two random instances, 8-9 Taylor orders. The controls ($Q_2\neq0$) fail.
-   - The converse also holds near the instances. JSL's condition is solved by $\kappa^{(6)}$, and
-     $(b_{20},b_{11},b_{02})\mapsto(\kappa''',\kappa'''',\kappa^{(5)})$ has an invertible Jacobian.
+   - Exact rational arithmetic, two hand-picked instances, 8-9 Taylor orders. The controls ($Q_2\neq0$) fail. On
+     both instances $\tau$ is a polynomial ($\tau''''\equiv0$; $\tau'''\equiv0$ on instance 0), so the test is not
+     generic in the derivatives of $\tau$.
+   - Converse, shown at the instances only: there JSL's corrected condition is an order-6 ODE in $\kappa$ (leading
+     derivative $\kappa^{(6)}$), and $(b_{20},b_{11},b_{02})\mapsto(\kappa''',\kappa'''',\kappa^{(5)})$ has an
+     invertible Jacobian, so level 3 reaches an open set of its 6-jets. That the families coincide near the
+     instances is CLAIM, conditional: it needs the forward inclusion at all nearby level-3 solutions, which was
+     tested only at the instances.
    - Scope: this is numerical, on instances, and not a proof. It tests X28's link from outside.
 
    The equivalence also covers level 2, which is first-order QS in some flux label. It closes the converse that M150
@@ -42,7 +47,7 @@ labels as in `rules/COMMON.md`. Papers downloaded to `scratch/M151/` (not in git
    Boozer coordinates. They assume no force balance and stay away from the axis, so this does not touch (N).
 3. **Group 1: no criterion applies at every value of the constants.** Effective bounds exist: Gabrielov 1997 Thm 3,
    Novikov-Yakovenko 1999 Thm 4, Ovchinnikov-Pogudin-Vo. They make form (b) of (T\*) a finite computation in
-   principle (REPLACE in principle), but the orders are astronomical (about $10^{43}$, or doubly exponential in
+   principle (REPLACE in principle), but the orders are astronomical (about $2.8\cdot10^{42}$, or doubly exponential in
    $n^2\ln n$ with $n=10$). X75's own finite truncation (5547 derivatives) already uses an argument of the same kind: a
    chain of derivative ideals, a stopping rule, and a length bound.
 4. **Groups 2 and 3: PART or RELATED only.** No theorem closes a case of the curve or surface half for M146. Two
@@ -55,7 +60,7 @@ labels as in `rules/COMMON.md`. Papers downloaded to `scratch/M151/` (not in git
 5. **Group 5.**
    - (F1)(a) is CITE: Burby-Kallinikos-MacKay 2020, Thm alt(iii) with Thm main. M147's proof is the same Cartan
      calculus.
-   - (F3)(a) is CITE: classical, and printed in Garren-Boozer 1991 Sec. IV A.1.
+   - (F3)(a) is CITE: classical, and printed in Garren-Boozer 1991 Sec. IV A.3 (p. 2827).
    - (F1)(b), (F1)(c), (F2), (F3)(b) and (L6) are not in print as stated (RELATED at most).
    - As a cross-check, the Boozer dictionary $h_F=-\lambda^2<0$ agrees with (F2)'s criterion "elliptic iff
      $h_F<0$" and with $W|_\Gamma=w_0\neq0$ of (F1)(c), since $\lambda\neq0$.
@@ -81,14 +86,14 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
 | (P3.2), no $D$-regular place | NONE | Briot-Bouquet / Poincaré-Dulac (method only) | Nothing found at $h_F\neq0$ that replaces X83/X78 | X83 `wall.md`, X78 `stationary_wall.md` |
 | (L2) level 3 = published QS2 | equivalence, exact (definition level) | Garren-Boozer 1991; Landreman-Sengupta 2019 eq. (BoozerCoords), l.284-292, 488-520 (full texts) | Vacuum Boozer form with $I=\beta=0$: **holds** near an elliptic axis with $\lambda,\bar\eta\neq0$. Flux label unique iff $\iota_0\notin\frac12\mathbb Z\cup\frac13\mathbb Z$ (closed axis); on arcs, local | `checks/boozer_level3.py`, `boozer_gauge.py` |
 | (L2), $\mathcal C_3$ coefficients | identity, exact | M23 Thm 2 (internal; GB form by X28 Thm A) | Dictionary below: **holds**, $\mathcal C_3=\frac32\kappa^2Q_2$ | `source_rows/C3.txt`; `checks/c3_vs_q2.py` |
-| (L2), against printed local QS2 | PART (the target is printed; the link is ours, on instances) | Jorge-Sengupta-Landreman NF 2020, eqs. (30)-(36), App. A (PDF and arXiv LaTeX source, full) | $\bar\eta=B_0=1$, $\nu=2\pi B_0F_0$: **holds** near 2 random instances, both directions, once $M_3[4,3]$ is corrected ($\sigma\to\sigma'$). As printed it **fails**, for the controls too | `checks/jsl_vs_c3.py`, `jsl_derive.py`, `jsl_compare.py`, `jsl_converse.py` |
+| (L2), against printed local QS2 | PART (the target is printed; the link is ours, on instances) | Jorge-Sengupta-Landreman NF 2020, eqs. (30)-(36), App. A (PDF and arXiv LaTeX source, full) | $\bar\eta=B_0=1$, $\nu=2\pi B_0F_0$: **holds** at 2 hand-picked instances (forward; the converse near them is conditional), once $M_3[4,3]$ is corrected ($\sigma\to\sigma'$). As printed it **fails**, for the controls too | `checks/jsl_vs_c3.py`, `jsl_derive.py`, `jsl_compare.py`, `jsl_converse.py` |
 | (L3)-(L5), third order and beyond | NONE beyond counts | GB 1991 p.2826; Jorge-Sengupta-Landreman NF 2020 Sec. 3.4 (full texts) | Only equation counts at order 3 and higher | — |
 | (F1)(a) | CITE | Burby-Kallinikos-MacKay JMP 2020, Thm alt(iii) and Thm main (full text) | $L_{\mathbf u}\Omega=0$, $L_{\mathbf u}\mathbf B=0$, $L_{\mathbf u}B^\flat=d(\mathbf u\cdot\mathbf B)=0$: **holds** for a pair | M147 `prop:field`(a), l.166-190 |
 | (F1)(a), $\mathbf u\parallel\mathbf B$ on the axis | RELATED (our hypothesis) | Burby et al. JPP 2025 (arXiv:2403.03352), l.480 ("well-known", no proof) | — (it is a hypothesis of our pair) | N_proof_nodes Sec. 1 |
 | (F1)(b) | RELATED | Rodríguez-Helander-Bhattacharjee PoP 2020, $\mathbf u=\nabla\psi\times\nabla B/(\mathbf B\cdot\nabla B)$; GB 1991 Sec. IV A.1 ($\kappa\neq0$) | RHB's formula is singular on the axis ($\mathbf B\cdot\nabla B=0$ there); GB's $\kappa\neq0$ is a near-axis statement | M147 `prop:field`(b) |
 | (F1)(c) | NONE | — | — | M147 `prop:field`(c) |
 | (F2) | RELATED | Burby-Duignan-Meiss JMP 2021, Thm 2.3 (near-axis Boozer coordinates; full text) | MHS pair $(\nabla\times\mathbf B,p)$, not a symmetry $\mathbf u$: **fails as stated** | M147 `prop:box` |
-| (F3)(a) | CITE | classical; Garren-Boozer 1991 Sec. IV A.1 (full text) | — | M147 `prop:end` |
+| (F3)(a) | CITE | classical; Garren-Boozer 1991 Sec. IV A.3, p. 2827 (full text) | — | M147 `prop:end` |
 | (F3)(b) | RELATED | BKM 2020, Thm killingqs (full text) | Needs $L_{\mathbf u}\mathbf u^\flat=0$, which is not our hypothesis | M147 (C7) |
 | (L6) | NONE | — | — | M147 (C6) |
 
@@ -99,17 +104,17 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
    gauge caveat: the flux label at orders $r^2,r^3$, unique on a closed axis iff $\iota_0\notin\frac12\mathbb Z\cup
    \frac13\mathbb Z$. A referee should rerun `checks/c3_vs_q2.py` and `checks/boozer_level3.py` (seconds each) and check the Bishop/Frenet
    dictionary by hand (half a page). Then (L2) has an outside check. The remaining link from M23's $Q_2$ to the
-   printed GB equations goes through X28 (refereed in round 3, not in the graph). The definition-level check does not
+   printed GB equations goes through X28 (in the graph with M23 as [5b666e97]). The definition-level check does not
    need that link. Result D tests it against JSL's printed local system, on instances only (`checks/jsl_vs_c3.py`,
    about a minute). A paper that cites JSL's eqs. (34)-(36) should use the corrected entry
    $M_3[4,3]=3\kappa^2\sigma'/(2\bar\eta^2)$.
 2. **Do not cite effective bounds for (T\*)(b).** Gabrielov, Novikov-Yakovenko and Ovchinnikov-Pogudin-Vo make form (b)
-   finite in principle, but at about $10^{43}$ derivatives or more. The finite order of X75 (5547) is already better
+   finite in principle, but at about $2.8\cdot10^{42}$ derivatives or more. The finite order of X75 (5547) is already better
    and uses the same mechanism. Nothing to change. In the paper, one sentence: "the length of such chains is bounded
    [NY99, Gab97]".
 3. **(F1)(a) and (F3)(a) become citations (cost: nil).** (F1)(a): BKM 2020, Thm alt(iii) gives "$\mathbf u$ is a
    quasisymmetry", and Thm main gives $L_{\mathbf u}|\mathbf B|=0$; $\mathbf u(G)=\mathbf u(H)=0$ stay one line each.
-   (F3)(a): classical, also GB 1991 Sec. IV A.1. Neither shortens the proof: M147 needs about ten lines for both. The
+   (F3)(a): classical, also GB 1991 Sec. IV A.3 (p. 2827). Neither shortens the proof: M147 needs about ten lines for both. The
    rest of (F1)-(F3) and (L6) stay our own.
 4. **Use standard names in (P3) (cost: a few lines).**
    - For (P3.2): ADH's "valued differential field with small derivation" and "differential residue field" (Lemma
@@ -172,7 +177,7 @@ redo that.
   with polynomial coefficients of degree not exceeding $q\ge1$. Then $\mu(P|\gamma)$ does not exceed
   $2^{2n-1}\sum_{k=1}^n[p+(k-1)(q-1)]^{2n}$." Here $\mu$ is the multiplicity of the zero of $P$ on the trajectory
   through a nonsingular point.
-  - With $n=10$, $p=14$, $q=7$ this is about $10^{43}$ (`checks/degrees.py`).
+  - With $n=10$, $p=14$, $q=7$ this is about $2.8\cdot10^{42}$ (`checks/degrees.py`).
   - It bounds a pointwise order of contact. So the trajectory through a point $p$ with $D(p)\neq0$ lies in $Z$ iff
     $D^kR_j(p)=0$ for all $j$ and all $k$ up to that bound. That is an explicit order for form (b), pointwise, and only
     off the zeros of $D$.
@@ -369,7 +374,7 @@ the constants above.
 - The checks are consistent with each other: $h_F=-\nu^2$ reproduces the source rows' $g'=h_FK-2\bar gQ$, and
   $w_0=2i(K\bar g-\bar Kg)=-4\nu$.
 
-**Result D (exact rational arithmetic on two random instances, so "numerical" in the labels; `checks/jsl_vs_c3.py`,
+**Result D (exact rational arithmetic on two hand-picked instances, so "numerical" in the labels; `checks/jsl_vs_c3.py`,
 `jsl_derive.py`, `jsl_compare.py`, `jsl_converse.py` with `.txt`, parser `jsl_parse.py`).** This compares level 3 with printed *local*
 equations.
 
@@ -388,7 +393,9 @@ and $\sigma$ are the same. JSL's $\psi$ is $\pi$ times the $\psi$ of `jsl_derive
 
 *Test.*
 - Take a local solution of $Q_2=0$ (M23 Thm 2; this is $\mathcal C_3=0$ by Result C). It is an exact rational Taylor
-  series at a point, with random data and random $(b_{20},b_{11},b_{02})$.
+  series at a point. The data and $(b_{20},b_{11},b_{02})$ are hand-picked rationals (`checks/jsl_derive_data.py`).
+  On both instances $\tau$ is a polynomial ($\tau''''\equiv0$; $\tau'''\equiv0$ on instance 0), so the test is not
+  generic in the derivatives of $\tau$.
 - Write the linear system for $\Psi_3$ (and for $\phi_{33}$ in the derived version) on Taylor coefficients, and ask
   whether it is consistent.
 - Control: the same with $\kappa'''$ shifted by $1/10$, so that $Q_2\neq0$.
@@ -423,15 +430,19 @@ constraint (34), apart from **two typos**:
   - Changing only the Taylor coefficient $\kappa_6$ of a level-3 solution first breaks consistency at order 3, and
     the order-3 residual is affine in $\kappa_6$ with nonzero slope.
   - Changing only $\kappa_7$ first breaks it at order 4.
-- **(b) The constants reach every nearby 5-jet.** The Jacobian of $(\kappa''',\kappa'''',\kappa^{(5)})(0)$ with
+- **(b) The constants reach an open set of 5-jets.** The Jacobian of $(\kappa''',\kappa'''',\kappa^{(5)})(0)$ with
   respect to $(b_{20},b_{11},b_{02})$ along $Q_2=0$ is invertible (exact determinants $\approx0.66$ and $-0.47$).
 
-Hence, near each instance's jet, with fixed $\sigma_0$ and $\tau$: a formal solution of JSL's condition is fixed by
-$\kappa,\dots,\kappa^{(5)}$. By (b) there is a level-3 solution with the same 5-jet, and it satisfies JSL's condition
-by the forward check. So the two families coincide there.
+What this shows: at the instances, the corrected JSL condition is an order-6 ODE in $\kappa$, and level 3 reaches an
+open set of its 6-jets. Near each instance's jet (fixed $\sigma_0$ and $\tau$), a formal solution of JSL's condition
+is fixed by $\kappa,\dots,\kappa^{(5)}$, and by (b) some level-3 solution has the same 5-jet. That this level-3
+solution satisfies JSL's condition is the forward inclusion, which was tested only at the two instances. So the
+coincidence of the two families near the instances is **CLAIM, conditional** on the forward inclusion at nearby
+level-3 solutions.
 
-*Scope.* Both directions, but only near two random instances, with exact arithmetic and finitely many Taylor orders
-(numerical). It is not a symbolic identity. With Result C this tests X28's derivation from outside.
+*Scope.* The forward check holds at two hand-picked instances with polynomial $\tau$, with exact arithmetic and
+finitely many Taylor orders (numerical); the converse near them is conditional as just said. It is not a symbolic
+identity. With Result C this tests X28's derivation from outside.
 
 *A pitfall of my own, fixed.* The first runs said "inconsistent" for everything. The cause: `sp.lambdify` prints
 `Rational(8,3)` as `8/3`, and `sp.sstr` prints a constant `Rational(1,7)` as `1/7`; both are Python floats. These
@@ -439,7 +450,8 @@ silently entered the Fraction series. `jsl_vs_c3.xl` now prints rationals as Fra
 lambdify.
 
 Before Result D, what remained between $Q_2$ and the printed equations was X28's derivation of GB's recurrence
-(refereed in round 3, `swarm/ORCH/referee_round3.md` l.1155-1340, not in the graph). Result A does not depend on it.
+(refereed in round 3, `swarm/ORCH/referee_round3.md` l.1155-1340; in the graph with M23 as [5b666e97]). Result A
+does not depend on it.
 - LS19 write the second order as a periodic linear ODE system for $X_{20},Y_{20}$ with $B_{20}$ as output: "We proceed
   by temporarily relaxing the requirement that $B_{20}$ must be independent of φ ... Then $B_{20}(\varphi)$ is an output
   of the calculation". So their QS2 is a nonlocal condition on the axis, while $\mathcal C_3$ and $Q_2$ are local. The
@@ -489,7 +501,7 @@ Checked against M147 `composition.tex` `prop:field` (l.166-216), `prop:box` (l.2
     $\mathbf B\times\mathbf u=\nabla\psi$) is analogous.
   - (F2)'s "elliptic iff $h_F<0$" matches the Boozer dictionary $h_F=-\lambda^2$ (internally checked consistency, not a
     citation).
-- **(F3)(a): CITE.** GB 1991 Sec. IV A.1: "any curve with constant nonzero torsion and curvature forms a straight
+- **(F3)(a): CITE.** GB 1991 Sec. IV A.3 (p. 2827): "any curve with constant nonzero torsion and curvature forms a straight
   helix, and thus cannot form a closed curve." Classically, the fundamental theorem of curves: constant $\kappa,\tau$
   means a helix (textbook, not re-read here). M147's proof ($V=\tau T+\kappa m$ constant) is three lines.
 - **(F3)(b): RELATED.** BKM 2020: "Theorem (thm:killingqs). A quasi-symmetry u is a Killing field iff
@@ -524,8 +536,8 @@ Checked against M147 `composition.tex` `prop:field` (l.166-216), `prop:box` (l.2
 - [Gab] A. Gabrielov, "Multiplicity of a zero of an analytic function on a trajectory of a vector field",
   arXiv:math/9702229 (1997). Theorem 3. Read: full text (the published version is not verified here).
 - [GB91] D. A. Garren, A. H. Boozer, "Existence of quasihelically symmetric stellarators", Phys. Fluids B 3, 2822-2834
-  (1991); DOI 10.1063/1.859916. Sec. IV A.1-2 and the third-order count (p.2826), the circular-axis count
-  (p.2825). Read: full text (`refs/garren-boozer.pdf`).
+  (1991); DOI 10.1063/1.859916. Sec. IV A.1 and IV A.3 (p. 2827), the third-order count (p.2826), the circular-axis
+  count (p.2825). Read: full text (`refs/garren-boozer.pdf`).
 - [GS91] D. Yu. Grigoriev, M. F. Singer, "Solving ordinary differential equations in terms of series with real
   exponents", Trans. AMS 327 (1991) 329-351. Read: abstract only.
 - [JSL20a] R. Jorge, W. Sengupta, M. Landreman, "Near-axis expansion of stellarator equilibrium at arbitrary order in
@@ -606,7 +618,8 @@ theory", not useful.
 - `boozer_gauge.py` / `.txt`: Result B. The modes are flux-label changes.
 - `c3_vs_q2.py` / `.txt`: Result C. $\mathcal C_3=\frac32\kappa^2Q_2$ identically.
 - `jsl_vs_c3.py` / `.txt`, `jsl_derive.py` / `.txt`, `jsl_compare.py` / `.txt`, `jsl_converse.py` / `.txt` (with
-  `jsl_parse.py` and `jsl_derive_data.py`): Result D. Exact rational arithmetic on two instances (numerical). They
+  `jsl_parse.py` and `jsl_derive_data.py`): Result D. Exact rational arithmetic on two hand-picked instances with
+  polynomial $\tau$ (numerical). They
   need the LaTeX source in `scratch/M151/jsl_src/main.tex`, which is not in git: `jsl_vs_c3.py`, `jsl_compare.py`
   and `jsl_converse.py` need it, `jsl_derive.py` does not.
 - `degrees.py` / `.txt`: degrees of $D$ and of the rows on $\mathbb C^{10}$, used for the bounds of Sec. 3.1.
@@ -622,8 +635,9 @@ theory", not useful.
 **Failures, with exact scope.**
 - No term-by-term comparison with LS19's printed second-order ODEs. Result C goes through M23/X28 instead. Result A is
   definition-level and independent of both.
-- Result D (JSL) holds only near two random instances, through finitely many Taylor orders: forward, plus the
-  converse jet argument of `jsl_converse.py`. It is not a symbolic identity between JSL's compatibility condition and
+- Result D (JSL) is checked only at two hand-picked instances with polynomial $\tau$, through finitely many Taylor
+  orders. The converse jet argument of `jsl_converse.py` is conditional on the forward inclusion at nearby level-3
+  solutions. It is not a symbolic identity between JSL's compatibility condition and
   $\mathcal C_3,\mathcal C_3',\mathcal C_3'',\mathcal C_3'''$.
 - Gabrielov's bound is not turned into a proof of form (a). The multi-seed version of NY Thm 4 is not checked.
 - Baum-Bott and GSV were not read beyond the survey.

@@ -61,11 +61,10 @@ for inst, data in enumerate(DATA):
            b[1]: sp.Rational(data['b11'].numerator, data['b11'].denominator),
            b[2]: sp.Rational(data['b02'].numerator, data['b02'].denominator)}
     Jac = sp.Matrix([[sp.diff(Ji, bj).subs(pt).subs(bpt) for bj in b] for Ji in (J1, J2, J3)])
-    Jac = Jac.applyfunc(sp.nsimplify)
-    print('instance %d, det d(kappa\'\'\', kappa\'\'\'\', kappa^(5))/d(b20, b11, b02) at s = 0:' % inst, sp.nsimplify(Jac.det()),
+    print('instance %d, det d(kappa\'\'\', kappa\'\'\'\', kappa^(5))/d(b20, b11, b02) at s = 0:' % inst, Jac.det(),
           '(nonzero: %s)' % (Jac.det() != 0))
     # consistency with the series: kappa''' etc. at the instance equal 6 kappa_3, 24 kappa_4, 120 kappa_5
     kc, _, _ = JV.run(**data, return_series=True)
-    vals = [sp.nsimplify(Ji.subs(pt).subs(bpt)) for Ji in (J1, J2, J3)]
+    vals = [Ji.subs(pt).subs(bpt) for Ji in (J1, J2, J3)]
     print('instance %d, jets agree with the series:' % inst,
           [v == sp.Rational(c.numerator, c.denominator) * f_ for v, c, f_ in zip(vals, kc[3:6], (6, 24, 120))])
