@@ -57,7 +57,6 @@ absorb the old candidates 3-5:
   needs a Lean toolchain installed (the user's call). [`swarm/M153/scoping.tex` Sec. 3.4; `swarm/M153/REVIEW.md`]
 - T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec): a minimal runner in the
   independent-lane package that stops on Singular's `?` error lines, like `qslib.singular.run`. [`swarm/M149/REVIEW.md`]
-- S2-6. **Formalization scoping** (old candidate 5). After S2-2, S2-4, S2-5.
 - M145-a. **Rerun (T)'s generators with the four genuine rows** (also X89's open question: its analysis at q uses
   only 6H03, W12, W21) instead of the eight (X88's `top.py`, derivative
   order 3): do the fibre-length bounds and the degree bound (V) still hold? [`swarm/M145/result.md`, next steps;
