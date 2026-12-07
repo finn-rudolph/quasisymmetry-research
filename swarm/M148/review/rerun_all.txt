@@ -1,0 +1,32 @@
+check_field        ok=True reason= 0.1s  lines=7 FAIL/NOT=0
+fam_a              ok=True reason= 0.7s  lines=8 FAIL/NOT=0
+fam_bc             ok=True reason= 5.5s  lines=86 FAIL/NOT=0
+check_s0           ok=True reason= 0.1s  lines=33 FAIL/NOT=0
+check_ode          ok=True reason= 0.1s  lines=11 FAIL/NOT=0
+check_lemma5       ok=True reason= 0.1s  lines=19 FAIL/NOT=0
+dir_de             ok=True reason= 1.8s  lines=151 FAIL/NOT=0
+check_tinf         ok=True reason= 0.6s  lines=25 FAIL/NOT=0
+dir_tan_Bk         ok=True reason= 1.3s  lines=23 FAIL/NOT=0
+dir_tan_B0         ok=True reason= 0.6s  lines=29 FAIL/NOT=0
+dir_Y0             ok=True reason= 1.0s  lines=58 FAIL/NOT=0
+dir_de2            ok=True reason= 0.5s  lines=23 FAIL/NOT=0
+dir_tan            ok=True reason= 1.1s  lines=101 FAIL/NOT=0
+dir_tan_gen        ok=True reason= 0.8s  lines=27 FAIL/NOT=0
+dir_tan_deg        ok=True reason= 0.6s  lines=21 FAIL/NOT=0
+check_misc         ok=True reason= 0.6s  lines=18 FAIL/NOT=0
+check_branch       ok=True reason= 4.4s  lines=21 FAIL/NOT=0
+check_branch_c     ok=True reason= 0.7s  lines=15 FAIL/NOT=0
+check_branch2      ok=True reason= 0.8s  lines=19 FAIL/NOT=0
+check_point        ok=True reason= 0.7s  lines=30 FAIL/NOT=0
+check_point_dir2   ok=True reason= 0.7s  lines=30 FAIL/NOT=0
+check_point2       ok=True reason= 0.7s  lines=13 FAIL/NOT=0
+check_point3       ok=True reason= 0.5s  lines=3 FAIL/NOT=0
+check_point4       ok=True reason= 0.6s  lines=7 FAIL/NOT=0
+check_point5       ok=True reason= 0.6s  lines=7 FAIL/NOT=0
+dir_Y0b            ok=False reason=2 error line(s) starting with '?', first: ? wrong range[3,1] in matrix cA(2 x 1) 0.1s  lines=23 FAIL/NOT=0
+explore_typeb      ok=True reason= 0.1s  lines=20 FAIL/NOT=0
+explore_typeb2     ok=True reason= 0.2s  lines=17 FAIL/NOT=0
+explore_typeb3     ok=True reason= 0.2s  lines=19 FAIL/NOT=0
+explore_delta0     ok=True reason= 0.6s  lines=29 FAIL/NOT=0
+explore_delta0b    ok=True reason= 0.6s  lines=16 FAIL/NOT=0
+scripts with problems: 1

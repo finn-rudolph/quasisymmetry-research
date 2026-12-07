@@ -1,0 +1,940 @@
+=================== check_field.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+F1, F2: OK
+F3: Du, Dv: OK
+degree-1 part of A:
+1/8*ti*ci*di*a*hF*omG+1/16*ci*di*a*dl*omF-1/4*ci*di*a*dl+1/8*ci*a*dl*omG-1/8*di*a*dl*omG+3/16*ti*ci*a+3/16*ti*di*a+1/16*ti*di*u+1/16*ti*ci*v-1/4*t*u*dl+1/2*c*a+1/2*d*a-c*u-d*u-c*v-d*v
+coefficient of u minus coefficient of v in A (degree 1):
+-1/16*ti*ci+1/16*ti*di-1/4*t*dl
+QSLIB_END_eff6355cd3449fa9
+=================== fam_a.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+row 3: weight 10
+row 5: weight 10
+T3 =
+1/24*m^5*t^4*c*d*dl+1/4*s^2*m^4*t^3*c*d+1/4*s*m^4*a*t^3*c*d-5/48*m^4*a^2*t^3*c*d+1/16*m^5*t^3*c^2*d-1/48*m^5*t^3*c*d^2-s*m^3*e*t^3*c*d-1/6*m^3*a*e*t^3*c*d+m^2*e^2*t^3*c*d-1/128*m^4*a^2*t^2*omF+1/32*m^4*a^2*t^2
+T5 =
+1/4*m^5*t^2*c*d*dl+3/2*s^2*m^4*t*c*d+3/2*s*m^4*a*t*c*d-5/8*m^4*a^2*t*c*d+1/4*m^5*t*c^2*d-1/4*m^5*t*c*d^2-6*s*m^3*e*t*c*d-m^3*a*e*t*c*d+6*m^2*e^2*t*c*d-3/64*m^4*a^2*omF+3/16*m^4*a^2
+64*t^2*T5 - 384*T3 = -8*m^5*t^3*c*d*(c+d): OK
+QSLIB_END_aea4e8db70dac5da
+=================== fam_bc.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ side 1 (family b) ================
+--- weights (a, small, V, rho) = (1,1,2,2)
+row 0: weight 6, cofactor 2*v^2*t^2*c*d
+row 1: weight 8, cofactor -18*v^3*t*c*d
+row 2: weight 8, cofactor 6*v^3*c*d
+row 3: weight 10, cofactor -3*v^4*t^3*c*d
+row 4: weight 10, cofactor -12*v^4*t^2*c*d
+row 5: weight 9, cofactor 9/4*a*v^3*t*c*d+3*u*v^3*t*c*d
+row 6: weight 10, cofactor -4*v^4*c*d
+row 7: weight 10, cofactor -v^4*ti*c*d
+C1/C3 leading forms divisible by Lam resp. Lam4: OK
+C2/C3 comparison of rows 0,1: N1*cof0 - N0*cof1 = (-6*mu^4*t^3*c^2*d^2) * (256*u1*mu*d+96*u1^2+328*mu*d+104*u1-81): OK
+    cof0 = 2*mu^2*t^2*c*d, cof1 = -18*mu^3*t*c*d at the point
+--- weights (a, small, V, rho) = (2,2,3,4)
+row 0: weight 10, cofactor 2*v^2*t^2*c*d
+row 1: weight 13, cofactor -18*v^3*t*c*d
+row 2: weight 13, cofactor 6*v^3*c*d
+row 3: weight 16, cofactor -3*v^4*t^3*c*d
+row 4: weight 16, cofactor -12*v^4*t^2*c*d
+row 5: weight 15, cofactor 9/4*a*v^3*t*c*d+3*u*v^3*t*c*d
+row 6: weight 16, cofactor -4*v^4*c*d
+row 7: weight 16, cofactor -v^4*ti*c*d
+C1/C3 leading forms divisible by Lam resp. Lam4: OK
+C2/C3 comparison of rows 0,1: N1*cof0 - N0*cof1 = (-6*mu^4*t^3*c^2*d^2) * (96*u1^2+104*u1-81): OK
+    cof0 = 2*mu^2*t^2*c*d, cof1 = -18*mu^3*t*c*d at the point
+--- weights (a, small, V, rho) = (3,3,4,6)
+row 0: weight 14, cofactor 2*v^2*t^2*c*d
+row 1: weight 18, cofactor -18*v^3*t*c*d
+row 2: weight 18, cofactor 6*v^3*c*d
+row 3: weight 22, cofactor -3*v^4*t^3*c*d
+row 4: weight 22, cofactor -12*v^4*t^2*c*d
+row 5: weight 21, cofactor 9/4*a*v^3*t*c*d+3*u*v^3*t*c*d
+row 6: weight 22, cofactor -4*v^4*c*d
+row 7: weight 22, cofactor -v^4*ti*c*d
+C1/C3 leading forms divisible by Lam resp. Lam4: OK
+C2/C3 comparison of rows 0,1: N1*cof0 - N0*cof1 = (-6*mu^4*t^3*c^2*d^2) * (96*u1^2+104*u1-81): OK
+    cof0 = 2*mu^2*t^2*c*d, cof1 = -18*mu^3*t*c*d at the point
+================ side 2 (family c) ================
+--- weights (a, small, V, rho) = (1,1,2,2)
+row 0: weight 6, cofactor 2*u^2*t^2*c*d
+row 1: weight 8, cofactor -6*u^3*t*c*d
+row 2: weight 8, cofactor 18*u^3*c*d
+row 3: weight 10, cofactor -u^4*t^3*c*d
+row 4: weight 10, cofactor -4*u^4*t^2*c*d
+row 5: weight 9, cofactor 9/4*a*u^3*t*c*d+3*u^3*v*t*c*d
+row 6: weight 10, cofactor -12*u^4*c*d
+row 7: weight 10, cofactor -3*u^4*ti*c*d
+C1/C3 leading forms divisible by Lam resp. Lam4: OK
+C2/C3 comparison of rows 0,1: N1*cof0 - N0*cof1 = (-2*mu^4*t^3*c^2*d^2) * (256*u1*mu*c+96*u1^2+328*mu*c+104*u1-81): OK
+    cof0 = 2*mu^2*t^2*c*d, cof1 = -6*mu^3*t*c*d at the point
+--- weights (a, small, V, rho) = (2,2,3,4)
+row 0: weight 10, cofactor 2*u^2*t^2*c*d
+row 1: weight 13, cofactor -6*u^3*t*c*d
+row 2: weight 13, cofactor 18*u^3*c*d
+row 3: weight 16, cofactor -u^4*t^3*c*d
+row 4: weight 16, cofactor -4*u^4*t^2*c*d
+row 5: weight 15, cofactor 9/4*a*u^3*t*c*d+3*u^3*v*t*c*d
+row 6: weight 16, cofactor -12*u^4*c*d
+row 7: weight 16, cofactor -3*u^4*ti*c*d
+C1/C3 leading forms divisible by Lam resp. Lam4: OK
+C2/C3 comparison of rows 0,1: N1*cof0 - N0*cof1 = (-2*mu^4*t^3*c^2*d^2) * (96*u1^2+104*u1-81): OK
+    cof0 = 2*mu^2*t^2*c*d, cof1 = -6*mu^3*t*c*d at the point
+--- weights (a, small, V, rho) = (3,3,4,6)
+row 0: weight 14, cofactor 2*u^2*t^2*c*d
+row 1: weight 18, cofactor -6*u^3*t*c*d
+row 2: weight 18, cofactor 18*u^3*c*d
+row 3: weight 22, cofactor -u^4*t^3*c*d
+row 4: weight 22, cofactor -4*u^4*t^2*c*d
+row 5: weight 21, cofactor 9/4*a*u^3*t*c*d+3*u^3*v*t*c*d
+row 6: weight 22, cofactor -12*u^4*c*d
+row 7: weight 22, cofactor -3*u^4*ti*c*d
+C1/C3 leading forms divisible by Lam resp. Lam4: OK
+C2/C3 comparison of rows 0,1: N1*cof0 - N0*cof1 = (-2*mu^4*t^3*c^2*d^2) * (96*u1^2+104*u1-81): OK
+    cof0 = 2*mu^2*t^2*c*d, cof1 = -6*mu^3*t*c*d at the point
+C4:
+[1]:
+   _[1]=1
+   _[2]=96*u1^3-632*u1^2-1293*u1-288
+[2]:
+   1,1
+[1]:
+   _[1]=1
+   _[2]=96*u1^2+104*u1-81
+[2]:
+   1,1
+QSLIB_END_3bda48d7f08abb23
+=================== check_s0.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+(1) a^1-coefficient of Du+Dv minus the formula (must be 0): 0
+    a^2-coefficient minus (Y - Y^2), with Y = k/(tcd) (must be 0): 0
+(2a) limit of Xi at t = infinity (function of c,d): -1/4*k*ci*di*dl+1/4*ci*dl*omG-1/4*di*dl*omG+c+d
+     on B_k1 (c = k1/d): coefficients of the Laurent polynomial in d:
+       d :  1/4*k1i*dl*omG+1
+       di :  -1/4*dl*omG+k1
+       1 :  -1/4*k*k1i*dl
+(2b) Xi on B_0 = {Y = 2, c = k/(2td)}: coefficients of the Laurent polynomial in (t,d):
+       t*d :  1/2*ki*dl*omG
+       ti*di :  5*k+5/8
+       t :  -1/2*dl
+       d :  3/4*ki+6
+       di :  -1/4*dl*omG
+       1 :  1/2*ki*hF*omG
+(3) [right side - left side of the s0-equation at s0 = -(Y/2)tau0] - Xi (must be 0): 0
+================ direction 2 ================
+(1) a^1-coefficient of Du+Dv minus the formula (must be 0): 0
+    a^2-coefficient minus (Y - Y^2), with Y = k/(tcd) (must be 0): 0
+(2a) limit of Xi at t = infinity (function of c,d): 1/4*k*ci*di*dl+1/4*ci*dl*omG-1/4*di*dl*omG+c+d
+     on B_k1 (c = k1/d): coefficients of the Laurent polynomial in d:
+       d :  1/4*k1i*dl*omG+1
+       di :  -1/4*dl*omG+k1
+       1 :  1/4*k*k1i*dl
+(2b) Xi on B_0 = {Y = 2, c = k/(2td)}: coefficients of the Laurent polynomial in (t,d):
+       t*d :  1/2*ki*dl*omG
+       ti*di :  3*k+3/8
+       t :  1/2*dl
+       d :  5/4*ki+10
+       di :  -1/4*dl*omG
+       1 :  1/2*ki*hF*omG
+(3) [right side - left side of the s0-equation at s0 = -(Y/2)tau0] - Xi (must be 0): 0
+QSLIB_END_0e5e8c651edc87b4
+=================== check_ode.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+a^3-coefficient of E on the line, with Y = k/(tcd), minus (-Y^2/2) resp. (+Y^2/2)  (must be 0): 0
+a^2-coefficient of E, linear part: (-1/2*Y-5/4)*u0 + (-1/2*Y+5/4)*v0 + (-Y+5/2)*e1
+constant part b_E with Y = k/(tcd): number of terms 11; degree in t: 0
+part of b_E without 1/t: -5/4*k*ci*di*dl+5/8*ci*dl*omG+5/8*di*dl*omG-5/2*c+5/2*d
+================ direction 2 ================
+a^3-coefficient of E on the line, with Y = k/(tcd), minus (-Y^2/2) resp. (+Y^2/2)  (must be 0): 0
+a^2-coefficient of E, linear part: (1/2*Y-5/4)*u0 + (1/2*Y+5/4)*v0 + (-Y+5/2)*e1
+constant part b_E with Y = k/(tcd): number of terms 10; degree in t: 0
+part of b_E without 1/t: 5/8*ci*dl*omG+5/8*di*dl*omG-5/2*c+5/2*d
+QSLIB_END_91b649dfc9b50760
+=================== check_lemma5.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+degrees in a of P1, P2, P3: 1, 1, 2
+a^2-coefficient of P1: 0
+a^2-coefficient of P2: 0
+line 1 (must be 0): 0
+line 2 (must be 0): 0
+a^3-coefficient of P3: 0
+line 3 (must be 0): 0
+b_E: degree in t = 0 (must be <= 0)
+================ direction 2 ================
+degrees in a of P1, P2, P3: 1, 1, 2
+a^2-coefficient of P1: 0
+a^2-coefficient of P2: 0
+line 1 (must be 0): 0
+line 2 (must be 0): 0
+a^3-coefficient of P3: 0
+line 3 (must be 0): 0
+b_E: degree in t = 0 (must be <= 0)
+QSLIB_END_aed42a6adc8fb269
+=================== check_misc.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+D_u + D_v - (2A - u^2 - v^2) (must be 0):
+0
+D_u - D_v - (2e - u^2 + v^2) (must be 0):
+0
+D_c - c(u+sig), D_d - d(v-sig), D_t - t*tau (must be 0):
+0 0 0
+degree in m: 1
+m-coefficient minus beta_m (must be 0):
+0
+degree in a of the m-free part Q: 2
+R0 on the line (omF=4): degree in a = 3
+R1: degree in a = 4
+R2: degree in a = 4
+row 0: a^3-coefficient / (t^2 c d) - 45*(u0+v0-s0) (must be 0):
+0
+rows 1,2: (a^4-coeff of R1)/(t c d) + (a^4-coeff of R2)/(c d) - 18*((u0-v0) - 2 e1 + n0) (must be 0):
+0
+QSLIB_END_8a37f7af7fc8beb8
+=================== check_branch.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+D_a - (hF - a^2 - 2 dl t c) (must be 0):
+0
+(3.2): coefficient of v in rho minus 2d(1+lam) (must be 0):
+0
+(3.2): a^2-coefficient of rho minus (4 lam^2 + 2 lam + 4 lam1) (must be 0):
+0
+(3.1): a-coefficient of u plus 2 lam (must be 0):
+0
+R0 on the branch: degree in a = 6
+R0: a^6-coefficient minus 2 t^2 c d mu^2 * Lam(1,u1,mu,rho2) (must be 0):
+0
+R1 on the branch: degree in a = 8
+R1: a^8-coefficient minus (-18 t c d mu^3) * Lam(1,u1,mu,rho2) (must be 0):
+0
+cof0*c7(R1) - cof1*c5(R0) at Lam = 0, minus (-6 mu^4 t^3 c^2 d^2 Theta) (must be 0):
+0
+R3 on the branch of type (a): degree in a = 10
+R5 on the branch of type (a): degree in a = 10
+64 t^2 c10(R5) - 384 c10(R3) + 8 mu^5 t^3 c d (c+d) (must be 0):
+0
+QSLIB_END_88a2bf129c566cb6
+=================== check_branch_c.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+mirror (3.2): coefficient of u in rho minus 2c(1+lam) (must be 0):
+0
+mirror (3.2): a^2-coefficient of rho minus (4 lam^2 + 2 lam + 4 lam1) (must be 0):
+0
+mirror (3.1): a-coefficient of v plus 2 lam (must be 0):
+0
+R0 on the branch: degree in a = 6
+R0: a^6-coefficient minus 2 t^2 c d mu^2 * Lam'(1,v1,mu,rho2) (must be 0):
+0
+R1 on the branch: degree in a = 8
+R1: a^8-coefficient minus (-6 t c d mu^3) * Lam'(1,v1,mu,rho2) (must be 0):
+0
+cof0*c7(R1) - cof1*c5(R0) at Lam' = 0, minus (-2 mu^4 t^3 c^2 d^2 Theta') (must be 0):
+0
+QSLIB_END_5994ac50640f0652
+=================== check_branch2.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+======== a = al^2, v ~ mu*al^3 ========
+R0: degree in al = 10 (expected 10)
+R0: top coefficient minus 2 t^2 c d mu^2 (9+12u1+8u1^2-8 r0) (must be 0):
+0
+R1: degree in al = 13 (expected 13)
+R1: top coefficient plus 18 t c d mu^3 (9+12u1+8u1^2-8 r0) (must be 0):
+0
+cof0*next(R1) - cof1*next(R0) at Lam4 = 0, plus 6 mu^4 t^3 c^2 d^2 (96u1^2+104u1-81) (must be 0):
+0
+======== a = al^3, v ~ mu*al^4 ========
+R0: degree in al = 14 (expected 14)
+R0: top coefficient minus 2 t^2 c d mu^2 (9+12u1+8u1^2-8 r0) (must be 0):
+0
+R1: degree in al = 18 (expected 18)
+R1: top coefficient plus 18 t c d mu^3 (9+12u1+8u1^2-8 r0) (must be 0):
+0
+cof0*next(R1) - cof1*next(R0) at Lam4 = 0, plus 6 mu^4 t^3 c^2 d^2 (96u1^2+104u1-81) (must be 0):
+0
+QSLIB_END_97bf4953276c5e34
+=================== dir_de.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+row 0: top part vanishes at the direction; linear part (4*Y^2+12*Y+45, 16*Y^3-8*Y^2-8*Y+45, 16*Y^2-24*Y); constant part: 30 terms
+row 1: top part vanishes at the direction; linear part (-12*Y^3-43*Y^2-40*Y-396, -48*Y^4-4*Y^3+17*Y^2-414, -48*Y^3+44*Y^2+20*Y-18); constant part: 39 terms
+row 2: top part vanishes at the direction; linear part (36*Y^3+137*Y^2+164*Y+414, 144*Y^4+44*Y^3+13*Y^2+116*Y+396, 144*Y^3-100*Y^2-28*Y-18); constant part: 41 terms
+row 3: top part vanishes at the direction; linear part (-2*Y^4-23/4*Y^3-23/16*Y^2-35/8*Y-735/8, -8*Y^5+5*Y^4+47/12*Y^3-89/48*Y^2-35/24*Y-375/4, -8*Y^4+13*Y^3-5/4*Y^2+5/4*Y-15/8); constant part: 51 terms
+row 4: top part vanishes at the direction; linear part (-8*Y^4-23*Y^3-23/4*Y^2-35/2*Y-735/2, -32*Y^5+20*Y^4+47/3*Y^3-89/12*Y^2-35/6*Y-375, -32*Y^4+52*Y^3-5*Y^2+5*Y-15/2); constant part: 51 terms
+row 5: top part vanishes at the direction; linear part (0, 0, 0); constant part: 0 terms
+row 6: top part vanishes at the direction; linear part (-24*Y^4-73*Y^3-427/12*Y^2-527/6*Y-375, -96*Y^5+44*Y^4+89/3*Y^3-583/12*Y^2-151/2*Y-735/2, -96*Y^4+140*Y^3-49/3*Y^2+17/3*Y+15/2); constant part: 51 terms
+row 7: top part vanishes at the direction; linear part (-6*Y^4-73/4*Y^3-427/48*Y^2-527/24*Y-375/4, -24*Y^5+11*Y^4+89/12*Y^3-583/48*Y^2-151/8*Y-735/8, -24*Y^4+35*Y^3-49/12*Y^2+17/12*Y+15/8); constant part: 51 terms
+Delta = determinant of the linear part of rows 0,1,2, factorised:
+[1]:
+   _[1]=2016
+   _[2]=Y
+   _[3]=127*Y^3-186*Y^2+170*Y-45
+[2]:
+   1,1,1
+gcd of the 3x3 minors of the linear part: Y
+number of nonzero 4x4 minors of the augmented 8x4 matrix: 16
+after Y = k/(tcd), up to scalars: 5 distinct minors
+minor 1: 49 terms
+minor 1 factorised:
+[1]:
+   _[1]=-21
+   _[2]=k
+   _[3]=t
+   _[4]=d
+   _[5]=-24300*k*t^4*c^4*d^5*omG+6075*k*t^4*c^3*d^4*dl*omG^2+42120*k^2*t^4*c^4*d^4-116640*k^2*t^4*c^3*d^5-8100*t^4*c^4*d^5*omG+4860*k^2*t^4*c^3*d^3*dl*omG+2430*k*t^4*c^3*d^4*hF*omG-4050*t^4*c^4*d^5*lFG+6075*k*t^4*c^3*d^4*dl*lGG-4455*k*t^4*c^4*d^4+3645*k*t^4*c^3*d^5-34200*k^2*t^3*c^3*d^4*omG-225*k^2*t^3*c^2*d^3*dl*omG^2+92880*k^3*t^3*c^3*d^3+4320*k^3*t^3*c^2*d^4-11400*k*t^3*c^3*d^4*omG-180*k^3*t^3*c^2*d^2*dl*omG-90*k^2*t^3*c^2*d^3*hF*omG-5700*k*t^3*c^3*d^4*lFG-225*k^2*t^3*c^2*d^3*dl*lGG-6795*k^2*t^3*c^3*d^3-135*k^2*t^3*c^2*d^4-216120*k^3*t^2*c^2*d^3*omG+3045*k^3*t^2*c*d^2*dl*omG^2+519312*k^4*t^2*c^2*d^2-58464*k^4*t^2*c*d^3-72040*k^2*t^2*c^2*d^3*omG+2436*k^4*t^2*c*d*dl*omG+1218*k^3*t^2*c*d^2*hF*omG-36020*k^2*t^2*c^2*d^3*lFG+3045*k^3*t^2*c*d^2*dl*lGG-41883*k^3*t^2*c^2*d^2+1827*k^3*t^2*c*d^3+321960*k^4*t*c*d^2*omG+255*k^4*t*d*dl*omG^2-783408*k^5*t*c*d-4896*k^5*t*d^2+107320*k^3*t*c*d^2*omG+204*k^5*t*dl*omG+102*k^4*t*d*hF*omG+53660*k^3*t*c*d^2*lFG+255*k^4*t*d*dl*lGG+62547*k^4*t*c*d+153*k^4*t*d^2-20784*k^5*d*omG+51168*k^6-6928*k^4*d*omG-3464*k^4*d*lFG-4047*k^5
+   _[6]=c
+[2]:
+   1,1,1,1,1,2
+minor 2: 49 terms
+minor 2 factorised:
+[1]:
+   _[1]=-252
+   _[2]=k
+   _[3]=t
+   _[4]=d
+   _[5]=-8100*k*t^4*c^4*d^5*omG+2025*k*t^4*c^3*d^4*dl*omG^2+14040*k^2*t^4*c^4*d^4-38880*k^2*t^4*c^3*d^5-2700*t^4*c^4*d^5*omG+1620*k^2*t^4*c^3*d^3*dl*omG+810*k*t^4*c^3*d^4*hF*omG-1350*t^4*c^4*d^5*lFG+2025*k*t^4*c^3*d^4*dl*lGG-1485*k*t^4*c^4*d^4+1215*k*t^4*c^3*d^5-14400*k^2*t^3*c^3*d^4*omG+1305*k^2*t^3*c^2*d^3*dl*omG^2+34368*k^3*t^3*c^3*d^3-25056*k^3*t^3*c^2*d^4-4800*k*t^3*c^3*d^4*omG+1044*k^3*t^3*c^2*d^2*dl*omG+522*k^2*t^3*c^2*d^3*hF*omG-2400*k*t^3*c^3*d^4*lFG+1305*k^2*t^3*c^2*d^3*dl*lGG-2787*k^2*t^3*c^3*d^3+783*k^2*t^3*c^2*d^4-113880*k^3*t^2*c^2*d^3*omG-15*k^3*t^2*c*d^2*dl*omG^2+280272*k^4*t^2*c^2*d^2+288*k^4*t^2*c*d^3-37960*k^2*t^2*c^2*d^3*omG-12*k^4*t^2*c*d*dl*omG-6*k^3*t^2*c*d^2*hF*omG-18980*k^2*t^2*c^2*d^3*lFG-15*k^3*t^2*c*d^2*dl*lGG-22173*k^3*t^2*c^2*d^2-9*k^3*t^2*c*d^3+187320*k^4*t*c*d^2*omG+255*k^4*t*d*dl*omG^2-458640*k^5*t*c*d-4896*k^5*t*d^2+62440*k^3*t*c*d^2*omG+204*k^5*t*dl*omG+102*k^4*t*d*hF*omG+31220*k^3*t*c*d^2*lFG+255*k^4*t*d*dl*lGG+36435*k^4*t*c*d+153*k^4*t*d^2-20784*k^5*d*omG+51168*k^6-6928*k^4*d*omG-3464*k^4*d*lFG-4047*k^5
+   _[6]=c
+[2]:
+   1,1,1,1,1,2
+minor 3: 49 terms
+minor 3 factorised:
+[1]:
+   _[1]=-21/8
+   _[2]=k
+   _[3]=t
+   _[4]=d
+   _[5]=-81000*k*t^4*c^4*d^5*omG+20250*k*t^4*c^3*d^4*dl*omG^2+140400*k^2*t^4*c^4*d^4-388800*k^2*t^4*c^3*d^5-27000*t^4*c^4*d^5*omG+16200*k^2*t^4*c^3*d^3*dl*omG+8100*k*t^4*c^3*d^4*hF*omG-13500*t^4*c^4*d^5*lFG+20250*k*t^4*c^3*d^4*dl*lGG-14850*k*t^4*c^4*d^4+12150*k*t^4*c^3*d^5-86400*k^2*t^3*c^3*d^4*omG-9855*k^2*t^3*c^2*d^3*dl*omG^2+268032*k^3*t^3*c^3*d^3+189216*k^3*t^3*c^2*d^4-28800*k*t^3*c^3*d^4*omG-7884*k^3*t^3*c^2*d^2*dl*omG-3942*k^2*t^3*c^2*d^3*hF*omG-14400*k*t^3*c^3*d^4*lFG-9855*k^2*t^3*c^2*d^3*dl*lGG-17688*k^2*t^3*c^3*d^3-5913*k^2*t^3*c^2*d^4-302880*k^3*t^2*c^2*d^3*omG-15990*k^3*t^2*c*d^2*dl*omG^2+771840*k^4*t^2*c^2*d^2+307008*k^4*t^2*c*d^3-100960*k^2*t^2*c^2*d^3*omG-12792*k^4*t^2*c*d*dl*omG-6396*k^3*t^2*c*d^2*hF*omG-50480*k^2*t^2*c^2*d^3*lFG-15990*k^3*t^2*c*d^2*dl*lGG-59385*k^3*t^2*c^2*d^2-9594*k^3*t^2*c*d^3-396960*k^4*t*c*d^2*omG+17850*k^4*t*d*dl*omG^2+896832*k^5*t*c*d-342720*k^5*t*d^2-132320*k^3*t*c*d^2*omG+14280*k^5*t*dl*omG+7140*k^4*t*d*hF*omG-66160*k^3*t*c*d^2*lFG+17850*k^4*t*d*dl*lGG-76038*k^4*t*c*d+10710*k^4*t*d^2+649824*k^5*d*omG-1563072*k^6+216608*k^4*d*omG+108304*k^4*d*lFG+125958*k^5
+   _[6]=c
+[2]:
+   1,1,1,1,1,2
+minor 4: 49 terms
+minor 4 factorised:
+[1]:
+   _[1]=7/8
+   _[2]=k
+   _[3]=t
+   _[4]=d
+   _[5]=-243000*k*t^4*c^4*d^5*omG+60750*k*t^4*c^3*d^4*dl*omG^2+421200*k^2*t^4*c^4*d^4-1166400*k^2*t^4*c^3*d^5-81000*t^4*c^4*d^5*omG+48600*k^2*t^4*c^3*d^3*dl*omG+24300*k*t^4*c^3*d^4*hF*omG-40500*t^4*c^4*d^5*lFG+60750*k*t^4*c^3*d^4*dl*lGG-44550*k*t^4*c^4*d^4+36450*k*t^4*c^3*d^5-428400*k^2*t^3*c^3*d^4*omG+44865*k^2*t^3*c^2*d^3*dl*omG^2+1005984*k^3*t^3*c^3*d^3-861408*k^3*t^3*c^2*d^4-142800*k*t^3*c^3*d^4*omG+35892*k^3*t^3*c^2*d^2*dl*omG+17946*k^2*t^3*c^2*d^3*hF*omG-71400*k*t^3*c^3*d^4*lFG+44865*k^2*t^3*c^2*d^3*dl*lGG-82656*k^2*t^3*c^3*d^3+26919*k^2*t^3*c^2*d^4-3588960*k^3*t^2*c^2*d^3*omG-21390*k^3*t^2*c*d^2*dl*omG^2+8897664*k^4*t^2*c^2*d^2+410688*k^4*t^2*c*d^3-1196320*k^2*t^2*c^2*d^3*omG-17112*k^4*t^2*c*d*dl*omG-8556*k^3*t^2*c*d^2*hF*omG-598160*k^2*t^2*c^2*d^3*lFG-21390*k^3*t^2*c*d^2*dl*lGG-699801*k^3*t^2*c^2*d^2-12834*k^3*t^2*c*d^3+4802880*k^4*t*c*d^2*omG+11730*k^4*t*d*dl*omG^2-11804160*k^5*t*c*d-225216*k^5*t*d^2+1600960*k^3*t*c*d^2*omG+9384*k^5*t*dl*omG+4692*k^4*t*d*hF*omG+800480*k^3*t*c*d^2*lFG+11730*k^4*t*d*dl*lGG+934890*k^4*t*c*d+7038*k^4*t*d^2-448032*k^5*d*omG+1111872*k^6-149344*k^4*d*omG-74672*k^4*d*lFG-87378*k^5
+   _[6]=c
+[2]:
+   1,1,1,1,1,2
+minor 5: 26 terms
+minor 5 factorised:
+[1]:
+   _[1]=441/4
+   _[2]=t
+   _[3]=d
+   _[4]=15*t^2*c^2*d^2-170*k*t*c*d+34*k^2
+   _[5]=45*t*d*dl*omG^2-128*k*t*c*d-864*k*t*d^2+36*k*t*dl*omG+18*t*d*hF*omG+45*t*d*dl*lGG+2*t*c*d+27*t*d^2+64*k^2-k
+   _[6]=c
+   _[7]=k
+[2]:
+   1,1,1,1,1,2,3
+================ direction 2 ================
+row 0: top part vanishes at the direction; linear part (16*Y^3-8*Y^2-8*Y+45, 4*Y^2+12*Y+45, -16*Y^2+24*Y); constant part: 30 terms
+row 1: top part vanishes at the direction; linear part (-144*Y^4-44*Y^3-13*Y^2-116*Y-396, -36*Y^3-137*Y^2-164*Y-414, 144*Y^3-100*Y^2-28*Y-18); constant part: 41 terms
+row 2: top part vanishes at the direction; linear part (48*Y^4+4*Y^3-17*Y^2+414, 12*Y^3+43*Y^2+40*Y+396, -48*Y^3+44*Y^2+20*Y-18); constant part: 39 terms
+row 3: top part vanishes at the direction; linear part (-24*Y^5+11*Y^4+89/12*Y^3-583/48*Y^2-151/8*Y-735/8, -6*Y^4-73/4*Y^3-427/48*Y^2-527/24*Y-375/4, 24*Y^4-35*Y^3+49/12*Y^2-17/12*Y-15/8); constant part: 51 terms
+row 4: top part vanishes at the direction; linear part (-96*Y^5+44*Y^4+89/3*Y^3-583/12*Y^2-151/2*Y-735/2, -24*Y^4-73*Y^3-427/12*Y^2-527/6*Y-375, 96*Y^4-140*Y^3+49/3*Y^2-17/3*Y-15/2); constant part: 51 terms
+row 5: top part vanishes at the direction; linear part (0, 0, 0); constant part: 0 terms
+row 6: top part vanishes at the direction; linear part (-32*Y^5+20*Y^4+47/3*Y^3-89/12*Y^2-35/6*Y-375, -8*Y^4-23*Y^3-23/4*Y^2-35/2*Y-735/2, 32*Y^4-52*Y^3+5*Y^2-5*Y+15/2); constant part: 51 terms
+row 7: top part vanishes at the direction; linear part (-8*Y^5+5*Y^4+47/12*Y^3-89/48*Y^2-35/24*Y-375/4, -2*Y^4-23/4*Y^3-23/16*Y^2-35/8*Y-735/8, 8*Y^4-13*Y^3+5/4*Y^2-5/4*Y+15/8); constant part: 51 terms
+Delta = determinant of the linear part of rows 0,1,2, factorised:
+[1]:
+   _[1]=-2016
+   _[2]=Y
+   _[3]=127*Y^3-186*Y^2+170*Y-45
+[2]:
+   1,1,1
+gcd of the 3x3 minors of the linear part: Y
+number of nonzero 4x4 minors of the augmented 8x4 matrix: 16
+after Y = k/(tcd), up to scalars: 5 distinct minors
+minor 1: 49 terms
+minor 1 factorised:
+[1]:
+   _[1]=-63
+   _[2]=k
+   _[3]=t
+   _[4]=c
+   _[5]=8100*k*t^4*c^5*d^4*omG+2025*k*t^4*c^4*d^3*dl*omG^2+38880*k^2*t^4*c^5*d^3-14040*k^2*t^4*c^4*d^4+2700*t^4*c^5*d^4*omG+1620*k^2*t^4*c^3*d^3*dl*omG-810*k*t^4*c^4*d^3*hF*omG+1350*t^4*c^5*d^4*lFG+2025*k*t^4*c^4*d^3*dl*lGG-1215*k*t^4*c^5*d^3+1485*k*t^4*c^4*d^4+14400*k^2*t^3*c^4*d^3*omG+1305*k^2*t^3*c^3*d^2*dl*omG^2+25056*k^3*t^3*c^4*d^2-34368*k^3*t^3*c^3*d^3+4800*k*t^3*c^4*d^3*omG+1044*k^3*t^3*c^2*d^2*dl*omG-522*k^2*t^3*c^3*d^2*hF*omG+2400*k*t^3*c^4*d^3*lFG+1305*k^2*t^3*c^3*d^2*dl*lGG-783*k^2*t^3*c^4*d^2+2787*k^2*t^3*c^3*d^3+113880*k^3*t^2*c^3*d^2*omG-15*k^3*t^2*c^2*d*dl*omG^2-288*k^4*t^2*c^3*d-280272*k^4*t^2*c^2*d^2+37960*k^2*t^2*c^3*d^2*omG-12*k^4*t^2*c*d*dl*omG+6*k^3*t^2*c^2*d*hF*omG+18980*k^2*t^2*c^3*d^2*lFG-15*k^3*t^2*c^2*d*dl*lGG+9*k^3*t^2*c^3*d+22173*k^3*t^2*c^2*d^2-187320*k^4*t*c^2*d*omG+255*k^4*t*c*dl*omG^2+4896*k^5*t*c^2+458640*k^5*t*c*d-62440*k^3*t*c^2*d*omG+204*k^5*t*dl*omG-102*k^4*t*c*hF*omG-31220*k^3*t*c^2*d*lFG+255*k^4*t*c*dl*lGG-153*k^4*t*c^2-36435*k^4*t*c*d+20784*k^5*c*omG-51168*k^6+6928*k^4*c*omG+3464*k^4*c*lFG+4047*k^5
+   _[6]=d
+[2]:
+   1,1,1,1,1,2
+minor 2: 49 terms
+minor 2 factorised:
+[1]:
+   _[1]=-84
+   _[2]=k
+   _[3]=t
+   _[4]=c
+   _[5]=24300*k*t^4*c^5*d^4*omG+6075*k*t^4*c^4*d^3*dl*omG^2+116640*k^2*t^4*c^5*d^3-42120*k^2*t^4*c^4*d^4+8100*t^4*c^5*d^4*omG+4860*k^2*t^4*c^3*d^3*dl*omG-2430*k*t^4*c^4*d^3*hF*omG+4050*t^4*c^5*d^4*lFG+6075*k*t^4*c^4*d^3*dl*lGG-3645*k*t^4*c^5*d^3+4455*k*t^4*c^4*d^4+34200*k^2*t^3*c^4*d^3*omG-225*k^2*t^3*c^3*d^2*dl*omG^2-4320*k^3*t^3*c^4*d^2-92880*k^3*t^3*c^3*d^3+11400*k*t^3*c^4*d^3*omG-180*k^3*t^3*c^2*d^2*dl*omG+90*k^2*t^3*c^3*d^2*hF*omG+5700*k*t^3*c^4*d^3*lFG-225*k^2*t^3*c^3*d^2*dl*lGG+135*k^2*t^3*c^4*d^2+6795*k^2*t^3*c^3*d^3+216120*k^3*t^2*c^3*d^2*omG+3045*k^3*t^2*c^2*d*dl*omG^2+58464*k^4*t^2*c^3*d-519312*k^4*t^2*c^2*d^2+72040*k^2*t^2*c^3*d^2*omG+2436*k^4*t^2*c*d*dl*omG-1218*k^3*t^2*c^2*d*hF*omG+36020*k^2*t^2*c^3*d^2*lFG+3045*k^3*t^2*c^2*d*dl*lGG-1827*k^3*t^2*c^3*d+41883*k^3*t^2*c^2*d^2-321960*k^4*t*c^2*d*omG+255*k^4*t*c*dl*omG^2+4896*k^5*t*c^2+783408*k^5*t*c*d-107320*k^3*t*c^2*d*omG+204*k^5*t*dl*omG-102*k^4*t*c*hF*omG-53660*k^3*t*c^2*d*lFG+255*k^4*t*c*dl*lGG-153*k^4*t*c^2-62547*k^4*t*c*d+20784*k^5*c*omG-51168*k^6+6928*k^4*c*omG+3464*k^4*c*lFG+4047*k^5
+   _[6]=d
+[2]:
+   1,1,1,1,1,2
+minor 3: 49 terms
+minor 3 factorised:
+[1]:
+   _[1]=-7/8
+   _[2]=k
+   _[3]=t
+   _[4]=c
+   _[5]=243000*k*t^4*c^5*d^4*omG+60750*k*t^4*c^4*d^3*dl*omG^2+1166400*k^2*t^4*c^5*d^3-421200*k^2*t^4*c^4*d^4+81000*t^4*c^5*d^4*omG+48600*k^2*t^4*c^3*d^3*dl*omG-24300*k*t^4*c^4*d^3*hF*omG+40500*t^4*c^5*d^4*lFG+60750*k*t^4*c^4*d^3*dl*lGG-36450*k*t^4*c^5*d^3+44550*k*t^4*c^4*d^4+428400*k^2*t^3*c^4*d^3*omG+44865*k^2*t^3*c^3*d^2*dl*omG^2+861408*k^3*t^3*c^4*d^2-1005984*k^3*t^3*c^3*d^3+142800*k*t^3*c^4*d^3*omG+35892*k^3*t^3*c^2*d^2*dl*omG-17946*k^2*t^3*c^3*d^2*hF*omG+71400*k*t^3*c^4*d^3*lFG+44865*k^2*t^3*c^3*d^2*dl*lGG-26919*k^2*t^3*c^4*d^2+82656*k^2*t^3*c^3*d^3+3588960*k^3*t^2*c^3*d^2*omG-21390*k^3*t^2*c^2*d*dl*omG^2-410688*k^4*t^2*c^3*d-8897664*k^4*t^2*c^2*d^2+1196320*k^2*t^2*c^3*d^2*omG-17112*k^4*t^2*c*d*dl*omG+8556*k^3*t^2*c^2*d*hF*omG+598160*k^2*t^2*c^3*d^2*lFG-21390*k^3*t^2*c^2*d*dl*lGG+12834*k^3*t^2*c^3*d+699801*k^3*t^2*c^2*d^2-4802880*k^4*t*c^2*d*omG+11730*k^4*t*c*dl*omG^2+225216*k^5*t*c^2+11804160*k^5*t*c*d-1600960*k^3*t*c^2*d*omG+9384*k^5*t*dl*omG-4692*k^4*t*c*hF*omG-800480*k^3*t*c^2*d*lFG+11730*k^4*t*c*dl*lGG-7038*k^4*t*c^2-934890*k^4*t*c*d+448032*k^5*c*omG-1111872*k^6+149344*k^4*c*omG+74672*k^4*c*lFG+87378*k^5
+   _[6]=d
+[2]:
+   1,1,1,1,1,2
+minor 4: 49 terms
+minor 4 factorised:
+[1]:
+   _[1]=21/8
+   _[2]=k
+   _[3]=t
+   _[4]=c
+   _[5]=81000*k*t^4*c^5*d^4*omG+20250*k*t^4*c^4*d^3*dl*omG^2+388800*k^2*t^4*c^5*d^3-140400*k^2*t^4*c^4*d^4+27000*t^4*c^5*d^4*omG+16200*k^2*t^4*c^3*d^3*dl*omG-8100*k*t^4*c^4*d^3*hF*omG+13500*t^4*c^5*d^4*lFG+20250*k*t^4*c^4*d^3*dl*lGG-12150*k*t^4*c^5*d^3+14850*k*t^4*c^4*d^4+86400*k^2*t^3*c^4*d^3*omG-9855*k^2*t^3*c^3*d^2*dl*omG^2-189216*k^3*t^3*c^4*d^2-268032*k^3*t^3*c^3*d^3+28800*k*t^3*c^4*d^3*omG-7884*k^3*t^3*c^2*d^2*dl*omG+3942*k^2*t^3*c^3*d^2*hF*omG+14400*k*t^3*c^4*d^3*lFG-9855*k^2*t^3*c^3*d^2*dl*lGG+5913*k^2*t^3*c^4*d^2+17688*k^2*t^3*c^3*d^3+302880*k^3*t^2*c^3*d^2*omG-15990*k^3*t^2*c^2*d*dl*omG^2-307008*k^4*t^2*c^3*d-771840*k^4*t^2*c^2*d^2+100960*k^2*t^2*c^3*d^2*omG-12792*k^4*t^2*c*d*dl*omG+6396*k^3*t^2*c^2*d*hF*omG+50480*k^2*t^2*c^3*d^2*lFG-15990*k^3*t^2*c^2*d*dl*lGG+9594*k^3*t^2*c^3*d+59385*k^3*t^2*c^2*d^2+396960*k^4*t*c^2*d*omG+17850*k^4*t*c*dl*omG^2+342720*k^5*t*c^2-896832*k^5*t*c*d+132320*k^3*t*c^2*d*omG+14280*k^5*t*dl*omG-7140*k^4*t*c*hF*omG+66160*k^3*t*c^2*d*lFG+17850*k^4*t*c*dl*lGG-10710*k^4*t*c^2+76038*k^4*t*c*d-649824*k^5*c*omG+1563072*k^6-216608*k^4*c*omG-108304*k^4*c*lFG-125958*k^5
+   _[6]=d
+[2]:
+   1,1,1,1,1,2
+minor 5: 26 terms
+minor 5 factorised:
+[1]:
+   _[1]=-441/4
+   _[2]=t
+   _[3]=c
+   _[4]=15*t^2*c^2*d^2-170*k*t*c*d+34*k^2
+   _[5]=45*t*c*dl*omG^2+864*k*t*c^2+128*k*t*c*d+36*k*t*dl*omG-18*t*c*hF*omG+45*t*c*dl*lGG-27*t*c^2-2*t*c*d-64*k^2+k
+   _[6]=d
+   _[7]=k
+[2]:
+   1,1,1,1,1,2,3
+QSLIB_END_1fa085b59ab66ee9
+=================== check_tinf.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+row 0: degree in t of the normalised second-order form: 1
+row 1: degree in t of the normalised second-order form: 1
+row 2: degree in t of the normalised second-order form: 1
+parts of Del, D1, D2, D3 without negative powers of t (must be 0, 0, 0, 0):
+0 0 0 0
+coefficient of 1/t in Del (must be a non-zero multiple of k/(cd)):
+-90720*k*ci*di
+coefficients of 1/t in D1, D2, D3:
+-45360*k*ci^2*di*dl*omG-181440*k*ci
+45360*k*ci*di^2*dl*omG-181440*k*di
+-45360*k^2*ci^2*di^2*dl
+================ direction 2 ================
+row 0: degree in t of the normalised second-order form: 1
+row 1: degree in t of the normalised second-order form: 1
+row 2: degree in t of the normalised second-order form: 1
+parts of Del, D1, D2, D3 without negative powers of t (must be 0, 0, 0, 0):
+0 0 0 0
+coefficient of 1/t in Del (must be a non-zero multiple of k/(cd)):
+90720*k*ci*di
+coefficients of 1/t in D1, D2, D3:
+45360*k*ci^2*di*dl*omG+181440*k*ci
+90720*k^2*ci^2*di^2*dl-45360*k*ci*di^2*dl*omG+181440*k*di
+-45360*k^2*ci^2*di^2*dl
+QSLIB_END_f917e6ca5a3145fa
+=================== dir_tan_Bk.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+degrees in Y, W, X, y after clearing: 10, 3, 3, 3; inverse variables left: 0
+tangency condition on B_k1 = {x*y = k1}: 29 coefficient conditions
+Groebner basis of the conditions on (k, k1, constants), with k*ki = 1:
+G[1]=k1*dl
+G[2]=k1^2
+G[3]=k*ki-1
+the same, saturated by k1:
+G[1]=1
+the same, saturated by k1 and dl:
+G[1]=1
+================ direction 2 ================
+degrees in Y, W, X, y after clearing: 10, 3, 3, 3; inverse variables left: 0
+tangency condition on B_k1 = {x*y = k1}: 29 coefficient conditions
+Groebner basis of the conditions on (k, k1, constants), with k*ki = 1:
+G[1]=k1*dl
+G[2]=k1^2
+G[3]=k*ki-1
+the same, saturated by k1:
+G[1]=1
+the same, saturated by k1 and dl:
+G[1]=1
+QSLIB_END_1b1202fafa73d8b3
+=================== dir_tan_B0.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+Del on B_0 (must be a non-zero number):
+2286144
+tangency condition on B_0 = {Y = 2}: 7 coefficient conditions; those with at most 2 terms:
+all conditions: monomial in (t,d) [after multiplication by t^12*d^12], then its coefficient:
+t^13*d^13 :  2286144*dl*omG*ki
+t^13*d^12 :  -2286144*dl
+t^12*d^13 :  719712*ki+4402944
+t^12*d^12 :  56448*dl*omG^2*ki+479808*hF*omG*ki+56448*dl*lGG*ki
+t^12*d^11 :  -183456*dl*omG
+t^11*d^12 :  435456*omG*ki+217728*lFG*ki+1306368*omG
+t^11*d^11 :  -653184*k+571536
+Groebner basis of the conditions on (k, constants), with k*ki = 1:
+_[1]=1
+================ direction 2 ================
+Del on B_0 (must be a non-zero number):
+-2286144
+tangency condition on B_0 = {Y = 2}: 7 coefficient conditions; those with at most 2 terms:
+all conditions: monomial in (t,d) [after multiplication by t^12*d^12], then its coefficient:
+t^13*d^13 :  -366912*dl*omG*ki
+t^13*d^12 :  -2286144*dl
+t^12*d^13 :  -1143072*ki+1306368
+t^12*d^12 :  56448*dl*omG^2*ki-479808*hF*omG*ki+56448*dl*lGG*ki
+t^12*d^11 :  1143072*dl*omG
+t^11*d^12 :  -435456*omG*ki-217728*lFG*ki-1306368*omG
+t^11*d^11 :  -2201472*k-359856
+Groebner basis of the conditions on (k, constants), with k*ki = 1:
+_[1]=1
+QSLIB_END_545bf0f379de5e3b
+=================== dir_Y0.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+row 0: linear part (45, 45, 0); constant part: -4*ti^2*ci*di*omG-9/2*ti*ci*di*hF*omG-2*ti^2*ci*di*lFG-45/2*ci*dl*omG+45/2*di*dl*omG-27/4*ti*ci-27/4*ti*di-90*c-90*d
+row 1: linear part (-396, -414, -18); constant part: -9/4*ti*ci*di*dl*omG^2+81/2*ti*ci*di*hF*omG-9/4*ti*ci*di*dl*lGG+198*ci*dl*omG-207*di*dl*omG+243/4*ti*ci+243/4*ti*di+828*c+792*d
+row 2: linear part (414, 396, -18); constant part: -9/4*ti*ci*di*dl*omG^2-81/2*ti*ci*di*hF*omG-9/4*ti*ci*di*dl*lGG-207*ci*dl*omG+198*di*dl*omG-243/4*ti*ci-243/4*ti*di-792*c-828*d
+row 3: linear part (-735/8, -375/4, -15/8); constant part: -15/64*ti*ci*di*dl*omG^2+297/32*ti*ci*di*hF*omG-15/64*ti*ci*di*dl*lGG+735/16*ci*dl*omG-375/8*di*dl*omG+891/64*ti*ci+891/64*ti*di+375/2*c+735/4*d
+row 4: linear part (-735/2, -375, -15/2); constant part: -15/16*ti*ci*di*dl*omG^2+297/8*ti*ci*di*hF*omG-15/16*ti*ci*di*dl*lGG+735/4*ci*dl*omG-375/2*di*dl*omG+891/16*ti*ci+891/16*ti*di+750*c+735*d
+row 5: linear part (0, 0, 0); constant part: 0
+row 6: linear part (-375, -735/2, 15/2); constant part: 15/16*ti*ci*di*dl*omG^2+297/8*ti*ci*di*hF*omG+15/16*ti*ci*di*dl*lGG+375/2*ci*dl*omG-735/4*di*dl*omG+891/16*ti*ci+891/16*ti*di+735*c+750*d
+row 7: linear part (-375/4, -735/8, 15/8); constant part: 15/64*ti*ci*di*dl*omG^2+297/32*ti*ci*di*hF*omG+15/64*ti*ci*di*dl*lGG+375/8*ci*dl*omG-735/16*di*dl*omG+891/64*ti*ci+891/64*ti*di+735/4*c+375/2*d
+18*row0 + row1 - row2 (linear part, then constant part):
+0 0 0
+[1]:
+   _[1]=-36
+   _[2]=ci
+   _[3]=di
+   _[4]=2*omG+lFG
+   _[5]=ti
+[2]:
+   1,1,1,1,2
+3x3 minors of the linear part (all zero):
+_[1]=0
+rows 3,4,6,7 are combinations of rows 0,1,2 (including the constant parts):
+row 3: constant part minus the combination:
+[1]:
+   _[1]=-33/8
+   _[2]=ci
+   _[3]=di
+   _[4]=2*omG+lFG
+   _[5]=ti
+[2]:
+   1,1,1,1,2
+row 4: constant part minus the combination:
+[1]:
+   _[1]=-33/2
+   _[2]=ci
+   _[3]=di
+   _[4]=2*omG+lFG
+   _[5]=ti
+[2]:
+   1,1,1,1,2
+row 6: constant part minus the combination:
+[1]:
+   _[1]=-33/2
+   _[2]=ci
+   _[3]=di
+   _[4]=2*omG+lFG
+   _[5]=ti
+[2]:
+   1,1,1,1,2
+row 7: constant part minus the combination:
+[1]:
+   _[1]=-33/8
+   _[2]=ci
+   _[3]=di
+   _[4]=2*omG+lFG
+   _[5]=ti
+[2]:
+   1,1,1,1,2
+QSLIB_END_03208e9134949788
+=================== dir_de2.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+minor 5 = (441/4*k^3*t*c^2*d) * Psi * Phi
+Phi = (-128*k*t*d+2*t*d) * x + (45*t*d*dl*omG^2-864*k*t*d^2+36*k*t*dl*omG+18*t*d*hF*omG+45*t*d*dl*lGG+27*t*d^2+64*k^2-k)
+case 64k != 1: conditions on the constants (saturated by k(64k-1)):
+G[1]=109*omG+44*lFG
+G[2]=88*k-7
+case 64k = 1: Phi/t = 45*dl*omG^2*d0+18*hF*omG*d0+45*dl*lGG*d0+9/16*dl*omG+27/2*d0^2
+case 64k = 1: conditions (with the equation for d0, saturated by d0):
+G[1]=2144*omG*d0+1024*lFG*d0+15
+G[2]=118*dl*omG^2+128*dl*omG*lFG-60*hF*omG-150*dl*lGG-45*d0
+G[3]=163840*dl*lFG^2*d0+718240*dl*lGG*d0-137216*hF*lFG*d0+3953*dl*omG+2400*dl*lFG+215472*d0^2-2010*hF
+================ direction 2 ================
+minor 5 = (-441/4*k^3*t*c*d^2) * Psi * Phi
+Phi = (128*k*t*c-2*t*c) * x + (45*t*c*dl*omG^2+864*k*t*c^2+36*k*t*dl*omG-18*t*c*hF*omG+45*t*c*dl*lGG-27*t*c^2-64*k^2+k)
+case 64k != 1: conditions on the constants (saturated by k(64k-1)):
+G[1]=109*omG+44*lFG
+G[2]=88*k-7
+case 64k = 1: Phi/t = 45*dl*omG^2*d0-18*hF*omG*d0+45*dl*lGG*d0+9/16*dl*omG-27/2*d0^2
+case 64k = 1: conditions (with the equation for d0, saturated by d0):
+G[1]=2144*omG*d0+1024*lFG*d0+15
+G[2]=118*dl*omG^2+128*dl*omG*lFG+60*hF*omG-150*dl*lGG+45*d0
+G[3]=163840*dl*lFG^2*d0+718240*dl*lGG*d0+137216*hF*lFG*d0+3953*dl*omG+2400*dl*lFG-215472*d0^2+2010*hF
+QSLIB_END_75707060df9cea32
+=================== dir_tan.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+sizes of Del, D1, D2, D3: 23, 318, 317, 390
+(E1): sanity check, row 3 at the Cramer solution vanishes on B: OK
+(E1): sanity check, row 6 at the Cramer solution vanishes on B: OK
+(E1): Del on B, factorised:
+[1]:
+   _[1]=2016
+   _[2]=Y
+   _[3]=127*Y^3-186*Y^2+170*Y-45
+[2]:
+   1,1,1
+(E1): degrees in Y, W, X, y after clearing: 6, 3, 3, 4; inverse variables left: 0
+(E1): tangency condition on B: 43 coefficient conditions
+(E1): the coefficient conditions with at most 3 terms:
+-18931701024/125
+9638864136/25*dl*omG^2+687391056/5*hF*omG+9638864136/25*dl*lGG
+37382862096/125
+-13706378928/25*dl*omG^2-20161586016/125*hF*omG-13706378928/25*dl*lGG
+-80105972544/125
+35713717776/25*dl*omG^2+12499062048/25*hF*omG+35713717776/25*dl*lGG
+79127663616/125
+-37154944728/25*dl*omG^2-67965114096/125*hF*omG-37154944728/25*dl*lGG
+-11559551472/25
+6238786752/5*dl*omG^2+12180934656/25*hF*omG+6238786752/5*dl*lGG
+2878745184/25
+-1659141792/5*dl*omG^2-3318283584/25*hF*omG-1659141792/5*dl*lGG
+14113764/125*dl^3*omG^3
+-3506832/25*dl^3*omG^3
+14298984/125*dl^3*omG^3
+3238704/11*dl
+-160524/25*dl^3*omG^3
+-158760*dl^2*omG^2-63504*dl*hF*omG-158760*dl^2*lGG
+-222264/25*dl^3*omG^3
+(E1): Groebner basis of the conditions on the constants:
+_[1]=1
+(E2): tangency condition on B: 12 coefficient conditions
+(E2): the coefficient conditions with at most 3 terms:
+2835/2*d0i*dl
+2835/4*d0i^2*dl*omG-2835
+-5355/64*d0i^2*dl
+-66015/128*d0i^2-244215/4*d0i*omG-29160*d0i*lFG
+5859/4096*d0i^3*dl
+4635/2048*d0i^3-27135/64*d0i^2*omG-405/2*d0i^2*lFG
+-8001/524288*d0i^4*dl
+-16389/65536*d0i^4-23517/1024*d0i^3*omG-351/32*d0i^3*lFG
+11619/2097152*d0i^5+171855/262144*d0i^4*omG+2565/8192*d0i^4*lFG
+(E2): Groebner basis of the tangency conditions alone:
+_[1]=1
+(E2): Groebner basis of the tangency conditions together with (5.4):
+_[1]=1
+================ direction 2 ================
+sizes of Del, D1, D2, D3: 23, 317, 318, 390
+(E1): sanity check, row 3 at the Cramer solution vanishes on B: OK
+(E1): sanity check, row 6 at the Cramer solution vanishes on B: OK
+(E1): Del on B, factorised:
+[1]:
+   _[1]=-2016
+   _[2]=Y
+   _[3]=127*Y^3-186*Y^2+170*Y-45
+[2]:
+   1,1,1
+(E1): degrees in Y, W, X, y after clearing: 6, 3, 3, 4; inverse variables left: 0
+(E1): tangency condition on B: 43 coefficient conditions
+(E1): the coefficient conditions with at most 3 terms:
+18931701024/125
+9638864136/25*dl*omG^2-687391056/5*hF*omG+9638864136/25*dl*lGG
+-37382862096/125
+-13706378928/25*dl*omG^2+20161586016/125*hF*omG-13706378928/25*dl*lGG
+80105972544/125
+35713717776/25*dl*omG^2-12499062048/25*hF*omG+35713717776/25*dl*lGG
+-79127663616/125
+-37154944728/25*dl*omG^2+67965114096/125*hF*omG-37154944728/25*dl*lGG
+11559551472/25
+6238786752/5*dl*omG^2-12180934656/25*hF*omG+6238786752/5*dl*lGG
+-2878745184/25
+-1659141792/5*dl*omG^2+3318283584/25*hF*omG-1659141792/5*dl*lGG
+14113764/125*dl^3*omG^3
+-3506832/25*dl^3*omG^3
+14298984/125*dl^3*omG^3
+3238704/11*dl
+-160524/25*dl^3*omG^3
+158760*dl^2*omG^2-63504*dl*hF*omG+158760*dl^2*lGG
+-222264/25*dl^3*omG^3
+(E1): Groebner basis of the conditions on the constants:
+_[1]=1
+(E2): tangency condition on B: 12 coefficient conditions
+(E2): the coefficient conditions with at most 3 terms:
+2835/2*d0i*dl
+2835/4*d0i^2*dl*omG+2835
+-5355/64*d0i^2*dl
+66015/128*d0i^2+244215/4*d0i*omG+29160*d0i*lFG
+5859/4096*d0i^3*dl
+-4635/2048*d0i^3+27135/64*d0i^2*omG+405/2*d0i^2*lFG
+-8001/524288*d0i^4*dl
+16389/65536*d0i^4+23517/1024*d0i^3*omG+351/32*d0i^3*lFG
+-11619/2097152*d0i^5-171855/262144*d0i^4*omG-2565/8192*d0i^4*lFG
+(E2): Groebner basis of the tangency conditions alone:
+_[1]=1
+(E2): Groebner basis of the tangency conditions together with (5.4):
+_[1]=1
+QSLIB_END_f000a7b5c0dfcc5e
+=================== dir_tan_gen.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+degrees in Y, W, X, y after clearing: 10, 3, 3, 4; inverse variables left: 0
+tangency condition on B = {Phi = 0}: 78 coefficient conditions
+Groebner basis of the conditions on (k, constants), with k*ki = 1, (1-64k)*kj = 1:
+_[1]=ki+16*kj-16
+_[2]=15872*k+29*ki+216*kj-1208
+_[3]=kj*dl+dl
+_[4]=216*kj^2+29*ki+896*kj-248
+_[5]=2*dl*hF*omG+5*dl^2*lGG
+_[6]=58266*kj*hF*omG+80011*ki*hF*lFG+1280176*kj*hF*lFG+58266*hF*omG-1280176*hF*lFG
+_[7]=dl^2*omG
+_[8]=dl^3*lGG
+_[9]=4*hF^2*omG^2-25*dl^2*lGG^2
+================ direction 2 ================
+degrees in Y, W, X, y after clearing: 10, 3, 3, 4; inverse variables left: 0
+tangency condition on B = {Phi = 0}: 78 coefficient conditions
+Groebner basis of the conditions on (k, constants), with k*ki = 1, (1-64k)*kj = 1:
+_[1]=ki+16*kj-16
+_[2]=15872*k+29*ki+216*kj-1208
+_[3]=kj*dl+dl
+_[4]=216*kj^2+29*ki+896*kj-248
+_[5]=2*dl*hF*omG-5*dl^2*lGG
+_[6]=58266*kj*hF*omG+80011*ki*hF*lFG+1280176*kj*hF*lFG+58266*hF*omG-1280176*hF*lFG
+_[7]=dl^2*omG
+_[8]=dl^3*lGG
+_[9]=4*hF^2*omG^2-25*dl^2*lGG^2
+QSLIB_END_6939189326ae0e3e
+=================== dir_tan_deg.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+================ direction 1 ================
+Del on B (a non-zero number):
+2286144
+tangency condition on B = {Y = 2}: 4 coefficient conditions; those with at most 2 terms:
+-2286144*dl
+27433728
+6967296*lFG
+551124
+Groebner basis of the conditions on the constants:
+_[1]=1
+================ direction 2 ================
+Del on B (a non-zero number):
+-2286144
+tangency condition on B = {Y = 2}: 4 coefficient conditions; those with at most 2 terms:
+-2286144*dl
+-35271936
+-6967296*lFG
+-428652
+Groebner basis of the conditions on the constants:
+_[1]=1
+QSLIB_END_6265dd925409de61
+=================== check_point.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+point (t,c,d):
+-18375/356488 -16204/4375 5/9
+check Y = k/(tcd):
+0
+Phi_1 at the point:
+0
+(1) coefficients of a^dl (must all be 0):
+TOP[1]=0
+TOP[2]=0
+TOP[3]=0
+TOP[4]=0
+TOP[5]=0
+TOP[6]=0
+TOP[7]=0
+TOP[8]=0
+(2) solution of rows 0,1,2 at order a^(dl-1):
+S[1]=262018680000*e1-2422424477581
+S[2]=493108238315000*v0+573034853160000*e1-981998015801807
+S[3]=329750508780000*u0+290545963785000*v0-18079288920000*e1+2459606257280617
+    rows 3..7 at order a^(dl-1), reduced modulo the solution (must be 0):
+    row 3: 0
+    row 4: 0
+    row 5: 0
+    row 6: 0
+    row 7: 0
+(3) zeta(Phi_1) at the point (must be NON-zero for Prop. 6):
+-4798102724715193/15762061218750
+    xi_1(Phi_1) = -2*t*dPhi/dt + Y*c*dPhi/dc (must be 0):
+0
+QSLIB_END_86ea2c44142259fa
+=================== check_point_dir2.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+point (t,c,d):
+-18375/967912 5/9 -43996/4375
+check Y = k/(tcd):
+0
+Phi_2 at the point:
+0
+(1) coefficients of a^dl (must all be 0):
+TOP[1]=0
+TOP[2]=0
+TOP[3]=0
+TOP[4]=0
+TOP[5]=0
+TOP[6]=0
+TOP[7]=0
+TOP[8]=0
+(2) solution of rows 0,1,2 at order a^(dl-1):
+S[1]=711415320000*e1+17811536461981
+S[2]=9639748727532000*v0+10398900015504000*e1+256958419650141689
+S[3]=299728167007500*u0+323871824430000*v0+1067122980000*e1+6863462829114631
+    rows 3..7 at order a^(dl-1), reduced modulo the solution (must be 0):
+    row 3: 0
+    row 4: 0
+    row 5: 0
+    row 6: 0
+    row 7: 0
+(3) zeta(Phi_2) at the point (must be NON-zero for Prop. 6):
+198531122821409039/85592155687500
+    xi_2(Phi_2) = -2*t*dPhi/dt + Y*d*dPhi/dd (must be 0):
+0
+QSLIB_END_67ac8af82d33811f
+=================== check_point2.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+======== point 1: (t,c,d) = (-105105/784816, -4708896/875875, 5/9), Y = 3/4, Phi_1 = 0, Psi = -747/50
+minor without row index 1 (rows 0,1,2,3,6 -> index 1..5): 0
+minor without row index 2 (rows 0,1,2,3,6 -> index 1..5): -118583531577/52000000
+minor without row index 3 (rows 0,1,2,3,6 -> index 1..5): -228926216622411/627852800000
+minor without row index 4 (rows 0,1,2,3,6 -> index 1..5): 215577230393494224/391406640625
+minor without row index 5 (rows 0,1,2,3,6 -> index 1..5): -69604085358423/156963200000
+======== point 2: (t,c,d) = (2/3, -7/5, 5/9), Y = -81/140, Phi_1 = -2179369/38500, Psi = 407479/12150
+minor without row index 1 (rows 0,1,2,3,6 -> index 1..5): -647386336447479/30800000000
+minor without row index 2 (rows 0,1,2,3,6 -> index 1..5): -93098247879787939/8408400000000
+minor without row index 3 (rows 0,1,2,3,6 -> index 1..5): -2457251929522613/1801800000000
+minor without row index 4 (rows 0,1,2,3,6 -> index 1..5): 34323239145673971/140140000000
+minor without row index 5 (rows 0,1,2,3,6 -> index 1..5): 1784804081221417/210210000000
+QSLIB_END_04c8f72ea80d5b06
+=================== check_point3.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+v0 - sig at the point (non-zero => zeta is not tangent to {d = d0} there):
+2202732024304345759/50700491776935000
+QSLIB_END_74da392265bbadf8
+=================== check_point4.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+======== point 1: (t,c,d) = (7/8, 144/175, 5/9), Y = 3/4, cd - k/(2t) = 350/1225
+direction 1: tangency expression on B_k1: 172227366011/82279697500
+direction 2: tangency expression on B_k1: 178438031797/121867986240
+======== point 2: (t,c,d) = (2/3, 81/200, 5/9), Y = 2, cd - k/(2t) = 0
+direction 1: tau0 + u0 + v0 on B_0: 381336331/145945800
+direction 2: tau0 + u0 + v0 on B_0: 1111169251/437837400
+QSLIB_END_8db0ed086d38f5b3
+=================== check_point5.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+t = 10^3, direction 1:  t*(u0-u0lim) = -4.87718967265,  t*(v0-v0lim) = 3.97443119588,  t*(e1-e1lim) = -5.05729782157
+t = 10^3, direction 2:  t*(u0-u0lim) = 5.04265778901,  t*(v0-v0lim) = -6.04837477549,  t*(e1-e1lim) = 5.97700622652
+t = 10^6, direction 1:  t*(u0-u0lim) = -4.86553169893,  t*(v0-v0lim) = 3.96235211963,  t*(e1-e1lim) = -5.04542827292
+t = 10^6, direction 2:  t*(u0-u0lim) = 5.02744875118,  t*(v0-v0lim) = -6.03364826921,  t*(e1-e1lim) = 5.96203714656
+t = 10^9, direction 1:  t*(u0-u0lim) = -4.86552007158,  t*(v0-v0lim) = 3.962340072,  t*(e1-e1lim) = -5.04541643543
+t = 10^9, direction 2:  t*(u0-u0lim) = 5.02743358162,  t*(v0-v0lim) = -6.03363358114,  t*(e1-e1lim) = 5.96202221774
+QSLIB_END_ea9a586b22a205ec
+=================== dir_Y0b.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+A(a,0,0) at omF=4: degree in a, a^2-coefficient:
+1
+   ? wrong range[3,1] in matrix cA(2 x 1)
+   ? error occurred in or before /tmp/qslib_singular_fesrj6to/script.sing line 15: `"A(a,0,0) at omF=4: degree in a, a^2-coefficient:"; nrows(cA)-1; cA[3,1];`
+E(a,0,0,0) at omF=4: degree in a, a^3-coefficient:
+2
+alpha_a =
+1/8*ti*ci*di*hF*omG+1/8*ci*dl*omG-1/8*di*dl*omG+3/16*ti*ci+3/16*ti*di+1/2*c+1/2*d
+E2 =
+1/16*ti*ci*di*dl*omG^2+1/16*ti*ci*di*dl*lGG+5/8*ci*dl*omG+5/8*di*dl*omG-5/2*c+5/2*d
+condition for s0:  xi s0 + 1/2 s0 - 2 alpha_a =
+0
+condition for n0:  Z = xi n0 - 5/2 n0 - 2 E2 =
+0
+Z * t^2*c^2*d^2 factorised:
+[1]:
+   _[1]=0
+[2]:
+   1
+coefficients of Z with respect to t:
+cz[1,1]=1
+cz[2,1]=0
+QSLIB_END_21453fa93123278e
+=================== explore_typeb.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+check Dc/c - lam*tau (must be 0):
+0
+G == 0 ?
+0
+degrees of G in a, v:
+3 2
+support of G in (a,v) [monomial : number of terms of its coefficient]:
+  a^3 : 9 terms
+  a^2*v : 3 terms
+  a^2 : 40 terms
+  a*v : 13 terms
+  v^2 : 2 terms
+  a : 93 terms
+  v : 30 terms
+  1 : 151 terms
+coefficients of the top monomials:
+  a^3 : -1/16,4*lam*ti*ci*di*omF-16*lam*ti*ci*di-3*ti*ci*di*omF+12*ti*ci*di+320*lam^2+256*lam*l1+152*lam+352*l1+128*l2,1,1
+  a^2*v : 1/4,40*lam+32*l1-9,1,1
+  v^2 : 2,2*lam+1,d,1,1,1
+QSLIB_END_a09d7a9fbbfee8fe
+=================== explore_typeb2.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+number of terms of G:
+283
+number of terms of DG, degree in v:
+1210 3
+terms of r1, r0; degrees in a:
+452 1942 3 4
+number of coefficient conditions from r1, r0:
+10 20
+shortest conditions:
+t*ti-1
+c*ci-1
+Groebner basis of all conditions (variables lam,l1,l2,l3,t,ti,c,ci):
+3
+GB[1]=2*lam+1
+GB[2]=c*ci-1
+GB[3]=t*ti-1
+QSLIB_END_fd1ac08d00952281
+=================== explore_typeb3.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+number of terms of G:
+341
+number of terms of DG, degree in v:
+1601 3
+terms of r1, r0; degrees in a:
+514 2843 3 4
+number of coefficient conditions from r1, r0:
+10 20
+shortest conditions:
+t*ti-1
+c*ci-1
+Groebner basis of all conditions, SYMBOLIC constants (variables lam,l1,l2,l3,t,ti,c,ci and the constants):
+3
+2*lam+1
+c*ci-1
+t*ti-1
+is 2*lam+1 in the ideal (remainder must be 0):
+0
+QSLIB_END_0129b5fc2efc4d21
+=================== explore_delta0.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+(1) D(c-d), D(u-v), D(eta) on Z for dl = 0 (general omF):
+0
+0
+[1]:
+   _[1]=0
+[2]:
+   1
+(2) rows on Z, dl = 0, general omF: number of terms:
+row 0: 110 terms, degree in w: 4, in a: 4
+row 1: 233 terms, degree in w: 5, in a: 5
+row 2: 233 terms, degree in w: 5, in a: 5
+row 3: 594 terms, degree in w: 6, in a: 6
+row 4: 595 terms, degree in w: 6, in a: 6
+row 5: 586 terms, degree in w: 6, in a: 6
+row 6: 595 terms, degree in w: 6, in a: 6
+row 7: 594 terms, degree in w: 6, in a: 6
+row 0 on Z factorised:
+[1]:
+   _[1]=-1/16
+   _[2]=-1440*a^3*w*t^2*c^2-640*a^2*w^2*t^2*c^2-1024*a*w^3*t^2*c^2-1024*w^4*t^2*c^2+2880*a^3*t^2*c^3-6272*a^2*w*t^2*c^3+5120*a*w^2*t^2*c^3-512*w^3*t^2*c^3-4096*a^2*t^2*c^4+9216*a*w*t^2*c^4-10240*a*t^2*c^5+45056*w*t^2*c^5+32768*t^2*c^6-a^4*ci^2*omF^2-4*a^3*ci^2*hF*omF*omG-4*a^2*ci^2*hF^2*omG^2+240*a^2*t^2*c^2*hF+1216*a*w*t^2*c^2*hF+512*w^2*t^2*c^2*hF-2304*a*t^2*c^3*hF+3200*w*t^2*c^3*hF+512*t^2*c^4*hF+8*a^4*ci^2*omF+16*a^3*ci^2*hF*omG-16*a^4*ci^2-144*t^2*c^2*hF^2+60*a^4*t*omF+48*a^3*w*t*omF+80*a^2*w^2*t*omF+128*a^3*t*c*omF-160*a^2*w*t*c*omF-192*a^2*t*c^2*omF+768*a*w*t*c^2*omF+10*a^2*ci^2*hF*omF-2*a^2*ci^2*hFF*omF+72*a^3*t*hF*omG+64*a^2*w*t*hF*omG+160*a*w^2*t*hF*omG+128*a^2*t*c*hF*omG-320*a*w*t*c*hF*omG-192*a*t*c^2*hF*omG+768*w*t*c^2*hF*omG+20*a*ci^2*hF^2*omG-4*a*ci^2*hF*hFF*omG-240*a^4*t-192*a^3*w*t-320*a^2*w^2*t-296*a^3*t*c+832*a^2*w*t*c+352*a*w^2*t*c+192*w^3*t*c+1232*a^2*t*c^2-3392*a*w*t*c^2-576*a*t*c^3+3072*w*t*c^3-1024*t*c^4-40*a^2*ci^2*hF+8*a^2*ci^2*hFF-7*a^3*ci*omF-6*a^2*w*ci*omF-72*a^2*t*hF*omF-32*a*w*t*hF*omF-128*a*t*c*hF*omF-14*a^2*ci*hF*omG-12*a*w*ci*hF*omG-64*a*t*hF^2*omG-32*w*t*hF^2*omG-128*t*c*hF^2*omG+16*a^3*omF*omG+48*a^2*hF*omG^2+28*a^3*ci+24*a^2*w*ci+148*a^2*t*hF+48*a*w*t*hF-400*w^2*t*hF+372*a*t*c*hF+824*w*t*c*hF-80*t*c^2*hF-25*ci^2*hF^2+28*a^2*t*hFF+16*a*w*t*hFF+80*w^2*t*hFF-160*w*t*c*hFF+10*ci^2*hF*hFF-ci^2*hFF^2+16*t*hF^2*omF+32*a^3*lFG+48*a^2*hF*lGG+35*a*ci*hF+30*w*ci*hF+56*t*hF^2-7*a*ci*hFF-6*w*ci*hFF-24*t*hF*hFF+76*a^2*omF-96*a*c*omF+8*a*hF*omG-96*c*hF*omG+48*a*hFF*omG+48*a^2*lFF+96*a*hF*lFG-118*a^2-26*a*w-8*w^2+424*a*c+24*w*c-192*c^2+164*hF-68*hFF+16*hFFF
+[2]:
+   1,1
+row 3 on Z factorised:
+[1]:
+   _[1]=-1/6144
+   _[2]=-21*a^6*ci^4*omF^3-126*a^5*ci^4*hF*omF^2*omG-252*a^4*ci^4*hF^2*omF*omG^2-168*a^3*ci^4*hF^3*omG^3+252*a^6*ci^4*omF^2+1008*a^5*ci^4*hF*omF*omG+1008*a^4*ci^4*hF^2*omG^2+1140480*a^5*w*t^3*c^2+999680*a^4*w^2*t^3*c^2+1694720*a^3*w^3*t^3*c^2+2392064*a^2*w^4*t^3*c^2+2506752*a*w^5*t^3*c^2+1474560*w^6*t^3*c^2-2280960*a^5*t^3*c^3+5332480*a^4*w*t^3*c^3-2330624*a^3*w^2*t^3*c^3+1689600*a^2*w^3*t^3*c^3+4743168*a*w^4*t^3*c^3+4964352*w^5*t^3*c^3+542720*a^4*t^3*c^4+3620864*a^3*w*t^3*c^4-12840960*a^2*w^2*t^3*c^4+1474560*a*w^3*t^3*c^4+5734400*w^4*t^3*c^4+3452928*a^3*t^3*c^5-15826944*a^2*w*t^3*c^5-3588096*a*w^2*t^3*c^5+491520*w^3*t^3*c^5+8781824*a^2*t^3*c^6-36175872*a*w*t^3*c^6+27918336*w^2*t^3*c^6+4325376*a*t^3*c^7-7077888*w*t^3*c^7-28311552*t^3*c^8-1008*a^6*ci^4*omF+1220*a^6*t*ci^2*omF^2+3456*a^5*w*t*ci^2*omF^2+4512*a^4*w^2*t*ci^2*omF^2+3*a^4*ti*ci^4*omF^2+315*a^4*ci^4*hF*omF^2-63*a^4*ci^4*hFF*omF^2-2016*a^5*ci^4*hF*omG+3472*a^5*t*ci^2*hF*omF*omG+11328*a^4*w*t*ci^2*hF*omF*omG+18048*a^3*w^2*t*ci^2*hF*omF*omG+12*a^3*ti*ci^4*hF*omF*omG+1260*a^3*ci^4*hF^2*omF*omG-252*a^3*ci^4*hF*hFF*omF*omG+2384*a^4*t*ci^2*hF^2*omG^2+8832*a^3*w*t*ci^2*hF^2*omG^2+18048*a^2*w^2*t*ci^2*hF^2*omG^2+12*a^2*ti*ci^4*hF^2*omG^2+1260*a^2*ci^4*hF^3*omG^2-252*a^2*ci^4*hF^2*hFF*omG^2+1344*a^6*ci^4-190080*a^4*t^3*c^2*hF-1619200*a^3*w*t^3*c^2*hF-1291776*a^2*w^2*t^3*c^2*hF-1464320*a*w^3*t^3*c^2*hF-958464*w^4*t^3*c^2*hF+2747648*a^3*t^3*c^3*hF-4976128*a^2*w*t^3*c^3*hF+553984*a*w^2*t^3*c^3*hF-1622016*w^3*t^3*c^3*hF-528384*a^2*t^3*c^4*hF-1703936*a*w*t^3*c^4*hF+2486272*w^2*t^3*c^4*hF-118784*a*t^3*c^5*hF+3055616*w*t^3*c^5*hF-655360*t^3*c^6*hF-9760*a^6*t*ci^2*omF-27648*a^5*w*t*ci^2*omF-36096*a^4*w^2*t*ci^2*omF-24*a^4*ti*ci^4*omF-2520*a^4*ci^4*hF*omF+504*a^4*ci^4*hFF*omF-351*a^5*ci^3*omF^2-336*a^4*w*ci^3*omF^2-1792*a^4*t*ci^2*hF*omF^2-2496*a^3*w*t*ci^2*hF*omF^2-13888*a^5*t*ci^2*hF*omG-45312*a^4*w*t*ci^2*hF*omG-72192*a^3*w^2*t*ci^2*hF*omG-48*a^3*ti*ci^4*hF*omG-5040*a^3*ci^4*hF^2*omG+1008*a^3*ci^4*hF*hFF*omG-1336*a^4*ci^3*hF*omF*omG-1344*a^3*w*ci^3*hF*omF*omG-4672*a^3*t*ci^2*hF^2*omF*omG-7488*a^2*w*t*ci^2*hF^2*omF*omG-1268*a^3*ci^3*hF^2*omG^2-1344*a^2*w*ci^3*hF^2*omG^2-2816*a^2*t*ci^2*hF^3*omG^2-4992*a*w*t*ci^2*hF^3*omG^2+19520*a^6*t*ci^2+55296*a^5*w*t*ci^2+72192*a^4*w^2*t*ci^2+48*a^4*ti*ci^4+5040*a^4*ci^4*hF+205120*a^2*t^3*c^2*hF^2+510720*a*w*t^3*c^2*hF^2+237056*w^2*t^3*c^2*hF^2-648448*a*t^3*c^3*hF^2+669696*w*t^3*c^3*hF^2+130048*t^3*c^4*hF^2-1008*a^4*ci^4*hFF-47520*a^6*t^2*omF-71360*a^5*w*t^2*omF-141888*a^4*w^2*t^2*omF-201728*a^3*w^3*t^2*omF-158976*a^2*w^4*t^2*omF-132032*a^5*t^2*c*omF+53376*a^4*w*t^2*c*omF-210688*a^3*w^2*t^2*c*omF-377856*a^2*w^3*t^2*c*omF-2304*a^4*t^2*c^2*omF+422912*a^3*w*t^2*c^2*omF-301056*a^2*w^2*t^2*c^2*omF-16384*a*w^3*t^2*c^2*omF+519168*a^3*t^2*c^3*omF-75776*a^2*w*t^2*c^3*omF+180224*a*w^2*t^2*c^3*omF+659456*a^2*t^2*c^4*omF-491520*a*w*t^2*c^4*omF+196608*w^2*t^2*c^4*omF-262144*a*t^2*c^5*omF+2808*a^5*ci^3*omF+2688*a^4*w*ci^3*omF+8056*a^4*t*ci^2*hF*omF-2112*a^3*w*t*ci^2*hF*omF-45120*a^2*w^2*t*ci^2*hF*omF-30*a^2*ti*ci^4*hF*omF-1575*a^2*ci^4*hF^2*omF+1256*a^4*t*ci^2*hFF*omF+4416*a^3*w*t*ci^2*hFF*omF+9024*a^2*w^2*t*ci^2*hFF*omF+6*a^2*ti*ci^4*hFF*omF+630*a^2*ci^4*hF*hFF*omF-63*a^2*ci^4*hFF^2*omF+944*a^5*t*ci*omF^2+6144*a^4*w*t*ci*omF^2+68*a^3*ci^3*hF*omF^2+544*a^2*t*ci^2*hF^2*omF^2-57024*a^5*t^2*hF*omG-97664*a^4*w*t^2*hF*omG-214656*a^3*w^2*t^2*hF*omG-343040*a^2*w^3*t^2*hF*omG-317952*a*w^4*t^2*hF*omG-183424*a^4*t^2*c*hF*omG+94464*a^3*w*t^2*c*hF*omG-322048*a^2*w^2*t^2*c*hF*omG-755712*a*w^3*t^2*c*hF*omG-37376*a^3*t^2*c^2*hF*omG+778240*a^2*w*t^2*c^2*hF*omG-581632*a*w^2*t^2*c^2*hF*omG-16384*w^3*t^2*c^2*hF*omG+780288*a^2*t^2*c^3*hF*omG+131072*a*w*t^2*c^3*hF*omG+180224*w^2*t^2*c^3*hF*omG+1163264*a*t^2*c^4*hF*omG-393216*w*t^2*c^4*hF*omG-262144*t^2*c^5*hF*omG+5344*a^4*ci^3*hF*omG+5376*a^3*w*ci^3*hF*omG+9968*a^3*t*ci^2*hF^2*omG-1728*a^2*w*t*ci^2*hF^2*omG-90240*a*w^2*t*ci^2*hF^2*omG-60*a*ti*ci^4*hF^2*omG-3150*a*ci^4*hF^3*omG+1744*a^3*t*ci^2*hF*hFF*omG+6336*a^2*w*t*ci^2*hF*hFF*omG+18048*a*w^2*t*ci^2*hF*hFF*omG+12*a*ti*ci^4*hF*hFF*omG+1260*a*ci^4*hF^2*hFF*omG-126*a*ci^4*hF*hFF^2*omG+1920*a^4*t*ci*hF*omF*omG+24576*a^3*w*t*ci*hF*omF*omG+204*a^2*ci^3*hF^2*omF*omG+1088*a*t*ci^2*hF^3*omF*omG+64*a^3*t*ci*hF^2*omG^2+24576*a^2*w*t*ci*hF^2*omG^2+136*a*ci^3*hF^3*omG^2+320*t*ci^2*hF^4*omG^2+190080*a^6*t^2+285440*a^5*w*t^2+567552*a^4*w^2*t^2+806912*a^3*w^3*t^2+635904*a^2*w^4*t^2+357056*a^5*t^2*c-475392*a^4*w*t^2*c+235840*a^3*w^2*t^2*c+496512*a^2*w^3*t^2*c-1084416*a*w^4*t^2*c-419840*w^5*t^2*c-570880*a^4*t^2*c^2-1671168*a^3*w*t^2*c^2+194560*a^2*w^2*t^2*c^2-2353664*a*w^3*t^2*c^2-1486848*w^4*t^2*c^2-1557504*a^3*t^2*c^3+932864*a^2*w*t^2*c^3-562176*a*w^2*t^2*c^3-1495040*w^3*t^2*c^3-949248*a^2*t^2*c^4+2967552*a*w*t^2*c^4+704512*w^2*t^2*c^4+1961984*a*t^2*c^5+4931584*w*t^2*c^5+4587520*t^2*c^6-5616*a^5*ci^3-5376*a^4*w*ci^3-3552*a^4*t*ci^2*hF+48384*a^3*w*t*ci^2*hF+180480*a^2*w^2*t*ci^2*hF+120*a^2*ti*ci^4*hF+6300*a^2*ci^4*hF^2-31104*t^3*c^2*hF^3-5024*a^4*t*ci^2*hFF-17664*a^3*w*t*ci^2*hFF-36096*a^2*w^2*t*ci^2*hFF-24*a^2*ti*ci^4*hFF-2520*a^2*ci^4*hF*hFF+252*a^2*ci^4*hFF^2+1832*a^5*t*ci*omF-17120*a^4*w*t*ci*omF+55664*a^3*w^2*t*ci*omF+27776*a^2*w^3*t*ci*omF+34*a^3*ti*ci^3*omF+13*a^2*w*ti*ci^3*omF+83680*a^4*t^2*hF*omF+100544*a^3*w*t^2*hF*omF+123648*a^2*w^2*t^2*hF*omF+60416*a*w^3*t^2*hF*omF+162432*a^3*t^2*c*hF*omF+16896*a^2*w*t^2*c*hF*omF+99328*a*w^2*t^2*c*hF*omF-9728*a^2*t^2*c^2*hF*omF-92160*a*w*t^2*c^2*hF*omF-192512*a*t^2*c^3*hF*omF+2626*a^3*ci^3*hF*omF+3360*a^2*w*ci^3*hF*omF+3328*a^2*t*ci^2*hF^2*omF+12480*a*w*t*ci^2*hF^2*omF-634*a^3*ci^3*hFF*omF-672*a^2*w*ci^3*hFF*omF-1536*a^2*t*ci^2*hF*hFF*omF-2496*a*w*t*ci^2*hF*hFF*omF-468*a^4*ci^2*omF^2-1856*a^3*t*ci*hF*omF^2+5328*a^4*t*ci*hF*omG-48160*a^3*w*t*ci*hF*omG+104096*a^2*w^2*t*ci*hF*omG+55552*a*w^3*t*ci*hF*omG+68*a^2*ti*ci^3*hF*omG+26*a*w*ti*ci^3*hF*omG+84800*a^3*t^2*hF^2*omG+120960*a^2*w*t^2*hF^2*omG+160768*a*w^2*t^2*hF^2*omG+60416*w^3*t^2*hF^2*omG+179456*a^2*t^2*c*hF^2*omG+48128*a*w*t^2*c*hF^2*omG+99328*w^2*t^2*c*hF^2*omG+7168*a*t^2*c^2*hF^2*omG-92160*w*t^2*c^2*hF^2*omG-192512*t^2*c^3*hF^2*omG+5184*a^2*ci^3*hF^2*omG+6720*a*w*ci^3*hF^2*omG+4928*a*t*ci^2*hF^3*omG+12480*w*t*ci^2*hF^3*omG-1200*a^2*ci^3*hF*hFF*omG-1344*a*w*ci^3*hF*hFF*omG-1856*a*t*ci^2*hF^2*hFF*omG-2496*w*t*ci^2*hF^2*hFF*omG+3072*a^3*w*t*c*omF*omG-6144*a^3*t*c^2*omF*omG+24576*a^2*w*t*c^2*omF*omG-1872*a^3*ci^2*hF*omF*omG-5568*a^2*t*ci*hF^2*omF*omG+9216*a^2*w*t*c*hF*omG^2-12288*a^2*t*c^2*hF*omG^2+49152*a*w*t*c^2*hF*omG^2-1872*a^2*ci^2*hF^2*omG^2-3712*a*t*ci*hF^3*omG^2-22432*a^5*t*ci-29824*a^4*w*t*ci-222656*a^3*w^2*t*ci-111104*a^2*w^3*t*ci-136*a^3*ti*ci^3-52*a^2*w*ti*ci^3-234720*a^4*t^2*hF-225856*a^3*w*t^2*hF-87232*a^2*w^2*t^2*hF+464896*a*w^3*t^2*hF+794880*w^4*t^2*hF-50336*a^3*t^2*c*hF+38912*a^2*w*t^2*c*hF+617280*a*w^2*t^2*c*hF+2146816*w^3*t^2*c*hF+839488*a^2*t^2*c^2*hF-1103872*a*w*t^2*c^2*hF+1933568*w^2*t^2*c^2*hF-966656*a*t^2*c^3*hF-538112*w*t^2*c^3*hF-3216384*t^2*c^4*hF-11592*a^3*ci^3*hF-13440*a^2*w*ci^3*hF-13116*a^2*t*ci^2*hF^2-25920*a*w*t*ci^2*hF^2+112800*w^2*t*ci^2*hF^2+75*ti*ci^4*hF^2+2625*ci^4*hF^3-20000*a^4*t^2*hFF-35264*a^3*w*t^2*hFF-81472*a^2*w^2*t^2*hFF-141312*a*w^3*t^2*hFF-158976*w^4*t^2*hFF-69824*a^3*t^2*c*hFF+42112*a^2*w*t^2*c*hFF-111360*a*w^2*t^2*c*hFF-377856*w^3*t^2*c*hFF-35072*a^2*t^2*c^2*hFF+355328*a*w*t^2*c^2*hFF-280576*w^2*t^2*c^2*hFF+261120*a*t^2*c^3*hFF+206848*w*t^2*c^3*hFF+516096*t^2*c^4*hFF+2536*a^3*ci^3*hFF+2688*a^2*w*ci^3*hFF+2584*a^2*t*ci^2*hF*hFF+384*a*w*t*ci^2*hF*hFF-45120*w^2*t*ci^2*hF*hFF-30*ti*ci^4*hF*hFF-1575*ci^4*hF^2*hFF+356*a^2*t*ci^2*hFF^2+960*a*w*t*ci^2*hFF^2+4512*w^2*t*ci^2*hFF^2+3*ti*ci^4*hFF^2+315*ci^4*hF*hFF^2-21*ci^4*hFF^3+1948*a^4*ci^2*omF-3456*a^3*w*ci^2*omF-1284*a^2*w^2*ci^2*omF+2424*a^3*t*ci*hF*omF-83408*a^2*w*t*ci*hF*omF-7232*a*w^2*t*ci*hF*omF-40208*a^2*t^2*hF^2*omF-26112*a*w*t^2*hF^2*omF-8704*w^2*t^2*hF^2*omF-46336*a*t^2*c*hF^2*omF+1024*w*t^2*c*hF^2*omF-340*a*ci^3*hF^2*omF-1120*t*ci^2*hF^3*omF+32*a^3*t*ci*hFF*omF+12288*a^2*w*t*ci*hFF*omF+68*a*ci^3*hF*hFF*omF+224*t*ci^2*hF^2*hFF*omF-64*a^4*t*omF^2+1024*a^3*w*t*omF^2+6144*a^3*t*c*omF^2+4272*a^3*ci^2*hF*omG-6760*a^2*w*ci^2*hF*omG-2568*a*w^2*ci^2*hF*omG+16192*a^2*t*ci*hF^2*omG-151744*a*w*t*ci*hF^2*omG-7232*w^2*t*ci*hF^2*omG-28448*a*t^2*hF^3*omG-17152*w*t^2*hF^3*omG-27904*t^2*c*hF^3*omG-340*ci^3*hF^3*omG-1792*a^2*t*ci*hF*hFF*omG+24576*a*w*t*ci*hF*hFF*omG+68*ci^3*hF^2*hFF*omG-2816*a^3*t*hF*omF*omG+3072*a^2*w*t*hF*omF*omG+18432*a^2*t*c*hF*omF*omG-4352*a^2*t*hF^2*omG^2+2048*a*w*t*hF^2*omG^2+12288*a*t*c*hF^2*omG^2+256*a^4*omF*omG^2+1024*a^3*hF*omG^3+6144*a^3*w*t*c*lFG-12288*a^3*t*c^2*lFG+49152*a^2*w*t*c^2*lFG+9216*a^2*w*t*c*hF*lGG-12288*a^2*t*c^2*hF*lGG+49152*a*w*t*c^2*hF*lGG-304*a^4*ci^2+13824*a^3*w*ci^2+5136*a^2*w^2*ci^2-3560*a^3*t*ci*hF+240192*a^2*w*t*ci*hF-213232*a*w^2*t*ci*hF-138880*w^3*t*ci*hF-170*a*ti*ci^3*hF-65*w*ti*ci^3*hF+31712*a^2*t^2*hF^2-87232*a*w*t^2*hF^2-237824*w^2*t^2*hF^2-164912*a*t^2*c*hF^2-193728*w*t^2*c*hF^2-197312*t^2*c^2*hF^2-5715*a*ci^3*hF^2-8400*w*ci^3*hF^2-5120*t*ci^2*hF^3+4584*a^3*t*ci*hFF-30464*a^2*w*t*ci*hFF+48432*a*w^2*t*ci*hFF+27776*w^3*t*ci*hFF+34*a*ti*ci^3*hFF+13*w*ti*ci^3*hFF+25824*a^2*t^2*hF*hFF+38336*a*w*t^2*hF*hFF+54528*w^2*t^2*hF*hFF+53888*a*t^2*c*hF*hFF+29184*w*t^2*c*hF*hFF+16896*t^2*c^2*hF*hFF+2558*a*ci^3*hF*hFF+3360*w*ci^3*hF*hFF+2944*t*ci^2*hF^2*hFF-283*a*ci^3*hFF^2-336*w*ci^3*hFF^2-384*t*ci^2*hF*hFF^2+17360*a^4*t*omF+66112*a^3*w*t*omF+71872*a^2*w^2*t*omF-29824*a^3*t*c*omF+15744*a^2*w*t*c*omF+2048*a*w^2*t*c*omF-4352*a^2*t*c^2*omF+186368*a*w*t*c^2*omF+28672*a*t*c^3*omF-49152*w*t*c^3*omF+a^2*ti*ci^2*omF+5244*a^2*ci^2*hF*omF+152*a*w*ci^2*hF*omF+11920*a*t*ci*hF^2*omF+576*w*t*ci*hF^2*omF+3712*t^2*hF^3*omF-936*a^2*ci^2*hFF*omF-1856*a*t*ci*hF*hFF*omF-1024*a^2*t*hF*omF^2+26976*a^3*t*hF*omG+119936*a^2*w*t*hF*omG+143744*a*w^2*t*hF*omG-70912*a^2*t*c*hF*omG+2816*a*w*t*c*hF*omG+2048*w^2*t*c*hF*omG+35328*a*t*c^2*hF*omG+112640*w*t*c^2*hF*omG+16384*t*c^3*hF*omG+2*a*ti*ci^2*hF*omG+10112*a*ci^2*hF^2*omG+152*w*ci^2*hF^2*omG+10832*t*ci*hF^3*omG+9216*a*w*t*c*hFF*omG-6144*a*t*c^2*hFF*omG+24576*w*t*c^2*hFF*omG-1872*a*ci^2*hF*hFF*omG-1856*t*ci*hF^2*hFF*omG-2048*a*t*hF^2*omF*omG-1024*t*hF^3*omG^2+9216*a^2*w*t*c*lFF-12288*a^2*t*c^2*lFF+49152*a*w*t*c^2*lFF+18432*a*w*t*c*hF*lFG-12288*a*t*c^2*hF*lFG+49152*w*t*c^2*hF*lFG+512*a^4*omG*lFG+768*a^4*omF*lGG+3072*a^3*hF*omG*lGG-50848*a^4*t-209840*a^3*w*t-134160*a^2*w^2*t+143328*a*w^3*t+39808*w^4*t+66400*a^3*t*c+162944*a^2*w*t*c+331968*a*w^2*t*c+139648*w^3*t*c+16832*a^2*t*c^2-500352*a*w*t*c^2+96768*w^2*t*c^2-158720*a*t*c^3+642560*w*t*c^3-131072*t*c^4+92*a^2*ti*ci^2+74*a*w*ti*ci^2+14*w^2*ti*ci^2-13876*a^2*ci^2*hF+15912*a*w*ci^2*hF+6420*w^2*ci^2*hF-45720*a*t*ci*hF^2+191536*w*t*ci*hF^2+15952*t^2*hF^3+2324*a^2*ci^2*hFF-3304*a*w*ci^2*hFF-1284*w^2*ci^2*hFF+11592*a*t*ci*hF*hFF-69488*w*t*ci*hF*hFF-6160*t^2*hF^2*hFF-912*a*t*ci*hFF^2+6144*w*t*ci*hFF^2-4156*a^3*ci*omF-2864*a^2*w*ci*omF-5312*a^2*t*hF*omF-21504*a*w*t*hF*omF-64512*a*t*c*hF*omF-2688*a^2*t*hFF*omF+1024*a*w*t*hFF*omF+6144*a*t*c*hFF*omF-8296*a^2*ci*hF*omG-5728*a*w*ci*hF*omG+8640*a*t*hF^2*omG-21504*w*t*hF^2*omG-64512*t*c*hF^2*omG-5888*a*t*hF*hFF*omG+1024*w*t*hF*hFF*omG+6144*t*c*hF*hFF*omG+6912*a^3*omF*omG-3072*a^2*c*omF*omG+16128*a^2*hF*omG^2-6144*a*c*hF*omG^2+1536*a^2*hFF*omG^2+1024*a^3*omG*lFF+1024*a^3*omF*lFG+6144*a^2*hF*omG*lFG+768*a^4*mFGG+1024*a^3*hF*mGGG+13852*a^3*ci+3016*a^2*w*ci-6556*a*w^2*ci-1408*w^3*ci+6032*a^2*t*hF-245824*a*w*t*hF-380000*w^2*t*hF+295312*a*t*c*hF+10880*w*t*c*hF-147968*t*c^2*hF-5*ti*ci^2*hF-12640*ci^2*hF^2+13072*a^2*t*hFF+53824*a*w*t*hFF+71872*w^2*t*hFF-41088*a*t*c*hFF-12928*w*t*c*hFF+21248*t*c^2*hFF+ti*ci^2*hFF+4868*ci^2*hF*hFF-468*ci^2*hFF^2+3072*w*t*c*hFFF+16*a*ci*hF*omF+3456*t*hF^2*omF+16*ci*hF^2*omG+13824*a^3*lFG-6144*a^2*c*lFG+16128*a^2*hF*lGG-6144*a*c*hF*lGG+1536*a^2*hFF*lGG+2048*a^3*mFFG+3072*a^2*hF*mFGG+6*a*ti*ci+2*w*ti*ci+21660*a*ci*hF+14748*w*ci*hF-7360*t*hF^2-4140*a*ci*hFF-2864*w*ci*hFF+7040*t*hF*hFF-1600*t*hFF^2+18688*a^2*omF-27136*a*c*omF+3072*c^2*omF+768*a*hF*omG-17920*c*hF*omG+11520*a*hFF*omG-3072*c*hFF*omG+1024*a*hFFF*omG+16128*a^2*lFF-6144*a*c*lFF+23040*a*hF*lFG-6144*c*hF*lFG+3072*a*hFF*lFG+1536*a^2*mFFF+3072*a*hF*mFFG-30600*a^2-14048*a*w-3936*w^2+89616*a*c+4032*w*c-48128*c^2+28212*hF-11008*hFF+2304*hFFF+256*hFFFF
+[2]:
+   1,1
+QSLIB_END_9c1302b0051c6545
+=================== explore_delta0b.sing (rerun by the referee, qslib.singular.run, cores 10-13)
+(i) D(u0) - Du on S0: degree in a, number of terms:
+0 8
+   conditions from invariance (Groebner basis):
+G1[1]=1
+(ii) rows on S0: number of terms:
+   row 0: 70 terms
+   row 1: 123 terms
+   row 2: 123 terms
+   row 3: 281 terms
+   row 4: 281 terms
+   row 5: 273 terms
+   row 6: 281 terms
+   row 7: 281 terms
+   all conditions (invariance + rows), Groebner basis:
+G2[1]=1
+QSLIB_END_e198391c6a562660

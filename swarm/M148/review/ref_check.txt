@@ -1,0 +1,64 @@
+=== Part F: the field ===
+F1 D_t: velocity degree <= 1, top part = (K3)(2)                       OK 
+F1 D_c: velocity degree <= 1, top part = (K3)(2)                       OK 
+F1 D_d: velocity degree <= 1, top part = (K3)(2)                       OK 
+F1 D_a: velocity degree <= 2, top part = (K3)(2)                       OK 
+F1 D_u: velocity degree <= 2, top part = (K3)(2)                       OK 
+F1 D_v: velocity degree <= 2, top part = (K3)(2)                       OK 
+F1 D_e: velocity degree <= 3, top part = (K3)(2)                       OK 
+F1 D_u = A + e - u^2, D_v = A - e - v^2                                OK 
+F1 A free of e                                                         OK 
+F2 A^(1) = alpha_a a + alpha_u u + alpha_v v (result.md Sec. 5)        OK 
+F2 (1.1) alpha_u - alpha_v = (c-d)/(16tcd) - dl t/4                    OK 
+F2 A^(2) = G a^2 - a s/4 - u v                                         OK 
+F3 b_E (direction 1) has no positive power of t                        OK (max t-exponent 0)
+    t^0 part of b_E, direction 1: (-5/4)*c^-1*d^-1*dl*k + (5/8)*c^-1*dl*omG + (5/8)*d^-1*dl*omG + (5/2)*d + (-5/2)*c
+F3 b_E (direction 2) has no positive power of t                        OK (max t-exponent 0)
+    t^0 part of b_E, direction 2: (5/8)*c^-1*dl*omG + (5/8)*d^-1*dl*omG + (5/2)*d + (-5/2)*c
+=== Part L: Lemma 5 on the line bundle, from the field ===
+L dir 1: a-degrees of the u, v, eta equations <= 2, 2, 3               OK 
+L dir 1: top coefficients a^2, a^2, a^3 vanish                         OK 
+L dir 1: (5.1) line 1 = a^1-coefficient of D(u+v) - (2A-u^2-v^2)       OK 
+L dir 1: (5.1) line 2 = a^1-coefficient of D(u-v) - (2eta-u^2+v^2)     OK 
+L dir 1: (5.1) line 3 = a^2-coefficient of D(eta) - E                  OK 
+L dir 1: Y tau0 has no positive power of t                             OK 
+L dir 1: alpha_a has no positive power of t                            OK 
+L dir 1: Y alpha_u/v has no positive power of t                        OK 
+L dir 2: a-degrees of the u, v, eta equations <= 2, 2, 3               OK 
+L dir 2: top coefficients a^2, a^2, a^3 vanish                         OK 
+L dir 2: (5.1) line 1 = a^1-coefficient of D(u+v) - (2A-u^2-v^2)       OK 
+L dir 2: (5.1) line 2 = a^1-coefficient of D(u-v) - (2eta-u^2+v^2)     OK 
+L dir 2: (5.1) line 3 = a^2-coefficient of D(eta) - E                  OK 
+L dir 2: Y tau0 has no positive power of t                             OK 
+L dir 2: alpha_a has no positive power of t                            OK 
+L dir 2: Y alpha_u/v has no positive power of t                        OK 
+=== Part X: Prop. 6, Step B ===
+X dir 1: rhs - lhs of line 1 with s0 = -(Y/2)tau0 equals Xi (6.3)      OK 
+X dir 1: Xi has no positive power of t                                 OK 
+X dir 1: lim Xi on B_k1 = (dl omG/(4k1)+1) d + (k1 - dl omG/4)/d - k dl/(4k1) OK 
+X dir 1: Xi on B_0 as printed in result.md (6.3 ff.)                   OK 
+X dir 1: coefficient of t^1 d^0 of Xi on B_0 = - dl/2                  OK 
+X dir 2: rhs - lhs of line 1 with s0 = -(Y/2)tau0 equals Xi (6.3)      OK 
+X dir 2: Xi has no positive power of t                                 OK 
+X dir 2: lim Xi on B_k1 = (dl omG/(4k1)+1) d + (k1 - dl omG/4)/d + k dl/(4k1) OK 
+    dir 2: Xi on B_0 minus the direction-1 formula with +dl/2 t: (-1/4)*t^-1*d^-1 + (-2)*t^-1*d^-1*k + (1/2)*d*k^-1 + (4)*d
+X dir 2: coefficient of t^1 d^0 of Xi on B_0 = + dl/2                  OK 
+=== Part R: rows at random rational points (exact) ===
+R fam_a: rows 3, 5 have top weight 10 in (a,s,m,e) = (1,1,2,3) (3 random points) OK 
+R fam_a: 64 t^2 T5 - 384 T3 = -8 m^5 t^3 c d (c+d) (3 random points)   OK 
+R side 1 weights (1,1,2,2): C1 rows 0,1 leading form = cof*Lam         OK 
+R side 1 weights (1,1,2,2): C2/C3 N1 cof0 - N0 cof1 = pref * Theta     OK 
+R side 1 weights (2,2,3,4): C1 rows 0,1 leading form = cof*Lam         OK 
+R side 1 weights (2,2,3,4): C2/C3 N1 cof0 - N0 cof1 = pref * (96u1^2+104u1-81) OK 
+R side 1 weights (3,3,4,6): C1 rows 0,1 leading form = cof*Lam         OK 
+R side 1 weights (3,3,4,6): C2/C3 N1 cof0 - N0 cof1 = pref * (96u1^2+104u1-81) OK 
+R side 2 weights (1,1,2,2): C1 rows 0,1 leading form = cof*Lam         OK 
+R side 2 weights (1,1,2,2): C2/C3 N1 cof0 - N0 cof1 = pref * Theta     OK 
+R side 2 weights (2,2,3,4): C1 rows 0,1 leading form = cof*Lam         OK 
+R side 2 weights (2,2,3,4): C2/C3 N1 cof0 - N0 cof1 = pref * (96u1^2+104u1-81) OK 
+R side 2 weights (3,3,4,6): C1 rows 0,1 leading form = cof*Lam         OK 
+R side 2 weights (3,3,4,6): C2/C3 N1 cof0 - N0 cof1 = pref * (96u1^2+104u1-81) OK 
+C4 96x^3-632x^2-1293x-288 has no rational root (so irreducible)        OK 
+C4 96x^2+104x-81 has no rational root (so irreducible)                 OK 
+(3.7) P(x) = -(32x+41)(9+20x) - (96x^2+104x-81)(1-x)                   OK 
+FAILED: none
