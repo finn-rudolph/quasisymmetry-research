@@ -4,8 +4,43 @@ A certificate is one JSON file in `cert/` (plus, optionally, one JSON file of co
 `check.py` reads only the canonical rows (`swarm/M146/attach/rows/`, verified by sha256) and the certificate. It shares
 no code with the generators in `gen/`: its own parser of the row files, its own truncated-series arithmetic with
 precision tracking, its own substitution and identity code. It does no search. Every comparison that fails, every
-unknown name and every malformed entry stops the run with `FAIL` (exit status 1). A branch marked `open` makes the
-certificate `INCOMPLETE` (also a failure).
+unknown name, every malformed entry and every other error stops the run with `FAIL` (exit status 1). A branch marked
+`open` makes the certificate `INCOMPLETE` (also a failure). The header rules below were added after the review
+(`REVIEW.md`, verdict 2). The negative controls (`controls.py --exploits`) are wrong certificates that the checker must
+reject.
+
+## Header rules (checked)
+
+- `ring.constants` must be exactly the 14 constants `dl hF hFF hFFF hFFFF omF omG lFF lFG lGG mFFF mFFG mFGG mGGG`.
+  They have $D=0$; a `coefficient_derivation` may not give one an image.
+- **Residuals** come from a whitelist: a sum $\sum_i m_iB_i$.
+  - Each $B_i$ is a canonical row `R0_Xi`…`R7_H40`, or a field residual `D(y) - D_y` for a coordinate
+    $y\in\{t,c,d,a,u,v,e\}$ written as a complete summand.
+  - Each multiplier $m_i$ is built from numbers, ring variables, constants and (in Laurent and congruence charts)
+    chart names, with `+ - * / ^`. It contains no row, no `D(...)` and no other canonical name.
+  - A basic residual may not be divided by, raised to a power, multiplied by another one, or added to a multiplier.
+  - So every residual lies in the ideal of $S$ times functions.
+- **Field components.** In Laurent and congruence charts, each of the seven field components $D_y$ must be either a
+  `field_check` (exactly `D(y) - D_y`, verified to vanish to the computed precision) or a basic residual in some
+  residual.
+- **Chart series.** A series coefficient is a number or a single ring variable. That variable is not a constant, and
+  it is used only once.
+- **Static substitution.** Every coordinate and every inverse-pair symbol is substituted, and the images of an inverse
+  pair multiply to 1. The seven coordinate images involve exactly seven non-constant ring variables. Their Jacobian
+  determinant is a nonzero number (with $d(y_i)/dy=-y_i^2$ for inverse pairs).
+- **Inverse symbols** (top-level `nonzero`, `split` `zero_nonzero`, `nonzero_divisor`) must satisfy all of:
+  - a ring variable;
+  - distinct from every inverse symbol in use;
+  - not a constant and not a chart symbol;
+  - fresh: in no equation and no hypothesis polynomial.
+
+  The one exception is the chart's own Laurent inverse of a variable hypothesis (`"t": "ti"` with the inverse pair
+  $(t,t_i)$). `define`, `pivot`, `normalize` and the dilation split may not use an inverse symbol in use.
+  For `normalize` and the dilation split there is one more rule. An inverse symbol that occurs in an equation must
+  have weight $-\mathrm{wt}(h)$ for its hypothesis $h$, because the dilation rescales it as $1/h$.
+
+What stays a hand step: the chart itself (the normal form of the place), `case_split`, `ramification`, `D_form`,
+`conclusion`.
 
 ## Top-level keys
 
@@ -17,7 +52,7 @@ certificate `INCOMPLETE` (also a failure).
 | `case_split` | the hand reasoning that says the strata of this node are covered, and which splits inside the certificate are machine-checked (text; recorded, not checked) |
 | `lemma_clause` | the clauses of `lemma.md` used (E, S, G, C, R, F) |
 | `input` | `dir` (relative to the certificate) and `sha256` of each canonical file read |
-| `ring` | `vars`: all polynomial variables (unknown coefficients, constants, inverse symbols, variables introduced by `define`); `constants`: the subset that are constants of (R2) |
+| `ring` | `vars`: all polynomial variables (unknown coefficients, constants, inverse symbols, variables introduced by `define`); `constants`: the 14 constants of (R2), exactly (checked) |
 | `nonzero` | hypotheses $f\ne0$: name (a polynomial in the ring) -> its fresh inverse symbol; they enter closing identities as generators $f\cdot i_f-1$ |
 | `chart` | the place: see below |
 | `residuals` | the polynomials whose vanishing is used: name, expression in canonical names and chart quantities, and either `orders` (Laurent coefficients taken) or `weights` with `top_weight` (static leading forms) |
@@ -67,7 +102,7 @@ Each step is marked by its type; the counts go into the checker's summary line (
 | `divide` | divides an equation by a monomial in declared units, or (`by_nonzero`: [[hypothesis, power], ...]) by a product of powers of hypothesis polynomials of the branch; exactness checked | identity |
 | `reduce` | replaces $f$ by a stored $r$ after checking that $h$ divides $f-r$ | identity |
 | `split` | `zero_nonzero` ($f=0$ / $f\ne0$, exhaustive by construction), `factors` (an equation equals a constant times $\prod h_i^{m_i}$, one branch per factor), `dilation` | machine-checked split |
-| `resultant`, `gcd` | deterministic recomputation (flint), marked in the count | recomputation |
+| `resultant`, `gcd` | deterministic recomputation (flint), marked in the count; `gcd` only of polynomials in one common variable | recomputation |
 | `unit` | $\sum_i a_i g_i=1$ with stored cofactors $a_i$ (inline or in a cofactor file) over equations and hypothesis generators; closes the branch | identity with stored cofactors |
 | `identity` | the same with a stored target instead of 1 (a static conclusion such as M148's $-8m^5t^3cd(c+d)$) | identity with stored cofactors |
 | `keep` | keeps only the listed equations (dropping equations is always sound) | — |
@@ -90,4 +125,10 @@ certificate must then FAIL. `controls.py CERT.json ... NAME:TERM ... [--incomple
 as it is (PASS, or INCOMPLETE if so declared), one perturbed row (the i-th NAME:TERM; must FAIL), and one perturbed
 certificate per kind of stored datum (first `expect` value, `lincomb` multiplier, `reduce` remainder, inline cofactor,
 each $+1$; must FAIL). The row term should have the row's (R2) weight, else a weighted-homogeneity check catches it
-trivially. Transcript: `controls.txt`.
+trivially. With `--exploits` it also runs 17 wrong certificates and one rule probe.
+- Eleven are the referee's (`review/exploits.py`), rebuilt in `controls.py`.
+- Six are mine: freshness inside the step tree, a malformed field check, a non-invertible static substitution, and a
+  residual divided by a row.
+- The rule probe: an inverse symbol in a dilation with the wrong weight.
+
+Each must FAIL. Transcript: `controls.txt`.

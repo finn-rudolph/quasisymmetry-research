@@ -8,18 +8,18 @@ CERTIFICATE curve_ii_alt2.json: c398917b/alt2/type-ii  node c398917b, h_F != 0 p
   Da: valuation >= 0, precision 7; coefficients p^-1..p^6 (0.0 s)
   Dv: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.0 s)
   De: valuation >= -1, precision 5; coefficients p^-3..p^4 (0.1 s)
-  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.2 s)
-  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.6 s)
-  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.5 s)
-  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (1.5 s)
-  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (1.5 s)
-  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (1.5 s)
-  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (1.4 s)
-  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (1.4 s)
+  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.3 s)
+  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.7 s)
+  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.7 s)
+  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (1.8 s)
+  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (1.9 s)
+  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (1.9 s)
+  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (1.8 s)
+  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (1.8 s)
   [root/W0=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root/W0!=0/160*U^2 - 1262*U + 2491=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root/W0!=0/160*U^2 - 1262*U + 2491!=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
-PASS c398917b/alt2/type-ii: {"identities": 3, "identity_terms": 3, "pivots": 38, "recomputations": 17, "branches": 3, "expectations": 2, "splits": 3, "seconds": 103.9}
+PASS c398917b/alt2/type-ii: {"identities": 3, "identity_terms": 3, "pivots": 38, "recomputations": 17, "branches": 3, "expectations": 2, "splits": 3, "seconds": 136.1}
 CERTIFICATE curve_ii_full.json: type-ii/all-hF  node 58f63063 pole part, type (ii) (x bounded, l unbounded), all constants with dl != 0; contains c398917b alt. 2 (h_F != 0) as the branch x0 = 1
   inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
   chart: uniformizer p, D(p) = series of valuation 0, precision 8
@@ -30,19 +30,19 @@ CERTIFICATE curve_ii_full.json: type-ii/all-hF  node 58f63063 pole part, type (i
   Da: valuation >= 0, precision 7; coefficients p^-1..p^6 (0.0 s)
   Dv: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.0 s)
   De: valuation >= -1, precision 5; coefficients p^-3..p^4 (0.1 s)
-  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.2 s)
-  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.5 s)
-  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.5 s)
-  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (1.4 s)
-  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (1.4 s)
-  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (1.4 s)
-  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (1.3 s)
-  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (1.3 s)
+  R0_Xi: valuation >= 0, precision 6; coefficients p^-2..p^5 (0.3 s)
+  R1_W12: valuation >= -4, precision 3; coefficients p^-5..p^2 (0.7 s)
+  R2_W21: valuation >= -6, precision 1; coefficients p^-7..p^0 (0.7 s)
+  R3_H04: valuation >= 0, precision 6; coefficients p^-2..p^5 (1.9 s)
+  R4_H13: valuation >= -3, precision 4; coefficients p^-4..p^3 (2.0 s)
+  R5_H22: valuation >= -5, precision 2; coefficients p^-6..p^1 (1.9 s)
+  R6_H31: valuation >= -7, precision 0; coefficients p^-8..p^-1 (1.8 s)
+  R7_H40: valuation >= -8, precision -2; coefficients p^-10..p^-3 (1.8 s)
   [root/x0=0] 1 = sum(cofactor * generator) over 12 generators: OK (276 cofactor terms)
   [root/x0=1/W0=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0] 1 = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
-PASS type-ii/all-hF: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 103.8}
+PASS type-ii/all-hF: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches": 4, "expectations": 2, "splits": 4, "seconds": 140.1}
 CERTIFICATE dreg_a5f03b8f_first.json: a5f03b8f/first-step/congruence  node a5f03b8f (X78 regular_center.md), first step = X75 regular_position_prime.md: level two and the first display (the C3 equation for the residue of c+d)
   inputs: field.txt sha256 6d5aaf15.. OK
   chart: uniformizer T, D(T) = series of valuation 1, precision 1000000000
@@ -55,9 +55,10 @@ CERTIFICATE dreg_a5f03b8f_first.json: a5f03b8f/first-step/congruence  node a5f03
   Q: valuation >= 1, precision 1000000000; coefficients p^1..p^1 (0.2 s)
   [root] c1 + d1 - ((4 - omF)*a0^2 - 3*a0*(c0 + d0) + 5*hF - hFF - 2*omG*hF*a0) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): in the residue field, with S = c+d, X = a (= residue of x = a + dl t/2), o = omF, f = hFF, g = omG, h = hF: dS = (4-o) X^2 - 3 X S + 5h - f - 2ghX, X75's first display, and dX = h - X^2 (Da). X75's second display (the cubic) is NOT reproduced here: open
-PASS a5f03b8f/first-step/congruence: {"identities": 1, "identity_terms": 1, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 3, "splits": 0, "seconds": 0.2}
+PASS a5f03b8f/first-step/congruence: {"identities": 1, "identity_terms": 1, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 3, "splits": 0, "seconds": 0.3}
 CERTIFICATE static_M146_6.4_scaling.json: M146-6.4/scaling  node 58f63063, pole type (iii) (x unbounded): the first constraints (M146 lane/result.md Sec. 6.4, ACCEPTED); the rest of type (iii) (M137 faces, residue polynomials, lex Groebner) is not in this certificate
   inputs: rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, e, t, u, v (Jacobian 1)
   L0: 768 terms, weighted leading form of weight 3: 2 terms
   L3: 9424 terms, weighted leading form of weight 4: 4 terms
   L4: 9382 terms, weighted leading form of weight 6: 4 terms
@@ -66,60 +67,67 @@ CERTIFICATE static_M146_6.4_scaling.json: M146-6.4/scaling  node 58f63063, pole 
   L7: 9443 terms, weighted leading form of weight 12: 4 terms
   [root] a^3*(2*lFG + omF*omG) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): clause S at a place with nu(t) = 2n, nu(a) = -n exactly, nu(c), nu(d), nu(u), nu(v) >= -n, nu(eta) >= -2n (n > 0): the leading forms are monomials in a, t times a constant factor, so 2 lFG + omF omG = 0 (from L0) and 3 mFGG + 2 omG lFG + 3 omF lGG + omF omG^2 = 0 (from each of L3..L7: the expects above)
-PASS M146-6.4/scaling: {"identities": 1, "identity_terms": 1, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 6, "splits": 0, "seconds": 4.2}
+PASS M146-6.4/scaling: {"identities": 1, "identity_terms": 1, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 6, "splits": 0, "seconds": 5.3}
 CERTIFICATE static_M148_prop2.json: 5d4db2d5/M148-Prop2/type-a  node 5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 2: no place at infinity of type (a)
   inputs: rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, e, m, s, t (Jacobian 1/2)
   T3: 9386 terms, weighted leading form of weight 10: 11 terms
   T5: 8611 terms, weighted leading form of weight 10: 11 terms
   [root] -8*m^5*t^3*c*d*(c+d) = sum(cofactor * generator) over 2 generators: OK (2 cofactor terms)
   [root] conclusion (hand): the residues (1, s1, mu2, e3) of (a,s,m,e)*eps^w kill T3, T5 (clause S), so mu2^5 t^3 c d (c+d) = 0 in K_B; mu2 != 0, so B = {c+d=0}, against F(t,cd) = 0 (M148 Prop. 2)
-PASS 5d4db2d5/M148-Prop2/type-a: {"identities": 1, "identity_terms": 2, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 0, "seconds": 2.2}
+PASS 5d4db2d5/M148-Prop2/type-a: {"identities": 1, "identity_terms": 2, "pivots": 0, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 0, "seconds": 2.8}
 CERTIFICATE static_M148_prop3_side1_w1.json: 5d4db2d5/M148-Prop3/side1/w1  node 5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 3: no place of type (b) or (c); fam_bc.sing C1-C3, family (b), weights (a, small, V, rho) = (1,1,2,2)
   inputs: field.txt sha256 6d5aaf15.. OK, rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, rho, t, u, v (Jacobian 1)
   L0: 630 terms, weighted leading form of weight 6: 5 terms
   L1: 2577 terms, weighted leading form of weight 8: 5 terms
   X: 2539 terms, weighted leading form of weight 11: 8 terms
   [root] (-6*v^6*t^5*c^3*d^3)*(256*u*v*d+96*u^2+328*v*d+104*u-81) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): clause S on X = R1 cof0 - R0 cof1: its leading form vanishes at the residues; the unit factor (-6*v^6*t^5*c^3*d^3) is nonzero (t, c, d in K_B^*, mu != 0), so Theta = 256*u*v*d+96*u^2+328*v*d+104*u-81 = 0 (M148 (C2)/(C3); the contradiction is M148's hand argument with (3.6), (3.7) and lambda in Q)
-PASS 5d4db2d5/M148-Prop3/side1/w1: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.3}
+PASS 5d4db2d5/M148-Prop3/side1/w1: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
 CERTIFICATE static_M148_prop3_side1_w2.json: 5d4db2d5/M148-Prop3/side1/w2  node 5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 3: no place of type (b) or (c); fam_bc.sing C1-C3, family (b), weights (a, small, V, rho) = (2,2,3,4)
   inputs: field.txt sha256 6d5aaf15.. OK, rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, rho, t, u, v (Jacobian 1)
   L0: 630 terms, weighted leading form of weight 10: 4 terms
   L1: 2577 terms, weighted leading form of weight 13: 4 terms
   X: 2539 terms, weighted leading form of weight 18: 6 terms
   [root] (-6*v^6*t^5*c^3*d^3)*(96*u^2+104*u-81) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): clause S on X = R1 cof0 - R0 cof1: its leading form vanishes at the residues; the unit factor (-6*v^6*t^5*c^3*d^3) is nonzero (t, c, d in K_B^*, mu != 0), so Theta = 96*u^2+104*u-81 = 0 (M148 (C2)/(C3); the contradiction is M148's hand argument with (3.6), (3.7) and lambda in Q)
-PASS 5d4db2d5/M148-Prop3/side1/w2: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.3}
+PASS 5d4db2d5/M148-Prop3/side1/w2: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
 CERTIFICATE static_M148_prop3_side1_w3.json: 5d4db2d5/M148-Prop3/side1/w3  node 5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 3: no place of type (b) or (c); fam_bc.sing C1-C3, family (b), weights (a, small, V, rho) = (3,3,4,6)
   inputs: field.txt sha256 6d5aaf15.. OK, rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, rho, t, u, v (Jacobian 1)
   L0: 630 terms, weighted leading form of weight 14: 4 terms
   L1: 2577 terms, weighted leading form of weight 18: 4 terms
   X: 2539 terms, weighted leading form of weight 25: 6 terms
   [root] (-6*v^6*t^5*c^3*d^3)*(96*u^2+104*u-81) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): clause S on X = R1 cof0 - R0 cof1: its leading form vanishes at the residues; the unit factor (-6*v^6*t^5*c^3*d^3) is nonzero (t, c, d in K_B^*, mu != 0), so Theta = 96*u^2+104*u-81 = 0 (M148 (C2)/(C3); the contradiction is M148's hand argument with (3.6), (3.7) and lambda in Q)
-PASS 5d4db2d5/M148-Prop3/side1/w3: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.3}
+PASS 5d4db2d5/M148-Prop3/side1/w3: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
 CERTIFICATE static_M148_prop3_side2_w1.json: 5d4db2d5/M148-Prop3/side2/w1  node 5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 3: no place of type (b) or (c); fam_bc.sing C1-C3, family (c), weights (a, small, V, rho) = (1,1,2,2)
   inputs: field.txt sha256 6d5aaf15.. OK, rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, rho, t, u, v (Jacobian -1)
   L0: 656 terms, weighted leading form of weight 6: 5 terms
   L1: 2637 terms, weighted leading form of weight 8: 5 terms
   X: 2592 terms, weighted leading form of weight 11: 8 terms
   [root] (-2*u^6*t^5*c^3*d^3)*(256*u*v*c+96*v^2+328*u*c+104*v-81) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): clause S on X = R1 cof0 - R0 cof1: its leading form vanishes at the residues; the unit factor (-2*u^6*t^5*c^3*d^3) is nonzero (t, c, d in K_B^*, mu != 0), so Theta = 256*u*v*c+96*v^2+328*u*c+104*v-81 = 0 (M148 (C2)/(C3); the contradiction is M148's hand argument with (3.6), (3.7) and lambda in Q)
-PASS 5d4db2d5/M148-Prop3/side2/w1: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.3}
+PASS 5d4db2d5/M148-Prop3/side2/w1: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
 CERTIFICATE static_M148_prop3_side2_w2.json: 5d4db2d5/M148-Prop3/side2/w2  node 5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 3: no place of type (b) or (c); fam_bc.sing C1-C3, family (c), weights (a, small, V, rho) = (2,2,3,4)
   inputs: field.txt sha256 6d5aaf15.. OK, rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, rho, t, u, v (Jacobian -1)
   L0: 656 terms, weighted leading form of weight 10: 4 terms
   L1: 2637 terms, weighted leading form of weight 13: 4 terms
   X: 2592 terms, weighted leading form of weight 18: 6 terms
   [root] (-2*u^6*t^5*c^3*d^3)*(96*v^2+104*v-81) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): clause S on X = R1 cof0 - R0 cof1: its leading form vanishes at the residues; the unit factor (-2*u^6*t^5*c^3*d^3) is nonzero (t, c, d in K_B^*, mu != 0), so Theta = 96*v^2+104*v-81 = 0 (M148 (C2)/(C3); the contradiction is M148's hand argument with (3.6), (3.7) and lambda in Q)
-PASS 5d4db2d5/M148-Prop3/side2/w2: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.3}
+PASS 5d4db2d5/M148-Prop3/side2/w2: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
 CERTIFICATE static_M148_prop3_side2_w3.json: 5d4db2d5/M148-Prop3/side2/w3  node 5d4db2d5 (dominance half; M148 Secs. 1-7), Prop. 3: no place of type (b) or (c); fam_bc.sing C1-C3, family (c), weights (a, small, V, rho) = (3,3,4,6)
   inputs: field.txt sha256 6d5aaf15.. OK, rows_chart.txt sha256 481d57c7.. OK
+  substitution: a change of coordinates to a, c, d, rho, t, u, v (Jacobian -1)
   L0: 656 terms, weighted leading form of weight 14: 4 terms
   L1: 2637 terms, weighted leading form of weight 18: 4 terms
   X: 2592 terms, weighted leading form of weight 25: 6 terms
   [root] (-2*u^6*t^5*c^3*d^3)*(96*v^2+104*v-81) = sum(cofactor * generator) over 1 generators: OK (1 cofactor terms)
   [root] conclusion (hand): clause S on X = R1 cof0 - R0 cof1: its leading form vanishes at the residues; the unit factor (-2*u^6*t^5*c^3*d^3) is nonzero (t, c, d in K_B^*, mu != 0), so Theta = 96*v^2+104*v-81 = 0 (M148 (C2)/(C3); the contradiction is M148's hand argument with (3.6), (3.7) and lambda in Q)
-PASS 5d4db2d5/M148-Prop3/side2/w3: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.3}
+PASS 5d4db2d5/M148-Prop3/side2/w3: {"identities": 1, "identity_terms": 1, "pivots": 1, "recomputations": 0, "branches": 1, "expectations": 2, "splits": 1, "seconds": 1.7}
 ALL PASS

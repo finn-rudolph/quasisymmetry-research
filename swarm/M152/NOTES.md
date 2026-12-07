@@ -1,4 +1,4 @@
-STATUS 04:52 | now: final sync and handback | since last: all 11 certs PASS in one checker run (check_all.txt); controls OK; result.md final (coverage, S2-6 counts, open items: types (i)/(iii), alt1/alt3, 5(a) log pilot not done, non-canonical rows used by some leaves) | next: none (lane done)
+STATUS 06:50 | now: done (continuation after REVIEW.md) | since last: check.py fails closed on verdict 2's five holes (+ inverse weights in dilations); all 11 certs PASS (check_all.txt); controls OK incl. 17 exploits + 1 rule probe, 66/66 (controls.txt); result.md/FORMAT.md corrected | next: referee re-check
 
 # M152 notes
 
@@ -46,6 +46,11 @@ Start 02:50, limit 06:50. Files: `lemma.md` (the lemma), `FORMAT.md` (format), `
 - 04:39 curve_ii_full.json (gen flag --full): no hypothesis h_F != 0; after pivots h_F = 2 x0^2; dilation split
   x0 = 0 (normalize dl = 1, 6 pivots, lift over Q 0.2 s, 12 cofactors 276 terms) / x0 = 1 (alt2). PASS, 199 KB.
   Covers [58f63063] type (ii) for all constants with dl != 0 (matches X75 alt2.md "all profile constants").
+- 06:25 continuation (REVIEW.md): check.py header/step rules; controls.py --exploits (referee's 11 + 6 mine);
+  text fixes in result.md, FORMAT.md. Withdrawn: "X75 alt2 only mod p", "covers [58f63063](ii)", "cubic not found",
+  "rows outside the canonical eight".
+- Final controls command (from the repository root; output paths rewritten to ./ and TMP/):
+  `C=swarm/M152/cert; SW_TIMEOUT=3600 swarm/sw run M152 swarm/M152/controls.py $C/static_M148_prop2.json $C/static_M146_6.4_scaling.json $C/static_M148_prop3_side1_w1.json $C/static_M148_prop3_side1_w2.json $C/static_M148_prop3_side1_w3.json $C/static_M148_prop3_side2_w1.json $C/static_M148_prop3_side2_w2.json $C/static_M148_prop3_side2_w3.json $C/dreg_a5f03b8f_first.json $C/curve_ii_alt2.json $C/curve_ii_full.json 'R3_H04:u^5' 'R0_Xi:a^3*omF' 'R0_Xi:t^2*c*d*v^2*a^2' 'R0_Xi:t^2*c*d*v^2*a^2' 'R0_Xi:t^2*c*d*v^2*a^2' 'R0_Xi:t^2*c*d*u^2*a^2' 'R0_Xi:t^2*c*d*u^2*a^2' 'R0_Xi:t^2*c*d*u^2*a^2' 'D_v:ti*ci*di*a^2' 'R1_W12:a^5' 'R1_W12:a^5' --exploits`
 ## Dead ends
 - Exact `std`/`lift` over Q on the full W0 != 0 system: > 6 min (coefficient growth), cofactors MB-size.
 - Resultant chain dl -> omG -> W0 for W0 != 0: degree 24 in each variable after the dl step; the omG step did not

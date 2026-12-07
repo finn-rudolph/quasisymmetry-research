@@ -2,7 +2,19 @@
 
 Lane M152, 7 Dec 2026, 02:50-06:50, cores 0-7. Everything below is **internally checked**: the generators and the
 checker are mine, written separately (no shared code, different arithmetic), and the negative controls fail as they
-must. Nothing here has been checked by anyone else.
+must. The referee's report is `REVIEW.md`.
+
+**Revision (07 Dec, 06:25-07:55, after `REVIEW.md`).**
+- The checker now fails closed on the five holes of the review's verdict 2. Its eleven exploit certificates, six more
+  of mine and one rule probe are negative controls, and each FAILs. All eleven certificates still PASS. Transcripts:
+  `check_all.txt`, `controls.txt`.
+- Corrected statements:
+  - X75's own proof of alternative 2 was already exact;
+  - the type-(ii) certificate uses [58f63063](ii) and X75's arclength lemma as inputs;
+  - X75's cubic *is* in the canonical chart (review verdict 5);
+  - no row outside the eight canonical rows is involved (review verdict 6).
+
+  The old statements are withdrawn below.
 
 ## 0. Summary
 
@@ -13,16 +25,31 @@ must. Nothing here has been checked by anyone else.
    $t^n\mathcal O$ in a free differential algebra, lowest coefficients only. F: the Taylor flow; only [0d12eb98] 5(a)
    needs it. Each clause has a proof. Sec. 7 lists what each leaf must check; Sec. 8 lists which leaf uses which clause.
    Logs: R needs none. F is kept as a separate clause for 5(a) (Sec. 6 says why); I did not rewrite 5(a).
-2. **The format** (`FORMAT.md`, "M152/1") and **the checker** (`check.py`, 996 lines, python-flint). The checker
+2. **The format** (`FORMAT.md`, "M152/1") and **the checker** (`check.py`, 1212 lines, python-flint). The checker
    reads only the canonical rows (verified by sha256) and the certificate. It has its own parser of the row files and
    its own truncated Laurent series with absolute precision tracking. A requested coefficient beyond the precision is
    an error, and so is anything unknown. It does no search; resultants and univariate gcds are counted as
-   recomputations. `controls.py` runs the negative controls; transcripts are in `controls.txt` and `controls_clauseR.txt`.
+   recomputations.
+   - Since the revision it also checks the step semantics and the header:
+     - `gcd` only over one common variable;
+     - inverse symbols fresh and distinct;
+     - residuals only from a whitelist: $\sum_i m_iB_i$ with $B_i$ a canonical row or $D(y)-D_y$;
+     - the 14 constants fixed;
+     - every field component either checked or a residual;
+     - static substitutions a change of coordinates.
+   - It fails closed against perturbed data, perturbed rows, all 17 exploit certificates and the rule probe
+     (`controls.txt`). This is internally checked; the referee has not yet re-checked the fix.
+   - `controls.py` runs the negative controls; transcripts are in `controls.txt` and `controls_clauseR.txt`.
 3. **Certificates** (`cert/`). Eleven certificates, all PASS.
-   - The curve pilot [c398917b] alt. 2 is closed **exactly over $\mathbb Q$ in both branches**. X75 closed it only
-     modulo two primes.
-   - `curve_ii_full.json` drops the hypothesis $h_F\ne0$ and adds the branch $h_F=0$ ($x_0=0$). It excludes every
-     type-(ii) place for all constants with $\delta\ne0$, so it also covers type (ii) of [58f63063].
+   - The curve pilot [c398917b] alt. 2 is closed **exactly over $\mathbb Q$ in both branches**.
+     - X75's own proof (`alt2.md`) was already exact: six verified rational identities. Only its referee's second
+       engine worked modulo 65521 and 65519.
+     - M152's certificate is the first exact derivation **independent of X75's chart and engine**, and the first with
+       stored, independently checked data.
+   - `curve_ii_full.json` drops the hypothesis $h_F\ne0$ and adds the branch $h_F=0$ ($x_0=0$). It proves
+     [c398917b] alternative 2 at all constants with $\delta\ne0$, **given** the type-(ii) normal form. That normal
+     form comes from [58f63063](ii) and X75's arclength lemma, which are **inputs** (hand steps in `ramification` and
+     `D_form`). [58f63063](ii) itself is not regenerated.
 
 | Certificate | Leaf / step | Clause, chart | Closing | Size | Time | Status |
 |---|---|---|---|---|---|---|
@@ -31,7 +58,7 @@ must. Nothing here has been checked by anyone else.
 | `static_M146_6.4_scaling.json` | [58f63063] type (iii), first constraints (M146 §6.4) | S, static, weights $(-2,1,1,1,1,1,2)$ | 6 stored leading forms; $2\ell_{FG}+\omega_F\omega_G=0$, $3m_{FGG}+\dots=0$ | 4.2 KB | 5 s | PASS |
 | `dreg_a5f03b8f_first.json` | [a5f03b8f], first step (X75 `regular_position_prime.md`: level two and the first display) | R, congruence chart (new) | 3 stored lowest coefficients, identity with cofactor $-8$ | 4.9 KB | 0.2 s | PASS |
 | `curve_ii_alt2.json` | [c398917b] $h_F\ne0$, X75 alt. 2 = pole type (ii) | E, C (S for the leading stage); Laurent chart $t=-p^2/4$, $D=V\,d/dp$, $N=7$ | 36 pivots, dilation $x_0=1$; $W_0=0$: 2 combinations, 3 resultants, 1 gcd (constant); $W_0\ne0$: $\delta$ and $W_2$ eliminated with stored data, then split on $q(U)$, 11 resultants, 2 gcds (constant) | 157 KB | 104 s | PASS |
-| `curve_ii_full.json` | [58f63063] pole type (ii), all constants with $\delta\ne0$ (contains the previous row as the branch $x_0=1$) | as alt. 2 | the same pivots; dilation split $x_0=0$ / $x_0=1$. $x_0=0$ ($h_F=0$): $\delta=1$, 6 pivots, a Singular lift over $\mathbb Q$ with 12 stored cofactors (276 terms). $x_0=1$: as alt. 2 | 199 KB | 104 s | PASS |
+| `curve_ii_full.json` | [c398917b] alt. 2 at all constants with $\delta\ne0$, given the type-(ii) normal form of [58f63063](ii) and X75's arclength lemma (contains the previous row as the branch $x_0=1$) | as alt. 2 | the same pivots; dilation split $x_0=0$ / $x_0=1$. $x_0=0$ ($h_F=0$): $\delta=1$, 6 pivots, a Singular lift over $\mathbb Q$ with 12 stored cofactors (276 terms). $x_0=1$: as alt. 2 | 199 KB | 104 s | PASS |
 
 ## 1. Results
 
@@ -81,7 +108,7 @@ must. Nothing here has been checked by anyone else.
   - a plain resultant chain in $U,V$: without the split on $q$, $\mathrm{Res}_U(RV_a,RV_b)$ is identically 0,
     because of the common factor $q$.
 
-- **All $h_F$: type (ii) of [58f63063]** (`cert/curve_ii_full.json`, generator flag `--full`). The common pivots never
+- **All $h_F$** (`cert/curve_ii_full.json`, generator flag `--full`). The common pivots never
   divide by $h_F$; afterwards $h_F=2x_0^2$. Without the hypothesis $h_F\ne0$, the certificate replaces
   "$x_0\ne0$, normalize $x_0=1$" by a checked dilation split:
   - **$x_0=1$:** exactly the alt. 2 argument above;
@@ -89,8 +116,9 @@ must. Nothing here has been checked by anyone else.
     \omega_G$) leave 26 small equations in $W_0,W_2,W_3,\omega_F,v_2$. An exact Singular `lift` of 1 over
     $\mathbb Q$ takes 0.2 s; its 12 nonzero cofactors (276 terms) are stored inline.
 
-  So no type-(ii) place exists for any constants with $\delta\ne0$. This matches X75's `alt2.md` theorem, "at all
-  profile constants", now exactly.
+  So, given the type-(ii) normal form, no type-(ii) place exists for any constants with $\delta\ne0$. This is X75's
+  `alt2.md` theorem "at all profile constants", which X75 proved exactly. Here it is proved again, in another chart and
+  another engine. The normal form itself ([58f63063](ii), X75's arclength lemma) is an input, not regenerated.
 
 ### 1.2 Static leaves (clause S)
 
@@ -126,19 +154,16 @@ must. Nothing here has been checked by anyone else.
   $cdt\,(D(v)-D_v)$, times $-8$, is exactly X75's first display:
   $\partial S=(4-\omega_F)X^2-3XS+5h_F-h_{FF}-2\omega_Gh_FX$ ($S=c+d$, $X=\bar a$).
   This is the first part of the first step of [a5f03b8f]. It is not the whole leaf.
-- **X75's cubic (second display) is not found in the canonical chart.** X75's checker
-  (`regular_position_prime.py`) takes it from the top part of the row **W31**, which is not one of the eight
-  canonical rows. I computed the following relations:
-  - the lowest coefficients of all 11 residuals (the 8 rows, $Da$, $Dv$, $De$);
-  - those of their first derivatives;
-  - the next coefficient of the two exactly cancelling combinations ($33c_0R_1'-37R_2'$ and
-    $16\,c^2dt^2(D\eta-D_e)+cdt(Dv-D_v)$; the latter is stored in the certificate);
-  - $\partial^kL$ ($k\le3$) and $\partial^k(\partial X-h+X^2)$ ($k\le4$).
-
-  Together these imply **no** relation between $S$ and $X$. I checked this by elimination mod 32003 at one random
-  rational choice of the 14 constants: the elimination ideal in $S,X$ is zero.
-  So in the canonical chart the cubic needs a deeper combination: a syzygy of the residuals whose coefficients cancel
-  through order 1 or more, or the prolongations that produce W31. That is the next step for [a5f03b8f].
+- **X75's cubic (second display). Withdrawn: my statement that it is "not found in the canonical chart".** The
+  referee finds it (review verdict 5, `review/cubic.txt`, exact, Singular).
+  - It is the lowest $t$-coefficient of $R_2-R_1/t$, with the rows evaluated at the **true jets**
+    $r_{j+1}=Dr_j+ur_j$, $s_{j+1}=Ds_j+vs_j$ ($r_1=u$, $s_1=v$).
+  - It is taken modulo the first display, level two and their derivatives. R(iii) applies directly.
+  - **Why I missed it:** I evaluated the rows in chart form, with $s_2=A-\eta$. At a $D$-regular place this differs
+    from the true jet $Dv+v^2$ by the $Dv$ residual, which has a pole there, and those pole terms hide the cubic. On a
+    curve the same choice is harmless, because the residuals' coefficients are equations themselves.
+  - **Consequence:** at $D$-regular places the rows must be evaluated at the true jets. The first-step certificate
+    is not affected; the referee accepts it.
 
 ### 1.4 Checks of the checker
 
@@ -149,15 +174,22 @@ must. Nothing here has been checked by anyone else.
 - one perturbed copy per kind of stored datum (first `expect`, `lincomb` multiplier, `reduce` remainder, inline
   cofactor, each $+1$) must FAIL.
 
-All controls behave as required (final run at 04:32, after the `divide` extension and the new alt. 2
-certificate). Note on alt. 2: with the row perturbed by $a^5$, the $W_0=0$ branch still closes. The recomputation
-proves the unit ideal for whatever rows it is given, and the perturbed system is still inconsistent there. The
-failure comes at the first stored datum (a `reduce` remainder in $W_0\ne0$). Branches closed by recomputation
-alone are therefore insensitive to row perturbations. This is correct, but S2-6 should count them separately.
-Paths in `controls.txt` are written relative to the repository (`./`), and temporary files as `TMP/`.
-`curve_ii_full.json` was added afterwards with its own run (appended to `controls.txt`, CONTROLS OK). With the row
-perturbed by $a^5$, its branch $x_0=0$ still closes: there $a=x-\delta t/2$ has positive valuation, so $a^5$ does
-not reach the coefficients used. The perturbed cofactor in that branch fails, as it must.
+- with `--exploits`: 17 wrong certificates and one rule probe. Eleven are the referee's (`review/exploits.py`, rebuilt
+  in `controls.py`) and six are mine; each must FAIL with a FAIL line.
+
+All controls behave as required. The final run was after the revision of `check.py`, with all eleven certificates and
+`--exploits` in one transcript.
+
+Note on the type-(ii) certificates: with the row perturbed by $a^5$, some branches still close.
+- **alt. 2, branch $W_0=0$.** The recomputation proves the unit ideal for whatever rows it is given, and the perturbed
+  system is still inconsistent there. The failure comes at the first stored datum, a `reduce` remainder in
+  $W_0\ne0$.
+- **The full certificate, branch $x_0=0$.** There $a=x-\delta t/2$ has positive valuation, so $a^5$ does not reach
+  the coefficients used. The perturbed cofactor in that branch fails, as it must.
+
+So branches closed by recomputation alone are insensitive to row perturbations. This is correct, but S2-6 should
+count them separately. Paths in `controls.txt` are written relative to the repository (`./`), and temporary files as
+`TMP/`.
 
 ## 2. Coverage table (every leaf of the brief)
 
@@ -166,16 +198,16 @@ not reach the coefficients used. The perturbed cofactor in that branch fails, as
 | Leaf | Clauses | Chart | Closing step (original → here) | Certificate | Status |
 |---|---|---|---|---|---|
 | [58f63063] pole type (i) | E, S, C (order 1, $\nu(t)=1$) | Laurent, $t=p$, $D=pV\,d/dp$ | M137 faces / lex GB → – | – | not done |
-| [58f63063] pole type (ii) | E, C, S | as alt. 2 | M137 faces / lex GB → pivots, dilation split on $x_0$, lift ($x_0=0$), alt. 2's resultant closing ($x_0=1$) | `curve_ii_full.json` 199 KB | **PASS**, all constants with $\delta\ne0$ (hand steps: the chart normalization in `ramification`, `D_form`; X75 `arclength.md` states it for all constants) |
+| [58f63063] pole type (ii) | E, C | the type-(ii) normal form | M137 faces / lex GB → – | – (an **input** of `curve_ii_full.json`, not regenerated) | not done |
 | [58f63063] pole type (iii) | E, S, G | static weights $(-2,1,1,1,1,1,2)$ | M146 §6.4 leading forms | `static_M146_6.4_scaling.json` 4 KB | first constraints PASS; $T,\omega_F$ values not done |
-| [c398917b] $h_F\ne0$, alt. 2 | E, C, S | Laurent $t=-p^2/4$ | unit identities mod $p$ → pivots, stored eliminations, resultants, univariate gcds (exact over $\mathbb Q$) | `curve_ii_alt2.json` 157 KB | **PASS**, both branches $W_0=0$, $W_0\ne0$ (first exact derivation of this leaf) |
-| [c398917b] alt. 1 (to its $h_F=0$ split), alt. 3, arclength | E, C (alt. 3 also a reality argument, not algebraic) | Laurent | mod $p$ unit identities, reality | – | not done |
+| [c398917b] $h_F\ne0$, alt. 2 (and all $h_F$) | E, C, S | Laurent $t=-p^2/4$, given the normal form of [58f63063](ii) and X75's arclength lemma | X75: exact identities and resultants (its referee's second engine: mod $p$) → pivots, stored eliminations, resultants, univariate gcds (exact over $\mathbb Q$) | `curve_ii_alt2.json` 157 KB, `curve_ii_full.json` 199 KB | **PASS**, both branches $W_0=0$, $W_0\ne0$; all $h_F$ in the second. The first exact derivation independent of X75's chart and engine |
+| [c398917b] alt. 1 (to its $h_F=0$ split), alt. 3, arclength | E, C (alt. 3 also a reality argument, not algebraic) | Laurent | X75's exact certificates (the referees' second engines: mod $p$; for alt. 3 exact at two of the three residues), reality | – | not done |
 | [90f798f4] | E, S, C | curve with $t$ constant, places over $x=\infty$ | top forms W11, H03, resultant, face coefficient, augmented determinant | – | not done |
 | [0e11e0c0] (i), (iii), one-slope | E, S, G, R | surface, prime over $t=0$ / $s=\infty$ | Newton polygon, 3×3 determinants | – | not done |
 | [1acb4528] | E, G, R | $D$-regular, moving centre | determinant, resultants, Bézout, 9×9 minor | – | not done (the congruence chart of 1.3 is the natural one) |
 | [0d12eb98] 5(a) | E, G, R, F | $D$-regular, $c,d$ bounded | Taylor flow, polynomial-log jets | – | not done; lemma keeps F |
 | [0d12eb98] 5(b), C8 | E, G, R | $D$-regular, square-root wall | residue relations, faces | – | not done |
-| [a5f03b8f] | E, R | congruence chart (1.3) | $t$-adic recursion to $n=3$ | `dreg_a5f03b8f_first.json` 5 KB | first step, first display PASS; cubic and the rest open |
+| [a5f03b8f] | E, R | congruence chart (1.3), rows at the true jets | $t$-adic recursion to $n=3$ | `dreg_a5f03b8f_first.json` 5 KB | first step, first display PASS. The cubic is available in the canonical chart (review verdict 5, not certified here); the rest is open |
 | [5d4db2d5] M148 Prop. 1 | G ($k>-\sigma$) | static at infinity | vector field at infinity | – | not done |
 | [5d4db2d5] M148 Prop. 2 | S | static $(a,s,m,\eta)$, $(1,1,2,3)$ | identity, 2 cofactors | `static_M148_prop2.json` 2.9 KB | PASS |
 | [5d4db2d5] M148 Prop. 3 | S (twice), E | static $(a,\cdot,V,\rho)$ | C1-C3: pivot, dilation, identity | 6 × 3.6 KB | PASS (C4 irreducibility and the rationality argument are hand/elsewhere) |
@@ -215,27 +247,28 @@ not reach the coefficients used. The perturbed cofactor in that branch fails, as
    are logarithmic derivatives, and $D$ is small. The only singular parts are $1/c$, $1/d$ and $A$ (hence $\eta$).
    Multiplying a residual by $c^\alpha d^\beta t^\gamma$ makes it a polynomial in the bounded symbols. The checker
    verifies this, which is exactly the hypothesis of R(iii). X75's first residue equation comes out exactly.
+   The rows must be evaluated at the true jets, not in chart form; review verdict 5 and Sec. 1.3.
 5. **Unchecked hand steps remain in every certificate.** They are listed in `case_split`, `D_form`, `ramification`
    and `conclusion`: the covering of a node by strata, the type-(ii) normalization $V(0)=1$, and conclusions such
    as "$\mu\ne0$, so $\Theta=0$". The format records them but cannot check them.
-6. **Some original arguments use rows that are not among the eight canonical files.** Examples:
-   - X75's cubic for [a5f03b8f] comes from W31;
-   - X78's 5(a) uses $\mathcal C_3$, $W_{11}$, $W_{30}$, $W_{31}$;
-   - [90f798f4] uses W11 and H03.
+6. **Withdrawn: "some original arguments use rows outside the eight canonical files".** All the rows named lie in
+   the canonical system (review verdict 6):
+   - X75's W30 and W31 are $W_{12}+W_{21}$ and $W_{21}-W_{12}$;
+   - C3 and $W_{11}$ are solved in the chart, giving $A$ and $D_\eta$; they enter as the field residuals;
+   - $H_{03}$ is $R_0/6$ in the section.
 
-   On a $D$-invariant $S$ the eight rows are equivalent to H03, W12, W21, H22 (M145 verdict 8), so H03 is
-   available. I did not check whether the others follow from the eight rows and the field. A canonical-chart
-   regeneration of these leaves has to settle this first. Both type-(ii) certificates use only the eight rows and
-   the field, and they close.
+   Regenerating those leaves needs no new input. It needs the dictionary from X73's raw gauge to the canonical
+   rows, and at $D$-regular places the true jets.
 
 ## 4. Failures and open items (with scope)
 
-- **X75's cubic in the canonical chart** (1.3): not found. The [a5f03b8f] pilot covers level two and the first display only.
+- The [a5f03b8f] pilot covers level two and the first display only. The cubic exists in the canonical chart at the
+  true jets (review verdict 5); I did not certify it. My earlier "not found" is withdrawn (1.3).
 - **Not regenerated:** pole types (i) and the rest of (iii); alt. 1, alt. 3, arclength; [90f798f4]; [0e11e0c0];
   [1acb4528]; [0d12eb98] 5(a), 5(b); M148 Prop. 1; [866bc8b6]. The reason is time; I found no obstruction in the
   chart.
   - **The log-leaf pilot that the brief asks for** ([0d12eb98] 5(a), because the lemma keeps F) **was not done.**
-    Besides time, 5(a) works with X78's polarized rows; see Sec. 3.6.
+    The reason was time. Its polarized rows are combinations of the canonical ones (Sec. 3.6).
   - Types (i) and (iii), alt. 1 and alt. 3 are case trees in Puiseux exponents (M137: strata in $d,q,R$). Each
     stratum is a chart of the kind used here, but there are many, and I did not start them.
 - The lemma is proved by hand (in `lemma.md`) and checked only by me. Clause C's precision Lemma C1 and clause R(iii)
@@ -257,16 +290,19 @@ None. Regenerable data are in `scratch/M152/` (not needed by the checker):
 
 ## 6. Ideas and next steps
 
-1. Apply the alt. 2 pattern (Sec. 3.3) to the other mod-$p$ closings of [c398917b] (alt. 1 to its $h_F=0$ split,
-   alt. 3) and to M137's type (i) faces. The generator code `gen/curve_ii.py` (pivots, `reduce`, resultants with
+1. Apply the alt. 2 pattern (Sec. 3.3) to the other closings of [c398917b] (alt. 1 to its $h_F=0$ split, alt. 3)
+   and to M137's type (i) faces. X75's own closings there are exact; their second engines were modular. The generator code `gen/curve_ii.py` (pivots, `reduce`, resultants with
    a split on common leading-coefficient factors) carries over.
-2. Type (iii) and type (i) of [58f63063] with `curve_series.py` and a pole in $x$ (type (iii): $x=X/p+\dots$), the
+2. Type (ii) from the minimal hypothesis "$x$ bounded, $\ell$ unbounded" (review, open question 1). Take
+   $\nu(t)$, $\nu(V)$ and the order of $c-d$ symbolic, and derive the normal form with the same machinery. That would
+   regenerate [58f63063](ii) and X75's arclength lemma, so the type-(ii) certificate would need no input beyond the
+   trivial trichotomy.
+3. Type (iii) and type (i) of [58f63063] with `curve_series.py` and a pole in $x$ (type (iii): $x=X/p+\dots$), the
    M137 $q$-cases as `split` steps.
-3. The rest of [a5f03b8f] in the congruence chart. Find the cubic first: reduce the next coefficient of the
-   cancelling combinations modulo the lowest coefficients of $R_0$ and $R_3..R_7$. Then add R(iv): new symbols
-   $s=S/t$ once $S\in t\mathcal O$ is shown. This needs a `define` of a quotient symbol in the congruence chart,
-   which is not implemented.
-4. **Proposed shared helpers (not in `qslib/`, I did not edit it):**
+4. The rest of [a5f03b8f] in the congruence chart, with the rows at the **true jets**. The cubic is the lowest
+   coefficient of $R_2-R_1/t$ (review verdict 5). Then add R(iv): new symbols $s=S/t$ once $S\in t\mathcal O$ is
+   shown. This needs a `define` of a quotient symbol in the congruence chart, which is not implemented.
+5. **Proposed shared helpers (not in `qslib/`, I did not edit it):**
    - `qslib.cert.Elim`: the generator-side pivot eliminator that emits checker steps, from `gen/curve_ii.py`;
    - `qslib.diffpoly`: the common-denominator differential-polynomial engine of `gen/dreg_series.py`.
 
@@ -277,8 +313,10 @@ None. Regenerable data are in `scratch/M152/` (not needed by the checker):
 - `lemma.md`, `FORMAT.md`, `check.py`, `controls.py`, `controls.txt`, `controls_clauseR.txt`, `check_all.txt`, `cert/*.json`,
   `gen/*.py`, `NOTES.md`.
 - Check all certificates: `swarm/sw run M152 swarm/M152/check.py swarm/M152/cert/*.json`. All PASS, in about
-  4 min in total (the two type-(ii) certificates take 104 s each). The transcript of the final run (04:47) is
-  `check_all.txt`.
+  4 min in total (the two type-(ii) certificates take 104 s each). The transcript of the final run, after the
+  revision, is `check_all.txt`.
+- Controls: `swarm/sw run M152 swarm/M152/controls.py <the 11 certificates> <11 NAME:TERM rows> --exploits`
+  (`SW_TIMEOUT=3600`, about 20 min). The exact command is in `NOTES.md`; the transcript is `controls.txt`.
 - Generators:
   - `swarm/sw run M152 swarm/M152/gen/curve_ii.py 7 --emit --resultants` (`SW_TIMEOUT=1800`, about 3.5 min).
     Without `--resultants` it writes the open version; with `--close-nonzero` it tries an exact Singular lift,

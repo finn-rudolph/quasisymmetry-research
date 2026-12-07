@@ -4,8 +4,11 @@
 It reads only the canonical rows (swarm/M146/attach/rows/*.txt, verified by sha256) and the certificate files.  It
 shares no code with the generators in gen/ (its own parser, its own series arithmetic).  It does no search: it
 substitutes, expands, multiplies and compares.  The only recomputations are those a certificate names explicitly
-(op "resultant", "gcd"), and they are counted separately.  Any failed comparison, unknown key or malformed input
-raises, and the run exits with status 1 ("FAIL").
+(op "resultant", "gcd"), and they are counted separately.  Any failed comparison, unknown key, malformed input or
+other error raises, and the run exits with status 1 ("FAIL").  The header is checked too (after review M152, verdict
+2): the 14 constants are fixed, residuals come from a whitelist (sum of multiples of rows and field residuals), every
+field component is checked or a residual, static substitutions are changes of coordinates, inverse symbols are fresh
+and distinct, gcd only in one common variable.  See FORMAT.md, "Header rules".
 
 Usage:  python check.py CERT.json [CERT.json ...]        (from anywhere; paths in a certificate are relative to it)
         python check.py --mutate-row NAME:TERM CERT.json negative control: the monomial TERM (canonical syntax, e.g.
@@ -24,6 +27,10 @@ from flint import fmpq, fmpq_mpoly_ctx, fmpz
 
 INF = 10 ** 9
 MUTATE_ROW = False
+# fixed by the canonical system, not by the certificate (review M152, verdict 2)
+CONSTANTS = ("dl", "hF", "hFF", "hFFF", "hFFFF", "omF", "omG", "lFF", "lFG", "lGG", "mFFF", "mFFG", "mFGG", "mGGG")
+ROWS = ("R0_Xi", "R1_W12", "R2_W21", "R3_H04", "R4_H13", "R5_H22", "R6_H31", "R7_H40")
+COORDS = ("t", "c", "d", "a", "u", "v", "e")       # the seven coordinates; D_y are the field components
 
 
 class CheckError(Exception):
@@ -317,6 +324,104 @@ class Expr:
         raise CheckError(f"syntax error in {self.text!r}")
 
 
+def field_tokens(toks):
+    """replace each occurrence of the field residual D(y) - D_y (y a coordinate) by one token ("res", y), but only
+    where it is a complete summand: preceded by the start, '(' or '+', and followed by the end, ')', '+' or '-'"""
+    out, i = [], 0
+    while i < len(toks):
+        w = toks[i:i + 6]
+        if (len(w) == 6 and w[0] == ("id", "D") and w[1] == ("op", "(") and w[2][0] == "id" and w[2][1] in COORDS
+                and w[3] == ("op", ")") and w[4] == ("op", "-") and w[5] == ("id", "D_" + w[2][1])
+                and (not out or out[-1] in (("op", "("), ("op", "+")))
+                and (i + 6 == len(toks) or toks[i + 6] in (("op", ")"), ("op", "+"), ("op", "-")))):
+            out.append(("res", w[2][1]))
+            i += 6
+        else:
+            out.append(toks[i])
+            i += 1
+    return out
+
+
+class Shape:
+    """Whitelist of residual expressions (fails closed).  A residual must be a sum of terms, each a product of
+    exactly one basic residual (a canonical row R0..R7, or a field residual D(y) - D_y written as a complete
+    summand) with multipliers; a multiplier contains no row, no field residual, no D(...) and no other canonical
+    name.  Basic residuals may not be divided by, raised to a power, or added to a multiplier.  So the residual is
+    an element of the ideal of S times functions: sum_i m_i B_i."""
+
+    def __init__(self, text, multiplier_ok):
+        self.t = field_tokens(tokenize(text))
+        self.i, self.text, self.ok_name = 0, text, multiplier_ok
+        self.fields = set()
+
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else (None, None)
+
+    def take(self):
+        need(self.i < len(self.t), f"residual {self.text!r}: unexpected end")
+        self.i += 1
+        return self.t[self.i - 1]
+
+    def run(self):
+        sh = self.sum()
+        need(self.i == len(self.t), f"residual {self.text!r}: trailing tokens")
+        need(sh == "R", f"residual {self.text!r} is not a combination sum_i m_i B_i of rows and field residuals")
+        return self.fields
+
+    def sum(self):
+        shapes = []
+        if self.peek() in (("op", "-"), ("op", "+")):
+            self.take()
+        shapes.append(self.prod())
+        while self.peek() in (("op", "+"), ("op", "-")):
+            self.take()
+            shapes.append(self.prod())
+        need(len(set(shapes)) == 1, f"residual {self.text!r}: a basic residual added to a non-residual term")
+        return shapes[0]
+
+    def prod(self):
+        shapes = [self.power()]
+        while self.peek() in (("op", "*"), ("op", "/")):
+            op = self.take()[1]
+            sh = self.power()
+            need(not (op == "/" and sh == "R"), f"residual {self.text!r}: division by a residual")
+            shapes.append(sh)
+        need(shapes.count("R") <= 1, f"residual {self.text!r}: a product of two residuals")
+        return "R" if "R" in shapes else "M"
+
+    def power(self):
+        sh = self.atom()
+        if self.peek() == ("op", "^"):
+            need(sh == "M", f"residual {self.text!r}: a power of a residual")
+            self.take()
+            if self.peek() == ("op", "-"):
+                self.take()
+            tok = self.take()
+            need(tok[0] == "num", f"residual {self.text!r}: non-integer exponent")
+        return sh
+
+    def atom(self):
+        tok = self.take()
+        if tok[0] == "num":
+            return "M"
+        if tok[0] == "res":
+            self.fields.add(tok[1])
+            return "R"
+        if tok == ("op", "("):
+            sh = self.sum()
+            need(self.take() == ("op", ")"), f"residual {self.text!r}: missing )")
+            return sh
+        if tok == ("op", "-"):
+            return self.power()
+        if tok[0] == "id":
+            need(tok[1] != "D", f"residual {self.text!r}: D(...) outside a field residual D(y) - D_y")
+            if tok[1] in ROWS:
+                return "R"
+            need(self.ok_name(tok[1]), f"residual {self.text!r}: {tok[1]} is not allowed in a multiplier")
+            return "M"
+        raise CheckError(f"residual {self.text!r}: syntax")
+
+
 def divide(x, y):
     if isinstance(y, fmpq):
         return x * (fmpq(1) / y)
@@ -448,7 +553,9 @@ class Checker:
 
     # -- charts
     def setup_constants(self, chart):
-        self.const_names = set(self.cert["ring"]["constants"])
+        need(sorted(self.cert["ring"].get("constants", [])) == sorted(CONSTANTS),
+             "ring.constants must be exactly the 14 constants of the canonical system")
+        self.const_names = set(CONSTANTS)
         self.fixed_consts = {}
         for k, val in chart.get("fix_constants", {}).items():
             need(k in self.const_names, f"fix of a non-constant {k}")
@@ -460,8 +567,17 @@ class Checker:
         p = chart["uniformizer"]
         Ser.cap = int(chart.get("inverse_precision", 40))
         env = {}
+        self.chart_symbols = set()
         for name, spec in chart["series"].items():
             co = [self.poly(x) for x in spec["coeffs"]]
+            for x, f in zip(spec["coeffs"], co):
+                if f.is_constant():
+                    continue
+                need(len(f) == 1 and f.leading_coefficient() == 1 and f.total_degree() == 1,
+                     f"series {name}: coefficient {x} is neither a number nor a single symbol")
+                need(x not in CONSTANTS, f"series {name}: coefficient {x} is a constant")
+                need(x not in self.chart_symbols, f"series {name}: symbol {x} used twice")
+                self.chart_symbols.add(x)
             pr = spec["val"] + len(co) if spec.get("tail", "unknown") == "unknown" else INF
             env[name] = Ser(spec["val"], co, pr)
         env[p] = Ser(1, [self.ctx.constant(1)], INF)
@@ -471,13 +587,16 @@ class Checker:
             # inverse symbols of the coefficient ring (c0*ci0 = 1): coefficients are kept Laurent-normalized
             self.inverse_pairs = [tuple(x) for x in chart.get("inverse_pairs", [])]
             self.inverse_symbols = {b for _, b in self.inverse_pairs}
+            self.chart_symbols |= {x for pr in self.inverse_pairs for x in pr}
             if self.inverse_pairs:
                 Ser.norm = self.laurent_normalize
         if "coefficient_derivation" in chart:
             cd = chart["coefficient_derivation"]
             images = {k: self.poly(v) for k, v in cd.items()}
 
-            dconst = set(self.cert["ring"]["constants"])
+            dconst = set(CONSTANTS)
+            need(not (set(cd) & dconst), "coefficient derivation of a constant (constants have D = 0)")
+            self.chart_symbols |= set(cd)
 
             def cder(x):
                 for v, e in zip(self.vars, x.degrees()):
@@ -554,6 +673,49 @@ class Checker:
             x = Expr(v, env).run()
             self.subs[k] = x if not isinstance(x, fmpq) else self.ctx.constant(x)
         self._pow = {}
+        self.static_invertible()
+
+    def static_invertible(self):
+        """the substitution must be a change of coordinates (review verdict 2, item 5): every coordinate is
+        substituted; for each inverse pair (y, yi) both are substituted and their images multiply to 1; the images of
+        the seven coordinates involve exactly seven non-constant ring variables (inverse-pair symbols counted with
+        their partner), and the Jacobian determinant in them (with d(yi)/dy = -yi^2) is a nonzero number."""
+        pairs = [tuple(x) for x in self.inverse_pairs]
+        for y in COORDS:
+            need(y in self.subs, f"substitution: coordinate {y} not substituted")
+        for a, b in pairs:
+            need(a in self.subs and b in self.subs, f"substitution: inverse pair ({a}, {b}) not substituted")
+            need(self.laurent_normalize(self.subs[a] * self.subs[b]) == 1,
+                 f"substitution: the images of {a} and {b} are not inverse")
+        need(set(self.subs) <= set(COORDS) | {b for a, b in pairs if a in COORDS},
+             "substitution: unknown coordinate")
+        partner = {b: a for a, b in pairs}
+        imgs = [self.subs[y] for y in COORDS]
+        new = sorted({v for f in imgs for v, e in zip(self.vars, f.degrees()) if e > 0} - set(CONSTANTS) - set(partner))
+        need(len(new) == 7, f"substitution: the coordinates are expressed in {len(new)} variables {new}, not 7")
+
+        def tder(f, v):
+            g = f.derivative(v)
+            for a, b in pairs:
+                if a == v and f.degrees()[self.vars.index(b)] > 0:
+                    g = g - f.derivative(b) * self.gen[b] ** 2
+            return self.laurent_normalize(g)
+
+        def det(m):
+            if len(m) == 1:
+                return m[0][0]
+            r = max(range(len(m)), key=lambda i: sum(1 for x in m[i] if x == 0))
+            tot = self.ctx.constant(0)
+            for j, x in enumerate(m[r]):
+                if x == 0:
+                    continue
+                minor = [row[:j] + row[j + 1:] for k, row in enumerate(m) if k != r]
+                term = x * det(minor)
+                tot = tot + term if (r + j) % 2 == 0 else tot - term
+            return tot
+        jac = self.laurent_normalize(det([[tder(f, v) for v in new] for f in imgs]))
+        need(jac.is_constant() and jac != 0, f"substitution: Jacobian determinant {str(jac)[:80]} is not a nonzero number")
+        self.say(f"substitution: a change of coordinates to {', '.join(new)} (Jacobian {jac})")
 
     def laurent_normalize(self, f):
         """Cancel x*xi for declared inverse pairs (x, xi): the Laurent normal form."""
@@ -572,11 +734,21 @@ class Checker:
         return self.ctx.from_dict({k: v for k, v in out.items() if v != 0})
 
     # -- residual equations
+    def multiplier_name(self, n):
+        if n in self.canon:
+            return False
+        if n in CONSTANTS or n in self.gen:
+            return True
+        return self.cert["chart"]["kind"] != "static" and n in self.env
+
     def residuals(self):
         eqs = {}
         mode = self.cert["chart"]["kind"]
+        self.field_residuals = set()
         for item in self.cert["residuals"]:
             name, text = item["name"], item["expr"]
+            need(name not in eqs and not any(k.startswith(name + "[") for k in eqs), f"residual name {name} repeated")
+            self.field_residuals |= Shape(text, self.multiplier_name).run()
             if mode == "static":
                 one = self.ctx.constant(1)
 
@@ -674,6 +846,7 @@ class Checker:
                 f = eqs.pop(st["eq"])
                 x = st["var"]
                 i = self.vars.index(x)
+                need(x not in {v for _, v in nonzero.values()}, f"[{label}] pivot on {x}, an inverse symbol in use")
                 need(f.degrees()[i] == 1, f"[{label}] pivot {st['eq']} not linear in {x}")
                 m = self.poly(st.get("unit", "1"))
                 need(len(m) == 1 and m.leading_coefficient() == 1, f"[{label}] pivot unit {m} is not a monomial")
@@ -699,6 +872,8 @@ class Checker:
             elif op == "define":
                 x = st["var"]
                 i = self.vars.index(x)
+                need(x not in {v for _, v in nonzero.values()}, f"[{label}] define: {x} is an inverse symbol in use")
+                need(f"def:{x}" not in eqs, f"[{label}] define: def:{x} exists")
                 need(all(h.degrees()[i] <= 0 for h in eqs.values()) and
                      all(h.degrees()[i] <= 0 for h, _ in nonzero.values()), f"[{label}] define: {x} is not fresh")
                 m = self.ctx.constant(1)
@@ -712,9 +887,9 @@ class Checker:
                 q, r = divmod(h, g)
                 need(r == 0, f"[{label}] {st['poly']} does not divide the nonzero {h}")
                 iv = st["inverse"]
-                j = self.vars.index(iv)
-                need(all(f.degrees()[j] <= 0 for f in eqs.values()) and
-                     all(f.degrees()[j] <= 0 for f, _ in nonzero.values()), f"[{label}] {iv} is not fresh")
+                need(st["poly"] not in nonzero, f"[{label}] {st['poly']} is already a hypothesis")
+                self.inverse_ok(st["poly"], iv, eqs, [f for f, _ in nonzero.values()] + [g],
+                                {v for _, v in nonzero.values()}, label)
                 nonzero[st["poly"]] = (g, iv)
             elif op == "normalize":
                 # dilation: all equations and nonzero polynomials weighted homogeneous, var a unit of nonzero weight
@@ -722,8 +897,10 @@ class Checker:
                 w = {k: fmpq(Fraction(v).numerator, Fraction(v).denominator) for k, v in st["weights"].items()}
                 need(w.get(x, 0) != 0, f"[{label}] normalize: {x} has weight 0")
                 need(x in self.units(nonzero), f"[{label}] normalize: {x} is not a declared unit")
+                need(x not in {v for _, v in nonzero.values()}, f"[{label}] normalize: {x} is an inverse symbol")
                 for n, h in list(eqs.items()) + [(k, v[0]) for k, v in nonzero.items()]:
                     self.homogeneous(h, w, f"[{label}] {n}")
+                self.inverse_weights(eqs, nonzero, w, label)
                 one = self.ctx.constant(1)
                 eqs = {n: self.substitute(h, x, one) for n, h in eqs.items()}
                 nz = {}
@@ -794,11 +971,13 @@ class Checker:
             elif op == "gcd":
                 # gcd of polynomials in ONE variable lies in the ideal (Bezout in a PID)
                 g = None
+                used = set()
                 for n in st["eqs"]:
                     f = eqs[n]
-                    nz = [i for i, e in enumerate(f.degrees()) if e]
-                    need(len(nz) <= 1, f"[{label}] gcd: {n} is not univariate")
+                    used |= {i for i, e in enumerate(f.degrees()) if e > 0}
+                    need(len(used) <= 1, f"[{label}] gcd: {n} is not univariate in the common variable")
                     g = f if g is None else g.gcd(f)
+                need(g is not None, f"[{label}] gcd of nothing")
                 self.stats["recomputations"] += 1
                 eqs[st["name"]] = g
             elif op == "reduce":
@@ -812,6 +991,20 @@ class Checker:
             else:
                 raise CheckError(f"[{label}] unknown op {op}")
         raise CheckError(f"[{label}] branch ends without a closing step (unit or split)")
+
+    def inverse_ok(self, key, iv, eqs, hyp_polys, in_use, label):
+        """a new hypothesis key != 0 with inverse symbol iv: iv must be a ring variable, distinct from every inverse
+        symbol in use, and fresh (in no equation and no hypothesis polynomial), or else the chart's own Laurent
+        inverse of the variable key (an inverse pair (key, iv))"""
+        need(iv in self.gen, f"[{label}] inverse symbol {iv} of {key} is not a ring variable")
+        need(iv not in in_use, f"[{label}] inverse symbol {iv} of {key} is already the inverse of another hypothesis")
+        if (key, iv) in {tuple(x) for x in getattr(self, "inverse_pairs", []) or []}:
+            return
+        need(iv not in CONSTANTS and iv not in getattr(self, "chart_symbols", set()),
+             f"[{label}] inverse symbol {iv} of {key} is a constant or a chart symbol")
+        j = self.vars.index(iv)
+        need(all(f.degrees()[j] <= 0 for f in eqs.values()) and all(h.degrees()[j] <= 0 for h in hyp_polys),
+             f"[{label}] inverse symbol {iv} of {key} is not fresh (it occurs in an equation or a hypothesis)")
 
     def units(self, nonzero):
         return {n for n, (h, iv) in nonzero.items() if n in self.gen and h == self.gen[n]}
@@ -865,8 +1058,9 @@ class Checker:
         if kind == "zero_nonzero":
             f = self.poly(st["poly"])
             iv = st["inverse"]
-            need(iv in self.gen and all(self.substitute(h, iv, self.ctx.constant(0)) == h for h in eqs.values()),
-                 f"[{label}] split: inverse variable {iv} must be fresh")
+            need(st["poly"] not in nonzero, f"[{label}] split on {st['poly']}, which is already a hypothesis")
+            self.inverse_ok(st["poly"], iv, eqs, [h for h, _ in nonzero.values()] + [f],
+                            {v for _, v in nonzero.values()}, label)
             e0 = dict(eqs)
             e0[f"[{st['poly']}=0]"] = f
             self.run_steps(st["zero"], e0, nonzero, f"{label}/{st['poly']}=0")
@@ -877,8 +1071,10 @@ class Checker:
             x = st["var"]
             w = {k: fmpq(Fraction(v).numerator, Fraction(v).denominator) for k, v in st["weights"].items()}
             need(w.get(x, 0) != 0, f"[{label}] dilation variable {x} has weight 0")
+            need(x not in {v for _, v in nonzero.values()}, f"[{label}] dilation on {x}, an inverse symbol")
             for n, h in list(eqs.items()) + [(k, v[0]) for k, v in nonzero.items()]:
                 self.homogeneous(h, w, f"[{label}] {n}")
+            self.inverse_weights(eqs, nonzero, w, label)
             if kind == "dilation":
                 e0 = {n: self.substitute(h, x, self.ctx.constant(0)) for n, h in eqs.items()}
                 z0 = {k: (self.substitute(h, x, self.ctx.constant(0)), iv) for k, (h, iv) in nonzero.items()}
@@ -908,6 +1104,16 @@ class Checker:
                 self.run_steps(br, e0, nonzero, f"{label}/{htxt}=0")
         else:
             raise CheckError(f"[{label}] unknown split kind {kind}")
+
+    def inverse_weights(self, eqs, nonzero, w, label):
+        """a dilation rescales an inverse symbol by the inverse of its hypothesis: where the symbol occurs in an
+        equation, its weight must be minus the weight of the hypothesis polynomial"""
+        for k, (h, iv) in nonzero.items():
+            j = self.vars.index(iv)
+            if any(f.degrees()[j] > 0 for f in eqs.values()):
+                wh = {sum((w.get(v, fmpq(0)) * e for v, e in zip(self.vars, ex)), fmpq(0)) for ex in h.monoms()}
+                need(len(wh) == 1 and w.get(iv, fmpq(0)) == -wh.pop(),
+                     f"[{label}] dilation: inverse symbol {iv} occurs in an equation with a weight other than -wt({k})")
 
     def homogeneous(self, h, w, where):
         wts = set()
@@ -957,15 +1163,25 @@ class Checker:
             self.chart_laurent(chart)
         else:
             raise CheckError("unknown chart kind")
+        checked = set()
         for chk in chart.get("field_check", []):
+            toks = field_tokens(tokenize(chk))
+            need(len(toks) == 1 and toks[0][0] == "res", f"field check {chk!r} is not of the form D(y) - D_y")
+            checked.add(toks[0][1])
             s = Expr(chk, self.look_res, self.Dfun).run()
             need(isinstance(s, Ser), "field check is not a series")
             need(not s.c, f"field equation {chk} has a nonzero coefficient below precision {s.pr}: v={s.v}")
             self.say(f"field identity {chk}: " + ("exactly zero" if s.pr >= INF else f"zero through p^{s.pr - 1}"))
         eqs = self.residuals()
+        if chart["kind"] in ("laurent", "congruence"):
+            # every component of D enters: as an identity of the chart, or as a residual (review verdict 2, item 5)
+            missing = set(COORDS) - checked - self.field_residuals
+            need(not missing, f"field components D_y for y in {sorted(missing)} are neither checked nor residuals")
+        hyps = [(name, self.poly(name), iv) for name, iv in self.cert.get("nonzero", {}).items()]
         nonzero = {}
-        for name, iv in self.cert.get("nonzero", {}).items():
-            nonzero[name] = (self.poly(name), iv)
+        for name, h, iv in hyps:
+            self.inverse_ok(name, iv, eqs, [g for _, g, _ in hyps], {v for _, v in nonzero.values()}, "root")
+            nonzero[name] = (h, iv)
         self.run_steps(self.cert["steps"], eqs, nonzero, "root")
         self.stats["seconds"] = round(time.time() - t0, 1)
         if self.stats.get("open_branches"):
@@ -985,7 +1201,7 @@ def main(argv):
     for a in args:
         try:
             Checker(a).run()
-        except (CheckError, KeyError, ValueError, AssertionError) as e:
+        except Exception as e:  # fail closed: any error is a FAIL
             print(f"FAIL {a}: {type(e).__name__}: {e}", flush=True)
             ok = False
     print("ALL PASS" if ok else "SOME FAILED", flush=True)

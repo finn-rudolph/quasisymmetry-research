@@ -6,7 +6,13 @@
      (or, if none, the first pivot's variable renamed): must FAIL.
 Perturbed copies go to a temporary directory; paths in them are made absolute.
 
+  4. with --exploits: wrong certificates that probe the step semantics and the header (the referee's eleven from
+     review/exploits.py, rebuilt here from cert/dreg_a5f03b8f_first.json), six of mine (two from
+     cert/static_M148_prop2.json) and one rule probe (inverse symbol weight in a dilation): each must FAIL with a
+     FAIL line.
+
 Usage: swarm/sw run M152 swarm/M152/controls.py cert/A.json [B.json ...] [NAME:TERM ...] [--incomplete=B.json]
+       [--exploits]
 Exit status 0 iff every control behaves as required.
 """
 import copy
@@ -81,6 +87,99 @@ def perturbations(cert):
     return out
 
 
+def exploits(certdir):
+    """(name, certificate) pairs, each wrong; a correct checker must FAIL every one"""
+    base = json.loads((certdir / "dreg_a5f03b8f_first.json").read_text())
+    base["input"]["dir"] = str((certdir / base["input"]["dir"]).resolve())
+    out = []
+
+    def case(name):
+        c = copy.deepcopy(base)
+        out.append((name, c))
+        return c
+    # the referee's eleven (review/exploits.py)
+    c = case("gcd_different_variables")
+    c["ring"]["vars"] += ["X1", "X2"]
+    c["steps"] = [{"op": "define", "var": "X1", "expr": "1"}, {"op": "define", "var": "X2", "expr": "2"},
+                  {"op": "gcd", "name": "g", "eqs": ["def:X1", "def:X2"]}, {"op": "unit", "cofactors": {"g": "1"}}]
+    c = case("shared_inverse_symbol")
+    c["ring"]["vars"] += ["i1"]
+    c["nonzero"] = {"hF": "i1", "-hF": "i1"}
+    c["steps"] = [{"op": "unit", "cofactors": {"nonzero:hF": "-1/2", "nonzero:-hF": "-1/2"}}]
+    c = case("inverse_not_fresh")
+    c["nonzero"] = {"hF": "a0"}
+    c["steps"] = [{"op": "expect", "eq": "Da[0]", "value": "a0^2 + a1 - hF"}, {"op": "pivot", "eq": "Da[0]", "var": "a1"},
+                  {"op": "unit", "cofactors": {"nonzero:hF": "-1"}}]
+    c = case("residual_not_a_row")
+    c["residuals"] = c["residuals"] + [{"name": "bogus", "expr": "T/T", "orders": [0, 0]}]
+    c["steps"] = [{"op": "unit", "cofactors": {"bogus[0]": "1"}}]
+    c = case("residual_shifted_by_constant")
+    c["residuals"][0] = {"name": "Da", "expr": "D(a) - D_a + 1", "orders": [0, 0]}
+    c["steps"] = [{"op": "expect", "eq": "Da[0]", "value": "a0^2 + a1 - hF + 1"},
+                  {"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 - hF + 1"}]
+    c = case("chart_symbol_declared_constant")
+    c["ring"]["constants"] = c["ring"]["constants"] + ["a0"]
+    del c["chart"]["coefficient_derivation"]["a0"]
+    c["steps"] = [{"op": "expect", "eq": "Da[0]", "value": "a0^2 - hF"},
+                  {"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 - hF"}]
+    c = case("chart_redefined_field_check_dropped")
+    c["chart"]["define"] = [[n, ("0" if n == "u" else e)] for n, e in c["chart"]["define"]]
+    c["chart"]["field_check"] = []
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 - hF"}]
+    c = case("wrong_D_of_T_no_field_check")
+    c["chart"]["field_check"] = []
+    c["chart"]["D_uniformizer"] = "T*(c + d)"
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 - hF"}]
+    c = case("inverse_is_chart_symbol")
+    c["nonzero"] = {"hF": "a1", "-hF": "a1"}
+    c["steps"] = [{"op": "unit", "cofactors": {"nonzero:hF": "-1/2", "nonzero:-hF": "-1/2"}}]
+    c = case("inverse_is_chart_symbol_single")
+    c["nonzero"] = {"hF": "a0"}
+    c["steps"] = [{"op": "identity", "cofactors": {"nonzero:hF": "1"}, "target": "hF*a0 - 1"}]
+    c = case("divide_by_non_hypothesis")
+    c["nonzero"] = {"a0 + 1": "ia"}
+    c["ring"]["vars"] += ["ia"]
+    c["steps"] = [{"op": "divide", "eq": "Da[0]", "by": "a0"}, {"op": "unit", "cofactors": {"Da[0]": "0"}}]
+    # mine: the freshness rules inside the step tree, and two more header probes
+    c = case("split_inverse_occurs_in_equation")
+    c["ring"]["vars"] += ["X1"]
+    c["steps"] = [{"op": "define", "var": "X1", "expr": "1"},
+                  {"op": "split", "kind": "zero_nonzero", "poly": "hF", "inverse": "X1",
+                   "zero": [{"op": "open"}], "nonzero": [{"op": "identity", "cofactors": {"nonzero:hF": "1"},
+                                                          "target": "hF*X1 - 1"}]}]
+    c = case("split_inverse_in_use")
+    c["ring"]["vars"] += ["i1"]
+    c["nonzero"] = {"hF": "i1"}
+    c["steps"] = [{"op": "split", "kind": "zero_nonzero", "poly": "-hF", "inverse": "i1",
+                   "zero": [{"op": "open"}], "nonzero": [{"op": "unit", "cofactors": {"nonzero:hF": "-1/2",
+                                                                                      "nonzero:-hF": "-1/2"}}]}]
+    c = case("define_an_inverse_symbol")
+    c["ring"]["vars"] += ["i1"]
+    c["nonzero"] = {"hF": "i1"}
+    c["steps"] = [{"op": "define", "var": "i1", "expr": "0"},
+                  {"op": "unit", "cofactors": {"nonzero:hF": "-1", "def:i1": "hF"}}]
+    c = case("field_check_not_a_field_residual")
+    c["chart"]["field_check"] = ["D(t) - D_t", "D(c) - D_c", "D(d) - D_d", "D(u) - D_u + 0*a"]
+    c["steps"] = [{"op": "identity", "cofactors": {"Da[0]": "1"}, "target": "a0^2 + a1 - hF"}]
+    st = json.loads((certdir / "static_M148_prop2.json").read_text())
+    st["input"]["dir"] = str((certdir / st["input"]["dir"]).resolve())
+    c = copy.deepcopy(st)
+    c["chart"]["substitution"]["v"] = "(s+m)/2"          # u = v: not a change of coordinates
+    out.append(("static_substitution_not_invertible", c))
+    c = copy.deepcopy(st)
+    c["residuals"][0]["expr"] = "R3_H04/R3_H04"          # the constant 1 written with a row
+    out.append(("residual_divided_by_row", c))
+    # a rule probe (not a false proof): an inverse symbol in an equation, with a dilation weight other than
+    # -wt(hypothesis), before the dilation a = 1
+    p3 = json.loads((certdir / "static_M148_prop3_side1_w1.json").read_text())
+    p3["input"]["dir"] = str((certdir / p3["input"]["dir"]).resolve())
+    i = next(k for k, x in enumerate(p3["steps"]) if x["op"] == "normalize")
+    p3["steps"].insert(i, {"op": "lincomb", "name": "Z", "terms": [["X", "ia"]]})
+    p3["steps"][i + 1]["weights"] = dict(p3["steps"][i + 1].get("weights", {}), ia=0)
+    out.append(("inverse_weight_in_dilation", p3))
+    return out
+
+
 def main(argv):
     certs = [a for a in argv if a.endswith(".json") and not a.startswith("--")]
     incomplete = {Path(a.split("=", 1)[1]).name for a in argv if a.startswith("--incomplete=")}
@@ -119,6 +218,15 @@ def main(argv):
             good = status == "FAIL"
             print(f"{path.name}: certificate ({what}) -> {status}: {line[:110]}  "
                   f"[{'ok' if good else 'WRONG: must fail'}]", flush=True)
+            ok &= good
+    if "--exploits" in argv:
+        certdir = HERE / "cert"
+        for name, c in exploits(certdir):
+            p2 = tmp / f"exploit_{name}.json"
+            p2.write_text(json.dumps(c))
+            status, line = run([str(p2)])
+            good = status == "FAIL" and line.startswith("FAIL")
+            print(f"exploit {name}: {status}: {line[:150]}  [{'ok' if good else 'WRONG: must fail'}]", flush=True)
             ok &= good
     print("CONTROLS OK" if ok else "CONTROLS FAILED", flush=True)
     return 0 if ok else 1
