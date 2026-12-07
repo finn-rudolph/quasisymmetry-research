@@ -1,0 +1,548 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kb}{\bar K}
+\newcommand{\Qb}{\bar Q}
+\newcommand{\gb}{\bar g}
+\newcommand{\Lam}{\Lambda}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Frac}{Frac}
+
+\title{No quasisymmetric vacuum field with a closed elliptic axis:\\ the composition from (T) at $h_F\neq0$
+for $C^6$ fields, without analyticity}
+\author{Lane M156 of the quasisymmetry swarm (Claude Opus 5.5)}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is a new version of M147's \texttt{composition.tex}, the top layer of the proof of (N) [2f15dd88]. The
+top layer here uses no analyticity of $\mathbf B$, $\mathbf u$, the axis or the data, no analytic continuation, no
+analytic ODE theory and no tube primitive $\psi$. Theorem~1 and Corollary~2 hold for pairs with $\mathbf B\in C^6$ and
+$\mathbf u\in C^1$, and with definiteness at a single point of the axis. The number $6$ comes from the level-five rows. They
+contain $h_{FFFF}$ and the fibre-degree-4 part of $H-h(F,G)$, and $H$ and $h$ are only $C^{k-2}$ for $\mathbf B\in C^k$.
+Lower jets cost nothing: on an arc with $Q\neq0$ the frame-quotient orbit solves $P'=D(P)$, so it is $C^\infty$
+(Lemma~\ref{lem:orbit}). (N) for $C^2$ pairs, as stated in the graph, follows through one cited regularity input:
+Weyl's lemma. The analytic inputs of M147 are replaced by two arguments of M153: the prime ideal of a maximal subarc,
+and global constancy from uniqueness of solutions of $P'=D(P)$ at a zero of $D$. The cited inputs (C1)--(C6) are
+restated with a $C^6$ interface (Section~1), and each restatement is justified from its source's proof.
+\end{abstract}
+
+\section*{0. Setting and results}
+
+Let $\Gamma\subset\R^3$ be an embedded closed $C^1$ curve and $N$ an open neighbourhood of $\Gamma$. For $k\ge2$, a
+\emph{$C^k$ pair along $\Gamma$} is a pair $(\mathbf B,\mathbf u)$ of real vector fields on $N$, with $\mathbf B\in C^k$ and
+$\mathbf u\in C^1$, such that
+\begin{equation}\label{eq:pair}
+\begin{gathered}
+\operatorname{curl}\mathbf B=0,\quad \operatorname{div}\mathbf B=0,\quad \operatorname{div}\mathbf u=0,\quad
+[\mathbf u,\mathbf B]=0,\quad \mathbf u\cdot\mathbf B=1\ \text{on }N;\\
+\mathbf B\neq0\ \text{and tangent to }\Gamma,\quad \mathbf u\parallel\mathbf B\ \text{on }\Gamma .
+\end{gathered}
+\end{equation}
+Put $F=|\mathbf B|^2$, $G=\mathbf B(F)$, $H=\mathbf B(G)$ and $W=\det(\nabla F,\nabla G,\mathbf B)$.
+
+\emph{Ellipticity without $\psi$.} The one-form $\alpha=(\mathbf B\times\mathbf u)\cdot d\mathbf x$ is $C^1$. It is closed,
+because $\operatorname{curl}(\mathbf B\times\mathbf u)=[\mathbf u,\mathbf B]+\mathbf B\operatorname{div}\mathbf u-\mathbf
+u\operatorname{div}\mathbf B=0$ (first derivatives only). It vanishes on $\Gamma$. For $p\in\Gamma$ put
+\[
+\beta_p(v,w)=\big\langle D_v(\mathbf B\times\mathbf u)(p),w\big\rangle .
+\]
+$\beta_p$ is symmetric, since the Jacobian matrix of a $C^1$ curl-free field is symmetric. If $d\psi=\alpha$ near $p$
+(M126's $\psi$; M24 uses $-\psi$), then $\psi\in C^2$, $p$ is a critical point of $\psi$, and $\beta_p=\Hess\psi_p$.
+$\Gamma$ is \emph{elliptic at $p$} if $\beta_p$ restricted to the normal plane $\Pi_p$ is definite, and \emph{elliptic} if it
+is elliptic at every point. With $\beta_p=\Hess\psi_p$ this is the definition of [2f15dd88]. No primitive is used below.
+
+\begin{theorem}[$k=6$]\label{thm:main}
+Assume (T) at $h_F\neq0$ (C4 below). Let $(\mathbf B,\mathbf u)$ be a $C^6$ pair along a closed curve $\Gamma$ with
+$W(p)\neq0$ at some $p\in\Gamma$. Then $W$ is a nonzero real constant $w_0$ on $\Gamma$, and the profile constant $h_F$
+of the normalized pair is defined (Proposition~\ref{prop:box}; its sign does not depend on the normalization). If
+$h_F\neq0$, then
+\begin{enumerate}
+\item[(i)] the frame quotient $(t,a,c)=(1/\kappa^2,\,g/K,\,\tilde Q)$ is constant on all of $\Gamma$; $\Gamma$ is a circle,
+and its curvature and Frenet quadrupole are constant;
+\item[(ii)] $h_F>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[(N) for $C^6$ pairs]\label{cor:N}
+Assume (T) at $h_F\neq0$. No $C^6$ pair along a closed curve is elliptic at a point of the curve.
+\end{corollary}
+
+\begin{proof}
+If $\Gamma$ is elliptic at $p$, then $W(p)\neq0$ (Proposition~\ref{prop:field}(c)). By Theorem~\ref{thm:main}, $W=w_0\neq0$
+on $\Gamma$, and $\Gamma$ is elliptic at $p$ iff $h_F<0$ (Proposition~\ref{prop:box}(c)). This contradicts
+Theorem~\ref{thm:main}(ii).
+\end{proof}
+
+\begin{corollary}[(N) as in the graph]\label{cor:N2}
+Assume (T) at $h_F\neq0$. No pair of real $C^2$ fields (indeed $\mathbf B\in C^1$, $\mathbf u\in C^1$) satisfying
+\eqref{eq:pair} along an embedded closed curve is elliptic at a point of the curve.
+\end{corollary}
+
+\begin{proof}
+\textbf{The only regularity input} (cited, classical): \emph{a $C^1$ field with $\operatorname{curl}\mathbf B=0$ and
+$\operatorname{div}\mathbf B=0$ is $C^\infty$.} On a ball $\mathbf B=\nabla\chi$ with $\chi\in C^2$ and $\Delta\chi=0$, and a
+$C^2$ harmonic function is $C^\infty$ (Weyl's lemma; for $C^2$ functions already the mean-value property). So the pair is
+a $C^6$ pair, and Corollary~\ref{cor:N} applies.
+\end{proof}
+
+Ellipticity enters only in Corollary~\ref{cor:N}, through Proposition~\ref{prop:field}(c) and
+Proposition~\ref{prop:box}(c). The proof of Theorem~\ref{thm:main} has three parts. The field step (Sections~2--3) turns
+the pair into real axis data that satisfy levels $\le5$ on each arc. The constancy step (Section~5) shows that the
+frame quotient is constant on all of $\Gamma$. The endgame (Section~6) shows that a closed axis with constant data has
+$\tau=0$ and $h_F>0$.
+
+\begin{remark}[the Killing witness, analytic pairs only]\label{rem:killing}
+M147's Theorem~1(iii), ``$\mathbf u$ is a Killing field near $\Gamma$'', needs analyticity. Its input (C7), M126
+Lemma~6.1(ii), determines $\chi$ from all of its multipoles. It holds as before for pairs with $\mathbf B$
+real-analytic. This is automatic, since a harmonic field is real-analytic (cited), but the present top layer does not
+use it. Under the conclusions of Theorem~\ref{thm:main}, apply (C7) on a compact arc $A_0$: $\kappa,\tau,\tilde Q$ are constant
+on $\Gamma$, so $\mathbf u$ is Killing near $A_0$. The strain $\operatorname{sym}\nabla\mathbf u$ is analytic on the component of
+$\{W\neq0\}$ containing $\Gamma$, where $\mathbf u=\nabla F\times\nabla G/W$, and vanishes on an open set, so it vanishes on that
+component. (N) does not use this remark.
+\end{remark}
+
+\section*{1. The cited results and their $C^6$ interface}
+
+\textbf{Axis data.} Let $A_0$ be a compact arc of a field line with $|\mathbf B|=1$ on $A_0$. Take arclength $s$, a positively
+oriented parallel (Bishop) frame $(T,e_1,e_2)$, $\zeta=y_1+iy_2$ for $x=\gamma(s)+y_1e_1+y_2e_2$, and
+$K=\kappa_1+i\kappa_2=\kappa e^{i\Theta}$ with $T'=\kappa_1e_1+\kappa_2e_2$ and $\Theta'=\tau$ (the Frenet torsion, where
+$\kappa>0$). The frame is unique up to a constant rotation. Near $A_0$, $\mathbf B=\nabla\chi$ with $\chi=s+\sum_{n\ge2}q_n$,
+$q_n$ the part of $\chi(\gamma(s)+y)$ homogeneous of degree $n$ in $\zeta,\bar\zeta$, and
+$q_n=P_n+\frac12(c_n\bar\zeta^n+\bar c_n\zeta^n)$ with $P_n$ divisible by $\zeta\bar\zeta$; $Q:=c_2$, $g:=K'+2\Kb Q$. For a
+real field $\Kb,\Qb,\gb$ are the complex conjugates of $K,Q,g$. In (C3)--(C6) the barred symbols are independent, and
+\emph{real data} means the specialization bar $=$ complex conjugate, with real constants. (Notation: $\omega=w_0/4$ is
+unrelated to $\omega_F,\omega_G$; $u=Q'/Q$ is unrelated to the field $\mathbf u$.)
+
+\textbf{A $C^6$ flow box along $A_0$} is the restriction of a $C^6$ field $\mathbf B$ with $\operatorname{curl}\mathbf B=\operatorname{div}\mathbf B=0$
+to a neighbourhood $U$ of $A_0$ on which $W\neq0$, $H=h(F,G)$ and $W=w(F,G)$, with $h,w\in C^4$ near $(1,0)$. Put
+$R=H-h(F,G)$, $S=W-w(F,G)$ and let $f_m$ denote the fibre-degree-$m$ part of $f(\gamma(s)+y)$. \emph{Level $n$} holds on
+$A_0$ if $R_m=0$ for $m\le n-1$ and $S_m=0$ for $m\le n-2$, as continuous functions of $s$. In a flow box $R\equiv S\equiv0$,
+so levels $\le5$ hold; Lemma~\ref{lem:reg} shows that these fibre parts exist. This replaces M147's ``QS germ''. The
+thirteen constants are $h_F,h_{FF},h_{FFF},h_{FFFF}$ ($\partial_F^jh(1,0)$), $\omega_F,\omega_G$, $\ell_{FF},\ell_{FG},\ell_{GG}$,
+$m_{FFF},m_{FFG},m_{FGG},m_{GGG}$ (the derivatives of orders $1,2,3$ of $L=\log(w/w_0)$); the lower seven are
+$h_F,h_{FF},\omega_F,\omega_G,\ell_{FF},\ell_{FG},\ell_{GG}$. The other derivatives of $h$ to order $4$ are fixed by the
+profile relation (D) of M145 \S1, $h_G=GL_F+hL_G$, which is $\operatorname{div}\mathbf B=0$ in the box and holds for $C^1$
+functions $h,w$.
+
+\begin{lemma}[regularity]\label{lem:reg}
+Let $\mathbf B\in C^k$ near $A_0$ with $\operatorname{curl}\mathbf B=\operatorname{div}\mathbf B=0$, $k\ge3$.
+\begin{itemize}
+\item[(a)] $\gamma\in C^{k+1}$, $T\in C^k$; the Bishop frame is $C^k$; $K\in C^{k-1}$, $g\in C^{k-2}$.
+\item[(b)] $\chi\in C^{k+1}$, and $q_j$ has coefficients in $C^{k+1-j}$; so $Q\in C^{k-1}$ and $c_j\in C^{k+1-j}$.
+\item[(c)] $F\in C^k$, $G\in C^{k-1}$, $H,W\in C^{k-2}$; $\mathbf u=\nabla F\times\nabla G/W\in C^{k-2}$ where $W\neq0$; in a flow box
+$(\chi,F,G)\in C^{k-1}$ and $h,w\in C^{k-2}$.
+\item[(d)] For $k=6$, every fibre-part identity that levels $\le5$ use is an identity of continuous functions of $s$ in
+which every derivative that occurs exists. These identities are M145's tube formulas (7), (9), Laplace (8) at degrees
+$\le3$, and the parts $R_m$ ($m\le4$) and $S_m$ ($m\le3$). For $k=5$ the same holds for levels $\le4$. Both bounds are
+attained.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) $\gamma'=T\circ\gamma$ with $T=\mathbf B/|\mathbf B|\in C^k$; bootstrap from $\gamma\in C^1$. The Bishop frame solves
+$e_j'=-\langle T',e_j\rangle T$, a linear ODE with $C^{k-1}$ coefficients. Then $K=\langle T',e_1\rangle+i\langle T',e_2\rangle$
+and $g=K'+2\Kb Q$. (b) $\partial_y^\beta\chi(\gamma(s)+y)|_{y=0}=D^{|\beta|}\chi(\gamma(s))[e_{\beta_1},\dots]$, and
+$D^j\chi=D^{j-1}\mathbf B\in C^{k+1-j}$. (c) Products and derivatives; the flow box is the inverse function theorem for
+$(\chi,F,G)\in C^{k-1}$, and $h=H\circ((F,G)|_\Sigma)^{-1}$ on a transversal disc $\Sigma$. (d) The tube map
+$\Phi(s,y)=\gamma+y_1e_1+y_2e_2$ is $C^k$, so $f\circ\Phi$ is $C^{r}$ for $f\in C^r$, $r\le k$. Its fibre part of degree $m\le r$
+has $C^{r-m}$ coefficients. Taking fibre parts commutes with products of $C^m$ factors (Leibniz at $y=0$) and with
+$\partial_s$ for $C^{m+1}$ functions (Schwarz). $H=\mathbf B\cdot\nabla G$ with $G\circ\Phi\in C^{k-1}$ gives $H_m$ for
+$m\le k-2$, and so on down to $F$. The derivative count is \texttt{count/jet\_count.py}. With the $q_j$ as free functions
+(the classical form), the highest $s$-derivatives in $R_4$ are $3,3,3,1$ for $q_2,q_3,q_4,q_5$. These need
+$k\ge4,5,6,5$, since $q_j\in C^{k+1-j}$. In $S_3$ they are $3,2,2,0$. The levels $\le3,4,5$ need $k=4,5,6$, which equals
+the floor $m+2$ set by $H,h\in C^{k-2}$ at fibre degree $m=2,3,4$. Laplace at degrees $\le3$ needs $k\le4$.
+\end{proof}
+
+\begin{itemize}
+\item[\textbf{(C1)}] \textbf{Jets} (M126 Lemmas 4.1, 4.2 = M145 (8), (10), (12); ACCEPTED). \emph{$C^6$ statement (new
+claim: M145 read at finite regularity; internally checked):} in a $C^6$ flow box along $A_0$, $P_2=0$, and $P_n$
+($n=3,4,5$) is a differential polynomial in $K,c_2,\dots,c_{n-1}$ and conjugates (Laplace at degree $n-2$). The
+$\bar\zeta^{n-2}$ coefficient of $S_{n-2}$ is $-2in(n-1)\Kb^2c_n+(\text{terms in }c_{<n})$. So $S_{n-2}=0$ expresses $c_n$
+through the lower multipoles and their derivatives, on $A_0$. After the lower ones are substituted, $c_n=c_n^*$. Here
+$c_n^*$ is a polynomial in $K^{\pm1},\Kb^{\pm1},g,\gb$, the jets of $Q,\Qb$ and the constants. Its highest $Q$-derivative
+is $Q'',Q^{(4)},Q^{(6)}$ for $n=3,4,5$, the same before cancellation (\texttt{count/jet\_count.txt}, item~3). So $c_n=c_n^*$
+holds on all of $A_0$ for $n=3,4$ ($Q\in C^5$), and for $n=5$ on every subarc where $Q\in C^6$. \emph{Why the proof gives
+this:} M145 (8) and (12) are fibre-part identities of degree $\le3$, and Lemma~\ref{lem:reg}(d) makes them classical.
+The solve divides by $\Kb^2$ pointwise ($K\Kb=\kappa^2>0$ for real data).
+
+\item[\textbf{(C2)}] \textbf{Level 2} (M126 Theorem 3(a) = M145 (11); ACCEPTED). \emph{$C^6$ statement:} on $A_0$, with
+$h_F:=\partial_Fh(1,0)$,
+\begin{equation}\tag{L2}
+K'=g-2\Kb Q,\qquad g'=h_FK-2\gb Q,\qquad 4\Imag(\Kb g)=w_0:=W|_{A_0},
+\end{equation}
+and $h(1,0)=0$. \emph{Why} (finite-regularity reading, as for (C1)): (11) reads $F_1,G_1,H_1,W_0$, which involve
+$K'$ and $g'$ only. $K\in C^5$ and $g\in C^4$.
+
+\item[\textbf{(C3)}] \textbf{The rows and the chart.} (i) \emph{The rows} (M145 Theorem (H); ACCEPTED, exact). C3 is
+[64f35a61] (ACCEPTED, independent engine, M126 REVIEW v4). The level-4/5 rows [c0286807] are now derived from the PDE by
+M145's Theorem (H) and confirmed by a second, independent engine (M145 REVIEW: ACCEPTED, exact). This corrects M147's
+sentence at l.~110--112. When M147 wrote it, the level-4/5 rows carried no referee grade (M147 REVIEW, Errors~1).
+\emph{$C^6$ statement (new claim, internally checked):} in a $C^6$ flow box along $A_0$, the rows C3 and $W_{11}$ hold on
+$A_0$. On every subarc $J\subset A_0$ on which $K$ and $Q$ are $C^\infty$, all thirteen rows of levels $3$--$5$ hold, in
+M145's normalization (13). \emph{Why:} Lemma~\ref{lem:reg}(d) makes the raw identities $R_m=0$, $S_m=0$ classical. A
+row is obtained from them by $c_j\mapsto c_j^*$ and $c_j^{(i)}\mapsto D^ic_j^*$. Counted before cancellation, this
+substitution needs $Q$-derivatives of order $2$ for C3 and $3$ for $W_{11}$, both available ($Q\in C^5$). For
+$H_{03},H_{30},W_{12},W_{21},H_{22}$ it needs order $5$, for $H_{13},H_{31}$ order $6$, and for $H_{04},H_{40}$ order $7$
+(\texttt{count/jet\_count.txt}, item~4). On $J$ every $c_j=c_j^*$ and every $P_j$ is $C^\infty$, by (C1) and induction on
+$j$. Then all of M145 \S2--4 consists of identities of smooth functions, (L2) makes evaluation a differential
+homomorphism, and M145's induction (its ``only if'' direction) applies verbatim. Only finitely many jets of the axis
+data enter: $Q$-jets of order $\le6$ in the rows, $\le7$ before cancellation.
+(Without Lemma~\ref{lem:orbit} below, $\mathbf B\in C^6$ gives the genuine rows $H_{03},W_{12},W_{21},H_{22}$ classically. M145's
+Corollary then gives the other four in $\Frac(\Lam/I)$, for every $D$-stable prime $I$; this is a second route.)
+
+(ii) \emph{The chart} (X88 \S1, exact, X88 REVIEW v7; M147 \texttt{brief/first\_test.py}, two engines, M147 REVIEW
+verdict~4). This is algebra on jets. Put
+\[
+t=\frac1{K\Kb},\quad a=\frac gK,\quad c=\frac{Q\Kb}K,\quad d=\frac{\Qb K}{\Kb},\quad u=\frac{Q'}Q,\quad
+v=\frac{\Qb'}{\Qb},\quad \eta=\frac12\Big(\frac{Q''}Q-\frac{\Qb''}{\Qb}\Big),
+\]
+$M=(\C^*)^3_{t,c,d}\times\C^4_{a,u,v,\eta}$ and $\Lam=\C[t^{\pm1},c^{\pm1},d^{\pm1},a,u,v,\eta]$. There are a vector field $D$ on
+$M$ with components in $\Lam$ and $R_1,\dots,R_8\in\Lam$, namely $6H_{03}=\Xi_4-h_{FFF}$, $W_{12}/i$, $W_{21}/i$,
+$H_{04},H_{13},H_{22},H_{31},H_{40}$ in the section $K=1$ (the \emph{eight fixed-profile rows}). Their coefficients are
+polynomial in $\delta$ and the constants. $D$ is
+\begin{equation}\label{eq:field}
+Dt=t\big(2(c+d-a)-\delta t\big),\quad Da=h_F-a^2-2\delta tc,\quad Dc=c(u+\sigma),\quad Dd=d(v-\sigma),
+\end{equation}
+with $\sigma=\delta t+2(c-d)$; $Du,Dv$ come from C3 (pivot $16cd/t$) and $D\eta$ from $W_{11}$ (pivot $32cd$). \emph{$C^k$
+statement:} let $K,\Kb,g,\gb\in C^1$ and $Q,\Qb\in C^3$ on an interval satisfy (L2) and its barred form,
+$\delta:=K\gb-\Kb g\neq0$ constant, C3 $=W_{11}=0$, and $K\Kb Q\Qb\neq0$. Then $P=(t,c,d,a,u,v,\eta)$ is $C^1$ and $P'=D(P)$.
+If moreover the eight rows hold, then $R_j(P)=0$. \emph{Why:} X88's derivation substitutes jets into
+polynomials. It solves C3 for $(r_2+s_2)/2$ and $W_{11}$ for $D\eta$, using $r_{j+1}=(D+u)r_j$ with $r_j=Q^{(j)}/Q$, which is
+the chain rule. $D$ and the $R_j$ do not change under constant frame rotations.
+
+\item[\textbf{(C4)}] \textbf{(T) at $h_F\neq0$} [a282cf5c] (exact $|$ ACCEPTED; M142 REVIEW Link~6, X84 REVIEW\_3 addendum~4).
+Algebraic and unchanged: fix all complex profile values (the thirteen constants and $w_0$) with $w_0h_F\neq0$. On $M$
+there is no irreducible $D$-invariant subvariety $S$ of dimension $\ge2$ on which the eight fixed-profile rows hold in
+$\C(S)$ and $D$ is nonzero as a derivation of $\C(S)$. (The dilation to $\delta=1$ happens inside the proofs of (T).)
+\emph{Ideal form} (equivalent, by the Nullstellensatz and $\dim=\trdeg$; not used): no $D$-stable prime
+$I\subset\Lam$ that contains $R_1,\dots,R_8$ has $D\neq0$ on $\Frac(\Lam/I)$ and $\trdeg_\C\Frac(\Lam/I)\ge2$. The proofs of
+(T) argue at primes and places of $\C(S)$, so they give the ideal form directly. The text keeps the graph's variety form
+and uses the Nullstellensatz once, in Proposition~\ref{prop:const}.
+
+\item[\textbf{(C5)}] \textbf{(R5) for algebraic orbits} [c398917b], its part at $h_F\neq0$ (exact $|$ ACCEPTED).
+\emph{$C^k$ statement (the source's statement, read for $C^\infty$ data; the reading is internally checked):} let
+$P\colon J\to M$ be the frame-quotient orbit of real $C^\infty$ data on an interval $J$ that satisfy (L2) and the thirteen
+rows, with $w_0\neq0$, $h_F\neq0$ and $Q\neq0$. If the Zariski closure of $P(J)$ in $M$ is a curve, then $\kappa,\tau$ and the
+Frenet quadrupole $\tilde Q=c$ are constant on $J$. \emph{Why the proof gives this:} X75 (\texttt{result.md}) works on
+the compact normalization of the orbit closure $S$. A nonconstant $k=K\Kb\in\C(S)$ has a pole; X73's table
+(\texttt{curvature\_ends.md}) classifies the places of $\C(S)$ over $k=\infty$; X75 excludes each. The holomorphic
+expansions of X75 \texttt{arclength.md} are at a place of the complex curve: complex arclength $d\sigma=dt/v$ and a
+meromorphic Bishop lift in a uniformizer. They are not expansions of the real data. So $k\in\C$ in $\C(S)$, that is, $k$
+is constant on $J$. The constant-curvature theorem [90f798f4] (X73 \texttt{constant\_curvature.md}) argues in $\C(S)$
+too. ``$x$ moves'' means $x\notin\C$, ``a subarc where $u\neq0$'' means $u\neq0$ in $\C(S)$, and its algebraicity step is a
+resultant identity in $\C(S)$. Reality enters only through $K\Kb\not\equiv0$, which holds on $M$. No step uses analyticity of
+the real data; the data enter only through the rows in $\C(S)$.
+
+\item[\textbf{(C6)}] \textbf{Quadrupole-free axes} [8af2d63b] (exact $|$ ACCEPTED, X73 REVIEW v6). \emph{$C^k$ statement
+(the source's statement, with ``on the arc''; internally checked):} let real $C^\infty$ data on an arc $A$ satisfy (L2)
+with $Q\equiv0$, $w_0\neq0$, and the rows of levels $\le4$ (any $h_F$). Then $k=K\Kb$ is constant on all of $A$, and so are
+$t$ and $a=g/K$. \emph{Why:} with $Q=0$, $E=g\gb-h_Fk$ is constant and $r=k'/2$ satisfies $r^2=h_Fk^2+Ek+\delta^2/4$. X73
+assumes ``$k$ moves''. If $k'(s_1)\neq0$, then on a subarc $J\ni s_1$ with $k'\neq0$ the map $s\mapsto(k,r)$ is injective. If
+the conic is a pair of lines ($\delta\neq0$ excludes a double line), shrink $J$ to avoid the at most one parameter that
+maps to their crossing; then by connectedness $J$ maps into one line. So the orbit is an infinite subset of one
+irreducible component, and every polynomial in $(k,r)$ that vanishes on it vanishes on that component (B\'ezout).
+This is the only property of the orbit X73's proof uses, and it ends in a contradiction for real data. So $k'\equiv0$ on
+$A$, $r=0$ and $g/K=-\delta/(2k)$. No analyticity is used.
+
+\item[\textbf{(C7)}] \textbf{M126 Lemma 6.1(ii)} (ACCEPTED, M126 REVIEW v7), only for Remark~\ref{rem:killing}, analytic
+pairs. It determines $\chi$ from all of its multipoles, so it has no $C^k$ form, and none is needed.
+\end{itemize}
+
+\section*{2. The field step}
+
+\begin{proposition}\label{prop:field}
+Let $(\mathbf B,\mathbf u)$ be a $C^3$ pair along $\Gamma$.
+\begin{itemize}
+\item[(a)] $\mathbf u(F)=\mathbf u(G)=\mathbf u(H)=0$ on $N$. On $\Gamma$: $\mathbf u=\mathbf B/F$, $F=b^2$ is constant, and
+$G=H=0$.
+\item[(b)] $W\mathbf u=\nabla F\times\nabla G$ and $\mathbf u(W)=0$ on $N$, so $W$ is constant on $\Gamma$. On $\Gamma$, $\nabla
+F=2b^2T'$.
+\item[(c)] If $\Gamma$ is closed, then $\kappa>0$ on $\Gamma$, and $W(p)=-\beta_p(Z_p,Z_p)$ with $0\neq Z_p:=(\nabla F\times\mathbf
+B)(p)\in\Pi_p$. So if $\Gamma$ is elliptic at one point $p$, then $W(p)\neq0$, and $W=w_0\neq0$ on $\Gamma$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) $\beta=\mathbf B\cdot d\mathbf x$ is closed, and Cartan's formula holds for $C^1$ forms and fields. So $L_{\mathbf
+u}\beta=d(\mathbf u\cdot\mathbf B)=0$ and $\mathbf u(F)=(L_{\mathbf u}\beta)(\mathbf B)+\beta([\mathbf u,\mathbf B])=0$. Since $F,G\in
+C^2$ and $\mathbf u,\mathbf B\in C^1$, $\mathbf u(\mathbf B f)-\mathbf B(\mathbf u f)=[\mathbf u,\mathbf B]f$ gives $\mathbf
+u(G)=0$ and $\mathbf u(H)=0$. On $\Gamma$, $\mathbf u\parallel\mathbf B$ and $\mathbf u\cdot\mathbf B=1$ give $\mathbf u=\mathbf
+B/F$. So $\mathbf B(F)=F\mathbf u(F)=0$ there, $F$ is constant on $\Gamma$, $G=0$ on $\Gamma$, and $H=\mathbf B(G)=0$.
+
+(b) By (a), $\mathbf u\perp\nabla F,\nabla G$. Where $\nabla F\times\nabla G\neq0$, $\mathbf u=\lambda\nabla F\times\nabla G$ and
+$\mathbf u\cdot\mathbf B=1$ give $\lambda W=1$. Where $\nabla F\times\nabla G=0$, both sides vanish. Then
+$0=\operatorname{div}(\nabla F\times\nabla G)=\mathbf u(W)+W\operatorname{div}\mathbf u=\mathbf u(W)$ ($F,G\in C^2$). As
+$\mathbf u$ is tangent and nonzero on $\Gamma$, $W$ is constant there. $\nabla\mathbf B$ is symmetric, so
+$dF(v)=2(\nabla_{\mathbf B}\mathbf B)\cdot v$, and $\nabla_{\mathbf B}\mathbf B=b^2T'$ on $\Gamma$.
+
+(c) $\Gamma$ is a closed orbit of the $C^1$ field $\mathbf u$, and its flow $\phi_r$ satisfies $F\circ\phi_r=F$, so
+$dF_{\phi_r(x)}\circ D\phi_r(x)=dF_x$. If $\nabla F$ vanished at one point of $\Gamma$, it would vanish on all of $\Gamma$. Then
+$T'\equiv0$ and the closed curve would be straight. So $\kappa>0$ on $\Gamma$, and $Z_p\neq0$ lies in $\Pi_p$ ($\nabla F\perp\mathbf
+B$ on $\Gamma$). Next, $\mathbf B\times(\mathbf B\times\mathbf u)=\mathbf B-F\mathbf u$, and $\mathbf u(F)=0$, so
+$G=(\mathbf B-F\mathbf u)\cdot\nabla F=\alpha(Z)$ with $Z=\nabla F\times\mathbf B$. As $\mathbf B\times\mathbf u=0$ at $p$,
+$dG_p(v)=\beta_p(v,Z_p)$, and $W(p)=\nabla G\cdot(\mathbf B\times\nabla F)=-dG_p(Z_p)=-\beta_p(Z_p,Z_p)$. The last claim
+follows by (b).
+\end{proof}
+
+\begin{remark}
+(c) at one point and with a $C^1$ witness is the extension that [aaa52484] claims through X53 v4 (M147 REVIEW, verdict~1
+and Errors~3). Only closedness gives $\kappa>0$ on all of $\Gamma$. M147's (c) assumed definiteness everywhere. By (b),
+\emph{$W\neq0$ at one point of $\Gamma$ implies $W=w_0\neq0$ on $\Gamma$.}
+\end{remark}
+
+From now on $W\neq0$ on $\Gamma$. The pair $(\mathbf B/b,b\mathbf u)$ satisfies \eqref{eq:pair} with the same $\alpha$. Under it
+$F,G,H,W$ become $F/b^2,G/b^3,H/b^4,W/b^6$, and $h_F$ becomes $h_F/b^2$, so its sign is kept. We assume $b=1$.
+
+\section*{3. The flow box}
+
+\begin{proposition}\label{prop:box}
+Let $(\mathbf B,\mathbf u)$ be a $C^k$ pair, $k\ge3$, with $W\neq0$ on $\Gamma$ and $b=1$, and let $A_0\subset\Gamma$ be a compact
+arc.
+\begin{itemize}
+\item[(a)] On a neighbourhood $U$ of $A_0$, $H=h(F,G)$ and $W=w(F,G)$ with $h,w\in C^{k-2}$ near $(1,0)$, $h(1,0)=0$,
+$w(1,0)=w_0$. The germs of $h,w$ at $(1,0)$ do not depend on $A_0$.
+\item[(b)] At $p\in A_0$, $h_G(1,0)=0$ and $\beta_p=(h_F\,dF_p\otimes dF_p-dG_p\otimes dG_p)/w_0$.
+\item[(c)] $\Gamma$ is elliptic at $p$ iff $h_F<0$. So $\Gamma$ is elliptic at one point iff it is elliptic everywhere iff
+$h_F<0$.
+\item[(d)] For $k=6$, $\mathbf B|_U$ is a $C^6$ flow box along $A_0$, levels $\le5$ hold, and the data and the thirteen
+constants are real.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) Near $A_0$, $\mathbf B=\nabla\chi$ and $d\chi\wedge dF\wedge dG=W\,dx\neq0$. So $\Phi=(\chi,F,G)\in C^{k-1}$ is a local
+diffeomorphism along $A_0$ (inverse function theorem). It is injective on $A_0$, because $\mathbf B(\chi)=F>0$, and hence on a
+neighbourhood $V\subset\{W\neq0\}$. $\Phi(V)$ contains $J\times\Delta$ with $J\supset\chi(A_0)$ an open interval and $\Delta$ a
+disc about $(1,0)$. Let $U=(\Phi|_V)^{-1}(J\times\Delta)$. There $\mathbf u=\partial_\chi$ ($\mathbf u(\chi)=1$, $\mathbf
+u(F)=\mathbf u(G)=0$), and $H,W$ are $\mathbf u$-invariant on intervals, so they are functions $h,w$ of $(F,G)$. These are
+$C^{k-2}$ by Lemma~\ref{lem:reg}(c). For two arcs through a common point both $h$ equal $H\circ(F,G)^{-1}$ on a transversal
+disc, and $\Gamma$ is connected.
+
+(b) $\mathbf B\times(W\mathbf u)=\mathbf B\times(\nabla F\times\nabla G)=H\nabla F-G\nabla G$. So on $U$,
+$\alpha=\lambda\,dF+\mu\,dG$ with $\lambda=h(F,G)/w(F,G)$ and $\mu=-G/w(F,G)$, both $C^1$ and zero at $p$. Differentiating at
+$p$, the terms with second derivatives of $F,G$ carry the factors $\lambda(p)=\mu(p)=0$. So
+\[
+w_0\,\beta_p=h_F\,dF_p\otimes dF_p+h_G(1,0)\,dG_p\otimes dF_p-dG_p\otimes dG_p .
+\]
+$\beta_p$ is symmetric and $dF_p\wedge dG_p\neq0$, so $h_G(1,0)=0$.
+
+(c) $dF_p(\mathbf B)=G(p)=0$ and $dG_p(\mathbf B)=H(p)=0$, so $(dF_p,dG_p)$ restricted to $\Pi_p$ is an isomorphism onto
+$\R^2$. So $\beta_p|_{\Pi_p}$ is congruent to $\operatorname{diag}(h_F,-1)/w_0$, which is definite iff $h_F<0$ ($w_0$ real,
+nonzero). $h_F$ does not depend on $p$, by (a).
+
+(d) By (a) with $k=6$, $h,w\in C^4$, and $R\equiv S\equiv0$ on $U$. The field is real. The real expansion of $\chi$ gives
+$\bar c_n=\overline{c_n}$, the real curvature vector gives $\Kb=\overline K$, hence $\gb=\overline g$. $h,w$ are real and $w$
+has no zero on $\Delta$, so the constants are real.
+\end{proof}
+
+This replaces M147's $\psi$ and $\tilde\psi$. Closedness of $\alpha$ is used twice: in the symmetry of $\beta_p$, which gives
+$h_G(1,0)=0$, and in $G=\alpha(Z)$.
+
+\section*{4. The chart, the Riccati identity and the orbit}
+
+By (C2), $4\Imag(\Kb g)=w_0\neq0$, so $K\neq0$ everywhere, consistent with $\kappa>0$. Put $\omega=w_0/4$, so
+$\delta=K\gb-\Kb g=-2i\omega$. The quantities $t,a,c$ do not change under constant frame rotations, so they are functions
+on all of $\Gamma$ (on the periodic cover the holonomy of the Bishop frame is a constant rotation). So are $|Q|$, the open
+set $\Gamma_*=\{Q\neq0\}\subset\Gamma$, and $P$ on $\Gamma_*$. $c=\tilde Q$ is the Frenet quadrupole,
+$\frac12(n\cdot\nabla_n\mathbf B+i\,n\cdot\nabla_m\mathbf B)$ (M126 Lemma~4.1).
+
+\begin{lemma}[the Riccati identity]\label{lem:riccati}
+For real data satisfying (L2) with $w_0\neq0$, write $a=x+iy$. Then
+\begin{equation}\label{eq:riccati}
+y=\omega t,\qquad \tau=\Imag(a-2c),\qquad h_F=x'+|a|^2-2\omega\tau t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$y=\Imag(\Kb g)/\kappa^2=\omega t$. By (L2), $K'/K=a-2c=\kappa'/\kappa+i\tau$. Again by (L2), with $\gb Q/K=\bar a\,c$,
+$a'=h_F-a^2+2c(a-\bar a)=h_F-a^2+4i\omega tc$. Its real part is $x'=h_F-x^2+\omega^2t^2-4\omega t\Imag c$, and
+$2\Imag c=\omega t-\tau$.
+\end{proof}
+
+This is the second equation of \eqref{eq:field}; its average over a closed axis is (LM) of [4e61c220]
+(\texttt{check/endgame.py} of M147).
+
+\begin{lemma}[the orbit, and the bootstrap]\label{lem:orbit}
+In the situation of Proposition~\ref{prop:box}(d):
+\begin{itemize}
+\item[(a)] on every arc $A\subset A_0$ with $Q\neq0$ on $A$, $P\colon A\to M$ is $C^\infty$, $P'=D(P)$ and $R_j(P)=0$
+($j=1,\dots,8$), with $D,R_j$ at the field's own constants (real, $w_0\neq0$). $K,g,Q$ are $C^\infty$ on $A$;
+\item[(b)] if $Q\equiv0$ on $A_0$, then $K,g$ are $C^\infty$ on $A_0$ and the rows of levels $\le5$ hold there.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) (C2) gives (L2) with $K,g\in C^1$; its barred form is its conjugate, since $h_F$ is real; $\delta\neq0$. (C3)(i) gives
+C3 $=W_{11}=0$ on $A_0$, with $Q\in C^5$. $K\Kb Q\Qb=\kappa^2|Q|^2\neq0$ on $A$. By (C3)(ii), $P\in C^1$ and $P'=D(P)$. The
+components of $D$ are smooth on $M$, so $P\in C^r$ gives $P'=D\circ P\in C^r$, that is, $P\in C^{r+1}$. Hence $P\in C^\infty$.
+Then $u=Q'/Q$ is smooth, and $(Qe^{-\int u})'=0$ makes $Q$ smooth. $K'/K=a-2c$ makes $K$ smooth, and $g=aK$. Now (C3)(i)
+on $A$ gives all thirteen rows, and (C3)(ii) gives $R_j(P)=0$. (b) (L2) at $Q=0$ is $K'=g$, $g'=h_FK$, a linear system
+with constant coefficients. Apply (C3)(i).
+\end{proof}
+
+Without the bootstrap, $\mathbf B\in C^6$ gives $Q\in C^5$ only, and the rows $H_{13},H_{31},H_{04},H_{40}$ would need
+$\mathbf B\in C^7$, $C^8$ when read classically before cancellation (\texttt{count/jet\_count.txt}). Because of the bootstrap, these
+orders do not bind.
+
+\section*{5. Constancy on the whole axis}
+
+\begin{proposition}\label{prop:const}
+Let $(\mathbf B,\mathbf u)$ be a $C^6$ pair along a closed curve $\Gamma$, $W\neq0$ on $\Gamma$, $b=1$, $h_F\neq0$. Then $t$, $a$
+and $c$ are constant on $\Gamma$. Either $Q\equiv0$ on $\Gamma$, or $Q\neq0$ on all of $\Gamma$ and $P$ is constant on $\Gamma$.
+\end{proposition}
+
+\begin{proof}
+Cover $\Gamma$ by finitely many compact arcs $A_0$, consecutive ones overlapping, each with a flow box
+(Proposition~\ref{prop:box}).
+
+\emph{Case $Q\equiv0$ on $\Gamma$.} On each $A_0$ the data are $C^\infty$ and satisfy levels $\le4$
+(Lemma~\ref{lem:orbit}(b)), so (C6) makes $t,a$ constant on $A_0$, and $c=0$. Overlaps make them constant on $\Gamma$.
+
+\emph{Case $Q(s_1)\neq0$.} Take an arc $A\ni s_1$ inside some $A_0$ with $Q\neq0$ on $A$; Lemma~\ref{lem:orbit}(a) gives $P$.
+
+\emph{Step 1 (the prime; M153 (a)).} For subarcs $J\subset A$ let $I_J=\{f\in\Lam:f\circ P\equiv0\text{ on }J\}$, with all
+constants at the field's values. $J'\subset J$ implies $I_J\subset I_{J'}$. $\Lam$ is Noetherian, so some $I_J$ is maximal in this
+family. Then $I_{J'}=I_J$ for every subarc $J'\subset J$. Fix such a $J$.
+\begin{itemize}
+\item $I_J$ is prime. $1\notin I_J$. If $fg\in I_J$ and $f\notin I_J$, then $f\circ P(s_0)\neq0$ for some $s_0\in J$, hence on a
+subarc $J'\ni s_0$, where $g\circ P\equiv0$. So $g\in I_{J'}=I_J$.
+\item $D(I_J)\subset I_J$, because $(Df)\circ P=(f\circ P)'$ (chain rule, $P'=D(P)$, $P\in C^1$).
+\item $R_1,\dots,R_8\in I_J$ by Lemma~\ref{lem:orbit}(a).
+\end{itemize}
+
+\emph{Step 2 (the trichotomy).} Let $n=\trdeg_\C\Frac(\Lam/I_J)$.
+\begin{itemize}
+\item If $n=0$, every coordinate $\xi$ of $P$ is a root mod $I_J$ of a nonzero polynomial over $\C$. So $\xi\circ P$ takes
+finitely many values on $J$ and, being continuous, is constant. $P$ is constant on $J$.
+\item If $n\ge1$, $P$ is not constant on $J$; otherwise $I_J$ would be the maximal ideal of a point. So some coordinate has
+$(D\xi)\circ P=(\xi\circ P)'\not\equiv0$ on $J$, that is, $D\xi\notin I_J$, and $D\neq0$ on $\Frac(\Lam/I_J)$. Let $S\subset M$
+be the zero set of $I_J$. By the Nullstellensatz ($\Lam$ is a finitely generated $\C$-algebra), $I(S)=I_J$. So $S$ is
+irreducible and $D$-invariant, $\C(S)=\Frac(\Lam/I_J)$, $\dim S=n$, and the eight rows hold in $\C(S)$. $S$ is the
+Zariski closure of $P(J)$, since $I_J$ is the ideal of $P(J)$.
+\begin{itemize}
+\item $n\ge2$ contradicts (C4): the profile values are the field's own, with $w_0h_F\neq0$.
+\item $n=1$: $S$ is a curve. By (C5), on $J$ (real data, $C^\infty$ by Lemma~\ref{lem:orbit}(a), all rows hold), $\kappa,\tau$
+and $c$ are constant. Then $d=\bar c$, $y=\omega t$, and the imaginary part of $a'$ in Lemma~\ref{lem:riccati},
+$0=y'=-2\omega t x+4\omega t\Real c$, gives $x=2\Real c$. With $c=Q\Kb/K$, $u=Q'/Q=(a-2c)-(\bar a-2\bar c)=2i\tau$ and
+$v=-2i\tau$; then $\eta=\frac12(u'+u^2-v'-v^2)=0$. So $P$ is constant on $J$, contradicting $n\ge1$.
+\end{itemize}
+\end{itemize}
+So $n=0$ and $P\equiv P^*$ on $J$. Then $D(P^*)=P'=0$ on $J$.
+
+\emph{Step 3 (global constancy; M153 (b)).} Let $O$ be the set of $s\in\Gamma_*$ with $P\equiv P^*$ near $s$. $O$ is open and
+contains $J$. It is closed in $\Gamma$. Let $s_n\in O$ converge to $\bar s$. Then $|Q(s_n)|=|c(s_n)|=|c^*|>0$, and $|Q|$ is
+continuous on $\Gamma$, so $|Q(\bar s)|=|c^*|$ and $\bar s\in\Gamma_*$. On an arc $A'\ni\bar s$ inside some $A_0$ with $Q\neq0$, $P$ is a
+$C^1$ solution of $P'=D(P)$ (Lemma~\ref{lem:orbit}(a)) with $P(s_n)=P^*$ for large $n$. The constant $P^*$ is also a
+solution. $D$ is polynomial, hence locally Lipschitz on $M$. By uniqueness, $P\equiv P^*$ on $A'$, so $\bar s\in O$. $\Gamma$ is
+connected, so $O=\Gamma$: $Q\neq0$ on $\Gamma$ and $P\equiv P^*$ there.
+\end{proof}
+
+Proposition~\ref{prop:const} replaces M147's Proposition~8. M147's proof used analyticity twice: ``$Q$ analytic, so $Q\neq0$ on
+a subarc'', and ``analytic functions on an interval form a domain''. The three-way case split (constant, curve,
+$\ge2$) and the separate subarc bookkeeping of M147's Proposition~9 and \S6 are gone. Step~3 delivers constancy on all
+of $\Gamma$.
+
+\section*{6. The endgame}
+
+\begin{proposition}\label{prop:end}
+Let $(\mathbf B,\mathbf u)$ be a $C^6$ pair along a closed curve $\Gamma$ with $W\neq0$ on $\Gamma$, $b=1$, and with $t,a,c$
+constant on $\Gamma$. Then $\tau=0$, $\Gamma$ is a circle of radius $1/\kappa$, and
+\[
+h_F=x^2+\omega^2/\kappa^4>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+$\gamma\in C^7$ is periodic, with period $L$, and $\kappa>0$ (Proposition~\ref{prop:field}(c)). So the Frenet frame $(T,n,m)$
+is $C^5$ and $\tau=\Imag(a-2c)$ (Lemma~\ref{lem:riccati}). $\kappa=t^{-1/2}$ and $\tau$ are constant on $\Gamma$. With
+$T'=\kappa n$, $n'=-\kappa T+\tau m$, $m'=-\tau n$, the vector $V=\tau T+\kappa m$ has $V'=0$. So $\tau L=\int_0^LV\cdot
+T\,ds=V\cdot(\gamma(L)-\gamma(0))=0$, and $\tau=0$. Then $m$ is constant, $\Gamma$ is planar with constant curvature, and
+$\gamma+n/\kappa$ is constant: $\Gamma$ is a circle. By \eqref{eq:riccati} with $x'=0$ and $\tau=0$, $h_F=x^2+\omega^2t^2>0$.
+\end{proof}
+
+\section*{7. Proof of Theorem 1}
+
+By Proposition~\ref{prop:field}(b), $W=w_0\neq0$ on $\Gamma$. Normalize $b=1$; this changes neither the circle nor the sign
+of $h_F$. Proposition~\ref{prop:box} defines $h_F$. Let $h_F\neq0$. Proposition~\ref{prop:const} makes $t,a,c$ constant on
+$\Gamma$: this is (i) for the frame quotient and the Frenet quadrupole $c=\tilde Q$. Proposition~\ref{prop:end} gives the
+circle and (ii). \qed
+
+\section*{8. Remarks}
+
+\textbf{Analyticity: what was removed, and what is kept.} M147 used analyticity, or the primitive $\psi$, at each of
+these places. Each is now replaced as follows.
+\begin{itemize}
+\item The $C^2$ hypothesis with an analytic $\mathbf B$ (M147 l.~42--56, 179) $\to$ $C^6$ pairs (Lemma~\ref{lem:reg});
+for the graph's $C^2$ statement, Weyl's lemma (Corollary~\ref{cor:N2}).
+\item $\Gamma$ an analytic curve (l.~179, 347) $\to$ $\gamma\in C^{k+1}$, Bishop frame $C^k$, Frenet frame of a closed $C^3$
+curve with $\kappa>0$.
+\item $\mathbf u$ analytic (l.~172, 190, 250) $\to$ $\mathbf u\in C^1$; $\mathbf u=\nabla F\times\nabla G/W\in C^{k-2}$ on
+$\{W\neq0\}$ is not used.
+\item $\psi$ and $W(p)=-\Hess\psi_p(Z_p,Z_p)$ (l.~53--56, 198--205) $\to$ the closed $C^1$ form $\alpha$ and $\beta_p$
+(Proposition~\ref{prop:field}(c)).
+\item $h,w$ analytic, and Prop.~5(b), (c) through $\tilde\psi$ (l.~221, 240--248) $\to$ $h,w\in C^{k-2}$ and $\beta_p$
+(Proposition~\ref{prop:box}).
+\item ``A QS germ'' (l.~85, 250) $\to$ a $C^6$ flow box, levels as fibre-part identities.
+\item $P$ analytic (l.~285) $\to$ the bootstrap $P'=D(P)$ (Lemma~\ref{lem:orbit}).
+\item The analytic domain property and ``$Q$ analytic, so $Q\neq0$ on a subarc'' (l.~308--312) $\to$ the maximal subarc ideal
+(Step~1).
+\item ``Constant on $A$, hence on $\Gamma$'' (l.~349), and $\tilde Q$ continued analytically (l.~365--367) $\to$ ODE uniqueness at
+the zero $P^*$ of $D$ (Step~3).
+\item ``Analytic data'' in (C3) (l.~112) $\to$ $C^1$/$C^3$ jets, and (C3)(i) on $C^\infty$ subarcs.
+\end{itemize}
+\emph{Kept:} M147's Theorem~1(iii), now Remark~\ref{rem:killing}, for analytic pairs ((C7) and the continuation of the
+strain). Corollary~\ref{cor:N2} cites Weyl's lemma. Neither is used by Corollary~\ref{cor:N}.
+
+\textbf{What the top layer uses.} $C^k$ calculus, Taylor's theorem with Peano remainder, the inverse function theorem,
+existence and uniqueness of $C^1$ solutions of ODEs with locally Lipschitz right-hand side (linear ones for the frames),
+the Frenet frame of a closed $C^3$ curve with $\kappa>0$, Noetherianity of $\Lam$, the Nullstellensatz (once, to put
+(C4) and (C5) in their variety form), and B\'ezout for a line or conic, inside (C6). Ellipticity enters twice, in
+Corollary~\ref{cor:N}. Reality gives $K\Kb=\kappa^2>0$, $d=\bar c$, and the hypotheses of (C5) and (C6). Closedness is
+used for $\kappa>0$ (Proposition~\ref{prop:field}(c)), for $\Gamma$ connected and compact in Step~3, and for $\tau=0$.
+
+\textbf{The value of $k$.} $k=6$ is set by the level-five rows alone. They contain $h_{FFFF}$ and the fibre-degree-4
+part of $R=H-h(F,G)$. For $\mathbf B\in C^k$, $H$ and $h$ are $C^{k-2}$, and $H_4$ contains $q_4'''$ with $q_4\in C^{k-3}$
+(\texttt{count/jet\_count.txt}). For general $C^5$ fields these level-five data do not exist. Below $k=6$ only elliptic
+regularity, which a harmonic $\mathbf B$ has, would provide them. Levels $\le4$, which the bootstrap and (C6) need, require
+$k=5$. The field step needs $k=3$.
+
+\textbf{Corrections to M147.}
+(1) (C3)'s grade: the level-4/5 rows [c0286807] are ACCEPTED (exact), through M145's Theorem (H) with two engines. M147
+l.~110--112 had called them confirmed by an independent engine while they had no referee grade.
+(2) M147 \S7 said that the proof of its Proposition~8 ``gives [38754102]''. That proof gives constant data on a
+subarc, and on the whole arc only for analytic data. The present proof, Steps~1--3 with $\Gamma$ replaced by an arc,
+gives [38754102] on the whole arc without analyticity. It applies to real data with $w_0h_F\neq0$ that satisfy (L2)
+with $K,g\in C^1$ and the rows of levels $\le5$ with $Q\in C^6$ read classically. In particular it applies to the data
+of any $C^6$ flow box. The case split is: $Q\equiv0$ on the arc by (C6); otherwise Steps~1--3 on the arc, using the
+bootstrap on $\{Q\neq0\}$.
+(3) (N) holds with definiteness at one point and a $C^1$ witness (Corollaries~\ref{cor:N} and \ref{cor:N2}).
+
+\textbf{What Theorem~\ref{thm:main} leaves open} for $C^6$ pairs along a closed curve: $W\equiv0$ on $\Gamma$ (equivalently
+$W=0$ at one point), and $W\neq0$ with $h_F=0$, the open fact (D). At $h_F=0$ the proof runs unchanged except at $n\ge2$,
+which is (T) at $h_F=0$ [30ee138c], and at $n=1$, which needs the $h_F=0$ part of [c398917b]. The endgame then gives
+$h_F>0$, a contradiction. So (T) at $h_F=0$ implies (D), for $C^6$ pairs.
+
+\textbf{Where a counterexample to (N) could still live.} If the text is right, only in an error inside (C1)--(C6). That
+means M145's hierarchy and its $C^6$ reading, the rows and the field of (C3), the case tree of (T), [c398917b] at
+$h_F\neq0$ together with this lane's reading of it, and [8af2d63b]. Or in the $C^k$ bookkeeping of Lemma~\ref{lem:reg}, or
+in the cited Weyl lemma.
+
+\end{document}
