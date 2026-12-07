@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 08:21.
+22:03 on merge c468a64. Written 7 Dec 08:50.
 
 ## Aim of round 17 (the user)
 
@@ -10,13 +10,13 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** three brief writers since 08:20 (the user's go, 7 Dec; agent IDs in `swarm/.state/<ID>-brief.agent`).
+- **Running:** brief writers since 08:20 (the user's go, 7 Dec; agent IDs in `swarm/.state/<ID>-brief.agent`).
   Launch each lane when its brief writer recommends; before launch, check reviews that landed meanwhile.
   - M154 = M146-a: one argument for curves and surfaces at t = 0, with the h_F = 0 option (X89-b). Planned: in the
     repository, Fable xhigh, cores 0-5, 4 GB, 4 h.
   - M155 = M152-a: the remaining certificates and the checker leftovers. Planned: Opus xhigh, cores 6-11, 3 GB, 4 h.
-  - M156 = M153-a: the analyticity-free top layer and C^k interface into M147's composition. Planned: Opus xhigh,
-    cores 12-13, 1 GB, 2 h.
+  - M156 = M153-a: LANE RUNNING since 08:48 until 10:48 (Opus xhigh, cores 12-13, 1 GB); `swarm/.state/M156.agent`.
+    The C^k composition text. Then its referee.
 - **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
 - **Cores:** 0-5 M154, 6-11 M155, 12-13 M156, 14-15 free, 16-19 the orchestrator's. No cluster jobs.
