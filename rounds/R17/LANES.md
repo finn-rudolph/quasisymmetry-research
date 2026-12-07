@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:51 by the orchestrator
+Last updated 2026-12-06 21:58 by the orchestrator
 
 # Round 17: lanes
 
@@ -29,15 +29,12 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
 ## Next lanes
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
-(`rules/ORCH.md`, A lane's life). Source in brackets. Who does which of S2's follow-ups: `rounds/R17/N_proof_map/FOLLOWUPS.md`. Sorted with the user, 5 Dec; 6 Dec: S2-4 became lane M147, S2-2 lane M145; candidate 1 became lane X89, 2 (proof map)
+(`rules/ORCH.md`, A lane's life). Source in brackets. Who does which of S2's follow-ups: `rounds/R17/N_proof_map/FOLLOWUPS.md`. Sorted with the user, 5 Dec; 6 Dec: S2-4 became lane M147, S2-2 lane M145, S2-1 lane M146; candidate 1 became lane X89, 2 (proof map)
 became S2, 6 and 7 became Q1 and Q2 (the user); 3-5 absorbed into S2's list.
 
 S2's ranked follow-ups (`rounds/R17/N_proof_map/proof_map.pdf`, Sec. "Follow-ups"; details there), 6 Dec; they
 absorb the old candidates 3-5:
 
-- S2-1. Brief writer for M146 (independent, Fable, 4 h) running since 6 Dec 21:32.
-  **One argument for invariant curves and surfaces** (replaces the algebraic orbits and the surface chain, about
-  40% of the text; untouched by X89). Fresh, proving, geometric first; then development. (Old candidate 4.)
 - S2-3. **Geometric dominance** (X88 open question 2): with X89, a uniform threefold half. Fresh, short.
 - S2-5. **A valuation lemma and a certificate format** with a small checker. Development, after S2-1 to S2-3.
 - S2-6. **Formalization scoping** (old candidate 5). After S2-2, S2-4, S2-5.
@@ -60,3 +57,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M144 | The status of [9ff16166], (N) near the circle without a tube bound: does (N) give it; is the stated equivalence right? (reading check) | in the repository, started as checking agent Q2 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:28) | ENDED: field form follows from (N), ACCEPTED; new: closed axis, W h_F != 0 => Killing circle, ACCEPTED; "equivalently" rejected; supersede [9ff16166] by the split (F) proved, (L) open, (D) open, amended; (T) at h_F = 0 => (D) in outline (`swarm/M144/REVIEW.md`). Usage: Q2 206k tokens, 44 tools, 13 min; referee 188k tokens, 34 tools, 10 min |
 | M147 | The composition (N) <= (T) at h_F != 0 as a self-contained text of about 5 pages; decide S2's prunings (S2-4) | in the repository, Opus xhigh (the user), cores 14-15 shared, 1 GB | 2026-12-06 21:48, 2 h | RUNNING: brief `swarm/M147/BRIEF.md` (first test: rows Laurent in t, c, d, so s6 not needed in the composition) |
 | M145 | The rows of levels 3-5 certified and written down: a text from the QS germ to the rows in X60's tube form, with a matching checker (S2-2) | in the repository, Opus xhigh, cores 14-15 shared, 1 GB | 2026-12-06 21:51, 3 h | RUNNING: brief `swarm/M145/BRIEF.md` (first test: all 12 rows and C3 agree symbolically with an independent build, CLAIM) |
+| M146 | One argument for invariant curves and surfaces at w_0 h_F != 0 (`statements/invariant_curves_surfaces.md`), replacing the algebraic orbits and the surface chain (S2-1) | independent (`~/Code/lanes/M146/`), Fable xhigh, cores 14-15 shared, 2 GB | 2026-12-06 21:57, 4 h | RUNNING: brief `swarm/M146/BRIEF.md` (first test: surfaces over a curve of positions excluded, exact, any h_F) |
