@@ -18,8 +18,11 @@ must. Nothing here has been checked by anyone else.
    its own truncated Laurent series with absolute precision tracking. A requested coefficient beyond the precision is
    an error, and so is anything unknown. It does no search; resultants and univariate gcds are counted as
    recomputations. `controls.py` runs the negative controls; transcripts are in `controls.txt` and `controls_clauseR.txt`.
-3. **Certificates** (`cert/`). Ten certificates, all PASS. Among them, the curve pilot [c398917b] alt. 2 is
-   closed **exactly over $\mathbb Q$ in both branches**. X75 closed it only modulo two primes.
+3. **Certificates** (`cert/`). Eleven certificates, all PASS.
+   - The curve pilot [c398917b] alt. 2 is closed **exactly over $\mathbb Q$ in both branches**. X75 closed it only
+     modulo two primes.
+   - `curve_ii_full.json` drops the hypothesis $h_F\ne0$ and adds the branch $h_F=0$ ($x_0=0$). It excludes every
+     type-(ii) place for all constants with $\delta\ne0$, so it also covers type (ii) of [58f63063].
 
 | Certificate | Leaf / step | Clause, chart | Closing | Size | Time | Status |
 |---|---|---|---|---|---|---|
@@ -27,6 +30,7 @@ must. Nothing here has been checked by anyone else.
 | `static_M148_prop3_side{1,2}_w{1,2,3}.json` (6) | [5d4db2d5] M148 Prop. 3, `fam_bc.sing` C1-C3, families (b), (c), weights $(k,k,k+1,2k)$ | S twice (the second on $R_1\mathrm{cof}_0-R_0\mathrm{cof}_1$), E for $k=2,3$; static | pivot $\rho$ on $L_0=\mathrm{cof}_0\Lambda$, dilation $a=1$, identity (next form) $=$ unit$\cdot\Theta$ | 3.6 KB each | 2 s | PASS |
 | `static_M146_6.4_scaling.json` | [58f63063] type (iii), first constraints (M146 §6.4) | S, static, weights $(-2,1,1,1,1,1,2)$ | 6 stored leading forms; $2\ell_{FG}+\omega_F\omega_G=0$, $3m_{FGG}+\dots=0$ | 4.2 KB | 5 s | PASS |
 | `dreg_a5f03b8f_first.json` | [a5f03b8f], first step (X75 `regular_position_prime.md`: level two and the first display) | R, congruence chart (new) | 3 stored lowest coefficients, identity with cofactor $-8$ | 4.9 KB | 0.2 s | PASS |
+| `curve_ii_full.json` | [58f63063] pole type (ii), all constants with $\delta\ne0$ (contains the previous row as the branch $x_0=1$) | as alt. 2 | the same pivots; dilation split $x_0=0$ / $x_0=1$. $x_0=0$ ($h_F=0$): $\delta=1$, 6 pivots, a Singular lift over $\mathbb Q$ with 12 stored cofactors (276 terms). $x_0=1$: as alt. 2 | 199 KB | 104 s | PASS |
 | `curve_ii_alt2.json` | [c398917b] $h_F\ne0$, X75 alt. 2 = pole type (ii) | E, C (S for the leading stage); Laurent chart $t=-p^2/4$, $D=V\,d/dp$, $N=7$ | 36 pivots, dilation $x_0=1$; $W_0=0$: 2 combinations, 3 resultants, 1 gcd (constant); $W_0\ne0$: $\delta$ and $W_2$ eliminated with stored data, then split on $q(U)$, 11 resultants, 2 gcds (constant) | 157 KB | 104 s | PASS |
 
 ## 1. Results
@@ -76,6 +80,17 @@ must. Nothing here has been checked by anyone else.
     killed at 3.5 min, while still growing;
   - X75's direct resultant chain: without the split on $q$, $\mathrm{Res}_U(RV_a,RV_b)$ is identically 0, because of
     the common factor $q$.
+
+- **All $h_F$: type (ii) of [58f63063]** (`cert/curve_ii_full.json`, generator flag `--full`). The common pivots never
+  divide by $h_F$; afterwards $h_F=2x_0^2$. Without the hypothesis $h_F\ne0$, the certificate replaces
+  "$x_0\ne0$, normalize $x_0=1$" by a checked dilation split:
+  - **$x_0=1$:** exactly the alt. 2 argument above;
+  - **$x_0=0$ ($h_F=0$):** normalize $\delta=1$. Six unit pivots ($m_{FFF},m_{FFG},m_{FGG},\ell_{FG},\ell_{FF},
+    \omega_G$) leave 26 small equations in $W_0,W_2,W_3,\omega_F,v_2$. An exact Singular `lift` of 1 over
+    $\mathbb Q$ takes 0.2 s; its 12 nonzero cofactors (276 terms) are stored inline.
+
+  So no type-(ii) place exists for any constants with $\delta\ne0$. This matches X75's `alt2.md` theorem, "at all
+  profile constants", now exactly.
 
 ### 1.2 Static leaves (clause S)
 
@@ -140,6 +155,9 @@ proves the unit ideal for whatever rows it is given, and the perturbed system is
 failure comes at the first stored datum (a `reduce` remainder in $W_0\ne0$). Branches closed by recomputation
 alone are therefore insensitive to row perturbations. This is correct, but S2-6 should count them separately.
 Paths in `controls.txt` are written relative to the repository (`./`), and temporary files as `TMP/`.
+`curve_ii_full.json` was added afterwards with its own run (appended to `controls.txt`, CONTROLS OK). With the row
+perturbed by $a^5$, its branch $x_0=0$ still closes: there $a=x-\delta t/2$ has positive valuation, so $a^5$ does
+not reach the coefficients used. The perturbed cofactor in that branch fails, as it must.
 
 ## 2. Coverage table (every leaf of the brief)
 
@@ -148,7 +166,7 @@ Paths in `controls.txt` are written relative to the repository (`./`), and tempo
 | Leaf | Clauses | Chart | Closing step (original → here) | Certificate | Status |
 |---|---|---|---|---|---|
 | [58f63063] pole type (i) | E, S, C (order 1, $\nu(t)=1$) | Laurent, $t=p$, $D=pV\,d/dp$ | M137 faces / lex GB → – | – | not done |
-| [58f63063] pole type (ii) | E, C | as alt. 2 | M137 → the alt. 2 chart reproduces X75's leading conditions ($[p^{-4}]R_1=-60v_1$, $x_1=h_F-x_0^2$) | inside `curve_ii_alt2.json` | chart only; M137's table entries (q-cases) not certified |
+| [58f63063] pole type (ii) | E, C, S | as alt. 2 | M137 faces / lex GB → pivots, dilation split on $x_0$, lift ($x_0=0$), alt. 2's resultant closing ($x_0=1$) | `curve_ii_full.json` 199 KB | **PASS**, all constants with $\delta\ne0$ (the hand step is the chart normalization, `D_form`) |
 | [58f63063] pole type (iii) | E, S, G | static weights $(-2,1,1,1,1,1,2)$ | M146 §6.4 leading forms | `static_M146_6.4_scaling.json` 4 KB | first constraints PASS; $T,\omega_F$ values not done |
 | [c398917b] $h_F\ne0$, alt. 2 | E, C, S | Laurent $t=-p^2/4$ | unit identities mod $p$ → pivots, stored eliminations, resultants, univariate gcds (exact over $\mathbb Q$) | `curve_ii_alt2.json` 157 KB | **PASS**, both branches $W_0=0$, $W_0\ne0$ (first exact derivation of this leaf) |
 | [c398917b] alt. 1 (to its $h_F=0$ split), alt. 3, arclength | E, C (alt. 3 also a reality argument, not algebraic) | Laurent | mod $p$ unit identities, reality | – | not done |
@@ -171,6 +189,7 @@ Paths in `controls.txt` are written relative to the repository (`./`), and tempo
 | M148 Prop. 3, each of 6 | 1 (1) | 2 | 2 | 0 | 0 |
 | M146 §6.4 | 1 (1) | 6 | 0 | 0 | 0 |
 | a5f03b8f first step | 1 (1) | 3 | 0 | 0 | 0 |
+| type (ii), all $h_F$ | 4 (one with 276 terms, three constants) | 2 | 44 pivots, 7 defines, 1 dilation split, 1 normalize | as alt. 2 | 14 resultants, 3 gcds |
 | alt. 2 | 3 (constant each) | 2 | 38 pivots, 7 defines, 1 dilation, 1 nonzero divisor | 11 `lincomb`, 9 `reduce`, 13 `divide` (3 of them by the hypothesis $q$) | 14 resultants, 3 gcds |
 
 ## 3. Structure (what the work shows)
@@ -244,9 +263,9 @@ None. Regenerable data are in `scratch/M152/` (not needed by the checker):
 - `lemma.md`, `FORMAT.md`, `check.py`, `controls.py`, `controls.txt`, `controls_clauseR.txt`, `cert/*.json`,
   `gen/*.py`, `NOTES.md`.
 - Check all certificates: `swarm/sw run M152 swarm/M152/check.py swarm/M152/cert/*.json`. All PASS, in about
-  2 min in total (alt. 2 takes 104 s).
+  4 min in total (the two type-(ii) certificates take 104 s each).
 - Generators:
   - `swarm/sw run M152 swarm/M152/gen/curve_ii.py 7 --emit --resultants` (`SW_TIMEOUT=1800`, about 3.5 min).
     Without `--resultants` it writes the open version; with `--close-nonzero` it tries an exact Singular lift,
-    which does not finish;
+    which does not finish. Add `--full` for `curve_ii_full.json` (all $h_F$);
   - `gen/static_m148.py`, `gen/static_m148_prop3.py`, `gen/static_scaling.py`, `gen/dreg_a5f03b8f.py` (seconds each).

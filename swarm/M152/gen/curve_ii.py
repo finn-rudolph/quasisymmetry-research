@@ -234,7 +234,9 @@ def main():
     for k, v in leading.items():
         assert eqs[k] == v, (k, eqs[k])
     EXTRA = {"idl", "ihF", "ix0", "iW0", "is3", "L1", "L2", "B", "U", "V", "iq"} | {f"W{j}" for j in range(N + 1)}
-    E = Elim(eqs, ctx, names, {"dl": (G["dl"], "idl"), "hF": (G["hF"], "ihF")}, frozen={"x0", "dl"} | EXTRA)
+    full = "--full" in sys.argv     # every h_F: no hypothesis h_F != 0; split x0 = 0 / x0 = 1 (dilation)
+    nz0 = {"dl": (G["dl"], "idl")} if full else {"dl": (G["dl"], "idl"), "hF": (G["hF"], "ihF")}
+    E = Elim(eqs, ctx, names, nz0, frozen={"x0", "dl"} | EXTRA)
     E.pivots()
     # spin coefficients in units of dl (reflection parity), and the two combinations of the l's
     for j in range(N + 1):
@@ -247,15 +249,20 @@ def main():
     if explore:
         for n, f in sorted(E.eqs.items(), key=lambda kv: len(kv[1]))[:12]:
             print(f"   {n}: {str(f)[:300]}")
-    # h_F != 0 has become 2 x0^2 != 0: x0 is a unit; dilation x0 = 1 (all equations weighted homogeneous)
-    assert E.nonzero["hF"][0] == 2 * G["x0"] ** 2
-    E.steps.append({"op": "nonzero_divisor", "from": "hF", "poly": "x0", "inverse": "ix0"})
-    E.nonzero["x0"] = (G["x0"], "ix0")
     W = cs.weights(names)
     for n, f in E.eqs.items():
         ws = {sum(W.get(v, 0) * e for v, e in zip(names, ex)) for ex in f.monoms()}
         assert len(ws) == 1, (n, ws)
-    E.steps.append({"op": "normalize", "var": "x0", "weights": {k: v for k, v in W.items()}})
+    cut = len(E.steps)
+    if full:
+        # h_F = 2 x0^2 after the pivots; x0 = 0 (h_F = 0) is a branch of its own
+        zsteps = zero_x0_branch(E, names, W, EXTRA, N)
+    else:
+        # h_F != 0 has become 2 x0^2 != 0: x0 is a unit; dilation x0 = 1 (all equations weighted homogeneous)
+        assert E.nonzero["hF"][0] == 2 * G["x0"] ** 2
+        E.steps.append({"op": "nonzero_divisor", "from": "hF", "poly": "x0", "inverse": "ix0"})
+        E.nonzero["x0"] = (G["x0"], "ix0")
+        E.steps.append({"op": "normalize", "var": "x0", "weights": {k: v for k, v in W.items()}})
     one = ctx.constant(1)
     j0 = names.index("x0")
     E.eqs = {n: E.subst(f, j0, one) for n, f in E.eqs.items()}
@@ -305,13 +312,34 @@ def main():
                          "an exact Singular lift attempt."})
         closing = [{"op": "split", "kind": "zero_nonzero", "poly": "W0", "inverse": "iW0", "zero": zero,
                     "nonzero": nonz}]
+        if full:
+            one = E.steps[cut:] + closing
+            E.steps = E.steps[:cut]
+            closing = [{"op": "split", "kind": "dilation", "var": "x0", "weights": {k: v for k, v in W.items()},
+                        "zero": zsteps, "one": one}]
         if cofs:
             cpath = ROOT / "swarm/M152/cert/curve_ii_alt2.cof.json"
             cpath.write_text(json.dumps(cofs, indent=0) + "\n")
             print("cofactors", cpath.stat().st_size, "bytes", flush=True)
-        emit(N, E, names, closing)
+        emit(N, E, names, closing, full)
     pickle.dump((E.steps, {k: str(v) for k, v in E.eqs.items()}, {k: (str(h), iv) for k, (h, iv) in E.nonzero.items()}),
                 open(SCR / f"curve_ii_after_pivots_{N}.pkl", "wb"))
+
+
+def zero_x0_branch(E, names, W, EXTRA, N):
+    """the branch x0 = 0 (h_F = 0) of the dilation split: normalize dl = 1, unit pivots, Singular lift of 1
+    (exact over Q, stored cofactors).  Works on copies; E is not changed."""
+    ctx = E.ctx
+    j0, jd = names.index("x0"), names.index("dl")
+    Z = {n: E.subst(E.subst(f, j0, ctx.constant(0)), jd, ctx.constant(1)) for n, f in E.eqs.items()}
+    Zl = Elim(Z, ctx, names, {}, frozen=EXTRA - {f"W{j}" for j in range(N + 1)})
+    steps = [{"op": "normalize", "var": "dl", "weights": {k: v for k, v in W.items()}}]
+    Zl.pivots(verbose=True)
+    steps += Zl.steps
+    print("  x0=0: after pivots", Zl.sizes()[:12], flush=True)
+    cof = lift("x0=0", Zl.eqs, names, timeout=300)
+    steps.append({"op": "unit", "kind": "identity with stored cofactors (Singular lift over Q)", "cofactors": cof})
+    return steps
 
 
 def close_branch(label, E, extra, k=None, timeout=900, subset=None):
@@ -652,7 +680,7 @@ def chart(N):
     }
 
 
-def emit(N, E, names, closing):
+def emit(N, E, names, closing, full=False):
     """write the certificate; closing: the steps after the common elimination"""
     vals = {"Da": -1, "Dv": -2, "De": -3, "R0_Xi": -2, "R1_W12": -5, "R2_W21": -7, "R3_H04": -2, "R4_H13": -4,
             "R5_H22": -6, "R6_H31": -8, "R7_H40": -10}
@@ -673,14 +701,22 @@ def emit(N, E, names, closing):
                         f"{N}), S (leading stage)",
         "input": {"dir": "../../M146/attach/rows", "sha256": sha},
         "ring": {"vars": names, "constants": cs.CONST},
-        "nonzero": {"dl": "idl", "hF": "ihF"},
+        "nonzero": {"dl": "idl"} if full else {"dl": "idl", "hF": "ihF"},
         "chart": chart(N),
         "residuals": residuals,
         "leading": {"R1_W12[-4]": "-60*v1", "Da[0]": "x0^2 + x1 - hF"},
         "steps": [{"op": "expect", "eq": "R1_W12[-4]", "value": "-60*v1"},
                   {"op": "expect", "eq": "Da[0]", "value": "x0^2 + x1 - hF"}] + E.steps + closing,
     }
-    out = ROOT / "swarm/M152/cert/curve_ii_alt2.json"
+    if full:
+        cert["id"] = "type-ii/all-hF"
+        cert["node"] = ("58f63063 pole part, type (ii) (x bounded, l unbounded), all constants with dl != 0; contains "
+                        "c398917b alt. 2 (h_F != 0) as the branch x0 = 1")
+        cert["stratum"] = cert["stratum"].replace("constants with dl*hF != 0", "constants with dl != 0 (any h_F)")
+        cert["case_split"] = cert["case_split"].replace(
+            "h_F != 0 gives x0 != 0, dilation x0 = 1 (weights checked)",
+            "after the pivots h_F = 2 x0^2; dilation split x0 = 0 (h_F = 0; then dl = 1) / x0 = 1 (weights checked)")
+    out = ROOT / "swarm/M152/cert" / ("curve_ii_full.json" if full else "curve_ii_alt2.json")
     out.write_text(json.dumps(cert, indent=1) + "\n")
     print("wrote", out.relative_to(ROOT), out.stat().st_size, "bytes", flush=True)
 

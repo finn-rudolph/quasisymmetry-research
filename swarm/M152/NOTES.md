@@ -1,4 +1,4 @@
-STATUS 04:34 | now: sync; then [58f63063] type (ii) with h_F = 0 (x0 = 0 branch) mod p test | since last: alt2 W0!=0 CLOSED exactly (resultants in U,V, split on q = lc factor; cert 157 KB, PASS, 104 s); all 10 certs PASS; controls OK (paths sanitized) | next: x0=0 branch, result.md, final sync
+STATUS 04:44 | now: sync; then exploring [58f63063] type (iii) in the curve chart (x with a pole) | since last: alt2 W0!=0 closed exactly; NEW curve_ii_full.json: type (ii) for ALL h_F (dilation split x0=0/x0=1; x0=0 by 6 pivots + exact lift, 276 cofactor terms), PASS 104 s, controls OK; all 11 certs PASS | next: type (iii) exploration (time-boxed), final result.md, sync, handback by 06:35
 
 # M152 notes
 
@@ -43,6 +43,9 @@ Start 02:50, limit 06:50. Files: `lemma.md` (the lemma), `FORMAT.md` (format), `
 - 04:25 alt2 W0 != 0 closed: define U, V (X75), RV_k = Res_V(F2, Y_k) all contain q = 160U^2-1262U+2491
   (lc factor); split q = 0 (reduce mod q, Res_V, Res_U(q, .), gcd 1) / q != 0 (divide by q^m, Res_U, degrees
   408, 509, gcd 1). Checker: new divide by_nonzero. Cert 157 KB, check 104 s, controls OK.
+- 04:39 curve_ii_full.json (gen flag --full): no hypothesis h_F != 0; after pivots h_F = 2 x0^2; dilation split
+  x0 = 0 (normalize dl = 1, 6 pivots, lift over Q 0.2 s, 12 cofactors 276 terms) / x0 = 1 (alt2). PASS, 199 KB.
+  Covers [58f63063] type (ii) for all constants with dl != 0 (matches X75 alt2.md "all profile constants").
 ## Dead ends
 - Exact `std`/`lift` over Q on the full W0 != 0 system: > 6 min (coefficient growth), cofactors MB-size.
 - Resultant chain dl -> omG -> W0 for W0 != 0: degree 24 in each variable after the dl step; the omG step did not

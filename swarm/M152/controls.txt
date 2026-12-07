@@ -41,3 +41,10 @@ curve_ii_alt2.json: certificate (lincomb X23: multiplier of R1_W12[0] + 1) -> FA
 curve_ii_alt2.json: certificate (unit: cofactor of g + 1) -> FAIL: FAIL TMP/perturbed2_curve_ii_alt2.json: CheckError: [root/W0=0] sum of cofactors * generators  [ok]
 curve_ii_alt2.json: certificate (reduce: remainder of M:R1_W12[0] + 1) -> FAIL: FAIL TMP/perturbed3_curve_ii_alt2.json: CheckError: [root/W0!=0] reduce M:R1_W12[0] mod R1_W1  [ok]
 CONTROLS OK
+curve_ii_full.json: as is -> PASS: PASS type-ii/all-hF: {"identities": 4, "identity_terms": 279, "pivots": 44, "recomputations": 17, "branches":   [ok]
+curve_ii_full.json: row R1_W12:a^5 -> FAIL: FAIL ./swarm/M152/cert/curve_ii_full.json: CheckError: [root/x0=1/W0!=0] reduce M:R1_W12[0] m  [ok]
+curve_ii_full.json: certificate (expect R1_W12[-4] + 1) -> FAIL: FAIL TMP/perturbed0_curve_ii_full.json: CheckError: [root] expect R1_W12[-4]: got -60*v1  [ok]
+curve_ii_full.json: certificate (unit: cofactor of R0_Xi[4] + 1) -> FAIL: FAIL TMP/perturbed1_curve_ii_full.json: CheckError: [root/x0=0] sum of cofactors * generators  [ok]
+curve_ii_full.json: certificate (lincomb X23: multiplier of R1_W12[0] + 1) -> FAIL: FAIL TMP/perturbed2_curve_ii_full.json: CheckError: [root/x0=1/W0=0] gcd: r0 is not univariat  [ok]
+curve_ii_full.json: certificate (reduce: remainder of M:R1_W12[0] + 1) -> FAIL: FAIL TMP/perturbed3_curve_ii_full.json: CheckError: [root/x0=1/W0!=0] reduce M:R1_W12[0] mod   [ok]
+CONTROLS OK
