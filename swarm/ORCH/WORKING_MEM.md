@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 02:36.
+22:03 on merge c468a64. Written 7 Dec 02:41.
 
 ## Aim of round 17 (the user)
 
@@ -10,15 +10,14 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running** (no lanes; one referee):
-  - Referee of M146 (S2-1, invariant curves and surfaces; Opus, cores 4-13), since 01:34;
-    `swarm/.state/M146-ref.agent`. M146 ended 01:32 without the full statement, collected 7af7bf5.
-  - When an independent lane ends: `independent_lane.sh --collect <ID>`, commit, then its referee on its cores.
-- **Next, without asking:** S2-5 (valuation lemma, certificate format) once M146's referee has reported (M148's
-  has); S2-6 (formalization scoping) after S2-5. Everything else needs the user's go first (below).
-- **Ended this round:** S2, M143, M144, M145, M147, M148, M149, M151, X89 (refereed); M146 (referee running);
+- **Running:** the brief writer of M152 (S2-5, valuation lemma and certificate format; Opus, cores 0-7), since
+  02:40; `swarm/.state/M152-brief.agent`. Planned setup: in the repository, Opus xhigh, cores 0-7, 4 GB, 4 h. Launch
+  when it recommends.
+- **Next, without asking:** S2-6 (formalization scoping, Opus) after S2-5. Everything else needs the user's go first
+  (below).
+- **Ended this round:** S2, M143, M144, M145, M147, M146, M148, M149, M151, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-3 and 14-15 free, 4-13 M146's referee, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-7 M152's brief writer, 8-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -43,6 +42,8 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 - X80's `.sing` scripts lack `quit;`. X87's result.md says the exceptional jobs gave no answer; they timed out.
 - Fork B's pressure facts lack `depends_on` 5b666e97; the P2 mode at k^2 = 1 may be pinned to the wrong X17 seed
   (906451f7 instead of 05e4f39e): for a referee.
+- qslib: a helper for M146's "finishing modulo p" lemma (unit ideal mod p plus an exact zero-dimensional Gröbner
+  basis gives a proof over Q; M146 referee).
 - qslib: a shared exact printer (M151's `xl`) with a float guard (M151 referee).
 - census_merge.py: assert that all slices carry one twist flag (M132 referee). census.sh: log the jets pickle's sha256;
   census briefs need the lift test with controls (M141 addendum).
@@ -66,10 +67,11 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
   - Brief writers check lanes accepted earlier in the same round (M149 referee: M145's reduction was re-derived).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
     RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- New lane candidates awaiting the user's go: X89-a, X89-b, M145-a, M145-b, M148-a, M148-b,
-  M149-a, M151-a, M151-b (`rounds/R17/LANES.md`); suggestion of which to start and drop given 7 Dec 01:30.
+- New lane candidates awaiting the user's go: X89-a, X89-b, M145-a, M145-b, M146-a, M148-a,
+  M148-b, M149-a, M151-a, M151-b (`rounds/R17/LANES.md`); suggestion of which to start and drop given 7 Dec
+  01:30, updated 02:41.
 
 ## Notes
 
-- Next free IDs: M152 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M153 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.

@@ -1,0 +1,16 @@
+Theta3 - (A*lFF + B) = 0
+factors of A:
+[1]:
+   _[1]=-163840
+   _[2]=dl
+   _[3]=20*py+dl
+   _[4]=py
+   _[5]=-2*py+dl
+   _[6]=px
+[2]:
+   1,1,1,2,2,3
+gcd(A, B) = 1
+QSLIB_END_a3b41f2d942abc34
+
+ok: True 
+[sw] 249 min since your last sync: update the status line of swarm/M146/NOTES.md, read swarm/M146/INBOX.md, then run  swarm/sw sync M146

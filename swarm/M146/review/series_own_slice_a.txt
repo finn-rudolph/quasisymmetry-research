@@ -1,0 +1,71 @@
+slice a : lane numerators read: 32
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+    row cleared by x^1 y^1
+    row cleared by x^2 y^2
+    row cleared by x^2 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+  point 0 done (18.9s)
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+    row cleared by x^1 y^1
+    row cleared by x^2 y^2
+    row cleared by x^2 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+  point 1 done (38.0s)
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+    row cleared by x^1 y^1
+    row cleared by x^2 y^2
+    row cleared by x^2 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+    row cleared by x^3 y^2
+  point 2 done (57.3s)
+  rho_{0,3}: own / lane numerator = 1/1284505600  constant
+  rho_{1,3}: own / lane numerator = 1/25690112  constant
+  rho_{2,3}: own / lane numerator = 1/6422528  constant
+  rho_{3,3}: own / lane numerator = 1/22020096  constant
+  rho_{4,3}: own / lane numerator = 1/5505024  constant
+  rho_{5,3}: own / lane numerator = 1/917504  constant
+  rho_{6,3}: own / lane numerator = 1/3211264  constant
+  rho_{7,3}: own / lane numerator = None  [None, None, None]
+  rho_{0,4}: own / lane numerator = 1/40282095616000  constant
+  rho_{1,4}: own / lane numerator = 1/2014104780800  constant
+  rho_{2,4}: own / lane numerator = 1/4028209561600  constant
+  rho_{3,4}: own / lane numerator = 1/1150917017600  constant
+  rho_{4,4}: own / lane numerator = 1/287729254400  constant
+  rho_{5,4}: own / lane numerator = 1/5754585088  constant
+  rho_{6,4}: own / lane numerator = 1/5035261952  constant
+  rho_{7,4}: own / lane numerator = 1/230183403520  constant
+  rho_{0,5}: own / lane numerator = 1/6063583288885248000  constant
+  rho_{1,5}: own / lane numerator = 1/1010597214814208000  constant
+  rho_{2,5}: own / lane numerator = 1/505298607407104000  constant
+  rho_{3,5}: own / lane numerator = 1/54139136507904000  constant
+  rho_{4,5}: own / lane numerator = 1/13534784126976000  constant
+  rho_{5,5}: own / lane numerator = 1/281974669312000  constant
+  rho_{6,5}: own / lane numerator = 1/1515895822221312000  constant
+  rho_{7,5}: own / lane numerator = 1/866226184126464000  constant
+  rho_{0,6}: own / lane numerator = 1/4753849298486034432000000  constant
+  rho_{1,6}: own / lane numerator = 1/118846232462150860800000  constant
+  rho_{2,6}: own / lane numerator = 1/475384929848603443200000  constant
+  rho_{3,6}: own / lane numerator = 1/203736398506544332800000  constant
+  rho_{4,6}: own / lane numerator = 1/50934099626636083200000  constant
+  rho_{5,6}: own / lane numerator = 1/1697803320887869440000  constant
+  rho_{6,6}: own / lane numerator = 1/237692464924301721600000  constant
+  rho_{7,6}: own / lane numerator = 1/67912132835514777600000  constant
+slice a: own rho_{l,q} (3<=q<=6) = constant * lane's N{q}_{l} at 3 random points: True
+[sw] 254 min since your last sync: update the status line of swarm/M146/NOTES.md, read swarm/M146/INBOX.md, then run  swarm/sw sync M146

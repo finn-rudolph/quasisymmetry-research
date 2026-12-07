@@ -1,0 +1,50 @@
+M146 referee rerun (2026-12-07), swarm/M146/review/rerun_all.py on a copy scratch/M146rr (lane proof/, explore/,
+attach/rows as rows/), SW_CORES=4-13, Singular through qslib.singular.run (fail-closed). One line per job:
+ok, wall time, number of output lines, number of lines with FAIL/NOT or a Singular error. Outputs: rerun_outputs.txt.
+
+batch 1:
+structure_check  ok=True reason=rc=0 0.9s lines=1 FAIL/NOT/?=0
+fam21            ok=True reason= 0.5s lines=10 FAIL/NOT/?=0
+alllarge_top     ok=True reason=rc=0 1.0s lines=16 FAIL/NOT/?=0
+alllarge_fix     ok=True reason= 0.6s lines=26 FAIL/NOT/?=0
+inflection_lead_py ok=True reason=rc=0 1.0s lines=12 FAIL/NOT/?=0
+inflection_lead  ok=True reason= 0.1s lines=45 FAIL/NOT/?=0
+inflection_sub_py ok=True reason=rc=0 0.9s lines=13 FAIL/NOT/?=0
+inflection_sub   ok=True reason= 0.1s lines=21 FAIL/NOT/?=0
+lead_w           ok=True reason=rc=0 1.0s lines=47 FAIL/NOT/?=0
+jobs with problems: 0
+
+batch 2:
+layers5          ok=True reason=rc=0 1.0s lines=56 FAIL/NOT/?=0
+inflection_sym3  ok=True reason= 140.0s lines=141 FAIL/NOT/?=0
+theta_info       ok=True reason= 0.1s lines=44 FAIL/NOT/?=0
+series9          ok=True reason=rc=0 2.1s lines=14 FAIL/NOT/?=0
+o2pt1            ok=True reason= 47.3s lines=12 FAIL/NOT/?=0
+o2pt2            ok=True reason= 47.3s lines=12 FAIL/NOT/?=0
+layers8          ok=True reason=rc=0 1.3s lines=89 FAIL/NOT/?=0
+slice            ok=True reason= 41.0s lines=40 FAIL/NOT/?=0
+slice_b          ok=True reason= 40.7s lines=40 FAIL/NOT/?=0
+slice_test_p     ok=True reason= 26.4s lines=6 FAIL/NOT/?=0
+slice_b_test_p   ok=True reason= 26.8s lines=6 FAIL/NOT/?=0
+cert3            ok=True reason= 1.8s lines=10 FAIL/NOT/?=0
+cert3_b          ok=True reason= 1.5s lines=10 FAIL/NOT/?=0
+cert3_p2         ok=True reason= 1.7s lines=10 FAIL/NOT/?=0
+cert3_b_p2       ok=True reason= 1.5s lines=10 FAIL/NOT/?=0
+o4slice          ok=True reason= 0.6s lines=13 FAIL/NOT/?=0
+bopen            ok=True reason= 161.3s lines=3 FAIL/NOT/?=0
+jobs with problems: 0
+
+batch 2b:
+slice_test_q4    ok=True reason= 6.5s lines=3 FAIL/NOT/?=0
+bopen_p2         ok=True reason= 152.6s lines=3 FAIL/NOT/?=0
+jobs with problems: 0
+
+batch 3:
+minors3          ok=True reason= 241.8s lines=5 FAIL/NOT/?=0
+layers5          ok=True reason=rc=0 0.7s lines=56 FAIL/NOT/?=0
+inflection_sym4  ok=True reason= 1826.3s lines=162 FAIL/NOT/?=0   (regenerated inflection_theta.txt byte-identical to the lane's inflection_theta4.txt)
+jobs with problems: 0
+
+batch 4:
+rank6            ok=True reason=rc=0 36.3s lines=20 FAIL/NOT/?=0
+jobs with problems: 0

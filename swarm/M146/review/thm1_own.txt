@@ -1,0 +1,23 @@
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+field from own.py: A 34 terms, De 142 terms (0.4s)
+family 1: denominator 16*d0*t**2*(c0*t + kap)
+family 1: denominator 256*d0**2*t**3*(c0*t + kap)
+family 1: 27 coefficient polynomials in ['c0', 'd0', 'dl', 'hF', 'hFF', 'kap', 'lFF', 'lFG', 'lGG', 'omG'] (3.8s)
+family 2: denominator 16*c0*t**2*(d0*t + kap)
+family 2: denominator 256*c0**2*t**3*(d0*t + kap)
+family 2: 27 coefficient polynomials in ['c0', 'd0', 'dl', 'hF', 'hFF', 'kap', 'lFF', 'lFG', 'lGG', 'omG'] (7.1s)
+family 1, step 1: kap*(16*d0*kap+1) and d0*kap*(208*d0*kap-5) are (multiples of) coefficients: True True
+   so kap = 0 (else 16*d0*kap = -1 and 208*d0*kap = 5, but 208 = 13*16 and -13 != 5)
+family 1, step 2: c0*d0^2*dl is (a multiple of) a coefficient: True; at kap = 0, c0 != 0 (c, d != 0), so dl = 0
+family 1, step 3: at kap = dl = 0, multiples of c0*d0*(c0 + d0) and of (17*c0-3*d0) times a monomial in c0, d0 occur: True True
+   so c0 = -d0 and 17*c0 = 3*d0, hence 20*d0 = 0: contradiction with c0*d0 != 0
+family 2, step 1: kap*(16*c0*kap+1) and c0*kap*(208*c0*kap-5) are (multiples of) coefficients: True True
+   so kap = 0 (else 16*c0*kap = -1 and 208*c0*kap = 5, but 208 = 13*16 and -13 != 5)
+family 2, step 2: d0*c0^2*dl is (a multiple of) a coefficient: True; at kap = 0, d0 != 0 (c, d != 0), so dl = 0
+family 2, step 3: at kap = dl = 0, multiples of c0*d0*(c0 + d0) and of (17*d0-3*c0) times a monomial in c0, d0 occur: True True
+   so c0 = -d0 and 17*d0 = 3*c0, hence 20*c0 = 0: contradiction with c0*d0 != 0
+THEOREM 1 STEP 3 RE-DERIVED (no constant value, no hypothesis on dl or hF): True
+done 13.8s
+[sw] 241 min since your last sync: update the status line of swarm/M146/NOTES.md, read swarm/M146/INBOX.md, then run  swarm/sw sync M146

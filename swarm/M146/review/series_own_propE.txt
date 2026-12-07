@@ -1,0 +1,100 @@
+seed 1 : dl = -1  x0 = -7/3  y0 = -3/2  phi = 2
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+ point 0: a0=7/2 u0=5/4 eta0=4; v0 solved = 2159/3360; lane's Lambda~ at it = 0 (18.1s)
+   R0: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -37421731106106253/269746176000; rho_4 = 202633153627486723/552440168448; exact: True
+   R1: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -37421731106106253/269746176000; rho_4 = -13178956611531488853619/1450155442176000; exact: True
+   R2: pole order (table 4, found 1); rho_q = 0 for q in [0, 1, 2]; rho_3 = -37421731106106253/44957696000; rho_4 = 17843082051595753056143/1812694302720000; exact: True
+   R3: pole order (table 8, found 5); rho_q = 0 for q in [0, 1, 2]; rho_3 = -711012891016018807/1618477056000; rho_4 = -335801537222150825542877/87009326530560000; exact: True
+   R4: pole order (table 7, found 4); rho_q = 0 for q in [0, 1, 2]; rho_3 = -711012891016018807/404619264000; rho_4 = -335801537222150825542877/21752331632640000; exact: True
+   R5: pole order (table 6, found 3); rho_q = 0 for q in [0, 1, 2]; rho_3 = -112265193318318759/44957696000; rho_4 = -42020807610736372733209/2416925736960000; exact: True
+   R6: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -112265193318318759/89915392000; rho_4 = 26783071404495347247/23018340352000; exact: True
+   R7: pole order (table 4, found 0); rho_q = 0 for q in [0, 1, 2, 3]; rho_3 = 0; rho_4 = -21019335939002731400999/9667702947840000; exact: True
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+ point 1: a0=7/2 u0=7/5 eta0=-3/4; v0 solved = 829/1680; lane's Lambda~ at it = 0 (33.9s)
+   R0: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48083085444848941/505774080000; rho_4 = 33853002213231535608409/169940090880000000; exact: True
+   R1: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48083085444848941/505774080000; rho_4 = -966540691067429493340681/169940090880000000; exact: True
+   R2: pole order (table 4, found 1); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48083085444848941/84295680000; rho_4 = 44144017005163297175837/8497004544000000; exact: True
+   R3: pole order (table 8, found 5); rho_q = 0 for q in [0, 1, 2]; rho_3 = -913578623452129879/3034644480000; rho_4 = -1143023903241770446813439/407856218112000000; exact: True
+   R4: pole order (table 7, found 4); rho_q = 0 for q in [0, 1, 2]; rho_3 = -913578623452129879/758661120000; rho_4 = -1143023903241770446813439/101964054528000000; exact: True
+   R5: pole order (table 6, found 3); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48083085444848941/28098560000; rho_4 = -745034435044502380283519/56646696960000000; exact: True
+   R6: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48083085444848941/56197120000; rho_4 = -3844136775530034135591/6294077440000000; exact: True
+   R7: pole order (table 4, found 0); rho_q = 0 for q in [0, 1, 2, 3]; rho_3 = 0; rho_4 = -290455924448464306295089/226586787840000000; exact: True
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+ point 2: a0=7/2 u0=7/5 eta0=-3/4; v0 solved = 829/1680; lane's Lambda~ at it = 0 (49.7s)
+   R0: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48085045319408941/505774080000; rho_4 = 33852144380878255608409/169940090880000000; exact: True
+   R1: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48085045319408941/505774080000; rho_4 = -966559948249568373340681/169940090880000000; exact: True
+   R2: pole order (table 4, found 1); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48085045319408941/84295680000; rho_4 = 44142684323021703575837/8497004544000000; exact: True
+   R3: pole order (table 8, found 5); rho_q = 0 for q in [0, 1, 2]; rho_3 = -913615861068769879/3034644480000; rho_4 = -1143090632263362306013439/407856218112000000; exact: True
+   R4: pole order (table 7, found 4); rho_q = 0 for q in [0, 1, 2]; rho_3 = -913615861068769879/758661120000; rho_4 = -1143090632263362306013439/101964054528000000; exact: True
+   R5: pole order (table 6, found 3); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48085045319408941/28098560000; rho_4 = -745084941949176172283519/56646696960000000; exact: True
+   R6: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -48085045319408941/56197120000; rho_4 = -3846531149538354135591/6294077440000000; exact: True
+   R7: pole order (table 4, found 0); rho_q = 0 for q in [0, 1, 2, 3]; rho_3 = 0; rho_4 = -290456582661271474295089/226586787840000000; exact: True
+rho_{l,q} = 0 for q <= 2 (all rows), rho_{7,3} = 0, pole orders <= table, all exact: True
+ratios rho_{l,3}/rho_{0,3}, l=1..6, at the three points (same dl, x0, y0):
+    ['1', '6', '19/6', '38/3', '18', '9']
+    ['1', '6', '19/6', '38/3', '18', '9']
+    ['1', '6', '19/6', '38/3', '18', '9']
+ratios independent of the point and of the other constants: True
+ratio / gamma_l (gamma_1 = 5dl-4y0, gamma_3 = gamma_4 = 5dl-16y0, else 1): ['1', '6', '1/6', '2/3', '18', '9']
+d rho_{0,3} / d lFF = -31/8 ; lane's coefficient of lFF in Theta3 times c_0 = -dl(20y0+dl)/8 = -31/8 : True
+   lane's Theta3 at the point: 37421731106106253/1800 ; own rho_{0,3}*2^18*5*x0^3*y0^2*phi^2: 37421731106106253/1800 : True
+   lane's Theta3 at the point: 48083085444848941/3375 ; own rho_{0,3}*2^18*5*x0^3*y0^2*phi^2: 48083085444848941/3375 : True
+   lane's Theta3 at the point: 48085045319408941/3375 ; own rho_{0,3}*2^18*5*x0^3*y0^2*phi^2: 48085045319408941/3375 : True
+done 49.7s
+[sw] 247 min since your last sync: update the status line of swarm/M146/NOTES.md, read swarm/M146/INBOX.md, then run  swarm/sw sync M146
+seed 2 : dl = -8  x0 = -7/3  y0 = -4/3  phi = -16/3
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+ point 0: a0=-1 u0=-9/2 eta0=1/2; v0 solved = 6719/560; lane's Lambda~ at it = 0 (17.1s)
+   R0: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -2639757044101647173/8534937600000; rho_4 = -772866878618733954313319/509820272640000000; exact: True
+   R1: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = 34316841573321413249/3200601600000; rho_4 = 255218743721010551250011/27311800320000000; exact: True
+   R2: pole order (table 4, found 1); rho_q = 0 for q in [0, 1, 2]; rho_3 = -2639757044101647173/1600300800000; rho_4 = 16452791477747512890959/28677390336000000; exact: True
+   R3: pole order (table 8, found 5); rho_q = 0 for q in [0, 1, 2]; rho_3 = -2639757044101647173/1028764800000; rho_4 = -7719651515876628654780119/860321710080000000; exact: True
+   R4: pole order (table 7, found 4); rho_q = 0 for q in [0, 1, 2]; rho_3 = -2639757044101647173/257191200000; rho_4 = -7719651515876628654780119/215080427520000000; exact: True
+   R5: pole order (table 6, found 3); rho_q = 0 for q in [0, 1, 2]; rho_3 = 2639757044101647173/200037600000; rho_4 = -97090660333174018022147/23897825280000000; exact: True
+   R6: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -2639757044101647173/1200225600000; rho_4 = 1710194187345039442497401/215080427520000000; exact: True
+   R7: pole order (table 4, found 0); rho_q = 0 for q in [0, 1, 2, 3]; rho_3 = 0; rho_4 = 191450882881243889290379/95591301120000000; exact: True
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+ point 1: a0=-3 u0=4 eta0=-8/3; v0 solved = -211/16; lane's Lambda~ at it = 0 (33.5s)
+   R0: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67834536385241/92897280; rho_4 = -2912590407676942697/1109812838400; exact: True
+   R1: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -881848973008133/34836480; rho_4 = 1995018306337872691/416179814400; exact: True
+   R2: pole order (table 4, found 1); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67834536385241/17418240; rho_4 = 1337190989893498567/104044953600; exact: True
+   R3: pole order (table 8, found 5); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67834536385241/11197440; rho_4 = -45268474926621423097/1872809164800; exact: True
+   R4: pole order (table 7, found 4); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67834536385241/2799360; rho_4 = -45268474926621423097/468202291200; exact: True
+   R5: pole order (table 6, found 3); rho_q = 0 for q in [0, 1, 2]; rho_3 = -67834536385241/2177280; rho_4 = -10572915425708968103/156067430400; exact: True
+   R6: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67834536385241/13063680; rho_4 = 2065360471665449407/52022476800; exact: True
+   R7: pole order (table 4, found 0); rho_q = 0 for q in [0, 1, 2, 3]; rho_3 = 0; rho_4 = 2610003266191712047/624269721600; exact: True
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+ point 2: a0=-3 u0=4 eta0=-8/3; v0 solved = -211/16; lane's Lambda~ at it = 0 (49.9s)
+   R0: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67831315946201/92897280; rho_4 = -2912667721747880297/1109812838400; exact: True
+   R1: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = -881807107300613/34836480; rho_4 = 1995570360191261491/416179814400; exact: True
+   R2: pole order (table 4, found 1); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67831315946201/17418240; rho_4 = 1337103895596922567/104044953600; exact: True
+   R3: pole order (table 8, found 5); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67831315946201/11197440; rho_4 = -45266541398555784697/1872809164800; exact: True
+   R4: pole order (table 7, found 4); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67831315946201/2799360; rho_4 = -45266541398555784697/468202291200; exact: True
+   R5: pole order (table 6, found 3); rho_q = 0 for q in [0, 1, 2]; rho_3 = -67831315946201/2177280; rho_4 = -10572197888356878503/156067430400; exact: True
+   R6: pole order (table 5, found 2); rho_q = 0 for q in [0, 1, 2]; rho_3 = 67831315946201/13063680; rho_4 = 2065238464506665407/52022476800; exact: True
+   R7: pole order (table 4, found 0); rho_q = 0 for q in [0, 1, 2, 3]; rho_3 = 0; rho_4 = 2609854716009209647/624269721600; exact: True
+rho_{l,q} = 0 for q <= 2 (all rows), rho_{7,3} = 0, pole orders <= table, all exact: True
+ratios rho_{l,3}/rho_{0,3}, l=1..6, at the three points (same dl, x0, y0):
+    ['-104/3', '16/3', '224/27', '896/27', '-128/3', '64/9']
+    ['-104/3', '16/3', '224/27', '896/27', '-128/3', '64/9']
+    ['-104/3', '16/3', '224/27', '896/27', '-128/3', '64/9']
+ratios independent of the point and of the other constants: True
+ratio / gamma_l (gamma_1 = 5dl-4y0, gamma_3 = gamma_4 = 5dl-16y0, else 1): ['1', '16/3', '-4/9', '-16/9', '-128/3', '64/9']
+d rho_{0,3} / d lFF = -104/3 ; lane's coefficient of lFF in Theta3 times c_0 = -dl(20y0+dl)/8 = -104/3 : True
+   lane's Theta3 at the point: 86499558821122774564864/332150625 ; own rho_{0,3}*2^18*5*x0^3*y0^2*phi^2: 86499558821122774564864/332150625 : True
+   lane's Theta3 at the point: -108917302325307277312/177147 ; own rho_{0,3}*2^18*5*x0^3*y0^2*phi^2: -108917302325307277312/177147 : True
+   lane's Theta3 at the point: -108912131485330604032/177147 ; own rho_{0,3}*2^18*5*x0^3*y0^2*phi^2: -108912131485330604032/177147 : True
+done 49.9s
+[sw] 248 min since your last sync: update the status line of swarm/M146/NOTES.md, read swarm/M146/INBOX.md, then run  swarm/sw sync M146

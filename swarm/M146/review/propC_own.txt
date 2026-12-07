@@ -1,0 +1,37 @@
+C3: coefficient of r2 and of s2: 8*ti*c*d
+W11/i: coefficient of De: 32*c*d
+C3 and W11 vanish on the solved field
+Dt: degree 2 (coordinate degree 1); top part constants after t = T/dl: []
+Dc: degree 2 (coordinate degree 1); top part constants after t = T/dl: []
+Dd: degree 2 (coordinate degree 1); top part constants after t = T/dl: []
+Da: degree 2 (coordinate degree 1); top part constants after t = T/dl: []
+Du: degree 2 (coordinate degree 1); top part constants after t = T/dl: []
+Dv: degree 2 (coordinate degree 1); top part constants after t = T/dl: []
+De: degree 3 (coordinate degree 2); top part constants after t = T/dl: []
+(1) field: degree raised by <= 1, top part constant-free in (T, c, d, a, u, v, e): True
+R0: degree 8; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 127 (1.7s)
+R1: degree 8; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 277 (3.2s)
+R2: degree 7; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 273 (4.4s)
+R3: degree 11; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 576 (11.3s)
+R4: degree 10; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 573 (17.6s)
+R5: degree 9; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 513 (23.9s)
+R6: degree 8; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 571 (29.7s)
+R7: degree 7; top/(dl^-nu T^nu c d) polynomial: True; constants in it: []; terms 574 (36.2s)
+(2) rows: top parts = dl^-nu T^nu c d P_l with P_l constant-free: True
+    P_0: eta^2 coefficient -16
+(3) from F_T, F_c, F_d (divided by T, c, d): {'a': (-T + 2*c + 2*d - mu)/2, 'u': -T - 2*c + 2*d + mu, 'v': T + 2*c - 2*d + mu}
+    from F_u - F_v: 2 eta = -6*mu*(T + 2*c - 2*d)
+    mu = 0: Groebner basis of the remaining equations with w T c d = 1 (lex w > T > c > d):
+        1
+    mu = 0: unit ideal: True
+    mu = 1: Groebner basis of the remaining equations with w T c d = 1 (lex w > T > c > d):
+        3364*d + 370*w + 1711
+        1073*T - 928*d - 472
+        58*c + 58*d + 59
+        116*d**2 + 118*d - 29
+    mu = 1: 2 solutions
+       T = -8*sqrt(5)/29, c = -59/116 + 37*sqrt(5)/116, d = -37*sqrt(5)/116 - 59/116:  P_0 = -768
+       T = 8*sqrt(5)/29, c = -37*sqrt(5)/116 - 59/116, d = -59/116 + 37*sqrt(5)/116:  P_0 = -768
+    mu = 1, P_0 added: unit ideal: True ; P_0 nonzero at every ray solution: True
+done 37.8s
+[sw] 258 min since your last sync: update the status line of swarm/M146/NOTES.md, read swarm/M146/INBOX.md, then run  swarm/sw sync M146
