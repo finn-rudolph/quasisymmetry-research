@@ -51,9 +51,6 @@ absorb the old candidates 3-5:
 - M148-a. **Dominance proof for the graph:** a short development lane that turns M148's main line (Props. 1-4,
   Lemmas 5-6, Prop. 6) into the project's dominance proof with certificate files; optionally exclude the three a = 0
   types with the field and (K3) alone (the lane's "parabola bundle" lead, §9). [`swarm/M148/REVIEW.md`]
-- M148-b. **M148's technique on surfaces:** give M146's surface problem M148's Prop. 1 and the t = ∞ argument.
-  M146's referee: not promising for what is open (no fibre at infinity when S is finite over its position image);
-  the one plausible use is folded into M146-a. [`swarm/M148/REVIEW.md`; `swarm/M146/REVIEW.md`]
 - M151-a. **Level 4 against the literature:** repeat M151's Results A/B at level 4: is level 4 the same as QS through
   r³ in some flux label? About an hour. [`swarm/M151/REVIEW.md`, Next steps]
 - M151-b. **Result D exact:** a symbolic proof that JSL's corrected condition is the elimination of the three
@@ -63,8 +60,10 @@ absorb the old candidates 3-5:
   [`swarm/M149/REVIEW.md`]
 - M153-a. **Analyticity-free top layer:** write M153's analyticity-free, ψ-free top layer and the C^k interface of
   the inputs (C1)-(C3), (C5), (C6) into M147's composition text; about 1-2 h. [`swarm/M153/REVIEW.md`, Next steps]
-- M153-b. **Lean pilots:** M153's pilots P1-P3 and a calibration pilot (formalize F1, measure Lean lines per word);
+- M153-b. **Lean pilots** (parked: no Lean this round, the user, 7 Dec): M153's pilots P1-P3 and a calibration pilot (formalize F1, measure Lean lines per word);
   needs a Lean toolchain installed (the user's call). [`swarm/M153/scoping.tex` Sec. 3.4; `swarm/M153/REVIEW.md`]
+- T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec): a minimal runner in the
+  independent-lane package that stops on Singular's `?` error lines, like `qslib.singular.run`. [`swarm/M149/REVIEW.md`]
 - M152-a. **The remaining certificates:** regenerate the leaves M152 did not reach (types (i) and (iii), alt. 1, alt. 3,
   [90f798f4], [0e11e0c0], [1acb4528], [0d12eb98] 5(a), 5(b), [866bc8b6]) in M152's format; D-regular leaves in the
   congruence chart with true-jet rows; the alt. 2 pattern for the other mod-p closings; X75's cubic for [a5f03b8f];

@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 07:57.
+22:03 on merge c468a64. Written 7 Dec 08:10.
 
 ## Aim of round 17 (the user)
 
@@ -11,8 +11,8 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 ## Now
 
 - **Running:** nothing. No lanes, no referees, no cluster jobs.
-- **Next:** S2's follow-ups are all done (S2-7 dropped); every new lane needs the user's go first (below). Installing a proof
-  assistant (elan, mathlib cache) is the user's call (M153's brief writer).
+- **Next (the user's go, 7 Dec):** M146-a, M152-a, M153-a. Models and time limits go to the user before their brief
+  writers start (proposed 08:10: M146-a Fable 4 h, M152-a Opus 4 h, M153-a Opus 2 h). S2's follow-ups are all done.
 - **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
 - **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs.
@@ -22,9 +22,8 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Decisions of the user
 
-- New lanes: the standing go covers only S2's follow-ups. Any other new lane (X89-a, X89-b, M145-a, M145-b, a
-  referee's or lane's suggestion) needs the user's go before its brief writer starts. A lane whose brief writer
-  recommends launching is launched without asking.
+- New lanes: every new lane needs the user's go before its brief writer starts; a lane whose brief writer recommends
+  launching is launched without asking. Dropped by the user: M148-b (7 Dec). No Lean this round (7 Dec).
 - Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Literature lanes run in the repository. An independent lane that needs Python gets its tools as an environment in
   its own directory (HOWTO). PDFs are build products, never committed.
@@ -61,15 +60,14 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 - Rule suggestions:
   - `rules/INDEPENDENT_LANE.md`: save cited outputs as `.txt`, since `.gitignore` ignores `*.out`, `*.log`, `*.pkl`
     (M148's and M149's cited outputs are not in git; their referees).
-  - A fail-closed Singular runner in the independent-lane package (M149 referee: a `?` error line went unnoticed).
-  - Brief writers check lanes accepted earlier in the same round (M149 referee: M145's reduction was re-derived).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
     RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- New lane candidates awaiting the user's go: X89-a, X89-b, M145-a, M145-b, M146-a, M148-a,
-  M148-b, M149-a, M151-a, M151-b, M152-a, M153-a, M153-b (`rounds/R17/LANES.md`); suggestion of which to start and drop given 7 Dec
-  01:30, updated 02:41, 06:28 and 07:36.
+- Other lane candidates (`rounds/R17/LANES.md`): X89-a, X89-b, M145-a, M145-b, M148-a, M149-a, M151-a, M151-b, T-a
+  (Singular runner, tooling); M153-b parked (no Lean this round).
 
 ## Notes
 
+- My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
+  bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
 - Next free IDs: M154 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
