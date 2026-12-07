@@ -1,0 +1,29 @@
+== neg hFFGG
+[   8.0s] FAIL transport identity B.grad S = h_G S + det(grad F, grad R, B) - w_G R at degree 3 (real engine)
+[  33.4s] FAIL L5_H04: real engine = file, difference exactly 0 (2417 terms in the file; diff 1)
+[  33.4s] FAIL L5_H13: real engine = file, difference exactly 0 (2269 terms in the file; diff 2)
+[  33.4s] FAIL L5_H22: real engine = file, difference exactly 0 (2281 terms in the file; diff 3)
+[  33.4s] FAIL L5_H31: real engine = file, difference exactly 0 (2269 terms in the file; diff 2)
+[  33.4s] FAIL L5_H40: real engine = file, difference exactly 0 (2417 terms in the file; diff 1)
+[  36.2s] FAIL (17) L5_H22 with c_5 free = file
+[  36.2s] 7 CHECKS FAIL: transport identity B.grad S = h_G S + det(grad F, grad R, B) - w_G R at degree 3 (real engine); L5_H04: real engine = file, difference exactly 0 (2417 terms in the file; diff 1); L5_H13: real engine = file, difference exactly 0 (2269 terms in the file; diff 2); L5_H22: real engine = file, difference exactly 0 (2281 terms in the file; diff 3); L5_H31: real engine = file, difference exactly 0 (2269 terms in the file; diff 2); L5_H40: real engine = file, difference exactly 0 (2417 terms in the file; diff 1); (17) L5_H22 with c_5 free = file
+exit 1
+== neg Qconj
+[  16.5s] FAIL C3: real engine = file, difference exactly 0 (35 terms in the file; diff 48)
+[  16.5s] FAIL L4_W11: real engine = file, difference exactly 0 (126 terms in the file; diff 176)
+[  16.5s] FAIL L4_H03: real engine = file, difference exactly 0 (363 terms in the file; diff 564)
+[  16.5s] FAIL L4_H12: real engine = file, difference exactly 0 (331 terms in the file; diff 502)
+[  16.5s] FAIL L4_H21: real engine = file, difference exactly 0 (331 terms in the file; diff 502)
+[  16.5s] FAIL L4_H30: real engine = file, difference exactly 0 (363 terms in the file; diff 564)
+[  16.5s] FAIL L5_W12: real engine = file, difference exactly 0 (990 terms in the file; diff 1504)
+[  16.5s] FAIL L5_W21: real engine = file, difference exactly 0 (990 terms in the file; diff 1504)
+[  16.5s] FAIL L5_H04: real engine = file, difference exactly 0 (2417 terms in the file; diff 3842)
+[  16.5s] FAIL L5_H13: real engine = file, difference exactly 0 (2269 terms in the file; diff 3628)
+[  16.5s] FAIL L5_H22: real engine = file, difference exactly 0 (2281 terms in the file; diff 3580)
+[  16.5s] FAIL L5_H31: real engine = file, difference exactly 0 (2269 terms in the file; diff 3628)
+[  16.5s] FAIL L5_H40: real engine = file, difference exactly 0 (2417 terms in the file; diff 3842)
+[  16.9s] FAIL (17) L5_W12 with c_5 free = file
+[  17.3s] FAIL (17) L5_W21 with c_5 free = file
+[  17.8s] FAIL (17) L5_H22 with c_5 free = file
+[  17.8s] 16 CHECKS FAIL: C3: real engine = file, difference exactly 0 (35 terms in the file; diff 48); L4_W11: real engine = file, difference exactly 0 (126 terms in the file; diff 176); L4_H03: real engine = file, difference exactly 0 (363 terms in the file; diff 564); L4_H12: real engine = file, difference exactly 0 (331 terms in the file; diff 502); L4_H21: real engine = file, difference exactly 0 (331 terms in the file; diff 502); L4_H30: real engine = file, difference exactly 0 (363 terms in the file; diff 564); L5_W12: real engine = file, difference exactly 0 (990 terms in the file; diff 1504); L5_W21: real engine = file, difference exactly 0 (990 terms in the file; diff 1504); L5_H04: real engine = file, difference exactly 0 (2417 terms in the file; diff 3842); L5_H13: real engine = file, difference exactly 0 (2269 terms in the file; diff 3628); L5_H22: real engine = file, difference exactly 0 (2281 terms in the file; diff 3580); L5_H31: real engine = file, difference exactly 0 (2269 terms in the file; diff 3628); L5_H40: real engine = file, difference exactly 0 (2417 terms in the file; diff 3842); (17) L5_W12 with c_5 free = file; (17) L5_W21 with c_5 free = file; (17) L5_H22 with c_5 free = file
+exit 1

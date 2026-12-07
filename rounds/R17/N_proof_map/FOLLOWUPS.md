@@ -8,7 +8,7 @@ open item here (the user, 6 Dec).
 |---|---|---|---|
 | (X89) | N = 0 uniformly (threefold half; not planned by S2) | X89 | ended 22:05 (claims N = 0, CLAIM); referee running |
 | S2-1 | One argument for invariant curves and surfaces | M146 (independent, Fable) | running since 6 Dec 21:57 |
-| S2-2 | The rows, certified and written down | M145 (Opus) | ended 22:20 (`swarm/M145/hierarchy.md`, checker; CLAIM); referee running |
+| S2-2 | The rows, certified and written down | M145 (Opus) | done: `swarm/M145/hierarchy.md` ACCEPTED (exact); [c0286807] ACCEPTED at the merge |
 | S2-3 | Geometric dominance (X88 open question 2) | M148 (independent, Fable) | running since 6 Dec 22:36 |
 | S2-4 | The composition as a short text | M147 (Opus) | done: `swarm/M147/composition.tex`, ACCEPTED (referee) |
 | S2-5 | A valuation lemma and a certificate format | - | open; after S2-1 to S2-3 |

@@ -1,4 +1,4 @@
-Last updated 2026-12-06 22:36 by the orchestrator
+Last updated 2026-12-06 22:42 by the orchestrator
 
 # Round 17: lanes
 
@@ -40,10 +40,11 @@ absorb the old candidates 3-5:
 - S2-7. **The top-degree limit system** (old candidate 3). Only if X89 fails.
 - S2-8. Brief writer for M150 (independent, Fable, 3 h, web) running since 6 Dec 22:21.
   **A literature reading lane** (independent, reading only): which statements could be cited.
-- M145-a. **Rerun (T)'s generators with the four genuine rows** instead of the eight (X88's `top.py`); fibre-length
+- M145-a. **Rerun (T)'s generators with the four genuine rows** (the referee agrees: does the degree bound (V) hold?) instead of the eight (X88's `top.py`); fibre-length
   bounds at a fixed derivative order may change. After M145's referee. [`swarm/M145/result.md`, next steps]
-- M145-b. **Level 6:** extend the hierarchy, where the H row can again be chosen free of the multipole (H23).
-  [`swarm/M145/result.md`]
+- M145-b. **Level 6:** extend the hierarchy and certify the level-6 rows [195cd454] (no referee grade) symbolically:
+  the lane's checker to level 6 against a regenerated `res_L6.json`, the referee's engine as second derivation (about
+  4 GB or the cluster). [`swarm/M145/result.md`; `swarm/M145/REVIEW.md`, Next steps 1]
 - S2-9. Brief writer for M149 (independent, Fable, 4 h) running since 6 Dec 22:12.
   **Exploratory: use the closed axis earlier** (no non-stationary periodic real solution at level 5). Low
   probability, high payoff.
@@ -61,6 +62,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | M143 | Question A on flat tubes [d1f7594a]: does real (R5) at h_F != 0 with X80's Killing from the axis settle it? (reading check) | in the repository, started as checking agent Q1 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:24) | ENDED: Question A answered yes, composition ACCEPTED (referee; exact through [a282cf5c]); merge: [d1f7594a] proved, a new local-form fact, [79ea58dd]'s citation (M126 Thm 3, not 4) (`swarm/M143/REVIEW.md`). Usage: Q1 194k tokens, 34 tools, 10 min; referee 230k tokens, 47 tools, 12 min |
 | M144 | The status of [9ff16166], (N) near the circle without a tube bound: does (N) give it; is the stated equivalence right? (reading check) | in the repository, started as checking agent Q2 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:28) | ENDED: field form follows from (N), ACCEPTED; new: closed axis, W h_F != 0 => Killing circle, ACCEPTED; "equivalently" rejected; supersede [9ff16166] by the split (F) proved, (L) open, (D) open, amended; (T) at h_F = 0 => (D) in outline (`swarm/M144/REVIEW.md`). Usage: Q2 206k tokens, 44 tools, 13 min; referee 188k tokens, 34 tools, 10 min |
 | M147 | The composition (N) <= (T) at h_F != 0 as a self-contained text of about 5 pages; decide S2's prunings (S2-4) | in the repository, Opus xhigh (the user), cores 14-15 shared, 1 GB | 2026-12-06 21:48, 2 h | ENDED: composition text `swarm/M147/composition.tex` (7 pages): (N) <= (T) ACCEPTED, stronger form ACCEPTED, (T) at h_F = 0 => (D) ACCEPTED as an implication; prunings decided; merge items A-F in `swarm/M147/REVIEW.md`. Usage: lane 283k tokens, 76 tools, 22 min; referee 246k tokens, 70 tools, 15 min |
-| M145 | The rows of levels 3-5 certified and written down: a text from the QS germ to the rows in X60's tube form, with a matching checker (S2-2) | in the repository, Opus xhigh, cores 14-15 shared, 1 GB | 2026-12-06 21:51, 3 h | REFEREE: ended 22:20: `hierarchy.md` (QS germ to the rows) with an aligned checker, all rows agree; genuine rows by hand; four of the eight rows suffice for (T) (CLAIM); referee running since 22:21 |
+| M145 | The rows of levels 3-5 certified and written down: a text from the QS germ to the rows in X60's tube form, with a matching checker (S2-2) | in the repository, Opus xhigh, cores 14-15 shared, 1 GB | 2026-12-06 21:51, 3 h | ENDED: `swarm/M145/hierarchy.md` ACCEPTED (exact) with a second engine of the referee's own: [c0286807] (the level-4/5 rows) can be graded ACCEPTED (exact); genuine rows and the four-row corollary ACCEPTED (`swarm/M145/REVIEW.md`). Usage: lane 290k tokens, 57 tools, 29 min; referee: see below |
 | M146 | One argument for invariant curves and surfaces at w_0 h_F != 0 (`statements/invariant_curves_surfaces.md`), replacing the algebraic orbits and the surface chain (S2-1) | independent (`~/Code/lanes/M146/`), Fable xhigh, cores 14-15 shared, 2 GB | 2026-12-06 21:57, 4 h | RUNNING: brief `swarm/M146/BRIEF.md` (first test: surfaces over a curve of positions excluded, exact, any h_F) |
 | M148 | Geometric dominance: every invariant threefold dominates the positions (`statements/threefold_dominance.md`), replacing X78 verdict 1's computed cases (S2-3) | independent (`~/Code/lanes/M148/`), Fable xhigh, cores 10-13, 1.5 GB | 2026-12-06 22:36, 3 h | RUNNING: brief `swarm/M148/BRIEF.md` (first test: the velocity boundary alone cannot finish on X78's special surface types) |

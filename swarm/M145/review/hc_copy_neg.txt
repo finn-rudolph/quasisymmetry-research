@@ -1,0 +1,57 @@
+== neg hFFGG
+[ 37.3s] (4) FAIL: degree 3: 10 terms
+[ 41.0s] (13) FAIL: L5_H04 differs by 1 terms
+[ 41.0s] (13) FAIL: L5_H13 differs by 2 terms
+[ 41.0s] (13) FAIL: L5_H22 differs by 3 terms
+[ 41.0s] (13) FAIL: L5_H31 differs by 2 terms
+[ 41.0s] (13) FAIL: L5_H40 differs by 1 terms
+[ 43.6s] (17) FAIL: genuine rows differ from the files
+[ 43.6s] 7 CHECKS FAIL: (4) degree 3: 10 terms; (13) L5_H04 differs by 1 terms; (13) L5_H13 differs by 2 terms; (13) L5_H22 differs by 3 terms; (13) L5_H31 differs by 2 terms; (13) L5_H40 differs by 1 terms; (17) genuine rows differ from the files
+exit 1
+== neg laplace
+[ 27.5s] (4) FAIL: degree 1: 4 terms
+[ 29.9s] (4) FAIL: degree 2: 72 terms
+[ 33.0s] (4) FAIL: degree 3: 948 terms
+[ 33.1s] (15) FAIL: R_2 not proportional to F_1^2
+[ 34.9s] (13) FAIL: C3 differs by 7 terms
+[ 34.9s] (13) FAIL: L4_W11 differs by 32 terms
+[ 34.9s] (13) FAIL: L4_H03 differs by 85 terms
+[ 34.9s] (13) FAIL: L4_H12 differs by 76 terms
+[ 34.9s] (13) FAIL: L4_H21 differs by 76 terms
+[ 34.9s] (13) FAIL: L4_H30 differs by 85 terms
+[ 34.9s] (13) FAIL: L5_W12 differs by 239 terms
+[ 34.9s] (13) FAIL: L5_W21 differs by 239 terms
+[ 34.9s] (13) FAIL: L5_H04 differs by 680 terms
+[ 34.9s] (13) FAIL: L5_H13 differs by 624 terms
+[ 34.9s] (13) FAIL: L5_H22 differs by 567 terms
+[ 34.9s] (13) FAIL: L5_H31 differs by 624 terms
+[ 34.9s] (13) FAIL: L5_H40 differs by 680 terms
+[ 36.2s] (16) FAIL: degree 3: 958 terms on the files
+[ 36.2s] (17) FAIL: genuine rows differ from the files
+[ 36.2s] 19 CHECKS FAIL: (4) degree 1: 4 terms; (4) degree 2: 72 terms; (4) degree 3: 948 terms; (15) R_2 not proportional to F_1^2; (13) C3 differs by 7 terms; (13) L4_W11 differs by 32 terms; (13) L4_H03 differs by 85 terms; (13) L4_H12 differs by 76 terms; (13) L4_H21 differs by 76 terms; (13) L4_H30 differs by 85 terms; (13) L5_W12 differs by 239 terms; (13) L5_W21 differs by 239 terms; (13) L5_H04 differs by 680 terms; (13) L5_H13 differs by 624 terms; (13) L5_H22 differs by 567 terms; (13) L5_H31 differs by 624 terms; (13) L5_H40 differs by 680 terms; (16) degree 3: 958 terms on the files; (17) genuine rows differ from the files
+exit 1
+== neg area
+[ 11.4s] (4) FAIL: degree 2: 26 terms
+[ 14.9s] (4) FAIL: degree 3: 736 terms
+[ 18.3s] (13) FAIL: L4_W11 differs by 4 terms
+[ 18.3s] (13) FAIL: L4_H03 differs by 7 terms
+[ 18.3s] (13) FAIL: L4_H12 differs by 2 terms
+[ 18.3s] (13) FAIL: L4_H21 differs by 2 terms
+[ 18.3s] (13) FAIL: L4_H30 differs by 7 terms
+[ 18.3s] (13) FAIL: L5_W12 differs by 75 terms
+[ 18.3s] (13) FAIL: L5_W21 differs by 75 terms
+[ 18.3s] (13) FAIL: L5_H04 differs by 190 terms
+[ 18.3s] (13) FAIL: L5_H13 differs by 99 terms
+[ 18.3s] (13) FAIL: L5_H22 differs by 66 terms
+[ 18.3s] (13) FAIL: L5_H31 differs by 99 terms
+[ 18.3s] (13) FAIL: L5_H40 differs by 190 terms
+[ 19.7s] (16) FAIL: degree 3: 582 terms on the files
+[ 19.7s] (17) FAIL: genuine rows differ from the files
+[ 19.7s] 16 CHECKS FAIL: (4) degree 2: 26 terms; (4) degree 3: 736 terms; (13) L4_W11 differs by 4 terms; (13) L4_H03 differs by 7 terms; (13) L4_H12 differs by 2 terms; (13) L4_H21 differs by 2 terms; (13) L4_H30 differs by 7 terms; (13) L5_W12 differs by 75 terms; (13) L5_W21 differs by 75 terms; (13) L5_H04 differs by 190 terms; (13) L5_H13 differs by 99 terms; (13) L5_H22 differs by 66 terms; (13) L5_H31 differs by 99 terms; (13) L5_H40 differs by 190 terms; (16) degree 3: 582 terms on the files; (17) genuine rows differ from the files
+exit 1
+== neg row
+[ 44.2s] (13) FAIL: L5_H13 differs by 1 terms
+[ 44.3s] (13) FAIL: sigma-symmetry of the files
+[ 47.0s] (16) FAIL: degree 3: 2 terms on the files
+[ 47.0s] 3 CHECKS FAIL: (13) L5_H13 differs by 1 terms; (13) sigma-symmetry of the files; (16) degree 3: 2 terms on the files
+exit 1

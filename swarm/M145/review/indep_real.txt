@@ -1,0 +1,75 @@
+[   0.3s] (D) h_(0,1) = 0
+[   0.3s] (D) h_(0,2) = omF
+[   0.3s] (D) h_(1,1) = hF*omG
+[   0.3s] (D) h_(0,3) = 2*lFG + omF*omG
+[   0.3s] (D) h_(1,2) = hF*lGG + hF*omG**2 + lFF
+[   0.3s] (D) h_(2,1) = 2*hF*lFG + hFF*omG
+[   0.3s] (D) h_(0,4) = 2*lFG*omG + 3*lGG*omF + 3*mFGG + omF*omG**2
+[   0.3s] (D) h_(1,3) = 3*hF*lGG*omG + hF*mGGG + hF*omG**3 + lFF*omG + lFG*omF + 2*mFFG
+[   0.3s] (D) h_(2,2) = 4*hF*lFG*omG + 2*hF*mFGG + hFF*lGG + hFF*omG**2 + mFFF
+[   0.3s] (D) h_(3,1) = 3*hF*mFFG + 3*hFF*lFG + hFFF*omG
+[   0.3s] ok   q_2 = <M xi, xi>/2 = (mr (x^2 - y^2) + 2 mi x y)/2 = Re(Q Zb^2), Q = (mr + i mi)/2
+[   0.3s] ok   F = 1 + 2<k, xi>, G = 2<gamma, xi> + O(2), with gamma := k' + M k
+[   0.3s] ok   R_1 = H_1 - h_F F_1 (h(1,0) = 0, h_G(1,0) = 0) = 2<gamma' + M gamma - h_F k, xi>: level 2 is gamma' = h_F k - M gamma
+[   0.3s] ok   W_0 = 4 (k1 g2 - k2 g1) = 4 omega(k, gamma)
+[   0.3s] ok   D W_0 = 0 under level 2
+[   0.3s] ok   n=3: Laplace holds below degree 1
+[   0.3s] ok   n=3: Laplace holds through degree 1 with q_3 = P_3 + Re((a+ib)(x-iy)^3)
+[   0.3s] ok   n=3: the Zb^1 coefficient of S_1 is affine in c_3 = a + ib with determinant (12)^2 |K|^4
+[   0.3s] ok   n=3: the pivot is -12 i Kb^2 (M126 Lemma 4.2)
+[   0.3s] n=3: P_3 12 terms, a_3 41, b_3 43 terms (real form)
+[   0.3s] ok   n=4: Laplace holds below degree 2
+[   0.3s] ok   n=4: Laplace holds through degree 2 with q_4 = P_4 + Re((a+ib)(x-iy)^4)
+[   0.4s] ok   n=4: the Zb^2 coefficient of S_2 is affine in c_4 = a + ib with determinant (24)^2 |K|^4
+[   0.4s] ok   n=4: the pivot is -24 i Kb^2 (M126 Lemma 4.2)
+[   0.4s] ok   n=4: [Z^1 Zb^1] S_2 has no c_4
+[   0.4s] n=4: P_4 123 terms, a_4 841, b_4 849 terms (real form)
+[   0.4s] ok   n=5: Laplace holds below degree 3
+[   0.4s] ok   n=5: Laplace holds through degree 3 with q_5 = P_5 + Re((a+ib)(x-iy)^5)
+[   1.1s] ok   n=5: the Zb^3 coefficient of S_3 is affine in c_5 = a + ib with determinant (40)^2 |K|^4
+[   1.1s] ok   n=5: the pivot is -40 i Kb^2 (M126 Lemma 4.2)
+[   1.1s] ok   n=5: [Z^1 Zb^2] S_3 has no c_5
+[   1.2s] ok   n=5: [Z^2 Zb^1] S_3 has no c_5
+[   1.2s] n=5: P_5 4569 terms, a_5 7804, b_5 7906 terms (real form)
+[   1.3s] ok   Laplace holds through degree 3 for chi = s + q_2 + ... + q_5
+[   1.9s] real fields (terms): {'F': 13464, 'G': 37438, 'H': 91847, 'W': 19213, 'R': 92652, 'S': 17462}
+[   2.0s] ok   R_0 = R_1 = 0, S_0 = 0
+[   2.0s] ok   pure part [Z^0 Zb^1] S_1 = 0 after the solve
+[   2.0s] ok   pure part [Z^1 Zb^0] S_1 = 0 after the solve
+[   2.0s] ok   pure part [Z^0 Zb^2] S_2 = 0 after the solve
+[   2.0s] ok   pure part [Z^2 Zb^0] S_2 = 0 after the solve
+[   2.0s] ok   W03 = 0 (and W30 by reality) after the quintupole
+[   2.3s] ok   transport identity B.grad S = h_G S + det(grad F, grad R, B) - w_G R at degree 0 (real engine)
+[   2.5s] ok   transport identity B.grad S = h_G S + det(grad F, grad R, B) - w_G R at degree 1 (real engine)
+[   2.8s] ok   transport identity B.grad S = h_G S + det(grad F, grad R, B) - w_G R at degree 2 (real engine)
+[   3.3s] ok   transport identity B.grad S = h_G S + det(grad F, grad R, B) - w_G R at degree 3 (real engine)
+[   3.3s] ok   [Z Zb] R_2 and [Z Zb] S_2 are real
+[   3.4s] ok   W12, W21, H22 built with the quintupole free contain neither c_5 nor c_5'
+[   4.6s] c_5 (a5, b5) and c_5' (DA) in the H rows with q_5 free: {'H04': ['a5', 'b5', 'DA'], 'H13': ['a5', 'b5'], 'H22': [], 'H31': ['a5', 'b5'], 'H40': ['a5', 'b5', 'DA']}
+[  14.8s] rows converted to K, Kb, u, ub, g, gb, Q_j, Qb_j
+[  14.8s] input swarm/X64/lane/polys/C3.txt sha256 56ef5b1555b608c436e0f51b1341bdbdba52027a045a77e1e8c99a92cbab9a18
+[  14.8s] input swarm/X73/brief/res_L45.json sha256 70534653b03d4a100f7fe35520bf0beb3d5820c6697d27b6298309d1081eabfc
+[  15.5s] ok   C3: real engine = file, difference exactly 0 (35 terms in the file; diff 0)
+[  15.5s] ok   L4_W11: real engine = file, difference exactly 0 (126 terms in the file; diff 0)
+[  15.5s] ok   L4_H03: real engine = file, difference exactly 0 (363 terms in the file; diff 0)
+[  15.5s] ok   L4_H12: real engine = file, difference exactly 0 (331 terms in the file; diff 0)
+[  15.5s] ok   L4_H21: real engine = file, difference exactly 0 (331 terms in the file; diff 0)
+[  15.5s] ok   L4_H30: real engine = file, difference exactly 0 (363 terms in the file; diff 0)
+[  15.5s] ok   L5_W12: real engine = file, difference exactly 0 (990 terms in the file; diff 0)
+[  15.5s] ok   L5_W21: real engine = file, difference exactly 0 (990 terms in the file; diff 0)
+[  15.5s] ok   L5_H04: real engine = file, difference exactly 0 (2417 terms in the file; diff 0)
+[  15.5s] ok   L5_H13: real engine = file, difference exactly 0 (2269 terms in the file; diff 0)
+[  15.5s] ok   L5_H22: real engine = file, difference exactly 0 (2281 terms in the file; diff 0)
+[  15.5s] ok   L5_H31: real engine = file, difference exactly 0 (2269 terms in the file; diff 0)
+[  15.5s] ok   L5_H40: real engine = file, difference exactly 0 (2417 terms in the file; diff 0)
+[  15.9s] ok   (17) L5_W12 with c_5 free = file
+[  16.3s] ok   (17) L5_W21 with c_5 free = file
+[  16.7s] ok   (17) L5_H22 with c_5 free = file
+[  16.7s] ok   K H12 - 3 Kb H03 + i Q W11 is divisible by C3 (files; M126 Prop. 7.1 sharpened)
+[  16.7s] control: without the i Q W11 term divisible by C3: False
+[  16.7s] maxrss 344 MB
+[  16.7s] ALL CHECKS PASS
+
+real	0m17.133s
+user	0m16.152s
+sys	0m0.895s

@@ -30,8 +30,9 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   the referee's amendments; the new Killing-circle result (closed axis, W h_F != 0, no ellipticity) ACCEPTED; (T) at
   h_F = 0 => (D) in outline. Asked the user: a tracked open fact for closed axes with W = 0? M146's brief writer told
   to assess h_F = 0 as a secondary aim (the user decides).
-- **M145** ended 22:20: `hierarchy.md` + aligned checker (all rows agree symbolically; genuine rows by hand; four rows
-  suffice on a D-invariant S; CLAIM). Referee running since 22:21 (cores 14-15). Its next steps are Next lanes M145-a/b.
+- **M145 ENDED** (referee 22:42): `hierarchy.md` ACCEPTED (exact), second engine by the referee; for the merge:
+  [c0286807] ACCEPTED (exact), new evidence on [64f35a61], a genuine-rows fact, notes on [7f4c1a9f], [a282cf5c]
+  (`swarm/M145/REVIEW.md`). The soft spot of S2's map is gone.
 - **M150 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 22:21): S2-8, literature lane; lane:
   independent, Fable, 3 h, web search, cores 14-15, 1 GB.
 - **M146** (independent lane, `independent_lane.sh`, Fable xhigh, cores 14-15, 2 GB; started 6 Dec 21:57, until 01:57
@@ -48,7 +49,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, the referee of M145, the brief writers of M149 and M150 (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 X89's referee, 10-13 M148, 14-15 M146, the brief writers of M149 and M150 (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
