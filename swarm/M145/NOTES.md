@@ -1,4 +1,4 @@
-STATUS 22:20 | now: wrapping up | since last: checker reordered (all symbolic work, incl. (16) with row symbols and (17) no-X5, before the files are read); transcripts regenerated; level-n definition added to text | next: final sync, hand back
+STATUS 22:20 | ENDED: hierarchy.md + hierarchy_check.py + result.md done | since last: final wording | next: referee (grade [c0286807], [64f35a61] on the text + checker)
 
 # M145 notes
 

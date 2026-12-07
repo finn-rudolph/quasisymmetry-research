@@ -1,15 +1,17 @@
 # M145 result: the near-axis hierarchy, levels 2–5, written from the PDE, with an aligned checker
 
 **First:** no mismatch found. The statement's level $n$, its constants ($\log|w|$, $h(1,0)=0$, $w_0$), the
-complexified jets and the conventions of the row files agree with a derivation from the definitions. All thirteen
-rows (C3 and the twelve of `res_L45.json`) agree symbolically with an engine written from the definitions.
+complexified jets and the conventions of the row files agree with a derivation from the definitions. Two
+wording points, not errors. Level 2 includes $h(1,0)=0$ (that is $R_0=0$), which the brief's target statement
+leaves implicit. The "iff" is stated for any harmonic $\chi$ and any profile pair satisfying (D); for a QS germ it
+would be vacuous. All thirteen rows (C3 and the twelve of `res_L45.json`) agree symbolically with an engine written from the definitions.
 The new structural fact: the genuine rows need **no quintupole**. On a $D$-invariant $S$, (T)'s eight rows reduce
 to four, $H_{03},W_{12},W_{21},H_{22}$. The certified input for a formal proof of (T) shrinks from 13 rows
 (15 182 terms) to five $\sigma$-classes (3795 terms).
 
 ## Results
 
-1. **The text** `hierarchy.md` (241 lines; evidence: internally checked, CLAIM until refereed).
+1. **The text** `hierarchy.md` (247 lines; evidence: internally checked, CLAIM until refereed).
    - **Path.** From the QS germ (items 1–3 of `statements/N_closed_axis.md`) to the rows, in X60's tube-operator
      form, with numbered equations (1)–(17).
    - **Contents.**
