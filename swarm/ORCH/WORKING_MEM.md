@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 16:56.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 17:01.
 
 ## Aim of round 18
 
@@ -14,12 +14,12 @@ never get it).
   **M158** = S3-1 (cone table) RUNNING, cores 0-3, 2 GB,
   16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. M159 = S3-2: its referee (16:55) rejects the brief writer's
   negative reading (the profile acts by a coordinate change, CLAIM); brief writer resumed 16:56 for the referee's tests,
-  cores 4-7, until about 18:00 (`swarm/.state/M159-brief.agent`). M161 = S3-4 (M149-b screening) ended without a brief:
-  its brief writer recommends closing M149-b for R18 (the user's candidate: the user decides, after the referee); the referee of its first test since 16:43, cores 12-15
-  (`swarm/.state/M161-ref.agent`).
+  cores 4-7, until about 18:00 (`swarm/.state/M159-brief.agent`). M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
+  S3's form at any degree (exact); M149-b open only in variants and at level 5; no lane in R18 recommended: **the
+  user decides on M149-b**.
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
   M155-c, X89-a, M148-a, M145-a, M149-b. Waiting: S3-6, S3-7.
-- **Cores:** 0-3 M155-a and M158, 4-7 M159, 8-11 M160, 12-15 M161, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 M158, 4-7 M159's brief writer, 8-11 M160, 12-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
