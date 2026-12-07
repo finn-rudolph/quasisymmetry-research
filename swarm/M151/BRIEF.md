@@ -62,8 +62,8 @@ For a graph fact, run `swarm/sw facts show <id>`.
 - **Hierarchy:** `swarm/M145/hierarchy.md`, ACCEPTED. It derives levels 2-5 from the PDE, and the rows now have two
   symbolic derivations. A comparison with the literature would therefore be the first check from outside the
   project. It would not repair anything.
-- **Threefolds:** X89 (`swarm/X89/result.md`, `proof.md`; CLAIM, its referee is running) claims $N=0$ at every
-  profile.
+- **Threefolds:** X89 (`swarm/X89/result.md`, `proof.md`) proves $N=0$ at every profile, ACCEPTED (exact) by its
+  referee (`swarm/X89/REVIEW.md`; orchestrator, at launch).
   - Together with dominance [5d4db2d5], this replaces the threefold leaves (P2.1)-(P2.4) and the degree bound
     of (P1).
   - M148 (running) looks for a geometric proof of dominance.
@@ -157,7 +157,7 @@ Check against M147 Sec. 2 and Sec. 5.
   `maximal.md`, X78 `critical_*.md`).
 - X88's (IV), the semicontinuity of Hilbert functions (X88 `proof.md`).
 
-Both become moot if X89 is accepted.
+Both are moot: X89 is accepted (orchestrator, at launch). Skip this group.
 
 Keep 15 minutes for writing.
 
@@ -169,7 +169,10 @@ Keep 15 minutes for writing.
      checked, and at what cost;
   3. one section per group;
   4. the searches that found nothing;
-  5. then the remaining items of `rules/LANE.md`.
+  5. the remaining items of `rules/LANE.md`;
+  6. at the end, **open points** (the user): every place where you could not get a source because of access
+     restrictions (paywall, blocked download, unreadable PDF) or because none is online, with the exact reference
+     or search and what it would decide.
 - `NOTES.md`, as `rules/LANE.md` asks.
 - Downloaded papers go into `scratch/M151/`, not into git. In `result.md`, quote verbatim and briefly the statement of
   every theorem you rely on.
@@ -193,8 +196,8 @@ into your status line. M146 works on that half, and the orchestrator can pass th
 ## Setup
 
 - In the repository. Claude Opus, effort xhigh. A reading lane, with web search and web fetch.
-- Time limit 3 h from the start time (the orchestrator adds it at launch).
-- Cores 14-15 (`swarm/.state/M151.cores`), shared with other agents; memory 1 GB (`SW_MEM_GB=1`).
+- Time limit 3 h, from 2026-12-06 23:39 (orchestrator, at launch).
+- Cores 0-1 (`swarm/.state/M151.cores`; orchestrator, at launch); memory 1 GB (`SW_MEM_GB=1`).
 - Computations only to check a hypothesis, seconds to minutes each.
 - The cluster is available. It is not expected to be needed.
 

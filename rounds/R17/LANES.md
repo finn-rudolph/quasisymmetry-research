@@ -1,4 +1,4 @@
-Last updated 2026-12-06 23:33 by the orchestrator
+Last updated 2026-12-06 23:39 by the orchestrator
 
 # Round 17: lanes
 
@@ -29,7 +29,7 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
 ## Next lanes
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
-(`rules/ORCH.md`, A lane's life). Source in brackets. Who does which of S2's follow-ups: `rounds/R17/N_proof_map/FOLLOWUPS.md`. Sorted with the user, 5 Dec; 6 Dec: S2-4 became lane M147, S2-2 lane M145, S2-1 lane M146, S2-3 lane M148, S2-9 lane M149, S2-8 lane M150; candidate 1 became lane X89, 2 (proof map)
+(`rules/ORCH.md`, A lane's life). Source in brackets. Who does which of S2's follow-ups: `rounds/R17/N_proof_map/FOLLOWUPS.md`. Sorted with the user, 5 Dec; 6 Dec: S2-4 became lane M147, S2-2 lane M145, S2-1 lane M146, S2-3 lane M148, S2-9 lane M149, S2-8 lane M150, then M151; candidate 1 became lane X89, 2 (proof map)
 became S2, 6 and 7 became Q1 and Q2 (the user); 3-5 absorbed into S2's list.
 
 S2's ranked follow-ups (`rounds/R17/N_proof_map/proof_map.pdf`, Sec. "Follow-ups"; details there), 6 Dec; they
@@ -67,3 +67,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M148 | Geometric dominance: every invariant threefold dominates the positions (`statements/threefold_dominance.md`), replacing X78 verdict 1's computed cases (S2-3) | independent (`~/Code/lanes/M148/`), Fable xhigh, cores 10-13, 1.5 GB | 2026-12-06 22:36, 3 h | RUNNING: brief `swarm/M148/BRIEF.md` (first test: the velocity boundary alone cannot finish on X78's special surface types) |
 | M149 | Closed axis at level 5: every real-analytic periodic solution at h_F < 0 is constant (`statements/N_periodic.md`), bypassing (T) (S2-9; low probability) | independent (`~/Code/lanes/M149/`), Fable xhigh, cores 14-15 shared, 1.5 GB | 2026-12-06 22:45, 4 h | RUNNING: brief `swarm/M149/BRIEF.md` (first test: no perturbative content, no Dulac sign; expect partial results) |
 | M150 | Literature: which nodes of (N)'s proof (`statements/N_proof_nodes.md`) are known or replaceable by a general theorem (S2-8; reading, web) | independent (`~/Code/lanes/M150/`), Fable xhigh, cores 14-15 shared, 1 GB | 2026-12-06 22:45, 3 h | STOPPED by the user at 22:52 (literature lanes run in the repository); final turn wrote a partial `swarm/M150/lane/result.md` (groups 1, 2, 4 in part; web pages only as fetch summaries, no PDFs); replaced by M151; no referee. Usage: 2 turns, about 1 h |
+| M151 | Literature for the nodes of (N)'s proof (`statements/N_proof_nodes.md`): cite, replace or related, hypotheses checked against our proofs; open points where no source was accessible (S2-8, replaces M150) | in the repository, Opus xhigh (the user), web, cores 0-1, 1 GB | 2026-12-06 23:39, 3 h | RUNNING: brief `swarm/M151/BRIEF.md` |
