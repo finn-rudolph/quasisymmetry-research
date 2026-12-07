@@ -34,14 +34,17 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **M146** (independent lane, `independent_lane.sh`, Fable xhigh, cores 14-15, 2 GB; started 6 Dec 21:57, until 01:57
   plus the final turn): S2-1, invariant curves and surfaces; rows copied into `~/Code/lanes/M146/rows` (hashes as in
   BRIEF_NOTES). When it ends: `--collect M146`, then its referee.
-- **M147** (lane, Agent tool, Opus xhigh, cores 14-15 shared, 1 GB; started 12-06 21:48, 2 h): S2-4, the composition as a
-  short text. Referee when it ends.
+- **M147** ended 22:11: composition (N) <= (T) as a 7-page text, stronger form, prunings decided (CLAIM); 7 graph
+  proposals and 8 corrections to M142 in its result.md. Referee running since 22:12 (cores 14-15).
+- **M149 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 22:12): S2-9 (closed axis, periodic orbits
+  at level 5); lane: independent, Fable, 4 h, cores 0-9 after X89's referee, 2 GB. The orchestrator picked S2-9 for
+  the slot M147 freed (S2-5, S2-6 wait for others; S2-7 only if X89 fails; S2-8 next).
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-9 X89's referee, 10-13 M148's brief writer, 14-15 M147, M145, M146 (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 X89's referee, 10-13 M148's brief writer, 14-15 M145, M146, M147's referee, M149's brief writer (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
@@ -90,7 +93,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Notes
 
-- Next free IDs: M149 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M150 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.
