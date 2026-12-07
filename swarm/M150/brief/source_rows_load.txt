@@ -1,0 +1,1 @@
+load.sing: loaded; self-check done (w0 constant along the axis, C3 real)

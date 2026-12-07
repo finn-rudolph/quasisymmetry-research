@@ -1,0 +1,6 @@
+trial 0 (i) random h_FFF: rank A, rank [A|b] = (5, 6)
+trial 0 (ii) h_FFF = Xi_4(P): rank A, rank [A|b] = (5, 5)
+trial 1 (i) random h_FFF: rank A, rank [A|b] = (5, 6)
+trial 1 (ii) h_FFF = Xi_4(P): rank A, rank [A|b] = (5, 5)
+trial 2 (i) random h_FFF: rank A, rank [A|b] = (5, 6)
+trial 2 (ii) h_FFF = Xi_4(P): rank A, rank [A|b] = (5, 5)

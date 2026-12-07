@@ -1,0 +1,2 @@
+sextupole relation as printed equals c.txt: True
+C3 = Y + Ybar + Z as printed equals C3.txt: True

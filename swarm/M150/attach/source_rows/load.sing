@@ -1,0 +1,34 @@
+// Loader for the level-3 and level-4 source polynomials (Bishop-frame variables); see README.md.
+// Usage, from this directory:  Singular -q  then  < "load.sing";
+// Defines the ring, the polynomials w0, c, C3, O, w11, e03, e12, proc dd(f) (derivative along the axis, using the
+// level-2 equations and Q_j' = Q_{j+1}) and proc cj(f) (formal conjugation: bars swapped, I -> -I).
+ring R0 = 0, (K0,Kb0,g0,gb0,u0,ub0,Q0,Q1,Q2,Q3,Q4,Q5,Q6,Q7,Qb0,Qb1,Qb2,Qb3,Qb4,Qb5,Qb6,Qb7,
+              hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,I), dp;
+qring R = std(ideal(I^2+1));
+string s;
+s = read("w0.txt");  execute("poly w0 = "  + s + ";");
+s = read("c.txt");   execute("poly c = "   + s + ";");
+s = read("C3.txt");  execute("poly C3 = "  + s + ";");
+s = read("O.txt");   execute("poly O = "   + s + ";");
+s = read("w11.txt"); execute("poly w11 = " + s + ";");
+s = read("e03.txt"); execute("poly e03 = " + s + ";");
+s = read("e12.txt"); execute("poly e12 = " + s + ";");
+proc dd(poly f)
+{
+  poly dK = g0 - 2*Kb0*Q0;  poly dKb = gb0 - 2*K0*Qb0;
+  poly r = diff(f,K0)*dK + diff(f,Kb0)*dKb
+         + diff(f,g0)*(hF*K0 - 2*gb0*Q0) + diff(f,gb0)*(hF*Kb0 - 2*g0*Qb0)
+         + diff(f,u0)*(-u0^2*dK) + diff(f,ub0)*(-ub0^2*dKb)
+         + diff(f,Q0)*Q1 + diff(f,Q1)*Q2 + diff(f,Q2)*Q3 + diff(f,Q3)*Q4 + diff(f,Q4)*Q5 + diff(f,Q5)*Q6
+         + diff(f,Q6)*Q7
+         + diff(f,Qb0)*Qb1 + diff(f,Qb1)*Qb2 + diff(f,Qb2)*Qb3 + diff(f,Qb3)*Qb4 + diff(f,Qb4)*Qb5
+         + diff(f,Qb5)*Qb6 + diff(f,Qb6)*Qb7;
+  return(reduce(r, std(ideal(0))));
+}
+map cjmap = R, Kb0,K0,gb0,g0,ub0,u0,Qb0,Qb1,Qb2,Qb3,Qb4,Qb5,Qb6,Qb7,Q0,Q1,Q2,Q3,Q4,Q5,Q6,Q7,
+              hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,-I;
+proc cj(poly f) { return(reduce(cjmap(f), std(ideal(0)))); }
+// self-check
+if (reduce(dd(w0), std(ideal(0))) != 0) { "ERROR: w0 not constant along the axis"; }
+if (reduce(C3 - cj(C3), std(ideal(0))) != 0) { "ERROR: C3 not real"; }
+"load.sing: loaded; self-check done (w0 constant along the axis, C3 real)";

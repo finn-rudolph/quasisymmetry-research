@@ -1,0 +1,4 @@
+trial 0: generic 5, Da=0 4, Da=Db=0 3
+trial 1: generic 5, Da=0 4, Da=Db=0 3
+trial 2: generic 5, Da=0 4, Da=Db=0 3
+OK
