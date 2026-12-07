@@ -44,7 +44,8 @@ absorb the old candidates 3-5:
 - X89-b. **Surfaces at h_F = 0:** the last open piece of (T) at h_F = 0 [30ee138c], hence of (D). After M146's
   Theorem 1 (any h_F) only surfaces generically finite over a position surface remain; M146's proved parts use
   h_F != 0 nowhere. Overlaps M146-a. [`swarm/X89/REVIEW.md`; M144, M147; `swarm/M146/REVIEW.md`]
-- M146-a. **One argument for curves and surfaces at t = 0:** a development lane that builds the single argument at
+- M146-a. **One argument for curves and surfaces at t = 0** (→ M154, brief writer since 7 Dec 08:20; with the h_F = 0
+  option, which would settle X89-b; the user): a development lane that builds the single argument at
   the poles of k (zeros of t), from M146's lemmas (Lemma A, Prop. C, Prop. E) with X73's and X84's pole tables at
   t = 0; at most an hour on the (t, a) fibration (X84's (t, x) projection) with M148's Prop. 1. M146 started at the
   inflection stratum (t = ∞), the wrong end. [`swarm/M146/REVIEW.md`]
@@ -58,13 +59,13 @@ absorb the old candidates 3-5:
 - M149-a. **Periodic orbits, local (low priority; the referee recommends no lane on (P) without a global
   mechanism):** certify helices A, B, C by Krawczyk; make Prop. 9 exact for R3, R4, R6, R7; the q = 0 blow-up.
   [`swarm/M149/REVIEW.md`]
-- M153-a. **Analyticity-free top layer:** write M153's analyticity-free, ψ-free top layer and the C^k interface of
+- M153-a. **Analyticity-free top layer** (→ M156, brief writer since 7 Dec 08:20): write M153's analyticity-free, ψ-free top layer and the C^k interface of
   the inputs (C1)-(C3), (C5), (C6) into M147's composition text; about 1-2 h. [`swarm/M153/REVIEW.md`, Next steps]
 - M153-b. **Lean pilots** (parked: no Lean this round, the user, 7 Dec): M153's pilots P1-P3 and a calibration pilot (formalize F1, measure Lean lines per word);
   needs a Lean toolchain installed (the user's call). [`swarm/M153/scoping.tex` Sec. 3.4; `swarm/M153/REVIEW.md`]
 - T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec): a minimal runner in the
   independent-lane package that stops on Singular's `?` error lines, like `qslib.singular.run`. [`swarm/M149/REVIEW.md`]
-- M152-a. **The remaining certificates:** regenerate the leaves M152 did not reach (types (i) and (iii), alt. 1, alt. 3,
+- M152-a. **The remaining certificates** (→ M155, brief writer since 7 Dec 08:20): regenerate the leaves M152 did not reach (types (i) and (iii), alt. 1, alt. 3,
   [90f798f4], [0e11e0c0], [1acb4528], [0d12eb98] 5(a), 5(b), [866bc8b6]) in M152's format; D-regular leaves in the
   congruence chart with true-jet rows; the alt. 2 pattern for the other mod-p closings; X75's cubic for [a5f03b8f];
   type (ii) from the minimal hypothesis; checker: a chart genericity check, the Laurent precision limit as a check,

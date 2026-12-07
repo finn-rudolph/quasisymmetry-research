@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 08:10.
+22:03 on merge c468a64. Written 7 Dec 08:21.
 
 ## Aim of round 17 (the user)
 
@@ -10,12 +10,16 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** nothing. No lanes, no referees, no cluster jobs.
-- **Next (the user's go, 7 Dec):** M146-a, M152-a, M153-a. Models and time limits go to the user before their brief
-  writers start (proposed 08:10: M146-a Fable 4 h, M152-a Opus 4 h, M153-a Opus 2 h). S2's follow-ups are all done.
+- **Running:** three brief writers since 08:20 (the user's go, 7 Dec; agent IDs in `swarm/.state/<ID>-brief.agent`).
+  Launch each lane when its brief writer recommends; before launch, check reviews that landed meanwhile.
+  - M154 = M146-a: one argument for curves and surfaces at t = 0, with the h_F = 0 option (X89-b). Planned: in the
+    repository, Fable xhigh, cores 0-5, 4 GB, 4 h.
+  - M155 = M152-a: the remaining certificates and the checker leftovers. Planned: Opus xhigh, cores 6-11, 3 GB, 4 h.
+  - M156 = M153-a: the analyticity-free top layer and C^k interface into M147's composition. Planned: Opus xhigh,
+    cores 12-13, 1 GB, 2 h.
 - **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-5 M154, 6-11 M155, 12-13 M156, 14-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -69,5 +73,5 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M154 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M157 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
