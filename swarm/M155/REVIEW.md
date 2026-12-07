@@ -11,7 +11,7 @@ lane's". My scripts and logs are in `review/` (reproduction table at the end).
     checker's equations agree with mine in all 12 certificates.
   - I re-derived every first-exponent eliminant and every closing independently, exact over $\mathbb Q$.
 - Clauses T and P of `lemma_addendum.md`: **ACCEPTED**.
-- The checker "M155/1" is **accepted in outline**. It has two new fail-open rules, X1 and X2 below, and no
+- The checker "M155/1" is **accepted in outline** (**ACCEPTED** at 4534478 after M155-a; addendum). It has two new fail-open rules, X1 and X2 below, and no
   certificate uses either. Everything else behaves as claimed:
   - M152's 11 certificates and its 83 controls pass as before;
   - all 20 of M152's referee exploits still FAIL, for the same reasons;
@@ -20,6 +20,8 @@ lane's". My scripts and logs are in `review/` (reproduction table at the end).
   residues. They also admit $W_0=\pm2X_0$ with $T=-154$, $\omega_F=0$.
   - The certificates close this branch (at $p^{-2}$).
   - X73's and M137's derivations of [58f63063] omit the factor of $W_{11}$ that produces it (Important 2).
+    **[WITHDRAWN, see the addendum: per M157 REVIEW the factor is X88's pivot $c_0d_0$ inside M146's $D_e$, not in
+    $W_{11}$; the raw $W_{11}$ excludes $S=4$.]**
 
 ## Verdicts
 
@@ -68,7 +70,7 @@ makes "the others contribute their constant terms" true. It is part of the norma
 
 **Slip.** At l. 102 the list says $D(p)=p\Phi$. It should say $p^{1+\kappa}\Phi$.
 
-### 3. Checker "M155/1" (`check.py`, `FORMAT_M155.md`): accepted in outline
+### 3. Checker "M155/1" (`check.py`, `FORMAT_M155.md`): accepted in outline (**ACCEPTED after M155-a**, addendum A5)
 
 **What holds.**
 - **M152's certificates and controls.** `controls_m152_copy.py`, run against the new checker: 83/83 `[ok]`, CONTROLS
@@ -259,7 +261,8 @@ unnecessary for excluding type-(iii) poles. **ACCEPTED.**
      - $W_0=0$, $(9X_0^2+1)(583X_0^2-5)=0$;
      - $16W_0^2=64X_0^2-29$ with $57904X_0^2+3711=0$;
      - **$W_0=\pm2X_0$ with $154X_0^2+1=0$**, i.e. $S=4$, $T=-154$, $\omega_F=0$.
-   - The last family is not in X73's table. The certificates are unaffected: `alt3_finite.json` splits on exactly
+   - The last family is not in X73's table (addendum: because the raw $W_{11}$, lowest coefficient $\pm116X_0^3$
+     there, excludes it; M146's set carries $W_{11}$ only through $D_e$; M157 REVIEW). The certificates are unaffected: `alt3_finite.json` splits on exactly
      this factor and closes $W_0=\pm2X_0$ at $p^{-2}$, and my closing confirms it.
    - The correct statement: "the leading equations leave X73's three residues and the branch $W_0=\pm2X_0$
      ($T=-154$, $\omega_F=0$), which the next order excludes."
@@ -299,8 +302,8 @@ unnecessary for excluding type-(iii) poles. **ACCEPTED.**
   > `swarm/M155/result.md`, `swarm/M155/cert/`, `swarm/M155/check.py`, `swarm/M155/lemma_addendum.md`. Verdicts:
   > `swarm/M155/REVIEW.md#Verdicts`.
 
-- **[58f63063] the pole table.** It is input to rows 1-2, not re-derived. There is one new observation (Important 2).
-  Proposed note:
+- **[58f63063] the pole table.** It is input to rows 1-2, not re-derived. **[The note below is WITHDRAWN per M157
+  REVIEW (see the addendum); do not merge it.]** Proposed note, as first written:
 
   > Note (M155 REVIEW): at a type-(iii) pole the full leading $W_{11}$ coefficient carries the factor $S-4$
   > ($z_0=\pm2$, one Frenet quadrupole without pole), which X73 (`curvature_ends.md` l. 78, "$z_0(29T+16S-64)=0$")
@@ -314,7 +317,8 @@ unnecessary for excluding type-(iii) poles. **ACCEPTED.**
 
 ## Open questions
 
-1. **The small Frenet quadrupole at $m=1/2$.** Does the classification behind [58f63063] (X73 `curvature_ends.md`;
+1. **[WITHDRAWN per M157 REVIEW, answered there by its verdict 4: M137's U1 faces cover cancelling quadrupoles at
+   $m\le1/2$; see the addendum.]** **The small Frenet quadrupole at $m=1/2$.** Does the classification behind [58f63063] (X73 `curvature_ends.md`;
    M137 `a_proof.md`, families U1/U2 with U2 stated for $m>1/2$) cover a pole with $x\sim Xk^{1/2}$ at which one
    Frenet quadrupole cancels? Two cases:
    - at the vertex $q=1/2$ this is $S=4$ above;
@@ -340,7 +344,8 @@ unnecessary for excluding type-(iii) poles. **ACCEPTED.**
     That is a simplification.
 - **What remains for (N)'s algebraic core:**
   - rows 3-8 ([a5f03b8f], [1acb4528]/[0d12eb98], [90f798f4], [866bc8b6], the arclength lemma);
-  - the pole table [58f63063] itself, which is still a hand input. Open question 1 shows it deserves a certificate.
+  - the pole table [58f63063] itself, which is still a hand input. It deserves a certificate (open question 2), but
+    no longer because of a gap (open question 1 is withdrawn; addendum).
 
 ## Tools and techniques
 
@@ -366,7 +371,7 @@ unnecessary for excluding type-(iii) poles. **ACCEPTED.**
    - X2: a first-exponent branch closed by `identity` PASSes without an exponent test.
    - Close both before any further certificate uses M155/1: forbid them in first-exponent charts, or require weight
      0 for $\rho$. Add my probes to the controls.
-2. **[58f63063]'s type-(iii) derivation omits the branch $S=4$.** X73 and M137 write $W_{11}$'s leading equation
+2. **[WITHDRAWN per M157 REVIEW; see the addendum.]** **[58f63063]'s type-(iii) derivation omits the branch $S=4$.** X73 and M137 write $W_{11}$'s leading equation
    without the factor $S-4$. That factor belongs to a cancelling Frenet quadrupole, and M137's U2 family treats such
    quadrupoles only for $m>1/2$. At $S=4$ ($W_0=\pm2X_0$) the leading equations hold with $(T,\omega_F)=(-154,0)$,
    which is outside the listed pairs.
@@ -408,3 +413,137 @@ unnecessary for excluding type-(iii) poles. **ACCEPTED.**
   `pivot.py R1 hyp=dl units=dl`.
 - The other `fin_*`, `fe_*`, `piv_*` files in `review/` are below 1 MB. They are my equations, cited above as
   evidence.
+
+## Addendum (round 18): M155-a, commit 4534478
+
+Referee: the same, 7 Dec 2026, 16:30-16:50, cores 0-3, 1 GB. Lane state: commit 4534478, `check.py` sha256
+9d47237d…. The texts and code I read are the diff 986ed87..4534478 and `swarm/M157/REVIEW.md`. New scripts and logs
+are in `review/` with the prefix `addendum_` and in `exploits_m155a.py`.
+
+**Summary.**
+- **X1-X4 now fail closed.** Each fails at its new rule, not at a later step. My nine probes behave as required on
+  the committed checker. My seven new probes N1-N7 also behave as required: four are rejected at the right rule, and
+  three are legitimate and PASS, so the new rules are not too strict.
+- **No regression.**
+  - The 12 certificates PASS.
+  - The lane's controls are 70/70 `[ok]` with all 12 certificates. The lane's 67 is for 11 distinct certificates;
+    `W0m1` adds three.
+  - M152's 11 certificates: ALL PASS.
+  - M152's 20 referee exploits FAIL for the same reasons as before.
+- **The corrected texts are right** (errors 1-5). There is one cosmetic leftover.
+- **The checker's grade changes from "accepted in outline" to ACCEPTED** (verdict 3).
+- **Withdrawn per M157 REVIEW:**
+  - Important 2;
+  - open question 1;
+  - the proposed note on [58f63063] (do not merge; R17's merge already followed M157);
+  - the summary bullet that X73 and M137 "omit the factor".
+
+  The places are marked in the text above.
+
+### W. What is withdrawn, and why (my mistake)
+
+- I treated the residual that the certificates call `W11` as the raw row $W_{11}$. It is M146's cleared $D_e$
+  residual (`field.txt`, `poly D_e`).
+- M157 shows that $32D_e=c\,d\,t\,W_{11}$ modulo the $C_3$ (= $D_u$) residual. So the lowest coefficient of $D_e$
+  carries X88's pivot $c_0d_0=(4X_0^2-W_0^2)/4$ (at $M_0=-2X_0$), and that pivot vanishes exactly at $W_0=\pm2X_0$.
+- The raw $W_{11}$ has lowest coefficient $2X_0^4W_0(29T+16S-64)$. I checked the arithmetic: at $S=4$, $T=1/X_0^2$
+  it equals $\pm4X_0^5\cdot29/X_0^2=\pm116X_0^3\ne0$. So $S=4$ is excluded at the lowest order, as [58f63063]
+  says, and X73 and M137 omit nothing.
+- **Error 1 stays,** but only as a statement about M155's own residual set. With $W_{11}$ present only through
+  $D_e$, the leading equations do admit $W_0=\pm2X_0$ ($T=-154$, $\omega_F=0$). `alt3_finite.json` closes that
+  branch at $p^{-2}$. The certificates were never affected.
+- Open question 2 (a certificate for the pole table) is still worth doing, but not because of a gap.
+
+### A1. The fixes in `check.py` (+20 lines)
+
+- **X1.** `fe_weight_ok` is called in the `normalize` step and in the `dilation`/`normalize` split. It runs before
+  the other checks. In a first-exponent chart it requires `weights[rho]` to be 0, and a missing weight counts as 0.
+  - This is the right rule. With $\rho$ of weight 0 the rescaled point has the same $\rho$. Every root of $g$ is
+    then a statement about the true first exponent. The other leading symbols may move, and the conclusion does
+    not see them.
+  - FORMAT §3 now gives exactly this argument.
+- **X2.** `identity` is rejected at any depth of a first-exponent tree (`need(op == "unit" or kind !=
+  "first_exponent")`). That covers the root (N5) and nested branches (X2).
+  - `unit` is still allowed, which is sound: a unit ideal means the branch is empty.
+  - `open` still gives no PASS.
+  - Laurent charts keep M152's semantics (N7).
+- **X3, X4.** A symbolic leading value may not be one of the 14 constants, and may not occur in an earlier series'
+  leading value. Since every series is checked against all earlier ones, every pair is covered.
+  - A leading value that is an inverse symbol is caught by the existing freshness rule (N6).
+  - A jet, an amplitude or $\rho$ was already rejected.
+
+### A2. Probes (`review/addendum_exploits_m155.txt`, `review/addendum_exploits_m155a.txt`)
+
+| Probe | Required | Result |
+|---|---|---|
+| X1 `normalize` $W\to1$ with $\rho$ of weight 1 | FAIL | FAIL at the weight rule ("must be 0") |
+| X2 first-exponent branch closed by `identity` | FAIL | FAIL "identity closes no branch of a first-exponent chart" |
+| X3 two series share the leading symbol $W$ | FAIL at a chart rule | FAIL "leading value W is shared with another series" |
+| X4 leading value is the constant `hF` | FAIL at a chart rule | FAIL "leading value hF is a constant" |
+| X5 $t=q^{10}+q^{31}$ (beyond every declared coefficient) | PASS (sound) | PASS |
+| X5b $t=q^{10}+q^{13}$ | FAIL | FAIL, field equation $D(t)-D_t$ at $v=13$ |
+| X6 `D_shift` $-0.5$ | FAIL | FAIL "must be an integer" |
+| X6b `D_shift` 0 with $D(p)=-Mp/2$ | FAIL | FAIL, field equation at $v=1$ |
+| X7 duplicated minors row via `lincomb` | PASS (sound) | PASS |
+| **N1** X1 through the `dilation` *split* (not the step), $\rho$ of weight 1 | FAIL | FAIL at the weight rule |
+| **N2** `normalize` $W\to1$ with $\rho$ of weight 0, the lane's closing ($\Gamma=\langle1,3/5\rangle$) | PASS | PASS |
+| **N3** the same with $\rho$'s weight left out (default 0) | PASS | PASS |
+| **N4** N2 with $\Gamma=\langle1\rangle$ | FAIL | FAIL, root 3/5 outside $\langle1\rangle$ |
+| **N5** `identity` at the root of `alt1_R2_first_exponent.json` | FAIL | FAIL "[root] identity closes no branch…" |
+| **N6** leading value = the inverse symbol `iW` | FAIL | FAIL, inverse symbol `iW` not fresh |
+| **N7** `identity` (target 1) in the Laurent chart `alt1_R2_finite.json` | PASS (M152 semantics) | PASS |
+
+The lane's controls X1-X7 in `controls_m155.py` rebuild my probes faithfully: same constructions, same expected
+reasons. They are all `[ok]` in my rerun.
+
+### A3. Regression (`review/addendum_controls_m155.txt`, `review/addendum_m152_regression.txt`)
+
+- **Lane's controls.** `controls_m155.py --certs` with all 12 certificates: 70/70 `[ok]`, CONTROLS OK, 3 min 9 s.
+  - All 12 certificates are "as is: PASS".
+  - The lane's 67 lacks only the three controls of `alt1_R2_sqrt_finite_W0m1.json`.
+- **M152's referee exploits.** `swarm/M152/review/exploits.py` and `exploits2.py` against the M155-a checker: 20/20
+  FAIL. Sorted, the FAIL reasons are identical to my first run; the only differences are in truncation width.
+- **M152's certificates.** All 11 M152 certificates under the M155-a checker: ALL PASS, 2 min 15 s.
+- I did not rerun M152's 83 controls. The fixes touch only first-exponent charts and leading values, and M152 has
+  neither. The lane reports 83/83 (`work/controls_m152_final.txt`).
+
+### A4. The corrected texts
+
+- **Error 1, all places.** The M155-a section, §0, §1.5 (the row-2 table and the dictionary paragraph), §2 (the
+  [58f63063] row) and the `stratum`/`case_split` of `cert/alt3_first_exponent.json` were corrected.
+  - The new text: the leading equations leave X73's three residues and $W_0=\pm2X_0$ ($S=4$, $T=-154$,
+    $\omega_F=0$). The next order excludes that branch at $p^{-2}$. It is not in X73's table because the raw
+    $W_{11}$ excludes it (lowest coefficient $\pm116X_0^3$). M146's set carries $W_{11}$ only through its cleared
+    $D_e$, whose leading coefficient has the pivot $c_0d_0$.
+  - Correct. It is the wording M157 REVIEW asks for.
+  - The text fields of `alt3_first_exponent.json` are not checked by `check.py`, and the certificate still PASSes.
+- **Error 2.** "the $p^{-1}$ coefficient of $c$ or of $d$ vanishes (one Frenet quadrupole has no pole there; the
+  function itself need not vanish)". Correct: at $M_0=-2X_0$, $c_{-1}=(2X_0+W_0)/2$ and $d_{-1}=(2X_0-W_0)/2$.
+- **Error 3.** The two subsets now give their two factors, and no single subset gives all of them. This is correct
+  as a reading of §3.1. The attributions themselves stay CLAIM (verdict 6).
+- **Error 4.** `lemma_addendum.md` l. 102 now reads $D(p)=p^{1+\kappa}\Phi$. Correct.
+- **Error 5.** FORMAT §3 now has the new rules. It also says that `normalize`/`dilation` do not keep "vanishes at
+  the actual point" and are sound only at $\rho$-weight 0. Correct.
+- **Cosmetic, not an error.** `cert/alt3_finite.json`'s `case_split` still cites `alt3_first_exponent.json` as
+  "PASS, all residues". "All leading data" would match the corrected first-exponent text. No conclusion depends on
+  it.
+
+### A5. The checker's grade: ACCEPTED
+
+- Verdict 3 was "accepted in outline" only because of the fail-open rules X1 and X2, and because X3/X4 had no
+  chart rule.
+- All four are now closed at their own rules. Seven further probes find no new opening and no over-strict rule.
+- No certificate, control or M152 exploit regressed.
+- The checker "M155/1" at commit 4534478 is **ACCEPTED**. My other verdicts are unchanged:
+  - clauses T and P: ACCEPTED;
+  - rows 1 and 2: ACCEPTED;
+  - the proposed evidence line for [c398917b]: stands.
+
+### A6. Reproduction (from the repository root; `SW_CORES=0-3 SW_MEM_GB=1`)
+
+| What | Command | Time | Transcript (`review/`) |
+|---|---|---|---|
+| my 9 probes, fixed checker | `swarm/sw run M155 swarm/M155/review/exploits_m155.py swarm/M155/check.py swarm/M155/cert <dir>` | about 1 min | `addendum_exploits_m155.txt` |
+| new probes N1-N7 | `swarm/sw run M155 swarm/M155/review/exploits_m155a.py swarm/M155/check.py swarm/M155/cert <dir>` | about 1 min | `addendum_exploits_m155a.txt` |
+| lane's controls, 12 certificates | `swarm/M155/work/run_final.sh`'s controls line plus `alt1_R2_sqrt_finite_W0m1.json:R1_W12:ti*c^3` | 3 min 9 s | `addendum_controls_m155.txt` (70 ok) |
+| M152's exploits and certificates | `exploits.py`, `exploits2.py` as in the first table; `swarm/sw run M155 swarm/M155/check.py swarm/M152/cert/*.json` | 10 s; 2 min 15 s | `addendum_m152_regression.txt` |

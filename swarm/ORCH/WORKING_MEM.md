@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 16:36.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 16:40.
 
 ## Aim of round 18
 
@@ -10,8 +10,8 @@ never get it).
 
 ## Now
 
-- **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum since 16:30, cores 0-3
-  (`swarm/.state/M155-ref.agent`). **M158** = S3-1 (cone table) RUNNING, cores 0-3, 2 GB,
+- **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum (16:40): the checker is ACCEPTED.
+  **M158** = S3-1 (cone table) RUNNING, cores 0-3, 2 GB,
   16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. Brief writers since 16:19: M159 = S3-2 (radial model; 4-7), M161 = S3-4 (M149-b screening;
   12-15); `swarm/.state/M15x-brief.agent`. Planned lanes: Opus xhigh, 2 GB each, 4 h / 3 h / 2 h / 2 h;  Launch when the brief writer recommends; check memory first (the desktop takes about 12 GB).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
@@ -44,6 +44,8 @@ never get it).
 - qslib: a helper for M146's "finishing modulo p" lemma (unit ideal mod p plus an exact zero-dimensional Gröbner
   basis gives a proof over Q; M146 referee).
 - qslib: a shared exact printer (M151's `xl`) with a float guard (M151 referee).
+- `swarm/.gitignore`: `*/scratch/` ignores only `swarm/<ID>/scratch`, not deeper ones such as `swarm/<ID>/brief/scratch`
+  (M160's brief writer).
 - `swarm/sw`: SW_MEM_GB accepts only whole numbers (M155 referee); `sw changed <ID>` refuses without BRIEF.md, so a
   no-brief outcome leaves the ID half-registered (M157's brief writer).
 - census_merge.py: assert that all slices carry one twist flag (M132 referee). census.sh: log the jets pickle's sha256;
