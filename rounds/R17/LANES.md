@@ -38,8 +38,9 @@ absorb the old candidates 3-5:
 - S2-5. **A valuation lemma and a certificate format** with a small checker. Development, after S2-1 to S2-3.
 - S2-6. **Formalization scoping** (old candidate 5). After S2-2, S2-4, S2-5.
 - S2-7. **The top-degree limit system** (old candidate 3). Only if X89 fails.
-- M145-a. **Rerun (T)'s generators with the four genuine rows** (the referee agrees: does the degree bound (V) hold?) instead of the eight (X88's `top.py`); fibre-length
-  bounds at a fixed derivative order may change. After M145's referee. [`swarm/M145/result.md`, next steps]
+- M145-a. **Rerun (T)'s generators with the four genuine rows** instead of the eight (X88's `top.py`, derivative
+  order 3): do the fibre-length bounds and the degree bound (V) still hold? [`swarm/M145/result.md`, next steps;
+  `swarm/M145/REVIEW.md`, Next steps 2]
 - M145-b. **Level 6:** extend the hierarchy and certify the level-6 rows [195cd454] (no referee grade) symbolically:
   the lane's checker to level 6 against a regenerated `res_L6.json`, the referee's engine as second derivation (about
   4 GB or the cluster). [`swarm/M145/result.md`; `swarm/M145/REVIEW.md`, Next steps 1]
