@@ -17,10 +17,11 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   level-5 rows ([c0286807], grade none, checked at 7 points), sample-only second engines, cofactors not stored.
   About 140 pages as written; X89 would cut to 75-110. Its 9 follow-ups are the Next lanes (S2-1 ... S2-9). To the
   user for a decision on which to start.
-- **X89** (lane, Astra max via `codex_lane.sh`, CODEX_EFFORT=max, CODEX_HOURS=5; cores 0-13, 6 GB; started 6 Dec
-  21:21): N = 0 uniformly (brief `swarm/X89/BRIEF.md`; the brief writer's first test: fibre empty in 16 cases mod p,
-  the obstruction at q0). Expect fewer, profile-free certificates rather than a hand proof (told the user). Referee
-  when it ends (`rules/REFEREE.md`, cores 0-13).
+- **X89** ended 22:05 (44 min): claims N = 0 at every complex profile, h_F = 0 included (CLAIM; char-0 certificates,
+  still computer algebra but one uniform set). Referee running since 22:09 (Agent tool, Opus xhigh, cores 0-9 via
+  `swarm/.state/X89.cores`, 3 GB).
+- **M148 brief writer** (Agent tool, Opus xhigh, cores 10-13, 1 GB; started 22:09): S2-3, geometric dominance;
+  lane: independent, Fable, 3 h, cores 10-13, 1.5 GB.
 - **M143 ENDED** (referee 21:37): Question A answered yes, ACCEPTED. For the merge: [d1f7594a] proved, the new
   local-form fact, and [79ea58dd]'s citation (M126 Theorem 3, not 4; also `swarm/X80/REVIEW.md` l. 74, 149). Its
   pressure proposal is parked in LANES.md.
@@ -40,7 +41,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-13 X89, 14-15 M147, M145, M146 (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 X89's referee, 10-13 M148's brief writer, 14-15 M147, M145, M146 (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
@@ -89,7 +90,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Notes
 
-- Next free IDs: M148 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M149 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.

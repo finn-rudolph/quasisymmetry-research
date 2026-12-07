@@ -6,10 +6,10 @@ open item here (the user, 6 Dec).
 
 | Item | Follow-up | Lane | State |
 |---|---|---|---|
-| (X89) | N = 0 uniformly (threefold half; not planned by S2) | X89 | running since 6 Dec 21:21 |
+| (X89) | N = 0 uniformly (threefold half; not planned by S2) | X89 | ended 22:05 (claims N = 0, CLAIM); referee running |
 | S2-1 | One argument for invariant curves and surfaces | M146 (independent, Fable) | running since 6 Dec 21:57 |
 | S2-2 | The rows, certified and written down | M145 (Opus) | running since 6 Dec 21:51 (the brief writer's first test did the symbolic comparison) |
-| S2-3 | Geometric dominance (X88 open question 2) | - | open; after or beside X89 |
+| S2-3 | Geometric dominance (X88 open question 2) | M148 (independent, Fable) | brief writer |
 | S2-4 | The composition as a short text | M147 (Opus) | running since 6 Dec 21:48 |
 | S2-5 | A valuation lemma and a certificate format | - | open; after S2-1 to S2-3 |
 | S2-6 | Formalization scoping | - | open; after S2-2, S2-4, S2-5 |

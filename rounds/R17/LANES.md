@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:58 by the orchestrator
+Last updated 2026-12-06 22:09 by the orchestrator
 
 # Round 17: lanes
 
@@ -35,7 +35,8 @@ became S2, 6 and 7 became Q1 and Q2 (the user); 3-5 absorbed into S2's list.
 S2's ranked follow-ups (`rounds/R17/N_proof_map/proof_map.pdf`, Sec. "Follow-ups"; details there), 6 Dec; they
 absorb the old candidates 3-5:
 
-- S2-3. **Geometric dominance** (X88 open question 2): with X89, a uniform threefold half. Fresh, short.
+- S2-3. Brief writer for M148 (independent, Fable, 3 h) running since 6 Dec 22:09.
+  **Geometric dominance** (X88 open question 2): with X89, a uniform threefold half. Fresh, short.
 - S2-5. **A valuation lemma and a certificate format** with a small checker. Development, after S2-1 to S2-3.
 - S2-6. **Formalization scoping** (old candidate 5). After S2-2, S2-4, S2-5.
 - S2-7. **The top-degree limit system** (old candidate 3). Only if X89 fails.
@@ -45,14 +46,14 @@ absorb the old candidates 3-5:
 
 ## Lanes
 
-Next free IDs: M148 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M149 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X89 | N = 0 uniformly: the generic affine velocity fibre is empty at every profile; a uniform, readable replacement for (T)'s threefold case tree ([866bc8b6]) | in the repository, Astra max, cores 0-13, 6 GB, cluster | 2026-12-06 21:21, 5 h | RUNNING: brief `swarm/X89/BRIEF.md` (first test mod p: fibre empty in 16 cases; obstruction at q0) |
+| X89 | N = 0 uniformly: the generic affine velocity fibre is empty at every profile; a uniform, readable replacement for (T)'s threefold case tree ([866bc8b6]) | in the repository, Astra max, cores 0-13, 6 GB, cluster | 2026-12-06 21:21, 5 h | REFEREE: ended 22:05 after 44 min: N = 0 at every complex profile, h_F = 0 included (CLAIM; char-0 certificates: Macaulay determinants of order <= 399, four-jets, resultants); referee running since 22:09 on cores 0-9 (`swarm/X89/result.md`) |
 | M143 | Question A on flat tubes [d1f7594a]: does real (R5) at h_F != 0 with X80's Killing from the axis settle it? (reading check) | in the repository, started as checking agent Q1 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:24) | ENDED: Question A answered yes, composition ACCEPTED (referee; exact through [a282cf5c]); merge: [d1f7594a] proved, a new local-form fact, [79ea58dd]'s citation (M126 Thm 3, not 4) (`swarm/M143/REVIEW.md`). Usage: Q1 194k tokens, 34 tools, 10 min; referee 230k tokens, 47 tools, 12 min |
 | M144 | The status of [9ff16166], (N) near the circle without a tube bound: does (N) give it; is the stated equivalence right? (reading check) | in the repository, started as checking agent Q2 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:28) | ENDED: field form follows from (N), ACCEPTED; new: closed axis, W h_F != 0 => Killing circle, ACCEPTED; "equivalently" rejected; supersede [9ff16166] by the split (F) proved, (L) open, (D) open, amended; (T) at h_F = 0 => (D) in outline (`swarm/M144/REVIEW.md`). Usage: Q2 206k tokens, 44 tools, 13 min; referee 188k tokens, 34 tools, 10 min |
 | M147 | The composition (N) <= (T) at h_F != 0 as a self-contained text of about 5 pages; decide S2's prunings (S2-4) | in the repository, Opus xhigh (the user), cores 14-15 shared, 1 GB | 2026-12-06 21:48, 2 h | RUNNING: brief `swarm/M147/BRIEF.md` (first test: rows Laurent in t, c, d, so s6 not needed in the composition) |
