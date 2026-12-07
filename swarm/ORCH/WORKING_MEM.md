@@ -1,26 +1,20 @@
 # Orchestrator working memory
 
-Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 15:45.
+Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
+15:38 on merge 032ceac (R17's close). Written 7 Dec 15:38.
 
-## Aim of round 17 (the user)
+## Aim of round 18
 
-(N) [2f15dd88] is proved. Make its proof understandable, simpler and ready to formalize; geometric routes and insight
-first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWUPS.md` there maps them to lanes.
+`rounds/R18/aim.md` (the user's words; agents in the repository read it through `rules/COMMON.md`, independent lanes
+never get it).
 
 ## Now
 
-- **Running: the close of R17.** Graph merge done (24 new facts, facts check passes; uncommitted) and record done
-  (`rounds/R17/RESULTS.md`, uncommitted); the record's referee runs since 15:43 (cores 0-15,
-  `swarm/.state/R17-recref.agent`; points passed: the grade of (D) [568b700f], the merge's G/G* corollary, the
-  record's three own readings, [d5aef20e]'s remark, M157 over M155). Then the drafter (`R17-record.agent`) applies
-  its corrections; review the diffs, commit, push. Then open R18 (aim in `rounds/R18/aim.md`) and only then the
-  big-scope proof-map strategy agent (the user), so that `rounds/CURRENT` names R18. Every new lane needs the
-  user's go. Merge's leftovers for later: `swarm/X84/position_infinity.txt` is a timed-out run; M152 `lemma.md`
-  Secs. 6, 8 miss 5(b), C8 among the F-leaves (M153 item 5); numbered verdicts in every review (verdict_refs).
-- **Ended this round:** S2, M143-M149, M151-M157, X89 (refereed);
-  M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-15 the record's referee, 16-19 the orchestrator's. No cluster jobs.
+- **Running:** nothing. R17 closed (032ceac: graph merge, `rounds/R17/RESULTS.md` with `RESULTS_REVIEW.md`,
+  `STATUS.md`); R18 opened 15:38.
+- **Next:** the big-scope proof-map strategy agent S3 (the user, 7 Dec): propose its prompt to the user and **wait for
+  the user's confirmation before launching**. Every new lane needs the user's go.
+- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -28,13 +22,14 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 ## Decisions of the user
 
 - New lanes: every new lane needs the user's go before its brief writer starts; a lane whose brief writer recommends
-  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b (7 Dec); X89-b done in M154. No Lean this round (7 Dec).
+  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b (7 Dec). No Lean in R17 (7 Dec); ask before Lean in R18.
 - Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Literature lanes run in the repository. An independent lane that needs Python gets its tools as an environment in
   its own directory (HOWTO). PDFs are build products, never committed.
 - Agents run on the subscription (no API credits), as tracked background tasks (not setsid/nohup, except
   `codex_lane.sh`).
 - Parked: M141's follow-ups; pressure candidates (`rounds/R16/LANES.md`).
+- T-a (Singular runner, tooling) is not for the strategy agent.
 
 ## Tooling backlog, no lane
 
@@ -70,13 +65,14 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
   - `rules/INDEPENDENT_LANE.md`: save cited outputs as `.txt`, since `.gitignore` ignores `*.out`, `*.log`, `*.pkl`
     (M148's and M149's cited outputs are not in git; their referees).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
-    RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- Other lane candidates (`rounds/R17/LANES.md`): M149-b (global mechanism; for R18, the user), M155-a, M155-c, X89-a, M145-a,
-  M148-a, M149-a, M151-a; T-a (Singular runner,
-  tooling; not for the strategy agent); M153-b parked (no Lean this round).
+    RECORD.md's grade source for paused lanes and late cluster results.
+  - REFEREE.md: number every verdict (the graph merge cites verdicts by number; M151's lettered ones and heading
+    verdicts are awkward to cite).
+- Lane candidates: `rounds/R18/LANES.md`, Next lanes (M149-b, the global mechanism, is for R18: the user).
 
 ## Notes
 
+- My own practice: take every time from `date` or git, never estimate (I wrote times up to 30 min off on 7 Dec).
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
 - Next free IDs: M158 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
