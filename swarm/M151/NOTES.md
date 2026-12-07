@@ -1,4 +1,4 @@
-STATUS 00:07 | now: group 5 (field step) | since last: group 3 read (RELATED/CITE); group 4: exact Boozer-form computation (checks/boozer_level3.py): dictionary confirmed; level 3 <=> GB/LS QS2 in LS gauge, in general up to 4 resonant modes exp(+-i(iota0-N)phi), exp(+-3i(iota0-N)phi) | next: group 5, then deepen 1-3, write
+STATUS 00:09 | now: writing result.md | since last: group 4 coefficient check C3 = (3/2) kappa^2 Q2(M23 Thm 2) exact (checks/c3_vs_q2.py); group 5 verdicts; ADH Lemma 4.4.2 = D-regular is small derivation; OPV, Llibre-Tian read | next: result.md, final sync
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
@@ -71,3 +71,15 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
 - GB 1991 Sec IV A 1-2 (refs pdf, p.2827): curvature never vanishes (QS1); constant kappa,tau => straight helix,
   not closed. (F3)(a): CITE (classical + GB). (F1)(b) kappa>0: PART (GB, Boozer setting).
 - (F3)(b), (L6), (F1)(c), (F2) ellipticity criterion: NONE found.
+
+## Group 4, coefficient check (00:05)
+- checks/c3_vs_q2.py (exact, sympy): with K = kappa, Q = -(P+iT)/2 (Bishop angle 0 at the point, alpha' = tau),
+  g = nu(kappa sigma - i/kappa), and the Boozer constants hF = -nu^2, omF = 3+B20+3B2c, omG = -3B2s/nu,
+  hFF = -nu^2(9/2+3B2c-B20), B20 = (b20+b02)/2, B2c = (b20-b02)/2, B2s = b11/2 (eta = g = G0 = 1):
+  C3.txt = (3/2) kappa^2 * Q2 of M23 Theorem 2, identically. Fails with b11 -> -b11 (orientation is sharp).
+  M23/X28 are the round-3 re-derivation of the GB expansion (refereed, not in the graph).
+## Extra reading (00:00-00:08)
+- ADH (arXiv:1509.02588, book, Ann. Math. Stud. 195, 2017) Lemma 4.4.2 p.188-189: d(maximal ideal) in maximal ideal
+  implies d(O) in O; definition of small derivation and differential residue field. => our "D-regular" = small.
+- OPV (arXiv:1610.04022, Ovchinnikov-Pogudin-Vo) Thms 1-3: elimination bounds for DAEs, RELATED to group 1.
+- Llibre-Tian 2021 survey (JMAA 504, 125576) Thm 22: Darboux polynomials vs Z-/N-independent exponents; silent.
