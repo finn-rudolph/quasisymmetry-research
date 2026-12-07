@@ -1,0 +1,41 @@
+post-round closure of (N) via M147 top layer: 20 facts
+c398917b  #### (R5) for algebraic orbits (X75) [c398917b]: proved
+          uses: 58f63063 64f35a61 8940ea6a 90f798f4 c0286807
+90f798f4  #### (R5) for constant curvature: solutions of levels <= 5 with constant curvature are Killing (X73) [90f798f4
+          uses: 64f35a61 c0286807
+a282cf5c  #### (T) at h_F != 0 [a282cf5c]: proved
+          uses: 0e11e0c0 5d4db2d5 866bc8b6 90f798f4 bd5c8b3e d5aef20e
+5d4db2d5  #### A level-5 invariant threefold dominates the positions; p >= 1 at its generic position prime (X78) [5d4db2
+          uses: bd5c8b3e beca9ab9
+a5f03b8f  #### Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78) [a5f03b8f]: prove
+          uses: 64f35a61 c0286807
+d5aef20e  #### Level 5 as rational first integrals of the level-<=4 flow X (X73) [d5aef20e]: proved
+          uses: 7f4c1a9f c0286807
+58f63063  #### Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73) [58f63063]: proved
+          uses: 64f35a61 c0286807
+c0286807  #### Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json) [c0286807]: proved
+          uses: 64f35a61
+7f4c1a9f  #### Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1) [7f4c1a9f]: proved
+          uses: 64f35a61
+0d12eb98  #### Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving centre (X78) [0d
+          uses: 6ef55225 a5f03b8f c0286807
+64f35a61  #### M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form) [64f35a61]: proved
+          uses: -
+866bc8b6  #### N = 0: is the generic affine velocity fibre empty at every profile? (X88) [866bc8b6]: open
+          uses: 64f35a61 bd5c8b3e beca9ab9 c0286807
+0e11e0c0  #### No invariant surface at h_F != 0 (X84) [0e11e0c0]: proved
+          uses: 1acb4528 90f798f4 b400eeac bd5c8b3e d5aef20e
+1acb4528  #### No logarithmically regular polar prime at h_F != 0 (X83) [1acb4528]: proved
+          uses: 0d12eb98 8940ea6a
+8af2d63b  #### Quadrupole-free axes at every sign of h_F: Killing at level 4 (real), at level 5 (complex) (X73) [8af2d63
+          uses: 64f35a61 c0286807
+8940ea6a  #### Singular [8940ea6a]: open, external tool
+          uses: -
+beca9ab9  #### The velocity boundary of the fixed-profile level-5 rows (X88) [beca9ab9]: proved
+          uses: 64f35a61 8940ea6a c0286807
+b400eeac  #### Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are invariant (X75) [
+          uses: 58f63063 c398917b
+6ef55225  #### X64's export of M126's field X and of X^k Xi_4 (r4_exact.json, r4_mod.py) [6ef55225]: proved
+          uses: 64f35a61
+bd5c8b3e  #### dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88) [bd5c8b3e]: proved
+          uses: 64f35a61 8940ea6a beca9ab9 c0286807

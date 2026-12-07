@@ -29,7 +29,7 @@ weights (R2) (checked).
 | (R5) | [beca9ab9] (M146 brief K3) | $\Gamma_\omega$ is X88's $G$ |
 | (T\*) | conjunction of [a282cf5c] ($\dim S\ge2$), [c398917b] (curves, chart form as in `invariant_curves_surfaces.dictionary.md`), [90f798f4] ($t$ constant: Killing, i.e. stationary in the chart) | form (a): Zariski closure of an orbit (M147 `prop:tri`); form (b): $\sqrt J$ is a differential ideal in characteristic 0. Open at $h_F=0$: [30ee138c] |
 | (P1) | [bd5c8b3e] (I), (D3), (V); dominance in [5d4db2d5] | |
-| (P2.0)-(P2.4) | [5d4db2d5]; [28d6e278]; [669e3fa2]; [5e09f856]; [935284c5] | alternative: X89 (CLAIM, referee running) |
+| (P2.0)-(P2.4) | [5d4db2d5]; [28d6e278]; [669e3fa2]; [5e09f856]; [935284c5] | alternative: X89 (ACCEPTED, `swarm/X89/REVIEW.md`; not yet in the graph) |
 | (P3) | [0e11e0c0] | |
 | (P3.1) | [b400eeac] | |
 | (P3.2) | [1acb4528] with [0d12eb98] and [a5f03b8f] | $z=2(c-d)-\beta t$ of [0d12eb98] replaced by $c-d$ (same pole order, $t\to0$) |

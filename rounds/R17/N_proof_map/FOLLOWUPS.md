@@ -12,7 +12,7 @@ open item here (the user, 6 Dec).
 | S2-3 | Geometric dominance (X88 open question 2) | M148 (independent, Fable) | done: ACCEPTED for δ≠0 (referee 7 Dec 01:15); a second, shorter proof of the dominance in [5d4db2d5], still with five boundary types; δ=0 not needed |
 | S2-4 | The composition as a short text | M147 (Opus) | done: `swarm/M147/composition.tex`, ACCEPTED (referee) |
 | S2-5 | A valuation lemma and a certificate format | M152 (in the repository, Opus) | done (referee 7 Dec 06:20): lemma ACCEPTED, 11 certificates incl. curve type (ii) ACCEPTED; checker fix running until about 07:55; remaining leaves are candidate M152-a |
-| S2-6 | Formalization scoping | M153 (in the repository, Opus) | brief writer since 7 Dec 06:26 |
+| S2-6 | Formalization scoping | M153 (in the repository, Opus) | running since 7 Dec 06:50 |
 | S2-7 | The top-degree limit system | - | dropped: X89 succeeded |
 | S2-8 | A literature lane | M151 (in the repository, Opus; replaces the stopped independent M150) | done: referee 7 Dec 01:28 (no published statement implies (N); levels 2-3 = published QS1/QS2 up to the flux label; two cites; one published lemma = D-regular place); five small fixes by the lane |
 | S2-9 | Exploratory: use the closed axis earlier | M149 (independent, Fable) | done: (P) not proved (referee 7 Dec 02:33); local rigidity near helices with q != 0 ACCEPTED; the linearisation is not rigid at six q = 0 helices (ACCEPTED); no further lane recommended |

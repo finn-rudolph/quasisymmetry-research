@@ -1,0 +1,8 @@
+parsed in 0.1 s
+3P34: degree 434, max coefficient 4787 bits, total 2002825 bits (~244 KB)
+3P45: degree 543, max coefficient 5804 bits, total 3025482 bits (~369 KB)
+p = 65521: deg 434/434, 543/543; gcd mod p degree 0 (0.00 s)
+p = 4294967291: deg 434/434, 543/543; gcd mod p degree 0 (0.01 s)
+Res(R1, R2): 4885451 bits (~596 KB), 88.0 s; nonzero: True
+a priori: Bezout cofactor coefficients are minors of the 977-square Sylvester matrix, about deg2*h1 + deg1*h2 = 5118277 bits each, 977 coefficients
+DONE
