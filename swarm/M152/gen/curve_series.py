@@ -43,6 +43,8 @@ def weights(names):
             w[n] = 1 + int(n[1:])
         elif n[0] == "v" and n[1:].isdigit():
             w[n] = int(n[1:])
+        elif n[0] == "W" and n[1:].isdigit():
+            w[n] = int(n[1:]) - 2
     return w
 
 

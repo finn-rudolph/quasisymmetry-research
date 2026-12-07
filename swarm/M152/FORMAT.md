@@ -1,0 +1,81 @@
+# Leaf certificate format "M152/1"
+
+A certificate is one JSON file in `cert/` (plus, optionally, one JSON file of cofactors next to it). The checker
+`check.py` reads only the canonical rows (`swarm/M146/attach/rows/`, verified by sha256) and the certificate. It shares
+no code with the generators in `gen/`: its own parser of the row files, its own truncated-series arithmetic with
+precision tracking, its own substitution and identity code. It does no search. Every comparison that fails, every
+unknown name and every malformed entry stops the run with `FAIL` (exit status 1). A branch marked `open` makes the
+certificate `INCOMPLETE` (also a failure).
+
+## Top-level keys
+
+| Key | Content |
+|---|---|
+| `format` | `"M152/1"` |
+| `id`, `node` | the leaf and the graph node it serves |
+| `stratum` | what the certificate excludes (text) |
+| `case_split` | the hand reasoning that says the strata of this node are covered, and which splits inside the certificate are machine-checked (text; recorded, not checked) |
+| `lemma_clause` | the clauses of `lemma.md` used (E, S, G, C, R, F) |
+| `input` | `dir` (relative to the certificate) and `sha256` of each canonical file read |
+| `ring` | `vars`: all polynomial variables (unknown coefficients, constants, inverse symbols, variables introduced by `define`); `constants`: the subset that are constants of (R2) |
+| `nonzero` | hypotheses $f\ne0$: name (a polynomial in the ring) -> its fresh inverse symbol; they enter closing identities as generators $f\cdot i_f-1$ |
+| `chart` | the place: see below |
+| `residuals` | the polynomials whose vanishing is used: name, expression in canonical names and chart quantities, and either `orders` (Laurent coefficients taken) or `weights` with `top_weight` (static leading forms) |
+| `steps` | the closing argument: a list of operations, a tree through `split` |
+
+## Charts
+
+- `kind: "static"` (clause S). `substitution`: each chart coordinate as a polynomial in the ring (e.g. $u=(s+m)/2$);
+  `inverse_pairs` for the Laurent variables ($t\cdot t_i=1$). A residual with `weights` is replaced by its weighted
+  leading form, which the checker computes and whose weight it compares with `top_weight`.
+- `kind: "laurent"` (clauses E, C). `uniformizer` $p$; `series`: the unknown series (valuation, list of coefficient
+  polynomials; the tail beyond the list is unknown, so the series has finite precision); `D_uniformizer`: $D(p)$;
+  `define`: the chart, as an ordered list of assignments in the language below (this is the substitution from the
+  canonical chart, e.g. $t=-p^2/4$, $c=(V/p+x+w)/2$, $u=D(c)/c-\sigma$, the jets $r_{j+1}=D(r_j)+u\,r_j$);
+  `field_check`: field equations that hold by construction, verified to the computed precision;
+  `ramification`, `D_form`: the hand normalizations (text).
+- `kind: "congruence"` (clause R; implemented, no pilot yet): as `laurent`, with the uniformizer slot holding $T=t$,
+  `D_uniformizer` $=T\Lambda$, and `coefficient_derivation` giving $D$ on jet symbols; only the lowest nonzero
+  coefficient of a residual may be used (lemma, R(iii)).
+
+Expression language: numbers, ring variables, chart names, canonical names (rows, field components, `A`), `+ - * /`,
+integer powers `^`, parentheses and `D(...)`. Division is by a series with a nonzero *numerical* leading coefficient, or
+by a nonzero rational. The precision of every series is tracked (lemma, Lemma C1); asking for a coefficient beyond it
+fails.
+
+## Steps
+
+Each step is marked by its type; the counts go into the checker's summary line (`identities`, `pivots`,
+`recomputations`, `splits`).
+
+| `op` | What the checker does | Type |
+|---|---|---|
+| `expect` | compares an equation with a stored polynomial (the leading forms are stored this way) | comparison |
+| `pivot` | `eq` $=c\,m\,x+r$ with $c\in\mathbb Q^\times$, $m$ a monomial in declared units (default 1): every equation $f$ of degree $d$ in $x$ becomes $m^df(x=-r/(cm))$; `strip_units` then divides each equation by its largest unit monomial | substitution (identity) |
+| `define` | adds $m\cdot X-\text{expr}$ for a fresh variable $X$ ($m$ a unit or 1) | substitution |
+| `nonzero_divisor` | from a hypothesis $f\ne0$ and $g\mid f$ (checked) adds $g\ne0$ | identity |
+| `normalize` | dilation: checks that every equation and hypothesis is weighted homogeneous for the given weights and that the variable is a unit of nonzero weight; sets it to 1 | machine-checked case reduction |
+| `lincomb` | adds $\sum_i a_i\,\text{eq}_i$ with stored multipliers | identity |
+| `divide` | divides an equation by a monomial in declared units (exactness checked) | identity |
+| `reduce` | replaces $f$ by a stored $r$ after checking that $h$ divides $f-r$ | identity |
+| `split` | `zero_nonzero` ($f=0$ / $f\ne0$, exhaustive by construction), `factors` (an equation equals a constant times $\prod h_i^{m_i}$, one branch per factor), `dilation` | machine-checked split |
+| `resultant`, `gcd` | deterministic recomputation (flint), marked in the count | recomputation |
+| `unit` | $\sum_i a_i g_i=1$ with stored cofactors $a_i$ (inline or in a cofactor file) over equations and hypothesis generators; closes the branch | identity with stored cofactors |
+| `identity` | the same with a stored target instead of 1 (a static conclusion such as M148's $-8m^5t^3cd(c+d)$) | identity with stored cofactors |
+| `open` | marks a branch that is not closed (the certificate is then INCOMPLETE) | — |
+
+A branch ends with `unit`, `identity`, `open` or `split`. A certificate PASSes when every branch is closed.
+
+## What the checker does not check
+
+- The hand steps: that the strata cover the node (`case_split`), the normalizations of the chart (`ramification`,
+  `D_form`: e.g. that a type-(ii) place has $t=-p^2/4$ and $V(0)=1$ for a suitable uniformizer), and the conclusion
+  of a static identity (`conclusion`).
+- The lemma itself (`lemma.md`).
+- Python, python-flint and the canonical rows (they are input).
+
+## Negative controls
+
+`python check.py --mutate-row NAME:TERM CERT.json` adds a monomial to one canonical polynomial in memory; a correct
+certificate must then FAIL. `controls.py` runs the controls of all certificates (a perturbed row, a perturbed
+cofactor, a perturbed stored leading form).

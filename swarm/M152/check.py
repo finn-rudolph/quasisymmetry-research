@@ -377,6 +377,8 @@ class Checker:
         self.gen = dict(zip(self.vars, self.ctx.gens()))
 
     def poly(self, text, extra=None):
+        if extra is None and "(" not in text and len(text) > 200:
+            return self.fast_poly(text)
         def env(n):
             if extra and n in extra:
                 return extra[n]
@@ -386,6 +388,20 @@ class Checker:
         if isinstance(x, fmpq):
             x = self.ctx.constant(x)
         return x
+
+    def fast_poly(self, text):
+        """a sum of monomials 'c*x^2*y - 3/4*z + ...' (no parentheses): the canonical-file term parser"""
+        terms = parse_poly_file_text(f"poly X = {text};")["X"]
+        idx = {v: i for i, v in enumerate(self.vars)}
+        out = {}
+        for co, mono in terms:
+            ex = [0] * len(self.vars)
+            for v, e in mono.items():
+                need(v in idx, f"unknown name {v}")
+                ex[idx[v]] += e
+            ex = tuple(ex)
+            out[ex] = out.get(ex, 0) + co
+        return self.ctx.from_dict({k: fmpq(v.numerator, v.denominator) for k, v in out.items() if v != 0})
 
     # -- evaluation of a canonical polynomial at an environment of values (series or polynomials)
     def evaluate(self, name, value_of, one):
@@ -611,21 +627,75 @@ class Checker:
                 need(keep <= set(eqs), f"[{label}] keep: unknown equations {keep - set(eqs)}")
                 eqs = {n: f for n, f in eqs.items() if n in keep}
             elif op == "pivot":
+                # eq = c*m*x + rest, c a nonzero rational, m a monomial in unit variables (default 1);
+                # every f of degree d in x becomes m^d f(x = -rest/(c m)) = sum_i f_i (-rest/c)^i m^(d-i)
+                units = self.units(nonzero)
                 f = eqs.pop(st["eq"])
                 x = st["var"]
-                g = self.gen[x]
-                need(f.degrees()[self.vars.index(x)] == 1, f"[{label}] pivot {st['eq']} not linear in {x}")
-                rest = f.subs({x: 0})
-                slope = f - rest
-                q, r = divmod(slope, g)
+                i = self.vars.index(x)
+                need(f.degrees()[i] == 1, f"[{label}] pivot {st['eq']} not linear in {x}")
+                m = self.poly(st.get("unit", "1"))
+                need(len(m) == 1 and m.leading_coefficient() == 1, f"[{label}] pivot unit {m} is not a monomial")
+                for v, e in zip(self.vars, m.degrees()):
+                    need(e == 0 or v in units, f"[{label}] pivot unit contains {v}, not a declared unit")
+                slope = f.derivative(x)
+                q, r = divmod(slope, m)
                 need(r == 0 and q.is_constant() and q != 0,
-                     f"[{label}] pivot {st['eq']}: coefficient of {x} is not a nonzero number: {q}")
-                val = -rest * (fmpq(1) / q.leading_coefficient())
-                if "value" in st:
-                    need(val == self.poly(st["value"]), f"[{label}] pivot {x}: value differs")
-                eqs = {n: self.substitute(h, x, val) for n, h in eqs.items()}
-                nonzero = {n: (self.substitute(h, x, val), iv) for n, (h, iv) in nonzero.items()}
+                     f"[{label}] pivot {st['eq']}: coefficient of {x} is not a nonzero number times {m}: {slope}")
+                c = q.leading_coefficient()
+                rest = f - slope * self.gen[x]
+                roc = rest * (fmpq(1) / c)
+                strip = st.get("strip_units", False)
+                new = {}
+                for n, h in eqs.items():
+                    g = self.transform(h, i, roc, m)
+                    if strip:
+                        g = self.strip(g, units)
+                    new[n] = g
+                eqs = new
+                nonzero = {n: (self.transform(h, i, roc, m), iv) for n, (h, iv) in nonzero.items()}
                 self.stats["pivots"] += 1
+            elif op == "define":
+                x = st["var"]
+                i = self.vars.index(x)
+                need(all(h.degrees()[i] <= 0 for h in eqs.values()) and
+                     all(h.degrees()[i] <= 0 for h, _ in nonzero.values()), f"[{label}] define: {x} is not fresh")
+                m = self.ctx.constant(1)
+                if "unit" in st:
+                    need(st["unit"] in self.units(nonzero), f"[{label}] define: {st['unit']} is not a unit")
+                    m = self.gen[st["unit"]]
+                eqs[f"def:{x}"] = m * self.gen[x] - self.poly(st["expr"])
+            elif op == "nonzero_divisor":
+                h, _ = nonzero[st["from"]]
+                g = self.poly(st["poly"])
+                q, r = divmod(h, g)
+                need(r == 0, f"[{label}] {st['poly']} does not divide the nonzero {h}")
+                iv = st["inverse"]
+                j = self.vars.index(iv)
+                need(all(f.degrees()[j] <= 0 for f in eqs.values()) and
+                     all(f.degrees()[j] <= 0 for f, _ in nonzero.values()), f"[{label}] {iv} is not fresh")
+                nonzero[st["poly"]] = (g, iv)
+            elif op == "normalize":
+                # dilation: all equations and nonzero polynomials weighted homogeneous, var a unit of nonzero weight
+                x = st["var"]
+                w = {k: fmpq(Fraction(v).numerator, Fraction(v).denominator) for k, v in st["weights"].items()}
+                need(w.get(x, 0) != 0, f"[{label}] normalize: {x} has weight 0")
+                need(x in self.units(nonzero), f"[{label}] normalize: {x} is not a declared unit")
+                for n, h in list(eqs.items()) + [(k, v[0]) for k, v in nonzero.items()]:
+                    self.homogeneous(h, w, f"[{label}] {n}")
+                one = self.ctx.constant(1)
+                eqs = {n: self.substitute(h, x, one) for n, h in eqs.items()}
+                nz = {}
+                for k, (h, iv) in nonzero.items():
+                    if k == x:
+                        continue
+                    h1 = self.substitute(h, x, one)
+                    if h1.is_constant():
+                        need(h1 != 0, f"[{label}] normalize makes the nonzero {k} zero")
+                        continue
+                    nz[k] = (h1, iv)
+                nonzero = nz
+                self.stats["splits"] += 1
             elif op == "lincomb":
                 acc = self.ctx.constant(0)
                 for n, co in st["terms"]:
@@ -647,6 +717,10 @@ class Checker:
             elif op == "split":
                 self.stats["splits"] += 1
                 self.split(st, eqs, nonzero, label)
+                return
+            elif op == "open":
+                self.stats["open_branches"] = self.stats.get("open_branches", 0) + 1
+                self.say(f"[{label}] OPEN: branch not closed ({len(eqs)} equations)")
                 return
             elif op in ("unit", "identity"):
                 self.unit(st, eqs, nonzero, label)
@@ -680,6 +754,46 @@ class Checker:
             else:
                 raise CheckError(f"[{label}] unknown op {op}")
         raise CheckError(f"[{label}] branch ends without a closing step (unit or split)")
+
+    def units(self, nonzero):
+        return {n for n, (h, iv) in nonzero.items() if n in self.gen and h == self.gen[n]}
+
+    def transform(self, f, i, roc, m):
+        """m^d f(x_i = -roc/m), d = deg_i f, by Horner in x_i (roc = rest/c)."""
+        d = f.degrees()[i]
+        if d <= 0:
+            return f
+        groups = {}
+        for ex, c in f.to_dict().items():
+            ex = list(ex)
+            k = ex[i]
+            ex[i] = 0
+            groups.setdefault(k, {})[tuple(ex)] = c
+        neg = -roc
+        out = self.ctx.constant(0)
+        for k in range(d, -1, -1):
+            out = out * neg
+            if k in groups:
+                out = out + self.ctx.from_dict(groups[k]) * m ** (d - k)
+        return out
+
+    def strip(self, f, units):
+        """divide f by the largest monomial in unit variables dividing it"""
+        if f == 0:
+            return f
+        ds = f.degrees()
+        idx = [i for i, n in enumerate(self.vars) if n in units and ds[i] > 0]
+        if not idx:
+            return f
+        mono = f.monoms()
+        ex = [0] * len(self.vars)
+        for i in idx:
+            ex[i] = min(e[i] for e in mono)
+        if not any(ex):
+            return f
+        q, r = divmod(f, self.ctx.from_dict({tuple(ex): 1}))
+        need(r == 0, "strip: internal")
+        return q
 
     def substitute(self, h, x, val):
         i = self.vars.index(x)
@@ -796,6 +910,9 @@ class Checker:
             nonzero[name] = (self.poly(name), iv)
         self.run_steps(self.cert["steps"], eqs, nonzero, "root")
         self.stats["seconds"] = round(time.time() - t0, 1)
+        if self.stats.get("open_branches"):
+            print(f"INCOMPLETE {self.cert['id']}: {json.dumps(self.stats)}", flush=True)
+            raise CheckError(f"{self.stats['open_branches']} open branch(es)")
         print(f"PASS {self.cert['id']}: {json.dumps(self.stats)}", flush=True)
         return self.stats
 
