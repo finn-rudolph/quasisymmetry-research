@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 16:43.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 16:56.
 
 ## Aim of round 18
 
@@ -12,8 +12,9 @@ never get it).
 
 - **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum (16:40): the checker is ACCEPTED.
   **M158** = S3-1 (cone table) RUNNING, cores 0-3, 2 GB,
-  16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. M159 = S3-2 ended without a brief; the referee of its
-  first test since 16:41, cores 4-7 (`swarm/.state/M159-ref.agent`). M161 = S3-4 (M149-b screening) ended without a brief:
+  16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. M159 = S3-2: its referee (16:55) rejects the brief writer's
+  negative reading (the profile acts by a coordinate change, CLAIM); brief writer resumed 16:56 for the referee's tests,
+  cores 4-7, until about 18:00 (`swarm/.state/M159-brief.agent`). M161 = S3-4 (M149-b screening) ended without a brief:
   its brief writer recommends closing M149-b for R18 (the user's candidate: the user decides, after the referee); the referee of its first test since 16:43, cores 12-15
   (`swarm/.state/M161-ref.agent`).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
