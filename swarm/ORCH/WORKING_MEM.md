@@ -40,9 +40,10 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   an implication (upgrades M144 v5). Merge items A-F in `swarm/M147/REVIEW.md`; also "twelve constants" wording in
   [4033d044], [c398917b]; and [d5aef20e]'s consistency remark needs R0 = 0 on the chart (M150's brief writer). PDFs are gitignored (only reports/guide.pdf tracked): asked the user.
 - **M149** (independent, Fable, cores 14-15, 1.5 GB; started 12-06 22:45, 4 h): S2-9, periodic orbits at level 5.
-- **M150** (independent, Fable, cores 14-15, 1 GB, web; started 12-06 22:45, 3 h): S2-8, literature. If X89's referee
-  accepts N = 0, tell M150 through its INBOX.md to skip the threefold cases (P2.x) (its brief writer's request).
-  Both: `--collect`, then the referee, when they end.
+  M146, M148, M149: `--collect`, then the referee, when they end.
+- **M150 STOPPED** (the user, 22:52): final turn running; then `independent_lane.sh --collect M150`, commit; no referee
+  (replaced). **M151 brief writer** (Agent tool, Opus xhigh, cores 14-15; started 22:52): S2-8 in the repository,
+  Fable, 3 h, web, cores 14-15, 1 GB. Launch when M150's final turn has ended.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
@@ -53,6 +54,9 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Decisions of the user
 
+- 6 Dec, later: PDFs are build products, never committed. No opt-in sandbox setting for the venv: an independent lane
+  that needs Python gets its tools as an environment in its own directory (HOWTO). Literature lanes run in the
+  repository, not independent (M150 stopped, M151 instead).
 - 6 Dec: launch a lane without showing the brief to the user when its brief writer recommends launching. When a lane
   slot frees, pick an open follow-up of S2's proof map and start a lane on it; keep
   `rounds/R17/N_proof_map/FOLLOWUPS.md` (follow-up -> lane ID) current. The merge adds a tracked open fact for closed
@@ -90,18 +94,12 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Open for the user
 
-- Rule suggestion (M150's brief writer): `rules/INDEPENDENT_LANE.md` ("Prove rigorously") has no variant for reading
-  lanes; M150's brief overrides it in one sentence.
-- PDFs: `*.pdf` is gitignored (only reports/guide.pdf tracked); composition.pdf and proof_map.pdf are on disk only.
-  Force-add or treat as build products? (asked 6 Dec)
-- Independent Claude lanes cannot use `~/Code/lanes/.venv` (no sympy, flint): the sandbox in `independent_lane.sh`
-  hides $HOME, and the venv's python lives in `~/.local/share/uv/python`. Fix: allowRead for both (asked the user).
 - Rule suggestions (theirs to apply): the scratch file-count limit in CLUSTER.md; RECORD.md's grade source for paused
   lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
 
 ## Notes
 
-- Next free IDs: M151 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M152 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.

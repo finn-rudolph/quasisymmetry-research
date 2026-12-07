@@ -35,7 +35,10 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   `--resume <ID> <file> <hours>`, `--collect <ID>` (copies the directory into `swarm/<ID>/lane/` with
   `SHA256SUMS.txt`; run it before the referee). Logs: `swarm/.state/indep_<ID>.*`. Codex's sandbox limits writes
   only: the lane could read outside its directory, and only its rules tell it not to; when withholding matters, use
-  Claude.
+  Claude. Python for an independent Claude lane (the user, 6 Dec): the sandbox hides $HOME, so
+  `~/Code/lanes/.venv` and the interpreter it links to are unreadable; if the lane needs Python packages, provide them
+  as an environment inside its own directory (with an interpreter that does not live under $HOME's hidden parts). No
+  opt-in sandbox setting.
 - **Agents that are not lanes** (audits, checks): give each an ID of one capital letter and digits (`swarm/sw`'s
   pattern, e.g. `A1`) and write `swarm/.state/<ID>.cores`; IDs like `T1R` are refused by `swarm/sw run`. A Codex
   agent outside codex_lane.sh: `codex exec -C <repo> -c sandbox_mode=\"workspace-write\" -c model_reasoning_effort=...
