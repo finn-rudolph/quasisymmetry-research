@@ -1,0 +1,18 @@
+OK; script sha256 f7618343c3112b42; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.06 GB
+R0n e^2 coefficient: 1
+E3 + t^2/24 R1' + t c (t^2/6 R2 + t/4 R1) mod R0: 0 terms
+E4 + t/6 R1' + (2/3) t^2 c R2 mod R0: 0 terms
+E3 - t/4 E4 + t^2 c/4 R1 mod R0 (= R3 - t/4 R4 + t^2 c/4 R1): 0 terms
+E7 - E6/(4t) - d/(4t) R2 mod R0: 0 terms
+leading: E6~ -19/192*t^3*c*di^2*dl^6*omG^3; R2'~ -19/32*t^3*c*di^2*dl^6*omG^3; R1~ -9/8*t^4*c*di*dl^5*omG^2; R2~ 7/8*t^3*c*di*dl^5*omG^2
+alpha = 1/6: smallest remainder size over beta tried: 9302
+E6 + (-1/6) R2' + (-2/3*ti*d) R1 = 0 mod R0
+alpha = -1/6: smallest remainder size over beta tried: 2898
+alpha = 1/6*ti: smallest remainder size over beta tried: 18564
+alpha = -1/6*ti: smallest remainder size over beta tried: 18564
+alpha = 1/6*ti^2: smallest remainder size over beta tried: 18564
+alpha = -1/6*ti^2: smallest remainder size over beta tried: 18564
+alpha = 1/6*t: smallest remainder size over beta tried: 18564
+alpha = -1/6*t: smallest remainder size over beta tried: 18564
+QSLIB_END_d20bbea5ce63642a
+

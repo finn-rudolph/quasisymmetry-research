@@ -1,0 +1,15 @@
+OK; script sha256 6fab7c4cf008bfcc; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.04 GB
+H row 1: coefficient of hFFFF = -1/24
+H row 2: coefficient of hFFFF = -1/6*ti
+H row 3: coefficient of hFFFF = -1/4*ti^2
+H row 4: coefficient of hFFFF = -1/6*ti^3
+H row 5: coefficient of hFFFF = -1/24*ti^4
+E_1 = H row 1 - (1/6*t^2) R5: hFFFF-free: 1
+E_2 = H row 2 - (2/3*t) R5: hFFFF-free: 1
+E_3 = H row 3 - (1) R5: hFFFF-free: 1
+E_4 = H row 4 - (2/3*ti) R5: hFFFF-free: 1
+E_5 = H row 5 - (1/6*ti^2) R5: hFFFF-free: 1
+E3 type (a): top weight 10; top form = 1/48*m^5*t^3*c^2*d+1/48*m^5*t^3*c*d^2
+top form - m^5 t^3 c d (c+d)/48 = 0
+QSLIB_END_73ec0200698cc804
+

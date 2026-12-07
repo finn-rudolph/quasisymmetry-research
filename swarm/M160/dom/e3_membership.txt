@@ -1,0 +1,14 @@
+OK; script sha256 c09da0ec63d09503; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 0.05 GB
+R0n e^2 coefficient: 1
+terms: Z~ 2896, W~ 2896
+leading: Z~ 13/96*t^6*c^2*di*dl^5*omG^2 ; W~ -13/96*t^5*c*di*dl^5*omG^2
+Q = t*c: Z~ - Q W~ has 2896 terms
+Q = -t*c: Z~ - Q W~ has 0 terms
+Q = c: Z~ - Q W~ has 5792 terms
+Q = -c: Z~ - Q W~ has 5792 terms
+Q = ti*c: Z~ - Q W~ has 5792 terms
+Q = -ti*c: Z~ - Q W~ has 5792 terms
+Q = t*d: Z~ - Q W~ has 4408 terms
+Q = -t*d: Z~ - Q W~ has 4391 terms
+QSLIB_END_9a4aba483b05d9e4
+

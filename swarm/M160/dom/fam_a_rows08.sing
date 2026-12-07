@@ -18,4 +18,3 @@ for (k = 1; k <= 5; k++) {
   "  next form (weight -1):"; reduce(cf[n-1,1], TOR);
   kill lk;
 }
-quit;

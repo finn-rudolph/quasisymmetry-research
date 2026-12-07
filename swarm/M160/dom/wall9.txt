@@ -1,0 +1,6 @@
+faces containing hFFFF: ['H40']
+B 4 faces ['C3', 'L4_W11', 'W30', 'W31', 'H30', 'H31', 'H32', 'H33', 'H40', 'H41', 'H42', 'H43', 'H44'] 
+  reduced profile ideal: [hFF - 3, omF, omG, hFFF - 3, lFF - mFFF/3, lFG, lGG + mFFF/3, hFFFF, mFFG, mFGG, mGGG]
+B 4 faces ['C3', 'L4_W11', 'W30', 'W31', 'H30', 'H31', 'H32', 'H33', 'H41', 'H42', 'H43', 'H44'] 
+  reduced profile ideal: [hFF - 3, omF, omG, hFFF - 3, lFF + lGG, lFG]
+without H40 the ideal equals the full one with hFFFF freed: False

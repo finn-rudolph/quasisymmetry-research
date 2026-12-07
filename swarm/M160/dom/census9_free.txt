@@ -1,0 +1,113 @@
+set free primitive degrees [('H30', 7), ('W30', 10), ('W31', 8), ('H41', 13), ('H42', 13), ('H43', 13), ('H44', 11)]
+component degree <= 2197
+range 2 42 reduced two-point rational-parameter fibres 40
+elapsed seconds 1.3
+range 42 82 reduced two-point rational-parameter fibres 40
+elapsed seconds 3.2
+range 82 122 reduced two-point rational-parameter fibres 40
+elapsed seconds 5.4
+range 122 162 reduced two-point rational-parameter fibres 40
+elapsed seconds 7.7
+range 162 202 reduced two-point rational-parameter fibres 40
+elapsed seconds 10.2
+range 202 242 reduced two-point rational-parameter fibres 40
+elapsed seconds 12.8
+range 242 282 reduced two-point rational-parameter fibres 40
+elapsed seconds 15.4
+range 282 322 reduced two-point rational-parameter fibres 40
+elapsed seconds 18.2
+range 322 362 reduced two-point rational-parameter fibres 40
+elapsed seconds 21.0
+range 362 402 reduced two-point rational-parameter fibres 40
+elapsed seconds 24.0
+range 402 442 reduced two-point rational-parameter fibres 40
+elapsed seconds 26.9
+range 442 482 reduced two-point rational-parameter fibres 40
+elapsed seconds 30.0
+range 482 522 reduced two-point rational-parameter fibres 40
+elapsed seconds 33.1
+range 522 562 reduced two-point rational-parameter fibres 40
+elapsed seconds 36.2
+range 562 602 reduced two-point rational-parameter fibres 40
+elapsed seconds 39.4
+range 602 642 reduced two-point rational-parameter fibres 40
+elapsed seconds 42.7
+range 642 682 reduced two-point rational-parameter fibres 40
+elapsed seconds 46.0
+range 682 722 reduced two-point rational-parameter fibres 40
+elapsed seconds 49.3
+range 722 762 reduced two-point rational-parameter fibres 40
+elapsed seconds 52.7
+range 762 802 reduced two-point rational-parameter fibres 40
+elapsed seconds 56.2
+range 802 842 reduced two-point rational-parameter fibres 40
+elapsed seconds 59.6
+range 842 882 reduced two-point rational-parameter fibres 40
+elapsed seconds 63.1
+range 882 922 reduced two-point rational-parameter fibres 40
+elapsed seconds 66.6
+range 922 962 reduced two-point rational-parameter fibres 40
+elapsed seconds 70.2
+range 962 1002 reduced two-point rational-parameter fibres 40
+elapsed seconds 73.7
+range 1002 1042 reduced two-point rational-parameter fibres 40
+elapsed seconds 77.3
+range 1042 1082 reduced two-point rational-parameter fibres 40
+elapsed seconds 80.9
+range 1082 1122 reduced two-point rational-parameter fibres 40
+elapsed seconds 84.5
+range 1122 1162 reduced two-point rational-parameter fibres 40
+elapsed seconds 88.1
+range 1162 1202 reduced two-point rational-parameter fibres 40
+elapsed seconds 91.8
+range 1202 1242 reduced two-point rational-parameter fibres 40
+elapsed seconds 95.5
+range 1242 1282 reduced two-point rational-parameter fibres 40
+elapsed seconds 99.2
+range 1282 1322 reduced two-point rational-parameter fibres 40
+elapsed seconds 102.9
+range 1322 1362 reduced two-point rational-parameter fibres 40
+elapsed seconds 106.6
+range 1362 1402 reduced two-point rational-parameter fibres 40
+elapsed seconds 110.4
+range 1402 1442 reduced two-point rational-parameter fibres 40
+elapsed seconds 114.2
+range 1442 1482 reduced two-point rational-parameter fibres 40
+elapsed seconds 117.9
+range 1482 1522 reduced two-point rational-parameter fibres 40
+elapsed seconds 121.7
+range 1522 1562 reduced two-point rational-parameter fibres 40
+elapsed seconds 125.5
+range 1562 1602 reduced two-point rational-parameter fibres 40
+elapsed seconds 129.3
+range 1602 1642 reduced two-point rational-parameter fibres 40
+elapsed seconds 133.2
+range 1642 1682 reduced two-point rational-parameter fibres 40
+elapsed seconds 137.0
+range 1682 1722 reduced two-point rational-parameter fibres 40
+elapsed seconds 140.9
+range 1722 1762 reduced two-point rational-parameter fibres 40
+elapsed seconds 144.8
+range 1762 1802 reduced two-point rational-parameter fibres 40
+elapsed seconds 148.7
+range 1802 1842 reduced two-point rational-parameter fibres 40
+elapsed seconds 152.6
+range 1842 1882 reduced two-point rational-parameter fibres 40
+elapsed seconds 156.5
+range 1882 1922 reduced two-point rational-parameter fibres 40
+elapsed seconds 160.5
+range 1922 1962 reduced two-point rational-parameter fibres 40
+elapsed seconds 164.5
+range 1962 2002 reduced two-point rational-parameter fibres 40
+elapsed seconds 168.5
+range 2002 2042 reduced two-point rational-parameter fibres 40
+elapsed seconds 172.5
+range 2042 2082 reduced two-point rational-parameter fibres 40
+elapsed seconds 176.5
+range 2082 2122 reduced two-point rational-parameter fibres 40
+elapsed seconds 180.5
+range 2122 2162 reduced two-point rational-parameter fibres 40
+elapsed seconds 184.6
+range 2162 2200 reduced two-point rational-parameter fibres 38
+elapsed seconds 188.4
+fibres 2198 with vdim != 2: 0 complete

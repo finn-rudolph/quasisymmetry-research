@@ -1,0 +1,7 @@
+faces used: ['C3', 'L4_W11', 'W30', 'W31', 'H30', 'H31', 'H32', 'H33', 'H41', 'H42', 'H43', 'H44']
+A 2 jets [n0, n1, n2, n3, n4, v0, v1, v2, v3, v4, v5] jet coefficients depending on free profiles: []
+A 2 rows 36 columns 17 (jets 11 , T-monomials 6 ) rank at X=2: 17
+  T monomials in (lam, mFFF, mFFG, mFGG, mGGG): [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 0, 1, 0), (0, 0, 1, 0, 0), (0, 1, 0, 0, 0), (1, 0, 0, 0, 0)]
+A -2 jets [n0, n1, n2, n3, n4, v0, v1, v2, v3, v4, v5] jet coefficients depending on free profiles: []
+A -2 rows 36 columns 17 (jets 11 , T-monomials 6 ) rank at X=2: 17
+  T monomials in (lam, mFFF, mFFG, mFGG, mGGG): [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 0, 1, 0), (0, 0, 1, 0, 0), (0, 1, 0, 0, 0), (1, 0, 0, 0, 0)]

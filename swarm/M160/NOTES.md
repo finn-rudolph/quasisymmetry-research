@@ -1,4 +1,4 @@
-STATUS 16:57 | now: surface leaves with rows 0-8 (X84 (ii), X83 B=4) | since last: Lemma H'' exact on files (all four E_j in (R0,R1,R1',R2,R2')); X84 case (i) closes without H40 (lambda>2, lambda=2); subagent table of leaves; Q=0 complex family is a 9-row curve with Xi_5 varying | next: remaining surface parts, result.md
+STATUS 17:01 | now: deciding whether the curve-leaf closings need Xi_5 (hFFFF -> series) | since last: X83 B=4 survivor and X84 varying-ratio census closed without H40; result.md written | next: curve certificate probe (bounded), final sync
 
 # M160 notes
 
@@ -50,7 +50,7 @@ with R1' = DR1 + (a-2c)R1, R2' = DR2 - (a-2c)R2 (charges +-1). All exact (0 term
 combinations lie in the ideal of rows 0, 3, 4, 6, 7 (X89 numbering): (16) made explicit, no Lemma K needed.
 Xi_5 := h_FFFF + 4t^2 R5 is h_FFFF-free; on a 9-row invariant S, R_j = c_j (Xi_5 - h_FFFF)/(4t^2).
 
-## Subagent reading of the leaves (17:48 report, read-only; my checks below)
+## Subagent reading of the leaves (about 16:50, read-only; my checks below)
 - M158 map: W30 = W12+W21, W31 = W21-W12 (rows 3, 6); polarized H30 = 8 H03 mod C3, W11; polarized
   H40 = sum of the five H_{4-a,a} = (8/3) H22 on S; H41..H44 = 0 on S mod rows 0-8. So in the polarized basis the
   9-row S is: every polarized row except H40 vanishes. H40 alone carries Xi_5.
@@ -75,3 +75,16 @@ Xi_5 := h_FFFF + 4t^2 R5 is h_FFFF-free; on a 9-row invariant S, R_j = c_j (Xi_5
   B beta. Truncation-stable (maxwt 14 = 18).
 - 0 < lambda < 2: X84's own argument uses only P = 0 (from W30+3H30) and the trace's (-2,-4) layer -40 beta.
 So case (i) holds with rows 0-8 (H03 to order 3 and W12+W21 to order 3, free on an invariant S).
+
+## X83 B=4 and X84 varying ratio without H40
+- `dom/wall9.py`: among the 13 polarized faces only H40 contains hFFFF. Without H40 the B=4 profile stratum is
+  hFF = hFFF = 3, omF = omG = lFG = 0, lFF = -lGG (mFFF, mFFG, mFGG, mGGG, lGG free) instead of X83's point-like one.
+- `dom/wall9_normal.py`: X83's linearization at that stratum; jet coefficients profile-free; T coefficient linear in
+  (lGG, m's): 6 T-columns. With D^0, D^1 of the 12 faces rank 13 of 15; with D^0..D^2 rank 17 of 17 at X = 2 for
+  A = +-2. So the survivor is excluded without H40.
+- `dom/census9.py free`: H30, W30, W31, H41..H44: all 2198 fibres length 2 (Bezout 13^3 = 2197). Complete, 188 s.
+  H30, W30, W31 alone: length 30.
+- Remaining surface input that needs Xi_5: [b400eeac] via the curve-leaf closings [c398917b].
+## Reformulation used for the curve probe
+On a 9-row S: R_j(hFFFF := phi) = E_j with phi = Xi_5 = hFFFF + 4t^2 R5 a function on S. So a 9-row curve is an
+8-row curve with hFFFF replaced by a series phi(t); the curve certificates treat hFFFF as a constant.
