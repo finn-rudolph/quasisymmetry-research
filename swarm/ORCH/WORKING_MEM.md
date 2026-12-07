@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 17:04.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 17:05.
 
 ## Aim of round 18
 
@@ -15,10 +15,9 @@ never get it).
   16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. M159 = S3-2: its referee (16:55) rejects the brief writer's
   negative reading (the profile acts by a coordinate change, CLAIM); the resumed brief writer again recommends no lane (fold
   into X89-a); its referee's addendum since 17:04, cores 4-7 (`swarm/.state/M159-ref.agent`). M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
-  S3's form at any degree (exact); M149-b open only in variants and at level 5; no lane in R18 recommended: **the
-  user decides on M149-b**.
+  S3's form at any degree (exact); M149-b open only in variants and at level 5; closed by the user (17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
-  M155-c, X89-a, M148-a, M145-a, M149-b. Waiting: S3-6, S3-7.
+  M155-c, X89-a, M148-a, M145-a. Closed by the user: M149-b. Waiting: S3-6, S3-7.
 - **Cores:** 0-3 M158, 4-7 M159's brief writer, 8-11 M160, 12-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
@@ -27,7 +26,8 @@ never get it).
 ## Decisions of the user
 
 - New lanes: every new lane needs the user's go before its brief writer starts; a lane whose brief writer recommends
-  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b (7 Dec). No Lean in R17 (7 Dec); ask before Lean in R18.
+  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b, M149-a (7 Dec); M149-b closed for R18
+  (7 Dec 17:08, after M161's referee). No Lean in R17 (7 Dec); ask before Lean in R18.
 - Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Literature lanes run in the repository. An independent lane that needs Python gets its tools as an environment in
   its own directory (HOWTO). PDFs are build products, never committed.
@@ -75,7 +75,7 @@ never get it).
     RECORD.md's grade source for paused lanes and late cluster results.
   - REFEREE.md: number every verdict (the graph merge cites verdicts by number; M151's lettered ones and heading
     verdicts are awkward to cite).
-- Lane candidates: `rounds/R18/LANES.md`, Next lanes (M149-b, the global mechanism, is for R18: the user).
+- Lane candidates: `rounds/R18/LANES.md`, Next lanes.
 
 ## Notes
 
