@@ -57,8 +57,8 @@ normal plane $\Pi_p$ is definite. (N) says: no pair along a closed curve has an 
 
 \begin{theorem}\label{thm:main}
 Assume (T) at $h_F\neq0$ (C4 below). Let $(\mathbf B,\mathbf u)$ be a pair along a closed curve $\Gamma$ with $W(p)\neq0$
-at some $p\in\Gamma$. Then $W$ is a nonzero real constant $w_0$ on $\Gamma$, and the profile constant $h_F$ of
-Proposition~\ref{prop:box} is defined. If $h_F\neq0$, then
+at some $p\in\Gamma$. Then $W$ is a nonzero real constant $w_0$ on $\Gamma$, and the profile constant $h_F$ of the
+normalized pair (Proposition~\ref{prop:box}; its sign does not depend on the normalization) is defined. If $h_F\neq0$, then
 \begin{enumerate}
 \item[(i)] $\Gamma$ is a circle, and its curvature and Frenet quadrupole are constant;
 \item[(ii)] $h_F>0$;
@@ -87,7 +87,8 @@ with $W\neq0$ on $\Gamma_0$; ``$b=1$'' means $|\mathbf B|=1$ on $\Gamma_0$. M126
 near $\Gamma_0$, with $h,w$ analytic near the axis value $(1,0)$; Proposition~\ref{prop:box}(a) reproves this. Along $\Gamma_0$ take arclength $s$, a positively oriented
 parallel frame $(T,e_1,e_2)$, $\zeta=y_1+iy_2$ for $x=\gamma(s)+y_1e_1+y_2e_2$, and $K=\kappa_1+i\kappa_2=\kappa
 e^{i\Theta}$ with $T'=\kappa_1e_1+\kappa_2e_2$, $\Theta'=\tau$ (the Frenet torsion). The frame is unique up to a constant
-rotation. For a real field, $\Kb,\Qb,\gb$ are the complex conjugates of $K,Q,g$; in (C3)--(C6) the barred symbols are
+rotation. (Notation: $\omega=w_0/4$ below is unrelated to $\omega_F,\omega_G$; $u=Q'/Q$ is unrelated to the
+field $\mathbf u$.) For a real field, $\Kb,\Qb,\gb$ are the complex conjugates of $K,Q,g$; in (C3)--(C6) the barred symbols are
 independent (``independent bars''), and \emph{real data} means the specialization bar $=$ complex conjugate, with real
 constants.
 
@@ -136,7 +137,7 @@ determined by these (M126 \S5). The script \texttt{brief/first\_test.py} reruns 
 and the $R_j$ lie in $\Lam$: only $t,c,d$ are inverted.
 
 \item[\textbf{(C4)}] \textbf{(T) at $h_F\neq0$} [a282cf5c] (exact $|$ ACCEPTED; M142 REVIEW Link~6, X84 REVIEW\_3 addendum~4).
-\emph{Statement:} fix all complex profile values (the lower constants, $w_0$ and the level-five constants) with
+\emph{Statement:} fix all complex profile values (the thirteen constants of (C3) and $w_0$) with
 $w_0h_F\neq0$. On the fixed-$w_0$ quotient chart $tcd\neq0$ (that is, $M$) there is no irreducible $D$-invariant
 subvariety $S$ of dimension $\ge2$ on which the eight fixed-profile rows hold in $\C(S)$ and $D$ is nonzero as a
 derivation of $\C(S)$. Here $D$ and the rows are those of (C3); the constants are not normalized (the dilation to
@@ -145,8 +146,11 @@ $\delta=1$ happens inside the proofs of (T), M142 REVIEW Link~4).
 \item[\textbf{(C5)}] \textbf{(R5) for algebraic orbits} [c398917b], its part at $h_F\neq0$ (exact $|$ ACCEPTED).
 \emph{Hypotheses:} a solution of levels $\le5$ in the sense of [4033d044] (axis data $(K,g,Q)$ on an arc with $W\neq0$ and
 the constants, with $(H-h(F,G))_m=0$ for $m\le4$ and $(W-w(F,G))_m=0$ for $m\le3$, and $c_3,c_4,c_5$ eliminated by
-(C1)); real data; $w_0\neq0$, $h_F\neq0$; the orbit in the frame quotient $(t,c,d,a,u,v,\eta)$ is algebraic.
+(C1)); real data; $w_0\neq0$, $h_F\neq0$; the orbit in the frame quotient $(t,c,d,a,u,v,\eta)$ is algebraic, that is, its Zariski closure there is a
+curve (X75 \texttt{result.md}: ``a nonconstant $k$ on the compact normalization of an algebraic orbit must have a
+pole'').
 \emph{Conclusion:} the data are Killing: $\kappa$, $\tau$ and the Frenet quadrupole $\tilde Q=Q\Kb/K$ are constant.
+(By (C1), M126 Lemma 4.1, $\tilde Q=\frac12(\chi_{nn}+i\chi_{nm})=\frac12(n\cdot\nabla_n\mathbf B+i\,n\cdot\nabla_m\mathbf B)$.)
 
 \item[\textbf{(C6)}] \textbf{Quadrupole-free axes} [8af2d63b] (exact $|$ ACCEPTED, X73 REVIEW v6). \emph{Hypotheses:} a real
 solution of levels $\le4$ on an arc with $w_0\neq0$ and $Q\equiv0$; any $h_F$. \emph{Conclusion:} the data are Killing:
@@ -165,14 +169,14 @@ Let $(\mathbf B,\mathbf u)$ be a pair along $\Gamma$.
 \item[(a)] $\mathbf u(F)=\mathbf u(G)=\mathbf u(H)=0$ on $N$. On $\Gamma$: $\mathbf u=\mathbf B/F$, $F=b^2$ is constant, and
 $G=H=0$.
 \item[(b)] $W\mathbf u=\nabla F\times\nabla G$ and $\mathbf u(W)=0$ on $N$, so $W$ is constant on $\Gamma$. If $W\neq0$ on
-$\Gamma$, then $\mathbf u$ is real-analytic on the open set $\{W\neq0\}\supset\Gamma$ and $\nabla F=2b^2\kappa n\neq0$
-on $\Gamma$; in particular $\kappa>0$.
+$\Gamma$, then $\mathbf u$ is real-analytic on the open set $\{W\neq0\}\supset\Gamma$ and $\nabla F=2b^2T'\neq0$
+on $\Gamma$ ($T$ the unit tangent, $s$ arclength); in particular the curvature $\kappa=|T'|$ is positive.
 \item[(c)] If $\Gamma$ is closed and elliptic, then $W\neq0$ on $\Gamma$.
 \end{itemize}
 \end{proposition}
 
 \begin{proof}
-(a) $\mathbf B$ is harmonic, hence analytic. The form $\beta=\mathbf B\cdot d\mathbf x$ is closed, so
+(a) $\mathbf B$ is harmonic, hence analytic; $\Gamma$ is a periodic orbit of $\mathbf B$, hence an analytic curve. The form $\beta=\mathbf B\cdot d\mathbf x$ is closed, so
 $L_{\mathbf u}\beta=d(\beta(\mathbf u))+\iota_{\mathbf u}d\beta=d(\mathbf u\cdot\mathbf B)=0$, and
 $L_{\mathbf u}\mathbf B=[\mathbf u,\mathbf B]=0$. Hence $\mathbf u(F)=\mathbf u(\beta(\mathbf
 B))=(L_{\mathbf u}\beta)(\mathbf B)+\beta([\mathbf u,\mathbf B])=0$, then $\mathbf u(G)=\mathbf B(\mathbf u(F))+[\mathbf
@@ -186,11 +190,11 @@ F\times\nabla G$ on $N$, and $0=\operatorname{div}(W\mathbf u)=\mathbf u(W)+W\op
 As $\mathbf u=\mathbf B/F$ is tangent and nonzero on $\Gamma$, $W$ is constant on $\Gamma$. If $W\neq0$ there, $\mathbf
 u=\nabla F\times\nabla G/W$ is analytic where $W\neq0$, and $\nabla F\neq0$ on $\Gamma$. On $\Gamma$ write $\mathbf B=bT$.
 For a vector $v$, $dF(v)=2\mathbf B\cdot\nabla_v\mathbf B=2(\nabla_{\mathbf B}\mathbf B)\cdot v$, because $\nabla\mathbf B$ is
-symmetric ($\operatorname{curl}\mathbf B=0$), and $\nabla_{\mathbf B}\mathbf B=b^2\kappa n$. So $\nabla F=2b^2\kappa n$.
+symmetric ($\operatorname{curl}\mathbf B=0$), and $\nabla_{\mathbf B}\mathbf B=b^2T'$. So $\nabla F=2b^2T'$.
 
 (c) Let $\phi_r$ be the local flow of $\mathbf u$. Since $\mathbf u(F)=0$, $L_{\mathbf u}dF=0$, so $\phi_r^*dF=dF$. By (a),
 $\Gamma$ is a closed orbit of $\mathbf u$. If $\nabla F$ vanished at one point of $\Gamma$, it would vanish on all of
-$\Gamma$; by $\nabla F=2b^2\kappa n$ (whose derivation in (b) does not use $W$) $\kappa\equiv0$, and the closed curve
+$\Gamma$; by $\nabla F=2b^2T'$ (whose derivation in (b) does not use $W$) $T'\equiv0$, and the closed curve
 $\Gamma$ would be straight. So $\kappa>0$ on $\Gamma$. Next, $\mathbf B\times\nabla\psi=\mathbf B\times(\mathbf
 B\times\mathbf u)=\mathbf B-F\mathbf u$. With $\mathbf u(F)=0$ this gives $G=\mathbf B\cdot\nabla F=(\mathbf
 B\times\nabla\psi)\cdot\nabla F=d\psi(Z)$, where $Z:=\nabla F\times\mathbf B$. On $\Gamma$, $d\psi=0$, so at $p\in\Gamma$,
@@ -198,7 +202,7 @@ $dG_p(v)=\Hess\psi_p(v,Z_p)$, and
 \[
 W(p)=\nabla G\cdot(\mathbf B\times\nabla F)=-dG_p(Z_p)=-\Hess\psi_p(Z_p,Z_p).
 \]
-$Z_p\neq0$ lies in $\Pi_p$, because $\nabla F=2b^2\kappa n\perp\mathbf B$. Definiteness gives $W(p)\neq0$.
+$Z_p\neq0$ lies in $\Pi_p$, because $\nabla F=2b^2T'\perp\mathbf B$. Definiteness gives $W(p)\neq0$.
 \end{proof}
 
 \begin{remark}
@@ -227,8 +231,8 @@ the thirteen constants and $w_0$.
 \begin{proof}
 (a) Near $A_0$, $\mathbf B=\nabla\chi$, and $d\chi\wedge dF\wedge dG=\det(\mathbf B,\nabla F,\nabla G)\,dx=W\,dx\neq0$. So
 $\Phi=(\chi,F,G)$ is a local diffeomorphism along $A_0$; it is injective on $A_0$ ($\mathbf B(\chi)=F>0$), hence on a
-neighbourhood, and its image contains $J\times D$ with $J$ an open interval containing $\chi(A_0)$ and $D$ a disc about
-$(1,0)$. Let $U=\Phi^{-1}(J\times D)$. There $\mathbf u=\partial_\chi$ ($\mathbf u(\chi)=1$, $\mathbf u(F)=\mathbf u(G)=0$),
+neighbourhood $V\subset\{W\neq0\}$, and $\Phi(V)$ contains $J\times\Delta$ with $J$ an open interval containing
+$\chi(A_0)$ and $\Delta$ a disc about $(1,0)$. Let $U=(\Phi|_V)^{-1}(J\times\Delta)$; then $W\neq0$ on $U$. There $\mathbf u=\partial_\chi$ ($\mathbf u(\chi)=1$, $\mathbf u(F)=\mathbf u(G)=0$),
 and $H,W$ are $\mathbf u$-invariant, so they are functions $h,w$ of $(F,G)$. $h(1,0)=0$ by Proposition~\ref{prop:field}(a).
 For two arcs through a common point $p$, both $h$ equal $H\circ(F,G)^{-1}$ on a small transversal disc at $p$; as
 $\Gamma$ is connected, the germ of $h$ (and of $w$) at $(1,0)$ is the same for all arcs.
@@ -246,7 +250,7 @@ As $w_0$ is real and nonzero, it is definite iff $h_F<0$.
 (d) $\mathbf B$ is analytic, $\mathbf u$ is analytic on $U$ (Proposition~\ref{prop:field}(b)), $W\neq0$ on $A_0$, and (a) holds.
 $H-h(F,G)$ and $W-w(F,G)$ vanish identically on $U$, so every level holds. The fields are real: the real expansion of
 $\chi$ gives $\bar c_n=\overline{c_n}$, the real curvature vector gives $\Kb=\overline K$, hence $\gb=\overline g$. The
-functions $h,w$ are real and $w$ has no zero on $D$, so the derivatives of $h$ and of $\log|w|$ are real.
+functions $h,w$ are real and $w$ has no zero on $\Delta$ ($U\subset\{W\neq0\}$), so the derivatives of $h$ and of $\log|w|$ are real.
 \end{proof}
 
 \section*{3. The chart and the Riccati identity}
@@ -283,7 +287,9 @@ own constants: real, with $w_0\neq0$.
 \end{lemma}
 
 \begin{proof}
-This is (C3). Its hypotheses: the data are analytic on $A$ (Proposition~\ref{prop:box}(d)); (L2) holds by (C2);
+This is (C3), with the real data read as a specialization of independent bars ($\Kb=\overline K$, $\Qb=\overline Q$,
+$\gb=\overline g$). Its hypotheses: the data are analytic on $A$ (Proposition~\ref{prop:box}(d)); (L2) holds by (C2), and
+its barred equations $\Kb'=\gb-2K\Qb$, $\gb'=h_F\Kb-2g\Qb$ are its conjugates, since $h_F$ is real;
 $\delta=w_0/(2i)\neq0$ by the computation above; the rows of levels $3,4,5$ hold since every level holds; and $K\Kb
 Q\Qb=\kappa^2|Q|^2\neq0$ on $A$.
 \end{proof}
@@ -307,16 +313,17 @@ to the complex-valued real-analytic functions on the interval $A$, which form a 
 \item $D(I)\subset I$: $(Df)\circ P=(f\circ P)'$ by the chain rule and $P'=D(P)$.
 \item $R_1,\dots,R_8\in I$ by Lemma~\ref{lem:orbit}.
 \end{itemize}
-Let $S\subset M$ be the zero set of $I$: an irreducible $D$-invariant subvariety with $\C(S)=\operatorname{Frac}(\Lam/I)$,
+Let $S\subset M$ be the zero set of $I$. As $I$ is prime, the Nullstellensatz makes $I$ the ideal of $S$; so $S$ is an
+irreducible $D$-invariant subvariety with $\C(S)=\operatorname{Frac}(\Lam/I)$,
 containing $P(A)$, on which the eight rows hold in $\C(S)$. If $P$ is constant, $S$ is a point. If $P$ is not constant,
-some coordinate $y$ has $(Dy)\circ P=(y\circ P)'\not\equiv0$, so $Dy\notin I$ and $D\neq0$ on $\C(S)$; and $\dim S\ge1$.
+some coordinate $\xi$ has $(D\xi)\circ P=(\xi\circ P)'\not\equiv0$, so $D\xi\notin I$ and $D\neq0$ on $\C(S)$; and $\dim S\ge1$.
 \begin{itemize}
 \item $\dim S\ge2$ is impossible by (C4): the profile values are the field's own, complex numbers with $w_0h_F\neq0$, and
 $S$ has all the properties that (C4) excludes.
 \item If $\dim S=1$, the orbit $P(A)$ lies in the curve $S$, so it is algebraic in the frame quotient
 $(t,c,d,a,u,v,\eta)$. The data are a real solution of levels $\le5$ with $w_0\neq0$ and $h_F\neq0$. By (C5) $\kappa$, $\tau$
-and $\tilde Q=c$ are constant on $A$. Then $Dt=0$, and the imaginary part of $Da$ in the proof of
-Lemma~\ref{lem:riccati}, $\omega Dt=\Imag(Da)=-2\omega t x+4\omega t\Real c$, gives $x=2\Real c$, constant.
+and $\tilde Q=c$ are constant on $A$. Then $t'=0$ along $P$, and the imaginary part of $a'$ in the proof of
+Lemma~\ref{lem:riccati}, $\omega t'=y'=-2\omega t x+4\omega t\Real c$, gives $x=2\Real c$, constant.
 \item If $\dim S=0$, $P$ is constant on $A$, so $t,a,c$ are constant, hence $\kappa$, $x$ and $\tau=\Imag(a-2c)$.\qedhere
 \end{itemize}
 \end{proof}
@@ -328,7 +335,8 @@ proof does not need this.)
 
 \begin{proposition}\label{prop:end}
 Let $(\mathbf B,\mathbf u)$ be a pair along a closed curve $\Gamma$ with $W\neq0$ on $\Gamma$ and $b=1$. If $\kappa$,
-$\tau$ and $x$ are constant on an arc $A\subset\Gamma$, then $\kappa$ is constant and $\tau=0$ on $\Gamma$, $\Gamma$ is a
+$\tau$ and $x$ are constant on an arc $A$ inside a compact arc $A_0\subset\Gamma$ (so that (L2) holds on $A$, by
+Proposition~\ref{prop:box}(d) and (C2)), then $\kappa$ is constant and $\tau=0$ on $\Gamma$, $\Gamma$ is a
 circle of radius $1/\kappa$, and
 \[
 h_F=x^2+\omega^2/\kappa^4>0 .
@@ -354,9 +362,10 @@ By Proposition~\ref{prop:field}(b), $W=w_0\neq0$ on $\Gamma$. Normalize $b=1$; t
 Killing property, nor the sign of $h_F$. Proposition~\ref{prop:box} defines $h_F$. Let $h_F\neq0$ and choose a compact
 arc $A_0\subset\Gamma$. Proposition~\ref{prop:tri} gives an arc $A\subset A_0$ on which $\kappa,\tau,x,\tilde Q$ are
 constant. Proposition~\ref{prop:end} gives (ii) and the circle in (i). The Frenet quadrupole
-$\tilde Q=\frac12(\chi_{nn}+i\chi_{nm})$ is analytic on $\Gamma$ (the Frenet frame is) and constant on $A$, hence on
-$\Gamma$. For (iii), apply (C7) on $A$: the restriction to $U$ is a QS germ with $b=1$ (Proposition~\ref{prop:box}(d)) and
-$\kappa,\tau,\tilde Q$ are constant on $A$, so $\mathbf u$ is Killing near $A$. The strain $\operatorname{sym}\nabla\mathbf u$
+$\tilde Q=\frac12(n\cdot\nabla_n\mathbf B+i\,n\cdot\nabla_m\mathbf B)$ (see (C5)) is analytic on $\Gamma$ (the Frenet frame
+is) and constant on $A$, hence on $\Gamma$. For (iii), apply (C7) along $A_0$: the restriction to $U$ is a QS germ along
+$A_0$ with $b=1$ (Proposition~\ref{prop:box}(d)), and $\kappa,\tau,\tilde Q$ are constant on $\Gamma$; so $\mathbf u$ is
+Killing near $A_0$. The strain $\operatorname{sym}\nabla\mathbf u$
 is analytic on the connected component of $\{W\neq0\}$ containing $\Gamma$ (Proposition~\ref{prop:field}(b)) and vanishes on
 an open subset, so it vanishes there. \qed
 
@@ -371,7 +380,8 @@ By M24 Lemma K, $\mathbf u$ then generates the rotations about the axis of the c
 \item \emph{Reality}: $K\Kb=\kappa^2>0$, so the chart point exists; the hypotheses of (C5) and (C6); the endgame, a closed
 curve in Euclidean space. The constants may be complex in (C4), which is how (C4) is stated.
 \item \emph{Closedness}: in Proposition~\ref{prop:field}(c) and Proposition~\ref{prop:end} only. Sections~3 and 4 are local:
-Proposition~\ref{prop:tri} on an arc is the real part at $h_F\neq0$ of (R5), [38754102].
+the proof of Proposition~\ref{prop:tri} applies verbatim to any real solution of levels $\le5$ on an arc with
+$w_0h_F\neq0$, and gives [38754102] (the real part at $h_F\neq0$ of (R5)).
 \item \emph{The level-five rows}: only through (C4) and (C5).
 \end{itemize}
 

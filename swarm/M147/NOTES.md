@@ -1,4 +1,4 @@
-STATUS 22:06 | now: waiting for internal critical read of the text | since last: result.md written; dependency closure computed (check/closure.py) | next: apply reader findings, final sync
+STATUS 22:11 | now: wrapping up | since last: critical read done, 11 small fixes applied, pdf rebuilt | next: hand back
 
 # M147 notes
 
@@ -38,4 +38,21 @@ STATUS 22:06 | now: waiting for internal critical read of the text | since last:
   X84 algebraic_centre uses one-slope directly), per the brief's stop rule.
 
 ## Internal reading
-(pending: sub-agent critical read of composition.tex launched 22:03)
+A general-purpose sub-agent read the text with (C1)-(C7) as black boxes (22:03-22:10). It reported no mathematical
+error outside (C1)-(C7) and re-derived the signs and identities by hand and by sympy. It listed 11 imprecisions or
+small gaps, all fixed in the text by 22:10:
+1. U chosen inside {W != 0}, U = (Phi|_V)^{-1}(J x Delta) (Prop. 5(a), (d)).
+2. grad F = 2 b^2 T' instead of 2 b^2 kappa n, since n is undefined where kappa = 0; Gamma analytic stated in
+   Prop. 3(a).
+3. Lemma 7: real data as a specialization of independent bars; the barred (L2) holds by conjugation because h_F is
+   real.
+4. (C5): "algebraic orbit" defined (Zariski closure is a curve; X75 result.md l. 5).
+5. (C4): all thirteen constants and w_0; the Nullstellensatz is cited for I(S) = I.
+6. Theorem 1: h_F of the normalized pair.
+7. Prop. 9: A lies inside a compact arc A_0, so (L2) holds.
+8. Q~ = (1/2)(n . grad_n B + i n . grad_m B), by M126 Lemma 4.1.
+9. (C7) applied along A_0.
+10. dim S = 1 bullet: derivatives along P, not in Lambda.
+11. Notation clashes noted (omega vs omega_F, u vs bold u, disc renamed Delta, coordinate xi).
+Its verdict: the composition is sound up to these points. Its only content-bearing item was 4, now settled by
+quoting X75's definition.

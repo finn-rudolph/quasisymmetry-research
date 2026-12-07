@@ -19,7 +19,8 @@ Evidence level: CLAIM, a proof by hand that I checked myself. Two exact checks b
 - `brief/first_test.py` was rerun and passes: D and the rows are Laurent in t, c, d only, and the interface identities
   hold.
 
-A sub-agent read the text critically. Its findings are under "Internal reading" below.
+A sub-agent read the text critically: no error outside (C1)-(C7), eleven small fixes, all applied ("Internal
+reading" below).
 
 ## 1. The text and its structure
 
@@ -257,5 +258,9 @@ New:
 
 ## Internal reading
 
-A general-purpose sub-agent read `composition.tex` critically, with (C1)-(C7) as black boxes. Its findings and my
-responses are in `NOTES.md`, "Internal reading".
+A general-purpose sub-agent read `composition.tex` critically, with (C1)-(C7) as black boxes. It found no
+mathematical error outside (C1)-(C7) and re-derived the signs and identities by hand and with sympy. It listed eleven
+imprecisions or one-sentence gaps, all now fixed in the text. Examples: U chosen inside {W != 0}; grad F = 2 T'
+rather than 2 kappa n before kappa > 0 is known; the barred (L2) for real data; the definition of "algebraic orbit"
+in (C5); the Nullstellensatz for I(S) = I. The list is in `NOTES.md`, "Internal reading". This is an internal check,
+not an independent one.
