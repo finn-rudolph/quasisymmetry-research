@@ -136,8 +136,13 @@ swarm/sw run M154 swarm/M154/lane/subwall_engine2.py   > swarm/M154/lane/subwall
   (the dots are terms $Yb$), which are the forms above under $n=-2S$, $B=4tY^2$, $P_{\rm here}=P_{\rm there}/Y$; and the
   $Y^2$-part of the $t$-coefficient of $\Lambda$ is $-\tfrac83x^2Y^2$ at four values of $(\ell_{GG},m_{GGG})$ off X78's
   stratum (the extra terms are $x^kYb$, of valuation $\nu(t)+\nu(z)>\nu(B)$).
-- Both engines share the raw rows (X64 `C3.txt`, X73 `res_L45.json`). A derivation from the statement's chart rows
-  (`swarm/M146/attach/rows/`): see `lane/second/` if present.
+- Both engines share the raw rows (X64 `C3.txt`, X73 `res_L45.json`).
+- **Engine 3, from the statement's chart rows** (`swarm/M146/attach/rows/`; `lane/second/chart_engine.py`,
+  `lane/second/subwall_chart.py`, `.txt`; a fork of this lane): with $E_1=cd\,(r_2+s_2-2A)$ (the $A$-equation of the
+  field), the row $R_0$ and $H_s=\sum_jT^{2j}R_{3+j}$, the forms $8E_1$, $\tfrac43R_0$, $H_s$ are the three linear
+  forms of Step 3 at $h_F=0$, the stratum ideal is the same, and each single row $R_{3+j}$ gives
+  $R_{3+j}+c_j(-13R_0+430E_1)\equiv-c_jX^2B$ with $c_j=\tfrac1{24},\tfrac16,\tfrac14,\tfrac16,\tfrac1{24}$. (F1) holds for
+  these chart rows too. The chart rows and the raw rows are two reductions of the same source polynomials.
 - Not done: a certificate in M152's format. Its congruence charts take one uniformizer with integer orders; this node
   has two independent small elements ($1/z$ and $tz^2$) with a real ratio of orders. A static (clause S) certificate
   does not express a rank statement modulo $\mu$.

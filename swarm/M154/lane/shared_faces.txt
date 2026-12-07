@@ -1,0 +1,13 @@
+== sub-wall and wall leading faces at a curve place (X = h = 1, jets 0, P = w L/2)
+spin-linear face W30 - 35 W11/4 at B = 0: -(L - 2)*(3*L - 4)
+  L = 2: trace face in w: -w*(w - 1)   roots w = [0, 1] | W31 spin-free: 0
+  L = 4/3: trace face in w: -2*(2*w**2 - w + 2)/9   roots w = [1/4 - sqrt(15)*I/4, 1/4 + sqrt(15)*I/4] | W31 spin-free: -4/27
+== the wall w = 1 (P = L/2, B a nonzero constant): profile-free faces W11, W30, W31, H33
+   W11 = -(L - 2)*(B - 9*L + 8)/4
+   W30 = (L - 2)*(2*B**2*L + 12*B**2 - 122*B*L + 69*B + 267*L - 216)/16
+   W31 = (L - 2)*(4*B**2*L - 5*B**2 - 44*B*L**2 + 104*B*L - 62*B - 4*L**2 + 12*L - 8)/4
+   H33 = (L - 2)*(5*L - 4)*(B - 9*L + 8)/48
+   Groebner basis with B != 0 (lex y > L > B): [(L - 2)*(4*y - 1), B*y - 1, (L - 2)*(3*L - 4), (B - 4)*(L - 2)]
+== bounded torsion (w <= 0): spin-free faces of C3 and W31 at X = h = 1, jets 0
+   W31 spin-free: -(L - 2)**2*(L - 1)
+   C3 spin-free : (3*L - 2*hFF - 2*omF - 4*omG + 12)/2

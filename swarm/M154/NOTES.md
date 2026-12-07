@@ -1,4 +1,4 @@
-STATUS 10:08 | now: result.md (table, ledger, h_F=0 composition, page count); waiting for the fork on w=1 and the chart re-derivation | since last: subwall.md written (proof, every h_F, any dimension); symbolic-h run; second engine agrees | next: integrate the fork, finish result.md, sync
+STATUS 10:12 | now: checks of the table entries (type (ii) first coefficients), final pass on result.md | since last: fork handed back: w=1 first test re-derived step by step from the chart rows (exact, no disagreement), sub-wall identity re-derived from the chart rows; result.md written; shared-faces check | next: finish, sync, hand back
 
 # M154 notes
 
