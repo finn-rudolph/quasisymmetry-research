@@ -1,0 +1,239 @@
+# X89 brief first test: swarm/sw run X89 swarm/X89/brief/fibre_test.py test|locate <case>  (mod 32003; generators: gen <case> [posseed], positions seed 7 unless @99)
+== rand1
+case rand1 G -119/648 profiles {'hF': '33/7', 'hFF': '-17/2', 'hFFF': '-28/9', 'hFFFF': '11', 'omF': '2/9', 'omG': '-1/4', 'lFF': '-47', 'lFG': '-5/2', 'lGG': '-19/6', 'mFFF': '-11/6', 'mFFG': '-48/5', 'mFGG': '17', 'mGGG': '41'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== rand2
+case rand2 G 7/24 profiles {'hF': '-32/3', 'hFF': '-31/4', 'hFFF': '-7/2', 'hFFFF': '-43/2', 'omF': '10', 'omG': '-3', 'lFF': '1', 'lFG': '-1/3', 'lGG': '11/5', 'mFFF': '-26', 'mFFG': '48', 'mFGG': '-34/7', 'mGGG': '-1/3'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== omF4
+case omF4 G 0 profiles {'hF': '-7', 'hFF': '2', 'hFFF': '-21/4', 'hFFFF': '11/3', 'omF': '4', 'omG': '15/2', 'lFF': '7', 'lFG': '3', 'lGG': '27', 'mFFF': '-11/2', 'mFFG': '-21/4', 'mFGG': '47/7', 'mGGG': '-7/2'}
+X: HP 4n + 58
+X cap {h=0}: HP 4n + 30
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== hF0
+case hF0 G 7/288 profiles {'hF': '0', 'hFF': '2', 'hFFF': '-5/4', 'hFFFF': '21/5', 'omF': '9/2', 'omG': '0', 'lFF': '-5', 'lFG': '-4', 'lGG': '-46/5', 'mFFF': '-10', 'mFFG': '49/2', 'mFGG': '-2', 'mGGG': '-9/2'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== hF0_omF4
+case hF0_omF4 G 0 profiles {'hF': '0', 'hFF': '25/3', 'hFFF': '-26/5', 'hFFFF': '21/2', 'omF': '4', 'omG': '-22/3', 'lFF': '33/5', 'lFG': '-3/2', 'lGG': '1/3', 'mFFF': '-17', 'mFFG': '9', 'mFGG': '11', 'mGGG': '11/6'}
+X: HP 4n + 58
+X cap {h=0}: HP 4n + 30
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== zero_but_omF
+case zero_but_omF G 91/288 profiles {'hF': '0', 'hFF': '0', 'hFFF': '0', 'hFFFF': '0', 'omF': '21/2', 'omG': '0', 'lFF': '0', 'lFG': '0', 'lGG': '0', 'mFFF': '0', 'mFFG': '0', 'mFGG': '0', 'mGGG': '0'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== zero_but_hF_omF
+case zero_but_hF_omF G -7/432 profiles {'hF': '-5/2', 'hFF': '0', 'hFFF': '0', 'hFFFF': '0', 'omF': '11/3', 'omG': '0', 'lFF': '0', 'lFG': '0', 'lGG': '0', 'mFFF': '0', 'mFFG': '0', 'mFGG': '0', 'mGGG': '0'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== zero
+case zero G -7/36 profiles {'hF': '0', 'hFF': '0', 'hFFF': '0', 'hFFFF': '0', 'omF': '0', 'omG': '0', 'lFF': '0', 'lFG': '0', 'lGG': '0', 'mFFF': '0', 'mFFG': '0', 'mFGG': '0', 'mGGG': '0'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== zero_omF4
+case zero_omF4 G 0 profiles {'hF': '0', 'hFF': '0', 'hFFF': '0', 'hFFFF': '0', 'omF': '4', 'omG': '0', 'lFF': '0', 'lFG': '0', 'lGG': '0', 'mFFF': '0', 'mFFG': '0', 'mFGG': '0', 'mGGG': '0'}
+X: HP 4n + 60
+X cap {h=0}: HP 4n + 30
+sat(X,a) (part off a=0): HP 0n + 6
+I:h^1: HP 0n + 30
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== lower_only
+case lower_only G -35/72 profiles {'hF': '-20/9', 'hFF': '-18', 'hFFF': '0', 'hFFFF': '0', 'omF': '-6', 'omG': '13', 'lFF': '-26/9', 'lFG': '-34/7', 'lGG': '45/2', 'mFFF': '0', 'mFFG': '0', 'mFGG': '0', 'mGGG': '0'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== mp1
+case mp1 G 0 profiles {'hF': '11/2', 'hFF': '5', 'hFFF': '-4/9', 'hFFFF': '12', 'omF': '4', 'omG': '-27/2', 'lFF': '-24', 'lFG': '27', 'lGG': '-49/3', 'mFFF': '6/5', 'mFFG': '-2', 'mFGG': '-33', 'mGGG': '35/9'}
+X: HP 4n + 60
+X cap {h=0}: HP 4n + 30
+sat(X,a) (part off a=0): HP 0n + 6
+I:h^1: HP 0n + 30
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== mp1_hF0
+case mp1_hF0 G 0 profiles {'hF': '0', 'hFF': '24', 'hFFF': '-15', 'hFFFF': '-34/7', 'omF': '4', 'omG': '11/4', 'lFF': '6', 'lFG': '-11/2', 'lGG': '19/6', 'mFFF': '2/3', 'mFFG': '12', 'mFGG': '-14/3', 'mGGG': '-8/3'}
+X: HP 4n + 60
+X cap {h=0}: HP 4n + 30
+sat(X,a) (part off a=0): HP 0n + 6
+I:h^1: HP 0n + 30
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== kpole
+case kpole G 7/324 profiles {'hF': '-8', 'hFF': '35/9', 'hFFF': '11/2', 'hFFFF': '37/7', 'omF': '40/9', 'omG': '-20/9', 'lFF': '41/7', 'lFG': '400/81', 'lGG': '-18', 'mFFF': '-27/5', 'mFFG': '1', 'mFGG': '80', 'mGGG': '8/3'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== rand1@99
+case rand1@99 G -17/46800 profiles {'hF': '33/7', 'hFF': '-17/2', 'hFFF': '-28/9', 'hFFFF': '11', 'omF': '2/9', 'omG': '-1/4', 'lFF': '-47', 'lFG': '-5/2', 'lGG': '-19/6', 'mFFF': '-11/6', 'mFFG': '-48/5', 'mFGG': '17', 'mGGG': '41'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== zero@99
+case zero@99 G -1/2600 profiles {'hF': '0', 'hFF': '0', 'hFFF': '0', 'hFFFF': '0', 'omF': '0', 'omG': '0', 'lFF': '0', 'lFG': '0', 'lGG': '0', 'mFFF': '0', 'mFFG': '0', 'mFGG': '0', 'mGGG': '0'}
+X: HP 4n + 54
+X cap {h=0}: HP 4n + 26
+sat(X,a) (part off a=0): HP 0n + 4
+I:h^1: HP 0n + 28
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== mp1@99
+case mp1@99 G 0 profiles {'hF': '11/2', 'hFF': '5', 'hFFF': '-4/9', 'hFFFF': '12', 'omF': '4', 'omG': '-27/2', 'lFF': '-24', 'lFG': '27', 'lGG': '-49/3', 'mFFF': '6/5', 'mFFG': '-2', 'mFGG': '-33', 'mGGG': '35/9'}
+X: HP 4n + 60
+X cap {h=0}: HP 4n + 30
+sat(X,a) (part off a=0): HP 0n + 6
+I:h^1: HP 0n + 30
+I:h^2: HP 0n + 4
+I:h^3: HP 0n + 0
+affine chart h=1: vdim 0 ; first generator 1
+== locate rand1 1
+OK; script sha256 f7803fc4dd58f31c; Singular 4.4.1 /usr/bin/Singular; 1.0 s; peak 0.06 GB
+components of I:h^1: 3
+ prime h,w,v,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate rand1 2
+OK; script sha256 02cf1c13b892fa80; Singular 4.4.1 /usr/bin/Singular; 0.7 s; peak 0.06 GB
+components of I:h^2: 3
+ prime h,w,v,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate rand2 1
+OK; script sha256 9b402adc261c67d6; Singular 4.4.1 /usr/bin/Singular; 1.0 s; peak 0.06 GB
+components of I:h^1: 3
+ prime h,w,v,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate omF4 1
+OK; script sha256 715b0441475c5d49; Singular 4.4.1 /usr/bin/Singular; 1.0 s; peak 0.06 GB
+components of I:h^1: 3
+ prime h,w,v,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate omF4 2
+OK; script sha256 56def16de06a194a; Singular 4.4.1 /usr/bin/Singular; 0.6 s; peak 0.06 GB
+components of I:h^2: 3
+ prime h,w,v,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate mp1 1
+OK; script sha256 fb286e74ccb59013; Singular 4.4.1 /usr/bin/Singular; 1.2 s; peak 0.06 GB
+components of I:h^1: 4
+ prime h,w,v,u  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,v,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate mp1 2
+OK; script sha256 e11694eda70c9443; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 0.06 GB
+components of I:h^2: 3
+ prime h,w,v,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate statelimit 1
+OK; script sha256 68685870dd0d50bb; Singular 4.4.1 /usr/bin/Singular; 1.1 s; peak 0.06 GB
+components of I:h^1: 4
+ prime h,w,v,u  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,v,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 14  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate statelimit 2
+OK; script sha256 7f6cad28a38fcdfd; Singular 4.4.1 /usr/bin/Singular; 0.6 s; peak 0.06 GB
+components of I:h^2: 4
+ prime h,w,v,u  length(Q): 0n + 10  deg(P): 0n + 1
+ prime h,w,v,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 2  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate statelimit 3
+OK; script sha256 d23e5b5d8bc707e9; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.06 GB
+components of I:h^3: 2
+ prime h,w,v,u  length(Q): 0n + 6  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate rand1 0   (k = 0: primary decomposition of I + (h), the boundary scheme; lengths of primary components, not additive)
+OK; script sha256 a635f2f287880513; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.06 GB
+components of I + (h): 9
+ prime h,a,u^2+u*v-2*w^2  length(Q): 2n + 1  deg(P): 2n + 1
+ prime h,a,u*v+v^2+2*w^2  length(Q): 2n + 1  deg(P): 2n + 1
+ prime h,v,u+7724*w,a-3845*w  length(Q): 0n + 1  deg(P): 0n + 1
+ prime h,v,u-7724*w,a+3845*w  length(Q): 0n + 1  deg(P): 0n + 1
+ prime h,w,u+v,a  length(Q): 0n + 16  deg(P): 0n + 1
+ prime h,w,v,a  length(Q): 0n + 16  deg(P): 0n + 1
+ prime h,u,a+8341*v,v^2+6584*w^2  length(Q): 0n + 2  deg(P): 0n + 2
+ prime h,w,u,a  length(Q): 0n + 21  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate omF4 0   (k = 0: primary decomposition of I + (h), the boundary scheme; lengths of primary components, not additive)
+OK; script sha256 9b570a89c880d0c0; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.06 GB
+components of I + (h): 7
+ prime h,a,u^2+u*v-2*w^2  length(Q): 2n + 1  deg(P): 2n + 1
+ prime h,a,u*v+v^2+2*w^2  length(Q): 2n + 1  deg(P): 2n + 1
+ prime h,w,v,u  length(Q): 0n + 4  deg(P): 0n + 1
+ prime h,w,u+v,a  length(Q): 0n + 24  deg(P): 0n + 1
+ prime h,w,v,a  length(Q): 0n + 18  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 22  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0
+== locate statelimit 0   (k = 0: primary decomposition of I + (h), the boundary scheme; lengths of primary components, not additive)
+OK; script sha256 0ef0bab2dd80175b; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.06 GB
+components of I + (h): 7
+ prime h,a,u^2+u*v-2*w^2  length(Q): 2n + 1  deg(P): 2n + 1
+ prime h,a,u*v+v^2+2*w^2  length(Q): 2n + 1  deg(P): 2n + 1
+ prime h,w,v,u  length(Q): 0n + 4  deg(P): 0n + 1
+ prime h,w,u+v,a  length(Q): 0n + 24  deg(P): 0n + 1
+ prime h,w,v,a  length(Q): 0n + 18  deg(P): 0n + 1
+ prime h,w,u,a  length(Q): 0n + 22  deg(P): 0n + 1
+ prime h,w,v,u,a  length(Q): 0n + 0  deg(P): 0n + 0

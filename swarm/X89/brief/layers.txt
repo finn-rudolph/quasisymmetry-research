@@ -1,0 +1,9 @@
+layer = nominal velocity degree - velocity degree of the term; omF is reported through omF itself
+L4_H03 0 layers: hF:1 hFF:2 hFFF:4 omF:0 omG:1 lFF:2 lFG:1 lGG:1
+L5_W12 0 layers: hF:1 hFF:2 omF:0 omG:1 lFF:3 lFG:2 lGG:1 mFFF:5 mFFG:4 mFGG:3 mGGG:2
+L5_W21 0 layers: hF:1 hFF:2 omF:0 omG:1 lFF:3 lFG:2 lGG:1 mFFF:5 mFFG:4 mFGG:3 mGGG:2
+L5_H04 0 layers: hF:1 hFF:2 hFFF:5 hFFFF:6 omF:0 omG:1 lFF:3 lFG:2 lGG:1 mFFF:4 mFFG:3 mFGG:2 mGGG:3
+L5_H13 0 layers: hF:1 hFF:2 hFFF:5 hFFFF:6 omF:0 omG:1 lFF:3 lFG:2 lGG:1 mFFF:4 mFFG:3 mFGG:2 mGGG:3
+L5_H22 0 layers: hF:1 hFF:2 hFFF:5 hFFFF:6 omF:0 omG:1 lFF:3 lFG:2 lGG:1 mFFF:4 mFFG:3 mFGG:2 mGGG:3
+L5_H31 0 layers: hF:1 hFF:2 hFFF:5 hFFFF:6 omF:0 omG:1 lFF:3 lFG:2 lGG:1 mFFF:4 mFFG:3 mFGG:2 mGGG:3
+L5_H40 0 layers: hF:1 hFF:2 hFFF:5 hFFFF:6 omF:0 omG:1 lFF:3 lFG:2 lGG:1 mFFF:4 mFFG:3 mFGG:2 mGGG:3

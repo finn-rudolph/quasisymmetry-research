@@ -17,11 +17,12 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   proof map of (N) in `rounds/R17/N_proof_map/` (statements, TikZ implication diagram, hand vs. computer, length
   estimate, simplification potential, literature suspicions without searching, ranked follow-ups). Prompt written by
   the orchestrator from the user's instructions; no brief writer. When it ends: show the user, commit its directory.
-- **X89 brief writer** (Agent tool, Opus xhigh, cores 0-13, 6 GB; started 6 Dec 21:07): "N = 0 uniformly" (candidate
-  1); the user's point: get rid of the computer-algebra case tree of (T)'s threefold half. Lane setup: in the
-  repository, Astra max, cores 0-13, 5 h, cluster. Show the brief to the user before launch.
+- **X89** (lane, Astra max via `codex_lane.sh`, CODEX_EFFORT=max, CODEX_HOURS=5; cores 0-13, 6 GB; started 6 Dec
+  21:21): N = 0 uniformly (brief `swarm/X89/BRIEF.md`; the brief writer's first test: fibre empty in 16 cases mod p,
+  the obstruction at q0). Expect fewer, profile-free certificates rather than a hand proof (told the user). Referee
+  when it ends (`rules/REFEREE.md`, cores 0-13).
 - **Q1, Q2** (checking agents, not lanes; Agent tool, Opus xhigh, cores 14-15 shared with S2, 1 GB each; started 6 Dec
-  21:2x): candidates 6 (Question A on flat tubes [d1f7594a]) and 7 ([9ff16166]); prompts and REVIEW.md in
+  21:14): candidates 6 (Question A on flat tubes [d1f7594a]) and 7 ([9ff16166]); prompts and REVIEW.md in
   `rounds/R17/check_question_A/`, `rounds/R17/check_9ff16166/`. **They become lanes (the user, 6 Dec):** when each
   ends, before its referee: `git mv` its directory to `swarm/M143/` (Q1) or `swarm/M144/` (Q2), PROMPT.md to BRIEF.md,
   its REVIEW.md to result.md, its review/ to work/ (the referee writes REVIEW.md and review/); a row in the lanes
@@ -31,7 +32,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-13 X89 (brief writer, then the lane), 14-15 S2, Q1, Q2 (reading), 16-19 the orchestrator's.
+- **Cores now:** 0-13 X89, 14-15 S2, Q1, Q2 (reading), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user

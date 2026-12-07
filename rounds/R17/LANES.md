@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:25 by the orchestrator
+Last updated 2026-12-06 21:21 by the orchestrator
 
 # Round 17: lanes
 
@@ -10,7 +10,7 @@ understandable, simpler and ready to formalize; geometric routes and insight fir
 Agents that are not lanes: **S2** (the user, 6 Dec): strategy agent, Opus xhigh, cores 14-15, started 6 Dec 21:07; a
 short LaTeX proof map of (N) (statements, implication diagram, hand vs. computer, length estimate, simplification
 potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (the user, 6 Dec): checking agents
-(candidates 6 and 7), Opus xhigh, cores 14-15 shared, started 6 Dec 21:2x; prompts and reviews in
+(candidates 6 and 7), Opus xhigh, cores 14-15 shared, started 6 Dec 21:1x; prompts and reviews in
 `rounds/R17/check_question_A/` (Question A on flat tubes [d1f7594a]) and `rounds/R17/check_9ff16166/`.
 
 ## Open items carried over
@@ -25,17 +25,12 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
 ## Next lanes
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
-(`rules/ORCH.md`, A lane's life). Source in brackets. Sorted with the user, 5 Dec; 6 Dec: candidate 2 (proof map) became S2,
-6 and 7 became Q1 and Q2 (the user).
+(`rules/ORCH.md`, A lane's life). Source in brackets. Sorted with the user, 5 Dec; 6 Dec: candidate 1 became lane X89, 2 (proof map)
+became S2, 6 and 7 became Q1 and Q2 (the user).
 
-1. **N = 0 uniformly.** Brief writer for X89 (Astra max) running since 6 Dec 21:07. The generic affine velocity
-   fibre is empty at every profile. With X78 verdict 1 (every threefold dominates the positions, ACCEPTED) it excludes all threefolds at once, in place of the X84/X86
-   generic-position case tree, and gives (T)'s threefold half at h_F = 0 too. Route: X78's corrected generators
-   (`proj6_projective.md`), or an h-adic analysis at the embedded points on the two conics, where a mod-p exploration
-   puts the excess. A few workstation hours. [`swarm/X88/REVIEW.md`, Next steps 2, open question 1; fact 866bc8b6]
 3. **Readable proof of the intermediate node.** Write the top-degree "large-position" limit system (seven rows, three
    profile combinations o, eta, chi) in closed form and exclude the generic strata on it directly. The fallback if
-   candidate 1 fails; insight into the threefold tree either way. [`swarm/X86/REVIEW_1.md`, hand-or-computer table;
+   X89 fails; insight into the threefold tree either way. [`swarm/X86/REVIEW_1.md`, hand-or-computer table;
    `swarm/X86/REVIEW.md`, Next steps 4]
 4. **Geometric arguments carried over.** X88 proved (III) in a few lines: the tangent plane of a fourfold, pushed to
    infinity, would need infinitely many boundary directions where the equations allow two. Can such boundary-direction
@@ -54,3 +49,4 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| X89 | N = 0 uniformly: the generic affine velocity fibre is empty at every profile; a uniform, readable replacement for (T)'s threefold case tree ([866bc8b6]) | in the repository, Astra max, cores 0-13, 6 GB, cluster | 2026-12-06 21:21, 5 h | RUNNING: brief `swarm/X89/BRIEF.md` (first test mod p: fibre empty in 16 cases; obstruction at q0) |
