@@ -50,7 +50,7 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| M155 | M155-a, continuation of M155: close the checker's fail-open rules X1-X4, the referee's probes as controls, text corrections (M155 REVIEW, M157 REVIEW) | repository, Opus (M155's agent resumed), cores 0-3 shared, 1 GB | 2026-12-07 16:20, 45 min | RUNNING |
+| M155 | M155-a, continuation of M155: close the checker's fail-open rules X1-X4, the referee's probes as controls, text corrections (M155 REVIEW, M157 REVIEW) | repository, Opus (M155's agent resumed), cores 0-3 shared, 1 GB | 2026-12-07 16:20, 45 min | ENDED 16:30 (commit 4534478): X1-X4 rejected in first-exponent charts, the referee's 9 probes as controls (67/67), 12 certificates PASS, M152's controls 83/83; texts corrected with M157's reading. REFEREE addendum running since 16:30 (M155's referee resumed, cores 0-3). Usage: lane 88k tokens, 40 tools, 11 min |
 | M158 | S3-1: the curve and surface ends at t = 0 as one table of cones, one certificate per cone from raw rows; absorbs M155-c (the user's go 16:17) | repository, Opus xhigh, cores 0-3, 2 GB (planned) | - | BRIEF WRITER running since 16:19 |
 | M159 | S3-2: the radial model; absorbs X89-a and M148-a's conceptual part (the user's go 16:17) | repository, Opus xhigh, cores 4-7, 2 GB (planned) | - | BRIEF WRITER running since 16:19 |
 | M160 | S3-3: fewest rows; absorbs M145-a (the user's go 16:17) | repository, Opus xhigh, cores 8-11, 2 GB (planned) | - | BRIEF WRITER running since 16:19 |
