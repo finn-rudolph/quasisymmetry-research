@@ -1,4 +1,4 @@
-STATUS 17:36 | now: char-0 runs for the sqrt charts (W2ne1, R4_3); result.md §4 written | since last: all six alt1 finite curve closings close for the 9-row system (alt1_R2 over Q, rest mod p); alt3 open | next: final sync, hand back
+STATUS 17:43 | now: alt1_R1 N4 over Q (last open char-0 run) | since last: char 0 for W2ne1, R4_3, W0p1; result.md §4 table final except alt1_R1 | next: final sync, hand back
 
 # M160 notes
 
@@ -128,3 +128,7 @@ Pre-pivot with the certificate's first 13 linear pivots (and phi_k from R5_H22[k
   (peak 0.80 GB) already suffices; no further runs of that size.
 - Not examined: alt3_first_exponent, M152's certificates. alt1 first-exponent charts: H only via R3_H04[0] ->
   hFFFF (sub-agent reading), so unchanged for 9 rows.
+- 17:37 char 0, E-form, greedy: W2ne1 (1) (289 s), R4_3_sqrt (1) (0.2 s), W0p1 with H to 11 (1) (0.1 s; peak 0.80
+  GB). So over Q: alt1_R2 (N4), W2ne1, R4_3_sqrt, W0p1 (H11). Mod p only: alt1_R1 (N4), W0m1 (H11).
+  `curve/extend_h.py` reproduces the W0 copies (checked byte-identical for W0p1). probe9p.py over Q now runs only
+  the 9-row test. 17:39: alt1_R1 N4 over Q (phi form) running, cap 1.5 GB, 20 min.

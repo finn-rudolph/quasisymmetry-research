@@ -106,7 +106,7 @@ $S$ every derivative of a vanishing row vanishes, so the order is no restriction
 | $N=0$ [866bc8b6] | 24 rows | yes | **yes**: rows 0-8 at orders 0-2; the step at $q$ uses rows 0,1,2,3,4,6,7 | §1 |
 | surface (i), log loss carried by $Dx$ [0e11e0c0] | C3, trace, $H_{30},W_{30},H_{40}$; $H_{40}$ forces $a=0$ | yes | **yes, by new computations**: $\lambda>2$: the lowest weighted forms of $E^jH_{30},E^jW_{30}$ ($j\le3$) force $a=P=U=V=B=0$; $\lambda=2$: their residues generate (1); $0<\lambda<2$ uses only $P=0$ and the trace | `dom/spin9.py`, `dom/spin9_t0.py` (X84's own model; transcripts `.txt`) |
 | surface (i), log-regular, X83 [1acb4528] | mixed rows, $H_{33}$; at $B=4$ all 13 faces fix the profile stratum; the transverse minor uses C3, $W_{11}$, $W_{30}$, $W_{31}$, $H_{30}$ | yes | **yes**: without $H_{40}$ the $B=4$ stratum is larger ($m_{FFF},m_{FFG},m_{FGG},m_{GGG},\ell_{GG}$ free, $\ell_{FF}=-\ell_{GG}$). The twelve $h_{FFFF}$-free faces with $D^0..D^2$ give full column rank 17 (9 jets and 6 profile-weighted $T$ columns) at $X=2$, both signs of $A$ | `dom/wall9.py`, `dom/wall9_normal.py` (X83's linearization imported), `.txt` |
-| surface (i), transverse divisor [b400eeac] | the curve-leaf pole exclusions (alternatives 1-3) | yes | **partly**: it rests on [c398917b] (below); alternative 1 goes through (§4, mostly mod $p$), alternative 3 is open | §4 |
+| surface (i), transverse divisor [b400eeac] | the curve-leaf pole exclusions (alternatives 1-3) | yes | **partly**: it rests on [c398917b] (below); alternative 1 goes through for the 9-row system (§4; four of the six finite charts over $\mathbb Q$, two mod $p$), alternative 3 is open | §4 |
 | surface (ii), constant ratio | $W_{31},H_{30}$ | yes | **yes** | X84 `algebraic_centre.md` l. 16-20 (sub-agent reading) |
 | surface (ii), varying ratio | census of $H_{30},W_{30},W_{31},H_{40..44}$, Bézout 2197 | yes | **yes, by a new census**: with $H_{30},W_{30},W_{31},H_{41..44}$ (no $H_{40}$), all 2198 integer fibres $2\le r\le2199$ have length 2; degrees 7, 10, 8, 13, 13, 13, 11, so the Bézout bound is again 2197. $H_{30},W_{30},W_{31}$ alone give length 30 | `dom/census9.py` (X84's `position_samples.py` imported), `dom/census9_free.txt` (188 s) |
 | surface (iii), first transverse layer | $H_{30}$, trace, $W_{30},W_{31}$ | yes | **yes** | X84 l. 52-57 (sub-agent reading) |
@@ -150,7 +150,8 @@ $H_{22}$ (sub-agent reading of `X78/review/cont/wall/own_engine.py`).
      | alt1 first-exponent charts (4) | — | unchanged: $H$ enters only through the pivot $R_3[0]\to h_{FFFF}$, which names $\Xi_5$'s leading coefficient (sub-agent reading, not rerun) |
      | alt3_finite | — | not settled: `std` mod $p$ timed out at 180 s; greedy elimination blew up in memory (stopped) |
      | alt3_first_exponent, M152's certificates | — | not examined |
-   - The order-4 extensions are copies of the certificates (`curve/extend_cert.py`, in `scratch/`, steps dropped).
+   - The extensions are copies of the certificates in `scratch/curve/`, steps dropped: order 4 by
+     `curve/extend_cert.py`, $H$ to order 11 by `curve/extend_h.py CERT 6 11 OUT`.
      Order 3 was chosen for 8 rows. The $\varphi_i$, or the lost $R_5$, take one equation per order, so one more
      order is needed.
 2. **$Q\equiv0$ over $\mathbb C$** (`dom/q0_family.py`, arithmetic on X73's printed control rows,
