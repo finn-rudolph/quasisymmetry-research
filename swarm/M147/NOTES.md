@@ -1,4 +1,4 @@
-STATUS 22:12 | now: waiting for internal critical read of the text | since last: result.md written; dependency closure computed (check/closure.py) | next: apply reader findings, final sync
+STATUS 22:06 | now: waiting for internal critical read of the text | since last: result.md written; dependency closure computed (check/closure.py) | next: apply reader findings, final sync
 
 # M147 notes
 
@@ -23,3 +23,19 @@ STATUS 22:12 | now: waiting for internal critical read of the text | since last:
 - (b) X75 alt1.md splits on the profile constant h_F at line 3; alt1.md, alt2.md, alt3.md, arclength.md never cite
   alt1_zero/half/rone or M137 (grep). So [c398917b] at h_F != 0 needs no h_F = 0 file.
 - (c) yes: one-slope used by (T)'s surface half independently of the recovery.
+
+## Done (evidence)
+- `composition.tex`/`.pdf` (7 pp): Theorem 1 (stronger form) and Corollary 2 ((N)) from (C1)-(C7). CLAIM, internally
+  checked (my reading + one sub-agent critical read, below).
+- `check/endgame.py` -> `check/endgame.txt`: exact sympy check of Lemma 6 from X88's field (1) and of V' = 0.
+- `brief/first_test.py` rerun 21:55: passes (Laurent in t, c, d; interface identities).
+- `check/closure.py` -> `check/closure.txt`: transitive closure over Uses/Assumes/Tools. Old (aaa52484) 26 facts,
+  new direct inputs 23; removed exactly 4e61c220, 5c076437, 9a2c8571; nothing added.
+- `result.md`: decisions (a)-(c), cited-result table, dependency sets, graph changes, corrections.
+
+## Dead ends
+- None. Pruning (a) inside (T) left as a stated bookkeeping question (X78 C7 files compute with recovered profiles;
+  X84 algebraic_centre uses one-slope directly), per the brief's stop rule.
+
+## Internal reading
+(pending: sub-agent critical read of composition.tex launched 22:03)
