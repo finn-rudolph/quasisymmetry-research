@@ -29,8 +29,10 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   the referee's amendments; the new Killing-circle result (closed axis, W h_F != 0, no ellipticity) ACCEPTED; (T) at
   h_F = 0 => (D) in outline. Asked the user: a tracked open fact for closed axes with W = 0? M146's brief writer told
   to assess h_F = 0 as a secondary aim (the user decides).
-- **M145** (lane, Agent tool, Opus xhigh, cores 14-15 shared, 1 GB; started 12-06 21:51, 3 h): S2-2, the rows
-  written down with a checker; its brief writer's first test already compared all rows symbolically (CLAIM).
+- **M145** ended 22:20: `hierarchy.md` + aligned checker (all rows agree symbolically; genuine rows by hand; four rows
+  suffice on a D-invariant S; CLAIM). Referee running since 22:21 (cores 14-15). Its next steps are Next lanes M145-a/b.
+- **M150 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 22:21): S2-8, literature lane; lane:
+  independent, Fable, 3 h, web search, cores 14-15, 1 GB.
 - **M146** (independent lane, `independent_lane.sh`, Fable xhigh, cores 14-15, 2 GB; started 6 Dec 21:57, until 01:57
   plus the final turn): S2-1, invariant curves and surfaces; rows copied into `~/Code/lanes/M146/rows` (hashes as in
   BRIEF_NOTES). When it ends: `--collect M146`, then its referee.
@@ -44,7 +46,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-9 X89's referee, 10-13 M148's brief writer, 14-15 M145, M146, M147's referee, M149's brief writer (all shared), 16-19 the orchestrator's.
+- **Cores now:** 0-9 X89's referee, 10-13 M148's brief writer, 14-15 M146, the referees of M145 and M147, the brief writers of M149 and M150 (all shared), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
@@ -93,7 +95,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Notes
 
-- Next free IDs: M150 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M151 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.
