@@ -90,7 +90,6 @@ def base_steps(cert):
              {"op": "pivot", "eq": "R3_H04[-4]", "var": "mFGG", "strip_units": S},
              # the sum of the mixed cubic rows contains mGGG with coefficient -2 X0 dl (after stripping X0^2)
              {"op": "lincomb", "name": "R12sum", "terms": [["R1_W12[-3]", "1"], ["R2_W21[-3]", "1"]]},
-             {"op": "divide", "eq": "R12sum", "by_nonzero": [["X0", 2]]},
              {"op": "pivot", "eq": "R12sum", "var": "mGGG", "unit": "X0*dl", "strip_units": S},
              {"op": "drop_zero"}]
     return steps
@@ -145,3 +144,60 @@ if __name__ == "__main__" and sys.argv[1] == "fe_dump":
     for n in rows:
         pass
     print(len(d["eqs"]), "equations")
+
+LO = {"R0_Xi": -3, "R1_W12": -3, "R2_W21": -3, "R3_H04": -4, "R4_H13": -4, "R5_H22": -4, "R6_H31": -4, "R7_H40": -4,
+      "C3": -2, "Cv": -2, "W11": -3, "Da": -2}
+
+
+def finite(N, hi, closing=None, tag="", extra_nonzero=None, case=""):
+    import importlib
+    sys.path.insert(0, str(LANE))
+    ck = importlib.import_module("check")
+    ev = [] if closing is None else json.loads(Path(closing).read_text()).get("vars_extra", [])
+    coeffs = {"X": {"val": 0, "coeffs": ["X0"] + [f"X{i}" for i in range(1, N + 1)]},
+              "M": {"val": 0, "coeffs": ["M0"] + [f"M{i}" for i in range(1, N + 1)]},
+              "Wt": {"val": 0, "coeffs": ["W0"] + [f"W{i}" for i in range(1, N + 1)]}}
+    cert = alt1.header("2", 0, False, [])
+    cert["ring"]["vars"] = [f"{s}{i}" for s in "XMW" for i in range(0, N + 1)] + CONST + ["idl", "iX0"] + ev
+    cert["nonzero"] = {"dl": "idl", "X0": "iX0"}
+    if extra_nonzero:
+        cert["nonzero"].update(extra_nonzero)
+        cert["ring"]["vars"] += [v for v in extra_nonzero.values() if v not in cert["ring"]["vars"]]
+    cert["chart"] = chart(False, coeffs=coeffs)
+    cert["chart"]["ramification"] = ("t = p^2, p = t^(1/2) chosen by Hensel; alt3_first_exponent.json shows that X, M, Wt "
+                                     "have only integral exponents in p, so p is a uniformizer (nu(p) = 1, nu(t) = 2)")
+    cert["id"] = "c398917b/alt3/finite" + tag
+    cert["node"] = "c398917b, h_F != 0 part: X75 alternative 3 (= pole type (iii) of [58f63063])"
+    cert["stratum"] = ("a type-(iii) place of a D-invariant curve (X75 alternative 3); X, M, Wt power series in "
+                       "p = t^(1/2)" + case)
+    cert["case_split"] = (CASE + " Integral exponents in p: alt3_first_exponent.json (PASS, all residues). This "
+                          f"certificate: coefficients of the residuals through p^{hi} (each through its precision if "
+                          "lower); unit ideal" + case + ".")
+    cert["lemma_clause"] = "E, T, C"
+    his = {}
+    for _ in range(40):
+        cert["residuals"] = residual_specs(lambda n: [LO[n], his.get(n, hi)])
+        try:
+            d = dump_open(cert, [])
+            break
+        except ck.CheckError as e:
+            msg = str(e)
+            if "precision only" not in msg:
+                raise
+            his[msg.split(":")[0]] = int(msg.split("precision only ")[1].split(" ")[0]) - 1
+    print("orders:", {r["name"]: r["orders"] for r in cert["residuals"]})
+    if closing is None:
+        out = LANE / "work" / "row2" / f"fin_N{N}{tag}_eqs.json"
+        out.write_text(json.dumps(d))
+        print(f"wrote {out.name}: {len(d['eqs'])} equations, {sum(map(len, d['eqs'].values()))} chars")
+        return
+    cert["steps"] = json.loads(Path(closing).read_text())["steps"]
+    out = LANE / "cert" / f"alt3_finite{tag}.json"
+    out.write_text(json.dumps(cert, indent=1))
+    print(f"wrote {out.name} ({out.stat().st_size} bytes)")
+
+
+if __name__ == "__main__" and sys.argv[1] == "finite":
+    cl = [a[8:] for a in sys.argv[4:] if a.startswith("closing=")]
+    tg = [a[4:] for a in sys.argv[4:] if a.startswith("tag=")]
+    finite(int(sys.argv[2]), int(sys.argv[3]), closing=cl[0] if cl else None, tag=tg[0] if tg else "")

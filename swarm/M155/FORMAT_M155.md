@@ -2,7 +2,7 @@
 
 `swarm/M155/check.py` is a copy of M152's accepted checker (`swarm/M152/check.py`, format "M152/1",
 `swarm/M152/FORMAT.md`). It reads both formats. Every rule of "M152/1" stays; the M152 certificates are checked
-unchanged (transcripts `check_m152.txt`, `controls_m152.txt`). This file lists only the differences.
+unchanged (transcript `work/controls_m152_final.txt`: as is, row and certificate perturbations, 35 exploits). This file lists only the differences.
 
 ## 1. New header rules (both formats): the three checker items of M152 REVIEW, second addendum
 
@@ -34,9 +34,11 @@ precisions with and without the cut coefficient by coefficient.)
 - `series`: `{name: {"jets": [J0, ..., Jn], "leading": S(0)}}`; $J_j$ are fresh ring variables standing for
   $\theta^jS$; `leading` a number or a single symbol (not a jet, amplitude or exponent), printed with the PASS line.
   The series value is the exact constant $J_0$; optional `precision` truncates all series (Lemma C1).
-- `D_uniformizer` must evaluate to $p\,\Phi$ with $\Phi$ a polynomial in the $J_0$'s and constants; the checker then
+- `D_uniformizer` must evaluate to $p^{1+k}\Phi$ ($k$ = `D_shift`, below) with $\Phi$ a polynomial in the $J_0$'s and constants; the checker then
   sets the coefficient derivation $J_j\mapsto\Phi J_{j+1}$ (the last declared jet may not be differentiated; no
   `coefficient_derivation` or `inverse_pairs` keys).
+- `D_shift` $k$ (integer, default 0): `D_uniformizer` must evaluate to $p^{1+k}\Phi$; the coefficient derivation
+  carries $p^k$ ($J_j\mapsto p^k\Phi J_{j+1}$; `Ser.cshift`, reset to 0 in every other chart). Type (iii) uses $k=-1$.
 - `exponent` ($\rho$) and `amplitudes` (one fresh symbol per series).
 - Each residual must declare `orders` $[m^*,m^*]$, its exact formal order (the first nonzero coefficient, a polynomial
   in the jets). It yields `name[m*]` (equation (i): the coefficient at the leading data) and `name[rho]` (form (ii)).

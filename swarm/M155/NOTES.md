@@ -1,4 +1,4 @@
-STATUS 10:47 | now: fork on row 2 (alt3, type (iii); until 12:25); result.md drafted | since last: result.md (coverage table, counts), lemma addendum leaf table, row-1 transcripts (work/check_row1.txt); row 3 assessed: needs quotient symbols + valuation argument, not started | next: integrate row 2, final regression, sync
+STATUS 11:02 | now: final controls (M152 exploits, M155 with all 12 certificates) | since last: ROW 2 DONE (fork): alt3_first_exponent (g deg 15, only root 5, all residues) + alt3_finite (5 branches, through p^1), PASS; checker key D_shift (D(p) = p^(1+k) Phi, type (iii) k = -1), lemma/format addenda updated; all 12 M155 certificates PASS (work/check_all_m155.txt) | next: final transcripts, result.md, sync, handback
 
 # M155 notes
 
@@ -46,6 +46,11 @@ STATUS 10:47 | now: fork on row 2 (alt3, type (iii); until 12:25); result.md dra
 - lemma_addendum.md (clauses T, P), FORMAT_M155.md, controls_m155.py (22 negative controls + per-cert controls).
 - cert/alt1_R4_3_sqrt_first_exponent.json PASS (g = rho - 3, 7 generators, 127 terms).
 - M152's 11 certificates: as is PASS, row and certificate perturbations FAIL, as in M152 (work/controls_m152_certs.txt).
+
+## Done (11:05)
+- Row 2 (fork, 10:50-11:00): cert/alt3_first_exponent.json (427 KB), cert/alt3_finite.json (316 KB), PASS; type (iii)
+  chart t = p^2, x = X/p, l = M/p, w = Wt/p, D(p) = -M/2 (D_shift -1); leading equations reproduce X73's relations and
+  residues T = -9, 583/5, -57904/3711; check.py: D_shift (about 10 lines, Ser.cshift); controls P11-P13.
 
 ## Dead ends (10:50)
 - DSer (a + p^rho b with a valuation bound for the formal order): bound too low for square-root spin, all rows 0 = 0.

@@ -1,0 +1,5 @@
+G1 alt2: w replaced by x (referee's last probe): FAIL 'FAIL /tmp/m155ctl_hw3ik5ew/ctl_G1.json: CheckError: genericity: series w does not enter the free coordinates' [ok]
+G2 alt2: series w removed (2 series, 3 free coordinates): FAIL "FAIL /tmp/m155ctl_hw3ik5ew/ctl_G2.json: CheckError: genericity: 3 free coordinates ['c', 'd', 'a'] but 2 series ['V', 'x']" [ok]
+G3 alt1 R2: d = c (singular Jacobian): FAIL "FAIL /tmp/m155ctl_hw3ik5ew/ctl_G3.json: CheckError: genericity: the Jacobian determinant of ['c', 'd', 'a'] by ['x', 'l', 'w'] has no nonzero numerical leading coefficient (leading 0 at p^0, precision 1000000000)" [ok]
+A1 alt2: alias cc = c, u = D(cc)/cc - sigma: FAIL 'FAIL /tmp/m155ctl_hw3ik5ew/ctl_A1.json: CheckError: define u: D(...) of something other than a coordinate in a definition on which a coordinate depends (aliases and derivatives of series are not allowed there)' [ok]
+A2 alt2: a depends on D(x) (a series): FAIL 'FAIL /tmp/m155ctl_hw3ik5ew/ctl_A2.json: CheckError: define a: D(...) of something other than a coordinate in a definition on which a coordinate depends (aliases and derivatives of series are not allowed there)' [ok]

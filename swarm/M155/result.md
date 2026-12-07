@@ -1,8 +1,8 @@
-# M155 result: the checker for the leaves, and row 1 (X75 alternative 1 at $h_F\ne0$) exact over $\mathbb Q$
+# M155 result: the checker for the leaves; rows 1 and 2 (X75 alternatives 1 and 3) exact over $\mathbb Q$
 
 Lane M155, 7 Dec 2026, 09:20-13:20, cores 6-11. Everything below is **internally checked**: one checker
 (`check.py`, a copy of M152's accepted checker with additions), generators of my own and of a fork of mine, negative
-controls that fail as they must. The referee should read `lemma_addendum.md` (clauses T, P) and the new checker code
+controls that fail as they must (24 rule controls, three per certificate). The referee should read `lemma_addendum.md` (clauses T, P) and the new checker code
 listed in `FORMAT_M155.md`.
 
 ## 0. Summary
@@ -25,11 +25,19 @@ listed in `FORMAT_M155.md`.
     and the unit ideal; $W^2=1$ (X75's $Z^2=4$) gives exponents in $\langle1,3/5\rangle$, and the chart in
     $r=t^{1/10}$ with $W_0=\pm1$ closes at $r^5$ by unit pivots alone.
   So the modular check of X75's referee for alt. 1 is replaced by exact certificates in the canonical chart.
+- **Checker change for row 2:** a chart key `D_shift` $\kappa$ ($D(p)=p^{1+\kappa}\Phi$; $\kappa=-1$ at type (iii),
+  where $D$ has a pole); clause P's proof is unchanged (`lemma_addendum.md`).
 - **Finding (no URGENT item).** All of row 1 fits the canonical chart and the eight rows. The full row set is
   stronger than X75's first-exponent tables: for square-root spin $R=2$ it removes X75's $r=3/2$ ($Z^2=1$) and the
   quadratic roots; only $W^2=1$ keeps a fractional exponent ($3/5$). X75's $g$ factors reappear exactly when only the
   rows $\{R_0,R_1,C_3,W_{11},D_a\}$ are used (§3.1).
-- **Row 2** (alt. 3): see §1.5. **Rows 3-8: not started** (time).
+- **Row 2 is done** (by a fork of mine): two certificates, PASS, exact over $\mathbb Q$ (743 KB, 1.4 s and 10.9 s).
+  At a type-(iii) pole ($t=p^2$; $x,\ell,w\sim p^{-1}$) the leading equations reproduce X73's relations and the three
+  residues $T=-9,\ 583/5,\ -57904/3711$ inside one certificate tree; one first-exponent step covers all residues
+  ($g(\rho)$ of degree 15, only positive rational root 5), and coefficients through $p^1$ give the unit ideal in five
+  branches, including the spinning end ($\beta^2=S$) and the branches $W_0=\pm2X_0$ where $c$ or $d$ vanishes at the
+  place. So the modular check at the spinning end and X75's reality argument are no longer needed.
+- **Rows 3-8: not started** (time; §4).
 
 ## 1. Results
 
@@ -92,9 +100,18 @@ perturbation $a^2h_F$ of $R_0$ (order above the formal order) and $R_2$ in the $
 (a row its closing does not use) do not change the result, as expected; the controls use a term that reaches the
 data the closing uses.
 
-### 1.5 Row 2 (alt. 3)
+### 1.5 Row 2: X75 alternative 3, pole type (iii) (PASS, exact over $\mathbb Q$, internally checked; a fork's work)
 
-[Filled in after the fork reports; see §5.]
+| Certificate | Chart | Closing | Size | Check |
+|---|---|---|---|---|
+| `alt3_first_exponent.json` | first exponent, $t=p^2$, $x=X/p$, $\ell=M/p$, $w=W_t/p$, $D(p)=-M/2$ (`D_shift` $-1$); leading values $X_0\ne0$, $M_0$, $W_0$ symbols | 5 pivots on leading equations ($M_0=-2X_0$, $\omega_F=10W_0^2-40X_0^2$, $\ell_{FG}$, $m_{FGG}$, $m_{GGG}$: X73's relations), one `lincomb`, the minors, one identity: $g(\rho)$ of degree 15 from the minor of rows $C_3,W_{11},D_a$; only positive rational root 5 | 427 KB | 1.4 s, 0.12 GB |
+| `alt3_finite.json` | Laurent, $t=p^2$, integral exponents | coefficients through $p^1$; $W_{11}$'s leading factor $W_0(W_0-2X_0)(W_0+2X_0)(16W_0^2-64X_0^2+29)$ split: $W_0=0$: $R_1-R_2\propto(9X_0^2+1)(583X_0^2-5)$, two lifts (2.3, 3.7 KB); $W_0=\pm2X_0$ (c or d vanishes at the place): a constant or two small equations; spinning end: `lincomb` gives $57904X_0^2+3711$, `reduce` modulo both quadratics, pivots, lift (109 KB; 2.5 MB without the reduction) | 316 KB | 10.9 s, 0.89 GB |
+
+Dictionary (from (R1) of `statements/N_proof_nodes.md`, input): $x=a+\delta t/2$, $\ell=-Dt/t=2(a-c-d)+\delta t$,
+$T=1/X_0^2$, $S=W_0^2/X_0^2$. The leading equations give X73's three residues; nothing outside X73's table appears.
+X75's indicial gcds ($\lambda-5$ at $T=-9$, $1$ at $T=583/5$) agree with the root 5. Hand steps in `case_split`: the
+type-(iii) normal form of [58f63063] (poles of $x,\ell,w$ of order $\nu(t)/2$, $T\ne0$; not regenerated, row 5) and
+the Hensel choice $p=t^{1/2}$. Transcript: `work/row2/check.txt`; reproduction: §8.
 
 ## 2. Coverage table (M152 `result.md` §2, updated)
 
@@ -107,8 +124,8 @@ the M155 brief are marked.
 | [58f63063] pole type (ii) (row 5) | E, C | type-(ii) normal form | M137 → – | – (input of `curve_ii_full.json`) | not done |
 | [58f63063] pole type (iii) (row 5) | E, S, G | static $(-2,1,1,1,1,1,2)$ | M146 §6.4 | `static_M146_6.4_scaling.json` (M152) 4 KB | first constraints PASS; $T,\omega_F$ not done |
 | [c398917b] $h_F\ne0$, alt. 2 (and all $h_F$) | E, C, S | Laurent $t=-p^2/4$ | (M152) pivots, eliminations, resultants, gcds | `curve_ii_alt2.json`, `curve_ii_full.json` (M152) | **PASS** (also under "M155/1") |
-| **[c398917b] alt. 1 to its $h_F=0$ split (row 1)** | E, T, P, C | first exponent / Laurent in $t$, $t^{1/2}$, $t^{1/10}$ | X75: first-exponent tables, unit ideals (referee: mod 2 primes) → minors and $g(\rho)$ with stored cofactors; pivots, factor splits, stored lifts, resultants, gcds (exact over $\mathbb Q$) | ten files, 0.9 MB (§1.3) | **PASS, all cases** |
-| [c398917b] alt. 3 (row 2) | E, T, P, C (and X75's reality argument, which the order-3 contradiction makes unnecessary) | see §1.5 | X75 indicial gcds, order-3 recursion | §1.5 | §1.5 |
+| **[c398917b] alt. 1 to its $h_F=0$ split (row 1)** | E, T, P, C | first exponent / Laurent in $t$, $t^{1/2}$, $t^{1/10}$ | X75: first-exponent tables, unit ideals (referee: mod 2 primes) → minors and $g(\rho)$ with stored cofactors; pivots, factor splits, stored lifts, resultants, gcds (exact over $\mathbb Q$) | ten files, 0.9 MB (§1.3), 1-8 s each, < 210 MB | **PASS, all cases** |
+| **[c398917b] alt. 3 (row 2)** | E, T, P ($\kappa=-1$), C | first exponent / Laurent, $t=p^2$, $x,\ell,w\sim p^{-1}$ | X75: indicial gcds over $\mathbb Q[\lambda]$, order-3 recursion (spinning end mod primes), reality → leading equations, one $g(\rho)$, five-branch unit ideal through $p^1$ (exact over $\mathbb Q$) | `alt3_first_exponent.json` 427 KB, `alt3_finite.json` 316 KB; 1.4 s, 10.9 s | **PASS, all three residues** |
 | [c398917b] arclength lemma | E, C | Laurent | X75 | – | not done |
 | [a5f03b8f] (row 3) | E, R | congruence chart | $t$-adic recursion to $n=3$ | `dreg_a5f03b8f_first.json` (M152) 5 KB | first step PASS (also under "M155/1"); rest not done (time) |
 | [1acb4528], [0d12eb98] 5(b) (row 4) | E, G, R, F | $D$-regular, moving centre | resultants over $\mathbb Q(b)$, 9×9 minor | – | not done (time) |
@@ -132,6 +149,8 @@ resultants and gcds recomputed by the checker).
 | alt1 R2 sqrt first exponent | 3 (3833) | 1 | 4 | – | 2 / 3 |
 | alt1 R2 sqrt finite, $W_0^2\ne1$ | 1 (865) | 0 | 21 | – | 0 / 1 |
 | alt1 R2 sqrt finite, $W_0=\pm1$ (each) | 1 (1) | 0 | 26 | – | 0 / 1 |
+| alt3 first exponent | 1 (2551) | 1 (minors) | 5 | 1 `lincomb` | 0 / 1 |
+| alt3 finite | 5 (922) | 0 | 38 | 1 `lincomb`, 2 `reduce` (stored remainders) | 3 / 5 |
 
 ## 3. Structure (what the work shows)
 
@@ -172,7 +191,13 @@ but $(\rho,W)$ from the leading equations and all 180 minors (`gen/alt1.py sqrt_
 - **First attempt at clause P** (valuation-bounded dual numbers `DSer`, $a+p^\rho b$): the formal order bound was too
   low for square-root spin (spurious poles $\sigma\sim w$ cancel only as polynomials in the jets): every row gave
   $0=0$. Replaced by exact formal jets; DSer removed from the checker. Scope: none of the certificates used DSer.
-- **Rows 3-8 not started** (time); row 2 see §1.5.
+- **Rows 3-8 not started** (time). Assessed: row 3 ([a5f03b8f], X78 `regular_center.md`) needs quotient symbols
+  $s=S/t$, coefficient comparison in a transcendental residue $X$ and a valuation argument ($v(Y)\ge2v(t)$); row 6
+  (X73 `constant_curvature.md`) needs exponent intervals ($u\sim Ux^p$, $p$ real) and the Frenet dictionary for $t$
+  constant. Neither fits the present steps without a format extension.
+- **Row 2's first-exponent certificate** carries 420 KB of Singular cofactors; an explicit construction as in
+  `gen/sqrt_res.py` would shrink it (not done). Its finite certificate uses coefficients through $p^1$; fewer orders
+  were not tried.
 - **Hand steps not regenerated** (inputs, stated in each `case_split`): [58f63063]'s pole table (type (i); spin
   values; bounded or square-root spin), $h_F\ne0\Rightarrow X\ne0$ (checked: $D_a[0]=X^2-h_F$), the dilation, the
   Hensel choice of the uniformizer, $W^2=1\Rightarrow W=\pm1$, and the link between a first-exponent certificate and
@@ -190,25 +215,26 @@ None.
 
 ## 7. Ideas and next steps
 
-1. **Row 2 with the same machinery** (§1.5): type (iii) is $t=q^2$, $a,c,d\sim q^{-1}$; the leading equations,
-   with symbolic leading coefficients, should give X73's residues $T$ inside one certificate tree.
+1. **Row 5 with the same machinery.** Rows 1-2 show that leading equations with symbolic leading coefficients,
+   a first-exponent step and a short finite test reproduce X73's tables (residues, spin values) inside one
+   certificate tree. The normal forms of [58f63063] themselves (row 5) could be certified the same way once the
+   valuation case split ($\nu(t)$, orders of $c\pm d$) is written as charts with symbolic leading data.
 2. **Row 3** ([a5f03b8f] to $n=3$): the congruence chart with twisted jets (true jets for free) and the first-exponent
    step for its Puiseux exponents.
-3. **Clause P with a shift** ($D(p)=p^{1+k}\Phi$, $k\ne0$) for places where $D$ has a pole or zero of fixed order;
-   the proof is unchanged (all formal orders stay integral).
-4. A **"keep the smallest of several derivations"** generator (the fork's `--best`) would bring $R=1$'s finite
+3. A **"keep the smallest of several derivations"** generator (the fork's `--best`) would bring $R=1$'s finite
    certificate from 391 KB to about 30 KB.
 
 ## 8. Files and reproduction
 
 - Checker and docs: `check.py`, `FORMAT_M155.md`, `lemma_addendum.md`; controls `controls_m155.py`,
   `controls_m152_copy.py`.
-- Certificates: `cert/alt1_*.json` (ten).
+- Certificates: `cert/alt1_*.json` (ten, row 1), `cert/alt3_*.json` (two, row 2).
 - Generators: `gen/alt1.py` (charts, first-exponent certificates for bounded spin, finite dumps, `sqrt_finite`),
   `gen/sqrt_dump.py`, `gen/sqrt_lift.py`, `gen/sqrt_res.py`, `gen/sqrt_cert.py` (square-root first exponent),
   `gen/sqrt_close.py` (square-root finite closings, with the fork's `gen/closing/elim.py`), `gen/closing/` (the
   fork's bounded-spin closings, README with dead ends), `gen/compare_brief.py`.
-- Data for reassembly: `work/sqrt_*_lift.json`, `work/sqrt_close_*.json`, `work/sqrt_R*_steps.json`.
+- Row 2 generators: `gen/row2/alt3.py`, `lift.py`, `fe_cert.py`, `close_tree.py` (the fork's).
+- Data for reassembly: `work/sqrt_*_lift.json`, `work/sqrt_close_*.json`, `work/sqrt_R*_steps.json`, `work/row2/`.
 - Reproduction (repository root, cores 6-8):
 
       swarm/sw run M155 swarm/M155/gen/alt1.py fe 2              # and fe 1 -> cert/alt1_R{1,2}_first_exponent.json
@@ -223,5 +249,9 @@ None.
       swarm/sw run M155 swarm/M155/gen/sqrt_close.py swarm/M155/work/sqrt_R4_3_N8_eqs.json OUT.json --pm
       swarm/sw run M155 swarm/M155/gen/alt1.py sqrt_finite 4/3 8 6 closing=OUT.json
       #   R = 2, W0^2 != 1: sqrt_finite 2 8 6 nz [closing=...];  W^2 = 1: sqrt_finite 2 24 14 r5 W0=1 (and W0=-1)
+      #   row 2 (each through swarm/sw run M155): gen/row2/alt3.py fe_dump; gen/row2/lift.py x all rows=2,4,5 tag=_r245;
+      #   gen/row2/fe_cert.py; gen/row2/alt3.py finite 6 1; gen/row2/close_tree.py work/row2/fin_N6_eqs.json
+      #   work/row2/close_tree.json; gen/row2/alt3.py finite 6 1 closing=swarm/M155/work/row2/close_tree.json
       swarm/sw run M155 swarm/M155/check.py swarm/M155/cert/<file>.json
+      swarm/M155/work/run_final.sh                                # all certificates + controls (transcripts)
       swarm/sw run M155 swarm/M155/controls_m155.py --certs CERT.json:R1_W12:ti*c^3 ...

@@ -162,6 +162,23 @@ def controls():
     c = copy.deepcopy(fe2)
     c["chart"]["amplitudes"]["w"] = "AA"
     out.append(("P10 amplitudes not distinct", c, "not distinct"))
+    c = copy.deepcopy(load(MINE / "alt1_R2_sqrt_first_exponent.json"))
+    for st in c["steps"]:
+        if st["op"] == "split":
+            st["zero"][0]["semigroup"] = ["1"]
+    out.append(("P11 sqrt R=2, W^2 = 1 branch claimed integral (its g has the root 3/5)", c, "outside the semigroup"))
+    c = copy.deepcopy(load(MINE / "alt1_R2_sqrt_first_exponent.json"))
+    for st in c["steps"]:
+        if st["op"] == "split":
+            st["zero"][0]["semigroup"] = ["1", "3/10"]
+            st["zero"][0]["target"] = f"({st['zero'][0]['target']})*(10*rho - 1)"
+            st["zero"][0]["cofactors"] = {k: f"({v})*(10*rho - 1)" for k, v in st["zero"][0]["cofactors"].items()}
+    out.append(("P12 semigroup <1, 3/10> does not contain the root 1/10", c, "outside the semigroup"))
+    # row 2 (alt. 3): D(p) = p^(1+k) Phi with k = chart D_shift; without the key the shift is 0 and D(p) = -M/2 fails
+    if (MINE / "alt3_first_exponent.json").exists():
+        c = load(MINE / "alt3_first_exponent.json")
+        del c["chart"]["D_shift"]
+        out.append(("P13 alt3: D_shift removed (D(p) = -M/2 is not p*Phi)", c, "D(p) must be p times a polynomial"))
     return out
 
 

@@ -42,8 +42,9 @@ coefficients of $c$, $d$ may be symbols or zero (bounded spin $R=2$: $c,d$ vanis
 **Setting.** A place of a curve (clause C), a uniformizer of a Puiseux field $p$ (in the charts $t=p^e$ exactly, $e$
 fixed by the normal form; clause E), series $S_1,\dots,S_r\in\mathbb C[[p^{1/N}]]$ for some $N$ (the normal form: all
 coordinates bounded after the chart's explicit powers of $p$), with
-- $D(p)=p\,\Phi(S)$, $\Phi$ a polynomial over $K_0=\mathbb Q[\text{constants}]$; so $D=\Phi(S)\,\theta$ with
-  $\theta=p\,d/dp$;
+- $D(p)=p^{1+\kappa}\,\Phi(S)$ for a fixed integer $\kappa$ (chart key `D_shift`, default $0$), $\Phi$ a polynomial over
+  $K_0=\mathbb Q[\text{constants}]$; so $D=p^\kappa\Phi(S)\,\theta$ with $\theta=p\,d/dp$ ($\kappa=-1$ at pole type (iii),
+  where $D$ has a pole; $\Phi(0)\ne0$ is not needed);
 - $t,c,d,a$ given by expressions in $p$ (integral powers, also negative), the $S_k$ and constants, with $+,-,\times$
   and division by nonzero numbers or by series with a nonzero numerical leading coefficient.
 
@@ -51,7 +52,8 @@ Let $\Gamma\subset\mathbb Q_{\ge0}$ be an additive semigroup with $0,1\in\Gamma$
 
 *Formal expansion.* Introduce symbols $J_{k,j}$ for $\theta^jS_k$. Every residual $Q$ (a polynomial in $t,c,d,a$,
 their $D$-derivatives, constants; clause T) is then a Laurent series $Q=\sum_{m\ge m^*}p^m P_m(J)$ with
-$P_m\in K_0[J]$, computed with $D(p)=p\Phi(J_{\cdot,0})$, $D(J_{k,j})=\Phi(J_{\cdot,0})J_{k,j+1}$, and
+$P_m\in K_0[J]$, computed with $D(p)=p^{1+\kappa}\Phi(J_{\cdot,0})$, $D(J_{i,j})=p^\kappa\Phi(J_{\cdot,0})J_{i,j+1}$ (since
+$D(\theta^jS_i)=p^\kappa\Phi\,\theta^{j+1}S_i$; all $p$-orders stay integral), and
 $P_{m^*}\ne0$ as a polynomial: the *formal order* $m^*$. It is an identity: substituting $J_{k,j}=\theta^jS_k$ gives
 the expansion of $Q$ at the place, for every choice of the series.
 
@@ -111,6 +113,8 @@ earlier first-exponent certificate, or $\mathbb Z_{\ge0}$).
 | `alt1_R2_sqrt_first_exponent.json` | E, T, P (three branches) | square-root spin $R=2$: $W^2\ne1$: exponents in $\mathbb Z_{\ge0}$ (in $q$); $W^2=1$: in $\langle1,3/5\rangle$ |
 | `alt1_R4_3_sqrt_finite.json`, `alt1_R2_sqrt_finite_W2ne1.json` | E, T, C ($q$ a uniformizer) | unit ideal |
 | `alt1_R2_sqrt_finite_W0{p,m}1.json` | E, T, C ($r=t^{1/10}$, exponents in $\langle3,5\rangle$) | unit ideal for $W_0=\pm1$ |
+| `alt3_first_exponent.json` | E, T, P ($\kappa=-1$, $p=t^{1/2}$, $\Gamma=\mathbb Z_{\ge0}$) | at a type-(iii) pole (alt. 3), $X=px$, $M=p\ell$, $W_t=pw$ lie in $\mathbb C[[p]]$, at every residue |
+| `alt3_finite.json` | E, T, C | unit ideal: no type-(iii) place, all three residues and the branches $W_0=\pm2X_0$ |
 
 The link "first-exponent certificate $\Rightarrow$ chart of the finite certificate" is a hand step (one line, in
 `case_split` and `ramification`): if all coordinates lie in $\mathbb C((p))$ with exponents in $\Gamma$, take
