@@ -1,0 +1,19 @@
+evaluated in 0.0s
+W11 raw (I=1, uncleared): nominal (formal-jet) lowest order p^-5; orders present [-5, -4, -3, -2]...
+   p^-5: jet-free = False; at jets = 0: -1/2 * (w0)^1 * (24*x0^4 - 28*x0^3*l0 + 18*x0^2*l0^2 - 9*x0*l0^3 + 2*l0^4 - 24*x0^2*w0^2 + 4*x0*l0*w0^2 - 8*l0^2*w0^2 - 16*x0^2 + 30*x0*l0 - 10*l0^2)^1
+   p^-4: jet-free = True; at jets = 0: -2 * (omG^2 + lGG)^1 * (dl)^1 * (x0)^2
+C3 raw: nominal (formal-jet) lowest order p^-6; orders present [-6, -5, -4, -3]...
+   p^-6: jet-free = False; at jets = 0: -1/4 * (8*x0^4 - 32*x0^3*l0 + 22*x0^2*l0^2 - 2*x0*l0^3 - l0^4 - 8*x0^2*w0^2 + 24*x0*l0*w0^2 + 4*l0^2*w0^2 + 4*x0^2*omF - 4*x0^2 - 4*x0*l0 - l0^2)^1
+   p^-5: jet-free = True; at jets = 0: -2 * (omG)^1 * (hF)^1 * (x0)^1
+Da: nominal (formal-jet) lowest order p^-2; orders present [-2, 0, 1, 4]...
+   p^-2: jet-free = False; at jets = 0: 1/2 * (x0)^1 * (2*x0 + l0)^1
+   p^0: jet-free = True; at jets = 0: -1 * (hF)^1
+Da lowest: 1/2 * (x0)^1 * (2*x0 + l0)^1
+C3 lowest at l0 = -2 x0: -1 * (40*x0^2 - 10*w0^2 + omF)^1 * (x0)^2
+W11 lowest at l0 = -2 x0: -2 * (w0)^1 * (64*x0^2 - 16*w0^2 - 29)^1 * (x0)^2
+C3 lowest at l0=-2x0, omF = 10w0^2-40x0^2: 0
+W11 lowest at l0=-2x0, omF=10w0^2-40x0^2: -2 * (w0)^1 * (64*x0^2 - 16*w0^2 - 29)^1 * (x0)^2
+W11 lowest - 2 x0^2 w0 (29 + 16 w0^2 - 64 x0^2) = 0
+W11 lowest at S = 4 (w0 = 1*2x0, l0 = -2x0, omF = 0): 116*x0^3
+W11 lowest at S = 4 (w0 = -1*2x0, l0 = -2x0, omF = 0): -116*x0^3
+total 0.1s

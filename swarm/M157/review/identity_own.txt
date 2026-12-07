@@ -1,0 +1,7 @@
+W11 (own section, jet form): 108 terms
+  coefficient of r3: 16*c*d ; of s3: -16*c*d
+32 cd Be - W11: 147 terms (nonzero before Du = 0)
+after r2 = A + e, s2 = A - e: 0
+with only e = (r2 - s2)/2 (Du not imposed): 138 terms (nonzero)
+C3 (own section): coefficients of r2, s2: 8*ti*c*d , 8*ti*c*d
+(r2 + s2)/2 - A - t ci di C3/16 = 0

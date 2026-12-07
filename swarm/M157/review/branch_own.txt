@@ -1,0 +1,51 @@
+  R0_Xi done (0s)
+  R1_W12 done (1s)
+  R2_W21 done (1s)
+  R3_H04 done (4s)
+  R4_H13 done (6s)
+  R5_H22 done (9s)
+  R6_H31 done (11s)
+  R7_H40 done (14s)
+evaluated (21s)
+De: lowest p^-3, 31 terms
+Du: lowest p^-2, 12 terms
+Dv: lowest p^-2, 12 terms
+Da: lowest p^-2, 2 terms
+R0_Xi: lowest p^-3, 2 terms
+R1_W12: lowest p^-5, 60 terms
+R2_W21: lowest p^-7, 60 terms
+R3_H04: lowest p^-4, 4 terms
+R4_H13: lowest p^-6, 4 terms
+R5_H22: lowest p^-8, 4 terms
+R6_H31: lowest p^-10, 4 terms
+R7_H40: lowest p^-12, 4 terms
+W11: lowest p^-5, 11 terms
+C3: lowest p^-6, 12 terms
+raw_L4_H03: lowest p^-3, 2 terms
+raw_L5_W12: lowest p^-5, 60 terms
+raw_L5_W21: lowest p^-7, 60 terms
+raw_L5_H04: lowest p^-4, 4 terms
+raw_L5_H13: lowest p^-6, 4 terms
+raw_L5_H22: lowest p^-8, 4 terms
+raw_L5_H31: lowest p^-10, 4 terms
+raw_L5_H40: lowest p^-12, 4 terms
+De lowest at the leading relations: -1/64 * (w0)^1 * (2*x0 - w0)^1 * (2*x0 + w0)^1 * (64*x0^2 - 16*w0^2 - 29)^1 * (x0)^2
+orders: De -3  W11 -5  (W11 here uncleared; cleared by t: +2)
+De_low - c0 d0 W11_low/32:  31 terms; at the leading relations: 0
+Du lowest at the leading relations: 0
+[generic w0] M146 twelve (R0..R7, Du, Dv, De, Da): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,10*w0^2-40*x0^2-omF,7238*w0*x0^2-23*omF*w0+47*w0,73150*omF*x0^2+517*omF^2+308000*x0^2+13080*omF+2000,8*omF^2*w0+145*omF*w0,797544*omF^3+7826365*omF^2-2605680000*x0^2-111872800*omF-16920000,10589194000*x0^4-2474428*omF^2-904211000*x0^2-39600695*omF-6318000  (0.1s)
+[generic w0] M146 twelve + raw W11: unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,10*w0^2-40*x0^2-omF,8*omF*w0+145*w0,41976*omF^2+32571000*x0^2+642115*omF-64000,57904*w0*x0^2+3711*w0,320*omF*x0^2+8*omF^2+5800*x0^2+145*omF,2605680000*x0^4-83952*omF^3-1284230*omF^2+166995000*x0^2+4302875*omF  (0.1s)
+[generic w0] M146 R0..R7 + C3 + Da (no W11): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,10*w0^2-40*x0^2-omF,73150*omF*x0^2+517*omF^2+308000*x0^2+13080*omF+2000  (0.1s)
+[generic w0] raw frame rows C3, Da, H03, L5 (no W11): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,10*w0^2-40*x0^2-omF,73150*omF*x0^2+517*omF^2+308000*x0^2+13080*omF+2000  (0.1s)
+[generic w0] raw frame rows with W11: unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,10*w0^2-40*x0^2-omF,8*omF*w0+145*w0,41976*omF^2+32571000*x0^2+642115*omF-64000,57904*w0*x0^2+3711*w0,320*omF*x0^2+8*omF^2+5800*x0^2+145*omF,2605680000*x0^4-83952*omF^3-1284230*omF^2+166995000*x0^2+4302875*omF  (0.1s)
+[w0 = 2 x0 (d0 = 0)] M146 twelve (R0..R7, Du, Dv, De, Da): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,omF,154*x0^2+1  (0.1s)
+[w0 = 2 x0 (d0 = 0)] M146 twelve + raw W11: unit = 1; eliminant in (omF, l0, w0, x0): 1  (0.1s)
+[w0 = 2 x0 (d0 = 0)] M146 R0..R7 + C3 + Da (no W11): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,omF,154*x0^2+1  (0.1s)
+[w0 = 2 x0 (d0 = 0)] raw frame rows C3, Da, H03, L5 (no W11): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,omF,154*x0^2+1  (0.1s)
+[w0 = 2 x0 (d0 = 0)] raw frame rows with W11: unit = 1; eliminant in (omF, l0, w0, x0): 1  (0.1s)
+[w0 = -2 x0 (c0 = 0)] M146 twelve (R0..R7, Du, Dv, De, Da): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,omF,154*x0^2+1  (0.1s)
+[w0 = -2 x0 (c0 = 0)] M146 twelve + raw W11: unit = 1; eliminant in (omF, l0, w0, x0): 1  (0.1s)
+[w0 = -2 x0 (c0 = 0)] M146 R0..R7 + C3 + Da (no W11): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,omF,154*x0^2+1  (0.1s)
+[w0 = -2 x0 (c0 = 0)] raw frame rows C3, Da, H03, L5 (no W11): unit = 0; eliminant in (omF, l0, w0, x0): l0+2*x0,omF,154*x0^2+1  (0.1s)
+[w0 = -2 x0 (c0 = 0)] raw frame rows with W11: unit = 1; eliminant in (omF, l0, w0, x0): 1  (0.1s)
+total 22s

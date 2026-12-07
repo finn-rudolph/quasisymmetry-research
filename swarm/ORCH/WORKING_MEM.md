@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 14:10.
+22:03 on merge c468a64. Written 7 Dec 14:40.
 
 ## Aim of round 17 (the user)
 
@@ -10,14 +10,13 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** the referee of M157's first test (cores 0-11), since 14:08; `swarm/.state/M157-ref.agent`. M157's
-  brief writer wrote no brief: the pole table [58f63063] is complete; M155 REVIEW's S = 4 note is a chart artifact
-  of De. Then close R17.
+- **Running:** nothing. M157 ended without a brief; its first test's referee (14:35): the pole table [58f63063] is
+  complete; M155 REVIEW's S = 4 note is withdrawn (`swarm/M157/REVIEW.md`).
 - **Next (the user, 7 Dec):** let the running lanes finish, close R17, then a big-scope proof-map strategy agent for
   R18 with R18's aim (`rounds/R18/aim.md`). Every new lane needs the user's go first (below).
-- **Ended this round:** S2, M143-M149, M151-M156, X89 (refereed);
+- **Ended this round:** S2, M143-M149, M151-M157, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-11 M157, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -44,7 +43,8 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 - qslib: a helper for M146's "finishing modulo p" lemma (unit ideal mod p plus an exact zero-dimensional Gröbner
   basis gives a proof over Q; M146 referee).
 - qslib: a shared exact printer (M151's `xl`) with a float guard (M151 referee).
-- `swarm/sw`: SW_MEM_GB accepts only whole numbers (M155 referee).
+- `swarm/sw`: SW_MEM_GB accepts only whole numbers (M155 referee); `sw changed <ID>` refuses without BRIEF.md, so a
+  no-brief outcome leaves the ID half-registered (M157's brief writer).
 - census_merge.py: assert that all slices carry one twist flag (M132 referee). census.sh: log the jets pickle's sha256;
   census briefs need the lift test with controls (M141 addendum).
 
