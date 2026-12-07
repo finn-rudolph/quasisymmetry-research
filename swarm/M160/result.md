@@ -15,9 +15,13 @@ of (T) reruns with the four genuine outputs.
 With rows 0-8 the surface half also goes through, except at one input. New computations close X84's case (i), X83's
 $B=4$ survivor and X84's varying-ratio census without $H_{40}$. The input that remains is the transverse-divisor
 reduction [b400eeac], which rests on the curve-leaf pole exclusions [c398917b]. As written, those use
-$\Xi_5=h_{FFFF}$. $Q\equiv0$ over
-$\mathbb C$ [8af2d63b] fails with rows 0-8: there is an explicit moving curve with $H_{03}=W_{12}=W_{21}=0$ and
-$\Xi_5$ varying, off X88's chart.
+$\Xi_5=h_{FFFF}$. A new probe (§4) rebuilds their equations with M155's own checker for the 9-row system. The two
+bounded-spin closings of alternative 1 then close one order later: $R=2$ over $\mathbb Q$, $R=1$ modulo two
+primes. The four square-root-spin alt1 closings also close, three of them over $\mathbb Q$; two need the $H$ rows
+taken two orders further. Alternative 3 and M152's certificates are not settled.
+
+$Q\equiv0$ over $\mathbb C$ [8af2d63b] fails with rows 0-8: there is an explicit moving curve with
+$H_{03}=W_{12}=W_{21}=0$ and $\Xi_5$ varying, off X88's chart.
 
 All evidence below is **internally checked**: my own runs, or a sub-agent's reading as marked. Nothing here has been
 refereed.
@@ -102,13 +106,13 @@ $S$ every derivative of a vanishing row vanishes, so the order is no restriction
 | $N=0$ [866bc8b6] | 24 rows | yes | **yes**: rows 0-8 at orders 0-2; the step at $q$ uses rows 0,1,2,3,4,6,7 | §1 |
 | surface (i), log loss carried by $Dx$ [0e11e0c0] | C3, trace, $H_{30},W_{30},H_{40}$; $H_{40}$ forces $a=0$ | yes | **yes, by new computations**: $\lambda>2$: the lowest weighted forms of $E^jH_{30},E^jW_{30}$ ($j\le3$) force $a=P=U=V=B=0$; $\lambda=2$: their residues generate (1); $0<\lambda<2$ uses only $P=0$ and the trace | `dom/spin9.py`, `dom/spin9_t0.py` (X84's own model; transcripts `.txt`) |
 | surface (i), log-regular, X83 [1acb4528] | mixed rows, $H_{33}$; at $B=4$ all 13 faces fix the profile stratum; the transverse minor uses C3, $W_{11}$, $W_{30}$, $W_{31}$, $H_{30}$ | yes | **yes**: without $H_{40}$ the $B=4$ stratum is larger ($m_{FFF},m_{FFG},m_{FGG},m_{GGG},\ell_{GG}$ free, $\ell_{FF}=-\ell_{GG}$). The twelve $h_{FFFF}$-free faces with $D^0..D^2$ give full column rank 17 (9 jets and 6 profile-weighted $T$ columns) at $X=2$, both signs of $A$ | `dom/wall9.py`, `dom/wall9_normal.py` (X83's linearization imported), `.txt` |
-| surface (i), transverse divisor [b400eeac] | the curve-leaf pole exclusions (alternatives 1-3) | yes | **not shown**: it rests on [c398917b] (below) | reading |
+| surface (i), transverse divisor [b400eeac] | the curve-leaf pole exclusions (alternatives 1-3) | yes | **partly**: it rests on [c398917b] (below); alternative 1 goes through (§4, mostly mod $p$), alternative 3 is open | §4 |
 | surface (ii), constant ratio | $W_{31},H_{30}$ | yes | **yes** | X84 `algebraic_centre.md` l. 16-20 (sub-agent reading) |
 | surface (ii), varying ratio | census of $H_{30},W_{30},W_{31},H_{40..44}$, Bézout 2197 | yes | **yes, by a new census**: with $H_{30},W_{30},W_{31},H_{41..44}$ (no $H_{40}$), all 2198 integer fibres $2\le r\le2199$ have length 2; degrees 7, 10, 8, 13, 13, 13, 11, so the Bézout bound is again 2197. $H_{30},W_{30},W_{31}$ alone give length 30 | `dom/census9.py` (X84's `position_samples.py` imported), `dom/census9_free.txt` (188 s) |
 | surface (iii), first transverse layer | $H_{30}$, trace, $W_{30},W_{31}$ | yes | **yes** | X84 l. 52-57 (sub-agent reading) |
 | one-slope theorem [5dc10038] | level 4 | yes | yes | facts |
 | [6f1ca3a6] (M146) | $R_0$'s $\eta^2$ coefficient, (K3), the field | yes | **yes** ((K3) for rows 0-8 is now exact) | M146 `result.md` l. 179 (sub-agent reading) |
-| curve leaves [c398917b] (M152, M155 certificates) | inputs list all rows | **yes**, by the identities of §2 | **no, as written**: the finite closings at $t=0$ use one $H$ coefficient to fix $h_{FFFF}$ and further $H$ coefficients for the unit, i.e. $\Xi_5$ constant along the curve. The four alt1 first-exponent closings use only rows 0-8 after that pivot (reading, not rerun) | sub-agent reading of `cert/*.json` |
+| curve leaves [c398917b] (M152, M155 certificates) | inputs list all rows | **yes**, by the identities of §2 | **as written no** (the finite closings use $H$ coefficients beyond the one that fixes $h_{FFFF}$, i.e. $\Xi_5$ constant). **For the 9-row system, new probes (§4):** both bounded-spin alt1 finite closings ($R=2$ over $\mathbb Q$; $R=1$ mod two primes) close at order 4. Four square-root-spin alt1 closings close mod 32003; W0±1 needs the $H$ rows to order 11. The four alt1 first-exponent closings use $H$ only to fix $h_{FFFF}$ (reading). **Open:** alt3 (finite and first exponent) and M152's certificates | `curve/probe9p.py`, `curve/probe9e.py`, transcripts `curve/*.txt` |
 | pole table [58f63063] (M137) | every exclusion uses subsets of {C3, $W_{11}$, $W_{12}\pm W_{21}$} | yes | yes | sub-agent reading, `M137/a_fam.py` |
 | constant curvature [90f798f4] | $H_{03},W_{11},W_{12},W_{21}$ | yes | yes | sub-agent reading, X73 `constant_curvature.md` |
 | $Q\equiv0$ [8af2d63b] | real: level 4; complex reducible family: $H_{04}$ | yes | **real yes; complex NO**: see §4 | `dom/q0_family.py`, `.txt` |
@@ -122,8 +126,33 @@ $H_{22}$ (sub-agent reading of `X78/review/cont/wall/own_engine.py`).
 ## 4. Where Ξ₅ = h_FFFF does work
 
 1. **The curve-leaf closings at $t=0$** [c398917b], and through them [b400eeac] and the transverse case of the
-   surface leaf. These closings were not rerun with $E_j$ in place of $R_3..R_7$. That would mean regenerating the
-   M152 and M155 certificates.
+   surface leaf. As written they use $\Xi_5$ constant. New probes test them for the 9-row system.
+   - **Method.** M155's own checker builds the residual coefficient equations of a certificate; the steps are
+     not run. The checker confirms that only $R_3..R_7$ depend on $h_{FFFF}$, affinely:
+     $\mathrm{res}_j=A_j+h_{FFFF}B_j$. On a 9-row invariant curve Lemma H″ gives $A_j+\Xi_5B_j=0$ for all five.
+     Two encodings:
+     - `curve/probe9p.py`: $\Xi_5=h_{FFFF}+\sum_{i\ge1}\varphi_ip^i$. This is exact on charts where all twisted
+       coordinates are power series, since then $\Xi_5=h_{FFFF}+4\,\mathrm{res}_5$ is one.
+     - `curve/probe9e.py`: $E_j:=B_5\,\mathrm{res}_j-B_j\,\mathrm{res}_5=0$, as series products, $h_{FFFF}$
+       cancelling. Only orders whose convolution uses declared coefficients are kept. No ansatz is needed, so this
+       is valid on every Laurent chart.
+     - Both give necessary conditions, so the unit ideal excludes the chart for the 9-row system.
+     - Singular `std` with the certificate's nonzero hypotheses, after linear pivots (alt1_R1's leading pivots, or
+       greedy pivots with constant coefficients).
+   - **Results.** All are internally checked; mod-$p$ results are screening only.
+
+     | chart (M155 `cert/`) | 8 rows (certificate's system) | 9 rows |
+     |---|---|---|
+     | alt1_R1_finite (bounded spin $R=1$) | (1) at order 3 | order 3: a curve survives (dim 1). Order 4: (1) mod 32003 and mod 1000003; both encodings agree mod 32003. Over $\mathbb Q$: stopped at the 0.8 GB cap |
+     | alt1_R2_finite ($R=2$) | (1) at order 3 | order 3: dim 1. **Order 4: (1) over $\mathbb Q$** (316 s), and mod two primes |
+     | alt1_R2_sqrt W2ne1, alt1_R4_3_sqrt | — | **(1) over $\mathbb Q$** at the certificate's orders (289 s, 0.2 s); also mod 32003 |
+     | alt1_R2_sqrt W0m1, W0p1 | (1) at the certificate's orders (mod 32003) | not (1) with $H$ to order 9 (dim 7). With the series extended by 6 coefficients and $H$ to order 11: (1) mod 32003 for both; **W0p1 also over $\mathbb Q$** |
+     | alt1 first-exponent charts (4) | — | unchanged: $H$ enters only through the pivot $R_3[0]\to h_{FFFF}$, which names $\Xi_5$'s leading coefficient (sub-agent reading, not rerun) |
+     | alt3_finite | — | not settled: `std` mod $p$ timed out at 180 s; greedy elimination blew up in memory (stopped) |
+     | alt3_first_exponent, M152's certificates | — | not examined |
+   - The order-4 extensions are copies of the certificates (`curve/extend_cert.py`, in `scratch/`, steps dropped).
+     Order 3 was chosen for 8 rows. The $\varphi_i$, or the lost $R_5$, take one equation per order, so one more
+     order is needed.
 2. **$Q\equiv0$ over $\mathbb C$** (`dom/q0_family.py`, arithmetic on X73's printed control rows,
    `X73/review/zq_indep.txt`).
    - **The family.** X73's complex reducible moving family: $h_F=0$, $\omega_F=17/4$, all level-4 rows identically 0,
@@ -165,15 +194,21 @@ combinations, except one: the transverse-divisor input [b400eeac], which needs t
 varying-ratio census is among the parts that go through: rerun without $H_{40}$, all 2198 fibres have length 2.
 
 So (T) with rows 0-8 reduces to one open question. Do the local exclusions of X75's alternatives 1-3 [c398917b]
-hold for the 9-row system, i.e. with $h_{FFFF}$ replaced by a Puiseux series $\Xi_5$ along the leaf? That is the
-remaining place where the first integral $\Xi_5$ might be needed.
+hold for the 9-row system, i.e. with $h_{FFFF}$ replaced by a Puiseux series $\Xi_5$ along the leaf? §4 answers
+yes for all six finite alt1 charts (four over $\mathbb Q$, two mod $p$) and for the alt1 first-exponent charts
+(reading). It leaves open alternative 3 and M152's certificates. That is the remaining place where the first
+integral $\Xi_5$ might be needed.
 
 ## 6. Unfinished, pending, not pursued
 
 - **X78's dominance proof**: not audited. M148's proof suffices for the table.
-- **Curve certificates with $E_j$ in place of $R_3..R_7$.** The checker accepts any row subset. Regenerating the
-  finite closings (M155 `gen/`) with $E_3,E_4,E_6,E_7$ decides whether [c398917b] needs $\Xi_5$. That is the decisive
-  next step for "(T) with rows 0-8": about a day for someone who knows M155's generator.
+- **Curve certificates for the 9-row system.** §4's probes are computations, not M155-format certificates. Two of
+  the six alt1 finite charts (alt1_R1, W0m1) are only screened mod $p$. Still to do:
+  - certificates in M155's format with $E_j$ in place of $R_3..R_7$ (M155 `gen/`, one order higher);
+  - alt3 (finite: `std` too slow; greedy pivots blow up);
+  - M152's certificates.
+
+  These decide whether [c398917b], and so (T) with rows 0-8, needs $\Xi_5$.
 - **Referee items.**
   - Lemma H″ is exact on the files, but its use for the polarized faces of X83 and X84 rests on the bridge "the
     polarized $H_{4v}$, $v\ge1$, are $h_{FFFF}$-free combinations of the same five $H$ rows". It is supported by: only

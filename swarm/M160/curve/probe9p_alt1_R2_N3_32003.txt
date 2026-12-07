@@ -1,0 +1,34 @@
+CERTIFICATE alt1_R2_finite.json: c398917b/alt1/R2/finite-N3  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 5
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^4
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^5) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R1_W12: 583 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R2_W21: 558 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  C3: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  W11: 111 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+PASS c398917b/alt1/R2/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 2; jets: twisted (built by the checker)]: {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "seconds": 0.7}
+equations: 48 names e.g. ['R0_Xi[0]', 'R0_Xi[1]', 'R0_Xi[2]', 'R0_Xi[3]', 'R1_W12[0]', 'R1_W12[1]', 'R1_W12[2]', 'R1_W12[3]']
+nonzero: {'dl': 'idl'}
+rows with an hFFFF correction: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40']
+  skip pivot Da[1] x1 (absent or not linear)
+  skip pivot C3[3] w2 (coefficient not a constant times a power of dl)
+  skip pivot Da[1] x1 (absent or not linear)
+  skip pivot C3[3] w2 (coefficient not a constant times a power of dl)
+after pivots: 8 rows: 28 equations in ['dl', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'w2', 'x1', 'x2']
+after pivots: 9 rows: 25 equations in ['dl', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'w2', 'x1', 'x2']
+8 rows (certificate's system, pre-pivoted): unit ideal: 1 dim -1 (dim in the 14 variables that occur: -12 ) OK; script sha256 d8a7dcc048e1f127; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.07 GB
+9 rows (hFFFF -> series, pre-pivoted): unit ideal: 0 dim 22 (dim in the 14 variables that occur: 1 ) OK; script sha256 9c2df979b14e91c4; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.07 GB
+  standard basis: lFG-2284*lGG+9906*mFFG-12191*mFGG+9906*mGGG,lFF+8135*lFG-4886*lGG-4340*mFFG-8680*mFGG-4340*mGGG+4,omG+10668*lFF-10667*lFG+10668*lGG+10669,omF+9146*omG+13716*lFF-4571*lFG+13716*lGG-9146,w0,dl*idl-1,lGG^2-10667*lGG*mFFG+3556*mFFG^2+10669*lGG*mFGG+14224*mFFG*mFGG+14224*mFGG^2-10667*lGG*mGGG+7112*mFFG*mGGG+14224*mFGG*mGGG+3556*mGGG^2+168*idl^2+10709*lGG-7112*mFFG-3547*mFGG+3565*mGGG,x1*lGG+10668*x1*mFFG-10667*x1*mFGG+10668*x1*mGGG+7,x1^2+16001*dl^2+12*x2*omF+12*x2*omG-46*x2,lGG*idl^2-4592*mFFG*idl^2+11624*mFGG*idl^2-15787*mGGG*idl^2+4445*x2*lGG-7144*x1*mFFG-738*x2*mFFG-4342*lGG*mFFG+7287*mFFG^2-13705*x1*mFGG-347*x2*mFGG-6472*lGG*mFGG+15657*mFFG*mFGG-14751*mFGG^2-5782*x1*mGGG+8647*x2*mGGG-4307*lGG*mGGG+11025*mFFG*mGGG+6728*mFGG*mGGG-13179*mGGG^2+369*w2*idl-1973*idl^2-11749*x1+13496*lGG+6665*mFFG-1408*mFGG-15610*mGGG+10072,w2*idl^2+9639*w2*lGG-2906*dl*lGG+3213*w2*mFFG+6670*dl*mFFG+6426*w2*mFGG-5976*dl*mFGG+3213*w2*mGGG-12646*dl*mGGG+8801*x1*idl+14268*dl+14748*idl,x2*idl^2+11428*x2*lGG+11218*x2*mFFG-9923*x2*mFGG+10862*x2*mGGG+7111*w2*idl-15024*x1-14537,x1*idl^2-2667*x1*mFFG-3556*x1*mFGG-889*x1*mGGG+14668*lGG+15557*mFFG-889*mFGG+15557*mGGG+8888,w2*mGGG*idl+15168*lGG*idl^2-2309*mFFG*idl^2-8079*mFGG*idl^2-5770*mGGG*idl^2+11507*x2*lGG+13020*x1*mFFG-5064*x2*mFFG+4278*lGG*mFFG-3757*mFFG^2-10236*x1*mFGG+8807*x2*mFGG+13243*lGG*mFGG+15804*mFFG*mFGG-6116*mFGG^2+980*x1*mGGG+1052*x2*mGGG-6808*lGG*mGGG-3275*mFFG*mGGG+14787*mFGG*mGGG+11736*mGGG^2+2532*w2*idl-13974*idl^2+299*x1+13642*lGG-11084*mFFG+6450*mFGG+702*mGGG+10030,w2*mFGG*idl+4238*w2*mGGG*idl-13006*lGG*idl^2+8166*mFFG*idl^2-3719*mFGG*idl^2-11885*mGGG*idl^2+14601*x2*lGG-3709*x1*mFFG-2201*x2*mFFG+7656*lGG*mFFG+14528*mFFG^2-7965*x1*mFGG-2119*x2*mFGG+2358*lGG*mFGG-10806*mFFG*mFGG-812*mFGG^2+6978*x1*mGGG-3916*x2*mGGG-5298*lGG*mGGG-7859*mFFG*mGGG+9182*mFGG*mGGG-7481*mGGG^2-14901*w2*idl+6465*idl^2+3511*x1-9522*lGG+6478*mFFG-2167*mFGG-8645*mGGG+6048,x2*mFGG*idl+x2*mGGG*idl+10711*w2*idl^2-5244*dl*lGG-11593*dl*mFFG-14993*dl*mFGG-3400*dl*mGGG+9345*x1*idl+7503*idl,x1*mFGG*idl-5926*x1*mGGG*idl+9521*x2*mGGG*idl+8071*idl^3-15962*w2*lGG+358*dl*lGG-14696*w2*mFFG+6488*dl*mFFG+15973*w2*mFGG-4483*dl*mFGG-1334*w2*mGGG+9901*dl*mGGG-212*x1*idl-7202*lGG*idl+3377*mFFG*idl+4291*mFGG*idl+914*mGGG*idl+6954*dl+5772*idl,w2*mFFG*idl+5867*w2*mFGG*idl+13079*w2*mGGG*idl+4485*lGG*idl^2-4964*mFFG*idl^2+12048*mFGG*idl^2-14991*mGGG*idl^2+12573*x2*lGG+3981*x1*mFFG+1570*x2*mFFG+5885*lGG*mFFG-15667*mFFG^2-2335*x1*mFGG-4639*x2*mFGG+2539*lGG*mFGG-9715*mFFG*mFGG+6785*mFGG^2+9573*x1*mGGG+685*x2*mGGG-3346*lGG*mGGG-10384*mFFG*mGGG-8718*mFGG*mGGG+833*mGGG^2-785*w2*idl+4414*idl^2-3973*x1-6090*lGG-11043*mFFG-15708*mFGG-4665*mGGG-14434,x2*mFFG*idl+8830*x2*mFGG*idl+8829*x2*mGGG*idl-12127*w2*idl^2-13770*dl*lGG-13820*dl*mFFG+14532*dl*mFGG-3651*dl*mGGG-6077*x1*idl-5104*idl,x1*mFFG*idl+14260*x1*mFGG*idl+14259*x1*mGGG*idl+4135*x2*mGGG*idl+4170*w2*lGG-7171*dl*lGG+6169*w2*mFFG+12273*dl*mFFG+9152*w2*mFGG+1028*dl*mFGG+2983*w2*mGGG+8240*dl*mGGG+6181*x1*idl+7521*lGG*idl+

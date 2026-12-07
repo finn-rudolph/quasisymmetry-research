@@ -1,0 +1,31 @@
+CERTIFICATE alt1_R1_N4.json: c398917b/alt1/R1/finite-N4 (M160 probe copy, steps dropped)  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 6
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^5
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^6) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.0 s)
+  R1_W12: 583 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.1 s)
+  R2_W21: 558 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.1 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.3 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.3 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.3 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.3 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.2 s)
+  C3: 31 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.0 s)
+  W11: 111 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 5; p^0..p^4 (0.0 s)
+PASS c398917b/alt1/R1/finite-N4 (M160 probe copy, steps dropped) [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 1; jets: twisted (built by the checker)]: {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "seconds": 1.7}
+equations: 60
+H rows: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40'] rows depending on hFFFF: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40']
+declared orders: {'R3_H04': (0, 4), 'R4_H13': (0, 4), 'R5_H22': (0, 4), 'R6_H31': (0, 4), 'R7_H40': (0, 4)} lowest hFFFF order: {'R3_H04': 0, 'R4_H13': 0, 'R5_H22': 0, 'R6_H31': 0, 'R7_H40': 0}
+  E_R3_H04: orders 0..4
+  E_R4_H13: orders 0..4
+  E_R6_H31: orders 0..4
+  E_R7_H40: orders 0..4
+9-row system: 33 equations in ['dl', 'l4', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'w4', 'x2', 'x4']
+SINGULAR FAILED or stopped: resident memory above 0.8 GB (killed by the watchdog) ()

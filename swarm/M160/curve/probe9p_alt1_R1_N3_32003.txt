@@ -1,0 +1,30 @@
+CERTIFICATE alt1_R1_finite.json: c398917b/alt1/R1/finite-N3  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 5
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^4
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^5) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R1_W12: 583 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R2_W21: 558 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  C3: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  W11: 111 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+PASS c398917b/alt1/R1/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 1; jets: twisted (built by the checker)]: {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "seconds": 0.9}
+equations: 48 names e.g. ['R0_Xi[0]', 'R0_Xi[1]', 'R0_Xi[2]', 'R0_Xi[3]', 'R1_W12[0]', 'R1_W12[1]', 'R1_W12[2]', 'R1_W12[3]']
+nonzero: {'dl': 'idl'}
+rows with an hFFFF correction: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40']
+after pivots: 8 rows: 25 equations in ['dl', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'x2']
+after pivots: 9 rows: 22 equations in ['dl', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'x2']
+8 rows (certificate's system, pre-pivoted): unit ideal: 1 dim -1 (dim in the 12 variables that occur: -15 ) OK; script sha256 385c2c2c8b7fe806; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.09 GB
+9 rows (hFFFF -> series, pre-pivoted): unit ideal: 0 dim 25 (dim in the 12 variables that occur: 1 ) OK; script sha256 1adab203d08c2b67; Singular 4.4.1 /usr/bin/Singular; 15.8 s; peak 0.09 GB
+  standard basis: dl*idl-1,omG^2+6401*omG*lFF-12802*omF*lFG-12802*omF*lGG-6401*omG*lGG+6925*w0*idl-15449*idl^2+5223*omF-15260*omG-10127*lFF-13851*lFG+12277*lGG+12801*mFFG-6401*mFGG+12801*mGGG-4656,omF*omG-8001*omG^2+16001*omG*lFF+omF*lFG+omF*lGG-16001*omG*lGG-14002*w0*idl-7999*idl^2+15997*omG+15999*lFG-12003*lGG+8001*mFFG-16001*mFGG+8001*mGGG,omF^2+2*omF*omG+omG^2-6*omF+15998*omG+lFF+2*lFG+lGG+12,w0*omF-3030*dl*omF+w0*omG-7619*dl*omG+1540*dl*lFF+3080*dl*lFG+1540*dl*lGG+5055*w0+15926*dl-8714*idl,lFF*idl^2-4529*lFG*idl^2-4530*lGG*idl^2+1657*omF*lFF+4184*omG*lFF-8901*lFF^2-3434*omF*lFG-12084*omG*lFG-1223*lFF*lFG+3612*lFG^2+11305*omF*lGG-7983*omG*lGG+12573*lFF*lGG+435*lFG*lGG-8072*lGG^2-6615*omF*mFFG-12254*omG*mFFG-1227*omF*mFGG-12505*omG*mFGG+5388*omF*mGGG-251*omG*mGGG+2294*w0*idl+1826*idl^2-13980*omF-14003*omG+8366*lFF+10475*lFG-15186*lGG-13838*mFFG-4537*mFGG+9301*mGGG-945,omG*idl^2+6401*lFF*idl^2+12802*lFG*idl^2+6401*lGG*idl^2+7085*omG^2-2840*omF*lFF+14449*omG*lFF+5782*lFF^2-15650*omF*lFG-13699*omG*lFG-2724*lFF*lFG+3427*lFG^2-12602*omF*lGG+4063*omG*lGG-14288*lFF*lGG+9578*lFG*lGG+11933*lGG^2-12718*omF*mFFG-12718*omG*mFFG+6567*omF*mFGG+6567*omG*mFGG-12718*omF*mGGG-12718*omG*mGGG-2032*w0*idl+13951*idl^2-8406*omF-15429*omG-13525*lFF+11114*lFG-5317*lGG+13620*mFFG-4763*mFGG+13620*mGGG+4013,omF*idl^2+omG*idl^2+13821*omG^2+14455*omF*lFF-5619*omG*lFF+4428*omF*lFG-3717*omG*lFG-10027*omF*lGG+1902*omG*lGG-13909*w0*idl-11955*idl^2-5602*omF-6984*omG+3132*lFF-2905*lFG+2534*lGG+9829*mFFG-12345*mFGG+9829*mGGG-15239,w0*idl^2-14378*dl*omF+12553*w0*omG+750*dl*omG+8523*w0*lFF-4205*dl*lFF-14957*w0*lFG-8410*dl*lFG+8523*w0*lGG-4205*dl*lGG-12698*omF*idl-12698*omG*idl+1382*w0+3687*dl-15414*idl,w0*lGG*idl+6401*w0*mFFG*idl+12802*w0*mFGG*idl+6401*w0*mGGG*idl-703*lFF*idl^2-8313*lFG*idl^2-7610*lGG*idl^2+8294*omF*lFF-941*omG*lFF-3436*lFF^2-8732*omF*lFG+10709*omG*lFG-8460*lFF*lFG-5774*lFG^2+13867*omF*lGG+14870*omG*lGG-1588*lFF*lGG-3088*lFG*lGG-750*lGG^2-444*omF*mFFG+1288*omG*mFFG-888*omF*mFGG+2576*omG*mFGG-444*omF*mGGG+1288*omG*mGGG-10691*w0*idl+3928*idl^2+13121*omF+8644*omG+5167*lFF-5045*lFG+13942*lGG+3261*mFFG+6522*mFGG+3261*mGGG+9842,w0*lFG*idl-8280*w0*lGG*idl-9713*w0*mFFG*idl+12577*w0*mFGG*idl-9713*w0*mGGG*idl-10352*omG*idl^2-3723*lFF*idl^2+4117*lFG*idl^2+7840*lGG*idl^2+14283*omG^2+9337*omF*lFF-3822*omG*lFF-6747*lFF^2-13083*omF*lFG-14048*omG*lFG-2994*lFF*lFG+14686*lFG^2+1417*omF*lGG+2799*omG*lGG+10500*lFF*lGG+363*lFG*lGG+10933*lGG^2-9667*omF*mFFG+5210*omG*mFFG+12669*omF*mFGG+10420*omG*mFGG-9667*omF*mGGG+5210*omG*mGGG+10137*w0*idl+11855*idl^2+15386*omF+6939*omG+15544*lFF-15795*lFG+15174*lGG+5804*mFFG+11608*mFGG+5804*mGGG-12312,w0*lFF*idl-5783*w0*lFG*idl-518*w0*lGG*idl+8507*w0*mFFG*idl-14989*w0*mFGG*idl+8507*w0*mGGG*idl+11883*omG*idl^2-8048*lFF*idl^2-14949*lFG*idl^2-6901*lGG*idl^2-11502*omG^2+9600*omF*lFF+2975*omG*lFF-14891*lFF^2-7378*omF*lFG-2249*omG*lFG+15182*lFF*lFG-6081*lFG^2-6806*omF*lGG+4948*omG*lGG+12961*lFF*lGG+4659*lFG*lGG-4151*lGG^2-15133*omF*mFFG-15133*omG*mFFG+1737*omF*mFGG+1737*omG*

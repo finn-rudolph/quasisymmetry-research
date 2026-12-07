@@ -1,4 +1,4 @@
-"""(probe9p: as probe9.py, third argument = characteristic, 0 or a prime; mod p is screening only.)
+"""(probe9p: third argument = characteristic, 0 or a prime; mod p is screening only.)
 Do the curve-leaf finite closings need Xi_5 constant? Take an M155/M152 certificate, let M155's own checker build
 its residual coefficient equations (the steps are not run), then decide with Singular whether
   (8) the equations + nonzero hypotheses generate (1)   [sanity: the certificate's claim], and
@@ -74,12 +74,15 @@ def unit_test(polys, vnames, label, extra):
     src = [singular.ring(CHAR, vnames), singular.ideal(polys, vnames, char=CHAR) if CHAR else singular.ideal(polys, vnames), extra, "ideal G = std(I);",
            singular.emit("is_unit", "(size(G) == 1 && deg(G[1]) == 0)"), singular.emit("dimG", "dim(G)"),
            singular.emit("G", "string(G)")]
-    res = singular.run("\n".join(src), timeout=int(sys.argv[2]) if len(sys.argv) > 2 else 600, max_rss_gb=1.8,
+    res = singular.run("\n".join(src), timeout=int(sys.argv[2]) if len(sys.argv) > 2 else 600, max_rss_gb=float(__import__("os").environ.get("M160_RSS", "1.8")),
                        cores="8-11")
     if not res.ok:
         print(label, "SINGULAR FAILED or stopped:", res.reason, res.error_lines[:3], flush=True)
         return None
-    print(label, "unit ideal:", res.values["is_unit"], "dim", res.values["dimG"], res.summary(), flush=True)
+    used = {vnames[j] for f in polys for j, e in enumerate(f.degrees()) if e} | {"idl"}
+    print(label, "unit ideal:", res.values["is_unit"], "dim", res.values["dimG"],
+          "(dim in the", len(used), "variables that occur:", int(res.values["dimG"])-(len(vnames)-len(used)), ")",
+          res.summary(), flush=True)
     if res.values["is_unit"] != "1":
         print("  standard basis:", res.values["G"][:3000], flush=True)
     return res.values["is_unit"]
@@ -91,13 +94,17 @@ def pivot_all(eqs, ctx, plan):
     eqs = dict(eqs)
     dl = ctx.gens()[names.index("dl")]
     for eqname, var in plan:
-        f = eqs.pop(eqname)
+        f = eqs.get(eqname)
         i = names.index(var)
-        assert f.degrees()[i] == 1, (eqname, var, f.degrees()[i])
+        if f is None or f.degrees()[i] != 1:
+            print("  skip pivot", eqname, var, "(absent or not linear)", flush=True)
+            continue
         A = f.derivative(i)
         Ad = A.to_dict()
-        assert len(Ad) == 1 and all(e == 0 or names[j] == "dl" for j, e in enumerate(list(Ad)[0])), \
-            (eqname, var, str(A)[:200])
+        if not (len(Ad) == 1 and all(e == 0 or names[j] == "dl" for j, e in enumerate(list(Ad)[0]))):
+            print("  skip pivot", eqname, var, "(coefficient not a constant times a power of dl)", flush=True)
+            continue
+        eqs.pop(eqname)
         B = f - A*ctx.gens()[i]
         new = {}
         for name, g in eqs.items():
@@ -122,7 +129,7 @@ def pivot_all(eqs, ctx, plan):
 PLAN = [("Da[1]", "x1"), ("Da[0]", "hF"), ("Da[3]", "x3"), ("Da[2]", "w1"), ("C3[0]", "hFF"),
         ("R3_H04[0]", "hFFFF"), ("R0_Xi[0]", "hFFF"), ("C3[1]", "l1"), ("C3[2]", "l2"), ("C3[3]", "w2"),
         ("R1_W12[0]", "mFFF"), ("R1_W12[3]", "w3"), ("R2_W21[3]", "l3")]
-if "alt1_R1_finite" not in path:
+if "alt1_R1" not in path and "alt1_R2_finite" not in path and "alt1_R2_N" not in path:
     PLAN = []   # other certificates: no pre-pivoting (the plan is read from alt1_R1_finite only)
 eqs9 = {}
 for (name, f), g in zip(eqs.items(), eq9):
@@ -136,5 +143,6 @@ used9 = sorted({names9[j] for f in red9.values() for j, e in enumerate(f.degrees
 print("after pivots: 8 rows:", len(red8), "equations in", used8, flush=True)
 print("after pivots: 9 rows:", len(red9), "equations in", used9, flush=True)
 hyp = "I = I + ideal(dl*idl - 1);\n"
-unit_test(list(red8.values()), names, "8 rows (certificate's system, pre-pivoted):", hyp)
+if CHAR != 0 and not __import__("os").environ.get("M160_ONLY9"):   # over Q only the 9-row test (time)
+    unit_test(list(red8.values()), names, "8 rows (certificate's system, pre-pivoted):", hyp)
 unit_test(list(red9.values()), names9, "9 rows (hFFFF -> series, pre-pivoted):", hyp)

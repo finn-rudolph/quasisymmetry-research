@@ -1,0 +1,32 @@
+CERTIFICATE alt1_R4_3_sqrt_finite.json: c398917b/alt1/R4/3/sqrt-spin/finite-N8  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), square-root spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 10
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^9
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^10) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.1 s)
+  R1_W12: 583 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.1 s)
+  R2_W21: 558 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.1 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.4 s)
+  C3: 31 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 6; p^0..p^5 (0.0 s)
+  W11: 111 twisted terms; valuation >= -1, precision 5; p^-1..p^4 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 9; p^0..p^6 (0.0 s)
+PASS c398917b/alt1/R4/3/sqrt-spin/finite-N8 [assuming nonzero: dl, W0; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 4/3; jets: twisted (built by the checker)]: {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "seconds": 2.5}
+equations: 73
+H rows: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40'] rows depending on hFFFF: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40']
+declared orders: {'R3_H04': (0, 5), 'R4_H13': (0, 5), 'R5_H22': (0, 5), 'R6_H31': (0, 5), 'R7_H40': (0, 5)} lowest hFFFF order: {'R3_H04': 0, 'R4_H13': 0, 'R5_H22': 0, 'R6_H31': 0, 'R7_H40': 0}
+  E_R3_H04: orders 0..5
+  E_R4_H13: orders 0..5
+  E_R6_H31: orders 0..5
+  E_R7_H40: orders 0..5
+greedy linear pivots: 8
+9-row system: 58 equations in ['W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'dl', 'l1', 'l2', 'l3', 'l4', 'l5', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'x3']
+9 rows, E-form, char 32003: unit ideal: 1 dim in the variables that occur: -18 OK; script sha256 dad7ca12918bc5d3; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.19 GB

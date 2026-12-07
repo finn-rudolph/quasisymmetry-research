@@ -1,4 +1,4 @@
-STATUS 17:15 | now: curve probe mod 32003 (alt1_R1_finite: 8-row sanity and 9-row system) | since last: over Q the pre-pivoted std did not finish in 7 min (stopped) | next: read probe, finalize result.md, sync, hand back
+STATUS 17:36 | now: char-0 runs for the sqrt charts (W2ne1, R4_3); result.md §4 written | since last: all six alt1 finite curve closings close for the 9-row system (alt1_R2 over Q, rest mod p); alt3 open | next: final sync, hand back
 
 # M160 notes
 
@@ -94,3 +94,37 @@ run. 9-row version: R_j[k] += sum_i phi_i dR_j[k-i]/dhFFFF (hFFFF -> hFFFF + phi
 Pre-pivot with the certificate's first 13 linear pivots (and phi_k from R5_H22[k] in the 9-row case): 8 rows leave
 25 equations, 9 rows 22, both in (dl, lFF, lFG, lGG, mFFG, mFGG, mGGG, omF, omG, w0, x2). Then Singular std
 (+ dl*idl - 1). Over Q the 8-row std was still running after 3 min (17:10).
+- 17:14 mod 32003 (`curve/probe9p.py`): 8-row pre-pivoted system -> (1) in 0.2 s (sanity: the certificate's claim).
+  9-row system (hFFFF -> hFFFF + phi1 p + phi2 p^2 + phi3 p^3, phi_k pivoted from R5_H22[k]) -> NOT (1) at orders
+  0-3 (14.6 s). Screening only: char p, and the truncation N3 is the certificate's, chosen for 8 rows; the phi_k take
+  one equation per order. Next: same at N4 (copy of the cert in scratch/curve with x4,l4,w4 and orders [0,4]).
+- 17:20 With the effective dimension printed: N3, 9 rows: dim 1 in the 12 variables that occur (a curve survives
+  the truncation). N4 (`curve/extend_cert.py` makes the copy in scratch/curve: series x,l,w to order 4, all
+  residual orders [0,4], steps dropped): 8 rows (1) in 6 s; **9 rows (1) in 69 s** (mod 32003;
+  `curve/probe9p_alt1_R1_N4_32003.txt`). So alt1_R1_finite closes for the 9-row system one order later.
+  Why the phi ansatz is complete here: the R5 residual is t^2 R5 (clear [0,0,2]) and all twisted coordinates are
+  power series on this chart, so Xi_5 = hFFFF + 4 t^2 R5 is a power series in p; its constant term is the ring
+  variable hFFFF (the genuine hFFFF occurs nowhere in the 9-row system). The rows are affine in hFFFF and only
+  R3..R7 depend on it (the field, C3, W11, Da and R0..R2 are hFFFF-free: checked, "rows with an hFFFF correction").
+  Running: alt1_R2_finite at N3, N4 (mod 32003), alt1_R1 N4 mod 1000003.
+  Not attempted: the sqrt and alt3 charts (negative orders: Xi_5 may have a pole at the place, and the correction
+  then needs coefficients beyond the declared orders), the first-exponent charts, M152's certificates.
+- 17:20 alt1_R2_finite (`curve/probe9p.py`, alt1_R1's pre-pivots where they apply): N3 9 rows not (1) (dim 1),
+  N4 9 rows (1) mod 32003 and mod 1000003 (0.7 s each). alt1_R1 N4 9 rows (1) also mod 1000003 (78 s).
+- 17:23 `curve/probe9e.py`: the same 9-row system without any ansatz for Xi_5: res_j = A_j + hFFFF B_j, and
+  E_j := B_5 res_j - B_j res_5 (series products, hFFFF cancels; kept at orders using declared coefficients only).
+  On a 9-row curve E_j = 0 (eliminate Xi_5 from A_j + Xi_5 B_j = 0). Cross-check on alt1_R1: N4 (1) (60 s),
+  N3 dim 1, as the phi form. This form is valid on every Laurent chart (Xi_5 may have a pole there).
+  Running: the sqrt charts and alt3_finite at their declared orders, mod 32003.
+- 17:25 char 0: alt1_R2 N4, 9 rows (phi form, pre-pivoted): **(1) over Q** in 316 s (`curve/probe9p_alt1_R2_N4_0.txt`).
+  alt1_R1 N4 over Q (E-form): killed by the 0.8 GB watchdog (`curve/probe9e_alt1_R1_N4_0.txt`).
+- 17:30 E-form with greedy linear pivots (constant coefficients), certificates' own orders, mod 32003:
+  W2ne1 (1); R4_3_sqrt (1); W0m1, W0p1 not (1) (dim 7) while their 8-row systems give (1) (sanity, greedy8).
+  W0m1/W0p1 copies with the series +6 coefficients and H rows to order 11: (1) for both (H precision was 10).
+  alt3_finite: std timed out at 180 s; a longer run's greedy elimination grew to 0.9 GB in Python. I killed it,
+  and its orphaned Singular child (my cores 8-11, PID checked), by PID.
+- Memory incident: the W0m1 copy with H rows to order 12 reported a Singular peak of 2.96 GB, above the lane's
+  2 GB, although the watchdog cap was 0.3 GB (the run lasted seconds; the watchdog evidently polls). H to 11
+  (peak 0.80 GB) already suffices; no further runs of that size.
+- Not examined: alt3_first_exponent, M152's certificates. alt1 first-exponent charts: H only via R3_H04[0] ->
+  hFFFF (sub-agent reading), so unchanged for 9 rows.

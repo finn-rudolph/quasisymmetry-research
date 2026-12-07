@@ -9,7 +9,7 @@ CERTIFICATE alt1_R1_finite.json: c398917b/alt1/R1/finite-N3  node c398917b, h_F 
   precision cut: residuals computed with t + O(p^5) (exact data beyond the field checks)
   R0_Xi: 245 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
   R1_W12: 583 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
-  R2_W21: 558 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R2_W21: 558 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
   R3_H04: 1237 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
   R4_H13: 1257 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
   R5_H22: 1248 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
@@ -20,9 +20,12 @@ CERTIFICATE alt1_R1_finite.json: c398917b/alt1/R1/finite-N3  node c398917b, h_F 
   W11: 111 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
   Da: 4 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
 PASS c398917b/alt1/R1/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 1; jets: twisted (built by the checker)]: {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "seconds": 0.9}
-equations: 48 names e.g. ['R0_Xi[0]', 'R0_Xi[1]', 'R0_Xi[2]', 'R0_Xi[3]', 'R1_W12[0]', 'R1_W12[1]', 'R1_W12[2]', 'R1_W12[3]']
-nonzero: {'dl': 'idl'}
-rows with an hFFFF correction: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40']
-after pivots: 8 rows: 25 equations in ['dl', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'x2']
-after pivots: 9 rows: 22 equations in ['dl', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'x2']
-8 rows (certificate's system, pre-pivoted): unit ideal: 1 dim -1 OK; script sha256 385c2c2c8b7fe806; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.09 GB
+equations: 48
+H rows: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40'] rows depending on hFFFF: ['R3_H04', 'R4_H13', 'R5_H22', 'R6_H31', 'R7_H40']
+declared orders: {'R3_H04': (0, 3), 'R4_H13': (0, 3), 'R5_H22': (0, 3), 'R6_H31': (0, 3), 'R7_H40': (0, 3)} lowest hFFFF order: {'R3_H04': 0, 'R4_H13': 0, 'R5_H22': 0, 'R6_H31': 0, 'R7_H40': 0}
+  E_R3_H04: orders 0..3
+  E_R4_H13: orders 0..3
+  E_R6_H31: orders 0..3
+  E_R7_H40: orders 0..3
+9-row system: 22 equations in ['dl', 'lFF', 'lFG', 'lGG', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG', 'w0', 'x2']
+9 rows, E-form, char 32003: unit ideal: 0 dim in the variables that occur: 1 OK; script sha256 fb0ed305467e9bb6; Singular 4.4.1 /usr/bin/Singular; 12.3 s; peak 0.09 GB
