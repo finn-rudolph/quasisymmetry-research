@@ -1,0 +1,35 @@
+M3[4,3] as printed
+   Q2 numerator on the series (should be 0 unless control): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, '8.74 (num 137 bits, den 134 bits)', '-79 (num 163 bits, den 157 bits)']
+instance 0 level-3 solution:  equations 9  rank 3  augmented rank 4  consistent: False
+   Q2 numerator on the series (should be 0 unless control): [1441.95556640625, 11032.470703125, 18126.94894817897, 27852.693233191585, -60313.76691630772, 376097.55901750876]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, '7.82 (num 137 bits, den 134 bits)', '-72.6 (num 163 bits, den 157 bits)']
+instance 0 control (Q2 != 0): equations 9  rank 3  augmented rank 4  consistent: False
+   Q2 numerator on the series (should be 0 unless control): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, '-4.97e+03 (num 142 bits, den 129 bits)', '-1.9e+04 (num 159 bits, den 145 bits)']
+instance 1 level-3 solution:  equations 9  rank 3  augmented rank 4  consistent: False
+   Q2 numerator on the series (should be 0 unless control): [-201.920438957476, 1728.1755829903977, -5830.928983813737, 15031.008813457787, -24937.34389806872, 66158.93956668062]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, '-5.66e+03 (num 142 bits, den 129 bits)', '-2.13e+04 (num 159 bits, den 144 bits)']
+instance 1 control (Q2 != 0): equations 9  rank 3  augmented rank 4  consistent: False
+M3[4,3] with sigma -> sigma' (typo correction)
+   Q2 numerator on the series (should be 0 unless control): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, 0, 0]
+instance 0 level-3 solution:  equations 9  rank 3  augmented rank 3  consistent: True
+   Q2 numerator on the series (should be 0 unless control): [1441.95556640625, 11032.470703125, 18126.94894817897, 27852.693233191585, -60313.76691630772, 376097.55901750876]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, '-0.408 (num 93 bits, den 95 bits)', '2.41 (num 118 bits, den 117 bits)']
+instance 0 control (Q2 != 0): equations 9  rank 3  augmented rank 4  consistent: False
+   Q2 numerator on the series (should be 0 unless control): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, 0, 0]
+instance 1 level-3 solution:  equations 9  rank 3  augmented rank 3  consistent: True
+   Q2 numerator on the series (should be 0 unless control): [-201.920438957476, 1728.1755829903977, -5830.928983813737, 15031.008813457787, -24937.34389806872, 66158.93956668062]
+   sigma equation residual: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   residuals by order: [0, 0, 0, '-55.8 (num 86 bits, den 80 bits)', '-164 (num 105 bits, den 97 bits)']
+instance 1 control (Q2 != 0): equations 9  rank 3  augmented rank 4  consistent: False
+exit 0

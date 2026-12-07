@@ -19,8 +19,16 @@ only *internally checked*. Evidence labels as in `rules/COMMON.md`. Papers downl
    - Result C (Sec. 3.4) relies on X28's derivation of the GB recurrence.
    - Result A relies on our rows implementing the definition of the levels (M145, two derivations).
 
-   Neither compares with printed equations: GB and LS19 print the second order only in a nonlocal form ($B_{20}$ as
-   the output of a periodic ODE). The equivalence also covers level 2, which is first-order QS in some flux label. It
+   GB and LS19 print the second order only in a nonlocal form ($B_{20}$ as the output of a periodic ODE).
+   - *Against printed local equations (Result D, added 00:55).* Local solutions of $\mathcal C_3=0$ satisfy the
+     second-order QS system that Jorge-Sengupta-Landreman print (NF 2020, eqs. (32)-(36) and App. A), after one
+     typo there is corrected: $M_3[4,3]$ has $\sigma$ where $\sigma'$ belongs. They also satisfy my own
+     first-principles derivation of that system in Mercier coordinates, which reproduces JSL's printed equations
+     apart from two typos.
+   - Exact rational arithmetic, two random instances, 8-9 Taylor orders. The controls ($Q_2\neq0$) fail.
+   - Scope: one direction, on instances. This tests X28's link from outside; it is not a proof.
+
+   The equivalence also covers level 2, which is first-order QS in some flux label. It
    closes the converse that M150 left open. The constants dictionary is exact: $h_F=-\lambda^2$, $w_0=-4\bar\eta^2\lambda$, with
    $\lambda=(\iota_0-N)/G_0$.
 2. **Group 0: NONE.** No published statement implies (N). The newest related work is Dai, Zhang and Wu,
@@ -60,7 +68,7 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
 | (T\*), elimination and Nullstellensatz bounds | RELATED | Ovchinnikov-Pogudin-Vo arXiv:1610.04022, Thms 1-3 (Sec. 2 read) | Elimination of unknowns, not invariant subvarieties inside $Z$; bound $d^{(\dots)^{2^{m+1}}}$ | (T\*)(b) |
 | (T\*) in the (R4) form: orbits in fibres of $(\Xi_4,\Phi)$ | NONE | none found (M150 the same) | Constancy of $\Xi_4,\Phi$ along an orbit is $D\Xi_4=D\Phi=0$ on $S$: the same shape as $Z$ (a non-invariant subvariety). Jouanolou-type finiteness is codimension one | N_proof_nodes (R4) |
 | (T\*), model-theory criteria | RELATED | as M150 (FJM, Hrushovski/Freitag-Moosa, Coutinho-Pereira; not re-read) | Codimension one or generic constants: **fails** | M150 result.md Table |
-| (P4), exponent facts | PART | Chiba arXiv:1407.1511, Lemma 2.3, Thm 2.5 (full text) | (A1) polynomial quasi-homogeneous field: **fails formally** (our field is rational with unit denominators at the balance). The proofs are local and go through | X75 `arclength.md` |
+| (P4), exponent facts | PART | Chiba arXiv:1407.1511, Lemma 2.3, Thm 2.5 (full text); Lemma 3.6, Prop. 3.5 (via the introduction) | (A1) polynomial quasi-homogeneous field: **fails formally** (our field is rational with unit denominators at the balance). The proofs are local and go through | X75 `arclength.md` |
 | (P4), Darboux / Yoshida-type | RELATED | Llibre-Valls RCD 2017, Thm 2; Llibre-Tian JMAA 2021, Thm 22 (full texts) | $\mathbb Z$- or $\mathbb N$-independent exponents: **fails** (exponents $-1,0,0,1,1,2,2,3,4$) | X75 `arclength.md` |
 | (P4), face classification | RELATED (method) | Grigoriev-Singer TAMS 1991 (abstract only) | Single ODE; our system is not one | X73 `curvature_ends.md` |
 | (P3.1) | PART (surfaces) | Brunella arXiv:math/0212082, Sec. 2, definition of $\operatorname{tang}$ (full text) | A non-invariant curve is transverse at its generic point: **holds**. "No ordinary Puiseux end at $t=0$" stays ours | X75 `orbit_closure.md` l.191-197 |
@@ -69,6 +77,7 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
 | (P3.2), no $D$-regular place | NONE | Briot-Bouquet / Poincaré-Dulac (method only) | Nothing found at $h_F\neq0$ that replaces X83/X78 | X83 `wall.md`, X78 `stationary_wall.md` |
 | (L2) level 3 = published QS2 | equivalence, exact (definition level) | Garren-Boozer 1991; Landreman-Sengupta 2019 eq. (BoozerCoords), l.284-292, 488-520 (full texts) | Vacuum Boozer form with $I=\beta=0$: **holds** near an elliptic axis with $\lambda,\bar\eta\neq0$. Flux label unique iff $\iota_0\notin\frac12\mathbb Z\cup\frac13\mathbb Z$ (closed axis); on arcs, local | `checks/boozer_level3.py`, `boozer_gauge.py` |
 | (L2), $\mathcal C_3$ coefficients | identity, exact | M23 Thm 2 (internal; GB form by X28 Thm A) | Dictionary below: **holds**, $\mathcal C_3=\frac32\kappa^2Q_2$ | `source_rows/C3.txt`; `checks/c3_vs_q2.py` |
+| (L2), against printed local QS2 | PART (the target is printed; the link is ours, on instances) | Jorge-Sengupta-Landreman NF 2020, eqs. (30)-(36), App. A (PDF and arXiv LaTeX source, full) | $\bar\eta=B_0=1$, $\nu=2\pi B_0F_0$: **holds** on 2 random instances once $M_3[4,3]$ is corrected ($\sigma\to\sigma'$). As printed it **fails**, for the controls too | `checks/jsl_vs_c3.py`, `jsl_derive.py`, `jsl_compare.py` |
 | (L3)-(L5), third order and beyond | NONE beyond counts | GB 1991 p.2826; Jorge-Sengupta-Landreman NF 2020 Sec. 3.4 (full texts) | Only equation counts at order 3 and higher | — |
 | (F1)(a) | CITE | Burby-Kallinikos-MacKay JMP 2020, Thm alt(iii) and Thm main (full text) | $L_{\mathbf u}\Omega=0$, $L_{\mathbf u}\mathbf B=0$, $L_{\mathbf u}B^\flat=d(\mathbf u\cdot\mathbf B)=0$: **holds** for a pair | M147 `prop:field`(a), l.166-190 |
 | (F1)(a), $\mathbf u\parallel\mathbf B$ on the axis | RELATED (our hypothesis) | Burby et al. JPP 2025 (arXiv:2403.03352), l.480 ("well-known", no proof) | — (it is a hypothesis of our pair) | N_proof_nodes Sec. 1 |
@@ -87,7 +96,9 @@ No URGENT finding. No node looks false. Nothing found contradicts a node.
    \frac13\mathbb Z$. A referee should rerun `checks/c3_vs_q2.py` and `checks/boozer_level3.py` (seconds each) and check the Bishop/Frenet
    dictionary by hand (half a page). Then (L2) has an outside check. The remaining link from M23's $Q_2$ to the
    printed GB equations goes through X28 (refereed in round 3, not in the graph). The definition-level check does not
-   need that link.
+   need that link. Result D tests it against JSL's printed local system, on instances only (`checks/jsl_vs_c3.py`,
+   about a minute). A paper that cites JSL's eqs. (34)-(36) should use the corrected entry
+   $M_3[4,3]=3\kappa^2\sigma'/(2\bar\eta^2)$.
 2. **Do not cite effective bounds for (T\*)(b).** Gabrielov, Novikov-Yakovenko and Ovchinnikov-Pogudin-Vo make form (b)
    finite in principle, but at about $10^{43}$ derivatives or more. The finite order of X75 (5547) is already better
    and uses the same mechanism. Nothing to change. In the paper, one sentence: "the length of such chains is bounded
@@ -188,8 +199,8 @@ explicit exceptional sets. With rows of up to 9443 terms in 10 variables and sym
 
 ### 3.2 Group 2: curves, (P4)
 
-Verdicts: PART for the exponent facts; RELATED for everything Darboux or Yoshida. Checked against X75 `arclength.md`
-(type (ii) balance, exponents $-1,0,0,1,1,2,2,3,4$, field rational with denominators that are units at the balance)
+Verdicts: PART for the exponent facts; RELATED for everything Darboux or Yoshida. Checked against X75 `arclength.md`,
+`alt1.md`, `alt2.md` (type (ii) balance, exponents $-1,0,0,1,1,2,2,3,4$, field rational with denominators that are units at the balance)
 and X73 `curvature_ends.md` (face classification).
 - **Chiba, arXiv:1407.1511** (full text). "Lemma 2.3. (i) λ = −1 is always a Kovalevskaya exponent with the eigenvector
   $(-p_1c_1,\dots,-p_mc_m)^T$. (ii) λ = 0 is a Kovalevskaya exponent associated with $\{c_i\}$ if and only if
@@ -200,6 +211,14 @@ and X73 `curvature_ends.md` (face classification).
   - The proofs are local computations at the balance, so they hold where the denominators are units. That is the case
     at X75's type (ii) balance. PART: it gives the "$-1$" and "$0$ iff non-isolated" facts used in (P4)(ii), not the
     analysis.
+- **Chiba, Sec. 3**, seen through the introduction's summary (l.60-95 of the text): the system "has formal solutions of
+  the form $x_i(z)=c_iT^{-p_i}(1+\tilde h_i(\alpha_2T^{\lambda_2},\dots,\alpha_mT^{\lambda_m},z_0T^r,\varepsilon_0T^s))$
+  ... whose coefficients are polynomial in log T ... and $\lambda_2,\dots,\lambda_m$ are Kovalevskaya exponents"
+  (Lemma 3.6). Prop. 3.5 gives "a necessary and sufficient condition for it to be the Laurent series without log T".
+  - This is the published form of the first-exponent arguments in X75 `arclength.md` ("a noninteger exponent $r$
+    would give $(rI-\partial_Uf)U_r=0$") and `alt1.md` l.20-45 and l.96-137 (indicial factors such as $Zr(r-2)(r-3)$).
+  - Same hypotheses (A1)-(A2), so again PART: it fails formally for our rational field, and the local proofs go
+    through. X75 `alt2.md` uses only these facts via `arclength.md`.
 - **Llibre and Valls 2017, Theorem 2**: "(a) If the eigenvalues $(\rho_1,\dots,\rho_n)$ (the Kovalevskaya exponents) of
   M(α) are Z-independent and F(x) is a Darboux polynomial of system (1), then F(x) must have a cofactor K such that
   $K^{(0)}(\alpha)$ is not a rational number. (b) If the Kovalevskaya exponents ... are N-independent ... $K^{(0)}(\alpha)
@@ -346,8 +365,63 @@ the constants above.
 - The checks are consistent with each other: $h_F=-\nu^2$ reproduces the source rows' $g'=h_FK-2\bar gQ$, and
   $w_0=2i(K\bar g-\bar Kg)=-4\nu$.
 
-What remains between $Q_2$ and the printed equations is X28's derivation of GB's recurrence (refereed in round 3,
-`swarm/ORCH/referee_round3.md` l.1155-1340, not in the graph). Result A does not depend on it.
+**Result D (exact rational arithmetic on two random instances, so "numerical" in the labels; `checks/jsl_vs_c3.py`,
+`jsl_derive.py`, `jsl_compare.py` with `.txt`, parser `jsl_parse.py`).** This compares level 3 with printed *local*
+equations.
+
+*JSL's equations.* JSL20b, Sec. 3.3 "Second Order Quasisymmetry" (PDF, and the arXiv LaTeX source, from which
+`jsl_parse.py` takes the equations) work in Mercier coordinates $(\rho,\theta,s)$.
+- They impose eq. (31): "$(\mathbf B\cdot\nabla B)_2=F_0[(\nabla\psi\times\nabla B)\cdot\mathbf B]_2+F_1[(\nabla\psi
+  \times\nabla B)\cdot\mathbf B]_1$". The first harmonics then give "$F_1=0$".
+- Eqs. (32) and (33) give $\phi_{33}^{c,s}$. Eq. (34) is "an additional constraint equation for $\psi_{31}$". Eq. (35)
+  is "$\Psi_3'=M_3\Psi_3+M_4$", with $M_3$ in eq. (36) and the rows of $M_4$ in App. A.
+- "Second order quasisymmetry can then be achieved by simultaneously solving the set of five equations in Eqs. (34)
+  and (35) for the four unknowns". Eliminating $\Psi_3$ leaves one local condition on $(\kappa,\tau,\sigma)$.
+
+*Dictionary.* $\bar\eta=B_0=1$ and $\nu=2\pi B_0F_0$; their eq. (29) is then M23's Riccati equation. $\kappa$, $\tau$
+and $\sigma$ are the same. JSL's $\psi$ is $\pi$ times the $\psi$ of `jsl_derive.py`.
+
+*Test.*
+- Take a local solution of $Q_2=0$ (M23 Thm 2; this is $\mathcal C_3=0$ by Result C). It is an exact rational Taylor
+  series at a point, with random data and random $(b_{20},b_{11},b_{02})$.
+- Write the linear system for $\Psi_3$ (and for $\phi_{33}$ in the derived version) on Taylor coefficients, and ask
+  whether it is consistent.
+- Control: the same with $\kappa'''$ shifted by $1/10$, so that $Q_2\neq0$.
+
+*Printed system.*
+- As printed, the system is inconsistent for the level-3 solutions and for the controls alike.
+- Correct **one typo**: $M_3[4,3]=3\kappa^2\sigma'/(2\bar\eta^2)$ instead of the printed $3\kappa^2\sigma/(2\bar\eta^2)$.
+  Then it is consistent for both level-3 instances (residuals exactly 0 through 9 Taylor orders). It is inconsistent
+  for both controls, with $O(1)$ residuals from the fourth order on.
+
+*Independent derivation (`jsl_derive.py`).*
+- It uses $\nabla^2\phi=0$, $\nabla\phi\cdot\nabla\psi=0$ and eq. (31) in the metric $d\rho^2+\rho^2d\omega^2+h^2ds^2$,
+  with every third-order unknown left free.
+- The first-order checks hold identically, using the Riccati equation:
+  - Laplace's equation through $\rho^1$;
+  - $\nabla\phi\cdot\nabla\psi$ through $\rho^2$;
+  - QS through $\rho^1$.
+- The $m=4$ part of second-order QS vanishes identically.
+- Result: consistent on both level-3 instances and inconsistent on both controls (8 Taylor orders).
+
+*Comparison (`jsl_compare.py`).* The derived system reproduces JSL's eqs. (32)-(35) and App. A exactly, on the
+constraint (34), apart from **two typos**:
+- In eq. (30), the $\cos\theta$ coefficient of $\phi_{31}$ is $\pi B_0F_0\sigma-\kappa'/\kappa$, not the printed
+  $\pi B_0F_0-\kappa'/\kappa$. With the printed value, Laplace's equation fails by $\nu(1-\sigma)\kappa/2$. Their
+  eq. (34) agrees with the corrected value and not with the printed one, so the typo is only in the display.
+- In eq. (36), $M_3[4,3]$, as above.
+
+*Scope.* This is one direction (level-3 solutions satisfy JSL's QS2), on two instances; it is not a proof. The
+converse is a jet count: given $\sigma_0$ and $\tau$, both families are parametrized at a point by
+$\kappa,\dots,\kappa^{(5)}$ (heuristic, not checked). With Result C this tests X28's derivation from outside.
+
+*A pitfall of my own, fixed.* The first runs said "inconsistent" for everything. The cause: `sp.lambdify` prints
+`Rational(8,3)` as `8/3`, and `sp.sstr` prints a constant `Rational(1,7)` as `1/7`; both are Python floats. These
+silently entered the Fraction series. `jsl_vs_c3.xl` now prints rationals as Fractions. Results A-C do not use
+lambdify.
+
+Before Result D, what remained between $Q_2$ and the printed equations was X28's derivation of GB's recurrence
+(refereed in round 3, `swarm/ORCH/referee_round3.md` l.1155-1340, not in the graph). Result A does not depend on it.
 - LS19 write the second order as a periodic linear ODE system for $X_{20},Y_{20}$ with $B_{20}$ as output: "We proceed
   by temporarily relaxing the requirement that $B_{20}$ must be independent of φ ... Then $B_{20}(\varphi)$ is an output
   of the calculation". So their QS2 is a nonlocal condition on the axis, while $\mathcal C_3$ and $Q_2$ are local. The
@@ -439,8 +513,9 @@ Checked against M147 `composition.tex` `prop:field` (l.166-216), `prop:box` (l.2
 - [JSL20a] R. Jorge, W. Sengupta, M. Landreman, "Near-axis expansion of stellarator equilibrium at arbitrary order in
   the distance to the axis", J. Plasma Phys. 86, 905860106 (2020); arXiv:1911.02659. Read: in part.
 - [JSL20b] R. Jorge, W. Sengupta, M. Landreman, "Construction of quasisymmetric stellarators using a direct coordinate
-  approach", Nucl. Fusion 60, 076021 (2020); arXiv:2003.06388. Eqs. (8)-(10), (30)-(35), Sec. 3.3-3.4. Read: full
-  text.
+  approach", Nucl. Fusion 60, 076021 (2020); arXiv:2003.06388. Eqs. (8)-(10), (29)-(36), App. A, Sec. 3.3-3.4. Read:
+  full text (arXiv PDF). Eqs. (30)-(36) and App. A were also taken from the arXiv LaTeX source and parsed by machine.
+  The journal version was not seen, so whether it has the typos of Result D is unknown.
 - [LS19] M. Landreman, W. Sengupta, "Constructing stellarators with quasisymmetry to high order", J. Plasma Phys. 85,
   815850601 (2019); arXiv:1908.10253. Eq. (BoozerCoords), l.284-292, 488-520 of the tex in `refs/`. Read: full text.
 - [LT21] J. Llibre, Y. Tian, "A survey on the Kovalevskaya exponents and their applications", J. Math. Anal. Appl.
@@ -512,10 +587,15 @@ theory", not useful.
   the homogeneous modes.
 - `boozer_gauge.py` / `.txt`: Result B. The modes are flux-label changes.
 - `c3_vs_q2.py` / `.txt`: Result C. $\mathcal C_3=\frac32\kappa^2Q_2$ identically.
+- `jsl_vs_c3.py` / `.txt`, `jsl_derive.py` / `.txt`, `jsl_compare.py` / `.txt` (with `jsl_parse.py` and
+  `jsl_derive_data.py`): Result D. Exact rational arithmetic on two instances (numerical). They need the LaTeX source
+  in `scratch/M151/jsl_src/main.tex`, which is not in git: `jsl_vs_c3.py` and `jsl_compare.py` need it,
+  `jsl_derive.py` does not.
 - `degrees.py` / `.txt`: degrees of $D$ and of the rows on $\mathbb C^{10}$, used for the bounds of Sec. 3.1.
 
 **Structure.** In the order of the brief:
-- Group 4 is an equivalence at two levels: the definition and the coefficients.
+- Group 4 is an equivalence at two levels, the definition and the coefficients. There is also a one-direction check
+  against JSL's printed local equations, on instances (Result D).
 - Groups 1-3 have no ready-made theorem. The core's shape (invariant subvarieties inside a non-invariant $Z$, at every
   value of the constants) is not covered by any criterion found. What is missing is always one of three things: an
   explicit exceptional set, codimension above one, or nonresonant exponents.
@@ -524,6 +604,8 @@ theory", not useful.
 **Failures, with exact scope.**
 - No term-by-term comparison with LS19's printed second-order ODEs. Result C goes through M23/X28 instead. Result A is
   definition-level and independent of both.
+- Result D (JSL) covers one direction only, on two random instances. It is not a symbolic identity between JSL's
+  compatibility condition and $\mathcal C_3,\mathcal C_3',\mathcal C_3'',\mathcal C_3'''$.
 - Gabrielov's bound is not turned into a proof of form (a). The multi-seed version of NY Thm 4 is not checked.
 - Baum-Bott and GSV were not read beyond the survey.
 
@@ -532,12 +614,10 @@ theory", not useful.
 **Ideas not pursued.**
 - A Thomas decomposition of (T\*) over the parameters. It gives explicit exceptional sets, but it is infeasible at
   this size (heuristic).
-- The cleanest comparison of `C3.txt` with *printed* equations: JSL20b's second-order equations (12)-(17) and
-  (31)-(34). Their variables are the potential's multipoles along the axis, as ours are: $(\eta,\delta,u)$ for $Q$,
-  $\phi_{33}^{c,s}$ for $C$, $F_0,F_1$ for $(h,w)$.
-  - pdftotext garbles these equations, so take them from the arXiv LaTeX source (arXiv:2003.06388).
-  - Eliminate $\Psi_3$ (a linear ODE system with algebraic constraints).
-  - About 2 h, too long for the time left. A term-by-term LS19 comparison is similar (nonlocal $B_{20}$).
+- The symbolic version of Result D: eliminate $\Psi_3$ from JSL's corrected system ($L_0,\dots,L_3$) and show that
+  the result lies in the differential ideal of $\mathcal C_3$ with the constants eliminated. That would make D exact
+  in both directions. Probably an hour of sympy; not done. A term-by-term LS19 comparison is harder (nonlocal
+  $B_{20}$).
 - Ghorbal-Platzer-style differential radical invariants (search only planned).
 - Goriely's book, Thm 5.7 (Sec. 6).
 

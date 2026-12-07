@@ -1,4 +1,4 @@
-STATUS 00:30 | now: result.md complete, final checks | since last: group 0 extended (RSB22 weak QS all orders without force balance; SPWB21; arXiv API sweep of plasm-ph QS papers to Jan 2024: only DZW26 relevant); (R4) form row added; JSL20b printed-equation check scoped (2 h, not done) | next: final sync, handback
+STATUS 00:57 | now: Result D written into result.md; final proofread | since last: JSL20b printed second-order system checked against level 3 (exact rationals, 2 instances): consistent after correcting typo M3[4,3] sigma->sigma', controls fail; own Mercier derivation agrees, finds 2nd typo in JSL eq. (30) (display only); float bug in my own scripts (lambdify/sstr print rationals as floats) found and fixed | next: sync, handback
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
@@ -103,3 +103,22 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
   RJB24 arXiv:2411.04352: vacuum near-axis expansion ill-posed/divergent (abstract).
 - JSL20b eqs (12)-(17), (31)-(34) are the printed 2nd order in potential-multipole variables; pdftotext garbles them;
   a check against C3.txt needs the LaTeX source and ~2 h. Not done.
+
+
+## Result D: JSL20b printed local second order (00:30-00:57)
+
+- Parsed JSL eqs. (32)-(36) and App. A from the arXiv LaTeX source (`checks/jsl_parse.py`).
+- Test (`checks/jsl_vs_c3.py`): level-3 Taylor solution ($Q_2=0$, random rationals) -> $\psi_{31}^s$ from (34),
+  integrate rows 1, 3, 4 of (35), row 2 is the compatibility on 3 initial values.
+  - As printed: inconsistent, level-3 and control alike.
+  - With $M_3[4,3]$ $\sigma	o\sigma'$: consistent (level 3), inconsistent (control). Two instances.
+- Own derivation in Mercier coordinates (`checks/jsl_derive.py`): Laplace, $
+abla\phi\cdot
+abla\psi$, QS ratio. The
+  first order holds identically. The second-order system is consistent on level 3 and fails on the controls.
+- `checks/jsl_compare.py`: derived = printed (32)-(35), App. A, on the constraint (34), except $M_3[4,3]$. The second
+  typo is the cos coefficient of $\phi_{31}$ in eq. (30) ($\pi B_0F_0	o\pi B_0F_0\sigma$). It is display only:
+  (34) matches the corrected value.
+- URGENT-type pitfall, mine and fixed: `sp.lambdify` (8/3) and `sp.sstr` (a constant 1/7) give Python floats. With
+  Fractions this silently produced near-zero but nonzero residuals of about 1e-15, so everything read "inconsistent".
+  The exact printer `xl` in `jsl_vs_c3.py` fixes it. Results A-C do not use lambdify.

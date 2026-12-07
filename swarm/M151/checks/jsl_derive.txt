@@ -1,0 +1,23 @@
+built series 9.2s
+rho h Lap at rho^0: 0
+Laplace rho^0: [0, 0, 0, 0, 0]
+Laplace rho^1 (m = 1, 3): [0, 0]
+B.grad psi rho^0..2: [0, 0, 0]
+QS rho^0, rho^1: [0, 0]
+checks 9.6s
+other harmonics zero: True True
+equation count 9 ; derivatives of unknowns present: ['du2', 'du3', 'du4', 'du5']
+max kappa derivative: 3 ; sigma derivatives: [0]
+symbolic 12.7s
+phi31 from the Laplace equation:
+instance 0  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 52, consistent: True
+instance 0  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 1  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 52, consistent: True
+instance 1  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+done 20.1s
+--- with --printed phi31:
+phi31 as printed in JSL eq. (phi23qs):
+instance 0  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 0  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 1  level-3 solution   equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
+instance 1  control (Q2 != 0)  equations 72, unknown coefficients 54, rank 52, augmented rank 53, consistent: False
