@@ -33,7 +33,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   (invariant curves and surfaces; independent in `~/Code/lanes/M146/`, Fable, 4 h, cores 14-15, 2 GB). Launch when the brief
   writer recommends it (no need to show the user).
 - **M147 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 6 Dec 21:40): S2-4, the composition as a
-  short text; lane: in the repository, Fable, 2 h, cores 14-15, 1 GB.
+  short text; lane: in the repository, Opus (the user), 2 h, cores 14-15, 1 GB.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:

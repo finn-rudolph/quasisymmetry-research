@@ -42,7 +42,7 @@ absorb the old candidates 3-5:
   **The rows, certified and written down:** levels 3-5 against an independent derivation symbolically, not at
   seven points ([c0286807] has grade none; every computer step rests on these rows). Development, a few hours.
 - S2-3. **Geometric dominance** (X88 open question 2): with X89, a uniform threefold half. Fresh, short.
-- S2-4. Brief writer for M147 (in the repository, Fable, 2 h) running since 6 Dec 21:40.
+- S2-4. Brief writer for M147 (in the repository, Opus, 2 h) running since 6 Dec 21:40.
   **The composition as a short text** (about 5 pages; decide the prunings, e.g. step s6). Reading and writing,
   1-2 h.
 - S2-5. **A valuation lemma and a certificate format** with a small checker. Development, after S2-1 to S2-3.
