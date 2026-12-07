@@ -1,4 +1,4 @@
-STATUS 23:50 | now: group 2 done in part, going to group 3 | since last: group 0 NONE (closest: Plunk-Helander 2018 linearized QA; Dai-Zhang-Wu arXiv:2612.03976, QA near circular axis); group 1 Gabrielov/NY bounds ~1e43 | next: group 3 foliations, then group 4 computation
+STATUS 00:07 | now: group 5 (field step) | since last: group 3 read (RELATED/CITE); group 4: exact Boozer-form computation (checks/boozer_level3.py): dictionary confirmed; level 3 <=> GB/LS QS2 in LS gauge, in general up to 4 resonant modes exp(+-i(iota0-N)phi), exp(+-3i(iota0-N)phi) | next: group 5, then deepen 1-3, write
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
@@ -28,3 +28,28 @@ Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
   local. PART.
 - X73 curvature_ends.md is a Newton-polygon face analysis: framework of Grigoriev-Singer TAMS 327 (1991) 329-351
   (abstract only). RELATED/method.
+## Group 3 (23:55)
+- (P3.1) X75 orbit_closure.md l.191-197: uses saturation + invariant-or-generically-transverse + flow-box disc.
+  Brunella survey arXiv:math/0212082 Sec. 2 (full text): tang(F,C,p)=dim O_p/<f,v(f)>, 0 iff transverse, finite sum;
+  K_F.C = -C.C + tang(F,C); K_F.C = -chi(C) + Z(F,C) (invariant C); Camacho-Sad C.C = sum CS. CITE (surfaces).
+- Index count: CS for a component E of div(t) is the residue theorem for (Dt/t)|_E dsigma_E (heuristic, mine);
+  automatically satisfied given local data; would need Zariski-lemma sign info (E_i^2<0 for reducible fibres)
+  against signs of CS indices = residues of ell at singular points on E. RELATED.
+- (P3.2) X83 wall.md, X78 stationary_wall.md: residue derivation dX=1-X^2 (h_F scaled to 1), Taylor flow in
+  q=e^v with Euler exponents, resonance/log terms: Briot-Bouquet / Poincare-Dulac type. D-regular place = valued
+  differential field with small derivation (ADH terminology). RELATED, no theorem replaces.
+## Group 4 (00:05)
+- checks/boozer_level3.py, .txt (exact, sympy, mine): in vacuum Boozer coords W=F(F_xG_y-F_yG_x), B.grad=(F/G0)(d_phi+iota d_theta).
+  Level 2 <=> QS1 (B1 = etabar cos(theta-N'phi)) with h_F=-lam^2, lam=(iota0-N)/G0, w0=-4 etabar^2 lam.
+  Level 3 given QS1 <=> 5 linear eqs; (W-w)_1 = 2 eqs; (H-h)_2 [xy],[y^2] follow; [x^2] remains (C_3 analogue,
+  rank-one form x_n^2 confirmed). Constants: M150 dictionary confirmed exactly.
+  Constant b's (QS2) satisfy level 3. B2c,B2s constant (LS19 gauge): (W-w)_1[x] forces B20 = const.
+  General: deviations from constants form a 4-dim space, mu^2+1, mu^2+9: exp(+-i(iota0-N)phi), exp(+-3i(iota0-N)phi).
+  Uniqueness of C (sextupole relation) => modes are not differences of two completions of the same first-order
+  data. Closed axis + nonresonance (iota0-N, 3(iota0-N) not in Z) => modes not periodic => level 3 <=> QS2.
+  Locally (arcs) level 3 may be weaker (heuristic: defect in a 4-dim family). LS19 l.494-520: X20,Y20 from a
+  periodic linear ODE system: QS2 is nonlocal there; C_3 is local.
+- GB 1991 (refs/garren-boozer.pdf): counts only (2nd order: 12 functions vs 11 constraints; 3rd: 14 vs 15).
+  JSL 2020 (arXiv:2003.06388) Sec. 3.3-3.4: explicit 2nd order (eqs 32-35, potential eq 30), 3rd order counted only.
+  Also GB Sec IV A: "curvature must never vanish" (first order), "constant torsion and curvature ... straight
+  helix ... cannot form a closed curve" (for group 5).

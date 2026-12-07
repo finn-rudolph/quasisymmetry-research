@@ -1,0 +1,43 @@
+== level 2, general first order (B1c, B1s functions of phi) ==
+W_0 = -4*(G0*lam*B1c(phi)**2 + G0*lam*B1s(phi)**2 - B1c(phi)*Derivative(B1s(phi), phi) + B1s(phi)*Derivative(B1c(phi), phi))/G0
+(H-h)_1 [x]: 4*G0*lam*Derivative(B1s(phi), phi) + (-2*G0**2*hF - 2*G0**2*lam**2)*B1c(phi) + 2*Derivative(B1c(phi), (phi, 2))
+(H-h)_1 [y]: -4*G0*lam*Derivative(B1c(phi), phi) + (-2*G0**2*hF - 2*G0**2*lam**2)*B1s(phi) + 2*Derivative(B1s(phi), (phi, 2))
+check: no cubic coefficient enters level 2: True
+
+== level 3 with first-order QS, B1 = etabar*x (B1c = etabar, B1s = 0) ==
+W_0 = -4*etabar**2*lam   (so w0 = W_0)
+(H-h)_1 = -2*etabar*x*(hF + lam**2)  -> hF = -lam^2
+cubic coefficients absent: True
+(W-w)_1[x] = 8*etabar**3*lam*(omF - 3) - 8*etabar*lam*B20(phi) - 24*etabar*lam*B2c(phi) + 8*etabar*Derivative(B2s(phi), phi)/G0
+(W-w)_1[y] = -8*etabar**3*lam**2*omG - 24*etabar*lam*B2s(phi) + 8*etabar*Derivative(B20(phi), phi)/G0 - 8*etabar*Derivative(B2c(phi), phi)/G0
+(H-h)_2[x^2] = -etabar**2*(2*hFF + 9*lam**2) + 2*lam**2*B20(phi) - 6*lam**2*B2c(phi) + 8*lam*Derivative(B2s(phi), phi)/G0 + 2*Derivative(B20(phi), (phi, 2))/G0**2 + 2*Derivative(B2c(phi), (phi, 2))/G0**2
+(H-h)_2[xy] = -4*etabar**2*lam**3*omG - 12*lam**2*B2s(phi) - 16*lam*Derivative(B2c(phi), phi)/G0 + 4*Derivative(B2s(phi), (phi, 2))/G0**2
+(H-h)_2[y^2] = -2*etabar**2*lam**2*(omF - 3) + 2*lam**2*B20(phi) + 6*lam**2*B2c(phi) - 8*lam*Derivative(B2s(phi), phi)/G0 + 2*Derivative(B20(phi), (phi, 2))/G0**2 - 2*Derivative(B2c(phi), (phi, 2))/G0**2
+
+== solving ==
+B2c from (W-w)_1[x]: [etabar**2*omF/3 - etabar**2 - B20(phi)/3 + Derivative(B2s(phi), phi)/(3*G0*lam)]
+
+== reduce: solve (W-w)_1 for B20 and B2s, substitute into (H-h)_2 ==
+(W-w)_1[x] solved for B20: etabar**2*omF - 3*etabar**2 - 3*B2c(phi) + Derivative(B2s(phi), phi)/(G0*lam)
+(W-w)_1[y] after that, solutions for B2s: [-etabar**2*lam*omG/3 - 4*Derivative(B2c(phi), phi)/(3*G0*lam) + Derivative(B2s(phi), (phi, 2))/(3*G0**2*lam**2)]
+R2 (after B20) solved for B2s'': [G0*lam*(G0*etabar**2*lam**2*omG + 3*G0*lam*B2s(phi) + 4*Derivative(B2c(phi), phi))]
+(H-h)_2[xy] mod (W-w)_1: 0
+(H-h)_2[y^2] mod (W-w)_1: 0
+(H-h)_2[x^2] mod (W-w)_1: -etabar**2*(2*hFF - 2*lam**2*omF + 15*lam**2) - 12*lam**2*B2c(phi) + 16*lam*Derivative(B2s(phi), phi)/G0 + 4*Derivative(B2c(phi), (phi, 2))/G0**2
+
+== homogeneous modes of the level-3 system (deviations u,v,w from the constant solution) ==
+mode matrix rows (u0, v0, w0) per equation:
+⎡     -8⋅η̅⋅lam            -24⋅η̅⋅lam             8⋅η̅⋅lam⋅μ     ⎤
+⎢                                                             ⎥
+⎢    8⋅η̅⋅lam⋅μ            -8⋅η̅⋅lam⋅μ            -24⋅η̅⋅lam     ⎥
+⎢                                                             ⎥
+⎢     2  2        2        2  2        2             2        ⎥
+⎢2⋅lam ⋅μ  + 2⋅lam    2⋅lam ⋅μ  - 6⋅lam         8⋅lam ⋅μ      ⎥
+⎢                                                             ⎥
+⎢                                2              2  2         2⎥
+⎢        0                -16⋅lam ⋅μ       4⋅lam ⋅μ  - 12⋅lam ⎥
+⎢                                                             ⎥
+⎢     2  2        2         2  2        2             2       ⎥
+⎣2⋅lam ⋅μ  + 2⋅lam   - 2⋅lam ⋅μ  + 6⋅lam        -8⋅lam ⋅μ     ⎦
+gcd of the nonzero 3x3 minors, as a polynomial in mu: 32*lam**4*(mu**2 + 1)*(mu**2 + 9)
+so deviations ~ exp(mu*(iota0-N)*phi) with mu among the roots above
