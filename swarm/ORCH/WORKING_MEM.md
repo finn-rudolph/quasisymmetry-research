@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 14:45.
+22:03 on merge c468a64. Written 7 Dec 15:45.
 
 ## Aim of round 17 (the user)
 
@@ -10,14 +10,17 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running: the close of R17** (`rules/ORCH.md`, A round's life), since 14:44, Opus, fresh context: the graph merge
-  (cores 0-7, `swarm/.state/R17-merge.agent`) and the record (cores 8-15, `swarm/.state/R17-record.agent`); last
-  merge commit c468a64. Then the record's referee, the drafter applies its corrections; review the diffs, commit,
-  push. Then open R18 (aim in `rounds/R18/aim.md`) and only then the big-scope proof-map strategy agent (the user),
-  so that `rounds/CURRENT` names R18. Every new lane needs the user's go.
+- **Running: the close of R17.** Graph merge done (24 new facts, facts check passes; uncommitted) and record done
+  (`rounds/R17/RESULTS.md`, uncommitted); the record's referee runs since 15:43 (cores 0-15,
+  `swarm/.state/R17-recref.agent`; points passed: the grade of (D) [568b700f], the merge's G/G* corollary, the
+  record's three own readings, [d5aef20e]'s remark, M157 over M155). Then the drafter (`R17-record.agent`) applies
+  its corrections; review the diffs, commit, push. Then open R18 (aim in `rounds/R18/aim.md`) and only then the
+  big-scope proof-map strategy agent (the user), so that `rounds/CURRENT` names R18. Every new lane needs the
+  user's go. Merge's leftovers for later: `swarm/X84/position_infinity.txt` is a timed-out run; M152 `lemma.md`
+  Secs. 6, 8 miss 5(b), C8 among the F-leaves (M153 item 5); numbered verdicts in every review (verdict_refs).
 - **Ended this round:** S2, M143-M149, M151-M157, X89 (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-7 graph merge, 8-15 record, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-15 the record's referee, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
