@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 11:10.
+22:03 on merge c468a64. Written 7 Dec 11:25.
 
 ## Aim of round 17 (the user)
 
@@ -13,7 +13,8 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 - **Running:** one lane (the user's go, 7 Dec). When each ends: its referee (Opus xhigh) on its cores.
   - M155 = M152-a: the remaining certificates, in a copy of the checker. Opus xhigh, cores 6-11, 3 GB, 09:20-13:20;
     `swarm/.state/M155.agent`.
-- **Next:** every new lane needs the user's go first (below).
+- **Next (the user, 7 Dec):** let the running lanes finish, close R17, then a big-scope proof-map strategy agent for
+  R18 with R18's aim (`rounds/R18/aim.md`). Every new lane needs the user's go first (below).
 - **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, M154, M156, X89
   (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
@@ -25,7 +26,7 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 ## Decisions of the user
 
 - New lanes: every new lane needs the user's go before its brief writer starts; a lane whose brief writer recommends
-  launching is launched without asking. Dropped by the user: M148-b, M154-a (7 Dec). No Lean this round (7 Dec).
+  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b (7 Dec); X89-b done in M154. No Lean this round (7 Dec).
 - Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Literature lanes run in the repository. An independent lane that needs Python gets its tools as an environment in
   its own directory (HOWTO). PDFs are build products, never committed.
@@ -64,8 +65,8 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
     (M148's and M149's cited outputs are not in git; their referees).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
     RECORD.md's grade source for paused lanes and late cluster results; KNOWN_THEOREMS update in rules/close/.
-- Other lane candidates (`rounds/R17/LANES.md`): X89-a, X89-b, M145-a, M145-b, M148-a, M149-a, M151-a, M151-b, T-a
-  (Singular runner, tooling); M153-b parked (no Lean this round).
+- Other lane candidates (`rounds/R17/LANES.md`): X89-a, M145-a, M148-a, M149-a, M151-a; T-a (Singular runner,
+  tooling; not for the strategy agent); M153-b parked (no Lean this round).
 
 ## Notes
 

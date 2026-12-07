@@ -46,23 +46,17 @@ absorb the old candidates 3-5:
   types with the field and (K3) alone (the lane's "parabola bundle" lead, §9). [`swarm/M148/REVIEW.md`]
 - M151-a. **Level 4 against the literature:** repeat M151's Results A/B at level 4: is level 4 the same as QS through
   r³ in some flux label? About an hour. [`swarm/M151/REVIEW.md`, Next steps]
-- M151-b. **Result D exact:** a symbolic proof that JSL's corrected condition is the elimination of the three
-  constants from C3. [`swarm/M151/result.md`, Not done; `swarm/M151/REVIEW.md`]
 - M149-a. **Periodic orbits, local (low priority; the referee recommends no lane on (P) without a global
   mechanism):** certify helices A, B, C by Krawczyk; make Prop. 9 exact for R3, R4, R6, R7; the q = 0 blow-up.
   [`swarm/M149/REVIEW.md`]
 - M153-b. **Lean pilots** (parked: no Lean this round, the user, 7 Dec): M153's pilots P1-P3 and a calibration pilot (formalize F1, measure Lean lines per word);
   needs a Lean toolchain installed (the user's call). [`swarm/M153/scoping.tex` Sec. 3.4; `swarm/M153/REVIEW.md`]
-- T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec): a minimal runner in the
+- T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec; not for the R18 strategy agent): a minimal runner in the
   independent-lane package that stops on Singular's `?` error lines, like `qslib.singular.run`. [`swarm/M149/REVIEW.md`]
 - M145-a. **Rerun (T)'s generators with the four genuine rows** (also X89's open question: its analysis at q uses
   only 6H03, W12, W21) instead of the eight (X88's `top.py`, derivative
   order 3): do the fibre-length bounds and the degree bound (V) still hold? [`swarm/M145/result.md`, next steps;
   `swarm/M145/REVIEW.md`, Next steps 2]
-- M145-b. **Level 6:** extend the hierarchy and certify the level-6 rows [195cd454] (no referee grade) symbolically:
-  the lane's checker to level 6 against a regenerated `res_L6.json`, the referee's engine as second derivation (about
-  4 GB or the cluster). [`swarm/M145/result.md`; `swarm/M145/REVIEW.md`, Next steps 1]
-
 ## Lanes
 
 Next free IDs: M152 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
