@@ -1,0 +1,20 @@
+== leading order (B = 0, l = 2x): spin-free parts of the even rows, coefficient by coefficient in X
+C3 spin-free at l = 2x: -X**2*omF + 4*X**2 - hFF
+W31 spin-free at l = 2x: 0
+H30 spin-free at l = 2x: -2*(4*X**3*lFG + 2*X**3*omF*omG + 6*X**2*lFF + 27*X**2*omF - 84*X**2 + 6*X*hFF*omG + 9*hFF + 2*hFFF)/3
+H40 spin-free at l = 2x: -(8*X**4*lFG*omG + 12*X**4*lGG*omF + 12*X**4*mFGG + 4*X**4*omF*omG**2 + 16*X**3*lFF*omG + 16*X**3*lFG*omF + 216*X**3*lFG + 32*X**3*mFFG + 108*X**3*omF*omG + 24*X**2*hFF*lGG + 24*X**2*hFF*omG**2 + 252*X**2*lFF + 24*X**2*mFFF + 539*X**2*omF - 1340*X**2 + 48*X*hFF*lFG + 180*X*hFF*omG + 16*X*hFFF*omG + 75*hFF + 36*hFFF + 4*hFFFF)/6
+H30 -> [{hFFF: 0, lFF: -4, lFG: -2*omG}]
+H40 coefficients in X: [-2*(4*lGG + mFGG), -16*(mFFG - 6*omG)/3, -4*(mFFF - 8), 0, -2*hFFFF/3]
+H40 -> [{hFFFF: 0, mFFF: 8, mFFG: 6*omG, mFGG: -4*lGG}]
+stratum: {omF: 4, hFF: 0, hFFF: 0, lFF: -4, lFG: -2*omG, hFFFF: 0, mFFF: 8, mFFG: 6*omG, mFGG: -4*lGG} | free: [omG, lGG, mGGG]
+== first order
+C3 coefficients of (n0, n1, n2, B): [3*X/2, 1/2, 0, -P*(2*P + 3*X)/2]
+W31 coefficients of (n0, n1, n2, B): [-X**2/2, X/2, 1/2, -X*(P - 2*X)**2/2]
+H30 coefficients of (n0, n1, n2, B): [55*X/3, 19/3, 0, -(38*P**2 + 49*P*X - X**2)/3]
+H40 coefficients of (n0, n1, n2, B): [785*X/12, 93/4, 0, -(558*P**2 + 629*P*X - 18*X**2)/12]
+DC3 [-3*X**2/2, 3*X/2, 1/2, -3*P**2*X/2 + 3*P*X**2]
+det ('C3', 'DC3', 'W31', 'H30') = -P*X**2*(P - 12*X)/6
+det ('C3', 'DC3', 'W31', 'H40') = -X**2*(13*P**2 - 156*P*X + 8*X**2)/12
+det ('C3', 'DC3', 'H30', 'H40') = X**3/9
+det of the n-block (C3, DC3, W31) = X**2
+H40 + a H30 + c C3 free of n0, n1: [{a: -13/2, c: 215/6}] -> B coefficient [-2*X**2/3] n2 coefficient [0]

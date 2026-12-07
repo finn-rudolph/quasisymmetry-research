@@ -1,0 +1,32 @@
+== leading faces
+W30 - 35 W11/4 at B = 0 (spin-linear part / z): -(L - 2*X)*(3*L - 4*X)
+ L = 2*X : C3 spin-free = -X**2*omF + 4*X**2 - 2*X*h*omG + 5*h - hFF | W31 spin-free = 0
+ L = 4*X/3 : C3 spin-free = -(3*X**2*omF - 10*X**2 + 6*X*h*omG - 14*h + 3*hFF)/3 | W31 spin-free = 2*X*(-5*X**2 + 3*h)/27
+trace at L = 2X: dP = -P*(P - X)
+C3 -> {hFF: 5*h, omF: 4}
+H30 coefficients in X: [-8*(lFG + 2*omG)/3, -4*(h*lGG + h*omG**2 + lFF + 4), -4*h*(2*lFG + 11*omG), 4*(11*h - hFFF)/3]
+H40 coefficients in X: [-2*(2*lFG*omG + 12*lGG + 3*mFGG + 4*omG**2)/3, -4*(6*h*lGG*omG + 2*h*mGGG + 2*h*omG**3 + 2*lFF*omG + 35*lFG + 4*mFFG + 54*omG)/3, -2*(8*h*lFG*omG + 31*h*lGG + 4*h*mFGG + 31*h*omG**2 + 21*lFF + 2*mFFF + 68), -(300*h*lFG + 24*h*mFFG + 703*h*omG + 8*hFFF*omG)/3, 2*(105*h - 9*hFFF - hFFFF)/3]
+== first order at l = 2x (the zeroth-order parts are the profile conditions above and are dropped)
+C3 coefficients of (n0, n1, n2, B): [3*X/2, 1/2, 0, (-4*P**2 - 6*P*X + h)/4]
+W31 coefficients of (n0, n1, n2, B): [(-X**2 + h)/2, X/2, 1/2, -(P**2*X - 4*P*X**2 + 2*P*h + 4*X**3 - 3*X*h)/2]
+H30 coefficients of (n0, n1, n2, B): [-(-55*X + 6*h*omG)/3, 19/3, 0, (-76*P**2 - 98*P*X + 24*P*h*omG + 2*X**2 + 12*X*h*omG + 23*h)/6]
+H40 coefficients of (n0, n1, n2, B): [-(48*X**2*lFG + 96*X**2*omG + 48*X*h*lGG + 48*X*h*omG**2 + 48*X*lFF - 593*X + 48*h*lFG + 260*h*omG)/12, 93/4, 0, (-1116*P**2 + 192*P*X**2*lFG + 384*P*X**2*omG + 192*P*X*h*lGG + 192*P*X*h*omG**2 + 192*P*X*lFF - 490*P*X + 192*P*h*lFG + 1040*P*h*omG + 24*X**3*lFG + 48*X**3*omG + 60*X**2*h*lGG + 60*X**2*h*omG**2 + 60*X**2*lFF + 276*X**2 + 168*X*h*lFG + 872*X*h*omG - 13*h + 36*hFFF)/24]
+det (C3, H30, H40) in (n0, n1, B) = -(48*P*X**3*lFG + 96*P*X**3*omG + 48*P*X**2*h*lGG + 48*P*X**2*h*omG**2 + 48*P*X**2*lFF + 192*P*X**2 + 48*P*X*h*lFG + 104*P*X*h*omG + 6*X**4*lFG + 12*X**4*omG + 54*X**3*h*lFG*omG - 3*X**3*h*lGG + 105*X**3*h*omG**2 - 3*X**3*lFF - 8*X**3 + 27*X**2*h**2*lGG*omG + 27*X**2*h**2*omG**3 + 27*X**2*h*lFF*omG - 6*X**2*h*lFG + 54*X**2*h*omG - 54*X*h**2*lFG*omG + 24*X*h**2*lGG - 240*X*h**2*omG**2 + 24*X*h*lFF + 195*X*h - 9*X*hFFF + 24*h**2*lFG + 349*h**2*omG - 27*h*hFFF*omG)/18
+H40 + a H30 + c C3 free of n0, n1: [{a: (-12*X**2*lFG - 24*X**2*omG - 12*X*h*lGG - 12*X*h*omG**2 - 12*X*lFF - 61*X - 12*h*lFG - 65*h*omG)/(2*X + 6*h*omG), c: (456*X**2*lFG + 912*X**2*omG + 456*X*h*lGG + 456*X*h*omG**2 + 456*X*lFF + 2039*X + 456*h*lFG + 1633*h*omG)/(6*X + 18*h*omG)}] -> B coefficient [-(48*P*X**3*lFG + 96*P*X**3*omG + 48*P*X**2*h*lGG + 48*P*X**2*h*omG**2 + 48*P*X**2*lFF + 192*P*X**2 + 48*P*X*h*lFG + 104*P*X*h*omG + 6*X**4*lFG + 12*X**4*omG + 54*X**3*h*lFG*omG - 3*X**3*h*lGG + 105*X**3*h*omG**2 - 3*X**3*lFF - 8*X**3 + 27*X**2*h**2*lGG*omG + 27*X**2*h**2*omG**3 + 27*X**2*h*lFF*omG - 6*X**2*h*lFG + 54*X**2*h*omG - 54*X*h**2*lFG*omG + 24*X*h**2*lGG - 240*X*h**2*omG**2 + 24*X*h*lFF + 195*X*h - 9*X*hFFF + 24*h**2*lFG + 349*h**2*omG - 27*h*hFFF*omG)/(6*(X + 3*h*omG))]
+n-block (C3, H30) det = (X + 3*h*omG)/3
+B coefficient with dP = v free: (72*P**2*X**2*lFG + 144*P**2*X**2*omG + 72*P**2*X*h*lGG + 72*P**2*X*h*omG**2 + 72*P**2*X*lFF + 291*P**2*X + 72*P**2*h*lFG + 165*P**2*h*omG - 264*P*X**3*lFG - 528*P*X**3*omG - 264*P*X**2*h*lGG - 264*P*X**2*h*omG**2 - 264*P*X**2*lFF - 1059*P*X**2 - 264*P*X*h*lFG - 581*P*X*h*omG - 24*X**4*lFG - 48*X**4*omG - 216*X**3*h*lFG*omG + 12*X**3*h*lGG - 420*X**3*h*omG**2 + 12*X**3*lFF + 32*X**3 - 108*X**2*h**2*lGG*omG - 108*X**2*h**2*omG**3 - 108*X**2*h*lFF*omG + 24*X**2*h*lFG - 216*X**2*h*omG + 72*X**2*lFG*v + 144*X**2*omG*v + 216*X*h**2*lFG*omG - 96*X*h**2*lGG + 960*X*h**2*omG**2 - 96*X*h*lFF + 72*X*h*lGG*v + 72*X*h*omG**2*v - 780*X*h + 36*X*hFFF + 72*X*lFF*v + 291*X*v - 96*h**2*lFG - 1396*h**2*omG + 108*h*hFFF*omG + 72*h*lFG*v + 165*h*omG*v)/(24*(X + 3*h*omG))
+== the full leading stratum, then first order again
+h = 0 -> [{hFF: 0, hFFF: 0, hFFFF: 0, lFF: -4, lFG: -2*omG, mFFF: 8, mFFG: 6*omG, mFGG: -4*lGG, omF: 4}]
+   C3 [3*X/2, 1/2, 0, -P*(2*P + 3*X)/2]
+   W31 [-X**2/2, X/2, 1/2, -X*(P - 2*X)**2/2]
+   H30 [55*X/3, 19/3, 0, -(38*P**2 + 49*P*X - X**2)/3]
+   H40 [785*X/12, 93/4, 0, -(558*P**2 + 629*P*X - 18*X**2)/12]
+   det (C3, H30, H40) in (n0, n1, B) = -2*X**3/9
+   n-block (C3, H30) det = X/3
+h != 0 (h symbolic; h*omG = 0 from the X^1 coefficient of H30 forces omG = 0) -> [{hFF: 5*h, hFFF: 11*h, hFFFF: 6*h, lFF: -h*lGG - 4, lFG: 0, mFFF: 3*h*lGG + 8, mFFG: 0, mFGG: -4*lGG, mGGG: 0, omF: 4}]
+   C3 [3*X/2, 1/2, 0, (-4*P**2 - 6*P*X + h)/4]
+   W31 [(-X**2 + h)/2, X/2, 1/2, -(P**2*X - 4*P*X**2 + 2*P*h + 4*X**3 - 3*X*h)/2]
+   H30 [55*X/3, 19/3, 0, (-76*P**2 - 98*P*X + 2*X**2 + 23*h)/6]
+   H40 [785*X/12, 93/4, 0, (-1116*P**2 - 1258*P*X + 36*X**2 + 383*h)/24]
+   det (C3, H30, H40) in (n0, n1, B) = -2*X**3/9
+   n-block (C3, H30) det = X/3
