@@ -1,7 +1,7 @@
 # M153 result: scoping a formalization of the proof of (N)
 
 Nothing was formalized; no proof assistant was available. Deliverables:
-- `scoping.tex`: the document, 10 pages, compiles with pdflatex.
+- `scoping.tex`: the document, 13 pages, compiles with pdflatex.
 - `graph.py`: writes `graph.json` (63 nodes, 164 edges, with machine steps and library needs per node) and
   `graph.dot`; its printout is `graph.txt`.
 - `modchain.py`: one measurement; transcript `modchain.txt`.
