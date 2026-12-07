@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 01:05.
+22:03 on merge c468a64. Written 7 Dec 01:10.
 
 ## Aim of round 17 (the user)
 
@@ -10,18 +10,19 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running** (three lanes and one referee):
+- **Running** (two lanes and two referees):
   - M146 (independent, Fable, cores 14-15; until about 02:00 plus final turn): S2-1, invariant curves and surfaces.
   - M149 (independent, Fable, cores 14-15; until about 02:45 plus final turn): S2-9, periodic orbits at level 5.
-  - M151 (repository, Opus, cores 0-1, web; until 02:39): S2-8, literature.
   - Referee of M148 (S2-3, geometric dominance; Opus, cores 10-13), since 01:00; agent ID in
     `swarm/.state/M148-ref.agent`. M148 ended 00:57, collected c5bd5f1.
+  - Referee of M151 (S2-8, literature; Opus, cores 0-3), since 01:08; `swarm/.state/M151-ref.agent`. M151 ended
+    01:00 (last commit 4d6747a); its sources are in `scratch/M151/`, outside git.
   - When an independent lane ends: `independent_lane.sh --collect <ID>`, commit, then its referee on its cores.
 - **Next, without asking:** S2-5 (valuation lemma, certificate format) once M146's and M148's referees have
   reported; S2-6 (formalization scoping) after S2-5. Everything else needs the user's go first (below).
 - **Ended this round:** S2, M143, M144, M145, M147, X89 (refereed), M150 (stopped, replaced by M151). Their merge
   items are in their REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-1 M151, 2-9 free, 10-13 M148's referee, 14-15 M146 and M149, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-3 M151's referee, 4-9 free, 10-13 M148's referee, 14-15 M146 and M149, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
