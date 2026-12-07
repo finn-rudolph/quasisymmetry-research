@@ -1,4 +1,4 @@
-STATUS 07:13 | now: writing scoping.tex | since last: graph.py/json/dot/txt (63 nodes), modchain.txt (exact: guard bounds not attained; eval/CRT costs), both step-classification sub-agents back | next: scoping.tex, result.md
+STATUS 07:16 | now: wrap-up | since last: scoping.tex (compiles), result.md, graph files; spot-checked the three corrections | next: sync, hand back
 # M153 notes
 
 (Scoping a formalization of the proof of (N); brief `swarm/M153/BRIEF.md`.)
@@ -17,12 +17,12 @@ STATUS 07:13 | now: writing scoping.tex | since last: graph.py/json/dot/txt (63 
   function fields / smooth projective curve model, differential ideals, Groebner (outside mathlib: WuProver),
   reflective big-polynomial checking (no scaling data; a few-hundred-KB certificate broke kernel reduction,
   only native_decide worked: Zulip Jan 2026).
-- Sub-agents (read-only) classifying machine steps: surface half; curve half + X88/M148. Pending.
+- Sub-agents (read-only) classifying machine steps: surface half; curve half + X88/M148. Done (findings below).
 - `modchain.py` (exact, internally checked): M152 alt-2, branch q != 0, last closing from data mod p only.
   B_k = RV_k/q^j have 192/322/480 terms, 2/5/10 KB. Rbar = Res_U mod p in 0.1 s. BUT the formal Sylvester bounds
   are NOT attained: deg 413 vs bound 445, order at 0: 5 vs bound 2 (and 516 vs 554, 7 vs 3). So the naive guard
   fails; a sound modular closing needs the true extreme coefficients (exact top/bottom coefficients, or CRT with a
-  Hadamard bound). Exact run (--exact) for comparison: running.
+  Hadamard bound). Exact run: see 07:13.
 
 ## Ideas / decisions so far
 

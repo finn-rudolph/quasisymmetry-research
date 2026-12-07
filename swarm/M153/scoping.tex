@@ -1,0 +1,901 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\id}[1]{\texttt{[#1]}}
+\newcommand{\nd}[1]{\textsf{#1}}
+\DeclareUrlCommand\f{\urlstyle{tt}}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  b/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,inner sep=2pt,text width=#1},
+  reach/.style={b=#1,fill=white},
+  lib/.style={b=#1,fill=yellow!35},
+  red/.style={b=#1,fill=red!18},
+  cond/.style={b=#1,fill=gray!15,dashed},
+  lp/.style={b=#1,fill=green!20},
+  lpa/.style={b=#1,fill=yellow!35},
+  lm/.style={b=#1,fill=red!18},
+  goal/.style={b=#1,fill=blue!8,line width=1pt},
+  u/.style={-{Stealth[length=3.5pt]},gray!60!black},
+  l/.style={-{Stealth[length=3.5pt]},gray,densely dashed},
+}
+\title{Formalizing the proof of (N): a scoping\\[3pt]\large target graph, library map, trust base, order, and what to change}
+\author{Lane M153 of the quasisymmetry swarm (Claude Opus 5.5), round 17, follow-up S2-6}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} This document formalizes nothing. It says what a formalization of the proof of (N)
+\id{2f15dd88} would take, by default in Lean~4 with mathlib. The proof is taken as this round leaves it: M147's top
+layer, M145's hierarchy, X89 for threefolds, and the surface and curve leaves of the graph.
+\begin{itemize}
+\item \textbf{Files.}
+  \begin{itemize}
+  \item This document, \f{swarm/M153/scoping.tex}.
+  \item The graph: \f{graph.py} writes \f{graph.json} (machine-readable) and \f{graph.dot}, and prints \f{graph.txt}
+    (totals, critical path, milestones).
+  \item One measurement: \f{modchain.py}, transcript \f{modchain.txt}.
+  \end{itemize}
+\item \textbf{Evidence.} The library map comes from a web survey of mathlib master at commit \texttt{e4b540f}
+  (7~Dec 2026), made by a sub-agent. Most names were checked against the source or the declaration index; it is not
+  verified by compiling anything.
+\item \textbf{Classification of the steps.} The machine steps of the surface and curve leaves were classified by two
+  read-only sub-agents from the lanes' files; I checked their claims only where they changed a conclusion.
+\item \textbf{Sizes.} Every size in Lean lines is an \emph{estimate}. Its basis is in Sec.~2.1.
+\item \textbf{No proof assistant was available}, so no kernel cost is measured. Sec.~3.4 specifies the pilot
+  measurements a follow-up with a toolchain should run first.
+\end{itemize}
+
+\section*{0. Summary}
+
+\begin{enumerate}
+\item \textbf{The target} (Sec.~1, Fig.~1, \f{graph.json}) has \textbf{44 proof nodes} and \textbf{14 library
+  nodes}.
+  \begin{itemize}
+  \item The proof nodes are: the definitions and the top layer (9 nodes), the hierarchy (5), the dimension and
+    threefold part (13), the surfaces (7), the curves, the constant-curvature case and $Q\equiv0$ (9), and the place
+    lemma.
+  \item Choices made where the round left one open:
+    \begin{itemize}
+    \item (T) is taken in \emph{rows form}, without $\Phi$, so \id{d5aef20e}'s recovery and \id{7f4c1a9f} drop out;
+    \item dominance is by \emph{M148};
+    \item the rows are \emph{four genuine rows from the PDE}, with the eight canonical rows obtained through
+      M145's relations~(16).
+    \end{itemize}
+  \end{itemize}
+\item \textbf{Size} (estimate, Sec.~2): \textbf{about 70\,000--170\,000 lines of Lean}, of which 22\,000--46\,000 are
+  library work. This holds if two leaves are restated (item~5).
+  \begin{itemize}
+  \item Without those restatements the range is 93\,000--233\,000 lines, because \id{b400eeac} as written needs
+    resolution of surface singularities and foliation theory, none of which exists.
+  \item At 200--500 polished lines per person-week, the restated total is \textbf{3--15 person-years}.
+  \item The proof text alone is about 50--120k lines. The rest is library work and certificate code.
+  \end{itemize}
+\item \textbf{Within reach of mathlib today} (Sec.~2):
+  \begin{itemize}
+  \item the composition from (T) (M147's Secs.~2--6), \emph{once restated without analyticity} (Sec.~5, item~4);
+  \item the chart algebra, the field and the rows as identities;
+  \item X89's commutative algebra;
+  \item the static and congruence certificates of M152.
+  \end{itemize}
+  mathlib already has the Nullstellensatz and Jacobson rings, Noether normalization, Weierstrass preparation, Hensel's
+  lemma, Chevalley's extension theorem for valuations, the unique extension of derivations to finite extensions in
+  characteristic~0, the resultant with its zero test and B\'ezout identity, Zariski's main theorem (proper and
+  quasi-finite implies finite), and the analytic inverse and implicit function theorems.
+\item \textbf{Substantial new library work} (Sec.~2.3). It is needed for three parts:
+  \begin{itemize}
+  \item tube coordinates along a space curve, with the Frenet and Bishop frames, for the hierarchy from the PDE;
+  \item places of function fields, with valuations and their extensions, function fields of curves, and Newton
+    polygons at places, for the place lemma and every leaf;
+  \item a computable, reflective polynomial and linear-algebra library, for the certificates.
+  \end{itemize}
+  The single largest missing item, smooth proper models of surfaces with saturated foliations (for \id{b400eeac}),
+  should be designed away rather than built.
+\item \textbf{Trust base} (Sec.~3). Every machine step is classified: identities with stored data, deterministic
+  recomputations, eliminations without stored data, modular or sample steps, and hand steps inside certificates.
+  \begin{itemize}
+  \item Stored identities are cheap.
+  \item Eliminations are the problem. \textbf{Measured on M152's hardest closing} (\f{modchain.txt}):
+    \begin{itemize}
+    \item reducing everything mod~$p$ makes the check trivial (0.1\,s), but the cheap formal guard (Sylvester degree
+      bounds) is \emph{not attained}: degree 413 against a bound of 445, and order 5 against a bound of 2;
+    \item a sound check needs the exact extreme coefficients. Two routes give them: about 0.6\,MB of stored eliminants
+      verified at 1001 integer points (about 40\,s natively), or CRT with 257 primes (about 13\,s natively);
+    \item the stored B\'ezout identity would be about 0.6\,GB.
+    \end{itemize}
+  \item Unit ideals must never be certified by a modular unit ideal: $(px-1)$ is the unit ideal mod~$p$ but not
+    over $\Q$.
+  \item Two kinds of step have no certificate format yet:
+    \begin{itemize}
+    \item steps with \emph{symbolic exponents} (M137's 210 strata, the indicial tables, weight intervals);
+    \item the 2198-fibre census.
+    \end{itemize}
+  \end{itemize}
+\item \textbf{Order} (Sec.~4). Three things can start now and in parallel:
+  \begin{itemize}
+  \item pilot measurements (M0);
+  \item the top layer with (C1)--(C6) as axioms (\textbf{first milestone M1}, about 6--15k lines including the curve
+    and vector-calculus library);
+  \item generic library work: curves, valuations, the certificate library.
+  \end{itemize}
+  The hierarchy from the PDE (M5) is a separate track. The algebraic core treats the canonical rows as data until M5
+  ties them to the PDE. Surfaces and curves should wait for the single-argument lane (M146-a), because the present
+  surface tree is the part a formalization would most want replaced.
+\item \textbf{What should change, by payoff} (Sec.~5):
+  \begin{enumerate}
+  \item one valuation argument for curves and surfaces;
+  \item certificates designed for kernels: stored eliminations, exact-guarded modular closings, a format for
+    parametric exponents, and no census;
+  \item one row system, the canonical chart, with the raw-to-canonical dictionary proved once and the true jets
+    used at $D$-regular places;
+  \item an analyticity-free, $\psi$-free top layer;
+  \item valuations in place of projective compactifications;
+  \item dimension as transcendence degree throughout;
+  \item smaller items.
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{Where a counterexample to (N) could still live}, lowest-graded first (Sec.~6):
+\begin{itemize}
+\item the translation of Section~1 into formal definitions;
+\item eliminations whose second engine was only modular or at sample points, and single-engine steps;
+\item steps with symbolic exponents, whose verdicts exist only in transcripts;
+\item the analytic step of \id{0d12eb98}~5(b3) and the foliation step of \id{b400eeac}, if they are not restated;
+\item trusted native evaluation.
+\end{itemize}
+
+\section{The target proof and its dependency graph}
+
+\subsection{Choices}
+\begin{itemize}
+\item \textbf{Top layer:} M147 \f{composition.tex}, Secs.~0, 2--6 (ACCEPTED). Theorem~1(iii) and (C7) are not needed
+  for (N) (Corollary~2 uses only (ii)), so they are left out.
+\item \textbf{Hierarchy:} M145 Theorem~(H) and~(H$'$) (ACCEPTED; rows from two symbolic engines).
+  \begin{itemize}
+  \item From the PDE, certify only the five $\sigma$-classes C3, $W_{11}$, $H_{03}$, $W_{12}$, $H_{22}$: 3795 terms,
+    no quintupole.
+  \item Derive the other rows by M145's relations (16) (with $\Lambda_3$ of 282 terms), so that every certificate
+    written on the eight canonical rows is reusable (M145 REVIEW, Errors~2).
+  \item The four-row version of (T) itself (X89 REVIEW, open question~3) is not assumed.
+  \end{itemize}
+\item \textbf{(T) at $h_F\ne0$, rows form.} This is M147's (C4) as stated: the eight rows hold in $\C(S)$. The
+  sub-agent reading of \id{c398917b}, \id{58f63063}, \id{90f798f4}, \id{8af2d63b}, X88 and M148 found no leaf that
+  evaluates $\Phi$; each imposes the rows directly.
+  \begin{itemize}
+  \item \id{d5aef20e} (the recovery) and \id{7f4c1a9f} (the 9-dimensional flow, one symbolic engine) are a
+    \emph{conditional} node: they are needed only if pruning~(a) fails for \id{0e11e0c0}.
+  \item X73's one-slope theorem, filed under \id{d5aef20e}, is its own node \nd{OS}, because \id{0e11e0c0} uses it
+    directly.
+  \end{itemize}
+\item \textbf{Dimension and threefolds:}
+  \begin{itemize}
+  \item X88 (I) and (III) with the parts of the velocity boundary \id{beca9ab9} they use;
+  \item dominance by \textbf{M148} (ACCEPTED for $\delta\ne0$, which is all (N) needs; seven of its identities are
+    already M152 certificates);
+  \item N\,=\,0 by X89 (ACCEPTED, every profile).
+  \end{itemize}
+  X78~v1 was not chosen: it is a hand frame with residues of differentials on X75 inputs and has no certificates.
+  X88 (IV), (V), the Hilbert polynomials and the threefold prime tree are not in the target.
+\item \textbf{Surfaces:} \id{0e11e0c0} with \id{1acb4528}, \id{0d12eb98}, \id{a5f03b8f}, \id{b400eeac}, the one-slope
+  theorem and \id{90f798f4}. Read for this purpose, the following parts are \emph{not} needed:
+  \begin{itemize}
+  \item C8 (the stationary wall), because the centre residue of \id{0e11e0c0}(i) is transcendental by construction;
+  \item the $h_F=0$ parts of \id{a5f03b8f};
+  \item the threefold section of X84 \f{algebraic_centre.md}.
+  \end{itemize}
+\item \textbf{Curves (C5):} \id{c398917b} at $h_F\ne0$ only, as follows:
+  \begin{itemize}
+  \item alt.~1 up to its $h_F$ split, without \f{alt1.md} l.~188--247;
+  \item alt.~2, only the chart $X=1$;
+  \item alt.~3 without its real-data clause;
+  \item the arclength lemma without its corollary;
+  \item the pole part of \id{58f63063}.
+  \end{itemize}
+\item \textbf{(C6)} \id{8af2d63b}. At $h_F\neq0$ its reducible case already contradicts $h_F\ne0$, so the complex
+  $h_F=0$ family is not needed.
+\end{itemize}
+
+\subsection{The graph}
+Figure~\ref{fig:graph} shows the target. An arrow points from a premise to its user. The colour of a node says what it
+waits for:
+\begin{itemize}
+\item white: within reach (the library it needs is present or small);
+\item yellow: waits for library work;
+\item red: should be redesigned before it is formalized;
+\item grey and dashed: conditional on an open choice.
+\end{itemize}
+Library nodes are green (present), yellow (partial) or red (missing). Every node, with its source, graph fact, size
+estimate, library needs and machine steps, is in \f{graph.json}. \f{graph.dot} renders it; the workstation has no
+Graphviz.
+
+\begin{figure}[h!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[goal=1.6cm] (N) at (9,0) {\textbf{(N)}};
+\node[reach=2.6cm] (THM) at (9,-1.1) {\nd{THM} Thm 1 (i), (ii), Cor.~2};
+\node[reach=1.5cm] (DEF) at (0.6,-2.5) {\nd{DEF} Sec.~1 definitions};
+\node[reach=1.5cm] (F1) at (2.4,-2.5) {\nd{F1} field step};
+\node[reach=1.5cm] (F2) at (4.2,-2.5) {\nd{F2} flow box, levels hold};
+\node[reach=1.3cm] (RIC) at (6.0,-2.5) {\nd{RIC} Riccati};
+\node[reach=1.5cm] (ORB) at (7.8,-2.5) {\nd{ORB} orbit in the chart};
+\node[reach=1.9cm] (TRI) at (10.6,-2.5) {\nd{TRI} trichotomy (subarc prime)};
+\node[lib=1.9cm] (END) at (13.2,-2.5) {\nd{END} endgame (Frenet, ODE uniqueness)};
+\node[reach=1.4cm] (C2) at (2.0,-4.1) {\nd{C2} level 2};
+\node[reach=2.0cm] (C3) at (4.6,-4.1) {\nd{C3} chart, $D$, rows; raw$\to$canonical};
+\node[reach=1.5cm] (C6) at (7.0,-4.1) {\nd{C6} $Q\equiv0$ \id{8af2d63b}};
+\node[reach=1.6cm] (C5) at (9.2,-4.1) {\nd{C5} algebraic orbits \id{c398917b}};
+\node[reach=1.6cm] (C4) at (14.2,-4.1) {\nd{C4} (T) at $h_F\ne0$};
+\node[reach=1.6cm] (HGEN) at (1.6,-5.7) {\nd{HGEN} 4 rows $\Rightarrow$ 8 (16)};
+\node[lib=1.6cm] (HROW) at (1.6,-7.2) {\nd{HROW} genuine rows from the PDE};
+\node[lib=1.6cm] (HAN) at (1.6,-8.8) {\nd{HAN} tube calculus, Thm (H)};
+\node[reach=1.4cm] (ALG) at (7.4,-5.7) {\nd{ALG} alt.\ 1, 2, 3};
+\node[reach=1.4cm] (KIL) at (9.4,-5.7) {\nd{KIL} const.\ curv. \id{90f798f4}};
+\node[reach=1.3cm] (POLE) at (4.0,-7.2) {\nd{POLE} pole table (210 strata)};
+\node[reach=1.1cm] (ARC) at (5.6,-7.2) {\nd{ARC} arclength};
+\node[reach=1.1cm] (ALT1) at (7.0,-7.2) {\nd{ALT1}};
+\node[reach=1.1cm] (ALT2) at (8.4,-7.2) {\nd{ALT2} M152 cert};
+\node[reach=1.1cm] (ALT3) at (9.8,-7.2) {\nd{ALT3}};
+\node[red=1.6cm] (SURF) at (12.2,-5.7) {\nd{SURF} no surface \id{0e11e0c0}; census};
+\node[reach=1.3cm] (LR) at (11.4,-7.2) {\nd{LR} \id{1acb4528}};
+\node[reach=1.3cm] (OS) at (13.0,-7.2) {\nd{OS} one slope};
+\node[red=1.4cm] (SW5b) at (11.0,-8.8) {\nd{SW5b} wall, 5(b3) analytic};
+\node[reach=1.3cm] (SW5a) at (12.6,-8.8) {\nd{SW5a} 5(a), logs};
+\node[reach=1.3cm] (CC) at (14.2,-8.8) {\nd{CC} \id{a5f03b8f}};
+\node[red=1.4cm] (PE) at (14.6,-7.2) {\nd{PE} \id{b400eeac} foliation};
+\node[lib=1.3cm] (X88I) at (15.6,-5.7) {\nd{X88I} trdeg bound};
+\node[lib=1.3cm] (X88III) at (17.2,-5.7) {\nd{X88III} no fourfold};
+\node[reach=1.3cm] (VB) at (16.4,-7.2) {\nd{VB} velocity boundary};
+\node[lib=1.3cm] (DOM) at (18.8,-5.7) {\nd{DOM} dominance M148};
+\node[reach=1.6cm] (X89) at (18.4,-7.2) {\nd{X89} N\,=\,0 (a--g)};
+\node[cond=1.6cm] (D5) at (18.6,-8.8) {\nd{D5} $\Phi$, \id{7f4c1a9f} (if pruning (a) fails)};
+\node[lib=2.6cm] (PL) at (8.2,-8.8) {\nd{PL} place lemma (Lemma 0; E, S, G, C, R, F)};
+\begin{scope}[yshift=-10.6cm]
+\node[lpa=1.25cm] (Lcalc) at (0.50,0) {L-CALC};
+\node[lm=1.25cm] (Lcurve) at (2.00,0) {L-CURVE};
+\node[lm=1.25cm] (Ltube) at (3.50,0) {L-TUBE};
+\node[lp=1.25cm] (Lift) at (5.00,0) {L-IFT};
+\node[lpa=1.25cm] (Lode) at (6.50,0) {L-ODE};
+\node[lp=1.25cm] (Lnull) at (8.00,0) {L-NULL};
+\node[lpa=1.25cm] (Ldim) at (9.50,0) {L-DIM};
+\node[lpa=1.25cm] (Lder) at (11.00,0) {L-DER};
+\node[lpa=1.25cm] (Lval) at (12.50,0) {L-VAL};
+\node[lm=1.45cm] (Lcf) at (14.00,0) {L-CURVEF};
+\node[lm=1.25cm] (Lpuis) at (15.50,0) {L-PUIS};
+\node[lpa=1.25cm] (Lclr) at (17.00,0) {L-CLR};
+\node[lpa=1.25cm] (Lproj) at (18.50,0) {L-PROJ};
+\node[lpa=1.25cm] (Lcert) at (20.00,0) {L-CERT};
+\node[lm=1.6cm] (Lsurf) at (16.4,-1.1) {L-SURF (avoid)};
+\node[lm=1.6cm] (Lfuchs) at (14.4,-1.1) {L-FUCHS (avoid)};
+\end{scope}
+\draw[u] (THM)--(N);
+\foreach \a in {F1,F2,TRI,END} \draw[u] (\a)--(THM);
+\draw[u] (DEF)--(F1); \draw[u] (F1)--(F2); \draw[u] (F2)--(ORB); \draw[u] (C2)--(RIC); \draw[u] (C3)--(ORB);
+\draw[u] (ORB)--(TRI); \draw[u] (RIC)--(END); \draw[u] (ORB)--(END);
+\draw[u] (C4)--(TRI); \draw[u] (C5)--(TRI); \draw[u] (C6)--(TRI); \draw[u] (C6)--(END);
+\draw[u] (HGEN)--(C3); \draw[u] (C2)--(C3); \draw[u] (HROW)--(HGEN); \draw[u] (HAN)--(HROW); \draw[u] (HAN.east) to[out=15,in=-70] (C2.south);
+\draw[u] (ALG)--(C5); \draw[u] (KIL)--(C5); \draw[u] (KIL)--(SURF);
+\foreach \a in {POLE,ARC,ALT1,ALT2,ALT3} \draw[u] (\a)--(ALG);
+\draw[u] (SURF)--(C4); \draw[u] (LR)--(SURF); \draw[u] (OS)--(SURF); \draw[u] (PE)--(SURF);
+\draw[u] (SW5b)--(LR); \draw[u] (SW5a)--(SW5b); \draw[u] (CC)--(SW5b);
+\draw[u] (X88I)--(C4); \draw[u] (X88III)--(C4); \draw[u] (DOM)--(C4); \draw[u] (X89)--(C4);
+\draw[u] (VB)--(X88III); \draw[u] (VB)--(DOM); \draw[u] (VB)--(X89); \draw[u] (X88I)--(X88III);
+\draw[u] (PL)--(ALG); \draw[u] (PL)--(POLE); \draw[u] (PL) to[out=20,in=200] (LR);
+\draw[l] (D5)--(SURF);
+\draw[l] (Ltube)--(HAN); \draw[l] (Lcurve)--(END); \draw[l] (Lcert)--(X89); \draw[l] (Lval)--(PL);
+\draw[l] (Lcf)--(PL); \draw[l] (Lclr)--(X89); \draw[l] (Lproj)--(X88III); \draw[l] (Ldim)--(X88I);
+\draw[l] (Lsurf)--(PE); \draw[l] (Lfuchs)--(SW5b); \draw[l] (Lnull) to[out=90,in=-80] (TRI);
+\end{tikzpicture}}
+\caption{The target proof of (N). Arrows go from premise to user; dashed arrows are library needs (only the main ones
+are drawn; all 164 edges are in \texttt{graph.json}). Colours: see the text. The canonical rows are data (the files
+\texttt{swarm/M146/attach/rows/}). \nd{C3} turns them into theorems once \nd{HROW} and \nd{HGEN} tie them to the PDE.
+\nd{C3} and \nd{PL} are premises of almost every algebraic node; not all of these arrows are drawn, nor
+\nd{PE}'s premises \nd{ALG} and \nd{POLE}.}
+\label{fig:graph}
+\end{figure}
+
+\subsection{The nodes}
+Node identifiers are those of \f{graph.json}; full statements and sources are there.
+\begin{itemize}
+\item \textbf{Top layer} (M147):
+  \begin{itemize}
+  \item \nd{DEF}: Section~1 of \f{statements/N_proof_nodes.md};
+  \item \nd{F1}, \nd{F2}: (F1), (F2);
+  \item \nd{RIC}: the Riccati identity;
+  \item \nd{ORB}: the orbit lemma;
+  \item \nd{TRI}: the trichotomy;
+  \item \nd{END}: the endgame, (F3a);
+  \item \nd{THM}: Theorem~1 (i), (ii) and Corollary~2.
+  \end{itemize}
+\item \textbf{Hierarchy} (M145):
+  \begin{itemize}
+  \item \nd{HAN}: the tube calculus and the induction of Theorem~(H);
+  \item \nd{HROW}: the genuine rows as coefficient extractions;
+  \item \nd{HGEN}: Lemmas L and K, (16), and the four-row corollary;
+  \item \nd{C2}: level~2;
+  \item \nd{C3}: the chart, the field $D$ solved from C3 and $W_{11}$, the rows in $\Lambda$, and the dictionary from
+    X73's raw gauge to the canonical rows.
+  \end{itemize}
+\item \textbf{(T):}
+  \begin{itemize}
+  \item \nd{C4}: the case split;
+  \item \nd{X88I}, \nd{X88III};
+  \item \nd{VB}: \id{beca9ab9};
+  \item \nd{DOM}: M148;
+  \item \nd{X89} with its parts \nd{X89a}--\nd{X89g}: radial family; closed fibre; finiteness over the complete local
+    base; conic branches; quadratic algebra; Newton faces; the $g=k=0$ layer.
+  \end{itemize}
+\item \textbf{Surfaces:}
+  \begin{itemize}
+  \item \nd{SURF}: \id{0e11e0c0} (i)--(iii);
+  \item \nd{LR}: \id{1acb4528};
+  \item \nd{SW5a}, \nd{SW5b}: \id{0d12eb98} 5(a), 5(b);
+  \item \nd{CC}: \id{a5f03b8f};
+  \item \nd{PE}: \id{b400eeac};
+  \item \nd{OS}: the one-slope theorem.
+  \end{itemize}
+\item \textbf{Curves:}
+  \begin{itemize}
+  \item \nd{C5}: the skeleton of \id{c398917b};
+  \item \nd{ALG}, \nd{ALT1}--\nd{ALT3}, \nd{ARC};
+  \item \nd{POLE}: the pole part of \id{58f63063};
+  \item \nd{KIL}: \id{90f798f4} (constant curvature and torsion; also used by \nd{SURF});
+  \item \nd{C6}: \id{8af2d63b}.
+  \end{itemize}
+\item \textbf{Core:} \nd{PL}, M152's place lemma.
+\item \textbf{Conditional:} \nd{D5}.
+\item Also not graph nodes but in the target: X75 \f{arclength.md} and
+  \f{regular_position_prime.md} (inside \nd{CC}), and M126 Thm~3(a) and Lemmas 4.1--4.2 (inside \nd{HAN}, \nd{C2}).
+\end{itemize}
+
+\section{Per node: library, size, difficulty}
+
+\subsection{Basis of the estimates}
+\begin{itemize}
+\item \textbf{Proof nodes:} 1--3 Lean lines per word of the proof text a formalizer must follow. The word counts are
+  the proof map's and the sub-agents' (e.g.\ \id{0e11e0c0}: about 2300 words, so 2.5--7k lines).
+  \begin{itemize}
+  \item The low end corresponds to a self-contained text with the library present, about one line per word.
+  \item The high end allows for the density of these texts: computations summarized, standard facts unstated,
+    corrections that live in reviews.
+  \end{itemize}
+  This is a heuristic, not a measurement.
+\item \textbf{Certificate code} (glue between a node and its stored data) is included in the node.
+\item \textbf{Library nodes} are estimated against comparable mathlib developments (one file of 1--3k lines per
+  coherent theory) and the number of missing statements the survey found. These are heuristics too.
+\item \textbf{Person-weeks:} 200--500 polished lines per person-week.
+\end{itemize}
+
+\subsection{Library map}
+Status per the survey of mathlib master (\texttt{e4b540f}, 7~Dec~2026). ``[K]'' marks names from background knowledge
+that were not re-checked.
+
+\small
+\begin{longtable}{P{1.4cm}P{1.25cm}P{8.5cm}P{1.9cm}P{1.5cm}}
+\toprule
+Node & status & present (declaration names) / missing & used by & est.\ lines\\
+\midrule\endhead
+L-CALC & partial & \texttt{fderiv}, \texttt{ContDiff}, symmetric second derivatives, \texttt{VectorField.lieBracket} [K];
+  no curl/div/cross calculus & DEF, F1, F2, HAN & 0.5--1.5k\\
+L-IFT & present & \texttt{HasStrictFDerivAt.toOpenPartialHomeomorph}, \texttt{ContDiffAt.toOpenPartialHomeomorph},
+  \texttt{ImplicitFunctionData.contDiffAt\_implicitFunction} (also analytic) & F2 & 0--0.2k\\
+L-ODE & partial & \texttt{IsPicardLindelof}, \texttt{ODE\_solution\_unique*}, \texttt{gronwallBound};
+  \emph{missing}: global linear ODE on an interval (Bishop frame), analytic solutions (explicit TODO) & END, L-CURVE &
+  0.3--0.8k\\
+L-CURVE & missing & only \texttt{naturalParameterization}, \texttt{HasUnitSpeedOn}; no curvature, torsion, Frenet or
+  Bishop frame; no ``closed, constant $\kappa,\tau$ $\Rightarrow$ circle'' (none found in any system) & END, HAN &
+  1--2.5k\\
+L-TUBE & missing & no tubular neighbourhoods, no Laplacian or gradient in curvilinear coordinates, no bridge from
+  convergent \texttt{MvPowerSeries} to analytic functions (\texttt{HasFPowerSeriesAt},
+  \texttt{MvPowerSeries.homogeneousComponent} exist separately) & HAN & 3--6k\\
+L-REG & missing & Weyl's lemma on $\mathbb R^3$; harmonic analyticity only for $\C\to\mathbb R$
+  (\texttt{HarmonicAt.analyticAt}); Laplacian \texttt{InnerProductSpace.laplacian} present & only to keep $C^2$ in (N)
+  & 3--6k\\
+L-ANA & missing & harmonic $\Rightarrow$ analytic on $\mathbb R^3$; analytic ODE solutions & only Thm~1(iii) & 4--8k\\
+L-NULL & present & \texttt{MvPolynomial.vanishingIdeal\_zeroLocus\_eq\_radical}, \texttt{isJacobsonRing\_localization}
+  (Laurent ring: no instance yet, two lines) & TRI & 0.05--0.2k\\
+L-DIM & partial & \texttt{ringKrullDim}, \texttt{MvPolynomial.ringKrullDim\_of\_isNoetherianRing},
+  \texttt{Algebra.trdeg}, Noether normalization (\texttt{exists\_finite\_inj\_algHom\_of\_fg}); \emph{missing}:
+  $\dim=\operatorname{trdeg}$ for f.g.\ domains, rank of $\Omega_{K/\C}$ $=$ trdeg (char 0) & TRI, X88I, X88III & 2--4k\\
+L-DER & partial & \texttt{Derivation}, \texttt{Differential}, \texttt{Derivation.liftOfSurjective},
+  \texttt{Differential.unique\-Differential\-Algebra\-Finite\-Dimensional} (char 0); \emph{missing}: extension to fraction
+  fields at the derivation level, differential ideals & X88I, PL & 0.8--2k\\
+L-VAL & partial & \texttt{Valuation}, \texttt{ValuationSubring}, \texttt{IsDiscreteValuationRing},
+  \texttt{LocalSubring.exists\_le\_valuationSubring} (Chevalley), \texttt{Ideal.ramificationIdx},
+  \texttt{Scheme.ord} (divisorial order); \emph{missing}: packaged extension to finite extensions, places of function
+  fields, Cohen coefficient fields & PL, all leaves & 3--6k\\
+L-CURVEF & missing & places of function fields of curves; ``a nonconstant element has a pole'' (lying-over suffices);
+  the expansion $\mathcal O_v\to\C[[p]]$ & PL, C5, POLE, KIL, OS & 2--4k\\
+L-PUIS & missing & no Newton polygons or Puiseux series (Isabelle AFP \texttt{Formal\_Puiseux\_Series}, 2021; Rocq
+  \texttt{puiseuxth}); \texttt{LaurentSeries}, \texttt{HahnSeries} present & X89f, POLE, OS & 1.5--3k\\
+L-CLR & partial & \texttt{PowerSeries.exists\_isWeierstrassFactorization}, \texttt{HenselianLocalRing},
+  \texttt{IsAdicComplete.henselianRing}, Nakayama; idempotent lifting only for nilpotent kernels; formal IFT in
+  $A[[h]]$ not found & X89c, X89e & 1--2.5k\\
+L-PROJ & partial & \texttt{AlgebraicGeometry.IsProper}, Proj proper,
+  \texttt{IsFinite.of\_isProper\_of\_locallyQuasiFinite} (Zariski's main theorem); Hilbert--Serre missing (TODO) &
+  X88III, X89c, DOM & 1.5--3.5k\\
+L-CERT & partial & \texttt{Polynomial.resultant}, \texttt{resultant\_eq\_zero\_iff},
+  \texttt{exists\_mul\_add\_mul\_eq\_C\_resultant} (noncomputable); outside mathlib: computable
+  \texttt{WuProver/MonomialOrderedPolynomial} with tactics \texttt{gb\_solve}, \texttt{idealeq} (arXiv 2604.13514,
+  no timings), \texttt{Verified-zkEVM/CompPoly}; Gr\"obner theory in \texttt{WuProver/groebner\_proj} (arXiv
+  2602.12772) & all certificates & 5--10k\\
+L-SURF & missing & no blow-ups, no foliations & PE as written & 20--60k\\
+L-FUCHS & missing & no regular-singular ODE theory & SW5b as written & 3--6k\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Proof nodes}
+\small
+\begin{longtable}{P{1.25cm}P{1.6cm}P{8.6cm}P{1.0cm}P{1.45cm}}
+\toprule
+Node & lines & what it needs; why that estimate & diff.\ (1--5) & status\\
+\midrule\endhead
+DEF & 0.15--0.35k & vector fields on open $N\subset\mathbb R^3$, curl/div/bracket, $F,G,H,W$; ellipticity as
+  definiteness of $(v,w)\mapsto\langle D_v(\mathbf B\times\mathbf u)(p),w\rangle$ on $\Pi_p$ (no $\psi$, Sec.~5
+  item~4) & 2 & reach\\
+F1 & 0.4--0.9k & finite vector calculus with $C^2$ fields (Lie derivative of the closed form $\mathbf B\cdot dx$,
+  symmetric $\nabla\mathbf B$); 40 lines of text & 2 & reach\\
+F2 & 0.8--1.6k & flow box by the inverse function theorem; uniqueness of the germ along a connected curve; Taylor
+  coefficients of $h,w$ to order 4 (needs $\mathbf B\in C^k$) & 3 & reach\\
+RIC, ORB & 0.2--0.5k & algebra; ORB packages (C3) for real data & 1--2 & reach\\
+TRI & 0.4--0.9k & prime ideal by subarc stabilization (Noetherian), Nullstellensatz on $\Lambda$, cases by
+  $\operatorname{trdeg}$ & 3 & reach\\
+END & 0.5--1.1k & Frenet frame of a closed $C^3$ curve with $\kappa>0$; $V=\tau T+\kappa m$ constant; ODE uniqueness at
+  the zero $P^*$ of $D$ (Sec.~5 item~4) & 3 & lib\\
+HAN & 3--8k & tube metric, Laplace in tube coordinates (8), degree decomposition (9), Lemma B, Lemma M, induction; the
+  most analytic node, about 2500 words & 4 & lib\\
+HROW & 1--2.5k & a verified expansion program plus a kernel or native run (Sec.~3) & 3 & lib\\
+HGEN, C2, C3 & 2--5k & Lemmas L, K, (16); the field identities; the raw-to-canonical dictionary & 2--3 & reach\\
+VB, X88I, X88III & 1.8--4.5k & one inclusion of (6), $R_0$'s top form at $a=0$, $D_v$; (I) needs derivations of
+  $K_B$ of dimension $\operatorname{trdeg}$; (III) as written needs projective closure and properness, restated with
+  places at infinity (Sec.~5 item~5) & 3--4 & lib\\
+DOM & 4--12k & about 4000 words (M148 Secs.~1--7); places of the generic fibre over $K_B$, clause G at $k=-\sigma$
+  (replaces the weighted compactification and minimal differential primes), clause C for the residue arguments & 4 &
+  lib\\
+X89a--g & 4.3--10.4k & about 3000 dense words; complete local base, finiteness, idempotents, Nakayama, formal IFT,
+  Weierstrass (present), valuation of $h$ over $\overline{\C((z))}$ (finite extensions suffice) & 3--4 & reach/lib\\
+SURF & 2.5--7k & \id{0e11e0c0}: three valuation steps; the census needs a new certificate & 4 & redesign\\
+LR & 1.2--3.5k & \id{1acb4528}: residue derivations, B\'ezout identities, an adjugate; no heavy library & 3 & reach\\
+SW5a, SW5b & 5.5--15.5k & \id{0d12eb98}: Taylor flow (clause F), polynomial-log jets; 5(b3) uses analytic
+  continuation and Fuchs theory (L-FUCHS) unless restated & 4 & redesign\\
+CC & 1.5--4k & \id{a5f03b8f} with X75's position proposition; function fields of curves & 3 & reach\\
+PE & 0.7--2k & \id{b400eeac}: restated by a formal leaf (Taylor map at a general centre point) and clause C; as
+  written it needs L-SURF & 3 & redesign\\
+OS, KIL & 1.5--4.5k & curve places, resultants; the translation ``solution $\to$ invariant variety'' is unwritten in
+  OS & 3 & reach\\
+C5, ALG & 0.6--1.3k & skeleton: a place with $\nu(t)>0$ exists (lying-over), three types excluded & 2 & reach\\
+POLE & 3.5--10k & face classification at $k=\infty$; M137's 210 strata with symbolic exponents (Sec.~3) & 4 & reach\\
+ALT1--3, ARC & 4.6--12.9k & curve places with symbolic indicial exponents; alt.~2 is M152's certificate; the
+  arclength lemma restated formally (formal primitive of $1/V$) & 3 & reach\\
+C6 & 0.5--1.2k & conic reductions at $Q=\bar Q=0$; uses the PDE rows at $Q=0$ (outside the chart $U$) & 2 & reach\\
+PL & 3--8k & Lemma 0, clauses E, S, G, C, R, F; E as written needs the structure of finite extensions of complete
+  discretely valued fields (Cohen); restate as a choice of uniformizer & 3 & lib\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\textbf{Totals} (\f{graph.txt}):
+\begin{itemize}
+\item \textbf{Restated variant:} 58 nodes, 70--167k lines. By part:
+  \begin{itemize}
+  \item top 2.6--5.7k;
+  \item hierarchy 8.8--21.6k;
+  \item (T) dimension and threefolds 10.8--28.3k;
+  \item surfaces 10.1--25.8k;
+  \item curves 13--31.5k;
+  \item place lemma 3--8k;
+  \item library 21.7--46.2k.
+  \end{itemize}
+\item \textbf{As written:} 93--233k lines, because L-SURF and L-FUCHS come in.
+\item \textbf{Critical path} by upper estimates (restated, 59k lines):
+  L-CALC $\to$ L-CURVE $\to$ L-TUBE $\to$ HAN $\to$ HROW $\to$ HGEN $\to$ C3 $\to$ POLE $\to$ ALT1 $\to$ SW5a $\to$
+  SW5b $\to$ LR $\to$ SURF $\to$ C4 $\to$ TRI $\to$ THM.
+  \begin{itemize}
+  \item It runs through the hierarchy only because \nd{C3} formally depends on it. If the canonical rows are a
+    definition (data) and the theorem ``rows from the PDE $=$ data'' is a separate track, the algebraic core starts at
+    \nd{C3} at once.
+  \item The critical path is then the surface and curve chain, which is also the part to redesign.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Nodes that need substantial new library work}
+\begin{enumerate}
+\item \textbf{Tube calculus} (L-TUBE with L-CURVE, 4--8.5k): only for \nd{HAN}, the hierarchy from the PDE.
+  \begin{itemize}
+  \item It is self-contained and generic: curves, frames, tube coordinates, operators in them.
+  \item It is a good candidate for a mathlib contribution.
+  \end{itemize}
+\item \textbf{Places of function fields} (L-VAL, L-CURVEF, L-PUIS, L-DER, 7--15k): for the place lemma and every
+  leaf.
+  \begin{itemize}
+  \item mathlib has the pieces (Chevalley's extension theorem, DVRs, \texttt{Scheme.ord}, ramification indices) but
+    not the statements a leaf uses: existence of places over a given function, the expansion map at a place with
+    residue field $\C$, and valuations on finite extensions of $\C((z))$.
+  \end{itemize}
+\item \textbf{Certificate library} (L-CERT, 5--10k): computable sparse polynomials and series over $\Q$ and $\mathbb
+  F_p$ with a reflection proof, modular linear algebra, and the soundness lemmas of Sec.~3.
+  \begin{itemize}
+  \item Parts exist outside mathlib, but none has published scaling data.
+  \item The one report found suggests that kernel reduction does not scale without care. A certificate of a few
+    hundred KB overflowed both \texttt{linear\_combination} and a custom reflective checker. Only
+    \texttt{native\_decide} worked (Lean Zulip, ``Do better than grind/grobner'', Jan~2026).
+  \end{itemize}
+\item \textbf{Dimension theory} (L-DIM, 2--4k): $\dim=\operatorname{trdeg}$ and rank of K\"ahler differentials, for
+  X88 (I). It can be avoided almost everywhere by stating dimensions as transcendence degrees (Sec.~5, item~6).
+\item \textbf{To avoid:} L-SURF (resolution of surface singularities, saturated foliations; $\ge20$k, no one is
+  building it), L-FUCHS (regular-singular ODEs and analytic continuation), and L-ANA, L-REG (harmonic analyticity on
+  $\mathbb R^3$). Sec.~5 shows how.
+\end{enumerate}
+
+\section{The trust base of the computer steps}
+
+\subsection{Classification}
+Classes:
+\begin{itemize}
+\item \textbf{I}: identity with stored data; a kernel checks it by polynomial arithmetic.
+\item \textbf{Rev}: deterministic recomputation without search (evaluating rows, series, leading forms).
+\item \textbf{Rel}: elimination without a stored certificate (Gr\"obner basis or unit ideal, resultant, gcd, rank,
+  factorization).
+\item \textbf{M}: modular or sample-point step.
+\item \textbf{H}: hand step inside a certificate.
+\end{itemize}
+A nonzero value of an exact rational function at one point proves the function nonzero; such steps are sound and
+counted as Rev.
+
+\small
+\begin{longtable}{P{1.2cm}P{6.9cm}P{1.1cm}P{6.1cm}}
+\toprule
+Node & step (size) & class & recommended route\\
+\midrule\endhead
+HROW & expansion of the jets of $\chi$, $F,G,H,W$ (1521--12\,639 terms through degree 4) and coefficient extraction of
+  the five genuine classes (3795 terms) & Rev & a verified expansion function; kernel if pilot P1 allows, else native
+  (Sec.~3.3)\\
+HGEN & (16) at degrees 2, 3 ($\Lambda_3$: 282 terms) & Rev & kernel identity\\
+C3 & field: $A$ (34 terms), $D_e$ (142) annihilate C3, $W_{11}$; \texttt{rows\_chart} (768--9443 terms per row, 1.3\,MB)
+  $=$ \texttt{rows\_jet} with jets substituted; raw-gauge rows $=$ canonical rows & Rev & kernel identity (P1); the
+  dictionary once, for all leaves\\
+VB & one inclusion of (6) in the ideal of the 8 order-0 top forms; $R_0$'s top form at $a=0$; $D_v$ & Rel, Rev & store
+  three lift vectors (small) $\to$ I\\
+DOM & Props.~2, 3: 7 M152 static certificates (2.9--3.6\,KB) & I & kernel\\
+ & Lemmas 5, 6, Prop.~6: field-coefficient identities & Rev & kernel\\
+ & \texttt{fam\_bc} C4: irreducibility by \texttt{factorize} & Rel & factor certificate (e.g.\ mod-$p$ degree
+  pattern) or a hand argument\\
+X89a & five syzygies (27--79 terms); the 24 rows (768--70\,443 terms) regenerated from raw inputs & I, Rev & kernel;
+  rows via C3\\
+X89b & nonzero integer minors of orders 399, 161, 203 (from $614\times420$, $555\times161$, $869\times203$; 6300, 2100,
+  2600 bits) & Rel & minor indices plus determinant mod one prime: sound, because an integer nonzero mod $p$ is
+  nonzero\\
+ & exact ranks of local multiplication matrices (70, 126 columns) & Rel & lower bound: minor mod $p$; upper bound:
+  stored left-kernel vectors (I)\\
+X89d & fraction-free echelon over $\Q(t,c,d,13\text{ profiles})$, 35 columns, ranks 18, 25, 19, 18 & Rel & rank upper
+  bound needs stored syzygies over $\Q[t,c,d,\text{profiles}]$, size unknown (P5); or a hand proof (X89 open question
+  1)\\
+X89e, f, g & $3\times3$ det $-90720$; Newton iteration (6 series $\le75$ monomials); two resultants of degree 12,
+  gcd $g^2$; 24 first-layer identities & Rev, Rel & store the series, check them by substitution; Sylvester
+  determinants of order 7 in the kernel\\
+SURF & (i) weighted forms of rows up to 2417 terms; (iii) series to degree 12, $3\times3$ determinant & Rev & kernel\\
+ & (ii) census: Singular \texttt{std} on 2198 fibres $r=j$ against a refined B\'ezout bound 2197; nothing stored; the
+  generic basis over $\Q(r)$ timed out & Rel+M & \textbf{redesign}: an elimination over $\Q(r)$ in M152's style, or a
+  rank argument\\
+LR & faces (8.2\,KB); resultants up to degree (151,18), gcds over $\Q(B)$; gcd over $\Q(X)[L]$; $9\times9$ minor &
+  Rev, Rel & the resultant closings as in Sec.~3.2; small B\'ezout cofactors\\
+SW5a & \texttt{bounded\_logs}: 3 unit ideals after 15/15/12 pivots (28/29/17 equations, up to 750 terms), lift checked
+  in Singular, not stored & Rel & stored eliminations (M152 pattern) or the lifts if small\\
+ & X75 \texttt{alt1\_jets} complement: basis $[1]$; second engine mod 65521, 65519; exact rerun over 1.5\,GB & Rel+M &
+  \textbf{redesign} as stored eliminations\\
+SW5b & faces, small resultants and gcds (702\,B) & Rev, Rel & kernel\\
+CC & leading pair, cubic, first transverse coefficients; M152 pilot (4.9\,KB) & Rev, I & kernel\\
+OS, KIL & resultants 1357824, 81684, 398856092112; faces on weight intervals; augmented determinant $-167650560$ & Rev,
+  Rel & kernel; the weight intervals need parametric exponents\\
+POLE & X73 blocks; \textbf{M137: 13 families refined into 210 strata with symbolic exponents}, each decided by a lex
+  Gr\"obner basis over $\Q$ with guards and rational-root tests; rows up to 11\,176 terms; verdicts only in transcripts
+  (about 120\,KB) & Rev, Rel & \textbf{format gap}: a parametric-exponent certificate (cells with vertices and rays,
+  constant top groups, rational-root tests), then stored eliminations per stratum\\
+ALT1 & indicial tables in a symbolic exponent (single engine); jet ideals with basis $[1]$ (up to about 18k terms, no
+  cofactors); second engine mod $p$ & Rev, Rel, M & parametric-exponent certificate; stored eliminations\\
+ALT2 & M152 \texttt{curve\_ii\_alt2.json}: 36 pivots, stored \texttt{lincomb}/\texttt{reduce}/\texttt{divide} data
+  (157\,KB) & I & kernel\\
+ & 14 resultants, 3 gcds; the last: eliminants of degree 413 and 516 with 4678- and 5945-bit coefficients & Rel & Sec.~3.2
+  (measured)\\
+ALT3, ARC & mixed cubics, indicial gcds, order-3 remainders (12\,s); Kovalevskaya characteristic polynomial (single
+  engine) & Rev, Rel & kernel; the spinning residue was checked mod $p$ only\\
+C6 & about 7 conic reductions & Rev & kernel\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\textbf{Hand steps inside certificates.} M152's format records but does not check:
+\begin{itemize}
+\item \texttt{case\_split} (that the strata cover the node);
+\item \texttt{ramification} and \texttt{D\_form} (the chart's normal form, e.g.\ $t=-p^2/4$, $V(0)=1$);
+\item \texttt{conclusion}.
+\end{itemize}
+In a formalization they become Lean proofs inside the node. They are part of the node estimates, not of the trust base.
+
+\subsection{Routes for each kind of recomputation}
+\begin{enumerate}
+\item \textbf{Polynomial identities with stored data} (I). The route is proof by reflection: a computable sparse
+  polynomial type with an equivalence to \texttt{MvPolynomial}, normalized in the kernel. mathlib's \texttt{ring} and
+  \texttt{linear\_combination} build non-reflective proof terms and are not suited to $10^3$--$10^5$ terms. Sizes in
+  the target:
+  \begin{itemize}
+  \item M152 certificates: 3--200\,KB;
+  \item X89's syzygies: under 100 terms each;
+  \item the dictionary and row identities: up to $10^4$ terms per row, 1.3\,MB in all.
+  \end{itemize}
+  Recommended: kernel, after pilot P1.
+\item \textbf{Deterministic recomputations} (Rev): row derivations, series at places, leading forms. They need a
+  verified function plus its evaluation.
+  \begin{itemize}
+  \item Store the result (the series coefficients, the leading forms) and check the defining identities to the stated
+    precision. This is M152's Lemma~C1, proved once.
+  \item The rows from the PDE are the largest case: intermediate polynomials of $10^4$--$10^5$ terms.
+  \end{itemize}
+  Recommended: kernel where P1 allows. Otherwise \texttt{native\_decide}. It adds the Lean compiler, the C
+  toolchain and GMP to the trust base. It shows as the axiom \texttt{Lean.ofReduceBool} in \texttt{\#print axioms},
+  so the trust base stays visible per theorem.
+\item \textbf{Resultants and gcds} (Rel), measured on the hardest closing of the target: M152 alt.~2, branch
+  $W_0\ne0$, $q\ne0$ (\f{modchain.py}, \f{modchain.txt}; exact, internally checked).
+  \begin{itemize}
+  \item \textbf{Data.} The inputs are $B_{3P},B_{34},B_{45}\in\Z[U,W_0]$, with 192, 322 and 480 terms (2, 5 and
+    10\,KB). The claim is that $R_1=\operatorname{Res}_U(B_{3P},B_{34})$ and $R_2=\operatorname{Res}_U(B_{3P},B_{45})$
+    have no common root with $W_0\ne0$.
+  \item \textbf{Stored B\'ezout identity over $\Q$:} about 0.6\,GB (brief). Infeasible.
+  \item \textbf{Everything mod $p$.} Computing $\bar R_i$ directly from $\bar B$ takes 0.08\,s. Reduction commutes
+    with the resultant if the Sylvester matrix is taken at formal degrees, so this step needs no guard. The coprimality
+    mod~$p$ of the binary forms of $R_i/W_0^{L_i}$ at formal degree $D_i-L_i$ would then imply coprimality over $\Q$:
+    a primitive common factor over $\Z$ reduces to a nonconstant common factor.
+    \begin{itemize}
+    \item This needs formal bounds $D_i\ge\deg R_i$ and $L_i\le\operatorname{ord}_0R_i$ that are \emph{attained}
+      mod~$p$.
+    \item \textbf{They are not attained.} The best Sylvester bounds (maximum and minimum weight assignment) are
+      $D=445,554$ and $L=2,3$. The true values are $\deg R_i=413,516$ and $\operatorname{ord}_0R_i=5,7$.
+    \item The cancellation comes from common points at $W_0=0,\infty$. It is not a Sylvester-structure effect: no
+      weighting of $U$ beats the assignment bound.
+    \end{itemize}
+    So the cheap modular certificate is \emph{not sound} here without exact information on the extreme coefficients.
+  \item \textbf{Route A (recommended for a kernel).}
+    \begin{itemize}
+    \item Store $R_1,R_2$ (about 0.6\,MB). Check $R_i(w)=\det\operatorname{Syl}(w)$ at $D_i+1$ integer points
+      (1001 determinants of order 47 and 52). A polynomial of degree $\le D$ is determined by $D+1$ values; the formal
+      bound suffices here.
+    \item Then $\gcd(\bar S_1,\bar S_2)=1$ mod~$p$ with $p\nmid\operatorname{lc}(R_1)$ and $p\nmid$ the lowest
+      coefficient, read from the stored data; the B\'ezout cofactors mod~$p$ are a few KB.
+    \item Natively (flint) the evaluation takes about 40\,s at small points. The kernel cost is unknown (pilot P3).
+    \end{itemize}
+  \item \textbf{Route B (native).} CRT with 115 and 142 primes of 62 bits, from Hadamard bounds of 7077 and 8794
+    bits. Nothing is stored, and the time is about 13\,s natively. In the kernel it is about $257\times$ a modular
+    resultant of order 50 at about 500 points, which is likely too slow.
+  \item \textbf{Route C (a different closing).} An elimination with smaller eliminants, which is the generator's
+    job. M152's other branch ($W_0=0$) closes with degrees 10 and 32.
+  \end{itemize}
+  \textbf{Recommendation:} Route A for kernels, B for native checking. In either case M152's format should record
+  the exact degree and order of each eliminant as stored data, since they are the guards.
+\item \textbf{Unit ideals} (Rel): Gr\"obner bases or \texttt{std} giving $[1]$, with no lift stored.
+  \begin{itemize}
+  \item A modular unit ideal is \emph{unsound}: $(px-1)$ is the unit ideal mod~$p$ but not over $\Q$.
+  \item Stored cofactors can be large: 3.4\,MB for one M152 closing; mod-$p$ cofactors of 67\,010 terms. They can
+    also be small: 276 terms in \texttt{curve\_ii\_full}.
+  \end{itemize}
+  \textbf{Recommendation:} M152's pattern. Eliminate linearly occurring variables with stored multipliers, change to
+  low-degree coordinates, split off common leading factors, and close with item~3. Store cofactors only where they are
+  small. A Gr\"obner basis verified in the kernel (WuProver's tactics) is possible in principle, but nothing is known
+  about its scaling.
+\item \textbf{Ranks and determinants.} A rank lower bound is a nonzero minor. Store the indices and check the
+  determinant mod one prime; this is sound. The order-399 minor is about $2\cdot10^7$ operations mod~$p$ (pilot P2).
+  A rank upper bound needs stored kernel vectors (I). For X89's symbolic 35-column echelon their size is unknown
+  (pilot P5).
+\item \textbf{Steps with symbolic exponents} (M137's 210 strata, X73's weight regions, the indicial tables of alt.~1
+  and 3, the weight intervals of \id{90f798f4}). These steps hold for every rational exponent in a polyhedral cell.
+  \begin{itemize}
+  \item The lemma side is Lemma~0(b) and clause~S with a symbolic order.
+  \item The certificate side is missing: cells given by vertices and rays, a constant top group on each cell, and
+    rational-root tests of indicial polynomials.
+  \end{itemize}
+  \textbf{Recommendation:} extend M152's format before regenerating these leaves, or replace them (Sec.~5, item~1).
+\item \textbf{Census} (2198 fibres). This is sound in principle: a polynomial of degree $\le2197$ that vanishes at
+  2198 points is zero. As a certificate it would be 2198 Gr\"obner certificates. \textbf{Redesign} it as an
+  elimination over $\Q(r)$.
+\item \textbf{Factorizations and irreducibility.} A factorization is checked as a product. An irreducibility claim
+  (M148 C4) needs a certificate, e.g.\ a degree pattern mod~$p$, or a hand argument.
+\item \textbf{Modular and sample steps in the target.} After this round they serve only as second engines:
+  \begin{itemize}
+  \item alt.~1 and the spinning residue of alt.~3 (mod $p$);
+  \item X75's \texttt{alt1\_jets} complement (mod $p$);
+  \item M137's faces at one point per stratum;
+  \item X73's 7-point test of the rows, now superseded by M145's two symbolic engines;
+  \item \id{d5aef20e}'s rank check mod $p$ (conditional node only).
+  \end{itemize}
+  No decisive step of the target rests on a modular computation alone. Several rest on a single engine.
+\end{enumerate}
+
+\subsection{Pilot measurements for a follow-up with a toolchain}
+Install elan and a mathlib cache (several GB), and use 4--8\,GB of memory. First:
+\begin{description}
+\item[P1] Kernel time and memory of reflective identity checks at $10^2$, $10^3$, $10^4$, $10^5$ terms, each against
+  \texttt{native\_decide}. Use \texttt{WuProver/MonomialOrderedPolynomial} or \texttt{CompPoly}. Inputs:
+  \begin{itemize}
+  \item M152 \texttt{static\_M148\_prop2.json};
+  \item M145's (16) at degree 3;
+  \item \texttt{rows\_chart} $R_7$ (9443 terms) against \texttt{rows\_jet} with the jets substituted.
+  \end{itemize}
+\item[P2] The determinant mod $p$ of X89's order-399 minor in the kernel.
+\item[P3] One integer Sylvester determinant of order 47 (Route A of Sec.~3.2) in the kernel; extrapolate to 1001.
+\item[P4] A port of M152's \texttt{check.py} series class (Lemma C1) as a verified function; run it on
+  \texttt{curve\_ii\_alt2.json}.
+\item[P5] On the workstation, without Lean: the size of stored syzygies for X89's conic-branch rank upper bounds.
+  Instrument \f{swarm/X89/branch_rank.py}.
+\item[P6] The axiom report: which theorems depend on \texttt{Lean.ofReduceBool}.
+\end{description}
+\textbf{Another system?} Isabelle/HOL has verified executable Gr\"obner bases, subresultants and factorization, with
+code generation (\texttt{Groebner\_Bases}, \texttt{Subresultants}, \texttt{Berlekamp\_Zassenhaus}), and Newton--Puiseux.
+It is clearly better suited to the computer-algebra layer today. Splitting the proof across systems makes the final
+theorem a cross-system claim, so I recommend Lean throughout. Isabelle is a fallback for the certificate layer if P1--P3
+show that the Lean kernel cannot reach the sizes above.
+
+\section{The order}
+\begin{description}
+\item[M0, now (weeks).] The pilots P1--P6.
+\item[M1, now: first milestone.] (N) from (C1)--(C6) as stated axioms, in Lean, with the definitions of Section~1:
+  nodes DEF, F1, F2, RIC, ORB, TRI, END, THM; about 2.6--5.7k lines, plus L-CALC, L-CURVE, L-ODE and part of L-DIM
+  (6.4--15k with that library, \f{graph.txt}).
+  \begin{itemize}
+  \item \textbf{What it establishes:}
+    \begin{itemize}
+    \item the formal statement of (N), which is the lowest-graded place of the trust base;
+    \item that the composition is correct;
+    \item the exact formal interfaces (C1)--(C6) that every later milestone must meet.
+    \end{itemize}
+  \item M147 estimated 500--1000 lines for the top layer alone. My larger figure includes the flow box, the Taylor
+    coefficients, the Frenet frame and the analyticity-free arguments.
+  \item The referee's ``natural first pieces'' (M147 REVIEW, Next steps 3) are F1 and TRI.
+  \end{itemize}
+\item[In parallel, now.] Generic library work:
+  \begin{itemize}
+  \item L-CURVE, L-CALC;
+  \item L-VAL, L-CURVEF, L-DER (places of function fields, the expansion at a place);
+  \item L-CERT.
+  \end{itemize}
+  All are useful beyond this project.
+\item[M2.] The chart algebra (C3 with the rows as data), VB, X88~(I) and~(III), restated with places. Needs L-CERT
+  and L-DIM.
+\item[M3.] The place lemma (PL), then the curve leaves (C5, C6, KIL). Needs L-VAL and L-CURVEF, and for POLE and ALT1
+  the parametric-exponent certificate format.
+\item[M4.] Threefolds: X89 and dominance (M148).
+  \begin{itemize}
+  \item Wait for X89's readable version (three lemmas; X89 REVIEW, Next steps 2) and for M148's proof text (M148
+    REVIEW, Next steps 2).
+  \item X89's open questions 1 and 4 may remove the largest symbolic certificate and the second direction.
+  \end{itemize}
+\item[M5, separate track.] The hierarchy from the PDE (HAN, HROW, HGEN), after L-TUBE. It turns the row data of M2--M4
+  into theorems.
+\item[Wait.] Surfaces (SURF, LR, SW5a/b, CC, PE, OS) until the single-argument lane (M146-a) decides. Pruning (a)
+  should be confirmed in writing. The census and the 5(b3) continuation should not be formalized as they stand.
+\end{description}
+
+\section{What should change in the proof, ranked by payoff}
+\begin{enumerate}
+\item \textbf{One valuation argument for invariant curves and surfaces} (M146-a; proof map follow-up 1). It would
+  remove:
+  \begin{itemize}
+  \item the only geometric library gap, \id{b400eeac}'s smooth proper model and foliation (L-SURF);
+  \item the only analytic step of the core, the continuation in \id{0d12eb98}~5(b3) (L-FUCHS);
+  \item the census;
+  \item the two separate attacks on the square-root wall;
+  \item 10--26k lines of the surface half.
+  \end{itemize}
+  If it fails, two restatements remain, each of which a referee should check:
+  \begin{itemize}
+  \item \id{b400eeac} by a formal leaf: the Taylor map $f\mapsto\sum\tau^j/j!\,(v^jf)(p)$ at a general point of the
+    centre, then clause~C (X75 REVIEW, l.~452--473);
+  \item 5(b3) by the algebraic composition of places (X78 \f{logarithmic_unbounded.md} l.~72--74, currently CLAIM).
+  \end{itemize}
+\item \textbf{Certificates designed for a kernel} (Sec.~3.2).
+  \begin{itemize}
+  \item Unit ideals become stored eliminations (M152's pattern).
+  \item Resultant closings become stored eliminants with evaluation checks, or exact-guarded modular checks. The cheap
+    formal guards fail on the hardest closing, so the exact degree and order are data.
+  \item M152's format gets symbolic exponents (cells, constant top groups, rational-root tests), which M137's 210
+    strata, the indicial tables and the weight intervals need.
+  \item The census goes.
+  \item X89's symbolic echelon at $p_u,p_v$ gets a hand proof or stored syzygies.
+  \end{itemize}
+\item \textbf{One row system.} Every leaf except M152's and M148's computes on X73's raw rows, in various sections
+  (Bishop, symmetric Frenet, X78's variables).
+  \begin{itemize}
+  \item Prove the raw-to-canonical dictionary once, as identities ($W_{30},W_{31}=W_{12}\pm W_{21}$,
+    $H_{03}=R_0/6$, C3 and $W_{11}$ solved as $A$ and $D\eta$), or regenerate the leaves in the canonical chart.
+  \item Evaluate the rows at the true jets at $D$-regular places (M152 Sec.~1.3).
+  \item Certify only the four genuine rows from the PDE.
+  \item \id{8af2d63b} lives at $Q=\bar Q=0$, outside $U$: it needs the PDE rows at $Q=0$.
+  \end{itemize}
+\item \textbf{An analyticity-free, $\psi$-free top layer.} This is my restatement; it is internally checked only.
+  \begin{enumerate}
+  \item[(a)] \emph{The prime ideal without analyticity.} For subarcs $J$ of an arc with $Q\ne0$, let
+    $I_J=\{f\in\Lambda: f\circ P\equiv0\text{ on }J\}$. Since $\Lambda$ is Noetherian, choose $J$ with $I_J$ maximal.
+    Then $I_{J'}=I_J$ for every $J'\subset J$, and $I_J$ is prime: if $fg\in I_J$ and $f\circ P(s_0)\ne0$, then
+    $g\circ P=0$ near $s_0$. It is $D$-stable, and the rows lie in it.
+  \item[(b)] \emph{Global constancy without analytic continuation.} If $P\equiv P^*$ on a subarc, then $D(P^*)=0$.
+    \begin{itemize}
+    \item The set of $s\in\Gamma$ with $Q(s)\ne0$ and $P\equiv P^*$ near $s$ is open.
+    \item It is closed: $|Q|=|c^*|>0$ passes to limits, and uniqueness of solutions of $P'=D(P)$ at the zero $P^*$
+      applies (\texttt{ODE\_solution\_unique}).
+    \item $P$ is defined on all of $\{Q\ne0\}$, because it is invariant under constant frame rotations.
+    \item If $Q\equiv0$ on $\Gamma$, (C6) on overlapping arcs gives constancy.
+    \end{itemize}
+    So $\kappa,\tau$ are constant on $\Gamma$.
+  \end{enumerate}
+  With (a) and (b), (N) needs only $\mathbf B\in C^k$ for a fixed $k$ (about 10), not analyticity. Theorem~1(iii) is
+  the only place that still needs analyticity, and (N) does not use it.
+  \begin{itemize}
+  \item The $C^2$ hypothesis of (N) is then Weyl's lemma (L-REG). It is a separate, generic library item, or (N) can
+    be stated for $C^k$ fields.
+  \item Ellipticity is definiteness of $\langle D_v(\mathbf B\times\mathbf u)(p),w\rangle$ on $\Pi_p$. The form
+    $\mathbf B\times\mathbf u$ is closed and vanishes on $\Gamma$, so this is $\operatorname{Hess}\psi_p$. This
+    removes the tube primitive; the Poincar\'e lemma on convex sets is present if the original definition is wanted.
+  \item Together this removes L-ANA (4--8k lines missing) and the analytic ODE theory.
+  \end{itemize}
+\item \textbf{Valuations in place of compactifications.} X88~(III) and M148 Prop.~1 use projective closures,
+  properness and minimal differential primes. The curve-half sub-agent proposes, and I agree:
+  \begin{itemize}
+  \item (III): for each direction at infinity of the velocity plane, take a place of the generic fibre centred there.
+    Clause~S and $R_0$'s bound on $\eta$ then put the centre on the order-0 forms, and (6) gives the contradiction.
+  \item M148 Prop.~1: clause~G with $k=-\sigma$.
+  \end{itemize}
+  This removes most of L-PROJ and puts the whole algebraic core into one language, the place lemma.
+\item \textbf{Dimension as transcendence degree throughout} ((C4)'s $\dim S\ge2$, the trichotomy's cases, X88~(I)).
+  This avoids $\dim=\operatorname{trdeg}$ (L-DIM) except in X88~(I)'s count of derivations.
+\item \textbf{Smaller items.}
+  \begin{itemize}
+  \item Clause~E as a choice of uniformizer in the chart, without the structure of complete discretely valued fields.
+  \item Clause~F is used by 5(a), 5(b) and C8, not only by 5(a); M152 \f{lemma.md} Sec.~6 should say so.
+  \item Write down X73's unwritten step ``solution $\to$ invariant variety'' in the one-slope theorem.
+  \item Move M137's 210 stratum verdicts and the corrections that live only in reviews (X78 5(b), X84's speed bound)
+    into the proof texts.
+  \item Record X89's guard polynomials with the second direction removed, if open question~4 holds.
+  \end{itemize}
+\end{enumerate}
+
+\section{Where a counterexample to (N) could still live}
+Lowest-graded first, for the proof as it stands today:
+\begin{enumerate}
+\item \textbf{The translation of Section~1.} No formal statement exists yet; M1 fixes this.
+\item \textbf{Eliminations whose only second engine was modular or at sample points, and single-engine steps}:
+  \begin{itemize}
+  \item alt.~1 at $h_F\neq0$ (mod $p$), and its indicial step (single engine);
+  \item the spinning residue of alt.~3 (mod $p$);
+  \item X75's \texttt{alt1\_jets} complement inside \id{0d12eb98}~5(a) (mod $p$; the exact rerun exceeded 1.5\,GB);
+  \item the Kovalevskaya computation of the arclength lemma (single engine);
+  \item the census of \id{0e11e0c0} (single engine, nothing stored).
+  \end{itemize}
+\item \textbf{Steps with symbolic exponents} whose verdicts exist only in transcripts: M137's 210 strata (exact, but
+  re-decided by the referee only per stratum), and X73's weight regions.
+\item \textbf{Non-algebraic steps}, if not restated: \id{0d12eb98}~5(b3) (analytic continuation, Fuchs theory,
+  embedding a countably generated field in $\C$) and \id{b400eeac} (smooth model, foliation, leaf discs).
+\item \textbf{Hand steps inside certificates}: case coverage of strata and cells, and chart normalizations.
+\item \textbf{Trusted computation}: Python, flint and Singular now; \texttt{native\_decide} after a formalization, if
+  used.
+\end{enumerate}
+After the milestones of Sec.~4, with Route A and kernel checks, only items~1 (reviewed once) and 6 (if native
+evaluation is used) remain.
+
+\paragraph{Corrections found on the way} (for the graph and the lanes; from the sub-agents' reading, spot-checked):
+\begin{itemize}
+\item The graph text of \id{0e11e0c0} says that $x=k\pm i\beta t$ is excluded by the one-slope theorem. In the proof,
+  the one-slope theorem covers $r=\pm1$, and $r=\pm i$ is excluded by the transverse determinant (X84
+  \f{algebraic_centre.md} l.~7, 54--57).
+\item The committed \f{swarm/X84/position_infinity.txt} is a timed-out run. The field is checked only through asserts
+  in the importing scripts.
+\item M152 \f{lemma.md} Sec.~6 says only 5(a) uses clause F; \id{0d12eb98}~5(b) uses the Taylor flow too (X78
+  \f{logarithmic_unbounded.md} l.~43), and so does C8 (sub-agent, not checked by me).
+\end{itemize}
+
+\end{document}
