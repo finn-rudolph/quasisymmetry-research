@@ -1,15 +1,17 @@
 # M151 result: what the literature has for the nodes of the proof of (N)
 
-Lane M151, 2026-12-06 23:39 to 02:39, in the repository. A reading lane. The few computations are mine, exact
-(sympy, rational or Gaussian-rational coefficients, all constants symbolic), run through `swarm/sw run M151`, and
-only *internally checked*. Evidence labels as in `rules/COMMON.md`. Papers downloaded to `scratch/M151/` (not in git).
+Lane M151, 2026-12-06 23:39 to 02:39, in the repository. A reading lane. The few computations are mine and are run
+through `swarm/sw run M151`. Results A-C are exact (sympy, rational or Gaussian-rational coefficients, all constants
+symbolic). Result D uses exact rational arithmetic on random instances. All are only *internally checked*. Evidence
+labels as in `rules/COMMON.md`. Papers downloaded to `scratch/M151/` (not in git).
 
 **Findings, most important first.**
 1. **Group 4 is settled, in both directions (exact, internally checked).** Level 3 (the sextupole relation together
    with $\mathcal C_3=0$) is the published second-order quasisymmetry of Garren-Boozer 1991 and Landreman-Sengupta 2019
    ($B_{20},B_{2c},B_{2s}$ independent of $\varphi$ in vacuum Boozer coordinates), up to the choice of the flux label
    (at orders $r^2,r^3$). On a closed axis that label is unique when $\iota_0\notin\frac12\mathbb Z\cup\frac13
-   \mathbb Z$; Jorge-Sengupta-Landreman 2020 print the $\frac13$ condition. There are two independent checks.
+   \mathbb Z$; Jorge-Sengupta-Landreman 2020 print the $\frac13$ condition. There are two independent checks, and a
+   third against printed local equations (Result D, below).
    - *Definition level*: `checks/boozer_level3.py` and `checks/boozer_gauge.py`. They start from the Boozer form, not
      from our rows.
    - *Coefficient level*: under an explicit dictionary, $\mathcal C_3$ (`source_rows/C3.txt`) $=\tfrac32\kappa^2\,Q_2$
@@ -30,8 +32,8 @@ only *internally checked*. Evidence labels as in `rules/COMMON.md`. Papers downl
      $(b_{20},b_{11},b_{02})\mapsto(\kappa''',\kappa'''',\kappa^{(5)})$ has an invertible Jacobian.
    - Scope: this is numerical, on instances, and not a proof. It tests X28's link from outside.
 
-   The equivalence also covers level 2, which is first-order QS in some flux label. It
-   closes the converse that M150 left open. The constants dictionary is exact: $h_F=-\lambda^2$, $w_0=-4\bar\eta^2\lambda$, with
+   The equivalence also covers level 2, which is first-order QS in some flux label. It closes the converse that M150
+   left open. The constants dictionary is exact: $h_F=-\lambda^2$, $w_0=-4\bar\eta^2\lambda$, with
    $\lambda=(\iota_0-N)/G_0$.
 2. **Group 0: NONE.** No published statement implies (N). The newest related work is Dai, Zhang and Wu,
    arXiv:2612.03976 (2 Dec 2026), on local rigidity of quasi-axisymmetry near a circular axis (vacuum included). It is
@@ -368,13 +370,14 @@ the constants above.
   $w_0=2i(K\bar g-\bar Kg)=-4\nu$.
 
 **Result D (exact rational arithmetic on two random instances, so "numerical" in the labels; `checks/jsl_vs_c3.py`,
-`jsl_derive.py`, `jsl_compare.py` with `.txt`, parser `jsl_parse.py`).** This compares level 3 with printed *local*
+`jsl_derive.py`, `jsl_compare.py`, `jsl_converse.py` with `.txt`, parser `jsl_parse.py`).** This compares level 3 with printed *local*
 equations.
 
 *JSL's equations.* JSL20b, Sec. 3.3 "Second Order Quasisymmetry" (PDF, and the arXiv LaTeX source, from which
 `jsl_parse.py` takes the equations) work in Mercier coordinates $(\rho,\theta,s)$.
 - They impose eq. (31): "$(\mathbf B\cdot\nabla B)_2=F_0[(\nabla\psi\times\nabla B)\cdot\mathbf B]_2+F_1[(\nabla\psi
-  \times\nabla B)\cdot\mathbf B]_1$". The first harmonics then give "$F_1=0$".
+  \times\nabla B)\cdot\mathbf B]_1$". Then: "The cos θ and sin θ first Fourier modes in Eq. (31) are multiplied by
+  $F_1$, which yields $F_1=0$".
 - Eqs. (32) and (33) give $\phi_{33}^{c,s}$. Eq. (34) is "an additional constraint equation for $\psi_{31}$". Eq. (35)
   is "$\Psi_3'=M_3\Psi_3+M_4$", with $M_3$ in eq. (36) and the rows of $M_4$ in App. A.
 - "Second order quasisymmetry can then be achieved by simultaneously solving the set of five equations in Eqs. (34)
@@ -397,8 +400,8 @@ and $\sigma$ are the same. JSL's $\psi$ is $\pi$ times the $\psi$ of `jsl_derive
   for both controls, with $O(1)$ residuals from the fourth order on.
 
 *Independent derivation (`jsl_derive.py`).*
-- It uses $\nabla^2\phi=0$, $\nabla\phi\cdot\nabla\psi=0$ and eq. (31) in the metric $d\rho^2+\rho^2d\omega^2+h^2ds^2$,
-  with every third-order unknown left free.
+- It uses $\nabla^2\phi=0$, $\nabla\phi\cdot\nabla\psi=0$ and eq. (31) in the metric $d\rho^2+\rho^2d\omega^2+h^2ds^2$.
+  $\phi_{31}$ comes from Laplace's equation, and $\phi_{33}^{c,s}$ and all of $\psi_3$ are left free.
 - The first-order checks hold identically, using the Riccati equation:
   - Laplace's equation through $\rho^1$;
   - $\nabla\phi\cdot\nabla\psi$ through $\rho^2$;
@@ -408,8 +411,9 @@ and $\sigma$ are the same. JSL's $\psi$ is $\pi$ times the $\psi$ of `jsl_derive
 
 *Comparison (`jsl_compare.py`).* The derived system reproduces JSL's eqs. (32)-(35) and App. A exactly, on the
 constraint (34), apart from **two typos**:
-- In eq. (30), the $\cos\theta$ coefficient of $\phi_{31}$ is $\pi B_0F_0\sigma-\kappa'/\kappa$, not the printed
-  $\pi B_0F_0-\kappa'/\kappa$. With the printed value, Laplace's equation fails by $\nu(1-\sigma)\kappa/2$. Their
+- In eq. (30) (at $\bar\eta=B_0=1$), the $\cos\theta$ coefficient of $\phi_{31}$ is $\pi B_0F_0\sigma-\kappa'/\kappa$,
+  not the printed $\pi B_0F_0-\kappa'/\kappa$. With the printed value, $\nabla^2\phi$ at order $\rho$ is
+  $\nu\kappa(1-\sigma)\cos\theta$, not 0. Their
   eq. (34) agrees with the corrected value and not with the printed one, so the typo is only in the display.
 - In eq. (36), $M_3[4,3]$, as above.
 

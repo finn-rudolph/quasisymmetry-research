@@ -1,4 +1,4 @@
-STATUS 01:01 | now: final proofread of result.md | since last: Result D extended by the converse near the instances (jsl_converse.py: JSL compat solved by kappa^(6), Jacobian of (b20,b11,b02) -> 5-jet invertible) | next: sync, handback by ~01:30
+STATUS 01:01 | now: done; final sync and handback | since last: result.md proofread (Result D text, header); INBOX empty | next: none (lane finished early, 1.5 h before the limit)
 # M151 notes
 
 Start 2026-12-06 23:39, limit 02:39. Writing from 02:20.
