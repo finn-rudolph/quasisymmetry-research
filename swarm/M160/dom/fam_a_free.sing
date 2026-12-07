@@ -1,0 +1,28 @@
+// M160: Prop. 2 of M148 (type (a)) through the h_FFFF-free combination E3 = R3 - (t^2/6) R5 only.
+// (1) the h_FFFF coefficients of R3..R7 (each row is affine in hFFFF); (2) E_j = R_j - c_j R5 are hFFFF-free;
+// (3) the type-(a) top form of E3 = R3 - t^2/6 R5 is m^5 t^3 c d (c+d)/48 (weights a:1, s:1, m:2, e:3).
+ring R = 0,(z,s,m,a,u,v,e,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/rows_chart.txt"));
+ideal HR = R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+int k; poly cj;
+for (k = 1; k <= 5; k++) {
+  cj = reduce(diff(HR[k], hFFFF), TOR);
+  printf("H row %s: coefficient of hFFFF = %s", k, cj);
+}
+poly c5 = diff(R5_H22, hFFFF);
+// c5 = -1/4 ti^2: c_j = coeff_j / c5, computed as coeff_j * (-4 t^2) on the torus
+for (k = 1; k <= 5; k++) {
+  cj = reduce(diff(HR[k], hFFFF) * (-4*t^2), TOR);
+  poly Ej = reduce(HR[k] - cj*R5_H22, TOR);
+  printf("E_%s = H row %s - (%s) R5: hFFFF-free: %s", k, k, cj, reduce(diff(Ej, hFFFF), TOR) == 0);
+  kill Ej;
+}
+map sb = R, z,s,m,a,(s+m)/2,(s-m)/2,e,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map gr = R, z,s*z,m*z^2,a*z,u,v,e*z^3,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly E3 = R3_H04 - (1/6)*t^2*R5_H22;
+poly g0 = sb(E3); poly g = gr(g0); matrix cf = coeffs(g, z); int n = nrows(cf);
+poly top = reduce(cf[n,1], TOR);
+printf("E3 type (a): top weight %s; top form = %s", n-1, top);
+printf("top form - m^5 t^3 c d (c+d)/48 = %s", reduce(top - (1/48)*m^5*t^3*c*d*(c+d), TOR));

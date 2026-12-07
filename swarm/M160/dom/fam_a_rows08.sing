@@ -1,0 +1,21 @@
+// M160: M148's type (a) family (fam_a.sing) with the rows R0 (6H03 = Xi_4 - hFFF), R1 (W12), R2 (W21) only.
+// Coordinates (a, s = u+v, m = u-v, e), weights a:1, s:1, m:2, e:3. Print the weights and the factored leading
+// forms T0, T1, T2, and the next forms, to see whether rows 0-8 alone exclude a place of type (a).
+ring R = 0,(z,s,m,a,u,v,e,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG),dp;
+option(noredefine);
+ideal TOR = std(ideal(t*ti-1,c*ci-1,d*di-1));
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/rows_chart.txt"));
+map sb = R, z,s,m,a,(s+m)/2,(s-m)/2,e,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+map gr = R, z,s*z,m*z^2,a*z,u,v,e*z^3,t,ti,c,ci,d,di,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly g; matrix cf; int n; int k;
+ideal L = R0_Xi, R1_W12, R2_W21, R3_H04, R5_H22;
+list N = "R0", "R1", "R2", "R3", "R5";
+for (k = 1; k <= 5; k++) {
+  poly lk = L[k];
+  g = sb(lk); g = gr(g); cf = coeffs(g, z); n = nrows(cf);
+  printf("%s: top weight %s", N[k], n-1);
+  "  top form:"; reduce(cf[n,1], TOR);
+  "  next form (weight -1):"; reduce(cf[n-1,1], TOR);
+  kill lk;
+}
+quit;
