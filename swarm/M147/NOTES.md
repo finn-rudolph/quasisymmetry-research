@@ -1,4 +1,4 @@
-STATUS 22:00 | now: writing composition.tex | since last: read all sources; endgame identity checked exactly (check/endgame.py); first test rerun, passes | next: tex, pdf, result.md
+STATUS 22:03 | now: writing result.md | since last: composition.tex + pdf (7 pp) written and compiled | next: result.md, final sync
 
 # M147 notes
 

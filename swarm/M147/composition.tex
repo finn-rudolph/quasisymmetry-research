@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kb}{\bar K}
+\newcommand{\Qb}{\bar Q}
+\newcommand{\gb}{\bar g}
+\newcommand{\Lam}{\Lambda}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Hess}{Hess}
+
+\title{No quasisymmetric vacuum field with a closed elliptic axis:\\ the composition from (T) at $h_F\neq0$}
+\author{Lane M147 of the quasisymmetry swarm (Claude Opus 5.5)}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note writes the top layer of the proof of (N) [2f15dd88] as one text. It proves everything except the
+results quoted in Section~1, each with its hypotheses, which are checked where they are used. It proves a
+stronger statement (Theorem~1): a real quasisymmetric vacuum pair along a closed curve with $W\not\equiv0$ on the
+curve and $h_F\neq0$ has a circular axis with constant data, $h_F>0$, and a Killing witness. (N) follows
+(Corollary~2), because an elliptic axis has $W\neq0$ and $h_F<0$. The algebraic input is (T) at $h_F\neq0$
+[a282cf5c] in the form stated in the graph, with no slope guard and no recovery of the level-five constants.
+\end{abstract}
+
+\section*{0. Setting and results}
+
+Let $\Gamma\subset\R^3$ be an embedded closed $C^1$ curve and $N$ an open neighbourhood of $\Gamma$. A \emph{pair
+along $\Gamma$} is a pair $(\mathbf B,\mathbf u)$ of real $C^2$ vector fields on $N$ with
+\begin{equation}\label{eq:pair}
+\begin{gathered}
+\operatorname{curl}\mathbf B=0,\quad \operatorname{div}\mathbf B=0,\quad \operatorname{div}\mathbf u=0,\quad
+[\mathbf u,\mathbf B]=0,\quad \mathbf u\cdot\mathbf B=1\ \text{on }N;\\
+\mathbf B\neq0\ \text{and tangent to }\Gamma,\quad \mathbf u\parallel\mathbf B\ \text{on }\Gamma .
+\end{gathered}
+\end{equation}
+Put $F=|\mathbf B|^2$, $G=\mathbf B(F)$, $H=\mathbf B(G)$ and $W=\det(\nabla F,\nabla G,\mathbf B)$. Since
+$\operatorname{curl}(\mathbf B\times\mathbf u)=[\mathbf u,\mathbf B]+\mathbf B\operatorname{div}\mathbf u-\mathbf
+u\operatorname{div}\mathbf B=0$ and $\mathbf B\times\mathbf u=0$ on $\Gamma$, there is a $C^3$ function $\psi$ on a
+tube around $\Gamma$ with $d\psi=(\mathbf B\times\mathbf u)\cdot d\mathbf x$ (M126's sign; M24 uses $-\psi$, which
+changes nothing below). $\Gamma$ is \emph{elliptic} if at every $p\in\Gamma$ the Hessian of $\psi$ restricted to the
+normal plane $\Pi_p$ is definite. (N) says: no pair along a closed curve has an elliptic axis.
+
+\begin{theorem}\label{thm:main}
+Assume (T) at $h_F\neq0$ (C4 below). Let $(\mathbf B,\mathbf u)$ be a pair along a closed curve $\Gamma$ with $W(p)\neq0$
+at some $p\in\Gamma$. Then $W$ is a nonzero real constant $w_0$ on $\Gamma$, and the profile constant $h_F$ of
+Proposition~\ref{prop:box} is defined. If $h_F\neq0$, then
+\begin{enumerate}
+\item[(i)] $\Gamma$ is a circle, and its curvature and Frenet quadrupole are constant;
+\item[(ii)] $h_F>0$;
+\item[(iii)] $\mathbf u$ is a Killing field on a neighbourhood of $\Gamma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[(N)]\label{cor:N}
+Assume (T) at $h_F\neq0$. No pair along a closed curve has an elliptic axis.
+\end{corollary}
+
+\begin{proof}
+If $\Gamma$ is elliptic, then $W\neq0$ on $\Gamma$ (Proposition~\ref{prop:field}(c)) and $h_F<0$
+(Proposition~\ref{prop:box}(c)). This contradicts Theorem~\ref{thm:main}(ii).
+\end{proof}
+
+Ellipticity enters only through these two facts. The proof of Theorem~\ref{thm:main} has three parts: the field step
+(Section~2) turns the pair into a real solution of every level of M126's hierarchy on each arc; the trichotomy
+(Section~4) shows that the data are constant on some arc; the endgame (Section~5) shows that constant data on an arc
+of a closed axis force $\tau=0$ and $h_F>0$.
+
+\section*{1. The cited results}
+
+\emph{QS germ} (M126 \S1): an analytic pair satisfying \eqref{eq:pair} near a compact arc $\Gamma_0$ of a field line,
+with $W\neq0$ on $\Gamma_0$; ``$b=1$'' means $|\mathbf B|=1$ on $\Gamma_0$. M126's (S2) gives $H=h(F,G)$ and $W=w(F,G)$
+near $\Gamma_0$, with $h,w$ analytic near the axis value $(1,0)$; Proposition~\ref{prop:box}(a) reproves this. Along $\Gamma_0$ take arclength $s$, a positively oriented
+parallel frame $(T,e_1,e_2)$, $\zeta=y_1+iy_2$ for $x=\gamma(s)+y_1e_1+y_2e_2$, and $K=\kappa_1+i\kappa_2=\kappa
+e^{i\Theta}$ with $T'=\kappa_1e_1+\kappa_2e_2$, $\Theta'=\tau$ (the Frenet torsion). The frame is unique up to a constant
+rotation. For a real field, $\Kb,\Qb,\gb$ are the complex conjugates of $K,Q,g$; in (C3)--(C6) the barred symbols are
+independent (``independent bars''), and \emph{real data} means the specialization bar $=$ complex conjugate, with real
+constants.
+
+\begin{itemize}
+\item[\textbf{(C1)}] \textbf{M126 Lemmas 4.1 and 4.2} (\S4.1; ACCEPTED, M126 REVIEW v3--v4). \emph{Hypotheses:} a QS germ with
+$b=1$. \emph{Statement:} $\chi=s+\sum_{n\ge2}\chi_n$ with $\chi_n=P_n+\frac12(c_n\bar\zeta^n+\bar c_n\zeta^n)$, $P_2=0$,
+$P_n$ divisible by $\zeta\bar\zeta$ with coefficients differential polynomials in $K,c_2,\dots,c_{n-1}$ and conjugates;
+$Q:=c_2$. For $n\ge3$, $c_n$ is a polynomial in $K,c_2,\dots,c_{n-1}$, their derivatives, conjugates, $1/\Kb$ and the
+Taylor coefficients of $w$ of order $\le n-2$ (from the $\bar\zeta^{n-2}$ coefficient $-2in(n-1)\Kb^2c_n+R_n$ of the
+degree-$(n-2)$ part of $W$). \emph{Level $n$}: $H-h(F,G)$ vanishes to order $n-1$ and $W-w(F,G)$ to order $n-2$ along
+$\Gamma_0$.
+
+\item[\textbf{(C2)}] \textbf{M126 Theorem 3(a)} (ACCEPTED, M126 REVIEW v3). \emph{Hypotheses:} a QS germ with $b=1$.
+\emph{Statement:} with $g:=K'+2\Kb Q$ and $h_F:=\partial_Fh(1,0)$,
+\begin{equation}\tag{L2}
+K'=g-2\Kb Q,\qquad g'=h_FK-2\gb Q,\qquad 4\Imag(\Kb g)=w_0:=W|_{\Gamma_0}.
+\end{equation}
+
+\item[\textbf{(C3)}] \textbf{The rows [64f35a61], [c0286807] and the field of X88 \S1} (rows exact, each confirmed by an
+independent engine: M126 REVIEW v4, X73 REVIEW v0; the field exact, X88 REVIEW v7, which also finds it coefficientwise
+equal to M126's and X64's flow). \emph{Hypotheses:} analytic data $K,\Kb,g,\gb,Q,\Qb$ on an arc with independent bars,
+satisfying (L2), the identity $\delta:=K\gb-\Kb g=w_0/(2i)\neq0$, the raw rows of levels $3,4,5$ at fixed constants, and
+$K\Kb Q\Qb\neq0$. \emph{Statement:} put
+\[
+t=\frac1{K\Kb},\quad a=\frac gK,\quad c=\frac{Q\Kb}K,\quad d=\frac{\Qb K}{\Kb},\quad u=\frac{Q'}Q,\quad
+v=\frac{\Qb'}{\Qb},\quad \eta=\frac12\Big(\frac{Q''}Q-\frac{\Qb''}{\Qb}\Big).
+\]
+These do not change under constant frame rotations. Let $M=(\C^*)^3_{t,c,d}\times\C^4_{a,u,v,\eta}$ and
+$\Lam=\C[t^{\pm1},c^{\pm1},d^{\pm1},a,u,v,\eta]$. There are a vector field $D$ on $M$ with components in $\Lam$, whose
+coefficients are polynomials in $\delta$ and the seven lower constants, and eight elements $R_1,\dots,R_8\in\Lam$, with
+coefficients polynomial in $\delta$ and all thirteen constants, namely $6H_{03}=\Xi_4-h_{FFF}$, $W_{12}/i$, $W_{21}/i$,
+$H_{04},H_{13},H_{22},H_{31},H_{40}$ (the \emph{eight fixed-profile rows}), such that
+$P(s):=(t,c,d,a,u,v,\eta)(s)$ satisfies
+\[
+P'=D(P),\qquad R_j(P)=0\quad(j=1,\dots,8).
+\]
+The first four components of $D$ are, with $\sigma=\delta t+2(c-d)$,
+\begin{equation}\label{eq:field}
+Dt=t\big(2(c+d-a)-\delta t\big),\quad Da=h_F-a^2-2\delta tc,\quad Dc=c(u+\sigma),\quad Dd=d(v-\sigma).
+\end{equation}
+($Du,Dv$ come from the level-3 row $\mathcal C_3$ with pivot $16cd/t$, $D\eta$ from $W_{11}$ with pivot $32cd$.) The
+thirteen constants are $h_F,h_{FF},h_{FFF},h_{FFFF}$ (derivatives of $h$ in $F$ at the axis), $\omega_F,\omega_G$,
+$\ell_{FF},\ell_{FG},\ell_{GG}$, $m_{FFF},m_{FFG},m_{FGG},m_{GGG}$ (the derivatives of orders $1,2,3$ of $\log w$); the
+lower seven are $h_F,h_{FF},\omega_F,\omega_G,\ell_{FF},\ell_{FG},\ell_{GG}$. The other derivatives of $h$ are
+determined by these (M126 \S5). The script \texttt{brief/first\_test.py} reruns X88's derivation and asserts that $D$
+and the $R_j$ lie in $\Lam$: only $t,c,d$ are inverted.
+
+\item[\textbf{(C4)}] \textbf{(T) at $h_F\neq0$} [a282cf5c] (exact $|$ ACCEPTED; M142 REVIEW Link~6, X84 REVIEW\_3 addendum~4).
+\emph{Statement:} fix all complex profile values (the lower constants, $w_0$ and the level-five constants) with
+$w_0h_F\neq0$. On the fixed-$w_0$ quotient chart $tcd\neq0$ (that is, $M$) there is no irreducible $D$-invariant
+subvariety $S$ of dimension $\ge2$ on which the eight fixed-profile rows hold in $\C(S)$ and $D$ is nonzero as a
+derivation of $\C(S)$. Here $D$ and the rows are those of (C3); the constants are not normalized (the dilation to
+$\delta=1$ happens inside the proofs of (T), M142 REVIEW Link~4).
+
+\item[\textbf{(C5)}] \textbf{(R5) for algebraic orbits} [c398917b], its part at $h_F\neq0$ (exact $|$ ACCEPTED).
+\emph{Hypotheses:} a solution of levels $\le5$ in the sense of [4033d044] (axis data $(K,g,Q)$ on an arc with $W\neq0$ and
+the constants, with $(H-h(F,G))_m=0$ for $m\le4$ and $(W-w(F,G))_m=0$ for $m\le3$, and $c_3,c_4,c_5$ eliminated by
+(C1)); real data; $w_0\neq0$, $h_F\neq0$; the orbit in the frame quotient $(t,c,d,a,u,v,\eta)$ is algebraic.
+\emph{Conclusion:} the data are Killing: $\kappa$, $\tau$ and the Frenet quadrupole $\tilde Q=Q\Kb/K$ are constant.
+
+\item[\textbf{(C6)}] \textbf{Quadrupole-free axes} [8af2d63b] (exact $|$ ACCEPTED, X73 REVIEW v6). \emph{Hypotheses:} a real
+solution of levels $\le4$ on an arc with $w_0\neq0$ and $Q\equiv0$; any $h_F$. \emph{Conclusion:} the data are Killing:
+$k=K\Kb$ is constant, and so is the frame quotient $(t,a)$.
+
+\item[\textbf{(C7)}] \textbf{M126 Lemma 6.1(ii)} (ACCEPTED, M126 REVIEW v7), used only for Theorem~\ref{thm:main}(iii).
+\emph{Hypotheses:} a QS germ with $b=1$ whose $\kappa,\tau,\tilde Q$ are constant on an arc. \emph{Conclusion:} $\mathbf u$ is
+a Killing field near the arc.
+\end{itemize}
+
+\section*{2. The field step}
+
+\begin{proposition}\label{prop:field}
+Let $(\mathbf B,\mathbf u)$ be a pair along $\Gamma$.
+\begin{itemize}
+\item[(a)] $\mathbf u(F)=\mathbf u(G)=\mathbf u(H)=0$ on $N$. On $\Gamma$: $\mathbf u=\mathbf B/F$, $F=b^2$ is constant, and
+$G=H=0$.
+\item[(b)] $W\mathbf u=\nabla F\times\nabla G$ and $\mathbf u(W)=0$ on $N$, so $W$ is constant on $\Gamma$. If $W\neq0$ on
+$\Gamma$, then $\mathbf u$ is real-analytic on the open set $\{W\neq0\}\supset\Gamma$ and $\nabla F=2b^2\kappa n\neq0$
+on $\Gamma$; in particular $\kappa>0$.
+\item[(c)] If $\Gamma$ is closed and elliptic, then $W\neq0$ on $\Gamma$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) $\mathbf B$ is harmonic, hence analytic. The form $\beta=\mathbf B\cdot d\mathbf x$ is closed, so
+$L_{\mathbf u}\beta=d(\beta(\mathbf u))+\iota_{\mathbf u}d\beta=d(\mathbf u\cdot\mathbf B)=0$, and
+$L_{\mathbf u}\mathbf B=[\mathbf u,\mathbf B]=0$. Hence $\mathbf u(F)=\mathbf u(\beta(\mathbf
+B))=(L_{\mathbf u}\beta)(\mathbf B)+\beta([\mathbf u,\mathbf B])=0$, then $\mathbf u(G)=\mathbf B(\mathbf u(F))+[\mathbf
+u,\mathbf B](F)=0$ and likewise $\mathbf u(H)=0$. On $\Gamma$, $\mathbf u\parallel\mathbf B$ and $\mathbf u\cdot\mathbf
+B=1$ give $\mathbf u=\mathbf B/F$; so $\mathbf B(F)=F\,\mathbf u(F)=0$ there, $F$ is constant along $\Gamma$, $G=0$ on
+$\Gamma$, and $H=\mathbf B(G)=0$ because $\mathbf B$ is tangent.
+
+(b) By (a), $\mathbf u\perp\nabla F,\nabla G$. Where $\nabla F\times\nabla G\neq0$, $\mathbf u=\lambda\nabla F\times\nabla
+G$ and $\mathbf u\cdot\mathbf B=1$ give $\lambda W=1$; where $\nabla F\times\nabla G=0$, $W=0$. So $W\mathbf u=\nabla
+F\times\nabla G$ on $N$, and $0=\operatorname{div}(W\mathbf u)=\mathbf u(W)+W\operatorname{div}\mathbf u=\mathbf u(W)$.
+As $\mathbf u=\mathbf B/F$ is tangent and nonzero on $\Gamma$, $W$ is constant on $\Gamma$. If $W\neq0$ there, $\mathbf
+u=\nabla F\times\nabla G/W$ is analytic where $W\neq0$, and $\nabla F\neq0$ on $\Gamma$. On $\Gamma$ write $\mathbf B=bT$.
+For a vector $v$, $dF(v)=2\mathbf B\cdot\nabla_v\mathbf B=2(\nabla_{\mathbf B}\mathbf B)\cdot v$, because $\nabla\mathbf B$ is
+symmetric ($\operatorname{curl}\mathbf B=0$), and $\nabla_{\mathbf B}\mathbf B=b^2\kappa n$. So $\nabla F=2b^2\kappa n$.
+
+(c) Let $\phi_r$ be the local flow of $\mathbf u$. Since $\mathbf u(F)=0$, $L_{\mathbf u}dF=0$, so $\phi_r^*dF=dF$. By (a),
+$\Gamma$ is a closed orbit of $\mathbf u$. If $\nabla F$ vanished at one point of $\Gamma$, it would vanish on all of
+$\Gamma$; by $\nabla F=2b^2\kappa n$ (whose derivation in (b) does not use $W$) $\kappa\equiv0$, and the closed curve
+$\Gamma$ would be straight. So $\kappa>0$ on $\Gamma$. Next, $\mathbf B\times\nabla\psi=\mathbf B\times(\mathbf
+B\times\mathbf u)=\mathbf B-F\mathbf u$. With $\mathbf u(F)=0$ this gives $G=\mathbf B\cdot\nabla F=(\mathbf
+B\times\nabla\psi)\cdot\nabla F=d\psi(Z)$, where $Z:=\nabla F\times\mathbf B$. On $\Gamma$, $d\psi=0$, so at $p\in\Gamma$,
+$dG_p(v)=\Hess\psi_p(v,Z_p)$, and
+\[
+W(p)=\nabla G\cdot(\mathbf B\times\nabla F)=-dG_p(Z_p)=-\Hess\psi_p(Z_p,Z_p).
+\]
+$Z_p\neq0$ lies in $\Pi_p$, because $\nabla F=2b^2\kappa n\perp\mathbf B$. Definiteness gives $W(p)\neq0$.
+\end{proof}
+
+\begin{remark}
+(c) is M24 Lemma N(a) and the identity of [9307579c]; (b) contains Lemma N(b) and the constancy of $W$ on $\Gamma$, which
+Lemma N does not state (M142 REVIEW, Errors). By (b), \emph{$W\neq0$ at one point of $\Gamma$ implies $W=w_0\neq0$ on
+all of $\Gamma$.}
+\end{remark}
+
+From now on $W\neq0$ on $\Gamma$. The pair $(\mathbf B/b,b\mathbf u)$ satisfies \eqref{eq:pair} with the same $\psi$, and
+$F,G,H,W$ become $F/b^2,G/b^3,H/b^4,W/b^6$. We assume $b=1$; the constant $h_F$ below becomes $h_F/b^2$, so its sign is
+kept.
+
+\begin{proposition}\label{prop:box}
+Let $W\neq0$ on $\Gamma$, $b=1$, and let $A_0\subset\Gamma$ be a compact arc.
+\begin{itemize}
+\item[(a)] On a neighbourhood $U$ of $A_0$, $H=h(F,G)$ and $W=w(F,G)$ with $h,w$ real-analytic near $(1,0)$,
+$h(1,0)=0$, $w(1,0)=w_0$. The Taylor coefficients of $h,w$ at $(1,0)$ do not depend on $A_0$.
+\item[(b)] $d\psi=(h\,dF-G\,dG)/w$ on $U$, and $h_G(1,0)=0$.
+\item[(c)] At $p\in A_0$ the Hessian of $\psi|_{\Pi_p}$ is definite iff $h_F:=\partial_Fh(1,0)<0$. So $\Gamma$ is elliptic iff
+$h_F<0$.
+\item[(d)] On $U$, $(\mathbf B,\mathbf u)$ is a QS germ along $A_0$ with $b=1$. Every level holds. The data are real, and so are
+the thirteen constants and $w_0$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) Near $A_0$, $\mathbf B=\nabla\chi$, and $d\chi\wedge dF\wedge dG=\det(\mathbf B,\nabla F,\nabla G)\,dx=W\,dx\neq0$. So
+$\Phi=(\chi,F,G)$ is a local diffeomorphism along $A_0$; it is injective on $A_0$ ($\mathbf B(\chi)=F>0$), hence on a
+neighbourhood, and its image contains $J\times D$ with $J$ an open interval containing $\chi(A_0)$ and $D$ a disc about
+$(1,0)$. Let $U=\Phi^{-1}(J\times D)$. There $\mathbf u=\partial_\chi$ ($\mathbf u(\chi)=1$, $\mathbf u(F)=\mathbf u(G)=0$),
+and $H,W$ are $\mathbf u$-invariant, so they are functions $h,w$ of $(F,G)$. $h(1,0)=0$ by Proposition~\ref{prop:field}(a).
+For two arcs through a common point $p$, both $h$ equal $H\circ(F,G)^{-1}$ on a small transversal disc at $p$; as
+$\Gamma$ is connected, the germ of $h$ (and of $w$) at $(1,0)$ is the same for all arcs.
+
+(b) $\mathbf B\times(W\mathbf u)=\mathbf B\times(\nabla F\times\nabla G)=H\nabla F-G\nabla G$. Hence
+$d\psi=(h\,dF-G\,dG)/w$. Its differential is $-(\partial_G(h/w)+\partial_F(G/w))\,dF\wedge dG=0$; at $(1,0)$ this reads
+$h_G(1,0)/w_0=0$.
+
+(c) $\mathbf u(\psi)=(\mathbf B\times\mathbf u)\cdot\mathbf u=0$, so $\psi=\tilde\psi(F,G)$ on $U$, and by (b) the Hessian of
+$\tilde\psi$ at its critical point $(1,0)$ is $\operatorname{diag}(h_F,-1)/w_0$. At $p\in A_0$, $dF(\mathbf B)=G=0$,
+$dG(\mathbf B)=H=0$ and $dF\wedge dG\neq0$; so $(F,G)|_{\Pi_p}$ is a local diffeomorphism at $p$, and the Hessian of
+$\psi|_{\Pi_p}$ at its critical point $p$ is the pullback of $\operatorname{diag}(h_F,-1)/w_0$ by an invertible linear map.
+As $w_0$ is real and nonzero, it is definite iff $h_F<0$.
+
+(d) $\mathbf B$ is analytic, $\mathbf u$ is analytic on $U$ (Proposition~\ref{prop:field}(b)), $W\neq0$ on $A_0$, and (a) holds.
+$H-h(F,G)$ and $W-w(F,G)$ vanish identically on $U$, so every level holds. The fields are real: the real expansion of
+$\chi$ gives $\bar c_n=\overline{c_n}$, the real curvature vector gives $\Kb=\overline K$, hence $\gb=\overline g$. The
+functions $h,w$ are real and $w$ has no zero on $D$, so the derivatives of $h$ and of $\log|w|$ are real.
+\end{proof}
+
+\section*{3. The chart and the Riccati identity}
+
+In the situation of Proposition~\ref{prop:box}, (C2) applies on each arc. By $4\Imag(\Kb g)=w_0\neq0$, $K\neq0$ at every
+point, consistently with $\kappa>0$. Put $\omega=w_0/4$, so $\delta=K\gb-\Kb g=-2i\Imag(\Kb g)=w_0/(2i)=-2i\omega$.
+
+\begin{lemma}[the Riccati identity]\label{lem:riccati}
+For real data satisfying (L2) with $w_0\neq0$, write $t=1/\kappa^2$, $a=g/K=x+iy$, $c=Q\Kb/K$. Then
+\begin{equation}\label{eq:riccati}
+y=\omega t,\qquad \tau=\Imag(a-2c),\qquad h_F=x'+|a|^2-2\omega\tau t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$y=\Imag(\Kb g)/\kappa^2=\omega t$. By (L2), $K'/K=a-2c$, and $K'/K=\kappa'/\kappa+i\tau$; so $\tau=\Imag(a-2c)$. Again by
+(L2), and with $\gb Q/K=\bar a\,c$,
+\[
+a'=\frac{g'}K-a\frac{K'}K=h_F-2\bar ac-a(a-2c)=h_F-a^2+2c(a-\bar a)=h_F-a^2+4i\omega tc .
+\]
+The real part is $x'=h_F-x^2+\omega^2t^2-4\omega t\Imag c$, and $2\Imag c=\omega t-\tau$.
+\end{proof}
+
+This is the second equation of \eqref{eq:field} with $\delta=-2i\omega$. In M126's variable $z=-\bar a/\omega$ (real part
+$-x/\omega$, imaginary part $1/\kappa^2>0$) the identity reads $\omega(\Real z)'+2\omega\tau/\kappa^2=\omega^2|z|^2-h_F$,
+the real part of M126 Theorem 3(b). On a closed axis the average of \eqref{eq:riccati} over $\Gamma$ (with $\langle
+x'\rangle=0$) is the loop identity (LM) of [4e61c220]; \eqref{eq:riccati} is its pointwise form. It is checked symbolically from \eqref{eq:field} in \texttt{check/endgame.py}; the
+form in $z$ in \texttt{brief/first\_test.py}.
+
+\begin{lemma}[the orbit]\label{lem:orbit}
+In the situation of Proposition~\ref{prop:box}, let $A\subset A_0$ be an arc on which $Q\neq0$. Then
+$P=(t,c,d,a,u,v,\eta)\colon A\to M$ is real-analytic, $P'=D(P)$ and $R_j(P)=0$, with $D$ and $R_j$ taken at the field's
+own constants: real, with $w_0\neq0$.
+\end{lemma}
+
+\begin{proof}
+This is (C3). Its hypotheses: the data are analytic on $A$ (Proposition~\ref{prop:box}(d)); (L2) holds by (C2);
+$\delta=w_0/(2i)\neq0$ by the computation above; the rows of levels $3,4,5$ hold since every level holds; and $K\Kb
+Q\Qb=\kappa^2|Q|^2\neq0$ on $A$.
+\end{proof}
+
+\section*{4. The trichotomy}
+
+\begin{proposition}\label{prop:tri}
+In the situation of Proposition~\ref{prop:box}, assume $h_F\neq0$. Then $A_0$ contains an arc $A$ on which $\kappa$,
+$\tau$, $x=\Real(g/K)$ and $c=\tilde Q$ are constant.
+\end{proposition}
+
+\begin{proof}
+\emph{Case $Q\equiv0$ on $A_0$.} The data on $A_0$ are a real solution of levels $\le4$ with $w_0\neq0$ and $Q\equiv0$
+(Proposition~\ref{prop:box}(d)). By (C6), $t$ and $a$ are constant; $c=0$ and $\tau=\Imag a$. Take $A=A_0$.
+
+\emph{Case $Q\not\equiv0$ on $A_0$.} $Q$ is analytic, so $Q\neq0$ on a subarc $A$, and Lemma~\ref{lem:orbit} gives $P$.
+Let $I=\{f\in\Lam: f\circ P\equiv0\text{ on }A\}$, with all constants at the field's values.
+\begin{itemize}
+\item $I$ is prime: $f\mapsto f\circ P$ is a ring homomorphism from $\Lam$ (where $t,c,d$ go to nonvanishing functions)
+to the complex-valued real-analytic functions on the interval $A$, which form a domain.
+\item $D(I)\subset I$: $(Df)\circ P=(f\circ P)'$ by the chain rule and $P'=D(P)$.
+\item $R_1,\dots,R_8\in I$ by Lemma~\ref{lem:orbit}.
+\end{itemize}
+Let $S\subset M$ be the zero set of $I$: an irreducible $D$-invariant subvariety with $\C(S)=\operatorname{Frac}(\Lam/I)$,
+containing $P(A)$, on which the eight rows hold in $\C(S)$. If $P$ is constant, $S$ is a point. If $P$ is not constant,
+some coordinate $y$ has $(Dy)\circ P=(y\circ P)'\not\equiv0$, so $Dy\notin I$ and $D\neq0$ on $\C(S)$; and $\dim S\ge1$.
+\begin{itemize}
+\item $\dim S\ge2$ is impossible by (C4): the profile values are the field's own, complex numbers with $w_0h_F\neq0$, and
+$S$ has all the properties that (C4) excludes.
+\item If $\dim S=1$, the orbit $P(A)$ lies in the curve $S$, so it is algebraic in the frame quotient
+$(t,c,d,a,u,v,\eta)$. The data are a real solution of levels $\le5$ with $w_0\neq0$ and $h_F\neq0$. By (C5) $\kappa$, $\tau$
+and $\tilde Q=c$ are constant on $A$. Then $Dt=0$, and the imaginary part of $Da$ in the proof of
+Lemma~\ref{lem:riccati}, $\omega Dt=\Imag(Da)=-2\omega t x+4\omega t\Real c$, gives $x=2\Real c$, constant.
+\item If $\dim S=0$, $P$ is constant on $A$, so $t,a,c$ are constant, hence $\kappa$, $x$ and $\tau=\Imag(a-2c)$.\qedhere
+\end{itemize}
+\end{proof}
+
+(In the case $\dim S=1$, (C5) in fact makes $P$ constant, $u=-v=2i\tau$, $\eta=0$, so this case does not occur. The
+proof does not need this.)
+
+\section*{5. The endgame}
+
+\begin{proposition}\label{prop:end}
+Let $(\mathbf B,\mathbf u)$ be a pair along a closed curve $\Gamma$ with $W\neq0$ on $\Gamma$ and $b=1$. If $\kappa$,
+$\tau$ and $x$ are constant on an arc $A\subset\Gamma$, then $\kappa$ is constant and $\tau=0$ on $\Gamma$, $\Gamma$ is a
+circle of radius $1/\kappa$, and
+\[
+h_F=x^2+\omega^2/\kappa^4>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+$\Gamma$ is a periodic orbit of the analytic field $\mathbf B$, so its arclength parametrization $\gamma\colon\R/L\mathbb
+Z\to\R^3$ is analytic. Since $\kappa>0$ on $\Gamma$ (Proposition~\ref{prop:field}(b)), the Frenet frame $(T,n,m)$ and
+$\tau$ are analytic on $\R/L\mathbb Z$. $\kappa$ and $\tau$ are constant on $A$, hence on the connected curve $\Gamma$.
+With $T'=\kappa n$, $n'=-\kappa T+\tau m$, $m'=-\tau n$, the vector $V=\tau T+\kappa m$ has $V'=\tau\kappa n-\kappa\tau
+n=0$. So
+\[
+\tau L=\int_0^LV\cdot T\,ds=V\cdot\big(\gamma(L)-\gamma(0)\big)=0,
+\]
+and $\tau=0$. Then $m$ is constant, $\Gamma$ is planar with constant curvature, and $\gamma+n/\kappa$ is constant: a
+circle. On $A$, $x'=0$ and $\tau=0$, and \eqref{eq:riccati} gives $h_F=x^2+\omega^2t^2>0$, since $\omega\neq0$ and $t>0$.
+\end{proof}
+
+\section*{6. Proof of Theorem 1}
+
+By Proposition~\ref{prop:field}(b), $W=w_0\neq0$ on $\Gamma$. Normalize $b=1$; this changes neither the circle, nor the
+Killing property, nor the sign of $h_F$. Proposition~\ref{prop:box} defines $h_F$. Let $h_F\neq0$ and choose a compact
+arc $A_0\subset\Gamma$. Proposition~\ref{prop:tri} gives an arc $A\subset A_0$ on which $\kappa,\tau,x,\tilde Q$ are
+constant. Proposition~\ref{prop:end} gives (ii) and the circle in (i). The Frenet quadrupole
+$\tilde Q=\frac12(\chi_{nn}+i\chi_{nm})$ is analytic on $\Gamma$ (the Frenet frame is) and constant on $A$, hence on
+$\Gamma$. For (iii), apply (C7) on $A$: the restriction to $U$ is a QS germ with $b=1$ (Proposition~\ref{prop:box}(d)) and
+$\kappa,\tau,\tilde Q$ are constant on $A$, so $\mathbf u$ is Killing near $A$. The strain $\operatorname{sym}\nabla\mathbf u$
+is analytic on the connected component of $\{W\neq0\}$ containing $\Gamma$ (Proposition~\ref{prop:field}(b)) and vanishes on
+an open subset, so it vanishes there. \qed
+
+\medskip
+By M24 Lemma K, $\mathbf u$ then generates the rotations about the axis of the circle; this is not needed.
+
+\section*{7. Remarks}
+
+\textbf{What the argument uses, and where.}
+\begin{itemize}
+\item \emph{Ellipticity}: twice, in Corollary~\ref{cor:N} ($W\neq0$, $h_F<0$).
+\item \emph{Reality}: $K\Kb=\kappa^2>0$, so the chart point exists; the hypotheses of (C5) and (C6); the endgame, a closed
+curve in Euclidean space. The constants may be complex in (C4), which is how (C4) is stated.
+\item \emph{Closedness}: in Proposition~\ref{prop:field}(c) and Proposition~\ref{prop:end} only. Sections~3 and 4 are local:
+Proposition~\ref{prop:tri} on an arc is the real part at $h_F\neq0$ of (R5), [38754102].
+\item \emph{The level-five rows}: only through (C4) and (C5).
+\end{itemize}
+
+\textbf{What it does not use}, compared with M142's nine steps: the slope guard $Da\,Db\neq0$ and the recovery of the
+level-five constants (M142 step~6, [d5aef20e] and the one-slope theorem), because $D$ and the rows are Laurent in
+$t,c,d$ alone (C3); a separate case ``$t$ constant on $S$'' (M142 step~7), because (C4) does not assume that $t$ varies and
+(C5) covers algebraic orbits of constant curvature; [90f798f4] as a direct input, because the stationary case gives
+constant data directly and (C5) already concludes ``Killing''; [9a2c8571], M126 Corollary~3.1, Theorem~3(b) and
+[4e61c220], replaced by Lemma~\ref{lem:riccati} and Proposition~\ref{prop:end}; M126 Proposition~7.1 [7f4c1a9f], because
+$D$ is taken from the raw rows; M24 Lemma N, reproved in Proposition~\ref{prop:field}; M24 Lemma K; [5c076437], replaced
+by (C6), which holds at every sign of $h_F$; and a global chart $(\chi\bmod\text{circulation},F,G)$, replaced by flow boxes
+on arcs.
+
+\textbf{What Theorem~\ref{thm:main} leaves open} for pairs along a closed curve: (a) $W\equiv0$ on $\Gamma$ (by
+Proposition~\ref{prop:field}(b) this is the same as $W=0$ at one point of $\Gamma$); (b) $W\neq0$ and $h_F=0$, the open
+fact (D). At $h_F=0$ the proof above runs unchanged except at $\dim S\ge2$, which is (T) at $h_F=0$ [30ee138c], and at
+$\dim S=1$, which needs the $h_F=0$ branch of [c398917b] (proved, not quoted here). The endgame gives $h_F>0$, a
+contradiction. So (T) at $h_F=0$ implies (D), as M144 REVIEW verdict~5 found (there accepted in outline).
+
+\textbf{Where a counterexample to (N) could still live.} If the text is right, only in an error inside (C1)--(C6): in
+M126's hierarchy and Theorem~3(a), in the rows and the field of (C3), in the case tree of (T), in [c398917b] at
+$h_F\neq0$, or in [8af2d63b].
+
+\end{document}
