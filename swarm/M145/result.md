@@ -26,7 +26,7 @@ to four, $H_{03},W_{12},W_{21},H_{22}$. The certified input for a formal proof o
      - The corollary for (T); the smallest certified input; the hand/machine split; the conventions.
    - **Shared base made explicit.** The base shared with the other engines (level $n$, (D), $w=w_0e^L$, $|B|=1$, the
      parallel frame) is derived in §1–2 from the statement.
-2. **The checker** `hierarchy_check.py` (18 s, 90 MB; a rewrite of `brief/tube5f.py`). Transcript
+2. **The checker** `hierarchy_check.py` (18 s, 0.1 GB; a rewrite of `brief/tube5f.py`). Transcript
    `hierarchy_check.txt`: ALL CHECKS PASS. Every line is tagged with its equation of the text. It builds
    everything before reading the files, prints their sha256, and imports no code, row or multipole of M126, X64
    or X73. Exact, over $\mathbb Q(i)$, Laurent in $K,\bar K$.

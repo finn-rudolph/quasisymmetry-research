@@ -1,4 +1,4 @@
-STATUS 22:20 | now: final read of hierarchy.md, result.md written | since last: hierarchy.md (243 lines, eqs (1)-(17)) + checker aligned (ALL PASS, 18 s; 4 neg controls fail as stated); genuine rows free of c_5; eight rows <=> four on D-invariant S | next: sync, final check, end
+STATUS 22:20 | now: wrapping up | since last: checker reordered (all symbolic work, incl. (16) with row symbols and (17) no-X5, before the files are read); transcripts regenerated; level-n definition added to text | next: final sync, hand back
 
 # M145 notes
 

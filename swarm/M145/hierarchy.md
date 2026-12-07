@@ -1,6 +1,6 @@
 # The near-axis hierarchy, levels 2 to 5, from the PDE (M145)
 
-Checker: `hierarchy_check.py` (18 s, 90 MB), transcript `hierarchy_check.txt`; negative controls in
+Checker: `hierarchy_check.py` (18 s, 0.1 GB), transcript `hierarchy_check.txt`; negative controls in
 `hierarchy_check_neg.txt`. Each line of the checker starts with the number of the equation below that it checks;
 (1), (2), (5)–(9), (14) are hand only.
 Evidence: internally checked (CLAIM) until a referee reads it.
@@ -51,8 +51,12 @@ $h_{FGGG}=2m_{FFG}+h_Fm_{GGG}+h_F\omega_G^3+3h_F\omega_G\ell_{GG}+\omega_F\ell_{
 $h_{GGGG}=3m_{FGG}+2\omega_G\ell_{FG}+3\omega_F\ell_{GG}+\omega_F\omega_G^2$.
 The free constants through level 5 are thus $h_F,h_{FF},h_{FFF},h_{FFFF}$ and $L$ through order 3.
 
-**Transport identity** (X60 (7), X73 compatibility lemma). With $R:=H-h(F,G)$, $S:=W-w(F,G)$,
-$\{f,g\}:=\det(\nabla f,\nabla g,B)$, and $h_G,w_G$ evaluated at $(F,G)$:
+**Level $n$** (the statement's definition). Put $R:=H-h(F,G)$ and $S:=W-w(F,G)$, with $h,w$ expanded at $(1,0)$,
+and let $f_m$ be the part of $f(\gamma(s)+\xi)$ homogeneous of degree $m$ in $\xi$. Level $n$ is $R_m=0$ for
+$m\le n-1$ and $S_m=0$ for $m\le n-2$, identically in $s$.
+
+**Transport identity** (X60 (7), X73 compatibility lemma). With $\{f,g\}:=\det(\nabla f,\nabla g,B)$ and
+$h_G,w_G$ evaluated at $(F,G)$:
 $$B\cdot\nabla S=h_G\,S+\{F,R\}-w_G\,R. \tag{4}$$
 *Proof.* By (1) and Cartan, $\mathcal L_B(dF\wedge dG\wedge d\chi)=dG\wedge dG\wedge d\chi+dF\wedge dH\wedge d\chi+
 dF\wedge dG\wedge dF=dF\wedge dH\wedge d\chi$. The left side is $\mathcal L_B(W\,d\mathrm{vol})=(B\cdot\nabla W)\,d\mathrm{vol}$

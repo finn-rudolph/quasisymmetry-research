@@ -7,12 +7,14 @@ Every printed line starts with the number of the equation of hierarchy.md that i
   (12) the multipole lemma: pure coefficient of X_n in S_{n-2} is -2n(n-1) i Kb^2; X_n solved
   (11) level 2: F_1, G_1, R_0 = R_1 = S_0 = 0, w_0 = 2i(K gb - Kb g) with D w_0 = 0
   (4)  the transport identity B.grad S = h_G S + {F, R} - w_G R at fibre degrees 0..3 (engine's own series)
-  (15) the leading parts: R_2, R_3, R_4 proportional to F_1^2 once the lower W rows vanish (shapes)
+  (15) the leading parts: R_2 proportional to F_1^2; S_2 = w11 Z Zb after the octupole
+  (16) the transport identity at degrees 1, 2, 3 with SYMBOLS for the rows: linear in the rows, top-row coefficients
+       equal to the hand formula, Lambda_2 = [F_2, R_2] - w0 omG R_2; the solved forms of the text (sympy)
+  (17) W12, W21, H22 built with the quintupole X_5 left free contain no X_5
   --- only from here on are the row files read ---
   (13) C3 and the twelve rows of res_L45.json against the engine, symbolically; sigma-symmetry of the files
-  (16) the transport identity at degrees 1, 2, 3 written on the FILE rows (genuine-row reduction), with the
-       hand coefficients of the top rows
-  (17) the genuine rows W12, W21, H22 do not contain the quintupole: they agree with the files with X_5 left free
+  (16) the identity of (16) with the FILE rows substituted for the symbols: exactly zero at degrees 1, 2, 3
+  (17) the X_5-free W12, W21, H22 equal the files
 
 Self-contained: imports no code, row or multipole of M126, X64 or X73. Exact: coefficients a + I b with a, b in
 Q[jets] (python-flint fmpq_mpoly), u = 1/K, ub = 1/Kb reduced by K u = Kb ub = 1.
@@ -429,6 +431,126 @@ check(s_eq(s_part(R, 2), s_scale(F1sq, C3e * cr(V['u'] ** 2 * V['ub'] ** 2 * fmp
 mixedS2 = {k: v for k, v in s_part(S, 2).items()}
 check(list(mixedS2) == [(1, 1)], '(15)', 'S_2 = w11 Z Zb (pure parts solved)', 'S_2 shape')
 
+# ---------- (16): the transport identity written on the FILE rows
+# R^f = C3 F_1^2/(2K^2Kb^2) + sum H_ab Z^a Zb^b (degrees 3, 4), S^f = W11 Z Zb + W21 Z^2 Zb + W12 Z Zb^2, first with
+# symbols for the rows; the coefficients of the symbols are then multiplied by the file rows (and their D-derivatives)
+Vr = {r: cr(V[r]) for r in ROWS}
+Rsym = s_add(s_scale(F1sq, Vr['rC3'] * cr(V['u'] ** 2 * V['ub'] ** 2 * fmpq(1, 2))),
+             {(a, 3 - a): Vr[f'rH{a}{3 - a}'] for a in range(4)},
+             {(a, 4 - a): Vr[f'rH{a}{4 - a}'] for a in range(5)})
+Ssym = {(1, 1): Vr['rW11'], (2, 1): Vr['rW21'], (1, 2): Vr['rW12']}
+TOPROWS = {1: [], 2: ['rH30', 'rH21', 'rH12', 'rH03', 'rW11', 'rW11d'],
+           3: ['rH40', 'rH31', 'rH22', 'rH13', 'rH04', 'rW21', 'rW12', 'rW21d', 'rW12d']}
+LOWER = {1: ['rC3'], 2: ['rC3', 'rC3d'], 3: ['rC3', 'rC3d', 'rH30', 'rH21', 'rH12', 'rH03', 'rW11', 'rW11d']}
+# hand coefficients (16): [F_1, R] = 2i(K d_Z - Kb d_Zb) R and  D S = S' + 2(Qb Z d_Zb + Q Zb d_Z) S, so the
+# Z^a Zb^b coefficient of  D S_m - [F_1, R_{m+1}]  is, in the top rows:
+Kc, Kbc, Qc, Qbc = cr(Kj), cr(Kbj), cr(Q0), cr(Qb0)
+I2 = C(ZERO, 2 * ONE)
+
+
+def hand_top(m):
+    """{(a, b): {row symbol: coefficient}} of D S_m - [F_1, R_{m+1}] in the top rows"""
+    out = {}
+    if m == 1:
+        return out
+    Rt = {(a, m + 1 - a): f'rH{a}{m + 1 - a}' for a in range(m + 2)}
+    St = {(1, 1): 'rW11'} if m == 2 else ({(2, 1): 'rW21', (1, 2): 'rW12'} if m == 3 else {})
+
+    def add(k, r, c):
+        out.setdefault(k, {})
+        out[k][r] = out[k].get(r, CZERO) + c
+    for (a, b), r in Rt.items():            # -2i K a Z^(a-1) Zb^b + 2i Kb b Z^a Zb^(b-1)
+        if a:
+            add((a - 1, b), r, -(I2 * Kc) * a)
+        if b:
+            add((a, b - 1), r, I2 * Kbc * b)
+    for (a, b), r in St.items():            # S' + 2 Qb b Z^(a+1) Zb^(b-1) + 2 Q a Z^(a-1) Zb^(b+1)
+        add((a, b), r + 'd', cr(ONE))
+        if b:
+            add((a + 1, b - 1), r, Qbc * (2 * b))
+        if a:
+            add((a - 1, b + 1), r, Qc * (2 * a))
+    return out
+
+
+TS = {}
+for m in (1, 2, 3):
+    t = T.transport(Rsym, Ssym, m)
+    used = sorted({r for v in t.values() for r in ROWS if v.has(r)})
+    assert not s_has(t, 'DUMMY', 'DUMMY2'), 'a derivative not provided reached (16)'
+    zero_part = all(C(v.a.compose(*[ZERO if nm in ROWS else gens[j] for j, nm in enumerate(names)]),
+                      v.b.compose(*[ZERO if nm in ROWS else gens[j] for j, nm in enumerate(names)])).iszero()
+                    for v in t.values())
+    check(zero_part and set(used) <= set(TOPROWS[m] + LOWER[m]), f'(16)',
+          f'degree {m}: (4) on symbolic rows is linear in the rows; rows used: {used}', f'rows {used}')
+    ht = hand_top(m)
+    okh = True
+    for k, v in t.items():
+        for r in TOPROWS[m]:
+            c_eng = v.deriv(r)
+            c_hand = ht.get(k, {}).get(r, CZERO)
+            okh &= (c_eng - c_hand).iszero()
+    for k, dct in ht.items():
+        for r, c in dct.items():
+            okh &= (t.get(k, CZERO).deriv(r) - c).iszero()
+    lam = 0                                  # Lambda: what remains of (4) after the top rows
+    for k, v in t.items():
+        for r in TOPROWS[m]:
+            v = v - ht.get(k, {}).get(r, CZERO) * Vr[r]
+        lam += len(v)
+    check(okh, '(16)', f'degree {m}: top-row coefficients = 2i(K d_Z - Kb d_Zb) and S\' + 2(Qb Z d_Zb + Q Zb d_Z) '
+          f'(hand); the lower-row remainder Lambda has {lam} terms',
+          'top-row coefficients differ from the hand formula')
+    if m == 2:                              # the hand form of Lambda_2 = [F_2, R_2] - w0 omG R_2
+        R2s = s_part(Rsym, 2)
+        lam2 = s_add(area(s_part(F, 2), R2s, 2), s_neg(s_scale(R2s, w0 * cr(V['omG']))))
+        top = {}
+        for k in set(t) | set(ht):
+            acc = CZERO
+            for r in TOPROWS[m]:
+                acc = acc + ht.get(k, {}).get(r, CZERO) * Vr[r]
+            top[k] = acc
+        check(s_eq(s_add(top, s_neg(t)), lam2), '(16)', 'degree 2: Lambda_2 = [F_2, R_2] - w0 omG R_2, '
+              'a multiple of C3 alone', 'Lambda_2')
+    TS[m] = (t, used)
+
+# ---------- (16): the solved forms printed in the text (pure algebra on the hand coefficients)
+import sympy as sp
+K_, Kb_, Q_, Qb_, W11_, W11d_, W12_, W21_, W12d_, W21d_, H03_, H22_, Z_, Zb_ = sp.symbols(
+    'K Kb Q Qb W11 W11d W12 W21 W12d W21d H03 H22 Z Zb')
+I_ = sp.I
+H12_ = 3 * Kb_ / K_ * H03_ - I_ / K_ * Q_ * W11_
+H21_ = Kb_ / K_ * H12_ - I_ / (4 * K_) * W11d_
+H30_ = (Kb_ * H21_ - I_ * Qb_ * W11_) / (3 * K_)
+H13_ = (2 * K_ * H22_ + I_ / 2 * (W12d_ + 4 * Q_ * W21_)) / (3 * Kb_)
+H04_ = (K_ * H13_ + I_ * Q_ * W12_) / (4 * Kb_)
+H31_ = (2 * Kb_ * H22_ - I_ / 2 * (W21d_ + 4 * Qb_ * W12_)) / (3 * K_)
+H40_ = (Kb_ * H31_ - I_ * Qb_ * W21_) / (4 * K_)
+eqs = [2 * Q_ * W11_ - 2 * I_ * (K_ * H12_ - 3 * Kb_ * H03_), W11d_ - 4 * I_ * (K_ * H21_ - Kb_ * H12_),
+       2 * Qb_ * W11_ - 2 * I_ * (3 * K_ * H30_ - Kb_ * H21_),
+       2 * Q_ * W12_ - 2 * I_ * (K_ * H13_ - 4 * Kb_ * H04_), W12d_ + 4 * Q_ * W21_ - 2 * I_ * (2 * K_ * H22_ - 3 * Kb_ * H13_),
+       W21d_ + 4 * Qb_ * W12_ - 2 * I_ * (3 * K_ * H31_ - 2 * Kb_ * H22_), 2 * Qb_ * W21_ - 2 * I_ * (4 * K_ * H40_ - Kb_ * H31_)]
+ok = all(sp.simplify(e) == 0 for e in eqs)
+F1_ = K_ * Zb_ + Kb_ * Z_
+z0 = {W11_: 0, W11d_: 0, W12_: 0, W21_: 0, W12d_: 0, W21d_: 0}
+R3_ = sp.Poly(sp.expand(H03_ / K_ ** 3 * F1_ ** 3), Z_, Zb_)
+R4_ = sp.Poly(sp.expand(H22_ / (6 * K_ ** 2 * Kb_ ** 2) * F1_ ** 4), Z_, Zb_)
+ok &= all(sp.simplify(R3_.coeff_monomial(Z_ ** a * Zb_ ** (3 - a)) - [H03_, H12_, H21_, H30_][a].subs(z0)) == 0
+          for a in range(4))
+ok &= all(sp.simplify(R4_.coeff_monomial(Z_ ** a * Zb_ ** (4 - a)) - [H04_, H13_, H22_, H31_, H40_][a].subs(z0)) == 0
+          for a in range(5))
+check(ok, '(16)', 'the solved forms for H12, H21, H30, H13, H04, H31, H40 satisfy (16) with Lambda = 0 and give '
+      'R_3 = (H03/K^3) F_1^3, R_4 = H22/(6K^2Kb^2) F_1^4 when the W rows vanish', 'solved forms')
+
+# ---------- (17): the genuine rows without the quintupole (the comparison with the files follows below)
+Rf, Sf = free5.R, free5.S
+g5 = {'L5_W12': Sf.get((1, 2), CZERO), 'L5_W21': Sf.get((2, 1), CZERO), 'L5_H22': Rf.get((2, 2), CZERO)}
+check(all(not v.has('X5', 'Xb5', 'DUMMY') for v in g5.values()), '(17)',
+      'W12, W21, H22 built with X_5 left free contain no X_5 and no derivative of it', 'genuine rows contain X_5')
+dep = {k: sorted(n_ for n_ in ('X5', 'Xb5', 'DUMMY') if Rf.get(kk, CZERO).has(n_))
+       for k, kk in (('H04', (0, 4)), ('H13', (1, 3)), ('H31', (3, 1)), ('H40', (4, 0)))}
+log('(17)', 'with X_5 free (DUMMY = its derivative):', dep)
+
 # =====================================================================================================
 # ---------- the row files, read only now
 NAMEMAP = {'K0': 'K', 'Kb0': 'Kb', 'u0': 'u', 'ub0': 'ub', 'g0': 'g', 'gb0': 'gb'}
@@ -508,14 +630,6 @@ ok = all((csig(rows[a]) - rows[b]).iszero() for a, b in pairs) and (csig(C3f) - 
 check(ok, '(13)', 'files: sigma(H03) = H30, sigma(H12) = H21, sigma(W12) = W21, sigma(H04) = H40, '
       'sigma(H13) = H31; C3, W11, H22 sigma-invariant', 'sigma-symmetry of the files')
 
-# ---------- (16): the transport identity written on the FILE rows
-# R^f = C3 F_1^2/(2K^2Kb^2) + sum H_ab Z^a Zb^b (degrees 3, 4), S^f = W11 Z Zb + W21 Z^2 Zb + W12 Z Zb^2, first with
-# symbols for the rows; the coefficients of the symbols are then multiplied by the file rows (and their D-derivatives)
-Vr = {r: cr(V[r]) for r in ROWS}
-Rsym = s_add(s_scale(F1sq, Vr['rC3'] * cr(V['u'] ** 2 * V['ub'] ** 2 * fmpq(1, 2))),
-             {(a, 3 - a): Vr[f'rH{a}{3 - a}'] for a in range(4)},
-             {(a, 4 - a): Vr[f'rH{a}{4 - a}'] for a in range(5)})
-Ssym = {(1, 1): Vr['rW11'], (2, 1): Vr['rW21'], (1, 2): Vr['rW12']}
 fileval = {'rC3': C3f, 'rW11': rows['L4_W11'], 'rW21': rows['L5_W21'], 'rW12': rows['L5_W12']}
 for a in range(4):
     fileval[f'rH{a}{3 - a}'] = rows[f'L4_H{a}{3 - a}']
@@ -523,78 +637,9 @@ for a in range(5):
     fileval[f'rH{a}{4 - a}'] = rows[f'L5_H{a}{4 - a}']
 for r in ('rC3', 'rW11', 'rW21', 'rW12'):
     fileval[r + 'd'] = Dc(fileval[r])
-TOPROWS = {1: [], 2: ['rH30', 'rH21', 'rH12', 'rH03', 'rW11', 'rW11d'],
-           3: ['rH40', 'rH31', 'rH22', 'rH13', 'rH04', 'rW21', 'rW12', 'rW21d', 'rW12d']}
-LOWER = {1: ['rC3'], 2: ['rC3', 'rC3d'], 3: ['rC3', 'rC3d', 'rH30', 'rH21', 'rH12', 'rH03', 'rW11', 'rW11d']}
-# hand coefficients (16): [F_1, R] = 2i(K d_Z - Kb d_Zb) R and  D S = S' + 2(Qb Z d_Zb + Q Zb d_Z) S, so the
-# Z^a Zb^b coefficient of  D S_m - [F_1, R_{m+1}]  is, in the top rows:
-Kc, Kbc, Qc, Qbc = cr(Kj), cr(Kbj), cr(Q0), cr(Qb0)
-I2 = C(ZERO, 2 * ONE)
-
-
-def hand_top(m):
-    """{(a, b): {row symbol: coefficient}} of D S_m - [F_1, R_{m+1}] in the top rows"""
-    out = {}
-    if m == 1:
-        return out
-    Rt = {(a, m + 1 - a): f'rH{a}{m + 1 - a}' for a in range(m + 2)}
-    St = {(1, 1): 'rW11'} if m == 2 else ({(2, 1): 'rW21', (1, 2): 'rW12'} if m == 3 else {})
-
-    def add(k, r, c):
-        out.setdefault(k, {})
-        out[k][r] = out[k].get(r, CZERO) + c
-    for (a, b), r in Rt.items():            # -2i K a Z^(a-1) Zb^b + 2i Kb b Z^a Zb^(b-1)
-        if a:
-            add((a - 1, b), r, -(I2 * Kc) * a)
-        if b:
-            add((a, b - 1), r, I2 * Kbc * b)
-    for (a, b), r in St.items():            # S' + 2 Qb b Z^(a+1) Zb^(b-1) + 2 Q a Z^(a-1) Zb^(b+1)
-        add((a, b), r + 'd', cr(ONE))
-        if b:
-            add((a + 1, b - 1), r, Qbc * (2 * b))
-        if a:
-            add((a - 1, b + 1), r, Qc * (2 * a))
-    return out
-
-
+# ---------- (16) on the files: substitute the file rows (and their D-derivatives) for the row symbols
 for m in (1, 2, 3):
-    t = T.transport(Rsym, Ssym, m)
-    used = sorted({r for v in t.values() for r in ROWS if v.has(r)})
-    assert not s_has(t, 'DUMMY', 'DUMMY2'), 'a derivative not provided reached (16)'
-    zero_part = all(C(v.a.compose(*[ZERO if nm in ROWS else gens[j] for j, nm in enumerate(names)]),
-                      v.b.compose(*[ZERO if nm in ROWS else gens[j] for j, nm in enumerate(names)])).iszero()
-                    for v in t.values())
-    check(zero_part and set(used) <= set(TOPROWS[m] + LOWER[m]), f'(16)',
-          f'degree {m}: (4) on symbolic rows is linear in the rows; rows used: {used}', f'rows {used}')
-    ht = hand_top(m)
-    okh = True
-    for k, v in t.items():
-        for r in TOPROWS[m]:
-            c_eng = v.deriv(r)
-            c_hand = ht.get(k, {}).get(r, CZERO)
-            okh &= (c_eng - c_hand).iszero()
-    for k, dct in ht.items():
-        for r, c in dct.items():
-            okh &= (t.get(k, CZERO).deriv(r) - c).iszero()
-    lam = 0                                  # Lambda: what remains of (4) after the top rows
-    for k, v in t.items():
-        for r in TOPROWS[m]:
-            v = v - ht.get(k, {}).get(r, CZERO) * Vr[r]
-        lam += len(v)
-    check(okh, '(16)', f'degree {m}: top-row coefficients = 2i(K d_Z - Kb d_Zb) and S\' + 2(Qb Z d_Zb + Q Zb d_Z) '
-          f'(hand); the lower-row remainder Lambda has {lam} terms',
-          'top-row coefficients differ from the hand formula')
-    if m == 2:                              # the hand form of Lambda_2 = [F_2, R_2] - w0 omG R_2
-        R2s = s_part(Rsym, 2)
-        lam2 = s_add(area(s_part(F, 2), R2s, 2), s_neg(s_scale(R2s, w0 * cr(V['omG']))))
-        top = {}
-        for k in set(t) | set(ht):
-            acc = CZERO
-            for r in TOPROWS[m]:
-                acc = acc + ht.get(k, {}).get(r, CZERO) * Vr[r]
-            top[k] = acc
-        check(s_eq(s_add(top, s_neg(t)), lam2), '(16)', 'degree 2: Lambda_2 = [F_2, R_2] - w0 omG R_2, '
-              'a multiple of C3 alone', 'Lambda_2')
+    t, used = TS[m]
     tot = {}
     for k, v in t.items():
         acc = CZERO
@@ -605,42 +650,9 @@ for m in (1, 2, 3):
     check(not tot, '(16)', f'degree {m}: (4) holds exactly on the file rows (C3.txt, res_L45.json)',
           f'degree {m}: {s_len(tot)} terms on the files')
 
-# ---------- (16): the solved forms printed in the text (pure algebra on the hand coefficients)
-import sympy as sp
-K_, Kb_, Q_, Qb_, W11_, W11d_, W12_, W21_, W12d_, W21d_, H03_, H22_, Z_, Zb_ = sp.symbols(
-    'K Kb Q Qb W11 W11d W12 W21 W12d W21d H03 H22 Z Zb')
-I_ = sp.I
-H12_ = 3 * Kb_ / K_ * H03_ - I_ / K_ * Q_ * W11_
-H21_ = Kb_ / K_ * H12_ - I_ / (4 * K_) * W11d_
-H30_ = (Kb_ * H21_ - I_ * Qb_ * W11_) / (3 * K_)
-H13_ = (2 * K_ * H22_ + I_ / 2 * (W12d_ + 4 * Q_ * W21_)) / (3 * Kb_)
-H04_ = (K_ * H13_ + I_ * Q_ * W12_) / (4 * Kb_)
-H31_ = (2 * Kb_ * H22_ - I_ / 2 * (W21d_ + 4 * Qb_ * W12_)) / (3 * K_)
-H40_ = (Kb_ * H31_ - I_ * Qb_ * W21_) / (4 * K_)
-eqs = [2 * Q_ * W11_ - 2 * I_ * (K_ * H12_ - 3 * Kb_ * H03_), W11d_ - 4 * I_ * (K_ * H21_ - Kb_ * H12_),
-       2 * Qb_ * W11_ - 2 * I_ * (3 * K_ * H30_ - Kb_ * H21_),
-       2 * Q_ * W12_ - 2 * I_ * (K_ * H13_ - 4 * Kb_ * H04_), W12d_ + 4 * Q_ * W21_ - 2 * I_ * (2 * K_ * H22_ - 3 * Kb_ * H13_),
-       W21d_ + 4 * Qb_ * W12_ - 2 * I_ * (3 * K_ * H31_ - 2 * Kb_ * H22_), 2 * Qb_ * W21_ - 2 * I_ * (4 * K_ * H40_ - Kb_ * H31_)]
-ok = all(sp.simplify(e) == 0 for e in eqs)
-F1_ = K_ * Zb_ + Kb_ * Z_
-z0 = {W11_: 0, W11d_: 0, W12_: 0, W21_: 0, W12d_: 0, W21d_: 0}
-R3_ = sp.Poly(sp.expand(H03_ / K_ ** 3 * F1_ ** 3), Z_, Zb_)
-R4_ = sp.Poly(sp.expand(H22_ / (6 * K_ ** 2 * Kb_ ** 2) * F1_ ** 4), Z_, Zb_)
-ok &= all(sp.simplify(R3_.coeff_monomial(Z_ ** a * Zb_ ** (3 - a)) - [H03_, H12_, H21_, H30_][a].subs(z0)) == 0
-          for a in range(4))
-ok &= all(sp.simplify(R4_.coeff_monomial(Z_ ** a * Zb_ ** (4 - a)) - [H04_, H13_, H22_, H31_, H40_][a].subs(z0)) == 0
-          for a in range(5))
-check(ok, '(16)', 'the solved forms for H12, H21, H30, H13, H04, H31, H40 satisfy (16) with Lambda = 0 and give '
-      'R_3 = (H03/K^3) F_1^3, R_4 = H22/(6K^2Kb^2) F_1^4 when the W rows vanish', 'solved forms')
-
-# ---------- (17): the genuine rows without the quintupole
-Rf, Sf = free5.R, free5.S
-g5 = {'L5_W12': Sf.get((1, 2), CZERO), 'L5_W21': Sf.get((2, 1), CZERO), 'L5_H22': Rf.get((2, 2), CZERO)}
-ok = all(not v.has('X5', 'Xb5', 'DUMMY') and (v - rows[k]).iszero() for k, v in g5.items())
-check(ok, '(17)', 'W12, W21, H22 built with X_5 left free contain no X_5 and agree with the files', 'genuine rows')
-dep = {k: sorted(n_ for n_ in ('X5', 'Xb5', 'DUMMY') if Rf.get(kk, CZERO).has(n_))
-       for k, kk in (('H04', (0, 4)), ('H13', (1, 3)), ('H31', (3, 1)), ('H40', (4, 0)))}
-log('(17)', 'with X_5 free (DUMMY = its derivative):', dep)
+# ---------- (17): with the files
+ok = all((v - rows[k]).iszero() for k, v in g5.items())
+check(ok, '(17)', 'W12, W21, H22 built with X_5 left free agree with the files', 'genuine rows differ from the files')
 gen = [('C3', C3f), ('W11', rows['L4_W11']), ('H03', rows['L4_H03']), ('W12', rows['L5_W12']),
        ('H22', rows['L5_H22'])]
 log('(17)', 'genuine rows up to sigma:', {k: len(v) for k, v in gen}, 'total', sum(len(v) for _, v in gen),
