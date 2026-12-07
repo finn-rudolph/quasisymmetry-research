@@ -94,7 +94,7 @@ $\mathbb C(t,x)$, then $\dim S\le1$ (X84 REVIEW l. 83-86, per `lane/table_draft.
   $\overline{tz^2}=4$; and the spin-free $C_3$ face is $h_{FF}+\omega_F+2\omega_G=6+\tfrac32L$, i.e. 9 at $L=2$ (the relation
   quoted from M155's brief, here from the face file).
 
-### 2.4 Entry II for surfaces needs three coefficients only (a reading, not a new computation)
+### 2.4 Entry II for surfaces needs the first coefficients only (a reading, with an exact check)
 
 `alt2.md` l. 28-31 states four coefficient identities "before any case split" on every type-(ii) leaf, with
 $X=x(0)$ the value of $x$ at the pole: $[t^{-5}]W_{12}=-60v_1$, $[t^{-3}]W_{11}=8(3v_1z_0+z_1)$, and
@@ -103,6 +103,19 @@ general point $p$ of the divisor has $X=X(p)$, and $X$ is not constant on the di
 three identities and the type-(ii) normal form of the leaf (`arclength.md` without its last paragraph, X75 REVIEW
 addendum 2026-12-05). The long eliminations of `alt2.md` and the types (i), (iii) are then needed for curves only.
 Evidence: the identities are in an ACCEPTED file; the composition is this lane's and unrefereed.
+
+**Exact check from the statement's rows** (`lane/type_ii_first.py`, `.txt`). It reads the series of M152's generator
+`swarm/M152/gen/curve_ii.py`: canonical type-(ii) chart $t=-p^2/4$, $D=V(p)\,d/dp$, $V=1+v_1p+\dots$,
+$x=x_0+x_1p+\dots$, all constants symbolic. The series file is M152's cache `scratch/M152/curve_ii_eqs_7.pkl`, which
+is not in the repository; a replay needs M152's generator first. Four coefficients:
+
+- $[p^{-4}]R_1=-60v_1$, so $v_1=0$;
+- $[p^0]$ of the $Dx$-equation: $x_0^2+x_1-h_F$;
+- at $v_1=0$: $2\,[p^0](Dv\text{-equation})-\tfrac1{12}[p^{-3}]R_1=x_0^2-x_1$.
+
+The sum of the last two is $2x_0^2-h_F$. So $x_0^2=h_F/2$ at every type-(ii) place, with no $\delta$, no profile
+constant and no case split, at every $h_F$ (at $h_F=0$: $x_0=0$). Exact over $\mathbb Q$, internally checked; it
+agrees with `alt2.md`.
 
 ## 3. The new entry
 
@@ -256,5 +269,7 @@ by about 12% in lines and 26% in words, all of it in the surface half.
   the elliptic argument and give $\bar\ell=2X$ for bounded spin and sub-wall at once. One to two hours.
 - **A shorter wall proof at $h_F=0$.** At $h_F=0$ the stratum of Step 2 is forced also at the wall if one first
   shows $L=2X$ or $L=\tfrac43X$ there; then the even $H$-rows are linear in few unknowns. Half a day.
-- **§2.4 as a certificate:** three coefficients in M152's Laurent chart of type (ii) with $X$ a ring variable;
-  the generator `swarm/M152/gen/curve_ii.py` already computes them. One hour.
+- **§2.4 as a certificate:** the four coefficients are computed (`lane/type_ii_first.py`). Missing: a certificate in
+  M152's format (a short prefix of `swarm/M152/cert/curve_ii_full.json` with the conclusion $2x_0^2=h_F$ instead of
+  the unit ideal), and a referee's reading of the step "the leaf through a general point of the divisor is such a
+  place with $x_0=X(p)$" in [b400eeac]. Under one hour.

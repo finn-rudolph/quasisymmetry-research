@@ -1,0 +1,21 @@
+lowest orders present: {'Da': -1, 'De': -3, 'Dv': -2, 'R0_Xi': -2, 'R1_W12': -5, 'R2_W21': -7, 'R3_H04': -2, 'R4_H13': -4, 'R5_H22': -6, 'R6_H31': -8, 'R7_H40': -10}
+R1_W12[-4] = -60*v1   
+-> v1 = 0
+Da[0] = -hF + x0**2 + x1   
+Dv[-2] = 0   
+Dv[-1] = 0   
+De[-3] = 0   
+De[-2] = 0   
+R0_Xi[-2] = 0   
+R1_W12[-3] = 24*(4*hF*omG*x0 - 8*hF + 2*hFF + 2*omF*x0**2 - 13*x0**2)   
+R2_W21[-7] = 0   
+R2_W21[-6] = 0   
+== the relation between x0 and h_F
+Dv[0] at v1 = 0       = (8*hF*omG*x0 - 21*hF + 4*hFF + 4*omF*x0**2 - 20*x0**2 + 4*x1)/2
+R1_W12[-3] at v1 = 0  = 12*(8*hF*omG*x0 - 21*hF + 4*hFF + 4*omF*x0**2 - 21*x0**2 + 5*x1)
+symbols: ['hF', 'hFF', 'omF', 'omG', 'x0', 'x1']
+2 Dv[0] - R1_W12[-3]/12 = x0**2 - x1   (x1 = dx/dp at the place)
+Da[0] at v1 = 0 = -hF + x0**2 + x1
+2 Dv[0] - R1_W12[-3]/12 + Da[0] = -hF + 2*x0**2
+so x0^2 = h_F/2 at every type-(ii) place: no delta, no profile constant, no case split.
+used: R1_W12[-4] (v1 = 0), Da[0], Dv[0], R1_W12[-3].

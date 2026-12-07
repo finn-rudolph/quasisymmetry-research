@@ -1,4 +1,4 @@
-STATUS 10:15 | now: finished; result.md and subwall.md are final | since last: all five wanted items delivered; sub-wall node closed at every h_F (three derivations), w=1 first test re-derived from the chart rows | next: a referee for subwall.md and for the first test; then the graph (X89-b, R.1 at h_F != 0)
+STATUS 10:19 | now: finished; result.md and subwall.md are final | since last: exact check of the type-(ii) relation 2 x0^2 = h_F from M152's series (result.md 2.4); reread subwall.md against the transcripts | next: a referee for subwall.md and for the first test; then the graph (X89-b, R.1 at h_F != 0)
 
 # M154 notes
 
@@ -55,7 +55,12 @@ transcendental, spin z = 2(c-d) - beta t with a pole of order w in (0,1) in unit
 - Nothing is running; no cluster request.
 - Referee targets, in this order: `subwall.md` (short; the only non-mechanical point is Lemma 1 and the definition of
   mu in Step 3), then the first test with `lane/second/`.
-- Not done: a certificate in M152's format for R.1 (needs a two-scale congruence chart); the three type-(ii)
-  coefficients of result.md 2.4 as a certificate; the leading step of R.0 as a resultant computation (result.md 9).
+- Not done: a certificate in M152's format for R.1 (needs a two-scale congruence chart); the four type-(ii)
+  coefficients of result.md 2.4 as a certificate (they are computed: `lane/type_ii_first.py/.txt`, which reads M152's
+  cache `scratch/M152/curve_ii_eqs_7.pkl`, not in the repository); the leading step of R.0 as a resultant
+  computation (result.md 9).
+- 10:17: one shell command (a python heredoc that edits result.md, no removal in it) was refused by the harness's
+  removal check, which could not parse it. I made the same edit with the file-edit tool and did not resend the
+  command.
 - The graph was not touched (lanes do not edit it). Candidates: a new fact for the sub-wall closure (every h_F, any
   dimension, X transcendental); X89-b; [0d12eb98] 5(b) no longer needed at varying centre for 0 < w < 1.
