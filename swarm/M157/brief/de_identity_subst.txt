@@ -1,0 +1,4 @@
+Du: coefficient of E2 = 1/2*t*c
+terms of 32 De - c d t W11: 138
+after E2 from Du = 0: 0
+for comparison, 32 De after E2 from Du = 0: 137 terms (nonzero, as expected)

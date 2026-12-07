@@ -1,0 +1,26 @@
+m = 1/2, d0=0: nominal orders W11@p^-3, C3@p^-2, Da@p^-2, R0_Xi@p^-3, R1_W12@p^-3, R2_W21@p^-3, R3_H04@p^-4, R4_H13@p^-4, R5_H22@p^-4, R6_H31@p^-4, R7_H40@p^-4; vanishing identically at d0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 0, dim 10; eliminant in (omF, l0, dl, x0): l0+2*x0,omF,154*x0^2+1
+m = 1/2, c0=0: nominal orders W11@p^-3, C3@p^-2, Da@p^-2, R0_Xi@p^-3, R1_W12@p^-3, R2_W21@p^-3, R3_H04@p^-4, R4_H13@p^-4, R5_H22@p^-4, R6_H31@p^-4, R7_H40@p^-4; vanishing identically at c0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 0, dim 10; eliminant in (omF, l0, dl, x0): l0+2*x0,omF,154*x0^2+1
+m = 1/3, d0=0: nominal orders W11@p^-3, C3@p^-2, Da@p^-2, R0_Xi@p^-3, R1_W12@p^-3, R2_W21@p^-3, R3_H04@p^-4, R4_H13@p^-4, R5_H22@p^-4, R6_H31@p^-4, R7_H40@p^-4; vanishing identically at d0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+m = 1/3, c0=0: nominal orders W11@p^-3, C3@p^-2, Da@p^-2, R0_Xi@p^-3, R1_W12@p^-3, R2_W21@p^-3, R3_H04@p^-4, R4_H13@p^-4, R5_H22@p^-4, R6_H31@p^-4, R7_H40@p^-4; vanishing identically at c0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+m = 1/4, d0=0: nominal orders W11@p^-3, C3@p^-2, Da@p^-2, R0_Xi@p^-3, R1_W12@p^-3, R2_W21@p^-3, R3_H04@p^-4, R4_H13@p^-4, R5_H22@p^-4, R6_H31@p^-4, R7_H40@p^-4; vanishing identically at d0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+m = 1/4, c0=0: nominal orders W11@p^-3, C3@p^-2, Da@p^-2, R0_Xi@p^-3, R1_W12@p^-3, R2_W21@p^-3, R3_H04@p^-4, R4_H13@p^-4, R5_H22@p^-4, R6_H31@p^-4, R7_H40@p^-4; vanishing identically at c0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+m = 2/5, d0=0: nominal orders W11@p^-6, C3@p^-4, Da@p^-4, R0_Xi@p^-6, R1_W12@p^-6, R2_W21@p^-6, R3_H04@p^-8, R4_H13@p^-8, R5_H22@p^-8, R6_H31@p^-8, R7_H40@p^-8; vanishing identically at d0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+m = 2/5, c0=0: nominal orders W11@p^-6, C3@p^-4, Da@p^-4, R0_Xi@p^-6, R1_W12@p^-6, R2_W21@p^-6, R3_H04@p^-8, R4_H13@p^-8, R5_H22@p^-8, R6_H31@p^-8, R7_H40@p^-8; vanishing identically at c0=0: none
+   all residuals: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+   without W11: unit ideal = 1, dim -1; eliminant in (omF, l0, dl, x0): 1
+
+[exited with code 0]
