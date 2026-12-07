@@ -20,12 +20,15 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **X89 brief writer** (Agent tool, Opus xhigh, cores 0-13, 6 GB; started 6 Dec 21:07): "N = 0 uniformly" (candidate
   1); the user's point: get rid of the computer-algebra case tree of (T)'s threefold half. Lane setup: in the
   repository, Astra max, cores 0-13, 5 h, cluster. Show the brief to the user before launch.
-- **Not now (the user, 6 Dec):** candidates 6 and 7 (reading checks); candidate C (fresh independent geometric lane)
-  dropped; M141's follow-ups parked.
+- **Q1, Q2** (checking agents, not lanes; Agent tool, Opus xhigh, cores 14-15 shared with S2, 1 GB each; started 6 Dec
+  21:2x): candidates 6 (Question A on flat tubes [d1f7594a]) and 7 ([9ff16166]); prompts and REVIEW.md in
+  `rounds/R17/check_question_A/`, `rounds/R17/check_9ff16166/`. Their graph proposals go to the round's merge.
+- **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
+  M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-13 X89 (brief writer, then the lane), 14-15 S2, 16-19 the orchestrator's.
+- **Cores now:** 0-13 X89 (brief writer, then the lane), 14-15 S2, Q1, Q2 (reading), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
@@ -66,7 +69,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Notes
 
-- Next free IDs: M143 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents).
+- Next free IDs: M143 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.

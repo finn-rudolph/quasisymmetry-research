@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:10 by the orchestrator
+Last updated 2026-12-06 21:25 by the orchestrator
 
 # Round 17: lanes
 
@@ -9,7 +9,9 @@ understandable, simpler and ready to formalize; geometric routes and insight fir
 
 Agents that are not lanes: **S2** (the user, 6 Dec): strategy agent, Opus xhigh, cores 14-15, started 6 Dec 21:07; a
 short LaTeX proof map of (N) (statements, implication diagram, hand vs. computer, length estimate, simplification
-potential, ranked follow-ups) in `rounds/R17/N_proof_map/`.
+potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (the user, 6 Dec): checking agents
+(candidates 6 and 7), Opus xhigh, cores 14-15 shared, started 6 Dec 21:2x; prompts and reviews in
+`rounds/R17/check_question_A/` (Question A on flat tubes [d1f7594a]) and `rounds/R17/check_9ff16166/`.
 
 ## Open items carried over
 
@@ -24,7 +26,7 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`.
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets. Sorted with the user, 5 Dec; 6 Dec: candidate 2 (proof map) became S2,
-6 and 7 wait (the user).
+6 and 7 became Q1 and Q2 (the user).
 
 1. **N = 0 uniformly.** Brief writer for X89 (Astra max) running since 6 Dec 21:07. The generic affine velocity
    fibre is empty at every profile. With X78 verdict 1 (every threefold dominates the positions, ACCEPTED) it excludes all threefolds at once, in place of the X84/X86
@@ -42,14 +44,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 5. **Formalization scoping.** Which parts of the proof fit Lean/mathlib directly, and how a formal proof checks the
    algebraic certificates (polynomial identities via `linear_combination`; Groebner and Hilbert-polynomial certificates
    need a strategy). After S2's proof map.
-6. **Question A on flat tubes [d1f7594a].** Check whether real (R5) at h_F != 0 [38754102] with Killing from the axis
-   on flat tubes [79ea58dd] settles the vacuum area condition on elliptic axes (the R16 record's own composition and
-   the graph merge's remark, both unrefereed). Referee-sized, reading only. [`rounds/R16/RESULTS.md`]
-7. **(N) near the circle without a tube bound [9ff16166].** Verify what (N) [2f15dd88] now gives: its field form
-   (no QS vacuum field near the circle without the tube bound) should follow; its stated equivalent, the circle
-   isolated among level-<=4 solutions without the frequency bound, does not follow from (N). Decide whether the stated
-   equivalence holds; if not, split the fact. Referee-sized, reading only. [R16 record's referee,
-   `rounds/R16/RESULTS_REVIEW.md`; M126 Theorems 12-13]
 
 ## Lanes
 
