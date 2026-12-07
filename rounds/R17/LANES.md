@@ -22,6 +22,8 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
   are **parked** (the user, 6 Dec): off this round's aim.
 - For this round's merge (the user, 6 Dec): a tracked open fact for closed axes with W = 0, the other half of the
   degenerate-axis gap beside (D) (M144 REVIEW, Important 3).
+- For this round's merge, outside the reviews: [d5aef20e]'s consistency remark needs R0 = 0 on the 7-dimensional chart
+  (M150's brief writer; with a random h_FFF the augmented rank is 6).
 - Parked (off aim, pressure): M143's referee proposes the pressure analogue of Question A on flat analytic tubes
   ([5c4e1065] via X82 [256043c4] and real germ rigidity with pressure, (R6_p) [c94dfb8a], (T_p) [0b7ac780]).
 - R16's Next lanes stay in `rounds/R16/LANES.md` (pressure candidates among them); not carried here.
