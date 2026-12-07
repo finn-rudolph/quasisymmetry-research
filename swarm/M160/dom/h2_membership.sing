@@ -1,0 +1,66 @@
+// M160 (Lemma H''): are E_j = R_j - c_j R5 (j = 3,4,6,7) in the differential ideal of R0 (=6 H03), R1 (=W12/i), R2 (=W21/i)?
+// Expected from M145 (16) with K = 1, Kb = 1/t:  E3 = -(t^2/24) R1' - Q ((t^2/6) R2 + (t/4) R1)  mod (R0),
+// R1' the charged derivative D R1 + (a-2c) R1 (charge 1). Test: reduce Z = E3 + (t^2/24) R1' and W = (t^2/6) R2 +
+// (t/4) R1 modulo R0 in eta (R0 has eta^2 coefficient -16 c d t^2, a unit), then find Q with Z~ = Q W~.
+// M148 load.sing, inlined with absolute paths:
+// Singular loader: a ring with the chart, the jets, the inverses and the constants; reads the three files.
+// Usage: from this directory, < "load.sing"; at the start of your own script.
+// Laurent variables: ti = 1/t, ci = 1/c, di = 1/d; reduce modulo std(TOR) to normalize.
+ring R = 0, (t,ti,c,ci,d,di,a,u,v,e,r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+ideal TOR = t*ti-1, c*ci-1, d*di-1;
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/field.txt"));
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/rows_jet.txt"));
+// rows_jet.txt and rows_chart.txt use the same names R0_Xi..R7_H40; the jet forms are kept as J0..J7.
+poly J0 = R0_Xi; poly J1 = R1_W12; poly J2 = R2_W21; poly J3 = R3_H04;
+poly J4 = R4_H13; poly J5 = R5_H22; poly J6 = R6_H31; poly J7 = R7_H40;
+kill R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+// D on polynomials in t,ti,c,ci,d,di,a,u,v,e (the constants have D = 0)
+proc Dx(poly f)
+{
+  poly Dti = -ti^2*D_t; poly Dci = -ci^2*D_c; poly Ddi = -di^2*D_d;
+  return(diff(f,t)*D_t + diff(f,ti)*Dti + diff(f,c)*D_c + diff(f,ci)*Dci + diff(f,d)*D_d + diff(f,di)*Ddi
+         + diff(f,a)*D_a + diff(f,u)*D_u + diff(f,v)*D_v + diff(f,e)*D_e);
+}
+
+ideal STOR = std(TOR);
+poly R0n = reduce(R0_Xi * (-1/16) * ci * di * ti^2, STOR);   // monic in e^2
+proc ered(poly f)
+{
+  f = reduce(f, STOR);
+  matrix cf = coeffs(f, e); int k = nrows(cf) - 1;
+  while (k >= 2) {
+    f = reduce(f - cf[k+1,1] * e^(k-2) * R0n, STOR);
+    cf = coeffs(f, e); k = nrows(cf) - 1;
+  }
+  return(f);
+}
+printf("R0n e^2 coefficient: %s", reduce(coeffs(R0n, e)[3,1], STOR));
+poly R1p = reduce(Dx(R1_W12) + (a - 2*c)*R1_W12, STOR);    // charge 1
+poly R2p = reduce(Dx(R2_W21) - (a - 2*c)*R2_W21, STOR);    // charge -1
+poly E3 = R3_H04 - (1/6)*t^2*R5_H22;
+poly E4 = R4_H13 - (2/3)*t*R5_H22;
+poly E6 = R6_H31 - (2/3)*ti*R5_H22;
+poly E7 = R7_H40 - (1/6)*ti^2*R5_H22;
+// E3, E4 with Q = -t c (found by e3_membership.sing); expected from (16) with K = 1, Kb = 1/t.
+printf("E3 + t^2/24 R1' + t c (t^2/6 R2 + t/4 R1) mod R0: %s terms",
+       size(ered(E3 + (1/24)*t^2*R1p + t*c*((1/6)*t^2*R2_W21 + (1/4)*t*R1_W12))));
+printf("E4 + t/6 R1' + (2/3) t^2 c R2 mod R0: %s terms", size(ered(E4 + (1/6)*t*R1p + (2/3)*t^2*c*R2_W21)));
+printf("E3 - t/4 E4 + t^2 c/4 R1 mod R0 (= R3 - t/4 R4 + t^2 c/4 R1): %s terms",
+       size(ered(E3 - (1/4)*t*E4 + (1/4)*t^2*c*R1_W12)));
+// sigma side: E7 - E6/(4t) - (d/(4t)) R2 = 0 mod R0 (found by the first version). Now E6 = alpha R2' + beta R1:
+printf("E7 - E6/(4t) - d/(4t) R2 mod R0: %s terms", size(ered(E7 - (1/4)*ti*E6 - (1/4)*ti*d*R2_W21)));
+poly X6 = ered(E6); poly Y1 = ered(R1_W12); poly Y2p = ered(R2p); poly Y2 = ered(R2_W21);
+printf("leading: E6~ %s; R2'~ %s; R1~ %s; R2~ %s", lead(X6), lead(Y2p), lead(Y1), lead(Y2));
+list al = 1/6, -1/6, (1/6)*ti, -(1/6)*ti, (1/6)*ti^2, -(1/6)*ti^2, (1/6)*t, -(1/6)*t;
+list be = (2/3)*d*ti, -(2/3)*d*ti, (2/3)*d*ti^2, -(2/3)*d*ti^2, (2/3)*d, -(2/3)*d;
+int i; int j; int n;
+for (i = 1; i <= size(al); i++) {
+  for (j = 1; j <= size(be); j++) {
+    n = size(reduce(X6 + al[i]*Y2p + be[j]*Y1, STOR));
+    if (n == 0) { printf("E6 + (%s) R2' + (%s) R1 = 0 mod R0", al[i], be[j]); }
+  }
+  printf("alpha = %s: smallest remainder size over beta tried: %s", al[i], size(reduce(X6 + al[i]*Y2p, STOR)));
+}

@@ -1,4 +1,4 @@
-STATUS 16:50 | now: per-node table (subagent reads leaves); dominance with rows 0-8 | since last: N=0 with rows 0-8 exact (n0/verify9.py, 60 s); (K3) boundary for rows 0-8 exact; Lemma H'' (h_FFFF-free combos vanish on 9-row S) gives M148 Prop 2 with rows 0-8 | next: leaves table, result.md
+STATUS 16:57 | now: surface leaves with rows 0-8 (X84 (ii), X83 B=4) | since last: Lemma H'' exact on files (all four E_j in (R0,R1,R1',R2,R2')); X84 case (i) closes without H40 (lambda>2, lambda=2); subagent table of leaves; Q=0 complex family is a 9-row curve with Xi_5 varying | next: remaining surface parts, result.md
 
 # M160 notes
 
@@ -39,3 +39,39 @@ STATUS 16:50 | now: per-node table (subagent reads leaves); dominance with rows 
   (`dom/fam_a_rows08.sing`) do not give it directly: T1 = t T2 exactly, and T0, T1 leave a solvable system.
 - (I): X88 proof.md l. 147-151, eta^2 coefficient -16cdt^2 of R0 only. (III): X88 proof.md l. 154-156 uses R0 and
   (K3)'s two directions with a != 0 (rows 0-8 suffice by boundary9); second proof surface.md: C3, W11, H03 only.
+
+## Lemma H'' exact on the files (`dom/h2_membership.sing`, 8 s)
+Modulo R0 (eta-division; R0 is monic in eta^2 up to the unit -16cdt^2), on the Laurent chart ring (M148 rows):
+  E3 = R3 - t^2/6 R5 = -(t^2/24) R1' - t c (t^2/6 R2 + t/4 R1)
+  E4 = R4 - 2t/3 R5  = -(t/6) R1' - (2/3) t^2 c R2
+  E6 = R6 - 2/(3t) R5 = (1/6) R2' + (2d/(3t)) R1
+  E7 = R7 - 1/(6t^2) R5 = E6/(4t) + (d/(4t)) R2
+with R1' = DR1 + (a-2c)R1, R2' = DR2 - (a-2c)R2 (charges +-1). All exact (0 terms). So the four h_FFFF-free
+combinations lie in the ideal of rows 0, 3, 4, 6, 7 (X89 numbering): (16) made explicit, no Lemma K needed.
+Xi_5 := h_FFFF + 4t^2 R5 is h_FFFF-free; on a 9-row invariant S, R_j = c_j (Xi_5 - h_FFFF)/(4t^2).
+
+## Subagent reading of the leaves (17:48 report, read-only; my checks below)
+- M158 map: W30 = W12+W21, W31 = W21-W12 (rows 3, 6); polarized H30 = 8 H03 mod C3, W11; polarized
+  H40 = sum of the five H_{4-a,a} = (8/3) H22 on S; H41..H44 = 0 on S mod rows 0-8. So in the polarized basis the
+  9-row S is: every polarized row except H40 vanishes. H40 alone carries Xi_5.
+- Curve certificates (M152, M155): the finite closings at t=0 use one H coefficient to fix h_FFFF and others for
+  the unit, i.e. they use Xi_5 constant along the curve. The first-exponent alt1 closings use only rows 0-8 after
+  the pivot R3_H04[0] -> hFFFF (reading, not rerun).
+- Pole table [58f63063] (M137): every exclusion uses subsets of {C3, W11, W12+W21, W12-W21}. Constant curvature
+  [90f798f4]: L4_H03, L4_W11, L5_W12, L5_W21 only. M147 top layer: level 5 only through (C4) = (T) and (C5).
+- **Q = 0 over C [8af2d63b] needs H04/H22** (checked, `dom/q0_family.py`, `.txt`, from X73's printed control rows):
+  on X73's complex reducible moving family (h_F = 0, omega_F = 17/4, all level-4 rows identically 0), W12 = W21 = 0
+  identically iff mFFF = 317/32, mFFG = omega_G = 0, mFGG = -5 lGG; there H22 = -(35 delta^2 + 64 hFFFF k^2)/256,
+  H04/H22 = 1/(6k^2). So: a moving curve with H03 = W12 = W21 = 0 on which Xi_5 is not constant. Off X88's chart
+  (Q = 0), complex only. The real Q = 0 case uses level 4 only.
+
+## X84 surface case (i) "log loss carried by Dx" without H40
+- lambda > 2 (`dom/spin9.py`, `.txt`): X84's weighted model (spin_chart.Model(5)); the lowest weighted layers of
+  E^j H30, E^j W30 (j <= 3) alone force a = P = U = V = B = 0 after saturating beta (radical computed). Also
+  without H40 using j <= 2 and H41-H43. H30 alone does not. X84 used H40 at weight 2; without it, weight 3 gives
+  V = 32a^3, weight 4 Bbeta = 96a^4, weight 5 (E^3 H30) gives a = 0.
+- lambda = 2 (`dom/spin9_t0.py`, `.txt`): Model at t = 0 (B = w/t^2 a unit, trace normalized by its (0,-5)
+  layer, so both trace layers present); the residues of E^j H30, E^j W30, j <= 3, generate (1) after saturating
+  B beta. Truncation-stable (maxwt 14 = 18).
+- 0 < lambda < 2: X84's own argument uses only P = 0 (from W30+3H30) and the trace's (-2,-4) layer -40 beta.
+So case (i) holds with rows 0-8 (H03 to order 3 and W12+W21 to order 3, free on an invariant S).

@@ -1,0 +1,52 @@
+// M160: is E3 = R3 - t^2/6 R5 in the differential ideal of R0 (=6 H03), R1 (=W12/i), R2 (=W21/i)?
+// Expected from M145 (16) with K = 1, Kb = 1/t:  E3 = -(t^2/24) R1' - Q ((t^2/6) R2 + (t/4) R1)  mod (R0),
+// R1' the charged derivative D R1 + (a-2c) R1 (charge 1). Test: reduce Z = E3 + (t^2/24) R1' and W = (t^2/6) R2 +
+// (t/4) R1 modulo R0 in eta (R0 has eta^2 coefficient -16 c d t^2, a unit), then find Q with Z~ = Q W~.
+// M148 load.sing, inlined with absolute paths:
+// Singular loader: a ring with the chart, the jets, the inverses and the constants; reads the three files.
+// Usage: from this directory, < "load.sing"; at the start of your own script.
+// Laurent variables: ti = 1/t, ci = 1/c, di = 1/d; reduce modulo std(TOR) to normalize.
+ring R = 0, (t,ti,c,ci,d,di,a,u,v,e,r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+ideal TOR = t*ti-1, c*ci-1, d*di-1;
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/field.txt"));
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/rows_jet.txt"));
+// rows_jet.txt and rows_chart.txt use the same names R0_Xi..R7_H40; the jet forms are kept as J0..J7.
+poly J0 = R0_Xi; poly J1 = R1_W12; poly J2 = R2_W21; poly J3 = R3_H04;
+poly J4 = R4_H13; poly J5 = R5_H22; poly J6 = R6_H31; poly J7 = R7_H40;
+kill R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/rows_chart.txt"));
+ideal ROWS = R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+// D on polynomials in t,ti,c,ci,d,di,a,u,v,e (the constants have D = 0)
+proc Dx(poly f)
+{
+  poly Dti = -ti^2*D_t; poly Dci = -ci^2*D_c; poly Ddi = -di^2*D_d;
+  return(diff(f,t)*D_t + diff(f,ti)*Dti + diff(f,c)*D_c + diff(f,ci)*Dci + diff(f,d)*D_d + diff(f,di)*Ddi
+         + diff(f,a)*D_a + diff(f,u)*D_u + diff(f,v)*D_v + diff(f,e)*D_e);
+}
+
+ideal STOR = std(TOR);
+poly R0n = reduce(R0_Xi * (-1/16) * ci * di * ti^2, STOR);   // monic in e^2
+proc ered(poly f)
+{
+  f = reduce(f, STOR);
+  matrix cf = coeffs(f, e); int k = nrows(cf) - 1;
+  while (k >= 2) {
+    f = reduce(f - cf[k+1,1] * e^(k-2) * R0n, STOR);
+    cf = coeffs(f, e); k = nrows(cf) - 1;
+  }
+  return(f);
+}
+printf("R0n e^2 coefficient: %s", reduce(coeffs(R0n, e)[3,1], STOR));
+poly R1p = reduce(Dx(R1_W12) + (a - 2*c)*R1_W12, STOR);
+poly E3 = reduce(R3_H04 - (1/6)*t^2*R5_H22, STOR);
+poly Z = ered(E3 + (1/24)*t^2*R1p);
+poly W = ered((1/6)*t^2*R2_W21 + (1/4)*t*R1_W12);
+printf("terms: Z~ %s, W~ %s", size(Z), size(W));
+printf("leading: Z~ %s ; W~ %s", lead(Z), lead(W));
+list cand = c*t, -c*t, c, -c, c*ti, -c*ti, d*t, -d*t;
+int k; poly rest;
+for (k = 1; k <= size(cand); k++) {
+  rest = reduce(Z - cand[k]*W, STOR);
+  printf("Q = %s: Z~ - Q W~ has %s terms", cand[k], size(rest));
+}

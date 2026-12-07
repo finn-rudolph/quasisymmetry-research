@@ -1,0 +1,11 @@
+E^0 H30 at t=0: 4 terms, truncation-stable True
+E^1 H30 at t=0: 7 terms, truncation-stable True
+E^2 H30 at t=0: 11 terms, truncation-stable True
+E^3 H30 at t=0: 20 terms, truncation-stable True
+E^0 W30 at t=0: 4 terms, truncation-stable True
+E^1 W30 at t=0: 7 terms, truncation-stable True
+E^2 W30 at t=0: 11 terms, truncation-stable True
+E^3 W30 at t=0: 20 terms, truncation-stable True
+forms used: ['E^0 H30', 'E^1 H30', 'E^2 H30', 'E^3 H30', 'E^0 W30', 'E^1 W30', 'E^2 W30', 'E^3 W30']
+smallest k <= 12 with a^k in the (B beta)-saturated ideal (0 = none): 1
+saturated ideal: 1
