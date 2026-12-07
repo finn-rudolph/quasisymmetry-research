@@ -1,0 +1,27 @@
+PASS det g^-1 = w0^2 on the core
+PASS S(B, e_0) = 0 on the core
+PASS S(B, e_1) = 0 on the core
+PASS S(B, e_2) = 0 on the core
+PASS tr S = 0 on the core
+PASS S block entry 0 is linear in (A', Bc')
+PASS S block entry 1 is linear in (A', Bc')
+PASS S block entry 2 is linear in (A', Bc')
+rank of the map (A', Bc') -> S on the core: 2
+PASS |N| = 1
+PASS |L| = 1
+PASS <N, L> = 0
+PASS <N, B> = 0
+PASS <L, B> = 0
+PASS S_NN = -kappa'/kappa
+PASS S_NL = -sigma'/(2 nu)
+PASS S_LL = kappa'/kappa
+PASS A = 4|K|^2
+PASS Bc = 4 Re(conj(K) g)
+PASS A C - Bc^2 = w0^2 with w0 = 4 Im(conj(K) g)
+PASS sigma = Bc/A = Re(g/K)
+PASS nu = w0/(4 kappa^2) = Im(g/K)
+ALL PASS
+
+real	0m0.751s
+user	0m0.668s
+sys	0m0.053s

@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:32 by the orchestrator
+Last updated 2026-12-06 21:37 by the orchestrator
 
 # Round 17: lanes
 
@@ -20,6 +20,8 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
   round's merge: [df5cb0e8]'s note and [3fc450df] ("p = 19 decides" is wrong as stated), old verdict 5 wrong at
   p = 13; R16's RESULTS.md Sec. 1.3 and Sec. 3 item 6 are outdated on this. Its follow-ups (addendum, Next steps)
   are **parked** (the user, 6 Dec): off this round's aim.
+- Parked (off aim, pressure): M143's referee proposes the pressure analogue of Question A on flat analytic tubes
+  ([5c4e1065] via X82 [256043c4] and real germ rigidity with pressure, (R6_p) [c94dfb8a], (T_p) [0b7ac780]).
 - R16's Next lanes stay in `rounds/R16/LANES.md` (pressure candidates among them); not carried here.
 
 ## Next lanes
@@ -57,5 +59,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
 | X89 | N = 0 uniformly: the generic affine velocity fibre is empty at every profile; a uniform, readable replacement for (T)'s threefold case tree ([866bc8b6]) | in the repository, Astra max, cores 0-13, 6 GB, cluster | 2026-12-06 21:21, 5 h | RUNNING: brief `swarm/X89/BRIEF.md` (first test mod p: fibre empty in 16 cases; obstruction at q0) |
-| M143 | Question A on flat tubes [d1f7594a]: does real (R5) at h_F != 0 with X80's Killing from the axis settle it? (reading check) | in the repository, started as checking agent Q1 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:24) | REFEREE: result: composition ACCEPTED (by hand), A answered yes; referee running (`swarm/M143/`) |
+| M143 | Question A on flat tubes [d1f7594a]: does real (R5) at h_F != 0 with X80's Killing from the axis settle it? (reading check) | in the repository, started as checking agent Q1 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:24) | ENDED: Question A answered yes, composition ACCEPTED (referee; exact through [a282cf5c]); merge: [d1f7594a] proved, a new local-form fact, [79ea58dd]'s citation (M126 Thm 3, not 4) (`swarm/M143/REVIEW.md`). Usage: Q1 194k tokens, 34 tools, 10 min; referee 230k tokens, 47 tools, 12 min |
 | M144 | The status of [9ff16166], (N) near the circle without a tube bound: does (N) give it; is the stated equivalence right? (reading check) | in the repository, started as checking agent Q2 (no brief writer), Opus xhigh, cores 14-15, 1 GB | 2026-12-06 21:14, none (ended 21:28) | REFEREE: result: field form follows from (N), ACCEPTED; equivalence rejected as graph text; split proposed; referee running (`swarm/M144/`) |
