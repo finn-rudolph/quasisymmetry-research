@@ -8,7 +8,7 @@ from radial import Radial
 PARAMS=tuple("g" if p=="omF" else "k" if p=="lFG" else "b" if p=="mFGG" else p for p in own.PROF)
 
 
-def forms(case,position,indices=(0,3,6,1,2)):
+def forms(case,position,indices=(0,3,6,1,2),return_residual=False):
     if case=="first":
         weights=(4,5)
         fn,gn=40,35
@@ -23,6 +23,8 @@ def forms(case,position,indices=(0,3,6,1,2)):
     A,B=rem[1]
     f=r.cut(A*A+A*B*s1-B*B*s0,fn)
     minors={j:r.cut(A*d-B*c,gn) for j,(c,d) in rem.items() if j!=1}
+    if return_residual:
+        return r,f,minors,B
     return r,f,minors
 
 

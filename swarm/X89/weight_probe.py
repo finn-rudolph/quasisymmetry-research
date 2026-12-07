@@ -18,9 +18,8 @@ def inspect(polys, p):
     names = ft.own.HR.names()
     cmd = [singular.ring(p, names), singular.ideal(polys, names, char=p), 'LIB "elim.lib";',
            "ideal B=std(I); ideal H=std(B+ideal(h)); ideal C=std(quotient(B,ideal(h)));",
-           "ideal SA=std(sat(B,ideal(a))[1]);",
            singular.emit("full","hilb(B,1)"), singular.emit("boundary","hilb(H,1)"),
-           singular.emit("quot","hilb(C,1)"), singular.emit("openA","hilb(SA,1)"),
+           singular.emit("quot","hilb(C,1)"),
            "ring s="+str(p)+",(a,u,v,w),dp; map f=r,a,u,v,w,1; ideal A=std(f(I));",
            singular.emit("affine","vdim(A)")]
     res = singular.run("\n".join(cmd), timeout=90, max_rss_gb=2)

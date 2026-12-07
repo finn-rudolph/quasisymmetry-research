@@ -1,40 +1,11 @@
 """Find short homogeneous relations on the universal velocity boundary, following X78."""
 import json
 from collections import defaultdict
-from itertools import product
-from math import comb, gcd, lcm
+from math import gcd, lcm
 
-from flint import fmpq, fmpq_mpoly_ctx, fmpz_mat
-
-from generators import DEGREES, STATE_DEGREES, HERE, data, own
-
-R=fmpq_mpoly_ctx.get(("a","u","v","e","h"))
-RG=fmpq_mpoly_ctx.get(("a","u","v","e","g"))
-
-
-def sources(position=(1,3,5)):
-    boundary=[]
-    state=[]
-    omidx=own.PROF.index("omF")
-    for i,deg in enumerate(DEGREES):
-        b=defaultdict(fmpq)
-        s=defaultdict(fmpq)
-        for (T,C,D,a,u,v,e,*prof),co in data(i):
-            vd=a+u+v+2*e
-            if vd==deg:
-                k=prof[omidx]
-                assert sum(prof)==k
-                for j in range(k+1):
-                    b[a,u,v,e,j]+=co*comb(k,j)*4**(k-j)*16**j
-            if T+C+D+vd==STATE_DEGREES[i]:
-                assert not any(prof)
-                t0,c0,d0=position
-                from weights import UNITS
-                unit=fmpq(t0)**UNITS[i//3]*c0*d0
-                s[a,u,v,e,deg-vd]+=co*fmpq(t0)**T*fmpq(c0)**C*fmpq(d0)**D/unit
-        boundary.append(RG.from_dict(dict(b)))
-        state.append(R.from_dict(dict(s)))
-    return boundary,state
+from flint import fmpz_mat
+from generators import DEGREES,HERE
+from lifts import sources,corrected
 
 
 def monomials(n):
@@ -64,17 +35,6 @@ def kernel(boundary,n):
         k=[int(K[i,j]) for i in range(len(cols))]
         common=gcd(*k)
         yield [[i,*m,c//common] for (i,m),c in zip(cols,k) if c]
-
-
-def corrected(rel,boundary,state):
-    b=RG.constant(0)
-    s=R.constant(0)
-    for i,a,u,v,e,g,c in rel:
-        b+=RG.from_dict({(a,u,v,e,g):c})*boundary[i]
-        if g==0:
-            s+=R.from_dict({(a,u,v,e,0):c})*state[i]
-    assert not b and all(m[-1]>0 for m,c in s.terms())
-    return s//R.gen(4)
 
 
 def main():

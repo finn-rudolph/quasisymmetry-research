@@ -4,8 +4,7 @@ from itertools import product
 
 from flint import fmpq, fmpq_mpoly_ctx
 
-from generators import DEGREES, data, own
-from weights import UNITS
+from generators import DEGREES, UNITS, data, own
 
 
 R = fmpq_mpoly_ctx.get(("t","c","d",*own.PROF))
@@ -128,21 +127,20 @@ def echelon(fs):
     return pivots
 
 
-def main():
-    import argparse
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--centre",choices=["u","v"],default="v")
-    args=ap.parse_args()
-    fs=remove_eta(original(args.centre))
-    print("implicit eta verified, 23 remaining rows", flush=True)
-    for power in (0,1,2):
+def verify(centre):
+    fs=remove_eta(original(centre))
+    print("centre", centre, "implicit eta verified, 23 remaining rows", flush=True)
+    for power in (0,1,2,3):
         extra=[{(0,0,power):ONE}] if power else []
         pivots=echelon([*extra,*fs])
         standard=sorted(set(monomials(3,CUTOFF))-set(pivots),key=order)
         print("extra h power",power,"rank",len(pivots),"dimension",len(standard),
               "standard exponents",standard,flush=True)
-        assert len(standard)=={0:17,1:10,2:16}[power]
+        assert len(standard)=={0:17,1:10,2:16,3:17}[power]
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--centre",choices=["u","v"],default="v")
+    verify(ap.parse_args().centre)

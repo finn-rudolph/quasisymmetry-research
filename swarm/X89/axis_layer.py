@@ -1,11 +1,7 @@
 """Normal to h=0 at q0 in the exceptional case g=k=0, at all positions."""
 from collections import defaultdict
-from math import comb
-
 from flint import fmpq, fmpq_mat, fmpq_mpoly_ctx
-
-from generators import DEGREES,data,own
-from weights import UNITS
+from generators import DEGREES,UNITS,data,own
 
 
 def main():

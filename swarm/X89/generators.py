@@ -4,7 +4,7 @@ import hashlib
 import sys
 from pathlib import Path
 
-from flint import fmpq
+from flint import fmpq, fmpq_mpoly_ctx
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "X88" / "review"))
@@ -13,6 +13,15 @@ import own
 OUT = HERE / "scratch" / "rows"
 DEGREES = tuple(own.TABLE_D[k] + j for k in own.ROWS for j in range(3))
 STATE_DEGREES = tuple(own.TABLE_B[k] + j for k in own.ROWS for j in range(3))
+UNITS = (2, 1, 0, 3, 2, 1, 0, -1)
+
+
+def chart(polynomials, centre):
+    names = polynomials[0].context().names()
+    ring = fmpq_mpoly_ctx.get(tuple(n for n in names if n != centre))
+    values = dict(zip(ring.names(), ring.gens()))
+    values[centre] = ring.constant(1)
+    return [f.compose(*(values[n] for n in names), ctx=ring) for f in polynomials]
 
 
 def data(index):

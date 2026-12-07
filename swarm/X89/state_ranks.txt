@@ -1,0 +1,14 @@
+direction (1, 3, 5) five verified lift sizes [27, 28, 62, 75, 79]
+degree 9, matrix 614 x 420, integer minor 399 x 399, 6297 bits, residue 52346 mod 65521, unsigned sha256 7004a5e8747cee578c8eb3200291b6df6d303eb91c3dc1af1a14fdbe5f10df2a
+degree 10, matrix 555 x 161, integer minor 161 x 161, 2146 bits, residue 3616 mod 65521, unsigned sha256 3b9f1dc473365b0e37e3af9f924795674a375485dfaab9d7218a0448df84aebf
+degree 11, matrix 869 x 203, integer minor 203 x 203, 2564 bits, residue 51101 mod 65521, unsigned sha256 c303cf9240a7902e0f35ae557e7fc2bde31b90fda3f55a5c0f24b9bab4030892
+centre u columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre v columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre a columns 126 dimensions (whole, mod h, h^2, h^3) [9, 2, 4, 6]
+direction (1, 2, 3) five verified lift sizes [27, 28, 62, 75, 79]
+degree 9, matrix 614 x 420, integer minor 399 x 399, 5937 bits, residue 31228 mod 65521, unsigned sha256 9e9d5544dbcafc4baea94ab5177e2acf27fb44d5d25ef00ba39e082ea4da6b29
+degree 10, matrix 555 x 161, integer minor 161 x 161, 2014 bits, residue 63501 mod 65521, unsigned sha256 7609b1dbb72503b028a449300117d3e93692f0df3d26c59dee9d8cac0a922f52
+degree 11, matrix 869 x 203, integer minor 203 x 203, 2411 bits, residue 23074 mod 65521, unsigned sha256 346571a9d070c246065ef79246a5711a13f8af415a04c68f84bcff7808869bec
+centre u columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre v columns 70 dimensions (whole, mod h, h^2, h^3) [17, 10, 16, 17]
+centre a columns 126 dimensions (whole, mod h, h^2, h^3) [9, 2, 4, 6]
