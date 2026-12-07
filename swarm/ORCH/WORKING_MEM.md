@@ -1,20 +1,17 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 15:38.
-
-## Aim of round 18
-
-`rounds/R18/aim.md` (the user's words; agents in the repository read it through `rules/COMMON.md`, independent lanes
+15:38 on merge 032ceac (R17's close). Written 7 Dec 15:43.md` (the user's words; agents in the repository read it through `rules/COMMON.md`, independent lanes
 never get it).
 
 ## Now
 
-- **Running:** nothing. R17 closed (032ceac: graph merge, `rounds/R17/RESULTS.md` with `RESULTS_REVIEW.md`,
-  `STATUS.md`); R18 opened 15:38.
-- **Next:** the big-scope proof-map strategy agent S3 (the user, 7 Dec): propose its prompt to the user and **wait for
-  the user's confirmation before launching**. Every new lane needs the user's go.
-- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Running:** S3, the strategy agent (the user's go 15:42; prompt as proposed plus a rough page estimate of the
+  proof of (N)), Opus xhigh, cores 12-15, 2 GB, 3 h from 15:43; `swarm/.state/S3.agent`; output
+  `rounds/R18/strategy/`. R17 closed (032ceac); R18 opened 15:38.
+- **Next:** when S3 ends: commit its files (not the PDF), tell the user its findings and proposed lanes; every new
+  lane needs the user's go.
+- **Cores:** 0-11 free, 12-15 S3, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -75,5 +72,5 @@ never get it).
 - My own practice: take every time from `date` or git, never estimate (I wrote times up to 30 min off on 7 Dec).
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M158 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M158 (Claude), X90 (Codex), S4 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.

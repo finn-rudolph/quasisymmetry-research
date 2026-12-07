@@ -6,6 +6,10 @@ Last merge commit: `032ceac76b07380b8cb5c481b48a0f269a3b3cb8` (2026-12-07 15:38,
 
 Status: opened 7 Dec 15:38 after round 17's close. The aim (the user): `rounds/R18/aim.md`.
 
+Agents that are not lanes: **S3** (the user, 7 Dec): strategy agent, big-scope proof map for R18's aim (casework
+inventory, conceptual routes, page estimate), Opus xhigh, cores 12-15, 2 GB, 3 h from 15:43, output
+`rounds/R18/strategy/`.
+
 ## Open items carried over
 
 - Parked (the user, 6 Dec): M141's follow-ups (`swarm/M141/REVIEW.md`, addendum); pressure candidates
