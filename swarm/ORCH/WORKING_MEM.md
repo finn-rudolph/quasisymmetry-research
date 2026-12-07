@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 17:58.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 18:09.
 
 ## Aim of round 18
 
@@ -16,12 +16,12 @@ never get it).
   (`swarm/.state/M160-ref.agent`). Then X89-a (the user: after M160) and the M148-a decision. M159 = S3-2: its referee (16:55) rejects the brief writer's
   negative reading (the profile acts by a coordinate change, CLAIM); ended without a lane: fold the readings into X89-a (referee's
   addendum 17:10 agrees); X89-a and M148-a back on the candidate list: X89-a waits
-  for M160 (the user); M148-a to decide after M160. **M162** = S3-7 (meaning of g; the user's go 17:38): brief writer
-  since 17:39, cores 4-7 (`swarm/.state/M162-brief.agent`); planned lane Opus xhigh, 2 GB, 3 h. **M163** (conceptual (T), independent; the user's go 17:56): brief writer since 17:58, cores 12-15 (`swarm/.state/M163-brief.agent`); planned lane Fable xhigh, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h). M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
+  for M160 (the user); M148-a to decide after M160. **M162** = S3-7 (meaning of g and k; the user's go 17:38): lane RUNNING since 18:09, Opus xhigh, cores 4-7, 2 GB, 3 h
+  (`swarm/.state/M162.agent`); the brief writer recommended launch. **M163** (conceptual (T), independent; the user's go 17:56): brief writer since 17:58, cores 12-15 (`swarm/.state/M163-brief.agent`); planned lane Fable xhigh, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h). M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
   S3's form at any degree (exact); M149-b open only in variants and at level 5; closed by the user (17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
   M155-c, M145-a. Closed by the user: M149-b. Waiting: S3-6.
-- **Cores:** 0-3 M158's referee, 4-7 M162's brief writer, 8-11 M160's referee, 12-15 M163's brief writer, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 M158's referee, 4-7 M162, 8-11 M160's referee, 12-15 M163's brief writer, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
