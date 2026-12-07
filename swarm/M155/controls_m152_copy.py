@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Negative controls for check.py (M152).  For each certificate given:
+"""Negative controls for check.py (M152; this copy runs them against swarm/M155/check.py, M155).  For each certificate given:
   1. the certificate as it is: must PASS;
   2. a perturbed row: one monomial added to a canonical polynomial the certificate uses: must FAIL;
   3. a perturbed certificate: the first stored polynomial of an `expect`, `lincomb` or `unit` step changed by +1
@@ -172,7 +172,7 @@ def exploits(certdir):
     out.append(("residual_divided_by_row", c))
     # the referee's nine probes of the addendum (review/exploits2.py; probes 1-6 passed the checker of ae8a770)
     FC = ["D(c) - D_c", "D(d) - D_d", "D(u) - D_u"]
-    qw = (Path(__file__).resolve().parent / "review" / "exploits2_qwrong.txt").read_text().strip()
+    qw = (Path(__file__).resolve().parent.parent / "M152" / "review" / "exploits2_qwrong.txt").read_text().strip()
     c = case("p1_vacuous_coverage_zero_multiplier")
     c["chart"]["define"] = [[n, ("0" if n == "u" else e)] for n, e in c["chart"]["define"]]
     c["chart"]["field_check"] = ["D(t) - D_t", "D(d) - D_d"]
@@ -300,7 +300,7 @@ def main(argv):
                   f"[{'ok' if good else 'WRONG: must fail'}]", flush=True)
             ok &= good
     if "--exploits" in argv:
-        certdir = HERE / "cert"
+        certdir = HERE.parent / "M152" / "cert"   # M155: the exploits are built from M152's certificates
         for name, c in exploits(certdir):
             p2 = tmp / f"exploit_{name}.json"
             p2.write_text(json.dumps(c))

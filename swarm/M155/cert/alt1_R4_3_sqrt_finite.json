@@ -1,0 +1,643 @@
+{
+ "format": "M155/1",
+ "id": "c398917b/alt1/R4/3/sqrt-spin/finite-N8",
+ "node": "c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), square-root spin",
+ "stratum": "a type-(i) place of a D-invariant curve with square-root spin (t^(1/2) w -> W0 != 0), R = 4/3, h_F != 0, dl != 0; x, l, Wt = q w power series in q = t^(1/2) (integral exponents)",
+ "case_split": "[58f63063] (X73's pole table; input, not regenerated) gives at a type-(i) pole of a D-invariant curve: nu(t) > 0, x and l = 2(a-c-d)+dl t bounded with limits X and R X; here the square-root-spin branch t^(1/2) w -> W0 != 0. h_F != 0 gives X != 0, and the dilation of (R2) normalizes X = 1 (hand). The spin value R = 4/3 of this branch is from the table (input). Integral exponents in q = t^(1/2): alt1_R4_3_sqrt_first_exponent.json (PASS: rho - 3). This certificate: coefficients of the residuals through q^6 (each residual through its precision if lower), unit ideal.",
+ "lemma_clause": "E, T, C",
+ "input": {
+  "dir": "../../M146/attach/rows",
+  "sha256": {
+   "field.txt": "6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a",
+   "rows_jet.txt": "bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8"
+  }
+ },
+ "ring": {
+  "vars": [
+   "x1",
+   "x2",
+   "x3",
+   "x4",
+   "x5",
+   "x6",
+   "x7",
+   "x8",
+   "l1",
+   "l2",
+   "l3",
+   "l4",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "W0",
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W7",
+   "W8",
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG",
+   "idl",
+   "iW0"
+  ],
+  "constants": [
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ]
+ },
+ "nonzero": {
+  "dl": "idl",
+  "W0": "iW0"
+ },
+ "chart": {
+  "kind": "laurent",
+  "jets": "twisted",
+  "uniformizer": "q",
+  "ramification": "t = q^2: q = t^(1/2) chosen by Hensel; the first-exponent certificate alt1_R4_3_sqrt_first_exponent.json shows that x, l, Wt have only integral exponents in q, so q is a uniformizer (nu(q) = 1, nu(t) = 2)",
+  "D_form": "D(t) = -l t, so D(q) = -l q/2; l(0) = R (spin), x(0) = 1 (dilation); w = c - d = Wt/q^1",
+  "series": {
+   "x": {
+    "val": 0,
+    "coeffs": [
+     "1",
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6",
+     "x7",
+     "x8"
+    ]
+   },
+   "l": {
+    "val": 0,
+    "coeffs": [
+     "4/3",
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l6",
+     "l7",
+     "l8"
+    ]
+   },
+   "Wt": {
+    "val": 0,
+    "coeffs": [
+     "W0",
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W5",
+     "W6",
+     "W7",
+     "W8"
+    ]
+   }
+  },
+  "D_uniformizer": "-l*q/2",
+  "define": [
+   [
+    "t",
+    "q^2"
+   ],
+   [
+    "w",
+    "Wt/q^1"
+   ],
+   [
+    "c",
+    "(x - l/2 + w)/2"
+   ],
+   [
+    "d",
+    "(x - l/2 - w)/2"
+   ],
+   [
+    "a",
+    "x - dl*t/2"
+   ]
+  ],
+  "field_check": [
+   "D(t) - D_t",
+   "D(c) - D_c",
+   "D(d) - D_d"
+  ]
+ },
+ "residuals": [
+  {
+   "name": "R0_Xi",
+   "basic": "R0_Xi",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "R1_W12",
+   "basic": "R1_W12",
+   "clear": [
+    0,
+    0,
+    1
+   ],
+   "scale": "1",
+   "orders": [
+    -1,
+    4
+   ]
+  },
+  {
+   "name": "R2_W21",
+   "basic": "R2_W21",
+   "clear": [
+    0,
+    0,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    -1,
+    4
+   ]
+  },
+  {
+   "name": "R3_H04",
+   "basic": "R3_H04",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "R4_H13",
+   "basic": "R4_H13",
+   "clear": [
+    0,
+    0,
+    1
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "R5_H22",
+   "basic": "R5_H22",
+   "clear": [
+    0,
+    0,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "R6_H31",
+   "basic": "R6_H31",
+   "clear": [
+    0,
+    0,
+    3
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "R7_H40",
+   "basic": "R7_H40",
+   "clear": [
+    0,
+    0,
+    4
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "C3",
+   "basic": "D(u) - D_u",
+   "clear": [
+    1,
+    1,
+    1
+   ],
+   "scale": "-1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "Cv",
+   "basic": "D(v) - D_v",
+   "clear": [
+    1,
+    1,
+    1
+   ],
+   "scale": "-1",
+   "orders": [
+    0,
+    5
+   ]
+  },
+  {
+   "name": "W11",
+   "basic": "D(e) - D_e",
+   "clear": [
+    2,
+    2,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    -1,
+    4
+   ]
+  },
+  {
+   "name": "Da",
+   "basic": "D(a) - D_a",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    6
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "op": "pivot",
+   "eq": "Da[6]",
+   "var": "x6",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "Da[1]",
+   "var": "x1",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "Da[0]",
+   "var": "hF",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "Da[5]",
+   "var": "x5",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "Da[3]",
+   "var": "W2",
+   "unit": "dl^1",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "Da[2]",
+   "var": "x2",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "R3_H04[0]",
+   "var": "hFFFF",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "C3[0]",
+   "var": "hFF",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "Da[4]",
+   "var": "x4",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "C3[1]",
+   "var": "W1",
+   "unit": "W0^1",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "R0_Xi[0]",
+   "var": "hFFF",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "W11[0]",
+   "var": "lFF",
+   "unit": "W0^1*dl^1",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "R5_H22[1]",
+   "var": "mFFF",
+   "unit": "W0^1*dl^1",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "W11[1]",
+   "var": "lFG",
+   "unit": "W0^4*dl^2",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "C3[3]",
+   "var": "W3",
+   "unit": "W0^3",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "C3[5]",
+   "var": "W5",
+   "unit": "W0^5",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "R1_W12[1]",
+   "var": "mFFG",
+   "unit": "W0^4*dl^2",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "C3[4]",
+   "var": "W4",
+   "unit": "W0^5",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "W11[2]",
+   "var": "lGG",
+   "unit": "W0^7*dl^3",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "R1_W12[2]",
+   "var": "mFGG",
+   "unit": "W0^8*dl^4",
+   "strip_units": true
+  },
+  {
+   "op": "pivot",
+   "eq": "R5_H22[4]",
+   "var": "mGGG",
+   "unit": "W0^11*dl^5",
+   "strip_units": true
+  },
+  {
+   "op": "drop_zero"
+  },
+  {
+   "op": "split",
+   "kind": "factors",
+   "eq": "W11[-1]",
+   "factors": [
+    [
+     "W0 - 1",
+     1
+    ],
+    [
+     "W0 + 1",
+     1
+    ]
+   ],
+   "branches": [
+    [
+     {
+      "op": "pivot",
+      "eq": "[W0 - 1=0]",
+      "var": "W0",
+      "strip_units": true
+     },
+     {
+      "op": "drop_zero"
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[1]",
+      "var": "l1",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R1_W12[0]",
+      "var": "omF",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[2]",
+      "var": "l2",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "C3[2]",
+      "var": "omG",
+      "unit": "dl^2",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[3]",
+      "var": "x3",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "W11[4]",
+      "var": "l5",
+      "unit": "dl^1",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R3_H04[3]",
+      "var": "l3",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[4]",
+      "var": "l4",
+      "unit": "dl^1",
+      "strip_units": true
+     },
+     {
+      "op": "drop_zero"
+     },
+     {
+      "op": "keep",
+      "eqs": [
+       "R7_H40[3]"
+      ]
+     },
+     {
+      "op": "unit",
+      "cofactors": {
+       "R7_H40[3]": "-5239/1715"
+      }
+     }
+    ],
+    [
+     {
+      "op": "pivot",
+      "eq": "[W0 + 1=0]",
+      "var": "W0",
+      "strip_units": true
+     },
+     {
+      "op": "drop_zero"
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[1]",
+      "var": "l1",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R1_W12[0]",
+      "var": "omF",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[2]",
+      "var": "l2",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "C3[2]",
+      "var": "omG",
+      "unit": "dl^2",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[3]",
+      "var": "x3",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "W11[4]",
+      "var": "l5",
+      "unit": "dl^1",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R3_H04[3]",
+      "var": "l3",
+      "strip_units": true
+     },
+     {
+      "op": "pivot",
+      "eq": "R0_Xi[4]",
+      "var": "l4",
+      "unit": "dl^1",
+      "strip_units": true
+     },
+     {
+      "op": "drop_zero"
+     },
+     {
+      "op": "keep",
+      "eqs": [
+       "R7_H40[3]"
+      ]
+     },
+     {
+      "op": "unit",
+      "cofactors": {
+       "R7_H40[3]": "-5239/1715"
+      }
+     }
+    ]
+   ]
+  }
+ ]
+}

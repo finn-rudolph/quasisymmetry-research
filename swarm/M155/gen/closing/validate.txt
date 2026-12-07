@@ -1,0 +1,7 @@
+  [R2] 1 = sum(cofactor * generator) over 9 generators: OK (5887 cofactor terms)
+R=2: VALID; 44 equations from fin_R2w_N3.txt; 263278 bytes; 0.5 s; stats {"identities": 1, "identity_terms": 5887, "pivots": 15, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0}
+  [R1/48*w0^2 + 13*w0*dl - 246=0/dl - 36=0] 1 = sum(cofactor * generator) over 6 generators: OK (54 cofactor terms)
+  [R1/48*w0^2 + 13*w0*dl - 246=0/dl + 36=0] 1 = sum(cofactor * generator) over 6 generators: OK (54 cofactor terms)
+  [R1/48*w0^2 + 13*w0*dl - 246!=0] 1 = sum(cofactor * generator) over 4 generators: OK (6 cofactor terms)
+R=1: VALID; 44 equations from fin_R1w_N3.txt; 383400 bytes; 0.7 s; stats {"identities": 3, "identity_terms": 114, "pivots": 17, "recomputations": 11, "branches": 3, "expectations": 0, "splits": 2}
+ALL VALID

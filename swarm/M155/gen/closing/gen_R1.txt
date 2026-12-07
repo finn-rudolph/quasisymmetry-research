@@ -1,0 +1,13 @@
+after unit pivots: (25, 6676)
+  g0 (level <= 1): 7 terms, dl^2, multipliers 1322 chars; pivot lFF unit dl^2; (25, 4289)
+  g1 (level <= 1): 8 terms, dl^4, multipliers 307883 chars; pivot lFG unit dl^2; (25, 3772)
+  g2 (level <= 1): 11 terms, dl^3, multipliers 13958 chars; pivot lGG unit dl^2; (25, 4015)
+  g3 (level <= 1): 4 terms, dl^1, multipliers 341 chars; pivot omF unit dl^1; (25, 1606)
+after level-1 derived pivots: (25, 1606, ['dl', 'mFFG', 'mFGG', 'mGGG', 'omG', 'w0', 'x2']); every level-1 equation is a multiple of q
+q != 0: closed, 4 cofactors, 136 chars
+q = 0: reduced mod q: (17, 838, ['dl', 'mFFG', 'mFGG', 'mGGG', 'omG', 'w0', 'x2'])
+q = 0: U degree 12, V degree 24, gcd (1, [(dl - 36, 2), (dl + 36, 2)])
+q = 0: split on the factors of the gcd: [(dl - 36, 2), (dl + 36, 2)]
+  factor dl - 36: lift 6 cofactors, 4234 chars
+  factor dl + 36: lift 6 cofactors, 4192 chars
+wrote closing_R1.json: 383400 bytes; 2.1 s

@@ -1,0 +1,24 @@
+CERTIFICATE alt1_R2_finite.json: c398917b/alt1/R2/finite-N3  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer p, D(p) = series of valuation 1, precision 5
+  genericity: d(c,d,a)/d(x,l,w) has determinant 1/4*p^0 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: zero through p^4
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  precision cut: residuals computed with t + O(p^5) (exact data beyond the field checks)
+  R0_Xi: 245 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R1_W12: 583 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R2_W21: 558 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  R3_H04: 1237 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R4_H13: 1257 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R5_H22: 1248 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R6_H31: 1123 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  R7_H40: 1094 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.1 s)
+  C3: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Cv: 31 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  W11: 111 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  Da: 4 twisted terms; valuation >= 0, precision 4; p^0..p^3 (0.0 s)
+  [root] 1 = sum(cofactor * generator) over 9 generators: OK (5887 cofactor terms)
+PASS c398917b/alt1/R2/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series coefficients: x[0] = 1, l[0] = 2; jets: twisted (built by the checker)]: {"identities": 1, "identity_terms": 5887, "pivots": 15, "recomputations": 0, "branches": 1, "expectations": 0, "splits": 0, "seconds": 1.1}
+ALL PASS

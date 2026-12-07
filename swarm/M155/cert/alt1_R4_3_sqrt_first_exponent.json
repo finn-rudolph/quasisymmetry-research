@@ -1,0 +1,395 @@
+{
+ "format": "M155/1",
+ "id": "c398917b/alt1/R4/3/sqrt-spin/first-exponent",
+ "node": "c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin",
+ "stratum": "a type-(i) place of a D-invariant curve with square-root spin (t^(1/2) w -> W != 0) and spin R = 4/3, h_F != 0, dl != 0; the first exponent of x, l, Wt = q w outside the semigroup (q = t^(1/2))",
+ "case_split": "[58f63063] (X73's pole table; input, not regenerated) gives at a type-(i) pole of a D-invariant curve: nu(t) > 0, x and l = 2(a-c-d)+dl t bounded with limits X and R X; here the square-root-spin branch: t^(1/2) w -> W != 0 (w = c - d). h_F != 0 gives X != 0 and the dilation of (R2) normalizes X = 1 (hand, as in the bounded-spin certificates). The spin values R = 4/3, 2 of this branch are from the table (input). Puiseux normal form: q = t^(1/2) (Hensel), x, l, Wt = q w in C[[q^(1/N)]] with x(0) = 1, l(0) = R, Wt(0) = W; D = -l t d/dt = -(l/2) q d/dq. This certificate: the first-exponent step (clause P of lemma_addendum.md) in q.",
+ "lemma_clause": "P (first exponent outside a semigroup; lemma_addendum.md) with T (twisted jets) and E",
+ "input": {
+  "dir": "../../M146/attach/rows",
+  "sha256": {
+   "field.txt": "6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a",
+   "rows_jet.txt": "bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8"
+  }
+ },
+ "ring": {
+  "vars": [
+   "X0",
+   "X1",
+   "X2",
+   "X3",
+   "X4",
+   "X5",
+   "X6",
+   "X7",
+   "L0",
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "Y0",
+   "Y1",
+   "Y2",
+   "Y3",
+   "Y4",
+   "Y5",
+   "Y6",
+   "Y7",
+   "W",
+   "AA",
+   "UU",
+   "WW",
+   "rho",
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG",
+   "idl",
+   "iW"
+  ],
+  "constants": [
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ]
+ },
+ "nonzero": {
+  "dl": "idl",
+  "W": "iW"
+ },
+ "chart": {
+  "kind": "first_exponent",
+  "jets": "twisted",
+  "uniformizer": "q",
+  "ramification": "t = q^2 (nu(t) = 2; q chosen by Hensel, residue field C)",
+  "D_form": "D(t) = -l t, so D(q) = -l q/2; l(0) = R (spin), x(0) = 1 (dilation); w = c - d = Wt/q^1",
+  "series": {
+   "x": {
+    "jets": [
+     "X0",
+     "X1",
+     "X2",
+     "X3",
+     "X4",
+     "X5",
+     "X6",
+     "X7"
+    ],
+    "leading": "1"
+   },
+   "l": {
+    "jets": [
+     "L0",
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L5",
+     "L6",
+     "L7"
+    ],
+    "leading": "4/3"
+   },
+   "Wt": {
+    "jets": [
+     "Y0",
+     "Y1",
+     "Y2",
+     "Y3",
+     "Y4",
+     "Y5",
+     "Y6",
+     "Y7"
+    ],
+    "leading": "W"
+   }
+  },
+  "D_uniformizer": "-l*q/2",
+  "define": [
+   [
+    "t",
+    "q^2"
+   ],
+   [
+    "w",
+    "Wt/q^1"
+   ],
+   [
+    "c",
+    "(x - l/2 + w)/2"
+   ],
+   [
+    "d",
+    "(x - l/2 - w)/2"
+   ],
+   [
+    "a",
+    "x - dl*t/2"
+   ]
+  ],
+  "field_check": [
+   "D(t) - D_t",
+   "D(c) - D_c",
+   "D(d) - D_d"
+  ],
+  "exponent": "rho",
+  "amplitudes": {
+   "x": "AA",
+   "l": "UU",
+   "Wt": "WW"
+  }
+ },
+ "residuals": [
+  {
+   "name": "R0_Xi",
+   "basic": "R0_Xi",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R1_W12",
+   "basic": "R1_W12",
+   "clear": [
+    0,
+    0,
+    1
+   ],
+   "scale": "1",
+   "orders": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "name": "R2_W21",
+   "basic": "R2_W21",
+   "clear": [
+    0,
+    0,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "name": "R3_H04",
+   "basic": "R3_H04",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R4_H13",
+   "basic": "R4_H13",
+   "clear": [
+    0,
+    0,
+    1
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R5_H22",
+   "basic": "R5_H22",
+   "clear": [
+    0,
+    0,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R6_H31",
+   "basic": "R6_H31",
+   "clear": [
+    0,
+    0,
+    3
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "R7_H40",
+   "basic": "R7_H40",
+   "clear": [
+    0,
+    0,
+    4
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "C3",
+   "basic": "D(u) - D_u",
+   "clear": [
+    1,
+    1,
+    1
+   ],
+   "scale": "-1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Cv",
+   "basic": "D(v) - D_v",
+   "clear": [
+    1,
+    1,
+    1
+   ],
+   "scale": "-1",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "W11",
+   "basic": "D(e) - D_e",
+   "clear": [
+    2,
+    2,
+    2
+   ],
+   "scale": "1",
+   "orders": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "name": "Da",
+   "basic": "D(a) - D_a",
+   "clear": [
+    0,
+    0,
+    0
+   ],
+   "scale": "1",
+   "orders": [
+    0,
+    0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "op": "pivot",
+   "eq": "Da[0]",
+   "var": "hF"
+  },
+  {
+   "op": "pivot",
+   "eq": "C3[0]",
+   "var": "hFF"
+  },
+  {
+   "op": "pivot",
+   "eq": "R0_Xi[0]",
+   "var": "hFFF"
+  },
+  {
+   "op": "pivot",
+   "eq": "R3_H04[0]",
+   "var": "hFFFF"
+  },
+  {
+   "op": "minors",
+   "rows": [
+    "R0_Xi[rho]",
+    "R1_W12[rho]",
+    "R2_W21[rho]",
+    "R3_H04[rho]",
+    "R4_H13[rho]",
+    "R5_H22[rho]",
+    "R6_H31[rho]",
+    "R7_H40[rho]",
+    "C3[rho]",
+    "Cv[rho]",
+    "W11[rho]",
+    "Da[rho]"
+   ],
+   "amplitudes": [
+    "AA",
+    "UU",
+    "WW"
+   ],
+   "prefix": "M"
+  },
+  {
+   "op": "exponent_identity",
+   "target": "rho-3",
+   "cofactors": {
+    "R2_W21[-1]": "-132/245*W*rho^5*omF-132/245*W*rho^5*omG+1/28*rho^5*omF*iW+1/28*rho^5*omG*iW+1491677/13230*W*rho^5+3149/1225*W*rho^4*omF+3149/1225*W*rho^4*omG-135607/18144*rho^5*iW-13/70*rho^4*omF*iW-13/70*rho^4*omG*iW-157189117/158760*W*rho^4-3047/1225*W*rho^3*omF-3047/1225*W*rho^3*omG+118951/1728*rho^4*iW+141/560*rho^3*omF*iW+141/560*rho^3*omG*iW+160497367/58800*W*rho^3-10197/4900*W*rho^2*omF-10197/4900*W*rho^2*omG-732485/3456*rho^3*iW+3/112*rho^2*omF*iW+3/112*rho^2*omG*iW-141654167/50400*W*rho^2+8793/2450*W*rho*omF+8793/2450*W*rho*omG+1526387/5376*rho^2*iW-27/80*rho*omF*iW-27/80*rho*omG*iW+366526787/235200*W*rho-2133/980*W*omF-2133/980*W*omG-1415767/6720*rho*iW+27/80*omF*iW+27/80*omG*iW-21723861/78400*W+354633/8960*iW",
+    "W11[-1]": "564736/105*W^3*rho^4+88064/245*W*rho^5*omF+88064/245*W*rho^5*omG-704/21*rho^5*omF*iW-704/21*rho^5*omG*iW-3066048/35*W^3*rho^3-1492761856/19845*W*rho^5-5467264/3675*W*rho^4*omF-5467264/3675*W*rho^4*omG+11933416/1701*rho^5*iW+18304/105*rho^4*omF*iW+18304/105*rho^4*omG*iW+17336464/35*W^3*rho^2+36296032432/59535*W*rho^4-32588/3675*W*rho^3*omF-32588/3675*W*rho^3*omG-5233844/81*rho^4*iW-8272/35*rho^3*omF*iW-8272/35*rho^3*omG*iW-41819392/35*W^3*rho-247128761321/198450*W*rho^3+5497186/1225*W*rho^2*omF+5497186/1225*W*rho^2*omG+16114670/81*rho^3*iW-176/7*rho^2*omF*iW-176/7*rho^2*omG*iW+36965424/35*W^3-2577860363/9450*W*rho^2-1364928/1225*W*rho*omF-1364928/1225*W*rho*omG-16790257/63*rho^2*iW+1584/5*rho*omF*iW+1584/5*rho*omG*iW+17608085589/9800*W*rho-893646/245*W*omF-893646/245*W*omG+62293748/315*rho*iW-1584/5*omF*iW-1584/5*omG*iW-4074887991/9800*W-1300321/35*iW",
+    "M:0,1,11": "-45/56",
+    "M:0,10,11": "1374/5",
+    "M:1,8,11": "-27/7*rho*omF-27/7*rho*omG+135607/168*rho-513/35*omF-513/35*omG-5335/112",
+    "M:8,10,11": "-1296*rho*omF-1296*rho*omG+271214*rho-175824/35*omF-175824/35*omG+501283/105",
+    "nonzero:W": "-5/24*W^2*rho^5*omF-5/24*W^2*rho^5*omG+678035/15552*W^2*rho^5+13/12*W^2*rho^4*omF+13/12*W^2*rho^4*omG-4163285/10368*W^2*rho^4-47/32*W^2*rho^3*omF+5/24*rho^5*omF-47/32*W^2*rho^3*omG+5/24*rho^5*omG+25636975/20736*W^2*rho^3-678035/15552*rho^5-5/32*W^2*rho^2*omF-13/12*rho^4*omF-5/32*W^2*rho^2*omG-13/12*rho^4*omG-7631935/4608*W^2*rho^2+4163285/10368*rho^4+63/32*W^2*rho*omF+47/32*rho^3*omF+63/32*W^2*rho*omG+47/32*rho^3*omG+1415767/1152*W^2*rho-25636975/20736*rho^3-63/32*W^2*omF+5/32*rho^2*omF-63/32*W^2*omG+5/32*rho^2*omG-118211/512*W^2+7631935/4608*rho^2-63/32*rho*omF-63/32*rho*omG-1415767/1152*rho+63/32*omF+63/32*omG+118211/512"
+   },
+   "conclusion": "all exponents of x, l, Wt in q are integers"
+  }
+ ]
+}

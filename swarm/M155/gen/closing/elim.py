@@ -60,7 +60,28 @@ class Elim:
                 out = out + self.ctx.from_dict(groups[k]) * m ** (d - k)
         return out
 
-    def pivot(self, eq, x, unit="1"):
+    def strip(self, f, units):
+        """divide f by the largest monomial in unit variables dividing it (M152's strip_units)"""
+        if f == 0:
+            return f
+        ds = f.degrees()
+        idx = [i for i, n in enumerate(self.vars) if n in units and ds[i] > 0]
+        if not idx:
+            return f
+        mono = f.monoms()
+        ex = [0] * len(self.vars)
+        for i in idx:
+            ex[i] = min(e[i] for e in mono)
+        if not any(ex):
+            return f
+        q, r = divmod(f, self.ctx.from_dict({tuple(ex): 1}))
+        assert r == 0
+        return q
+
+    def pivot(self, eq, x, unit="1", strip=None):
+        if strip is None:
+            strip = getattr(self, "default_strip", False)
+        units = self.units()
         i = self.vars.index(x)
         f = self.eqs.pop(eq)
         assert f.degrees()[i] == 1, (eq, x)
@@ -72,10 +93,14 @@ class Elim:
         rest = f - slope * self.G[x]
         roc = rest * (fmpq(1) / c)
         self.eqs = {n: self.transform(h, i, roc, m) for n, h in self.eqs.items()}
+        if strip:
+            self.eqs = {n: self.strip(h, units) for n, h in self.eqs.items()}
         self.nonzero = {n: (self.transform(h, i, roc, m), iv) for n, (h, iv) in self.nonzero.items()}
         st = {"op": "pivot", "eq": eq, "var": x}
         if unit != "1":
             st["unit"] = unit
+        if strip:
+            st["strip_units"] = True
         self.steps.append(st)
 
     def divide(self, eq, by):
@@ -258,3 +283,66 @@ def derive(E, names, h, label, kmax=12, timeout=120):
         E.divide(label, f"dl^{K}")
     assert E.eqs[label] == h
     return label, K, sum(len(c) for _, c in terms)
+
+
+def clear_inverse(E, f, K):
+    """dl^K * f(idl -> 1/dl) as a polynomial (K >= idl-degree of f)"""
+    ii, di = E.vars.index("idl"), E.vars.index("dl")
+    d = {}
+    for mon, co in f.to_dict().items():
+        mon = list(mon)
+        k = mon[ii]
+        assert k <= K
+        mon[ii] = 0
+        mon[di] += K - k
+        d[tuple(mon)] = d.get(tuple(mon), 0) + co
+    return E.ctx.from_dict({k: c for k, c in d.items() if c != 0})
+
+
+def derive2(E, names, h, label, timeout=300):
+    """lift h in (eqs[names], dl*idl-1), clear idl by dl^K; record lincomb (+ divide by dl^K)"""
+    from qslib.singular import run
+    gens = [E.eqs[n] for n in names] + [E.G["dl"] * E.G["idl"] - 1]
+    used = sing_vars(E, gens + [h])
+    body = f"ring r = 0, ({','.join(used)}), dp;\nideal I = " + ",\n".join(str(f) for f in gens) + ";\n"
+    body += f"poly h = {h};\nmatrix T = lift(I, h); short = 0;\n"
+    body += "int i; for (i=1; i<=ncols(I); i++) { print(\"C:\" + string(T[i,1])); }\n"
+    r = run(body, timeout=timeout, max_rss_gb=1.8)
+    if not r.ok:
+        print("derive2 failed:", r.reason, r.errors[-300:])
+        return None
+    cs = [E.poly(l[2:]) for l in r.output.splitlines() if l.startswith("C:")][:len(names)]
+    ii = E.vars.index("idl")
+    K = max([c.degrees()[ii] for c in cs if c != 0] + [0])
+    terms = []
+    acc = E.ctx.constant(0)
+    for n, c in zip(names, cs):
+        if c == 0:
+            continue
+        m = clear_inverse(E, c, K)
+        terms.append([n, str(m)])
+        acc = acc + E.eqs[n] * m
+    assert acc == h * E.G["dl"] ** K, "derive2: check failed"
+    E.eqs[label] = acc
+    E.steps.append({"op": "lincomb", "name": label, "terms": terms})
+    if K:
+        E.divide(label, f"dl^{K}")
+    return label, K, sum(len(t[1]) for t in terms)
+
+
+def reduce_quadratic(E, f, x, q):
+    """remainder of f modulo q, q of degree 2 in x with a rational leading coefficient (exact division in x)"""
+    i = E.vars.index(x)
+    dq = q.degrees()[i]
+    lc = None
+    for mon, co in q.to_dict().items():
+        if mon[i] == dq:
+            assert all(e == 0 for k, e in enumerate(mon) if k != i)
+            lc = co
+    X = E.G[x]
+    while f.degrees()[i] >= dq:
+        d = f.degrees()[i]
+        top = E.ctx.from_dict({tuple(e if k != i else 0 for k, e in enumerate(mon)): co
+                               for mon, co in f.to_dict().items() if mon[i] == d})
+        f = f - top * X ** (d - dq) * q * (fmpq(1) / lc)
+    return f

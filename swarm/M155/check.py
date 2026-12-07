@@ -126,7 +126,7 @@ class Ser:
         return Ser(0, [x], INF)
 
     def __add__(self, o):
-        if isinstance(o, (DSer, JSer)):
+        if isinstance(o, JSer):
             return NotImplemented
         if not isinstance(o, Ser):
             o = Ser.scalar(o)
@@ -153,7 +153,7 @@ class Ser:
         return Ser(self.v, [-x for x in self.c], self.pr)
 
     def __sub__(self, o):
-        if isinstance(o, (DSer, JSer)):
+        if isinstance(o, JSer):
             return NotImplemented
         return self + (-o if isinstance(o, Ser) else -o)
 
@@ -161,7 +161,7 @@ class Ser:
         return (-self) + o
 
     def __mul__(self, o):
-        if isinstance(o, (DSer, JSer)):
+        if isinstance(o, JSer):
             return NotImplemented
         if not isinstance(o, Ser):
             return Ser(self.v, [x * o for x in self.c], self.pr)
@@ -241,70 +241,6 @@ def _zero_ser():
     return Ser(0, [], INF)
 
 
-class DSer:
-    """M155: an element f_a + p^rho f_b of the first-exponent chart (lemma addendum, clause P), with eps^2 = 0: the
-    b-part is the coefficient of the first non-integral exponent class rho.  a, b are Ser; rho is a ring variable.
-    D(p^rho g) = p^rho (D g + rho (D p / p) g); D(p) is the DSer DSer.Dp, and D = D(p) d/dp on both parts."""
-    __slots__ = ("a", "b")
-    Dp = None
-    rho = None
-
-    def __init__(self, a, b):
-        self.a, self.b = a, b
-
-    @staticmethod
-    def lift(x):
-        if isinstance(x, DSer):
-            return x
-        if isinstance(x, Ser):
-            return DSer(x, _zero_ser())
-        if isinstance(x, (int, fmpq)):
-            x = Ser.ctx.constant(x)
-        return DSer(Ser.scalar(x), _zero_ser())
-
-    def __add__(self, o):
-        o = DSer.lift(o)
-        return DSer(self.a + o.a, self.b + o.b)
-
-    __radd__ = __add__
-
-    def __neg__(self):
-        return DSer(-self.a, -self.b)
-
-    def __sub__(self, o):
-        return self + (-DSer.lift(o))
-
-    def __rsub__(self, o):
-        return DSer.lift(o) + (-self)
-
-    def __mul__(self, o):
-        if not isinstance(o, (DSer, Ser)):
-            return DSer(self.a * o, self.b * o)
-        o = DSer.lift(o)
-        return DSer(self.a * o.a, self.a * o.b + self.b * o.a)
-
-    __rmul__ = __mul__
-
-    def __truediv__(self, o):
-        need(isinstance(o, fmpq) or (not isinstance(o, (Ser, DSer)) and o.is_constant() and o != 0),
-             "first-exponent chart: division only by a nonzero number (the chart must be polynomial)")
-        q = o if isinstance(o, fmpq) else o.leading_coefficient()
-        return self * (fmpq(1) / q)
-
-    def __pow__(self, n):
-        need(isinstance(n, int) and n >= 0, "first-exponent chart: only nonnegative integer powers")
-        r = DSer.lift(1)
-        for _ in range(n):
-            r = r * self
-        return r
-
-    def D(self):
-        Dp = DSer.Dp
-        da = self.a.dp()
-        db = self.b.dp() + self.b.shift(-1) * DSer.rho
-        return DSer(Dp.a * da, Dp.a * db + Dp.b * da)
-
-
 class JSer:
     """M155 (genericity check, M152 REVIEW second addendum item 1): a series with its partial derivatives with
     respect to the chart's series (forward mode, product rule).  No D(...)."""
@@ -340,7 +276,7 @@ class JSer:
 
     def __mul__(self, o):
         o = JSer.lift(o, len(self.g))
-        return JSer(self.f * o.f, [self.f * y + x * o.f for x, y in zip(self.g, o.g)])
+        return JSer(self.f * o.f, [_jm(self.f, y) + _jm(x, o.f) for x, y in zip(self.g, o.g)])
 
     __rmul__ = __mul__
 
@@ -351,7 +287,7 @@ class JSer:
             return self * (fmpq(1) / q)
         o = JSer.lift(o, len(self.g))
         inv = o.f.inv()
-        return JSer(self.f * inv, [x * inv - self.f * y * inv * inv for x, y in zip(self.g, o.g)])
+        return JSer(self.f * inv, [_jm(x, inv) - _jm(_jm(self.f, y), inv * inv) for x, y in zip(self.g, o.g)])
 
     def __pow__(self, n):
         need(isinstance(n, int), "non-integer power")
@@ -361,6 +297,28 @@ class JSer:
         for _ in range(n):
             r = r * self
         return r
+
+
+def in_semigroup(r, gens):
+    """r a sum of nonnegative integer multiples of gens (positive Fractions)?"""
+    if r == 0:
+        return True
+    if r < 0 or not gens:
+        return False
+    g0, rest = gens[0], gens[1:]
+    k = 0
+    while k * g0 <= r:
+        if in_semigroup(r - k * g0, rest):
+            return True
+        k += 1
+    return False
+
+
+def _jm(a, b):
+    """a * b, exactly 0 if one factor is an exact zero (a known zero derivative does not lose precision)"""
+    if (not a.c and a.pr >= INF) or (not b.c and b.pr >= INF):
+        return _zero_ser()
+    return a * b
 
 
 def ser_det(m):
@@ -707,9 +665,6 @@ def divide(x, y):
     if isinstance(y, JSer) or isinstance(x, JSer):
         n = len((x if isinstance(x, JSer) else y).g)
         return JSer.lift(x, n) / y
-    if isinstance(x, DSer) or isinstance(y, DSer):
-        need(not isinstance(y, (DSer, Ser)), "first-exponent chart: division by a series")
-        return DSer.lift(x) / y
     if isinstance(y, fmpq):
         return x * (fmpq(1) / y)
     if isinstance(y, Ser):
@@ -876,8 +831,8 @@ class Checker:
             need(len(set(av)) == len(av) and rho not in av, "amplitudes: not distinct")
             for x in av:
                 need(x in self.gen and x not in CONSTANTS, f"amplitude {x}: not a ring variable or a constant")
-            DSer.rho = self.gen[rho]
             self.amplitudes = av
+            self.amp_of = dict(amps)
             self.exponent = rho
         Ser.cap = int(chart.get("inverse_precision", 40))
         env = {}
@@ -886,7 +841,28 @@ class Checker:
         reserved = set(CONSTANTS) | set(self.canon)
         need(p not in reserved and p not in self.gen, f"uniformizer {p} is a constant, canonical name or ring variable")
         self.normalizations = []
-        for name, spec in chart["series"].items():
+        self.jets_of, self.leading = {}, {}
+        fe_pr = int(chart.get("precision", INF)) if fe else INF
+        for name, spec in (chart["series"].items() if fe else ()):
+            # clause P (formal jets): the series S is the formal symbol J0 = S, J_j = theta^j S (theta = p d/dp), an
+            # exact constant series; D acts on the jets by the coefficient derivation J_j -> Phi J_(j+1), Phi = D(p)/p
+            need(name not in reserved and name != p, f"series name {name} is a constant or a canonical name")
+            need(set(spec) == {"jets", "leading"}, f"series {name}: keys jets, leading")
+            js = list(spec["jets"])
+            for x in js:
+                need(x in self.gen and x not in CONSTANTS and x not in self.chart_symbols and x not in av and x != rho,
+                     f"series {name}: jet symbol {x} is not fresh")
+                self.chart_symbols.add(x)
+            self.jets_of[name] = js
+            lead = self.poly(spec["leading"])
+            need(lead.is_constant() or (len(lead) == 1 and lead.total_degree() == 1 and lead.leading_coefficient() == 1),
+                 f"series {name}: leading value {spec['leading']} is neither a number nor a single symbol")
+            need(all(e == 0 for v, e in zip(self.vars, lead.degrees()) if v in self.chart_symbols or v in av or v == rho),
+                 f"series {name}: leading value {spec['leading']} is a jet, an amplitude or the exponent")
+            self.leading[name] = lead
+            self.normalizations.append(f"{name}(0) = {spec['leading']}")
+            env[name] = Ser(0, [self.gen[js[0]]], fe_pr)
+        for name, spec in (() if fe else chart["series"].items()):
             need(name not in reserved and name != p, f"series name {name} is a constant or a canonical name")
             # a Laurent chart (a place on a curve) has no exact series: an exact tail would silently restrict it
             need(chart["kind"] == "congruence" or spec.get("tail", "unknown") == "unknown",
@@ -904,19 +880,11 @@ class Checker:
                 series_of[x] = (name, spec)
             pr = spec["val"] + len(co) if spec.get("tail", "unknown") == "unknown" else INF
             env[name] = Ser(spec["val"], co, pr)
-            if fe:
-                # clause P: series in C[[p^(1/N)]]: valuation >= 0; the b-part is the amplitude at p^rho
-                need(spec["val"] >= 0, f"first-exponent chart: series {name} has negative valuation")
-                x = amps[name]
-                need(x not in series_of and x not in self.chart_symbols, f"amplitude {x} is a series coefficient")
-                env[name] = DSer(env[name], Ser(0, [self.gen[x]], 1))
         if fe:
             self.chart_symbols |= set(av) | {rho}
         self.series_names = list(chart["series"])
         self.series_of = series_of
         env[p] = Ser(1, [self.ctx.constant(1)], INF)
-        if fe:
-            env[p] = DSer.lift(env[p])
 
         Ser.norm = None
         self.inverse_pairs, self.inverse_symbols = [], set()
@@ -947,6 +915,9 @@ class Checker:
             self.chart_symbols |= {x for pr in self.inverse_pairs for x in pr}
             if self.inverse_pairs:
                 Ser.norm = self.laurent_normalize
+        if fe:
+            need("coefficient_derivation" not in chart and "inverse_pairs" not in chart,
+                 "first-exponent chart: the coefficient derivation is built by the checker")
         if "coefficient_derivation" in chart:
             cd = chart["coefficient_derivation"]
             images = {k: self.poly(v) for k, v in cd.items()}
@@ -999,7 +970,7 @@ class Checker:
             return Ser.scalar(self.gen[n])
 
         def D(x):
-            if isinstance(x, (Ser, DSer)):
+            if isinstance(x, Ser):
                 return x.D()
             return Ser(0, [], INF)
 
@@ -1008,11 +979,30 @@ class Checker:
         self.allowed_canon = set()
         Dp = Expr(chart["D_uniformizer"], look, D).run()
         if fe:
-            Dp = DSer.lift(Dp)
-            # clause P: D = p Phi d/dp with Phi of valuation >= 0 in both parts, so D preserves C[[p^(1/N)]]
-            need(Dp.a.v >= 1 and Dp.b.v >= 1, "first-exponent chart: D(p) must have valuation >= 1 (both parts)")
-            DSer.Dp = Dp
-            Dp = Dp.a
+            # clause P: D(p) = p Phi with Phi a polynomial in the series S_k (= their jets J0) and constants, so
+            # D = Phi theta, D(theta^j S) = Phi theta^(j+1) S: the coefficient derivation J_j -> Phi J_(j+1)
+            need(isinstance(Dp, Ser) and len(Dp.c) == 1 and Dp.v == 1 and Dp.pr > 1,
+                 "first-exponent chart: D(p) must be p times a polynomial in the series")
+            phi = Dp.c[0]
+            j0 = {js[0] for js in self.jets_of.values()}
+            for v, e in zip(self.vars, phi.degrees()):
+                need(e == 0 or v in CONSTANTS or v in j0, f"first-exponent chart: D(p)/p contains {v}")
+            nxt = {}
+            for name, js in self.jets_of.items():
+                for k in range(len(js) - 1):
+                    nxt[js[k]] = js[k + 1]
+            last = {js[-1] for js in self.jets_of.values()}
+
+            def cder(x):
+                out = self.ctx.constant(0)
+                for v, e in zip(self.vars, x.degrees()):
+                    if e <= 0 or v in CONSTANTS:
+                        continue
+                    need(v not in last, f"first-exponent chart: jet order exceeded ({v} is the last declared jet)")
+                    need(v in nxt, f"first-exponent chart: {v} has no derivative (not a jet)")
+                    out = out + x.derivative(v) * phi * self.gen[nxt[v]]
+                return out
+            Ser.cder = cder
         Ser.Dp = Dp
         need(isinstance(Ser.Dp, Ser), "D(p) must be a series")
         say(f"chart: uniformizer {p}, D({p}) = series of valuation {Ser.Dp.v}, precision {Ser.Dp.pr}")
@@ -1026,16 +1016,10 @@ class Checker:
             need(not self.twisted or (name not in TW_RESERVED and name not in COORDS) or name in ("t", "c", "d", "a"),
                  f"twisted chart: {name} is built by the checker and may not be defined")
             val = Expr(text, look, D).run()
-            if not isinstance(val, (Ser, DSer)):
+            if not isinstance(val, Ser):
                 val = Ser.scalar(val if not isinstance(val, fmpq) else self.ctx.constant(val))
-            if fe:
-                val = DSer.lift(val)
             if cut and name in cut:
-                if isinstance(val, DSer):
-                    val = DSer(Ser(val.a.v, val.a.c, min(val.a.pr, cut[name])), val.b)
-                else:
-                    need(isinstance(val, Ser), "cut of a non-series")
-                    val = Ser(val.v, val.c, min(val.pr, cut[name]))
+                val = Ser(val.v, val.c, min(val.pr, cut[name]))
             env[name] = val
         self.look, self.Dfun = look, D
         self.define_rules(chart, p, say)
@@ -1152,7 +1136,7 @@ class Checker:
             k = tuple((sym, e) for sym, e in zip(TW_SYMS, key) if e)
             base = prod(k)
             if base is None:
-                base = DSer.lift(1) if isinstance(self.tw_get("t"), DSer) else Ser.scalar(1)
+                base = Ser.scalar(1)
             term = base * p[key]
             total = term if total is None else total + term
         if total is None:
@@ -1165,7 +1149,7 @@ class Checker:
         as series, and the Jacobian determinant d(free coordinates)/d(series) has a nonzero NUMERICAL leading
         coefficient.  So a chart cannot restrict the place by a relation between series (e.g. w replaced by x)."""
         inv2 = {b for _, b in getattr(self, "inverse_pairs", [])}
-        series = [n for n in chart["series"] if not set(chart["series"][n]["coeffs"]) <= inv2]
+        series = [n for n in chart["series"] if not set(chart["series"][n].get("coeffs", [None])) <= inv2]
         defs = dict(chart["define"])
         unif = set()
         for name, text in chart["define"]:
@@ -1180,7 +1164,7 @@ class Checker:
         n = len(series)
         envJ = {}
         for name in chart["series"]:
-            base = self.env[name].a if isinstance(self.env[name], DSer) else self.env[name]
+            base = self.env[name]
             if name in series:
                 k = series.index(name)
                 envJ[name] = JSer(base, [Ser.scalar(1) if i == k else _zero_ser() for i in range(n)])
@@ -1340,6 +1324,28 @@ class Checker:
             self._twcache[key] = tw_basic(basic, self.canon)
         return self.tw_poly(tw_clear(self._twcache[key], clear[0], clear[1], clear[2], sc, where))
 
+    def first_variation(self, P):
+        """clause P: at S = S(0) + a p^rho + ..., theta^j S -> (S(0) if j = 0) + rho^j a p^rho; returns
+        (P at the leading data, the coefficient of p^rho: sum_{k,j} dP/dJ_{k,j} rho^j a_k at the leading data)"""
+        at = {}
+        for name, js in self.jets_of.items():
+            at[js[0]] = self.leading[name]
+            for x in js[1:]:
+                at[x] = self.ctx.constant(0)
+
+        def subs(f):
+            args = [at.get(v, g) for v, g in zip(self.vars, self.ctx.gens())]
+            return f.compose(*args)
+        lead = subs(P)
+        rho = self.gen[self.exponent]
+        var = self.ctx.constant(0)
+        for name, js in self.jets_of.items():
+            amp = self.gen[self.amp_of[name]]
+            for j, x in enumerate(js):
+                if P.degrees()[self.vars.index(x)] > 0:
+                    var = var + subs(P.derivative(x)) * rho ** j * amp
+        return lead, var
+
     def residuals_twisted(self):
         """M155, charts with twisted jets: each residual is scale * c^m d^n t^g * B for ONE basic residual B (a row or
         a field residual D(y) - D_y), evaluated in the twisted form without any division (the checker verifies that
@@ -1360,7 +1366,23 @@ class Checker:
             pol = self.tw_residual(basic, item["clear"], item.get("scale", "1"), name)
             s = self.tw_eval(pol)
             lo, hi = item["orders"]
-            sa = s.a if fe else s
+            if fe:
+                # clause P: Q = sum_{m >= m*} p^m P_m(theta^j S) exactly (formal jets); m* is the first nonzero
+                # coefficient (a polynomial in the jets), which must lie within the precision
+                need(s.c and s.v < s.pr, f"{name}: no nonzero formal coefficient within the precision {s.pr}")
+                need(lo == hi == s.v, f"{name}: a first-exponent residual uses exactly its formal order {s.v}, "
+                                      f"declared {lo}..{hi}")
+                P = s.coeff(s.v)
+                lead, var = self.first_variation(P)
+                eqs[f"{name}[{s.v}]"] = lead
+                eqs[f"{name}[rho]"] = var
+                self.say(f"{name}: {len(pol)} twisted terms; formal order {s.v} (precision {s.pr}): P has {len(P)} "
+                         f"terms; leading equation {len(lead)} terms, first variation {len(var)} terms "
+                         f"({time.time()-t0:.1f} s)")
+                if y is not None and (lead != 0 or var != 0):
+                    self.field_residuals.add(y)
+                continue
+            sa = s
             need(hi < sa.pr, f"{name}: order {hi} requested, precision only {sa.pr} (exclusive)")
             for e in range(min(sa.v, lo), lo):
                 need(sa.coeff(e) == 0, f"{name}: nonzero coefficient at p^{e} below the declared range")
@@ -1368,13 +1390,6 @@ class Checker:
                 eqs[f"{name}[{e}]"] = sa.coeff(e)
             covered = bool(sa.c) and lo <= sa.v <= hi and sa.coeff(sa.v) != 0
             msg = f"{name}: {len(pol)} twisted terms; valuation >= {sa.v}, precision {sa.pr}; p^{lo}..p^{hi}"
-            if fe:
-                # clause P: every part has valuation >= 0, and the p^rho coefficient is the first variation
-                need(sa.v >= 0 and s.b.v >= 0, f"{name}: negative valuation in a first-exponent chart")
-                need(0 < s.b.pr, f"{name}: the p^rho coefficient is beyond the precision {s.b.pr}")
-                eqs[f"{name}[rho]"] = s.b.coeff(0)
-                covered = covered or s.b.coeff(0) != 0
-                msg += f"; first variation at p^rho: {len(s.b.coeff(0))} terms"
             if y is not None:
                 if covered:
                     self.field_residuals.add(y)
@@ -1668,13 +1683,16 @@ class Checker:
                 for fac, mult in facs:
                     if fac.degree() == 1:
                         roots.append(-fac[0] / fac[1])
-                excluded = st.get("excluded", "positive non-integers")
-                need(excluded == "positive non-integers", f"[{label}] exponent_identity: unknown excluded set")
-                bad = [r for r in roots if r > 0 and r.q != 1]
-                need(not bad, f"[{label}] exponent_identity: {g} has the root(s) {bad} in the excluded set")
+                # the allowed exponents: a semigroup Gamma of nonnegative rationals containing 1 (so Gamma contains
+                # the nonnegative integers and Gamma + Z_{>=0} = Gamma); default Gamma = Z_{>=0}
+                gens = [Fraction(x) for x in st.get("semigroup", ["1"])]
+                need(Fraction(1) in gens and all(x > 0 for x in gens), f"[{label}] semigroup must contain 1, > 0")
+                bad = [r for r in roots if r > 0 and not in_semigroup(Fraction(int(r.p), int(r.q)), gens)]
+                need(not bad, f"[{label}] exponent_identity: {g} has the root(s) {bad} outside the semigroup "
+                              f"{[str(x) for x in gens]}")
                 self.say(f"[{label}] {rho}-polynomial {g} = {c0} * " + " * ".join(
-                    f"({f})^{m}" for f, m in facs) + f"; rational roots {[str(r) for r in roots]}: none is a "
-                    f"positive non-integer")
+                    f"({f})^{m}" for f, m in facs) + f"; rational roots {[str(r) for r in roots]}: none is positive "
+                    f"outside the semigroup generated by {', '.join(str(x) for x in gens)}")
                 return
             elif op == "open":
                 if DUMP:
@@ -1762,7 +1780,7 @@ class Checker:
         if getattr(self, "twisted", False):
             out += "; jets: twisted (built by the checker)"
         if self.cert["chart"]["kind"] == "first_exponent":
-            out += (f"; first non-integral exponent {self.exponent} with amplitudes "
+            out += (f"; first exponent {self.exponent} outside the semigroup of the closing step with amplitudes "
                     f"{', '.join(self.amplitudes)} not all zero (clause P)")
         return out + "]"
 
@@ -1941,7 +1959,7 @@ class Checker:
                 s = self.tw_eval(pol)
             else:
                 s = Expr(chk, self.look_res, self.Dfun).run()
-            parts = [s.a, s.b] if isinstance(s, DSer) else [s]
+            parts = [s]
             for q in parts:
                 need(isinstance(q, Ser), "field check is not a series")
                 need(not q.c, f"field equation {chk} has a nonzero coefficient below precision {q.pr}: v={q.v}")
@@ -1950,16 +1968,18 @@ class Checker:
             self.say(f"field identity {chk}: " + ("exactly zero" if pr >= INF else f"zero through p^{pr - 1}"))
         if chart["kind"] in ("laurent", "first_exponent"):
             # M155, item 2 of M152 REVIEW (second addendum): an exact coordinate (t) is pinned by its field check
-            # only up to the order K = P - v(D p) + 1 (an error e*p^K in t changes D(t) - D_t first at
+            # only up to the order K = P - v(D p) + 1 (an error e*p^K in t, K > nu(t), changes D(t) - D_t first at
             # p^(K - 1 + v(D p)) with coefficient (K - nu(t)) e lc(D p) != 0).  Recompute everything with the exact
-            # data cut to an unknown tail at K; every declared coefficient must stay within precision.
+            # data cut to an unknown tail at max(K, nu(t) + 1); every declared coefficient must stay within
+            # precision.
             cut = {}
             vdp = Ser.Dp.v
             for y, pr in fc_prec.items():
-                val = self.env.get(y)
-                base = val.a if isinstance(val, DSer) else val
+                base = self.env.get(y)
                 if isinstance(base, Ser) and base.pr >= INF and pr < INF:
-                    cut[y] = pr - vdp + 1
+                    # the leading coefficient of an exact coordinate (t = p^e) is the Hensel normalization of the
+                    # uniformizer (clause E, hand): no field check sees it, so the cut is at least nu(t) + 1
+                    cut[y] = max(pr - vdp + 1, base.v + 1)
             if cut:
                 self.chart_laurent(chart, cut=cut, quiet=True)
                 self.say("precision cut: residuals computed with " + ", ".join(
@@ -1970,7 +1990,13 @@ class Checker:
             need(self.given_D <= checked, f"D(y) - D_y for y in {sorted(self.given_D - checked)} must be field checks "
                  f"(the chart gives D(y) outright)")
             missing = set(COORDS) - checked - self.field_residuals
-            need(not missing, f"field components D_y for y in {sorted(missing)} are neither checked nor residuals")
+            if chart["kind"] == "first_exponent" and missing:
+                # coverage is a completeness rule; clause P uses each residual at its formal order only, where it may
+                # vanish identically.  Dropping equations is sound for an exclusion.
+                self.say(f"first-exponent chart: D_y for y in {sorted(missing)} give no equation at their formal "
+                         f"order (coverage not required here)")
+            else:
+                need(not missing, f"field components D_y for y in {sorted(missing)} are neither checked nor residuals")
         hyps = [(name, self.poly(name), iv) for name, iv in self.cert.get("nonzero", {}).items()]
         nonzero = {}
         for name, h, iv in hyps:

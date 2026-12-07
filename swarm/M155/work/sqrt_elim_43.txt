@@ -1,0 +1,564 @@
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.3 s)
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.3 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.3 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (440.3 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.9 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.3 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] OPEN: branch not closed (24 equations)
+      C3[0]: 7 terms in W,hF,hFF,omF,omG; sha256(str) 082cedb03591bc30
+      C3[rho]: 13 terms in W,AA,UU,WW,rho,hF,omF,omG; sha256(str) d52c36a7b3f9bbd7
+      Cv[0]: 7 terms in W,hF,hFF,omF,omG; sha256(str) 082cedb03591bc30
+      Cv[rho]: 13 terms in W,AA,UU,WW,rho,hF,omF,omG; sha256(str) d52c36a7b3f9bbd7
+      Da[0]: 2 terms in hF; sha256(str) 0b3de3bfb6f8d653
+      Da[rho]: 2 terms in AA,rho; sha256(str) cb513cb416fe102d
+      R0_Xi[0]: 20 terms in W,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG; sha256(str) 836b93d8e145c20b
+      R0_Xi[rho]: 39 terms in W,AA,UU,WW,rho,hF,hFF,omF,omG,lFF,lFG,lGG; sha256(str) 3042e616757a2546
+      R1_W12[-1]: 5 terms in W,hF; sha256(str) 5be5904988fb329f
+      R1_W12[rho]: 23 terms in W,AA,UU,WW,rho,hF; sha256(str) bd2071c4f058264b
+      R2_W21[-1]: 5 terms in W,hF; sha256(str) 5be5904988fb329f
+      R2_W21[rho]: 23 terms in W,AA,UU,WW,rho,hF; sha256(str) bd2071c4f058264b
+      R3_H04[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6701fa1eff92a49a
+      R3_H04[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8a2bce83eaa7c67c
+      R4_H13[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 85f168e9325275e6
+      R4_H13[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8f44a08062f8a63a
+      R5_H22[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a856d188746e0fe2
+      R5_H22[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d704cfe35ee09802
+      R6_H31[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 85f168e9325275e6
+      R6_H31[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8f44a08062f8a63a
+      R7_H40[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6701fa1eff92a49a
+      R7_H40[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8a2bce83eaa7c67c
+      W11[-1]: 12 terms in W,hF,hFF,omF,omG; sha256(str) 28231394a5d7ac0a
+      W11[rho]: 30 terms in W,AA,UU,WW,rho,hF,hFF,omF,omG; sha256(str) c6e27fc1bd65d3a0
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 4.2}
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.5 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] OPEN: branch not closed (24 equations)
+      C3[0]: 7 terms in W,hF,hFF,omF,omG; sha256(str) 082cedb03591bc30
+      C3[rho]: 13 terms in W,AA,UU,WW,rho,hF,omF,omG; sha256(str) d52c36a7b3f9bbd7
+      Cv[0]: 7 terms in W,hF,hFF,omF,omG; sha256(str) 082cedb03591bc30
+      Cv[rho]: 13 terms in W,AA,UU,WW,rho,hF,omF,omG; sha256(str) d52c36a7b3f9bbd7
+      Da[0]: 2 terms in hF; sha256(str) 0b3de3bfb6f8d653
+      Da[rho]: 2 terms in AA,rho; sha256(str) cb513cb416fe102d
+      R0_Xi[0]: 20 terms in W,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG; sha256(str) 836b93d8e145c20b
+      R0_Xi[rho]: 39 terms in W,AA,UU,WW,rho,hF,hFF,omF,omG,lFF,lFG,lGG; sha256(str) 3042e616757a2546
+      R1_W12[-1]: 5 terms in W,hF; sha256(str) 5be5904988fb329f
+      R1_W12[rho]: 23 terms in W,AA,UU,WW,rho,hF; sha256(str) bd2071c4f058264b
+      R2_W21[-1]: 5 terms in W,hF; sha256(str) 5be5904988fb329f
+      R2_W21[rho]: 23 terms in W,AA,UU,WW,rho,hF; sha256(str) bd2071c4f058264b
+      R3_H04[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6701fa1eff92a49a
+      R3_H04[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8a2bce83eaa7c67c
+      R4_H13[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 85f168e9325275e6
+      R4_H13[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8f44a08062f8a63a
+      R5_H22[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a856d188746e0fe2
+      R5_H22[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d704cfe35ee09802
+      R6_H31[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 85f168e9325275e6
+      R6_H31[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8f44a08062f8a63a
+      R7_H40[0]: 52 terms in W,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6701fa1eff92a49a
+      R7_H40[rho]: 111 terms in W,AA,UU,WW,rho,hF,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8a2bce83eaa7c67c
+      W11[-1]: 12 terms in W,hF,hFF,omF,omG; sha256(str) 28231394a5d7ac0a
+      W11[rho]: 30 terms in W,AA,UU,WW,rho,hF,hFF,omF,omG; sha256(str) c6e27fc1bd65d3a0
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 0, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 3.9}
+  pivot Da[0] -> hF (2 terms)
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.8 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] OPEN: branch not closed (23 equations)
+      C3[0]: 5 terms in W,hFF,omF,omG; sha256(str) cee3fdcd101c4792
+      C3[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Cv[0]: 5 terms in W,hFF,omF,omG; sha256(str) cee3fdcd101c4792
+      Cv[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Da[rho]: 2 terms in AA,rho; sha256(str) cb513cb416fe102d
+      R0_Xi[0]: 16 terms in W,hFF,hFFF,omF,omG,lFF,lFG,lGG; sha256(str) b8327c5994466ee5
+      R0_Xi[rho]: 36 terms in W,AA,UU,WW,rho,hFF,omF,omG,lFF,lFG,lGG; sha256(str) ddc890fef3f82fd7
+      R1_W12[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R1_W12[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R2_W21[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R2_W21[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R3_H04[0]: 43 terms in W,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 7e99071a4eaebf10
+      R3_H04[rho]: 99 terms in W,AA,UU,WW,rho,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 1ef0cb40e03453fe
+      R4_H13[0]: 43 terms in W,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a805797b75fd621c
+      R4_H13[rho]: 99 terms in W,AA,UU,WW,rho,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a5f3503323cd3a8b
+      R5_H22[0]: 43 terms in W,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a9ad3cc1c89355db
+      R5_H22[rho]: 99 terms in W,AA,UU,WW,rho,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 9033e1e84b6a9f83
+      R6_H31[0]: 43 terms in W,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a805797b75fd621c
+      R6_H31[rho]: 99 terms in W,AA,UU,WW,rho,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a5f3503323cd3a8b
+      R7_H40[0]: 43 terms in W,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 7e99071a4eaebf10
+      R7_H40[rho]: 99 terms in W,AA,UU,WW,rho,hFF,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 1ef0cb40e03453fe
+      W11[-1]: 9 terms in W,hFF,omF,omG; sha256(str) 3fe2080771ef16f8
+      W11[rho]: 27 terms in W,AA,UU,WW,rho,hFF,omF,omG; sha256(str) de3c3dc42c8e1eec
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 1, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 4.2}
+  pivot C3[0] -> hFF (5 terms)
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.3 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.9 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] OPEN: branch not closed (22 equations)
+      C3[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Cv[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      Cv[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Da[rho]: 2 terms in AA,rho; sha256(str) cb513cb416fe102d
+      R0_Xi[0]: 13 terms in W,hFFF,omF,omG,lFF,lFG,lGG; sha256(str) 01b4f0824529670f
+      R0_Xi[rho]: 32 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG; sha256(str) 9dcaba7db495f0f3
+      R1_W12[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R1_W12[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R2_W21[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R2_W21[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R3_H04[0]: 34 terms in W,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 51d64fffed5fb4de
+      R3_H04[rho]: 80 terms in W,AA,UU,WW,rho,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d9cc418d1310a454
+      R4_H13[0]: 34 terms in W,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 469d71cc34bc7227
+      R4_H13[rho]: 80 terms in W,AA,UU,WW,rho,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 37756749e703833b
+      R5_H22[0]: 34 terms in W,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 564781e6903d08a6
+      R5_H22[rho]: 80 terms in W,AA,UU,WW,rho,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) b79a10701a5e87b0
+      R6_H31[0]: 34 terms in W,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 469d71cc34bc7227
+      R6_H31[rho]: 80 terms in W,AA,UU,WW,rho,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 37756749e703833b
+      R7_H40[0]: 34 terms in W,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 51d64fffed5fb4de
+      R7_H40[rho]: 80 terms in W,AA,UU,WW,rho,hFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d9cc418d1310a454
+      W11[-1]: 2 terms in W; sha256(str) 7355172ab18c255d
+      W11[rho]: 20 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 799ee550b660b8fb
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 2, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 4.5}
+  pivot R0_Xi[0] -> hFFF (13 terms)
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.8 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] OPEN: branch not closed (21 equations)
+      C3[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Cv[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      Cv[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Da[rho]: 2 terms in AA,rho; sha256(str) cb513cb416fe102d
+      R0_Xi[rho]: 32 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG; sha256(str) 9dcaba7db495f0f3
+      R1_W12[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R1_W12[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R2_W21[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R2_W21[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R3_H04[0]: 32 terms in W,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 703a59a9c32d5416
+      R3_H04[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 71afe09c791c0601
+      R4_H13[0]: 32 terms in W,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 59154adb8e500a51
+      R4_H13[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 909d3aec4560bc42
+      R5_H22[0]: 32 terms in W,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 1be36d2e50351818
+      R5_H22[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) c0340c1fe656366a
+      R6_H31[0]: 32 terms in W,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 59154adb8e500a51
+      R6_H31[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 909d3aec4560bc42
+      R7_H40[0]: 32 terms in W,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 703a59a9c32d5416
+      R7_H40[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 71afe09c791c0601
+      W11[-1]: 2 terms in W; sha256(str) 7355172ab18c255d
+      W11[rho]: 20 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 799ee550b660b8fb
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 3, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 4.0}
+  pivot R3_H04[0] -> hFFFF (32 terms)
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] OPEN: branch not closed (20 equations)
+      C3[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Cv[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      Cv[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Da[rho]: 2 terms in AA,rho; sha256(str) cb513cb416fe102d
+      R0_Xi[rho]: 32 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG; sha256(str) 9dcaba7db495f0f3
+      R1_W12[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R1_W12[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R2_W21[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R2_W21[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R3_H04[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 71afe09c791c0601
+      R4_H13[0]: 3 terms in W; sha256(str) a91a0dedc72cf4e7
+      R4_H13[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 909d3aec4560bc42
+      R5_H22[0]: 3 terms in W; sha256(str) 3bee87e7270950b3
+      R5_H22[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) c0340c1fe656366a
+      R6_H31[0]: 3 terms in W; sha256(str) a91a0dedc72cf4e7
+      R6_H31[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 909d3aec4560bc42
+      R7_H40[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      R7_H40[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 71afe09c791c0601
+      W11[-1]: 2 terms in W; sha256(str) 7355172ab18c255d
+      W11[rho]: 20 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 799ee550b660b8fb
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 4, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 4.1}
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] OPEN: branch not closed (20 equations)
+      C3[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Cv[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      Cv[rho]: 12 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 8df12ae547aece1b
+      Da[rho]: 2 terms in AA,rho; sha256(str) cb513cb416fe102d
+      R0_Xi[rho]: 32 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG; sha256(str) 9dcaba7db495f0f3
+      R1_W12[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R1_W12[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R2_W21[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R2_W21[rho]: 21 terms in W,AA,UU,WW,rho; sha256(str) eb3cdc0325877bb9
+      R3_H04[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 71afe09c791c0601
+      R4_H13[0]: 3 terms in W; sha256(str) a91a0dedc72cf4e7
+      R4_H13[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 909d3aec4560bc42
+      R5_H22[0]: 3 terms in W; sha256(str) 3bee87e7270950b3
+      R5_H22[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) c0340c1fe656366a
+      R6_H31[0]: 3 terms in W; sha256(str) a91a0dedc72cf4e7
+      R6_H31[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 909d3aec4560bc42
+      R7_H40[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      R7_H40[rho]: 67 terms in W,AA,UU,WW,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 71afe09c791c0601
+      W11[-1]: 2 terms in W; sha256(str) 7355172ab18c255d
+      W11[rho]: 20 terms in W,AA,UU,WW,rho,omF,omG; sha256(str) 799ee550b660b8fb
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 4, "recomputations": 0, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 4.1}
+CERTIFICATE _draft_322673.json: c398917b/alt1/R4/3/first-exponent  node c398917b, h_F != 0 part: X75 alternative 1 (= pole type (i) of [58f63063]), bounded spin
+  inputs: field.txt sha256 6d5aaf15.. OK, rows_jet.txt sha256 bd716e9d.. OK
+  chart: uniformizer q, D(q) = series of valuation 1, precision 1000000000
+  genericity: d(c,d,a)/d(x,l,Wt) has determinant 1/4*q^-1 + ... (numerical leading coefficient)
+  chart gives D(y) outright for y in ['c', 'd', 't']: these must be field checks
+  field identity D(t) - D_t: exactly zero
+  field identity D(c) - D_c: zero in the twisted ring (the jets are built from D(c))
+  field identity D(d) - D_d: zero in the twisted ring (the jets are built from D(d))
+  R0_Xi: 245 twisted terms; formal order 0 (precision 1000000000): P has 46 terms; leading equation 20 terms, first variation 39 terms (0.1 s)
+  R1_W12: 583 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.2 s)
+  R2_W21: 558 twisted terms; formal order -1 (precision 1000000000): P has 30 terms; leading equation 5 terms, first variation 23 terms (0.3 s)
+  R3_H04: 1237 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.7 s)
+  R4_H13: 1257 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R5_H22: 1248 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R6_H31: 1123 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  R7_H40: 1094 twisted terms; formal order 0 (precision 1000000000): P has 120 terms; leading equation 52 terms, first variation 111 terms (0.6 s)
+  C3: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  Cv: 31 twisted terms; formal order 0 (precision 1000000000): P has 17 terms; leading equation 7 terms, first variation 13 terms (0.0 s)
+  W11: 111 twisted terms; formal order -1 (precision 1000000000): P has 29 terms; leading equation 12 terms, first variation 30 terms (0.0 s)
+  Da: 4 twisted terms; formal order 0 (precision 1000000000): P has 3 terms; leading equation 2 terms, first variation 2 terms (0.0 s)
+  [root] minors: 180 nonzero 3x3 minors of the 12 x 3 first-variation matrix
+  [root] OPEN: branch not closed (188 equations)
+      Cv[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      M:0,1,10: 181 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 7ffe72471701d505
+      M:0,1,11: 57 terms in W,rho,omF,omG; sha256(str) 1bdc26aaf07cc7bd
+      M:0,1,3: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4542a1b30fbea20d
+      M:0,1,4: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a6ccbf3097dc311c
+      M:0,1,5: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 93e6aa811d720e10
+      M:0,1,6: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a6ccbf3097dc311c
+      M:0,1,7: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4542a1b30fbea20d
+      M:0,1,8: 148 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 23f36b78f41a117d
+      M:0,1,9: 148 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 23f36b78f41a117d
+      M:0,10,11: 40 terms in W,rho,omF,omG; sha256(str) 4fa1e8c41c275e66
+      M:0,2,10: 181 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 7ffe72471701d505
+      M:0,2,11: 57 terms in W,rho,omF,omG; sha256(str) 1bdc26aaf07cc7bd
+      M:0,2,3: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4542a1b30fbea20d
+      M:0,2,4: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a6ccbf3097dc311c
+      M:0,2,5: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 93e6aa811d720e10
+      M:0,2,6: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a6ccbf3097dc311c
+      M:0,2,7: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4542a1b30fbea20d
+      M:0,2,8: 148 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 23f36b78f41a117d
+      M:0,2,9: 148 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 23f36b78f41a117d
+      M:0,3,10: 439 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 13ef1b7bf0c266e6
+      M:0,3,11: 96 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 5578bc2e856fa264
+      M:0,3,4: 568 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) aedea345dabc5a6e
+      M:0,3,5: 575 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 3770ab181383c86b
+      M:0,3,6: 568 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) aedea345dabc5a6e
+      M:0,3,8: 223 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) ac637da2f8a4b702
+      M:0,3,9: 223 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) ac637da2f8a4b702
+      M:0,4,10: 439 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8b537e7853617c31
+      M:0,4,11: 99 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) ee375c59e49eabf0
+      M:0,4,5: 572 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 373391c20b10d85c
+      M:0,4,7: 568 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 461ec8be27fa73fc
+      M:0,4,8: 232 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8509f57a08c2f186
+      M:0,4,9: 232 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8509f57a08c2f186
+      M:0,5,10: 439 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 7689b49517b5e426
+      M:0,5,11: 99 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 1798624b9530652e
+      M:0,5,6: 572 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 5c7a9bb6cf3b97e1
+      M:0,5,7: 575 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 147edf93b57ae065
+      M:0,5,8: 232 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) e18ba3550a8ad061
+      M:0,5,9: 232 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) e18ba3550a8ad061
+      M:0,6,10: 439 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8b537e7853617c31
+      M:0,6,11: 99 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) ee375c59e49eabf0
+      M:0,6,7: 568 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 461ec8be27fa73fc
+      M:0,6,8: 232 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8509f57a08c2f186
+      M:0,6,9: 232 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8509f57a08c2f186
+      M:0,7,10: 439 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 13ef1b7bf0c266e6
+      M:0,7,11: 96 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 5578bc2e856fa264
+      M:0,7,8: 223 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) ac637da2f8a4b702
+      M:0,7,9: 223 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) ac637da2f8a4b702
+      M:0,8,10: 103 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) f91a38a1f0ef7439
+      M:0,8,11: 10 terms in W,rho; sha256(str) 78f4b3068481ff5f
+      M:0,9,10: 103 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) f91a38a1f0ef7439
+      M:0,9,11: 10 terms in W,rho; sha256(str) 78f4b3068481ff5f
+      M:1,10,11: 25 terms in W,rho; sha256(str) c08df854eeb6387d
+      M:1,3,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 642dd9727b1c18e4
+      M:1,3,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 496be614bf07c775
+      M:1,3,4: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a84046af5afbb8e5
+      M:1,3,5: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 5a2879add2f086cf
+      M:1,3,6: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a84046af5afbb8e5
+      M:1,3,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:1,3,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:1,4,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f558b61790de13cb
+      M:1,4,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) d0f63dc375e00267
+      M:1,4,5: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 37a3c6bbb6bf6ba9
+      M:1,4,7: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f55e589107194f8e
+      M:1,4,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:1,4,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:1,5,10: 383 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 9750ecf875be6c27
+      M:1,5,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 5c09a4bc61dfb9ea
+      M:1,5,6: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4dd9a4c9decd6645
+      M:1,5,7: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) fe78eaa9249c24ca
+      M:1,5,8: 316 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 301839394e1b262a
+      M:1,5,9: 316 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 301839394e1b262a
+      M:1,6,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f558b61790de13cb
+      M:1,6,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) d0f63dc375e00267
+      M:1,6,7: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f55e589107194f8e
+      M:1,6,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:1,6,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:1,7,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 642dd9727b1c18e4
+      M:1,7,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 496be614bf07c775
+      M:1,7,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:1,7,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:1,8,10: 50 terms in W,rho,omF,omG; sha256(str) 03afd69e3042ccbb
+      M:1,8,11: 20 terms in W,rho; sha256(str) a262e73cff109780
+      M:1,9,10: 50 terms in W,rho,omF,omG; sha256(str) 03afd69e3042ccbb
+      M:1,9,11: 20 terms in W,rho; sha256(str) a262e73cff109780
+      M:2,10,11: 25 terms in W,rho; sha256(str) c08df854eeb6387d
+      M:2,3,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 642dd9727b1c18e4
+      M:2,3,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 496be614bf07c775
+      M:2,3,4: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a84046af5afbb8e5
+      M:2,3,5: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 5a2879add2f086cf
+      M:2,3,6: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) a84046af5afbb8e5
+      M:2,3,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:2,3,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:2,4,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f558b61790de13cb
+      M:2,4,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) d0f63dc375e00267
+      M:2,4,5: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 37a3c6bbb6bf6ba9
+      M:2,4,7: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f55e589107194f8e
+      M:2,4,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:2,4,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:2,5,10: 383 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 9750ecf875be6c27
+      M:2,5,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 5c09a4bc61dfb9ea
+      M:2,5,6: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4dd9a4c9decd6645
+      M:2,5,7: 552 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) fe78eaa9249c24ca
+      M:2,5,8: 316 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 301839394e1b262a
+      M:2,5,9: 316 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 301839394e1b262a
+      M:2,6,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f558b61790de13cb
+      M:2,6,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) d0f63dc375e00267
+      M:2,6,7: 551 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f55e589107194f8e
+      M:2,6,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:2,6,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 0516c56cd46b58de
+      M:2,7,10: 384 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 642dd9727b1c18e4
+      M:2,7,11: 118 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 496be614bf07c775
+      M:2,7,8: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:2,7,9: 317 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 982ae678071ac535
+      M:2,8,10: 50 terms in W,rho,omF,omG; sha256(str) 03afd69e3042ccbb
+      M:2,8,11: 20 terms in W,rho; sha256(str) a262e73cff109780
+      M:2,9,10: 50 terms in W,rho,omF,omG; sha256(str) 03afd69e3042ccbb
+      M:2,9,11: 20 terms in W,rho; sha256(str) a262e73cff109780
+      M:3,10,11: 87 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 1a0e1b10b3a97979
+      M:3,4,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f403f4fa31a03759
+      M:3,4,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 6c1b28108cddca98
+      M:3,4,5: 431 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 9a0642546d445fd5
+      M:3,4,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4caa42fa894e94ad
+      M:3,4,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4caa42fa894e94ad
+      M:3,5,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) e0cc94f928d057a9
+      M:3,5,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) dd53bf91dd621627
+      M:3,5,6: 431 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) c5966656ad0afd7c
+      M:3,5,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) b8f90bd779b2dff6
+      M:3,5,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) b8f90bd779b2dff6
+      M:3,6,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) f403f4fa31a03759
+      M:3,6,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 6c1b28108cddca98
+      M:3,6,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4caa42fa894e94ad
+      M:3,6,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 4caa42fa894e94ad
+      M:3,8,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 3f9ab3a0d1ec6c35
+      M:3,8,11: 35 terms in W,rho,omF,omG; sha256(str) 91498641cc253c8b
+      M:3,9,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 3f9ab3a0d1ec6c35
+      M:3,9,11: 35 terms in W,rho,omF,omG; sha256(str) 91498641cc253c8b
+      M:4,10,11: 87 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 0cb02a6115d1ec2b
+      M:4,5,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 71282a5b6ac05332
+      M:4,5,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 157afdfa25421411
+      M:4,5,7: 431 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 9a0642546d445fd5
+      M:4,5,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 7a781a9074b6424b
+      M:4,5,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 7a781a9074b6424b
+      M:4,7,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d957394e87f46b62
+      M:4,7,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 5c0885649efd5cff
+      M:4,7,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d6718d7518e39a08
+      M:4,7,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d6718d7518e39a08
+      M:4,8,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6f1a58c782941990
+      M:4,8,11: 36 terms in W,rho,omF,omG; sha256(str) 8b9883db4de84432
+      M:4,9,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6f1a58c782941990
+      M:4,9,11: 36 terms in W,rho,omF,omG; sha256(str) 8b9883db4de84432
+      M:5,10,11: 87 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) f411be5cab8e069c
+      M:5,6,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 617cca08346cb898
+      M:5,6,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 39aa6a022decc558
+      M:5,6,7: 431 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) c5966656ad0afd7c
+      M:5,6,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d8f6ad6fd26e5105
+      M:5,6,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d8f6ad6fd26e5105
+      M:5,7,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 8ab2e3934e1ec3e2
+      M:5,7,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) cbeb124f72fb4e7c
+      M:5,7,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) e9e0601b999c41cf
+      M:5,7,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) e9e0601b999c41cf
+      M:5,8,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 3853528a45058c19
+      M:5,8,11: 36 terms in W,rho,omF,omG; sha256(str) 558176f0b20e2db4
+      M:5,9,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 3853528a45058c19
+      M:5,9,11: 36 terms in W,rho,omF,omG; sha256(str) 558176f0b20e2db4
+      M:6,10,11: 87 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 0cb02a6115d1ec2b
+      M:6,7,10: 506 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d957394e87f46b62
+      M:6,7,11: 136 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 5c0885649efd5cff
+      M:6,7,8: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d6718d7518e39a08
+      M:6,7,9: 327 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) d6718d7518e39a08
+      M:6,8,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6f1a58c782941990
+      M:6,8,11: 36 terms in W,rho,omF,omG; sha256(str) 8b9883db4de84432
+      M:6,9,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 6f1a58c782941990
+      M:6,9,11: 36 terms in W,rho,omF,omG; sha256(str) 8b9883db4de84432
+      M:7,10,11: 87 terms in W,rho,omF,omG,lFF,lFG,lGG; sha256(str) 1a0e1b10b3a97979
+      M:7,8,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 3f9ab3a0d1ec6c35
+      M:7,8,11: 35 terms in W,rho,omF,omG; sha256(str) 91498641cc253c8b
+      M:7,9,10: 224 terms in W,rho,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG; sha256(str) 3f9ab3a0d1ec6c35
+      M:7,9,11: 35 terms in W,rho,omF,omG; sha256(str) 91498641cc253c8b
+      M:8,10,11: 13 terms in W,rho; sha256(str) f33620762f191191
+      M:9,10,11: 13 terms in W,rho; sha256(str) f33620762f191191
+      R1_W12[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R2_W21[-1]: 3 terms in W; sha256(str) ed319aebf0346f4a
+      R4_H13[0]: 3 terms in W; sha256(str) a91a0dedc72cf4e7
+      R5_H22[0]: 3 terms in W; sha256(str) 3bee87e7270950b3
+      R6_H31[0]: 3 terms in W; sha256(str) a91a0dedc72cf4e7
+      R7_H40[0]: 0 terms in ; sha256(str) 5feceb66ffc86f38
+      W11[-1]: 2 terms in W; sha256(str) 7355172ab18c255d
+INCOMPLETE c398917b/alt1/R4/3/first-exponent: {"identities": 0, "identity_terms": 0, "pivots": 4, "recomputations": 1, "branches": 0, "expectations": 0, "splits": 0, "open_branches": 1, "seconds": 4.1}
+188 generators
+E = rho-3,W^2-1
+FAC 1,rho-3,1,1
+FAC 1,W-1,W+1,1,1,1

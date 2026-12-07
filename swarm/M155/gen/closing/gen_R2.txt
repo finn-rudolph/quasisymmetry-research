@@ -1,0 +1,16 @@
+  pivot Da[0] -> hF unit 1 (cost 38); 4263 terms
+  pivot Da[3] -> x3 unit 1 (cost 40); 4440 terms
+  pivot Da[2] -> x2 unit 1 (cost 80); 5097 terms
+  pivot C3[0] -> hFF unit 1 (cost 84); 4314 terms
+  pivot C3[1] -> l1 unit 1 (cost 90); 4575 terms
+  pivot R3_H04[0] -> hFFFF unit 1 (cost 140); 4470 terms
+  pivot R0_Xi[0] -> hFFF unit 1 (cost 176); 3872 terms
+  pivot C3[2] -> l2 unit 1 (cost 275); 3926 terms
+  pivot C3[3] -> l3 unit 1 (cost 480); 3939 terms
+  pivot R1_W12[0] -> mFFF unit dl^1 (cost 506); 3348 terms
+  pivot R1_W12[1] -> w1 unit 1 (cost 988); 15701 terms
+  pivot R2_W21[1] -> mFFG unit dl^2 (cost 450); 4887 terms
+  pivot R1_W12[2] -> w2 unit dl^4 (cost 2499); 9509 terms
+  pivot R1_W12[3] -> w3 unit dl^8 (cost 8352); 8305 terms
+after pivots: 21 equations, 8305 terms, variables ['dl', 'lFF', 'lFG', 'lGG', 'mFGG', 'mGGG', 'omF', 'omG', 'x1']
+wrote closing_R2.json: 263278 bytes, 9 cofactors, 262097 chars; 3.3 s
