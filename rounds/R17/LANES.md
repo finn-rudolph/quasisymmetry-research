@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:37 by the orchestrator
+Last updated 2026-12-06 21:40 by the orchestrator
 
 # Round 17: lanes
 
@@ -20,6 +20,8 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
   round's merge: [df5cb0e8]'s note and [3fc450df] ("p = 19 decides" is wrong as stated), old verdict 5 wrong at
   p = 13; R16's RESULTS.md Sec. 1.3 and Sec. 3 item 6 are outdated on this. Its follow-ups (addendum, Next steps)
   are **parked** (the user, 6 Dec): off this round's aim.
+- For this round's merge (the user, 6 Dec): a tracked open fact for closed axes with W = 0, the other half of the
+  degenerate-axis gap beside (D) (M144 REVIEW, Important 3).
 - Parked (off aim, pressure): M143's referee proposes the pressure analogue of Question A on flat analytic tubes
   ([5c4e1065] via X82 [256043c4] and real germ rigidity with pressure, (R6_p) [c94dfb8a], (T_p) [0b7ac780]).
 - R16's Next lanes stay in `rounds/R16/LANES.md` (pressure candidates among them); not carried here.
@@ -27,7 +29,7 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
 ## Next lanes
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
-(`rules/ORCH.md`, A lane's life). Source in brackets. Sorted with the user, 5 Dec; 6 Dec: candidate 1 became lane X89, 2 (proof map)
+(`rules/ORCH.md`, A lane's life). Source in brackets. Who does which of S2's follow-ups: `rounds/R17/N_proof_map/FOLLOWUPS.md`. Sorted with the user, 5 Dec; 6 Dec: candidate 1 became lane X89, 2 (proof map)
 became S2, 6 and 7 became Q1 and Q2 (the user); 3-5 absorbed into S2's list.
 
 S2's ranked follow-ups (`rounds/R17/N_proof_map/proof_map.pdf`, Sec. "Follow-ups"; details there), 6 Dec; they
@@ -40,7 +42,8 @@ absorb the old candidates 3-5:
   **The rows, certified and written down:** levels 3-5 against an independent derivation symbolically, not at
   seven points ([c0286807] has grade none; every computer step rests on these rows). Development, a few hours.
 - S2-3. **Geometric dominance** (X88 open question 2): with X89, a uniform threefold half. Fresh, short.
-- S2-4. **The composition as a short text** (about 5 pages; decide the prunings, e.g. step s6). Reading and writing,
+- S2-4. Brief writer for M147 (in the repository, Fable, 2 h) running since 6 Dec 21:40.
+  **The composition as a short text** (about 5 pages; decide the prunings, e.g. step s6). Reading and writing,
   1-2 h.
 - S2-5. **A valuation lemma and a certificate format** with a small checker. Development, after S2-1 to S2-3.
 - S2-6. **Formalization scoping** (old candidate 5). After S2-2, S2-4, S2-5.
@@ -51,7 +54,7 @@ absorb the old candidates 3-5:
 
 ## Lanes
 
-Next free IDs: M147 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M148 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

@@ -30,18 +30,24 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
   to assess h_F = 0 as a secondary aim (the user decides).
 - **Brief writers** (Agent tool, Opus xhigh, cores 14-15, 1.5 GB each; started 6 Dec 21:32; the user agreed):
   M145 = S2-2 (the rows certified; in the repository, Opus, 4 h; lane cores 14-15 or 0-13 after X89) and M146 = S2-1
-  (invariant curves and surfaces; independent in `~/Code/lanes/M146/`, Fable, 4 h, cores 14-15, 2 GB). Show the briefs
-  to the user before launch.
+  (invariant curves and surfaces; independent in `~/Code/lanes/M146/`, Fable, 4 h, cores 14-15, 2 GB). Launch when the brief
+  writer recommends it (no need to show the user).
+- **M147 brief writer** (Agent tool, Opus xhigh, cores 14-15, 1 GB; started 6 Dec 21:40): S2-4, the composition as a
+  short text; lane: in the repository, Fable, 2 h, cores 14-15, 1 GB.
 - **Not now (the user, 6 Dec):** candidate C (fresh independent geometric lane, the orchestrator's own idea) dropped;
   M141's follow-ups parked.
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-13 X89, 14-15 the brief writers of M145, M146 (reading), 16-19 the orchestrator's.
+- **Cores now:** 0-13 X89, 14-15 the brief writers of M145, M146, M147 (reading), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user
 
+- 6 Dec: launch a lane without showing the brief to the user when its brief writer recommends launching. When a lane
+  slot frees, pick an open follow-up of S2's proof map and start a lane on it; keep
+  `rounds/R17/N_proof_map/FOLLOWUPS.md` (follow-up -> lane ID) current. The merge adds a tracked open fact for closed
+  axes with W = 0. M146: h_F = 0 as a secondary aim if its brief writer finds it cheap (the user: fine).
 - Agents run on the normal subscription again (6 Dec); no API credits.
 - 9ff16166 stays open (candidate 7, later). df5cb0e8 (M141 referee's own lemma, ACCEPTED) stays as is. d1f7594a
   (Question A, flat tubes) stays open until refereed (candidate 6, later).
@@ -78,7 +84,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Notes
 
-- Next free IDs: M147 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
+- Next free IDs: M148 (Claude), X90 (Codex; X89 taken by "N = 0 uniformly"), S3 (strategy agents), Q3 (checking agents).
 - Do not submit PLINE or PUNIV (M127's referee); cone_M60 skipped (the user).
 - Astra lanes in the repository: `codex_lane.sh` (it won't resume while result.md exists: `git mv` result.md to
   result_<n>.md and REVIEW.md to REVIEW_<n>.md first); independent: `independent_lane.sh`.
