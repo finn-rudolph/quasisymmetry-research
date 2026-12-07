@@ -37,9 +37,14 @@ certificate `INCOMPLETE` (also a failure).
   canonical chart, e.g. $t=-p^2/4$, $c=(V/p+x+w)/2$, $u=D(c)/c-\sigma$, the jets $r_{j+1}=D(r_j)+u\,r_j$);
   `field_check`: field equations that hold by construction, verified to the computed precision;
   `ramification`, `D_form`: the hand normalizations (text).
-- `kind: "congruence"` (clause R; implemented, no pilot yet): as `laurent`, with the uniformizer slot holding $T=t$,
-  `D_uniformizer` $=T\Lambda$, and `coefficient_derivation` giving $D$ on jet symbols; only the lowest nonzero
-  coefficient of a residual may be used (lemma, R(iii)).
+- `kind: "congruence"` (clause R; pilot `cert/dreg_a5f03b8f_first.json`): as `laurent`, with the uniformizer slot
+  holding an element $T\in\mathfrak m$ (here $T=t$), `D_uniformizer` $=T\Lambda$, exact series (`"tail": "exact"`)
+  for the bounded symbols, `coefficient_derivation` giving $D$ on the coefficient symbols ($c_j\mapsto c_{j+1}$, and
+  every non-constant symbol must have an image, else FAIL), and `inverse_pairs` for inverse symbols
+  ($c_0c_0^{-1}=1$; coefficients are kept Laurent-normalized). A residual must be a multiple
+  $c^\alpha d^\beta t^\gamma\cdot(\dots)$ in which **no coefficient** contains an inverse symbol (it then lies in
+  $A[T^{-1}]$), and only its lowest coefficient may be used (`orders` $[m,m]$, all lower coefficients verified zero):
+  lemma R(iii).
 
 Expression language: numbers, ring variables, chart names, canonical names (rows, field components, `A`), `+ - * /`,
 integer powers `^`, parentheses and `D(...)`. Division is by a series with a nonzero *numerical* leading coefficient, or
@@ -59,7 +64,7 @@ Each step is marked by its type; the counts go into the checker's summary line (
 | `nonzero_divisor` | from a hypothesis $f\ne0$ and $g\mid f$ (checked) adds $g\ne0$ | identity |
 | `normalize` | dilation: checks that every equation and hypothesis is weighted homogeneous for the given weights and that the variable is a unit of nonzero weight; sets it to 1 | machine-checked case reduction |
 | `lincomb` | adds $\sum_i a_i\,\text{eq}_i$ with stored multipliers | identity |
-| `divide` | divides an equation by a monomial in declared units (exactness checked) | identity |
+| `divide` | divides an equation by a monomial in declared units, or (`by_nonzero`: [[hypothesis, power], ...]) by a product of powers of hypothesis polynomials of the branch; exactness checked | identity |
 | `reduce` | replaces $f$ by a stored $r$ after checking that $h$ divides $f-r$ | identity |
 | `split` | `zero_nonzero` ($f=0$ / $f\ne0$, exhaustive by construction), `factors` (an equation equals a constant times $\prod h_i^{m_i}$, one branch per factor), `dilation` | machine-checked split |
 | `resultant`, `gcd` | deterministic recomputation (flint), marked in the count | recomputation |

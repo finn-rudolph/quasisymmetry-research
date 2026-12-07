@@ -745,6 +745,17 @@ class Checker:
                 if "expect" in st:
                     need(acc == self.poly(st["expect"]), f"[{label}] lincomb {st['name']}: got {acc}")
                     self.stats["expectations"] += 1
+            elif op == "divide" and "by_nonzero" in st:
+                # divide by a product of hypothesis polynomials (h != 0 at every point of the branch), exactness checked
+                f = eqs[st["eq"]]
+                m = self.ctx.constant(1)
+                for key, e in st["by_nonzero"]:
+                    need(key in nonzero, f"[{label}] divide by {key}, which is not a hypothesis of this branch")
+                    need(isinstance(e, int) and e > 0, f"[{label}] divide: bad power {e}")
+                    m = m * nonzero[key][0] ** e
+                q, r = divmod(f, m)
+                need(r == 0, f"[{label}] divide {st['eq']} by hypotheses {st['by_nonzero']}: not exact")
+                eqs[st["eq"]] = q
             elif op == "divide":
                 f = eqs[st["eq"]]
                 m = self.poly(st["by"])

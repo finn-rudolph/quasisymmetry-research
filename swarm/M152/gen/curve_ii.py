@@ -25,7 +25,7 @@ SCR.mkdir(parents=True, exist_ok=True)
 
 def load(N):
     f = SCR / f"curve_ii_eqs_{N}.pkl"
-    extra = ("idl", "ihF", "ix0", "iW0", "L1", "L2", "B") + tuple(f"W{j}" for j in range(N + 1))
+    extra = ("idl", "ihF", "ix0", "iW0", "is3", "L1", "L2", "B", "U", "V", "iq") + tuple(f"W{j}" for j in range(N + 1))
     ctx, names = cs.ring(N, extra=extra)
     if f.exists():
         raw = pickle.loads(f.read_bytes())
@@ -233,7 +233,7 @@ def main():
     leading = {"R1_W12[-4]": -60 * G["v1"], "Da[0]": G["x0"] ** 2 + G["x1"] - G["hF"]}
     for k, v in leading.items():
         assert eqs[k] == v, (k, eqs[k])
-    EXTRA = {"idl", "ihF", "ix0", "iW0", "L1", "L2", "B"} | {f"W{j}" for j in range(N + 1)}
+    EXTRA = {"idl", "ihF", "ix0", "iW0", "is3", "L1", "L2", "B", "U", "V", "iq"} | {f"W{j}" for j in range(N + 1)}
     E = Elim(eqs, ctx, names, {"dl": (G["dl"], "idl"), "hF": (G["hF"], "ihF")}, frozen={"x0", "dl"} | EXTRA)
     E.pivots()
     # spin coefficients in units of dl (reflection parity), and the two combinations of the l's
@@ -285,12 +285,24 @@ def main():
         cofs = {}
         # a minimal subset (found modulo 32003 by deletion, scratch script subset.py), for smaller cofactors
         zero = zero_branch_resultants(E, names)
-        nonz = nonzero_branch_reduce(E, names)
+        nonz, final = nonzero_branch_reduce(E, names)
         if "--close-nonzero" in sys.argv:
-            E2 = Elim(E.eqs, ctx, names, dict(E.nonzero, W0=(G["W0"], "iW0")), frozen=E.frozen)
-            cofs["W0!=0"] = close_branch("W0!=0", E2, {}, timeout=3000)
-            nonz = [{"op": "unit", "kind": "identity with stored cofactors", "cofactors": "curve_ii_alt2.cof.json",
-                     "key": "W0!=0"}]
+            more, c2 = nonzero_branch_pairs(E, final, names)
+            nonz += more
+            cofs.update(c2)
+        elif "--resultants" in sys.argv:
+            more, gens = nonzero_branch_pairs(E, final, names, do_lift=False)
+            nonz += more + nonzero_branch_resultants(E, gens, names)
+        else:
+            more, _ = nonzero_branch_pairs(E, final, names, do_lift=False)
+            nonz += more
+            nonz.append({"op": "open", "scope": "the ideal of these 5 equations in Q[W0, omF, omG] (W2 eliminated) "
+                         "with W0 invertible: unit ideal modulo 32003 (Singular std, generator side, 0.4 s; without "
+                         "W0 invertible it has a 1-dimensional component). A unit identity modulo 32003 has cofactors "
+                         "of degree 28 with 67010 terms (Singular lift, 36 s), so stored cofactors over Q would be far "
+                         "above 2 MB. In U = omF + omG + 2 W0, V = omG - 2 W0 (X75's coordinates) the equations "
+                         "have degree <= 8 in W0, <= 5 in V, <= 14 in U. Run the generator with --close-nonzero for "
+                         "an exact Singular lift attempt."})
         closing = [{"op": "split", "kind": "zero_nonzero", "poly": "W0", "inverse": "iW0", "zero": zero,
                     "nonzero": nonz}]
         if cofs:
@@ -384,17 +396,19 @@ def nonzero_branch_reduce(E, names):
         m = min(ex[jW0] for ex in f.monoms())
         return m
 
-    def reduce_dl(n):
-        f = E.eqs[n]
+    def reduce_dl(n, terms=None):
+        """terms: [(eq name, rational multiplier)] of a combination (default: [(n, 1)])"""
+        terms = terms or [(n, 1)]
+        f = sum((E.eqs[k] * fmpq(m) for k, m in terms), ctx.constant(0))
         parts = dl_split(f, jdl)
         d = max(k // 2 for k in parts)
         r = ctx.constant(0)
         for k, fk in parts.items():
             r += fk * a ** (d - k // 2) * C ** (k // 2) * G["dl"] ** (k % 2)
         name = f"M:{n}"
-        steps.append({"op": "lincomb", "name": name, "terms": [[n, f"({atxt})^{d}"]]})
+        steps.append({"op": "lincomb", "name": name, "terms": [[k, f"{m}*({atxt})^{d}"] for k, m in terms]})
         steps.append({"op": "reduce", "mod": "R1_W12[-1]", "remainders": {name: str(r)},
-                      "what": f"dl^2 -> C/a in {n}"})
+                      "what": f"dl^2 -> C/a in {name}"})
         m = w0strip(r)
         if m:
             steps.append({"op": "divide", "eq": name, "by": f"W0^{m}"})
@@ -403,7 +417,7 @@ def nonzero_branch_reduce(E, names):
 
     nF, F2 = reduce_dl("R1_W12[0]")
     assert F2.degrees()[jdl] <= 0
-    kept = [nF]
+    final = {nF: F2}
     for n in ["R0_Xi[3]", "R0_Xi[4]", "R5_H22[0]"]:
         name, r = reduce_dl(n)
         sp = dl_split(r, jdl)
@@ -417,27 +431,203 @@ def nonzero_branch_reduce(E, names):
         if m:
             steps.append({"op": "divide", "eq": name, "by": f"W0^{m}"})
             Re = divmod(Re, G["W0"] ** m)[0]
-        kept.append(name)
-    name, r = reduce_dl("R1_W12[1]")
-    sp = dl_split(r, jdl)
-    Re, Ro = sp[0], sp[1]
-    Nm = a * Re ** 2 - C * Ro ** 2
-    steps.append({"op": "lincomb", "name": "N:R1_W12[1]",
-                  "terms": [[name, str((Re - G["dl"] * Ro) * a)], ["R1_W12[-1]", str(Ro ** 2)]],
-                  "what": "norm: a (R_e - dl R_o)(R_e + dl R_o) + R_o^2 (a dl^2 - C) = a R_e^2 - C R_o^2"})
-    m = w0strip(Nm)
-    if m:
-        steps.append({"op": "divide", "eq": "N:R1_W12[1]", "by": f"W0^{m}"})
-        Nm = divmod(Nm, G["W0"] ** m)[0]
-    kept.append("N:R1_W12[1]")
-    steps.append({"op": "keep", "eqs": kept})
-    steps.append({"op": "open", "scope": "the ideal of these 5 equations in Q[W2, W0, omF, omG] with W0 invertible: "
-                  "unit ideal modulo 32003 (Singular std, generator side, 2 s); without the norm N:R1_W12[1] it is "
-                  "zero-dimensional of degree 172 modulo 32003 (W0-eliminant factors 1+3+4+20+27+117); exact std "
-                  "over Q timed out (150 s). X75 closed this case modulo 65521 and 65519 only."})
-    print("  W0!=0 reduced:", [(n, len(E.eqs.get(n, ctx.constant(0)))) for n in kept], "norm", len(Nm),
-          Nm.degrees(), flush=True)
+        final[name] = Re
+    # R1_W12[1] and R2_W21[-1] have proportional dl-odd parts (ratio -4): R2_W21[-1] + 4 R1_W12[1] is dl-even
+    name, r = reduce_dl("P", [("R2_W21[-1]", 1), ("R1_W12[1]", 4)])
+    assert r.degrees()[jdl] <= 0, "R2_W21[-1] + 4 R1_W12[1] is not dl-even"
+    final[name] = r
+    steps.append({"op": "keep", "eqs": list(final)})
+    print("  W0!=0 reduced:", [(n, len(f), f.degrees()) for n, f in final.items()], flush=True)
+    return steps, final
+
+
+def nonzero_branch_pairs(E, final, names, timeout=1800, do_lift=True):
+    """W0 != 0 after nonzero_branch_reduce: the W2-slopes of the four W2-linear equations f3, f4, f5, fP are C * s_i
+    (C = a dl^2); the pairwise combinations Y_ij = s_j f_i - s_i f_j are W2-free.  F2, Y34, Y35, Y3P, Y45 with W0
+    invertible generate the unit ideal (Singular lift over Q; cofactors stored).  Returns (steps, cofactors)."""
+    G = E.G
+    jdl, jW2 = names.index("dl"), names.index("W2")
+    C = -dl_split(E.eqs["R1_W12[-1]"], jdl)[0]
+    nm = {"3": "M:R0_Xi[3]", "4": "M:R0_Xi[4]", "5": "M:R5_H22[0]", "P": "M:P"}
+    nF = "M:R1_W12[0]"
+    sl = {}
+    for k, n in nm.items():
+        q, r = divmod(final[n].derivative(jW2), C)
+        assert r == 0, n
+        sl[k] = q
+    steps, gens = [], {nF: final[nF]}
+    for i, j in (("3", "4"), ("3", "5"), ("3", "P"), ("4", "5")):
+        y = sl[j] * final[nm[i]] - sl[i] * final[nm[j]]
+        assert y.degrees()[jW2] <= 0
+        tag = f"Y{i}{j}"
+        steps.append({"op": "lincomb", "name": tag, "terms": [[nm[i], str(sl[j])], [nm[j], str(-sl[i])]],
+                      "what": f"W2 eliminated between {nm[i]} and {nm[j]} (W2-slopes C*s_{i}, C*s_{j})"})
+        gens[tag] = y
+    steps.append({"op": "keep", "eqs": list(gens)})
+    print("  W0!=0 pairs:", [(n, len(f), f.degrees()) for n, f in gens.items()], flush=True)
+    if not do_lift:
+        return steps, gens
+    gens["nonzero:W0"] = G["W0"] * G["iW0"] - 1
+    cof = lift("W0!=0", gens, names, timeout=timeout)
+    steps.append({"op": "unit", "kind": "identity with stored cofactors", "cofactors": "curve_ii_alt2.cof.json",
+                  "key": "W0!=0"})
+    return steps, {"W0!=0": cof}
+
+
+def nonzero_branch_resultants(E, gens, names, ks=("Y3P", "Y34", "Y45")):
+    """after nonzero_branch_pairs (F2 and the W2-free Y's, variables W0, omF, omG): X75's coordinates
+    U = omF + omG + 2 W0, V = omG - 2 W0 (define + pivot); RV_k = Res_V(F2, Y_k) / W0^m.  All RV_k contain the factor
+    q = 160 U^2 - 1262 U + 2491 of lc_V(F2) (both leading coefficients vanish there), so split on q:
+      q = 0:  F2, Y_k reduced mod q (U-degree <= 1, stored remainders), Res_V, then Res_U(q, .) -> polynomials in W0;
+      q != 0: RV_k / q^m (divide by the hypothesis), Res_U(RV_a, RV_b) -> polynomials in W0;
+    in each branch the gcd of the W0-polynomials (W0-powers divided out) is a nonzero constant."""
+    G, ctx = E.G, E.ctx
+    jW0, jU = names.index("W0"), names.index("U")
+    W0, U, V = G["W0"], G["U"], G["V"]
+    nF = "M:R1_W12[0]"
+    steps = [{"op": "define", "var": "U", "expr": "omF + omG + 2*W0"},
+             {"op": "pivot", "eq": "def:U", "var": "omF"},
+             {"op": "define", "var": "V", "expr": "omG - 2*W0"},
+             {"op": "pivot", "eq": "def:V", "var": "omG"}]
+    subs = list(ctx.gens())
+    subs[names.index("omF")] = U - V - 4 * W0
+    subs[names.index("omG")] = V + 2 * W0
+    eq = {n: f.compose(*subs) for n, f in gens.items() if not n.startswith("nonzero:")}
+
+    def strip(out, name, f):
+        assert f != 0, name
+        m = min(ex[jW0] for ex in f.monoms())
+        if m:
+            out.append({"op": "divide", "eq": name, "by": f"W0^{m}"})
+            f = divmod(f, W0 ** m)[0]
+        return f
+
+    def close(out, polys):
+        g = None
+        for n, f in polys:
+            assert all(e == 0 for j, e in enumerate(f.degrees()) if j != jW0), n
+            g = f if g is None else g.gcd(f)
+        print("  gcd:", g, flush=True)
+        assert g.is_constant() and g != 0, "W0 != 0: the eliminants have a common factor"
+        out.append({"op": "gcd", "name": "g", "eqs": [n for n, _ in polys]})
+        out.append({"op": "unit", "kind": "a nonzero constant in the ideal",
+                    "cofactors": {"g": str(fmpq(1) / g.leading_coefficient())}})
+
+    RV = {}
+    for k in ks:
+        t0 = time.time()
+        r = eq[nF].resultant(eq[k], "V")
+        steps.append({"op": "resultant", "name": f"RV{k}", "a": nF, "b": k, "var": "V"})
+        RV[k] = strip(steps, f"RV{k}", r)
+        print(f"  RV{k}: {len(RV[k])} terms, degrees {RV[k].degrees()}, {time.time()-t0:.1f} s", flush=True)
+    q = 160 * U ** 2 - 1262 * U + 2491
+    qtxt = "160*U^2 - 1262*U + 2491"
+    mult = {}
+    for k in ks:
+        f, m = RV[k], 0
+        while True:
+            a, b = divmod(f, q)
+            if b != 0:
+                break
+            f, m = a, m + 1
+        assert m >= 1, k
+        mult[k] = (m, f)
+    # q = 0
+    zs = [{"op": "reduce", "mod": f"[{qtxt}=0]",
+           "remainders": {n: poly_text(divmod(eq[n], q)[1], names) for n in (nF,) + tuple(ks)}}]
+    red = {n: divmod(eq[n], q)[1] for n in (nF,) + tuple(ks)}
+    zp = []
+    for k in ks:
+        t0 = time.time()
+        r = red[nF].resultant(red[k], "V")
+        zs.append({"op": "resultant", "name": f"RVz{k}", "a": nF, "b": k, "var": "V"})
+        r = strip(zs, f"RVz{k}", r)
+        u = q.resultant(r, "U")
+        zs.append({"op": "resultant", "name": f"RUz{k}", "a": f"[{qtxt}=0]", "b": f"RVz{k}", "var": "U"})
+        u = strip(zs, f"RUz{k}", u)
+        print(f"  q=0: RUz{k} degree {u.degrees()[jW0]}, {time.time()-t0:.1f} s", flush=True)
+        zp.append((f"RUz{k}", u))
+    close(zs, zp)
+    # q != 0
+    ns = []
+    for k in ks:
+        ns.append({"op": "divide", "eq": f"RV{k}", "by_nonzero": [[qtxt, mult[k][0]]]})
+    npol = []
+    a0 = ks[0]
+    for k in ks[1:]:
+        t0 = time.time()
+        r = mult[a0][1].resultant(mult[k][1], "U")
+        name = f"RU{a0}{k}"
+        ns.append({"op": "resultant", "name": name, "a": f"RV{a0}", "b": f"RV{k}", "var": "U"})
+        r = strip(ns, name, r)
+        print(f"  q!=0: {name} degree {r.degrees()[jW0]}, {len(r)} terms, {time.time()-t0:.1f} s", flush=True)
+        npol.append((name, r))
+    close(ns, npol)
+    steps.append({"op": "split", "kind": "zero_nonzero", "poly": qtxt, "inverse": "iq", "zero": zs, "nonzero": ns})
     return steps
+
+
+def nonzero_branch_split(E, final, names, timeout=1800):
+    """W0 != 0 after nonzero_branch_reduce: the W2-slopes of the four W2-linear equations are C * s_i with
+    C = a dl^2 a unit; split on s3 (the slope of R0_Xi[3] over C).
+      s3 != 0: Y_i = s3 f_i - s_i f3 (W2-free) for f4, f5, P; unit identity over (F2, Y4, Y5, YP) (lift).
+      s3 = 0:  b3 = f3 - C W2 [s3=0]; unit identity over (F2, s3, b3, f4, f5, P) (lift).
+    Returns (steps, cofactors)."""
+    G, ctx = E.G, E.ctx
+    jdl, jW2, jW0 = names.index("dl"), names.index("W2"), names.index("W0")
+    s1 = dl_split(E.eqs["R1_W12[-1]"], jdl)
+    C = -s1[0]
+    n3, n4, n5, nP = "M:R0_Xi[3]", "M:R0_Xi[4]", "M:R5_H22[0]", "M:P"
+    nF = "M:R1_W12[0]"
+    sl = {}
+    for n in (n3, n4, n5, nP):
+        q, r = divmod(final[n].derivative(jW2), C)
+        assert r == 0, n
+        sl[n] = q
+    s3 = sl[n3]
+    s3txt = str(s3)
+
+    def w0div(f):
+        m = min(ex[jW0] for ex in f.monoms())
+        return m, (divmod(f, G["W0"] ** m)[0] if m else f)
+    nzsteps, gens_nz = [], {nF: final[nF]}
+    for n, tag in ((n4, "Y4"), (n5, "Y5"), (nP, "YP")):
+        y = s3 * final[n] - sl[n] * final[n3]
+        assert y.degrees()[jW2] <= 0
+        nzsteps.append({"op": "lincomb", "name": tag, "terms": [[n, s3txt], [n3, str(-sl[n])]],
+                        "what": f"W2 eliminated between {n} and {n3} (slopes C*s_i)"})
+        m, y = w0div(y)
+        if m:
+            nzsteps.append({"op": "divide", "eq": tag, "by": f"W0^{m}"})
+        gens_nz[tag] = y
+    nzsteps.append({"op": "keep", "eqs": list(gens_nz)})
+    gens_nz["nonzero:W0"] = G["W0"] * G["iW0"] - 1
+    gens_nz[f"nonzero:{s3txt}"] = s3 * G["is3"] - 1
+    cof_nz = lift("W0!=0/s3!=0", gens_nz, names, timeout=timeout)
+    nzsteps.append({"op": "unit", "kind": "identity with stored cofactors", "cofactors": "curve_ii_alt2.cof.json",
+                    "key": "W0!=0/s3!=0"})
+    zname = f"[{s3txt}=0]"
+    zsteps = [{"op": "lincomb", "name": "b3", "terms": [[n3, "1"], [zname, str(-C * G["W2"])]],
+               "what": "R0_Xi[3] without its W2 term (slope C*s3, s3 = 0)"}]
+    b3 = final[n3] - C * G["W2"] * s3
+    assert b3.degrees()[jW2] <= 0
+    gens_z = {nF: final[nF], zname: s3, "b3": b3, n4: final[n4], n5: final[n5], nP: final[nP]}
+    zsteps.append({"op": "keep", "eqs": list(gens_z)})
+    gens_z["nonzero:W0"] = G["W0"] * G["iW0"] - 1
+    cof_z = lift("W0!=0/s3=0", gens_z, names, timeout=timeout)
+    zsteps.append({"op": "unit", "kind": "identity with stored cofactors", "cofactors": "curve_ii_alt2.cof.json",
+                   "key": "W0!=0/s3=0"})
+    step = {"op": "split", "kind": "zero_nonzero", "poly": s3txt, "inverse": "is3", "zero": zsteps,
+            "nonzero": nzsteps}
+    return [step], {"W0!=0/s3!=0": cof_nz, "W0!=0/s3=0": cof_z}
+
+
+def nonzero_branch_close(E, final, names, timeout=900):
+    """unit identity over the reduced equations and W0*iW0 - 1 (Singular lift); returns the step and cofactors"""
+    gens = dict(final)
+    gens["nonzero:W0"] = E.G["W0"] * E.G["iW0"] - 1
+    cof = lift("W0!=0", gens, names, timeout=timeout)
+    return cof
 
 
 def chart(N):

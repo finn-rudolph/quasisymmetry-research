@@ -1,4 +1,4 @@
-STATUS 04:03 | now: final controls run; result.md and coverage table | since last: W0!=0 reduced to 5 explicit eqs (checked, open over Q); static certs M146 6.4 + M148 Prop. 3 (6) PASS; D-regular pilot a5f03b8f first step PASS (congruence chart); controls OK | next: result.md, coverage table, cubic of X75 in canonical chart if time
+STATUS 04:34 | now: sync; then [58f63063] type (ii) with h_F = 0 (x0 = 0 branch) mod p test | since last: alt2 W0!=0 CLOSED exactly (resultants in U,V, split on q = lc factor; cert 157 KB, PASS, 104 s); all 10 certs PASS; controls OK (paths sanitized) | next: x0=0 branch, result.md, final sync
 
 # M152 notes
 
@@ -30,6 +30,19 @@ Start 02:50, limit 06:50. Files: `lemma.md` (the lemma), `FORMAT.md` (format), `
   Da -> dX = h - X^2, c d t Dv -> X75's first display dS = (4-o)X^2 - 3XS + 5h - f - 2ghX (exact match). PASS.
   The cubic (X75's second display) is not found: the lowest coefficients of R1, R2, De are all multiples of the
   same L; the next coefficient of 33 c0 R1' - 37 R2' and of 16 De' + Dv' contain dY, d^2Y, dl and the l's.
+- W0 != 0, second pass (04:05-04:20): R1_W12[1] and R2_W21[-1] have proportional dl-odd parts (ratio -4), so
+  P = R2_W21[-1] + 4 R1_W12[1] is dl-even (replaces the 7393-term norm). The W2-slopes of the four W2-linear
+  equations are C*s_i with C = a dl^2 (the 19-term cubic of R1_W12[-1]); the pairwise W2-free combinations
+  Y34, Y35, Y3P, Y45 with F2 and W0 invertible are the unit ideal mod 32003 (0.4 s). Three variables W0, omF, omG.
+  Mod-p lift: cofactors of degree 28, 67010 terms (36 s) -> exact cofactors far above 2 MB. Exact lift over Q
+  running/killed (see result). In X75's coordinates U = omF+omG+2W0, V = omG-2W0 the equations are sparse:
+  F2 degree (W0,U,V) = (2,5,2), s3 = (1,4,1), C = (0,3,1), Y's (4-8, 12-14, 4-5).
+- [a5f03b8f] cubic: X75 takes it from the top part of row W31 (not a canonical row). Lowest coefficients of all
+  residuals, their derivatives and two next-order cancelling combinations give NO relation in (S, X) (elimination mod
+  32003 at random constants).
+- 04:25 alt2 W0 != 0 closed: define U, V (X75), RV_k = Res_V(F2, Y_k) all contain q = 160U^2-1262U+2491
+  (lc factor); split q = 0 (reduce mod q, Res_V, Res_U(q, .), gcd 1) / q != 0 (divide by q^m, Res_U, degrees
+  408, 509, gcd 1). Checker: new divide by_nonzero. Cert 157 KB, check 104 s, controls OK.
 ## Dead ends
 - Exact `std`/`lift` over Q on the full W0 != 0 system: > 6 min (coefficient growth), cofactors MB-size.
 - Resultant chain dl -> omG -> W0 for W0 != 0: degree 24 in each variable after the dl step; the omG step did not
