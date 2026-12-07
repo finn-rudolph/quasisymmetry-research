@@ -1,0 +1,26 @@
+// Reversible case at the quadrupole-free helix: explicit conditions after eliminating mFFF, hFFFF (base equations).
+ring S = (0,mu),(I,lam,nu,mui,omF,omG,lFG,lGG,mFFF,mFFG,mFGG,mGGG,hFFFF),dp;
+execute(read("work/q0/lin3.out"));
+ideal rel = I^2+1; rel = std(rel);
+proc rev(poly f) {
+  poly g = subst(f, omG, 0); g = subst(g, lFG, 0); g = subst(g, mFFG, 0); g = subst(g, mGGG, 0); g = subst(g, lam, I*nu);
+  g = subst(g, mui, 1/mu);
+  return(reduce(g, rel));
+}
+proc rpart(poly f) { return(subst(f, I, 0)); }
+proc ipart(poly f) { return(subst(f - subst(f, I, 0), I, 1)); }
+poly b1 = ipart(rev(r1b));
+// mFFF from the base equation of R1 (coefficient of mFFF is 2/mu)
+poly MFFF = -(b1 - 2/mu*mFFF)*mu/2;
+"mFFF ="; MFFF;
+proc sb(poly f) { return(reduce(subst(rev(f), mFFF, MFFF), rel)); }
+"check base R1, R2:"; sb(r1b); sb(r2b);
+poly c3q = sb(c3Q); poly c3qb = sb(c3Qb);
+proc mnr(poly rQ, poly rQb) { return(reduce(sb(rQ)*c3qb - sb(rQb)*c3q, rel)); }
+poly G4 = mnr(w11Q, w11Qb); poly G0 = mnr(r0Q, r0Qb); poly G1 = mnr(r1Q, r1Qb); poly G2 = mnr(r2Q, r2Qb); poly G5 = mnr(r5Q, r5Qb);
+"G4 re:"; factorize(rpart(G4)); "G4 im:"; factorize(ipart(G4));
+"G0 re:"; factorize(rpart(G0)); "G0 im:"; factorize(ipart(G0));
+"G1 re:"; factorize(rpart(G1)); "G1 im:"; factorize(ipart(G1));
+"G2 re:"; factorize(rpart(G2)); "G2 im:"; factorize(ipart(G2));
+"G5 re:"; factorize(rpart(G5)); "G5 im:"; factorize(ipart(G5));
+quit;

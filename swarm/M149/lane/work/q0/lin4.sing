@@ -1,0 +1,31 @@
+// Linear test at the quadrupole-free helix, reversible constants (omG = lFG = mFFG = mGGG = 0), lambda = i nu.
+// Real and imaginary parts of all conditions; all variables real.
+ring S = 0,(I,lam,nu,mu,mui,omF,omG,lFG,lGG,mFFF,mFFG,mFGG,mGGG,hFFFF),dp;
+execute(read("work/q0/lin3.out"));
+ideal rel = I^2+1, mu*mui-1; rel = std(rel);
+proc rev(poly f) {
+  poly g = subst(f, omG, 0); g = subst(g, lFG, 0); g = subst(g, mFFG, 0); g = subst(g, mGGG, 0); g = subst(g, lam, I*nu);
+  return(reduce(g, rel));
+}
+proc rpart(poly f) { return(subst(f, I, 0)); }
+proc ipart(poly f) { return(subst(f - subst(f, I, 0), I, 1)); }
+// eigenvector from C3: (Q, Qb') = (c3Qb, -c3Q)
+proc mnr(poly rQ, poly rQb) { return(rev(rQ*c3Qb - rQb*c3Q)); }
+poly G4 = mnr(w11Q, w11Qb); poly G0 = mnr(r0Q, r0Qb); poly G1 = mnr(r1Q, r1Qb); poly G2 = mnr(r2Q, r2Qb); poly G5 = mnr(r5Q, r5Qb);
+poly b1 = rev(r1b); poly b2 = rev(r2b); poly b5 = rev(r5b);
+"base R1 (re, im):"; rpart(b1); ipart(b1);
+"base R5 (re, im):"; rpart(b5); ipart(b5);
+ideal J = rpart(b1), ipart(b1), rpart(b2), ipart(b2), rpart(b5), ipart(b5),
+          rpart(G4), ipart(G4), rpart(G0), ipart(G0), rpart(G1), ipart(G1), rpart(G2), ipart(G2), rpart(G5), ipart(G5), mu*mui-1;
+"number of nonzero generators:"; size(J);
+// remove the trivial factors nu (lambda = 0) and (nu^2 - 4 mu^2) (scaling factor lam^2 + 4 mu^2) by saturation
+option(redSB);
+ideal G = std(J);
+"dim, mult of J:"; dim(G), mult(G);
+ideal Js = sat(G, nu*mu*(nu^2-4*mu^2))[1];
+ideal Gs = std(Js);
+"after saturation by nu*mu*(nu^2-4mu^2): dim:"; dim(Gs);
+"basis size:"; size(Gs);
+if (size(Gs) < 12) { Gs; }
+write(":w work/q0/lin4.out", "ideal Gs = " + string(Gs) + ";");
+quit;

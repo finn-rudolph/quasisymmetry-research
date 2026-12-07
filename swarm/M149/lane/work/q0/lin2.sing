@@ -1,0 +1,32 @@
+// The centre mode lambda = -2 i mu of the quadrupole-free helix (always present): amplitudes (A, Qb'), Q = 0,
+// delta t = (i/2)(Qb' - A), delta qb_j = (-4 i mu)^j Qb'.  Linearised rows: dR = cA*A + cB*Qb'.
+ring RQ = 0,(t,ti,a,q0,q1,q2,q3,q4,q5,q6,qb0,qb1,qb2,qb3,qb4,qb5,qb6,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,I,lam,mu,mui),dp;
+execute(read("rows/rows_q.txt"));
+ideal rel = I^2+1, mu*mui-1; rel = std(rel);
+proc base(poly f) {
+  poly g = f; int j;
+  for (j = 4; j <= 17; j++) { g = subst(g, var(j), 0); }
+  g = subst(g, t, mu); g = subst(g, ti, mui); g = subst(g, a, I*mu); g = subst(g, dl, -2*I); g = subst(g, hF, -mu^2);
+  g = subst(g, hFF, -(1+omF)*mu^2);
+  g = subst(g, lFF, -(omG^2*mu^2 + omF^2 + lGG*mu^2 - 1/2*mu^3 - 6*omF + 12));
+  return(reduce(g, rel));
+}
+proc cen(poly R) {
+  poly Rt = base(diff(R,t) - ti^2*diff(R,ti));
+  poly Ra = base(diff(R,a));
+  poly cA = Ra - I/2*Rt;
+  poly cB = I/2*Rt; int j;
+  for (j = 0; j <= 6; j++) { cB = cB + base(diff(R,var(11+j)))*(-4*I*mu)^j; }
+  return(list(reduce(cA, rel), reduce(cB, rel)));
+}
+list L3 = cen(C3); list L4 = cen(W11); list L0 = cen(R0_Xi);
+"C3: cA, cB:"; L3[1]; L3[2];
+"W11: cA, cB:"; L4[1]; L4[2];
+"det(C3,W11) at the centre mode (must be 0):"; reduce(L3[1]*L4[2] - L3[2]*L4[1], rel);
+"R0 base (gives hFFF):"; base(R0_Xi);
+"R0: cA, cB:"; L0[1]; L0[2];
+// the centre eigenvector: (A, Qb') = (cB3, -cA3); delta R0 on it:
+poly g0 = reduce(L0[1]*L3[2] - L0[2]*L3[1], rel);
+"delta R0 on the centre eigenvector (A,Qb') = (C3.cB, -C3.cA):"; g0;
+write(":w work/q0/lin2.out", "poly c3A = " + string(L3[1]) + ";", "poly c3B = " + string(L3[2]) + ";", "poly g0 = " + string(g0) + ";");
+quit;

@@ -1,0 +1,15 @@
+// write the system for msolve (integer coefficients), with a Rabinowitsch variable z excluding mu*N*(N-4mu^2) = 0
+ring S = 0,(I,lam,nu,mu,mui,omF,omG,lFG,lGG,mFFF,mFFG,mFGG,mGGG,hFFFF,N),dp;
+execute(read("work/q0/lin6.out"));
+ring T = 0,(z,mFGG,lGG,N,omF,mu),dp;
+ideal F = imap(S, F);
+int i;
+for (i = 1; i <= 5; i++) { while (F[i] == (F[i]/mu)*mu) { F[i] = F[i]/mu; } F[i] = cleardenom(F[i]); }
+F[6] = z*mu*N*(N-4*mu^2) - 1;
+string s = "z,mFGG,lGG,N,omF,mu" + newline + "0" + newline;
+for (i = 1; i <= 5; i++) { s = s + string(F[i]) + "," + newline; }
+s = s + string(F[6]) + newline;
+write(":w work/q0/lin8.ms", s);
+write(":w work/q0/lin8.out", "ideal F = " + string(F) + ";");
+"written";
+quit;

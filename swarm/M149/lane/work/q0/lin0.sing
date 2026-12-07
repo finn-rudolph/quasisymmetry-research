@@ -1,0 +1,37 @@
+// Linearisation of the q-form rows at the quadrupole-free helix: q_j = qb_j = 0, omega = 1 (dl = -2i),
+// t = mu, a = i mu, hF = -mu^2 (mu > 0).  I = sqrt(-1), mui = 1/mu.
+ring RQ = 0,(t,ti,a,q0,q1,q2,q3,q4,q5,q6,qb0,qb1,qb2,qb3,qb4,qb5,qb6,dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG,I,lam,mu,mui),dp;
+execute(read("rows/rows_q.txt"));
+ideal rel = I^2+1, mu*mui-1; rel = std(rel);
+proc base(poly f) {
+  poly g = f;
+  int j;
+  for (j = 4; j <= 17; j++) { g = subst(g, var(j), 0); }
+  g = subst(g, t, mu); g = subst(g, ti, mui); g = subst(g, a, I*mu); g = subst(g, dl, -2*I); g = subst(g, hF, -mu^2);
+  return(reduce(g, rel));
+}
+proc lin(poly R) {
+  // returns list: base value, coefficient of Q, coefficient of Qb' in (lam^2+4mu^2) * delta R
+  poly R0 = base(R);
+  poly Rt = base(diff(R,t) - ti^2*diff(R,ti));
+  poly Ra = base(diff(R,a));
+  poly cQ = Rt*2*mu*(lam-2*I*mu) + Ra*4*I*mu*(lam-2*I*mu);
+  poly cQb = Rt*2*mu*(lam+2*I*mu);
+  int j;
+  for (j = 0; j <= 6; j++) {
+    cQ = cQ + (lam^2+4*mu^2)*base(diff(R,var(4+j)))*(lam+2*I*mu)^j;
+    cQb = cQb + (lam^2+4*mu^2)*base(diff(R,var(11+j)))*(lam-2*I*mu)^j;
+  }
+  return(list(R0, reduce(cQ, rel), reduce(cQb, rel)));
+}
+list L3 = lin(C3); list L4 = lin(W11); list L0 = lin(R0_Xi);
+"C3 base:"; L3[1];
+"W11 base:"; L4[1];
+"R0 base:"; L0[1];
+"C3 cQ:"; L3[2]; "C3 cQb:"; L3[3];
+"W11 cQ:"; L4[2]; "W11 cQb:"; L4[3];
+"size R0 cQ, cQb:"; size(L0[2]); size(L0[3]);
+write(":w work/q0/lin0.out", "poly c3b = " + string(L3[1]) + ";", "poly w11b = " + string(L4[1]) + ";", "poly r0b = " + string(L0[1]) + ";",
+  "poly c3Q = " + string(L3[2]) + ";", "poly c3Qb = " + string(L3[3]) + ";", "poly w11Q = " + string(L4[2]) + ";", "poly w11Qb = " + string(L4[3]) + ";",
+  "poly r0Q = " + string(L0[2]) + ";", "poly r0Qb = " + string(L0[3]) + ";");
+quit;

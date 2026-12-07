@@ -1,0 +1,16 @@
+// Solve the reversible linear test at the quadrupole-free helix: ideal F of lin6.out in (N, mu, omF, lGG, mFGG).
+LIB "elim.lib";
+ring S = 0,(I,lam,nu,mu,mui,omF,omG,lFG,lGG,mFFF,mFFG,mFGG,mGGG,hFFFF,N),dp;
+execute(read("work/q0/lin6.out"));
+ring T = 0,(mFGG,lGG,N,omF,mu),dp;
+ideal F = imap(S, F);
+int i;
+for (i = 1; i <= 5; i++) { while (F[i] == (F[i]/mu)*mu) { F[i] = F[i]/mu; } F[i] = F[i]/leadcoef(F[i]); }
+"the five conditions:"; F;
+option(redSB);
+ideal G = std(F);
+"dim:"; dim(G);
+ideal Gs = sat(G, mu*N*(N-4*mu^2))[1]; Gs = std(Gs);
+"dim after removing mu = 0, N = 0, N = 4 mu^2:"; dim(Gs); "vdim:"; vdim(Gs);
+write(":w work/q0/lin7.out", "ideal Gs = " + string(Gs) + ";");
+quit;

@@ -1,0 +1,20 @@
+// continues lin0.sing: characteristic determinant of (C3, W11) at the quadrupole-free helix, and the R0 minors
+ring S = (0,I),(lam,mu,omF,omG,lFG,lGG,hFF,lFF,hFFF,mui),dp; minpoly = I^2+1;
+execute(read("work/q0/lin0.out"));
+// base equations (multiply by powers of mu instead of using mui)
+proc clr(poly f) {            // substitute mui = 1/mu after multiplying by mu^6
+  poly g = f*mu^6; int k;
+  g = reduce(g, std(ideal(mu*mui-1)));
+  return(g);
+}
+poly HFF = -(1+omF)*mu^2;
+poly LFF = -(omG^2*mu^2 + omF^2 + lGG*mu^2 - 1/2*mu^3 - 6*omF + 12);
+"check base C3, W11:"; clr(subst(c3b, hFF, HFF)); clr(subst(subst(w11b, hFF, HFF), lFF, LFF));
+proc sb(poly f) { return(clr(subst(subst(f, hFF, HFF), lFF, LFF))); }
+poly A = sb(c3Q); poly B = sb(c3Qb); poly C = sb(w11Q); poly D = sb(w11Qb);
+poly Delta = A*D - B*C;
+"Delta factors:"; factorize(Delta);
+poly E = sb(r0Q); poly F = sb(r0Qb);
+"minor (C3,R0) factors:"; factorize(A*F - B*E);
+"minor (W11,R0) factors:"; factorize(C*F - D*E);
+quit;

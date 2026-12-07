@@ -1,0 +1,9 @@
+z,mFGG,lGG,N,omF,mu
+0
+112*omF^2*mu^4-48*N*omF^2*mu^2-32*lGG*omF*mu^3-992*omF*mu^4+392*N*omF*mu^2+128*lGG*mu^3+2120*mu^4-790*N*mu^2+N^2,
+80*omF^2*mu^5-64*N*omF^2*mu^3-16*lGG*omF*mu^4-840*omF*mu^5-48*omF^3*mu^2+570*N*omF*mu^3+80*lGG*mu^4+2120*mu^5-4*N^2*omF*mu-4*lGG*N*mu^2+640*omF^2*mu^2-1286*N*mu^3+21*N^2*mu-2800*omF*mu^2-8*N*omF+4032*mu^2+32*N,
+3968*omF^2*mu^7-1440*N*omF^2*mu^5-576*lGG*omF*mu^6-32864*omF*mu^7-32*N^2*omF^2*mu^3+128*lGG*N*omF*mu^4-128*omF^3*mu^4+10552*N*omF*mu^5+2240*lGG*mu^6+65184*mu^7+208*N^2*omF*mu^3-384*lGG*omF^2*mu^3-496*lGG*N*mu^4+3728*omF^2*mu^4-19184*N*mu^5-1552*N*omF^2*mu^2-150*N^2*mu^3-128*mFGG*omF*mu^3+1568*lGG*omF*mu^3-26336*omF*mu^4+2*N^3*mu+12744*N*omF*mu^2+512*mFGG*mu^3-128*lGG*mu^3+52216*mu^4-25866*N*mu^2+35*N^2,
+2112*omF^2*mu^7-400*N*omF^2*mu^5-64*lGG*omF*mu^6-18896*omF*mu^7-528*N^2*omF^2*mu^3-96*lGG*N*omF*mu^4-640*omF^3*mu^4+2300*N*omF*mu^5+320*lGG*mu^6+41680*mu^7+128*N*omF^3*mu^2+4288*N^2*omF*mu^3-128*lGG*omF^2*mu^3+240*lGG*N*mu^4+7728*omF^2*mu^4-3488*N*mu^5+16*N^3*omF*mu+32*lGG*N^2*mu^2-1488*N*omF^2*mu^2-8561*N^2*mu^3-64*mFGG*omF*mu^3+896*lGG*omF*mu^3-30608*omF*mu^4-55*N^3*mu-48*lGG*N*omF*mu+5676*N*omF*mu^2+320*mFGG*mu^3-1280*lGG*mu^3+39840*mu^4+6*N^2*omF-16*mFGG*N*mu+128*lGG*N*mu-7104*N*mu^2-26*N^2,
+1280*omF^2*mu^8-1888*N*omF^2*mu^6-256*lGG*omF*mu^7-14624*omF*mu^8+352*N^2*omF^2*mu^4+256*lGG*N*omF*mu^5-2176*omF^3*mu^5+17316*N*omF*mu^6+1536*lGG*mu^7+39376*mu^8+128*N*omF^3*mu^3-3028*N^2*omF*mu^4+384*lGG*omF^2*mu^4-1088*lGG*N*mu^5+30112*omF^2*mu^5-39628*N*mu^6-16*N^3*omF*mu^2-16*lGG*N^2*mu^3-3152*N*omF^2*mu^3+6514*N^2*mu^4-3744*lGG*omF*mu^4-140640*omF*mu^5+70*N^3*mu^2-736*omF^3*mu^2+20224*N*omF*mu^3+9152*lGG*mu^4+220624*mu^5-110*N^2*omF*mu-80*lGG*N*mu^2+10176*omF^2*mu^2-39344*N*mu^3+575*N^2*mu-45728*omF*mu^2-192*N*omF+67200*mu^2+768*N,
+-4*z*N*mu^3+z*N^2*mu-1
+

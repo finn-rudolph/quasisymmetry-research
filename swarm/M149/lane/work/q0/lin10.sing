@@ -1,0 +1,28 @@
+// Reversible case at the quadrupole-free helix: checks that the parts of the 2x2 minors NOT used in lin6.sing
+// vanish identically (so that the five real equations of lin6.sing are equivalent to the vanishing of the linearised
+// rows W11, R0, R1, R2, R5 on the mode), and that the base values of R1, R2, R5 vanish.   Singular -q < work/q0/lin10.sing
+ring S = 0,(I,lam,nu,mu,mui,omF,omG,lFG,lGG,mFFF,mFFG,mFGG,mGGG,hFFFF,N),dp;
+execute(read("work/q0/lin3.out"));
+ideal rel = I^2+1, mu*mui-1; rel = std(rel);
+proc rev(poly f) {
+  poly g = subst(f, omG, 0); g = subst(g, lFG, 0); g = subst(g, mFFG, 0); g = subst(g, mGGG, 0); g = subst(g, lam, I*nu);
+  return(reduce(g, rel));
+}
+proc rpart(poly f) { return(subst(f, I, 0)); }
+proc ipart(poly f) { return(subst(f - subst(f, I, 0), I, 1)); }
+poly b1 = ipart(rev(r1b));                              // = (2 mui) mFFF + ...
+poly MFFF = reduce(-(b1 - 2*mui*mFFF)*mu/2, rel);
+poly b5 = rpart(reduce(subst(rev(r5b), mFFF, MFFF), rel));   // = -(1/4) mui^2 hFFFF + ...
+poly HFFFF = reduce(4*mu^2*(b5 + mui^2*hFFFF/4), rel);
+proc sb(poly f) { return(reduce(subst(subst(rev(f), mFFF, MFFF), hFFFF, HFFFF), rel)); }
+"check base R1, R2, R5:"; sb(r1b); sb(r2b); sb(r5b);
+poly c3q = sb(c3Q); poly c3qb = sb(c3Qb);
+proc mnr(poly rQ, poly rQb) { return(reduce((sb(rQ)*c3qb - sb(rQb)*c3q)*mu^8, rel)); }
+
+"unused parts (must all be 0): Re W11-minor, Im R0-minor, Re R1-minor, Re R2-minor, Im R5-minor:";
+rpart(mnr(w11Q, w11Qb)); ipart(mnr(r0Q, r0Qb)); rpart(mnr(r1Q, r1Qb)); rpart(mnr(r2Q, r2Qb)); ipart(mnr(r5Q, r5Qb));
+"base values of C3, W11, R0 in the reversible case (as polynomials; they define hFF, lFF, hFFF and are 0 after substitution in lin3.sing):";
+"Re/Im parts of the base value of R1 before substitution of mFFF: real part must be 0:"; rpart(rev(r1b));
+"Im part of the base value of R5 after substitution of mFFF (must be 0):"; ipart(reduce(subst(rev(r5b), mFFF, MFFF), rel));
+"eigenvector from C3: c3Q, c3Qb in the reversible case:"; c3q; c3qb;
+quit;
