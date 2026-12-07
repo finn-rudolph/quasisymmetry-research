@@ -13,10 +13,10 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 
 ## Now (6 Dec 21:1x)
 
-- **S2** (strategy agent, not a lane; Agent tool, Opus xhigh, cores 14-15, 1 GB; started 6 Dec 21:07): short LaTeX
-  proof map of (N) in `rounds/R17/N_proof_map/` (statements, TikZ implication diagram, hand vs. computer, length
-  estimate, simplification potential, literature suspicions without searching, ranked follow-ups). Prompt written by
-  the orchestrator from the user's instructions; no brief writer. When it ends: show the user, commit its directory.
+- **S2 ENDED** (6 Dec 21:24): proof map `rounds/R17/N_proof_map/proof_map.pdf` (8 pages). No gap; soft spots: the
+  level-5 rows ([c0286807], grade none, checked at 7 points), sample-only second engines, cofactors not stored.
+  About 140 pages as written; X89 would cut to 75-110. Its 9 follow-ups are the Next lanes (S2-1 ... S2-9). To the
+  user for a decision on which to start.
 - **X89** (lane, Astra max via `codex_lane.sh`, CODEX_EFFORT=max, CODEX_HOURS=5; cores 0-13, 6 GB; started 6 Dec
   21:21): N = 0 uniformly (brief `swarm/X89/BRIEF.md`; the brief writer's first test: fibre empty in 16 cases mod p,
   the obstruction at q0). Expect fewer, profile-free certificates rather than a hand proof (told the user). Referee
@@ -32,7 +32,7 @@ candidates stay in `rounds/R16/LANES.md`, Next lanes). The user removed COMMON.m
 - **Watcher:** start it at session start, and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
-- **Cores now:** 0-13 X89, 14-15 S2, Q1, Q2 (reading), 16-19 the orchestrator's.
+- **Cores now:** 0-13 X89, 14-15 Q1, Q2 (reading), 16-19 the orchestrator's.
 - No cluster jobs. Worktree mhd_m141b removed 6 Dec (NOTE row in `rounds/R17/JOBS.md`).
 
 ## Decisions of the user

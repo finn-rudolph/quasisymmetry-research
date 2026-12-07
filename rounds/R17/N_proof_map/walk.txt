@@ -1,0 +1,119 @@
+== 2f15dd88 | (N): no exactly QS vacuum field with a closed elliptic axis | open question | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/M142/REVIEW.md']
+   uses: ['aaa52484', 'a282cf5c']
+== aaa52484 | (T) at h_F != 0 gives (N) (M142) | implication | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/M142/REVIEW.md', 'swarm/M142/result.md']
+   uses: ['a282cf5c', '4e61c220', '7f4c1a9f', 'd5aef20e', 'c398917b', '5c076437', '8af2d63b', '90f798f4', '9a2c8571']
+== a282cf5c | (T) at h_F != 0 | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/M142/REVIEW.md', 'swarm/M142/result.md']
+   uses: ['bd5c8b3e', '0e11e0c0', '5d4db2d5', '28d6e278', '669e3fa2', '5e09f856', '935284c5', 'd5aef20e', '90f798f4']
+== 4e61c220 | Loop identities (S4.1) and (LM) on a closed QS axis (M126) | lemma | proved
+   ev: proved | ACCEPTED | engines= | primes=
+   files: ['swarm/M126/lane/result.md (l. 836-846, 2083-2100)', 'swarm/M126/review/hand/loop_identity.py']
+   uses: ['64f35a61']
+== 7f4c1a9f | Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/M126/lane/result.md (l. 665-708)', 'swarm/M126/lane/code/reduce4.py']
+   uses: ['64f35a61']
+== d5aef20e | Level 5 as rational first integrals of the level-<=4 flow X (X73) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X73/fibers.md (Lemma 1)', 'swarm/X73/one_slope.md', 'swarm/X73/compatibility_check.py', 'swarm/X73/compatibility_check.txt', 'swarm/X73/review/os_indep.txt', 'swarm/X73/review/late/os_faces.txt']
+   uses: ['7f4c1a9f', 'c0286807']
+== c398917b | (R5) for algebraic orbits (X75) | side result | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X75/result.md', 'swarm/X75/arclength.md', 'swarm/X75/alt2.md', 'swarm/X75/alt1.md', 'swarm/X75/alt1_zero.md', 'swarm/X75/alt1_half.md', 'swarm/X75/alt1_rone.md', 'swarm/X75/alt3.md', 'swarm/M137/b_proof.md', 'swarm/M137/b_cert.txt', 'swarm/M137/b_zero.txt']
+   checked_by: ['cf2727dc']
+   uses: ['58f63063', '90f798f4', '64f35a61', 'c0286807', '8940ea6a']
+== 5c076437 | (N) for quadrupole-free axes (M126 Theorem 6) | side result | proved
+   ev: proved | ACCEPTED | engines= | primes=
+   files: ['swarm/M126/lane/code/theorem4_check.py', 'swarm/M126/review/A_hierarchy/compare.py']
+   uses: ['64f35a61']
+== 8af2d63b | Quadrupole-free axes at every sign of h_F: Killing at level 4 (real), at level 5 (complex) (X73) | side result | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X73/zero_quadrupole.md', 'swarm/X73/review/zq_indep.py', 'swarm/X73/review/zq_indep.txt']
+   uses: ['64f35a61', 'c0286807']
+== 90f798f4 | (R5) for constant curvature: solutions of levels <= 5 with constant curvature are Killing (X73) | side result | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X73/constant_curvature.md', 'swarm/X73/constant_curvature_certificate.py', 'swarm/X73/constant_curvature_certificate.txt', 'swarm/X73/review/cc_indep.py', 'swarm/X73/review/cc_indep.txt']
+   uses: ['64f35a61', 'c0286807']
+== 9a2c8571 | (N) for axes of constant curvature on an arc (X73 referee) | side result | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: []
+   uses: ['90f798f4', '4e61c220']
+== bd5c8b3e | dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88) | lemma | proved
+   ev: exact | ACCEPTED | engines=X88's raw-row engine (section K = 1); the referee's own engine (section Kb = 1, literal derivatives, Dp ordering, own
+Hilbert-series conversion, Macaulay ranks mod 1000003) | primes=
+   files: ['swarm/X88/proof.md', 'swarm/X88/surface.md', 'swarm/X88/raw.py', 'swarm/X88/top.py', 'swarm/X88/boundary.py', 'swarm/X88/hilbert.py', 'swarm/X88/review/']
+   uses: ['beca9ab9', '64f35a61', 'c0286807', '8940ea6a']
+== 0e11e0c0 | No invariant surface at h_F != 0 (X84) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X84/slope_projection.md', 'swarm/X84/algebraic_centre.md', 'swarm/X84/spin_certificate.txt', 'swarm/X84/position_constant.txt', 'swarm/X84/position_samples.txt', 'swarm/X84/position_transverse.txt', 'swarm/X84/review/']
+   uses: ['1acb4528', 'b400eeac', 'd5aef20e', '90f798f4', 'bd5c8b3e']
+== 5d4db2d5 | A level-5 invariant threefold dominates the positions; p >= 1 at its generic position prime (X78) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X78/proj6_surfaces.md', 'swarm/X78/irregular_position.md', 'swarm/X78/irregular_ties.md', 'swarm/X78/review/late/']
+   uses: ['bd5c8b3e', 'beca9ab9', '6ef55225', 'c0286807']
+== 28d6e278 | No bounded-centre critical prime at p = 1 on a level-5 invariant threefold (X78 C7) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X78/critical_faces.md', 'swarm/X78/critical_continuation.md', 'swarm/X78/critical_axis_obstruction.md', 'swarm/X78/review/cont/critical/', 'swarm/X78/review/read/own_reflected_branch.txt']
+   uses: ['bd5c8b3e', '6ef55225', 'c0286807']
+== 669e3fa2 | No prime with m = p = 1 on a level-5 invariant threefold (X84) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X84/maximal.md', 'swarm/X84/review/']
+   uses: ['5d4db2d5', '6ef55225', 'c0286807']
+== 5e09f856 | No prime with p = 1, 0 < m < 1 on a level-5 invariant threefold (X84, X86) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X84/fast.md (last section)', 'swarm/X84/intermediate.md', 'swarm/X86/lower.md', 'swarm/X86/equal.md', 'swarm/X86/finite.md', 'swarm/X86/ordinary.md', 'swarm/X86/kappa_proof.md', 'swarm/X84/review/', 'swarm/X86/review/']
+   uses: ['5d4db2d5', '6ef55225', 'c0286807', '8940ea6a']
+== 935284c5 | No prime with p > 1 on a level-5 invariant threefold (X84) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X84/tie.md', 'swarm/X84/fast.md', 'swarm/X84/balanced_affine.md', 'swarm/X84/region_I.md', 'swarm/X84/outer_faces.md', 'swarm/X84/speed_faces.md', 'swarm/X84/review/']
+   uses: ['5d4db2d5', 'beca9ab9', '6ef55225', 'c0286807', '8940ea6a']
+== 64f35a61 | M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form) | tool | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/M126/lane/code/level4.py', 'swarm/M126/review/A_hierarchy/hier.py', 'swarm/M126/review/A_hierarchy/compare.py', 'swarm/M126/review/A_hierarchy/helical.py', 'swarm/M126/review/lanepolys/C3.txt']
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X60/lane/check_levels.py', 'swarm/X60/lane/result.md (Sec. 1, (2)-(7))']
+   uses: []
+== c0286807 | Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json) | tool | proved
+   ev: exact | none | engines= | primes=
+   files: ['swarm/X73/brief/export_L5.py', 'swarm/X73/brief/res_L45.json', 'swarm/X73/review/indep_engine.py', 'swarm/X73/review/indep_engine.txt']
+   uses: ['64f35a61']
+== 58f63063 | Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73) | side result | proved
+   ev: exact | accepted in outline | engines= | primes=
+   files: ['swarm/X73/result.md (table)', 'swarm/X73/curvature_ends.md', 'swarm/X73/small_curvature.md', 'swarm/X73/curvature_ends_certificate.py', 'swarm/X73/curvature_ends_certificate.txt']
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/M137/a_proof.md', 'swarm/M137/c_proof.md', 'swarm/M137/a_fam.py', 'swarm/M137/c_fam.py', 'swarm/M137/a_coroll.txt', 'swarm/M137/review/sweep_AC.txt', 'swarm/M137/review/coroll_own.txt']
+   checked_by: ['8940ea6a']
+   uses: ['64f35a61', 'c0286807']
+== 8940ea6a | Singular | tool | open
+   uses: []
+== beca9ab9 | The velocity boundary of the fixed-profile level-5 rows (X88) | lemma | proved
+   ev: exact | ACCEPTED | engines=X88's raw-row engine; the referee's own engine (all 13 profiles and delta symbolic) | primes=
+   files: ['swarm/X88/proof.md (Sec. 3)', 'swarm/X88/boundary.py', 'swarm/X88/review/own_hilb_boundary.txt']
+   uses: ['64f35a61', 'c0286807', '8940ea6a']
+== 1acb4528 | No logarithmically regular polar prime at h_F != 0 (X83) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X83/wall.md', 'swarm/X83/brief/vwall_faces.txt', 'swarm/X83/review/']
+   uses: ['0d12eb98', '8940ea6a']
+== b400eeac | Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are invariant (X75) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X75/orbit_closure.md (last section)', 'swarm/X75/arclength.md']
+   uses: ['58f63063', 'c398917b']
+== 6ef55225 | X64's export of M126's field X and of X^k Xi_4 (r4_exact.json, r4_mod.py) | tool | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X64/lane/r4_mod.py', 'swarm/X64/lane/r4_exact.json', 'swarm/X64/review/series_check.py', 'swarm/X64/review/series_check.txt', 'swarm/X64/review/rerun_proof.txt']
+   uses: ['64f35a61']
+== 0d12eb98 | Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving centre (X78) | lemma | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X78/bounded_speed_divisor.md', 'swarm/X78/logarithmic_unbounded.md', 'swarm/X78/stationary_wall.md', 'swarm/X78/wall_exceptional.md', 'swarm/X78/review/v5/', 'swarm/X78/review/cont/wall/', 'swarm/X78/review/read/own_wall_generic_field.txt', 'swarm/X78/review/read/own_wall_generic_elim.txt']
+   uses: ['a5f03b8f', '6ef55225', 'c0286807']
+== a5f03b8f | Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78) | side result | proved
+   ev: exact | ACCEPTED | engines= | primes=
+   files: ['swarm/X78/regular_center.md', 'swarm/X78/review/frenet_series_N3.txt']
+   uses: ['64f35a61', 'c0286807']
+
+28 facts

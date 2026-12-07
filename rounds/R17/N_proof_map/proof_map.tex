@@ -1,0 +1,441 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\id}[1]{\texttt{[#1]}}
+\DeclareUrlCommand\f{\urlstyle{tt}}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\newcommand{\Kb}{\bar K}\newcommand{\Qb}{\bar Q}\newcommand{\gb}{\bar g}
+\newcommand{\C}{\mathbb C}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  nd/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,inner sep=2pt,text width=#1},
+  hand/.style={nd=#1,fill=white,line width=0.8pt},
+  mixed/.style={nd=#1,fill=yellow!30,line width=0.8pt},
+  comp/.style={nd=#1,fill=orange!40,line width=0.8pt},
+  tool/.style={nd=#1,fill=gray!15,dashed},
+  goal/.style={nd=#1,fill=blue!8,line width=1.1pt},
+  use/.style={-{Stealth[length=4pt]},gray!60!black},
+  weak/.style={-{Stealth[length=4pt]},gray,densely dashed},
+}
+\title{The proof of (N): a map\\[3pt]\large statements, dependencies, certificates, length, simplifications}
+\author{S2, strategy agent of round 17 (Claude Opus 5.5)}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} A map of the proof of (N) \id{2f15dd88} as it stands after round 16, for the round's aim:
+make it understandable, simpler and ready to formalize. No new mathematics, no literature search. Grades are the
+reviews' (\texttt{swarm/<lane>/REVIEW*.md}) and the graph's (\texttt{knowledge/graph/}); sizes come from the files.
+The dependency walk is reproducible: \texttt{swarm/sw run S2 rounds/R17/N\_proof\_map/walk\_graph.py} (output \f{walk.txt},
+28 facts). Working notes: \f{notes.md}. ``Lines'' below are lines of the lanes' markdown, about 120 characters or
+18 words each.
+
+\section*{0. Gaps and errors}
+
+\textbf{No gap or error in the logic of the chain was found.} Every link is ACCEPTED in a review, and the
+composition was refereed (M142 REVIEW). What follows are \emph{soft spots}: places a formal proof must redo, or
+bookkeeping a referee should fix. None of them is a gap by the standards of \f{rules/COMMON.md}.
+\begin{enumerate}
+\item \textbf{The level-5 rows are the trust base, and they are checked only at sample points.} Every computer step
+  of the proof reads its coefficients from X64 \f{polys/C3.txt} and X73 \f{brief/res_L45.json} (940\,KB, seven
+  level-5 rows with 990--2417 terms each). The rows of levels $\le4$ agree with an independent derivation term by
+  term (M126 REVIEW v4). The level-5 rows agree with an independent engine only in an exact identity test at seven
+  random rational axes (X73 REVIEW v0; graph grade of \id{c0286807}: \emph{none}). The referees' ``own engines''
+  in X78, X84, X86 and X88 reuse these raw rows, with their own charts. The reduction to the 9-dimensional flow,
+  \id{7f4c1a9f}, has a single symbolic engine; its other checks are mod $p$ or at sample points.
+\item \textbf{Second engines only at samples or mod $p$.}
+  Surface half: X75's constant-coefficient complement \f{alt1_jets.py} inside \id{0d12eb98} (exact over $\mathbb Q$
+  in the lane; the second engine is mod 65521 and 65519; the X78 referee's own std over $\mathbb Q$ ran out of
+  memory). The census in \id{0e11e0c0}: 2198 integer fibres, each with a Gr\"obner basis, against a B\'ezout bound
+  of 2197, in place of a basis over $\mathbb Q(r)$, which timed out.
+  Threefold half (moot if X89 succeeds): the V6 inputs at 24 sample runs; $\Gamma$ and $-64$ at eight position
+  pairs; X84 V1--V5 second engines at sample rates; X86 v11, v12 at sample rates; leaf C6 checked at rational rates
+  only; step (U) of X84 REVIEW\_3 addendum~4 read, not machine-checked; the frozen-speed device tested at
+  $p=5/4,7/4,2,3$.
+\item \textbf{Unit-ideal certificates store no cofactors.} The transcripts record ``$[1]$'' or ``$I\cdot A=1$''.
+  The cofactors $A$ are recomputed inside the scripts (seen in \id{c398917b}; likely elsewhere). A formal checker
+  needs them stored.
+\item \textbf{Inputs graded inside reviews, not as graph facts.} M24 Lemma N; M126 Theorem 3(b) (the Riccati
+  equation, the real input of step 9), Lemma 6.1, Corollary 3.1; X73's one-slope theorem (filed as evidence of
+  \id{d5aef20e}); X75's position-divisor proposition \f{regular_position_prime.md} (CLAIM in X75 v9, read line by
+  line in the X78 addendum of 4 Dec, second); the leaf ``$K_0\ne0$, $m\ge2/3$, $r=1$'' (one line,
+  X84 \f{intermediate.md}:34), graded only in M142 Link~6. The ACCEPTED grade of \id{669e3fa2} is recorded in the
+  graph note, not in X84 REVIEW v2.
+\item \textbf{Bookkeeping.} The note of \id{a5f03b8f} still calls X78 5(a) CLAIM. The file list of \id{28d6e278} lacks
+  \f{critical_axis_first.md}. \id{c398917b} says ``twelve constants'' (there are thirteen plus $w_0$). The committed
+  \f{angular_gb_four_triple.txt} and \f{angular_gb_four_la.txt} (X84) carry the $K_0=0$ coding error, corrected
+  only in \f{review/c3/C_four_fix.txt}. Several lane headers still say CLAIM; cite the reviews instead.
+\end{enumerate}
+
+\section{The statements}
+
+\paragraph{Setting} (\f{statements/N_closed_axis.md}; M126 \f{lane/result.md} Sec.~4, 7; X88 \f{proof.md} Sec.~1).
+$B=\nabla\chi$ is a vacuum field near a closed embedded curve $\Gamma$, and $u$ is a witness: $\operatorname{div}u=0$,
+$[u,B]=0$, $u\cdot B=1$, $u\parallel B$ on $\Gamma$. Then $F=|B|^2$, $G=B(F)$, $H=B(G)$,
+$W=\det(\nabla F,\nabla G,B)$. \textbf{Level $n$} means that $H-h(F,G)$ vanishes to order $n-1$ and $W-w(F,G)$ to
+order $n-2$ at $\Gamma$. Along an arc, in Bishop coordinates, the levels are ODEs for the complex curvature $K$, the
+slope $g$ and the quadrupole $Q$ of $\chi$, with ``bars'' $\Kb,\gb,\Qb$ independent over $\C$ and complex conjugate
+for real fields. Level 2: $K'=g-2\Kb Q$, $g'=h_FK-2\gb Q$, $w_0=2i(K\gb-\Kb g)$. The profile has 13 constants plus
+$w_0$: $h_F,h_{FF},\omega_F,\omega_G,\ell_{FF},\ell_{FG},\ell_{GG}$ (levels $\le4$), $h_{FFF}$, and five at level 5.
+Levels $\le4$ are the orbits of a polynomial field $X$ on 9 dimensions along which $\Xi_4=h_{FFF}$ is conserved.
+Dividing by constant frame rotations and fixing $w_0$ gives a 7-dimensional chart with positions $t=1/(K\Kb)$,
+$c=Q\Kb/K$, $d=\Qb K/\Kb$, velocities $a=g/K$, $u=Q'/Q$, $v=\Qb'/\Qb$, $\eta$, and the derivation $D$. The
+\textbf{eight fixed-profile rows} are $\Xi_4-h_{FFF}$ and the seven level-5 rows with all constants fixed.
+
+\paragraph{The chain.} Each statement carries its graph id and its evidence (level $|$ referee grade).
+\begin{description}[leftmargin=1em,style=nextline]
+\item[(N) \id{2f15dd88} exact $|$ ACCEPTED]
+  No pair $(B,u)$ as above has a closed elliptic axis, i.e.\ one where the normal Hessian of the flux $\psi$,
+  $d\psi=(B\times u)\cdot dx$, is definite. Equivalently, $h_F\ge0$ for every QS germ along a closed axis.
+\item[Composition \id{aaa52484} exact $|$ ACCEPTED (M142, nine steps)] (T) at $h_F\ne0$ implies (N).
+  \begin{enumerate}[label=(\alph*)]
+  \item \emph{Field to data} (s1--s3). $W\neq0$ is constant on $\Gamma$, and $u=\nabla F\times\nabla G/W$ is analytic.
+    After $|B|=1$ on $\Gamma$: $H=h(F,G)$, $W=w(F,G)$, the axis is elliptic iff $h_F<0$, $w_0\in\mathbb R^*$, and
+    $\kappa>0$. On every arc the germ is a real solution of all levels.
+  \item \emph{Off the chart} (s4). For real data $K\Kb=\kappa^2>0$, and $Q,\Qb$ vanish together. $Q\equiv0$ on an arc
+    gives a Killing witness \id{5c076437}.
+  \item \emph{Trichotomy} (s5--s8). On an arc with $Q\ne0$, let $S$ be the Zariski closure of the orbit in the
+    7-dimensional chart, at the field's own constants. It is irreducible and $D$-invariant, the eight rows hold on it,
+    and $D\neq0$ on it if the orbit moves. If the orbit is a point, the Frenet data are constant. If $\dim S=1$,
+    the curvature is constant \id{c398917b}. If $t$ is constant on $S$, the curvature is constant. Otherwise
+    $\dim S\ge2$ and $t$ varies, which (T) excludes.
+  \item \emph{Endgame} (s9). Constant curvature gives constant data \id{90f798f4}. The Riccati equation of M126
+    Theorem 3(b) gives $2\tau/\kappa^2=(\omega_0^2|z|^2-h_F)/\omega_0\ne0$. So $\Gamma$ would be a closed circular helix
+    with $\tau\neq0$, and none exists \id{9a2c8571}.
+  \end{enumerate}
+\item[(T) at $h_F\ne0$ \id{a282cf5c} exact $|$ ACCEPTED (M142 Link 6)]
+  Fix all complex constants with $w_0h_F\neq0$. On $tcd\neq0$ there is no irreducible $D$-invariant $S$ with
+  $\dim S\ge2$ on which the eight rows hold and $D\neq0$. The case split:
+  \begin{itemize}
+  \item $\dim S\le3$ \id{bd5c8b3e} (X88). It rests on the velocity boundary \id{beca9ab9}: two conics in $a=0$ and a
+    finite scheme in $a=1$.
+  \item \textbf{Surfaces} \id{0e11e0c0} (X84). Take the generic prime over $t=0$ of the $(t,x)$ projection,
+    $x=(a+\gb/\Kb)/2$. If it is log-regular, \id{1acb4528} (X83) excludes it; that step rests on \id{0d12eb98} (the
+    square-root wall, moving centre) and \id{a5f03b8f} (constant centre, both X78). If $Dt/t$ has the larger pole,
+    the divisor is transverse, excluded by \id{b400eeac} (X75). If $Dx$ has the larger or an equal pole, the
+    weighted rows exclude it. Algebraic $x$: a prime over $s=c+d=\infty$, the one-slope theorem, the conic, and the
+    first transverse layer.
+  \item \textbf{Threefolds.} $S$ dominates $(t,c,d)$, and at its generic position prime $p\ge1$ \id{5d4db2d5} (X78).
+    Normalize $v(t)=1$ and put $m=-v(x)$, $p=\max(0,m,-v(D(c\pm d)))$, $m_+=\max(0,m)$. The leaves:
+    $p=1,m\le0$ \id{28d6e278} (X78 C7); $m=p=1$ \id{669e3fa2} (X84); $p=1$, $0<m<1$ \id{5e09f856} (X84, X86);
+    $p>1$ \id{935284c5} (X84).
+  \end{itemize}
+  Only the surface half uses $h_F\ne0$, at the log-regular prime. Every other node holds at every complex profile.
+\item[Corollary: real (R5) at $h_F\ne0$ \id{38754102} exact $|$ ACCEPTED]
+  Every real solution of levels $\le5$ with $h_F\neq0$ is Killing. The proof is the same chain without the endgame.
+\end{description}
+
+\paragraph{Where reality and closedness enter.} Only in steps (a), (b) and (d). Everything between them is complex
+algebra at fixed constants. Because the dilation that sets $\delta=1$ sends the physical $h_F<0$ to positive or
+non-real values, (T) must hold at all complex $h_F\ne0$ (M142 Link 4).
+
+\section{Diagrams}
+Figure~\ref{fig:comp} shows the composition layer, Figure~\ref{fig:T} the case tree of (T). A node is coloured by
+what a reader must take from the machine to accept it.
+\begin{figure}[h!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[goal=5.4cm] (N) at (8.5,0) {\textbf{(N)} no QS vacuum field with a closed elliptic axis \id{2f15dd88}};
+\node[hand=7.4cm] (C) at (8.5,-1.45) {\textbf{Composition} (M142, nine steps): field $\Rightarrow$ real level-5 orbit;
+  point / curve / closure of dim $\ge2$; constant curvature impossible \id{aaa52484}};
+\node[hand=2.8cm] (S1) at (1.5,-3.3) {(a) field $\Rightarrow$ real solution of all levels, $h_F<0$, $w_0\in\mathbb R^*$,
+  $\kappa>0$ (M24 Lemma N, M126 (S1)--(S3), torsion note)};
+\node[mixed=2.5cm] (Q0) at (4.7,-3.3) {(b) $Q\equiv0$ on an arc $\Rightarrow$ Killing \id{5c076437}};
+\node[comp=2.6cm] (ALG) at (7.8,-3.3) {(c) algebraic orbit $\Rightarrow$ constant curvature \id{c398917b}};
+\node[goal=2.9cm,fill=red!8] (T) at (11.1,-3.3) {\textbf{(T) at $h_F\ne0$}: no invariant $S$ with
+  $\dim S\ge2$ \id{a282cf5c}\\ $\to$ Fig.~\ref{fig:T}};
+\node[hand=2.8cm] (HX) at (14.7,-3.3) {(d) constant curvature on an arc of a closed elliptic axis is impossible
+  \id{9a2c8571}};
+\node[mixed=2.8cm] (F9) at (1.5,-5.7) {levels $\le4$ = flow $X$ on 9 dims with $\Xi_4$ conserved \id{7f4c1a9f}};
+\node[hand=2.6cm] (RC) at (4.7,-5.7) {level 5 $\Leftrightarrow$ $\Phi$ constant on the guard; one-slope theorem
+  \id{d5aef20e}};
+\node[comp=2.6cm] (POLE) at (7.8,-5.5) {poles of $k$ on an algebraic orbit (pole table) \id{58f63063}};
+\node[mixed=2.8cm] (CC) at (12.4,-5.7) {constant curvature $\Rightarrow$ Killing, level 5 \id{90f798f4}};
+\node[hand=2.4cm] (LI) at (15.6,-5.7) {Riccati (M126 Thm 3(b)); loop identities \id{4e61c220}};
+\node[tool=16cm] (TL) at (8.5,-7.7) {\textbf{Trust base (computer, exact):} M126 hierarchy, levels $\le4$ \id{64f35a61}
+  (about 26\,KB of polynomials); level-5 rows, X73 \texttt{res\_L45.json}, 940\,KB \id{c0286807}; X64 export of $X$
+  and $X^k\Xi_4$ \id{6ef55225}; Singular \id{8940ea6a}. Every yellow or orange node reads its coefficients from
+  these rows.};
+\draw[use] (C)--(N);
+\foreach \a in {S1,Q0,ALG,T,HX} \draw[use] (\a)--(C);
+\draw[use] (F9)--(S1);
+\draw[weak] (RC)--(C.south west);
+\draw[use] (RC)--(T);
+\draw[use] (POLE)--(ALG);
+\draw[use] (CC)--(ALG);
+\draw[use] (CC)--(HX);
+\draw[use] (CC)--(T);
+\draw[use] (LI)--(HX);
+\end{tikzpicture}}
+\caption{The composition layer. An arrow points from a premise to the statement that uses it. White: hand proof.
+Yellow: a hand argument that takes a few coefficients from the machine (leading forms, one resultant, a rank).
+Orange: computer-heavy (eliminations, unit ideals, many cases). Grey, dashed: the trust base. The dashed arrow is
+needed only for the $\Phi$-form of (T) (Sec.~\ref{sec:simplify}, item 2).}
+\label{fig:comp}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\node[goal=4.6cm,fill=red!8] (T) at (8.5,0) {\textbf{(T) at $h_F\ne0$} \id{a282cf5c}: case split by dimension and
+  pole orders (M142 Link 6, hand)};
+\node[hand=2.7cm] (D3a) at (1.6,-1.8) {$\dim S\le3$ except dominant: (I) $\dim S\le2\dim B$, (III) projected tangent
+  plane \id{bd5c8b3e}};
+\node[comp=2.7cm] (D3b) at (1.6,-3.7) {(IV), (V): finite generic fibre, degree $\le23$; Hilbert polynomials
+  \id{bd5c8b3e}};
+\node[comp=2.7cm] (VB) at (1.6,-5.6) {velocity boundary: two conics and a finite scheme \id{beca9ab9}};
+\node[comp=2.9cm] (SF) at (6.0,-1.8) {\textbf{no invariant surface} \id{0e11e0c0}: pole orders of $Dt/t$, $Dx$;
+  census; transverse layer};
+\node[comp=2.6cm] (LR) at (4.7,-3.7) {no log-regular polar prime (only use of $h_F\ne0$) \id{1acb4528}};
+\node[hand=2.4cm] (PE) at (7.6,-3.7) {transverse divisors are invariant \id{b400eeac}};
+\node[comp=2.6cm] (SW) at (4.7,-5.6) {log-regular primes: square-root wall, moving centre \id{0d12eb98}};
+\node[mixed=2.6cm] (CN) at (4.7,-7.3) {constant centre at a log-regular prime \id{a5f03b8f}};
+\node[nd=2.4cm,draw=gray,text=gray!50!black] (ALGr) at (7.6,-5.6) {\id{c398917b}, \id{58f63063} (Fig.~\ref{fig:comp})};
+\node[nd=2.4cm,draw=gray,text=gray!50!black] (OS) at (7.6,-7.3) {one-slope \id{d5aef20e}; \id{90f798f4}};
+\node[mixed=3.0cm] (DOM) at (12.0,-1.8) {threefold dominates $(t,c,d)$ (X78 v1: hand frame and four computed cases)
+  \id{5d4db2d5}};
+\node[comp=2.4cm] (P1) at (15.4,-1.8) {$p\ge1$; conics for $p>1$ (2393-identity sweep) \id{5d4db2d5}};
+\node[comp=1.9cm] (L1) at (10.0,-4.6) {$p=1$, $m\le0$ (C7) \id{28d6e278}};
+\node[mixed=1.9cm] (L2) at (12.1,-4.6) {$m=p=1$ \id{669e3fa2}};
+\node[comp=1.9cm] (L3) at (14.2,-4.6) {$p=1$, $0<m<1$ \id{5e09f856}};
+\node[comp=1.9cm] (L4) at (16.3,-4.6) {$p>1$ \id{935284c5}};
+\begin{scope}[on background layer]
+\node[draw=red!70!black,dashed,line width=1pt,rounded corners,fit=(L1)(L4),inner sep=4pt] (X89) {};
+\node[draw=red!70!black,dashed,line width=1pt,rounded corners,fit=(P1),inner sep=3pt] {};
+\node[draw=red!70!black,dashed,line width=1pt,rounded corners,fit=(D3b),inner sep=3pt] {};
+\end{scope}
+\draw[use] (D3a)--(T); \draw[use] (SF)--(T); \draw[use] (DOM)--(T);
+\draw[use] (D3b)--(D3a); \draw[use] (VB)--(D3b); \draw[use] (VB.north east)--(D3a.south east);
+\draw[use] (LR)--(SF); \draw[use] (PE)--(SF); \draw[use] (SW)--(LR); \draw[use] (CN)--(SW);
+\draw[use] (ALGr)--(PE); \draw[use] (OS.east)-|(8.95,-1.8)--(SF.east);
+\draw[use] (DOM)--(P1);
+\foreach \l in {L1,L2,L3,L4} \draw[use] (DOM.south)--(\l.north);
+\draw[use] (X89.north west)--($(T.south east)+(-0.7,0)$);
+\draw[use] (P1.north)--++(0,0.5)-|(T.east);
+\node[font=\scriptsize,text=red!60!black,align=left,text width=6.6cm] at (13.4,-6.0) {Red frames: what X89
+  ($N=0$ uniformly) would replace if it succeeds. Dominance and (I), (III) stay.};
+\end{tikzpicture}}
+\vspace{6pt}
+\caption{(T) at $h_F\ne0$. Colours as in Fig.~\ref{fig:comp}. A threefold needs one prime only (the generic one over
+$t=0$), so the four leaves together with $p\ge1$ cover it. Not drawn: dominance uses (I) and the velocity boundary, and
+the $p\ge1$ sweep uses the degree bound of (V). The red frames mark what X89 would replace if it
+succeeds. X89 keeps dominance and (I), (III): with $N=0$ no $S$ that dominates the positions exists, so the degree
+bound and (IV) are no longer needed.}
+\label{fig:T}
+\end{figure}
+
+\section{The nodes}
+Grades: all ACCEPTED (exact, or proved for hand nodes) unless noted. ``Words'' and ``lines'' count only the proof
+text a reader needs, without exploration and superseded parts. The second engine is the referee's own unless noted.
+
+\small
+\begin{longtable}{P{2.6cm}P{2.0cm}P{6.8cm}P{3.9cm}}
+\toprule
+Node & Uses & Kind, engine, size & Where (proof; verdict)\\
+\midrule\endhead
+\multicolumn{4}{l}{\emph{Composition layer}}\\
+(N) \id{2f15dd88} & \id{aaa52484}, \id{a282cf5c} & Goal; (N)$\Leftrightarrow$($N_h$) by M126 ``The loop identity'' (1). & M142 REVIEW\\
+Composition \id{aaa52484} & 8 facts (Fig.~\ref{fig:comp}) & Hand. About 60 lines (nine steps), plus about 70 lines of sources (M24 Lemma N l.~189--206; torsion note l.~37--75, 144--184; M126 (S1)--(S3) l.~131--147). & \f{swarm/M142/result.md}; REVIEW steps 1--9, Links 1--6\\
+Hierarchy $\le4$ \id{64f35a61} (tool) & -- & Computer, symbolic: M126's differential algebra over $\mathbb Q(i)$ (\f{dalg.py}, \f{nearaxis.py}, \f{level4.py}, 650 lines, 0.3\,s). Rows C3 (35 monomials), w11 (126), e03 (363), e12 (331), about 26\,KB. Second engine (sympy, real coordinates) term by term; third, X60's tube-operator form. Hand text about 110 lines (M126 l.~288--481). & M126 REVIEW v3, v4; X60 REVIEW v1\\
+Level-5 rows \id{c0286807} (tool) & \id{64f35a61} & Computer: \f{export_L5.py} (205 lines, 13\,s) writes 940\,KB; seven rows of 990--2417 terms. Checked by an exact identity test at 7 random rational axes (\f{indep_engine.py}, 382 lines) and on the helical family. Graph grade \emph{none}. & X73 REVIEW v0\\
+Flow $X$ \id{7f4c1a9f} & \id{64f35a61} & Mixed: \f{reduce4.py} (106 lines, 2\,s); $E_{40}$ has 766 monomials; pivots $8|K|^2$, $16i$. About 33 lines. One symbolic engine. & M126 l.~665--697; REVIEW v9\\
+Loop identities \id{4e61c220} & (L2) & Hand, about 30 lines. Not used in substance: step (d) needs M126 Thm 3(b). & M126 REVIEW v6\\
+Level 5 $\Leftrightarrow\Phi$ const.\ \id{d5aef20e} & \id{7f4c1a9f}, \id{c0286807} & Hand, about 60 lines (\f{fibers.md} l.~1--62); ranks 3/4/4/5 as a control. The one-slope theorem (\f{one_slope.md}, 56 lines; resultant 1357824, faces) is used only inside (T). & X73 REVIEW v1, v2, add.\ 5 Dec\\
+$Q\equiv0$ \id{5c076437} & \id{64f35a61} & Mixed, short: $K''=h_FK$, two exact identities (1\,s), Lemma 6.1. About 40 lines. \id{8af2d63b} (X73, every sign of $h_F$) is redundant for (N). & M126 l.~494--509; REVIEW v5\\
+Const.\ curvature $\Rightarrow$ Killing \id{90f798f4} & rows & Mixed: top forms of W11, H03, resultant 398856092112; faces at $x=\infty$ (W12 coefficient $2880i/k_0$; one augmented determinant). 41 lines; scripts of 84 and 260 lines, 3\,s. Used three times. & X73 \f{constant_curvature.md}; REVIEW v5\\
+Closed helix \id{9a2c8571} & \id{90f798f4}, Thm 3(b) & Hand, 6--10 lines. & X73 REVIEW, Relation; M142 step 9\\
+Algebraic orbits \id{c398917b} & \id{58f63063}, \id{90f798f4}, rows & Computer-heavy. Four-line skeleton (pole, table, exclusions, \id{90f798f4}). Alternative 2: integer Kovalevskaya exponents and six unit identities $I\cdot A=1$ (17\,s); alternative 1 at $h_F\ne0$ (\f{alt1.md}, 247 lines); alternative 3 (\f{alt3_certificate.py}, 483 lines, 12\,s). About 525 lines needed for (N), 830 in all; the $h_F=0$ branch is not needed. Referee engines mod 65521, 65519; exact at the corner. & X75 \f{alt*.md}, \f{arclength.md}; M137 \f{b_proof.md}; X75 REVIEW v1--v6, M137 REVIEW\\
+Pole table \id{58f63063} & rows & Computer: face classification at $k=\infty$ (three alternatives); X73 certificates, M137 parametric engine (lex Gr\"obner over $\mathbb Q$, 125\,s), third engine over 506 strata. About 120 lines (pole part only). & X73 \f{curvature_ends.md}; M137 REVIEW v1, v3, v4\\[3pt]
+\multicolumn{4}{l}{\emph{(T) at $h_F\ne0$}}\\
+Case split \id{a282cf5c} & 9 facts (Fig.~\ref{fig:T}) & Hand, about 40 lines. & M142 REVIEW Link 6\\
+$\dim S\le3$ \id{bd5c8b3e} & \id{beca9ab9}, rows & Mixed. (I) and (III) by hand, (III) in three lines (l.~154--156). (IV), (V): the state limit, 24 forms in $\mathbb P^4$; Singular std over $\mathbb Q$ (Hilbert polynomial $4n+72$, 19.6\,s); second engine 319\,s, plus Macaulay ranks mod 1000003. About 105 lines. & X88 \f{proof.md}; REVIEW v1--v5\\
+Velocity boundary \id{beca9ab9} & rows & Computer: ideal equalities over $\mathbb Q[U,V,E,G]$, Hilbert polynomials $4n+26$, $4n+30$, normal minors. About 53 lines. & X88 \f{proof.md} Sec.~3; REVIEW v6\\
+No surface \id{0e11e0c0} & \id{1acb4528}, \id{b400eeac}, one-slope, \id{90f798f4} & Mixed-heavy. (i) Pole orders, with a Newton-polygon certificate (python-flint). (ii) Prime over $s=\infty$; census of 2198 Gr\"obner bases against B\'ezout's 2197 (185\,s). (iii) First transverse layer, $3\times3$ determinants from series of degree 12. About 128 lines. & X84 \f{slope_projection.md}, \f{algebraic_centre.md}; REVIEW v1, REVIEW\_3 add.\ 4\\
+No log-regular prime \id{1acb4528} & \id{0d12eb98} & Computer: W11, W30 determinant $-B(B-1)(B-4)$; resultants of degrees up to (151,18), a B\'ezout identity; a $9\times9$ minor. Profiles removed by $q'''=0$. About 57 lines; 1--9\,s; referee in Singular. & X83 \f{wall.md}; REVIEW v1\\
+Square-root wall \id{0d12eb98} & \id{a5f03b8f}, X75 inputs & Computer-heavy. Log-jet unit ideals (51 equations, 30 unknowns); C8 split into amplitudes; regular-singular continuation by hand. About 250 lines (7200 words) plus X75 inputs (about 160 lines). & X78 \f{bounded_speed_divisor.md}, \f{logarithmic_unbounded.md}, \f{stationary_wall.md}, \f{wall_exceptional.md}; add.\ 4 Dec\\
+Constant centre \id{a5f03b8f} & rows, X75 prop. & Mixed: $t$-adic recursion to $n=3$. 40 lines. & X78 \f{regular_center.md}; REVIEW v3\\
+Transverse divisors \id{b400eeac} & \id{58f63063}, \id{c398917b} & Hand: standard foliation theory. 7 lines plus \f{arclength.md}. & X75 \f{orbit_closure.md} l.~191--197; add.\ 5 Dec\\
+Dominance, $p\ge1$ \id{5d4db2d5} & \id{bd5c8b3e}, \id{beca9ab9} & Dominance: a hand frame and four computed cases (one unit ideal, 0.1\,s). $p\ge1$: a sweep of 2393 slope identities over the denominators $e\le23$ (55\,s), ties, the half wall. About 330 lines plus X75's proposition. & X78 \f{proj6_surfaces.md}, \f{irregular_position.md}, \f{irregular_ties.md}; v1, v4, add.\ 5 Dec\\
+$p=1$, $m\le0$ \id{28d6e278} & \id{5d4db2d5} & Computer: a leading classification (4 primes, Singular); branches; the axial crossings need a 6-entry witness vector (24.8\,KB) found from 285 conditions on 75 unknowns (47\,s). About 185 lines. & X78 \f{critical_*.md}; C7 add.\ 4 Dec\\
+$m=p=1$ \id{669e3fa2} & \id{5d4db2d5} & Mostly hand: an Euler table, Kovalevskaya-type exponents, an irreducible cubic $f$ and a Galois 3-cycle. 69 lines. & X84 \f{maximal.md}; REVIEW v2\\
+$p=1$, $0<m<1$ \id{5e09f856} & \id{5d4db2d5} & Computer-heavy: about 27 leaves. X86 counts 9 of its 14 closing steps as short hand steps given coefficients, and its second review adds three more. Eliminations: a degree-35 resultant gcd and a degree-30 number field with a mod-$p$ witness; a degree-10 ideal; ranks over $\mathbb Q(r)$ (determinant degrees 59, 61); a degree-8 lex basis; Gr\"obner bases $[1]$ in 5--6 profile variables (19--974\,s). About 434 lines plus 150 lines that exist only in reviews. & X84 \f{intermediate.md}; X86 \f{lower.md}, \f{equal.md}, \f{finite.md}, \f{ordinary.md}, \f{kappa_proof.md}; X86 REVIEW\_1, REVIEW\\
+$p>1$ \id{935284c5} & \id{5d4db2d5}, \id{beca9ab9} & Computer-heavy: the forced tie, the unforced conics, region I, $p\ge2$ (face ideals $=(1)$), $1<p<2$ (three exceptional ratios, an end point closed by a tangency defect). About 290 lines; runs 2--293\,s. & X84 \f{tie.md}, \f{fast.md}, \f{balanced_affine.md}, \f{region_I.md}, \f{outer_faces.md}, \f{speed_faces.md}; REVIEW v5, R2 v1, R3 v1--v5, add.\ 1--4\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{How long is the proof?}
+\begin{center}\small
+\begin{tabular}{P{4.6cm}rrP{7.4cm}}
+\toprule
+Part & lines & words & what a checker must handle\\
+\midrule
+Composition, field step (a) & 130 & 2.5k & nothing beyond hand steps\\
+Hierarchy (trust base) & 140 & 2.5k & derive about 860 monomials (levels 3, 4) and about 14\,600 terms (level 5) from the PDE; the reduction to $X$\\
+Endgame: (b), (d), \id{90f798f4}, \id{d5aef20e} & 150 & 2.7k & 2 identities, 1 resultant, about 5 face coefficients\\
+Algebraic orbits (c) & 650 & 12k & about 10 unit ideals; a face classification\\
+(T): split, $\dim S\le3$ & 200 & 3.6k & 2 Hilbert-polynomial computations; boundary ideal equalities\\
+(T): surfaces & 810 & 16k & Newton polygons; 2198 Gr\"obner bases (census); resultants of degree $\le(151,18)$; one log-jet unit ideal\\
+(T): threefolds & 1570 & 26k & a 2393-identity sweep; about 20 eliminations, number fields of degree 8--30\\
+\midrule
+Total & $\approx3650$ & $\approx65$k & on the order of 100 machine steps, each seconds to 16 minutes\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item \textbf{Hand text.} As the lanes wrote it, about 3650 lines of markdown, or 65\,000 words: \textbf{about 140
+  pages}. Written out for a reader, with one notation and the standard lemmas stated, I estimate
+  \textbf{120--180 pages}. The threefold tree is 43\%, the surface half 22\%, the algebraic orbits 18\%. The core
+  that a reader must understand first (the setting, the composition, the endgame, the case split) is
+  \textbf{about 15 pages}.
+\item \textbf{Certificates.} Most machine steps produce \emph{leading coefficients}: truncated Laurent or Puiseux
+  series of the rows at a valuation, with the profiles kept symbolic. A checker redoes polynomial arithmetic on the
+  rows. About 30 steps are eliminations: Gr\"obner bases or unit ideals over $\mathbb Q$, resultants, number fields
+  up to degree 30, and Hilbert polynomials. There are two enumerations: 2393 slope identities and 2198 fibres.
+  By my estimate the decisive scripts total on the order of 10\,000 lines of Python spread over six lanes; the
+  ones for \id{5e09f856} alone have 3168 lines. The transcripts are small, 1--170\,KB per node, but they record outcomes, not cofactors.
+  The input a checker must derive itself is the rows: 940\,KB of level-5 polynomials.
+\item \textbf{After X89} (if $N=0$ holds uniformly): the threefold tree (about 1570 lines and 20 eliminations) and
+  (IV)/(V) are replaced by X89's argument; the text falls to \textbf{about 75--110 pages}. After follow-up 1 below,
+  perhaps 50--70.
+\end{itemize}
+
+\section{Heaviest nodes, simplifications, possible literature}\label{sec:simplify}
+\paragraph{Heaviest.}
+(1) \id{5e09f856}, the intermediate threefold node: about 27 leaves, four number-field eliminations, the most
+sample-only second engines, and proof text that exists only in reviews.
+(2) \id{c398917b} with \id{58f63063}, the algebraic orbits: about 650 lines needed, three engines, unit ideals.
+X89 does not touch it.
+(3) \id{5d4db2d5}, $p\ge1$: a sweep of 2393 identities over the denominators $e\le23$, the only use of the degree
+bound.
+Next: the square-root wall \id{0d12eb98}, the heaviest node of the surface half, and $1<p<2$ in \id{935284c5}.
+
+\paragraph{Simplifications visible now.}
+\begin{enumerate}
+\item \textbf{X89 ($N=0$).} Replaces the red-framed nodes of Fig.~\ref{fig:T}.
+\item \textbf{Prune the composition} (to be confirmed by a referee).
+  \begin{itemize}
+  \item In the rows form of (T) the eight rows pass to the Zariski closure directly: the germ satisfies them with its
+    own constants. So step s6 (profile recovery, the rank-5 part of \id{d5aef20e}) seems unnecessary for (N).
+    The one-slope theorem is still needed, inside the surface half, and should be its own fact.
+  \item \id{4e61c220} and \id{8af2d63b} are not needed; cite M126 Thm 3(b) for step (d).
+  \item In \id{c398917b} only $h_F\ne0$ is needed. That drops about 300 lines and M137 (B). In \id{58f63063} only
+    the poles are needed.
+  \end{itemize}
+\item \textbf{One argument for $\dim S\le2$.} The curve case \id{c398917b} and the surface case share X75's pole table
+  and its Puiseux ends; \id{b400eeac} sends transverse divisors back to it. The wall is attacked twice, by C8
+  (constant centre) and by X83 (varying centre). One ``Puiseux end at $t=0$'' lemma could serve dimensions 1
+  and 2. Together they are about 1450 lines, 40\% of the hand text, and X89 leaves them in place.
+\item \textbf{Geometric dominance.} X88 open question 2: X88's projected-boundary argument might give X78 v1, which
+  is now a hand frame plus four computed cases. With X89, the threefold half would then be uniform and nearly
+  computation-free.
+\item \textbf{One valuation lemma, one certificate format.} Every leaf has the same shape: a place over $t=0$
+  (or $k=\infty$) of a function field with a derivation, weights, the leading forms of the rows, then a nonzero
+  coefficient, a unit ideal or a rank. State that lemma once, with ramification and log terms. Record each leaf
+  as data: weights, chart, leading forms, stored cofactors. This is also what a Lean proof would need.
+\item \textbf{Fewer rows.} X60's transport identity leaves only $R_2$, $\Delta_vS_2$, $R_3$ as genuine conditions at
+  levels $\le4$. X73's compatibility lemma reduces level 5 to W12, W21 with their derivatives and H22. A formal
+  derivation needs only these.
+\item \textbf{If X89 fails:} the top-degree limit system (LANES candidate 3), which would replace X86's
+  eliminations; and the $K_0$ screening as one lemma. The residual is always $\kappa F_b$ times a rate function,
+  plausibly because $K_0$ enters only through H30's Laurent term $-\tfrac43K_0A^3/T=-\tfrac43\kappa AF$ (an
+  unchecked reading by my survey).
+\item \textbf{Smaller items.} In \id{0e11e0c0}, replace the 2198-fibre census by a basis over $\mathbb Q(r)$ or a
+  Jacobian-rank argument. In \id{935284c5}, one toric blow-up in $(A,L,F,e)$ might replace the cone split of
+  $1<p<2$.
+\end{enumerate}
+
+\paragraph{Possibly in the literature} (suspicions with reasons, not searched).
+\begin{itemize}
+\item \emph{Endgame:} a curve with constant $\kappa,\tau$ is a circular helix, and a closed one has $\tau=0$
+  (classical). Killing fields of $\mathbb R^3$ are screw motions (classical).
+\item \emph{Field step:} the $u$-symmetry formulation and its first consequences are in Burby, Kallinikos and MacKay
+  (\f{refs/quasisymmetry_mathematics.tex}). Lemma N may partly be there.
+\item \emph{Hierarchy:} level 2 is the vacuum $\sigma$ equation (Garren--Boozer; Landreman--Sengupta (5.68)--(5.69),
+  \f{refs/near_axis_quasisymmetry.tex}), and the mean of (S4.1) is their (5.71) (M126 REVIEW). Garren and Boozer's
+  third-order overdetermination is the ancestor of (R5). Comparing their third-order equations with C3 would give
+  an independent check from the literature.
+\item \emph{(T) as a whole:} it classifies $D$-subvarieties of a polynomial vector field with first integrals. The
+  tree's method, places over a polar divisor, leading balances and exponents, is Painlev\'e--Kovalevskaya analysis
+  (Ablowitz--Ramani--Segur), as in the valuation proofs that Painlev\'e equations have no classical solutions
+  (Umemura, Nishioka). Model theory of differential fields has general criteria for the absence of invariant
+  subvarieties (strong minimality; Nagloo--Pillay; Freitag--Jaoui--Moosa on the degree of nonminimality). One of
+  them might replace parts of the tree.
+\item \emph{Leaves:} \id{669e3fa2}'s falling-factorial residues and the irrational exponents that kill algebraic
+  invariants recall Yoshida's theorem for weight-homogeneous systems, as does X86's top-degree scaling.
+  \id{28d6e278} has a rational first integral of the residue field (Darboux theory). \id{0d12eb98} is
+  Briot--Bouquet and Fuchs theory (resonances, log terms). \id{b400eeac} is foliation theory (saturation,
+  transverse leaf discs; Brunella). X88's (IV) is the semicontinuity of Hilbert functions under flat degeneration.
+  The moment identity $3H_{30}'+W_{31}+C_3'''=0$ may follow from X73's compatibility identity.
+\end{itemize}
+
+\section{Follow-ups for other agents, ranked}
+X89 ($N=0$ uniformly, running) is not planned here. ``Fresh'' means an independent lane that starts from the
+statement; ``development'' means a lane in the repository.
+\begin{enumerate}
+\item \textbf{One argument for invariant curves and surfaces.}
+  \emph{Problem.} At fixed constants with $w_0h_F\ne0$, show that no $D$-invariant irreducible $S$ with $\dim S\in\{1,2\}$,
+  $t$ nonconstant and the eight rows holding exists, in one valuation or boundary-direction argument. The inputs
+  are the rows and X88's field (1).
+  \emph{Why.} After X89 this is the heaviest part, about 1450 lines and 40\% of the hand text. It is two analyses
+  that share their pole tables, and the wall is attacked twice.
+  \emph{Replaces} \id{c398917b}, \id{58f63063} (poles), \id{0e11e0c0}, \id{1acb4528}, \id{0d12eb98},
+  \id{a5f03b8f}, \id{b400eeac}.
+  \emph{Setup.} First a fresh, proving lane given only the statement, the rows and X88 \f{proof.md} Sec.~1, 3, 5
+  (geometric routes first: does a boundary-direction argument like (III) apply to the velocity curve of a surface?).
+  Then a development lane that reuses the existing pieces, if the fresh one finds a frame.
+\item \textbf{The rows, certified and written down.}
+  \emph{Problem.} Compare all rows of levels 3--5 with an independent derivation \emph{symbolically}, not at seven
+  points. Restrict to the genuine rows (X60's transport identity; X73's compatibility lemma). Write the derivation
+  from the PDE in X60's tube-operator form, as a text a formalizer can follow.
+  \emph{Why.} Every computer step rests on these 940\,KB, and the level-5 rows are the weakest footing of the
+  proof (grade \emph{none}).
+  \emph{Replaces} the sample-point test of X73 v0, and \id{7f4c1a9f}'s single symbolic engine.
+  \emph{Setup.} Development lane, computing and writing, a few workstation hours; the independent engine
+  \f{swarm/X73/review/indep_engine.py} exists.
+\item \textbf{Geometric dominance (X88 open question 2).}
+  \emph{Problem.} Prove that an invariant threefold dominates $(t,c,d)$ by the projected-boundary argument of X88
+  (III).
+  \emph{Why.} With X89 it makes the threefold half uniform: one boundary argument plus $N=0$.
+  \emph{Replaces} X78 v1's four computed cases in \id{5d4db2d5}.
+  \emph{Setup.} Fresh, proving, short (X88's (III) took a few lines); best run beside or after X89, which uses
+  dominance.
+\item \textbf{The composition as a short text.}
+  \emph{Problem.} Write (N) $\Leftarrow$ (T) as a self-contained proof of about 5 pages, with the field step,
+  the trichotomy and the endgame, citing M126 Thm 3(b), Lemma 6.1 and M24 Lemma N directly. Decide the prunings of
+  Sec.~\ref{sec:simplify} item 2: is s6 needed? Is \id{c398917b} needed only at $h_F\ne0$? Does the one-slope
+  theorem become its own fact?
+  \emph{Why.} It is the readable core, and it is cheap.
+  \emph{Setup.} A referee-sized reading and writing lane (Claude), one or two hours.
+\item \textbf{A valuation lemma and a certificate format.}
+  \emph{Problem.} State and prove once the weighted-leading-form lemma at a place of a differential function field
+  (ramification, log terms). Define a machine-readable certificate per leaf (weights, chart, leading forms,
+  stored cofactors) and a small independent checker. Regenerate the certificates of the nodes that survive 1--3.
+  \emph{Why.} It turns about 30 ad hoc scripts into data, and it is the shape a Lean proof needs
+  (\texttt{linear\_combination} for identities, the lemma once).
+  \emph{Setup.} A development lane, after 1--3 have decided which nodes survive.
+\item \textbf{Formalization scoping} (LANES candidate 5). Do it after 2, 4 and 5. The composition needs tubes,
+  analytic continuation and Frenet curves. The algebraic core needs function fields with derivations, places and
+  Puiseux series; mathlib is thin there.
+\item \textbf{The top-degree limit system} (LANES candidate 3). Only if X89 fails; it replaces \id{5e09f856}'s
+  eliminations. Development lane.
+\item \textbf{A literature reading lane} (independent, reading only). The items above: Painlev\'e--Kovalevskaya and
+  Yoshida; criteria from differential algebra and model theory for the absence of invariant subvarieties; foliation
+  index theorems for the surface half; Garren--Boozer and Landreman--Sengupta against C3. Report which statements
+  could be cited and which general theorem could replace a part of the tree.
+\item \textbf{Exploratory: use the closed axis earlier.} The frame-quotient state of a closed axis is periodic in
+  arclength. So (N) needs only that the level-5 system has no non-stationary \emph{periodic} real solution at
+  $h_F<0$. If $Q$ vanishes somewhere on $\Gamma$, the periodic orbit passes through $Q=0$, off the chart of $X$.
+  A dynamical or variational argument at level 5 would bypass (T). Level-2 sign criteria and the
+  closure functionals were shown insufficient at levels $\le4$ (X63, X67, M140; level 4 is not rigid, P*), so any
+  such route must use level 5. Fresh, proving; low probability, high payoff.
+\end{enumerate}
+
+\end{document}

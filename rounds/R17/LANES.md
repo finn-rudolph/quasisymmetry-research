@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:21 by the orchestrator
+Last updated 2026-12-06 21:23 by the orchestrator
 
 # Round 17: lanes
 
@@ -7,8 +7,8 @@ Last merge commit: `c468a647392c71dcb2e119a1a5d34111ba83518e` (2026-12-05 21:59,
 Status: opened 5 Dec 22:03 after round 16's close. Agreed with the user: make the proof of (N) [2f15dd88]
 understandable, simpler and ready to formalize; geometric routes and insight first.
 
-Agents that are not lanes: **S2** (the user, 6 Dec): strategy agent, Opus xhigh, cores 14-15, started 6 Dec 21:07; a
-short LaTeX proof map of (N) (statements, implication diagram, hand vs. computer, length estimate, simplification
+Agents that are not lanes: **S2** (the user, 6 Dec): strategy agent, Opus xhigh, cores 14-15, 6 Dec 21:07-21:24, ENDED
+(no gap found; 302k tokens, 83 tool uses, 17 min); a short LaTeX proof map of (N) (statements, implication diagram, hand vs. computer, length estimate, simplification
 potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (the user, 6 Dec): checking agents
 (candidates 6 and 7), Opus xhigh, cores 14-15 shared, started 6 Dec 21:1x; prompts and reviews in
 `rounds/R17/check_question_A/` (Question A on flat tubes [d1f7594a]) and `rounds/R17/check_9ff16166/`.
@@ -26,19 +26,24 @@ potential, ranked follow-ups) in `rounds/R17/N_proof_map/`. **Q1** and **Q2** (t
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets. Sorted with the user, 5 Dec; 6 Dec: candidate 1 became lane X89, 2 (proof map)
-became S2, 6 and 7 became Q1 and Q2 (the user).
+became S2, 6 and 7 became Q1 and Q2 (the user); 3-5 absorbed into S2's list.
 
-3. **Readable proof of the intermediate node.** Write the top-degree "large-position" limit system (seven rows, three
-   profile combinations o, eta, chi) in closed form and exclude the generic strata on it directly. The fallback if
-   X89 fails; insight into the threefold tree either way. [`swarm/X86/REVIEW_1.md`, hand-or-computer table;
-   `swarm/X86/REVIEW.md`, Next steps 4]
-4. **Geometric arguments carried over.** X88 proved (III) in a few lines: the tangent plane of a fourfold, pushed to
-   infinity, would need infinitely many boundary directions where the equations allow two. Can such boundary-direction
-   arguments replace computations elsewhere, for example in the surface exclusion (X84 verdict 1)? Exploratory; best
-   after S2's proof map shows which nodes are heavy. [`swarm/X88/REVIEW.md`, verdict 3; `swarm/X88/proof.md`]
-5. **Formalization scoping.** Which parts of the proof fit Lean/mathlib directly, and how a formal proof checks the
-   algebraic certificates (polynomial identities via `linear_combination`; Groebner and Hilbert-polynomial certificates
-   need a strategy). After S2's proof map.
+S2's ranked follow-ups (`rounds/R17/N_proof_map/proof_map.pdf`, Sec. "Follow-ups"; details there), 6 Dec; they
+absorb the old candidates 3-5:
+
+- S2-1. **One argument for invariant curves and surfaces** (replaces the algebraic orbits and the surface chain, about
+  40% of the text; untouched by X89). Fresh, proving, geometric first; then development. (Old candidate 4.)
+- S2-2. **The rows, certified and written down:** levels 3-5 against an independent derivation symbolically, not at
+  seven points ([c0286807] has grade none; every computer step rests on these rows). Development, a few hours.
+- S2-3. **Geometric dominance** (X88 open question 2): with X89, a uniform threefold half. Fresh, short.
+- S2-4. **The composition as a short text** (about 5 pages; decide the prunings, e.g. step s6). Reading and writing,
+  1-2 h.
+- S2-5. **A valuation lemma and a certificate format** with a small checker. Development, after S2-1 to S2-3.
+- S2-6. **Formalization scoping** (old candidate 5). After S2-2, S2-4, S2-5.
+- S2-7. **The top-degree limit system** (old candidate 3). Only if X89 fails.
+- S2-8. **A literature reading lane** (independent, reading only): which statements could be cited.
+- S2-9. **Exploratory: use the closed axis earlier** (no non-stationary periodic real solution at level 5). Low
+  probability, high payoff.
 
 ## Lanes
 
