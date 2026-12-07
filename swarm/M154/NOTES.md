@@ -1,4 +1,4 @@
-STATUS 10:12 | now: checks of the table entries (type (ii) first coefficients), final pass on result.md | since last: fork handed back: w=1 first test re-derived step by step from the chart rows (exact, no disagreement), sub-wall identity re-derived from the chart rows; result.md written; shared-faces check | next: finish, sync, hand back
+STATUS 10:15 | now: finished; result.md and subwall.md are final | since last: all five wanted items delivered; sub-wall node closed at every h_F (three derivations), w=1 first test re-derived from the chart rows | next: a referee for subwall.md and for the first test; then the graph (X89-b, R.1 at h_F != 0)
 
 # M154 notes
 
@@ -38,3 +38,24 @@ transcendental, spin z = 2(c-d) - beta t with a pole of order w in (0,1) in unit
 ## Forks
 - fork "second derivation w = 1": writes lane/second/, deadline 11:40.
 - fork "pointers for the case table": done, lane/table_draft.md.
+
+## Done (10:05-10:15)
+
+- `subwall.md`: the proof (statement, Lemma 1, Steps 1-3, remarks, reproduction). CLAIM.
+- Fork "second derivation" handed back (10:07): `lane/second/README.md`. Chart engine from `swarm/M146/attach/rows/`;
+  all 13 faces identical at h_F = 0 and 1; every step of the first test re-derived (Groebner over Q(b), no
+  resultants); the sub-wall identity re-derived from E1 (A-equation), R0 and R3..R7. I replayed its scripts: the
+  transcripts reproduce.
+- `lane/shared_faces.py/.txt`: the same face file with residue derivation 0 gives M137's curve table of type (i).
+- `result.md`: summary, framework, the case table, the ledger, the h_F = 0 composition, the second derivation, the
+  page count, failures, ideas.
+
+## For whoever continues
+
+- Nothing is running; no cluster request.
+- Referee targets, in this order: `subwall.md` (short; the only non-mechanical point is Lemma 1 and the definition of
+  mu in Step 3), then the first test with `lane/second/`.
+- Not done: a certificate in M152's format for R.1 (needs a two-scale congruence chart); the three type-(ii)
+  coefficients of result.md 2.4 as a certificate; the leading step of R.0 as a resultant computation (result.md 9).
+- The graph was not touched (lanes do not edit it). Candidates: a new fact for the sub-wall closure (every h_F, any
+  dimension, X transcendental); X89-b; [0d12eb98] 5(b) no longer needed at varying centre for 0 < w < 1.

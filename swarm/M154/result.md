@@ -91,7 +91,8 @@ $\mathbb C(t,x)$, then $\dim S\le1$ (X84 REVIEW l. 83-86, per `lane/table_draft.
 - **Check of "shared"** (`lane/shared_faces.py`, `.txt`). Setting $\bar\partial=0$, $X=h_F=1$, $\bar P=wL/2$ in the same
   face file gives M137's curve table: bounded torsion $(L-2)^2(L-1)=0$; sub-wall: $(L-2)(3L-4)=0$, and at $L=2$ the
   trace is $-w(w-1)$; wall: the ideal $((L-2)(3L-4),\ (B-4)(L-2))$, i.e. $R=2$, or $R=\tfrac43$ with
-  $\overline{tz^2}=4$; and $C_3$ at $L=2$ is $h_{FF}+\omega_F+2\omega_G=9$ (the relation of M155's brief).
+  $\overline{tz^2}=4$; and the spin-free $C_3$ face is $h_{FF}+\omega_F+2\omega_G=6+\tfrac32L$, i.e. 9 at $L=2$ (the relation
+  quoted from M155's brief, here from the face file).
 
 ### 2.4 Entry II for surfaces needs three coefficients only (a reading, not a new computation)
 
@@ -247,11 +248,12 @@ by about 12% in lines and 26% in words, all of it in the surface half.
 
 ## 9. Ideas not pursued
 
-- **R.0 surface without X75's cubic** (`regular_position_prime.md`, 138 lines, the largest remaining input of the
-  surface $D$-regular block). In R.1 the spin-linear face gives $\bar\ell=2X$ in two lines; for bounded spin the
-  same combination $W_{30}-\tfrac{35}4W_{11}$ reads $-(L-2X)(3L-4X)\bar z+\beta\,\Delta q(X,L)=0$, linear in $\bar z$.
-  With the trace this may give $L=2X$ without the elliptic argument. One to two hours with the faces in
-  `lane/faces_hsym.txt` plus the layer-1 terms (`lane/peek.py` prints them).
+- **R.0 and R.1 with one leading step, as a certificate.** For every $w<1$ the spin-free faces of $C_3$ and
+  $W_{31}$ hold. $C_3$ gives $\bar\partial L=c(X,L)$, linear in $L$; inserted in $W_{31}$ it gives a cubic $G(X,L)=0$
+  (X75's mixed cubic, `regular_position_prime.md`, 138 lines, the largest remaining input of the surface $D$-regular
+  block). The condition that a root of $G$ satisfies $\bar\partial L=c$ is $\operatorname{Res}_L(G,\ G_X(h_F-X^2)+G_Lc)\equiv0$
+  in $X$: a finite computation in $(\omega_F,h_{FF},h_F\omega_G,h_F)$ from `lane/faces_hsym.txt`, which would replace
+  the elliptic argument and give $\bar\ell=2X$ for bounded spin and sub-wall at once. One to two hours.
 - **A shorter wall proof at $h_F=0$.** At $h_F=0$ the stratum of Step 2 is forced also at the wall if one first
   shows $L=2X$ or $L=\tfrac43X$ there; then the even $H$-rows are linear in few unknowns. Half a day.
 - **§2.4 as a certificate:** three coefficients in M152's Laurent chart of type (ii) with $X$ a ring variable;

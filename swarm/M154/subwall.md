@@ -40,7 +40,8 @@ with $Dx$ eliminated by level two. Two facts:
   `lane/supports_h.txt`, layers 0 to 4, with an assertion.)
 - **(F2) layer 0.** $Z_j=Z\cdot\Pi_j$ with $\Pi_j$ a polynomial in the $\ell_i$ and $P_i$. So for an even row
   $\rho_0=f_\rho(x,\ell_\bullet,P_\bullet,B)=f^0_\rho+Bf^1_\rho+B^2f^2_\rho+\dots$ (a polynomial in $B$), and for an odd row
-  $\rho_0=Z\,g_\rho(x,\ell_\bullet,P_\bullet,B)$. The polynomials $f_\rho$, $g_\rho$ are the thirteen "wall faces":
+  $\rho_0=Z\,g_\rho(x,\ell_\bullet,P_\bullet,B)$. The polynomials $f_\rho$, $g_\rho$ are the thirteen "wall faces" (for $H_{32},H_{42},H_{44}$,
+  whose layer 0 has no spin-free part, the file holds $\rho_0/B$, $\rho_0/B$, $\rho_0/B^2$; they are not used below):
   `lane/faces_hsym.txt` ($h_F$ symbolic; at $h_F=0$ equal to `brief/faces_h0.txt`, at $h_F=1$ to X83's
   `brief/vwall_faces.txt`).
 
@@ -83,8 +84,8 @@ $f^0_\rho(x,2x,2(h_F-x^2))$, $\rho=C_3,H_{30},H_{40}$, are identically zero in $
 For $\rho\in\{C_3,H_{30},H_{40}\}$ the face $f_\rho$ contains only $x,\ell,\ell_1,P,P_1,B$. Insert
 $\ell=2x+n_0$, $\ell_1=D\ell=2(h_F-x^2)+n_1+2\beta tz$ and $P_1=P(x-P)+(\text{element of }\mathfrak m)$, and let
 $\mu:=\min(\nu(n_0),\nu(n_1),\nu(B))$, so $0<\mu\le\nu(B)<\infty$. Modulo elements of valuation $>\mu$:
-the zeroth-order part vanishes (Step 2); products of two of $n_0,n_1,\beta tz$ have valuation $\ge2\mu$ or
-$>\nu(B)$; $B$ times an element of $\mathfrak m$, and the remainder of Lemma 1, have valuation $>\nu(B)\ge\mu$. What
+the zeroth-order part vanishes (Step 2); the term $2\beta tz$ has valuation $\nu(t)+\nu(z)>\nu(B)$; products of
+two of $n_0,n_1,\beta tz$ have valuation $\ge2\mu$ or $>\nu(B)$; $B$ times an element of $\mathfrak m$, and the remainder of Lemma 1, have valuation $>\nu(B)\ge\mu$. What
 is left is linear (`lane/subwall_first_h.txt`, both cases $h_F=0$ and $h_F\ne0$; $h=h_F$):
 $$\begin{aligned}
 C_3:&\quad \tfrac32x\,n_0+\tfrac12n_1+\tfrac14\,(h-4P^2-6Px)\,B\equiv0,\\
