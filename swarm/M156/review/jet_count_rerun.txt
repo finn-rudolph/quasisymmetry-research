@@ -1,0 +1,99 @@
+[  0.0s] q-free tube: q_2 = (Q Zb^2 + Qb Z^2)/2; q_3, q_4, q_5 general with free coefficient chains
+[  1.2s] item 2a: the raw identities R_m = 0, S_m = 0 with q_j free (classical form). Orders = highest s-derivative.
+[  1.2s]    k_jets = max_j (order(q_j) + j - 1);  k_field = m + 2 (H, W, h, w in C^(k-2) to fibre degree m)
+[  1.2s]    level 2  R_1 ALL          Q: - q3: - q4: - q5: -   k_jets = 0, k_field = 3  -> k = 3
+[  1.2s]    level 2  S_0 ALL          Q: - q3: - q4: - q5: -   k_jets = 0, k_field = 2  -> k = 2
+[  1.2s]    level 3  R_2 [Z^0 Zb^2]  Q: 3 q3: 1 q4: - q5: -   k_jets = 4
+[  1.2s]    level 3  R_2 [Z^1 Zb^1]  Q: 2 q3: 1 q4: - q5: -   k_jets = 3
+[  1.2s]    level 3  R_2 [Z^2 Zb^0]  Q: 3 q3: 1 q4: - q5: -   k_jets = 4
+[  1.2s]    level 3  R_2 ALL          Q: 3 q3: 1 q4: - q5: -   k_jets = 4, k_field = 4  -> k = 4
+[  1.2s]    level 3  S_1 [Z^0 Zb^1]  Q: 2 q3: 0 q4: - q5: -   k_jets = 3
+[  1.2s]    level 3  S_1 [Z^1 Zb^0]  Q: 2 q3: 0 q4: - q5: -   k_jets = 3
+[  1.2s]    level 3  S_1 ALL          Q: 2 q3: 0 q4: - q5: -   k_jets = 3, k_field = 3  -> k = 3
+[  1.2s]    level 4  R_3 [Z^0 Zb^3]  Q: 3 q3: 3 q4: 1 q5: -   k_jets = 5
+[  1.2s]    level 4  R_3 [Z^1 Zb^2]  Q: 3 q3: 3 q4: 1 q5: -   k_jets = 5
+[  1.2s]    level 4  R_3 [Z^2 Zb^1]  Q: 3 q3: 3 q4: 1 q5: -   k_jets = 5
+[  1.2s]    level 4  R_3 [Z^3 Zb^0]  Q: 3 q3: 3 q4: 1 q5: -   k_jets = 5
+[  1.2s]    level 4  R_3 ALL          Q: 3 q3: 3 q4: 1 q5: -   k_jets = 5, k_field = 5  -> k = 5
+[  1.2s]    level 4  S_2 [Z^0 Zb^2]  Q: 2 q3: 2 q4: 0 q5: -   k_jets = 4
+[  1.2s]    level 4  S_2 [Z^1 Zb^1]  Q: 2 q3: 2 q4: 0 q5: -   k_jets = 4
+[  1.2s]    level 4  S_2 [Z^2 Zb^0]  Q: 2 q3: 2 q4: 0 q5: -   k_jets = 4
+[  1.2s]    level 4  S_2 ALL          Q: 2 q3: 2 q4: 0 q5: -   k_jets = 4, k_field = 4  -> k = 4
+[  1.2s]    level 5  R_4 [Z^0 Zb^4]  Q: 3 q3: 3 q4: 3 q5: 1   k_jets = 6
+[  1.2s]    level 5  R_4 [Z^1 Zb^3]  Q: 3 q3: 3 q4: 3 q5: 1   k_jets = 6
+[  1.2s]    level 5  R_4 [Z^2 Zb^2]  Q: 3 q3: 3 q4: 3 q5: 1   k_jets = 6
+[  1.2s]    level 5  R_4 [Z^3 Zb^1]  Q: 3 q3: 3 q4: 3 q5: 1   k_jets = 6
+[  1.2s]    level 5  R_4 [Z^4 Zb^0]  Q: 3 q3: 3 q4: 3 q5: 1   k_jets = 6
+[  1.2s]    level 5  R_4 ALL          Q: 3 q3: 3 q4: 3 q5: 1   k_jets = 6, k_field = 6  -> k = 6
+[  1.2s]    level 5  S_3 [Z^0 Zb^3]  Q: 3 q3: 2 q4: 2 q5: 0   k_jets = 5
+[  1.2s]    level 5  S_3 [Z^1 Zb^2]  Q: 3 q3: 2 q4: 2 q5: 0   k_jets = 5
+[  1.2s]    level 5  S_3 [Z^2 Zb^1]  Q: 3 q3: 2 q4: 2 q5: 0   k_jets = 5
+[  1.2s]    level 5  S_3 [Z^3 Zb^0]  Q: 3 q3: 2 q4: 2 q5: 0   k_jets = 5
+[  1.2s]    level 5  S_3 ALL          Q: 3 q3: 2 q4: 2 q5: 0   k_jets = 5, k_field = 5  -> k = 5
+[  1.3s]    Laplace (8) at fibre degree 0 (fixes q_2 - harmonic part): Q: - q3: - q4: - q5: -   k_jets = 0
+[  1.3s]    Laplace (8) at fibre degree 1 (fixes q_3 - harmonic part): Q: 0 q3: 0 q4: - q5: -   k_jets = 2
+[  1.3s]    Laplace (8) at fibre degree 2 (fixes q_4 - harmonic part): Q: 2 q3: 0 q4: 0 q5: -   k_jets = 3
+[  1.3s]    Laplace (8) at fibre degree 3 (fixes q_5 - harmonic part): Q: 2 q3: 2 q4: 0 q5: 0   k_jets = 4
+[  1.3s] c-free tube: P_n from Laplace (8), multipoles c_3, c_4, c_5 free chains (as M145 with X_n unsolved)
+[  3.0s]    P_3 (c free): Q: 0 c3: - c4: - c5: -
+[  3.0s]    P_4 (c free): Q: 2 c3: 0 c4: - c5: -
+[  3.0s]    P_5 (c free): Q: 2 c3: 2 c4: 0 c5: -
+[  3.0s] item 2b: the raw identities with P_n substituted, c_j free. k_jets = max(order(Q) + 1, order(c_j) + j - 1)
+[  3.0s]    level 2  R_1 ALL          Q: - c3: - c4: - c5: -   k_jets = 0, k_field = 3  -> k = 3
+[  3.0s]    level 2  S_0 ALL          Q: - c3: - c4: - c5: -   k_jets = 0, k_field = 2  -> k = 2
+[  3.0s]    level 3  R_2 [Z^0 Zb^2]  Q: 3 c3: 1 c4: - c5: -   k_jets = 4
+[  3.0s]    level 3  R_2 [Z^1 Zb^1]  Q: 2 c3: 0 c4: - c5: -   k_jets = 3
+[  3.0s]    level 3  R_2 [Z^2 Zb^0]  Q: 3 c3: 1 c4: - c5: -   k_jets = 4
+[  3.0s]    level 3  R_2 ALL          Q: 3 c3: 1 c4: - c5: -   k_jets = 4, k_field = 4  -> k = 4
+[  3.0s]    level 3  S_1 [Z^0 Zb^1]  Q: 2 c3: 0 c4: - c5: -   k_jets = 3
+[  3.0s]    level 3  S_1 [Z^1 Zb^0]  Q: 2 c3: 0 c4: - c5: -   k_jets = 3
+[  3.0s]    level 3  S_1 ALL          Q: 2 c3: 0 c4: - c5: -   k_jets = 3, k_field = 3  -> k = 3
+[  3.0s]    level 4  R_3 [Z^0 Zb^3]  Q: 3 c3: 3 c4: 1 c5: -   k_jets = 5
+[  3.0s]    level 4  R_3 [Z^1 Zb^2]  Q: 3 c3: 2 c4: 0 c5: -   k_jets = 4
+[  3.0s]    level 4  R_3 [Z^2 Zb^1]  Q: 3 c3: 2 c4: 0 c5: -   k_jets = 4
+[  3.0s]    level 4  R_3 [Z^3 Zb^0]  Q: 3 c3: 3 c4: 1 c5: -   k_jets = 5
+[  3.0s]    level 4  R_3 ALL          Q: 3 c3: 3 c4: 1 c5: -   k_jets = 5, k_field = 5  -> k = 5
+[  3.0s]    level 4  S_2 [Z^0 Zb^2]  Q: 2 c3: 2 c4: 0 c5: -   k_jets = 4
+[  3.0s]    level 4  S_2 [Z^1 Zb^1]  Q: 2 c3: 1 c4: - c5: -   k_jets = 3
+[  3.0s]    level 4  S_2 [Z^2 Zb^0]  Q: 2 c3: 2 c4: 0 c5: -   k_jets = 4
+[  3.0s]    level 4  S_2 ALL          Q: 2 c3: 2 c4: 0 c5: -   k_jets = 4, k_field = 4  -> k = 4
+[  3.0s]    level 5  R_4 [Z^0 Zb^4]  Q: 4 c3: 3 c4: 3 c5: 1   k_jets = 6
+[  3.0s]    level 5  R_4 [Z^1 Zb^3]  Q: 5 c3: 3 c4: 2 c5: 0   k_jets = 6
+[  3.0s]    level 5  R_4 [Z^2 Zb^2]  Q: 4 c3: 2 c4: 1 c5: -   k_jets = 5
+[  3.0s]    level 5  R_4 [Z^3 Zb^1]  Q: 5 c3: 3 c4: 2 c5: 0   k_jets = 6
+[  3.0s]    level 5  R_4 [Z^4 Zb^0]  Q: 4 c3: 3 c4: 3 c5: 1   k_jets = 6
+[  3.0s]    level 5  R_4 ALL          Q: 5 c3: 3 c4: 3 c5: 1   k_jets = 6, k_field = 6  -> k = 6
+[  3.0s]    level 5  S_3 [Z^0 Zb^3]  Q: 4 c3: 2 c4: 2 c5: 0   k_jets = 5
+[  3.0s]    level 5  S_3 [Z^1 Zb^2]  Q: 4 c3: 2 c4: 1 c5: -   k_jets = 5
+[  3.0s]    level 5  S_3 [Z^2 Zb^1]  Q: 4 c3: 2 c4: 1 c5: -   k_jets = 5
+[  3.0s]    level 5  S_3 [Z^3 Zb^0]  Q: 4 c3: 2 c4: 2 c5: 0   k_jets = 5
+[  3.0s]    level 5  S_3 ALL          Q: 4 c3: 2 c4: 2 c5: 0   k_jets = 5, k_field = 5  -> k = 5
+[  3.0s] solved tube: c_n -> c_n* sequentially (M145 (12))
+[  3.1s] item 3: c_3*: 14 terms, highest Q-order 2 (before cancellation 2); P_3 after substitution: highest Q-order 0
+[  5.2s] item 3: c_4*: 159 terms, highest Q-order 4 (before cancellation 4); P_4 after substitution: highest Q-order 2
+[ 33.8s] item 3: c_5*: 1148 terms, highest Q-order 6 (before cancellation 6); P_5 after substitution: highest Q-order 4
+[ 59.1s] swarm/M156/brief/jet_orders.txt a0b01c2e0b7e764c46eebcb216cd1b5f8c553e63645c590cb80dcf7ab75fafb5
+[ 59.1s] item 4: rows after c_j -> c_j*, c_j^(i) -> D^i c_j*. Columns: Q-order after substitution (engine), the same
+[ 59.1s]    from the files (brief transcript), Q-order needed before cancellation (raw c-free row with each c_j^(i)
+[ 59.1s]    counted as order(c_j* before cancellation) + i), and the k at which that is classical without bootstrap
+[ 59.1s]    C3       after 2   files 2   before cancellation 2   (Q in C^2: k >= 3)
+[ 59.1s]    L4_W11   after 3   files 3   before cancellation 3   (Q in C^3: k >= 4)
+[ 59.1s]    L4_H03   after 4   files 4   before cancellation 5   (Q in C^5: k >= 6)
+[ 59.1s]    L4_H12   after 4   files 4   before cancellation 4   (Q in C^4: k >= 5)
+[ 59.1s]    L4_H21   after 4   files 4   before cancellation 4   (Q in C^4: k >= 5)
+[ 59.1s]    L4_H30   after 4   files 4   before cancellation 5   (Q in C^5: k >= 6)
+[ 59.1s]    L5_W12   after 5   files 5   before cancellation 5   (Q in C^5: k >= 6)
+[ 59.1s]    L5_W21   after 5   files 5   before cancellation 5   (Q in C^5: k >= 6)
+[ 59.1s]    L5_H04   after 6   files 6   before cancellation 7   (Q in C^7: k >= 8)
+[ 59.1s]    L5_H13   after 6   files 6   before cancellation 6   (Q in C^6: k >= 7)
+[ 59.1s]    L5_H22   after 5   files 5   before cancellation 5   (Q in C^5: k >= 6)
+[ 59.1s]    L5_H31   after 6   files 6   before cancellation 6   (Q in C^6: k >= 7)
+[ 59.1s]    L5_H40   after 6   files 6   before cancellation 7   (Q in C^7: k >= 8)
+[ 59.1s] SUMMARY (q-free, the classical raw identities): k needed for levels <= 3, 4, 5: 4, 5, 6
+[ 59.1s] SUMMARY (c-free, P_n expanded by Laplace): k needed for levels <= 3, 4, 5: 4, 5, 6
+[ 59.1s] k_raw = 6
+[ 59.1s] JET COUNT DONE
+
+real	0m59.435s
+user	0m57.250s
+sys	0m1.820s

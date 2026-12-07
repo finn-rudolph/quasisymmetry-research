@@ -1,0 +1,72 @@
+[   0.0s] mode cfree: building chi
+[   0.3s]   P_3: orders {'K': 1, 'Q': 0, 'q3': None, 'q4': None, 'q5': None, 'c3': None, 'c4': None, 'c5': None}
+[   0.3s]   P_4: orders {'K': 1, 'Q': 2, 'q3': None, 'q4': None, 'q5': None, 'c3': 0, 'c4': None, 'c5': None}
+[   0.3s]   P_5: orders {'K': 3, 'Q': 2, 'q3': None, 'q4': None, 'q5': None, 'c3': 2, 'c4': 0, 'c5': None}
+[   0.3s]   Laplace holds through fibre degree 3
+[   0.3s]   F built 
+[   0.3s]   G built
+[   0.3s]   H built
+[   0.4s]   W built
+[   1.5s] == cfree: highest s-derivative per chain group, per coefficient [Z^a Zb^b] of R_m, S_m
+[   1.5s]    R_1 [Z^0 Zb^1]   K:2  Q:1  c3:-  c4:-  c5:-
+[   1.5s]    R_1 [Z^1 Zb^0]   K:2  Q:1  c3:-  c4:-  c5:-
+[   1.5s]    R_2 [Z^0 Zb^2]   K:2  Q:3  c3:1  c4:-  c5:-
+[   1.5s]    R_2 [Z^1 Zb^1]   K:2  Q:2  c3:0  c4:-  c5:-
+[   1.5s]    R_2 [Z^2 Zb^0]   K:2  Q:3  c3:1  c4:-  c5:-
+[   1.5s]    R_3 [Z^0 Zb^3]   K:3  Q:3  c3:3  c4:1  c5:-
+[   1.5s]    R_3 [Z^1 Zb^2]   K:4  Q:3  c3:2  c4:0  c5:-
+[   1.5s]    R_3 [Z^2 Zb^1]   K:4  Q:3  c3:2  c4:0  c5:-
+[   1.5s]    R_3 [Z^3 Zb^0]   K:3  Q:3  c3:3  c4:1  c5:-
+[   1.5s]    R_4 [Z^0 Zb^4]   K:3  Q:4  c3:3  c4:3  c5:1
+[   1.5s]    R_4 [Z^1 Zb^3]   K:4  Q:5  c3:3  c4:2  c5:0
+[   1.5s]    R_4 [Z^2 Zb^2]   K:4  Q:4  c3:2  c4:1  c5:-
+[   1.5s]    R_4 [Z^3 Zb^1]   K:4  Q:5  c3:3  c4:2  c5:0
+[   1.5s]    R_4 [Z^4 Zb^0]   K:3  Q:4  c3:3  c4:3  c5:1
+[   1.5s]    S_0 [Z^0 Zb^0]   K:1  Q:0  c3:-  c4:-  c5:-
+[   1.5s]    S_1 [Z^0 Zb^1]   K:1  Q:2  c3:0  c4:-  c5:-
+[   1.5s]    S_1 [Z^1 Zb^0]   K:1  Q:2  c3:0  c4:-  c5:-
+[   1.5s]    S_2 [Z^0 Zb^2]   K:3  Q:2  c3:2  c4:0  c5:-
+[   1.5s]    S_2 [Z^1 Zb^1]   K:3  Q:2  c3:1  c4:-  c5:-
+[   1.5s]    S_2 [Z^2 Zb^0]   K:3  Q:2  c3:2  c4:0  c5:-
+[   1.5s]    S_3 [Z^0 Zb^3]   K:3  Q:4  c3:2  c4:2  c5:0
+[   1.5s]    S_3 [Z^1 Zb^2]   K:3  Q:4  c3:2  c4:1  c5:-
+[   1.5s]    S_3 [Z^2 Zb^1]   K:3  Q:4  c3:2  c4:1  c5:-
+[   1.5s]    S_3 [Z^3 Zb^0]   K:3  Q:4  c3:2  c4:2  c5:0
+[   1.5s]    cfree: raw identities of levels <= 2 need k >= 3 from jets; field floor m+2 = 3
+[   1.5s]    cfree: raw identities of levels <= 3 need k >= 4 from jets; field floor m+2 = 4
+[   1.5s]    cfree: raw identities of levels <= 4 need k >= 5 from jets; field floor m+2 = 5
+[   1.5s]    cfree: raw identities of levels <= 5 need k >= 6 from jets; field floor m+2 = 6
+[   1.5s]    c_3*: Q-order before cancellation 2; K-orders in pure S_1: 1, 1
+[   1.5s]    c_4*: Q-order before cancellation 4; K-orders in pure S_2: 3, 3
+[   1.5s]    c_5*: Q-order before cancellation 6; K-orders in pure S_3: 3, 3
+[   1.5s] == rows before cancellation (c_j^(i) -> D^i c_j*, Q-order of c_j* as above); K-order of the raw coefficient
+[   1.5s]    C3   Q-order before cancellation 2  (raw: K:2  Q:2  c3:0  c4:-  c5:-)
+[   1.5s]    W11  Q-order before cancellation 3  (raw: K:3  Q:2  c3:1  c4:-  c5:-)
+[   1.5s]    H03  Q-order before cancellation 5  (raw: K:3  Q:3  c3:3  c4:1  c5:-)
+[   1.5s]    H12  Q-order before cancellation 4  (raw: K:4  Q:3  c3:2  c4:0  c5:-)
+[   1.5s]    H21  Q-order before cancellation 4  (raw: K:4  Q:3  c3:2  c4:0  c5:-)
+[   1.5s]    H30  Q-order before cancellation 5  (raw: K:3  Q:3  c3:3  c4:1  c5:-)
+[   1.5s]    W12  Q-order before cancellation 5  (raw: K:3  Q:4  c3:2  c4:1  c5:-)
+[   1.5s]    W21  Q-order before cancellation 5  (raw: K:3  Q:4  c3:2  c4:1  c5:-)
+[   1.5s]    H04  Q-order before cancellation 7  (raw: K:3  Q:4  c3:3  c4:3  c5:1)
+[   1.5s]    H13  Q-order before cancellation 6  (raw: K:4  Q:5  c3:3  c4:2  c5:0)
+[   1.5s]    H22  Q-order before cancellation 5  (raw: K:4  Q:4  c3:2  c4:1  c5:-)
+[   1.5s]    H31  Q-order before cancellation 6  (raw: K:4  Q:5  c3:3  c4:2  c5:0)
+[   1.5s]    H40  Q-order before cancellation 7  (raw: K:3  Q:4  c3:3  c4:3  c5:1)
+[   1.5s]    seed 1: det pivots [5607424/9, 22429696/9, 560742400/81]
+[   1.5s]    top Q-coefficient maps: c3* (Q'') [-3/74, 1/148, -1/148, -3/74]; c4* (Q^(4)) nonzero True; c5* (Q^(6)) nonzero True
+[   1.5s]    H04: Q^(7) via c4''' [105/87616, -9/21904, 9/21904, 105/87616], via c5' [-105/87616, 9/21904, -9/21904, -105/87616], sum [0, 0, 0, 0]
+[   1.5s]    H40: Q^(7) via c4''' [105/87616, -9/21904, -9/21904, -105/87616], via c5' [-105/87616, 9/21904, 9/21904, 105/87616], sum [0, 0, 0, 0]
+[   1.6s]    H13: Q^(6) via c4'' + c5: sum nonzero True
+[   1.6s]    H31: Q^(6) via c4'' + c5: sum nonzero True
+[   1.6s]    seed 2: det pivots [21025/144, 21025/36, 525625/324]
+[   1.6s]    top Q-coefficient maps: c3* (Q'') [-36/145, 32/145, -32/145, -36/145]; c4* (Q^(4)) nonzero True; c5* (Q^(6)) nonzero True
+[   1.6s]    H04: Q^(7) via c4''' [204/21025, -1728/21025, 1728/21025, 204/21025], via c5' [-204/21025, 1728/21025, -1728/21025, -204/21025], sum [0, 0, 0, 0]
+[   1.6s]    H40: Q^(7) via c4''' [204/21025, -1728/21025, -1728/21025, -204/21025], via c5' [-204/21025, 1728/21025, 1728/21025, 204/21025], sum [0, 0, 0, 0]
+[   1.6s]    H13: Q^(6) via c4'' + c5: sum nonzero True
+[   1.6s]    H31: Q^(6) via c4'' + c5: sum nonzero True
+[   1.6s] INDEP ORDERS DONE
+
+real	0m1.803s
+user	0m1.666s
+sys	0m0.100s
