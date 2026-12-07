@@ -1,0 +1,304 @@
+== 1. dilation homogeneity (weights of all terms)
+D_t: dilation weights [-1]
+D_c: dilation weights [2]
+D_d: dilation weights [2]
+D_a: dilation weights [2]
+D_u: dilation weights [2]
+D_v: dilation weights [2]
+D_e: dilation weights [3]
+R0_Xi: dilation weights [2]
+R1_W12: dilation weights [5]
+R2_W21: dilation weights [7]
+R3_H04: dilation weights [2]
+R4_H13: dilation weights [4]
+R5_H22: dilation weights [6]
+R6_H31: dilation weights [8]
+R7_H40: dilation weights [10]
+
+== X89 radial grading (t,c,d,a,u,v:1, e:2): constants (dl dropped) by depth below the top weight
+D_t: top 2
+   depth 0: 1 const-monomials: 1
+D_c: top 2
+   depth 0: 1 const-monomials: 1
+D_d: top 2
+   depth 0: 1 const-monomials: 1
+D_a: top 2
+   depth 0: 1 const-monomials: 1
+   depth 2: 1 const-monomials: hF
+D_u: top 2
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 1 const-monomials: hF*omG
+   depth 5: 2 const-monomials: hF, hFF
+D_v: top 2
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 1 const-monomials: hF*omG
+   depth 5: 2 const-monomials: hF, hFF
+D_e: top 3
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 3 const-monomials: lGG, omG^2, hF*omG
+   depth 5: 5 const-monomials: hF, hFF, lFG, omG, omF*omG
+   depth 6: 4 const-monomials: 1, lFF, omF, omF^2
+R0_Xi: top 8
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 7 const-monomials: 1, lFF, omF, omF^2, hF*lGG, hF*omG^2, hF^2*omG
+R1_W12: top 8
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 10 const-monomials: 1, lFF, omF, mGGG, omF^2, omG^3, hF*lGG, lGG*omG, hF*omG^2, hF^2*omG
+R2_W21: top 7
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 10 const-monomials: 1, lFF, omF, mGGG, omF^2, omG^3, hF*lGG, lGG*omG, hF*omG^2, hF^2*omG
+R3_H04: top 11
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 11 const-monomials: 1, lFF, omF, hF^3, mGGG, omF^2, omG^3, hF*lGG, lGG*omG, hF*omG^2, hF^2*omG
+R4_H13: top 10
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 11 const-monomials: 1, lFF, omF, hF^3, mGGG, omF^2, omG^3, hF*lGG, lGG*omG, hF*omG^2, hF^2*omG
+R5_H22: top 9
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 10 const-monomials: 1, lFF, omF, hF^3, omF^2, omG^3, hF*lGG, lGG*omG, hF*omG^2, hF^2*omG
+R6_H31: top 8
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 11 const-monomials: 1, lFF, omF, hF^3, mGGG, omF^2, omG^3, hF*lGG, lGG*omG, hF*omG^2, hF^2*omG
+R7_H40: top 7
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: hF, omG
+   depth 3: 2 const-monomials: 1, omF
+   depth 4: 4 const-monomials: lGG, hF^2, omG^2, hF*omG
+   depth 5: 6 const-monomials: hF, hFF, lFG, omG, hF*omF, omF*omG
+   depth 6: 11 const-monomials: 1, lFF, omF, hF^3, mGGG, omF^2, omG^3, hF*lGG, lGG*omG, hF*omG^2, hF^2*omG
+
+== t-grading (t:1): constants (dl dropped) by depth below the top weight
+D_t: top 2
+   depth 0: 1 const-monomials: 1
+   depth 1: 1 const-monomials: 1
+D_c: top 1
+   depth 0: 1 const-monomials: 1
+   depth 1: 1 const-monomials: 1
+D_d: top 1
+   depth 0: 1 const-monomials: 1
+   depth 1: 1 const-monomials: 1
+D_a: top 1
+   depth 0: 1 const-monomials: 1
+   depth 1: 2 const-monomials: 1, hF
+D_u: top 1
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 5 const-monomials: 1, hF, omF, omG, hF*omG
+   depth 2: 5 const-monomials: 1, hF, hFF, omF, hF*omG
+D_v: top 1
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 5 const-monomials: 1, hF, omF, omG, hF*omG
+   depth 2: 5 const-monomials: 1, hF, hFF, omF, hF*omG
+D_e: top 2
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 5 const-monomials: 1, hF, omF, omG, hF*omG
+   depth 2: 10 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, omG^2, hF*omG, omF*omG
+   depth 3: 12 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, omF^2, omG^2, hF*omG, omF*omG
+   depth 4: 5 const-monomials: 1, hF, hFF, omF, hF*omG
+R0_Xi: top 5
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 5 const-monomials: 1, hF, omF, omG, hF*omG
+   depth 2: 11 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, hF*omF, hF*omG, omF*omG, hF*omG^2
+   depth 3: 20 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, hF*lGG, hF*omF, hF*omG ...
+   depth 4: 25 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, hF*hFF, hF*lFG, hF*lGG ...
+   depth 5: 23 const-monomials: 1, hF, hFF, lFF, lFG, omF, hFFF, hF^2, hFF^2, omF^2, hF*hFF, hF*lFG, hF*lGG, hF*omF ...
+R1_W12: top 5
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 6 const-monomials: 1, hF, omF, omG, omG^2, hF*omG
+   depth 2: 11 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, hF*omF, hF*omG, omF*omG, hF*omG^2
+   depth 3: 24 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*lGG, hF*omF ...
+   depth 4: 39 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*hFF, hF*lFG ...
+   depth 5: 56 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFG, mFGG, mGGG, hFF^2, omF^2 ...
+R2_W21: top 4
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 6 const-monomials: 1, hF, omF, omG, omG^2, hF*omG
+   depth 2: 11 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, hF*omF, hF*omG, omF*omG, hF*omG^2
+   depth 3: 24 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*lGG, hF*omF ...
+   depth 4: 41 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFGG, mGGG, omF^2, omG^2, omG^3 ...
+   depth 5: 56 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFG, mFGG, mGGG, hFF^2, omF^2 ...
+R3_H04: top 8
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 6 const-monomials: 1, hF, omF, omG, omG^2, hF*omG
+   depth 2: 12 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, omG^3, hF*omF, hF*omG, omF*omG, hF*omG^2
+   depth 3: 25 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*lGG, hF*omF ...
+   depth 4: 41 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*hFF, hF*lFG ...
+   depth 5: 71 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, hF^3, hFF^2, lFG^2, lGG^2, omF^2 ...
+R4_H13: top 7
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 6 const-monomials: 1, hF, omF, omG, omG^2, hF*omG
+   depth 2: 12 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, omG^3, hF*omF, hF*omG, omF*omG, hF*omG^2
+   depth 3: 25 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*lGG, hF*omF ...
+   depth 4: 41 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*hFF, hF*lFG ...
+   depth 5: 71 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, hF^3, hFF^2, lFG^2, lGG^2, omF^2 ...
+R5_H22: top 5
+   depth 0: 3 const-monomials: 1, omG, omG^2
+   depth 1: 8 const-monomials: 1, hF, omF, omG, omG^2, hF*omG, omF*omG, hF*omG^2
+   depth 2: 23 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*omF, hF*omG, hFF*omG ...
+   depth 3: 41 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*hFF, hF*lFG ...
+   depth 4: 68 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, hF^3, lFG^2, lGG^2, omF^2, omF^3 ...
+   depth 5: 92 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, hF^3, mFFF, mFFG, mFGG, hFF^2 ...
+R6_H31: top 5
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 6 const-monomials: 1, hF, omF, omG, omG^2, hF*omG
+   depth 2: 12 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, omG^3, hF*omF, hF*omG, omF*omG, hF*omG^2
+   depth 3: 25 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*lGG, hF*omF ...
+   depth 4: 42 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mGGG, omF^2, omG^2, omG^3, hF*hFF ...
+   depth 5: 75 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, hF^3, mFFG, mFGG, mGGG, hFF^2 ...
+R7_H40: top 4
+   depth 0: 2 const-monomials: 1, omG
+   depth 1: 6 const-monomials: 1, hF, omF, omG, omG^2, hF*omG
+   depth 2: 12 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, omG^3, hF*omF, hF*omG, omF*omG, hF*omG^2
+   depth 3: 25 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, omF^2, omG^2, omG^3, hF*lGG, hF*omF ...
+   depth 4: 42 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mGGG, omF^2, omG^2, omG^3, hF*hFF ...
+   depth 5: 75 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, hF^3, mFFG, mFGG, mGGG, hFF^2 ...
+
+== velocity grading (a,u,v:1, e:2; positions 0): constants (dl dropped) by depth below the top weight
+D_t: top 1
+   depth 0: 1 const-monomials: 1
+   depth 1: 1 const-monomials: 1
+D_c: top 1
+   depth 0: 1 const-monomials: 1
+   depth 1: 1 const-monomials: 1
+D_d: top 1
+   depth 0: 1 const-monomials: 1
+   depth 1: 1 const-monomials: 1
+D_a: top 2
+   depth 0: 1 const-monomials: 1
+   depth 2: 2 const-monomials: 1, hF
+D_u: top 2
+   depth 0: 2 const-monomials: 1, omF
+   depth 1: 4 const-monomials: 1, omF, omG, hF*omG
+   depth 2: 6 const-monomials: 1, hF, hFF, omF, omG, hF*omG
+D_v: top 2
+   depth 0: 2 const-monomials: 1, omF
+   depth 1: 4 const-monomials: 1, omF, omG, hF*omG
+   depth 2: 6 const-monomials: 1, hF, hFF, omF, omG, hF*omG
+D_e: top 3
+   depth 0: 1 const-monomials: 1
+   depth 1: 5 const-monomials: 1, lGG, omF, omG, omG^2
+   depth 2: 9 const-monomials: 1, hF, lFG, lGG, omF, omG, omG^2, hF*omG, omF*omG
+   depth 3: 10 const-monomials: 1, hF, hFF, lFF, lFG, omF, omG, omF^2, hF*omG, omF*omG
+R0_Xi: top 4
+   depth 0: 3 const-monomials: 1, omF, omF^2
+   depth 1: 10 const-monomials: 1, lFG, lGG, omF, omG, omF^2, omG^2, hF*omG, omF*omG, hF*omF*omG
+   depth 2: 18 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, omF^2, omG^2, hF*lGG, hF*omF, hF*omG, hFF*omF ...
+   depth 3: 22 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, omF^2, omG^2, hF*lFG, hF*lGG, hF*omF, hF*omG ...
+   depth 4: 27 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hFFF, hF^2, hFF^2, omF^2, omG^2, hF*hFF ...
+R1_W12: top 5
+   depth 0: 3 const-monomials: 1, omF, omF^2
+   depth 1: 11 const-monomials: 1, lGG, omF, omG, omF^2, omG^2, hF*omG, lGG*omF, omF*omG, omF*omG^2, hF*omF*omG
+   depth 2: 26 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, mGGG, omF^2, omG^2, omG^3, hF*omF, hF*omG, hFF*omF ...
+   depth 3: 40 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, mFGG, mGGG, omF^2, omF^3, omG^2, omG^3 ...
+   depth 4: 52 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFG, mFGG, hFF^2, omF^2, omF^3 ...
+   depth 5: 52 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFF, mFFG, hFF^2, omF^2, omF^3 ...
+R2_W21: top 5
+   depth 0: 3 const-monomials: 1, omF, omF^2
+   depth 1: 11 const-monomials: 1, lGG, omF, omG, omF^2, omG^2, hF*omG, lGG*omF, omF*omG, omF*omG^2, hF*omF*omG
+   depth 2: 26 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, mGGG, omF^2, omG^2, omG^3, hF*omF, hF*omG, hFF*omF ...
+   depth 3: 40 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, mFGG, mGGG, omF^2, omF^3, omG^2, omG^3 ...
+   depth 4: 53 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFG, mFGG, mGGG, hFF^2, omF^2 ...
+   depth 5: 53 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFF, mFFG, mFGG, hFF^2, omF^2 ...
+R3_H04: top 6
+   depth 0: 4 const-monomials: 1, omF, omF^2, omF^3
+   depth 1: 14 const-monomials: 1, lGG, omF, omG, omF^2, omF^3, omG^2, hF*omG, lGG*omF, omF*omG, omF*omG^2, omF^2*omG, hF*omF*omG, hF*omF^2*omG
+   depth 2: 35 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, mFGG, lGG^2, omF^2, omF^3, omG^2, omG^3, omG^4 ...
+   depth 3: 58 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, mFFG, mFGG, mGGG, lGG^2, omF^2, omF^3 ...
+   depth 4: 81 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFF, mFFG, mFGG, mGGG, hFF^2 ...
+   depth 5: 93 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hFFF, hF^2, mFFF, mFFG, mFGG, hFF^2 ...
+R4_H13: top 6
+   depth 0: 4 const-monomials: 1, omF, omF^2, omF^3
+   depth 1: 14 const-monomials: 1, lGG, omF, omG, omF^2, omF^3, omG^2, hF*omG, lGG*omF, omF*omG, omF*omG^2, omF^2*omG, hF*omF*omG, hF*omF^2*omG
+   depth 2: 35 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, mFGG, lGG^2, omF^2, omF^3, omG^2, omG^3, omG^4 ...
+   depth 3: 58 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, mFFG, mFGG, mGGG, lGG^2, omF^2, omF^3 ...
+   depth 4: 80 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFF, mFFG, mFGG, hFF^2, lFG^2 ...
+   depth 5: 92 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hFFF, hF^2, mFFF, mFFG, hFF^2, lFG^2 ...
+R5_H22: top 6
+   depth 0: 4 const-monomials: 1, omF, omF^2, omF^3
+   depth 1: 14 const-monomials: 1, lGG, omF, omG, omF^2, omF^3, omG^2, hF*omG, lGG*omF, omF*omG, omF*omG^2, omF^2*omG, hF*omF*omG, hF*omF^2*omG
+   depth 2: 35 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, mFGG, lGG^2, omF^2, omF^3, omG^2, omG^3, omG^4 ...
+   depth 3: 56 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, mFFG, mFGG, lGG^2, omF^2, omF^3, omG^2 ...
+   depth 4: 77 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFF, mFFG, mFGG, hFF^2, lFG^2 ...
+   depth 5: 88 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hFFF, hF^2, mFFF, mFFG, hFF^2, lFG^2 ...
+R6_H31: top 6
+   depth 0: 4 const-monomials: 1, omF, omF^2, omF^3
+   depth 1: 14 const-monomials: 1, lGG, omF, omG, omF^2, omF^3, omG^2, hF*omG, lGG*omF, omF*omG, omF*omG^2, omF^2*omG, hF*omF*omG, hF*omF^2*omG
+   depth 2: 35 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, mFGG, lGG^2, omF^2, omF^3, omG^2, omG^3, omG^4 ...
+   depth 3: 58 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, mFFG, mFGG, mGGG, lGG^2, omF^2, omF^3 ...
+   depth 4: 81 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFF, mFFG, mFGG, mGGG, hFF^2 ...
+   depth 5: 95 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hFFF, hF^2, mFFF, mFFG, mFGG, mGGG ...
+R7_H40: top 6
+   depth 0: 4 const-monomials: 1, omF, omF^2, omF^3
+   depth 1: 14 const-monomials: 1, lGG, omF, omG, omF^2, omF^3, omG^2, hF*omG, lGG*omF, omF*omG, omF*omG^2, omF^2*omG, hF*omF*omG, hF*omF^2*omG
+   depth 2: 35 const-monomials: 1, hF, hFF, lFG, lGG, omF, omG, mFGG, lGG^2, omF^2, omF^3, omG^2, omG^3, omG^4 ...
+   depth 3: 58 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, mFFG, mFGG, mGGG, lGG^2, omF^2, omF^3 ...
+   depth 4: 81 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hF^2, mFFF, mFFG, mFGG, mGGG, hFF^2 ...
+   depth 5: 95 const-monomials: 1, hF, hFF, lFF, lFG, lGG, omF, omG, hFFF, hF^2, mFFF, mFFG, mFGG, mGGG ...
+
+== 4. depth-3 and depth-5 coefficient relations (X89 grading)
+D_t: depth 3 = (omF-4)*P3: True (0 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: True (0 of 0 monomials violate)
+D_c: depth 3 = (omF-4)*P3: True (0 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: True (0 of 0 monomials violate)
+D_d: depth 3 = (omF-4)*P3: True (0 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: True (0 of 0 monomials violate)
+D_a: depth 3 = (omF-4)*P3: True (0 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: True (0 of 0 monomials violate)
+D_u: depth 3 = (omF-4)*P3: False (11 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: True (0 of 1 monomials violate)
+D_v: depth 3 = (omF-4)*P3: False (11 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: True (0 of 1 monomials violate)
+D_e: depth 3 = (omF-4)*P3: False (30 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (2 of 10 monomials violate)
+R0_Xi: depth 3 = (omF-4)*P3: False (111 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (15 of 54 monomials violate)
+R1_W12: depth 3 = (omF-4)*P3: False (265 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (70 of 176 monomials violate)
+R2_W21: depth 3 = (omF-4)*P3: False (264 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (70 of 176 monomials violate)
+R3_H04: depth 3 = (omF-4)*P3: False (543 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (198 of 437 monomials violate)
+R4_H13: depth 3 = (omF-4)*P3: False (542 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (198 of 438 monomials violate)
+R5_H22: depth 3 = (omF-4)*P3: False (504 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (189 of 420 monomials violate)
+R6_H31: depth 3 = (omF-4)*P3: False (542 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (198 of 438 monomials violate)
+R7_H40: depth 3 = (omF-4)*P3: False (543 state monomials); depth 5: lFG : omF*omG = 2 : 1 in every monomial: False (198 of 437 monomials violate)
+minimal depth of each constant over all rows and D: {'hF': 2, 'omG': 2, 'omF': 3, 'lGG': 4, 'hFF': 5, 'lFG': 5, 'lFF': 6, 'mGGG': 6, 'mFGG': 7, 'hFFF': 8, 'mFFG': 8, 'mFFF': 9, 'hFFFF': 11}
+
+== 5. velocity-top forms: min power of a carried by omF^j (j: min a-power); other constants present?
+D_t: {0: 1}; other constants at the top: none
+D_c: {0: 0}; other constants at the top: none
+D_d: {0: 0}; other constants at the top: none
+D_a: {0: 2}; other constants at the top: none
+D_u: {0: 0, 1: 2}; other constants at the top: none
+D_v: {0: 0, 1: 2}; other constants at the top: none
+D_e: {0: 0}; other constants at the top: none
+R0_Xi: {0: 0, 1: 2, 2: 4}; other constants at the top: none
+R1_W12: {0: 0, 1: 2, 2: 4}; other constants at the top: none
+R2_W21: {0: 0, 1: 2, 2: 4}; other constants at the top: none
+R3_H04: {0: 0, 1: 2, 2: 4, 3: 6}; other constants at the top: none
+R4_H13: {0: 0, 1: 2, 2: 4, 3: 6}; other constants at the top: none
+R5_H22: {0: 0, 1: 2, 2: 4, 3: 6}; other constants at the top: none
+R6_H31: {0: 0, 1: 2, 2: 4, 3: 6}; other constants at the top: none
+R7_H40: {0: 0, 1: 2, 2: 4, 3: 6}; other constants at the top: none
+D_u velocity-top terms: [('-1/4', {'a': 1, 'u': 1}), ('-1/4', {'a': 1, 'v': 1}), ('1/16', {'a': 2, 'ci': 1, 'di': 1, 'omF': 1, 'ti': 1}), ('-1/4', {'a': 2, 'ci': 1, 'di': 1, 'ti': 1}), ('1', {'e': 1}), ('-1', {'u': 1, 'v': 1}), ('-1', {'u': 2})]

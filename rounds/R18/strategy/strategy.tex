@@ -1,0 +1,425 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\id}[1]{\texttt{[#1]}}
+\DeclareUrlCommand\f{\urlstyle{tt}}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\newcommand{\Kb}{\bar K}\newcommand{\Qb}{\bar Q}\newcommand{\gb}{\bar g}
+\newcommand{\C}{\mathbb C}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  nd/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,inner sep=2pt,text width=#1},
+  hand/.style={nd=#1,fill=white,line width=0.8pt},
+  mixed/.style={nd=#1,fill=yellow!30,line width=0.8pt},
+  comp/.style={nd=#1,fill=orange!40,line width=0.8pt},
+  tool/.style={nd=#1,fill=gray!15,dashed},
+  goal/.style={nd=#1,fill=blue!8,line width=1.1pt},
+  gone/.style={nd=#1,draw=gray,text=gray!60!black,dotted},
+  use/.style={-{Stealth[length=4pt]},gray!60!black},
+}
+\title{The proof of (N) after round 17: casework, conceptual routes, follow-ups}
+\author{S3, strategy agent of round 18 (Claude Opus 5.5)}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} The round's aim (\f{rounds/R18/aim.md}): a more conceptual proof of (N) \id{2f15dd88} with less
+casework. This note updates S2's map (\f{rounds/R17/N_proof_map/proof_map.pdf}; ``S2'' below), inventories the case
+splits, ranks conceptual routes, judges the carried candidates and proposes follow-ups. It proves nothing. Two small
+computations of my own are marked \emph{(S3, unrefereed)}; they read the chart files only
+(\f{rounds/R18/strategy/weights.py}, output \f{weights.txt}, sha256 \texttt{a862cf0d\dots0299c}). Working notes:
+\f{notes.md}. Sources for the casework: two read-only surveys of mine (curve half; dimension, dominance and $N=0$),
+whose file and line pointers I spot-checked.
+
+\section*{0. Gaps and soft spots}
+\textbf{No gap or error in the proof of (N) was found.} Every link of the minimal route below is ACCEPTED, except the
+checker M155/1 \id{b5a0c4ca}, accepted in outline (its two fail-open rules are used by no certificate, M155 REVIEW
+v3); the curve certificates in that format have an ACCEPTED second proof (X75) anyway. Soft spots, none a gap:
+\begin{enumerate}
+\item \textbf{The graph does not record the minimal route.} The evidence of (T) at $h_F\neq0$ \id{a282cf5c} still
+  lists the prime tree (\id{28d6e278}, \id{669e3fa2}, \id{5e09f856}, \id{935284c5}); the route through $N=0$
+  \id{866bc8b6} is recorded only under \id{a6f912ca}, \id{30ee138c}. A walk of the graph from (N) (S2's
+  \f{walk_graph.py}) returns 30 facts, 11 of them off the route of (N), and misses 5 that are on it; the minimal proof uses about 23 (Fig.~\ref{fig:map}). Page counts and
+  formalization should target the minimal route.
+\item \textbf{(N) needs nothing at $h_F=0$}, but the texts mix it in: (T) at $h_F=0$ \id{30ee138c}, M154's sub-wall and
+  wall nodes at $h_F=0$, X75's \f{alt1_zero}, \f{alt1_half}, \f{alt1_rone}, M137 \f{b_proof.md}, the $X=0$ branch of
+  \f{alt2.md} serve (D) \id{568b700f}, not (N). About 300 lines of the curve half and two surface nodes.
+\item \textbf{Two computational nodes are still heavier than their role}: the census of 2198 integer fibres against a
+  B\'ezout bound of 2197 inside \id{0e11e0c0} (S2's ``smaller item'', untouched), and the pole table
+  \id{58f63063}, decided over 210 strata in 13 families (M137), most of which are artifacts of the face method
+  (M157 REVIEW l.~131--132).
+\item Bookkeeping already listed in \f{rounds/R18/LANES.md} (``Open items carried over'') is not repeated here.
+\end{enumerate}
+
+\section{The proof as it stands}
+\subsection{Statements}
+\textbf{Setting} (\f{statements/N_closed_axis.md}; M147 \f{composition.tex} \S0, \S1). A pair $(\mathbf B,\mathbf u)$ along a
+closed curve $\Gamma$; $F,G,H,W$; level $n$; on each arc with $W\neq0$ the axis data form a real solution of all levels.
+Chart $M=(\C^*)^3_{t,c,d}\times\C^4_{a,u,v,\eta}$, field $D$ and eight fixed-profile rows, Laurent in $t,c,d$
+\id{d25aee00}. Grades are those of the reviews and the graph; ``pp'' are pages at 450 words, the convention of S2
+and M154 \S7.
+
+\begin{description}[leftmargin=1em,style=nextline]
+\item[(N) \id{2f15dd88} exact $|$ ACCEPTED] No pair along a closed curve has an elliptic axis. In the form of M156
+  (\f{swarm/M156/composition.tex}): $\mathbf B\in C^6$ (by Weyl's lemma $C^1$ suffices), $\mathbf u\in C^1$, definite at
+  one point.
+\item[Top layer: M147 Theorem 1 \id{f27f23fa} exact $|$ ACCEPTED; 7\,pp (M156: 10\,pp)] (T) at $h_F\neq0$ implies: a
+  closed axis with $W\neq0$ at one point and $h_F\neq0$ is a circle with constant data, $h_F>0$, $\mathbf u$ a rotation.
+  Field step (hand), Riccati identity $h_F=x'+|a|^2-2\omega\tau t$ (hand), trichotomy $\dim S\in\{0,1,\ge2\}$ (hand), endgame
+  $V=\tau T+\kappa m$ constant (hand). Inputs (C1)--(C6): hierarchy, rows, (T), algebraic orbits, $Q\equiv0$.
+\item[(T) at $h_F\neq0$ \id{a282cf5c} exact $|$ ACCEPTED] Fix complex constants with $w_0h_F\neq0$; no irreducible
+  $D$-invariant $S\subset M$ of dimension $\ge2$ on which the rows hold and $D\neq0$. Split (hand, 1\,pp):
+  \begin{itemize}
+  \item $\dim S\le3$ \id{bd5c8b3e}: only (I) $\dim S\le2\dim B$ and (III) (no fourfold) are used, 13 lines by hand, with
+    the velocity boundary \id{beca9ab9} (two conics, a finite scheme; certificate). X88's (IV), (V) are no longer used.
+  \item Threefolds: dominance of the positions \id{5d4db2d5} (X78: hand frame and four computed cases, 5.5\,pp; or M148,
+    five boundary types, 19\,pp, ACCEPTED for $\delta\neq0$) and $N=0$ \id{866bc8b6} (X89, 6\,pp and about 15
+    certificate steps, 54\,s).
+  \item Surfaces \id{0e11e0c0} with M154's table: the generic prime over $t=0$ of the $(t,x)$ projection (log-regular:
+    X83 wall \id{1acb4528}, log-regular primes \id{0d12eb98} with M154's sub-wall node \id{e7997b82} in place of X78 5(b)'s sub-square-root interval,
+    constant centre \id{a5f03b8f}; transverse: \id{b400eeac}; $Dx$-carried: weighted residue) and entry A (one-slope
+    \id{5dc10038}, census, transverse layer). 19\,pp (M154 \S7), about 10 certificate steps.
+  \end{itemize}
+\item[Algebraic orbits \id{c398917b} exact $|$ ACCEPTED, at $h_F\neq0$] Real data on an algebraic orbit are Killing.
+  Pole table \id{58f63063} (ACCEPTED in M137's form), three pole types, constant curvature \id{90f798f4}. 14\,pp
+  (M154 \S7) plus 2\,pp; about 20 certificate steps, about 2\,MB (M152, M155).
+\item[$Q\equiv0$ \id{8af2d63b} exact $|$ ACCEPTED] 1\,pp.
+\item[Trust base] Hierarchy, levels 2--5, from the PDE (M145 \f{hierarchy.md}, 6\,pp; \id{64f35a61}, \id{c0286807},
+  genuine rows \id{9229f3d5}); 940\,KB of level-5 rows; the place lemma \id{b3997828} (10\,pp with M155's addendum) and
+  the checkers \id{eb941ee0} (ACCEPTED), \id{b5a0c4ca} (in outline).
+\end{description}
+
+\subsection{Diagram}
+\begin{figure}[h!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+\node[goal=5.4cm] (N) at (8.8,0) {\textbf{(N)} \id{2f15dd88}\\ no QS vacuum field with a closed elliptic axis};
+\node[hand=9.6cm] (C) at (8.8,-1.45) {\textbf{Top layer} (M147 Thm 1 \id{f27f23fa}; M156 for $C^6$): field step,
+  Riccati identity, trichotomy, endgame. \textbf{7 pp} (10 pp)};
+\node[mixed=2.3cm] (Q0) at (1.2,-3.4) {$Q\equiv0$\\ \id{8af2d63b}\\ 1 pp};
+\node[comp=3.2cm] (ALG) at (4.6,-3.4) {algebraic orbits \id{c398917b}, $h_F\neq0$:\\ \textbf{14 pp}, $\sim$20 cert.\ steps, 2 MB};
+\node[hand=3.0cm] (T) at (11.6,-3.4) {\textbf{(T) at $h_F\neq0$}\\ \id{a282cf5c}; split 1 pp};
+\node[comp=2.5cm] (PT) at (2.4,-5.6) {pole table \id{58f63063}\\ 4 pp; 210 strata};
+\node[mixed=2.5cm] (CC) at (5.4,-5.6) {const.\ curvature \id{90f798f4}\\ 1.5 pp};
+\node[hand=2.3cm] (D3) at (8.1,-5.6) {$\dim S\le3$: (I), (III)\\ \id{bd5c8b3e}; 0.5 pp};
+\node[mixed=2.5cm] (DOM) at (10.9,-5.6) {dominance \id{5d4db2d5}\\ X78 5.5 pp\\ (M148 19 pp)};
+\node[comp=2.3cm] (N0) at (13.6,-5.6) {$N=0$ \id{866bc8b6}\\ 6 pp, $\sim$15 steps};
+\node[mixed=2.6cm] (SF) at (16.4,-5.6) {surfaces \id{0e11e0c0}\\ M154's table: \textbf{19 pp}};
+\node[comp=2.8cm] (VB) at (10.9,-7.7) {velocity boundary \id{beca9ab9}\\ 2 pp; 3 ideal equalities};
+\node[comp=2.0cm] (WL) at (13.8,-7.7) {wall\\ \id{1acb4528}};
+\node[comp=2.6cm] (LR) at (16.3,-7.7) {log-regular \id{0d12eb98}\\ + sub-wall \id{e7997b82}};
+\node[hand=2.0cm] (TR) at (18.8,-7.7) {transverse\\ \id{b400eeac}};
+\node[mixed=2.6cm] (CN) at (16.3,-9.4) {const.\ centre \id{a5f03b8f}};
+\node[mixed=2.0cm] (OS) at (18.8,-9.4) {one-slope \id{5dc10038}; census};
+\node[gone=6.4cm] (GONE) at (4.0,-8.3) {\textbf{proved, not needed for (N)}: prime tree (\id{28d6e278}, \id{669e3fa2},
+  \id{5e09f856}, \id{935284c5}); X88 (IV), (V); (T) at $h_F=0$ \id{30ee138c}; the curve branch $h_F=0$;
+  \id{4e61c220}, \id{7f4c1a9f}, \id{9a2c8571}, \id{5c076437}; \id{d5aef20e} except as the form of X84's statement};
+\node[tool=19.2cm] (TB) at (9.8,-11.0) {\textbf{Trust base:} hierarchy levels 2--5 from the PDE (M145, 6 pp;
+  \id{64f35a61}, \id{c0286807}, genuine rows \id{9229f3d5}); 940 KB of level-5 rows; Laurent field
+  \id{d25aee00}; place lemma \id{b3997828} (10 pp) and checkers \id{eb941ee0}, \id{b5a0c4ca}.};
+\draw[use] (C)--(N);
+\foreach \a in {Q0,ALG,T} \draw[use] (\a)--(C);
+\draw[use] (PT)--(ALG); \draw[use] (CC)--(ALG);
+\foreach \a in {D3,DOM,N0,SF} \draw[use] (\a)--(T);
+\draw[use] (VB)--(D3); \draw[use] (VB)--(DOM); \draw[use] (VB)--(N0);
+\draw[use] (DOM)--(N0);
+\draw[use] (WL)--(SF); \draw[use] (LR)--(WL); \draw[use] (CN)--(LR); \draw[use] (TR)--(SF); \draw[use] (OS.north)--++(0,0.35)-|(SF.south east);
+\draw[use] (ALG.north east)--++(0.3,0.35)-|(SF.north);
+\end{tikzpicture}}
+\caption{The minimal proof of (N) after round 17. Arrows from premise to user. White: hand proof. Yellow: hand
+argument with a few machine coefficients. Orange: certificate-heavy. Grey dashed: trust base. Dotted: proved, but not
+on the route of (N). The arrow from the algebraic orbits to the surfaces is \id{b400eeac}'s use of the curve analysis;
+the surfaces also use \id{90f798f4} and the $\Phi$-form \id{d5aef20e} of the rows (not drawn).}
+\label{fig:map}
+\end{figure}
+
+\subsection{How long is the proof today?}
+\begin{center}\small
+\begin{tabular}{P{5.0cm}rP{8.6cm}}
+\toprule
+Part (minimal route, $h_F\neq0$ only) & pp & certificates a checker must handle\\
+\midrule
+Top layer (M147) & 7 & none\\
+Hierarchy (M145) & 6 & derive C3 and the rows from the PDE (one checker, 18\,s); 940\,KB of rows\\
+Field, $\dim S\le3$, velocity boundary (X88) & 3.5 & 3 ideal equalities and Hilbert numerators, 2 minors\\
+Dominance (X78) & 5.5 & 4 coefficient extractions, 1 unit ideal\\
+$N=0$ (X89) & 6 & 5 syzygies, 3 integer minors (orders 399, 161, 203), local ranks, one echelon over $\mathbb Q(t,c,d,$13 constants$)$, series to weight 45, 2 resultants, 24 identities\\
+Surfaces (X84, X83, X78, M154) & 19 & Newton polygons; 2198-fibre census; resultants up to degree $(151,18)$ and a B\'ezout identity; a $9\times9$ minor; two $3\times3$ determinants\\
+Curves at $h_F\neq0$, $Q\equiv0$, constant curvature & 16 & pole table (210 strata); 12 M155 and 1--2 M152 certificates (about 2\,MB); 1 resultant\\
+(T)'s split & 1 & --\\
+\midrule
+Total, as written & $\approx64$ & about 55 machine steps, 3\,MB of certificates plus the rows; all reruns take minutes\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item \textbf{Hand text: about 55--85 pages} written out for a reader (S2's factor 0.85--1.3 on the 64 pages as written).
+  Shares: surfaces 30\,\%, curves 25\,\%, threefold part 23\,\%, top layer and hierarchy 20\,\%. The core a reader must
+  understand first (top layer, the split, the statements of the nodes) is about 10 pages.
+\item \textbf{Certificates: about 55 machine steps}, in pages of what a reader must handle about 20 (a certificate table of
+  10 pages and the place lemma, 10 pages). A formal checker meets about 30 polynomial identities, about 20 unit
+  ideals or finite closings with stored cofactors (M152's format), 3 large integer determinants, one echelon over a
+  function field in 16 variables (X89's branch points, the heaviest single step), the census and the 210-stratum face
+  classification.
+\item \textbf{Against S2} (6 Dec): S2 counted 120--180 pages for a reader (140 as written) and on the order of 100
+  machine steps, among them a 2393-identity sweep, the census and about 30 eliminations with number fields up to
+  degree 30; S2 projected 75--110 pages after X89 and 50--70 after a unified $\dim S\le2$ argument. Today: about half of
+  S2's baseline in both columns, slightly below S2's post-X89 projection (M147's top layer, M154's surface table,
+  dropping $h_F=0$). The unified $\dim S\le2$ argument did not happen (M146, M154), so S2's lower projection is not
+  reached. Formalization (M153's scoping, during round 17): 70k--167k Lean lines restated.
+\end{itemize}
+
+\section{The casework inventory}
+Each row: the split, why it arises, the leaves, what decides them, and my verdict: \textbf{F} forced by the
+mathematics, \textbf{A} artifact (of a chart, frame, normalization, elimination order or computation), \textbf{S} scope
+(not needed for (N)), \textbf{R} redundancy (the same fact proved more than once). Pointers are to the files.
+
+\small
+\setlength{\tabcolsep}{4pt}\begin{longtable}{P{0.5cm}P{3.3cm}P{3.2cm}P{1.0cm}P{3.4cm}P{3.7cm}}
+\toprule
+\# & Split & Why & Leaves & Decided by & Verdict\\
+\midrule\endhead
+\multicolumn{6}{l}{\emph{Top layer (M147)}}\\
+T1 & $W\neq0$ / $W\equiv0$ on $\Gamma$ & $W$ constant on $\Gamma$ & 1 for (N) & ellipticity $\Rightarrow W\neq0$ & F ($W\equiv0$ is the open degenerate axis \id{b43e3abd})\\
+T2 & $h_F<0$ / $=0$ / $>0$ & sign of the axis Hessian & 1 for (N) & ellipticity $\Leftrightarrow h_F<0$ & S: all $h_F=0$ material serves (D)\\
+T3 & $Q\equiv0$ / $Q\not\equiv0$ on an arc & the chart inverts $c,d$ & 2 & \id{8af2d63b} / chart & A (chart), but cheap (1\,pp)\\
+T4 & $\dim S=0,1,\ge2$ & orbit closure & 3 & trivial / curves / (T) & F (method)\\
+\multicolumn{6}{l}{\emph{(T): dimension and threefolds}}\\
+D1 & $b_0=\dim B\in\{0,\dots,3\}$ & (I): $\dim S\le2b_0$ & 4 & (I), (III) by hand & F (method)\\
+D2 & surfaces / threefolds & different boundaries: $t=0$ vs.\ radial & 2 & \id{0e11e0c0} / \id{5d4db2d5}+\id{866bc8b6} & F so far: a curve's ends at $t=\infty$ are inflections, nearly regular points (M146 REVIEW l.~265--269); curves are excluded at their curvature poles\\
+D3 & threefold dominant / not & $N=0$ is a generic-fibre statement & 2 & $N=0$ / dominance & F\\
+D4 & dominance, X78: $q$, $c$ or $d$ algebraic over $t$; $\omega_F=4$ & coordinates of the frame & 4 & coefficients of W11, one unit ideal & A (M148 needs no $\omega_F$ split)\\
+D4$'$ & dominance, M148: five boundary types; $\theta\in\{2,\tfrac32,\tfrac43\}$, $\lambda=-\tfrac12$; $k_1=0/\neq0$ & $D_v$-orbits on the conics are algebraic at 3 points & 5 types, $\sim$10 leaves & 3 identities, field computation & types F; $\theta$, $k_1$ subcases A (parabola-bundle normal form, M148 \S9)\\
+D5 & $N=0$: limit points $p_u,p_v,q$ & branch points of the cover; collision of the isolated directions & 3 & 4-jet ranks / quadratic algebra & F\\
+D6 & at $q$: $k\neq0$; $k=0,g\neq0$; $g=k=0$ & first non-vanishing profile invariant & 3 & Newton faces, 2 resultants, a first-layer identity & F (Newton polygon; $g=k=0$ has a real embedded point); the second direction probably A (X89 REVIEW l.~314--318)\\
+\multicolumn{6}{l}{\emph{(T): surfaces (M154 \S2.2)}}\\
+S1 & $x$ algebraic over $\C(t)$ (entry A) / generic prime over $t=0$ & the $(t,x)$ projection & 2 & X84 \f{algebraic_centre.md} / below & A (projection; ``the one place where one chart at $t=0$ fails'', M154)\\
+S2 & R / II / Lo & which pole dominates ($\ell$, $Dx$) & 3 & faces; \id{b400eeac}; weighted residue & F\\
+S3 & R.0, R.1, R.2, R.3 (spin order $w$) & faces of the wall system & 4 & \id{a5f03b8f}; sub-wall \id{e7997b82}; wall \id{1acb4528}; \id{0d12eb98} & F\\
+S4 & constant / moving centre & residue $X$ algebraic or not & 2 & \id{a5f03b8f} / \id{0d12eb98} & F\\
+S5 & wall at $h_F\neq0$ / $h_F=0$ & X83 uses $h_F\neq0$ & 1 for (N) & X83 & S\\
+S6 & entry A: one slope / $x=k\pm i\beta t$ / moving family & profile-free field & 3 & one-slope; census; transverse layer & F; the census is A (computational)\\
+\multicolumn{6}{l}{\emph{Curves (\id{c398917b}, \id{58f63063})}}\\
+C1 & $k$ constant / pole & $k=K\Kb$ rational on the curve & 2 & \id{90f798f4} / pole table & F\\
+C2 & pole types (i), (ii), (iii) & which of $x,\ell$ is unbounded & 3 & trivially exhaustive & F\\
+C3 & pole table: 210 strata, 13 families & face method & 210 & lex Gr\"obner (M137), third engine over 506 strata & mostly A (cancelling-quadrupole families vanish only on $q=m>\tfrac12$, M157 REVIEW); R (X73 and M137; type (iii) four times)\\
+C4 & (i): spin orders R.0--R.3; $R\in\{1,2\}$, $\{\tfrac43,2\}$; Puiseux denominators $d\in\{1,2,5\}$ & faces; exponent lattices & 6 (X75) / 10 cert.\ (M155) & indicial tables, unit ideals & orders and $R$ F; $d=2$ A (few rows); M155's $R=1$ split and $W_0=\pm1$ A; R (X75 and M155)\\
+C5 & (ii): $X=0/1$; $Z=0/\neq0$; gcd factors; $q=160U^2-1262U+2491$ & dilation; chart $w=1/Z$; elimination order & 6 (X75) / 4 (M152) & identities, resultants, gcds & $X=0$ is S ($=h_F=0$); the rest A (one msolve run gives the unit ideal, X75 REVIEW l.~93--99); R (X75 and M152)\\
+C6 & (iii): residues $T=-9$, $\tfrac{583}5$, $-\tfrac{57904}{3711}$ & residue polynomial & 3 & indicial gcds, 2$\times$2 solves & F; spinning residue excluded three ways (R); $W_0=\pm2X_0$ A (solved residual)\\
+C7 & (i) at $h_F=0$: corner, $r=\tfrac12$, $r=1$ & $X=L=0$, faces empty & 3 & unit ideals & S\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\paragraph{The three heaviest splits.}
+\begin{enumerate}
+\item \textbf{The curve poles} (C2--C6): about 19 leaves for $h_F\neq0$ (13 with M155/M152 cuts), 210 strata upstream, 16\,pp
+  and about 2\,MB of certificates. \emph{Forced at the top}: the three pole types, the spin orders and the values of $R$
+  are the edges and roots of the Newton polygon at $k=\infty$. \emph{Artifacts below}: chart sections ($Z$,
+  $W_0=\pm1$), solved residuals ($W_0=\pm2X_0$), elimination order (alt2's gcd factors, M155's $R=1$ split), too few
+  rows ($d=2$), and the face method's strata; plus duplicated proofs (X75 and M152/M155; X73 and M137).
+\item \textbf{The surface primes} (S1--S6): about 12 leaves, 19\,pp. \emph{Forced}: R/II/Lo and the spin orders are the
+  same faces as for curves (one face file, M154 \S2.3). Why curves and surfaces need different closings is also forced:
+  the residue of $Dz/z$ is rigid at a transversal place and free at a tangent prime (M154 v4). \emph{Artifacts}: entry A
+  (a projection), the census.
+\item \textbf{The threefold half} (D3--D6): about 11 leaves, 12\,pp. \emph{Forced}: dominant/non-dominant, the three
+  limit points and the $g,k$ cases at $q$. \emph{Artifacts}: X78's four dominance cases, M148's $\theta$ and $k_1$
+  subcases, X89's second direction.
+\end{enumerate}
+\textbf{Pattern.} At every boundary the top-level split is the Newton polygon of the leading forms, and is forced;
+artifacts sit one level below and come from five sources: a chart section, a solved row evaluated where its pivot
+vanishes (R17 RESULTS Sec.~3 item 3), an elimination order, a truncated row set, and a second proof kept beside the
+first. About 45 leaves are needed for (N) today; I estimate about 30 after removing the artifacts, without new mathematics.
+
+\section{Conceptual routes}
+\subsection{What the structure says (S3's own reading, two tests unrefereed)}
+\begin{enumerate}
+\item \textbf{The mechanism is overdetermination, not positivity.} Every real solution of levels $\le5$ on \emph{any arc}
+  with $h_F\neq0$ is Killing \id{38754102}; (T) holds at all complex constants. Neither periodicity, nor the sign of
+  $h_F$, nor the signature of the metric enters before the three-line endgame $h_F=x^2+\omega^2t^2>0$; the Lorentzian
+  Killing pair with an elliptic closed axis \id{1120cdc4} shows that positivity is used exactly there. Level 4 is
+  already borderline: its non-Killing solutions seem to be isolated orbits (heuristic: P* \id{42a45e8c}; the census
+  evidence of \id{85a384b9}, CLAIM, stellarator-symmetric slice only), and level 5 adds seven rows to kill them. This is why few rows do
+  the work (R17 RESULTS Sec.~3 item 4).
+\item \textbf{The radial grading is a profile-free model with every constant at positive weight} (S3,
+  \f{weights.txt} \S1--2). All 15 polynomials ($D$ and the rows) are homogeneous for the spatial dilation. In X89's
+  grading ($t,c,d,a,u,v$: 1, $\eta$: 2, $\delta$: 0), which is M146's all-large grading, every row and $D_u,D_v,D_\eta$
+  have the same layers: depth 0 profile-free, depth 1 empty, and each constant first appears at depth $=$ (dilation
+  weight) $+\,3\times$(jet weight): $h_F,\omega_G$: 2; $\omega_F$: 3; $\ell_{GG}$: 4; $h_{FF},\ell_{FG}$: 5;
+  $\ell_{FF},m_{GGG}$: 6; \dots; $h_{FFFF}$: 11. So X89's ``profile-independent state limit'' and M146's
+  ``constant-free'' top are the same object, the leading forms of the system at the model profile $h=0$, $w=w_0$ (R17 RESULTS
+  Sec.~3 item 1 answered: one grading). Pure numbers also occur at depths 3 and 6, so this is a filtration, not a symmetry.
+\item \textbf{$\omega_F-4$ has one source} (S3, \f{weights.txt} \S4--5). In the velocity grading ($a,u,v$: 1, $\eta$: 2)
+  the only constant in the leading forms of $D$ and of all eight rows is $\omega_F$, and $\omega_F^j$ always carries
+  at least $a^{2j}$: the velocity-leading part of $D_u$ is
+  $\eta-u^2-uv-\tfrac14a(u+v)+\tfrac{\omega_F-4}{16\,tcd}\,a^2$. So X88's $G=(\omega_F-4)/(16tcd)$ is the $a^2$ coefficient
+  of $D_u=Q''/Q-u^2$, which comes from the level-3 row C3 (pivot $16cd/t$), and X88's $G$, M148's $Y$ and $\kappa$, M146's $\kappa$ are four readings of it at
+  the velocity boundary (R17 RESULTS Sec.~3 item 2 reduced to one question: what does the $a^2=g^2/K^2$ term of the level-3 equation mean?). In
+  Garren--Boozer terms $g=0$ is $B_{20}+3B_{2c}=\bar\eta^2$ (M151). Neither $g$ nor $k=2\ell_{FG}+\omega_F\omega_G$
+  factors a whole layer of the rows (\f{weights.txt} \S4): $k$ is born at the point $q$, not in the rows. At the
+  curvature poles ($t$-grading) $\omega_G$ is in the leading forms already, which is why the $t=0$ analysis is
+  profile-laden and case-rich.
+\end{enumerate}
+
+\subsection{Routes, ranked by expected gain in understanding and by beauty}
+\begin{description}[leftmargin=1em,style=nextline]
+\item[1. The ends are a fan: one table of cones for curves and surfaces at $t=0$.]
+  \emph{Idea.} Every leaf of the curve and surface halves is a cone of the Newton--Puiseux fan of $(D,\text{rows})$ at
+  $t=0$: types (i)/(ii)/(iii), the spin orders R.0--R.3, the roots $R$, II and Lo. M154's face file
+  (\f{swarm/M154/lane/faces_hsym.txt}, $h_F$ symbolic) already contains the curve table ($\bar\partial=0$) and the surface
+  table. Compute the cones once, state the place lemma once (\id{b3997828}), close each cone by one certificate from raw,
+  division-free rows (all rows, one standard basis per finite system, as M155's referee did in $\le9$\,s each).
+  \emph{Replaces} C3--C6, S2--S4: the pole table's 210 strata, X75's alternatives, M137, the artifacts and duplicates
+  of Sec.~2; the casework becomes a table whose rows are forced. \emph{Why it might work}: the top-level splits are
+  already Newton-polygon splits (Sec.~2); the artifacts are removable without new mathematics; the referees closed
+  every finite system directly. It does not merge the closings of curves and surfaces (rigid vs.\ free residue), so it
+  is a reorganization with a reason, not one argument. \emph{Cheapest test} (1 hour): enumerate the cones automatically
+  from the face file at $\bar\partial=0$ and check that they are exactly the curve entries of M154's table (types, $w$,
+  $R\in\{1,2,\tfrac43\}$), nothing more. \emph{Gain}: casework halved, every split explained; beauty medium.
+\item[2. Do as much as possible in the radial model.]
+  \emph{Idea.} In the radial grading all thirteen constants have positive weight, so any argument at the radial
+  boundary is uniform in the constants and its special values are the first non-vanishing invariants ($g$ at depth 3 of
+  the velocity boundary, $k$ at $q$). X89 did the threefold half there. Extend it: (a) dominance (M148's isolated
+  directions sit at $Y\propto g$: same boundary), (b) surfaces over position surfaces via M146's Prop.~D \id{090c104e}
+  (CLAIM mod two primes) with X89's exact closed fibre, (c) X89's two universal symbolic steps. \emph{Replaces}
+  X78's four computed cases or M148's 19 pages; possibly the surface entries over position surfaces; X89's symbolic
+  certificates. \emph{Why}: uniformity in the constants is exactly what the $t=0$ side lacks. \emph{Limit}: curves do
+  not seem doable here (their ends at $t=\infty$ are inflections, nearly regular points, M146 REVIEW), so this does not
+  remove the $t=0$ half.
+  \emph{Cheapest test}: X89 open question 1. At $p_u,p_v$ ($a=0$) the profile terms enter only through $Ga^2$ and
+  lower velocity layers (S3, \f{weights.txt} \S5); check whether this alone forces the profile-free four-jet lengths
+  (17, 10, 16, 17). \emph{Gain}: understanding of X89 and of $\omega_F=4$; beauty high for the threefold half.
+\item[3. Fewest rows: (T) in the language of first integrals.]
+  \emph{Idea.} Level 5 says that rational functions $\Phi=(\Xi_4,M,L)$ are constant \id{d5aef20e}; X89's collision
+  point uses only rows from 6H03, W12, W21; M146 Thm~1 the field, $R_0$'s $\eta^2$ coefficient and the velocity
+  boundary; M148 $R_0,R_1,R_3,R_5$. State (T) with the genuine rows (C3, W11 in $D$; 6H03, W12, W21, H22) or fewer, and
+  record per node which rows it uses. \emph{Replaces} H04, H13, H31, H40 (about 9000 terms each) in the trust base and
+  in the certificates; it makes the statement of (T) readable (``no invariant variety of dimension $\ge2$ in a fibre of
+  $\Phi$''). \emph{Why}: Sec.~3.1, item 1: the system is heavily overdetermined. \emph{Risk}: fewer rows can create leaves
+  (the $d=2$ leaf of C4). \emph{Cheapest test}: rerun X89's \f{verify.py} with the 9 equations of 6H03, W12, W21 (orders
+  0--2) in place of 24. \emph{Gain}: trust base and statement; beauty medium.
+\item[4. A global identity for (P) (M149-b).] Verdict in Sec.~\ref{sec:m149b}. Beauty very high; expected gain low.
+\item[5. Use reality in (T).] (N) needs (T) only for $S$ defined over $\mathbb R$ with Zariski-dense real points, at
+  real constants with $\delta\in i\mathbb R$ (normalize $\omega=1$ instead of $\delta=1$; then $h_F$ stays real and
+  negative, M142 Link 4's need for complex $h_F$ disappears). No current leaf uses reality except alt3's spinning
+  residue, so this saves nothing today; it would matter only with a real-geometric argument (index of the real flow on
+  $S(\mathbb R)$). Speculative; no lane proposed.
+\end{description}
+
+\subsection{M149-b: a global mechanism for (P)}\label{sec:m149b}
+\textbf{Verdict: keep, but only as a two-hour screening lane with a kill criterion; no research (Fable) lane unless the
+screening finds a candidate.} Reasons:
+\begin{enumerate}
+\item \emph{The truth of (P) does not come from positivity or periodicity} (Sec.~3.1, item 1). A signed identity
+  $Df+\sum_{i,j}\lambda_{ij}D^jR_i=w\,|a'|^2$ ($w>0$) would certify a statement weaker than the known local one, by a
+  different mechanism. Such certificates exist abstractly (real Nullstellensatz), but nothing suggests a short or
+  natural one.
+\item \emph{Known constraints on a candidate.} It must use level 4 pointwise, with a data-dependent weight on
+  $R_0=\Xi_4-h_{FFF}$: closed embedded elliptic axes carry the level-$\le4$ flow with $h_F<0$ and fail only (III)
+  (X67 \id{4f93b5f8}), and the mean and six closure functionals do not detect (III) \id{9ca6d183}. It must use
+  flatness beyond $\mathrm{Ric}(B,B)=0$ \id{3ce08a68}. It must conclude ``Killing'', not ``no such field'': flat elliptic
+  QS tubes exist, with nontrivial holonomy, and are Killing \id{d1f7594a}. It need not use $h_F<0$: (P) holds at
+  every real $h_F\neq0$.
+\item \emph{The helix test is a filter, not a feasibility test.} At a helix $P^*$ with a periodic linear mode $w_1$,
+  averaging the identity along $P^*+\varepsilon w_1+\varepsilon^2w_2$ requires $\lambda(P^*)$ to annihilate the range of
+  the zero-frequency linearisation and to pair positively with the harmonic-0 second-order term. The second-order
+  system is heavily overdetermined (M149 REVIEW verdict 9: a $66\times9$ system, inconsistent at all six helices), so its
+  cokernel is large and the condition can be met at isolated helices. It bites only where second order becomes
+  consistent along a family of helices with modes (M149 open question 2), and it can reject a specific candidate's
+  sign. It cannot show that no identity exists.
+\item \emph{The cheapest decisive test is in the positive direction:} a linear search, at two or three random rational
+  constant points (with $\delta=1$; existence is a constructible condition on the constants), for Laurent polynomials
+  $f,\lambda_{ij}$ of bounded degree with $Df+\sum\lambda_{ij}D^jR_i=Da\cdot D(a+\delta t)$; on real data
+  $D(a+\delta t)=\overline{Da}$, so the right side is $|a'|^2$. First with $R_0$ and its derivatives only (a level-4
+  identity, which would give (N) from level 4 and closedness), then with all eight rows. A solution would be the huge
+  result. None up to the degree reachable in two hours ends M149-b for this round.
+\end{enumerate}
+
+\section{The candidates carried into this round}
+\small
+\setlength{\tabcolsep}{4pt}\begin{longtable}{P{1.4cm}P{1.6cm}P{13.0cm}}
+\toprule
+Candidate & Verdict & Reason\\
+\midrule\endhead
+X89-a & keep, changed & $N=0$ as a readable text serves the aim directly. Add route 2's first test (why the four-jets at $p_u,p_v$ are profile-free; $g$ and $k$ at $q$) and drop the second direction if it is an artifact. Merge with M148-a's question (a) of route 2.\\
+M148-a & change & As a ``dominance proof for the graph with certificates'' it adds a 19-page second proof of a node with a 5.5-page first proof: against the aim. Keep only its conceptual part: the parabola-bundle normal form that removes the $\theta$ and $k_1$ subcases, and the field-only exclusion of the $a=0$ types (M148 REVIEW open question 1); do it in route 2's frame, with X89-a.\\
+M151-a & drop (park) & Level 4 against the literature does not shorten or explain the proof of (N). Useful for exposition later.\\
+M149-a & drop & Local periodic-orbit theory; the referee recommends no lane; it serves neither the aim nor (N).\\
+M149-b & change & Sec.~\ref{sec:m149b}: a two-hour screening (identity search, then the necessary tests) with a kill criterion; Fable only on a positive result.\\
+M155-a & keep & 30 minutes of checker fixes; needed before any further certificate in format M155/1, in particular for route 1. Infrastructure, neutral to the aim.\\
+M155-c & change & Certifying the pole table and rows 3--8 as they stand would freeze the artifacts of Sec.~2. Fold it into route 1: certify the cones of the fan, from raw rows, with M157's formal-jet engine as second engine.\\
+M153-b & parked & The user's decision (no Lean this round). After route 1 the target is smaller.\\
+M145-a & keep, changed & Retarget from X88's \f{top.py} and the degree bound (V), which (N) no longer uses, to route 3: X89's $N=0$ with the rows of 6H03, W12, W21, then dominance and the surface and curve leaves; record per node the rows used.\\
+T-a & -- & Tooling, not mine to judge.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Follow-ups for other agents, ranked}
+\begin{enumerate}
+\item \textbf{S3-1. The curve and surface ends as one table of cones} (route 1).
+  \emph{Problem.} At fixed complex constants with $w_0h_F\neq0$, enumerate the places over $t=0$ of an invariant curve
+  and the generic primes over $t=0$ of an invariant surface as the cones of the Newton--Puiseux fan of the rows (M154's
+  face file), and close each cone by one certificate from raw rows (format M155/1 after M155-a; second engine M157's
+  \f{review/fj.py}). Drop everything at $h_F=0$ and every A-split of Sec.~2.
+  \emph{Replaces} the curve half's alternatives and the pole table's strata (C2--C6), the surface entries S2--S4; with
+  M154 \S2.4, entry II for surfaces needs only $x_0^2=h_F/2$.
+  \emph{Why.} It is the largest remaining casework (about 31 leaves, 35\,pp), and Sec.~2 shows the forced part is a fan.
+  \emph{Setup.} Development lane in the repository, Opus, 2 cores, 4 hours; absorbs M155-c.
+  \emph{First test.} Automatic cone enumeration from \f{faces_hsym.txt} at $\bar\partial=0$ reproduces exactly the curve
+  entries of M154's table.
+\item \textbf{S3-2. The radial model} (route 2; merges X89-a and M148-a's conceptual part).
+  \emph{Problem.} Using that every constant has positive radial weight and that the velocity-leading forms see the
+  profiles only through $Ga^2$ (Sec.~3.1; to be checked independently first), explain X89's open questions 1--2, shrink
+  its two universal symbolic steps, and try dominance (M148's types (d), (e) at $Y\propto g$; the parabola bundle) in
+  the same frame.
+  \emph{Replaces} X89's two symbolic certificates; X78's four computed cases or M148's 19 pages.
+  \emph{Why.} Uniformity in the constants is the conceptual content of X89; the threefold half could become ``a
+  profile-free model plus its first two invariants''.
+  \emph{Setup.} Development lane, Opus, 2 cores, 3 hours.
+  \emph{First test.} At $p_u,p_v$: do the profile terms (through $Ga^2$ and the lower velocity layers) leave the
+  four-jet lengths unchanged by a degree argument alone?
+\item \textbf{S3-3. Fewest rows} (route 3; M145-a retargeted).
+  \emph{Problem.} Which rows does each node of the minimal route use? Is $N=0$ true with the rows of 6H03, W12, W21 only?
+  \emph{Replaces} four 9000-term rows in the trust base and the certificates; gives (T) a statement in $\Phi$.
+  \emph{Setup.} Opus, small (2 hours), in the repository.
+  \emph{First test.} X89's \f{verify.py} with 9 equations instead of 24.
+\item \textbf{S3-4. M149-b screening} (Sec.~\ref{sec:m149b}).
+  \emph{Problem.} Search for an identity $Df+\sum\lambda_{ij}D^jR_i=Da\cdot D(a+\delta t)$ of bounded degree at random
+  constants, first with $R_0$ only, then with all rows; for any solution, run the helix filter at M149's six helices and
+  the necessary properties of Sec.~\ref{sec:m149b}.
+  \emph{Replaces}, if positive: (T) and the curve half for (N), by a page of identity.
+  \emph{Setup.} Opus, 2 hours, kill criterion as stated; independent setup not needed (it is a computation); Fable only
+  on a positive result.
+  \emph{First test.} The level-4 search ($R_0$ only) at one constant point, degree as high as fits in 30 minutes.
+\item \textbf{S3-5. The minimal route in the graph} (bookkeeping for the orchestrator or the next merge, not a lane).
+  Give \id{a282cf5c} an evidence entry for the X89 route; mark on the nodes of Fig.~\ref{fig:map}'s dotted box that
+  they are off the route of (N); this fixes the target for page counts and formalization.
+\item \textbf{S3-6. The census of \id{0e11e0c0}} (S2's smaller item, still open). Replace the 2198-fibre census by a basis
+  over $\mathbb Q(r)$ or a Jacobian-rank argument; check whether entry A can be moved to $t=0$ (removing S1). Opus,
+  small. First test: the Jacobian rank of the entry-A system at the generic $r$.
+\item \textbf{S3-7. The meaning of $g$} (small, Opus, 1 hour). $\omega_F-4$ is the $a^2$ coefficient of $D_u$, which comes from C3 (Sec.~3.1); find
+  its invariant meaning (a property of $w(F,G)$ or of $|B|$ along the axis) and whether $g=0$ singles out a
+  scaling-covariant profile. If it does, X89's case $g=k=0$ may become natural. First test: the $g^2$ coefficient of
+  C3 (before solving for $Q''$) in M145's derivation, read off symbolically, and its value on known families (helical fields, M151's Boozer form).
+\end{enumerate}
+No follow-up is proposed for curves at the radial boundary (inflection ends are nearly regular), for a single valuation
+argument merging curves and surfaces (twice tried, M146 and M154; the reason it fails is now understood), or for
+Lean (parked).
+
+\section*{Appendix: S3's own computations (unrefereed)}
+\f{rounds/R18/strategy/weights.py}, run as \f{swarm/sw run S3 rounds/R18/strategy/weights.py}, reads
+\f{swarm/M146/attach/rows/field.txt} and \f{rows_chart.txt} (the chart of \f{statements/N_periodic.md}), in exact
+rational arithmetic, in under a minute. Output \f{weights.txt}. It checks: (1) dilation homogeneity of all 15
+polynomials; (2) the depth table of the constants in X89's grading, and the same for the $t$- and velocity gradings;
+(4) that the depth-3 and depth-5 layers do not factor through $g$ and $k$; (5) that the velocity-leading forms contain
+only $\omega_F$, always with $a^{2j}$, and the velocity-leading part of $D_u$. These are readings of files, not
+theorems; a referee should rerun them before anything rests on Sec.~3.1 items 2--3.
+
+\end{document}

@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 15:43.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 16:10.
 
 ## Aim of round 18
 
@@ -10,12 +10,11 @@ never get it).
 
 ## Now
 
-- **Running:** S3, the strategy agent (the user's go 15:42; prompt as proposed plus a rough page estimate of the
-  proof of (N)), Opus xhigh, cores 12-15, 2 GB, 3 h from 15:43; `swarm/.state/S3.agent`; output
-  `rounds/R18/strategy/`. R17 closed (032ceac); R18 opened 15:38.
-- **Next:** when S3 ends: commit its files (not the PDF), tell the user its findings and proposed lanes; every new
-  lane needs the user's go.
-- **Cores:** 0-11 free, 12-15 S3, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Running:** nothing. S3 ended 16:09 (`rounds/R18/strategy/strategy.tex`; follow-ups S3-1 to S3-7 in R18's Next
+  lanes).
+- **Next:** the user decides which lanes start (proposal: S3-1 after M155-a, S3-2, S3-3, S3-4; drop M149-a, park
+  M151-a; M155-c, X89-a, M148-a, M145-a absorbed). Every new lane needs the user's go before its brief writer.
+- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).

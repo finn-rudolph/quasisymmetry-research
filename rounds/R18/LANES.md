@@ -8,9 +8,15 @@ Status: opened 7 Dec 15:38 after round 17's close. The aim (the user): `rounds/R
 
 Agents that are not lanes: **S3** (the user, 7 Dec): strategy agent, big-scope proof map for R18's aim (casework
 inventory, conceptual routes, page estimate), Opus xhigh, cores 12-15, 2 GB, 3 h from 15:43, output
-`rounds/R18/strategy/`.
+`rounds/R18/strategy/`. ENDED 16:09: `strategy.tex` (8 pages), no gap; proof about 64 pages as written (55-85 for a reader)
+plus about 55 machine steps (about 20 pages), half of S2's estimate; about 45 case leaves, about 30 forced; follow-ups
+S3-1 to S3-7 below. Usage: 355k tokens, 63 tools, 26 min.
 
 ## Open items carried over
+
+- For R18's merge (S3-5, `rounds/R18/strategy/strategy.tex`): give [a282cf5c] an evidence entry for the X89 route
+  (the graph still records the old prime tree), and mark the nodes off the route of (N) (S3's Fig. 1, dotted box):
+  the shortest route uses about 23 facts; the h_F = 0 material serves (D), not (N).
 
 - Parked (the user, 6 Dec): M141's follow-ups (`swarm/M141/REVIEW.md`, addendum); pressure candidates
   (`rounds/R16/LANES.md`, `rounds/R17/LANES.md`, Open items). Lean (M153-b) was parked for R17 ("no Lean this round").
@@ -25,6 +31,25 @@ inventory, conceptual routes, page estimate), Opus xhigh, cores 12-15, 2 GB, 3 h
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
+- S3-1. **The curve and surface ends at t = 0 as one table of cones** of the Newton-Puiseux fan of the rows, one
+  certificate per cone from raw rows (format M155/1 after M155-a; M157's `review/fj.py` as second engine); replaces
+  the pole table's strata and the surface entries; absorbs M155-c. Repository, Opus, 4 h. First test: enumerate the
+  cones from M154's `faces_hsym.txt` and match M154's curve entries. [`rounds/R18/strategy/strategy.tex`, S3-1]
+- S3-2. **The radial model** (absorbs X89-a and M148-a's conceptual part): all 13 constants have positive radial
+  weight, and the velocity-leading forms see the profiles only through G a^2 with G = (omega_F - 4)/(16tcd) (S3's own
+  test, unrefereed); explain X89's open questions 1-2, shrink its symbolic steps, try dominance in the same frame.
+  Repository, Opus, 3 h. First test: at p_u, p_v, do the profile terms leave the four-jet lengths unchanged by a
+  degree argument? [S3-2]
+- S3-3. **Fewest rows** (= M145-a retargeted to X89): is N = 0 true with the rows of 6H03, W12, W21 only; which rows
+  each node of the minimal route uses. Repository, Opus, 2 h. First test: X89's `verify.py` with 9 equations
+  instead of 24. [S3-3]
+- S3-4. **M149-b screening** with a kill criterion: a linear search for Df + sum lambda D^j R = Da D(a + delta t) of
+  bounded degree at random constants (R_0 only, then all rows), then the helix filter; Fable only on a positive
+  result. Opus, 2 h. [S3-4; S3 judges the mechanism to be overdetermination, not positivity]
+- S3-6. **The census of [0e11e0c0]**: replace the 2198-fibre census by a basis over Q(r) or a Jacobian-rank
+  argument. Opus, small. [S3-6]
+- S3-7. **The meaning of g = omega_F - 4** (the a^2 coefficient of D_u, from C3): an invariant meaning; whether g = 0
+  singles out a scaling-covariant profile. Opus, 1 h. [S3-7]
 - X89-a. **N = 0 as a readable text:** three lemmas plus a certificate table; try to shrink the two universal
   symbolic steps (face polynomials at q, four-jet ranks at the branch points). Opus, small. [`swarm/X89/REVIEW.md`]
 - M148-a. **Dominance proof for the graph:** a short development lane that turns M148's main line (Props. 1-4,
