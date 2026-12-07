@@ -1,0 +1,6 @@
+prime 1000000007 trial 0: p_v: sign +1 True, sign -1 False; p_u: sign -1 True, sign +1 False
+prime 1000000007 trial 1: p_v: sign +1 True, sign -1 False; p_u: sign -1 True, sign +1 False
+prime 1000000007 trial 2: p_v: sign +1 True, sign -1 False; p_u: sign -1 True, sign +1 False
+prime 998244353 trial 0: p_v: sign +1 True, sign -1 False; p_u: sign -1 True, sign +1 False
+prime 998244353 trial 1: p_v: sign +1 True, sign -1 False; p_u: sign -1 True, sign +1 False
+prime 998244353 trial 2: p_v: sign +1 True, sign -1 False; p_u: sign -1 True, sign +1 False

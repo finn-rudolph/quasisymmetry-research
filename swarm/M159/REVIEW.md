@@ -263,3 +263,81 @@ in a good direction. Accepted in outline** (the argument is correct; it is not w
 3. Observation (C): keep it as a remark; no lane. Dominance is already proved twice.
 4. The brief writer's alternatives A (X89-a with M160) and B (M148-a's conceptual part) stand. A should include the
    corrected reading of verdict 3, not the "cancellation" reading.
+
+## Addendum 2026-12-07: the brief writer's follow-ups (Next steps 1-2)
+
+This addendum checks the rewritten `BRIEF_NOTES.md` (commit c4904c3) and the scripts behind it: `brief/fields.py`,
+`natural_fields.py`, `flow_q.py`, `q_split.py`. My new scripts and logs are in `review/`:
+- `sparse_fields.py`, with outputs `sparse_v.txt` and `sparse_u.txt` (80 s per centre);
+- `hF_shift.py`, with output `hF_shift.txt` (seconds).
+
+Both use my raw.py rows, my own code, general positions and mod-p arithmetic.
+
+**A1. Depths 2 and 3 are first-order coordinate changes, exactly over Q at (1,3,5), (1,2,3), (2,3,7), at p_u and
+p_v. ACCEPTED at those points.**
+- I reran `fields.py <own.py rows> u` in 6 s. All 24 layer/order cases are trivial, as in the committed output.
+- The rref is over Q, so these are exact statements at those points.
+- The generic statement remains CLAIM, but it is now supported by two independent routes: exact at three rational
+  points (the brief writer's code), and mod p at general positions (verdict 3, my code).
+
+**A2. h_F's field is a single position-free term: -(1/2) h^2 d_eta at p_v and +(1/2) h^2 d_eta at p_u. ACCEPTED as
+CLAIM-level evidence for the generic statement.**
+- The brief writer's check is exact at three rational positions.
+- My independent check (`hF_shift.txt`) holds at six general positions, two primes, my rows. In all 24 rows,
+  P2^{hF} - (eps/2) h^2 d_eta P0 lies in I0 + m^5 with eps = +1 at p_v and -1 at p_u. The opposite sign fails.
+- The representative is not unique. The same class is carried by a single h^2 d_a, h^2 d_s or h^2 d_h. The h^2 d_h
+  coefficient depends on the position: 2/45, 2/29, 1/27 in the brief writer's second ordering.
+- "Position-free" is a property of the eta-representative. Read so, the statement is right: in affine terms the eta
+  coordinate at the two branch points is shifted by -+h_F/2.
+
+**A3. "The omega_G and omega_F fields are not short". Downgraded: CLAIM for "no short monomial form in the chart
+coordinates", unproved beyond that.**
+- **The brief writer's evidence shows little.** Its normal form is the expansion of the class in a fixed basis of the
+  25-dimensional quotient (the 25 earliest independent fields).
+  - A generic class has about 25 terms in any such basis, whatever its nature. So 22-25 terms says nothing.
+  - The 15-25 digit coefficients are values at a point of rational functions of (C, D), normalized by pivots. They
+    say little about the degree of those functions.
+  - The 14 natural fields test is a genuine but narrow negative.
+- **What I checked instead** (`sparse_fields.py`): the minimum number of monomial fields (m d_j, deg m <= 4,
+  h-preserving; 146 have a nonzero image) whose images span the class. The search is exhaustive up to 4 fields and
+  passed a self-test on random 2-, 3- and 4-field classes.
+- **Result, at both centres:**
+  - h_F needs 1 field.
+  - omega_G, the g-part of depth 3, and the depth-3 layer at omega_F = 4 each need at least 5.
+  - None of them is in the span of the position derivatives d_t P0, d_c P0, d_d P0, which lie in the orbit tangent.
+    So "omega_G acts as a shift of position" is excluded.
+- **Scope.**
+  - "Not short" is now established for monomial fields in the chart coordinates (a, s, eta, h), up to 4 terms,
+    mod p at a random point (CLAIM).
+  - It does not exclude a short form in other coordinates, for example ones adapted to the conic through the branch
+    point.
+  - It does not exclude a natural non-monomial field, for example one induced by the velocity-leading part of D or
+    by the derivative of the state limit in the dilation. That would be the expected source if one exists.
+- **The brief notes' formulation should say:** "no representative with <= 4 monomial fields in the chart
+  coordinates; no natural field found". The current wording, "the others are not short", should not be used.
+
+**A4. q: the reading is right.**
+- **The data agree with X89, which is exact:**
+  - the state-limit five-jet at q has dims [9, 2, 4, 6];
+  - the actual rows at g = k = 0 have [3, 2, 3, 3], i.e. X89 §6's local algebra K[x,h]/(x,h)^2, of lengths 3, 2, 3;
+  - for g != 0 the point q is not on V(I), because the two boundary points (U,0), (0,U) separate ([beca9ab9]).
+- **What follows:**
+  - The family at q is non-flat: its length drops from 7 to 0 or 1, as in X89 §5.
+  - A point-fixing (or point-moving) flow from the state limit must obstruct somewhere. The obstructions at z^2 (by
+    h_F alone, by omega_G alone) are forced, so they carry no information about open question 2.
+  - `flow_q.py` compares with the state limit, not with a (g,k)-model, so "relative flow" in the notes is a misnomer.
+- The brief writer's conclusion is right: this does not decide open question 2. That needs a comparison relative to
+  a model with the same (g, k).
+- A more natural form of that comparison: contact equivalence of the scalar pair (F, D_*) in (z, h) from X89 §4-5,
+  over the (g, k)-family. Its Newton faces are what open question 2 asks about.
+
+**A5. Does "fold into X89-a, no S3-2 lane" stand? Yes.**
+- At p_u, p_v the explanation is one sentence plus a CLAIM. The profile acts on the four-jets by an h-preserving
+  coordinate flow. h_F acts by the eta-shift -+h_F/2. Depths >= 7 go by degree.
+- Shrinking is not served. No short form is known for the omega_G and omega_F fields, and X89's echelon is small.
+- At q the method does not apply.
+- **Conditions for X89-a:**
+  - the flow statement and the h_F shift are labelled CLAIM;
+  - A3 is worded as above;
+  - the two research questions stay as stated: the omega_G and omega_F fields, possibly induced by D's
+    velocity-leading part; a (g,k)-relative comparison at q, best done on the scalar pair (F, D_*).

@@ -1,0 +1,17 @@
+p_v: orbit tangent rank 25; 242 fields; position (1460241129, 1083081032, 366655871)
+   self-test: random class from 2 fields -> found 2 (fields with nonzero image: 146)
+   self-test: random class from 3 fields -> found 3 (fields with nonzero image: 146)
+   self-test: random class from 4 fields -> found 4 (fields with nonzero image: 146)
+   position derivatives d_t P0, d_c P0, d_d P0 in the orbit tangent: [True, True, True]
+   hF: min # monomial fields <= 4? 1; examples [['h2*d_a'], ['h2*d_s'], ['h2*d_eta']]
+      in span of the position derivatives of I0: False (their rank 3)
+   omG: min # monomial fields <= 4? > 4; examples []
+      in span of the position derivatives of I0: False (their rank 3)
+   g-part depth 3: min # monomial fields <= 4? > 4; examples []
+      in span of the position derivatives of I0: False (their rank 3)
+   depth 3 at omF=4: min # monomial fields <= 4? > 4; examples []
+      in span of the position derivatives of I0: False (their rank 3)
+
+real	1m21.245s
+user	1m21.259s
+sys	0m0.104s

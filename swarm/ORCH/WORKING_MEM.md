@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 17:05.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 17:11.
 
 ## Aim of round 18
 
@@ -13,12 +13,12 @@ never get it).
 - **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum (16:40): the checker is ACCEPTED.
   **M158** = S3-1 (cone table) RUNNING, cores 0-3, 2 GB,
   16:32-20:32, `swarm/.state/M158.agent`. **M160** = S3-3 (fewest rows) RUNNING, cores 8-11, 2 GB, 16:37-18:37. M159 = S3-2: its referee (16:55) rejects the brief writer's
-  negative reading (the profile acts by a coordinate change, CLAIM); the resumed brief writer again recommends no lane (fold
-  into X89-a); its referee's addendum since 17:04, cores 4-7 (`swarm/.state/M159-ref.agent`). M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
+  negative reading (the profile acts by a coordinate change, CLAIM); ended without a lane: fold the readings into X89-a (referee's
+  addendum 17:10 agrees); X89-a and M148-a back on the candidate list (need the user's go). M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
   S3's form at any degree (exact); M149-b open only in variants and at level 5; closed by the user (17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
-  M155-c, X89-a, M148-a, M145-a. Closed by the user: M149-b. Waiting: S3-6, S3-7.
-- **Cores:** 0-3 M158, 4-7 M159's brief writer, 8-11 M160, 12-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+  M155-c, M145-a. Closed by the user: M149-b. Waiting: S3-6, S3-7.
+- **Cores:** 0-3 M158, 8-11 M160, 4-7 and 12-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
