@@ -1,7 +1,11 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 15:43.md` (the user's words; agents in the repository read it through `rules/COMMON.md`, independent lanes
+15:38 on merge 032ceac (R17's close). Written 7 Dec 15:43.
+
+## Aim of round 18
+
+`rounds/R18/aim.md` (the user's words; agents in the repository read it through `rules/COMMON.md`, independent lanes
 never get it).
 
 ## Now
