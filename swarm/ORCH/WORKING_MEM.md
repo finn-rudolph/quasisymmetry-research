@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R17 (`rounds/R17/LANES.md`), opened 5 Dec
-22:03 on merge c468a64. Written 7 Dec 11:25.
+22:03 on merge c468a64. Written 7 Dec 11:30.
 
 ## Aim of round 17 (the user)
 
@@ -10,15 +10,14 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 ## Now
 
-- **Running:** one lane (the user's go, 7 Dec). When each ends: its referee (Opus xhigh) on its cores.
-  - M155 = M152-a: the remaining certificates, in a copy of the checker. Opus xhigh, cores 6-11, 3 GB, 09:20-13:20;
-    `swarm/.state/M155.agent`.
+- **Running:** the referee of M155 (cores 0-11), since 11:29; `swarm/.state/M155-ref.agent`. M155 ended 11:25 (rows 1-2,
+  12 certificates; last commit 986ed87). No lanes.
 - **Next (the user, 7 Dec):** let the running lanes finish, close R17, then a big-scope proof-map strategy agent for
   R18 with R18's aim (`rounds/R18/aim.md`). Every new lane needs the user's go first (below).
 - **Ended this round:** S2, M143, M144, M145, M146, M147, M148, M149, M151, M152, M153, M154, M156, X89
   (refereed);
   M150 (stopped, replaced by M151). Merge items are in the REVIEW.md files and in `rounds/R17/LANES.md`.
-- **Cores:** 0-5 free, 6-11 M155, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 0-11 M155's referee, 12-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
