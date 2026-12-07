@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 17:50.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 17:58.
 
 ## Aim of round 18
 
@@ -12,16 +12,16 @@ never get it).
 
 - **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum (16:40): the checker is ACCEPTED.
   **M158** = S3-1 (cone table) ENDED 17:48; its referee since 17:50, cores 0-3
-  (`swarm/.state/M158-ref.agent`). **M160** = S3-3 (fewest rows) ENDED 17:44; its referee since 17:44, cores 8-15
+  (`swarm/.state/M158-ref.agent`). **M160** = S3-3 (fewest rows) ENDED 17:44; its referee since 17:44, cores 8-11 (8-15 until 17:58)
   (`swarm/.state/M160-ref.agent`). Then X89-a (the user: after M160) and the M148-a decision. M159 = S3-2: its referee (16:55) rejects the brief writer's
   negative reading (the profile acts by a coordinate change, CLAIM); ended without a lane: fold the readings into X89-a (referee's
   addendum 17:10 agrees); X89-a and M148-a back on the candidate list: X89-a waits
   for M160 (the user); M148-a to decide after M160. **M162** = S3-7 (meaning of g; the user's go 17:38): brief writer
-  since 17:39, cores 4-7 (`swarm/.state/M162-brief.agent`); planned lane Opus xhigh, 2 GB, 3 h. M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
+  since 17:39, cores 4-7 (`swarm/.state/M162-brief.agent`); planned lane Opus xhigh, 2 GB, 3 h. **M163** (conceptual (T), independent; the user's go 17:56): brief writer since 17:58, cores 12-15 (`swarm/.state/M163-brief.agent`); planned lane Fable xhigh, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h). M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
   S3's form at any degree (exact); M149-b open only in variants and at level 5; closed by the user (17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
   M155-c, M145-a. Closed by the user: M149-b. Waiting: S3-6.
-- **Cores:** 0-3 M158's referee, 4-7 M162's brief writer, 8-15 M160's referee, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 M158's referee, 4-7 M162's brief writer, 8-11 M160's referee, 12-15 M163's brief writer, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -30,7 +30,7 @@ never get it).
 
 - New lanes: every new lane needs the user's go before its brief writer starts; a lane whose brief writer recommends
   launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b, M149-a (7 Dec); M149-b closed for R18
-  (7 Dec 17:08, after M161's referee). No Lean in R17 (7 Dec); ask before Lean in R18.
+  (7 Dec 17:08, after M161's referee). No Lean in R17 or R18 (the user, 7 Dec 17:56).
 - Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Literature lanes run in the repository. An independent lane that needs Python gets its tools as an environment in
   its own directory (HOWTO). PDFs are build products, never committed.
@@ -87,5 +87,5 @@ never get it).
 - My own practice: take every time from `date` or git, never estimate (I wrote times up to 30 min off on 7 Dec).
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M163 (Claude), X90 (Codex), S4 (strategy agents), Q3 (checking agents).
+- Next free IDs: M164 (Claude), X90 (Codex), S4 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
