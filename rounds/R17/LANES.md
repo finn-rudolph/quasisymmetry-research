@@ -1,4 +1,4 @@
-Last updated 2026-12-06 21:27 by the orchestrator
+Last updated 2026-12-06 21:32 by the orchestrator
 
 # Round 17: lanes
 
@@ -31,9 +31,11 @@ became S2, 6 and 7 became Q1 and Q2 (the user); 3-5 absorbed into S2's list.
 S2's ranked follow-ups (`rounds/R17/N_proof_map/proof_map.pdf`, Sec. "Follow-ups"; details there), 6 Dec; they
 absorb the old candidates 3-5:
 
-- S2-1. **One argument for invariant curves and surfaces** (replaces the algebraic orbits and the surface chain, about
+- S2-1. Brief writer for M146 (independent, Fable, 4 h) running since 6 Dec 21:32.
+  **One argument for invariant curves and surfaces** (replaces the algebraic orbits and the surface chain, about
   40% of the text; untouched by X89). Fresh, proving, geometric first; then development. (Old candidate 4.)
-- S2-2. **The rows, certified and written down:** levels 3-5 against an independent derivation symbolically, not at
+- S2-2. Brief writer for M145 (in the repository, Opus, 4 h) running since 6 Dec 21:32.
+  **The rows, certified and written down:** levels 3-5 against an independent derivation symbolically, not at
   seven points ([c0286807] has grade none; every computer step rests on these rows). Development, a few hours.
 - S2-3. **Geometric dominance** (X88 open question 2): with X89, a uniform threefold half. Fresh, short.
 - S2-4. **The composition as a short text** (about 5 pages; decide the prunings, e.g. step s6). Reading and writing,
@@ -47,7 +49,7 @@ absorb the old candidates 3-5:
 
 ## Lanes
 
-Next free IDs: M145 (Claude; M143, M144 for Q1, Q2), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M147 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
