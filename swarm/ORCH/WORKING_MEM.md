@@ -72,5 +72,7 @@ first. S2's proof map (`rounds/R17/N_proof_map/`) lists the follow-ups; `FOLLOWU
 
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
+- Pushes go to GitHub and to a GitLab backup (second push URL, the user, 7 Dec). If the GitLab push fails, tell
+  the user.
 - Next free IDs: M157 (Claude), X90 (Codex), S3 (strategy agents), Q3 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
