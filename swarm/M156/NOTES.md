@@ -1,4 +1,4 @@
-STATUS 09:36 | now: wrapping up | since last: critical read (sub-agent) found no substantive error, 7 small gaps; all fixed in composition.tex, rebuilt (10 pp, no warnings); result.md updated | next: handback
+STATUS 10:20 | now: done | since last: referee (REVIEW.md) accepted; fixed its Errors 1-5 in composition.tex and result.md (build: only the cosmetic hyperref warning from \tag{L2}) | next: none
 
 # M156 notes
 

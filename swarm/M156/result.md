@@ -12,14 +12,14 @@
 - M153 had guessed k of about 8-10, and the brief writer 6 or 7.
 
 Text: `swarm/M156/composition.tex` (10 pages). `composition.pdf` is a build product of the tracked `.tex`
-(`latexmk -pdf composition.tex`: no warnings); `*.pdf` is gitignored.
+(`latexmk -pdf composition.tex`: only hyperref's cosmetic duplicate-destination warning from `\tag{L2}`, as in M147); `*.pdf` is gitignored.
 
 ## Results
 
 | # | Result | Evidence | File |
 |---|---|---|---|
 | 1 | Theorem 1 (k = 6): a C^6 pair along a closed curve with W(p) != 0 at one point has W = w_0 != 0 on Gamma. If h_F != 0, the frame quotient (t, a, c) is constant on all of Gamma, Gamma is a circle, and h_F > 0. Corollary 2: (N) for C^6 pairs, elliptic at one point. Corollary 3: (N) for C^2 (indeed C^1) pairs via Weyl's lemma. | proof, internally checked. A critical read by a sub-agent re-derived every step by hand and found no substantive error; its 7 small gaps are fixed in the text. An implication from (C1)-(C6) in their C^6 form | `composition.tex` |
-| 2 | k = 6: the raw identities of levels <= 3, 4, 5 are classical exactly from k = 4, 5, 6. The binding entries are q_4 with three s-derivatives and q_5 with one in H_4, and the floor m + 2 from H, h in C^(k-2). | exact symbolic count (copy of M145's engine), internally checked | `count/jet_count.py`, `count/jet_count.txt` (53 s) |
+| 2 | k = 6: the raw identities of levels <= 3, 4, 5 are classical exactly from k = 4, 5, 6. The binding entry is q_4''' in R_4 (q_4 in C^(k-3)), together with the floor m + 2 from H, h in C^(k-2); q_5' needs only k >= 5. | exact symbolic count (copy of M145's engine), internally checked | `count/jet_count.py`, `count/jet_count.txt` (53 s) |
 | 3 | The bootstrap (Lemma 10): on an arc with Q != 0, (L2), C3 and W_11 give P in C^1 with P' = D(P). So P, K, g and Q are C^infinity, and all 13 rows are classical. At Q = 0 on an arc, (L2) is linear. | proof (a few lines), internally checked | `composition.tex` §4 |
 | 4 | psi-free ellipticity. beta_p(v, w) = <D_v(B x u)(p), w> is symmetric because alpha = (B x u).dx is closed. G = alpha(Z) gives W(p) = -beta_p(Z_p, Z_p). In the flow box, symmetry gives h_G(1, 0) = 0, and beta_p = (h_F dF^2 - dG^2)/w_0. | proof, internally checked | `composition.tex` Props. 6, 8 |
 | 5 | M153's (a) and (b) are written into the text: the maximal subarc ideal, and ODE uniqueness at the zero P* of D. Together they give constancy on the whole axis and remove M147's subarc bookkeeping. | proof; M153 REVIEW verdict 6 accepted the outline | `composition.tex` Prop. 11 |
@@ -71,7 +71,8 @@ checked by this lane.
     means u != 0 in C(S).
   - The helical branch (X73's u = c - d = 0 in C(S)) uses M132's helical mixed-cubic identity. It is polynomial in x
     (the critical reader found its x^7 coefficient 5760 in M132 REVIEW's addendum), hence algebraic too.
-  - Reality enters only as K Kb not identically 0, which is automatic on M.
+  - Reality enters through K Kb not identically 0 (automatic on M) and through the reality of the profile constants
+    and of omega (X75 `alt3.md`); all hold for the field's own data (Prop. 8(d)).
   - **No use of analyticity of the real data was found.**
 - **(C6) [8af2d63b].** The source's statement, read for C^infinity data, with the conclusion on the whole arc.
   - X73's "k moves": if k'(s_1) != 0, then on a subarc with k' != 0 the orbit (k, r) is an infinite subset of one
@@ -91,8 +92,8 @@ strain). Corollary 3 cites Weyl's lemma. Neither is used by Corollary 2.
 ## Corrections
 
 **To M147 `composition.tex`:**
-1. **l. 110-112.** The level-4/5 rows [c0286807] are now ACCEPTED (exact), through M145's Theorem (H) with two
-   engines. At the time of M147 they had no referee grade.
+1. **l. 110-112.** The level-4/5 rows [c0286807] are graded ACCEPTED (exact) by M145 REVIEW, verdicts 1-2, through M145's
+   Theorem (H) with two engines; the graph entry reads "no referee grade" until round 17's merge. At the time of M147 they had no referee grade.
 2. **§7, [38754102].** M147's proof gives constant data on a subarc, and on the whole arc only for analytic data.
    The present Steps 1-3, run on an arc in place of Gamma, give the whole arc without analyticity.
 3. **Definiteness at one point and a C^1 witness** suffice: Corollaries 2 and 3. kappa > 0 on all of Gamma comes from
@@ -159,7 +160,8 @@ form.
   The pole exclusions (X75 `alt1*.md`, `alt2.md`, `alt3.md`) were not read line by line. They are place computations
   in C(S), by their own description.
 - "(T) at h_F = 0 implies (D)" for C^6 pairs also needs the h_F = 0 part of [c398917b] read for C^infinity data.
-  This lane checked only the h_F != 0 reading.
+  Accepted in outline by M156 REVIEW verdict 11: those proofs (X75 alt1_zero/half/rone, M137 b_proof) are place
+    computations too.
 - The bootstrap alone needs only k = 4 (C3 and W_11); (C6) needs k = 5 (levels <= 4); the field step needs k = 3.
 - Theorem 1(iii) (Killing) is not available for C^k pairs. That is expected: it determines chi from all of its jets.
 
