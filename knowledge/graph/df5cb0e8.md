@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Near-axis pressure"
 tags = ["census", "near-axis", "pressure", "vacuum", "sym"]
 status = "proved"
-updated = "2026-12-05 21:46 by the record's referee of round 16 (Claude Opus 5.5)"
+updated = "2026-12-07 15:35 by the record's referee of round 17 (Claude Opus 5.5)"
 statement = """
 Let X be a vector field over F_p regular at y0, f a function and N_n = (X^n f)(y0) the Hurwitz jets of f along the
 orbit of X through y0. If the p-curvature X^[p] = X^p (a derivation in characteristic p) satisfies X^[p](y0) = lam
@@ -37,10 +37,16 @@ files = ["swarm/M141/REVIEW.md (Important 1, verdict 3)", "swarm/M141/review/pcu
          "swarm/M141/review/pcurv_p13.txt", "swarm/M141/review/pcurv_p11.txt", "swarm/M141/review/generic_rank.py",
          "swarm/M141/review/generic_rank_p7.txt", "swarm/M141/review/generic_rank_p13.txt"]
 +++
-- Use: survivors of a mod-p census off L_p (X^[p](y0) not parallel to X(y0)) are the candidates; a one-line classifier
-  by the p-th jets. Applies to every mod-p jet census in the project (pressure, vacuum, level 5); every census brief
-  should state d, m and the decisive prime (M141 REVIEW, Tools; Next steps 5). M132's vacuum census (8 coordinates,
-  p >= 13) is consistent with it (M141 REVIEW, open question 5).
+- Use (corrected by M141's late referee, 2026-12-05 23:40): parallelism does not classify. Genuine families with
+  algebraic orbits lie on L_p too (X31's, the helical one and both quartic families of [[700884f7|Pressure: two
+  non-real 2-dimensional families of level-4 germs on 4 nu^2 kappa(s0)^2 = -1 (M141 late referee)]]). Classify
+  survivors on L_p by the p-adic lift, at a prime where the Jacobian reaches the codimension (here p >= 13), with
+  positive and negative controls. "A census is decisive only for p > 2(d - m) + 1" stays as a necessary condition; a
+  prime sees only components with F_p-points, so a decisive census needs primes from several residue classes. The
+  lemma itself stands as proved. Applies to every mod-p jet census in the project (pressure, vacuum, level 5); every
+  census brief should state d, m and the prime bound p > 2(d - m) + 1, a necessary condition (M141 REVIEW, Tools;
+  Next steps 5; late addendum, Important 3). M132's vacuum census (8
+  coordinates, p >= 13) is consistent with it (M141 REVIEW, open question 5).
 - First use: [[3fc450df|Pressure census, levels <= 4: are the non-Killing symmetric germs X31's family and
   the helical family? (M141)]].
 - Open (M141 REVIEW, open question 4): is every survivor either on L_p or the reduction of a genuine point (a

@@ -109,9 +109,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Degenerate-axis a_F = a_G = 0" = "The degenerate-axis system at a_F = a_G = 0 (settled: only circles, X62)"
 "Degenerate-axis system" = "The degenerate-axis system (M126's small-W limit; statements/degenerate_axis.md; route stopped)"
 "(N) structure" = "(N): the near-axis hierarchy at W != 0 (identities, reductions, what does not lift)"
-"Area condition" = "The area condition and the off-diagonal criterion on flat vacuum tubes (M139, X80)"
-"(R4), (R5)" = "(R4), (R5): the local germ questions at W != 0 ((R4) refuted by P*; (R5) proved for real data at h_F != 0)"
-"(T) tree" = "(T): the case tree at a fixed profile (X78, X83, X84, X86, X88; composed in M142): proved at h_F != 0"
+"Area condition" = "The area condition and the off-diagonal criterion on flat vacuum tubes (M139, X80; Question A answered by M143)"
+"(R4), (R5)" = "(R4), (R5): the local germ questions at W != 0 ((R4) refuted by P*; (R5) proved for real data at h_F != 0, and on K Kb Q Qb != 0 over C)"
+"(T) tree" = "(T): the case tree at a fixed profile (X78, X83, X84, X86, X88, X89, M154; composed in M142): proved at every profile"
 "(N)" = "(N), (N_sigma): no exactly QS vacuum field with a closed elliptic axis (proved; M126 brief; statements/N_closed_axis.md)"
 "Q6 exceptional data" = "Q6: exceptional symmetric data (X17-X23) and exceptional tokamaks of class T (X79)"
 "Q5 class (b)" = "Q5: class (b) on U, rounds 3-5 (magnetic symmetry, rank strata, stage-L conditions, finite type, MHS)"
@@ -482,6 +482,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "5883af2c",  # OCERT's verifiers
   "30c53de1",  # M120's certificate pipeline and checkers (maccert.py, dixon_abcd.c; certcheck.py, refcheck.py)
   "920606a2",  # M123's family certificate tools (affcert.py, dixon_wide.c; refcheck.py)
+  "b3997828",  # The place lemma: weighted leading forms at a place of a differential function field (M152, M155)
+  "eb941ee0",  # M152's certificate checker check.py (format M152/1)
+  "b5a0c4ca",  # M155's certificate checker check.py (format M155/1)
 ]
 "External tools" = [
   "e6534b44",  # python-flint
@@ -550,10 +553,14 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "2f15dd88",  # (N): no exactly QS vacuum field with a closed elliptic axis
   "7f470209",  # (N_sigma): (N) for stellarator-symmetric fields
   "aaa52484",  # (T) at h_F != 0 gives (N) (M142)
+  "f27f23fa",  # Closed QS vacuum axes with W not identically 0 and h_F != 0 are Killing circles with h_F > 0
+  "568b700f",  # No closed QS vacuum axis with W != 0 and h_F = 0
+  "b43e3abd",  # Closed QS vacuum axes with W = 0: is u Killing? (M144, M147)
   "fca6d7dc",  # (N_sigma) near symmetric helical Killing jets (M126 Theorem 7, Corollary 7.3)
-  "9ff16166",  # (N) near the circle without a tube bound (thin tubes; M126 open question 3)
   "bebcf961",  # (N) near the circle for fields bounded on a fixed tube (M126 Theorem 13)
   "0b48df7e",  # Circle isolated among level-<=4 solutions with a frequency bound (M126 Theorem 12)
+  "e1b4e0f8",  # Circle isolated among level-<=4 solutions without a frequency bound (M126 open question 3)
+  "9ff16166",  # (N) near the circle without a tube bound (thin tubes; M126 open question 3) [superseded]
   "58c23834",  # (N) near the circle in formal and finite-dimensional families (M126 Theorems 9-11)
   "07a01a20",  # (N) near nondegenerate Killing axis jets (M126 Theorem 5, Corollary 5.1)
   "5c076437",  # (N) for quadrupole-free axes (M126 Theorem 6)
@@ -575,6 +582,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "4e61c220",  # Loop identities (S4.1) and (LM) on a closed QS axis (M126)
   "7f4c1a9f",  # Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)
   "d5aef20e",  # Level 5 as rational first integrals of the level-<=4 flow X (X73)
+  "9229f3d5",  # Genuine rows of the near-axis hierarchy, levels 3-5 (M145 Theorem (H'))
+  "5dc10038",  # A stationary metric slope forces constant data (X73 one-slope)
   "4f93b5f8",  # Closed embedded elliptic axes carry the level-<=4 flow X without (III) (X67)
   "9ca6d183",  # The closure functionals and the mean do not detect (III) (X67)
   "4334e3e6",  # The signed tangent projection is not a first-power consequence of level 4 (X67)
@@ -586,9 +595,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "43a6f663",  # No signed identity at critical points of k below order 5 of the level-5 integrals (M140)
   "73fb89f3",  # Finite uniform forms of (N), (T), (R5) on the guarded level-5 chart (M140)
   "c1e7083a",  # The symmetric stratum is an excess component of the level-5 loci Z'_J (M140)
+  "bf6c8cd9",  # The linearised level-5 system is not rigid at six real quadrupole-free helices with h_F < 0 (M149)
+  "ad3f9f88",  # Bounded solutions near a helix with q != 0: a first- and a second-order test (M149 Props. 8, 10)
 ]
 "Area condition" = [
-  "d1f7594a",  # The area condition in vacuum on flat tubes (Question A; M139, X80)
+  "d1f7594a",  # Every flat QS vacuum tube is Killing: the area condition holds in vacuum (Question A; M139, X80, M143)
+  "59382f99",  # Flat QS vacuum germs along an axis arc with W h_F != 0 are Killing (M143)
   "79ea58dd",  # Killing from the axis on flat QS vacuum tubes (X80)
   "065f135c",  # Single-point test for the area condition on flat vacuum tubes (X80)
   "2b5e496e",  # Off-diagonal strain forces Killing on flat QS vacuum tubes (M139 Theorem B, X80)
@@ -631,7 +643,15 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "669e3fa2",  # No prime with m = p = 1 on a level-5 invariant threefold (X84)
   "5e09f856",  # No prime with p = 1, 0 < m < 1 on a level-5 invariant threefold (X84, X86)
   "935284c5",  # No prime with p > 1 on a level-5 invariant threefold (X84)
-  "866bc8b6",  # N = 0: is the generic affine velocity fibre empty at every profile? (X88)
+  "866bc8b6",  # N = 0: the generic affine velocity fibre is empty at every profile (X88, X89)
+  "d25aee00",  # X88's raw-row field D and the eight fixed-profile rows are Laurent in t, c, d (X88 §1)
+  "e7997b82",  # No log-regular polar prime with a sub-wall spin pole and moving centre (M154)
+  "8deda986",  # No log-regular polar prime on the square-root wall with moving centre at h_F = 0 (M154 first test)
+  "6f1ca3a6",  # No invariant surface over a position curve (M146)
+  "5ffc5ac5",  # Velocities stay finite over finite positions (M146 Lemma A)
+  "6ef2d3ad",  # No transversal place of all-large type (M146 Prop. C)
+  "090c104e",  # The all-large boundary is empty off Tcd = 0 (M146 Prop. D)
+  "6bf976cc",  # (T) and N = 0 with the four genuine rows (M145, X89)
 ]
 "Degenerate-axis system" = [
   "7e947c5b",  # Degenerate-axis system: is every closed solution a circle?
@@ -673,6 +693,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "1c5c866f",  # Both explicit families of third-order closed axes with pressure fail at fifth order (M23, X31)
   "358b7994",  # Exact vacuum fields near precise QA stall at a near-axis floor (L1, M5, M13)
   "b328041e",  # Vacuum near-axis tower about a non-planar QA axis: third order not met (X8)
+  "4c382de0",  # Levels 2 and 3 are first- and second-order quasisymmetry in vacuum Boozer coordinates (M151)
+  "fb08a2be",  # JSL20b's printed second-order QS system: two typos, and agreement with C3 = 0 (M151)
+  "1728231a",  # Is level 4 quasisymmetry through order r^3 in some flux label? (M151)
 ]
 "Near-axis pressure" = [
   "c94dfb8a",  # (R6_p): with pressure, is every germ of levels <= 6 Killing? (X85)
@@ -690,4 +713,5 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "0b7ac780",  # (T_p): with pressure, is there a germ of levels <= 6 on a transcendental lower orbit? (X87)
   "3fc450df",  # Pressure census, levels <= 4: are the non-Killing symmetric germs X31's family and the helical family?
   "df5cb0e8",  # Characteristic-p lemma for symmetric mod-p jet censuses: the artefact locus L_p (M141 referee)
+  "700884f7",  # Pressure: two non-real 2-dimensional families of level-4 germs on 4 nu^2 kappa(s0)^2 = -1 (M141)
 ]

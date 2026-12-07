@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(N) structure"
 tags = ["N", "vacuum", "near-axis"]
 status = "proved"
-updated = "2026-12-05 21:20 by the graph merge of round 16 (Claude Opus 5.5)"
+updated = "2026-12-07 15:35 by the record's referee of round 17 (Claude Opus 5.5)"
 statement = """
 On M126's chart K Kb Q Qb w_0 != 0, with a = g/K, b = gb/Kb and D(a) D(b) != 0, the five level-5 constants are
 rational functions of the state of the field X of [[7f4c1a9f|Levels <= 4: a flow on 9 dimensions with one conserved
@@ -33,6 +33,7 @@ files = ["swarm/X73/fibers.md (Lemma 1)", "swarm/X73/one_slope.md", "swarm/X73/c
 depends_on = [
   "7f4c1a9f|Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)",
   "c0286807|Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json)",
+  "5dc10038|A stationary metric slope forces constant data (X73 one-slope)",
 ]
 +++
 Refines [[7f4c1a9f|Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)]]: level 5 adds
@@ -42,3 +43,6 @@ levels <= 5 (X73, M132)]]).
 At a symmetry point of a stellarator-symmetric solution the rank formula refines: the first independent W12 row is at
 the order of stationarity of a ([[e4580e3d|(R5_sigma) at a symmetry point, by the order of stationarity of the slope
 (M136)]], (i)).
+- The stationary-slope theorem used for "every moving orbit has a subarc with Da Db != 0" is its own fact:
+  [[5dc10038|A stationary metric slope forces constant data (X73 one-slope)]]. The genuine-row form of the
+  compatibility lemma: [[9229f3d5|Genuine rows of the near-axis hierarchy, levels 3-5 (M145 Theorem (H'))]].

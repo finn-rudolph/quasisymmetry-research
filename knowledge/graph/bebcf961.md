@@ -6,7 +6,7 @@ group = "(N)"
 tags = ["N", "vacuum", "near-axis"]
 status = "proved"
 part_of = "2f15dd88|(N): no exactly QS vacuum field with a closed elliptic axis"
-updated = "2026-12-01 21:52 by the graph merge of round 13's close (Claude Opus 5.5)"
+updated = "2026-12-07 15:40 by the graph merge of round 17 (Claude Opus 5.5)"
 statement = """
 For N >= 1 and r0, Bmax > 0 there is delta > 0 such that no pair as in [[2f15dd88|(N): no exactly QS vacuum field
 with a closed elliptic axis]], with |B| = 1 on an axis of length 2 pi N and B a vacuum field with |B| <= Bmax on the
@@ -39,6 +39,10 @@ depends_on = [
 +++
 - M126's headline unconditional partial result for (N) (M126 REVIEW, Important); it gives the conclusion of
   [[6493f896|Theorem G]] near circles without (AXG').
-- Open: thin tubes, i.e. without the tube bound ([[9ff16166|(N) near the circle without a tube bound (thin tubes; M126
-  open question 3)]]). X60's neighbourhoods ([[545314ce|(N) near noncircular spherical axes (X60 sign theorem)]])
-  degenerate exactly at the circle; uniformity: X60 REVIEW open question 5.
+- Without the tube bound: (a) is (N) itself; (b) at h_F != 0 holds without any bound, [[f27f23fa|Closed QS vacuum axes
+  with W not identically 0 and h_F != 0 are Killing circles with h_F > 0]]; at h_F = 0, [[568b700f|No closed QS vacuum
+  axis with W != 0 and h_F = 0]]. Theorem 13's logarithmic condition is automatic at h_F <= 0 by (LM) and unneeded at
+  h_F != 0, so with the tube bound (b) holds without it (M144 REVIEW verdicts 3-4; the h_F = 0 part accepted in
+  outline). The level-<=4 form near the circle is open: [[e1b4e0f8|Circle isolated among level-<=4 solutions without a
+  frequency bound (M126 open question 3)]]. X60's neighbourhoods ([[545314ce|(N) near noncircular spherical axes (X60
+  sign theorem)]]) degenerate exactly at the circle; uniformity: X60 REVIEW open question 5.
