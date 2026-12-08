@@ -1,4 +1,4 @@
-STATUS 19:47 | now: done, handing back | since last: Prop Q2 (second layer) confirmed on lines (2,3), (7,2) with g symbolic (q/layer2_gsym_*.txt); q.md, result.md final | next: none (ideas in result.md)
+STATUS 20:08 | now: M162-a task 2 (p_u, p_v; 1 h box, to 21:10) | since last: task 1 done: Q1 at g!=0 and Q2 at all positions (q/allpos.py; Q2 holds at all positions; Q1 holds through depth 6, fails at depth 7 (g h_FG, common) / 10 (visible)); text fixes (a)-(d) | next: p_u/p_v, result.md M162-a, sync
 
 # M162 notes
 
@@ -57,3 +57,13 @@ Deadline 21:09 (3 h from 18:09).
   residuals through z^8 in Taylor variables. Depth <= 6: only g, k, h_FGG, w_GGG (z^6 h, affine; alpha_i = 3c_i except rows 1, 2;
   beta_1 = beta_2 = 0). Depth 7: h_FG, w_GG, w_FGG, k w_G. Cross-checked with q/branch.txt (alpha, beta, lambda ∝ c).
 
+
+
+
+## M162-a (from 19:53)
+- review read; fixes: q.md beta parity (a), Q1 scope (b), meaning.md (c), (d).
+- q/allpos.py (all positions, Newton in (h,g)), q/allpos_read.py (modes q1, q1g, depth, line, rules), q/allpos_vs_line.py.
+  Outputs: allpos_depth_H{1_G3,1_G4,2_G0,2_G2,2_G3}.txt, allpos_q1g.txt, allpos_line_{3_5,2_3}.txt, allpos_vs_line.txt.
+  Pickles deleted (regenerate: allpos.py H MG, < 2 min).
+- Q2 at all positions: same table; g = 0 complete. Q1 at g != 0: k-only/g-only through depth 6; g h_FG at 7 (∝ c_i);
+  visible part g,k-only through 9; g^2 w_GG, g^2 h_FG at 10. Referee's B formula confirmed (second implementation).

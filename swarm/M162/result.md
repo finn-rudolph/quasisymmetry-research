@@ -6,8 +6,9 @@ checked (CLAIM); nothing refereed. Pages: `meaning.md` (item 1, the X89-a page) 
 ## Most important
 
 1. **At q the first velocity layer sees only k (at g = 0); the other first-layer constants act by a translation.**
-   With $\omega_F=4$, all other constants and the positions $t,c,d$ symbolic, the first-$h$ remainders of all 24 rows at
-   the boundary point of $q$ are $c_i\,k\,t^{-2}c^{-1}d^{-1}$ ($c_i\in\mathbb Q$). The constants $\omega_G$, $h_{FG}=h_F\omega_G$,
+   With $\omega_F=4$, all other constants and the positions $t,c,d$ symbolic, the x-constant parts of the first-$h$ remainders of all 24 rows
+   at the boundary point of $q$ are $c_i\,k\,t^{-2}c^{-1}d^{-1}$ ($c_i\in\mathbb Q$) [scope corrected after review (b); the x-parts
+   carry $\hat w_{GG}$ only $\propto c_i$, see M162-a]. The constants $\omega_G$, $h_{FG}=h_F\omega_G$,
    $\ell_{GG}$, which (V) allows in that layer, only move the branch point ($\partial_hv_0$, $\partial_he_0$ carry them) and
    drop out of every residual. This extends X89's axis-layer identity ($g=k=0$) and is the brief's "coordinate change
    before the reduction", at the first layer. [`q/axis_k.py`, `q/axis_k.txt`; exact, all positions]
@@ -44,7 +45,7 @@ checked (CLAIM); nothing refereed. Pages: `meaning.md` (item 1, the X89-a page) 
 | 1.5 | at $Q=0$: $[Z\bar Z]H_2=4\lvert g\rvert^2+\frac{13}2h_F\lvert K\rvert^2$ (the 4 = 5 − ½ − ½); C3 from $H_2-h(F,G)_2$ | proved (hand); exact in M145's engine, equals the file C3 for all $Q_j$ | `meaning.md` §4, `meaning/check.txt` |
 | 1.6 | (V) on the chart files: top only $\omega_F$ (always with $a^{2j}$); next layer only $\omega_F,k,\omega_G,\ell_{GG},h_F\omega_G$ | exact (second export, independent of the brief writer's raw check) | `meaning/check.txt` |
 | 1.7 | profile part of X88's (K3): velocity tops depend on the profile only through $G=(\omega_F-4)/(16tcd)$ | proved given (V) | `meaning.md` §5 |
-| 2.1 | first layer at $q$, $g=0$: residuals $=c_ik\,t^{-2}c^{-1}d^{-1}$ (all positions) | exact | `q/axis_k.txt` |
+| 2.1 | first layer at $q$, $g=0$: x-constant parts of the residuals $=c_ik\,t^{-2}c^{-1}d^{-1}$ (all positions) [scope corrected] | exact | `q/axis_k.txt` |
 | 2.2 | line form: $\tilde A_i(z,0)=c_i'kz^5+g(\dots)$ through $z^{16}$, lines (3,5), (2,3) | exact | `q/layer1_*.txt` |
 | 2.2' | second layer: $[z^mh^{0,1}]\tilde A_i$, $m\le6$, only $g,k,h_{FGG},\hat w_{GGG}$; table through $z^8$; $\alpha_i=3c_i$ except rows 1, 2; $\beta_1=\beta_2=0$; matches `q/branch.txt` | exact (three lines) | `q/layer2_*.txt`, `q.md` §6 |
 | 2.3 | Z/3: $z\mapsto\zeta z$, $c\mapsto\zeta^{2\,\mathrm{dil}(c)}c$ multiplies each of the 24 rows by a constant | proved (dilation + radial degrees); checked on all rows | `q.md` §4, `q/z3.txt` |

@@ -1,0 +1,11 @@
+disc at h^0: 1/144*g^2*ti^2*ci^2*di^2
+s1 at h^0: 1/12*g*ti*ci*di
+c_i: {1: '-9/4', 2: '189/8', 4: '45/4', 5: '-765/8', 7: '-45/4', 8: '765/8', 9: '-15/32', 10: '285/64', 11: '-5325/128', 12: '-15/8', 13: '285/16', 14: '-5325/32', 15: '0', 16: '0', 17: '0', 18: '-15/8', 19: '285/16', 20: '-5325/32', 21: '-15/32', 22: '285/64', 23: '-5325/128'}
+g^0: At^(1) common part (row 1) ['k']; visible c_1 At_i - c_i At_1: []
+      N_i^(2) (leading norm): ['k^2'];  D_1j^(2) (leading minor): ['k^2']
+g^1: At^(1) common part (row 1) ['1', 'hF*omG', 'k']; visible c_1 At_i - c_i At_1: ['k']
+      N_i^(2) (leading norm): ['k', 'k*hF*omG', 'k^2'];  D_1j^(2) (leading minor): ['k', 'k*W2', 'k*hF*omG', 'k^2']
+g^2: At^(1) common part (row 1) ['1', 'hF*omG', 'k', 'omG']; visible c_1 At_i - c_i At_1: ['1', 'W2', 'hF*omG', 'k']
+      N_i^(2) (leading norm): ['1', 'W2', 'W2^2', 'hF*omG', 'hF^2*omG^2', 'k', 'k*W2', 'k*hF*omG', 'k*omG', 'k^2'];  D_1j^(2) (leading minor): ['1', 'W2', 'W2^2', 'hF*omG', 'hF^2*omG^2', 'k', 'k*W2', 'k*hF*omG', 'k*omG', 'k^2']
+g^3: At^(1) common part (row 1) ['1', 'hF*omG', 'k', 'omG']; visible c_1 At_i - c_i At_1: ['1', 'W2', 'hF*omG', 'k', 'omG']
+      N_i^(2) (leading norm): ['1', 'W2', 'W2^2', 'hF*omG', 'hF*omG^2', 'hF^2*omG^2', 'k', 'k*W2', 'k*hF*omG', 'k*omG', 'k^2', 'omG', 'omG*W2'];  D_1j^(2) (leading minor): ['1', 'W2', 'W2^2', 'hF*omG', 'hF*omG^2', 'hF^2*omG^2', 'k', 'k*W2', 'k*hF*omG', 'k*omG', 'k^2', 'omG', 'omG*W2']

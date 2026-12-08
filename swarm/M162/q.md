@@ -117,23 +117,50 @@ not through 48. $N_1$ stays affine in the Taylor coefficients through 48; the mi
 
 ## 6. The first layer: the other constants act by a translation; why the norms see only g resp. k
 
-**Proposition Q1 (exact, all positions; extends X89's axis-layer identity).** Let $g=0$, $k$ and the other eleven
-constants symbolic, $t,c,d$ symbolic. At the boundary point $x=v=\eta=0$ of $q$, solve the first-$h$ corrections
-of $(v_0,e_0,s_0)$ from rows 0, 3, 6 and substitute into all 24 rows (X89's `axis_layer.py` linear algebra). Then
-every first-$h$ remainder equals $c_i\,k\,t^{-2}c^{-1}d^{-1}$ with $c_i\in\mathbb Q$ (nonzero for 18 of the 21
-residual rows; zero for rows 15-17): **no other profile constant survives.** The corrections themselves do carry them (normalization of `q/axis_k.py`, chart $a=1$, rows divided by their
-position unit): $\partial_hv_0\ni\tfrac12\omega_G(c^{-1}-d^{-1})+\tfrac1{10}h_{FG}/(tcd)$ and
-$\partial_he_0\ni-\tfrac12\omega_G/c-\tfrac1{20}h_{FG}/(tcd)-\tfrac18\hat w_{GG}/(tcd)$ ($\hat w_{GG}=\ell_{GG}+\omega_G^2$), while
-$\partial_hs_0=-\tfrac9{56}k\,t^{-2}c^{-1}d^{-1}$ (`q/axis_k.py`, `q/axis_k.txt`).
-So in the first velocity layer at $q$ the constants $\omega_G$, $h_F\omega_G=h_{FG}$, $\ell_{GG}$ (which (V) allows there)
-enter every row exactly as the translation $v\mapsto v+h\,\delta v$, $\eta\mapsto\eta+h\,\delta\eta$ would: their part
-of each row's first layer is minus the boundary Jacobian applied to $(\delta v,\delta\eta)$. This answers the brief's
-second question **positively at the first layer**: there they act by a coordinate change before the reduction.
+**Setting for Q1 and Q2 at all positions (M162-a, `q/allpos.py`).** Chart $a=1$, $x=u$; each row divided by its
+position unit $t^\nu cd$; $t,c,d$ symbolic (Laurent), all thirteen constants symbolic. Unknowns
+$v=v_0+v_1x$, $\eta=e_0+e_1x$, $x^2=s_0+s_1x$ as power series in $(h,g)$, base point $v=-x$, $\eta=x$, $x^2=0$ at
+$h=g=0$. Rows 0, 3, 6 ($A$ and $B$ parts) are solved by Newton in the total $(h,g)$-degree with the numeric boundary
+Jacobian (det $8230118400$). Every other row is then $\sum_{n\ge1}h^n(A_i^{(n)}+B_i^{(n)}x)$; centred
+$\tilde A_i=A_i+B_is_1/2$ (invariant under $x\mapsto x+\epsilon$, $x\mapsto\lambda x$; translations of $(v,\eta)$ and changes
+of $x$ are absorbed by the pivot solve). **Radial depth** of a monomial $h^ng^mt^ac^bd^e\cdot(\text{constants})$:
+$n-(a+b+e)$; on the line $(1,C_0,D_0)/z$ it is the power of $z$ in $[h^{n-1}]\tilde A_i$. Check: the line images of the
+all-positions $[h^2]\tilde A_i$ reproduce every per-row coefficient of `q/layer2_8_3_5.txt` and `q/layer2_8_2_3.txt`
+(63 entries each, `q/allpos_vs_line.txt`). The depth rule (constant depth $\le$ radial depth) and the Z/3 rule
+(depth $+2\,\mathrm{dil}\equiv0$ mod 3) hold on all 5678 monomials computed (`q/allpos_read.py ... rules`).
 
-On the radial line this reads (`q/layer1.py`, lines (3,5) and (2,3), through $z^{16}$): the centred coefficient
-$\tilde A_i(z,0)=c_i'kz^5+g\cdot(\dots)$ for every residual row; at $g\ne0$ the nuisance returns only multiplied
-by $g$ ($gh_{FG}z^7$, $g^2\omega_Gz^8$, ...). $B_i(z,0)$ contains $\hat w_{GG}z^4$ already at $g=0$ ($B$ is not
-invariant under $x\mapsto\lambda x$).
+**Proposition Q1 (exact, all positions).**
+(a) $g=0$. The **x-constant part** of every first-$h$ remainder is $\tilde A_i^{(1)}=A_i^{(1)}=c_i\,k\,t^{-2}c^{-1}d^{-1}$,
+$c_i\in\mathbb Q$ (nonzero for 18 of the 21 residual rows; zero for rows 15-17). The **x-part** is
+$B_i^{(1)}=[2c_it(2c-2d-3\hat w_{GG})+\kappa_ik]/(t^2cd)$, $\kappa_i\in\mathbb Q$, $\kappa_1=\kappa_2=0$ (the referee's formula,
+here from a second implementation: other row export, other algebra; `q/allpos_q1g.txt` is its $g$-series).
+So $\hat w_{GG}$ enters $B$ only in the part $\propto c_i$, invisible to the minors and to the leading norms. The other
+constants $\omega_G$, $h_{FG}$, $\hat w_{GG}$ sit in the pivot solution: $\partial_hv_0\ni\tfrac12\omega_G(c^{-1}-d^{-1})+\tfrac1{10}h_{FG}/(tcd)$,
+$\partial_he_0\ni-\tfrac12\omega_G/c-\tfrac1{20}h_{FG}/(tcd)-\tfrac18\hat w_{GG}/(tcd)$, $\partial_hs_0=-\tfrac9{56}k\,t^{-2}c^{-1}d^{-1}$
+(`q/axis_k.txt`; same values from `review/q1_indep.txt`). [Scope corrected after review (b): the earlier text said
+"every first-$h$ remainder"; only the x-constant part is $k$-only.]
+(b) $g\ne0$ (series in $g$; exact through depth 11, checked stable from $g^3$ to $g^4$). Constants in
+$[h^1]\tilde A_i$ (union over rows) by radial depth, and in the visible part $c_1\tilde A_i-c_i\tilde A_1$:
+
+| depth | $[h^1]\tilde A_i$ | visible part |
+|---|---|---|
+| $\le4$ | none | none |
+| 5 | $k$ | none |
+| 6 | $g,\ g^2$ | none |
+| 7 | $g\,h_{FG}$ | none |
+| 8 | $gk,\ g^2\omega_G$ | $gk$ |
+| 9 | $g^2,\ g^3$ | $g^2,\ g^3$ |
+| 10 | $g^2\hat w_{GG},\ g^2h_{FG}$ | $g^2\hat w_{GG},\ g^2h_{FG}$ |
+| 11 | $g^2k,\ g^3\omega_G$ | $g^2k,\ g^3\omega_G$ |
+
+(`q/allpos_depth_H1_G3.txt`, `..._G4.txt`.) So the answer to the review's open question 1 is: **yes through depth 6
+at every position** (the first layer is $c_ik\,t^{-2}c^{-1}d^{-1}$ plus $g$-only terms), **no beyond**: $g\,h_{FG}$ enters
+at depth 7, proportional to $c_i$ (a correction of the leading element, not of the rows' differences), and
+$g^2\hat w_{GG}$, $g^2h_{FG}$ enter the row-dependent part at depth 10. These are not translations of $(v,\eta)$ or
+changes of $x$ (those are absorbed by the pivot solve). The leading norms $N_i^{(2)}$ and minors $D_{1j}^{(2)}$ at
+all positions are $k$-only at $g^0$ and see $k\,h_{FG}$ at $g^1$ (depth 12) (`q/allpos_q1g.txt`).
+
+The line form (`q/layer1.py`, lines (3,5) and (2,3), through $z^{16}$) is the image of (b): $\tilde A_i(z,0)=c_ikz^5+g(\dots)$.
 
 **Why the norms' faces see only $g$ resp. $k$ (proof modulo the computed lowest weights).** $N_i=\tilde A_i^2-B_i^2\,
 \mathrm{disc}/4$ exactly. Use: (i) the $h^0$ layer is the velocity boundary, where only $g$ occurs
@@ -151,7 +178,8 @@ line form; (iii) the radial depth: the coefficient of $z^m$ contains only consta
 The lowest weights used ($\tilde A$: 20 resp. 12; $B$: 10 resp. 6; disc: 20 resp. 12; $N$: 40 resp. 24) are
 computed (`q/enter*.txt`, `q/branch.txt`), not derived.
 
-**Proposition Q2 (the second layer; exact through $z^8$ with $g$ symbolic on lines (3,5), (2,3), (7,2), per row at $g=0$ on (3,5), (2,3)).** In the Taylor variables
+**Proposition Q2 (the second layer; exact at all positions: complete at $g=0$, through depth 8 for $g\ne0$;
+M162-a).** In the Taylor variables
 $h_{FG}=h_F\omega_G$, $\hat w_G=\omega_G$, $\hat w_{GG}=\ell_{GG}+\omega_G^2$, $h_{FGG}=\ell_{FF}+h_F\hat w_{GG}$,
 $\hat w_{GGG}=m_{GGG}+3\omega_G\ell_{GG}+\omega_G^3$, $\hat w_{FGG}=b+k\omega_G$, the profile constants in
 $[z^mh^n]\tilde A_i$ (union over the 21 residual rows) are:
@@ -164,14 +192,20 @@ $[z^mh^n]\tilde A_i$ (union over the 21 residual rows) are:
 | 7 | $g\,h_{FG}$ | $h_{FG},\ \hat w_{GG},\ \hat w_{FGG},\ k\hat w_G,\ g\,h_{FG},\ g\,\hat w_{GG}$ |
 | 8 | $gk,\ g^2\hat w_G$ | $k,\ gk,\ g\hat w_G,\ g^2\hat w_G,\ \hat w_{GG}^2,\ h_{FG}^2$ |
 
+Here $m$ is the radial depth. The table was first found on lines (3,5), (2,3), (7,2) (`q/layer2*.txt`); M162-a
+computed $[h^2]\tilde A_i$ at all positions (`q/allpos_depth_H2_G0.txt`: at $g=0$ it is a finite Laurent polynomial,
+depths 5-10, so the $g=0$ column is complete: depth 9 $k\hat w_{GG},kh_{FG}$; depth 10 $k^2$; with $g$:
+`q/allpos_depth_H2_G2.txt`, `..._G3.txt`, identical through depth 8) and gets the same table, the visible part
+$c_1\tilde A_i-c_i\tilde A_1$ having the same supports.
 So **through radial depth 6 the first two layers of the centred residuals depend on the profile only through
-$g,k,h_{FGG},\hat w_{GGG}$**; the last two enter only at $z^6h$, affinely. Everything else that depth and Z/3 would
+$g,k,h_{FGG},\hat w_{GGG}$, at every position**; the last two enter only at $z^6h$, affinely. Everything else that depth and Z/3 would
 allow there is absent: $h_F,h_{FF},\hat w_{FG}$ at $z^5h$; the eight cubic monomials in $h_F,\omega_G,h_{FG},\hat w_{GG}$ of
 depth 6 and dilation weight $\equiv0$ at $z^6h$. The other constants first enter at depth 7.
 At $g=0$ (per row, `q/layer2_8_3_5.txt`): $[z^5h]\tilde A_i\propto k$; $[z^6h]\tilde A_i=\alpha_ih_{FGG}+\beta_i\hat w_{GGG}+\gamma_i$
 with $\alpha_i=3c_i$ for every residual row except rows 1, 2 ($\alpha_1=\frac{13}3c_1$, $\alpha_2=\frac{79}{21}c_2$), where
-$c_i=[z^5h^0]\tilde A_i/k$, and $\beta_1=\beta_2=0$; $\beta_i$ flips sign between mirror rows (4, 7), (5, 8), ... (the
-$G\mapsto-G$ parity of $\hat w_{GGG}$, like $k$). Rows 15-17 have $c_i=0$ and $[z^6h]=0$.
+$c_i=[z^5h^0]\tilde A_i/k$, and $\beta_1=\beta_2=0$; on every mirror pair (4, 7), (5, 8), (9, 21), (12, 18), ...
+$\beta_i/c_i$ changes sign and $\alpha_i/c_i$ does not (e.g. $\beta_4=\beta_7=-\frac52$ with $c_4=-c_7$; $\beta_{12}=-\beta_{18}$ with
+$c_{12}=c_{18}$): the $G\mapsto-G$ parity, $\hat w_{GGG}$ odd and $h_{FGG}$ even [corrected after review (a)]. Rows 15-17 have $c_i=0$ and $[z^6h]=0$.
 (`q/layer2.py`; `q/layer2_8_3_5.txt`, `q/layer2_8_2_3.txt` at $g=0$; `q/layer2_gsym*.txt` with $g$ symbolic, three lines, identical supports.)
 
 This is exactly where the minors' extra coefficients come from:
@@ -192,9 +226,8 @@ $(g,k)$-only longer than the minors.
 
 - A derivation of the entry rule $z^{d(T)}h^{9-2n(T)}$ (and of its failure at order 4) from the hierarchy. With it,
   "q sees only $(g,k)$" would become a weight count.
-- A hand proof of Proposition Q1 (the first-layer translation), i.e. a reason why $\omega_G,h_{FG},\ell_{GG}$ in the
-  first velocity layer at $q$ are a pure translation of $(v,\eta)$. With it and (V), §6 would make the norms' faces
-  a weight count.
-- Proposition Q2 at all positions (it is only checked on two lines), and a reason for it: X89's axis-layer linear
-  algebra carried to second order in $h$ (needs the quadratic algebra, not only the boundary Jacobian).
+- A hand proof of Proposition Q1(a) (the first-layer translation), i.e. a reason why $\omega_G,h_{FG},\ell_{GG}$ in the
+  first velocity layer at $q$ go into the pivot solution. With it and (V), §6 would make the norms' faces a weight
+  count.
+- A reason for Q2 (now exact at all positions): why depth 6 of the second layer carries exactly $h_{FGG},\hat w_{GGG}$.
 - Nothing was tested at $p_u,p_v$ (item 3): item 2 produced no natural field.

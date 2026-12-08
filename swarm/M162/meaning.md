@@ -42,8 +42,9 @@ and $dF\,dG/F^4=dX\,dX'$ is its Liouville measure; $\psi$ is a free function of 
 $k$ are the first two terms of the force on $\log|B|$, in Boozer time, at the axis level.
 
 **Not a scaling class (proved).** Under $\tilde B(x)=\mu B(\lambda x)$, $\mu=e^m,\lambda=e^l$, the invariants scale as
-$F:2m$, $G:3m+l$, $H:4m+2l$, $W:6m+3l$. Every $h=cG^2/F$ is invariant; (D) then forces $w\propto F^{2c}$, which is
-invariant iff $l=(4c-6)m/3$. So every $\omega_F=2c$ is a scaling value; the model is $c=2$ and is singled out by (b),
+$F:2m$, $G:3m+l$, $H:4m+2l$, $W:6m+3l$. Every $h=cG^2/F$ is invariant; (D) then forces $w=F^{2c}\psi(G/F^c)$;
+with $\psi$ analytic and $\psi(0)\ne0$, invariance forces $\psi$ constant unless $c=3/2$, and $w\propto F^{2c}$ is
+invariant iff $l=(4c-6)m/3$ [corrected after review (c)]. So every $\omega_F=2c$ is a scaling value; the model is $c=2$ and is singled out by (b),
 not by scaling.
 
 ## 3. Boozer form; k = 0 for stellarator symmetry
@@ -57,7 +58,9 @@ not by scaling.
 $k=\omega_G=\ell_{FG}=m_{FFG}=m_{GGG}=h_{FG}=0$; $g$ is unconstrained.
 *Proof.* Stellarator symmetry is an orientation-preserving isometry $I$ (rotation by $\pi$) with $B(Ix)=-dI\,B(x)$.
 Then $F\circ I=F$, and $(B\cdot\nabla f)\circ I=-B\cdot\nabla(f\circ I)$, so $G\circ I=-G$, $H\circ I=H$. Also
-$\nabla F(Ix)=dI\nabla F(x)$, $\nabla G(Ix)=-dI\nabla G(x)$, $\det dI=1$, so $W\circ I=W$. Hence
+$\nabla F(Ix)=dI\nabla F(x)$, $\nabla G(Ix)=-dI\nabla G(x)$, and for the third function $\chi$ of the 3-form
+$dF\wedge dG\wedge d\chi$ that defines $W$, $\nabla\chi(Ix)=-dI\nabla\chi(x)$; the two signs cancel and $\det dI=1$, so
+$W\circ I=W$ [sign factor added after review (d)]. Hence
 $h(F,-G)=h(F,G)$ and $w(F,-G)=w(F,G)$ on the image of a neighbourhood of the axis, which contains a neighbourhood
 of $(1,0)$ (M145 §1) and is $G\mapsto-G$ symmetric. $\square$
 
