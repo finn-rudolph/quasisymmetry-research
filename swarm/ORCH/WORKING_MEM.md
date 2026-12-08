@@ -79,6 +79,8 @@ never get it).
     (M148's and M149's cited outputs are not in git; their referees).
   - ORCH.md Models wording (Fable only for new, hard research); the scratch file-count limit in CLUSTER.md;
     RECORD.md's grade source for paused lanes and late cluster results.
+  - BRIEF_INDEPENDENT.md: allow an "origin" section in a statement when the problem asks for a reformulation in
+    natural terms (M163's brief writer added Part B against the rule).
   - REFEREE.md: number every verdict (the graph merge cites verdicts by number; M151's lettered ones and heading
     verdicts are awkward to cite).
 - Lane candidates: `rounds/R18/LANES.md`, Next lanes.
