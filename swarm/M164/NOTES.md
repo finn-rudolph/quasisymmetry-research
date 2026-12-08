@@ -1,4 +1,4 @@
-STATUS 21:31 | now: Part 1, writing the elimination certificate (flint + sympy) | since last: cofactor lifts all blow up; found a short elimination proof of (G) via H30 (monic in z) and W31 = (vr-u)*linear | next: certificate scripts, then Part 2
+STATUS 21:43 | now: Part 2 (entry A over t = 0) | since last: Part 1 DONE: (G) certified by elimination (H30 monic in z; W31 = (rv-u)*linear mod H30), 3 engines, both row sets; G_proof.md | next: Part 2 case map, then result.md
 
 # M164 notes
 
@@ -23,3 +23,11 @@ STATUS 21:31 | now: Part 1, writing the elimination certificate (flint + sympy) 
     Res_v(N31,N30) (a-deg 46, r-deg 270) and Res_v(N31,M31_41) (a-deg 34, r-deg 206) are coprime over Q(r)
     (generic gcd has a-degree 0, flint). So this branch is empty.
   Uses only {H30,W30,W31,H41}: one certificate for the 8-row and the 7-row (no H40) set. (cert/explore2.py, explore3.py)
+- DONE 21:42: certificate of (G) for {H30,W30,W31,H41} (so for 8 rows and M160's 7 rows):
+  cert/G_cert.py (flint, 2 s, --x84 regenerates the rows from X84's generator; ALL PASS, cert/G_cert.txt),
+  cert/G_check_sympy.py (sympy from the rows; 8 s; ALL PASS), cert/G_check_singular.py (generic resultants; 28 s;
+  ALL PASS). Text for the merge: G_proof.md (replaces algebraic_centre.md l. 28-30). Evidence: exact, three engines,
+  internally checked.
+- scratch/M164/RA.txt, RB.txt (generic resultants, regenerable by G_cert.py; sha256 in cert/G_cert.txt).
+
+## Part 2 (entry A over t = 0) -- started 21:43, timebox to ~22:25

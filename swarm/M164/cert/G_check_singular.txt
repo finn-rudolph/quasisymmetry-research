@@ -1,0 +1,10 @@
+OK; script sha256 1cc55e23a7805423; Singular 4.4.1 /usr/bin/Singular; 27.8 s; peak 0.09 GB
+RA_equals_flint_up_to_sign 1
+RB_equals_flint_up_to_sign 1
+RA_a_degree 46
+RB_a_degree 34
+RA_RB_free_of_v 1
+lc_a_RA_at_r5_nonzero 1
+gcd_a_degree 0
+gcd_at_r5_a_degree 0
+ALL PASS (Singular)
