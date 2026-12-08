@@ -16,6 +16,8 @@ import flint  # noqa: E402
 from qslib import msolve  # noqa: E402
 
 UNK = ("u", "lGG", "lFF", "hFFF", "mFFF", "mFGG", "hFFFF", "x1", "x2", "x3")
+if os.environ.get("KILLING") == "1":   # symmetric Killing points (D(P) = 0, u = -sigma, hF = a^2 + 2 dl t c)
+    UNK = ("u", "lGG", "lFF", "hFFF", "mFFF", "mFGG", "hFFFF", "hFF", "omF", "x1", "x2", "x3")
 
 
 def main():
@@ -37,6 +39,12 @@ def main():
         num["t"] = rnd.randrange(1, p); num["c"] = rnd.randrange(1, p)
         dl = num["dl"]
         eqs = []
+        if os.environ.get("KILLING") == "1":
+            a0 = (-dl * num["t"] * L.inv(2, p)) % p
+            num["hF"] = (a0 * a0 + 2 * dl * num["t"] * num["c"]) % p
+            for xx in L.CHART:
+                eqs.append(fix_restrict(S.field[xx][0], names, num, p, ctx))
+            eqs.append(g["u"] + (dl * num["t"] + 4 * num["c"]) % p)
         for k in L.NAMES:
             f = R[k][0]
             eqs.append(fix_restrict(f, names, num, p, ctx))
@@ -68,7 +76,7 @@ def main():
             par.n_points, sorted(o.degree for o in orbs), len(rat)), flush=True)
         if os.environ.get("ALLORBITS"):
             import extls
-            cs = ("lGG", "lFF", "hFFF", "mFFF", "mFGG", "hFFFF")
+            cs = tuple(k for k in UNK if k in L.CONST)
             def pfun(val, F, num=num, dl=dl):
                 return [F.c(num["t"]), F.c(num["c"]), F.c(-num["c"]), F.c(-dl * num["t"] * L.inv(2, p)),
                         val["u"], (-val["u"]) % F.phi, F.zero]
@@ -87,6 +95,9 @@ def main():
         print("KAPPA", " ".join("%s=%d" % (k, kap[k]) for k in L.CONST))
         print("P", " ".join("%s=%d" % (k, P[k]) for k in L.CHART))
         print("  generators at P: %s" % L.check_point(kap, P, p), flush=True)
+        if os.environ.get("KILLING") == "1":
+            assign = dict(P); assign.update(kap)
+            print("  D(P) = %s" % [L.eval_modp(S.field[x][0], names, assign, p) for x in L.CHART], flush=True)
         out = L.corank2_higher(kap, P, p)
         print("LOCAL", out, flush=True)
         if run:

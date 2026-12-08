@@ -1,0 +1,7 @@
+attempt 0: 27 equations, degrees [1, 1, 1, 1, 2, 1, 3, 4, 4, 3, 3, 4, 4, 3, 3, 5, 5, 4, 4, 5, 5, 4, 4, 5, 5, 4, 4]; build 3.2 s
+SOLUTIONS (solve, dimension 0, degree 9); input sha256 533504adc8cde11d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+  9 solutions; Galois orbit degrees [1, 1, 7]; F_p-rational: 2
+ORBIT degree 1: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [4.1 s]
+ORBIT degree 1: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [4.1 s]
+ORBIT degree 7: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [4.4 s]
+ALLORBITS done: 3 orbits

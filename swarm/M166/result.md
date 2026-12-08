@@ -28,7 +28,8 @@ All paths are relative to `swarm/M166/`.
    | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime (all 33 points) | unit | unit |
    | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (all 1373 points) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
    | symmetric Killing, rank 5, $q\equiv0$ (S4's first family, degenerate) | `DLNUM=1 killq0.py` | quartic $\ne0$ (all 366 points) | unit | unit |
-   | symmetric Killing, rank $J=4$ | `KILLING=1 fixrank4.py` | 2 quadrics coprime (all 5 points) | unit | w1 |
+   | symmetric Killing, rank $J_-\le1$ (rank $J=4$) | `KILLING=1 fixoddr4.py` | quadric and cubic coprime (all 9 points) | unit | unit |
+   | symmetric Killing, rank $J_+\le2$ (rank $J=4$) | `KILLING=1 fixrank4.py` | 2 quadrics coprime (all 5 points) | unit | w1 |
    | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime (all 119 points) | unit | unit |
 
    - The column for $p=65521$ uses seed 1. Each entry is a CLAIM.
@@ -49,20 +50,20 @@ All paths are relative to `swarm/M166/`.
    - **$\theta$-fixed points with rank $J_-=1$.** Here S4's quadric test is inconclusive for every point, by
      parity: the two quadrics are proportional. The cubic of the odd combination decides instead.
    - **All points of each fibre, not just the rational ones** (`work/extls.py`, `ALLORBITS=1`).
-     - The planting systems have finite fibres: 1373 ($q\equiv0$), 366 (Killing $q\equiv0$), 33, 40, 5 and 119
+     - The planting systems have finite fibres: 1373 ($q\equiv0$), 366 (Killing $q\equiv0$), 33, 40, 9, 5 and 119
        points.
      - The local test was run at one point of every Galois orbit, computing in $\mathbb F_p[\theta]/\phi$, so it
        covers every point of the fibre over $\overline{\mathbb F}_p$.
      - At $p=65521$, seed 1, every point has local dimension 1.
        - For $q\equiv0$: rank 5 and Lyapunov–Schmidt order 4 at all 1373 points, including the orbit of degree 1258.
          The same holds at all 366 Killing $q\equiv0$ points.
-       - For the four rank-4 strata: the lowest forms are coprime at all points.
+       - For the five rank-4 strata: the lowest forms are coprime at all points.
      - At the rational points, `extls` agrees with `m166lib.ls_test` and `corank2_higher`, which are separate
        implementations.
-     - **Consequence:** every irreducible component of these six $\theta$-fixed strata that dominates the random
+     - **Consequence:** every irreducible component of these seven $\theta$-fixed strata that dominates the random
        parameters has local dimension 1 at its generic points. In particular $\Sigma_4^\theta$ is a proper subset of
        every such component of $\{q\equiv0\}^\theta$.
-     - The same holds at $p=65519$: all 1373, 366, 33, 40, 5 and 119 points (CLAIM, 2 primes). Files:
+     - The same holds at $p=65519$: all 1373, 366, 33, 40, 9, 5 and 119 points (CLAIM, 2 primes). Files:
        `runs/*_allorbits_s1_p6552{1,19}.txt`.
    - **Positive controls for both tests.** With $DR_2$ replaced by $DR_1$, $Z$ contains a surface.
      - `ls_test` then returns 0 up to order 6 (`runs/lscontrol.txt`).
@@ -202,7 +203,15 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
   - At 65519 (`runs/killq0_s1_p65519.txt`): 366 solutions with orbit degrees [1,5,6,6,16,16,104,212]; every
     point has rank 5 and order 4, and the 15 cuts are unit. CLAIM, 2 primes.
   - A first version with $\delta$ unknown (19 unknowns) hit the 2.8 GB cap (`runs/killq0_dlvar_s1_p65521.txt`).
-- **Symmetric Killing, rank 4** (`runs/killrank4_s1_p65521.txt`, `_pairs.txt`): 5 solutions, 1 rational, with
+- **Symmetric Killing, rank $J_-\le1$** (`runs/killodd4_*`). This is the second way the rank can drop to 4 on the
+  Killing family; the other way, rank $J_+\le2$, contains the resonant data.
+  - `fixoddr4.py` with `KILLING=1`, with $\delta,t,c$ random. It has 12 unknowns: $u$, $\ell_{GG},\ell_{FF},h_{FF},\omega_F$
+    and the high constants $h_{FFF},m_{FFF},m_{FGG},h_{FFFF}$, plus $x_1,x_2,x_3$.
+  - 9 solutions, with orbit degrees [1,1,1,6] at 65521. Every point has rank 4 and proportional quadrics; after
+    recombination the quadric and the cubic are coprime.
+  - At 65519: 9 solutions with orbit degrees [1,1,7], and the same local outcome at every point.
+  - At a rational point at each prime: $D(P)=0$ was checked, and the 15 cuts are unit. CLAIM, 2 primes.
+- **Symmetric Killing, rank $J_+\le2$** (`runs/killrank4_s1_p65521.txt`, `_pairs.txt`): 5 solutions, 1 rational, with
   $D(P)=0$ checked. The quadrics are coprime and the 15 cuts are unit. CLAIM.
 - **Resonant Killing data** (`runs/resonant_s1_p65521.txt`, `_pairs.txt`): CLAIM.
   - Equations as in M163's `resonant_exact.py`: $J_+e_+=0$ and $\Lambda^2e_+=\mu e_+$ with $\Lambda=DD(P)$, together
@@ -353,6 +362,7 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
   - `work/fixrank4.py` ($\theta$-fixed rank $J_+\le2$; `KILLING=1` for symmetric Killing);
   - `work/fixoddr4.py` (rank $J_-\le1$);
   - `work/fixq0.py` ($\theta$-fixed $q\equiv0$);
+  - `work/killq0.py` (symmetric Killing, $q\equiv0$; use `DLNUM=1`); `fixoddr4.py` with `KILLING=1` (Killing, rank $J_-\le1$);
   - `work/resonant_modp.py` (Theorem G data);
   - `work/genq0.py` (off-$\theta$ $q\equiv0$, cluster).
 - Tests and other tools:

@@ -1,4 +1,4 @@
-STATUS 13:42 | now: result.md complete (w1 pending); extra random fibre of theta-fixed q==0 | since last: Killing q==0 at 65519: 366 points local dim 1, 15 cuts unit | next: hand back by ~14:20 (w1 if it arrives)
+STATUS 13:49 | now: final sync and hand-back (w1, w2, w3 pending) | since last: Killing rank J_- <= 1 (fixoddr4 KILLING=1): all 9 points local dim 1, 15 cuts unit at both primes; second fixq0 fibre all 1373 points order 4 | next: hand back
 
 # M166 notes (the (T0) probe)
 
@@ -67,3 +67,4 @@ STATUS 13:42 | now: result.md complete (w1 pending); extra random fibre of theta
 - 65519 all-orbit runs: same outcome for all five strata (runs/*_allorbits_s1_p65519.txt).
 - Killing q==0 (killq0.py, DLNUM=1: dl random, 18 unknowns): 366 solutions [1,19,63,73,210]; every point rank 5, LS order 4; rational point D(P)=0, 15 cuts unit. dl-unknown version (19 unknowns) hit 2.8 GB.
 - Killing q==0 at 65519: 366 solutions, all rank 5 / LS order 4; 15 cuts unit.
+- Killing rank J_- <= 1 (KILLING=1 fixoddr4.py): 9 solutions ([1,1,1,6] / [1,1,7]); all points local dim 1 (recombined quadric+cubic); D(P) = 0 and 15 cuts unit at a rational point at 65521 and 65519.
