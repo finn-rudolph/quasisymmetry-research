@@ -1,4 +1,4 @@
-STATUS 22:06 | now: writing result.md | since last: Part 2 done (part2.md: no shortening; D-regular t=0 primes are cheap at the generic (t,s) prime, Lo_s and III_s open) | next: result.md, sync, end
+STATUS 22:12 | DONE: result.md written | since last: Part 1 certificate (3 engines), Part 2 verdict | next: none (lane ended)
 
 # M164 notes
 
@@ -37,3 +37,7 @@ STATUS 22:06 | now: writing result.md | since last: Part 2 done (part2.md: no sh
   X78 R.3 for 1<w<=2) -- only C8 section 1 re-imported, not wall_exceptional / bounded_speed_divisor; T_inf
   (x-pole, Dt/t dominant) closes by [b400eeac]; Lo_s (Ds pole, X finite) and III_s (x-pole, Ds >= Dt/t) are OPEN
   and new (layer analyses with parameters lambda, q, X^2 = h_F). Stop rule applied. Evidence: reading, no computation.
+
+## End (22:12)
+- result.md written. Exploration scripts kept for the record: cert/plane.py, explore2.py, explore3.py (they found
+  the structure); the certificate is G_cert.py + the two re-checks.
