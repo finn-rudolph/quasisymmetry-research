@@ -1,4 +1,4 @@
-STATUS 20:58 | now: n0.tex/n0.pdf written (8 pp), checking; then result.md | since last: verify.py rerun with stamps (62 s), text compiled clean | next: proofread, result.md, sync
+STATUS 21:05 | now: result.md drafted; a sub-agent reads n0.tex against the sources (fresh eyes) | since last: n0.tex/pdf 8 pp clean | next: apply its findings, final sync
 
 # M165 notes (N = 0 as a readable text)
 
