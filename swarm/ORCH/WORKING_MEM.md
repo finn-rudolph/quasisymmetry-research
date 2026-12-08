@@ -16,7 +16,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   amendments through the statement writer): the user, 8 Dec: rules wait for tomorrow. Lean toolchain installed
   (the user's go): HOWTO, Lean.
 - **M166** (the (T0) probe, S4 FU3; the user's go 8 Dec): RUNNING since 10:58, Opus xhigh, cores 0-3, 3 GB, 3 h
-  (ends 13:58), cluster available; the user (10:29): not strict with memory and kill criterion, but no giant jobs
+  (ends 14:43: extended by 45 min, the user, after a suspend), cluster available; the user (10:29): not strict with memory and kill criterion, but no giant jobs
   instead of thinking. Brief writer's first test: no jumped fibre at the radial model, free fall, random kappa (CLAIM).
 - **R18** closed 7 Dec 22:59; M163 ended and reviewed (`rounds/R19/LANES.md`); S4 ended 09:57
   (`rounds/R19/strategy/strategy.tex`; candidates S4-1 to S4-6). Leftovers and merge items: `rounds/R19/LANES.md`,

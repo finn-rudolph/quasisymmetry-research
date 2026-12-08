@@ -138,7 +138,7 @@ says nothing about $\mathcal F\cap\mathcal E_0$.
 
 ## Setup
 
-- Development lane in the repository: Claude Opus, effort xhigh, 3 h from 2026-12-08 10:58 (orchestrator, at launch). Locally cores 0-3, through `swarm/sw run`;
+- Development lane in the repository: Claude Opus, effort xhigh, 3 h from 2026-12-08 10:58 (orchestrator, at launch); extended by 45 min to 14:43 (the user: the workstation was suspended). Locally cores 0-3, through `swarm/sw run`;
   the pair test fits in 3 GB.
 - The cluster (`rules/LANE.md`, Cluster) is available and is not rationed by this brief. Large-memory jobs are
   allowed, with no fixed floor.
