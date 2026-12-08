@@ -1,4 +1,4 @@
-STATUS 21:18 | now: done; final sync and hand-back | since last: sub-agent fresh read of n0.tex: 6 errors (none in the main chain) and 15 minor points, all fixed; PDF 9 pp incl. notation | next: none
+STATUS 21:14 | now: done; final sync and hand-back | since last: sub-agent fresh read of n0.tex: 6 errors (none in the main chain) and 15 minor points, all fixed; PDF 9 pp incl. notation | next: none
 
 # M165 notes (N = 0 as a readable text)
 
