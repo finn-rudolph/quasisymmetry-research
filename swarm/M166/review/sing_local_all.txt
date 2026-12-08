@@ -1,0 +1,84 @@
+# Referee, 8 Dec: swarm/M166/review/sing_local.py at the lane's planted F_p-rational points (Singular 4.4.1, own loader
+# of the text rows, own D). rank10 = rank of the 9x10 Jacobian with t*ti-1, c*ci-1, d*di-1 (lane's rank J = rank10 - 3).
+# HS(k) = dim O/(I + m^k), k = 1..7. localdim = dim(std(I)) in ds (Mora), only where it fits in 3.5 GB.
+# Expected: curve germ, rank 5, multiplicity 4: 1,3,6,10,14,18,22; surface germ at rank 5: 1,3,6,10,15,21,28;
+# rank 4, two coprime quadrics: 1,4,8,12,16,20,24; rank 4, quadric + cubic coprime: 1,4,9,15,21,27,33; smooth curve: 1,2,..,7.
+fixq0_s1_p65521: OK; script sha256 0ee7872cfe5fb1c6; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.73 GB
+fixq0_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+fixq0_s1_p65521: rank10 = 8
+fixq0_s1_p65521: HS = 1,3,6,10,14,18,22
+fixq0_s1_p65521: localdim = 1
+killq0_s1_p65521: OK; script sha256 851af6c2df90985e; Singular 4.4.1 /usr/bin/Singular; 2.5 s; peak 0.73 GB
+killq0_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+killq0_s1_p65521: rank10 = 8
+killq0_s1_p65521: HS = 1,3,6,10,14,18,22
+killq0_s1_p65521: localdim = 1
+killq0_s1_p65519: OK; script sha256 045cdb5d0a53df7b; Singular 4.4.1 /usr/bin/Singular; 2.5 s; peak 0.73 GB
+killq0_s1_p65519: at_P = 0,0,0,0,0,0,0,0,0
+killq0_s1_p65519: rank10 = 8
+killq0_s1_p65519: HS = 1,3,6,10,14,18,22
+killq0_s1_p65519: localdim = 1
+fixoddr4_s1_p65521: OK; script sha256 ad6b307b3f08c12a; Singular 4.4.1 /usr/bin/Singular; 2.8 s; peak 0.73 GB
+fixoddr4_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+fixoddr4_s1_p65521: rank10 = 7
+fixoddr4_s1_p65521: HS = 1,4,9,15,21,27,33
+fixoddr4_s1_p65519: OK; script sha256 3cbf84282e48f29d; Singular 4.4.1 /usr/bin/Singular; 2.7 s; peak 0.62 GB
+fixoddr4_s1_p65519: at_P = 0,0,0,0,0,0,0,0,0
+fixoddr4_s1_p65519: rank10 = 7
+fixoddr4_s1_p65519: HS = 1,4,9,15,21,27,33
+fixoddr4_s2_p65521: OK; script sha256 2a04475655fc9f4d; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.62 GB
+fixoddr4_s2_p65521: at_P = 0,0,0,0,0,0,0,0,0
+fixoddr4_s2_p65521: rank10 = 7
+fixoddr4_s2_p65521: HS = 1,4,9,15,21,27,33
+fixrank4_s1_p65521: OK; script sha256 97e59acf23ef84d6; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.69 GB
+fixrank4_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+fixrank4_s1_p65521: rank10 = 7
+fixrank4_s1_p65521: HS = 1,4,8,12,16,20,24
+killrank4_s1_p65521: OK; script sha256 b2d87b0b8ecacf40; Singular 4.4.1 /usr/bin/Singular; 2.7 s; peak 0.69 GB
+killrank4_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+killrank4_s1_p65521: rank10 = 7
+killrank4_s1_p65521: HS = 1,4,8,12,16,20,24
+killodd4_s1_p65521: OK; script sha256 8bcb1169fdf570e0; Singular 4.4.1 /usr/bin/Singular; 2.7 s; peak 0.73 GB
+killodd4_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+killodd4_s1_p65521: rank10 = 7
+killodd4_s1_p65521: HS = 1,4,9,15,21,27,33
+killodd4_s1_p65519: OK; script sha256 81d8c83c61e4e871; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.73 GB
+killodd4_s1_p65519: at_P = 0,0,0,0,0,0,0,0,0
+killodd4_s1_p65519: rank10 = 7
+killodd4_s1_p65519: HS = 1,4,9,15,21,27,33
+resonant_s1_p65521: OK; script sha256 ea4954969fc6dd17; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.69 GB
+resonant_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+resonant_s1_p65521: rank10 = 7
+resonant_s1_p65521: HS = 1,4,8,12,16,20,24
+resonant_s1_p65519: OK; script sha256 a8784a592e3b541d; Singular 4.4.1 /usr/bin/Singular; 2.6 s; peak 0.69 GB
+resonant_s1_p65519: at_P = 0,0,0,0,0,0,0,0,0
+resonant_s1_p65519: rank10 = 7
+resonant_s1_p65519: HS = 1,4,8,12,16,20,24
+fixrank3_s1_p65521: OK; script sha256 6c8c2a625393ef05; Singular 4.4.1 /usr/bin/Singular; 3.6 s; peak 0.69 GB
+fixrank3_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+fixrank3_s1_p65521: rank10 = 6
+fixrank3_s1_p65521: HS = 1,5,12,20,28,36,44
+fixrank3_s1_p65519: OK; script sha256 5e73e44586c79bd0; Singular 4.4.1 /usr/bin/Singular; 3.5 s; peak 0.69 GB
+fixrank3_s1_p65519: at_P = 0,0,0,0,0,0,0,0,0
+fixrank3_s1_p65519: rank10 = 6
+fixrank3_s1_p65519: HS = 1,5,12,20,28,36,44
+polar_a_s1_p65521: OK; script sha256 d50936df293ecbf0; Singular 4.4.1 /usr/bin/Singular; 2.5 s; peak 0.73 GB
+polar_a_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+polar_a_s1_p65521: rank10 = 9
+polar_a_s1_p65521: HS = 1,2,3,4,5,6,7
+polar_a_s1_p65521: localdim = 1
+polar_b_s1_p65521: OK; script sha256 175191cd13f74fb4; Singular 4.4.1 /usr/bin/Singular; 2.5 s; peak 0.73 GB
+polar_b_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+polar_b_s1_p65521: rank10 = 9
+polar_b_s1_p65521: HS = 1,2,3,4,5,6,7
+polar_b_s1_p65521: localdim = 1
+polar_b_s1_p65519: OK; script sha256 d325f32655790855; Singular 4.4.1 /usr/bin/Singular; 2.5 s; peak 0.71 GB
+polar_b_s1_p65519: at_P = 0,0,0,0,0,0,0,0,0
+polar_b_s1_p65519: rank10 = 9
+polar_b_s1_p65519: HS = 1,2,3,4,5,6,7
+polar_b_s1_p65519: localdim = 1
+polar_b2_s1_p65521: OK; script sha256 c4950aba54ef8b76; Singular 4.4.1 /usr/bin/Singular; 2.5 s; peak 0.73 GB
+polar_b2_s1_p65521: at_P = 0,0,0,0,0,0,0,0,0
+polar_b2_s1_p65521: rank10 = 9
+polar_b2_s1_p65521: HS = 1,2,3,4,5,6,7
+polar_b2_s1_p65521: localdim = 1

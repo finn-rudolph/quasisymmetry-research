@@ -1,0 +1,73 @@
+# CONE=5: T = initial forms of degree <= 4 of std(I + m^5) in ds; cone_dim_bound = dim V(T) >= dim_P Z (cone_gen_degrees starts with a dummy 0)
+fixq0_s1_p65521: OK; script sha256 6317b02230e907db; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+fixq0_s1_p65521: rank10 = 8
+fixq0_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,1,4
+fixq0_s1_p65521: cone_dim_bound = 1
+killq0_s1_p65521: OK; script sha256 e419243efd750e20; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+killq0_s1_p65521: rank10 = 8
+killq0_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,1,4
+killq0_s1_p65521: cone_dim_bound = 1
+killq0_s1_p65519: OK; script sha256 41821d8b65e2d0a5; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+killq0_s1_p65519: rank10 = 8
+killq0_s1_p65519: cone_gen_degrees = 0,1,1,1,1,1,1,1,1,4
+killq0_s1_p65519: cone_dim_bound = 1
+fixoddr4_s1_p65521: OK; script sha256 3d28ce9ac9ba548a; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+fixoddr4_s1_p65521: rank10 = 7
+fixoddr4_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,3,4
+fixoddr4_s1_p65521: cone_dim_bound = 1
+fixoddr4_s1_p65519: OK; script sha256 b2e79a2772f7329e; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.07 GB
+fixoddr4_s1_p65519: rank10 = 7
+fixoddr4_s1_p65519: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,3,4
+fixoddr4_s1_p65519: cone_dim_bound = 1
+fixoddr4_s2_p65521: OK; script sha256 8040874cf4cec210; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.07 GB
+fixoddr4_s2_p65521: rank10 = 7
+fixoddr4_s2_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,3,4
+fixoddr4_s2_p65521: cone_dim_bound = 1
+fixrank4_s1_p65521: OK; script sha256 86afe3d1d917c4ef; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+fixrank4_s1_p65521: rank10 = 7
+fixrank4_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,2,3
+fixrank4_s1_p65521: cone_dim_bound = 1
+killrank4_s1_p65521: OK; script sha256 2fd2262f8e989ee5; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+killrank4_s1_p65521: rank10 = 7
+killrank4_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,2,3
+killrank4_s1_p65521: cone_dim_bound = 1
+killodd4_s1_p65521: OK; script sha256 fa19330530fc7d23; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+killodd4_s1_p65521: rank10 = 7
+killodd4_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,3,4
+killodd4_s1_p65521: cone_dim_bound = 1
+killodd4_s1_p65519: OK; script sha256 4b3dc6f6488aa99e; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+killodd4_s1_p65519: rank10 = 7
+killodd4_s1_p65519: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,3,4
+killodd4_s1_p65519: cone_dim_bound = 1
+resonant_s1_p65521: OK; script sha256 0bc1ec8bb139ec42; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+resonant_s1_p65521: rank10 = 7
+resonant_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,2,3
+resonant_s1_p65521: cone_dim_bound = 1
+resonant_s1_p65519: OK; script sha256 c16fe0ef46013d13; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+resonant_s1_p65519: rank10 = 7
+resonant_s1_p65519: cone_gen_degrees = 0,1,1,1,1,1,1,1,2,2,3
+resonant_s1_p65519: cone_dim_bound = 1
+fixrank3_s1_p65521: OK; script sha256 15d4ffe033027f6b; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+fixrank3_s1_p65521: rank10 = 6
+fixrank3_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,2,2,2,3,3,4
+fixrank3_s1_p65521: cone_dim_bound = 1
+fixrank3_s1_p65519: OK; script sha256 79d0104387c2dc30; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.08 GB
+fixrank3_s1_p65519: rank10 = 6
+fixrank3_s1_p65519: cone_gen_degrees = 0,1,1,1,1,1,1,2,2,2,3,3,4
+fixrank3_s1_p65519: cone_dim_bound = 1
+polar_a_s1_p65521: OK; script sha256 15d00ee306f996bd; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.08 GB
+polar_a_s1_p65521: rank10 = 9
+polar_a_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,1,1
+polar_a_s1_p65521: cone_dim_bound = 1
+polar_b_s1_p65521: OK; script sha256 383a6db88e9d0a7d; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.08 GB
+polar_b_s1_p65521: rank10 = 9
+polar_b_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,1,1
+polar_b_s1_p65521: cone_dim_bound = 1
+polar_b_s1_p65519: OK; script sha256 7ec495a1cbf3ace8; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.08 GB
+polar_b_s1_p65519: rank10 = 9
+polar_b_s1_p65519: cone_gen_degrees = 0,1,1,1,1,1,1,1,1,1
+polar_b_s1_p65519: cone_dim_bound = 1
+polar_b2_s1_p65521: OK; script sha256 acaba5cbcfd85a3c; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.08 GB
+polar_b2_s1_p65521: rank10 = 9
+polar_b2_s1_p65521: cone_gen_degrees = 0,1,1,1,1,1,1,1,1,1
+polar_b2_s1_p65521: cone_dim_bound = 1

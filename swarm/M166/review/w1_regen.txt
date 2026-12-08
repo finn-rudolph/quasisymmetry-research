@@ -1,0 +1,8 @@
+killrank4_1_65519: KAPPA, P and planting input hashes IDENTICAL to the w1 output
+RESULT pair (t,c) = (19691, 39897): UNIT  [0.6 s; peak 0.12 GB]
+polar_a_1_65519: KAPPA, P and planting input hashes IDENTICAL to the w1 output
+RESULT pair (t,c) = (19691, 39897): UNIT  [0.7 s; peak 0.12 GB]
+gksym_2_65521: KAPPA, P and planting input hashes IDENTICAL to the w1 output
+RESULT pair (t,c) = (9653, 33464): UNIT  [0.4 s; peak 0.07 GB]
+ff_1_65519: KAPPA, P and planting input hashes IDENTICAL to the w1 output
+RESULT pair (t,c) = (19691, 39897): UNIT  [0.5 s; peak 0.09 GB]

@@ -1,0 +1,9 @@
+OK; script sha256 18977e19fb4a915f; Singular 4.4.1 /usr/bin/Singular; 21.6 s; peak 0.06 GB
+dim V(top forms) in C^5 (a,u,v,e,G): 3
+number of minimal primes: 4
+component 1: dim 2; G-part 0; gens u,aG-12v,6v2+eG,av+2e
+component 2: dim 2; G-part 0; gens v,aG-12u,6u2-eG,au-2e
+component 3: dim 3; G-part 0; gens a,uv+v2+e
+component 4: dim 3; G-part 0; gens a,u2+uv-e
+
+EXIT 0

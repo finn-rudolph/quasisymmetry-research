@@ -1,0 +1,16 @@
+orbits of fixq0.py seed 1 p 65521 num {'dl': 8806, 'hF': 37304, 'hFF': 55538, 'omF': 52578, 'omG': 0, 'lFG': 0, 'mFFG': 0, 'mGGG': 0, 't': 16717, 'c': 7728}
+ORBIT degree 1 (phi [12957, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 8 | HS 1,3,6,10,14,18 | cone_dim_bound 1 | 1.8 s
+ORBIT degree 1 (phi [31532, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 8 | HS 1,3,6,10,14,18 | cone_dim_bound 1 | 1.8 s
+ORBIT degree 1 (phi [38668, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 8 | HS 1,3,6,10,14,18 | cone_dim_bound 1 | 1.8 s
+ORBIT degree 2 (phi [65215, 37011, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 8 | HS 1,3,6,10,14,18 | cone_dim_bound 1 | 2.1 s
+ORBIT degree 3 (phi [58375, 21150, 41874, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 8 | HS 1,3,6,10,14,18 | cone_dim_bound 1 | 2.5 s
+orbits of fixrank4.py seed 1 p 65521 num {'dl': 8806, 'hF': 37304, 'hFF': 55538, 'omF': 52578, 'omG': 0, 'lFF': 4136, 'lFG': 0, 'mFFG': 0, 'mGGG': 0, 't': 7728, 'c': 32469}
+ORBIT degree 2 (phi [19678, 55676, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,8,12,16,20 | cone_dim_bound 1 | 2.2 s
+ORBIT degree 5 (phi [32736, 49108, 8429, 4340, 50059, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,8,12,16,20 | cone_dim_bound 1 | 3.9 s
+orbits of fixoddr4.py seed 1 p 65521 num {'dl': 8806, 'hF': 37304, 'hFF': 55538, 'omF': 52578, 'omG': 0, 'lFG': 0, 'mFFG': 0, 'mGGG': 0, 't': 16717, 'c': 7728}
+ORBIT degree 1 (phi [1219, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,9,15,21,27 | cone_dim_bound 1 | 1.8 s
+ORBIT degree 1 (phi [27249, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,9,15,21,27 | cone_dim_bound 1 | 1.8 s
+ORBIT degree 1 (phi [32769, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,9,15,21,27 | cone_dim_bound 1 | 1.8 s
+ORBIT degree 1 (phi [46378, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,9,15,21,27 | cone_dim_bound 1 | 1.8 s
+ORBIT degree 2 (phi [44631, 60579, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,9,15,21,27 | cone_dim_bound 1 | 2.2 s
+ORBIT degree 4 (phi [37719, 46935, 1987, 26595, 1]): at_P 0,0,0,0,0,0,0,0,0 | rank10 7 | HS 1,4,9,15,21,27 | cone_dim_bound 1 | 3.3 s

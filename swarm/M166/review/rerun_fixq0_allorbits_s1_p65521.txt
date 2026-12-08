@@ -1,0 +1,15 @@
+attempt 0: 26 equations, terms [9, 13, 13, 22, 15, 15, 21, 22, 21, 22, 35, 33, 33, 32, 32, 31, 88, 91, 91, 56, 55, 54, 34, 232, 280, 203], degrees [3, 4, 4, 5, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 5, 5, 5, 4, 7, 7, 7]; build 4.6 s
+SOLUTIONS (solve, dimension 0, degree 1373); input sha256 2fe2e526b23bc271; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 19.8 s; peak 0.71 GB
+  1373 solutions (with multiplicity 1373); Galois orbit degrees [1, 1, 1, 2, 3, 13, 16, 24, 54, 1258]; F_p-rational: 3
+ORBIT degree 1: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.5 s]
+ORBIT degree 1: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.6 s]
+ORBIT degree 1: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.5 s]
+ORBIT degree 2: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.6 s]
+ORBIT degree 3: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.6 s]
+ORBIT degree 13: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.7 s]
+ORBIT degree 16: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.7 s]
+ORBIT degree 24: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [1.9 s]
+ORBIT degree 54: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [2.5 s]
+ORBIT degree 1258: rank J = 5; Lyapunov-Schmidt first nonzero order 4 (zero/nonzero by order from 2: [0, 0, 1]) -> dim_P Z = 1  [107.6 s]
+ALLORBITS done
+EXIT 0

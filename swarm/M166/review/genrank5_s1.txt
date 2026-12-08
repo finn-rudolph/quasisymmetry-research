@@ -1,0 +1,24 @@
+attempt 0: 7 equations in 7 unknowns; degrees [5, 5, 5, 5, 4, 4, 3]; terms [58, 53, 53, 59, 40, 40, 29]; build 1.4 s
+SOLUTIONS (solve, dimension 0, degree 176); input sha256 15a771a273b7a29f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+  176 solutions (with multiplicity 176); Galois orbit degrees [2, 14, 18, 30, 112]; F_p-rational: 0
+attempt 1: 7 equations in 7 unknowns; degrees [5, 5, 5, 5, 4, 4, 3]; terms [58, 53, 53, 59, 40, 40, 29]; build 2.8 s
+SOLUTIONS (solve, dimension 0, degree 176); input sha256 6af08a6b1a958071; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.07 GB
+  176 solutions (with multiplicity 176); Galois orbit degrees [1, 2, 6, 81, 86]; F_p-rational: 1
+KAPPA dl=58545 hF=54773 hFF=25547 hFFF=9258 hFFFF=56981 omF=9917 omG=28362 lFF=39810 lFG=49957 lGG=50277 mFFF=18491 mFFG=45366 mFGG=44836 mGGG=46240
+P t=24879 c=51690 d=13760 a=6152 u=31973 v=1858 e=61818
+  generators at P: [0, 0, 0, 0, 0, 0]
+LOCAL {'rank': 5, 'q': (47416, 2747, 31739), 'qdet': 39002}
+LS direction 1: (2, [414])
+LS direction 2: (2, [47180])
+attempt 0: 7 equations in 7 unknowns; degrees [5, 5, 5, 5, 4, 4, 3]; terms [58, 53, 53, 59, 40, 40, 29]; build 1.3 s
+SOLUTIONS (solve, dimension 0, degree 176); input sha256 5e561a7a671131d3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+  176 solutions (with multiplicity 176); Galois orbit degrees [2, 2, 6, 6, 15, 15, 130]; F_p-rational: 0
+attempt 1: 7 equations in 7 unknowns; degrees [5, 5, 5, 5, 4, 4, 3]; terms [58, 53, 53, 59, 40, 40, 29]; build 2.8 s
+SOLUTIONS (solve, dimension 0, degree 176); input sha256 411d47b87d33fecb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.07 GB
+  176 solutions (with multiplicity 176); Galois orbit degrees [1, 1, 1, 3, 44, 126]; F_p-rational: 3
+KAPPA dl=58545 hF=54773 hFF=25547 hFFF=2069 hFFFF=39484 omF=58780 omG=28362 lFF=39810 lFG=49957 lGG=50277 mFFF=32255 mFFG=42898 mFGG=53487 mGGG=24608
+P t=24879 c=51690 d=13760 a=6152 u=31973 v=1858 e=19708
+  generators at P: [0, 0, 0, 0, 0, 0]
+LOCAL {'rank': 5, 'q': (16193, 18094, 25328), 'qdet': 58490}
+LS direction 1: (2, [50469])
+LS direction 2: (2, [40328])

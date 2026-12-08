@@ -1,0 +1,21 @@
+kappa: {'dl': 52578, 'hF': 50518, 'hFF': 23226, 'hFFF': 61123, 'hFFFF': 43619, 'omF': 50328, 'omG': 0, 'lFF': 41582, 'lFG': 0, 'lGG': 22832, 'mFFF': 52145, 'mFFG': 0, 'mFGG': 43547, 'mGGG': 0}
+P: {'t': 8806, 'c': 37304, 'd': 28215, 'a': 43212, 'u': 2727, 'v': 62792, 'e': 0}
+generators at P: [0, 0, 0, 0, 0, 0]
+generators mod 65519 built in 0.2 s; terms [369, 1078, 1072, 2698, 2678, 2671]
+RESULT pair (t,c) = (19691, 39897): UNIT  [0.5 s; peak 0.12 GB]
+RESULT pair (t,d) = (31322, 18365): UNIT  [0.4 s; peak 0.12 GB]
+RESULT pair (t,a) = (32419, 23923): UNIT  [2.1 s; peak 0.30 GB]
+RESULT pair (t,u) = (1878, 17750): UNIT  [2.9 s; peak 0.38 GB]
+RESULT pair (t,v) = (52070, 18879): UNIT  [2.7 s; peak 0.38 GB]
+RESULT pair (c,d) = (55975, 28502): UNIT  [0.6 s; peak 0.11 GB]
+RESULT pair (c,a) = (10560, 3149): UNIT  [2.0 s; peak 0.28 GB]
+RESULT pair (c,u) = (37914, 53536): UNIT  [2.9 s; peak 0.42 GB]
+RESULT pair (c,v) = (2855, 43904): UNIT  [2.7 s; peak 0.35 GB]
+RESULT pair (d,a) = (16263, 14581): UNIT  [1.8 s; peak 0.32 GB]
+RESULT pair (d,u) = (12550, 50327): UNIT  [2.6 s; peak 0.35 GB]
+RESULT pair (d,v) = (35057, 35174): UNIT  [2.9 s; peak 0.42 GB]
+RESULT pair (a,u) = (35377, 49555): UNIT  [14.4 s; peak 1.83 GB]
+RESULT pair (a,v) = (20781, 5599): UNIT  [14.6 s; peak 1.77 GB]
+RESULT pair (u,v) = (16520, 62384): UNIT  [16.0 s; peak 1.37 GB]
+SUMMARY: all 15 cuts UNIT
+wall 73.02 s, peak 1920712 kB

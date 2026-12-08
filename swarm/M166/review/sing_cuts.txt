@@ -1,0 +1,9 @@
+transcript swarm/M166/runs/fixq0_s1_p65521.txt p 65521 cut {'t': 16717, 'c': 7728}
+OK; script sha256 849b3b0c602e1c30; Singular 4.4.1 /usr/bin/Singular; 120.1 s; peak 0.15 GB
+NOT UNIT ; dim 0 ; vdim 2
+transcript swarm/M166/runs/fixq0_s1_p65521.txt p 65521 cut {'c': 55975, 'd': 28502}
+OK; script sha256 bc4705b333af0de2; Singular 4.4.1 /usr/bin/Singular; 183.7 s; peak 0.18 GB
+UNIT ; dim -1 ; vdim 0
+transcript rounds/R19/cluster_out/M166_w1/tasks/killrank4_1_65519.txt p 65519 cut {'t': 19691, 'c': 39897}
+OK; script sha256 20efc54a2e450926; Singular 4.4.1 /usr/bin/Singular; 115.2 s; peak 0.15 GB
+UNIT ; dim -1 ; vdim 0

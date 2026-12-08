@@ -1,0 +1,26 @@
+polar_a_s1_p65521.txt p 65521
+  control (DR2 -> (1+t) DR1), direction seed 1: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  control (DR2 -> (1+t) DR1), direction seed 2: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  true system: ls_test -> ('rank 6', [])
+polar_b2_s1_p65521.txt p 65521
+  control (DR2 -> (1+t) DR1), direction seed 1: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  control (DR2 -> (1+t) DR1), direction seed 2: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  true system: ls_test -> ('rank 6', [])
+fixq0_s1_p65521.txt p 65521
+  control (DR2 -> (1+t) DR1), direction seed 1: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  control (DR2 -> (1+t) DR1), direction seed 2: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  true system: ls_test -> (4, [0, 0, 60702])
+killq0_s1_p65519.txt p 65519
+  control (DR2 -> (1+t) DR1), direction seed 1: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  control (DR2 -> (1+t) DR1), direction seed 2: ls_test -> (None, [0, 0, 0, 0, 0, 0])
+  true system: ls_test -> (4, [0, 0, 42015])
+polar_a_s1_p65521 control: OK; script sha256 0e0235a36ff5ba01; Singular 4.4.1 /usr/bin/Singular; 3.1 s; peak 0.60 GB
+polar_a_s1_p65521 control: rank10 = 8
+polar_a_s1_p65521 control: HS = 1,3,6,10,15,21,28
+polar_a_s1_p65521 control: cone_gen_degrees = 0,1,1,1,1,1,1,1,1
+polar_a_s1_p65521 control: cone_dim_bound = 2
+fixq0_s1_p65521 control: OK; script sha256 1c983e931a6dfac4; Singular 4.4.1 /usr/bin/Singular; 2.8 s; peak 0.66 GB
+fixq0_s1_p65521 control: rank10 = 8
+fixq0_s1_p65521 control: HS = 1,3,6,10,15,21,28
+fixq0_s1_p65521 control: cone_gen_degrees = 0,1,1,1,1,1,1,1,1
+fixq0_s1_p65521 control: cone_dim_bound = 2

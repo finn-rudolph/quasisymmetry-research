@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 14:06.
+10:26 on 272597c. Written 8 Dec 14:30.
 
 ## Aim of round 19
 
@@ -20,12 +20,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 
   Also open: whether R19's "no proofs" allows tests of definitions and the sorry-skeleton ((N) from the four interface
   statements). Toolchain installed (HOWTO, Lean).
-- **M166** (the (T0) probe) ENDED 13:54 (`swarm/M166/result.md`). Referee running since 13:55 (Opus xhigh, cores 0-7,
-  4 GB); it has the w1 and w2 outputs and the user's decision. Cluster: w1 all unit (two primes); w2 no answer (60 GB
-  cap); w3 (32250328, 32250332) running, to the referee when it ends (`cluster_out.py`, then a message or an addendum).
+- **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
+  affected; corrections for the merge in R19's LANES.md. Cluster: w3 at 65521 no answer (60 GB); w3 at 65519 (32250332)
+  running: when it ends, `cluster_out.py M166/w3 32250328 32250332`, copy `genrank4_*.txt`, OUT row; only an answer
+  (`dim1`, cuts) goes to the referee (a454adc2d764d8ade) by SendMessage. No larger rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-7 M166's referee, 8-15 free, 16-19 the orchestrator's.
+- **Cores:** 0-15 free, 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -71,6 +72,8 @@ Rule suggestions:
   `qslib.singular.run`'s `max_rss_gb` only polls, only `sw run`'s SW_MEM_GB cap is hard (M160 referee).
 - `swarm/sw`: SW_MEM_GB takes whole numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python
   (M166). `swarm/.gitignore`: `*/scratch/` misses deeper scratch directories.
+- M166 referee's tangent-cone certificate (`swarm/M166/review/sing_local.py` with CONE=K, `sing_orbit.py`): fibre
+  dimension at a point in seconds; reusable, could go into qslib.
 - census_merge.py: assert one twist flag for all slices; census.sh: log the jets pickle's sha256 (M132, M141).
 
 ## Cluster
