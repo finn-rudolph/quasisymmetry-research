@@ -450,3 +450,186 @@ surface half was not examined.
    rows 0-8 on the chart, symbolically or at random points mod p.
 4. **Proof text.** Fold rows 0-8 into the canonical N = 0 (X89 §1-2 change in two places) and M148's Prop. 2 (E3).
    Add Lemma H'' to M145's `hierarchy.md` §5 as (16) made explicit. Both are short edits for the formalization.
+
+## Addendum (2026-12-07, from 20:50): the continuation M160-a
+
+Referee: the same, resumed; cores 8-11, 2 GB. Checked: the "M160-a" section of `result.md` (l. 231-316), `NOTES.md`
+l. 141-163, the diff `7b12a41..ce9fac9` under `swarm/M160/`, all of `dxi5/` (30 files, all in git), the lane's run
+logs `scratch/slice1.log`, `slice2.log` (not in git). Graph and statements: `N_proof_nodes.dictionary.md` ((T\*),
+forms (a), (b)), `invariant_curves_surfaces.dictionary.md`, `T_level5.dictionary.md` ([90f798f4] excludes invariant
+S with constant t, M154 REVIEW verdict 3), `KNOWN_THEOREMS.md` l. 120-128 ([c398917b]).
+
+**Headline.**
+- **Open question 2 is not settled: ACCEPTED** as an account. There is no certificate and no witness.
+- **The correction of my phrase: ACCEPTED in part.** "Transfers at once" holds only where Ξ5 is constant on S. But
+  the lane's conclusion that even a "yes" would leave the 9-row surface half open is wrong. Accepted 8-row curve facts
+  exclude the level curves at each value of h_FFFF. For orbit closures, the form (N) uses, the transfer is literally at
+  once.
+- **New (mine): open question 2 is no shortcut.** At h_F ≠ 0, given accepted 8-row facts, "DΞ5 ∈ √J on the chart"
+  is equivalent to the 9-row (T\*) on the chart. My Next step 3 is withdrawn.
+- **Screening: CLAIM, reproduced**, also on the second exporter at another prime. It is what the equation count
+  predicts and says nothing about the hard part.
+- **Review fixes 1-5: done.** Fix 5 is checked by a rerun. A few small leftovers remain (A8).
+
+### A1. The question and the differential algebra (`result.md` M160-a §1, bullets 1-2)
+
+- **Statement.** At fixed complex constants with δ ≠ 0, let J = [R0, R1, R2] in the chart ring. Then:
+  - the minimal primes of √J are differential;
+  - V(J) is the union of the irreducible D-invariant S with rows 0-8 in I(S);
+  - DΞ5 ∈ √J iff Ξ5 is a first integral on every such S.
+- **ACCEPTED.** This is standard: in a Ritt algebra (Q ⊂ ring) the radical of a differential ideal is differential,
+  and so are its minimal primes (Ritt, *Differential algebra*; Kaplansky, *An introduction to differential algebra*, ch. I).
+- **Scope.** The answer "not settled" is accurate: nothing in `dxi5/` decides the question at any profile.
+
+### A2. The levels are 8-row sets (§1, bullet 3)
+
+- **Statement.** If DΞ5 = 0 on S, each level S ∩ {Ξ5 = λ} is D-invariant and is an 8-row invariant set at
+  h_FFFF = λ, the other constants unchanged.
+- **ACCEPTED (exact, from verdict 2).**
+  - The h_FFFF coefficient of R_j is −c_j/(4t²) (j = 3..7, c_5 = 1). So R_j(λ) = R_j(h) − c_j(λ − h)/(4t²).
+  - On the level, R5(h) = (λ − h)/(4t²) by the definition of Ξ5. Lemma H'' (E_j in the ideal of rows 0-8) gives
+    R_j(h) = c_j R5(h), hence R_j(λ) = 0 for all j.
+  - The field has no h_FFFF (`M148/lane/rows/field.txt`, README), so D is the same field at λ.
+
+### A3. The correction of "every 8-row argument transfers at once" (§1, bullets 4-5)
+
+- **"At once" holds only for Ξ5 constant on S: ACCEPTED.** My Open question 2 bullet "If yes, every 8-row argument
+  transfers at once, and the 9-row (T) follows from (T)" is wrong as written for (T) over all invariant S. Where Ξ5 is
+  not constant, the 8-row statement is needed one dimension lower, on the levels.
+- **"(T) does not exclude that directly; [c398917b] would have to. So even a 'yes' would not make the 9-row surface
+  half automatic": not accepted.**
+  - Take a 9-row invariant surface S with D ≠ 0 on C(S) and a non-constant first integral Ξ5. The components of a
+    generic level are irreducible invariant curves with D ≠ 0, carrying the eight rows at the fixed constants
+    (h_FFFF = λ).
+  - [c398917b] (fixed complex constants, h_F ≠ 0, on the chart) makes t constant on each such curve. [90f798f4]
+    then excludes it: an invariant set with constant t and D ≠ 0 (T_level5 dictionary, M154 REVIEW verdict 3).
+  - Both facts hold at fixed constants, so no uniformity in h_FFFF is needed: each level has its own constants.
+  - So a "yes" would give the 9-row surface half at h_F ≠ 0 from accepted 8-row facts.
+- **Orbit closures.** Let S be the Zariski closure of one orbit γ: form (a) of (T\*), the form the composition for
+  (N) uses (`N_proof_nodes.dictionary.md`). A first integral is constant along γ, hence on S. There the transfer is
+  literally at once, curves included.
+- **Correct statement of my sentence.** If yes, the 9-row (T\*) follows from the 8-row (T\*) = (T) with [c398917b]
+  and [90f798f4], applied at every complex value of h_FFFF. For orbit closures this is direct; for general S it goes
+  through the levels.
+
+### A4. Open question 2 is equivalent to the 9-row (T\*) on the chart (referee's own)
+
+- **Statement.** Fix complex constants with δ h_F ≠ 0. Assume the 8-row (T\*) at every complex value of h_FFFF, the
+  other constants fixed: (T) for dim ≥ 2 (all complex profiles, [a282cf5c]), [c398917b] and [90f798f4] for curves.
+  Then the following are equivalent on the chart:
+  1. DΞ5 ∈ √J;
+  2. D vanishes on V(J), i.e. every 9-row invariant set on the chart consists of equilibria;
+  3. there is no irreducible D-invariant S of dimension ≥ 1 with rows 0-8 in I(S) and D ≠ 0 on C(S) (the 9-row
+     (T\*) on the chart).
+- **Proof.**
+  - 2 ⟺ 3: the components of V(J) are invariant (A1).
+  - 2 ⟹ 1: DΞ5 = Σ_x (∂Ξ5/∂x) D(x) vanishes wherever D does; then use the Nullstellensatz.
+  - 1 ⟹ 2: let S be a component of V(J) with D ≠ 0 on C(S). Ξ5 is a first integral on S.
+    - If Ξ5 is constant on S, S is an 8-row set at h_FFFF = Ξ5|_S, excluded by (T) (dim ≥ 2) or by [c398917b] and
+      [90f798f4] (dim 1).
+    - Otherwise dim S ≥ 2: on a curve with D ≠ 0 a first integral is constant. The generic levels have
+      components of dimension dim S − 1 ≥ 1 with D ≠ 0, 8-row at λ (A2), excluded likewise.
+- **Grade: accepted in outline** (my argument, from accepted nodes only). A second reader should confirm two things:
+  that the hypotheses of [c398917b] (chart form, k ≠ 0) hold for level curves, and that [90f798f4] holds at complex
+  h_FFFF.
+- **Consequences.**
+  - Open question 2 is not a shortcut to Open question 1: it restates the 9-row (T\*) on the chart. The lane's
+    "Finding it is the same problem as proving the 9-row (T) there" is right, and is in fact an equivalence. My Next
+    step 3 ("Open question 2 first. It might settle 1 in one stroke") is withdrawn.
+  - A smaller equivalent target. Verdict 10 accepts [90f798f4] with {C3, W11, H03, W12, W21}. Then 2 ⟺ Dt ∈ √J,
+    i.e. 2a − 2c − 2d + δt ∈ √J (t is a unit): t is then constant on every orbit in V(J), and [90f798f4] forces
+    D = 0 there. This target is linear instead of DΞ5's 7783 terms, but the difficulty lies in J, not in the target.
+
+### A5. The screening (§2, §3): CLAIM, reproduced
+
+- **Statement.** At four random profiles (seeds 1-4) and at the Q = 0 family's profile, mod 32003, rows 0-8 have no
+  common zero on the chart over the lines (c, d) = (5, 7), (t, c) = (3, 5), (t, d) = (3, 7) (seed 4: (11, −13),
+  (−7, 17)). Hence, at these profiles, the position image of V(rows 0-8) has dimension ≤ 1: every 9-row invariant
+  set lies over a curve of positions or is an equilibrium.
+  - Seed 4 has only two of the three lines (no (t, d) slice in `dxi5/`), so the dimension bound is shown at four
+    profiles (seeds 1-3 and the Q = 0 profile), not five as `rounds/R18/LANES.md` has it.
+- **Reruns** (`review/rerun_dxi5.txt`).
+  - The lane's slices cd at seed 1 (29.5 s) and td at the Q = 0 profile (17.5 s) give the same script hashes and
+    outputs.
+  - The transcripts do not record the command. I reconstructed the arguments of all 13 slice transcripts from their
+    script hashes (`SLICE`, `VARS0`, `VARS` as in `scratch/slice1.log`). Every target ring keeps all remaining
+    variables, so no `imap` sends a variable to 0. The unit ideals are not an artefact of the set-up.
+  - `sizes.sing` at seed 1: R0 479, R1 1414, R2 1405, DΞ5 7783 terms, as stated.
+- **Second exporter** (`review/dxi5_indep.py`, transcripts `review/dxi5_indep_*.txt`). It uses X88's `raw.py` via
+  `X89/review/indep_rows.py`, δ = 1, charged derivatives (same ideal), my own Singular script with an explicit `map`,
+  mod 1000003, with a control (rows 0, 3, 6 and two random linear forms: finite and nonempty).
+  - Random profile (seed 1), line (c, d) = (5, 7): rows 0-8 give (1) in 80 s (0.31 GB). Control: vdim 209.
+  - Random profile (seed 3), line (t, c) = (−4, 9): (1) in 81 s. Control: vdim 195.
+  - Q = 0 profile (other random l_GG, h_FFFF, m_GGG), lines (c, d) = (−3, 8) and (t, d) = (6, −11): (1) in 78 s and
+    86 s. Controls: vdim 207, 195.
+  - Random profile (seed 2), a random line with t, c, d all moving (one line meets every surface of positions):
+    timeout at 900 s (0.69 GB), not decided. Dense substitutions are much heavier than axis lines.
+  - So the lane's emptiness on axis lines reproduces on independent rows, another prime and other points.
+- **Equilibria: ACCEPTED (exact).** From `field.txt`, Dt = Dc = Dd = 0 gives a = c + d − δt/2, u = 2(d − c) − δt and
+  v = 2(c − d) + δt. Then D_u − D_v = 2η − u² + v² fixes η. So S over a point of positions is a point.
+- **Grade: CLAIM (screening).** It holds mod p, at chosen points. "A surface of positions dominates a coordinate plane,
+  so it meets the chosen line" is a genericity assumption about the line.
+- **What it means.** On each slice there are 9 equations in 5 unknowns; on the full chart, 9 in 7. Emptiness of the
+  slices is the generic expectation from the count. It shows the rows are not degenerate there, not that the system
+  is "very rigid" in any further sense. The hard cases are the special profiles and invariant sets over position
+  curves, which nothing in `dxi5/` reached (one-coordinate slices: all runs stopped).
+- **Wording.**
+  - "They do not exclude curves over position curves" (§2, Consequence) should read "invariant sets over position
+    curves". D_t, D_c, D_d do not involve η, so a surface fibred over a position curve is not excluded by tangency.
+  - "DΞ5 ∈ √J there vacuously: 1 ∈ √J, up to equilibria": equilibria are no exception, since DΞ5 vanishes where D
+    does (A4, 2 ⟹ 1).
+
+### A6. The Q = 0 family (§3): ACCEPTED
+
+- "Ξ5 is a first integral of rows 0-8" is false on a state space containing Q = 0 (verdict 9), and not refuted on
+  the chart. The family has c = d = 0, since Q ≡ 0.
+- The profile in `dxi5/` matches `dom/q0_family.py`. Its h_F = 0 is right: the family has a = 0, and
+  D_a = −a² − 2cδt + h_F at c = 0 then needs h_F = 0.
+
+### A7. §4, for the 9-row curve leaves: ACCEPTED
+
+- "There is no shortcut through a first integral" is right, and by A4 for a structural reason.
+- The list of what remains matches verdict 10: alt1_R1 over Q, M155-format certificates for the six alt1 finite
+  charts, alternative 2, and alternative 3 (finite and first exponent).
+
+### A8. The fixes of the review's errors (§5 of the M160-a section)
+
+- **Error 1:** done. The headline (l. 12-14) and §5 (T₄) now state the substitution argument, with "nothing was
+  rerun" and "the q_j are not stored".
+- **Errors 2-3:** done. The §3 curve-leaves row, the headline, §5 and §6 name alternative 2 and the open set {alt1_R1
+  over Q, alt2, alt3}.
+- **Error 4:** done. No other occurrence of the wrong sign in `swarm/M160/`.
+- **Error 5:** done. Rerun: `wall9_normal.py` without an argument reproduces `wall9_normal.txt` (5 s; header line
+  and timings ignored).
+- **Leftovers (minor):**
+  - `result.md` l. 152 ("sub-agent reading, not rerun") and l. 202 ("(reading)") still describe the alt1
+    first-exponent charts as a reading, while l. 117 cites verdict 8, which checked the certificates.
+  - The `dxi5/` transcripts do not record their command lines (reconstructed above); `sizes.sing` has no transcript.
+  - Not the lane's: the orchestrator's line in `rounds/R18/LANES.md` calls the Q = 0 family "verdict 8's family". It
+    is verdict 9.
+
+### Relation to the graph (addendum)
+
+- Nothing in the graph changes. M160-a proves nothing new about (T), (N) or the rows.
+- **Open question 2 of this review is replaced by:**
+  > **9-row (T\*) on X88's chart (open).** Fix complex constants with δ h_F ≠ 0. Is every irreducible D-invariant S
+  > on the chart t c d ≠ 0 with 6H03, W12/i, W21/i (rows 0-8, orders 0-2) in I(S) a set of equilibria?
+  > Equivalent forms, given [a282cf5c], [c398917b], [90f798f4] at every complex h_FFFF:
+  > - DΞ5 ∈ √[R0, R1, R2];
+  > - Dt ∈ √[R0, R1, R2];
+  > - no 9-row invariant S of dimension ≥ 1 with D ≠ 0.
+  >
+  > (M160 REVIEW addendum A4, accepted in outline.) The threefold part is proved ((T₃), verdict 5). The rest
+  > reduces to the 9-row curve-leaf exclusions (Open question 1), with the surface parts of verdict 7 (accepted in
+  > outline). Screening mod p (M160-a): at four profiles the
+  > position image of V(rows 0-8) has dimension ≤ 1 (CLAIM).
+- In my Open question 2, the sentence "If yes, every 8-row argument transfers at once, and the 9-row (T) follows
+  from (T)" is replaced by A3's correct statement.
+
+### Next steps (addendum)
+
+- No separate lane for open question 2: by A4 it is the 9-row (T\*) itself. The route is Next step 1 (M160-b, the
+  9-row curve leaves).
+- If a membership test is ever tried, use Dt ∈ √J (A4) at the Q = 0 profile and at other profiles where 8-row
+  objects exist. Use one-coordinate slices on the cluster, since 2 GB does not reach them.
+- In future transcripts, record the command line (here the slice arguments had to be reconstructed from hashes).

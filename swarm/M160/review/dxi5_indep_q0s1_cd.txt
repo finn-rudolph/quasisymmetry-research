@@ -1,0 +1,8 @@
+=== dxi5_indep.py 1000003 1 cd:-3:8 q0
+profile (delta = 1): {'hF': 0, 'hFF': 0, 'hFFF': 0, 'hFFFF': 18, 'omF': '17/4', 'omG': 0, 'lFF': '-73/16', 'lFG': 0, 'lGG': -25, 'mFFF': '317/32', 'mFFG': 0, 'mFGG': 125, 'mGGG': 20}
+rows 0-8 specialised mod 1000003: term counts [304, 857, 2094, 862, 2100, 4606, 857, 2095, 4600] [0s]
+line (t, c, d) = s, -3, 8
+OK; script sha256 f2e2aed91643acea; Singular 4.4.1 /usr/bin/Singular; 78.3 s; peak 0.31 GB
+rows 0-8 + guard: dim -1, vdim 0, 78 s
+control rows 0, 3, 6 + two random linear forms in (a,u,v,e) + guard: dim 0, vdim 207, 0 s
+exit 0

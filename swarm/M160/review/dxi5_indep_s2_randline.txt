@@ -1,0 +1,7 @@
+=== dxi5_indep.py 1000003 2 rand
+profile (delta = 1): {'hF': 3, 'hFF': 8, 'hFFF': -4, 'hFFFF': 27, 'omF': -16, 'omG': -21, 'lFF': -22, 'lFG': -13, 'lGG': 1, 'mFFF': -22, 'mFFG': 10, 'mFGG': 7, 'mGGG': 9}
+rows 0-8 specialised mod 1000003: term counts [479, 1438, 3562, 1414, 3548, 7906, 1405, 3541, 7896] [0s]
+line (t, c, d) = 762830+339302*s, 434+815272*s, 524586+672019*s
+FAILED (timeout after 900 s (killed)); script sha256 c3c2c51b36fd1a49; Singular 4.4.1 /usr/bin/Singular; 900.1 s; peak 0.69 GB
+
+FAILED timeout after 900 s (killed) ()
