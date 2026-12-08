@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 21:20.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 21:24.
 
 ## Aim of round 18
 
@@ -21,11 +21,14 @@ never get it).
     xhigh, cores 0-3, 2 GB, 2 h (`swarm/.state/M164.agent`).
   - **M165** = X89-a (N = 0 as a readable text, `swarm/M165/n0.tex`) ENDED 21:14; its referee since 21:16, cores 4-7
     (`swarm/.state/M165-ref.agent`).
+  - **Q3** (not a lane; the user, 21:23): assesses the user's Gemini experiment `~/Code/lanes/G1` (proof of (N)) into
+    `~/Code/lanes/G1/REVIEW.md`; copy G1 into the repository only if useful. Opus xhigh, cores 8-11, about 2 h
+    (`swarm/.state/Q3.agent`).
 - **Reviewed this round:** M155-a (checker ACCEPTED 16:40); M158 (curve case split ACCEPTED, 19:15); M160 (rows 0-8:
   N = 0, Lemma H'', dominance, (T_3) ACCEPTED, 18:21); M159 and M161 ended without a lane (readings fold into X89-a;
   M149-b closed by the user 17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-3 M164, 4-7 M165's referee, 8-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 M164, 4-7 M165's referee, 8-11 Q3, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -93,5 +96,5 @@ never get it).
 - My own practice: take every time from `date` or git, never estimate (I wrote times up to 30 min off on 7 Dec).
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M166 (Claude), X90 (Codex), S4 (strategy agents), Q3 (checking agents).
+- Next free IDs: M166 (Claude), X90 (Codex), S4 (strategy agents), Q4 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
