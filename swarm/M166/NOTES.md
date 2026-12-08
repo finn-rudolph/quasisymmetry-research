@@ -1,4 +1,4 @@
-STATUS 13:16 | now: waiting for w1; small extras | since last: all-orbit local tests (extension fields) at 65521 and 65519 for all five theta-fixed strata: local dim 1 at every point of every fibre (1373/33/40/5/119); controls ok | next: w1 into result.md if it returns, hand back by ~14:25
+STATUS 13:40 | now: Killing q==0 at 65519 | since last: Killing q==0 stratum (S4's first family degenerate; killq0.py DLNUM=1): 366 points, all rank 5 + LS order 4, 15 cuts unit at the rational one; workstation suspended again ~13:24-13:38 | next: hand back by ~14:20
 
 # M166 notes (the (T0) probe)
 
@@ -65,3 +65,4 @@ STATUS 13:16 | now: waiting for w1; small extras | since last: all-orbit local t
   coprime (c2_ext) -> local dim 1 everywhere on the fibres. Negative control of the resultant test: raw proportional
   quadrics give resultant 0 (runs/c2control.txt). 65519 running.
 - 65519 all-orbit runs: same outcome for all five strata (runs/*_allorbits_s1_p65519.txt).
+- Killing q==0 (killq0.py, DLNUM=1: dl random, 18 unknowns): 366 solutions [1,19,63,73,210]; every point rank 5, LS order 4; rational point D(P)=0, 15 cuts unit. dl-unknown version (19 unknowns) hit 2.8 GB.

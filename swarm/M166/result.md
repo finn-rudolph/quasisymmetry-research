@@ -27,6 +27,7 @@ All paths are relative to `swarm/M166/`.
    | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime (all 40 points of the fibre) | unit | w1 |
    | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime (all 33 points) | unit | unit |
    | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (all 1373 points) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
+   | symmetric Killing, rank 5, $q\equiv0$ (S4's first family, degenerate) | `DLNUM=1 killq0.py` | quartic $\ne0$ (all 366 points) | unit | FILL |
    | symmetric Killing, rank $J=4$ | `KILLING=1 fixrank4.py` | 2 quadrics coprime (all 5 points) | unit | w1 |
    | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime (all 119 points) | unit | unit |
 
@@ -186,6 +187,14 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
   - 1373 solutions; 3 rational at seed 1 and 1 at seed 2.
   - The Lyapunov–Schmidt order is 4 (the quartic is nonzero), so $\dim_PZ=1$.
   - The 15 cuts are unit at seed 1. At seed 2 only the cuts $(t,c)$ and $(t,a)$ were run, both unit. CLAIM.
+- **Symmetric Killing, rank 5, $q\equiv0$** (`runs/killq0_s1_p65521.txt`). This is the stratum where S4's test
+  degenerates on its first family, the symmetric Killing data.
+  - Conditions: $D(P)=0$ at a $\theta$-fixed $P$, rank 5, and $q\equiv0$.
+  - Here $t,c,\delta$ are random, and $\omega_F,\ell_{GG},m_{FGG},h_{FF},\ell_{FF}$ and the high constants are
+    unknowns: 18 unknowns in all.
+  - 366 solutions with orbit degrees [1,19,63,73,210]. At every point: rank 5 and Lyapunov–Schmidt order 4.
+  - At the rational point $D(P)=0$ was checked, and the 15 cuts are unit (CLAIM). 65519: FILL.
+  - A first version with $\delta$ unknown (19 unknowns) hit the 2.8 GB cap (`runs/killq0_dlvar_s1_p65521.txt`).
 - **Symmetric Killing, rank 4** (`runs/killrank4_s1_p65521.txt`, `_pairs.txt`): 5 solutions, 1 rational, with
   $D(P)=0$ checked. The quadrics are coprime and the 15 cuts are unit. CLAIM.
 - **Resonant Killing data** (`runs/resonant_s1_p65521.txt`, `_pairs.txt`): CLAIM.
@@ -236,6 +245,9 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
   computational failure. It is the reason the quartic and cubic tests above were needed.
 - **Scope of all positive results.** Each planted $\kappa$ is a random point of its stratum, so it tests only whether
   the whole stratum lies in $\mathcal E_0$. A proper closed subset of a stratum is untested.
+  - The 15 cuts were run only at $\mathbb F_p$-rational points.
+  - On the $\theta$-fixed strata the local tests cover every point of the random fibre, which means every component
+    that dominates the random parameters.
 
 ## 5. Where a counterexample can still live
 
@@ -256,8 +268,12 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
 - **(c) Rank $\le4$ off $\theta$.** Not planted on the workstation: `genrank4.py` hit the memory cap after 22 s.
   This is cluster request w3. Rank $\le4$ is 9-dimensional, and a 2-dim component there needs the two functions on
   $\mathbb C^3$ to share a factor.
-- **(d) Special points of the tested strata.** Examples: the $\theta$-fixed rank-4 components, the Killing and resonant
-  families, and $\mathcal B_3^a$, $\mathcal B_3^b$ and $\mathcal B_2$ at non-generic $\kappa$.
+- **(d) Special points of the tested strata.**
+  - On the $\theta$-fixed rank-4 components and the Killing and resonant families, the local dimension is 1 at the
+    generic points of every dominant component. So a 2-dim component could only pass through a proper closed subset
+    of these strata.
+  - $\mathcal B_3^a$, $\mathcal B_3^b$ and $\mathcal B_2$ were tested only at one random rational point each, plus
+    w1.
 - **(e) Inside the polar locus at special $\kappa_{\rm low}$.** There the $m$-fibres are lines or planes, so
   $\Pi$-based counting does not apply.
 - **Ends.** Because of §2.3, an analytic argument at infinity would have to treat the two cylinder ends.
