@@ -1,0 +1,5 @@
+C3 on the chart with the attached A: 0
+C3 rotation-invariant: True
+c.txt (Kb^2 C) scales by: lam
+number of monomials of C3: 35
+OK

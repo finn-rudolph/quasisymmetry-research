@@ -1,0 +1,4 @@
+trial 0: level-5 matrix rank 5, augmented 5; P in Z: yes; Jacobian rank of the eight rows at P: 6 (Zariski tangent dimension 1); D(P) = 0: False; D(P) tangent to Z: False
+trial 1: level-5 matrix rank 5, augmented 5; P in Z: yes; Jacobian rank of the eight rows at P: 6 (Zariski tangent dimension 1); D(P) = 0: False; D(P) tangent to Z: False
+trial 2: level-5 matrix rank 5, augmented 5; P in Z: yes; Jacobian rank of the eight rows at P: 6 (Zariski tangent dimension 1); D(P) = 0: False; D(P) tangent to Z: False
+RESULT: at every trial the component of Z through P has dimension <= 1

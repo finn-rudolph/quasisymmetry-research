@@ -1,0 +1,3 @@
+p=32003 seed=1 k=2 constants={'dl': 4403, 'hF': 18652, 'hFF': 27769, 'hFFF': 26289, 'hFFFF': 25028, 'omF': 2068, 'omG': 8359, 'lFF': 3864, 'lFG': 16235, 'lGG': 24936, 'mFFF': 14729, 'mFFG': 15475, 'mFGG': 21352, 'mGGG': 12440}
+hyperplanes=['25845*t+6880*c+3076*d+15987*a+929*u+29273*v+27387*e+12774', '14181*t+19905*c+24979*d+25139*a+70*u+22802*v+14595*e+8728']
+NOT FINISHED: the end marker is missing or not the last line (the script stopped early?)

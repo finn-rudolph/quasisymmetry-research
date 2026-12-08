@@ -1,0 +1,23 @@
+1 Dt: 0
+1 Dc: 0
+1 Dd: 0
+1 Da: 0
+2 D delta: 0
+2 delta from 2i(K gb - Kb g) = w0: [-I*w0/2]
+3 r_2 = r_1' + u r_1: 0
+3 r_3 = r_2' + u r_2: 0
+3 r_4 = r_3' + u r_3: 0
+3 r_5 = r_4' + u r_4: 0
+3 r_6 = r_5' + u r_5: 0
+4 conj(a) - (a + dl t): 0
+4 d - conj(c): 0
+4 delta + conj(delta) (delta imaginary): 0
+4 t - 1/kappa^2: 0
+4 K'/K - (a - 2c): 0
+4 tau - (i/2) sigma: 0
+5 t invariant: 0
+5 c invariant: 0
+5 d invariant: 0
+5 a invariant: 0
+5 delta invariant: 0
+ALL OK

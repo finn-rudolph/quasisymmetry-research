@@ -1,0 +1,6 @@
+pair (t, c): dim(Z cut) = -1  unit ideal = 1  basis size = 1  (158 s)
+pair (t, d): dim(Z cut) = -1  unit ideal = 1  basis size = 1  (154 s)
+pair (c, d): dim(Z cut) = -1  unit ideal = 1  basis size = 1  (203 s)
+pair (t, a): dim(Z cut) = -1  unit ideal = 1  basis size = 1  (405 s)
+pair (t, u): NOT FINISHED: timeout after 600 s (killed)
+stopped by the brief writer at 19:22 during (t, v); (t, u) timed out at 600 s; not run: (t, v), (c, a), (c, u), (c, v), (d, a), (d, u), (d, v), (a, u), (a, v), (u, v)

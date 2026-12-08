@@ -1,0 +1,5 @@
+trial 0: stationary point, rank of the 7 x 5 level-5 matrix 3, augmented 3
+trial 1: stationary point, rank of the 7 x 5 level-5 matrix 3, augmented 3
+trial 2: stationary point, rank of the 7 x 5 level-5 matrix 3, augmented 3
+trial 3: stationary point, rank of the 7 x 5 level-5 matrix 3, augmented 3
+PASS: at random stationary points the level-5 rows are consistent (the Killing germs satisfy the rows)

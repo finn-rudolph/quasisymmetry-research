@@ -1,0 +1,7 @@
+R0 = Xi_4 - hFFF, Xi_4 free of hFFF and of the level-5 constants; eta^2 coefficient -16 c d t^2
+D(R0) != 0: Xi_4 is not a first integral of D; 2762 terms
+the field (A, D_e and the rest) is free of hFFF and the level-5 constants
+R1..R7 are affine in the level-5 constants
+eta-degrees: {'R0_Xi': 2, 'R1_W12': 2, 'R2_W21': 2, 'R3_H04': 3, 'R4_H13': 3, 'R5_H22': 2, 'R6_H31': 3, 'R7_H40': 3} ; D_e affine in eta
+field term counts {'t': 4, 'c': 4, 'd': 4, 'a': 3, 'u': 36, 'v': 36, 'e': 142} A 34 ; rows {'R0_Xi': 768, 'R1_W12': 2902, 'R2_W21': 2895, 'R3_H04': 9424, 'R4_H13': 9382, 'R5_H22': 8720, 'R6_H31': 9409, 'R7_H40': 9443}
+PASS

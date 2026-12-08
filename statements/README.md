@@ -1,4 +1,4 @@
-Last updated 2026-12-06 by the brief writer of M150 (Claude Opus 5.5)
+Last updated 2026-12-07 by the brief writer of M163 (Claude Opus 5.5)
 
 # statements/
 
@@ -45,6 +45,11 @@ The statements:
   constants with h_F < 0 is constant (the frame-quotient state of a closed axis; closure in R^3 dropped). (N)
   [2f15dd88] follows from it by the endgame; it follows from [38754102]. Written in the q-form (rows regular where
   Q = 0); its rows are attached files (`swarm/M149/attach/rows/`). For M149's periodic-orbit lane.
+- `T_level5.md` states (T) [a6f912ca] in the guarded rows form at every complex profile with delta != 0 (no
+  invariant S of dimension >= 2 in Z with D != 0; both parts [a282cf5c], [30ee138c] proved), and in Part B the field
+  origin of D and the rows (pairs, profile constants, levels, the reduction to the chart, constant solutions =
+  Killing). For M163's conceptualization lane. Rows: `swarm/M146/attach/rows/`; source rows of levels 3-4:
+  `swarm/M150/attach/source_rows/` (staged by `swarm/M163/brief/stage.sh`).
 
 In AX, AX0 and AXp, each part holds at its own finite stage, which may depend on the parameter point.
 
