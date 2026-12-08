@@ -105,3 +105,42 @@ All $q$ statements are on X89's radial lines $(3,5)$ (and $(2,3)$ where stated),
 - S3's "scaling-covariant" reading of $\omega_F=4$ is wrong (brief writer; confirmed by hand here, `meaning.md` §2).
 - The brief's (V) claim is confirmed on the chart export; one refinement: in the chart rows $R_1..R_7$, $k$ does not
   reach the next layer at all; only $R_0=\Xi_4-h_{FFF}$ carries it.
+
+## M162-a (continuation, 19:53-22:23): Q1/Q2 at all positions, p_u/p_v, review fixes
+
+All exact over Q unless marked; internally checked (CLAIM); the review is in `REVIEW.md`.
+
+1. **Q2 holds at every position (exact).** `q/allpos.py` solves the pivot rows at all positions ($t,c,d$ symbolic,
+   Laurent) as power series in $(h,g)$ with the numeric boundary Jacobian (det 8230118400), all 13 constants
+   symbolic. Radial depth of a term $h^ng^mt^ac^bd^e$ is $n-(a+b+e)$; the line images reproduce the line engine's
+   per-row second layer exactly (126 entries on (3,5), (2,3); `q/allpos_vs_line.txt`). The second layer $[h^2]\tilde A_i$:
+   depth 5 $k$; depth 6 $1,g,g^2,h_{FGG},\hat w_{GGG}$; other constants from depth 7 (same table as on the lines). At $g=0$
+   it is a finite Laurent polynomial (depths 5-10), so the table is complete; with $g$ exact through depth 8 (stable
+   from $g^2$ to $g^3$). [`q/allpos_depth_H2_G0.txt`, `..._H2_G2.txt`, `..._H2_G3.txt`; `q.md` §6]
+2. **Q1 at $g\ne0$ (exact through depth 11, all positions): yes through depth 6, no beyond.** First layer
+   $[h^1]\tilde A_i$: depth 5 $k$, depth 6 $g,g^2$, then $g\,h_{FG}$ at depth 7 (proportional to $c_i$: it corrects the
+   leading element), and in the row-dependent part (what minors see) $g^2\hat w_{GG},g^2h_{FG}$ at depth 10. These are
+   not translations of $(v,\eta)$ or changes of $x$ (absorbed by the pivot solve). The leading norms and minors at
+   all positions are $k$-only at $g^0$; at $g^1$ the norms see $gkh_{FG}$, the minors $gkh_{FG}$ and $gk\hat w_{GG}$. [`q/allpos_depth_H1_G3.txt`, `..._G4.txt`,
+   `q/allpos_q1g.txt`]
+3. **The referee's x-part formula confirmed by a second implementation:**
+   $B_i^{(1)}=[2c_it(2c-2d-3\hat w_{GG})+\kappa_ik]/(t^2cd)$, $\kappa_1=\kappa_2=0$ (`q/allpos_q1g.txt`, $g^0$ block).
+   The depth rule (constant depth $\le$ radial depth) and Z/3 hold on all 5678 monomials computed.
+4. **p_u, p_v: negative (CLAIM, mod two primes at two random positions; `q/pupv.py`, `q/pupv_*.txt`).** One mechanism for
+   the three points would be one global h-preserving vector field of weight 0 on the velocity space with
+   position-dependent coefficients. At $q$ the $\omega_G$ layer is induced by such a field (the 8 fields with
+   coefficients in $(h)$; e.g. $h(\gamma_a\partial_a+\gamma_u\partial_u+\gamma_v\partial_v+\gamma_h\partial_h)$). At $p_v$ and at $p_u$
+   the $\omega_G$ class is not induced by any of the 24 weight-0 polynomial fields (rank 22), nor jointly.
+   - Controls: $h_F$ is induced at $p_v$ and at $p_u$ separately but not jointly (M159's $\pm\frac12h^2\partial_\eta$), and is
+     trivial at $q$; a random layer on the same supports is induced nowhere; the $\omega_G$ deformation at $q$
+     reproduces Q1's values inside the run.
+   - So the q-shift is not M159's coordinate change, and there is no single global weight-0 field for the three
+     points. Not excluded: fields that are not polynomial in the velocities. I stopped there (1 h box).
+5. **Text fixes from the review.** (a) `q.md` §6: on mirror pairs $\beta_i/c_i$ changes sign, $\alpha_i/c_i$ does not.
+   (b) Q1: only the x-constant part of the first-$h$ remainder is $k$-only (`q.md` §6, "Most important" 1, table 2.1).
+   (c), (d) `meaning.md` §2 ($w=F^{2c}\psi(G/F^c)$) and Prop. 3 (the $\nabla\chi$ sign). Not changed: (e) table 1.7
+   (the statement is X88's [beca9ab9]; this lane re-derived it); (f) the negative of §1 holds for any two profiles
+   with the same $(g,k)$ and different $h_{FGG}$, as the referee says.
+
+**Still open.** A hand reason for Q1(a) (why $\omega_G,h_{FG},\hat w_{GG}$ go into the pivot solution) and for Q2's depth-6
+content; a non-polynomial (or profile-nonlinear) global field for $\omega_G$ at the three points.

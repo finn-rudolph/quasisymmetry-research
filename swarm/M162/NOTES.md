@@ -1,4 +1,4 @@
-STATUS 20:42 | now: writing result.md M162-a | since last: task 2 NEGATIVE: omG class at p_u, p_v not induced by any global weight-0 field (24-dim family), at q it is (q/pupv.py, two primes); q.md §7, meaning.md §6 updated | next: result.md, sync, handback
+STATUS 20:17 | now: M162-a done, handing back | since last: result.md M162-a section; Q1/Q2 all positions; p_u/p_v negative; review fixes | next: none
 
 # M162 notes
 
@@ -70,3 +70,4 @@ Deadline 21:09 (3 h from 18:09).
 
 - q/pupv.py -> pupv_0_1.txt, pupv_1_2.txt: global weight-0 fields (8 O(h), 24 all) vs omG/hF/random layers at q, p_v, p_u.
   omG: q yes, p_v no, p_u no (also with 24). hF: p_v yes, p_u yes, jointly no; q trivial. random: no everywhere.
+

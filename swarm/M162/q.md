@@ -158,7 +158,8 @@ at every position** (the first layer is $c_ik\,t^{-2}c^{-1}d^{-1}$ plus $g$-only
 at depth 7, proportional to $c_i$ (a correction of the leading element, not of the rows' differences), and
 $g^2\hat w_{GG}$, $g^2h_{FG}$ enter the row-dependent part at depth 10. These are not translations of $(v,\eta)$ or
 changes of $x$ (those are absorbed by the pivot solve). The leading norms $N_i^{(2)}$ and minors $D_{1j}^{(2)}$ at
-all positions are $k$-only at $g^0$ and see $k\,h_{FG}$ at $g^1$ (depth 12) (`q/allpos_q1g.txt`).
+all positions are $k$-only at $g^0$; at $g^1$ the norms see $g\,k\,h_{FG}$ and the minors $g\,k\,h_{FG}$, $g\,k\,\hat w_{GG}$
+(`q/allpos_q1g.txt`).
 
 The line form (`q/layer1.py`, lines (3,5) and (2,3), through $z^{16}$) is the image of (b): $\tilde A_i(z,0)=c_ikz^5+g(\dots)$.
 
@@ -236,7 +237,7 @@ setting (depth-2 layer of a constant against $\xi(P_0)$ modulo $I_0+\mathfrak m^
 
 | layer | $q$ (8 fields) | $p_v$ (8) | $p_u$ (8) | $p_v$ and $p_u$ jointly (8) | $p_v$ / $p_u$ (all 24) |
 |---|---|---|---|---|---|
-| $\omega_G$ | yes ($h\partial_a,h\partial_u,h\partial_v,h\partial_h$) | **no** | **no** | no | **no / no** |
+| $\omega_G$ | yes (e.g. $h\partial_a,h\partial_u,h\partial_v,h\partial_h$; a 3-dim family) | **no** | **no** | no | **no / no** |
 | $h_F$ | yes (deformation 0) | yes | yes | **no** | yes / yes |
 | random, same supports | no | no | no | no | no / no |
 
