@@ -1,0 +1,59 @@
+Last updated 2026-12-08 10:26 by the orchestrator (swarm/ORCH/open_round.sh)
+
+# Round 19: lanes
+
+Last merge commit: `272597c916781bfd925e2e1d046bc491f8bf272e` (2026-12-08 09:58, "[ORCH] S4 ended: strategy between R18 and R19 (no major simplification in sight; start the formalization with a blueprin...").
+
+Status: opened 8 Dec 10:26 after round 18's close. Agreed with the user: the aim in `aim.md` (the user, 8 Dec:
+Lean definitions and statements of the proof of (N), no proofs yet); the Lean lanes start 9 Dec (the user). Today: the
+(T0) probe (S4's FU3, M166) on the cluster.
+
+Agents that are not lanes: **S4** (the user, 8 Dec): strategy agent between R18 and R19: given R18 and M163, major
+simplifications of (N)'s proof or start the Lean formalization? M163 for (N), other routes, Lean scale and order,
+follow-ups. Opus xhigh, cores 0-3, 2 GB, 3 h from 08:52, output `rounds/R19/strategy/`. ENDED 09:57 (its wait loops
+hung on a killed run and on `pgrep -f`; stopped by PID 09:48): `strategy.tex` (9 pages), no gap; no major
+simplification in sight, formalize now (blueprint, Lean pilots, (N) from axioms (T*_4), the hierarchy bridge, Q = 0,
+C^6); Lean 65-156k lines, 3-16 person-years; names (T*_4) (proved on U) and (T*_3) [bb93df15] (open); follow-ups
+S4-1 to S4-6 below. Usage: 167k tokens, 123 tools, 65 min.
+
+## Open items carried over
+
+- From R18 (`rounds/R18/LANES.md`, status line): mark in M158's table the t = 0 closings that use H40 (M160 REVIEW);
+  `swarm/M164/G_proof.md` l. 3-5 still says "not yet refereed".
+- `statements/N_proof_nodes.md` l. 184 ("At h_F = 0, (T*) is open") is stale since R17 (M163 REVIEW; S4 Sec. 0).
+- For R19's merge: record (T*_4) as a fact by composition (M163 REVIEW, Relation 1; S4 Sec. 0, names (T*_4), (T*_3));
+  M163's Theorem B and Theorem G as proposed in M163 REVIEW, "Relation to the graph"; evidence lines for [07a01a20]
+  (Theorem F) and [79b92cce] (the fat point, CLAIM).
+
+## Next lanes
+
+Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
+(`rules/ORCH.md`, A lane's life). Source in brackets.
+
+- M151-a (parked, the user 7 Dec: useful for exposition later). **Level 4 against the literature:** repeat M151's Results A/B at level 4: is level 4 the same as QS through
+  r³ in some flux label? About an hour. [`swarm/M151/REVIEW.md`, Next steps]
+- S4-1. **Blueprint of (N)** (S4 FU1): one LaTeX text of the minimal route with dependencies (leanblueprint style), the
+  "ends" story as introduction; the user and the orchestrator (8 Dec): start as statements and dependencies, proof texts
+  per node when it is formalized. [`rounds/R19/strategy/strategy.tex` Sec. 5]
+- S4-2 = M153-b. **Lean pilots** (S4 FU2): P1 (Theorem A's identities, kernel against native_decide), P2, P3, the
+  calibration pilot (F1); needs a Lean toolchain (the user's call). [`swarm/M153/scoping.tex` Sec. 3.4; S4 Sec. 4-5]
+- S4-4. **The trust base in four rows** (S4 FU4): which rows each certificate of the minimal route uses; re-close
+  those using H13, H22, H31, H40 with R_0..R_3, DR_1, DR_2; the hierarchy around (DI). Opus, 3 h. [S4 Sec. 5]
+- S4-5. **(T*_3)** [bb93df15] (S4 FU5): the curve leaves with rows 0-8 (alt. 3's first exponent, alt1_R1 over Q,
+  E-form certificates); surface reruns in a second engine. Opus, 4 h. [S4 Sec. 5; M160 REVIEW]
+- S4-6. **Level-5 first-power filter** (S4 FU6, low priority): certify M149's level-5 helices with M163's Krawczyk
+  code, M161's harmonic-0 bracket vector; M163 REVIEW next step 4. Opus, 2 h. [S4 Sec. 5]
+- T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec; not for the R18 strategy agent): a minimal runner in the
+  independent-lane package that stops on Singular's `?` error lines, like `qslib.singular.run`. [`swarm/M149/REVIEW.md`]
+
+## Lanes
+
+Next free IDs: M167 (Claude), X90 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+(independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
+about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
+this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
+
+| ID | Problem | Setup | Started, time limit | State |
+|---|---|---|---|---|
+| M163 | A conceptualization of (T) [a6f912ca]: "a similar or more general statement than (T) that is not ugly" (the user's words; it may go much more general, a theorem with (T) as one instance); "irreducibly computational, and why" is a valid answer (the user's go 17:56; no Lean in R18) | independent, Fable xhigh, cores 12-15, 3 GB, 6 h (the user's choice) | 2026-12-07 19:23, 6 h | ENDED 8 Dec 00:59 (result.md complete, 335 min), collected 00:59; REVIEWED 01:34 (`swarm/M163/REVIEW.md`): Theorems A-F, G.1-G.5 and G.6 (general) ACCEPTED, G.6's examples CLAIM, continuation runs unfinished. Theorem B: Z(kappa) is a fibre of a rank-6 profile map, a curve off a closed set E_0 of codimension >= 2 (not computed); Theorem G: certified resonant Killing data (h_F > 0 circle), tangent space 2, rigid only at second order. The referee: the readable form is (T*_4), proved by composition, withheld from the lane. Usage: lane 335 min (one turn), referee 187k tokens, 109 tools, 34 min |
+| M166 | The (T0) probe (S4 FU3; M163 REVIEW next step 1): is E_0 of M163's Theorem B empty, i.e. Z(kappa) = V(R_0..R_3, DR_1, DR_2) empty or a curve for every kappa, delta != 0? Look where a component of dimension >= 2 is most likely: radial profile (delta = 1, others 0), free fall (g = k = 0), the second-order test's next strata, the polar locus Da Db = 0; kill criterion: one such component ends the route (the user's go 8 Dec) | repository, Opus xhigh, cores 0-3 and the cluster (>= 8 GB jobs), 3 h | - | BRIEF WRITER since 10:27 (Opus, cores 4-7, 3 GB) |

@@ -1,41 +1,26 @@
 # Orchestrator working memory
 
-Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 8 Dec 09:58.
+Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
+10:26 on 272597c (after R18's close and S4). Written 8 Dec 10:27.
 
-## Aim of round 18
+## Aim of round 19
 
-`rounds/R18/aim.md` (the user's words; agents in the repository read it through `rules/COMMON.md`, independent lanes
-never get it).
+`rounds/R19/aim.md` (the user, 8 Dec): "Translate the main definitions and statements in the proof of (N) to Lean. No
+proofs yet." Agents in the repository read it through `rules/COMMON.md`; independent lanes never get it.
 
 ## Now
 
-- **R18 CLOSED** 7 Dec 22:59 (`rounds/R18/RESULTS.md`, `RESULTS_REVIEW.md`, `STATUS.md`). R19 opens only after the user has
-  set its aim (the user: wait for M163); then `open_round.sh --no-jobs 19` carries M163 and the leftovers. Until then
-  M163's news goes here. Leftovers for R19: mark M158's H40 closings (M160 REVIEW); `swarm/M164/G_proof.md` l. 3-5.
-- **M163** (a statement around (T) that is not ugly; independent; Fable xhigh) ENDED 8 Dec 00:59, collected 00:59,
-  REVIEWED 01:34 (`swarm/M163/REVIEW.md`): Theorems A-F, G.1-G.5 and G.6 (general) ACCEPTED; G.6's examples CLAIM;
-  continuation runs unfinished. The referee: the readable answer is (T*) (every solution of the fifth-order system
-  on U is constant), already proved via 4033d044's "Missing" note and withheld from the lane; new are Theorem B
-  (Z(kappa) a fibre of a rank-6 profile map: (T) off a closed set of dim <= 12, set not computed) and Theorem G
-  (certified resonant Killing data, h_F > 0 circle: tangent space 2, rigid only at second order). Not open facts:
-  (T1'), "near Killing data all solutions constant". For R19: add M163's row to R19's LANES.md (open_round carries
-  only running lanes); graph text proposed in REVIEW "Relation to the graph" (for R19's close merge);
-  `statements/N_proof_nodes.md` l. 184 stale ("At h_F = 0, (T*) is open"). Next: the user's aim for R19 (S4 done).
-- **Reviewed this round** (details in `rounds/R18/LANES.md`): M155-a (checker ACCEPTED); M158 (curve case split at
-  h_F != 0 ACCEPTED); M160 (rows 0-8: N = 0, Lemma H'', dominance, (T_3) ACCEPTED) and M160-a (D Xi5 question not
-  settled, equivalent to the 9-row (T*); M160-b dropped by the user); M162 and M162-a (meaning of g, k; Q1, Q2 at all
-  positions ACCEPTED; p_u, p_v negative CLAIM); M164 (the census of [0e11e0c0] replaced by a four-row elimination
-  proof, ACCEPTED; entry A stays); M165 (`swarm/M165/n0.tex`: N = 0 for rows 0-8 in 9 pages, ACCEPTED). M159, M161
-  ended without a lane. Q3 (the user's Gemini run G1): nothing new, nothing copied.
-- **S3** ended 7 Dec 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **S4** ended 8 Dec 09:57 (`rounds/R19/strategy/strategy.tex`, 9 pp; started 08:52; its wait loops hung on a
-  killed run and on `pgrep -f`, I stopped them by PID 09:48). Verdict: no major simplification in sight; start the
-  formalization (blueprint, Lean pilots, then (N) from axioms (T*_4), hierarchy bridge, Q = 0, C^6; inside of (T)
-  last, after probes). Lean 65-156k lines, 3-16 person-years; no toolchain installed (the user's call). Follow-ups
-  FU1-FU6 (blueprint; Lean pilots = M153-b; (T0) probe, >= 8 GB; 4-row trust base; (T*_3); level-5 filter): carry
-  into R19's LANES.md as candidates S4-1 to S4-6. Proposes the names (T*_4) (proved on U) and (T*_3) [bb93df15].
-- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **R19 opened** 8 Dec 10:26. The Lean lanes start 9 Dec (the user). Before that, with the user: Lean rules (statements
+  first, refereed; big statements written by a lane other than the prover; my proposals: frozen statement files with a
+  type check and `#print axioms`, definitions refereed with examples and non-examples, pairing with `statements/`,
+  amendments through the statement writer); a Lean toolchain (elan, Mathlib cache: the user's call).
+- **M166** (the (T0) probe, S4 FU3; the user's go 8 Dec): brief writer since 10:27 (Opus, cores 4-7, 3 GB); lane
+  planned Opus xhigh, cores 0-3 and the cluster (>= 8 GB jobs), 3 h. The cluster needs the user's Duo session (access
+  denied at 10:25; asked).
+- **R18** closed 7 Dec 22:59; M163 ended and reviewed (`rounds/R19/LANES.md`); S4 ended 09:57
+  (`rounds/R19/strategy/strategy.tex`; candidates S4-1 to S4-6). Leftovers and merge items: `rounds/R19/LANES.md`,
+  Open items carried over.
+- **Cores:** 4-7 M166's brief writer, 0-3 reserved for M166, 8-15 free, 16-19 the orchestrator's. No cluster jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -108,5 +93,5 @@ never get it).
 - My own practice: take every time from `date` or git, never estimate (I wrote times up to 30 min off on 7 Dec).
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M166 (Claude), X90 (Codex), S5 (strategy agents), Q4 (checking agents).
+- Next free IDs: M167 (Claude), X90 (Codex), S5 (strategy agents), Q4 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
