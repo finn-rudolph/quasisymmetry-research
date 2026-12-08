@@ -120,6 +120,27 @@ def main():
         rat = [o for o in orbs if o.degree == 1 and o.coordinates is not None]
         print("  %d solutions (with multiplicity %s); Galois orbit degrees %s; F_p-rational: %d" % (
             par.n_points, par.degree, sorted(o.degree for o in orbs), len(rat)), flush=True)
+        if os.environ.get("ALLORBITS"):
+            # the Lyapunov-Schmidt test at one point of EVERY Galois orbit (all points of the fibre), extls.py
+            import extls
+            prep = extls.prepare(R, names, num, FREE + HI4, p)
+            for o in sorted(orbs, key=lambda o: o.degree):
+                if o.coordinates is None:
+                    print("ORBIT degree %d: denominator vanishes, skipped" % o.degree, flush=True)
+                    continue
+                phi = flint.nmod_poly(list(o.factor), p)
+                F = extls.Fld(phi, p)
+                val = {x: flint.nmod_poly(cf, p) % phi for x, cf in o.coordinates.items()}
+                t1 = time.time()
+                gens = extls.coeffs_at(F, prep, [val[k] for k in FREE + HI4])
+                Pv = [F.c(num["t"]), F.c(num["c"]), F.c(-num["c"]), F.c(-dl * num["t"] * L.inv(2, p)),
+                      val["u"], (-val["u"]) % phi, F.zero]
+                rk, order, seq = extls.ls_ext(F, gens, Pv, kmax=int(os.environ.get("KMAX", "4")), seed=seed)
+                print("ORBIT degree %d: rank J = %d; Lyapunov-Schmidt first nonzero order %s (zero/nonzero by order "
+                      "from 2: %s) -> %s  [%.1f s]" % (o.degree, rk, order, seq,
+                      "dim_P Z = 1" if order else "INCONCLUSIVE", time.time() - t1), flush=True)
+            print("ALLORBITS done", flush=True)
+            break
         if not rat:
             continue
         o = rat[0]

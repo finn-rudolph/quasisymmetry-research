@@ -1,6 +1,6 @@
 # M166 result: the (T⁰) probe (is $\mathcal E_0$ empty?)
 
-Lane M166 ran on 2026-12-08 from 10:58 to 13:58, on the workstation (4 cores, 3 GB) and with cluster requests w1 and w2.
+Lane M166 ran on 2026-12-08 from 10:58 to 14:43 (extended by 45 min for a workstation suspension), on the workstation (4 cores, 3 GB) and with cluster requests w1, w2 and w3.
 
 Evidence levels used below:
 - **CLAIM**: one computation modulo one prime (msolve).
@@ -22,7 +22,7 @@ All paths are relative to `swarm/M166/`.
    | stratum | planted by | local test at $P$ | 15 cuts, $p=65521$ | 15 cuts, $p=65519$ |
    |---|---|---|---|---|
    | polar $\mathcal B_3^a$ ($Da=0$) | `polar.py a` | rank $J=6$: $Z$ is a smooth curve at $P$ | unit | w1 |
-   | polar $\mathcal B_3^b$ ($Db=0$, $Da\ne0$) | `polar.py b` | rank $J=6$ | unit | FILL |
+   | polar $\mathcal B_3^b$ ($Db=0$, $Da\ne0$) | `polar.py b` | rank $J=6$ | unit | unit |
    | polar $\mathcal B_2$ ($Da=Db=0$) | `polar.py b2` | rank $J=6$ | unit | w1 |
    | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime | unit | w1 |
    | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime | unit | unit |
@@ -155,7 +155,7 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
 
 - **Polar $\mathcal B_3^a$, $\mathcal B_3^b$, $\mathcal B_2$** (`runs/polar_{a,b,b2}_s1_p65521.txt`): planted
   points, rank $J=6$, 15 cuts unit. CLAIM.
-  - $\mathcal B_3^b$ is not covered by w1. Its second prime is `runs/polar_b_s1_p65519.txt`: FILL.
+  - $\mathcal B_3^b$ is not covered by w1. Its second prime (`runs/polar_b_s1_p65519.txt`) is unit: CLAIM, 2 primes.
 - **$\theta$-fixed rank $J_+\le2$** (`runs/fixrank4_s1_p65521.txt`): the planting system has 40 solutions; the 4th
   random attempt had 2 that are $\mathbb F_p$-rational. At the first, rank $J=4$, the quadrics are coprime, and the
   15 cuts are unit. CLAIM.
@@ -163,6 +163,8 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
   - 33 solutions, 4 of them rational. At the first, rank $J=4$.
   - The quadrics are proportional (parity). After recombination, the even quadric and the odd cubic are coprime, and
     the 15 cuts are unit. CLAIM.
+  - Seed 2 at $p=65521$ (`runs/fixoddr4_s2_p65521.txt`): 33 solutions, 4 rational. The local test gives dim 1 and
+    the 15 cuts are unit.
   - At $p=65519$ (`runs/fixoddr4_s1_p65519.txt`): 33 solutions, 1 rational. The left kernel came out already
     split, with one quadric identically 0. That quadric's cubic is coprime to the other quadric, and the 15 cuts are
     unit. CLAIM, 2 primes.
@@ -259,13 +261,16 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
 
 - **Compute $\Sigma_4^\theta$**, expected to be finitely many $\kappa$ up to scaling. Then test the sextic and the
   pairs at its points. The formulation:
-  - start from `fixq0.py`'s 16 unknowns and also free $\delta,h_F,h_{FF},\omega_F$;
+  - start from `fixq0.py`'s 16 unknowns and also free $\delta,h_F,h_{FF},\omega_F,c$, fixing $t=1$ by scaling (5 new
+    unknowns for 5 new conditions);
   - add $w_2$: 3 even vectors, 9 unknowns, with $J_+w_2=-\tfrac12N''_+(k_a,k_b)$;
   - add $w_3$: 4 odd vectors in a 2-dim complement, 8 unknowns;
   - impose the 5 quartic coefficients.
 
-  This makes about 37 unknowns, too large for 3 GB; it could go to the cluster. If the set is empty over
-  $\overline{\mathbb F}_p$ at two primes, then no 2-dim component passes through a $\theta$-fixed point of rank 5.
+  This makes 38 unknowns, too large for 3 GB; it could go to the cluster. If the set is empty over
+  $\overline{\mathbb F}_p$ at two primes, that is evidence (CLAIM) that no 2-dim component passes through a
+  $\theta$-fixed point of rank 5. The kernel and left-kernel normalizations miss some charts, and those would need
+  separate runs.
 - **Off $\theta$, compute $\Sigma_3$** in the same way, after w2 (non-symmetric; heavier).
 - **The plane test (`planeh.py`) on the cluster.** It would detect components of $\mathcal E_0$ that dominate
   $(\kappa_{\rm low},m)$.

@@ -1,0 +1,24 @@
+attempt 0: 21 equations, degrees [3, 4, 3, 3, 3, 4, 3, 3, 3, 5, 5, 4, 4, 4, 5, 4, 4, 4, 5, 4, 4]; build 5.9 s
+SOLUTIONS (solve, dimension 0, degree 33); input sha256 ff72a8fbfa64ed83; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+  33 solutions; Galois orbit degrees [1, 1, 1, 1, 2, 2, 3, 22]; F_p-rational: 4
+KAPPA dl=62655 hF=56565 hFF=62117 hFFF=8065 hFFFF=11349 omF=55644 omG=0 lFF=14088 lFG=0 lGG=16523 mFFF=37836 mFFG=0 mFGG=9302 mGGG=0
+P t=5563 c=23663 d=41858 a=43738 u=23440 v=42081 e=0
+  generators at P: [0, 0, 0, 0, 0, 0]
+LOCAL {'rank': 4, 'quadrics': ['0', '31304*X^2 + 37603*X*Y + 57350*Y^2 + 423*X*W + 29763*Y*W + 2849*W^2'], 'cubic_0': '24487*X^3 + 11093*X^2*Y + 44641*X*Y^2 + 42829*Y^3 + 33423*X^2*W + 50314*X*Y*W + 29160*Y^2*W + 27266*X*W^2 + 15218*Y*W^2 + 55935*W^3', 'common_factor': '1', 'dim1': True}
+generators mod 65521 built in 0.4 s; terms [369, 1078, 1072, 2698, 2677, 2671]
+RESULT pair (t,c) = (9653, 33464): UNIT  [1.4 s; peak 0.12 GB]
+RESULT pair (t,d) = (33511, 23960): UNIT  [1.3 s; peak 0.12 GB]
+RESULT pair (t,a) = (9151, 9665): UNIT  [5.6 s; peak 0.30 GB]
+RESULT pair (t,u) = (16761, 15269): UNIT  [7.5 s; peak 0.38 GB]
+RESULT pair (t,v) = (18259, 61457): UNIT  [7.4 s; peak 0.38 GB]
+RESULT pair (c,d) = (65203, 43541): UNIT  [3.0 s; peak 0.11 GB]
+RESULT pair (c,a) = (6274, 24961): UNIT  [5.2 s; peak 0.28 GB]
+RESULT pair (c,u) = (22169, 7430): UNIT  [8.8 s; peak 0.42 GB]
+RESULT pair (c,v) = (14925, 17885): UNIT  [8.2 s; peak 0.35 GB]
+RESULT pair (d,a) = (7377, 28397): UNIT  [5.1 s; peak 0.32 GB]
+RESULT pair (d,u) = (4436, 3478): UNIT  [8.0 s; peak 0.35 GB]
+RESULT pair (d,v) = (31101, 45139): UNIT  [8.2 s; peak 0.42 GB]
+RESULT pair (a,u) = (39202, 24618): UNIT  [37.3 s; peak 1.83 GB]
+RESULT pair (a,v) = (51332, 60678): UNIT  [37.8 s; peak 1.78 GB]
+RESULT pair (u,v) = (41467, 39138): UNIT  [44.8 s; peak 1.38 GB]
+SUMMARY: all 15 cuts UNIT

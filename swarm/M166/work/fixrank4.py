@@ -115,6 +115,15 @@ def main():
             par.n_points, par.degree, sorted(o.degree for o in orbs), len(rat)), flush=True)
         if os.path.exists(path):
             os.remove(path)
+        if os.environ.get("ALLORBITS"):
+            import extls
+            cs = tuple(k for k in UNK if k in L.CONST)
+            def pfun(val, F, num=num, dl=dl):
+                return [F.c(num["t"]), F.c(num["c"]), F.c(-num["c"]), F.c(-dl * num["t"] * L.inv(2, p)),
+                        val["u"], (-val["u"]) % F.phi, F.zero]
+            extls.orbit_tests(orbs, R, names, num, cs, pfun, p, seed=seed, kind="c2",
+                              log=lambda s: print(s, flush=True))
+            break
         if not rat:
             continue
         done = 0

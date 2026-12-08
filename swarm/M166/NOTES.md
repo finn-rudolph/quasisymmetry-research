@@ -1,4 +1,4 @@
-STATUS 12:28 | now: polar B_3^b at 65519, fixoddr4 seed 2; result.md nearly complete | since last: resonant 65519 unit; B_3^b (new mode polar.py b) unit, rank 6; positive control of the pair test (DR2 -> DR1: NOT UNIT); w3 (off-theta rank 4) submitted; no further cluster requests | next: fill w1, hand back ~13:45
+STATUS 13:06 | now: LS test at ALL 1373 points of a theta-fixed q==0 fibre (extension fields, extls.py) | since last: deadline now 14:43; fixoddr4 seed 2 unit; B_3^b 2 primes unit; all orbits of degree <= 54 of the fixq0 fibre: LS order 4 (dim 1); degree-1258 orbit running | next: all-orbit rank-4 tests (fixoddr4, fixrank4, Killing, resonant), then result.md, hand back ~14:30
 
 # M166 notes (the (T0) probe)
 
@@ -55,3 +55,8 @@ STATUS 12:28 | now: polar B_3^b at 65519, fixoddr4 seed 2; result.md nearly comp
   UNIT (vdim 2300, 2896); the real system is UNIT on the same cuts.
 - Polar B_3^b (Db = 0; polar.py b): rank A = 3, left kernel of B on rows R1, R2, DR1; planted point rank J = 6; 15 cuts unit.
 - genrank4.py (off-theta rank <= 4; 14 unknowns): 2.8 GB in 22 s -> cluster w3 (jobs 32250328/32250332).
+- extls.py: the LS test (ls_ext) and the rank-4 test (c2_ext: lowest forms restricted to a random kernel line,
+  resultant) over F_p[theta]/phi, at one point of EVERY Galois orbit of a planting fibre (ALLORBITS=1 in fixq0.py,
+  fixoddr4.py, fixrank4.py, resonant_modp.py). So the local test covers all points of the random fibre, i.e. every
+  component of the stratum that dominates the random parameters, not only the components with F_p-rational points.
+- fixq0 seed 1 all orbits: degrees 1,1,1,2,3,13,16,24,54: rank 5, LS order 4 at each (runs/fixq0_allorbits_s1_p65521.txt).

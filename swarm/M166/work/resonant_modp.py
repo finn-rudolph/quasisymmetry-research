@@ -110,6 +110,15 @@ def main():
         rat = [o for o in orbs if o.degree == 1 and o.coordinates is not None]
         print("  %d solutions (with multiplicity %s); Galois orbit degrees %s; F_p-rational: %d" % (
             par.n_points, par.degree, sorted(o.degree for o in orbs), len(rat)), flush=True)
+        if os.environ.get("ALLORBITS"):
+            import extls
+            cs = tuple(k for k in UNK if k in L.CONST)
+            def pfun(val, F, t0=t0, c0=c0):
+                a = F.mul(val["dl"], F.c(-t0 * L.inv(2, p)))
+                return [F.c(t0), F.c(c0), F.c(-c0), a, val["u"], (-val["u"]) % F.phi, F.zero]
+            extls.orbit_tests(orbs, R, names, num, cs, pfun, p, seed=seed, kind="c2",
+                              log=lambda s: print(s, flush=True))
+            break
         if not rat:
             continue
         sol = {x: int(cf[0]) for x, cf in rat[0].coordinates.items()}
