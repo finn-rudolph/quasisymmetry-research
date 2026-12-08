@@ -133,3 +133,12 @@ coefficients of $h$ and $\hat w$, affinely in all of them except $h_{GG},h_{GGG}
 weights). The norms' faces see only $g$ resp. $k$. At $k=0$ the minors' faces see in addition exactly $h_{FGG}$ and
 $\hat w_{GGG}$, and $D_*$ is the combination that removes this two-dimensional nuisance. This is a weight phenomenon,
 not a coordinate change to a $(g,k)$-model profile. Details and evidence: `q.md`.
+
+Layers and depth (M162-a, exact at every position, `q.md` §6): through radial depth 6 the first two $h$-layers of the
+residuals at $q$ depend on the profile only through $g,k$ (first layer) and $g,k,h_{FGG},\hat w_{GGG}$ (second layer);
+at $g=0$ the first-layer constants $\omega_G,h_{FG},\hat w_{GG}$ go into the base-point shift (a coordinate change),
+at $g\ne0$ the first layer carries $g\,h_{FG}$ from depth 7 on. Stellarator symmetry makes $k=\hat w_{GGG}=0$ (Prop. 3
+and $\hat w_{GGG}=m_{GGG}+3\omega_G\ell_{GG}+\omega_G^3$), so for such profiles the only nuisance at the $k=0$ face is
+$h_{FGG}$ (the referee's observation). The base-point shift at $q$ is induced by a global weight-0 field
+$h(\gamma_a\partial_a+\gamma_u\partial_u+\gamma_v\partial_v+\gamma_h\partial_h)$; at $p_u,p_v$ no global weight-0 field induces the
+$\omega_G$ class (`q.md` §7), so the mechanism is not the same at the three points.

@@ -222,7 +222,39 @@ This is exactly where the minors' extra coefficients come from:
 The norms see $\tilde A$ only through weight 24 resp. 12 near their faces, below $z^6h$; that is why they stay
 $(g,k)$-only longer than the minors.
 
-## 7. What is still open
+## 7. p_u, p_v: is the q-shift M159's coordinate change? (M162-a; negative, CLAIM mod p)
+
+Test (`q/pupv.py`, outputs `q/pupv_0_1.txt`, `q/pupv_1_2.txt`: two primes, two random general positions). One
+global field for all three points means: a vector field on the weighted velocity space ($a,u,v$: weight 1, $\eta$: 2,
+$h$: 1), of weight 0, h-preserving, with coefficients that depend only on the position (the three points lie over
+the same position). The weight-0 fields with coefficients in $(h)$ are exactly eight:
+$h\partial_a,h\partial_u,h\partial_v,ha\partial_\eta,hu\partial_\eta,hv\partial_\eta,h^2\partial_\eta,h\partial_h$; with the h-free ones
+($x_i\partial_{x_j}$ on $(a,u,v)$, quadratic $\partial_\eta$ fields, $\eta\partial_\eta$) there are 24. At $p_u,p_v$: M159's
+setting (depth-2 layer of a constant against $\xi(P_0)$ modulo $I_0+\mathfrak m^5$, four-jets, M159 referee's
+`ref_check.py` helpers, rows from the X89 referee's export). At $q$: the first-order deformation of the pivot solution
+(chart $a=1$), as in Q1.
+
+| layer | $q$ (8 fields) | $p_v$ (8) | $p_u$ (8) | $p_v$ and $p_u$ jointly (8) | $p_v$ / $p_u$ (all 24) |
+|---|---|---|---|---|---|
+| $\omega_G$ | yes ($h\partial_a,h\partial_u,h\partial_v,h\partial_h$) | **no** | **no** | no | **no / no** |
+| $h_F$ | yes (deformation 0) | yes | yes | **no** | yes / yes |
+| random, same supports | no | no | no | no | no / no |
+
+Ranks of the field images: 5 of 6 at $q$, 7 at $p_v$ and $p_u$ (8 fields), 22 (24 fields). Checks inside the run: the
+$\omega_G$ layer's deformation at $q$ equals Q1's values ($\frac12(\frac1c-\frac1d)$, $-\frac1{2c}$, 0, $\frac15(\frac1c+\frac1d)$,
+$\frac3{20d}-\frac7{20c}$, $\frac1c$); $h_F$'s is zero; every field acts at $q$ as a coordinate change (zero residuals).
+
+**Reading.** At $q$ the $\omega_G$ layer is the restriction of a global "translation" field
+$h(\gamma_a\partial_a+\gamma_u\partial_u+\gamma_v\partial_v+\gamma_h\partial_h)$. At $p_u,p_v$ the $\omega_G$ class is not induced
+by any global polynomial field of weight 0, with or without $h$; whatever field does it there (M159 verdict 3: a local
+one exists) is not a global polynomial field of weight 0. $h_F$ is induced
+locally at each of $p_u,p_v$ ($\pm\frac12h^2\partial_\eta$ and equivalents) but not by one field at both, and is invisible
+at $q$ to first order. So **the q-shift is not M159's coordinate change; there is no single global weight-0 field
+for the three points.** Scope: fields of weight 0 with polynomial coefficients on the velocity space; first order
+in the profile; CLAIM (mod two primes at random positions). Not excluded: a field that is not polynomial in the
+velocities, or one that depends on the profile non-linearly.
+
+## 8. What is still open
 
 - A derivation of the entry rule $z^{d(T)}h^{9-2n(T)}$ (and of its failure at order 4) from the hierarchy. With it,
   "q sees only $(g,k)$" would become a weight count.
@@ -230,4 +262,4 @@ $(g,k)$-only longer than the minors.
   first velocity layer at $q$ go into the pivot solution. With it and (V), §6 would make the norms' faces a weight
   count.
 - A reason for Q2 (now exact at all positions): why depth 6 of the second layer carries exactly $h_{FGG},\hat w_{GGG}$.
-- Nothing was tested at $p_u,p_v$ (item 3): item 2 produced no natural field.
+- $p_u,p_v$: see §8 (negative for global weight-0 fields).

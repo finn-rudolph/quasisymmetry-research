@@ -1,0 +1,25 @@
+prime 998244353, position (926756584, 911666164, 60721577)
+q: omG layer's first-order deformation = Q1's values (1/2(1/c-1/d), -1/(2c), 0, (1/c+1/d)/5, 3/(20d)-7/(20c), 1/c): True ; residual zero: True
+q: hF layer's first-order deformation zero: True
+rank of the 8 field images: p_v 7  p_u 7  q 5
+hF      at v     : in the span of the 8 global fields: True (rank 7)  gamma = h d_v: [251761215], h a d_eta: [312501392], h u d_eta: [251761215]
+hF      at u     : in the span of the 8 global fields: True (rank 7)  gamma = h d_u: [271802018], h a d_eta: [431171672], h v d_eta: [726442335]
+hF      at q     : in the span of the 8 global fields: True (rank 5)  gamma = 
+hF      at v+u   : in the span of the 8 global fields: False (rank 8)  
+hF      at v+u+q : in the span of the 8 global fields: False (rank 8)  
+omG     at v     : in the span of the 8 global fields: False (rank 7)  
+omG     at u     : in the span of the 8 global fields: False (rank 7)  
+omG     at q     : in the span of the 8 global fields: True (rank 5)  gamma = h d_a: [97284752], h d_u: [148857378], h d_v: [75182198], h d_h: [593988937]
+omG     at v+u   : in the span of the 8 global fields: False (rank 8)  
+omG     at v+u+q : in the span of the 8 global fields: False (rank 8)  
+random  at v     : in the span of the 8 global fields: False (rank 7)  
+random  at u     : in the span of the 8 global fields: False (rank 7)  
+random  at q     : in the span of the 8 global fields: False (rank 5)  
+random  at v+u   : in the span of the 8 global fields: False (rank 8)  
+random  at v+u+q : in the span of the 8 global fields: False (rank 8)  
+extended family (24 weight-0 fields): omG     at p_v: in span False (rank 22)
+extended family (24 weight-0 fields): hF      at p_v: in span True (rank 22)
+extended family (24 weight-0 fields): random  at p_v: in span False (rank 22)
+extended family (24 weight-0 fields): omG     at p_u: in span False (rank 22)
+extended family (24 weight-0 fields): hF      at p_u: in span True (rank 22)
+extended family (24 weight-0 fields): random  at p_u: in span False (rank 22)

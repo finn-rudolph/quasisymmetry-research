@@ -1,4 +1,4 @@
-STATUS 20:08 | now: M162-a task 2 (p_u, p_v; 1 h box, to 21:10) | since last: task 1 done: Q1 at g!=0 and Q2 at all positions (q/allpos.py; Q2 holds at all positions; Q1 holds through depth 6, fails at depth 7 (g h_FG, common) / 10 (visible)); text fixes (a)-(d) | next: p_u/p_v, result.md M162-a, sync
+STATUS 20:42 | now: writing result.md M162-a | since last: task 2 NEGATIVE: omG class at p_u, p_v not induced by any global weight-0 field (24-dim family), at q it is (q/pupv.py, two primes); q.md §7, meaning.md §6 updated | next: result.md, sync, handback
 
 # M162 notes
 
@@ -67,3 +67,6 @@ Deadline 21:09 (3 h from 18:09).
   Pickles deleted (regenerate: allpos.py H MG, < 2 min).
 - Q2 at all positions: same table; g = 0 complete. Q1 at g != 0: k-only/g-only through depth 6; g h_FG at 7 (∝ c_i);
   visible part g,k-only through 9; g^2 w_GG, g^2 h_FG at 10. Referee's B formula confirmed (second implementation).
+
+- q/pupv.py -> pupv_0_1.txt, pupv_1_2.txt: global weight-0 fields (8 O(h), 24 all) vs omG/hF/random layers at q, p_v, p_u.
+  omG: q yes, p_v no, p_u no (also with 24). hF: p_v yes, p_u yes, jointly no; q trivial. random: no everywhere.
