@@ -1,0 +1,50 @@
+line (4,7), seed 1
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 5927040*g
+    z^5: -9*k/4
+    z^6: -g*(106*g + 123)/2240
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -5927040*g
+    z^5: -9*k/4
+    z^6: -g*(400*g - 57)/2240
+line (7,2), seed 1
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 1481760*g
+    z^5: -9*k/4
+    z^6: -g*(452*g - 123)/1120
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -1481760*g
+    z^5: -9*k/4
+    z^6: g*(38*g - 177)/1120
+line (1,2), seed 1
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 30240*g
+    z^5: -9*k/4
+    z^6: -g*(20*g + 39)/160
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -30240*g
+    z^5: -9*k/4
+    z^6: -g*(118*g - 21)/160
+line (5,3), seed 1
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 1701000*g
+    z^5: -9*k/4
+    z^6: -g*(47*g - 6)/200
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -1701000*g
+    z^5: -9*k/4
+    z^6: -g*(43*g + 42)/600
+line (1,1), seed 1
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 7560*g
+    z^5: -9*k/4
+    z^6: -g*(23*g + 3)/40
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -7560*g
+    z^5: -9*k/4
+    z^6: -g*(23*g + 3)/40
+line (5,11), seed 3
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 22869000*g
+    z^6: -g*(37*g + 114)/2200
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -22869000*g
+    z^6: -g*(331*g - 66)/2200
+line (9,4), seed 3
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 9797760*g
+    z^6: -g*(544*g - 111)/2880
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -9797760*g
+    z^6: -3*g*(2*g + 7)/320
+line (13,6), seed 5
+x=0: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient 45995040*g
+    z^6: -g*(260*g - 51)/2080
+x=U: rows 0-8 vanish at the point; det J lowest z-order 3, coefficient -45995040*g
+    z^6: -g*(94*g + 267)/6240
