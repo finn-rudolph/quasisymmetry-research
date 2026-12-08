@@ -39,7 +39,6 @@ S3-1 to S3-7 below. Usage: 355k tokens, 63 tools, 26 min.
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
-- M160-b. **The 9-row curve leaves:** E-form certificates in M155's format for the alt1 finite charts, alt1_R1 and alt3 over Q (cluster), M152's type-(ii) certificates redone; a second engine for the surface recomputations. Certificate work. [`swarm/M160/REVIEW.md`, Next steps]
 - M151-a (parked, the user 7 Dec: useful for exposition later). **Level 4 against the literature:** repeat M151's Results A/B at level 4: is level 4 the same as QS through
   r³ in some flux label? About an hour. [`swarm/M151/REVIEW.md`, Next steps]
 - M153-b. **Lean pilots** (parked: no Lean this round, the user, 7 Dec): M153's pilots P1-P3 and a calibration pilot (formalize F1, measure Lean lines per word);

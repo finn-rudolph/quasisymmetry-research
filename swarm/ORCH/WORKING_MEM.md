@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 20:52.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 20:55.
 
 ## Aim of round 18
 
@@ -12,7 +12,7 @@ never get it).
 
 - **Running:**
   - **M160-a** ENDED 20:48: D Xi5 against rows 0-8 not settled; no shortcut for M160-b. Its referee's addendum since
-    20:50, cores 8-11 (`swarm/.state/M160-ref.agent`). Then: M160-b to the user (certificate work).
+    20:50, cores 8-11 (`swarm/.state/M160-ref.agent`). M160-b dropped by the user (20:55).
   - **M162-a** ENDED 20:13; referee's addendum 20:23: Q1/Q2 at all positions ACCEPTED (exact), p_u, p_v negative CLAIM. 
   - **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): RUNNING since 19:23, Fable
     xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then
@@ -33,7 +33,7 @@ never get it).
 ## Decisions of the user
 
 - New lanes: every new lane needs the user's go before its brief writer starts; a lane whose brief writer recommends
-  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b, M149-a (7 Dec); M148-a, M158-a, M158-b (7 Dec 19:45); M149-b closed for R18
+  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b, M149-a (7 Dec); M148-a, M158-a, M158-b (7 Dec 19:45); M160-b (20:55; revive from M160's REVIEW for a formalization); M149-b closed for R18
   (7 Dec 17:08, after M161's referee). No Lean in R17 or R18 (the user, 7 Dec 17:56).
 - Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Literature lanes run in the repository. An independent lane that needs Python gets its tools as an environment in
