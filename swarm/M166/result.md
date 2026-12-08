@@ -27,14 +27,15 @@ All paths are relative to `swarm/M166/`.
    | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime (all 40 points of the fibre) | unit | w1 |
    | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime (all 33 points) | unit | unit |
    | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (all 1373 points) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
-   | symmetric Killing, rank 5, $q\equiv0$ (S4's first family, degenerate) | `DLNUM=1 killq0.py` | quartic $\ne0$ (all 366 points) | unit | FILL |
+   | symmetric Killing, rank 5, $q\equiv0$ (S4's first family, degenerate) | `DLNUM=1 killq0.py` | quartic $\ne0$ (all 366 points) | unit | unit |
    | symmetric Killing, rank $J=4$ | `KILLING=1 fixrank4.py` | 2 quadrics coprime (all 5 points) | unit | w1 |
    | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime (all 119 points) | unit | unit |
 
    - The column for $p=65521$ uses seed 1. Each entry is a CLAIM.
    - Transcripts are in `runs/<stratum>_s1_p<p>*.txt`.
    - w1 is the cluster census, job 32245969: seeds 2-3 at 65521 and seeds 1-2 at 65519, for the strata above
-     and also for free fall, $g=k=0$, symmetric $g=k=0$ and random constants. FILL.
+     and also for free fall, $g=k=0$, symmetric $g=k=0$ and random constants. It had not returned at hand-back
+     (§6).
 
 2. **The local dimension is 1 at every planted point, and at every point of the random $\theta$-fixed fibres.** This uses a Lyapunov–Schmidt test that goes past S4's second
    order. The criterion is an ARGUMENT (§2.1); the computations are CLAIMs.
@@ -48,16 +49,20 @@ All paths are relative to `swarm/M166/`.
    - **$\theta$-fixed points with rank $J_-=1$.** Here S4's quadric test is inconclusive for every point, by
      parity: the two quadrics are proportional. The cubic of the odd combination decides instead.
    - **All points of each fibre, not just the rational ones** (`work/extls.py`, `ALLORBITS=1`).
-     - The planting systems have finite fibres: 1373 ($q\equiv0$), 33, 40, 5 and 119 points.
+     - The planting systems have finite fibres: 1373 ($q\equiv0$), 366 (Killing $q\equiv0$), 33, 40, 5 and 119
+       points.
      - The local test was run at one point of every Galois orbit, computing in $\mathbb F_p[\theta]/\phi$, so it
        covers every point of the fibre over $\overline{\mathbb F}_p$.
      - At $p=65521$, seed 1, every point has local dimension 1.
        - For $q\equiv0$: rank 5 and Lyapunov–Schmidt order 4 at all 1373 points, including the orbit of degree 1258.
+         The same holds at all 366 Killing $q\equiv0$ points.
        - For the four rank-4 strata: the lowest forms are coprime at all points.
-     - **Consequence:** every irreducible component of these five $\theta$-fixed strata that dominates the random
+     - At the rational points, `extls` agrees with `m166lib.ls_test` and `corank2_higher`, which are separate
+       implementations.
+     - **Consequence:** every irreducible component of these six $\theta$-fixed strata that dominates the random
        parameters has local dimension 1 at its generic points. In particular $\Sigma_4^\theta$ is a proper subset of
        every such component of $\{q\equiv0\}^\theta$.
-     - The same holds at $p=65519$: all 1373, 33, 40, 5 and 119 points (CLAIM, 2 primes). Files:
+     - The same holds at $p=65519$: all 1373, 366, 33, 40, 5 and 119 points (CLAIM, 2 primes). Files:
        `runs/*_allorbits_s1_p6552{1,19}.txt`.
    - **Positive controls for both tests.** With $DR_2$ replaced by $DR_1$, $Z$ contains a surface.
      - `ls_test` then returns 0 up to order 6 (`runs/lscontrol.txt`).
@@ -193,7 +198,9 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
   - Here $t,c,\delta$ are random, and $\omega_F,\ell_{GG},m_{FGG},h_{FF},\ell_{FF}$ and the high constants are
     unknowns: 18 unknowns in all.
   - 366 solutions with orbit degrees [1,19,63,73,210]. At every point: rank 5 and Lyapunov–Schmidt order 4.
-  - At the rational point $D(P)=0$ was checked, and the 15 cuts are unit (CLAIM). 65519: FILL.
+  - At the rational point $D(P)=0$ was checked, and the 15 cuts are unit (CLAIM).
+  - At 65519 (`runs/killq0_s1_p65519.txt`): 366 solutions with orbit degrees [1,5,6,6,16,16,104,212]; every
+    point has rank 5 and order 4, and the 15 cuts are unit. CLAIM, 2 primes.
   - A first version with $\delta$ unknown (19 unknowns) hit the 2.8 GB cap (`runs/killq0_dlvar_s1_p65521.txt`).
 - **Symmetric Killing, rank 4** (`runs/killrank4_s1_p65521.txt`, `_pairs.txt`): 5 solutions, 1 rational, with
   $D(P)=0$ checked. The quadrics are coprime and the 15 cuts are unit. CLAIM.
@@ -262,6 +269,7 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
 - **(b) Through $\theta$-fixed points of rank 5.** Such points lie in $\Sigma_\infty^\theta\subset\Sigma_4^\theta$.
   - $\Sigma_4^\theta$ is a proper closed subset of every component of $\{q\equiv0\}^\theta$ that dominates the
     random parameters: the quartic is nonzero at all 1373 points of a random fibre.
+  - The same holds on the Killing sub-family: all 366 points.
   - It is expected to be finitely many scaling orbits, and it is not computed (§7).
   - Components of $\{q\equiv0\}^\theta$ that do not dominate $(t,c,\delta,h_F,h_{FF},\omega_F)$ are not seen by a
     random fibre.
@@ -280,7 +288,8 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
 
 ## 6. Unfinished runs and pending cluster requests
 
-- **w1**, job 32245969, running since about 11:50; FILL. It runs 28 tasks
+- **w1**, job 32245969, running since about 11:50 with a 3 h limit. It had not returned at hand-back, and the
+  orchestrator will pass the outputs to the referee. It runs 28 tasks
   (`cluster/tasks_w1.txt`, `cluster/README.md`):
   - polar a and b2, fixrank4, killrank4 and fixq0, each at seeds 2-3 for 65521 and seeds 1-2 for 65519;
   - free fall with random $\alpha,\beta,\gamma$; $g=k=0$; symmetric $g=k=0$; random constants.

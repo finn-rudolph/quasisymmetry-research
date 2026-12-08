@@ -1,4 +1,4 @@
-STATUS 13:40 | now: Killing q==0 at 65519 | since last: Killing q==0 stratum (S4's first family degenerate; killq0.py DLNUM=1): 366 points, all rank 5 + LS order 4, 15 cuts unit at the rational one; workstation suspended again ~13:24-13:38 | next: hand back by ~14:20
+STATUS 13:42 | now: result.md complete (w1 pending); extra random fibre of theta-fixed q==0 | since last: Killing q==0 at 65519: 366 points local dim 1, 15 cuts unit | next: hand back by ~14:20 (w1 if it arrives)
 
 # M166 notes (the (T0) probe)
 
@@ -66,3 +66,4 @@ STATUS 13:40 | now: Killing q==0 at 65519 | since last: Killing q==0 stratum (S4
   quadrics give resultant 0 (runs/c2control.txt). 65519 running.
 - 65519 all-orbit runs: same outcome for all five strata (runs/*_allorbits_s1_p65519.txt).
 - Killing q==0 (killq0.py, DLNUM=1: dl random, 18 unknowns): 366 solutions [1,19,63,73,210]; every point rank 5, LS order 4; rational point D(P)=0, 15 cuts unit. dl-unknown version (19 unknowns) hit 2.8 GB.
+- Killing q==0 at 65519: 366 solutions, all rank 5 / LS order 4; 15 cuts unit.
