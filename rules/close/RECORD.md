@@ -3,10 +3,12 @@
 You write the record of round R<n> of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read
 `rules/COMMON.md`. Cores <a-b>.
 
-Write `rounds/R<n>/RESULTS.md`: what we understand now that we did not understand at the round's start. At most
-about two pages.
-- What changed in the picture of the problem: mechanisms, surprises, what turned out wrong.
-- What the main theorems still need, and where each open question now lives (a fact of the graph, a lane's file).
+Write `rounds/R<n>/RESULTS.md`: what we understand or formalized now, relative to the round's start.
+Keep it short, don't include results that do not change the picture of the main theorems.
+- What changed in the picture of the problem:
+  - For research work: mechanisms, surprises, what turned out wrong, and where the open questions now live
+  - For formal work: what the build checks, what is still assumed (axioms, sorry) and where
+- Measure the round's results against its aim. What is still needed to reach it?
 - Observations that turn up in several lanes, above all unexplained ones: they may be the same lead.
 - Point to the lanes' files and reviews; do not restate them.
 
