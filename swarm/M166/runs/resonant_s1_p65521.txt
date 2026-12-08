@@ -1,1 +1,11 @@
 attempt 0: 26 equations, terms [3, 3, 3, 3, 3, 9, 9, 21, 7, 18, 18, 7, 49, 49, 56, 130, 114, 282, 114, 282, 224, 561, 210, 520, 210, 520], degrees [2, 1, 1, 1, 2, 3, 3, 4, 2, 3, 3, 3, 5, 5, 6, 6, 7, 8, 7, 8, 9, 10, 9, 10, 9, 10]; build 6.4 s
+SOLUTIONS (solve, dimension 0, degree 119); input sha256 c0a4344cb8920e1d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 24.6 s; peak 0.83 GB
+  119 solutions (with multiplicity 119); Galois orbit degrees [2, 44, 73]; F_p-rational: 0
+attempt 1: 26 equations, terms [3, 3, 3, 3, 3, 9, 9, 21, 7, 18, 18, 7, 49, 49, 56, 130, 114, 282, 114, 282, 224, 561, 210, 520, 210, 520], degrees [2, 1, 1, 1, 2, 3, 3, 4, 2, 3, 3, 3, 5, 5, 6, 6, 7, 8, 7, 8, 9, 10, 9, 10, 9, 10]; build 33.3 s
+SOLUTIONS (solve, dimension 0, degree 119); input sha256 651daa8113914a70; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 24.9 s; peak 0.83 GB
+  119 solutions (with multiplicity 119); Galois orbit degrees [1, 1, 2, 4, 15, 18, 36, 42]; F_p-rational: 2
+  solution: {'zg0': 38831, 'dl': 16595, 'omF': 20988, 'lGG': 51812, 'mFGG': 35875, 'hF': 59579, 'hFF': 30127, 'lFF': 6893, 'u': 17048, 'hFFF': 26393, 'mFFF': 55719, 'hFFFF': 37669, 'k2': 64746, 'k3': 45981, 'mu': 27424}
+KAPPA dl=16595 hF=59579 hFF=30127 hFFF=26393 hFFFF=37669 omF=20988 omG=0 lFF=6893 lFG=0 lGG=51812 mFFF=55719 mFFG=0 mFGG=35875 mGGG=0
+P t=55538 c=52578 d=12943 a=48159 u=17048 v=48473 e=0
+  generators at P: [0, 0, 0, 0, 0, 0]; D(P) = [0, 0, 0, 0, 0, 0, 0]; mu = 27424
+LOCAL rank J = 4; two quadrics: common factor 1 -> dim_P Z = 1

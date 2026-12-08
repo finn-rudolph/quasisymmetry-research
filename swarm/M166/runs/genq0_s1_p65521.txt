@@ -1,0 +1,3 @@
+attempt 0: 22 equations in 20 unknowns; degrees [3, 3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 3, 7, 7, 7]; terms [41, 42, 100, 88, 86, 88, 130, 130, 130, 130, 130, 130, 139, 130, 130, 153, 76, 76, 43, 1627, 2699, 1592]; build 6.6 s
+NO ANSWER (memory cap: resident 2.80 GB above max_rss_gb 2.80 (killed)); input sha256 c3d3cb3e77f53f87; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 383.1 s; peak 2.80 GB
+NOT FINISHED: memory cap: resident 2.80 GB above max_rss_gb 2.80 (killed)
