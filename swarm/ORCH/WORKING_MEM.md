@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 21:59.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 22:14.
 
 ## Aim of round 18
 
@@ -10,6 +10,9 @@ never get it).
 
 ## Now
 
+- **R18's close** (the user, 22:13): graph merge (cores 0-3) and record (cores 4-7) since 22:14, then the record's referee,
+  then the drafter applies its corrections; review diffs, facts check, commit, push. R19 opens only after the user has set
+  its aim (the user: wait for M163); until then M163's news goes here.
 - **Running:** **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): since 19:23, Fable
   xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then `--collect`,
   referee.
@@ -20,7 +23,7 @@ never get it).
   proof, ACCEPTED; entry A stays); M165 (`swarm/M165/n0.tex`: N = 0 for rows 0-8 in 9 pages, ACCEPTED). M159, M161
   ended without a lane. Q3 (the user's Gemini run G1): nothing new, nothing copied.
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 graph merge, 4-7 record, 8-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
