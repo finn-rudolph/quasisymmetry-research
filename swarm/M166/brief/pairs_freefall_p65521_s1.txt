@@ -1,0 +1,18 @@
+# swarm/M166/brief/pairs.sh dl=1,omF=4,lFF=-4,mFFF=8 65521 1 120   (free fall h = 2G^2/F, w = w0 F^4: g = k = 0)
+Tue  8 Dec 10:41:04 EST 2026
+RESULT pair (t,c): UNIT (cut empty)  [0.4 s; peak 0.10 GB]
+RESULT pair (t,d): UNIT (cut empty)  [0.4 s; peak 0.10 GB]
+RESULT pair (t,a): UNIT (cut empty)  [2.6 s; peak 0.31 GB]
+RESULT pair (t,u): UNIT (cut empty)  [3.3 s; peak 0.35 GB]
+RESULT pair (t,v): UNIT (cut empty)  [3.1 s; peak 0.34 GB]
+RESULT pair (c,d): UNIT (cut empty)  [0.5 s; peak 0.10 GB]
+RESULT pair (c,a): UNIT (cut empty)  [2.2 s; peak 0.29 GB]
+RESULT pair (c,u): UNIT (cut empty)  [2.4 s; peak 0.31 GB]
+RESULT pair (c,v): UNIT (cut empty)  [2.5 s; peak 0.28 GB]
+RESULT pair (d,a): UNIT (cut empty)  [2.2 s; peak 0.26 GB]
+RESULT pair (d,u): UNIT (cut empty)  [2.5 s; peak 0.28 GB]
+RESULT pair (d,v): UNIT (cut empty)  [2.4 s; peak 0.33 GB]
+RESULT pair (a,u): UNIT (cut empty)  [16.8 s; peak 1.69 GB]
+RESULT pair (a,v): UNIT (cut empty)  [16.5 s; peak 1.62 GB]
+RESULT pair (u,v): UNIT (cut empty)  [14.2 s; peak 1.54 GB]
+Tue  8 Dec 10:42:29 EST 2026

@@ -1,0 +1,18 @@
+# swarm/M166/brief/pairs.sh <free-fall family, alpha=3/7 beta=-5/3 gamma=2/9> 65521 1 240   (h = 2G^2/F, w = w0 F^4 exp(phi(G/F^2)), phi'(0)=alpha, phi''(0)=beta, phi'''(0)=gamma)
+Tue  8 Dec 10:54:05 EST 2026
+RESULT pair (t,c): UNIT (cut empty)  [0.4 s; peak 0.09 GB]
+RESULT pair (t,d): UNIT (cut empty)  [0.4 s; peak 0.09 GB]
+RESULT pair (t,a): UNIT (cut empty)  [2.6 s; peak 0.31 GB]
+RESULT pair (t,u): UNIT (cut empty)  [3.1 s; peak 0.38 GB]
+RESULT pair (t,v): UNIT (cut empty)  [3.1 s; peak 0.38 GB]
+RESULT pair (c,d): UNIT (cut empty)  [0.5 s; peak 0.10 GB]
+RESULT pair (c,a): UNIT (cut empty)  [2.7 s; peak 0.30 GB]
+RESULT pair (c,u): UNIT (cut empty)  [3.6 s; peak 0.38 GB]
+RESULT pair (c,v): UNIT (cut empty)  [3.5 s; peak 0.34 GB]
+RESULT pair (d,a): UNIT (cut empty)  [2.4 s; peak 0.30 GB]
+RESULT pair (d,u): UNIT (cut empty)  [3.7 s; peak 0.35 GB]
+RESULT pair (d,v): UNIT (cut empty)  [3.4 s; peak 0.38 GB]
+RESULT pair (a,u): UNIT (cut empty)  [20.5 s; peak 1.91 GB]
+RESULT pair (a,v): UNIT (cut empty)  [18.5 s; peak 1.70 GB]
+RESULT pair (u,v): UNIT (cut empty)  [31.4 s; peak 1.95 GB]
+Tue  8 Dec 10:56:01 EST 2026

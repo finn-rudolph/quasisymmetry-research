@@ -1,0 +1,19 @@
+# planted-point control: swarm/M166/brief/plant.py 6 dl=1 -> SPEC, P; then pair.py cuts through P (FIX) and at random values
+Tue  8 Dec 10:49:50 EST 2026
+SPEC (kappa_low radial, the six level-4/5 constants solved at P; long rationals, regenerate with plant.py)
+P t=8/5 c=-3 d=9/5 a=-1/5 u=-7/4 v=1 e=1/2
+RESULT pair (t,c): NOT UNIT, basis of 6 elements; vdim 1
+leading monomials (first 20): ('e^1', 'v^1', 'u^1', 'a^1', 'd^1', 'zg0^1')
+RESULT pair (c,d): NOT UNIT, basis of 6 elements; vdim 1
+leading monomials (first 20): ('e^1', 'v^1', 'u^1', 'a^1', 't^1', 'zg0^1')
+RESULT pair (t,a): NOT UNIT, basis of 6 elements; vdim 1
+leading monomials (first 20): ('e^1', 'v^1', 'u^1', 'd^1', 'c^1', 'zg0^1')
+RESULT pair (a,u): NOT UNIT, basis of 6 elements; vdim 1
+leading monomials (first 20): ('e^1', 'v^1', 'd^1', 'c^1', 't^1', 'zg0^1')
+-- random cut values at the same kappa:
+RESULT pair (t,c): UNIT (cut empty)
+RESULT pair (a,u): UNIT (cut empty)
+-- second engine (Singular std, 1 core) at the radial model, pair (t,c):
+OK; script sha256 d836db8187588a2f; Singular 4.4.1 /usr/bin/Singular; 133.5 s; peak 0.20 GB
+RESULT pair (t,c): UNIT (cut empty) [Singular]
+Tue  8 Dec 10:52:58 EST 2026
