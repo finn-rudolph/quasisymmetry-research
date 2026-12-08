@@ -21,7 +21,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **R18** closed 7 Dec 22:59; M163 ended and reviewed (`rounds/R19/LANES.md`); S4 ended 09:57
   (`rounds/R19/strategy/strategy.tex`; candidates S4-1 to S4-6). Leftovers and merge items: `rounds/R19/LANES.md`,
   Open items carried over.
-- **Cores:** 0-3 M166, 4-15 free, 16-19 the orchestrator's. Cluster: Duo session renewed 10:29, checkout at 5bf79a9; no jobs.
+- **Cores:** 0-3 M166, 4-15 free, 16-19 the orchestrator's. Cluster: Duo session renewed 10:29. Jobs (`rounds/R19/JOBS.md`): M166/w1 32245969 (running
+  since about 11:49), M166/w2 32248674, 32248675 (12 h limit; may outlast the lane: then to its referee).
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
