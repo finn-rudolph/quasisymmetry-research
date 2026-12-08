@@ -1,0 +1,11 @@
+attempt 0: 21 equations, degrees [3, 4, 3, 3, 3, 4, 3, 3, 3, 5, 5, 4, 4, 4, 5, 4, 4, 4, 5, 4, 4]; build 5.8 s
+SOLUTIONS (solve, dimension 0, degree 33); input sha256 6b0de3e3b44063c7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+  33 solutions; Galois orbit degrees [1, 1, 1, 1, 2, 4, 23]; F_p-rational: 4
+ORBIT degree 1: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [6.4 s]
+ORBIT degree 1: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [6.4 s]
+ORBIT degree 1: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [6.4 s]
+ORBIT degree 1: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [6.4 s]
+ORBIT degree 2: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [6.7 s]
+ORBIT degree 4: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [6.8 s]
+ORBIT degree 23: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [7.6 s]
+ALLORBITS done: 7 orbits

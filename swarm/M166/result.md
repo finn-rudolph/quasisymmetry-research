@@ -24,18 +24,18 @@ All paths are relative to `swarm/M166/`.
    | polar $\mathcal B_3^a$ ($Da=0$) | `polar.py a` | rank $J=6$: $Z$ is a smooth curve at $P$ | unit | w1 |
    | polar $\mathcal B_3^b$ ($Db=0$, $Da\ne0$) | `polar.py b` | rank $J=6$ | unit | unit |
    | polar $\mathcal B_2$ ($Da=Db=0$) | `polar.py b2` | rank $J=6$ | unit | w1 |
-   | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime | unit | w1 |
-   | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime | unit | unit |
-   | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (seeds 1, 2) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
-   | symmetric Killing, rank $J=4$ | `KILLING=1 fixrank4.py` | 2 quadrics coprime | unit | w1 |
-   | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime | unit | unit |
+   | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime (all 40 points of the fibre) | unit | w1 |
+   | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime (all 33 points) | unit | unit |
+   | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (all 1373 points) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
+   | symmetric Killing, rank $J=4$ | `KILLING=1 fixrank4.py` | 2 quadrics coprime (all 5 points) | unit | w1 |
+   | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime (all 119 points) | unit | unit |
 
    - The column for $p=65521$ uses seed 1. Each entry is a CLAIM.
    - Transcripts are in `runs/<stratum>_s1_p<p>*.txt`.
    - w1 is the cluster census, job 32245969: seeds 2-3 at 65521 and seeds 1-2 at 65519, for the strata above
      and also for free fall, $g=k=0$, symmetric $g=k=0$ and random constants. FILL.
 
-2. **The local dimension is 1 at every planted point.** This uses a Lyapunov–Schmidt test that goes past S4's second
+2. **The local dimension is 1 at every planted point, and at every point of the random $\theta$-fixed fibres.** This uses a Lyapunov–Schmidt test that goes past S4's second
    order. The criterion is an ARGUMENT (§2.1); the computations are CLAIMs.
    - **Rank $J=5$.** Near $P$, $Z(\kappa)\cong\{v\in\ker J: g(v)=0\}$ for one analytic function $g$ on $\mathbb
      C^2$. A component of dimension $\ge2$ passes through $P$ if and only if $g\equiv0$. The 2-jet of $g$ is S4's
@@ -46,10 +46,24 @@ All paths are relative to `swarm/M166/`.
      $\dim_PZ=1$.
    - **$\theta$-fixed points with rank $J_-=1$.** Here S4's quadric test is inconclusive for every point, by
      parity: the two quadrics are proportional. The cubic of the odd combination decides instead.
+   - **All points of each fibre, not just the rational ones** (`work/extls.py`, `ALLORBITS=1`).
+     - The planting systems have finite fibres: 1373 ($q\equiv0$), 33, 40, 5 and 119 points.
+     - The local test was run at one point of every Galois orbit, computing in $\mathbb F_p[\theta]/\phi$, so it
+       covers every point of the fibre over $\overline{\mathbb F}_p$.
+     - At $p=65521$, seed 1, every point has local dimension 1.
+       - For $q\equiv0$: rank 5 and Lyapunov–Schmidt order 4 at all 1373 points, including the orbit of degree 1258.
+       - For the four rank-4 strata: the lowest forms are coprime at all points.
+     - **Consequence:** every irreducible component of these five $\theta$-fixed strata that dominates the random
+       parameters has local dimension 1 at its generic points. In particular $\Sigma_4^\theta$ is a proper subset of
+       every such component of $\{q\equiv0\}^\theta$.
+     - The same holds at $p=65519$: all 1373, 33, 40, 5 and 119 points (CLAIM, 2 primes). Files:
+       `runs/*_allorbits_s1_p6552{1,19}.txt`.
    - **Positive controls for both tests.** With $DR_2$ replaced by $DR_1$, $Z$ contains a surface.
      - `ls_test` then returns 0 up to order 6 (`runs/lscontrol.txt`).
      - The cuts $(t,c)$ and $(t,a)$ become NOT UNIT (vdim 2300 and 2896), while the real six generators are unit on
        the same cuts (`runs/paircontrol.txt`).
+     - The resultant test of `extls.c2_ext` returns 0 for the two raw (proportional) quadrics at the `fixoddr4`
+       point (`runs/c2control.txt`).
 3. **$\mathcal E_0$ is the image of explicit jet strata** (ARGUMENT, §2.1). The strata are
    $$\Sigma_k=\{(\kappa,P): P\in Z(\kappa),\ \operatorname{rank}J_P\le5,\ j^kg_P=0\},$$
    together with the rank-$\le4$ analogue $\Sigma'_k$. Then $\mathcal E_0\subset\pi(\Sigma_k\cup\Sigma'_k)$ for every $k$.
@@ -185,6 +199,25 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
     $D(P)=0$, $\mu\ne0$, quadrics coprime, 15 cuts unit. CLAIM, 2 primes.
   - Note: M163's $\kappa^*$ is algebraic, so this is a random point of the same algebraic family over $\mathbb F_p$, not
     $\kappa^*$ itself.
+- **All-orbit local tests** (`runs/{fixq0,fixoddr4,fixrank4,killrank4,resonant}_allorbits_s1_p65521.txt`):
+  - Galois orbit degrees of the five fibres:
+    - $q\equiv0$: [1,1,1,2,3,13,16,24,54,1258];
+    - fixoddr4: [1,1,1,1,2,4,23];
+    - fixrank4: [2,5,7,12,14];
+    - Killing: [1,2,2];
+    - resonant: [2,44,73].
+  - Every orbit gives local dimension 1. The degree-1258 orbit took 187 s; all others took under 15 s.
+  - At 65519 the orbit degrees are:
+    - $q\equiv0$: [1,1,4,13,15,16,21,91,110,518,583];
+    - fixoddr4: [1,2,4,6,7,13];
+    - fixrank4: [4,7,29];
+    - Killing: [2,3];
+    - resonant: [2,2,115].
+
+    Again every orbit gives local dimension 1. CLAIM, 2 primes.
+  - The Frobenius cycle types look like those of a random permutation: seed 2 of $q\equiv0$ gave
+    [1,4,5,19,21,26,85,205,222,785]. This is consistent with a single dominant component of $\{q\equiv0\}^\theta$.
+    That is a heuristic only.
 - **Brief writer's item (i)**: radial model, free fall, random constants. All unit at 2 primes (BRIEF_NOTES). Not
   redone here.
 
@@ -214,8 +247,12 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
   rank-5 points, where $q\ne0$ (S4).
   - The first test is w2: whether the cubic of $g$ is nonzero at generic off-$\theta$ $q\equiv0$ points.
   - Next would come $\Sigma_3$, expected 6-dim, and then $\Sigma_4$.
-- **(b) Through $\theta$-fixed points of rank 5.** Such points lie in $\Sigma_\infty^\theta\subset\Sigma_4^\theta$,
-  which is expected to be finitely many scaling orbits. It is not computed (§7).
+- **(b) Through $\theta$-fixed points of rank 5.** Such points lie in $\Sigma_\infty^\theta\subset\Sigma_4^\theta$.
+  - $\Sigma_4^\theta$ is a proper closed subset of every component of $\{q\equiv0\}^\theta$ that dominates the
+    random parameters: the quartic is nonzero at all 1373 points of a random fibre.
+  - It is expected to be finitely many scaling orbits, and it is not computed (§7).
+  - Components of $\{q\equiv0\}^\theta$ that do not dominate $(t,c,\delta,h_F,h_{FF},\omega_F)$ are not seen by a
+    random fibre.
 - **(c) Rank $\le4$ off $\theta$.** Not planted on the workstation: `genrank4.py` hit the memory cap after 22 s.
   This is cluster request w3. Rank $\le4$ is 9-dimensional, and a 2-dim component there needs the two functions on
   $\mathbb C^3$ to share a factor.
@@ -294,7 +331,8 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
 - Tests and other tools:
   - `work/kp.py` runs the local test or the cuts at a transcript's `KAPPA`/`P` lines;
   - `work/task.py` is the cluster census task;
-  - `work/lscontrol.py` is the positive control;
+  - `work/extls.py`: the local tests over $\mathbb F_p[\theta]/\phi$, at all Galois orbits (`ALLORBITS=1`);
+  - `work/lscontrol.py`, `work/paircontrol.py`, `work/c2control.py` are the controls;
   - `work/topforms*.py`, `topdim.py` (ends); `work/planeh.py` (failed); `degs.py`, `uve.py`, `fixparity.py` (exploration).
 - `runs/*.txt` are the transcripts; `cluster/README.md` holds w1 and w2; `NOTES.md` is the lane log.
 

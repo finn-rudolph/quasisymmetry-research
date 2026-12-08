@@ -1,0 +1,7 @@
+attempt 0: 26 equations, terms [3, 3, 3, 3, 3, 9, 9, 21, 7, 18, 18, 7, 49, 49, 56, 130, 114, 282, 114, 282, 224, 561, 210, 520, 210, 520], degrees [2, 1, 1, 1, 2, 3, 3, 4, 2, 3, 3, 3, 5, 5, 6, 6, 7, 8, 7, 8, 9, 10, 9, 10, 9, 10]; build 5.7 s
+SOLUTIONS (solve, dimension 0, degree 119); input sha256 8f70c27e29bda917; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 23.9 s; peak 0.83 GB
+  119 solutions (with multiplicity 119); Galois orbit degrees [2, 2, 115]; F_p-rational: 0
+ORBIT degree 2: {'rank': 4, 'quadric rank': 2, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [5.2 s]
+ORBIT degree 2: {'rank': 4, 'quadric rank': 2, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [5.3 s]
+ORBIT degree 115: {'rank': 4, 'quadric rank': 2, 'resultant nonzero': True, 'dim1': True} -> dim_P Z = 1  [21.2 s]
+ALLORBITS done: 3 orbits

@@ -1,4 +1,4 @@
-STATUS 13:06 | now: LS test at ALL 1373 points of a theta-fixed q==0 fibre (extension fields, extls.py) | since last: deadline now 14:43; fixoddr4 seed 2 unit; B_3^b 2 primes unit; all orbits of degree <= 54 of the fixq0 fibre: LS order 4 (dim 1); degree-1258 orbit running | next: all-orbit rank-4 tests (fixoddr4, fixrank4, Killing, resonant), then result.md, hand back ~14:30
+STATUS 13:16 | now: waiting for w1; small extras | since last: all-orbit local tests (extension fields) at 65521 and 65519 for all five theta-fixed strata: local dim 1 at every point of every fibre (1373/33/40/5/119); controls ok | next: w1 into result.md if it returns, hand back by ~14:25
 
 # M166 notes (the (T0) probe)
 
@@ -60,3 +60,8 @@ STATUS 13:06 | now: LS test at ALL 1373 points of a theta-fixed q==0 fibre (exte
   fixoddr4.py, fixrank4.py, resonant_modp.py). So the local test covers all points of the random fibre, i.e. every
   component of the stratum that dominates the random parameters, not only the components with F_p-rational points.
 - fixq0 seed 1 all orbits: degrees 1,1,1,2,3,13,16,24,54: rank 5, LS order 4 at each (runs/fixq0_allorbits_s1_p65521.txt).
+- ALL-ORBIT local tests at p = 65521 seed 1 (runs/*_allorbits_s1_p65521.txt): fixq0 all 1373 points (orbits up to
+  degree 1258): rank 5, LS order 4; fixoddr4 all 33, fixrank4 all 40, Killing all 5, resonant all 119: lowest forms
+  coprime (c2_ext) -> local dim 1 everywhere on the fibres. Negative control of the resultant test: raw proportional
+  quadrics give resultant 0 (runs/c2control.txt). 65519 running.
+- 65519 all-orbit runs: same outcome for all five strata (runs/*_allorbits_s1_p65519.txt).

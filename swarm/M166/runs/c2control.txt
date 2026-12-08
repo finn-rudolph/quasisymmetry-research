@@ -1,0 +1,2 @@
+c2_ext: {'rank': 4, 'quadric rank': 1, 'recombined': True, 'cubic nonzero on line': True, 'resultant nonzero': True, 'dim1': True}
+CONTROL raw proportional quadrics: resultant along a random line = 0 (must be 0)
