@@ -1,0 +1,28 @@
+row  0: first-h remainder 0
+row  1: first-h remainder at the boundary point = k * (-9/4*t^6*c^7*d^7)
+row  2: first-h remainder at the boundary point = k * (189/8*t^6*c^7*d^7)
+row  3: first-h remainder 0
+row  4: first-h remainder at the boundary point = k * (45/4*t^6*c^7*d^7)
+row  5: first-h remainder at the boundary point = k * (-765/8*t^6*c^7*d^7)
+row  6: first-h remainder 0
+row  7: first-h remainder at the boundary point = k * (-45/4*t^6*c^7*d^7)
+row  8: first-h remainder at the boundary point = k * (765/8*t^6*c^7*d^7)
+row  9: first-h remainder at the boundary point = k * (-15/32*t^6*c^7*d^7)
+row 10: first-h remainder at the boundary point = k * (285/64*t^6*c^7*d^7)
+row 11: first-h remainder at the boundary point = k * (-5325/128*t^6*c^7*d^7)
+row 12: first-h remainder at the boundary point = k * (-15/8*t^6*c^7*d^7)
+row 13: first-h remainder at the boundary point = k * (285/16*t^6*c^7*d^7)
+row 14: first-h remainder at the boundary point = k * (-5325/32*t^6*c^7*d^7)
+row 15: first-h remainder 0
+row 16: first-h remainder 0
+row 17: first-h remainder 0
+row 18: first-h remainder at the boundary point = k * (-15/8*t^6*c^7*d^7)
+row 19: first-h remainder at the boundary point = k * (285/16*t^6*c^7*d^7)
+row 20: first-h remainder at the boundary point = k * (-5325/32*t^6*c^7*d^7)
+row 21: first-h remainder at the boundary point = k * (-15/32*t^6*c^7*d^7)
+row 22: first-h remainder at the boundary point = k * (285/64*t^6*c^7*d^7)
+row 23: first-h remainder at the boundary point = k * (-5325/128*t^6*c^7*d^7)
+g = 0: every first-h remainder at q is k times a polynomial in t, c, d (no other profile): True
+first-h correction of v0 (times shift units): 2*t^8*c^9*d^8 + 2*t^8*c^8*d^9 - 1/2*t^8*c^8*d^7*omG + 1/2*t^8*c^7*d^8*omG + 3/20*t^7*c^8*d^7 + 3/20*t^7*c^7*d^8 + 1/10*t^7*c^7*d^7*hF*omG + 1/126*t^6*c^7*d^7*k
+first-h correction of e0 (times shift units): -2*t^8*c^8*d^9 - 1/2*t^8*c^7*d^8*omG - 3/40*t^7*c^8*d^7 - 3/40*t^7*c^7*d^8 - 1/20*t^7*c^7*d^7*hF*omG - 1/8*t^7*c^7*d^7*omG^2 - 1/8*t^7*c^7*d^7*lGG - 1/252*t^6*c^7*d^7*k
+first-h correction of s0 (times shift units): -9/56*t^6*c^7*d^7*k

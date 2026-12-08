@@ -1,4 +1,4 @@
-STATUS 19:15 | now: writing result.md | since last: item 1 page meaning.md done; item 2: NEGATIVE on coordinate change to (g,k)-model (q/model.txt), structure in q.md (rank-1 leading residual, k=0 nuisance = phi*(h_FGG, w_GGG) with phi = face of B, Z/3 symmetry, entry-weight table) | next: result.md, sync; then optional extras
+STATUS 19:23 | now: second layer at q (optional extra) | since last: first layer at q, g=0: residuals = c_i k only, other constants act by a translation (q/axis_k.txt); norms' faces explained by weights (q.md §6); result.md written | next: second-layer test, then final sync
 
 # M162 notes
 
@@ -42,3 +42,11 @@ Deadline 21:09 (3 h from 18:09).
 - No derivation of the entry rule z^d h^{9-2n}; no reason found why the leading residual element depends only on g/k.
 - (V) itself not proved by hand (only sketched: velocity-degree bookkeeping of M145 fields and multipoles).
 - Item 3 (p_u, p_v) not attempted: item 2 produced no natural field.
+
+
+## done 19:23
+- q/top1_at_q.txt: top-1 velocity layer of field and chart rows at q (a=1): constants present.
+- q/axis_k.py -> axis_k.txt: X89 axis-layer identity extended to k != 0 (g = 0): first-h remainders = c_i k t^-2 c^-1 d^-1,
+  no other profile; d_h v0, d_h e0 carry omG, hF omG, w_GG; d_h s0 = -9/56 k.
+- q/layer1.py -> layer1*.txt: Ã_i(z,0) = c_i' k z^5 + g(...) through z^16 on lines (3,5), (2,3).
+- q.md §6 (first layer; why norms see only g/k), §7 open; result.md.

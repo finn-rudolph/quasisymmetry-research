@@ -115,10 +115,51 @@ correction three weights up (carrying $h_{FGG},\hat w_{GGG}$), which is what the
 at 46 ($z^4h^6$) and $h_F,\hat w_G$ at 48 ($z^2h^8$), i.e. one power of $h$ after the minors; $h_{FGG},\hat w_{GGG}$
 not through 48. $N_1$ stays affine in the Taylor coefficients through 48; the minors become nonlinear at 45.
 
-## 6. What is still open
+## 6. The first layer: the other constants act by a translation; why the norms see only g resp. k
+
+**Proposition Q1 (exact, all positions; extends X89's axis-layer identity).** Let $g=0$, $k$ and the other eleven
+constants symbolic, $t,c,d$ symbolic. At the boundary point $x=v=\eta=0$ of $q$, solve the first-$h$ corrections
+of $(v_0,e_0,s_0)$ from rows 0, 3, 6 and substitute into all 24 rows (X89's `axis_layer.py` linear algebra). Then
+every first-$h$ remainder equals $c_i\,k\,t^{-2}c^{-1}d^{-1}$ with $c_i\in\mathbb Q$ (nonzero for 18 of the 21
+residual rows; zero for rows 15-17): **no other profile constant survives.** The corrections themselves do carry them (normalization of `q/axis_k.py`, chart $a=1$, rows divided by their
+position unit): $\partial_hv_0\ni\tfrac12\omega_G(c^{-1}-d^{-1})+\tfrac1{10}h_{FG}/(tcd)$ and
+$\partial_he_0\ni-\tfrac12\omega_G/c-\tfrac1{20}h_{FG}/(tcd)-\tfrac18\hat w_{GG}/(tcd)$ ($\hat w_{GG}=\ell_{GG}+\omega_G^2$), while
+$\partial_hs_0=-\tfrac9{56}k\,t^{-2}c^{-1}d^{-1}$ (`q/axis_k.py`, `q/axis_k.txt`).
+So in the first velocity layer at $q$ the constants $\omega_G$, $h_F\omega_G=h_{FG}$, $\ell_{GG}$ (which (V) allows there)
+enter every row exactly as the translation $v\mapsto v+h\,\delta v$, $\eta\mapsto\eta+h\,\delta\eta$ would: their part
+of each row's first layer is minus the boundary Jacobian applied to $(\delta v,\delta\eta)$. This answers the brief's
+second question **positively at the first layer**: there they act by a coordinate change before the reduction.
+
+On the radial line this reads (`q/layer1.py`, lines (3,5) and (2,3), through $z^{16}$): the centred coefficient
+$\tilde A_i(z,0)=c_i'kz^5+g\cdot(\dots)$ for every residual row; at $g\ne0$ the nuisance returns only multiplied
+by $g$ ($gh_{FG}z^7$, $g^2\omega_Gz^8$, ...). $B_i(z,0)$ contains $\hat w_{GG}z^4$ already at $g=0$ ($B$ is not
+invariant under $x\mapsto\lambda x$).
+
+**Why the norms' faces see only $g$ resp. $k$ (proof modulo the computed lowest weights).** $N_i=\tilde A_i^2-B_i^2\,
+\mathrm{disc}/4$ exactly. Use: (i) the $h^0$ layer is the velocity boundary, where only $g$ occurs
+(meaning.md Prop. 5; $s_1(z,0)=U\propto gz^3$, $s_0(z,0)=0$, $\mathrm{disc}(z,0)=U^2$); (ii) Proposition Q1 and its
+line form; (iii) the radial depth: the coefficient of $z^m$ contains only constant monomials of total depth $\le m$
+($h_F,\omega_G$: 2, $g$: 3, $\ell_{GG}$: 4, $k,h_{FF}$: 5, ...); (iv) the Z/3 symmetry of §4.
+- $k$-face, weights (4, 5): weight 10 has only $h^2$, weight 20 only $h^4,z^5$. So $B|_{10}\propto h^2$ and the $h^4$
+  terms are profile-free ($z^0$); $\mathrm{disc}|_{20}$ has no $z^5$ term by (i); the $z^5$ term of $\tilde A|_{20}$ is
+  $[z^5]\tilde A(z,0)=c'k$ by the line form of (ii) (its $g$-multiples start at $z^6$; $g\,\omega_G z^5$ would be
+  allowed by depth and Z/3 but does not occur). Hence $N|_{40}=(a_1h^4+c'kz^5)^2-\beta^2\delta_1h^8/4$: only $k$.
+- $k=0$ face, weights (2, 3): $B|_6$ has $z^3,h^2$; $\tilde A|_{12}$ and $\mathrm{disc}|_{12}$ have $z^6,z^3h^2,h^4$. At $z^3$
+  only $g$ fits (depth $\le3$ and, by Z/3, dilation weight $\equiv0$: this excludes $h_F,\omega_G$); $[z^6]\tilde A(z,0)$
+  is $g$-only by (ii); $[z^6]\mathrm{disc}(z,0)\propto g^2$ by (i); $h^{2j}$ terms at $z^0$ are profile-free. Hence
+  $N|_{24}$ is $g$-only.
+The lowest weights used ($\tilde A$: 20 resp. 12; $B$: 10 resp. 6; disc: 20 resp. 12; $N$: 40 resp. 24) are
+computed (`q/enter*.txt`, `q/branch.txt`), not derived.
+
+The minors are the next order (§5): at $k=0$ the row-dependent correction of $\tilde A$ at weight 15 is
+$z^6h$, i.e. the **second** velocity layer at depth 6, where $h_{FGG}$ and $\hat w_{GGG}$ first fit.
+
+## 7. What is still open
 
 - A derivation of the entry rule $z^{d(T)}h^{9-2n(T)}$ (and of its failure at order 4) from the hierarchy. With it,
   "q sees only $(g,k)$" would become a weight count.
-- Why the leading residual element depends only on $g$ (resp. $k$): its branch values are leading-order objects of
-  the whole system, not of the first velocity layers alone, so (V) does not explain it directly.
+- A hand proof of Proposition Q1 (the first-layer translation), i.e. a reason why $\omega_G,h_{FG},\ell_{GG}$ in the
+  first velocity layer at $q$ are a pure translation of $(v,\eta)$. With it and (V), §6 would make the norms' faces
+  a weight count.
+- Whether the second layer at $q$ also acts by a coordinate change on everything but $h_{FGG},\hat w_{GGG}$.
 - Nothing was tested at $p_u,p_v$ (item 3): item 2 produced no natural field.

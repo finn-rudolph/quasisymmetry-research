@@ -1,0 +1,97 @@
+# M162 result: the meaning of g and k, and why q sees only (g, k)
+
+Claude Opus 5.5, 7 Dec 2026, 18:09-21:09, cores 4-7. No cluster requests. All computations exact over Q, internally
+checked (CLAIM); nothing refereed. Pages: `meaning.md` (item 1, the X89-a page) and `q.md` (item 2).
+
+## Most important
+
+1. **At q the first velocity layer sees only k (at g = 0); the other first-layer constants act by a translation.**
+   With $\omega_F=4$, all other constants and the positions $t,c,d$ symbolic, the first-$h$ remainders of all 24 rows at
+   the boundary point of $q$ are $c_i\,k\,t^{-2}c^{-1}d^{-1}$ ($c_i\in\mathbb Q$). The constants $\omega_G$, $h_{FG}=h_F\omega_G$,
+   $\ell_{GG}$, which (V) allows in that layer, only move the branch point ($\partial_hv_0$, $\partial_he_0$ carry them) and
+   drop out of every residual. This extends X89's axis-layer identity ($g=k=0$) and is the brief's "coordinate change
+   before the reduction", at the first layer. [`q/axis_k.py`, `q/axis_k.txt`; exact, all positions]
+2. **Why the norms' faces see only k resp. g (proof modulo computed lowest weights).** With
+   $N=\tilde A^2-B^2\,\mathrm{disc}/4$, the face monomials of $\tilde A,B,\mathrm{disc}$ are either at $z^0$
+   (profile-free), in $\mathrm{disc}(z,0)$ (velocity boundary: only $g$), in $\tilde A(z,0)$ (first layer: only $k$
+   plus $g$-multiples from $z^6$ on, by result 1), or at $z^3$ (only $g$ fits, by radial depth plus a Z/3 symmetry).
+   [`q.md` §6]
+3. **Negative: the faces are not a coordinate change to a (g,k)-model.** At the $k$-face, $N$ agrees with the model
+   through weight 44, but $D_{12}$ differs at weight 39 by $\frac{42213744}{49}h^3z^6$ ($\propto h_{FGG}$). No coordinate change
+   in $(z,h)$ with units, preserving $N$, produces it (first-order problem unsolvable; positive control solved).
+   [`q/model.py`, `q/model.txt`]
+4. **The k = 0 minors carry exactly two more coefficients, and D_* is the projection.** Every minor's face is
+   $Q_j(g)+h z^6\varphi(\alpha_jh_{FGG}+\beta_j\hat w_{GGG})$, $\varphi=343gz^3-210z^3-15212160h^2$, with
+   $h_{FGG}=\ell_{FF}+h_F(\ell_{GG}+\omega_G^2)$ and $\hat w_{GGG}=w_{GGG}/w_0$. The nuisance has rank 2, so a $g$-only
+   combination needs three minors; $D_*=20D_{12}-9D_{14}+9D_{17}$ is one. $\varphi$ is the face of every $B_j$: the
+   nuisance enters through the row-dependent correction of $\tilde A$, three weights above its face (the second
+   velocity layer at depth 6). [`q/faces_kzero.txt`, `q/branch.txt`]
+
+## Results, with evidence
+
+| # | Result | Evidence | File |
+|---|---|---|---|
+| 1.1 | $h_G=0$, $h_{GG}=\omega_F$, $h_{GGG}=k$; $h(1,G)-2G^2=\frac g2G^2+\frac k6G^3+\dots$ | proved (hand); exact check | `meaning.md` §1, `meaning/check.txt` |
+| 1.2 | model $h=2G^2/F$ ⟺ $(F\partial_F+2G\partial_G)L=4$ ⟺ $1/\lvert B\rvert^2$ affine in $s$ ⟺ $\log\lvert B\rvert$ affine in Boozer time; $\beta_{\tau\tau}=g\beta_\tau^2+\frac{2k}3\beta_\tau^3+\dots$ on $\lvert B\rvert=B_0$; not a scaling class | proved (hand) | `meaning.md` §2 |
+| 1.3 | stellarator symmetry ⟹ $h,w$ even in $G$ ⟹ $k=\omega_G=\ell_{FG}=0$ | proved (hand) | `meaning.md` §3 |
+| 1.4 | Boozer formulas for $g$ (from M151 Result A) and $k$ | $g$: algebra; $k$: brief writer's fit, not recomputed | `meaning.md` §3 |
+| 1.5 | at $Q=0$: $[Z\bar Z]H_2=4\lvert g\rvert^2+\frac{13}2h_F\lvert K\rvert^2$ (the 4 = 5 − ½ − ½); C3 from $H_2-h(F,G)_2$ | proved (hand); exact in M145's engine, equals the file C3 for all $Q_j$ | `meaning.md` §4, `meaning/check.txt` |
+| 1.6 | (V) on the chart files: top only $\omega_F$ (always with $a^{2j}$); next layer only $\omega_F,k,\omega_G,\ell_{GG},h_F\omega_G$ | exact (second export, independent of the brief writer's raw check) | `meaning/check.txt` |
+| 1.7 | profile part of X88's (K3): velocity tops depend on the profile only through $G=(\omega_F-4)/(16tcd)$ | proved given (V) | `meaning.md` §5 |
+| 2.1 | first layer at $q$, $g=0$: residuals $=c_ik\,t^{-2}c^{-1}d^{-1}$ (all positions) | exact | `q/axis_k.txt` |
+| 2.2 | line form: $\tilde A_i(z,0)=c_i'kz^5+g(\dots)$ through $z^{16}$, lines (3,5), (2,3) | exact | `q/layer1_*.txt` |
+| 2.3 | Z/3: $z\mapsto\zeta z$, $c\mapsto\zeta^{2\,\mathrm{dil}(c)}c$ multiplies each of the 24 rows by a constant | proved (dilation + radial degrees); checked on all rows | `q.md` §4, `q/z3.txt` |
+| 2.4 | norms: only $k$ (k-face, through weight 44) / only $g$ ($k=0$ face) | exact | `q/enter*.txt`, `q/faces_k.txt` |
+| 2.5 | not a coordinate change to the (g,k)-model | exact (first-order equivalence) | `q/model.txt` |
+| 2.6 | $k=0$ minors: nuisance $=h z^6\varphi(\alpha_jh_{FGG}+\beta_j\hat w_{GGG})$, rank 2; $\varphi\propto$ face of $B_j$ | exact | `q/faces_kzero.txt`, `q/branch.txt` |
+| 2.7 | leading residual rank one (minors one $h$ above naive weight) | exact (weights) | `q.md` §5 |
+| 2.8 | entry table: in the minors a Taylor coefficient of order $n\le3$ and depth $d$ first enters as $z^dh^{9-2n}$; norms one $h$ later; fails at order 4 | exact data; the rule is a reading | `q/linear_k*.txt`, `q.md` §2 |
+| 2.9 | near the faces, $N,D$ are affine in the Taylor coefficients $h_{ab},\hat w_{ab}$ ($g,k$ fixed), not beyond (k-face: minors to 44, $N$ to 48; $k=0$: $N$ to 27, minors to 22); the pivot algebra is not | exact, with control | `q/linear_*.txt` |
+
+All $q$ statements are on X89's radial lines $(3,5)$ (and $(2,3)$ where stated), with the referee's row export.
+
+## What this says about the structure (graded)
+
+- (Solid) The three cases of X89 are the first two coefficients of the profile on the axis level against the
+  free-fall model $2G^2/F$; $k=0$ contains stellarator symmetry.
+- (Solid, given (V)) Every $\omega_F=4$ at the velocity boundary is $G=0$: C3's top coefficient $(2\cdot2-h_{GG})|g|^2$.
+- (Exact at the first layer; heuristic beyond) $q$ is organised by velocity layers. Layer 0 (boundary): $g$.
+  Layer 1: $k$, the rest is a translation. Layer 2 at depth 6: $h_{FGG}$, $\hat w_{GGG}$. The norms are leading-order
+  objects and see layers 0-1; the minors see the next correction, which is why at $k=0$ they need $D_*$.
+- (Reading) The profile enters the intrinsic scalars near the faces through the jets of $h$ and $w$, not through
+  $L$; the constraint (D) plays no role there.
+
+## What failed, with scope
+
+- "Coordinate change in $(z,h)$ to a $(g,k)$-model" (brief's first option): fails at the $k$-face, weight 39, for
+  the pair $(F,D_{12})$ on line (3,5), profile `rand`. At $k=0$ it fails already at the face for any single minor.
+  A coordinate change on the full chart (not only $(z,h)$) is not excluded beyond the first layer.
+- The entry rule $z^dh^{9-2n}$ is not derived, and fails for order-4 coefficients.
+- (V) is not proved by hand (sketch in `meaning.md` §5).
+
+## Unfinished / not done
+
+- Item 3 ($p_u,p_v$) not attempted: item 2 gave a translation at the first layer of $q$, not a new natural field.
+  The translation of result 2.1 ($\delta v\ni\frac12\omega_G(c^{-1}-d^{-1})+\frac1{10}h_{FG}/(tcd)$,
+  $\delta\eta\ni-\frac12\omega_G/c-\frac1{20}h_{FG}/(tcd)-\frac18\hat w_{GG}/(tcd)$) is
+  the obvious candidate to test against M159's $\omega_G$ class at $p_u,p_v$ (about 1 h, M159's `sparse_fields.py`).
+- No cluster requests; no runs pending.
+
+## Ideas, and what I would try next
+
+1. Hand proof of result 2.1: at $g=0$ the boundary point is $u=v=\eta=0$. Show that the $\omega_G,\ell_{GG},h_{FG}$
+   terms of the first velocity layer of the field (D_u, D_v, D_e) and rows are the Lie derivative of the boundary
+   part along a translation field. That is a statement about A and $D_e$ (field.txt), small enough to do by hand
+   (2-3 h).
+2. Second layer at $q$: test whether, after the first-layer translation, everything except $h_{FGG}$, $\hat w_{GGG}$
+   (and $g$-multiples) is again a coordinate change (adapt `q/axis_k.py` to second order; 1-2 h).
+3. If 1 and 2 hold, X89-a can state the $q$-step as: layer 0 gives $g$, layer 1 gives $k$, layer 2 gives the
+   $D_*$-plane; the faces follow from weights. That would replace the 25-digit face polynomials' profile-independence
+   by a structural lemma, though not the polynomials themselves.
+4. The Z/3 symmetry applies to every radial argument in the swarm (any line); it may shorten other face checks.
+
+## For the orchestrator
+
+- S3's "scaling-covariant" reading of $\omega_F=4$ is wrong (brief writer; confirmed by hand here, `meaning.md` §2).
+- The brief's (V) claim is confirmed on the chart export; one refinement: in the chart rows $R_1..R_7$, $k$ does not
+  reach the next layer at all; only $R_0=\Xi_4-h_{FFF}$ carries it.
