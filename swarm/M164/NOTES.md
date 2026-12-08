@@ -1,4 +1,4 @@
-STATUS 21:43 | now: Part 2 (entry A over t = 0) | since last: Part 1 DONE: (G) certified by elimination (H30 monic in z; W31 = (rv-u)*linear mod H30), 3 engines, both row sets; G_proof.md | next: Part 2 case map, then result.md
+STATUS 22:06 | now: writing result.md | since last: Part 2 done (part2.md: no shortening; D-regular t=0 primes are cheap at the generic (t,s) prime, Lo_s and III_s open) | next: result.md, sync, end
 
 # M164 notes
 
@@ -31,3 +31,9 @@ STATUS 21:43 | now: Part 2 (entry A over t = 0) | since last: Part 1 DONE: (G) c
 - scratch/M164/RA.txt, RB.txt (generic resultants, regenerable by G_cert.py; sha256 in cert/G_cert.txt).
 
 ## Part 2 (entry A over t = 0) -- started 21:43, timebox to ~22:25
+- 22:05 Part 2 verdict (part2.md): no shortening. Prime = generic (t,s) prime over a place P of Gamma over t=0
+  (loss read from Dt/t and Ds). Case map: R_s (D-regular, X finite) CLOSES by ACCEPTED texts because L = 2(X - S)
+  and S = res(c+d) are transcendental there (X75 prop for w<=0, subwall face for 0<w<1, C8 section 1 for w=1,
+  X78 R.3 for 1<w<=2) -- only C8 section 1 re-imported, not wall_exceptional / bounded_speed_divisor; T_inf
+  (x-pole, Dt/t dominant) closes by [b400eeac]; Lo_s (Ds pole, X finite) and III_s (x-pole, Ds >= Dt/t) are OPEN
+  and new (layer analyses with parameters lambda, q, X^2 = h_F). Stop rule applied. Evidence: reading, no computation.
