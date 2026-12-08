@@ -45,11 +45,16 @@ def certificates():
     import axis9
     generators.main()
     verify9.row_hashes()
+    print("C1 rows done", stamp(), flush=True)
     state_ranks9.main()
+    print("C2-C4 lifts, minors, local ranks done", stamp(), flush=True)
     for centre in ("u", "v"):
         branch9.verify(centre)
+    print("C5 four-jets done", stamp(), flush=True)
     axis9.main()
+    print("C7 axis layer done", stamp(), flush=True)
     verify9.guarded_collision()
+    print("C6, C8 collision certificate done", stamp(), flush=True)
     print("Part 1 (M160 verify9 checks, rows 0-8) finished", stamp(), flush=True)
 
 

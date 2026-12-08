@@ -1,4 +1,4 @@
-STATUS 21:12 | now: writing n0.tex | since last: verify.py runs every rows-0-8 certificate (108 s, part 1 identical to M160 verify9.txt) + boundary factorization in X89's lane engine: identical numbers to the brief writer's engine (exact by two) | next: n0.tex, PDF, result.md
+STATUS 20:58 | now: n0.tex/n0.pdf written (8 pp), checking; then result.md | since last: verify.py rerun with stamps (62 s), text compiled clean | next: proofread, result.md, sync
 
 # M165 notes (N = 0 as a readable text)
 
@@ -18,3 +18,13 @@ Start 2026-12-07 20:38, limit 23:38.
   B_1(z,0)=18z^3+(27/2)w_GG z^4 on (3,5); [h z^9]D_* = -2592/25, -405/8 = sum of second-layer x boundary products.
   Same numbers as the brief writer's `brief/vertex_*.txt` (X89 referee's engine, other exporter): exact, two
   implementations (internally checked; no referee).
+- `n0.tex`, `n0.pdf` (8 pages): statement (rows 0-8), map, Lemmas 3-13, Prop. 14, Remark 15, (T_3), certificate
+  table C1-C8 + V, what remains computational, CLAIM boxes, notation table. Every step labelled [H]/[A]/[C].
+- Structural additions over X89 (all [H] from accepted facts):
+  - Lemma 12: Phi(z,0) = r_0 r_U (norm in the split boundary algebra); ord_z = 10 / 12 / infinity from Q1, A2, A3
+    and the depth rule; the face weights (4,5), (2,3) are forced by the two vertices (h^8 profile-free, z^nu).
+  - Remark 15: at g=k=0 the z^9 vertex of Delta_*/h is the visible second layer (Q2 at g=0, depth 6) times the
+    boundary series beta (A3: B_i(z,0) = c_i beta at g=k=0); Delta_* kills the h_FGG, w_GGG plane.
+  - Remark 7: at (3,5) the corrected closed fibre is V(I_0 : h), 42 = 72 - 30 (X88's Hilbert polynomials).
+  - Lemma 10: the h=0 restriction via the free-rank-2 comparison with the boundary ideal b (X89 REVIEW error 2).
+  - Lemma 13: one abstract Newton-polygon lemma used three times.
