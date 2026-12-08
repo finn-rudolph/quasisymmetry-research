@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c (after R18's close and S4). Written 8 Dec 10:27.
+10:26 on 272597c (after R18's close and S4). Written 8 Dec 10:34.
 
 ## Aim of round 19
 
@@ -13,14 +13,15 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **R19 opened** 8 Dec 10:26. The Lean lanes start 9 Dec (the user). Before that, with the user: Lean rules (statements
   first, refereed; big statements written by a lane other than the prover; my proposals: frozen statement files with a
   type check and `#print axioms`, definitions refereed with examples and non-examples, pairing with `statements/`,
-  amendments through the statement writer); a Lean toolchain (elan, Mathlib cache: the user's call).
+  amendments through the statement writer): the user, 8 Dec: rules wait for tomorrow. Lean toolchain installed
+  (the user's go): HOWTO, Lean.
 - **M166** (the (T0) probe, S4 FU3; the user's go 8 Dec): brief writer since 10:27 (Opus, cores 4-7, 3 GB); lane
-  planned Opus xhigh, cores 0-3 and the cluster (>= 8 GB jobs), 3 h. The cluster needs the user's Duo session (access
-  denied at 10:25; asked).
+  planned Opus xhigh, cores 0-3 and the cluster, 3 h; the user (10:29): not strict with memory and kill criterion; the cluster has limits and must not replace thinking
+  by giant jobs.
 - **R18** closed 7 Dec 22:59; M163 ended and reviewed (`rounds/R19/LANES.md`); S4 ended 09:57
   (`rounds/R19/strategy/strategy.tex`; candidates S4-1 to S4-6). Leftovers and merge items: `rounds/R19/LANES.md`,
   Open items carried over.
-- **Cores:** 4-7 M166's brief writer, 0-3 reserved for M166, 8-15 free, 16-19 the orchestrator's. No cluster jobs.
+- **Cores:** 4-7 M166's brief writer, 0-3 reserved for M166, 8-15 free, 16-19 the orchestrator's. Cluster: Duo session renewed 10:29, checkout at 5bf79a9; no jobs.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).

@@ -140,6 +140,15 @@ Details and limits: `rules/CLUSTER.md`.
 6. Cancel or requeue: `swarm/ORCH/cancel.sh [--requeue | --nice <n>] <job IDs>`, then a row in `JOBS.md`. Delete on
    the cluster only with `swarm/ORCH/cluster_rm.sh`.
 
+## Lean
+
+- Installed 8 Dec (the user's go): elan 4.5.0 in `~/.elan`, without changes to shell startup files, so commands need
+  `export PATH=$HOME/.elan/bin:$PATH`. Lean v4.36.0; Mathlib tag v4.36.0 (the latest stable on 8 Dec).
+- Base project `~/Code/lean/mathlib_base` (outside the repository; `install_log.txt`). The Mathlib cache is in
+  `~/.cache/mathlib`, so `lake exe cache get` in a project pinned to Mathlib v4.36.0 reuses it (a minute, no download).
+- Memory: a file with `import Mathlib` peaked at 6.6 GB resident (47 s). Lean lanes import only the Mathlib modules
+  they need, and get memory shares by that.
+
 ## Committing
 
 `git add <named paths>` (never `-a`), commit with the session's trailers, `git push -q origin swarm`. A change to the
