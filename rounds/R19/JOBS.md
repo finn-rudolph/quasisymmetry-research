@@ -15,3 +15,4 @@ report).
 | 12-08 12:01 | M166/w2 | REQ | - | off-theta q==0 stratum: plant points (20-unknown msolve solve), LS test, 15 pair cuts; 2 runs x 16 CPUs 64 GB 12 h (swarm/M166/cluster/README.md) |
 | 12-08 12:06 | M166/w2 | SUB | 32248674 32248675 | genq0.py seed 1 at p = 65521 and 65519, mit_preemptable, 16 CPUs, 64 GB, 12 h each, exclude list; checkout 5da2e45; out ../out/M166/w2 |
 | 12-08 12:18 | M166/w3 | REQ | - | off-theta rank<=4 stratum: plant points (14-unknown msolve solve), rank-4 local test, 15 pair cuts; 2 runs x 16 CPUs 64 GB 12 h (swarm/M166/cluster/README.md) |
+| 12-08 12:21 | M166/w3 | SUB | 32250328 32250332 | genrank4.py seed 1 at p = 65521 and 65519, mit_preemptable, 16 CPUs, 64 GB, 12 h each, exclude list; checkout 55ef2e3; out ../out/M166/w3 |
