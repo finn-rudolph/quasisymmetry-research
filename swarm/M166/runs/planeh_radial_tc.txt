@@ -1,0 +1,2 @@
+cut 0 {'t': 62943, 'c': 9872}: NO ANSWER (memory cap: resident 2.84 GB above max_rss_gb 2.80 (killed)); input sha256 4a60c11282f149ee; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 23.7 s; peak 2.84 GB
+NOT FINISHED: memory cap: resident 2.84 GB above max_rss_gb 2.80 (killed)

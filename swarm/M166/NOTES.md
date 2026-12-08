@@ -1,4 +1,4 @@
-STATUS 11:31 | now: theta-fixed q==0 stratum (found F_p points), third-order local test, pair cuts | since last: polar B_3^a, B_2 and theta-fixed rank-4 points: all 15 cuts unit (65521) | next: (hFFF,hFFFF)-plane exhaustive test, second prime, write-up
+STATUS 11:52 | now: resonant Killing data mod p (M163 Thm G) | since last: theta-fixed q==0 and rank-4, Killing rank-4: all 15 cuts unit, local dim 1 (Lyapunov-Schmidt); cluster w1 = job 32245969 pending | next: resonant pairs, plane test (hFFF,hFFFF) feasibility, write-up
 
 # M166 notes (the (T0) probe)
 
@@ -23,3 +23,14 @@ STATUS 11:31 | now: theta-fixed q==0 stratum (found F_p points), third-order loc
   m-plane; polar_b2_s1), theta-fixed rank-4 point (J_+ of rank 2; fixrank4_s1: 40 solutions of the planting system,
   2 F_p-rational).
 - theta-fixed points with rank J = 5 and q == 0 (fixq0.py, 16 unknowns): 1373 solutions mod 65521 at seed 1, 3 F_p-rational.
+- Local tool (m166lib.ls_test): Lyapunov-Schmidt at a rank-5 point P: Z(kappa) near P = {v in ker J : g(v) = 0},
+  g(v) = l.N(P + v + w(v)); computed along a random kernel direction by power series mod p. A nonzero coefficient
+  of g gives dim_P Z = 1. At theta-fixed points g is even (parity: ker J odd, l even), so the cubic vanishes
+  identically there (checked: local_test cubic (0,0,0,0) at the q==0 point); the quartic is nonzero at the q==0
+  points of seeds 1 and 2 (fixq0_s1, test_w1). Rank-4 points (corank2_test): the two quadrics on the 3-dim kernel
+  have no common factor at the theta-fixed rank-4 point and at the Killing rank-4 point -> dim_P Z = 1.
+- Killing rank-4 points (KILLING=1 fixrank4.py): symmetric stationary points with rank J_+ = 2 (5 solutions, 1 rational
+  at seed 1): all 15 cuts unit. M163's resonant data are the sub-locus where the kernel vector e+ is also an
+  eigenvector of Lam^2 (resonant_exact.py's 7 equations = J_+ e+ = 0 and Lam^2 e+ = mu e+).
+- (hFFF,hFFFF)-plane elimination (planeh.py, msolve -e 6) at the radial plane: memory cap 2.8 GB hit in 24 s at
+  the first cut: not feasible on the workstation.
