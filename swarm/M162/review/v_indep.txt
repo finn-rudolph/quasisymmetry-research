@@ -1,0 +1,25 @@
+row  0: top ['1', 'omF', 'omF^2'] ok=True; next ['1', 'hF*omF*omG', 'hF*omG', 'k', 'lGG', 'omF', 'omF*omG', 'omF^2', 'omG', 'omG^2'] ok=True
+row  1: top ['1', 'omF', 'omF^2'] ok=True; next ['1', 'hF*omF*omG', 'hF*omG', 'k', 'lGG', 'omF', 'omF*omG', 'omF^2', 'omG', 'omG^2'] ok=True
+row  2: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'k', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row  3: top ['1', 'omF', 'omF^2'] ok=True; next ['1', 'hF*omF*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omG', 'omG^2'] ok=True
+row  4: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row  5: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row  6: top ['1', 'omF', 'omF^2'] ok=True; next ['1', 'hF*omF*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omG', 'omG^2'] ok=True
+row  7: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row  8: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row  9: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 10: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 11: top ['1', 'omF', 'omF^2', 'omF^3', 'omF^4'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omF^3*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*lGG', 'omF^2*omG', 'omF^2*omG^2', 'omF^3', 'omF^3*omG', 'omF^4', 'omG', 'omG^2'] ok=True
+row 12: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 13: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 14: top ['1', 'omF', 'omF^2', 'omF^3', 'omF^4'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omF^3*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*lGG', 'omF^2*omG', 'omF^2*omG^2', 'omF^3', 'omF^3*omG', 'omF^4', 'omG', 'omG^2'] ok=True
+row 15: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 16: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 17: top ['1', 'omF', 'omF^2', 'omF^3', 'omF^4'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omF^3*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*lGG', 'omF^2*omG', 'omF^2*omG^2', 'omF^3', 'omF^3*omG', 'omF^4', 'omG', 'omG^2'] ok=True
+row 18: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 19: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 20: top ['1', 'omF', 'omF^2', 'omF^3', 'omF^4'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omF^3*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*lGG', 'omF^2*omG', 'omF^2*omG^2', 'omF^3', 'omF^3*omG', 'omF^4', 'omG', 'omG^2'] ok=True
+row 21: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 22: top ['1', 'omF', 'omF^2', 'omF^3'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2'] ok=True
+row 23: top ['1', 'omF', 'omF^2', 'omF^3', 'omF^4'] ok=True; next ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omF^3*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*lGG', 'omF^2*omG', 'omF^2*omG^2', 'omF^3', 'omF^3*omG', 'omF^4', 'omG', 'omG^2'] ok=True
+(V) on X89's own rows: ALL OK

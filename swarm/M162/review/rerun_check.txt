@@ -1,0 +1,115 @@
+== (1) (D) as a power series, unknown h coefficients
+OK   (D) through order 3 determines the h-coefficients with a G uniquely
+OK   h_G = 0
+OK   h_GG = omega_F
+OK   h_GGG = 2 l_FG + omega_F omega_G (= k)
+   h_GGGG = 2*lFG*omG + 3*lGG*omF + 3*mFGG + omF*omG**2
+OK   model h = 2G^2/F, w = F^4 psi(G/F^2) satisfies (D) for every psi
+OK   with h = 2G^2/F, (D) is -(G/F) [(F d_F + 2G d_G) L - 4]
+OK   (1/F)'' = (2G^2 - F H)/F^3 (B-flow time)
+OK   Boozer time: beta_tau = G/(2F^2), beta_tautau = (F H - 2G^2)/(2F^4)
+OK   on F = 1: beta_tautau = g beta_tau^2 + (2k/3) beta_tau^3 + O(beta_tau^4)
+== (4) H_2 in M145's engine
+[  0.0s] (3) orders 1-3 of h from (D) equal the hand list of (3)
+[  0.0s] (3) h_(3,1) = 3*hF*mFFG + 3*hFF*lFG + hFFF*omG
+[  0.0s] (3) h_(2,2) = 4*hF*omG*lFG + 2*hF*mFGG + hFF*omG^2 + hFF*lGG + mFFF
+[  0.0s] (3) h_(1,3) = hF*omG^3 + 3*hF*omG*lGG + hF*mGGG + omF*lFG + omG*lFF + 2*mFFG
+[  0.0s] (3) h_(0,4) = omF*omG^2 + 3*omF*lGG + 2*omG*lFG + 3*mFGG
+[  0.0s] (10) n=3: X_3 first enters G_2, W_1 (none of F_<=2)
+[  0.0s] (10) n=3: S_1 has no derivative of X_3; its mixed parts have no X_3
+[  0.0s] (12) n=3: coefficient of X_3 in the Zb^1 part of S_1 = -12 i Kb^2
+[  0.0s] (12) n=3: both pure parts of S_1 vanish; P_3: 4 terms, X_3: 14 terms
+[  0.1s] (10) n=4: X_4 first enters G_3, W_2 (none of F_<=3)
+[  0.1s] (10) n=4: S_2 has no derivative of X_4; its mixed parts have no X_4
+[  0.1s] (12) n=4: coefficient of X_4 in the Zb^2 part of S_2 = -24 i Kb^2
+[  0.2s] (12) n=4: both pure parts of S_2 vanish; P_4: 32 terms, X_4: 159 terms
+[  2.0s] (10) n=5: X_5 first enters G_4, W_3, H_4 (none of F_<=4)
+[  2.1s] (10) n=5: S_3 has no derivative of X_5; its mixed parts have no X_5
+[  2.1s] (12) n=5: coefficient of X_5 in the Zb^3 part of S_3 = -40 i Kb^2
+[  2.9s] (12) n=5: both pure parts of S_3 vanish; P_5: 356 terms, X_5: 1148 terms
+OK   at Q = 0 the free octupole X3 (and its derivative) does not enter [Z Zb] H_2
+OK   [Z Zb] H_2 and [Z Zb] h(F,G)_2 are real (no i)
+   [Z Zb] H_2 at Q = 0: 13/2*K*Kb*hF + 4*g*gb
+   [Z Zb] h(F,G)_2 at Q = 0: 3/2*K*Kb*hF + K*Kb*hFF + K*gb*hF*omG + Kb*g*hF*omG + g*gb*omF
+OK   [Z Zb] H_2 = 4|g|^2 + (13/2) h_F |K|^2 at Q = 0
+OK   [Z Zb] h(F,G)_2 = (3/2)h_F|K|^2 + h_FF|K|^2 + h_F omG (K gb + Kb g) + omF |g|^2 at Q = 0
+OK   [Z Zb] R_2 with c_3^* is real
+OK   K Kb [Z Zb](H_2 - h(F,G)_2) == file C3 (all Q_j, exact)
+   geometric |g|^2 part of [Z Zb]H_2 at Q=0: 5 from 10 Pdot^2, -1/2 from d_s<d P_3, d F_1>, -1/2 from <d P_3, d G_1> (hand, see meaning.md)
+== (5) (V) in the chart's velocity grading (a,u,v:1, e:2; positions, dl, constants: 0)
+   D_t: top 1; constant monomials at top ['1']; top-1 (lFG -> (k - omF omG)/2): ['1']
+OK   D_t: only omF at the velocity top
+OK   D_t: top-1 constants within omF, k, omG, lGG, hF
+OK   D_t: hF in the top-1 layer only together with omG
+OK   D_t: omF^j at the top always carries a^(2j)
+   D_c: top 1; constant monomials at top ['1']; top-1 (lFG -> (k - omF omG)/2): ['1']
+OK   D_c: only omF at the velocity top
+OK   D_c: top-1 constants within omF, k, omG, lGG, hF
+OK   D_c: hF in the top-1 layer only together with omG
+OK   D_c: omF^j at the top always carries a^(2j)
+   D_d: top 1; constant monomials at top ['1']; top-1 (lFG -> (k - omF omG)/2): ['1']
+OK   D_d: only omF at the velocity top
+OK   D_d: top-1 constants within omF, k, omG, lGG, hF
+OK   D_d: hF in the top-1 layer only together with omG
+OK   D_d: omF^j at the top always carries a^(2j)
+   D_a: top 2; constant monomials at top ['1']; top-1 (lFG -> (k - omF omG)/2): []
+OK   D_a: only omF at the velocity top
+OK   D_a: top-1 constants within omF, k, omG, lGG, hF
+OK   D_a: hF in the top-1 layer only together with omG
+OK   D_a: omF^j at the top always carries a^(2j)
+   D_u: top 2; constant monomials at top ['1', 'omF']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omG', 'omF', 'omG']
+OK   D_u: only omF at the velocity top
+OK   D_u: top-1 constants within omF, k, omG, lGG, hF
+OK   D_u: hF in the top-1 layer only together with omG
+OK   D_u: omF^j at the top always carries a^(2j)
+   D_v: top 2; constant monomials at top ['1', 'omF']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omG', 'omF', 'omG']
+OK   D_v: only omF at the velocity top
+OK   D_v: top-1 constants within omF, k, omG, lGG, hF
+OK   D_v: hF in the top-1 layer only together with omG
+OK   D_v: omF^j at the top always carries a^(2j)
+   D_e: top 3; constant monomials at top ['1']; top-1 (lFG -> (k - omF omG)/2): ['1', 'lGG', 'omF', 'omG', 'omG^2']
+OK   D_e: only omF at the velocity top
+OK   D_e: top-1 constants within omF, k, omG, lGG, hF
+OK   D_e: hF in the top-1 layer only together with omG
+OK   D_e: omF^j at the top always carries a^(2j)
+   R0_Xi: top 4; constant monomials at top ['1', 'omF', 'omF^2']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omG', 'k', 'lGG', 'omF', 'omF*omG', 'omF^2', 'omG', 'omG^2']
+OK   R0_Xi: only omF at the velocity top
+OK   R0_Xi: top-1 constants within omF, k, omG, lGG, hF
+OK   R0_Xi: hF in the top-1 layer only together with omG
+OK   R0_Xi: omF^j at the top always carries a^(2j)
+   R1_W12: top 5; constant monomials at top ['1', 'omF', 'omF^2']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omG', 'omG^2']
+OK   R1_W12: only omF at the velocity top
+OK   R1_W12: top-1 constants within omF, k, omG, lGG, hF
+OK   R1_W12: hF in the top-1 layer only together with omG
+OK   R1_W12: omF^j at the top always carries a^(2j)
+   R2_W21: top 5; constant monomials at top ['1', 'omF', 'omF^2']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omG', 'omG^2']
+OK   R2_W21: only omF at the velocity top
+OK   R2_W21: top-1 constants within omF, k, omG, lGG, hF
+OK   R2_W21: hF in the top-1 layer only together with omG
+OK   R2_W21: omF^j at the top always carries a^(2j)
+   R3_H04: top 6; constant monomials at top ['1', 'omF', 'omF^2', 'omF^3']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2']
+OK   R3_H04: only omF at the velocity top
+OK   R3_H04: top-1 constants within omF, k, omG, lGG, hF
+OK   R3_H04: hF in the top-1 layer only together with omG
+OK   R3_H04: omF^j at the top always carries a^(2j)
+   R4_H13: top 6; constant monomials at top ['1', 'omF', 'omF^2', 'omF^3']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2']
+OK   R4_H13: only omF at the velocity top
+OK   R4_H13: top-1 constants within omF, k, omG, lGG, hF
+OK   R4_H13: hF in the top-1 layer only together with omG
+OK   R4_H13: omF^j at the top always carries a^(2j)
+   R5_H22: top 6; constant monomials at top ['1', 'omF', 'omF^2', 'omF^3']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2']
+OK   R5_H22: only omF at the velocity top
+OK   R5_H22: top-1 constants within omF, k, omG, lGG, hF
+OK   R5_H22: hF in the top-1 layer only together with omG
+OK   R5_H22: omF^j at the top always carries a^(2j)
+   R6_H31: top 6; constant monomials at top ['1', 'omF', 'omF^2', 'omF^3']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2']
+OK   R6_H31: only omF at the velocity top
+OK   R6_H31: top-1 constants within omF, k, omG, lGG, hF
+OK   R6_H31: hF in the top-1 layer only together with omG
+OK   R6_H31: omF^j at the top always carries a^(2j)
+   R7_H40: top 6; constant monomials at top ['1', 'omF', 'omF^2', 'omF^3']; top-1 (lFG -> (k - omF omG)/2): ['1', 'hF*omF*omG', 'hF*omF^2*omG', 'hF*omG', 'lGG', 'omF', 'omF*lGG', 'omF*omG', 'omF*omG^2', 'omF^2', 'omF^2*omG', 'omF^3', 'omG', 'omG^2']
+OK   R7_H40: only omF at the velocity top
+OK   R7_H40: top-1 constants within omF, k, omG, lGG, hF
+OK   R7_H40: hF in the top-1 layer only together with omG
+OK   R7_H40: omF^j at the top always carries a^(2j)
+ALL OK

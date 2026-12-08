@@ -1,0 +1,6 @@
+kzero line (1, 2, 3): solved, pivots (0, 3, 6) [4s]
+B1 face (weight 6): -3*(343*g*z**3 - 2385216*h**2 - 210*z**3)/70
+D12: lowest weight 21; non-g part of the weight-21 face: -81*h*z**6*(343*g*z**3 - 2385216*h**2 - 210*z**3)*(hF*lGG + hF*omG**2 + lFF)/140
+D14: lowest weight 21; non-g part of the weight-21 face: -3*h*z**6*(343*g*z**3 - 2385216*h**2 - 210*z**3)*(6*hF*lGG + 6*hF*omG**2 + 6*lFF + 3*lGG*omG + mGGG + omG**3)/28
+D17: lowest weight 21; non-g part of the weight-21 face: 3*h*z**6*(343*g*z**3 - 2385216*h**2 - 210*z**3)*(6*hF*lGG + 6*hF*omG**2 + 6*lFF - 3*lGG*omG - mGGG - omG**3)/28
+done [4s]
