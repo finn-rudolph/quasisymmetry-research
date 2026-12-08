@@ -1,0 +1,13 @@
+Tue  8 Dec 09:49:05 EST 2026
+Tue  8 Dec 09:56:54 EST 2026
+  R0: 300 terms, total degree 10
+  R1: 810 terms, total degree 14
+  R2: 805 terms, total degree 14
+  R3: 1895 terms, total degree 18
+  DR1: 1881 terms, total degree 18
+  DR2: 1874 terms, total degree 18
+input written (0.3 s); msolve -g 2 -t 4, timeout 900 s
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 2 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+
+[exited with code 0]

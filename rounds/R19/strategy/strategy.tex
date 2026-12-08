@@ -1,0 +1,530 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\id}[1]{\texttt{[#1]}}
+\DeclareUrlCommand\f{\urlstyle{tt}}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Kb}{\bar K}\newcommand{\Qb}{\bar Q}
+\newcommand{\Stat}{\operatorname{Stat}}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  nd/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,inner sep=2pt,text width=#1},
+  ours/.style={nd=#1,fill=white,line width=0.7pt},
+  mm/.style={nd=#1,fill=blue!10,line width=0.7pt},
+  goal/.style={nd=#1,fill=gray!12,line width=1.0pt},
+  use/.style={-{Stealth[length=4pt]},gray!60!black},
+}
+\title{The proof of (N) after round 18 and M163:\\ what to build on, what to formalize}
+\author{S4, strategy agent between rounds 18 and 19 (Claude Opus 5.5)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} The user's question: given round 18 and M163, can the proof of (N) \id{2f15dd88} still become
+much simpler or more conceptual, or should the Lean formalization start? This note answers it (Sec.~1), reads M163
+for what it can do in the proof of (N) (Sec.~2), ranks the routes (Sec.~3), updates M153's formalization scoping
+(Sec.~4) and proposes follow-ups (Sec.~5). It proves nothing. My own computations are unrefereed (Appendix): one result, exact over
+$\mathbb Q$ (\f{symfibre.py}, \f{symfibre.txt}), and one probe that ran out of memory and gave none. Working notes: \f{notes.md}.
+The measure throughout is understanding, not line count.
+
+\section*{0. Gaps, stale statements, and the three (T*)}
+\textbf{No gap or error in the proof of (N) was found.}
+
+\textbf{Stale:} \f{statements/N_proof_nodes.md} l.~184, ``At $h_F=0$, (T*) is \emph{open}'', has been false since
+round~17 (the M163 referee says the same). Composition: (T) at $h_F=0$ \id{30ee138c} is ACCEPTED (composition, M154 v3,
+X89 v6); \id{c398917b} covers complex data with $k=K\Kb\not\equiv0$ at every constant, $h_F=0$ included (X75's $h_F=0$
+classification, M137 verdict 2(B), ACCEPTED); \id{90f798f4} holds at all constants over $\C$; on the chart $U$,
+$k=1/t\neq0$.
+
+\textbf{The three statements called (T*)}, checked against the graph:
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{P{2.9cm}P{6.2cm}P{7.3cm}}
+\toprule
+name & statement & status\\
+\midrule
+\f{N_proof_nodes.md} l.~180--184 & every irreducible $D$-invariant $S\subset Z=V(R_0,\dots,R_7)\subset U$ is stationary;
+stated at $\delta h_F\neq0$ & proved, by composition; holds at every $\delta\neq0$ (l.~184 stale)\\
+M163 REVIEW, Relation 1 & the same, at every $\delta\neq0$; equivalently $Z_\infty(\kappa)\subset\Stat$ &
+proved \emph{by composition} of (T) \id{a6f912ca} (= \id{a282cf5c} + \id{30ee138c}), \id{c398917b}, \id{90f798f4}
+(the ``Missing'' note of \id{4033d044}). It is \emph{not} independent of (T). It covers $U$ only: on
+$K\Kb Q\Qb=0$ ($k=0$; one-sided $Q=0$) (R5) is open over $\C$ \id{4033d044}\\
+9-row (T*) \id{bb93df15} & the same with rows 0--8 only ($R_0,R_1,R_2$ and their first two derivatives; no $R_3$, no
+$h_{FFFF}$), at $\delta h_F\neq0$ & \textbf{open}: threefolds proved \id{cce31876}; surfaces in outline; curve leaves
+open (alt1\_R1 over $\mathbb Q$, alt.~2, alt.~3, where $\Xi_5$ may have a pole: M160 v8's ``real gap'')\\
+\bottomrule
+\end{tabular}\end{center}
+By M163 Theorem A.2 the first two are the \emph{four-row} statement ($R_0,R_1,R_2,R_3$), and \id{bb93df15} is the
+\emph{three-row} statement ($R_0,R_1,R_2$). I propose the names \textbf{(T*$_4$)} (proved) and \textbf{(T*$_3$)} (open)
+to end the ambiguity. For (N) the strata $K\Kb Q\Qb=0$ do not arise: real data have $K\Kb=\kappa^2>0$, $Q=0$ iff
+$\Qb=0$, and $Q\equiv0$ on an arc is \id{8af2d63b} (level 4).
+
+\section{The main question}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep}{\textbf{Verdict.} No major simplification of the proof of (N) is in
+sight, from M163 or elsewhere. One \emph{reformulation} is ready and should be written now: the core is (T*$_4$), read
+as ``a trajectory of $D$ along which the six profile functions of levels 4--5 are constant is a single point'', true for generic constants by a
+count, and proved for all constants at the \emph{ends} of a hypothetical invariant variety. \textbf{Start the
+formalization now}, in this order: a blueprint (one consolidated proof text with dependencies), the Lean pilots, then
+(N) from (T*$_4$) and the hierarchy bridge as axioms. Formalize the inside of (T) last, after two cheap probes
+(Sec.~5) have run.}}
+
+\subsection{What the proof is now}
+Top layer (M156, $C^6$, 10\,pp; M147 \id{f27f23fa}, \id{aaa52484}) $\Leftarrow$ (T*$_4$) on the chart $U$ and
+$Q\equiv0$ \id{8af2d63b} and the hierarchy (trust base). (T*$_4$) $\Leftarrow$ (T) \id{a6f912ca} (dimension $\le3$
+\id{bd5c8b3e}, dominance \id{5d4db2d5}, $N=0$ \id{866bc8b6}/\id{fa81b4a3}, surfaces \id{0e11e0c0}), algebraic orbits
+\id{c398917b} with the pole table \id{58f63063}, constant curvature \id{90f798f4}. S3 counted about 64 pages and 55
+machine steps (unrefereed, before round 18).
+
+\textbf{Every node of (T*$_4$) works at an end.} An irreducible $S$ with $D\not\equiv0$ on it has positive dimension
+and lies in the affine $U$, so it is not complete: some coordinate degenerates on it, and each node analyzes one such place: curves at the poles of $k=1/t$ (curvature
+blow-up; three Laurent balances, M158's fan); surfaces at primes over $t=0$ and $s=\infty$; threefolds at velocity
+infinity (\id{bd5c8b3e}, \id{beca9ab9}), at places over $t=0$ of the position projection (dominance) and at the radial
+collision point $q$ ($N=0$); constant curvature at $x=\infty$. As far as I can see from the node statements, \emph{no
+node ever looks at a zero of $D$}; zeros of $D$ enter only as the conclusion and in the three-line endgame ($h_F>0$
+on a Killing circle). In my reading this is a proof of Painlev\'e--Kovalevskaya type: leading balances at movable
+singularities, with resonances as the special constants. S3's pattern (round 18 strategy, Sec.~2: at every boundary
+the top split is a Newton polygon, artifacts sit one level below) is the same observation seen from the leaves.
+
+\subsection{Reasons for the verdict}
+\begin{enumerate}
+\item \textbf{The remaining casework is the price of uniformity in the fourteen constants}, and round 18 showed it is
+  mostly forced. The curve split at $h_F\neq0$ is the Newton--Puiseux fan of five raw rows (M158 v1); X89's three
+  cases at $q$ are the vanishing orders of one boundary function \id{80f59c90}; the census of \id{0e11e0c0} is an
+  elimination (M164). Where the proof resists, it resists for a named reason: free residues at tangent primes of
+  surfaces (M158 v8, M154 v4); and the two open questions next to the route, entry A at $t=0$ \id{af4f3f91} and the
+  four-jets at $p_u,p_v$ \id{9075784b}, are open for the same kind of reason (neither is needed for (N)).
+\item \textbf{M163 confirms where the difficulty sits and does not remove it.} Its Theorem B proves (T) for generic
+  constants by a count; the exceptional set $\mathcal E_0$ (codimension $\ge2$) is not computed, and (N) needs (T) at
+  the arbitrary real constants of a hypothetical pair. Its Theorem G shows that a uniform first-order argument over the
+  invariant scheme fails at certified real data. Its local results (F, G.5, G.6) live at zeros of $D$, where the proof
+  never goes.
+\item \textbf{The two uniform mechanisms tried so far failed for understood reasons}: one valuation argument for
+  curves and surfaces (M146, M154; rigid versus free residue), and a signed first-power identity at level 4 (M161,
+  certified helix \id{5f4242d9}).
+\item \textbf{The long shots are cheap to test and have no positive evidence}: (T$^0$) ($\mathcal E_0=\emptyset$), a
+  level-5 first-power identity \id{79b92cce}, (T*$_3$) \id{bb93df15}. My own test (Appendix) is consistent with
+  (T$^0$) on the two parity-forced families, which is weak evidence.
+\end{enumerate}
+
+\subsection{What would change it}
+\begin{itemize}
+\item \textbf{(T$^0$) with a uniform argument.} If no jumped fibre is found at the structured constants of Sec.~5 (FU3)
+  \emph{and} someone finds a grading in which all constants have positive weight at every end of the fibres (as the
+  radial grading does for $N=0$), then (T) would become ``$Z(\kappa)$ is a curve'', a derivation-free statement, and
+  the threefold and surface nodes (34 of S3's 64 pages, and most of the machine steps) should not be formalized. A jumped fibre found
+  anywhere closes this route for good.
+\item \textbf{A level-5 first-power identity} $Df+\sum\lambda_{ij}D^jR_i=w\,Da\,D(a+\delta t)$ with $w>0$ on real
+  data: one identity would replace (T) and the curve half for (N) (integrate over the closed axis). Very unlikely,
+  but a local filter is cheap (FU6).
+\item \textbf{(T*$_3$) proved}: removes $R_3$ and $h_{FFFF}$ from the trust base; changes the trust base only.
+\item \textbf{Pilot P1 fails} (the Lean kernel cannot check $10^4$-term identities): the certificate layer moves to
+  \texttt{native\_decide} as a stated trust assumption, or to Isabelle; the order of Sec.~4 stays.
+\item \textbf{The restatements of \id{b400eeac} and \id{0d12eb98}~5(b3) fail}: then surfaces need smooth proper
+  models with foliations and Fuchs theory (M153: $+23$--66k lines), and a new surface argument becomes worth a research
+  lane before the surfaces are formalized.
+\end{itemize}
+
+\subsection{The reformulation that is ready}\label{sec:story}
+\begin{enumerate}
+\item \emph{Fields.} A pair is a flat metric on a fixed model: in the coordinates $(F,G,\chi)$,
+  $\mathbf B=G\partial_F+h\partial_G+F\partial_\chi$, $\mathbf B^\flat=d\chi$, $dV=dF\,dG\,d\chi/w$, $\mathbf
+  u=\partial_\chi$; it is Killing iff the metric does not depend on $\chi$ (M163 \S4; X77, M139, X80; the area
+  condition \id{d1f7594a}).
+\item \emph{Levels.} $\operatorname{div}\mathbf B=0$ in these coordinates is one identity (DI); it makes level $n$
+  the $W$-conditions plus one scalar, the equation for $h_{F^{n-1}}$ (M163 Theorem E; M145 (4), X60 (7), X73's
+  compatibility lemma). In the chart: level 4 is one function $\Xi_4$, level 5 is $M_{FFF},\dots,M_{GGG},\Xi_5$, with
+  $\det A=-\delta^8t^{-2}Da\,Db$ (Theorem B.1; X73 \id{d5aef20e}).
+\item \emph{Why level 5, why dimension two.} Six profile functions on the seven-dimensional $U$: $Z(\kappa)$ is a
+  fibre of $\Pi:U\dashrightarrow\C^6$, a curve for generic $\kappa$ (Theorem B.3). So (T) is trivial for generic
+  constants, and curves cannot be counted away at level 5: they need one more order (tangency), which the curve half
+  supplies at the curvature poles.
+\item \emph{The statement.} (T*$_4$): every solution of the fifth-order system on $U$ is constant. (T) alone is
+  ``nonconstant solutions are isolated'' (Theorem C); the curve half says ``isolated solutions do not exist'': an
+  isolated solution lies on an algebraic curve (Theorem C), its curvature is constant (then \id{90f798f4} makes it
+  Killing) or has a pole (\id{58f63063}), and no pole type survives level 5.
+\item \emph{The proof.} At the ends of a hypothetical invariant variety. The special constants ($g=\omega_F-4=0$ and
+  $k=2\ell_{FG}+\omega_F\omega_G=0$, the free-fall coefficients \id{6f16da08}; the residue triples of type (iii);
+  $h_F=0$) are, in my reading, the values at which a leading balance or its indicial equation acquires extra
+  solutions.
+\item \emph{Why not softer.} Theorem G: at certified real Killing data the invariant scheme is not reduced and second
+  order decides, so no argument through tangent spaces of $V(D^kR_i)$ including stationary points can work.
+\end{enumerate}
+This is the introduction the blueprint (FU1) should have. It changes the exposition, not the case tree.
+
+\section{M163 for the proof of (N)}
+\subsection{Piece by piece}
+\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{2.0cm}P{3.9cm}P{3.0cm}P{3.0cm}P{3.9cm}}
+\toprule
+M163 piece & replaces or reorganizes in (N) & what remains & why more conceptual & cheapest first test\\
+\midrule\endhead
+(T*$_4$), Thm C (isolation), Lemmas 1--2 & the interface between top layer and core: M156's inputs (C4), (C5),
+the orbit and constancy steps (\S\S4--5) become one algebraic statement (T*$_4$)(a), proved as
+(T), \id{c398917b}, \id{90f798f4} by an algebraic trichotomy on $D$-stable primes &
+all of (T)'s and the curve half's proofs & one sentence separates analysis (top) from algebra (core); the trichotomy
+is a lemma about differential primes & rewrite M156 \S\S4--5 with (T*$_4$)(a) as the only core input; expect one
+page less and no change elsewhere\\
+Thm A (eight rows are four) & the rows of the statement of (T)/(T*) \id{a6f912ca}; the trust base: $R_4,\dots,R_7$
+(H13, H22, H31, H40) leave it: 36\,954 of 52\,943 chart terms, 8\,311 of 12\,535 jet terms; M145's (16) &
+$R_3$ (H04: 9\,424 chart / 2\,235 jet terms); certificates that use H40 etc.\ (M160 v2: $t=0$ closings) must be
+re-closed or composed with A's identities (e.g.\ X84's case (i) uses H40 at weight 2; M160 REVIEW) & level 5 is two $W$-rows and one scalar; not new (M149 Thm~1, \id{9229f3d5},
+\id{1ca70906}) & list, per certificate of the minimal route, the rows it uses; substitute A in one H40 closing\\
+Thm E (DI) & the hierarchy node (M145 \f{hierarchy.md}, \id{64f35a61}, \id{c0286807}, \id{9229f3d5}): the H-rows of
+every level follow from the $W$-conditions and one scalar & computing $(W-w)_m$, $m\le3$, the scalars of levels
+3--5 and the eliminations of $c_3,c_4,c_5$ from the PDE & one line of $\operatorname{div}\mathbf B=0$ replaces five
+computed H rows per level & none for $n\le5$: proved for the raw conditions, chart identities checked at $n=5$ (M163 \S5 item 4); the work
+is FU4's row-usage table\\
+Thm B.1 (profile map) & the form of level 5 in every node statement: ``$\Pi$ constant'' (X73's $\Phi$-form
+\id{d5aef20e} in chart form, $\det A$ explicit); unifies \id{0e11e0c0}'s $\Phi$-wording with the rows wording &
+the polar locus $Da\,Db=0$ (a real nonconstant solution leaves it, M163 \S3.6 (i)) & six named functions instead of eight rows &
+none (ACCEPTED)\\
+Thm B.2--4 (count; $\mathcal E_0$) & nothing in (N) (the pair's constants are arbitrary). As exposition: why level 5,
+why dimension two (Sec.~\ref{sec:story}) & everything & the generic case is a dimension count & none needed\\
+(T$^0$): $\mathcal E_0=\emptyset$ (review, open question 1) & \emph{would} replace all of (T): \id{bd5c8b3e},
+\id{5d4db2d5}, \id{866bc8b6}, \id{cce31876}, \id{0e11e0c0} with \id{1acb4528}, \id{0d12eb98}, \id{e7997b82},
+\id{a5f03b8f}, \id{b400eeac}, \id{5dc10038}; \id{30ee138c} & the curve half, constant curvature,
+$Q\equiv0$, top layer & no derivation at all & done (Appendix): generic points of the two parity-forced families have
+local dimension 1 in $Z(\kappa)$. Next: FU3\\
+Thm D & exposition (six constants readable at one axis point) & -- & -- & --\\
+Thm F, G.5, G.6 (local rigidity at Killing data) & nothing: the proof never visits zeros of $D$ & -- & -- & --\\
+Thm G.1--G.4 (resonant data; (T$_1$) false) & a guardrail (below) & -- & explains why the proof must work with
+valuations (the radical), not tangent spaces & --\\
+\S4 (flat-metric picture) & the statement layer of the blueprint & the dictionary from $Z_\infty$ to jets of metrics
+is unproved (M163 \S5 item 6) & the problem in one sentence & --\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Proposal: what to build around M163}
+\begin{enumerate}
+\item[(a)] \textbf{The statement layer of the core.} State the core as (T*$_4$) on $U$ with the rows $R_0,R_1,R_2,R_3$
+  and in the $\Pi$-form; prove it from (T), \id{c398917b}, \id{90f798f4} by M163's Lemmas 1--2 (minimal primes of a
+  $D$-stable ideal are $D$-stable in characteristic 0; flow box). This replaces the eight-row statements of
+  \f{statements/N_proof_nodes.md} \S\S4--5 and \f{T_level5.md}, and M156's orbit and constancy steps (\S\S4--5).
+\item[(b)] \textbf{The hierarchy.} Build the trust base on (DI): from the PDE only C3, W11 (in $D$), $R_0$, $R_1$,
+  $R_2$, $R_3$, and the multipole eliminations; $R_4$--$R_7$ are consequences (Theorem A) and never data.
+\item[(c)] \textbf{The exposition}: Sec.~\ref{sec:story}, with Theorem B's count as a remark, not a node.
+\item[(d)] \textbf{Not around M163}: the proofs of (T), of the curve half and of constant curvature stay ours.
+\end{enumerate}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+\node[goal=3.6cm] (N) at (0,0) {\textbf{(N)} \id{2f15dd88}};
+\node[ours=6.4cm] (TOP) at (0,-1.1) {top layer (M156, $C^6$): field step, Riccati, constancy, endgame};
+\node[mm=3.6cm] (TS) at (-3.6,-2.5) {\textbf{(T*$_4$)} on $U$, rows $R_0..R_3$, $\Pi$-form (M163 A, B.1, C)};
+\node[ours=2.0cm] (Q0) at (0,-2.5) {$Q\equiv0$ \id{8af2d63b}};
+\node[mm=3.6cm] (HI) at (3.6,-2.5) {hierarchy: (DI) + $W$-rows + 3 scalars (M163 E, A; M145)};
+\node[mm=3.6cm] (TRI) at (-3.6,-3.75) {trichotomy on $D$-stable primes (M163 L.~1--2)};
+\node[ours=3.1cm] (T) at (-6.2,-5.2) {(T) \id{a6f912ca}: ends at velocity $\infty$, positions, $q$, $t=0$};
+\node[ours=2.6cm] (CU) at (-3.3,-5.2) {curves \id{c398917b}: $t=0$ fan \id{58f63063}};
+\node[ours=2.3cm] (CC) at (-0.9,-5.2) {const.\ curvature \id{90f798f4}: $x=\infty$};
+\node[nd=4.6cm,draw=red!60!black,dashed] (G) at (3.6,-4.6) {guardrail, M163 G: no uniform argument through tangent
+  spaces of $V(D^kR_i)$; valuations are untouched};
+\draw[use] (TOP)--(N); \draw[use] (TS)--(TOP); \draw[use] (Q0)--(TOP); \draw[use] (HI)--(TOP);
+\draw[use] (TRI)--(TS); \draw[use] (T)--(TRI); \draw[use] (CU)--(TRI); \draw[use] (CC)--(TRI);
+\end{tikzpicture}
+\caption{The proposed organization. Blue: built on M163 (statements, trust base, bridge). White: the existing proofs,
+each working at an end. Arrows from premise to user.}
+\end{figure}
+
+\subsection{Where M163 does not help, and why}
+\begin{enumerate}
+\item \textbf{Uniformity in the constants.} Theorem B decides nothing at a given $\kappa$: whether a physical $\kappa$
+  is outside $\mathcal E_0$ is an unperformed Gr\"obner computation (M163's \f{zdim.py}, Singular modulo a prime, did not finish in 5\,min at random constants),
+  and (N) must hold at every real $\kappa$ with $h_F<0$. The content of (T) for (N) is exactly the part B leaves.
+\item \textbf{(T$^0$) is not an easier route even if true.} It is \emph{stronger} than (T): a two-dimensional
+  component of $Z(\kappa)$ need not be invariant, so a proof cannot use $D$-regularity, the place lemma's clauses R, G,
+  C, or any derivative of the rows beyond $DR_1,DR_2$. A proof for all $\kappa$ would again be an analysis at the ends of the fibres, with
+  less structure than (T) has.
+\item \textbf{Curves.} At level 5 the generic fibre \emph{is} a curve, so no count excludes invariant curves; the curve
+  half (tangency of $D$ to a component of $Z(\kappa)$) is one order more and stays at $t=0$.
+\item \textbf{Local rigidity at Killing data (F, G.5, G.6) and local-to-global.} The proof is at the ends and never at
+  zeros of $D$. A local-to-global proof would need local rigidity on every stratum of the ten-dimensional Killing
+  family, with explicit second-order numbers on resonant strata (G.5; where they vanish, third order), \emph{plus} the
+  existing end analysis for invariant varieties that do not meet the Killing family. Strictly more work.
+\item \textbf{Theorem G limits first-order arguments.} Precisely: any argument that bounds the Zariski tangent spaces
+  of the scheme $V(D^kR_i)$ uniformly, stationary points included (rank counts, observability as in Theorem F,
+  infinitesimal rigidity, ``isolated $\Rightarrow$ algebraic'' through differentials), fails at the certified
+  axisymmetric datum $p^*$ ($h_F=0.132>0$, a Killing circle, the class \id{f27f23fa} reduces closed axes to). The same
+  kind of degenerate Killing data exists at $h_F<0$: exactly at $Q=0$, off $U$ \id{bf6c8cd9}; certified at level 4
+  ($h_F=-1.797$, \id{5f4242d9}); numerically at $Q\neq0$ (M149's helices A, B, C). Nothing suggests that restricting to
+  $h_F<0$ escapes G. Valuation arguments
+  (the radical) are not touched, and (T$_1'$) at nonstationary points is vacuous since $Z_\infty\subset\Stat$ on $U$.
+\end{enumerate}
+
+\section{Other routes, ranked}
+Gain $=$ expected gain in understanding (value if it works times chance); beauty as the user would judge it; chance is
+my guess. S3's inventory after round 18: of its $\approx45$ leaves, the census (S6) and the 210-stratum split (C3)
+are gone; the rest stands (not recounted).
+
+\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{0.4cm}P{3.4cm}P{3.7cm}P{1.0cm}P{1.0cm}P{0.9cm}P{4.8cm}}
+\toprule
+\# & route & would replace or explain & gain & beauty & chance & first test\\
+\midrule\endhead
+1 & \textbf{Blueprint organized by ends} (Sec.~\ref{sec:story}; my view) & the scattered texts and the corrections
+that live in reviews; gives every leaf its end and Newton-polygon cell & high & med.--high & high & a two-page
+skeleton: every leaf of S3's inventory (C1--C7, D1--D6, S1--S6) mapped to an end and a cell; a leaf that fits none
+is an artifact\\
+2 & \textbf{Hierarchy around (DI) and four rows} (M163 E, A; M145) & M145 (16); $R_4$--$R_7$ in the trust base; five
+computed H rows per level & med. & med.--high & high & the row-usage table of the minimal route's certificates (FU4)\\
+3 & \textbf{(T$^0$) probe} (M163, review) & all of (T) (Sec.~2 table) & very high if true & high & low ($\le15\%$) &
+an elimination of $Z(\kappa)$ adapted to its monic structure, at $\delta=1$, others 0, and at free fall
+($g=k=0$) (M163's generic Singular run did not finish there in 2.5\,min); second-order test on the next strata\\
+4 & \textbf{(T*$_3$)}: no level-5 scalar \id{bb93df15} & $R_3$, $h_{FFFF}$ in the whole proof; says that levels
+$\le4$ plus the two $W$-conditions do all the work & med. & med. & $\approx50\%$ & alt.~3's first-exponent identity
+without the H-row pivot of $m_{FGG}$ (M160 v8)\\
+5 & \textbf{Radial model, last step} (S3 route 2) & why X89's profile-free four-jets at $p_u,p_v$ appear
+(\id{9075784b}, open, off the route); X89's second direction & med. & high & low--med. & does the field induced by
+$D$'s velocity-leading part (M159 REVIEW, A3) generate the automorphism of \id{9075784b} on one depth layer?\\
+6 & \textbf{Level-5 first-power identity} \id{79b92cce} & (T) and the curve half for (N) & very high if true & very
+high & $<5\%$ & M161's harmonic-0 filter at M149's level-5 helices ($h_F<0$, $Q\neq0$), certified with M163's
+Krawczyk code\\
+7 & \textbf{Flat metrics on the model} (M163 \S4; Bonnet analogy) & a geometric proof & very high & very high & very
+low & none cheap; Bonnet families exist, so no soft principle (M163 \S6)\\
+8 & \textbf{Reality and periodicity} (S3 route 5) & (T) for real periodic orbits only & high & high & very low &
+none beyond 6\\
+9 & \textbf{Surface table by differential faces} (M158 open question 3) & the surface hand proofs & med. & med. & low
+& M158 v8 already shows the static faces decide little at tangent primes\\
+10 & \textbf{Level 6} (M163 \S6) & nothing for (N): generic constants become trivial, special ones stay & low & med. &
+-- & --\\
+11 & \textbf{Local-to-global} (review, next step 2) & nothing (Sec.~2.3, item 4) & low & med. & -- & --\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\textbf{Order by gain:} 1, 2, 3, 4, 5, 6, 7, 8, 9; by beauty: 6, 7, 3, 5, 1, 2, 4. Routes 1 and 2 are certain gains in
+understanding at small cost; 3 and 6 are the only ones that could change the size of the proof, and each has a probe
+of a few hours with a kill criterion.
+
+\section{Lean formalization}
+\subsection{Scale (update of M153)}
+M153 (written during round 17) estimated, for the restated proof, 70--167k Lean lines, of which 22--46k library, i.e.\
+3--15 person-years at 200--500 polished lines per person-week; 93--233k as written. Since then:
+\begin{center}\small
+\begin{tabular}{P{3.0cm}P{2.0cm}P{8.3cm}P{2.0cm}}
+\toprule
+part & M153 (restated) & change in rounds 17--18 and M163 & now (estimate)\\
+\midrule
+top layer & 2.6--5.7k & M156's $C^6$ composition (10\,pp; M153's analyticity-free version, $k=6$); trichotomy moves into the core & 3--6k\\
+hierarchy & 8.8--21.6k & Theorems A, E, Lemma H'': only C3, W11, $R_0..R_3$ from the PDE; no (16), no $R_4..R_7$ & 7--18k\\
+dim.\ and threefolds & 10.8--28.3k & $N=0$ has a canonical 9-page text with rows 0--8 (M165); (T$_3$) needs only rows 0--8 & 9--24k\\
+surfaces & 10.1--25.8k & census replaced by a 2-second elimination (M164); \id{b400eeac}, 5(b3) still to restate & 9--24k\\
+curves & 13--31.5k & M158's fan replaces the 210 strata as the case split; no fan certificate kind yet & 12--30k\\
+place lemma & 3--8k & -- & 3--8k\\
+library & 21.7--46.2k & -- & 22--46k\\
+\midrule
+total & 70--167k & & \textbf{65--156k}\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item \textbf{Hand versus certificates.} About 55\,\% hand proofs, 30\,\% library, 15\,\% certificate code (checkers,
+  glue). The certificate \emph{data} is a few MB: the rows (1.3\,MB in chart form, 0.4\,MB with four rows), M155's 1.6\,MB,
+  M152's 0.4\,MB, M164's 0.1\,MB, X89/M165's stored eliminations. About 55 machine steps: $\approx30$ polynomial
+  identities, $\approx20$ unit ideals or finite closings, 3 large integer minors, one echelon over a function field,
+  the fan.
+\item \textbf{Effort.} 3--16 person-years at M153's rates (200--500 polished lines per person-week; M153's referee
+  corrected its top from 15 to 16--18). Weyl's lemma (L-REG, 3--6k) is in neither total and is not needed if (N) is
+  stated for $C^6$ fields. The rate of agent lanes writing Lean is unmeasured; the
+  calibration pilot (M153 REVIEW) measures it on the field step F1 (M147 Prop.~3, about 40 lines of text). The change since M153 is less
+  in size than in risk: the census (no certificate format) is gone, the 210 symbolic-exponent strata became one fan
+  program, $N=0$ has a canonical text.
+\item \textbf{A realistic intermediate target}: (N) in Lean modulo the hierarchy bridge (an axiom) and the
+  certificates' native evaluation (\texttt{native\_decide}): top layer, (T*$_4$) from its three parts, curves,
+  threefolds, with surfaces as an axiom; about 40--100k lines with the library they need.
+\item No Lean toolchain is installed here: all of this is an estimate, from M153's survey and the page counts.
+\end{itemize}
+
+\subsection{What Mathlib has and lacks}
+From M153's survey (mathlib \texttt{e4b540f}/\texttt{d22dddb}, 7 December; referee-checked on 30 names).
+\emph{Present:} multivariate polynomials and localizations (the Laurent ring), derivations and unique extension in
+characteristic 0, transcendence degree, Krull dimension, the Nullstellensatz, Noether normalization, valuations and
+DVRs, Chevalley's extension of valuations, resultants with the B\'ezout identity, Weierstrass preparation, Hensel,
+the analytic implicit function theorem, Picard--Lindel\"of uniqueness, Hahn and Laurent series.
+\emph{Missing:} Frenet and Bishop frames and ``closed, constant $\kappa,\tau$ $\Rightarrow$ circle''; tube
+coordinates and the Laplacian in them; Weyl's lemma on $\mathbb R^3$; places of function fields with the expansion at
+a place (partly present for one variable); Newton polygons and Puiseux series; $\dim=\operatorname{trdeg}$ and the rank
+of K\"ahler differentials; Hilbert--Serre; computable sparse polynomials with a reflection proof at $10^4$--$10^5$
+terms; Gr\"obner bases (outside mathlib: \texttt{WuProver}).
+
+\subsection{How the certificates get checked}
+\begin{itemize}
+\item \textbf{Polynomial identities} (Theorem A, the field identities, syzygies): a computable sparse polynomial type
+  over $\mathbb Q$ with a proved normal form; check by kernel reduction or by \texttt{native\_decide} (fast; adds the
+  axiom \texttt{Lean.ofReduceBool}, i.e.\ trusts the compiler). P1 decides which, at $10^2$--$10^5$ terms.
+\item \textbf{Ideal membership and unit ideals}: store the cofactors and check $f=\sum c_ig_i$ as an identity. No
+  Gr\"obner basis needs to be verified, only its output. Where cofactors explode (M153: 0.6\,GB for one B\'ezout
+  identity), store the eliminant and verify it at integer points with an exact Sylvester determinant (M153 route A),
+  or by CRT (route B); exact degrees and orders are data, support-based guards are not sound (M153 REVIEW).
+\item \textbf{Integer minors} (X89's minors of orders 399, 161, 203 in $N=0$): nonvanishing modulo one prime is a certificate.
+\item \textbf{Statements needing ``not in the ideal'' or a dimension} (\id{bd5c8b3e}, dominance): avoid Hilbert
+  polynomials; restate with transcendence degrees and places (M153 \S5 items 5--6).
+\item \textbf{Symbolic exponents} (the fan, indicial tables, weight intervals): the hardest kind; needs a verified
+  format: cones with inequality witnesses and a verified leading-form computation. M158 v9: M155's checker has no fan
+  chart kind yet.
+\item \textbf{Interval and Krawczyk checks}: not on (N)'s route (M161's and M163's are off it). If ever needed, exact
+  dyadic interval arithmetic is easy to verify.
+\item \textbf{Checkers, not certificates}: prove each checker (M152/M155 format) sound once and run it on the data.
+\end{itemize}
+
+\subsection{Algebraic-geometry inputs on the route}
+\begin{itemize}
+\item \textbf{Differential algebra (Ritt).} Only elementary characteristic-0 facts: minimal primes of a $D$-stable ideal
+  are $D$-stable; the Zariski closure of an analytic solution is a $D$-stable prime (M163 Lemma 1; M153's Noetherian
+  stabilization over subarcs, which needs no analyticity). Ritt--Raudenbush is not needed: $\mathcal O$ is Noetherian.
+  About 0.5--1k lines.
+\item \textbf{Chevalley} (constructible images, semicontinuity of fibre dimension): used by M163's Theorem B, which is
+  not on the route. Not needed.
+\item \textbf{Fibre dimension}: in $\dim S\le2\dim B$ \id{bd5c8b3e} (derivations of $K_B$) and in dominance; state with
+  transcendence degrees.
+\item \textbf{Places and Puiseux}: the place lemma \id{b3997828} and every leaf; the largest algebraic library item
+  (7--15k).
+\end{itemize}
+
+\subsection{Axioms first, discharged later}
+\begin{enumerate}
+\item \textbf{(T*$_4$)} on $U$ at $\delta h_F\neq0$ (ideal form: $Dt,\dots,D\eta\in\sqrt{(D^kR_i)}$ with $i\le3$). Later:
+  from (T), \id{c398917b}, \id{90f798f4} (algebraic trichotomy), then node by node.
+\item \textbf{The hierarchy bridge} (R1): a $C^6$ pair gives on each arc with $Q\neq0$ a curve $P$ in $U$ with
+  $P'=D(P)$ and $R_0=\dots=R_3=0$ at its constants. Later: tube calculus and a verified expansion; the largest analytic
+  item, and a reasonable permanent axiom if checked by two engines, as it is.
+\item \textbf{$Q\equiv0$} \id{8af2d63b} (it lives off $U$ and uses PDE rows at $Q=0$).
+\item \textbf{Regularity}: state (N) for $C^6$ fields (M156), or Weyl's lemma as an axiom.
+\item \textbf{(F3)(a)}, a closed curve with constant $\kappa>0,\tau$ is a circle: discharge early (curve library).
+\end{enumerate}
+
+\subsection{Where to start, in what order}
+\begin{enumerate}
+\item[0.] \textbf{Blueprint} (FU1): one LaTeX text of the minimal route with dependencies (\texttt{leanblueprint}
+  style). It is the human proof the user wants and the formalizer's specification. M153's rate of 1--3 Lean lines
+  per word has its high end for texts with summarized computations, unstated standard facts and corrections that
+  live in reviews (M153 \S2.1); a blueprint moves it toward the low end.
+\item[1.] \textbf{Pilots} (M153-b, needs a toolchain): P1 with Theorem A's four identities as the input (9\,000-term rows);
+  P2, P3; the calibration pilot; the formal statements of (N) and (T*$_4$).
+\item[2.] \textbf{M1}: (N) from the axioms 1--4, with the definitions (pairs, $\beta_p$-ellipticity without $\psi$);
+  5--14k lines with the curve and vector-calculus library (M153's M1: 6--15k; the trichotomy moves into the core).
+\item[3.] \textbf{The core's skeleton}: chart ring, $D$ and $R_0..R_3$ as data, Theorem A's identities, $D$-stable
+  primes, (T*$_4$) from its three parts. 3--8k plus the certificate library.
+\item[4.] \textbf{Curves}: place lemma, the fan with its closings, constant curvature.
+\item[5.] \textbf{Threefolds}: \id{bd5c8b3e}, dominance (M148), $N=0$ (M165).
+\item[6.] \textbf{Surfaces}, after \id{b400eeac} and 5(b3) are restated.
+\item[7.] \textbf{Hierarchy} (separate track, after the tube library): discharges axiom 2.
+\end{enumerate}
+
+\subsection{The hardest parts}
+\begin{enumerate}
+\item \textbf{The analytic bridge} (axiom 2): tube coordinates along a space curve, the Taylor expansion of a harmonic
+  $\chi$ to order 6 in a Bishop frame, and a verified program that turns the PDE into the rows. No library exists.
+\item \textbf{The certificate layer at scale}: kernel cost of $10^4$-term identities (unknown until P1), the eliminants of
+  M152's alt.~2 closing, and the fan's symbolic exponents (no format yet).
+\item \textbf{Places of function fields and Puiseux}: needed by every leaf.
+\item \textbf{Surfaces as written}: smooth proper models with foliations (\id{b400eeac}) and Fuchs theory (5(b3)); to be
+  designed away, not built.
+\end{enumerate}
+
+\subsection{How the verdict of Sec.~1 shapes the plan}
+Because no major restructuring is expected, the two interfaces are stable: (T*$_4$) for the algebra, the bridge (R1)
+for the analysis. So formalize now what sits above and around them: the statement of (N), the top layer, the chart and
+its certificates, and the library (curves, places, certificate checking). Wait with the inside of (T) (threefolds,
+surfaces): it is the part (T$^0$) or a first-power identity would replace, and the surfaces still need two
+restatements. Keep $R_3$ in the trust base until (T*$_3$) is decided.
+
+\section{Follow-ups, ranked}
+\begin{enumerate}
+\item \textbf{FU1. The blueprint of (N)} (routes 1, 2; proposal (a)--(c) of Sec.~2.2).
+  \emph{Problem.} One LaTeX document of the minimal route: definitions; top layer (M156) with (T*$_4$)(a) as the only
+  core input; the core stated in four rows and in $\Pi$-form, with Sec.~\ref{sec:story} as introduction; the
+  algebraic trichotomy; each node with its end, its Newton-polygon cell and its certificates; the hierarchy around (DI);
+  every correction that lives only in a review moved into the text; \verb|\uses| dependencies.
+  \emph{Replaces} \f{statements/N_proof_nodes.md} as the reader's entry, the scattered texts, and S3's page count.
+  \emph{Setup.} Development lane in the repository, Opus; in two parts: (a) skeleton, Parts I--II and the ends table, 4\,h;
+  (b) Parts III--IV (nodes, trust base) in later lanes.
+  \emph{First test.} The two-page ends table: does every leaf of S3's inventory have an end and a cell?
+\item \textbf{FU2. Lean pilots} (M153-b, un-park if the user installs a toolchain).
+  \emph{Problem.} P1 with Theorem A's four identities (rows of 9\,000 terms), kernel against
+  \texttt{native\_decide}; P2, P3; the calibration pilot (the field step F1); the formal statements of (N) and
+  (T*$_4$).
+  \emph{Replaces} M153's heuristic line rates and the open kernel-cost question. \emph{Setup.} Development lane, Opus,
+  elan with a mathlib cache, 4--8\,GB. \emph{First test.} The formal statement of (N) compiles; P1 at $10^3$ terms.
+\item \textbf{FU3. (T$^0$) probe} (route 3; M163 REVIEW next step 1, as a probe).
+  \emph{Problem.} Find a two-dimensional component of $Z(\kappa)=V(R_0,R_1,R_2,R_3,DR_1,DR_2)$ for some $\kappa$, or
+  evidence against one where it is most likely: (i) the radial model profile ($\delta=1$, all other constants 0) and
+  free fall ($g=k=0$), by an elimination adapted to the monic structure ($R_0$ monic of degree 2 in $\eta$, $R_3$,
+  $DR_1$, $DR_2$ monic of degree 3; M163 \S5 item 2: generic Singular did not finish in 2.5\,min), modulo a prime
+  first; (ii) the second-order test of the Appendix on the next strata (where the quadratic form degenerates on the
+  $\theta$-fixed family; M163's resonant locus); (iii) the polar locus $Da=0$, where $\Pi$ is undefined.
+  \emph{Replaces}, if (T$^0$) holds and an argument follows: all of (T) (Sec.~2 table). \emph{Setup.} Opus,
+  development, 3\,h, 4 cores and at least 8\,GB (a generic Gr\"obner basis of the sliced fibre at $\delta=1$ does not fit
+  in 2\,GB: Appendix); kill criterion: a jumped fibre anywhere ends the route; nothing found, no follow-up
+  unless a uniform argument is proposed (then Fable).
+  \emph{First test.} (i) at $\delta=1$, others 0, modulo 32003.
+\item \textbf{FU4. The trust base in four rows} (route 2).
+  \emph{Problem.} For each certificate of the minimal route, list the rows it uses; re-close those that use H13, H22,
+  H31, H40 with $R_0..R_3$, $DR_1$, $DR_2$ (or compose with Theorem A);
+  rewrite the hierarchy section around (DI). \emph{Replaces} $R_4..R_7$ and M145's (16) as data. \emph{Setup.} Opus,
+  development, 3\,h. \emph{First test.} The row-usage table.
+\item \textbf{FU5. (T*$_3$)} (route 4; M160 v10's list). \emph{Problem.} The curve leaves with rows 0--8: alt.~3's first
+  exponent without the H-row pivot, alt1\_R1 over $\mathbb Q$, E-form certificates for the alt1 finite charts; the
+  surface reruns in a second engine. \emph{Replaces} $R_3$, $h_{FFFF}$ in all of (N). \emph{Setup.} Opus, development,
+  4\,h. \emph{First test.} alt.~3's first exponent.
+\item \textbf{FU6. Level-5 first-power filter} (route 6; absorbs M163 REVIEW next step 4). \emph{Problem.} Certify M149's
+  level-5 degenerate helices ($Q\neq0$, $h_F<0$) with M163's Krawczyk code and compute M161's harmonic-0 bracket
+  vector; a vanishing bracket excludes the identity at that $\kappa$. \emph{Setup.} Opus, 2\,h. Low priority.
+\end{enumerate}
+
+\textbf{Parked candidates.} \emph{M151-a} (level 4 against the literature): stays parked; it serves the blueprint's
+introduction later (is level 4 QS through $r^3$?), not the proof. \emph{M153-b} (Lean pilots): un-park as FU2 if the
+user decides to formalize; it is the cheapest decisive step of the whole formalization question.
+
+\textbf{M163 REVIEW's next steps.} 1 (compute $\mathcal E_0$): as the probe FU3 with a kill criterion, not as a full
+computation. 2 (local-to-global): drop (Sec.~2.3, item 4). 3 (map the resonant locus, M149's helices A, B, C): park;
+it explains ``why second order'' but bears on no node of (N); part (ii) of FU3 covers what the probe needs. 4 (the fat
+point exactly): fold into FU6.
+
+\textbf{For the orchestrator (bookkeeping, not lanes).} Record (T*$_4$) as a fact (M163 REVIEW, Relation 1) and the
+names (T*$_4$)/(T*$_3$); correct \f{statements/N_proof_nodes.md} l.~184; record M163's Theorems B and G as proposed in
+its review.
+
+\appendix
+\section*{Appendix: S4's own test (unrefereed)}
+\textbf{Question.} Let $J=\partial(R_0,R_1,R_2,R_3,DR_1,DR_2)/\partial P$ be the $6\times7$ Jacobian of the
+generators of $Z(\kappa)$. Do the two families where parity forces its rank down carry two-dimensional components of
+$Z(\kappa)$? For symmetric
+constants ($\omega_G=\ell_{FG}=m_{FFG}=m_{GGG}=0$) M163's involution $\theta$ fixes
+\[\operatorname{Fix}=\{d=-c,\ a=-\delta t/2,\ v=-u,\ \eta=0\},\] and at points of $Z(\kappa)\cap\operatorname{Fix}$ the
+rank of $J$ is at most 5 (M163 \S4 notes this at symmetric Killing points, and that at its resonant $p^*$ the fibre is
+a curve only by a second-order nondegeneracy, \S3.7 Remark (b)). The question is whether that nondegeneracy is
+generic on these families.
+
+\textbf{Method} (\f{symfibre.py}, exact over $\mathbb Q$ with python-flint and M163's toolkit \f{fl.py}, read only;
+8\,s). At a point $q$ with $\operatorname{rank}J=5$ the tangent cone of $Z(\kappa)$ lies in
+$\{v\in\ker J: \operatorname{Hess}(\ell\cdot N)(v,v)=0\}$, with $N$ the numerators of the six generators and $\ell$
+spanning the left kernel of $J$. If this quadratic form is not zero on the two-dimensional $\ker J$, the tangent cone
+is at most two lines and $\dim_qZ(\kappa)=1$. Two families: (K) symmetric Killing data (6 parameters
+$t,c,\delta,\omega_F,\ell_{GG},m_{FGG}$); (F) non-stationary $\theta$-fixed points of $Z(\kappa)$ ($t,c,u$ and
+$\delta,h_F,h_{FF},\omega_F,\ell_{FF},\ell_{GG}$ random; $h_{FFF}$ from $R_0$, $(m_{FFF},m_{FGG})$ from $R_1=DR_1=0$,
+$h_{FFFF}$ from $R_3$; all eight rows checked to vanish).
+
+\textbf{Result} (\f{symfibre.txt}, sha256 \texttt{31f90df1\dots874e}; 10 random points per family, seed 2; three more
+with seed 1). At every point: rank $J=5$, the form is nonzero with nonzero determinant: \emph{$Z(\kappa)$ has dimension one there} (its tangent cone lies in two distinct lines). Both conditions are Zariski-open on irreducible families (graphs over their parameters), so they hold
+at generic points of both. \emph{Reading}: the place M163 flags for a jumped fibre, where parity forces the Jacobian
+down, does not carry one generically; consistent with (T$^0$), and weak evidence (strata where the form degenerates, and
+the polar locus, are untested).
+
+\textbf{A second probe, which gave no result.} $Z(\kappa)$ has a component of dimension $\ge2$ iff it meets two
+generic hyperplanes $H_1,H_2$. At $\delta=1$, all other constants $0$, I asked whether
+$(N_{R_0},\dots,N_{DR_2},\,ztcd-1,\,H_1,H_2)$ is the unit ideal modulo a prime: with Singular (M163's \f{zdim.py}
+with two fixed hyperplanes as extra equations, mod 32003) the run was killed above 1\,GB, and a control at random
+constants timed out after 1400\,s (\f{slice\_radial.txt}, \f{slice\_rand1.txt}); with msolve (\f{slice\_msolve.py},
+F4, mod 65521) it was killed above 2\,GB after 7.5\,min (\f{slice\_msolve\_radial.txt}). \emph{Not a result.} It says
+only that FU3 needs the adapted elimination M163 proposes ($R_0$ monic of degree 2 in $\eta$; $R_3$, $DR_1$, $DR_2$ monic
+of degree 3) and more memory than I have.
+
+\end{document}

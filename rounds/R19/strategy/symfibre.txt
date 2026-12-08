@@ -1,0 +1,23 @@
+built the six generators in 2.2 s; terms: {'R0': 768, 'R1': 2902, 'R2': 2895, 'R3': 9424, 'DR1': 9189, 'DR2': 9195}
+derivatives in 2.2 s
+(K) symmetric Killing point 0: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 1: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 2: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 3: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 4: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 5: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 6: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 7: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 8: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(K) symmetric Killing point 9: stationary=True, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 0: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 1: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 2: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 3: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 4: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 5: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 6: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 7: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 8: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+(F) theta-fixed point 9: stationary=False, rank J = 5, dim ker = 2, left kernel = 1; q on ker J: nonzero, det != 0 (two lines) -> dim_q Z = 1
+done in 7.8 s

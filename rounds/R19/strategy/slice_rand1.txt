@@ -1,0 +1,8 @@
+  R0: 479 terms, total degree 10, shift (0, 1, 1)
+  R1: 1414 terms, total degree 14, shift (2, 2, 2)
+  R2: 1405 terms, total degree 14, shift (3, 2, 2)
+  R3: 3612 terms, total degree 18, shift (1, 3, 3)
+  DR1: 3546 terms, total degree 18, shift (3, 3, 3)
+  DR2: 3539 terms, total degree 18, shift (4, 3, 3)
+TIMEOUT after 1400 s
+time 1400.2 s
