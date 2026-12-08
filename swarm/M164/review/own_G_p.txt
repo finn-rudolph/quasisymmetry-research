@@ -1,0 +1,17 @@
+rows from the X84 referee's engine; total degrees {'H30': 7, 'W30': 10, 'W31': 8, 'H41': 13}
+ratio own/census8 H30 -3/16
+ratio own/census8 W30 1/8
+ratio own/census8 W31 1/32
+ratio own/census8 H41 -1/4
+OK; script sha256 c8b3a524d3299f13; Singular 4.4.1 /usr/bin/Singular; 7.0 s; peak 0.07 GB
+basis_size 3
+vdim 2
+conic_in_I 1
+I_in_conic 1
+G_in_conic 1
+std_seconds 7
+reduced basis:
+
+seconds 7.8
+RESULT: ideal of H30+W30+W31+H41 over F_32003(r) EQUALS the conic ideal (1)
+wall 8.18 s, maxrss 76372 KB

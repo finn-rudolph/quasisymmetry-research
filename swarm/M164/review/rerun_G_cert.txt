@@ -1,0 +1,42 @@
+PASS 0 census8.txt sha256 1564fa6902d7
+PASS 0 eight rows, degrees 7,10,8,13,13,13,13,11
+PASS 0 rows equal to X84 position_samples.inputs()
+PASS 1 conic on H30
+PASS 1 conic on W30
+PASS 1 conic on W31
+PASS 1 conic on H40
+PASS 1 conic on H41
+PASS 1 conic on H42
+PASS 1 conic on H43
+PASS 1 conic on H44
+PASS 2 H30 has z-degree 2
+PASS 2 alpha = -16/3 (r^2-1)^2
+PASS 2 alpha^1 W30 = q H30 + A z + B
+PASS 2 alpha^1 W31 = q H30 + A z + B
+PASS 2 alpha^2 H41 = q H30 + A z + B
+PASS 2 Q31 = (r^2-1)^3 (rv-u) (A'z+B')
+PASS 2 A' is linear in u, v: A' = -3072*v*r^2 - 7168*r^3 + 5120*u*r - 2048*v + 7168*r
+PASS 3 N30 = A^2 H30 - L (alpha L - 2 alpha B + beta A)
+PASS 3 N41 = A^2 H30 - L (alpha L - 2 alpha B + beta A)
+PASS 3 N31 = A^2 H30 - L (alpha L - 2 alpha B + beta A)
+PASS 3 M31_41 = A' Q41 - A41 L31
+PASS 4 n30, n41 are free of u, z and nonzero
+PASS 4 w divides n30 and n41
+PASS 4 gcd(n30/w, n41/w) over Q(r) has v-degree 0 (generic, flint): gcd = (1, [(r - 1, 12), (r + 1, 12)])
+PASS 4 at r=5: v-degree of n30/w kept (6) and gcd over Q is 1
+PASS 4 w does not divide A30(rv, v)
+PASS 5 N31: free of z, (a,v)-degrees (6, 6), r-degree 14, 157 terms
+PASS 5 N30: free of z, (a,v)-degrees (8, 8), r-degree 32, 612 terms
+PASS 5 M31_41: free of z, (a,v)-degrees (6, 6), r-degree 25, 299 terms
+phi.txt sha256 0aa08ac6760611369092c7d7ee86304e4a659dda6160d91b1145259a15452130
+PASS 5 RA = Res_v nonzero, a-degree 46, r-degree 270, 4956 terms
+RA sha256 of str (a for u) + newline 9e50c6d93d86e6a8c81b9a2c07b2b37b315f6e07bb077f67955578b5b20ca8c1
+PASS 5 RB = Res_v nonzero, a-degree 34, r-degree 206, 2889 terms
+RB sha256 of str (a for u) + newline 12e4b56f4eb4e0fa514dc633e13d7fb1fc0072b748b8ceea70328f90b0e34b75
+PASS 5 gcd(RA, RB) over Q(r) has a-degree 0 (generic, flint); r-degree 98
+PASS 5 at r=5: lc_a(RA) != 0 (a-degree 46 kept) and gcd over Q of RA(5,a), RB(5,a) is 1
+RA(5) sha256 36a68bf58328daf36dcc35886cf4e226895b6c5822f8e963b8aa3c2691337d10 a-degree 46
+RB(5) sha256 d8e0cd108e1ebb399fce9c4d41018b1ef034bf0bc279acdd0e3c5dfb30758ae0 a-degree 34
+seconds 2.4
+ALL PASS: (G) holds for {H30, W30, W31, H41}, hence for the eight rows and for M160's seven rows
+wall 2.56 s, maxrss 118760 KB

@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 21:33.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 21:59.
 
 ## Aim of round 18
 
@@ -10,21 +10,17 @@ never get it).
 
 ## Now
 
-- **Running:**
-  - **M160-a** ENDED 20:48; referee's addendum 21:18: not settled; the question is equivalent to the 9-row (T*) (A4), so
-    no shortcut. M160-b dropped by the user (20:55).
-  - **M162-a** ENDED 20:13; referee's addendum 20:23: Q1/Q2 at all positions ACCEPTED (exact), p_u, p_v negative CLAIM. 
-  - **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): RUNNING since 19:23, Fable
-    xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then
-    `--collect`, referee.
-  - **M164** = S3-6 (the census of [0e11e0c0]) ENDED 21:25: the census replaced by a four-row elimination proof; entry A
-    stays. Its referee since 21:27, cores 0-3 (`swarm/.state/M164-ref.agent`).
-  - **M165** = X89-a ENDED 21:14; REFEREE 21:33: `swarm/M165/n0.tex` ACCEPTED (proved), N = 0 for rows 0-8 in 9 pages.
-- **Reviewed this round:** Q3 (the user's Gemini run G1, 21:33): not useful, nothing new, nothing copied; M155-a (checker ACCEPTED 16:40); M158 (curve case split ACCEPTED, 19:15); M160 (rows 0-8:
-  N = 0, Lemma H'', dominance, (T_3) ACCEPTED, 18:21); M159 and M161 ended without a lane (readings fold into X89-a;
-  M149-b closed by the user 17:08).
+- **Running:** **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): since 19:23, Fable
+  xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then `--collect`,
+  referee.
+- **Reviewed this round** (details in `rounds/R18/LANES.md`): M155-a (checker ACCEPTED); M158 (curve case split at
+  h_F != 0 ACCEPTED); M160 (rows 0-8: N = 0, Lemma H'', dominance, (T_3) ACCEPTED) and M160-a (D Xi5 question not
+  settled, equivalent to the 9-row (T*); M160-b dropped by the user); M162 and M162-a (meaning of g, k; Q1, Q2 at all
+  positions ACCEPTED; p_u, p_v negative CLAIM); M164 (the census of [0e11e0c0] replaced by a four-row elimination
+  proof, ACCEPTED; entry A stays); M165 (`swarm/M165/n0.tex`: N = 0 for rows 0-8 in 9 pages, ACCEPTED). M159, M161
+  ended without a lane. Q3 (the user's Gemini run G1): nothing new, nothing copied.
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-3 M164's referee, 4-7 free, 8-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).

@@ -1,0 +1,21 @@
+PASS conic on H30
+PASS conic on W30
+PASS conic on W31
+PASS conic on H41
+PASS H30 z-degree 2, lc = -16/3 (r^2-1)^2
+PASS remainders have z-degree <= 1
+PASS W31 remainder = (r^2-1)^3 (rv-u) (A'z+B')
+A' = -7168*r**3 - 3072*r**2*v + 5120*r*u + 7168*r - 2048*v
+PASS plane polynomial N31 equals flint's (phi.txt)
+PASS plane polynomial N30 equals flint's (phi.txt)
+PASS plane polynomial M31_41 equals flint's (phi.txt)
+PASS w divides n30, n41
+PASS r=5: lc_v(n30/w) != 0 and gcd(n30/w, n41/w) = 1
+PASS w does not divide A30(rv, v)
+PASS r=5 keeps the v-degrees {'N31': 6, 'N30': 8, 'M31_41': 6}
+PASS RA(5,a): sympy resultant equals flint's, a-degree 46
+PASS RB(5,a): sympy resultant equals flint's, a-degree 34
+PASS gcd over Q of RA(5,a), RB(5,a) is 1
+seconds 7.8
+ALL PASS (sympy)
+wall 8.20 s, maxrss 120488 KB

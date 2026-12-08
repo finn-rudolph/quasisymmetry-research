@@ -1,0 +1,11 @@
+rows from the X84 referee's engine; total degrees {'H30': 7, 'W30': 10, 'W31': 8, 'H41': 13}
+ratio own/census8 H30 -3/16
+ratio own/census8 W30 1/8
+ratio own/census8 W31 1/32
+ratio own/census8 H41 -1/4
+FAILED (the end marker is missing or not the last line (the script stopped early?)); script sha256 67efbc43a9daa5c8; Singular 4.4.1 /usr/bin/Singular; 1015.6 s; peak 0.61 GB
+()
+NO ANSWER (run not ok)
+Command exited with non-zero status 3
+wall 1016.81 s, maxrss 644716 KB
+status 3
