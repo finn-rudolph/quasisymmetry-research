@@ -1,6 +1,6 @@
 """M166: local test (orders 2, 3) and/or the 15 pair cuts at a planted (kappa, P) read from a run transcript
 (lines 'KAPPA name=residue ...' and 'P name=residue ...'; the first such pair, or the n-th with IDX=n).
-Usage: swarm/sw run M166 swarm/M166/work/kp.py FILE p [local|pairs|both] [seed]"""
+Usage: swarm/sw run M166 swarm/M166/work/kp.py FILE p [local|pairs|both|ls|c2] [seed]"""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +32,8 @@ if what in ("local", "both", "ls"):
         o, seq = L.ls_test(kap, P, p, kmax=kmax, seed=sd)
         print("LS direction %d: first nonzero order %s; l.e_j for j = 2.. : %s -> %s" % (sd, o, seq,
               "dim_P Z = 1" if isinstance(o, int) else "inconclusive to order %d" % kmax), flush=True)
+if what == "c2":
+    print("LOCAL corank-2 (orders 2, 3):", L.corank2_higher(kap, P, p), flush=True)
 if what in ("pairs", "both"):
     res = L.all_pairs(kap, p, seed=seed, tag="kp%d" % os.getpid(), log=lambda s: print(s, flush=True))
     bad = [k for k, v in res.items() if v != "UNIT"]

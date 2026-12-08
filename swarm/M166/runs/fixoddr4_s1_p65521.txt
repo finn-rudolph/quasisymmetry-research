@@ -1,0 +1,9 @@
+attempt 0: 21 equations, degrees [3, 4, 3, 3, 3, 4, 3, 3, 3, 5, 5, 4, 4, 4, 5, 4, 4, 4, 5, 4, 4]; build 5.9 s
+SOLUTIONS (solve, dimension 0, degree 33); input sha256 6b0de3e3b44063c7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.06 GB
+  33 solutions; Galois orbit degrees [1, 1, 1, 1, 2, 4, 23]; F_p-rational: 4
+KAPPA dl=8806 hF=37304 hFF=55538 hFFF=21515 hFFFF=56209 omF=52578 omG=0 lFF=37333 lFG=0 lGG=37788 mFFF=49973 mFFG=0 mFGG=22523 mGGG=0
+P t=16717 c=7728 d=57793 a=40653 u=17716 v=47805 e=0
+  generators at P: [0, 0, 0, 0, 0, 0]
+LOCAL {'rank': 4, 'quadrics': ['239*X^2 + 53504*X*Y + 46762*Y^2 + 35911*X*W + 59291*Y*W + 51129*W^2', '65282*X^2 + 12017*X*Y + 18759*Y^2 + 29610*X*W + 6230*Y*W + 14392*W^2'], 'common_factor': 'X^2 + 32299*X*Y + 4582*Y^2 + 35241*X*W + 48772*Y*W + 60252*W^2', 'dim1': False}
+# kp.py c2 (corank2_higher, after recombination of the left kernel), 12:04:
+LOCAL corank-2 (orders 2, 3): {'rank': 4, 'quadrics': ['239*X^2 + 53504*X*Y + 46762*Y^2 + 35911*X*W + 59291*Y*W + 51129*W^2', '65282*X^2 + 12017*X*Y + 18759*Y^2 + 29610*X*W + 6230*Y*W + 14392*W^2'], 'recombined': 'l2 -> l2 - 65520 l1 (proportional quadrics)', 'cubic_1': '47076*X^3 + 64955*X^2*Y + 24453*X*Y^2 + 37778*Y^3 + 45273*X^2*W + 43664*X*Y*W + 62673*Y^2*W + 374*X*W^2 + 4328*Y*W^2 + 17350*W^3', 'common_factor': '1', 'dim1': True}

@@ -1,35 +1,283 @@
 # M166 result: the (T⁰) probe (is $\mathcal E_0$ empty?)
 
-DRAFT (being completed)
+Lane M166 ran on 2026-12-08 from 10:58 to 13:58, on the workstation (4 cores, 3 GB) and with cluster requests w1 and w2.
 
-## 1. Summary
+Evidence levels used below:
+- **CLAIM**: one computation modulo one prime (msolve).
+- **CLAIM, 2 primes**: independent random samples of the same stratum at two primes.
+- **EXACT**: exact computation in one engine.
+- **ARGUMENT**: a proof sketch written here, not refereed.
 
-- **No jumped fibre found.** At every constant vector tested, all 15 coordinate-pair cuts of
-  $Z(\kappa)=V(R_0,R_1,R_2,R_3,DR_1,DR_2)$ are the unit ideal modulo 65521 (msolve, `-l 44`; CLAIM): so
-  $Z(\kappa)$ has no component of dimension $\ge2$ at those $\kappa$. The constants come from planted points of the
-  strata the brief names: the polar strata $\mathcal B_3^a$ and $\mathcal B_2$; $\theta$-fixed points with
-  rank $J=4$; $\theta$-fixed points with rank $J=5$ and $q\equiv0$ (the stratum where S4's test is inconclusive);
-  symmetric Killing points with rank $J=4$; and M163's resonant Killing data (mod $p$). The second prime and more
-  points per stratum (also free fall, $g=k=0$, symmetric $g=k=0$) are the cluster census w1 (pending at writing).
-- **A sharper local criterion (Lyapunov–Schmidt).** At a point $P\in Z(\kappa)$ with rank $J=5$, near $P$
-  $Z(\kappa)=\{v\in\ker J:\ g(v)=0\}$ for one analytic function $g$ of two variables
-  ($g(v)=\ell\cdot N(P+v+w(v))$, $w$ solving the $\operatorname{Im}J$-part). A component of dimension $\ge2$
-  passes through $P$ iff $g\equiv0$. Its 2-jet is S4's form $q$; the code computes $g$'s Taylor coefficients to any
-  order by power series mod $p$. At $\theta$-fixed points $g$ is even (parity), so the cubic vanishes identically
-  there and the first test beyond $q$ is the **quartic**: it is nonzero at every $\theta$-fixed $q\equiv0$ point
-  tested. At rank-4 points, $Z(\kappa)$ is locally the common zero set of two functions on the 3-dim kernel; their
-  quadratic parts have no common factor at every rank-4 point tested (θ-fixed, Killing, resonant), so the local
-  dimension is 1 there.
-- **Structure.** (i) On $\mathcal B_2=\{Da=Db=0\}$ the rows $DR_1$, $DR_2$ do not contain $m$ at all (rank $A=2$):
-  $P\in Z$ needs $r_{DR_1}(P)=r_{DR_2}(P)=0$, free of the six high constants, and the $m$-fibre is a plane.
-  (ii) The top forms of the six generators in $(a,u,v,\eta)$ (weights $1,1,1,2$) depend on the constants and on
-  $t,c,d$ only through $G=(\omega_F-4)/(tcd)$ (so the free-fall parameter $g=\omega_F-4$ appears at the ends);
-  $R_0$'s top part at $a=0$ is $-(tcd)^2(\eta-u(u+v))(\eta+v(u+v))$, and all six top forms vanish on the two
-  parabolic cylinders $\{a=0,\eta=u(u+v)\}$, $\{a=0,\eta=-v(u+v)\}$ for every $G$. So the asymptotic test does not
-  exclude components with $t,c,d$ constant at this order.
-- **Where a counterexample can still live.** I did not reduce $\mathcal E_0$ to an explicit computed locus. What is
-  shown: every tested stratum is not contained in $\mathcal E_0$ (mod $p$), and at the tested points the jet of $g$
-  is nonzero at order 2 (generic), 4 ($\theta$-fixed, $q\equiv0$), or the two quadrics are coprime (rank 4). A
-  counterexample needs, at the generic points of a 2-dim component, rank $J\le5$ and $g\equiv0$ (all orders).
+All paths are relative to `swarm/M166/`.
 
-(to be completed)
+## 1. Summary (most important first)
+
+1. **No jumped fibre was found.** At every constant vector $\kappa$ tested, all 15 coordinate-pair cuts of
+   $Z(\kappa)=V(R_0,R_1,R_2,R_3,DR_1,DR_2)$ are the unit ideal mod $p$. This is the brief's test, msolve `-l 44` with
+   one guard $z\,tcd-1$. So $Z(\kappa)$ has no component of dimension $\ge2$ at those $\kappa$.
+
+   Each $\kappa$ is a random point of one of the strata the brief names. It was planted mod $p$ together with a point
+   $P\in Z(\kappa)$ that lies in the stratum, and the local test of item 2 was run at $P$.
+
+   | stratum | planted by | local test at $P$ | 15 cuts, $p=65521$ | 15 cuts, $p=65519$ |
+   |---|---|---|---|---|
+   | polar $\mathcal B_3^a$ ($Da=0$) | `polar.py a` | rank $J=6$: $Z$ is a smooth curve at $P$ | unit | w1 |
+   | polar $\mathcal B_2$ ($Da=Db=0$) | `polar.py b2` | rank $J=6$ | unit | w1 |
+   | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime | unit | w1 |
+   | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime | unit | unit |
+   | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (seeds 1, 2) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
+   | symmetric Killing, rank $J=4$ | `KILLING=1 fixrank4.py` | 2 quadrics coprime | unit | w1 |
+   | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime | unit | FILL |
+
+   - The column for $p=65521$ uses seed 1. Each entry is a CLAIM.
+   - Transcripts are in `runs/<stratum>_s1_p<p>*.txt`.
+   - w1 is the cluster census, job 32245969: seeds 2-3 at 65521 and seeds 1-2 at 65519, for the strata above
+     and also for free fall, $g=k=0$, symmetric $g=k=0$ and random constants. FILL.
+
+2. **The local dimension is 1 at every planted point.** This uses a Lyapunov–Schmidt test that goes past S4's second
+   order. The criterion is an ARGUMENT (§2.1); the computations are CLAIMs.
+   - **Rank $J=5$.** Near $P$, $Z(\kappa)\cong\{v\in\ker J: g(v)=0\}$ for one analytic function $g$ on $\mathbb
+     C^2$. A component of dimension $\ge2$ passes through $P$ if and only if $g\equiv0$. The 2-jet of $g$ is S4's
+     $q/2$. `m166lib.ls_test` computes $g$ to any order along a kernel line.
+   - **$\theta$-fixed points.** There $g$ is even, so its cubic vanishes identically. On S4's open stratum
+     $q\equiv0$ the decisive order is therefore 4, and the quartic is nonzero.
+   - **Rank $J=4$.** $Z$ is cut out by two functions on the 3-dim kernel. If their lowest forms are coprime, then
+     $\dim_PZ=1$.
+   - **$\theta$-fixed points with rank $J_-=1$.** Here S4's quadric test is inconclusive for every point, by
+     parity: the two quadrics are proportional. The cubic of the odd combination decides instead.
+   - **Positive control.** With $DR_2$ replaced by $DR_1$, $Z$ contains a surface, and `ls_test` returns 0 up to
+     order 6 (`runs/lscontrol.txt`).
+3. **$\mathcal E_0$ is the image of explicit jet strata** (ARGUMENT, §2.1). The strata are
+   $$\Sigma_k=\{(\kappa,P): P\in Z(\kappa),\ \operatorname{rank}J_P\le5,\ j^kg_P=0\},$$
+   together with the rank-$\le4$ analogue $\Sigma'_k$. Then $\mathcal E_0\subset\pi(\Sigma_k\cup\Sigma'_k)$ for every $k$.
+   - On $U^\circ$ the high constants are $\Pi_{\kappa_{\rm low}}(P)$, so $\Sigma_k$ is the zero set of rational
+     functions of $(\kappa_{\rm low},P)\in\mathbb C^{8}\times U^\circ$.
+   - Expected dimensions inside the 15-dim incidence variety:
+
+     | condition | general | $\theta$-fixed families (9-dim incidence) |
+     |---|---|---|
+     | rank $\le5$ | 13 | automatic |
+     | $q\equiv0$ | 10 | 6 |
+     | cubic $\equiv0$ | 6 | automatic (parity) |
+     | quartic $\equiv0$ | 1, a single scaling orbit | 1 |
+     | next order | empty (quintic) | empty (sextic) |
+
+   - A 2-dim component $C$ puts $\{\kappa\}\times C$ into $\Sigma_\infty$. That set is 2-dimensional, which is more
+     than the expected dimension. So a counterexample is an excess intersection of explicit jet conditions.
+4. **Structure** (§2.2, §2.3).
+   - On $\mathcal B_2$ the $m$-coefficients of $DR_1$ and $DR_2$ vanish (rank $A=2$). This gives two conditions free
+     of the high constants, and a plane of $m$ in each fibre.
+   - The top forms in $(a,u,v,\eta)$ depend on $\kappa,t,c,d$ only through $G=(\omega_F-4)/(tcd)$.
+   - All six top forms vanish on two parabolic cylinders, for every $G$. So the ends of $Z$ are not decided at this
+     order.
+5. **Where a counterexample can still live** (§5):
+   - non-generic points of the tested strata;
+   - the off-$\theta$ stratum $\{q\equiv0\}$, which is cluster request w2;
+   - $\Sigma_3$ and $\Sigma_4$ off $\theta$, and $\Sigma_4^\theta$ on $\theta$;
+   - components lying entirely in rank $\le4$ off $\theta$;
+   - polar components at special $\kappa_{\rm low}$.
+
+## 2. Structure (graded)
+
+### 2.1 The Lyapunov–Schmidt criterion and the jet strata (ARGUMENT; parity facts checked numerically)
+
+**Setup.** Let $P\in Z(\kappa)$, let $N$ be the six numerators, $J=DN(P)$, and suppose $\operatorname{rank}J=5$.
+- Write $K=\ker J$ (dim 2) and choose a complement $W$ (the pivot coordinates).
+- Let $\ell$ span the left kernel. Choose $n$ with $\ell\cdot n=1$, and let $Q$ be the projection onto
+  $\operatorname{Im}J$ along $n$.
+
+**Reduction.** The implicit function theorem solves $Q\,N(P+v+w)=0$ by an analytic $w=w(v)\in W$ with
+$w(0)=0$ and $Dw(0)=0$. Near $P$:
+$$Z(\kappa)=\{P+v+w(v):\ g(v)=0\},\qquad g(v)=\ell\cdot N(P+v+w(v)).$$
+- $g$ is a germ in two variables. Hence $\dim_PZ=2$ if $g\equiv0$, and $\dim_PZ\le1$ otherwise.
+- This holds at *any* point of rank 5 on a 2-dim component, not only at its generic points. So every rank-5 point of
+  such a component lies in $\Sigma_\infty$.
+- The 2-jet of $g$ is $\tfrac12\ell\cdot N''(v,v)=\tfrac12q$, which is S4's form.
+- `ls_test` follows the arc $P+sv+\sum_{j\ge2}s^jw_j$, solving $Jw_j=-e_j$ while $\ell\cdot e_j=0$. The first $j$
+  with $\ell\cdot e_j\ne0$ is the order of $g$ along $v$. A nonzero value proves $g\not\equiv0$.
+
+**Rank 4.** $K$ has dimension 3, and there are two functions $g_1,g_2$. The tangent cone of the germ lies in
+$V(\mathrm{in}f)$ for every $f\in(g_1,g_2)$.
+- If the lowest forms are coprime, then $V$ is a curve cone in $\mathbb C^3$ and $\dim_PZ=1$.
+- If the two quadrics are proportional, replace $g_2$ by $g_2-\lambda g_1$. Its quadric vanishes, and its cubic is
+  $\ell_2\cdot[N''(v,w_2(v))+\tfrac16N'''(v,v,v)]$ with $w_2=-J_W^{-1}QN''(v,v)/2$.
+- This is `m166lib.corank2_test` and `corank2_higher`.
+
+**Parity.** Take symmetric constants and a $\theta$-fixed $P$. The generator space splits into a 4-dim even and a 2-dim
+odd part, and the tangent space splits as 3 even + 4 odd directions. So $J=J_+\oplus J_-$ with $J_+$ of size
+$4\times3$ and $J_-$ of size $2\times4$.
+- **Rank $\le5$ always.** Hence every $\theta$-fixed point of $Z$ lies in the first stratum.
+- **Rank 5.** $K$ is odd and $\ell$ is even, so $g(-v)=g(v)$ and all odd orders vanish.
+  - Checked: the cubic is $(0,0,0,0)$ at the $q\equiv0$ points.
+  - The jet conditions are $q$ (3 conditions), the quartic (5) and the sextic (7).
+- **Rank 4 with rank $J_-=1$.** $K$ consists of three odd vectors, and the left kernel is one even and one odd vector.
+  The odd one has no quadric, since $D^2f(v,v)=0$ for odd $f$ and odd $v$. So the two quadrics are proportional.
+  - Checked: at `fixoddr4` seed 1 the computed quadrics satisfy $q_2=-q_1$.
+- **Rank 4 with rank $J_+=2$.** $K$ is one even plus two odd vectors and the left kernel is even. The quadrics have no
+  even–odd cross terms, and they are coprime in the samples.
+
+**Counts.** Inputs: the incidence variety is 15-dimensional (Theorem B), and rank $\le5$ has codimension 2 for a
+$6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of degree 2, 3, 4, 5).
+- For the $\theta$-fixed incidence: 10 symmetric constants and Fix has coordinates $(t,c,u)$. The generators restrict
+  to 4 independent functions, which gives dimension 9.
+- The count matches the planting: `fixq0.py` fixes 6 random parameters on the 6-dim stratum and gets a finite set
+  (1373 points).
+- Rank $\le4$ has codimension 6, so it is 9-dimensional.
+
+### 2.2 Polar strata (CLAIM, random points mod 65521; consistent with M163's stratification)
+
+- **$\mathcal B_3^a$ ($Da=0$, $Db\ne0$):** rank $A=3$, and the left kernel of $B$ is supported on rows $R_1,DR_2$.
+  The consistency condition is cubic in $\eta$, and the solution space of the high constants is a line.
+- **$\mathcal B_2$ ($Da=Db=0$):** rank $A=2$.
+  - The rows $DR_1$ and $DR_2$ of $B$ vanish there at the random points tested. ($DR_1$ and $DR_2$ contain no
+    $h_{FFF},h_{FFFF}$, and their $m$-coefficients vanish on $\mathcal B_2$.)
+  - So $P\in Z$ needs $r_{DR_1}(P)=r_{DR_2}(P)=0$. These two conditions are free of all six high constants, of
+    degrees $(3,5)$ in $(\eta,u)$, with a resultant of degree 14 in $u$.
+  - The solution space of the high constants is a plane.
+- At both planted points rank $J=6$, so $Z(\kappa)$ is a smooth curve through $P$.
+
+### 2.3 Ends (EXACT, Singular minAssGTZ; `work/topforms*.py`, `topdim.py`, `topforms_G.sing`)
+
+- The top weighted forms of the six generators, with weights $a,u,v:1$ and $\eta:2$, have the form $s^kF_i(a,u,v,\eta;G)$
+  with $s=tcd$ and $G=(\omega_F-4)/s$. Free fall is $G=0$.
+- $R_0$'s top part at $a=0$ is $-(\eta-u(u+v))(\eta+v(u+v))$.
+- The common zero set has two 3-dim components, $\{a=0,\eta=u(u+v)\}$ and $\{a=0,\eta=-v(u+v)\}$, for every $G$, plus
+  two 2-dim ones.
+- So at these weights the asymptotic test does **not** exclude 2-dim components with $t,c,d$ bounded. The ends along
+  the two cylinders need a next-order analysis (S4 Sec. 2.3 item 2 expected an ends analysis).
+
+## 3. Results with evidence and files
+
+- **Polar $\mathcal B_3^a$, $\mathcal B_2$** (`runs/polar_a_s1_p65521.txt`, `runs/polar_b2_s1_p65521.txt`): planted
+  points, rank $J=6$, 15 cuts unit. CLAIM.
+- **$\theta$-fixed rank $J_+\le2$** (`runs/fixrank4_s1_p65521.txt`): the planting system has 40 solutions; the 4th
+  random attempt had 2 that are $\mathbb F_p$-rational. At the first, rank $J=4$, the quadrics are coprime, and the
+  15 cuts are unit. CLAIM.
+- **$\theta$-fixed rank $J_-\le1$** (`runs/fixoddr4_s1_p65521.txt`, `_pairs.txt`):
+  - 33 solutions, 4 of them rational. At the first, rank $J=4$.
+  - The quadrics are proportional (parity). After recombination, the even quadric and the odd cubic are coprime, and
+    the 15 cuts are unit. CLAIM.
+  - At $p=65519$ (`runs/fixoddr4_s1_p65519.txt`): 33 solutions, 1 rational. The left kernel came out already
+    split, with one quadric identically 0. That quadric's cubic is coprime to the other quadric, and the 15 cuts are
+    unit. CLAIM, 2 primes.
+- **$\theta$-fixed rank 5, $q\equiv0$** (`runs/fixq0_s1_p65521.txt`, `_pairs.txt`; seed 2 in `cluster/test_w1.txt`):
+  - 1373 solutions; 3 rational at seed 1 and 1 at seed 2.
+  - The Lyapunov–Schmidt order is 4 (the quartic is nonzero), so $\dim_PZ=1$.
+  - The 15 cuts are unit at seed 1. At seed 2 only the cuts $(t,c)$ and $(t,a)$ were run, both unit. CLAIM.
+- **Symmetric Killing, rank 4** (`runs/killrank4_s1_p65521.txt`, `_pairs.txt`): 5 solutions, 1 rational, with
+  $D(P)=0$ checked. The quadrics are coprime and the 15 cuts are unit. CLAIM.
+- **Resonant Killing data** (`runs/resonant_s1_p65521.txt`, `_pairs.txt`): CLAIM.
+  - Equations as in M163's `resonant_exact.py`: $J_+e_+=0$ and $\Lambda^2e_+=\mu e_+$ with $\Lambda=DD(P)$, together
+    with $D(P)=0$, $u=-\sigma$, $h_F=a^2+2\delta tc$.
+  - Here $t,c$ are random and $\delta,\omega_F,\ell_{GG},m_{FGG},h_F,h_{FF},\ell_{FF}$ and the high constants are
+    unknowns.
+  - 119 solutions per $(t,c)$; the second attempt had 2 rational ones. At the first: rank 4, $D(P)=0$,
+    $\mu=27424\ne0$, quadrics coprime, 15 cuts unit.
+  - At $p=65519$ (`runs/resonant_s1_p65519.txt`): FILL.
+  - Note: M163's $\kappa^*$ is algebraic, so this is a random point of the same algebraic family over $\mathbb F_p$, not
+    $\kappa^*$ itself.
+- **Brief writer's item (i)**: radial model, free fall, random constants. All unit at 2 primes (BRIEF_NOTES). Not
+  redone here.
+
+## 4. What failed, and its exact scope
+
+- **`planeh.py`** tried to eliminate the chart with $h_{FFF},h_{FFFF}$ free (msolve `-e 6`). It hit the 2.8 GB cap
+  after 24 s at the first cut, at the radial $\kappa_{\rm low}$ with pair $(t,c)$ (`runs/planeh_radial_tc.txt`).
+  - It would have tested a 2-parameter family of $\kappa$ at once.
+  - Only the workstation was tried; it was not sent to the cluster.
+- **`genq0.py`** plants the off-$\theta$ stratum (rank 5, $q\equiv0$, non-symmetric constants). It hit the 2.8 GB
+  cap after 383 s with 20 unknowns, and after 145 s in an earlier 26-unknown version
+  (`runs/genq0_s1_p65521.txt`). It was sent to the cluster as w2.
+- **The asymptotic test** with weights $(1,1,1,2)$ is inconclusive (§2.3).
+- **S4's quadric test is structurally inconclusive** at two kinds of $\theta$-fixed points: rank 5 with
+  $q\equiv0$ (the cubic is $\equiv0$ too), and rank 4 with rank $J_-=1$ (proportional quadrics). This is not a
+  computational failure. It is the reason the quartic and cubic tests above were needed.
+- **Scope of all positive results.** Each planted $\kappa$ is a random point of its stratum, so it tests only whether
+  the whole stratum lies in $\mathcal E_0$. A proper closed subset of a stratum is untested.
+
+## 5. Where a counterexample can still live
+
+Suppose $\kappa\in\mathcal E_0$ with a 2-dim component $C$. Every point of $C$ is then in $\Sigma_\infty$ if it has
+rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, the possibilities left are:
+
+- **(a) Off $\theta$, rank 5.** $C$ meets no point of rank $\le4$ and none of the tested strata. Then
+  $\{\kappa\}\times C\subset\Sigma_4$, where $\Sigma_4$ is expected to be 1-dim. Untested beyond the generic
+  rank-5 points, where $q\ne0$ (S4).
+  - The first test is w2: whether the cubic of $g$ is nonzero at generic off-$\theta$ $q\equiv0$ points.
+  - Next would come $\Sigma_3$, expected 6-dim, and then $\Sigma_4$.
+- **(b) Through $\theta$-fixed points of rank 5.** Such points lie in $\Sigma_\infty^\theta\subset\Sigma_4^\theta$,
+  which is expected to be finitely many scaling orbits. It is not computed (§7).
+- **(c) Rank $\le4$ off $\theta$.** Not planted. Rank $\le4$ is 9-dimensional, and the test there is two functions on
+  $\mathbb C^3$ with a common factor.
+- **(d) Special points of the tested strata.** Examples: the $\theta$-fixed rank-4 components, the Killing and resonant
+  families, and $\mathcal B_3^a$ and $\mathcal B_2$ at non-generic $\kappa$.
+- **(e) Inside the polar locus at special $\kappa_{\rm low}$.** There the $m$-fibres are lines or planes, so
+  $\Pi$-based counting does not apply.
+- **Ends.** Because of §2.3, an analytic argument at infinity would have to treat the two cylinder ends.
+
+## 6. Unfinished runs and pending cluster requests
+
+- **w1**, job 32245969, running since about 11:50; FILL. It runs 28 tasks
+  (`cluster/tasks_w1.txt`, `cluster/README.md`):
+  - polar a and b2, fixrank4, killrank4 and fixq0, each at seeds 2-3 for 65521 and seeds 1-2 for 65519;
+  - free fall with random $\alpha,\beta,\gamma$; $g=k=0$; symmetric $g=k=0$; random constants.
+
+  Each task runs the local test and the 15 cuts. A `NOT UNIT` cut or `INCONCLUSIVE` local result would be a candidate.
+  Otherwise the strata above become CLAIM, 2 primes.
+- **w2**, jobs 32248674 ($p=65521$) and 32248675 ($p=65519$), submitted around 12:00 with a 12 h limit. They will
+  likely end after this lane. Each run (`work/genq0.py`):
+  - plants a random non-symmetric $(\kappa,P)$ with rank 5 and $q\equiv0$;
+  - reports the Lyapunov–Schmidt order at $P$ (3 is expected: a nonzero cubic);
+  - runs the 15 cuts.
+
+  **What w2 decides:**
+  - **Order 3 and unit cuts at both primes:** generic points of the off-$\theta$ $q\equiv0$ stratum are not in
+    $\mathcal E_0$, and $\Sigma_3\subsetneq\Sigma_2$ there.
+  - **Order $\ge4$:** an unexpected degeneracy, worth pursuing.
+  - **Non-unit cut:** a candidate jumped fibre, to be confirmed with a second prime and a second engine.
+  - **Memory cap at 60 GB:** the stratum stays untested; do not rerun larger without asking.
+
+## 7. Ideas not pursued
+
+- **Compute $\Sigma_4^\theta$**, expected to be finitely many $\kappa$ up to scaling. Then test the sextic and the
+  pairs at its points. The formulation:
+  - start from `fixq0.py`'s 16 unknowns and also free $\delta,h_F,h_{FF},\omega_F$;
+  - add $w_2$: 3 even vectors, 9 unknowns, with $J_+w_2=-\tfrac12N''_+(k_a,k_b)$;
+  - add $w_3$: 4 odd vectors in a 2-dim complement, 8 unknowns;
+  - impose the 5 quartic coefficients.
+
+  This makes about 37 unknowns, too large for 3 GB; it could go to the cluster. If the set is empty over
+  $\overline{\mathbb F}_p$ at two primes, then no 2-dim component passes through a $\theta$-fixed point of rank 5.
+- **Off $\theta$, compute $\Sigma_3$** in the same way, after w2 (non-symmetric; heavier).
+- **Plant rank $\le4$ off $\theta$** (6 conditions) and run `corank2_higher` and the cuts.
+- **The plane test (`planeh.py`) on the cluster.** It would detect components of $\mathcal E_0$ that dominate
+  $(\kappa_{\rm low},m)$.
+- **Next-order ends analysis** along the cylinders $\eta\approx u(u+v)$ and $\eta\approx-v(u+v)$ with $a=o(u)$.
+- **A second engine** (Singular) for one planted unit result per stratum. This was not needed, since nothing was found.
+
+## 8. Files
+
+- `work/m166lib.py` (library):
+  - generators mod $p$ and the affine system $B\,hi+n$;
+  - `all_pairs` (15 cuts);
+  - `local_test`, `ls_test` (Lyapunov–Schmidt to any order);
+  - `corank2_test`, `corank2_higher` (rank 4, orders 2-3).
+- Planting:
+  - `work/polar.py` ($\mathcal B_3^a$, $\mathcal B_2$);
+  - `work/fixrank4.py` ($\theta$-fixed rank $J_+\le2$; `KILLING=1` for symmetric Killing);
+  - `work/fixoddr4.py` (rank $J_-\le1$);
+  - `work/fixq0.py` ($\theta$-fixed $q\equiv0$);
+  - `work/resonant_modp.py` (Theorem G data);
+  - `work/genq0.py` (off-$\theta$ $q\equiv0$, cluster).
+- Tests and other tools:
+  - `work/kp.py` runs the local test or the cuts at a transcript's `KAPPA`/`P` lines;
+  - `work/task.py` is the cluster census task;
+  - `work/lscontrol.py` is the positive control;
+  - `work/topforms*.py`, `topdim.py` (ends); `work/planeh.py` (failed); `degs.py`, `uve.py`, `fixparity.py` (exploration).
+- `runs/*.txt` are the transcripts; `cluster/README.md` holds w1 and w2; `NOTES.md` is the lane log.
+
+## 9. Process remarks
+
+- `swarm/sw run` runs Python only. Running a shell script needs `-c "import subprocess,sys; ..."`.
+- msolve's solve mode at 16-26 unknowns exceeds 3 GB quickly. The off-$\theta$ planting systems belong on the cluster
+  from the start.

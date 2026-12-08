@@ -296,6 +296,8 @@ def ls_test(kappa, P, p, kmax=8, seed=1):
     of K) the s^j coefficient of l.N is the degree-j part of g at v, once the lower ones vanish.  A nonzero one gives
     g != 0, hence dim_P Z(kappa) = 1.  Returns (order of the first nonzero coefficient or None, list of l.e_j)."""
     ctx, polys = gens_modp(kappa, p)
+    if os.environ.get("M166_LS_CONTROL"):       # negative control: replace DR2 by DR1 (Z then contains the surface
+        polys = polys[:5] + [polys[4]]          # V(R0..R3, DR1), 2-dim at a generic point): g must vanish identically
     names = ctx.names()
     pt = [P[n] for n in names]
     J = [[_ev(f.derivative(i), pt, p) for i in range(7)] for f in polys]
@@ -402,3 +404,125 @@ def corank2_test(kappa, P, p):
     return {"rank": 4, "forms": [str(f) for f in forms],
             "common_factor": None if g is None else str(g),
             "dim1": g is not None and g.total_degree() == 0}
+
+
+def corank2_higher(kappa, P, p):
+    """Rank J = 4 at P: Lyapunov-Schmidt with two equations g_1, g_2 on K = ker J (dim 3).  Returns the lowest
+    homogeneous parts: order 2 (l_i.N''(v,v)/2) and, for an l_i whose quadric vanishes, order 3
+    (l_i.[N''(v, w2(v)) + N'''(v,v,v)/6], w2 = -J_W^{-1} Q N''(v,v)/2, Q the projection onto Im J along n_1, n_2 with
+    l_i.n_j = delta_ij).  If the two lowest parts f_1, f_2 have no common factor, V(f_1, f_2) in C^3 is a cone of
+    dimension 1 and dim_P Z(kappa) = 1 (every arc P + s^k v + ... in Z has f_1(v) = f_2(v) = 0)."""
+    ctx, polys = gens_modp(kappa, p)
+    names = ctx.names()
+    pt = [P[n] for n in names]
+    J = [[_ev(f.derivative(i), pt, p) for i in range(7)] for f in polys]
+    M = flint.nmod_mat(J, p)
+    if M.rank() != 4:
+        return {"rank": M.rank()}
+    K = _kernel(M, p)
+    Ls = [list(l) for l in _kernel(M.transpose(), p)]
+    def dd(f, v):
+        tot = f * 0
+        for i in range(7):
+            if v[i] % p:
+                tot += f.derivative(i) * v[i]
+        return tot
+    D1 = [[dd(f, k) for k in K] for f in polys]
+    D2 = [[[dd(D1[n][a], K[b]) for b in range(3)] for a in range(3)] for n in range(6)]
+    N2 = {(a, b): [_ev(D2[n][a][b], pt, p) for n in range(6)] for a in range(3) for b in range(3)}
+    # n_1, n_2 in the generator space with l_i . n_j = delta_ij
+    Lm = flint.nmod_mat(Ls, p)                                    # 2 x 6
+    # pick two coordinates where the 2x2 minor of Ls is invertible
+    import itertools
+    for i0, i1 in itertools.combinations(range(6), 2):
+        m2 = flint.nmod_mat([[Ls[0][i0], Ls[0][i1]], [Ls[1][i0], Ls[1][i1]]], p)
+        if m2.det() != 0:
+            break
+    m2i = m2.inv()
+    nvec = []
+    for j in range(2):
+        v = [0] * 6
+        v[i0] = int(m2i[0, j]); v[i1] = int(m2i[1, j])
+        nvec.append(v)
+    def Q(x):
+        out = list(x)
+        for i in range(2):
+            li = sum(Ls[i][n] * x[n] for n in range(6)) % p
+            for n in range(6):
+                out[n] = (out[n] - li * nvec[i][n]) % p
+        return out
+    def solve(rhs):
+        aug = flint.nmod_mat([J[i] + [rhs[i] % p] for i in range(6)], p)
+        Ra, ra = aug.rref()
+        pv = []; row = 0
+        for j in range(8):
+            if row < ra and int(Ra[row, j]) != 0:
+                pv.append(j); row += 1
+        assert 7 not in pv
+        sol = [0] * 7
+        for i, pj in enumerate(pv):
+            sol[pj] = int(Ra[i, 7])
+        return sol
+    half = inv(2, p)
+    c3 = flint.nmod_mpoly_ctx.get(("X", "Y", "W"), ordering=flint.Ordering.degrevlex, modulus=p)
+    X = c3.gens()
+    quads = []
+    for l in Ls:
+        f = c3.from_dict({})
+        for a in range(3):
+            for b in range(3):
+                co = sum(l[n] * N2[(a, b)][n] for n in range(6)) % p * half % p
+                if co:
+                    f += X[a] * X[b] * co
+        quads.append(f)
+    out = {"rank": 4, "quadrics": [str(f) for f in quads]}
+    # proportional quadrics (e.g. theta-fixed points with rank J_- = 1: the odd left-kernel vector has no quadric by
+    # parity): recombine the left kernel so that one quadric is identically 0, then that one needs its cubic
+    if quads[0] != 0 and quads[1] != 0 and quads[0].gcd(quads[1]).total_degree() == 2:
+        m0 = quads[0].monoms()[0]
+        c0 = int(quads[0].coeffs()[0]); c1 = int(dict(zip(quads[1].monoms(), quads[1].coeffs())).get(m0, 0))
+        lam = c1 * inv(c0, p) % p
+        Ls[1] = [(Ls[1][n] - lam * Ls[0][n]) % p for n in range(6)]
+        quads[1] = quads[1] - quads[0] * lam
+        assert quads[1] == 0
+        out["recombined"] = "l2 -> l2 - %d l1 (proportional quadrics)" % lam
+    lowest = list(quads)
+    if any(f == 0 for f in quads):
+        for i0, i1 in itertools.combinations(range(6), 2):
+            m2 = flint.nmod_mat([[Ls[0][i0], Ls[0][i1]], [Ls[1][i0], Ls[1][i1]]], p)
+            if m2.det() != 0:
+                break
+        m2i = m2.inv()
+        nvec[:] = []
+        for j in range(2):
+            v = [0] * 6
+            v[i0] = int(m2i[0, j]); v[i1] = int(m2i[1, j])
+            nvec.append(v)
+        W2 = {}
+        for a in range(3):
+            for b in range(a, 3):
+                W2[(a, b)] = solve([(-half * x) % p for x in Q(N2[(a, b)])])
+        for i, l in enumerate(Ls):
+            if quads[i] != 0:
+                continue
+            f = c3.from_dict({})
+            for a in range(3):
+                for b in range(3):
+                    for c in range(3):
+                        # coefficient of X_a X_b X_c: l.N''(k_a, w2_bc) + l.N'''(k_a,k_b,k_c)/6
+                        bc = (min(b, c), max(b, c))
+                        w = W2[bc]
+                        t1 = sum(l[n] * _ev(dd(D1[n][a], w), pt, p) for n in range(6))
+                        t2 = sum(l[n] * _ev(dd(D2[n][a][b], K[c]), pt, p) for n in range(6)) * inv(6, p)
+                        co = (t1 + t2) % p
+                        if co:
+                            f += X[a] * X[b] * X[c] * co
+            lowest[i] = f
+            out["cubic_%d" % i] = str(f)
+    if any(f == 0 for f in lowest):
+        out["dim1"] = None
+        return out
+    gcd = lowest[0].gcd(lowest[1])
+    out["common_factor"] = str(gcd)
+    out["dim1"] = gcd.total_degree() == 0
+    return out

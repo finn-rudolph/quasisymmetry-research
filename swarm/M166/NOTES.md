@@ -1,4 +1,4 @@
-STATUS 11:52 | now: resonant Killing data mod p (M163 Thm G) | since last: theta-fixed q==0 and rank-4, Killing rank-4: all 15 cuts unit, local dim 1 (Lyapunov-Schmidt); cluster w1 = job 32245969 pending | next: resonant pairs, plane test (hFFF,hFFFF) feasibility, write-up
+STATUS 12:13 | now: resonant data at p=65519; result.md drafted | since last: fixoddr4 (theta-fixed rank J_- = 1) at 65521 and 65519: local dim 1, 15 cuts unit; polar planted points have rank J = 6; w2 submitted (jobs 32248674/5) | next: fill w1/65519 results, finish result.md, hand back by 13:50
 
 # M166 notes (the (T0) probe)
 
@@ -34,3 +34,20 @@ STATUS 11:52 | now: resonant Killing data mod p (M163 Thm G) | since last: theta
   eigenvector of Lam^2 (resonant_exact.py's 7 equations = J_+ e+ = 0 and Lam^2 e+ = mu e+).
 - (hFFF,hFFFF)-plane elimination (planeh.py, msolve -e 6) at the radial plane: memory cap 2.8 GB hit in 24 s at
   the first cut: not feasible on the workstation.
+- Resonant symmetric Killing data mod p (resonant_modp.py; M163 Thm G equations: J_+ e+ = 0, Lam^2 e+ = mu e+,
+  D(p) = 0, u = -sigma, hF = a^2 + 2 dl t c): 119 solutions per random (t,c); attempt 1 has 2 F_p-rational ones.
+  At the first: rank J = 4, the two quadrics coprime (local dim 1), all 15 cuts unit (runs/resonant_s1_p65521*.txt).
+- The rank-4 locus on Fix has two components: rank J_+ <= 2 (fixrank4.py) and rank J_- <= 1 (fixoddr4.py: three
+  odd kernel vectors O_i + x_i O4). On the second, ker J is all odd, the left kernel is one even and one odd vector;
+  the odd one has no quadric (parity), so the two quadrics are PROPORTIONAL (corank2_test says "common factor").
+  corank2_higher recombines and computes the cubic of the odd one (with the w2 correction): q_even and the cubic are
+  coprime at seed 1 -> dim_P Z = 1 (runs/fixoddr4_s1_p65521.txt).
+- Positive control of ls_test (work/lscontrol.py, runs/lscontrol.txt): replacing DR2 by DR1 (so Z contains the
+  surface V(R0..R3,DR1)) gives g's Taylor coefficients 0 to order 6 at a planted point, both directions. The test
+  does see a 2-dim component when there is one.
+- genq0.py (off-theta: rank 5 and q == 0, non-symmetric constants, 20 unknowns after eliminating the high constants
+  linearly): memory cap 2.8 GB after 383 s on the workstation -> cluster request w2.
+- fixoddr4 at 65521 and 65519: all 15 cuts unit; local: even quadric + odd cubic coprime (dim_P Z = 1).
+- polar planted points (B_3^a, B_2 seed 1): rank J = 6 at P (smooth curve there).
+- Jet strata: E_0 in pi(Sigma_k u Sigma'_k) for all k; expected dims in the 15-dim incidence: rank<=5 13, q==0 10,
+  cubic 6, quartic 1 (one scaling orbit), quintic empty; theta-fixed (9-dim incidence): q==0 6, quartic 1, sextic empty.

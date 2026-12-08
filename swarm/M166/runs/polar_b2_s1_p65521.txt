@@ -38,3 +38,4 @@ RESULT pair (a,u) = (35377, 49555): UNIT  [46.0 s; peak 2.01 GB]
 RESULT pair (a,v) = (20781, 5599): UNIT  [41.0 s; peak 1.78 GB]
 RESULT pair (u,v) = (16520, 62384): UNIT  [63.6 s; peak 1.81 GB]
 SUMMARY: all 15 cuts UNIT
+# kp.py local at the planted point (12:08): LOCAL rank J = 6 -> Z(kappa) is a smooth curve at P
