@@ -12,3 +12,4 @@ report).
 | 12-08 10:26 | - | NOTE | - | Round 19 log opened. Jobs of earlier rounds still running: none (the cluster needed a Duo session at 10:25). |
 | 12-08 11:43 | M166/w1 | REQ | - | 15 pair cuts at 28 kappa from the special strata (polar, theta-fixed rank 4 and q==0, Killing rank 4, free fall, g=k=0), second prime; 1 node 28 CPUs 100 GB 3 h (swarm/M166/cluster/README.md) |
 | 12-08 11:46 | M166/w1 | SUB | 32245969 | 28 tasks (15 pair cuts each) under run_slices.sh, mit_preemptable, 1 node, 28 CPUs, 100 GB, 3 h, exclude list; checkout 5807cde; out ../out/M166/w1 |
+| 12-08 12:01 | M166/w2 | REQ | - | off-theta q==0 stratum: plant points (20-unknown msolve solve), LS test, 15 pair cuts; 2 runs x 16 CPUs 64 GB 12 h (swarm/M166/cluster/README.md) |
