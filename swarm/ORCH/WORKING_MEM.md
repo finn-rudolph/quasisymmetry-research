@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c (after R18's close and S4). Written 8 Dec 10:58.
+10:26 on 272597c (after R18's close and S4). Written 8 Dec 13:55.
 
 ## Aim of round 19
 
@@ -15,13 +15,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   type check and `#print axioms`, definitions refereed with examples and non-examples, pairing with `statements/`,
   amendments through the statement writer): the user, 8 Dec: rules wait for tomorrow. Lean toolchain installed
   (the user's go): HOWTO, Lean.
-- **M166** (the (T0) probe, S4 FU3; the user's go 8 Dec): RUNNING since 10:58, Opus xhigh, cores 0-3, 3 GB, 3 h
-  (ends 14:43: extended by 45 min, the user, after a suspend), cluster available; the user (10:29): not strict with memory and kill criterion, but no giant jobs
-  instead of thinking. Brief writer's first test: no jumped fibre at the radial model, free fall, random kappa (CLAIM).
+- **M166** (the (T0) probe) ENDED 13:54 (`swarm/M166/result.md`): no jumped fibre at any tested stratum point (CLAIM),
+  E_0 reduced to jet strata (ARGUMENT). Referee running since 13:55 (Opus xhigh, cores 0-7, 4 GB). Cluster w1, w2, w3
+  pending: when they end, `cluster_out.py`, then the referee's addendum. Duo session expired at 13:55 (asked).
 - **R18** closed 7 Dec 22:59; M163 ended and reviewed (`rounds/R19/LANES.md`); S4 ended 09:57
   (`rounds/R19/strategy/strategy.tex`; candidates S4-1 to S4-6). Leftovers and merge items: `rounds/R19/LANES.md`,
   Open items carried over.
-- **Cores:** 0-3 M166, 4-15 free, 16-19 the orchestrator's. Cluster: Duo session renewed 10:29. Jobs (`rounds/R19/JOBS.md`): M166/w1 32245969 (running
+- **Cores:** 0-7 M166's referee, 8-15 free, 16-19 the orchestrator's. Cluster: Duo session renewed 10:29. Jobs (`rounds/R19/JOBS.md`): M166/w1 32245969 (running
   since about 11:49), M166/w2 32248674, 32248675 and w3 32250328, 32250332 (12 h limits; may outlast the lane:
   then to its referee).
 - **Watcher:** start it at session start and restart it after every exit, without exception:
