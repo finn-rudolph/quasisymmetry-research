@@ -1,0 +1,7 @@
+route p_param OK; script sha256 1e4401d8ec9a6787; Singular 4.4.1 /usr/bin/Singular; 3.2 s; peak 0.02 GB
+seconds 3
+size 3
+vdim 2
+lead (r^2-16001)*v,(r^2-16001)*u,z^2
+equal_conic 1
+wall seconds 3.3

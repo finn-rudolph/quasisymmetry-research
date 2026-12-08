@@ -1,0 +1,8 @@
+['H30', 'W30', 'H41', 'H42'] FAILED (timeout after 600 s (killed)); script sha256 1ec73a4ac08597a7; Singular 4.4.1 /usr/bin/Singular; 600.1 s; peak 0.30 GB
+Traceback (most recent call last):
+  File "<repository root>/swarm/M164/brief/subset_q.py", line 20, in <module>
+    for k, v in out.values.items(): print(k, v)
+                ^^^^^^^^^^
+  File "<repository root>/qslib/singular.py", line 107, in values
+    raise SingularError("the Singular run is not ok (%s)" % self.reason)
+qslib.singular.SingularError: the Singular run is not ok (timeout after 600 s (killed))

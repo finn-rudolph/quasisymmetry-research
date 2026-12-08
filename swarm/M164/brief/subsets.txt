@@ -1,0 +1,95 @@
+('H30', 'W30') vdim -1  0.2 s
+('H30', 'W31') vdim -1  0.0 s
+('H30', 'H40') vdim -1  0.1 s
+('H30', 'H41') vdim -1  0.0 s
+('H30', 'H42') vdim -1  0.1 s
+('H30', 'H43') vdim -1  0.0 s
+('H30', 'H44') vdim -1  0.0 s
+('W30', 'W31') vdim -1  0.1 s
+('W30', 'H40') vdim -1  0.0 s
+('W30', 'H41') vdim -1  0.1 s
+('W30', 'H42') vdim -1  0.0 s
+('W30', 'H43') vdim -1  0.0 s
+('W30', 'H44') vdim -1  0.0 s
+('W31', 'H40') vdim -1  0.1 s
+('W31', 'H41') vdim -1  0.1 s
+('W31', 'H42') vdim -1  0.1 s
+('W31', 'H43') vdim -1  0.0 s
+('W31', 'H44') vdim -1  0.0 s
+('H40', 'H41') vdim -1  0.1 s
+('H40', 'H42') vdim -1  0.1 s
+('H40', 'H43') vdim -1  0.1 s
+('H40', 'H44') vdim -1  0.1 s
+('H41', 'H42') vdim -1  0.1 s
+('H41', 'H43') vdim -1  0.1 s
+('H41', 'H44') vdim -1  0.1 s
+('H42', 'H43') vdim -1  0.1 s
+('H42', 'H44') vdim -1  0.0 s
+('H43', 'H44') vdim -1  0.1 s
+('H30', 'W30', 'W31') vdim 30  0.2 s
+('H30', 'W30', 'H40') vdim 38  2.7 s
+('H30', 'W30', 'H41') vdim 38  3.2 s
+('H30', 'W30', 'H42') vdim 38  2.7 s
+('H30', 'W30', 'H43') vdim 38  3.4 s
+('H30', 'W30', 'H44') vdim 38  2.7 s
+('H30', 'W31', 'H40') vdim 38  2.1 s
+('H30', 'W31', 'H41') vdim 38  2.8 s
+('H30', 'W31', 'H42') vdim 36  2.0 s
+('H30', 'W31', 'H43') vdim 38  2.8 s
+('H30', 'W31', 'H44') vdim -1  0.4 s
+('H30', 'H40', 'H41') vdim 46  4.4 s
+('H30', 'H40', 'H42') vdim 46  3.4 s
+('H30', 'H40', 'H43') vdim 46  4.5 s
+('H30', 'H40', 'H44') vdim 46  3.3 s
+('H30', 'H41', 'H42') vdim 46  4.3 s
+('H30', 'H41', 'H43') vdim 38  5.3 s
+('H30', 'H41', 'H44') vdim 46  4.0 s
+('H30', 'H42', 'H43') vdim 46  4.3 s
+('H30', 'H42', 'H44') vdim 38  3.7 s
+('H30', 'H43', 'H44') vdim 46  4.2 s
+('W30', 'W31', 'H40') vdim 48  4.1 s
+('W30', 'W31', 'H41') vdim 49  6.8 s
+('W30', 'W31', 'H42') vdim 46  2.8 s
+('W30', 'W31', 'H43') vdim 49  6.9 s
+('W30', 'W31', 'H44') vdim -1  0.5 s
+('W30', 'H40', 'H41') vdim 60  17.7 s
+('W30', 'H40', 'H42') vdim 58  20.1 s
+('W30', 'H40', 'H43') vdim 60  18.4 s
+('W30', 'H40', 'H44') vdim 58  20.6 s
+('W30', 'H41', 'H42') vdim 60  22.3 s
+('W30', 'H41', 'H43') vdim 51  14.1 s
+('W30', 'H41', 'H44') vdim 60  16.2 s
+('W30', 'H42', 'H43') vdim 60  16.4 s
+('W30', 'H42', 'H44') vdim 50  5.3 s
+('W30', 'H43', 'H44') vdim 60  16.6 s
+('W31', 'H40', 'H41') vdim 60  20.1 s
+('W31', 'H40', 'H42') vdim 55  15.1 s
+('W31', 'H40', 'H43') vdim 60  18.1 s
+('W31', 'H40', 'H44') vdim -1  0.7 s
+('W31', 'H41', 'H42') vdim 57  14.4 s
+('W31', 'H41', 'H43') vdim 51  13.6 s
+('W31', 'H41', 'H44') vdim -1  0.7 s
+('W31', 'H42', 'H43') vdim 57  13.8 s
+('W31', 'H42', 'H44') vdim -1  0.8 s
+('W31', 'H43', 'H44') vdim -1  0.8 s
+('H40', 'H41', 'H42') vdim 72  28.3 s
+('H40', 'H41', 'H43') vdim 62  31.0 s
+('H40', 'H41', 'H44') vdim 72  30.9 s
+('H40', 'H42', 'H43') vdim 72  28.3 s
+('H40', 'H42', 'H44') vdim 60  32.6 s
+('H40', 'H43', 'H44') vdim 72  28.3 s
+('H41', 'H42', 'H43') vdim 62  30.1 s
+('H41', 'H42', 'H44') vdim 62  23.6 s
+('H41', 'H43', 'H44') vdim 62  26.7 s
+('H42', 'H43', 'H44') vdim 62  23.5 s
+('H30', 'W30', 'W31', 'H40') vdim 2 conic ideal 5.1 s
+('H30', 'W30', 'W31', 'H41') vdim 2 conic ideal 6.2 s
+('H30', 'W30', 'W31', 'H42') vdim 8  2.9 s
+('H30', 'W30', 'W31', 'H43') vdim 2 conic ideal 6.2 s
+('H30', 'W30', 'W31', 'H44') vdim 8  2.9 s
+('H30', 'W30', 'H40', 'H41') vdim 2 conic ideal 51.2 s
+('H30', 'W30', 'H40', 'H42') vdim 2 conic ideal 41.1 s
+('H30', 'W30', 'H40', 'H43') vdim 2 conic ideal 50.9 s
+('H30', 'W30', 'H40', 'H44') vdim 2 conic ideal 40.8 s
+('H30', 'W30', 'H41', 'H42') vdim 2 conic ideal 50.1 s
+[sw] stopped after 900s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

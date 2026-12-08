@@ -1,0 +1,4 @@
+weights (1, 1, 1) r0 3 OK; script sha256 a9404c8402485d7a; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.02 GB
+top_dim 3
+top_degrees 45566666
+affine_vdim 2

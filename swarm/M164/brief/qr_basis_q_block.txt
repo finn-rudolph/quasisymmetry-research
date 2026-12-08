@@ -1,0 +1,27 @@
+route q_block OK; script sha256 3cdd9822a3b764c7; Singular 4.4.1 /usr/bin/Singular; 27.0 s; peak 0.04 GB
+seconds 27
+size 3
+vdim 2
+lead (4*r^2+2)*v,(4*r^2+2)*u,z^2
+equal_conic 1
+lead_full 4*v*r^20,4*u*r^14,70*z^2*r^12,420*v*z*r^12,7*u*z*r^10,17640*v^2*r^10,13547520*u*v*r^6,6773760*u^2*r^4,13440*z^3*r^8,141120*v*z^2*r^8,25088*u*z^2*r^6,53760*v^2*z*r^8,1128960*v^3*r^8,35280*u*v^3*r^4,10567065600*u^2*v^2*r^2,10567065600*u^3*v*r^2,176117760*u^4,108380160*v^5*r^6
+restricted to Q(r): extra std seconds 0
+LC_R 1 lead v*r^20 r-degree 21 terms 31
+LC_R 2 lead u*r^14 r-degree 20 terms 37
+LC_R 3 lead z^2*r^12 r-degree 20 terms 44
+LC_R 4 lead v*z*r^12 r-degree 20 terms 44
+LC_R 5 lead u*z*r^10 r-degree 19 terms 48
+LC_R 6 lead v^2*r^10 r-degree 20 terms 60
+LC_R 7 lead u*v*r^6 r-degree 19 terms 62
+LC_R 8 lead u^2*r^4 r-degree 20 terms 65
+LC_R 9 lead z^3*r^8 r-degree 19 terms 63
+LC_R 10 lead v*z^2*r^8 r-degree 19 terms 63
+LC_R 11 lead u*z^2*r^6 r-degree 20 terms 67
+LC_R 12 lead v^2*z*r^8 r-degree 19 terms 63
+LC_R 13 lead v^3*r^8 r-degree 19 terms 63
+LC_R 14 lead u*v^3*r^4 r-degree 19 terms 82
+LC_R 15 lead u^2*v^2*r^2 r-degree 20 terms 107
+LC_R 16 lead u^3*v*r^2 r-degree 19 terms 106
+LC_R 17 lead u^4 r-degree 20 terms 89
+LC_R 18 lead v^5*r^6 r-degree 19 terms 112
+wall seconds 27.1

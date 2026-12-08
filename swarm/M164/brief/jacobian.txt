@@ -1,0 +1,27 @@
+j 3 r 11/7 rank of the 8x3 Jacobian 3 ; rank (H30,W31,W30) 2
+    H30 gradient nonzero
+    W30 gradient nonzero
+    W31 gradient nonzero
+    H40 gradient nonzero
+    H41 gradient nonzero
+    H42 gradient nonzero
+    H43 gradient nonzero
+    H44 gradient nonzero
+j 5/7 r -123/73 rank of the 8x3 Jacobian 3 ; rank (H30,W31,W30) 2
+    H30 gradient nonzero
+    W30 gradient nonzero
+    W31 gradient nonzero
+    H40 gradient nonzero
+    H41 gradient nonzero
+    H42 gradient nonzero
+    H43 gradient nonzero
+    H44 gradient nonzero
+j 11 r 123/119 rank of the 8x3 Jacobian 3 ; rank (H30,W31,W30) 2
+    H30 gradient nonzero
+    W30 gradient nonzero
+    W31 gradient nonzero
+    H40 gradient nonzero
+    H41 gradient nonzero
+    H42 gradient nonzero
+    H43 gradient nonzero
+    H44 gradient nonzero
