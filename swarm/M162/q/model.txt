@@ -1,0 +1,14 @@
+g = -5/3, k = -38/297 [24s]
+N  weight 40: full - model = 0
+N  weight 41: full - model = 0
+N  weight 42: full - model = 0
+N  weight 43: full - model = 0
+N  weight 44: full - model = 0
+D12 weight 35: full - model = 0
+D12 weight 36: full - model = 0
+D12 weight 37: full - model = 0
+D12 weight 38: full - model = 0
+D12 weight 39: full - model = 42213744*h**3*z**6/49
+full vs model (N through 44, D12 through 39): 12 equations in 6 unknowns: NO first-order coordinate change
+control: D_mod + z*face(D_mod): 12 equations in 6 unknowns: SOLVABLE
+RESULT: NEGATIVE (no coordinate change) | control OK [24s]

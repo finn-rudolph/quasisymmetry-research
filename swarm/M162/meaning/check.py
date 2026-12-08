@@ -150,35 +150,61 @@ def polys(path):
     return out
 
 
-syms = {n: sp.Symbol(n) for n in ["t", "c", "d", "a", "u", "v", "e", "ti", "ci", "di", "dl"] + CONST + ["k"]}
+from flint import fmpq_mpoly_ctx as _mctx, fmpq as _q
+VN = ["t", "c", "d", "a", "u", "v", "e", "ti", "ci", "di", "dl"] + CONST + ["k"]
+cx = _mctx.get(tuple(VN))
+GX = dict(zip(VN, cx.gens()))
+
+
+def parse(body):
+    out = cx.constant(0)
+    for tm in re.findall(r"[+-]?[^+-]+", body.replace(" ", "")):
+        m = cx.constant(-1 if tm.startswith("-") else 1)
+        for fac in tm.lstrip("+-").split("*"):
+            if re.fullmatch(r"\d+(/\d+)?", fac):
+                nd = fac.split("/")
+                m *= _q(int(nd[0]), int(nd[1]) if len(nd) > 1 else 1)
+            else:
+                v_, _, e_ = fac.partition("^")
+                m *= GX[v_] ** (int(e_) if e_ else 1)
+        out += m
+    return out
+
+
 P = dict(polys(DIR / "field.txt"))
 P.update(polys(DIR / "rows_chart.txt"))
-kk = syms["k"]
-for name, body in P.items():
-    expr = sp.sympify(body.replace("^", "**"), locals=syms)
-    poly = sp.Poly(sp.expand(expr), *[syms[n] for n in ["a", "u", "v", "e"]])
-    layers = defaultdict(lambda: 0)
-    for mon, co in poly.terms():
-        layers[sum(VW[n] * x for n, x in zip(["a", "u", "v", "e"], mon))] += co * sp.Mul(
-            *[syms[n] ** x for n, x in zip(["a", "u", "v", "e"], mon)])
-    top = max(layers)
+SUBK = [(GX["k"] - GX["omF"] * GX["omG"]) * _q(1, 2) if n == "lFG" else GX[n] for n in VN]
+iv = [VN.index(n) for n in ("a", "u", "v", "e")]
+ic = {n: VN.index(n) for n in CONST + ["k"]}
 
-    def consts(ex, sub=False):
-        ex = sp.expand(ex.subs(syms["lFG"], (kk - syms["omF"] * syms["omG"]) / 2)) if sub else ex
-        return sorted(str(s) for s in ex.free_symbols if str(s) in CONST + ["k"])
-    t0, t1 = consts(layers[top]), consts(layers.get(top - 1, sp.Integer(0)), sub=True)
-    # top layer: is it a polynomial in G = (omF - 4)/(16 t c d) ?  substitute omF = 4 + 16 t c d G
-    Gs = sp.Symbol("Gs")
-    topG = sp.expand(layers[top].subs(syms["omF"], 4 + 16 * syms["t"] * syms["c"] * syms["d"] * Gs)
-                     .subs({syms["ti"]: 1 / syms["t"], syms["ci"]: 1 / syms["c"], syms["di"]: 1 / syms["d"]}))
-    num = sp.together(topG)
-    print(f"   {name}: top {top}; constants at top {t0}; top-1 after lFG -> (k - omF omG)/2: {t1}", flush=True)
-    ok(set(t0) <= {"omF"}, f"{name}: only omF at the velocity top")
-    ok(set(t1) <= {"omF", "omG", "lGG", "k", "hF"}, f"{name}: top-1 constants within omF, k, omG, lGG (+ hF omG)")
-    if "hF" in t1:
-        ex1 = sp.expand(layers[top - 1].subs(syms["lFG"], (kk - syms["omF"] * syms["omG"]) / 2))
-        hfpart = sp.expand(ex1.coeff(syms["hF"]))
-        ok(hfpart.free_symbols & {syms["omG"]} and sp.expand(hfpart.coeff(syms["omG"]) * syms["omG"] - hfpart) == 0,
-           f"{name}: hF enters the top-1 layer only as hF*omG")
+
+def layer(p, w):
+    return cx.from_dict({m: c for m, c in zip(p.monoms(), p.coeffs())
+                         if sum(VW[n] * m[j] for n, j in zip(("a", "u", "v", "e"), iv)) == w})
+
+
+def cmons(p):
+    return sorted({"*".join(f"{n}^{m[j]}" if m[j] > 1 else n for n, j in ic.items() if m[j]) or "1"
+                   for m in p.monoms()})
+
+
+for name, body in P.items():
+    if name == "A":
+        continue
+    p = parse(body)
+    top = max(sum(VW[n] * m[j] for n, j in zip(("a", "u", "v", "e"), iv)) for m in p.monoms())
+    L0, L1 = layer(p, top), layer(p, top - 1).compose(*SUBK)
+    c0, c1 = cmons(L0), cmons(L1)
+    print(f"   {name}: top {top}; constant monomials at top {c0}; top-1 (lFG -> (k - omF omG)/2): {c1}", flush=True)
+    ok(all(set(x.replace("^2", "").replace("^3", "").split("*")) <= {"1", "omF"} for x in c0),
+       f"{name}: only omF at the velocity top")
+    allowed = {"1", "omF", "omG", "lGG", "k", "hF"}
+    ok(all(set(x.split("^")[0] for x in y.split("*")) <= allowed for y in c1),
+       f"{name}: top-1 constants within omF, k, omG, lGG, hF")
+    ok(all(("hF" not in y.split("*")) or ("omG" in [z.split("^")[0] for z in y.split("*")]) for y in c1),
+       f"{name}: hF in the top-1 layer only together with omG")
+    # every omF at the top comes with a^(2j) (so it is a polynomial in G a^2 with G = (omF-4)/(16tcd))
+    bad = [m for m in L0.monoms() if m[ic["omF"]] and m[VN.index("a")] < 2 * m[ic["omF"]]]
+    ok(not bad, f"{name}: omF^j at the top always carries a^(2j)")
 print("ALL OK" if not FAIL else f"FAILURES: {FAIL}")
 sys.exit(0 if not FAIL else 1)

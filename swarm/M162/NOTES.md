@@ -1,5 +1,44 @@
-STATUS 19:00 | now: item 1 own checks (meaning/check.py running); item 2 data: q/enter.py | since last: (D), model, field-line, H_2 at Q=0 = 4|g|^2+(13/2)hF|K|^2 confirmed in M145 engine; at q the norms N_i see only k (k-face) / only g (k=0 face), minors D_1j carry nuisance constants | next: item 2 branch picture, model-profile comparison
+STATUS 19:15 | now: writing result.md | since last: item 1 page meaning.md done; item 2: NEGATIVE on coordinate change to (g,k)-model (q/model.txt), structure in q.md (rank-1 leading residual, k=0 nuisance = phi*(h_FGG, w_GGG) with phi = face of B, Z/3 symmetry, entry-weight table) | next: result.md, sync; then optional extras
 
 # M162 notes
 
 Deadline 21:09 (3 h from 18:09).
+
+## Done (18:35)
+- Item 1 own checks: `meaning/check.py` -> `meaning/check.txt` (ALL OK). (D) by undetermined coefficients (no use of
+  recursion (3)); model class; field-line identities; H_2 built in M145's engine (its own definitions and multipole
+  loop exec'd): [Z Zb]H_2 = 4|g|^2 + (13/2)hF|K|^2 at Q=0, octupole absent at Q=0, and K Kb[Z Zb](H_2 - h(F,G)_2)
+  == file C3 for all Q (exact). (V) on the CHART files (M146 attach rows, flint): top only omF, always omF^j a^(2j);
+  top-1 after lFG -> (k - omF omG)/2 only omF, k, omG, lGG and hF*omG. In chart rows R1..R7 the top-1 has no k at
+  all; only R0_Xi has k at top-1.
+- Item 2 data (`q/enter.py` -> enter.txt, enter_kzero.txt; `q/faces.py` -> faces_k.txt, faces_kzero.txt):
+  * norms N_i = Norm(A_i + B_i x): at the k-face (4,5) lowest 40, and through weight 44 only g, k (41, 43 vanish);
+    at the k=0 face (2,3) lowest 24, only g.
+  * k=0: face of every D_1j (weight 21) = g-part + h z^6 (343 g z^3 - 15212160 h^2 - 210 z^3) (alpha_j nu1 + beta_j nu2)
+    with nu1 = lFF + hF(lGG + omG^2) = h_FGG and nu2 = mGGG + 3 omG lGG + omG^3 = w_GGG/w0. Rank 2 across j: that is
+    why D_* needs three minors.
+  * k-face: D12 at 35 only k; 37 g,k; 39 h_FGG; 41 h_FG = hF omG, w_GG/w0 = lGG + omG^2 (and k times them); 43 h_F,
+    w_G/w0; 44 h_FGG, w_GGG/w0. Every nuisance enters as ONE Taylor coefficient of h or w/w0 (linear response?).
+  * Z/3 symmetry (derived by hand from dilation + radial degrees; to be checked): z -> zeta z, c -> zeta^(2 dil c).
+    On weight (2,3) faces (weight = 0 mod 3) all z-powers are 0 mod 3 -> only dil = 0 mod 3 constant monomials.
+
+## Done (19:15)
+- `meaning.md`: the X89-a page (items 1-5 of the brief, each with evidence level). Hand proofs: Prop. 1 (g, k from
+  (D)), Prop. 2 (model, field-line, Boozer-time identities, not a scaling class), Prop. 3 (stellarator symmetry ->
+  h, w even in G -> k = 0), Prop. 4 (the 4: 5 - 1/2 - 1/2 from 10 Pdot^2 and P_3), Prop. 5 (profile part of (K3),
+  given (V)). Boozer formula for k NOT recomputed (brief writer's).
+- `q.md`: item 2. Scripts in `q/`: enter.py, initial.py, faces.py, linear.py, z3.py, model.py, branch.py; outputs
+  *.txt next to them.
+  * NEGATIVE: (F, D12) at the k-face is not a (z,h)-coordinate change of the (g,k)-model pair: N equal through 44,
+    D12 differs at 39 by (42213744/49) h^3 z^6 (= const * h_FGG), first-order equivalence unsolvable, control OK.
+  * Linear response: N1, D12, D14, D17 affine in Taylor coeffs of h and w/w0 (g,k fixed): k-face through 44 (N
+    through 48; minors nonlinear from 45); k=0: N through 27, minors through 22.
+  * Entry weights (k-face): minors see T of order n<=3 first as z^{depth(T)} h^{9-2n}; norms one h later
+    (z^d h^{10-2n}), h_FGG/w_GGG not in N through 48. Order-4 coefficients violate the rule (absent).
+  * k=0: B_j face = lambda_j * phi, At_j face = lambda_j * (g-only form), weight+2 correction common (h_FG, w_GG),
+    weight+3 row-dependent (h_FGG, w_GGG) -> minors' nuisance = phi * h z^6 (alpha_j h_FGG + beta_j w_GGG), rank 2.
+  * Z/3 symmetry z -> zeta z, c -> zeta^(2 dil c): exact on all 24 rows (z3.txt).
+## Dead ends / not done
+- No derivation of the entry rule z^d h^{9-2n}; no reason found why the leading residual element depends only on g/k.
+- (V) itself not proved by hand (only sketched: velocity-degree bookkeeping of M145 fields and multipoles).
+- Item 3 (p_u, p_v) not attempted: item 2 produced no natural field.
