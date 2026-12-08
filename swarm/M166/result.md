@@ -27,7 +27,7 @@ All paths are relative to `swarm/M166/`.
    | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime | unit | unit |
    | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (seeds 1, 2) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
    | symmetric Killing, rank $J=4$ | `KILLING=1 fixrank4.py` | 2 quadrics coprime | unit | w1 |
-   | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime | unit | FILL |
+   | M163's resonant Killing data (Theorem G equations) | `resonant_modp.py` | 2 quadrics coprime | unit | unit |
 
    - The column for $p=65521$ uses seed 1. Each entry is a CLAIM.
    - Transcripts are in `runs/<stratum>_s1_p<p>*.txt`.
@@ -173,7 +173,8 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
     unknowns.
   - 119 solutions per $(t,c)$; the second attempt had 2 rational ones. At the first: rank 4, $D(P)=0$,
     $\mu=27424\ne0$, quadrics coprime, 15 cuts unit.
-  - At $p=65519$ (`runs/resonant_s1_p65519.txt`): FILL.
+  - At $p=65519$ (`runs/resonant_s1_p65519.txt`): 119 solutions per attempt. At the first rational one: rank 4,
+    $D(P)=0$, $\mu\ne0$, quadrics coprime, 15 cuts unit. CLAIM, 2 primes.
   - Note: M163's $\kappa^*$ is algebraic, so this is a random point of the same algebraic family over $\mathbb F_p$, not
     $\kappa^*$ itself.
 - **Brief writer's item (i)**: radial model, free fall, random constants. All unit at 2 primes (BRIEF_NOTES). Not

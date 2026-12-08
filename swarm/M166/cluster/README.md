@@ -53,3 +53,29 @@ that kappa). A `NOT UNIT` cut or `INCONCLUSIVE` local test is a candidate: repor
 `dimension 1` (positive-dimensional) would mean the q == 0 conditions are dependent there: also report.
 
 **Return.** The two transcripts.
+
+## w3: points of the rank-<=4 stratum off the theta-fixed families (non-symmetric constants)
+
+**Purpose.** The second place where a 2-dimensional component of Z(kappa) can sit is {rank J <= 4} (brief, "Where a
+2-dimensional component must sit"). On the theta-fixed families both components of that locus were tested on the
+workstation (unit, local dimension 1); off theta it is untested. `genrank4.py` plants a random point P (eta unknown) and
+solves for five low constants (hFF, omF, lFF, lFG, lGG; the six high ones are eliminated linearly) and a 2-dim left
+kernel of J (14 equations in 14 unknowns, degrees 3-5). Then it runs the rank-4 local test at P (`corank2_higher`:
+lowest forms of the two Lyapunov-Schmidt functions on the 3-dim kernel, coprime -> local dimension 1) and the 15 pair
+cuts at the F_p-rational kappa. On the workstation the solve hit the 2.8 GB cap after 22 s
+(`runs/genrank4_s1_p65521.txt`). Guess: 5-60 GB, 0.2-6 h.
+
+**Commands** (repository root, conda env qs), two independent runs (one seed, two primes):
+
+    mkdir -p ../out/M166/w3; M166_THREADS=16 M166_MAXGB=60 TMO=40000 python swarm/M166/work/genrank4.py 1 65521 1 > ../out/M166/w3/genrank4_1_65521.txt 2>&1
+    mkdir -p ../out/M166/w3; M166_THREADS=16 M166_MAXGB=60 TMO=40000 python swarm/M166/work/genrank4.py 1 65519 1 > ../out/M166/w3/genrank4_1_65519.txt 2>&1
+
+**Resources.** Each: 16 CPUs, 64 GB, 12 h, mit_preemptable (not resumable). If 60 GB is exceeded (NO ANSWER, memory
+cap), do not rerun larger without asking: report it.
+
+**Expected answer.** `SOLUTIONS (solve, dimension 0, degree N)`, Galois orbit degrees, an F_p-rational solution (else
+the next random P, up to 5 attempts), `LOCAL {... 'dim1': True}` and `SUMMARY: all 15 cuts UNIT`. `dim1: False` or
+`None`, or a non-unit cut, is a candidate: report at once. `dimension 1` would mean the rank-4 conditions are dependent
+there: also report.
+
+**Return.** The two transcripts.
