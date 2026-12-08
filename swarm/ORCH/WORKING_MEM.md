@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 19:55.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 20:15.
 
 ## Aim of round 18
 
@@ -14,9 +14,8 @@ never get it).
   - **M160-a** (continuation of M160; the user's go 19:45): is D Xi5 in the differential ideal of rows 0-8 on the chart
     (M160 REVIEW, open question 2), plus the review's small fixes; since 19:46, Opus, cores 8-11, 2 GB, 2 h
     (`swarm/.state/M160.agent`). M160-b (9-row curve leaves) held until it answers.
-  - **M162-a** (continuation of M162, after its review 19:51: meaning page, (V), Q1 ACCEPTED, Q2 on lines only): Q1/Q2
-    at all positions, then p_u, p_v (timeboxed 1 h); since 19:53, Opus, cores 4-7, 2 GB, 2.5 h (`swarm/.state/M162.agent`).
-    Then X89-a (its page: `swarm/M162/meaning.md`).
+  - **M162-a** ENDED 20:13 (Q1/Q2 at all positions; p_u, p_v negative); its referee's addendum since 20:15, cores 4-7
+    (`swarm/.state/M162-ref.agent`). Then X89-a's brief writer (the user: after M160; its page `swarm/M162/meaning.md`).
   - **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): RUNNING since 19:23, Fable
     xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then
     `--collect`, referee.
@@ -26,7 +25,7 @@ never get it).
   N = 0, Lemma H'', dominance, (T_3) ACCEPTED, 18:21); M159 and M161 ended without a lane (readings fold into X89-a;
   M149-b closed by the user 17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-3 M164's brief writer, 4-7 M162-a, 8-11 M160-a, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 M164's brief writer, 4-7 M162-a's referee, 8-11 M160-a, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
