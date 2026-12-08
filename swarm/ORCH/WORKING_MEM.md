@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 21:24.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 21:27.
 
 ## Aim of round 18
 
@@ -17,8 +17,8 @@ never get it).
   - **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): RUNNING since 19:23, Fable
     xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then
     `--collect`, referee.
-  - **M164** = S3-6 (the census of [0e11e0c0] as a basis over Q(r); the user's go 19:54): RUNNING since 20:52, Opus
-    xhigh, cores 0-3, 2 GB, 2 h (`swarm/.state/M164.agent`).
+  - **M164** = S3-6 (the census of [0e11e0c0]) ENDED 21:25: the census replaced by a four-row elimination proof; entry A
+    stays. Its referee since 21:27, cores 0-3 (`swarm/.state/M164-ref.agent`).
   - **M165** = X89-a (N = 0 as a readable text, `swarm/M165/n0.tex`) ENDED 21:14; its referee since 21:16, cores 4-7
     (`swarm/.state/M165-ref.agent`).
   - **Q3** (not a lane; the user, 21:23): assesses the user's Gemini experiment `~/Code/lanes/G1` (proof of (N)) into
@@ -28,7 +28,7 @@ never get it).
   N = 0, Lemma H'', dominance, (T_3) ACCEPTED, 18:21); M159 and M161 ended without a lane (readings fold into X89-a;
   M149-b closed by the user 17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-3 M164, 4-7 M165's referee, 8-11 Q3, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-3 M164's referee, 4-7 M165's referee, 8-11 Q3, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
