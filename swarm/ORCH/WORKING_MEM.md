@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 21:35.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 21:33.
 
 ## Aim of round 18
 
@@ -20,7 +20,7 @@ never get it).
   - **M164** = S3-6 (the census of [0e11e0c0]) ENDED 21:25: the census replaced by a four-row elimination proof; entry A
     stays. Its referee since 21:27, cores 0-3 (`swarm/.state/M164-ref.agent`).
   - **M165** = X89-a ENDED 21:14; REFEREE 21:33: `swarm/M165/n0.tex` ACCEPTED (proved), N = 0 for rows 0-8 in 9 pages.
-- **Reviewed this round:** Q3 (the user's Gemini run G1, 21:34): not useful, nothing new, nothing copied; M155-a (checker ACCEPTED 16:40); M158 (curve case split ACCEPTED, 19:15); M160 (rows 0-8:
+- **Reviewed this round:** Q3 (the user's Gemini run G1, 21:33): not useful, nothing new, nothing copied; M155-a (checker ACCEPTED 16:40); M158 (curve case split ACCEPTED, 19:15); M160 (rows 0-8:
   N = 0, Lemma H'', dominance, (T_3) ACCEPTED, 18:21); M159 and M161 ended without a lane (readings fold into X89-a;
   M149-b closed by the user 17:08).
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
