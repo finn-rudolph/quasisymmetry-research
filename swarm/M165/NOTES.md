@@ -1,4 +1,4 @@
-STATUS 21:05 | now: result.md drafted; a sub-agent reads n0.tex against the sources (fresh eyes) | since last: n0.tex/pdf 8 pp clean | next: apply its findings, final sync
+STATUS 21:18 | now: done; final sync and hand-back | since last: sub-agent fresh read of n0.tex: 6 errors (none in the main chain) and 15 minor points, all fixed; PDF 9 pp incl. notation | next: none
 
 # M165 notes (N = 0 as a readable text)
 
@@ -28,3 +28,6 @@ Start 2026-12-07 20:38, limit 23:38.
   - Remark 7: at (3,5) the corrected closed fibre is V(I_0 : h), 42 = 72 - 30 (X88's Hilbert polynomials).
   - Lemma 10: the h=0 restriction via the free-rank-2 comparison with the boundary ideal b (X89 REVIEW error 2).
   - Lemma 13: one abstract Newton-polygon lemma used three times.
+- Sub-agent fresh read (internally checked): 6 errors + 15 minor, fixed in n0.tex (see result.md §1).
+- Scratch check `scratch/b1_check.py` (not in git): B_1(z,0) = (18 - 147g/5) z^3 + ... on (3,5), (9 - 147g/10) z^3 on
+  (2,3); A_1(z,0) = -9k/4 z^5 - g(43g+42)/600 z^6: consistent with r_0 r_U and [z^6]At_1 = -g(23g+3)/150.

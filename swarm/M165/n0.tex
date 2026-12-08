@@ -87,10 +87,10 @@ The same holds for X88's 24 rows, which contain rows 0--8 (this is X89's theorem
   position, so it fills its summand.
 \item \emph{$q$} (\S\ref{sec:q}). Rows 0, 3, 6 give a quadratic algebra over $\fo[[h]]$ whose boundary is the two
   isolated points $x=0$, $x=U$. The norm $\Phi$ of row 1's residual restricts on the boundary to the product $r_0r_U$
-  of the residuals at the two points. Its $z$-order is $10$ ($k\neq0$), $12$ ($k=0\neq g$) or $\infty$ ($g=k=0$):
-  \emph{X89's three cases are the three vanishing orders of one boundary function.} In the first two the Newton
-  polygon of $\Phi$ is the single segment from $h^8$ to $z^{10}$ or $z^{12}$, and a minor without a common face root
-  excludes every point; in the third, $x=h=0$ is a section and the residual algebra is that section.
+  of the residuals at the two points. Its $z$-order is $10$ ($k\neq0$), $12$ ($k=0\neq g$, outside finitely many $g$ that
+  depend on the direction) or $\infty$ ($g=k=0$): \emph{X89's three cases are the three vanishing orders of one
+  boundary function.} In the first two the lower Newton polygon of $\Phi$ is the single segment from $h^8$ to
+  $z^{10}$ or $z^{12}$, and a minor without a common face root excludes every point; in the third, $x=h=0$ is a section and the residual algebra is that section.
 \end{enumerate}
 
 \section{The radial family and its two limits}\label{sec:radial}
@@ -124,7 +124,7 @@ $\eta=-vs$. \tA{\id{beca9ab9}; M160 REVIEW 3}\\
 (b) On $a=1$ the $b_0,\dots,b_8$ generate exactly $\fb=(3(u+v)-4G,\ 2\eta-(u-v),\ uv)$ in $\Q[u,v,\eta,G]$; rows 0, 3, 6
 alone do not. \tA{M160 REVIEW 3, exact, two exporters}\\
 (c) Hence the boundary at $a\neq0$ consists of the two points $(u,v,\eta)=(U,0,U/2)$ and $(0,U,-U/2)$, $U:=4G/3$, which
-coincide (at $q=(1{:}0{:}0{:}0)$) iff $g=0$. Near $q$, with $x=u$: $\fo[[u,v,\eta]]/\fb=\fo[x]/(x^2-Ux)$, free of rank 2,
+coincide (at $q=(1{:}0{:}0{:}0{:}0)$) iff $g=0$. Near $q$, with $x=u$: $\fo[[u,v,\eta]]/\fb=\fo[x]/(x^2-Ux)$, free of rank 2,
 with $v=U-x$, $\eta=x-U/2$. \tH
 \end{lemma}
 \begin{proof}[Proof of (c)] Solve the two linear generators of $\fb$ for $v$ and $\eta$; then $uv=x(U-x)$. Since
@@ -172,12 +172,14 @@ upper bound. \tH
 \end{proof}
 
 \begin{remark}[what the lifts compute]\label{rem:colon}
-At the direction $(3,5)$, the state limit of X88's 24 rows has Hilbert polynomial $4n+72$, and their boundary at
-$G=0$ has $4n+30$ \tA{\id{bd5c8b3e}, X88 \S3--4; X88's dilation limit at $T(1,3,5)$ is this state limit}. The exact sequence $0\to R/(I_0:h)(-1)\xrightarrow{h}R/I_0\to R/(I_0+(h))\to0$ gives $V(I_0:h)$ of length
-$72-30=42$. Since $J_0^{(24)}\subseteq I_0^{(24)}:h$ and both have length 42 (X89), they agree up to saturation. For
-rows 0--8, $J_0\subseteq I_0:h\subseteq I_0^{(24)}:h$ and the outer two have length 42 (Lemma~\ref{lem:closed}), so
-again $V(J_0)=V(I_0:h)$ \tH. So at $(3,5)$ the five lifts are a way to reach the residual scheme of the state limit
-over the whole base, and $42=72-30$ is its length. Why it sits at three points of length 7 is not explained
+Work on the cover ring $R^{\rm cov}=\Q[a,u,v,w,h]$. At the direction $(3,5)$ the state limit of X88's 24 rows
+has Hilbert polynomial $4n+72$ \tA{\id{bd5c8b3e}, X88 \S4; X88's dilation limit at $T(1,3,5)$ is this state limit},
+and their boundary at $G=0$ has $4n+30$ \tA{\id{beca9ab9}, X88 \S3}. The exact sequence
+$0\to R^{\rm cov}/(I_0:h)(-1)\xrightarrow{h}R^{\rm cov}/I_0\to R^{\rm cov}/(I_0+(h))\to0$ gives $V(I_0^{(24)}:h)$ of length
+$72-30=42$. X89 gives $V(J_0^{(24)})$ length 42, and $J_0^{(24)}\subseteq I_0^{(24)}:h$, so they agree up to
+saturation. For rows 0--8, $J_0\subseteq I_0:h\subseteq I_0^{(24)}:h$; $V(J_0)$ has length 42 (Lemma~\ref{lem:closed})
+and $V(I_0^{(24)}:h)$ has length 42 (above), so again $V(J_0)=V(I_0:h)$ \tH. So at $(3,5)$ and at the closed point the
+five lifts reach the residual scheme of the state limit, and $42=72-30$ is its length. Why it sits at three points of length 7 is not explained
 (\S\ref{sec:open}).
 \end{remark}
 
@@ -229,7 +231,8 @@ cover $14,2,0$ for $I:h,I:h^2,I:h^3$). The same at $p_u$. \tH
 \begin{claimremark}{why the four-jets are profile-free}
 At $p_u,p_v$ the profile acts on the four-jet ideal by an $h$-preserving change of coordinates of
 $\C[[a,s,\eta,h]]/\mathfrak m^5$ (M159 REVIEW verdict 3, CLAIM, mod two primes); $h_F$ acts by the shift
-$\eta\mapsto\eta\mp\frac12h_Fh^2$ (M159 addendum A2, CLAIM); depths $\ge7$ enter by support alone (exact, verdict 2);
+$\eta\mapsto\eta\mp\frac12h_Fh^2$ (M159 addendum A2, CLAIM); the depth-$\ge7$ terms lie in $(h^3,h^2\mathfrak m,h\mathfrak m^3)$ (support, exact, verdict 2), which is in
+$I_0+\mathfrak m^5$ (CLAIM, two primes);
 no global weight-0 polynomial field induces the $\omega_G$ class (M162 REVIEW A4, CLAIM). None of this is used:
 \tC{5} stays the certificate.
 \end{claimremark}
@@ -248,8 +251,9 @@ At $h=0$: $s_0=0$, $s_1=U$, $v=U-x$, $\eta=x-U/2$. Every other row $i\in\{1,2,4,
 $\Lambda$ with $A_i,B_i\in\fo[[h]]$.
 \end{lemma}
 \begin{proof}
-At the closed point of $\fo[[h]]$ ($z=0$, $h=0$, so $G=0$) Lemma~\ref{lem:boundary}(c) gives $v=-x$, $\eta=x$,
-$x^2=0$. The Jacobian of $(\hat f_0,\hat f_3,\hat f_6)$ there, in the columns $\partial_v$, $\partial_\eta$ and the
+At the closed point of $\fo[[h]]$ ($z=0$, $h=0$, so $G=0$) the point $v=-x$, $\eta=x$ over $\C[x]/(x^2)$ solves
+$b_0,b_3,b_6$, because they lie in $\fb$ (Lemma~\ref{lem:boundary}(b),(c) at $U=0$); that this is the whole local
+algebra of the three pivots follows from the Jacobian. The Jacobian of $(\hat f_0,\hat f_3,\hat f_6)$ there, in the columns $\partial_v$, $\partial_\eta$ and the
 variation of the right side of $x^2=s_0+s_1x$, is a $3\times3$ matrix over $\C[x]/(x^2)$ whose constant part (normalized rows, X89 \S4) is
 $\left(\begin{smallmatrix}45&0&-4\\-414&-18&-20\\396&-18&20\end{smallmatrix}\right)$, determinant $-90720$
 \tC{6}. Its upper left minor $-810$ lets rows 0, 3 solve $v,\eta$ as power series in $(x,h)$ over
@@ -266,15 +270,17 @@ REVIEW verdict 1; it uses that the tops of rows 0--8 lie in $\fb$.)
 
 \subsection{The residual algebra and two kinds of scalars}
 \begin{lemma}\label{lem:resid}
-Let $M\subseteq\Lambda$ be the ideal generated by $A_i+B_ix$, $i\in\{1,2,4,5,7,8\}$. Then the summand of $Y$ over $q$
-(before the cover) is $V:=\Lambda/M$, finite over $\fo$. $M\cap\fo[[h]]$ contains the norm and the minors
+Let $M\subseteq\Lambda$ be the ideal generated by $A_i+B_ix$, $i\in\{1,2,4,5,7,8\}$, and $V:=\Lambda/M$. Then $V$ is
+finite over $\fo$, and $V\otimes\fk$ is the summand of $Y$ over $q$ (before the cover). $M\cap\fo[[h]]$ contains the norm and the minors
 \[
  \Phi:=\Nm(A_1+B_1x)=A_1^2+s_1A_1B_1-s_0B_1^2,\qquad \Delta_{1j}:=A_1B_j-A_jB_1=B_j(A_1+B_1x)-B_1(A_j+B_jx).
 \]
 \end{lemma}
-\begin{proof}\tH\ $h$ is a non-zero-divisor in $\Lambda$ (free over $\fo[[h]]$), so $(hM):h=M$; the colon commutes with the
-flat completion and with the free cover, and a finite local factor over the complete base is already complete. The
-norm is $(A_1+B_1x)(A_1+B_1(s_1-x))$, using $x(s_1-x)=s_0$. \end{proof}
+\begin{proof}\tH\ $h$ is a non-zero-divisor in $\Lambda$ (free over $\fo[[h]]$), so $(hM):h=M$: $V$ is the completed
+local ring at $q$ of $V((\hat f_i):h)$ over $\fo$. The colon commutes with the flat completion, with the free cover and
+with $\otimes\fk$. Since $\cJ\subseteq(\hat f_i):h$, $V$ is a quotient of the factor $B_q$ of Lemma~\ref{lem:finite}
+(before the cover), hence finite; a finite local factor over the complete base is already complete. The norm is
+$(A_1+B_1x)(A_1+B_1(s_1-x))=A_1^2+s_1A_1B_1+B_1^2x(s_1-x)$, and $x(s_1-x)=-s_0$. \end{proof}
 
 Centre the algebra: $\At_i:=A_i+\tfrac12s_1B_i$, so that $A_i+B_ix=\At_i+B_i(x-\tfrac12s_1)$ and
 $\Phi=\At_1^2-\tfrac14B_1^2(s_1^2+4s_0)$. $\At_i$, $B_i$, $\Phi$, $\Delta_{1j}$ do not change under $x\mapsto x+\epsilon$.
@@ -288,8 +294,9 @@ On the line, with $U=gz^3/(12C_0D_0)$:\\
 the two boundary points $x=0$, i.e.\ $(u,v,\eta)=(0,U,-U/2)$, and $x=U$, i.e.\ $(U,0,U/2)$. \tH\\
 (b) $r_0,r_U\in z^5\C[[z]]$ and $[z^5]r_0=[z^5]r_U=-\frac94k$. Hence $\Phi(z,0)=\frac{81}{16}k^2z^{10}+O(z^{11})$.
 \tH\ from \tA{M162 REVIEW 2.1, 2.2, A2, A3}\\
-(c) If $k=0$: $\Phi(z,0)=\cP(0,g)\,z^{12}+O(z^{13})$ with $\cP(0,g)\propto g^2(43g+42)(47g-6)$ on $(3,5)$ and
-$\propto g^2(22g+15)(164g-15)$ on $(2,3)$. \tC{8}\\
+(c) If $k=0$: $\Phi(z,0)=\kappa\,g^2(43g+42)(47g-6)\,z^{12}+O(z^{13})$ on $(3,5)$ and
+$\kappa'\,g^2(22g+15)(164g-15)\,z^{12}+O(z^{13})$ on $(2,3)$, $\kappa,\kappa'\in\Q^\times$; up to these factors this is
+X89's $\cP(0,g)$ (Proposition~\ref{prop:q}). \tC{8}\\
 (d) If $g=k=0$: $A_i(z,0)=0$ for every residual row and $\partial_hs_0(z,0)=0$; so $x=h=0$ (the constant point $q$) is a
 section of $V$ over $\fo$, and $\Phi(z,0)\equiv0$. Moreover $B_i(z,0)=c_i\,\beta(z)$ with $c_i\in\Q$ and
 $B_1(z,0)=4c_1(C_0-D_0)z^3+O(z^4)=18z^3+O(z^4)$ on $(3,5)$. \tA{M162 REVIEW 2.1, A3} \tC{7}
@@ -298,13 +305,14 @@ $B_1(z,0)=4c_1(C_0-D_0)z^3+O(z^4)=18z^3+O(z^4)$ on $(3,5)$. \tA{M162 REVIEW 2.1,
 (a) By Lemma~\ref{lem:quad}, at $h=0$ the algebra is $x^2=Ux$ and $\Phi(z,0)=A_1(A_1+UB_1)$: the norm in a split
 quadratic algebra is the product of the values at its two points.
 
-(b) Write $r_{0,U}=\At_1(z,0)\mp\frac12UB_1(z,0)$. By Q1 \tA{M162 REVIEW 2.1, A2}, at every position the centred first
-layer $\At_i(z,0)$ has no term of depth $\le4$ and its depth-5 part is $c_ik\,t^{-2}c^{-1}d^{-1}$ with $c_i\in\Q$,
+(b) Write $r_{0,U}=\At_1(z,0)\mp\frac12UB_1(z,0)$. By Q1 \tA{M162 REVIEW 2.1, A2; the Q1(b) table of \f{q.md} \S6}, at every
+position the centred first layer $\At_i(z,0)$ has no term of depth $\le4$ and its depth-5 part is $c_ik\,t^{-2}c^{-1}d^{-1}$ with $c_i\in\Q$,
 independent of $g$; on the line this is $c_ik\,z^5$, and $c_1=-\frac94$ (M162 REVIEW 2.2). By A3, at $g=0$,
 $B_i(z,0)=[2c_it(2c-2d-3\wh_{GG})+\kappa_ik]/(t^2cd)$ starts at depth 3; its depth $\le2$ coefficients cannot involve
 $g$ (depth 3, Lemma~\ref{lem:radial}(d)), so they vanish for every $g$. With $U\in z^3\Q[g]$, $UB_1(z,0)=O(z^6)$.
 
-(c) is read off \tC{8}, which prints $\cP$ with all profiles symbolic; by (a) the $z^{12}$ coefficient is
+(c) is read off \tC{8}, which prints the face $\cP$ with all profiles symbolic and $\cP(0,g)=49g^2(43g+42)(47g-6)$,
+resp.\ $49g^2(22g+15)(164g-15)$; by (a) the $z^{12}$ coefficient is
 $[z^6]r_0\cdot[z^6]r_U$.
 
 (d) Q1 at $k=0$ (M162 REVIEW 2.1): the $x$-constant first layer is $c_ik\,t^{-2}c^{-1}d^{-1}=0$ and
@@ -317,7 +325,8 @@ The $z^6$ coefficients of the two factors at $k=0$ are $-g(43g+42)/600$ ($x=0$) 
 and $-g(22g+15)/160$, $-g(164g-15)/480$ on $(2,3)$. Exact and identical in two implementations (the brief writer's,
 X89 referee's engine and rows; \f{verify.py} part 2, X89's own engine and rows), symbolic in all 13 profiles; no
 referee yet. So a special $g$ of one direction is a $g$ at which \emph{one} boundary point's first-layer residual
-vanishes to higher order, and that $g$ moves with the direction. This is why X89 needs a second direction.
+vanishes to higher order, and that $g$ moves with the direction. Together with the zeros of the resultant of the
+faces, which also move with the line, this is why X89 needs a second direction.
 \end{claimremark}
 
 \subsection{A Newton-polygon lemma}
@@ -337,9 +346,10 @@ $i+rj\ge N/w_z+(r-\rho)j$, with equality and $j=0$ only at $(N/w_z,0)$. (3) Ever
 equality exactly on the face. \end{proof}
 
 Every point of $V$ on the line over $\overline{\C((z))}$ has $h=0$ or $\ord_zh>0$ ($V$ on the line is finite and local
-over $\C[[z]]$, so $h^n\in zV$ for some $n$), and every element of $M\cap\C[[z,h]]$ vanishes there. Applied to $\Phi$ and one minor at the same weights:
-\emph{if $\Phi$ has both vertices on its face and $\phi(1,\cdot)$, $\psi(1,\cdot)$ have no common nonzero root, then
-$V$ has no point at all on the line.}
+over $\C[[z]]$, so $h^n\in zV$ for some $n$), and every element of $M\cap\C[[z,h]]$ vanishes there. Applied to $\Phi$ (face $\phi$) and one minor (face $\psi$) at the same weights: \emph{if $\phi$ contains both
+vertices $h^{N/w_h}$ and $z^{N/w_z}$, and $\phi(1,\cdot)$, $\psi(1,\cdot)$ have no common nonzero root, then $V$ has no
+point at all on the line.} Below, faces are written as functions of $H$, the value of $h$ at $z=1$, i.e.\
+$\phi(1,H)$.
 
 \begin{figure}[ht]\centering
 \begin{tikzpicture}[x=0.55cm,y=0.45cm]
@@ -378,14 +388,14 @@ $\cP(\gamma^4/k)=\cQ(\gamma^4/k)=0$. By Lemma~\ref{lem:newton}, no point on the 
 
 \emph{$k=0\neq g$, weights $(2,3)$, $\rho=3/2$.} Put $\Delta_*=20\Delta_{12}-9\Delta_{14}+9\Delta_{17}$. On each
 direction all terms of $\Phi$, $\Delta_*$ have weight $\ge24$, $\ge21$, with faces $\propto\cP(H^2,g)$ and
-$H\cQ(H^2,g)$, $\cP$ quartic and $\cQ$ cubic in $Y=H^2$ with nonzero constant leading coefficients and only $g$ among
-the profiles \tC{8}. Let $E(g)=\cP(0,g)\operatorname{Res}_Y(\cP,\cQ)$; the monic gcd of $E_{(3,5)}$ and $E_{(2,3)}$ is
+$H\cQ(H^2,g)$, $\cP$ quartic and $\cQ$ cubic in $y=H^2$ with nonzero constant leading coefficients and only $g$ among
+the profiles \tC{8}. Let $E(g)=\cP(0,g)\operatorname{Res}_y(\cP,\cQ)$; the monic gcd of $E_{(3,5)}$ and $E_{(2,3)}$ is
 $g^2$ \tC{8}. For $g\neq0$ choose a direction with $E(g)\neq0$: then $\Phi$ has the vertex $z^{12}$
 (Lemma~\ref{lem:bdry}(c)) and the faces have no common root. By Lemma~\ref{lem:newton}, no point. \tH
 
 \emph{$g=k=0$, direction $(3,5)$.} By Lemma~\ref{lem:bdry}(d), $q$ is a section of $V$ and every $\Delta_{1j}$ is
 divisible by $h$: $\Delta_*=h\Delta'$. Points with $0<r<3/2$: excluded by the $h^8$ vertex of $\Phi$ (part 1). At
-$r=3/2$: a common nonzero root of $\cP(\cdot,0)$, $\cQ(\cdot,0)$, excluded by $\operatorname{Res}_Y\neq0$ at $g=0$
+$r=3/2$: a common nonzero root of $\cP(\cdot,0)$, $\cQ(\cdot,0)$, excluded by $\operatorname{Res}_y\neq0$ at $g=0$
 \tC{8}. For $r>3/2$: $\Delta'$ has weight $\ge18$ and its face $\propto\cQ(H^2,0)$ has the pure-$z$ vertex
 $\cQ(0,0)=-5670\neq0$ \tC{8}; part 2 gives $\Delta'\neq0$, so $\Delta_*\neq0$. So every point on the line has $h=0$. At
 such a point $\Delta'(z,0)\neq0$ is a unit of the local ring, so $\Delta_*\in M$ forces $h=0$ there; then
@@ -394,15 +404,16 @@ $\le1$, and the section accounts for it. \tH
 \end{proof}
 
 \begin{remark}[the $z^9$ vertex at $g=k=0$, from the layers]\label{rem:z9}
-\tH\ from \tA{M162 REVIEW 2.1, A1, A3}. Write $A_i=hA_i'+O(h^2)$. By Lemma~\ref{lem:bdry}(d),
+The form is \tH\ from \tA{M162 REVIEW 2.1, A1, A3}; the values are V-level. Write $A_i=hA_i'+O(h^2)$. By Lemma~\ref{lem:bdry}(d),
 $\Delta_{1j}/h|_{h=0}=\beta(z)\,(c_jA_1'-c_1A_j')(z)$, and $c_jA_1'-c_1A_j'=c_j\At_1'-c_1\At_j'$ at $g=0$ is the
 visible part of the \emph{second} layer. By Q2 at $g=0$ (complete at every position) it starts at depth 6 with
 constants $1,h_{FGG},\wh_{GGG}$ only; as $\beta=O(z^3)$, $\Delta_{1j}/h$ starts at $z^9$. The $h_{FGG},\wh_{GGG}$ parts
 span a plane (M162 REVIEW 2.6), and $\Delta_*$ is the combination that kills it, leaving a number:
 $[hz^9]\Delta_*=\sum_jm_j([z^6h]A_1[z^3]B_j-[z^6h]A_j[z^3]B_1)$, $(m_2,m_4,m_7)=(20,-9,9)$. Its value, $-2592/25$
-on $(3,5)$ and $-405/8$ on $(2,3)$, is $\cQ(0,0)$ up to the normalization; \f{verify.py} checks the identity in two
-engines (exact, internally checked). So the three vertices used at $q$ are: a state-limit number ($h^8$), the first
-layer at the two boundary points ($z^{10}$, $z^{12}$), and the second layer against the boundary ($z^9$).
+on $(3,5)$ and $-405/8$ on $(2,3)$, is $\cQ(0,0)$ up to the normalization; the identity and the values are checked by
+\f{verify.py} part 2 (X89's engine) and \f{brief/vertex.py} (X89 referee's engine): exact, two implementations, no
+referee. The proof uses only $\cQ(0,0)\neq0$ \tC{8}. So the positions of the vertices used at $q$ have a reason: a state-limit number ($h^8$), the first layer at the
+two boundary points ($z^{10}$, $z^{12}$), and the second layer against the boundary ($z^9$).
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:main}}
@@ -412,8 +423,8 @@ $V(I)$ has no point with $h\neq0$ over any extension of $K$, i.e.\ $h\in\sqrt I$
 every profile is covered, including $h_F=0$ and $g=0$. $\square$
 
 As a by-product (X89 \S6; its argument uses only Lemma~\ref{lem:branch} and Proposition~\ref{prop:q}): on the cover
-$I:h$ has length 14 at each of $p_u,p_v$, plus 2 at $q$ iff $g=k=0$; there the local algebra before the cover is
-$K[x,h]/(x,h)^2$, since $M=(x,h)$ locally, $s_0=O(h^2)$, $s_1=O(h)$. X89's Hilbert polynomials are for 24 rows; for
+$I:h$ has length 14 at each of $p_u,p_v$, plus 2 at $q$ iff $g=k=0$; there the local algebra of $V(I)$ (not of
+$I:h$) before the cover is $K[x,h]/(x,h)^2$, since $M=(x,h)$ locally, $s_0=O(h^2)$, $s_1=O(h)$. X89's Hilbert polynomials are for 24 rows; for
 rows 0--8 the boundary polynomials change (M160 REVIEW 3, CLAIM) and are not used.
 
 \section{Consequence: the threefold half with rows 0--8}\label{sec:T3}
@@ -433,8 +444,8 @@ On such $S$ rows 0--8 vanish ($\cD$ preserves $S$). Let $B$ be the closure of th
 \item $\dim B=2$, so $\dim S\le4$. A fourfold is excluded by (III) (X88 \S5: row 0 and the two $a\neq0$ boundary
   directions, Lemma~\ref{lem:boundary}). A threefold would dominate the positions by M148's proof
   \tA{\id{5d4db2d5}; M160 REVIEW 4}, with rows 0--8 in place of the eight: Props.~1 and 3 use rows 0, 3 and the
-  boundary set-theoretically, Prop.~4 needs that the tops of rows 0--8 generate $\fb$ exactly
-  (Lemma~\ref{lem:boundary}(b)), Props.~5, 6 use no rows, and Prop.~2 uses $E_3$ below in place of $R_3,R_5$.
+  boundary set-theoretically, Prop.~4 needs $3(u+v)-4G$ in the ideal of the tops of rows 0--8
+  (Lemma~\ref{lem:boundary}(b); rows 0, 3, 6 do not suffice), Props.~5, 6 use no rows, and Prop.~2 uses $E_3$ below in place of $R_3,R_5$.
 \item $\dim B\le1$: $\dim S\le2$.
 \end{itemize}
 \textbf{Lemma H$''$} \tA{M160 REVIEW 2, exact, two exporters}. With $R_0,R_1,R_2$ the order-0 rows 0, 3, 6, $R_1',R_2'$
@@ -447,8 +458,8 @@ $64t^2T_5-384T_3=-384\,\mathrm{top}(E_3)$ is exactly the combination M148's Prop
 ``$\mu_2^5t^3cd(c+d)=0$'' with $E_3$, and ends as in M148. $\square$
 \end{proof}
 
-\noindent\emph{Remark.} M160-a asked whether $\cD\Xi_5$ lies in the differential ideal of rows 0--8; it is not settled
-(no certificate, no witness; \f{swarm/M160/result.md}, M160-a). Neither Theorem~\ref{thm:main} nor
+\noindent\emph{Remark.} Whether $\cD\Xi_5$ lies in the differential ideal of rows 0--8 (M160 REVIEW open question
+2) is not settled: M160-a found no certificate and no witness ( \f{swarm/M160/result.md}, M160-a). Neither Theorem~\ref{thm:main} nor
 Theorem~\ref{thm:T3} uses it. The surface half with rows 0--8 is not claimed here (M160 REVIEW 7).
 
 \section{Certificates}\label{sec:cert}
@@ -465,8 +476,8 @@ identical to \f{swarm/M160/n0/verify9.txt}. Part 2 is the boundary check V.
 \toprule & Certifies & Size & Code (time) & Accepted by\\\midrule\endhead
 C1 & rows 0--8 symbolic in the 13 profiles, sha256 as in X89 & 768--25\,894 terms per row & \f{X89/generators.py} (27\,s); hashes \f{X89/verify.txt} & X89 REVIEW (second exporter, all rows equal); M160 REVIEW (rows 0--8 equal)\\
 C2 & five boundary syzygies (Lemma~\ref{lem:lift}) & 27, 28, 62, 79, 79 terms & \f{M160/n0/lifts9.json}, checked in \f{state_ranks9.py} & M160 REVIEW 1 (own boundary forms)\\
-C3 & closed fibre $\le42$ (Lemma~\ref{lem:closed}) & integer minors of orders 560 ($742\times581$), 161 ($336\times161$), 203 ($512\times203$), 2000--7900 bits, two directions & \f{M160/n0/state_ranks9.py}, \f{state_minors9.json} (C2--C4 together 18\,s) & M160 REVIEW 1; own Singular closed fibre (degree 42, $3\times7$)\\
-C4 & closed-fibre local ranks: $17,10,16,17$ at $p_u,p_v$; $9,2,4,6$ at $q$ & 70 and 126 columns & same script & X89 REVIEW 2; M160 REVIEW 1\\
+C3 & closed fibre $\le42$ (Lemma~\ref{lem:closed}) & integer minors of orders 560 ($742\times581$), 161 ($336\times161$), 203 ($512\times203$), 2025--7934 bits, two directions & \f{M160/n0/state_ranks9.py}, \f{state_minors9.json} (C2--C4 together 18\,s) & M160 REVIEW 1; own Singular closed fibre (degree 42, $3\times7$)\\
+C4 & closed-fibre local dimensions: $17,10,16,17$ at $p_u,p_v$; $9,2,4,6$ at $q$ & 70 and 126 columns & same script & X89 REVIEW 2; M160 REVIEW 1\\
 C5 & four-jets at $p_u,p_v$ over $\Q(t,c,d,\text{profiles})$ (Lemma~\ref{lem:branch}) & 35 columns, 8 rows, ranks $18,25,19,18$, two charts & \f{M160/n0/branch9.py} with \f{X89/branch_rank.py} (1\,s) & M160 REVIEW 1 (own symbolic 70-column re-derivation)\\
 C6 & the $3\times3$ pivot matrix, det $-90720$ (Lemma~\ref{lem:quad}) & integers & \f{X89/collision_certificate.py} & X89 REVIEW 4 (own boundary forms)\\
 C7 & first-layer identity at $g=k=0$ for all 9 rows (Lemma~\ref{lem:bdry}(d)) & 9 identities in $t,c,d$, 11 profiles & \f{M160/n0/axis9.py} ($<1$\,s) & X89 REVIEW 4; also Q1 (M162 REVIEW 2.1)\\
@@ -480,7 +491,8 @@ boundary), M159 REVIEW 1 (depth), M160 REVIEW 3 (boundary of rows 0--8), Q1 and 
 Q2 (A1, Remark~\ref{rem:z9} only), \id{5d4db2d5} with M160 REVIEW 4 (dominance), M160 REVIEW 2 (Lemma H$''$).
 
 \section{What remains computational, and why}\label{sec:open}
-After this rewrite the machine steps are three, each for a stated reason.
+After this rewrite the substantial machine steps are three, each for a stated reason (besides the small checks
+C2, C6, C7: syzygies verified by multiplication, an integer $3\times3$ determinant, nine first-layer identities).
 \begin{enumerate}
 \item \textbf{The closed fibre} (C3, C4). Profile-free integer linear algebra. Its length $42$ is explained
   at $(3,5)$ (Remark~\ref{rem:colon}: $72-30$, the state limit minus its boundary); its support $p_v,p_u,q$ and the split
@@ -492,12 +504,14 @@ After this rewrite the machine steps are three, each for a stated reason.
   (CLAIM). \emph{Open:} prove the coordinate-change statement uniformly (a profile-dependent automorphism of
   $\C[[a,s,\eta,h]]/\mathfrak m^5$, or the orbit-dimension equality symbolically); X89 REVIEW open question 1 (a
   conormal argument extending X78's depth-one bound to depth 7).
-\item \textbf{The face interiors at $q$} (C8). The vertices are now structural (Figure~\ref{fig:np},
-  Remark~\ref{rem:z9}); what is computed is that no term lies below the segment, the interior coefficients of $\cP,\cQ$,
-  and the resultant checks. Partial structure, accepted in outline (M162 REVIEW 2.4): at $k\neq0$ the face of $\Phi$
+\item \textbf{The face interiors at $q$} (C8). The vertex positions are now explained (Figure~\ref{fig:np},
+  Remark~\ref{rem:z9}), and the $z^{10}$ value $\frac{81}{16}k^2$ is Q1's; the other vertex values ($h^8$, $z^{12}$,
+  $z^9$) are computed numbers. Also computed: that no term lies below the segment, the interior coefficients of
+  $\cP,\cQ$, and the resultant checks. Partial structure, accepted in outline (M162 REVIEW 2.4): at $k\neq0$ the face of $\Phi$
   is $(a_1h^4+c_1kz^5)^2-eh^8$ with state-limit numbers $a_1,e$ and $c_1=-\frac94$ from Q1, so $\cP$'s profile
-  dependence is one number; at $k=0$ the Z/3 selection rule (M162 REVIEW 2.3) and depth leave only $g$, $h_{FGG}$,
-  $\wh_{GGG}$ on the face, and $\Delta_*$ removes the last two. \emph{Open:} derive the lowest weights ($\At$: 20 resp.\
+  dependence is one number; at $k=0$ the Z/3 selection rule (M162 REVIEW 2.3) and depth restrict the face's profile
+  monomials, and Q2 (computed, ACCEPTED, A1) shows that only $g$, $h_{FGG}$, $\wh_{GGG}$ occur; $\Delta_*$ removes the
+  last two. \emph{Open:} derive the lowest weights ($\At$: 20 resp.\
   12, $B$: 10 resp.\ 6, the discriminant: 20 resp.\ 12) and the entry rule $z^{d(T)}h^{9-2n(T)}$ (M162 REVIEW open
   question 4); the minors' $k$-face $h^3(q_1h^4+q_0kz^5)$.
 \end{enumerate}
@@ -512,7 +526,7 @@ profile-free and the faces at $q$ are reduced to their interiors. The finite-fam
 \begin{claimremark}{other readings mentioned in the sources}
 $k$'s Boozer formula $k=-3(B_{2s}(B_{20}-9B_{2c})+4\bar\eta B_{33s})/(\bar\eta^4\lambda)$ (M162 REVIEW 1.4, CLAIM); the
 entry rule $z^{d(T)}h^{9-2n}$ for $n\le3$ (M162 REVIEW 2.8, CLAIM; fails at order 4); the affine response of the
-scalars near the faces (2.9, CLAIM). The slopes $5/4=\deg(k)/4$, $3/2=\deg(g)/2$ (M159 REVIEW 4) are a reading of the
+scalars near the faces (2.9, CLAIM). The slopes $5/4=\mathrm{depth}(k)/4$, $3/2=\mathrm{depth}(g)/2$ (M159 REVIEW 4) are a reading of the
 face weights; Figure~\ref{fig:np} gives the same weights from the two vertices.
 \end{claimremark}
 
@@ -522,7 +536,7 @@ face weights; Figure~\ref{fig:np} gives the same weights from the two vertices.
 \caption{Notation and clashes.}\label{tab:not}\\
 \toprule Here & Meaning & Elsewhere\\\midrule\endfirsthead
 \toprule Here & Meaning & Elsewhere\\\midrule\endhead
-$g$ & $\omega_F-4=h_{GG}-4$ & X89, M162 the same. M145 and \f{meaning.md} \S4: the complex near-axis field $g$ (with $K$, $Q$), e.g.\ $|g|^2$ in C3\\
+$g$ & $\omega_F-4=h_{GG}-4$ & X89, M162 the same. M145 and \f{meaning.md} \S4: the complex near-axis field $g$ (with $K$, $Q$), e.g.\ $|g|^2$ in the level-3 row (named C3 there; not certificate C3)\\
 $k$ & $2\ell_{FG}+\omega_F\omega_G=h_{GGG}$ & (T)'s chart: $t=1/k$, $k=K\bar K$ (\id{a282cf5c})\\
 $G$ & $(\omega_F-4)/(16tcd)$; on the line $gz^3/(16CD)$ & profile argument $G=B\cdot\nabla F$ in $h(F,G)$, $w(F,G)$\\
 $U$ & $4G/3$, separation of the two boundary points & X88 (6) and M148: $Y$; X88 chart $U_1=u/a$; M160 REVIEW 3: $U,V,E$ are chart coordinates\\
@@ -536,6 +550,8 @@ $\Phi$ & $\Nm(A_1+B_1x)$ & X89 and the brief: $F$; M162: $N_1$; profile variable
 $\Delta_{1j}$, $\Delta_*$ & minors, $20\Delta_{12}-9\Delta_{14}+9\Delta_{17}$ & X89: $D_{1j}$, $D_*$; $\cD$ derivation; $d$ position; $D$ direction\\
 $\cP,\cQ$ & face polynomials & X89: $P,Q$; $P_i$ rows (X89); $Q,Q_j$ quadrupole (M145)\\
 $r_0,r_U$ & first layer of row 1 at $x=0$, $x=U$ & brief \f{vertex.py}: the same\\
+$Y$ & $V(I:h)$, the residual scheme & X89: $Y$ the same; X89's face variable $Y=H^4/k$ or $H^2$ is $y$ here\\
+$H$, $y$ & $h$ at $z=1$ on a face; $y=H^2$ & X89: $h=\epsilon^nH$ (weighted substitution), $Y$\\
 $c_i,\kappa_i,\beta$ & Q1/A3 constants: $\At_i^{(1)}\ni c_ik/(t^2cd)$, $B_i(z,0)=c_i\beta$ at $g=k=0$ & M162 \f{q.md} \S6: $\beta_i$ are other numbers (Q2)\\
 $h$ & homogenizing (velocity-boundary) variable & profile function $h(F,G)$ and its coefficients $h_F,\dots$\\
 $\cD$ & the field (derivation) & X88, M148: $D$\\
@@ -544,5 +560,5 @@ $\cD$ & the field (derivation) & X88, M148: $D$\\
 
 \noindent\textbf{Sources.} \f{swarm/X89/proof.md}, \f{REVIEW.md}; \f{swarm/M160/result.md} \S1--2, \f{REVIEW.md} 1--5,
 \f{n0/}; \f{swarm/M162/meaning.md}, \f{q.md} \S6, \f{REVIEW.md} (with addendum); \f{swarm/M159/REVIEW.md}; X88
-\f{proof.md} \S2--5; M148 \f{lane/result.md} \S3.1 (Prop.~2, l.~180).
+\f{proof.md} \S1--5; M148 \f{lane/result.md} \S3.1 (Prop.~2, l.~180).
 \end{document}

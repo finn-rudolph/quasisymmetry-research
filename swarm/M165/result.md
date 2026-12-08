@@ -1,6 +1,6 @@
 # M165 result: N = 0 as a readable text (X89-a)
 
-**Headline.** `n0.tex` / `n0.pdf` (8 pages) is a readable proof of N = 0 [866bc8b6] for rows 0-8
+**Headline.** `n0.tex` / `n0.pdf` (8 pages of text plus the notation table) is a readable proof of N = 0 [866bc8b6] for rows 0-8
 ($6H_{03},W_{12}/i,W_{21}/i$ at orders 0-2), with X89's 24-row theorem as a corollary and $(T_3)$ as the consequence.
 Every step is labelled: proved by hand in the text [H], an accepted fact [A: verdict], or a certificate [C1]-[C8].
 One command reruns every certificate: `swarm/sw run M165 swarm/M165/verify.py` (62-108 s, 2 GB; transcript
@@ -28,6 +28,15 @@ and the face interiors at $q$.
 | 9 | `verify.py` part 2, the brief writer's vertex test in **X89's lane engine** (`radial.py`, rows from X89's `generators.py`): $s_0(z,0)=0$, $s_1(z,0)=gz^3/(12C_0D_0)$; $\Phi(z,0)=r_0r_U$; $[z^5]=-\tfrac94k$; factors $-g(43g+42)/600$, $-g(47g-6)/200$ on (3,5) and $-g(22g+15)/160$, $-g(164g-15)/480$ on (2,3); at $g=k=0$: $A_j(z,0)=0$, $B_j(z,0)/B_1(z,0)=-\tfrac{21}2,-5,5$ ($j=2,4,7$) through $z^{12}$, $B_1(z,0)=18z^3+\tfrac{27}2\hat w_{GG}z^4$ on (3,5); $[hz^9]\Delta_*$ as in row 4 | exact, all 13 profiles symbolic; identical to the brief writer's run in the X89 referee's engine and rows (`brief/vertex_*.txt`): **exact, two implementations, internally checked, no referee** | `verify.py`, `verify.txt` |
 
 The text uses row 9 (V) only in readings and Remark 15; every step of the proof rests on [H], [A] or C1-C8.
+
+**Internal check of the text** (a sub-agent of mine, fresh read against all cited sources, `verify.txt` and
+`verify9.txt`; internally checked, not independent): no gap in the main chain; every citation, grade and number
+confirmed. It found 6 errors, all fixed: a sign in the norm identity ($x(s_1-x)=-s_0$; the displayed formula was
+right); Remark 15 attributed both engines to `verify.py`; Lemma 12(c) equated $\Phi$'s $z^{12}$ coefficient with
+$\mathcal P(0,g)$ (true only up to a rational factor); the by-product local algebra $K[x,h]/(x,h)^2$ is that of
+$V(I)$, not of $I:h$; the map overstated "$z$-order 12" (fails at finitely many $g$ per direction); Remark 7 claimed
+more than the closed point. Its 15 minor points were applied (notation $H$, $y$, $Y$; Q1(b) table cited; Q2 cited for
+the absence of other monomials; C4 "dimensions"; bit sizes; attributions).
 
 Checks of my own hand arguments against the data: $[z^3]B_1(z,0)=4c_1(C_0-D_0)$ from A3 gives 18 on (3,5) and 9 on
 (2,3), as computed; $[z^4]B_1(z,0)=-6c_1\hat w_{GG}=\tfrac{27}2\hat w_{GG}$, as computed; the nuisance cancellation in
