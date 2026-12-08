@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 19:33.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 19:47.
 
 ## Aim of round 18
 
@@ -10,19 +10,20 @@ never get it).
 
 ## Now
 
-- **Running (the user's go 16:17):** M155-a ended 16:30 (4534478); its referee's addendum (16:40): the checker is ACCEPTED.
-  **M158** = S3-1 (cone table) ENDED 17:48; REFEREE 19:15: the curve case split at h_F != 0
-  ACCEPTED, independently re-derived; nothing wrong (`swarm/M158/REVIEW.md`); new candidates M158-a, M158-b. **M160** = S3-3 (fewest rows) ENDED 17:44; REFEREE 18:21: all eight verdicts ACCEPTED or as
-  graded, nothing in the graph wrong (`swarm/M160/REVIEW.md`); new candidates M160-a, M160-b. Then X89-a (the user: after M160) and the M148-a decision. M159 = S3-2: its referee (16:55) rejects the brief writer's
-  negative reading (the profile acts by a coordinate change, CLAIM); ended without a lane: fold the readings into X89-a (referee's
-  addendum 17:10 agrees); X89-a and M148-a back on the candidate list: X89-a waits
-  for M160 (the user); M148-a to decide after M160. **M162** = S3-7 (meaning of g and k) ENDED 19:31; its referee since 19:32, cores 4-7
-  (`swarm/.state/M162-ref.agent`). X89-a waits for this review. **M163** (conceptual (T), independent; the user's go 17:56): lane RUNNING since 19:23, Fable xhigh, cores
-  12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then `--collect`, referee. M161 = S3-4 ended without a brief; its referee (17:00): no level-4 identity of
-  S3's form at any degree (exact); M149-b open only in variants and at level 5; closed by the user (17:08).
-- **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Dropped by the user: M149-a; parked: M151-a; absorbed:
-  M155-c, M145-a. Closed by the user: M149-b. Waiting: S3-6.
-- **Cores:** 0-3 free, 4-7 M162's referee, 8-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Running:**
+  - **M160-a** (continuation of M160; the user's go 19:45): is D Xi5 in the differential ideal of rows 0-8 on the chart
+    (M160 REVIEW, open question 2), plus the review's small fixes; since 19:46, Opus, cores 8-11, 2 GB, 2 h
+    (`swarm/.state/M160.agent`). M160-b (9-row curve leaves) held until it answers.
+  - **M162** = S3-7 (meaning of g and k) ENDED 19:31; its referee since 19:32, cores 4-7
+    (`swarm/.state/M162-ref.agent`). Then X89-a (the X89-a page is `swarm/M162/meaning.md`; the user: after M160).
+  - **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): RUNNING since 19:23, Fable
+    xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then
+    `--collect`, referee.
+- **Reviewed this round:** M155-a (checker ACCEPTED 16:40); M158 (curve case split ACCEPTED, 19:15); M160 (rows 0-8:
+  N = 0, Lemma H'', dominance, (T_3) ACCEPTED, 18:21); M159 and M161 ended without a lane (readings fold into X89-a;
+  M149-b closed by the user 17:08).
+- **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). Waiting: S3-6 (the user's go pending).
+- **Cores:** 0-3 free, 4-7 M162's referee, 8-11 M160-a, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -30,7 +31,7 @@ never get it).
 ## Decisions of the user
 
 - New lanes: every new lane needs the user's go before its brief writer starts; a lane whose brief writer recommends
-  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b, M149-a (7 Dec); M149-b closed for R18
+  launching is launched without asking. Dropped by the user: M148-b, M154-a, M151-b, M145-b, M149-a (7 Dec); M148-a, M158-a, M158-b (7 Dec 19:45); M149-b closed for R18
   (7 Dec 17:08, after M161's referee). No Lean in R17 or R18 (the user, 7 Dec 17:56).
 - Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Literature lanes run in the repository. An independent lane that needs Python gets its tools as an environment in
