@@ -151,8 +151,42 @@ line form; (iii) the radial depth: the coefficient of $z^m$ contains only consta
 The lowest weights used ($\tilde A$: 20 resp. 12; $B$: 10 resp. 6; disc: 20 resp. 12; $N$: 40 resp. 24) are
 computed (`q/enter*.txt`, `q/branch.txt`), not derived.
 
-The minors are the next order (§5): at $k=0$ the row-dependent correction of $\tilde A$ at weight 15 is
-$z^6h$, i.e. the **second** velocity layer at depth 6, where $h_{FGG}$ and $\hat w_{GGG}$ first fit.
+**Proposition Q2 (the second layer; exact through $z^8$ on line (3,5) with $g$ symbolic, and on (2,3) at $g=0$).** In the Taylor variables
+$h_{FG}=h_F\omega_G$, $\hat w_G=\omega_G$, $\hat w_{GG}=\ell_{GG}+\omega_G^2$, $h_{FGG}=\ell_{FF}+h_F\hat w_{GG}$,
+$\hat w_{GGG}=m_{GGG}+3\omega_G\ell_{GG}+\omega_G^3$, $\hat w_{FGG}=b+k\omega_G$, the profile constants in
+$[z^mh^n]\tilde A_i$ (union over the 21 residual rows) are:
+
+| $m$ | $n=0$ (first layer) | $n=1$ (second layer) |
+|---|---|---|
+| $\le4$ | none (coefficient 0) | none (coefficient 0) |
+| 5 | $k$ | $k$ |
+| 6 | $g,\ g^2$ | $1,\ g,\ g^2,\ h_{FGG},\ \hat w_{GGG}$ |
+| 7 | $g\,h_{FG}$ | $h_{FG},\ \hat w_{GG},\ \hat w_{FGG},\ k\hat w_G,\ g\,h_{FG},\ g\,\hat w_{GG}$ |
+| 8 | $gk,\ g^2\hat w_G$ | $k,\ gk,\ g\hat w_G,\ g^2\hat w_G,\ \hat w_{GG}^2,\ h_{FG}^2$ |
+
+So **through radial depth 6 the first two layers of the centred residuals depend on the profile only through
+$g,k,h_{FGG},\hat w_{GGG}$**; the last two enter only at $z^6h$, affinely. Everything else that depth and Z/3 would
+allow there is absent: $h_F,h_{FF},\hat w_{FG}$ at $z^5h$; the eight cubic monomials in $h_F,\omega_G,h_{FG},\hat w_{GG}$ of
+depth 6 and dilation weight $\equiv0$ at $z^6h$. The other constants first enter at depth 7.
+At $g=0$ (per row, `q/layer2_8_3_5.txt`): $[z^5h]\tilde A_i\propto k$; $[z^6h]\tilde A_i=\alpha_ih_{FGG}+\beta_i\hat w_{GGG}+\gamma_i$
+with $\alpha_i=3c_i$ for every residual row except rows 1, 2 ($\alpha_1=\frac{13}3c_1$, $\alpha_2=\frac{79}{21}c_2$), where
+$c_i=[z^5h^0]\tilde A_i/k$, and $\beta_1=\beta_2=0$; $\beta_i$ flips sign between mirror rows (4, 7), (5, 8), ... (the
+$G\mapsto-G$ parity of $\hat w_{GGG}$, like $k$). Rows 15-17 have $c_i=0$ and $[z^6h]=0$.
+(`q/layer2.py`; `q/layer2_8_3_5.txt`, `q/layer2_8_2_3.txt` at $g=0$; `q/layer2_gsym.txt` with $g$ symbolic.)
+
+This is exactly where the minors' extra coefficients come from:
+- $k$-face (4, 5): $z^6h$ has weight 29, so it reaches $D_{1j}=\tilde A_1B_j-\tilde A_jB_1$ at weight $29+10=39$ through
+  $B|_{10}\propto\lambda_jh^2$. With $\beta_1=\beta_2=0$, $D_{12}$ sees $h_{FGG}$ but not $\hat w_{GGG}$ there, as found in §1
+  ($D_{12,\rm full}-D_{12,\rm model}\propto h_{FGG}h^3z^6$ at weight 39).
+- $k=0$ face (2, 3): $z^6h$ has weight 15, the row-dependent correction of §5, multiplied by $B|_6\propto\varphi$: the
+  nuisance $hz^6\varphi(\alpha_jh_{FGG}+\beta_j\hat w_{GGG})$ of §3. Checked against `q/branch.txt`: the $\ell_{FF}$ and
+  $m_{GGG}$ coefficients of $\tilde A_j|_{15}$ there are $\alpha_j,\beta_j$ above ($-\frac{39}4,\frac{711}8,\frac{135}4,-\frac52$ for
+  $j=1,2,4$), independent of $g$, and the leading direction $\lambda_j$ ($B_j|_6=\lambda_j\varphi$) is $\propto c_j$. The
+  visible parts $\lambda_1\alpha_j-\lambda_j\alpha_1$ and $\lambda_1\beta_j-\lambda_j\beta_1$ are independent ($\beta_1=0\ne\beta_4$):
+  rank 2, hence three minors in $D_*$. The common correction at weight 14 of §5 is $z^4h^2$ (third layer, depth 4),
+  $\propto\lambda_j$.
+The norms see $\tilde A$ only through weight 24 resp. 12 near their faces, below $z^6h$; that is why they stay
+$(g,k)$-only longer than the minors.
 
 ## 7. What is still open
 
@@ -161,5 +195,6 @@ $z^6h$, i.e. the **second** velocity layer at depth 6, where $h_{FGG}$ and $\hat
 - A hand proof of Proposition Q1 (the first-layer translation), i.e. a reason why $\omega_G,h_{FG},\ell_{GG}$ in the
   first velocity layer at $q$ are a pure translation of $(v,\eta)$. With it and (V), §6 would make the norms' faces
   a weight count.
-- Whether the second layer at $q$ also acts by a coordinate change on everything but $h_{FGG},\hat w_{GGG}$.
+- Proposition Q2 at all positions (it is only checked on two lines), and a reason for it: X89's axis-layer linear
+  algebra carried to second order in $h$ (needs the quadratic algebra, not only the boundary Jacobian).
 - Nothing was tested at $p_u,p_v$ (item 3): item 2 produced no natural field.

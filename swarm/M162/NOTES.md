@@ -1,4 +1,4 @@
-STATUS 19:23 | now: second layer at q (optional extra) | since last: first layer at q, g=0: residuals = c_i k only, other constants act by a translation (q/axis_k.txt); norms' faces explained by weights (q.md §6); result.md written | next: second-layer test, then final sync
+STATUS 19:40 | now: final sync | since last: second layer at q (line form): through depth 6 only g, k, h_FGG, w_GGG (q/layer2_*.txt, q.md Prop Q2), matches k=0 nuisance and D12 at k-face | next: handback
 
 # M162 notes
 
@@ -50,3 +50,9 @@ Deadline 21:09 (3 h from 18:09).
   no other profile; d_h v0, d_h e0 carry omG, hF omG, w_GG; d_h s0 = -9/56 k.
 - q/layer1.py -> layer1*.txt: Ã_i(z,0) = c_i' k z^5 + g(...) through z^16 on lines (3,5), (2,3).
 - q.md §6 (first layer; why norms see only g/k), §7 open; result.md.
+
+
+## done 19:40
+- q/layer2.py -> layer2_8_3_5.txt, layer2_8_2_3.txt (g = 0), layer2_gsym.txt (g symbolic, line (3,5)): [z^m h^{0,1}] of centred
+  residuals through z^8 in Taylor variables. Depth <= 6: only g, k, h_FGG, w_GGG (z^6 h, affine; alpha_i = 3c_i except rows 1, 2;
+  beta_1 = beta_2 = 0). Depth 7: h_FG, w_GG, w_FGG, k w_G. Cross-checked with q/branch.txt (alpha, beta, lambda ∝ c).

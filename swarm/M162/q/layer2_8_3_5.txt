@@ -1,0 +1,76 @@
+line (1,3,5), g = 0; layers h^0, h^1 through z^8 [22s]
+c_i: {1: '-9/4', 2: '189/8', 4: '45/4', 5: '-765/8', 7: '-45/4', 8: '765/8', 9: '-15/32', 10: '285/64', 11: '-5325/128', 12: '-15/8', 13: '285/16', 14: '-5325/32', 15: '0', 16: '0', 17: '0', 18: '-15/8', 19: '285/16', 20: '-5325/32', 21: '-15/32', 22: '285/64', 23: '-5325/128'}
+reference row 1
+z^0 h: common part (row 1) constants []; visible (row-dependent) constants []
+z^1 h: common part (row 1) constants []; visible (row-dependent) constants []
+z^2 h: common part (row 1) constants []; visible (row-dependent) constants []
+z^3 h: common part (row 1) constants []; visible (row-dependent) constants []
+z^4 h: common part (row 1) constants []; visible (row-dependent) constants []
+z^5 h: common part (row 1) constants ['k']; visible (row-dependent) constants ['k']
+z^6 h: common part (row 1) constants ['1', 'H3']; visible (row-dependent) constants ['1', 'H3', 'W3']
+z^7 h: common part (row 1) constants ['W2', 'hF*omG', 'k*omG']; visible (row-dependent) constants ['B3', 'W2', 'hF*omG', 'k*omG']
+z^8 h: common part (row 1) constants ['W2^2', 'hF^2*omG^2', 'k']; visible (row-dependent) constants ['W2^2', 'hF^2*omG^2', 'k']
+  [z^5 h] At1 = -1429/42*k
+  [z^5 h] At2 = 5873/16*k
+  [z^5 h] At4 = 152899/336*k
+  [z^5 h] At5 = -1237919/336*k
+  [z^5 h] At7 = -165905/336*k
+  [z^5 h] At8 = 1327981/336*k
+  [z^5 h] At9 = -146851/8064*k
+  [z^5 h] At10 = 189719/1344*k
+  [z^5 h] At11 = -13097363/10752*k
+  [z^5 h] At12 = -146851/2016*k
+  [z^5 h] At13 = 202949/336*k
+  [z^5 h] At14 = -14327123/2688*k
+  [z^5 h] At15 = 9/2*k
+  [z^5 h] At16 = -549/4*k
+  [z^5 h] At17 = 10827/8*k
+  [z^5 h] At18 = -159857/2016*k
+  [z^5 h] At19 = 227057/336*k
+  [z^5 h] At20 = -16120649/2688*k
+  [z^5 h] At21 = -159857/8064*k
+  [z^5 h] At22 = 210047/1344*k
+  [z^5 h] At23 = -14810249/10752*k
+  [z^6 h] At1 = -39/4*H3 - 1408/35
+  [z^6 h] At2 = 711/8*H3 + 9138/25
+  [z^6 h] At4 = 135/4*H3 - 5/2*W3 + 24056/175
+  [z^6 h] At5 = -2295/8*H3 + 35/4*W3 - 204868/175
+  [z^6 h] At7 = -135/4*H3 - 5/2*W3 - 24112/175
+  [z^6 h] At8 = 2295/8*H3 + 35/4*W3 + 205064/175
+  [z^6 h] At9 = -45/32*H3 + 5/48*W3 - 3007/525
+  [z^6 h] At10 = 855/64*H3 - 15/32*W3 + 19077/350
+  [z^6 h] At11 = -15975/128*H3 + 165/64*W3 - 89163/175
+  [z^6 h] At12 = -45/8*H3 + 5/12*W3 - 12028/525
+  [z^6 h] At13 = 855/16*H3 - 15/8*W3 + 38154/175
+  [z^6 h] At14 = -15975/32*H3 + 165/16*W3 - 356652/175
+  [z^6 h] At15 = 0
+  [z^6 h] At16 = 0
+  [z^6 h] At17 = 0
+  [z^6 h] At18 = -45/8*H3 - 5/12*W3 - 12056/525
+  [z^6 h] At19 = 855/16*H3 + 15/8*W3 + 38196/175
+  [z^6 h] At20 = -15975/32*H3 - 165/16*W3 - 356883/175
+  [z^6 h] At21 = -45/32*H3 - 5/48*W3 - 3014/525
+  [z^6 h] At22 = 855/64*H3 + 15/32*W3 + 9549/175
+  [z^6 h] At23 = -15975/128*H3 - 165/64*W3 - 356883/700
+  [z^7 h] At1 = -2179/2520*k*omG + 7/30*hF*omG + 1349/1680*W2
+  [z^7 h] At2 = 2177/240*k*omG - 217/100*hF*omG - 285/32*W2
+  [z^7 h] At4 = 9593/2520*k*omG - 149/150*hF*omG - 7781/1680*W2
+  [z^7 h] At5 = -167603/5040*k*omG + 469/60*hF*omG + 130709/3360*W2
+  [z^7 h] At7 = -13009/2520*k*omG + 29/30*hF*omG + 7333/1680*W2
+  [z^7 h] At8 = 213187/5040*k*omG - 2317/300*hF*omG - 127573/3360*W2
+  [z^7 h] At9 = -4553/60480*k*omG - 1/8*B3 + 149/3600*hF*omG + 7781/40320*W2
+  [z^7 h] At10 = 62263/40320*k*omG - 881/2400*hF*omG - 48757/26880*W2
+  [z^7 h] At11 = -1180009/80640*k*omG + 16061/4800*hF*omG + 907237/53760*W2
+  [z^7 h] At12 = -4553/15120*k*omG - 1/2*B3 + 149/900*hF*omG + 7781/10080*W2
+  [z^7 h] At13 = 62263/10080*k*omG - 881/600*hF*omG - 48757/6720*W2
+  [z^7 h] At14 = -1180009/20160*k*omG + 16061/1200*hF*omG + 907237/13440*W2
+  [z^7 h] At15 = 1/2*k*omG - 3/4*B3
+  [z^7 h] At16 = 0
+  [z^7 h] At17 = 0
+  [z^7 h] At18 = -7969/15120*k*omG - 1/2*B3 + 29/180*hF*omG + 7333/10080*W2
+  [z^7 h] At19 = 15947/2016*k*omG - 869/600*hF*omG - 47413/6720*W2
+  [z^7 h] At20 = -292013/4032*k*omG + 15929/1200*hF*omG + 892453/13440*W2
+  [z^7 h] At21 = -7969/60480*k*omG - 1/8*B3 + 29/720*hF*omG + 7333/40320*W2
+  [z^7 h] At22 = 15947/8064*k*omG - 869/2400*hF*omG - 47413/26880*W2
+  [z^7 h] At23 = -292013/16128*k*omG + 15929/4800*hF*omG + 892453/53760*W2
+[22s]

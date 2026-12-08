@@ -11,6 +11,12 @@ checked (CLAIM); nothing refereed. Pages: `meaning.md` (item 1, the X89-a page) 
    $\ell_{GG}$, which (V) allows in that layer, only move the branch point ($\partial_hv_0$, $\partial_he_0$ carry them) and
    drop out of every residual. This extends X89's axis-layer identity ($g=k=0$) and is the brief's "coordinate change
    before the reduction", at the first layer. [`q/axis_k.py`, `q/axis_k.txt`; exact, all positions]
+   **Second layer (line form):** through radial depth 6 the first two $h$-layers of the centred residuals
+   $\tilde A_i$ contain only $g,k,h_{FGG},\hat w_{GGG}$; the last two only at $z^6h$, affinely, with row coefficients
+   $\alpha_i,\beta_i$ that are exactly the $k=0$ nuisance of the minors and explain why $D_{12}$ sees $h_{FGG}$ but not
+   $\hat w_{GGG}$ at the $k$-face. Everything else that depth and Z/3 allow is absent; the other constants
+   ($h_{FG},\hat w_{GG},\hat w_{FGG},k\hat w_G$) enter at depth 7. [`q/layer2.py`, `q/layer2_*.txt`; exact on line
+   (3,5) with $g$ symbolic and on (2,3) at $g=0$]
 2. **Why the norms' faces see only k resp. g (proof modulo computed lowest weights).** With
    $N=\tilde A^2-B^2\,\mathrm{disc}/4$, the face monomials of $\tilde A,B,\mathrm{disc}$ are either at $z^0$
    (profile-free), in $\mathrm{disc}(z,0)$ (velocity boundary: only $g$), in $\tilde A(z,0)$ (first layer: only $k$
@@ -40,6 +46,7 @@ checked (CLAIM); nothing refereed. Pages: `meaning.md` (item 1, the X89-a page) 
 | 1.7 | profile part of X88's (K3): velocity tops depend on the profile only through $G=(\omega_F-4)/(16tcd)$ | proved given (V) | `meaning.md` §5 |
 | 2.1 | first layer at $q$, $g=0$: residuals $=c_ik\,t^{-2}c^{-1}d^{-1}$ (all positions) | exact | `q/axis_k.txt` |
 | 2.2 | line form: $\tilde A_i(z,0)=c_i'kz^5+g(\dots)$ through $z^{16}$, lines (3,5), (2,3) | exact | `q/layer1_*.txt` |
+| 2.2' | second layer: $[z^mh^{0,1}]\tilde A_i$, $m\le6$, only $g,k,h_{FGG},\hat w_{GGG}$; table through $z^8$; $\alpha_i=3c_i$ except rows 1, 2; $\beta_1=\beta_2=0$; matches `q/branch.txt` | exact (two lines) | `q/layer2_*.txt`, `q.md` §6 |
 | 2.3 | Z/3: $z\mapsto\zeta z$, $c\mapsto\zeta^{2\,\mathrm{dil}(c)}c$ multiplies each of the 24 rows by a constant | proved (dilation + radial degrees); checked on all rows | `q.md` §4, `q/z3.txt` |
 | 2.4 | norms: only $k$ (k-face, through weight 44) / only $g$ ($k=0$ face) | exact | `q/enter*.txt`, `q/faces_k.txt` |
 | 2.5 | not a coordinate change to the (g,k)-model | exact (first-order equivalence) | `q/model.txt` |
@@ -55,9 +62,10 @@ All $q$ statements are on X89's radial lines $(3,5)$ (and $(2,3)$ where stated),
 - (Solid) The three cases of X89 are the first two coefficients of the profile on the axis level against the
   free-fall model $2G^2/F$; $k=0$ contains stellarator symmetry.
 - (Solid, given (V)) Every $\omega_F=4$ at the velocity boundary is $G=0$: C3's top coefficient $(2\cdot2-h_{GG})|g|^2$.
-- (Exact at the first layer; heuristic beyond) $q$ is organised by velocity layers. Layer 0 (boundary): $g$.
-  Layer 1: $k$, the rest is a translation. Layer 2 at depth 6: $h_{FGG}$, $\hat w_{GGG}$. The norms are leading-order
-  objects and see layers 0-1; the minors see the next correction, which is why at $k=0$ they need $D_*$.
+- (Exact at the first layer at all positions, at the second on two lines; a reading beyond) $q$ is organised by
+  velocity layers and radial depth. Boundary: $g$. First layer: $k$ (the rest is a translation). Second layer at
+  depth 6: $h_{FGG}$, $\hat w_{GGG}$. All other constants: depth $\ge7$. The norms near their faces see only depth
+  $\le6$ of the first layer; the minors see $z^6h$, which is why at $k=0$ they need $D_*$.
 - (Reading) The profile enters the intrinsic scalars near the faces through the jets of $h$ and $w$, not through
   $L$; the constraint (D) plays no role there.
 
@@ -83,8 +91,9 @@ All $q$ statements are on X89's radial lines $(3,5)$ (and $(2,3)$ where stated),
    terms of the first velocity layer of the field (D_u, D_v, D_e) and rows are the Lie derivative of the boundary
    part along a translation field. That is a statement about A and $D_e$ (field.txt), small enough to do by hand
    (2-3 h).
-2. Second layer at $q$: test whether, after the first-layer translation, everything except $h_{FGG}$, $\hat w_{GGG}$
-   (and $g$-multiples) is again a coordinate change (adapt `q/axis_k.py` to second order; 1-2 h).
+2. Proposition Q2 at all positions: X89's axis-layer linear algebra (`q/axis_k.py`) carried to second order in $h$,
+   with the quadratic algebra (1-2 h). Then "through depth 6 only $g,k,h_{FGG},\hat w_{GGG}$" is a statement about the
+   rows, not about lines.
 3. If 1 and 2 hold, X89-a can state the $q$-step as: layer 0 gives $g$, layer 1 gives $k$, layer 2 gives the
    $D_*$-plane; the faces follow from weights. That would replace the 25-digit face polynomials' profile-independence
    by a structural lemma, though not the polynomials themselves.
