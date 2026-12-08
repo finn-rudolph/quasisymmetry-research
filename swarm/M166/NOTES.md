@@ -1,4 +1,4 @@
-STATUS 12:13 | now: resonant data at p=65519; result.md drafted | since last: fixoddr4 (theta-fixed rank J_- = 1) at 65521 and 65519: local dim 1, 15 cuts unit; polar planted points have rank J = 6; w2 submitted (jobs 32248674/5) | next: fill w1/65519 results, finish result.md, hand back by 13:50
+STATUS 12:28 | now: polar B_3^b at 65519, fixoddr4 seed 2; result.md nearly complete | since last: resonant 65519 unit; B_3^b (new mode polar.py b) unit, rank 6; positive control of the pair test (DR2 -> DR1: NOT UNIT); w3 (off-theta rank 4) submitted; no further cluster requests | next: fill w1, hand back ~13:45
 
 # M166 notes (the (T0) probe)
 
@@ -51,3 +51,7 @@ STATUS 12:13 | now: resonant data at p=65519; result.md drafted | since last: fi
 - polar planted points (B_3^a, B_2 seed 1): rank J = 6 at P (smooth curve there).
 - Jet strata: E_0 in pi(Sigma_k u Sigma'_k) for all k; expected dims in the 15-dim incidence: rank<=5 13, q==0 10,
   cubic 6, quartic 1 (one scaling orbit), quintic empty; theta-fixed (9-dim incidence): q==0 6, quartic 1, sextic empty.
+- Positive control of the global test (work/paircontrol.py): with DR2 replaced by DR1 the cuts (t,c), (t,a) are NOT
+  UNIT (vdim 2300, 2896); the real system is UNIT on the same cuts.
+- Polar B_3^b (Db = 0; polar.py b): rank A = 3, left kernel of B on rows R1, R2, DR1; planted point rank J = 6; 15 cuts unit.
+- genrank4.py (off-theta rank <= 4; 14 unknowns): 2.8 GB in 22 s -> cluster w3 (jobs 32250328/32250332).

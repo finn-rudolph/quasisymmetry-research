@@ -22,6 +22,7 @@ All paths are relative to `swarm/M166/`.
    | stratum | planted by | local test at $P$ | 15 cuts, $p=65521$ | 15 cuts, $p=65519$ |
    |---|---|---|---|---|
    | polar $\mathcal B_3^a$ ($Da=0$) | `polar.py a` | rank $J=6$: $Z$ is a smooth curve at $P$ | unit | w1 |
+   | polar $\mathcal B_3^b$ ($Db=0$, $Da\ne0$) | `polar.py b` | rank $J=6$ | unit | FILL |
    | polar $\mathcal B_2$ ($Da=Db=0$) | `polar.py b2` | rank $J=6$ | unit | w1 |
    | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime | unit | w1 |
    | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime | unit | unit |
@@ -45,8 +46,10 @@ All paths are relative to `swarm/M166/`.
      $\dim_PZ=1$.
    - **$\theta$-fixed points with rank $J_-=1$.** Here S4's quadric test is inconclusive for every point, by
      parity: the two quadrics are proportional. The cubic of the odd combination decides instead.
-   - **Positive control.** With $DR_2$ replaced by $DR_1$, $Z$ contains a surface, and `ls_test` returns 0 up to
-     order 6 (`runs/lscontrol.txt`).
+   - **Positive controls for both tests.** With $DR_2$ replaced by $DR_1$, $Z$ contains a surface.
+     - `ls_test` then returns 0 up to order 6 (`runs/lscontrol.txt`).
+     - The cuts $(t,c)$ and $(t,a)$ become NOT UNIT (vdim 2300 and 2896), while the real six generators are unit on
+       the same cuts (`runs/paircontrol.txt`).
 3. **$\mathcal E_0$ is the image of explicit jet strata** (ARGUMENT, §2.1). The strata are
    $$\Sigma_k=\{(\kappa,P): P\in Z(\kappa),\ \operatorname{rank}J_P\le5,\ j^kg_P=0\},$$
    together with the rank-$\le4$ analogue $\Sigma'_k$. Then $\mathcal E_0\subset\pi(\Sigma_k\cup\Sigma'_k)$ for every $k$.
@@ -74,7 +77,7 @@ All paths are relative to `swarm/M166/`.
    - non-generic points of the tested strata;
    - the off-$\theta$ stratum $\{q\equiv0\}$, which is cluster request w2;
    - $\Sigma_3$ and $\Sigma_4$ off $\theta$, and $\Sigma_4^\theta$ on $\theta$;
-   - components lying entirely in rank $\le4$ off $\theta$;
+   - components lying entirely in rank $\le4$ off $\theta$, which is cluster request w3;
    - polar components at special $\kappa_{\rm low}$.
 
 ## 2. Structure (graded)
@@ -126,7 +129,9 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
 
 ### 2.2 Polar strata (CLAIM, random points mod 65521; consistent with M163's stratification)
 
-- **$\mathcal B_3^a$ ($Da=0$, $Db\ne0$):** rank $A=3$, and the left kernel of $B$ is supported on rows $R_1,DR_2$.
+- **$\mathcal B_3^a$ ($Da=0$, $Db\ne0$) and $\mathcal B_3^b$ ($Db=0$, $Da\ne0$):**
+  rank $A=3$. The left kernel of $B$ is supported on rows $R_1,DR_2$ for $\mathcal B_3^a$, and on rows
+  $R_1,R_2,DR_1$ for $\mathcal B_3^b$.
   The consistency condition is cubic in $\eta$, and the solution space of the high constants is a line.
 - **$\mathcal B_2$ ($Da=Db=0$):** rank $A=2$.
   - The rows $DR_1$ and $DR_2$ of $B$ vanish there at the random points tested. ($DR_1$ and $DR_2$ contain no
@@ -134,7 +139,7 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
   - So $P\in Z$ needs $r_{DR_1}(P)=r_{DR_2}(P)=0$. These two conditions are free of all six high constants, of
     degrees $(3,5)$ in $(\eta,u)$, with a resultant of degree 14 in $u$.
   - The solution space of the high constants is a plane.
-- At both planted points rank $J=6$, so $Z(\kappa)$ is a smooth curve through $P$.
+- At all three planted points rank $J=6$, so $Z(\kappa)$ is a smooth curve through $P$.
 
 ### 2.3 Ends (EXACT, Singular minAssGTZ; `work/topforms*.py`, `topdim.py`, `topforms_G.sing`)
 
@@ -148,8 +153,9 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
 
 ## 3. Results with evidence and files
 
-- **Polar $\mathcal B_3^a$, $\mathcal B_2$** (`runs/polar_a_s1_p65521.txt`, `runs/polar_b2_s1_p65521.txt`): planted
+- **Polar $\mathcal B_3^a$, $\mathcal B_3^b$, $\mathcal B_2$** (`runs/polar_{a,b,b2}_s1_p65521.txt`): planted
   points, rank $J=6$, 15 cuts unit. CLAIM.
+  - $\mathcal B_3^b$ is not covered by w1. Its second prime is `runs/polar_b_s1_p65519.txt`: FILL.
 - **$\theta$-fixed rank $J_+\le2$** (`runs/fixrank4_s1_p65521.txt`): the planting system has 40 solutions; the 4th
   random attempt had 2 that are $\mathbb F_p$-rational. At the first, rank $J=4$, the quadrics are coprime, and the
   15 cuts are unit. CLAIM.
@@ -208,10 +214,11 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
   - Next would come $\Sigma_3$, expected 6-dim, and then $\Sigma_4$.
 - **(b) Through $\theta$-fixed points of rank 5.** Such points lie in $\Sigma_\infty^\theta\subset\Sigma_4^\theta$,
   which is expected to be finitely many scaling orbits. It is not computed (§7).
-- **(c) Rank $\le4$ off $\theta$.** Not planted. Rank $\le4$ is 9-dimensional, and the test there is two functions on
-  $\mathbb C^3$ with a common factor.
+- **(c) Rank $\le4$ off $\theta$.** Not planted on the workstation: `genrank4.py` hit the memory cap after 22 s.
+  This is cluster request w3. Rank $\le4$ is 9-dimensional, and a 2-dim component there needs the two functions on
+  $\mathbb C^3$ to share a factor.
 - **(d) Special points of the tested strata.** Examples: the $\theta$-fixed rank-4 components, the Killing and resonant
-  families, and $\mathcal B_3^a$ and $\mathcal B_2$ at non-generic $\kappa$.
+  families, and $\mathcal B_3^a$, $\mathcal B_3^b$ and $\mathcal B_2$ at non-generic $\kappa$.
 - **(e) Inside the polar locus at special $\kappa_{\rm low}$.** There the $m$-fibres are lines or planes, so
   $\Pi$-based counting does not apply.
 - **Ends.** Because of §2.3, an analytic argument at infinity would have to treat the two cylinder ends.
@@ -238,6 +245,16 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
   - **Non-unit cut:** a candidate jumped fibre, to be confirmed with a second prime and a second engine.
   - **Memory cap at 60 GB:** the stratum stays untested; do not rerun larger without asking.
 
+- **w3**, jobs 32250328 ($p=65521$) and 32250332 ($p=65519$), submitted around 12:21 with a 12 h limit
+  (`work/genrank4.py`, `cluster/README.md`). Each run:
+  - plants a random non-symmetric $(\kappa,P)$ with rank $J\le4$: 14 equations in 14 unknowns, the left kernel and
+    five low constants, with $\eta$ free;
+  - runs `corank2_higher` and the 15 cuts.
+
+  **What w3 decides:**
+  - **`dim1: True` and unit cuts:** generic off-$\theta$ rank-4 points are not in $\mathcal E_0$.
+  - **A common factor, or a non-unit cut:** a candidate.
+
 ## 7. Ideas not pursued
 
 - **Compute $\Sigma_4^\theta$**, expected to be finitely many $\kappa$ up to scaling. Then test the sextic and the
@@ -250,7 +267,6 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
   This makes about 37 unknowns, too large for 3 GB; it could go to the cluster. If the set is empty over
   $\overline{\mathbb F}_p$ at two primes, then no 2-dim component passes through a $\theta$-fixed point of rank 5.
 - **Off $\theta$, compute $\Sigma_3$** in the same way, after w2 (non-symmetric; heavier).
-- **Plant rank $\le4$ off $\theta$** (6 conditions) and run `corank2_higher` and the cuts.
 - **The plane test (`planeh.py`) on the cluster.** It would detect components of $\mathcal E_0$ that dominate
   $(\kappa_{\rm low},m)$.
 - **Next-order ends analysis** along the cylinders $\eta\approx u(u+v)$ and $\eta\approx-v(u+v)$ with $a=o(u)$.
@@ -264,7 +280,7 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
   - `local_test`, `ls_test` (Lyapunov–Schmidt to any order);
   - `corank2_test`, `corank2_higher` (rank 4, orders 2-3).
 - Planting:
-  - `work/polar.py` ($\mathcal B_3^a$, $\mathcal B_2$);
+  - `work/polar.py` ($\mathcal B_3^a$, $\mathcal B_3^b$, $\mathcal B_2$);
   - `work/fixrank4.py` ($\theta$-fixed rank $J_+\le2$; `KILLING=1` for symmetric Killing);
   - `work/fixoddr4.py` (rank $J_-\le1$);
   - `work/fixq0.py` ($\theta$-fixed $q\equiv0$);

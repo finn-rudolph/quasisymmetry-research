@@ -1,0 +1,8 @@
+generators at P: [0, 0, 0, 0, 0, 0]
+CONTROL (R0,R1,R2,R3,DR1) pair (t,c) = (52371, 16563): NOTUNIT  2.9 s; peak 0.09 GB; basis 927, vdim 2300, lm ('zg0^1*d^1', 'd^4*a^1', 'zg0^1*a^5', 'd^2*a^4', 'zg0^2*a^4', 'd^3*a^3', 'zg0^3*a^3', 'd^2*a^2*u^3', 'zg0^2*a^2*u^3', 'd^3*a^1*u^3', 'zg0^1*a^4*u^2', 'd^2*a^3*u^2')
+REAL    (all six)         pair (t,c) = (52371, 16563): UNIT  1.2 s; peak 0.25 GB
+CONTROL (R0,R1,R2,R3,DR1) pair (t,a) = (21359, 12932): NOTUNIT  12.9 s; peak 0.57 GB; basis 1411, vdim 2896, lm ('zg0^1*c^1*d^1', 'zg0^2*c^3*u^1', 'c^4*d^2', 'zg0^2*d^4*u^1', 'zg0^2*d^5', 'zg0^2*c^5', 'c^4*d^1*u^3', 'c^1*d^5*u^2', 'c^2*d^4*u^2', 'c^3*d^3*u^2', 'c^5*d^1*u^2', 'c^2*d^5*u^1')
+REAL    (all six)         pair (t,a) = (21359, 12932): UNIT  7.0 s; peak 0.45 GB
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 3 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)
+# the (u,v) control cut exceeded the 3 GB workstation cap (the cut of a surface has many points); 2 of 2 finished control cuts are NOT UNIT (vdim 2300, 2896), the real system is UNIT on the same cuts

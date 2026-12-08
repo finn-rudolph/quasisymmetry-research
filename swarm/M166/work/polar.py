@@ -3,6 +3,7 @@
 Modes:
   a   : B_3^a, Da = 0 (c = (hF - a^2)/(2 dl t)), Db != 0; P in Z(kappa) needs r in Im A (one condition, solved for eta);
         the high constants then form an affine line: a random point of it.
+  b   : B_3^b, Db = 0 (d = (b^2 - hF)/(2 dl t), b = a + dl t), Da != 0; as in a.
   b2  : B_2, Da = Db = 0 (a = c + d - dl t/2, hF = a^2 + 2 dl t c); report rank A, then as in a.
 Usage: swarm/sw run M166 swarm/M166/work/polar.py MODE SEED [p] [run]   (run = 1: also the 15 pairs)
 """
@@ -64,12 +65,15 @@ def main():
         dl, t = low["dl"], P["t"]
         if mode == "a":
             P["c"] = (low["hF"] - P["a"] ** 2) * L.inv(2 * dl * t, p) % p
+        elif mode == "b":
+            b = (P["a"] + dl * t) % p
+            P["d"] = (b * b - low["hF"]) * L.inv(2 * dl * t, p) % p
         elif mode == "b2":
             P["a"] = (P["c"] + P["d"] - dl * t * L.inv(2, p)) % p
             low["hF"] = (P["a"] ** 2 + 2 * dl * t * P["c"]) % p
         else:
-            raise SystemExit("mode a or b2")
-        if P["c"] == 0:
+            raise SystemExit("mode a, b or b2")
+        if P["c"] == 0 or P["d"] == 0:
             continue
         Da = (low["hF"] - P["a"] ** 2 - 2 * dl * t * P["c"]) % p
         b = (P["a"] + dl * t) % p
