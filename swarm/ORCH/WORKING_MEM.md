@@ -16,14 +16,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   amendments through the statement writer): the user, 8 Dec: rules wait for tomorrow. Lean toolchain installed
   (the user's go): HOWTO, Lean.
 - **M166** (the (T0) probe) ENDED 13:54 (`swarm/M166/result.md`): no jumped fibre at any tested stratum point (CLAIM),
-  E_0 reduced to jet strata (ARGUMENT). Referee running since 13:55 (Opus xhigh, cores 0-7, 4 GB). Cluster w1, w2, w3
-  pending: when they end, `cluster_out.py`, then the referee's addendum. Duo session expired at 13:55 (asked).
+  E_0 reduced to jet strata (ARGUMENT). Referee running since 13:55 (Opus xhigh, cores 0-7, 4 GB). Cluster: w1 done (28 tasks unit,
+  two primes), w2 NO ANSWER (60 GB cap, both; larger rerun only with the user), both sent to the referee 13:58; w3 running.
 - **R18** closed 7 Dec 22:59; M163 ended and reviewed (`rounds/R19/LANES.md`); S4 ended 09:57
   (`rounds/R19/strategy/strategy.tex`; candidates S4-1 to S4-6). Leftovers and merge items: `rounds/R19/LANES.md`,
   Open items carried over.
-- **Cores:** 0-7 M166's referee, 8-15 free, 16-19 the orchestrator's. Cluster: Duo session renewed 10:29. Jobs (`rounds/R19/JOBS.md`): M166/w1 32245969 (running
-  since about 11:49), M166/w2 32248674, 32248675 and w3 32250328, 32250332 (12 h limits; may outlast the lane:
-  then to its referee).
+- **Cores:** 0-7 M166's referee, 8-15 free, 16-19 the orchestrator's. Cluster: Duo session renewed 10:29. Duo renewed again 13:56. Jobs (`rounds/R19/JOBS.md`): M166/w3 32250328, 32250332 running (12 h
+  limits; to the referee when they end); w1, w2 ended.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).

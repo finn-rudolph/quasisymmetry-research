@@ -1,0 +1,20 @@
+cluster_out.py copy of job 32245969 (request M166/w1), 12-08 13:57 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32245969|M166-w1|mit_preemptable|COMPLETED|0:0|00:08:15|03:00:00|2026-12-08T13:03:47|2026-12-08T13:12:02|1|node2803|28|100G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M166/w1/slurm-%j.out
+32245969.batch|batch||COMPLETED|0:0|00:08:15||2026-12-08T13:03:47|2026-12-08T13:12:02||node2803|28||31605536K||
+32245969.extern|extern||COMPLETED|0:0|00:08:15||2026-12-08T13:03:47|2026-12-08T13:12:02||node2803|28||||
+
+== Slurm log slurm-32245969.out (1119 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M166/w1/slurm-32245969.out
+host node2803 job 32245969 restart 1 start 2026-12-08T13:03:50-05:00 checkout 55ef2e3f: M166_THREADS=1 M166_MAXGB=3.5 bash qslib/cluster/run_slices.sh -l swarm/M166/cluster/tasks_w1.txt -o ../out/M166/w1 -x txt -t 5400 -- python swarm/M166/work/task.py
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2803: 14 CPUs are second threads of a core already in the allocation: workers beyond 14 share cores (sbatch --hint=nomultithread asks for whole cores)
+pin: layout node2803: 28 CPUs, 14 cores, numa_balancing 1
+pin: layout node2803: NUMA node 0: 28 of our CPUs, memory 1007 GB
+pin: PIN WARNING node2803: 14 CPUs are second threads of a core already in the allocation: workers beyond 14 share cores (sbatch --hint=nomultithread asks for whole cores)
+pin: workers pinned, slot order 24 26 28 30 32 34 36 38 40 42 44 46 48 50 88 90 92 94 96 98 100 102 104 106 108 110 112 114
+run_slices: 28 tasks, 3 done before, 28 workers, out ../out/M166/w1, start 2026-12-08T13:03:51-05:00
+run_slices: 28 of 28 tasks done, end 2026-12-08T13:12:02-05:00
+rc=0 end 2026-12-08T13:12:02-05:00
+

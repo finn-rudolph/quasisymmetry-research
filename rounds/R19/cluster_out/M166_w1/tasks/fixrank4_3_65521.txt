@@ -1,0 +1,29 @@
+  | attempt 0: 12 equations, terms [7, 17, 10, 26, 10, 26, 16, 41, 10, 26, 10, 26], degrees [3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 4, 5]; build 5.9 s
+  | SOLUTIONS (solve, dimension 0, degree 40); input sha256 8924371666eb7e7b; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 0.0 s; peak 0.07 GB
+  |   40 solutions (with multiplicity 40); Galois orbit degrees [1, 4, 8, 9, 18]; F_p-rational: 1
+  |   solution: {'zg0': 62182, 'u': 32162, 'lGG': 26075, 'hFFF': 29659, 'mFFF': 9288, 'mFGG': 48635, 'hFFFF': 54096, 'k2': 2387, 'k3': 37930}
+  | KAPPA dl=15596 hF=38840 hFF=35667 hFFF=29659 hFFFF=54096 omF=8548 omG=0 lFF=60028 lFG=0 lGG=26075 mFFF=9288 mFFG=0 mFGG=48635 mGGG=0
+  | P t=31068 c=41008 d=24513 a=28394 u=32162 v=33359 e=0
+  |   generators at P: [0, 0, 0, 0, 0, 0]; rank J = 4
+STRATUM fixrank4 seed 3 p 65521
+KAPPA dl=15596 hF=38840 hFF=35667 hFFF=29659 hFFFF=54096 omF=8548 omG=0 lFF=60028 lFG=0 lGG=26075 mFFF=9288 mFFG=0 mFGG=48635 mGGG=0
+P t=31068 c=41008 d=24513 a=28394 u=32162 v=33359 e=0
+LOCAL rank J = 4
+LOCAL two quadrics on the 3-dim kernel: common factor 1 -> dim_P Z = 1
+generators mod 65521 built in 0.3 s; terms [369, 1078, 1072, 2698, 2678, 2671]
+RESULT pair (t,c) = (5942, 49516): UNIT  [1.9 s; peak 0.10 GB]
+RESULT pair (t,d) = (54904, 22706): UNIT  [1.9 s; peak 0.10 GB]
+RESULT pair (t,a) = (27291, 26367): UNIT  [9.5 s; peak 0.28 GB]
+RESULT pair (t,u) = (32732, 49423): UNIT  [12.9 s; peak 0.36 GB]
+RESULT pair (t,v) = (55049, 60715): UNIT  [13.2 s; peak 0.36 GB]
+RESULT pair (c,d) = (20400, 19738): UNIT  [2.3 s; peak 0.10 GB]
+RESULT pair (c,a) = (3218, 22188): UNIT  [8.1 s; peak 0.27 GB]
+RESULT pair (c,u) = (57379, 18054): UNIT  [14.0 s; peak 0.38 GB]
+RESULT pair (c,v) = (13535, 24021): UNIT  [13.3 s; peak 0.33 GB]
+RESULT pair (d,a) = (4696, 10353): UNIT  [8.1 s; peak 0.29 GB]
+RESULT pair (d,u) = (27322, 7681): UNIT  [13.4 s; peak 0.33 GB]
+RESULT pair (d,v) = (61122, 27697): UNIT  [14.1 s; peak 0.40 GB]
+RESULT pair (a,u) = (49091, 53149): UNIT  [72.6 s; peak 1.73 GB]
+RESULT pair (a,v) = (42216, 45645): UNIT  [70.9 s; peak 1.74 GB]
+RESULT pair (u,v) = (1599, 48604): UNIT  [78.9 s; peak 1.34 GB]
+SUMMARY fixrank4 seed 3 p 65521: all 15 cuts UNIT

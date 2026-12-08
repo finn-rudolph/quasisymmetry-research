@@ -1,0 +1,29 @@
+  | attempt 0: 26 equations, terms [9, 13, 13, 22, 15, 15, 21, 22, 21, 22, 35, 33, 33, 32, 32, 31, 88, 91, 91, 56, 55, 54, 34, 232, 280, 203], degrees [3, 4, 4, 5, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 5, 5, 5, 4, 7, 7, 7]; build 8.6 s
+  | SOLUTIONS (solve, dimension 0, degree 1373); input sha256 cd87f8c7e724c27d; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 116.7 s; peak 0.64 GB
+  |   1373 solutions (with multiplicity 1373); Galois orbit degrees [1, 1, 4, 13, 15, 16, 21, 91, 110, 518, 583]; F_p-rational: 2
+  |   solution: {'zg0': 9432, 'u': 45020, 'lGG': 51656, 'lFF': 1936, 'hFFF': 2812, 'mFFF': 35809, 'mFGG': 55633, 'hFFFF': 27493, 'x1': 43343, 'y1': 31931, 'x2': 41195, 'y2': 65233, 'l1': 51675, 'l2': 12338, 'l3': 65202, 'l4': 17366, 'l5': 34490}
+  | KAPPA dl=8806 hF=37304 hFF=55538 hFFF=2812 hFFFF=27493 omF=52578 omG=0 lFF=1936 lFG=0 lGG=51656 mFFF=35809 mFFG=0 mFGG=55633 mGGG=0
+  | P t=16717 c=7728 d=57791 a=38405 u=45020 v=20499 e=0
+  |   generators at P: [0, 0, 0, 0, 0, 0]; rank J = 5
+STRATUM fixq0 seed 1 p 65519
+KAPPA dl=8806 hF=37304 hFF=55538 hFFF=2812 hFFFF=27493 omF=52578 omG=0 lFF=1936 lFG=0 lGG=51656 mFFF=35809 mFFG=0 mFGG=55633 mGGG=0
+P t=16717 c=7728 d=57791 a=38405 u=45020 v=20499 e=0
+LOCAL rank J = 5
+LOCAL Lyapunov-Schmidt: first nonzero order 4 (l.e_j, j = 2.. : [0, 0, 60590]) -> dim_P Z = 1
+generators mod 65519 built in 0.3 s; terms [369, 1078, 1072, 2698, 2678, 2671]
+RESULT pair (t,c) = (19691, 39897): UNIT  [1.8 s; peak 0.10 GB]
+RESULT pair (t,d) = (31322, 18365): UNIT  [2.0 s; peak 0.10 GB]
+RESULT pair (t,a) = (32419, 23923): UNIT  [10.1 s; peak 0.28 GB]
+RESULT pair (t,u) = (1878, 17750): UNIT  [13.4 s; peak 0.36 GB]
+RESULT pair (t,v) = (52070, 18879): UNIT  [12.6 s; peak 0.36 GB]
+RESULT pair (c,d) = (55975, 28502): UNIT  [2.7 s; peak 0.10 GB]
+RESULT pair (c,a) = (10560, 3149): UNIT  [8.8 s; peak 0.27 GB]
+RESULT pair (c,u) = (37914, 53536): UNIT  [15.2 s; peak 0.39 GB]
+RESULT pair (c,v) = (2855, 43904): UNIT  [13.1 s; peak 0.33 GB]
+RESULT pair (d,a) = (16263, 14581): UNIT  [8.1 s; peak 0.30 GB]
+RESULT pair (d,u) = (12550, 50327): UNIT  [12.9 s; peak 0.33 GB]
+RESULT pair (d,v) = (35057, 35174): UNIT  [13.4 s; peak 0.40 GB]
+RESULT pair (a,u) = (35377, 49555): UNIT  [68.6 s; peak 1.73 GB]
+RESULT pair (a,v) = (20781, 5599): UNIT  [67.0 s; peak 1.74 GB]
+RESULT pair (u,v) = (16520, 62384): UNIT  [42.6 s; peak 1.34 GB]
+SUMMARY fixq0 seed 1 p 65519: all 15 cuts UNIT

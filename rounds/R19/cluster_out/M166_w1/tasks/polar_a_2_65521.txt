@@ -1,0 +1,27 @@
+  | attempt 0: Da = 0, Db = 40901, rank B = 5 (rank A = 3); left kernel supports [[1, 5]]
+  |   consistency polynomials in ('e',): degrees [(3,)]
+  |   eta root 22800; solution space of the high constants: dim 1; generators at P: [0, 0, 0, 0, 0, 0]
+  | KAPPA dl=62655 hF=56565 hFF=62117 hFFF=50756 hFFFF=20195 omF=55644 omG=3707 lFF=6003 lFG=5563 lGG=23663 mFFF=56337 mFFG=32291 mFGG=26524 mGGG=9333
+  | P t=54756 c=15252 d=48233 a=53017 u=43892 v=55957 e=22800
+  | prep 5.5 s
+STRATUM polar_a seed 2 p 65521
+KAPPA dl=62655 hF=56565 hFF=62117 hFFF=50756 hFFFF=20195 omF=55644 omG=3707 lFF=6003 lFG=5563 lGG=23663 mFFF=56337 mFFG=32291 mFGG=26524 mGGG=9333
+P t=54756 c=15252 d=48233 a=53017 u=43892 v=55957 e=22800
+LOCAL rank J = 6
+generators mod 65521 built in 0.4 s; terms [479, 1414, 1405, 3612, 3545, 3540]
+RESULT pair (t,c) = (9653, 33464): UNIT  [1.6 s; peak 0.10 GB]
+RESULT pair (t,d) = (33511, 23960): UNIT  [1.5 s; peak 0.11 GB]
+RESULT pair (t,a) = (9151, 9665): UNIT  [8.9 s; peak 0.28 GB]
+RESULT pair (t,u) = (16761, 15269): UNIT  [13.1 s; peak 0.36 GB]
+RESULT pair (t,v) = (18259, 61457): UNIT  [12.8 s; peak 0.36 GB]
+RESULT pair (c,d) = (65203, 43541): UNIT  [2.5 s; peak 0.13 GB]
+RESULT pair (c,a) = (6274, 24961): UNIT  [10.1 s; peak 0.28 GB]
+RESULT pair (c,u) = (22169, 7430): UNIT  [12.6 s; peak 0.40 GB]
+RESULT pair (c,v) = (14925, 17885): UNIT  [14.7 s; peak 0.38 GB]
+RESULT pair (d,a) = (7377, 28397): UNIT  [8.4 s; peak 0.30 GB]
+RESULT pair (d,u) = (4436, 3478): UNIT  [14.6 s; peak 0.36 GB]
+RESULT pair (d,v) = (31101, 45139): UNIT  [13.9 s; peak 0.42 GB]
+RESULT pair (a,u) = (39202, 24618): UNIT  [87.5 s; peak 1.88 GB]
+RESULT pair (a,v) = (51332, 60678): UNIT  [74.7 s; peak 1.75 GB]
+RESULT pair (u,v) = (41467, 39138): UNIT  [95.1 s; peak 1.77 GB]
+SUMMARY polar_a seed 2 p 65521: all 15 cuts UNIT

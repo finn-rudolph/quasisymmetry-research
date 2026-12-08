@@ -1,0 +1,36 @@
+  | attempt 0: Da = 0, Db = 0, rank B = 4 (rank A = 2); left kernel supports [[4], [5]]
+  |   consistency polynomials in ('e', 'u'): degrees [(3, 5), (3, 5)]
+  |   resultant in u: degree 14
+  |   no common root in F_p; next attempt
+  | attempt 1: Da = 0, Db = 0, rank B = 4 (rank A = 2); left kernel supports [[4], [5]]
+  |   consistency polynomials in ('e', 'u'): degrees [(3, 5), (3, 5)]
+  |   resultant in u: degree 14
+  |   no common root in F_p; next attempt
+  | attempt 2: Da = 0, Db = 0, rank B = 4 (rank A = 2); left kernel supports [[4], [5]]
+  |   consistency polynomials in ('e', 'u'): degrees [(3, 5), (3, 5)]
+  |   resultant in u: degree 14
+  |   eta root 37112; solution space of the high constants: dim 2; generators at P: [0, 0, 0, 0, 0, 0]
+  | KAPPA dl=47384 hF=21806 hFF=65197 hFFF=12884 hFFFF=23857 omF=33363 omG=62220 lFF=24384 lFG=35664 lGG=61323 mFFF=59088 mFFG=22708 mFGG=9130 mGGG=1799
+  | P t=29154 c=32904 d=17580 a=56298 u=60957 v=57085 e=37112
+  | prep 7.0 s
+STRATUM polar_b2 seed 2 p 65521
+KAPPA dl=47384 hF=21806 hFF=65197 hFFF=12884 hFFFF=23857 omF=33363 omG=62220 lFF=24384 lFG=35664 lGG=61323 mFFF=59088 mFFG=22708 mFGG=9130 mGGG=1799
+P t=29154 c=32904 d=17580 a=56298 u=60957 v=57085 e=37112
+LOCAL rank J = 6
+generators mod 65521 built in 0.4 s; terms [479, 1414, 1405, 3612, 3546, 3540]
+RESULT pair (t,c) = (9653, 33464): UNIT  [1.9 s; peak 0.10 GB]
+RESULT pair (t,d) = (33511, 23960): UNIT  [1.8 s; peak 0.10 GB]
+RESULT pair (t,a) = (9151, 9665): UNIT  [9.6 s; peak 0.28 GB]
+RESULT pair (t,u) = (16761, 15269): UNIT  [13.0 s; peak 0.36 GB]
+RESULT pair (t,v) = (18259, 61457): UNIT  [13.0 s; peak 0.36 GB]
+RESULT pair (c,d) = (65203, 43541): UNIT  [2.4 s; peak 0.13 GB]
+RESULT pair (c,a) = (6274, 24961): UNIT  [10.2 s; peak 0.28 GB]
+RESULT pair (c,u) = (22169, 7430): UNIT  [13.9 s; peak 0.40 GB]
+RESULT pair (c,v) = (14925, 17885): UNIT  [14.9 s; peak 0.38 GB]
+RESULT pair (d,a) = (7377, 28397): UNIT  [8.6 s; peak 0.30 GB]
+RESULT pair (d,u) = (4436, 3478): UNIT  [15.3 s; peak 0.36 GB]
+RESULT pair (d,v) = (31101, 45139): UNIT  [12.6 s; peak 0.41 GB]
+RESULT pair (a,u) = (39202, 24618): UNIT  [82.2 s; peak 1.96 GB]
+RESULT pair (a,v) = (51332, 60678): UNIT  [72.1 s; peak 1.75 GB]
+RESULT pair (u,v) = (41467, 39138): UNIT  [108.5 s; peak 1.77 GB]
+SUMMARY polar_b2 seed 2 p 65521: all 15 cuts UNIT

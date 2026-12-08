@@ -1,0 +1,19 @@
+STRATUM ff seed 1 p 65521
+KAPPA dl=59279 hF=0 hFF=0 hFFF=0 hFFFF=0 omF=4 omG=34148 lFF=65517 lFG=62746 lGG=34350 mFFF=8 mFFG=8325 mFGG=59163 mGGG=18072
+generators mod 65521 built in 4.0 s; terms [360, 1090, 1082, 2754, 2732, 2727]
+RESULT pair (t,c) = (19691, 39897): UNIT  [1.1 s; peak 0.08 GB]
+RESULT pair (t,d) = (31322, 18365): UNIT  [1.1 s; peak 0.08 GB]
+RESULT pair (t,a) = (32419, 23923): UNIT  [7.6 s; peak 0.31 GB]
+RESULT pair (t,u) = (1878, 17750): UNIT  [11.4 s; peak 0.35 GB]
+RESULT pair (t,v) = (52070, 18879): UNIT  [11.8 s; peak 0.35 GB]
+RESULT pair (c,d) = (55975, 28502): UNIT  [1.6 s; peak 0.09 GB]
+RESULT pair (c,a) = (10560, 3149): UNIT  [10.3 s; peak 0.28 GB]
+RESULT pair (c,u) = (37914, 53536): UNIT  [12.5 s; peak 0.36 GB]
+RESULT pair (c,v) = (2855, 43904): UNIT  [12.1 s; peak 0.33 GB]
+RESULT pair (d,a) = (16263, 14581): UNIT  [8.2 s; peak 0.28 GB]
+RESULT pair (d,u) = (12550, 50327): UNIT  [12.5 s; peak 0.33 GB]
+RESULT pair (d,v) = (35057, 35174): UNIT  [12.5 s; peak 0.36 GB]
+RESULT pair (a,u) = (35377, 49555): UNIT  [80.9 s; peak 1.86 GB]
+RESULT pair (a,v) = (20781, 5599): UNIT  [70.9 s; peak 1.67 GB]
+RESULT pair (u,v) = (16520, 62384): UNIT  [96.0 s; peak 1.90 GB]
+SUMMARY ff seed 1 p 65521: all 15 cuts UNIT
