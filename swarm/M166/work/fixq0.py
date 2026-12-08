@@ -104,7 +104,7 @@ def main():
         tmp = os.environ.get("TMPDIR", "/tmp")
         path = os.path.join(tmp, "m166_fixq0_%d_%d.ms" % (seed, os.getpid()))
         msolve.write_input(path, eqs, p, UNK, guards=[g["u"]])
-        r = msolve.run_msolve(path, timeout=int(os.environ.get("TMO", "1500")), mode="solve", param=1, threads=4,
+        r = msolve.run_msolve(path, timeout=int(os.environ.get("TMO", "1500")), mode="solve", param=1, threads=int(os.environ.get("M166_THREADS", "4")),
                               max_rss_gb=2.8)
         print(r.summary(), flush=True)
         ans = r.answer

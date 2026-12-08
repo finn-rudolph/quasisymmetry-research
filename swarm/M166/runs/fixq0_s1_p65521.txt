@@ -1,0 +1,7 @@
+attempt 0: 26 equations, terms [9, 13, 13, 22, 15, 15, 21, 22, 21, 22, 35, 33, 33, 32, 32, 31, 88, 91, 91, 56, 55, 54, 34, 232, 280, 203], degrees [3, 4, 4, 5, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 5, 5, 5, 4, 7, 7, 7]; build 8.4 s
+SOLUTIONS (solve, dimension 0, degree 1373); input sha256 2fe2e526b23bc271; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 60.2 s; peak 0.71 GB
+  1373 solutions (with multiplicity 1373); Galois orbit degrees [1, 1, 1, 2, 3, 13, 16, 24, 54, 1258]; F_p-rational: 3
+  solution: {'zg0': 8862, 'u': 34461, 'lGG': 19450, 'lFF': 59776, 'hFFF': 7235, 'mFFF': 51451, 'mFGG': 11421, 'hFFFF': 29828, 'x1': 16763, 'y1': 16519, 'x2': 9923, 'y2': 30939, 'l1': 29212, 'l2': 52440, 'l3': 39403, 'l4': 28249, 'l5': 52564}
+KAPPA dl=8806 hF=37304 hFF=55538 hFFF=7235 hFFFF=29828 omF=52578 omG=0 lFF=59776 lFG=0 lGG=19450 mFFF=51451 mFFG=0 mFGG=11421 mGGG=0
+P t=16717 c=7728 d=57793 a=40653 u=34461 v=31060 e=0
+  generators at P: [0, 0, 0, 0, 0, 0]; rank J = 5

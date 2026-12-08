@@ -1,0 +1,17 @@
+# workstation test of w1 (exact command, one task, M166_PAIRS=tc,ta, -n 1, .venv python): 11:41-11:43, 8 Dec
+  | attempt 0: 26 equations, terms [9, 13, 13, 22, 15, 15, 21, 22, 21, 22, 35, 33, 33, 32, 32, 31, 88, 91, 91, 56, 55, 54, 34, 232, 280, 203], degrees [3, 4, 4, 5, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 5, 5, 5, 4, 7, 7, 7]; build 8.4 s
+  | SOLUTIONS (solve, dimension 0, degree 1373); input sha256 c4fa744856db5902; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 106.4 s; peak 0.65 GB
+  |   1373 solutions (with multiplicity 1373); Galois orbit degrees [1, 4, 5, 19, 21, 26, 85, 205, 222, 785]; F_p-rational: 1
+  |   solution: {'zg0': 2253, 'u': 16024, 'lGG': 11765, 'lFF': 21122, 'hFFF': 5092, 'mFFF': 35335, 'mFGG': 53616, 'hFFFF': 11253, 'x1': 18333, 'y1': 24798, 'x2': 56452, 'y2': 15659, 'l1': 1777, 'l2': 46236, 'l3': 62532, 'l4': 43387, 'l5': 57500}
+  | KAPPA dl=62655 hF=56565 hFF=62117 hFFF=5092 hFFFF=11253 omF=55644 omG=0 lFF=21122 lFG=0 lGG=11765 mFFF=35335 mFFG=0 mFGG=53616 mGGG=0
+  | P t=5563 c=23663 d=41858 a=43738 u=16024 v=49497 e=0
+  |   generators at P: [0, 0, 0, 0, 0, 0]; rank J = 5
+STRATUM fixq0 seed 2 p 65521
+KAPPA dl=62655 hF=56565 hFF=62117 hFFF=5092 hFFFF=11253 omF=55644 omG=0 lFF=21122 lFG=0 lGG=11765 mFFF=35335 mFFG=0 mFGG=53616 mGGG=0
+P t=5563 c=23663 d=41858 a=43738 u=16024 v=49497 e=0
+LOCAL rank J = 5
+LOCAL Lyapunov-Schmidt: first nonzero order 4 (l.e_j, j = 2.. : [0, 0, 39749]) -> dim_P Z = 1
+generators mod 65521 built in 0.3 s; terms [369, 1078, 1072, 2698, 2677, 2671]
+RESULT pair (t,c) = (9653, 33464): UNIT  [2.0 s; peak 0.11 GB]
+RESULT pair (t,a) = (33511, 23960): UNIT  [9.5 s; peak 0.29 GB]
+SUMMARY fixq0 seed 2 p 65521: all 15 cuts UNIT

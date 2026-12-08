@@ -19,6 +19,7 @@ import flint  # noqa: E402
 from qslib import msolve  # noqa: E402
 
 UNK = ("u", "lGG", "hFFF", "mFFF", "mFGG", "hFFFF", "k2", "k3")
+UNK_K = ("lGG", "mFGG", "hFF", "lFF", "hFFF", "mFFF", "hFFFF", "k2", "k3", "u")   # Killing mode (u fixed below)
 
 
 def fix_restrict(f, names, num, p, ctx):
@@ -55,6 +56,10 @@ def main():
     p = int(sys.argv[2]) if len(sys.argv) > 2 else 65521
     run = len(sys.argv) > 3 and sys.argv[3] == "1"
     nmax = int(sys.argv[4]) if len(sys.argv) > 4 else 1
+    killing = os.environ.get("KILLING") == "1"
+    global UNK
+    if killing:
+        UNK = UNK_K
     rnd = random.Random(seed)
     t00 = time.time()
     S, R = L.sym()
@@ -63,13 +68,24 @@ def main():
     ctx = flint.nmod_mpoly_ctx.get(UNK, ordering=flint.Ordering.degrevlex, modulus=p)
     g = dict(zip(UNK, ctx.gens()))
     for attempt in range(20):
-        num = {k: rnd.randrange(1, p) for k in L.LOW if k != "lGG"}
+        num = {k: rnd.randrange(1, p) for k in L.LOW if k not in UNK}
         for k in ("omG", "lFG"):
             num[k] = 0
         num["mFFG"] = 0; num["mGGG"] = 0
         num["t"] = rnd.randrange(1, p); num["c"] = rnd.randrange(1, p)
         dl = num["dl"]
         eqs = []
+        if killing:
+            # symmetric Killing point: a = -dl t/2 (on Fix), hF = a^2 + 2 dl t c, u = -sigma, sigma = dl t + 4c
+            a0 = (-dl * num["t"] * L.inv(2, p)) % p
+            num["hF"] = (a0 * a0 + 2 * dl * num["t"] * num["c"]) % p
+            sig = (dl * num["t"] + 4 * num["c"]) % p
+            for xx in ("u", "e"):
+                fx = S.field[xx]
+                fz = fix_restrict(fx[0], names, num, p, ctx)
+                if fz != 0:
+                    eqs.append(fz)
+            eqs.append(g["u"] + sig)
         for k in L.NAMES:
             f = R[k][0]
             eqs.append(fix_restrict(f, names, num, p, ctx))
@@ -84,7 +100,7 @@ def main():
         tmp = os.environ.get("TMPDIR", "/tmp")
         path = os.path.join(tmp, "m166_fixr4_%d_%d.ms" % (seed, os.getpid()))
         msolve.write_input(path, eqs, p, UNK, guards=[g["u"]])
-        r = msolve.run_msolve(path, timeout=900, mode="solve", param=1, threads=4, max_rss_gb=2.8)
+        r = msolve.run_msolve(path, timeout=900, mode="solve", param=1, threads=int(os.environ.get("M166_THREADS", "4")), max_rss_gb=float(os.environ.get("M166_MAXGB", "2.8")))
         print(r.summary(), flush=True)
         ans = r.answer
         if not ans.ok:
@@ -108,9 +124,9 @@ def main():
                 sol[x] = int(cf[0]) if isinstance(cf, (list, tuple)) else int(cf)
             print("  solution:", sol)
             kap = {k: num[k] for k in L.CONST if k in num}
-            kap["lGG"] = sol["lGG"]
-            for k in ("hFFF", "mFFF", "mFGG", "hFFFF"):
-                kap[k] = sol[k]
+            for k in UNK:
+                if k in L.CONST:
+                    kap[k] = sol[k]
             P = {"t": num["t"], "c": num["c"], "d": (-num["c"]) % p, "a": (-dl * num["t"] * L.inv(2, p)) % p,
                  "u": sol["u"], "v": (-sol["u"]) % p, "e": 0}
             chk = L.check_point(kap, P, p)

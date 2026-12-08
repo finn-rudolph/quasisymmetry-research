@@ -145,7 +145,7 @@ def pair_cut(polys, ctx, x, y, vals, p, timeout=600, threads=4, tag="", maxgb=2.
     tmp = os.environ.get("TMPDIR", "/tmp")
     path = os.path.join(tmp, "m166_%s_%s%s_%d.ms" % (tag, x, y, os.getpid()))
     msolve.write_input(path, out, p, keep, guards=[g] if g is not None else [])
-    run = msolve.run_msolve(path, timeout=timeout, mode="g2", threads=threads, linalg=44, max_rss_gb=maxgb,
+    run = msolve.run_msolve(path, timeout=timeout, mode="g2", threads=threads, linalg=44, max_rss_gb=float(os.environ.get("M166_MAXGB", maxgb)),
                             max_pairs=1000)
     for f in (path, path + ".out"):
         if os.path.exists(f) and not os.environ.get("KEEP"):
@@ -159,8 +159,13 @@ def pair_cut(polys, ctx, x, y, vals, p, timeout=600, threads=4, tag="", maxgb=2.
     return "NOTUNIT", info + "; basis %d, vdim %s, lm %s" % (len(ans.basis), ans.vdim(), ans.leading_monomials()[:12])
 
 
-def all_pairs(kappa, p, seed=1, pairs=PAIRS, timeout=600, threads=4, tag="k", log=print, fix=None):
+def all_pairs(kappa, p, seed=1, pairs=PAIRS, timeout=600, threads=None, tag="k", log=print, fix=None):
     """15 coordinate-pair cuts of Z(kappa) mod p.  fix: {name: residue} cut values instead of random ones."""
+    if threads is None:
+        threads = int(os.environ.get("M166_THREADS", "4"))
+    timeout = int(os.environ.get("M166_PAIR_TIMEOUT", timeout))
+    if os.environ.get("M166_PAIRS"):          # e.g. "tc,ad": a subset of the 15 pairs (tests of the drivers)
+        pairs = [tuple(w) for w in os.environ["M166_PAIRS"].split(",")]
     t0 = time.time()
     ctx, polys = gens_modp(kappa, p)
     log("generators mod %d built in %.1f s; terms %s" % (p, time.time() - t0, [len(f) for f in polys]))
@@ -282,3 +287,118 @@ def _kernel(M, p):
             vec[pj] = (-int(R[i, f])) % p
         basis.append(vec)
     return basis
+
+
+def ls_test(kappa, P, p, kmax=8, seed=1):
+    """Lyapunov-Schmidt test at a point P of Z(kappa) with rank J = 5 (mod p).  C^7 = K + W, K = ker J (dim 2),
+    W = span of the pivot coordinates (a complement); near P, Z(kappa) = {v in K: g(v) = 0} with
+    g(v) = l.N(P + v + w(v)), w(v) in W solving the Im J part.  Along the arc P + s v + s^2 w2 + ... (v a random vector
+    of K) the s^j coefficient of l.N is the degree-j part of g at v, once the lower ones vanish.  A nonzero one gives
+    g != 0, hence dim_P Z(kappa) = 1.  Returns (order of the first nonzero coefficient or None, list of l.e_j)."""
+    ctx, polys = gens_modp(kappa, p)
+    names = ctx.names()
+    pt = [P[n] for n in names]
+    J = [[_ev(f.derivative(i), pt, p) for i in range(7)] for f in polys]
+    M = flint.nmod_mat(J, p)
+    if M.rank() != 5:
+        return ("rank %d" % M.rank(), [])
+    K = _kernel(M, p)
+    l = _kernel(M.transpose(), p)[0]
+    rnd = random.Random(seed)
+    xv, yv = rnd.randrange(1, p), rnd.randrange(1, p)
+    v = [(xv * K[0][i] + yv * K[1][i]) % p for i in range(7)]
+    R, rk = M.rref()
+    piv = []; r = 0
+    for j in range(7):
+        if r < rk and int(R[r, j]) != 0:
+            piv.append(j); r += 1
+    def solve(rhs):
+        aug = flint.nmod_mat([J[i] + [rhs[i] % p] for i in range(6)], p)
+        Ra, ra = aug.rref()
+        pv = []; row = 0
+        for j in range(8):
+            if row < ra and int(Ra[row, j]) != 0:
+                pv.append(j); row += 1
+        assert 7 not in pv, "rhs not in Im J"
+        sol = [0] * 7
+        for i, pj in enumerate(pv):
+            sol[pj] = int(Ra[i, 7])
+        return sol
+    n = kmax + 1
+    coeffs = [[pt[i], v[i]] for i in range(7)]          # series of each coordinate, ascending powers of s
+    seq = []
+    for j in range(2, kmax + 1):
+        ser = [flint.nmod_poly(c, p) for c in coeffs]
+        # powers
+        pw = []
+        for i in range(7):
+            lst = [flint.nmod_poly([1], p)]
+            for e in range(1, 20):
+                lst.append(_trunc(lst[-1] * ser[i], j + 1, p))
+            pw.append(lst)
+        e_j = []
+        for f in polys:
+            tot = flint.nmod_poly([0], p)
+            for ex, co in zip(f.monoms(), f.coeffs()):
+                term = flint.nmod_poly([int(co)], p)
+                for i, e in enumerate(ex):
+                    if e:
+                        term = _trunc(term * pw[i][e], j + 1, p)
+                tot += term
+            cs = tot.coeffs()
+            e_j.append(int(cs[j]) if len(cs) > j else 0)
+            # lower coefficients must vanish (consistency)
+            for jj in range(min(j, len(cs))):
+                assert int(cs[jj]) == 0, ("lower coefficient nonzero", jj)
+        le = sum(l[i] * e_j[i] for i in range(6)) % p
+        seq.append(le)
+        if le:
+            return (j, seq)
+        w = solve([(-x) % p for x in e_j])
+        for i in range(7):
+            coeffs[i] = coeffs[i] + [0] * (j + 1 - len(coeffs[i]))
+            coeffs[i][j] = (coeffs[i][j] + w[i]) % p
+    return (None, seq)
+
+
+def _trunc(f, n, p):
+    cs = f.coeffs()[:n]
+    return flint.nmod_poly([int(c) for c in cs], p) if cs else flint.nmod_poly([0], p)
+
+
+def corank2_test(kappa, P, p):
+    """At a point of Z(kappa) with rank J = 4 (ker J of dim 3, left kernel of dim 2): the two quadratic forms
+    q_i(v) = l_i.N''(v,v) on ker J.  Along any arc P + s^k v + ... in Z, q_1(v) = q_2(v) = 0; if q_1, q_2 have no
+    common factor, V(q_1, q_2) in C^3 is a cone of dimension 1, so dim_P Z(kappa) = 1."""
+    ctx, polys = gens_modp(kappa, p)
+    names = ctx.names()
+    pt = [P[n] for n in names]
+    J = [[_ev(f.derivative(i), pt, p) for i in range(7)] for f in polys]
+    M = flint.nmod_mat(J, p)
+    if M.rank() != 4:
+        return {"rank": M.rank()}
+    K = _kernel(M, p)
+    Ls = _kernel(M.transpose(), p)
+    def dir_der(f, v):
+        tot = f * 0
+        for i in range(7):
+            if v[i] % p:
+                tot += f.derivative(i) * v[i]
+        return tot
+    D1 = [[dir_der(f, k) for k in K] for f in polys]
+    H = [[[_ev(dir_der(D1[n][a], K[b]), pt, p) for b in range(3)] for a in range(3)] for n in range(6)]
+    c3 = flint.nmod_mpoly_ctx.get(("X", "Y", "W"), ordering=flint.Ordering.degrevlex, modulus=p)
+    X = c3.gens()
+    forms = []
+    for l in Ls:
+        f = c3.from_dict({})
+        for a in range(3):
+            for b in range(3):
+                co = sum(l[n] * H[n][a][b] for n in range(6)) % p
+                if co:
+                    f += X[a] * X[b] * co
+        forms.append(f)
+    g = forms[0].gcd(forms[1]) if forms[0] != 0 and forms[1] != 0 else None
+    return {"rank": 4, "forms": [str(f) for f in forms],
+            "common_factor": None if g is None else str(g),
+            "dim1": g is not None and g.total_degree() == 0}

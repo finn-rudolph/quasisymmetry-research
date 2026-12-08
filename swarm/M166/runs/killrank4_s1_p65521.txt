@@ -1,0 +1,9 @@
+attempt 0: 15 equations, terms [3, 6, 2, 13, 30, 21, 54, 21, 54, 35, 90, 26, 69, 26, 69], degrees [1, 2, 1, 3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 4, 5]; build 6.0 s
+SOLUTIONS (solve, dimension 0, degree 5); input sha256 0dab5fb05359dcc8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.07 GB
+  5 solutions (with multiplicity 5); Galois orbit degrees [1, 2, 2]; F_p-rational: 1
+  solution: {'zg0': 38319, 'u': 6713, 'mFGG': 30628, 'hFF': 49371, 'lFF': 50413, 'hFFF': 46257, 'mFFF': 58588, 'hFFFF': 30912, 'k2': 58212, 'k3': 51495, 'lGG': 62988}
+KAPPA dl=8806 hF=1525 hFF=49371 hFFF=46257 hFFFF=30912 omF=55538 omG=0 lFF=50413 lFG=0 lGG=62988 mFFF=58588 mFFG=0 mFGG=30628 mGGG=0
+P t=4136 c=16717 d=48804 a=4030 u=6713 v=58808 e=0
+  generators at P: [0, 0, 0, 0, 0, 0]; rank J = 4
+{'rank': 4, 'forms': ['40535*X^2 + 46639*X*Y + 40535*Y^2 + 17533*X*W + 17533*Y*W + 46010*W^2', '26528*X^2 + 3310*X*Y + 26528*Y^2 + 42748*X*W + 42748*Y*W + 47585*W^2'], 'common_factor': '1', 'dim1': True}
+D(P) = [0, 0, 0, 0, 0, 0, 0]
