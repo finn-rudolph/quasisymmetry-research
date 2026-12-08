@@ -149,7 +149,7 @@ $H_{22}$ (sub-agent reading of `X78/review/cont/wall/own_engine.py`).
      | alt1_R2_finite ($R=2$) | (1) at order 3 | order 3: dim 1. **Order 4: (1) over $\mathbb Q$** (316 s), and mod two primes |
      | alt1_R2_sqrt W2ne1, alt1_R4_3_sqrt | — | **(1) over $\mathbb Q$** at the certificate's orders (289 s, 0.2 s); also mod 32003 |
      | alt1_R2_sqrt W0m1, W0p1 | (1) at the certificate's orders (mod 32003) | not (1) with $H$ to order 9 (dim 7). With the series extended by 6 coefficients and $H$ to order 11: (1) mod 32003, and **over $\mathbb Q$ for both** |
-     | alt1 first-exponent charts (4) | — | unchanged: $H$ enters only through the pivot $R_3[0]\to h_{FFFF}$, which names $\Xi_5$'s leading coefficient (sub-agent reading, not rerun) |
+     | alt1 first-exponent charts (4) | — | unchanged: $H$ enters only through the pivot $R_3[0]\to h_{FFFF}$, which names $\Xi_5$'s leading coefficient (checked on the certificates: no H row in the identities' cofactors; M160 REVIEW verdict 8, ACCEPTED) |
      | alt3_finite | — | not settled: `std` mod $p$ timed out at 180 s; greedy elimination blew up in memory (stopped) |
      | alt3_first_exponent; alternative 2 (pole type (ii), M152 `curve_ii_full.json`) | — | not examined |
    - The extensions are copies of the certificates in `scratch/curve/`, steps dropped: order 4 by
@@ -200,7 +200,7 @@ varying-ratio census is among the parts that go through: rerun without $H_{40}$,
 So (T) with rows 0-8 reduces to one open question. Do the local exclusions of X75's alternatives 1-3 [c398917b]
 hold for the 9-row system, i.e. with $h_{FFFF}$ replaced by a Puiseux series $\Xi_5$ along the leaf? §4 answers
 yes for all six finite alt1 charts (five over $\mathbb Q$, alt1_R1 mod two primes) and for the alt1 first-exponent charts
-(reading). It leaves open alt1_R1 over $\mathbb Q$, alternative 2 (pole type (ii), M152's `curve_ii_full.json`)
+(checked on the certificates, M160 REVIEW verdict 8). It leaves open alt1_R1 over $\mathbb Q$, alternative 2 (pole type (ii), M152's `curve_ii_full.json`)
 and alternative 3. That is the remaining place where the first
 integral $\Xi_5$ might be needed.
 

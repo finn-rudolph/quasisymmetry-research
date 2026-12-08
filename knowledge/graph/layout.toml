@@ -60,7 +60,8 @@ name = "Closed elliptic axes: (N), (N_sigma) (the geometric route, round 13; pro
 note = """(N) is the closed-axis conclusion of Theorems G, G* and (with stellarator symmetry) Theorem 1 without their finite
 inputs. It is proved (round 16) through (T) at h_F != 0, a finite case tree on the level-5 orbit closures; its parts
 are the classes on which it was proved before. The degenerate-axis route is stopped (X62 REVIEW)."""
-groups = ["(N)", "(N) structure", "Area condition", "(R4), (R5)", "(T) tree", "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0",
+groups = ["(N)", "(N) structure", "Area condition", "(R4), (R5)", "(T) tree", "N = 0 structure",
+          "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0",
           "Near-axis (round 3)", "Near-axis pressure"]
 
 [[sections]]
@@ -112,6 +113,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Area condition" = "The area condition and the off-diagonal criterion on flat vacuum tubes (M139, X80; Question A answered by M143)"
 "(R4), (R5)" = "(R4), (R5): the local germ questions at W != 0 ((R4) refuted by P*; (R5) proved for real data at h_F != 0, and on K Kb Q Qb != 0 over C)"
 "(T) tree" = "(T): the case tree at a fixed profile (X78, X83, X84, X86, X88, X89, M154; composed in M142): proved at every profile"
+"N = 0 structure" = "N = 0 seen from the radial family: depths, the boundary function at q, the four-jets (M159, M162, M165)"
 "(N)" = "(N), (N_sigma): no exactly QS vacuum field with a closed elliptic axis (proved; M126 brief; statements/N_closed_axis.md)"
 "Q6 exceptional data" = "Q6: exceptional symmetric data (X17-X23) and exceptional tokamaks of class T (X79)"
 "Q5 class (b)" = "Q5: class (b) on U, rounds 3-5 (magnetic symmetry, rank strata, stage-L conditions, finite type, MHS)"
@@ -484,6 +486,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "920606a2",  # M123's family certificate tools (affcert.py, dixon_wide.c; refcheck.py)
   "b3997828",  # The place lemma: weighted leading forms at a place of a differential function field (M152, M155)
   "eb941ee0",  # M152's certificate checker check.py (format M152/1)
+  "dc6ef8d6",  # M155's certificate checker check.py (format M155/1, commit 4534478)
   "b5a0c4ca",  # M155's certificate checker check.py (format M155/1)
 ]
 "External tools" = [
@@ -583,10 +586,16 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "7f4c1a9f",  # Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1)
   "d5aef20e",  # Level 5 as rational first integrals of the level-<=4 flow X (X73)
   "9229f3d5",  # Genuine rows of the near-axis hierarchy, levels 3-5 (M145 Theorem (H'))
+  "1ca70906",  # Lemma H'': the h_FFFF-free combinations of the level-5 H rows lie in the ideal of rows 0-8 (M160)
+  "6f16da08",  # g and k: the profile on the axis level measured from free fall, log|B| affine in Boozer time (M162)
+  "556a6c5b",  # The 4 in omega_F = 4 comes from C3 at Q = 0: 5 - 1/2 - 1/2 (M162 Prop. 4)
   "5dc10038",  # A stationary metric slope forces constant data (X73 one-slope)
   "4f93b5f8",  # Closed embedded elliptic axes carry the level-<=4 flow X without (III) (X67)
   "9ca6d183",  # The closure functionals and the mean do not detect (III) (X67)
   "4334e3e6",  # The signed tangent projection is not a first-power consequence of level 4 (X67)
+  "5f4242d9",  # No level-4 first-power identity with nonvanishing weight (M161)
+  "47cc635d",  # Periodic solutions near the beta = 0 level-4 helix (M161)
+  "79b92cce",  # Level 5: is Da D(a + delta t) in the ideal of the level-5 rows to the first power? (M161)
   "bb2e13e1",  # Level-3 loop identity and its W -> 0 limit criterion (X60)
   "15799ba1",  # Level-4 regularised limit: the degenerate-axis system without assumed bounds (X60 open question 3)
   "bfab2817",  # Level 3 on the curve of metrics at W != 0: the work term (X63)
@@ -625,6 +634,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "fa5003f0",  # Symmetric level-<=4 solutions at a symmetry point: Fix, a free sign group, Killing points (M128)
   "145cd31a",  # Level 5: orbits are algebraic off E_6, the upper values have dimension <= 4 (X73)
   "58f63063",  # Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73)
+  "cb52114e",  # The complex Q = 0 family carries a 9-row invariant curve that is no 8-row curve (M160)
   "29f45d4d",  # Restrictions on a transcendental level-5 closure (X75, X78)
   "a5f03b8f",  # Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78)
   "051b4d93",  # Level 6 at generic constants: does V(G, D Phi_6) have dimension <= 1? (X78)
@@ -644,6 +654,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "5e09f856",  # No prime with p = 1, 0 < m < 1 on a level-5 invariant threefold (X84, X86)
   "935284c5",  # No prime with p > 1 on a level-5 invariant threefold (X84)
   "866bc8b6",  # N = 0: the generic affine velocity fibre is empty at every profile (X88, X89)
+  "fa81b4a3",  # N = 0 with rows 0-8: the nine h_FFFF-free generators suffice (M160, M165)
+  "cce31876",  # (T_3): no invariant threefold with rows 0-8, at every complex profile (M160)
+  "bb93df15",  # 9-row (T*) on X88's chart: is every invariant set of rows 0-8 a set of equilibria?
   "d25aee00",  # X88's raw-row field D and the eight fixed-profile rows are Laurent in t, c, d (X88 §1)
   "e7997b82",  # No log-regular polar prime with a sub-wall spin pole and moving centre (M154)
   "8deda986",  # No log-regular polar prime on the square-root wall with moving centre at h_F = 0 (M154 first test)
@@ -651,7 +664,18 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "5ffc5ac5",  # Velocities stay finite over finite positions (M146 Lemma A)
   "6ef2d3ad",  # No transversal place of all-large type (M146 Prop. C)
   "090c104e",  # The all-large boundary is empty off Tcd = 0 (M146 Prop. D)
+  "af4f3f91",  # Entry A of the surface case over t = 0: the configurations Lo_s and III_s (M164)
   "6bf976cc",  # (T) and N = 0 with the four genuine rows (M145, X89)
+]
+"N = 0 structure" = [
+  "0d40f6e8",  # Radial depths of X89's rows: depth 0 profile-free, constants at fixed depths (M159, M162)
+  "80f59c90",  # X89's three cases at q are the z-orders 10, 12, infinity of one boundary function (M165 Lemma 12)
+  "1955b97f",  # The first layer at q sees only k, plus a translation (M162 Prop. Q1)
+  "aa9baea1",  # The second layer at q through radial depth 6 sees only g, k, h_FGG and w_GGG (M162 Prop. Q2)
+  "f6a438fe",  # The k = 0 face of X89's minors at q: a rank-2 nuisance in h_FGG, w_GGG, removed by D_* (M162)
+  "5161dee3",  # X89's k-face pair at q is not a coordinate change of a (g, k)-model: h_FGG is a modulus (M162)
+  "9075784b",  # Four-jets at the conic branch points: does the profile act by an h-preserving coordinate change? ...
+  "ba7a3d99",  # N = 0 with seven generators: rows 0, 1, 2, 3, 4, 6, 7?
 ]
 "Degenerate-axis system" = [
   "7e947c5b",  # Degenerate-axis system: is every closed solution a circle?

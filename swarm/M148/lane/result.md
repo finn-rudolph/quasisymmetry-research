@@ -189,6 +189,11 @@ $$64\,t^2\,T_5-384\,T_3=-8\,m^5\,t^3cd\,(c+d).$$
 Hence $\mu_2^5\,t^3cd(c+d)=0$ in $K_B$: $B=\{c+d=0\}$. But on this surface $t$ and $cd=-c^2$ are algebraically
 independent, contradicting $F(t,cd)=0$. $\square$
 
+*With rows 0-8 only* (added at round 18's merge; M160 REVIEW verdicts 2, 4; M165 REVIEW verdict 6): replace $R_3,R_5$
+by $E_3=R_3-(t^2/6)R_5$, which lies in the ideal of $R_0,R_1,R_1',R_2$ (Lemma H″, M145 `hierarchy.md` §5). Its top
+form at the weights $(1,1,2,3)$ is $m^5t^3cd(c+d)/48$, and $64t^2T_5-384T_3=-384\,\mathrm{top}(E_3)$; so the proof
+goes through with $E_3$ alone, which vanishes on every $D$-invariant $S$ on which $6H_{03},W_{12},W_{21}$ vanish.
+
 ### 3.2 Types (b) and (c)
 
 We treat (b) and then say what changes for (c). Let $\nu$ be a place of type (b). By Prop. 1,

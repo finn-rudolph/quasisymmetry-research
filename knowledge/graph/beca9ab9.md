@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(T) tree"
 tags = ["N", "vacuum", "near-axis", "cert"]
 status = "proved"
-updated = "2026-12-05 21:20 by the graph merge of round 16 (Claude Opus 5.5)"
+updated = "2026-12-07 22:40 by the graph merge of round 18 (Claude Opus 5.5)"
 statement = """
 On the fixed-w_0 quotient chart (t, c, d, a, u, v, eta) give a, u, v velocity degree 1 and eta degree 2; s = u + v and
 G = (omega_F - 4)/(16 t c d). The velocity-leading field is Dt = -2at, Dc = cu, Dd = dv, Da = -a^2,
@@ -36,7 +36,35 @@ depends_on = [
   "c0286807|Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json)",
   "8940ea6a|Singular",
 ]
+
+[[evidence]]
+level = "exact"
+grade = "ACCEPTED"
+verdict = """
+(K3) and the velocity boundary for rows 0-8 (result.md §3, n0/boundary9.py). Statement. On a = 0 the top of row 0 is
+16(us-eta)(eta+vs), and rows 0-8 vanish on both conics. In the chart a = 1 the tops of rows 0-8 generate exactly
+(3(U+V)-4G, 2E-(U-V), UV) in Q[U,V,E,G]. So the reduced boundary is that of the 24 rows, at every position and every
+G. Grade: ACCEPTED (exact), re-derived on the second exporter (M160 REVIEW, verdict 3)"""
+verdict_refs = ["swarm/M160/REVIEW.md#3. (K3)"]
+covers = "the zero set and the chart a = 1 ideal with rows 0-8 (6H03, W12/i, W21/i to derivative order 2) only"
+note = """
+The Hilbert polynomials change to 4n + 28 (G != 0) and 4n + 32 (G = 0) for rows 0-8 (CLAIM, mod 32003, brief and
+referee; not used). At (3,5) 4n + 32 is equivalent to the Hilbert polynomial 4n + 74 of the 9-row state limit (M165
+REVIEW verdict 5)."""
+files = ["swarm/M160/n0/boundary9.py", "swarm/M160/n0/boundary9.txt"]
+depends_on = [
+  "64f35a61|M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form)",
+  "c0286807|Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json)",
+  "8940ea6a|Singular",
+]
 +++
 Used by [[bd5c8b3e|dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88)]] and by X78's
 generic-position reduction [[5d4db2d5|A level-5 invariant threefold dominates the positions; p >= 1 at its generic
 position prime (X78)]] (the conics for p > 1).
+- The velocity-top layer, read in X89's radial grading (M159 REVIEW verdict 1, ACCEPTED, exact, two exporters, all
+  profiles): every row's top is t^nu c d f(a, u, v, eta, G) with a^(2j) dividing the G^j part. The next velocity layer
+  contains only omega_F, k = 2 l_FG + omega_F omega_G, omega_G, l_GG and h_F omega_G, with k only in 6H03 and its two
+  derivatives (rows 0-2) (M162 REVIEW verdicts 1.6-1.7, ACCEPTED, exact, three exports; that the tops depend on the
+  profile only through G is not new). G's numerator omega_F - 4 is C3's |g|^2 coefficient: [[556a6c5b|The 4 in omega_F
+  = 4 comes from C3 at Q = 0: 5 - 1/2 - 1/2 (M162 Prop. 4)]]. The radial depths: [[0d40f6e8|Radial depths of X89's rows:
+  depth 0 profile-free, constants at fixed depths (M159, M162)]].

@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 22:14.
+15:38 on merge 032ceac (R17's close). Written 7 Dec 22:59.
 
 ## Aim of round 18
 
@@ -10,9 +10,9 @@ never get it).
 
 ## Now
 
-- **R18's close** (the user, 22:13): graph merge (cores 0-3) and record (cores 4-7) since 22:14, then the record's referee,
-  then the drafter applies its corrections; review diffs, facts check, commit, push. R19 opens only after the user has set
-  its aim (the user: wait for M163); until then M163's news goes here.
+- **R18 CLOSED** 7 Dec 22:59 (`rounds/R18/RESULTS.md`, `RESULTS_REVIEW.md`, `STATUS.md`). R19 opens only after the user has
+  set its aim (the user: wait for M163); then `open_round.sh --no-jobs 19` carries M163 and the leftovers. Until then
+  M163's news goes here. Leftovers for R19: mark M158's H40 closings (M160 REVIEW); `swarm/M164/G_proof.md` l. 3-5.
 - **Running:** **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): since 19:23, Fable
   xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then `--collect`,
   referee.
@@ -23,7 +23,7 @@ never get it).
   proof, ACCEPTED; entry A stays); M165 (`swarm/M165/n0.tex`: N = 0 for rows 0-8 in 9 pages, ACCEPTED). M159, M161
   ended without a lane. Q3 (the user's Gemini run G1): nothing new, nothing copied.
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-3 graph merge, 4-7 record, 8-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -82,6 +82,8 @@ never get it).
     RECORD.md's grade source for paused lanes and late cluster results.
   - BRIEF_INDEPENDENT.md: allow an "origin" section in a statement when the problem asks for a reformulation in
     natural terms (M163's brief writer added Part B against the rule).
+  - COMMON.md or LANE.md: lanes take clock times from `date` or git, never estimate (M158, M162, M162-a, M164 recorded times
+    that never happened; R18's record writer and referees).
   - REFEREE.md: number every verdict (the graph merge cites verdicts by number; M151's lettered ones and heading
     verdicts are awkward to cite).
 - Lane candidates: `rounds/R18/LANES.md`, Next lanes.

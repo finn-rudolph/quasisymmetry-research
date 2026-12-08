@@ -4,8 +4,8 @@ title = "M155's certificate checker check.py (format M155/1)"
 kind = "tool"
 group = "Checkers"
 tags = ["tool", "cert", "N"]
-status = "proved"
-updated = "2026-12-07 15:35 by the record's referee of round 17 (Claude Opus 5.5)"
+status = "superseded"
+updated = "2026-12-07 22:40 by the graph merge of round 18 (Claude Opus 5.5)"
 statement = """
 `swarm/M155/check.py` (format M155/1, `swarm/M155/FORMAT_M155.md`): M152's checker extended by twisted jets (clause T),
 first-exponent charts with D_shift and minors (clause P), a genericity check of the chart coordinates, a precision cut
@@ -35,3 +35,5 @@ depends_on = ["e6534b44|python-flint", "eb941ee0|M152's certificate checker chec
 +++
 - Certificates checked by it: rows 1-2 of (N)'s algebraic core, [[c398917b|(R5) for algebraic orbits (X75)]]
   (alternative 1 at h_F != 0, alternative 3).
+- Superseded by [[dc6ef8d6|M155's certificate checker check.py (format M155/1, commit 4534478)]]: M155-a closed X1-X4
+  at their own rules (M155 REVIEW, addendum A5).

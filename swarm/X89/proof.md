@@ -1,5 +1,10 @@
 # The generic affine velocity fibre is empty
 
+> Canonical text since round 18: `swarm/M165/n0.tex` (M165 REVIEW verdict 1, ACCEPTED (proved)). It proves the
+> stronger statement for the nine \(h_{FFFF}\)-free rows \(0,\ldots,8\) (\(6H_{03},W_{12}/i,W_{21}/i\) at orders
+> \(0,1,2\); M160 REVIEW verdict 1: lift 4 below is replaced by a 79-term lift in rows \(0\)-\(7\), and the upper bound
+> moves to degree 10). This 24-row theorem is its Corollary 2. Graph: [fa81b4a3](../../knowledge/graph/fa81b4a3.md).
+
 **Theorem.** Fix the thirteen complex profile constants and \(w_0\ne0\). At the generic point of the position torus the 24 equations of X88 have empty affine zero scheme. Equivalently \(h\in\sqrt I\) for their nominal homogenizations on the cover \(\eta=2w^2\). This answers [866bc8b6](../../knowledge/graph/866bc8b6.md).
 
 The proof removes the two boundary conics by five polynomial identities. This leaves three possible limits for an affine point. At two of them the entire available length is already present on the boundary. At the third, three of the equations define a quadratic algebra. A norm and two-by-two determinants in that algebra exclude the remaining points.

@@ -21,7 +21,8 @@ Regenerable data (pickles, full JSON) in `scratch/M158/`; compact cell lists in 
    21 survivors (`decide2_controls.txt`): the second route finds the two exponents $w=0$ and non-unit ideals on 16
    more; 3 time out at 60 s. The cells that are not excluded are
    - 14 leaf cells: type (i) bounded spin and $z\equiv0$ ($R\in\{1,2\}$), the wall $w=1$ ($R=2$, or $R=\tfrac43$ with
-     $Z^2=4$), type (ii) ($d=1$, $L^2=-1$, $m\in\{0,-1\}$, $w\in\{0\}\cup(-\infty,-1)$ or $z\equiv0$), type (iii)
+     $Z^2=4$), type (ii) ($d=1$, $L^2=-1$, $m\in\{0,-1\}$, $w\in\{0\}\cup(-\infty,-1)$ or $z\equiv0$; the $m=-1$ cells
+     hold no place at $h_F\ne0$, see the table), type (iii)
      ($m=d=1$; the three residues, including $57904X^2+3711=0$ at $w=1$);
    - 7 **cancellation cells** ($w=d>1$, one Frenet quadrupole $c$ or $d$ has no pole of the nominal order). Two are
      M137's U2/B2 loci ($(m,m,m)$, $m>1$; $(0,d,d)$, $d>1$); the other five are the same cancellation with $x\to0$ or
@@ -99,7 +100,7 @@ Coarsest deciding fan: 120 + 41 = 161 cells. Survivors (stage 2), $h_F=1$, $L$ =
 | (i) bounded spin | $(0,0,w)$, $w<0$; $(0,0,0)$ | $X^2=1$, $(L-X)(L-2X)^2=0$ | `alt1_R1_first_exponent` + `alt1_R1_finite`; `alt1_R2_first_exponent` + `alt1_R2_finite` |
 | (i) $z\equiv0$ | $(0,0)$ | the same | the same four (spin series with free leading value) |
 | (i) wall | $(0,0,1)$ | $(L-2X)(3L-4X)=0$, $(L^2-4)(Z^2-4)=0$, … | `alt1_R2_sqrt_first_exponent` + `_finite_W2ne1`, `_W0p1`, `_W0m1`; `alt1_R4_3_sqrt_first_exponent` + `_finite` |
-| (ii) | $(0,1,w)$: $w<-1$, and $w=0$ (the only root of $w(w+2)(w+3)$ in the cell $-1<w<1$); $(0,1)$ $z\equiv0$; $(-1,1,w)$: $w<-1$, $w=0$; $(-1,1)$ $z\equiv0$ | $L^2=-1$; at $m=-1$ also $X=2L$ ($x\sim XT$) | M152 `curve_ii_full.json` ($x$ bounded, $\ell$ unbounded, $x_0$ free) |
+| (ii) | $(0,1,w)$: $w<-1$, and $w=0$ (the only root of $w(w+2)(w+3)$ in the cell $-1<w<1$); $(0,1)$ $z\equiv0$; $(-1,1,w)$: $w<-1$, $w=0$; $(-1,1)$ $z\equiv0$ | $L^2=-1$; at $m=-1$ also $X=2L$ ($x\sim XT$) | M152 `curve_ii_full.json` ($x$ bounded, $\ell$ unbounded, $x_0$ free); the $m=-1$ cells ($x\to0$) are empty at $h_F\ne0$: after its pivots `curve_ii_full` gets $h_F=2x_0^2$, and its branch $x_0=0$ is $h_F=0$ (round 18's merge, M158 REVIEW verdict 5(a)) |
 | (iii) | $(1,1,w)$, $w<0$; $(1,1,0)$; $(1,1)$ $z\equiv0$ | $L=-2X$, $5247L^4+2152L^2-80=0$, i.e. $(9X^2+1)(583X^2-5)=0$ | `alt3_first_exponent` + `alt3_finite` |
 | (iii) $w=1$ | $(1,1,1)$ | $L=-2X$, $14476L^2+3711=0$, $14476Z^2+119795=0$ | the same |
 | cancellation | $(0,d,d)$, $d>1$; $(m,m,m)$, $m>1$; $(m,-m,-m)$, $-2<m<-1$; $(m,2,2)$, $m<-2$; $(-2,2,2)$; $(-2,d,d)$, $d>2$; $x\equiv0$: $(2,2)$ | $Z^2=L^2$, or $Z^2=(2X-L)^2$ at $m=d$: $c_0d_0=0$ (checked: $c_0d_0\in\sqrt{E_1}$) | quadrupole charts, §3 |
@@ -138,7 +139,8 @@ engine 1's exact rows (X78's section), with its own derivation code; it shares n
 - slope rows: equal to the hand formula in all four charts (`fan/slope3c.py`, `.txt`);
 - charts $c_0$, $d_0$ ($x\equiv0$): the rows differ, legitimately. Engine 1 eliminated the derivatives of $x$ by the
   field, so at $x\equiv0$ its rows differ from the true ones by multiples of the slope row $h_F+\beta tz$ and its
-  derivatives. Both are valid rows at such places.
+  derivatives. Both are valid rows at such places. So the final line "DISAGREEMENT" of `engine3c.txt` is expected: it comes from
+  these two charts (M158 REVIEW verdict 4; note added at round 18's merge).
 
 So the whole quadrupole fan was rerun on engine 3 (`fan/refined_fan3.py`, `refined3.txt`):
 - stage 1: 202 cells, 148 excluded;
@@ -186,7 +188,9 @@ engines (§3), and every exclusion has two decision routes (`decide2.py`).
 
 The certificates take the case split of [58f63063] as hand input; this fan replaces that input by a computation (the
 link "cell → certificate chart" stays a one-line hand step per leaf: the certificate's normal form is the cell's
-exponents and leading data).
+exponents and leading data). For (ii) the fan supplies the hypotheses of X75's arclength lemma ($\ell^2/k\to-1$,
+bounded torsion); the lemma gives the certificate's normal form ($t=-p^2/4$, $D=V\,d/dp$, $V(0)=1$, integral
+exponents in $p$), which stays a hand input (M158 REVIEW verdict 5(b); corrected at round 18's merge).
 
 ### 5.2 Surfaces (generic prime over $t=0$ of the $(t,x)$ projection, $D$-regular block: $m=d=0$, $X$ transcendental)
 

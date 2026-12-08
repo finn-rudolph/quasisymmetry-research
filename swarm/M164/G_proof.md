@@ -45,8 +45,8 @@ either \(u=rv\) or \(A'z+B'=0\).
 
 Hence the common zeros are exactly the two points of (1). The same specialization argument at \(r=5\) gives the
 coprimality in the first case. [Certificate](../M164/cert/G_cert.py), [transcript](../M164/cert/G_cert.txt);
-recomputed from the rows by sympy and, for the generic resultants, by Singular. The points are simple: the eight
-rows have Jacobian rank three on (1) ([M164 brief](../M164/brief/jacobian.py)). The argument holds over any field
+recomputed from the rows by sympy and, for the generic resultants, by Singular. The points are simple: already
+\(H_{30},W_{30},W_{31},H_{41}\) have Jacobian rank three on (1) (M164 REVIEW, [`review/own_jac4.txt`](../M164/review/own_jac4.txt)). The argument holds over any field
 of characteristic zero that contains \(r\) as a transcendental. So it also holds over the complex constants when the
 profiles are arbitrary.
 

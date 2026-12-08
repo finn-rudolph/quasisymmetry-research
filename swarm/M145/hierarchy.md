@@ -203,6 +203,27 @@ weight. $D$-invariance gives $W_{12}'=W_{21}'=0$ in $\mathbb C(S)$. Then
 (16) for $m=2$ gives $[F_1,R_3]=0$, so $R_3=(H_{03}/K^3)F_1^3=0$; and (16) for $m=3$ gives $[F_1,R_4]=0$, so
 $R_4=\frac{H_{22}}{6K^2\bar K^2}F_1^4=0$ (Lemma K over $\mathbb C(S)$). $\square$
 
+**Lemma H″ ((16) at degree 3 on the files, explicitly; added at round 18's merge from M160 `result.md` §2, M160
+REVIEW verdict 2, ACCEPTED, exact).** In the Laurent ring of X88's chart, all constants symbolic, let
+$R_0,\dots,R_7$ be the eight rows $6H_{03},W_{12}/i,W_{21}/i,H_{04},H_{13},H_{22},H_{31},H_{40}$ and
+$R_1'=DR_1+(a-2c)R_1$, $R_2'=DR_2-(a-2c)R_2$ the charged derivatives. Modulo $R_0$ (division in $\eta$; the $\eta^2$
+coefficient $-16cdt^2$ of $R_0$ is a unit):
+$$\begin{aligned}
+E_3&:=R_3-\tfrac{t^2}6R_5=-\tfrac{t^2}{24}R_1'-tc\big(\tfrac{t^2}6R_2+\tfrac t4R_1\big), &
+E_4&:=R_4-\tfrac{2t}3R_5=-\tfrac t6R_1'-\tfrac23t^2cR_2,\\
+E_6&:=R_6-\tfrac2{3t}R_5=\tfrac16R_2'+\tfrac{2d}{3t}R_1, &
+E_7&:=R_7-\tfrac1{6t^2}R_5=\tfrac{E_6}{4t}+\tfrac d{4t}R_2 .
+\end{aligned}$$
+The coefficients are Lemma K's $\binom4jK^{4-j}\bar K^j/(6K^2\bar K^2)$ at $K=1$, $\bar K=1/t$. The $h_{FFFF}$
+coefficient of $R_j$ is $-c_j/(4t^2)$ ($c_3,\dots,c_7=t^2/6,2t/3,1,2/(3t),1/(6t^2)$), so each $E_j$ is free of
+$h_{FFFF}$. The membership is pointwise: $H_{04},H_{13},H_{31},H_{40}$ equal $c_jH_{22}$ plus explicit combinations
+of $R_0,R_1,R_1',R_2,R_2'$, which settles M145 REVIEW Errors 2 for the order-0 H rows (their derivatives follow by
+differentiating). On an irreducible $D$-invariant $S$ with $6H_{03},W_{12},W_{21}$ in $I(S)$ the eight rows hold
+with $h_{FFFF}$ replaced by $\Xi_5=h_{FFFF}+4t^2R_5$; every eight-row certificate stays valid after the substitution
+$R_j=c_jR_5+\mathrm{RHS}_j+q_jR_0$ (the $\eta$-quotients $q_j$ are not stored). Checks: `swarm/M160/dom/h2_membership.sing`
+(Singular, M148's chart rows) and `swarm/M160/review/h2_indep.py` (python-flint, X88's `raw.py` rows, own
+$\eta$-division, failing control). Graph: [1ca70906].
+
 **The smallest certified input.** For a formal proof of (T) it suffices to certify, from the PDE, the five
 $\sigma$-classes C3, $W_{11}$, $H_{03}$, $W_{12}$, $H_{22}$: 35, 126, 363, 990, 2281 terms, 3795 in all. The thirteen
 rows have 15 182 terms. Add the hand Lemmas L, K and $\sigma$. C3 and $W_{11}$ give the field $X$, and $H_{03}$ gives

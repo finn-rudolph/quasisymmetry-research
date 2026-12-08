@@ -6,7 +6,7 @@ group = "(T) tree"
 tags = ["N", "vacuum", "near-axis", "cert"]
 status = "proved"
 part_of = "29f45d4d|Restrictions on a transcendental level-5 closure (X75, X78)"
-updated = "2026-12-07 15:40 by the graph merge of round 17 (Claude Opus 5.5)"
+updated = "2026-12-07 22:40 by the graph merge of round 18 (Claude Opus 5.5)"
 statement = """
 Fix complex lower constants and w_0 != 0. Let S be an irreducible D-invariant subvariety of the fixed-w_0 quotient
 chart (t, c, d, a, u, v, eta), t c d != 0, on which the eight fixed-profile rows hold (Xi_4 = h_FFF and the seven
@@ -53,3 +53,8 @@ depends_on = [
 - Round 17: [[866bc8b6|N = 0: the generic affine velocity fibre is empty at every profile (X88, X89)]] excludes every
   dominant S, so for dominant S the finiteness (IV) and the degree bound (V) are superseded (no such S exists); (D3)
   and (I)-(III) are still used for non-dominant S (X89 REVIEW, Relation 4).
+- The route of (N) uses only (I) dim S <= 2 dim B and (III) (no fourfold), with the velocity boundary; (IV) and the
+  degree bound (V) are off the route (round 18 strategy, Fig. 1). Both hold with rows 0-8: (I) uses only the eta^2
+  coefficient of row 0, (III) row 0 and the two a != 0 directions of (K3) (M160 REVIEW verdict 5). The length 42 of
+  X89's corrected closed fibre is 72 - 30 at (3,5): [[866bc8b6|N = 0: the generic affine velocity fibre is empty at
+  every profile (X88, X89)]] (Remark 7).

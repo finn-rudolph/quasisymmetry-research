@@ -1,6 +1,6 @@
 # Known results and open questions on exact quasisymmetric equilibria
 
-State of 7 December 2026, after round 17. What is marked proved or exact below is known: use it and cite it, do not
+State of 7 December 2026, after round 18. What is marked proved or exact below is known: use it and cite it, do not
 re-prove it. The main open questions are in Section 6. Ids in brackets are for the referee; you need not use them.
 
 **Evidence.** *proved*: a written proof; *exact*: an exact computation (over Q, or a certificate). Then a referee's
@@ -36,8 +36,6 @@ slices). *numerical*, *heuristic*. "Given X": the implication is proved; X is op
   have no (W) generator C^1 up to the axis (proved and exact, ACCEPTED, for these families) [2e5d241d, 796115d9].
   Gómez-Serrano, Liehr and Taylor: the straight seed is (W) with a non-Killing generator, QS only if its twist is
   uniform (exact, ACCEPTED); the bent branch is not QS for large N (in outline) [2e5d241d].
-- Exact QS fields that are no answer: helical equilibria; the sheared theta-pinch (isodynamic, open lines) (exact)
-  [fd225ecb].
 - Non-Killing u locally. Without force balance: fields with a non-Killing u, div u = 0, [u, B] = 0, S_u B = 0 and |B|
   varying on the surfaces (proved, ACCEPTED) [20072a76]. In vacuum and with pressure: exact analytic QS germs with
   non-Killing u and translation-invariant B, all in dF ^ dG = 0 (exact, ACCEPTED) [93d5fe31]. So a proof must use force
@@ -107,10 +105,10 @@ slices). *numerical*, *heuristic*. "Given X": the implication is proved; X is op
 (N): no vacuum field with a normalised witness u near a closed embedded curve Gamma, B != 0 tangent to Gamma, u || B on
 Gamma, Gamma elliptic. A Killing u would be a rotation and psi would have no strict extremum, so (N) says: u must be
 Killing. **(N) holds** for C^1 fields and witnesses with the Hessian definite at one point of Gamma; the proof uses B in
-C^6, not analyticity (exact, ACCEPTED) [2f15dd88, aaa52484]; so does (N_sigma), (N) with stellarator symmetry: the
-conclusion of Theorem 1 (Sec. 4) without its finite input [7f470209]. **If W != 0 at one point of a closed axis**, with
-any Hessian, Gamma is a circle, u a rotation and the Hessian indefinite (exact, ACCEPTED) [f27f23fa, 568b700f]; so a
-degenerate closed axis has W = 0 on Gamma (open, Sec. 6). Not covered: pressure, non-flat metrics.
+C^6, not analyticity (exact, ACCEPTED) [2f15dd88, aaa52484]; so does (N_sigma), (N) with stellarator symmetry
+[7f470209]. **If W != 0 at one point of a closed axis**, with any Hessian, Gamma is a circle, u a rotation and the
+Hessian indefinite (exact, ACCEPTED) [f27f23fa, 568b700f]; so a degenerate closed axis has W = 0 on Gamma (open, Sec.
+6). Not covered: pressure, non-flat metrics.
 
 W u = grad F x grad G near Gamma, so W is constant on Gamma: W = -Hess psi(grad F x B, grad F x B) != 0 if Gamma is
 elliptic, grad F = 2|B|^2 kappa N (proved, ACCEPTED) [9307579c, d062b43e]. If W != 0, H = h(F, G), W = w(F, G) near
@@ -122,16 +120,21 @@ constants of h, w, adding n - 2 real conditions [9229f3d5, c0286807]. Killing so
   this flow constant along the orbit [d5aef20e] (both exact, ACCEPTED).
 - A solution of levels <= 5 is Killing if its curvature is constant on an arc [90f798f4], if it is real with zero normal
   Hessian of chi on an arc (levels <= 4 suffice) [8af2d63b], or if its orbit in the frame quotient is algebraic (real;
-  complex with k = K Kb not identically 0) [c398917b]; constant curvature on an arc of a closed elliptic axis is
-  impossible [9a2c8571] (all exact, ACCEPTED).
+  complex with k = K Kb not identically 0) [c398917b] (all exact, ACCEPTED).
 - (T) (exact, ACCEPTED) [a6f912ca]: at all complex constants with w_0 != 0, on the frame quotient of the level-<=4 phase
   space where K Kb, Q Kb/K and Qb K/Kb are nonzero, no irreducible invariant subvariety of dimension >= 2 on which the
   flow is nonzero satisfies level 5; so a moving level-5 orbit there has a curve as Zariski closure, and every solution
   of levels <= 5 there is Killing [4033d044]. Proof: dimension <= 3 [bd5c8b3e]; a threefold would dominate the positions
   [5d4db2d5], over which the generic velocity fibre of the level-5 rows is empty [866bc8b6]; a surface is excluded at
-  its primes over k = infinity [0e11e0c0, 1acb4528; at h_F = 0: 30ee138c, e7997b82, 8deda986].
+  its primes over k = infinity [0e11e0c0, 1acb4528; at h_F = 0: 30ee138c, e7997b82, 8deda986]. The fibre is empty
+  already for the level-4 row and the level-5 rows W12, W21 with their first two derivatives (free of h_FFFF and the
+  quintupole): these three rows admit no invariant threefold of nonconstant curvature, at any constants (exact,
+  ACCEPTED) [fa81b4a3, cce31876].
 - Hence every real solution of levels <= 5 with h_F != 0 is Killing [38754102]; an (N) field gives one with h_F < 0 on
   every arc, and Killing data along a closed curve have h_F > 0 [aaa52484] (exact, ACCEPTED).
+- No first-power identity at level 4: at certified real constants with h_F < 0, near a real level-4 helix, no identity
+  D f + sum_j lambda_j D^j R = w |a'|^2 holds (R the level-4 row, a = g/K the slope, f C^1, lambda_j and w continuous,
+  w != 0 at the helix), at any degree; so none holds uniformly in the constants (exact, ACCEPTED) [5f4242d9].
 - On any flat metric, an analytic QS vacuum germ along an axis arc with W h_F != 0 is Killing [59382f99]; so is every
   flat QS vacuum tube about an elliptic axis, of any holonomy; none has trivial holonomy [d1f7594a] (exact, ACCEPTED).
 
@@ -141,15 +144,11 @@ The jets of an analytic solution at a crossing x0 of the axis with the symmetry 
 point) solve the stage-L system for every L. Each theorem: if a finite statement on the real solutions holds (a
 parameter must vanish, or more coefficients must), then u is Killing near x0. The implications are proved, ACCEPTED; the
 finite statements are the open inputs.
-- Theorem 1 [c288533e]: vacuum, stellarator symmetry, nested tori around an elliptic axis, C^1 normalised witness: no QS
-  field, given (AX) [71997388]. The conclusion is now proved without (AX) (Sec. 3) [7f470209].
 - Theorem A_p [190c9e49]: analytic, pressure, stellarator symmetry, u.B != 0 near the axis, a closed symmetric axis with
   definite transverse Hessian of p: axisymmetric, given (AX_p) [5120c321]; (AX_p) is CLAIM on parameter slices.
 - Theorems A0, B [881d8f5d, 0aaac2d6]: vacuum, stellarator symmetry, W = 0 at the crossing (A0: a simple zero along the
   symmetry line, so the axis Hessian has rank one) or a degenerate axis allowed (B): no QS field, given other finite
   statements (CLAIM; exact on parts).
-- Theorems G, G* [6493f896, d9e8e3c6]: vacuum, no symmetry: a closed axis with W != 0 is a round circle with indefinite
-  Hessian, given (AXG'_L) or (A*_L) [1da07e86, 2a32ce71], both false at L = 9; true without them [f27f23fa, 568b700f].
 
 ## 5. Near-axis expansion, numerics, literature
 
@@ -162,13 +161,10 @@ finite statements are the open inputs.
   which satisfies level 5 [121e6f10, 1685d63f]. Levels 5 and 6 are affine in their new constants, of rank 6 and 7 on
   real orbits of varying curvature, and say that 6, resp. 7, rational functions of the lower state are constant
   [f485e47f, 384b89d8]. With real profile constants, level 6 excludes every curvature pole with bounded tilt, speed and
-  spin on an algebraic lower orbit of varying curvature [7beb21a4, eff94faa]. All exact, ACCEPTED. Levels <= 4 have
-  two non-real 2-dimensional non-Killing families, on 4 nu^2 kappa^2 = -1 (CLAIM) [700884f7].
+  spin on an algebraic lower orbit of varying curvature [7beb21a4, eff94faa]. All exact, ACCEPTED. Levels <= 4 have two
+  non-real 2-dimensional non-Killing families, on 4 nu^2 kappa(s0)^2 = -1 at a symmetry point s0 (CLAIM) [700884f7].
 - Vacuum, Boozer coordinates: levels 2 and 3 are first- and second-order QS of |B| in some flux label (exact, in
   outline) [4c382de0]; level 3's row is (3/2) kappa^2 times Garren-Boozer's second-order one [64f35a61].
-- Published (not in the record): the QS Grad-Shafranov equation (Burby, Kallinikos, MacKay); minimal conditions on u
-  (Rodríguez, Helander, Bhattacharjee); overdetermination at third order (Garren, Boozer); no global quasi-axisymmetric
-  vacuum perturbation of the toroidal field at first order beyond shifts and tilts (Plunk, Helander).
 
 ## 6. Main open questions
 
@@ -176,7 +172,7 @@ finite statements are the open inputs.
 2. Vacuum near an axis, beyond (N). A closed axis with W = 0 on it (every degenerate closed axis): is u Killing
    [b43e3abd]? With stellarator symmetry: Theorems A0, B; (AX0) [67940337]. Over C where K Kb Q Qb = 0 (k = 0, one-sided
    Q = 0): is every solution of levels <= 5 Killing [4033d044]?
-3. The finite inputs of Sec. 4, exactly: (AX_p) [5120c321], (AX0) [67940337], (AXG'_L), (A*_L) [1da07e86, 2a32ce71].
+3. The finite inputs of Sec. 4, exactly: (AX_p) [5120c321], (AX0) [67940337].
 4. Pressure. The stellarator-symmetric elliptic case waits on (AX_p) [4b61b244]. In general: on an analytic flat tube
    about an elliptic pressure axis, are kappa and Hess Psi(N, L) constant along the axis (Sec. 2) [5c4e1065]? Routes: a
    pressure analogue of (R5), at level 6 since level 5 fails: (R6_p) [c94dfb8a], with its cases algebraic lower orbits
@@ -196,4 +192,8 @@ finite statements are the open inputs.
    Hessian is left (CLAIM at two primes, exact on parts) [2492410d, beabaee1]; on all members the sectors are excluded
    off a Zariski-closed set (exact, in outline) [54fb1e1b, 5b51296f]. Isodynamic seeds [f67de93b, 5057053f].
 7. Outside every theorem [06d4c149]: degenerate or zero-field axes (B = O(r^m), m >= 2), u.B = 0 on a degenerate axis,
-   smooth non-analytic fields, shells without an axis, J.B = 0 with a null axis or constant p.
+   smooth non-analytic fields with pressure, shells without an axis, J.B = 0 with a null axis or constant p.
+8. A shorter proof of (N). At h_F != 0, is every invariant set of the level-<=4 flow on K Kb Q Qb != 0 on which the
+   level-4 row and W12, W21 vanish with their derivatives a set of equilibria [bb93df15]? Threefolds are excluded (Sec.
+   3), surfaces in outline, curves open; at Q = 0 a complex invariant curve carries these rows but no level 5 (exact,
+   ACCEPTED) [cb52114e]. A first-power identity at level 5 [79b92cce]?
