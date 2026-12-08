@@ -151,7 +151,7 @@ line form; (iii) the radial depth: the coefficient of $z^m$ contains only consta
 The lowest weights used ($\tilde A$: 20 resp. 12; $B$: 10 resp. 6; disc: 20 resp. 12; $N$: 40 resp. 24) are
 computed (`q/enter*.txt`, `q/branch.txt`), not derived.
 
-**Proposition Q2 (the second layer; exact through $z^8$ on line (3,5) with $g$ symbolic, and on (2,3) at $g=0$).** In the Taylor variables
+**Proposition Q2 (the second layer; exact through $z^8$ with $g$ symbolic on lines (3,5), (2,3), (7,2), per row at $g=0$ on (3,5), (2,3)).** In the Taylor variables
 $h_{FG}=h_F\omega_G$, $\hat w_G=\omega_G$, $\hat w_{GG}=\ell_{GG}+\omega_G^2$, $h_{FGG}=\ell_{FF}+h_F\hat w_{GG}$,
 $\hat w_{GGG}=m_{GGG}+3\omega_G\ell_{GG}+\omega_G^3$, $\hat w_{FGG}=b+k\omega_G$, the profile constants in
 $[z^mh^n]\tilde A_i$ (union over the 21 residual rows) are:
@@ -172,7 +172,7 @@ At $g=0$ (per row, `q/layer2_8_3_5.txt`): $[z^5h]\tilde A_i\propto k$; $[z^6h]\t
 with $\alpha_i=3c_i$ for every residual row except rows 1, 2 ($\alpha_1=\frac{13}3c_1$, $\alpha_2=\frac{79}{21}c_2$), where
 $c_i=[z^5h^0]\tilde A_i/k$, and $\beta_1=\beta_2=0$; $\beta_i$ flips sign between mirror rows (4, 7), (5, 8), ... (the
 $G\mapsto-G$ parity of $\hat w_{GGG}$, like $k$). Rows 15-17 have $c_i=0$ and $[z^6h]=0$.
-(`q/layer2.py`; `q/layer2_8_3_5.txt`, `q/layer2_8_2_3.txt` at $g=0$; `q/layer2_gsym.txt` with $g$ symbolic.)
+(`q/layer2.py`; `q/layer2_8_3_5.txt`, `q/layer2_8_2_3.txt` at $g=0$; `q/layer2_gsym*.txt` with $g$ symbolic, three lines, identical supports.)
 
 This is exactly where the minors' extra coefficients come from:
 - $k$-face (4, 5): $z^6h$ has weight 29, so it reaches $D_{1j}=\tilde A_1B_j-\tilde A_jB_1$ at weight $29+10=39$ through

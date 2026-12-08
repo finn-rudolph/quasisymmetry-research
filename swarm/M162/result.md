@@ -15,8 +15,8 @@ checked (CLAIM); nothing refereed. Pages: `meaning.md` (item 1, the X89-a page) 
    $\tilde A_i$ contain only $g,k,h_{FGG},\hat w_{GGG}$; the last two only at $z^6h$, affinely, with row coefficients
    $\alpha_i,\beta_i$ that are exactly the $k=0$ nuisance of the minors and explain why $D_{12}$ sees $h_{FGG}$ but not
    $\hat w_{GGG}$ at the $k$-face. Everything else that depth and Z/3 allow is absent; the other constants
-   ($h_{FG},\hat w_{GG},\hat w_{FGG},k\hat w_G$) enter at depth 7. [`q/layer2.py`, `q/layer2_*.txt`; exact on line
-   (3,5) with $g$ symbolic and on (2,3) at $g=0$]
+   ($h_{FG},\hat w_{GG},\hat w_{FGG},k\hat w_G$) enter at depth 7. [`q/layer2.py`, `q/layer2_*.txt`; exact on three
+   lines with $g$ symbolic, identical supports]
 2. **Why the norms' faces see only k resp. g (proof modulo computed lowest weights).** With
    $N=\tilde A^2-B^2\,\mathrm{disc}/4$, the face monomials of $\tilde A,B,\mathrm{disc}$ are either at $z^0$
    (profile-free), in $\mathrm{disc}(z,0)$ (velocity boundary: only $g$), in $\tilde A(z,0)$ (first layer: only $k$
@@ -46,7 +46,7 @@ checked (CLAIM); nothing refereed. Pages: `meaning.md` (item 1, the X89-a page) 
 | 1.7 | profile part of X88's (K3): velocity tops depend on the profile only through $G=(\omega_F-4)/(16tcd)$ | proved given (V) | `meaning.md` §5 |
 | 2.1 | first layer at $q$, $g=0$: residuals $=c_ik\,t^{-2}c^{-1}d^{-1}$ (all positions) | exact | `q/axis_k.txt` |
 | 2.2 | line form: $\tilde A_i(z,0)=c_i'kz^5+g(\dots)$ through $z^{16}$, lines (3,5), (2,3) | exact | `q/layer1_*.txt` |
-| 2.2' | second layer: $[z^mh^{0,1}]\tilde A_i$, $m\le6$, only $g,k,h_{FGG},\hat w_{GGG}$; table through $z^8$; $\alpha_i=3c_i$ except rows 1, 2; $\beta_1=\beta_2=0$; matches `q/branch.txt` | exact (two lines) | `q/layer2_*.txt`, `q.md` §6 |
+| 2.2' | second layer: $[z^mh^{0,1}]\tilde A_i$, $m\le6$, only $g,k,h_{FGG},\hat w_{GGG}$; table through $z^8$; $\alpha_i=3c_i$ except rows 1, 2; $\beta_1=\beta_2=0$; matches `q/branch.txt` | exact (three lines) | `q/layer2_*.txt`, `q.md` §6 |
 | 2.3 | Z/3: $z\mapsto\zeta z$, $c\mapsto\zeta^{2\,\mathrm{dil}(c)}c$ multiplies each of the 24 rows by a constant | proved (dilation + radial degrees); checked on all rows | `q.md` §4, `q/z3.txt` |
 | 2.4 | norms: only $k$ (k-face, through weight 44) / only $g$ ($k=0$ face) | exact | `q/enter*.txt`, `q/faces_k.txt` |
 | 2.5 | not a coordinate change to the (g,k)-model | exact (first-order equivalence) | `q/model.txt` |
@@ -62,7 +62,7 @@ All $q$ statements are on X89's radial lines $(3,5)$ (and $(2,3)$ where stated),
 - (Solid) The three cases of X89 are the first two coefficients of the profile on the axis level against the
   free-fall model $2G^2/F$; $k=0$ contains stellarator symmetry.
 - (Solid, given (V)) Every $\omega_F=4$ at the velocity boundary is $G=0$: C3's top coefficient $(2\cdot2-h_{GG})|g|^2$.
-- (Exact at the first layer at all positions, at the second on two lines; a reading beyond) $q$ is organised by
+- (Exact at the first layer at all positions, at the second on three lines; a reading beyond) $q$ is organised by
   velocity layers and radial depth. Boundary: $g$. First layer: $k$ (the rest is a translation). Second layer at
   depth 6: $h_{FGG}$, $\hat w_{GGG}$. All other constants: depth $\ge7$. The norms near their faces see only depth
   $\le6$ of the first layer; the minors see $z^6h$, which is why at $k=0$ they need $D_*$.

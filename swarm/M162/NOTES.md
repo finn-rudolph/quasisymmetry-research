@@ -1,4 +1,4 @@
-STATUS 19:40 | now: final sync | since last: second layer at q (line form): through depth 6 only g, k, h_FGG, w_GGG (q/layer2_*.txt, q.md Prop Q2), matches k=0 nuisance and D12 at k-face | next: handback
+STATUS 19:47 | now: done, handing back | since last: Prop Q2 (second layer) confirmed on lines (2,3), (7,2) with g symbolic (q/layer2_gsym_*.txt); q.md, result.md final | next: none (ideas in result.md)
 
 # M162 notes
 
@@ -56,3 +56,4 @@ Deadline 21:09 (3 h from 18:09).
 - q/layer2.py -> layer2_8_3_5.txt, layer2_8_2_3.txt (g = 0), layer2_gsym.txt (g symbolic, line (3,5)): [z^m h^{0,1}] of centred
   residuals through z^8 in Taylor variables. Depth <= 6: only g, k, h_FGG, w_GGG (z^6 h, affine; alpha_i = 3c_i except rows 1, 2;
   beta_1 = beta_2 = 0). Depth 7: h_FG, w_GG, w_FGG, k w_G. Cross-checked with q/branch.txt (alpha, beta, lambda ∝ c).
+
