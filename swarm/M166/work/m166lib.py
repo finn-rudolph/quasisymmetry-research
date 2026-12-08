@@ -1,0 +1,284 @@
+"""M166 library: the six generators N = (R0, R1, R2, R3, DR1, DR2) (numerators) with all 14 constants symbolic, their
+specialization modulo p, the affine structure in the six high constants, and the 15 coordinate-pair cuts (msolve).
+
+Built on M163's exact toolkit (swarm/M166/brief/fl.py, rows from swarm/M146/attach/rows/).
+"""
+import os
+import random
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "brief"))
+import fl  # noqa: E402
+import flint  # noqa: E402
+
+NAMES = ("R0", "R1", "R2", "R3", "DR1", "DR2")
+CHART = tuple(fl.CHART)                         # t c d a u v e
+CONST = tuple(fl.CONST)
+HI = ("hFFF", "mFFF", "mFFG", "mFGG", "mGGG", "hFFFF")
+LOW = tuple(k for k in CONST if k not in HI)
+PAIRS = [("t", "c"), ("t", "d"), ("t", "a"), ("t", "u"), ("t", "v"), ("c", "d"), ("c", "a"), ("c", "u"), ("c", "v"),
+         ("d", "a"), ("d", "u"), ("d", "v"), ("a", "u"), ("a", "v"), ("u", "v")]
+
+_SYM = None
+
+
+def sym():
+    """(Sys, {name: (num fmpq_mpoly over chart+consts, shift)}) with all constants symbolic (cached)."""
+    global _SYM
+    if _SYM is None:
+        S = fl.Sys(consts=None, free=CONST)
+        R = {"R0": S.rows["R0_Xi"], "R1": S.rows["R1_W12"], "R2": S.rows["R2_W21"], "R3": S.rows["R3_H04"]}
+        R["DR1"] = S.D(R["R1"])
+        R["DR2"] = S.D(R["R2"])
+        _SYM = (S, R)
+    return _SYM
+
+
+def inv(x, p):
+    return pow(x % p, p - 2, p)
+
+
+def res(q, p):
+    """residue of a rational (Fraction, int or fmpq) mod p"""
+    if isinstance(q, int):
+        return q % p
+    if hasattr(q, "numerator") and not hasattr(q, "p"):
+        return q.numerator % p * inv(q.denominator, p) % p
+    return int(q.p) % p * inv(int(q.q), p) % p
+
+
+def specialize(f, names, assign, keep, p, ctx):
+    """f: fmpq_mpoly over `names`; assign: {name: residue}; keep: tuple of variable names left free (ctx's names)."""
+    idx_keep = [names.index(n) for n in keep]
+    fixed = [(i, assign[n]) for i, n in enumerate(names) if n in assign]
+    d = {}
+    for ex, co in zip(f.monoms(), f.coeffs()):
+        val = res(co, p)
+        for i, v in fixed:
+            if ex[i]:
+                val = val * pow(v, ex[i], p) % p
+        if not val:
+            continue
+        key = tuple(ex[i] for i in idx_keep)
+        for i, n in enumerate(names):
+            if n not in assign and n not in keep and ex[i]:
+                raise ValueError("variable %s neither assigned nor kept" % n)
+        d[key] = (d.get(key, 0) + val) % p
+    return ctx.from_dict({k: v for k, v in d.items() if v})
+
+
+def gens_modp(kappa, p, keep=CHART):
+    """the six numerators mod p at constants kappa ({name: residue}), as nmod_mpolys in `keep` (chart variables;
+    chart variables not kept must be in kappa as well, e.g. a planted coordinate)."""
+    S, R = sym()
+    ctx = flint.nmod_mpoly_ctx.get(keep, ordering=flint.Ordering.degrevlex, modulus=p)
+    return ctx, [specialize(R[k][0], S.names, kappa, keep, p, ctx) for k in NAMES]
+
+
+def eval_modp(f, names, assign, p):
+    tot = 0
+    for ex, co in zip(f.monoms(), f.coeffs()):
+        val = res(co, p)
+        for i, n in enumerate(names):
+            if ex[i]:
+                val = val * pow(assign[n], ex[i], p) % p
+        tot += val
+    return tot % p
+
+
+def affine_system(P, low, p):
+    """At the chart point P ({chart: residue}) and low constants `low`: N(P, hi) = B hi + n (mod p).
+    Returns (B as 6x6 list, n as list) with hi ordered as HI."""
+    S, R = sym()
+    ctx = flint.nmod_mpoly_ctx.get(HI, ordering=flint.Ordering.degrevlex, modulus=p)
+    assign = dict(P); assign.update(low)
+    B, n = [], []
+    for k in NAMES:
+        f = specialize(R[k][0], S.names, assign, HI, p, ctx)
+        row = [0] * 6
+        c0 = 0
+        for ex, co in zip(f.monoms(), f.coeffs()):
+            if sum(ex) == 0:
+                c0 = int(co)
+            else:
+                assert sum(ex) == 1, "not affine in the high constants"
+                row[list(ex).index(1)] = int(co)
+        B.append(row); n.append(c0)
+    return B, n
+
+
+def check_point(kappa, P, p):
+    S, R = sym()
+    assign = dict(P); assign.update(kappa)
+    return [eval_modp(R[k][0], S.names, assign, p) for k in NAMES]
+
+
+def pair_cut(polys, ctx, x, y, vals, p, timeout=600, threads=4, tag="", maxgb=2.8):
+    """msolve on polys with x = vals[0], y = vals[1] substituted and one guard row z*t*c*d - 1 (on the kept
+    coordinates among t,c,d).  Returns (status, info) with status 'UNIT', 'NOTUNIT', 'UNFINISHED'."""
+    from qslib import msolve
+    names = ctx.names()
+    keep = tuple(n for n in names if n not in (x, y))
+    ctx2 = flint.nmod_mpoly_ctx.get(keep, ordering=flint.Ordering.degrevlex, modulus=p)
+    sub = {x: vals[0], y: vals[1]}
+    out = []
+    for f in polys:
+        d = {}
+        for ex, co in zip(f.monoms(), f.coeffs()):
+            val = int(co)
+            key = []
+            for n, e in zip(names, ex):
+                if n in sub:
+                    val = val * pow(sub[n], e, p) % p
+                else:
+                    key.append(e)
+            key = tuple(key)
+            d[key] = (d.get(key, 0) + val) % p
+        out.append(ctx2.from_dict({k: v for k, v in d.items() if v}))
+    g = None
+    for n in ("t", "c", "d"):
+        if n in keep:
+            h = ctx2.gens()[keep.index(n)]
+            g = h if g is None else g * h
+    tmp = os.environ.get("TMPDIR", "/tmp")
+    path = os.path.join(tmp, "m166_%s_%s%s_%d.ms" % (tag, x, y, os.getpid()))
+    msolve.write_input(path, out, p, keep, guards=[g] if g is not None else [])
+    run = msolve.run_msolve(path, timeout=timeout, mode="g2", threads=threads, linalg=44, max_rss_gb=maxgb,
+                            max_pairs=1000)
+    for f in (path, path + ".out"):
+        if os.path.exists(f) and not os.environ.get("KEEP"):
+            os.remove(f)
+    ans = run.answer
+    info = "%.1f s; peak %.2f GB" % (run.seconds, (run.max_rss_kb or 0) / 1048576)
+    if not ans.ok:
+        return "UNFINISHED", info + "; " + str(ans.reason)
+    if ans.is_unit:
+        return "UNIT", info
+    return "NOTUNIT", info + "; basis %d, vdim %s, lm %s" % (len(ans.basis), ans.vdim(), ans.leading_monomials()[:12])
+
+
+def all_pairs(kappa, p, seed=1, pairs=PAIRS, timeout=600, threads=4, tag="k", log=print, fix=None):
+    """15 coordinate-pair cuts of Z(kappa) mod p.  fix: {name: residue} cut values instead of random ones."""
+    t0 = time.time()
+    ctx, polys = gens_modp(kappa, p)
+    log("generators mod %d built in %.1f s; terms %s" % (p, time.time() - t0, [len(f) for f in polys]))
+    rnd = random.Random(10007 * seed + 4242)      # cut values independent of the planting's random stream
+    results = {}
+    for x, y in pairs:
+        vals = (rnd.randrange(2, p - 1), rnd.randrange(2, p - 1))
+        if fix:
+            vals = (fix[x], fix[y])
+        st, info = pair_cut(polys, ctx, x, y, vals, p, timeout=timeout, threads=threads, tag=tag)
+        results[(x, y)] = st
+        log("RESULT pair (%s,%s) = %s: %s  [%s]" % (x, y, vals, st, info))
+    return results
+
+
+def local_test(kappa, P, p):
+    """Local dimension test of Z(kappa) at the point P (mod p), at orders 2 and 3.
+    rank J; if rank 5: ker J = span(k1, k2), left kernel l, q(v) = l.N''(v,v) on ker J (3 coefficients); if q == 0:
+    the cubic c(v) = l.N''(v, phi2(v)) + 1/6 l.N'''(v,v,v), phi2(v) any solution of J w = -1/2 N''(v,v)
+    (4 coefficients).  Along any arc P + s^k v + ... in Z: q(v) = 0, and when q == 0 also c(v) = 0; so q != 0 or
+    c != 0 gives dim_P Z(kappa) = 1 (tangent cone in at most 2 resp. 3 lines).  Returns a dict."""
+    ctx, polys = gens_modp(kappa, p)
+    names = ctx.names()
+    pt = [P[n] for n in names]
+    def ev(f):
+        return int(f(*[ctx.gens()[0].__class__ is None or x for x in pt])) if False else _ev(f, pt, p)
+    J = [[_ev(f.derivative(i), pt, p) for i in range(7)] for f in polys]
+    M = flint.nmod_mat(J, p)
+    rk = M.rank()
+    out = {"rank": rk}
+    if rk != 5:
+        return out
+    K = _kernel(M, p)
+    Lft = _kernel(M.transpose(), p)
+    assert len(K) == 2 and len(Lft) == 1
+    l = Lft[0]
+    out["ker"] = K; out["l"] = l
+    # second derivatives N''(ki, kj): vectors
+    def dir_der(f, v):
+        tot = None
+        for i in range(7):
+            if v[i] % p:
+                term = f.derivative(i) * v[i]
+                tot = term if tot is None else tot + term
+        return tot if tot is not None else f * 0
+    D1 = [[dir_der(f, k) for k in K] for f in polys]                    # D_k N
+    D2 = [[[dir_der(D1[n][a], K[b]) for b in range(2)] for a in range(2)] for n in range(6)]
+    N2 = {(a, b): [_ev(D2[n][a][b], pt, p) for n in range(6)] for a in range(2) for b in range(2)}
+    lq = lambda vec: sum(l[n] * vec[n] for n in range(6)) % p
+    q = (lq(N2[(0, 0)]), lq(N2[(0, 1)]), lq(N2[(1, 1)]))
+    out["q"] = q
+    if any(q):
+        out["qdet"] = (q[0] * q[2] - q[1] * q[1]) % p
+        return out
+    # phi2 on the basis of quadratics: w_ab solves J w = -1/2 N''(ka, kb)
+    half = inv(2, p)
+    def solve(rhs):
+        aug = flint.nmod_mat([J[i] + [rhs[i] % p] for i in range(6)], p)
+        R, r = aug.rref()
+        sol = [0] * 7
+        row = 0
+        piv = []
+        for j in range(8):
+            if row < r and int(R[row, j]) != 0:
+                piv.append(j); row += 1
+        assert 7 not in piv
+        for i, pj in enumerate(piv):
+            sol[pj] = int(R[i, 7])
+        return sol
+    W = {ab: solve([(-half * x) % p for x in N2[ab]]) for ab in N2}
+    # cubic: c(x k1 + y k2) = sum over monomials; l.N''(v, phi2(v)) with phi2(v) = x^2 W00 + 2xy W01 + y^2 W11
+    def l_N2(vec_a, vec_b):
+        # l . N''(vec_a, vec_b), vec_a in ker basis index, vec_b a chart vector
+        tot = 0
+        for n in range(6):
+            fb = dir_der(D1[n][vec_a], vec_b)
+            tot += l[n] * _ev(fb, pt, p)
+        return tot % p
+    # third derivatives along k's
+    D3 = {}
+    for a in range(2):
+        for b in range(a, 2):
+            for c in range(b, 2):
+                D3[(a, b, c)] = sum(l[n] * _ev(dir_der(D2[n][a][b], K[c]), pt, p) for n in range(6)) % p
+    sixth = inv(6, p)
+    # coefficients of x^3, x^2 y, x y^2, y^3
+    A = lambda a, ab: l_N2(a, W[ab])
+    c30 = (A(0, (0, 0)) + sixth * D3[(0, 0, 0)]) % p
+    c21 = (2 * A(0, (0, 1)) + A(1, (0, 0)) + sixth * 3 * D3[(0, 0, 1)]) % p
+    c12 = (A(0, (1, 1)) + 2 * A(1, (0, 1)) + sixth * 3 * D3[(0, 1, 1)]) % p
+    c03 = (A(1, (1, 1)) + sixth * D3[(1, 1, 1)]) % p
+    out["cubic"] = (c30, c21, c12, c03)
+    return out
+
+
+def _ev(f, pt, p):
+    tot = 0
+    for ex, co in zip(f.monoms(), f.coeffs()):
+        v = int(co)
+        for x, e in zip(pt, ex):
+            if e:
+                v = v * pow(x, e, p) % p
+        tot += v
+    return tot % p
+
+
+def _kernel(M, p):
+    R, rk = M.rref()
+    n = M.ncols()
+    piv = []
+    r = 0
+    for j in range(n):
+        if r < rk and int(R[r, j]) != 0:
+            piv.append(j); r += 1
+    basis = []
+    for f in [j for j in range(n) if j not in piv]:
+        vec = [0] * n; vec[f] = 1
+        for i, pj in enumerate(piv):
+            vec[pj] = (-int(R[i, f])) % p
+        basis.append(vec)
+    return basis
