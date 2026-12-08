@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 8 Dec 01:35.
+15:38 on merge 032ceac (R17's close). Written 8 Dec 08:52.
 
 ## Aim of round 18
 
@@ -21,15 +21,19 @@ never get it).
   (certified resonant Killing data, h_F > 0 circle: tangent space 2, rigid only at second order). Not open facts:
   (T1'), "near Killing data all solutions constant". For R19: add M163's row to R19's LANES.md (open_round carries
   only running lanes); graph text proposed in REVIEW "Relation to the graph" (for R19's close merge);
-  `statements/N_proof_nodes.md` l. 184 stale ("At h_F = 0, (T*) is open"). Next: ask the user for R19's aim.
+  `statements/N_proof_nodes.md` l. 184 stale ("At h_F = 0, (T*) is open"). Next: S4, then the user's aim for R19.
 - **Reviewed this round** (details in `rounds/R18/LANES.md`): M155-a (checker ACCEPTED); M158 (curve case split at
   h_F != 0 ACCEPTED); M160 (rows 0-8: N = 0, Lemma H'', dominance, (T_3) ACCEPTED) and M160-a (D Xi5 question not
   settled, equivalent to the 9-row (T*); M160-b dropped by the user); M162 and M162-a (meaning of g, k; Q1, Q2 at all
   positions ACCEPTED; p_u, p_v negative CLAIM); M164 (the census of [0e11e0c0] replaced by a four-row elimination
   proof, ACCEPTED; entry A stays); M165 (`swarm/M165/n0.tex`: N = 0 for rows 0-8 in 9 pages, ACCEPTED). M159, M161
   ended without a lane. Q3 (the user's Gemini run G1): nothing new, nothing copied.
-- **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **S3** ended 7 Dec 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
+- **S4** (strategy between R18 and R19; the user's go 8 Dec, Opus xhigh): running since 08:52, cores 0-3, 2 GB, 3 h;
+  writes `rounds/R19/strategy/` (open_round.sh keeps it). Question (the user): given R18 and M163, can we expect
+  major simplifications or reformulations of (N)'s proof, or start the Lean formalization? M163 re-reviewed for use
+  in (N)'s closure, other routes, Lean scale, start, order and difficulties, follow-ups. R19's aim after S4.
+- **Cores:** 0-3 S4, 4-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -90,6 +94,9 @@ never get it).
     natural terms (M163's brief writer added Part B against the rule).
   - COMMON.md or LANE.md: lanes take clock times from `date` or git, never estimate (M158, M162, M162-a, M164 recorded times
     that never happened; R18's record writer and referees).
+  - REFEREE.md, for conceptual or independent lanes: assess whether and how the results can make (N)'s proof
+    simpler and more conceptual, with concrete proposals which parts to build on them, not mainly novelty against
+    the repository (the user on M163's referee, 8 Dec).
   - REFEREE.md: number every verdict (the graph merge cites verdicts by number; M151's lettered ones and heading
     verdicts are awkward to cite).
 - Lane candidates: `rounds/R18/LANES.md`, Next lanes.
@@ -99,5 +106,5 @@ never get it).
 - My own practice: take every time from `date` or git, never estimate (I wrote times up to 30 min off on 7 Dec).
 - My own practice: before launching a lane, check the reviews that landed since its brief writer started and add what
   bears on it (M149 missed M145's reduction, accepted 3 minutes before M149's launch).
-- Next free IDs: M166 (Claude), X90 (Codex), S4 (strategy agents), Q4 (checking agents).
+- Next free IDs: M166 (Claude), X90 (Codex), S5 (strategy agents), Q4 (checking agents).
 - Desktop applications take about 11 GB of the workstation's memory: check `free -g` before giving memory shares.
