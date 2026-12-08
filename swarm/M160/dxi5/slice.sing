@@ -1,0 +1,28 @@
+< "HEAD";
+// rows R0, R1, R2 with plain derivatives up to order KMAX, and F = D Xi5, on the slice SLICE (two of t, c, d fixed
+// at random values); remaining unknowns: the third position coordinate and (a, u, v, e).
+setring S;
+int K = KMAX;
+ideal I;
+poly f; int i, k;
+list B = R0, R1, R2;
+for (i = 1; i <= 3; i++) { f = B[i]; I = I, f; for (k = 1; k <= K; k++) { f = Dx(f); I = I, f; } }
+I = simplify(I, 2);
+int tot = 0; for (i = 1; i <= size(I); i++) { tot = tot + size(I[i]); }
+printf("K = %s: %s generators, %s terms in all", K, size(I), tot);
+// the slice: substitute the two fixed coordinates and their inverses
+ideal IS = subst(I + TOR, SLICE);
+poly FS = subst(F, SLICE);
+IS = simplify(IS, 2);
+ring T = P_CHAR, (VARS), dp;
+ring T0 = P_CHAR, (VARS0), dp;
+ideal IS = imap(S, IS); poly FS = imap(S, FS);
+int t0 = timer;
+ideal G = std(IS);
+printf("slice std: dim %s, vdim %s, %s s", dim(G), vdim(G), timer - t0);
+setring T;
+ideal IS = imap(S, IS); poly FS = imap(S, FS);
+ideal G = imap(T0, G);
+ideal J = G, 1 - z*FS;
+ideal GJ = std(J);
+printf("D Xi5 vanishes on the slice points (1 in I + (1 - z F)): %s, %s s", (size(GJ) == 1 && deg(GJ[1]) == 0), timer - t0);

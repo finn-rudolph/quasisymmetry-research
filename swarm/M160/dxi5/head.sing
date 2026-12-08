@@ -1,0 +1,21 @@
+// M160-a common head: M148's rows and field (load.sing inlined, absolute paths), char P, constants -> numbers,
+// then everything mapped to the chart ring S = P,(t,ti,c,ci,d,di,a,u,v,e). D = Dx (plain derivative).
+ring R = P_CHAR, (t,ti,c,ci,d,di,a,u,v,e,r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/field.txt"));
+execute(read("/home/d92/Code/mhd/swarm/M148/lane/rows/rows_chart.txt"));
+ring S = P_CHAR, (t,ti,c,ci,d,di,a,u,v,e), dp;
+map phi = R, t,ti,c,ci,d,di,a,u,v,e, 0,0,0,0,0,0,0,0,0,0, CONSTS;
+poly D_t = phi(D_t); poly D_c = phi(D_c); poly D_d = phi(D_d); poly D_a = phi(D_a);
+poly D_u = phi(D_u); poly D_v = phi(D_v); poly D_e = phi(D_e);
+poly R0 = phi(R0_Xi); poly R1 = phi(R1_W12); poly R2 = phi(R2_W21); poly R5 = phi(R5_H22);
+ideal TOR = t*ti-1, c*ci-1, d*di-1;
+ideal STOR = std(TOR);
+proc Dx(poly f)
+{
+  poly Dti = -ti^2*D_t; poly Dci = -ci^2*D_c; poly Ddi = -di^2*D_d;
+  return(reduce(diff(f,t)*D_t + diff(f,ti)*Dti + diff(f,c)*D_c + diff(f,ci)*Dci + diff(f,d)*D_d + diff(f,di)*Ddi
+         + diff(f,a)*D_a + diff(f,u)*D_u + diff(f,v)*D_v + diff(f,e)*D_e, STOR));
+}
+poly XI5 = reduce(4*t^2*R5, STOR);   // Xi_5 - h_FFFF
+poly F = Dx(XI5);                    // D Xi_5

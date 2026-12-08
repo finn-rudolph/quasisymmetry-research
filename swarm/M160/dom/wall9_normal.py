@@ -89,4 +89,4 @@ def main(maxder=1):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 2)   # default 2 (D^0..D^2), the run recorded in wall9_normal.txt; 1 gives rank 13 of 15

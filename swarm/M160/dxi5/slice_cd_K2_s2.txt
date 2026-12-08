@@ -1,0 +1,7 @@
+constants: {'dl': '25', 'hF': '30', 'hFF': '24', 'hFFF': '-27', 'hFFFF': '-25', 'omF': '-25', 'omG': '-7', 'lFF': '23', 'lFG': '-20', 'lGG': '17', 'mFFF': '21', 'mFFG': '12', 'mFGG': '24', 'mGGG': '-11'}
+OK; script sha256 8febdd0b1ee5a2da; Singular 4.4.1 /usr/bin/Singular; 29.2 s; peak 0.09 GB
+K = 2: 9 generators, 31182 terms in all
+slice std: dim -1, vdim 0, 29 s
+D Xi5 vanishes on the slice points (1 in I + (1 - z F)): 1, 29 s
+QSLIB_END_b72ac423e44e13b9
+

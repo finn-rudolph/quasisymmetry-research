@@ -1,0 +1,31 @@
+< "HEAD";
+// export rows R0, R1, R2 with plain derivatives up to order KMAX, and F = D Xi5, cleared of ti, ci, di (multiplied
+// by powers of t, c, d), as strings for msolve. One polynomial per line after a tag.
+setring S;
+int K = KMAX;
+proc clear(poly f)
+{
+  int nt = deg(f, intvec(0,1,0,0,0,0,0,0,0,0)); int nc = deg(f, intvec(0,0,0,1,0,0,0,0,0,0));
+  int nd = deg(f, intvec(0,0,0,0,0,1,0,0,0,0));
+  if (nt < 0) { nt = 0; } if (nc < 0) { nc = 0; } if (nd < 0) { nd = 0; }
+  poly g = reduce(f * t^nt * c^nc * d^nd, STOR);
+  // remove common powers of t, c, d (units on the chart)
+  while (g != 0 && reduce(g, std(ideal(t))) == 0) { g = g / t; }
+  while (g != 0 && reduce(g, std(ideal(c))) == 0) { g = g / c; }
+  while (g != 0 && reduce(g, std(ideal(d))) == 0) { g = g / d; }
+  return(g);
+}
+poly f; int i, k;
+list B = R0, R1, R2; list NM = "R0", "R1", "R2";
+for (i = 1; i <= 3; i++) {
+  f = B[i];
+  for (k = 0; k <= K; k++) {
+    if (k > 0) { f = Dx(f); }
+    printf("POLY %s_%s", NM[i], k);
+    print(clear(f));
+  }
+}
+printf("POLY F");
+print(clear(F));
+printf("POLY XI5");
+print(clear(XI5));

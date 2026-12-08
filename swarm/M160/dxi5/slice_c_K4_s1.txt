@@ -1,0 +1,5 @@
+constants: {'dl': '-22', 'hF': '6', 'hFF': '24', 'hFFF': '21', 'hFFFF': '18', 'omF': '-26', 'omG': '-14', 'lFF': '-23', 'lFG': '1', 'lGG': '18', 'mFFF': '-2', 'mFFG': '1', 'mFGG': '11', 'mGGG': '-6'}
+FAILED (timeout after 700 s (killed)); script sha256 3dd502a09201970b; Singular 4.4.1 /usr/bin/Singular; 700.1 s; peak 0.57 GB
+K = 4: 15 generators, 148390 terms in all
+
+FAILED timeout after 700 s (killed) ()

@@ -1,0 +1,55 @@
+< "HEAD";
+// One position coordinate fixed (SLICE); eta eliminated by hand: rows reduced mod R0 (monic in e^2 on the chart),
+// R0' = alpha e + beta; branch alpha != 0: e = -beta/alpha; branch alpha = 0: alpha, beta added. Both branches
+// must give (1) for V(rows 0..KMAX) on the chart to miss the slice.
+setring S;
+int K = KMAX;
+ideal I; poly f; int i, k;
+list B = R0, R1, R2;
+for (i = 1; i <= 3; i++) { f = B[i]; I = I, f; for (k = 1; k <= K; k++) { f = Dx(f); I = I, f; } }
+I = simplify(I, 2);
+ideal IS = subst(I, SLICE);
+ring T0 = P_CHAR, (VARS0, e), dp;
+ideal IS = imap(S, IS);
+ideal TT = TOR0;
+ideal STT = std(TT);
+poly r0 = reduce(IS[1], STT);
+matrix cr = coeffs(r0, e);
+printf("deg_e R0 = %s", nrows(cr) - 1);
+// normalize R0 to be monic in e^2 using the inverse of its e^2 coefficient (a monomial unit on the chart)
+poly lc = cr[3,1];
+printf("e^2 coefficient of R0: %s", lc);
+poly R0n = reduce(r0 * INVLC, STT);
+printf("R0n e^2 coefficient: %s", reduce(coeffs(R0n, e)[3,1], STT));
+proc ered(poly g)
+{
+  g = reduce(g, STT);
+  matrix cf = coeffs(g, e); int kk = nrows(cf) - 1;
+  while (kk >= 2) { g = reduce(g - cf[kk+1,1] * e^(kk-2) * R0n, STT); cf = coeffs(g, e); kk = nrows(cf) - 1; }
+  return(g);
+}
+ideal RE; for (i = 2; i <= size(IS); i++) { RE[i-1] = ered(IS[i]); }
+poly r0p = RE[1];   // R0' reduced
+matrix c1 = coeffs(r0p, e);
+poly al = 0; poly be = c1[1,1]; if (nrows(c1) >= 2) { al = c1[2,1]; }
+printf("alpha: %s terms, beta: %s terms", size(al), size(be));
+matrix c0 = coeffs(R0n, e);
+poly p1 = c0[2,1]; poly q0 = c0[1,1];
+// branch 1: alpha invertible
+ring T1 = P_CHAR, (z, VARS0), dp;
+poly al = imap(T0, al); poly be = imap(T0, be); poly p1 = imap(T0, p1); poly q0 = imap(T0, q0);
+ideal J = imap(T0, TT), z*al - 1, be^2 - p1*al*be + q0*al^2;
+int t0 = timer;
+setring T0;
+ideal L;
+for (i = 2; i <= size(RE); i++) { matrix cc = coeffs(RE[i], e); poly A = 0; if (nrows(cc) >= 2) { A = cc[2,1]; } L = L, A*(-be) + cc[1,1]*al; kill cc, A; }
+L = simplify(L, 2);
+setring T1;
+J = J, imap(T0, L);
+ideal G1 = std(J);
+printf("branch alpha != 0: unit %s, %s s", (size(G1) == 1 && deg(G1[1]) == 0), timer - t0);
+setring T0;
+ideal J2 = TT, al, be, R0n;
+for (i = 2; i <= size(RE); i++) { J2 = J2, RE[i]; }
+ideal G2 = std(J2);
+printf("branch alpha = 0: unit %s, %s s", (size(G2) == 1 && deg(G2[1]) == 0), timer - t0);

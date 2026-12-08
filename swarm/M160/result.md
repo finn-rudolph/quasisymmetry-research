@@ -9,8 +9,9 @@ The structural reason is an exact identity on the files (Lemma H″ below). The 
 the five $H$ rows lie in the ideal of $R_0,R_1,R_1',R_2,R_2'$. On a 9-row invariant $S$ the eight rows therefore hold
 with $h_{FFFF}$ replaced by the function $\Xi_5=h_{FFFF}+4t^2R_5$.
 
-For the genuine rows the identity also settles the bookkeeping M145 REVIEW (Errors 2) asked for: every certificate
-of (T) reruns with the four genuine outputs.
+For the genuine rows the identity also settles the bookkeeping M145 REVIEW (Errors 2) asked for. Every 8-row
+certificate of (T) stays valid verbatim after the exact substitution $R_j=c_jR_5+\mathrm{RHS}_j+q_jR_0$; no
+certificate was rerun, and the η-quotients $q_j$ are not stored (corrected in M160-a, REVIEW error 1).
 
 With rows 0-8 the surface half also goes through, except at one input. New computations close X84's case (i), X83's
 $B=4$ survivor and X84's varying-ratio census without $H_{40}$. The input that remains is the transverse-divisor
@@ -18,7 +19,8 @@ reduction [b400eeac], which rests on the curve-leaf pole exclusions [c398917b]. 
 $\Xi_5=h_{FFFF}$. A new probe (§4) rebuilds their equations with M155's own checker for the 9-row system. The two
 bounded-spin closings of alternative 1 then close one order later: $R=2$ over $\mathbb Q$, $R=1$ modulo two
 primes. The four square-root-spin alt1 closings also close over $\mathbb Q$; two of them need the $H$ rows taken
-two orders further. Alternative 3 and M152's certificates are not settled.
+two orders further. Not settled: alt1_R1 over $\mathbb Q$, alternative 2 (pole type (ii), M152's
+`curve_ii_full.json`) and alternative 3.
 
 $Q\equiv0$ over $\mathbb C$ [8af2d63b] fails with rows 0-8: there is an explicit moving curve with
 $H_{03}=W_{12}=W_{21}=0$ and $\Xi_5$ varying, off X88's chart.
@@ -112,7 +114,7 @@ $S$ every derivative of a vanishing row vanishes, so the order is no restriction
 | surface (iii), first transverse layer | $H_{30}$, trace, $W_{30},W_{31}$ | yes | **yes** | X84 l. 52-57 (sub-agent reading) |
 | one-slope theorem [5dc10038] | level 4 | yes | yes | facts |
 | [6f1ca3a6] (M146) | $R_0$'s $\eta^2$ coefficient, (K3), the field | yes | **yes** ((K3) for rows 0-8 is now exact) | M146 `result.md` l. 179 (sub-agent reading) |
-| curve leaves [c398917b] (M152, M155 certificates) | inputs list all rows | **yes**, by the identities of §2 | **as written no** (the finite closings use $H$ coefficients beyond the one that fixes $h_{FFFF}$, i.e. $\Xi_5$ constant). **For the 9-row system, new probes (§4):** both bounded-spin alt1 finite closings ($R=2$ over $\mathbb Q$; $R=1$ mod two primes) close at order 4. Four square-root-spin alt1 closings close mod 32003; W0±1 needs the $H$ rows to order 11. The four alt1 first-exponent closings use $H$ only to fix $h_{FFFF}$ (reading). **Open:** alt3 (finite and first exponent) and M152's certificates | `curve/probe9p.py`, `curve/probe9e.py`, transcripts `curve/*.txt` |
+| curve leaves [c398917b] (M152, M155 certificates) | inputs list all rows | **yes**, by the identities of §2 | **as written no** (the finite closings use $H$ coefficients beyond the one that fixes $h_{FFFF}$, i.e. $\Xi_5$ constant). **For the 9-row system, new probes (§4):** both bounded-spin alt1 finite closings close at order 4 ($R=2$ over $\mathbb Q$; $R=1$ mod two primes). All four square-root-spin alt1 closings close over $\mathbb Q$ (W0±1 with the series +6 and the $H$ rows to order 11). The four alt1 first-exponent closings use no $H$ row in their identities (REVIEW verdict 8). **Open:** alt1_R1 over $\mathbb Q$, alternative 2 (pole type (ii), M152 `curve_ii_full.json`), alternative 3 (finite and first exponent) | `curve/probe9p.py`, `curve/probe9e.py`, transcripts `curve/*.txt` |
 | pole table [58f63063] (M137) | every exclusion uses subsets of {C3, $W_{11}$, $W_{12}\pm W_{21}$} | yes | yes | sub-agent reading, `M137/a_fam.py` |
 | constant curvature [90f798f4] | $H_{03},W_{11},W_{12},W_{21}$ | yes | yes | sub-agent reading, X73 `constant_curvature.md` |
 | $Q\equiv0$ [8af2d63b] | real: level 4; complex reducible family: $H_{04}$ | yes | **real yes; complex NO**: see §4 | `dom/q0_family.py`, `.txt` |
@@ -149,7 +151,7 @@ $H_{22}$ (sub-agent reading of `X78/review/cont/wall/own_engine.py`).
      | alt1_R2_sqrt W0m1, W0p1 | (1) at the certificate's orders (mod 32003) | not (1) with $H$ to order 9 (dim 7). With the series extended by 6 coefficients and $H$ to order 11: (1) mod 32003, and **over $\mathbb Q$ for both** |
      | alt1 first-exponent charts (4) | — | unchanged: $H$ enters only through the pivot $R_3[0]\to h_{FFFF}$, which names $\Xi_5$'s leading coefficient (sub-agent reading, not rerun) |
      | alt3_finite | — | not settled: `std` mod $p$ timed out at 180 s; greedy elimination blew up in memory (stopped) |
-     | alt3_first_exponent, M152's certificates | — | not examined |
+     | alt3_first_exponent; alternative 2 (pole type (ii), M152 `curve_ii_full.json`) | — | not examined |
    - The extensions are copies of the certificates in `scratch/curve/`, steps dropped: order 4 by
      `curve/extend_cert.py`, $H$ to order 11 by `curve/extend_h.py CERT 6 11 OUT`.
      Order 3 was chosen for 8 rows. The $\varphi_i$, or the lost $R_5$, take one equation per order, so one more
@@ -175,7 +177,8 @@ $H_{22}$ (sub-agent reading of `X78/review/cont/wall/own_engine.py`).
 $D$-invariant $S$ of dimension $\ge2$, with $D\ne0$ on $\mathbb C(S)$, on which $H_{03}$ ($\Xi_4=h_{FFF}$), $W_{12}$,
 $W_{21}$, $H_{22}$ vanish.
 - Truth follows from M145's corollary.
-- The certificates rerun by substituting $R_j=E_j+c_jR_5$ with the identities of §2.
+- Every 8-row certificate stays valid verbatim after the exact substitution $R_j=c_jR_5+\mathrm{RHS}_j+q_jR_0$
+  (§2). This is a substitution argument; nothing was rerun, and the $q_j$ are not stored.
 - Certified input: the five σ-classes C3, $W_{11}$, $H_{03}$, $W_{12}$, $H_{22}$; no quintupole.
 
 **(T₃), threefold half, the three outputs $6H_{03},W_{12},W_{21}$ (rows 0-8).**
@@ -197,7 +200,8 @@ varying-ratio census is among the parts that go through: rerun without $H_{40}$,
 So (T) with rows 0-8 reduces to one open question. Do the local exclusions of X75's alternatives 1-3 [c398917b]
 hold for the 9-row system, i.e. with $h_{FFFF}$ replaced by a Puiseux series $\Xi_5$ along the leaf? §4 answers
 yes for all six finite alt1 charts (five over $\mathbb Q$, alt1_R1 mod two primes) and for the alt1 first-exponent charts
-(reading). It leaves open alternative 3 and M152's certificates. That is the remaining place where the first
+(reading). It leaves open alt1_R1 over $\mathbb Q$, alternative 2 (pole type (ii), M152's `curve_ii_full.json`)
+and alternative 3. That is the remaining place where the first
 integral $\Xi_5$ might be needed.
 
 ## 6. Unfinished, pending, not pursued
@@ -207,7 +211,7 @@ integral $\Xi_5$ might be needed.
   six alt1 finite charts (alt1_R1) is only screened mod $p$. Still to do:
   - certificates in M155's format with $E_j$ in place of $R_3..R_7$ (M155 `gen/`, one order higher);
   - alt3 (finite: `std` too slow; greedy pivots blow up);
-  - M152's certificates.
+  - alternative 2: M152's type-(ii) certificates (`curve_ii_full.json`).
 
   These decide whether [c398917b], and so (T) with rows 0-8, needs $\Xi_5$.
 - **Referee items.**
@@ -223,3 +227,83 @@ integral $\Xi_5$ might be needed.
 - **The $\lambda=2$ case** uses X84's `Model(at_t_zero=True)`. I read it as the $\lambda=2$ residue model: both trace
   layers are present, $B$ is a unit, and the row residues are the joint minimal layers. A referee should confirm this
   reading.
+
+## M160-a. Is D Ξ₅ in the differential ideal of rows 0-8? (REVIEW open question 2)
+
+**Answer: not settled; there is neither a certificate nor a witness.**
+- At random profiles the 9-row system on the chart is very rigid (mod-$p$ screening): every 9-row invariant set lies
+  over a curve of positions, or is an equilibrium.
+- Invariant curves over position curves could not be computed within 2 GB.
+- A uniform identity would have to cover the special profiles, where 9-row invariant sets exist. Verdict 9 shows
+  one off the chart, with $\Xi_5$ varying.
+- Even a "yes" transfers less than the review hoped (point 1).
+
+The structural points are standard differential algebra; the computations are screening.
+
+**1. What the question is (exact).** Fix the profile, all complex constants with $\delta\ne0$. Let
+$J=[R_0,R_1,R_2]$ be the differential ideal of rows 0-8 in the chart ring
+$\mathcal O=\mathbb C[t^{\pm1},c^{\pm1},d^{\pm1},a,u,v,\eta]$.
+- In characteristic 0 the minimal primes of $\sqrt J$ are differential. So $V(J)$ is the union of the irreducible
+  $D$-invariant $S$ on the chart with rows 0-8 in $I(S)$.
+- Hence $D\Xi_5\in\sqrt J$ iff $\Xi_5$ is a first integral ($D\Xi_5=0$ in $\mathbb C(S)$) on every 9-row invariant
+  $S$ on the chart.
+- Then each such $S$ is the union of the $D$-invariant level sets $S\cap\{\Xi_5=\lambda\}$. By Lemma H″ each level
+  set is an 8-row invariant set at $h_{FFFF}=\lambda$.
+- Correction to the review's "every 8-row argument transfers at once": this is so when $\Xi_5$ is constant on $S$.
+  If $\Xi_5$ is a non-constant rational first integral, the levels have dimension $\dim S-1$.
+  - For $\dim S\ge3$, (T) applied to the levels excludes $S$.
+  - A 9-row surface would be a one-parameter family of 8-row invariant curves, each at its own $h_{FFFF}$. (T) does
+    not exclude that directly; the 8-row curve exclusions [c398917b], which are uniform in $h_{FFFF}$, would have to.
+  - So even a "yes" would not make the 9-row surface half automatic.
+- The review's hope was a uniform certificate: an identity $c^\alpha d^\beta t^\gamma D\Xi_5=\sum P_{ik}D^kR_i$ with
+  $P_{ik}$ polynomial in the chart variables and the constants.
+
+**2. Generic profiles: the 9-row system on the chart is very rigid** (screening). Setup in `dxi5/`:
+- `head.sing` loads M148's rows and field with the constants replaced by random integers mod 32003. `mk.py` runs it
+  through qslib.
+- Sizes at seed 1: $R_0$ has 479 terms, $R_1$ 1414, $R_2$ 1405, and $D\Xi_5$ 7783 (degree 12).
+- **Two-coordinate slices.** At three random profiles (seeds 1, 2, 3), rows 0-8 have no common zero on the chart
+  with $(c,d)=(5,7)$, $(t,c)=(3,5)$ or $(t,d)=(3,7)$ fixed. Each is a Singular std giving (1), in 14-29 s. A fourth
+  profile (seed 4) at $(c,d)=(11,-13)$ and $(t,c)=(-7,17)$ also gives (1) (`dxi5/slice_*_K2_s*.txt`).
+  - A surface in $(t,c,d)$-space dominates one of the three coordinate planes. So the position image of $V$(rows 0-8)
+    on the chart has dimension $\le1$.
+  - So at these profiles every 9-row invariant $S$ on the chart lies over a curve of positions, or is an equilibrium
+    (constant $t,c,d$ forces $Dt=Dc=Dd=0$, then $a,u,v,\eta$ are fixed).
+- **One-coordinate slices** (to see invariant curves): not reachable on 2 GB.
+  - Singular std with $c$ fixed: not finished in 10 min.
+  - With $\eta$ eliminated by hand: stopped at 1.0 GB.
+  - With an extra fibre hyperplane: timeout at 600 s.
+  - msolve on the cleared rows, with or without $c$ fixed: killed by the 2 GB cgroup cap.
+  - With derivatives to order 4 ($c$ fixed, 15 generators, 148k terms): timeout at 700 s.
+- **Consequence.** Suppose a generic profile has no positive-dimensional 9-row invariant set on the chart. The
+  slices exclude those over 2-dimensional position sets; they do not exclude curves over position curves. Then
+  $D\Xi_5\in\sqrt J$ there vacuously: $1\in\sqrt J$, up to equilibria. Over $\mathbb Q(\text{constants})$ a
+  "certificate" would then exist for a trivial reason and say nothing about $\Xi_5$. A uniform certificate has to hold
+  at the exceptional profiles where 9-row invariant sets exist. Finding it is the same problem as proving the 9-row
+  (T) there.
+
+**3. Verdict 9 (the $Q\equiv0$ family).** At a special profile there is a 9-row invariant curve with $\Xi_5$ not
+constant: $\Xi_5=-35\delta^2/(64k^2)$.
+- It lies at $c=d=0$ ($c=\bar KQ/K$, $d=K\bar Q/\bar K$, X88 §1), where the chart's $u=Q'/Q$, $v=\bar Q'/\bar Q$ are
+  undefined.
+- So "Ξ₅ is a first integral of rows 0-8" is false on a state space that contains $Q=0$. It is not refuted on the
+  chart.
+- It shows that the special profiles are where 9-row invariant sets live, and that there $\Xi_5$ can vary. That is
+  the case a certificate would have to exclude.
+
+**4. For Next steps item 1 (the 9-row curve leaves).** There is no shortcut through a first integral. The 9-row (T)
+at $h_F\ne0$ still needs the uniform local exclusions [c398917b] for the 9-row system:
+- alt1_R1 over $\mathbb Q$;
+- M155-format certificates for the six alt1 finite charts;
+- alternative 2 (pole type (ii));
+- alternative 3, finite and first exponent, where $\Xi_5$ may have a pole.
+
+The screening of §2 supports that plan: at a generic profile, every 9-row invariant set on the chart already lies
+over a curve of positions, so the curve leaves and their places are where the content is.
+
+**5. Corrections from the review** (done in M160-a):
+- Error 1: "every certificate reruns" is replaced by the substitution statement (headline, §5).
+- Errors 2-3: §3's curve-leaves row now has all four square-root charts over $\mathbb Q$, and the open set is named
+  {alt1_R1 over $\mathbb Q$, alternative 2, alternative 3}.
+- Error 4: the sign of $\Xi_5$ in NOTES.md is fixed.
+- Error 5: `dom/wall9_normal.py` now defaults to 2, and the transcript records the command.

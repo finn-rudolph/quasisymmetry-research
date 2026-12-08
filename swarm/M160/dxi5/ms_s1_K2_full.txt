@@ -1,0 +1,5 @@
+constants: {'dl': '-22', 'hF': '6', 'hFF': '24', 'hFFF': '21', 'hFFFF': '18', 'omF': '-26', 'omG': '-14', 'lFF': '-23', 'lFG': '1', 'lGG': '18', 'mFFF': '-2', 'mFFG': '1', 'mFGG': '11', 'mGGG': '-6'} fixed: {}
+export: OK; script sha256 6a40b18f8ef00c93; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.03 GB
+exported: {'R0_0': 7863, 'R0_1': 27703, 'R0_2': 74238, 'R1_0': 27321, 'R1_1': 74085, 'R1_2': 173037, 'R2_0': 27129, 'R2_1': 73940, 'R2_2': 173038, 'F': 170197, 'XI5': 70406}
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] killed for memory (exit 143): most likely above 2 GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)

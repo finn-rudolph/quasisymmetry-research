@@ -1,4 +1,4 @@
-STATUS 17:47 | now: final sync and hand-back | since last: W0m1 over Q (1); alt1_R1 over Q not reachable within 1.5 GB (mod p only) | next: done
+STATUS 20:46 | now: M160-a write-up and sync | since last: question 2 not settled uniformly; generic rigidity (position image <= 1-dim at 4 profiles); invariant curves out of reach on 2 GB | next: hand back
 
 # M160 notes
 
@@ -29,7 +29,7 @@ STATUS 17:47 | now: final sync and hand-back | since last: W0m1 over Q (1); alt1
   for (H04, H13, H22, H31, H40). Check of the normalization on the files (`dom/fam_a_free.sing`): the h_FFFF
   coefficients of R3..R7 are -1/24, -1/(6t), -1/(4t^2), -1/(6t^3), -1/(24t^4) = -(1/(4t^2)) c_j, so each
   E_j = R_j - c_j R5 is h_FFFF-free (exact). So: on a 9-row S the eight rows hold with h_FFFF replaced by the
-  function Xi_5 := h_FFFF - 4t^2 R5 (h_FFFF-free) restricted to S. A 9-row S with Xi_5 constant is an 8-row S at
+  function Xi_5 := h_FFFF + 4t^2 R5 (h_FFFF-free; sign corrected in M160-a, REVIEW error 4) restricted to S. A 9-row S with Xi_5 constant is an 8-row S at
   the profile h_FFFF := that constant.
 - **Dominance (M148) with rows 0-8.** M148 uses R0, R1 (Prop 3), R3, R5 (Prop 2, type (0:1:-1)) and (K3). Prop 2
   only needs the h_FFFF-free combination: 64t^2T5-384T3 = -384 (top form of E3), and directly
@@ -137,3 +137,24 @@ Pre-pivot with the certificate's first 13 linear pivots (and phi_k from R5_H22[k
   Last try: alt1_R1 N4 over Q, E-form with greedy pivots, cap 1.5 GB, 15 min.
 - 17:46 alt1_R1 N4 over Q, E-form greedy: the Python elimination passed 1.2 GB within a minute, so I killed it
   by PID. alt1_R1 stays mod p only (two primes, two encodings). No processes of mine are left running.
+
+## M160-a (19:46-21:46): open question 2, is D Xi_5 in the differential ideal of rows 0-8 on the chart?
+- Setup `dxi5/`: `head.sing` (M148's rows and field, constants -> numbers, chart ring with ti, ci, di), `mk.py`
+  (assembles and runs through qslib; random profile from a seed), `sizes.sing`, `dim9.sing`, `slice.sing`.
+  Sizes at seed 1 mod 32003: R0 479 terms, R1 1414, R2 1405, D Xi5 7783 (deg 12).
+- Full std of rows 0-8 + TOR (10 variables): not finished in 10 min (0.6 GB); stopped. msolve on the cleared
+  rows (7 variables, guards t, c, d): killed by the 2 GB cgroup cap (full, and with c fixed).
+- Slices, rows 0-8, seed 1, mod 32003, Singular std: (c,d) = (5,7) fixed: (1) in 24 s; (t,c) = (3,5): (1) in 14 s;
+  (t,d) = (3,7): (1) in 16 s. So V(rows 0-8) on the chart has position image of dimension <= 1 at this profile
+  (a surface in (t,c,d) dominates one of the three coordinate planes).
+- Seeds 2 and 3: the same three two-coordinate slices give (1) (15-29 s each). So at three random profiles the
+  position image of V(rows 0-8) on the chart has dimension <= 1.
+- One-coordinate slices (6 unknowns): Singular std (c = 5) not finished in 10 min (0.5 GB); with eta eliminated by
+  hand (`slice1e.sing`, R0 monic in e^2, e = -beta/alpha) stopped at 7.5 min, 1.0 GB; with c = 5 and a fibre
+  hyperplane (`sliceh.sing`) timed out at 600 s (0.43 GB). msolve: killed by the 2 GB cap.
+- 20:33 last try: c = 5 with derivatives to order 4 (rows 0..14 of R0, R1, R2), 700 s.
+- 20:37 housekeeping: the `sliceh` loop kept spawning after I killed its children; I killed its parent shell and
+  two orphaned Singular processes of mine (cores 8-11, scripts checked to be `sliceh`), all by PID. Only the
+  c-slice K4 run is left.
+- 20:44 c-slice K4 (15 generators, 148k terms): timeout at 700 s (0.57 GB). Seed 4 at (c,d) = (11,-13) and
+  (t,c) = (-7,17): (1) (48 s, 25 s). Stopped computing; writing M160-a in result.md.

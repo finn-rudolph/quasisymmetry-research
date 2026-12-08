@@ -1,0 +1,6 @@
+< "HEAD";
+setring S;
+list L = R0, Dx(R0), R1, Dx(R1), R2, Dx(R2), XI5, F;
+list N = "R0", "R0'", "R1", "R1'", "R2", "R2'", "Xi5-hFFFF", "D Xi5";
+int i;
+for (i = 1; i <= size(L); i++) { printf("%s: %s terms, deg %s", N[i], size(L[i]), deg(L[i])); }

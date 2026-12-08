@@ -1,0 +1,9 @@
+< "HEAD";
+setring S;
+poly R0p = Dx(R0); poly R1p = Dx(R1); poly R2p = Dx(R2);
+ideal I = TOR, R0, R0p, Dx(R0p), R1, R1p, Dx(R1p), R2, R2p, Dx(R2p);
+int i; for (i = 4; i <= 12; i++) { printf("gen %s: %s terms", i-3, size(I[i])); }
+int t0 = timer;
+ideal G = std(I);
+printf("std rows 0-8 (+TOR): %s generators, dim %s, time %s s", size(G), dim(G), timer - t0);
+printf("D Xi5 reduces to zero mod G: %s", reduce(F, G) == 0);
