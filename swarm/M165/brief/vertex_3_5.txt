@@ -1,0 +1,17 @@
+line (1,3,5), weights (1,3), A,B exact through weight 12 [76s]
+s0(z,0): {}
+s1(z,0) = U: {3: 'g/180'}
+F(z,0) == r0 * rU through z^12: True
+r0 = A_1(z,0)        [x = 0] {5: '-9*k/4', 6: '-g*(43*g + 42)/600'}
+rU = A_1 + B_1 U     [x = U] {5: '-9*k/4', 6: '-g*(47*g - 6)/200'}
+F(z,0) coefficients z^10, z^11, z^12: {10: '81*k**2/16', 11: '3*g*k*(23*g + 3)/100', 12: 'g*(2021*g**3 + 1716*g**2 - 252*g - 8100*hF*k*omG)/120000'}
+F(z,0) at z^12, k = 0: g**2*(43*g + 42)*(47*g - 6)/120000
+D_* h^0 part at k = 0 through z^12: {12: '7*g**2*(8*g - 3)*(22*g - 21)/4500'}
+D_* [h z^9] at k = 0 (X89's Q(0,g) up to a constant): 16*(5948*g**3 - 12312*g**2 + 5679*g - 810)/125
+row 1: [z^6 h]A_j at g=k=0 = -(975*hF*lGG + 975*hF*omG**2 + 975*lFF + 225*lGG*omG + 225*omG**3 + 4172)/100;  [z^3]B_j(z,0) at g=0 = 18;  [z^m h]A_j, m<=5, at g=k=0: {5: '-3*omG', 4: '-135*(lGG + omG**2)', 3: '-180'}
+row 2: [z^6 h]A_j at g=k=0 = 3*(5925*hF*lGG + 5925*hF*omG**2 + 5925*lFF + 1575*lGG*omG + 1575*omG**3 + 25412)/200;  [z^3]B_j(z,0) at g=0 = -189;  [z^m h]A_j, m<=5, at g=k=0: {5: '63*omG/2', 4: '2835*(lGG + omG**2)/2', 3: '1890'}
+row 4: [z^6 h]A_j at g=k=0 = (3375*hF*lGG + 3375*hF*omG**2 + 3375*lFF + 375*lGG*omG - 250*mGGG + 875*omG**3 + 14492)/100;  [z^3]B_j(z,0) at g=0 = -90;  [z^m h]A_j, m<=5, at g=k=0: {5: '15*omG', 4: '675*(lGG + omG**2)', 3: '900'}
+row 7: [z^6 h]A_j at g=k=0 = -(3375*hF*lGG + 3375*hF*omG**2 + 3375*lFF + 1875*lGG*omG + 250*mGGG + 1375*omG**3 + 14524)/100;  [z^3]B_j(z,0) at g=0 = 90;  [z^m h]A_j, m<=5, at g=k=0: {5: '-15*omG', 4: '-675*(lGG + omG**2)', 3: '-900'}
+sum_j m_j ([z^6h]A_1 [z^3]B_j - [z^6h]A_j [z^3]B_1) = -2592/25
+D_* [h z^9] at g = k = 0 = -2592/25
+done [76s]
