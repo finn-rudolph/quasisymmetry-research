@@ -265,6 +265,9 @@ $\mathcal O=\mathbb C[t^{\pm1},c^{\pm1},d^{\pm1},a,u,v,\eta]$.
 - **Two-coordinate slices.** At three random profiles (seeds 1, 2, 3), rows 0-8 have no common zero on the chart
   with $(c,d)=(5,7)$, $(t,c)=(3,5)$ or $(t,d)=(3,7)$ fixed. Each is a Singular std giving (1), in 14-29 s. A fourth
   profile (seed 4) at $(c,d)=(11,-13)$ and $(t,c)=(-7,17)$ also gives (1) (`dxi5/slice_*_K2_s*.txt`).
+  - The same holds at the special profile of verdict 9's family: $h_F=h_{FF}=h_{FFF}=0$, $\omega_F=17/4$,
+    $\omega_G=\ell_{FG}=m_{FFG}=0$, $\ell_{FF}=-73/16$, $m_{FFF}=317/32$, $m_{FGG}=-5\ell_{GG}$, the rest random. All
+    three slices give (1) (27-54 s, `dxi5/slice_*_K2_q0.txt`).
   - A surface in $(t,c,d)$-space dominates one of the three coordinate planes. So the position image of $V$(rows 0-8)
     on the chart has dimension $\le1$.
   - So at these profiles every 9-row invariant $S$ on the chart lies over a curve of positions, or is an equilibrium
@@ -290,6 +293,8 @@ constant: $\Xi_5=-35\delta^2/(64k^2)$.
   chart.
 - It shows that the special profiles are where 9-row invariant sets live, and that there $\Xi_5$ can vary. That is
   the case a certificate would have to exclude.
+- At that very profile the chart is as rigid as at random ones: the position image of $V$(rows 0-8) has dimension
+  $\le1$ (§2). So the family has no on-chart continuation over a 2-dimensional set of positions.
 
 **4. For Next steps item 1 (the 9-row curve leaves).** There is no shortcut through a first integral. The 9-row (T)
 at $h_F\ne0$ still needs the uniform local exclusions [c398917b] for the 9-row system:

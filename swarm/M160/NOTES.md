@@ -1,4 +1,4 @@
-STATUS 20:46 | now: M160-a write-up and sync | since last: question 2 not settled uniformly; generic rigidity (position image <= 1-dim at 4 profiles); invariant curves out of reach on 2 GB | next: hand back
+STATUS 20:50 | now: final sync and hand-back (M160-a) | since last: Q=0 profile slices also (1); result.md M160-a written | next: done
 
 # M160 notes
 
@@ -158,3 +158,6 @@ Pre-pivot with the certificate's first 13 linear pivots (and phi_k from R5_H22[k
   c-slice K4 run is left.
 - 20:44 c-slice K4 (15 generators, 148k terms): timeout at 700 s (0.57 GB). Seed 4 at (c,d) = (11,-13) and
   (t,c) = (-7,17): (1) (48 s, 25 s). Stopped computing; writing M160-a in result.md.
+- 20:48 at the Q = 0 family's profile (hF = hFF = hFFF = 0, omF = 17/4, omG = lFG = mFFG = 0, lFF = -73/16,
+  mFFF = 317/32, mFGG = -5 lGG with lGG = 18; dl, mGGG, hFFFF from seed 1): the three two-coordinate slices give
+  (1) (27-54 s). Position image <= 1-dim there too.
