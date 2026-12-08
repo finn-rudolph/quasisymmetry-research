@@ -137,7 +137,7 @@ $4\times3$ and $J_-$ of size $2\times4$.
   The odd one has no quadric, since $D^2f(v,v)=0$ for odd $f$ and odd $v$. So the two quadrics are proportional.
   - Checked: at `fixoddr4` seed 1 the computed quadrics satisfy $q_2=-q_1$.
 - **Rank 4 with rank $J_+=2$.** $K$ is one even plus two odd vectors and the left kernel is even. The quadrics have no
-  even–odd cross terms, and they are coprime in the samples.
+  even–odd cross terms, and they are coprime at every point of the random fibres (both primes).
 
 **Counts.** Inputs: the incidence variety is 15-dimensional (Theorem B), and rank $\le5$ has codimension 2 for a
 $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of degree 2, 3, 4, 5).
@@ -231,6 +231,8 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
     - resonant: [2,2,115].
 
     Again every orbit gives local dimension 1. CLAIM, 2 primes.
+  - A second random fibre of $q\equiv0$ (seed 2, $p=65521$, `runs/fixq0_allorbits_s2_p65521.txt`): all 1373 points
+    have rank 5 and order 4 (10 orbits).
   - The Frobenius cycle types look like those of a random permutation: seed 2 of $q\equiv0$ gave
     [1,4,5,19,21,26,85,205,222,785]. This is consistent with a single dominant component of $\{q\equiv0\}^\theta$.
     That is a heuristic only.
