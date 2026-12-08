@@ -10,3 +10,4 @@ report).
 | time | request | event | job IDs | details |
 |---|---|---|---|---|
 | 12-08 10:26 | - | NOTE | - | Round 19 log opened. Jobs of earlier rounds still running: none (the cluster needed a Duo session at 10:25). |
+| 12-08 11:43 | M166/w1 | REQ | - | 15 pair cuts at 28 kappa from the special strata (polar, theta-fixed rank 4 and q==0, Killing rank 4, free fall, g=k=0), second prime; 1 node 28 CPUs 100 GB 3 h (swarm/M166/cluster/README.md) |
