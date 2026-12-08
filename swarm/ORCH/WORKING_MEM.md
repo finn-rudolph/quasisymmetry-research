@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c (after R18's close and S4). Written 8 Dec 13:55.
+10:26 on 272597c (after R18's close and S4). Written 8 Dec 14:03.
 
 ## Aim of round 19
 
@@ -17,7 +17,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   (the user's go): HOWTO, Lean.
 - **M166** (the (T0) probe) ENDED 13:54 (`swarm/M166/result.md`): no jumped fibre at any tested stratum point (CLAIM),
   E_0 reduced to jet strata (ARGUMENT). Referee running since 13:55 (Opus xhigh, cores 0-7, 4 GB). Cluster: w1 done (28 tasks unit,
-  two primes), w2 NO ANSWER (60 GB cap, both; larger rerun only with the user), both sent to the referee 13:58; w3 running.
+  two primes), w2 NO ANSWER (60 GB cap, both; the user 14:03: no larger rerun), both sent to the referee 13:58; w3 running.
 - **R18** closed 7 Dec 22:59; M163 ended and reviewed (`rounds/R19/LANES.md`); S4 ended 09:57
   (`rounds/R19/strategy/strategy.tex`; candidates S4-1 to S4-6). Leftovers and merge items: `rounds/R19/LANES.md`,
   Open items carried over.
@@ -37,6 +37,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   its own directory (HOWTO). PDFs are build products, never committed.
 - Agents run on the subscription (no API credits), as tracked background tasks (not setsid/nohup, except
   `codex_lane.sh`).
+- (T0) (the user, 8 Dec 14:03): no larger rerun of M166/w2; formalize the existing proof of (T); (T0) parked as
+  candidate M166-a (revive only with an idea for a uniform argument).
 - Parked: M141's follow-ups; pressure candidates (`rounds/R16/LANES.md`).
 - T-a (Singular runner, tooling) is not for the strategy agent.
 
