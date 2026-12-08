@@ -376,3 +376,128 @@ Each proposed text below can be copied by the graph merge.
    (`swarm/M159/review/sparse_fields.py`), about 1 h. Low priority: M159's natural fields were long.
 5. **(Optional) k's Boozer formula, independently** (1.4), by extending `swarm/M151/review/boozer_indep.py` to
    order r³.
+
+## Addendum 2026-12-07: M162-a (commits 41775a0..9db0c94)
+
+Same referee, cores 4-7, 2 GB. Files read: the M162-a section of `result.md`, the `q.md` and `meaning.md` diffs,
+`q/allpos.py`, `q/allpos_read.py`, `q/allpos_vs_line.py`, `q/pupv.py` and all their outputs. New logs are in
+`swarm/M162/review/`: `allpos_check.*`, `depth_rows.*`, `rerun_allpos_*`, `rerun_pupv_0_1.txt`.
+
+**What I ran.**
+
+| Check | Command (`swarm/sw run M162 ...`) | Time | Result |
+|---|---|---|---|
+| lane, rerun | `q/allpos.py 2 0`, `2 2`, `1 4` | 27, 81, 23 s (0.5 GB) | pickles regenerated |
+| lane, rerun | `q/allpos_read.py 2 0 depth`, `2 2 depth`, `1 4 depth`, `1 4 q1g` | seconds | identical to `q/allpos_depth_H2_G0.txt`, `..._H2_G2.txt`, `..._H1_G4.txt`; `q/allpos_q1g.txt` identical through g³ (my run adds g⁴) |
+| lane, rerun | `q/allpos_read.py 2 2 rules`, `1 4 rules` | seconds | 5678 and 1272 monomials, 0 violations of the depth and Z/3 rules |
+| lane, rerun | `q/pupv.py 0 1` | 20 s | identical to `q/pupv_0_1.txt` |
+| mine | `review/allpos_check.py H MG t0 c0 d0` | 3-10 s each | equal to the lane's all-positions polynomials at three random rational positions, for (H, MG) = (2,0), (2,2), (1,4), with no mismatch |
+| mine | `review/depth_rows.py` | 30 s | the additive depth rule holds on all 615329 terms of X89's 24 rows |
+
+What `allpos_check.py` does:
+- It is my own code: X89's own rows (the other exporter), the positions numeric, and the boundary Jacobian written
+  out by hand from the base curve (det 8230118400, as in the lane's run).
+- It compares every residual row, both Ã_i and B_i, and the six pivot unknowns with the lane's symbolic-position
+  result evaluated at the same point.
+
+I deleted the regenerated `q/allpos_*.pkl` again; they are not in git.
+
+**Verdicts.**
+
+**A1. Prop. Q2 at all positions (q.md §6).**
+- Statement: chart a = 1 at q; t, c, d symbolic; all 13 constants symbolic. Radial depth of h^n·(position
+  monomial) is n − (position degree).
+- The second layer [h²]Ã_i carries the same constants by depth as the line table: depth 5: k; depth 6: 1, g, g²,
+  h_FGG, ŵ_GGG; the other constants from depth 7 on.
+- At g = 0 the layer is a finite Laurent polynomial (depths 5-10), so the g = 0 column is complete. With g the
+  table is exact through depth 8.
+- Grade: **ACCEPTED** (exact).
+- Evidence:
+  - the lane's symbolic computation (rerun);
+  - its line images on (3,5) and (2,3), which match the line engine (`q/allpos_vs_line.txt`);
+  - my independent agreement at three random positions (an independent check, not by itself a proof of the
+    identity in t, c, d).
+- The g-truncation is rigorous. `depth_rows.py` shows that the depth rule holds additively on the rows, and the
+  Newton step uses a profile-free Jacobian of depth 0. So g^m enters only at depth ≥ 3m.
+- Missing: a reason, by hand, why depth 6 of the second layer carries exactly h_FGG and ŵ_GGG.
+
+**A2. Prop. Q1(b), the first layer at g ≠ 0 at all positions.**
+- Statement, constants in [h¹]Ã_i by depth:
+  - through depth 6: k, g, g², with the k-term c_i k t⁻²c⁻¹d⁻¹ independent of g;
+  - depth 7: g h_FG, proportional to c_i;
+  - the row-dependent part c_1Ã_i − c_iÃ_1 is empty through depth 7 and depends only on (g, k) through depth 9;
+  - depth 10: g²ŵ_GG and g²h_FG.
+- The leading scalars N_i⁽²⁾ and D_1j⁽²⁾ carry only k at g⁰. At g¹ the norms carry g·k·h_FG, and the minors
+  g·k·h_FG and g·k·ŵ_GG.
+- Grade: **ACCEPTED** (exact). It is exact through depth 14 with MG = 4, by the depth rule (my run matches the
+  lane's pickle at three positions).
+- This answers my open question 1: **yes through depth 6, no beyond.**
+- The lane reads these terms as "not translations". I agree: Ã_i is half the trace of an intrinsic element of the
+  pivot algebra, so no change of (v, η, x) removes them.
+- Consequence for 2.2 and 2.4 of the review: the g-independence of the z⁵ coefficient c_i k, which the k-face of
+  the norm uses, now holds at every position, not only on lines.
+
+**A3. The x-part B_i⁽¹⁾ = [2c_i t(2c − 2d − 3ŵ_GG) + κ_i k]/(t²cd), κ_1 = κ_2 = 0 (review 2.1, my addition).**
+- Upgraded from CLAIM to **ACCEPTED** (exact).
+- Evidence: two implementations. The lane's `allpos.py` uses the other row export and its own Newton with a
+  dual-number Jacobian; mine is `q1_indep.py` / `allpos_check.py`. They agree.
+
+**A4. p_u, p_v: no global weight-0 polynomial field induces the ω_G class (q.md §7).**
+- Statement: at a random position, mod a prime, the depth-2 ω_G layer at p_v (and at p_u) modulo I_0 + m⁵ is not
+  in the span of the images ξ(P_0) of the 24 fields.
+- These 24 are all the weight-0 polynomial fields on (a, u, v, η, h) with ξ(h) ∈ (h). I enumerated them: 27
+  weight-0 fields, minus a∂_h, u∂_h, v∂_h; the images have rank 22.
+- At q the same layer is induced (a 3-dimensional family of translation-type fields), with Q1's values.
+- Grade: **CLAIM** (mod two primes, at two random positions; my rerun reproduces one).
+- Logic checked:
+  - The depth-2 layer is linear in h_F and ω_G (ω_F has depth 3), so evaluating at ω_F = 0 is harmless.
+  - Positive control: h_F is induced at each of p_u, p_v separately, consistent with M159's ±½h²∂_η.
+  - Negative control: a random layer on the same supports is induced nowhere.
+  - Every field acts at q with zero residual.
+- The conclusion "no single global weight-0 polynomial field for the three points, so the q-shift is not M159's
+  coordinate change" already follows from p_v alone.
+- Scope: first order, one constant at a time, fields on the velocity space with coefficients depending only on the
+  position. Not excluded: fields that are non-polynomial in the velocities, or a field that also moves the
+  position.
+- Missing for ACCEPTED: the same ranks over Q(t, c, d), or an exact rank argument.
+
+**A5. Text fixes from the review.**
+- Fixes (a)-(d) are correct as written. (e) and (f) were left unchanged, which is fine.
+- Remaining remarks (minor):
+  - `q.md` §6: the parity explanation of (a) is incomplete. k is also G-odd, so by parity alone β_i would follow
+    c_i. The observed opposite pattern needs an extra mirror sign between the layers [z⁵h⁰] and [z⁶h¹].
+  - `q.md` §8 says "p_u, p_v: see §8"; it should say §7.
+  - The M162-a heading in `result.md` gives the time window as 19:53-22:23; the lane ended at 20:13.
+
+**Relation to the graph (changes to the proposed texts).**
+- (P4): add Q1(b) and make the x-part B_i ACCEPTED. Proposed sentence:
+  > At g ≠ 0 (all positions, series in g), the first layer through radial depth 6 contains only k (as c_i k/(t²cd))
+  > and g. g·h_FG enters at depth 7, proportional to c_i. The row-dependent part depends only on (g, k) through
+  > depth 9, and g²ŵ_GG, g²h_FG enter it at depth 10. The leading norms and minors are k-only at g⁰.
+  > Files: `swarm/M162/q/allpos.py`, `swarm/M162/q/allpos_depth_H1_G4.txt`, `swarm/M162/q/allpos_q1g.txt`.
+- (P5): change "[exact | ACCEPTED, on the lines …]" to **[exact | ACCEPTED] at every position** (complete at g = 0;
+  through depth 8 for g ≠ 0). Files: `swarm/M162/q/allpos.py`, `swarm/M162/q/allpos_depth_H2_G*.txt`.
+- New CLAIM, open:
+  > At p_u, p_v the first-order ω_G class is not induced by any global weight-0 polynomial h-preserving field. At q it
+  > is induced by a translation-type field. So there is no single global coordinate change for the three points
+  > (mod two primes). Files: `swarm/M162/q/pupv.py`, `swarm/M162/q/pupv_*.txt`.
+
+**Open questions (updated).**
+- My open questions 1 and 2 are settled (A1, A2).
+- Still open:
+  - a hand reason for Q1(a) and for the depth-6 content of Q2;
+  - deriving the computed lowest weights;
+  - the k-face of the minors at weight 35;
+  - p_u, p_v exactly, or with non-polynomial fields.
+
+**Next steps.**
+1. **(Small)** The first layer at g ≠ 0 in closed form. The depth tables repeat with period 3 per power of g. This
+   suggests that Ã_i⁽¹⁾ is a rational function of U = g/(12tcd). For U ≠ 0 the boundary algebra splits into the
+   two points x = 0 and x = U, and the first-order linear algebra at each point gives that function exactly,
+   without a series in g.
+2. **(Writing)** X89-a can now state the layers at all positions:
+   - boundary: g;
+   - first layer: k plus a translation at g = 0, and k plus g-only terms through depth 6 at every g;
+   - second layer at depth 6: h_FGG and ŵ_GGG.
+3. The p_u, p_v question has no cheap natural field left (M159's search and A4). I would not spend more on it
+   unless a hand proof of Q1(a) produces a candidate field.

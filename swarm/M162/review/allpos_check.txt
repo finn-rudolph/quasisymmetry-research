@@ -1,0 +1,27 @@
+boundary Jacobian det 8230118400
+H = 2, MG = 0: 21 residual rows (885 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [3s]
+3.34 s 69264 KB
+boundary Jacobian det 8230118400
+H = 2, MG = 0: 21 residual rows (885 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [3s]
+3.05 s 69128 KB
+boundary Jacobian det 8230118400
+H = 2, MG = 0: 21 residual rows (885 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [3s]
+3.34 s 68968 KB
+boundary Jacobian det 8230118400
+H = 2, MG = 2: 21 residual rows (3025 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [9s]
+9.63 s 72012 KB
+boundary Jacobian det 8230118400
+H = 2, MG = 2: 21 residual rows (3025 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [9s]
+9.27 s 72268 KB
+boundary Jacobian det 8230118400
+H = 2, MG = 2: 21 residual rows (3025 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [10s]
+9.82 s 72192 KB
+boundary Jacobian det 8230118400
+H = 1, MG = 4: 21 residual rows (870 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [3s]
+3.06 s 68908 KB
+boundary Jacobian det 8230118400
+H = 1, MG = 4: 21 residual rows (870 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [3s]
+2.82 s 68776 KB
+boundary Jacobian det 8230118400
+H = 1, MG = 4: 21 residual rows (870 terms) and 6 pivot unknowns compared with the lane's pickle at this position; mismatches: []  [3s]
+2.96 s 68944 KB
