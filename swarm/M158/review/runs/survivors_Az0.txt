@@ -1,0 +1,13 @@
+dim 0  p0 ['0', '1'] dirs []  Lin []  
+    status survives  E2 None  presolved []
+    E1 L^2+1
+dim 0  p0 ['1', '1'] dirs []  Lin []  
+    status survives  E2 None  presolved [('xC3', 'omF'), ('xL4_W11', 'lGG'), ('P+1', 'mGGG')]
+    E1 2*X+L,5247*L^4+2152*L^2-80
+dim 0  p0 ['-1', '1'] dirs []  Lin []  
+    status survives  E2 None  presolved []
+    E1 X-2*L,L^2+1
+dim 0  p0 ['0', '0'] dirs []  Lin []  
+    status survives  E2 None  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'mFFF')]
+    E1 X-L,L^2-1
+[exit 0 ; 1 s]

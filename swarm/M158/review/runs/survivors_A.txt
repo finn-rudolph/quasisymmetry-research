@@ -1,0 +1,31 @@
+dim 1  p0 ['0', '1', '0'] dirs [['0', '0', '1']]  Lin []  
+    status survives  E2 0  presolved []
+    E1 L^2+1
+dim 0  p0 ['0', '1', '0'] dirs []  Lin []  
+    status survives  E2 None  presolved []
+    E1 L^2+1
+dim 1  p0 ['-1', '1', '0'] dirs [['0', '0', '1']]  Lin []  
+    status survives  E2 0  presolved []
+    E1 X-2*L,L^2+1
+dim 0  p0 ['-1', '1', '0'] dirs []  Lin []  
+    status survives  E2 None  presolved []
+    E1 X-2*L,L^2+1
+dim 1  p0 ['0', '0', '0'] dirs [['0', '0', '1']]  Lin []  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'mFFF')]
+    E1 X-L,L^2-1
+dim 0  p0 ['0', '0', '1'] dirs []  Lin []  
+    status survives  E2 None  presolved [('xC3', 'hFF')]
+    E1 10*X*L-3*L^2-8,X^2-1,2*X*Z^2-L*Z^2-8*X+4*L,9*L^3+80*X-76*L,L^2*Z^2-4*L^2-4*Z^2+16
+dim 0  p0 ['0', '0', '0'] dirs []  Lin []  
+    status survives  E2 None  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'mFFF')]
+    E1 X^2-1,5*X*L^2-L^3+4*X-8*L,L^4+36*X*L-17*L^2-20
+dim 1  p0 ['1', '1', '0'] dirs [['0', '0', '1']]  Lin []  
+    status survives  E2 0  presolved [('xC3', 'omF'), ('xL4_W11', 'lGG'), ('P+1', 'mGGG')]
+    E1 2*X+L,5247*L^4+2152*L^2-80
+dim 0  p0 ['1', '1', '0'] dirs []  Lin []  
+    status survives  E2 None  presolved [('xC3', 'omF'), ('xL4_W11', 'lGG'), ('P+1', 'mGGG')]
+    E1 2*X+L,5247*L^4+2152*L^2-80
+dim 0  p0 ['1', '1', '1'] dirs []  Lin []  
+    status survives  E2 None  presolved [('xC3', 'omF'), ('P+1', 'mGGG')]
+    E1 2*X+L,14476*Z^2+119795,14476*L^2+3711
+[exit 0 ; 2 s]

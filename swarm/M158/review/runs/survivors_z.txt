@@ -1,0 +1,10 @@
+dim 1  p0 ['0', '2', '2'] dirs [['1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,2*D*dl+1
+dim 1  p0 ['0', '2', '2'] dirs [['1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,2*D*dl+1
+dim 0  p0 ['0', '2', '2'] dirs []  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 None  presolved []
+    E1 C+D,2*D*dl+1
+[exit 0 ; 1 s]

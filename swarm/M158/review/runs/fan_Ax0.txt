@@ -1,0 +1,15 @@
+rows built 0.4s {'S': 2, 'g:c': 3, 'g:d': 3, 'xC3': 40, 'xL4_W11': 129, 'P+1': 409, 'P-1': 381}
+stage 0 (S,g:c,g:d): 13 cells 0.4s
+  decided: {'excluded': 10, 'survives': 3} 0.6s
+stage 1 (xC3): 5 cells 0.6s
+  decided: {'excluded': 4, 'survives': 1} 0.9s
+stage 2 (xL4_W11): 1 cells 0.9s
+  decided: {'excluded': 1} 0.9s
+stage 3 (P+1): 0 cells 0.9s
+  decided: {} 0.9s
+stage 4 (P-1): 0 cells 0.9s
+  decided: {} 0.9s
+
+SURVIVORS after all stages (0 pieces):
+wrote scratch/M158ref/final/Ax0.json 0.9s
+[exit 0 ; 1 s]

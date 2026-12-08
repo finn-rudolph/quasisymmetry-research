@@ -1,0 +1,7 @@
+w_lt_1_L : 5247*L^4+2152*L^2-80
+w_lt_1_X : 5247*X^4+538*X^2-5
+w_eq_1_L : 14476*L^2+3711
+w_eq_1_Z : 14476*Z^2+119795
+contained1 : 0
+contained2 : 0
+contained3 : 0

@@ -1,0 +1,19 @@
+rows built 0.4s {'S': 3, 'g:c': 3, 'g:d': 3, 'xC3': 47, 'xL4_W11': 133, 'P+1': 431, 'P-1': 411}
+stage 0 (S,g:c,g:d): 13 cells 0.4s
+  decided: {'excluded': 8, 'survives on sub-pieces': 1, 'survives': 4} 0.7s
+stage 1 (xC3): 11 cells 0.8s
+  decided: {'excluded': 5, 'survives': 6} 1.4s
+stage 2 (xL4_W11): 6 cells 1.4s
+  decided: {'survives': 6} 1.7s
+stage 3 (P+1): 6 cells 1.7s
+  decided: {'survives': 6} 2.0s
+stage 4 (P-1): 6 cells 2.1s
+  decided: {'survives': 4, 'excluded': 2} 2.4s
+
+SURVIVORS after all stages (4 pieces):
+  dim 0 {'m': '0', 'lam': '1'} p0 ['0', '1'] dirs []
+  dim 0 {'m': '1', 'lam': '1'} p0 ['1', '1'] dirs []
+  dim 0 {'m': '-1', 'lam': '1'} p0 ['-1', '1'] dirs []
+  dim 0 {'m': '0', 'lam': '0'} p0 ['0', '0'] dirs []
+wrote scratch/M158ref/final/Az0.json 2.4s
+[exit 0 ; 3 s]

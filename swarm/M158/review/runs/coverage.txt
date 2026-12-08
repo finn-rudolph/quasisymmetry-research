@@ -1,0 +1,10 @@
+chart A points 5731 {'excluded': 4685, 'excluded (E2)': 360, 'survivor': 686}
+[exit 0 ; 34 s]
+chart Az0 points 1342 {'excluded': 1076, 'excluded (E2)': 160, 'survivor': 106}
+[exit 0 ; 2 s]
+chart Ax0 points 935 {'excluded': 935}
+[exit 0 ; 1 s]
+chart xz points 12268 {'excluded': 10647, 'excluded (E2)': 73, 'survivor': 1548}
+[exit 0 ; 17 s]
+chart z points 1782 {'excluded': 1742, 'survivor': 40}
+[exit 0 ; 1 s]

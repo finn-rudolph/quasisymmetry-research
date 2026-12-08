@@ -1,0 +1,25 @@
+rows built 1.7s {'S': 4, 'g:c': 4, 'g:d': 4, 'xC3': 105, 'xL4_W11': 414, 'P+1': 1772, 'P-1': 1688}
+stage 0 (S,g:c,g:d): 49 cells 1.8s
+  decided: {'excluded': 21, 'survives on sub-pieces': 3, 'survives': 25} 3.1s
+stage 1 (xC3): 52 cells 3.7s
+  decided: {'excluded': 26, 'survives': 25, 'survives on sub-pieces': 1} 6.5s
+stage 2 (xL4_W11): 34 cells 7.0s
+  decided: {'survives': 17, 'survives on sub-pieces': 2, 'excluded': 13, 'survives (nonlinear exponent locus)': 2} 8.9s
+stage 3 (P+1): 21 cells 10.3s
+  decided: {'survives': 16, 'excluded': 4, 'survives (nonlinear exponent locus)': 1} 11.5s
+stage 4 (P-1): 17 cells 12.5s
+  decided: {'survives': 10, 'excluded': 7} 13.7s
+
+SURVIVORS after all stages (10 pieces):
+  dim 1 {'m': '0', 'lam': '1', 'w': '-35'} p0 ['0', '1', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '0', 'lam': '1', 'w': '0'} p0 ['0', '1', '0'] dirs []
+  dim 1 {'m': '-1', 'lam': '1', 'w': '-36'} p0 ['-1', '1', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '-1', 'lam': '1', 'w': '0'} p0 ['-1', '1', '0'] dirs []
+  dim 1 {'m': '0', 'lam': '0', 'w': '-27'} p0 ['0', '0', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '0', 'lam': '0', 'w': '1'} p0 ['0', '0', '1'] dirs []
+  dim 0 {'m': '0', 'lam': '0', 'w': '0'} p0 ['0', '0', '0'] dirs []
+  dim 1 {'m': '1', 'lam': '1', 'w': '-35'} p0 ['1', '1', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '1', 'lam': '1', 'w': '0'} p0 ['1', '1', '0'] dirs []
+  dim 0 {'m': '1', 'lam': '1', 'w': '1'} p0 ['1', '1', '1'] dirs []
+wrote scratch/M158ref/final/A.json 13.8s
+[exit 0 ; 14 s]

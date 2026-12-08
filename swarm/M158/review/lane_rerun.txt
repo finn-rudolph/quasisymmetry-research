@@ -1,0 +1,95 @@
+Referee rerun of M158's section-6 commands, 7 Dec 2026 (cores 0-3), outputs in scratch/M158ref/lane/ (not in git).
+Scripts: rerun.sh and rerun2.sh below. Comparison: diff against the lane's committed transcript, timings stripped.
+
+--- rerun.sh
+#!/bin/bash
+# referee rerun of M158's key commands (result.md section 6); outputs in scratch/M158ref/lane/
+cd <repository root>
+O=scratch/M158ref/lane
+t() { local s=$(date +%s); "$@"; echo "[exit $? ; $(( $(date +%s) - s )) s]"; }
+export SW_TIMEOUT=3000
+t swarm/sw run M158 swarm/M158/fan/rows_exact.py 26 > $O/rows_exact.txt 2>&1
+sha256sum scratch/M158/rows_exact.pkl >> $O/rows_exact.txt
+t swarm/sw run M158 swarm/M158/fan/curve_fan.py "C3,L4_W11;W30,W31;H30,H40" $O/curve_s3.json > $O/curve_s3.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/table.py $O/curve_s3.json > $O/table.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/decide2.py $O/curve_s3.json > $O/decide2.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/refined_fan.py c,d,c0,d0 "C3,L4_W11;W30,W31" $O/refined.json > $O/refined.txt 2>&1
+t .venv/bin/python swarm/M158/fan/cross_check.py $O/refined.json > $O/cross_check.txt 2>&1
+for f in swarm/M155/cert/*.json swarm/M152/cert/curve_ii_full.json; do
+  echo "== $f" >> $O/check_certs.txt
+  t swarm/sw run M158 swarm/M155/check.py $f >> $O/check_certs.txt 2>&1
+done
+echo DONE > $O/DONE
+
+--- rerun2.sh
+#!/bin/bash
+cd <repository root>
+O=scratch/M158ref/lane
+t() { local s=$(date +%s); "$@"; echo "[exit $? ; $(( $(date +%s) - s )) s]"; }
+export SW_TIMEOUT=3000
+t swarm/sw run M158 swarm/M158/fan/rows_exact.py 26 raw > $O/rows_exact_raw.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/engine2.py raw > $O/engine2_raw.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/polar_check.py > $O/polar_check.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/engine3c.py > $O/engine3c.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/slope3c.py > $O/slope3c.txt 2>&1
+t swarm/sw run M158 swarm/M158/fan/refined_fan3.py c,d,c0,d0 "C3,L4_W11;W30,W31" $O/refined3.json > $O/refined3.txt 2>&1
+t .venv/bin/python swarm/M158/fan/cross_check.py $O/refined3.json > $O/cross_check3.txt 2>&1
+echo DONE > $O/DONE2
+
+--- results
+rows_exact.txt: differing lines vs swarm/M158/fan/rows_exact.txt: 28   [exit 0 ; 25 s]
+curve_s3.txt: differing lines vs swarm/M158/fan/curve_s3.txt: 0   [exit 0 ; 41 s]
+table.txt: differing lines vs swarm/M158/fan/table.txt: 0   [exit 0 ; 0 s]
+decide2.txt: differing lines vs swarm/M158/fan/decide2.txt: 0   [exit 0 ; 2 s]
+refined.txt: differing lines vs swarm/M158/fan/refined.txt: 0   [exit 0 ; 54 s]
+cross_check.txt: differing lines vs swarm/M158/fan/cross_check.txt: 0   [exit 0 ; 1 s]
+surface_wline.txt: differing lines vs swarm/M158/fan/surface_wline.txt: 0   
+rows_exact_raw.txt: differing lines vs swarm/M158/fan/rows_exact_raw.txt: 0   [exit 0 ; 8 s]
+engine2_raw.txt: differing lines vs swarm/M158/fan/engine2_raw.txt: 0   [exit 0 ; 14 s]
+polar_check.txt: differing lines vs swarm/M158/fan/polar_check.txt: 0   [exit 0 ; 0 s]
+engine3c.txt: differing lines vs swarm/M158/fan/engine3c.txt: 0   [exit 0 ; 2 s]
+slope3c.txt: differing lines vs swarm/M158/fan/slope3c.txt: 0   [exit 0 ; 1 s]
+refined3.txt: differing lines vs swarm/M158/fan/refined3.txt: 0   [exit 0 ; 38 s]
+cross_check3.txt: differing lines vs swarm/M158/fan/cross_check3.txt: 0   [exit 0 ; 1 s]
+rows_exact.pkl sha256: 80a721d605e44e45b62f6ae951772a65a991b2e7d011e1354ca59c7f1bf00387
+
+--- certificates (swarm/M155/check.py at commit 4534478)
+== swarm/M155/cert/alt1_R1_finite.json
+PASS c398917b/alt1/R1/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numer
+[exit 0 ; 2 s]
+== swarm/M155/cert/alt1_R1_first_exponent.json
+PASS c398917b/alt1/R1/first-exponent [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; 
+[exit 0 ; 1 s]
+== swarm/M155/cert/alt1_R2_finite.json
+PASS c398917b/alt1/R2/finite-N3 [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numer
+[exit 0 ; 1 s]
+== swarm/M155/cert/alt1_R2_first_exponent.json
+PASS c398917b/alt1/R2/first-exponent [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; 
+[exit 0 ; 1 s]
+== swarm/M155/cert/alt1_R2_sqrt_finite_W0m1.json
+PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0m1 [assuming nonzero: dl; chart inverse pairs: none; fixed consta
+[exit 0 ; 4 s]
+== swarm/M155/cert/alt1_R2_sqrt_finite_W0p1.json
+PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0p1 [assuming nonzero: dl; chart inverse pairs: none; fixed consta
+[exit 0 ; 4 s]
+== swarm/M155/cert/alt1_R2_sqrt_finite_W2ne1.json
+PASS c398917b/alt1/R2/sqrt-spin/finite-N8_W2ne1 [assuming nonzero: dl, W0, W0^2 - 1; chart inverse pairs: none
+[exit 0 ; 4 s]
+== swarm/M155/cert/alt1_R2_sqrt_first_exponent.json
+PASS c398917b/alt1/R2/sqrt-spin/first-exponent [assuming nonzero: dl, W; chart inverse pairs: none; fixed cons
+[exit 0 ; 2 s]
+== swarm/M155/cert/alt1_R4_3_sqrt_finite.json
+PASS c398917b/alt1/R4/3/sqrt-spin/finite-N8 [assuming nonzero: dl, W0; chart inverse pairs: none; fixed consta
+[exit 0 ; 7 s]
+== swarm/M155/cert/alt1_R4_3_sqrt_first_exponent.json
+PASS c398917b/alt1/R4/3/sqrt-spin/first-exponent [assuming nonzero: dl, W; chart inverse pairs: none; fixed co
+[exit 0 ; 1 s]
+== swarm/M155/cert/alt3_finite.json
+PASS c398917b/alt3/finite [assuming nonzero: dl, X0; chart inverse pairs: none; fixed constants: none; numeric
+[exit 0 ; 9 s]
+== swarm/M155/cert/alt3_first_exponent.json
+PASS c398917b/alt3/first-exponent [assuming nonzero: dl, X0; chart inverse pairs: none; fixed constants: none;
+[exit 0 ; 1 s]
+== swarm/M152/cert/curve_ii_full.json
+PASS type-ii/all-hF [assuming nonzero: dl; chart inverse pairs: none; fixed constants: none; numeric series co
+[exit 0 ; 50 s]

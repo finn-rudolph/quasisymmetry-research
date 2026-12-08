@@ -1,0 +1,136 @@
+dim 2  p0 ['0', '0', '0', '0'] dirs [['0', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D
+dim 2  p0 ['0', '0', '0', '0'] dirs [['0', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D
+dim 2  p0 ['0', '0', '0', '0'] dirs [['0', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D
+dim 1  p0 ['0', '2', '0', '0'] dirs [['0', '-1', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D
+dim 1  p0 ['0', '0', '1', '1'] dirs [['0', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D
+dim 2  p0 ['0', '0', '2', '2'] dirs [['1', '0', '0', '0'], ['0', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,2*D*dl+1
+dim 2  p0 ['0', '0', '2', '2'] dirs [['1', '0', '0', '0'], ['0', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,2*D*dl+1
+dim 1  p0 ['0', '0', '2', '2'] dirs [['1', '0', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,2*D*dl+1
+dim 2  p0 ['0', '0', '2', '2'] dirs [['1', '0', '0', '0'], ['0', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,2*D*dl+1
+dim 1  p0 ['0', '0', '2', '2'] dirs [['1', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,2*D*dl+1
+dim 2  p0 ['0', '0', '0', '0'] dirs [['0', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X^2-1
+dim 2  p0 ['0', '0', '0', '0'] dirs [['0', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X^2-1
+dim 1  p0 ['0', '0', '1', '1'] dirs [['0', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X^2-1
+dim 2  p0 ['0', '0', '0', '0'] dirs [['-1', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0+2
+dim 2  p0 ['0', '0', '0', '0'] dirs [['-1', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0+2
+dim 2  p0 ['0', '0', '0', '0'] dirs [['-1', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0+2
+dim 1  p0 ['-2', '2', '0', '0'] dirs [['1', '-1', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0-2*X*L-2
+dim 1  p0 ['0', '0', '1', '1'] dirs [['-1', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0+2
+dim 1  p0 ['0', '0', '2', '2'] dirs [['-1', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0+4*D*dl+2
+dim 1  p0 ['0', '0', '0', '0'] dirs [['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X^2-1
+dim 1  p0 ['0', '0', '0', '0'] dirs [['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X^2-1
+dim 0  p0 ['0', '0', '1', '1'] dirs []  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 None  presolved []
+    E1 C+D,X^2-1
+dim 0  p0 ['0', '0', '2', '2'] dirs []  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 None  presolved []
+    E1 C+D,X^2-2*D*dl-1
+dim 1  p0 ['0', '0', '2', '2'] dirs [['0', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X^2-2*D*dl-1
+dim 2  p0 ['-2', '0', '0', '0'] dirs [['-1', '1', '0', '0'], ['1', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0-X*L*z1+2*X*L+4*D*dl
+dim 2  p0 ['0', '0', '0', '0'] dirs [['1', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,L*z0+2*X
+dim 2  p0 ['0', '0', '0', '0'] dirs [['1', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,L*z0+2*X
+dim 2  p0 ['0', '0', '0', '0'] dirs [['1', '1', '0', '0'], ['0', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,L*z0+2*X
+dim 1  p0 ['2', '2', '0', '0'] dirs [['-1', '-1', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,L*z0-2*X-2*L
+dim 1  p0 ['0', '0', '1', '1'] dirs [['1', '1', '0', '0']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,L*z0+2*X
+dim 1  p0 ['-1', '-1', '0', '0'] dirs [['1/2', '1/2', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X*L*z0+4*X^2-2*X*L-8*D*dl
+dim 2  p0 ['-1', '0', '0', '0'] dirs [['0', '1', '0', '0'], ['1/2', '0', '1', '1']]  Lin ['c', 'd']  C+D CANCELLATION
+    status survives  E2 0  presolved []
+    E1 C+D,X^2-2*D*dl
+dim 0  p0 ['0', '1', '1', '1'] dirs []  Lin ['c', 'd', 'l']  
+    status survives  E2 None  presolved []
+    E1 C-D,L+4*D,16*D^2+1
+dim 0  p0 ['-1', '1', '1', '1'] dirs []  Lin ['c', 'd', 'l']  
+    status survives  E2 None  presolved []
+    E1 C-D,L+4*D,X+8*D,16*D^2+1
+dim 0  p0 ['1', '1', '1', '1'] dirs []  Lin ['c', 'd', 'l', 'x']  
+    status survives  E2 None  presolved [('xC3', 'omF'), ('P+1', 'mGGG')]
+    E1 L+C+D,2*X-C-D,64*C^2*D-64*C*D^2-29*C+29*D,231616*C^3-231616*D^3+164327*C-164327*D,441923328*D^4-146667213*C^2-175135486*C*D+367115211*D^2-421120,1343232*C*D^3+162855*C^2+420670*C*D-445797*D^2-1280
+dim 0  p0 ['0', '0', '0', '0'] dirs []  Lin ['c', 'd', 'l', 'x']  
+    status survives  E2 None  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'mFFF')]
+    E1 2*X-L-2*C-2*D,L^2+4*L*C+4*C^2+4*L*D+8*C*D+4*D^2-4,L*C^2-2*C^3+2*L*C*D-6*C^2*D+L*D^2-6*C*D^2-2*D^3,4*C^4+16*C^3*D+24*C^2*D^2+16*C*D^3+4*D^4-C^2-2*C*D-D^2
+dim 1  p0 ['0', '0', '0', '0'] dirs [['0', '0', '1', '0']]  Lin ['d', 'l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'mFFF')]
+    E1 L-2*D,X-2*D,4*D^2-1
+dim 1  p0 ['0', '0', '0', '0'] dirs [['0', '0', '0', '1']]  Lin ['c', 'l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'mFFF')]
+    E1 L-2*C,X-2*C,4*C^2-1
+dim 1  p0 ['0', '0', '0', '-1'] dirs [['0', '0', '1', '0']]  Lin ['l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'lFG')]
+    E1 2*X-L,L^2-4
+dim 2  p0 ['0', '0', '0', '0'] dirs [['0', '0', '1', '0'], ['0', '0', '0', '1']]  Lin ['l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'lFG'), ('P-1', 'lGG')]
+    E1 2*X-L,L^2-4
+dim 1  p0 ['0', '0', '-1', '0'] dirs [['0', '0', '0', '1']]  Lin ['l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'lFG')]
+    E1 2*X-L,L^2-4
+dim 1  p0 ['0', '0', '-2', '0'] dirs [['0', '0', '0', '1']]  Lin ['l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'lFG'), ('P-1', 'lGG')]
+    E1 2*X-L,L^2-4
+dim 1  p0 ['0', '0', '0', '0'] dirs [['0', '0', '1', '1']]  Lin ['l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'lFG')]
+    E1 2*X-L,L^2-4,C*z0^2+D*z0^2+C*z0+D*z0
+dim 1  p0 ['0', '0', '0', '-2'] dirs [['0', '0', '1', '0']]  Lin ['l', 'x']  
+    status survives  E2 0  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'lFG'), ('P-1', 'lGG')]
+    E1 2*X-L,L^2-4
+dim 0  p0 ['0', '0', '-2', '-2'] dirs []  Lin ['l', 'x']  
+    status survives  E2 None  presolved [('xC3', 'hFF'), ('xL4_W11', 'lFF'), ('P+1', 'lFG'), ('P-1', 'lGG')]
+    E1 2*X-L,L^2-4
+[exit 0 ; 2 s]
