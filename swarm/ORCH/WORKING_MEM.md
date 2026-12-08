@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R18 (`rounds/R18/LANES.md`), opened 7 Dec
-15:38 on merge 032ceac (R17's close). Written 7 Dec 22:59.
+15:38 on merge 032ceac (R17's close). Written 8 Dec 01:35.
 
 ## Aim of round 18
 
@@ -13,9 +13,15 @@ never get it).
 - **R18 CLOSED** 7 Dec 22:59 (`rounds/R18/RESULTS.md`, `RESULTS_REVIEW.md`, `STATUS.md`). R19 opens only after the user has
   set its aim (the user: wait for M163); then `open_round.sh --no-jobs 19` carries M163 and the leftovers. Until then
   M163's news goes here. Leftovers for R19: mark M158's H40 closings (M160 REVIEW); `swarm/M164/G_proof.md` l. 3-5.
-- **Running:** **M163** (a statement around (T) that is not ugly; independent; the user's go 17:56): since 19:23, Fable
-  xhigh, cores 12-15, 3 GB, 6 h (the user's choice, over ORCH.md's 5 h); ends about 01:38 with grace; then `--collect`,
-  referee.
+- **M163** (a statement around (T) that is not ugly; independent; Fable xhigh) ENDED 8 Dec 00:59, collected 00:59,
+  REVIEWED 01:34 (`swarm/M163/REVIEW.md`): Theorems A-F, G.1-G.5 and G.6 (general) ACCEPTED; G.6's examples CLAIM;
+  continuation runs unfinished. The referee: the readable answer is (T*) (every solution of the fifth-order system
+  on U is constant), already proved via 4033d044's "Missing" note and withheld from the lane; new are Theorem B
+  (Z(kappa) a fibre of a rank-6 profile map: (T) off a closed set of dim <= 12, set not computed) and Theorem G
+  (certified resonant Killing data, h_F > 0 circle: tangent space 2, rigid only at second order). Not open facts:
+  (T1'), "near Killing data all solutions constant". For R19: add M163's row to R19's LANES.md (open_round carries
+  only running lanes); graph text proposed in REVIEW "Relation to the graph" (for R19's close merge);
+  `statements/N_proof_nodes.md` l. 184 stale ("At h_F = 0, (T*) is open"). Next: ask the user for R19's aim.
 - **Reviewed this round** (details in `rounds/R18/LANES.md`): M155-a (checker ACCEPTED); M158 (curve case split at
   h_F != 0 ACCEPTED); M160 (rows 0-8: N = 0, Lemma H'', dominance, (T_3) ACCEPTED) and M160-a (D Xi5 question not
   settled, equivalent to the 9-row (T*); M160-b dropped by the user); M162 and M162-a (meaning of g, k; Q1, Q2 at all
@@ -23,7 +29,7 @@ never get it).
   proof, ACCEPTED; entry A stays); M165 (`swarm/M165/n0.tex`: N = 0 for rows 0-8 in 9 pages, ACCEPTED). M159, M161
   ended without a lane. Q3 (the user's Gemini run G1): nothing new, nothing copied.
 - **S3** ended 16:09 (`rounds/R18/strategy/strategy.tex`). S3-6 is M164.
-- **Cores:** 0-11 free, 12-15 M163, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
+- **Cores:** 0-15 free, 16-19 the orchestrator's. No cluster jobs; ssh to the cluster needs a Duo session.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).

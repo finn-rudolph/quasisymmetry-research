@@ -1,0 +1,5 @@
+D(p) = 0: True ; R0..R7(p) = 0: True
+rank Lambda = 7
+F.1: rank [dXi4 Lambda^k]_{k<7} = 7
+F.2: rank [dR_i Lamt^k]_{i<8, k<21} = 11 => Zariski tangent space of V(D^k R_i) in U x C^14 has dimension 10
+[sw] 430 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

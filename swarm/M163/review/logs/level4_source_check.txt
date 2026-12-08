@@ -1,0 +1,4 @@
+trial 0: C3, w11, (w11)' = [0, 0, 0] ;  e03 = -26442.2 ;  K*e12 - 3*Kb*e03 = 0
+trial 1: C3, w11, (w11)' = [0, 0, 0] ;  e03 = 2967.33 ;  K*e12 - 3*Kb*e03 = 0
+trial 2: C3, w11, (w11)' = [0, 0, 0] ;  e03 = -1.20351e+6 ;  K*e12 - 3*Kb*e03 = 0
+[sw] 416 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

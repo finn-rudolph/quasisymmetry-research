@@ -1,0 +1,7 @@
+dl = 1         Krawczyk ok | c = 0.1902782    omF = 4.285955   lGG = 2.920932   mFGG = -13.37247   mu = 0.5883637   | rank>=5: True | Omega = 0.1947577580   nonzero: True  normalized 0.00060695096 | all 8 rho nonzero: True (rho_1(R0) = 3.30672346) | sigma = -0.238887044263
+dl = 21/20     Krawczyk ok | c = 0.1956886    omF = 4.295750   lGG = 2.795658   mFGG = -12.61653   mu = 0.6615419   | rank>=5: True | Omega = 0.2930371443   nonzero: True  normalized 0.00069779552 | all 8 rho nonzero: True (rho_1(R0) = 3.84446502) | sigma = -0.26724546172
+dl = 441/400   Krawczyk ok | c = 0.2034083    omF = 4.312031   lGG = 2.670512   mFGG = -11.91712   mu = 0.7432818   | rank>=5: True | Omega = 0.4249451318   nonzero: True  normalized 0.00075166624 | all 8 rho nonzero: True (rho_1(R0) = 4.67849778) | sigma = -0.288866520856
+dl = 9261/8000 Krawczyk ok | c = 0.2138397    omF = 4.338031   lGG = 2.542443   mFGG = -11.26257   mu = 0.8367641   | rank>=5: True | Omega = 0.5665063574   nonzero: True  normalized 0.00073208292 | all 8 rho nonzero: True (rho_1(R0) = 5.92094879) | sigma = -0.302266100495
+dl = 194481/160000 Krawczyk ok | c = 0.2272130    omF = 4.383660   lGG = 2.423747   mFGG = -10.70143   mu = 0.9474449   | rank>=5: True | Omega = 0.6652471414   nonzero: True  normalized 0.00065977797 | all 8 rho nonzero: True (rho_1(R0) = 7.71195314) | sigma = -0.306653875354
+dl = 4084101/3200000  certificate FAILED (Newton lost the branch?)
+[sw] 428 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

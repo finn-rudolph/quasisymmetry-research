@@ -1,0 +1,18 @@
+(1) generic point
+   trial 0: all eight rows vanish at P; rank of 6x7 Jacobian = 6 ; J.D(P) = ['-2.16e+05', '0', '0', '-5.33e+05', '-2.44e+08', '3.16e+08']
+   trial 1: all eight rows vanish at P; rank of 6x7 Jacobian = 6 ; J.D(P) = ['-9.07e+07', '0', '0', '-4.5e+09', '6.52e+09', '-1.1e+09']
+(2) structure of A (symbolic)
+   det A                       = -1 * (2*t*c*dl + a^2 - hF)^1 * (t^2*dl^2 - 2*t*d*dl + 2*t*a*dl + a^2 - hF)^1 * (dl)^8 / (t^2 c^0 d^0)
+   minor rows(1,2,3) cols(1,2,3) = -1 * (t^2*dl^2 - 2*t*d*dl + 2*t*a*dl + a^2 - hF)^1 * (dl)^5 / (t^2 c^0 d^0)
+   minor rows(1,2,4) cols(1,2,3) = 1 * (2*t*c*dl + a^2 - hF)^1 * (dl)^5 / (t^3 c^0 d^0)
+   minor rows(1,2) cols(1,2)     = 1 * (dl)^3 / (t^2 c^0 d^0)
+(3) polar strata
+   Da = 0      : rank A = 3, rank [A|r] = 4  (inconsistent iff larger)
+   Da = 0      : rank A = 3, rank [A|r] = 4  (inconsistent iff larger)
+   Db = 0      : rank A = 3, rank [A|r] = 4  (inconsistent iff larger)
+   Db = 0      : rank A = 3, rank [A|r] = 4  (inconsistent iff larger)
+   Da = Db = 0 : rank A = 2, rank [A|r] = 3  (inconsistent iff larger)
+   Da = Db = 0 : rank A = 2, rank [A|r] = 3  (inconsistent iff larger)
+(4) Killing point
+   stationary point; the six functions vanish: True ; all eight rows vanish: True
+   rank A at the Killing point = 2 ; rank of the 6x7 Jacobian d(R0,R1,R2,R3,DR1,DR2)/dP = 6

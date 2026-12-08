@@ -1,0 +1,29 @@
+file onemode_curve_c_v3_phase0.9.txt: 34 accepted points, last tau = 0.99438, |s| = 0.00562
+   tau 0.99272  |s| 0.00728  lam (1.7061+0.3064j)  c (0.0722-0.0589j)  d (-0.1117+0.0815j)  dl (0.3237+0.2918j)  omG (3.387-4.633j)  |omG| 5.739  |s omG| 0.0418
+   tau 0.99322  |s| 0.00678  lam (1.7042+0.301j)  c (0.0703-0.0576j)  d (-0.1119+0.0783j)  dl (0.3242+0.286j)  omG (3.526-4.745j)  |omG| 5.912  |s omG| 0.0401
+   tau 0.99340  |s| 0.00660  lam (1.7036+0.2989j)  c (0.0695-0.057j)  d (-0.112+0.0771j)  dl (0.3245+0.2837j)  omG (3.582-4.789j)  |omG| 5.980  |s omG| 0.0395
+   tau 0.99368  |s| 0.00632  lam (1.7026+0.2958j)  c (0.0683-0.0561j)  d (-0.1122+0.0751j)  dl (0.3249+0.2801j)  omG (3.669-4.858j)  |omG| 6.088  |s omG| 0.0385
+   tau 0.99379  |s| 0.00621  lam (1.7022+0.2946j)  c (0.0679-0.0558j)  d (-0.1122+0.0744j)  dl (0.3251+0.2788j)  omG (3.703-4.885j)  |omG| 6.129  |s omG| 0.0381
+   tau 0.99386  |s| 0.00614  lam (1.7019+0.2936j)  c (0.0675-0.0555j)  d (-0.1123+0.0738j)  dl (0.3252+0.2777j)  omG (3.729-4.905j)  |omG| 6.161  |s omG| 0.0378
+   tau 0.99392  |s| 0.00608  lam (1.7017+0.293j)  c (0.0673-0.0553j)  d (-0.1123+0.0734j)  dl (0.3253+0.2769j)  omG (3.748-4.921j)  |omG| 6.186  |s omG| 0.0376
+   tau 0.99401  |s| 0.00599  lam (1.7015+0.292j)  c (0.0669-0.055j)  d (-0.1124+0.0728j)  dl (0.3255+0.2757j)  omG (3.779-4.944j)  |omG| 6.222  |s omG| 0.0373
+   tau 0.99414  |s| 0.00586  lam (1.7011+0.2904j)  c (0.0663-0.0545j)  d (-0.1125+0.0718j)  dl (0.3258+0.2739j)  omG (3.825-4.98j)  |omG| 6.279  |s omG| 0.0368
+   tau 0.99419  |s| 0.00581  lam (1.7009+0.2898j)  c (0.0661-0.0543j)  d (-0.1126+0.0714j)  dl (0.3259+0.2732j)  omG (3.843-4.993j)  |omG| 6.301  |s omG| 0.0366
+   tau 0.99427  |s| 0.00573  lam (1.7007+0.2889j)  c (0.0657-0.054j)  d (-0.1126+0.0708j)  dl (0.326+0.2722j)  omG (3.87-5.014j)  |omG| 6.334  |s omG| 0.0363
+   tau 0.99438  |s| 0.00562  lam (1.7003+0.2875j)  c (0.0652-0.0535j)  d (-0.1128+0.07j)  dl (0.3263+0.2706j)  omG (3.912-5.046j)  |omG| 6.385  |s omG| 0.0359
+omG on the 16 points with |s| <= 0.05:
+   fit w0 + b s              : coefficients [ 4.0902 -5.0488j 89.5411-13.5638j], max |error| = 1.1650
+   fit w0 + b s + b2 s^2     : coefficients [   5.0416  -5.7299j  272.1291 -63.5189j 3578.6446+602.2576j], max |error| = 0.2785
+   fit w0 + A/s              : coefficients [ 0.6331-2.7928j -0.0138+0.0185j], max |error| = 0.2202
+   fit w0 + B s^(-1/2)       : coefficients [-0.8635-1.8708j  0.2929+0.3157j], max |error| = 0.1891
+   fit w0 + B s^(-1/2) + A/s : coefficients [-0.6897-2.6243j  0.1008+0.3086j  0.0014+0.0103j], max |error| = 0.1052
+   slope of log|omG| against log|s| between |s| = 0.01562 and |s| = 0.00562: -0.436
+the other unknowns on the 17 points with |s| <= 0.1 (three-term fits):
+   lam  y0 + b s + b2 s^2     : y0 = (1.697+0.238j), max |error| = 0.01928   (total variation 0.4347)
+   lam  y0 + b s^(1/2) + b2 s : y0 = (1.647+0.105j), max |error| = 0.01174   (total variation 0.4347)
+   c    y0 + b s + b2 s^2     : y0 = (0.055-0.054j), max |error| = 0.01067   (total variation 0.0716)
+   c    y0 + b s^(1/2) + b2 s : y0 = (0.01-0.042j), max |error| = 0.00512   (total variation 0.0716)
+   d    y0 + b s + b2 s^2     : y0 = (-0.109+0.054j), max |error| = 0.01283   (total variation 0.1351)
+   d    y0 + b s^(1/2) + b2 s : y0 = (-0.108-0.009j), max |error| = 0.00463   (total variation 0.1351)
+   dl   y0 + b s + b2 s^2     : y0 = (0.333+0.235j), max |error| = 0.01978   (total variation 0.3199)
+   dl   y0 + b s^(1/2) + b2 s : y0 = (0.345+0.113j), max |error| = 0.00450   (total variation 0.3199)

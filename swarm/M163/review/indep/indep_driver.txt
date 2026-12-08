@@ -1,0 +1,28 @@
+Part I: the lane's equations (E) against the referee's residuals at random rational points
+  axi point 0: D(p) = 0 and R0..R7(p) = 0 exactly: True; the seven values equal the lane's exactly: [True, True, True, True, True, True, True]
+     e.g. referee 23647585723306557377/14656600000000, lane 23647585723306557377/14656600000000
+  axi point 1: D(p) = 0 and R0..R7(p) = 0 exactly: True; the seven values equal the lane's exactly: [True, True, True, True, True, True, True]
+     e.g. referee -163012658826263446655065/13757216, lane -163012658826263446655065/13757216
+  axi point 2: D(p) = 0 and R0..R7(p) = 0 exactly: True; the seven values equal the lane's exactly: [True, True, True, True, True, True, True]
+     e.g. referee -16331358248587273987/165631132800, lane -16331358248587273987/165631132800
+  hel point 0: D(p) = 0 and R0..R7(p) = 0 exactly: True; the seven values equal the lane's exactly: [True, True, True, True, True, True, True]
+     e.g. referee -61635036541681/96940800, lane -61635036541681/96940800
+  hel point 1: D(p) = 0 and R0..R7(p) = 0 exactly: True; the seven values equal the lane's exactly: [True, True, True, True, True, True, True]
+     e.g. referee -2923239375017619431/109744000000, lane -2923239375017619431/109744000000
+PART I: ALL EQUAL
+
+Part II: the certified axisymmetric datum, evaluated by the referee
+  D(p) = 0 exactly: True ; R0..R7(p) = 0 exactly: True
+  residuals of (E) at the 40-digit point: ['-1.72e-40', '-5.21e-41', '1.88e-40', '-4.09e-40', '3.46e-40', '-1.52e-40', '-8.13e-40']
+  spectrum of Lambda: ['(-0.5126016997 + 1.606575908e-60j)', '(-1.166089545 - 2.561011834e-61j)', '(-6.027638105e-62 - 1.452007723j)', '(-6.620618755e-62 + 0.0j)', '(0.5126016997 - 1.795550677e-61j)', '(1.166089545 - 4.185864788e-61j)', '(3.909029535e-61 + 1.452007723j)']
+  singular values of the row-normalised [dR_i Lambda^k] (i<=3, k<=6): ['3.78', '3.36', '1.37', '0.626', '0.44', '1.01e-40', '8.72e-41']
+  |Lambda w - mu e+| = 3.31e-40
+  |dR_k e+|, |dR_k w| for k = 0..7: [('4.1e-40', '0.0'), ('3.5e-40', '8.1e-40'), ('3.5e-40', '8.1e-40'), ('1.5e-40', '4.9e-41'), ('7.0e-40', '4.8e-41'), ('1.3e-39', '0.0'), ('7.0e-40', '4.8e-41'), ('1.5e-40', '4.9e-41')]
+  smallest singular value of Lambda: 3.23e-62 ; |ell Lambda| = 3.34e-61
+  obstruction ell.B / (|ell| |B|) = -0.009785091325  (nonzero <=> B not in Im Lambda <=> lane's Omega != 0)
+  e1: det(Lambda - (+1) 2 lam) = 0.788243463765 ; rho(R0..R3) = ['-1.2070683469444', '-2.61669938263091', '2.67549389586886', '-0.499017099170225']
+  e2: det(Lambda - (-1) 2 lam) = -0.788243463765 ; rho(R0..R3) = ['-1.2070683469444', '-2.67549389586886', '2.61669938263091', '-0.725973547999593']
+lane's values: Omega = -0.0471921745408982 (other normalisation); det = +-0.788243463765;
+   rho_1 = -1.2070683469444, -2.61669938263091, 2.67549389586886, -0.499017099170225;
+   rho_2 = -1.2070683469444, -2.67549389586886, 2.61669938263091, -0.725973547999593
+[sw] 425 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

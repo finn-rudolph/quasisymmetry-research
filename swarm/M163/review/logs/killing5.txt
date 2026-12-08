@@ -1,0 +1,20 @@
+level-5 rows at the stationary point: rank of 7x5 coefficient matrix = 3 , augmented rank = 3
+stationary point in Z found: D(p)=0 and R0..R7(p)=0 exactly
+  p = {'t': '-1/3', 'c': '7', 'd': '5/2', 'a': '53/6', 'u': '-31/3', 'v': '31/3', 'e': '0'}
+  constants = {'dl': '-4', 'hF': '3481/36', 'hFF': '268271/108', 'hFFF': '155498439067/116640', 'hFFFF': '-70296984598777981/5598720', 'omF': '-2', 'omG': '3', 'lFF': '-26887847/3240', 'lFG': '3/5', 'lGG': '-6/5', 'mFFF': '-11168187505007/62208', 'mFFG': '190484856953/31104', 'mFGG': '-2', 'mGGG': '-3/4'}
+rank Lambda = 7   det Lambda != 0: True
+charpoly(Lambda) = x^7 + 57/280*x^6 + (-1278407/1120)*x^5 + 11875349/5040*x^4 + 268221384299/907200*x^3 + (-1925696359759/1209600)*x^2 + (-364739495131/26880)*x + 109601433579703/16329600
+  factorization over Q: [('32659200*x^7 + 6648480*x^6 + (-37278348120)*x^5 + 76952261520*x^4 + 9655969834764*x^3 + (-51993801713493)*x^2 + (-443158486584165)*x + 219202867159406', 1)]
+observability rank, all rows R0..R7      : rank [C Lambda^k]_{k<7} = 7 (7 = no surviving mode)
+observability rank, level 4 only (dXi_4) : rank [dXi4 Lambda^k]_{k<7} = 7
+   single row R0_Xi  : Krylov rank 7
+   single row R1_W12 : Krylov rank 7
+   single row R2_W21 : Krylov rank 7
+   single row R3_H04 : Krylov rank 7
+   single row R4_H13 : Krylov rank 7
+   single row R5_H22 : Krylov rank 7
+   single row R6_H31 : Krylov rank 7
+   single row R7_H40 : Krylov rank 7
+total space (constants free): rank of [dR Lam~^k]_{k<21} = 11  => Zariski tangent space of the invariant scheme has dim 10 (Killing family: 10)
+tangent space of Stat∩Z (ker dD ∩ ker dR): dim 10
+[sw] 416 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

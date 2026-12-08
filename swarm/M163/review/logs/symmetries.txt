@@ -1,0 +1,10 @@
+(S) weights of D(x): {'t': [1], 'c': [-2], 'd': [-2], 'a': [-2], 'u': [-2], 'v': [-2], 'e': [-3]}
+    expected: weight(x) - 1 : {'t': 1, 'c': -2, 'd': -2, 'a': -2, 'u': -2, 'v': -2, 'e': -3}
+(S) weights of the rows: {'R0_Xi': [-2], 'R1_W12': [-5], 'R2_W21': [-7], 'R3_H04': [-2], 'R4_H13': [-4], 'R5_H22': [-6], 'R6_H31': [-8], 'R7_H40': [-10]}
+(J) D(x o j) = (D x) o j for all seven coordinates: True
+(J) R0_Xi o j = (sign, power of t) * R0_Xi : (1, 0)
+(J) R1_W12 o j = (sign, power of t) * R2_W21 : (-1, 1)
+(J) R3_H04 o j = (sign, power of t) * R7_H40 : (1, 4)
+(J) R4_H13 o j = (sign, power of t) * R6_H31 : (1, 2)
+(J) R5_H22 o j = (sign, power of t) * R5_H22 : (1, 0)
+[sw] 415 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

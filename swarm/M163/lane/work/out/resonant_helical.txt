@@ -1,0 +1,71 @@
+check D(p) = 0 identically: True
+check R0(p) = ... = R7(p) = 0 identically (hFF, lFF, hFFF, mFFF, hFFFF eliminated): [True, True, True, True, True, True, True, True]
+built Lam and dR0, dR1, dR2, dR3, dR7 at the symmetric Killing datum  (1 s)
+parity checks (exact, identically in c, omF, lGG, mFGG):
+   Lam maps even vectors to odd ones: True ; odd to even: True
+   dR0.(odd) = 0: True
+   (dR1 - t dR2).(even) = 0: True ; (dR1 + t dR2).(odd) = 0: True
+   (dR3 + t^4 dR7).(odd) = 0: True ; (dR3 - t^4 dR7).(even) = 0: True
+the seven equations: terms [6, 13, 25, 38, 62, 81, 87], total degrees [2, 3, 5, 7, 9, 10, 9]
+   Newton step 0: |F| = 1.62e-12, |dz| = 1.5e-11
+   Newton step 1: |F| = 1.7e-24, |dz| = 9.68e-23
+   Newton step 2: |F| = 3.96e-45, |dz| = 6.2e-44
+   Newton step 3: |F| = 5.41e-60, |dz| = 1.11e-56
+approximate solution (t = -1, dl = 1):
+   c     = 0.1902782389342429319896739984356443717778
+   omF   = 4.285955404749348464258988366494636525683
+   lGG   = 2.920932346869135162975939695865040929577
+   mFGG  = -13.37247616328495148520871750286048758516
+   mu    = 0.5883637738668055808004923666093174161826
+   x     = -0.01729416501131258527935473834717606610827
+   y     = -1.480877555289519836760287884513308800754
+   Krawczyk component c    : K - z0 in [9.7171e-47, 9.7171e-47]   inside the box of radius 1e-30: True
+   Krawczyk component omF  : K - z0 in [3.1535e-45, 3.1535e-45]   inside the box of radius 1e-30: True
+   Krawczyk component lGG  : K - z0 in [-3.4432e-45, -3.4432e-45]   inside the box of radius 1e-30: True
+   Krawczyk component mFGG : K - z0 in [2.2339e-44, 2.2339e-44]   inside the box of radius 1e-30: True
+   Krawczyk component mu   : K - z0 in [3.1595e-47, 3.1595e-47]   inside the box of radius 1e-30: True
+   Krawczyk component x    : K - z0 in [2.2865e-47, 2.2865e-47]   inside the box of radius 1e-30: True
+   Krawczyk component y    : K - z0 in [4.3458e-45, 4.3458e-45]   inside the box of radius 1e-30: True
+KRAWCZYK TEST PASSED: the seven equations have a unique solution in the box z0 +- 1e-30
+   det of the Jacobian at z0 = -1.633106564e-9 ; mu = 0.58836377386680558080049236660932 +- 1e-30 ; c = 0.19027823893424293198967399843564 +- 1e-30
+spectrum of Lam at the solution: ['(-2.07058894291e-62 - 2.37932047248e-117j)', '(1.67342849921e-62 - 1.78446333055j)', '(-3.20008845942e-61 + 1.78446333055j)', '(1.04606565035 + 5.21446911993e-61j)', '(0.767048742823 - 3.6128357489e-61j)', '(-0.767048742823 + 1.22135150843e-61j)', '(-1.04606565035 + 1.38169344127e-61j)']
+values |dR_i . e| / (|dR_i| |e|) on the eigenvectors (rows R0, R1, R2, R3, R7):
+   lam = (-2.07058894291e-62 - 2.37932047248e-117j) ['3.78e-62', '0.269', '0.273', '0.0719', '0.084']
+   lam = (1.67342849921e-62 - 1.78446333055j) ['0.268', '0.198', '0.202', '0.275', '0.322']
+   lam = (-3.20008845942e-61 + 1.78446333055j) ['0.268', '0.198', '0.202', '0.275', '0.322']
+   lam = (1.04606565035 + 5.21446911993e-61j) ['0.0346', '0.00545', '0.0113', '0.0409', '0.0387']
+   lam = (0.767048742823 - 3.6128357489e-61j) ['2.05e-61', '1.25e-59', '7.34e-60', '5.2e-60', '3.11e-60']
+   lam = (-0.767048742823 + 1.22135150843e-61j) ['1.64e-61', '5.42e-60', '1.07e-59', '9.64e-61', '7.01e-60']
+   lam = (-1.04606565035 + 1.38169344127e-61j) ['0.0348', '0.0112', '0.00558', '0.0333', '0.0481']
+constants at the solution: hF = -0.130556477868486, hFF = -0.378956787039786, lFF = -4.83397951793775, hFFF = 0.0206908834342921, mFFF = 11.4349287554319
+total time 2 s
+observability matrix [dR_i Lam^k], i = 0..3, k = 0..6 (28 x 7): singular values (floating point): ['4.33e+00', '2.97e+00', '4.65e-01', '3.77e-01', '1.32e-01', '2.03e-16', '6.55e-17']
+   5x5 minor, rows ['dR1.Lam^4', 'dR1.Lam^1', 'dR2.Lam^0', 'dR3.Lam^0', 'dR0.Lam^3'], columns ['t', 'c', 'd', 'a', 'u']: interval [18143.5075146, 18143.5075146]  => nonzero: True  (rank >= 5, so dim T_p Z_infty <= 2)
+second-order term B = D''(p)[e1,e2]: components (midpoints) ['3.8893845e-62', '-7.7510094e-46', '-7.7510094e-46', '-0.40634731', '1.3924666', '1.3924666', '-7.7074287']
+   (it is an odd vector: components t, c-d, u-v contain 0: [True, True, True])
+Omega = det[Lam b1, Lam b2, Lam b3, B] on the odd space: interval [0.194757758069289, 0.194757758069289]  => nonzero: True
+   normalized (divided by the norms of the four columns): 0.00060695096    (0 s)
+the same datum after the scaling with mu = i (physical, real form): t = 1, dl = 1.0 i, c = -0.190278238934 i, d = 0.190278238934 i, a = -0.5 i,
+   sigma = dl*t + 4c = -0.238887044263 (torsion of the axis = i*sigma/2 in the real form: -0.119443522132)
+   omF = 4.28595540475, lGG = -2.92093234687, mFGG = 13.3724761633 (real); exponents of the two surviving modes: +- 0.767048742823 i  (oscillating)
+total time 2 s
+singular values of the 6x7 Jacobian d(R0,R1,R2,R3,DR1,DR2)/dP at p: ['43.089', '35.096', '8.0935', '1.6233', '1.2169e-58', '6.2559e-60']
+   (rank 4: by parity the even rows live on the 3-dimensional even space and kill e+, the odd rows are spanned by
+    d(R1 - t R2) and d(R1 + t R2).Lam; so ker J is 3-dimensional and contains V = span(e+, w))
+   |l J| = ['1.22e-58', '7.24e-60']  |J k| = ['1.22e-58', '7.02e-60', '1.89e-60']
+   the two quadratic forms l_a.F''(p)[v,v] on ker J (3x3 symmetric matrices):
+       [['-1.43683', '-4.71838', '2.18449'], ['-4.71838', '-13.9813', '6.86181'], ['2.18449', '6.86181', '0.0253046']]
+       [['0.0908812', '0.234804', '-0.0884859'], ['0.234804', '0.718429', '-0.275045'], ['-0.0884859', '-0.275045', '0.026438']]
+   det(Q1 + s Q2) at s = -2..3: ['-6.6570484', '-6.9392712', '-7.1367941', '-7.254432', '-7.2970003', '-7.2693142']   (3 s)
+second-order coefficients of the rows along the modes (interval arithmetic); lam = 0.76704874282330036344
+   e1: |Lam e - (+-lam) e| <= 2.28e-27 ; det(Lam - (+1) 2 lam) in [-18.8820845264, -18.8820845264] => nonzero: True
+      rho_e1(R0) in [3.30672346683531, 3.30672346683531]  => nonzero: True   (divided by |dR0| |e|^2: 0.123354)
+      rho_e1(R1) in [-4.56787219848778, -4.56787219848778]  => nonzero: True   (divided by |dR1| |e|^2: -0.0306494)
+      rho_e1(R2) in [-0.403492176687207, -0.403492176687207]  => nonzero: True   (divided by |dR2| |e|^2: -0.00275248)
+      rho_e1(R3) in [1.79108630312732, 1.79108630312732]  => nonzero: True   (divided by |dR3| |e|^2: 0.154492)
+   e2: |Lam e - (+-lam) e| <= 2.28e-27 ; det(Lam - (-1) 2 lam) in [18.8820845264, 18.8820845264] => nonzero: True
+      rho_e2(R0) in [3.30672346683531, 3.30672346683531]  => nonzero: True   (divided by |dR0| |e|^2: 0.119549)
+      rho_e2(R1) in [0.403492176687207, 0.403492176687207]  => nonzero: True   (divided by |dR1| |e|^2: 0.00262384)
+      rho_e2(R2) in [4.56787219848778, 4.56787219848778]  => nonzero: True   (divided by |dR2| |e|^2: 0.0301994)
+      rho_e2(R3) in [1.42132600694779, 1.42132600694779]  => nonzero: True   (divided by |dR3| |e|^2: 0.118817)
+   (3 s)

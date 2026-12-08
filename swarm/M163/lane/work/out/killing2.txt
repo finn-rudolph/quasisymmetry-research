@@ -1,0 +1,19 @@
+level-5 rows at the stationary point: rank of 7x5 coefficient matrix = 3 , augmented rank = 3
+stationary point in Z found: D(p)=0 and R0..R7(p)=0 exactly
+  p = {'t': '-8', 'c': '-7/3', 'd': '-4/3', 'a': '-67/15', 'u': '2/5', 'v': '-2/5', 'e': '0'}
+  constants = {'dl': '-1/5', 'hF': '2809/225', 'hFF': '12298163/3375', 'hFFF': '37473551002409/11390625', 'hFFFF': '-18046216329509491112/23066015625', 'omF': '-3/5', 'omG': '-8/5', 'lFF': '-4318050296/50625', 'lFG': '-1', 'lGG': '3/5', 'mFFF': '-69107869292380583/68343750', 'mFFG': '-1183371973707971/13668750', 'mFGG': '2/5', 'mGGG': '1'}
+rank Lambda = 7   det Lambda != 0: True
+charpoly(Lambda) = x^7 + (-33/1792)*x^6 + (-2859981941/18432000)*x^5 + (-43966963051/322560000)*x^4 + 286493126491741/48384000000*x^3 + 229660273971083/31104000000*x^2 + (-15349680745231733/583200000000)*x + (-3516615882455957/637875000000)
+  factorization over Q: [('163296000000000*x^7 + (-3007125000000)*x^6 + (-25337652508546875)*x^5 + (-22258275044568750)*x^4 + 966914301909625875*x^3 + 1205716438348185750*x^2 + (-4297910608664885240)*x + (-900253665908724992)', 1)]
+observability rank, all rows R0..R7      : rank [C Lambda^k]_{k<7} = 7 (7 = no surviving mode)
+observability rank, level 4 only (dXi_4) : rank [dXi4 Lambda^k]_{k<7} = 7
+   single row R0_Xi  : Krylov rank 7
+   single row R1_W12 : Krylov rank 7
+   single row R2_W21 : Krylov rank 7
+   single row R3_H04 : Krylov rank 7
+   single row R4_H13 : Krylov rank 7
+   single row R5_H22 : Krylov rank 7
+   single row R6_H31 : Krylov rank 7
+   single row R7_H40 : Krylov rank 7
+total space (constants free): rank of [dR Lam~^k]_{k<21} = 11  => Zariski tangent space of the invariant scheme has dim 10 (Killing family: 10)
+tangent space of Stat∩Z (ker dD ∩ ker dR): dim 10

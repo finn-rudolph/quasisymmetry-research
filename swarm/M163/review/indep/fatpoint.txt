@@ -1,0 +1,17 @@
+|Lam e1 - lam e1| = 6.45e-40, |Lam e2 + lam e2| = 6.45e-40
+generators D^k R_i, i <= 3, k <= 8: 36
+singular values of the gradient block (28+ x 7): ['3.45', '3.17', '1.12', '0.521', '0.361', '8.3e-41', '7.13e-41']
+singular values of [gradient | Hessian on T_p] (x 10): ['4.49', '3.3', '1.53', '1.41', '0.602', '0.518', '0.145', '0.0318', '6.18e-41', '3.63e-41']
+numerical rank of the gradient block: 5 (expected 5: T_p two-dimensional)
+dimension of the space of combinations with vanishing linear part: 31
+singular values of the restricted Hessians of those combinations (n x 3): ['0.783', '0.579', '0.0435']
+   max over combinations of |e1e1 (freq 2lam) component| = 0.3898
+   max over combinations of |e1e2 (freq 0) component| = 0.05004
+   max over combinations of |e2e2 (freq -2lam) component| = 0.3476
+Da Db: linear part 0; Hessian on T_p: ['-0.05591135973', '0.08307472997', '-0.05591135973']
+   dDa.e1, dDa.e2, dDb.e1, dDb.e2: ['0.26881076', '-0.10399762', '-0.10399762', '0.26881076']
+[sw] 442 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163
+
+real	0m0.934s
+user	0m0.841s
+sys	0m0.052s

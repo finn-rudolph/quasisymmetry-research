@@ -1,0 +1,15 @@
+syzygy_explicit rc=0 time=7s
+syzygy_pointwise_laurent rc=0 time=4s
+syzygy_proof rc=0 time=18s
+symmetries rc=0 time=1s
+h4col rc=0 time=2s
+fibre rc=0 time=6s
+killing1 rc=0 time=2s
+killing5 rc=0 time=3s
+level4_source_check rc=0 time=10s
+resonant_axi rc=0 time=8s
+resonant_hel rc=0 time=8s
+resonant_check_axi rc=0 time=16s
+resonant_check_hel rc=0 time=17s
+DONE
+FAMDONE

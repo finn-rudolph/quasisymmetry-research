@@ -1,0 +1,29 @@
+j=1 (R4_H13): identity VERIFIED
+   tau_j = (-2*c*d + c*u - 1/6*delta*omG)
+   x_j[R1] = (t*c)
+   x_j[R2] = (0)
+   x_j[D R1] = (0)
+   x_j[D R2] = (0)
+
+j=2 (R5_H22): identity VERIFIED
+   tau_j = (-4*c*d + 5/2*c*u - 1/2*d*v - 1/2*delta*omG)/(t^1)
+   x_j[R1] = (c + 1/4*a)
+   x_j[R2] = (t*c)
+   x_j[D R1] = (1/4)
+   x_j[D R2] = (0)
+
+j=3 (R6_H31): identity VERIFIED
+   tau_j = (-2*c*d + 2*c*u - d*v - 1/2*delta*omG)/(t^2)
+   x_j[R1] = (2/3*c + 2/3*d + 1/6*a)/(t^1)
+   x_j[R2] = (c - 1/6*a)
+   x_j[D R1] = (1/6)/(t^1)
+   x_j[D R2] = (1/6)
+
+j=4 (R7_H40): identity VERIFIED
+   tau_j = (1/2*c*u - 1/2*d*v - 1/6*delta*omG)/(t^3)
+   x_j[R1] = (1/6*c + 1/6*d + 1/24*a)/(t^2)
+   x_j[R2] = (1/4*c + 1/4*d - 1/24*a)/(t^1)
+   x_j[D R1] = (1/24)/(t^2)
+   x_j[D R2] = (1/24)/(t^1)
+
+ALL FOUR IDENTITIES VERIFIED

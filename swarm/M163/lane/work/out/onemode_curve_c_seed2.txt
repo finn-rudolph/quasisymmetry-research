@@ -1,0 +1,24 @@
+polynomials loaded (0 s); terms of R0..R3: [768, 2902, 2895, 9424]
+one-mode datum loaded from <lane root>/work/out/onemode_start_seed2.npy
+Part 1: Taylor coefficients r_{i,k} of R_i along the invariant curve, divided by |dR_i| (i = 0..3):
+   k = 0: ['+6.946179e-18', '-2.914215e-14', '+6.372153e-14', '-1.669063e-12']
+   k = 1: ['-1.627024e-15', '+1.692031e-15', '-3.595469e-14', '+3.803189e-14']
+   k = 2: ['+1.089051e-03', '-9.782389e-04', '-4.660456e-03', '-9.063501e-04']
+   k = 3: ['-7.105586e-04', '+4.517317e-04', '+1.765964e-03', '+8.534565e-04']
+   k = 4: ['+3.263484e-04', '-1.731271e-04', '-6.136783e-04', '-5.680564e-04']
+   k = 5: ['-1.283243e-04', '+5.924964e-05', '+1.882102e-04', '+3.105071e-04']
+Part 2 (complex): residual at the start: 1.1e-14
+path s(tau) = (1 - tau) exp(i 0.90 pi tau)
+   tau = 0.10000: residual 4.7e-04, step halved to 0.05000
+   tau = 0.05000: residual 9.3e-05, step halved to 0.02500
+   tau = 0.02500: residual 3.6e-05, step halved to 0.01250
+   tau = 0.01250: residual 3.2e-05, step halved to 0.00625
+   tau = 0.00625: residual 8.3e-06, step halved to 0.00313
+   tau = 0.00313: residual 2.7e-06, step halved to 0.00156
+   tau = 0.00156: residual 1.8e-06, step halved to 0.00078
+   tau = 0.00078: residual 1.5e-06, step halved to 0.00039
+   tau = 0.00039: residual 7.4e-07, step halved to 0.00020
+   tau = 0.00020: residual 3.2e-07, step halved to 0.00010
+   tau = 0.00010: residual 6.3e-08, step halved to 0.00005
+   continuation failed
+total time 408 s

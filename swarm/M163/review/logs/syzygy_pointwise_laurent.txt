@@ -1,0 +1,6 @@
+D R1: 9189 terms, D R2: 9195 terms
+trial 0 identities for R4, R5, R6, R7 hold exactly: [True, True, True, True]  (R4 = -3.668e+06)
+trial 1 identities for R4, R5, R6, R7 hold exactly: [True, True, True, True]  (R4 = 1.346e+06)
+trial 2 identities for R4, R5, R6, R7 hold exactly: [True, True, True, True]  (R4 = -8.245e+06)
+ALL OK
+[sw] 415 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

@@ -1,0 +1,10 @@
+A entries (terms): [[1, 2, 2, 2], [1, 2, 3, 3], [4, 6, 7, 8], [4, 8, 10, 12]]
+Delta: 14 terms, shift (2, 0, 0)
+Delta factorization: const -1 factors: [('2*t*c*dl + a^2 - hF', 1), ('t^2*dl^2 - 2*t*d*dl + 2*t*a*dl + a^2 - hF', 1), ('dl', 8)]
+   D_a = -2*t*c*dl - a^2 + hF / shift (0, 0, 0)
+   D_b = D(a + dl t) = -t^2*dl^2 + 2*t*d*dl - 2*t*a*dl - a^2 + hF / shift (0, 0, 0)
+j=1: T_j has 3291 terms; identity Delta*T_j = y.(R1,R2,DR1,DR2) - Delta*tau*R0 : VERIFIED ; tau_j terms 3 ; y_k divisible by Delta: [True, True, True, True] ; time 3s
+j=2: T_j has 9254 terms; identity Delta*T_j = y.(R1,R2,DR1,DR2) - Delta*tau*R0 : VERIFIED ; tau_j terms 4 ; y_k divisible by Delta: [True, True, True, True] ; time 5s
+j=3: T_j has 8790 terms; identity Delta*T_j = y.(R1,R2,DR1,DR2) - Delta*tau*R0 : VERIFIED ; tau_j terms 4 ; y_k divisible by Delta: [True, True, True, True] ; time 8s
+j=4: T_j has 8692 terms; identity Delta*T_j = y.(R1,R2,DR1,DR2) - Delta*tau*R0 : VERIFIED ; tau_j terms 3 ; y_k divisible by Delta: [True, True, True, True] ; time 11s
+ALL IDENTITIES VERIFIED

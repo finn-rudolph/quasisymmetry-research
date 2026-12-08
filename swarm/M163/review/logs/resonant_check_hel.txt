@@ -1,0 +1,15 @@
+mode hel: D(p) = 0 exactly: True ; R0..R7(p) = 0 exactly: [True, True, True, True, True, True, True, True]
+   max |Lam^2 e+ - mu e+| = 2.28e-40   (|e+| ~ 1, mu = 0.588364)
+   R0_Xi   dR.e+ / |dR| =  8.25e-41    dR.(Lam e+) / |dR| =  0.00e+00
+   R1_W12  dR.e+ / |dR| = -1.22e-40    dR.(Lam e+) / |dR| =  2.03e-41
+   R2_W21  dR.e+ / |dR| =  1.22e-40    dR.(Lam e+) / |dR| =  2.03e-41
+   R3_H04  dR.e+ / |dR| =  1.02e-40    dR.(Lam e+) / |dR| =  2.01e-42
+   R4_H13  dR.e+ / |dR| = -1.25e-41    dR.(Lam e+) / |dR| = -3.02e-41
+   R5_H22  dR.e+ / |dR| = -1.07e-40    dR.(Lam e+) / |dR| =  0.00e+00
+   R6_H31  dR.e+ / |dR| = -1.88e-41    dR.(Lam e+) / |dR| =  4.55e-41
+   R7_H40  dR.e+ / |dR| =  1.02e-40    dR.(Lam e+) / |dR| = -2.01e-42
+   rho_e1(R0..R3) = ['3.30672346683531', '-4.56787219848778', '-0.403492176687207', '1.79108630312732']   (|Lam e - (+-lam) e| = 4.59e-40)
+   rho_e2(R0..R3) = ['3.30672346683531', '0.403492176687207', '4.56787219848778', '1.42132600694779']   (|Lam e - (+-lam) e| = 4.59e-40)
+   eps = 1e-04: R_i(p + eps e1 + eps^2 q1)/eps^2 = ['3.30687794', '-4.56971770', '-0.40720308', '1.79157912'] ; |D - (lam eps e1 + 2 lam eps^2 q1)|/eps^3 = 13.6
+   eps = 1e-06: R_i(p + eps e1 + eps^2 q1)/eps^2 = ['3.30672501', '-4.56789065', '-0.40352927', '1.79109123'] ; |D - (lam eps e1 + 2 lam eps^2 q1)|/eps^3 = 13.6
+[sw] 417 min since your last sync: update the status line of swarm/M163/NOTES.md, read swarm/M163/INBOX.md, then run  swarm/sw sync M163

@@ -1,0 +1,121 @@
+// Referee's independent evaluation (Singular, exact over Q) of the symmetric Killing datum of M163 Theorem G.
+// Uses the JET form of the rows (J0..J7 from rows_jet.txt) with jets r2..r6, s2..s6 built here from field.txt
+// (r2 = A + e, s2 = A - e, r_{j+1} = D r_j + u r_j, s_{j+1} = D s_j + v s_j); not the chart rows the lane used.
+// Input par.sing: int MODE (1: axisymmetric, dl = -4c/t; 0: helical, dl = DL0), number T0, DL0, C0, OMF0, LGG0,
+// MFGG0, MU0, X0, Y0; int HESS (1: also write gradients and Hessians to OUTFILE).
+< "load.sing";
+execute(read("par.sing"));
+ideal TORs = std(TOR);
+proc AP(poly f, ideal im)
+{
+  map mm = basering, im;
+  return(mm(f));
+}
+number DLv;
+if (MODE == 1) { DLv = -4*C0/T0; } else { DLv = DL0; }
+number Av = -DLv*T0/2;
+number SIGv = DLv*T0 + 4*C0;
+number Uv = -SIGv; number Vv = SIGv;
+number HFv = Av^2 + 2*DLv*T0*C0;
+// variables: t,ti,c,ci,d,di,a,u,v,e, r2..r6, s2..s6, dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG
+ideal IEV = T0, 1/T0, C0, 1/C0, -C0, -1/C0, Av, Uv, Vv, 0, r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+         dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+ideal ISC = t,ti,c,ci,d,di,a,u,v,e, r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+         DLv,HFv,hFF,hFFF,hFFFF,OMF0,0,lFF,0,LGG0,mFFF,0,MFGG0,0;
+// h_FF from A(p) = sigma^2
+poly P = AP(AP(A, ISC), IEV) - SIGv^2;
+number HFFv = -leadcoef(subst(P,hFF,0)) / leadcoef(diff(P,hFF));
+ideal ISC2 = t,ti,c,ci,d,di,a,u,v,e, r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+         DLv,HFv,HFFv,hFFF,hFFFF,OMF0,0,lFF,0,LGG0,mFFF,0,MFGG0,0;
+P = AP(AP(D_e, ISC2), IEV);
+number LFFv = -leadcoef(subst(P,lFF,0)) / leadcoef(diff(P,lFF));
+ideal ISC3 = t,ti,c,ci,d,di,a,u,v,e, r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+         DLv,HFv,HFFv,hFFF,hFFFF,OMF0,0,LFFv,0,LGG0,mFFF,0,MFGG0,0;
+list FLD = reduce(AP(D_t, ISC3),TORs), reduce(AP(D_c, ISC3),TORs), reduce(AP(D_d, ISC3),TORs), reduce(AP(D_a, ISC3),TORs),
+           reduce(AP(D_u, ISC3),TORs), reduce(AP(D_v, ISC3),TORs), reduce(AP(D_e, ISC3),TORs);
+poly An = reduce(AP(A, ISC3),TORs);
+proc DN(poly f, list F)
+{
+  poly Dti = -ti^2*F[1]; poly Dci = -ci^2*F[2]; poly Ddi = -di^2*F[3];
+  return(diff(f,t)*F[1] + diff(f,ti)*Dti + diff(f,c)*F[2] + diff(f,ci)*Dci + diff(f,d)*F[3] + diff(f,di)*Ddi
+         + diff(f,a)*F[4] + diff(f,u)*F[5] + diff(f,v)*F[6] + diff(f,e)*F[7]);
+}
+list RJ = An + e; list SJ = An - e;
+int j;
+for (j = 1; j <= 4; j++) {
+  RJ = RJ + list(reduce(DN(RJ[j],FLD) + u*RJ[j], TORs));
+  SJ = SJ + list(reduce(DN(SJ[j],FLD) + v*SJ[j], TORs));
+}
+// RJ[1..5] = r2..r6, SJ[1..5] = s2..s6
+ideal IJM = t,ti,c,ci,d,di,a,u,v,e, RJ[1],RJ[2],RJ[3],RJ[4],RJ[5],SJ[1],SJ[2],SJ[3],SJ[4],SJ[5],
+         dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+list JR = J0, J1, J2, J3, J4, J5, J6, J7;
+list CR;
+for (j = 1; j <= 8; j++) { CR = CR + list(reduce(AP(AP(JR[j], ISC3), IJM), TORs)); }
+P = AP(CR[1], IEV);
+number HFFFv = -leadcoef(subst(P,hFFF,0)) / leadcoef(diff(P,hFFF));
+ideal ISC4 = t,ti,c,ci,d,di,a,u,v,e, r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+         dl,hF,hFF,HFFFv,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+P = AP(AP(CR[2], ISC4), IEV);
+number MFFFv = -leadcoef(subst(P,mFFF,0)) / leadcoef(diff(P,mFFF));
+ideal ISC5 = t,ti,c,ci,d,di,a,u,v,e, r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+         dl,hF,hFF,HFFFv,hFFFF,omF,omG,lFF,lFG,lGG,MFFFv,mFFG,mFGG,mGGG;
+P = AP(AP(CR[4], ISC5), IEV);
+number HFFFFv = -leadcoef(subst(P,hFFFF,0)) / leadcoef(diff(P,hFFFF));
+ideal ISC6 = t,ti,c,ci,d,di,a,u,v,e, r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+         dl,hF,hFF,HFFFv,HFFFFv,omF,omG,lFF,lFG,lGG,MFFFv,mFFG,mFGG,mGGG;
+list RW;
+for (j = 1; j <= 8; j++) { RW = RW + list(AP(CR[j], ISC6)); }
+string chk = "field at p:";
+for (j = 1; j <= 7; j++) { chk = chk + " " + string(AP(FLD[j], IEV)); }
+print(chk);
+chk = "rows at p:";
+for (j = 1; j <= 8; j++) { chk = chk + " " + string(AP(RW[j], IEV)); }
+print(chk);
+proc dv(poly f, int k)
+{
+  if (k == 1) { return(diff(f,t) - ti^2*diff(f,ti)); }
+  if (k == 2) { return(diff(f,c) - ci^2*diff(f,ci)); }
+  if (k == 3) { return(diff(f,d) - di^2*diff(f,di)); }
+  if (k == 4) { return(diff(f,a)); }
+  if (k == 5) { return(diff(f,u)); }
+  if (k == 6) { return(diff(f,v)); }
+  return(diff(f,e));
+}
+matrix LAM[7][7];
+int i; int k;
+for (i = 1; i <= 7; i++) { for (k = 1; k <= 7; k++) { LAM[i,k] = AP(dv(FLD[i],k), IEV); } }
+list DRL;
+for (j = 1; j <= 8; j++) {
+  matrix g[1][7];
+  for (k = 1; k <= 7; k++) { g[1,k] = AP(dv(RW[j],k), IEV); }
+  DRL = DRL + list(g);
+  kill g;
+}
+matrix EP[7][1] = 1, X0, -X0, -DLv/2, Y0, -Y0, 0;
+matrix W = LAM*EP; matrix LLE = LAM*W;
+matrix G1 = DRL[1]; matrix G2 = DRL[2]; matrix G4 = DRL[4];
+matrix q1 = G1*EP; matrix q2 = G2*EP; matrix q4 = G4*EP; matrix q5 = G2*W;
+print("residuals of the seven equations (E):");
+print(string(LLE[1,1] - MU0) + " | " + string(LLE[2,1] - MU0*X0) + " | " + string(LLE[5,1] - MU0*Y0) + " | "
+      + string(q1[1,1]) + " | " + string(q2[1,1]) + " | " + string(q4[1,1]) + " | " + string(q5[1,1]));
+print("solved constants: hFF " + string(HFFv) + " lFF " + string(LFFv) + " hFFF " + string(HFFFv) + " mFFF "
+      + string(MFFFv) + " hFFFF " + string(HFFFFv));
+if (HESS == 1) {
+  link L = ":w " + OUTFILE;
+  write(L, "LAM");
+  for (i = 1; i <= 7; i++) { for (k = 1; k <= 7; k++) { write(L, string(LAM[i,k])); } }
+  for (j = 1; j <= 8; j++) { write(L, "DR" + string(j-1)); matrix gg = DRL[j]; for (k = 1; k <= 7; k++) { write(L, string(gg[1,k])); } kill gg; }
+  int l;
+  for (i = 1; i <= 7; i++) {
+    write(L, "HD" + string(i));
+    for (k = 1; k <= 7; k++) { poly gk = dv(FLD[i],k); for (l = 1; l <= 7; l++) { write(L, string(AP(dv(gk,l), IEV))); } kill gk; }
+  }
+  for (j = 1; j <= 4; j++) {
+    write(L, "HR" + string(j-1));
+    for (k = 1; k <= 7; k++) { poly gk = dv(RW[j],k); for (l = 1; l <= 7; l++) { write(L, string(AP(dv(gk,l), IEV))); } kill gk; }
+  }
+  close(L);
+  print("wrote " + OUTFILE);
+}
+
