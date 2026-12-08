@@ -16,6 +16,8 @@ import flint  # noqa: E402
 from qslib import msolve  # noqa: E402
 
 UNK = ("u", "lGG", "lFF", "hFFF", "mFFF", "mFGG", "hFFFF", "x1", "x2", "x3")
+if os.environ.get("RANK3") == "1":     # rank J <= 3 on Fix: rank J_- <= 1 AND rank J_+ <= 2 (kernel E1 + k2 E2 + k3 E3)
+    UNK = ("u", "lGG", "lFF", "hFFF", "mFFF", "mFGG", "hFFFF", "hFF", "omF", "x1", "x2", "x3", "k2", "k3")
 if os.environ.get("KILLING") == "1":   # symmetric Killing points (D(P) = 0, u = -sigma, hF = a^2 + 2 dl t c)
     UNK = ("u", "lGG", "lFF", "hFFF", "mFFF", "mFGG", "hFFFF", "hFF", "omF", "x1", "x2", "x3")
 
@@ -52,6 +54,8 @@ def main():
             O = [d["c"] + d["d"], d["a"], d["u"] + d["v"]]
             for i in range(3):
                 eqs.append(O[i] + g["x%d" % (i + 1)] * d["e"])
+            if os.environ.get("RANK3") == "1":
+                eqs.append(d["t"] - d["a"] * (dl * L.inv(2, p) % p) + g["k2"] * (d["c"] - d["d"]) + g["k3"] * (d["u"] - d["v"]))
         eqs = [e for e in eqs if e != 0]
         print("attempt %d: %d equations, degrees %s; build %.1f s" % (attempt, len(eqs),
               [e.total_degree() for e in eqs], time.time() - t00), flush=True)

@@ -26,6 +26,7 @@ All paths are relative to `swarm/M166/`.
    | polar $\mathcal B_2$ ($Da=Db=0$) | `polar.py b2` | rank $J=6$ | unit | w1 |
    | $\theta$-fixed, rank $J_+\le2$ (rank $J=4$) | `fixrank4.py` | 2 quadrics coprime (all 40 points of the fibre) | unit | w1 |
    | $\theta$-fixed, rank $J_-\le1$ (rank $J=4$) | `fixoddr4.py` | quadric and cubic coprime (all 33 points) | unit | unit |
+   | $\theta$-fixed, rank $J\le3$ ($J_+\le2$ and $J_-\le1$) | `RANK3=1 fixoddr4.py` | rank 3 (no local test) | unit | unit |
    | $\theta$-fixed, rank 5, $q\equiv0$ (S4's open stratum) | `fixq0.py` | quartic $\ne0$ (all 1373 points) | unit (seed 1; seed 2: 2 of 15 cuts) | w1 |
    | symmetric Killing, rank 5, $q\equiv0$ (S4's first family, degenerate) | `DLNUM=1 killq0.py` | quartic $\ne0$ (all 366 points) | unit | unit |
    | symmetric Killing, rank $J_-\le1$ (rank $J=4$) | `KILLING=1 fixoddr4.py` | quadric and cubic coprime (all 9 points) | unit | unit |
@@ -189,6 +190,11 @@ $6\times7$ matrix. The jet conditions then cost 3, 4, 5 and 6 (binary forms of d
   - At $p=65519$ (`runs/fixoddr4_s1_p65519.txt`): 33 solutions, 1 rational. The left kernel came out already
     split, with one quadric identically 0. That quadric's cubic is coprime to the other quadric, and the 15 cuts are
     unit. CLAIM, 2 primes.
+- **$\theta$-fixed rank $\le3$** (`runs/fixrank3_s1_p6552*.txt`; `fixoddr4.py` with `RANK3=1`): both rank drops at once.
+  - 14 unknowns, with $h_{FF},\omega_F$ added. 1455 solutions, 2 of them rational.
+  - At the first rational point rank $J=3$, and the 15 cuts are unit. The same holds at 65519 (1455 solutions).
+    CLAIM, 2 primes.
+  - There is no local test at rank 3: that would need three functions on a 4-dim kernel.
 - **$\theta$-fixed rank 5, $q\equiv0$** (`runs/fixq0_s1_p65521.txt`, `_pairs.txt`; seed 2 in `cluster/test_w1.txt`):
   - 1373 solutions; 3 rational at seed 1 and 1 at seed 2.
   - The Lyapunov–Schmidt order is 4 (the quartic is nonzero), so $\dim_PZ=1$.
@@ -362,7 +368,8 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
   - `work/fixrank4.py` ($\theta$-fixed rank $J_+\le2$; `KILLING=1` for symmetric Killing);
   - `work/fixoddr4.py` (rank $J_-\le1$);
   - `work/fixq0.py` ($\theta$-fixed $q\equiv0$);
-  - `work/killq0.py` (symmetric Killing, $q\equiv0$; use `DLNUM=1`); `fixoddr4.py` with `KILLING=1` (Killing, rank $J_-\le1$);
+  - `work/killq0.py` (symmetric Killing, $q\equiv0$; use `DLNUM=1`); `fixoddr4.py` with `KILLING=1` (Killing, rank $J_-\le1$)
+    or `RANK3=1` ($\theta$-fixed rank $\le3$);
   - `work/resonant_modp.py` (Theorem G data);
   - `work/genq0.py` (off-$\theta$ $q\equiv0$, cluster).
 - Tests and other tools:
@@ -378,3 +385,8 @@ rank 5, or in $\Sigma'_\infty$ if it has rank $\le4$ (§2.1). After this lane, t
 - `swarm/sw run` runs Python only. Running a shell script needs `-c "import subprocess,sys; ..."`.
 - msolve's solve mode at 16-26 unknowns exceeds 3 GB quickly. The off-$\theta$ planting systems belong on the cluster
   from the start.
+- The workstation was suspended at least twice: around 12:35-12:58, and again around 13:24-13:38, when one
+  transcript shows a "build" time of 867 s. Run times that span a suspension are inflated.
+- Extension-field arithmetic (`extls.py`, plain `nmod_poly` modulo $\phi$) is cheap. One point of every Galois orbit
+  of a 1373-point fibre takes about 4 min, so "test every point of the fibre" is affordable for the local tests. It
+  is a better default than testing only the rational points.
