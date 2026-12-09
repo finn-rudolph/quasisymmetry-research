@@ -26,6 +26,11 @@
 #       swarm/.state/<ID>.thread (session id), swarm/.state/<ID>.last.md (last message of the last turn).
 # To continue a session (after its referee: rename result.md, REVIEW.md to result_<n>.md, REVIEW_<n>.md first):
 #   CODEX_THREAD=<id> CODEX_RESUME_MSG=<file with the focused message> swarm/ORCH/codex_lane.sh ...
+# Lean lanes (8 Dec): CODEX_RULES=rules/lean/STATEMENT_LANE.md (or PROOF_LANE.md) names the lane's rules in place of
+#   rules/LANE.md (and drops the cluster pause); CODEX_WORKTREE=<path> runs the lane in that git worktree (its brief,
+#   result.md and files there; the logs and the cores file stay in this checkout's swarm/.state); CODEX_MEM_GB=<n>
+#   runs every turn in a capped scope of swarm.slice (MemoryMax, no swap, OOMPolicy=continue), inside which
+#   `swarm/sw lean` runs Lean in Codex's sandbox (HOWTO.md, Lean).
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 1
@@ -33,10 +38,21 @@ id=${1:?usage: codex_lane.sh <ID> <cores> [max_turns]}
 cores=${2:?usage: codex_lane.sh <ID> <cores> [max_turns]}
 max=${3:-1}
 [[ "$id" =~ ^X[1-9][0-9]{0,2}$ ]] || { echo "codex lanes are X1..X999" >&2; exit 2; }
-if [ -f "swarm/$id/BRIEF.md" ]; then brief=swarm/$id/BRIEF.md
-elif [ -f "swarm/$id/MISSION.md" ]; then brief=swarm/$id/MISSION.md   # lanes started before 28 Nov
-else echo "no swarm/$id/BRIEF.md" >&2; exit 2; fi
-S=swarm/.state; mkdir -p "$S"
+WT=${CODEX_WORKTREE:-$ROOT}
+[ -d "$WT/swarm" ] || { echo "CODEX_WORKTREE: no checkout at $WT" >&2; exit 2; }
+WT=$(cd "$WT" && pwd)
+RULES=${CODEX_RULES:-rules/LANE.md}
+[ -f "$WT/$RULES" ] || { echo "CODEX_RULES: no $RULES in $WT" >&2; exit 2; }
+CAP=()
+if [ -n "${CODEX_MEM_GB:-}" ]; then
+  [[ "$CODEX_MEM_GB" =~ ^[1-9][0-9]*$ ]] || { echo "CODEX_MEM_GB: whole GB" >&2; exit 2; }
+  CAP=(systemd-run --user --scope --quiet --slice=swarm.slice -p "MemoryMax=${CODEX_MEM_GB}G" -p MemorySwapMax=0
+       -p OOMPolicy=continue)
+fi
+if [ -f "$WT/swarm/$id/BRIEF.md" ]; then brief=swarm/$id/BRIEF.md
+elif [ -f "$WT/swarm/$id/MISSION.md" ]; then brief=swarm/$id/MISSION.md   # lanes started before 28 Nov
+else echo "no swarm/$id/BRIEF.md in $WT" >&2; exit 2; fi
+S="$ROOT/swarm/.state"; mkdir -p "$S"
 echo "$cores" > "$S/$id.cores"
 EFFORT=${CODEX_EFFORT:-xhigh}
 MODEL=${CODEX_MODEL:-gpt-6.2-astra}
@@ -46,7 +62,7 @@ CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_ro
 [ -n "$MODEL" ] && CFG+=(-c model=\"$MODEL\")
 paused() { [ -f "$S/$id.last.md" ] && grep -m1 -v '^[[:space:]]*$' "$S/$id.last.md" | grep -qiE '^[^[:alnum:]]*PAUSED'; }
 log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log"; }
-finished() { [ -f "swarm/$id/result.md" ]; }
+finished() { [ -f "$WT/swarm/$id/result.md" ]; }
 
 # the time limit: hard = the end of the limit plus the grace period (0: none)
 start=$(date +%s); hard=0; LIMIT_LINE=""
@@ -62,21 +78,23 @@ left() { echo $(( hard - $(date +%s) )); }
 
 STOP_LINE="Stop when your problem is solved, every route you see is dead, your time limit is near, your context is \
 nearly used up, or the orchestrator asks you to stop (swarm/$id/INBOX.md); then write swarm/$id/result.md \
-(rules/LANE.md). Do not move on to new questions: list them in result.md as ideas you did not pursue. $LIMIT_LINE"
+($RULES). Do not move on to new questions: list them in result.md as ideas you did not pursue. $LIMIT_LINE"
 
+PAUSE_LINE=""
+[ "$RULES" = rules/LANE.md ] && PAUSE_LINE="- If your next step depends on a cluster answer, pause as rules/LANE.md \
+(Cluster) says: your final message then starts with PAUSED, and the orchestrator resumes this session with the answers.
+"
 FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
 running non-interactively: nobody will answer questions, so decide for yourself and record your reasoning.
 
-Read rules/COMMON.md and rules/LANE.md (the rules; they apply to you exactly as to the other agents, with your ID \
+Read rules/COMMON.md and $RULES (the rules; they apply to you exactly as to the other agents, with your ID \
 $id), then $brief (your brief) and what it names. Then work your lane.
 
 How your turns work (Codex only; everything else is in the rules):
 - Your cores are $cores; swarm/sw run $id ... pins them and sets the thread counts.
 - A turn ends when you send a final message. Do not end it while one of your runs is still going: poll its output \
 file.
-- If your next step depends on a cluster answer, pause as rules/LANE.md (Cluster) says: your final message then \
-starts with PAUSED, and the orchestrator resumes this session with the answers.
-- $STOP_LINE"
+$PAUSE_LINE- $STOP_LINE"
 
 NEXT="Continue your lane $id where you left off. First check swarm/sw changed $id and your run outputs, sync \
 anything uncommitted, re-read swarm/$id/NOTES.md and swarm/$id/INBOX.md, then carry on. Same rules as before. \
@@ -84,6 +102,8 @@ $STOP_LINE If the lane is finished, write swarm/$id/result.md, sync, and stop."
 WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you have, as rules/LANE.md says (results \
 with evidence levels and files, what failed, unfinished runs, pending cluster requests, lessons, ideas you did not \
 pursue), sync it, and stop. Start no new computations."
+[ "$RULES" = rules/LANE.md ] || WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you have, as \
+$RULES says (End), commit, sync it, and stop. Start no new runs."
 FINAL=$(( ${CODEX_FINAL_MIN:-15} * 60 ))
 [ "$hard" -gt 0 ] && WRAP="$WRAP You have $((FINAL / 60)) minutes."
 
@@ -92,8 +112,10 @@ if [ -n "${CODEX_RESUME_MSG:-}" ]; then   # first turn of a resumed session: the
   [ -n "$thread" ] && [ -f "$CODEX_RESUME_MSG" ] || { echo "CODEX_RESUME_MSG needs CODEX_THREAD and a file" >&2; exit 2; }
   NEXT="$(cat "$CODEX_RESUME_MSG") $STOP_LINE"
 fi
-# run a turn: codex exec ..., under the time limit when there is one
-turn_cmd() { if [ "$hard" -gt 0 ]; then timeout -k 60 "$(left)" codex exec "$@"; else codex exec "$@"; fi; }
+# run a turn: codex exec ..., under the time limit when there is one, in the lane's checkout (`exec resume` has no -C)
+turn_cmd() { ( cd "$WT" || exit 2
+               if [ "$hard" -gt 0 ]; then timeout -k 60 "$(left)" ${CAP[@]+"${CAP[@]}"} codex exec "$@"
+               else ${CAP[@]+"${CAP[@]}"} codex exec "$@"; fi ); }
 quick=0; turn=0; timed_out=0
 while [ "$turn" -lt "$max" ]; do
   finished && { log "lane finished (result.md present)"; break; }
@@ -101,8 +123,8 @@ while [ "$turn" -lt "$max" ]; do
   if [ "$hard" -gt 0 ] && [ "$turn" -gt 0 ] && [ "$(left)" -le 60 ]; then log "time limit reached: no further turn"; timed_out=1; break; fi
   turn=$((turn + 1)); t0=$(date +%s)
   if [ -z "$thread" ]; then
-    log "turn $turn: new session (model ${MODEL:-default}, effort $EFFORT, cores $cores${CODEX_HOURS:+, limit $CODEX_HOURS})"
-    turn_cmd -C "$ROOT" "${CFG[@]}" --json -o "$S/$id.last.md" "$FIRST" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
+    log "turn $turn: new session (model ${MODEL:-default}, effort $EFFORT, cores $cores${CODEX_HOURS:+, limit $CODEX_HOURS}, rules $RULES, in $WT${CODEX_MEM_GB:+, cap ${CODEX_MEM_GB}G})"
+    turn_cmd -C "$WT" "${CFG[@]}" --json -o "$S/$id.last.md" "$FIRST" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
     rc=$?
     thread=$(grep '"thread.started"' "$S/codex_$id.jsonl" | tail -1 | sed 's/.*"thread_id":"\([^"]*\)".*/\1/')
     [ -n "$thread" ] && echo "$thread" > "$S/$id.thread"
