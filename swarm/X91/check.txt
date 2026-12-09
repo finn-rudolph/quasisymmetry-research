@@ -1,0 +1,22 @@
+== lean/check.sh in X91/lean
+
+== 1. register and hashes
+  14 rows, 0 frozen; 15 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 1
+    QS/Proofs/TStar4.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  749 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.TStar4.proof                          draft    sorry: QS.TStar4
+  QS.TStar4Proper.proof                    draft    proved
+  QS.TStar4RowsOnly.proof                  draft    proved
+
+== result
+  PASS

@@ -1,5 +1,3 @@
-STATUS 22:42 | now: checking evaluation and witness proofs | since last: generated seven field components and four rows, built the quotient derivation and statements | next: check both integer witnesses and run the full Lean check
+STATUS 23:02 | now: complete | since last: proved both witnesses, passed all 44 rational evaluations and lean/check.sh | next: careful review of the draft
 
-The quotient presentation differentiates inverse variables by the inverse rule. Lean checked the descent and the formula on each of the seven coordinates. The source loader gives 2,895 terms for R2_W21. The brief has 2,894. The generator keeps the full source.
-
-Both witnesses can use the chart point (1,1,-1,2,0,0,0). With δ = hF = -4 and hFF = -12, exact substitution gives a stationary solution at lFF = -54 and another four-row zero with Dη = 4 at lFF = -38, after setting the higher constants. See the witness proofs and result for the constants.
+The statement is QS.TStar4. The only sorry is its requested proof placeholder. QS.TStar4Proper and QS.TStar4RowsOnly have kernel-checked proofs at the same integer chart point, with different allowed constants. Read result.md for the ring presentation, source discrepancy, witness construction, and reproduction commands. The final check at Lean commit 1309f6d is in check.txt.
