@@ -97,3 +97,10 @@ the specified target at the given assignment. No values of auxiliary coordinates
    identity goal. A satisfiable identity branch has a point over the rationals with a nonzero
    hypothesis. Freshness, carry, scale and homogeneity controls check the restrictions used
    by those steps.
+6. A second real witness is the complete factor split in the $W_0=0$ child of
+   [M155 alternative 3, finite chart](../../swarm/M155/cert/alt3_finite.json). The starting
+   equations are the split equation and the six other equations used by its two closing
+   identities, at the point just before the split. Its nonzero hypotheses are $\delta$ and
+   $X_0$. The two factors are $9X_0^2+1$ and $583X_0^2-5$. Each child keeps its named
+   equations and uses the stored unit-ideal cofactors, including those for both inverse
+   relations. The prefix of the JSON file supplies the input equations to this witness.
