@@ -74,14 +74,16 @@ def mulP (q p : CPoly) : CPoly :=
 def orAll (p : CPoly) : ℕ :=
   List.rec (motive := fun _ => ℕ) 0 (fun t _ r => Nat.lor t.2 r) p
 
-/-- `true` iff the first `n` digits of `a` and `b` have sums below 256 and nothing is left above them. -/
+/-- `true` iff, within `n` digits, one of `a`, `b` runs out (becomes `0`) and every digit sum before is
+below 256. -/
 def noCarryN (n : ℕ) : ℕ → ℕ → Bool :=
-  Nat.rec (motive := fun _ => ℕ → ℕ → Bool) (fun a b => Nat.beq a 0 && Nat.beq b 0)
-    (fun _ r a b => Nat.blt (Nat.add (Nat.mod a 256) (Nat.mod b 256)) 256 && r (Nat.div a 256) (Nat.div b 256)) n
+  Nat.rec (motive := fun _ => ℕ → ℕ → Bool) (fun a b => Nat.beq a 0 || Nat.beq b 0)
+    (fun _ r a b => Nat.beq a 0 || Nat.beq b 0 ||
+      (Nat.blt (Nat.add (Nat.mod a 256) (Nat.mod b 256)) 256 && r (Nat.div a 256) (Nat.div b 256))) n
 
-/-- `true` iff `a` and `b` have at most 64 digits and every digit sum is below 256: adding the codes adds
-the exponents. -/
-def noCarry (a b : ℕ) : Bool := noCarryN 64 a b
+/-- `true` only if every digit sum of `a` and `b` is below 256, so that adding the codes adds the
+exponents (checked over at most 256 digits, that is 256 variables). -/
+def noCarry (a b : ℕ) : Bool := noCarryN 256 a b
 
 /-- Every product of a term of `q` with a term of `X` adds exponents without carry. -/
 def pairsOk (cs : List (CPoly × CPoly)) : Bool :=

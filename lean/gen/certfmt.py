@@ -76,13 +76,16 @@ def or_all(p):
     return r
 
 
-def no_carry(a, b, n=64):
+def no_carry(a, b, n=256):
+    """noCarry: true iff within n digits one of a, b runs out and every digit sum before is below 256."""
     for _ in range(n):
+        if a == 0 or b == 0:
+            return True
         if (a & 255) + (b & 255) >= 256:
             return False
         a >>= 8
         b >>= 8
-    return a == 0 and b == 0
+    return a == 0 or b == 0
 
 
 def check_sum(cs):

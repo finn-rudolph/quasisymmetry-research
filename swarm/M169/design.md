@@ -31,7 +31,14 @@ Sources: M167 `result.md` §§1, 2, 7, 8 and `REVIEW.md` Errors 1 (the carry gap
    `theorem … : checkX … = true := by decide +kernel` per check (each at most about 10^5 term products and 6 GB),
    then the soundness theorem applied at the ring of the statement (`ChartRing`, at `chartVal k`), then the units
    divided out. `QS/Proofs/CertA1.lean` is the worked example.
-6. **Every range condition is checked by the checker, in the kernel**: a product is formed only when no digit sum
+6. **One format for all data (S5's question, `rounds/R19/formalization_plan/definitions.md`)**: two encodings, one
+   proved bridge. Data that **statements** name (rows, the field; tomorrow's R4..R7 of `TStarRows8`) stay in X91's
+   `TermTable` (base-24 words, one ℚ scale), so every row is `proj (specialize k T)` like X91's `row k j`; new
+   tables should be written with raw literals (X91's ordinary numerals cost 56 s for `Data/TStar4`). Data that
+   **checks** use are packed `CPoly`s, sorted, generated beside the table; one `checkTable` theorem per table
+   (`decide +kernel`) proves the copy equal to the table's numerator times a monomial. Re-encoding frozen data is
+   not needed. Intermediates, cofactors and anything no statement names are `CPoly` only.
+7. **Every range condition is checked by the checker, in the kernel**: a product is formed only when no digit sum
    can reach 256 (checked on the bitwise OR of all codes of each factor, one `lor` per term); a derivative only
    subtracts a code unit where the digit is at least 1 (true by construction, see below). Nothing is assumed of
    the generator. M167's `ctl_carry` is rejected (witness).
@@ -101,6 +108,19 @@ condition is a conjunct of the Boolean check. Witnesses (`decide +kernel`): `che
 - Derivation: X91's `D k = chartDerivation (field k)`. For the chart, `δ = σ • (D k).restrictScalars ℤ` (σ clears
   the field's denominators, 32): δ(chartVal k j) = 0 for the constants (j ≥ 7) and δ(coord i) = σ·(field k i), and
   Fⱼ is the bridge copy of D_j at shift `B ∸ⱼ` and factor σ·scale. So `checkDeriv` lands in X91's derivation.
+
+## S5's inventory (`rounds/R19/formalization_plan/certificates.md`): what this covers
+
+- Kind 1 (data): `TermTable` for statements, `CPoly` copies with `checkTable` bridges.
+- Kind 2 (identities with stored cofactors, target 0, 1 or a stored polynomial): `checkSum` (a target t is the pair
+  ([(−1, 0)], t)). Kind 6's closings Σ aᵢgᵢ = 1 with stored cofactors are kind 2; the inverse symbols of nonzero
+  hypotheses (f·i_f − 1) are just more variables: the meaning has infinitely many, `noCarry` checks 256 digits.
+- Kind 3 (D f from the stored field, charged derivatives Df + m(a−2c)f): `checkDeriv`, then `checkSum` for the
+  charge term; D^k by stored D^{k−1}; chunks by linearity (Σ of `checkDeriv` steps on chunks, `checkSum` for the
+  splits).
+- Kind 4 (rows = jet rows with jets substituted, r_{j+1} = Dr_j + u r_j): stored jets, `checkDeriv` per step,
+  `checkSum` for the recursion and for the assembly in products of two stored factors.
+- Kinds 5-16: not here; see Extensions.
 
 ## Extensions (M167-b and later) without changing what is fixed
 
