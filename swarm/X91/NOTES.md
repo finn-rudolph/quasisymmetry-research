@@ -1,3 +1,3 @@
-STATUS 23:02 | now: complete | since last: proved both witnesses, passed all 44 rational evaluations and lean/check.sh | next: careful review of the draft
+STATUS 09:00 | now: complete | since last: wrote the sourced English statement and compared all three propositions with Lean | next: review the English statement
 
-The statement is QS.TStar4. The only sorry is its requested proof placeholder. QS.TStar4Proper and QS.TStar4RowsOnly have kernel-checked proofs at the same integer chart point, with different allowed constants. Read result.md for the ring presentation, source discrepancy, witness construction, and reproduction commands. The final check at Lean commit 1309f6d is in check.txt.
+Read lean/statements/TStar4.md for the four-row core and its two witnesses. The comparison in result.md covers the chart presentation, data, quantifiers, radical exponent convention and witnesses. The first-session result and review are in result_1.md and REVIEW_1.md.

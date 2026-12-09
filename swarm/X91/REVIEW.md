@@ -1,110 +1,83 @@
-# X91 careful statement review: (T*_4)
+# X91 careful re-check: `lean/statements/TStar4.md`
 
-Referee: careful (`rules/lean/STATEMENT_REFEREE_CAREFUL.md`), Tue 8 Dec 23:11-23:22 EST 2026 (`date`). Lane commit
-b202873. Blind back-translation: `review/back_translation.md` (23:13, before reading any source). Scripts and test
-files: `review/`.
+Referee: careful (`rules/lean/STATEMENT_REFEREE_CAREFUL.md`, main checkout, 9 Dec), Wed 9 Dec 09:02-09:05 EST 2026
+(`date`). Lane commit dc45341. The re-check covers the new English statement `lean/statements/TStar4.md` and the
+lane's comparison `result.md`. Step 1: the blind back-translation of the same Lean, `review/back_translation.md`
+(8 Dec 23:13), taken as my text; I saw no reason to redo it (below: the Lean is unchanged).
 
 ## Verdicts
 
 | statement | verdict |
 |---|---|
-| `QS.TStar4` (`QS/Statements/TStar4.lean`) | **FAITHFUL** |
-| `QS.TStar4Proper` (`QS/Statements/TStar4Proper.lean`) | **FAITHFUL** (witness; proved) |
-| `QS.TStar4RowsOnly` (`QS/Statements/TStar4RowsOnly.lean`) | **FAITHFUL** (witness; proved) |
-| definitions `QS/Defs/TStarChart.lean`, `TStarTerms.lean`, `TStarSystem.lean` | faithful |
-| data `QS/Data/TStar4.lean` | equal to the source, term by term; generator reproduces it byte for byte |
+| `QS.TStar4` | **FAITHFUL** (unchanged since `REVIEW_1.md`) |
+| `QS.TStar4Proper` | **FAITHFUL** (witness; proved; unchanged) |
+| `QS.TStar4RowsOnly` | **FAITHFUL** (witness; proved; unchanged) |
+| `lean/statements/TStar4.md` | **agrees with the sources and the Lean.** One recommended edit (the conclusion of the eight-to-four-row paragraph is left implicit), one optional edit (what the witnesses show). Neither is an error. |
 
-No edits proposed.
+`result.md` is correct in every row of its comparison (constants, chart, D, data, J, radical with n = 0, witnesses as
+algebra maps = points of U).
 
-## Comparison with the source
+## Comparison: source, English file, Lean
 
-Source: `statements/N_proof_nodes.md` §4 (constants, chart, D, rows) and §5 ((T*), form (b)); M163 Theorem A; the
-brief. Every point of the back-translation against it:
+Sources: `statements/N_proof_nodes.md` §4-5 (identical in the worktree and the main checkout), M163 Theorem A,
+`rounds/R19/strategy/strategy.tex` "Axioms first" item 1, `swarm/M146/attach/rows/`.
 
-| point | Lean (back-translation) | source | judgement |
-|---|---|---|---|
-| constants | 14 free complex numbers δ, h_F, …, m_GGG, only δ h_F ≠ 0 | §4: fourteen complex numbers; §5: "fix complex constants with δ h_F ≠ 0" | same |
-| chart ring | ℂ[t,c,d,a,u,v,η,ξ₀,ξ₁,ξ₂]/(tξ₀−1, cξ₁−1, dξ₂−1) = ℂ[t^±1,c^±1,d^±1,a,u,v,η] | O, U = {tcd ≠ 0} | same (the presentation is the standard one; ℂ-points = U) |
-| D | the unique ℂ-derivation with D(x_i) = F_i (D(1/x) = −F_x/x² forced) | "the ℂ-derivation of O with Dt = …, Dη = E" | same; F_i equal to `field.txt` (below) |
-| rows | R0_Xi, R1_W12, R2_W21, R3_H04 of `rows_chart.txt` at the constants | the same names | same (term by term, below) |
-| J | span of Dⁿ R_j, n ≥ 0, j ≤ 3 (the differential ideal [R_0..R_3]) | form (b): all D^k R_j, k ≥ 0, j ≤ 7 | j ≤ 3 is the user's decision; harmless: by Theorem A (polynomial identities in O ⊗ ℚ[constants], so valid at every constant value) R_4..R_7 ∈ (R_0..R_3, DR_1, DR_2), hence the two differential ideals are equal. Lane flagged it correctly |
-| conclusion | D(i) ∈ √J for all seven coordinates | Dt, Dc, …, Dη ∈ √J | same |
-| h_F = 0 | not stated | §5: "at h_F = 0 (T*) is open"; brief: proved elsewhere | decision taken; not an error |
+| point | source | `TStar4.md` | Lean (back-translation) | judgement |
+|---|---|---|---|---|
+| exact source | §5 (T\*) "Fix complex constants with δh_F ≠ 0", form (b) | (b) quoted verbatim; the guard paraphrased in the sentence before | docstring cites §§4-5 (b) and Theorem A | same |
+| 8 rows vs 4 | (b): j ≤ 7; strategy item 1 and Theorem A.1: j ≤ 3 | Theorem A.1 quoted correctly; J₄ is D-stable, so it contains R₄..R₇ and their derivatives | j ≤ 3 | same statement; the user's decision. The file proves J₄ ⊇ J₈ and leaves J₄ ⊆ J₈ (trivial) and the conclusion "the two J are equal, so this is (b)" unsaid: **edit 1** |
+| constants | 14 complex numbers, order `dl hF … mGGG`; only δh_F ≠ 0 | κ ∈ ℂ¹⁴ in that order, any with δh_F ≠ 0 | `Constants ℂ`, same order, guard `dl * hF ≠ 0` | same |
+| chart, ring | U = {tcd ≠ 0}, 𝒪 = ℂ[t^±1, c^±1, d^±1, a, u, v, η] | same; `e`, `ti ci di` as in the files | ℂ[…, ξ₀, ξ₁, ξ₂]/(tξ₀−1, cξ₁−1, dξ₂−1) | same ring |
+| D | closed forms for Dt, Dc, Dd, Da; Du = A+η−u², Dv = A−η−v², Dη = E (`A`, `D_e` in `field.txt`) | the derivation with values the entries `D_t … D_e` of `field.txt` at κ | the derivation with x_i ↦ the decoded `D_t … D_e` | same: I checked that the entries `D_t … D_v` of `field.txt` equal §4's formulas exactly (below), and `D_e` is E by definition |
+| rows | `R0_Xi R1_W12 R2_W21 R3_H04` of `rows_chart.txt` at the constants | same names, same file, at the same κ | equal term by term (`REVIEW_1.md`) | same |
+| J | ideal generated by all D^k R_j, k ≥ 0 | finite 𝒪-combinations of D^k R_j, D⁰ = id | `Ideal.span` of the range over ℕ × Fin 4, `D^[n]` | same |
+| radical, conclusion | Dt, …, Dη ∈ √J | each component has a positive power in J; exponent may depend on the component and κ | `∀ i, D k (coord i) ∈ (J k).radical` (n = 0 allowed, harmless: forces J = ⊤) | same; the lane flagged n = 0 |
+| Proper | brief: J proper for some admissible κ | ∃ κ, δh_F ≠ 0, 1 ∉ J; certified by a point of U with rows and field 0 | `∃ k, dl*hF ≠ 0 ∧ J k ≠ ⊤` | same (the certificate sentence describes the proof, correctly: at a zero of the field D f vanishes for every f) |
+| RowsOnly | brief: a point of V(R₀..R₃) with D ≠ 0 | ∃ κ, ∃ p ∈ U, R₀..R₃(p) = 0, some component ≠ 0 at p | ∃ k, ∃ algebra map 𝒪 → ℂ, same | same (ℂ-algebra maps 𝒪 → ℂ are the points of U) |
 
-Remark (not an error): form (b) is equivalent to the geometric (T*) at each fixed k (char 0, O Noetherian: the minimal
-primes over a differential ideal are differential, Seidenberg), so stating the ideal form loses nothing.
+Not stated in the file, harmless: δ = 0 or h_F = 0 (nothing claimed; the statement says δh_F ≠ 0); the term counts
+(the brief's 2894 for R₂ is a typo for 2895, `REVIEW_1.md`).
 
-**Data, checked independently of the generator.** `review/decode_lean.py` re-implements `factors` (bijective base 24),
-`numerator` and `eval` from the Lean definitions and decodes `QS/Data/TStar4.lean`; `review/compare_source.py` parses
-`field.txt` and `rows_chart.txt` with its own parser (cross-checked against the source's `laurent.py`), maps the
-symbols ti, ci, di to negative exponents of t, c, d, and compares the Laurent polynomials exactly
-(`swarm/sw run X91 swarm/X91/review/compare_source.py .`):
+**Check of the pointer definition of D.** `TStar4.md` defines D by the entries `D_t … D_e` of `field.txt`, §4 by
+closed formulas and `A`. `swarm/sw run X91 swarm/X91/review/field_check.py`, with the source's own loader
+`laurent.py`: `D_t, D_c, D_d, D_a, D_u, D_v` of `field.txt` minus
+t(2(c+d−a)−δt), c(u+σ), d(v−σ), h_F−a²−2δtc, A+η−u², A−η−v² (σ = δt+2(c−d)): all **EQUAL** (zero difference,
+exact rationals). So the file's definition of D is §4's.
 
-    D_t 4, D_c 4, D_d 4, D_a 3, D_u 36, D_v 36, D_e 142, R0_Xi 768, R1_W12 2902, R2_W21 2895, R3_H04 9424 monomials:
-    all EQUAL
+Links: every relative link in `TStar4.md` and `result.md` resolves; the anchor `#theorem-a-the-eight-rows-are-four`
+matches M163's heading.
 
-So the monomial encoding, the signs and scales, the inverse symbols (powers of 1/t, 1/c, 1/d up to 3) and the order
-of the 14 constants (`Constants` fields = `symbols` slots 10-23 = the source names) are right. No monomial carries a
-variable and its own inverse. The decoded D_t, D_c, D_d, D_a agree with the closed forms of §4
-(e.g. D_t = t(2(c+d−a) − δt), D_d = d(v − σ)); D_u − D_v = 2η − u² + v² as §4 says. The term count of R2_W21 is 2895
-(source file and its README); the brief's 2894 is a typo, flagged by the lane.
+## Proposed edits to `lean/statements/TStar4.md`
 
-**Generator.** `swarm/sw run X91 lean/gen/tstar4.py` and `lean/gen/tstar4_witnesses.py` rerun: `QS/Data/TStar4.lean`
-6c21b94f…2773, `QS/Data/TStar4Witness.lean` 39c2379f…9e76 (both = register), `QS/Tests/TStar4.lean` 1590c3c7…80e8;
-all byte-identical to the commit (git status clean).
+**Edit 1 (recommended).** The paragraph after the quote shows one inclusion and then says "This gives the four-row
+form"; a reader can take that as "implies" rather than "is the same statement". Replace
 
-## Junk values, satisfiability, triviality
+> It therefore contains the other four rows and all their derivatives as well. This gives the four-row form specified in “Axioms first, discharged later,” item 1.
 
-- No division other than the ℚ scales (denominators 1, 32, 512, 64, 1024, 196608), no `fderiv`, no ℕ subtraction;
-  1/t, 1/c, 1/d are genuine units of the quotient. No junk value enters.
-- The only degenerate case is J = ⊤, where `TStar4` holds trivially at that k; `TStar4Proper` shows it is not so at
-  every admissible k (for generic k it may well be: the Killing data have dimension 10, M163 Theorem F; this is the
-  source's statement too, not a defect).
-- Hypotheses satisfiable (any k with δ h_F ≠ 0). `TStar4RowsOnly` shows that the iterates matter: with J replaced by
-  the ideal of the rows alone, `TStar4` would be false at the witness k. Both witnesses therefore test the two things a
-  mis-stated J could get wrong (vacuity, missing derivatives).
-- Witness values checked on the source polynomials by my own evaluator: at (t,c,d,a,u,v,η) = (1,1,−1,2,0,0,0),
-  δ = h_F = −4, the "stationary" constants give all seven components and four rows 0; the "moving" constants give
-  rows 0 and Dη = 4 (Lean: 2048/512).
-- Usability: the ideal form gives (N)'s step directly. For a curve P with P' = D(P) and R_j(P) = 0, all Dⁿ R_j vanish
-  along P, and F_i^N ∈ J forces P' = 0; the evaluation at a point is an algebra map out of `ChartRing`, as the witness
-  proof (`QS/Proofs/TStar4WitnessPoint.lean`, `point`) already builds for integer points.
+by
 
-## The module system (`module`, `public import`, `@[expose] public section`)
+> It therefore contains the other four rows and all their derivatives as well. It is contained in the ideal $J$ of (b), so the two ideals are equal, and (b) is the same statement as the four-row form specified in “Axioms first, discharged later,” item 1.
 
-- **Meaning: no effect.** The kernel terms are the same; `@[expose] public section` makes every definition public with
-  its body visible, so importers can unfold `TStar4`, `J`, `D` by `rfl`. Mathlib v4.36 itself is written in modules.
-- **Combination with X90 (non-module):** tested in a scratch worktree (X91 + X90's `Space`, `Curves`, `Pairs`,
-  `Statements/N`; test files `review/combo_plain.lean`, `review/combo_module.lean`):
-  - a **non-module** file importing both `QS.Statements.N` and `QS.Statements.TStar4` builds, and X91's definitions
-    unfold by `rfl` there (`TStar4 = ∀ k, …`, `J k = Ideal.span …`). No name clashes (X91 lives in `QS.TStar`,
-    `QS.TStar4*`).
-  - a **module** file importing both fails: `error: cannot import non-module QS.Statements.N from module`.
-  - converting X90's four files mechanically (add `module`, `import` → `public import`, `@[expose] public section`)
-    builds without other change, and then the module file importing both builds. (Not tried: X90's other files,
-    `CircularFields` and the witnesses.)
-  - Lake also warns on every X90 file: "imports … from package mathlib, which is designed for use with the module
-    system; consider adding `module`".
-- Recommendation: one convention for the project, the module system (Mathlib's). Converting X90 before its freeze is
-  a header-only diff (a short re-check); otherwise every file that imports X90's statements must stay non-module.
-  `lean/README.md` says nothing on this; a line there would settle it.
+**Edit 2 (optional).** The witness section says what the witnesses state, not what they show. Append to the first
+bullet:
+
+> So (T\*$_4$) is not true at every admissible $\kappa$ merely because $J=\mathcal O$.
+
+and to the second:
+
+> Every element of the radical of the ideal of the four rows alone vanishes at $p$, so the statement with the rows alone, without their derivatives, is false at this $\kappa$.
 
 ## The check
 
-Fresh build (the lane's `.lake/build` moved aside and rebuilt; the old copy then deleted), lane commit b202873,
-`SW_MEM_GB=6 swarm/sw lean X91 lean/check.sh`, 23:15-23:18: **PASS**. Register 14 rows, 0 frozen, 15 project files;
-0 forbidden constructs; `lake build` exit 0 (Data.TStar4 59 s, Proofs.TStar4WitnessRows 72 s, the rational-point test
-`QS/Tests/TStar4.lean` 12 s); one `sorry`, `QS.TStar4.proof`; 749 declarations with only `propext`, `Quot.sound`,
-`Classical.choice` (and `sorryAx` in `QS/Proofs/TStar4.lean`); `TStar4Proper.proof` and `TStar4RowsOnly.proof`
-proved (kernel `decide +kernel` on 96-term blocks; `maxHeartbeats 3000000` carries its comment).
+No Lean run (as briefed). `git diff --name-only b202873 dc45341 -- lean/` is `lean/statements/TStar4.md` only: the
+statements, definitions, data, proofs and register are those of `REVIEW_1.md` (check PASS at b202873; generator
+sha256 equal; both witnesses proved; one `sorry`, `QS.TStar4.proof`). `lean/check.py` (main checkout) does not read
+`lean/statements/`.
 
 ## Ambiguities for the user
 
-- None that change the meaning. One decision to take: whether the project's Lean files are modules (X91) or not
-  (X90). Recommendation: modules; convert X90's files before they are frozen (header-only, tested on the (N) chain).
+- None.
 
 ## Graph and other lanes
 
-- Nothing changes the graph.
-- X90 / the merge: a module file cannot import X90's statements as they stand (above). Bears on the merge of X90 and
-  on M167 (Lean pilot) if it writes modules that import X90's files.
+- Nothing changes the graph or another lane's work.
