@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 14:02.
+10:26 on 272597c. Written 9 Dec 14:40.
 
 ## Aim of round 19
 
@@ -23,8 +23,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   (the user, 9 Dec: no hash of `lean/statements/*.md`).
 - **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). On the user's go (9 Dec): node a221f893 added (7755989);
   T1, T2 launched. Round-close item: the stale lines of `statements/N_proof_nodes.md` S5 lists (LANES, S5).
-- **M170** ENDED 13:08, reviewed FAITHFUL (one docstring edit), MERGED 6346ad3, check PASS on swarm; 7 rows `reviewed`.
-  Asked the user: freeze; move `swarm/M170/fit/TStar4OfParts.lean` into QS/Proofs (closes K1). Worktree kept until then.
+- **M170** FROZEN (a06aa50); `TStar4OfParts` PROVED (e384a4f, K1 closed). Worktree removed.
 - **M171** ENDED 14:01 (branch M171 at 8bc1da5, check PASS); careful referee (Opus) since 14:02, cores 4-7, 2.5 h.
   Then: edits, re-check, merge (register conflict likely: keep both), ask the user to freeze defs #2-5.
 - (history) **M170** (T1) and **M171** (T2) launched 12:48, Fable xhigh,
@@ -33,8 +32,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   check `head -1 ~/Code/mhd_wt/M17*/swarm/M17*/NOTES.md`; a `MEMORY:` status goes to the user at once. At each end:
   careful referee (Opus) per `rules/lean/STATEMENT_REFEREE_CAREFUL.md`. M171's defs #2-5 need the user's freeze
   before tomorrow's track M.
-- **M169** ENDED 13:47, reviewed FAITHFUL (re-checks after E1-E6 and A4 (b)), MERGED fcd0c06, check PASS on swarm;
-  25 rows `reviewed`. Asked the user: A4 (b) confirm; freeze. Worktree kept until the freeze.
+- **M169** FROZEN (a06aa50; A4 (b) confirmed by the user). Worktree removed. 47 of 47 rows frozen; 5 sorry
+  (N, TStar4, TCore, TCurve, TConstCurv).
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
