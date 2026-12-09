@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 07:50.
+10:26 on 272597c. Written 9 Dec 07:55.
 
 ## Aim of round 19
 
@@ -31,10 +31,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   the reviewed statements checked in Lean. Re-check 22:26 (REVIEW_2.md, committed in the worktree, ebe2958): all
   four FAITHFUL, no edits. The user (8 Dec, night) reviews `QS.N` and its definitions after sleeping: leave X90 unmerged in
   its worktree; then the user's go to freeze the seven careful rows (CircularFields light, not frozen) and merge.
-- **X91** ((T*_4), careful) ENDED 23:02, REVIEWED 23:22 (all FAITHFUL, no edits; data equal term by term), MERGED
-  23:23 (3b2301e), not frozen. Worktree `~/Code/mhd_wt/X91` kept until M167 ends (its brief points there). Asked
-  the user: the module convention (X91 uses modules, X90 not; a module cannot import a non-module; referee:
-  modules, convert X90's headers before its freeze, then a short re-check), then freeze X91's careful rows.
+- **Module convention: modules** (the user, 9 Dec 07:55). X90 converted in its worktree, UNCOMMITTED (the user reads
+  the diff first): `module`; Defs and Statements `public import` + `@[expose] public section`; Proofs `public
+  section`, statement and Mathlib analysis imports public, tactic imports private; three proof files needed
+  `import Mathlib.Analysis.Calculus.{ContDiff,FDeriv}.WithLp` (reached before through non-module transitivity).
+  check PASS (132 declarations, witnesses proved). Proposed to the user: one line on the convention in
+  `lean/README.md`.
+- **X91** ((T*_4), careful) REVIEWED and MERGED (3b2301e), not frozen; worktree `~/Code/mhd_wt/X91` can go.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
