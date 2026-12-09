@@ -114,3 +114,9 @@ The user's decisions that bear on the rows (8 Dec):
 | `QS/Statements/RadialDepths.lean` | `QS.RadialDepths` | 0d40f6e8, M159 REVIEW 1, M162 REVIEW A1 | light | frozen 9 Dec, `swarm/X95/REVIEW.md` | 7be578786f4388c46d77bb64c3c3b4ffd677ef1501a27ab7b921c5fdb47aa763 |
 | `QS/Statements/CollisionFirstLayer.lean` | `QS.CollisionFirstLayer` | 1955b97f, M162 q.md §6 and REVIEW A2–A3 | light | frozen 9 Dec, `swarm/X95/REVIEW.md` | d4099767fcf66c7cfff7a3dd96fd4ff2dc4f1f48e2bb2f14a63c4e571461ac33 |
 | `QS/Statements/CollisionProfiles_witness.lean` | `QS.CollisionProfiles_witness` | guard and collision-parameter witness for M165 Lemma 12 and M162 Q1 | light | frozen 9 Dec, `swarm/X95/REVIEW.md` | 86fe32e88ae737fce513a7cb0dddb6dba2d49485de985583da476f63959ad51b |
+| `QS/Data/TStarRows8.lean` | `QS.TStar.Data.R5_H22`, `R6_H31`, `R7_H40` and their chunks (R₄ is in the frozen CertA1Table) | `SW_CORES=0-1 swarm/sw run X97 lean/gen/cert_a1.py --rows8` from M146 `rows_chart.txt`; output sha256 b7223a2c30282f87a82cb1780ff2245a005be5befcf8345c9e96baa268a41de2 | light | draft X97 | |
+| `QS/Defs/TStarRows8.lean` | `QS.TStar.rowTable8`, `row8`, `theoremAGenerators`, `upperRowExpansion` | M163 `swarm/M163/lane/result.md` §1, Theorem A; M146 chart rows and X95's frozen `UpperSeed.coefficients` | light | draft X97 | |
+| `QS/Statements/CertA2.lean` | `QS.CertA2` | M163 `swarm/M163/lane/result.md` §1, Theorem A, identity for R₅ | light | draft X97 | |
+| `QS/Statements/CertA3.lean` | `QS.CertA3` | M163 `swarm/M163/lane/result.md` §1, Theorem A, identity for R₆ | light | draft X97 | |
+| `QS/Statements/CertA4.lean` | `QS.CertA4` | M163 `swarm/M163/lane/result.md` §1, Theorem A, identity for R₇ | light | draft X97 | |
+| `QS/Statements/EightRowsAreFour.lean` | `QS.EightRowsAreFour` | M163 `swarm/M163/lane/result.md` §§1, 3.1, Theorem A, ideal equality and eight-row consequence for the frozen J | light | draft X97 | |
