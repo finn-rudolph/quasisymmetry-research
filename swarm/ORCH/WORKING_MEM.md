@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 14:56.
+10:26 on 272597c. Written 9 Dec 14:58.
 
 ## Aim of round 19
 
@@ -24,6 +24,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). On the user's go (9 Dec): node a221f893 added (7755989);
   T1, T2 launched. Round-close item: the stale lines of `statements/N_proof_nodes.md` S5 lists (LANES, S5).
 - **M170** FROZEN (a06aa50); `TStar4OfParts` PROVED (e384a4f, K1 closed). Worktree removed.
+- **X93** RUNNING since 14:57 (Codex Astra, statement lane: checker kinds 5-6, soundness NOT proved; cores 0-3, 2 h;
+  worktree `~/Code/mhd_wt/X93`; wait on the PID in `swarm/.state/X93.pid`). Then: light review (Opus,
+  `rules/lean/STATEMENT_REFEREE_LIGHT.md`), edits, merge, freeze (the user's go for the three steps, 9 Dec), then X94
+  = Astra proof lane on the frozen soundness statements (no further go needed). Measure its proving speed.
 - **Rule (ORCH.md l. 92): a statement and its proof come from different lanes.** M169 broke it through my brief
   (recorded in LANES). Briefs never ask a lane to prove what it states; fit tests outside QS/ only.
 - Weyl's lemma lane (S5's optional W): DROPPED by the user (9 Dec); `QS.N` assumes B C^∞, nothing needs it.
@@ -130,4 +134,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M172 (Claude), X93 (Codex), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: M172 (Claude), X94 (Codex, reserved for the proof lane), X95, S6 (strategy agents), Q5 (checking agents).
