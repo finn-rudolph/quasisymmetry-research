@@ -1,0 +1,38 @@
+a282cf5c | lemma | proved | d0 | (T) at h_F != 0 | uses: bd5c8b3e 866bc8b6 5d4db2d5 0e11e0c0 d5aef20e 28d6e278 669e3fa2 5e09f856 935284c5 90f798f4
+c398917b | side result | proved | d0 | (R5) for algebraic orbits (X75) | uses: 58f63063 90f798f4 64f35a61 c0286807 8940ea6a b3997828 eb941ee0 d25aee00 dc6ef8d6
+8af2d63b | side result | proved | d0 | Quadrupole-free axes at every sign of h_F: Killing at level 4 (real), at level 5 (complex) (X73) | uses: 64f35a61 c0286807
+90f798f4 | side result | proved | d0 | (R5) for constant curvature: solutions of levels <= 5 with constant curvature are Killing (X73) | uses: 64f35a61 c0286807
+9229f3d5 | lemma | proved | d0 | Genuine rows of the near-axis hierarchy, levels 3-5 (M145 Theorem (H')) | uses: 64f35a61 c0286807 d25aee00 1ca70906
+d25aee00 | lemma | proved | d0 | X88's raw-row field D and the eight fixed-profile rows are Laurent in t, c, d (X88 §1) | uses: 64f35a61 c0286807
+64f35a61 | tool | proved | d0 | M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form) | uses: 
+c0286807 | tool | proved | d0 | Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json) | uses: 64f35a61
+bd5c8b3e | lemma | proved | d1 | dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88) | uses: beca9ab9 64f35a61 c0286807 8940ea6a
+866bc8b6 | lemma | proved | d1 | N = 0: the generic affine velocity fibre is empty at every profile (X88, X89) | uses: bd5c8b3e beca9ab9 d25aee00 8940ea6a fa81b4a3
+5d4db2d5 | lemma | proved | d1 | A level-5 invariant threefold dominates the positions; p >= 1 at its generic position prime (X78) | uses: bd5c8b3e beca9ab9 6ef55225 c0286807 d25aee00 1ca70906
+0e11e0c0 | lemma | proved | d1 | No invariant surface at h_F != 0 (X84) | uses: 1acb4528 b400eeac d5aef20e 5dc10038 90f798f4 bd5c8b3e
+d5aef20e | lemma | proved | d1 | Level 5 as rational first integrals of the level-<=4 flow X (X73) | uses: 7f4c1a9f c0286807 5dc10038
+28d6e278 | lemma | proved | d1 | No bounded-centre critical prime at p = 1 on a level-5 invariant threefold (X78 C7) | uses: bd5c8b3e 6ef55225 c0286807
+669e3fa2 | lemma | proved | d1 | No prime with m = p = 1 on a level-5 invariant threefold (X84) | uses: 5d4db2d5 6ef55225 c0286807
+5e09f856 | lemma | proved | d1 | No prime with p = 1, 0 < m < 1 on a level-5 invariant threefold (X84, X86) | uses: 5d4db2d5 6ef55225 c0286807 8940ea6a
+935284c5 | lemma | proved | d1 | No prime with p > 1 on a level-5 invariant threefold (X84) | uses: 5d4db2d5 beca9ab9 6ef55225 c0286807 8940ea6a
+58f63063 | side result | proved | d1 | Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73) | uses: 64f35a61 c0286807 d25aee00
+8940ea6a | tool | open | d1 | Singular | uses: 
+b3997828 | lemma | proved | d1 | The place lemma: weighted leading forms at a place of a differential function field (M152, M155) | uses: 
+eb941ee0 | tool | proved | d1 | M152's certificate checker check.py (format M152/1) | uses: e6534b44
+dc6ef8d6 | tool | proved | d1 | M155's certificate checker check.py (format M155/1, commit 4534478) | uses: e6534b44 eb941ee0
+1ca70906 | lemma | proved | d1 | Lemma H'': the h_FFFF-free combinations of the level-5 H rows lie in the ideal of rows 0-8 (M160) | uses: d25aee00 c0286807 8940ea6a e6534b44
+beca9ab9 | lemma | proved | d2 | The velocity boundary of the fixed-profile level-5 rows (X88) | uses: 64f35a61 c0286807 8940ea6a
+fa81b4a3 | lemma | proved | d2 | N = 0 with rows 0-8: the nine h_FFFF-free generators suffice (M160, M165) | uses: beca9ab9 d25aee00 8940ea6a e6534b44 80f59c90 0d40f6e8
+6ef55225 | tool | proved | d2 | X64's export of M126's field X and of X^k Xi_4 (r4_exact.json, r4_mod.py) | uses: 64f35a61
+1acb4528 | lemma | proved | d2 | No logarithmically regular polar prime at h_F != 0 (X83) | uses: 0d12eb98 8940ea6a
+b400eeac | lemma | proved | d2 | Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are invariant (X75) | uses: 58f63063 c398917b
+5dc10038 | lemma | proved | d2 | A stationary metric slope forces constant data (X73 one-slope) | uses: 64f35a61 c0286807
+7f4c1a9f | lemma | proved | d2 | Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1) | uses: 64f35a61
+e6534b44 | tool | open | d2 | python-flint | uses: 
+80f59c90 | lemma | proved | d3 | X89's three cases at q are the z-orders 10, 12, infinity of one boundary function (M165 Lemma 12) | uses: 1955b97f 0d40f6e8 beca9ab9
+0d40f6e8 | lemma | proved | d3 | Radial depths of X89's rows: depth 0 profile-free, constants at fixed depths (M159, M162) | uses: d25aee00 c0286807 e6534b44
+0d12eb98 | lemma | proved | d3 | Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving centre (X78) | uses: a5f03b8f 6ef55225 c0286807
+1955b97f | lemma | proved | d4 | The first layer at q sees only k, plus a translation (M162 Prop. Q1) | uses: 0d40f6e8 beca9ab9 e6534b44
+a5f03b8f | side result | proved | d4 | Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78) | uses: 64f35a61 c0286807
+
+36 facts (mode all; roots a282cf5c c398917b 8af2d63b 90f798f4 9229f3d5 d25aee00 64f35a61 c0286807)

@@ -1,0 +1,25 @@
+a282cf5c | lemma | proved | d0 | (T) at h_F != 0 | uses: bd5c8b3e 866bc8b6 5d4db2d5 0e11e0c0 d5aef20e
+c398917b | side result | proved | d0 | (R5) for algebraic orbits (X75) | uses: 58f63063 90f798f4 64f35a61 c0286807 8940ea6a
+8af2d63b | side result | proved | d0 | Quadrupole-free axes at every sign of h_F: Killing at level 4 (real), at level 5 (complex) (X73) | uses: 64f35a61 c0286807
+90f798f4 | side result | proved | d0 | (R5) for constant curvature: solutions of levels <= 5 with constant curvature are Killing (X73) | uses: 64f35a61 c0286807
+9229f3d5 | lemma | proved | d0 | Genuine rows of the near-axis hierarchy, levels 3-5 (M145 Theorem (H')) | uses: 64f35a61 c0286807
+d25aee00 | lemma | proved | d0 | X88's raw-row field D and the eight fixed-profile rows are Laurent in t, c, d (X88 §1) | uses: 64f35a61 c0286807
+64f35a61 | tool | proved | d0 | M126's near-axis hierarchy, levels <= 4 (vacuum, strong-QS form) | uses: 
+c0286807 | tool | proved | d0 | Level-5 near-axis rows: M126's engine with the quintupole (X73's export res_L45.json) | uses: 64f35a61
+bd5c8b3e | lemma | proved | d1 | dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88) | uses: beca9ab9 64f35a61 c0286807 8940ea6a
+866bc8b6 | lemma | proved | d1 | N = 0: the generic affine velocity fibre is empty at every profile (X88, X89) | uses: bd5c8b3e beca9ab9 d25aee00 8940ea6a
+5d4db2d5 | lemma | proved | d1 | A level-5 invariant threefold dominates the positions; p >= 1 at its generic position prime (X78) | uses: bd5c8b3e beca9ab9 6ef55225 c0286807
+0e11e0c0 | lemma | proved | d1 | No invariant surface at h_F != 0 (X84) | uses: 1acb4528 b400eeac d5aef20e 5dc10038 90f798f4 bd5c8b3e
+d5aef20e | lemma | proved | d1 | Level 5 as rational first integrals of the level-<=4 flow X (X73) | uses: 7f4c1a9f c0286807 5dc10038
+58f63063 | side result | proved | d1 | Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73) | uses: 64f35a61 c0286807
+8940ea6a | tool | open | d1 | Singular | uses:  FLAG(no status entry)
+beca9ab9 | lemma | proved | d2 | The velocity boundary of the fixed-profile level-5 rows (X88) | uses: 64f35a61 c0286807 8940ea6a
+6ef55225 | tool | proved | d2 | X64's export of M126's field X and of X^k Xi_4 (r4_exact.json, r4_mod.py) | uses: 64f35a61
+1acb4528 | lemma | proved | d2 | No logarithmically regular polar prime at h_F != 0 (X83) | uses: 0d12eb98 8940ea6a
+b400eeac | lemma | proved | d2 | Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are invariant (X75) | uses: 58f63063 c398917b
+5dc10038 | lemma | proved | d2 | A stationary metric slope forces constant data (X73 one-slope) | uses: 64f35a61 c0286807
+7f4c1a9f | lemma | proved | d2 | Levels <= 4: a flow on 9 dimensions with one conserved function (M126 Prop. 7.1) | uses: 64f35a61
+0d12eb98 | lemma | proved | d3 | Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving centre (X78) | uses: a5f03b8f 6ef55225 c0286807
+a5f03b8f | side result | proved | d4 | Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78) | uses: 64f35a61 c0286807
+
+23 facts (mode first; roots a282cf5c c398917b 8af2d63b 90f798f4 9229f3d5 d25aee00 64f35a61 c0286807)
