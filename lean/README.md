@@ -89,10 +89,10 @@ A statement missing a hypothesis still compiles and silently means something els
 
 ## Forbidden
 
-- **Everywhere:** `axiom`; `set_option debug.*`; `#exit`; `set_option autoImplicit true`; imports from outside
-  Mathlib and `QS`; `import Mathlib`; `set_option maxHeartbeats` without a comment saying why, and never `0`; editing
-  a frozen file; `native_decide`, `decide +native`, `Lean.ofReduceBool`, `Lean.trustCompiler` (unless the user allows
-  them).
+- **Everywhere:** a file under `QS/` that is not a module (`module` its first line); `axiom`; `set_option debug.*`;
+  `#exit`; `set_option autoImplicit true`; imports from outside Mathlib and `QS`; `import Mathlib`; `set_option
+  maxHeartbeats` without a comment saying why, and never `0`; editing a frozen file; `native_decide`, `decide
+  +native`, `Lean.ofReduceBool`, `Lean.trustCompiler` (unless the user allows them).
 - **Everywhere except `QS/Tests/`:** `implemented_by`, `extern`, `unsafe`; our own metaprograms (`run_cmd`,
   `run_tac`, `elab`, `macro`, `syntax`, `simproc`, `initialize`, elaborator attributes) and notation (`notation`,
   `infix`, `prefix`, `postfix`).

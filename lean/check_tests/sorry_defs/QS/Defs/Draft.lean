@@ -1,4 +1,8 @@
-import QS.Defs.Toy
+module
+
+public import QS.Defs.Toy
+
+@[expose] public section
 
 namespace QS
 

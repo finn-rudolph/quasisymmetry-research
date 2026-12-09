@@ -243,6 +243,8 @@ def forbidden(root, files):
         raw = read(os.path.join(root, rel))
         s = strip_lean(raw)
         slines, rlines = s.split("\n"), raw.split("\n")
+        if cls != "root" and not re.match(r"\s*module\b", s):
+            hits.append("%s:1: not a module: its first line must be `module` (lean/README.md, Modules)" % rel)
         for ln, line in enumerate(slines, 1):
             for rx, dirs, msg in RULES:
                 if cls in dirs and rx.search(line):

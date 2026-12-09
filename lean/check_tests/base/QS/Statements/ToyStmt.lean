@@ -1,4 +1,8 @@
-import QS.Defs.Draft
+module
+
+public import QS.Defs.Draft
+
+@[expose] public section
 
 namespace QS
 

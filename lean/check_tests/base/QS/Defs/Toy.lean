@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Basic
+module
+
+public import Mathlib.Data.Nat.Basic
 
 /-! Toy definitions for the self-test of check.sh. A comment with sorry, axiom and #exit in it. -/
+
+@[expose] public section
 
 namespace QS
 

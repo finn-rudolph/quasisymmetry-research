@@ -1,3 +1,5 @@
+module
+
 import QS.Defs.Toy
 
 /-! Tests may use metaprograms and #eval. -/

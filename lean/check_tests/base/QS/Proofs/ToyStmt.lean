@@ -1,4 +1,8 @@
-import QS.Statements.ToyStmt
+module
+
+public import QS.Statements.ToyStmt
+
+public section
 
 namespace QS
 
