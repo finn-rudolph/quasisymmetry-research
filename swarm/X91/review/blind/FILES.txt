@@ -1,0 +1,23 @@
+Blind packet: the files asked for, every project file they import, comments removed.
+
+Asked for:
+  QS/Statements/TStar4.lean
+  QS/Statements/TStar4Proper.lean
+  QS/Statements/TStar4RowsOnly.lean
+  QS/Data/TStar4.lean
+Project files (all):
+  QS/Data/TStar4.lean
+  QS/Defs/TStarChart.lean
+  QS/Defs/TStarSystem.lean
+  QS/Defs/TStarTerms.lean
+  QS/Statements/TStar4.lean
+  QS/Statements/TStar4Proper.lean
+  QS/Statements/TStar4RowsOnly.lean
+Mathlib modules imported:
+  Mathlib.Algebra.Algebra.Rat
+  Mathlib.Algebra.BigOperators.Group.List.Basic
+  Mathlib.Algebra.MvPolynomial.Derivation
+  Mathlib.Basic.Complex.Basic
+  Mathlib.Data.Fin.VecNotation
+  Mathlib.RingTheory.Ideal.Quotient.Operations
+  Mathlib.Tactic.Ring
