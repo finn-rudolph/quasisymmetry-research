@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 11:13.
+10:26 on 272597c. Written 9 Dec 11:18.
 
 ## Aim of round 19
 
@@ -18,9 +18,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   physicists care about?) ENDED 11:04: yes, a strong form; report in `rounds/R19/N_to_physics.md`; the user: `N.md`
   stays as it is. FROZEN 11:13 (the user's go): the seven (N) rows, sha256 in the register; check PASS. Worktrees X92,
   X92eq, M168, M168eq removed (copies in `swarm/X92/review/`, `swarm/M168/review/`).
-- **X90** SUPERSEDED: its worktree `~/Code/mhd_wt/X90` keeps the uncommitted module conversion the user wanted to
-  read (moot now; also `scratch/X90/modules.patch`): remove it on the user's word.
-- **X91** (merged): freeze its eight careful rows next (asked the user); then remove its worktree.
+- **X91** (T*_4): FROZEN 11:18 (the user's go), eight rows. All 15 register rows are frozen. Worktrees X90 (the module
+  diff in `scratch/X90/modules.patch`) and X91 removed; no Lean worktree left. English texts stay out of the checker
+  (the user, 9 Dec: no hash of `lean/statements/*.md`).
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
