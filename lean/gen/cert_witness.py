@@ -188,6 +188,16 @@ noncomputable section
                "def carry : List (CPoly × CPoly) :=\n"
                "  [([(Int.ofNat (nat_lit 1), nat_lit 250)], [(Int.ofNat (nat_lit 1), nat_lit 10)]),\n"
                "   ([(Int.negSucc (nat_lit 0), nat_lit 0)], [(Int.ofNat (nat_lit 1), nat_lit 260)])]")
+    # M167's ctl_carry itself, its own codes (swarm/M167/review/controls.py l. 46-49): t, c, d at bias 16
+    x, qc = 10 + (16 << 8) + (16 << 16), 250 + (16 << 8) + (16 << 16)  # X = t^-6, q = t^234
+    y, rc = 3 + (17 << 8) + (16 << 16), 1 + (16 << 8) + (16 << 16)     # Y = t^-13 c, r = -t^-15
+    ctl = [([(1, qc)], [(1, x)]), ([(-1, rc)], [(1, y)])]
+    assert qc + x == rc + y and not cf.check_sum(ctl)
+    out.append("/-- M167's `ctl_carry` with its own codes (`swarm/M167/review/controls.py` l. 46-49): t, c, d stored\n"
+               "with exponent + 16; q = t^234, X = t^-6, r = -t^-15, Y = t^-13 c; the codes of q X and r Y coincide. -/\n"
+               "def ctl_carry : List (CPoly × CPoly) :=\n"
+               f"  [([(Int.ofNat (nat_lit 1), nat_lit {qc})], [(Int.ofNat (nat_lit 1), nat_lit {x})]),\n"
+               f"   ([(Int.negSucc (nat_lit 0), nat_lit {rc})], [(Int.ofNat (nat_lit 1), nat_lit {y})])]")
     # 3. a derivation step: D of the first 30 terms of R1 (code order), depth 1 -> 2, delta = sigma * D
     r1 = sorted(R["R1_W12"].items(), key=lambda kv: cf.code(kv[0], 1))
     f = dict(r1[:30])

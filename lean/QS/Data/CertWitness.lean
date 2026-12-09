@@ -196,6 +196,12 @@ def carry : List (CPoly × CPoly) :=
   [([(Int.ofNat (nat_lit 1), nat_lit 250)], [(Int.ofNat (nat_lit 1), nat_lit 10)]),
    ([(Int.negSucc (nat_lit 0), nat_lit 0)], [(Int.ofNat (nat_lit 1), nat_lit 260)])]
 
+/-- M167's `ctl_carry` with its own codes (`swarm/M167/review/controls.py` l. 46-49): t, c, d stored
+with exponent + 16; q = t^234, X = t^-6, r = -t^-15, Y = t^-13 c; the codes of q X and r Y coincide. -/
+def ctl_carry : List (CPoly × CPoly) :=
+  [([(Int.ofNat (nat_lit 1), nat_lit 1052922)], [(Int.ofNat (nat_lit 1), nat_lit 1052682)]),
+   ([(Int.negSucc (nat_lit 0), nat_lit 1052673)], [(Int.ofNat (nat_lit 1), nat_lit 1052931)])]
+
 /-- The bias code (tcd)^16 at depth 1. -/
 def d30_B : ℕ := nat_lit 1052688
 
