@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:37.
+10:26 on 272597c. Written 9 Dec 18:42.
 
 ## Aim of round 19
 
@@ -18,9 +18,10 @@ independent lanes never get it.
   queued; collect with `cluster_out.py M173/p2_big <jobs>`; a late result goes to a referee before use.
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as
   proposed). Worktrees `~/Code/mhd_wt/<ID>`. At each end: referee per tier, merge, freeze.
-  - M174 K2 ENDED 18:17; its referee (Opus, careful for the place lemma and `Places`, light for the rest) RUNNING
-    from 18:18, cores 8-11, 2 GB. Germs (for M176): `Places` carries over to divisors, the curve leaves need a germ
-    form (M174 result.md §9).
+  - M174 K2 ENDED 18:17; REVIEWED (careful: the place lemma and `Places` FAITHFUL; `CurvePoleCells` needs edit 1,
+    X = 2 h_F L; edits 2, 3 new witnesses). The user allowed the referee to edit the lane's files (9 Dec); it is
+    applying edits 1-3 and rerunning the check. Then merge, freeze. Ambiguities A1-A6 taken as recommended. For the
+    round's close: the zero-constant invariant curve on which the four rows vanish (M174 REVIEW §3, §8).
   - M175 H: reviewed (all FAITHFUL, careful `GenuineRows` included), merged, frozen. For H's proof lanes: prove
     `Hierarchy`, `LevelTwo`, `ProfileRelation`, `ChartIdentities` (its four row identities), `QZeroJets`;
     `GenuineRows` is off that path. Its notes are in (the user, 9 Dec): `lean/README.md` (tests, `meta import`,
@@ -32,8 +33,8 @@ independent lanes never get it.
   - X97 C2 ENDED 18:33 (9 min); its light referee (Opus) RUNNING from 18:33, cores 0-1, 3 GB.
 - **M176** ENDED 18:26 (b400eeac in place form with a proof; one step CLAIM: cell (ii) of the curve classification
   for germs; 5(b3) off the route; K4 sheet `swarm/M176/K4_sheet.md`). Its referee (Opus, `rules/REFEREE.md`)
-  RUNNING from 18:27, cores 2-3, 1 GB. Then: K4's statements from the sheet, and K2's germ statements (IsGerm,
-  PlaceLeaf, G1, G2; after M174's review freezes `Places`): two lanes, to agree with the user.
+  RUNNING from 18:27, cores 2-3, 1 GB. Then X98 (the user, 9 Dec): one Astra lane, light, for K4's statements from
+  the sheet and K2's germ statements (IsGerm, PlaceLeaf, G1, G2), after M176's review and M174's freeze.
 - **Queue** (4-lane limit, 9 GB): the checkers for kinds 10, 11 after M174's review freezes `Places`
   (`TStarGradings` frozen); kinds 7, 8 in M173's forms after its review; kind 12 needs a fan format (a design lane);
   K4's statements after M176; proof lanes (the user's go on which, tomorrow's Codex limits).

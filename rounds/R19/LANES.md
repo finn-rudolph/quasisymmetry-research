@@ -55,6 +55,10 @@ forms follow through Weyl's lemma (a C^1 field with curl B = div B = 0 is C^inf)
 - For R19's merge: eb941ee0 and dc6ef8d6 (disputed 9 Dec): M172 REVIEW's note ("Relation to the graph"); dc6ef8d6's
   commit pointer 4534478 moves to 3357330; FORMAT_M155 §3 (l. 59-62) omits `define` (M172 REVIEW).
 
+- For R19's merge: an exact invariant curve at all fourteen constants zero on which the four rows vanish (type (ii)
+  pole over t = 0, x ≡ 0): the guard δ·h_F ≠ 0 of `TCurve` and (T*) cannot be dropped at k = 0 (M174 REVIEW §3, §8;
+  checked by the referee only).
+
 ## Next lanes
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
