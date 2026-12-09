@@ -21,7 +21,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **X91** (T*_4): FROZEN 11:18 (the user's go), eight rows. All 15 register rows are frozen. Worktrees X90 (the module
   diff in `scratch/X90/modules.patch`) and X91 removed; no Lean worktree left. English texts stay out of the checker
   (the user, 9 Dec: no hash of `lean/statements/*.md`).
-- **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). The user 12:4x: node a221f893 added (7755989);
+- **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). On the user's go (9 Dec): node a221f893 added (7755989);
   T1, T2 launched. Round-close item: the stale lines of `statements/N_proof_nodes.md` S5 lists (LANES, S5).
 - **M170** (T1, the core's parts) and **M171** (T2, the pair and axis layer) RUNNING since 12:48, Fable xhigh,
   cores 0-3 / 4-7, 5 GB each (the user: "give them 5GB each; tell them to say outright if they don't have enough
