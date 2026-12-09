@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 20:22.
+10:26 on 272597c. Written 8 Dec 20:31.
 
 ## Aim of round 19
 
@@ -22,8 +22,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   statements). Toolchain installed (HOWTO, Lean).
 - **Lean rule writer** ENDED 19:44 (`rounds/R19/lean_rules/ASSESSMENT.md`). **Lean rules author** (the user, 20:21):
   Opus xhigh, cores 0-7, drafts in `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md); report to the user,
-  commit. Open for the user: which (N) (M156's C^6 one-point form suggested), eight-row (T*) or (T*_4), witness proofs
-  in R19; moving the drafts into `rules/`.
+  commit. Open for the user: which (N) (M156's C^6 one-point form suggested), eight-row (T*) or (T*_4); moving the
+  drafts into `rules/`.
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
   affected; corrections for the merge in R19's LANES.md. Cluster: w3 at 65521 no answer (60 GB); w3 at 65519 (32250332)
   running (preempted 4 times; restart 4 from 17:34, 50 GB at 19:36): when it ends, `cluster_out.py M166/w3 32250328 32250332`, copy `genrank4_*.txt`, OUT row; only an answer
@@ -48,6 +48,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - Lean reviews (8 Dec 20:21): (N) and its definitions get very careful reviews; for every other statement the user
   says whether it wants a careful one (e.g. the loop identity, (T)); not too pedantic. Lean agents may run in 12 h
   cluster jobs on mit_normal (not preempted); elan, Mathlib and the agents are not on the cluster yet.
+- Lean (8 Dec 20:31): small proofs (witnesses of the definitions) are allowed in R19; the Lean project is
+  `lean/` at the repository root (created, 4e8e4b7; HOWTO, Lean).
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes (S4-1 to S4-6 from S4's strategy; M151-a, M166-a, T-a parked or
   tooling). Parked elsewhere: M141's follow-ups; pressure candidates (`rounds/R16/LANES.md`).
 
