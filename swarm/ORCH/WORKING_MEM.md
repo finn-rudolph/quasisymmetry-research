@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 17:47.
+10:26 on 272597c. Written 9 Dec 17:45.
 
 ## Aim of round 19
 
@@ -18,10 +18,10 @@ independent lanes never get it.
   user; its format recommendation feeds track C (kinds 7, 8).
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as proposed):
   M174 K2 (Fable, cores 8-11, 2 GB, 4 h from 17:20), M175 H (Fable, cores 12-15, 2 GB, 4 h from 17:20). X95 K3
-  (Astra) ENDED 17:43; its light referee (Opus) RUNNING from 17:46, cores 0-1, 2 GB; then merge and freeze. Worktrees `~/Code/mhd_wt/<ID>`.
+  (Astra) ENDED 17:43; its light referee (Opus) RUNNING from 17:44, cores 0-1, 2 GB; then merge and freeze. Worktrees `~/Code/mhd_wt/<ID>`.
   At each end: referee per tier (M174, M175 careful for b3997828, 9229f3d5, light for the rest; X95 light), freeze.
 - **Queue** (4-lane limit, 9 GB): M176 (K4's research lane, the user's go) has X95's slot: its brief writer RUNNING from
-  17:46 (Opus, cores 2-3, 1 GB); read the brief critically, then launch (Opus, 3 h). Next: X96 C2 (`EightRowsAreFour`, data #8; Astra, light; after M173 for memory);
+  17:44 (Opus, cores 2-3, 1 GB); read the brief critically, then launch (Opus, 3 h). Next: X96 C2 (`EightRowsAreFour`, data #8; Astra, light; after M173 for memory);
   X97 `QS.TopInputs` (Astra, light; before C2 if a slot frees before M173 ends); K4's statements after M176; the checkers for kinds 10, 11 after M174 and X95 freeze `Places` and
   `TStarGradings` (their conclusions use them); kind 12 needs a fan format (a design lane); kinds 7, 8 after M173.
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
