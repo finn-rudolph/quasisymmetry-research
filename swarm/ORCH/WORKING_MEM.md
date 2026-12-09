@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 19:54.
+10:26 on 272597c. Written 8 Dec 20:22.
 
 ## Aim of round 19
 
@@ -20,7 +20,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 
   Also open: whether R19's "no proofs" allows tests of definitions and the sorry-skeleton ((N) from the four interface
   statements). Toolchain installed (HOWTO, Lean).
-- **Lean rule writer** ENDED 19:44 (`rounds/R19/lean_rules/ASSESSMENT.md`). **Lean rules author** (the user, 19:53):
+- **Lean rule writer** ENDED 19:44 (`rounds/R19/lean_rules/ASSESSMENT.md`). **Lean rules author** (the user, 20:21):
   Opus xhigh, cores 0-7, drafts in `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md); report to the user,
   commit. Open for the user: which (N) (M156's C^6 one-point form suggested), eight-row (T*) or (T*_4), witness proofs
   in R19; moving the drafts into `rules/`.
@@ -45,7 +45,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - Cluster (8 Dec): use it freely, but it has limits and must not replace thinking by giant jobs; every job has a stated
   purpose and a guessed size.
 - (T0) (8 Dec 14:03): no larger rerun of M166/w2; formalize the existing proof of (T); (T0) parked as candidate M166-a.
-- Lean reviews (8 Dec 19:53): (N) and its definitions get very careful reviews; for every other statement the user
+- Lean reviews (8 Dec 20:21): (N) and its definitions get very careful reviews; for every other statement the user
   says whether it wants a careful one (e.g. the loop identity, (T)); not too pedantic. Lean agents may run in 12 h
   cluster jobs on mit_normal (not preempted); elan, Mathlib and the agents are not on the cluster yet.
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes (S4-1 to S4-6 from S4's strategy; M151-a, M166-a, T-a parked or
