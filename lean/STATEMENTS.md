@@ -31,13 +31,13 @@ The user's decisions that bear on the rows (8 Dec):
 
 | file | declarations | source | review | state | sha256 |
 |---|---|---|---|---|---|
-| `QS/Defs/Space.lean` | `QS.E3` and the vector calculus (N) needs | `lean/README.md`, Conventions; (N) [2f15dd88], `statements/N_closed_axis.md` | careful (N) | planned (X92) | |
-| `QS/Defs/Curves.lean` | closed embedded C^1 curves (periodic, injective on a period, nonvanishing derivative) | `lean/README.md`, Conventions (Curves); (N) [2f15dd88] | careful (N) | planned (X92) | |
-| `QS/Defs/Pairs.lean` | the pairs (B, u) of (N) along a closed curve (B C^k, u C^1); the ellipticity of the curve at one point | (N) [2f15dd88] (`swarm/M126/BRIEF.md`); `swarm/M156/composition.tex` §0-2 (the one-point form) | careful (N) | planned (X92) | |
-| `QS/Statements/N.lean` | `QS.N` | (N) [2f15dd88] in the one-point form of M156's Corollary 2 (`swarm/M156/composition.tex`), with B C^∞ and u C^1 (the user, 8 Dec) | careful (N) | planned (X92) | |
-| `QS/Statements/N_witness_pair.lean` | `QS.N_witness_pair` | witness (`rules/lean/STATEMENT_LANE.md`): every hypothesis of (N) but ellipticity can be met | careful (N) | planned (X92) | |
-| `QS/Statements/N_witness_elliptic.lean` | `QS.N_witness_elliptic` | witness: the ellipticity condition can hold (for a pair that drops another hypothesis of (N); which one: the lane's) | careful (N) | planned (X92) | |
-| `QS/Statements/N_witness_elliptic_vacuum.lean` | `QS.N_witness_elliptic_vacuum` | witness (the user, 8 Dec): ellipticity at a point of the curve for B C^∞ and every pair condition but [u, B] = 0 | careful (N) | planned (X92) | |
+| `QS/Defs/Space.lean` | `QS.E3`, `QS.E3.cross`, `partialCoord`, `div`, `curl` | `lean/README.md`, Conventions; (N) [2f15dd88], `statements/N_closed_axis.md` | careful (N) | draft X92 | |
+| `QS/Defs/Curves.lean` | `QS.ClosedCurve`, `ClosedCurve.tangentLine`, `ClosedCurve.normalPlane` | `lean/README.md`, Conventions (Curves); (N) [2f15dd88] | careful (N) | draft X92 | |
+| `QS/Defs/Pairs.lean` | `QS.PairConditions`, `QS.IsPair`, `QS.axisBeta`, `QS.EllipticAt` | (N) [2f15dd88] (`swarm/M126/BRIEF.md`); `swarm/M156/composition.tex` §0-2 (the one-point form) | careful (N) | draft X92 | |
+| `QS/Statements/N.lean` | `QS.N` | (N) [2f15dd88] in the one-point form of M156's Corollary 2 (`swarm/M156/composition.tex`), with B C^∞ and u C^1 (the user, 8 Dec) | careful (N) | draft X92 | |
+| `QS/Statements/N_witness_pair.lean` | `QS.N_witness_pair` | witness (`rules/lean/STATEMENT_LANE.md`): every hypothesis of (N) but ellipticity can be met | careful (N) | draft X92 | |
+| `QS/Statements/N_witness_elliptic.lean` | `QS.N_witness_elliptic` | `swarm/X92/BRIEF.md`, ellipticity witness with the curl equation dropped | careful (N) | draft X92 | |
+| `QS/Statements/N_witness_elliptic_vacuum.lean` | `QS.N_witness_elliptic_vacuum` | witness (the user, 8 Dec): ellipticity at a point of the curve for B C^∞ and every pair condition but [u, B] = 0 | careful (N) | draft X92 | |
 | `QS/Statements/TStar4.lean` | `QS.TStar4` | (T*_4) in ideal form: `statements/N_proof_nodes.md` §4-5 with rows 0-3 (`swarm/M163/lane/result.md` Theorem A), at δ h_F ≠ 0; `rounds/R19/strategy/strategy.tex` §Axioms first, item 1 | careful (the user, 8 Dec) | reviewed 8 Dec, FAITHFUL, `swarm/X91/REVIEW_1.md`; freeze next; English text `lean/statements/TStar4.md` reviewed 9 Dec (`swarm/X91/REVIEW.md`) | |
 | `QS/Defs/TStarChart.lean` | `QS.TStar.Coord`, `ChartRing`, `coord`, `chartDerivation` and its projection formulas | `statements/N_proof_nodes.md` §4, Laurent chart and derivation | careful (the user, 8 Dec) | reviewed 8 Dec, FAITHFUL, `swarm/X91/REVIEW_1.md`; freeze next | |
 | `QS/Defs/TStarTerms.lean` | `QS.TStar.Constants`, `symbols`, `TermTable`, `factors`, `TermTable.numerator`, `TermTable.eval` | `statements/N_proof_nodes.md` §4 and `swarm/M146/attach/rows/README.md`, fixed constants and sparse Laurent data | careful (the user, 8 Dec) | reviewed 8 Dec, FAITHFUL, `swarm/X91/REVIEW_1.md`; freeze next | |
