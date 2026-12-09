@@ -58,6 +58,6 @@ What has to exist before the first Lean lane, and before the first cluster lane.
 ## Decisions for the user
 
 - Open: which version of (N); the eight-row (T*) or the four-row (T*_4). The first lane needs only the first.
-- To confirm: the user reads (N) (with `N_for_the_user.md`) before it is frozen; the credentials and the push key
+- To confirm: the user reads (N) before it is frozen; the credentials and the push key
   on the cluster.
 - Decided (8 Dec): small proofs in R19, for the witnesses; `lean/` at the repository root.

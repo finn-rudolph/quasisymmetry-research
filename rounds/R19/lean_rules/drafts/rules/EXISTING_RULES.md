@@ -21,7 +21,7 @@ Rules: `rules/lean/`; the project's conventions and its check: `lean/README.md`;
 - **Briefs** from `rules/templates/LEAN_BRIEF.md`, without a brief writer.
 - **Referees.** A careful review by the other model family than the writer. A light review takes a batch. The proof
   referee may be skipped (`rules/lean/PROOF_REFEREE.md`, last paragraph).
-- **Freezing.** On FAITHFUL (for (N), also on the user's go after reading `N_for_the_user.md`): the file's sha256
+- **Freezing.** On FAITHFUL (for (N), also on the user's go): the file's sha256
   into the register, commit. A frozen file changes only by reopening its row, with the user's go if it is careful.
 - **Merging.** Merge a Lean lane's worktree or branch only when `lean/check.sh` passes on it and the diff touches no
   frozen file.

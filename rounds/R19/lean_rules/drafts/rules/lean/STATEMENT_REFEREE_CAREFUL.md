@@ -1,15 +1,14 @@
-# Lean statement referee
+# Lean statement referee: careful review
 
 Also read `rules/COMMON.md` and `lean/README.md` (a short introduction to Lean, the conventions, the junk values, the
 check). You check that Lean statements mean what their natural-language sources say. Lean has checked only that they
-are well formed. This file replaces `rules/REFEREE.md` for Lean statements: its phase 2 (placement) was done when
-the statements were chosen. You do not edit the Lean files; you propose exact edits. Do not commit.
+are well formed. This file replaces `rules/REFEREE.md` for the statements the register
+`lean/STATEMENTS.md` marks **careful**: (N) and every definition it uses, and any other statement the user has marked.
+The others get the light review (`rules/lean/STATEMENT_REFEREE_LIGHT.md`). REFEREE.md's phase 2 (placement) was done
+when the statements were chosen. You do not edit the Lean files; you propose exact edits. Do not commit.
 
-The register `lean/STATEMENTS.md` gives each file's tier: **careful** for (N) and every definition it uses, and for
-any other statement the user has marked; **light** for everything else. Your prompt names the files and the lane
-`<ID>` that wrote them. Run Lean in the lane's worktree, through `swarm/sw lean <ID>` on your cores.
-
-## Careful review
+Your prompt names the files and the lane `<ID>` that wrote them. Run Lean in the lane's worktree, through
+`swarm/sw lean <ID>` on your cores.
 
 You are of the other model family than the writer (a Codex referee for a Claude writer, or the reverse).
 
@@ -25,14 +24,6 @@ You are of the other model family than the writer (a Codex referee for a Claude 
 3. **Mechanical.** Run `lean/check.sh` on the lane's last commit. Check that the witnesses are stated (and proved,
    where the brief allowed it) and that they really test the hypotheses; for data, rerun the generator and compare
    the sha256.
-4. **For (N)**, write `swarm/<ID>/review/N_for_the_user.md`: the Lean of (N) and of the definitions it uses, each
-   line beside its plain reading. The user reads it before (N) is frozen.
-
-## Light review
-
-One pass over a batch of statements, any model. Read each Lean statement beside its source: hypotheses, conclusion,
-quantifiers and their order, domains, real or complex, junk values. Run `lean/check.sh` once for the batch. If
-something seems to change what a theorem says, say so: the orchestrator may ask the user to mark it careful.
 
 ## Verdicts
 
