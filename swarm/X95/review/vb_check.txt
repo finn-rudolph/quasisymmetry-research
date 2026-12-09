@@ -1,0 +1,16 @@
+part 2 (field degree bound and velocity-leading field, all 14 constants random): done
+seed R0_Xi: rows 0..2 built, sizes [768, 2762, 8992]
+seed R1_W12: rows 3..5 built, sizes [2902, 9189, 25894]
+seed R2_W21: rows 6..8 built, sizes [2895, 9188, 25890]
+row 0: max velocity degree 4 (nominal 4), top 32 terms, constants in the top: ['omF']
+row 1: max velocity degree 5 (nominal 5), top 62 terms, constants in the top: ['omF']
+row 2: max velocity degree 6 (nominal 6), top 105 terms, constants in the top: ['omF']
+row 3: max velocity degree 5 (nominal 5), top 66 terms, constants in the top: ['omF']
+row 4: max velocity degree 6 (nominal 6), top 115 terms, constants in the top: ['omF']
+row 5: max velocity degree 7 (nominal 7), top 186 terms, constants in the top: ['omF']
+row 6: max velocity degree 5 (nominal 5), top 66 terms, constants in the top: ['omF']
+row 7: max velocity degree 6 (nominal 6), top 115 terms, constants in the top: ['omF']
+row 8: max velocity degree 7 (nominal 7), top 186 terms, constants in the top: ['omF']
+part 3 (top = unit * b_i(a,u,v,eta,G), all 14 constants random incl. dl, hF): done
+part 4 spot checks (face 0 on a=0, conics): done
+ALL PASS

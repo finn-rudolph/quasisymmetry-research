@@ -1,0 +1,7 @@
+$ SW_CORES=0-1 SW_MEM_GB=2 swarm/sw run X95 <scratchpad>/rerun_gen.py ~/Code/mhd_wt/X95 <scratchpad>/x95gen   (tail)
+R4_H13: all 9382 Laurent coefficients agree
+R5_H22: all 8720 Laurent coefficients agree
+R6_H31: all 9409 Laurent coefficients agree
+R7_H40: all 9443 Laurent coefficients agree
+lean/QS/Data/TStarUpperCoefficients.lean 41720d34fc71e8a0cc660c409a0b004b91f4ff628204167775b06b15f4e5053f matches committed
+lean/QS/Tests/TStarUpperCoefficients.lean 917036c8d0d85614f1c08f1802e6c0fe8d3986d53cccb8751055d28e38ca0899 matches committed

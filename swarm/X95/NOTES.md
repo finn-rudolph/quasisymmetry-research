@@ -1,0 +1,2 @@
+STATUS 17:43 | now: complete | since last: seven K3 statements, proved profile witness, full project check passed at 2 GB | next: light review
+The result, source choices, exceptional order-12 directions and scope are in result.md. Lean commit 64b154a. check.txt records the full check outcome and exact reconstruction of the 36,954 upper-row coefficients. The 17:25 inbox item was read. The sandbox mounts the shared worktree index read-only for swarm/sw, so the required commits use the approved git commands on branch X95.

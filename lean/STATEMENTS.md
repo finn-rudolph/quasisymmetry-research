@@ -102,3 +102,13 @@ The user's decisions that bear on the rows (8 Dec):
 | `QS/Statements/CertBranch_witness_steps.lean` | `QS.CertBranch_witness_steps` | `lean/statements/CertBranchSound.md`, Witnesses 2–5, acceptance | light (brief X93) | frozen 9 Dec, `swarm/X93/REVIEW.md` | dc233ff7bbaa8fa153b3465bbf822a3ac936ce7a7f7ead6cb7faa29f83d91fa6 |
 | `QS/Statements/CertBranch_witness_controls.lean` | `QS.CertBranch_witness_controls` | `lean/statements/CertBranchSound.md`, Witnesses 2–5, rejection | light (brief X93) | frozen 9 Dec, `swarm/X93/REVIEW.md` | f2d9514c526b35317b45f51d102753ec022f058d377f51262f96c078d8d83f01 |
 | `QS/Statements/CertBranch_witness_point.lean` | `QS.CertBranch_witness_point` | `lean/statements/CertBranchSound.md`, Witness 5 (the accepted pointed rational branch) | light (brief X93) | frozen 9 Dec, `swarm/X93/REVIEW.md` | 763468c21741b53285a682d7d717c05726d20db875ad24a60dfff3a1a7e07f9a |
+| `QS/Defs/TStarGradings.lean` | `QS.TStar.positions`, `positionField`, `DominatesPositions`, `chargedRow`, `nineRowIdeal`, and `Grading` (universal rows, weights, homogenization and first layer at q) | R19 formalization plan, definitions #10, N_proof_nodes §4 (R2), (R5), M165 n0.tex §§1, 3, 8, M162 q.md §6 | light | draft X95 | |
+| `QS/Data/TStarUpperCoefficients.lean` | `QS.TStar.UpperSeed.coefficients` and its tables | `SW_CORES=0-3 SW_MEM_GB=2 swarm/sw run X95 lean/gen/tstar_gradings.py` from M163’s verified syzygy_coeffs.txt, sha256 41720d34fc71e8a0cc660c409a0b004b91f4ff628204167775b06b15f4e5053f | light | draft X95 | |
+| `QS/Statements/ThreefoldDimension.lean` | `QS.ThreefoldDimension` | bd5c8b3e, X88 proof.md §§4–5, M160 REVIEW 5 | light | draft X95 | |
+| `QS/Statements/VelocityBoundary.lean` | `QS.VelocityBoundary` | beca9ab9, N_proof_nodes §4 (R5), M160 REVIEW 3, M165 Lemma 4 | light | draft X95 | |
+| `QS/Statements/ThreefoldDominance.lean` | `QS.ThreefoldDominance` | 5d4db2d5, M160 result.md §3, M148 §§1–4 | light | draft X95 | |
+| `QS/Statements/NineRowsGenericFibre.lean` | `QS.NineRowsGenericFibre` | fa81b4a3, M165 n0.tex Theorem 1 and C1–C8 | light | draft X95 | |
+| `QS/Statements/CollisionBoundaryOrders.lean` | `QS.CollisionBoundaryOrders` | 80f59c90, M165 n0.tex Lemma 12 and REVIEW 3 | light | draft X95 | |
+| `QS/Statements/RadialDepths.lean` | `QS.RadialDepths` | 0d40f6e8, M159 REVIEW 1, M162 REVIEW A1 | light | draft X95 | |
+| `QS/Statements/CollisionFirstLayer.lean` | `QS.CollisionFirstLayer` | 1955b97f, M162 q.md §6 and REVIEW A2–A3 | light | draft X95 | |
+| `QS/Statements/CollisionProfiles_witness.lean` | `QS.CollisionProfiles_witness` | guard and collision-parameter witness for M165 Lemma 12 and M162 Q1 | light | draft X95 | |
