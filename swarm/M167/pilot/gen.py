@@ -358,10 +358,6 @@ def jets_chunked(limit=60000, ngroups=3):
         assert sc == 1
         h, j = nm[0], int(nm[1])
         if (h, j) in needed:
-            cuts, cur, acc = [], [], 0
-            for t in terms:
-                ex = None
-                cur.append(t)
             # chunk by D products, in code order
             items = sorted(val[nm].items(), key=lambda kv: code(kv[0], 1))
             chunks, cur, acc = [], {}, 0

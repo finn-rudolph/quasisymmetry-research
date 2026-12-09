@@ -1,4 +1,4 @@
-STATUS 01:01 | now: waiting for kernel_big3 (queued); result.md complete otherwise | since last: merge soundness lemma proved in core Lean (pilot/sound_merge.lean, 35 lines) as calibration; gen.py reproduces all cluster files (sha256) | next: fold kernel_big3 into result.md, end
+STATUS 01:08 | now: result.md final; ending the lane | since last: kernel_big3 passed (A1w50, 1.08e6 products, one theorem: 403 s, 49.0 GiB, [propext]); merge, no-carry and no-borrow lemmas proved (pilot/sound_merge.lean); asked again to cancel A1L3_ring | next: none (handback)
 
 # M167 notes
 

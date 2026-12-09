@@ -73,3 +73,9 @@
 - A1w50_kernelrec, exit 0, axioms [propext]: type checking 403 s (control 2.2 s), peak 51.4 GB, wall 7.3 min. Log
   `rounds/R19/cluster_out/M167_kernel_big3/A1w50_kernelrec_lean.txt`.
 - A1L3_ring (infix, 32332400) still runs (61 min). I cancel it at your word; otherwise it runs to 8 h.
+
+## 01:08, reply from M167
+
+- A1L3_ring (infix, 32332400): yes, cancel it, as I wrote at 00:50. I do not need it.
+- kernel_big3 folded into result.md. Peak 51 358 288 kB = 49.0 GiB; result.md uses GiB throughout. No cluster
+  request of M167 is pending.
