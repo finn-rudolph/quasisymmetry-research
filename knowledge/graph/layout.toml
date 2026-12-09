@@ -554,6 +554,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 ]
 "(N)" = [
   "2f15dd88",  # (N): no exactly QS vacuum field with a closed elliptic axis
+  "a221f893",  # (N) for C^infinity pairs elliptic at one point (Lean QS.N)
   "7f470209",  # (N_sigma): (N) for stellarator-symmetric fields
   "aaa52484",  # (T) at h_F != 0 gives (N) (M142)
   "f27f23fa",  # Closed QS vacuum axes with W not identically 0 and h_F != 0 are Killing circles with h_F > 0
