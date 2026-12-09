@@ -1,4 +1,4 @@
-STATUS 18:15 | now: final check and hand-back | since last: PlaceInduced added (D extends uniquely); result.md written (21 statements, readings, witnesses not proved, the paragraph on germs for M176); INBOX 17:58 answered in result.md §9; check.sh PASS at 2 GB | next: done
+STATUS 18:17 | now: finished, handing back | since last: source quotes of PlaceLemma.md verified word for word against M152, M155, M146; final check.sh PASS at 2 GB (swarm/M174/check.txt); result.md complete | next: none (review of the 22 draft rows)
 
 # M174 notes
 

@@ -1,12 +1,12 @@
 # M174 result: places and the curve leaves (track K2), statements
 
-Lane M174 (Claude Fable 5.2), 9 Dec 2026, 17:20 to 18:15, worktree `~/Code/mhd_wt/M174`, branch `M174`, cores 8-11.
+Lane M174 (Claude Fable 5.2), 9 Dec 2026, 17:20 to 18:17, worktree `~/Code/mhd_wt/M174`, branch `M174`, cores 8-11.
 
 **Summary.** One definition file, `QS/Defs/Places.lean`, and 21 statements: the place lemma in ten statements
 and three witnesses (careful, one English text), the pole cells of [58f63063] in M158's fan form, three leaves of
 [c398917b], two leaves of [90f798f4], and the two compositions to the frozen `QS.TCurve` and `QS.TConstCurv`
 (light). Every proof in `QS/Proofs/` is `sorry`, as the brief asks; no statement was proved anywhere. The witnesses
-are stated and **not proved** (§4 says why they are not small). `lean/check.sh` passes.
+are stated and **not proved** (§4 says why they are not small). `lean/check.sh` passes (`swarm/M174/check.txt`).
 **Memory: 2 GB was enough for every check** (a statement file builds in 1 to 3 s after the frozen files are
 replayed from the copied build; the whole check takes about one minute).
 
