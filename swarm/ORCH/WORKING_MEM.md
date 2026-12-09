@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 21:41.
+10:26 on 272597c. Written 8 Dec 21:46.
 
 ## Aim of round 19
 
@@ -42,11 +42,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 
 - New lanes need the user's go before their brief writer starts; a lane whose brief writer recommends launching is
   launched without asking. Dropped and parked candidates are recorded in the rounds' `LANES.md`.
-- Models: Fable only for genuinely new, hard research questions; everything else Opus.
 - Agents run on the subscription, as tracked background tasks (not setsid/nohup, except `codex_lane.sh`). An
   independent lane that needs Python gets an environment in its own directory (HOWTO). PDFs are never committed.
-- Cluster (8 Dec): use it freely, but it has limits and must not replace thinking by giant jobs; every job has a stated
-  purpose and a guessed size.
 - (T0) (8 Dec 14:03): no larger rerun of M166/w2; formalize the existing proof of (T); (T0) parked as candidate M166-a.
 - Lean reviews (8 Dec 20:21): (N) and its definitions get very careful reviews; for every other statement the user
   says whether it wants a careful one (e.g. the loop identity, (T)); not too pedantic. Lean agents may run in 12 h
@@ -67,15 +64,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 Rule suggestions:
 - COMMON.md:
   - agents cannot wait in the foreground beyond about 180 s; wait on a PID, never with a `pgrep -f` loop, which
-    matches itself (M155's lane and S4 hung so);
-  - lanes take clock times from `date` or git, never estimate.
+    matches itself (M155's lane and S4 hung so).
 - INDEPENDENT_LANE.md: save cited outputs as `.txt` (`.gitignore` ignores `*.out`, `*.log`, `*.pkl`).
 - BRIEF_INDEPENDENT.md: allow an "origin" section in a statement when the problem asks for natural terms.
 - REFEREE.md:
   - number every verdict;
   - for conceptual or independent lanes, assess how the results can make (N)'s proof simpler and more conceptual,
     with concrete proposals, not mainly novelty (the user on M163's referee).
-- ORCH.md: the Models wording.
 - CLUSTER.md: the scratch file-count limit.
 - RECORD.md: the grade source for paused lanes and late cluster results.
 
@@ -108,11 +103,6 @@ Rule suggestions:
 
 ## Notes
 
-- Take every time from `date` or git, never estimate.
-- The user edits drafts on GitHub: `git fetch` before committing there. `origin` pushes to GitHub, then GitLab; a
-  rejected push can still update one of them (8 Dec: repaired by a merge commit, no force push).
-- Before launching a lane, check the reviews that landed since its brief writer started.
 - Agent prompts: tell agents to wait on a PID, never with `pgrep -f`; check a stuck agent's wait loops (`pgrep -x
   sleep`, their parents) before anything else.
 - Next free IDs: M167 (Claude), X90 (Codex), S5 (strategy agents), Q4 (checking agents).
-- `import Mathlib` peaks at 6.8 GB. Check `free -g` before giving memory shares.

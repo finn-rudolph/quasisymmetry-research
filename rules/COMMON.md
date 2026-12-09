@@ -69,6 +69,7 @@ not only a second solver of the same system.
 - Every computation runs through `swarm/sw run <ID> script.py [args]` (3 GB and 15 min by default; `SW_TIMEOUT=<s>` up
   to an hour, `SW_MEM_GB=<n>` for more memory; check `free -g`). One heavy process at a time. A process killed for
   memory outside `swarm/sw run` can stop every agent's session.
+- Lean runs through `swarm/sw lean <ID> <command>`, with the same caps (`lean/README.md`).
 - Simple fixes to make a computation fit are fine (streaming cases, freeing memory). Never spend hours making the same
   computation fit: reformulate the mathematics, or send it to the cluster.
 - Kill only your own processes, by PID; never `pkill -f`.

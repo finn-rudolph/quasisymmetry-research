@@ -7,34 +7,19 @@ Drafts for the user, who edits `rules/`: what the existing files would need for 
 ```markdown
 ## Lean lanes
 
-Rules: `rules/lean/`; the project's conventions and its check: `lean/README.md`; commands: `HOWTO.md`, Lean.
+Rules: `rules/lean/`; conventions and the check: `lean/README.md`; commands: `HOWTO.md`, Lean.
 
-- **The register** `lean/STATEMENTS.md` is yours: rows for planned and written files, the user's marks, freezes.
-- **Review tiers.** Careful for (N) and every definition it uses; for any other statement only when the user marks
-  it: write the mark into the register with the date. Ask the user whether to mark a statement that will stay an
-  assumption of the final theorem, and one that a light review finds hard to read.
-- **Writers and provers.** Every statement in `lean/QS/Statements/` is written by a statement lane and proved by a
-  different lane. A step whose form must not change becomes a statement of its own, written by a statement lane.
-- **Order.** The definitions of (N) and (N) itself first, by one lane; lanes that build on them start once they are
-  frozen.
-- **Briefs** from `rules/templates/LEAN_BRIEF.md`, without a brief writer.
-- **Referees.** Careful reviews by Opus, never Codex (the user, 8 Dec). A light review takes a batch. The proof
-  referee may be skipped when `lean/check.sh` passes, no new `sorry` lemma is left and the lane reports no GAP: then
-  record the check's report.
-- **Freezing.** On FAITHFUL (for (N), also on the user's go): the file's sha256
-  into the register, commit. A frozen file changes only by reopening its row, with the user's go if it is careful.
-- **Merging.** Merge a Lean lane's worktree or branch only when `lean/check.sh` passes on it and the diff touches no
-  frozen file.
-- **Where.** On the workstation, Lean runs through `swarm/sw lean` within a memory share (the measured needs:
-  `HOWTO.md`, Lean); two Lean lanes side by side only if their shares fit. A cluster lane runs inside a 12 h job on
-  `mit_normal` (`HOWTO.md`); submit it early, the queue can take days. The 5 h time limit holds unless the user
-  extends it; the job's 12 h is the ceiling.
+- Briefs from `rules/templates/LEAN_BRIEF.md`, without a brief writer. A statement and its proof come from different
+  lanes.
+- Careful reviews (Opus) for (N), its definitions and the statements the user marks; ask the user about a statement
+  that will stay an assumption of the final theorem. Light reviews, in batches, for the rest. Skip the proof referee
+  when the check passes, no new `sorry` lemma is left and the lane reports no GAP.
+- The register `lean/STATEMENTS.md` is yours. On FAITHFUL, write the file's sha256 into its row; for (N) only with
+  the user's go. A frozen careful row is reopened only with the user's go.
+- Merge a Lean lane's worktree only when `lean/check.sh` passes and no frozen file changed.
 ```
 
-## `rules/COMMON.md`, "Running code on the workstation"
-
-After "Every computation runs through `swarm/sw run` ...": "Lean runs through `swarm/sw lean <ID> <command>`, with the
-same caps (`lean/README.md`)."
+## `rules/COMMON.md`, "Running code on the workstation": done (8 Dec)
 
 ## `rules/CLUSTER.md`, "Partitions and limits"
 

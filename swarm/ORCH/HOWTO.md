@@ -183,7 +183,7 @@ Details and limits: `rules/CLUSTER.md`.
     (charged to `swarm.slice` once that run's scope has ended) are free for the next. So a lane's second build is fast
     under a small share, while the slice's 9 GB caps everyone's cache together.
   - So: a Lean lane on (N)'s definitions runs with a share of 2-3 GB; `import Mathlib` needs about 7 GB (or 4 GB,
-    slowly). Give shares from `free -g`.
+    slowly).
 - **Worktree for a Lean lane** (tested 8 Dec in a fresh worktree without network, `unshare -rn`: `cache get` found
   every file, and a file importing `PiL2` built under 2 GB in 98 s, the new copies not yet in the page cache; `sw
   lean` there ran in the worktree's `lean/` on the cores of the main checkout's `.state` file): after `git worktree
