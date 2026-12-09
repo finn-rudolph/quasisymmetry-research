@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 09:07.
+10:26 on 272597c. Written 9 Dec 09:22.
 
 ## Aim of round 19
 
@@ -13,10 +13,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean statements: their states live in `lean/STATEMENTS.md`** (on branch `swarm`, the record: draft, review,
   reviewed, frozen; rows of unmerged lanes end in `branch <lane>, not merged` and what the merge waits for). Keep
   them current there, never here. The module convention is in `lean/README.md`, Modules (the user, 9 Dec).
-- **X90, X91 catch-up** DONE: N.md and TStar4.md written, re-checked (careful, Opus) and the referees' edits applied
-  verbatim; X91 merged again (09:07). X90's module conversion stays uncommitted in its worktree.
-- **X90**: the user reads the module diff and `QS.N`; on the user's go: commit the conversion, merge, freeze the
-  seven careful rows (CircularFields light), remove the worktree.
+- **X92** RUNNING since 09:19 (Codex astra xhigh, cores 0-3, 5 GB, 5 h, max 3 turns; worktree `~/Code/mhd_wt/X92`):
+  (N) redone in full, `N.md` first and committed before any Lean, must not read branch X90. Wait on the launcher PID
+  1330374 (background task). At its end: careful referee (Opus xhigh) of `N.md` and the Lean, plus a Lean proof that
+  X92's `QS.N` is equivalent to X90's (combine both in a scratch worktree, X90's in its own namespace); then the user
+  reads `N.md`; merge on PASS; freeze `QS.N` only with the user's go.
+- **X90** SUPERSEDED by X92 (the user, 9 Dec): branch and worktree kept unmerged as the independent check; its module
+  conversion stays uncommitted and is moot. Remove its worktree after X92's equivalence check.
 - **X91** (merged): freeze its eight careful rows next (asked the user); then remove its worktree.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
@@ -39,7 +42,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-15 free, 16-19 the orchestrator's.
+- **Cores:** 0-3 X92; 4-15 free; 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -107,4 +110,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M168 (Claude), X92 (Codex), S5 (strategy agents), Q4 (checking agents).
+- Next free IDs: M168 (Claude), X93 (Codex), S5 (strategy agents), Q4 (checking agents).
