@@ -204,8 +204,15 @@ Details and limits: `rules/CLUSTER.md`.
 - **Cluster** (installed 8 Dec on the user's go, on the login node, `~/lean/mathlib_base/install_log.txt` there): elan
   in `~/.elan` (no change to shell startup files: `export PATH=$HOME/.elan/bin:$PATH`), Lean v4.36.0, base project
   `~/lean/mathlib_base` (the local base's `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`, `MathlibBase.lean`;
-  Mathlib v4.36.0 with its cache). A project there gets its packages by `lake exe cache get` in a clone (cluster home
-  is NFS: no reflinks).
+  Mathlib v4.36.0 with its cache). Rocky 8.10 has glibc 2.28, and Lean's bundled clang needs 2.29: nothing compiles C
+  there (`lake exe cache` cannot be built: the workstation's `cache` binary, glibc 2.17, was copied into
+  `.lake/packages/mathlib/.lake/build/bin/`; run it as `lake env .lake/packages/mathlib/.lake/build/bin/cache ...`). Its
+  bundled curl hangs there in parallel mode: copy `~/.cache/mathlib/*.ltar` from the workstation (`tar | ssh`, 30 s)
+  and run `cache unpack!` (2 min). Never `cache get!` (it downloads again) and never `lake build` without
+  `--no-build` before the oleans are in place (it compiles Mathlib on the login node). Verified 8 Dec 23:30: `lake build
+  --no-build` of Mathlib modules up to date; `lake env lean` of a file importing PiL2: 64 s cold, 2.7 GB;
+  `decide +kernel` and `native_decide` work (the latter's axiom: `<name>._native.native_decide.ax_1_1`).
+  A project there: a clone, with `.lake/packages` copied or linked from the base (NFS: no reflinks).
 - **The check:** `swarm/sw lean <ID> lean/check.sh` (exit 0 pass, 1 fail, 3 unfinished); `--comparator
   [--paranoid]` at milestones (`lean/comparator.json`, written when the top theorem exists); `blind <files> -o <dir>`
   for a careful review; `selftest` after any change to the check (14 planted cases in `lean/check_tests/`, 70 s

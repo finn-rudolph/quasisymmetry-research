@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 23:23.
+10:26 on 272597c. Written 8 Dec 23:27.
 
 ## Aim of round 19
 
@@ -38,10 +38,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **M167** (Lean pilot P1) RUNNING since 23:11, Opus xhigh (Agent tool, `swarm/.state/M167.agent`), cores 8-11, 4 h
   (until 03:11), brief `swarm/M167/BRIEF.md`; cluster through requests. Tell it in its INBOX when the cluster's
   Lean install is confirmed.
-- **Cluster Lean** (the user, 8 Dec, night: install now): elan, Lean v4.36.0 in the cluster home; `lake exe cache get`
-  failed (Lean's bundled clang needs glibc 2.29, Rocky 8.10 has 2.28), so the workstation's cache binary (glibc
-  2.17) was copied and runs through `lake env`; two accidental source builds of Mathlib stopped by PID (partial
-  build files left in the home; `cache get!` overwrites them; `cluster_rm.sh` covers only scratch and pool).
+- **Cluster Lean** DONE 23:30 (the user's go): elan, Lean v4.36.0, Mathlib v4.36.0 with all oleans in the cluster
+  home (HOWTO, Lean, Cluster: the glibc and curl workarounds). Two test files `ClusterCheck*.lean` left in the base
+  project. Told M167 (INBOX). A slip: one `rm -f ~/.cache/mathlib/*.part` there outside `cluster_rm.sh` (no such
+  files existed; told the user).
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
