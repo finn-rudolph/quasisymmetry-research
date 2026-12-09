@@ -1,4 +1,4 @@
-STATUS 00:55 | now: result.md written; waiting for kernel_big3 (A1w50 with heartbeat cap 1e8) | since last: kernel_big2 clean (A2D-A4D 35-67 s, 6.8-11.8 GB); ring_big passed (ring at 22k terms prefix: 11.4 min, 18.8 GB); R7jetC chunked: 19 theorems, 231 s, peak 4.48 GB; CompPoly 10^3: data do not elaborate even at 4e6 heartbeats | next: fold kernel_big3 into result.md, final sync
+STATUS 01:01 | now: waiting for kernel_big3 (queued); result.md complete otherwise | since last: merge soundness lemma proved in core Lean (pilot/sound_merge.lean, 35 lines) as calibration; gen.py reproduces all cluster files (sha256) | next: fold kernel_big3 into result.md, end
 
 # M167 notes
 

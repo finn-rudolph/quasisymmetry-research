@@ -86,3 +86,7 @@ kernel_big2: A2D/A3D/A4D_kernelrec passed clean (35/66/67 s, 6.8/11.7/11.8 GB). 
   (1.2·10^5 products: 23 s, 4.7 GB) gives the scaling exponent; the two partial runs already point above linear.
 - **killed for memory at 360 GB or for time**: a single theorem stops between 1.2·10^5 and 1.08·10^6 products in
   practice; chunking (as Dchunk3, R7jetC) is the only route above that.
+
+Reproducibility (00:59): `gen.py` regenerates every file of these requests byte for byte, with sha256 matching the
+lists. The exceptions are the files changed on purpose after `kernel_big`: A2D-A4D_kernelrec (fld1 noncomputable)
+and A1w50_kernelrec/native (heartbeat option). They match `kernel_big2.sha256` and `kernel_big3.sha256`.
