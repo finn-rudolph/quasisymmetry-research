@@ -1,4 +1,4 @@
-STATUS 13:09 | now: the Lean statements Level2, Bridge, QZero, NOfInputs and their witnesses | since last: the English texts lean/statements/{Level2,Bridge,QZero}.md; the convention check passes (see below) | next: check.sh, witness proofs, result.md
+STATUS 13:13 | now: check.sh, then the witness proofs (chart point lemma, the toroidal field, the field grad(phi + z log R)) | since last: the Lean statements Level2, Bridge, QZero, NOfInputs and five witness statements build (proofs sorry); rows added | next: result.md with the proof sketch of NOfInputs
 
 # Notes of M171 (for a fresh agent)
 
