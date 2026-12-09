@@ -38,7 +38,8 @@ Also read `rules/COMMON.md`. Commands: `swarm/ORCH/HOWTO.md`. Current state: `sw
 
 ## A lane's life
 
-A lane is one agent on one focused problem. Every lane goes through these steps; a Lean lane differs at steps 2 and 5 (Lean lanes).
+A lane is one agent on one focused problem. Every lane goes through these steps; a Lean lane differs at steps 2 and 5
+(Lean lanes).
 
 1. **Agree with the user** on the problem and the setup:
    - where it runs: **independent** (outside the repository in `~/Code/lanes/`, no history) or **in the repository**
@@ -48,9 +49,10 @@ A lane is one agent on one focused problem. Every lane goes through these steps;
      denied knowledge, but their briefs carry only what the problem needs.
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).
-2. **Brief writer:** A research / tooling lane's brief comes from a brief writer (`rules/BRIEF_INDEPENDENT.md` or `rules/BRIEF_REPO.md`); a Lean lane's brief you write yourself (see Lean lanes). The brief writers prompt is those few lines, the
-   setup and its cores. Read what it writes critically. If it finds the problem solved or badly posed, no lane
-   starts. If a first test stops the lane, a short referee checks that test.
+2. **Brief writer:** A research / tooling lane's brief comes from a brief writer (`rules/BRIEF_INDEPENDENT.md` or
+   `rules/BRIEF_REPO.md`); a Lean lane's brief you write yourself (see Lean lanes). The brief writers prompt is those
+   few lines, the setup and its cores. Read what it writes critically. If it finds the problem solved or badly posed,
+   no lane starts. If a first test stops the lane, a short referee checks that test.
 3. **Launch:** No permission of the user needed, except
    - you disagree with the brief writer's verdict; or
    - the model is Fable and the time limit is over 4h.
@@ -64,8 +66,9 @@ A lane is one agent on one focused problem. Every lane goes through these steps;
      it when they are in.
    - At its time limit plus a grace period, stop it; a short final turn writes its result.
 5. **When it ends:** for an independent lane, first collect its directory into the repository (`HOWTO.md`). Then a
-   fresh referee: `rules/REFEREE.md` for a research / tooling lane (for a Lean lane, see Lean lanes). Its prompt names the lane, its cores, who runs beside it and decisions already
-   taken; nothing more. Then add the usage to `LANES.md`, commit, push, tell the user.
+   fresh referee: `rules/REFEREE.md` for a research / tooling lane (for a Lean lane, see Lean lanes). Its prompt
+   names the lane, its cores, who runs beside it and decisions already taken; nothing more. Then add the usage to
+   `LANES.md`, commit, push, tell the user.
 6. **Anything really important** that a lane or referee flags goes to the user at once: we do it as a next lane, or
    let it go. A fresh approach that did not reach a full proof is a candidate for a development lane.
 7. **An accepted fact shown wrong or incomplete** cannot wait for the round's close. Mark it disputed in its text at
