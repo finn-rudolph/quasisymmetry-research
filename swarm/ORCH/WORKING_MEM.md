@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 22:10.
+10:26 on 272597c. Written 8 Dec 22:16.
 
 ## Aim of round 19
 
@@ -23,11 +23,14 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean rules drafts** (rules author ENDED 20:36): `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md,
   templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: moving the drafts into
   `rules/`; the go for the first Lean lane (SETUP item 7).
-- **X90** (Lean statement lane: (N) and its definitions, all careful) ENDED 22:08 after one 10-min turn (Astra
-  xhigh), worktree `~/Code/mhd_wt/X90`, branch X90 at f405be8: `QS.N`, Space/Curves/Pairs, CircularFields, both
-  witnesses proved; check PASS (my rerun). My reading: faithful to M156 §0. Careful referee (Opus xhigh, cores 0-3)
-  running since 22:10; writes `swarm/X90/review/`, REVIEW.md in the worktree (uncommitted). Then: freeze rows on
-  FAITHFUL (`QS.N` only with the user's go), commit the review in the worktree, merge X90 into swarm.
+- **X90** (Lean statement lane: (N) and its definitions) ENDED 22:08 (one 10-min turn), REVIEWED 22:15 (careful,
+  Opus): `QS.N`, both witnesses FAITHFUL, no edits; review committed in the worktree (295c4be, branch X90,
+  `~/Code/mhd_wt/X90`); CircularFields registered light. Not merged, nothing frozen. Asked the user: (1) a
+  regularity parameter k in PairAlong before the freeze (referee recommends; the Weyl bridge then reads
+  PairAlong 1 -> PairAlong ∞); (2) a second elliptic witness dropping only [u, B] = 0 (vacuum B = K/s,
+  u = K + (xz, yz, 1-s-z^2); beta = -2v_x^2 - v_z^2 at (1,0,0), checked with sympy); Landreman's fields not as
+  witnesses (not vacuum; no u). If yes: resume X90's Codex thread (`swarm/.state/X90.thread`) with a focused
+  message, then a short re-check, then freeze (`QS.N` with the user's go) and merge.
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
