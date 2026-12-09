@@ -1,4 +1,4 @@
-Last updated 2026-12-08 14:29 by the orchestrator
+Last updated 2026-12-08 19:33 by the orchestrator
 
 # Round 19: lanes
 
@@ -16,6 +16,9 @@ hung on a killed run and on `pgrep -f`; stopped by PID 09:48): `strategy.tex` (9
 simplification in sight, formalize now (blueprint, Lean pilots, (N) from axioms (T*_4), the hierarchy bridge, Q = 0,
 C^6); Lean 65-156k lines, 3-16 person-years; names (T*_4) (proved on U) and (T*_3) [bb93df15] (open); follow-ups
 S4-1 to S4-6 below. Usage: 167k tokens, 123 tools, 65 min.
+**Lean rule writer** (the user, 8 Dec 19:33): assesses the user's proposed Lean rules (statement and proof lanes and
+referees) per `rounds/R19/lean_rules/PROMPT.md`, output `rounds/R19/lean_rules/ASSESSMENT.md`. Opus xhigh, cores 0-7,
+no `import Mathlib` (memory). Running since 19:33.
 
 ## Open items carried over
 
