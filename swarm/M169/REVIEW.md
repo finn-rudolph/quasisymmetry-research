@@ -1,4 +1,4 @@
-Last updated 2026-12-09 13:03 EST by the careful statement referee of M169 (Claude Opus 5.5, cores 8-11, 4 GB)
+Last updated 2026-12-09 13:23 EST (re-check appended) by the careful statement referee of M169 (Claude Opus 5.5, cores 8-11, 4 GB)
 
 # M169 review: the statements of the certificate checker
 
@@ -252,3 +252,59 @@ axioms only `propext`, `Classical.choice`, `Quot.sound`. All ten M169 `X.proof` 
   the witness data agree with the frozen tables (`data_check.txt`).
 - Later certificate lanes: the template is sound, conditions as above (β on t, c, d only; scale via
   `proj_specialize`). The chart lemmas they need are in the lane's uncommitted `QS/Lib/CertChart.lean`.
+
+## Re-check (9 Dec 13:23 EST): ab7a432..7537351, and the light review of `QS.CertA1`
+
+Diff read: `git diff ab7a432 7537351 -- lean/ swarm/M169/design.md` (English e4aadc1, Lean 7537351). New evidence
+in `review/`: `check_7537351.txt`, `a1_check.py` / `a1_check.txt`, `regen2/` (generator copies, sha256).
+
+### 1. The edits
+- **E1, E2:** `CertTable_witness_chart` and `CertDeriv_witness_chart` are my text verbatim (statement, imports,
+  docstring); register rows careful, `draft M169`; `CertSound.md` bullets as proposed. FAITHFUL, proved.
+- **E3:** `Witness.ctl_carry` has M167's own codes: 1052922 = 250 + 16·256 + 16·256², 1052682 = 10 + …, 1052673 =
+  1 + …, 1052931 = 3 + 17·256 + 16·256² (`controls.py` l. 46-49), and the generator asserts `qc + x = rc + y` and
+  rejection. `CertSum_witness_ctl_carry : checkSum Witness.ctl_carry = false`: FAITHFUL, proved.
+- **E4:** `CertTable_witness_borrow`, `CertDeriv_witness_carry`, `CertDeriv_witness_repeat` are my three controls
+  verbatim, with English text that matches them. FAITHFUL, proved.
+- **E5:** applied (δ = 512 D, the components agreeing with X91's `D_t … D_η`). **E6:** applied, all three parts.
+- `CertChart.lean`'s row now says it enters the two chart witnesses, light: right.
+- The data: `CertWitness.lean` regenerated through a copy of the generator at 7537351: sha256
+  `92cdc9d9…110750`, equal to the new register row; the diff to ab7a432 is only `ctl_carry`.
+- No other change to the statements, definitions or English of ab7a432.
+
+### 2. `QS.CertA1` (light review)
+**FAITHFUL.** For every `k : Constants ℂ`, in `ChartRing`:
+`proj (specialize k R4_H13) = 4·ξ₀·row k 3 + t·c·row k 1 − (−2cd + cu − (k.dl·k.omG/6))·row k 0`. This is M163's
+Theorem A, first identity, with `τ₁ = −2cd + cu − δω_G/6` (`result.md` l. 52-65; `dl` = δ, M146 README l. 18):
+`ξ₀ = 1/t` (`position 0 = t`), `row k 3, 1, 0` = X91's `R3_H04`, `R1_W12`, `R0_Xi`. No hypothesis, no junk
+value (the division by 6 is in ℂ). Remarks, none an error:
+- The source is an identity over ℚ[constants]; the statement is its value at every complex k. Because it holds at
+  every point of ℂ^14 and both sides are polynomial in the constants, it is equivalent, not weaker. `ChartRing` also
+  inverts c and d (the English says so); harmless.
+- R4 is not frozen data: the new table `Cert.A1.R4_H13` of `QS/Data/CertA1.lean`. Checked with my own word
+  decoder and the Singular parser of M167's referee (not `laurent.py`): its scale times numerator is the row
+  `R4_H13` of `rows_chart.txt`, term by term (9382 terms); X91's `R0_Xi`, `R1_W12`, `R3_H04` likewise
+  (`a1_check.txt`). In any case the proved identity determines R4 from the frozen rows.
+- It is the full A1 (M167's A1L4): 24012 products, one `checkSum` and four `checkTable` bridges.
+- The data reproduce: `cert_a1.py` through a copy (outputs redirected): `CertA1.lean` sha256 `884b7fb0…44ef184a`,
+  `CertA1Rows.lean` `28f858fa…333a06af4`, both equal to the register rows.
+
+**As the template for later certificate lanes: yes.** The statement names only X91's objects (`row k j`,
+`proj (specialize k T)`, `coord`, `xi`, `algebraMap ℂ`), never a `CPoly`, `chartVal` or a check; the proof is
+kernel checks, then the soundness theorems, then the bridge lemmas, then one cancellation of the unit
+`49152·(tcd)^32`, done over a generic ℚ-algebra (`a1_generic`) and instantiated at the end. One point for the user:
+
+- **A4. Where a table that a statement names lives.** `R4_H13` enters a careful statement, but it sits in
+  `QS/Data/CertA1.lean` beside the check data (`X4`, the cofactors), with a light row. Readings: (a) as is; (b)
+  statement-named tables in their own data file, frozen with the statement (as X91's `Data/TStar4.lean`; the
+  design's item 6 plans `TStarRows8` for R4..R7). Recommend (b) before any freeze, and as the template: freezing
+  `CertA1.lean` as it is would also freeze the check data.
+
+### 3. The check
+`lean/check.sh` on a clean export of 7537351, `SW_MEM_GB=5`, with every `Cert*` build artifact deleted first, so
+that all 45 Cert modules were rebuilt and kernel-checked here (`QS.Proofs.CertA1` 38 s, `Data.CertA1Rows` 21 s):
+**PASS**. 39 rows, 15 frozen, hashes match; 0 forbidden constructs; build exit 0, `sorry` only in the frozen
+`QS.N.proof` and `QS.TStar4.proof`; 1365 declarations, axioms only `propext`, `Classical.choice`, `Quot.sound`;
+all 17 M169 `X.proof` proved, `QS.CertA1.proof` included. (At ab7a432 the check reused the lane's built files.
+This run rebuilt every Cert module of ab7a432 too; of those, only `QS/Data/CertWitness.lean` changed since, by
+the added `ctl_carry`.)

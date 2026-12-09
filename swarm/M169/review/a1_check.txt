@@ -1,0 +1,5 @@
+PASS R4_H13: table (scale 1/49152, 9382 terms) = rows_chart.txt (9382 terms)
+PASS R0_Xi: table (scale 1/64, 768 terms) = rows_chart.txt (768 terms)
+PASS R1_W12: table (scale 1/1024, 2902 terms) = rows_chart.txt (2902 terms)
+PASS R3_H04: table (scale 1/196608, 9424 terms) = rows_chart.txt (9424 terms)
+ALL PASS

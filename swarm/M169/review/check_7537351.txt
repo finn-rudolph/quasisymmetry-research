@@ -1,0 +1,95 @@
+# lean/check.sh on a clean export of lane commit 7537351 (git archive; the lane's .lake/packages linked; its build copied, then every Cert* artifact deleted, so all 45 Cert modules were rebuilt and kernel-checked here: QS.Proofs.CertA1 38 s), 9 Dec 13:20:51-13:22:17 EST, SW_MEM_GB=5, cores 8-11
+Wed  9 Dec 13:20:51 EST 2026
+== lean/check.sh in M169snap2/lean
+
+== 1. register and hashes
+  39 rows, 15 frozen; 73 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 2
+    QS/Proofs/N.lean:5
+    QS/Proofs/TStar4.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  1365 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.CertA1.proof                          draft    proved
+  QS.CertDerivSound.proof                  draft    proved
+  QS.CertDeriv_witness_accept.proof        draft    proved
+  QS.CertDeriv_witness_carry.proof         draft    proved
+  QS.CertDeriv_witness_chart.proof         draft    proved
+  QS.CertDeriv_witness_control.proof       draft    proved
+  QS.CertDeriv_witness_repeat.proof        draft    proved
+  QS.CertSumSound.proof                    draft    proved
+  QS.CertSum_witness_accept.proof          draft    proved
+  QS.CertSum_witness_carry.proof           draft    proved
+  QS.CertSum_witness_control.proof         draft    proved
+  QS.CertSum_witness_ctl_carry.proof       draft    proved
+  QS.CertTableSound.proof                  draft    proved
+  QS.CertTable_witness_accept.proof        draft    proved
+  QS.CertTable_witness_borrow.proof        draft    proved
+  QS.CertTable_witness_chart.proof         draft    proved
+  QS.CertTable_witness_control.proof       draft    proved
+  QS.N.proof                               frozen   sorry: QS.N
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.TStar4.proof                          frozen   sorry: QS.TStar4
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+
+== result
+  PASS
+exit 0
+Wed  9 Dec 13:22:17 EST 2026
+
+# Cert build lines of .lake/check/build.log
+✔ [6772/6862] Built QS.Defs.CertPoly (1.5s)
+✔ [6774/6862] Built QS.Defs.CertCheck (625ms)
+✔ [6776/6862] Built QS.Defs.CertChart (1.0s)
+✔ [6778/6862] Built QS.Statements.CertDeriv_witness_carry (1.9s)
+✔ [6780/6862] Built QS.Statements.CertDeriv_witness_repeat (2.1s)
+✔ [6782/6862] Built QS.Statements.CertSumSound (2.2s)
+✔ [6784/6862] Built QS.Defs.CertTable (2.4s)
+✔ [6786/6862] Built QS.Statements.CertDerivSound (3.1s)
+✔ [6788/6862] Built QS.Lib.CertSum (3.9s)
+✔ [6790/6862] Built QS.Proofs.CertDeriv_witness_carry (1.9s)
+✔ [6792/6862] Built QS.Proofs.CertDeriv_witness_repeat (2.4s)
+✔ [6794/6862] Built QS.Statements.CertTable_witness_borrow (2.4s)
+✔ [6796/6862] Built QS.Statements.CertTableSound (2.9s)
+✔ [6798/6862] Built QS.Statements.CertTable_witness_chart (3.5s)
+✔ [6800/6862] Built QS.Proofs.CertSumSound (2.0s)
+✔ [6802/6862] Built QS.Data.CertWitness (6.4s)
+✔ [6804/6862] Built QS.Lib.CertTable (3.4s)
+✔ [6806/6862] Built QS.Proofs.CertTable_witness_borrow (2.6s)
+✔ [6808/6862] Built QS.Statements.CertTable_witness_accept (3.5s)
+✔ [6810/6862] Built QS.Statements.CertSum_witness_accept (3.4s)
+✔ [6812/6862] Built QS.Statements.CertDeriv_witness_control (3.4s)
+✔ [6814/6862] Built QS.Statements.CertSum_witness_control (3.5s)
+✔ [6816/6862] Built QS.Statements.CertTable_witness_control (3.6s)
+✔ [6818/6862] Built QS.Statements.CertSum_witness_ctl_carry (3.7s)
+✔ [6820/6862] Built QS.Statements.CertDeriv_witness_accept (3.7s)
+✔ [6822/6862] Built QS.Statements.CertSum_witness_carry (4.1s)
+✔ [6824/6862] Built QS.Proofs.CertTableSound (3.8s)
+✔ [6826/6862] Built QS.Statements.CertDeriv_witness_chart (5.3s)
+✔ [6828/6862] Built QS.Proofs.CertSum_witness_accept (3.5s)
+✔ [6830/6862] Built QS.Proofs.CertSum_witness_ctl_carry (3.4s)
+✔ [6832/6862] Built QS.Lib.CertDeriv (6.3s)
+✔ [6834/6862] Built QS.Proofs.CertSum_witness_control (3.0s)
+✔ [6836/6862] Built QS.Proofs.CertSum_witness_carry (3.3s)
+✔ [6838/6862] Built QS.Proofs.CertDeriv_witness_control (4.1s)
+✔ [6840/6862] Built QS.Proofs.CertDeriv_witness_accept (4.1s)
+✔ [6842/6862] Built QS.Proofs.CertTable_witness_control (5.6s)
+✔ [6844/6862] Built QS.Proofs.CertDerivSound (2.2s)
+✔ [6846/6862] Built QS.Proofs.CertTable_witness_accept (6.2s)
+✔ [6848/6862] Built QS.Lib.CertChart (10s)
+✔ [6850/6862] Built QS.Proofs.CertTable_witness_chart (1.1s)
+✔ [6852/6862] Built QS.Proofs.CertDeriv_witness_chart (2.8s)
+✔ [6854/6862] Built QS.Data.CertA1Rows (21s)
+✔ [6856/6862] Built QS.Data.CertA1 (11s)
+✔ [6858/6862] Built QS.Statements.CertA1 (840ms)
+✔ [6860/6862] Built QS.Proofs.CertA1 (38s)

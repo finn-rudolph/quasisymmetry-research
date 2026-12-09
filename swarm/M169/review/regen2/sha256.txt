@@ -1,0 +1,4 @@
+92cdc9d92af18c7d6e2174d7d06c0780ee28570a8c23f3940bde1b8699110750  CertWitness.lean
+884b7fb03ba82410e4281f09a0856518593a78f89c1cda602d12b15a44ef184a  CertA1.lean
+28f858fade0a7cd8740118ffda02c76f947fb285e9ccfb74388e97e333a06af4  CertA1Rows.lean
+(regenerated 9 Dec 13:2x EST by these copies of lean/gen/{cert_witness,cert_a1,certfmt}.py at 7537351, outputs redirected through REGEN_OUT; identical to the lane's files and to the register rows; the files themselves not kept)
