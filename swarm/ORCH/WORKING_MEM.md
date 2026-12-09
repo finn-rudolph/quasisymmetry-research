@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 21:02.
+10:26 on 272597c. Written 8 Dec 21:17.
 
 ## Aim of round 19
 
@@ -21,10 +21,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   Also open: whether R19's "no proofs" allows tests of definitions and the sorry-skeleton ((N) from the four interface
   statements). Toolchain installed (HOWTO, Lean).
 - **Lean rules drafts** (rules author ENDED 20:36): `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md,
-  templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: which (N) (M156's C^6
-  one-point form suggested; for the C^2 form Mathlib v4.36.0 has the Poincare lemma on convex sets
-  (`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`) but no C^2 harmonic => C^inf in R^3; `~/Code/Komlos` has
-  none either); moving the drafts into `rules/`; the go for the first Lean lane (SETUP item 7).
+  templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: moving the drafts into
+  `rules/`; the go for the first Lean lane (SETUP item 7).
 - **Lean setup agent** (the user's go 20:45): Opus xhigh, cores 0-7 (`SW_CORES=0-7 swarm/sw lean ORCH`), 2.5 h; SETUP
   items 1-6 (lakefile, `sw lean`, memory, worktrees, `lean/check.sh`, `lean/STATEMENTS.md`, `lean/README.md` from the
   draft; Codex test of `sw lean`). Does not commit: review its diff, commit, report to the user. Cluster: the user.
@@ -54,6 +52,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   says whether it wants a careful one (e.g. the loop identity, (T)); not too pedantic. Lean agents may run in 12 h
   cluster jobs on mit_normal (not preempted); elan, Mathlib and the agents are not on the cluster yet.
 - Lean (8 Dec 20:45): the core is (T*_4), the four-row form. The cluster setup for Lean lanes is the user's.
+- (N) for Lean (8 Dec 21:17): B in C^inf, u in C^1, Hessian definite at one point; the C^6, C^2, C^1 forms follow from
+  the regularity input (Weyl: a C^1 field with curl B = div B = 0 is C^inf), an explicit assumption until a library
+  lane proves it. Not C^6 (derivative bookkeeping, a C^6 bridge interface), not analytic (Mathlib: no analytic ODEs,
+  analytic inverse function theorem in one variable only).
 - Lean (8 Dec 20:31): small proofs (witnesses of the definitions) are allowed in R19; the Lean project is
   `lean/` at the repository root (created, 4e8e4b7; HOWTO, Lean).
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes (S4-1 to S4-6 from S4's strategy; M151-a, M166-a, T-a parked or

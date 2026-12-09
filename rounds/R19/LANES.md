@@ -1,4 +1,4 @@
-Last updated 2026-12-08 20:45 by the orchestrator
+Last updated 2026-12-08 21:17 by the orchestrator
 
 # Round 19: lanes
 
@@ -35,6 +35,8 @@ words), a Lean brief template, text for the existing rules (`EXISTING_RULES.md`)
 The user (20:45): the core is (T*_4); the cluster setup is the user's. **Lean setup agent** (the user's go 20:45): SETUP
 items 1-6 (`lean/` settings and layout, `swarm/sw lean`, memory measurement, worktrees, `lean/check.sh`,
 `lean/STATEMENTS.md`). Opus xhigh, cores 0-7, 2.5 h. Running.
+The user (21:17): (N) is formalized for B in C^inf, u in C^1, Hessian definite at one point; the C^6, C^2 and C^1
+forms follow through Weyl's lemma (a C^1 field with curl B = div B = 0 is C^inf), an explicit assumption until proved.
 
 ## Open items carried over
 

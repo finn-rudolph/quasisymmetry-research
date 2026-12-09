@@ -1,7 +1,20 @@
 # Lean statement lane
 
-Also read `rules/COMMON.md`, `rules/LANE.md` and `lean/README.md`. You translate the natural-language statements your
-brief names into Lean, without proving them. You work in `lean/` and `swarm/<ID>/`, in your own git worktree.
+Also read `rules/COMMON.md` and `lean/README.md`. You are lane `<ID>`; your brief is `swarm/<ID>/BRIEF.md`. You
+translate the natural-language statements your brief names into Lean, without proving them. You work in `lean/` and
+`swarm/<ID>/`, in your own git worktree.
+
+## While you work
+
+- `swarm/<ID>/NOTES.md` is your memory: what was done, dead ends with the reason, next steps. A fresh agent must be
+  able to continue from your brief and `NOTES.md` alone.
+- Its first line is your status line, updated at least every hour:
+  `STATUS HH:MM | now: ... | since last: ... | next: ...`, with `URGENT: ...` first if you find something that may
+  falsify other work.
+- Read `swarm/<ID>/INBOX.md` at every status update.
+- Commit your files in `lean/` in your worktree with git; `swarm/sw sync <ID> "<one line>"` commits `swarm/<ID>/`. Sync
+  at every status update.
+- Wrap up before the time limit in your brief.
 
 ## How to think
 
@@ -38,7 +51,7 @@ brief names into Lean, without proving them. You work in `lean/` and `swarm/<ID>
 
 ## End
 
-`swarm/<ID>/result.md`, for each statement:
+Write `swarm/<ID>/result.md`, for each statement:
 - its Lean name, file and source;
 - **ambiguities:** the readings, the one you chose and why; mark those that change what the theorem says;
 - junk-value notes; the witnesses, and whether they are proved;
