@@ -13,8 +13,9 @@ Sources: M167 `result.md` §§1, 2, 7, 8 and `REVIEW.md` Errors 1 (the carry gap
 2. **Laurent variables are not in the meaning; they are in the certificate theorem.** A Laurent polynomial f is
    stored as the polynomial β^k·f, with β a fixed monomial (for the chart: β = (tcd)^16, M167's "bias 16 per
    depth"). Every checked identity is an identity of polynomials; dividing by the unit β^k is one line of the
-   certificate theorem. So the checker never needs inverse symbols, never subtracts codes for t, c, d, and its
-   soundness holds in every commutative ring (no units assumed).
+   certificate theorem. So the checker never needs inverse symbols, the sum and derivative checks never subtract
+   codes (only the bridge's decoder does, after checking the digit), and its soundness holds in every commutative
+   ring (no units assumed).
 3. **The symbol set** (variable index ↦ symbol), for the chart: 0..6 = t, c, d, a, u, v, η; 7..20 = the fourteen
    constants in X91's order (dl, hF, hFF, hFFF, hFFFF, omF, omG, lFF, lFG, lGG, mFFF, mFFG, mFGG, mGGG). This is
    `laurent.ALL` of M146 and M167's field order. Other rings (source rows, M145's frame coefficients) pick their own
@@ -29,8 +30,11 @@ Sources: M167 `result.md` §§1, 2, 7, 8 and `REVIEW.md` Errors 1 (the carry gap
    - `checkTable alph s c T P`: P = c·x^s·(numerator of X91's `TermTable` T), the bridge from X91's frozen data.
 5. **The template of a certificate theorem**: data from a generator (raw literals, chunks of 256 terms), one
    `theorem … : checkX … = true := by decide +kernel` per check (each at most about 10^5 term products and 6 GB),
-   then the soundness theorem applied at the ring of the statement (`ChartRing`, at `chartVal k`), then the units
-   divided out. `QS/Proofs/CertA1.lean` is the worked example.
+   then the soundness theorem applied at the ring of the statement (`ChartRing`, at `chartVal k`), then β^N divided
+   out, which needs β a unit of the target ring: at the chart, a monomial in variables 0-2 only (t, c, d); a, u, v,
+   η and the constants are not units. `QS/Proofs/CertA1.lean` is the worked example: the algebra after the checks
+   is one lemma over any commutative ℚ-algebra (`a1_generic`), applied in `ChartRing` at the end (see the result,
+   on instance paths).
 6. **One format for all data (S5's question, `rounds/R19/formalization_plan/definitions.md`)**: two encodings, one
    proved bridge. Data that **statements** name (rows, the field; tomorrow's R4..R7 of `TStarRows8`) stay in X91's
    `TermTable` (base-24 words, one ℚ scale), so every row is `proj (specialize k T)` like X91's `row k j`; new
@@ -41,7 +45,7 @@ Sources: M167 `result.md` §§1, 2, 7, 8 and `REVIEW.md` Errors 1 (the carry gap
 7. **Every range condition is checked by the checker, in the kernel**: a product is formed only when no digit sum
    can reach 256 (checked on the bitwise OR of all codes of each factor, one `lor` per term); a derivative only
    subtracts a code unit where the digit is at least 1 (true by construction, see below). Nothing is assumed of
-   the generator. M167's `ctl_carry` is rejected (witness).
+   the generator. M167's `ctl_carry` is rejected (witness, with its own codes).
 
 ## The format
 
@@ -95,7 +99,7 @@ Sources: M167 `result.md` §§1, 2, 7, 8 and `REVIEW.md` Errors 1 (the carry gap
   ≥ 1 before, < 255 before an addition), multiplies coefficients by c, merges, and compares with P. The sort costs
   about n·log₂n merge steps (1.2·10^5 for R3): one theorem per table, done once; the certificates then use P.
 
-## The soundness statements (`QS/Statements/CertSound.lean`, English text `lean/statements/CertSound.md`)
+## The soundness statements (`QS/Statements/CertSumSound.lean`, `CertDerivSound.lean`, `CertTableSound.lean`; English text `lean/statements/CertSound.md`)
 
 `CertSumSound`, `CertDerivSound`, `CertTableSound`: each "`check … = true` → validity", for all data. Every range
 condition is a conjunct of the Boolean check. Witnesses (`decide +kernel`): `checkSum` accepts M167's A1L2

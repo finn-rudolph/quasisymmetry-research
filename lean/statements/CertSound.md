@@ -92,9 +92,27 @@ derivation turns a checked derivation step into one about $D$.
   $r=-1$, $Y=x_0^{4}x_1$. The codes satisfy $250+10=260=4+1\cdot256$, so adding codes would give $qX+rY=0$, while
   $qX+rY=x_0^{260}-x_0^4x_1\neq0$. This is the construction of M167's `ctl_carry`, which the pilot's kernel
   accepted.
+- **`QS.CertSum_witness_ctl_carry`.** `checkSum` returns `false` on M167's `ctl_carry` with its own codes
+  ([M167 controls](../../swarm/M167/review/controls.py), l. 46-49): $t,c,d$ stored with exponent $+16$,
+  $q=t^{234}$, $X=t^{-6}$, $r=-t^{-15}$, $Y=t^{-13}c$. The codes of $qX$ and $rY$ coincide (the digit of $t$
+  carries into that of $c$: $250+10=260=4+256$), so adding codes would give $qX+rY=0$, while $qX+rY\neq0$.
 - **`QS.CertDeriv_witness_accept`** and **`QS.CertDeriv_witness_control`.** `checkDeriv` returns `true` on a real
-  derivation step (the derivative under $D$ of the first thirty terms of $R_1$, at $\beta=(tcd)^{16}$, $k=1$, with the
-  components of $D$ taken from the frozen data), and `false` when one coefficient of the stored result is changed.
+  derivation step (the derivative under $D$ of the first thirty terms of $R_1$, at $\beta=(tcd)^{16}$, $k=1$, with
+  $\delta=512\,D$, the components $512\,D_j\beta/x_j$ ($j=t,c,d$) and $512\,D_j\beta$ ($j=a,u,v,\eta$) agreeing
+  with X91's frozen tables $D_t,\dots,D_\eta$), and `false` when one coefficient of the stored result is changed.
+- **`QS.CertDeriv_witness_chart`.** At all complex constants $k$, the components of the accepted derivation step
+  meet the two hypotheses of statement 2 for $\delta=512\,D_k$ (X91's derivation, over $\mathbb Z$) at
+  $x=$ `chartVal k`: the accepted step is a step of $D$, and statement 2 is not true merely because its hypotheses
+  on $\delta$ cannot be met.
+- **`QS.CertDeriv_witness_carry`** and **`QS.CertDeriv_witness_repeat`.** `checkDeriv` returns `false` when a
+  component and $P$ carry ($B=0$, $k=0$, component $x_0^{250}$ for $j=0$, $P=x_0^{11}$, $Q=11x_0^{260}$; the code
+  $260$ is $x_0^4x_1$), and when the same index $j$ is given twice (component $1$ for $j=0$ twice, $P=x_0$, $Q=2$).
 - **`QS.CertTable_witness_accept`** and **`QS.CertTable_witness_control`.** `checkTable` returns `true` on the
   frozen row $R_0$ of $(T^*_4)$ with X91's alphabet and its stored copy, and `false` on the copy with one coefficient
   changed.
+- **`QS.CertTable_witness_chart`.** At all complex constants $k$, the chart values (`chartVal k`: $t,c,d,a,u,v,\eta$
+  and the fourteen constants) and X91's letters at the chart (`chartSymbols k`) meet the two hypotheses of
+  statement 3 under X91's alphabet: statement 3 applies in `ChartRing`.
+- **`QS.CertTable_witness_borrow`.** `checkTable` returns `false` when an inverse letter meets a zero digit: the
+  alphabet $[(x_0,\text{inverse})]$, $s=x_1$ (code 256), the table with one term, the letter $x_0^{-1}$, and the
+  copy $x_0^{255}$ (code 255 = 256 - 1, a borrow).
