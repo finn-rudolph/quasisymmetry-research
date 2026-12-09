@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 09:37.
+10:26 on 272597c. Written 9 Dec 09:48.
 
 ## Aim of round 19
 
@@ -13,10 +13,11 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean statements: their states live in `lean/STATEMENTS.md`** (on branch `swarm`, the record: draft, review,
   reviewed, frozen; rows of unmerged lanes end in `branch <lane>, not merged` and what the merge waits for). Keep
   them current there, never here. The module convention is in `lean/README.md`, Modules (the user, 9 Dec).
-- **X92** ENDED 09:35 (`swarm/X92/result.md` in the worktree, 486b4a2; N.md first, nothing of X90 read). Careful
-  referee (Opus xhigh, background agent) running since 09:37, cores 0-3, with the Lean equivalence to X90's `QS.N` in
-  the scratch worktree `~/Code/mhd_wt/X92eq` (detached; remove after the review). Then the user reads `N.md` (it
-  still defines div and curl: told the user); merge on PASS; freeze `QS.N` only with the user's go.
+- **X92** ENDED 09:35, REVIEWED 09:47 (all FAITHFUL, no edits; `QS.N ↔ QS.X90.N` proved; afad07a in the worktree).
+  `N.md` cut to paper style (the user, c820820); the same referee re-checks the diff (SendMessage, running since 09:48;
+  writes `REVIEW_2.md`). Then: the user reads `N.md` and decides the optional edit (elliptic witness: curl nonzero at
+  the elliptic point, as X90); merge X92 on PASS (the register's rows conflict: take swarm's states, X92's
+  declarations); freeze only with the user's go. Remove the worktrees `~/Code/mhd_wt/X92eq` and `X90` after the merge.
 - **X90** SUPERSEDED by X92 (the user, 9 Dec): branch and worktree kept unmerged as the independent check; its module
   conversion stays uncommitted and is moot. Remove its worktree after X92's equivalence check.
 - **X91** (merged): freeze its eight careful rows next (asked the user); then remove its worktree.
