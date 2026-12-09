@@ -1,0 +1,37 @@
+== lean/check.sh in M170/lean
+
+== 1. register and hashes
+  22 rows, 15 frozen; 43 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 6
+    QS/Proofs/N.lean:5
+    QS/Proofs/TConstCurv.lean:5
+    QS/Proofs/TCore.lean:5
+    QS/Proofs/TCurve.lean:5
+    QS/Proofs/TStar4.lean:5
+    QS/Proofs/TStar4OfParts.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  977 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.N.proof                               frozen   sorry: QS.N
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.TConstCurv.proof                      reviewed sorry: QS.TConstCurv
+  QS.TCore.proof                           reviewed sorry: QS.TCore
+  QS.TCurve.proof                          reviewed sorry: QS.TCurve
+  QS.TParts_witness_moving.proof           reviewed proved
+  QS.TParts_witness_stationary.proof       reviewed proved
+  QS.TStar4.proof                          frozen   sorry: QS.TStar4
+  QS.TStar4OfParts.proof                   reviewed sorry: QS.TStar4OfParts
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+
+== result
+  PASS

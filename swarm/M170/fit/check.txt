@@ -1,0 +1,3 @@
+$ SW_MEM_GB=5 swarm/sw lean M170 lake lean ../swarm/M170/fit/TStar4OfParts.lean   # 9 Dec, in ~/Code/mhd_wt/M170
+'_private._unknown.0.QS.Fit.ofParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status of the pipeline's lean step: 0
