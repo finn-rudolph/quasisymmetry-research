@@ -198,4 +198,25 @@ def resAtE (M : Nat) (m n : Nat) (fd gd : List (List Int)) (R : List Int) (w : I
 def resAllE (M : Nat) (m n : Nat) (fd gd : List (List Int)) (R : List Int) (ws : List Int) : Bool :=
   ws.all (resAtE M m n fd gd R)
 
+def gcdLoop (p : Nat) : Nat → Nat → Nat → List Nat → List Nat → Bool
+  | 0, _, _, _, _ => false
+  | fuel + 1, m, n, f, g =>
+    if m == 0 then n == 1
+    else if f.headD 0 == 0 then gcdLoop p fuel (m - 1) n f.tail g
+    else if m < n then gcdLoop p fuel n m g f
+    else gcdLoop p fuel (m - 1) n (combPad p (g.headD 0) (p - f.headD 0) f.tail g.tail) g
+
+def dropZeros : Nat → List Int → Option (List Int)
+  | 0, l => some l
+  | _ + 1, [] => none
+  | L + 1, z :: t => if intIsZero z then dropZeros L t else none
+
+def coprimeModP (p L1 L2 : Nat) (R1 R2 : List Int) : Bool :=
+  match dropZeros L1 R1, dropZeros L2 R2 with
+  | some S1, some S2 =>
+    let a := (modL p S1).reverse
+    let b := (modL p S2).reverse
+    if a.headD 0 == 0 then false else gcdLoop p (2 * (a.length + b.length) + 2) b.length a.length b a
+  | _, _ => false
+
 end M173

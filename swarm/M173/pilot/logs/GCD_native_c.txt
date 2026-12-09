@@ -1,0 +1,47 @@
+elaboration took 171ms
+elaboration took 108ms
+elaboration took 211ms
+elaboration took 225ms
+'M173.gcd_native_pass' depends on axioms: [propext, gcd_native_pass._native.native_decide.ax_1]
+cumulative profiling times:
+	attribute application 0.0688ms
+	compilation (IR) 7.15ms
+	compilation (LCNF base) 33.2ms
+	compilation (LCNF impure) 24.3ms
+	compilation (LCNF mono) 77.2ms
+	elaboration 723ms
+	fix level params 0.108ms
+	instantiate metavars 0.0516ms
+	interpretation 54.5ms
+	let-to-have transformation 5.35ms
+	linting 7.99ms
+	parsing 19.9ms
+	process pre-definitions 18.4ms
+	share common exprs 1.78ms
+	tactic execution 0.787ms
+	type checking 6.9ms
+	typeclass inference 0.4ms
+	Command being timed: "lean ../scratch/M173/gen/GCD_native_c.lean"
+	User time (seconds): 1.40
+	System time (seconds): 0.06
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 518280
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13222
+	Voluntary context switches: 1941
+	Involuntary context switches: 63
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
