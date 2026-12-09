@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:09.
+10:26 on 272597c. Written 9 Dec 18:15.
 
 ## Aim of round 19
 
@@ -26,11 +26,12 @@ independent lanes never get it.
     proof lane (M175 result.md); M175's rule notes (`LEAN_NUM_THREADS=1`; `meta import` for `#guard`; `QS/Tests/`
     holds `example`s) for the user.
   - X95 K3: reviewed (all FAITHFUL), merged, frozen. Its review has hints for K3's proof lane.
-  - X96 `QS.TopInputs` RUNNING (Astra, cores 0-1, cap 2 GB, 3 h from 18:09, PID in `swarm/.state/X96.pid`).
+  - X96 `QS.TopInputs` ENDED 18:14 (4 min); its light referee (Opus) RUNNING from 18:15, cores 0-1, 2 GB.
 - **M176** RUNNING since 17:58 (K4's research lane, the user's go; Opus, cores 2-3, 1 GB, 3 h; the brief writer
   found only b400eeac to restate, 5(b3) off the route). May flag `FOR K2` (the curve leaves in germ form). At its
   end: referee (`rules/REFEREE.md`); then K4's statements.
-- **Queue** (4-lane limit, 9 GB): X97 C2 (`EightRowsAreFour`, data #8; Astra, light) at the next free slot; the
+- **Queue** (4-lane limit, 9 GB): X97 C2 (`EightRowsAreFour`, data #8; Astra, light; brief `swarm/X97/BRIEF.md`,
+  cores to fill in) when a core block frees (all 16 busy at 18:15); the
   checkers for kinds 10, 11 after M174 and X95 freeze `Places` and `TStarGradings` (their conclusions use them;
   `TStarGradings` frozen); kinds 7, 8 in M173's forms after its review; kind 12 needs a fan format (a design lane).
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
@@ -38,8 +39,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-1 X96; 2-3 M176; 4-7 M173's referee; 8-11 M174; 12-15 M175's referee; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M175's referee 2, M174 2, X96 2, M176 1
+- **Cores:** 0-1 X96's referee; 2-3 M176; 4-7 M173's referee; 8-11 M174; 12-15 M175's referee; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M175's referee 2, M174 2, X96's referee 2, M176 1
   (10 nominal; Lean's oleans are shared file pages, so real use is lower). A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
