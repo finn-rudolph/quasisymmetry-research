@@ -6,8 +6,8 @@ forbidden constructs, how to run Lean, the check). You prove frozen Lean stateme
 ## Your brief
 
 It names the statements you prove (rows of the register `lean/STATEMENTS.md`), the natural-language proof
-(blueprint section or files), and where you run Lean, with your memory share. Other frozen statements you may use
-through their `X.proof`, whether proved yet or still `sorry`: the check tracks what depends on what.
+(blueprint section or files), and where you run Lean, with your memory share, and other frozen statements you may use
+through their `X.proof`
 
 ## How to think
 
