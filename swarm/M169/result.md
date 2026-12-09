@@ -50,10 +50,11 @@ ambiguity A1 (tables' scale left to the certificate theorem) is kept as is, as t
 
 ## 3. The first certificate: `QS.CertA1` (= M167's A1L4)
 
-- **Data** (`swarm/sw run M169 lean/gen/cert_a1.py`): `QS/Data/CertA1Rows.lean` (933 kB: packed X0, X1, X3) and
-  `QS/Data/CertA1.lean` (1.2 MB: `R4_H13` as an X91 table with raw literals, scale 1/49152, 9382 terms; its packed
-  copy X4; the four cofactors; the list `a1`). Split in two because one file was 2.13 MB (> 2 MB limit). Each builds
-  in about 10 s.
+- **Data** (`swarm/sw run M169 lean/gen/cert_a1.py`): `QS/Data/CertA1Table.lean` (523 kB: `R4_H13` as an X91
+  table with raw literals, scale 1/49152, 9382 terms; the only data the statement names, in a file of its own so it
+  can be frozen with the statement, review A4), `QS/Data/CertA1Rows.lean` (933 kB: packed X0, X1, X3) and
+  `QS/Data/CertA1.lean` (679 kB: packed X4, the four cofactors, the list `a1`). Each below 2 MB (one file would be
+  2.13 MB); each builds in about 10-20 s.
 - **Identity checked**: Σ qᵢXᵢ = 0 with Xᵢ = sᵢ·β·Rᵢ (1/sᵢ the table scale: 49152, 196608, 1024, 64 for R4, R3,
   R1, R0), q4 = β, q3 = −β/t, q1 = −48·β·tc, q0 = 768·β·τ₁ (three terms); the sum is 49152·β²·(R4 − 4R3/t − tc·R1
   + τ₁R0). 24012 products.
@@ -77,7 +78,8 @@ variable ring, and touch `ChartRing` only to instantiate it.
 
 ## 4. What a certificate lane needs
 
-- **Template**: copy `lean/gen/cert_a1.py` (generator: reads the rows, builds tables, packed copies and cofactors,
+- **Template**: tables that a statement names in a data file of their own (`CertA1Table.lean`), check data
+  apart. Copy `lean/gen/cert_a1.py` (generator: reads the rows, builds tables, packed copies and cofactors,
   emulates every kernel check exactly with `lean/gen/certfmt.py` before writing), `QS/Statements/CertA1.lean`
   (statement in `ChartRing`, rows as `proj (specialize k T)`), `QS/Proofs/CertA1.lean` (checks; one generic lemma;
   one line in `ChartRing`). English first, register rows (`careful` for statements; data rows with command and
@@ -120,5 +122,5 @@ the kernel cost of integer determinants and resultants (M153's Rel steps), which
 `swarm/M169/design.md`, `NOTES.md`, `result.md`; `lean/statements/CertSound.md`, `CertA1.md`;
 `lean/QS/Defs/CertPoly.lean`, `CertCheck.lean`, `CertTable.lean`, `CertChart.lean`; `lean/QS/Statements/Cert*.lean`
 (17); `lean/QS/Proofs/Cert*.lean` (17); `lean/QS/Lib/CertSum.lean`, `CertTable.lean`, `CertDeriv.lean`,
-`CertChart.lean`; `lean/QS/Data/CertWitness.lean`, `CertA1Rows.lean`, `CertA1.lean`; `lean/gen/certfmt.py`,
+`CertChart.lean`; `lean/QS/Data/CertWitness.lean`, `CertA1Table.lean`, `CertA1Rows.lean`, `CertA1.lean`; `lean/gen/certfmt.py`,
 `cert_witness.py`, `cert_a1.py`.

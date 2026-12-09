@@ -1,12 +1,13 @@
 module
 
 public import QS.Statements.CertA1
+import QS.Data.CertA1
 import QS.Lib.CertChart
 import QS.Lib.CertSum
 import Mathlib.Tactic
 
 /-! Theorem A's identity A1 by certificate (`swarm/M169/design.md`): five kernel checks of the data in
-`QS/Data/CertA1.lean` (the linear identity of the packed rows, and the bridge of each packed row to its
+`QS/Data/CertA1Rows.lean` and `CertA1.lean` (the linear identity of the packed rows, and the bridge of each packed row to its
 table), then soundness (`checkSum_sound`, `chart_table`) and a few lines of algebra in the chart ring.
 The kernel checks take about 50 s and 3 GB together (M169, 9 Dec).
 
