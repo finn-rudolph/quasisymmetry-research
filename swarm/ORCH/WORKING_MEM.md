@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 17:04.
+10:26 on 272597c. Written 9 Dec 17:07.
 
 ## Aim of round 19
 
@@ -93,7 +93,8 @@ independent lanes never get it.
 - Agents run on the subscription, as tracked background tasks (not setsid/nohup, except `codex_lane.sh`). PDFs are
   never committed.
 - Lean: (N) with B in C^inf, u in C^1, Hessian definite at one point; core (T*_4), the four-row form. Weyl's lemma
-  lane dropped (9 Dec). Careful reviews by Opus, never Codex.
+  lane dropped (9 Dec). Careful reviews by Opus, never Codex. Review tier (careful or light) agreed with the
+  user per lane (ORCH.md, 9 Dec): the tiers in the plan below are proposals to agree.
 - (T0) parked as M166-a; no larger rerun of M166/w2.
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes. Parked elsewhere: M141's follow-ups; pressure candidates
   (`rounds/R16/LANES.md`).

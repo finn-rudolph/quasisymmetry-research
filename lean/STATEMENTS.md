@@ -6,8 +6,8 @@ its row, and a file in these directories without a row fails the check.
 
 - **file:** relative to `lean/`. **declarations:** the Lean names it declares.
 - **source:** the natural-language source (file, section, graph id); for data, the generator and its command.
-- **review:** `careful (N)` for (N) and every definition it uses; `careful (the user, <date>)` for a statement the
-  user has marked; `light` for everything else.
+- **review:** `careful (N)` for (N) and every definition it uses; otherwise the tier agreed with the user for the
+  lane (`rules/ORCH.md`, Lean lanes): `careful (the user, <date>)` or `light`.
 - **state:** `planned`; `draft <lane>`; `review <referee>` (under review); `reviewed <date>, <verdict>, <review
   file>` (reviewed, not frozen: say what the freeze waits for); `frozen <date>, <review file>`.
 - **This file on branch `swarm` is the record** of every file's state. A lane's rows arrive with its merge; until
