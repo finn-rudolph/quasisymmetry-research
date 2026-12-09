@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 09:50.
+10:26 on 272597c. Written 9 Dec 09:55.
 
 ## Aim of round 19
 
@@ -17,6 +17,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   re-checked (`REVIEW_2.md`). Waiting for the user: reads `lean/statements/N.md`, decides the optional edit (elliptic
   witness with curl nonzero at the elliptic point, as X90; the referee and I: keep), then the go to freeze the seven
   rows. Remove the worktrees `~/Code/mhd_wt/X92eq`, `X92` and `X90` (the evidence is in `swarm/X92/review/`).
+- **M168** RUNNING since 09:54 (Fable xhigh, background agent, cores 0-3, 3 h; worktree `~/Code/mhd_wt/M168`, branch
+  M168 from 4ae2258): (N) written a third time from scratch (the user). At its end: careful referee (Opus) plus a Lean
+  proof of equivalence with X92's `QS.N` (merged on swarm); then the user chooses the English text to keep.
 - **X90** SUPERSEDED by X92 (the user, 9 Dec): branch and worktree kept unmerged as the independent check; its module
   conversion stays uncommitted and is moot. Remove its worktree after X92's equivalence check.
 - **X91** (merged): freeze its eight careful rows next (asked the user); then remove its worktree.
@@ -41,7 +44,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-15 free, 16-19 the orchestrator's.
+- **Cores:** 0-3 M168; 4-15 free; 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -109,4 +112,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M168 (Claude), X93 (Codex), S5 (strategy agents), Q4 (checking agents).
+- Next free IDs: M169 (Claude), X93 (Codex), S5 (strategy agents), Q4 (checking agents).
