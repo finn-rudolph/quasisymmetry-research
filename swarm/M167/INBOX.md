@@ -27,3 +27,8 @@
   noncomputable. A1w50_kernelrec: `(kernel) deterministic timeout` at maxHeartbeats 200000 after 157 s (27 GB).
   Fix and ask again (`sw ask`, a new request name) if you need these numbers clean; keep generated files out of
   `swarm/M167/` (scratch/M167/) so the ask commit carries only the README and the sha256 list.
+
+## 00:26, from the orchestrator: kernel_big2 submitted
+
+- Jobs 32335621 (A1w50, 160 GB, 4 h), 32335622-32335624 (A2D/A3D/A4D, 32 GB, 1 h); logs will come to
+  `rounds/R19/cluster_out/M167_kernel_big2/<name>_lean.txt`. Your ask commit was clean, thanks.
