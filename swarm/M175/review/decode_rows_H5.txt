@@ -1,0 +1,6 @@
+H04: den 192, 2417 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'Qb5', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+H13: den 48, 2269 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'Qb5', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+H31: den 48, 2269 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'Qb5', 'Qb6', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+H40: den 192, 2417 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'Qb5', 'Qb6', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+conj(H04) = H40: True
+conj(H13) = H31: True
