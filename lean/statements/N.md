@@ -12,17 +12,13 @@ and in graph entry `knowledge/graph/2f15dd88.md`.
 
 ## Statement and definitions
 
-Work in oriented Euclidean three-space over the reals with its usual Cartesian inner
-product, right-handed cross product and derivative $D$. The divergence of a field is
-the trace of its derivative. The first component of its curl is
-$\partial_y B_z-\partial_z B_y$, with the other two obtained by cyclic permutation. The bracket
+Fields are vector fields on open sets of $\mathbb R^3$, and $D$ is the derivative. The bracket
 $[u,B](x)$ is $DB(x)u(x)-Du(x)B(x)$.
 
 Represent a closed embedded $C^1$ curve by a $C^1$ map $\gamma:\mathbb R\to\mathbb R^3$ of period
 $L>0$, injective on $[0,L)$, with $\gamma'(t)\ne0$ for every real $t$. Its image is
 $\Gamma$. At $p=\gamma(t)$ its tangent line is the real span of $\gamma'(t)$, and its normal
-plane $\Pi_p$ is the orthogonal complement of that line. Periodicity identifies the
-tangents at repeated parameter values. No choice of speed or orientation is required.
+plane $\Pi_p$ is the orthogonal complement of that line.
 
 Let $U$ be any open set containing $\Gamma$. For regularity order $k\ge1$, a pair
 along $\Gamma$ consists of a field $B$ of class $C^k$ on $U$ and a field $u$ of
@@ -33,14 +29,10 @@ class $C^1$ on $U$, satisfying all the following conditions.
 - At every $p\in\Gamma$, $B(p)$ is a nonzero tangent vector and $u(p)$ is a real
   multiple of $B(p)$.
 
-Fields can be represented by functions on the ambient space. Only their restrictions
-to the open set and derivatives at points of that open set enter these conditions.
-
 At $p=\gamma(t)$ set $\beta_p(v,w)=D(B\times u)(p)[v]\cdot w$. The curve is elliptic at $p$ if
 $\beta_p(v,v)>0$ for every nonzero $v\in\Pi_p$, or $\beta_p(v,v)<0$ for every such $v$.
-One sign must work for the entire punctured plane. For a pair the curl identity in
-M156 §0 makes $\beta_p$ symmetric, and wherever $d\psi=(B\times u)\cdot dx$ it is the Hessian
-of $\psi$. The definition needs just the first derivative at the specified point.
+For a pair the curl identity in M156 §0 makes $\beta_p$ symmetric, and wherever
+$d\psi=(B\times u)\cdot dx$ it is the Hessian of $\psi$.
 
 **(N).** For every such curve, open neighbourhood and pair with $k=\infty$, at every
 point of the curve the normal restriction of $\beta_p$ fails to be definite.
