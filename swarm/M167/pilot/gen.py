@@ -81,8 +81,8 @@ class LeanFile:
         OUT.mkdir(exist_ok=True)
         hb = ""
         if getattr(self, "heartbeats", None):
-            hb = ("-- maxHeartbeats: the kernel check of a 10^6-product identity exceeds the default 200000\n"
-                  "-- (cluster run kernel_big: (kernel) deterministic timeout after 157 s); a finite cap.\n"
+            hb = ("-- maxHeartbeats: the kernel check of a 10^6-product identity exceeds 200000 and 4000000\n"
+                  "-- (cluster runs kernel_big, kernel_big2: timeouts after 157 s, 420 s); a finite cap, never 0.\n"
                   f"set_option maxHeartbeats {self.heartbeats}\n")
         body = self.core + "\nnamespace M167\n\nset_option profiler true\nset_option Elab.async false\n" + hb + "\n" + "\n\n".join(self.parts) + "\n\nend M167\n"
         (OUT / f"{self.name}.lean").write_text(body)
@@ -757,7 +757,7 @@ def main(which):
         w = mul(P(mono(1), V("a"), V("u"), V("v"), V("e")),
                 P(mono(1), *(V(x) for x in ("dl", "hF", "hFF", "omF", "omG", "lFF", "lFG", "lGG"))))
         for method in ("kernelrec", "native"):
-            log[f"A1w50_{method}"] = linear_identity(f"A1w50_{method}", A1, method, wmul=w, heartbeats=4000000)
+            log[f"A1w50_{method}"] = linear_identity(f"A1w50_{method}", A1, method, wmul=w, heartbeats=100000000)
     if "A234" in which:
         for nm, items in (("A2", A2), ("A3", A3), ("A4", A4)):
             for method in ("kernel", "kernelrec", "native"):

@@ -74,3 +74,15 @@ sha256 in `ring_big.sha256`. Command as above. Memory 96 GB, time 8 h.
   against the kernel checker's (6-10 s, 1.6 GB at the same identity) is the comparison.
 - **killed for memory or time**: `ring` stops between 2.6·10^3 and 2.2·10^4 terms.
 - An error other than `sorry`'s warning in the first theorem: a generator bug.
+
+## Request `kernel_big3`: the 10^6-product identity without a binding heartbeat cap
+
+kernel_big2: A2D/A3D/A4D_kernelrec passed clean (35/66/67 s, 6.8/11.7/11.8 GB). A1w50_kernelrec stopped again at
+`maxHeartbeats 4000000` after 420 s of kernel time at 49 GB (27 GB at 157 s in kernel_big). File regenerated with
+`set_option maxHeartbeats 100000000` (finite, commented), `python3 swarm/M167/pilot/gen.py w50`, sha256 in
+`kernel_big3.sha256`. Same command. Memory 360 GB, time 6 h.
+
+- **pass**: the kernel time and peak memory of a single 1.08·10^6-product theorem. Comparing them with A1w5
+  (1.2·10^5 products: 23 s, 4.7 GB) gives the scaling exponent; the two partial runs already point above linear.
+- **killed for memory at 360 GB or for time**: a single theorem stops between 1.2·10^5 and 1.08·10^6 products in
+  practice; chunking (as Dchunk3, R7jetC) is the only route above that.

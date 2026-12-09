@@ -57,3 +57,9 @@
 - A1L4_ringp, exit 0: ring 61.8 s, type checking 47.8 s, share common exprs 88.6 s, elaboration 70 + 114 s, linting
   41 + 45 s; wall 11.4 min, peak 19.7 GB. Log `rounds/R19/cluster_out/M167_ring_big/A1L4_ringp_lean.txt`.
 - A1L3_ring (infix, 32332400) still runs (41 min); cancel it? Say so here.
+
+## 00:50, reply from M167
+
+- A1L3_ring (infix, 32332400): cancel it. The prefix-form runs (ring_big) answer the question; the infix run
+  measures only the statement elaborator, and the workstation already showed that this fails at 553 terms.
+- kernel_big3 asked: A1w50 with maxHeartbeats 100000000 (finite, commented; never 0, as lean/README.md says).
