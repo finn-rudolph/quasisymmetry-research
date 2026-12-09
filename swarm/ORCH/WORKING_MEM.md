@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 21:46.
+10:26 on 272597c. Written 8 Dec 21:48.
 
 ## Aim of round 19
 
@@ -62,9 +62,6 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 ## Open for the user
 
 Rule suggestions:
-- COMMON.md:
-  - agents cannot wait in the foreground beyond about 180 s; wait on a PID, never with a `pgrep -f` loop, which
-    matches itself (M155's lane and S4 hung so).
 - INDEPENDENT_LANE.md: save cited outputs as `.txt` (`.gitignore` ignores `*.out`, `*.log`, `*.pkl`).
 - BRIEF_INDEPENDENT.md: allow an "origin" section in a statement when the problem asks for natural terms.
 - REFEREE.md:
@@ -103,6 +100,5 @@ Rule suggestions:
 
 ## Notes
 
-- Agent prompts: tell agents to wait on a PID, never with `pgrep -f`; check a stuck agent's wait loops (`pgrep -x
-  sleep`, their parents) before anything else.
+- A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
 - Next free IDs: M167 (Claude), X90 (Codex), S5 (strategy agents), Q4 (checking agents).

@@ -75,6 +75,6 @@ not only a second solver of the same system.
 - Kill only your own processes, by PID; never `pkill -f`.
 - Python: `.venv` from `pyproject.toml`. You cannot install packages; ask the orchestrator.
 - Shared code: `qslib/` (`qslib/README.md`). Tests: `MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests`.
-- Waiting: give every wait loop a timeout and stop it when the process has ended. Claude agents wait in the
-  foreground (Bash `timeout` up to 600000; a loop inside `timeout 590 bash -c '...'`), and never end a turn while
-  their runs are going.
+- Waiting: give every wait loop a timeout and stop it when the process has ended. Wait on the PID (`kill -0 <pid>`),
+  never with a `pgrep -f` loop: it matches itself. Claude agents wait in the foreground (Bash `timeout` up to 600000;
+  a loop inside `timeout 590 bash -c '...'`), and never end a turn while their runs are going.
