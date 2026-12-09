@@ -1,4 +1,4 @@
-STATUS 10:00 | now: lean/statements/N.md written and committed before any Lean; next the definitions | since last: read the sources; the three witness fields confirmed in sympy (swarm/M168/check_witnesses.py, 28 checks) | next: QS/Defs/{Space,Curves,Pairs}.lean, QS/Statements/N*.lean, then the witness proofs
+STATUS 10:07 | now: witness proofs (shared lemmas first) | since last: N.md committed first; Defs/{Space,Curves,Pairs}.lean and the four statements written, check PASS, committed | next: prove N_witness_pair, then the two elliptic witnesses; result.md
 
 # M168 notes
 
