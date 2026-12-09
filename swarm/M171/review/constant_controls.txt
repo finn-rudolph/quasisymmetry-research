@@ -1,0 +1,51 @@
+baseline (no change): every field must pass
+  baseline                                 detected on: NONE (invisible to the check)
+
+constants changed only inside D and the rows (index into the 24 symbols):
+  dl x2                                    detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  dl x1/2                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  dl +1                                    detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hF x2                                    detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hF x1/2                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hF +1                                    detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFF x2                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFF x1/2                                 detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFF +1                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFFF x2                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFFF x1/2                                detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFFF +1                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFFFF x2                                 detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFFFF x1/2                               detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  hFFFF +1                                 detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  omF x2                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  omF x1/2                                 detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  omF +1                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  omG x2                                   detected on: A1, A2, A3
+  omG x1/2                                 detected on: A1, A2, A3
+  omG +1                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  lFF x2                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  lFF x1/2                                 detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  lFF +1                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  lFG x2                                   detected on: A1, A2, A3
+  lFG x1/2                                 detected on: A1, A2, A3
+  lFG +1                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  lGG x2                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  lGG x1/2                                 detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  lGG +1                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mFFF x2                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mFFF x1/2                                detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mFFF +1                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mFFG x2                                  detected on: A1, A2, A3
+  mFFG x1/2                                detected on: A1, A2, A3
+  mFFG +1                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mFGG x2                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mFGG x1/2                                detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mFGG +1                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  mGGG x2                                  detected on: A1, A2, A3
+  mGGG x1/2                                detected on: A1, A2, A3
+  mGGG +1                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+
+eta of the chart point changed inside D and the rows:
+  -eta                                     detected on: NONE (invisible to the check)
+  2 eta                                    detected on: NONE (invisible to the check)
+  eta + 1                                  detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)

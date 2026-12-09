@@ -1,0 +1,11 @@
+point 0: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 1: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 2: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 3: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 4: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 5: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 6: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 7: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 8: D_u - D_v - (2 eta - u^2 + v^2) = 0
+point 9: D_u - D_v - (2 eta - u^2 + v^2) = 0
+eta identity holds at all points
