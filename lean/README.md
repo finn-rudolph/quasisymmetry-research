@@ -13,6 +13,7 @@ Lean v4.36.0, Mathlib v4.36.0. Layout, conventions, modules, pitfalls, how to ru
 | `QS/Data/` | generated data (rows, derivations) |
 | `QS/Tests/` | `#eval` tests of the data |
 | `gen/` | the generators of `QS/Data/` |
+| `statements/X.md` | the English text of a careful statement `QS.X` and its witnesses |
 | `STATEMENTS.md` | the register: one row per file in `QS/Defs/`, `QS/Statements/`, `QS/Data/` |
 
 `lake build` builds every file under `QS/`; a `.lean` file under `QS/` outside these directories fails the check.
