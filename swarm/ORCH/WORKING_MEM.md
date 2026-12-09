@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 13:11.
+10:26 on 272597c. Written 9 Dec 13:25.
 
 ## Aim of round 19
 
@@ -23,8 +23,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   (the user, 9 Dec: no hash of `lean/statements/*.md`).
 - **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). On the user's go (9 Dec): node a221f893 added (7755989);
   T1, T2 launched. Round-close item: the stale lines of `statements/N_proof_nodes.md` S5 lists (LANES, S5).
-- **M170** ENDED 13:08 (check PASS; `TStar4OfParts` proved in `swarm/M170/fit/`: the user decides whether it moves into
-  QS/Proofs, closing K1); its careful referee (Opus) since 13:10 on cores 0-3.
+- **M170** ENDED 13:08, reviewed FAITHFUL (one docstring edit), MERGED 6346ad3, check PASS on swarm; 7 rows `reviewed`.
+  Asked the user: freeze; move `swarm/M170/fit/TStar4OfParts.lean` into QS/Proofs (closes K1). Worktree kept until then.
 - **M170** (T1, the core's parts) and **M171** (T2, the pair and axis layer) launched 12:48, Fable xhigh,
   cores 0-3 / 4-7, 5 GB each (the user: "give them 5GB each; tell them to say outright if they don't have enough
   memory"); worktrees `~/Code/mhd_wt/M170`, `M171` (`.venv` linked). Statuses in the worktrees (watcher blind):
@@ -57,7 +57,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-3 M170, 4-7 M171, 8-11 M169; 12-15 free; 16-19 the orchestrator's. Memory caps 5+5+6 GB.
+- **Cores:** 0-3 free, 4-7 M171, 8-11 M169 (+ its referee); 12-15 free; 16-19 the orchestrator's. Memory caps 5+5+6 GB.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
