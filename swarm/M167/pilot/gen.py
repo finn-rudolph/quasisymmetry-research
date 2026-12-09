@@ -414,6 +414,57 @@ def m152(method):
     return {f"M152_{method}": linear_identity(f"M152_{method}", items, method)}
 
 
+def _tree(xs, op):
+    """Balanced prefix tree `op (..) (..)`: avoids the infix `binop%` elaborator on long sums."""
+    if len(xs) == 1:
+        return xs[0]
+    h = len(xs) // 2
+    return f"({op} {_tree(xs[:h], op)} {_tree(xs[h:], op)})"
+
+
+def ring_prefix_file(name, items, spec=None):
+    """As ring_file, but the statement is written in prefix form (HAdd.hAdd / HMul.hMul / HPow.hPow),
+    to separate the cost of `ring` from the cost of elaborating a long infix sum."""
+    polys = []
+    for q, (kind, key, poly) in items:
+        p = laurent.specialize(poly, spec) if spec else poly
+        qq = laurent.specialize(q, spec) if spec else q
+        polys.append((qq, p))
+    shifts, K = [], [0] * LAUR
+    for qq, p in polys:
+        a = [max(0, -min((ex[i] for ex in p), default=0)) for i in range(LAUR)]
+        b = [max(0, -min((ex[i] for ex in qq), default=0)) for i in range(LAUR)]
+        shifts.append(a)
+        K = [max(K[i], a[i] + b[i]) for i in range(LAUR)]
+    scale = math.lcm(*(c.denominator for qq, p in polys for c in list(qq.values()) + list(p.values())))
+
+    def fmt(p, sh):
+        out = []
+        for ex, c in sorted(p.items()):
+            ex = list(ex)
+            for i in range(LAUR):
+                ex[i] += sh[i]
+            fs = [f"(HPow.hPow {NAMES[i]} ({x} : ℕ))" if x > 1 else NAMES[i] for i, x in enumerate(ex) if x]
+            co = int(c)
+            cs = f"({co} : R)" if co >= 0 else f"(-{-co} : R)"
+            out.append(_tree([cs] + fs, "HMul.hMul"))
+        return _tree(out, "HAdd.hAdd")
+    lhs = []
+    for (qq, p), a in zip(polys, shifts):
+        sp = math.lcm(*(c.denominator for c in p.values()))
+        lhs.append(f"(HMul.hMul {fmt(S(F(scale, sp), qq), [K[i] - a[i] for i in range(LAUR)])} {fmt(S(sp, p), a)})")
+    src = ("import Mathlib.Tactic.Ring\n\nset_option autoImplicit false\nset_option profiler true\n"
+           "set_option Elab.async false\nset_option maxRecDepth 100000\n"
+           "-- maxHeartbeats: the pilot measures how far `ring` goes; 0 is not used, a large finite cap is.\n"
+           "set_option maxHeartbeats 100000000\n\n"
+           f"theorem {name}_stmt {{R : Type}} [CommRing R] ({' '.join(NAMES)} : R) :\n    "
+           + _tree(lhs, "HAdd.hAdd") + " = 0 := by sorry\n\n"
+           f"theorem {name}_pass {{R : Type}} [CommRing R] ({' '.join(NAMES)} : R) :\n    "
+           + _tree(lhs, "HAdd.hAdd") + " = 0 := by ring\n")
+    (OUT / f"{name}.lean").write_text(src)
+    return {name: dict(file=f"{name}.lean")}
+
+
 def ring_file(name, items, spec=None, wmul=None):
     """`ring` on Σ q_i · P_i = 0 over a commutative ring, made polynomial by monomial shifts."""
     polys = []
@@ -537,6 +588,10 @@ def main(which):
         for lvl in ("L2", "L25", "L3"):
             log.update(ring_file(f"A1{lvl}_ring", A1, spec={z: 0 for z in LADDER[lvl]}))
         log.update(ring_file("A1L4_ring", A1))
+    if "ringp" in which:
+        for lvl in ("L2", "L25", "L3"):
+            log.update(ring_prefix_file(f"A1{lvl}_ringp", A1, spec={z: 0 for z in LADDER[lvl]}))
+        log.update(ring_prefix_file("A1L4_ringp", A1))
     if "ladder" in which:
         for lvl, zeros in LADDER.items():
             for method in ("kernel", "kernelrec", "native"):
