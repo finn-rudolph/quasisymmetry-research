@@ -2,6 +2,8 @@ module
 
 public import QS.Defs.TStarPrimes
 public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.Algebra.Algebra.Tower
@@ -66,6 +68,29 @@ def sigma (k : Constants ℂ) : ChartRing :=
 def spin (k : Constants ℂ) : ChartRing :=
   2 * (coord .c - coord .d) + algebraMap ℂ ChartRing (k.dl / 2) * coord .t
 
+/-! ### Jets and twisted jets (`swarm/M155/lemma_addendum.md`, Clause T) -/
+
+/-- The jets `r_j` of `statements/N_proof_nodes.md` §4, continued downwards by `r_0 = 1`:
+`r_{j+1} = D r_j + u r_j`, so `r_1 = u`. -/
+def jetR (k : Constants ℂ) : ℕ → ChartRing
+  | 0 => 1
+  | j + 1 => D k (jetR k j) + coord .u * jetR k j
+
+/-- The jets `s_j`: `s_0 = 1`, `s_{j+1} = D s_j + v s_j`, so `s_1 = v`. -/
+def jetS (k : Constants ℂ) : ℕ → ChartRing
+  | 0 => 1
+  | j + 1 => D k (jetS k j) + coord .v * jetS k j
+
+/-- The twisted jets `c_[j]`: `c_[0] = c`, `c_[j+1] = D c_[j] - σ c_[j]`. -/
+def twistC (k : Constants ℂ) : ℕ → ChartRing
+  | 0 => coord .c
+  | j + 1 => D k (twistC k j) - sigma k * twistC k j
+
+/-- The twisted jets `d_[j]`: `d_[0] = d`, `d_[j+1] = D d_[j] + σ d_[j]`. -/
+def twistD (k : Constants ℂ) : ℕ → ChartRing
+  | 0 => coord .d
+  | j + 1 => D k (twistD k j) + sigma k * twistD k j
+
 /-! ### Places -/
 
 section Place
@@ -100,13 +125,13 @@ def HasShift (ν : AddValuation F' (WithTop ℤ)) (δ : F' → F') (s : ℤ) : P
 def IsExactShift (ν : AddValuation F' (WithTop ℤ)) (δ : F' → F') (s : ℤ) : Prop :=
   HasShift ν δ s ∧ ¬ HasShift ν δ (s + 1)
 
-/-- `ν` is transversal of order `s + 1` for `δ`, in the form of `swarm/M152/lemma.md` Lemma 0
-(c): `δ` has shift at least `s`, the residue derivation vanishes (`ν (δ g) > s` for every unit
-`g` of the valuation ring) and the multiplier does not (`ν (δ z) = s + 1` for every uniformizer
-`z`). -/
+/-- `ν` is transversal of order `s + 1` for `δ`: M146's condition (T)
+(`swarm/M146/lane/result.md` §1.2) at the order `k = s + 1`. `ν (δ f) = ν f + s` for every `f`
+whose valuation is finite and not `0`, and `ν (δ g) > s` for every unit `g` of the valuation
+ring. -/
 def IsTransversal (ν : AddValuation F' (WithTop ℤ)) (δ : F' → F') (s : ℤ) : Prop :=
-  HasShift ν δ s ∧ (∀ g : F', ν g = 0 → (s : WithTop ℤ) < ν (δ g)) ∧
-    ∀ z : F', ν z = 1 → ν (δ z) = ((s + 1 : ℤ) : WithTop ℤ)
+  (∀ f : F', ν f ≠ 0 → ν f ≠ ⊤ → ν (δ f) = ν f + (s : WithTop ℤ)) ∧
+    ∀ g : F', ν g = 0 → (s : WithTop ℤ) < ν (δ g)
 
 /-- `ν` is `δ`-regular (`statements/N_proof_nodes.md` §5): `δ` maps the valuation ring into
 itself and its maximal ideal into itself. -/
@@ -114,6 +139,40 @@ def IsDRegular (ν : AddValuation F' (WithTop ℤ)) (δ : F' → F') : Prop :=
   (∀ f : F', 0 ≤ ν f → 0 ≤ ν (δ f)) ∧ ∀ f : F', 0 < ν f → 0 < ν (δ f)
 
 end Place
+
+/-! ### The residue field and the graded derivation (`swarm/M152/lemma.md`, Lemma 0) -/
+
+section Residue
+
+variable {F' : Type} [Field F']
+
+/-- The valuation ring `{ν ≥ 0}` of a valuation of a field. -/
+def valRing (ν : AddValuation F' (WithTop ℤ)) : ValuationSubring F' :=
+  (AddValuation.toValuation ν).valuationSubring
+
+/-- The residue field of `ν`: its valuation ring modulo the maximal ideal `{ν > 0}`. -/
+abbrev ResField (ν : AddValuation F' (WithTop ℤ)) : Type :=
+  IsLocalRing.ResidueField (valRing ν)
+
+/-- The residue map of `ν`, from the valuation ring onto the residue field. -/
+def resMap (ν : AddValuation F' (WithTop ℤ)) : valRing ν →+* ResField ν :=
+  IsLocalRing.residue (valRing ν)
+
+/-- `(dbar, φ)` is the graded derivation of `δ` at `(ν, s, z)` (`swarm/M152/lemma.md`, Lemma 0
+(a), (b); `s` a shift of `δ` at `ν`, `z` a uniformizer): `dbar` is the residue derivation,
+`dbar (res g) = res (z ^ (-s) δ g)` for `g` in the valuation ring; `φ = res (z ^ (-s-1) δ z)` is
+the multiplier; and for `f` with `ν f = n` and leading coefficient `f₀ = res (z ^ (-n) f)`, the
+coefficient `res (z ^ (-n-s) δ f)` of `δ f` at order `n + s` is `dbar f₀ + n φ f₀`. An element
+of the valuation ring is given together with its value in `F'`. -/
+def IsGraded (ν : AddValuation F' (WithTop ℤ)) (δ : F' → F') (s : ℤ) (z : F')
+    (dbar : Derivation ℤ (ResField ν) (ResField ν)) (φ : ResField ν) : Prop :=
+  (∀ g h : valRing ν, (h : F') = z ^ (-s) * δ g → dbar (resMap ν g) = resMap ν h) ∧
+  (∀ h : valRing ν, (h : F') = z ^ (-s - 1) * δ z → φ = resMap ν h) ∧
+  ∀ (f : F') (n : ℤ), ν f = (n : WithTop ℤ) → ∀ g h : valRing ν, (g : F') = z ^ (-n) * f →
+    (h : F') = z ^ (-n - s) * δ f →
+    resMap ν h = dbar (resMap ν g) + n • (φ * resMap ν g)
+
+end Residue
 
 /-- The valuation `ν'` of `F'` lies over the valuation `ν` of `F` with ramification index `e`:
 `e ≥ 1` and `ν' = e ν` on `F`. -/

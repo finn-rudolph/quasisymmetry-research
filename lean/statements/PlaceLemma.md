@@ -1,9 +1,9 @@
-# The place lemma: a derivation at a place of a differential function field (`QS.PlaceShift`, `QS.PlaceRamified`, `QS.PlaceStatic`, `QS.PlaceCurve`)
+# The place lemma: a derivation at a place of a differential function field (`QS.PlaceShift`, `QS.PlaceGraded`, `QS.PlaceRamified`, `QS.PlaceStatic`, `QS.PlaceLeading`, `QS.PlaceCurve`, `QS.PlaceTwisted`)
 
 **Exact source.** Graph fact b3997828, "The place lemma: weighted leading forms at a place of a differential
 function field (M152, M155)"; its text is [M152's `lemma.md`](../../swarm/M152/lemma.md) (Lemma 0 and the clauses E,
-S, G, C, R, F) and [M155's `lemma_addendum.md`](../../swarm/M155/lemma_addendum.md) (the clauses T, P). Four parts are
-stated here: Lemma 0 and the clauses E, S, C. The sources of these four, word for word:
+S, G, C, R, F) and [M155's `lemma_addendum.md`](../../swarm/M155/lemma_addendum.md) (the clauses T, P). Stated here:
+Lemma 0, the clauses E, S, G, C, and part (i) of clause T. Their sources, word for word:
 
 Setting and definition (`lemma.md` §0):
 
@@ -16,16 +16,40 @@ Setting and definition (`lemma.md` §0):
 > $f\in F'^\times$. Since $\nu$ is divisorial, [...] $D=z^{k}D'$ with $D'\mathcal O\subseteq\mathcal O$ for some $k$
 > (M146 Remark 2.3), and then $D$ has shift $\ge k-1$: every derivation has *some* shift.
 
-Lemma 0 (c), (d) and the sentence after its proof:
+Lemma 0 (a), (b):
+
+> **Lemma 0 (graded derivation).** Let $D$ have shift $\ge k$ at $\nu$.
+>
+> (a) $\bar\partial:\kappa\to\kappa$, $\bar f\mapsto$ (coefficient of $Df$ at order $k$), $f\in\mathcal O$, is well
+> defined and is a $\mathbb C$-derivation of $\kappa$.
+>
+> (b) Put $\phi:=$ coefficient of $Dz/z$ at order $k$. If $\nu(f)=n$ and $\operatorname{lc}(f)=f_0$, the coefficient of
+> $Df$ at order $n+k$ is $\bar\partial f_0+n\phi f_0$.
+
+with, from §0, "the *coefficient of $f$ at order $n$*, for $\nu(f)\ge n$, is the residue of $z^{-n}f$; the *leading
+coefficient* $\operatorname{lc}(f)$ is the coefficient at order $\nu(f)$".
+
+Lemma 0 (c), (d), (e) and the sentence after its proof:
 
 > (c) *Transversal of order $k+1$* (M146 Sec. 1.2) $\iff$ shift $\ge k$, $\bar\partial=0$, $\phi\neq0$. [...]
-> (d) *$D$-regular* ($D\mathcal O\subseteq\mathcal O$, $D\mathfrak m\subseteq\mathfrak m$) $\iff$ shift $\ge0$. [...]
+>
+> (d) *$D$-regular* ($D\mathcal O\subseteq\mathcal O$, $D\mathfrak m\subseteq\mathfrak m$) $\iff$ shift $\ge0$.
+>
+> (e) *Tangent to the flow* (M146 Remark 2.3: $D=z^kD'$, $D'(z\mathcal O)\subseteq z\mathcal O$, $D'$ inducing
+> $\bar D'\ne0$ on $\kappa$) $\implies$ shift $\ge k$ with $\bar\partial=\bar D'\ne0$.
 >
 > So every place is one of: **transversal** ($\bar\partial=0$, $\phi\neq0$ at the exact shift), **tangent**
 > ($\bar\partial\ne0$ at the exact shift), and the two may be combined (both nonzero) only on surfaces.
 
-Here $\bar\partial$ is the residue derivation (the coefficient of $Df$ at order $k$, for $f\in\mathcal O$) and $\phi$
-the multiplier (the coefficient of $Dz/z$ at order $k$) of Lemma 0 (a), (b).
+
+The two notions of M146 that (c) and (e) cite ([`swarm/M146/lane/result.md`](../../swarm/M146/lane/result.md) §1.2
+and Remark 2.3):
+
+> *Definition.* $\nu$ is **transversal of order $k\in\mathbb Z$** (for $D$) if for all $f\in F^\times$
+> $$\nu(Df)=\nu(f)+k-1\ \text{ if }\nu(f)\neq0,\qquad \nu(Df)\ge k\ \text{ if }\nu(f)=0.\tag{T}$$
+
+> [...] so $D=z^kD'$ with $D'(O)\subseteq O$, $D'(O)\not\subseteq zO$. Either $D'z$ is a unit [...] or
+> $D'(zO)\subseteq zO$ and $D'$ induces a nonzero derivation $\bar D$ of $\kappa$ [...]
 
 Clause E (`lemma.md` §1):
 
@@ -41,27 +65,54 @@ Clause S (`lemma.md` §2):
 > [...]. For $P\in K_0[Y_1,\dots,Y_r]$ write $P=\sum_mP_m$ by weight and let $N\ge\max\{m:P_m\ne0\}$. Then
 > $z^NP(y)\in\mathcal O$ and its residue is $\bar P_N(\eta)$. In particular $P(y)=0$ implies $\bar P_N(\eta)=0$.
 
+Clause G (`lemma.md` §3):
+
+> Let the coordinates satisfy $Dy_i=\Phi_i(y)$, $\Phi_i\in K_0[Y]$ with $DK_0=0$ [...], and suppose every $\Phi_i$
+> has weight $\le w_i+\sigma$ [...]. Let $\Phi_i^{\rm top}$ be the part of weight $w_i+\sigma$ and
+> $D_{\rm top}=\sum_i\Phi^{\rm top}_i\partial_{Y_i}$.
+>
+> **G.** Let $D$ have shift $\ge k$ at $\nu$, with $\bar\partial,\phi$ of Lemma 0. Then for every $i$,
+> $$\bar\Phi_i^{\rm top}(\eta)=\begin{cases}0,&k>-\sigma,\\ \bar\partial\eta_i-w_i\phi\,\eta_i,&k=-\sigma,\end{cases}
+> \qquad\text{and}\qquad \bar\partial\eta_i=w_i\phi\,\eta_i\ \text{ if }k<-\sigma,$$
+> and for every $G\in I(S)$ and $j\ge0$: $\overline{(D_{\rm top}^jG_N)}(\eta)=0$ for $N\ge\operatorname{wt}G$
+> (the top forms of all prolongations vanish at the leading data).
+
+(with $y_i$, $w_i$, $\eta_i$, $K_0$ as in clause S).
+
 Clause C (`lemma.md` §4):
 
 > **C.** Let $\dim S=1$, $D\ne0$, and let $p$ be a uniformizer of a place of $F'$ (any finite extension, any
 > ramification). Then $\hat F'=\mathbb C((p))$, $D=V(p)\,\frac{d}{dp}$ with $V=Dp\in\mathbb C((p))$, $\nu(V)=k+1$ for
 > the transversal order $k+1$ of the place, and $F'\to\mathbb C((p))$ is an injective differential homomorphism.
 
+Clause T, part (i) (`lemma_addendum.md`, Clause T):
+
+> On $U=\{tcd\ne0\}$ put $\sigma=\delta t+2(c-d)$. [...] For functions $t,c,d,a$ on a $D$-invariant $S\subset U$ (in
+> any chart) define
+> $$c_{[0]}=c,\quad c_{[j+1]}=Dc_{[j]}-\sigma c_{[j]},\qquad d_{[0]}=d,\quad d_{[j+1]}=Dd_{[j]}+\sigma d_{[j]} .$$
+> **T.** (i) On $S$: $u=c_{[1]}/c$, $v=d_{[1]}/d$, the true jets $r_{j+1}=Dr_j+ur_j$, $s_{j+1}=Ds_j+vs_j$ ($r_1=u$,
+> $s_1=v$) are $r_j=c_{[j]}/c$, $s_j=d_{[j]}/d$, and $\eta=(r_2-s_2)/2$, $A=(r_2+s_2)/2$.
+
 (In the source $\mathcal O$, $\mathfrak m$, $z$, $\kappa$ are the valuation ring of $\nu$, its maximal ideal, a
 uniformizer and the residue field; below the valuation ring is written $\mathcal O_\nu$, and $\mathcal O$ is the
 chart ring.)
 
 **The rows are not assumed (this changes what the statements say).** The source's setting has
-$R_0,\dots,R_7\in I(S)$. No step of the proofs of Lemma 0, E, S and C uses the rows, and the four statements below
-are made without them: for every $D$-stable prime ideal $I$ of the chart ring. So they are stronger than the source
+$R_0,\dots,R_7\in I(S)$. No step of the proofs of Lemma 0, E, S, G, C and T (i) uses the rows, and the statements
+below are made without them: for every $D$-stable prime ideal $I$ of the chart ring. So they are stronger than the source
 as written, and equal to what its proofs prove. With the rows they would follow at once; and with the rows no
 witness could exist at $\delta h_F\ne0$, because the theorem these lemmas serve says that there is no such $S$ with
 $D\ne0$ on it.
 
-**Two readings fixed.** (1) "Every derivation has some shift" is stated for the derivation $D$ of the setting (the
-one the definition is made for), not for every derivation of $F'$. (2) "Transversal of order $k+1$" is M146's
-notion; Lemma 0 (c) says it is equivalent to "shift $\ge k$, $\bar\partial=0$, $\phi\ne0$", and the statements below
-use that right-hand side as the definition (in the valuation form given under Objects).
+**Readings fixed.** (1) "Every derivation has some shift" is stated for the derivation $D$ of the setting (the
+one the definition is made for), not for every derivation of $F'$. (2) In Lemma 0 (e), "tangent to the flow" is
+read with M146's $D'(O)\subseteq O$ (without it $D'$ induces no map of $\kappa$), and "$D'$ inducing
+$\bar D'\ne0$" as: $D'g\notin\mathfrak m$ for some $g\in\mathcal O$. (3) In clause G, "for every
+$G\in I(S)$" is read as: for every polynomial $G\in K_0[Y]$ with $G(y)=0$ in $F'$ (a function of $I(S)$ written in
+the coordinates $y$); the proof uses only $G(y)=0$. (4) Clause T (i) is stated as identities in the chart ring
+$\mathcal O$, where the coordinates $u,v,\eta$ exist; they hold then on every $S$. With $A$ defined by
+$Du=A+\eta-u^2$ ([the proof nodes, §4](../../statements/N_proof_nodes.md)), the formula $A=(r_2+s_2)/2$ says the
+same as $\eta=(r_2-s_2)/2$ and is not stated separately.
 
 ## The statements
 
@@ -77,6 +128,31 @@ Objects). "Place" means place of $F'$ in the sense defined under Objects, unless
    $s+1$, or there is a unit $g$ of the valuation ring with $\nu(Dg)=s$ (the residue derivation is not zero: the
    place is tangent).
 3. $\nu$ is $D$-regular if and only if $D$ has shift at least $0$ at $\nu$.
+
+**Statement 1b (Lemma 0 (a), (b), (c), (e), `QS.PlaceGraded`).** Let $\nu$ be a place of $F'$ with valuation
+ring $\mathcal O_\nu$, maximal ideal $\mathfrak m_\nu$, residue field $\kappa$ and residue map
+$\mathcal O_\nu\to\kappa$, $g\mapsto\bar g$. Let $s$ be an integer and $z$ a uniformizer.
+
+(a), (b) If $D$ has shift at least $s$ at $\nu$, then there are a derivation $\bar\partial:\kappa\to\kappa$
+(additive, with the Leibniz rule) and an element $\phi\in\kappa$ such that
+
+1. $\bar\partial\bar g=\overline{z^{-s}Dg}$ for every $g\in\mathcal O_\nu$;
+2. $\phi=\overline{z^{-s-1}Dz}$;
+3. for every $f\in F'$ with $\nu(f)=n\in\mathbb Z$, with $f_0=\overline{z^{-n}f}$:
+   $\overline{z^{-n-s}Df}=\bar\partial f_0+n\,\phi f_0$.
+
+(The elements $z^{-s}Dg$, $z^{-s-1}Dz$, $z^{-n}f$, $z^{-n-s}Df$ lie in $\mathcal O_\nu$ because the shift is at least
+$s$. By 1, $\bar\partial$ vanishes on the residues of the constants, so it is $\mathbb C$-linear. A pair
+$(\bar\partial,\phi)$ with the properties 1 to 3 is called *a graded derivation of $D$ at $(\nu,s,z)$*; 1 and 2
+determine it.)
+
+(c) $\nu$ is transversal of order $s+1$ for $D$ if and only if $D$ has shift at least $s$ at $\nu$ and has a graded
+derivation $(\bar\partial,\phi)$ at $(\nu,s,z)$ with $\bar\partial=0$ and $\phi\ne0$.
+
+(e) Let $D':F'\to F'$ be a map with $D=z^sD'$, $D'\mathcal O_\nu\subseteq\mathcal O_\nu$,
+$D'\mathfrak m_\nu\subseteq\mathfrak m_\nu$ and $D'g\notin\mathfrak m_\nu$ for some $g\in\mathcal O_\nu$. Then $D$
+has shift at least $s$ at $\nu$, and every graded derivation $(\bar\partial,\phi)$ of $D$ at $(\nu,s,z)$ has
+$\bar\partial\ne0$ and $\bar\partial\bar g=\overline{D'g}$ for every $g\in\mathcal O_\nu$.
 
 **Statement 2 (clause E, `QS.PlaceRamified`).** Let $\nu$ be a place of $F$ and $\nu'$ a place of $F'$ that lies
 over $\nu$ with ramification index $e\ge1$. For every integer $s$:
@@ -97,6 +173,21 @@ $$\nu\big(z^NP(y)\big)\ge0\qquad\text{and}\qquad\nu\big(z^NP(y)-P_N(\eta)\big)>0
 In the words of the source: $z^NP(y)$ lies in the valuation ring and its residue is $\bar P_N$ at the residues of
 the $\eta_i$. In particular, if $P(y)=0$ then $\nu(P_N(\eta))>0$.
 
+**Statement 3b (clause G, `QS.PlaceLeading`).** Let $\nu$ be a place of $F'$, $z$ a uniformizer, $D$ of shift at
+least $s$ at $\nu$, and $(\bar\partial,\phi)$ the graded derivation of $D$ at $(\nu,s,z)$. Let $y_1,\dots,y_r\in F'$ and
+integers $w_1,\dots,w_r$ with $\nu(y_i)\ge-w_i$, and put $\eta_i=\overline{z^{w_i}y_i}\in\kappa$. Let $K_0$ be a subring
+of $F'$ with $\nu(a)=0$ and $Da=0$ for every nonzero $a\in K_0$; its elements have residues in $\kappa$, and for a
+polynomial $Q$ over $K_0$, $\bar Q$ is the polynomial over $\kappa$ with the residues of the coefficients. Let
+$\Phi_1,\dots,\Phi_r\in K_0[Y_1,\dots,Y_r]$ with $Dy_i=\Phi_i(y)$, and $\sigma$ an integer such that, with the weight
+$w_i$ for $Y_i$, $\Phi_i$ has no part of weight above $w_i+\sigma$; $\Phi_i^{\rm top}$ is its part of weight
+$w_i+\sigma$. Then:
+
+1. for every $i$: if $s>-\sigma$, then $\bar\Phi_i^{\rm top}(\eta)=0$; if $s=-\sigma$, then
+   $\bar\Phi_i^{\rm top}(\eta)=\bar\partial\eta_i-w_i\phi\eta_i$; if $s<-\sigma$, then $\bar\partial\eta_i=w_i\phi\eta_i$;
+2. for every $G\in K_0[Y_1,\dots,Y_r]$ with $G(y)=0$, every integer $N$ such that $G$ has no part of weight above
+   $N$, and every $j\ge0$: $\overline{D_{\rm top}^jG_N}(\eta)=0$, where $G_N$ is the part of $G$ of weight $N$ and
+   $D_{\rm top}$ is the $K_0$-derivation of $K_0[Y]$ with $D_{\rm top}Y_i=\Phi_i^{\rm top}$.
+
 **Statement 4 (clause C, `QS.PlaceCurve`).** Suppose in addition that $F$ has transcendence degree 1 over
 $\mathbb C$ and that $I$ is moving ($D\ne0$ on $F$). Let $\nu$ be a place of $F'$ and $p$ a uniformizer. Then:
 
@@ -112,9 +203,19 @@ differential homomorphism. The sentences that follow in the source ("Hence [...]
 vanishes coefficient by coefficient [...]") and Lemma C1 describe how a certificate uses part 1; they are not
 part of the statement.
 
-**Not stated in Lean** (reasons in `swarm/M174/result.md`): Lemma 0 (a), (b) in their residue-field form and (c),
-(e); the clauses G, R, F (used by the surface leaves only); T and P (they are about twisted jets and Puiseux
-expansions with formal jets; Mathlib has no Puiseux series).
+**Statement 5 (clause T, part (i), `QS.PlaceTwisted`).** Fix fourteen complex constants. In the chart ring
+$\mathcal O$ define, with $\sigma=\delta t+2(c-d)$,
+$$r_0=1,\ r_{j+1}=Dr_j+u\,r_j;\qquad s_0=1,\ s_{j+1}=Ds_j+v\,s_j;\qquad c_{[0]}=c,\ c_{[j+1]}=Dc_{[j]}-\sigma c_{[j]};\qquad
+d_{[0]}=d,\ d_{[j+1]}=Dd_{[j]}+\sigma d_{[j]} .$$
+Then for every $j\ge0$: $c\,r_j=c_{[j]}$ and $d\,s_j=d_{[j]}$; and $2\eta=r_2-s_2$.
+
+(So $r_1=u$, $s_1=v$, and the $r_j,s_j$ are the jets of [the proof nodes, §4](../../statements/N_proof_nodes.md);
+$j=1$ gives $u=c_{[1]}/c$, $v=d_{[1]}/d$. This statement involves no prime ideal and no place.)
+
+**Not stated in Lean** (reasons in `swarm/M174/result.md`): the graded-ring form of Lemma 0 (b) ("Equivalently
+...") and the remark "M146's multiplier $\phi_0$ is $\phi$" of (c); in clause E, the formulas for $\phi'$ and for
+$Dw/w$; in clause S, the sentence on Laurent variables; in clause C, everything after the first sentence (how a
+certificate uses the expansion) and Lemma C1; the clauses R and F; parts (ii), (iii) of T; clause P.
 
 ## Objects in the statement
 
@@ -141,12 +242,13 @@ $\mathbb C(S)$, and its transcendence degree over $\mathbb C$ is $\dim S$.
   $\mathbb C$ if and only if $\nu(P(f_1,\dots,f_r))=0$ for every nonzero polynomial $P$ with complex coefficients;
   "transcendence degree $r$" means that some $r$ elements of $\mathcal O_\nu$ have this property and no $r+1$
   elements do.
+- **Residue map.** $\mathcal O_\nu\to\kappa$, $g\mapsto\bar g$, the quotient map; for $f\in F'$ with
+  $\nu(f)\ge n$ and a uniformizer $z$, the source's "coefficient of $f$ at order $n$" is $\overline{z^{-n}f}$.
 - **Shift.** A map $\delta:F'\to F'$ has *shift at least $s$* at $\nu$ ($s\in\mathbb Z$) if
   $\nu(\delta f)\ge\nu(f)+s$ for all $f\in F'$. The *exact shift* is the largest such $s$: shift at least $s$, and
   not at least $s+1$.
-- **Transversal of order $s+1$.** $\delta$ has shift at least $s$ at $\nu$, $\nu(\delta g)>s$ for every unit $g$
-  (the residue derivation $\bar\partial$ at shift $s$ vanishes), and $\nu(\delta z)=s+1$ for every uniformizer $z$
-  (the multiplier $\phi$ at shift $s$ does not vanish).
+- **Transversal of order $s+1$** (M146's (T) at the order $k=s+1$). $\nu(\delta f)=\nu(f)+s$ for every $f$ with
+  $\nu(f)\ne0,\infty$, and $\nu(\delta g)>s$ for every unit $g$.
 - **$D$-regular** ([the proof nodes, §5](../../statements/N_proof_nodes.md)). $\delta$ maps $\mathcal O_\nu$ into
   itself and $\mathfrak m_\nu$ into itself.
 - **Lying over, ramification index.** For valuations $\nu$ of $F$ and $\nu'$ of $F'\supseteq F$: $\nu'$ *lies over
@@ -163,11 +265,18 @@ $\mathbb C(S)$, and its transcendence degree over $\mathbb C$ is $\dim S$.
 
 ## Witnesses
 
-- **`QS.PlaceLemma_witness`**: the hypotheses of Statements 1 to 3 can be met, with $D\ne0$ and a place over
-  $t=0$. At some constants with $\delta h_F\ne0$ the zero ideal $I=0$ (so $S=U$,
+- **`QS.PlaceLemma_witness`**: the hypotheses of Statements 1, 1b, 2, 3 and 3b can be met, with $D\ne0$ and a
+  place over $t=0$. At some constants with $\delta h_F\ne0$ the zero ideal $I=0$ (so $S=U$,
   $F=\mathbb C(t,c,d,a,u,v,\eta)$) is prime, $D$-stable and moving, $F'=F$ carries the induced derivation, and $F$
-  has a place $\nu$ with $\nu(t)>0$ (the order of vanishing along $t=0$). For Statement 2 take $\nu'=\nu$, $e=1$;
-  for Statement 3, $r=1$, $y_1=t$, $w_1=-1$, $K_0=\mathbb C$.
+  has a place $\nu$ with $\nu(t)>0$ (the order of vanishing along $t=0$) at which $D$ has some shift. For
+  Statement 2 take $\nu'=\nu$, $e=1$; for Statement 3, $r=1$, $y_1=t$, $w_1=-1$, $K_0=\mathbb C$; for Statement 3b,
+  the ten functions $t^{\pm1},c^{\pm1},d^{\pm1},a,u,v,\eta$ with the weights $\mp1$ for $t^{\pm1}$ and $0$ for
+  the others, $K_0=\mathbb C$ and the components of $D$ as the $\Phi_i$ (this choice is not part of the Lean
+  witness).
+- Not stated: witnesses for the strong hypotheses of Statement 1b, a transversal place for (c) and a tangent one
+  for (e). A transversal place needs a curve (next item) or a transversal divisor of a surface. The place of
+  `QS.PlaceLemma_witness` is expected to be tangent ($D\eta$ has a pole of order 2 along $t=0$ and $\eta$ is a
+  unit there); this is not stated.
 - Not stated: a witness for Statement 4. Its hypotheses ask for a $D$-invariant curve in $U$ on which $D\ne0$; none
   is recorded in the sources ([`TCurve.md`](TCurve.md), Witnesses). `QS.PlaceLemma_witness` meets all its
   hypotheses but "transcendence degree 1".
