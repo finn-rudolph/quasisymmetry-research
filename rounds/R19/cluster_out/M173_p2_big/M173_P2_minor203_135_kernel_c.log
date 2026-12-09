@@ -1,0 +1,40 @@
+type checking took 45.9s
+type checking took 45.1s
+'M173.minor203_135_kernel_pass' does not depend on any axioms
+cumulative profiling times:
+	attribute application 1.9ms
+	elaboration 2.48s
+	fix level params 2.98ms
+	instantiate metavars 4.88ms
+	let-to-have transformation 37.6ms
+	linting 164ms
+	parsing 292ms
+	process pre-definitions 76.8ms
+	share common exprs 27.4ms
+	tactic execution 7.84ms
+	type checking 91s
+	typeclass inference 0.691ms
+	Command being timed: "lake env lean ~/orcd/scratch/orch/in/M173/p2_big/P2_minor203_135_kernel_c.lean"
+	User time (seconds): 92.95
+	System time (seconds): 2.30
+	Percent of CPU this job got: 55%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:52.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7075320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14875
+	Minor (reclaiming a frame) page faults: 196170
+	Voluntary context switches: 63591
+	Involuntary context switches: 132
+	Swaps: 0
+	File system inputs: 1825544
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

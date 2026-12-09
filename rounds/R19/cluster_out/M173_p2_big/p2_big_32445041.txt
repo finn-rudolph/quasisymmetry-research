@@ -1,0 +1,13 @@
+cluster_out.py copy of job 32445041 (request M173/p2_big), 12-09 18:10 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32445041|M173-p2-P2_minor161_135_kernel_c|mit_preemptable|COMPLETED|0:0|00:06:32|01:00:00|2026-12-09T17:59:50|2026-12-09T18:06:22|0|node1297|2|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M173/p2_big/slurm-%j.out
+32445041.batch|batch||COMPLETED|0:0|00:06:32||2026-12-09T17:59:50|2026-12-09T18:06:22||node1297|2||4136152K||
+32445041.extern|extern||COMPLETED|0:0|00:07:33||2026-12-09T17:59:50|2026-12-09T18:07:23||node1297|2||||
+
+== Slurm log slurm-32445041.out (520 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M173/p2_big/slurm-32445041.out
+host node1297 job 32445041 restart 0 start 2026-12-09T18:01:09-05:00 checkout a6192952: cd ~/lean/mathlib_base && export PATH=$HOME/.elan/bin:$PATH && O=~/orcd/scratch/orch/out/M173/p2_big && /usr/bin/time -v lake env lean ~/orcd/scratch/orch/in/M173/p2_big/P2_minor161_135_kernel_c.lean > $O/M173_P2_minor161_135_kernel_c.log 2>&1; rc=$?; echo "exit $rc" >> $O/M173_P2_minor161_135_kernel_c.log; exit $rc
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+rc=0 end 2026-12-09T18:06:00-05:00
+
