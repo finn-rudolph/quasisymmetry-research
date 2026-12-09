@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 12:40.
+10:26 on 272597c. Written 9 Dec 12:49.
 
 ## Aim of round 19
 
@@ -21,10 +21,14 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **X91** (T*_4): FROZEN 11:18 (the user's go), eight rows. All 15 register rows are frozen. Worktrees X90 (the module
   diff in `scratch/X90/modules.patch`) and X91 removed; no Lean worktree left. English texts stay out of the checker
   (the user, 9 Dec: no hash of `lean/statements/*.md`).
-- **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e): asked the user: add node a221f893 (kind lemma, no
-  assumes, depends_on M156's entry + d25aee00); the careful list (13); launch T1 (M170) and T2 (M171), Fable careful,
-  today (memory: three Lean lanes at once; caps 4 GB for T1, T2). Round-close item: the stale lines of
-  `statements/N_proof_nodes.md` S5 lists (LANES, S5).
+- **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). The user 12:4x: node a221f893 added (7755989);
+  T1, T2 launched. Round-close item: the stale lines of `statements/N_proof_nodes.md` S5 lists (LANES, S5).
+- **M170** (T1, the core's parts) and **M171** (T2, the pair and axis layer) RUNNING since 12:48, Fable xhigh,
+  cores 0-3 / 4-7, 5 GB each (the user: "give them 5GB each; tell them to say outright if they don't have enough
+  memory"); worktrees `~/Code/mhd_wt/M170`, `M171` (`.venv` linked). Statuses in the worktrees (watcher blind):
+  check `head -1 ~/Code/mhd_wt/M17*/swarm/M17*/NOTES.md`; a `MEMORY:` status goes to the user at once. At each end:
+  careful referee (Opus) per `rules/lean/STATEMENT_REFEREE_CAREFUL.md`. M171's defs #2-5 need the user's freeze
+  before tomorrow's track M.
 - **M169** RUNNING since 12:21 (Opus xhigh, background agent, cores 8-11, 6 GB, 6 h; worktree `~/Code/mhd_wt/M169`,
   `.venv` linked there for `sw run`): the certificate format, checker, soundness, X91 bridge, first certificate A1.
   Its NOTES.md is in the worktree (the watcher cannot see it). When its status line says the statements build:
@@ -50,7 +54,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 4-7 S5, 8-11 M169; 0-3, 12-15 free; 16-19 the orchestrator's.
+- **Cores:** 0-3 M170, 4-7 M171, 8-11 M169; 12-15 free; 16-19 the orchestrator's. Memory caps 5+5+6 GB.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -118,4 +122,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M170 (Claude), X93 (Codex), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: M172 (Claude), X93 (Codex), S6 (strategy agents), Q5 (checking agents).
