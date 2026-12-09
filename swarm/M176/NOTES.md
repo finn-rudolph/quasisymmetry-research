@@ -1,4 +1,4 @@
-STATUS 18:26 | FOR K2: germ forms needed (see K4_sheet.md 2.2-2.3: IsGerm, PlaceLeaf (PlaceCurve = its case kappa=C), G1 = CurvePoleCells cell (ii) for germs over alg. closed K, G2 = 2x0^2=h_F or germ CurveNoPoleII) | now: self-review, wrap-up | since last: K4_sheet.md (10 statements, corrected node list: add e7997b82, d5aef20e not needed, 5dc10038 weak form), result.md; second engines: Kovalevskaya (Fractions), Lemma I in jet form at true jets (41/24 C0 - 1/12 R1[-3] - 5 Da0 + 41/12 E[-1] = 2x0^2-hF) | next: final sync
+STATUS 18:27 | DONE; FOR K2: germ forms needed (K4_sheet.md 2.2-2.3: IsGerm, PlaceLeaf (PlaceCurve = its case kappa=C), G1 = CurvePoleCells cell (ii) for germs over alg. closed K, G2 = 2x0^2=h_F or germ CurveNoPoleII) | now: handed back | since last: transfer remark made precise (M158 cells at m=0, d>0); clause F (PlaceTaylor) off (N)'s route; result.md final | next: none (referee for b400eeac_place.md suggested)
 
 # M176 notes
 
