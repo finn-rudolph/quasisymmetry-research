@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 12:56.
+10:26 on 272597c. Written 9 Dec 13:05.
 
 ## Aim of round 19
 
@@ -31,8 +31,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   before tomorrow's track M.
 - **M169** RUNNING since 12:21 (Opus xhigh, background agent, cores 8-11, 6 GB, 6 h; worktree `~/Code/mhd_wt/M169`,
   `.venv` linked there for `sw run`): the certificate format, checker, soundness, X91 bridge, first certificate A1.
-  12:48: the three soundness statements PROVED, 7 witnesses, check passes; careful referee (Opus) on the
-  statements at ab7a432 since 12:55 (same cores, 4 GB, 2 h; INBOX told the lane). Lane now on stage 4 (A1 in ChartRing). Told 12:33 that S5's `certificates.md` is ready (INBOX in the worktree).
+  12:48: the three soundness statements PROVED, 7 witnesses, check passes; careful referee done 13:03: all
+  FAITHFUL; E1, E2 (chart witnesses) + E3, E5, E6 sent 13:05 (INBOX). When the status says `review edits applied`:
+  resume the referee (SendMessage) for one short pass over the diff. A1-A3 asked of the user. Lane now on stage 4 (A1 in ChartRing). Told 12:33 that S5's `certificates.md` is ready (INBOX in the worktree).
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
@@ -101,7 +102,10 @@ Rule suggestions:
   (906451f7 instead of 05e4f39e): for a referee.
 - qslib: a "finishing modulo p" helper (M146 referee); a shared exact printer with a float guard (M151 referee);
   `qslib.singular.run`'s `max_rss_gb` only polls, only `sw run`'s SW_MEM_GB cap is hard (M160 referee).
-- `swarm/sw`: `sw run` fails in a lane worktree (looks for `.venv` there; M168); SW_MEM_GB takes whole numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python
+- `lean/check.sh` checks the files on disk: a referee of a running lane needs a clean `git archive` export; a
+  `--commit <sha>` option or a documented recipe (M169 referee).
+- `swarm/sw`: `sw run` fails in a lane worktree (looks for `.venv` there; M168; workaround since M169: link
+  `~/Code/mhd/.venv` into the worktree, excluded in `.git/info/exclude`); SW_MEM_GB takes whole numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python
   (M166). `swarm/.gitignore`: `*/scratch/` misses deeper scratch directories.
 - M166 referee's tangent-cone certificate (`swarm/M166/review/sing_local.py` with CONE=K, `sing_orbit.py`): fibre
   dimension at a point in seconds; reusable, could go into qslib.
