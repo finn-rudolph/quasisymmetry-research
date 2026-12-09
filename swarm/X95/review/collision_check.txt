@@ -1,0 +1,10 @@
+rows built (top two velocity layers): [152, 317, 582, 326, 602, 1028, 326, 601, 1028, 607, 1026, 1669, 606, 1023, 1669, 516, 937, 1543, 604, 1026, 1669, 605, 1026, 1669]
+CollisionFirstLayer part 1 (z = 1, g = 0, two random positions and profiles):
+  c_i     = ['0', '-9/4', '189/8', '0', '45/4', '-765/8', '0', '-45/4', '765/8', '-15/32', '285/64', '-5325/128', '-15/8', '285/16', '-5325/32', '0', '0', '0', '-15/8', '285/16', '-5325/32', '-15/32', '285/64', '-5325/128']
+  kappa_i = ['0', '0', '0', '0', '-25/6', '215/12', '0', '-25/6', '215/12', '25/144', '-265/288', '3355/576', '25/36', '-265/72', '3355/144', '0', '0', '0', '-25/36', '265/72', '-3355/144', '-25/144', '265/288', '-3355/576']
+  c_i = 0 exactly for rows [0, 3, 6, 15, 16, 17] ; c_1 = -9/4 ; kappa_1, kappa_2 = 0 0
+CollisionBoundaryOrders line (3,5): (a)-(d) checked; k=0 factors at g=-7: -1813/600, -469/40
+CollisionBoundaryOrders line (2,3): (a)-(d) checked; k=0 factors at g=5/7: -215/1568, -715/4704
+CollisionFirstLayer part 2: z^0..z^5 and c_i-proportionality at z^6, z^7 checked; z^7 common value -8991/7168 at g h_F omG = 555/56
+CollisionFirstLayer part 2 at k = 0: c_i-proportionality at z^8 checked
+ALL PASS

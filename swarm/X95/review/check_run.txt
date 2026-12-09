@@ -1,0 +1,89 @@
+== lean/check.sh in X95/lean
+
+== 1. register and hashes
+  80 rows, 70 frozen; 162 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 17
+    QS/Proofs/Bridge.lean:5
+    QS/Proofs/CollisionBoundaryOrders.lean:5
+    QS/Proofs/CollisionFirstLayer.lean:5
+    QS/Proofs/Level2.lean:5
+    QS/Proofs/N.lean:5
+    QS/Proofs/NOfInputs.lean:5
+    QS/Proofs/NineRowsGenericFibre.lean:5
+    QS/Proofs/QZero.lean:5
+    QS/Proofs/QZero_witness.lean:5
+    QS/Proofs/RadialDepths.lean:5
+    QS/Proofs/TConstCurv.lean:5
+    QS/Proofs/TCore.lean:5
+    QS/Proofs/TCurve.lean:5
+    QS/Proofs/TStar4.lean:5
+    QS/Proofs/ThreefoldDimension.lean:5
+    QS/Proofs/ThreefoldDominance.lean:5
+    QS/Proofs/VelocityBoundary.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  2469 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.Bridge.proof                          frozen   sorry: QS.Bridge
+  QS.Bridge_witness.proof                  frozen   proved
+  QS.Bridge_witness_axis.proof             frozen   proved
+  QS.CertA1.proof                          frozen   proved
+  QS.CertBranchSound.proof                 frozen   proved
+  QS.CertBranch_witness_controls.proof     frozen   proved
+  QS.CertBranch_witness_identity.proof     frozen   proved
+  QS.CertBranch_witness_point.proof        frozen   proved
+  QS.CertBranch_witness_steps.proof        frozen   proved
+  QS.CertBranch_witness_unit.proof         frozen   proved
+  QS.CertDerivSound.proof                  frozen   proved
+  QS.CertDeriv_witness_accept.proof        frozen   proved
+  QS.CertDeriv_witness_carry.proof         frozen   proved
+  QS.CertDeriv_witness_chart.proof         frozen   proved
+  QS.CertDeriv_witness_control.proof       frozen   proved
+  QS.CertDeriv_witness_repeat.proof        frozen   proved
+  QS.CertSumSound.proof                    frozen   proved
+  QS.CertSum_witness_accept.proof          frozen   proved
+  QS.CertSum_witness_carry.proof           frozen   proved
+  QS.CertSum_witness_control.proof         frozen   proved
+  QS.CertSum_witness_ctl_carry.proof       frozen   proved
+  QS.CertTableSound.proof                  frozen   proved
+  QS.CertTable_witness_accept.proof        frozen   proved
+  QS.CertTable_witness_borrow.proof        frozen   proved
+  QS.CertTable_witness_chart.proof         frozen   proved
+  QS.CertTable_witness_control.proof       frozen   proved
+  QS.CollisionBoundaryOrders.proof         draft    sorry: QS.CollisionBoundaryOrders
+  QS.CollisionFirstLayer.proof             draft    sorry: QS.CollisionFirstLayer
+  QS.CollisionProfiles_witness.proof       draft    proved
+  QS.Level2.proof                          frozen   sorry: QS.Level2
+  QS.Level2_witness.proof                  frozen   proved
+  QS.N.proof                               frozen   sorry: QS.N
+  QS.NOfInputs.proof                       frozen   sorry: QS.NOfInputs
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.NineRowsGenericFibre.proof            draft    sorry: QS.NineRowsGenericFibre
+  QS.QZero.proof                           frozen   sorry: QS.QZero
+  QS.QZero_witness.proof                   frozen   sorry: QS.QZero_witness
+  QS.QZero_witness_axis.proof              frozen   proved
+  QS.RadialDepths.proof                    draft    sorry: QS.RadialDepths
+  QS.TConstCurv.proof                      frozen   sorry: QS.TConstCurv
+  QS.TCore.proof                           frozen   sorry: QS.TCore
+  QS.TCurve.proof                          frozen   sorry: QS.TCurve
+  QS.TParts_witness_moving.proof           frozen   proved
+  QS.TParts_witness_stationary.proof       frozen   proved
+  QS.TStar4.proof                          frozen   sorry: QS.TStar4
+  QS.TStar4OfParts.proof                   frozen   proved
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+  QS.ThreefoldDimension.proof              draft    sorry: QS.ThreefoldDimension
+  QS.ThreefoldDominance.proof              draft    sorry: QS.ThreefoldDominance
+  QS.VelocityBoundary.proof                draft    sorry: QS.VelocityBoundary
+
+== result
+  PASS
+EXIT 0
