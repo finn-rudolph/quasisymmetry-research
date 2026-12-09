@@ -1,4 +1,4 @@
-STATUS 13:26 | now: the profile of the witness field in Lean (inverse function theorem on (s, z) -> (F, G)), toward Bridge_witness and Level2_witness; stop by 17:00 | since last: result.md drafted (all sections, proof sketch of NOfInputs); Bridge_witness_axis, QZero_witness_axis, chart point lemmas proved | next: reread of the statements with the sources hidden; final result.md
+STATUS 13:34 | now: texts and result.md brought up to date with the proved witnesses; reread of the statements with the sources hidden | since last: Bridge_witness and Level2_witness proved in Lean (profile of the witness field by the inverse function theorem); check.sh passes; only QZero_witness (helical, Bessel) is unproved | next: Level 2 checked in Lean on the witness (h_F = 1), if time allows; final result.md
 
 # Notes of M171 (for a fresh agent)
 
