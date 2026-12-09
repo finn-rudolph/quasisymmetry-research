@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 14:46.
+10:26 on 272597c. Written 9 Dec 14:56.
 
 ## Aim of round 19
 
@@ -24,6 +24,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). On the user's go (9 Dec): node a221f893 added (7755989);
   T1, T2 launched. Round-close item: the stale lines of `statements/N_proof_nodes.md` S5 lists (LANES, S5).
 - **M170** FROZEN (a06aa50); `TStar4OfParts` PROVED (e384a4f, K1 closed). Worktree removed.
+- **Rule (ORCH.md l. 92): a statement and its proof come from different lanes.** M169 broke it through my brief
+  (recorded in LANES). Briefs never ask a lane to prove what it states; fit tests outside QS/ only.
 - Weyl's lemma lane (S5's optional W): DROPPED by the user (9 Dec); `QS.N` assumes B C^∞, nothing needs it.
 - **M171** reviewed FAITHFUL (no Lean edit; English E1-E3), MERGED e4d29b9, check PASS. Asked the user: freeze its 13
   rows (defs #2-5 needed by tomorrow's track M); A3 = state `hTop` as `QS.TopInputs` (careful) and freeze it as the
