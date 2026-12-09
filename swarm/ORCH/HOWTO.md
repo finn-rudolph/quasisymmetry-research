@@ -168,7 +168,12 @@ Details and limits: `rules/CLUSTER.md`.
     -p OOMPolicy=continue codex exec -C <repo or worktree> -c sandbox_mode=\"workspace-write\" ...
   ```
   `OOMPolicy=continue`: a Lean run above the share is killed (`sw lean` exits 3) and the agent goes on (tested with
-  `codex sandbox` in such a scope). `codex_lane.sh` does not do this yet: a Codex Lean lane needs it added.
+  `codex sandbox` in such a scope).
+- **Codex Lean lane** (X90, 8 Dec): write `swarm/.state/<ID>.cores`, make the worktree (below), then from the main
+  checkout `CODEX_RULES=rules/lean/STATEMENT_LANE.md CODEX_WORKTREE=$HOME/Code/mhd_wt/<ID> CODEX_MEM_GB=<share>
+  CODEX_HOURS=<h> setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> 3 >/dev/null 2>&1 & disown`. Each turn runs in the
+  worktree inside a capped scope of `swarm.slice` (Codex included: give about 1 GB above Lean's need); the logs stay
+  in the main checkout's `swarm/.state`. The lane's NOTES.md is in the worktree, which `sw status` does not read.
 - **Memory** (8 Dec, through `sw lean`, `/usr/bin/time -v` and the scope's `memory.stat`):
   - The imports of (N)'s definitions (`InnerProductSpace.PiL2`, `Calculus.FDeriv.Basic`, `Calculus.ContDiff.Basic`,
     `Calculus.Gradient.Basic`, `Calculus.VectorField`, `InnerProductSpace.Harmonic.Basic`,
@@ -184,7 +189,7 @@ Details and limits: `rules/CLUSTER.md`.
     under a small share, while the slice's 9 GB caps everyone's cache together.
   - So: a Lean lane on (N)'s definitions runs with a share of 2-3 GB; `import Mathlib` needs about 7 GB (or 4 GB,
     slowly).
-- **Worktree for a Lean lane** (tested 8 Dec in a fresh worktree without network, `unshare -rn`: `cache get` found
+- **Worktree for a Lean lane** (`git worktree add -b <ID> ~/Code/mhd_wt/<ID> HEAD`; tested 8 Dec in a fresh worktree without network, `unshare -rn`: `cache get` found
   every file, and a file importing `PiL2` built under 2 GB in 98 s, the new copies not yet in the page cache; `sw
   lean` there ran in the worktree's `lean/` on the cores of the main checkout's `.state` file): after `git worktree
   add` (or the Agent tool's worktree),

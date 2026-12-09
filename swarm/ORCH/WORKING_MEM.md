@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 21:48.
+10:26 on 272597c. Written 8 Dec 21:59.
 
 ## Aim of round 19
 
@@ -23,6 +23,11 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean rules drafts** (rules author ENDED 20:36): `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md,
   templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: moving the drafts into
   `rules/`; the go for the first Lean lane (SETUP item 7).
+- **X90** (Lean statement lane: (N) and its definitions, all careful; witnesses may be proved) RUNNING since 21:58,
+  Astra xhigh, cores 0-3, 5 GB scope (Codex included), 5 h (until 02:58 plus 15 min grace), max 3 turns. Worktree
+  `~/Code/mhd_wt/X90`, branch X90: its NOTES.md and result.md are there (`sw status` and the watcher's stale check
+  look in the main checkout, so expect a stale wake). Logs `swarm/.state/codex_X90.*`. At its end: a careful
+  referee (Opus, `rules/lean/STATEMENT_REFEREE_CAREFUL.md`, blind packet first), merge only if the check passes.
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
@@ -101,4 +106,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M167 (Claude), X90 (Codex), S5 (strategy agents), Q4 (checking agents).
+- Next free IDs: M167 (Claude), X91 (Codex), S5 (strategy agents), Q4 (checking agents).
