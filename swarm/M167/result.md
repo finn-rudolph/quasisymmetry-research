@@ -217,12 +217,19 @@ At 0.2-0.45 ms and 35-45 KB per product, with chunks of at most about 10^5 produ
   - `valid ⇒` field bounds, with the bounds tracked through products. Depth k ≤ 7 keeps fields below 256, given
     inputs below 32.
 
-  Calibration: `pilot/sound_merge.lean` proves `sem (addP xs ys) = sem xs + sem ys` for the merge (the coefficient
-  function, core Lean only, no hypotheses): 35 lines of proof, written and checked in this lane in about 15 minutes.
-  The rest is arithmetic on base-256 digits and the bridge to the Laurent ring, which is more routine.
-  Estimate: **1000-1500 lines, 2-4 person-weeks**. This is part of M153's L-CERT (5-10k lines). Gap to close: the
-  kernel `valid` checks the Laurent lower bound (field ≥ 1) for inputs only. Cofactor codes are not checked in the
-  kernel (the generator asserts their range). A sound library checks both, which is cheap (one mask per term).
+  Calibration: `pilot/sound_merge.lean` (core Lean only, 150 lines, no `sorry`, written and checked in this lane in
+  about 30 minutes) proves three of the parts:
+  - `sem (addP xs ys) = sem xs + sem ys` for the merge (the coefficient function, no hypotheses);
+  - `field_add`: fields add without carry when every field sum stays below 256 (the `shiftP` step);
+  - `field_sub_unit`: subtracting the unit of field i lowers only field i, when that field is at least 1 (the `∂`
+    step).
+
+  What remains is bound bookkeeping through products, the linear maps ∂ and D, and the bridge to the Laurent ring.
+
+  Estimate: **600-1200 lines** (the 150 lines above cover the two subtlest parts), 1-3 person-weeks at M153's
+  rates, or about one Lean lane. This is part of M153's L-CERT (5-10k lines). Gap to close: the kernel `valid`
+  checks the Laurent lower bound (field ≥ 1) for inputs only. Cofactor codes are not checked in the kernel (the
+  generator asserts their range). A sound library checks both, which is cheap (one mask per term).
 
 ## 8. Structure (graded)
 
@@ -252,8 +259,8 @@ At 0.2-0.45 ms and 35-45 KB per product, with chunks of at most about 10^5 produ
 
 ## 10. Next steps
 
-1. Formalize the soundness lemma for `core_rec2` (§7) in `QS/Lib/`. That is a lane of about 1-2 days for a Lean
-   lane, a first payoff for the certificate layer, and it gives an exact count of lines.
+1. Formalize the soundness lemma for `core_rec2` (§7) in `QS/Lib/`, starting from `pilot/sound_merge.lean`. That is
+   about one Lean lane, it is the first payoff for the certificate layer, and it gives an exact count of lines.
 2. Make the generator emit the chunked form for every recomputation automatically, as a theorem per step of at most
    10^5 products, and run the whole row layer (R0..R7 from the jets, Theorem A, the M152 certificates) as one build.
    Expected: under an hour of kernel time, under 6 GB per file.
