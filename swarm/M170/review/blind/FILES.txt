@@ -1,0 +1,33 @@
+Blind packet: the files asked for, every project file they import, comments removed.
+
+Asked for:
+  QS/Statements/TCore.lean
+  QS/Statements/TCurve.lean
+  QS/Statements/TConstCurv.lean
+  QS/Statements/TStar4OfParts.lean
+  QS/Statements/TParts_witness_stationary.lean
+  QS/Statements/TParts_witness_moving.lean
+  QS/Defs/TStarPrimes.lean
+Project files (all):
+  QS/Data/TStar4.lean
+  QS/Defs/TStarChart.lean
+  QS/Defs/TStarPrimes.lean
+  QS/Defs/TStarSystem.lean
+  QS/Defs/TStarTerms.lean
+  QS/Statements/TConstCurv.lean
+  QS/Statements/TCore.lean
+  QS/Statements/TCurve.lean
+  QS/Statements/TParts_witness_moving.lean
+  QS/Statements/TParts_witness_stationary.lean
+  QS/Statements/TStar4.lean
+  QS/Statements/TStar4OfParts.lean
+Mathlib modules imported:
+  Mathlib.Algebra.Algebra.Rat
+  Mathlib.Algebra.BigOperators.Group.List.Basic
+  Mathlib.Algebra.MvPolynomial.Derivation
+  Mathlib.Basic.Complex.Basic
+  Mathlib.Data.Fin.VecNotation
+  Mathlib.RingTheory.AlgebraicIndependent.Basic
+  Mathlib.RingTheory.Ideal.Quotient.Operations
+  Mathlib.RingTheory.Localization.FractionRing
+  Mathlib.Tactic.Ring

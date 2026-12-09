@@ -1,0 +1,8 @@
+'_private._unknown.0.QS.Fit.ofParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+QS.Fit.ofParts : QS.TStar4OfParts
+'QS.TStar.constMod_of_trdegMod_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TStar.isDStable_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TStar.moving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TStar.trdegMod_eq_trdeg_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TParts_witness_stationary.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.TParts_witness_moving.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
