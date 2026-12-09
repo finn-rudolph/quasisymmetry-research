@@ -1,12 +1,7 @@
 # Lean proof lane
 
 Also read `rules/COMMON.md`, `rules/LANE.md` and `lean/README.md` (a short introduction to Lean, the conventions,
-forbidden constructs, how to run Lean, the check). You prove frozen Lean statements, and never change them. Lean
-holds you to them: your proof `X.proof` has the type `X` from the frozen file, and the check compares that file's
-hash.
-
-Where this replaces `rules/LANE.md`: "End" (below); you write in `lean/` as well as in `swarm/<ID>/`, in your own git
-worktree (on the cluster, your branch: `lean/README.md`). "How to think" holds, with the additions below.
+forbidden constructs, how to run Lean, the check). You prove frozen Lean statements, and never change them.
 
 ## Your brief
 
