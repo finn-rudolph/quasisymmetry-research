@@ -1,0 +1,9 @@
+'QS.EightRowsAreFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+def QS.CertA2 : Prop :=
+∀ (k : Constants ℂ), row8 k 5 = upperRowExpansion k 1
+def QS.CertA4 : Prop :=
+∀ (k : Constants ℂ), row8 k 7 = upperRowExpansion k 3
+def QS.EightRowsAreFour : Prop :=
+∀ (k : Constants ℂ),
+  Ideal.span (Set.range (row8 k)) = Ideal.span (Set.range (theoremAGenerators k)) ∧ ∀ (j : Fin 8), row8 k j ∈ J k
+exit 0
