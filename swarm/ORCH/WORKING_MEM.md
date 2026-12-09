@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 15:39.
+10:26 on 272597c. Written 9 Dec 15:54.
 
 ## Aim of round 19
 
@@ -11,11 +11,8 @@ independent lanes never get it.
 
 ## Running and waiting
 
-- **X94** RUNNING since 15:37 (Codex Astra xhigh, proof lane: prove X93's frozen `QS.CertBranchSound`; cores 0-3, cap 6
-  GB, 4 h; worktree `~/Code/mhd_wt/X94`; PID 1445942 in `swarm/.state/X94.pid`; background wait task on it). On the
-  user's go of 9 Dec, no further go needed. It measures Astra's proving speed: record end and tokens (M169 proved its
-  three simpler soundness lemmas in about 25 min). At its end: check, proof referee only if the check fails, a `sorry`
-  lemma is left or it reports a GAP (ORCH.md, Lean lanes); merge; tell the user.
+- **X94** DONE: `QS.CertBranchSound` PROVED in 14 min (Astra; 6.6M input tokens, 26k output; proof built ten minutes
+  in), merged d373b44, check PASS, no referee needed. Astra's proving speed on a checker-soundness proof: fast.
 - **X93** DONE: reviewed FAITHFUL (no edits), merged bb537b9, FROZEN 4f8d024 (10 rows). Worktree removed. The
   referee found a soundness gap in M152's and M155's Python `pivot` (no stored certificate triggers it): proposal
   X93-a in LANES, for the user.
@@ -26,7 +23,7 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 X94; 4-7 held for M171 (idle); 8-15 free; 16-19 the orchestrator's.
+- **Cores:** 0-3 free; 4-7 held for M171 (idle); 8-15 free; 16-19 the orchestrator's.
 
 ## Open for the user
 
@@ -50,8 +47,8 @@ independent lanes never get it.
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
   sha256. Keep states there, never here. On swarm: 70 rows, 57 frozen ((N) 7, X91 8, M170 7, M169 25, X93 10), M171's 13
-  reviewed. Eleven `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
-  CertBranchSound (X94's task) and `QZero_witness`. `QS.TStar4OfParts` proved (e384a4f).
+  reviewed. Ten `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs and
+  `QZero_witness`. Proved checker soundness: CertSum, CertDeriv, CertTable (M169), CertBranch (X94). `QS.TStar4OfParts` proved (e384a4f).
 - Trust: the kernel, the three standard axioms, `QS.N` with its definitions and the hypotheses that stay unproved
   (TStar4, Level2, Bridge, QZero, hTop). Certificate theorems state their conclusions in the problem's own objects,
   so a wrong checker-soundness statement costs work, never truth: light review for checkers, careful for end results,
