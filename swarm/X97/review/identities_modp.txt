@@ -1,0 +1,15 @@
+coefficient tables present: coef1_0 coef1_1 coef1_3 coef2_0 coef2_1 coef2_2 coef2_3 coef2_4 coef3_0 coef3_1 coef3_2 coef3_3 coef3_4 coef3_5 coef4_0 coef4_1 coef4_2 coef4_3 coef4_4 coef4_5
+R0_Xi: 768 Lean terms, scale 1/64, equal to M146 rows_chart.txt: True
+R1_W12: 2902 Lean terms, scale 1/1024, equal to M146 rows_chart.txt: True
+R2_W21: 2895 Lean terms, scale 1/1024, equal to M146 rows_chart.txt: True
+R3_H04: 9424 Lean terms, scale 1/196608, equal to M146 rows_chart.txt: True
+R4_H13: 9382 Lean terms, scale 1/49152, equal to M146 rows_chart.txt: True
+R5_H22: 8720 Lean terms, scale 1/32768, equal to M146 rows_chart.txt: True
+R6_H31: 9409 Lean terms, scale 1/49152, equal to M146 rows_chart.txt: True
+R7_H40: 9443 Lean terms, scale 1/196608, equal to M146 rows_chart.txt: True
+field D_t..D_e equal to M146 field.txt: True
+point generic: identities A1..A4 hold mod p: [True, True, True, True]; controls (must be False): [False, False, False, False]
+point dl = 0: identities A1..A4 hold mod p: [True, True, True, True]; controls (must be False): [False, False, False, False]
+point dl = hF = 0: identities A1..A4 hold mod p: [True, True, True, True]; controls (must be False): [False, False, False, False]
+point generic 2: identities A1..A4 hold mod p: [True, True, True, True]; controls (must be False): [False, False, False, False]
+ALL OK

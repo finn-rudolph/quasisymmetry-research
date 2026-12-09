@@ -1,0 +1,4 @@
+PASS R4_H13: 9382 distinct Laurent terms, common scale 1/49152
+PASS R5_H22: 8720 distinct Laurent terms, common scale 1/32768
+PASS R6_H31: 9409 distinct Laurent terms, common scale 1/49152
+PASS R7_H40: 9443 distinct Laurent terms, common scale 1/196608

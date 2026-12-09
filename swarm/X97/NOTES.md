@@ -1,0 +1,2 @@
+STATUS 18:32 | now: complete | since last: four statements drafted, all 36,954 upper-row terms checked, full Lean check passed | next: light review, then the certificate proof lane
+See result.md for the statement names, source readings and per-identity proof chunks. The Lean tree checked at f33bf0b. check.txt and data_check.txt contain the completed checks. The sync helper could not write the Git index from its sandbox, so the work was committed directly on X97. No runs are active.

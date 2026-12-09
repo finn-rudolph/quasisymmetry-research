@@ -1,0 +1,27 @@
+coefficients grid as written in Lean:
+![![coef1_0, coef1_1, ⟨1, []⟩, coef1_3, ⟨1, []⟩, ⟨1, []⟩],
+    ![coef2_0, coef2_1, coef2_2, coef2_3, coef2_4, ⟨1, []⟩],
+    ![coef3_0, coef3_1, coef3_2, coef3_3, coef3_4, coef3_5],
+    ![coef4_0, coef4_1, coef4_2, coef4_3, coef4_4, coef4_5]]
+coef1_0 equal to Theorem A: True  Lean: {'c^1 d^1': '2', 'c^1 u^1': '-1', 'dl^1 omG^1': '1/6'}
+coef1_1 equal to Theorem A: True  Lean: {'c^1 t^1': '1'}
+coef1_3 equal to Theorem A: True  Lean: {'t^-1': '4'}
+coef2_0 equal to Theorem A: True  Lean: {'c^1 d^1 t^-1': '4', 'c^1 t^-1 u^1': '-5/2', 'd^1 t^-1 v^1': '1/2', 'dl^1 omG^1 t^-1': '1/2'}
+coef2_1 equal to Theorem A: True  Lean: {'c^1': '1', 'a^1': '1/4'}
+coef2_2 equal to Theorem A: True  Lean: {'c^1 t^1': '1'}
+coef2_3 equal to Theorem A: True  Lean: {'t^-2': '6'}
+coef2_4 equal to Theorem A: True  Lean: {'1': '1/4'}
+coef3_0 equal to Theorem A: True  Lean: {'c^1 d^1 t^-2': '2', 'c^1 t^-2 u^1': '-2', 'd^1 t^-2 v^1': '1', 'dl^1 omG^1 t^-2': '1/2'}
+coef3_1 equal to Theorem A: True  Lean: {'c^1 t^-1': '2/3', 'd^1 t^-1': '2/3', 'a^1 t^-1': '1/6'}
+coef3_2 equal to Theorem A: True  Lean: {'c^1': '1', 'a^1': '-1/6'}
+coef3_3 equal to Theorem A: True  Lean: {'t^-3': '4'}
+coef3_4 equal to Theorem A: True  Lean: {'t^-1': '1/6'}
+coef3_5 equal to Theorem A: True  Lean: {'1': '1/6'}
+coef4_0 equal to Theorem A: True  Lean: {'c^1 t^-3 u^1': '-1/2', 'd^1 t^-3 v^1': '1/2', 'dl^1 omG^1 t^-3': '1/6'}
+coef4_1 equal to Theorem A: True  Lean: {'c^1 t^-2': '1/6', 'd^1 t^-2': '1/6', 'a^1 t^-2': '1/24'}
+coef4_2 equal to Theorem A: True  Lean: {'c^1 t^-1': '1/4', 'd^1 t^-1': '1/4', 'a^1 t^-1': '-1/24'}
+coef4_3 equal to Theorem A: True  Lean: {'t^-4': '1'}
+coef4_4 equal to Theorem A: True  Lean: {'t^-2': '1/24'}
+coef4_5 equal to Theorem A: True  Lean: {'t^-1': '1/24'}
+tables present: 20 expected: 20
+ALL OK

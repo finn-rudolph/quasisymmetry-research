@@ -1,0 +1,4 @@
+lake lean QS/Data/TStarRows8.lean (3 GB scope, cores 0-1):
+exit 0 after 14 s
+lake lean QS/Tests/TStarRows8.lean (3 GB scope, cores 0-1):
+exit 0 after 9 s
