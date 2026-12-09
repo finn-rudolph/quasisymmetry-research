@@ -1,0 +1,11 @@
+X94, 2026-12-09. Lean commit 32c1a4e.
+Command: SW_CORES=0-3 SW_MEM_GB=5 swarm/sw lean X94 lean/check.sh
+Exit status: 0
+Selected lines from the completed project check:
+  70 rows, 57 frozen; 143 project files
+  0 hits
+  exit 0; declarations that use sorry: 10
+  2256 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CertBranchSound.proof                 frozen   proved
+  PASS
+AX	QS.Proofs.CertBranchSound	QS.CertBranchSound.proof	propext,Classical.choice,Quot.sound
