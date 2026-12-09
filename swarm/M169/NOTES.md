@@ -1,4 +1,4 @@
-STATUS 13:20 | now: review edits applied (E1-E6; e4aadc1 English, 7537351 Lean); all stages done: QS.CertA1 PROVED, the three soundness statements PROVED, 13 witnesses proved; check.sh PASS; swarm/M169/result.md written | since last: result.md (format, statements, A1 cost, template, M167-b) | next: wait for the referee's short pass over the diff, then finish
+STATUS 13:47 | now: done. Referee's re-check (REVIEW.md 13:23): all edits FAITHFUL, QS.CertA1 FAITHFUL, check PASS; its point A4 (b) applied: R4_H13 in its own file QS/Data/CertA1Table.lean (careful row; the user may prefer (a), trivial to revert); check.sh PASS (40 rows) | since last: A4 split, result.md | next: final return (result.md)
 
 # M169 notes
 
@@ -19,6 +19,9 @@ Start 2026-12-09 12:21, limit 18:21. Worktree ~/Code/mhd_wt/M169, branch M169. C
   QS/Proofs/CertA1.lean: check_sum 4.8 s, bridges R0 5.4 s, R1 9.0 s, R3 16.5 s, R4 14.7 s; file 40 s, 4.0 GB).
 - QS/Data/CertWitness.lean from lean/gen/cert_witness.py (uses lean/gen/certfmt.py: encoder + exact emulation of
   the kernel checks). Rows registered in lean/STATEMENTS.md (draft M169).
+
+- Referee re-check 13:23: E1-E6 and QS.CertA1 FAITHFUL. A4 (where a statement-named table lives): option (b)
+  applied 13:47 (QS/Data/CertA1Table.lean; check data in CertA1Rows.lean, CertA1.lean). result.md written.
 
 ## Dead ends
 - Algebra directly in ChartRing after the generic soundness lemmas (simp + linear_combination on the evaluated
