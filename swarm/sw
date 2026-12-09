@@ -263,6 +263,15 @@ do_lean() {
     mem=$(( capb / 1073741824 ))
     echo "[sw] no systemd user scope here (a sandbox): running inside ${cg##*/}, whose cap of $(( capb / 1048576 )) MB is the share (SW_MEM_GB does not apply)"
   fi
+  # Lean's thread count bounds how many modules `lake build` compiles side by side, each a Lean process of 1.2-1.6 GB
+  # resident (9 Dec: M175's build of several modules was killed at 2 GB). Default: one thread per 2 GB of the share,
+  # at most the cores; a caller's LEAN_NUM_THREADS wins.
+  if [ -z "${LEAN_NUM_THREADS:-}" ]; then
+    local nth nc
+    nc=$(taskset -c "$cores" nproc 2>/dev/null || echo 1)
+    nth=$(( mem / 2 )); [ "$nth" -ge 1 ] || nth=1; [ "$nth" -le "$nc" ] || nth=$nc
+    export LEAN_NUM_THREADS=$nth
+  fi
   export PATH="$HOME/.elan/bin:$PATH"
   ( cd "$ROOT/lean" && exec ${wrap[@]+"${wrap[@]}"} taskset -c "$cores" timeout "$t" "$cmd" "$@" )
   rc=$?

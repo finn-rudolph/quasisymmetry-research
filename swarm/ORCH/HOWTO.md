@@ -195,6 +195,8 @@ Details and limits: `rules/CLUSTER.md`.
   add` (or the Agent tool's worktree),
   ```bash
   mkdir -p <worktree>/lean/.lake && cp -a --reflink=always ~/Code/mhd/lean/.lake/packages <worktree>/lean/.lake/
+  cp -a --reflink=always ~/Code/mhd/lean/.lake/build <worktree>/lean/.lake/   # built project modules (9 Dec): a fresh
+                                  # check otherwise rebuilds QS.Proofs.CertA1 (about 4 GB), above a 2 GB share
   cd <worktree> && swarm/sw lean <ID> lake exe cache get    # finds every file in place: no download
   ```
   The copy takes about 10 s (6.9 GB apparent, shared on disk). The worktree must be on `/home` (btrfs): `/tmp`,

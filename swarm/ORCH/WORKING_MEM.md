@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:33.
+10:26 on 272597c. Written 9 Dec 18:37.
 
 ## Aim of round 19
 
@@ -23,8 +23,9 @@ independent lanes never get it.
     form (M174 result.md §9).
   - M175 H: reviewed (all FAITHFUL, careful `GenuineRows` included), merged, frozen. For H's proof lanes: prove
     `Hierarchy`, `LevelTwo`, `ProfileRelation`, `ChartIdentities` (its four row identities), `QZeroJets`;
-    `GenuineRows` is off that path. Rule notes for the user (M175 and its referee): `LEAN_NUM_THREADS=1` for several
-    targets at 2 GB; `meta import` for `#guard` on data; `QS/Tests/` holds `example`s too.
+    `GenuineRows` is off that path. Its notes are in (the user, 9 Dec): `lean/README.md` (tests, `meta import`,
+    threads, the hash pitfall: adjust if M173's referee corrects it); `swarm/sw lean` sets `LEAN_NUM_THREADS` from
+    the share (one per 2 GB); HOWTO's worktree recipe copies the built modules.
   - X95 K3: reviewed (all FAITHFUL), merged, frozen. Its review has hints for K3's proof lane.
   - X96 `QS.TopInputs`: reviewed (both FAITHFUL), merged, frozen. `NOfInputsOfTopInputs.proof` is
     `fun h => QS.N_of_inputs_of_flowBox h` (the referee type-checked it): for the next proof lane.

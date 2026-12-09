@@ -11,7 +11,7 @@ Lean v4.36.0, Mathlib v4.36.0. Layout, conventions, modules, pitfalls, how to ru
 | `QS/Proofs/X.lean` | `theorem X.proof : X`, at first `:= sorry`; the lemmas of its proof |
 | `QS/Lib/` | general lemmas, not about this project |
 | `QS/Data/` | generated data (rows, derivations) |
-| `QS/Tests/` | `#eval` tests of the data |
+| `QS/Tests/` | tests: `#eval` and `#guard` of the data, `example`s about definitions |
 | `gen/` | the generators of `QS/Data/` |
 | `statements/X.md` | the English text of a careful statement `QS.X` and its witnesses |
 | `STATEMENTS.md` | the register: one row per file in `QS/Defs/`, `QS/Statements/`, `QS/Data/` |
@@ -72,7 +72,8 @@ end QS
   public lemma needs; plain `import` for what only proofs use (tactics, lemma files). Then `public section`, with
   helpers `private theorem`; or no section and `public theorem X.proof`. A declaration without `public` cannot be
   used outside its file: `X.proof` and every lemma another file uses are public.
-- **`QS/Tests/`:** `module`, plain imports.
+- **`QS/Tests/`:** `module`. A file whose data `#eval` or `#guard` evaluates is imported twice, `import X` and
+  `meta import X` (evaluation at compile time needs the meta phase); `example`s need only `import X`.
 - **Scratch files** start with `module` too. A file without it sees everything its imports import, a module only
   what they import publicly: a lemma found in a non-module scratch file can be unknown in `QS/`.
 - **`Unknown constant`, or `fun_prop` or `simp` with "No theorems found for ...", for a Mathlib name that exists:**
@@ -108,6 +109,10 @@ A statement missing a hypothesis still compiles and silently means something els
   the command and the sha256 of the output. Files stay under 2 MB.
 - `MvPolynomial` cannot be evaluated by `#eval`. The generator writes a list of terms, the `MvPolynomial` is built
   from it, and a file in `QS/Tests/` evaluates the list at random rational points and compares with Python's values.
+- **Kernel reduction on large `Nat`s** (`decide +kernel`, a checker): the kernel's caches hash a `Nat` literal by
+  its low 64 bits, so many literals that agree there (multiples of a large power of 2; packed rows whose lowest
+  slot is 0) make reduction quadratic: an order-47 determinant did not finish (M173, `swarm/M173/result.md`). Keep
+  the low bits varied: residues mod a large odd number, a salt in the lowest slot. M169's `checkSum` is not affected.
 
 ## Running Lean
 
@@ -118,7 +123,9 @@ A statement missing a hypothesis still compiles and silently means something els
 - Build a file: `swarm/sw lean <ID> lake build QS.Statements.X`. Look something up: `#check` in
   `scratch/<ID>.lean`, run with `swarm/sw lean <ID> lake lean scratch/<ID>.lean` (not `lake env lean`, which turns
   `autoImplicit` back on).
-- One Lean process at a time; no language server (`lake serve`, `lean-beam serve`).
+- One `swarm/sw lean` command at a time; no language server (`lake serve`, `lean-beam serve`). `lake build` of
+  several modules compiles as many side by side as Lean has threads, each a process of 1.2-1.6 GB; `swarm/sw lean`
+  sets `LEAN_NUM_THREADS` to one per 2 GB of your share (at most your cores). Raise it only if your share allows.
 - If `lake build` starts compiling Mathlib itself (thousands of files), stop it and say so.
 - If your imports do not fit your memory share, stop and say so.
 
