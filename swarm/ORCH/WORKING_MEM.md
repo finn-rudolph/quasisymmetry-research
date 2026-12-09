@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 10:22.
+10:26 on 272597c. Written 9 Dec 10:32.
 
 ## Aim of round 19
 
@@ -17,9 +17,11 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   re-checked (`REVIEW_2.md`). Waiting for the user: reads `lean/statements/N.md`, decides the optional edit (elliptic
   witness with curl nonzero at the elliptic point, as X90; the referee and I: keep), then the go to freeze the seven
   rows. Remove the worktrees `~/Code/mhd_wt/X92eq`, `X92` and `X90` (the evidence is in `swarm/X92/review/`).
-- **M168** ENDED 10:19 (4d57b30 in the worktree `~/Code/mhd_wt/M168`). Careful referee (Opus xhigh, background agent)
-  running since 10:21, cores 0-3, with the Lean equivalence to X92's `QS.N` in the scratch worktree
-  `~/Code/mhd_wt/M168eq`. Then the user compares the two `N.md` and chooses; the chosen version on swarm, not frozen.
+- **M168** ENDED 10:19, REVIEWED 10:31 (all FAITHFUL, no edits; `N.md`'s remarks true; `QS.N ↔ QS.X92.N` proved;
+  7f51249 in the worktree `~/Code/mhd_wt/M168`). Waiting for the user: M168's or X92's `N.md` (asked; I recommend
+  M168's), the optional ψ-on-a-tube clause. If M168: merge it (it replaces X92's files: resolve to M168's; the
+  register's rows to M168's declarations), check, then the freeze on the user's go. Then remove the worktrees
+  `M168eq`, `X92eq`, `X92`, `X90` (and `M168` after its merge).
 - **X90** SUPERSEDED by X92 (the user, 9 Dec): branch and worktree kept unmerged as the independent check; its module
   conversion stays uncommitted and is moot. Remove its worktree after X92's equivalence check.
 - **X91** (merged): freeze its eight careful rows next (asked the user); then remove its worktree.
@@ -44,7 +46,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-3 M168; 4-15 free; 16-19 the orchestrator's.
+- **Cores:** 0-15 free, 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
