@@ -14,7 +14,8 @@ Also read `rules/COMMON.md`. Commands: `swarm/ORCH/HOWTO.md`. Current state: `sw
 
 ## Hard limits
 
-- The safety rules of `rules/COMMON.md` and `rules/CLUSTER.md` are absolute: secrets, stripped logs, deleting on the cluster.
+- The safety rules of `rules/COMMON.md` and `rules/CLUSTER.md` are absolute: secrets, stripped logs, deleting on the
+  cluster.
 - At most 4 lanes at a time.
 - Commit named paths, never `git commit -a`: agents edit files at the same time.
 - Your own runs use cores 16-19; lanes use 0-15.
@@ -40,7 +41,7 @@ Also read `rules/COMMON.md`. Commands: `swarm/ORCH/HOWTO.md`. Current state: `sw
 A lane is one agent on one focused problem.
 
 1. **Agree with the user** on the problem and the setup:
-   - where it runs: **independent** (outside the repository in `~/Code/lanes/`, no history) or **in the repository** 
+   - where it runs: **independent** (outside the repository in `~/Code/lanes/`, no history) or **in the repository**
      (with the graph);
    - for an independent lane, which known results its brief includes; for every lane, the angle to start from (if any);
    - model, cores and memory, time limit (at most 5h). Lanes in the repository always have the cluster and are never
@@ -59,7 +60,7 @@ A lane is one agent on one focused problem.
    - The watcher wakes you when its status line is older than about 90 minutes or contains `URGENT:`; read it
      then. If two updates show no progress, tell the user or write to its `INBOX.md`. An urgent pitfall goes to the
      user and into the `INBOX.md` of every running lane.
-   - Submit its cluster requests at once, with the memory it asks for. A lane waiting for answers pauses; resume 
+   - Submit its cluster requests at once, with the memory it asks for. A lane waiting for answers pauses; resume
      it when they are in.
    - At its time limit plus a grace period, stop it; a short final turn writes its result.
 5. **When it ends:** for an independent lane, first collect its directory into the repository (`HOWTO.md`). Then a
@@ -67,9 +68,9 @@ A lane is one agent on one focused problem.
    taken; nothing more. Then add the usage to `LANES.md`, commit, push, tell the user.
 6. **Anything really important** that a lane or referee flags goes to the user at once: we do it as a next lane, or
    let it go. A fresh approach that did not reach a full proof is a candidate for a development lane.
-7. **An accepted fact shown wrong or incomplete** cannot wait for the round's close. Mark it disputed in its text at once,
-   pointing to the review; list what rests on it (`swarm/sw facts revoke <id> --dry-run`); tell the user and write to
-   the `INBOX.md` of every running lane that uses it.
+7. **An accepted fact shown wrong or incomplete** cannot wait for the round's close. Mark it disputed in its text at
+   once, pointing to the review; list what rests on it (`swarm/sw facts revoke <id> --dry-run`); tell the user and
+   write to the `INBOX.md` of every running lane that uses it.
 
 A continuation (resuming a lane, or a follow-up on the same problem) needs no brief writer: its brief and notes
 exist. When you resume a paused lane, give it the time it has left. Resuming doesn't need permission from the user.

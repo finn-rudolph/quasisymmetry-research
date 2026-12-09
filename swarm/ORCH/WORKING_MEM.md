@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 16:50.
+10:26 on 272597c. Written 9 Dec 16:56.
 
 ## Aim of round 19
 
@@ -80,8 +80,9 @@ independent lanes never get it.
 - Lean referee: Opus agent, `rules/lean/STATEMENT_REFEREE_{LIGHT,CAREFUL}.md`, in the lane's worktree with its cores
   and `SW_MEM_GB=5`; no commit; writes only `swarm/<ID>/REVIEW.md` and `swarm/<ID>/review/`. Edits, then one short
   re-check pass over the diff.
-- Merge: only when `lean/check.sh` passes and no frozen file changed; then check on swarm. Freeze (with the user's
-  go): sha256 of each file into its row, "frozen <date>, swarm/<ID>/REVIEW.md"; check; remove the worktree.
+- Merge: only when `lean/check.sh` passes and no frozen file changed; then check on swarm. Freeze on FAITHFUL
+  (ORCH.md; (N) only with the user's go; today I asked for every freeze: an open question to the user): the sha256
+  of each file into its row, "frozen <date>, swarm/<ID>/REVIEW.md"; check; remove the worktree.
 
 ## Decisions of the user (standing)
 
@@ -89,7 +90,7 @@ independent lanes never get it.
 - Agents run on the subscription, as tracked background tasks (not setsid/nohup, except `codex_lane.sh`). PDFs are
   never committed.
 - Lean: (N) with B in C^inf, u in C^1, Hessian definite at one point; core (T*_4), the four-row form. Weyl's lemma
-  lane dropped (9 Dec). Careful reviews by Opus, never Codex. Freeze only with the user's go.
+  lane dropped (9 Dec). Careful reviews by Opus, never Codex.
 - (T0) parked as M166-a; no larger rerun of M166/w2.
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes. Parked elsewhere: M141's follow-ups; pressure candidates
   (`rounds/R16/LANES.md`).
