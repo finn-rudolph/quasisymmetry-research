@@ -1,3 +1,2 @@
-STATUS 18:25 | now: translating Theorem A | since last: identified the frozen R4 and all six cofactors per upper row | next: generate rows 5–7 and test the eight-row ordering
-M163 §1 gives the four identities and the equality of the two ordinary ideals. Its §3.1 recovers DR1 from A2 and DR2 from A3. The chart specialization applies to every complex constants tuple.
-M169's CertA1Table supplies R4. X95's frozen UpperSeed.coefficients supplies the right hand sides. The new left hand sides come directly from M146's rows_chart.txt.
+STATUS 18:32 | now: complete | since last: four statements drafted, all 36,954 upper-row terms checked, full Lean check passed | next: light review, then the certificate proof lane
+See result.md for the statement names, source readings and per-identity proof chunks. The Lean tree checked at f33bf0b. check.txt and data_check.txt contain the completed checks. The sync helper could not write the Git index from its sandbox, so the work was committed directly on X97. No runs are active.
