@@ -5,11 +5,12 @@ Lane M171 (Claude Fable 5.2), 9 December 2026, branch `M171`.
 **Outcome.** The four definition files and the four statements `QS.Level2`, `QS.Bridge`, `QS.QZero`, `QS.NOfInputs`
 are written; `lean/check.sh` passes. The English texts of the three careful statements were committed before their
 Lean. The conventions were tested by computation against the frozen rows and passed, with six negative controls
-(§5). Five witnesses are stated; the two
-without the profile (`Bridge_witness_axis`, `QZero_witness_axis`) are proved, the three with a profile are not (§6).
+(§5). Five witnesses are stated and four are proved, among them the full hypothesis blocks of `Level2` and `Bridge`
+along a closed curve; `QZero_witness` is not proved (helical fields, §6). On the example of the witnesses Lean also
+proves the conclusion of `Level2` and the components t, c, d, a of the conclusion of `Bridge` (§5).
 Level: the faithfulness of the statements is my own reading, internally checked, and waits for the referee; the
-witness proofs marked proved are checked by Lean; the convention check is a computation (exact rational, and 60-digit
-floating point for the helical fields).
+witness proofs marked proved and the two example lemmas are checked by Lean; the convention check is a computation
+(exact rational, and 60-digit floating point for the helical fields).
 
 ## 1. Files
 
@@ -25,11 +26,13 @@ floating point for the helical fields).
 | `QS.NOfInputs` (light) | `lean/QS/Statements/NOfInputs.lean` | M156 §§2-7; `plan.md`, "Where (T*_4) enters" |
 | `QS.Level2_witness`, `Bridge_witness`, `Bridge_witness_axis`, `QZero_witness`, `QZero_witness_axis` | `lean/QS/Statements/<name>.lean` | the Witnesses sections of the three texts |
 
-Proof files, in `lean/QS/Proofs/`: one `<name>.lean` per statement (the status of each is in §4);
-`AxisData_lemmas.lean` (the evaluation map at a point of the chart: existence, uniqueness, none if `t c d = 0`; the
-unit circle as an arc with a parallel frame, `K = 1`); `Bridge_witness_lemmas.lean` (the fields
-`B_ν = ∇(φ + ν z log R)`: a C^∞ pair with `u = (-y, x, 0)` along the unit circle, `Q = -iν/2`).
-The convention check: `swarm/M171/check/convention_check.py`, output `convention_check.txt`.
+Proof files, in `lean/QS/Proofs/`: one `<name>.lean` per statement (the status of each is in §6);
+`AxisData_lemmas.lean` (restriction of arcs and frames; the evaluation map at a point of the chart: existence,
+uniqueness, none if `t c d = 0`; the unit circle as an arc with a parallel frame, `K = 1`);
+`Bridge_witness_lemmas.lean` (the fields `B_ν = ∇(φ + ν z log R)`: a C^∞ pair with `u = (-y, x, 0)` along the unit
+circle, `Q = -iν/2`, and the frame quotient for `ν = 1`); `Bridge_witness_profile.lean` (a profile of `B₁` around the
+unit circle, by the inverse function theorem); `Level2_example.lean`, `Bridge_example.lean` (§5, the checks in
+Lean). The convention check: `swarm/M171/check/convention_check.py`, output `convention_check.txt`.
 
 ## 2. The statements, every definition unfolded
 
@@ -71,7 +74,7 @@ Marked **[changes the statement]** where another reading gives a different theor
 1. **The pair need not lie along a closed curve [changes the statement; more general than the brief's "arc of Γ"].**
    The three hypotheses assume `IsPair ∞ γ N B u` for any `γ : ℝ → E3`, and no `IsClosedCurve`. The sources are local
    (M156 (C2), (C3), (C6): "a flow box along an arc"; M126 Theorem 3: a QS germ), and the predicate `IsPair` already
-   forces γ to be an immersed curve tangent to B. For closed curves the statements say what the brief asks. The
+   forces γ to be differentiable with `γ' ≠ 0` and tangent to B. For closed curves the statements say what the brief asks. The
    reason for the choice: by Theorem 1, the hypotheses of `QZero` cannot be met on a closed curve at all
    (`Q ≡ 0` on an arc gives a helix), so a closed-curve form of `QZero` would have no witness. The general form is
    the stronger statement; `NOfInputs` uses only its closed-curve instances.
@@ -151,6 +154,7 @@ Marked **[changes the statement]** where another reading gives a different theor
 
 ## 5. The convention check
 
+**By computation.**
 `swarm/sw run M171 swarm/M171/check/convention_check.py` (8 s; output `convention_check.txt`, `ALL CHECKS PASS`,
 244 lines `ok`). The script reads the frozen `lean/QS/Data/TStar4.lean` (decoding the base-24 term codes as
 `TStarTerms.lean` describes) and computes everything else from the Taylor series of a harmonic potential χ at a
@@ -175,20 +179,46 @@ The components `D u`, `D v`, `D η` and the four rows are tested as "they vanish
 (a wrong sign or order fails) but not the bridge as a theorem. The sign of η is fixed by the frozen
 `D_u = A + η - u²`, `D_v = A - η - v²` and tested by the control `u ↔ v`.
 
+**In Lean, on the field of case A0.** The script computes with its own copy of the definitions. Two lemmas, used
+by no statement, test the Lean definitions themselves on `B₁ = ∇(φ + z log R)`, the unit circle and the frame
+(inward normal, `(0, 0, 1)`), for every profile `(U, h, w)` of `B₁` with `circle s ∈ U`:
+
+- `QS.AxisWitness.level2_B1` (`lean/QS/Proofs/Level2_example.lean`): the four conclusions of `Level2` at s. On the
+  way: `K = 1`, `Q = -i/2`, `g = -i`, `W = -4` on the circle, `h(1, 0) = 0`, and `∂_F h(1, 0) = 1` for every profile
+  (`hF_B1`). These are the values of the script.
+- `QS.AxisWitness.bridge_tcda_B1` (`lean/QS/Proofs/Bridge_example.lean`): the conclusion of `Bridge` in the
+  components t, c, d, a, for every evaluation map at `P(s)`: `P` is constant, `δ = 2i`, `h_F = 1`, and the frozen
+  `D_t, D_c, D_d, D_a`, decoded by Lean, vanish at `P = (1, -i/2, i/2, -i, 0, 0, 0)`. A wrong sign of δ or of W, or
+  another order of the coordinates, would make this false. `IsChartPoint.map_specialize` gives the value of any
+  frozen table at a point of the chart.
+
+Not done in Lean: `D_u, D_v, D_η` and the rows on the example. They contain the other twelve constants (derivatives
+of h up to order 4 and of `log(w/w₀)` up to order 3 at (1, 0)), and the rows have 381 KB of terms.
+
 ## 6. Witnesses
 
 | Witness | Says | Proved |
 |---|---|---|
-| `QS.Bridge_witness_axis` | there are a closed curve, a C^∞ pair along it, an arclength curve `σ` on all of ℝ and a frame with, at every s: `K = 1`, `Q = -i/2`, `P = (1, -i/2, i/2, -i, 0, 0, 0)`, and an evaluation map at `P(s)` exists | yes: the unit circle, `B = ∇(φ + z log R)`, `u = (-y, x, 0)`, `e₁` the inward normal, `e₂ = (0, 0, 1)` |
-| `QS.QZero_witness_axis` | the same with `Q = 0`, `K = 1` at every s | yes: the unit circle, `B = ∇φ`, the same u and frame |
+| `QS.Bridge_witness` | the whole hypothesis block of `Bridge` can be met along a closed curve (arc over `a < b`, frame, profile, `Q ≠ 0`), with `P(s)` a point of the chart | yes |
+| `QS.Level2_witness` | the whole hypothesis block of `Level2` can be met along a closed curve | yes, from `Bridge_witness` |
+| `QS.Bridge_witness_axis` | there are a closed curve, a C^∞ pair along it, an arclength curve `σ` on all of ℝ and a frame with, at every s: `K = 1`, `Q = -i/2`, `P = (1, -i/2, i/2, -i, 0, 0, 0)`, and an evaluation map at `P(s)` exists | yes |
+| `QS.QZero_witness_axis` | the same with `Q = 0`, `K = 1` at every s | yes |
 | `QS.isChartPoint_exists`, `IsChartPoint.unique`, `IsChartPoint.ne_zero` | an evaluation map at `p ∈ ℂ⁷` exists iff `p_t p_c p_d ≠ 0`, and is unique | yes |
-| `QS.Bridge_witness` | the whole hypothesis block of `Bridge` can be met along a closed curve (arc over `a < b`, frame, profile, `Q ≠ 0`), with `P(s)` a point of the chart | no: needs a profile for `∇(φ + z log R)` near the circle |
-| `QS.Level2_witness` | the whole hypothesis block of `Level2` can be met along a closed curve | derived in Lean from `Bridge_witness`; so no |
-| `QS.QZero_witness` | the whole hypothesis block of `QZero` can be met (no closed curve) | no: the examples are helical fields (Bessel functions, or the Cauchy-Kovalevskaya theorem), and their profile |
+| `QS.QZero_witness` | the whole hypothesis block of `QZero` can be met (no closed curve) | no |
 
-"A strong hypothesis can hold": the strong hypotheses are `Q ≠ 0` on the arc (`Bridge`) and `Q ≡ 0` on the arc
-(`QZero`); the `_axis` witnesses show each on a whole closed curve, with the pair, the arc and the frame. What
-they leave open is the existence of a profile, which is M156 Prop. `prop:box` (a).
+The example of the first three: the unit circle, `B₁ = ∇(φ + z log R)` on `{R > 0}`, `u = (-y, x, 0)`, `e₁` the
+inward normal, `e₂ = (0, 0, 1)`. Its profile: F, G, H, W are functions of `(s, z) = (x² + y², z)`, the map
+`(s, z) ↦ (F, G)` has the derivative `(a, b) ↦ (-a, -2b)` at (1, 0), and Mathlib's inverse function theorem gives
+`h = H ∘ Ψ`, `w = W ∘ Ψ` with Ψ the local inverse (`exists_profile_B1`). The example of `QZero_witness_axis`: the
+same with `B₀ = ∇φ`, the pair of `N_witness_pair`; there `W = 0`, so it has no profile.
+
+`QZero_witness` is not proved. By M156's Theorem 1 its hypotheses cannot be met on a closed curve; the examples are
+helically symmetric fields with a helical axis and vanishing quadrupole (M126 Lemma 6.1(iii), with `W = 4κ₀²τ₀ ≠ 0`),
+given by modified Bessel functions or by the Cauchy-Kovalevskaya theorem, and Mathlib has neither.
+
+"A strong hypothesis can hold": the strong hypotheses are `Q ≠ 0` on the arc (`Bridge`), shown by `Bridge_witness`
+with all other hypotheses, and `Q ≡ 0` on the arc (`QZero`), shown by `QZero_witness_axis` on a closed curve without
+the profile and stated in full by `QZero_witness`.
 
 ## 7. Proof sketch of `NOfInputs`, against M156
 
@@ -253,7 +283,8 @@ Everything the brief asks is stated. Missing in Mathlib, and therefore quantifie
 
 - Bishop (parallel) frames and Frenet frames of space curves; the frame is quantified with its defining equations.
 - The Poincaré lemma (`curl B = 0` on a ball gives `B = ∇χ`); the statements do not mention χ.
-- The flow box: existence of the profile (inverse function theorem applied to `(χ, F, G)`, and the flow of u).
+- The flow box: existence of the profile for a general pair (inverse function theorem applied to `(χ, F, G)`, and
+  the flow of u). For the axisymmetric example the profile is constructed (§6).
 - Modified Bessel functions, for the helical fields of the witness of `QZero`.
 - "A closed curve with constant curvature and torsion is a circle" (top layer).
 
