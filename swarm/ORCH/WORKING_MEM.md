@@ -37,7 +37,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   modules, convert X90's headers before its freeze, then a short re-check), then freeze X91's careful rows.
 - **M167** (Lean pilot P1) RUNNING since 23:11, Opus xhigh (Agent tool, `swarm/.state/M167.agent`), cores 8-11, 4 h
   (until 03:11), brief `swarm/M167/BRIEF.md`. Request kernel_big SUBMITTED 12-09 00:02: jobs 32332389-32332396,
-  32332398, 32332400 (9 back, A1L3_ring runs); kernel_big2 SUBMITTED 00:26: 32335621-32335624 (`JOBS.md`); when they end: `cluster_out.py M167/kernel_big <ids> -o M167/kernel_big`, OUT row,
+  32332398, 32332400 (9 back, A1L3_ring runs); kernel_big2 SUBMITTED 00:26: 32335621-32335624; ring_big SUBMITTED 00:31: 32336275 (`JOBS.md`); when they end: `cluster_out.py M167/kernel_big <ids> -o M167/kernel_big`, OUT row,
   line in its INBOX (or resume it if it paused).
 - **PUSHES HELD** (since 12-09 00:02): M167's `sw ask` commit f9e2f08 put 37.5 MB of generated .lean files into
   the history (`A2S_*` 2.29 MB, over the 2 MB rule; deleted again in 837f260; 7 MB packed). Removing them is a

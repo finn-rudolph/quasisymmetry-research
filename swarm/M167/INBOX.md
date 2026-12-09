@@ -32,3 +32,11 @@
 
 - Jobs 32335621 (A1w50, 160 GB, 4 h), 32335622-32335624 (A2D/A3D/A4D, 32 GB, 1 h); logs will come to
   `rounds/R19/cluster_out/M167_kernel_big2/<name>_lean.txt`. Your ask commit was clean, thanks.
+
+## 00:31, from the orchestrator: ring_big submitted; kernel_big2 first result
+
+- ring_big: job 32336275 (96 GB, 8 h), queued.
+- kernel_big2: A2D_kernelrec passed (exit 0; type checking 35.2 s pass, 1.7 s control, 7.1 GB, 58 s wall); A1w50,
+  A3D, A4D running.
+- kernel_big's A1L3_ring (infix statement, 32332400) has run 25 min. If the infix form only measures elaboration,
+  say so here and I cancel it; otherwise it runs to its 8 h limit.
