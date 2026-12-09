@@ -146,6 +146,10 @@ Details and limits: `rules/CLUSTER.md`.
   `export PATH=$HOME/.elan/bin:$PATH`. Lean v4.36.0; Mathlib tag v4.36.0 (the latest stable on 8 Dec).
 - Base project `~/Code/lean/mathlib_base` (outside the repository; `install_log.txt`). The Mathlib cache is in
   `~/.cache/mathlib`, so `lake exe cache get` in a project pinned to Mathlib v4.36.0 reuses it (a minute, no download).
+- The project's Lean project is `lean/` (the user, 8 Dec): package `qs`, library `QS` (root `lean/QS.lean`), pinned
+  to Mathlib v4.36.0 (`lake-manifest.json` as in the base project), `.lake/` ignored. Its `.lake/packages` is a btrfs
+  reflink copy of the base project's (`cp -a --reflink=always`, no download); Mathlib counts as built there (`lake
+  build --no-build <module>`). A fresh checkout: `cd lean && lake exe cache get`.
 - Memory: a file with `import Mathlib` peaked at 6.6 GB resident (47 s). Lean lanes import only the Mathlib modules
   they need, and get memory shares by that.
 
