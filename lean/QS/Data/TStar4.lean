@@ -3,6 +3,10 @@ module
 
 public import QS.Defs.TStarTerms
 
+-- Compile each literal list as a chunk. Extracting every closed list suffix separately
+-- makes the interpreter spend minutes loading the tables for a rational-point test.
+set_option compiler.extract_closed false
+
 @[expose] public section
 
 namespace QS.TStar.Data
