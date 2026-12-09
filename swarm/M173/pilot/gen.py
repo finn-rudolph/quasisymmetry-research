@@ -10,6 +10,8 @@ usage: python gen.py p2 <minor.json> [--native] [--control]
        python gen.py p3k <pair> <K>          (Kronecker point w = 2^K, one determinant)
 """
 import hashlib
+import sys as _sys
+_sys.set_int_max_str_digits(0)
 import math
 import json
 import sys
