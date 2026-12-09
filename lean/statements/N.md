@@ -10,7 +10,7 @@
 >
 > **Corollary 2** ((N) for $C^6$ pairs). Assume (T) at $h_F\neq0$. No $C^6$ pair along a closed curve is elliptic at a point of the curve.
 
-Two changes to the corollary, both decided in the brief. $\mathbf B$ is $C^\infty$ in place of $C^6$. The assumption (T) is dropped: it is an input of the proof, proved elsewhere, and not a hypothesis of (N). The graph entry [2f15dd88] and the original problem state (N) for $C^2$ fields, with ellipticity at every point of the curve and through the Hessian of a primitive $\psi$; the relation is at the end of the next section. [Graph entry 2f15dd88](../../knowledge/graph/2f15dd88.md) · [The original (N)](../../swarm/M126/BRIEF.md)
+The statement below differs from the corollary in two ways, both decided beforehand (the user, 8 Dec; [the brief](../../swarm/M168/BRIEF.md)). $\mathbf B$ is $C^\infty$ in place of $C^6$. The assumption (T) is dropped: it is an input of the proof of the corollary, with its own record [a282cf5c], and not a hypothesis of (N). The graph entry [2f15dd88] and the original problem state (N) for $C^2$ fields, with ellipticity at every point of the curve and through the Hessian of a primitive $\psi$; the relation is at the end of the next section. [Graph entry 2f15dd88](../../knowledge/graph/2f15dd88.md) · [The original (N)](../../swarm/M126/BRIEF.md)
 
 **Statement ((N), `QS.N`).** Let $\Gamma$ be a closed embedded $C^1$ curve in $\mathbb R^3$ and let $(\mathbf B,\mathbf u)$ be a $C^\infty$ pair along $\Gamma$. Then $\Gamma$ is not elliptic at any of its points.
 
@@ -29,7 +29,7 @@ Both are determined by $\Gamma$ and $p$: they do not depend on the choice of $\g
 - at every point of $N$: $\ \operatorname{curl}\mathbf B=0$, $\ \operatorname{div}\mathbf B=0$, $\ \operatorname{div}\mathbf u=0$, $\ [\mathbf u,\mathbf B]=0$, $\ \mathbf u\cdot\mathbf B=1$;
 - at every point $p$ of $\Gamma$: $\ \mathbf B(p)\neq0$, $\ \mathbf B(p)\in T_p\Gamma$, and $\mathbf u(p)$ is a real multiple of $\mathbf B(p)$.
 
-Here $[\mathbf u,\mathbf B]=(\mathbf u\cdot\nabla)\mathbf B-(\mathbf B\cdot\nabla)\mathbf u$ is the Lie bracket of vector fields. Only its vanishing is used, so the other sign convention gives the same pairs.
+Here $[\mathbf u,\mathbf B]=(\mathbf u\cdot\nabla)\mathbf B-(\mathbf B\cdot\nabla)\mathbf u$ is the Lie bracket of vector fields. Only its vanishing is used, so the other sign convention gives the same pairs. The source defines pairs for $k\ge2$; the conditions involve first derivatives only, so they make sense for $k\ge1$, and the source's Corollary 3 uses $k=1$.
 
 **Ellipticity.** Let $(\mathbf B,\mathbf u)$ be a pair along $\Gamma$ and $p$ a point of $\Gamma$. The field $\mathbf B\times\mathbf u$ is $C^1$ on $N$. Put
 
