@@ -1,0 +1,75 @@
+== lean/check.sh in X93/lean
+
+== 1. register and hashes
+  70 rows, 47 frozen; 135 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 11
+    QS/Proofs/Bridge.lean:5
+    QS/Proofs/CertBranchSound.lean:5
+    QS/Proofs/Level2.lean:5
+    QS/Proofs/N.lean:5
+    QS/Proofs/NOfInputs.lean:5
+    QS/Proofs/QZero.lean:5
+    QS/Proofs/QZero_witness.lean:5
+    QS/Proofs/TConstCurv.lean:5
+    QS/Proofs/TCore.lean:5
+    QS/Proofs/TCurve.lean:5
+    QS/Proofs/TStar4.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  2126 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.Bridge.proof                          reviewed sorry: QS.Bridge
+  QS.Bridge_witness.proof                  reviewed proved
+  QS.Bridge_witness_axis.proof             reviewed proved
+  QS.CertA1.proof                          frozen   proved
+  QS.CertBranchSound.proof                 draft    sorry: QS.CertBranchSound
+  QS.CertBranch_witness_controls.proof     draft    proved
+  QS.CertBranch_witness_identity.proof     draft    proved
+  QS.CertBranch_witness_point.proof        draft    proved
+  QS.CertBranch_witness_steps.proof        draft    proved
+  QS.CertBranch_witness_unit.proof         draft    proved
+  QS.CertDerivSound.proof                  frozen   proved
+  QS.CertDeriv_witness_accept.proof        frozen   proved
+  QS.CertDeriv_witness_carry.proof         frozen   proved
+  QS.CertDeriv_witness_chart.proof         frozen   proved
+  QS.CertDeriv_witness_control.proof       frozen   proved
+  QS.CertDeriv_witness_repeat.proof        frozen   proved
+  QS.CertSumSound.proof                    frozen   proved
+  QS.CertSum_witness_accept.proof          frozen   proved
+  QS.CertSum_witness_carry.proof           frozen   proved
+  QS.CertSum_witness_control.proof         frozen   proved
+  QS.CertSum_witness_ctl_carry.proof       frozen   proved
+  QS.CertTableSound.proof                  frozen   proved
+  QS.CertTable_witness_accept.proof        frozen   proved
+  QS.CertTable_witness_borrow.proof        frozen   proved
+  QS.CertTable_witness_chart.proof         frozen   proved
+  QS.CertTable_witness_control.proof       frozen   proved
+  QS.Level2.proof                          reviewed sorry: QS.Level2
+  QS.Level2_witness.proof                  reviewed proved
+  QS.N.proof                               frozen   sorry: QS.N
+  QS.NOfInputs.proof                       reviewed sorry: QS.NOfInputs
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.QZero.proof                           reviewed sorry: QS.QZero
+  QS.QZero_witness.proof                   reviewed sorry: QS.QZero_witness
+  QS.QZero_witness_axis.proof              reviewed proved
+  QS.TConstCurv.proof                      frozen   sorry: QS.TConstCurv
+  QS.TCore.proof                           frozen   sorry: QS.TCore
+  QS.TCurve.proof                          frozen   sorry: QS.TCurve
+  QS.TParts_witness_moving.proof           frozen   proved
+  QS.TParts_witness_stationary.proof       frozen   proved
+  QS.TStar4.proof                          frozen   sorry: QS.TStar4
+  QS.TStar4OfParts.proof                   frozen   proved
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+
+== result
+  PASS
+EXIT 0
