@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 11:18.
+10:26 on 272597c. Written 9 Dec 12:14.
 
 ## Aim of round 19
 
@@ -21,6 +21,11 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **X91** (T*_4): FROZEN 11:18 (the user's go), eight rows. All 15 register rows are frozen. Worktrees X90 (the module
   diff in `scratch/X90/modules.patch`) and X91 removed; no Lean worktree left. English texts stay out of the checker
   (the user, 9 Dec: no hash of `lean/statements/*.md`).
+- **S5** survey RUNNING since 12:13 (Opus xhigh, background agent, cores 4-7, 2 h; `rounds/R19/formalization_plan/`):
+  the closure of (N) in C^∞ form, careful/light, the definition layer, certificates, the order. At its end: show the
+  user; add the C^∞ node (`new_node.md`) by the graph's rules; then today's statement lanes (careful beyond (N): Fable;
+  the data format + checker soundness statement: one careful lane); tomorrow the bulk by Codex (the user's free reset).
+  Open question to the user: light statement writers today by Codex or Fable/Opus?
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
@@ -110,4 +115,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M169 (Claude), X93 (Codex), S5 (strategy agents), Q5 (checking agents).
+- Next free IDs: M169 (Claude), X93 (Codex), S6 (strategy agents), Q5 (checking agents).

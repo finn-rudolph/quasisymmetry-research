@@ -1,4 +1,4 @@
-Last updated 2026-12-09 12:03 by the orchestrator
+Last updated 2026-12-09 12:14 by the orchestrator
 
 # Round 19: lanes
 
@@ -17,6 +17,7 @@ simplification in sight, formalize now (blueprint, Lean pilots, (N) from axioms 
 C^6); Lean 65-156k lines, 3-16 person-years; names (T*_4) (proved on U) and (T*_3) [bb93df15] (open); follow-ups
 S4-1 to S4-6 below. Usage: 167k tokens, 123 tools, 65 min.
 **Q4** (the user, 9 Dec, before the freeze of (N)): checking agent: is `lean/statements/N.md` what physicists care about, within the vacuum scope (hypotheses too strong or different from the literature's, the conclusion physicists ask)? Papers in `refs/`, online search allowed; reports to the orchestrator only (no files), its assessment shown to the user. Opus xhigh, started 10:45, cores 4-7 for small checks. ENDED 11:04: accepted as the right form of (N), a strong one; the definitions agree with Burby-Kallinikos-MacKay, Boozer and weak quasisymmetry in vacuum; objections only to the remarks (the converse; ellipticity as ι₀ ≠ N, the parabolic case ι₀ = N not covered; one point equivalent to every point for pairs; the closed curve essential); a finite-order version as a later candidate. Its report: `rounds/R19/N_to_physics.md`. The user: `N.md` stays as it is (mathematical). Usage: 245k tokens, 47 tools, 20 min.
+**S5** (the user, 9 Dec): survey of the closure of (N) in C^∞ one-point form: careful or light per node, the definition layer (central: each definition file to exactly one lane), the certificate inventory (the requirements of one data format and checker: the user asked whether to fix the format before rewriting the checker; my advice: the format first), the order (today statement writing, careful beyond (N) by Fable; from tomorrow the bulk by Codex), the proposed graph node for the C^∞ form. Prompt `rounds/R19/formalization_plan/PROMPT.md`, output there. Opus xhigh, cores 4-7, 2 GB, 2 h from 12:13.
 **Lean rule writer** (the user, 8 Dec 19:33): assesses the user's proposed Lean rules (statement and proof lanes and
 referees) per `rounds/R19/lean_rules/PROMPT.md`, output `rounds/R19/lean_rules/ASSESSMENT.md`. Opus xhigh, cores 0-7,
 no `import Mathlib` (memory). ENDED 19:44: `ASSESSMENT.md`: the four roles are right; review in two tiers (full blind
@@ -91,7 +92,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M169 (Claude), X93 (Codex), Q5 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M169 (Claude), X93 (Codex), Q5 (checking agents), S6 (strategy agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
