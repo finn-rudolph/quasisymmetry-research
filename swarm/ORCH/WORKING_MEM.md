@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 09:55.
+10:26 on 272597c. Written 9 Dec 10:22.
 
 ## Aim of round 19
 
@@ -17,9 +17,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   re-checked (`REVIEW_2.md`). Waiting for the user: reads `lean/statements/N.md`, decides the optional edit (elliptic
   witness with curl nonzero at the elliptic point, as X90; the referee and I: keep), then the go to freeze the seven
   rows. Remove the worktrees `~/Code/mhd_wt/X92eq`, `X92` and `X90` (the evidence is in `swarm/X92/review/`).
-- **M168** RUNNING since 09:54 (Fable xhigh, background agent, cores 0-3, 3 h; worktree `~/Code/mhd_wt/M168`, branch
-  M168 from 4ae2258): (N) written a third time from scratch (the user). At its end: careful referee (Opus) plus a Lean
-  proof of equivalence with X92's `QS.N` (merged on swarm); then the user chooses the English text to keep.
+- **M168** ENDED 10:19 (4d57b30 in the worktree `~/Code/mhd_wt/M168`). Careful referee (Opus xhigh, background agent)
+  running since 10:21, cores 0-3, with the Lean equivalence to X92's `QS.N` in the scratch worktree
+  `~/Code/mhd_wt/M168eq`. Then the user compares the two `N.md` and chooses; the chosen version on swarm, not frozen.
 - **X90** SUPERSEDED by X92 (the user, 9 Dec): branch and worktree kept unmerged as the independent check; its module
   conversion stays uncommitted and is moot. Remove its worktree after X92's equivalence check.
 - **X91** (merged): freeze its eight careful rows next (asked the user); then remove its worktree.
@@ -91,7 +91,7 @@ Rule suggestions:
   (906451f7 instead of 05e4f39e): for a referee.
 - qslib: a "finishing modulo p" helper (M146 referee); a shared exact printer with a float guard (M151 referee);
   `qslib.singular.run`'s `max_rss_gb` only polls, only `sw run`'s SW_MEM_GB cap is hard (M160 referee).
-- `swarm/sw`: SW_MEM_GB takes whole numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python
+- `swarm/sw`: `sw run` fails in a lane worktree (looks for `.venv` there; M168); SW_MEM_GB takes whole numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python
   (M166). `swarm/.gitignore`: `*/scratch/` misses deeper scratch directories.
 - M166 referee's tangent-cone certificate (`swarm/M166/review/sing_local.py` with CONE=K, `sing_orbit.py`): fibre
   dimension at a point in seconds; reusable, could go into qslib.
