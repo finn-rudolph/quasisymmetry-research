@@ -137,7 +137,11 @@ $\operatorname{ord}\psi(t\ell^2+1)>0$ and $\psi(z)$ (so $\psi(c-d)$) is bounded.
 
 For curves this is the pole part of [58f63063]: M137 `a_proof.md` families B, B0 with $d>0$ ("excluded except
 $d=1/2$ and $q=d>1/2$; $d=1/2$: $L^2=-1$, $q\in\{0\}\cup(-\infty,-\tfrac12)$") and B2b, B2u, B2b0, B2u0 (all excluded);
-ACCEPTED (M137 REVIEW verdict 1). The same cell in M158's fan: CurvePoleCells case (ii) (M174's statement).
+ACCEPTED (M137 REVIEW verdict 1). The same cell in M158's fan (M158 REVIEW verdicts 1, 3: ACCEPTED): in the plane
+$m=0$ ($x$ a unit, the case of Theorem B_N) with $d>0$ ($\ell$ polar; $d,w$ in units of $\nu(T)$, $T=\sqrt t$) the
+survivors are the (ii) cells $(0,1,w)$ with $w<-1$ or $w=0$ and $(0,1)$, $z\equiv0$ (profile-free ideal $L^2+1$), and
+the cancellation cell $(0,d,d)$, $1<d<\infty$ ($Z^2=L^2$, $c_0d_0=0$), which holds no place (verdict 3, quadrupole
+charts); `swarm/M158/fan/table.txt`. This is CurvePoleCells case (ii) (M174's statement).
 
 *Transfer to germs (this lane's reading; CLAIM).* M137's proof starts from "every function is a Puiseux series in $k$
 at the place, and $D=\ell E$, $E=k\,d/dk$, $\ell\not\equiv0$" (`a_proof.md`, Method). On a germ over an algebraically
@@ -150,7 +154,10 @@ rational-root tests over $\mathbb Q[\text{symbols}]$, whose conclusions are poly
 after any specialization into $K$. Nothing uses $K=\mathbb C$, convergence, compactness or a global function field.
 The X75 referee read the same steps as local (addendum 2026-12-05, step 4: "It uses nothing global"); what this
 reading adds is that they are also formal and field-independent. A referee should confirm it on M137's engine
-(`swarm/M137/engine.py`, `cells.py`): every decision is an exact computation over $\mathbb Q$.
+(`swarm/M137/engine.py`, `cells.py`) or M158's (`fan/curve_fan.py`, `decide2.py`): every decision is an exact
+computation over $\mathbb Q$ at rational sample exponents (a grep finds no float, numpy or mpmath in either), and
+M158's face lemma (`result.md` §1: "every monomial ... is $T^{-o}$ times a convergent function") needs only "a Puiseux
+series with nonzero constant term", and $D=-\tfrac\ell2\,T\,d/dT$, which holds on a germ because $DT=-\tfrac\ell2T$.
 The rows M137 uses are Frenet-section rows ($C_3,W_{11},W_{12}\pm W_{21},H_{03},H_{04}$); their translation to the
 chart rows (and $C_3$, $W_{11}$ to field identities, which hold identically in $\mathcal O_{\rm chart}$) is the same
 dictionary K2 needs for the curve form; it is not new here.

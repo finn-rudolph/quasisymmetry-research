@@ -109,8 +109,8 @@ trdeg 2
   conclusion contradicts `ResidueIndep`).
 - **[e7997b82] `RegularSubwall`.** `k.dl ≠ 0`, CC, `0 < val t`, `IsDRegular ν δ`, `ResidueIndep ν ![toExt I F' x]`,
   `val z < 0`, `0 < val (t * z^2)` → `False`. All $h_F$, any dimension. Rows (M154 REVIEW verdict 1): $C_3=8E_1$
-  (field), $E_2$ ($D_\eta$, field), $H_{30}=\tfrac43R_0$, $H_{40}=16R_3$, the $R_1$ face and $R_1-T^2R_2$ (on
-  $T=\sqrt t$, a cover: hand step E). Four rows suffice. **Add to `plan.md` K4** (missing there: the graph links it to
+  (field), $E_2$ ($D_\eta$, field), $H_{30}=\tfrac43R_0$, $H_{40}=16R_3$, the $R_1$ face and $R_1-tR_2$ (the $W_{31}$
+  analogue); faces are read on the cover $T=\sqrt t$ (clause E, hand step). Four rows suffice. **Add to `plan.md` K4** (missing there: the graph links it to
   [0d12eb98] by a note only).
 
 ### 2.6 [1acb4528] at moving centre (X83 `wall.md`, varying-centre part)
@@ -166,7 +166,8 @@ suffices), 2.1 splits into R (2.4-2.6), II (2.3), Lo (2.9).
   lemma A0), Lemma T (2.1), entry Lo (2.9), entry II = [b400eeac] in place form (2.2, 2.3, with K2's germ statements
   G1, G2), and the $D$-regular block at moving centre: [0d12eb98] l. 7-37 only (2.4), [a5f03b8f] (2.5),
   **[e7997b82] (2.5, missing in `plan.md`)**, [1acb4528] at moving centre only (2.6); [5dc10038] in the weak form 2.8.
-- **Out:** [0d12eb98] 5(a), 5(b3) and the rest of l. 39-68, C8 (`stationary_wall.md`), `wall_exceptional.md`;
+- **Out:** clause F of the place lemma (K2's `PlaceTaylor`: its only users are off the route);
+  [0d12eb98] 5(a), 5(b3) and the rest of l. 39-68, C8 (`stationary_wall.md`), `wall_exceptional.md`;
   [1acb4528]'s constant-centre branch; smooth proper models, saturated foliations, holomorphic leaves, the
   countably-generated-field embedding, analytic continuation, Fuchs theory (S4's "+23-66k lines" for models and Fuchs
   theory drop out).

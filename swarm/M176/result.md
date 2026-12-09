@@ -1,6 +1,6 @@
 # M176 result: the surfaces' two non-algebraic steps in place form, and the K4 statement sheet
 
-9 Dec 2026, 17:58-18:40. Files: `b400eeac_place.md` (problem 1), `K4_sheet.md` (problems 2-3), `scripts/`.
+9 Dec 2026, 17:58-18:30. Files: `b400eeac_place.md` (problem 1), `K4_sheet.md` (problems 2-3), `scripts/`.
 
 ## 0. Most important first
 
@@ -60,7 +60,9 @@ No restatement failed.
 
 Rows used by the new parts: $R_1$ and the field only (Lemma I), the field only (Lemma A), none (Lemmas T, L).
 Place-lemma clauses K4 then needs: Lemma 0, E, S, G, R and the new formal leaf L. **Clause F (Taylor flow) is not
-needed** on (N)'s route any more: its three users (5(a), 5(b)'s sub-square-root interval, C8) are all off the route.
+needed** on (N)'s route any more: its three users (5(a), 5(b)'s sub-square-root interval, C8) are all off the route
+(M152 `lemma.md` §6, §8: [a5f03b8f] and [1acb4528] use E, G, R only). So K2's `PlaceTaylor` statement need not be
+proved for (N).
 
 ## 2. What this says about the structure (graded: heuristic unless stated)
 
