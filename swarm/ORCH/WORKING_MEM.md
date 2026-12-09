@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 17:27.
+10:26 on 272597c. Written 9 Dec 17:31.
 
 ## Aim of round 19
 
@@ -20,9 +20,9 @@ independent lanes never get it.
   M174 K2 (Fable, cores 8-11, 2 GB, 4 h from 17:20), M175 H (Fable, cores 12-15, 2 GB, 4 h from 17:20), X95 K3
   (Astra, cores 0-3, cap 2 GB, 3 h from 17:19, PID in `swarm/.state/X95.pid`). Worktrees `~/Code/mhd_wt/<ID>`.
   At each end: referee per tier (M174, M175 careful for b3997828, 9229f3d5, light for the rest; X95 light), freeze.
-- **Queue** (4-lane limit, 9 GB): X96 C2 (`EightRowsAreFour`, data #8; Astra, light; after M173 for memory);
-  X97 `QS.TopInputs` (Astra, light); K4's research lane (brief writer `rules/BRIEF_REPO.md`; restates b400eeac and
-  0d12eb98 5(b3); then K4's statements); the checkers for kinds 10, 11 after M174 and X95 freeze `Places` and
+- **Queue** (4-lane limit, 9 GB): first free slot: K4's research lane M176 (the user's go: Opus, brief writer
+  first); then X96 C2 (`EightRowsAreFour`, data #8; Astra, light; after M173 for memory);
+  X97 `QS.TopInputs` (Astra, light; before C2 if a slot frees before M173 ends); K4's statements after M176; the checkers for kinds 10, 11 after M174 and X95 freeze `Places` and
   `TStarGradings` (their conclusions use them); kind 12 needs a fan format (a design lane); kinds 7, 8 after M173.
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
@@ -35,12 +35,6 @@ independent lanes never get it.
 
 ## Open for the user
 
-- M172's referee (merged 3357330): three more gaps let wrong certificates PASS the Python checkers (none of the 23
-  stored ones); eb941ee0, dc6ef8d6 marked disputed (graph note and dc6ef8d6's commit pointer at the round's close,
-  LANES open items). The user's choice: M172-a (Opus, 1 h, the referee's three tested guards and five probes as
-  controls) or no new Python certificates (Lean checkers only). My advice: the latter, unless (T*_3) or another lane
-  plans new Python certificates.
-- K4's research lane (brief writer, Opus or Fable, 3 h): asked for the go 17:21.
 - `pre-squash-swarm` (local backup of the pre-squash chain, large blobs): never push; delete once the user is content.
 - Rule suggestions:
   - INDEPENDENT_LANE.md: save cited outputs as `.txt` (`.gitignore` ignores `*.out`, `*.log`, `*.pkl`; lanes write
@@ -109,6 +103,9 @@ independent lanes never get it.
   lane dropped (9 Dec). Careful reviews by Opus, never Codex. Review tier (careful or light) agreed with the
   user per lane (ORCH.md, 9 Dec): the tiers in the plan below are proposals to agree.
 - (T0) parked as M166-a; no larger rerun of M166/w2.
+- No new certificates go through the Python checkers of M152, M155: new certificates go through the Lean checkers
+  only (the user, 9 Dec, after M172's referee; no M172-a).
+- K4's research lane: Opus, with a brief writer (`rules/BRIEF_REPO.md`), at the first free slot (the user, 9 Dec).
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes. Parked elsewhere: M141's follow-ups; pressure candidates
   (`rounds/R16/LANES.md`).
 
