@@ -1,0 +1,5 @@
+'QS.CertSumSound.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CertDerivSound.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CertTableSound.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CertSum_witness_carry.proof' depends on axioms: [propext]
+'QS.CertTable_witness_accept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]

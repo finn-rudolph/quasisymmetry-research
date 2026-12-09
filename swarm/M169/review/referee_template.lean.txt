@@ -1,0 +1,31 @@
+module
+
+import QS.Defs.CertChart
+import QS.Defs.CertTable
+import QS.Defs.TStarSystem
+import QS.Data.CertWitness
+import Mathlib.Tactic
+
+namespace QS.Cert
+open TStar
+
+-- referee: the design's delta = 512 • (D k).restrictScalars ℤ kills every variable that is not a coordinate
+example (k : Constants ℂ) (j : ℕ) (hj : 7 ≤ j) :
+    ((512 : ℤ) • (D k).restrictScalars ℤ) (chartVal k j) = 0 := by
+  unfold chartVal
+  split_ifs with h1 h2
+  · omega
+  · simp [Derivation.coe_restrictScalars]
+  · simp
+
+-- referee: the components of the d30 witness are bridge copies of X91's D tables at the shift dropVar B j,
+-- with factor 512 * (1 / scale): 512 for D_t, D_c, D_d, D_a; 16 for D_u, D_v; 1 for D_e
+example : checkTable x91Alph (dropVar Witness.d30_B 0) 512 Data.D_t Witness.d30_F0 = true := by decide +kernel
+example : checkTable x91Alph (dropVar Witness.d30_B 1) 512 Data.D_c Witness.d30_F1 = true := by decide +kernel
+example : checkTable x91Alph (dropVar Witness.d30_B 2) 512 Data.D_d Witness.d30_F2 = true := by decide +kernel
+example : checkTable x91Alph (dropVar Witness.d30_B 3) 512 Data.D_a Witness.d30_F3 = true := by decide +kernel
+example : checkTable x91Alph (dropVar Witness.d30_B 4) 16 Data.D_u Witness.d30_F4 = true := by decide +kernel
+example : checkTable x91Alph (dropVar Witness.d30_B 5) 16 Data.D_v Witness.d30_F5 = true := by decide +kernel
+example : checkTable x91Alph (dropVar Witness.d30_B 6) 1 Data.D_e Witness.d30_F6 = true := by decide +kernel
+
+end QS.Cert
