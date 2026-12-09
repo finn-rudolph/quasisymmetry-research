@@ -79,7 +79,12 @@ class LeanFile:
 
     def write(self):
         OUT.mkdir(exist_ok=True)
-        body = self.core + "\nnamespace M167\n\nset_option profiler true\nset_option Elab.async false\n\n" + "\n\n".join(self.parts) + "\n\nend M167\n"
+        hb = ""
+        if getattr(self, "heartbeats", None):
+            hb = ("-- maxHeartbeats: the kernel check of a 10^6-product identity exceeds the default 200000\n"
+                  "-- (cluster run kernel_big: (kernel) deterministic timeout after 157 s); a finite cap.\n"
+                  f"set_option maxHeartbeats {self.heartbeats}\n")
+        body = self.core + "\nnamespace M167\n\nset_option profiler true\nset_option Elab.async false\n" + hb + "\n" + "\n\n".join(self.parts) + "\n\nend M167\n"
         (OUT / f"{self.name}.lean").write_text(body)
         return OUT / f"{self.name}.lean"
 
@@ -128,11 +133,12 @@ def field_lines(lf, depth):
 
 
 # ---------------------------------------------------------------- linear identities
-def linear_identity(name, items, method, spec=None, control=True, wmul=None):
+def linear_identity(name, items, method, spec=None, control=True, wmul=None, heartbeats=None):
     """items: list of (cofactor dict, operand), operand = ('row', key, poly) or ('D', key, poly).
     Checks Σ cofactor·operand = 0 after integerization. spec: dict var -> value applied to data
     (only for 'row' operands, a ring hom). wmul: extra factor multiplied into every cofactor."""
     lf = LeanFile(name, noncomp=(method != "native"), core=CORE_REC if method == "kernelrec" else CORE)
+    lf.heartbeats = heartbeats
     ops = {}
     for q, (kind, key, poly) in items:
         if spec:
@@ -229,6 +235,7 @@ def stored_D(items):
 LADDER = {  # specializations of identity A1 (ring homs: variables set to 0)
     "L2": ["hFFFF", "mFFF", "mFFG", "mFGG", "mGGG", "lFF", "lFG", "lGG", "omF", "hFF", "hF", "e", "a", "v",
            "u", "dl"],
+    "L25": ["hFFFF", "mFFF", "mFFG", "mFGG", "mGGG", "lFF", "lFG", "lGG", "omF", "hFF", "hF", "e", "a", "v", "u"],
     "L3": ["hFFFF", "mFFF", "mFFG", "mFGG", "mGGG", "lFF", "lFG", "lGG", "omF", "hFF", "hF", "e", "a"],
     "L4": [],
 }
@@ -402,6 +409,8 @@ def m152(method):
     items = [(par(ident["cofactors"]["T5"]), ("row", "T5", par(st["T5"]))),
              (par(ident["cofactors"]["T3"]), ("row", "T3", par(st["T3"]))),
              (mono(-1), ("row", "TGT", tgt))]
+    if method == "ring":
+        return ring_file("M152_ring", items)
     return {f"M152_{method}": linear_identity(f"M152_{method}", items, method)}
 
 
@@ -522,10 +531,10 @@ def main(which):
         for method in ("kernelrec", "native"):
             log.update(jets_R7(method))
     if "m152" in which:
-        for method in ("kernel", "kernelrec", "native"):
+        for method in ("kernel", "kernelrec", "native", "ring"):
             log.update(m152(method))
     if "ring" in which:
-        for lvl in ("L2", "L3"):
+        for lvl in ("L2", "L25", "L3"):
             log.update(ring_file(f"A1{lvl}_ring", A1, spec={z: 0 for z in LADDER[lvl]}))
         log.update(ring_file("A1L4_ring", A1))
     if "ladder" in which:
@@ -541,7 +550,7 @@ def main(which):
         w = mul(P(mono(1), V("a"), V("u"), V("v"), V("e")),
                 P(mono(1), *(V(x) for x in ("dl", "hF", "hFF", "omF", "omG", "lFF", "lFG", "lGG"))))
         for method in ("kernelrec", "native"):
-            log[f"A1w50_{method}"] = linear_identity(f"A1w50_{method}", A1, method, wmul=w)
+            log[f"A1w50_{method}"] = linear_identity(f"A1w50_{method}", A1, method, wmul=w, heartbeats=4000000)
     if "A234" in which:
         for nm, items in (("A2", A2), ("A3", A3), ("A4", A4)):
             for method in ("kernel", "kernelrec", "native"):

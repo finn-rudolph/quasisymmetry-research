@@ -36,6 +36,8 @@ if __name__ == "__main__":
     print("| log | exit | kernel pass, control | native interp. | elab | LCNF+IR | wall | peak GB | axioms |")
     print("|---|---|---|---|---|---|---|---|---|")
     for p in paths:
+        if not p.exists():
+            continue
         d = parse(p)
         ax = "; ".join(a.strip() for a in d["axioms"])
         print(f"| {d['name']} | {d['exit']}{' OOM' if d['killed'] else ''} | {', '.join(d['kernel'] or d['ring'])} "
