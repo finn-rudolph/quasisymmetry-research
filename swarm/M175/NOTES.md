@@ -1,4 +1,4 @@
-STATUS 17:56 | MEMORY: resolved for `lean/check.sh` (PASS at 2 GB, one Lean thread, 17:51, after the orchestrator copied the main checkout's built modules into `lean/.lake/build`); on its own `QS.Proofs.CertA1` (M169) was killed at 2 GB here (built alone, one thread, 17:47); every file of M175 builds under 2 GB (peak 1.4 GB) | now: witness proof `GenuineRows_witness_levels` | since last: `swarm/M175/check/convention_check.py` passes (62 checks on each of 5 exact Killing fields, 9 negative controls fail): the 13 rows vanish at `axisJets`, the multipole relations with the factors -12i, -24i hold also for profiles with S_1, S_2 not zero, the genuine rows detect the failure of the next level | next: numerical test of `ChartIdentities` (P' = D(P)), result.md
+STATUS 18:07 | MEMORY: none open (`lean/check.sh` PASS at 2 GB, 18:06, with the built modules the orchestrator copied in; `QS.Proofs.CertA1` alone was killed at 2 GB here at 17:47) | now: done; final commit and sync | since last: `GenuineRows_witness_levels` proved, `GenuineRows_witness` proved from `ProfileRelation`; `swarm/M175/check/chart_check.py` passes (P' = D(P) and the four rows at random exact jets); `QS/Tests/Levels.lean`; `swarm/M175/result.md` | next: nothing
 
 # M175 notes (track H statements)
 
@@ -19,3 +19,8 @@ Time limit 21:20.
   `swarm/M175/check/convention_check.log`. Found on the way: with the lower levels in force the stored rows are the
   fibre coefficients themselves (H03 = R_03, W11 = S_11, H22 = R_22, W12 = S_12, W21 = S_21 on the perturbed
   profiles; C3 = K Kbar R_11).
+
+- 18:00 `swarm/sw run M175 swarm/M175/check/chart_check.py` (12 s) passes: at jets with C3 = W11 = 0 and (L2),
+  P' = D(P) in all seven components, and R0 = 6 K^-3 H03, R1 = -i K^-1 W12, R2 = -i K W21, R3 = K^-4 H04.
+- 18:06 `lean/check.sh` PASS (2442 declarations; `GenuineRows_witness_levels.proof` proved,
+  `GenuineRows_witness.proof` sorry: QS.ProfileRelation).
