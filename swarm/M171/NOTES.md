@@ -1,4 +1,4 @@
-STATUS 13:06 | now: the English texts of Level2, Bridge, QZero | since last: the convention check passes (swarm/M171/check/convention_check.py, .txt): on 3 axisymmetric fields (exact) and 2 helical fields (60 digits), P from the Lean definitions is a zero of the frozen D and of R_0..R_3 at the profile constants, (L2) holds, 6 negative controls fail; no change of the definitions needed | next: the Lean statements, witnesses, check.sh, result.md
+STATUS 13:09 | now: the Lean statements Level2, Bridge, QZero, NOfInputs and their witnesses | since last: the English texts lean/statements/{Level2,Bridge,QZero}.md; the convention check passes (see below) | next: check.sh, witness proofs, result.md
 
 # Notes of M171 (for a fresh agent)
 

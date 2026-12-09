@@ -571,7 +571,9 @@ def main():
     results = []
     ex = dict(conv=lambda q: q, is_zero=lambda v: (v.size() if isinstance(v, C) else v) == 0, tables=tables)
     F_ = Fraction
-    cases = [("A1 axisymmetric, al=1/3, nu=1/2, be=0, ep=0; e1(0) = (-1,0,0)",
+    cases = [("A0 axisymmetric, chi = phi + z log R (al=0, nu=1, be=0, ep=0), the field of the Lean witnesses; "
+              "e1(0) = (-1,0,0)", (F_(0), F_(1), 0, 0), [F_(-1), F_(0), F_(0)]),
+             ("A1 axisymmetric, al=1/3, nu=1/2, be=0, ep=0; e1(0) = (-1,0,0)",
               (F_(1, 3), F_(1, 2), 0, 0), [F_(-1), F_(0), F_(0)]),
              ("A2 axisymmetric, al=1/3, nu=1/2, be=1/5, ep=-1/7; e1(0) = (3/5,0,4/5)",
               (F_(1, 3), F_(1, 2), F_(1, 5), F_(-1, 7)), [F_(3, 5), F_(0), F_(4, 5)]),
@@ -598,7 +600,7 @@ def main():
     neg = []
     for control in ("frame orientation", "Q conjugate", "delta sign", "W sign", "G derivatives swapped",
                     "u, v swapped"):
-        a = analyse("A2", axisymmetric_chi(*cases[1][1]), cases[1][2], control=control, verbose=False, **ex)
+        a = analyse("A2", axisymmetric_chi(*cases[2][1]), cases[2][2], control=control, verbose=False, **ex)
         chi, r0, b, Tax = helical_chi("0.6", "1")
         bneg = analyse("B", chi, [mp.mpf(1), mp.mpf(0), mp.mpf(0)], control=control, verbose=False, **nm)
         print(f"  control '{control}': axisymmetric A2 {'passes (!)' if a else 'fails'}, "

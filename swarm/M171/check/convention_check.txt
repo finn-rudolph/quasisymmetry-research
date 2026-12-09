@@ -1,4 +1,56 @@
 frozen data: lean/QS/Data/TStar4.lean {'D_t': 4, 'D_c': 4, 'D_d': 4, 'D_a': 3, 'D_u': 36, 'D_v': 36, 'D_e': 142, 'R0_Xi': 768, 'R1_W12': 2902, 'R2_W21': 2895, 'R3_H04': 9424}
+== A0 axisymmetric, chi = phi + z log R (al=0, nu=1, be=0, ep=0), the field of the Lean witnesses; e1(0) = (-1,0,0)
+  F(p0) - 1 = 0, G(p0) = 0, H(p0) = 0, W(p0) = -4
+    ok   |B(p0)|^2 = 1 (normalized): |value| = 0
+    ok   (d/ds)^1 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^2 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^3 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^4 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 0
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 0
+  w0 = w(1,0) = -4; h_F = 1
+    ok   h(1, 0) = 0: |value| = 0
+    ok   h_G(1, 0) = 0 (M156 Prop. 7(b)): |value| = 0
+    ok   h_GG = omega_F (profile relation (D)): |value| = 0
+    ok   h_FG = h_F omega_G (profile relation (D)): |value| = 0
+    ok   w(1, 0) = W(p0): |value| = 0
+    ok   <T, e1> = 0 at p0: |value| = 0
+    ok   |e1| = 1 at p0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^1: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^2: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^3: |value| = 0
+  K(0) = (1) + (0) i, Q(0) = (0) + (-1/2) i, g(0) = (0) + (-1) i
+  K'(0) = (0) + (0) i, Q'(0) = (0) + (0) i
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 0
+    ok   (L2) 4 Im(conj(K) g) = W(p0): |value| = 0
+    ok   delta = K conj(g) - conj(K) g  (= -i w0/2): |value| = 0
+  P.t(0) = (1) + (0) i
+  P.c(0) = (0) + (-1/2) i
+  P.d(0) = (0) + (1/2) i
+  P.a(0) = (0) + (-1) i
+  P.u(0) = (0) + (0) i
+  P.v(0) = (0) + (0) i
+  P.eta(0) = (0) + (0) i
+    ok   P' = D(P): component t: D(P(0)) - P'(0): |value| = 0
+    ok              component t: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component c: D(P(0)) - P'(0): |value| = 0
+    ok              component c: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component d: D(P(0)) - P'(0): |value| = 0
+    ok              component d: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component a: D(P(0)) - P'(0): |value| = 0
+    ok              component a: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component u: D(P(0)) - P'(0): |value| = 0
+    ok              component u: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component v: D(P(0)) - P'(0): |value| = 0
+    ok              component v: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component eta: D(P(0)) - P'(0): |value| = 0
+    ok              component eta: D(P(0)) alone: |value| = 0
+    ok   row R0_Xi at P(0): |value| = 0
+    ok   row R1_W12 at P(0): |value| = 0
+    ok   row R2_W21 at P(0): |value| = 0
+    ok   row R3_H04 at P(0): |value| = 0
 == A1 axisymmetric, al=1/3, nu=1/2, be=0, ep=0; e1(0) = (-1,0,0)
   F(p0) - 1 = 0, G(p0) = 0, H(p0) = 0, W(p0) = -2
     ok   |B(p0)|^2 = 1 (normalized): |value| = 0
