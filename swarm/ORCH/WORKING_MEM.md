@@ -44,7 +44,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
 - **Cores:** 0-15 free, 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
-  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig| X9[0-2] | M16[78] ' bash swarm/ORCH/watch_cluster_local.sh`
+  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
 
 ## Decisions of the user
