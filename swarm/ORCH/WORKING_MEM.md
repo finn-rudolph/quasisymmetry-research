@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 16:56.
+10:26 on 272597c. Written 9 Dec 17:04.
 
 ## Aim of round 19
 
@@ -14,6 +14,9 @@ independent lanes never get it.
 - **M172** ENDED 16:50 (pivot gap closed in both Python checkers, 7bc7a6c on branch M172; all certificates and
   controls rerun). Its referee (Opus, `rules/REFEREE.md`) RUNNING in the worktree `~/Code/mhd_wt/M172`, cores 0-3. Then:
   merge (scope: M152/M155 check.py, controls, transcripts, FORMAT files, swarm/M172), usage into LANES, tell the user.
+- **M173** RUNNING since 17:10 (Opus xhigh, Agent tool, background; Lean pilot P2/P3 = S5's C3: kernel cost of
+  determinants and resultants, kinds 7-8; measurement, writes only `swarm/M173/`, no worktree; cores 4-7, 6 GB, 3 h,
+  cluster open). At its end: referee (`rules/REFEREE.md`), tell the user; its format recommendation feeds track C.
 - Done today and merged: X93 (frozen), X94 (`QS.CertBranchSound` proved in 14 min by Astra: fast on checker-soundness
   proofs), M171 (frozen 6e011cf). No other lane running; no Lean worktree left.
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
@@ -21,7 +24,7 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 M172; 4-15 free; 16-19 the orchestrator's.
+- **Cores:** 0-3 M172's referee; 4-7 M173; 8-15 free; 16-19 the orchestrator's.
 
 ## Open for the user
 
@@ -135,5 +138,5 @@ cluster's base Lean project.
 
 - Take every time from `date` or git, never from memory. Record a thing before saying it is recorded.
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M173 (Claude), X95 (Codex), S6 (strategy agents), Q5 (checking
+- Next free IDs: M174 (Claude), X95 (Codex), S6 (strategy agents), Q5 (checking
   agents).
