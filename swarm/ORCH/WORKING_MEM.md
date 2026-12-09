@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 20:45.
+10:26 on 272597c. Written 8 Dec 21:02.
 
 ## Aim of round 19
 
@@ -28,6 +28,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean setup agent** (the user's go 20:45): Opus xhigh, cores 0-7 (`SW_CORES=0-7 swarm/sw lean ORCH`), 2.5 h; SETUP
   items 1-6 (lakefile, `sw lean`, memory, worktrees, `lean/check.sh`, `lean/STATEMENTS.md`, `lean/README.md` from the
   draft; Codex test of `sw lean`). Does not commit: review its diff, commit, report to the user. Cluster: the user.
+  After it: trim `lean/README.md` like the rule drafts (the user: no notes on which classical rules a file replaces,
+  no models, no Lean introduction; keep the pitfalls), then delete `drafts/lean/README.md`.
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
   affected; corrections for the merge in R19's LANES.md. Cluster w1-w3 all OUT (w2, w3: no answer at the 60 GB cap,
   both primes); no M166 jobs left, no rerun (the user).
@@ -104,6 +106,8 @@ Rule suggestions:
 ## Notes
 
 - Take every time from `date` or git, never estimate.
+- The user edits drafts on GitHub: `git fetch` before committing there. `origin` pushes to GitHub, then GitLab; a
+  rejected push can still update one of them (8 Dec: repaired by a merge commit, no force push).
 - Before launching a lane, check the reviews that landed since its brief writer started.
 - Agent prompts: tell agents to wait on a PID, never with `pgrep -f`; check a stuck agent's wait loops (`pgrep -x
   sleep`, their parents) before anything else.
