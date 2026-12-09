@@ -4,6 +4,9 @@ public import QS.Defs.TStarPrimes
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Algebraic.Basic
+import Mathlib.RingTheory.Algebraic.Integral
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! Lemmas on the definitions of `QS/Defs/TStarPrimes.lean`: each says that a definition means
 what `lean/statements/TCore.md` says it means. -/
@@ -93,5 +96,26 @@ theorem trdegMod_eq_trdeg_quotient (I : Ideal ChartRing) [I.IsPrime] :
     IsLocalization.isAlgebraic _ (nonZeroDivisors (ChartRing ⧸ I))
   have h := trdeg_add_eq ℂ (ChartRing ⧸ I) (A := FractionRing (ChartRing ⧸ I))
   rw [trdegMod, ← h, trdeg_eq_zero (R := ChartRing ⧸ I), add_zero]
+
+/-- A prime of transcendence degree 0 is the ideal of a point: every element of the chart ring
+is constant modulo it. -/
+theorem constMod_of_trdegMod_eq_zero (I : Ideal ChartRing) [I.IsPrime] (h : trdegMod I = 0)
+    (f : ChartRing) : ConstMod I f := by
+  rw [trdegMod_eq_trdeg_quotient, trdeg_eq_zero_iff] at h
+  have hint : Algebra.IsIntegral ℂ (ChartRing ⧸ I) := Algebra.IsAlgebraic.isIntegral
+  obtain ⟨c, hc⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := ℂ)
+    (K := ChartRing ⧸ I)).2 (Ideal.Quotient.mk I f)
+  refine ⟨c, ?_⟩
+  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
+  exact hc.symm
+
+/-- If every coordinate is constant modulo a `D`-stable ideal, the ideal is not moving. -/
+theorem not_moving_of_constMod {k : Constants ℂ} {I : Ideal ChartRing} (hI : IsDStable k I)
+    (h : ∀ i : Coord, ConstMod I (coord i)) : ¬ Moving k I := by
+  rintro ⟨i, hi⟩
+  obtain ⟨c, hc⟩ := h i
+  have h' := hI _ hc
+  rw [map_sub, Derivation.map_algebraMap, sub_zero] at h'
+  exact hi h'
 
 end QS.TStar

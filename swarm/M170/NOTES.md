@@ -1,4 +1,4 @@
-STATUS 13:00 | now: full lean/check.sh, then the reread with the source hidden and result.md | since last: English texts (TCore.md, TCurve.md, TConstCurv.md); QS/Defs/TStarPrimes.lean; the four statements with sorry proofs; two witnesses stated and proved; lemmas on the definitions proved; all build at 5 GB | next: check.sh, result.md
+STATUS 13:08 | now: finished; the final check and the last commit | since last: lemmas on the definitions (trdeg 0 is a point), the fit test (TStar4OfParts proved in swarm/M170/fit/, not in QS/), result.md, lean/check.sh PASS | next: the careful referee; nothing open in this lane
 
 # M170 notes
 
@@ -22,3 +22,7 @@ STATUS 13:00 | now: full lean/check.sh, then the reread with the source hidden a
 - Found: no source for a positive-dimensional set of zeros of D inside the rows at fixed constants in the guard
   (the brief's "curves and surfaces of stationary points exist"); M142 REVIEW says "if present". So no witness that
   "moving" cannot be dropped. It stays a hypothesis, as the source has it.
+- Fit test: `swarm/M170/fit/TStar4OfParts.lean` proves `TCore → TCurve → TConstCurv → TStar4` (run:
+  `SW_MEM_GB=5 swarm/sw lean M170 lake lean ../swarm/M170/fit/TStar4OfParts.lean`; output `fit/check.txt`). In `QS/`
+  the proof stays `sorry` (statement lane); K1 can move it.
+- Result: `swarm/M170/result.md`. Check: `swarm/M170/check.txt`.
