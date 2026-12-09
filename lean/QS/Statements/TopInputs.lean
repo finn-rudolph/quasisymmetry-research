@@ -10,7 +10,7 @@ namespace QS
 
 open scoped ContDiff
 
-/-- M156, `swarm/M156/composition.tex` §§2–3 (field step and flow box), in the form of
+/-- M156, `swarm/M156/composition.tex` §§2–3 (field step and flow box; graph [f27f23fa], M156 Theorem 1), in the form of
 `hTop` in M171's `QS.N_of_inputs_of_flowBox` (`swarm/M171/REVIEW.md`, A3).
 A pair elliptic at one point of a closed curve yields a pair along the same curve, a unit-speed
 field line with a Bishop frame on all of ℝ, local profiles through every parameter, and one

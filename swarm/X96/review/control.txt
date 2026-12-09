@@ -1,0 +1,11 @@
+swarm/X96/review/control.lean:22:17: error: Tactic `rfl` failed: The left-hand side
+  (∀ (γ : ℝ → QS.E3) (L : ℝ),
+      QS.IsClosedCurve γ L →
+        ∀ (N : Set QS.E3) (B u : QS.E3 → QS.E3),
+          QS.IsPair (↑⊤) γ N B u →
+            ∀ (t₀ : ℝ),
+              QS.IsEllipticAt γ B u t₀ →
+                ∃ N' B' u' σ e₁ e₂,
+  [... the two sides printed in full; they differ only in the last comparison, < 0 against ≤ 0]
+errors: 1
+exit 1
