@@ -1,0 +1,36 @@
+ok   pair: div B = 0
+ok   pair: div u = 0
+ok   pair: u.B = 1
+ok   pair: B = gamma' on the curve (nonzero, tangent)
+ok   pair: u = B on the curve (parallel)
+ok   pair: curl B = 0
+ok   pair: [u, B] = 0
+ok   pair: beta = 0 on the normal planes (not elliptic)
+ok   pair: B x u = 0
+ok   elliptic: div B = 0
+ok   elliptic: div u = 0
+ok   elliptic: u.B = 1
+ok   elliptic: B = gamma' on the curve (nonzero, tangent)
+ok   elliptic: u = B on the curve (parallel)
+ok   elliptic: [u, B] = 0
+     elliptic: curl B = [2*y + y/(x**2 + y**2), -2*x - x/(x**2 + y**2), 0] ; at (0, 1, 0): [3, 0, 0]
+ok   elliptic: curl B != 0 at (0, 1, 0)
+     elliptic: B x u = [x*(-x**2 - y**2 + 1), y*(-x**2 - y**2 + 1), -z]
+ok   elliptic: B x u = -grad psi, psi = (s - 1)^2/4 + z^2/2
+ok   elliptic: curl B = (2 + 1/s) (y, -x, 0)
+     elliptic: beta(v, v) at gamma(t), v = a (cos t, sin t, 0) + b e_z: -2*a**2 - b**2
+ok   elliptic: beta(v, v) = -2 a^2 - b^2 at every point of the curve
+ok   vacuum: div B = 0
+ok   vacuum: div u = 0
+ok   vacuum: u.B = 1
+ok   vacuum: B = gamma' on the curve (nonzero, tangent)
+ok   vacuum: u = B on the curve (parallel)
+ok   vacuum: curl B = 0
+     vacuum: [u, B] = [2*y*z/(x**2 + y**2), -2*x*z/(x**2 + y**2), 0] ; at (1, 0, 1): [0, -2, 0]
+ok   vacuum: [u, B] != 0 at (1, 0, 1)
+ok   vacuum: [u, B] = (2 y z/s, -2 x z/s, 0)
+     vacuum: B x u = [x*(-x**2 - y**2 - z**2 + 1)/(x**2 + y**2), y*(-x**2 - y**2 - z**2 + 1)/(x**2 + y**2), -z]
+     vacuum: beta(v, v) at gamma(t), v = a (cos t, sin t, 0) + b e_z: -2*a**2 - b**2
+ok   vacuum: beta(v, v) = -2 a^2 - b^2 at every point of the curve
+     vacuum: Jacobian of B x u at (1, 0, 0): [[-2, 0, 0], [0, 0, 0], [0, 0, -1]]
+ALL OK
