@@ -333,4 +333,97 @@ noncomputable def coprimeModP (p L1 L2 : Nat) (R1 R2 : List Int) : Bool :=
           false (Nat.beq (headN (revAcc [] (modL p S1))) 0)))
       (dropZeros L2 R2)) (dropZeros L1 R1)
 
+/-! ## P2, packed, in segments: stored checkpoints (the packed rows after k steps) bound each theorem's memory -/
+
+noncomputable def stepsPk (p W s mu MQ : Nat) (k : Nat) (rows : List Nat) : Option (List Nat) :=
+  Nat.rec (motive := fun _ => List Nat → Option (List Nat)) (fun rows => some rows)
+    (fun _ r rows => Option.rec (motive := fun _ => Option (List Nat)) none (fun rows' => r rows')
+      (stepPk p W s mu MQ rows)) k rows
+
+noncomputable def natListBeq : List Nat → List Nat → Bool :=
+  fun xs => List.rec (motive := fun _ => List Nat → Bool) (fun ys => isNilL ys)
+    (fun x _ r ys => List.rec (motive := fun _ => Bool) false (fun y ys' _ => Nat.beq x y && r ys') ys) xs
+
+/-- `k` packed steps from `rows` give exactly the stored checkpoint `cp` (constants of `nonsingModPk`). -/
+noncomputable def segPk (p n k : Nat) (rows cp : List Nat) : Bool :=
+  Option.rec (motive := fun _ => Bool) false (fun r => natListBeq r cp)
+    (stepsPk p 72 49 (Nat.div (Nat.shiftLeft 1 49) p) (slotMask 72 49 n) k rows)
+
+/-- The first segment starts from the stored sparse matrix. -/
+noncomputable def segPk0 (p n k : Nat) (m : List (List (Nat × Int))) (cp : List Nat) : Bool :=
+  bif Nat.blt 32768 p && Nat.blt p 65536 then
+    Option.rec (motive := fun _ => Bool) false (fun rows => segPk p n k rows cp) (packAll p 72 n m)
+  else false
+
+/-- The last segment: the remaining `k` steps succeed. -/
+noncomputable def segPkLast (p n k : Nat) (rows : List Nat) : Bool :=
+  elimPk p 72 49 (Nat.div (Nat.shiftLeft 1 49) p) (slotMask 72 49 n) k rows
+
+/-! ## P2, packed and salted: the head at the top slot, a never-pivoted salt column in slot 0
+
+The kernel hashes a literal by its low 64 bits. With the head in slot 0, the low 64 bits of a packed row are its
+next entry, mostly zero early in a sparse elimination, so most row literals collide (measured: the 203 minor's
+first 60 steps take 12.9 s, the next 70 steps 1.5 s). Here column j of the n real columns sits in slot n - j,
+and slot 0 carries a salt (row i: (i+1)·40503 mod p), combined by the row operations like any column and never
+pivoted, so the low bits of the row literals stay spread. -/
+
+noncomputable def stepPkR (p W s mu MQ len : Nat) (rows : List Nat) : Option (List Nat) :=
+  (List.rec (motive := fun _ => Option (Nat × Nat) → Option (List Nat))
+    (fun piv => Option.rec (motive := fun _ => Option (List Nat)) none (fun _ => some []) piv)
+    (fun R _ k piv =>
+      forceN (Nat.shiftRight R (Nat.mul len W)) (fun h =>
+        forceN (Nat.land R (Nat.sub (Nat.shiftLeft 1 (Nat.mul len W)) 1)) (fun T =>
+        Option.rec (motive := fun _ => Option (List Nat))
+          (bif Nat.beq (Nat.mod h p) 0 then consNat T (k none) else k (some (h, T)))
+          (fun aP => bif Nat.beq (Nat.mod h p) 0 then consNat T (k piv)
+            else forceN (combPk p s mu MQ aP.1 h T aP.2) (fun R' => consNat R' (k piv))) piv)))
+    rows) none
+
+/-- `n` steps; at the step with `len` real columns left the head is slot `len`. -/
+noncomputable def elimPkR (p W s mu MQ : Nat) (n : Nat) (rows : List Nat) : Bool :=
+  Nat.rec (motive := fun _ => List Nat → Bool) (fun rows => isNilL rows)
+    (fun k r rows => Option.rec (motive := fun _ => Bool) false (fun rows' => r rows')
+      (stepPkR p W s mu MQ (Nat.succ k) rows)) n rows
+
+noncomputable def packRowR (p W n salt : Nat) (row : List (Nat × Int)) : Option Nat :=
+  (List.rec (motive := fun _ => Nat → Option Nat)
+    (fun _ => some salt)
+    (fun e _ r lo => bif Nat.ble lo e.1 && Nat.blt e.1 n then
+        Option.rec (motive := fun _ => Option Nat) none
+          (fun acc => forceN (Nat.add (Nat.shiftLeft (modP p e.2) (Nat.mul (Nat.sub n e.1) W)) acc) some)
+          (r (Nat.succ e.1))
+      else none) row) 0
+
+noncomputable def packAllR (p W n : Nat) (m : List (List (Nat × Int))) : Option (List Nat) :=
+  (List.rec (motive := fun _ => Nat → Option (List Nat)) (fun _ => some [])
+    (fun row _ r i => Option.rec (motive := fun _ => Option (List Nat)) none (fun x => consNat x (r (Nat.succ i)))
+      (packRowR p W n (Nat.mod (Nat.mul (Nat.succ i) 40503) p) row)) m) 0
+
+/-- **P2 check, packed and salted** (the same constants as `nonsingModPk`; n + 1 slots). -/
+noncomputable def nonsingModPkR (p n : Nat) (m : List (List (Nat × Int))) : Bool :=
+  bif Nat.blt 32768 p && Nat.blt p 65536 then
+    Option.rec (motive := fun _ => Bool) false
+      (fun rows => elimPkR p 72 49 (Nat.div (Nat.shiftLeft 1 49) p) (slotMask 72 49 (Nat.succ n)) n rows)
+      (packAllR p 72 n m)
+  else false
+
+/-! Segments for the salted packed elimination. `len` = real columns left at the start of the segment. -/
+
+noncomputable def stepsPkR (p W s mu MQ : Nat) (k len : Nat) (rows : List Nat) : Option (List Nat) :=
+  (Nat.rec (motive := fun _ => Nat → List Nat → Option (List Nat)) (fun _ rows => some rows)
+    (fun _ r len rows => Option.rec (motive := fun _ => Option (List Nat)) none (fun rows' => r (Nat.sub len 1) rows')
+      (stepPkR p W s mu MQ len rows)) k) len rows
+
+noncomputable def segPkR (p n k len : Nat) (rows cp : List Nat) : Bool :=
+  Option.rec (motive := fun _ => Bool) false (fun r => natListBeq r cp)
+    (stepsPkR p 72 49 (Nat.div (Nat.shiftLeft 1 49) p) (slotMask 72 49 (Nat.succ n)) k len rows)
+
+noncomputable def segPkR0 (p n k : Nat) (m : List (List (Nat × Int))) (cp : List Nat) : Bool :=
+  bif Nat.blt 32768 p && Nat.blt p 65536 then
+    Option.rec (motive := fun _ => Bool) false (fun rows => segPkR p n k n rows cp) (packAllR p 72 n m)
+  else false
+
+noncomputable def segPkRLast (p n k : Nat) (rows : List Nat) : Bool :=
+  elimPkR p 72 49 (Nat.div (Nat.shiftLeft 1 49) p) (slotMask 72 49 (Nat.succ n)) k rows
+
 end M173

@@ -1,0 +1,39 @@
+type checking took 212ms
+'M173.minor203_135_seg2_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 0.0147ms
+	elaboration 51.5ms
+	fix level params 0.0135ms
+	instantiate metavars 0.016ms
+	let-to-have transformation 0.191ms
+	linting 0.761ms
+	parsing 1.22ms
+	process pre-definitions 0.375ms
+	share common exprs 0.105ms
+	tactic execution 0.291ms
+	type checking 212ms
+	typeclass inference 0.316ms
+	Command being timed: "lean ../scratch/M173/gen/P2S_minor203_135_seg2.lean"
+	User time (seconds): 0.47
+	System time (seconds): 0.06
+	Percent of CPU this job got: 107%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 545524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 24457
+	Voluntary context switches: 1082
+	Involuntary context switches: 24
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

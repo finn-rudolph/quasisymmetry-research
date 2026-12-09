@@ -1,4 +1,4 @@
-STATUS 18:20 | URGENT (kernel checks with big integers): the kernel caches hash a Nat literal by its low 64 bits; literals equal mod 2^64 collide and reduction turns quadratic (Bareiss 32x32: 1.8 s, same matrix x2^8: 131 s) | now: route A in full in the kernel: Res(B_3P,B_34) at all 534 points passed (123 s, 0.58 GB, no axioms); Res(B_3P,B_45) next, then the gcd step | since last: P3 by Euclid mod M (0.25 s/point), P2 packed rows (161: 12 s, 203: 25 s) | next: gcd mod p, P2 560 (cluster), result.md
+STATUS 18:00 | URGENT (kernel checks with big integers): the kernel caches hash a Nat literal by its low 64 bits; literals equal mod 2^64 collide and reduction turns quadratic (Bareiss 32x32: 1.8 s, same matrix x2^8: 131 s; packed rows with zero low slots: 8x slower) | now: writing result.md | since last: route A complete in the kernel (Res at 534+667 points 123+133 s, gcd step 12 s, all < 2 GB, no axioms); N=0 C3's order-560 minors on the workstation (salted packed rows, 4 segments: 22-25 s, peak 3.3 GB) | next: native comparisons, result.md
 
 # M173 notes
 
@@ -41,3 +41,15 @@ to the cluster (`swarm/M173/cluster/README.md`). The runs before 17:38 used 6 GB
 - **P3 Euclid mod M** (`resAtE`, pseudo-remainders with Mathlib's resultant lemmas): 0.25 s per point at w ~ 531
   (577 coefficient updates instead of 34 600). Full route A first half: Res_U(B_3P, B_34) at w = 1..534: all
   pass, 123 s kernel, 2:08 wall, 0.58 GB, `does not depend on any axioms` (`P3E_3P_34_all0_kernel`).
+- Route A second half: Res_U(B_3P, B_45) at w = 1..667: all pass, 133 s kernel, 2:24 wall, 0.61 GB, no axioms
+  (`P3E_3P_45_all0_kernel`). The closing gcd step (`coprimeModP`, S1 = R1/W0^5, S2 = R2/W0^7, p = 65521):
+  11.9 s, 1.95 GB, no axioms (`GCD_kernel_c`).
+- **Salted packed rows** (`nonsingModPkR`: head in the top slot, a never-pivoted salt column in slot 0): 161: 1.72 s
+  (unsalted 11.9 s); 203: 3.15 s (unsalted 25 s); peaks unchanged (0.95, 1.19 GB). The unsalted runs lose 7-8x to
+  the hash pitfall: the low slot of most packed rows is 0 early in the elimination of a sparse matrix (segments of
+  the unsalted 203: steps 0-60 12.9 s, 60-130 1.5 s).
+- **Order 560 on the workstation**: salted, 4 segments (checkpoints after 51, 115, 207 steps, stored as packed rows;
+  files 2.3-7.6 MB, scratch only): direction (1,3,5) kernel 8.2 + 3.0 + 3.9 + 7.3 = 22.4 s, peaks 3.33/1.61/1.85/2.84
+  GB; direction (1,2,3) 8.9 + 3.7 + 4.1 + 8.6 = 25.3 s, the same peaks; axioms [propext] (`P2SR_minor560_*_seg*`).
+- native_decide: packed 560 in 0.88 s (wall 29 s, 2.46 GB: compiling the data).
+- Cluster request `p2_big` (one-theorem 560, unpacked comparisons): revised to "optional" after the segment runs.

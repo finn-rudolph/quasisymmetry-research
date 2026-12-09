@@ -15,21 +15,22 @@ peak 0.96 GB; the order-203 minor: 25 s, 1.18 GB). Return the logs `M173_<name>.
 log has the profiler's `type checking took` lines (the pass theorem, then the control), `#print axioms`, and
 `/usr/bin/time` (wall time, maximum resident set size).
 
-## Request `p2_big`: P2 at full size (N = 0 C3's order-560 minors), and the unpacked comparison
+## Request `p2_big` (revised 18:00, before submission): P2 in one theorem at full size, and the comparisons
+
+Update: the order-560 minors now pass **on the workstation** in four segments with stored checkpoints (salted
+packed rows, `P2SR_minor560_*_seg0..3`: 22-25 s of kernel time per minor, peak 3.3 GB). The request is now only for
+the one-theorem numbers and the comparisons; it decides nothing. The orchestrator may drop it.
 
 | name | what | expected | memory | time |
 |---|---|---|---|---|
-| `P2_minor560_135_kernelPk_c` | order-560 minor (direction (1,3,5)) nonsingular mod 65521, packed rows (one `Nat` per row, 72-bit slots); control: last row replaced by the first | pass in 5-15 min, 3-6 GB | 32 GB | 2 h |
-| `P2_minor560_123_kernelPk_c` | the same for direction (1,2,3) | the same | 32 GB | 2 h |
-| `P2_minor161_135_kernel_c` | order-161 minor, element lists (one kernel term per entry update), for comparison with the packed 11.9 s | pass in 1-2 min, about 11 GB | 64 GB | 1 h |
+| `P2_minor560_135_kernelPkR_c`, `P2_minor560_123_kernelPkR_c` | order-560 minor nonsingular mod 65521, salted packed rows, one theorem; control: last row replaced by the first | pass in 0.5-2 min, 4-6 GB | 16 GB | 1 h |
+| `P2_minor560_135_kernelPk_c` | the same without the salt (the hash pitfall: low 64 bits of most row literals equal) | pass in 3-15 min | 32 GB | 2 h |
+| `P2_minor161_135_kernel_c` | order-161 minor, element lists (one kernel term per entry update) | pass in 1-2 min, about 11 GB | 64 GB | 1 h |
 | `P2_minor203_135_kernel_c` | order-203 minor, element lists | pass in 2-4 min, about 21 GB | 64 GB | 1 h |
 
 What each answer means:
-- **pass** (`exit 0`, `type checking took` twice): the kernel decides nonsingularity mod p of the full minor (with
-  p prime, a nonzero integer determinant: the rank lower bound of C3); the time and peak are P2's answer at full
-  size. Packed 560 within 6 GB means the workstation (or a 3-6 GB chunk) suffices for kind 8.
-- **killed for memory or time**: the size where the one-theorem route stops; kind 8 then needs stored checkpoints
-  (the packed matrix after k steps as data, one theorem per segment).
-- **a `decide` error "proved that the proposition ... is false"** in a pass theorem: a bug (the packed `native_decide`
-  run of the same file passed on the workstation: 0.9 s; residues by flint equal M160's `verify9.txt`).
-- The unpacked pair measures the packing gain on real instances (predicted 4-5x in time, 10-20x in memory).
+- **pass** (`exit 0`, `type checking took` twice): the kernel cost of one theorem at this size; with the workstation's
+  segment runs it gives the cost of segmenting (time, memory) and the gain of packing and salting on real instances.
+- **killed for memory or time**: the one-theorem route stops there; segments (measured) are the remedy.
+- **a `decide` error "proved that the proposition ... is false"** in a pass theorem: a bug (the packed
+  `native_decide` run passed on the workstation in 0.9 s; residues by flint equal M160's `verify9.txt`).

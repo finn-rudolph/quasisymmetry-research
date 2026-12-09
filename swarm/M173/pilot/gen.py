@@ -69,8 +69,8 @@ def p2(path, native, control, hb, packed=False):
         rows.append(f"row{i}")
     out.append(f"{NC[0]}def mat : List (List (Nat × Int)) := [{', '.join(rows)}]")
     nm = Path(path).stem
-    meth = ("native" if native else "kernel") + ("Pk" if packed else "")
-    fn = "nonsingModPk" if packed else "nonsingModP"
+    meth = ("native" if native else "kernel") + ({"1": "Pk", "R": "PkR"}.get(packed, ""))
+    fn = {"1": "nonsingModPk", "R": "nonsingModPkR"}.get(packed, "nonsingModP")
     assert d["det_mod_65521"] != 0
     out.append(f"theorem {nm}_{meth}_pass : {fn} 65521 {n} mat = true := by {tac(native)}")
     if control:
@@ -83,6 +83,81 @@ def p2(path, native, control, hb, packed=False):
     f = OUT / f"P2_{nm}_{meth}{'_c' if control else ''}.lean"
     f.write_text("\n\n".join(out))
     print(f)
+
+
+def packed_sim(M, p, n, k_stop):
+    """the kernel's packed elimination (nonsingModPk) in Python: the packed rows after each step in k_stop"""
+    W, s = 72, 49
+    mu = (1 << 49) // p
+    MQ = ((1 << (W - s)) - 1) * (((1 << (n * W)) - 1) // ((1 << W) - 1))
+    rows = []
+    for r in M:
+        acc = 0
+        for j, x in enumerate(r):
+            if x:
+                acc += (x % p) << (j * W)
+        rows.append(acc)
+    out = {}
+    for step in range(n):
+        piv, new = None, []
+        for R in rows:
+            h, T = R & ((1 << W) - 1), R >> W
+            if piv is None:
+                if h % p == 0:
+                    new.append(T)
+                else:
+                    piv = (h, T)
+            else:
+                if h % p == 0:
+                    new.append(T)
+                else:
+                    a, P = piv
+                    V = a * T + (2 * p - h) * P
+                    Q = ((V * mu) >> s) & MQ
+                    new.append(V - Q * p)
+        assert piv is not None
+        rows = new
+        if step + 1 in k_stop:
+            out[step + 1] = rows
+    return out
+
+
+def packed_sim_R(M, p, n, k_stop):
+    """the kernel's salted packed elimination (nonsingModPkR) in Python"""
+    W, s = 72, 49
+    mu = (1 << 49) // p
+    MQ = ((1 << (W - s)) - 1) * (((1 << ((n + 1) * W)) - 1) // ((1 << W) - 1))
+    rows = []
+    for i, r in enumerate(M):
+        acc = (i + 1) * 40503 % p
+        for j, x in enumerate(r):
+            if x:
+                acc += (x % p) << ((n - j) * W)
+        rows.append(acc)
+    out = {}
+    for step in range(n):
+        ln = n - step
+        piv, new = None, []
+        for R in rows:
+            h, T = R >> (ln * W), R & ((1 << (ln * W)) - 1)
+            if piv is None:
+                if h % p == 0:
+                    new.append(T)
+                else:
+                    piv = (h, T)
+            else:
+                if h % p == 0:
+                    new.append(T)
+                else:
+                    a, P = piv
+                    V = a * T + (2 * p - h) * P
+                    Q = ((V * mu) >> s) & MQ
+                    new.append(V - Q * p)
+        assert piv is not None
+        rows = new
+        if step + 1 in k_stop:
+            out[step + 1] = rows
+    return out
 
 
 def bareiss_py(A):
@@ -236,7 +311,7 @@ if __name__ == "__main__":
     if "--hb" in args:
         hb = int(args[args.index("--hb") + 1])
     if args[0] == "p2":
-        p2(args[1], native, control, hb, packed="--packed" in args)
+        p2(args[1], native, control, hb, packed=("R" if "--salted" in args else ("1" if "--packed" in args else "")))
     elif args[0] == "p3":
         pair, w0, cnt = args[1], int(args[2]), int(args[3])
         step = int(args[args.index("--step") + 1]) if "--step" in args else 1
@@ -265,6 +340,43 @@ if __name__ == "__main__":
         for t in range(0, len(ws), size):
             p3(pair, ws[t:t + size], native, False, per, hb, f"all{t // size}", modM=True, allcheck=True,
                euclid="--euclid" in args)
+    elif args[0] == "p2seg":
+        # P2 packed in segments: checkpoints after the steps listed (comma-separated), one file per segment
+        path, cps = args[1], [int(x) for x in args[2].split(",")]
+        d = json.loads(Path(path).read_text())
+        Mx = d["matrix"]
+        n = len(Mx)
+        salted = "--salted" in args
+        sim = (packed_sim_R if salted else packed_sim)(Mx, 65521, n, set(cps))
+        nm = Path(path).stem
+        bounds = [0] + cps + [n]
+        for i in range(len(bounds) - 1):
+            k0, k1 = bounds[i], bounds[i + 1]
+            out = [header(False, hb), f"-- source {Path(path).name} sha256 {sha(path)}; segment steps {k0}..{k1}"]
+            if k0 == 0:
+                rows = []
+                for r_i, r in enumerate(Mx):
+                    items = [f"(nat_lit {j}, {lit_int(x)})" for j, x in enumerate(r) if x]
+                    chunked(f"row{r_i}", "Nat × Int", items, out)
+                    rows.append(f"row{r_i}")
+                out.append(f"noncomputable def mat : List (List (Nat × Int)) := [{', '.join(rows)}]")
+            else:
+                chunked("cpIn", "Nat", [f"nat_lit {x}" for x in sim[k0]], out)
+            if k1 < n:
+                chunked("cpOut", "Nat", [f"nat_lit {x}" for x in sim[k1]], out)
+                if salted:
+                    stmt = (f"segPkR0 65521 {n} {k1} mat cpOut" if k0 == 0
+                            else f"segPkR 65521 {n} {k1 - k0} {n - k0} cpIn cpOut")
+                else:
+                    stmt = (f"segPk0 65521 {n} {k1} mat cpOut" if k0 == 0 else f"segPk 65521 {n} {k1 - k0} cpIn cpOut")
+            else:
+                stmt = f"segPk{'R' if salted else ''}Last 65521 {n} {k1 - k0} cpIn"
+            out.append(f"theorem {nm}_seg{i}_pass : {stmt} = true := by decide +kernel")
+            out.append(f"#print axioms {nm}_seg{i}_pass")
+            out.append("end M173\n")
+            f = OUT / f"P2S{'R' if salted else ''}_{nm}_seg{i}.lean"
+            f.write_text("\n\n".join(out))
+            print(f, f.stat().st_size)
     elif args[0] == "gcd":
         # kind 7's closing: S_i = R_i / W0^(L_i) coprime mod p, with p not dividing lc(S1)
         import flint
