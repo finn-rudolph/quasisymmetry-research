@@ -243,3 +243,12 @@ witnesses: standard axioms only.
   points; a degree-10 version would reach R₁-R₃ (optional, for track H or a check lane).
 - M170 (merged on `swarm`): no overlap with M171's definitions; only `STATEMENTS.md` rows touch both (a textual
   merge).
+
+## Re-check (14:45-14:46 EST, `date`)
+
+`git diff 8bc1da5 9bcf214 -- lean/` (HEAD `9bcf214`): three files, no Lean source (`lean/QS`, `lean/gen`, `check.sh`
+unchanged), so no Lean run. `lean/statements/Bridge.md`: E1 and E3 applied verbatim (Proposition 8(d) twice, M156
+Prop. 8(a) once; no "Proposition 7" left; the quoted Lemma 10 now matches the rendered numbering of `composition.tex`).
+`lean/statements/Level2.md`: E2 applied verbatim. `lean/STATEMENTS.md`: exactly the 13 M171 rows changed, and only in
+the status column (draft → reviewed 9 Dec, FAITHFUL, freeze waits for the user's go); hash column still empty, as
+it should be before the freeze. My `REVIEW.md` and `review/` are committed unchanged. Verdicts stand: all FAITHFUL.
