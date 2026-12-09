@@ -5,8 +5,8 @@ public import QS.Data.TStarUpperCoefficients
 public import QS.Defs.TStarSystem
 
 /-! M163, Theorem A (`swarm/M163/lane/result.md` §1). The eight chart rows come from
-M146's expanded tables. The six coefficients of each identity come from M163's
-`work/syzygy_coeffs.txt` via `TStarUpperCoefficients`. -/
+M146's expanded tables. `TStarUpperCoefficients` combines the five coefficients in
+M163's `work/syzygy_coeffs.txt` with the displayed binomial coefficient on R₃. -/
 
 @[expose] public section
 
