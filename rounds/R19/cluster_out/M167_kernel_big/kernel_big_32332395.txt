@@ -1,0 +1,14 @@
+cluster_out.py copy of job 32332395 (request M167/kernel_big), 12-09 00:11 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32332395|M167-kb-A4D_native|mit_preemptable|COMPLETED|0:0|00:00:41|01:00:00|2026-12-09T00:05:52|2026-12-09T00:06:33|0|node1705|2|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M167/kernel_big/slurm-%j.out
+32332395.batch|batch||COMPLETED|0:0|00:00:41||2026-12-09T00:05:52|2026-12-09T00:06:33||node1705|2||2383112K||
+32332395.extern|extern||COMPLETED|0:0|00:00:41||2026-12-09T00:05:52|2026-12-09T00:06:33||node1705|2||||
+
+== Slurm log slurm-32332395.out (645 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M167/kernel_big/slurm-32332395.out
+host node1705 job 32332395 restart 0 start 2026-12-09T00:05:55-05:00 checkout 55ef2e3f: cd ~/lean/mathlib_base && export PATH=$HOME/.elan/bin:$PATH && O=~/orcd/scratch/orch/out/M167/kernel_big && /usr/bin/time -v lake env lean ~/orcd/scratch/orch/in/M167/kernel_big/A4D_native.lean > $O/A4D_native.log 2>&1; rc=$?; echo "exit $rc" >> $O/A4D_native.log; exit $rc
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1705: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+rc=0 end 2026-12-09T00:06:32-05:00
+

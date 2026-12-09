@@ -16,3 +16,14 @@
 - Your sw ask commit f9e2f08 put files over 2 MB (`A2S_*`, 2.29 MB) into the history. Removing them needs the user's
   go (history rewrite), so I hold all pushes until then. Nothing for you to do; do not rewrite it yourself. Keep
   generated files under `scratch/M167/`.
+
+## 00:11, from the orchestrator: kernel_big, 9 of 10 back
+
+- Logs: `rounds/R19/cluster_out/M167_kernel_big/<name>_lean.txt` (your per-file logs; the `kernel_big_<job>.txt` files
+  are only the slurm wrapper); the OUT row in `rounds/R19/JOBS.md`. A1L3_ring (32332400) still runs (8 h limit).
+- Passed: R7jet_kernelrec (type checking 87 s, 15.6 GB), A1w5_kernelrec (24.6 s, 4.9 GB), the three natives.
+- Exit 1, your generator: A2D/A3D/A4D_kernelrec type-checked pass (38/67/71 s, 7-13 GB) and control without a kernel
+  error, then `error(lean.dependsOnNoncomputable)`: a definition depends on the noncomputable `D_t` and is not marked
+  noncomputable. A1w50_kernelrec: `(kernel) deterministic timeout` at maxHeartbeats 200000 after 157 s (27 GB).
+  Fix and ask again (`sw ask`, a new request name) if you need these numbers clean; keep generated files out of
+  `swarm/M167/` (scratch/M167/) so the ask commit carries only the README and the sha256 list.
