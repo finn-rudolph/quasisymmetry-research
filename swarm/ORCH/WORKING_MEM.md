@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 16:39.
+10:26 on 272597c. Written 9 Dec 16:53.
 
 ## Aim of round 19
 
@@ -11,9 +11,9 @@ independent lanes never get it.
 
 ## Running and waiting
 
-- **M172** RUNNING since 16:40 (Opus xhigh, Agent tool, background; fix the `pivot` gap in M152/M155's Python
-  checkers, X93-a; the user: no brief writer, do not overengineer, say outright if unnecessary; cores 0-3, 2 GB, 1 h;
-  worktree `~/Code/mhd_wt/M172`, branch M172). At its end: a fresh referee (`rules/REFEREE.md`), merge, tell the user.
+- **M172** ENDED 16:50 (pivot gap closed in both Python checkers, 7bc7a6c on branch M172; all certificates and
+  controls rerun). Its referee (Opus, `rules/REFEREE.md`) RUNNING in the worktree `~/Code/mhd_wt/M172`, cores 0-3. Then:
+  merge (scope: M152/M155 check.py, controls, transcripts, FORMAT files, swarm/M172), usage into LANES, tell the user.
 - Done today and merged: X93 (frozen), X94 (`QS.CertBranchSound` proved in 14 min by Astra: fast on checker-soundness
   proofs), M171 (frozen 6e011cf). No other lane running; no Lean worktree left.
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
