@@ -1,0 +1,27 @@
+== lean/check.sh in M168/lean
+
+== 1. register and hashes
+  15 rows, 0 frozen; 28 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 2
+    QS/Proofs/N.lean:5
+    QS/Proofs/TStar4.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  899 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.N.proof                               draft    sorry: QS.N
+  QS.N_witness_elliptic.proof              draft    proved
+  QS.N_witness_elliptic_vacuum.proof       draft    proved
+  QS.N_witness_pair.proof                  draft    proved
+  QS.TStar4.proof                          reviewed sorry: QS.TStar4
+  QS.TStar4Proper.proof                    reviewed proved
+  QS.TStar4RowsOnly.proof                  reviewed proved
+
+== result
+  PASS
