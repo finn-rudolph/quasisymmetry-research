@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 19:33.
+10:26 on 272597c. Written 8 Dec 19:46.
 
 ## Aim of round 19
 
@@ -20,15 +20,15 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 
   Also open: whether R19's "no proofs" allows tests of definitions and the sorry-skeleton ((N) from the four interface
   statements). Toolchain installed (HOWTO, Lean).
-- **Lean rule writer** (the user, 19:33): Opus xhigh, cores 0-7, follows `rounds/R19/lean_rules/PROMPT.md` (the
-  user's), writes `ASSESSMENT.md` there; report to the user when it ends, then commit. Not a lane, no referee.
+- **Lean rule writer** ENDED 19:44 (`rounds/R19/lean_rules/ASSESSMENT.md`), reported to the user. Its decisions for
+  the user: which (N) (M156's C^6 one-point form suggested), eight-row (T*) or (T*_4), witness proofs in R19.
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
   affected; corrections for the merge in R19's LANES.md. Cluster: w3 at 65521 no answer (60 GB); w3 at 65519 (32250332)
-  running at 14:16 (Duo expired by 16:02, not checked since): when it ends, `cluster_out.py M166/w3 32250328 32250332`, copy `genrank4_*.txt`, OUT row; only an answer
+  running (preempted 4 times; restart 4 from 17:34, 50 GB at 19:36): when it ends, `cluster_out.py M166/w3 32250328 32250332`, copy `genrank4_*.txt`, OUT row; only an answer
   (`dim1`, cuts) goes to the referee (a454adc2d764d8ade) by SendMessage. No larger rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-7 the Lean rule writer, 8-15 free, 16-19 the orchestrator's.
+- **Cores:** 0-15 free, 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).

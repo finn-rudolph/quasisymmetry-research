@@ -1,4 +1,4 @@
-Last updated 2026-12-08 19:33 by the orchestrator
+Last updated 2026-12-08 19:46 by the orchestrator
 
 # Round 19: lanes
 
@@ -18,7 +18,12 @@ C^6); Lean 65-156k lines, 3-16 person-years; names (T*_4) (proved on U) and (T*_
 S4-1 to S4-6 below. Usage: 167k tokens, 123 tools, 65 min.
 **Lean rule writer** (the user, 8 Dec 19:33): assesses the user's proposed Lean rules (statement and proof lanes and
 referees) per `rounds/R19/lean_rules/PROMPT.md`, output `rounds/R19/lean_rules/ASSESSMENT.md`. Opus xhigh, cores 0-7,
-no `import Mathlib` (memory). Running since 19:33.
+no `import Mathlib` (memory). ENDED 19:44: `ASSESSMENT.md`: the four roles are right; review in two tiers (full blind
+back-translation, a cross-model referee and the user's reading only for the trust base: (N), its definitions, the
+assumptions that stay, the data; one light pass for nodes that will be proved); the proof referee mostly a script
+(`lake build`, `#print axioms`, `lake comparator`); witnesses against a vacuous (N); `Defs` first in one lane; the
+composition statement in R19; a memory-capped `sw lean`. Decisions for the user: which (N) (suggests M156's C^6
+one-point form), eight-row (T*) or (T*_4), witness proofs in R19. Usage: 188k tokens, 52 tools, 10 min.
 
 ## Open items carried over
 
