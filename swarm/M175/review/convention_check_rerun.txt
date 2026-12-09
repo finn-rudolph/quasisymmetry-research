@@ -1,0 +1,364 @@
+stored rows: {'H04': (2417, 192), 'H13': (2269, 48), 'H22': (2281, 32), 'H31': (2269, 48), 'H40': (2417, 192), 'w0': (2, 1), 'sextupole': (14, 24), 'C3': (35, 2), 'octupole': (159, 384), 'W11': (126, 1), 'H03': (363, 24), 'H12': (331, 8), 'H21': (331, 8), 'H30': (363, 24), 'W12': (990, 8), 'W21': (990, 8)}
+== A0 axisymmetric, chi = phi + z log R, the field of the Lean witnesses; e1(0) = (-1,0,0)
+    ok   |B(p0)|^2 = 1: |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 0
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 0
+    ok   h(1, 0) = 0: |value| = 0
+    ok   <T, e1> = 0 and |e1| = 1 at p0: |value| = 0
+  K(0) = (1) + (0) i, g(0) = (0) + (-1) i, Q(0) = (0) + (-1/2) i, Q'(0) = (0) + (0) i, w(1,0) = 4.0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 0
+    ok   (L2) 4 Im(conj(K) g) = w(1, 0): |value| = 0
+    ok   level 5: every fibre coefficient of R of degree <= 4: |value| = 0
+    ok   level 5: every fibre coefficient of S of degree <= 3: |value| = 0
+    ok   stored w0 at axisJets = w(1, 0): |value| = 0
+    ok   row C3 at axisJets: |value| = 0
+    ok   row W11 at axisJets: |value| = 0
+    ok   row H03 at axisJets: |value| = 0
+    ok   row H12 at axisJets: |value| = 0
+    ok   row H21 at axisJets: |value| = 0
+    ok   row H30 at axisJets: |value| = 0
+    ok   row W12 at axisJets: |value| = 0
+    ok   row W21 at axisJets: |value| = 0
+    ok   row H04 at axisJets: |value| = 0
+    ok   row H13 at axisJets: |value| = 0
+    ok   row H22 at axisJets: |value| = 0
+    ok   row H31 at axisJets: |value| = 0
+    ok   row H40 at axisJets: |value| = 0
+    ok   chi_01 = 0: |value| = 0
+    ok   chi_11 = 0: |value| = 0
+    ok   multipole 2 = Q (QuadrupoleIsC2): |value| = 0
+    ok   Kbar^2 c_3 = sextupole at axisJets: |value| = 0
+    ok   c_4 = octupole at axisJets: |value| = 0
+    ok   F_01 = K: |value| = 0
+    ok   G_01 = g: |value| = 0
+    ok   (f) w~ = w + 1 (F-1) + 0 G: S~_01: |value| = 1.0 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (f) w~ = w + 0 (F-1) + 1 G: S~_01: |value| = 1.0 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (f) w~ = w + 2/3 (F-1) + -5/7 G: S~_01: |value| = 0.71429 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (g) w~ = w + 1 (F-1)^2 + 0 (F-1) G + 0 G^2: S~_02: |value| = 1.0 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 0 (F-1)^2 + 1 (F-1) G + 0 G^2: S~_02: |value| = 1.0 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 0 (F-1)^2 + 0 (F-1) G + 1 G^2: S~_02: |value| = 1.0 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 3/4 (F-1)^2 + -2/5 (F-1) G + 7/3 G^2: S~_02: |value| = 1.5833 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (h) h~(F,0) = h(F,0) + (F-1)^2: C3 at the new constants: |value| = 2.0 (must not be zero)
+        C3 = (-2) + (0) i;  R~_02 = -K^2 = (-1) + (0) i,  R~_11 = -2 K Kbar = (-2) + (0) i
+    ok   (i) h~(F,0) = h(F,0) + (F-1)^3: max(|W11|, |H03|) at the new constants: |value| = 1.0 (must not be zero)
+        W11 = (0) + (0) i, H03 = (-1) + (0) i;  R~_03 = -K^3 = (-1) + (0) i
+    ok   (i) w~ = w + a quadratic with zero pure coefficient: S~_02: |value| = 0
+    ok       c_4 = octupole at the new constants: |value| = 0
+    ok       S~_11: |value| = 4.0 (must not be zero)
+    ok       max(|W11|, |H03|) at the new constants: |value| = 4.0 (must not be zero)
+        W11 = (4) + (0) i, H03 = (1/2) + (0) i;  S~_11 = (4) + (0) i
+    ok   (j) h~(F,0) = h(F,0) + (F-1)^4: max(|W12|, |W21|, |H22|) at the new constants: |value| = 6.0 (must not be zero)
+        W12 = (0) + (0) i, W21 = (0) + (0) i, H22 = (-6) + (0) i;  R~_22 = -6 (K Kbar)^2 = (-6) + (0) i
+    ok   (j) w~ = w + cubic 0 with zero pure coefficient: S~_03: |value| = 0
+    ok       S~_12: |value| = 4.0 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 4.0 (must not be zero)
+        W12 = (4) + (0) i, W21 = (4) + (0) i, H22 = (-13/8) + (0) i;  S~_12 = (4) + (0) i
+    ok   (j) w~ = w + cubic 1 with zero pure coefficient: S~_03: |value| = 0
+    ok       S~_12: |value| = 4.0 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 4.0 (must not be zero)
+        W12 = (0) + (-4) i, W21 = (0) + (4) i, H22 = (0) + (0) i;  S~_12 = (0) + (-4) i
+== A2 axisymmetric, al=1/3, nu=1/2, be=1/5, ep=-1/7; e1(0) = (3/5,0,4/5)
+    ok   |B(p0)|^2 = 1: |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 0
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 0
+    ok   h(1, 0) = 0: |value| = 0
+    ok   <T, e1> = 0 and |e1| = 1 at p0: |value| = 0
+  K(0) = (-3/5) + (-4/5) i, g(0) = (678/175) + (4199/1050) i, Q(0) = (164/375) + (-9623/3500) i, Q'(0) = (0) + (0) i, w(1,0) = 2.8
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 0
+    ok   (L2) 4 Im(conj(K) g) = w(1, 0): |value| = 0
+    ok   level 5: every fibre coefficient of R of degree <= 4: |value| = 0
+    ok   level 5: every fibre coefficient of S of degree <= 3: |value| = 0
+    ok   stored w0 at axisJets = w(1, 0): |value| = 0
+    ok   row C3 at axisJets: |value| = 0
+    ok   row W11 at axisJets: |value| = 0
+    ok   row H03 at axisJets: |value| = 0
+    ok   row H12 at axisJets: |value| = 0
+    ok   row H21 at axisJets: |value| = 0
+    ok   row H30 at axisJets: |value| = 0
+    ok   row W12 at axisJets: |value| = 0
+    ok   row W21 at axisJets: |value| = 0
+    ok   row H04 at axisJets: |value| = 0
+    ok   row H13 at axisJets: |value| = 0
+    ok   row H22 at axisJets: |value| = 0
+    ok   row H31 at axisJets: |value| = 0
+    ok   row H40 at axisJets: |value| = 0
+    ok   chi_01 = 0: |value| = 0
+    ok   chi_11 = 0: |value| = 0
+    ok   multipole 2 = Q (QuadrupoleIsC2): |value| = 0
+    ok   Kbar^2 c_3 = sextupole at axisJets: |value| = 0
+    ok   c_4 = octupole at axisJets: |value| = 0
+    ok   F_01 = K: |value| = 0
+    ok   G_01 = g: |value| = 0
+    ok   (f) w~ = w + 1 (F-1) + 0 G: S~_01: |value| = 0.8 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (f) w~ = w + 0 (F-1) + 1 G: S~_01: |value| = 3.999 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (f) w~ = w + 2/3 (F-1) + -5/7 G: S~_01: |value| = 3.3898 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (g) w~ = w + 1 (F-1)^2 + 0 (F-1) G + 0 G^2: S~_02: |value| = 0.96 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 0 (F-1)^2 + 1 (F-1) G + 0 G^2: S~_02: |value| = 5.4989 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 0 (F-1)^2 + 0 (F-1) G + 1 G^2: S~_02: |value| = 30.987 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 3/4 (F-1)^2 + -2/5 (F-1) G + 7/3 G^2: S~_02: |value| = 75.222 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (h) h~(F,0) = h(F,0) + (F-1)^2: C3 at the new constants: |value| = 2.0 (must not be zero)
+        C3 = (-2) + (0) i;  R~_02 = -K^2 = (7/25) + (-24/25) i,  R~_11 = -2 K Kbar = (-2) + (0) i
+    ok   (i) h~(F,0) = h(F,0) + (F-1)^3: max(|W11|, |H03|) at the new constants: |value| = 0.936 (must not be zero)
+        W11 = (0) + (0) i, H03 = (-117/125) + (44/125) i;  R~_03 = -K^3 = (-117/125) + (44/125) i
+    ok   (i) w~ = w + a quadratic with zero pure coefficient: S~_02: |value| = 0
+    ok       c_4 = octupole at the new constants: |value| = 0
+    ok       S~_11: |value| = 1.372 (must not be zero)
+    ok       max(|W11|, |H03|) at the new constants: |value| = 145.79 (must not be zero)
+        W11 = (-343/250) + (0) i, H03 = (23628580345879/162067500000) + (-19501324571513/364651875000) i;  S~_11 = (-343/250) + (0) i
+    ok   (j) h~(F,0) = h(F,0) + (F-1)^4: max(|W12|, |W21|, |H22|) at the new constants: |value| = 6.0 (must not be zero)
+        W12 = (0) + (0) i, W21 = (0) + (0) i, H22 = (-6) + (0) i;  R~_22 = -6 (K Kbar)^2 = (-6) + (0) i
+    ok   (j) w~ = w + cubic 0 with zero pure coefficient: S~_03: |value| = 0
+    ok       S~_12: |value| = 1.0976 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 803.03 (must not be zero)
+        W12 = (1029/1250) + (686/625) i, W21 = (1029/1250) + (-686/625) i, H22 = (1784848966021/2222640000) + (0) i;  S~_12 = (1029/1250) + (686/625) i
+    ok   (j) w~ = w + cubic 1 with zero pure coefficient: S~_03: |value| = 0
+    ok       S~_12: |value| = 170.1 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 46353.0 (must not be zero)
+        W12 = (-154494617/937500) + (-5740910591/33750000) i, W21 = (-154494617/937500) + (5740910591/33750000) i, H22 = (83485562575549760669/1801088541000000) + (0) i;  S~_12 = (-154494617/937500) + (-5740910591/33750000) i
+== A3 axisymmetric, al=-2, nu=-3/4, be=1/2, ep=1/9; e1(0) = (5/13,0,-12/13)
+    ok   |B(p0)|^2 = 1: |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 0
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 0
+    ok   h(1, 0) = 0: |value| = 0
+    ok   <T, e1> = 0 and |e1| = 1 at p0: |value| = 0
+  K(0) = (-5/13) + (12/13) i, g(0) = (-95/39) + (-203/52) i, Q(0) = (1151/507) + (-505/1352) i, Q'(0) = (0) + (0) i, w(1,0) = 15.0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 0
+    ok   (L2) 4 Im(conj(K) g) = w(1, 0): |value| = 0
+    ok   level 5: every fibre coefficient of R of degree <= 4: |value| = 0
+    ok   level 5: every fibre coefficient of S of degree <= 3: |value| = 0
+    ok   stored w0 at axisJets = w(1, 0): |value| = 0
+    ok   row C3 at axisJets: |value| = 0
+    ok   row W11 at axisJets: |value| = 0
+    ok   row H03 at axisJets: |value| = 0
+    ok   row H12 at axisJets: |value| = 0
+    ok   row H21 at axisJets: |value| = 0
+    ok   row H30 at axisJets: |value| = 0
+    ok   row W12 at axisJets: |value| = 0
+    ok   row W21 at axisJets: |value| = 0
+    ok   row H04 at axisJets: |value| = 0
+    ok   row H13 at axisJets: |value| = 0
+    ok   row H22 at axisJets: |value| = 0
+    ok   row H31 at axisJets: |value| = 0
+    ok   row H40 at axisJets: |value| = 0
+    ok   chi_01 = 0: |value| = 0
+    ok   chi_11 = 0: |value| = 0
+    ok   multipole 2 = Q (QuadrupoleIsC2): |value| = 0
+    ok   Kbar^2 c_3 = sextupole at axisJets: |value| = 0
+    ok   c_4 = octupole at axisJets: |value| = 0
+    ok   F_01 = K: |value| = 0
+    ok   G_01 = g: |value| = 0
+    ok   (f) w~ = w + 1 (F-1) + 0 G: S~_01: |value| = 0.92308 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (f) w~ = w + 0 (F-1) + 1 G: S~_01: |value| = 3.9038 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (f) w~ = w + 2/3 (F-1) + -5/7 G: S~_01: |value| = 3.4038 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 0
+    ok   (g) w~ = w + 1 (F-1)^2 + 0 (F-1) G + 0 G^2: S~_02: |value| = 0.71006 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 0 (F-1)^2 + 1 (F-1) G + 0 G^2: S~_02: |value| = 4.5404 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 0 (F-1)^2 + 0 (F-1) G + 1 G^2: S~_02: |value| = 19.019 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (g) w~ = w + 3/4 (F-1)^2 + -2/5 (F-1) G + 7/3 G^2: S~_02: |value| = 44.143 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 0
+    ok       S~_01 = 0 (level 3 kept): |value| = 0
+    ok   (h) h~(F,0) = h(F,0) + (F-1)^2: C3 at the new constants: |value| = 2.0 (must not be zero)
+        C3 = (-2) + (0) i;  R~_02 = -K^2 = (119/169) + (120/169) i,  R~_11 = -2 K Kbar = (-2) + (0) i
+    ok   (i) h~(F,0) = h(F,0) + (F-1)^3: max(|W11|, |H03|) at the new constants: |value| = 0.92626 (must not be zero)
+        W11 = (0) + (0) i, H03 = (-2035/2197) + (828/2197) i;  R~_03 = -K^3 = (-2035/2197) + (828/2197) i
+    ok   (i) w~ = w + a quadratic with zero pure coefficient: S~_02: |value| = 0
+    ok       c_4 = octupole at the new constants: |value| = 0
+    ok       S~_11: |value| = 210.94 (must not be zero)
+    ok       max(|W11|, |H03|) at the new constants: |value| = 210.94 (must not be zero)
+        W11 = (-3375/16) + (0) i, H03 = (36825959785/273341952) + (352279627/7592832) i;  S~_11 = (-3375/16) + (0) i
+    ok   (j) h~(F,0) = h(F,0) + (F-1)^4: max(|W12|, |W21|, |H22|) at the new constants: |value| = 6.0 (must not be zero)
+        W12 = (0) + (0) i, W21 = (0) + (0) i, H22 = (-6) + (0) i;  R~_22 = -6 (K Kbar)^2 = (-6) + (0) i
+    ok   (j) w~ = w + cubic 0 with zero pure coefficient: S~_03: |value| = 0
+    ok       S~_12: |value| = 194.71 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 352.1 (must not be zero)
+        W12 = (16875/208) + (-10125/52) i, W21 = (16875/208) + (10125/52) i, H22 = (-58409693/165888) + (0) i;  S~_12 = (16875/208) + (-10125/52) i
+    ok   (j) w~ = w + cubic 1 with zero pure coefficient: S~_03: |value| = 0
+    ok       S~_12: |value| = 17436.0 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 39953.0 (must not be zero)
+        W12 = (36206875/3328) + (232105125/13312) i, W21 = (36206875/3328) + (-232105125/13312) i, H22 = (178946422849/4478976) + (0) i;  S~_12 = (36206875/3328) + (232105125/13312) i
+== B helical, eps=0.6, k=1: r0 = 0.339397641884682, b = 0.946946447113176; mpmath 60 digits, zero means < 1e-30, nonzero means > 1e-10
+    ok   |B(p0)|^2 = 1: |value| = 7.7788e-62
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 1.2772e-61
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 3.8894e-62
+    ok   h(1, 0) = 0: |value| = 1.0009e-61
+    ok   <T, e1> = 0 and |e1| = 1 at p0: |value| = 0
+  K(0) = (-0.232772404729) + (0.196061491796) i, g(0) = (-0.201680704244) + (-0.239443768811) i, Q(0) = (0.0650164678472) + (0.0112138274994) i, Q'(0) = (-0.0201110480978) + (0.116601518268) i, w(1,0) = 0.38111
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 7.7788e-62
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 9.7235e-62
+    ok   (L2) 4 Im(conj(K) g) = w(1, 0): |value| = 3.8894e-62
+    ok   level 5: every fibre coefficient of R of degree <= 4: |value| = 6.34e-62
+    ok   level 5: every fibre coefficient of S of degree <= 3: |value| = 2.0305e-62
+    ok   stored w0 at axisJets = w(1, 0): |value| = 3.8894e-62
+    ok   row C3 at axisJets: |value| = 2.4309e-63
+    ok   row W11 at axisJets: |value| = 3.8894e-61
+    ok   row H03 at axisJets: |value| = 1.9447e-61
+    ok   row H12 at axisJets: |value| = 1.2057e-60
+    ok   row H21 at axisJets: |value| = 5.4451e-61
+    ok   row H30 at axisJets: |value| = 7.7788e-62
+    ok   row W12 at axisJets: |value| = 2.567e-59
+    ok   row W21 at axisJets: |value| = 2.3959e-59
+    ok   row H04 at axisJets: |value| = 1.7891e-59
+    ok   row H13 at axisJets: |value| = 2.3596e-59
+    ok   row H22 at axisJets: |value| = 1.1357e-59
+    ok   row H31 at axisJets: |value| = 8.2351e-59
+    ok   row H40 at axisJets: |value| = 8.7641e-60
+    ok   chi_01 = 0: |value| = 9.7235e-63
+    ok   chi_11 = 0: |value| = 4.8617e-63
+    ok   multipole 2 = Q (QuadrupoleIsC2): |value| = 9.7235e-63
+    ok   Kbar^2 c_3 = sextupole at axisJets: |value| = 4.0261e-63
+    ok   c_4 = octupole at axisJets: |value| = 3.1197e-61
+    ok   F_01 = K: |value| = 0
+    ok   G_01 = g: |value| = 1.9447e-62
+    ok   (f) w~ = w + 1.0 (F-1) + 0.0 G: S~_01: |value| = 0.23277 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 1.3613e-61
+    ok   (f) w~ = w + 0.0 (F-1) + 1.0 G: S~_01: |value| = 0.23944 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 9.7235e-62
+    ok   (f) w~ = w + 0.666666666666666666666666666666666666666666666666666666666667 (F-1) + -0.714285714285714285714285714285714285714285714285714285714286 G: S~_01: |value| = 0.30174 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 7.7788e-62
+    ok   (g) w~ = w + 1.0 (F-1)^2 + 0.0 (F-1) G + 0.0 G^2: S~_02: |value| = 0.091275 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 1.7697e-60
+    ok       S~_01 = 0 (level 3 kept): |value| = 5.4272e-62
+    ok   (g) w~ = w + 0.0 (F-1)^2 + 1.0 (F-1) G + 0.0 G^2: S~_02: |value| = 0.093891 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 9.1644e-61
+    ok       S~_01 = 0 (level 3 kept): |value| = 3.3747e-62
+    ok   (g) w~ = w + 0.0 (F-1)^2 + 0.0 (F-1) G + 1.0 G^2: S~_02: |value| = 0.096582 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 1.4391e-60
+    ok       S~_01 = 0 (level 3 kept): |value| = 1.8058e-62
+    ok   (g) w~ = w + 0.75 (F-1)^2 + -0.4 (F-1) G + 2.33333333333333333333333333333333333333333333333333333333333 G^2: S~_02: |value| = 0.15042 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 9.9179e-61
+    ok       S~_01 = 0 (level 3 kept): |value| = 4.5537e-62
+    ok   (h) h~(F,0) = h(F,0) + (F-1)^2: C3 at the new constants: |value| = 0.017158 (must not be zero)
+        C3 = (-0.0171580776662) + (3.08605951737e-65) i;  R~_02 = -K^2 = (-0.0157428838382) + (0.0912754098404) i,  R~_11 = -2 K Kbar = (-0.185246201938) + (0.0) i
+    ok   (i) h~(F,0) = h(F,0) + (F-1)^3: max(|W11|, |H03|) at the new constants: |value| = 0.024333 (must not be zero)
+        W11 = (3.88938454866e-61) + (-3.6906703396e-63) i, H03 = (-0.0142310840892) + (-0.0243329699317) i;  R~_03 = -K^3 = (-0.0142310840892) + (-0.0243329699317) i
+    ok   (i) w~ = w + a quadratic with zero pure coefficient: S~_02: |value| = 7.5082e-63
+    ok       c_4 = octupole at the new constants: |value| = 3.1197e-61
+    ok       S~_11: |value| = 0.0034597 (must not be zero)
+    ok       max(|W11|, |H03|) at the new constants: |value| = 0.0034597 (must not be zero)
+        W11 = (-0.00345966526279) + (-3.66252605384e-63) i, H03 = (9.46590927856e-5) + (0.000161852522554) i;  S~_11 = (-0.00345966526279) + (0.0) i
+    ok   (j) h~(F,0) = h(F,0) + (F-1)^4: max(|W12|, |W21|, |H22|) at the new constants: |value| = 0.051474 (must not be zero)
+        W12 = (-2.08471011808e-59) + (-2.56699380212e-59) i, W21 = (-1.24460305557e-60) + (2.39586088198e-59) i, H22 = (-0.0514742329985) + (-6.27890727618e-61) i;  R~_22 = -6 (K Kbar)^2 = (-0.0514742329985) + (0.0) i
+    ok   (j) w~ = w + cubic 0 with zero pure coefficient: S~_03: |value| = 2.529e-63
+    ok       S~_12: |value| = 7.4591e-5 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 7.4591e-5 (must not be zero)
+        W12 = (7.45907357648e-5) + (-6.28269100249e-5) i, W21 = (7.45907357648e-5) + (6.28269100249e-5) i, H22 = (-6.2075443109e-5) + (-6.27890727618e-61) i;  S~_12 = (7.45907357648e-5) + (-6.28269100249e-5) i
+    ok   (j) w~ = w + cubic 1 with zero pure coefficient: S~_03: |value| = 2.1191e-63
+    ok       S~_12: |value| = 8.119e-5 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 8.119e-5 (must not be zero)
+        W12 = (6.83851556567e-5) + (8.11897174921e-5) i, W21 = (6.83851556567e-5) + (-8.11897174921e-5) i, H22 = (-1.13570028821e-59) + (-6.27889966141e-61) i;  S~_12 = (6.83851556567e-5) + (8.11897174921e-5) i
+== B helical, eps=0.35, k=1.7: r0 = 0.197479508871889, b = 0.948003725849403; mpmath 60 digits, zero means < 1e-30, nonzero means > 1e-10
+    ok   |B(p0)|^2 = 1: |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 2.7471e-60
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 1.7163e-60
+    ok   h(1, 0) = 0: |value| = 7.7788e-62
+    ok   <T, e1> = 0 and |e1| = 1 at p0: |value| = 1.9447e-62
+  K(0) = (-0.392294125243) + (0.330424783416) i, g(0) = (-0.577475503749) + (-0.685603075079) i, Q(0) = (0.10833409151) + (0.0186851093997) i, Q'(0) = (-0.0570945494827) + (0.331027558689) i, w(1,0) = 1.8391
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 3.1115e-61
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 6.223e-61
+    ok   (L2) 4 Im(conj(K) g) = w(1, 0): |value| = 1.5558e-61
+    ok   level 5: every fibre coefficient of R of degree <= 4: |value| = 8.2959e-61
+    ok   level 5: every fibre coefficient of S of degree <= 3: |value| = 2.9748e-61
+    ok   stored w0 at axisJets = w(1, 0): |value| = 1.5558e-61
+    ok   row C3 at axisJets: |value| = 3.8894e-62
+    ok   row W11 at axisJets: |value| = 6.223e-60
+    ok   row H03 at axisJets: |value| = 4.1487e-61
+    ok   row H12 at axisJets: |value| = 1.1201e-59
+    ok   row H21 at axisJets: |value| = 1.2446e-60
+    ok   row H30 at axisJets: |value| = 3.7338e-60
+    ok   row W12 at axisJets: |value| = 5.5758e-58
+    ok   row W21 at axisJets: |value| = 5.078e-58
+    ok   row H04 at axisJets: |value| = 1.8752e-58
+    ok   row H13 at axisJets: |value| = 9.0939e-58
+    ok   row H22 at axisJets: |value| = 2.6883e-58
+    ok   row H31 at axisJets: |value| = 2.0163e-58
+    ok   row H40 at axisJets: |value| = 3.684e-58
+    ok   chi_01 = 0: |value| = 9.7235e-63
+    ok   chi_11 = 0: |value| = 0
+    ok   multipole 2 = Q (QuadrupoleIsC2): |value| = 9.7235e-63
+    ok   Kbar^2 c_3 = sextupole at axisJets: |value| = 4.4363e-62
+    ok   c_4 = octupole at axisJets: |value| = 7.594e-60
+    ok   F_01 = K: |value| = 0
+    ok   G_01 = g: |value| = 7.7788e-62
+    ok   (f) w~ = w + 1.0 (F-1) + 0.0 G: S~_01: |value| = 0.39229 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 3.5004e-61
+    ok   (f) w~ = w + 0.0 (F-1) + 1.0 G: S~_01: |value| = 0.6856 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 3.1115e-61
+    ok   (f) w~ = w + 0.666666666666666666666666666666666666666666666666666666666667 (F-1) + -0.714285714285714285714285714285714285714285714285714285714286 G: S~_01: |value| = 0.71 (must not be zero)
+    ok       S~_01 = -12 i (Kbar^2 c_3 - sextupole): |value| = 3.8894e-61
+    ok   (g) w~ = w + 1.0 (F-1)^2 + 0.0 (F-1) G + 0.0 G^2: S~_02: |value| = 0.25925 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 4.9317e-59
+    ok       S~_01 = 0 (level 3 kept): |value| = 2.9748e-61
+    ok   (g) w~ = w + 0.0 (F-1)^2 + 1.0 (F-1) G + 0.0 G^2: S~_02: |value| = 0.45308 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 4.1558e-59
+    ok       S~_01 = 0 (level 3 kept): |value| = 2.9748e-61
+    ok   (g) w~ = w + 0.0 (F-1)^2 + 0.0 (F-1) G + 1.0 G^2: S~_02: |value| = 0.79184 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 3.0726e-59
+    ok       S~_01 = 0 (level 3 kept): |value| = 2.9748e-61
+    ok   (g) w~ = w + 0.75 (F-1)^2 + -0.4 (F-1) G + 2.33333333333333333333333333333333333333333333333333333333333 G^2: S~_02: |value| = 1.6219 (must not be zero)
+    ok       S~_02 = -24 i Kbar^2 (c_4 - octupole): |value| = 3.1271e-59
+    ok       S~_01 = 0 (level 3 kept): |value| = 2.9748e-61
+    ok   (h) h~(F,0) = h(F,0) + (F-1)^2: C3 at the new constants: |value| = 0.13842 (must not be zero)
+        C3 = (-0.138417140858) + (-1.51929083932e-64) i;  R~_02 = -K^2 = (-0.0447141432046) + (0.259247402738) i,  R~_11 = -2 K Kbar = (-0.526150436392) + (0.0) i
+    ok   (i) h~(F,0) = h(F,0) + (F-1)^3: max(|W11|, |H03|) at the new constants: |value| = 0.11648 (must not be zero)
+        W11 = (-6.22301527786e-60) + (5.90487230877e-61) i, H03 = (-0.0681206712065) + (-0.116475894163) i;  R~_03 = -K^3 = (-0.0681206712065) + (-0.116475894163) i
+    ok   (i) w~ = w + a quadratic with zero pure coefficient: S~_02: |value| = 3.8894e-62
+    ok       c_4 = octupole at the new constants: |value| = 7.594e-60
+    ok       S~_11: |value| = 0.38876 (must not be zero)
+    ok       max(|W11|, |H03|) at the new constants: |value| = 0.38876 (must not be zero)
+        W11 = (-0.388760978251) + (5.86650228294e-61) i, H03 = (0.0105165280794) + (0.0179816491799) i;  S~_11 = (-0.388760978251) + (0.0) i
+    ok   (j) h~(F,0) = h(F,0) + (F-1)^4: max(|W12|, |W21|, |H22|) at the new constants: |value| = 0.41525 (must not be zero)
+        W12 = (5.57582168896e-58) + (-5.47625344452e-58) i, W21 = (5.07798046673e-58) + (6.47193588898e-59) i, H22 = (-0.415251422574) + (6.61914146057e-60) i;  R~_22 = -6 (K Kbar)^2 = (-0.415251422574) + (0.0) i
+    ok   (j) w~ = w + cubic 0 with zero pure coefficient: S~_03: |value| = 5.591e-62
+    ok       S~_12: |value| = 0.040121 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 0.040121 (must not be zero)
+        W12 = (0.0401212458209) + (-0.0337936591646) i, W21 = (0.0401212458209) + (0.0337936591646) i, H22 = (-0.033549884268) + (6.61914146057e-60) i;  S~_12 = (0.0401212458209) + (-0.0337936591646) i
+    ok   (j) w~ = w + cubic 1 with zero pure coefficient: S~_03: |value| = 4.5376e-62
+    ok       S~_12: |value| = 0.21417 (must not be zero)
+    ok       max(|W12|, |W21|, |H22|) at the new constants: |value| = 0.21417 (must not be zero)
+        W12 = (0.180392333577) + (0.214169324618) i, W21 = (0.180392333577) + (-0.214169324618) i, H22 = (-2.68834260004e-58) + (6.60618992311e-60) i;  S~_12 = (0.180392333577) + (0.214169324618) i
+
+negative controls (each must FAIL on at least one field):
+  control 'frame orientation': axisymmetric A2 fails, helical B fails
+  control 'Q conjugate': axisymmetric A2 fails, helical B fails
+  control 'W sign': axisymmetric A2 fails, helical B fails
+  control 'omF, omG swapped': axisymmetric A2 fails, helical B fails
+  control 'g = K'': axisymmetric A2 fails, helical B fails
+  control 'Q_j Taylor coefficients': axisymmetric A2 passes (!), helical B fails
+  control 'K, Kbar exchanged': axisymmetric A2 fails, helical B fails
+  control 'zeta, zetabar exchanged': axisymmetric A2 fails, helical B fails
+  control 'c_n = chi_0n': axisymmetric A2 fails, helical B fails
+
+ALL CHECKS PASS; every negative control fails on at least one field

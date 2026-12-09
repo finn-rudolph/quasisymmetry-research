@@ -1,0 +1,22 @@
+w0: den 1, 2 terms, symbols ['I', 'K', 'Kb', 'g', 'gb']
+sextupole: den 24, 14 terms, symbols ['K', 'Kb', 'Q0', 'Q1', 'Q2', 'Qb0', 'Qb1', 'g', 'gb', 'omF', 'omG']
+C3: den 2, 35 terms, symbols ['K', 'Kb', 'Q0', 'Q1', 'Q2', 'Qb0', 'Qb1', 'Qb2', 'g', 'gb', 'hF', 'hFF', 'omF', 'omG']
+octupole: den 384, 159 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'g', 'gb', 'hF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+W11: den 1, 126 terms, symbols ['I', 'K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'g', 'gb', 'hF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+H03: den 24, 363 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+H12: den 8, 331 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+H21: den 8, 331 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+H30: den 24, 363 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'lFF', 'lFG', 'lGG', 'omF', 'omG']
+W12: den 8, 990 terms, symbols ['I', 'K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'g', 'gb', 'hF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+W21: den 8, 990 terms, symbols ['I', 'K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'Qb5', 'g', 'gb', 'hF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+H22: den 32, 2281 terms, symbols ['K', 'Kb', 'Kbi', 'Ki', 'Q0', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Qb0', 'Qb1', 'Qb2', 'Qb3', 'Qb4', 'Qb5', 'g', 'gb', 'hF', 'hFF', 'hFFF', 'hFFFF', 'lFF', 'lFG', 'lGG', 'mFFF', 'mFFG', 'mFGG', 'mGGG', 'omF', 'omG']
+w0 = 2*I*K*gb - 2*I*Kb*g
+sextupole = -K**3*Qb0/6 - K**2*gb*omF/6 + 17*K**2*gb/24 + K*Kb**2*Q0/3 + K*Kb*g*omF/6 - 3*K*Kb*g/4 + 4*K*Q0*Qb1/3 + 4*K*Q1*Qb0/3 - K*g*gb*omG/6 - 8*Kb*Q0**2*Qb0/3 - Kb*Q2/3 + Kb*g**2*omG/6 - 2*Q0*Qb0*g/3 + Q1*gb/3
+C3 = -2*K**4*Qb0**2 - K**3*Kb*Qb1 - 2*K**3*Qb0*gb*omF + 17*K**3*Qb0*gb/2 + 4*K**2*Kb**2*Q0*Qb0 + 5*K**2*Kb**2*hF - K**2*Kb**2*hFF + 2*K**2*Kb*Qb0*g*omF - 23*K**2*Kb*Qb0*g/2 - K**2*Kb*gb*hF*omG + 16*K**2*Q0*Qb0*Qb1 + 16*K**2*Q1*Qb0**2 - 2*K**2*Qb0*g*gb*omG - K*Kb**3*Q1 + 2*K*Kb**2*Q0*gb*omF - 23*K*Kb**2*Q0*gb/2 - K*Kb**2*g*hF*omG - 4*K*Kb*Q0*Qb0*hF + 8*K*Kb*Q0*Qb2 + 2*K*Kb*Q0*gb**2*omG + 16*K*Kb*Q1*Qb1 + 8*K*Kb*Q2*Qb0 + 2*K*Kb*Qb0*g**2*omG - K*Kb*g*gb*omF + 4*K*Kb*g*gb - 8*K*Q0*Qb0**2*g + 4*K*Q1*Qb0*gb - 2*Kb**4*Q0**2 - 2*Kb**3*Q0*g*omF + 17*Kb**3*Q0*g/2 + 16*Kb**2*Q0**2*Qb1 + 16*Kb**2*Q0*Q1*Qb0 - 2*Kb**2*Q0*g*gb*omG - 8*Kb*Q0**2*Qb0*gb + 4*Kb*Q0*Qb1*g
+w0 real (conj = itself): True
+C3 real (conj = itself): True
+W11 real (conj = itself): True
+H22 real (conj = itself): True
+conj(W12) = W21: True
+conj(H03) = H30: True
+conj(H12) = H21: True

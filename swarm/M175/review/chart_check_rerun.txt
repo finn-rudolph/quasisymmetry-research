@@ -1,0 +1,54 @@
+C3 and its s-derivatives: [35, 82, 187, 385, 722] terms
+W11 and its s-derivatives: [126, 434, 1194, 2860] terms
+    ok   C3 = 0 at the jets
+    ok   W11 = 0 at the jets
+    ok   (1) P' = D(P), component t
+    ok   (1) P' = D(P), component c
+    ok   (1) P' = D(P), component d
+    ok   (1) P' = D(P), component a
+    ok   (1) P' = D(P), component u
+    ok   (1) P' = D(P), component v
+    ok   (1) P' = D(P), component eta
+== point 1: all ok
+    ok   C3 = 0 at the jets
+    ok   W11 = 0 at the jets
+    ok   (1) P' = D(P), component t
+    ok   (1) P' = D(P), component c
+    ok   (1) P' = D(P), component d
+    ok   (1) P' = D(P), component a
+    ok   (1) P' = D(P), component u
+    ok   (1) P' = D(P), component v
+    ok   (1) P' = D(P), component eta
+== point 2: all ok
+    ok   C3 = 0 at the jets
+    ok   W11 = 0 at the jets
+    ok   (1) P' = D(P), component t
+    ok   (1) P' = D(P), component c
+    ok   (1) P' = D(P), component d
+    ok   (1) P' = D(P), component a
+    ok   (1) P' = D(P), component u
+    ok   (1) P' = D(P), component v
+    ok   (1) P' = D(P), component eta
+== point 3: all ok
+    ok   C3 = 0 at the jets
+    ok   W11 = 0 at the jets
+    ok   (1) P' = D(P), component t
+    ok   (1) P' = D(P), component c
+    ok   (1) P' = D(P), component d
+    ok   (1) P' = D(P), component a
+    ok   (1) P' = D(P), component u
+    ok   (1) P' = D(P), component v
+    ok   (1) P' = D(P), component eta
+== point 4: all ok
+== (2) the quotients R_j(P) / row_j(jets)
+    ok   R0_Xi at P = ((6) + (0) i) * K^-3 * Kbar^0 * (the stored row at the jets), at all 4 points
+    ok   R1_W12 at P = ((0) + (-1) i) * K^-1 * Kbar^0 * (the stored row at the jets), at all 4 points
+    ok   R2_W21 at P = ((0) + (-1) i) * K^1 * Kbar^0 * (the stored row at the jets), at all 4 points
+    ok   R3_H04 at P = ((1) + (0) i) * K^-4 * Kbar^0 * (the stored row at the jets), at all 4 points
+
+negative controls (each must FAIL):
+  control 'Q', Qbar' exchanged': fails
+  control 'eta sign': fails
+  control 'delta sign': fails
+
+ALL CHECKS PASS; every negative control fails
