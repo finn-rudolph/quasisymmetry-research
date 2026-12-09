@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 12:22.
+10:26 on 272597c. Written 9 Dec 12:40.
 
 ## Aim of round 19
 
@@ -21,15 +21,14 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **X91** (T*_4): FROZEN 11:18 (the user's go), eight rows. All 15 register rows are frozen. Worktrees X90 (the module
   diff in `scratch/X90/modules.patch`) and X91 removed; no Lean worktree left. English texts stay out of the checker
   (the user, 9 Dec: no hash of `lean/statements/*.md`).
-- **S5** survey RUNNING since 12:13 (Opus xhigh, background agent, cores 4-7, 2 h; `rounds/R19/formalization_plan/`):
-  the closure of (N) in C^∞ form, careful/light, the definition layer, certificates, the order. At its end: show the
-  user; add the C^∞ node (`new_node.md`) by the graph's rules; then today's statement lanes (careful beyond (N): Fable;
-  the data format + checker soundness statement: one careful lane); tomorrow the bulk by Codex (the user's free reset).
-  Open question to the user: light statement writers today by Codex or Fable/Opus?
+- **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e): asked the user: add node a221f893 (kind lemma, no
+  assumes, depends_on M156's entry + d25aee00); the careful list (13); launch T1 (M170) and T2 (M171), Fable careful,
+  today (memory: three Lean lanes at once; caps 4 GB for T1, T2). Round-close item: the stale lines of
+  `statements/N_proof_nodes.md` S5 lists (LANES, S5).
 - **M169** RUNNING since 12:21 (Opus xhigh, background agent, cores 8-11, 6 GB, 6 h; worktree `~/Code/mhd_wt/M169`,
   `.venv` linked there for `sw run`): the certificate format, checker, soundness, X91 bridge, first certificate A1.
   Its NOTES.md is in the worktree (the watcher cannot see it). When its status line says the statements build:
-  careful referee (Opus) on them. When S5's `certificates.md` exists: tell M169 (INBOX in the worktree).
+  careful referee (Opus) on them. Told 12:33 that S5's `certificates.md` is ready (INBOX in the worktree).
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
