@@ -1,0 +1,2 @@
+STATUS 17:22 | now: translating the K3 sources | since last: traced nine-row and 24-row conventions | next: define the gradings, rows and first-layer algebra
+The first three row blocks in X89 order are the frozen rows 0, 1, 2 and their first two derivatives of charges 0, +1, −1. M165 uses the nine for N=0. M159 depth and M162 Q1 use all 24. The order-12 statement has a direction-dependent exceptional set.
