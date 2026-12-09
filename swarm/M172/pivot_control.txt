@@ -1,0 +1,5 @@
+M152 before (b36e5c5): PASS a5f03b8f/first-step/congruence [assuming nonzero: y; chart inverse pairs: c0*ci0 = 1, d0*di0 = 1; fixed constants: none; numeric series coefficients: none]: {"identities": 3, "identity_terms": 8, "pivots": 1, "recomputations": 0, "branches": 3, "expectations": 0, "splits": 2, "seconds": 0.5}  [ok]
+M152 after (working tree): FAIL TMP/exploit_pivot_unit_changes_pinned_hypothesis.json: CheckError: [root/x!=0/ix - y=0] pivot def:x on x with unit y != 1 would change a hypothesis containing x  [ok]
+M155 before (b36e5c5): PASS a5f03b8f/first-step/congruence [assuming nonzero: y; chart inverse pairs: c0*ci0 = 1, d0*di0 = 1; fixed constants: none; numeric series coefficients: none]: {"identities": 3, "identity_terms": 8, "pivots": 1, "recomputations": 0, "branches": 3, "expectations": 0, "splits": 2, "seconds": 0.9}  [ok]
+M155 after (working tree): FAIL TMP/exploit_pivot_unit_changes_pinned_hypothesis.json: CheckError: [root/x!=0/ix - y=0] pivot def:x on x with unit y != 1 would change a hypothesis containing x  [ok]
+PIVOT CONTROL OK

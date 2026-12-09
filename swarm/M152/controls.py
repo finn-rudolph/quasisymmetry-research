@@ -9,8 +9,9 @@ Perturbed copies go to a temporary directory; paths in them are made absolute.
   4. with --exploits: wrong certificates that probe the step semantics and the header (the referee's eleven from
      review/exploits.py, rebuilt here from cert/dreg_a5f03b8f_first.json), six of mine (two from
      cert/static_M148_prop2.json), the referee's nine addendum probes (review/exploits2.py), two variants of its
-     probes 1-2 with a correct chart, one more coverage probe, five probes of mine of the Laurent chart header (from cert/curve_ii_alt2.json)
-     and one rule probe (inverse symbol weight in a dilation): each must FAIL with a FAIL line.
+     probes 1-2 with a correct chart, one more coverage probe, five probes of mine of the Laurent chart header (from cert/curve_ii_alt2.json),
+     one rule probe (inverse symbol weight in a dilation) and X93's pivot counterexample (M172): each must FAIL
+     with a FAIL line.
 
 Usage: swarm/sw run M152 swarm/M152/controls.py cert/A.json [B.json ...] [NAME:TERM ...] [--incomplete=B.json]
        [--exploits]
@@ -257,6 +258,23 @@ def exploits(certdir):
     p3["steps"].insert(i, {"op": "lincomb", "name": "Z", "terms": [["X", "ia"]]})
     p3["steps"][i + 1]["weights"] = dict(p3["steps"][i + 1].get("weights", {}), ia=0)
     out.append(("inverse_weight_in_dilation", p3))
+    # X93's pivot counterexample (swarm/X93/review/pivot_demo.py) as a certificate (M172): on x*y = 1, x != 0, y != 0
+    # it claims y - 1 = 0 (false at x = 1/2, y = 2); the zero branch pins ix by ix - y = 0, then pivots x*y - 1 on x
+    # with unit y, which turns x != 0 into 1 != 0 while keeping ix
+    c = case("pivot_unit_changes_pinned_hypothesis")
+    c["ring"]["vars"] += ["x", "y", "ix", "iy", "j"]
+    c["nonzero"] = {"y": "iy"}
+    c["steps"] = [
+        {"op": "keep", "eqs": []},
+        {"op": "define", "var": "x", "unit": "y", "expr": "1"},
+        {"op": "split", "kind": "zero_nonzero", "poly": "x", "inverse": "ix",
+         "zero": [{"op": "unit", "cofactors": {"def:x": "-1", "[x=0]": "y"}}],
+         "nonzero": [{"op": "split", "kind": "zero_nonzero", "poly": "ix - y", "inverse": "j",
+                      "zero": [{"op": "pivot", "eq": "def:x", "var": "x", "unit": "y"},
+                               {"op": "identity", "cofactors": {"nonzero:x": "1", "[ix - y=0]": "-1"},
+                                "target": "y - 1"}],
+                      "nonzero": [{"op": "unit", "cofactors": {"nonzero:x": "ix*j - 1", "def:x": "-ix*j",
+                                                               "nonzero:ix - y": "-x*ix"}}]}]}]
     return out
 
 

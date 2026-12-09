@@ -1,0 +1,5 @@
+witness x=1, y=2, z=2: def:z = 0, def:y = 0, x*ix-1 = 0, z != 0, ix - y = -1 != 0; rescaled to z = 1 (weights x 0, y 1): y' = 1, ix' = 1/x = 1, g' = ix' - y' = 0
+M152 before (b36e5c5): PASS a5f03b8f/first-step/congruence [assuming nonzero: x; chart inverse pairs: c0*ci0 = 1, d0*di0 = 1; fixed constants: none; numeric series coefficients: none]: {"identities": 4, "identity_terms": 10, "pivots": 0, "reco
+M152 after (working tree): PASS a5f03b8f/first-step/congruence [assuming nonzero: x; chart inverse pairs: c0*ci0 = 1, d0*di0 = 1; fixed constants: none; numeric series coefficients: none]: {"identities": 4, "identity_terms": 10, "pivots": 0, "reco
+M155 before (b36e5c5): PASS a5f03b8f/first-step/congruence [assuming nonzero: x; chart inverse pairs: c0*ci0 = 1, d0*di0 = 1; fixed constants: none; numeric series coefficients: none]: {"identities": 4, "identity_terms": 10, "pivots": 0, "reco
+M155 after (working tree): PASS a5f03b8f/first-step/congruence [assuming nonzero: x; chart inverse pairs: c0*ci0 = 1, d0*di0 = 1; fixed constants: none; numeric series coefficients: none]: {"identities": 4, "identity_terms": 10, "pivots": 0, "reco

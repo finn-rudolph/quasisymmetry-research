@@ -1,0 +1,43 @@
+M152/curve_ii_alt2.json: PASS c398917b/alt2/type-ii [assuming nonzero: dl, hF; chart inverse pa; steps {'define': 7, 'pivot': 38, 'divide': 10, 'identity': 0, 'exponent_identity': 0}; 10 flags (62 s)
+    divide at root/W0!=0#2 by pivoted/defined ['W0']
+    divide at root/W0!=0#5 by pivoted/defined ['W0']
+    divide at root/W0!=0#9 by pivoted/defined ['W0']
+    divide at root/W0!=0#13 by pivoted/defined ['W0']
+    divide at root/W0!=0#17 by pivoted/defined ['W0']
+    divide at root/W0!=0#29 by pivoted/defined ['W0']
+    divide at root/W0!=0#31 by pivoted/defined ['W0']
+    divide at root/W0!=0#33 by pivoted/defined ['W0']
+    divide at root/W0!=0/160*U^2 - 1262*U + 2491!=0#4 by pivoted/defined ['W0']
+    divide at root/W0!=0/160*U^2 - 1262*U + 2491!=0#6 by pivoted/defined ['W0']
+M152/curve_ii_full.json: PASS type-ii/all-hF [assuming nonzero: dl; chart inverse pairs: none; ; steps {'define': 7, 'pivot': 44, 'divide': 10, 'identity': 0, 'exponent_identity': 0}; 10 flags (62 s)
+    divide at root/x0=1/W0!=0#2 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0#5 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0#9 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0#13 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0#17 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0#29 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0#31 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0#33 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0#4 by pivoted/defined ['W0']
+    divide at root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0#6 by pivoted/defined ['W0']
+M152/dreg_a5f03b8f_first.json: PASS a5f03b8f/first-step/congruence [assuming nonzero: none; chart inv; steps {'define': 0, 'pivot': 0, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (0 s)
+M152/static_M146_6.4_scaling.json: PASS M146-6.4/scaling [assuming nonzero: none; chart inverse pairs: t*; steps {'define': 0, 'pivot': 0, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (2 s)
+M152/static_M148_prop2.json: PASS 5d4db2d5/M148-Prop2/type-a [assuming nonzero: none; chart inverse; steps {'define': 0, 'pivot': 0, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (1 s)
+M152/static_M148_prop3_side1_w1.json: PASS 5d4db2d5/M148-Prop3/side1/w1 [assuming nonzero: a, v, t, c, d; ch; steps {'define': 0, 'pivot': 1, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (1 s)
+M152/static_M148_prop3_side1_w2.json: PASS 5d4db2d5/M148-Prop3/side1/w2 [assuming nonzero: a, v, t, c, d; ch; steps {'define': 0, 'pivot': 1, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (1 s)
+M152/static_M148_prop3_side1_w3.json: PASS 5d4db2d5/M148-Prop3/side1/w3 [assuming nonzero: a, v, t, c, d; ch; steps {'define': 0, 'pivot': 1, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (1 s)
+M152/static_M148_prop3_side2_w1.json: PASS 5d4db2d5/M148-Prop3/side2/w1 [assuming nonzero: a, u, t, c, d; ch; steps {'define': 0, 'pivot': 1, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (1 s)
+M152/static_M148_prop3_side2_w2.json: PASS 5d4db2d5/M148-Prop3/side2/w2 [assuming nonzero: a, u, t, c, d; ch; steps {'define': 0, 'pivot': 1, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (1 s)
+M152/static_M148_prop3_side2_w3.json: PASS 5d4db2d5/M148-Prop3/side2/w3 [assuming nonzero: a, u, t, c, d; ch; steps {'define': 0, 'pivot': 1, 'divide': 0, 'identity': 1, 'exponent_identity': 0}; 0 flags (1 s)
+M155/alt1_R1_finite.json: PASS c398917b/alt1/R1/finite-N3 [assuming nonzero: dl; chart inverse p; steps {'define': 0, 'pivot': 17, 'divide': 20, 'identity': 0, 'exponent_identity': 0}; 0 flags (2 s)
+M155/alt1_R1_first_exponent.json: PASS c398917b/alt1/R1/first-exponent [assuming nonzero: dl; chart inve; steps {'define': 0, 'pivot': 5, 'divide': 0, 'identity': 0, 'exponent_identity': 1}; 0 flags (1 s)
+M155/alt1_R2_finite.json: PASS c398917b/alt1/R2/finite-N3 [assuming nonzero: dl; chart inverse p; steps {'define': 0, 'pivot': 15, 'divide': 1, 'identity': 0, 'exponent_identity': 0}; 0 flags (1 s)
+M155/alt1_R2_first_exponent.json: PASS c398917b/alt1/R2/first-exponent [assuming nonzero: dl; chart inve; steps {'define': 0, 'pivot': 4, 'divide': 0, 'identity': 0, 'exponent_identity': 1}; 0 flags (1 s)
+M155/alt1_R2_sqrt_finite_W0m1.json: PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0m1 [assuming nonzero: dl;; steps {'define': 0, 'pivot': 26, 'divide': 0, 'identity': 0, 'exponent_identity': 0}; 0 flags (4 s)
+M155/alt1_R2_sqrt_finite_W0p1.json: PASS c398917b/alt1/R2/sqrt-spin/finite-N24_W0p1 [assuming nonzero: dl;; steps {'define': 0, 'pivot': 26, 'divide': 0, 'identity': 0, 'exponent_identity': 0}; 0 flags (4 s)
+M155/alt1_R2_sqrt_finite_W2ne1.json: PASS c398917b/alt1/R2/sqrt-spin/finite-N8_W2ne1 [assuming nonzero: dl,; steps {'define': 0, 'pivot': 21, 'divide': 0, 'identity': 0, 'exponent_identity': 0}; 0 flags (6 s)
+M155/alt1_R2_sqrt_first_exponent.json: PASS c398917b/alt1/R2/sqrt-spin/first-exponent [assuming nonzero: dl, ; steps {'define': 0, 'pivot': 4, 'divide': 0, 'identity': 0, 'exponent_identity': 3}; 0 flags (2 s)
+M155/alt1_R4_3_sqrt_finite.json: PASS c398917b/alt1/R4/3/sqrt-spin/finite-N8 [assuming nonzero: dl, W0;; steps {'define': 0, 'pivot': 39, 'divide': 0, 'identity': 0, 'exponent_identity': 0}; 0 flags (8 s)
+M155/alt1_R4_3_sqrt_first_exponent.json: PASS c398917b/alt1/R4/3/sqrt-spin/first-exponent [assuming nonzero: dl; steps {'define': 0, 'pivot': 4, 'divide': 0, 'identity': 0, 'exponent_identity': 1}; 0 flags (2 s)
+M155/alt3_finite.json: PASS c398917b/alt3/finite [assuming nonzero: dl, X0; chart inverse pai; steps {'define': 0, 'pivot': 38, 'divide': 0, 'identity': 0, 'exponent_identity': 0}; 0 flags (11 s)
+M155/alt3_first_exponent.json: PASS c398917b/alt3/first-exponent [assuming nonzero: dl, X0; chart inv; steps {'define': 0, 'pivot': 5, 'divide': 0, 'identity': 0, 'exponent_identity': 1}; 0 flags (1 s)

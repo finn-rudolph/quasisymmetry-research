@@ -1,0 +1,304 @@
+{
+ "format": "M152/1",
+ "id": "a5f03b8f/first-step/congruence",
+ "node": "a5f03b8f (X78 regular_center.md), first step = X75 regular_position_prime.md: level two and the first display (the C3 equation for the residue of c+d)",
+ "stratum": "a D-regular prime (shift >= 0) of an invariant variety over t = 0 with c, d in O, c d != 0",
+ "case_split": "none inside; the hypotheses (D-regular, c, d bounded) are the leaf's; a, u, v, Dc/c, Dd/d are then in O (lemma R(i) and D(m^n) in m^n), which the chart uses",
+ "lemma_clause": "R (congruences, lowest coefficients only; R(iii) also for the combination Q whose T^0 coefficient cancels in A), E (any ramification: t = T is not a uniformizer, only an element of m)",
+ "input": {
+  "dir": "swarm/M146/attach/rows",
+  "sha256": {
+   "field.txt": "6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a"
+  }
+ },
+ "ring": {
+  "vars": [
+   "c0",
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "d0",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "a0",
+   "a1",
+   "a2",
+   "a3",
+   "a4",
+   "a5",
+   "a6",
+   "ci0",
+   "di0",
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG",
+   "x",
+   "y",
+   "z",
+   "ix",
+   "iz",
+   "j"
+  ],
+  "constants": [
+   "dl",
+   "hF",
+   "hFF",
+   "hFFF",
+   "hFFFF",
+   "omF",
+   "omG",
+   "lFF",
+   "lFG",
+   "lGG",
+   "mFFF",
+   "mFFG",
+   "mFGG",
+   "mGGG"
+  ]
+ },
+ "chart": {
+  "kind": "congruence",
+  "uniformizer": "T",
+  "series": {
+   "c": {
+    "val": 0,
+    "coeffs": [
+     "c0"
+    ],
+    "tail": "exact"
+   },
+   "d": {
+    "val": 0,
+    "coeffs": [
+     "d0"
+    ],
+    "tail": "exact"
+   },
+   "a": {
+    "val": 0,
+    "coeffs": [
+     "a0"
+    ],
+    "tail": "exact"
+   },
+   "ci": {
+    "val": 0,
+    "coeffs": [
+     "ci0"
+    ],
+    "tail": "exact"
+   },
+   "di": {
+    "val": 0,
+    "coeffs": [
+     "di0"
+    ],
+    "tail": "exact"
+   }
+  },
+  "D_uniformizer": "T*(2*(c + d - a) - dl*T)",
+  "coefficient_derivation": {
+   "c0": "c1",
+   "c1": "c2",
+   "c2": "c3",
+   "c3": "c4",
+   "c4": "c5",
+   "c5": "c6",
+   "d0": "d1",
+   "d1": "d2",
+   "d2": "d3",
+   "d3": "d4",
+   "d4": "d5",
+   "d5": "d6",
+   "a0": "a1",
+   "a1": "a2",
+   "a2": "a3",
+   "a3": "a4",
+   "a4": "a5",
+   "a5": "a6",
+   "ci0": "-ci0^2*c1",
+   "di0": "-di0^2*d1"
+  },
+  "inverse_pairs": [
+   [
+    "c0",
+    "ci0"
+   ],
+   [
+    "d0",
+    "di0"
+   ]
+  ],
+  "canonical_in_definitions": [
+   "A"
+  ],
+  "define": [
+   [
+    "t",
+    "T"
+   ],
+   [
+    "ti",
+    "1/T"
+   ],
+   [
+    "sigma",
+    "dl*t + 2*(c - d)"
+   ],
+   [
+    "u",
+    "D(c)*ci - sigma"
+   ],
+   [
+    "v",
+    "D(d)*di + sigma"
+   ],
+   [
+    "e",
+    "D(u) + u^2 - A"
+   ]
+  ],
+  "field_check": [
+   "D(t) - D_t",
+   "D(c) - D_c",
+   "D(d) - D_d",
+   "D(u) - D_u"
+  ],
+  "D_form": "D-regular: D(O) in O, D(m) in m; T = t in m with D(t)/t = 2(c+d-a) - dl t in O; the symbols c_j, d_j, a_j stand for D^j c, D^j d, D^j a (elements of O), so ev: A -> O is a differential homomorphism (lemma R(ii))"
+ },
+ "residuals": [
+  {
+   "name": "Da",
+   "expr": "D(a) - D_a",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Dv",
+   "expr": "c*d*t*(D(v) - D_v)",
+   "orders": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Q",
+   "expr": "16*c^2*d*t^2*(D(e) - D_e) + c*d*t*(D(v) - D_v)",
+   "orders": [
+    1,
+    1
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "op": "keep",
+   "eqs": []
+  },
+  {
+   "op": "define",
+   "var": "z",
+   "expr": "2"
+  },
+  {
+   "op": "define",
+   "var": "y",
+   "unit": "x",
+   "expr": "z"
+  },
+  {
+   "op": "split",
+   "kind": "zero_nonzero",
+   "poly": "z",
+   "inverse": "iz",
+   "zero": [
+    {
+     "op": "unit",
+     "cofactors": {
+      "def:z": "-1/2",
+      "[z=0]": "1/2"
+     }
+    }
+   ],
+   "nonzero": [
+    {
+     "op": "split",
+     "kind": "zero_nonzero",
+     "poly": "ix - y",
+     "inverse": "j",
+     "zero": [
+      {
+       "op": "unit",
+       "cofactors": {
+        "nonzero:x": "1",
+        "def:y": "-1",
+        "def:z": "-1",
+        "[ix - y=0]": "-x"
+       }
+      }
+     ],
+     "nonzero": [
+      {
+       "op": "keep",
+       "eqs": [
+        "def:y"
+       ]
+      },
+      {
+       "op": "split",
+       "kind": "dilation",
+       "var": "z",
+       "weights": {
+        "z": "1",
+        "x": "0",
+        "y": "1",
+        "ix": "1"
+       },
+       "zero": [
+        {
+         "op": "unit",
+         "cofactors": {
+          "nonzero:z": "-1"
+         }
+        }
+       ],
+       "one": [
+        {
+         "op": "unit",
+         "cofactors": {
+          "nonzero:x": "j*y",
+          "def:y": "-j*ix",
+          "nonzero:ix - y": "-1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "nonzero": {
+  "x": "ix"
+ }
+}

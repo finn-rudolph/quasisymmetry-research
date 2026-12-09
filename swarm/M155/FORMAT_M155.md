@@ -2,7 +2,7 @@
 
 `swarm/M155/check.py` is a copy of M152's accepted checker (`swarm/M152/check.py`, format "M152/1",
 `swarm/M152/FORMAT.md`). It reads both formats. Every rule of "M152/1" stays; the M152 certificates are checked
-unchanged (transcript `work/controls_m152_final.txt`: as is, row and certificate perturbations, 35 exploits). This file lists only the differences.
+unchanged (transcript `work/controls_m152_final.txt`: as is, row and certificate perturbations, 36 exploits). This file lists only the differences.
 
 ## 1. New header rules (both formats): the three checker items of M152 REVIEW, second addendum
 
@@ -69,6 +69,9 @@ precisions with and without the cut coefficient by coefficient.)
 
 ## 4. Other changes
 
+- `pivot` (M172, both formats, as in M152's `FORMAT.md`): with a unit $m\ne1$ no hypothesis may contain the pivot
+  variable, because a transformed hypothesis keeps its inverse symbol (X93 `REVIEW.md`, item 1). This is what makes
+  "everything derived by `pivot`" in §3 vanish at the actual point.
 - `JSer`, `_jm`: forward derivatives; a product with an **exact** zero is an exact zero (the M152 `Ser` product keeps
   the other factor's precision; unchanged for `Ser` itself).
 - `M155_DUMP=file` (environment): at an `open` step the branch's equations are written to `file` (a generator aid; an

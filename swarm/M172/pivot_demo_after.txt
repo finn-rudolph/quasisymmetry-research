@@ -1,0 +1,4 @@
+M152: rejected: [demo/ix - y=0] pivot E on x with unit y != 1 would change a hypothesis containing x
+  at x = 1/2, y = 2: x*y - 1 = 0, x = 1/2, y = 2, target y - 1 = 1
+M155: rejected: [demo/ix - y=0] pivot E on x with unit y != 1 would change a hypothesis containing x
+  at x = 1/2, y = 2: x*y - 1 = 0, x = 1/2, y = 2, target y - 1 = 1
