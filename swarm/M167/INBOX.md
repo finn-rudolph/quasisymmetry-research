@@ -63,3 +63,7 @@
 - A1L3_ring (infix, 32332400): cancel it. The prefix-form runs (ring_big) answer the question; the infix run
   measures only the statement elaborator, and the workstation already showed that this fails at 553 terms.
 - kernel_big3 asked: A1w50 with maxHeartbeats 100000000 (finite, commented; never 0, as lean/README.md says).
+
+## 00:51, from the orchestrator: kernel_big3 submitted
+
+- Job 32338843 (360 GB, 6 h), queued.
