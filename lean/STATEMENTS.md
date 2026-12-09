@@ -25,19 +25,18 @@ The user's decisions that bear on the rows (8 Dec):
   user's call).
 - Small proofs are allowed in R19: the witnesses.
 - File names below are proposals; the first brief fixes them, and the orchestrator renames a row to match.
-- (N) redone (the user, 9 Dec): lane X92 writes the (N) rows afresh, its English text first. X90's version (branch
-  X90; reviewed 8 Dec, FAITHFUL, `swarm/X90/REVIEW_1.md` and `REVIEW_2.md` there) stays unmerged as an independent
-  check: X92's careful referee proves the two forms of `QS.N` equivalent in Lean.
+- (N) written a third time (the user, 9 Dec): lane M168 writes the (N) rows from scratch, independent of the earlier
+  lanes X90 and X92.
 
 | file | declarations | source | review | state | sha256 |
 |---|---|---|---|---|---|
-| `QS/Defs/Space.lean` | `QS.E3` and the vector calculus (N) needs | `lean/README.md`, Conventions; (N) [2f15dd88], `statements/N_closed_axis.md` | careful (N) | reviewed 9 Dec, FAITHFUL, `swarm/X92/REVIEW.md`; branch X92, not merged: waits for the re-check of `N.md` and the user | |
-| `QS/Defs/Curves.lean` | closed embedded C^1 curves (periodic, injective on a period, nonvanishing derivative) | `lean/README.md`, Conventions (Curves); (N) [2f15dd88] | careful (N) | reviewed 9 Dec, FAITHFUL, `swarm/X92/REVIEW.md`; branch X92, not merged: waits for the re-check of `N.md` and the user | |
-| `QS/Defs/Pairs.lean` | the pairs (B, u) of (N) along a closed curve (B C^k, u C^1); the ellipticity of the curve at one point | (N) [2f15dd88] (`swarm/M126/BRIEF.md`); `swarm/M156/composition.tex` §0-2 (the one-point form) | careful (N) | reviewed 9 Dec, FAITHFUL, `swarm/X92/REVIEW.md`; branch X92, not merged: waits for the re-check of `N.md` and the user | |
-| `QS/Statements/N.lean` | `QS.N` | (N) [2f15dd88] in the one-point form of M156's Corollary 2 (`swarm/M156/composition.tex`), with B C^∞ and u C^1 (the user, 8 Dec) | careful (N) | reviewed 9 Dec, FAITHFUL, `swarm/X92/REVIEW.md`; branch X92, not merged: `lean/statements/N.md` cut to paper style (the user), re-check running; then the user reads it; equivalent to X90's `QS.N` (proved, `swarm/X92/review/Equiv.lean`) | |
-| `QS/Statements/N_witness_pair.lean` | `QS.N_witness_pair` | witness (`rules/lean/STATEMENT_LANE.md`): every hypothesis of (N) but ellipticity can be met | careful (N) | reviewed 9 Dec, FAITHFUL, `swarm/X92/REVIEW.md`; branch X92, not merged: waits for the re-check of `N.md` and the user | |
-| `QS/Statements/N_witness_elliptic.lean` | `QS.N_witness_elliptic` | witness: the ellipticity condition can hold (for a pair that drops another hypothesis of (N); which one: the lane's) | careful (N) | reviewed 9 Dec, FAITHFUL, `swarm/X92/REVIEW.md`; branch X92, not merged: waits for the re-check of `N.md` and the user | |
-| `QS/Statements/N_witness_elliptic_vacuum.lean` | `QS.N_witness_elliptic_vacuum` | witness (the user, 8 Dec): ellipticity at a point of the curve for B C^∞ and every pair condition but [u, B] = 0 | careful (N) | reviewed 9 Dec, FAITHFUL, `swarm/X92/REVIEW.md`; branch X92, not merged: waits for the re-check of `N.md` and the user | |
+| `QS/Defs/Space.lean` | `QS.E3` and the vector calculus (N) needs | `lean/README.md`, Conventions; (N) [2f15dd88], `statements/N_closed_axis.md` | careful (N) | planned (M168) | |
+| `QS/Defs/Curves.lean` | closed embedded C^1 curves (periodic, injective on a period, nonvanishing derivative) | `lean/README.md`, Conventions (Curves); (N) [2f15dd88] | careful (N) | planned (M168) | |
+| `QS/Defs/Pairs.lean` | the pairs (B, u) of (N) along a closed curve (B C^k, u C^1); the ellipticity of the curve at one point | (N) [2f15dd88] (`swarm/M126/BRIEF.md`); `swarm/M156/composition.tex` §0-2 (the one-point form) | careful (N) | planned (M168) | |
+| `QS/Statements/N.lean` | `QS.N` | (N) [2f15dd88] in the one-point form of M156's Corollary 2 (`swarm/M156/composition.tex`), with B C^∞ and u C^1 (the user, 8 Dec) | careful (N) | planned (M168) | |
+| `QS/Statements/N_witness_pair.lean` | `QS.N_witness_pair` | witness (`rules/lean/STATEMENT_LANE.md`): every hypothesis of (N) but ellipticity can be met | careful (N) | planned (M168) | |
+| `QS/Statements/N_witness_elliptic.lean` | `QS.N_witness_elliptic` | witness: the ellipticity condition can hold (for a pair that drops another hypothesis of (N); which one: the lane's) | careful (N) | planned (M168) | |
+| `QS/Statements/N_witness_elliptic_vacuum.lean` | `QS.N_witness_elliptic_vacuum` | witness (the user, 8 Dec): ellipticity at a point of the curve for B C^∞ and every pair condition but [u, B] = 0 | careful (N) | planned (M168) | |
 | `QS/Statements/TStar4.lean` | `QS.TStar4` | (T*_4) in ideal form: `statements/N_proof_nodes.md` §4-5 with rows 0-3 (`swarm/M163/lane/result.md` Theorem A), at δ h_F ≠ 0; `rounds/R19/strategy/strategy.tex` §Axioms first, item 1 | careful (the user, 8 Dec) | reviewed 8 Dec, FAITHFUL, `swarm/X91/REVIEW_1.md`; freeze next; English text `lean/statements/TStar4.md` reviewed 9 Dec (`swarm/X91/REVIEW.md`) | |
 | `QS/Defs/TStarChart.lean` | `QS.TStar.Coord`, `ChartRing`, `coord`, `chartDerivation` and its projection formulas | `statements/N_proof_nodes.md` §4, Laurent chart and derivation | careful (the user, 8 Dec) | reviewed 8 Dec, FAITHFUL, `swarm/X91/REVIEW_1.md`; freeze next | |
 | `QS/Defs/TStarTerms.lean` | `QS.TStar.Constants`, `symbols`, `TermTable`, `factors`, `TermTable.numerator`, `TermTable.eval` | `statements/N_proof_nodes.md` §4 and `swarm/M146/attach/rows/README.md`, fixed constants and sparse Laurent data | careful (the user, 8 Dec) | reviewed 8 Dec, FAITHFUL, `swarm/X91/REVIEW_1.md`; freeze next | |
