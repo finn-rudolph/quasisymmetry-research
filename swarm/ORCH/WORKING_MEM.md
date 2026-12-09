@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:27.
+10:26 on 272597c. Written 9 Dec 18:28.
 
 ## Aim of round 19
 
@@ -21,10 +21,10 @@ independent lanes never get it.
   - M174 K2 ENDED 18:17; its referee (Opus, careful for the place lemma and `Places`, light for the rest) RUNNING
     from 18:18, cores 8-11, 2 GB. Germs (for M176): `Places` carries over to divisors, the curve leaves need a germ
     form (M174 result.md §9).
-  - M175 H ENDED 18:07; its referee (Opus, careful for `GenuineRows`, light for the rest) RUNNING from 18:08, cores
-    12-15, 2 GB. Open for me after it: the row-by-row chart relation (R_0 = 6K^-3 H03, ...) as a statement for H3's
-    proof lane (M175 result.md); M175's rule notes (`LEAN_NUM_THREADS=1`; `meta import` for `#guard`; `QS/Tests/`
-    holds `example`s) for the user.
+  - M175 H: reviewed (all FAITHFUL, careful `GenuineRows` included), merged, frozen. For H's proof lanes: prove
+    `Hierarchy`, `LevelTwo`, `ProfileRelation`, `ChartIdentities` (its four row identities), `QZeroJets`;
+    `GenuineRows` is off that path. Rule notes for the user (M175 and its referee): `LEAN_NUM_THREADS=1` for several
+    targets at 2 GB; `meta import` for `#guard` on data; `QS/Tests/` holds `example`s too.
   - X95 K3: reviewed (all FAITHFUL), merged, frozen. Its review has hints for K3's proof lane.
   - X96 `QS.TopInputs`: reviewed (both FAITHFUL), merged, frozen. `NOfInputsOfTopInputs.proof` is
     `fun h => QS.N_of_inputs_of_flowBox h` (the referee type-checked it): for the next proof lane.
@@ -41,8 +41,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-1 X97; 2-3 M176's referee; 4-7 M173's referee; 8-11 M174's referee; 12-15 M175's referee; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M175's referee 2, M174's referee 2, X97 3, M176's referee 1
+- **Cores:** 0-1 X97; 2-3 M176's referee; 4-7 M173's referee; 8-11 M174's referee; 12-15 free; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M174's referee 2, X97 3, M176's referee 1
   (10 nominal; Lean's oleans are shared file pages, so real use is lower). A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
@@ -60,9 +60,10 @@ independent lanes never get it.
 ## Lean state
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
-  sha256. Keep states there, never here. On swarm: 82 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
-  M171 13, X95 10, X96 2). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
-  `QZero_witness`, X95's seven K3 statements, `TopInputs`, `NOfInputsOfTopInputs`. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
+  sha256. Keep states there, never here. On swarm: 104 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
+  M171 13, X95 10, X96 2, M175 22). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
+  `QZero_witness`, X95's seven K3 statements, `TopInputs`, `NOfInputsOfTopInputs`, M175's
+  statements. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
   `QS.TStar4OfParts` (e384a4f).
 - Trust: the kernel, the three standard axioms, `QS.N` with its definitions and the hypotheses that stay unproved
   (TStar4, Level2, Bridge, QZero, hTop). Certificate theorems state their conclusions in the problem's own objects,
