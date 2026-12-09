@@ -1,0 +1,17 @@
+series done in 0.1 s; nominal valuations R1 -5, C -2, Da -1, E -3
+[p^-5] R1_W12 = 0
+[p^-4] R1_W12 = -60*v1
+[p^-3] R1_W12 = -2*(-36*hF + 108*v1**2 - 105*v1*w0 + 93*v1*x0 - 41*w1 + 42*x0**2 + 30*x1)
+[p^-2] C = 0
+[p^-1] C = 0
+[p^0] C = (8*hF*omG*x0 - 21*hF + 4*hFF + 4*omF*x0**2 - 4*v1**2 - 18*v1*x0 - 20*x0**2 + 4*x1)/2
+[p^-1] Da = 0
+[p^0] Da = -hF + x0**2 + x1
+[p^-3] E = 0
+[p^-2] E = 0
+[p^-1] E = -(8*hF*omG*x0 - 21*hF + 4*hFF + 4*omF*x0**2 - 4*v1**2 - 24*v1*w0 - 18*v1*x0 - 8*w1 - 20*x0**2 + 4*x1)/4
+[p^0] E = -(-8*dl*lFF - 16*dl*lFG*x0 - 8*dl*lGG*x0**2 - 8*dl*omF**2 - 16*dl*omF*omG*x0 + 62*dl*omF - 8*dl*omG**2*x0**2 - 8*dl*omG*v1 + 36*dl*omG*x0 - 152*dl + 16*hF*omG*v1*x0 + 80*hF*omG*w0*x0 + 24*hF*omG*x0**2 - 42*hF*v1 - 210*hF*w0 - 63*hF*x0 + 8*hFF*v1 + 40*hFF*w0 + 12*hFF*x0 + 8*omF*v1*x0**2 + 40*omF*w0*x0**2 + 12*omF*x0**3 - 8*v1**3 - 32*v1**2*w0 - 48*v1**2*x0 - 168*v1*w0*x0 - 40*v1*w1 - 94*v1*x0**2 + 8*v1*x1 - 208*w0*x0**2 + 56*w0*x1 - 20*w1*x0 - 60*x0**3 + 12*x0*x1)/8
+R1[-4] / v1 = -60
+linear combinations (at v1 = 0) of ['C[0]', 'R1[-3]', 'Da[0]', 'E[-3]', 'E[-2]', 'E[-1]', 'E[0]'] equal to 2 x0^2 - hF: [{lam_C_0: 41/24, lam_Da_0: -5, lam_E_0: 0, lam_E_m1: 41/12, lam_R1_m3: -1/12}]
+particular combination: {'C[0]': 41/24, 'R1[-3]': -1/12, 'Da[0]': -5, 'E[-1]': 41/12}  residue: 0
+identity 2 x0^2 = h_F from the jet-form rows at true jets: HOLDS

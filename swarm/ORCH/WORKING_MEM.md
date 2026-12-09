@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:42.
+10:26 on 272597c. Written 9 Dec 18:45.
 
 ## Aim of round 19
 
@@ -30,11 +30,12 @@ independent lanes never get it.
   - X95 K3: reviewed (all FAITHFUL), merged, frozen. Its review has hints for K3's proof lane.
   - X96 `QS.TopInputs`: reviewed (both FAITHFUL), merged, frozen. `NOfInputsOfTopInputs.proof` is
     `fun h => QS.N_of_inputs_of_flowBox h` (the referee type-checked it): for the next proof lane.
-  - X97 C2 ENDED 18:33 (9 min); its light referee (Opus) RUNNING from 18:33, cores 0-1, 3 GB.
-- **M176** ENDED 18:26 (b400eeac in place form with a proof; one step CLAIM: cell (ii) of the curve classification
-  for germs; 5(b3) off the route; K4 sheet `swarm/M176/K4_sheet.md`). Its referee (Opus, `rules/REFEREE.md`)
-  RUNNING from 18:27, cores 2-3, 1 GB. Then X98 (the user, 9 Dec): one Astra lane, light, for K4's statements from
-  the sheet and K2's germ statements (IsGerm, PlaceLeaf, G1, G2), after M176's review and M174's freeze.
+  - X97 C2: reviewed (all FAITHFUL), merged, frozen; notes for its proof lane in its review.
+- **M176** REVIEWED (Lemmas T, L, A, I accepted; b400eeac's place form accepted in outline, pending cell (ii) for
+  germs: candidate M176-a). X98 (the user, 9 Dec): one Astra lane for K4's statements from `swarm/M176/K4_sheet.md`
+  with the four corrections of `swarm/M176/REVIEW.md` ("What to change") and K2's germ statements (IsGerm,
+  PlaceLeaf, G1 with X = 2 h_F L, G2); after M174's freeze. The referee advises careful for IsGerm and PlaceLeaf
+  (asked the user).
 - **Queue** (4-lane limit, 9 GB): the checkers for kinds 10, 11 after M174's review freezes `Places`
   (`TStarGradings` frozen); kinds 7, 8 in M173's forms after its review; kind 12 needs a fan format (a design lane);
   K4's statements after M176; proof lanes (the user's go on which, tomorrow's Codex limits).
@@ -43,9 +44,9 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-1 X97's referee; 2-3 M176's referee; 4-7 M173's referee; 8-11 M174's referee; 12-15 free; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M174's referee 2, X97's referee 3, M176's referee 1
-  (10 nominal; Lean's oleans are shared file pages, so real use is lower). A statement file
+- **Cores:** 0-3 free; 4-7 M173's referee; 8-15 free (M174's referee ended); 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3; the rest free. Lean's oleans are
+  shared file pages, so real use is below the shares. A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
 ## Open for the user
@@ -62,10 +63,10 @@ independent lanes never get it.
 ## Lean state
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
-  sha256. Keep states there, never here. On swarm: 104 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
-  M171 13, X95 10, X96 2, M175 22). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
+  sha256. Keep states there, never here. On swarm: 110 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
+  M171 13, X95 10, X96 2, M175 22, X97 6). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
   `QZero_witness`, X95's seven K3 statements, `TopInputs`, `NOfInputsOfTopInputs`, M175's
-  statements. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
+  statements, X97's four. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
   `QS.TStar4OfParts` (e384a4f).
 - Trust: the kernel, the three standard axioms, `QS.N` with its definitions and the hypotheses that stay unproved
   (TStar4, Level2, Bridge, QZero, hTop). Certificate theorems state their conclusions in the problem's own objects,

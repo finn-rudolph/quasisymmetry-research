@@ -1,0 +1,15 @@
+R1_W12: 2902 terms
+point 0 (v1 = -5): R1 precision p^9; [p^-5]R1 = 0; [p^-4]R1 + 60 v1 = 0 -> OK
+point 0 (v1 = 0): precisions R1 p^9, Dv-D_v p^12, Da-D_a p^13; combination = 117/160, 2 x0^2 - hF = 117/160 -> OK
+point 1 (v1 = 26/5): R1 precision p^9; [p^-5]R1 = 0; [p^-4]R1 + 60 v1 = 0 -> OK
+point 1 (v1 = 0): precisions R1 p^9, Dv-D_v p^12, Da-D_a p^13; combination = 547/25, 2 x0^2 - hF = 547/25 -> OK
+point 2 (v1 = 12): R1 precision p^9; [p^-5]R1 = 0; [p^-4]R1 + 60 v1 = 0 -> OK
+point 2 (v1 = 0): precisions R1 p^9, Dv-D_v p^12, Da-D_a p^13; combination = 2075/36, 2 x0^2 - hF = 2075/36 -> OK
+point 3 (v1 = 19/6): R1 precision p^9; [p^-5]R1 = 0; [p^-4]R1 + 60 v1 = 0 -> OK
+point 3 (v1 = 0): precisions R1 p^9, Dv-D_v p^12, Da-D_a p^13; combination = 52/9, 2 x0^2 - hF = 52/9 -> OK
+point 4 (v1 = 23): R1 precision p^9; [p^-5]R1 = 0; [p^-4]R1 + 60 v1 = 0 -> OK
+point 4 (v1 = 0): precisions R1 p^9, Dv-D_v p^12, Da-D_a p^13; combination = 29/9, 2 x0^2 - hF = 29/9 -> OK
+point 5 (v1 = 2): R1 precision p^9; [p^-5]R1 = 0; [p^-4]R1 + 60 v1 = 0 -> OK
+point 5 (v1 = 0): precisions R1 p^9, Dv-D_v p^12, Da-D_a p^13; combination = 155/9, 2 x0^2 - hF = 155/9 -> OK
+Lemma I (chart form) at random points: HOLDS
+exit 0

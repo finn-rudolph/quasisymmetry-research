@@ -1,0 +1,13 @@
+series to relative precision 4 in 0.4 s; nominal valuations {'Da': -1, 'Dv': -2, 'De': -3, 'R1_W12': -5}
+R1_W12[-5] = 0
+R1_W12[-4] = -60*v1
+R1_W12[-3] = 6*(16*hF*omG*x0 - 42*hF + 8*hFF + 8*omF*x0**2 - 44*v1**2 - 6*v1*w0 - 67*v1*x0 - 42*x0**2 + 10*x1)
+Da[-1] = 0
+Da[0] = -hF + x0**2 + x1
+Dv[-2] = 0
+Dv[-1] = 0
+Dv[0] = (8*hF*omG*x0 - 21*hF + 4*hFF + 4*omF*x0**2 - 4*v1**2 - 18*v1*x0 - 20*x0**2 + 4*x1)/2
+at v1 = 0:  2 Dv[0] - R1_W12[-3]/12 + Da[0] = -hF + 2*x0**2
+identity 2 x0^2 - h_F: HOLDS
+free symbols of the combination: ['hF', 'x0']
+dl (delta) absent: True
