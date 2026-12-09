@@ -1,4 +1,4 @@
-STATUS 18:00 | URGENT (kernel checks with big integers): the kernel caches hash a Nat literal by its low 64 bits; literals equal mod 2^64 collide and reduction turns quadratic (Bareiss 32x32: 1.8 s, same matrix x2^8: 131 s; packed rows with zero low slots: 8x slower) | now: writing result.md | since last: route A complete in the kernel (Res at 534+667 points 123+133 s, gcd step 12 s, all < 2 GB, no axioms); N=0 C3's order-560 minors on the workstation (salted packed rows, 4 segments: 22-25 s, peak 3.3 GB) | next: native comparisons, result.md
+STATUS 18:22 | URGENT (kernel checks with big integers): the kernel caches hash a Nat literal by its low 64 bits; integer arithmetic on literals equal mod 2^64 turns quadratic (Bareiss 32x32: 1.8 s, same matrix x2^8: 131 s); the frozen checkSum is not affected (A1: 4.07 vs 4.44 s with 24 hash classes) | now: done, result.md written | since last: route A complete (256 s + gcd 12 s, no axioms), C3 560 minors on the workstation (5 segments, <= 2.93 GB) | next: end
 
 # M173 notes
 
@@ -53,3 +53,7 @@ to the cluster (`swarm/M173/cluster/README.md`). The runs before 17:38 used 6 GB
   GB; direction (1,2,3) 8.9 + 3.7 + 4.1 + 8.6 = 25.3 s, the same peaks; axioms [propext] (`P2SR_minor560_*_seg*`).
 - native_decide: packed 560 in 0.88 s (wall 29 s, 2.46 GB: compiling the data).
 - Cluster request `p2_big` (one-theorem 560, unpacked comparisons): revised to "optional" after the segment runs.
+- Hash test of the frozen checkSum (`pilot/hash_codes.py`): A1 with M167's order 4.07 s, digits reversed (24 low-64
+  classes) 4.44 s: not affected.
+- 560 (1,3,5) in 5 segments (25, 60, 115, 207): 7.9 + 1.6 + 2.3 + 4.4 + 7.4 s, peak 2.93 GB (segment 0: packing).
+- Result: `result.md`. Cluster request `p2_big` optional (not submitted at 18:20).

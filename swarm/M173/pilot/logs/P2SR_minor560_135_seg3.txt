@@ -1,37 +1,39 @@
-elaboration took 1.34s
-elaboration took 546ms
-type checking took 7.32s
+elaboration took 1.6s
+elaboration took 1.47s
+elaboration took 1.33s
+elaboration took 550ms
+type checking took 4.35s
 'M173.minor560_135_seg3_pass' depends on axioms: [propext]
 cumulative profiling times:
-	attribute application 0.0257ms
-	elaboration 1.89s
-	fix level params 0.0365ms
-	instantiate metavars 0.0283ms
-	let-to-have transformation 0.823ms
-	linting 3.15ms
-	parsing 16.4ms
-	process pre-definitions 1.13ms
-	share common exprs 0.412ms
-	tactic execution 0.25ms
-	type checking 7.32s
-	typeclass inference 0.308ms
+	attribute application 0.0442ms
+	elaboration 4.96s
+	fix level params 0.0737ms
+	instantiate metavars 0.0554ms
+	let-to-have transformation 1.8ms
+	linting 6.96ms
+	parsing 38.8ms
+	process pre-definitions 2.63ms
+	share common exprs 0.9ms
+	tactic execution 0.244ms
+	type checking 4.35s
+	typeclass inference 0.319ms
 	Command being timed: "lean ../scratch/M173/gen/P2SR_minor560_135_seg3.lean"
-	User time (seconds): 8.00
-	System time (seconds): 1.68
+	User time (seconds): 8.01
+	System time (seconds): 1.70
 	Percent of CPU this job got: 100%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.66
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.71
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 2838900
+	Maximum resident set size (kbytes): 1846108
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 580457
-	Voluntary context switches: 1251
-	Involuntary context switches: 102
+	Minor (reclaiming a frame) page faults: 297224
+	Voluntary context switches: 1416
+	Involuntary context switches: 180
 	Swaps: 0
-	File system inputs: 80
+	File system inputs: 0
 	File system outputs: 8
 	Socket messages sent: 0
 	Socket messages received: 0

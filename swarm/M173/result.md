@@ -29,7 +29,8 @@ Measured on real instances:
   points took 133 s; the closing gcd mod p took 12 s. That is the whole last closing of M152's alt. 2 in about 4.5
   min, at most 1.95 GB, with **no axioms at all** (`#print axioms`: "does not depend on any axioms").
 - **N = 0 C3's order-560 minors**, both directions, are nonsingular mod 65521. Each takes 22-25 s of kernel time in
-  4 segments with stored checkpoints, at most 3.3 GB, axioms `[propext]`. The order-161 minor takes 1.7 s and the
+  4 segments with stored checkpoints, at most 3.3 GB, axioms `[propext]`. With 5 segments the peak is 2.93 GB, under
+  the 3 GB cap. The order-161 minor takes 1.7 s and the
   order-203 minor 3.2 s, each in one theorem under 1.2 GB.
 - `native_decide` takes under 1 s on every input. It is not needed.
 
@@ -41,7 +42,8 @@ noise). Peaks are the maximum RSS of the whole `lean` process, including about 0
 of `time -v` (3.33 GB = 3.18 GiB).
 
 **Memory cap.** From 17:38 every local run used `SW_MEM_GB=3` (the orchestrator's instruction; earlier runs used 6
-GB caps, and none of them exceeded 1.1 GB). Segment 0 of the 560 runs peaked at 3.18 GiB without being killed.
+GB caps, and none of them exceeded 1.1 GB). Segment 0 of the 4-segment 560 runs peaked at 3.33 GB (3.18 GiB)
+without being killed; the 5-segment rerun stays at 2.93 GB.
 
 ## 1. Measurements
 
@@ -58,6 +60,7 @@ entry (coefficient) updates.
 | P2 | C3 minor 203 | **salted** / salted in 3 segments | the same | **3.15 s** / 1.8 + 0.6 + 0.2 s | 1.19 / 0.94 | pass, control fails |
 | P2 | C3 minor 560, (1,3,5) | salted packed rows, 4 segments (checkpoints after 51, 115, 207 steps) | 1.6e5 row steps | **8.2 + 3.0 + 3.9 + 7.3 = 22.4 s** | 3.33 / 1.61 / 1.85 / 2.84 | pass, `[propext]` |
 | P2 | C3 minor 560, (1,2,3) | the same | the same | 8.9 + 3.7 + 4.1 + 8.6 = 25.3 s | 3.33 / 1.60 / 1.85 / 2.85 | pass |
+| P2 | C3 minor 560, (1,3,5) | the same, 5 segments (checkpoints after 25, 60, 115, 207) | the same | 7.9 + 1.6 + 2.3 + 4.4 + 7.4 = 23.6 s | **2.93** / 1.08 / 1.46 / 1.85 / 2.85 | pass; segment 0 is mostly the packing of the 50 485 entries and the 6.9 MB checkpoint |
 | P2 | 161 / 560 | `native_decide` (element lists / packed) | | 0.15 s / 0.88 s (wall 29 s) | 0.71 / 2.46 | pass |
 | P3 | random n = 24/32/40 | exact Bareiss over ℤ (`bareiss`), entries < 2^6 or < 2^150 | 4.6e3-2.1e4 | 0.97/1.84/4.4 s (both sizes) | 1.34 | pass; about 0.2 ms per update |
 | P3 | the n = 16/24/32 matrices times 2^8 | the same | | 0.37/**13.3/131 s** | 0.86 | pass: **the hash pitfall** |
@@ -183,11 +186,14 @@ loop.
 - **Low-64-bit hashing** turns any computation whose literals share low bits into a quadratic one. Such values
   arise from 2-adic content, from zero low slots, and from packed codes that differ only in high digits.
   - Measured here three times (Bareiss ×2^8, Sylvester, unsalted packed rows).
-  - In M167's data the effect should be mild (heuristic): the monomial codes average 2.5 distinct codes per
-    low-64-bit class, at most 27 (`scratch/M173/codes_hash.py` on `A1L4_kernelrec`, `Dlad2902_kernelrec`). The low 64
-    bits are digits 0-7, the variables t, c, d, a, u, v, η, dl.
-  - A variable order with more entropy in the low digits is a cheap test for the frozen `checkSum`'s constants (not
-    measured).
+  - **The frozen `checkSum` is not affected (measured).** Theorem A's A1 (24 012 products), run through the frozen
+    checker's functions copied from `CertCheck.lean`, takes 4.07 s with M167's variable order. Its codes average 2.5
+    distinct codes per low-64-bit class. With the digits reversed (the constants in the low 64 bits: only 24 classes,
+    up to 11 126 codes each) it takes 4.44 s; peaks 1.49/1.50 GB (`pilot/hash_codes.py`, logs `HASH_A1L4_orig`,
+    `HASH_A1L4_perm`).
+  - So the pitfall bites when the colliding literals are the operands of the cached arithmetic itself (big
+    integers with 2-adic content; packed rows with zero low slots). It does not bite on code merges, where other
+    parts of each cached term differ. The mechanism is heuristic; the two outcomes are measured.
 - **Memory is per declaration** (M167's observation, confirmed). Four points in one theorem cost 2× per point. One
   theorem per evaluation point or per segment keeps every theorem small.
 
@@ -212,15 +218,16 @@ loop.
   - Hex or denser checkpoint encoding, so that order-560 checkpoints fit the 2 MB file rule; or more, smaller
     segments (data per checkpoint shrinks quadratically).
   - Packing for P3 rows (little gain expected: P3 is already at about 0.2 s per point).
+  - Balanced packing of the sparse rows. The first segment's 7.9 s and 2.9 GB are mostly the linear chain of
+    shifted additions that builds 560 rows of 40k bits; a balanced sum would create about 7× fewer literal bits
+    (heuristic).
   - Whole-matrix packing (fewer kernel operations, but the same memory in literals).
-  - The M167 variable-order test of the hash effect on `checkSum` (§4; 20 min).
   - The function-field gcds of the surfaces (kind 7, over ℚ(B)) need their own certificate design.
 - **Next, with time and resources.**
   1. Track C: a `QS/Lib` soundness proof for `resAtE` from Mathlib's resultant lemmas. This is the most valuable,
      about 300-600 lines.
   2. Soundness for the packed mod-p elimination: digit lemmas in base 2^72, Barrett, `map_det`; about 400-800 lines.
   3. A generator that splits route A into files under 2 MB and checkpoints into chunks.
-  4. Rerun M167's `A1w5` with constants in the low digits (one hour).
 
 ## Files
 
@@ -231,6 +238,7 @@ loop.
 - `pilot/export_minors.py`, `pilot/export_sylv.py`: the inputs, from M160's rows and M152's `nz_resV.pkl`.
 - `pilot/fill.py`: dense vs sparse elimination work.
 - `pilot/diag.py`, `pilot/diag2.py`: the ladders and the hash test.
+- `pilot/hash_codes.py`: the variable-order test of the frozen `checkSum`.
 - `pilot/run.sh`: one Lean run with `time -v`.
 - `pilot/logs/`: all logs.
 - `pilot/gen_sha256.txt`: sha256 of the main generated files.
@@ -240,7 +248,8 @@ loop.
 ## For the user
 
 - **A pitfall for every Lean lane, not only track C.** Kernel computations on integers that share their low 64 bits
-  slow down quadratically. Worth a line in `lean/README.md` (Pitfalls), which only the user edits.
+  slow down quadratically. Worth a line in `lean/README.md` (Pitfalls), which only the user edits. M169's frozen
+  `checkSum` is not affected (measured, §4).
 - **M153's P2/P3 premises are superseded.**
   - "The order-399 minor is about 2·10^7 operations mod p": with packing, the order-560 minor takes 25 s.
   - "Route A … the kernel cost is unknown": measured, about 4.5 min with Euclid at points.
