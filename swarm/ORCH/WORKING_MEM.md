@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 08:11.
+10:26 on 272597c. Written 9 Dec 08:58.
 
 ## Aim of round 19
 
@@ -13,11 +13,14 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean statements: their states live in `lean/STATEMENTS.md`** (on branch `swarm`, the record: draft, review,
   reviewed, frozen; rows of unmerged lanes end in `branch <lane>, not merged` and what the merge waits for). Keep
   them current there, never here. The module convention is in `lean/README.md`, Modules (the user, 9 Dec).
-- **X90** (worktree `~/Code/mhd_wt/X90`, branch X90): the module conversion is UNCOMMITTED there (check PASS); the
-  user reads that diff and `QS.N`. On the user's go: commit the conversion, merge, freeze the seven careful rows
-  (CircularFields is light: not frozen), then remove the worktree.
-- **X91** (merged): freeze its eight careful rows next (asked the user 9 Dec whether to wait); then remove the
-  worktree `~/Code/mhd_wt/X91`.
+- **X90, X91 catch-up** RUNNING since 08:58 (Codex, 1 h): `lean/statements/N.md`, `TStar4.md` (the user's new rule in
+  STATEMENT_LANE.md, uncommitted by the user; quoted in RESUME_2.md, RESUME_1.md). X90's module conversion is
+  STASHED in its worktree (stash@{0}) and saved in `scratch/X90/modules.patch`: `git -C ~/Code/mhd_wt/X90 stash pop`
+  after the turn, so that it is uncommitted again for the user. Then: the careful referee (the user is editing its
+  rules) checks the two files; merge X91 again (register: its review is now `swarm/X91/REVIEW_1.md`).
+- **X90**: the user reads the module diff and `QS.N`; on the user's go: commit the conversion, merge, freeze the
+  seven careful rows (CircularFields light), remove the worktree.
+- **X91** (merged): freeze its eight careful rows after the catch-up's review; then remove its worktree.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
