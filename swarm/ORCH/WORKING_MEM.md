@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 23:27.
+10:26 on 272597c. Written 9 Dec 00:02.
 
 ## Aim of round 19
 
@@ -36,8 +36,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   the user: the module convention (X91 uses modules, X90 not; a module cannot import a non-module; referee:
   modules, convert X90's headers before its freeze, then a short re-check), then freeze X91's careful rows.
 - **M167** (Lean pilot P1) RUNNING since 23:11, Opus xhigh (Agent tool, `swarm/.state/M167.agent`), cores 8-11, 4 h
-  (until 03:11), brief `swarm/M167/BRIEF.md`; cluster through requests. Tell it in its INBOX when the cluster's
-  Lean install is confirmed.
+  (until 03:11), brief `swarm/M167/BRIEF.md`. Request kernel_big SUBMITTED 12-09 00:02: jobs 32332389-32332396,
+  32332398, 32332400 (`JOBS.md`); when they end: `cluster_out.py M167/kernel_big <ids> -o M167/kernel_big`, OUT row,
+  line in its INBOX (or resume it if it paused).
+- **PUSHES HELD** (since 12-09 00:02): M167's `sw ask` commit f9e2f08 put 37.5 MB of generated .lean files into
+  the history (`A2S_*` 2.29 MB, over the 2 MB rule; deleted again in 837f260; 7 MB packed). Removing them is a
+  history rewrite: ask the user (squash f9e2f08 with 837f260 before any push, or push as is). Commit locally only
+  until then; the cluster checkout stays at 55ef2e3 (jobs needing newer scripts must wait).
 - **Cluster Lean** DONE 23:30 (the user's go): elan, Lean v4.36.0, Mathlib v4.36.0 with all oleans in the cluster
   home (HOWTO, Lean, Cluster: the glibc and curl workarounds). Two test files `ClusterCheck*.lean` left in the base
   project. Told M167 (INBOX). A slip: one `rm -f ~/.cache/mathlib/*.part` there outside `cluster_rm.sh` (no such
