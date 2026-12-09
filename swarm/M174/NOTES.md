@@ -1,4 +1,4 @@
-STATUS 17:43 | now: checking the statements against the sources, then more clauses of the place lemma and result.md | since last: Places.lean, PlaceShift, PlaceRamified, PlaceStatic, PlaceCurve, PlaceLemma_witness, CurvePoleCells, CurveNoPoleI-III, ConstCurvAlgebraic, ConstCurvNoPole, TCurveOfLeaves, TConstCurvOfLeaves written (all proofs sorry); register rows; lean/check.sh PASS at 2 GB | next: sanity lemmas on the definitions, Lemma 0 (a)(b) and clause T (i) if they fit, result.md
+STATUS 17:56 | now: rereading the curve statements against M158, M155, M152, X73, X75; then result.md | since last: Lemma 0 (a)(b)(c)(e) (PlaceGraded), clause G (PlaceLeading), clause T (i) (PlaceTwisted) added; IsTransversal is now M146's (T); lemmas on the definitions (QS/Proofs/Places.lean); check.sh PASS at 2 GB | next: result.md, final check
 
 # M174 notes
 
