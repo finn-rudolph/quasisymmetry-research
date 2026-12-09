@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 17:22.
+10:26 on 272597c. Written 9 Dec 17:27.
 
 ## Aim of round 19
 
@@ -11,9 +11,6 @@ independent lanes never get it.
 
 ## Running and waiting
 
-- **M172** ENDED 16:50 (pivot gap closed in both Python checkers, 7bc7a6c on branch M172; all certificates and
-  controls rerun). Its referee (Opus, `rules/REFEREE.md`) RUNNING in the worktree `~/Code/mhd_wt/M172`, cores 0-3. Then:
-  merge (scope: M152/M155 check.py, controls, transcripts, FORMAT files, swarm/M172), usage into LANES, tell the user.
 - **M173** RUNNING since 17:04 (Opus xhigh, Agent tool, background; Lean pilot P2/P3 = S5's C3: kernel cost of
   determinants and resultants, kinds 7-8; measurement, writes only `swarm/M173/`, no worktree; cores 4-7, 3 h,
   cluster open; 6 GB, cut to 3 GB locally at 17:17 for the statement lanes, larger runs to the cluster: its requests
@@ -32,12 +29,18 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 X95 (and M172's referee until it ends); 4-7 M173; 8-11 M174; 12-15 M175; 16-19 the orchestrator's.
+- **Cores:** 0-3 X95; 4-7 M173; 8-11 M174; 12-15 M175; 16-19 the orchestrator's.
 - **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173 3, M174 2, M175 2, X95 2. A statement file checks in
   1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
 ## Open for the user
 
+- M172's referee (merged 3357330): three more gaps let wrong certificates PASS the Python checkers (none of the 23
+  stored ones); eb941ee0, dc6ef8d6 marked disputed (graph note and dc6ef8d6's commit pointer at the round's close,
+  LANES open items). The user's choice: M172-a (Opus, 1 h, the referee's three tested guards and five probes as
+  controls) or no new Python certificates (Lean checkers only). My advice: the latter, unless (T*_3) or another lane
+  plans new Python certificates.
+- K4's research lane (brief writer, Opus or Fable, 3 h): asked for the go 17:21.
 - `pre-squash-swarm` (local backup of the pre-squash chain, large blobs): never push; delete once the user is content.
 - Rule suggestions:
   - INDEPENDENT_LANE.md: save cited outputs as `.txt` (`.gitignore` ignores `*.out`, `*.log`, `*.pkl`; lanes write

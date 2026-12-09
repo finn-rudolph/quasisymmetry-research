@@ -36,6 +36,13 @@ files = ["swarm/M155/check.py", "swarm/M155/FORMAT_M155.md", "swarm/M155/review/
          "swarm/M155/review/addendum_m152_regression.txt"]
 depends_on = ["e6534b44|python-flint", "eb941ee0|M152's certificate checker check.py (format M152/1)"]
 +++
+**Disputed (9 Dec, round 19; the orchestrator, `rules/ORCH.md`, A lane's life 7).** "A PASS proves the
+certificate's conclusion" fails for arbitrary certificates: after M172's `pivot` guard (7bc7a6c, merged 3357330),
+three wrong certificates still PASS (`define` re-choosing a target's variable, `divide` reading the hypothesis key,
+the dilation's weight rule missing inverse symbols in hypotheses). It holds for the 23 stored certificates: all PASS
+a copy with three more guards that rejects the probes. `swarm/M172/REVIEW.md` ("Relation to the graph"; verdict 6b),
+`swarm/M172/review/run_candidate.txt`. Resolution at the round's close.
+
 - Certificates checked by it: rows 1-2 of (N)'s algebraic core, [[c398917b|(R5) for algebraic orbits (X75)]]
   (alternative 1 at h_F != 0, alternative 3); M158's rerun of all 13 curve certificates (with M152's `curve_ii_full`)
   passes it (M158 REVIEW verdict 5).
