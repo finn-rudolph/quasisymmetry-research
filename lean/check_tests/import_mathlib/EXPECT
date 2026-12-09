@@ -1,0 +1,4 @@
+# the build is skipped: import Mathlib would need 6.6 GB
+exit 1
+grep QS/Lib/All\.lean:1: import Mathlib
+grep skipped: a file imports all of Mathlib

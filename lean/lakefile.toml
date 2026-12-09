@@ -1,10 +1,17 @@
 name = "qs"
 defaultTargets = ["QS"]
 
+# lean/README.md, Conventions: a misspelled name in a statement must be an error, never a new variable
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
 
+# every file under QS/ is part of the library (lean/README.md, Versions and layout): `lake build` checks them all
 [[lean_lib]]
 name = "QS"
+globs = ["QS.*"]

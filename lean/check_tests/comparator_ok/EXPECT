@@ -1,0 +1,4 @@
+args --comparator
+exit 0
+grep ^  exit 0 \(0 accepted
+grep ^  PASS$

@@ -1,0 +1,3 @@
+exit 1
+grep QS/Defs/Draft\.lean:6: sorry or admit
+grep FAIL: QS/Defs/Draft\.lean:6: declaration uses sorry

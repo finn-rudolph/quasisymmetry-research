@@ -7,7 +7,8 @@ own git worktree.
 ## What to do
 
 - Each statement: `def X : Prop` in `QS/Statements/X.lean`, with a docstring (source and a line of plain reading),
-  and `theorem X.proof : X := sorry` in `QS/Proofs/X.lean`.
+  and `theorem X.proof : X := sorry` in `QS/Proofs/X.lean`. Add a row `draft <ID>` to `lean/STATEMENTS.md` for each
+  new file in `QS/Defs/` and `QS/Statements/`.
 - The Lean statement says exactly what the source says: the same hypotheses, conclusion, quantifiers and domains;
   not stronger, not weaker, not easier to prove.
 - Look for a definition in `QS/Defs/` and Mathlib before writing one. A new definition goes into a new file in
@@ -39,7 +40,7 @@ own git worktree.
 
 ## End
 
-`lean/check.sh` passes, apart from the hashes of your new files. Write `swarm/<ID>/result.md`, for each statement:
+`lean/check.sh` passes. Write `swarm/<ID>/result.md`, for each statement:
 its Lean name, file and source; the ambiguities, the reading you chose and why, marking those that change what the
 theorem says; the witnesses, and whether they are proved; what you could not state, and why. Commit, sync, and return
 a short message.

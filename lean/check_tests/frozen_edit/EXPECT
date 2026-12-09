@@ -1,0 +1,3 @@
+# the importers are named, directly and indirectly
+exit 1
+grep FAIL: QS/Defs/Toy\.lean: frozen, but its sha256 differs .*QS/Defs/Draft\.lean.*QS/Proofs/ToyStmt\.lean.*QS/Statements/ToyStmt\.lean

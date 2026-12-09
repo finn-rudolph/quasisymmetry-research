@@ -1,0 +1,3 @@
+args --comparator
+exit 1
+grep FAIL: lake comparator: exit 1

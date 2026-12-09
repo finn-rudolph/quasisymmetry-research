@@ -1,0 +1,10 @@
+# the blind packet of the toy statement: it and the two definition files, comments removed, nothing else
+args blind QS/Statements/ToyStmt.lean -o check_selftest/blind_out
+exit 0
+grep ^blind: 3 files
+filegrep blind_out/QS/Defs/Toy.lean def Toy \(n : ℕ\) : Prop := 2 ≤ n
+filenogrep blind_out/QS/Defs/Toy.lean /-|-/|--|Plain reading
+filenogrep blind_out/QS/Defs/Draft.lean a line comment
+filegrep blind_out/FILES.txt QS/Statements/ToyStmt\.lean
+filenogrep blind_out/FILES.txt QS/Proofs
+filegrep blind_out/FILES.txt Mathlib\.Data\.Nat\.Basic

@@ -1,0 +1,5 @@
+# the clean toy project passes; the status table names the open lemma
+exit 0
+grep ^  PASS$
+grep QS\.ToyStmt\.proof +frozen +sorry: QS\.toy_open
+grep ^  0 hits$

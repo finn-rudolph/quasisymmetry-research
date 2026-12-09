@@ -1,0 +1,2 @@
+exit 1
+grep QS/Lib/Macro\.lean:5: a metaprogram or notation of our own

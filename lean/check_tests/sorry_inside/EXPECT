@@ -1,0 +1,2 @@
+exit 1
+grep QS/Proofs/Inside\.lean:7: sorry or admit that is not the whole proof of a named theorem

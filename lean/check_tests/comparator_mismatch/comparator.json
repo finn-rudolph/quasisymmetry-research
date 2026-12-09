@@ -1,0 +1,6 @@
+{
+  "challenge_module": "QS.Proofs.ToyChallenge",
+  "solution_module": "QS.Proofs.ToySolution",
+  "theorem_names": ["QS.toy_top"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

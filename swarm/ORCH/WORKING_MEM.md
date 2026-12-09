@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 21:17.
+10:26 on 272597c. Written 8 Dec 21:33.
 
 ## Aim of round 19
 
@@ -23,17 +23,17 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean rules drafts** (rules author ENDED 20:36): `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md,
   templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: moving the drafts into
   `rules/`; the go for the first Lean lane (SETUP item 7).
-- **Lean setup agent** (the user's go 20:45): Opus xhigh, cores 0-7 (`SW_CORES=0-7 swarm/sw lean ORCH`), 2.5 h; SETUP
-  items 1-6 (lakefile, `sw lean`, memory, worktrees, `lean/check.sh`, `lean/STATEMENTS.md`, `lean/README.md` from the
-  draft; Codex test of `sw lean`). Does not commit: review its diff, commit, report to the user. Cluster: the user.
-  After it: trim `lean/README.md` like the rule drafts (the user: no notes on which classical rules a file replaces,
-  no models, no Lean introduction; keep the pitfalls), then delete `drafts/lean/README.md`.
+- **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
+  glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
+  `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
+  `import Mathlib` 6.8 GB (cluster). Open: `codex_lane.sh` must launch Codex in a capped scope of `swarm.slice` for
+  Lean (HOWTO, Codex and Lean); the `module` keyword (Lake suggests it; not used).
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
   affected; corrections for the merge in R19's LANES.md. Cluster w1-w3 all OUT (w2, w3: no answer at the 60 GB cap,
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-7 the Lean setup agent, 8-15 free, 16-19 the orchestrator's.
+- **Cores:** 0-15 free, 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).

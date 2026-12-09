@@ -17,6 +17,12 @@
 #   swarm/sw changed <ID>                                  your uncommitted files in swarm/<ID>/ (instead of git status)
 #   swarm/sw facts  <command> [args]                       the fact graph knowledge/graph/: render, check, show,
 #                                                          search, revoke, id (swarm/facts.py; no agent id)
+#   swarm/sw lean   <ID> lake|lean|lean-beam|lean/check.sh [args]
+#                                                          run Lean in the lean/ directory of this checkout (a
+#                                                          worktree's own) with ~/.elan/bin on the path; caps as for
+#                                                          run (SW_MEM_GB, SW_TIMEOUT, SW_CORES; lean/README.md).
+#                                                          Exits 3 if stopped by the memory cap or the timeout
+#                                                          (unfinished), else with the command's own status
 #
 # The bulletin is retired (28 Nov). Old forms still work for lanes started before: `sync <ID> <TAG> "<line>"` (the tag
 # is ignored, the line becomes the commit message); `read <ID>` and `post <ID> <TAG> "<line>"` only say that the
@@ -197,6 +203,84 @@ do_run() {
   return $rc
 }
 
+# swarm/.state of the main checkout (in a git worktree, swarm/.state is the worktree's own and holds no cores files)
+main_state() { local g; g=$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && echo "${g%/.git}/swarm/.state"; }
+
+# do_lean <ID> <command> [args] (8 Dec, Lean setup): like do_run, for Lean. The cores: SW_CORES, else
+# swarm/.state/<ID>.cores of this checkout, else of the main checkout. No language server on the workstation
+# (lean/README.md): `lake serve`, `lean --server` and `lean-beam serve` are refused.
+do_lean() {
+  local id=$1 cmd cores= f avail mem maxmem total t rc rc_oom= wrap=() unit= a
+  shift
+  [ $# -ge 1 ] || die "usage: swarm/sw lean <ID> lake|lean|lean-beam|lean/check.sh [args]"
+  cmd=$1; shift
+  case $cmd in
+    lake|lean|lean-beam) ;;
+    lean/check.sh|check.sh|./check.sh) cmd=./check.sh ;;
+    *) die "lean: the command is lake, lean, lean-beam or lean/check.sh, not '$cmd'" ;;
+  esac
+  for a in "$@"; do
+    case $a in serve|--server|--worker) die "lean: no language server on the workstation (lean/README.md, Running Lean)" ;; esac
+  done
+  [ -f "$ROOT/lean/lakefile.toml" ] || die "lean: no lean/lakefile.toml in $ROOT"
+  if [ -n "${SW_CORES:-}" ]; then
+    [[ "$SW_CORES" =~ ^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$ ]] || die "SW_CORES like 8-15 or 0-3,8-11"
+    cores=$SW_CORES
+  else
+    for f in "$STATE/$id.cores" "$(main_state)/$id.cores"; do
+      [ -s "$f" ] && { cores=$(tr -d ' \n' < "$f"); break; }
+    done
+    [ -n "$cores" ] || die "lean: no swarm/.state/$id.cores (the orchestrator writes it) and no SW_CORES"
+    [[ "$cores" =~ ^[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$ ]] || die "lean: $f holds '$cores', not cores like 8-15"
+  fi
+  avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+  if [ "$avail" -lt 1000 ]; then
+    echo "[sw] only ${avail} MB of RAM available on this machine: not starting. Wait a minute and retry, or shrink the job."
+    exit 75
+  fi
+  mem=${SW_MEM_GB:-3}
+  [[ "$mem" =~ ^[1-9][0-9]*$ ]] || die "SW_MEM_GB: a whole number of GB (e.g. 4), not '$mem'"
+  maxmem=$(( avail / 1024 - 1 )); [ "$maxmem" -ge 6 ] || maxmem=6   # as for run (the user, 11-24)
+  if [ "$mem" -gt "$maxmem" ]; then
+    echo "[sw] SW_MEM_GB=$mem is above the RAM available now less 1 GB: capped at ${maxmem} GB"; mem=$maxmem
+  fi
+  t=${SW_TIMEOUT:-900}
+  [[ "$t" =~ ^[1-9][0-9]*$ ]] || die "SW_TIMEOUT: whole seconds, not '$t'"
+  if [ -z "${SW_ULIMIT:-}" ] && systemd-run --user --scope --quiet -p MemoryMax=64M true 2>/dev/null; then
+    unit="sw-lean-$id-$$-$RANDOM"
+    total=$(( $(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo) - 6 )); [ "$total" -ge 4 ] || total=4
+    systemctl --user set-property --runtime swarm.slice "MemoryMax=${total}G" MemorySwapMax=0 2>/dev/null || true
+    wrap=(systemd-run --user --scope --quiet --slice=swarm.slice --unit="$unit" -p "MemoryMax=${mem}G" -p MemorySwapMax=0)
+  else
+    # No user bus (Codex's sandbox blocks it, 8 Dec): run only inside a capped scope of swarm.slice that the agent was
+    # launched in (HOWTO.md, Lean); that scope's cap is then the agent's whole share. Never ulimit -v: Lean maps every
+    # imported .olean into its address space, so an address-space cap stops it far below its resident memory.
+    local cg capb
+    cg=$(sed -n 's/^0:://p' /proc/self/cgroup 2>/dev/null)
+    capb=$(cat "/sys/fs/cgroup$cg/memory.max" 2>/dev/null)
+    case $cg in */swarm.slice/*) ;; *) capb= ;; esac
+    [[ "$capb" =~ ^[0-9]+$ ]] || die "lean: no systemd user scope here, and not inside a capped scope of swarm.slice (a cgroup cap on resident memory is needed for Lean); ask the orchestrator"
+    mem=$(( capb / 1073741824 ))
+    echo "[sw] no systemd user scope here (a sandbox): running inside ${cg##*/}, whose cap of $(( capb / 1048576 )) MB is the share (SW_MEM_GB does not apply)"
+  fi
+  export PATH="$HOME/.elan/bin:$PATH"
+  ( cd "$ROOT/lean" && exec ${wrap[@]+"${wrap[@]}"} taskset -c "$cores" timeout "$t" "$cmd" "$@" )
+  rc=$?
+  if [ -n "$unit" ]; then
+    if [ "$rc" -ne 0 ] && [ "$(systemctl --user show "$unit.scope" -p Result --value 2>/dev/null)" = oom-kill ]; then rc_oom=1; fi
+    systemctl --user stop "$unit.scope" 2>/dev/null || true
+  fi
+  if [ "$rc" -eq 137 ] || [ -n "$rc_oom" ]; then
+    echo "[sw] killed for memory (exit $rc): most likely above ${mem} GB resident memory (SW_MEM_GB), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB). Unfinished, not a Lean error: exit 3"
+    rc=3
+  elif [ "$rc" -eq 124 ]; then
+    echo "[sw] stopped after ${t}s (SW_TIMEOUT=<seconds> for a longer limit). Unfinished, not a Lean error: exit 3"
+    rc=3
+  fi
+  remind "$id"
+  return $rc
+}
+
 do_ask() {
   local id=$1 req=$2 text=$3 readme="swarm/$1/cluster/README.md"
   [[ "$req" =~ ^[A-Za-z0-9_.-]+$ ]] || die "request name: letters, digits, _ . - only"
@@ -299,6 +383,12 @@ case $cmd in
     if [[ "$1" =~ ^[A-Z][0-9]+$ ]] && { [ -f "$STATE/$1.cores" ] || [ -d "swarm/$1" ] || grep -qw "$1" "rounds/$ROUND/LANES.md" 2>/dev/null; }; then :
     else need_id "$1"; fi
     do_run "$@" ;;
+  lean)
+    [ $# -ge 2 ] || die "usage: swarm/sw lean <ID> lake|lean|lean-beam|lean/check.sh [args]"
+    # the same IDs as run: a cores file, a directory swarm/<ID>/ or a row of LANES.md, else a known agent
+    if [[ "$1" =~ ^[A-Z][0-9]+$ ]] && { [ -f "$STATE/$1.cores" ] || [ -f "$(main_state)/$1.cores" ] || [ -d "swarm/$1" ] || grep -qw "$1" "rounds/$ROUND/LANES.md" 2>/dev/null; }; then :
+    else need_id "$1"; fi
+    do_lean "$@" ;;
   ask)
     [ $# -eq 3 ] || die "usage: swarm/sw ask <ID> <request> \"<one line>\""
     need_id "$1"; do_ask "$1" "$2" "$3" ;;

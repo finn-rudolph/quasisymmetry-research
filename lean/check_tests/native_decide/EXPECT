@@ -1,0 +1,3 @@
+exit 1
+grep QS/Lib/Native\.lean:5: trusts compiled code
+grep FAIL: QS\.big \(QS/Lib/Native\.lean\): axioms

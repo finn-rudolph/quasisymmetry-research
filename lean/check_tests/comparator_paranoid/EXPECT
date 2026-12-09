@@ -1,0 +1,5 @@
+# the same toy solution, through every kernel shipped with Lean
+args --comparator --paranoid
+exit 0
+grep ^  exit 0 \(0 accepted
+grep ^  PASS$

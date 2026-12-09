@@ -143,15 +143,64 @@ Details and limits: `rules/CLUSTER.md`.
 ## Lean
 
 - Installed 8 Dec (the user's go): elan 4.5.0 in `~/.elan`, without changes to shell startup files, so commands need
-  `export PATH=$HOME/.elan/bin:$PATH`. Lean v4.36.0; Mathlib tag v4.36.0 (the latest stable on 8 Dec).
+  `export PATH=$HOME/.elan/bin:$PATH` (`swarm/sw lean` sets it). Lean v4.36.0; Mathlib tag v4.36.0 (the latest
+  stable on 8 Dec).
 - Base project `~/Code/lean/mathlib_base` (outside the repository; `install_log.txt`). The Mathlib cache is in
   `~/.cache/mathlib`, so `lake exe cache get` in a project pinned to Mathlib v4.36.0 reuses it (a minute, no download).
 - The project's Lean project is `lean/` (the user, 8 Dec): package `qs`, library `QS` (root `lean/QS.lean`), pinned
-  to Mathlib v4.36.0 (`lake-manifest.json` as in the base project), `.lake/` ignored. Its `.lake/packages` is a btrfs
-  reflink copy of the base project's (`cp -a --reflink=always`, no download); Mathlib counts as built there (`lake
-  build --no-build <module>`). A fresh checkout: `cd lean && lake exe cache get`.
-- Memory: a file with `import Mathlib` peaked at 6.6 GB resident (47 s). Lean lanes import only the Mathlib modules
-  they need, and get memory shares by that.
+  to Mathlib v4.36.0 (`lake-manifest.json` as in the base project), `.lake/` and `scratch/` ignored. The lakefile
+  turns `autoImplicit` and `relaxedAutoImplicit` off and builds every file under `QS/` (glob `QS.*`; tested 8 Dec with
+  a file `QS.lean` does not import). Its `.lake/packages` is a btrfs reflink copy of the base project's (`cp -a
+  --reflink=always`, no download); Mathlib counts as built there (`lake build --no-build <module>`). Layout,
+  conventions, the register and the check: `lean/README.md`.
+- **Running Lean:** `swarm/sw lean <ID> lake|lean|lean-beam|lean/check.sh [args]`, like `sw run`: a scope in
+  `swarm.slice` with `SW_MEM_GB` (default 3), `SW_TIMEOUT` (default 900 s), pinned to the cores of
+  `swarm/.state/<ID>.cores` (of the main checkout if the worktree has none) or `SW_CORES`, in the `lean/` of the
+  checkout whose `swarm/sw` is called (a worktree's own). Exit 3 with a message when stopped by the cap or the
+  timeout. Refuses a language server (`serve`, `--server`). `lake env <cmd>` runs any command inside it. Never
+  `ulimit -v`: Lean maps every imported `.olean`, so an address-space cap stops it far below its resident memory.
+- **Codex and Lean** (tested 8 Dec): Codex's sandbox (workspace-write, also with network access) blocks the user
+  bus, so `sw lean` cannot open a scope there. It then runs Lean inside the scope the agent itself runs in, if that
+  is a capped scope of `swarm.slice` (its cap is the whole share), and refuses otherwise. So launch a Codex agent
+  that runs Lean (a careful referee, a lane) inside one, e.g. for `codex exec`:
+  ```bash
+  systemd-run --user --scope --quiet --slice=swarm.slice -p MemoryMax=<share>G -p MemorySwapMax=0 \
+    -p OOMPolicy=continue codex exec -C <repo or worktree> -c sandbox_mode=\"workspace-write\" ...
+  ```
+  `OOMPolicy=continue`: a Lean run above the share is killed (`sw lean` exits 3) and the agent goes on (tested with
+  `codex sandbox` in such a scope). `codex_lane.sh` does not do this yet: a Codex Lean lane needs it added.
+- **Memory** (8 Dec, through `sw lean`, `/usr/bin/time -v` and the scope's `memory.stat`; desktop at about 11 GB):
+  - The imports of (N)'s definitions (`InnerProductSpace.PiL2`, `Calculus.FDeriv.Basic`, `Calculus.ContDiff.Basic`,
+    `Calculus.Gradient.Basic`, `Calculus.VectorField`, `InnerProductSpace.Harmonic.Basic`,
+    `InnerProductSpace.Laplacian`, `LinearAlgebra.CrossProduct`; `lean/scratch/` file, not kept): peak resident
+    3.0 GB, of which 0.2 GB Lean's own memory and the rest mapped `.olean` pages; 1.5 s with the pages cached.
+    Under a cap of 3 GB: 11 s; 2 GB: 63-88 s; 1 GB: 135 s (the kernel drops and rereads `.olean` pages).
+  - `import Mathlib`: peak resident 6.8 GB (6.6 GB on the first measurement), of which 0.34 GB Lean's own. Under
+    4 GB: 127 s (169k page faults with I/O). Under 3 GB: 12 s while the pages were still cached from the run
+    before; with the pages evicted first (`posix_fadvise`), 8 min 45 s (818k page faults). Under 2 GB: unfinished
+    after 10 min.
+  - A cap counts only the pages its own run reads in: `.olean` pages that an earlier run left in the page cache
+    (charged to `swarm.slice` once that run's scope has ended) are free for the next. So a lane's second build is fast
+    under a small share, while the slice's 9 GB caps everyone's cache together.
+  - So: a Lean lane on (N)'s definitions runs on the workstation with a share of 2-3 GB; `import Mathlib` belongs on
+    the cluster (or in a share of 4 GB, slowly).
+- **Worktree for a Lean lane** (tested 8 Dec in a fresh worktree without network, `unshare -rn`: `cache get` found
+  every file, and a file importing `PiL2` built under 2 GB in 98 s, the new copies not yet in the page cache; `sw
+  lean` there ran in the worktree's `lean/` on the cores of the main checkout's `.state` file): after `git worktree
+  add` (or the Agent tool's worktree),
+  ```bash
+  mkdir -p <worktree>/lean/.lake && cp -a --reflink=always ~/Code/mhd/lean/.lake/packages <worktree>/lean/.lake/
+  cd <worktree> && swarm/sw lean <ID> lake exe cache get    # finds every file in place: no download
+  ```
+  The copy takes about 10 s (6.9 GB apparent, shared on disk). The worktree must be on `/home` (btrfs): `/tmp`,
+  where agents' scratchpads are, is tmpfs, so the copy there would be real and take 6.9 GB of RAM. Then
+  `swarm/sw lean <ID> lake build` builds only the lane's files. A fresh clone elsewhere (the cluster):
+  `cd lean && lake exe cache get`.
+- **The check:** `swarm/sw lean <ID> lean/check.sh` (exit 0 pass, 1 fail, 3 unfinished); `--comparator
+  [--paranoid]` at milestones (`lean/comparator.json`, written when the top theorem exists); `blind <files> -o <dir>`
+  for a careful review; `selftest` after any change to the check (14 planted cases in `lean/check_tests/`, 70 s
+  under 2 GB). `lake comparator` and its `bwrap` sandbox work here (8 Dec: a toy challenge accepted, a changed
+  statement rejected, `--paranoid` with all five extra kernels accepted). Details: `lean/README.md`, The check.
 
 ## Committing
 

@@ -1,0 +1,3 @@
+exit 1
+grep QS/Lib/Bad\.lean:5: axiom
+grep FAIL: QS\.uses_bad \(QS/Lib/Bad\.lean\): axioms QS\.bad
