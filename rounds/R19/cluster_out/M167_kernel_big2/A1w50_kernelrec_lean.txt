@@ -1,0 +1,51 @@
+~ error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+type checking took 420s
+type checking took 2.2s
+elaboration took 115ms
+~ error(lean.unknownIdentifier): Unknown constant `A1w50_kernelrec_pass`
+cumulative profiling times:
+	attribute application 0.776ms
+	compilation (IR) 0.056ms
+	compilation (LCNF base) 0.677ms
+	compilation (LCNF impure) 0.256ms
+	compilation (LCNF mono) 0.321ms
+	elaboration 7.45s
+	fix level params 4.92ms
+	instantiate metavars 1.22ms
+	let-to-have transformation 114ms
+	linting 387ms
+	parsing 807ms
+	process pre-definitions 136ms
+	share common exprs 79.2ms
+	tactic execution 1.72ms
+	type checking 422s
+	typeclass inference 1.36ms
+Command exited with non-zero status 1
+	Command being timed: "lake env lean ~
+	User time (seconds): 421.34
+	System time (seconds): 10.88
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:33.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 51350308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 15359
+	Minor (reclaiming a frame) page faults: 725147
+	Voluntary context switches: 60832
+	Involuntary context switches: 580
+	Swaps: 0
+	File system inputs: 1831464
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit 1

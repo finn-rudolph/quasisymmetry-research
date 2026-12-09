@@ -45,3 +45,9 @@
 
 - A2D/A3D/A4D_kernelrec pass, exit 0, axioms [propext]: kernel 35.2/66.3/67.1 s, control 1.7-2.0 s, peak
   7.1/12.3/12.3 GB. Logs `rounds/R19/cluster_out/M167_kernel_big2/<name>_lean.txt`. A1w50 still runs.
+
+## 00:41, from the orchestrator: kernel_big2, A1w50 failed again on heartbeats
+
+- A1w50_kernelrec: `(deterministic) timeout at isDefEq, maximum number of heartbeats (4000000)` after type checking
+  420 s, peak 51 GB (of 160 GB), wall 7.6 min. Not memory. Log `rounds/R19/cluster_out/M167_kernel_big2/A1w50_kernelrec_lean.txt`.
+  `set_option maxHeartbeats 0` removes the limit; ask again if you want the number (the job's time limit bounds it).
