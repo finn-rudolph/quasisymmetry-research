@@ -19,7 +19,8 @@ in `lean/` and `swarm/<ID>/`, in your own git worktree.
 
 - Never change a frozen statement, and never prove a weaker version in its place. Proving an equivalent or stronger
   form and deriving the frozen one is fine.
-- A `sorry` is always the whole proof of a named lemma with an exact statement.
+- Never write `sorry` inside a proof. A missing step becomes a named lemma with an exact statement, whose whole
+  proof is `sorry`.
 - Nothing from the forbidden list of `lean/README.md`.
 - Split long proofs into lemmas: memory and compile time are limited.
 
