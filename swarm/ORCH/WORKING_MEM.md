@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 13:49.
+10:26 on 272597c. Written 9 Dec 13:48.
 
 ## Aim of round 19
 
@@ -32,7 +32,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   careful referee (Opus) per `rules/lean/STATEMENT_REFEREE_CAREFUL.md`. M171's defs #2-5 need the user's freeze
   before tomorrow's track M.
 - **M169** ENDED 13:47 (branch M169 at 427169e): format, checkers, soundness proved, CertA1 proved; referee FAITHFUL
-  twice; the lane applied A4 (b) itself (R4_H13 in `QS/Data/CertA1Table.lean`): last referee pass from 13:49 over
+  twice; the lane applied A4 (b) itself (R4_H13 in `QS/Data/CertA1Table.lean`): last referee pass from 13:48 over
   7537351..0caf34c, then merge (commit REVIEW files on the branch first). Asked the user: A4 confirm; freeze.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
