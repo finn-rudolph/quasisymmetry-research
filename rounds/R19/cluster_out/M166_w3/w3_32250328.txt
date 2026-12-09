@@ -1,0 +1,14 @@
+cluster_out.py copy of job 32250328 (request M166/w3), 12-08 20:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32250328|M166-w3-65521|mit_preemptable|FAILED|3:0|01:26:11|12:00:00|2026-12-08T12:49:55|2026-12-08T14:16:06|1|node4005|16|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M166/w3/slurm-%j.out
+32250328.batch|batch||FAILED|3:0|01:26:11||2026-12-08T12:49:55|2026-12-08T14:16:06||node4005|16||63337600K||
+32250328.extern|extern||COMPLETED|0:0|01:26:11||2026-12-08T12:49:55|2026-12-08T14:16:06||node4005|16||||
+
+== Slurm log slurm-32250328.out (499 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M166/w3/slurm-32250328.out
+host node4005 job 32250328 restart 1 start 2026-12-08T12:49:58-05:00 checkout 55ef2e3f: M166_THREADS=16 M166_MAXGB=60 TMO=40000 python swarm/M166/work/genrank4.py 1 65521 1 > ../out/M166/w3/genrank4_1_65521.txt 2>&1
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node4005: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+rc=3 end 2026-12-08T14:16:05-05:00
+

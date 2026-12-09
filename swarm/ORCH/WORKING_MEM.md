@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 20:36.
+10:26 on 272597c. Written 8 Dec 20:39.
 
 ## Aim of round 19
 
@@ -25,9 +25,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   one-point form suggested), eight-row (T*) or (T*_4) ((T*_4) suggested), moving the drafts into `rules/`, the
   setup items of SETUP.md (cluster credentials, deploy key, 5 h limit for cluster lanes).
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
-  affected; corrections for the merge in R19's LANES.md. Cluster: w3 at 65521 no answer (60 GB); w3 at 65519 (32250332)
-  running (preempted 4 times; restart 4 from 17:34, 50 GB at 19:36): when it ends, `cluster_out.py M166/w3 32250328 32250332`, copy `genrank4_*.txt`, OUT row; only an answer
-  (`dim1`, cuts) goes to the referee (a454adc2d764d8ade) by SendMessage. No larger rerun (the user).
+  affected; corrections for the merge in R19's LANES.md. Cluster w1-w3 all OUT (w2, w3: no answer at the 60 GB cap,
+  both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
 - **Cores:** 0-15 free, 16-19 the orchestrator's.
