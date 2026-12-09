@@ -1,9 +1,10 @@
-# The place lemma: a derivation at a place of a differential function field (`QS.PlaceShift`, `QS.PlaceGraded`, `QS.PlaceRamified`, `QS.PlaceStatic`, `QS.PlaceLeading`, `QS.PlaceCurve`, `QS.PlaceTwisted`)
+# The place lemma: a derivation at a place of a differential function field (`QS.PlaceShift`, `QS.PlaceGraded`, `QS.PlaceRamified`, `QS.PlaceStatic`, `QS.PlaceLeading`, `QS.PlaceCurve`, `QS.PlaceRegular`, `QS.PlaceTaylor`, `QS.PlaceTwisted`)
 
 **Exact source.** Graph fact b3997828, "The place lemma: weighted leading forms at a place of a differential
 function field (M152, M155)"; its text is [M152's `lemma.md`](../../swarm/M152/lemma.md) (Lemma 0 and the clauses E,
 S, G, C, R, F) and [M155's `lemma_addendum.md`](../../swarm/M155/lemma_addendum.md) (the clauses T, P). Stated here:
-Lemma 0, the clauses E, S, G, C, and part (i) of clause T. Their sources, word for word:
+Lemma 0, the clauses E, S, G, C, parts (i) to (iii) of clause R, clause F on the valuation ring, and part (i) of
+clause T. Their sources, word for word:
 
 Setting and definition (`lemma.md` §0):
 
@@ -85,6 +86,26 @@ Clause C (`lemma.md` §4):
 > ramification). Then $\hat F'=\mathbb C((p))$, $D=V(p)\,\frac{d}{dp}$ with $V=Dp\in\mathbb C((p))$, $\nu(V)=k+1$ for
 > the transversal order $k+1$ of the place, and $F'\to\mathbb C((p))$ is an injective differential homomorphism.
 
+Clause R, parts (i) to (iii) (`lemma.md` §5):
+
+> Let $\nu$ be $D$-regular (shift $\ge0$) and $t\in\mathfrak m$, $t\ne0$ with $L:=Dt/t\in\mathcal O$ (for a place over
+> $t=0$: $L=-\ell=2(c+d-a)-\delta t$). Let $A=K_0[T][Y_i^{(j)}]$ be the free differential algebra with
+> $\partial Y_i^{(j)}=Y_i^{(j+1)}$, $\partial T=T\cdot\Lambda$ for a fixed $\Lambda\in A$, $\partial K_0=0$.
+>
+> **R.** (i) $t^n\mathcal O$ and $\mathfrak m^n$ are differential ideals for every $n$; $\bar\partial$ is the induced
+> derivation of $\kappa=\mathcal O/\mathfrak m$.
+> (ii) For $y_i\in\mathcal O$ with $\Lambda(t,y)=L$, the evaluation $\mathrm{ev}:A\to\mathcal O$,
+> $T\mapsto t$, $Y_i^{(j)}\mapsto D^jy_i$, is a homomorphism of differential rings.
+> (iii) Let $P\in A[T^{-1}]$ with $\mathrm{ev}(P)=0$, and write $P=\sum_{m\ge m_0}T^mP_m$ ($P_m\in K_0[Y^{(\cdot)}]$). If
+> $P_{m_0},\dots,P_{m-1}$ are **zero in $A$**, then $\overline{P_m}(\bar y,\bar\partial\bar y,\dots)=0$ in $\kappa$ [...]
+
+Clause F (`lemma.md` §6):
+
+> **F.** Let $\nu$ be $D$-regular and $\hat{\mathcal O}$ its completion. Then
+> $\mathcal T(f)=\sum_{j\ge0}\frac{v^j}{j!}D^jf$ defines an injective ring homomorphism
+> $\hat{\mathcal O}\to\hat{\mathcal O}[[v]]$ with $\mathcal T\circ D=\partial_v\circ\mathcal T$; composed with any
+> identification $\hat{\mathcal O}=K[[p]]$ by a coefficient field it is X78's map into $K[[p]][[v]]$.
+
 Clause T, part (i) (`lemma_addendum.md`, Clause T):
 
 > On $U=\{tcd\ne0\}$ put $\sigma=\delta t+2(c-d)$. [...] For functions $t,c,d,a$ on a $D$-invariant $S\subset U$ (in
@@ -98,7 +119,7 @@ uniformizer and the residue field; below the valuation ring is written $\mathcal
 chart ring.)
 
 **The rows are not assumed (this changes what the statements say).** The source's setting has
-$R_0,\dots,R_7\in I(S)$. No step of the proofs of Lemma 0, E, S, G, C and T (i) uses the rows, and the statements
+$R_0,\dots,R_7\in I(S)$. No step of the proofs of Lemma 0, E, S, G, C, R, F and T (i) uses the rows, and the statements
 below are made without them: for every $D$-stable prime ideal $I$ of the chart ring. So they are stronger than the source
 as written, and equal to what its proofs prove. With the rows they would follow at once; and with the rows no
 witness could exist at $\delta h_F\ne0$, because the theorem these lemmas serve says that there is no such $S$ with
@@ -109,7 +130,17 @@ one the definition is made for), not for every derivation of $F'$. (2) In Lemma 
 read with M146's $D'(O)\subseteq O$ (without it $D'$ induces no map of $\kappa$), and "$D'$ inducing
 $\bar D'\ne0$" as: $D'g\notin\mathfrak m$ for some $g\in\mathcal O$. (3) In clause G, "for every
 $G\in I(S)$" is read as: for every polynomial $G\in K_0[Y]$ with $G(y)=0$ in $F'$ (a function of $I(S)$ written in
-the coordinates $y$); the proof uses only $G(y)=0$. (4) Clause T (i) is stated as identities in the chart ring
+the coordinates $y$); the proof uses only $G(y)=0$. (4) In clause R the element called $t$ is any nonzero
+$\tau\in\mathfrak m_\nu$ with $D\tau/\tau\in\mathcal O_\nu$ (the source's proof uses nothing else); $K_0$ is as in
+clause S, with $DK_0=0$; in (iii), $P\in A[T^{-1}]$ with $P_{m_0}=\dots=P_{m-1}=0$ is $T^m(P_m+TP')$ with $P'\in A$,
+and since $\mathrm{ev}(T)=\tau\ne0$ the factor $T^m$ is dropped; the conclusion is stated as "the residue of
+$\mathrm{ev}(P_m)$ is $0$", which is the source's $\overline{P_m}(\bar y,\bar\partial\bar y,\dots)=0$ by (i) (the
+residue of $D^jy_i$ is $\bar\partial^j\bar y_i$). (5) **Clause F is stated on the valuation ring
+$\mathcal O_\nu$, not on its completion (this changes what the statement says: it is weaker).** The completion with
+the extended derivation is not built here. The source's proof (the binomial Leibniz rule) is the same for every
+commutative $\mathbb Q$-algebra with a derivation, so it gives the statement on $\hat{\mathcal O}$ as soon as $D$
+is extended to it. The last part of F (the identification with X78's map) is not stated. (6) Clause T (i) is stated
+as identities in the chart ring
 $\mathcal O$, where the coordinates $u,v,\eta$ exist; they hold then on every $S$. With $A$ defined by
 $Du=A+\eta-u^2$ ([the proof nodes, §4](../../statements/N_proof_nodes.md)), the formula $A=(r_2+s_2)/2$ says the
 same as $\eta=(r_2-s_2)/2$ and is not stated separately.
@@ -212,10 +243,35 @@ Then for every $j\ge0$: $c\,r_j=c_{[j]}$ and $d\,s_j=d_{[j]}$; and $2\eta=r_2-s_
 (So $r_1=u$, $s_1=v$, and the $r_j,s_j$ are the jets of [the proof nodes, §4](../../statements/N_proof_nodes.md);
 $j=1$ gives $u=c_{[1]}/c$, $v=d_{[1]}/d$. This statement involves no prime ideal and no place.)
 
+**Statement 6 (clause R, parts (i) to (iii), `QS.PlaceRegular`).** Let $\nu$ be a $D$-regular place of $F'$ and
+$\tau\in F'$ nonzero with $\nu(\tau)>0$ and $\nu(D\tau)\ge\nu(\tau)$. Then:
+
+(i) for every integer $n\ge0$, $D$ maps $\{f:\nu(f)\ge n\}$ ($=\mathfrak m_\nu^n$) into itself and
+$\tau^n\mathcal O_\nu$ into itself;
+
+(ii) let $K_0$ be a subring of $F'$ with $\nu(a)=0$ and $Da=0$ for every nonzero $a\in K_0$, let
+$y_1,\dots,y_r\in\mathcal O_\nu$, let $A=K_0[T,\,Y_i^{(j)}:1\le i\le r,\ j\ge0]$ be the polynomial ring,
+$\Lambda\in A$, $\partial$ the $K_0$-derivation of $A$ with $\partial T=T\Lambda$ and
+$\partial Y_i^{(j)}=Y_i^{(j+1)}$, and $\mathrm{ev}:A\to F'$ the ring homomorphism that is the inclusion on $K_0$, with
+$T\mapsto\tau$ and $Y_i^{(j)}\mapsto D^jy_i$. If $D\tau=\tau\,\mathrm{ev}(\Lambda)$, then $\mathrm{ev}(P)\in\mathcal O_\nu$
+and $\mathrm{ev}(\partial P)=D(\mathrm{ev}P)$ for every $P\in A$;
+
+(iii) in the setting of (ii): if $Q\in K_0[Y_i^{(j)}]$ (a polynomial free of $T$) and $P'\in A$ satisfy
+$\mathrm{ev}(Q+TP')=0$, then $\nu(\mathrm{ev}Q)>0$.
+
+(The last sentence of the source's (i), "$\bar\partial$ is the induced derivation of $\kappa$", is Statement 1b (a)
+at $s=0$.)
+
+**Statement 7 (clause F on the valuation ring, `QS.PlaceTaylor`).** Let $\nu$ be a $D$-regular place of $F'$.
+Then $D^jf\in\mathcal O_\nu$ for $f\in\mathcal O_\nu$ and $j\ge0$, and
+$$\mathcal T:\mathcal O_\nu\to\mathcal O_\nu[[v]],\qquad \mathcal T(f)=\sum_{j\ge0}\frac{v^j}{j!}\,D^jf,$$
+is an injective ring homomorphism with $\mathcal T(Df)=\partial_v\mathcal T(f)$ for every $f\in\mathcal O_\nu$.
+
 **Not stated in Lean** (reasons in `swarm/M174/result.md`): the graded-ring form of Lemma 0 (b) ("Equivalently
 ...") and the remark "M146's multiplier $\phi_0$ is $\phi$" of (c); in clause E, the formulas for $\phi'$ and for
 $Dw/w$; in clause S, the sentence on Laurent variables; in clause C, everything after the first sentence (how a
-certificate uses the expansion) and Lemma C1; the clauses R and F; parts (ii), (iii) of T; clause P.
+certificate uses the expansion) and Lemma C1; part (iv) of clause R (a rule for certificates); clause F on the
+completion; parts (ii), (iii) of T; clause P.
 
 ## Objects in the statement
 
@@ -273,10 +329,17 @@ $\mathbb C(S)$, and its transcendence degree over $\mathbb C$ is $\dim S$.
   the ten functions $t^{\pm1},c^{\pm1},d^{\pm1},a,u,v,\eta$ with the weights $\mp1$ for $t^{\pm1}$ and $0$ for
   the others, $K_0=\mathbb C$ and the components of $D$ as the $\Phi_i$ (this choice is not part of the Lean
   witness).
-- Not stated: witnesses for the strong hypotheses of Statement 1b, a transversal place for (c) and a tangent one
-  for (e). A transversal place needs a curve (next item) or a transversal divisor of a surface. The place of
-  `QS.PlaceLemma_witness` is expected to be tangent ($D\eta$ has a pole of order 2 along $t=0$ and $\eta$ is a
-  unit there); this is not stated.
+- **`QS.PlaceLemma_witness_transversal`**: a transversal place exists (the left side of Lemma 0 (c), and the
+  hypothesis "transversal" of Statement 2). At some constants with $\delta h_F\ne0$, $F=\mathbb C(U)$ has a place
+  that is transversal of some order. Expected: the order of vanishing along $a=0$, of order $0$ ($s=-1$), because
+  $Da=h_F-a^2-2\delta tc$ is a unit there and $D$ maps $\mathcal O$ into itself.
+- **`QS.PlaceLemma_witness_regular`**: the hypotheses of Statements 6 and 7 can be met, and $D$-regular places
+  (Statements 1 and 2) exist. At some constants, $F=\mathbb C(U)$ with $D\ne0$ has a $D$-regular place and a nonzero $\tau$ of
+  positive valuation. Expected: at $\delta=0$, the order of vanishing along $a=a_0$ with $a_0^2=h_F$, because then
+  $D(a-a_0)=-(a+a_0)(a-a_0)$. No $D$-regular place at $\delta\ne0$ is recorded in the sources (with the rows, at
+  $\delta h_F\ne0$ and over $t=0$, (P3.2) says there is none).
+- Not stated: a tangent place for Lemma 0 (e). The place of `QS.PlaceLemma_witness` is expected to be tangent
+  ($D\eta$ has a pole of order 2 along $t=0$ and $\eta$ is a unit there).
 - Not stated: a witness for Statement 4. Its hypotheses ask for a $D$-invariant curve in $U$ on which $D\ne0$; none
   is recorded in the sources ([`TCurve.md`](TCurve.md), Witnesses). `QS.PlaceLemma_witness` meets all its
   hypotheses but "transcendence degree 1".
