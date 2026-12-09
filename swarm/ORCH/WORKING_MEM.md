@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 20:41.
+10:26 on 272597c. Written 8 Dec 20:45.
 
 ## Aim of round 19
 
@@ -24,14 +24,16 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: which (N) (M156's C^6
   one-point form suggested; for the C^2 form Mathlib v4.36.0 has the Poincare lemma on convex sets
   (`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`) but no C^2 harmonic => C^inf in R^3; `~/Code/Komlos` has
-  none either), eight-row (T*) or (T*_4) ((T*_4) suggested), moving the drafts into `rules/`, the
-  setup items of SETUP.md (cluster credentials, deploy key, 5 h limit for cluster lanes).
+  none either); moving the drafts into `rules/`; the go for the first Lean lane (SETUP item 7).
+- **Lean setup agent** (the user's go 20:45): Opus xhigh, cores 0-7 (`SW_CORES=0-7 swarm/sw lean ORCH`), 2.5 h; SETUP
+  items 1-6 (lakefile, `sw lean`, memory, worktrees, `lean/check.sh`, `lean/STATEMENTS.md`, `lean/README.md` from the
+  draft; Codex test of `sw lean`). Does not commit: review its diff, commit, report to the user. Cluster: the user.
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
   affected; corrections for the merge in R19's LANES.md. Cluster w1-w3 all OUT (w2, w3: no answer at the 60 GB cap,
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-15 free, 16-19 the orchestrator's.
+- **Cores:** 0-7 the Lean setup agent, 8-15 free, 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -49,6 +51,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - Lean reviews (8 Dec 20:21): (N) and its definitions get very careful reviews; for every other statement the user
   says whether it wants a careful one (e.g. the loop identity, (T)); not too pedantic. Lean agents may run in 12 h
   cluster jobs on mit_normal (not preempted); elan, Mathlib and the agents are not on the cluster yet.
+- Lean (8 Dec 20:45): the core is (T*_4), the four-row form. The cluster setup for Lean lanes is the user's.
 - Lean (8 Dec 20:31): small proofs (witnesses of the definitions) are allowed in R19; the Lean project is
   `lean/` at the repository root (created, 4e8e4b7; HOWTO, Lean).
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes (S4-1 to S4-6 from S4's strategy; M151-a, M166-a, T-a parked or

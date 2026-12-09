@@ -1,4 +1,4 @@
-Last updated 2026-12-08 20:39 by the orchestrator
+Last updated 2026-12-08 20:45 by the orchestrator
 
 # Round 19: lanes
 
@@ -32,6 +32,9 @@ STATEMENT_REFEREE with both tiers, PROOF_LANE, PROOF_REFEREE shrunk to the check
 `QS/`, conventions, forbidden constructs, data, running Lean, the register `lean/STATEMENTS.md`, `lean/check.sh` in
 words), a Lean brief template, text for the existing rules (`EXISTING_RULES.md`) and the orchestrator's setup
 (`SETUP.md`). Not reviewed; for the user. Usage: 214k tokens, 59 tools, 15 min.
+The user (20:45): the core is (T*_4); the cluster setup is the user's. **Lean setup agent** (the user's go 20:45): SETUP
+items 1-6 (`lean/` settings and layout, `swarm/sw lean`, memory measurement, worktrees, `lean/check.sh`,
+`lean/STATEMENTS.md`). Opus xhigh, cores 0-7, 2.5 h. Running.
 
 ## Open items carried over
 
