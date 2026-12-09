@@ -1,0 +1,46 @@
+parsing took 117ms
+parsing took 218ms
+type checking took 820ms
+elaboration took 339ms
+type checking took 2.9s
+elaboration took 836ms
+type checking took 6.73s
+linting took 142ms
+elaboration took 1.53s
+cumulative profiling times:
+	attribute application 0.0353ms
+	elaboration 2.7s
+	fix level params 2.26ms
+	instantiate metavars 0.206ms
+	let-to-have transformation 39.5ms
+	linting 236ms
+	parsing 376ms
+	process pre-definitions 1.71ms
+	share common exprs 41.5ms
+	tactic execution 10.6ms
+	type checking 10.5s
+	typeclass inference 1.13ms
+	Command being timed: "lean ../scratch/M173/gen/diag_modp.lean"
+	User time (seconds): 12.71
+	System time (seconds): 1.58
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1824408
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 490454
+	Voluntary context switches: 679
+	Involuntary context switches: 110
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

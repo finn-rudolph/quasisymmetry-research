@@ -1,0 +1,45 @@
+interpretation of M173.minor161_135_native_pass._native.native_decide.decl_1 took 146ms
+interpretation of M173.minor161_135_native_control._native.native_decide.decl_1 took 128ms
+'M173.minor161_135_native_pass' depends on axioms: [propext, minor161_135_native_pass._native.native_decide.ax_1]
+cumulative profiling times:
+	attribute application 2.16ms
+	compilation (IR) 58ms
+	compilation (LCNF base) 369ms
+	compilation (LCNF impure) 199ms
+	compilation (LCNF mono) 427ms
+	elaboration 1.19s
+	fix level params 1.74ms
+	instantiate metavars 2.74ms
+	interpretation 274ms
+	let-to-have transformation 19.9ms
+	linting 92.9ms
+	parsing 156ms
+	process pre-definitions 206ms
+	share common exprs 15.3ms
+	tactic execution 1.04ms
+	type checking 21.3ms
+	typeclass inference 0.498ms
+	Command being timed: "lean ../scratch/M173/gen/P2_minor161_135_native_c.lean"
+	User time (seconds): 3.32
+	System time (seconds): 0.21
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 713404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 27234
+	Voluntary context switches: 4873
+	Involuntary context switches: 75
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

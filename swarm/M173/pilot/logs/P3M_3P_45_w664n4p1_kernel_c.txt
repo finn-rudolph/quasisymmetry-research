@@ -1,0 +1,47 @@
+elaboration took 229ms
+elaboration took 239ms
+elaboration took 257ms
+elaboration took 240ms
+type checking took 3.55s
+type checking took 3.3s
+type checking took 3.44s
+type checking took 3.82s
+type checking took 3.51s
+'M173.P3M_3P_45_w664n4p1_kernel_pass0' does not depend on any axioms
+cumulative profiling times:
+	attribute application 0.572ms
+	elaboration 1.15s
+	fix level params 0.467ms
+	instantiate metavars 0.849ms
+	let-to-have transformation 7.62ms
+	linting 26.3ms
+	parsing 53.6ms
+	process pre-definitions 15.4ms
+	share common exprs 4.73ms
+	tactic execution 1.48ms
+	type checking 17.6s
+	typeclass inference 1.29ms
+	Command being timed: "lean ../scratch/M173/gen/P3M_3P_45_w664n4p1_kernel_c.lean"
+	User time (seconds): 17.58
+	System time (seconds): 1.50
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:19.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1051292
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 365282
+	Voluntary context switches: 2023
+	Involuntary context switches: 148
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -10,6 +10,7 @@ usage: python gen.py p2 <minor.json> [--native] [--control]
        python gen.py p3k <pair> <K>          (Kronecker point w = 2^K, one determinant)
 """
 import hashlib
+import math
 import json
 import sys
 from pathlib import Path
@@ -54,7 +55,7 @@ def tac(native):
     return "native_decide" if native else "decide +kernel"
 
 
-def p2(path, native, control, hb):
+def p2(path, native, control, hb, packed=False):
     d = json.loads(Path(path).read_text())
     M = d["matrix"]
     n = len(M)
@@ -66,14 +67,15 @@ def p2(path, native, control, hb):
         rows.append(f"row{i}")
     out.append(f"{NC[0]}def mat : List (List (Nat × Int)) := [{', '.join(rows)}]")
     nm = Path(path).stem
-    meth = "native" if native else "kernel"
+    meth = ("native" if native else "kernel") + ("Pk" if packed else "")
+    fn = "nonsingModPk" if packed else "nonsingModP"
     assert d["det_mod_65521"] != 0
-    out.append(f"theorem {nm}_{meth}_pass : nonsingModP 65521 {n} mat = true := by {tac(native)}")
+    out.append(f"theorem {nm}_{meth}_pass : {fn} 65521 {n} mat = true := by {tac(native)}")
     if control:
         # the last row replaced by the first: singular, the check must return false
         rows_c = rows[:-1] + [rows[0]]
         out.append(f"{NC[0]}def matc : List (List (Nat × Int)) := [{', '.join(rows_c)}]")
-        out.append(f"theorem {nm}_{meth}_control : nonsingModP 65521 {n} matc = false := by {tac(native)}")
+        out.append(f"theorem {nm}_{meth}_control : {fn} 65521 {n} matc = false := by {tac(native)}")
     out.append(f"#print axioms {nm}_{meth}_pass")
     out.append("end M173\n")
     f = OUT / f"P2_{nm}_{meth}{'_c' if control else ''}.lean"
@@ -107,7 +109,66 @@ def sylv_py(fd, gd, w):
     return rows
 
 
-def p3(pair, ws, native, control, per, hb, tag):
+def hadamard_bits(fd, gd, w):
+    """bits of N! c^N (Mathlib's Matrix.det_le), the bound the kernel checks"""
+    A = sylv_py(fd, gd, w)
+    N = len(A)
+    c = max(abs(x) for r in A for x in r)
+    return (math.factorial(N) * c ** N).bit_length()
+
+
+def euclid_ok(fd, gd, R, w, M):
+    """the kernel's resAtE in Python"""
+    f = [sum(c * w ** e for e, c in enumerate(co)) for co in fd]
+    g = [sum(c * w ** e for e, c in enumerate(co)) for co in gd]
+    N = len(f) + len(g) - 2
+    c = max(abs(x) for x in f + g)
+    Rw = sum(c_ * w ** e for e, c_ in enumerate(R))
+    if not math.factorial(N) * c ** N + abs(Rw) < M:
+        return False
+    f, g = [x % M for x in f], [x % M for x in g]
+    F, C = 1, 1
+    m, n = len(f) - 1, len(g) - 1
+    while True:
+        if n == 0:
+            V = C * pow(g[0], m, M) % M
+            break
+        if m == 0:
+            V = C * pow(f[0], n, M) % M
+            break
+        if m < n:
+            C = C * (M - 1 if (m * n) % 2 else 1) % M
+            f, g, m, n = g, f, n, m
+            continue
+        a, b = f[0], g[0]
+        f = [(b * f[i] - a * (g[i] if i < len(g) else 0)) % M for i in range(1, m + 1)]
+        F = F * pow(b, n, M) % M
+        C = C * b * (M - 1 if n % 2 else 1) % M
+        m -= 1
+    return math.gcd(F, M) == 1 and V == Rw % M * F % M
+
+
+def modM_ok(fd, gd, R, w, M):
+    """the kernel's sylvAtM in Python"""
+    A = sylv_py(fd, gd, w)
+    N = len(A)
+    c = max(abs(x) for r in A for x in r)
+    Rw = sum(c_ * w ** e for e, c_ in enumerate(R))
+    if not math.factorial(N) * c ** N + abs(Rw) < M:
+        return False
+    A = [[x % M for x in r] for r in A]
+    F, k = 1, N - 1
+    while k > 0:
+        a, pr = A[0][0], A[0][1:]
+        if math.gcd(a, M) != 1:
+            return False
+        F = F * pow(a, k - 1, M) % M
+        A = [[(a * x + (M - r[0]) * y) % M for x, y in zip(r[1:], pr)] for r in A[1:]]
+        k -= 1
+    return A[0][0] == Rw % M * F % M
+
+
+def p3(pair, ws, native, control, per, hb, tag, modM=False, allcheck=False, euclid=False):
     src = ROOT / "scratch/M173/sylv/inputs.json"
     d = json.loads(src.read_text())
     a, b = pair.split("_")
@@ -134,13 +195,28 @@ def p3(pair, ws, native, control, per, hb, tag):
     if control:
         chunked("Rc", "Int", [lit_int(x) for x in Rc], out)
     meth = "native" if native else "kernel"
-    nm = f"P3_{pair}_{tag}_{meth}"
+    nm = f"P3{'E' if euclid else ('M' if modM else '')}_{pair}_{tag}_{meth}"
+    if modM:
+        # M odd, M > 2 (Hadamard bound of Syl(w) + |R(w)|) at the largest |w|: then det = R(w) iff equal mod M
+        wmax = max(ws, key=abs)
+        hb_bits = hadamard_bits(fd, gd, wmax)
+        rb = abs(sum(c * wmax ** e for e, c in enumerate(R))).bit_length()
+        K = int(max(hb_bits, rb)) + 3
+        while not all(K % q for q in range(2, int(K ** 0.5) + 1)):
+            K += 1
+        M = 2 ** K - 1   # K prime: every prime factor of M is 1 mod 2K, so pivots share none in practice
+        for w in (ws if allcheck else sorted(set(ws[:2] + ws[-1:]))):
+            assert (euclid_ok if euclid else modM_ok)(fd, gd, R, w, M), f"mod-M check fails at w={w}"
+        fn, arg = ("resAllE" if euclid else "sylvAllM"), f"{M} "
+        out.append(f"-- M = 2^{K} - 1 (N! c^N {hb_bits} bits, |R(w)| {rb} bits at w = {wmax})")
+    else:
+        fn, arg = "sylvAll", ""
     for t in range(0, len(ws), per):
         chunk = ws[t:t + per]
-        out.append(f"theorem {nm}_pass{t // per} : sylvAll {m} {n} fd gd R [{', '.join(lit_int(w) for w in chunk)}] "
+        out.append(f"theorem {nm}_pass{t // per} : {fn} {arg}{m} {n} fd gd R [{', '.join(lit_int(w) for w in chunk)}] "
                    f"= true := by {tac(native)}")
     if control:
-        out.append(f"theorem {nm}_control : sylvAll {m} {n} fd gd Rc [{lit_int(ws[0])}] = false := by {tac(native)}")
+        out.append(f"theorem {nm}_control : {fn} {arg}{m} {n} fd gd Rc [{lit_int(ws[0])}] = false := by {tac(native)}")
     out.append(f"#print axioms {nm}_pass0")
     out.append("end M173\n")
     f = OUT / f"{nm}{'_c' if control else ''}.lean"
@@ -158,13 +234,58 @@ if __name__ == "__main__":
     if "--hb" in args:
         hb = int(args[args.index("--hb") + 1])
     if args[0] == "p2":
-        p2(args[1], native, control, hb)
+        p2(args[1], native, control, hb, packed="--packed" in args)
     elif args[0] == "p3":
         pair, w0, cnt = args[1], int(args[2]), int(args[3])
         step = int(args[args.index("--step") + 1]) if "--step" in args else 1
         per = int(args[args.index("--per-theorem") + 1]) if "--per-theorem" in args else cnt
         ws = [w0 + step * i for i in range(cnt)]
         p3(pair, ws, native, control, per, hb, f"w{w0}n{cnt}p{per}")
+    elif args[0] == "p3m":
+        pair, w0, cnt = args[1], int(args[2]), int(args[3])
+        step = int(args[args.index("--step") + 1]) if "--step" in args else 1
+        per = int(args[args.index("--per-theorem") + 1]) if "--per-theorem" in args else cnt
+        ws = [w0 + step * i for i in range(cnt)]
+        p3(pair, ws, native, control, per, hb, f"w{w0}n{cnt}p{per}", modM=True)
+    elif args[0] == "p3e":
+        pair, w0, cnt = args[1], int(args[2]), int(args[3])
+        per = int(args[args.index("--per-theorem") + 1]) if "--per-theorem" in args else cnt
+        ws = [w0 + i for i in range(cnt)]
+        p3(pair, ws, native, control, per, hb, f"w{w0}n{cnt}p{per}", modM=True, euclid=True)
+    elif args[0] == "p3all":
+        # route A in full: the points w = 1 .. rowmax+1 of the pair (row-max degree bound), split into files of
+        # <files> points, one theorem per point; every point checked in Python first
+        pair, size = args[1], int(args[2])
+        per = int(args[args.index("--per-theorem") + 1]) if "--per-theorem" in args else 1
+        d = json.loads((ROOT / "scratch/M173/sylv/inputs.json").read_text())
+        D = d["rowmax"][pair]
+        ws = list(range(1, D + 2))
+        for t in range(0, len(ws), size):
+            p3(pair, ws[t:t + size], native, False, per, hb, f"all{t // size}", modM=True, allcheck=True,
+               euclid="--euclid" in args)
+    elif args[0] == "gcd":
+        # kind 7's closing: S_i = R_i / W0^(L_i) coprime mod p, with p not dividing lc(S1)
+        import flint
+        src = ROOT / "scratch/M173/sylv/inputs.json"
+        d = json.loads(src.read_text())
+        R1, R2 = d["R"]["3P_34"], d["R"]["3P_45"]
+        L1 = next(i for i, c in enumerate(R1) if c)
+        L2 = next(i for i, c in enumerate(R2) if c)
+        P = 65521
+        g = flint.nmod_poly([c % P for c in R1[L1:]], P).gcd(flint.nmod_poly([c % P for c in R2[L2:]], P))
+        assert g.degree() == 0 and R1[-1] % P != 0, "not coprime mod p"
+        out = [header(native, hb), f"-- source scratch/M173/sylv/inputs.json sha256 {sha(src)}; L1 = {L1}, L2 = {L2}"]
+        chunked("R1", "Int", [lit_int(x) for x in R1], out)
+        chunked("R2", "Int", [lit_int(x) for x in R2], out)
+        meth = "native" if native else "kernel"
+        out.append(f"theorem gcd_{meth}_pass : coprimeModP {P} {L1} {L2} R1 R2 = true := by {tac(native)}")
+        if control:
+            out.append(f"theorem gcd_{meth}_control : coprimeModP {P} {L1} {L1} R1 R1 = false := by {tac(native)}")
+        out.append(f"#print axioms gcd_{meth}_pass")
+        out.append("end M173\n")
+        f = OUT / f"GCD_{meth}{'_c' if control else ''}.lean"
+        f.write_text("\n\n".join(out))
+        print(f)
     elif args[0] == "p3k":
         pair, K = args[1], int(args[2])
         p3(pair, [2 ** K], native, control, 1, hb, f"K{K}")

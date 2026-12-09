@@ -135,4 +135,202 @@ noncomputable def sylvAt (m n : Nat) (fd gd : List (List Int)) (R : List Int) (w
 noncomputable def sylvAll (m n : Nat) (fd gd : List (List Int)) (R : List Int) (ws : List Int) : Bool :=
   List.rec (motive := fun _ => Bool) true (fun w _ r => sylvAt m n fd gd R w && r) ws
 
+/-! ## P3, collision-free: fraction-free elimination modulo an odd `M` (values stay below `M`)
+
+For an `n × n` integer matrix A, the rows `r_i ← a r_i - h_i p` (a, p the pivot and pivot row, h_i the heads)
+give a matrix of order k from one of order k+1 with det(new) = a^(k-1) det(old). So the last 1 × 1 entry V
+satisfies V = det(A) * F with F = prod a_k^(k-1), all mod M. If gcd(F, M) = 1 (checked per pivot) and
+V = R(w) F mod M, then det(A) = R(w) mod M, hence det(A) = R(w) once |det(A) - R(w)| < M (Hadamard). -/
+
+noncomputable def mapComb (M a : Nat) (pr : List Nat) (rest : List (List Nat)) : List (List Nat) :=
+  List.rec (motive := fun _ => List (List Nat)) []
+    (fun row _ acc => List.rec (motive := fun _ => List (List Nat)) acc
+      (fun h rr _ => combP M a (Nat.sub M h) rr pr :: acc) row) rest
+
+/-- `some (V, F)` after the elimination of an `(n+1) × (n+1)` matrix, `none` if a pivot is not a unit mod M. -/
+noncomputable def elimM (M : Nat) (n : Nat) : Nat → List (List Nat) → Option (Nat × Nat) :=
+  Nat.rec (motive := fun _ => Nat → List (List Nat) → Option (Nat × Nat))
+    (fun F rows => List.rec (motive := fun _ => Option (Nat × Nat)) none
+       (fun prow rest _ => List.rec (motive := fun _ => Option (Nat × Nat)) none
+          (fun a _ _ => Bool.rec (motive := fun _ => Option (Nat × Nat)) none (some (a, F)) (isNilL rest)) prow) rows)
+    (fun k r F rows => List.rec (motive := fun _ => Option (Nat × Nat)) none
+       (fun prow rest _ => List.rec (motive := fun _ => Option (Nat × Nat)) none
+          (fun a pr _ => Bool.rec (motive := fun _ => Option (Nat × Nat)) none
+             (forceN (Nat.mod (Nat.mul F (Nat.pow a k)) M) (fun F' => r F' (mapComb M a pr rest)))
+             (Nat.beq (Nat.gcd a M) 1)) prow) rows) n
+
+noncomputable def modRows (M : Nat) (rows : List (List Int)) : List (List Nat) :=
+  List.rec (motive := fun _ => List (List Nat)) []
+    (fun row _ acc => List.rec (motive := fun _ => List Nat) [] (fun z _ r => modP M z :: r) row :: acc) rows
+
+noncomputable def natAbs' (z : Int) : Nat :=
+  Int.rec (motive := fun _ => Nat) (fun n => n) (fun n => Nat.succ n) z
+
+noncomputable def maxAbs (rows : List (List Int)) : Nat :=
+  List.rec (motive := fun _ => Nat) 0
+    (fun row _ r => List.rec (motive := fun _ => Nat) r
+      (fun z _ r' => bif Nat.blt r' (natAbs' z) then natAbs' z else r') row) rows
+
+noncomputable def fact (n : Nat) : Nat := Nat.rec (motive := fun _ => Nat) 1 (fun k r => Nat.mul (Nat.succ k) r) n
+
+/-- **P3 check at one point, mod M**, with its range check: `N! c^N + |R(w)| < M` (c = the largest |entry|,
+`Matrix.det_le` gives |det| ≤ N! c^N), so the congruence decides the equality. -/
+noncomputable def sylvAtM (M : Nat) (m n : Nat) (fd gd : List (List Int)) (R : List Int) (w : Int) : Bool :=
+  Bool.rec (motive := fun _ => Bool) false
+    (Option.rec (motive := fun _ => Bool) false
+      (fun vf => Nat.beq vf.1 (Nat.mod (Nat.mul (modP M (horner w R)) vf.2) M))
+      (elimM M (Nat.sub (Nat.add m n) 1) 1 (modRows M (sylv w m n fd gd))))
+    (Nat.blt (Nat.add (Nat.mul (fact (Nat.add m n)) (Nat.pow (maxAbs (sylv w m n fd gd)) (Nat.add m n)))
+      (natAbs' (horner w R))) M)
+
+noncomputable def sylvAllM (M : Nat) (m n : Nat) (fd gd : List (List Int)) (R : List Int) (ws : List Int) : Bool :=
+  List.rec (motive := fun _ => Bool) true (fun w _ r => sylvAtM M m n fd gd R w && r) ws
+
+/-! ## P2, packed: each row is one `Nat` with `W`-bit slots (SIMD within a GMP number)
+
+A row `(x_0, …, x_{k-1})` with `x_j < 2p` is `Σ x_j 2^(jW)`. A row operation is a few GMP operations on whole
+rows: `V = a T + (2p - h) P` (slot values < 8p² < 2^35), then Barrett slot by slot,
+`Q = ((V μ) >>> s) &&& MQ`, `R = V - Q p`, with μ = ⌊2^s / p⌋, s = 49, so every slot of `R` is in `[0, 2p)` and
+congruent to `a x + (2p - h) y` mod p. No slot carries: `v μ < 2^35 · 2^34 ≤ 2^W` for `W = 72` and `p < 2^16`. -/
+
+/-- One row operation on packed rows. -/
+noncomputable def combPk (p s mu MQ a h T PT : Nat) : Nat :=
+  forceN (Nat.add (Nat.mul a T) (Nat.mul (Nat.sub (Nat.mul 2 p) h) PT)) (fun V =>
+    forceN (Nat.land (Nat.shiftRight (Nat.mul V mu) s) MQ) (fun Q => Nat.sub V (Nat.mul Q p)))
+
+noncomputable def consNat (x : Nat) (o : Option (List Nat)) : Option (List Nat) :=
+  Option.rec (motive := fun _ => Option (List Nat)) none (fun l => some (x :: l)) o
+
+/-- One elimination step on packed rows (as `stepP`): pivot = first row whose head is nonzero mod p. -/
+noncomputable def stepPk (p W s mu MQ : Nat) (rows : List Nat) : Option (List Nat) :=
+  (List.rec (motive := fun _ => Option (Nat × Nat) → Option (List Nat))
+    (fun piv => Option.rec (motive := fun _ => Option (List Nat)) none (fun _ => some []) piv)
+    (fun R _ k piv =>
+      forceN (Nat.land R (Nat.sub (Nat.shiftLeft 1 W) 1)) (fun h => forceN (Nat.shiftRight R W) (fun T =>
+        Option.rec (motive := fun _ => Option (List Nat))
+          (bif Nat.beq (Nat.mod h p) 0 then consNat T (k none) else k (some (h, T)))
+          (fun aP => bif Nat.beq (Nat.mod h p) 0 then consNat T (k piv)
+            else forceN (combPk p s mu MQ aP.1 h T aP.2) (fun R' => consNat R' (k piv))) piv)))
+    rows) none
+
+noncomputable def elimPk (p W s mu MQ : Nat) (n : Nat) (rows : List Nat) : Bool :=
+  Nat.rec (motive := fun _ => List Nat → Bool) (fun rows => isNilL rows)
+    (fun _ r rows => Option.rec (motive := fun _ => Bool) false (fun rows' => r rows') (stepPk p W s mu MQ rows)) n rows
+
+/-- Pack a sparse integer row (strictly ascending columns below `n`, checked) into slots of `W` bits, mod p. -/
+noncomputable def packRow (p W n : Nat) (row : List (Nat × Int)) : Option Nat :=
+  (List.rec (motive := fun _ => Nat → Option Nat)
+    (fun _ => some 0)
+    (fun e _ r lo => bif Nat.ble lo e.1 && Nat.blt e.1 n then
+        Option.rec (motive := fun _ => Option Nat) none
+          (fun acc => forceN (Nat.add (Nat.shiftLeft (modP p e.2) (Nat.mul e.1 W)) acc) some) (r (Nat.succ e.1))
+      else none) row) 0
+
+noncomputable def packAll (p W n : Nat) (m : List (List (Nat × Int))) : Option (List Nat) :=
+  List.rec (motive := fun _ => Option (List Nat)) (some [])
+    (fun row _ r => Option.rec (motive := fun _ => Option (List Nat)) none (fun x => consNat x r) (packRow p W n row)) m
+
+/-- The Barrett slot mask for `n` slots: `Σ_{j<n} (2^(W-s) - 1) 2^(jW)`. -/
+noncomputable def slotMask (W s n : Nat) : Nat :=
+  Nat.mul (Nat.sub (Nat.shiftLeft 1 (Nat.sub W s)) 1)
+    (Nat.div (Nat.sub (Nat.shiftLeft 1 (Nat.mul n W)) 1) (Nat.sub (Nat.shiftLeft 1 W) 1))
+
+/-- **P2 check, packed.** p prime with 2^15 < p < 2^16; W = 72, s = 49, μ = ⌊2^49 / p⌋ (checked here). -/
+noncomputable def nonsingModPk (p n : Nat) (m : List (List (Nat × Int))) : Bool :=
+  bif Nat.blt 32768 p && Nat.blt p 65536 then
+    Option.rec (motive := fun _ => Bool) false
+      (fun rows => elimPk p 72 49 (Nat.div (Nat.shiftLeft 1 49) p) (slotMask 72 49 n) n rows) (packAll p 72 n m)
+  else false
+
+/-! ## P3, Euclid: the resultant at a point by pseudo-remainders mod M (Mathlib's resultant lemmas)
+
+`Res_{m,n}(f, g)` (Mathlib's `Polynomial.resultant f g m n`, formal degrees) by
+- `n = 0`: `g_0^m`; `m = 0`: `f_0^n` (`resultant_C_zero_right`, `resultant_C_zero_left`);
+- `m < n`: `(-1)^(mn) Res_{n,m}(g, f)` (`resultant_comm`);
+- else, with `a = f_m`, `b = g_n`: `b^n Res(f, g) = Res(b f - a x^(m-n) g, g)` (`resultant_C_mul_left`,
+  `resultant_add_mul_left`) `= (-1)^n b Res_{m-1,n}(f', g)` (`resultant_succ_left_deg`), f' the reduced f
+  without its zero head.
+Invariant `Res(f₀, g₀) F = C Res(f, g)` mod M; about m·n coefficient updates instead of (m+n)³/3. -/
+
+/-- `a x + nh y mod M` from the top, `y = 0` once the second list ends. -/
+noncomputable def combPad (M a nh : Nat) (r : List Nat) : List Nat → List Nat :=
+  List.rec (motive := fun _ => List Nat → List Nat) (fun _ => [])
+    (fun x _ k pr => List.rec (motive := fun _ => List Nat)
+       (forceN (Nat.mod (Nat.mul a x) M) (fun v => v :: k []))
+       (fun y pr' _ => forceN (Nat.mod (Nat.add (Nat.mul a x) (Nat.mul nh y)) M) (fun v => v :: k pr')) pr) r
+
+noncomputable def negPow (M e : Nat) : Nat := bif Nat.beq (Nat.mod e 2) 0 then 1 else Nat.sub M 1
+
+noncomputable def headN (l : List Nat) : Nat := List.rec (motive := fun _ => Nat) 0 (fun x _ _ => x) l
+
+noncomputable def tailN (l : List Nat) : List Nat := List.rec (motive := fun _ => List Nat) [] (fun _ t _ => t) l
+
+noncomputable def resLoop (M : Nat) (fuel : Nat) :
+    Nat → Nat → List Nat → List Nat → Nat → Nat → Option (Nat × Nat) :=
+  Nat.rec (motive := fun _ => Nat → Nat → List Nat → List Nat → Nat → Nat → Option (Nat × Nat))
+    (fun _ _ _ _ _ _ => none)
+    (fun _ r m n f g F C =>
+      bif Nat.beq n 0 then some (F, Nat.mod (Nat.mul C (Nat.mod (Nat.pow (headN g) m) M)) M)
+      else bif Nat.beq m 0 then some (F, Nat.mod (Nat.mul C (Nat.mod (Nat.pow (headN f) n) M)) M)
+      else bif Nat.blt m n then r n m g f F (Nat.mod (Nat.mul C (negPow M (Nat.mul m n))) M)
+      else forceN (headN g) (fun b => forceN (headN f) (fun a =>
+             forceN (Nat.mod (Nat.mul F (Nat.mod (Nat.pow b n) M)) M) (fun F' =>
+             forceN (Nat.mod (Nat.mul (Nat.mul C b) (negPow M n)) M) (fun C' =>
+               r (Nat.sub m 1) n (combPad M b (Nat.sub M a) (tailN f) (tailN g)) g F' C'))))) fuel
+
+noncomputable def modL (M : Nat) (l : List Int) : List Nat :=
+  List.rec (motive := fun _ => List Nat) [] (fun z _ r => modP M z :: r) l
+
+/-- **P3 check at one point, Euclid mod M**, with the range check `N! c^N + |R(w)| < M` (c = the largest
+|coefficient| of f(w), g(w), the entries of the Sylvester matrix). -/
+noncomputable def resAtE (M : Nat) (m n : Nat) (fd gd : List (List Int)) (R : List Int) (w : Int) : Bool :=
+  Bool.rec (motive := fun _ => Bool) false
+    (Option.rec (motive := fun _ => Bool) false
+      (fun FV => Nat.beq (Nat.gcd FV.1 M) 1 && Nat.beq FV.2 (Nat.mod (Nat.mul (modP M (horner w R)) FV.1) M))
+      (resLoop M (Nat.add (Nat.mul 3 (Nat.add m n)) 3) m n (modL M (mapH w fd)) (modL M (mapH w gd)) 1 1))
+    (Nat.blt (Nat.add (Nat.mul (fact (Nat.add m n)) (Nat.pow (maxAbs [mapH w fd, mapH w gd]) (Nat.add m n)))
+      (natAbs' (horner w R))) M)
+
+noncomputable def resAllE (M : Nat) (m n : Nat) (fd gd : List (List Int)) (R : List Int) (ws : List Int) : Bool :=
+  List.rec (motive := fun _ => Bool) true (fun w _ r => resAtE M m n fd gd R w && r) ws
+
+/-! ## Kind 7, last step: coprimality mod p of S_i = R_i / W0^(L_i) (stored R_i, ascending)
+
+`gcd(S̄1, S̄2) = 1` in `𝔽_p[x]` and `p ∤ lc(S1)` imply that S1, S2 are coprime over ℚ (a primitive common factor h
+over ℤ has lc(h) | lc(S1), so h̄ has the degree of h and divides both). Euclid by single-step reductions
+`f ← b f - a x^d g` (b = lc g ≠ 0, a = lc f), leading zeros dropped. -/
+
+noncomputable def revAcc (acc : List Nat) (l : List Nat) : List Nat :=
+  (List.rec (motive := fun _ => List Nat → List Nat) (fun acc => acc) (fun x _ r acc => r (x :: acc)) l) acc
+
+noncomputable def lenN (l : List Nat) : Nat := List.rec (motive := fun _ => Nat) 0 (fun _ _ r => Nat.succ r) l
+
+/-- `true` iff f, g (descending, lengths m, n, head of g nonzero mod p) are coprime over 𝔽_p. -/
+noncomputable def gcdLoop (p : Nat) (fuel : Nat) : Nat → Nat → List Nat → List Nat → Bool :=
+  Nat.rec (motive := fun _ => Nat → Nat → List Nat → List Nat → Bool)
+    (fun _ _ _ _ => false)
+    (fun _ r m n f g =>
+      bif Nat.beq m 0 then Nat.beq n 1
+      else bif Nat.beq (headN f) 0 then r (Nat.sub m 1) n (tailN f) g
+      else bif Nat.blt m n then r n m g f
+      else r (Nat.sub m 1) n (combPad p (headN g) (Nat.sub p (headN f)) (tailN f) (tailN g)) g) fuel
+
+/-- The first `L` entries are exactly zero; returns the rest. -/
+noncomputable def dropZeros (L : Nat) (l : List Int) : Option (List Int) :=
+  (Nat.rec (motive := fun _ => List Int → Option (List Int)) (fun l => some l)
+    (fun _ r l => List.rec (motive := fun _ => Option (List Int)) none
+      (fun z t _ => Bool.rec (motive := fun _ => Option (List Int)) none (r t) (intIsZero z)) l) L) l
+
+/-- **Kind 7 closing.** R1, R2 ascending in W0; S_i = R_i / W0^(L_i) (the dropped coefficients checked zero);
+`p ∤ lc(S1)` and `gcd(S̄1, S̄2) = 1` mod p (p prime, not checked here). -/
+noncomputable def coprimeModP (p L1 L2 : Nat) (R1 R2 : List Int) : Bool :=
+  Option.rec (motive := fun _ => Bool) false (fun S1 =>
+    Option.rec (motive := fun _ => Bool) false (fun S2 =>
+      forceN 0 (fun _ =>
+        Bool.rec (motive := fun _ => Bool)
+          (gcdLoop p (Nat.add (Nat.mul 2 (Nat.add (lenN (modL p S1)) (lenN (modL p S2)))) 2) (lenN (modL p S2)) (lenN (modL p S1))
+            (revAcc [] (modL p S2)) (revAcc [] (modL p S1)))
+          false (Nat.beq (headN (revAcc [] (modL p S1))) 0)))
+      (dropZeros L2 R2)) (dropZeros L1 R1)
+
 end M173
