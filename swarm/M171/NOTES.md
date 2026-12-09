@@ -1,4 +1,4 @@
-STATUS 13:13 | now: check.sh, then the witness proofs (chart point lemma, the toroidal field, the field grad(phi + z log R)) | since last: the Lean statements Level2, Bridge, QZero, NOfInputs and five witness statements build (proofs sorry); rows added | next: result.md with the proof sketch of NOfInputs
+STATUS 13:17 | now: W ≠ 0 on the circle for the witness field (toward the full witnesses), then a reread of the statements with the sources hidden | since last: Bridge_witness_axis and QZero_witness_axis proved; the chart point lemmas (existence, uniqueness, none if tcd = 0) proved; check.sh passes | next: result.md with the proof sketch of NOfInputs
 
 # Notes of M171 (for a fresh agent)
 
