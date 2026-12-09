@@ -112,7 +112,10 @@ A statement missing a hypothesis still compiles and silently means something els
 - **Kernel reduction on large `Nat`s** (`decide +kernel`, a checker): the kernel's caches hash a `Nat` literal by
   its low 64 bits, so many literals that agree there (multiples of a large power of 2; packed rows whose lowest
   slot is 0) make reduction quadratic: an order-47 determinant did not finish (M173, `swarm/M173/result.md`). Keep
-  the low bits varied: residues mod a large odd number, a salt in the lowest slot. M169's `checkSum` is not affected.
+  the low bits varied: residues mod a large odd number, a salt in the lowest slot. This holds for stored
+  coefficients too, in M169's frozen `checkSum` and `CertBranch`: A1 with every coefficient times 2^64 takes 167 s
+  instead of 4.7 s (`swarm/M173/REVIEW.md`; today's frozen data are clean). Lint new data for integers ≥ 2^64 or with
+  large powers of 2 (`swarm/M173/review/lint64.py`), chunk, and time one real step before planning a proof.
 
 ## Running Lean
 

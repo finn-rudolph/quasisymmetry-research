@@ -1,0 +1,456 @@
+elaboration took 1.47ms
+let-to-have transformation took 2.01ms
+type checking took 1.51ms
+elaboration took 19.3ms
+let-to-have transformation took 2.03ms
+type checking took 1.29ms
+elaboration took 18.5ms
+let-to-have transformation took 2.01ms
+type checking took 1.35ms
+elaboration took 18.4ms
+let-to-have transformation took 2.09ms
+type checking took 1.36ms
+elaboration took 20.4ms
+let-to-have transformation took 1.99ms
+type checking took 1.33ms
+process pre-definitions took 1.25ms
+elaboration took 18.9ms
+let-to-have transformation took 2.02ms
+type checking took 1.28ms
+elaboration took 18.6ms
+let-to-have transformation took 1.98ms
+type checking took 1.3ms
+linting took 1.01ms
+elaboration took 19.6ms
+let-to-have transformation took 2.04ms
+type checking took 1.36ms
+linting took 1ms
+elaboration took 19.3ms
+elaboration took 1.53ms
+type checking took 118ms
+let-to-have transformation took 2.05ms
+type checking took 1.36ms
+elaboration took 18.5ms
+let-to-have transformation took 2.09ms
+type checking took 1.42ms
+elaboration took 18.5ms
+let-to-have transformation took 1.99ms
+type checking took 1.27ms
+elaboration took 18.3ms
+let-to-have transformation took 2.07ms
+type checking took 1.31ms
+linting took 1.4ms
+elaboration took 19.8ms
+let-to-have transformation took 2.1ms
+type checking took 1.38ms
+linting took 1.01ms
+elaboration took 20.4ms
+let-to-have transformation took 2.02ms
+type checking took 1.36ms
+elaboration took 19.7ms
+let-to-have transformation took 2.06ms
+type checking took 1.35ms
+elaboration took 19.1ms
+let-to-have transformation took 2.09ms
+type checking took 1.39ms
+process pre-definitions took 1.01ms
+linting took 1.02ms
+elaboration took 19.3ms
+let-to-have transformation took 2.01ms
+type checking took 1.28ms
+elaboration took 19.2ms
+let-to-have transformation took 1.99ms
+type checking took 1.28ms
+elaboration took 19ms
+let-to-have transformation took 2.1ms
+type checking took 1.32ms
+process pre-definitions took 1.05ms
+linting took 1.02ms
+elaboration took 19.7ms
+let-to-have transformation took 2.09ms
+type checking took 1.4ms
+linting took 1.03ms
+elaboration took 20.2ms
+let-to-have transformation took 2.1ms
+type checking took 1.29ms
+elaboration took 19.9ms
+let-to-have transformation took 2.04ms
+type checking took 1.32ms
+process pre-definitions took 1.27ms
+elaboration took 19.7ms
+let-to-have transformation took 2.02ms
+type checking took 1.3ms
+linting took 1.02ms
+elaboration took 20.1ms
+let-to-have transformation took 2.01ms
+type checking took 1.3ms
+process pre-definitions took 1.36ms
+elaboration took 20.1ms
+elaboration took 1.5ms
+type checking took 592ms
+let-to-have transformation took 2ms
+type checking took 1.33ms
+elaboration took 18.8ms
+let-to-have transformation took 2.03ms
+type checking took 1.36ms
+elaboration took 18.5ms
+let-to-have transformation took 1.99ms
+type checking took 1.27ms
+elaboration took 18.4ms
+let-to-have transformation took 2.04ms
+type checking took 1.35ms
+linting took 1.01ms
+elaboration took 19.2ms
+let-to-have transformation took 1.99ms
+type checking took 1.29ms
+elaboration took 20ms
+let-to-have transformation took 2.02ms
+type checking took 1.29ms
+elaboration took 18.7ms
+let-to-have transformation took 2.05ms
+type checking took 1.36ms
+elaboration took 20.3ms
+let-to-have transformation took 2.04ms
+type checking took 1.35ms
+elaboration took 18.8ms
+let-to-have transformation took 1.97ms
+type checking took 1.35ms
+elaboration took 18.8ms
+let-to-have transformation took 1.99ms
+type checking took 1.29ms
+linting took 1.14ms
+elaboration took 19.3ms
+let-to-have transformation took 1.99ms
+type checking took 1.29ms
+elaboration took 19.4ms
+let-to-have transformation took 2.11ms
+type checking took 1.42ms
+linting took 1.04ms
+elaboration took 20.4ms
+let-to-have transformation took 2.22ms
+type checking took 1.39ms
+linting took 1.07ms
+elaboration took 20.3ms
+let-to-have transformation took 2.08ms
+type checking took 1.31ms
+linting took 1.07ms
+elaboration took 20.2ms
+let-to-have transformation took 2.05ms
+type checking took 1.3ms
+linting took 1.03ms
+elaboration took 20.4ms
+let-to-have transformation took 2.03ms
+type checking took 1.31ms
+linting took 1ms
+elaboration took 20ms
+let-to-have transformation took 2.01ms
+type checking took 1.29ms
+linting took 1.01ms
+elaboration took 19.3ms
+let-to-have transformation took 2.05ms
+type checking took 1.35ms
+elaboration took 20ms
+let-to-have transformation took 2.07ms
+type checking took 1.39ms
+elaboration took 19.1ms
+let-to-have transformation took 2.04ms
+type checking took 1.37ms
+elaboration took 19ms
+let-to-have transformation took 1.99ms
+type checking took 1.28ms
+elaboration took 19ms
+let-to-have transformation took 2ms
+type checking took 1.29ms
+elaboration took 19.2ms
+let-to-have transformation took 2.07ms
+type checking took 1.37ms
+elaboration took 19.1ms
+let-to-have transformation took 2.02ms
+type checking took 1.36ms
+elaboration took 19.3ms
+let-to-have transformation took 2.13ms
+type checking took 1.4ms
+linting took 1.09ms
+elaboration took 20ms
+let-to-have transformation took 2.06ms
+type checking took 1.39ms
+process pre-definitions took 1.21ms
+linting took 1.05ms
+elaboration took 20.4ms
+let-to-have transformation took 2.01ms
+type checking took 1.28ms
+linting took 1.02ms
+elaboration took 19.8ms
+let-to-have transformation took 2.06ms
+type checking took 1.33ms
+linting took 1.01ms
+elaboration took 21.6ms
+let-to-have transformation took 2.13ms
+type checking took 1.41ms
+process pre-definitions took 1.11ms
+elaboration took 19.3ms
+let-to-have transformation took 2.04ms
+type checking took 1.35ms
+elaboration took 19.4ms
+let-to-have transformation took 2.03ms
+type checking took 1.3ms
+elaboration took 20.6ms
+let-to-have transformation took 2ms
+type checking took 1.28ms
+elaboration took 20ms
+elaboration took 2.39ms
+type checking took 2.52s
+let-to-have transformation took 2ms
+type checking took 1.29ms
+elaboration took 19.5ms
+let-to-have transformation took 1.99ms
+type checking took 1.3ms
+elaboration took 18.7ms
+let-to-have transformation took 2.03ms
+type checking took 1.39ms
+elaboration took 18.8ms
+let-to-have transformation took 2.06ms
+type checking took 1.38ms
+elaboration took 18.7ms
+let-to-have transformation took 2.03ms
+type checking took 1.39ms
+elaboration took 18.7ms
+let-to-have transformation took 2.01ms
+type checking took 1.3ms
+elaboration took 19.2ms
+let-to-have transformation took 1.97ms
+type checking took 1.31ms
+elaboration took 18.6ms
+let-to-have transformation took 2.09ms
+type checking took 1.41ms
+elaboration took 19.7ms
+let-to-have transformation took 2.03ms
+type checking took 1.34ms
+elaboration took 19ms
+let-to-have transformation took 2.11ms
+type checking took 1.4ms
+elaboration took 19ms
+let-to-have transformation took 2.03ms
+type checking took 1.29ms
+elaboration took 19.5ms
+let-to-have transformation took 1.99ms
+type checking took 1.3ms
+elaboration took 19.3ms
+let-to-have transformation took 2.03ms
+type checking took 1.32ms
+elaboration took 19ms
+let-to-have transformation took 2.05ms
+type checking took 1.38ms
+elaboration took 18.9ms
+let-to-have transformation took 2.03ms
+type checking took 1.35ms
+elaboration took 18.8ms
+let-to-have transformation took 1.99ms
+type checking took 1.28ms
+elaboration took 18.9ms
+let-to-have transformation took 2.02ms
+type checking took 1.3ms
+elaboration took 19ms
+let-to-have transformation took 2ms
+type checking took 1.28ms
+elaboration took 19.3ms
+let-to-have transformation took 2.08ms
+type checking took 1.39ms
+elaboration took 19.2ms
+let-to-have transformation took 2.05ms
+type checking took 1.41ms
+elaboration took 19ms
+let-to-have transformation took 2.03ms
+type checking took 1.38ms
+linting took 1.1ms
+elaboration took 20.7ms
+let-to-have transformation took 1.99ms
+type checking took 1.3ms
+linting took 1.02ms
+elaboration took 19.9ms
+let-to-have transformation took 2.01ms
+type checking took 1.31ms
+elaboration took 20ms
+let-to-have transformation took 2ms
+type checking took 1.33ms
+elaboration took 18.9ms
+let-to-have transformation took 2.06ms
+type checking took 1.39ms
+elaboration took 19.1ms
+let-to-have transformation took 2.04ms
+type checking took 1.39ms
+linting took 1.05ms
+elaboration took 19.3ms
+let-to-have transformation took 2.05ms
+type checking took 1.38ms
+elaboration took parsing took 2.4ms
+parsing took 4.22ms
+parsing took 13.3ms
+parsing took 2.12ms
+parsing took 1.14ms
+19.5ms
+let-to-have transformation took 2.09ms
+type checking took 1.33ms
+linting took 1.04ms
+elaboration took 19.8ms
+let-to-have transformation took 2.11ms
+type checking took 1.34ms
+process pre-definitions took 4.78ms
+elaboration took 19.5ms
+let-to-have transformation took 2.05ms
+type checking took 1.35ms
+elaboration took 19.1ms
+let-to-have transformation took 2.06ms
+type checking took 1.39ms
+elaboration took 21.6ms
+let-to-have transformation took 2.06ms
+type checking took 1.4ms
+process pre-definitions took 2.77ms
+elaboration took 19.3ms
+let-to-have transformation took 2ms
+type checking took 1.29ms
+elaboration took 19.5ms
+let-to-have transformation took 2.04ms
+type checking took 1.28ms
+elaboration took 19ms
+let-to-have transformation took 2.25ms
+type checking took 1.45ms
+process pre-definitions took 15.5ms
+elaboration took 19.1ms
+let-to-have transformation took 2.07ms
+type checking took 1.37ms
+elaboration took 19.2ms
+let-to-have transformation took 2.03ms
+type checking took 1.36ms
+elaboration took 19.8ms
+let-to-have transformation took 2.04ms
+type checking took 1.36ms
+elaboration took 19.6ms
+let-to-have transformation took 2.05ms
+type checking took 1.31ms
+linting took 1.05ms
+elaboration took 23.4ms
+let-to-have transformation took 2.03ms
+type checking took 1.3ms
+elaboration took 19.3ms
+let-to-have transformation took 2.03ms
+type checking took 1.35ms
+process pre-definitions took 1.14ms
+elaboration took 19ms
+let-to-have transformation took 2.05ms
+type checking took 1.36ms
+elaboration took 19ms
+let-to-have transformation took 2.03ms
+type checking took 1.35ms
+elaboration took 23.2ms
+let-to-have transformation took 2.04ms
+type checking took 1.31ms
+process pre-definitions took 6.71ms
+elaboration took 18.8ms
+let-to-have transformation took 1.94ms
+type checking took 1.28ms
+elaboration took 18.5ms
+let-to-have transformation took 2.01ms
+type checking took 1.33ms
+elaboration took 18.9ms
+let-to-have transformation took 2.21ms
+type checking took 1.39ms
+process pre-definitions took 14.4ms
+linting took 1.01ms
+elaboration took 19.2ms
+let-to-have transformation took 2ms
+type checking took 1.28ms
+elaboration took 20.2ms
+let-to-have transformation took 2.05ms
+type checking took 1.33ms
+elaboration took 23.2ms
+let-to-have transformation took 1.96ms
+type checking took 1.29ms
+process pre-definitions took 2.22ms
+elaboration took 18.8ms
+let-to-have transformation took 1.96ms
+type checking took 1.29ms
+elaboration took 18.6ms
+let-to-have transformation took 2.06ms
+type checking took 1.34ms
+process pre-definitions took 3.61ms
+elaboration took 18.3ms
+let-to-have transformation took 1.99ms
+type checking took 1.31ms
+elaboration took 18.5ms
+let-to-have transformation took 2.01ms
+type checking took 1.28ms
+elaboration took 19.4ms
+let-to-have transformation took 2.06ms
+type checking took 1.28ms
+process pre-definitions took 4.68ms
+elaboration took 19ms
+let-to-have transformation took 2.05ms
+type checking took 1.29ms
+elaboration took 19.1ms
+let-to-have transformation took 2.03ms
+type checking took 1.35ms
+elaboration took 24.4ms
+let-to-have transformation took 1.97ms
+type checking took 1.28ms
+elaboration took 18.8ms
+let-to-have transformation took 1.96ms
+type checking took 1.31ms
+elaboration took 18.5ms
+let-to-have transformation took 2ms
+type checking took 1.27ms
+elaboration took 26.2ms
+let-to-have transformation took 2.07ms
+type checking took 1.32ms
+process pre-definitions took 7.14ms
+elaboration took 19ms
+let-to-have transformation took 2ms
+type checking took 1.29ms
+elaboration took 19.3ms
+let-to-have transformation took 2.11ms
+type checking took 1.38ms
+linting took 1ms
+elaboration took 20.3ms
+let-to-have transformation took 2.19ms
+type checking took 1.41ms
+process pre-definitions took 5.13ms
+elaboration took 19.6ms
+elaboration took 5.5ms
+type checking took 11.9s
+cumulative profiling times:
+	attribute application 0.771ms
+	elaboration 2.36s
+	fix level params 2.02ms
+	instantiate metavars 0.751ms
+	let-to-have transformation 245ms
+	linting 119ms
+	parsing 99.7ms
+	process pre-definitions 141ms
+	share common exprs 57.6ms
+	tactic execution 0.852ms
+	type checking 15.3s
+	typeclass inference 0.743ms
+	Command being timed: "lean ../scratch/M173R/hmin_C.lean"
+	User time (seconds): 18.24
+	System time (seconds): 0.34
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:18.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 674964
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 66087
+	Voluntary context switches: 1603
+	Involuntary context switches: 316
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

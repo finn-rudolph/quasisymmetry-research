@@ -1,0 +1,40 @@
+type checking took 1.75s
+type checking took 1.78s
+'M173.minor161_135_kernelPkR_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 1.42ms
+	elaboration 1.25s
+	fix level params 1.64ms
+	instantiate metavars 2.66ms
+	let-to-have transformation 19.5ms
+	linting 88.9ms
+	parsing 328ms
+	process pre-definitions 55.3ms
+	share common exprs 14.1ms
+	tactic execution 0.492ms
+	type checking 3.55s
+	typeclass inference 0.451ms
+	Command being timed: "lean ../scratch/M173/gen/P2_minor161_135_kernelPkR_c.lean"
+	User time (seconds): 4.57
+	System time (seconds): 1.13
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 961696
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 167561
+	Voluntary context switches: 4858
+	Involuntary context switches: 89
+	Swaps: 0
+	File system inputs: 1312
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

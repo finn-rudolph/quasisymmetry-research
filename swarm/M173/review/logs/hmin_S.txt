@@ -1,0 +1,292 @@
+parsing took 1ms
+parsing took 1.55ms
+parsing took 1.08ms
+parsing took 1.05ms
+parsing took 1.2ms
+elaboration took 1.68ms
+let-to-have transformation took 1.06ms
+elaboration took 22.1ms
+linting took 1.05ms
+elaboration took 19.7ms
+linting took 1.02ms
+elaboration took 19.6ms
+process pre-definitions took 1.81ms
+linting took 1.08ms
+elaboration took 19.8ms
+linting took 1.06ms
+elaboration took 20.2ms
+linting took 1.01ms
+elaboration took 21ms
+process pre-definitions took 1.24ms
+elaboration took 23.1ms
+linting took 1.02ms
+elaboration took 19.4ms
+type checking took 16.4ms
+linting took 1.03ms
+elaboration took 20.5ms
+linting took 1.16ms
+elaboration took 19.8ms
+linting took 1.45ms
+elaboration took 24.4ms
+share common exprs took 1.38ms
+linting took 1.48ms
+elaboration took 24.2ms
+process pre-definitions took 1.29ms
+linting took 1.09ms
+elaboration took 21.8ms
+linting took 1.2ms
+elaboration took 22.2ms
+process pre-definitions took 1.68ms
+linting took 1.13ms
+elaboration took 23.9ms
+linting took 1.06ms
+elaboration took 21.6ms
+process pre-definitions took 1.13ms
+linting took 1.07ms
+elaboration took 21.4ms
+linting took 1.08ms
+elaboration took 20.7ms
+linting took 1.08ms
+elaboration took 21ms
+process pre-definitions took 1.25ms
+linting took 1.07ms
+elaboration took 20.2ms
+linting took 1.13ms
+elaboration took 20.1ms
+process pre-definitions took 1ms
+linting took 1.08ms
+elaboration took 20.3ms
+linting took 1.09ms
+elaboration took 20.8ms
+linting took 1.18ms
+elaboration took 21.6ms
+elaboration took 1.7ms
+type checking took 32.5ms
+linting took 1.03ms
+elaboration took 19.7ms
+linting took 1.01ms
+elaboration took 19.4ms
+linting took 1ms
+elaboration took 20ms
+elaboration took 19.3ms
+linting took 1ms
+elaboration took 19.2ms
+elaboration took 19.9ms
+linting took 1.12ms
+elaboration took 21.4ms
+linting took 1.08ms
+elaboration took 20.6ms
+linting took 1.04ms
+elaboration took 21.5ms
+process pre-definitions took 1.13ms
+linting took 1.18ms
+elaboration took 21.5ms
+linting took 1.29ms
+elaboration took 21.5ms
+elaboration took 20.8ms
+linting took 1.02ms
+elaboration took 20ms
+elaboration took 19.5ms
+linting took 1ms
+elaboration took 19.6ms
+elaboration took 19.4ms
+elaboration took 19.1ms
+elaboration took 19.4ms
+elaboration took 19.2ms
+elaboration took 19.6ms
+elaboration took 19.5ms
+linting took 1.04ms
+elaboration took 19.1ms
+elaboration took 19.4ms
+elaboration took 19.9ms
+elaboration took 19.2ms
+linting took 1.01ms
+elaboration took 19.4ms
+linting took 1.01ms
+elaboration took 19.5ms
+elaboration took 19.2ms
+elaboration took 19.2ms
+linting took 1.28ms
+elaboration took 25.6ms
+linting took 1.08ms
+elaboration took 23.3ms
+linting took 1.02ms
+elaboration took 20.3ms
+elaboration took 2.44ms
+type checking took 61.5ms
+elaboration took 19.5ms
+elaboration took 19.1ms
+linting took 1.15ms
+elaboration took 19.2ms
+linting took 1ms
+elaboration took 19.1ms
+linting took 1.07ms
+elaboration took 18.9ms
+linting took 1.05ms
+elaboration took 19.1ms
+linting took 1.02ms
+elaboration took 19ms
+elaboration took 19.2ms
+linting took 1.02ms
+elaboration took 19.1ms
+linting took 1.09ms
+elaboration took 19ms
+linting took 1.19ms
+elaboration took 20.1ms
+linting took 1.66ms
+elaboration took 22.4ms
+linting took 1.06ms
+elaboration took 21.4ms
+process pre-definitions took 2.21ms
+linting took 1.13ms
+elaboration took 23.5ms
+linting took 1.03ms
+elaboration took 21.6ms
+linting took 1.05ms
+elaboration took 22.1ms
+process pre-definitions took 1.06ms
+linting took 1.11ms
+elaboration took 22.6ms
+elaboration took 20ms
+process pre-definitions took 1.13ms
+linting took 1.11ms
+elaboration took 20.4ms
+process pre-definitions took 1.24ms
+elaboration took 20ms
+linting took 1.14ms
+elaboration took 20.3ms
+linting took 1.02ms
+elaboration took 20.9ms
+linting took 1.11ms
+elaboration took 20.2ms
+linting took 1.05ms
+elaboration took 20.1ms
+linting took 1ms
+elaboration took 19.9ms
+linting took 1.62ms
+elaboration took 24.8ms
+linting took 1.06ms
+elaboration took 25.3ms
+linting took 1.16ms
+elaboration took 23.7ms
+linting took 1.19ms
+elaboration took 25.4ms
+linting took 1.16ms
+elaboration took 24.1ms
+linting took 1.29ms
+elaboration took 22.8ms
+linting took 1.26ms
+elaboration took 24.5ms
+linting took 1.09ms
+elaboration took 23ms
+lintinparsing took 1.04ms
+parsing took 1.46ms
+parsing took 1.06ms
+parsing took 1.11ms
+parsing took 1.23ms
+parsing took 1.2ms
+parsing took 1.23ms
+parsing took 1.05ms
+parsing took 1.18ms
+parsing took 3.23ms
+parsing took 1.24ms
+g took 1.49ms
+elaboration took 29.4ms
+process pre-definitions took 1.66ms
+linting took 1.34ms
+elaboration took 24.9ms
+linting took 1.12ms
+elaboration took 22ms
+linting took 1.08ms
+elaboration took 23.3ms
+process pre-definitions took 1.54ms
+linting took 1.45ms
+elaboration took 22.9ms
+linting took 1.52ms
+elaboration took 24.6ms
+process pre-definitions took 1.63ms
+linting took 1.25ms
+elaboration took 25.7ms
+linting took 1.76ms
+elaboration took 24.9ms
+linting took 1.25ms
+elaboration took 25.1ms
+process pre-definitions took 1.2ms
+linting took 1.83ms
+elaboration took 26.9ms
+linting took 1.2ms
+elaboration took 24.1ms
+linting took 1.18ms
+elaboration took 24.5ms
+let-to-have transformation took 4.22ms
+process pre-definitions took 19.5ms
+linting took 1.22ms
+elaboration took 21.4ms
+linting took 1.53ms
+elaboration took 27.7ms
+linting took 1.09ms
+elaboration took 35.1ms
+process pre-definitions took 3.34ms
+linting took 1.28ms
+elaboration took 22.9ms
+linting took 1.06ms
+elaboration took 21.8ms
+elaboration took 20.5ms
+process pre-definitions took 1.5ms
+elaboration took 19.7ms
+elaboration took 19.5ms
+elaboration took 20.3ms
+elaboration took 21.3ms
+elaboration took 19.1ms
+elaboration took 21.1ms
+elaboration took 21.1ms
+linting took 1.07ms
+elaboration took 19.5ms
+linting took 1.1ms
+elaboration took 20.6ms
+process pre-definitions took 1.23ms
+linting took 1.04ms
+elaboration took 19.8ms
+elaboration took 19.7ms
+elaboration took 20.3ms
+process pre-definitions took 1.32ms
+elaboration took 19.6ms
+elaboration took 5.54ms
+type checking took 142ms
+cumulative profiling times:
+	attribute application 0.914ms
+	elaboration 2.58s
+	fix level params 2.26ms
+	instantiate metavars 0.865ms
+	let-to-have transformation 74.9ms
+	linting 135ms
+	parsing 102ms
+	process pre-definitions 116ms
+	share common exprs 32.9ms
+	tactic execution 0.949ms
+	type checking 287ms
+	typeclass inference 0.832ms
+	Command being timed: "lean ../scratch/M173R/hmin_S.lean"
+	User time (seconds): 3.38
+	System time (seconds): 0.29
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 672508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 71325
+	Voluntary context switches: 1515
+	Involuntary context switches: 63
+	Swaps: 0
+	File system inputs: 2552
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

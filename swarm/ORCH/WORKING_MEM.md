@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:45.
+10:26 on 272597c. Written 9 Dec 18:46.
 
 ## Aim of round 19
 
@@ -11,11 +11,11 @@ independent lanes never get it.
 
 ## Running and waiting
 
-- **M173** ENDED 18:07 (kinds 7 and 8 check in the kernel at full size on the workstation; stored forms proposed;
-  kernel hash pitfall). Its referee (Opus, `rules/REFEREE.md`) RUNNING from 18:07, cores 4-7, 3 GB. Then: tell the
-  user; a pitfall line for `lean/README.md` (the user's call: who edits it); the forms feed track C (kinds 7, 8).
-  Request p2_big (comparison only; nothing depends on it): 32445041, 32445044 COMPLETED 18:08, 32445039, 32445040
-  queued; collect with `cluster_out.py M173/p2_big <jobs>`; a late result goes to a referee before use.
+- **M173** REVIEWED (pitfall accepted; stored forms accepted with additions: a length R ≤ D+1 check, forms for
+  bivariate eliminants and nontrivial gcds; `swarm/M173/REVIEW.md`). For every track C brief: lint data with
+  `swarm/M173/review/lint64.py`, chunk, time one real step first; M152 alt. 2's data collide (15-62 % of products
+  0 mod 2^64). Request p2_big: the two order-560 jobs (32445039, 32445040) still queued; when they end:
+  `cluster_out.py`, then a referee before any use (M173 REVIEW says what to read).
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as
   proposed). Worktrees `~/Code/mhd_wt/<ID>`. At each end: referee per tier, merge, freeze.
   - M174 K2 ENDED 18:17; REVIEWED (careful: the place lemma and `Places` FAITHFUL; `CurvePoleCells` needs edit 1,
@@ -44,8 +44,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 free; 4-7 M173's referee; 8-15 free (M174's referee ended); 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3; the rest free. Lean's oleans are
+- **Cores:** 0-15 free; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together; nothing runs now. Lean's oleans are
   shared file pages, so real use is below the shares. A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
@@ -166,6 +166,8 @@ cluster's base Lean project.
 
 ## Notes
 
+- Edit `swarm/sw` (and any script agents run) atomically: write a new file and `mv` it over; bash reads a running
+  script as it goes, so an in-place edit broke two of M173's referee's runs (9 Dec).
 - Take every time from `date` or git, never from memory. Record a thing before saying it is recorded.
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
 - Next free IDs: M177 (Claude), X98 (Codex), S6 (strategy agents), Q5 (checking

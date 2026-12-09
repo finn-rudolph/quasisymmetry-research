@@ -1,0 +1,43 @@
+elaboration took 169ms
+elaboration took 109ms
+elaboration took 209ms
+elaboration took 225ms
+type checking took 9.66s
+'M173.gcd_kernel_pass' does not depend on any axioms
+cumulative profiling times:
+	attribute application 0.0478ms
+	elaboration 721ms
+	fix level params 0.111ms
+	instantiate metavars 0.0654ms
+	let-to-have transformation 5.4ms
+	linting 8.1ms
+	parsing 20.3ms
+	process pre-definitions 4.4ms
+	share common exprs 2.88ms
+	tactic execution 0.489ms
+	type checking 9.74s
+	typeclass inference 0.504ms
+	Command being timed: "lean ../scratch/M173/gen/GCD_kernel_c.lean"
+	User time (seconds): 9.36
+	System time (seconds): 1.44
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1934204
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 367141
+	Voluntary context switches: 1171
+	Involuntary context switches: 400
+	Swaps: 0
+	File system inputs: 1256
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -1,0 +1,32 @@
+lean/QS/Data/CertA1.lean: 4825 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 25; 0 with valuation >= 32
+    codes: 9388 distinct, 7492 >= 2^64 in 3605 low-64 classes (largest 14)
+lean/QS/Data/CertA1Rows.lean: 5521 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 26; 0 with valuation >= 32
+    codes: 12326 distinct, 9621 >= 2^64 in 4642 low-64 classes (largest 16)
+lean/QS/Data/CertA1Table.lean: 4823 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 25; 0 with valuation >= 32
+    codes: 9382 distinct, 21 >= 2^64 in 21 low-64 classes (largest 1)
+lean/QS/Data/CertBranchControls.lean: 4 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 1; 0 with valuation >= 32
+    codes: 13 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/CertBranchExamples.lean: 265 distinct coefficients, 87 of them >= 2^64 in 84 low-64 classes (largest 2); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 160 distinct, 141 >= 2^64 in 52 low-64 classes (largest 17)
+lean/QS/Data/CertWitness.lean: 431 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 27; 0 with valuation >= 32
+    codes: 1170 distinct, 562 >= 2^64 in 401 low-64 classes (largest 5)
+lean/QS/Data/JetRowsH04.lean: 1047 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 16; 0 with valuation >= 32
+    codes: 2417 distinct, 2405 >= 2^64 in 559 low-64 classes (largest 23)
+lean/QS/Data/JetRowsH13.lean: 1028 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 17; 0 with valuation >= 32
+    codes: 2269 distinct, 2257 >= 2^64 in 577 low-64 classes (largest 23)
+lean/QS/Data/JetRowsH22.lean: 527 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 16; 0 with valuation >= 32
+    codes: 2281 distinct, 2268 >= 2^64 in 582 low-64 classes (largest 23)
+lean/QS/Data/JetRowsH31.lean: 1028 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 17; 0 with valuation >= 32
+    codes: 2269 distinct, 2257 >= 2^64 in 577 low-64 classes (largest 23)
+lean/QS/Data/JetRowsH40.lean: 1047 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 16; 0 with valuation >= 32
+    codes: 2417 distinct, 2405 >= 2^64 in 559 low-64 classes (largest 23)
+lean/QS/Data/JetRowsL34.lean: 213 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 12; 0 with valuation >= 32
+    codes: 1724 distinct, 1691 >= 2^64 in 489 low-64 classes (largest 27)
+lean/QS/Data/JetRowsW5.lean: 560 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 1980 distinct, 1964 >= 2^64 in 424 low-64 classes (largest 27)
+lean/QS/Data/TStar4.lean: 6040 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 26; 0 with valuation >= 32
+    codes: 15368 distinct, 82 >= 2^64 in 82 low-64 classes (largest 1)
+lean/QS/Data/TStar4Witness.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/TStarUpperCoefficients.lean: 12 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 3; 0 with valuation >= 32
+    codes: 28 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+scratch/M173/sylv/inputs.json: 1918 distinct coefficients, 1913 of them >= 2^64 in 911 low-64 classes (largest 985); max 2-adic valuation 2648; 1348 with valuation >= 32

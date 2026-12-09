@@ -1,0 +1,41 @@
+type checking took 167s
+cumulative profiling times:
+	attribute application 1.04ms
+	declTypeLinter 77.5ms
+	elaboration 6.06s
+	fix level params 4.44ms
+	instantiate metavars 0.948ms
+	let-to-have transformation 254ms
+	linting 3.45s
+	module linting 0.086ms
+	parsing 1.26s
+	process pre-definitions 166ms
+	share common exprs 88.8ms
+	tactic execution 2.71ms
+	tacticAnalysis 73.8ms
+	type checking 167s
+	typeclass inference 0.223ms
+	Command being timed: "lean ../scratch/M173R/hcs_s64.lean"
+	User time (seconds): 176.68
+	System time (seconds): 2.18
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:59.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2716936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 281102
+	Voluntary context switches: 2060
+	Involuntary context switches: 3051
+	Swaps: 0
+	File system inputs: 1328
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

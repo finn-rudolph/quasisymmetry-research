@@ -1,0 +1,10 @@
+B_3P: 192 terms, degrees (22, 9), W0^0 removed; equals the lane's: True (0.2 s)
+B_34: 322 terms, degrees (25, 14), W0^0 removed; equals the lane's: True (0.4 s)
+B_45: 480 terms, degrees (30, 18), W0^0 removed; equals the lane's: True (0.8 s)
+R_3P_34: stored degree 413, order at 0 5; Sylvester order 47, row-max bound 533 (lane: 533)
+  all 534 points w = 1..534: mismatches [] (48.8 s)
+R_3P_45: stored degree 516, order at 0 7; Sylvester order 52, row-max bound 666 (lane: 666)
+  all 667 points w = 1..667: mismatches [] (84.9 s)
+swarm/sw: line 409: ie: command not found
+swarm/sw: line 410: syntax error near unexpected token `;;'
+swarm/sw: line 410: `    need_id "$1"; do_jobs "$1" ;;'

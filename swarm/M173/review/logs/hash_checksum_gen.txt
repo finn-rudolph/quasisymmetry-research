@@ -1,0 +1,6 @@
+products: 24012 {'q4': 1, 'X4': 9382, 'q3': 1, 'X3': 9424, 'q1': 1, 'X1': 2902, 'q0': 3, 'X0': 768}
+s1: S = 1: 22482 input coefficients in 5929 low-64 classes (largest 200); 24012 products in 6080 classes (largest 326); 1523100 bytes
+s45: S = 35184372088832: 22482 input coefficients in 2869 low-64 classes (largest 420); 24012 products in 1 classes (largest 24012); 1827873 bytes
+s45k: S = 37330342099409: 22482 input coefficients in 5929 low-64 classes (largest 200); 24012 products in 6080 classes (largest 326); 1828365 bytes
+s64: S = 18446744073709551616: 22482 input coefficients in 1 low-64 classes (largest 22482); 24012 products in 1 classes (largest 24012); 1956293 bytes
+s64k: S = 29847458893032750101: 22482 input coefficients in 5929 low-64 classes (largest 200); 24012 products in 6080 classes (largest 326); 1960933 bytes

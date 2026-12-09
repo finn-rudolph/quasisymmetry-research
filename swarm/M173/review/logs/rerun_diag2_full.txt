@@ -1,0 +1,48 @@
+../scratch/M173/gen/diag2_full.lean:143:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+type checking took 293s
+elaboration took 210ms
+cumulative profiling times:
+	attribute application 0.00304ms
+	elaboration 210ms
+	fix level params 0.0543ms
+	instantiate metavars 0.033ms
+	let-to-have transformation 0.071ms
+	linting 6.95ms
+	parsing 23.7ms
+	process pre-definitions 0.0422ms
+	share common exprs 3.21ms
+	tactic execution 0.704ms
+	type checking 293s
+	typeclass inference 0.308ms
+Command exited with non-zero status 1
+	Command being timed: "lean ../scratch/M173/gen/diag2_full.lean"
+	User time (seconds): 291.16
+	System time (seconds): 0.97
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:53.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1089720
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 141805
+	Voluntary context switches: 870
+	Involuntary context switches: 2830
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+swarm/sw: line 409: ie: command not found
+swarm/sw: line 410: syntax error near unexpected token `;;'
+swarm/sw: line 410: `    need_id "$1"; do_jobs "$1" ;;'
+exit 2

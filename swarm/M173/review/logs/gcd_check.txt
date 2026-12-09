@@ -1,0 +1,2 @@
+deg S1, S2 over Z: 408 509 ; lc(S1) mod p: 32438 ; degrees mod p: 408 509
+gcd(S1, S2) mod p: 1 ; control gcd(S1, S1) degree: 408

@@ -1,0 +1,7 @@
+M160 verify9.txt residues: [11206, 1036, 4856, 30122, 1885, 54693]
+minor161_123.json: order 161, nonzeros 5662, max entry 56 bits, det mod 65521 = 1885 (json 1885, in M160's list: True)
+minor161_135.json: order 161, nonzeros 5662, max entry 60 bits, det mod 65521 = 1036 (json 1036, in M160's list: True)
+minor203_123.json: order 203, nonzeros 6748, max entry 56 bits, det mod 65521 = 54693 (json 54693, in M160's list: True)
+minor203_135.json: order 203, nonzeros 6748, max entry 60 bits, det mod 65521 = 4856 (json 4856, in M160's list: True)
+minor560_123.json: order 560, nonzeros 50485, max entry 103 bits, det mod 65521 = 30122 (json 30122, in M160's list: True)
+minor560_135.json: order 560, nonzeros 50485, max entry 108 bits, det mod 65521 = 11206 (json 11206, in M160's list: True)
