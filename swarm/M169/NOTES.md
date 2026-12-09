@@ -1,4 +1,4 @@
-STATUS 12:40 | now: statements build (CertSumSound, CertDerivSound, CertTableSound + 7 witnesses, all witnesses proved by decide +kernel; check.sh passes): ready for the careful referee; design.md written (pointer: swarm/M169/design.md, "For the user") | since last: design, English text lean/statements/CertSound.md (committed first), Defs CertPoly/CertCheck/CertTable/CertChart, data generator lean/gen/cert_witness.py | next: soundness proofs in QS/Lib (sum first, then table, then derivation)
+STATUS 12:48 | now: all three soundness statements PROVED (CertSumSound, CertDerivSound, CertTableSound; no sorry; check.sh passes); statements ready for the careful referee (design: swarm/M169/design.md) | since last: QS/Lib/CertSum, CertTable, CertDeriv | next: stage 4, Theorem A identity A1 (A1L4) as a certificate theorem in ChartRing
 
 # M169 notes
 
