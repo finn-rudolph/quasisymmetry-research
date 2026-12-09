@@ -37,8 +37,8 @@ declared nonzero and the empty product $1$.
 - **Exact division.** Replace an equation $f$ by $q$ on checking $s f=Dq$ with $s>0$ and
   $D$ a unit product. Thus $q$ is the quotient by the stated divisor $D/s$.
 - **Reduction.** Given equations $f,h$, replace $f$ by $r$ on checking $s f=q h+r$, with
-  $s>0$ and stored quotient numerator $q$. The remainder and quotient of $f$ are represented
-  with common denominator $s$.
+  $s>0$ and stored quotient numerator $q$. Thus $f-r/s=(q/s)h$. The certificate may
+  choose any such representative $r/s$ modulo $h$.
 - **Keep.** Retain any specified list of current equations. Nonzero conditions persist.
 - **Nonzero divisor.** Given $h\ne0$, check $s h=gq$ with $s>0$ and $q$ supplied. Adjoin
   $g\ne0$ with a fresh inverse.
@@ -55,10 +55,12 @@ declared nonzero and the empty product $1$.
   where $m_j$ are the monomial exponents. Zero is homogeneous. Require homogeneity of the
   equations, nonzero polynomials, their inverse relations and the current target, if any.
   Specialize a nonzero coordinate $x$ of nonzero weight to $1$ in the equations, nonzero
-  polynomials and target. The certificate identifies the hypothesis for $x$; $x$ may not
-  be an active inverse. Rational weights in the source can first be cleared of denominators.
+  polynomials and target. The certificate identifies the hypothesis for $x$ and requires
+  $x$ to be distinct from every active inverse. Rational weights in the source can first be cleared of denominators.
   This is a case reduction by rescaling over an algebraic closure. Vanishing of a homogeneous
-  target descends to the original point.
+  target descends to the original point. An identity expressed in the coordinates of the
+  normalized slice, as in M148 Proposition 3, uses a homogeneous lift as its original target,
+  or takes the normalized slice itself as the starting branch.
 - **Zero/nonzero split.** For a nonzero polynomial $f$, check both the child with $f=0$
   adjoined and the child with $f\ne0$ and a fresh inverse. Each child starts from the parent.
 - **Factor split.** For an equation $f$, check $s f=c\prod_j h_j^{e_j}$ with positive integer
