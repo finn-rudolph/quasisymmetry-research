@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 20:39.
+10:26 on 272597c. Written 8 Dec 20:41.
 
 ## Aim of round 19
 
@@ -22,7 +22,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   statements). Toolchain installed (HOWTO, Lean).
 - **Lean rules drafts** (rules author ENDED 20:36): `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md,
   templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: which (N) (M156's C^6
-  one-point form suggested), eight-row (T*) or (T*_4) ((T*_4) suggested), moving the drafts into `rules/`, the
+  one-point form suggested; for the C^2 form Mathlib v4.36.0 has the Poincare lemma on convex sets
+  (`Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`) but no C^2 harmonic => C^inf in R^3; `~/Code/Komlos` has
+  none either), eight-row (T*) or (T*_4) ((T*_4) suggested), moving the drafts into `rules/`, the
   setup items of SETUP.md (cluster credentials, deploy key, 5 h limit for cluster lanes).
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
   affected; corrections for the merge in R19's LANES.md. Cluster w1-w3 all OUT (w2, w3: no answer at the 60 GB cap,
