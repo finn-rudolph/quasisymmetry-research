@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 08:58.
+10:26 on 272597c. Written 9 Dec 09:02.
 
 ## Aim of round 19
 
@@ -13,11 +13,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean statements: their states live in `lean/STATEMENTS.md`** (on branch `swarm`, the record: draft, review,
   reviewed, frozen; rows of unmerged lanes end in `branch <lane>, not merged` and what the merge waits for). Keep
   them current there, never here. The module convention is in `lean/README.md`, Modules (the user, 9 Dec).
-- **X90, X91 catch-up** RUNNING since 08:58 (Codex, 1 h): `lean/statements/N.md`, `TStar4.md` (the user's new rule in
-  STATEMENT_LANE.md, uncommitted by the user; quoted in RESUME_2.md, RESUME_1.md). X90's module conversion is
-  STASHED in its worktree (stash@{0}) and saved in `scratch/X90/modules.patch`: `git -C ~/Code/mhd_wt/X90 stash pop`
-  after the turn, so that it is uncommitted again for the user. Then: the careful referee (the user is editing its
-  rules) checks the two files; merge X91 again (register: its review is now `swarm/X91/REVIEW_1.md`).
+- **X90, X91 catch-up** ENDED 09:00 (N.md, TStar4.md). X90's module conversion RESTORED uncommitted in its worktree
+  (identical to `scratch/X90/modules.patch`). Careful re-checks (Opus xhigh, cores 0-3 and 4-7) running since
+  09:02, writing REVIEW.md in each worktree (uncommitted). Then: commit the reviews, merge X91 again (register:
+  its first review is now `swarm/X91/REVIEW_1.md`), update the register states.
 - **X90**: the user reads the module diff and `QS.N`; on the user's go: commit the conversion, merge, freeze the
   seven careful rows (CircularFields light), remove the worktree.
 - **X91** (merged): freeze its eight careful rows after the catch-up's review; then remove its worktree.
