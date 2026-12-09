@@ -90,6 +90,7 @@ aspects of the project.
 
 Rules: `rules/lean/`; conventions and the check: `lean/README.md`; commands: `HOWTO.md`, Lean.
 
+- Models (tentative): Fable for careful statements; Astra for proof writer lanes
 - Briefs from `rules/templates/LEAN_BRIEF.md`, without a brief writer. A statement and its proof come from different
   lanes.
 - Careful reviews (Opus) for (N), its definitions and the statements the user marks; ask the user about a statement
