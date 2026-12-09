@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 22:26.
+10:26 on 272597c. Written 8 Dec 22:35.
 
 ## Aim of round 19
 
@@ -29,8 +29,13 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   elliptic witness dropping only [u, B] = 0. RESUMED 22:18 (`swarm/X90/RESUME_1.md`, same thread, 1.5 h, 5 GB).
   ENDED 22:24 (6 min, 1d9f03c): k with `1 <= k` required, `QS.N_witness_elliptic_vacuum` proved, equivalence to
   the reviewed statements checked in Lean. Re-check 22:26 (REVIEW_2.md, committed in the worktree, ebe2958): all
-  four FAITHFUL, no edits. Asked the user: go to freeze the seven careful rows (Space, Curves, Pairs, N, three
-  witnesses; CircularFields is light, witness support, not frozen) and merge X90 into swarm.
+  four FAITHFUL, no edits. The user (8 Dec, night) reviews `QS.N` and its definitions after sleeping: leave X90 unmerged in
+  its worktree; then the user's go to freeze the seven careful rows (CircularFields light, not frozen) and merge.
+- **X91** (Lean statement lane: (T*_4) in ideal form at δ h_F ≠ 0, careful; the four rows and D as generated data from
+  `swarm/M146/attach/rows/`; witnesses J proper and rows alone not forcing D = 0) RUNNING since 22:34, Astra xhigh,
+  cores 4-7, 6 GB scope, 5 h (until 03:34 plus grace), max 3 turns; worktree `~/Code/mhd_wt/X91`, branch X91 from
+  9aae7a7 (without X90: (T*_4) uses no geometric definitions). At its end: careful referee (Opus), merge after
+  X90 (register rows may conflict trivially).
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
@@ -109,4 +114,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M167 (Claude), X91 (Codex), S5 (strategy agents), Q4 (checking agents).
+- Next free IDs: M167 (Claude), X92 (Codex), S5 (strategy agents), Q4 (checking agents).
