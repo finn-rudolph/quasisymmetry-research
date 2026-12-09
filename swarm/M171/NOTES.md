@@ -1,4 +1,4 @@
-STATUS 13:42 | now: last reread of texts, statements and result.md; final check | since last: Level 2 and the components t, c, d, a of the bridge proved in Lean on the example (lemmas, used by no statement); texts and result.md updated; check.sh passes | next: hand back
+STATUS 13:47 | now: constancy on the whole curve (M156 Prop. 11) from the four statements and a cover by profiles, as a Lean lemma that tests how the hypotheses fit | since last: proved in Lean: the step where (T*_4) enters (QS.frameQuotient_const_of_inputs) and that Level 2 determines h_F; result.md updated; check.sh passes | next: final reread, hand back
 
 # Notes of M171 (for a fresh agent)
 
