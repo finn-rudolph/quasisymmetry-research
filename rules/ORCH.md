@@ -97,8 +97,8 @@ Rules: `rules/lean/`; conventions and the check: `lean/README.md`; commands: `HO
 - Models (tentative): Fable for careful statements; Astra for proof writer lanes.
 - Briefs from `rules/templates/LEAN_BRIEF.md`, without a brief writer: pointers to the sources, no technical content
   of your own. A statement and its proof come from different lanes.
-- Careful reviews (Opus) for (N), its definitions and the statements the user marks. Light reviews, in batches, for
-  the rest. Skip the proof referee when the check passes, no new `sorry` lemma is left and the lane reports no GAP.
+- Careful reviews or light reviews, depending on what you agreed on with the user.
+- Skip the proof referee when the check passes, no new `sorry` lemma is left and the lane reports no GAP.
 - The register `lean/STATEMENTS.md` is yours. On FAITHFUL, write the file's sha256 into its row; for (N) only with
   the user's go. A frozen careful row is reopened only with the user's go.
 - Merge a Lean lane's worktree only when `lean/check.sh` passes and no frozen file changed.
