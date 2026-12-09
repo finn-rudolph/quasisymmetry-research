@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 13:48.
+10:26 on 272597c. Written 9 Dec 13:52.
 
 ## Aim of round 19
 
@@ -31,9 +31,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   check `head -1 ~/Code/mhd_wt/M17*/swarm/M17*/NOTES.md`; a `MEMORY:` status goes to the user at once. At each end:
   careful referee (Opus) per `rules/lean/STATEMENT_REFEREE_CAREFUL.md`. M171's defs #2-5 need the user's freeze
   before tomorrow's track M.
-- **M169** ENDED 13:47 (branch M169 at 427169e): format, checkers, soundness proved, CertA1 proved; referee FAITHFUL
-  twice; the lane applied A4 (b) itself (R4_H13 in `QS/Data/CertA1Table.lean`): last referee pass from 13:48 over
-  7537351..0caf34c, then merge (commit REVIEW files on the branch first). Asked the user: A4 confirm; freeze.
+- **M169** ENDED 13:47, reviewed FAITHFUL (re-checks after E1-E6 and A4 (b)), MERGED fcd0c06, check PASS on swarm;
+  25 rows `reviewed`. Asked the user: A4 (b) confirm; freeze. Worktree kept until the freeze.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
@@ -55,7 +54,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-3 free, 4-7 M171, 8-11 M169 (+ its referee); 12-15 free; 16-19 the orchestrator's. Memory caps 5+5+6 GB.
+- **Cores:** 0-3 free, 4-7 M171, 8-11 free; 12-15 free; 16-19 the orchestrator's. Memory caps 5+5+6 GB.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
