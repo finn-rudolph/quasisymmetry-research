@@ -30,3 +30,4 @@ The user's decisions that bear on the rows (8 Dec):
 | `QS/Statements/N.lean` | `QS.N` | (N) [2f15dd88] in the one-point form of M156's Corollary 2 (`swarm/M156/composition.tex`), with B C^∞ and u C^1 (the user, 8 Dec) | careful (N) | planned | |
 | `QS/Statements/N_witness_pair.lean` | `QS.N_witness_pair` | witness (`rules/lean/STATEMENT_LANE.md`): every hypothesis of (N) but ellipticity can be met | careful (N) | planned | |
 | `QS/Statements/N_witness_elliptic.lean` | `QS.N_witness_elliptic` | witness: the ellipticity condition can hold (for a pair that drops another hypothesis of (N); which one: the lane's) | careful (N) | planned | |
+| `QS/Statements/TStar4.lean` | `QS.TStar4` | (T*_4) in ideal form: `statements/N_proof_nodes.md` §4-5 with rows 0-3 (`swarm/M163/lane/result.md` Theorem A), at δ h_F ≠ 0; `rounds/R19/strategy/strategy.tex` §Axioms first, item 1 | careful (the user, 8 Dec) | planned | |
