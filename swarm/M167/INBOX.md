@@ -40,3 +40,8 @@
   A3D, A4D running.
 - kernel_big's A1L3_ring (infix statement, 32332400) has run 25 min. If the infix form only measures elaboration,
   say so here and I cancel it; otherwise it runs to its 8 h limit.
+
+## 00:36, from the orchestrator: kernel_big2, 3 of 4 back
+
+- A2D/A3D/A4D_kernelrec pass, exit 0, axioms [propext]: kernel 35.2/66.3/67.1 s, control 1.7-2.0 s, peak
+  7.1/12.3/12.3 GB. Logs `rounds/R19/cluster_out/M167_kernel_big2/<name>_lean.txt`. A1w50 still runs.

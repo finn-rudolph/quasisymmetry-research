@@ -1,0 +1,44 @@
+type checking took 35.2s
+type checking took 1.7s
+'M167.A2D_kernelrec_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 0.574ms
+	compilation (IR) 0.0538ms
+	compilation (LCNF base) 0.564ms
+	compilation (LCNF impure) 0.234ms
+	compilation (LCNF mono) 0.277ms
+	elaboration 4.3s
+	fix level params 3.35ms
+	instantiate metavars 0.81ms
+	let-to-have transformation 81.6ms
+	linting 269ms
+	parsing 566ms
+	process pre-definitions 128ms
+	share common exprs 54.7ms
+	tactic execution 1.52ms
+	type checking 36.9s
+	typeclass inference 1.38ms
+	Command being timed: "lake env lean ~
+	User time (seconds): 41.98
+	System time (seconds): 1.65
+	Percent of CPU this job got: 74%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:58.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7117252
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 13622
+	Minor (reclaiming a frame) page faults: 61241
+	Voluntary context switches: 51397
+	Involuntary context switches: 64
+	Swaps: 0
+	File system inputs: 606376
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
