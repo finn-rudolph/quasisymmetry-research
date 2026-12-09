@@ -1,4 +1,4 @@
-STATUS 13:19 | now: review edits applied (E1-E6; commits e4aadc1 English, 7537351 Lean); stage 4 done: QS.CertA1 PROVED (A1 = A1L4, 24012 products; five decide +kernel checks, soundness, ChartRing; 40 s, 4.0 GB); check.sh PASS (39 rows, all M169 proofs proved, no sorry) | since last: CertA1 data (lean/gen/cert_a1.py), QS/Lib/CertChart, QS/Statements+Proofs/CertA1, witnesses CertTable_witness_chart, CertDeriv_witness_chart, CertSum_witness_ctl_carry, CertTable_witness_borrow, CertDeriv_witness_carry, CertDeriv_witness_repeat | next: result.md (format, statements, cost of A1, template for certificate lanes, what is left for M167-b)
+STATUS 13:20 | now: review edits applied (E1-E6; e4aadc1 English, 7537351 Lean); all stages done: QS.CertA1 PROVED, the three soundness statements PROVED, 13 witnesses proved; check.sh PASS; swarm/M169/result.md written | since last: result.md (format, statements, A1 cost, template, M167-b) | next: wait for the referee's short pass over the diff, then finish
 
 # M169 notes
 
