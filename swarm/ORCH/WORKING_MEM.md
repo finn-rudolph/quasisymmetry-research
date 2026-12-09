@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 15:54.
+10:26 on 272597c. Written 9 Dec 16:39.
 
 ## Aim of round 19
 
@@ -11,29 +11,20 @@ independent lanes never get it.
 
 ## Running and waiting
 
-- **X94** DONE: `QS.CertBranchSound` PROVED in 14 min (Astra; 6.6M input tokens, 26k output; proof built ten minutes
-  in), merged d373b44, check PASS, no referee needed. Astra's proving speed on a checker-soundness proof: fast.
-- **X93** DONE: reviewed FAITHFUL (no edits), merged bb537b9, FROZEN 4f8d024 (10 rows). Worktree removed. The
-  referee found a soundness gap in M152's and M155's Python `pivot` (no stored certificate triggers it): proposal
-  X93-a in LANES, for the user.
-- **M171** MERGED (e4d29b9), reviewed FAITHFUL, NOT frozen. Worktree `~/Code/mhd_wt/M171` kept until its freeze
-  (`swarm/.state/M171.cores` = 4-7, no process).
+- **M172** RUNNING since 16:40 (Opus xhigh, Agent tool, background; fix the `pivot` gap in M152/M155's Python
+  checkers, X93-a; the user: no brief writer, do not overengineer, say outright if unnecessary; cores 0-3, 2 GB, 1 h;
+  worktree `~/Code/mhd_wt/M172`, branch M172). At its end: a fresh referee (`rules/REFEREE.md`), merge, tell the user.
+- Done today and merged: X93 (frozen), X94 (`QS.CertBranchSound` proved in 14 min by Astra: fast on checker-soundness
+  proofs), M171 (frozen 6e011cf). No other lane running; no Lean worktree left.
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 free; 4-7 held for M171 (idle); 8-15 free; 16-19 the orchestrator's.
+- **Cores:** 0-3 M172; 4-15 free; 16-19 the orchestrator's.
 
 ## Open for the user
 
-- Freeze M171's 13 rows? They include definitions #2-5 (`FieldFunctions`, `Frames`, `Profile`, `AxisData`), which
-  tomorrow's track M needs.
-- M171 referee's A3: state `hTop` as a careful statement `QS.TopInputs` (the frame on all of R) and freeze it as the
-  top layer's target; the proved `QS.N_of_inputs_of_flowBox` then gives `TopInputs -> NOfInputs`.
-- X93-a: fix the `pivot` gap in M152/M155's Python checkers (small tooling lane, or inside tomorrow's track C).
-- Next lanes has 12 candidates: suggested drops M167-a (done by M169's format and checkers), S4-2 (P1 done; P2/P3 are
-  M167-b), and M167-b folded into tomorrow's determinant pilot C3.
 - `pre-squash-swarm` (local backup of the pre-squash chain, large blobs): never push; delete once the user is content.
 - Rule suggestions:
   - INDEPENDENT_LANE.md: save cited outputs as `.txt` (`.gitignore` ignores `*.out`, `*.log`, `*.pkl`; lanes write
@@ -46,9 +37,10 @@ independent lanes never get it.
 ## Lean state
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
-  sha256. Keep states there, never here. On swarm: 70 rows, 57 frozen ((N) 7, X91 8, M170 7, M169 25, X93 10), M171's 13
-  reviewed. Ten `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs and
-  `QZero_witness`. Proved checker soundness: CertSum, CertDeriv, CertTable (M169), CertBranch (X94). `QS.TStar4OfParts` proved (e384a4f).
+  sha256. Keep states there, never here. On swarm: 70 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
+  M171 13). Ten `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs and
+  `QZero_witness`. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
+  `QS.TStar4OfParts` (e384a4f).
 - Trust: the kernel, the three standard axioms, `QS.N` with its definitions and the hypotheses that stay unproved
   (TStar4, Level2, Bridge, QZero, hTop). Certificate theorems state their conclusions in the problem's own objects,
   so a wrong checker-soundness statement costs work, never truth: light review for checkers, careful for end results,
@@ -64,7 +56,10 @@ independent lanes never get it.
 - Mostly Codex lanes; the free Codex reset lets two weekly limits be used. At most 4 lanes at a time.
 - Briefs from S5's plan, `rounds/R19/formalization_plan/{plan,nodes,definitions,certificates,new_node}.md`:
   - track C: Theorem A's A2-A4 and the rows R5-R7 as data; the determinant pilot (C3); further step kinds;
-  - track M: top-layer statements (needs M171's freeze), curve library;
+  - track M: top-layer statements, curve library. First `QS.TopInputs`: M171's `hTop` (in
+    `QS/Proofs/Endgame_of_inputs.lean`) as its own statement, frame on all of R (M171 referee A3); light review; the
+    proved `N_of_inputs_of_flowBox` gives `TopInputs -> NOfInputs` (my call, 9 Dec).
+
   - track K: the place lemma (careful, Fable), threefolds;
   - track H: `Bridge`'s convention test (M171 referee: the degree-7 jet test; R1-R3 need a degree-10 chi, optional).
 - Cite M156's flow box by label `prop:box` (it is Proposition 8; S5's plan says 7).
@@ -139,5 +134,5 @@ cluster's base Lean project.
 
 - Take every time from `date` or git, never from memory. Record a thing before saying it is recorded.
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M172 (Claude), X95 (Codex), S6 (strategy agents), Q5 (checking
+- Next free IDs: M173 (Claude), X95 (Codex), S6 (strategy agents), Q5 (checking
   agents).
