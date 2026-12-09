@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 22:45.
+10:26 on 272597c. Written 8 Dec 22:50.
 
 ## Aim of round 19
 
@@ -39,7 +39,12 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Next lane after X91** (the user, 22:45: launch without asking once X91 is done): Lean pilot P1 (`rounds/R19/LANES.md`,
   S4-2): kernel against native_decide on polynomial identities of 10^2-10^4 terms (Theorem A's four identities,
   M145's (16), R_7 chart against jet); Opus xhigh, 6 GB, 4 h, Lean brief (no brief writer) after reading X91's data
-  format; ID M167. native_decide only in pilot files outside `lean/QS/`.
+  format; ID M167. Brief written 22:50 (`swarm/M167/BRIEF.md`, precise references; the user asked for that): inputs M152
+  static_M148_prop2, Theorem A's four identities, R_7 chart vs jet, (16) optional; methods kernel reflection,
+  native_decide, ring; negative controls; pilot files in `swarm/M167/pilot/`, run as `swarm/sw lean M167 lake lean
+  ../swarm/M167/pilot/<f>.lean` (tested); cores 8-11, 6 GB, 4 h; the cluster allowed (the user), but Lean is not
+  installed there (8 Dec: no elan, no Mathlib cache): asked the user who installs it. Launch: Agent tool, opus xhigh,
+  prompt as HOWTO's repository lane, after X91 ends (before its review is fine).
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
