@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 17:31.
+10:26 on 272597c. Written 9 Dec 17:47.
 
 ## Aim of round 19
 
@@ -17,11 +17,11 @@ independent lanes never get it.
   need the user's `! ssh engaging true` (Duo; denied at 17:17)). At its end: referee (`rules/REFEREE.md`), tell the
   user; its format recommendation feeds track C (kinds 7, 8).
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as proposed):
-  M174 K2 (Fable, cores 8-11, 2 GB, 4 h from 17:20), M175 H (Fable, cores 12-15, 2 GB, 4 h from 17:20), X95 K3
-  (Astra, cores 0-3, cap 2 GB, 3 h from 17:19, PID in `swarm/.state/X95.pid`). Worktrees `~/Code/mhd_wt/<ID>`.
+  M174 K2 (Fable, cores 8-11, 2 GB, 4 h from 17:20), M175 H (Fable, cores 12-15, 2 GB, 4 h from 17:20). X95 K3
+  (Astra) ENDED 17:43; its light referee (Opus) RUNNING from 17:46, cores 0-1, 2 GB; then merge and freeze. Worktrees `~/Code/mhd_wt/<ID>`.
   At each end: referee per tier (M174, M175 careful for b3997828, 9229f3d5, light for the rest; X95 light), freeze.
-- **Queue** (4-lane limit, 9 GB): first free slot: K4's research lane M176 (the user's go: Opus, brief writer
-  first); then X96 C2 (`EightRowsAreFour`, data #8; Astra, light; after M173 for memory);
+- **Queue** (4-lane limit, 9 GB): M176 (K4's research lane, the user's go) has X95's slot: its brief writer RUNNING from
+  17:46 (Opus, cores 2-3, 1 GB); read the brief critically, then launch (Opus, 3 h). Next: X96 C2 (`EightRowsAreFour`, data #8; Astra, light; after M173 for memory);
   X97 `QS.TopInputs` (Astra, light; before C2 if a slot frees before M173 ends); K4's statements after M176; the checkers for kinds 10, 11 after M174 and X95 freeze `Places` and
   `TStarGradings` (their conclusions use them); kind 12 needs a fan format (a design lane); kinds 7, 8 after M173.
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
@@ -29,8 +29,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 X95; 4-7 M173; 8-11 M174; 12-15 M175; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173 3, M174 2, M175 2, X95 2. A statement file checks in
+- **Cores:** 0-1 X95's referee; 2-3 M176; 4-7 M173; 8-11 M174; 12-15 M175; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173 3, M174 2, M175 2, X95's referee 2, M176 1 (10 for the referee's short run). A statement file checks in
   1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
 ## Open for the user
@@ -149,5 +149,5 @@ cluster's base Lean project.
 
 - Take every time from `date` or git, never from memory. Record a thing before saying it is recorded.
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M176 (Claude), X96 (Codex), S6 (strategy agents), Q5 (checking
+- Next free IDs: M177 (Claude), X96 (Codex), S6 (strategy agents), Q5 (checking
   agents).
