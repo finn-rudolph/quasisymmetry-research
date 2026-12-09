@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 21:33.
+10:26 on 272597c. Written 8 Dec 21:41.
 
 ## Aim of round 19
 
@@ -26,8 +26,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
-  `import Mathlib` 6.8 GB (cluster). Open: `codex_lane.sh` must launch Codex in a capped scope of `swarm.slice` for
-  Lean (HOWTO, Codex and Lean); the `module` keyword (Lake suggests it; not used).
+  `import Mathlib` 6.8 GB. Open: the `module` keyword (Lake suggests it; not used). Rules in place (the user,
+  8 Dec): `rules/lean/`, `rules/templates/LEAN_BRIEF.md`.
 - **M166** (the (T0) probe) REVIEWED 14:28 (`swarm/M166/REVIEW.md`): (T0) open, parked (M166-a); no accepted fact
   affected; corrections for the merge in R19's LANES.md. Cluster w1-w3 all OUT (w2, w3: no answer at the 60 GB cap,
   both primes); no M166 jobs left, no rerun (the user).
@@ -56,6 +56,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   the regularity input (Weyl: a C^1 field with curl B = div B = 0 is C^inf), an explicit assumption until a library
   lane proves it. Not C^6 (derivative bookkeeping, a C^6 bridge interface), not analytic (Mathlib: no analytic ODEs,
   analytic inverse function theorem in one variable only).
+- Careful Lean reviews (8 Dec 21:41): by Opus, never Codex (the user: Codex is less careful).
 - Lean (8 Dec 20:31): small proofs (witnesses of the definitions) are allowed in R19; the Lean project is
   `lean/` at the repository root (created, 4e8e4b7; HOWTO, Lean).
 - Lane candidates: `rounds/R19/LANES.md`, Next lanes (S4-1 to S4-6 from S4's strategy; M151-a, M166-a, T-a parked or
@@ -114,5 +115,4 @@ Rule suggestions:
 - Agent prompts: tell agents to wait on a PID, never with `pgrep -f`; check a stuck agent's wait loops (`pgrep -x
   sleep`, their parents) before anything else.
 - Next free IDs: M167 (Claude), X90 (Codex), S5 (strategy agents), Q4 (checking agents).
-- Desktop applications take about 11 GB of the workstation's 15 GB; `import Mathlib` peaks at 6.6 GB. Check `free -g`
-  before giving memory shares.
+- `import Mathlib` peaks at 6.8 GB. Check `free -g` before giving memory shares.

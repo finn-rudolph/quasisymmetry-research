@@ -17,9 +17,7 @@ What has to exist before the first Lean lane, and before the first cluster lane.
    `...Calculus.Gradient.Basic`, `...Calculus.VectorField`, `...InnerProductSpace.Harmonic.Basic`,
    `Mathlib.LinearAlgebra.CrossProduct`). Record the peak resident memory and the time; then whether it finishes
    under caps of 2 and 3 GB, and `import Mathlib` under 3 and 4 GB. Lean maps `.olean` files into memory, and the
-   kernel can drop such pages under a cap, so a cap below the peak may work, only slower. With the desktop taking
-   about 11 GB, this decides whether a Lean lane can run on the workstation at all. Write the numbers into
-   `HOWTO.md`, Lean.
+   kernel can drop such pages under a cap, so a cap below the peak may work, only slower. Write the numbers into `HOWTO.md`, Lean.
 4. **Worktrees.** A fresh worktree gets `lean/.lake/packages` as a reflink copy, as `lean/` did, then `lake exe
    cache get`. Test that it builds without network, and put the command into `HOWTO.md`.
 5. **`lean/check.sh`**, from `lean/README.md`, The check. Test it on planted errors: a `sorry` in `QS/Defs/`, an

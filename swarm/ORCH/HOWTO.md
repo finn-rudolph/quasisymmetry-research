@@ -162,14 +162,14 @@ Details and limits: `rules/CLUSTER.md`.
 - **Codex and Lean** (tested 8 Dec): Codex's sandbox (workspace-write, also with network access) blocks the user
   bus, so `sw lean` cannot open a scope there. It then runs Lean inside the scope the agent itself runs in, if that
   is a capped scope of `swarm.slice` (its cap is the whole share), and refuses otherwise. So launch a Codex agent
-  that runs Lean (a careful referee, a lane) inside one, e.g. for `codex exec`:
+  that runs Lean inside one, e.g. for `codex exec`:
   ```bash
   systemd-run --user --scope --quiet --slice=swarm.slice -p MemoryMax=<share>G -p MemorySwapMax=0 \
     -p OOMPolicy=continue codex exec -C <repo or worktree> -c sandbox_mode=\"workspace-write\" ...
   ```
   `OOMPolicy=continue`: a Lean run above the share is killed (`sw lean` exits 3) and the agent goes on (tested with
   `codex sandbox` in such a scope). `codex_lane.sh` does not do this yet: a Codex Lean lane needs it added.
-- **Memory** (8 Dec, through `sw lean`, `/usr/bin/time -v` and the scope's `memory.stat`; desktop at about 11 GB):
+- **Memory** (8 Dec, through `sw lean`, `/usr/bin/time -v` and the scope's `memory.stat`):
   - The imports of (N)'s definitions (`InnerProductSpace.PiL2`, `Calculus.FDeriv.Basic`, `Calculus.ContDiff.Basic`,
     `Calculus.Gradient.Basic`, `Calculus.VectorField`, `InnerProductSpace.Harmonic.Basic`,
     `InnerProductSpace.Laplacian`, `LinearAlgebra.CrossProduct`; `lean/scratch/` file, not kept): peak resident
@@ -182,8 +182,8 @@ Details and limits: `rules/CLUSTER.md`.
   - A cap counts only the pages its own run reads in: `.olean` pages that an earlier run left in the page cache
     (charged to `swarm.slice` once that run's scope has ended) are free for the next. So a lane's second build is fast
     under a small share, while the slice's 9 GB caps everyone's cache together.
-  - So: a Lean lane on (N)'s definitions runs on the workstation with a share of 2-3 GB; `import Mathlib` belongs on
-    the cluster (or in a share of 4 GB, slowly).
+  - So: a Lean lane on (N)'s definitions runs with a share of 2-3 GB; `import Mathlib` needs about 7 GB (or 4 GB,
+    slowly). Give shares from `free -g`.
 - **Worktree for a Lean lane** (tested 8 Dec in a fresh worktree without network, `unshare -rn`: `cache get` found
   every file, and a file importing `PiL2` built under 2 GB in 98 s, the new copies not yet in the page cache; `sw
   lean` there ran in the worktree's `lean/` on the cores of the main checkout's `.state` file): after `git worktree

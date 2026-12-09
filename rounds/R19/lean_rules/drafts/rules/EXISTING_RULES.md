@@ -18,7 +18,7 @@ Rules: `rules/lean/`; the project's conventions and its check: `lean/README.md`;
 - **Order.** The definitions of (N) and (N) itself first, by one lane; lanes that build on them start once they are
   frozen.
 - **Briefs** from `rules/templates/LEAN_BRIEF.md`, without a brief writer.
-- **Referees.** A careful review by the other model family than the writer. A light review takes a batch. The proof
+- **Referees.** Careful reviews by Opus, never Codex (the user, 8 Dec). A light review takes a batch. The proof
   referee may be skipped when `lean/check.sh` passes, no new `sorry` lemma is left and the lane reports no GAP: then
   record the check's report.
 - **Freezing.** On FAITHFUL (for (N), also on the user's go): the file's sha256
