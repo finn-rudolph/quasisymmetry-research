@@ -1,19 +1,14 @@
 # Lean proof lane
 
-Also read `rules/COMMON.md`, `rules/LANE.md` and `lean/README.md` (a short introduction to Lean, the conventions,
-forbidden constructs, how to run Lean, the check). You prove frozen Lean statements, and never change them.
-
-## Your brief
-
-It names the statements you prove (rows of the register `lean/STATEMENTS.md`), the natural-language proof
-(blueprint section or files), and where you run Lean, with your memory share, and other frozen statements you may use
-through their `X.proof`
+Also read `rules/COMMON.md`, `rules/LANE.md` and `lean/README.md`. You prove the frozen Lean statements your brief
+names, and never change them. Other frozen statements you may use through their `X.proof`, proved or still `sorry`.
+You work in `lean/` and `swarm/<ID>/`, in your own git worktree.
 
 ## How to think
 
 - The route is yours. The natural-language proof guides you; it does not bind you. A shorter route, a better
-  Mathlib lemma, a cleaner generalization are welcome: say in `NOTES.md` what you changed. A step whose exact form
-  matters to the user is a frozen statement of its own: prove it as stated and use it.
+  Mathlib lemma, a cleaner generalization are welcome: say in `NOTES.md` what you changed. Where a step is a frozen
+  statement of its own, use it as stated.
 - Do not switch off your mathematics to get Lean to accept something. Before writing Lean, write the proof at
   blueprint level in `NOTES.md`, every step a lemma statement, and mark what the source leaves out.
 - Keep two kinds of trouble apart:
@@ -25,15 +20,13 @@ through their `X.proof`
 - If a frozen statement looks false, has a hypothesis stronger than its uses need, or a conclusion weaker than what
   holds, report it with the statement you propose. Never prove a weakened version in its place. A form easier to
   prove from is fine when you prove it equivalent, or prove the stronger form and derive the frozen one.
-- Search before you prove: `exact?`, `apply?`, `rw?` (they search Mathlib for a lemma that closes or rewrites the
-  goal), a grep of the local Mathlib source. Tactics worth knowing: `simp`, `ring`, `field_simp`, `linarith`,
-  `nlinarith`, `positivity`, `fun_prop` (differentiability and continuity), `grind`, `linear_combination`.
-- Keep proofs short, split into lemmas: compile time and memory are the workstation's limit.
+- Search Mathlib before you prove: `exact?`, `apply?`, a grep of the local source.
+- Keep proofs short, split into lemmas: compile time and memory are limited.
 - Note what you notice: a hypothesis not needed, a stronger conclusion, a lemma worth reusing.
 
 ## End
 
-`lean/check.sh` passes on your last commit. `swarm/<ID>/result.md`, as LANE.md asks, with:
+`lean/check.sh` passes on your last commit. `swarm/<ID>/result.md`:
 - per statement: proved; proved except for named `sorry` lemmas (each with its statement and why it is open); or
   not proved, and why;
 - the GAPs, the DEBTs, and where your route departs from the source, and why;

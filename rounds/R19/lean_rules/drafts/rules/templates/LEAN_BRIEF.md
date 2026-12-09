@@ -1,6 +1,6 @@
 # Brief template: Lean lane
 
-The orchestrator fills in the brackets and writes the result to `swarm/<ID>/BRIEF.md`; no brief writer is needed.
+The orchestrator fills in the brackets and writes the result to `swarm/<ID>/BRIEF.md`.
 
 ---
 
@@ -8,13 +8,11 @@ The orchestrator fills in the brackets and writes the result to `swarm/<ID>/BRIE
 
 **Rules:** `rules/lean/<STATEMENT_LANE | PROOF_LANE>.md`.
 
-**Files:** <rows of `lean/STATEMENTS.md`: Lean name, file, natural-language source (file, section, graph id),
-review tier with the user's mark>.
-<Proof lane: the natural-language proof (blueprint section or files).>
+**Statements:** <for each: Lean name, file, natural-language source (file, section, graph id), careful or light>.
+<Proof lane: the natural-language proof (blueprint section or files); the frozen statements it may use.>
 
-**Decisions already taken:** <the user's choices that bear on these statements, with dates>.
+**Decisions already taken:** <the user's choices that bear on these statements>.
 
 **Small proofs:** <none | witnesses | as listed>.
 
-**Setup:** cores <a-b>, <workstation, memory share <n> GB | cluster job>, worktree or branch <name>, time limit
-<hours> from <start>.
+**Setup:** cores <a-b>, memory <n> GB, worktree <path>, time limit <hours> from <start>.

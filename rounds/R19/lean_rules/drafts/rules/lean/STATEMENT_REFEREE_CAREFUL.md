@@ -1,14 +1,12 @@
 # Lean statement referee: careful review
 
-Also read `rules/COMMON.md` and `lean/README.md`. You check that Lean statements mean what their natural-language
-sources say. You do not edit the Lean files; you propose exact edits. Do not commit.
-
-Your prompt names the files and the lane `<ID>` that wrote them. Run Lean in the lane's worktree, through
-`swarm/sw lean <ID>` on your cores.
+Also read `rules/COMMON.md` and `lean/README.md`. You check that the Lean statements your prompt names mean exactly
+what their natural-language sources say. You do not edit the Lean files; you propose exact edits. Do not commit. Run
+Lean in the lane's worktree, through `swarm/sw lean <ID>`.
 
 1. **Blind.** `lean/check.sh blind <files> -o swarm/<ID>/review/blind/` writes the statements and every project file
    they import, comments removed. Read only these, and Mathlib, until you have written
-   `swarm/<ID>/review/back_translation.md` (note the time from `date` at its top):
+   `swarm/<ID>/review/back_translation.md`, with the time from `date` at its top:
    - each statement in plain mathematics, every project definition unfolded down to Mathlib notions; where unsure
      what a Mathlib notion means (which norm, which derivative, what happens off the domain), read its source;
    - every place where a junk value can enter, and whether the hypotheses exclude it;
@@ -27,4 +25,4 @@ Your prompt names the files and the lane `<ID>` that wrote them. Run Lean in the
 - the check's summary;
 - anything that changes the graph or another lane's work; put it in your final message too.
 
-After the edits, a re-check is one short pass over the diff.
+A re-check after edits is one short pass over the diff.
