@@ -1,4 +1,4 @@
-STATUS 13:34 | now: texts and result.md brought up to date with the proved witnesses; reread of the statements with the sources hidden | since last: Bridge_witness and Level2_witness proved in Lean (profile of the witness field by the inverse function theorem); check.sh passes; only QZero_witness (helical, Bessel) is unproved | next: Level 2 checked in Lean on the witness (h_F = 1), if time allows; final result.md
+STATUS 13:42 | now: last reread of texts, statements and result.md; final check | since last: Level 2 and the components t, c, d, a of the bridge proved in Lean on the example (lemmas, used by no statement); texts and result.md updated; check.sh passes | next: hand back
 
 # Notes of M171 (for a fresh agent)
 
