@@ -104,6 +104,17 @@ the kernel cost of integer determinants and resultants (M153's Rel steps), which
 `List.rec` style and the instance-path lesson above apply. Reduction mod p is already this soundness at
 `A = ZMod p`.
 
+## What failed, what is open, what next
+
+- Failed (scope: `ChartRing`, Lean 4 kernel, this Mathlib): algebra with large numerals on terms whose instance
+  paths differ (section 3). Not a soundness issue; avoided by the generic lemma.
+- Evidence: every result above is a Lean proof checked by `lean/check.sh` (kernel); the data are reproducible from
+  the generators (register rows give command and sha256). No unfinished runs, no cluster requests.
+- Next, in order of value: (1) A2-A4 of Theorem A by the same template with `checkDeriv` for D R1, D R2 (each
+  identity about 1-2 h of a lane once the derivative data are generated; the δ hypotheses are met as in
+  `QS.CertDeriv_witness_chart`); (2) the row layer as chunked theorems (M167-c), which this format now supports
+  without change; (3) M167-b's determinant checker, whose cost is the open question.
+
 ## Files
 
 `swarm/M169/design.md`, `NOTES.md`, `result.md`; `lean/statements/CertSound.md`, `CertA1.md`;
