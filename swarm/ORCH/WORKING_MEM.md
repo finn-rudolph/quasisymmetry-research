@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 17:54.
+10:26 on 272597c. Written 9 Dec 18:00.
 
 ## Aim of round 19
 
@@ -11,28 +11,32 @@ independent lanes never get it.
 
 ## Running and waiting
 
-- **M173** RUNNING since 17:04 (Opus xhigh, Agent tool, background; Lean pilot P2/P3 = S5's C3: kernel cost of
-  determinants and resultants, kinds 7-8; measurement, writes only `swarm/M173/`, no worktree; cores 4-7, 3 h,
-  cluster open; 6 GB, cut to 3 GB locally at 17:17 for the statement lanes, larger runs to the cluster: its requests
-  need the user's `! ssh engaging true` when access is denied). Request p2_big SUBMITTED 17:54: jobs 32445039,
-  32445040, 32445041, 32445044 (`JOBS.md`); when they end: `cluster_out.py M173/p2_big <jobs>`, tell M173 (INBOX). At its end: referee (`rules/REFEREE.md`), tell the
-  user; its format recommendation feeds track C (kinds 7, 8).
-- **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as proposed):
-  M174 K2 (Fable, cores 8-11, 2 GB, 4 h from 17:20), M175 H (Fable, cores 12-15, 2 GB, 4 h from 17:20). X95 K3
-  (Astra) ENDED 17:43; its light referee (Opus) RUNNING from 17:44, cores 0-1, 2 GB; then merge and freeze. Worktrees `~/Code/mhd_wt/<ID>`.
-  At each end: referee per tier (M174, M175 careful for b3997828, 9229f3d5, light for the rest; X95 light), freeze.
-- **Queue** (4-lane limit, 9 GB): M176 (K4's research lane, the user's go) has X95's slot: its brief writer RUNNING from
-  17:44 (Opus, cores 2-3, 1 GB); read the brief critically, then launch (Opus, 3 h). Next: X96 C2 (`EightRowsAreFour`, data #8; Astra, light; after M173 for memory);
-  X97 `QS.TopInputs` (Astra, light; before C2 if a slot frees before M173 ends); K4's statements after M176; the checkers for kinds 10, 11 after M174 and X95 freeze `Places` and
-  `TStarGradings` (their conclusions use them); kind 12 needs a fan format (a design lane); kinds 7, 8 after M173.
+- **M173** RUNNING since 17:04 (Opus xhigh, Agent tool; Lean pilot P2/P3 = S5's C3: kernel cost of determinants and
+  resultants, kinds 7-8; writes only `swarm/M173/`; cores 4-7, 3 h; 3 GB locally since 17:17, larger runs on the
+  cluster). Request p2_big SUBMITTED 17:54: jobs 32445039, 32445040, 32445041, 32445044 (`JOBS.md`); when they end:
+  `cluster_out.py M173/p2_big <jobs>`, tell M173 (INBOX). At its end: referee (`rules/REFEREE.md`), tell the user;
+  its format recommendation feeds track C (kinds 7, 8).
+- **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as
+  proposed). Worktrees `~/Code/mhd_wt/<ID>`. At each end: referee per tier, merge, freeze.
+  - M174 K2 RUNNING (Fable, cores 8-11, 2 GB, 4 h from 17:20): careful for b3997828, light for the rest. Told
+    (INBOX 17:58) to say in result.md whether its curve leaves carry over to germs (for M176).
+  - M175 H RUNNING (Fable, cores 12-15, 2 GB, 4 h from 17:20): careful for 9229f3d5, light for the rest.
+  - X95 K3 ENDED 17:43; its light referee (Opus) RUNNING from 17:44, cores 0-1, 2 GB.
+- **M176** RUNNING since 17:58 (K4's research lane, the user's go; Opus, cores 2-3, 1 GB, 3 h; the brief writer
+  found only b400eeac to restate, 5(b3) off the route). May flag `FOR K2` (the curve leaves in germ form). At its
+  end: referee (`rules/REFEREE.md`); then K4's statements.
+- **Queue** (4-lane limit, 9 GB): X97 `QS.TopInputs` (Astra, light) at the next free slot; X96 C2
+  (`EightRowsAreFour`, data #8; Astra, light) after M173 (memory); the checkers for kinds 10, 11 after M174 and X95
+  freeze `Places` and `TStarGradings` (their conclusions use them); kind 12 needs a fan format (a design lane);
+  kinds 7, 8 after M173.
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
 - **Cores:** 0-1 X95's referee; 2-3 M176; 4-7 M173; 8-11 M174; 12-15 M175; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173 3, M174 2, M175 2, X95's referee 2, M176 1 (10 for the referee's short run). A statement file checks in
-  1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173 3, M174 2, M175 2, X95's referee 2, M176 1 (10 for the referee's short run). A statement file
+  checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
 ## Open for the user
 
