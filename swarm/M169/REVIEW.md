@@ -1,4 +1,4 @@
-Last updated 2026-12-09 13:23 EST (re-check appended) by the careful statement referee of M169 (Claude Opus 5.5, cores 8-11, 4 GB)
+Last updated 2026-12-09 13:50 EST (re-checks appended) by the careful statement referee of M169 (Claude Opus 5.5, cores 8-11, 4 GB)
 
 # M169 review: the statements of the certificate checker
 
@@ -308,3 +308,25 @@ that all 45 Cert modules were rebuilt and kernel-checked here (`QS.Proofs.CertA1
 all 17 M169 `X.proof` proved, `QS.CertA1.proof` included. (At ab7a432 the check reused the lane's built files.
 This run rebuilt every Cert module of ab7a432 too; of those, only `QS/Data/CertWitness.lean` changed since, by
 the added `ctl_carry`.)
+
+## Re-check 2 (9 Dec 13:50 EST): 7537351..0caf34c, the table R4 in a file of its own (A4, option b)
+
+Diff read: `git diff 7537351 0caf34c -- lean/` (no change to `lean/` after 0caf34c up to the lane's last commit
+427169e). New evidence: `review/check_0caf34c.txt`, `review/regen3/`, `review/a1_check.py` now reading
+`CertA1Table.lean` (rerun: `a1_check.txt`, all PASS).
+
+1. **The diff.** `QS.CertA1`: only the import (`QS.Data.CertA1` → `QS.Data.CertA1Table`) and the file named in the
+   docstring change; the body is unchanged, and the table keeps its name `QS.Cert.A1.R4_H13`. The table is the same
+   text: the block `R4_H13_terms0` … `def R4_H13 : TStar.TermTable … chunks := […]` of the old `CertA1.lean` and
+   of the new `CertA1Table.lean` are identical strings (522 575 characters); it is gone from `CertA1.lean`, whose
+   43 remaining definitions (`X4` and its chunks, `q4`, `q3`, `q1`, `q0`, `a1`) are unchanged. The proof only
+   gains `import QS.Data.CertA1`. `CertA1.md` names the new file. Register: `CertA1Table.lean` careful (enters
+   `QS.CertA1`; to be frozen with it), `CertA1.lean` light (check data), `CertA1Rows.lean` unchanged: right.
+   Still **FAITHFUL**; A4 resolved.
+2. **The data.** `cert_a1.py` at 0caf34c, through a copy (outputs redirected): `CertA1Table.lean` `b6fa6df4…a804d7`,
+   `CertA1.lean` `efc98510…2bf2d9`, `CertA1Rows.lean` `28f858fa…3a06af4`: all three equal to the lane's files and to
+   the register rows. The table equals the row `R4_H13` of `rows_chart.txt` term by term (`a1_check.txt`).
+3. **The check** on a clean export of 0caf34c, `SW_MEM_GB=5`, every `Cert*` build artifact deleted first (all 46
+   Cert modules rebuilt and kernel-checked here; `QS.Proofs.CertA1` 36 s): **PASS**. 40 rows, 15 frozen, hashes
+   match; 0 forbidden constructs; build exit 0, `sorry` only in the frozen `QS.N.proof` and `QS.TStar4.proof`;
+   1366 declarations, axioms only `propext`, `Classical.choice`, `Quot.sound`; all 17 M169 `X.proof` proved.

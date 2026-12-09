@@ -1,4 +1,4 @@
-"""Referee check (re-check of M169, 9 Dec): the table R4_H13 of lean/QS/Data/CertA1.lean is the row R4_H13 of
+"""Referee check (re-checks of M169, 9 Dec): the table R4_H13 of lean/QS/Data/CertA1Table.lean is the row R4_H13 of
 swarm/M146/attach/rows/rows_chart.txt (scale times numerator, word by word decoded); X91's frozen R0_Xi, R1_W12,
 R3_H04 likewise. Own word decoder; the Singular-syntax parser of swarm/M167/review/decode_check.py (not laurent.py).
 
@@ -61,7 +61,7 @@ def value(tab):
 
 rows_txt = (ROOT / "swarm/M146/attach/rows/rows_chart.txt").read_text()
 rows = {m.group(1): dc.parse_poly(m.group(2)) for m in re.finditer(r"poly (\w+)\s*=\s*([^;]*);", rows_txt)}
-a1 = tables((ROOT / "lean/QS/Data/CertA1.lean").read_text())
+a1 = tables((ROOT / "lean/QS/Data/CertA1Table.lean").read_text())  # since 0caf34c (review A4); before: CertA1.lean
 x91 = tables((ROOT / "lean/QS/Data/TStar4.lean").read_text())
 ok = True
 for name, tab in [("R4_H13", a1["R4_H13"]), ("R0_Xi", x91["R0_Xi"]), ("R1_W12", x91["R1_W12"]),
