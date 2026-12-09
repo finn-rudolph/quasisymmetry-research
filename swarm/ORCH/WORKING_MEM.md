@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 13:20.
+10:26 on 272597c. Written 9 Dec 13:49.
 
 ## Aim of round 19
 
@@ -31,11 +31,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   check `head -1 ~/Code/mhd_wt/M17*/swarm/M17*/NOTES.md`; a `MEMORY:` status goes to the user at once. At each end:
   careful referee (Opus) per `rules/lean/STATEMENT_REFEREE_CAREFUL.md`. M171's defs #2-5 need the user's freeze
   before tomorrow's track M.
-- **M169** RUNNING since 12:21 (Opus xhigh, background agent, cores 8-11, 6 GB, 6 h; worktree `~/Code/mhd_wt/M169`,
-  `.venv` linked there for `sw run`): the certificate format, checker, soundness, X91 bridge, first certificate A1.
-  12:48: the three soundness statements PROVED, 7 witnesses, check passes; careful referee done 13:03: all
-  FAITHFUL; E1, E2 (chart witnesses) + E3, E5, E6 sent 13:05 (INBOX). When the status says `review edits applied`:
-  resume the referee (SendMessage) for one short pass over the diff. A1-A3 asked of the user. Lane now on stage 4 (A1 in ChartRing). Told 12:33 that S5's `certificates.md` is ready (INBOX in the worktree).
+- **M169** ENDED 13:47 (branch M169 at 427169e): format, checkers, soundness proved, CertA1 proved; referee FAITHFUL
+  twice; the lane applied A4 (b) itself (R4_H13 in `QS/Data/CertA1Table.lean`): last referee pass from 13:49 over
+  7537351..0caf34c, then merge (commit REVIEW files on the branch first). Asked the user: A4 confirm; freeze.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
