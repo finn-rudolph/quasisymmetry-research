@@ -1,0 +1,46 @@
+type checking took 403s
+process pre-definitions took 175ms
+type checking took 2.15s
+elaboration took 116ms
+'M167.A1w50_kernelrec_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 0.896ms
+	compilation (IR) 0.0571ms
+	compilation (LCNF base) 0.691ms
+	compilation (LCNF impure) 0.273ms
+	compilation (LCNF mono) 0.367ms
+	elaboration 8.18s
+	fix level params 4.98ms
+	instantiate metavars 1.27ms
+	let-to-have transformation 122ms
+	linting 467ms
+	parsing 915ms
+	process pre-definitions 323ms
+	share common exprs 86.2ms
+	tactic execution 1.76ms
+	type checking 405s
+	typeclass inference 1.5ms
+	Command being timed: "lake env lean ~
+	User time (seconds): 401.96
+	System time (seconds): 13.49
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:19.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 51358288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 15295
+	Minor (reclaiming a frame) page faults: 173892
+	Voluntary context switches: 63310
+	Involuntary context switches: 6586
+	Swaps: 0
+	File system inputs: 1831536
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

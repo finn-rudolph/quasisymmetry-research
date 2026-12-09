@@ -67,3 +67,9 @@
 ## 00:51, from the orchestrator: kernel_big3 submitted
 
 - Job 32338843 (360 GB, 6 h), queued.
+
+## 01:07, from the orchestrator: kernel_big3 passed
+
+- A1w50_kernelrec, exit 0, axioms [propext]: type checking 403 s (control 2.2 s), peak 51.4 GB, wall 7.3 min. Log
+  `rounds/R19/cluster_out/M167_kernel_big3/A1w50_kernelrec_lean.txt`.
+- A1L3_ring (infix, 32332400) still runs (61 min). I cancel it at your word; otherwise it runs to 8 h.
