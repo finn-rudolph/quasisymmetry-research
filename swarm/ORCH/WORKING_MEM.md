@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 22:50.
+10:26 on 272597c. Written 8 Dec 23:11.
 
 ## Aim of round 19
 
@@ -31,20 +31,17 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   the reviewed statements checked in Lean. Re-check 22:26 (REVIEW_2.md, committed in the worktree, ebe2958): all
   four FAITHFUL, no edits. The user (8 Dec, night) reviews `QS.N` and its definitions after sleeping: leave X90 unmerged in
   its worktree; then the user's go to freeze the seven careful rows (CircularFields light, not frozen) and merge.
-- **X91** (Lean statement lane: (T*_4) in ideal form at δ h_F ≠ 0, careful; the four rows and D as generated data from
-  `swarm/M146/attach/rows/`; witnesses J proper and rows alone not forcing D = 0) RUNNING since 22:34, Astra xhigh,
-  cores 4-7, 6 GB scope, 5 h (until 03:34 plus grace), max 3 turns; worktree `~/Code/mhd_wt/X91`, branch X91 from
-  9aae7a7 (without X90: (T*_4) uses no geometric definitions). At its end: careful referee (Opus), merge after
-  X90 (register rows may conflict trivially).
-- **Next lane after X91** (the user, 22:45: launch without asking once X91 is done): Lean pilot P1 (`rounds/R19/LANES.md`,
-  S4-2): kernel against native_decide on polynomial identities of 10^2-10^4 terms (Theorem A's four identities,
-  M145's (16), R_7 chart against jet); Opus xhigh, 6 GB, 4 h, Lean brief (no brief writer) after reading X91's data
-  format; ID M167. Brief written 22:50 (`swarm/M167/BRIEF.md`, precise references; the user asked for that): inputs M152
-  static_M148_prop2, Theorem A's four identities, R_7 chart vs jet, (16) optional; methods kernel reflection,
-  native_decide, ring; negative controls; pilot files in `swarm/M167/pilot/`, run as `swarm/sw lean M167 lake lean
-  ../swarm/M167/pilot/<f>.lean` (tested); cores 8-11, 6 GB, 4 h; the cluster allowed (the user), but Lean is not
-  installed there (8 Dec: no elan, no Mathlib cache): asked the user who installs it. Launch: Agent tool, opus xhigh,
-  prompt as HOWTO's repository lane, after X91 ends (before its review is fine).
+- **X91** ((T*_4), careful) ENDED 23:02 (28 min), worktree `~/Code/mhd_wt/X91`, branch X91 at b202873: `QS.TStar4` on
+  the quotient presentation, data from `lean/gen/tstar4.py`, witnesses proved; module system used (X90 does not:
+  a convention for the user). Check PASS (mine, 749 declarations). Careful referee (Opus xhigh, cores 4-7) running
+  since 23:11. Then: freeze on FAITHFUL (careful, the user's tier) and merge after X90.
+- **M167** (Lean pilot P1) RUNNING since 23:11, Opus xhigh (Agent tool, `swarm/.state/M167.agent`), cores 8-11, 4 h
+  (until 03:11), brief `swarm/M167/BRIEF.md`; cluster through requests. Tell it in its INBOX when the cluster's
+  Lean install is confirmed.
+- **Cluster Lean** (the user, 8 Dec, night: install now): elan, Lean v4.36.0 in the cluster home; `lake exe cache get`
+  failed (Lean's bundled clang needs glibc 2.29, Rocky 8.10 has 2.28), so the workstation's cache binary (glibc
+  2.17) was copied and runs through `lake env`; two accidental source builds of Mathlib stopped by PID (partial
+  build files left in the home; `cache get!` overwrites them; `cluster_rm.sh` covers only scratch and pool).
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
@@ -123,4 +120,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M167 (Claude), X92 (Codex), S5 (strategy agents), Q4 (checking agents).
+- Next free IDs: M168 (Claude), X92 (Codex), S5 (strategy agents), Q4 (checking agents).

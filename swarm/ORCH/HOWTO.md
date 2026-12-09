@@ -201,6 +201,11 @@ Details and limits: `rules/CLUSTER.md`.
   where agents' scratchpads are, is tmpfs, so the copy there would be real and take 6.9 GB of RAM. Then
   `swarm/sw lean <ID> lake build` builds only the lane's files. A fresh clone elsewhere (the cluster):
   `cd lean && lake exe cache get`.
+- **Cluster** (installed 8 Dec on the user's go, on the login node, `~/lean/mathlib_base/install_log.txt` there): elan
+  in `~/.elan` (no change to shell startup files: `export PATH=$HOME/.elan/bin:$PATH`), Lean v4.36.0, base project
+  `~/lean/mathlib_base` (the local base's `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`, `MathlibBase.lean`;
+  Mathlib v4.36.0 with its cache). A project there gets its packages by `lake exe cache get` in a clone (cluster home
+  is NFS: no reflinks).
 - **The check:** `swarm/sw lean <ID> lean/check.sh` (exit 0 pass, 1 fail, 3 unfinished); `--comparator
   [--paranoid]` at milestones (`lean/comparator.json`, written when the top theorem exists); `blind <files> -o <dir>`
   for a careful review; `selftest` after any change to the check (14 planted cases in `lean/check_tests/`, 70 s

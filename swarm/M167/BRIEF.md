@@ -73,8 +73,10 @@ and 10⁵ for an identity you construct if 10⁴ passes.
   importing only Mathlib modules.
 - Workstation: cores 8-11, `SW_MEM_GB` up to 6, `SW_TIMEOUT` up to 3600.
 - Cluster: allowed, through requests (`rules/LANE.md`, Cluster), for runs above 6 GB or an hour, e.g. the 10⁵ case.
-  Lean is not installed on the cluster yet: write the request with the exact commands and files; the orchestrator
-  sets it up.
+  Lean v4.36.0 with Mathlib v4.36.0 is being installed in the cluster home (`swarm/ORCH/HOWTO.md`, Lean, Cluster;
+  the orchestrator confirms in your `INBOX.md`). Lean's C compiler does not run there (old glibc): elaboration and
+  the kernel do; whether `native_decide` does there is part of what you find out. Write each request with the
+  exact commands and files.
 
 ## Result
 
