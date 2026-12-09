@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 12:49.
+10:26 on 272597c. Written 9 Dec 12:56.
 
 ## Aim of round 19
 
@@ -31,8 +31,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   before tomorrow's track M.
 - **M169** RUNNING since 12:21 (Opus xhigh, background agent, cores 8-11, 6 GB, 6 h; worktree `~/Code/mhd_wt/M169`,
   `.venv` linked there for `sw run`): the certificate format, checker, soundness, X91 bridge, first certificate A1.
-  Its NOTES.md is in the worktree (the watcher cannot see it). When its status line says the statements build:
-  careful referee (Opus) on them. Told 12:33 that S5's `certificates.md` is ready (INBOX in the worktree).
+  12:48: the three soundness statements PROVED, 7 witnesses, check passes; careful referee (Opus) on the
+  statements at ab7a432 since 12:55 (same cores, 4 GB, 2 h; INBOX told the lane). Lane now on stage 4 (A1 in ChartRing). Told 12:33 that S5's `certificates.md` is ready (INBOX in the worktree).
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
