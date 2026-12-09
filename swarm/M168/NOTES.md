@@ -1,4 +1,4 @@
-STATUS 10:07 | now: witness proofs (shared lemmas first) | since last: N.md committed first; Defs/{Space,Curves,Pairs}.lean and the four statements written, check PASS, committed | next: prove N_witness_pair, then the two elliptic witnesses; result.md
+STATUS 10:16 | now: small lemmas on the definitions, then result.md | since last: all three witnesses proved in Lean (QS/Proofs/N_witness_*.lean), check PASS, committed | next: result.md, final check, sync
 
 # M168 notes
 
