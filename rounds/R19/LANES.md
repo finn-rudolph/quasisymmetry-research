@@ -61,7 +61,11 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   "ends" story as introduction; the user and the orchestrator (8 Dec): start as statements and dependencies, proof texts
   per node when it is formalized. [`rounds/R19/strategy/strategy.tex` Sec. 5]
 - S4-2 = M153-b. **Lean pilots** (S4 FU2): P1 (Theorem A's identities, kernel against native_decide), P2, P3, the
-  calibration pilot (F1); needs a Lean toolchain (the user's call). [`swarm/M153/scoping.tex` Sec. 3.4; S4 Sec. 4-5]
+  calibration pilot (F1). [`swarm/M153/scoping.tex` Sec. 3.4 and "Pilot measurements"; S4 Sec. 4-5]
+  **P1 scheduled** (the user, 8 Dec 22:45): as the next lane once X91 has ended, launched without asking (the user's go
+  given). Opus xhigh, about 6 GB, 4 h; reuse X91's generator and data format; 10^2-10^4 terms on the workstation,
+  10^5 later on the cluster. native_decide only in the pilot's own files outside `lean/QS/` (the comparison is the
+  pilot's purpose). P2, P3 only after P1's result; the calibration pilot not now.
 - S4-4. **The trust base in four rows** (S4 FU4): which rows each certificate of the minimal route uses; re-close
   those using H13, H22, H31, H40 with R_0..R_3, DR_1, DR_2; the hierarchy around (DI). Opus, 3 h. [S4 Sec. 5]
 - S4-5. **(T*_3)** [bb93df15] (S4 FU5): the curve leaves with rows 0-8 (alt. 3's first exponent, alt1_R1 over Q,

@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 22:35.
+10:26 on 272597c. Written 8 Dec 22:45.
 
 ## Aim of round 19
 
@@ -36,6 +36,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   cores 4-7, 6 GB scope, 5 h (until 03:34 plus grace), max 3 turns; worktree `~/Code/mhd_wt/X91`, branch X91 from
   9aae7a7 (without X90: (T*_4) uses no geometric definitions). At its end: careful referee (Opus), merge after
   X90 (register rows may conflict trivially).
+- **Next lane after X91** (the user, 22:45: launch without asking once X91 is done): Lean pilot P1 (`rounds/R19/LANES.md`,
+  S4-2): kernel against native_decide on polynomial identities of 10^2-10^4 terms (Theorem A's four identities,
+  M145's (16), R_7 chart against jet); Opus xhigh, 6 GB, 4 h, Lean brief (no brief writer) after reading X91's data
+  format; ID M167. native_decide only in pilot files outside `lean/QS/`.
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
