@@ -1,4 +1,4 @@
-Last updated 2026-12-09 10:43 by the orchestrator
+Last updated 2026-12-09 10:45 by the orchestrator
 
 # Round 19: lanes
 
@@ -16,6 +16,7 @@ hung on a killed run and on `pgrep -f`; stopped by PID 09:48): `strategy.tex` (9
 simplification in sight, formalize now (blueprint, Lean pilots, (N) from axioms (T*_4), the hierarchy bridge, Q = 0,
 C^6); Lean 65-156k lines, 3-16 person-years; names (T*_4) (proved on U) and (T*_3) [bb93df15] (open); follow-ups
 S4-1 to S4-6 below. Usage: 167k tokens, 123 tools, 65 min.
+**Q4** (the user, 9 Dec, before the freeze of (N)): checking agent: is `lean/statements/N.md` what physicists care about, within the vacuum scope (hypotheses too strong or different from the literature's, the conclusion physicists ask)? Papers in `refs/`, online search allowed; reports to the orchestrator only (no files), its assessment shown to the user. Opus xhigh, started 10:45, cores 4-7 for small checks.
 **Lean rule writer** (the user, 8 Dec 19:33): assesses the user's proposed Lean rules (statement and proof lanes and
 referees) per `rounds/R19/lean_rules/PROMPT.md`, output `rounds/R19/lean_rules/ASSESSMENT.md`. Opus xhigh, cores 0-7,
 no `import Mathlib` (memory). ENDED 19:44: `ASSESSMENT.md`: the four roles are right; review in two tiers (full blind
@@ -90,7 +91,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M169 (Claude), X93 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M169 (Claude), X93 (Codex), Q5 (checking agents). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
