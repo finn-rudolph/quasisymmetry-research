@@ -86,6 +86,19 @@ Not all agents need to be lanes and have a lane number assigned. The user tells 
 are strategy panels, where different models develop ideas how to proceed, or independent agents assessing some
 aspects of the project.
 
+## Lean lanes
+
+Rules: `rules/lean/`; conventions and the check: `lean/README.md`; commands: `HOWTO.md`, Lean.
+
+- Briefs from `rules/templates/LEAN_BRIEF.md`, without a brief writer. A statement and its proof come from different
+  lanes.
+- Careful reviews (Opus) for (N), its definitions and the statements the user marks; ask the user about a statement
+  that will stay an assumption of the final theorem. Light reviews, in batches, for the rest. Skip the proof referee
+  when the check passes, no new `sorry` lemma is left and the lane reports no GAP.
+- The register `lean/STATEMENTS.md` is yours. On FAITHFUL, write the file's sha256 into its row; for (N) only with
+  the user's go. A frozen careful row is reopened only with the user's go.
+- Merge a Lean lane's worktree only when `lean/check.sh` passes and no frozen file changed.
+
 ## A round's life
 
 - A round ends at a merge point. You or the user propose it; you agree on it. No schedule.

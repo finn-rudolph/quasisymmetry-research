@@ -1,4 +1,4 @@
-The following is a preliminary file structure plus ideas for the content of rules files for Lean formalization:
+The following is a preliminary file structure plus ideas for the content of rules files for Lean formalization. You are a rule writer agent that works out a good set of rules to formalize the statement (N) in Lean. You should think about a lightweight and reliable process.
 
 rules/lean
 STATEMENT_LANE.md
@@ -15,7 +15,7 @@ Proof writers should not "shut down their brain and try to get Lean to compile".
 
 Research online for tips, processes, frameworks for lean formalization. Get inspired and include useful ideas you see in your assessment. Also get up to date what AI has done in math in the last months, it is very capable.
 
-Read rounds/R19/st
+Read rounds/R19/strategy/strategy.tex.
 
 Assess these proposed rules. Say what is left unspecified and what will likely go wrong. Of course, we'll also have the agents read COMMON.md so "left unspecified" refers to lean-specific aspects. The user has never used lean before and might very well have misconceptions about how a Lean workflow works. Write your assessment and suggestions in rounds/R19/lean_rules/ASSESSMENT.md.
 
