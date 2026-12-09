@@ -1,0 +1,42 @@
+../scratch/M173/gen/micro.lean:12:55: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+../scratch/M173/gen/micro.lean:13:57: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+../scratch/M173/gen/micro.lean:14:67: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+../scratch/M173/gen/micro.lean:15:55: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+cumulative profiling times:
+	attribute application 0.0386ms
+	elaboration 5.25ms
+	fix level params 0.0551ms
+	instantiate metavars 0.031ms
+	let-to-have transformation 0.0272ms
+	linting 1.12ms
+	parsing 1.24ms
+	process pre-definitions 0.643ms
+	share common exprs 0.223ms
+	tactic execution 0.8ms
+	type checking 136ms
+	typeclass inference 1.43ms
+Command exited with non-zero status 1
+	Command being timed: "lean ../scratch/M173/gen/micro.lean"
+	User time (seconds): 0.66
+	System time (seconds): 0.08
+	Percent of CPU this job got: 113%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 568360
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 29152
+	Voluntary context switches: 107
+	Involuntary context switches: 38
+	Swaps: 0
+	File system inputs: 8800
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit 1
