@@ -1,4 +1,4 @@
-Last updated 2026-12-08 19:46 by the orchestrator
+Last updated 2026-12-08 19:54 by the orchestrator
 
 # Round 19: lanes
 
@@ -24,6 +24,10 @@ assumptions that stay, the data; one light pass for nodes that will be proved); 
 (`lake build`, `#print axioms`, `lake comparator`); witnesses against a vacuous (N); `Defs` first in one lane; the
 composition statement in R19; a memory-capped `sw lean`. Decisions for the user: which (N) (suggests M156's C^6
 one-point form), eight-row (T*) or (T*_4), witness proofs in R19. Usage: 188k tokens, 52 tools, 10 min.
+The user (19:53): (N) and its definitions get very careful reviews; for every other statement the user says whether
+it wants one (e.g. the loop identity, (T)); Lean agents may run in 12 h cluster jobs on mit_normal. **Lean rules
+author** (the user, 19:53): drafts of the Lean rule files and the Lean project's README in
+`rounds/R19/lean_rules/drafts/`. Opus xhigh, cores 0-7. Running since 19:53.
 
 ## Open items carried over
 
