@@ -14,7 +14,7 @@ review tier with the user's mark>.
 
 **Decisions already taken:** <the user's choices that bear on these statements, with dates>.
 
-**Small proofs:** <none | witnesses | as listed>. <Statement lanes never prove the statements they write.>
+**Small proofs:** <none | witnesses | as listed>.
 
-**Setup:** model <model>, cores <a-b>, <workstation, memory share <n> GB | cluster job on mit_normal>, worktree or
-branch <name>, time limit <hours> from <start>.
+**Setup:** cores <a-b>, <workstation, memory share <n> GB | cluster job>, worktree or branch <name>, time limit
+<hours> from <start>.

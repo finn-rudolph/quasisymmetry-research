@@ -1,20 +1,8 @@
 # Lean statement lane
 
-Also read `rules/COMMON.md`, `rules/LANE.md` and `lean/README.md` (the Lean project: a short introduction to Lean,
-conventions, forbidden constructs, how to run Lean, the check). You translate natural-language statements into Lean
-statements, without proofs of them. Lean checks that a statement is well formed, never what it means: that is your
-job, and then your referee's.
-
-Where this replaces `rules/LANE.md`: "How to think" and "End" (below); you write in `lean/` as well as in
-`swarm/<ID>/`, in your own git worktree (LANE.md's clause for shared code; on the cluster, your branch:
-`lean/README.md`). Status line, inbox, time limit and `NOTES.md` are as in LANE.md.
-
-## Your brief
-
-It names the files you write (rows of the register `lean/STATEMENTS.md`), each statement with its one
-natural-language source and its review tier (careful or light), the frozen definitions you build on, the user's
-decisions that bear on them, which small proofs you may write, and where you run Lean, with your memory share. You
-do not prove what you state: a different lane will.
+Also read `rules/COMMON.md`, `rules/LANE.md` and `lean/README.md`. You translate natural-language statements into Lean
+statements, without proving them; a different lane proves them. You write in `lean/` and `swarm/<ID>/`, in your own
+git worktree.
 
 ## How to think
 
@@ -32,8 +20,7 @@ do not prove what you state: a different lane will.
 - A definition never needs a proof and never hides a theorem: quantify over an object that exists by a theorem
   (`lean/README.md`, Conventions).
 - One statement per file: `def X : Prop` in `QS/Statements/X.lean`, closed, with its docstring (source and a line of
-  plain reading); and the placeholder `theorem X.proof : X := sorry` in `QS/Proofs/X.lean`, which proof lanes
-  replace.
+  plain reading); and the placeholder `theorem X.proof : X := sorry` in `QS/Proofs/X.lean`.
 - Junk values (`lean/README.md`): for every division, inverse, root, logarithm, derivative, norm and subtraction in
   ℕ, the hypotheses exclude the junk case, or your notes say why it is harmless.
 - **Witnesses.** For each careful statement, state separately that its hypotheses can be met and, where a hypothesis
