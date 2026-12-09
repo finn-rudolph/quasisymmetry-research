@@ -1,0 +1,74 @@
+float Gauss-Newton 0: max|r| = 6.471e-01
+float Gauss-Newton 1: max|r| = 2.152e-02
+float Gauss-Newton 2: max|r| = 1.804e-03
+float Gauss-Newton 3: max|r| = 1.720e-08
+Jacobian (75, 93): rank 59, smallest singular values [5.24417646e-15 4.55940010e-15 6.88607019e-16]
+mpmath polish 0: max|r| = 6.6547e-9
+mpmath polish 1: max|r| = 3.2844e-14
+mpmath polish 2: max|r| = 2.311e-20
+mpmath polish 3: max|r| = 1.7389e-27
+mpmath polish 4: max|r| = 3.428e-33
+mpmath polish 5: max|r| = 1.0031e-39
+final max|r| = 3.7343e-46
+== jet test: A1 + random harmonic perturbation (seed 1, eps 1e-06), polished; zero means < 1e-30
+  F(p0) - 1 = 2.06390968951723160573713242391658155532356155864764048844648e-56, G(p0) = 2.49988554039697599950457311065810060589806879215900510593224e-53, H(p0) = 9.75734342462204084411438149548355453796024920113535156790816e-53, W(p0) = -1.99993653451136510781791209296296907115415455718752841670304
+    ok   |B(p0)|^2 = 1 (normalized): |value| = 2.0639e-56
+    ok   (d/ds)^1 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 2.4999e-53
+    ok   (d/ds)^2 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 9.7573e-53
+    ok   (d/ds)^3 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 6.3498e-52
+    ok   (d/ds)^4 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 1.2392e-51
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 7.1517e-49
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 9.9439e-49
+  w0 = w(1,0) = -1.99993653451136510781791209296296907115415455718752922636212; h_F = 2.02786762970146758963522896177667230420666795545154476213413
+    ok   h(1, 0) = 0: |value| = 9.7532e-53
+    ok   h_G(1, 0) = 0 (M156 Prop. 7(b)): |value| = 6.1004e-53
+    ok   h_GG = omega_F (profile relation (D)): |value| = 4.6625e-51
+    ok   h_FG = h_F omega_G (profile relation (D)): |value| = 1.4744e-50
+    ok   w(1, 0) = W(p0): |value| = 8.0966e-52
+    ok   <T, e1> = 0 at p0: |value| = 6.6028e-62
+    ok   |e1| = 1 at p0: |value| = 7.7788e-62
+    ok   e2' = -<T', e2> T, coefficient of s^0: |value| = 1.2499e-53
+    ok   e2' = -<T', e2> T, coefficient of s^1: |value| = 4.8807e-53
+    ok   e2' = -<T', e2> T, coefficient of s^2: |value| = 1.775e-52
+    ok   e2' = -<T', e2> T, coefficient of s^3: |value| = 1.2766e-52
+  K(0) = (2.13312143931e-5) + (-1.00003891203) i, Q(0) = (-0.66663726353) + (0.249926244811) i, g(0) = (-0.499936236842) + (-1.33340998167) i
+  K'(0) = (-3.58565828338e-5) + (-9.42366625191e-5) i, Q'(0) = (-0.000234418674549) + (-0.000201410100344) i
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 4.0093e-52
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 2.9869e-51
+    ok   (L2) 4 Im(conj(K) g) = W(p0): |value| = 4.2338e-56
+    ok   delta = K conj(g) - conj(K) g  (= -i w0/2): |value| = 4.0481e-52
+  P.t(0) = (0.999922180035) + (0.0) i
+  P.c(0) = (0.666626600877) + (-0.249954683841) i
+  P.d(0) = (0.666626600877) + (0.249954683841) i
+  P.a(0) = (1.33334743399) + (-0.49994522488) i
+  P.u(0) = (0.000208998154473) + (0.000380483117491) i
+  P.v(0) = (0.000208998154473) + (-0.000380483117491) i
+  P.eta(0) = (0.0) + (0.000205272166127) i
+    ok   P' = D(P): component t: D(P(0)) - P'(0): |value| = 4.0475e-52
+    FAIL            component t: D(P(0)) alone: |value| = 0.00018845
+    ok   P' = D(P): component c: D(P(0)) - P'(0): |value| = 2.6984e-52
+    FAIL            component c: D(P(0)) alone: |value| = 0.00025235
+    ok   P' = D(P): component d: D(P(0)) - P'(0): |value| = 2.6984e-52
+    FAIL            component d: D(P(0)) alone: |value| = 0.00025235
+    ok   P' = D(P): component a: D(P(0)) - P'(0): |value| = 3.2862e-52
+    FAIL            component a: D(P(0)) alone: |value| = 0.00014288
+    ok   P' = D(P): component u: D(P(0)) - P'(0): |value| = 3.8077e-51
+    FAIL            component u: D(P(0)) alone: |value| = 0.00037919
+    ok   P' = D(P): component v: D(P(0)) - P'(0): |value| = 3.8077e-51
+    FAIL            component v: D(P(0)) alone: |value| = 0.00037919
+    ok   P' = D(P): component eta: D(P(0)) - P'(0): |value| = 1.3848e-50
+    FAIL            component eta: D(P(0)) alone: |value| = 0.0060331
+    ok   row R0_Xi at P(0): |value| = 4.1883e-48
+    FAIL row R1_W12 at P(0): |value| = 0.17939
+    FAIL row R2_W21 at P(0): |value| = 0.1794
+    FAIL row R3_H04 at P(0): |value| = 0.048266
+
+negative controls on this jet (the lane's controls, and eta changed inside D and the rows):
+  frame orientation         P' = D(P) fails in: t, c, d, a, u, v, eta; other failing checks: 2
+  Q conjugate               P' = D(P) fails in: t, c, d, a, u, v, eta; other failing checks: 4
+  delta sign                P' = D(P) fails in: t, c, d, a, u, v, eta; other failing checks: 1
+  W sign                    P' = D(P) fails in: t, c, d, a, u, v, eta; other failing checks: 2
+  G derivatives swapped     P' = D(P) fails in: u, v, eta; other failing checks: 2
+  u, v swapped              P' = D(P) fails in: c, d, u, v, eta; other failing checks: 0
+  -eta                      P' = D(P) fails in: u, v, eta; other failing checks: 0
+  2 eta                     P' = D(P) fails in: u, v, eta; other failing checks: 0

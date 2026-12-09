@@ -55,7 +55,7 @@ Since $\operatorname{curl}\mathbf B=0$, $M_{12}=M_{21}$ and $Q=\tfrac14(M_{11}-M
 **Profiles.** A *profile* of $\mathbf B$ is a triple $(U,h,w)$ of an open set $U\subset\mathbb R^3$ and two real functions $h,w$ of two real variables such that
 
 - $W\neq0$, $\ H=h(F,G)$ and $W=w(F,G)$ at every point of $U$;
-- $h$ and $w$ are $C^\infty$ at the point $(1,0)$, and $w(1,0)\neq0$.
+- $h$ and $w$ are $C^\infty$ at the point $(1,0)$ (for every $k$, $C^k$ on some neighbourhood of $(1,0)$, which may depend on $k$), and $w(1,0)\neq0$.
 
 On an arc $A\subset U$ as above $F=1$ and $G=0$, so $(1,0)$ is the value of $(F,G)$ on $A$. The first-order constant of the profile is $h_F=\partial_Fh(1,0)$, the derivative of $h$ in its first variable.
 

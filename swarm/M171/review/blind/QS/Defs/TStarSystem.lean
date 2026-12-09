@@ -1,0 +1,37 @@
+module
+
+public import QS.Data.TStar4
+public import QS.Defs.TStarChart
+
+@[expose] public section
+
+namespace QS.TStar
+
+def fieldTable : Coord → TermTable
+  | .t => Data.D_t
+  | .c => Data.D_c
+  | .d => Data.D_d
+  | .a => Data.D_a
+  | .u => Data.D_u
+  | .v => Data.D_v
+  | .eta => Data.D_e
+
+def rowTable : Fin 4 → TermTable := ![Data.R0_Xi, Data.R1_W12, Data.R2_W21, Data.R3_H04]
+
+noncomputable section
+
+def specialize (k : Constants ℂ) (s : TermTable) : Poly :=
+  s.eval (symbols (x .t) (x .c) (x .d) (x .a) (x .u) (x .v) (x .eta)
+    (xi 0) (xi 1) (xi 2) MvPolynomial.C k)
+
+def field (k : Constants ℂ) (i : Coord) : Poly := specialize k (fieldTable i)
+
+def D (k : Constants ℂ) : Derivation ℂ ChartRing ChartRing := chartDerivation (field k)
+
+def row (k : Constants ℂ) (j : Fin 4) : ChartRing := proj (specialize k (rowTable j))
+
+def J (k : Constants ℂ) : Ideal ChartRing :=
+  Ideal.span (Set.range fun nj : ℕ × Fin 4 => (D k)^[nj.1] (row k nj.2))
+
+end
+end QS.TStar

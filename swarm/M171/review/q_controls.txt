@@ -1,0 +1,11 @@
+  None                                          detected on: NONE
+  Q -> -Q                                       detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  Q -> 2Q                                       detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  Q -> Q/2                                      detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  Q -> iQ                                       detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  Q -> -conj(Q)                                 detected on: A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  Q from M12 only (no symmetrization, /2)       detected on: NONE
+  g = K' - 2 conj(K) Q                          detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  g = K' + 2 K Q                                detected on: A2, A3, B(0.6,1), B(0.35,1.7)
+  frame orientation                             detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
+  Q conjugate                                   detected on: A0, A1, A2, A3, B(0.6,1), B(0.35,1.7)
