@@ -1,0 +1,15 @@
+static: Lean T3 = 384 * JSON expect T3; T5 = 64 * expect T5; target = 1 * JSON target
+static: sum a_i P_i = 1 * Lean target; stored scale 1
+static: JSON cofactors on JSON expects = 1 * JSON target
+static: Lean cofactor on T5 = 1/64 * JSON cofactor (expected 1 * target scale / eq scale)
+static: Lean cofactor on T3 = 1/384 * JSON cofactor (expected 1 * target scale / eq scale)
+alt3: Lean altFactor0 = 1 * JSON factor 9*X0^2 + 1 (power 1)
+alt3: Lean altFactor1 = 1 * JSON factor 583*X0^2 - 5 (power 1)
+alt3: split equation altEq0 = R2_W21[-3] (JSON split eq R2_W21[-3]); 1*altEq0 = (-8)*F0^1*F1^1: True
+alt3: Lean hyps = [dl, X0] (JSON nonzero ['dl', 'X0'])
+alt3 child 0: Lean keep names True
+alt3 child 0: sum a_i g_i == 999834945984000: True; cofactor term counts (Lean, JSON): [('Cv[-1]', 3, 3), ('R1_W12[-2]', 7, 7), ('R1_W12[0]', 1, 1), ('R2_W21[-2]', 8, 8), ('R2_W21[0]', 1, 1), ('W11[0]', 1, 1), ('[9*X0^2 + 1=0]', 50, 50), ('nonzero:X0', 10, 10), ('nonzero:dl', 1, 1)]
+alt3 child 0: each Lean cofactor proportional to its JSON cofactor: True
+alt3 child 1: Lean keep names True
+alt3 child 1: sum a_i g_i == 214766393763989330934207081823200384: True; cofactor term counts (Lean, JSON): [('Cv[-1]', 3, 3), ('R1_W12[-2]', 7, 7), ('R1_W12[0]', 1, 1), ('R2_W21[-2]', 8, 8), ('R2_W21[0]', 1, 1), ('W11[0]', 1, 1), ('[583*X0^2 - 5=0]', 50, 50), ('nonzero:X0', 10, 10), ('nonzero:dl', 1, 1)]
+alt3 child 1: each Lean cofactor proportional to its JSON cofactor: True

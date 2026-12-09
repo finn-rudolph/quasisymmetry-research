@@ -1,0 +1,23 @@
+Branch X93, Lean commit 9848526. Completed workstation runs, selected output.
+SW_CORES=0-3 SW_MEM_GB=5 swarm/sw run X93 lean/gen/cert_branch.py
+  [root] -8*m^5*t^3*c*d*(c+d) = sum(cofactor * generator) over 2 generators: OK (2 cofactor terms)
+  [root/W0=0/9*X0^2 + 1=0] 1 = sum(cofactor * generator) over 9 generators: OK (82 cofactor terms)
+  [root/W0=0/583*X0^2 - 5=0] 1 = sum(cofactor * generator) over 9 generators: OK (82 cofactor terms)
+CertBranchExamples.lean: 39542 bytes, sha256 6123c5ba9a510038f99f543c732950e133073aaefefa80faa481b620866b45db
+Second run of the same generator:
+CertBranchExamples.lean: 39542 bytes, sha256 6123c5ba9a510038f99f543c732950e133073aaefefa80faa481b620866b45db
+SW_CORES=0-3 SW_MEM_GB=5 swarm/sw run X93 lean/gen/cert_branch_controls.py (two runs)
+CertBranchControls.lean: sha256 c2bcb4f6a8025da2ddee6325bc6eeeddaba4849801dc47b7c50d8ba1531bdb8e
+CertBranchControls.lean: sha256 c2bcb4f6a8025da2ddee6325bc6eeeddaba4849801dc47b7c50d8ba1531bdb8e
+SW_MEM_GB=5 swarm/sw lean X93 lean/check.sh
+  70 rows, 47 frozen; 135 project files
+  0 hits
+  exit 0; declarations that use sorry: 11
+  2126 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CertBranchSound.proof                 draft    sorry: QS.CertBranchSound
+  QS.CertBranch_witness_controls.proof     draft    proved
+  QS.CertBranch_witness_identity.proof     draft    proved
+  QS.CertBranch_witness_point.proof        draft    proved
+  QS.CertBranch_witness_steps.proof        draft    proved
+  QS.CertBranch_witness_unit.proof         draft    proved
+  PASS
