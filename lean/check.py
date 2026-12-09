@@ -165,8 +165,9 @@ def read_register(root):
             continue
         state = cells[4]
         word = (state.split() or [""])[0].strip("*,").lower()
-        if word not in ("planned", "draft", "review", "frozen"):
-            problems.append("STATEMENTS.md:%d: state '%s' of %s is none of planned, draft, review, frozen" % (ln, state, f))
+        if word not in ("planned", "draft", "review", "reviewed", "frozen"):
+            problems.append("STATEMENTS.md:%d: state '%s' of %s is none of planned, draft, review, reviewed, frozen"
+                            % (ln, state, f))
         rows[f] = {"line": ln, "decls": cells[1], "review": cells[3], "state": word, "sha": cells[5].strip("` ")}
     return rows, problems
 
@@ -416,7 +417,7 @@ def check(root, comparator=False, paranoid=False):
                 imp = importers(graph, module_of(f))
                 fails.append("%s: frozen, but its sha256 differs from the register's; files that import it: %s"
                              % (f, ", ".join(file_of(m) for m in imp) or "none"))
-        elif r["state"] in ("draft", "review") and not exists:
+        elif r["state"] in ("draft", "review", "reviewed") and not exists:
             notes.append("%s: state %s, but no file" % (f, r["state"]))
     for rel in files:
         if dir_class(rel) in REGISTERED and rel not in rows:

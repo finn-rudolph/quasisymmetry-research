@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 07:55.
+10:26 on 272597c. Written 9 Dec 08:11.
 
 ## Aim of round 19
 
@@ -10,35 +10,14 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
 
 ## Now
 
-- **Lean starts 9 Dec** (the user). First, with the user: the Lean rules (the user: wait for tomorrow). The user's
-  idea: statements first, refereed without proofs; big statements ((N), (T*_4), (T), the bridge, important lemmas)
-  written by a lane other than the prover. My proposals for the rules:
-  - frozen statement files, checked by a type comparison and `#print axioms`;
-  - definitions refereed with examples and non-examples;
-  - each Lean statement paired with its file in `statements/`;
-  - amendments only through the statement writer and its referee.
-
-  Also open: whether R19's "no proofs" allows tests of definitions and the sorry-skeleton ((N) from the four interface
-  statements). Toolchain installed (HOWTO, Lean).
-- **Lean rules drafts** (rules author ENDED 20:36): `rounds/R19/lean_rules/drafts/` (rules/lean/*, lean/README.md,
-  templates/LEAN_BRIEF.md, EXISTING_RULES.md, SETUP.md), with the user. Open for the user: moving the drafts into
-  `rules/`; the go for the first Lean lane (SETUP item 7).
-- **X90** (Lean statement lane: (N) and its definitions) ENDED 22:08 (one 10-min turn), REVIEWED 22:15 (careful,
-  Opus): `QS.N`, both witnesses FAITHFUL, no edits; review committed in the worktree (295c4be, branch X90,
-  `~/Code/mhd_wt/X90`); CircularFields registered light. Not merged, nothing frozen. The user (22:17): yes to (1) a regularity parameter k in PairAlong, (2) a second
-  elliptic witness dropping only [u, B] = 0. RESUMED 22:18 (`swarm/X90/RESUME_1.md`, same thread, 1.5 h, 5 GB).
-  ENDED 22:24 (6 min, 1d9f03c): k with `1 <= k` required, `QS.N_witness_elliptic_vacuum` proved, equivalence to
-  the reviewed statements checked in Lean. Re-check 22:26 (REVIEW_2.md, committed in the worktree, ebe2958): all
-  four FAITHFUL, no edits. The user (8 Dec, night) reviews `QS.N` and its definitions after sleeping: leave X90 unmerged in
-  its worktree; then the user's go to freeze the seven careful rows (CircularFields light, not frozen) and merge.
-- **Module convention: modules** (the user, 9 Dec 07:55). X90 converted in its worktree, UNCOMMITTED (the user reads
-  the diff first): `module`; Defs and Statements `public import` + `@[expose] public section`; Proofs `public
-  section`, statement and Mathlib analysis imports public, tactic imports private; three proof files needed
-  `import Mathlib.Analysis.Calculus.{ContDiff,FDeriv}.WithLp` (reached before through non-module transitivity).
-  check PASS (132 declarations, witnesses proved). Proposed to the user: one line on the convention in
-  `lean/README.md`.
-- **X91** ((T*_4), careful) REVIEWED and MERGED (3b2301e), NOT FROZEN: the freeze of its careful rows waited for the module
-  decision (taken; X91 already uses modules): next. Worktree `~/Code/mhd_wt/X91` can go.
+- **Lean statements: their states live in `lean/STATEMENTS.md`** (on branch `swarm`, the record: draft, review,
+  reviewed, frozen; rows of unmerged lanes end in `branch <lane>, not merged` and what the merge waits for). Keep
+  them current there, never here. The module convention is in `lean/README.md`, Modules (the user, 9 Dec).
+- **X90** (worktree `~/Code/mhd_wt/X90`, branch X90): the module conversion is UNCOMMITTED there (check PASS); the
+  user reads that diff and `QS.N`. On the user's go: commit the conversion, merge, freeze the seven careful rows
+  (CircularFields is light: not frozen), then remove the worktree.
+- **X91** (merged): freeze its eight careful rows next (asked the user 9 Dec whether to wait); then remove the
+  worktree `~/Code/mhd_wt/X91`.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the

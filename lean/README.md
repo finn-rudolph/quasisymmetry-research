@@ -1,6 +1,6 @@
 # The Lean project of (N)
 
-Lean v4.36.0, Mathlib v4.36.0. Layout, conventions, pitfalls, how to run Lean, and the check.
+Lean v4.36.0, Mathlib v4.36.0. Layout, conventions, modules, pitfalls, how to run Lean, and the check.
 
 ## Layout
 
@@ -42,6 +42,42 @@ Scratch files go into `scratch/` (not in git). Add a row `draft <ID>` to `STATEM
 - **Imports:** only the Mathlib modules a file needs, never `import Mathlib`.
 - **Mathlib's names change often,** and your training data knows old ones: check every name in the local source
   (`.lake/packages/mathlib/Mathlib/`) or with `#check`. The online documentation is for a newer Mathlib.
+
+## Modules
+
+Every file under `QS/` is a module of Lean's module system, as in Mathlib: its first line is `module`. A module
+exports only declarations marked public, a definition's body only if it is exposed, and an import only if it is
+public. The header of a file in `QS/Defs/`, `QS/Statements/` and `QS/Data/`:
+
+```lean
+module
+
+public import QS.Defs.Pairs
+public import Mathlib.Analysis.Calculus.VectorField
+
+/-! An optional module docstring. -/
+
+@[expose] public section
+
+namespace QS
+...
+end QS
+```
+
+- **`QS/Defs/`, `QS/Statements/`, `QS/Data/`:** as above, every import `public`. Without `@[expose]` no other file
+  can unfold a definition: `rfl`, `unfold` and `simp [X]` on it fail there, inside proofs too. A generator writes
+  this header into its data file.
+- **`QS/Proofs/`, `QS/Lib/`:** `public import` of the statement file and of every file that the statement of a
+  public lemma needs; plain `import` for what only proofs use (tactics, lemma files). Then `public section`, with
+  helpers `private theorem`; or no section and `public theorem X.proof`. A declaration without `public` cannot be
+  used outside its file: `X.proof` and every lemma another file uses are public.
+- **`QS/Tests/`:** `module`, plain imports.
+- **Scratch files** start with `module` too. A file without it sees everything its imports import, a module only
+  what they import publicly: a lemma found in a non-module scratch file can be unknown in `QS/`.
+- **`Unknown constant`, or `fun_prop` or `simp` with "No theorems found for ...", for a Mathlib name that exists:**
+  a module does not see what its imports import privately. Import the file that declares it (find it with
+  `grep -rn` in `.lake/packages/mathlib/Mathlib/`). Example: `PiLp.hasFDerivAt_apply` and the `fun_prop` lemmas of
+  `WithLp.ofLp` need `Mathlib.Analysis.Calculus.FDeriv.WithLp` and `Mathlib.Analysis.Calculus.ContDiff.WithLp`.
 
 ## Junk values
 
