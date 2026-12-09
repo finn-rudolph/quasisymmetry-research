@@ -37,7 +37,8 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   `import Mathlib.Analysis.Calculus.{ContDiff,FDeriv}.WithLp` (reached before through non-module transitivity).
   check PASS (132 declarations, witnesses proved). Proposed to the user: one line on the convention in
   `lean/README.md`.
-- **X91** ((T*_4), careful) REVIEWED and MERGED (3b2301e), not frozen; worktree `~/Code/mhd_wt/X91` can go.
+- **X91** ((T*_4), careful) REVIEWED and MERGED (3b2301e), NOT FROZEN: the freeze of its careful rows waited for the module
+  decision (taken; X91 already uses modules): next. Worktree `~/Code/mhd_wt/X91` can go.
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
