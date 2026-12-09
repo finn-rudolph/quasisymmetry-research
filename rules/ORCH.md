@@ -50,7 +50,7 @@ A lane is one agent on one focused problem. Every lane goes through these steps;
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).
 2. **Brief writer:** A research / tooling lane's brief comes from a brief writer (`rules/BRIEF_INDEPENDENT.md` or
-   `rules/BRIEF_REPO.md`); a Lean lane's brief you write yourself (see Lean lanes). The brief writers prompt is those
+   `rules/BRIEF_REPO.md`); a Lean lane's brief you write yourself (see Lean lanes). The brief writer's prompt is those
    few lines, the setup and its cores. Read what it writes critically. If it finds the problem solved or badly posed,
    no lane starts. If a first test stops the lane, a short referee checks that test.
 3. **Launch:** No permission of the user needed, except
@@ -94,12 +94,11 @@ aspects of the project.
 
 Rules: `rules/lean/`; conventions and the check: `lean/README.md`; commands: `HOWTO.md`, Lean.
 
-- Models (tentative): Fable for careful statements; Astra for proof writer lanes
-- Briefs from `rules/templates/LEAN_BRIEF.md`, without a brief writer. A statement and its proof come from different
-  lanes.
-- Careful reviews (Opus) for (N), its definitions and the statements the user marks; ask the user about a statement
-  that will stay an assumption of the final theorem. Light reviews, in batches, for the rest. Skip the proof referee
-  when the check passes, no new `sorry` lemma is left and the lane reports no GAP.
+- Models (tentative): Fable for careful statements; Astra for proof writer lanes.
+- Briefs from `rules/templates/LEAN_BRIEF.md`, without a brief writer: pointers to the sources, no technical content
+  of your own. A statement and its proof come from different lanes.
+- Careful reviews (Opus) for (N), its definitions and the statements the user marks. Light reviews, in batches, for
+  the rest. Skip the proof referee when the check passes, no new `sorry` lemma is left and the lane reports no GAP.
 - The register `lean/STATEMENTS.md` is yours. On FAITHFUL, write the file's sha256 into its row; for (N) only with
   the user's go. A frozen careful row is reopened only with the user's go.
 - Merge a Lean lane's worktree only when `lean/check.sh` passes and no frozen file changed.
