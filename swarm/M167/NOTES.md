@@ -1,4 +1,4 @@
-STATUS 00:03 | now: CompPoly, chunked D, ring cliff | since last: ring 10^3 unfinished after 20 min (4.9 GB); CompPoly kernel at 10^2: 12 s/3.7 GB (500x my checker), its 10^3 data elaboration hits heartbeats; cluster request kernel_big registered. NOTE for orchestrator: commit f9e2f08 (sw ask) took 37.5 MB of regenerable .lean files from pilot/gen_out; moved to scratch/M167/gen_out and deleted in this sync -- squash before merge if size matters | next: Dchunk3, v2 ladder rerun, ring at 553 terms, result.md
+STATUS 00:37 | now: CompPoly at 10^3 (raised heartbeats) running; chunked R7-jet file ready | since last: kernel_big back (R7jet kernel 84 s/14.9 GB, A2D-A4D 38-71 s/7-12 GB, natives pass; A1w50 hit kernel maxHeartbeats); kernel_big2 + ring_big asked; ring in prefix form passes at 2579 terms (infix statement is the cliff); result.md drafted | next: R7jetC under 6 GB, cluster results, finalize result.md
 
 # M167 notes
 
@@ -27,6 +27,17 @@ Runner: `pilot/run.sh <file> [timeout] [memGB]`, `pilot/batch.sh t m names...`; 
 
 - `decide +kernel` on the brecOn (structural) core: works, 25-40% slower and more memory than List.rec version.
 - OfNat numerals in data: elaboration dominated by typeclass inference.
+
+## Later findings (00:00-00:37)
+
+- Cluster kernel_big: see result.md table. The kernel obeys maxHeartbeats (A1w50: (kernel) deterministic timeout
+  at 200000 after 157 s). A2D-A4D: theorems checked, exit 1 from fld1 not noncomputable (fixed in gen.py).
+- ring: infix statement elaboration (binop%) is the cliff (553-term statement with `sorry` > 10 min); prefix form
+  (gen.py `ringp`): 553 terms ring 1.4 s, 2579 terms ring 6.7 s / 70 s wall / 3.5 GB.
+- olean: A1L4 kernelrec 5.1 MB, native 65 MB (compiled data).
+- Dchunk3: D(R1) in 3 chunks, peak 3.05 GB (memory freed between declarations).
+- gen.py `jetsC`: R7 jets with every intermediate stored, D-steps chunked at 60k D products, assembly in 3
+  stored partial sums (19 theorems, one file).
 
 ## Next
 

@@ -306,6 +306,154 @@ def d_chunked(k=3, method="kernelrec"):
     return {f"Dchunk{k}_{method}": dict(chunks=[len(p) for p in parts], D_products=[d_products(p) for p in parts])}
 
 
+def jets_chunked(limit=60000, ngroups=3):
+    """R7jet with stored intermediates: every jet stored; each D-step checked in chunks of at most `limit`
+    D products (stored partial results P); the jet-form assembly split into `ngroups` theorems with stored
+    partial sums. One file, many theorems; the peak memory is the largest theorem's."""
+    lf = LeanFile("R7jetC_kernelrec", noncomp=True, core=CORE_REC)
+    JN = laurent.JETS
+    jet = L.jet["R7_H40"]
+    groups = {}
+    for ex, c in jet.items():
+        groups.setdefault(ex[NV:], {})[ex[:NV]] = c
+    A, e, u, v = L.A, V("e"), V("u"), V("v")
+    sig = {2: F(32)}
+    val = {"r2": S(32, P(A, e)), "s2": S(32, P(A, S(-1, e)))}
+    for j in range(2, 6):
+        sig[j + 1] = sig[j] * S_D
+        for h, w in (("r", u), ("s", v)):
+            pp = val[f"{h}{j}"]
+            val[f"{h}{j + 1}"] = P(S(S_D, L.D(pp)), S(S_D, mul(w, pp)))
+    used = sorted({JN[i] for jm in groups for i, x in enumerate(jm) if x}, key=lambda n: (int(n[1]), n[0]))
+    maxj = max(int(n[1]) for n in used)
+    needed = [(h, j) for j in range(2, maxj) for h in "rs"
+              if f"{h}{j + 1}" in used or any(f"{h}{k}" in used for k in range(j + 2, maxj + 1))]
+    stored = sorted({f"{h}{j}" for h, j in needed} | {f"{h}{j + 1}" for h, j in needed} | set(used),
+                    key=lambda n: (int(n[1]), n[0]))
+    FS = {x: S(S_D, FIELD[x]) for x in laurent.CHART}
+    for x in laurent.CHART:
+        lf.data(f"D_{x}", encode(FS[x])[1])
+    comps = [f"({8 * i}, {1 << (8 * i)}, {16 if i < LAUR else 0}, D_{x})" for i, x in enumerate(laurent.CHART)]
+    lf.raw(f"noncomputable def fld1 : List FieldComp := [{', '.join(comps)}]")
+    lf.raw("def bump : Poly → Poly\n  | [] => [(1, 0)]\n  | (c, m) :: ps => (c + 1, m) :: ps")
+    G = GUARD
+    ucode = {"r": code(tuple(1 if n == "u" else 0 for n in NAMES), 1),
+             "s": code(tuple(1 if n == "v" else 0 for n in NAMES), 1)}
+    info = {"steps": {}}
+
+    def Dint(pp):  # D'(pp) with the integer field, as the kernel computes it
+        out = {}
+        for i, x in enumerate(laurent.CHART):
+            dp = {}
+            for ex, c in pp.items():
+                if ex[i]:
+                    k = list(ex); k[i] -= 1
+                    dp[tuple(k)] = dp.get(tuple(k), 0) + c * ex[i]
+            if dp:
+                out = laurent.add(out, mul(dp, FS[x]))
+        return out
+    # stored jets, split into chunks where they enter a D step
+    for nm in stored:
+        sc, terms = encode(val[nm])
+        assert sc == 1
+        h, j = nm[0], int(nm[1])
+        if (h, j) in needed:
+            cuts, cur, acc = [], [], 0
+            for t in terms:
+                ex = None
+                cur.append(t)
+            # chunk by D products, in code order
+            items = sorted(val[nm].items(), key=lambda kv: code(kv[0], 1))
+            chunks, cur, acc = [], {}, 0
+            for ex, c in items:
+                w = sum(len(FIELD[x]) for i, x in enumerate(laurent.CHART) if ex[i])
+                if acc + w > limit and cur:
+                    chunks.append(cur); cur, acc = {}, 0
+                cur[ex] = c; acc += w
+            chunks.append(cur)
+            names = []
+            for ci, ch in enumerate(chunks):
+                cn = f"{nm}c{ci}"
+                lf.data(cn, encode(ch)[1])
+                names.append(cn)
+                pd = Dint(ch)
+                lf.data(f"P{cn}", encode(pd, depth=2, check_input=False)[1])
+            lf.raw(f"noncomputable def {nm} : Poly := List.flatten [{', '.join(names)}]")
+            info["steps"][nm] = [d_products(ch) for ch in chunks]
+            for cn in names:
+                lf.raw(f"theorem d_{cn} : (allValid {G} [{cn}] && isNil (addP (derivD fld1 {cn}) "
+                       f"(shiftP (-1) 0 P{cn}))) = true := by decide +kernel")
+        else:
+            lf.data(nm, terms)
+    for h, j in needed:
+        nm, nx = f"{h}{j}", f"{h}{j + 1}"
+        ps = ", ".join(f"shiftP (-1) 0 P{nm}c{ci}" for ci in range(len(info["steps"][nm])))
+        lf.raw(f"theorem step_{nx} : (allValid {G} [{nx}, {nm}] && isNil (sumAll [shiftP 1 {ONE} {nx}, {ps}, "
+               f"shiftP (-{S_D}) {ucode[h]} {nm}])) = true := by decide +kernel")
+    # assembly in groups with stored partial sums; everything at depth T = 1 + max #factors
+    s_R, r7 = encode(R["R7_H40"])
+    lf.data("R7", r7)
+    keys = sorted(groups)
+    T = 1 + max(sum(jm) for jm in keys)
+    dens = []
+    for k, jm in enumerate(keys):
+        s_mu, terms = encode(groups[jm])
+        lf.data(f"C{k}", terms)
+        factors = [JN[i] for i, x in enumerate(jm) for _ in range(x)]
+        dens.append((k, jm, s_mu, factors))
+    N = math.lcm(*(int(s_mu * math.prod(int(sig[int(f[1])]) for f in fs)) for _, _, s_mu, fs in dens), s_R)
+    entries, pyterms, cost = [], [], []
+    for k, jm, s_mu, fs in dens:
+        den = int(s_mu * math.prod(int(sig[int(f[1])]) for f in fs))
+        kk = N // den
+        expr, size = f"C{k}", len(groups[jm])
+        term = S(kk * s_mu, groups[jm])
+        c = 0
+        for f in fs:
+            fsz = len(val[f])
+            expr = f"(mulP {f} {expr})" if fsz <= size else f"(mulP {expr} {f})"
+            c += fsz * size
+            size = fsz * size
+            term = mul(term, val[f])
+        entries.append(f"shiftP {kk} {(T - 1 - len(fs)) * ONE} {expr}")
+        pyterms.append(term)
+        cost.append(c + len(groups[jm]))
+    # greedy split into ngroups by cost
+    order = list(range(len(entries)))
+    target = sum(cost) / ngroups
+    grp, cur, acc = [], [], 0
+    for i in order:
+        if acc + cost[i] > target and cur and len(grp) < ngroups - 1:
+            grp.append(cur); cur, acc = [], 0
+        cur.append(i); acc += cost[i]
+    grp.append(cur)
+    partial = {}
+    prev = None
+    for gi, g in enumerate(grp):
+        for i in g:
+            partial = laurent.add(partial, pyterms[i])
+        last = gi == len(grp) - 1
+        body = [entries[i] for i in g]
+        if prev:
+            body.append(f"shiftP 1 0 {prev}")
+        if last:
+            body.append(f"shiftP ({-(N // s_R)}) {(T - 1) * ONE} R7")
+            tot = laurent.add(partial, S(-(N // s_R) * s_R, R["R7_H40"]))
+            assert tot == {}, f"assembly fails in Python: {len(tot)}"
+            lf.raw(f"theorem assemble{gi} : (allValid {G} [R7] && isNil (sumAll [{', '.join(body)}])) = true := by decide +kernel")
+            ctl = [b.replace(" R7", " (bump R7)") for b in body]
+            lf.raw(f"theorem assemble_control : (isNil (sumAll [{', '.join(ctl)}])) = false := by decide +kernel")
+        else:
+            nm = f"A{gi}"
+            lf.data(nm, encode(partial, depth=T, check_input=False)[1])
+            body.append(f"shiftP (-1) 0 {nm}")
+            lf.raw(f"theorem assemble{gi} : isNil (sumAll [{', '.join(body)}]) = true := by decide +kernel")
+            prev = nm
+    info["groups"] = [[cost[i] for i in g] for g in grp]
+    lf.write()
+    return {"R7jetC_kernelrec": info}
+
+
 def jets_R7(method):
     """R7 in chart form = R7 in jet form with r2..r6, s2..s6 recomputed by r_{j+1} = D r_j + u r_j."""
     lf = LeanFile(f"R7jet_{method}", noncomp=(method != "native"),
@@ -554,7 +702,9 @@ def comppoly_file(name, items, spec=None):
         ctl.append(f"q{j} * p{j}bad" if j == 0 else f"q{j} * p{j}")
         nterms += len(p)
     src = ("import CompPoly.Multivariate.Operations\nimport CompPoly.Multivariate.MvPolyEquiv\n\n"
-           "set_option autoImplicit false\nset_option profiler true\nset_option Elab.async false\n\n"
+           "set_option autoImplicit false\nset_option profiler true\nset_option Elab.async false\n"
+           "-- maxHeartbeats: at 2.6k terms the data literals exceed the default 200000 (measured); a finite cap.\n"
+           "set_option maxHeartbeats 4000000\n\n"
            "open CPoly\n\nabbrev P := CMvPolynomial 21 ℤ\n"
            "def mk (l : List (CMvMonomial 21 × ℤ)) : P := Lawful.fromUnlawful (Unlawful.ofList l)\n\n"
            + "\n".join(defs) +
@@ -578,6 +728,8 @@ def main(which):
             log.update(d_ladder(method))
     if "dchunk" in which:
         log.update(d_chunked(3))
+    if "jetsC" in which:
+        log.update(jets_chunked())
     if "jets" in which:
         for method in ("kernelrec", "native"):
             log.update(jets_R7(method))
