@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 01:33.
+10:26 on 272597c. Written 9 Dec 07:50.
 
 ## Aim of round 19
 
@@ -39,10 +39,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
   user's); M153 scoping.tex l. 642-644 outdated on native_decide (round's close).
-- **PUSHES HELD** (since 12-09 00:02): M167's `sw ask` commit f9e2f08 put 37.5 MB of generated .lean files into
-  the history (`A2S_*` 2.29 MB, over the 2 MB rule; deleted again in 837f260; 7 MB packed). Removing them is a
-  history rewrite: ask the user (squash f9e2f08 with 837f260 before any push, or push as is). Commit locally only
-  until then; the cluster checkout stays at 55ef2e3 (jobs needing newer scripts must wait).
+- **History squash DONE** (the user's go, 9 Dec 07:50): f9e2f08+837f260 -> 7da459a, 19 later commits rebuilt with the
+  same trees; pushed; cluster checkout pulled. Local backup branch `pre-squash-swarm` (old chain with the large
+  blobs; never push it; delete it once the user is content).
 - **Cluster Lean** DONE 23:30 (the user's go): elan, Lean v4.36.0, Mathlib v4.36.0 with all oleans in the cluster
   home (HOWTO, Lean, Cluster: the glibc and curl workarounds). Two test files `ClusterCheck*.lean` left in the base
   project. Told M167 (INBOX). A slip: one `rm -f ~/.cache/mathlib/*.part` there outside `cluster_rm.sh` (no such

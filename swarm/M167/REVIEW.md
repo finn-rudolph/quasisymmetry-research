@@ -2,7 +2,7 @@ Last updated 2026-12-09 by the referee of M167 (Claude Opus 5.5, cores 8-11, at 
 
 # M167 review: Lean pilot P1, kernel cost of large polynomial identities
 
-Scope: `swarm/M167/` at commit a046cfd: `BRIEF.md`, `result.md`, `NOTES.md`, `INBOX.md`, `pilot/` (the generator
+Scope: `swarm/M167/` at commit d5b557d (a046cfd before the 9 Dec squash): `BRIEF.md`, `result.md`, `NOTES.md`, `INBOX.md`, `pilot/` (the generator
 `gen.py`, the cores `core_src.lean`, `core_rec2.lean`, the calibration `sound_merge.lean`, `run.sh`, `table.py`),
 `pilot/logs/` (on disk, not in git), `cluster/` (README and sha256 lists); the cluster logs
 `rounds/R19/cluster_out/M167_{kernel_big,kernel_big2,kernel_big3,ring_big}/` and their rows in `rounds/R19/JOBS.md`.
