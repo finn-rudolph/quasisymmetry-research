@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 10:45.
+10:26 on 272597c. Written 9 Dec 11:11.
 
 ## Aim of round 19
 
@@ -14,9 +14,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   reviewed, frozen; rows of unmerged lanes end in `branch <lane>, not merged` and what the merge waits for). Keep
   them current there, never here. The module convention is in `lean/README.md`, Modules (the user, 9 Dec).
 - **(N) in Lean: M168 MERGED 10:43** (1cb5849, 0443ff1; the user's choice of English text, with the tube clause,
-  re-checked). Its files replaced X92's (merged 8514986). X90, X92 and M168 proved equivalent in Lean. Before the freeze
-  (the user): checking agent **Q4** (Opus xhigh, background, started 10:45): is `N.md` what physicists care about?
-  Show its assessment to the user verbatim in substance; then the user's go to freeze the seven (N) rows. Worktrees X92,
+  re-checked). Its files replaced X92's (merged 8514986). X90, X92 and M168 proved equivalent in Lean. Q4 (is `N.md` what
+  physicists care about?) ENDED 11:04: yes, a strong form; report in `rounds/R19/N_to_physics.md`; the user: `N.md`
+  stays as it is. Next: the user's go to freeze the seven (N) rows. Worktrees X92,
   X92eq, M168, M168eq removed (copies in `swarm/X92/review/`, `swarm/M168/review/`).
 - **X90** SUPERSEDED: its worktree `~/Code/mhd_wt/X90` keeps the uncommitted module conversion the user wanted to
   read (moot now; also `scratch/X90/modules.patch`): remove it on the user's word.

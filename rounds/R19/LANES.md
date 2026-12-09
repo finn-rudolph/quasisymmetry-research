@@ -1,4 +1,4 @@
-Last updated 2026-12-09 10:45 by the orchestrator
+Last updated 2026-12-09 11:11 by the orchestrator
 
 # Round 19: lanes
 
@@ -16,7 +16,7 @@ hung on a killed run and on `pgrep -f`; stopped by PID 09:48): `strategy.tex` (9
 simplification in sight, formalize now (blueprint, Lean pilots, (N) from axioms (T*_4), the hierarchy bridge, Q = 0,
 C^6); Lean 65-156k lines, 3-16 person-years; names (T*_4) (proved on U) and (T*_3) [bb93df15] (open); follow-ups
 S4-1 to S4-6 below. Usage: 167k tokens, 123 tools, 65 min.
-**Q4** (the user, 9 Dec, before the freeze of (N)): checking agent: is `lean/statements/N.md` what physicists care about, within the vacuum scope (hypotheses too strong or different from the literature's, the conclusion physicists ask)? Papers in `refs/`, online search allowed; reports to the orchestrator only (no files), its assessment shown to the user. Opus xhigh, started 10:45, cores 4-7 for small checks.
+**Q4** (the user, 9 Dec, before the freeze of (N)): checking agent: is `lean/statements/N.md` what physicists care about, within the vacuum scope (hypotheses too strong or different from the literature's, the conclusion physicists ask)? Papers in `refs/`, online search allowed; reports to the orchestrator only (no files), its assessment shown to the user. Opus xhigh, started 10:45, cores 4-7 for small checks. ENDED 11:04: accepted as the right form of (N), a strong one; the definitions agree with Burby-Kallinikos-MacKay, Boozer and weak quasisymmetry in vacuum; objections only to the remarks (the converse; ellipticity as ι₀ ≠ N, the parabolic case ι₀ = N not covered; one point equivalent to every point for pairs; the closed curve essential); a finite-order version as a later candidate. Its report: `rounds/R19/N_to_physics.md`. The user: `N.md` stays as it is (mathematical). Usage: 245k tokens, 47 tools, 20 min.
 **Lean rule writer** (the user, 8 Dec 19:33): assesses the user's proposed Lean rules (statement and proof lanes and
 referees) per `rounds/R19/lean_rules/PROMPT.md`, output `rounds/R19/lean_rules/ASSESSMENT.md`. Opus xhigh, cores 0-7,
 no `import Mathlib` (memory). ENDED 19:44: `ASSESSMENT.md`: the four roles are right; review in two tiers (full blind
