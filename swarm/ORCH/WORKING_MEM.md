@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 22:24.
+10:26 on 272597c. Written 8 Dec 22:26.
 
 ## Aim of round 19
 
@@ -28,8 +28,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   `~/Code/mhd_wt/X90`); CircularFields registered light. Not merged, nothing frozen. The user (22:17): yes to (1) a regularity parameter k in PairAlong, (2) a second
   elliptic witness dropping only [u, B] = 0. RESUMED 22:18 (`swarm/X90/RESUME_1.md`, same thread, 1.5 h, 5 GB).
   ENDED 22:24 (6 min, 1d9f03c): k with `1 <= k` required, `QS.N_witness_elliptic_vacuum` proved, equivalence to
-  the reviewed statements checked in Lean. Referee's re-check (same agent, resumed) running since 22:24, writes
-  REVIEW_2.md. Then: the user's go for freezing `QS.N`, freeze, commit the review in the worktree, merge X90.
+  the reviewed statements checked in Lean. Re-check 22:26 (REVIEW_2.md, committed in the worktree, ebe2958): all
+  four FAITHFUL, no edits. Asked the user: go to freeze the seven careful rows (Space, Curves, Pairs, N, three
+  witnesses; CircularFields is light, witness support, not frozen) and merge X90 into swarm.
 - **Lean setup** done (21:33; agent ENDED, reviewed by me; selftest 14/14 rerun): `lean/` lakefile (autoImplicit off,
   glob `QS.*`), layout, `lean/README.md` (trimmed for agents), `lean/STATEMENTS.md` (six planned rows for (N), careful),
   `lean/check.sh`, `swarm/sw lean`; HOWTO, Lean. Memory: (N)'s imports peak 3.0 GB, fine under 2-3 GB caps;
