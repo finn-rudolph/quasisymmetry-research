@@ -12,6 +12,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
 
 /-! The fields of the witnesses of `QS.Bridge` and `QS.QZero` (`lean/statements/Bridge.md`, `QZero.md`,
 Witnesses): the axisymmetric vacuum fields `B_ν = ∇(φ + ν z log R)` on the complement of the `z`-axis, with
@@ -22,7 +23,7 @@ circle has `K = 1` and `Q = -i ν/2`. For `ν = 0` this is the toroidal field `K
 
 namespace QS.AxisWitness
 
-open NWitness
+open NWitness TStar
 
 open scoped ContDiff ComplexConjugate
 
@@ -142,6 +143,44 @@ theorem frameQuotient_of_const {B : E3 → E3} {σ e₁ e₂ : ℝ → E3} {q : 
   have hQ' : quadrupole B σ e₁ e₂ = fun _ => q := funext hQ
   have hg : axisG B σ e₁ e₂ s = 2 * q := by simp [axisG, hK', hQ']
   simp [frameQuotient, hg, hK', hQ']
+
+
+/-! ### The axis data of `B₁ = ∇(φ + z log R)` -/
+
+theorem quadrupole_B1 (s : ℝ) : quadrupole (Bnu 1) circle inward (fun _ => ez) s = -Complex.I / 2 := by
+  rw [quadrupole_Bnu]
+  apply Complex.ext <;> simp
+
+/-- The frame quotient of `B₁` along the unit circle is the point `(1, -i/2, i/2, -i, 0, 0, 0)`. -/
+theorem frameQuotient_B1 (s : ℝ) :
+    frameQuotient (Bnu 1) circle inward (fun _ => ez) s Coord.t = 1 ∧
+      frameQuotient (Bnu 1) circle inward (fun _ => ez) s Coord.c = -Complex.I / 2 ∧
+      frameQuotient (Bnu 1) circle inward (fun _ => ez) s Coord.d = Complex.I / 2 ∧
+      frameQuotient (Bnu 1) circle inward (fun _ => ez) s Coord.a = -Complex.I ∧
+      frameQuotient (Bnu 1) circle inward (fun _ => ez) s Coord.u = 0 ∧
+      frameQuotient (Bnu 1) circle inward (fun _ => ez) s Coord.v = 0 ∧
+      frameQuotient (Bnu 1) circle inward (fun _ => ez) s Coord.eta = 0 := by
+  have hP := frameQuotient_of_const (B := Bnu 1) complexCurvature_circle quadrupole_B1 s
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [hP, chartPoint]
+  · simp [hP, chartPoint]
+  · simp [hP, chartPoint, Complex.conj_ofNat]
+  · simp [hP, chartPoint]
+    ring
+  · simp [hP, chartPoint]
+  · simp [hP, chartPoint]
+  · simp [hP, chartPoint]
+
+/-- The frame quotient of `B₁` along the unit circle is a point of the chart. -/
+theorem isChartPoint_B1 (s : ℝ) :
+    ∃ φ : ChartRing →ₐ[ℂ] ℂ, IsChartPoint φ (frameQuotient (Bnu 1) circle inward (fun _ => ez) s) := by
+  obtain ⟨ht, hc, hd, -⟩ := frameQuotient_B1 s
+  apply isChartPoint_exists
+  intro j
+  fin_cases j
+  · simp [position, ht]
+  · simp [position, hc]
+  · simp [position, hd]
 
 end
 

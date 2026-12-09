@@ -14,7 +14,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-! Lemmas on the definitions of `QS/Defs/AxisData.lean` and `QS/Defs/Frames.lean`, used by the witnesses of
-`QS.Bridge` and `QS.QZero`: the evaluation map at a point of the chart exists and is unique; the unit circle with
+`QS.Bridge` and `QS.QZero`: restriction of an arc and of a frame to fewer parameters; the evaluation map at a point of the chart exists and is unique; the unit circle with
 its inward normal and the vertical unit vector is an arc with a parallel frame, of complex curvature `1`. -/
 
 @[expose] public section
@@ -24,6 +24,24 @@ namespace QS
 open TStar
 
 noncomputable section
+
+/-! ### Restriction to a smaller set of parameters -/
+
+theorem IsAxisArc.mono {γ : ℝ → E3} {B : E3 → E3} {σ : ℝ → E3} {I I' : Set ℝ} (h : IsAxisArc γ B σ I)
+    (hI : I' ⊆ I) : IsAxisArc γ B σ I' where
+  mem_range := fun s hs => h.mem_range s (hI hs)
+  hasDerivAt := fun s hs => h.hasDerivAt s (hI hs)
+  norm_B := fun s hs => h.norm_B s (hI hs)
+
+theorem IsBishopFrameOn.mono {σ e₁ e₂ : ℝ → E3} {I I' : Set ℝ} (h : IsBishopFrameOn σ e₁ e₂ I) (hI : I' ⊆ I) :
+    IsBishopFrameOn σ e₁ e₂ I' where
+  unitSpeed := fun s hs => h.unitSpeed s (hI hs)
+  differentiableAt_T := fun s hs => h.differentiableAt_T s (hI hs)
+  norm_e₁ := fun s hs => h.norm_e₁ s (hI hs)
+  inner_T_e₁ := fun s hs => h.inner_T_e₁ s (hI hs)
+  e₂_eq := fun s hs => h.e₂_eq s (hI hs)
+  hasDerivAt_e₁ := fun s hs => h.hasDerivAt_e₁ s (hI hs)
+  hasDerivAt_e₂ := fun s hs => h.hasDerivAt_e₂ s (hI hs)
 
 /-! ### Points of the chart -/
 
