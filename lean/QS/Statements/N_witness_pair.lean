@@ -8,8 +8,9 @@ namespace QS
 
 open scoped ContDiff
 
-/-- X92 brief, pair witness for (N) [2f15dd88]. A smooth-B pair exists along a closed curve. -/
+/-- Witness for (N), `lean/statements/N.md`, Witnesses: the hypotheses of (N) other than ellipticity can be met.
+There are a closed embedded C¹ curve and a C^∞ pair along it. -/
 def N_witness_pair : Prop :=
-  ∃ (Γ : ClosedCurve) (U : Set E3) (B u : E3 → E3), IsPair ∞ Γ U B u
+  ∃ (γ : ℝ → E3) (L : ℝ) (N : Set E3) (B u : E3 → E3), IsClosedCurve γ L ∧ IsPair ∞ γ N B u
 
 end QS

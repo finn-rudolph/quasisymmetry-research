@@ -1,6 +1,11 @@
 module
 
 public import QS.Defs.Curves
+public import Mathlib.Analysis.Calculus.VectorField
+
+/-! The pairs `(B, u)` of (N) along a closed curve, and the ellipticity of the curve at one of its points.
+Source: `swarm/M156/composition.tex` §0, (eq:pair) and "Ellipticity without ψ"; `lean/statements/N.md`, Pairs
+and Ellipticity. -/
 
 @[expose] public section
 
@@ -8,34 +13,34 @@ namespace QS
 
 open scoped ContDiff
 
-/-- The common hypotheses of the three witnesses in X92's brief, from M156 §0, (eq:pair).
-The curl and commutation equations are supplied separately in `IsPair`. -/
-structure PairConditions (k : ℕ∞ω) (Γ : ClosedCurve) (U : Set E3) (B u : E3 → E3) : Prop where
+/-- A C^k pair along the curve `γ`: an open set `N` containing the curve and vector fields `B`, `u` with `B` of
+class C^k (`1 ≤ k`) and `u` of class C¹ on `N`, such that on `N`
+`curl B = 0`, `div B = 0`, `div u = 0`, `[u, B] = 0` and `u · B = 1`,
+and at every point of the curve `B ≠ 0`, `B` is tangent to the curve and `u` is a multiple of `B`.
+Only the values of `B` and `u` on `N` enter. -/
+structure IsPair (k : WithTop ℕ∞) (γ : ℝ → E3) (N : Set E3) (B u : E3 → E3) : Prop where
   one_le : 1 ≤ k
-  isOpen : IsOpen U
-  contains : Set.range Γ.point ⊆ U
-  fieldRegular : ContDiffOn ℝ k B U
-  witnessRegular : ContDiffOn ℝ 1 u U
-  divB : ∀ x ∈ U, E3.div B x = 0
-  divU : ∀ x ∈ U, E3.div u x = 0
-  normalized : ∀ x ∈ U, inner ℝ (u x) (B x) = 1
-  nonzero : ∀ t, B (Γ.point t) ≠ 0
-  tangent : ∀ t, B (Γ.point t) ∈ Γ.tangentLine t
-  parallel : ∀ t, ∃ c : ℝ, u (Γ.point t) = c • B (Γ.point t)
+  isOpen : IsOpen N
+  curve_subset : Set.range γ ⊆ N
+  contDiffOn_B : ContDiffOn ℝ k B N
+  contDiffOn_u : ContDiffOn ℝ 1 u N
+  curl_B : ∀ x ∈ N, curl B x = 0
+  div_B : ∀ x ∈ N, divergence B x = 0
+  div_u : ∀ x ∈ N, divergence u x = 0
+  bracket : ∀ x ∈ N, VectorField.lieBracket ℝ u B x = 0
+  inner_eq_one : ∀ x ∈ N, inner ℝ (u x) (B x) = 1
+  B_ne_zero : ∀ t, B (γ t) ≠ 0
+  B_tangent : ∀ t, B (γ t) ∈ tangentLine γ t
+  u_parallel : ∀ t, u (γ t) ∈ Submodule.span ℝ {B (γ t)}
 
-/-- A Cᵏ pair along Γ, as in M156 §0, (eq:pair), with k ≥ 1. -/
-structure IsPair (k : ℕ∞ω) (Γ : ClosedCurve) (U : Set E3) (B u : E3 → E3) : Prop
-    extends PairConditions k Γ U B u where
-  curlB : ∀ x ∈ U, E3.curl B x = 0
-  commute : ∀ x ∈ U, VectorField.lieBracket ℝ u B x = 0
+/-- The bilinear form `β_p(v, w) = ⟨D(B × u)(p) v, w⟩` of the fields `B`, `u` at the point `p`. -/
+noncomputable def beta (B u : E3 → E3) (p v w : E3) : ℝ :=
+  inner ℝ (fderiv ℝ (fun x => cross (B x) (u x)) p v) w
 
-/-- M156 §0, “Ellipticity without ψ”. Pair the derivative of B × u in v with w. -/
-noncomputable def axisBeta (B u : E3 → E3) (p v w : E3) : ℝ :=
-  inner ℝ (fderiv ℝ (fun x ↦ E3.cross (B x) (u x)) p v) w
-
-/-- The restriction of β to the normal plane at Γ(t) is positive or negative definite. -/
-def EllipticAt (Γ : ClosedCurve) (B u : E3 → E3) (t : ℝ) : Prop :=
-  (∀ v ∈ Γ.normalPlane t, v ≠ 0 → 0 < axisBeta B u (Γ.point t) v v) ∨
-  (∀ v ∈ Γ.normalPlane t, v ≠ 0 → axisBeta B u (Γ.point t) v v < 0)
+/-- The curve `γ` is elliptic at its point `γ t`, for the fields `B`, `u`: the form `β` at `γ t` is definite on
+the normal plane, that is, positive on all its nonzero vectors or negative on all of them. -/
+def IsEllipticAt (γ : ℝ → E3) (B u : E3 → E3) (t : ℝ) : Prop :=
+  (∀ v ∈ normalPlane γ t, v ≠ 0 → 0 < beta B u (γ t) v v) ∨
+    (∀ v ∈ normalPlane γ t, v ≠ 0 → beta B u (γ t) v v < 0)
 
 end QS
