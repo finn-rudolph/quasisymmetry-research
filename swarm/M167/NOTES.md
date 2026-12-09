@@ -1,4 +1,4 @@
-STATUS 00:37 | now: CompPoly at 10^3 (raised heartbeats) running; chunked R7-jet file ready | since last: kernel_big back (R7jet kernel 84 s/14.9 GB, A2D-A4D 38-71 s/7-12 GB, natives pass; A1w50 hit kernel maxHeartbeats); kernel_big2 + ring_big asked; ring in prefix form passes at 2579 terms (infix statement is the cliff); result.md drafted | next: R7jetC under 6 GB, cluster results, finalize result.md
+STATUS 00:55 | now: result.md written; waiting for kernel_big3 (A1w50 with heartbeat cap 1e8) | since last: kernel_big2 clean (A2D-A4D 35-67 s, 6.8-11.8 GB); ring_big passed (ring at 22k terms prefix: 11.4 min, 18.8 GB); R7jetC chunked: 19 theorems, 231 s, peak 4.48 GB; CompPoly 10^3: data do not elaborate even at 4e6 heartbeats | next: fold kernel_big3 into result.md, final sync
 
 # M167 notes
 
@@ -38,6 +38,10 @@ Runner: `pilot/run.sh <file> [timeout] [memGB]`, `pilot/batch.sh t m names...`; 
 - Dchunk3: D(R1) in 3 chunks, peak 3.05 GB (memory freed between declarations).
 - gen.py `jetsC`: R7 jets with every intermediate stored, D-steps chunked at 60k D products, assembly in 3
   stored partial sums (19 theorems, one file).
+
+- kernel_big2: A2D-A4D clean; A1w50 stopped at 4e6 heartbeats after 420 s, 49 GB -> kernel_big3 (cap 1e8).
+- ring_big: A1L4_ringp passed on the cluster. R7jetC_kernelrec (gen.py jetsC) passed on the workstation.
+- CompPoly CP_A1L3: data elaboration times out at 4e6 heartbeats; abandoned (kernel cost at 89 terms decides).
 
 ## Next
 

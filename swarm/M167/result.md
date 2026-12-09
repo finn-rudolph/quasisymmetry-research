@@ -2,13 +2,16 @@
 
 **Answer.** Yes, the Lean kernel can check polynomial identities of this project's size by reflection, with only
 `propext` as an axiom. The cost is linear in the number of term products: **0.2-0.45 ms and 35-45 KB of kernel
-memory per product**. Memory is the binding limit, not time. One theorem fits about 1.3·10^5 products in 6 GB (about
-1 min). On the cluster one theorem did 3.5·10^5 products in 84 s and 14.9 GB. Larger checks are split into chunks
-with stored intermediate results. That costs no extra time, and each chunk keeps its own memory bound (measured).
-`native_decide` takes under 1 s on every input (6 s at 10^6 products), but it puts the compiler and interpreter
-into the trust base. Mathlib's `ring` works to 2.6·10^3 terms when the statement is written in prefix form. With
-ordinary infix sums, the statement itself does not elaborate at 553 terms. CompPoly builds, but its kernel path is
-about 500 times slower than a packed-code checker.
+memory per product**, from 10^2 to 3.5·10^5 products. Memory is the binding limit, not time. One theorem fits about
+1.3·10^5 products in 6 GB (about 1 min). On the cluster one theorem did 3.5·10^5 products in 84 s and 14.9 GB. At
+10^6 products in one theorem the kernel was still running after 420 s and 49 GB, so the cost there is above linear.
+Larger checks are split into chunks with stored intermediate results. That costs 1.5-2x the time, and each chunk
+keeps its own memory bound (measured: D(R1), and R7 from the jets in 4.5 GB). `native_decide` takes under 1 s on
+every input (6 s at 10^6 products), but it puts the compiler and interpreter into the trust base. Mathlib's `ring`
+works when the statement is written in prefix form: to 2.6·10^3 terms within 6 GB, and to 2.2·10^4 terms on the
+cluster (11.4 min, 18.8 GB). That is 25-50 times the reflective check's wall time (14-26 s) and 12 times its memory.
+With ordinary infix sums, the statement itself does not elaborate at 553 terms. CompPoly builds, but its kernel path
+is about 500 times slower than a packed-code checker.
 
 Evidence level: **exact** computations (the kernel checks), internally checked. Every pass has a negative control,
 the same identity with one coefficient changed by 1, and the checker returns `false` on it, proved as a theorem.
@@ -78,18 +81,18 @@ elaboration. WS = workstation (6 GB cap); CL = cluster.
 | A1L4 (A1 full) | 22 476 | 24 012 | kernel | 10.4 s, 3.6 s | 20 s | 2.20 | yes | yes |
 | | | | kernelrec | 6.3-10.5 s, 1.7-3.4 s | 14-26 s | 1.53 | yes | yes |
 | | | | native | interpreter 0.25 s; compilation 1.8 s | 13 s | 1.36 | yes | yes |
-| | | | ring, prefix | cluster request `ring_big` | | | | |
+| | | | ring, prefix CL | ring 61.8 s; statement 70 s; kernel 47.8 s; sharing 89 s; linting 86 s | 11.4 min | 18.8 | yes | — |
 | A1w5 (10^5) | 22 476 | 120 060 | kernelrec WS / CL | 32.1 s / 23 s | 40 s / 48 s | 4.67 / 4.65 | yes | yes |
 | | | | native | 0.51 s | 14 s | 1.43 | yes | yes |
-| A1w50 (10^6) | 22 476 | 1 080 540 | kernelrec CL | kernel heartbeat limit (200000) after 157 s | 3 min | 25.7 | **unfinished**; rerun `kernel_big2` | |
+| A1w50 (10^6) | 22 476 | 1 080 540 | kernelrec CL | stopped by maxHeartbeats: 200000 after 157 s (25.7 GB), 4000000 after 420 s (49.0 GB) | 3 / 7.6 min | 49.0 | **unfinished**; `kernel_big3` (cap 10^8) pending | |
 | | | | native CL | 6.2 s | 55 s | 2.06 | yes | yes |
 | A2S (DR1 stored) | 33 898 | 39 104 | kernel / kernelrec | 21.8 s / 11.2 s | 38 s / 23 s | 3.52 / 2.30 | yes | yes |
 | | | | native | 0.35 s | 19 s | 1.82 | yes | yes |
 | A3S, A4S (DR1, DR2 stored) | 43 782, 43 816 | 54 785, 56 946 | kernelrec | 15.9 s, 16.2 s | 32 s | 2.98, 3.03 | yes | yes |
 | A2D (DR1 in kernel) | 24 938 | 32 817 + 120 664 D | kernel (structural) WS | killed at 5 GB | | | **unfinished** | |
-| | | | kernelrec CL | 38 s, 2.1 s | 65 s | 6.78 | yes* | yes* |
+| | | | kernelrec CL | 35.2 s, 1.7 s | 58 s | 6.79 | yes | yes |
 | | | | native | 0.54 s | 15 s | 1.47 | yes | yes |
-| A3D, A4D (DR1, DR2 in kernel) | 25 627, 25 661 | 42-44k + 241 776 D | kernelrec CL | 66.7 s, 70.5 s | 95-101 s | 11.7, 11.8 | yes* | yes* |
+| A3D, A4D (DR1, DR2 in kernel) | 25 627, 25 661 | 42-44k + 241 776 D | kernelrec CL | 66.3 s, 67.1 s | 90-92 s | 11.7, 11.8 | yes | yes |
 | | | | native (A4D, WS / CL) | 0.80 s / 1.06 s | 16 s / 37 s | 1.50 | yes | yes |
 | Dlad100 / 300 / 1000 | 1 095 / 3 257 / 7 816 | 866+2 153 / 3 028+13 335 / 7 587+58 028 D | kernelrec | 0.53 s / 4.0 s / 19.7 s | 1-22 s | 0.59 / 1.09 / 2.97 | yes | yes |
 | Dlad2902 = D(R1) | 12 320 | 12 091 + 120 664 D | kernelrec | 60.1 s | 65 s | 5.72 | yes | yes |
@@ -97,10 +100,10 @@ elaboration. WS = workstation (6 GB cap); CL = cluster.
 | Dchunk3 = D(R1) in 3 chunks | 30 825 | 56.8k / 37.1k / 26.8k D, then sums | kernelrec | 34.7 + 24.2 + 18.8 s; sums 1.9 + 10.3 s | 106 s | **3.05** | yes | yes (sum) |
 | R7jet (R7 from the jets) | 11 839 | 188 927 D + ≤ 160 002 | kernelrec CL | 84.1 s, 3.3 s | 108 s | 14.9 | yes | yes |
 | | | | native WS / CL | 0.74 s | 8 s / 28 s | 0.95 | yes | yes |
+| R7jetC (the same, every jet and partial sum stored; 19 theorems) | 67 071 | D steps in chunks of ≤ 60k; assembly in 3 parts | kernelrec WS | 231 s in all; largest theorem 43 s | 4.5 min | **4.48** | yes | yes |
 
-\* A2D-A4D on the cluster: both theorems type-checked with no kernel error. The run then exited 1 because the
-generator had not marked `fld1` noncomputable. That is a compiler error in an unrelated definition; the generator
-is fixed, and clean reruns are in `kernel_big2`.
+A2D-A4D: numbers from the clean reruns (`kernel_big2`). The first runs (`kernel_big`) gave the same kernel times
+and exited 1 only on a compiler error in an unrelated definition (`fld1` not marked noncomputable; generator fixed).
 
 Elaboration of the data, the same for every method, is 0.2 ms per term with raw literals: 4.5 s for A1's 22k
 terms, 7-9 s for 34-44k. Writing the `.olean` (`lean -o`, A1L4): 5.1 MB for `kernelrec`, whose data are
@@ -112,9 +115,14 @@ structural core. `native_decide` adds one auxiliary axiom per theorem, `<thm>._n
 orchestrator saw `…ax_1_1`). `#print axioms` does **not** show `Lean.ofReduceBool`, as M153 assumed. The trust
 base is still visible per theorem, through these auxiliary axioms.
 
-**The kernel obeys `maxHeartbeats`.** The default limit of 200000 stops `decide +kernel` somewhere between
-3.5·10^5 products (R7jet passed in 84 s) and 1.08·10^6 (A1w50 stopped after 157 s). A library needs
-`set_option maxHeartbeats` with a comment (`lean/README.md` allows it), or chunks below the limit.
+**The kernel obeys `maxHeartbeats`.**
+- The default limit of 200000 stops `decide +kernel` somewhere between 3.5·10^5 products (R7jet passed in 84 s)
+  and 1.08·10^6 (A1w50 stopped after 157 s, at 25.7 GB).
+- With 4000000, A1w50 stopped after 420 s at 49.0 GB, still unfinished. That is at least 0.39 ms and 45 KB per
+  product, against 0.19 ms and 35 KB at 1.2·10^5 on the same cluster. So a single theorem of 10^6 products costs
+  more than linear (measured lower bound; `kernel_big3` runs it with a cap of 10^8).
+- A library needs `set_option maxHeartbeats` with a comment (`lean/README.md` allows it), or chunks below the
+  limit. The chunks are the better choice.
 
 ## 3. Largest size per method within 6 GB and one hour (workstation)
 
@@ -122,7 +130,7 @@ base is still visible per theorem, through these auxiliary axioms.
 |---|---|---|
 | kernel reflection (kernelrec) | 1.3·10^5 products per theorem: D(R1), 60 s, 5.7 GB; A1w5, 32 s, 4.7 GB | memory (about 40 KB per product); unlimited with chunking (Dchunk3) |
 | `native_decide` | everything tried, including 1.08·10^6 products (6 s, cluster) | none seen; the data's compilation (LCNF and IR, about 2 s per 2·10^4 terms) and a 12x larger olean |
-| `ring`, prefix statement | 2.6·10^3 terms (70 s, 3.5 GB) | memory; 10^4 on the cluster (`ring_big`) |
+| `ring`, prefix statement | 2.6·10^3 terms (70 s, 3.5 GB) | memory; on the cluster 2.2·10^4 terms passed (11.4 min, 18.8 GB) |
 | `ring`, infix statement | 89 terms | elaboration of the infix sum: none at 553 terms within 10 min |
 | CompPoly `decide +kernel` | 89 terms (12 s, 3.7 GB) | kernel cost about 500x mine; at 2579 terms the data do not elaborate |
 
@@ -138,7 +146,9 @@ At 0.2-0.45 ms and 35-45 KB per product, with chunks of at most about 10^5 produ
 - **Recomputations with intermediates of 10^4-10^5 terms.** One D of a row costs 1.2·10^5 products for R1 and R2
   and 4.6·10^5 for R3. The jets for R7 cost 1.9·10^5 D products, plus up to 1.6·10^5 for the substitution (84 s,
   14.9 GB unchunked). Stored intermediate results (each r_j, s_j, DR_i as data, each step one theorem, split
-  further where a step exceeds 10^5 products) bring every theorem under 6 GB, at the same total time.
+  further where a step exceeds 10^5 products) bring every theorem under 6 GB. Measured for R7: 19 theorems, peak
+  4.48 GB, 231 s of kernel time on the workstation. That is about 2x the unchunked time after correcting for the
+  cluster's faster CPU: the stored partial sums are merged once more.
 - **Total.** About 30 identities of 10^4-10^5 products, plus row derivations of 10^5-10^6 products each, come to
   roughly 10^6-10^7 products: **5-60 min of kernel time** for the whole certificate layer, in theorems of at most
   6 GB. The stored intermediates add a few MB of data, about 0.2 ms per term to elaborate. (Heuristic
@@ -177,7 +187,7 @@ At 0.2-0.45 ms and 35-45 KB per product, with chunks of at most about 10^5 produ
    intermediate results (jets, DR_i, partial sums) and check each step as an identity of at most about 10^5
    products. Each step is a theorem of at most 6 GB and about 1 min; the total stays within an hour. Measured:
    D(R1) in one theorem (60 s, 5.7 GB) and in three (78 s plus sums, 3.05 GB); R7 from the jets in one theorem on
-   the cluster (84 s, 14.9 GB).
+   the cluster (84 s, 14.9 GB), and in 19 theorems on the workstation (231 s in all, peak 4.48 GB).
 3. **`native_decide`:** not needed for any polynomial identity of the target. Keep it as a development
    accelerator: it is 50-100x faster and confirms a certificate before the kernel run. The final theorems should
    not depend on its auxiliary axioms.
@@ -226,16 +236,15 @@ At 0.2-0.45 ms and 35-45 KB per product, with chunks of at most about 10^5 produ
 ## 9. Failures, unfinished runs, open requests
 
 - `ring` with infix statements: unfinished at 553 terms (statement alone > 10 min) and at 2579 terms (> 20 min,
-  4.9 GB) on the workstation. The cluster run `A1L3_ring` (8 h limit) was still going at the time of writing. This
-  shows a failure of the infix statement, not of `ring`.
+  4.9 GB) on the workstation. The cluster run `A1L3_ring` was still going after 41 min, and I asked for it to be
+  cancelled. This shows a failure of the infix statement, not of `ring`.
 - `A2D_kernel` (structural core, D in the kernel): killed at 5 GB on the workstation. Superseded by kernelrec on the
   cluster.
 - CompPoly at 2579 terms: the data do not elaborate (above). I made no further attempt (chunked raw-literal data), since
   the kernel cost at 89 terms already rules the library out at 10^4.
-- Pending cluster requests: `kernel_big2` (A2D-A4D clean reruns; A1w50 with `maxHeartbeats 4000000`) and `ring_big`
-  (`ring` at 22 476 terms, prefix form).
-- Not done: M145's relations (16) at degree 3. These are 282 terms, so trivially within reach. Also not done: a
-  check of the jet-form R7 with stored jets (it would replace the 14.9 GB theorem by about 10 theorems under 6 GB).
+- A1w50 (10^6 products in one theorem): unfinished twice, stopped by `maxHeartbeats` (157 s, 420 s). The pending
+  cluster request `kernel_big3` runs it with a cap of 10^8, 360 GB, 6 h.
+- Not done: M145's relations (16) at degree 3. These are 282 terms, so trivially within reach.
 
 ## 10. Next steps
 
