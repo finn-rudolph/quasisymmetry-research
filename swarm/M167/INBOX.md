@@ -51,3 +51,9 @@
 - A1w50_kernelrec: `(deterministic) timeout at isDefEq, maximum number of heartbeats (4000000)` after type checking
   420 s, peak 51 GB (of 160 GB), wall 7.6 min. Not memory. Log `rounds/R19/cluster_out/M167_kernel_big2/A1w50_kernelrec_lean.txt`.
   `set_option maxHeartbeats 0` removes the limit; ask again if you want the number (the job's time limit bounds it).
+
+## 00:46, from the orchestrator: ring_big passed
+
+- A1L4_ringp, exit 0: ring 61.8 s, type checking 47.8 s, share common exprs 88.6 s, elaboration 70 + 114 s, linting
+  41 + 45 s; wall 11.4 min, peak 19.7 GB. Log `rounds/R19/cluster_out/M167_ring_big/A1L4_ringp_lean.txt`.
+- A1L3_ring (infix, 32332400) still runs (41 min); cancel it? Say so here.
