@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 8 Dec 23:11.
+10:26 on 272597c. Written 8 Dec 23:23.
 
 ## Aim of round 19
 
@@ -31,10 +31,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   the reviewed statements checked in Lean. Re-check 22:26 (REVIEW_2.md, committed in the worktree, ebe2958): all
   four FAITHFUL, no edits. The user (8 Dec, night) reviews `QS.N` and its definitions after sleeping: leave X90 unmerged in
   its worktree; then the user's go to freeze the seven careful rows (CircularFields light, not frozen) and merge.
-- **X91** ((T*_4), careful) ENDED 23:02 (28 min), worktree `~/Code/mhd_wt/X91`, branch X91 at b202873: `QS.TStar4` on
-  the quotient presentation, data from `lean/gen/tstar4.py`, witnesses proved; module system used (X90 does not:
-  a convention for the user). Check PASS (mine, 749 declarations). Careful referee (Opus xhigh, cores 4-7) running
-  since 23:11. Then: freeze on FAITHFUL (careful, the user's tier) and merge after X90.
+- **X91** ((T*_4), careful) ENDED 23:02, REVIEWED 23:22 (all FAITHFUL, no edits; data equal term by term), MERGED
+  23:23 (3b2301e), not frozen. Worktree `~/Code/mhd_wt/X91` kept until M167 ends (its brief points there). Asked
+  the user: the module convention (X91 uses modules, X90 not; a module cannot import a non-module; referee:
+  modules, convert X90's headers before its freeze, then a short re-check), then freeze X91's careful rows.
 - **M167** (Lean pilot P1) RUNNING since 23:11, Opus xhigh (Agent tool, `swarm/.state/M167.agent`), cores 8-11, 4 h
   (until 03:11), brief `swarm/M167/BRIEF.md`; cluster through requests. Tell it in its INBOX when the cluster's
   Lean install is confirmed.
