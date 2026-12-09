@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:15.
+10:26 on 272597c. Written 9 Dec 18:18.
 
 ## Aim of round 19
 
@@ -18,9 +18,9 @@ independent lanes never get it.
   queued; collect with `cluster_out.py M173/p2_big <jobs>`; a late result goes to a referee before use.
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as
   proposed). Worktrees `~/Code/mhd_wt/<ID>`. At each end: referee per tier, merge, freeze.
-  - M174 K2 RUNNING (Fable, cores 8-11, 2 GB, 4 h from 17:20): careful for b3997828, light for the rest. Told
-    (INBOX 17:58) to say in result.md whether its curve leaves carry over to germs (for M176); the hash pitfall
-    (INBOX 18:07).
+  - M174 K2 ENDED 18:17; its referee (Opus, careful for the place lemma and `Places`, light for the rest) RUNNING
+    from 18:18, cores 8-11, 2 GB. Germs (for M176): `Places` carries over to divisors, the curve leaves need a germ
+    form (M174 result.md §9).
   - M175 H ENDED 18:07; its referee (Opus, careful for `GenuineRows`, light for the rest) RUNNING from 18:08, cores
     12-15, 2 GB. Open for me after it: the row-by-row chart relation (R_0 = 6K^-3 H03, ...) as a statement for H3's
     proof lane (M175 result.md); M175's rule notes (`LEAN_NUM_THREADS=1`; `meta import` for `#guard`; `QS/Tests/`
@@ -39,8 +39,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-1 X96's referee; 2-3 M176; 4-7 M173's referee; 8-11 M174; 12-15 M175's referee; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M175's referee 2, M174 2, X96's referee 2, M176 1
+- **Cores:** 0-1 X96's referee; 2-3 M176; 4-7 M173's referee; 8-11 M174's referee; 12-15 M175's referee; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M175's referee 2, M174's referee 2, X96's referee 2, M176 1
   (10 nominal; Lean's oleans are shared file pages, so real use is lower). A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
