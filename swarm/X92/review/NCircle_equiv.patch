@@ -1,0 +1,20 @@
+diff --git a/lean/QS/Proofs/NCircle.lean b/lean/QS/Proofs/NCircle.lean
+index 0653059..bc6272a 100644
+--- a/lean/QS/Proofs/NCircle.lean
++++ b/lean/QS/Proofs/NCircle.lean
+@@ -315,4 +315,15 @@ public theorem bracket_nonzero : ∃ p ∈ domain,
+   have h := congrArg (fun v : E3 ↦ v 1) heq
+   norm_num [radiusSq, p, vec] at h
+ 
++/-- Added by X92's careful referee (scratch worktree X92eq only): the curl of the elliptic
++witness is nonzero at the elliptic point of the circle itself. -/
++public theorem curl_nonzero_at_axis : E3.curl (magnetic 1) (circle.point 0) ≠ 0 := by
++  have hp : circle.point 0 ∈ domain := by
++    change 0 < radiusSq (point 0)
++    simp [radiusSq_point]
++  rw [curl_magnetic 1 hp]
++  intro heq
++  have h := congrArg (fun v : E3 ↦ v 1) heq
++  simp [circle, point, vec] at h
++
+ end QS.CircleExample
