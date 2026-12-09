@@ -1,0 +1,29 @@
+field keys: ['A', 'D_a', 'D_c', 'D_d', 'D_e', 'D_t', 'D_u', 'D_v']
+A is free of eta (e): True
+all seven field components agree with field.txt (D_u = A + e - u^2, D_v = A - e - v^2, D_e)
+f is polynomial in s (no negative powers): OK
+f_u(0) at the balance: Ue  -> U_e(0) = [0]
+f_t(0, U0) = 0
+f_c(0, U0) = 0
+f_d(0, U0) = 0
+f_a(0, U0) = 0
+f_u(0, U0) = 0
+f_v(0, U0) = 0
+f_e(0, U0) = 0
+Kovalevskaya matrix (rows/cols t,c,d,a,u,v,e):
+⎡0  -1/2  -1/2  1/2   0     0    0 ⎤
+⎢                                  ⎥
+⎢0   1     -1    0   1/2    0    0 ⎥
+⎢                                  ⎥
+⎢0   -1    1     0    0    1/2   0 ⎥
+⎢                                  ⎥
+⎢0   0     0     1    0     0    0 ⎥
+⎢                                  ⎥
+⎢4   1     1    -2   5/2   -1/2  1 ⎥
+⎢                                  ⎥
+⎢4   1     1    -2   -1/2  5/2   -1⎥
+⎢                                  ⎥
+⎣0   -2    2     0    1     -1   3 ⎦
+characteristic polynomial: (lam - 4)*(lam - 3)*(lam - 2)*(lam - 1)**3*(lam + 1)
+eigenvalues: {4: 1, 3: 1, 2: 1, -1: 1, 1: 3}
+free symbols of the char. polynomial: ['lam']

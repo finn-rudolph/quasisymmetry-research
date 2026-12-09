@@ -1,4 +1,4 @@
-STATUS 18:08 | FOR K2: the place form of [b400eeac] needs the type-(ii) curve statements in GERM form: a C-algebra map psi: ChartRing -> LaurentSeries K (K any alg. closed field containing C, e.g. the closure of a residue field) with psi(J k) = 0, psi(D f) = V * derivative(psi f), V != 0, ord psi(t) > 0; from x bounded and ell unbounded conclude (a) the (ii) cell (2 ord ell + ord t = 0, ord(t ell^2 + 1) > 0, c - d bounded) and (b) 2 x0^2 = h_F (x0 = constant coeff of psi x), all h_F, delta != 0. Curve form = germ form + PlaceCurve. | now: writing the restated [b400eeac] with proof | next: 5(b3) check, K4 sheet
+STATUS 18:18 | FOR K2: the place form of [b400eeac] needs the type-(ii) curve statements in GERM form: a C-algebra map psi: ChartRing -> LaurentSeries K (K alg. closed, e.g. closure of a residue field) with psi(J k)=0, psi(D f)=V*derivative(psi f), V!=0, ord psi(t)>0; needed: cell (ii) of CurvePoleCells for germs (x bounded, ell unbounded => 2ord ell+ord t=0, t ell^2 -> -1, c-d bounded). PlaceCurve is the case kappa=C of the new PlaceLeaf (Lemma L). | now: K4 statement sheet | since last: [b400eeac] restated + proved in place form (b400eeac_place.md): Lemma T, formal leaf Lemma L, chart arclength Lemma A (exact, spectrum -1,1,1,1,2,3,4), 2X^2=h_F | next: sheet, 0d12eb98 reading, result.md
 
 # M176 notes
 
@@ -12,3 +12,10 @@ STATUS 18:08 | FOR K2: the place form of [b400eeac] needs the type-(ii) curve st
      is an order-preserving differential embedding (F', D) -> (kappa((tau)), V d/dtau), V = Psi(Dz), Psi f = res f mod tau.
   3. germ over K = alg. closure of kappa: M137 family B (d>0) => type (ii); arclength (no last paragraph) => canonical
      chart; alt2 l.27-31 / brief check => 2 x0^2 = h_F with x0 = X transcendental: contradiction.
+- 18:05-18:18 wrote `b400eeac_place.md` (Theorem B_N with full proof; Theorem B general). Computation
+  `scripts/chart_kovalevskaya.py` -> `.txt` (sha256 9658183055d4f87f…127934): chart field rescaled by (R2) weights at the
+  type-(ii) balance (-1/4,1/2,1/2,0,-1,-1,0) has Kovalevskaya char. poly (l+1)(l-1)^3(l-2)(l-3)(l-4), constant-free.
+  Brief's type_ii_check rerun identical (`scripts/type_ii_check_rerun.txt`, sha256 8e15abf5…bd15d).
+- [0d12eb98] reading checked: X78 l.39-68 (sub-square-root, Taylor flow, Fuchs/continuation) off (N)'s route; (N) uses
+  l.7-37 only (+ l.70's pointer to [a5f03b8f]); X83 wall.md takes "x, l bounded, Z unit" from 5(b) and is used at moving
+  centre only. Confirmed.
