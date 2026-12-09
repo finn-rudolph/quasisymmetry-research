@@ -82,6 +82,8 @@ independent lanes never get it.
   `git worktree add -q -b <ID> ~/Code/mhd_wt/<ID> HEAD`;
   `ln -s ~/Code/mhd/.venv ~/Code/mhd_wt/<ID>/.venv` (excluded in `.git/info/exclude`);
   `mkdir -p ~/Code/mhd_wt/<ID>/lean/.lake && cp -a --reflink=always ~/Code/mhd/lean/.lake/packages ~/Code/mhd_wt/<ID>/lean/.lake/`;
+  `cp -a --reflink=always ~/Code/mhd/lean/.lake/build ~/Code/mhd_wt/<ID>/lean/.lake/` (the built frozen proofs: a
+  fresh `lean/check.sh` otherwise rebuilds CertA1, about 4 GB; M175 was killed at 2 GB, 9 Dec);
   `echo <cores> > swarm/.state/<ID>.cores`;
   `cd ~/Code/mhd_wt/<ID> && SW_TIMEOUT=600 swarm/sw lean <ID> lake exe cache get`.
 - Codex Lean lane launch (its own command, after the setup):
