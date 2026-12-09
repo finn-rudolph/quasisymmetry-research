@@ -8,7 +8,7 @@ borrow condition is checked by the checker itself, so M167's carry gap is closed
 `TermTable` data, and the first certificate theorem in final form: **`QS.CertA1`, Theorem A's identity A1 in X91's
 `ChartRing` at every complex value of the constants, proved** (24012 products; one file, 40 s, 4.0 GB). The careful
 referee found every statement FAITHFUL; its edits E1-E6 are applied. `lean/check.sh` passes; axioms of every M169
-proof: `propext`, `Classical.choice`, `Quot.sound` (the witnesses `[propext]` or fewer).
+proof: at most `propext`, `Classical.choice`, `Quot.sound` (the pure `decide +kernel` witnesses `[propext]` or none).
 
 ## 1. Format and design decisions
 
