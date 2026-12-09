@@ -39,6 +39,8 @@ Lemma 0 (c), (d), (e) and the sentence after its proof:
 > (e) *Tangent to the flow* (M146 Remark 2.3: $D=z^kD'$, $D'(z\mathcal O)\subseteq z\mathcal O$, $D'$ inducing
 > $\bar D'\ne0$ on $\kappa$) $\implies$ shift $\ge k$ with $\bar\partial=\bar D'\ne0$.
 >
+> [...]
+>
 > So every place is one of: **transversal** ($\bar\partial=0$, $\phi\neq0$ at the exact shift), **tangent**
 > ($\bar\partial\ne0$ at the exact shift), and the two may be combined (both nonzero) only on surfaces.
 
