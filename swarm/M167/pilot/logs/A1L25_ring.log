@@ -1,0 +1,2 @@
+[sw] stopped after 900s (SW_TIMEOUT=<seconds> for a longer limit). Unfinished, not a Lean error: exit 3
+exit 3

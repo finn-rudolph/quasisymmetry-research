@@ -1,0 +1,50 @@
+elaboration took 178ms
+elaboration took 177ms
+elaboration took 172ms
+type checking took 10.7s
+type checking took 11s
+'CP_A1L2_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.319ms
+	compilation (IR) 11.7ms
+	compilation (LCNF base) 95.8ms
+	compilation (LCNF impure) 36.8ms
+	compilation (LCNF mono) 92.8ms
+	declTypeLinter 9.37ms
+	elaboration 749ms
+	fix level params 0.384ms
+	instantiate metavars 4.26ms
+	let-to-have transformation 0.309ms
+	linting 166ms
+	module linting 2.2ms
+	parsing 18.3ms
+	process pre-definitions 95.8ms
+	share common exprs 6.6ms
+	tactic execution 1.63ms
+	tacticAnalysis 7.5ms
+	type checking 21.7s
+	typeclass inference 85.1ms
+	Command being timed: "lean ~/Code/lean/M167_libs/CompPoly/M167/CP_A1L2.lean"
+	User time (seconds): 17.22
+	System time (seconds): 9.31
+	Percent of CPU this job got: 80%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:33.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3674020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3373
+	Minor (reclaiming a frame) page faults: 603887
+	Voluntary context switches: 10808
+	Involuntary context switches: 321
+	Swaps: 0
+	File system inputs: 1171048
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

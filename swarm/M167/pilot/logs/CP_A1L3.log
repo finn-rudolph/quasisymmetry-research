@@ -1,0 +1,98 @@
+parsing took 110ms
+parsing took 239ms
+parsing took 179ms
+parsing took 122ms
+M167/CP_A1L3.lean:16:20937: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+linting took 173ms
+elaboration took 25.6s
+M167/CP_A1L3.lean:17:20940: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+linting took 200ms
+elaboration took 28.3s
+M167/CP_A1L3.lean:19:20544: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+linting took 204ms
+elaboration took 28.5s
+M167/CP_A1L3.lean:21:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+let-to-have transformation took 404ms
+type checking took 122ms
+compilation (LCNF base) took 106ms
+process pre-definitions took 187ms
+linting took 107ms
+elaboration took 12.8s
+let-to-have transformation took 160ms
+compilation (LCNF base) took 200ms
+compilation (LCNF mono) took 180ms
+compilation (LCNF impure) took 127ms
+linting took 176ms
+elaboration took 3.37s
+M167/CP_A1L3.lean:25:28: error(lean.unknownIdentifier): Unknown identifier `p0`
+
+Note: It is not possible to treat `p0` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+M167/CP_A1L3.lean:25:38: error(lean.unknownIdentifier): Unknown identifier `p1`
+
+Note: It is not possible to treat `p1` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+M167/CP_A1L3.lean:26:34: error(lean.unknownIdentifier): Unknown identifier `p0bad`
+
+Note: It is not possible to treat `p0bad` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+M167/CP_A1L3.lean:26:47: error(lean.unknownIdentifier): Unknown identifier `p1`
+
+Note: It is not possible to treat `p1` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+'CP_A1L3_pass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 0.242ms
+	compilation (IR) 85.6ms
+	compilation (LCNF base) 316ms
+	compilation (LCNF impure) 131ms
+	compilation (LCNF mono) 224ms
+	declTypeLinter 128ms
+	elaboration 98.7s
+	fix level params 0.968ms
+	instantiate metavars 20ms
+	let-to-have transformation 564ms
+	linting 933ms
+	module linting 0.115ms
+	parsing 685ms
+	process pre-definitions 288ms
+	share common exprs 36.4ms
+	tactic execution 1.28ms
+	tacticAnalysis 6.06ms
+	type checking 315ms
+	typeclass inference 808s
+Command exited with non-zero status 1
+	Command being timed: "lean M167/CP_A1L3.lean"
+	User time (seconds): 907.85
+	System time (seconds): 5.74
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:23.45
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3277224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2854
+	Minor (reclaiming a frame) page faults: 248207
+	Voluntary context switches: 11010
+	Involuntary context switches: 9531
+	Swaps: 0
+	File system inputs: 1000552
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit 1

@@ -1,0 +1,96 @@
+rows parsed: {'R0_Xi': 768, 'R1_W12': 2902, 'R2_W21': 2895, 'R3_H04': 9424, 'R4_H13': 9382, 'R5_H22': 8720, 'R6_H31': 9409, 'R7_H40': 9443}
+== A1L2_kernelrec.lean: inputs ['R4_H13', 'R3_H04', 'R1_W12', 'R0_Xi'], 4 pairs, depth 2
+  R4_H13: 31 terms, = 3072 * R4_H13 (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a v u dl)
+  R3_H04: 30 terms, = 12288 * R3_H04 (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a v u dl)
+  R1_W12: 16 terms, = 64 * R1_W12 (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a v u dl)
+  R0_Xi: 12 terms, = 2 * R0_Xi (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a v u dl)
+  identity sum q_i X_i: 0 terms left (HOLDS); products 89; largest field sum 37 (< 256: True)
+== A1L3_kernelrec.lean: inputs ['R4_H13', 'R3_H04', 'R1_W12', 'R0_Xi'], 4 pairs, depth 2
+  R4_H13: 984 terms, = 49152 * R4_H13 (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a)
+  R3_H04: 982 terms, = 196608 * R3_H04 (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a)
+  R1_W12: 438 terms, = 1024 * R1_W12 (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a)
+  R0_Xi: 175 terms, = 64 * R0_Xi (vars set to 0: hFFFF mFFF mFFG mFGG mGGG lFF lFG lGG omF hFF hF e a)
+  identity sum q_i X_i: 0 terms left (HOLDS); products 2929; largest field sum 39 (< 256: True)
+== A1L4_kernelrec.lean: inputs ['R4_H13', 'R3_H04', 'R1_W12', 'R0_Xi'], 4 pairs, depth 2
+  R4_H13: 9382 terms, = 49152 * R4_H13
+  R3_H04: 9424 terms, = 196608 * R3_H04
+  R1_W12: 2902 terms, = 1024 * R1_W12
+  R0_Xi: 768 terms, = 64 * R0_Xi
+  identity sum q_i X_i: 0 terms left (HOLDS); products 24012; largest field sum 39 (< 256: True)
+== A2D_kernelrec.lean: inputs ['R5_H22', 'R3_H04', 'R1_W12', 'R2_W21', 'R0_Xi', 'D_t', 'D_c', 'D_d', 'D_a', 'D_u', 'D_v', 'D_e'], 6 pairs, depth 3
+  R5_H22: 8720 terms, = 32768 * R5_H22
+  R3_H04: 9424 terms, = 196608 * R3_H04
+  R1_W12: 2902 terms, = 1024 * R1_W12
+  R2_W21: 2895 terms, = 1024 * R2_W21
+  R0_Xi: 768 terms, = 64 * R0_Xi
+  D_t: 4 terms, = 512 * field.txt D_t
+  D_c: 4 terms, = 512 * field.txt D_c
+  D_d: 4 terms, = 512 * field.txt D_d
+  D_a: 3 terms, = 512 * field.txt D_a
+  D_u: 36 terms, = 512 * field.txt D_u
+  D_v: 36 terms, = 512 * field.txt D_v
+  D_e: 142 terms, = 512 * field.txt D_e
+  identity sum q_i X_i: 0 terms left (HOLDS); products 159768; largest field sum 54 (< 256: True)
+== A2S_kernelrec.lean: inputs ['R5_H22', 'R3_H04', 'R1_W12', 'R2_W21', 'DR1_W12', 'R0_Xi'], 6 pairs, depth 2
+  R5_H22: 8720 terms, = 32768 * R5_H22
+  R3_H04: 9424 terms, = 196608 * R3_H04
+  R1_W12: 2902 terms, = 1024 * R1_W12
+  R2_W21: 2895 terms, = 1024 * R2_W21
+  DR1_W12: 9189 terms, = 4096 * D R1_W12
+  R0_Xi: 768 terms, = 64 * R0_Xi
+  identity sum q_i X_i: 0 terms left (HOLDS); products 39104; largest field sum 38 (< 256: True)
+== A3D_kernelrec.lean: inputs ['R6_H31', 'R3_H04', 'R1_W12', 'R2_W21', 'R0_Xi', 'D_t', 'D_c', 'D_d', 'D_a', 'D_u', 'D_v', 'D_e'], 7 pairs, depth 3
+  R6_H31: 9409 terms, = 49152 * R6_H31
+  R3_H04: 9424 terms, = 196608 * R3_H04
+  R1_W12: 2902 terms, = 1024 * R1_W12
+  R2_W21: 2895 terms, = 1024 * R2_W21
+  R0_Xi: 768 terms, = 64 * R0_Xi
+  D_t: 4 terms, = 512 * field.txt D_t
+  D_c: 4 terms, = 512 * field.txt D_c
+  D_d: 4 terms, = 512 * field.txt D_d
+  D_a: 3 terms, = 512 * field.txt D_a
+  D_u: 36 terms, = 512 * field.txt D_u
+  D_v: 36 terms, = 512 * field.txt D_v
+  D_e: 142 terms, = 512 * field.txt D_e
+  identity sum q_i X_i: 0 terms left (HOLDS); products 296561; largest field sum 53 (< 256: True)
+== A4D_kernelrec.lean: inputs ['R7_H40', 'R3_H04', 'R1_W12', 'R2_W21', 'R0_Xi', 'D_t', 'D_c', 'D_d', 'D_a', 'D_u', 'D_v', 'D_e'], 7 pairs, depth 3
+  R7_H40: 9443 terms, = 196608 * R7_H40
+  R3_H04: 9424 terms, = 196608 * R3_H04
+  R1_W12: 2902 terms, = 1024 * R1_W12
+  R2_W21: 2895 terms, = 1024 * R2_W21
+  R0_Xi: 768 terms, = 64 * R0_Xi
+  D_t: 4 terms, = 512 * field.txt D_t
+  D_c: 4 terms, = 512 * field.txt D_c
+  D_d: 4 terms, = 512 * field.txt D_d
+  D_a: 3 terms, = 512 * field.txt D_a
+  D_u: 36 terms, = 512 * field.txt D_u
+  D_v: 36 terms, = 512 * field.txt D_v
+  D_e: 142 terms, = 512 * field.txt D_e
+  identity sum q_i X_i: 0 terms left (HOLDS); products 298722; largest field sum 53 (< 256: True)
+== A4S_kernelrec.lean: inputs ['R7_H40', 'R3_H04', 'R1_W12', 'R2_W21', 'DR1_W12', 'DR2_W21', 'R0_Xi'], 7 pairs, depth 2
+  R7_H40: 9443 terms, = 196608 * R7_H40
+  R3_H04: 9424 terms, = 196608 * R3_H04
+  R1_W12: 2902 terms, = 1024 * R1_W12
+  R2_W21: 2895 terms, = 1024 * R2_W21
+  DR1_W12: 9189 terms, = 4096 * D R1_W12
+  DR2_W21: 9195 terms, = 4096 * D R2_W21
+  R0_Xi: 768 terms, = 64 * R0_Xi
+  identity sum q_i X_i: 0 terms left (HOLDS); products 56946; largest field sum 37 (< 256: True)
+== Dlad2902_kernelrec.lean: inputs ['T', 'DT', 'D_t', 'D_c', 'D_d', 'D_a', 'D_u', 'D_v', 'D_e'], 2 pairs, depth 3
+  T: no row of that name (truncation or constructed); not compared
+  DT: no row of that name (truncation or constructed); not compared
+  D_t: 4 terms, = 512 * field.txt D_t
+  D_c: 4 terms, = 512 * field.txt D_c
+  D_d: 4 terms, = 512 * field.txt D_d
+  D_a: 3 terms, = 512 * field.txt D_a
+  D_u: 36 terms, = 512 * field.txt D_u
+  D_v: 36 terms, = 512 * field.txt D_v
+  D_e: 142 terms, = 512 * field.txt D_e
+  identity sum q_i X_i: 0 terms left (HOLDS); products 139042; largest field sum 54 (< 256: True)
+== A1w5_kernelrec.lean: inputs ['R4_H13', 'R3_H04', 'R1_W12', 'R0_Xi'], 4 pairs, depth 2
+  R4_H13: 9382 terms, = 49152 * R4_H13
+  R3_H04: 9424 terms, = 196608 * R3_H04
+  R1_W12: 2902 terms, = 1024 * R1_W12
+  R0_Xi: 768 terms, = 64 * R0_Xi
+  identity sum q_i X_i: 0 terms left (HOLDS); products 120060; largest field sum 39 (< 256: True)
+all checks passed

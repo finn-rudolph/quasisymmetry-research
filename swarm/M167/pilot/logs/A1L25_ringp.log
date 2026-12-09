@@ -1,0 +1,143 @@
+parsing took 191ms
+parsing took 305ms
+../scratch/M167/gen_out/A1L25_ringp.lean:10:8: warning: declaration uses `sorry`
+linting took 648ms
+elaboration took 1.14s
+../scratch/M167/gen_out/A1L25_ringp.lean:13:56: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:58: warning: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:60: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:62: warning: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:67: warning: Variable name `hF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:70: warning: Variable name `hFF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hFF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:79: warning: Variable name `hFFFF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hFFFF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:85: warning: Variable name `omF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _omF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:93: warning: Variable name `lFF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _lFF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:97: warning: Variable name `lFG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _lFG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:101: warning: Variable name `lGG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _lGG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:105: warning: Variable name `mFFF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _mFFF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:110: warning: Variable name `mFFG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _mFFG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:115: warning: Variable name `mFGG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _mFGG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../scratch/M167/gen_out/A1L25_ringp.lean:13:120: warning: Variable name `mGGG` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _mGGG
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ring took 1.4s
+share common exprs took 1.35s
+type checking took 921ms
+process pre-definitions took 128ms
+linting took 1.42s
+elaboration took 2.32s
+cumulative profiling times:
+	attribute application 0.0374ms
+	declTypeLinter 32.6ms
+	elaboration 3.46s
+	fix level params 21.9ms
+	instantiate metavars 22.7ms
+	let-to-have transformation 1.53ms
+	linting 2.08s
+	module linting 4.55ms
+	norm_num 435ms
+	parsing 496ms
+	process pre-definitions 133ms
+	ring 1.4s
+	share common exprs 1.37s
+	tactic execution 23ms
+	tacticAnalysis 26.1ms
+	type checking 953ms
+	typeclass inference 1.1s
+	Command being timed: "lean ../scratch/M167/gen_out/A1L25_ringp.lean"
+	User time (seconds): 10.73
+	System time (seconds): 2.22
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2058028
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 117451
+	Voluntary context switches: 787
+	Involuntary context switches: 180
+	Swaps: 0
+	File system inputs: 1552
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

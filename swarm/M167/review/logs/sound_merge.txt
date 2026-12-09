@@ -1,0 +1,39 @@
+../scratch/M167_review/ctl/sound_merge.lean:107:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+../scratch/M167_review/ctl/sound_merge.lean:109:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+../scratch/M167_review/ctl/sound_merge.lean:144:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'M167S.sem_addP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M167S.field_add' depends on axioms: [propext, Quot.sound]
+'M167S.field_sub_unit' depends on axioms: [propext, Quot.sound]
+	Command being timed: "lean ../scratch/M167_review/ctl/sound_merge.lean"
+	User time (seconds): 1.54
+	System time (seconds): 0.15
+	Percent of CPU this job got: 177%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 527084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 12618
+	Voluntary context switches: 1723
+	Involuntary context switches: 222
+	Swaps: 0
+	File system inputs: 2080
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

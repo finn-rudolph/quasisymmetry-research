@@ -1,0 +1,55 @@
+elaboration took 298ms
+elaboration took 317ms
+elaboration took 328ms
+elaboration took 249ms
+elaboration took 310ms
+elaboration took 308ms
+elaboration took 316ms
+elaboration took 250ms
+elaboration took 302ms
+elaboration took 209ms
+elaboration took 184ms
+type checking took 947ms
+type checking took 233ms
+'M167.A1L3_kernelrec_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 0.177ms
+	compilation (IR) 0.0821ms
+	compilation (LCNF base) 0.895ms
+	compilation (LCNF impure) 0.366ms
+	compilation (LCNF mono) 0.419ms
+	elaboration 3.1s
+	fix level params 1.68ms
+	instantiate metavars 3.23ms
+	let-to-have transformation 33.7ms
+	linting 44.1ms
+	parsing 66.2ms
+	process pre-definitions 36.3ms
+	share common exprs 11.9ms
+	tactic execution 0.937ms
+	type checking 1.2s
+	typeclass inference 18.8s
+	Command being timed: "lean ../scratch/M167_review/ctl/A1L3num_kernelrec.lean"
+	User time (seconds): 23.35
+	System time (seconds): 0.23
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 663784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 24105
+	Voluntary context switches: 575
+	Involuntary context switches: 275
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

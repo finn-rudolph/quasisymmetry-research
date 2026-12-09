@@ -1,0 +1,46 @@
+'M167.Dlad100_native_pass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Dlad100_native_pass._native.native_decide.ax_1]
+cumulative profiling times:
+	attribute application 0.156ms
+	compilation (IR) 9.02ms
+	compilation (LCNF base) 64ms
+	compilation (LCNF impure) 31.7ms
+	compilation (LCNF mono) 70.4ms
+	elaboration 215ms
+	fix level params 0.235ms
+	instantiate metavars 0.155ms
+	interpretation 18.1ms
+	let-to-have transformation 3.76ms
+	linting 13.7ms
+	parsing 26.3ms
+	process pre-definitions 30.5ms
+	share common exprs 2.37ms
+	tactic execution 1.63ms
+	type checking 3.19ms
+	typeclass inference 1.18ms
+	Command being timed: "lean ../swarm/M167/pilot/gen_out/Dlad100_native.lean"
+	User time (seconds): 0.67
+	System time (seconds): 0.05
+	Percent of CPU this job got: 107%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 521524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12696
+	Voluntary context switches: 1022
+	Involuntary context switches: 35
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

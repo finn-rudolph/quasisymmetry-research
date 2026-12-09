@@ -1,0 +1,140 @@
+../scratch/M167/gen_out/A1L3_hb.lean:91:365: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../scratch/M167/gen_out/A1L3_hb.lean:94:443: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../scratch/M167/gen_out/A1L3_hb.lean:97:943: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../scratch/M167/gen_out/A1L3_hb.lean:102:49: error(lean.unknownIdentifier): Unknown identifier `R4_H13_0`
+../scratch/M167/gen_out/A1L3_hb.lean:102:59: error(lean.unknownIdentifier): Unknown identifier `R4_H13_1`
+../scratch/M167/gen_out/A1L3_hb.lean:102:69: error(lean.unknownIdentifier): Unknown identifier `R4_H13_2`
+../scratch/M167/gen_out/A1L3_hb.lean:105:363: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../scratch/M167/gen_out/A1L3_hb.lean:108:443: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../scratch/M167/gen_out/A1L3_hb.lean:111:907: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../scratch/M167/gen_out/A1L3_hb.lean:116:49: error(lean.unknownIdentifier): Unknown identifier `R3_H04_0`
+../scratch/M167/gen_out/A1L3_hb.lean:116:59: error(lean.unknownIdentifier): Unknown identifier `R3_H04_1`
+../scratch/M167/gen_out/A1L3_hb.lean:116:69: error(lean.unknownIdentifier): Unknown identifier `R3_H04_2`
+../scratch/M167/gen_out/A1L3_hb.lean:119:370: error: (deterministic) timeout at `elaborator`, maximum number of heartbeats (1000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../scratch/M167/gen_out/A1L3_hb.lean:124:49: error(lean.unknownIdentifier): Unknown identifier `R1_W12_0`
+../scratch/M167/gen_out/A1L3_hb.lean:136:359: error: Tactic `decide` failed to reduce
+  @decide
+    (checkLin 328660195651385478201851384499147190114312924487904 [R4_H13, R3_H04, R1_W12, R0_Xi]
+        [([(Int.ofNat 1, 1052688)], R4_H13), ([(Int.negSucc 0, 1052687)], R3_H04),
+          ([(Int.negSucc 47, 1052945)], R1_W12),
+          ([(Int.negSucc 1535, 1118480), (Int.ofNat 768, 4296020240),
+              (Int.negSucc 127, 20282409603651742481541290266640)],
+            R0_Xi)] =
+      true)
+    (instDecidableEqBool
+      (checkLin 328660195651385478201851384499147190114312924487904 [R4_H13, R3_H04, R1_W12, R0_Xi]
+        [([(Int.ofNat 1, 1052688)], R4_H13), ([(Int.negSucc 0, 1052687)], R3_H04),
+          ([(Int.negSucc 47, 1052945)], R1_W12),
+          ([(Int.negSucc 1535, 1118480), (Int.ofNat 768, 4296020240),
+              (Int.negSucc 127, 20282409603651742481541290266640)],
+            R0_Xi)])
+      true)
+to `true` or `false`.
+
+Reduction got stuck at
+  List.rec true
+    (fun t ps x =>
+      (t.snd.land 328660195651385478201851384499147190114312924487904).beq 0 && Nat.ble 1 (t.snd.land 255) &&
+            Nat.ble 1 ((t.snd.shiftRight 8).land 255) &&
+          Nat.ble 1 ((t.snd.shiftRight 16).land 255) &&
+        validAux 328660195651385478201851384499147190114312924487904 t.snd ps)
+    R4_H13
+../scratch/M167/gen_out/A1L3_hb.lean:139:367: error: Tactic `decide` failed to reduce
+  @decide
+    (checkLin 328660195651385478201851384499147190114312924487904 [R4_H13, R3_H04, R1_W12, R0_Xi]
+        [([(Int.ofNat 1, 1052688)], bump R4_H13), ([(Int.negSucc 0, 1052687)], R3_H04),
+          ([(Int.negSucc 47, 1052945)], R1_W12),
+          ([(Int.negSucc 1535, 1118480), (Int.ofNat 768, 4296020240),
+              (Int.negSucc 127, 20282409603651742481541290266640)],
+            R0_Xi)] =
+      false)
+    (instDecidableEqBool
+      (checkLin 328660195651385478201851384499147190114312924487904 [R4_H13, R3_H04, R1_W12, R0_Xi]
+        [([(Int.ofNat 1, 1052688)], bump R4_H13), ([(Int.negSucc 0, 1052687)], R3_H04),
+          ([(Int.negSucc 47, 1052945)], R1_W12),
+          ([(Int.negSucc 1535, 1118480), (Int.ofNat 768, 4296020240),
+              (Int.negSucc 127, 20282409603651742481541290266640)],
+            R0_Xi)])
+      false)
+to `true` or `false`.
+
+Reduction got stuck at
+  List.rec true
+    (fun t ps x =>
+      (t.snd.land 328660195651385478201851384499147190114312924487904).beq 0 && Nat.ble 1 (t.snd.land 255) &&
+            Nat.ble 1 ((t.snd.shiftRight 8).land 255) &&
+          Nat.ble 1 ((t.snd.shiftRight 16).land 255) &&
+        validAux 328660195651385478201851384499147190114312924487904 t.snd ps)
+    R4_H13
+'M167.A1L3_hb_pass' depends on axioms: [propext, sorryAx]
+cumulative profiling times:
+	attribute application 0.178ms
+	compilation (IR) 0.105ms
+	compilation (LCNF base) 1.18ms
+	compilation (LCNF impure) 0.446ms
+	compilation (LCNF mono) 0.631ms
+	elaboration 920ms
+	fix level params 0.388ms
+	instantiate metavars 0.305ms
+	interpretation 0.107ms
+	let-to-have transformation 5.56ms
+	linting 39.6ms
+	parsing 125ms
+	process pre-definitions 10.3ms
+	share common exprs 3.81ms
+	tactic execution 1.16ms
+	type checking 10ms
+	typeclass inference 2.16ms
+Command exited with non-zero status 1
+	Command being timed: "lean ../scratch/M167/gen_out/A1L3_hb.lean"
+	User time (seconds): 1.52
+	System time (seconds): 0.12
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 519472
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 12422
+	Voluntary context switches: 588
+	Involuntary context switches: 35
+	Swaps: 0
+	File system inputs: 1232
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit 1

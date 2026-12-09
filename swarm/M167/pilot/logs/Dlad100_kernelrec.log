@@ -1,0 +1,43 @@
+type checking took 528ms
+'M167.Dlad100_kernelrec_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 0.105ms
+	compilation (IR) 0.05ms
+	compilation (LCNF base) 0.526ms
+	compilation (LCNF impure) 0.234ms
+	compilation (LCNF mono) 0.259ms
+	elaboration 211ms
+	fix level params 0.22ms
+	instantiate metavars 0.156ms
+	let-to-have transformation 3.67ms
+	linting 14ms
+	parsing 26.3ms
+	process pre-definitions 6.63ms
+	share common exprs 2.62ms
+	tactic execution 0.515ms
+	type checking 603ms
+	typeclass inference 1.49ms
+	Command being timed: "lean ../swarm/M167/pilot/gen_out/Dlad100_kernelrec.lean"
+	User time (seconds): 0.98
+	System time (seconds): 0.07
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 623376
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20020
+	Voluntary context switches: 704
+	Involuntary context switches: 17
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

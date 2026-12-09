@@ -1,0 +1,52 @@
+elaboration took 102ms
+elaboration took 100ms
+elaboration took 102ms
+elaboration took 123ms
+elaboration took 105ms
+elaboration took 103ms
+elaboration took 108ms
+elaboration took 107ms
+type checking took 50.4s
+type checking took 2.83s
+'M167.A1w5_kernelrec_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 1.04ms
+	compilation (IR) 0.0951ms
+	compilation (LCNF base) 0.953ms
+	compilation (LCNF impure) 0.402ms
+	compilation (LCNF mono) 0.427ms
+	elaboration 7.83s
+	fix level params 5.68ms
+	instantiate metavars 1.18ms
+	let-to-have transformation 148ms
+	linting 461ms
+	parsing 995ms
+	process pre-definitions 237ms
+	share common exprs 114ms
+	tactic execution 1.04ms
+	type checking 53.3s
+	typeclass inference 1.73ms
+	Command being timed: "lean ../scratch/M167_review/gen_out/A1w5_kernelrec.lean"
+	User time (seconds): 54.24
+	System time (seconds): 9.27
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:03.70
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4894056
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1164966
+	Voluntary context switches: 1348
+	Involuntary context switches: 651
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -1,0 +1,50 @@
+compilation (LCNF mono) took 108ms
+elaboration took 110ms
+interpretation of M167.A2D_native_pass._native.native_decide.decl_1 took 542ms
+interpretation of M167.A2D_native_control._native.native_decide.decl_1 took 394ms
+'M167.A2D_native_pass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ A2D_native_pass._native.native_decide.ax_1]
+cumulative profiling times:
+	attribute application 1.35ms
+	compilation (IR) 445ms
+	compilation (LCNF base) 1.56s
+	compilation (LCNF impure) 1.07s
+	compilation (LCNF mono) 2.84s
+	elaboration 5.3s
+	fix level params 3.96ms
+	instantiate metavars 0.915ms
+	interpretation 936ms
+	let-to-have transformation 100ms
+	linting 298ms
+	parsing 897ms
+	process pre-definitions 711ms
+	share common exprs 126ms
+	tactic execution 4.85ms
+	type checking 48.4ms
+	typeclass inference 1.31ms
+	Command being timed: "lean ../swarm/M167/pilot/gen_out/A2D_native.lean"
+	User time (seconds): 13.07
+	System time (seconds): 2.21
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1537380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 252706
+	Voluntary context switches: 1970
+	Involuntary context switches: 162
+	Swaps: 0
+	File system inputs: 1024
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

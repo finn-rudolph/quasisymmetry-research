@@ -1,0 +1,66 @@
+elaboration took 112ms
+elaboration took 115ms
+elaboration took 109ms
+elaboration took 118ms
+elaboration took 111ms
+elaboration took 104ms
+elaboration took 109ms
+elaboration took 119ms
+elaboration took 105ms
+elaboration took 102ms
+elaboration took 103ms
+elaboration took 101ms
+elaboration took 103ms
+elaboration took 104ms
+elaboration took 105ms
+elaboration took 100ms
+elaboration took 114ms
+elaboration took 102ms
+elaboration took 111ms
+elaboration took 107ms
+elaboration took 112ms
+elaboration took 102ms
+type checking took 10.3s
+type checking took 3.26s
+'M167.A1L4_kernelrec_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 1.01ms
+	compilation (IR) 0.0855ms
+	compilation (LCNF base) 0.941ms
+	compilation (LCNF impure) 0.4ms
+	compilation (LCNF mono) 0.434ms
+	elaboration 8.46s
+	fix level params 5.92ms
+	instantiate metavars 1.15ms
+	let-to-have transformation 170ms
+	linting 483ms
+	parsing 1.12s
+	process pre-definitions 349ms
+	share common exprs 241ms
+	tactic execution 0.936ms
+	type checking 13.6s
+	typeclass inference 1.7ms
+	Command being timed: "lean --root=.. -o ../scratch/M167/olean/A1L4_kernelrec.olean ../scratch/M167/gen_out/A1L4_kernelrec.lean"
+	User time (seconds): 21.28
+	System time (seconds): 3.98
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:25.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1604724
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 305740
+	Voluntary context switches: 1294
+	Involuntary context switches: 248
+	Swaps: 0
+	File system inputs: 664
+	File system outputs: 10016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

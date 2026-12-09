@@ -1,0 +1,21 @@
+== R7jetC_kernelrec exit 0
+type checking took 309ms
+type checking took 307ms
+type checking took 2.72s
+type checking took 2.67s
+type checking took 16.9s
+type checking took 17.9s
+type checking took 34.4s
+type checking took 36.6s
+type checking took 152ms
+type checking took 598ms
+type checking took 367ms
+type checking took 2.15s
+type checking took 2.43s
+type checking took 10.1s
+type checking took 30.5s
+type checking took 33.8s
+type checking took 45.3s
+Elapsed (wall clock) time (h:mm:ss or m:ss): 4:31.97
+Maximum resident set size (kbytes): 4703228
+exit 0

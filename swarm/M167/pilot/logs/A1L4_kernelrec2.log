@@ -1,0 +1,44 @@
+type checking took 6.33s
+type checking took 1.72s
+'M167.A1L4_kernelrec2_pass' depends on axioms: [propext]
+cumulative profiling times:
+	attribute application 0.659ms
+	compilation (IR) 0.0529ms
+	compilation (LCNF base) 0.548ms
+	compilation (LCNF impure) 0.233ms
+	compilation (LCNF mono) 0.259ms
+	elaboration 4.52s
+	fix level params 3.33ms
+	instantiate metavars 0.733ms
+	let-to-have transformation 86.6ms
+	linting 263ms
+	parsing 649ms
+	process pre-definitions 171ms
+	share common exprs 102ms
+	tactic execution 0.547ms
+	type checking 8.09s
+	typeclass inference 0.949ms
+	Command being timed: "lean ../swarm/M167/pilot/gen_out/A1L4_kernelrec2.lean"
+	User time (seconds): 11.95
+	System time (seconds): 2.27
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1600340
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 284813
+	Voluntary context switches: 1442
+	Involuntary context switches: 147
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -1,0 +1,49 @@
+elaboration took 111ms
+elaboration took 108ms
+elaboration took 124ms
+elaboration took 119ms
+elaboration took 104ms
+type checking took 21.8s
+type checking took 6s
+'M167.A2S_kernel_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+cumulative profiling times:
+	attribute application 1.06ms
+	compilation (IR) 0.0546ms
+	compilation (LCNF base) 0.54ms
+	compilation (LCNF impure) 0.239ms
+	compilation (LCNF mono) 0.258ms
+	elaboration 7.34s
+	fix level params 5.09ms
+	instantiate metavars 1.1ms
+	let-to-have transformation 167ms
+	linting 401ms
+	parsing 976ms
+	process pre-definitions 231ms
+	share common exprs 256ms
+	tactic execution 0.558ms
+	type checking 27.9s
+	typeclass inference 0.808ms
+	Command being timed: "lean ../swarm/M167/pilot/gen_out/A2S_kernel.lean"
+	User time (seconds): 29.37
+	System time (seconds): 8.34
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:37.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3695372
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 971124
+	Voluntary context switches: 2213
+	Involuntary context switches: 422
+	Swaps: 0
+	File system inputs: 736
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -1,0 +1,73 @@
+elaboration took 127ms
+elaboration took 134ms
+elaboration took 102ms
+elaboration took 101ms
+type checking took 34.7s
+elaboration took 177ms
+elaboration took 110ms
+elaboration took 114ms
+elaboration took 116ms
+elaboration took 113ms
+elaboration took 112ms
+elaboration took 116ms
+elaboration took 144ms
+elaboration took 124ms
+elaboration took 125ms
+elaboration took 117ms
+elaboration took 137ms
+elaboration took 136ms
+elaboration took 174ms
+elaboration took 179ms
+elaboration took 164ms
+elaboration took 138ms
+type checking took 24.2s
+elaboration took 197ms
+elaboration took 101ms
+elaboration took 106ms
+elaboration took 104ms
+elaboration took 107ms
+elaboration took 104ms
+type checking took 18.8s
+type checking took 1.9s
+type checking took 10.3s
+cumulative profiling times:
+	attribute application 1.79ms
+	compilation (IR) 0.0873ms
+	compilation (LCNF base) 0.938ms
+	compilation (LCNF impure) 0.399ms
+	compilation (LCNF mono) 0.437ms
+	elaboration 11.8s
+	fix level params 8.58ms
+	instantiate metavars 1.99ms
+	let-to-have transformation 235ms
+	linting 688ms
+	parsing 1.85s
+	process pre-definitions 362ms
+	share common exprs 293ms
+	tactic execution 3.17ms
+	type checking 90.1s
+	typeclass inference 9.03ms
+	Command being timed: "lean ../scratch/M167/gen_out/Dchunk3_kernelrec.lean"
+	User time (seconds): 82.78
+	System time (seconds): 22.87
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:45.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3200140
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1668115
+	Voluntary context switches: 2267
+	Involuntary context switches: 1063
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

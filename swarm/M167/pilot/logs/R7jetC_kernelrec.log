@@ -1,0 +1,180 @@
+parsing took 162ms
+type checking took 381ms
+type checking took 327ms
+type checking took 2.57s
+elaboration took 105ms
+type checking took 3.25s
+type checking took 16.8s
+elaboration took 159ms
+type checking took 16.7s
+elaboration took 110ms
+elaboration took 111ms
+elaboration took 111ms
+elaboration took 107ms
+elaboration took 109ms
+elaboration took 212ms
+elaboration took 130ms
+elaboration took 114ms
+elaboration took 130ms
+elaboration took 134ms
+elaboration took 130ms
+elaboration took 108ms
+elaboration took 123ms
+elaboration took 137ms
+elaboration took 115ms
+elaboration took 136ms
+elaboration took 113ms
+elaboration took 124ms
+elaboration took 120ms
+elaboration took 114ms
+elaboration took 114ms
+elaboration took 112ms
+elaboration took 123ms
+elaboration took 126ms
+elaboration took 114ms
+elaboration took 116ms
+elaboration took 113ms
+elaboration took 115ms
+elaboration took 116ms
+elaboration took 112ms
+elaboration took 112ms
+elaboration took 114ms
+elaboration took 116ms
+elaboration took 110ms
+elaboration took 112ms
+elaboration took 131ms
+elaboration took 114ms
+elaboration took 120ms
+elaboration took 137ms
+elaboration took 122ms
+elaboration took 125ms
+elaboration took 116ms
+elaboration took 125ms
+elaboration took 132ms
+elaboration took 118ms
+elaboration took 133ms
+elaboration took 125ms
+elaboration took 129ms
+elaboration took 119ms
+elaboration took 120ms
+elaboration took 119ms
+elaboration took 122ms
+elaboration took 125ms
+elaboration took 120ms
+elaboration took 118ms
+elaboration took 116ms
+elaboration took 127ms
+elaboration took 123ms
+elaboration took 128ms
+elaboration took 126ms
+elaboration took 117ms
+elaboration took 118ms
+elaboration took 122ms
+elaboration took 127ms
+elaboration took 121ms
+elaboration took 113ms
+elaboration took 117ms
+elaboration took 125ms
+elaboration took 124ms
+elaboration took 118ms
+type checking took 33.7s
+type checking took 36.6s
+elaboration took 239ms
+elaboration took 130ms
+elaboration took 184ms
+elaboration took 138ms
+elaboration took 171ms
+elaboration took 108ms
+elaboration took 116ms
+elaboration took 109ms
+elaboration took 103ms
+elaboration took 122ms
+elaboration took 101ms
+elaboration took 114ms
+elaboration took 102ms
+elaboration took 114ms
+elaboration took 106ms
+elaboration took 101ms
+elaboration took 210ms
+elaboration took 112ms
+elaboration took 106ms
+type checking took 169ms
+type checking took 693ms
+type checking took 371ms
+type checking took 2.17s
+type checking took 1.8s
+type checking took 10.2s
+elaboration took 138ms
+elaboration took 103ms
+elaboration took 121ms
+elaboration took 125ms
+elaboration took 103ms
+elaboration took 101ms
+elaboration took 107ms
+elaboration took 106ms
+elaboration took 108ms
+elaboration took 110ms
+elaboration took 101ms
+elaboration took 102ms
+elaboration took 103ms
+elaboration took 103ms
+elaboration took 102ms
+elaboration took 119ms
+type checking took 28.7s
+elaboration took 179ms
+elaboration took 126ms
+elaboration took 103ms
+elaboration took 101ms
+elaboration took 111ms
+elaboration took 110ms
+elaboration took 112ms
+elaboration took 101ms
+elaboration took 101ms
+elaboration took 113ms
+elaboration took 107ms
+elaboration took 104ms
+elaboration took 170ms
+elaboration took 110ms
+type checking took 32.5s
+type checking took 43.3s
+cumulative profiling times:
+	attribute application 4.35ms
+	compilation (IR) 0.152ms
+	compilation (LCNF base) 1.11ms
+	compilation (LCNF impure) 0.515ms
+	compilation (LCNF mono) 0.535ms
+	elaboration 27.8s
+	fix level params 19.5ms
+	instantiate metavars 5.11ms
+	let-to-have transformation 542ms
+	linting 1.58s
+	parsing 3.75s
+	process pre-definitions 975ms
+	share common exprs 640ms
+	tactic execution 9.34ms
+	type checking 231s
+	typeclass inference 20.8ms
+	Command being timed: "lean ../scratch/M167/gen_out/R7jetC_kernelrec.lean"
+	User time (seconds): 213.05
+	System time (seconds): 53.40
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:27.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4702836
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 11
+	Minor (reclaiming a frame) page faults: 4505761
+	Voluntary context switches: 4262
+	Involuntary context switches: 2683
+	Swaps: 0
+	File system inputs: 8808
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

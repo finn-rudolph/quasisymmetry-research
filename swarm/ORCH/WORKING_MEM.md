@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 01:09.
+10:26 on 272597c. Written 9 Dec 01:33.
 
 ## Aim of round 19
 
@@ -35,9 +35,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   23:23 (3b2301e), not frozen. Worktree `~/Code/mhd_wt/X91` kept until M167 ends (its brief points there). Asked
   the user: the module convention (X91 uses modules, X90 not; a module cannot import a non-module; referee:
   modules, convert X90's headers before its freeze, then a short re-check), then freeze X91's careful rows.
-- **M167** (Lean pilot P1) ENDED 01:08 by itself (a046cfd), result `swarm/M167/result.md`; all cluster jobs done
-  (kernel_big, kernel_big2, kernel_big3, ring_big; A1L3_ring cancelled at the lane's word). Referee (Opus xhigh,
-  cores 8-11) running since 01:09. Then: usage in LANES.md (done), report to the user, push once allowed.
+- **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
+  `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
+  gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
+  user's); M153 scoping.tex l. 642-644 outdated on native_decide (round's close).
 - **PUSHES HELD** (since 12-09 00:02): M167's `sw ask` commit f9e2f08 put 37.5 MB of generated .lean files into
   the history (`A2S_*` 2.29 MB, over the 2 MB rule; deleted again in 837f260; 7 MB packed). Removing them is a
   history rewrite: ask the user (squash f9e2f08 with 837f260 before any push, or push as is). Commit locally only

@@ -1,0 +1,3 @@
+Terminated                 ( cd "$ROOT/lean" && exec ${wrap[@]+"${wrap[@]}"} taskset -c "$cores" timeout "$t" "$cmd" "$@" )
+[sw] killed for memory (exit 143): most likely above 5 GB resident memory (SW_MEM_GB), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB). Unfinished, not a Lean error: exit 3
+exit 3
