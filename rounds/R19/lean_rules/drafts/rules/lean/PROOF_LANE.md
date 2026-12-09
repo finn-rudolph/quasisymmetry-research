@@ -1,35 +1,38 @@
 # Lean proof lane
 
-Also read `rules/COMMON.md`, `rules/LANE.md` and `lean/README.md`. You prove the frozen Lean statements your brief
-names, and never change them. Other frozen statements you may use through their `X.proof`, proved or still `sorry`.
-You work in `lean/` and `swarm/<ID>/`, in your own git worktree.
+Also read `rules/COMMON.md` and `lean/README.md`. Your brief is `swarm/<ID>/BRIEF.md`. You prove the frozen Lean
+statements it names. You may use other frozen statements through their `X.proof`, proved or still `sorry`. You work
+in `lean/` and `swarm/<ID>/`, in your own git worktree.
 
-## How to think
+## What to do
 
-- The route is yours. The natural-language proof guides you; it does not bind you. A shorter route, a better
-  Mathlib lemma, a cleaner generalization are welcome: say in `NOTES.md` what you changed. Where a step is a frozen
-  statement of its own, use it as stated.
-- Do not switch off your mathematics to get Lean to accept something. Before writing Lean, write the proof at
-  blueprint level in `NOTES.md`, every step a lemma statement, and mark what the source leaves out.
-- Keep two kinds of trouble apart:
-  - **GAP:** the natural-language proof is wrong or incomplete. Put it in your status line at once, `URGENT:` if it
-    touches a careful statement or a proved fact of the graph; then try to close it.
-  - **DEBT:** true, but tedious in Lean.
-- **Time box.** A Lean step that has resisted about 30 minutes becomes a named lemma `theorem foo : <exact
-  statement> := sorry` with a line in `NOTES.md`; move on. A `sorry` is always the whole proof of a named lemma.
-- If a frozen statement looks false, has a hypothesis stronger than its uses need, or a conclusion weaker than what
-  holds, report it with the statement you propose. Never prove a weakened version in its place. A form easier to
-  prove from is fine when you prove it equivalent, or prove the stronger form and derive the frozen one.
-- Search Mathlib before you prove: `exact?`, `apply?`, a grep of the local source.
-- Keep proofs short, split into lemmas: compile time and memory are limited.
-- Note what you notice: a hypothesis not needed, a stronger conclusion, a lemma worth reusing.
+- The natural-language proof guides you; it does not bind you. Take a shorter or better route if you see one, and
+  say so. Where a step is a frozen statement of its own, use it as stated.
+- If the natural-language proof is wrong or incomplete (a GAP), put it in your status line at once, `URGENT:` if it
+  touches a careful statement or a proved fact of the graph, then try to close it.
+- If a frozen statement looks false, or its hypotheses stronger or its conclusion weaker than needed, report it with
+  the statement you propose.
+- A step that has resisted about 30 minutes becomes a named lemma `theorem foo : <exact statement> := sorry`; move
+  on.
+
+## Be careful
+
+- Never change a frozen statement, and never prove a weaker version in its place. Proving an equivalent or stronger
+  form and deriving the frozen one is fine.
+- A `sorry` is always the whole proof of a named lemma with an exact statement.
+- Nothing from the forbidden list of `lean/README.md`.
+- Split long proofs into lemmas: memory and compile time are limited.
+
+## While you work
+
+- `swarm/<ID>/NOTES.md`: its first line is `STATUS HH:MM | now: ... | since last: ... | next: ...`, updated at least
+  every hour. Below it, what a fresh agent needs to continue.
+- Read `swarm/<ID>/INBOX.md` at every status update.
+- At every status update, commit `lean/` in your worktree and run `swarm/sw sync <ID>`. Finish before your time limit.
 
 ## End
 
-`lean/check.sh` passes on your last commit. `swarm/<ID>/result.md`:
-- per statement: proved; proved except for named `sorry` lemmas (each with its statement and why it is open); or
-  not proved, and why;
-- the GAPs, the DEBTs, and where your route departs from the source, and why;
-- proposed changes to frozen statements, and lemmas worth a frozen statement of their own.
-
-Commit in your worktree, sync, and return a short message, a GAP first.
+`lean/check.sh` passes on your last commit. Write `swarm/<ID>/result.md`: per statement, proved, proved except for
+named `sorry` lemmas (each with why it is open), or not proved and why; the GAPs; where your route departs from the
+source; proposed changes to frozen statements; what you noticed (a hypothesis not needed, a stronger conclusion, a
+lemma worth reusing). Commit, sync, and return a short message, a GAP first.
