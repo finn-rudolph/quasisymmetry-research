@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:00.
+10:26 on 272597c. Written 9 Dec 18:03.
 
 ## Aim of round 19
 
@@ -21,7 +21,7 @@ independent lanes never get it.
   - M174 K2 RUNNING (Fable, cores 8-11, 2 GB, 4 h from 17:20): careful for b3997828, light for the rest. Told
     (INBOX 17:58) to say in result.md whether its curve leaves carry over to germs (for M176).
   - M175 H RUNNING (Fable, cores 12-15, 2 GB, 4 h from 17:20): careful for 9229f3d5, light for the rest.
-  - X95 K3 ENDED 17:43; its light referee (Opus) RUNNING from 17:44, cores 0-1, 2 GB.
+  - X95 K3: reviewed (all FAITHFUL), merged, frozen. Its review has hints for K3's proof lane.
 - **M176** RUNNING since 17:58 (K4's research lane, the user's go; Opus, cores 2-3, 1 GB, 3 h; the brief writer
   found only b400eeac to restate, 5(b3) off the route). May flag `FOR K2` (the curve leaves in germ form). At its
   end: referee (`rules/REFEREE.md`); then K4's statements.
@@ -34,8 +34,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-1 X95's referee; 2-3 M176; 4-7 M173; 8-11 M174; 12-15 M175; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173 3, M174 2, M175 2, X95's referee 2, M176 1 (10 for the referee's short run). A statement file
+- **Cores:** 0-1 free; 2-3 M176; 4-7 M173; 8-11 M174; 12-15 M175; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173 3, M174 2, M175 2, M176 1; 1 GB free. A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
 ## Open for the user
@@ -52,9 +52,9 @@ independent lanes never get it.
 ## Lean state
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
-  sha256. Keep states there, never here. On swarm: 70 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
-  M171 13). Ten `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs and
-  `QZero_witness`. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
+  sha256. Keep states there, never here. On swarm: 80 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
+  M171 13, X95 10). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
+  `QZero_witness`, and X95's seven K3 statements. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
   `QS.TStar4OfParts` (e384a4f).
 - Trust: the kernel, the three standard axioms, `QS.N` with its definitions and the hypotheses that stay unproved
   (TStar4, Level2, Bridge, QZero, hTop). Certificate theorems state their conclusions in the problem's own objects,
