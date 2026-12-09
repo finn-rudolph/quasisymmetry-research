@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:18.
+10:26 on 272597c. Written 9 Dec 18:23.
 
 ## Aim of round 19
 
@@ -26,21 +26,22 @@ independent lanes never get it.
     proof lane (M175 result.md); M175's rule notes (`LEAN_NUM_THREADS=1`; `meta import` for `#guard`; `QS/Tests/`
     holds `example`s) for the user.
   - X95 K3: reviewed (all FAITHFUL), merged, frozen. Its review has hints for K3's proof lane.
-  - X96 `QS.TopInputs` ENDED 18:14 (4 min); its light referee (Opus) RUNNING from 18:15, cores 0-1, 2 GB.
+  - X96 `QS.TopInputs`: reviewed (both FAITHFUL), merged, frozen. `NOfInputsOfTopInputs.proof` is
+    `fun h => QS.N_of_inputs_of_flowBox h` (the referee type-checked it): for the next proof lane.
+  - X97 C2 RUNNING (Astra, cores 0-1, cap 3 GB, 3 h from 18:23, PID in `swarm/.state/X97.pid`).
 - **M176** RUNNING since 17:58 (K4's research lane, the user's go; Opus, cores 2-3, 1 GB, 3 h; the brief writer
   found only b400eeac to restate, 5(b3) off the route). May flag `FOR K2` (the curve leaves in germ form). At its
   end: referee (`rules/REFEREE.md`); then K4's statements.
-- **Queue** (4-lane limit, 9 GB): X97 C2 (`EightRowsAreFour`, data #8; Astra, light; brief `swarm/X97/BRIEF.md`,
-  cores to fill in) when a core block frees (all 16 busy at 18:15); the
-  checkers for kinds 10, 11 after M174 and X95 freeze `Places` and `TStarGradings` (their conclusions use them;
-  `TStarGradings` frozen); kinds 7, 8 in M173's forms after its review; kind 12 needs a fan format (a design lane).
+- **Queue** (4-lane limit, 9 GB): the checkers for kinds 10, 11 after M174's review freezes `Places`
+  (`TStarGradings` frozen); kinds 7, 8 in M173's forms after its review; kind 12 needs a fan format (a design lane);
+  K4's statements after M176; proof lanes (the user's go on which, tomorrow's Codex limits).
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-1 X96's referee; 2-3 M176; 4-7 M173's referee; 8-11 M174's referee; 12-15 M175's referee; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M175's referee 2, M174's referee 2, X96's referee 2, M176 1
+- **Cores:** 0-1 X97; 2-3 M176; 4-7 M173's referee; 8-11 M174's referee; 12-15 M175's referee; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M173's referee 3, M175's referee 2, M174's referee 2, X97 3, M176 1
   (10 nominal; Lean's oleans are shared file pages, so real use is lower). A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
@@ -58,9 +59,9 @@ independent lanes never get it.
 ## Lean state
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
-  sha256. Keep states there, never here. On swarm: 80 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
-  M171 13, X95 10). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
-  `QZero_witness`, and X95's seven K3 statements. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
+  sha256. Keep states there, never here. On swarm: 82 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
+  M171 13, X95 10, X96 2). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
+  `QZero_witness`, X95's seven K3 statements, `TopInputs`, `NOfInputsOfTopInputs`. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
   `QS.TStar4OfParts` (e384a4f).
 - Trust: the kernel, the three standard axioms, `QS.N` with its definitions and the hypotheses that stay unproved
   (TStar4, Level2, Bridge, QZero, hTop). Certificate theorems state their conclusions in the problem's own objects,
@@ -162,5 +163,5 @@ cluster's base Lean project.
 
 - Take every time from `date` or git, never from memory. Record a thing before saying it is recorded.
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M177 (Claude), X97 (Codex), S6 (strategy agents), Q5 (checking
+- Next free IDs: M177 (Claude), X98 (Codex), S6 (strategy agents), Q5 (checking
   agents).
