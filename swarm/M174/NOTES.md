@@ -1,4 +1,4 @@
-STATUS 17:56 | now: rereading the curve statements against M158, M155, M152, X73, X75; then result.md | since last: Lemma 0 (a)(b)(c)(e) (PlaceGraded), clause G (PlaceLeading), clause T (i) (PlaceTwisted) added; IsTransversal is now M146's (T); lemmas on the definitions (QS/Proofs/Places.lean); check.sh PASS at 2 GB | next: result.md, final check
+STATUS 18:05 | now: result.md | since last: clause R (i)-(iii) (PlaceRegular), clause F on the valuation ring (PlaceTaylor), two more witness statements (a transversal place, a D-regular place); curve statements reread against M158, M155, M152, X73; INBOX 17:58 read (paragraph on germs goes into result.md); check.sh PASS at 2 GB | next: result.md, final check
 
 # M174 notes
 
