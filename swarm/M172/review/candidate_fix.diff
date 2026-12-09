@@ -1,0 +1,86 @@
+--- swarm/M152/check.py
++++ check_M152.py (candidate)
+@@ -986,6 +986,7 @@
+                 i = self.vars.index(x)
+                 need(x not in {v for _, v in nonzero.values()}, f"[{label}] define: {x} is an inverse symbol in use")
+                 need(f"def:{x}" not in eqs, f"[{label}] define: def:{x} exists")
++                need(x not in self.statement_vars, f"[{label}] define: {x} occurs in the root system or a target")
+                 need(all(h.degrees()[i] <= 0 for h in eqs.values()) and
+                      all(h.degrees()[i] <= 0 for h, _ in nonzero.values()), f"[{label}] define: {x} is not fresh")
+                 m = self.ctx.constant(1)
+@@ -1050,7 +1051,7 @@
+                 m = self.poly(st["by"])
+                 for v, e in zip(self.vars, m.degrees()):
+                     if e:
+-                        need(v in nonzero, f"[{label}] divide by {v}, which is not declared nonzero")
++                        need(v in self.units(nonzero), f"[{label}] divide by {v}, which is not declared nonzero (as a polynomial)")
+                 need(len(m) == 1, f"[{label}] divide: {st['by']} is not a monomial")
+                 q, r = divmod(f, m)
+                 need(r == 0, f"[{label}] divide {st['eq']} by {st['by']}: not exact")
+@@ -1233,7 +1234,7 @@
+         equation, its weight must be minus the weight of the hypothesis polynomial"""
+         for k, (h, iv) in nonzero.items():
+             j = self.vars.index(iv)
+-            if any(f.degrees()[j] > 0 for f in eqs.values()):
++            if any(f.degrees()[j] > 0 for f in list(eqs.values()) + [g for g, _ in nonzero.values()]):
+                 wh = {sum((w.get(v, fmpq(0)) * e for v, e in zip(self.vars, ex)), fmpq(0)) for ex in h.monoms()}
+                 need(len(wh) == 1 and w.get(iv, fmpq(0)) == -wh.pop(),
+                      f"[{label}] dilation: inverse symbol {iv} occurs in an equation with a weight other than -wt({k})")
+@@ -1307,6 +1308,14 @@
+         for name, h, iv in hyps:
+             self.inverse_ok(name, iv, eqs, [g for _, g, _ in hyps], {v for _, v in nonzero.values()}, "root", h)
+             nonzero[name] = (h, iv)
++        def targets(o):
++            if isinstance(o, dict):
++                return ([o["target"]] if isinstance(o.get("target"), str) else []) + [t for v in o.values() for t in targets(v)]
++            return [t for v in o for t in targets(v)] if isinstance(o, list) else []
++        sv = {v for t in targets(self.cert["steps"]) for v in re.findall(r"[A-Za-z_][A-Za-z_0-9]*", t)}
++        for f in list(eqs.values()) + [h for h, _ in nonzero.values()]:
++            sv |= {v for v, e in zip(self.vars, f.degrees()) if e > 0}
++        self.statement_vars = sv
+         self.run_steps(self.cert["steps"], eqs, nonzero, "root")
+         self.stats["seconds"] = round(time.time() - t0, 1)
+         if self.stats.get("open_branches"):
+--- swarm/M155/check.py
++++ check_M155.py (candidate)
+@@ -1580,6 +1580,7 @@
+                 i = self.vars.index(x)
+                 need(x not in {v for _, v in nonzero.values()}, f"[{label}] define: {x} is an inverse symbol in use")
+                 need(f"def:{x}" not in eqs, f"[{label}] define: def:{x} exists")
++                need(x not in self.statement_vars, f"[{label}] define: {x} occurs in the root system or a target")
+                 need(all(h.degrees()[i] <= 0 for h in eqs.values()) and
+                      all(h.degrees()[i] <= 0 for h, _ in nonzero.values()), f"[{label}] define: {x} is not fresh")
+                 m = self.ctx.constant(1)
+@@ -1645,7 +1646,7 @@
+                 m = self.poly(st["by"])
+                 for v, e in zip(self.vars, m.degrees()):
+                     if e:
+-                        need(v in nonzero, f"[{label}] divide by {v}, which is not declared nonzero")
++                        need(v in self.units(nonzero), f"[{label}] divide by {v}, which is not declared nonzero (as a polynomial)")
+                 need(len(m) == 1, f"[{label}] divide: {st['by']} is not a monomial")
+                 q, r = divmod(f, m)
+                 need(r == 0, f"[{label}] divide {st['eq']} by {st['by']}: not exact")
+@@ -1925,7 +1926,7 @@
+         equation, its weight must be minus the weight of the hypothesis polynomial"""
+         for k, (h, iv) in nonzero.items():
+             j = self.vars.index(iv)
+-            if any(f.degrees()[j] > 0 for f in eqs.values()):
++            if any(f.degrees()[j] > 0 for f in list(eqs.values()) + [g for g, _ in nonzero.values()]):
+                 wh = {sum((w.get(v, fmpq(0)) * e for v, e in zip(self.vars, ex)), fmpq(0)) for ex in h.monoms()}
+                 need(len(wh) == 1 and w.get(iv, fmpq(0)) == -wh.pop(),
+                      f"[{label}] dilation: inverse symbol {iv} occurs in an equation with a weight other than -wt({k})")
+@@ -2039,6 +2040,14 @@
+         for name, h, iv in hyps:
+             self.inverse_ok(name, iv, eqs, [g for _, g, _ in hyps], {v for _, v in nonzero.values()}, "root", h)
+             nonzero[name] = (h, iv)
++        def targets(o):
++            if isinstance(o, dict):
++                return ([o["target"]] if isinstance(o.get("target"), str) else []) + [t for v in o.values() for t in targets(v)]
++            return [t for v in o for t in targets(v)] if isinstance(o, list) else []
++        sv = {v for t in targets(self.cert["steps"]) for v in re.findall(r"[A-Za-z_][A-Za-z_0-9]*", t)}
++        for f in list(eqs.values()) + [h for h, _ in nonzero.values()]:
++            sv |= {v for v, e in zip(self.vars, f.degrees()) if e > 0}
++        self.statement_vars = sv
+         self.run_steps(self.cert["steps"], eqs, nonzero, "root")
+         self.stats["seconds"] = round(time.time() - t0, 1)
+         if self.stats.get("open_branches"):
