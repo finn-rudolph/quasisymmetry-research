@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 17:45.
+10:26 on 272597c. Written 9 Dec 17:54.
 
 ## Aim of round 19
 
@@ -14,7 +14,8 @@ independent lanes never get it.
 - **M173** RUNNING since 17:04 (Opus xhigh, Agent tool, background; Lean pilot P2/P3 = S5's C3: kernel cost of
   determinants and resultants, kinds 7-8; measurement, writes only `swarm/M173/`, no worktree; cores 4-7, 3 h,
   cluster open; 6 GB, cut to 3 GB locally at 17:17 for the statement lanes, larger runs to the cluster: its requests
-  need the user's `! ssh engaging true` (Duo; denied at 17:17)). At its end: referee (`rules/REFEREE.md`), tell the
+  need the user's `! ssh engaging true` when access is denied). Request p2_big SUBMITTED 17:54: jobs 32445039,
+  32445040, 32445041, 32445044 (`JOBS.md`); when they end: `cluster_out.py M173/p2_big <jobs>`, tell M173 (INBOX). At its end: referee (`rules/REFEREE.md`), tell the
   user; its format recommendation feeds track C (kinds 7, 8).
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as proposed):
   M174 K2 (Fable, cores 8-11, 2 GB, 4 h from 17:20), M175 H (Fable, cores 12-15, 2 GB, 4 h from 17:20). X95 K3
