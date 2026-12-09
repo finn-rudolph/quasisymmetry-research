@@ -11,8 +11,9 @@ Lean in the lane's worktree, through `swarm/sw lean <ID>`.
      what a Mathlib notion means (which norm, which derivative, what happens off the domain), read its source;
    - every place where a junk value can enter, and whether the hypotheses exclude it;
    - whether the hypotheses can be met, and whether the statement is trivially true or trivially false.
-2. **Compare.** Now read the source, the lane's `result.md` and its ambiguities. Every difference between your text
-   and the source is an error, a harmless difference, or an ambiguity: say which, and whether the lane flagged it.
+2. **Compare.** Now read the source, the lane's `result.md` and the `lean/statements/X.md` corresponding to
+   `lean/QS/Statements/X.lean`. Every difference between the three is an error, a harmless difference, or an
+   ambiguity: say which, and whether the lane flagged it.
 3. **Mechanical.** Run `lean/check.sh` on the lane's last commit. Check that the witnesses are stated (and proved,
    where the brief allowed it) and that they really test the hypotheses; for data, rerun the generator and compare
    the sha256.
