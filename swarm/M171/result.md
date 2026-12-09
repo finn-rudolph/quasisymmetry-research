@@ -7,8 +7,11 @@ are written; `lean/check.sh` passes. The English texts of the three careful stat
 Lean. The conventions were tested by computation against the frozen rows and passed, with six negative controls
 (§5). Five witnesses are stated and four are proved, among them the full hypothesis blocks of `Level2` and `Bridge`
 along a closed curve; `QZero_witness` is not proved (helical fields, §6). On the example of the witnesses Lean also
-proves the conclusion of `Level2` and the components t, c, d, a of the conclusion of `Bridge` (§5). The step of the
-composition where (T*_4) enters is proved in Lean from `Level2`, `Bridge` and `TStar4` (§7, step 7).
+proves the conclusion of `Level2` and the components t, c, d, a of the conclusion of `Bridge` (§5). The composition
+is proved in Lean from the step where (T*_4) enters to the end (constancy and the endgame, M156 §§5-6): `NOfInputs`
+follows from one explicit hypothesis that collects what M156 §§2-3 give (field step, normalization, arclength curve
+and frame, flow box), `QS.N_of_inputs_of_flowBox` (§7). No step needs more of `Level2`, `Bridge`, `QZero` than they
+say. `QS.NOfInputs.proof` itself stays `sorry`.
 Level: the faithfulness of the statements is my own reading, internally checked, and waits for the referee; the
 witness proofs marked proved, the two example lemmas and the lemmas of §7 are checked by Lean; the convention check
 is a computation (exact rational, and 60-digit floating point for the helical fields).
@@ -34,7 +37,8 @@ uniqueness, none if `t c d = 0`; the unit circle as an arc with a parallel frame
 circle, `Q = -iν/2`, and the frame quotient for `ν = 1`); `Bridge_witness_profile.lean` (a profile of `B₁` around the
 unit circle, by the inverse function theorem); `Level2_example.lean`, `Bridge_example.lean` (§5, the checks in
 Lean); `Bridge_TStar4.lean` (§7: the chain rule along a curve in the chart, and constancy of the frame quotient from
-`Level2`, `Bridge`, `TStar4`). The convention check: `swarm/M171/check/convention_check.py`, output `convention_check.txt`.
+`Level2`, `Bridge`, `TStar4`); `Constancy_of_inputs.lean` (§7: M156 Prop. `prop:const` from the four statements);
+`Endgame_of_inputs.lean` (§7: M156 Prop. `prop:end`, and `NOfInputs` from one explicit hypothesis on the top layer). The convention check: `swarm/M171/check/convention_check.py`, output `convention_check.txt`.
 
 ## 2. The statements, every definition unfolded
 
@@ -225,68 +229,95 @@ given by modified Bessel functions or by the Cauchy-Kovalevskaya theorem, and Ma
 with all other hypotheses, and `Q ≡ 0` on the arc (`QZero`), shown by `QZero_witness_axis` on a closed curve without
 the profile and stated in full by `QZero_witness`.
 
-## 7. Proof sketch of `NOfInputs`, against M156
+## 7. Proof sketch of `NOfInputs`, against M156; what of it Lean has checked
+
+**Summary.** Steps 5 to 11 below are proved in Lean. What remains of the composition is one statement of the top
+layer (steps 1 to 4), and `lean/QS/Proofs/Endgame_of_inputs.lean` proves
+
+```
+QS.N_of_inputs_of_flowBox : hTop → NOfInputs
+```
+
+where `hTop` is the following hypothesis, written out in the lemma (it is not a statement of `STATEMENTS.md`; it
+is my reading of what M156 §§2-3 give, for the top-layer lane to take or change):
+
+> For every closed curve `γ` (`IsClosedCurve γ L`), every C^∞ pair `(B, u)` along it (`IsPair ∞ γ N B u`) and
+> every `t₀` with `IsEllipticAt γ B u t₀`, there are `N'`, `B'`, `u'`, `σ`, `e₁`, `e₂` with: `IsPair ∞ γ N' B' u'`;
+> `IsAxisArc γ B' σ Set.univ`; `IsBishopFrameOn σ e₁ e₂ Set.univ`; for every `s₀ : ℝ` there are `a, b, U, h, w` with
+> `s₀ ∈ (a, b)`, `IsProfile B' U h w`, `σ((a, b)) ⊆ U`; and there are `a, b, U, h, w` with `(a, b)` nonempty,
+> `IsProfile B' U h w`, `σ((a, b)) ⊆ U` and `partialFG h 1 0 (1, 0) < 0` (that is, `h_F < 0`).
+
+`QS.NOfInputs.proof` itself is left `sorry`, as the rules ask of a statement lane; with a proof of `hTop` it is one
+line. No step needs a stronger form of `Level2`, `Bridge` or `QZero` than the statements give: this is now a
+theorem of Lean for steps 5 to 11, and for steps 1 to 4 the three statements are not used at all.
 
 Assume `Level2`, `Bridge`, `QZero`, `TStar4`. Let `(B, u)` be a C^∞ pair along a closed curve `γ`, elliptic at
-`γ(t₀)`. Steps marked **[top layer]** need a lemma that is in M156 and is not one of the three hypotheses; none of
-them needs a new hypothesis.
+`γ(t₀)`.
 
 1. **Field step (Prop. `prop:field`).** `F = b²` is constant on Γ; ellipticity at one point gives `W = w₀ ≠ 0` on Γ
-   and `κ > 0`. **[top layer]**
-2. **Normalization (end of §2).** `(B/b, b u)` is a C^∞ pair along γ with `‖B/b‖ = 1` on Γ, the same `B × u`,
-   hence the same β and elliptic at the same point. From here `b = 1`. **[top layer; `normalizedB`,
-   `normalizedU`]**
-3. **The arclength curve and the frame.** There is `σ : ℝ → Γ` with `σ' = B ∘ σ` (so `IsAxisArc γ B σ univ`), and a
-   frame with `IsBishopFrameOn σ e₁ e₂ univ` (a linear ODE). K, Q, g, P are then functions on ℝ. **[top layer:
-   ODE existence; Mathlib has Picard-Lindelöf, global solutions of linear systems may need work.]** M156 works
-   with frames on arcs and invariance under constant rotations instead; either way works with the definitions.
+   and `κ > 0`. **[top layer, in `hTop`]**
+2. **Normalization (end of §2).** `(B', u') = (B/b, b u)` is a C^∞ pair along γ with `‖B'‖ = 1` on Γ and the same
+   `B × u`, hence the same β, elliptic at the same point. **[top layer, in `hTop`; `normalizedB`, `normalizedU`]**
+3. **The arclength curve and the frame.** There is `σ : ℝ → Γ` with `σ' = B' ∘ σ` (so `IsAxisArc γ B' σ univ`), and
+   a frame with `IsBishopFrameOn σ e₁ e₂ univ` (a linear ODE; `e₂ = T × e₁` then has `e₂' = -⟨T', e₂⟩ T`). K, Q, g,
+   P are then functions on ℝ. **[top layer, in `hTop`: ODE existence; Mathlib has Picard-Lindelöf, global solutions
+   of linear systems may need work.]** M156 works with frames on arcs and invariance under constant rotations
+   instead; `hTop` could be weakened to frames on arcs at the price of that invariance in steps 8 to 11.
 4. **Flow box (Prop. `prop:box` (a), (c)).** Every `s₀` has an interval `(a, b) ∋ s₀` and a profile `(U, h, w)`
-   with `σ((a, b)) ⊆ U`; and ellipticity at `γ(t₀)` gives `h_F < 0` for the profile of an interval around that
-   point. **[top layer: the inverse function theorem, the Poincaré lemma on a ball, the flow of u]**
+   of `B'` with `σ((a, b)) ⊆ U`; and ellipticity at `γ(t₀)` gives `h_F < 0` for the profile of an interval around
+   that point. **[top layer, in `hTop`: the inverse function theorem, the Poincaré lemma on a ball, the flow of u]**
 5. **`h_F` is the same for all these profiles.** M156 takes this from Prop. `prop:box` (a) (the germ does not depend
    on the arc). It also follows from `Level2` alone: `g' = h_F K - 2ḡQ` and `K ≠ 0` give
    `h_F = (g' + 2ḡQ)/K` at s, an expression in the axis data; so the `h_F` of two profiles agree where their
-   intervals overlap, and ℝ is connected. **Proved in Lean** for two profiles around one arc:
-   `QS.hF_eq_of_level2`, with `QS.complexCurvature_ne_zero_of_level2`. Likewise `w(1, 0) = W(σ s) = w₀` for every profile. So `h_F < 0` and
-   `δ = -i w₀/2 ≠ 0` for every profile: `κ.dl * κ.hF ≠ 0`. (The other twelve constants are not needed to agree.)
-6. **`Level2`** on each interval: `K ≠ 0` (from `4 Im(K̄g) = w₀ ≠ 0`), K and g differentiable, (L2).
+   intervals overlap, and ℝ is connected. **Proved in Lean:** `QS.hF_eq_of_level2` (two profiles around one arc),
+   `QS.hF_eq_of_mem` (two arcs with a common parameter), `QS.hF_eq_of_cover` (all profiles of a covered curve), with
+   `QS.complexCurvature_ne_zero_of_level2`. So `h_F < 0`, in particular `h_F ≠ 0`, for every profile; `δ ≠ 0` is
+   `IsProfile.w_ne_zero`. (The other twelve constants are not needed to agree, and `hTop` asks nothing of them.)
+6. **`Level2`** on each interval: `K ≠ 0` (from `4 Im(K̄g) = W ≠ 0`), K and g differentiable, (L2).
 7. **Constancy where `Q ≠ 0` (replaces Steps 1-2 of Prop. `prop:const`).** Let `(a', b') ⊆ (a, b)` with `Q ≠ 0` on
    it. `P(s)` has `t, c, d ≠ 0`, so the evaluation map `φ_s` exists (`isChartPoint_exists`). `Bridge` gives
    `P_i'(s) = φ_s(D κ (coord i))` and `φ_s(row κ j) = 0`. For every `f ∈ ChartRing`, `s ↦ φ_s(f)` is differentiable
-   with derivative `φ_s(D κ f)` (the chain rule for Laurent polynomials; M156 Step 1, second bullet). **[top
-   layer, algebra + calculus]** By induction `φ_s(D^n (row κ j)) = 0` for all n, so `φ_s` vanishes on `J κ`, hence
-   on its radical (ℂ is reduced). `TStar4` at κ gives `D κ (coord i) ∈ (J κ).radical`, so `P_i'(s) = 0`: P is
-   constant on `(a', b')`. No Noetherian induction, no Nullstellensatz and no (C5) are used.
-   **This step is proved in Lean** (`lean/QS/Proofs/Bridge_TStar4.lean`): `QS.hasDerivAt_polyEval` is the chain
-   rule, `QS.const_of_rows` the argument for a curve in the chart, and
+   with derivative `φ_s(D κ f)` (the chain rule for Laurent polynomials; M156 Step 1, second bullet). By induction
+   `φ_s(D^n (row κ j)) = 0` for all n, so `φ_s` vanishes on `J κ`, hence on its radical (ℂ is reduced). `TStar4` at
+   κ gives `D κ (coord i) ∈ (J κ).radical`, so `P_i'(s) = 0`: P is constant on `(a', b')`. No Noetherian induction,
+   no Nullstellensatz and no (C5) are used. **Proved in Lean** (`lean/QS/Proofs/Bridge_TStar4.lean`):
+   `QS.hasDerivAt_polyEval` is the chain rule, `QS.const_of_rows` the argument for a curve in the chart, and
    `QS.frameQuotient_const_of_inputs : Level2 → Bridge → TStar4 → …` says: on an arc of a C^∞ pair with `Q ≠ 0` and a
-   profile with `h_F ≠ 0` around it, the frame quotient is constant. So the three statements fit together here as
-   they stand; in particular the quantified evaluation map of `Bridge` is usable.
-8. **`Q ≠ 0` everywhere or nowhere (replaces Step 3).** `{Q ≠ 0} ⊆ ℝ` is open. On each of its components P is
-   locally constant, hence constant, and `|Q| = |c|` is a positive constant there. Q is continuous, so a boundary
-   point of a component would have `|Q| > 0`: the component is ℝ. So either `Q ≠ 0` on ℝ and P is constant, or
-   `Q ≡ 0` on ℝ. No uniqueness theorem for ODEs is needed.
-9. **`Q ≡ 0` on ℝ.** `QZero` on each interval of step 4: t and a are constant on it, so on ℝ; `c = 0`.
-   (`QZero` is used only in this case, as M156 uses (C6).)
-10. **Riccati (Lemma `lem:riccati`).** From (L2) and `K ≠ 0`: with `a = x + iy`, `ω = w₀/4`: `y = ωt`,
-    `Im(K'/K) = Im(a - 2c)`, `h_F = x' + |a|² - 2ω Im(a - 2c) t`. **[top layer, calculus from `Level2`]**
-11. **Endgame (Prop. `prop:end`).** t, a, c are constant, so `κ = |K| = t^{-1/2}` and `τ = Im(K'/K) = Im(a - 2c)`
-    are constant (`τ` is the Frenet torsion: `K = κ e^{iθ}`, `θ' = τ`). A closed curve with constant `κ > 0` and
-    constant τ has `τ = 0`. Then `h_F = x² + ω² t² > 0`, against `h_F < 0`. **[top layer: the Frenet lemma;
-    `curvature`, `torsion` of `Frames.lean`; that the curve is a circle is not needed for (N)]**
+   profile with `h_F ≠ 0` around it, the frame quotient is constant. In particular the quantified evaluation map of
+   `Bridge` is usable.
+8. **`Q ≠ 0` everywhere or nowhere (replaces Step 3).** Q is continuous (`QS.continuous_quadrupole`: B is C¹ and σ,
+   e₁, e₂ are continuous). Near a parameter with `Q ≠ 0`, `Q ≠ 0` and P is constant (step 7), and `|c| = |Q|`. So
+   `{s : |Q(s)| = |Q(s₁)|}` is open and closed for any `s₁` with `Q(s₁) ≠ 0`: it is ℝ. So either `Q ≠ 0` on ℝ and P
+   is constant, or `Q ≡ 0` on ℝ. No uniqueness theorem for ODEs is needed. **Proved in Lean**, with step 9:
+   `QS.constancy_of_inputs : Level2 → Bridge → QZero → TStar4 → …` (`lean/QS/Proofs/Constancy_of_inputs.lean`) is
+   Prop. `prop:const`: t, a, c are constant on ℝ, and `Q ≡ 0` or (`Q ≠ 0` everywhere and P constant).
+9. **`Q ≡ 0` on ℝ.** `QZero` on each interval of step 4: t and a are locally constant, so constant on ℝ; `c = 0`.
+   (`QZero` is used only in this case, as M156 uses (C6).) **Proved in Lean**, inside `QS.constancy_of_inputs`.
+10. **Riccati (Lemma `lem:riccati`), as far as (N) needs it.** From `K' = g - 2K̄Q`, `K ≠ 0` and t, a, c constant:
+    `K' = (a - 2c) K`; `K K̄` constant gives `Re(a - 2c) = 0`; so `K' = iτK` with the real constant
+    `τ = Im(a - 2c)`. **Proved in Lean:** `QS.exists_tau_of_const`. The third identity of the lemma is used only at
+    `τ = 0`, in step 11; the general identity `h_F = x' + |a|² - 2ωτt` is not needed and not proved.
+11. **Endgame (Prop. `prop:end`).** The vector `V = τ T + κ₁ e₂ - κ₂ e₁` (M156's `τ T + κ m`, written in the parallel
+    frame, `K = κ₁ + iκ₂`) has `V' = 0`, and `⟨σ, V⟩' = ⟨T, V⟩ = τ`. Γ is bounded, so `τ = 0`
+    (`QS.tau_eq_zero_of_isBounded`; no Frenet frame and no torsion are needed, and M156's integral over a period
+    is replaced by boundedness). Then `K' = 0`, `a = 2c`, `g = aK` is constant, and `g' = h_F K - 2ḡQ` gives
+    `h_F = 2āc = |a|²`; `a ≠ 0` because `4 Im(K̄g) = W ≠ 0` (`QS.hF_eq_normSq_of_const`). So `h_F > 0` for every
+    profile (`QS.hF_pos_of_inputs`), against `h_F < 0`. **Proved in Lean.** (M156 writes `h_F = x² + ω²t²`; this
+    is `|a|²` since `y = ωt`. On the example of §5, `a = -i` and `h_F = 1`: the same identity.) That the curve is a
+    circle is not needed for (N).
 
-**Does any step need more than the three hypotheses say?** No step needs a stronger form of `Level2`, `Bridge` or
-`QZero`. What the composition needs beyond them is the top layer of M156: Prop. `prop:field`, Prop. `prop:box` (a)
-(existence of a profile) and (c) (elliptic iff `h_F < 0`), the arclength curve and the frame, the chain rule along
-P, the Riccati identity and the Frenet lemma. Three remarks:
+**Does any step need more than the three hypotheses say?** No. Three remarks:
 
 - `Bridge` is used with the profile of a small interval and that profile's constants; the independence of all
-  fourteen constants of the profile is not needed (step 5 needs it for `h_F` and `w₀` only, and gets it from
-  `Level2`).
+  fourteen constants of the profile is not needed (step 5 needs it for `h_F` only, and gets it from `Level2`).
 - `Bridge` must hold on every subinterval with `Q ≠ 0` of an interval that has a profile; the Lean statement
   quantifies over all `(a, b)` and so covers this.
-- The hypotheses give no regularity of P beyond differentiability, and the sketch needs none (M156's bootstrap in
+- The hypotheses give no regularity of P beyond differentiability, and the proof needs none (M156's bootstrap in
   Lemma `lem:orbit` (a) is inside `Bridge`).
+
+What the Lean proof of steps 5 to 11 uses of the pair beyond the three statements: `B` is C¹ on the open set N
+(for the continuity of Q), the closed curve is bounded, and the definitions. `u` enters only through `IsPair` as a
+hypothesis of the statements.
 
 ## 8. What could not be stated; what Mathlib lacks
 
@@ -297,13 +328,19 @@ Everything the brief asks is stated. Missing in Mathlib, and therefore quantifie
 - The flow box: existence of the profile for a general pair (inverse function theorem applied to `(χ, F, G)`, and
   the flow of u). For the axisymmetric example the profile is constructed (§6).
 - Modified Bessel functions, for the helical fields of the witness of `QZero`.
-- "A closed curve with constant curvature and torsion is a circle" (top layer).
+- "A closed curve with constant curvature and torsion is a circle": not needed for (N). What (N) needs, `τ = 0`,
+  is proved in the parallel frame (`QS.tau_eq_zero_of_isBounded`, §7 step 11). Theorem 1 (the circle) still needs
+  the rest, in the top layer.
 
 ## 9. For the users of the definitions
 
 - **Top layer.** `IsAxisArc` and `IsBishopFrameOn` take a set of parameters: `Set.univ` for a closed curve,
   `Set.Ioo a b` for an arc. The evaluation map at `P(s)` is `QS.chartEval` with `QS.isChartPoint_chartEval`
   (`lean/QS/Proofs/AxisData_lemmas.lean`). `fieldDeriv B f` is `B(f)`; `IsProfile.W_ne_zero` is `W ≠ 0` on U.
+  For the composition: `lean/QS/Proofs/Endgame_of_inputs.lean`, `QS.N_of_inputs_of_flowBox`, states what is left
+  to prove for `NOfInputs` (§7). Its hypothesis uses a frame on all of ℝ for the normalized pair; the lemmas
+  `QS.constancy_of_inputs` and `QS.hF_pos_of_inputs` take the curve, the frame and a cover by profiles as
+  hypotheses and can be used separately.
 - **Track H.** `quadrupole` is defined from `DB` in the frame, not from χ: the lemma to prove is that for
   `B = ∇χ` the degree-2 part of χ in the coordinates `x = σ(s) + y₁ e₁ + y₂ e₂` is `½(Q ζ̄² + Q̄ ζ²)`,
   `ζ = y₁ + i y₂`. `chartPoint` takes the nine jets `K, K̄, g, Q, Q̄, Q', Q̄', Q'', Q̄''`
