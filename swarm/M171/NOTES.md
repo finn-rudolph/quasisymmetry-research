@@ -1,4 +1,4 @@
-STATUS 13:17 | now: W ≠ 0 on the circle for the witness field (toward the full witnesses), then a reread of the statements with the sources hidden | since last: Bridge_witness_axis and QZero_witness_axis proved; the chart point lemmas (existence, uniqueness, none if tcd = 0) proved; check.sh passes | next: result.md with the proof sketch of NOfInputs
+STATUS 13:26 | now: the profile of the witness field in Lean (inverse function theorem on (s, z) -> (F, G)), toward Bridge_witness and Level2_witness; stop by 17:00 | since last: result.md drafted (all sections, proof sketch of NOfInputs); Bridge_witness_axis, QZero_witness_axis, chart point lemmas proved | next: reread of the statements with the sources hidden; final result.md
 
 # Notes of M171 (for a fresh agent)
 
