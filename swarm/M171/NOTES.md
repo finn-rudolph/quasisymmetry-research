@@ -1,4 +1,4 @@
-STATUS 13:01 | now: the convention check (sympy) of the definitions on an axisymmetric and a helical vacuum field | since last: the four definition files written, built and committed as drafts (FieldFunctions, Frames, Profile, AxisData; rows in STATEMENTS.md) | next: fix the definitions if the check asks; the English texts of Level2, Bridge, QZero; the Lean statements
+STATUS 13:06 | now: the English texts of Level2, Bridge, QZero | since last: the convention check passes (swarm/M171/check/convention_check.py, .txt): on 3 axisymmetric fields (exact) and 2 helical fields (60 digits), P from the Lean definitions is a zero of the frozen D and of R_0..R_3 at the profile constants, (L2) holds, 6 negative controls fail; no change of the definitions needed | next: the Lean statements, witnesses, check.sh, result.md
 
 # Notes of M171 (for a fresh agent)
 

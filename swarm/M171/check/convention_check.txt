@@ -1,0 +1,276 @@
+frozen data: lean/QS/Data/TStar4.lean {'D_t': 4, 'D_c': 4, 'D_d': 4, 'D_a': 3, 'D_u': 36, 'D_v': 36, 'D_e': 142, 'R0_Xi': 768, 'R1_W12': 2902, 'R2_W21': 2895, 'R3_H04': 9424}
+== A1 axisymmetric, al=1/3, nu=1/2, be=0, ep=0; e1(0) = (-1,0,0)
+  F(p0) - 1 = 0, G(p0) = 0, H(p0) = 0, W(p0) = -2
+    ok   |B(p0)|^2 = 1 (normalized): |value| = 0
+    ok   (d/ds)^1 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^2 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^3 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^4 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 0
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 0
+  w0 = w(1,0) = -2; h_F = 73/36
+    ok   h(1, 0) = 0: |value| = 0
+    ok   h_G(1, 0) = 0 (M156 Prop. 7(b)): |value| = 0
+    ok   h_GG = omega_F (profile relation (D)): |value| = 0
+    ok   h_FG = h_F omega_G (profile relation (D)): |value| = 0
+    ok   w(1, 0) = W(p0): |value| = 0
+    ok   <T, e1> = 0 at p0: |value| = 0
+    ok   |e1| = 1 at p0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^1: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^2: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^3: |value| = 0
+  K(0) = (1) + (0) i, Q(0) = (2/3) + (-1/4) i, g(0) = (4/3) + (-1/2) i
+  K'(0) = (0) + (0) i, Q'(0) = (0) + (0) i
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 0
+    ok   (L2) 4 Im(conj(K) g) = W(p0): |value| = 0
+    ok   delta = K conj(g) - conj(K) g  (= -i w0/2): |value| = 0
+  P.t(0) = (1) + (0) i
+  P.c(0) = (2/3) + (-1/4) i
+  P.d(0) = (2/3) + (1/4) i
+  P.a(0) = (4/3) + (-1/2) i
+  P.u(0) = (0) + (0) i
+  P.v(0) = (0) + (0) i
+  P.eta(0) = (0) + (0) i
+    ok   P' = D(P): component t: D(P(0)) - P'(0): |value| = 0
+    ok              component t: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component c: D(P(0)) - P'(0): |value| = 0
+    ok              component c: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component d: D(P(0)) - P'(0): |value| = 0
+    ok              component d: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component a: D(P(0)) - P'(0): |value| = 0
+    ok              component a: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component u: D(P(0)) - P'(0): |value| = 0
+    ok              component u: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component v: D(P(0)) - P'(0): |value| = 0
+    ok              component v: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component eta: D(P(0)) - P'(0): |value| = 0
+    ok              component eta: D(P(0)) alone: |value| = 0
+    ok   row R0_Xi at P(0): |value| = 0
+    ok   row R1_W12 at P(0): |value| = 0
+    ok   row R2_W21 at P(0): |value| = 0
+    ok   row R3_H04 at P(0): |value| = 0
+== A2 axisymmetric, al=1/3, nu=1/2, be=1/5, ep=-1/7; e1(0) = (3/5,0,4/5)
+  F(p0) - 1 = 0, G(p0) = 0, H(p0) = 0, W(p0) = 14/5
+    ok   |B(p0)|^2 = 1 (normalized): |value| = 0
+    ok   (d/ds)^1 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^2 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^3 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^4 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 0
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 0
+  w0 = w(1,0) = 14/5; h_F = 1367209/44100
+    ok   h(1, 0) = 0: |value| = 0
+    ok   h_G(1, 0) = 0 (M156 Prop. 7(b)): |value| = 0
+    ok   h_GG = omega_F (profile relation (D)): |value| = 0
+    ok   h_FG = h_F omega_G (profile relation (D)): |value| = 0
+    ok   w(1, 0) = W(p0): |value| = 0
+    ok   <T, e1> = 0 at p0: |value| = 0
+    ok   |e1| = 1 at p0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^1: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^2: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^3: |value| = 0
+  K(0) = (-3/5) + (-4/5) i, Q(0) = (164/375) + (-9623/3500) i, g(0) = (678/175) + (4199/1050) i
+  K'(0) = (0) + (0) i, Q'(0) = (0) + (0) i
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 0
+    ok   (L2) 4 Im(conj(K) g) = W(p0): |value| = 0
+    ok   delta = K conj(g) - conj(K) g  (= -i w0/2): |value| = 0
+  P.t(0) = (1) + (0) i
+  P.c(0) = (-58/21) + (7/20) i
+  P.d(0) = (-58/21) + (-7/20) i
+  P.a(0) = (-116/21) + (7/10) i
+  P.u(0) = (0) + (0) i
+  P.v(0) = (0) + (0) i
+  P.eta(0) = (0) + (0) i
+    ok   P' = D(P): component t: D(P(0)) - P'(0): |value| = 0
+    ok              component t: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component c: D(P(0)) - P'(0): |value| = 0
+    ok              component c: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component d: D(P(0)) - P'(0): |value| = 0
+    ok              component d: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component a: D(P(0)) - P'(0): |value| = 0
+    ok              component a: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component u: D(P(0)) - P'(0): |value| = 0
+    ok              component u: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component v: D(P(0)) - P'(0): |value| = 0
+    ok              component v: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component eta: D(P(0)) - P'(0): |value| = 0
+    ok              component eta: D(P(0)) alone: |value| = 0
+    ok   row R0_Xi at P(0): |value| = 0
+    ok   row R1_W12 at P(0): |value| = 0
+    ok   row R2_W21 at P(0): |value| = 0
+    ok   row R3_H04 at P(0): |value| = 0
+== A3 axisymmetric, al=-2, nu=-3/4, be=1/2, ep=1/9; e1(0) = (5/13,0,-12/13)
+  F(p0) - 1 = 0, G(p0) = 0, H(p0) = 0, W(p0) = 15
+    ok   |B(p0)|^2 = 1 (normalized): |value| = 0
+    ok   (d/ds)^1 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^2 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^3 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^4 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 0
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 0
+  w0 = w(1,0) = 15; h_F = 3049/144
+    ok   h(1, 0) = 0: |value| = 0
+    ok   h_G(1, 0) = 0 (M156 Prop. 7(b)): |value| = 0
+    ok   h_GG = omega_F (profile relation (D)): |value| = 0
+    ok   h_FG = h_F omega_G (profile relation (D)): |value| = 0
+    ok   w(1, 0) = W(p0): |value| = 0
+    ok   <T, e1> = 0 at p0: |value| = 0
+    ok   |e1| = 1 at p0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^1: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^2: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^3: |value| = 0
+  K(0) = (-5/13) + (12/13) i, Q(0) = (1151/507) + (-505/1352) i, g(0) = (-95/39) + (-203/52) i
+  K'(0) = (0) + (0) i, Q'(0) = (0) + (0) i
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 0
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 0
+    ok   (L2) 4 Im(conj(K) g) = W(p0): |value| = 0
+    ok   delta = K conj(g) - conj(K) g  (= -i w0/2): |value| = 0
+  P.t(0) = (1) + (0) i
+  P.c(0) = (-4/3) + (15/8) i
+  P.d(0) = (-4/3) + (-15/8) i
+  P.a(0) = (-8/3) + (15/4) i
+  P.u(0) = (0) + (0) i
+  P.v(0) = (0) + (0) i
+  P.eta(0) = (0) + (0) i
+    ok   P' = D(P): component t: D(P(0)) - P'(0): |value| = 0
+    ok              component t: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component c: D(P(0)) - P'(0): |value| = 0
+    ok              component c: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component d: D(P(0)) - P'(0): |value| = 0
+    ok              component d: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component a: D(P(0)) - P'(0): |value| = 0
+    ok              component a: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component u: D(P(0)) - P'(0): |value| = 0
+    ok              component u: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component v: D(P(0)) - P'(0): |value| = 0
+    ok              component v: D(P(0)) alone: |value| = 0
+    ok   P' = D(P): component eta: D(P(0)) - P'(0): |value| = 0
+    ok              component eta: D(P(0)) alone: |value| = 0
+    ok   row R0_Xi at P(0): |value| = 0
+    ok   row R1_W12 at P(0): |value| = 0
+    ok   row R2_W21 at P(0): |value| = 0
+    ok   row R3_H04 at P(0): |value| = 0
+== B helical, eps=0.6, k=1: r0 = 0.339397641884682, b = 0.946946447113176; mpmath 60 digits, zero means < 1e-30
+  F(p0) - 1 = -7.7787690973264271339300800672251553007378152109014589163764e-62, G(p0) = 0, H(p0) = -3.8893845486632135669650400336125776503689076054507294581882e-62, W(p0) = 0.381110886416142535009354772560314578338812411002510124680089
+    ok   |B(p0)|^2 = 1 (normalized): |value| = 7.7788e-62
+    ok   (d/ds)^1 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^2 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 3.8894e-62
+    ok   (d/ds)^3 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^4 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 2.5281e-61
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 1.2772e-61
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 3.8894e-62
+  w0 = w(1,0) = 0.381110886416142535009354772560314578338812411002510124680089; h_F = -0.786672908657390220061689995943890899822258872719062880661206
+    ok   h(1, 0) = 0: |value| = 1.0009e-61
+    ok   h_G(1, 0) = 0 (M156 Prop. 7(b)): |value| = 0
+    ok   h_GG = omega_F (profile relation (D)): |value| = 7.7788e-62
+    ok   h_FG = h_F omega_G (profile relation (D)): |value| = 0
+    ok   w(1, 0) = W(p0): |value| = 3.8894e-62
+    ok   <T, e1> = 0 at p0: |value| = 0
+    ok   |e1| = 1 at p0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^0: |value| = 1.9447e-62
+    ok   e2' = -<T', e2> T, coefficient of s^1: |value| = 1.9447e-62
+    ok   e2' = -<T', e2> T, coefficient of s^2: |value| = 9.7235e-63
+    ok   e2' = -<T', e2> T, coefficient of s^3: |value| = 1.9447e-62
+  K(0) = (-0.232772404729) + (0.196061491796) i, Q(0) = (0.0650164678472) + (0.0112138274994) i, g(0) = (-0.201680704244) + (-0.239443768811) i
+  K'(0) = (-0.175809824605) + (-0.208728778269) i, Q'(0) = (-0.0201110480978) + (0.116601518268) i
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 7.7788e-62
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 9.7235e-62
+    ok   (L2) 4 Im(conj(K) g) = W(p0): |value| = 0
+    ok   delta = K conj(g) - conj(K) g  (= -i w0/2): |value| = 1.9447e-62
+  P.t(0) = (10.7964426751) + (0.0) i
+  P.c(0) = (4.86173068583e-63) + (0.0659764429058) i
+  P.d(0) = (4.86173068583e-63) + (-0.0659764429058) i
+  P.a(0) = (0.0) + (1.02866045951) i
+  P.u(0) = (3.88938454866e-62) + (1.7934151474) i
+  P.v(0) = (3.88938454866e-62) + (-1.7934151474) i
+  P.eta(0) = (0.0) + (-1.55575381947e-61) i
+    ok   P' = D(P): component t: D(P(0)) - P'(0): |value| = 2.4892e-60
+    ok              component t: D(P(0)) alone: |value| = 2.4892e-60
+    ok   P' = D(P): component c: D(P(0)) - P'(0): |value| = 1.2154e-62
+    ok              component c: D(P(0)) alone: |value| = 1.7016e-62
+    ok   P' = D(P): component d: D(P(0)) - P'(0): |value| = 1.2154e-62
+    ok              component d: D(P(0)) alone: |value| = 1.7016e-62
+    ok   P' = D(P): component a: D(P(0)) - P'(0): |value| = 4.6673e-61
+    ok              component a: D(P(0)) alone: |value| = 1.5558e-61
+    ok   P' = D(P): component u: D(P(0)) - P'(0): |value| = 3.1115e-61
+    ok              component u: D(P(0)) alone: |value| = 3.1115e-61
+    ok   P' = D(P): component v: D(P(0)) - P'(0): |value| = 3.1115e-61
+    ok              component v: D(P(0)) alone: |value| = 3.1115e-61
+    ok   P' = D(P): component eta: D(P(0)) - P'(0): |value| = 1.653e-60
+    ok              component eta: D(P(0)) alone: |value| = 2.1392e-61
+    ok   row R0_Xi at P(0): |value| = 2.5919e-58
+    ok   row R1_W12 at P(0): |value| = 1.8566e-57
+    ok   row R2_W21 at P(0): |value| = 2.9874e-59
+    ok   row R3_H04 at P(0): |value| = 9.6611e-56
+== B helical, eps=0.35, k=1.7: r0 = 0.197479508871889, b = 0.948003725849403; mpmath 60 digits, zero means < 1e-30
+  F(p0) - 1 = 0.0, G(p0) = 0, H(p0) = 7.7787690973264271339300800672251553007378152109014589163764e-62, W(p0) = 1.83908110742570276393955284733167909609187801015880381575732
+    ok   |B(p0)|^2 = 1 (normalized): |value| = 0
+    ok   (d/ds)^1 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^2 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 7.7788e-62
+    ok   (d/ds)^3 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 0
+    ok   (d/ds)^4 F = 0 at p0 (|B| = 1 along the arc, to the order used): |value| = 3.7338e-60
+    ok   H = h(F, G) through degree 4 (residual of the linear system): |value| = 2.7471e-60
+    ok   W = w(F, G) through degree 3 (residual of the linear system): |value| = 1.7163e-60
+  w0 = w(1,0) = 1.83908110742570276393955284733167909609187801015880381575732; h_F = -2.28585812262559212000952557038509169111937552298221274621155
+    ok   h(1, 0) = 0: |value| = 7.7788e-62
+    ok   h_G(1, 0) = 0 (M156 Prop. 7(b)): |value| = 0
+    ok   h_GG = omega_F (profile relation (D)): |value| = 3.1115e-61
+    ok   h_FG = h_F omega_G (profile relation (D)): |value| = 0
+    ok   w(1, 0) = W(p0): |value| = 0
+    ok   <T, e1> = 0 at p0: |value| = 1.9447e-62
+    ok   |e1| = 1 at p0: |value| = 0
+    ok   e2' = -<T', e2> T, coefficient of s^0: |value| = 9.7235e-63
+    ok   e2' = -<T', e2> T, coefficient of s^1: |value| = 1.9447e-62
+    ok   e2' = -<T', e2> T, coefficient of s^2: |value| = 3.8894e-62
+    ok   e2' = -<T', e2> T, coefficient of s^3: |value| = 2.3336e-61
+  K(0) = (-0.392294125243) + (0.330424783416) i, Q(0) = (0.10833409151) + (0.0186851093997) i, g(0) = (-0.577475503749) + (-0.685603075079) i
+  K'(0) = (-0.504825894875) + (-0.599350420337) i, Q'(0) = (-0.0570945494827) + (0.331027558689) i
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^0: |value| = 3.1115e-61
+    ok   (L2) g' = h_F K - 2 conj(g) Q, coefficient of s^1: |value| = 6.223e-61
+    ok   (L2) 4 Im(conj(K) g) = W(p0): |value| = 1.5558e-61
+    ok   delta = K conj(g) - conj(K) g  (= -i w0/2): |value| = 7.7788e-62
+  P.t(0) = (3.80119422444) + (0.0) i
+  P.c(0) = (9.72346137166e-63) + (0.109933655887) i
+  P.d(0) = (9.72346137166e-63) + (-0.109933655887) i
+  P.a(0) = (0.0) + (1.74767612096) i
+  P.u(0) = (-1.55575381947e-61) + (3.05561761836) i
+  P.v(0) = (-1.55575381947e-61) + (-3.05561761836) i
+  P.eta(0) = (0.0) + (-6.22301527786e-61) i
+    ok   P' = D(P): component t: D(P(0)) - P'(0): |value| = 2.4892e-60
+    ok              component t: D(P(0)) alone: |value| = 2.4892e-60
+    ok   P' = D(P): component c: D(P(0)) - P'(0): |value| = 1.6287e-61
+    ok              component c: D(P(0)) alone: |value| = 1.2397e-61
+    ok   P' = D(P): component d: D(P(0)) - P'(0): |value| = 1.6287e-61
+    ok              component d: D(P(0)) alone: |value| = 1.2397e-61
+    ok   P' = D(P): component a: D(P(0)) - P'(0): |value| = 1.2446e-60
+    ok              component a: D(P(0)) alone: |value| = 6.223e-61
+    ok   P' = D(P): component u: D(P(0)) - P'(0): |value| = 6.223e-60
+    ok              component u: D(P(0)) alone: |value| = 4.9784e-60
+    ok   P' = D(P): component v: D(P(0)) - P'(0): |value| = 6.223e-60
+    ok              component v: D(P(0)) alone: |value| = 4.9784e-60
+    ok   P' = D(P): component eta: D(P(0)) - P'(0): |value| = 5.9897e-59
+    ok              component eta: D(P(0)) alone: |value| = 6.2386e-59
+    ok   row R0_Xi at P(0): |value| = 6.7457e-58
+    ok   row R1_W12 at P(0): |value| = 5.1308e-56
+    ok   row R2_W21 at P(0): |value| = 3.2262e-57
+    ok   row R3_H04 at P(0): |value| = 2.5474e-55
+== C symbolic: P' = D(P) in the components t, c, d, a for arbitrary data satisfying (L2)
+    ok   component t: D(P) - P' = 0 identically, given (L2)
+    ok   component c: D(P) - P' = 0 identically, given (L2)
+    ok   component d: D(P) - P' = 0 identically, given (L2)
+    ok   component a: D(P) - P' = 0 identically, given (L2)
+
+negative controls (each must FAIL):
+  control 'frame orientation': axisymmetric A2 fails, helical B fails
+  control 'Q conjugate': axisymmetric A2 fails, helical B fails
+  control 'delta sign': axisymmetric A2 fails, helical B fails
+  control 'W sign': axisymmetric A2 fails, helical B fails
+  control 'G derivatives swapped': axisymmetric A2 fails, helical B fails
+  control 'u, v swapped': axisymmetric A2 passes (!), helical B fails
+
+ALL CHECKS PASS; every negative control fails on at least one field
