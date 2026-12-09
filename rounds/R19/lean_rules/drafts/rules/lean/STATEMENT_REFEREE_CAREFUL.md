@@ -1,16 +1,10 @@
 # Lean statement referee: careful review
 
-Also read `rules/COMMON.md` and `lean/README.md` (a short introduction to Lean, the conventions, the junk values, the
-check). You check that Lean statements mean what their natural-language sources say. Lean has checked only that they
-are well formed. This file replaces `rules/REFEREE.md` for the statements the register
-`lean/STATEMENTS.md` marks **careful**: (N) and every definition it uses, and any other statement the user has marked.
-The others get the light review (`rules/lean/STATEMENT_REFEREE_LIGHT.md`). REFEREE.md's phase 2 (placement) was done
-when the statements were chosen. You do not edit the Lean files; you propose exact edits. Do not commit.
+Also read `rules/COMMON.md` and `lean/README.md`. You check that Lean statements mean what their natural-language
+sources say. You do not edit the Lean files; you propose exact edits. Do not commit.
 
 Your prompt names the files and the lane `<ID>` that wrote them. Run Lean in the lane's worktree, through
 `swarm/sw lean <ID>` on your cores.
-
-You are of the other model family than the writer (a Codex referee for a Claude writer, or the reverse).
 
 1. **Blind.** `lean/check.sh blind <files> -o swarm/<ID>/review/blind/` writes the statements and every project file
    they import, comments removed. Read only these, and Mathlib, until you have written
@@ -33,5 +27,4 @@ You are of the other model family than the writer (a Codex referee for a Claude 
 - the check's summary;
 - anything that changes the graph or another lane's work; put it in your final message too.
 
-After the edits, a re-check is one short pass over the diff. On FAITHFUL (for (N), also on the user's go), the
-orchestrator freezes the files.
+After the edits, a re-check is one short pass over the diff.

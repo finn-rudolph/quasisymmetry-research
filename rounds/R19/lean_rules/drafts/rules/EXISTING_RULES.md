@@ -1,7 +1,6 @@
 # Proposed additions to the existing rules
 
-Drafts for the user, who edits `rules/`. The Lean rules (`rules/lean/`) say themselves which parts of `LANE.md` and
-`REFEREE.md` they replace; what follows is what the existing files would need.
+Drafts for the user, who edits `rules/`: what the existing files would need for the Lean lanes.
 
 ## `rules/ORCH.md`: a new section after "A lane's life"
 
@@ -20,7 +19,8 @@ Rules: `rules/lean/`; the project's conventions and its check: `lean/README.md`;
   frozen.
 - **Briefs** from `rules/templates/LEAN_BRIEF.md`, without a brief writer.
 - **Referees.** A careful review by the other model family than the writer. A light review takes a batch. The proof
-  referee may be skipped (`rules/lean/PROOF_REFEREE.md`, last paragraph).
+  referee may be skipped when `lean/check.sh` passes, no new `sorry` lemma is left and the lane reports no GAP: then
+  record the check's report.
 - **Freezing.** On FAITHFUL (for (N), also on the user's go): the file's sha256
   into the register, commit. A frozen file changes only by reopening its row, with the user's go if it is careful.
 - **Merging.** Merge a Lean lane's worktree or branch only when `lean/check.sh` passes on it and the diff touches no
@@ -48,4 +48,4 @@ Nothing: Lean lanes get their brief from `rules/templates/LEAN_BRIEF.md`, withou
 ## `rules/COMMON.md`, "Evidence levels"
 
 After "proved": "A Lean proof is checked by the kernel; it proves a graph fact as far as the review of its
-statement reaches (`rules/lean/PROOF_REFEREE.md`)."
+statement reaches (its tier in `lean/STATEMENTS.md`)."
