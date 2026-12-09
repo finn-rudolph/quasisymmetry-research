@@ -1,4 +1,4 @@
-Last updated 2026-12-08 20:22 by the orchestrator
+Last updated 2026-12-08 20:40 by the orchestrator
 
 # Round 19: lanes
 
@@ -27,7 +27,11 @@ one-point form), eight-row (T*) or (T*_4), witness proofs in R19. Usage: 188k to
 The user (20:21): (N) and its definitions get very careful reviews; for every other statement the user says whether
 it wants one (e.g. the loop identity, (T)); Lean agents may run in 12 h cluster jobs on mit_normal. **Lean rules
 author** (the user, 20:21): drafts of the Lean rule files and the Lean project's README in
-`rounds/R19/lean_rules/drafts/`. Opus xhigh, cores 0-7. Running since 20:21.
+`rounds/R19/lean_rules/drafts/`. Opus xhigh, cores 0-7. ENDED 20:36: drafts of `rules/lean/` (STATEMENT_LANE,
+STATEMENT_REFEREE with both tiers, PROOF_LANE, PROOF_REFEREE shrunk to the check), `lean/README.md` (layout under
+`QS/`, conventions, forbidden constructs, data, running Lean, the register `lean/STATEMENTS.md`, `lean/check.sh` in
+words), a Lean brief template, text for the existing rules (`EXISTING_RULES.md`) and the orchestrator's setup
+(`SETUP.md`). Not reviewed; for the user. Usage: 214k tokens, 59 tools, 15 min.
 
 ## Open items carried over
 
