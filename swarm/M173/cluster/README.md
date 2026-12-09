@@ -15,18 +15,20 @@ peak 0.96 GB; the order-203 minor: 25 s, 1.18 GB). Return the logs `M173_<name>.
 log has the profiler's `type checking took` lines (the pass theorem, then the control), `#print axioms`, and
 `/usr/bin/time` (wall time, maximum resident set size).
 
-## Request `p2_big` (revised 18:00, before submission): P2 in one theorem at full size, and the comparisons
+## Request `p2_big`: P2 in one theorem at full size, and the comparisons
 
-Update: the order-560 minors now pass **on the workstation** in four segments with stored checkpoints (salted
-packed rows, `P2SR_minor560_*_seg0..3`: 22-25 s of kernel time per minor, peak 3.3 GB). The request is now only for
-the one-theorem numbers and the comparisons; it decides nothing. The orchestrator may drop it.
+Submitted 17:54 as first written (jobs 32445039, 32445040, 32445041, 32445044): the first four rows below. After
+submission the order-560 minors passed **on the workstation** in segments with salted packed rows
+(`P2SR_minor560_*_seg*`: 22-25 s of kernel time per minor, peak 2.93-3.33 GB), so the request decides nothing; it
+gives one-theorem numbers and the comparisons. The last row (salted, one theorem) was added after submission and is
+**not submitted**; submit it only if a one-theorem salted number is wanted.
 
 | name | what | expected | memory | time |
 |---|---|---|---|---|
-| `P2_minor560_135_kernelPkR_c`, `P2_minor560_123_kernelPkR_c` | order-560 minor nonsingular mod 65521, salted packed rows, one theorem; control: last row replaced by the first | pass in 0.5-2 min, 4-6 GB | 16 GB | 1 h |
-| `P2_minor560_135_kernelPk_c` | the same without the salt (the hash pitfall: low 64 bits of most row literals equal) | pass in 3-15 min | 32 GB | 2 h |
+| `P2_minor560_135_kernelPk_c`, `P2_minor560_123_kernelPk_c` | order-560 minor nonsingular mod 65521, packed rows without the salt (the hash pitfall: most low slots 0 early on), one theorem; control: last row replaced by the first | pass in 3-15 min, 3-6 GB | 32 GB | 2 h |
 | `P2_minor161_135_kernel_c` | order-161 minor, element lists (one kernel term per entry update) | pass in 1-2 min, about 11 GB | 64 GB | 1 h |
 | `P2_minor203_135_kernel_c` | order-203 minor, element lists | pass in 2-4 min, about 21 GB | 64 GB | 1 h |
+| `P2_minor560_135_kernelPkR_c`, `P2_minor560_123_kernelPkR_c` (not submitted) | the same with salted packed rows | pass in 0.5-2 min, 4-6 GB | 16 GB | 1 h |
 
 What each answer means:
 - **pass** (`exit 0`, `type checking took` twice): the kernel cost of one theorem at this size; with the workstation's

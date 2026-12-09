@@ -104,8 +104,8 @@ Cost models from the table:
 | N = 0 C6 (3×3, det −90720); X88's 2 normal minors (−124416, 497664); surfaces' 9×9 minor and 3×3 determinants | 8 | under 0.1 s (exact Bareiss is fine at this size) | workstation |
 
 Nothing in kinds 7 and 8 needs the cluster. Out of reach is only what is not a determinant or resultant step: the
-gcds over ℚ(B). The cluster request `p2_big` (one-theorem order-560 runs and the element-list comparisons) only
-adds comparison numbers. I marked it optional before submission.
+gcds over ℚ(B). The cluster request `p2_big` (submitted 17:54; one-theorem order-560 runs, unsalted, and the
+element-list comparisons) only adds comparison numbers.
 
 ## 3. Recommendation for track C: one stored form per kind, and the range checks
 
@@ -211,9 +211,10 @@ loop.
   - The P2 pilot checks the stored sparse minor. Building it from the rows in the kernel is not done (cost O(nnz)).
   - Route A's degree bound (row-max) and the `det_le` bound are proof obligations. The kernel checks only their
     numeric side.
-- **Pending.** Cluster request `p2_big`, registered at 17:51 and revised to optional, not submitted at the time of
-  writing. It holds one-theorem order-560 runs, salted and unsalted, and the element-list 161/203 comparisons
-  (predicted 11 and 21 GB). Nothing depends on it.
+- **Pending.** Cluster request `p2_big`, submitted 17:54 (jobs 32445039, 32445040, 32445041, 32445044; logs to
+  `rounds/R19/cluster_out/M173_p2_big/`). It holds the one-theorem order-560 runs with unsalted packed rows, and the
+  element-list 161/203 comparisons (predicted 11 and 21 GB). Nothing depends on it. It will give the one-theorem
+  cost of order 560 and the packing gain on real instances.
 - **Not done.**
   - Hex or denser checkpoint encoding, so that order-560 checkpoints fit the 2 MB file rule; or more, smaller
     segments (data per checkpoint shrinks quadratically).

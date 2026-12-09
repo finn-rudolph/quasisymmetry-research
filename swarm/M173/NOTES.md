@@ -56,4 +56,4 @@ to the cluster (`swarm/M173/cluster/README.md`). The runs before 17:38 used 6 GB
 - Hash test of the frozen checkSum (`pilot/hash_codes.py`): A1 with M167's order 4.07 s, digits reversed (24 low-64
   classes) 4.44 s: not affected.
 - 560 (1,3,5) in 5 segments (25, 60, 115, 207): 7.9 + 1.6 + 2.3 + 4.4 + 7.4 s, peak 2.93 GB (segment 0: packing).
-- Result: `result.md`. Cluster request `p2_big` optional (not submitted at 18:20).
+- Result: `result.md`. Cluster request `p2_big` was submitted at 17:54 (INBOX; jobs 32445039/40/41/44) with the original files (unsalted packed 560 x2, element lists 161/203); the salted one-theorem files were added to the README afterwards and are not submitted. If its logs arrive: read kernel time and peak per file; nothing in result.md depends on them.
