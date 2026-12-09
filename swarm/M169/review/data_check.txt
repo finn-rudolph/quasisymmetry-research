@@ -1,0 +1,15 @@
+PASS A1L2: sum q_i X_i = 0 in exponent tuples (89 products, largest digit sum 37)
+PASS A1L2 control: sum is nonzero (1 terms)
+PASS d30_F0 = 512 * D_t * beta / x_0 (4 terms; X91 scale 1)
+PASS d30_F1 = 512 * D_c * beta / x_1 (4 terms; X91 scale 1)
+PASS d30_F2 = 512 * D_d * beta / x_2 (4 terms; X91 scale 1)
+PASS d30_F3 = 512 * D_a * beta (3 terms; X91 scale 1)
+PASS d30_F4 = 512 * D_u * beta (36 terms; X91 scale 1/32)
+PASS d30_F5 = 512 * D_v * beta (36 terms; X91 scale 1/32)
+PASS d30_F6 = 512 * D_e * beta (142 terms; X91 scale 1/512)
+PASS d30_P is one rational multiple of 30 terms of beta * R1_W12 (ratio {Fraction(128, 1)})
+PASS d30_Q = beta^2 * 512 * D(d30_P / beta), D from X91's tables (145 terms)
+PASS d30_Qc differs from it
+PASS r0 = beta * numerator(R0_Xi) (768 terms)
+PASS carry control: x0^250 * x0^10 - x0^4 x1 != 0 ([((4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), -1), ((260, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 1)])
+ALL PASS

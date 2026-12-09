@@ -1,0 +1,130 @@
+module
+
+public import QS.Defs.CertChart
+public import QS.Defs.CertTable
+public import QS.Defs.TStarSystem
+public import QS.Data.CertWitness
+public import Mathlib.RingTheory.Derivation.Basic
+import QS.Proofs.CertTableSound
+import Mathlib.Tactic
+
+namespace QS
+
+open Cert TStar
+
+def CertDeriv_witness_chart : Prop :=
+  ∀ k : TStar.Constants ℂ,
+    (∀ c ∈ Witness.d30_comps, eval (chartVal k) c.2 =
+      mono (chartVal k) (dropVar Witness.d30_B c.1) *
+        ((512 : ℤ) • (TStar.D k).restrictScalars ℤ) (chartVal k c.1)) ∧
+    (∀ j, j ∉ Witness.d30_comps.map Prod.fst →
+      ((512 : ℤ) • (TStar.D k).restrictScalars ℤ) (chartVal k j) = 0)
+
+theorem hm (i : Fin 3) : coord (position i) * proj (xi i) = 1 := by
+  have h : proj (x (position i) * xi i - 1) = 0 := by
+    rw [proj, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
+    exact Ideal.subset_span ⟨i, rfl⟩
+  rw [map_sub, map_mul, map_one, sub_eq_zero] at h
+  exact h
+
+theorem cpos (k : Constants ℂ) (l : Fin 24) (j : ℕ) (h : x91Alph[(l : ℕ)]? = some (j, false)) :
+    chartSymbols k l = chartVal k j := by
+  fin_cases l <;> simp [x91Alph] at h <;> subst h <;> simp [chartSymbols, symbols, chartVal]
+
+theorem cneg (k : Constants ℂ) (l : Fin 24) (j : ℕ) (h : x91Alph[(l : ℕ)]? = some (j, true)) :
+    chartVal k j * chartSymbols k l = 1 := by
+  fin_cases l <;> simp [x91Alph] at h <;> subst h <;> simp [chartSymbols, symbols, chartVal] <;>
+    first | exact hm 0 | exact hm 1 | exact hm 2
+
+theorem numerator_map {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (T : TermTable)
+    (z : Fin 24 → A) : f (T.numerator z) = T.numerator (f ∘ z) := by
+  unfold TermTable.numerator
+  simp [map_list_sum, map_list_prod, List.map_map, Function.comp_def]
+
+theorem proj_symbols (k : Constants ℂ) :
+    (proj : Poly →+* ChartRing) ∘ symbols (x .t) (x .c) (x .d) (x .a) (x .u) (x .v) (x .eta)
+      (xi 0) (xi 1) (xi 2) MvPolynomial.C k = chartSymbols k := by
+  funext l
+  fin_cases l <;> simp [chartSymbols, symbols, coord, ← MvPolynomial.algebraMap_eq]
+
+theorem proj_specialize (k : Constants ℂ) (T : TermTable) :
+    proj (specialize k T) = algebraMap ℚ ChartRing T.scale * T.numerator (chartSymbols k) := by
+  unfold specialize TermTable.eval
+  rw [map_mul, ← proj_symbols k, ← numerator_map]
+  congr 1
+
+theorem tab (k : Constants ℂ) {s : ℕ} {c : ℤ} {T : TermTable} {P : CPoly}
+    (h : checkTable x91Alph s c T P = true) :
+    eval (chartVal k) P = (c : ChartRing) * mono (chartVal k) s * T.numerator (chartSymbols k) :=
+  QS.CertTableSound.proof x91Alph s c T P h ChartRing (chartVal k) (chartSymbols k) (cpos k) (cneg k)
+
+theorem dcoord (k : Constants ℂ) (i : Coord) :
+    ((512 : ℤ) • (D k).restrictScalars ℤ) (coord i) =
+      (512 : ChartRing) * (algebraMap ℚ ChartRing (fieldTable i).scale *
+        (fieldTable i).numerator (chartSymbols k)) := by
+  rw [smul_apply, Derivation.coe_restrictScalars, D, chartDerivation_coord, field,
+    proj_specialize, zsmul_eq_mul]
+  norm_num
+
+theorem sc (q : ℚ) (n : ℕ) (h : (512 : ℚ) * q = n) :
+    (512 : ChartRing) * algebraMap ℚ ChartRing q = n := by
+  rw [← map_ofNat (algebraMap ℚ ChartRing) 512, ← map_mul, h, map_natCast]
+
+theorem CertDeriv_witness_chart.proof : CertDeriv_witness_chart := by
+  intro k
+  refine ⟨?_, ?_⟩
+  · intro c hc
+    simp only [Witness.d30_comps, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · rw [tab k (s := dropVar Witness.d30_B 0) (c := 512) (T := Data.D_t) (by decide +kernel),
+        show chartVal k 0 = coord .t by simp [chartVal], dcoord]
+      have hs := sc Data.D_t.scale 512 (by norm_num [Data.D_t])
+      simp only [fieldTable]
+      rw [← mul_assoc (512 : ChartRing), hs]
+      push_cast; ring
+    · rw [tab k (s := dropVar Witness.d30_B 1) (c := 512) (T := Data.D_c) (by decide +kernel),
+        show chartVal k 1 = coord .c by simp [chartVal], dcoord]
+      have hs := sc Data.D_c.scale 512 (by norm_num [Data.D_c])
+      simp only [fieldTable]
+      rw [← mul_assoc (512 : ChartRing), hs]
+      push_cast; ring
+    · rw [tab k (s := dropVar Witness.d30_B 2) (c := 512) (T := Data.D_d) (by decide +kernel),
+        show chartVal k 2 = coord .d by simp [chartVal], dcoord]
+      have hs := sc Data.D_d.scale 512 (by norm_num [Data.D_d])
+      simp only [fieldTable]
+      rw [← mul_assoc (512 : ChartRing), hs]
+      push_cast; ring
+    · rw [tab k (s := dropVar Witness.d30_B 3) (c := 512) (T := Data.D_a) (by decide +kernel),
+        show chartVal k 3 = coord .a by simp [chartVal], dcoord]
+      have hs := sc Data.D_a.scale 512 (by norm_num [Data.D_a])
+      simp only [fieldTable]
+      rw [← mul_assoc (512 : ChartRing), hs]
+      push_cast; ring
+    · rw [tab k (s := dropVar Witness.d30_B 4) (c := 16) (T := Data.D_u) (by decide +kernel),
+        show chartVal k 4 = coord .u by simp [chartVal], dcoord]
+      have hs := sc Data.D_u.scale 16 (by norm_num [Data.D_u])
+      simp only [fieldTable]
+      rw [← mul_assoc (512 : ChartRing), hs]
+      push_cast; ring
+    · rw [tab k (s := dropVar Witness.d30_B 5) (c := 16) (T := Data.D_v) (by decide +kernel),
+        show chartVal k 5 = coord .v by simp [chartVal], dcoord]
+      have hs := sc Data.D_v.scale 16 (by norm_num [Data.D_v])
+      simp only [fieldTable]
+      rw [← mul_assoc (512 : ChartRing), hs]
+      push_cast; ring
+    · rw [tab k (s := dropVar Witness.d30_B 6) (c := 1) (T := Data.D_e) (by decide +kernel),
+        show chartVal k 6 = coord .eta by simp [chartVal], dcoord]
+      have hs := sc Data.D_e.scale 1 (by norm_num [Data.D_e])
+      simp only [fieldTable]
+      rw [← mul_assoc (512 : ChartRing), hs]
+      push_cast; ring
+  · intro j hj
+    simp [Witness.d30_comps] at hj
+    unfold chartVal
+    split_ifs with h1 h2
+    · omega
+    · simp
+    · simp
+
+end QS
+#print axioms QS.CertDeriv_witness_chart.proof

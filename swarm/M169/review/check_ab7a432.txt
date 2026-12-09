@@ -1,0 +1,39 @@
+# lean/check.sh on a clean export of lane commit ab7a432 (git archive; .lake/packages of the lane's worktree linked, its build copied), run 9 Dec 12:54-12:55 EST with SW_MEM_GB=4 on cores 8-11
+== lean/check.sh in M169snap/lean
+
+== 1. register and hashes
+  30 rows, 15 frozen; 56 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 2
+    QS/Proofs/N.lean:5
+    QS/Proofs/TStar4.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  1132 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.CertDerivSound.proof                  draft    proved
+  QS.CertDeriv_witness_accept.proof        draft    proved
+  QS.CertDeriv_witness_control.proof       draft    proved
+  QS.CertSumSound.proof                    draft    proved
+  QS.CertSum_witness_accept.proof          draft    proved
+  QS.CertSum_witness_carry.proof           draft    proved
+  QS.CertSum_witness_control.proof         draft    proved
+  QS.CertTableSound.proof                  draft    proved
+  QS.CertTable_witness_accept.proof        draft    proved
+  QS.CertTable_witness_control.proof       draft    proved
+  QS.N.proof                               frozen   sorry: QS.N
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.TStar4.proof                          frozen   sorry: QS.TStar4
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+
+== result
+  PASS
+exit 0
