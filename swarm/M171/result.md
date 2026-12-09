@@ -7,10 +7,11 @@ are written; `lean/check.sh` passes. The English texts of the three careful stat
 Lean. The conventions were tested by computation against the frozen rows and passed, with six negative controls
 (§5). Five witnesses are stated and four are proved, among them the full hypothesis blocks of `Level2` and `Bridge`
 along a closed curve; `QZero_witness` is not proved (helical fields, §6). On the example of the witnesses Lean also
-proves the conclusion of `Level2` and the components t, c, d, a of the conclusion of `Bridge` (§5).
+proves the conclusion of `Level2` and the components t, c, d, a of the conclusion of `Bridge` (§5). The step of the
+composition where (T*_4) enters is proved in Lean from `Level2`, `Bridge` and `TStar4` (§7, step 7).
 Level: the faithfulness of the statements is my own reading, internally checked, and waits for the referee; the
-witness proofs marked proved and the two example lemmas are checked by Lean; the convention check is a computation
-(exact rational, and 60-digit floating point for the helical fields).
+witness proofs marked proved, the two example lemmas and the lemmas of §7 are checked by Lean; the convention check
+is a computation (exact rational, and 60-digit floating point for the helical fields).
 
 ## 1. Files
 
@@ -32,7 +33,8 @@ uniqueness, none if `t c d = 0`; the unit circle as an arc with a parallel frame
 `Bridge_witness_lemmas.lean` (the fields `B_ν = ∇(φ + ν z log R)`: a C^∞ pair with `u = (-y, x, 0)` along the unit
 circle, `Q = -iν/2`, and the frame quotient for `ν = 1`); `Bridge_witness_profile.lean` (a profile of `B₁` around the
 unit circle, by the inverse function theorem); `Level2_example.lean`, `Bridge_example.lean` (§5, the checks in
-Lean). The convention check: `swarm/M171/check/convention_check.py`, output `convention_check.txt`.
+Lean); `Bridge_TStar4.lean` (§7: the chain rule along a curve in the chart, and constancy of the frame quotient from
+`Level2`, `Bridge`, `TStar4`). The convention check: `swarm/M171/check/convention_check.py`, output `convention_check.txt`.
 
 ## 2. The statements, every definition unfolded
 
@@ -144,6 +146,9 @@ Marked **[changes the statement]** where another reading gives a different theor
 - **`Real.log (w p / w (1,0))`**: `w(1,0) ≠ 0` is a field of `IsProfile`; near (1, 0) the quotient is near 1, so
   the logarithm is the true one and its derivatives at (1, 0) are the true ones. (Lean's `log` of a negative
   number is the log of its absolute value; this case does not occur near (1, 0).)
+- **`ContDiffAt ℝ ∞ h (1, 0)`** means: for every finite m, h is C^m on a neighbourhood of (1, 0), which may
+  depend on m. This is weaker than C^∞ on one neighbourhood, so the statements are slightly stronger than the
+  English text; they stay true, because the sources use finitely many derivatives of h and w (M156: h, w ∈ C⁴).
 - **`partialFG f i j p`** is `iteratedFDeriv ℝ (i + j) f p` on i copies of (1, 0) and j copies of (0, 1); h, w and
   `log(w/w₀)` are C^∞ at (1, 0), so these are the partial derivatives, in any order.
 - **`normalizedB`, `normalizedU`** divide and multiply by `‖B(γ 0)‖`, nonzero for a pair.
@@ -241,7 +246,8 @@ them needs a new hypothesis.
 5. **`h_F` is the same for all these profiles.** M156 takes this from Prop. `prop:box` (a) (the germ does not depend
    on the arc). It also follows from `Level2` alone: `g' = h_F K - 2ḡQ` and `K ≠ 0` give
    `h_F = (g' + 2ḡQ)/K` at s, an expression in the axis data; so the `h_F` of two profiles agree where their
-   intervals overlap, and ℝ is connected. Likewise `w(1, 0) = W(σ s) = w₀` for every profile. So `h_F < 0` and
+   intervals overlap, and ℝ is connected. **Proved in Lean** for two profiles around one arc:
+   `QS.hF_eq_of_level2`, with `QS.complexCurvature_ne_zero_of_level2`. Likewise `w(1, 0) = W(σ s) = w₀` for every profile. So `h_F < 0` and
    `δ = -i w₀/2 ≠ 0` for every profile: `κ.dl * κ.hF ≠ 0`. (The other twelve constants are not needed to agree.)
 6. **`Level2`** on each interval: `K ≠ 0` (from `4 Im(K̄g) = w₀ ≠ 0`), K and g differentiable, (L2).
 7. **Constancy where `Q ≠ 0` (replaces Steps 1-2 of Prop. `prop:const`).** Let `(a', b') ⊆ (a, b)` with `Q ≠ 0` on
@@ -251,6 +257,11 @@ them needs a new hypothesis.
    layer, algebra + calculus]** By induction `φ_s(D^n (row κ j)) = 0` for all n, so `φ_s` vanishes on `J κ`, hence
    on its radical (ℂ is reduced). `TStar4` at κ gives `D κ (coord i) ∈ (J κ).radical`, so `P_i'(s) = 0`: P is
    constant on `(a', b')`. No Noetherian induction, no Nullstellensatz and no (C5) are used.
+   **This step is proved in Lean** (`lean/QS/Proofs/Bridge_TStar4.lean`): `QS.hasDerivAt_polyEval` is the chain
+   rule, `QS.const_of_rows` the argument for a curve in the chart, and
+   `QS.frameQuotient_const_of_inputs : Level2 → Bridge → TStar4 → …` says: on an arc of a C^∞ pair with `Q ≠ 0` and a
+   profile with `h_F ≠ 0` around it, the frame quotient is constant. So the three statements fit together here as
+   they stand; in particular the quantified evaluation map of `Bridge` is usable.
 8. **`Q ≠ 0` everywhere or nowhere (replaces Step 3).** `{Q ≠ 0} ⊆ ℝ` is open. On each of its components P is
    locally constant, hence constant, and `|Q| = |c|` is a positive constant there. Q is continuous, so a boundary
    point of a component would have `|Q| > 0`: the component is ℝ. So either `Q ≠ 0` on ℝ and P is constant, or
