@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 13:05.
+10:26 on 272597c. Written 9 Dec 13:11.
 
 ## Aim of round 19
 
@@ -23,7 +23,9 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   (the user, 9 Dec: no hash of `lean/statements/*.md`).
 - **S5** ENDED 12:33 (`rounds/R19/formalization_plan/`, b44923e). On the user's go (9 Dec): node a221f893 added (7755989);
   T1, T2 launched. Round-close item: the stale lines of `statements/N_proof_nodes.md` S5 lists (LANES, S5).
-- **M170** (T1, the core's parts) and **M171** (T2, the pair and axis layer) RUNNING since 12:48, Fable xhigh,
+- **M170** ENDED 13:08 (check PASS; `TStar4OfParts` proved in `swarm/M170/fit/`: the user decides whether it moves into
+  QS/Proofs, closing K1); its careful referee (Opus) since 13:10 on cores 0-3.
+- **M170** (T1, the core's parts) and **M171** (T2, the pair and axis layer) launched 12:48, Fable xhigh,
   cores 0-3 / 4-7, 5 GB each (the user: "give them 5GB each; tell them to say outright if they don't have enough
   memory"); worktrees `~/Code/mhd_wt/M170`, `M171` (`.venv` linked). Statuses in the worktrees (watcher blind):
   check `head -1 ~/Code/mhd_wt/M17*/swarm/M17*/NOTES.md`; a `MEMORY:` status goes to the user at once. At each end:
