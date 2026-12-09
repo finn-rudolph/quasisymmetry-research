@@ -1,9 +1,9 @@
-# The place lemma: a derivation at a place of a differential function field (`QS.PlaceShift`, `QS.PlaceGraded`, `QS.PlaceRamified`, `QS.PlaceStatic`, `QS.PlaceLeading`, `QS.PlaceCurve`, `QS.PlaceRegular`, `QS.PlaceTaylor`, `QS.PlaceTwisted`)
+# The place lemma: a derivation at a place of a differential function field (`QS.PlaceInduced`, `QS.PlaceShift`, `QS.PlaceGraded`, `QS.PlaceRamified`, `QS.PlaceStatic`, `QS.PlaceLeading`, `QS.PlaceCurve`, `QS.PlaceRegular`, `QS.PlaceTaylor`, `QS.PlaceTwisted`)
 
 **Exact source.** Graph fact b3997828, "The place lemma: weighted leading forms at a place of a differential
 function field (M152, M155)"; its text is [M152's `lemma.md`](../../swarm/M152/lemma.md) (Lemma 0 and the clauses E,
 S, G, C, R, F) and [M155's `lemma_addendum.md`](../../swarm/M155/lemma_addendum.md) (the clauses T, P). Stated here:
-Lemma 0, the clauses E, S, G, C, parts (i) to (iii) of clause R, clause F on the valuation ring, and part (i) of
+the setting's claim that $D$ extends uniquely, Lemma 0, the clauses E, S, G, C, parts (i) to (iii) of clause R, clause F on the valuation ring, and part (i) of
 clause T. Their sources, word for word:
 
 Setting and definition (`lemma.md` §0):
@@ -152,7 +152,10 @@ constants. Let $I$ be a prime ideal of $\mathcal O$ that is $D$-stable, $F$ the 
 $\mathcal O/I$, and $F'$ a finite field extension of $F$. $D$ denotes also the derivation it induces on $F'$ (see
 Objects). "Place" means place of $F'$ in the sense defined under Objects, unless a field is named.
 
-**Statement 1 (Lemma 0, `QS.PlaceShift`).** Let $\nu$ be a place of $F'$.
+**Statement 0 (the setting, `QS.PlaceInduced`).** There is exactly one $\mathbb C$-derivation of $F'$ that induces
+$D$ (in the sense defined under Objects).
+
+**Statement 1 (Lemma 0: some shift, (d), the two kinds of places; `QS.PlaceShift`).** Let $\nu$ be a place of $F'$.
 
 1. There is an integer $s$ such that $D$ has shift at least $s$ at $\nu$.
 2. If $D\ne0$ on $F'$, then $D$ has an exact shift $s$ at $\nu$, and at it either $\nu$ is transversal of order
@@ -281,11 +284,11 @@ transcendence degree of a prime: [`TCore.md`](TCore.md), Objects in the statemen
 is $I(S)$ for the irreducible closed $S=V(I)\subset U$; $F=\operatorname{Frac}(\mathcal O/I)$ is the function field
 $\mathbb C(S)$, and its transcendence degree over $\mathbb C$ is $\dim S$.
 
-- **The induced derivation.** If $I$ is $D$-stable, $D$ induces a $\mathbb C$-derivation of $\mathcal O/I$, which
-  extends uniquely to $F$ and to every finite (algebraic) extension $F'$ of $F$. It is the only
-  $\mathbb C$-derivation $\delta$ of $F'$ with $\delta(\bar f)=\overline{Df}$ for all $f\in\mathcal O$, where
-  $\bar f$ is the image of $f$ in $F'$. The statements quantify over the derivations $\delta$ of $F'$ with this
-  property.
+- **A derivation of $F'$ that induces $D$.** A $\mathbb C$-derivation $\delta$ of $F'$ with
+  $\delta(\bar f)=\overline{Df}$ for all $f\in\mathcal O$, where $\bar f$ is the image of $f$ in $F'$. (If $I$ is
+  $D$-stable, $D$ induces a $\mathbb C$-derivation of $\mathcal O/I$, which extends uniquely to $F$ and to every
+  finite extension $F'$ of $F$: Statement 0 says that there is exactly one such $\delta$.) The other statements
+  quantify over the derivations $\delta$ of $F'$ with this property.
 - **Valuation.** A map $\nu:F'\to\mathbb Z\cup\{\infty\}$ with $\nu(0)=\infty$, $\nu(1)=0$,
   $\nu(fg)=\nu(f)+\nu(g)$ and $\nu(f+g)\ge\min(\nu(f),\nu(g))$; on a field, $\nu(f)=\infty$ only for $f=0$. Its
   *valuation ring* is $\mathcal O_\nu=\{\nu\ge0\}$, with maximal ideal $\mathfrak m_\nu=\{\nu>0\}$, *units*

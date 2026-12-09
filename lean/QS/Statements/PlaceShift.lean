@@ -9,7 +9,7 @@ namespace QS
 open TStar
 
 /-- Lemma 0 of the place lemma (graph fact b3997828; `swarm/M152/lemma.md` §0: the definition of
-the shift, "every derivation has some shift", Lemma 0 (c), (d) and the sentence after its proof),
+the shift, "every derivation has some shift", Lemma 0 (d) and the sentence after its proof),
 without the rows; English text `lean/statements/PlaceLemma.md`, Statement 1.
 For a `D`-stable prime `I` of the chart ring, a finite extension `F'` of its function field with
 the induced derivation, and a place `ν` of `F'`: the derivation has some shift at `ν`; if it is
