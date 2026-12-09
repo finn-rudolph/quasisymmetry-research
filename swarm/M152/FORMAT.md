@@ -129,7 +129,7 @@ Each step is marked by its type; the counts go into the checker's summary line (
 | `op` | What the checker does | Type |
 |---|---|---|
 | `expect` | compares an equation with a stored polynomial (the leading forms are stored this way) | comparison |
-| `pivot` | `eq` $=c\,m\,x+r$ with $c\in\mathbb Q^\times$, $m$ a monomial in declared units (default 1): every equation $f$ of degree $d$ in $x$ becomes $m^df(x=-r/(cm))$; `strip_units` then divides each equation by its largest unit monomial | substitution (identity) |
+| `pivot` | `eq` $=c\,m\,x+r$ with $c\in\mathbb Q^\times$, $m$ a monomial in declared units (default 1): every equation $f$ of degree $d$ in $x$ becomes $m^df(x=-r/(cm))$; `strip_units` then divides each equation by its largest unit monomial. Hypotheses are transformed alike and keep their inverse symbols, so if $m\ne1$ no hypothesis may contain $x$ (else $h\,i_h-1$ would be false at the point; X93 `REVIEW.md`, item 1; M172) | substitution (identity) |
 | `define` | adds $m\cdot X-\text{expr}$ for a fresh variable $X$ ($m$ a unit or 1) | substitution |
 | `nonzero_divisor` | from a hypothesis $f\ne0$ and $g\mid f$ (checked) adds $g\ne0$ | identity |
 | `normalize` | dilation: checks that every equation and hypothesis is weighted homogeneous for the given weights and that the variable is a unit of nonzero weight; sets it to 1 | machine-checked case reduction |
@@ -160,7 +160,7 @@ certificate must then FAIL. `controls.py CERT.json ... NAME:TERM ... [--incomple
 as it is (PASS, or INCOMPLETE if so declared), one perturbed row (the i-th NAME:TERM; must FAIL), and one perturbed
 certificate per kind of stored datum (first `expect` value, `lincomb` multiplier, `reduce` remainder, inline cofactor,
 each $+1$; must FAIL). The row term should have the row's (R2) weight, else a weighted-homogeneity check catches it
-trivially. With `--exploits` it also runs 34 wrong certificates and one rule probe.
+trivially. With `--exploits` it also runs 35 wrong certificates and one rule probe.
 - Eleven are the referee's (`review/exploits.py`), rebuilt in `controls.py`.
 - Six are mine: freshness inside the step tree, a malformed field check, a non-invertible static substitution, and a
   residual divided by a row.
@@ -172,5 +172,8 @@ trivially. With `--exploits` it also runs 34 wrong certificates and one rule pro
 - Five are mine on the Laurent chart header (`curve_ii_alt2.json`): an exact series, an inverse pair, a `define` that
   shadows a constant, a row in `canonical_in_definitions`, `D(u) - D_u` demoted to a residual.
 - The rule probe: an inverse symbol in a dilation with the wrong weight.
+- One is X93's `pivot` counterexample (`swarm/X93/review/pivot_demo.py`) as a certificate (M172): a pivot with unit
+  $y$ that turns the hypothesis $x\ne0$ into $1\ne0$ while its inverse is pinned by $i_x-y=0$, proving $y=1$ on
+  $xy=1$. It PASSed before the guard (`swarm/M172/pivot_control.txt`).
 
 Each must FAIL. Transcript: `controls.txt`.

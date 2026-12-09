@@ -960,6 +960,10 @@ class Checker:
                 need(len(m) == 1 and m.leading_coefficient() == 1, f"[{label}] pivot unit {m} is not a monomial")
                 for v, e in zip(self.vars, m.degrees()):
                     need(e == 0 or v in units, f"[{label}] pivot unit contains {v}, not a declared unit")
+                # a hypothesis h keeps its inverse symbol i_h; at the point the transformed h is m^d h, so h i_h - 1
+                # stays valid only if m = 1 or no hypothesis contains x (X93 REVIEW, "For other lanes", item 1)
+                need(m == 1 or all(h.degrees()[i] <= 0 for h, _ in nonzero.values()),
+                     f"[{label}] pivot {st['eq']} on {x} with unit {m} != 1 would change a hypothesis containing {x}")
                 slope = f.derivative(x)
                 q, r = divmod(slope, m)
                 need(r == 0 and q.is_constant() and q != 0,
