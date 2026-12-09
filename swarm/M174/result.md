@@ -406,3 +406,6 @@ D-stable prime of transcendence degree 2, not 1.
 - The worktree had no `lean/.lake/build`; I copied the main checkout's (the WM recipe of commit a619295). After
   that, 2 GB and one core block were ample.
 - `lean/scratch/M174.lean` (prints of the elaborated statements) is not in git.
+- INBOX: 17:25 (the Python checkers of M152, M155: §5, no "a PASS proves the conclusion"), 17:58 (germs: §9),
+  18:07 (the kernel's hash of large `Nat` literals: it does not touch this lane; the only kernel reductions here
+  are `factors n` for thirteen small n in `QS/Proofs/Places.lean`, and that file builds in 2 s).
