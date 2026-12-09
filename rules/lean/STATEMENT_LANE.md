@@ -9,8 +9,10 @@ own git worktree.
 - For each statement your brief marks careful, before you write Lean: write it in `lean/statements/X.md`,
   one file per statement `QS.X`, its witnesses in a short section of the same file. Start with the exact source.
   Then the statement in your own English words. Write it as a careful paper would: define every object particular
-  to this problem or point to the `lean/statements/` file that does. For data-heavy statements: define the objects
-  and point to the data's source.
+  to this problem or point to the `lean/statements/` file that does; fix a convention where authors differ (e.g. 
+  the sign of the Lie bracket); leave standard notions undefined (derivative, divergence, curl). How the Lean
+  represents things (junk values, values off a domain, which derivatives enter) goes in `result.md`, not here.
+  For data-heavy statements: define the objects and point to the data's source.
 - Each statement: `def X : Prop` in `QS/Statements/X.lean`, with a docstring (source and a line of plain reading),
   and `theorem X.proof : X := sorry` in `QS/Proofs/X.lean`. Add a row `draft <ID>` to `lean/STATEMENTS.md` for each
   new file in `QS/Defs/` and `QS/Statements/`.
