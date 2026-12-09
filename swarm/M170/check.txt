@@ -1,4 +1,4 @@
-$ SW_MEM_GB=5 swarm/sw lean M170 lean/check.sh   # 9 Dec 13:07, in ~/Code/mhd_wt/M170 (branch M170)
+$ SW_MEM_GB=5 swarm/sw lean M170 lean/check.sh   # 9 Dec 13:08, in ~/Code/mhd_wt/M170 (branch M170), on the committed tree
 == lean/check.sh in M170/lean
 
 == 1. register and hashes
@@ -35,8 +35,5 @@ $ SW_MEM_GB=5 swarm/sw lean M170 lean/check.sh   # 9 Dec 13:07, in ~/Code/mhd_wt
   QS.TStar4RowsOnly.proof                  frozen   proved
 
 == result
-  note: uncommitted changes (the check covers the files on disk):
- M lean/QS/Proofs/TStarPrimes.lean
- M lean/STATEMENTS.md
   PASS
 exit 0

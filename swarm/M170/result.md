@@ -83,6 +83,9 @@ witnesses are named `TParts_witness_*` because each serves all three parts.
   fractions, and for I = ⊤ it is 0 (`trdeg_eq_zero_of_not_injective`); no statement applies it there.
   `QS.TStar.trdegMod_eq_trdeg_quotient` (proved): for a prime I it equals `Algebra.trdeg ℂ (ChartRing ⧸ I)`, the
   degree of the domain itself.
+- The `ℂ`-algebra structures on `ChartRing ⧸ I` and on its ring of fractions are found by instance search. They
+  are the natural ones: the proofs of `trdegMod_eq_trdeg_quotient` and `constMod_of_trdegMod_eq_zero` use that
+  ℂ → O/I → Frac(O/I) is a tower and that ℂ → O/I is the quotient of ℂ → O.
 - The value is a `Cardinal`; `< 2`, `= 1`, `= 0`, `2 ≤` are comparisons with numerals. The supremum is over a small
   family, so it is not a junk supremum.
 - `IsDStable`, `Moving`, `ConstMod` are made for every ideal and contain no division, inverse or derivative other
