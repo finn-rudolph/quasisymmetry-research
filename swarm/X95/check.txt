@@ -1,0 +1,26 @@
+X95 · K3 · 9 December 2026
+Lean source commit 64b154a
+
+SW_CORES=0-3 SW_MEM_GB=2 swarm/sw run X95 lean/gen/tstar_gradings.py
+R4_H13: all 9382 Laurent coefficients agree
+R5_H22: all 8720 Laurent coefficients agree
+R6_H31: all 9409 Laurent coefficients agree
+R7_H40: all 9443 Laurent coefficients agree
+41720d34fc71e8a0cc660c409a0b004b91f4ff628204167775b06b15f4e5053f  lean/QS/Data/TStarUpperCoefficients.lean
+917036c8d0d85614f1c08f1802e6c0fe8d3986d53cccb8751055d28e38ca0899  lean/QS/Tests/TStarUpperCoefficients.lean
+
+SW_CORES=0-3 SW_MEM_GB=2 SW_TIMEOUT=3600 LEAN_NUM_THREADS=1 PYTHONUNBUFFERED=1 swarm/sw lean X95 lean/check.sh
+Exit code 0. The following lines are extracted from the final run inside the 2048 MB scope.
+  80 rows, 70 frozen; 162 project files
+  0 hits
+  exit 0; declarations that use sorry: 17
+  2469 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CollisionBoundaryOrders.proof         draft    sorry: QS.CollisionBoundaryOrders
+  QS.CollisionFirstLayer.proof             draft    sorry: QS.CollisionFirstLayer
+  QS.CollisionProfiles_witness.proof       draft    proved
+  QS.NineRowsGenericFibre.proof            draft    sorry: QS.NineRowsGenericFibre
+  QS.RadialDepths.proof                    draft    sorry: QS.RadialDepths
+  QS.ThreefoldDimension.proof              draft    sorry: QS.ThreefoldDimension
+  QS.ThreefoldDominance.proof              draft    sorry: QS.ThreefoldDominance
+  QS.VelocityBoundary.proof                draft    sorry: QS.VelocityBoundary
+  PASS
