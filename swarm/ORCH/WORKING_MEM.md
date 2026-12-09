@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 12:14.
+10:26 on 272597c. Written 9 Dec 12:22.
 
 ## Aim of round 19
 
@@ -26,6 +26,10 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   user; add the C^∞ node (`new_node.md`) by the graph's rules; then today's statement lanes (careful beyond (N): Fable;
   the data format + checker soundness statement: one careful lane); tomorrow the bulk by Codex (the user's free reset).
   Open question to the user: light statement writers today by Codex or Fable/Opus?
+- **M169** RUNNING since 12:21 (Opus xhigh, background agent, cores 8-11, 6 GB, 6 h; worktree `~/Code/mhd_wt/M169`,
+  `.venv` linked there for `sw run`): the certificate format, checker, soundness, X91 bridge, first certificate A1.
+  Its NOTES.md is in the worktree (the watcher cannot see it). When its status line says the statements build:
+  careful referee (Opus) on them. When S5's `certificates.md` exists: tell M169 (INBOX in the worktree).
 - **M167** (Lean pilot P1) ENDED 01:08, REVIEWED 01:33 (answer holds; soundness gap: no kernel range check on cofactors,
   `ctl_carry` passes falsely; the user told). Proposals M167-a/b/c in LANES.md. Also for the user: `*.log` is
   gitignored (LaTeX section) while lanes write evidence logs as `.log` (a LANE.md or sw warning; rules are the
@@ -47,7 +51,7 @@ proofs yet." Agents in the repository read it through `rules/COMMON.md`; indepen
   both primes); no M166 jobs left, no rerun (the user).
 - **Leftovers and merge items** for R19's close: `rounds/R19/LANES.md`, Open items carried over (M163's graph text,
   (T*_4) as a fact, the stale line in `statements/N_proof_nodes.md`, M158's H40 marking, `G_proof.md` l. 3-5).
-- **Cores:** 0-15 free, 16-19 the orchestrator's.
+- **Cores:** 4-7 S5, 8-11 M169; 0-3, 12-15 free; 16-19 the orchestrator's.
 - **Watcher:** start it at session start and restart it after every exit, without exception:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
   (run_in_background).
@@ -115,4 +119,4 @@ Rule suggestions:
 ## Notes
 
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M169 (Claude), X93 (Codex), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: M170 (Claude), X93 (Codex), S6 (strategy agents), Q5 (checking agents).
