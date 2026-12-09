@@ -28,6 +28,9 @@ The user's decisions that bear on the rows (8 Dec):
 - (N) redone (the user, 9 Dec): lane X92 wrote the (N) rows afresh, its English text first. X90's version (branch
   X90; reviewed 8 Dec, FAITHFUL, `swarm/X90/REVIEW_1.md` and `REVIEW_2.md` there) stays unmerged as an independent
   check: X92's careful referee proved the two forms of `QS.N` equivalent in Lean (`swarm/X92/review/equivalence.md`).
+- (N) written a third time (the user, 9 Dec): lane M168 (Fable) writes the (N) rows from scratch on branch M168 (based
+  on 4ae2258, before X92's merge), independent of X90 and X92; its referee proves its `QS.N` equivalent to X92's; then
+  the user chooses the English text (and with it the Lean) to keep. The rows below are X92's until then.
 
 | file | declarations | source | review | state | sha256 |
 |---|---|---|---|---|---|
