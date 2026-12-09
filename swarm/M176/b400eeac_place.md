@@ -10,8 +10,8 @@ $\ell=-Dt/t=2(x-c-d)$, $z=2(c-d)-\beta t$, $\beta=-\delta/2$, $\sigma=\delta t+2
 |---|---|---|
 | Lemma T | at a place extending the generic $t$-adic valuation of $\mathbb C(t,x)$ the exact shift is $\min(\nu(\ell),\nu(Dx))$; the place is transversal iff $\nu(\ell)<\nu(Dx)$ | proved here (complete proof, §2), internally checked; inputs M152 Lemma 0 (a), (b) and existence of a shift: ACCEPTED (M152 REVIEW verdict 3) |
 | Lemma L | the formal leaf: a transversal place gives an order-preserving differential embedding $(F',D)\to(\kappa((\tau)),V\,d/d\tau)$ whose constant terms are the residues | proved here (§3), internally checked; elementary (Leibniz rule) |
-| Lemma A | arclength normal form for a germ in cell (ii), in the chart of the statements | proved here (§5): exact computation `scripts/chart_kovalevskaya.py` (one engine, sympy) and the Kovalevskaya argument of X75 `arclength.md` (ACCEPTED) transcribed to the chart |
-| Lemma I | in the canonical type-(ii) chart: $[p^{-4}]R_1=-60v_1$, and at $v_1=0$, $2[p^0](Dv-D_v)-\tfrac1{12}[p^{-3}]R_1+[p^0](Da-D_a)=2x_0^2-h_F$ | exact over $\mathbb Q$; ACCEPTED in X75's Frenet form (`alt2.md` l. 27-31); chart form internally checked (M154 `lane/type_ii_first.txt`; brief `type_ii_check.txt`, rerun here identical) |
+| Lemma A | arclength normal form for a germ in cell (ii), in the chart of the statements | proved here (§5): exact computation in two engines (`scripts/chart_kovalevskaya.py`, sympy, constants symbolic; `scripts/kovalevskaya_fraction.py`, plain `Fraction`s, own top-weight extraction, three random constant draws), and the Kovalevskaya argument of X75 `arclength.md` (ACCEPTED) transcribed to the chart |
+| Lemma I | in the canonical type-(ii) chart: $[p^{-4}]R_1=-60v_1$, and at $v_1=0$ a fixed rational combination of first coefficients of $R_1$ and the field residuals is $2x_0^2-h_F$ | exact over $\mathbb Q$; ACCEPTED in X75's Frenet form (`alt2.md` l. 27-31); chart form internally checked (M154 `lane/type_ii_first.txt`; brief `type_ii_check.txt`, rerun here identical); **jet form at true jets, own engine** (`scripts/type_ii_jetform.py`, this lane; precision 4 and 6 identical) |
 | Cell (ii) for germs | a germ with $x$ bounded and $\ell$ unbounded has $2\operatorname{ord}\ell+\operatorname{ord}t=0$, $t\ell^2\to-1$, $c-d$ bounded | ACCEPTED for curves (M137 `a_proof.md` family B, B0, B2; M137 REVIEW verdict 1; M158's fan); the transfer to germs over an algebraically closed $K\supseteq\mathbb C$ (§4) is this lane's reading, CLAIM |
 | **Theorem B_N** | the form (N) uses: at a place over the generic point of $t=0$ of the $(t,x)$-projection, $\nu(\ell)\ge0$ or $\nu(Dx)\le\nu(\ell)$ (entry II of M154's table does not occur); all constants with $\delta\ne0$ | composition of the above (§6); proved modulo the transfer remark of §4 |
 | Theorem B | general form: no place over $t=0$ of any finite extension of $\mathbb C(S)$ (any $\dim S\ge1$) is transversal; this is [b400eeac] for all divisorial valuations | composition (§7) with the germ forms of the curve leaves [58f63063], [c398917b]; same transfer |
@@ -161,15 +161,15 @@ dictionary K2 needs for the curve form; it is not new here.
 $\psi\circ D=V\,d/d\tau\circ\psi$ is used, not $\psi(J)=0$) with $\psi(x)$, $\psi(c-d)\in K[[\tau]]$,
 $\operatorname{ord}\psi(\ell)=-n<0$, $\operatorname{ord}\psi(t)=2n$ and $\psi(t\ell^2)\to-1$. Then there is $p\in K((\tau))$ with
 $p^2=-4\psi(t)$ and $\operatorname{ord}_\tau p=n$ such that every $\psi(y)$, $y\in\mathcal O_{\rm chart}$, lies in $K((p))$, and
-$V_p:=\psi(D)p=V\,dp/d\tau\in K[[p]]$ with $V_p(0)=1$. So $D=V_p\,d/dp$ on $K((p))$, $t=-p^2/4$, $x,\,c-d\in K[[p]]$:
+$V_p:=V\,dp/d\tau$ (the image of "$Dp$") lies in $K[[p]]$ with $V_p(0)=1$. So $D=V_p\,d/dp$ on $K((p))$, $t=-p^2/4$, $x,\,c-d\in K[[p]]$:
 this is M152's canonical type-(ii) chart (M152 REVIEW verdict 1, "the normal form").
 
 *Proof.* Write $f$ for $\psi(f)$.
 
 *Step 1 (arclength).* $\ell=-V\,t'/t$ and $\operatorname{ord}(t'/t)=-1$, so $\operatorname{ord}V=1-n\le0$ and $1/V\in K[[\tau]]$ has order
 $n-1$. Let $s\in\tau K[[\tau]]$ be its formal primitive with zero constant term (characteristic 0); then
-$s=c\,\tau^n w$ with $c\in K^\times$, $w\in1+\tau K[[\tau]]$. $K$ is algebraically closed and $w$ has an $n$-th root in
-$1+\tau K[[\tau]]$ (binomial series), so $\tau_1:=(c w)^{1/n}\tau$ is a uniformizer with $\tau_1^n=s$, $K((\tau))=K((\tau_1))$.
+$s=\gamma\,\tau^n w$ with $\gamma\in K^\times$, $w\in1+\tau K[[\tau]]$. $K$ is algebraically closed and $w$ has an $n$-th root
+in $1+\tau K[[\tau]]$ (binomial series), so $\tau_1:=\gamma^{1/n}w^{1/n}\tau$ is a uniformizer with $\tau_1^n=s$, $K((\tau))=K((\tau_1))$.
 $V\,\frac d{d\tau}s=V\cdot V^{-1}=1$, so on $K((\tau_1))$ the derivation $V\,d/d\tau$ is $\partial_s$, the formal derivative
 of series in $s^{1/n}=\tau_1$ ($\partial_s\tau_1=\tau_1^{1-n}/n$). Below, exponents are in $s$, in $\tfrac1n\mathbb Z$.
 
@@ -191,11 +191,12 @@ $f_i(0,U(0))$ vanish (computed).
 
 *Step 3 (integral exponents).* The Kovalevskaya matrix $\mathcal K=\partial_Uf(0,U(0))$ has characteristic polynomial
 $$(\lambda+1)(\lambda-1)^3(\lambda-2)(\lambda-3)(\lambda-4),$$
-free of every constant (computed; transcript `scripts/chart_kovalevskaya.txt`). Suppose some $U_i$ has a non-integral
+free of every constant (computed; transcripts `scripts/chart_kovalevskaya.txt`, sha256 96581830…7934, and
+`scripts/kovalevskaya_fraction.txt`, sha256 665d75e6…79b1, the same matrix). Suppose some $U_i$ has a non-integral
 exponent; let $r$ be the least one over all components ($r\ge1/n>0$). Then $U=P+s^rW+O(s^{r+1/n})$ with $P\in K[s]^7$
 (all exponents below $r$ are integers) and $0\ne W\in K^7$. Since $f$ is polynomial in $s,U$ and in the inverses of units
 with integral exponents, $f(s,P)\in K[[s]]$, $\partial_Uf(s,P)=\mathcal K+O(s)$, and
-$f(s,U)=f(s,P)+s^r\mathcal KW+O(s^{r+1/n})+O(s^{r+1})$. The coefficient of $s^r\notin s^{\mathbb Z}$ in
+$f(s,U)=f(s,P)+\partial_Uf(s,P)(U-P)+O((U-P)^2)=f(s,P)+s^r\mathcal KW+O(s^{r+1/n})$ (as $2r\ge r+1/n$). The coefficient of $s^r\notin s^{\mathbb Z}$ in
 $s\partial_sU=f(s,U)$ gives $rW=\mathcal KW$; $r\notin\{-1,1,2,3,4\}$, so $W=0$, a contradiction. Hence every $U_i\in K[[s]]$.
 
 *Step 4 (the uniformizer $p$).* $-4t=s^2(-4U_t)$ with $-4U_t\in1+sK[[s]]$; put $p:=s(-4U_t)^{1/2}$ (binomial series).
@@ -218,15 +219,25 @@ $u=Dc/c-\sigma$, $v=Dd/d+\sigma$, $\eta=Du+u^2-A$ — one has the polynomial ide
 $\mathbb Q[\text{unknowns},\text{constants}]$
 $$[p^{-4}]R_1=-60v_1,\qquad \Big(2[p^0](Dv-D_v)-\tfrac1{12}[p^{-3}]R_1+[p^0](Da-D_a)\Big)\Big|_{v_1=0}=2x_0^2-h_F .$$
 ($R_1$ = `R1_W12` of the frozen rows; $D_v$, $D_a$ the field components.) Evidence: `swarm/M176/brief/type_ii_check.py`
-(M152's ACCEPTED series engine, frozen rows), rerun here: `scripts/type_ii_check_rerun.txt`, identical (sha256
-8e15abf5…bd15d); M154 `lane/type_ii_first.txt`; in Frenet rows X75 `alt2.md` l. 27-31 (ACCEPTED). On a germ in this
-chart every $\psi$(row), $\psi(Dv-D_v)$, $\psi(Da-D_a)$ is 0 (they are 0 in $\mathcal O_{\rm chart}/J$), so $v_1=0$ and
-$2x_0^2=h_F$.
+(M152's ACCEPTED series engine, chart-form rows), rerun here: `scripts/type_ii_check_rerun.txt`, identical (sha256
+8e15abf5…bd15d); M154 `lane/type_ii_first.txt`; in Frenet rows X75 `alt2.md` l. 27-31 (ACCEPTED).
+
+*Second engine, jet form at true jets* (`scripts/type_ii_jetform.py`, own truncated-Laurent class with relative
+precision tracking, `rows_jet.txt` with $r_{j+1}=Dr_j+ur_j$, $s_{j+1}=Ds_j+vs_j$; transcripts `type_ii_jetform.txt`
+(N = 4, sha256 5e2afcbe…b6), `type_ii_jetform_N6.txt` (N = 6, identical coefficients)). With the residuals
+$C=r_2+s_2-2A$ (level 3; it equals M152's $D(v)-D_v$ when $\eta:=Du+u^2-A$), $D(a)-D_a$ and
+$E=D(\eta)-D_\eta$ (the $W_{11}$ field equation):
+$[p^{-4}]R_1^{\rm jet}=-60v_1$, and at $v_1=0$ the combination of $C[0],R_1^{\rm jet}[-3],(Da-D_a)[0],E[-3..0]$
+equal to $2x_0^2-h_F$ (unique, $E[-3]=E[-2]=0$ identically aside; solved for, not assumed) is
+$$\tfrac{41}{24}C[0]-\tfrac1{12}R_1^{\rm jet}[-3]-5\,(Da-D_a)[0]+\tfrac{41}{12}E[-1]=2x_0^2-h_F .$$
+(The jet-form $[p^{-3}]R_1$ contains $w_1$ and no profile constant; the chart form absorbs $E$ and $C$, hence the
+different coefficients.) On a germ in this chart every $\psi$(row) and every field residual is 0 (they are 0 in
+$\mathcal O_{\rm chart}/J$), so $v_1=0$ and $2x_0^2=h_F$.
 
 Note on M152 REVIEW open question 3: in $\mathcal O_{\rm chart}$ with the chart derivation the jets of NPN §4 *are* the
 true jets ($s_2=A-\eta=Dv+v^2$ identically), so statements written with $J$ and $D$ carry no chart-form artefact; the
-hazard concerns series ansätze in which a field equation is only a residual. Here $Dv-D_v$ is used as an equation at
-$p^0$, which is legitimate on a germ.
+hazard concerns series ansätze in which a field equation is only a residual. Here both forms give the identity
+(chart form with $Dv-D_v$ as an equation; jet form at the true jets), which is legitimate on a germ.
 
 **Theorem B_N.** Fix complex constants with $\delta\ne0$ ($h_F$ arbitrary). Let $S$ be as in §1 with $\dim S=2$ and
 $t,x$ algebraically independent, and $\nu$ a place of a finite extension $F'$ of $\mathbb C(S)$ extending the generic
@@ -290,6 +301,6 @@ are the germ cells, as in §4-5. Grade: the curve grades plus the transfer readi
    $K=\bar\kappa$ (§4). I see no step that uses $\mathbb C$; a referee should check M137's (or M158's) decision
    procedure is over $\mathbb Q$ and that no step uses convergence. If a K2 statement is proved by certificates over
    $\mathbb Q$ with the chart normal form as input, the germ form costs nothing extra.
-2. Lemma A's exact computation has one engine (sympy, from the frozen field file); a second engine (Singular or the
-   frozen Lean data) would make it independent. The argument is X75's, transcribed.
+2. Lemma A's exact computation has two engines of this lane (sympy; plain Fractions), both from the frozen field
+   file: internally checked, not independent. The argument is X75's, transcribed.
 3. The Frenet-row/chart-row dictionary for M137's classification (shared with K2).
