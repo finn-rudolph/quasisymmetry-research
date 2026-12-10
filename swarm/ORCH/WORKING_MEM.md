@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 19:24.
+10:26 on 272597c. Written 9 Dec 19:25.
 
 ## Aim of round 19
 
@@ -18,7 +18,8 @@ independent lanes never get it.
   `cluster_out.py`, then a referee before any use (M173 REVIEW says what to read).
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as
   proposed). Worktrees `~/Code/mhd_wt/<ID>`. At each end: referee per tier, merge, freeze.
-  - M174 K2: reviewed (FAITHFUL after edits, applied by me with the user's go), merged, frozen (23 rows).
+  - M174 K2: reviewed (FAITHFUL after edits, applied by me with the user's go; the referee confirmed them), merged,
+    frozen (23 rows).
   - M175 H: reviewed (all FAITHFUL, careful `GenuineRows` included), merged, frozen. For H's proof lanes: prove
     `Hierarchy`, `LevelTwo`, `ProfileRelation`, `ChartIdentities` (its four row identities), `QZeroJets`;
     `GenuineRows` is off that path. Its notes are in (the user, 9 Dec): `lean/README.md` (tests, `meta import`,
@@ -39,8 +40,6 @@ independent lanes never get it.
 - **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
   user wants it on Opus) RUNNING from 19:25, 3 h, Opus subagent, cores 8-11, 3 GB, worktree `~/Code/mhd_wt/M177`;
   agent ID in `swarm/.state/M177.agent` (its end notifies me).
-- **M174's referee** checks the edits I applied (a7cdf11; the user asked, 9 Dec); it appends to
-  `swarm/M174/REVIEW.md` in the main checkout, no Lean run. A correction goes to the user (rows frozen).
 - **Queue:** kind 12 needs a fan format (a design lane); M176-a (cell (ii) for germs, Opus); proof lanes (the
   user's go on which, tomorrow's Codex limits).
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
