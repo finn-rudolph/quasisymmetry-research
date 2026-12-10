@@ -1,0 +1,18 @@
+rows built 0.5s {'S': 3, 'g:c': 3, 'g:d': 3, 'C3': 21, 'W11': 75, 'R1_W12': 532, 'R2_W21': 532}
+stage 0 (S,g:c,g:d): 13 cells 0.5s
+  decided: {'excluded': 8, 'survives on sub-pieces': 1, 'survives': 4} 0.9s
+stage 1 (C3): 11 cells 0.9s
+  decided: {'excluded': 5, 'survives': 6} 1.8s
+stage 2 (W11): 6 cells 1.8s
+  decided: {'survives': 6} 2.0s
+stage 3 (R1_W12): 6 cells 2.1s
+  decided: {'survives': 6} 2.4s
+stage 4 (R2_W21): 6 cells 2.5s
+  decided: {'survives': 4, 'excluded': 2} 2.9s
+
+SURVIVORS after all stages (4 pieces):
+  dim 0 {'m': '0', 'lam': '1'} p0 ['0', '1'] dirs []
+  dim 0 {'m': '1', 'lam': '1'} p0 ['1', '1'] dirs []
+  dim 0 {'m': '-1', 'lam': '1'} p0 ['-1', '1'] dirs []
+  dim 0 {'m': '0', 'lam': '0'} p0 ['0', '0'] dirs []
+wrote swarm/X116/brief/runs/Az0_frozen.json 2.9s

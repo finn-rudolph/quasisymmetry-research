@@ -1,0 +1,14 @@
+rows built 0.5s {'S': 2, 'g:c': 3, 'g:d': 3, 'C3': 17, 'W11': 76, 'R1_W12': 504, 'R2_W21': 504}
+stage 0 (S,g:c,g:d): 13 cells 0.5s
+  decided: {'excluded': 10, 'survives': 3} 0.7s
+stage 1 (C3): 5 cells 0.7s
+  decided: {'excluded': 4, 'survives': 1} 1.1s
+stage 2 (W11): 1 cells 1.1s
+  decided: {'excluded': 1} 1.2s
+stage 3 (R1_W12): 0 cells 1.2s
+  decided: {} 1.2s
+stage 4 (R2_W21): 0 cells 1.2s
+  decided: {} 1.2s
+
+SURVIVORS after all stages (0 pieces):
+wrote swarm/X116/brief/runs/Ax0_frozen.json 1.2s

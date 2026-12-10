@@ -1,0 +1,16 @@
+rows built 0.0s {'S': 3, 'g:c': 3, 'g:d': 3, 'C3': 21, 'W11': 75}
+stage 0 (S,g:c,g:d): 13 cells 0.0s
+  decided: {'excluded': 8, 'survives on sub-pieces': 1, 'survives': 4} 0.3s
+stage 1 (C3): 11 cells 0.3s
+  decided: {'excluded': 5, 'survives': 6} 0.9s
+stage 2 (W11): 6 cells 0.9s
+  decided: {'survives': 6} 1.2s
+
+SURVIVORS after all stages (6 pieces):
+  dim 0 {'m': '0', 'lam': '1'} p0 ['0', '1'] dirs []
+  dim 1 {'m': '0', 'lam': '-17'} p0 ['0', '0'] dirs [['0', '1']]
+  dim 1 {'m': '1/5', 'lam': '1/5'} p0 ['0', '0'] dirs [['1', '1']]
+  dim 0 {'m': '1', 'lam': '1'} p0 ['1', '1'] dirs []
+  dim 0 {'m': '-1', 'lam': '1'} p0 ['-1', '1'] dirs []
+  dim 0 {'m': '0', 'lam': '0'} p0 ['0', '0'] dirs []
+wrote swarm/X116/brief/runs/Az0_field.json 1.2s

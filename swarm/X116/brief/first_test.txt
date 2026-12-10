@@ -1,0 +1,145 @@
+D_u - (A + e - u^2) = 0
+D_v - (A - e - v^2) = 0
+S == Sz (identity of polynomials): True
+raw C3 / frozen C3 = const * c^i d^j t^k with (i, j, k, const) = (1, 1, -1, 16)
+meets region: {'m': '0', 'lam': '5/18', 'gam': '1/3', 'eps': '1/3'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '47/63', 'gam': '20/21', 'eps': '20/21'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '2/5', 'gam': '4/5', 'eps': '4/5'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '37/45', 'gam': '16/15', 'eps': '16/15'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '6/5', 'gam': '57/40', 'eps': '57/40'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '2/3', 'gam': '4/3', 'eps': '4/3'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '1/6', 'gam': '1', 'eps': '1'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-5/3', 'lam': '11/9', 'gam': '2', 'eps': '2'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-8/45', 'lam': '8/45', 'gam': '11/45', 'eps': '11/45'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-131/420', 'lam': '131/420', 'gam': '337/420', 'eps': '337/420'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-1/4', 'lam': '1/4', 'gam': '3/4', 'eps': '3/4'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-37/90', 'lam': '37/90', 'gam': '16/15', 'eps': '16/15'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-11/9', 'lam': '11/9', 'gam': '13/9', 'eps': '13/9'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-2/3', 'lam': '2/3', 'gam': '4/3', 'eps': '4/3'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-1/10', 'lam': '1/10', 'gam': '1', 'eps': '1'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-1/5', 'lam': '1/5', 'gam': '2', 'eps': '2'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '15/2', 'lam': '129/2', 'gam': '74', 'eps': '74'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 Lin top ['c', 'd', 'l'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 Lin top ['c', 'd', 'l'] -> MUST BE CELL (ii)
+meets region: {'lam': '1/3', 'gam': '2', 'eps': '2'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '1', 'w': '-21'} dim 1 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '0', 'lam': '1', 'w': '0'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1', 'w': '-21'} dim 1 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1', 'w': '0'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '0', 'lam': '1'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+A {'m': '0', 'lam': '1', 'w': '-21'} dim 1 range ['-oo', '-1'] -> survives | E1: L^2+1 | E2: 0
+A {'m': '0', 'lam': '1', 'w': '0'} dim 0 range None -> survives | E1: L^2+1 | E2: 
+A {'m': '-1', 'lam': '1', 'w': '-21'} dim 1 range ['-oo', '-1'] -> survives | E1: 2*L*hF-X,L^2+1,X*L+2*hF,X^2+4*hF^2 | E2: 0
+A {'m': '-1', 'lam': '1', 'w': '0'} dim 0 range None -> survives | E1: 2*L*hF-X,L^2+1,X*L+2*hF,X^2+4*hF^2 | E2: 
+Az0 {'m': '0', 'lam': '1'} dim 0 range None -> survives | E1: L^2+1 | E2: 
+Az0 {'m': '-1', 'lam': '1'} dim 0 range None -> survives | E1: 2*L*hF-X,L^2+1,X*L+2*hF,X^2+4*hF^2 | E2: 
+xz {'m': '0', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 range None -> survives | E1: C-D,L+4*D,16*D^2+1 | E2: 
+xz {'m': '-1', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 range None -> survives | E1: C-D,L+4*D,8*D*hF+X,16*D^2+1,2*X*D-hF,X^2+4*hF^2 | E2: 
+meets region: {'m': '0', 'lam': '46/195', 'gam': '17/65', 'eps': '17/65'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '139/165', 'gam': '32/33', 'eps': '32/33'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '1/17', 'gam': '35/51', 'eps': '35/51'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '121/135', 'gam': '28/27', 'eps': '28/27'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '11/9', 'gam': '193/144', 'eps': '193/144'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '17/18', 'gam': '19/18', 'eps': '19/18'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '1/10', 'gam': '1', 'eps': '1'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-16/9', 'lam': '68/45', 'gam': '2', 'eps': '2'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-19/132', 'lam': '19/132', 'gam': '23/132', 'eps': '23/132'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-131/420', 'lam': '131/420', 'gam': '337/420', 'eps': '337/420'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-1/26', 'lam': '1/26', 'gam': '53/78', 'eps': '53/78'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-37/90', 'lam': '37/90', 'gam': '16/15', 'eps': '16/15'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-9/7', 'lam': '9/7', 'gam': '29/21', 'eps': '29/21'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-17/18', 'lam': '17/18', 'gam': '19/18', 'eps': '19/18'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-1/18', 'lam': '1/18', 'gam': '1', 'eps': '1'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '-1/9', 'lam': '1/9', 'gam': '2', 'eps': '2'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '65/3', 'lam': '775/3', 'gam': '282', 'eps': '282'} dim 2 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 Lin top ['c', 'd', 'l'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 Lin top ['c', 'd', 'l'] -> MUST BE CELL (ii)
+meets region: {'lam': '1/5', 'gam': '2', 'eps': '2'} dim 1 Lin top ['c', 'd'] -> cross-chart (Lin top {c,d})
+meets region: {'m': '0', 'lam': '1', 'w': '-39'} dim 1 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '0', 'lam': '1', 'w': '0'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1', 'w': '-39'} dim 1 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1', 'w': '0'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '0', 'lam': '1'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+meets region: {'m': '-1', 'lam': '1'} dim 0 Lin top ['(chart A: no Lin)'] -> MUST BE CELL (ii)
+A {'m': '0', 'lam': '1', 'w': '-39'} dim 1 range ['-oo', '-1'] -> survives | E1: L^2+1 | E2: 0
+A {'m': '0', 'lam': '1', 'w': '0'} dim 0 range None -> survives | E1: L^2+1 | E2: 
+A {'m': '-1', 'lam': '1', 'w': '-39'} dim 1 range ['-oo', '-1'] -> survives | E1: 2*L*hF-X,L^2+1,X*L+2*hF,X^2+4*hF^2 | E2: 0
+A {'m': '-1', 'lam': '1', 'w': '0'} dim 0 range None -> survives | E1: 2*L*hF-X,L^2+1,X*L+2*hF,X^2+4*hF^2 | E2: 
+Az0 {'m': '0', 'lam': '1'} dim 0 range None -> survives | E1: L^2+1 | E2: 
+Az0 {'m': '-1', 'lam': '1'} dim 0 range None -> survives | E1: 2*L*hF-X,L^2+1,X*L+2*hF,X^2+4*hF^2 | E2: 
+xz {'m': '0', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 range None -> survives | E1: C-D,L+4*D,16*D^2+1 | E2: 
+xz {'m': '-1', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 range None -> survives | E1: C-D,L+4*D,8*D*hF+X,16*D^2+1,2*X*D-hF,X^2+4*hF^2 | E2: 
+M158 curve fan, chart A (xz, x, z): 223 cells
+in the region (x bounded or x == 0, l polar): 110
+  stage 1 chart x  excluded   10
+  stage 1 chart x  survives   1
+  stage 1 chart x  survives at m in ['0'] 1
+  stage 1 chart xz excluded   34
+  stage 1 chart xz survives   7
+  stage 1 chart xz survives at w in ['0'] 2
+  stage 1 chart xz survives on an exponent curve 3
+  stage 1 chart z  excluded   23
+  stage 1 chart z  survives   1
+  stage 2 chart x  excluded   1
+  stage 2 chart x  survives   2
+  stage 2 chart xz excluded   3
+  stage 2 chart xz survives   7
+  stage 2 chart xz survives at w in ['0'] 2
+  stage 2 chart z  survives   1
+  stage 3 chart x  survives   2
+  stage 3 chart xz survives   7
+  stage 3 chart xz survives at w in ['0'] 2
+  stage 3 chart z  survives   1
+by decision:
+  stage 1 excluded: no rational exponent point in the cell        4
+  stage 1 excluded: no rational exponent root in the cell         8
+  stage 1 excluded: the exponent conditions miss the cell (rational roots of 3*d**2 - 2*d) 1
+  stage 1 excluded: the exponent conditions miss the cell (rational roots of 3*m + 2) 1
+  stage 1 excluded: the exponent conditions miss the cell (rational roots of d + 2) 1
+  stage 1 excluded: the exponent conditions miss the cell (rational roots of d) 1
+  stage 1 excluded: unit ideal                                    51
+  stage 1 survives                                                9
+  stage 1 survives at m in ['0']                                  1
+  stage 1 survives at w in ['0']                                  2
+  stage 1 survives on an exponent curve: 2*m^2+5*m*d+3*d^2+6*m+8*d+4 1
+  stage 1 survives on an exponent curve: d*w+2*w^2-2*w            1
+  stage 1 survives on an exponent curve: m*w-2*w^2+2*w            1
+  stage 2 excluded: no rational exponent point in the cell        3
+  stage 2 excluded: no rational exponent root in the cell         1
+  stage 2 survives                                                10
+  stage 2 survives at w in ['0']                                  2
+  stage 3 survives                                                10
+  stage 3 survives at w in ['0']                                  2
+rows of the excluding stage: {('S', 'C3', 'L4_W11'): 67, ('S', 'C3', 'L4_W11', 'W30', 'W31'): 4}
+survivors of the last stage in the region:
+   x x dim 0 point ['-1', '1', '0'] free [] E1: X-2*L,L^2+1
+   x x dim 0 point ['0', '1', '0'] free [] E1: L^2+1
+   xz xz0 dim 1 point ['0', '259', '259'] free ['d'] E1: L^2*d-Z^2*d,L^4-Z^4
+   xz xz0 dim 1 point ['0', '1', '-15/2'] free ['w'] E1: L^2+1
+   xz xzP dim 1 point ['-342', '2', '2'] free ['m'] E1: Z*b+1,L^2-Z^2
+   xz xzP dim 0 point ['-2', '2', '2'] free [] E1: L^2-Z^2,X*L+Z*b+1,X*Z^2+L*Z*b+L
+   xz xzP dim 1 point ['-2', '342', '342'] free ['d'] E1: X*L+Z*b,X*Z*d+L*b*d,L^2*d-Z^2*d,X^2*d-b^2*d,X*Z^3+L^3*b,X^2*Z^2-L^2*b^2,X^3*Z+L*b^3,L^4-Z^4,X^4-b^4
+   xz xzP dim 1 point ['-3/2', '3/2', '3/2'] free ['m'] E1: L^2-Z^2,X*L*m-2,X*Z^2*m-2*L
+   xz xzP dim 1 point ['-1', '1', '-510'] free ['w'] E1: X-2*L,L^2+1
+   z z dim 0 point ['0', '2', '2'] free [] E1: Z*b+1,L^2-Z^2
+of these, on the plane m = 0 (x a unit): 29 {(1, 'excluded'): 16, (1, 'survives'): 2, (1, 'survives on an exponent curve'): 1, (1, "survives at w in ['0']"): 1, (2, 'survives'): 3, (2, 'excluded'): 1, (2, "survives at w in ['0']"): 1, (3, 'survives'): 3, (3, "survives at w in ['0']"): 1}
+
+quadrupole charts (refined_cells.json): 256 cells
+keys of a cell: ['E1', 'E2', 'chart', 'dim', 'free', 'hull', 'ineqs', 'plane', 'point', 'presolved', 'roots_inside', 'rows', 'stage', 'status']
+   ('c', 1, 'excluded') 38
+   ('c', 1, 'survives on an exponent curve') 6
+   ('c', 1, 'survives') 20
+   ('c', 2, 'excluded') 10
+   ('c', 2, 'survives') 16
+   ('c0', 1, 'excluded') 36
+   ('c0', 1, 'survives') 1
+   ('c0', 2, 'survives') 1
+   ('d', 1, 'excluded') 38
+   ('d', 1, 'survives on an exponent curve') 6
+   ('d', 1, 'survives') 20
+   ('d', 2, 'excluded') 10
+   ('d', 2, 'survives') 16
+   ('d0', 1, 'excluded') 36
+   ('d0', 1, 'survives') 1
+   ('d0', 2, 'survives') 1
