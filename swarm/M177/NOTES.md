@@ -1,4 +1,4 @@
-STATUS 19:31 | now: design of the stored forms (kinds 7, 8), Mathlib names | since last: read brief, rules, M173, M169, X93, sources | next: English text lean/statements/CertElimDet.md, then Defs
+STATUS 19:47 | now: review of the statements, English update, result.md | since last: Defs (CertModArith, CertElim, CertMinor), 4 soundness statements, 8 witnesses proved (decide +kernel), generator + data, check.sh PASS | next: reread statements, fix English (7b eliminants, residue 1036), result.md
 
 # M177 notes (kinds 7 and 8: resultants, gcds, integer determinants)
 
