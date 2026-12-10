@@ -135,6 +135,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - No new certificates through the Python checkers of M152, M155: only the Lean checkers (no M172-a).
 - (T0) parked as M166-a. Weyl's lemma lane dropped. PDFs are never committed.
 - `pre-squash-swarm` (local branch, large blobs): never push; delete once the user is content.
+- Modules too large for the workstation (swarm.slice about 9.2 GB): copy the cluster-built compiled artifacts into
+  the workstation's build cache (X103's ChartRowH04Division; X106's large replays) (the user, 10 Dec 17:42, option a).
+- X106: a new Astra lane (new ID) continues X106's branch with the referee's four recommendations: C1 rows 0, 3, 6
+  tied to the frozen X91 seeds (E1); the 13 real vertex relations now, layer extraction later (E2); M148 Prop 3
+  static charts with a homogenized target and the frozen branch checker where it exists, else a soundness lemma;
+  the Lean ties E3 (and E4, E5) now, E7 before [fa81b4a3] uses C3 (the user, 10 Dec).
 
 ## Cluster (when needed)
 
