@@ -29,16 +29,19 @@ index `cols.length`. -/
 def columnIndex (cols : List ℕ) (m : ℕ) : ℕ :=
   cols.idxOf m
 
-/-- One row for each multiplier monomial. Its entries are the coefficients of the
-generator with every monomial shifted by that multiplier. -/
-def block (ws : List ℕ) (n d : ℕ) (p : CPoly) : List (List (ℕ × ℤ)) :=
+/-- Column indices of the generator's terms after each permitted monomial shift. -/
+def indices (ws : List ℕ) (n d : ℕ) (p : CPoly) : List (List ℕ) :=
   if n < d then [] else
     (columns ws (n - d)).map fun s =>
-      p.map fun t => (forceN (Nat.add s t.2) (columnIndex (columns ws n)), t.1)
+      p.map fun t => forceN (Nat.add s t.2) (columnIndex (columns ws n))
+
+/-- Supply each shifted term with its generator's integer coefficient. -/
+def withCoefficients (p : CPoly) (js : List (List ℕ)) : List (List (ℕ × ℤ)) :=
+  js.map fun row => row.zip (p.map Prod.fst)
 
 /-- Rows grouped by generator, as in M160. Each source polynomial is paired with its degree. -/
 def rows (ws : List ℕ) (n : ℕ) (fs : List (ℕ × CPoly)) : List (List (ℕ × ℤ)) :=
-  fs.flatMap fun dp => block ws n dp.1 dp.2
+  fs.flatMap fun dp => withCoefficients dp.2 (indices ws n dp.1 dp.2)
 
 /-- Every generator is homogeneous of its declared degree, and has no out-of-scope
 monomial digits. Together with positive weights and degree < 256 this excludes digit carry. -/

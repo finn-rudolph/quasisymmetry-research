@@ -23,6 +23,7 @@ open Cert Cert.Data.C3
 
 /-- M160 n0/state_ranks9.py, C3 at 135. The order-161 minor of the full 336 by 161 degree-10 Macaulay matrix passes form 8a. -/
 def NZeroC3D135N161Accept : Prop :=
+  certD135N161.rows = Macaulay.rows [1, 1, 2, 1] 10 hyper135 ∧
   Macaulay.homogeneous [1, 1, 2, 1] hyper135 = true ∧
   certD135N161.rows.length = 336 ∧ certD135N161.ncols = 161 ∧ certD135N161.rowSel.length = 161 ∧
   minorHead certD135N161 = true ∧

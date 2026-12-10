@@ -83,6 +83,37 @@ def write_generators(mods, where, ring, fs, ws):
     return module, name
 
 
+def write_tie(mods, suffix, polys, source_module, fs, ws, n):
+    """Store the column lists produced by M160, and separately check their monomial meaning."""
+    name = "stored" + suffix
+    data, checks, blocks, ties = [], [], [], []
+    for i, f in enumerate(fs):
+        if not f:
+            continue
+        rows, _ = macaulay([f], ws, n, True)
+        js = f"{name}Indices{i}"
+        p = f"{polys}P{i}"
+        d, _ = primitive(f, ws)
+        literal = ",\n   ".join(ls("nat_lit " + str(j) for j in sorted(row)) for row in rows)
+        data.append(f"def {js} : List (List ℕ) :=\n  [{literal}]")
+        blocks.append(f"Macaulay.withCoefficients {p} {js}")
+        checks.append(f"private theorem indices{i} : {js} = Macaulay.indices {ls(ws)} {n} {d} {p} "
+                      ":= by decide +kernel")
+        ties.append(f"indices{i}")
+    data.append(f"def {name} : List (List (ℕ × ℤ)) :=\n  {ls(blocks)}.flatten")
+    module = f"NZeroC3{suffix}Rows"
+    mods.write("Data", module, [f"QS.Data.{source_module}"], HEAD + "\n\n".join(data) + END,
+               f"`QS.Cert.Data.C3.{name}` and its column indices", "M160 state_ranks9.py, all Macaulay rows")
+    checks.append(f"""public theorem tie{suffix} : {name} = Macaulay.rows {ls(ws)} {n} {polys} := by
+  unfold {name}
+  rw [{", ".join(ties)}]
+  rfl""")
+    proof = module + "Tie"
+    mods.write("Proofs", proof, [f"QS.Data.{module}"],
+               "namespace QS.Cert.Data.C3\n\n" + "\n\n".join(checks) + "\n\nend QS.Cert.Data.C3", "", "")
+    return name, module, proof
+
+
 def write_case(mods, fs, ws, n, N, w, where, source_module, polys, hashes):
     rows, ncols = macaulay(fs, ws, n, True)
     idx, omit = w["rows"], w["omit_columns"]
@@ -94,12 +125,13 @@ def write_case(mods, fs, ws, n, N, w, where, source_module, polys, hashes):
     exact_export = json.dumps(dict(order=N, matrix=dense, det_mod_65521=residue)).encode()
     assert hashlib.sha256(exact_export).hexdigest() == hashes[f"minors/minor{N}_{where}.json"]
     c = dict(p=65521, rows=[sorted(row.items()) for row in rows], ncols=ncols, rowSel=idx, omitCols=omit)
-    cuts = [25, 60, 115, 207] if N == 560 else [N // 2]
+    cuts = [0, 25, 60, 115, 207] if N == 560 else [N // 2]
     packed = pack_minor(c)
     last, cps = 0, []
     suffix = f"D{where}N{N}"
     cert = f"cert{suffix}"
-    imports = [f"QS.Data.{source_module}"]
+    stored, matrix_module, tie_proof = write_tie(mods, suffix, polys, source_module, fs, ws, n)
+    imports = [f"QS.Data.{matrix_module}"]
     for stop in cuts:
         packed = run_steps(65521, N, stop-last, N-last, packed)
         assert packed is not None
@@ -121,7 +153,7 @@ def write_case(mods, fs, ws, n, N, w, where, source_module, polys, hashes):
     data = f"""def {cert} : MinorCert where
   p := 65521
   ncols := (Macaulay.columns {ls(ws)} {n}).length
-  rows := Macaulay.rows {ls(ws)} {n} {polys}
+  rows := {stored}
   rowSel := {ls(idx)}
   omitCols := {ls(omit)}
   cps := {ls(cps)}"""
@@ -131,7 +163,8 @@ def write_case(mods, fs, ws, n, N, w, where, source_module, polys, hashes):
     reading = (f"M160 n0/state_ranks9.py, C3 at {where}. The order-{N} minor of the full "
                f"{len(rows)} by {ncols} degree-{n} Macaulay matrix passes form 8a.")
     modbegin = "namespace QS\nopen Cert Cert.Data.C3\n\n"
-    conjunction = (f"Macaulay.homogeneous {ls(ws)} {polys} = true ∧\n"
+    conjunction = (f"{cert}.rows = Macaulay.rows {ls(ws)} {n} {polys} ∧\n  "
+                   f"Macaulay.homogeneous {ls(ws)} {polys} = true ∧\n"
                    f"  {cert}.rows.length = {len(rows)} ∧ {cert}.ncols = {ncols} ∧ "
                    f"{cert}.rowSel.length = {N} ∧\n  minorHead {cert} = true ∧\n  "
                    f"∀ k ≤ {cert}.cps.length, minorSeg {cert} k = true")
@@ -143,12 +176,12 @@ def write_case(mods, fs, ws, n, N, w, where, source_module, polys, hashes):
     alts = " ∨ ".join(f"k = {i}" for i in range(len(cuts)+1))
     pats = " | ".join("rfl" for _ in range(len(cuts)+1))
     proofs.append(f"""public theorem {statement}.proof : {statement} := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+  refine ⟨tie{suffix}, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
     by decide +kernel, fun k hk => ?_⟩
   change k ≤ {len(cuts)} at hk
   rcases (by omega : {alts}) with {pats}
 """ + "\n".join(f"  · exact segment{i}" for i in range(len(cuts)+1)))
-    mods.write("Proofs", statement, [f"QS.Statements.{statement}"],
+    mods.write("Proofs", statement, [f"QS.Statements.{statement}", f"QS.Proofs.{tie_proof}"],
                modbegin + "\n\n".join(proofs) + "\n\nend QS", "", "")
     print(module, len(rows), ncols, N, residue, flush=True)
 

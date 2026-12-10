@@ -15,6 +15,7 @@ module
 -- sha256 swarm/X89/state_ranks.py 06c4ad5e596d1489a8610931dec12e6d3607e18e568162dfb635d39e28d9b345
 
 public import QS.Statements.NZeroC3D135N161Accept
+public import QS.Proofs.NZeroC3D135N161RowsTie
 
 namespace QS
 open Cert Cert.Data.C3
@@ -24,7 +25,7 @@ private theorem segment0 : minorSeg certD135N161 0 = true := by decide +kernel
 private theorem segment1 : minorSeg certD135N161 1 = true := by decide +kernel
 
 public theorem NZeroC3D135N161Accept.proof : NZeroC3D135N161Accept := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+  refine ⟨tieD135N161, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
     by decide +kernel, fun k hk => ?_⟩
   change k ≤ 1 at hk
   rcases (by omega : k = 0 ∨ k = 1) with rfl | rfl

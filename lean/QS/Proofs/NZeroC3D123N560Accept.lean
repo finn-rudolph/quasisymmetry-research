@@ -15,6 +15,7 @@ module
 -- sha256 swarm/X89/state_ranks.py 06c4ad5e596d1489a8610931dec12e6d3607e18e568162dfb635d39e28d9b345
 
 public import QS.Statements.NZeroC3D123N560Accept
+public import QS.Proofs.NZeroC3D123N560RowsTie
 
 namespace QS
 open Cert Cert.Data.C3
@@ -29,15 +30,18 @@ private theorem segment3 : minorSeg certD123N560 3 = true := by decide +kernel
 
 private theorem segment4 : minorSeg certD123N560 4 = true := by decide +kernel
 
+private theorem segment5 : minorSeg certD123N560 5 = true := by decide +kernel
+
 public theorem NZeroC3D123N560Accept.proof : NZeroC3D123N560Accept := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+  refine ⟨tieD123N560, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
     by decide +kernel, fun k hk => ?_⟩
-  change k ≤ 4 at hk
-  rcases (by omega : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4) with rfl | rfl | rfl | rfl | rfl
+  change k ≤ 5 at hk
+  rcases (by omega : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5) with rfl | rfl | rfl | rfl | rfl | rfl
   · exact segment0
   · exact segment1
   · exact segment2
   · exact segment3
   · exact segment4
+  · exact segment5
 
 end QS

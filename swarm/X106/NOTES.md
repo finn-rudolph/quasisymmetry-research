@@ -1,4 +1,4 @@
-STATUS 14:54 | MEMORY: direct C3 135 order-560 acceptance killed at 4 GiB | now: segment the packing proof | since last: full 336x161 pilot passed | next: six minors and curve terminals
+STATUS 14:59 | MEMORY: C3 560 direct and M155 alt1_R2_finite terminal lift exceed 4 GiB; exact peaks unknown | now: separate C3 row tie | since last: four smaller minors passed | next: full matrices and curve families
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 
@@ -24,3 +24,5 @@ Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage
 | M158 fan; M152 clause G and mixed regular residue-field series; X88 Hilbert, M145 PDE, M162/M165 order tables | 12; 10; 14,15,16 | CurvePoleCells; regular surface leaves; ThreefoldDimension; Hierarchy; RadialDepths/CollisionBoundaryOrders | no corresponding frozen formats in D1 |
 
 Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=4 on all Python runs; Lean reads the main worktree's core assignment. Intake inbox absent.
+
+14:59. Read 14:54 inbox (memory is not a design constraint). The first 560 and the M155 bounded-spin R2 terminal cofactor run exited 137 with a cgroup OOM event. On C3, keep the requested separate equality of the stored indices with the canonical shifted generators and direct form-8a segments. No longer pursuing the extra packing proof. The original four direct order-161/203 proofs passed shape, homogeneity, head and all segments before adding the explicit stored-row equality.

@@ -23,6 +23,7 @@ open Cert Cert.Data.C3
 
 /-- M160 n0/state_ranks9.py, C3 at 135. The order-560 minor of the full 742 by 581 degree-10 Macaulay matrix passes form 8a. -/
 def NZeroC3D135N560Accept : Prop :=
+  certD135N560.rows = Macaulay.rows [1, 1, 1, 2, 1] 10 full135 ∧
   Macaulay.homogeneous [1, 1, 1, 2, 1] full135 = true ∧
   certD135N560.rows.length = 742 ∧ certD135N560.ncols = 581 ∧ certD135N560.rowSel.length = 560 ∧
   minorHead certD135N560 = true ∧

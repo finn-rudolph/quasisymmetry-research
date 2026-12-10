@@ -23,6 +23,7 @@ open Cert Cert.Data.C3
 
 /-- M160 n0/state_ranks9.py, C3 at 123. The order-203 minor of the full 512 by 203 degree-11 Macaulay matrix passes form 8a. -/
 def NZeroC3D123N203Accept : Prop :=
+  certD123N203.rows = Macaulay.rows [1, 1, 2, 1] 11 hyper123 ∧
   Macaulay.homogeneous [1, 1, 2, 1] hyper123 = true ∧
   certD123N203.rows.length = 512 ∧ certD123N203.ncols = 203 ∧ certD123N203.rowSel.length = 203 ∧
   minorHead certD123N203 = true ∧
