@@ -13,7 +13,8 @@ text `lean/statements/CertPlaceSound.md`, Witnesses). The checker accepts the st
 (768 terms) at its top weight 3, as one polynomial in X91's alphabet and in 8 blocks, and the certificate's
 closing identity; it rejects a changed form, R0_Xi with a term `omF a^3` added (as M152's `--mutate-row`),
 the top weights 2 and 4, a block sum with a changed form, a form that ignores Laurent cancellation
-(`t ti a + a` against `a`), and a form for the zero polynomial `t ti - 1`. -/
+(`t ti a + a` against `a`), and the forms `1` and `t ti - 1` for the zero polynomial `t ti - 1` (the
+second is what a checker without Laurent normalization would accept). -/
 def CertPlace_witness_static : Prop :=
   chartWeights staticWeights staticR0 staticDegree staticForm = true ∧
   checkBlocks staticBlocks = true ∧
@@ -25,6 +26,7 @@ def CertPlace_witness_static : Prop :=
   checkBlocks { staticBlocks with form := staticFormChanged } = false ∧
   chartWeights staticWeights cancelSource 1 cancelForm = true ∧
   chartWeights staticWeights cancelSource 1 cancelHalf = false ∧
-  chartWeights staticWeights cancelZero 0 cancelOne = false
+  chartWeights staticWeights cancelZero 0 cancelOne = false ∧
+  chartWeights staticWeights cancelZero 0 cancelZero = false
 
 end QS

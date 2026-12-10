@@ -117,7 +117,7 @@ Data from `lean/gen/cert_place.py`, which pins every input by sha256; all checks
   $-a^3(2\lambda_{FG}+\omega_F\omega_G)$ at top weight 3 is accepted (in X91's alphabet and in 8 blocks), and so is the
   closing identity; a changed form, R0_Xi with a term $\omega_Fa^3$ of top weight added (M152's `--mutate-row`),
   top weights 2 and 4, a block sum with a changed form, $a$ as the form of
-  $tt^{-1}a+a$, and any form for $tt^{-1}-1$ are rejected.
+  $tt^{-1}a+a$, and the forms $1$ and $tt^{-1}-1$ for $tt^{-1}-1$ are rejected.
 - `CertPlace_witness_regular`: `dreg_a5f03b8f_first.json`: the lowest coefficients of Da, Dv (order 0) and Q (order 1),
   the closing identity and the four field checks are accepted; a changed coefficient, Q read one order too high, and
   a coefficient containing $c_0^{-1}$ are rejected.
