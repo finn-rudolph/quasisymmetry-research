@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 20:38.
+10:26 on 272597c. Written 9 Dec 20:40.
 
 ## Aim of round 19
 
@@ -11,6 +11,9 @@ independent lanes never get it.
 
 ## Running and waiting
 
+- **R19 close** (the user, 9 Dec 20:39): graph merge (Opus, cores 0-3) and record (Opus, cores 4-7) started 20:40,
+  background Agent tasks; then the record's referee (`rules/close/RECORD_REFEREE.md`), then the drafter applies its
+  corrections; I review the diffs, commit, push; then `open_round.sh 20` with the aim in the user's words (asked).
 - **M173** REVIEWED (pitfall accepted; stored forms accepted with additions: a length R ≤ D+1 check, forms for
   bivariate eliminants and nontrivial gcds; `swarm/M173/REVIEW.md`). For every track C brief: lint data with
   `swarm/M173/review/lint64.py`, chunk, time one real step first; M152 alt. 2's data collide (15-62 % of products
