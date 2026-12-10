@@ -13,7 +13,7 @@ independent lanes never get it.
 
 - **R19 close** (the user, 9 Dec 20:39): graph merge (Opus, cores 0-3) and record (Opus, cores 4-7) started 20:40,
   background Agent tasks; then the record's referee (`rules/close/RECORD_REFEREE.md`), then the drafter applies its
-  corrections; I review the diffs, commit, push; then `open_round.sh 20` with the aim in the user's words (asked).
+  corrections; I review the diffs, commit, push; then `open_round.sh 20`; the aim is in `rounds/R20/aim.md` (the user, 9 Dec: "Prove QS.N in Lean").
 - **M173** REVIEWED (pitfall accepted; stored forms accepted with additions: a length R ≤ D+1 check, forms for
   bivariate eliminants and nontrivial gcds; `swarm/M173/REVIEW.md`). For every track C brief: lint data with
   `swarm/M173/review/lint64.py`, chunk, time one real step first; M152 alt. 2's data collide (15-62 % of products
