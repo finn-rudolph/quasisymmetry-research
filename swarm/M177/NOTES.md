@@ -1,4 +1,4 @@
-STATUS 19:55 | now: final commit and handback | since last: r = 0 witness ([90f798f4] constant resultant), code-path probe (bivariate grid, formal degree, selections, pivot search: 10/10 agree with ground truth), check.sh PASS | next: commit, sync, return
+STATUS 20:10 | now: commit, sync, handback | since last: 8a now stores M160's omitted columns (one walk, right-fold packing); order-560 head+packing probe 5.4 s, 1.77 GB; check.sh PASS; 3 GB enough | next: return
 
 # M177 notes (kinds 7 and 8: resultants, gcds, integer determinants)
 

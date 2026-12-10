@@ -7,7 +7,7 @@ public import Mathlib.Data.Matrix.Basic
 (`lean/statements/CertElimDet.md`, stored forms 8a and 8b; M173's forms, `swarm/M173/result.md` §3, with its
 referee's additions, `swarm/M173/REVIEW.md` verdicts 4, 7).
 
-The meaning of the data (`entryOf`, `fullMat`, `minorMat`, `detMat`) is stated with Mathlib's `Matrix`; the
+The meaning of the data (`entryOf`, `fullMat`, `keptCols`, `minorMat`, `detMat`) is stated with Mathlib's `Matrix`; the
 checkers (`minorHead`, `minorSeg`, `detCheck`) are Boolean functions for the kernel, in the style of
 `QS/Defs/CertCheck.lean`. -/
 
@@ -27,24 +27,29 @@ def entryOf (row : List (ℕ × ℤ)) (j : ℕ) : ℤ :=
 
 /-! ## Stored form 8a: a nonzero minor mod p -/
 
-/-- Stored form 8a. `rows`: the sparse rows of an integer matrix with `ncols` columns; `rowSel`, `colSel`: the rows
-and columns of a minor; `cps`: checkpoints (steps of the segment, packed rows after it); `p`: the prime. -/
+/-- Stored form 8a. `rows`: the sparse rows of an integer matrix with `ncols` columns; `rowSel`: the rows of a minor;
+`omitCols`: the columns left out of it (M160's format: row indices and omitted columns); `cps`: checkpoints (steps
+of the segment, packed rows after it); `p`: the prime. -/
 structure MinorCert where
   p : ℕ
   ncols : ℕ
   rows : List (List (ℕ × ℤ))
   rowSel : List ℕ
-  colSel : List ℕ
+  omitCols : List ℕ
   cps : List (ℕ × List ℕ)
 
 /-- The matrix of form 8a, `rows.length × ncols`. -/
 def fullMat (c : MinorCert) : Matrix (Fin c.rows.length) (Fin c.ncols) ℤ :=
   Matrix.of fun i j => entryOf c.rows[i] j
 
-/-- The minor of form 8a: rows `rowSel`, columns `colSel`, in the listed order (indexed by `Fin rowSel.length`;
-the head check makes `colSel` as long). -/
+/-- The columns of the minor: those below `ncols` that are not in `omitCols`, ascending. -/
+def keptCols (c : MinorCert) : List ℕ :=
+  (List.range c.ncols).filter fun j => !(c.omitCols.contains j)
+
+/-- The minor of form 8a: rows `rowSel` in the listed order, columns `keptCols` (indexed by `Fin rowSel.length`;
+the head check makes `keptCols` as long). -/
 def minorMat (c : MinorCert) : Matrix (Fin c.rowSel.length) (Fin c.rowSel.length) ℤ :=
-  Matrix.of fun i j => entryOf (c.rows.getD c.rowSel[i] []) (c.colSel.getD j 0)
+  Matrix.of fun i j => entryOf (c.rows.getD c.rowSel[i] []) ((keptCols c).getD j 0)
 
 /-- The slot width and the Barrett shift of the packed rows (M173: `W = 72`, `s = 49`, for `2^15 < p < 2^16`). -/
 def slotW : ℕ := 72
@@ -96,42 +101,49 @@ def slotMask (W s n : ℕ) : ℕ :=
   Nat.mul (Nat.sub (Nat.shiftLeft 1 (Nat.sub W s)) 1)
     (Nat.div (Nat.sub (Nat.shiftLeft 1 (Nat.mul n W)) 1) (Nat.sub (Nat.shiftLeft 1 W) 1))
 
-/-- Pack the selected columns of a sparse row: walking the row (columns strictly ascending from `lo`, checked) and
-the selected columns `cs` (ascending, `pos` the index of the head of `cs`) together, the value of the minor's column
-`pos` goes to slot `n - pos`, mod `p`; entries in other columns are skipped. `acc` starts as the salt. -/
-def packSel (p W n : ℕ) (fuel : ℕ) : List (ℕ × ℤ) → List ℕ → ℕ → ℕ → ℕ → Option ℕ :=
-  Nat.rec (motive := fun _ => List (ℕ × ℤ) → List ℕ → ℕ → ℕ → ℕ → Option ℕ)
-    (fun _ _ _ _ _ => none)
-    (fun _ r es cs pos lo acc =>
-      List.rec (motive := fun _ => Option ℕ) (some acc)
-        (fun e es' _ => bif Nat.ble lo e.1 then
-            List.rec (motive := fun _ => Option ℕ) (r es' [] pos (Nat.succ e.1) acc)
-              (fun col cs' _ => bif Nat.blt e.1 col then r es' cs pos (Nat.succ e.1) acc
-                else bif Nat.beq e.1 col then
-                  forceN (Nat.add (Nat.shiftLeft (modZ p e.2) (Nat.mul (Nat.sub n pos) W)) acc)
-                    (fun acc' => r es' cs' (Nat.succ pos) (Nat.succ e.1) acc')
-                else r es cs' (Nat.succ pos) lo acc) cs
+/-- `t` plus the entry `v` (mod `p`) in slot `slot` (width `W`). -/
+def addSlot (p W slot : ℕ) (v : ℤ) (t : Option ℕ) : Option ℕ :=
+  Option.rec (motive := fun _ => Option ℕ) none (fun t => some (Nat.add (Nat.shiftLeft (modZ p v) (Nat.mul slot W)) t)) t
+
+/-- Pack one row of the minor: walking the row (columns strictly ascending from `lo` and below `ncols`, checked)
+and the omitted columns `om` (ascending; `cnt` of them passed) together, the entry in column `col` goes to slot
+`N - (col - cnt)`, mod `p`; entries in omitted columns are skipped; the salt is in slot 0. A right fold, as M173's
+packing: no partial sum is forced. -/
+def packOmit (p W N ncols salt : ℕ) (fuel : ℕ) : List (ℕ × ℤ) → List ℕ → ℕ → ℕ → Option ℕ :=
+  Nat.rec (motive := fun _ => List (ℕ × ℤ) → List ℕ → ℕ → ℕ → Option ℕ)
+    (fun _ _ _ _ => none)
+    (fun _ r es om cnt lo =>
+      List.rec (motive := fun _ => Option ℕ) (some salt)
+        (fun e es' _ => bif Nat.ble lo e.1 && Nat.blt e.1 ncols then
+            forceN (Nat.succ e.1) fun lo' =>
+            List.rec (motive := fun _ => Option ℕ)
+              (addSlot p W (Nat.sub N (Nat.sub e.1 cnt)) e.2 (r es' [] cnt lo'))
+              (fun o om' _ => bif Nat.blt o e.1 then forceN (Nat.succ cnt) (fun cnt' => r es om' cnt' lo)
+                else bif Nat.beq o e.1 then r es' om cnt lo'
+                else addSlot p W (Nat.sub N (Nat.sub e.1 cnt)) e.2 (r es' om cnt lo')) om
           else none) es) fuel
 
-/-- The sparse row with index `i` (the empty row if there is none). -/
-def rowAt (rows : List (List (ℕ × ℤ))) (i : ℕ) : List (ℕ × ℤ) :=
-  (List.rec (motive := fun _ => ℕ → List (ℕ × ℤ)) (fun _ => [])
-    (fun row _ r i => bif Nat.beq i 0 then row else r (Nat.sub i 1)) rows) i
-
-/-- The selected rows packed (salted: row `i` of the minor gets the salt `(i+1)·40503 mod p` in slot 0). -/
+/-- The rows of the minor packed (salted: row `k` of the minor gets the salt `(k+1)·40503 mod p` in slot 0), by one
+walk through `rows` and `rowSel` together. -/
 def packMinor (c : MinorCert) : Option (List ℕ) :=
-  (List.rec (motive := fun _ => ℕ → Option (List ℕ)) (fun _ => some [])
-    (fun ri _ r i => Option.rec (motive := fun _ => Option (List ℕ)) none (fun x => consNat x (r (Nat.succ i)))
-      (packSel c.p slotW (lenL c.colSel) (Nat.add (lenL (rowAt c.rows ri)) (Nat.add (lenL c.colSel) 1))
-        (rowAt c.rows ri) c.colSel 0 0 (Nat.mod (Nat.mul (Nat.succ i) 40503) c.p))) c.rowSel) 0
+  forceN (Nat.sub c.ncols (lenL c.omitCols)) fun N =>
+  (List.rec (motive := fun _ => ℕ → List ℕ → ℕ → Option (List ℕ))
+    (fun _ sel _ => bif isNilL sel then some [] else none)
+    (fun row _ r i sel k => List.rec (motive := fun _ => Option (List ℕ)) (some [])
+      (fun s sel' _ => forceN (Nat.succ i) fun i' => bif Nat.beq s i then
+          Option.rec (motive := fun _ => Option (List ℕ)) none (fun x => forceN (Nat.succ k) fun k' => consNat x (r i' sel' k'))
+            (packOmit c.p slotW N c.ncols (Nat.mod (Nat.mul (Nat.succ k) 40503) c.p)
+              (Nat.add (lenL row) (Nat.add (lenL c.omitCols) 1)) row c.omitCols 0 0)
+        else r i' sel k) sel)
+    c.rows) 0 c.rowSel 0
 
 /-- **The head check of form 8a.** `2^15 < p < 2^16` and `p` prime; `rowSel` strictly ascending below the number
-of rows; `colSel` strictly ascending below `ncols`, as long as `rowSel`; the steps of the checkpoints sum to at most
-the order of the minor. -/
+of rows; `omitCols` strictly ascending below `ncols`; the minor square (`rowSel.length = ncols - omitCols.length`);
+the steps of the checkpoints sum to at most its order. -/
 def minorHead (c : MinorCert) : Bool :=
   Nat.blt 32768 c.p && Nat.blt c.p 65536 && isPrimeTD c.p && ascBelow c.rowSel (lenL c.rows) &&
-    ascBelow c.colSel c.ncols && Nat.beq (lenL c.rowSel) (lenL c.colSel) &&
-    Nat.ble (sumN (List.rec (motive := fun _ => List ℕ) [] (fun cp _ r => cp.1 :: r) c.cps)) (lenL c.colSel)
+    ascBelow c.omitCols c.ncols && Nat.beq (lenL c.rowSel) (Nat.sub c.ncols (lenL c.omitCols)) &&
+    Nat.ble (sumN (List.rec (motive := fun _ => List ℕ) [] (fun cp _ r => cp.1 :: r) c.cps)) (lenL c.rowSel)
 
 /-- Checkpoint `k` (counted from 0; `(0, [])` if there is none). -/
 def cpAt (cps : List (ℕ × List ℕ)) (k : ℕ) : ℕ × List ℕ :=
@@ -147,7 +159,7 @@ def stepsBefore (cps : List (ℕ × List ℕ)) (k : ℕ) : ℕ :=
 checkpoint `k - 1`, with `N -` (the steps before) real columns left. If `k < cps.length`, it runs the steps of
 checkpoint `k` and must give exactly its rows; otherwise it must eliminate every remaining column. -/
 def minorSeg (c : MinorCert) (k : ℕ) : Bool :=
-  forceN (lenL c.colSel) fun N =>
+  forceN (lenL c.rowSel) fun N =>
   forceN (Nat.div (Nat.shiftLeft 1 slotS) c.p) fun mu =>
   forceN (slotMask slotW slotS (Nat.succ N)) fun MQ =>
   forceN (Nat.sub N (stepsBefore c.cps k)) fun len =>

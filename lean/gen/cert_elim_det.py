@@ -289,21 +289,21 @@ def step_pkr(p, mu, MQ, length, rows):
 
 
 def pack_minor(c):
-    p, N = c["p"], len(c["colSel"])
+    """packMinor: rows of the minor (rowSel) packed, kept columns (not in omitCols) in slots N .. 1, salt in slot 0."""
+    p, ncols, omit = c["p"], c["ncols"], c["omitCols"]
+    N = ncols - len(omit)
     packed = []
-    for i, ri in enumerate(c["rowSel"]):
-        row = c["rows"][ri] if ri < len(c["rows"]) else []
-        acc, lo, cs, pos = ((i + 1) * 40503) % p, 0, list(c["colSel"]), 0
+    for k, ri in enumerate(c["rowSel"]):
+        row = c["rows"][ri]
+        acc, lo = ((k + 1) * 40503) % p, 0
         for col, val in row:
-            if col < lo:
+            if not (lo <= col < ncols):
                 return None
-            while cs and cs[0] < col:
-                cs.pop(0)
-                pos += 1
-            if cs and cs[0] == col:
-                acc += (val % p) << ((N - pos) * W)
-                cs.pop(0)
-                pos += 1
+            if col in omit:
+                lo = col + 1
+                continue
+            cnt = sum(1 for o in omit if o < col)
+            acc += (val % p) << ((N - (col - cnt)) * W)
             lo = col + 1
         packed.append(acc)
     return packed
@@ -314,8 +314,8 @@ def minor_head(c):
         return all(x < b for x in l) and all(x < y for x, y in zip(l, l[1:]))
     p = c["p"]
     return (32768 < p < 65536 and is_prime_td(p) and asc_below(c["rowSel"], len(c["rows"]))
-            and asc_below(c["colSel"], c["ncols"]) and len(c["rowSel"]) == len(c["colSel"])
-            and sum(s for s, _ in c["cps"]) <= len(c["colSel"]))
+            and asc_below(c["omitCols"], c["ncols"]) and len(c["rowSel"]) == c["ncols"] - len(c["omitCols"])
+            and sum(s for s, _ in c["cps"]) <= len(c["rowSel"]))
 
 
 def run_steps(p, N, k, length, rows):
@@ -329,7 +329,7 @@ def run_steps(p, N, k, length, rows):
 
 
 def minor_seg(c, k):
-    p, N, cps = c["p"], len(c["colSel"]), c["cps"]
+    p, N, cps = c["p"], len(c["rowSel"]), c["cps"]
     length = N - sum(s for s, _ in cps[:k])
     rows = pack_minor(c) if k == 0 else cps[k - 1][1]
     if rows is None:
@@ -477,7 +477,7 @@ def main():
     N = data["order"]
     p = 65521
     rows = [[(j, int(x)) for j, x in enumerate(r) if x] for r in A]
-    base = dict(p=p, ncols=N, rows=rows, rowSel=list(range(N)), colSel=list(range(N)), cps=[])
+    base = dict(p=p, ncols=N, rows=rows, rowSel=list(range(N)), omitCols=[], cps=[])
     assert minor_passes(base)
     cut = 80
     cp_rows = run_steps(p, N, cut, N, pack_minor(base))
@@ -585,15 +585,15 @@ def main():
     body += f"/-- The sparse rows of the minor of order 161. -/\ndef rows161 : List (List (ℕ × ℤ)) :=\n  {rows_lit(rows)}\n\n"
     body += f"/-- The packed rows after {cut} steps (salted, 72-bit slots). -/\ndef cp80 : List ℕ :=\n  {nats(cp_rows)}\n\n"
     body += (f"/-- The minor, all rows and columns, in two segments. -/\ndef minor161 : MinorCert where\n"
-             f"  p := {p}\n  ncols := {N}\n  rows := rows161\n  rowSel := List.range {N}\n  colSel := List.range {N}\n"
+             f"  p := {p}\n  ncols := {N}\n  rows := rows161\n  rowSel := List.range {N}\n  omitCols := []\n"
              f"  cps := [({cut}, cp80)]\n\n")
     body += (f"/-- Row {i0} of the minor with its entry in column {j0} changed by {delta}, so that the minor is "
              f"singular mod {p}. -/\ndef row0_singular : List (ℕ × ℤ) :=\n  {rows_lit([sing_rows[i0]])[1:-1]}\n\n")
     body += (f"/-- Control: the singular minor, one segment. -/\ndef minor161_singular : MinorCert where\n"
              f"  p := {p}\n  ncols := {N}\n  rows := row0_singular :: rows161.tail\n  rowSel := List.range {N}\n"
-             f"  colSel := List.range {N}\n  cps := []\n\n")
+             f"  omitCols := []\n  cps := []\n\n")
     body += (f"/-- Control: the checkpoint with its first row plus 1. -/\ndef minor161_badcp : MinorCert where\n"
-             f"  p := {p}\n  ncols := {N}\n  rows := rows161\n  rowSel := List.range {N}\n  colSel := List.range {N}\n"
+             f"  p := {p}\n  ncols := {N}\n  rows := rows161\n  rowSel := List.range {N}\n  omitCols := []\n"
              f"  cps := [({cut}, ({nlit(cp_rows[0] + 1)}) :: cp80.tail)]\n")
     body += footer("QS.Cert.Data.C3")
     (OUT / "CertMinorC3.lean").write_text(body)

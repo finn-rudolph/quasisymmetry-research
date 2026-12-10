@@ -57,8 +57,9 @@ leading coefficients vanish.
 
 **Matrices.** An integer matrix is stored as sparse rows: row $i$ is a list of pairs (column, integer), and its
 entry $(i,j)$ is the sum of the integers paired with column $j$ in row $i$ ($0$ if there is none). A *minor* is
-given by a list of row indices and a list of column indices of the same length $N$; it is the $N\times N$ matrix of
-the entries at those rows and columns, in the listed order. A small matrix is stored densely, as a list of rows.
+given by a list of row indices and a list of omitted columns; its columns are the columns below $n_c$ that are not
+omitted, ascending; when there are $N$ of each, it is the $N\times N$ matrix of the entries at those rows (in the
+listed order) and columns. A small matrix is stored densely, as a list of rows.
 The *rank* of an integer matrix is the rank over $\mathbb Q$.
 
 ## Stored forms
@@ -87,15 +88,16 @@ stored); the reductions of $S_1,S_2$ mod $p$ are coprime in $\mathbb F_p[X]$ (Eu
 $G_1=G_2=g^2$ is the referee's "gcd $g^2$".
 
 **8a · Nonzero minor mod p.** Data: a natural number $p$; the number of columns $n_c$; the sparse rows of an integer
-matrix $A$; the row indices and column indices of a minor; checkpoints, a list of (number of steps, packed rows).
-The checker checks:
+matrix $A$; a minor as M160 stores it, the row indices and the omitted columns (the minor's columns are the others,
+ascending); checkpoints, a list of (number of steps, packed rows). The checker checks:
 - *head:* $2^{15}<p<2^{16}$ and $p$ prime; the row indices strictly ascending and below the number of rows; the
-  column indices strictly ascending and below $n_c$, as many as the row indices ($N$); the steps of the checkpoints
-  sum to at most $N$;
+  omitted columns strictly ascending and below $n_c$; as many row indices as kept columns ($N$); the steps of the
+  checkpoints sum to at most $N$;
 - *segment $k$* ($0\le k\le$ the number of checkpoints): M173's salted packed elimination mod $p$ (each selected row
   one natural number in 72-bit slots, the minor's column $j$ in slot $N-j$, a salt in slot 0 that is combined like
   a column and never pivoted; a pivot is a row whose head is nonzero mod $p$). Segment 0 starts from the selected
-  rows packed by the kernel (columns strictly ascending), segment $k>0$ from checkpoint $k$; segment $k$ runs the
+  rows packed by the kernel (one walk through the rows and the row indices, and through each row and the omitted
+  columns; columns of a row strictly ascending and below $n_c$), segment $k>0$ from checkpoint $k$; segment $k$ runs the
   steps of checkpoint $k+1$ and must give exactly its packed rows; the last segment must eliminate every remaining
   column, a pivot found at every step.
 

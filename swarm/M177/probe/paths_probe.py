@@ -4,7 +4,7 @@
   degree above the actual one); ground truth: the determinant of Mathlib's Sylvester matrix
   (`Polynomial.sylvester f g m n`: first m columns shifted copies of g, last n columns of f), built here entry by
   entry from Mathlib's definition and computed by sympy over Z[x0, x1].
-- 8a with proper row and column selections, entries in unselected columns, a checkpoint; ground truth: sympy's
+- 8a with a proper row selection and omitted columns, entries in unselected columns, a checkpoint; ground truth: sympy's
   determinant of the submatrix mod p.
 - 8b with a zero top-left entry (pivot search, sign); ground truth: sympy's determinant.
 Writes lean/scratch/M177_paths.lean (not in git) with one `example` per case, `= true` or `= false` as the ground
@@ -97,7 +97,8 @@ p = 65521
 for case, singular in (("sel", False), ("selSing", True)):
     nr, nc = 7, 6
     A = [[rng.choice([0, 0, rng.randint(-10 ** 6, 10 ** 6)]) for _ in range(nc)] for _ in range(nr)]
-    rowSel, colSel = [0, 2, 3, 5], [1, 2, 4, 5]
+    rowSel, omitCols = [0, 2, 3, 5], [0, 3]
+    colSel = [j for j in range(nc) if j not in omitCols]
     for i in rowSel:
         for j in colSel:
             if A[i][j] == 0:
@@ -109,7 +110,7 @@ for case, singular in (("sel", False), ("selSing", True)):
     nonsing = sub.det() % p != 0
     assert nonsing != singular
     rows = [[(j, A[i][j]) for j in range(nc) if A[i][j]] for i in range(nr)]
-    c = dict(p=p, ncols=nc, rows=rows, rowSel=rowSel, colSel=colSel, cps=[])
+    c = dict(p=p, ncols=nc, rows=rows, rowSel=rowSel, omitCols=omitCols, cps=[])
     if not singular:
         cp = ced.run_steps(p, 4, 2, 4, ced.pack_minor(c))
         c["cps"] = [(2, cp)]
@@ -117,7 +118,7 @@ for case, singular in (("sel", False), ("selSing", True)):
     rl = "[" + ", ".join("[" + ", ".join(f"({j}, {ced.zlit(v)})" for j, v in r) + "]" for r in rows) + "]"
     cps = "[" + ", ".join(f"({s}, [{', '.join(ced.nlit(x) for x in l)}])" for s, l in c["cps"]) + "]"
     L.append(f"def {case} : MinorCert where\n  p := {p}\n  ncols := {nc}\n  rows := {rl}\n  rowSel := {rowSel}\n"
-             f"  colSel := {colSel}\n  cps := {cps}\n")
+             f"  omitCols := {omitCols}\n  cps := {cps}\n")
     want = "true" if nonsing else "false"
     segs = " && ".join(f"minorSeg {case} {k}" for k in range(len(c["cps"]) + 1))
     checks.append(f"example : (minorHead {case} && {segs}) = {want} := by decide +kernel")

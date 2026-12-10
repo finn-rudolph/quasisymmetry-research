@@ -11,7 +11,7 @@ committed first (b026c7e). `lean/check.sh` passes. A probe on the largest kind-7
 shows the forms fit it: one point of a 534-point resultant in 0.5-0.6 s, the closing coprimality in 15.4 s at
 2.66 GB, under the 3 GB cap (§4).
 
-Memory: 3 GB was enough for everything (peaks: 1.63 GB for the heaviest witness file, 2.66 GB for the route-A probe).
+Memory: 3 GB was enough for everything (peaks: 1.31 GB for the heaviest witness file, 2.66 GB for the route-A probe, 1.77 GB for the order-560 packing).
 
 ## 1. Files
 
@@ -27,6 +27,7 @@ Memory: 3 GB was enough for everything (peaks: 1.63 GB for the heaviest witness 
 | `lean/QS/Data/CertElimC8.lean`, `CertElimX73.lean`, `CertMinorC3.lean`, `CertDetC6.lean` | the witness data (22 KB, 2 KB, 382 KB, 1.5 KB) |
 | `swarm/M177/probe/routeA_probe.py`, `routeA_lean.txt` | the route-A probe and its Lean log (not a certificate; the Lean file it writes is in `lean/scratch/`, not in git) |
 | `swarm/M177/probe/paths_probe.py`, `paths_lean.txt` | the code-path probe (bivariate grid, formal degree, selections, pivot search) and its log |
+| `swarm/M177/probe/pack560_probe.py`, `pack560_lean.txt` | the order-560 probe (head check and packing) and its log |
 
 Register rows: all `draft M177`, review light (brief). Data rows give the command and the output sha256.
 
@@ -44,11 +45,14 @@ Register rows: all `draft M177`, review light (brief). Data rows give the comman
   eliminants in one variable, so a 7a eliminant is reused as it is), `p` prime by trial division in the kernel,
   `p ∤ lc(S₁)`, `gcd(S̄₁, S̄₂) = 1` in `𝔽_p[X]`. `G_i = X^{L_i}` is M173's closing; `G₁ = G₂ = g²` is the
   referee's "gcd g²" (verdict 6).
-- **8a, nonzero minor mod p** (`MinorCert`): the sparse rows of a matrix with `ncols` columns, a row and a column
-  selection, checkpoints. Head: `2^15 < p < 2^16`, `p` prime, selections strictly ascending and in range, equal
-  lengths, checkpoint steps ≤ N. Segment k: M173's salted packed elimination (`stepPkR`, Barrett in 72-bit slots,
-  salt in slot 0 never pivoted), from the packed minor (packing with the column selection by a merge walk) or from
-  the checkpoint before, to the next checkpoint (compared exactly) or to the end.
+- **8a, nonzero minor mod p** (`MinorCert`): the sparse rows of a matrix with `ncols` columns, the minor as M160
+  stores it (row indices `rowSel`, omitted columns `omitCols`; the kept columns are `keptCols`), checkpoints. Head:
+  `2^15 < p < 2^16`, `p` prime, both lists strictly ascending and in range, `rowSel.length = ncols −
+  omitCols.length`, checkpoint steps ≤ N. Segment k: M173's salted packed elimination (`stepPkR`, Barrett in 72-bit
+  slots, salt in slot 0 never pivoted), from the packed minor or from the checkpoint before, to the next checkpoint
+  (compared exactly) or to the end. Packing is one walk through `rows` and `rowSel`, and per row one walk through
+  its entries and `omitCols` (a right fold, as M173's: no partial sum is forced; forcing it doubled the literal
+  memory).
 - **8b, small exact determinant** (`DetCert`): dense matrix, claimed `det`, `K`. Fraction-free elimination mod
   `M = 2^K − 1` with pivot search (head prime to `M`; the index gives the sign), invariant `det(A₀)·F ≡ C·det(A)`,
   range check `N!·c^N + |d| < M`, `gcd(F, M) = 1`. Not exact Bareiss: no exact divisions to prove, and no hash
@@ -115,10 +119,11 @@ Source: inventory kind 8 ("a nonzero minor mod one prime"); M173 §3 (kind 8); R
 (∀ k ≤ |cps|, minorSeg c k) → det(minor) ≠ 0 ∧ N ≤ rank_ℚ(matrix)`.
 
 Ambiguities and readings:
-- **What is stored** (flag for the users): the matrix itself, sparse, with a row and a column selection. M173
-  suggested building the Macaulay rows from the stored polynomials in the kernel; that tie is not in this form. A
+- **What is stored** (flag for the users): the matrix itself, sparse, with the minor as M160 stores it (row
+  indices and omitted columns; changed at 20:00 from a column selection, so that M160's records go in as they are).
+  M173 suggested building the Macaulay rows from the stored polynomials in the kernel; that tie is not in this form. A
   node that needs "the coefficient matrix of these shifted polynomials has rank ≥ N" needs a separate check that the
-  stored rows are that matrix. The C3 witness stores M173's exported minor itself (all rows and columns selected),
+  stored rows are that matrix. The C3 witness stores M173's exported minor itself (all rows, no omitted columns),
   because M173 exported only the minor.
 - **Rank over ℚ**: the integer matrix's rank as a matrix over ℚ (`Matrix.rank` of `map Int.cast`).
 - Entries: the sum of the values paired with a column (`entryOf`); the packing requires strictly ascending
@@ -147,7 +152,7 @@ clear the first column), so `det(A₀)·F ≡ C` at the end; `gcd(F, M) = 1` and
 | `CertResultant_witness_const` | [90f798f4] (X73 `constant_curvature_certificate.py` l. 25-27): `Res_v(f, h) = (−24)³·398856092112`, `r = 0` (one empty point), `K = 89`; and the constant + 1 rejected | < 1 s | yes |
 | `CertCoprime_witness_accept` | C8's closing: full guards (primitive resultant × P(0, g)) of (1,3,5) and (1,2,3), `G₁ = G₂ = g²`, `p = 65521` | 0.6 s, 1.01 GB | yes |
 | `CertCoprime_witness_control` | `S₂`'s constant coefficient + 1; second pair = first pair | | yes |
-| `CertMinor_witness_accept` | N = 0 C3 minor 161 (1,3,5) (M173's export, sha256 = M173's record), `p = 65521`, checkpoint after 80 steps; one theorem per segment | 4.0 s, 1.63 GB | yes |
+| `CertMinor_witness_accept` | N = 0 C3 minor 161 (1,3,5) (M173's export, sha256 = M173's record), `p = 65521`, checkpoint after 80 steps; one theorem per segment | 2.9 s, 1.31 GB | yes |
 | `CertMinor_witness_control` | one entry changed by −2514 so the minor is singular mod p (one segment); checkpoint's first row + 1 | | yes |
 | `CertDet_witness_accept` | N = 0 C6, the 3 × 3 matrix of M165 `n0.tex` l. 258, det −90720; `K = 31` | < 1 s | yes |
 | `CertDet_witness_control` | claimed −90721 | | yes |
@@ -164,10 +169,20 @@ and the checkpoint rows carry the salt in their low 72 bits (distinct per row).
 paths the witnesses do not reach, each against ground truth computed independently of the checkers. Form 7a with
 `r = 2` (81 grid points), generic and with the top `U`-coefficient identically zero (formal degree 2, actual 1),
 against the determinant of Mathlib's Sylvester matrix built entry by entry from `Polynomial.sylvester` (sympy also
-agrees with it in the generic case: the sign convention); form 8a with proper row and column selections, entries in
-unselected columns and a checkpoint, nonsingular and singular mod p (sympy's determinant of the submatrix); form 8b
+agrees with it in the generic case: the sign convention); form 8a with a proper row selection, omitted columns holding
+entries, and a checkpoint, nonsingular and singular mod p (sympy's determinant of the submatrix); form 8b
 with a zero top-left entry (pivot search and sign). All 10 kernel results equal the ground truth (accepts and
-rejects), 2.5 s, 1.17 GB.
+rejects), 2.1 s, 1.19 GB.
+
+**Order-560 probe** (`swarm/M177/probe/pack560_probe.py`, log `pack560_lean.txt`; M173's export of N = 0 C3's
+order-560 minor, (1,3,5), 50 485 nonzeros): form 8a's head check and the packing of all 560 rows, in one file:
+5.4 s, peak 1.77 GB (M173's packing alone, measured the same way: 3.8 s, 1.94 GB). The head check alone is under
+0.1 s. The first version (a column selection, a lookup of each selected row from the start of `rows`, a merge walk
+forcing each partial sum with `forceN`) was killed above 3 GB; with omitted columns and one walk but still forcing
+each partial sum, 6.4 s and 2.59 GB; the right fold fixes both. Not run: the elimination segments at order
+560 (M173: segment 0 with packing peaks at 2.93-3.33 GB, so in 3 GB the first checkpoint must come early, after
+about 25 steps as in M173's 5-segment run; its checkpoints, 6.9 MB, also exceed the 2 MB file rule and must be
+split).
 
 **Route-A probe** (`swarm/M177/probe/`, log `routeA_lean.txt`; M173's `inputs.json`, sha256 580393826a…): form 7a
 for `Res_U(B_3P, B_34) = κ·R1'` (κ = 2^913·odd, 1327 bits; R1' primitive), `K = 12487`: head 0.36 s, the point
