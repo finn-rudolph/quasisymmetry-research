@@ -1,0 +1,30 @@
+Command: swarm/sw lean X108 lean/check.sh
+X108 Lean source commit: 62ddec3
+Run on commit: 2c97dac
+Finished 2026-12-10 15:49 EST. Exit code: 0.
+Selected output for the assigned lane:
+
+== lean/check.sh in X108/lean
+== 1. register and hashes
+  190 rows, 189 frozen; 419 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 58
+== 4. axioms (every declaration outside QS/Tests/)
+  5258 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.CertCurveCoeffSound.proof             frozen   proved
+  QS.CertRegularCoeffSound.proof           frozen   proved
+  QS.CertTwistClearSound.proof             frozen   sorry: QS.PlaceTwisted
+  QS.CertWeightedBlocksSound.proof         frozen   proved
+  QS.CertWeightedSound.proof               frozen   proved
+  QS.PlaceTwisted.proof                    frozen   sorry: QS.PlaceTwisted
+== result
+  PASS
+
+AX	QS.Proofs.CertCurveCoeffSound	QS.CertCurveCoeffSound.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertRegularCoeffSound	QS.CertRegularCoeffSound.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertTwistClearSound	QS.CertTwistClearSound.proof	propext,sorryAx,Classical.choice,Quot.sound
+AX	QS.Proofs.CertWeightedBlocksSound	QS.CertWeightedBlocksSound.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertWeightedSound	QS.CertWeightedSound.proof	propext,Classical.choice,Quot.sound

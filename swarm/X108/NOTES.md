@@ -1,4 +1,4 @@
-STATUS 15:47 | now: full repository check | since last: regular-place theorem built 15:47 EST after resuming the interrupted build | next: inspect the axiom table and write result.md
+STATUS 15:49 | now: finished | since last: full lean/check.sh passed with four proved and only PlaceTwisted outstanding for clearing | next: referee handoff in result.md
 
 All five frozen statements are assigned. Polynomial arithmetic is shared by the clearing, weighted and series proofs. The clearing uses PlaceTwisted.proof as authorized.
 
