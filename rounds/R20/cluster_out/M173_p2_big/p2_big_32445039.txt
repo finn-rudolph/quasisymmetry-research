@@ -1,0 +1,13 @@
+cluster_out.py copy of job 32445039 (request M173/p2_big), 12-10 13:55 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32445039|M173-p2-P2_minor560_135_kernelPk_c|mit_preemptable|TIMEOUT|0:0|02:00:12|02:00:00|2026-12-09T20:03:28|2026-12-09T22:03:40|1|node1405|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M173/p2_big/slurm-%j.out
+32445039.batch|batch||CANCELLED|0:15|02:00:16||2026-12-09T20:03:28|2026-12-09T22:03:44||node1405|2||7698180K||
+32445039.extern|extern||COMPLETED|0:0|02:00:17||2026-12-09T20:03:28|2026-12-09T22:03:45||node1405|2||||
+
+== Slurm log slurm-32445039.out (608 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M173/p2_big/slurm-32445039.out
+host node1405 job 32445039 restart 1 start 2026-12-09T20:03:32-05:00 checkout a6192952: cd ~/lean/mathlib_base && export PATH=$HOME/.elan/bin:$PATH && O=~/orcd/scratch/orch/out/M173/p2_big && /usr/bin/time -v lake env lean ~/orcd/scratch/orch/in/M173/p2_big/P2_minor560_135_kernelPk_c.lean > $O/M173_P2_minor560_135_kernelPk_c.log 2>&1; rc=$?; echo "exit $rc" >> $O/M173_P2_minor560_135_kernelPk_c.log; exit $rc
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+[2026-12-09T22:03:40.045] error: *** JOB 32445039 ON node1405 CANCELLED AT 2026-12-09T22:03:40 DUE TO TIME LIMIT ***
+
