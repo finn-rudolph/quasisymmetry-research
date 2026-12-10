@@ -9,7 +9,8 @@ namespace QS
 
 open Cert.BranchRank Cert.BranchRank.Examples
 
-/-- M165 C5, M160 branch9.py. All eight exact four-jet rank certificates pass.
+/-- M165 C5 (graph fa81b4a3), M160 branch9.py, at δ = 1, with t, c, d and the thirteen profiles in X88's order
+as the 16 parameters. All eight exact four-jet rank certificates pass.
 Changing a residual while preserving its selected minor, a singular evaluation point,
 a zero diagonal and an omitted free column are rejected. -/
 def CertBranchRank_witness : Prop :=

@@ -8,7 +8,7 @@ namespace QS
 
 open Cert.BranchRank
 
-/-- Inventory kind 9, M165 n0.tex (branch-points lemma, C5). The ideal of the input
+/-- Inventory kind 9, M165 n0.tex (branch-points lemma, C5; graph fa81b4a3). The ideal of the input
 jets in the truncated local ring has the claimed generic rank. The generic quotient
 dimension is a lower bound at every characteristic-zero specialization. -/
 def CertBranchRankSound : Prop :=
