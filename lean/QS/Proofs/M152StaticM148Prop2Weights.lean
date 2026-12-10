@@ -6,13 +6,20 @@ module
 -- sha256 swarm/M146/attach/rows/rows_chart.txt 481d57c755ffbd508d0554a00a93cf348301452b2a494715463c305a978a723d
 
 public import QS.Statements.M152StaticM148Prop2Weights
+import QS.Lib.CertWeightedReplay
 
 namespace QS
 
-private theorem row0 : Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop2WeightsT3.cert = true := by decide +kernel
-
-private theorem row1 : Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop2WeightsT5.cert = true := by decide +kernel
-
-public theorem M152StaticM148Prop2Weights.proof : M152StaticM148Prop2Weights := ⟨row0, row1⟩
+-- Each residual checks its header, four portions of the stored block list, and the complete sum.
+-- The constituent kernel reductions share the declaration's elaboration budget.
+set_option maxHeartbeats 3000000 in
+public theorem M152StaticM148Prop2Weights.proof : M152StaticM148Prop2Weights := by
+  refine ⟨?_, ?_⟩
+  all_goals
+    apply Cert.Place.checkBlocks_of_bands
+    · decide +kernel
+    · apply Cert.Place.all_of_take_drop 50
+      all_goals apply Cert.Place.all_of_take_drop 25 <;> decide +kernel
+    · decide +kernel
 
 end QS

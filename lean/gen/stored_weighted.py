@@ -29,6 +29,7 @@ def emit(source):
     items = [i for i in cert["residuals"] if "weights" in i]
     expects = {s["eq"]: s["value"] for s in cert["steps"] if s["op"] == "expect"}
     done = []
+    block_counts = []
 
     class Export(reader(source)):
         def top_form(self, f, w):
@@ -76,6 +77,7 @@ def emit(source):
                      f"  form := {poly(*pack(form))}")
             mods.write("Data", mod, imports, hd + value + end, f"`{ns}.cert`", f"{source.name}, {label}")
             done.append(mod)
+            block_counts.append(len(chunks))
             print(mod, len(terms), len(form), flush=True)
             return top, form
 
@@ -90,10 +92,23 @@ def emit(source):
                "@[expose] public section\n\nnamespace QS\n\n"
                f"/-- {source.name}. Each substituted residual has the listed highest-weight component. -/\n"
                f"def {base} : Prop :=\n  " + " ∧\n  ".join(tests) + "\n\nend QS", f"`QS.{base}`", source.name)
-    facts = [f"private theorem row{i} : {t} := by decide +kernel" for i,t in enumerate(tests)]
-    proof = "⟨" + ", ".join("row"+str(i) for i in range(len(facts))) + "⟩"
-    mods.write("Proofs", base, ["QS.Statements."+base], "namespace QS\n\n" + "\n\n".join(facts) +
-               f"\n\npublic theorem {base}.proof : {base} := {proof}\n\nend QS", "", "")
+    if max(block_counts)>40:  # at least one row spans multiple generated data modules
+        quarter=(max(block_counts)+3)//4
+        goals=", ".join("?_" for _ in tests)
+        body=(f"namespace QS\n\n-- Each residual checks its header, four portions of the stored block list, "
+              "and the complete sum.\n-- The constituent kernel reductions share the declaration's elaboration budget.\n"
+              "set_option maxHeartbeats 3000000 in\n"
+              f"public theorem {base}.proof : {base} := by\n  refine ⟨{goals}⟩\n  all_goals\n"
+              "    apply Cert.Place.checkBlocks_of_bands\n    · decide +kernel\n"
+              f"    · apply Cert.Place.all_of_take_drop {2*quarter}\n"
+              f"      all_goals apply Cert.Place.all_of_take_drop {quarter} <;> decide +kernel\n"
+              "    · decide +kernel\n\nend QS")
+        mods.write("Proofs",base,["QS.Statements."+base],body,"","",proof_imports=["QS.Lib.CertWeightedReplay"])
+    else:
+        facts = [f"private theorem row{i} : {t} := by decide +kernel" for i,t in enumerate(tests)]
+        proof = "⟨" + ", ".join("row"+str(i) for i in range(len(facts))) + "⟩"
+        mods.write("Proofs", base, ["QS.Statements."+base], "namespace QS\n\n" + "\n\n".join(facts) +
+                   f"\n\npublic theorem {base}.proof : {base} := {proof}\n\nend QS", "", "")
     mods.register()
 
 

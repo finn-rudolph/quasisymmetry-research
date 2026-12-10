@@ -6,21 +6,20 @@ module
 -- sha256 swarm/M146/attach/rows/rows_chart.txt 481d57c755ffbd508d0554a00a93cf348301452b2a494715463c305a978a723d
 
 public import QS.Statements.M152StaticM14664ScalingWeights
+import QS.Lib.CertWeightedReplay
 
 namespace QS
 
-private theorem row0 : Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL0.cert = true := by decide +kernel
-
-private theorem row1 : Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL3.cert = true := by decide +kernel
-
-private theorem row2 : Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL4.cert = true := by decide +kernel
-
-private theorem row3 : Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL5.cert = true := by decide +kernel
-
-private theorem row4 : Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL6.cert = true := by decide +kernel
-
-private theorem row5 : Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL7.cert = true := by decide +kernel
-
-public theorem M152StaticM14664ScalingWeights.proof : M152StaticM14664ScalingWeights := ⟨row0, row1, row2, row3, row4, row5⟩
+-- Each residual checks its header, four portions of the stored block list, and the complete sum.
+-- The constituent kernel reductions share the declaration's elaboration budget.
+set_option maxHeartbeats 3000000 in
+public theorem M152StaticM14664ScalingWeights.proof : M152StaticM14664ScalingWeights := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals
+    apply Cert.Place.checkBlocks_of_bands
+    · decide +kernel
+    · apply Cert.Place.all_of_take_drop 50
+      all_goals apply Cert.Place.all_of_take_drop 25 <;> decide +kernel
+    · decide +kernel
 
 end QS
