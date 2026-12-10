@@ -1,0 +1,15 @@
+Proof commit a86e65c on branch X115
+LEAN_NUM_THREADS=1 SW_MEM_GB=4 swarm/sw lean X115 lean/check.sh
+  196 rows, 190 frozen; 475 project files
+  0 hits
+  6168 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CertA2.proof                          frozen   proved
+  QS.CertA3.proof                          frozen   proved
+  QS.CertA4.proof                          frozen   proved
+  QS.EightRowsAreFour.proof                frozen   proved
+  PASS
+elapsed 58.32 s, peak RSS 4140348 KiB, exit 0
+AX	QS.Proofs.CertA2	QS.CertA2.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertA3	QS.CertA3.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertA4	QS.CertA4.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.EightRowsAreFour	QS.EightRowsAreFour.proof	propext,Classical.choice,Quot.sound
