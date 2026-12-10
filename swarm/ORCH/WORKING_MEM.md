@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 20:28.
+10:26 on 272597c. Written 9 Dec 20:29.
 
 ## Aim of round 19
 
@@ -31,8 +31,7 @@ independent lanes never get it.
   - X97 C2: reviewed (all FAITHFUL), merged, frozen; notes for its proof lane in its review.
 - **M176** REVIEWED (Lemmas T, L, A, I accepted; b400eeac's place form accepted in outline, pending cell (ii) for
   germs: candidate M176-a).
-- **X98** merged, frozen (18 rows). Open for the user: `letI` in proofs (X98 REVIEW ambiguity 3: README forbids
-  local instances, check.py does not flag `letI`); needed before the `NoTransversalTX` proof lane.
+- **X98** merged, frozen (18 rows). `letI`/`let` in proofs allowed (the user, 9 Dec; `lean/README.md`, Forbidden).
 - **X99** merged, frozen (18 rows). Open for K4/C4: a mixed mode for series over a residue field (LANES, before Next lanes).
 - **M177** merged, frozen (20 rows). Its tie check for form 8a: LANES, before Next lanes.
 - **Queue:** kind 12 needs a fan format (a design lane); M176-a (cell (ii) for germs, Opus); proof lanes (the

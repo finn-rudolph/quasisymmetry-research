@@ -99,7 +99,10 @@ A statement missing a hypothesis still compiles and silently means something els
   `run_tac`, `elab`, `macro`, `syntax`, `simproc`, `initialize`, elaborator attributes) and notation (`notation`,
   `infix`, `prefix`, `postfix`).
 - **In `QS/Defs/`, `QS/Statements/`, `QS/Data/`:** `sorry`, `admit`, `opaque`, `partial`.
-- **Local or scoped instances,** anywhere. An `instance` goes only into `QS/Defs/`.
+- **Local or scoped instances,** except `letI` (or `let`) inside a proof in `QS/Proofs/` or `QS/Lib/`, for a
+  structure Mathlib does not provide (e.g. `letI := f.toAlgebra` for a ring hom `f`). Never give a type a second
+  instance of a class it already has: build one, and let Mathlib derive the rest from it. Not `haveI`, nor `have`
+  of a class: they hide the definition, so lemmas that need it get stuck. An `instance` goes only into `QS/Defs/`.
 - **In `QS/Proofs/`, `QS/Lib/`:** `sorry` or `admit` anywhere but as the whole proof of a named lemma
   (`theorem foo : ... := sorry`).
 
