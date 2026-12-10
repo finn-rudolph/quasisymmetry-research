@@ -155,6 +155,12 @@ def mkstatic():
           f"/-- The stored leading form of L0 (the `expect` step). -/\ndef staticForm : Poly := {poly(form_den, form)}",
           f"/-- Control: the stored form with its first coefficient plus one. -/\n"
           f"def staticFormChanged : Poly := {poly(*bump(form_den, form))}"]
+    # Control as M152's --mutate-row: R0_Xi plus the term omF*a^3 of the top weight.
+    extra = 256 ** names.index("omF") + 3 * 256 ** names.index("a")
+    assert weight(ws, extra) == degree and all(m != extra for _, m in terms)
+    mutated = sorted(terms + [(den, extra)], key=lambda x: x[1])
+    ds.append(f"/-- Control: R0_Xi plus `omF a^3`, a term of the top weight. -/\n"
+              f"def staticR0Mutated : Poly := {poly(den, mutated)}")
     blocks = []
     for offset in range(0, len(terms), 96):
         block = terms[offset:offset + 96]
@@ -474,6 +480,11 @@ def mkclearing():
     assert r0["clear"] == [0, 0, 0] and r0["scale"] == "1"
     clearing("clearR0", "R0_Xi", 0, 0, 0, 1)
     clearing("clearR0Changed", "R0_Xi", 0, 0, 0, 1, changed=True)
+    r1 = res["R1_W12"]
+    assert r1["clear"] == [0, 0, 1] and r1["scale"] == "1"
+    full1 = clearing("clearR1", "R1_W12", 0, 0, 1, 1)
+    # Control: R1_W12 without its factor t, against the true cleared form (a term with ti is left over).
+    clearing("clearR1Short", "R1_W12", 0, 0, 0, 1, result=full1)
     c3 = res["C3"]
     assert c3["basic"] == "D(u) - D_u" and c3["clear"] == [1, 1, 1] and c3["scale"] == "-1"
     full = clearing("clearC3", "D(u) - D_u", 1, 1, 1, -1)

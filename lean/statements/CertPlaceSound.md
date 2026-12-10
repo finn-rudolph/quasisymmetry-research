@@ -115,7 +115,8 @@ The zero polynomial has no greatest weight: no form is accepted for it.
 Data from `lean/gen/cert_place.py`, which pins every input by sha256; all checks by the kernel.
 - `CertPlace_witness_static`: `static_M146_6.4_scaling.json`, residual L0 = R0_Xi (768 terms): the stored form
   $-a^3(2\lambda_{FG}+\omega_F\omega_G)$ at top weight 3 is accepted (in X91's alphabet and in 8 blocks), and so is the
-  closing identity; a changed form, top weights 2 and 4, a block sum with a changed form, $a$ as the form of
+  closing identity; a changed form, R0_Xi with a term $\omega_Fa^3$ of top weight added (M152's `--mutate-row`),
+  top weights 2 and 4, a block sum with a changed form, $a$ as the form of
   $tt^{-1}a+a$, and any form for $tt^{-1}-1$ are rejected.
 - `CertPlace_witness_regular`: `dreg_a5f03b8f_first.json`: the lowest coefficients of Da, Dv (order 0) and Q (order 1),
   the closing identity and the four field checks are accepted; a changed coefficient, Q read one order too high, and
@@ -123,8 +124,9 @@ Data from `lean/gen/cert_place.py`, which pins every input by sha256; all checks
 - `CertPlace_witness_curve`: `curve_ii_full.json`, $D(a)-D_a$ with $t$ cut at $p^{10}$: orders $-1$ (zero) and $0$
   (the stored $x_0^2+x_1-h_F$) are accepted; a changed coefficient, and the same request with $t$ cut at $p^1$ (order 0
   beyond the computed precision), are rejected.
-- `CertPlace_witness_clearing`: `alt1_R2_sqrt_finite_W0p1.json`: R0_Xi (no clearing) and C3 $=-cdt\,(D(u)-D_u)$ are
-  accepted; a changed coefficient and C3 without the factor $c$ are rejected.
+- `CertPlace_witness_clearing`: `alt1_R2_sqrt_finite_W0p1.json`: R0_Xi (no clearing), R1_W12 (cleared by $t$) and
+  C3 $=-cdt\,(D(u)-D_u)$ are accepted; a changed coefficient, R1_W12 without the factor $t$ and C3 without the factor
+  $c$ are rejected.
 
 ## Not stated here
 

@@ -36,13 +36,25 @@ def Poly.times (ps : Pairs) (q : Poly) : ℕ → Poly → Option Poly
   | 0, acc => some acc
   | e+1, acc => do q.times ps e (← acc.mul ps q)
 
-/-- Substitute one fixed image per digit and collect Laurent coefficients before testing
-which inverse letters survive. All products of monomial codes are guarded. -/
-def Poly.substitute (n : ℕ) (ps : Pairs) (image : ℕ → Poly) (p : Poly) : Option Poly :=
-  p.num.foldlM (fun acc (c,m) => do
-    let t ← (List.range n).foldlM (fun a j => (image j).times ps (digit m j) a)
-      (Poly.mk [(c,0)] p.den)
-    return acc.add t) .zero
+/-- One round of a balanced sum: neighbours are added in pairs. -/
+def Poly.pairUp : List Poly → List Poly
+  | p :: q :: rest => p.add q :: Poly.pairUp rest
+  | ps => ps
+
+/-- `k` rounds of `pairUp`, then the rest added in a row: with `k` the length, a balanced sum. -/
+def Poly.sumRounds : ℕ → List Poly → Poly
+  | 0, ps => ps.foldr Poly.add .zero
+  | k + 1, ps => match ps with
+    | [] => .zero
+    | [p] => p
+    | ps => Poly.sumRounds k (Poly.pairUp ps)
+
+/-- Substitute `image j` for every letter `j < n` term by term, normalizing every product, and add the
+images of the terms in a balanced sum. Every product of monomial codes is guarded. -/
+def Poly.substitute (n : ℕ) (ps : Pairs) (image : ℕ → Poly) (p : Poly) : Option Poly := do
+  let ts ← Branch.collect (fun (t : ℤ × ℕ) =>
+    (List.range n).foldlM (fun a j => (image j).times ps (digit t.2 j) a) (Poly.mk [(t.1, 0)] p.den)) p.num
+  return Poly.sumRounds ts.length ts
 
 /-- A clearing: the source `B` in the true jets, the powers of `c, d, t`, the scale `scaleNum / scaleDen`
 and the result `C` in the twisted jets. -/
