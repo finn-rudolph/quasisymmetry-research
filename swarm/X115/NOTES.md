@@ -1,0 +1,3 @@
+STATUS 17:25 | now: DR₁ pilot passed in 12.39 s, peak RSS 2,275,124 KiB | since last: 512 input terms, 32,145 products, 5,263 output terms kernel-checked | next: use measured cost to size full certificates
+
+The pilot takes the first 512 of the 2,902 frozen R₁ numerator terms in packed-code order. It uses M169's frozen field components and checks a separately stored derivative. Python also rejects a one-coefficient perturbation. Run `SW_CORES=0-3 swarm/sw run X115 lean/gen/cert_a_derivatives.py`, then `SW_CORES=0-3 SW_MEM_GB=4 /usr/bin/time -f '%e %M' swarm/sw lean X115 lake lean scratch/X115pilot.lean`. The timing includes imports, elaborating both lists, and the kernel proof. The sandbox reports its enclosing 4096 MB cap. No inbox file at this update.
