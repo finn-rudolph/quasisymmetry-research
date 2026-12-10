@@ -98,18 +98,18 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     NZeroC3D123N560Accept) PASSED, 7.3 / 6.9 / 6.9 GB each alone (OUT 16ccc47): X106's merge check needs SW_MEM_GB >= 8
     with few lanes running, or runs on the cluster.
     Cluster worktrees `lean_X106` (f9956642), `lean_X106b` (8ebdf705); branch X106 on origin.
-  - X110 (K5: `TCoreOfParts.proof`, `TCore.proof`) cores 0-3, 3 GB, from 15:57, 2 h (stop about 18:12).
+  - X111 (K4a: surface leaves, `NoSurfaceOfLeaves`, `NoSurface`) cores 0-3, 3 GB, from 16:08, 4 h (stop about 20:23).
   - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24). URGENT 15:12: M152 §1's proof of clause E
     bounds Dw/w only after bounding Dε/ε for a general unit (incomplete as written); X109 closes it with a chosen
     uniformizer (Hensel lift), frozen statements unchanged. The user (10 Dec): do not mark b3997828 disputed; when
     X109 ends, run a proof referee (Opus, `rules/lean/PROOF_REFEREE.md`) even if the check passes, to assess the
     gap and its closing and to check that the Lean statements are really the graph statement b3997828.
-  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X105 (`TCoreOfParts`, statement;
+  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), K4a, K4b, K3, CA (pilot first), K2b (after D1), S2; M176-a (research: brief writer). All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), K4b, K3, CA (pilot first), K2b (after D1), S2; M176-a (research: brief writer). Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
