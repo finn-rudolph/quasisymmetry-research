@@ -116,6 +116,9 @@ A statement missing a hypothesis still compiles and silently means something els
   coefficients too, in M169's frozen `checkSum` and `CertBranch`: A1 with every coefficient times 2^64 takes 167 s
   instead of 4.7 s (`swarm/M173/REVIEW.md`; today's frozen data are clean). Lint new data for integers ≥ 2^64 or with
   large powers of 2 (`swarm/M173/review/lint64.py`), chunk, and time one real step before planning a proof.
+- **Resultants from sympy:** sympy's `resultant(f, g)` has the opposite sign to Mathlib's `Polynomial.resultant`
+  when `deg f < deg g` and both degrees are odd (M177 REVIEW, `swarm/M177/review/sympy_sign_survey.txt`). A generator
+  computes resultants from the Sylvester determinant in Mathlib's layout, or with flint, never with sympy's `resultant`.
 
 ## Running Lean
 
