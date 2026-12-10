@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 19:39.
+10:26 on 272597c. Written 9 Dec 19:47.
 
 ## Aim of round 19
 
@@ -31,10 +31,11 @@ independent lanes never get it.
   - X97 C2: reviewed (all FAITHFUL), merged, frozen; notes for its proof lane in its review.
 - **M176** REVIEWED (Lemmas T, L, A, I accepted; b400eeac's place form accepted in outline, pending cell (ii) for
   germs: candidate M176-a).
-- **X98 and X99** stopped 19:35 by Astra's usage limit; CONTINUED on Opus subagents (the user, 9 Dec) from 19:40 in
-  the same worktrees: X98 1.5 h, cores 0-3, 4 GB (statements committed; witness, check, result.md left); X99 3 h,
-  cores 4-7, 2 GB. Agent IDs in `swarm/.state/<ID>.agent`; their ends notify me. Then: X98's referee (light, plus
-  careful for IsGerm and PlaceLeaf), X99's (light).
+- **X98** ENDED 19:48 (all statements, both witnesses proved, check PASS); its referee (Opus, careful for IsGerm
+  and PlaceLeaf, light for the rest) RUNNING from 19:47, cores 0-3, 4 GB, worktree `~/Code/mhd_wt/X98`; its end
+  notifies me. Then: I apply its edits (a referee's writes outside REVIEW are refused), it checks them, merge, freeze.
+- **X99** (checkers, kinds 10, 11) continued on Opus from 19:40, 3 h, cores 4-7, 2 GB, same worktree; its end
+  notifies me. Then its light referee.
 - **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
   user wants it on Opus) RUNNING from 19:25, 3 h, Opus subagent, cores 8-11, 3 GB, worktree `~/Code/mhd_wt/M177`;
   agent ID in `swarm/.state/M177.agent` (its end notifies me).
@@ -108,8 +109,9 @@ independent lanes never get it.
   `CODEX_RULES=rules/lean/<STATEMENT|PROOF>_LANE.md CODEX_WORKTREE=$HOME/Code/mhd_wt/<ID> CODEX_MEM_GB=6 CODEX_HOURS=<h> setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> 3 >/dev/null 2>&1 & disown`
   Usage: the `turn.completed` line of `swarm/.state/codex_<ID>.jsonl`.
 - Lean referee: Opus agent, `rules/lean/STATEMENT_REFEREE_{LIGHT,CAREFUL}.md`, in the lane's worktree with its cores
-  and `SW_MEM_GB=5`; no commit; writes only `swarm/<ID>/REVIEW.md` and `swarm/<ID>/review/`. Edits, then one short
-  re-check pass over the diff.
+  and `SW_MEM_GB=5`; no commit; writes only `swarm/<ID>/REVIEW.md` and `swarm/<ID>/review/` (its
+  writes elsewhere are refused, even with the user's go relayed: 9 Dec). I apply its edits exactly (the user's go,
+  9 Dec), then the referee checks my diff (one short pass).
 - Merge: only when `lean/check.sh` passes and no frozen file changed; then check on swarm. Freeze on FAITHFUL
   (ORCH.md; (N) only with the user's go; today I asked for every freeze: an open question to the user): the sha256
   of each file into its row, "frozen <date>, swarm/<ID>/REVIEW.md"; check; remove the worktree.
