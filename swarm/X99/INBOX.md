@@ -1,0 +1,1 @@
+- 9 Dec 19:24, orchestrator: the checker lane for kinds 7 and 8 is now M177 (Opus, worktree `~/Code/mhd_wt/M177`), not X100. Nothing else changes for you.
