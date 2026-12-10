@@ -233,3 +233,11 @@ M176 item), so E2-E4 may wait for them.
 `back_translation.md` (blind, 19:50); `blind/` (packet); `check.txt`, `check_time.txt`; `isgerm_witness_rebuild.txt`,
 `isgerm_witness_rebuild_time.txt`; `axioms.lean`, `axioms.txt`; `control.lean`, `control.txt` (instances of
 F′ = `FunctionField I`, `toExt` of scalars, universe of G1/G2); `regen_germ_orbit.py`, `regen_germ_orbit.txt`.
+
+## Addendum, 9 Dec 2026 20:02 (the applied edits, commit c4ec94f)
+
+**FAITHFUL.** `git diff b80fb97 c4ec94f -- lean/` changes exactly four files, docstring lines only: E1
+(`IsGerm.lean`) and E4 (`GermTypeIIFirst.lean`) are my text verbatim; E2 (`PlaceLeaf.lean`) and E3
+(`PlaceShiftTX.lean`) are my text verbatim with one line break inserted (before "and `swarm/M176/REVIEW.md`" and
+before "`swarm/M176/b400eeac_place.md` §2)."). No Lean code, register row or other file under `lean/` changed; every
+edited line is at most 120 characters; the committed `REVIEW.md` and `review/` are identical to mine.
