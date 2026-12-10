@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.LaurentSeries
 
 namespace QS.TStar
 
-/-- M176, `b400eeac_place.md` §4. A formal germ at t = 0 evaluates the four-row
+/-- M176, `b400eeac_place.md` §4 (the place form of [b400eeac]). A formal germ at t = 0 evaluates the four-row
 differential ideal to zero and carries D to the nonzero vector field V d/dτ. -/
 def IsGerm {K : Type*} [Field K] [Algebra ℂ K] (k : Constants ℂ)
     (ψ : ChartRing →ₐ[ℂ] LaurentSeries K) (V : LaurentSeries K) : Prop :=

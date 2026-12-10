@@ -9,7 +9,7 @@ namespace QS
 
 open TStar
 
-/-- `swarm/M176/b400eeac_place.md` §§5–6, Lemmas A and I (`swarm/M176/K4_sheet.md` §2.3, G2).
+/-- `swarm/M176/b400eeac_place.md` §§5–6, Lemmas A and I (`swarm/M176/K4_sheet.md` §2.3, G2; [58f63063] (ii)).
 The constant coefficient X of the bounded centre in a type-(ii) germ satisfies 2X² = h_F. -/
 def GermTypeIIFirst : Prop :=
   ∀ k : Constants ℂ,

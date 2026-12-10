@@ -8,7 +8,8 @@ namespace QS
 
 open TStar
 
-/-- `swarm/M176/K4_sheet.md` §2.1, Lemma T (`swarm/M176/b400eeac_place.md` §2).
+/-- `swarm/M176/K4_sheet.md` §2.1, Lemma T ([b3997828] as proposed in M176 REVIEW §3;
+`swarm/M176/b400eeac_place.md` §2).
 Over the generic point of t = 0 in the (t,x)-plane, the exact shift is the smaller
 of the values of ℓ and Dx. Strict inequality on the ℓ side gives transversality.
 In the other order the residue derivation acts nontrivially on the residue of x. -/

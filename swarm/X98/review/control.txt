@@ -1,0 +1,6 @@
+GermCellII : Prop
+GermTypeIIFirst : Prop
+@IsGerm : {K : Type u_1} →
+  [inst : Field K] → [inst_1 : Algebra ℂ K] → Constants ℂ → (ChartRing →ₐ[ℂ] LaurentSeries K) → LaurentSeries K → Prop
+GermCellII : Prop
+GermTypeIIFirst : Prop

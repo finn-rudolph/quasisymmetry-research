@@ -9,7 +9,8 @@ namespace QS
 
 open TStar
 
-/-- `swarm/M176/b400eeac_place.md` §3, Lemma L, and `swarm/M176/REVIEW.md` §2 item 2.
+/-- `swarm/M176/b400eeac_place.md` §3, Lemma L (clause L of [b3997828] as proposed in M176 REVIEW §3),
+and `swarm/M176/REVIEW.md` §2 item 2.
 A transversal valuation trivial on ℂ embeds the differential field into Laurent series over
 its residue field, preserving order, reduction and the chosen parameter. -/
 def PlaceLeaf : Prop :=
