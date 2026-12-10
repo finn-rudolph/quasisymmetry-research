@@ -1,0 +1,3 @@
+STATUS 17:10 | now: designing the C5 rank and M148 C4 checks | since last: read the proof consumers and adjacent lanes | next: write English statements and generate source witnesses
+
+M165 n0.tex, branch-points lemma, uses C5 for an upper bound that survives every specialization, including vanishing generic pivots. C4 gives the opposite inequality at the closed fibre. X112's working files already assemble radial depths by finite checks on the frozen seeds and field and infer norm orders from factor coefficients. X103's residual-series lemmas reduce the hierarchy to finite polynomial comparisons. M148 Prop. 3 still uses both C4 irreducibilities in the remaining position-surface case.
