@@ -8,7 +8,7 @@ public section
 namespace QS.Cert
 open ModArith
 
-private theorem detLoop_sound {M : ℕ} (hm : 0 < M) (n F C : ℕ) (rows : List (List ℕ))
+theorem detLoop_sound {M : ℕ} (hm : 0 < M) (n F C : ℕ) (rows : List (List ℕ))
     (hs : rows.length = n) (hb : ∀ row ∈ rows, row.length = n ∧ ∀ v ∈ row, v < M)
     (R : ZMod M) (hinv : R * F = C * (denseMat M n rows).det) {Fo V : ℕ}
     (hr : detLoop M n F C rows = some (Fo,V)) : R * Fo = V := by

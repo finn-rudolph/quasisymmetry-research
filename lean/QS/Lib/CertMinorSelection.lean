@@ -9,10 +9,10 @@ public section
 namespace QS.Cert
 open ModArith
 
-private def ascending (xs : List ℕ) (b : ℕ) : ℕ → Bool :=
+@[expose] def ascending (xs : List ℕ) (b : ℕ) : ℕ → Bool :=
   List.rec (fun _ => true) (fun x _ r lo => Nat.ble lo x && Nat.blt x b && r (x+1)) xs
 
-private theorem ascending_spec (b lo : ℕ) (xs : List ℕ) (h : ascending xs b lo = true) :
+theorem ascending_spec (b lo : ℕ) (xs : List ℕ) (h : ascending xs b lo = true) :
     xs.Pairwise (· < ·) ∧ ∀ x ∈ xs, lo ≤ x ∧ x < b := by
   induction xs generalizing lo with
   | nil => simp
