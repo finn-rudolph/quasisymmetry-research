@@ -99,7 +99,7 @@ theorem coeffDerivative_spec (δ : Derivation ℂ F F) (x : ℕ → F)
     (term := fun t : Option Poly × ℕ => term t.2) (by decide : 0 < Poly.zero.den) h
   have hs : (ds.zipIdx.map fun t => term t.2).sum = δ (p.value x) := by
     rw [show (ds.zipIdx.map fun t => term t.2) = (ds.zipIdx.map Prod.snd).map term by rw [List.map_map]; rfl, List.zipIdx_map_snd, ← List.range_eq_range']
-    exact poly_chain δ x _ hdx p 
+    exact poly_chain δ x _ hdx p
   rw [value_zero, zero_add, hs] at hf
   apply hf
   rintro ⟨im,j⟩ hj a b ha hb

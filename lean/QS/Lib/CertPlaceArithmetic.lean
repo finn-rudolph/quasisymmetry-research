@@ -29,7 +29,7 @@ theorem mono_cancelCode {A : Type*} [CommMonoid A] (x : ℕ → A) (ps : Pairs)
   | cons ij ps ih =>
     obtain ⟨i,j⟩ := ij
     let k := min (digit m i) (digit m j)
-    have hi : k ≤ digit m i := min_le_left .. 
+    have hi : k ≤ digit m i := min_le_left ..
     have hj : k ≤ digit (m - k * 256^i) j := by
       rw [digit_remove hi, ite_eq_right (Ne.symm (hd _ List.mem_cons_self))]
       exact min_le_right ..

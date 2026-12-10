@@ -27,7 +27,7 @@ theorem integral_without_inverses (ν : AddValuation F (WithTop ℤ)) (hp : TSta
     0 ≤ ν (p.value (scopedLetters n x)) := by
   rw [← qeval_eq_value, Poly.qeval, ν.map_mul]
   apply add_nonneg (rat_integral ν hp _) _
-  generalize he : p.num = ts at *
+  generalize p.num = ts at *
   induction ts with
   | nil => simp
   | cons t ts ih =>
@@ -38,13 +38,13 @@ theorem integral_without_inverses (ν : AddValuation F (WithTop ℤ)) (hp : TSta
       apply mono_integral
       intro j hj
       by_cases hn : j < n
-      · simp only [scopedLetters,hn, dite_true, ite_true]
+      · simp only [scopedLetters,hn, ite_true]
         apply hx j hn
         rintro hm
         obtain ⟨u,hu,rfl⟩ := List.mem_map.mp hm
         exact hj (hf _ List.mem_cons_self _ hu)
       · simp [scopedLetters,hn]
-    · exact ih (fun u hu => hf _ (.tail _ hu)) (by rfl)
+    · exact ih (fun u hu => hf _ (.tail _ hu))
 
 private theorem shift_congr (ν : AddValuation F (WithTop ℤ)) (T : F) (hT : T ≠ 0)
     (hpos : 0 < ν T) (x : ℕ → F) (m : ℤ) (ts : Terms)

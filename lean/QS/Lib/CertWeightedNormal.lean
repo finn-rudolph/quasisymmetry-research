@@ -17,7 +17,7 @@ private theorem digit_step (m a b i : ℕ) (hab : a ≠ b) :
     digit (cancelStep m a b) i = if i = a then digit m i - digit m b
       else if i = b then digit m i - digit m a else digit m i := by
   let k := min (digit m a) (digit m b)
-  have ha : k ≤ digit m a := min_le_left .. 
+  have ha : k ≤ digit m a := min_le_left ..
   have hb : k ≤ digit (m - k*256^a) b := by
     rw [digit_remove ha, ite_eq_right hab.symm]
     exact min_le_right ..
