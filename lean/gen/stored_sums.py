@@ -213,7 +213,11 @@ def centre():
         assert not rem
         per_line.append((k,[(one,norms[k]),(-w,q),(-(norms[k]-f)/(u-r*v),u-r*v)]))
         qs[k.replace("N","q")]=q
-    borrowed={key:norm_refs[key] for p in (norms["N30"],norms["N41"]) if (key:=tuple(packed(p)[1]))}
+    borrowed={}
+    for k in ("N30","N41"):
+        key=tuple(packed(norms[k])[1])
+        assert key
+        borrowed[key]=norm_refs[key]
     write_sums(mods,"M164LineDivision",per_line,CTX.names(),"M164 G_cert step 4, step 3 norms in (w, u-rv) with quotients q30 and q41 on the line",
                imports=["QS.Data.M164Norms"],borrowed=borrowed,aliases=qs)
     A=parts["W30"][0]

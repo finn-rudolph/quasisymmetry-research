@@ -1,6 +1,7 @@
 """Emit D1 modules with input provenance and keep their own register entries reproducible."""
 from hashlib import sha256
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[2]
 LEAN = ROOT / "lean"
@@ -18,13 +19,13 @@ def graph_doc(name, body):
     """Identify the frozen consumer in the acceptance proposition's docstring."""
     for prefix, node in (("NZero", "fa81b4a3"), ("M164", "0e11e0c0"),
                          ("M152StaticM148", "5d4db2d5"), ("M152StaticM146", "58f63063"),
-                         ("M152Dreg", "a5f03b8f"), ("M152", "c398917b"), ("M155", "c398917b")):
+                         ("M152Dreg", "a5f03b8f 0d12eb98"), ("M152", "c398917b"), ("M155", "c398917b")):
         if name.startswith(prefix):
             start, sep, decl = body.rpartition("/-- ")
             if not sep or f"def {name} : Prop" not in decl:
                 raise ValueError(f"missing statement docstring for {name}")
-            tag = f"[{node}] "
-            return start + sep + (decl if decl.startswith(tag) else tag + decl)
+            tag = "".join(f"[{n}] " for n in node.split())
+            return start + sep + tag + re.sub(r"^(?:\[[0-9a-f]{8}\] )+", "", decl)
     raise ValueError(f"no graph consumer for {name}")
 
 
