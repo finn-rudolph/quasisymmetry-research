@@ -22,9 +22,8 @@ theorem oneLetterPoly_map {R : Type} [CommRing R] {q : CPoly} (hs : Branch.inSco
   | cons t q ih =>
     have ht := hb t List.mem_cons_self
     have hmono := mono_eq_prod_of_lt (fun _ => (X : Polynomial R)) (N := 1) (by simpa using ht : t.2 < 256^1)
-    simp only [oneLetterPoly, List.map_cons, List.sum_cons, Polynomial.map_add, map_monomial]
-    rw [← show _ = (q.map fun t => Polynomial.monomial t.2 t.1).sum from (rfl : oneLetterPoly q = _),
-      ih (fun u hu => hb u (.tail _ hu)), eval_cons, hmono]
+    change (monomial t.2 t.1 + oneLetterPoly q).map (Int.castRingHom R) = _
+    rw [Polynomial.map_add, map_monomial, ih (fun u hu => hb u (.tail _ hu)), eval_cons, hmono]
     simp [digit_zero, Nat.mod_eq_of_lt ht, ← C_mul_X_pow_eq_monomial]
 
 theorem oneLetterPoly_evalAt {q : CPoly} (hs : Branch.inScope 1 q = true) (a : ℕ) :
