@@ -1,6 +1,7 @@
 """Materialize the individual frozen polynomial operations in mixed M152/M155 transcripts.
 
 SW_CORES=12-15 SW_MEM_GB=6 swarm/sw run X106 lean/gen/stored_transitions.py
+The default reproduces the published R1 finite data. Pass a certificate stem to select a different transcript.
 Each pivot uses its actual defining equation and compares every substituted equation and
 guard to the source output, including stripping by named units. Elimination steps use the
 separate CertElim files. Formal exponent/semigroup arguments are outside these checks.
@@ -41,7 +42,7 @@ class Group:
         return n
     def add(self,label,body):
         n="step"+str(len(self.tests))
-        self.docs.append(f"-- {label}\ndef {n} : Bool :=\n  "+body)
+        self.docs.append(f"-- {label.rstrip()}\ndef {n} : Bool :=\n  "+body)
         self.tests.append(n)
     def save(self,src):
         ns="QS.Cert.Data."+self.mod
@@ -187,7 +188,7 @@ def transfer(out,ck,st,eq,hyps,label):
         if x not in local: local[x]=(ck.gen[x],None)
         ws={k:Fraction(t) for k,t in st["weights"].items()}
         for h,iv in local.values():
-            w={sum(ws.get(v,0)*k for v,k in zip(names,e,strict=True)) for e,_ in h.terms()}
+            w={sum(ws.get(v,0)*int(k) for v,k in zip(names,e,strict=True)) for e,_ in h.terms()}
             assert len(w)==1
             weight=-w.pop()
             if iv in ws: assert ws[iv]==weight
@@ -228,6 +229,8 @@ def convert(source):
             env=frame.f_locals
             st=env["st"]
             op=st["op"]
+            if op=="divide" and st["eq"] in ("RUY3PY34","RUY3PY45"):
+                return line  # stored_univ.py checks the high-degree divisions in form 7b.
             if op in kinds:
                 family=kinds[op]
                 if family not in groups: groups[family]=Group(base+family,mods)
@@ -247,9 +250,11 @@ def convert(source):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("names",nargs="*")
+    ap.add_argument("names",nargs="*",default=["alt1_R1_finite"])
     args=ap.parse_args()
     paths=[*(ROOT/"swarm/M152/cert").glob("curve*.json"),*(ROOT/"swarm/M155/cert").glob("*first_exponent.json"),
            ROOT/"swarm/M155/cert/alt1_R1_finite.json"]
-    for p in paths:
-        if not args.names or p.stem in args.names: convert(p)
+    by_name={p.stem:p for p in paths}
+    for name in args.names:
+        if name not in by_name: ap.error("unknown transcript: "+name)
+        convert(by_name[name])
