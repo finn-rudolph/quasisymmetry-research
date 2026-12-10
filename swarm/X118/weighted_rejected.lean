@@ -9,6 +9,9 @@ import QS.Statements.M152StaticM148Prop3Side1W2Weights
 import QS.Statements.M152StaticM148Prop3Side2W2Weights
 import QS.Statements.M152StaticM14664ScalingWeights
 
+/-! Run against archived certificate source 5f535a9. These 26 equalities record the
+kernel's rejection of the original band export. The regenerated export is at 64004e6. -/
+
 namespace QS
 
 example : Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop3Side1W1WeightsL0.cert = false := by decide +kernel

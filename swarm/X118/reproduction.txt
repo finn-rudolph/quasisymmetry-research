@@ -1,0 +1,14 @@
+At Lean source 64004e6, the following sequential generator commands completed
+successfully on cores 8-11 with SW_MEM_GB=4 and the hash-verified X89 row cache.
+
+swarm/sw run X118 lean/gen/stored_rows.py
+swarm/sw run X118 lean/gen/stored_sums.py
+swarm/sw run X118 lean/gen/stored_vertex.py
+swarm/sw run X118 lean/gen/stored_static.py
+swarm/sw run X118 lean/gen/stored_weighted.py
+swarm/sw run X118 lean/gen/stored_elim.py --family M164 --only-step M164EliminantGCD
+swarm/sw run X118 lean/gen/stored_io.py
+git diff --exit-code 64004e6 -- lean
+
+The diff exited 0, including the register. The final emitter refreshes just
+the graph annotations for the families that retained their original data.

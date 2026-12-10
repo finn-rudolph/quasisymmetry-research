@@ -1,4 +1,4 @@
-STATUS 18:28 | MEMORY: CLUSTER CHECK 64004e6 QS.Proofs.M152StaticM148Prop2Weights and QS.Proofs.M152StaticM14664ScalingWeights, then full check | now: completing local acceptance coverage | since last: all six corrected Prop 3 weights passed; both named positive proofs reached 4 GiB | next: additional small inherited checks, full-check handoff
+STATUS 18:37 | MEMORY: full check 64004e6 job 32568606 | now: testing whether the two large weights can be checked in their existing blocks | since last: reviewed generators reproduced the Lean tree byte-for-byte; all 410 data hashes and 58 source hashes verified | next: current-artifact catalogue and remaining small cases
 
 Core block 8–11. SW_MEM_GB=4 LEAN_NUM_THREADS=1. The verified X89 row cache is in scratch/X106/rows. No static Prop. 3 case needed the fallback. Both E7 checks import the actual C2 multipliers and all 14 C3 generators at their respective position. The gcd statement includes both scale/degree checks and the nonzero low-degree remainder.
 
@@ -13,3 +13,7 @@ M152CurveIiAlt2SeriesFieldUAccept was killed with status 137 and the cgroup reco
 18:24. Kernel checked all 26 negative equalities at 5f535a9. The converter now verifies the assembled rational bands against M152's complete top form before writing. The source polynomials, expectations, chart weights and frozen checker did not change. All corrected data are in 64004e6. A full job on 6f6098a cannot pass all its weights; reuse its large artifacts and check the current commit. Additional measured workstation stops are listed in cluster/README.md.
 
 18:28. All six corrected Prop. 3 weight proofs passed in 17–23 seconds each in the 4 GiB scope. M148 Prop. 2 and M146 §6.4 had one cgroup OOM each. Their proof targets in cluster/README.md use the unchanged checker. For all eight charts, the pre-correction negative probe and source comparison cover every row.
+
+18:30. Read 18:29 inbox. Cluster job 32568606 supersedes 32556186 and reuses its cache. Keep the latter out of the current result counts. All eight static reductions and the four negative mutation controls passed again after the band correction. The row-2 charged C1 derivative also exceeded the workstation's 4 GiB cap.
+
+18:37. The final regeneration (reproduction.txt) produces no Lean diff against 64004e6. The updated audit includes the provenance headers of every stored acceptance and proof. The R2W21 clearing and first W0 exact division passed. R3H04 clearing, the Y45 grid, and the bounded-spin R2 R0_Xi window hit the cgroup cap. The optional split of a weight proof uses List.take_append_drop on the existing checkBand inputs, with the direct large check still assigned to the cluster.

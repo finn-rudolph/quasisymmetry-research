@@ -1,2 +1,2 @@
-Verified 894 register rows, 410 stored data outputs, 57 unique source hashes and all frozen hashes. Forbidden-source scan passed.
+Verified 894 register rows, 410 stored data outputs, 58 unique source hashes and all frozen hashes. Forbidden-source scan passed.
 Vacuity guard rejected zero, self-cancellation and repeated cancelling products.

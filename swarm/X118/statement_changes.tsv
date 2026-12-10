@@ -52,29 +52,29 @@ M152ElimgStep2Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0
 M152Elimr0Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0=0 step r0
 M152Elimr1Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0=0 step r1
 M152StaticM14664ScalingClosings	docstring	E8, graph id only	swarm/M152/cert/static_M146_6.4_scaling.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
-M152StaticM14664ScalingReductionAccept	docstring	E8, graph id only	static_M146_6.4_scaling.json static reduction from its checked weighted forms
-M152StaticM14664ScalingWeights	docstring	E8, graph id only	static_M146_6.4_scaling.json
+M152StaticM14664ScalingReductionAccept	docstring	E8, same root-form numerators; imported weighted blocks regenerated	static_M146_6.4_scaling.json static reduction from its checked weighted forms
+M152StaticM14664ScalingWeights	docstring	weighted export correction, original M152 top bands on every source row	static_M146_6.4_scaling.json
 M152StaticM148Prop2Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
-M152StaticM148Prop2ReductionAccept	docstring	E8, graph id only	static_M148_prop2.json static reduction from its checked weighted forms
-M152StaticM148Prop2Weights	docstring	E8, graph id only	static_M148_prop2.json
+M152StaticM148Prop2ReductionAccept	docstring	E8, same root-form numerators; imported weighted blocks regenerated	static_M148_prop2.json static reduction from its checked weighted forms
+M152StaticM148Prop2Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop2.json
 M152StaticM148Prop3Side1W1Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side1_w1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
 M152StaticM148Prop3Side1W1ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side1_w1.json static reduction from its checked weighted forms
-M152StaticM148Prop3Side1W1Weights	docstring	E8, graph id only	static_M148_prop3_side1_w1.json
+M152StaticM148Prop3Side1W1Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side1_w1.json
 M152StaticM148Prop3Side1W2Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side1_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
 M152StaticM148Prop3Side1W2ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side1_w2.json static reduction from its checked weighted forms
-M152StaticM148Prop3Side1W2Weights	docstring	E8, graph id only	static_M148_prop3_side1_w2.json
+M152StaticM148Prop3Side1W2Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side1_w2.json
 M152StaticM148Prop3Side1W3Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side1_w3.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
 M152StaticM148Prop3Side1W3ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side1_w3.json static reduction from its checked weighted forms
-M152StaticM148Prop3Side1W3Weights	docstring	E8, graph id only	static_M148_prop3_side1_w3.json
+M152StaticM148Prop3Side1W3Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side1_w3.json
 M152StaticM148Prop3Side2W1Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side2_w1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
 M152StaticM148Prop3Side2W1ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side2_w1.json static reduction from its checked weighted forms
-M152StaticM148Prop3Side2W1Weights	docstring	E8, graph id only	static_M148_prop3_side2_w1.json
+M152StaticM148Prop3Side2W1Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side2_w1.json
 M152StaticM148Prop3Side2W2Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side2_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
 M152StaticM148Prop3Side2W2ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side2_w2.json static reduction from its checked weighted forms
-M152StaticM148Prop3Side2W2Weights	docstring	E8, graph id only	static_M148_prop3_side2_w2.json
+M152StaticM148Prop3Side2W2Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side2_w2.json
 M152StaticM148Prop3Side2W3Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side2_w3.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
 M152StaticM148Prop3Side2W3ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side2_w3.json static reduction from its checked weighted forms
-M152StaticM148Prop3Side2W3Weights	docstring	E8, graph id only	static_M148_prop3_side2_w3.json
+M152StaticM148Prop3Side2W3Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side2_w3.json
 M155Alt1R1FiniteClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R1_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
 M155Alt1R1FiniteDivisionsAccept	docstring	E8, graph id only	alt1_R1_finite.json Divisions
 M155Alt1R1FiniteLinearAccept	docstring	E8, graph id only	alt1_R1_finite.json Linear

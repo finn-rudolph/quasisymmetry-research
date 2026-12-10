@@ -78,12 +78,16 @@ def audit():
         if path.parent.name == "Data":
             own_data += 1
             assert "output sha256 "+digest(path) in entry, path
-            hashes = re.findall(r"^-- sha256 (.*) ([a-f0-9]{64})$",path.read_text(),re.M)
+        generated=[path] if path.parent.name=="Data" else []
+        if path.parent.name=="Statements":
+            generated=[path,LEAN/"QS/Proofs"/path.name]
+        for module in generated:
+            hashes = re.findall(r"^-- sha256 (.*) ([a-f0-9]{64})$",module.read_text(),re.M)
             assert hashes, path
             for name, value in hashes:
                 assert digest(ROOT/name) == value, name
                 sources.add(name)
-        elif path.parent.name == "Statements":
+        if path.parent.name == "Statements":
             assert graph_doc(path.stem,path.read_text()) == path.read_text(), path
             before = old(path)
             category = ("new" if before is None else
