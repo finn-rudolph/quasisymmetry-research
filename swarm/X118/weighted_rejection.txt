@@ -1,0 +1,9 @@
+error: QS/Proofs/M152StaticM148Prop3Side1W1Weights.lean:13:110: Tactic `decide` proved that the proposition
+  Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop3Side1W1WeightsL0.cert = true
+is false
+error: QS/Proofs/M152StaticM148Prop3Side1W1Weights.lean:15:110: Tactic `decide` proved that the proposition
+  Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop3Side1W1WeightsL1.cert = true
+is false
+error: QS/Proofs/M152StaticM148Prop3Side1W1Weights.lean:17:109: Tactic `decide` proved that the proposition
+  Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop3Side1W1WeightsX.cert = true
+is false

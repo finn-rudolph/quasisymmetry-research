@@ -1,0 +1,27 @@
+row	stored band terms	M152 top terms	X106 comparison	comparison with integer degree
+M152StaticM14664ScalingWeights.L0	0	2	fmpz(3) == Fraction(3,1): False	True
+M152StaticM14664ScalingWeights.L3	0	4	fmpz(4) == Fraction(4,1): False	True
+M152StaticM14664ScalingWeights.L4	0	4	fmpz(6) == Fraction(6,1): False	True
+M152StaticM14664ScalingWeights.L5	0	4	fmpz(8) == Fraction(8,1): False	True
+M152StaticM14664ScalingWeights.L6	0	4	fmpz(10) == Fraction(10,1): False	True
+M152StaticM14664ScalingWeights.L7	0	4	fmpz(12) == Fraction(12,1): False	True
+M152StaticM148Prop2Weights.T3	0	11	fmpz(10) == Fraction(10,1): False	True
+M152StaticM148Prop2Weights.T5	0	11	fmpz(10) == Fraction(10,1): False	True
+M152StaticM148Prop3Side1W1Weights.L0	0	5	fmpz(6) == Fraction(6,1): False	True
+M152StaticM148Prop3Side1W1Weights.L1	0	5	fmpz(8) == Fraction(8,1): False	True
+M152StaticM148Prop3Side1W1Weights.X	0	8	fmpz(11) == Fraction(11,1): False	True
+M152StaticM148Prop3Side1W2Weights.L0	0	4	fmpz(10) == Fraction(10,1): False	True
+M152StaticM148Prop3Side1W2Weights.L1	0	4	fmpz(13) == Fraction(13,1): False	True
+M152StaticM148Prop3Side1W2Weights.X	0	6	fmpz(18) == Fraction(18,1): False	True
+M152StaticM148Prop3Side1W3Weights.L0	0	4	fmpz(14) == Fraction(14,1): False	True
+M152StaticM148Prop3Side1W3Weights.L1	0	4	fmpz(18) == Fraction(18,1): False	True
+M152StaticM148Prop3Side1W3Weights.X	0	6	fmpz(25) == Fraction(25,1): False	True
+M152StaticM148Prop3Side2W1Weights.L0	0	5	fmpz(6) == Fraction(6,1): False	True
+M152StaticM148Prop3Side2W1Weights.L1	0	5	fmpz(8) == Fraction(8,1): False	True
+M152StaticM148Prop3Side2W1Weights.X	0	8	fmpz(11) == Fraction(11,1): False	True
+M152StaticM148Prop3Side2W2Weights.L0	0	4	fmpz(10) == Fraction(10,1): False	True
+M152StaticM148Prop3Side2W2Weights.L1	0	4	fmpz(13) == Fraction(13,1): False	True
+M152StaticM148Prop3Side2W2Weights.X	0	6	fmpz(18) == Fraction(18,1): False	True
+M152StaticM148Prop3Side2W3Weights.L0	0	4	fmpz(14) == Fraction(14,1): False	True
+M152StaticM148Prop3Side2W3Weights.L1	0	4	fmpz(18) == Fraction(18,1): False	True
+M152StaticM148Prop3Side2W3Weights.X	0	6	fmpz(25) == Fraction(25,1): False	True
