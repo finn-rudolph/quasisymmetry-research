@@ -13,3 +13,5 @@ Request 1 core, 32 GiB, 1 hour. The data and target statement built on the works
 ## C3 order-560 minors
 
 Run each target individually, first `QS.Proofs.NZeroC3D135N560Accept`, then `QS.Proofs.NZeroC3D123N560Accept`, with the same command and resource request as above. The full 135 row tie built on the workstation in 408 seconds. Its direct form-8a kernel replay then exceeded 4 GiB after 36 seconds. Both cases have the same order and rectangular shape. A successful acceptance includes the independent row equality, homogeneity, dimensions, head and every segment.
+
+The separate step-3 target `QS.Proofs.M164NormsAccept` exhausted the same 4 GiB share after 43 seconds. Run individually with the same initial resource request.
