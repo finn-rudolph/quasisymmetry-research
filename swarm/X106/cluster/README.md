@@ -15,3 +15,18 @@ Request 1 core, 32 GiB, 1 hour. The data and target statement built on the works
 Run each target individually, first `QS.Proofs.NZeroC3D135N560Accept`, then `QS.Proofs.NZeroC3D123N560Accept`, with the same command and resource request as above. The full 135 row tie built on the workstation in 408 seconds. Its direct form-8a kernel replay then exceeded 4 GiB after 36 seconds. Both cases have the same order and rectangular shape. A successful acceptance includes the independent row equality, homogeneity, dimensions, head and every segment.
 
 The separate step-3 target `QS.Proofs.M164NormsAccept` exhausted the same 4 GiB share after 43 seconds. Run individually with the same initial resource request.
+
+## Returned runs
+
+The orchestrator recorded job 32549735 (commit f9956642) and job 32550352 (8ebdf705) as successful kernel replays. The largest single Lean processes were 7.3 GB for the R2 closing, 6.9 GB for each order-560 minor, and 4.7 GB for the M164 norms. The run logs are under `rounds/R20/cluster_out/X106_kernel_replays/` and `rounds/R20/cluster_out/X106_m164_norms/` on the swarm branch.
+
+## Full project check requested for merge
+
+Use the final X106 source commit recorded in `result.md` and the round's toolchain and Mathlib cache. Request one core and initially 32 GiB. Run the project entry point with one Lean thread.
+
+```sh
+cd lean
+LEAN_NUM_THREADS=1 ./check.sh
+```
+
+The workstation's 6 GiB allocation cannot rebuild the three largest already-verified targets. The full check also includes the previously unbuilt proof modules in `../swarm/X106/kernel_status.txt`. Record its exit code and the first failing or unfinished target. Peak memory and runtime for the full-grid M164 targets remain unmeasured.

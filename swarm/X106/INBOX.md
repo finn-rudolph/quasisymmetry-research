@@ -9,3 +9,5 @@
 12-10 15:32 orchestrator: your scope's cap is now 6 GB (this turn; about 11.6 GB free on the machine), so builds of the large modules one at a time (LEAN_NUM_THREADS=1) fit here too.
 
 12-10 15:49 orchestrator: cluster job 32549735 at your commit f9956642: all three replays PASS (real builds, no sorry). M155Alt1R2FiniteClosings 1 min 48 s, largest Lean process 7.3 GB; NZeroC3D135N560Accept 7 min 36 s, 6.9 GB; NZeroC3D123N560Accept 7 min, 6.9 GB (each alone, LEAN_NUM_THREADS=1; log rounds/R20/cluster_out/X106_kernel_replays/ on swarm). They exceed your 6 GB share: do not rebuild them locally; if you change them or their imports, ask for a cluster rerun (MEMORY: line). List them in result.md with these peaks so the merge check gets the memory.
+
+12-10 16:18 orchestrator: your full check runs on the cluster: job 32556186 at 6f6098a (pushed as branch X106), `LEAN_NUM_THREADS=1 ./check.sh`, 4 cores and 64 GB (four builds in parallel, room for the unmeasured M164 targets), 8 h. I write the result here, or into the merge if you have ended. If you commit Lean changes after 6f6098a, name the commit in your status line and I rerun.

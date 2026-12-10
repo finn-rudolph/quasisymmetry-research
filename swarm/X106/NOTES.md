@@ -1,4 +1,4 @@
-STATUS 15:50 | MEMORY: all six C3 acceptances complete; 560 peaks 6.9 GB, M155 R2 closing 7.3 GB, M164 norms 4.7 GB; merge check needs these cached or more RAM | now: mixed chart transfers and local replay inventory | since last: both cluster jobs passed | next: remaining kernel checks
+STATUS 16:14 | MEMORY: full lean/check.sh on 6f6098a33bf2 requested on cluster, initially 32 GiB and one Lean thread; verified peaks 6.9 GB for C3 order 560, 7.3 GB for M155 R2, 4.7 GB for M164 norms | now: closing under context limit | since last: 38 of 245 kernel acceptances passed, including both M165 vertices and both M164 specializations | next: merge check and unchecked targets in kernel_status.txt
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 
@@ -23,7 +23,7 @@ Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage
 | M164 G_cert, phi.txt, census8 row source | 2,5,6,7,13 | NoSurfaceAlgCentre; ThreefoldDominance | CertBranch/CertElim for identities, specialized resultants and coprimality. G_cert.txt records checks and hashes, not a stored unit lift. Generic specialization and irreducibility need mathematical arguments. |
 | M158 fan; M152 clause G and mixed regular residue-field series; X88 Hilbert, M145 PDE, M162/M165 order tables | 12; 10; 14,15,16 | CurvePoleCells; regular surface leaves; ThreefoldDimension; Hierarchy; RadialDepths/CollisionBoundaryOrders | no corresponding frozen formats in D1 |
 
-Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=4 on all Python runs; Lean reads the main worktree's core assignment. Intake inbox absent.
+Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=6 on current runs. The intake allocation was 4 GiB. Lean reads the main worktree's core assignment.
 
 14:59. Read 14:54 inbox (memory is not a design constraint). The first 560 and the M155 bounded-spin R2 terminal cofactor run exited 137 with a cgroup OOM event. On C3, keep the requested separate equality of the stored indices with the canonical shifted generators and direct form-8a segments. No longer pursuing the extra packing proof. The original four direct order-161/203 proofs passed shape, homogeneity, head and all segments before adding the explicit stored-row equality.
 
