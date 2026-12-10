@@ -1,0 +1,36 @@
+Blind packet: the files asked for, every project file they import, comments removed.
+
+Asked for:
+  QS/Defs/IsGerm.lean
+  QS/Statements/PlaceLeaf.lean
+  QS/Statements/IsGerm_witness.lean
+  QS/Statements/PlaceLeaf_witness.lean
+Project files (all):
+  QS/Data/TStar4.lean
+  QS/Defs/IsGerm.lean
+  QS/Defs/Places.lean
+  QS/Defs/TStarChart.lean
+  QS/Defs/TStarPrimes.lean
+  QS/Defs/TStarSystem.lean
+  QS/Defs/TStarTerms.lean
+  QS/Statements/IsGerm_witness.lean
+  QS/Statements/PlaceLeaf.lean
+  QS/Statements/PlaceLeaf_witness.lean
+Mathlib modules imported:
+  Mathlib.Algebra.Algebra.Rat
+  Mathlib.Algebra.Algebra.Tower
+  Mathlib.Algebra.BigOperators.Group.List.Basic
+  Mathlib.Algebra.MvPolynomial.Derivation
+  Mathlib.Basic.Complex.Basic
+  Mathlib.Data.Fin.VecNotation
+  Mathlib.RingTheory.AlgebraicIndependent.Basic
+  Mathlib.RingTheory.Derivation.Basic
+  Mathlib.RingTheory.Finiteness.Defs
+  Mathlib.RingTheory.HahnSeries.Valuation
+  Mathlib.RingTheory.Ideal.Quotient.Operations
+  Mathlib.RingTheory.LaurentSeries
+  Mathlib.RingTheory.LocalRing.ResidueField.Basic
+  Mathlib.RingTheory.Localization.FractionRing
+  Mathlib.RingTheory.Valuation.Basic
+  Mathlib.RingTheory.Valuation.ValuationSubring
+  Mathlib.Tactic.Ring

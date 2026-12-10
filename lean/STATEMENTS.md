@@ -165,3 +165,21 @@ The user's decisions that bear on the rows (8 Dec):
 | `QS/Statements/ConstCurvAlgebraic.lean` | `QS.ConstCurvAlgebraic` | [90f798f4], first leaf (`swarm/X73/constant_curvature.md`, Algebraicity follows at level four), chart form at δ ≠ 0, four rows | light (brief M174) | frozen 9 Dec, `swarm/M174/REVIEW.md` | cb0aedce08de5d12b2b10e3bb9a0716f0bb01a2b357fa015491aa017efc7cb4d |
 | `QS/Statements/ConstCurvNoPole.lean` | `QS.ConstCurvNoPole` | [90f798f4], second leaf (`swarm/X73/constant_curvature.md`, The pole is impossible), chart form at δ ≠ 0, four rows | light (brief M174) | frozen 9 Dec, `swarm/M174/REVIEW.md` | 15b051e91eb93bd164bc69df344bd5970957c3e43a6ed059ed4054f618191551 |
 | `QS/Statements/TConstCurvOfLeaves.lean` | `QS.TConstCurvOfLeaves` | `swarm/X73/constant_curvature.md` in chart form: `ConstCurvAlgebraic → ConstCurvNoPole → TConstCurv` | light (brief M174) | frozen 9 Dec, `swarm/M174/REVIEW.md` | b318e0c4dc7df607e30f43665e97f5c61077f4ce3d699ac8bb9e589d093c38a0 |
+| `QS/Defs/IsGerm.lean` | `QS.TStar.IsGerm` | `swarm/M176/b400eeac_place.md` §4 and `lean/statements/PlaceLeaf.md` | careful (the user, 9 Dec) | draft X98 | |
+| `QS/Statements/GermCellII.lean` | `QS.GermCellII` | `swarm/M176/K4_sheet.md` §2.3, G1 [58f63063], with `swarm/M176/REVIEW.md` §2 items 3–4 | light | draft X98 | |
+| `QS/Statements/GermTypeIIFirst.lean` | `QS.GermTypeIIFirst` | `swarm/M176/b400eeac_place.md` §§5–6, Lemmas A and I (`swarm/M176/K4_sheet.md` §2.3, G2) | light | draft X98 | |
+| `QS/Statements/PlaceLeaf.lean` | `QS.PlaceLeaf` | `swarm/M176/b400eeac_place.md` §3, Lemma L, and `swarm/M176/REVIEW.md` §2 item 2 | careful (the user, 9 Dec) | draft X98 | |
+| `QS/Statements/IsGerm_witness.lean` | `QS.IsGerm_witness` | `swarm/M174/REVIEW.md` §3 and `swarm/M176/REVIEW.md` §7 item 1 | careful (the user, 9 Dec) | draft X98 | |
+| `QS/Statements/PlaceLeaf_witness.lean` | `QS.PlaceLeaf_witness` | Witness for Lemma L, `lean/statements/PlaceLeaf.md`, Witnesses | careful (the user, 9 Dec) | draft X98 | |
+| `QS/Statements/PlaceShiftTX.lean` | `QS.PlaceShiftTX` | `swarm/M176/K4_sheet.md` §2.1, Lemma T (`swarm/M176/b400eeac_place.md` §2) | light | draft X98 | |
+| `QS/Statements/NoTransversalTX.lean` | `QS.NoTransversalTX` | `swarm/M176/K4_sheet.md` §2.3 [b400eeac], Theorem B_N with the guard of REVIEW §2 item 3 | light | draft X98 | |
+| `QS/Statements/RegularSlope.lean` | `QS.RegularSlope` | `swarm/M176/K4_sheet.md` §2.4 [0d12eb98], `swarm/X78/logarithmic_unbounded.md` lines 7–37 | light | draft X98 | |
+| `QS/Statements/RegularBoundedCentre.lean` | `QS.RegularBoundedCentre` | `swarm/M176/K4_sheet.md` §2.5 [a5f03b8f], `swarm/X78/regular_center.md` | light | draft X98 | |
+| `QS/Statements/RegularSubwall.lean` | `QS.RegularSubwall` | `swarm/M176/K4_sheet.md` §2.5 [e7997b82], `swarm/M154/subwall.md`, with REVIEW §2 item 1 | light | draft X98 | |
+| `QS/Statements/RegularWallMoving.lean` | `QS.RegularWallMoving` | `swarm/M176/K4_sheet.md` §2.6 [1acb4528], `swarm/X83/wall.md` | light | draft X98 | |
+| `QS/Statements/NoSurfaceAlgCentre.lean` | `QS.NoSurfaceAlgCentre` | `swarm/M176/K4_sheet.md` §2.7 [0e11e0c0] (ii), (iii), `swarm/X84/algebraic_centre.md` | light | draft X98 | |
+| `QS/Statements/OneSlopeSurface.lean` | `QS.OneSlopeSurface` | `swarm/M176/K4_sheet.md` §2.8 [5dc10038], first half of `swarm/X73/one_slope.md` | light | draft X98 | |
+| `QS/Statements/NoLogPoleTX.lean` | `QS.NoLogPoleTX` | `swarm/M176/K4_sheet.md` §2.9 [0e11e0c0] (i), `swarm/X84/slope_projection.md` lines 9–53 | light | draft X98 | |
+| `QS/Statements/NoSurface.lean` | `QS.NoSurface` | `swarm/M176/K4_sheet.md` §2.10 [0e11e0c0], (P3) of `statements/N_proof_nodes.md` §5 | light | draft X98 | |
+| `QS/Statements/NoSurfaceOfLeaves.lean` | `QS.NoSurfaceOfLeaves` | `swarm/M176/K4_sheet.md` §2.10, the (P3) case split; cf. `QS.TCurveOfLeaves` | light | draft X98 | |
+| `QS/Data/GermOrbit.lean` | `QS.TStar.GermOrbit.rowDegree`, `blockSums` | M174 REVIEW §3 scaling orbit in the M176 REVIEW parameter, frozen four-row table blocks. Run `SW_CORES=0-3 swarm/sw run X98 lean/gen/germ_orbit.py`. Output sha256 `12fd9126bf90ddf68487b079508563a34bfa90e8d49daaec62d47a28093166c4` | light | draft X98 | |

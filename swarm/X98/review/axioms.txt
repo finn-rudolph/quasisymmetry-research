@@ -1,0 +1,4 @@
+'QS.IsGerm_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.PlaceLeaf_witness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.laurentDerivative_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.laurentDerivation' depends on axioms: [propext, Classical.choice, Quot.sound]
