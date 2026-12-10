@@ -73,8 +73,8 @@ private theorem subwall_linear_forms (p : RegularChartPoint k δ ν) (hx : Resid
     rw [ν.map_mul]
     exact (show μ < μ + ν (v : F) by simpa using WithTop.add_lt_add_left hμ hv).trans_le
       (add_le_add_left ha _)
-  have hbμ : μ ≤ ν (j.b : F) := min_le_right .. 
-  have hnμ : μ ≤ ν (N : F) := min_le_left .. 
+  have hbμ : μ ≤ ν (j.b : F) := min_le_right ..
+  have hnμ : μ ≤ ν (N : F) := min_le_left ..
   have hu : 0 < ν (U : F) := p.regular.2 _ hn
   have bs := prod j.b (p.spinParameter hz) hbμ (p.inv_spin_pos hz)
   have hdx := congrArg q (p.polar_slope hx.singleton_val.ge hB.le hz)

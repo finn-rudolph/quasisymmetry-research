@@ -142,13 +142,17 @@ private theorem wall_false (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0
       ((_root_.map_ne_zero ((resMap ν).comp (placeConstants p.place))).mpr (right_ne_zero_of_mul hd))
       ht.ne_zero hdx hb hne (m.db.trans hDb') (face .w11) (face .w30)
   rcases wall_amplitudes p hd hx hB fixed with he | he
-  · exact unit_amplitude_false p hx (PolarFace.unit_amplitude_faces m (by simpa only [Nat.cast_one] using resB 1 (by simpa only [Nat.cast_one] using he))
-      (face .w11) (face .w30) (face .w31))
-  have hLr := PolarFace.four_amplitude_slope k j m rfl (right_ne_zero_of_mul hd) ht (by simpa only [Nat.cast_ofNat] using resB 4 (by simpa only [Nat.cast_ofNat] using he))
+  · have h1 : j.b = 1 := by
+      simpa only [Nat.cast_one] using resB 1 (by simpa only [Nat.cast_one] using he)
+    exact unit_amplitude_false p hx
+      (PolarFace.unit_amplitude_faces m h1 (face .w11) (face .w30) (face .w31))
+  have h4 : j.b = 4 := by
+    simpa only [Nat.cast_ofNat] using resB 4 (by simpa only [Nat.cast_ofNat] using he)
+  have hLr := PolarFace.four_amplitude_slope k j m rfl (right_ne_zero_of_mul hd) ht h4
     (face .w11) (face .c3) (dc k.omF) (dc k.omG) (dc k.hFF)
   have hL : 0 < ν (3*p.l-4*p.x) := (resMap_eq_zero_iff (3*a.l-4*a.x)).mp
     (by rw [map_sub,map_mul,map_mul,map_ofNat,map_ofNat,sub_eq_zero]; exact hLr)
-  have hk := PolarFace.four_amplitude_profile k j m rfl (right_ne_zero_of_mul hd) ht (by simpa only [Nat.cast_ofNat] using resB 4 (by simpa only [Nat.cast_ofNat] using he)) hLr
+  have hk := PolarFace.four_amplitude_profile k j m rfl (right_ne_zero_of_mul hd) ht h4 hLr
     (face .c3) (face .h30) (face .h40)
   obtain ⟨s,hs⟩ := IsAlgClosed.exists_pow_nat_eq k.hF (by decide : 0 < 2)
   have hs' : s ≠ 0 := by
