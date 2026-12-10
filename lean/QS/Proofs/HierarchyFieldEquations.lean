@@ -1,6 +1,7 @@
 module
 
 public import QS.Proofs.HierarchyTubeLaplace
+public import QS.Proofs.HierarchyFieldSmooth
 public import QS.Proofs.HierarchyFibreJets
 public import QS.Proofs.AxisJetRegularity
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -75,7 +76,14 @@ structure Equations (B : E3 → E3) (σ e₁ e₂ : ℝ → E3) (U : Set Sheet) 
     scale σ e₁ e₂ p * pull σ e₁ e₂ (fieldW B) p =
       dir es F p * bracket G c p + dir es G p * bracket c F p + dir es c p * bracket F G p
 
-private theorem dirs {f : Sheet → ℝ} {U : Set Sheet} (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
+  smoothW : ContDiffOn ℝ ∞ (pull σ e₁ e₂ (fieldW B)) U
+  smoothKx : ContDiffOn ℝ ∞ (fun p : Sheet => (complexCurvature σ e₁ e₂ p.1).re) U
+  smoothKy : ContDiffOn ℝ ∞ (fun p : Sheet => (complexCurvature σ e₁ e₂ p.1).im) U
+  smoothScale : ContDiffOn ℝ ∞ (scale σ e₁ e₂) U
+  differentiableFG : ∀ p ∈ U, DifferentiableAt ℝ (fieldF B) (tubeMap σ e₁ e₂ p) ∧
+    DifferentiableAt ℝ (fieldG B) (tubeMap σ e₁ e₂ p)
+
+theorem dirs {f : Sheet → ℝ} {U : Set Sheet} (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
     {p : Sheet} (hp : p ∈ U) :
     dir es f p = deriv (fun s => f (s,p.2)) p.1 ∧
     dir ex f p = partialFG (fun y => f (p.1,y)) 1 0 p.2 ∧
@@ -111,8 +119,15 @@ theorem exists_equations (hv : IsVacuumArc N B σ I) (hf : IsBishopFrameOn σ e�
     obtain ⟨d₀,d₁,d₂⟩ := dirs hU hu hp
     obtain ⟨g₀,g₁,g₂⟩ := covector hv hf hp.1 p.2 hd
     exact ⟨d₀.trans g₀,d₁.trans g₁,d₂.trans g₂⟩
+  have hK := (hv.contDiffOn_axisData hI hf).1.comp contDiff_fst.contDiffOn hfst
+  have hKx := Complex.reCLM.contDiff.comp_contDiffOn hK
+  have hKy := Complex.imCLM.contDiff.comp_contDiffOn hK
+  have hscl : ContDiffOn ℝ ∞ (scale σ e₁ e₂) U := (contDiffOn_const.sub
+    ((contDiff_fst.comp contDiff_snd).contDiffOn.mul hKx)).sub ((contDiff_snd.comp contDiff_snd).contDiffOn.mul hKy)
   refine ⟨U,hU,⟨hs,by simpa [tubeMap,tube] using hr⟩,χ,hC,ht,hx,hy,hPull hv.contDiffOn_F,
-    hPull hv.contDiffOn_G,hPull hv.contDiffOn_H,?_,?_,?_,?_,?_⟩
+    hPull hv.contDiffOn_G,hPull hv.contDiffOn_H,?_,?_,?_,?_,?_,hPull hv.contDiffOn_W,hKx,hKy,hscl,fun p hp =>
+    ⟨(hv.contDiffOn_F.contDiffAt (hv.isOpen.mem_nhds (hmap hp))).differentiableAt (by simp),
+      (hv.contDiffOn_G.contDiffAt (hv.isOpen.mem_nhds (hmap hp))).differentiableAt (by simp)⟩⟩
   · intro p hp
     have dh := (hgrad _ hp.2).1
     have hg : gradient χ (tube σ e₁ e₂ p.1 p.2) = B (tube σ e₁ e₂ p.1 p.2) := dh.gradient

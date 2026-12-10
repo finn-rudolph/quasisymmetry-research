@@ -2,7 +2,7 @@ module
 
 public import QS.Statements.Hierarchy
 public import QS.Proofs.LevelCoefficients
-public import QS.Proofs.HierarchyFieldEquations
+public import QS.Proofs.HierarchyQuadraticSolve
 public import QS.Proofs.HierarchyQuadraticValue
 import QS.Proofs.HierarchyRowConjugation
 import Mathlib.Tactic.FinCases
@@ -31,7 +31,11 @@ theorem quadratic_field_coefficients (l : IsLevel 2 B σ e₁ e₂ h w (Set.Ioo 
     (eqs : BishopTube.Equations B σ e₁ e₂ U χ) :
     let x := axisJets B σ e₁ e₂ (profileConstants h w) s
     fibreCoeff (residualH B h) σ e₁ e₂ s 1 1 = Quadratic.h11.value x - Quadratic.profile11.value x ∧
-    fibreCoeff (residualH B h) σ e₁ e₂ s 0 2 = Quadratic.h02.value x - Quadratic.profile02.value x := sorry
+    fibreCoeff (residualH B h) σ e₁ e₂ s 0 2 = Quadratic.h02.value x - Quadratic.profile02.value x := by
+  have d := physicalTaylorAxis hv hf hp hK l hs1 hU eqs
+  obtain ⟨f11,f02,h11,h02⟩ := d.quadratic_fields (s := s) ⟨hs,hsU⟩
+  obtain ⟨p11,p02⟩ := Quadratic.residual_H hv hf hp l hs f11 f02
+  exact ⟨p11.trans (congrArg (· - _) h11),p02.trans (congrArg (· - _) h02)⟩
 
 theorem quadratic_residual (l : IsLevel 2 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs1 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 1 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :

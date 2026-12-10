@@ -3,6 +3,7 @@ module
 public import QS.Lib.DirectionalJets
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! A differential polynomial can be repeatedly differentiated by giving the derivative
@@ -36,6 +37,15 @@ def value {F : Type*} [Field F] [CharZero F] (x : α → F) : JetPoly α → F
   | .mul a b => value x a * value x b
   | .neg a => -value x a
 
+section
+variable {R : Type*} [Field R] [CharZero R] (x : α → R)
+@[simp] theorem value_add (a b : JetPoly α) : (a+b).value x = a.value x + b.value x := rfl
+@[simp] theorem value_mul (a b : JetPoly α) : (a*b).value x = a.value x * b.value x := rfl
+@[simp] theorem value_sub (a b : JetPoly α) : (a-b).value x = a.value x - b.value x := (sub_eq_add_neg ..).symm
+@[simp] theorem value_neg (a : JetPoly α) : (-a).value x = -a.value x := rfl
+@[simp] theorem value_nat (n : ℕ) : (OfNat.ofNat n : JetPoly α).value x = (n : R) := Rat.cast_natCast n
+end
+
 def diff (shift : α → JetPoly α) : JetPoly α → JetPoly α
   | .coeff _ => 0
   | .atom i => shift i
@@ -43,12 +53,29 @@ def diff (shift : α → JetPoly α) : JetPoly α → JetPoly α
   | .mul a b => diff shift a * b + a * diff shift b
   | .neg a => -diff shift a
 
+@[simp] theorem diff_add (σ : α → JetPoly α) (a b : JetPoly α) : (a+b).diff σ = a.diff σ + b.diff σ := rfl
+@[simp] theorem diff_mul (σ : α → JetPoly α) (a b : JetPoly α) : (a*b).diff σ = a.diff σ * b + a * b.diff σ := rfl
+@[simp] theorem diff_neg (σ : α → JetPoly α) (a : JetPoly α) : (-a).diff σ = -(a.diff σ) := rfl
+@[simp] theorem diff_sub (σ : α → JetPoly α) (a b : JetPoly α) : (a-b).diff σ = a.diff σ - b.diff σ := rfl
+
 open scoped ContDiff Topology
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [RCLike F]
 variable {x : E} {A : α → E → F}
 
 noncomputable def evalFun (A : α → E → F) (e : JetPoly α) (y : E) := e.value (fun i => A i y)
+
+theorem hasDerivAt {A : α → ℝ → F} {x : ℝ} {shift : α → JetPoly α}
+    (hA : ∀ i, HasDerivAt (A i) ((shift i).value (fun j => A j x)) x) (e : JetPoly α) :
+    HasDerivAt (evalFun A e) ((diff shift e).value (fun j => A j x)) x := by
+  induction e with
+  | coeff c =>
+    change HasDerivAt (fun _ => (c : F)) ((0 : ℚ) : F) x
+    simpa using hasDerivAt_const x (c : F)
+  | atom i => exact hA i
+  | add a b ha hb => exact ha.add hb
+  | mul a b ha hb => exact ha.mul hb
+  | neg a ha => exact ha.neg
 
 theorem smooth (hA : ∀ i, ContDiffAt ℝ ∞ (A i) x) (e : JetPoly α) :
     ContDiffAt ℝ ∞ (evalFun A e) x := by

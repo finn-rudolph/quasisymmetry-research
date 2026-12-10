@@ -45,7 +45,7 @@ def flux (σ e₁ e₂ : ℝ → E3) (B : E3 → E3) (s : ℝ) (y : ℝ × ℝ) 
 def normalFlux (σ e₁ e₂ : ℝ → E3) (B : E3 → E3) (s : ℝ) (v : E3) (y : ℝ × ℝ) : ℝ :=
   inner ℝ v (B (tube σ e₁ e₂ s y))
 
-private theorem partial_normalFlux (s : ℝ) (y : ℝ × ℝ) (v : E3)
+theorem partial_normalFlux (s : ℝ) (y : ℝ × ℝ) (v : E3)
     (hB : DifferentiableAt ℝ B (tube σ e₁ e₂ s y)) :
     let M := fderiv ℝ B (tube σ e₁ e₂ s y)
     partialFG (normalFlux σ e₁ e₂ B s v) 1 0 y = inner ℝ v (M (e₁ s)) ∧

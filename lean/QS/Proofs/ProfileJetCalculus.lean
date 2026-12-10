@@ -18,6 +18,12 @@ open scoped Topology ContDiff
 abbrev Plane := ℝ × ℝ
 def X : Plane := (1,0)
 def Y : Plane := (0,1)
+inductive Axis | f | g
+
+def vec : Axis → Plane
+  | .f => X
+  | .g => Y
+
 def dirs (i j : ℕ) := List.replicate i X ++ List.replicate j Y
 
 variable {f : Plane → ℝ} {p : Plane}

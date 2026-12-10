@@ -21,12 +21,6 @@ inductive Letter
   | L (i j : ℕ)
   | G
 
-inductive Axis | f | g
-
-def vec : Axis → Plane
-  | .f => X
-  | .g => Y
-
 def step : Axis → Letter → JetPoly Letter
   | .f, .h i j => .atom (.h (i+1) j)
   | .g, .h i j => .atom (.h i (j+1))
@@ -75,5 +69,18 @@ theorem value_profileDerivative {h w : Plane → ℝ} (hp : IsFormalProfile h w)
   change word (dirs i j) _ (1,0) = 0
   rw [← partial_word i j hreg,hd]
   exact hp.relation i j
+
+theorem hessian {h w : Plane → ℝ} (hp : IsFormalProfile h w) (h0 : h (1,0) = 0) :
+    partialFG h 0 1 (1,0) = 0 ∧
+    partialFG h 1 1 (1,0) = partialFG h 1 0 (1,0) * partialFG (logProfile w) 0 1 (1,0) ∧
+    partialFG h 0 2 (1,0) = partialFG (logProfile w) 1 0 (1,0) := by
+  have hz : partialFG h 0 1 (1,0) = 0 := by simpa [partialFG_zero_zero,profileDefect,h0] using hp.relation 0 0
+  have A := value_profileDerivative hp 1 0
+  have B := value_profileDerivative hp 0 1
+  change partialFG h 1 1 (1,0) + -( (0:ℚ) * partialFG (logProfile w) 1 0 (1,0) + (0:ℝ) * _) +
+    -(partialFG h 1 0 (1,0) * partialFG (logProfile w) 0 1 (1,0) + partialFG h 0 0 (1,0) * _) = 0 at A
+  change partialFG h 0 2 (1,0) + -( (1:ℚ) * partialFG (logProfile w) 1 0 (1,0) + (0:ℝ) * _) +
+    -(partialFG h 0 1 (1,0) * partialFG (logProfile w) 0 1 (1,0) + partialFG h 0 0 (1,0) * _) = 0 at B
+  simpa [partialFG_zero_zero,h0,hz,← sub_eq_add_neg,sub_eq_zero] using And.intro hz (And.intro A B)
 
 end QS.ProfileJet
