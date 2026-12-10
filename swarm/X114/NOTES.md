@@ -1,5 +1,3 @@
-STATUS 17:22 | now: documenting the residue-field and symbolic-exponent designs | since last: all eight C5 ranks and both C4 inputs passed kernel checks, project check passed | next: record the scope of the rank-to-rows tie and finish the report
+STATUS 17:25 | now: complete | since last: project check passed on commit 4de5a3a and both generators reproduced the data | next: light review
 
-C5 gives ranks 18,25,19,18 on both complete four-jet multiplication matrices. For each chart the upper-bound relations take 60,12,50,60 polynomial terms including the diagonal entries. The t−1 coefficient mutation still passes the chosen minor and fails the symbolic check. Source-row identification before the implicit η substitution remains a proof obligation. M148 C4 uses prime 11 for both polynomials. The new soundness statements have the prescribed proof placeholders.
-
-The 17:13 inbox asks for the regular-leaf kind-10 design. X113's six named statements concern the quotient by tO, including arbitrary ramification, and X78's order-three recursion differentiates residue lifts. X112's working files assemble radial depths from seed/field bounds and the collision orders from factor coefficients. Details go in result.md.
+The decisions and designs are in result.md. Both full C5 charts and both M148 C4 polynomials have kernel acceptance proofs. The two new soundness proofs and the tie from frozen rows through the η elimination remain open. X113's mixed-precision surface question and M155/M158's symbolic exponents are covered in the report. All runs have ended.
