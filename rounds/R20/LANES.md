@@ -22,6 +22,31 @@ option (a) of `rounds/R19/RESULTS.md` §2). The proof lanes: `proof_plan.md` (dr
 - `swarm/M153/scoping.tex` l. 642-644 outdated on native_decide; two test files `ClusterCheck*.lean` in the cluster's
   base Lean project.
 
+Tooling backlog, no lane (from the orchestrator's working memory, 9 Dec):
+
+- `lean/check.sh` checks files on disk: a referee of a running lane needs a clean export; a `--commit <sha>` option.
+- `swarm/sw`: `sw run` fails in a lane worktree without the `.venv` link (link `~/Code/mhd/.venv` into the worktree); SW_MEM_GB takes whole
+  numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python. `swarm/.gitignore`:
+  `*/scratch/` misses deeper scratch directories.
+- X81's `diagonal_exact.py` broken at HEAD (by fdfe005; the graph cites a5303ca). `swarm/X79/scratch/
+  shear_universal_q.in` untracked although cited. M139's `run_checks.sh` skips checks silently without
+  `angleD_sym_2.pkl`. X80's `.sing` scripts lack `quit;`.
+- Fork B's pressure facts lack `depends_on` 5b666e97; the P2 mode at k^2 = 1 may be pinned to the wrong X17 seed
+  (906451f7 instead of 05e4f39e): for a referee.
+- qslib: a "finishing modulo p" helper; a shared exact printer with a float guard; `qslib.singular.run`'s
+  `max_rss_gb` only polls (only `sw run`'s SW_MEM_GB is hard). M166 referee's tangent-cone certificate
+  (`swarm/M166/review/sing_local.py`) could go into qslib.
+- census_merge.py: assert one twist flag for all slices; census.sh: log the jets pickle's sha256.
+
+Rule suggestions for the user (only the user edits `rules/`):
+
+- INDEPENDENT_LANE.md: save cited outputs as `.txt` (`.gitignore` ignores `*.out`, `*.log`, `*.pkl`; lanes write
+  evidence logs as `.log`).
+- BRIEF_INDEPENDENT.md: allow an "origin" section in a statement when the problem asks for natural terms.
+- REFEREE.md: number every verdict; for conceptual or independent lanes, assess how the results can make (N)'s
+  proof simpler and more conceptual, with concrete proposals (the user on M163's referee).
+- CLUSTER.md: the scratch file-count limit. RECORD.md: the grade source for paused lanes and late cluster results.
+
 ## Next lanes
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean

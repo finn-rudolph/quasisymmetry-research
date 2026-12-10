@@ -1,139 +1,121 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:18.
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec.
+
+## Start of the session (10 Dec)
+
+1. ORCH.md's start: `git log --oneline -30`, this file, `rounds/R20/LANES.md`, the tail of `rounds/R20/JOBS.md`.
+2. The watcher of 9 Dec's session may still run: `pgrep -a -f watch_cluster_local` (listing only); if one runs, kill
+   that PID (never `pkill -f`), then start yours (command under Running).
+3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`; on "Permission denied" ask the user for
+   `! ssh engaging true` (Duo).
+4. Ask the user for the go on wave 1 (below). Nothing runs; cores 0-15 are free.
 
 ## Aim of round 20
 
-`rounds/R20/aim.md` (the user, 9 Dec): "Prove QS.N in Lean". `Bridge` (H3) included, track H started early (the
-user, 9 Dec, option (a) of `rounds/R19/RESULTS.md` §2). Agents in the repository read it through `rules/COMMON.md`.
+`rounds/R20/aim.md` (the user, 9 Dec): "Prove QS.N in Lean". `Bridge` (H3, the verified expansion) is included, and
+track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2). Agents read the aim through
+`rules/COMMON.md`.
 
-## Running and waiting
+## The plan: `rounds/R20/proof_plan.md`
 
-- **Proof lanes:** draft in `rounds/R20/proof_plan.md`. Wave 1 (P1 compositions, H1, H2, C78; Astra from the Codex
-  reset 10 Dec 08:39) waits for the user's go; S1 (`TCore` from its parts) takes P1's slot; D1 (certificates in the
-  Lean formats) next. What each review hands the proof lanes: `rounds/R19/RESULTS.md` §2 (table by layer). Proof
-  referee only when a `sorry` lemma or a GAP is left (ORCH.md). `NOfInputsOfTopInputs.proof` is
-  `fun h => QS.N_of_inputs_of_flowBox h` (X96 REVIEW).
-- **M173** request p2_big (comparison only): 32445039 still queued (NOTE row in R20's JOBS); when it ends:
-  `cluster_out.py`, then a referee before any use (M173 REVIEW says what to read). For every track C brief: lint data
-  with `swarm/M173/review/lint64.py`, chunk, time one real step first.
-- **Queue:** M176-a (cell (ii) for germs, Opus, research); kind 12 needs a fan format (a design lane); S2 (formats
-  9, 13, 15, 16). All in `proof_plan.md`; each needs the user's go.
-- **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
-  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
-  It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
-  with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
-  `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-15 free; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together (15 GB machine); nothing runs now. Lean's oleans are
-  shared file pages, so real use is below the shares. A statement file checks in 1.2-1.6 GB, the 380 KB row data in
-  1.4 GB; certificate data more (X99: 2.56 GB for 840 terms; M173: up to 3.3 GB).
+- 79 files in `lean/QS/Proofs/` still hold `sorry` (`grep -rl sorry lean/QS/Proofs`); the plan puts them into about
+  13 proof lanes, plus 4 statement, data or research lanes the proofs need.
+- **Wave 1, waiting for the user's go:** P1 (compositions: `N`, `NOfInputs`, `NOfInputsOfTopInputs`, `TStar4`,
+  `TCurve`, `TConstCurv`, `Level2`, `Bridge`, `QZero` from their frozen parts), H1, H2, C78. Astra (Codex), from the
+  Codex reset at 08:39. When P1 ends, S1 (statement: `TCore` from its parts) takes its slot; D1 (the stored
+  certificates in the Lean formats, form 8a's tie check) next. Wave 2: the rest of the plan, agreed with the user.
+- What each review hands the proof lanes: `rounds/R19/RESULTS.md` §2 (a table by layer). Name the relevant reviews in
+  each brief. `NOfInputsOfTopInputs.proof` is `fun h => QS.N_of_inputs_of_flowBox h` (X96 REVIEW).
+- Speed seen on 9 Dec: Astra proved `CertBranchSound` (855 lines) in 14 min (X94); statement lanes took 4-60 min.
+- Codex: Astra's usage ran out at 19:35 on 9 Dec after a day of lanes; it resets 10 Dec 08:39. A lane stopped by the
+  limit ends with two short turns in a row (`swarm/.state/codex_<ID>.log`). Usage for the LANES row: the
+  `turn.completed` line of `swarm/.state/codex_<ID>.jsonl`.
 
-## Open for the user
+## A proof lane, step by step
 
-- `pre-squash-swarm` (local backup of the pre-squash chain, large blobs): never push; delete once the user is content.
-- Rule suggestions:
-  - INDEPENDENT_LANE.md: save cited outputs as `.txt` (`.gitignore` ignores `*.out`, `*.log`, `*.pkl`; lanes write
-    evidence logs as `.log`).
-  - BRIEF_INDEPENDENT.md: allow an "origin" section in a statement when the problem asks for natural terms.
-  - REFEREE.md: number every verdict; for conceptual or independent lanes, assess how the results can make (N)'s
-    proof simpler and more conceptual, with concrete proposals (the user on M163's referee).
-  - CLUSTER.md: the scratch file-count limit. RECORD.md: the grade source for paused lanes and late cluster results.
+1. Brief `swarm/<ID>/BRIEF.md` from `rules/templates/LEAN_BRIEF.md` (no brief writer): rules
+   `rules/lean/PROOF_LANE.md`; the statements (Lean name, file, source from the register's `source` column); the
+   reviews with hints; the frozen statements it may use (all, through `X.proof`); setup. No technical content of mine.
+   Add a LANES row (about 20 words and a pointer); commit both on swarm before making the worktree.
+2. Worktree, each step a separate command (a chain backgrounded with `&` misbehaves):
+   `git worktree add -q -b <ID> ~/Code/mhd_wt/<ID> HEAD`;
+   `ln -s ~/Code/mhd/.venv ~/Code/mhd_wt/<ID>/.venv`;
+   `mkdir -p ~/Code/mhd_wt/<ID>/lean/.lake && cp -a --reflink=always ~/Code/mhd/lean/.lake/packages ~/Code/mhd_wt/<ID>/lean/.lake/`;
+   `cp -a --reflink=always ~/Code/mhd/lean/.lake/build ~/Code/mhd_wt/<ID>/lean/.lake/` (without it a check rebuilds
+   CertA1, about 4 GB);
+   `echo <a-b> > swarm/.state/<ID>.cores`;
+   `cd ~/Code/mhd_wt/<ID> && SW_TIMEOUT=600 swarm/sw lean <ID> lake exe cache get`.
+3. Launch from the main checkout, as its own command:
+   `CODEX_RULES=rules/lean/PROOF_LANE.md CODEX_WORKTREE=$HOME/Code/mhd_wt/<ID> CODEX_MEM_GB=<n> CODEX_HOURS=<h> setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> 3 >/dev/null 2>&1 & disown`
+   Cores: 4 per lane (0-3, 4-7, 8-11, 12-15). Memory: shares summing to about 9 GB, Codex included (2 GB per proof
+   lane; 3-5 GB for certificate data: X99 needed 2.56 GB for 840 terms, M173 up to 3.3 GB).
+4. Watch: wait on the PID (`kill -0`; PID in `swarm/.state/<ID>.pid`; check with `ps` that it is `codex_lane.sh`);
+   the watcher does not see worktrees, so read `head -1` of the worktree's `swarm/<ID>/NOTES.md`. `MEMORY:` goes to
+   the user at once; `URGENT` (a GAP touching a careful statement or a graph fact) too.
+5. End: read `swarm/<ID>/result.md`; run `lean/check.sh` in the worktree. A proof referee (Opus,
+   `rules/lean/PROOF_REFEREE.md`) only if a named `sorry` lemma or a GAP is left; otherwise skip it (ORCH.md).
+   Proposed changes to frozen statements go to the user.
+6. Merge, only when the check passes and no frozen file changed: check the diff's scope (only `lean/QS/Proofs/`,
+   `lean/QS/Lib/`, `swarm/<ID>/`), no home paths, no file over 2 MB; `git merge --no-ff <ID>`; copy the worktree's
+   `lean/.lake/build` into the main checkout; `lean/check.sh` on swarm; `git worktree remove`; delete
+   `swarm/.state/<ID>.cores`; LANES row and this file; commit, push.
+
+## Statement, data and research lanes (S1, D1, S2, M176-a)
+
+- Statement and data lanes: `rules/lean/STATEMENT_LANE.md`, same recipe; review tier (light or careful) agreed with
+  the user per lane. A statement and its proof come from different lanes.
+- Referee: Opus agent, `rules/lean/STATEMENT_REFEREE_{LIGHT,CAREFUL}.md`, in the lane's worktree with its cores and
+  `SW_MEM_GB=5`; writes only `swarm/<ID>/REVIEW.md` and `review/` (its writes elsewhere are refused). I apply its
+  edits exactly, then it checks my diff in one short pass. Careful tier: the lane writes the English text first; the
+  referee back-translates blind.
+- Freeze on FAITHFUL: the sha256 of each new file into its row of `lean/STATEMENTS.md`, "frozen <date>,
+  `swarm/<ID>/REVIEW.md`"; ask the user before each freeze; a frozen careful row is reopened only with the user's go.
+- Track C data: lint with `swarm/M173/review/lint64.py`, chunk, time one real step first (M173 REVIEW).
+- M176-a (research, Opus, not Lean): its row in R20's LANES, Next lanes; brief writer `rules/BRIEF_REPO.md`.
 
 ## Lean state
 
-- The register `lean/STATEMENTS.md` (on swarm) holds every row's state; keep states there, never here. 189 rows,
-  all frozen. 79 files in `QS/Proofs/` still `sorry` (list: `grep -rl sorry lean/QS/Proofs`). Proved: checker
-  soundness kinds 1-6 (M169, X94), `TStar4OfParts`, `CertA1`, `N_of_inputs_of_flowBox` (M171), the witnesses.
-- Certificate theorems state their conclusions in the problem's own objects, so a wrong checker-soundness statement
-  costs work, never truth.
-- `native_decide` is forbidden unless the user allows it. English texts (`lean/statements/*.md`) carry no hash.
-- **A statement and its proof come from different lanes** (ORCH.md). M169 broke it through my brief (recorded in
-  LANES). Briefs never ask a lane to prove what it states; fit tests outside `QS/` only.
-- Careful review: the writing lane writes the English text first; the referee back-translates blind, then compares
-  source, English and Lean.
+- Register `lean/STATEMENTS.md`: 189 rows, all frozen; states live there, never here. Proved: checker soundness kinds
+  1-6 (M169, X94), `TStar4OfParts`, `CertA1`, `N_of_inputs_of_flowBox` (M171), all witnesses but five.
+- `lean/check.sh`: hashes, forbidden constructs, build, axioms (the three standard ones only).
+- Conventions in `lean/README.md`: `letI`/`let` allowed inside proofs in `QS/Proofs/`, `QS/Lib/` (the user, 9 Dec);
+  `native_decide` forbidden unless the user allows it.
+- Unknowns: the fan (kind 12) has no format; the size of N = 0's C5 (kind 9) is unknown. Cite M156's flow box by
+  label `prop:box` (it is Proposition 8; S5's plan says 7).
 
-## Notes for R20's briefs
+## Running
 
-- Cite M156's flow box by label `prop:box` (it is Proposition 8; S5's plan says 7).
-- Unknowns: the fan (kind 12) has no format; the size of N = 0's C5 is unknown.
-- Codex: today's limit ran out at 19:35 (9 Dec); the reset at 08:39 lets two weekly limits be used.
-
-## Recipes
-
-- Lean worktree, each step a separate command (a chain backgrounded with `&` misbehaves):
-  `git worktree add -q -b <ID> ~/Code/mhd_wt/<ID> HEAD`;
-  `ln -s ~/Code/mhd/.venv ~/Code/mhd_wt/<ID>/.venv` (excluded in `.git/info/exclude`);
-  `mkdir -p ~/Code/mhd_wt/<ID>/lean/.lake && cp -a --reflink=always ~/Code/mhd/lean/.lake/packages ~/Code/mhd_wt/<ID>/lean/.lake/`;
-  `cp -a --reflink=always ~/Code/mhd/lean/.lake/build ~/Code/mhd_wt/<ID>/lean/.lake/` (the built frozen proofs: a
-  fresh `lean/check.sh` otherwise rebuilds CertA1, about 4 GB; M175 was killed at 2 GB, 9 Dec);
-  `echo <cores> > swarm/.state/<ID>.cores`;
-  `cd ~/Code/mhd_wt/<ID> && SW_TIMEOUT=600 swarm/sw lean <ID> lake exe cache get`.
-- Codex Lean lane launch (its own command, after the setup):
-  `CODEX_RULES=rules/lean/<STATEMENT|PROOF>_LANE.md CODEX_WORKTREE=$HOME/Code/mhd_wt/<ID> CODEX_MEM_GB=6 CODEX_HOURS=<h> setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> 3 >/dev/null 2>&1 & disown`
-  Usage: the `turn.completed` line of `swarm/.state/codex_<ID>.jsonl`.
-- Lean referee: Opus agent, `rules/lean/STATEMENT_REFEREE_{LIGHT,CAREFUL}.md`, in the lane's worktree with its cores
-  and `SW_MEM_GB=5`; no commit; writes only `swarm/<ID>/REVIEW.md` and `swarm/<ID>/review/` (its
-  writes elsewhere are refused, even with the user's go relayed: 9 Dec). I apply its edits exactly (the user's go,
-  9 Dec), then the referee checks my diff (one short pass).
-- Merge: only when `lean/check.sh` passes and no frozen file changed; then check on swarm. Freeze on FAITHFUL
-  (ORCH.md; (N) only with the user's go; today I asked for every freeze: an open question to the user): the sha256
-  of each file into its row, "frozen <date>, swarm/<ID>/REVIEW.md"; check; remove the worktree.
+- Cluster: 32445039 (M173/p2_big, comparison only) queued; NOTE row in R20's JOBS. When it ends:
+  `swarm/ORCH/cluster_out.py M173/p2_big 32445039`, check the log for home paths, then again with
+  `--meaning "..." --append`; commit; a referee before any use (M173 REVIEW says what to read).
+- Watcher, restarted after every exit (run_in_background):
+  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
+- Memory: `swarm.slice` caps all lanes at 9 GB together (15 GB machine); Lean's `.olean` pages are shared, so real
+  use is below the shares.
 
 ## Decisions of the user (standing)
 
-- New lanes need the user's go before their brief writer starts. Lean briefs have no brief writer.
-- Agents run on the subscription, as tracked background tasks (not setsid/nohup, except `codex_lane.sh`). PDFs are
-  never committed.
-- Lean: (N) with B in C^inf, u in C^1, Hessian definite at one point; core (T*_4), the four-row form. Weyl's lemma
-  lane dropped (9 Dec). Careful reviews by Opus, never Codex. Review tier (careful or light) agreed with the
-  user per lane (ORCH.md, 9 Dec).
-- (T0) parked as M166-a; no larger rerun of M166/w2.
-- No new certificates go through the Python checkers of M152, M155: new certificates go through the Lean checkers
-  only (the user, 9 Dec, after M172's referee; no M172-a).
-- K4's research lane: Opus, with a brief writer (`rules/BRIEF_REPO.md`), at the first free slot (the user, 9 Dec).
-- Lane candidates: `rounds/R20/LANES.md`, Next lanes, and `rounds/R20/proof_plan.md`. Parked elsewhere: M141's follow-ups; pressure candidates
-  (`rounds/R16/LANES.md`).
+- At most 4 lanes at a time. New lanes need the user's go. Lean briefs have no brief writer.
+- Proof lanes on Astra (Codex) again from the reset (the user, 9 Dec). Careful reviews by Opus, never Codex.
+- Claude agents run as tracked background tasks (Agent tool), not setsid/nohup; only `codex_lane.sh` uses setsid.
+- No new certificates through the Python checkers of M152, M155: only the Lean checkers (no M172-a).
+- (T0) parked as M166-a. Weyl's lemma lane dropped. PDFs are never committed.
+- `pre-squash-swarm` (local branch, large blobs): never push; delete once the user is content.
 
-## Round-close items
+## Cluster (when needed)
 
-`rounds/R20/LANES.md`, Open items carried over.
-
-## Tooling backlog, no lane
-
-- `lean/check.sh` checks files on disk: a referee of a running lane needs a clean export; a `--commit <sha>` option.
-- `swarm/sw`: `sw run` fails in a lane worktree without the `.venv` link (workaround above); SW_MEM_GB takes whole
-  numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python. `swarm/.gitignore`:
-  `*/scratch/` misses deeper scratch directories.
-- X81's `diagonal_exact.py` broken at HEAD (by fdfe005; the graph cites a5303ca). `swarm/X79/scratch/
-  shear_universal_q.in` untracked although cited. M139's `run_checks.sh` skips checks silently without
-  `angleD_sym_2.pkl`. X80's `.sing` scripts lack `quit;`.
-- Fork B's pressure facts lack `depends_on` 5b666e97; the P2 mode at k^2 = 1 may be pinned to the wrong X17 seed
-  (906451f7 instead of 05e4f39e): for a referee.
-- qslib: a "finishing modulo p" helper; a shared exact printer with a float guard; `qslib.singular.run`'s
-  `max_rss_gb` only polls (only `sw run`'s SW_MEM_GB is hard). M166 referee's tangent-cone certificate
-  (`swarm/M166/review/sing_local.py`) could go into qslib.
-- census_merge.py: assert one twist flag for all slices; census.sh: log the jets pickle's sha256.
-
-## Cluster
-
-- Access: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`; on "Permission denied" ask the user for
-  `! ssh engaging true` (Duo). A suspend of the workstation ends the session. Lean v4.36.0 and Mathlib are installed
-  there (HOWTO, Lean, Cluster).
 - Exclude list for every submission: node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1, node2629,
-  node2016.
-- `cluster_out.py <lane>/<REQ> <jobs>` drafts the OUT row and copies the Slurm logs; copy the task outputs by hand
-  into `rounds/R<n>/cluster_out/<lane>_<REQ>/`; `--meaning "..." --append` writes the row.
-- Scratch file-count limit (about 1M): remove pinned worktrees after their OUT rows (`cluster_rm.sh --worktree`,
-  `--dry-run` first). Kept: mhd_m85a, mhd_m85c. Delete there only with `cluster_rm.sh`.
-- Char-p pitfall for mod-p jet censuses: p well above the number of coordinates. Do not submit PLINE or PUNIV.
+  node2016. Delete there only with `swarm/ORCH/cluster_rm.sh` (`--dry-run` first). Lean v4.36.0 and Mathlib are
+  installed there (HOWTO, Lean, Cluster).
+- `cluster_out.py` copies the Slurm logs; copy task outputs by hand into `rounds/R20/cluster_out/<lane>_<REQ>/`.
+- Scratch file-count limit (about 1M): remove pinned worktrees after their OUT rows (kept: mhd_m85a, mhd_m85c).
+  Do not submit PLINE or PUNIV.
 
 ## Notes
 
-- Edit `swarm/sw` (and any script agents run) atomically: write a new file and `mv` it over; bash reads a running
-  script as it goes, so an in-place edit broke two of M173's referee's runs (9 Dec).
-- Take every time from `date` or git, never from memory. Record a thing before saying it is recorded.
-- A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M178 (Claude), X101 (Codex), S6 (strategy agents), Q5 (checking
-  agents).
+- Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
+- Take every time from `date` or git. Record a thing before saying it is recorded.
+- Open items, tooling backlog and rule suggestions for the user: `rounds/R20/LANES.md`, Open items carried over.
+- Next free IDs: M178 (Claude), X101 (Codex), S6 (strategy agents), Q5 (checking agents).
