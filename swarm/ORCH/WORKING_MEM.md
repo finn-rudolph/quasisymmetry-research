@@ -99,7 +99,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
 - Next from the plan when a slot frees (standing go): C1011 (kinds 10, 11 soundness), H3 (after X103's
-  `Hierarchy`), K2a, K4a, K4b, K3, CA (Opus pilot first), K2b (after D1), S2; M176-a (research: brief writer).
+  `Hierarchy`), K2a, K4a, K4b, K3, CA (pilot first), K2b (after D1), S2; M176-a (research: brief writer). All on Astra today (the user).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
@@ -113,6 +113,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - When slots are free, launch the lanes of `rounds/R20/proof_plan.md` without asking (the user, 10 Dec 14:40); new
   lanes outside the plan need the user's go.
 - Memory shares follow what is actually free (`free -m`, available), not a fixed 9 GB (the user, 10 Dec).
+- Today (10 Dec): every lane on Astra (Codex), research lanes and CA's pilot included (the plan's "Opus" marks are
+  overridden); every review (statement referees, proof referees, research referees) on Opus (the user, 10 Dec).
 - Proof lanes on Astra (Codex) again from the reset (the user, 9 Dec). Careful reviews by Opus, never Codex.
 - Claude agents run as tracked background tasks (Agent tool), not setsid/nohup; only `codex_lane.sh` uses setsid.
 - No new certificates through the Python checkers of M152, M155: only the Lean checkers (no M172-a).
