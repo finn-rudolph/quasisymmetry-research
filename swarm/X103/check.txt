@@ -49,3 +49,13 @@ Standard check.py axiom walk over the available non-test modules:
 PROOF	QS.BridgeOfHierarchy.proof
 PROOF	QS.Hierarchy.proof	QS.Hierarchy.ResidualSeries.quartic_rows,QS.Hierarchy.ResidualSeries.cubic_rows
 6540 declarations checked across 437 imported modules; 0 failures
+
+Full project check on d563e3d (cluster job 32558584):
+  210 register entries, 189 frozen, 448 project files; 0 forbidden-source hits.
+  Build exit 0; 6614 declarations checked by the axiom audit.
+  QS.ChartIdentities.proof: proved.
+  QS.BridgeOfHierarchy.proof: proved.
+  QS.Hierarchy.proof and QS.Bridge.proof: QS.Hierarchy.ResidualSeries.cubic_rows,
+    QS.Hierarchy.ResidualSeries.quartic_rows.
+  lean/check.sh PASS, exit 0.
+Transcript on swarm: rounds/R20/cluster_out/X103_full_check2/full_check2_32558584.txt

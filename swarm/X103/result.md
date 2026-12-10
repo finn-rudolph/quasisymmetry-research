@@ -1,6 +1,6 @@
 # X103 proof lane
 
-Two of the three frozen statements are proved. The level-three equivalence in the third statement is also proved. Two named coefficient lemmas remain at levels four and five. The Lean proof commit is `d563e3d982b1c7c9339c9b3cb399ef3a8b668041`.
+Two of the three frozen statements are proved. The level-three equivalence in the third statement is also proved. Two named coefficient lemmas remain at levels four and five. The full `lean/check.sh` passed on proof commit `d563e3d982b1c7c9339c9b3cb399ef3a8b668041` in cluster job 32558584.
 
 | Frozen statement | Result | Proof |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ The local hierarchy and bridge builds passed. The source audit checked 189 froze
 
 Cluster job **32551911** checked the two largest whole certificates at `acff89e`, with both actual proof bodies present. Both targets exited 0. R6 took 37 seconds and peaked at 5,914,244 KiB. H04 took 75 seconds and peaked at 10,448,968 KiB. The three smaller whole-row checks passed in the 4 GB share. Their individual peaks were not instrumented. The 2 GB and 4 GB trials of direct row substitution and the first serial 6 GB runs of the two largest whole checks were killed. A later local run built R6 in 38 seconds in the 6 GB share. All 441 modules outside the H04 dependency closure, excluding the empty library root, then built successfully. Job 32549242 used an earlier pair of placeholders and supplies no evidence for the two certificates. The successful transcript is `rounds/R20/cluster_out/X103_whole_checks2/whole_checks2_32551911.txt` on branch `swarm`.
 
-Cluster job 32556063 built all of `cc346e8` and confirmed that ChartIdentities and BridgeOfHierarchy use no unfinished lemmas. The overall check failed its source scan on misplaced instances, a tactic macro and an undocumented heartbeat limit. The corrections are in `d563e3d`. The final project-wide `lean/check.sh` for that commit was submitted as cluster job 32558584 because the local share cannot rebuild H04.
+Cluster job 32556063 built all of `cc346e8` and confirmed that ChartIdentities and BridgeOfHierarchy use no unfinished lemmas. The overall check failed its source scan on misplaced instances, a tactic macro and an undocumented heartbeat limit. The corrections are in `d563e3d`. The final project-wide `lean/check.sh` **passed** on that commit in cluster job **32558584**, with build exit 0, zero forbidden-source hits and 6,614 declarations checked. Its proof walk marks ChartIdentities and BridgeOfHierarchy proved and lists exactly the same two remaining lemmas for Hierarchy and the downstream Bridge. The final check reused previously checked chart artifacts. The standalone memory figures above apply to building those proofs from source. The full transcript is `rounds/R20/cluster_out/X103_full_check2/full_check2_32558584.txt` on branch `swarm`.
 
 ## Continuation
 
