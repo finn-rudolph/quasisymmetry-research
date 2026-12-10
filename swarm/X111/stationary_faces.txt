@@ -1,0 +1,9 @@
+The seven frozen field tables and R0 agree term by term with the source.
+a stationary.  Eta = -3*Z*c + Z*d + 20*c**2 + 4*c*d
+W = -2*(Z - 12)*(Z - 8)
+R0 = 16*C**2*(Z - 4)*(Z**2 + 2*Z - 64)
+resultant = -109051904*C**4
+b stationary.  Eta = -Z*c + 3*Z*d - 4*c*d - 20*d**2
+W = 2*(Z - 12)*(Z - 8)
+R0 = 16*C**2*(Z - 4)*(Z**2 + 2*Z - 64)
+resultant = 109051904*C**4

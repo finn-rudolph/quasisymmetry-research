@@ -1,0 +1,10 @@
+seed 1 trial 0 v1=-2: lowest order of R1 = -4; [p^-4]R1 = 120, -60 v1 = 120
+seed 1 trial 0 v1=0: lowest order of R1 = -3; [p^-4]R1 = 0, -60 v1 = 0; (ii) lhs = 391/3, 2x0^2 - hF = 391/3
+seed 1 trial 1 v1=-2/3: lowest order of R1 = -4; [p^-4]R1 = 40, -60 v1 = 40
+seed 1 trial 1 v1=0: lowest order of R1 = -3; [p^-4]R1 = 0, -60 v1 = 0; (ii) lhs = 181/40, 2x0^2 - hF = 181/40
+ALL MATCH
+seed 2 trial 0 v1=2/5: lowest order of R1 = -4; [p^-4]R1 = -24, -60 v1 = -24
+seed 2 trial 0 v1=0: lowest order of R1 = -3; [p^-4]R1 = 0, -60 v1 = 0; (ii) lhs = 271/75, 2x0^2 - hF = 271/75
+seed 2 trial 1 v1=1/2: lowest order of R1 = -4; [p^-4]R1 = -30, -60 v1 = -30
+seed 2 trial 1 v1=0: lowest order of R1 = -3; [p^-4]R1 = 0, -60 v1 = 0; (ii) lhs = -65/18, 2x0^2 - hF = -65/18
+ALL MATCH
