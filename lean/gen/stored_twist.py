@@ -34,10 +34,10 @@ def expanded(text, names, scale=1):
 def jet_source(basic):
     if basic.startswith("R") or basic == "D(u) - D_u":
         return cp.jet_source(basic)
-    y = re.fullmatch(r"D\(([vea])\) - D_\1", basic).group(1)
+    y = re.fullmatch(r"D\(([veacd])\) - D_\1", basic).group(1)
     rhs = cp.laurent._read(cp.ROWS/"field.txt",cp.laurent.ALL)["D_"+y]
     p = {k+(0,)*(len(cp.SRC)-len(cp.LETTERS)):-v for k,v in cp.letters_of(rhs,cp.LETTERS).items()}
-    lhs = {"v":"s2-v^2","e":"1/2*r3-1/2*u*r2-1/2*s3+1/2*v*s2","a":"A1"}[y]
+    lhs = {"v":"s2-v^2","e":"1/2*r3-1/2*u*r2-1/2*s3+1/2*v*s2","a":"A1","c":"c*r1+dl*t*c+2*c^2-2*c*d","d":"d*s1-dl*t*d-2*c*d+2*d^2"}[y]
     for k,v in expanded(lhs,cp.SRC).items():
         p[k] = p.get(k,0) + v
     return {k:v for k,v in p.items() if v}
@@ -53,12 +53,15 @@ def main():
             if name in configs:
                 assert configs[name] == data
             configs[name] = data
+    chart_fields = {"FieldC":"D(c) - D_c","FieldD":"D(d) - D_d"}
+    assert all(set(chart_fields.values()) <= set(json.loads(p.read_text())["chart"]["field_check"]) for p in sources)
+    configs.update({n:(expr,[0,0,0],Fraction(1)) for n,expr in chart_fields.items()})
     review = DIR/"review/twisted_rows.json"
     ref = json.loads(review.read_text())
     paths = [*sources,review,DIR/"review/twist_rows.py",DIR/"review/engine.py",cp.ROWS/"rows_jet.txt",cp.ROWS/"field.txt"]
     mods = Modules(__file__, [str(p.relative_to(ROOT)) for p in paths])
     for name,(basic,powers,scale) in configs.items():
-        row = ref[TRANSLATE.get(name,name)]
+        row = {"lane":[0,0,0],"poly":"0"} if name in chart_fields else ref[TRANSLATE.get(name,name)]
         assert powers == row["lane"]
         src = jet_source(basic)
         result = expanded(row["poly"],cp.RES,scale)

@@ -262,7 +262,7 @@ def c8():
     actual = f.resultant(h, "Y")
     _, raw = primitive(actual, ["g"])
     ref = {(int(m[0]),):int(z) for m,z in printed.terms() if z}
-    assert raw==ref or raw=={e:-z for e,z in ref.items()}
+    assert raw==ref, "the printed C8 primitive must keep its sign"
     run_resultant(mods, "NZeroC8Res123", f,h,"Y", "X89 collision_certificate.txt, M165 C8 at (1,2,3)")
     mods.register()
 

@@ -1,4 +1,4 @@
-STATUS 15:20 | MEMORY: M164 step 3 target QS.Proofs.M164NormsAccept is in the committed cluster/README.md (32 GiB requested); other three replays in job 32549735 | now: finite chart/tree ties | since last: 24 curve resultants and M164 RA/RB emitted | next: kernel windows and trees
+STATUS 15:45 | MEMORY: share raised to 6 GiB; M164 norms passed cluster 4.7 GB peak; C3 560 and M155 R2 closing in cluster job 32549735 | now: additional kernel checks | since last: four tied C3 acceptances and complete finite W0p1 tree passed | next: mixed transitions and global project check
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 
@@ -32,3 +32,5 @@ Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=4 on all Python runs; Lean re
 15:12. Reread inbox. M164 step 3 (`QS.Proofs.M164NormsAccept`) hit the 4 GiB cap in 43 seconds. M164 conic inclusion, the three z-pseudodivisions and factorization, the two line divisions and the specialized line gcd passed. All five C2 syzygies and all 25 C8(123) points passed in the Lean kernel.
 
 15:20. Read 15:13 inbox. The requested M164 step-3 target was already committed in cluster/README.md, in the same commit as the M164 proof and data. The three targets in 32549735 stay fixed. M152's last gcd needs multiple data modules to satisfy the 2 MB rule; the individual input polynomials and the mathematical target remain the same.
+
+15:45. Read the 15:32 inbox. The orchestrator reports that `QS.Proofs.M164NormsAccept` passed in cluster job 32550352 at 8ebdf705, exit 0 in 65 seconds, largest Lean process 4.7 GB. Local share now 6 GiB. The remaining original cluster job is 32549735. Locally, all four order-161/203 acceptances passed with the explicit ties; the complete W0=+1 tree built in 7.8 seconds. A tool transport interruption left the active Lake invocation running under its original timeout; its output file is being monitored.

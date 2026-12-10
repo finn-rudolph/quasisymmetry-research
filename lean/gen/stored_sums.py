@@ -72,6 +72,53 @@ def boundary():
     mods.register()
 
 
+def axis():
+    from collections import defaultdict
+    from flint import fmpq, fmpq_mat, fmpq_mpoly_ctx
+    from stored_c3 import SOURCES, generators, verify_rows
+    verify_rows()
+    paths=["swarm/M160/n0/axis9.py",*[p for p in SOURCES if any(s in p for s in
+          ["verify9","C3.txt","res_L45","generators.py","own.py","common.py"])]]
+    mods=Modules(__file__,paths)
+    remaining=[v for v in generators.own.PROF if v not in ("omF","lFG")]
+    ctx=fmpq_mpoly_ctx.get(("t","c","d",*remaining))
+    matrix=[]
+    rhs=[]
+    for i in range(9):
+        row=[fmpq(0)]*3
+        coeffs=defaultdict(fmpq)
+        for (t,c,d,a,u,v,e,*profile),co in generators.data(i):
+            hp=generators.DEGREES[i]-a-u-v-2*e
+            prof=dict(zip(generators.own.PROF,profile,strict=True))
+            co*=4**prof.pop("omF")
+            ell=prof.pop("lFG")
+            co*=(-2)**ell
+            prof["omG"]+=ell
+            if hp==0 and not any(prof.values()):
+                if u+v+e==1:
+                    row[0]+=v*co
+                    row[1]+=e*co
+                if u+v+e==2:
+                    row[2]+=(-1)**v*co
+            if hp==1 and u+v+e==0:
+                powers=(t-generators.UNITS[i//3]+4,c+3,d+3,*(prof[n] for n in remaining))
+                assert min(powers)>=0
+                coeffs[powers]+=co
+        matrix.append(row)
+        rhs.append(ctx.from_dict(dict(coeffs)))
+    piv=[0,3,6]
+    inv=fmpq_mat([matrix[j] for j in piv]).inv()
+    tangent=[-sum((inv[i,j]*rhs[k] for j,k in enumerate(piv)),ctx.constant(0)) for i in range(3)]
+    transcript=(ROOT/"swarm/M160/n0/verify9.txt").read_text().splitlines()
+    assert "normalization (tcd)^4; derivatives of (v0,e0,s0) "+" ".join(map(str,tangent)) in transcript
+    ids=[]
+    for i in range(9):
+        pairs=[(ctx.constant(1),rhs[i]),*((ctx.constant(a),t) for a,t in zip(matrix[i],tangent,strict=True))]
+        ids.append((f"C7 row {i}, (tcd)^4 normalization",pairs))
+    write_sums(mods,"NZeroC7Axis",ids,ctx.names(),"M160 n0/axis9.py and verify9.txt, nine first-h remainders")
+    mods.register()
+
+
 def centre():
     sys.path.insert(0, str(ROOT/"swarm/M164/cert"))
     from polyparse import CTX, parse
@@ -138,9 +185,11 @@ def centre():
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--family",choices=["C2","M164"])
+    parser.add_argument("--family",choices=["C2","C7","M164"])
     args=parser.parse_args()
     if args.family in (None,"C2"):
         boundary()
+    if args.family in (None,"C7"):
+        axis()
     if args.family in (None,"M164"):
         centre()

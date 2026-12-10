@@ -36,7 +36,7 @@ def write_accept(mods,mod,imports,cond,label):
                f"  unfold {st}\n  decide +kernel\n\nend QS","","")
 
 
-def emit(source,check,eqs,cut,field_orders):
+def emit(source,check,eqs,cut,field_orders,preinv):
     cert=check.cert
     chart=cert["chart"]
     names=check.vars
@@ -56,11 +56,11 @@ def emit(source,check,eqs,cut,field_orders):
     t_order=field_orders["t"]
     def bind_chart(e, cuts, original=False):
         for n,rhs in chart["define"]:
-            if original and n not in ("t","w","x","l","a","c","d"):
+            if original and n not in ("t","w","x","l","a","c","d","ci","di","ti","sigma","u","v","e"):
                 continue
             if n in ("ci","di","ti"):
                 arg=n[0]
-                definition=f"(.inv {e.env[arg]} {inv_window(check.env[n])})"
+                definition=f"(.inv {e.env[arg]} {inv_window(preinv[n] if original else check.env[n])})"
                 sym=e.prefix+"_"+n
                 e.defs.append(f"def {sym} : Expr := {definition}")
                 e.env[n]=sym
@@ -72,7 +72,9 @@ def emit(source,check,eqs,cut,field_orders):
             e.bind(n,rhs,cuts.get(n))
     pre=cp.Expressions(names,chart["uniformizer"],chart["series"],"pre")
     bind_chart(pre,{},True)
-    pre.bind("D_t",fields["D_t"])
+    field_vars = ["t"] if chart.get("jets") == "twisted" else list(field_orders)
+    for y in field_vars:
+        pre.bind("D_"+y,fields["D_"+y])
     ds += pre.defs
     field_expr=pre.translate("D(t) - D_t")
     bind_chart(e,cut)
@@ -109,11 +111,21 @@ def emit(source,check,eqs,cut,field_orders):
   first := lo
   expected := expected""")
     ds.append(f"def tField : SeriesCert := series {field_expr} 0 []")
+    for y in field_vars:
+        if y != "t":
+            field_expr = pre.translate("D("+y+") - D_"+y)
+            ds.append(f"def {y}Field : SeriesCert := series {field_expr} 0 []")
     mods.write("Data",base,["QS.Defs.CertStoredChart"],hd+"\n\n".join(ds)+end,
                f"`{ns}.series`, `{ns}.images`, and chart inputs",source.name+" finite chart and field precision")
     order="none" if t_order==INF else f"(some {cp.integer(t_order)})"
     write_accept(mods,base+"FieldT",["QS.Data."+base],f"Cert.Place.checkField .curve Cert.Data.{base}.tField {order} = true",
                  source.name+" field equation for t")
+    for y in field_vars:
+        if y != "t":
+            pr=field_orders[y]
+            bound="none" if pr==INF else f"(some {cp.integer(pr)})"
+            write_accept(mods,base+"Field"+y.upper(),["QS.Data."+base],f"Cert.Place.checkField .curve Cert.Data.{base}.{y}Field {bound} = true",
+                         source.name+" field equation for "+y)
     for r in cert["residuals"]:
         n=r["name"]
         mod=base+n.replace("_","")
@@ -149,12 +161,16 @@ def emit(source,check,eqs,cut,field_orders):
 
 def convert(source):
     orders={}
+    preinv={}
     cut={}
     class Export(reader(M155READER)):
         def chart_laurent(self, chart, cut=None, quiet=False):
             if cut:
                 cuts.update(cut)
-            return super().chart_laurent(chart,cut,quiet)
+            ans=super().chart_laurent(chart,cut,quiet)
+            if not cut:
+                preinv.update({n:s for n,s in self.env.items() if n in ("ci","di","ti")})
+            return ans
         def say(self,*args):
             s=" ".join(map(str,args))
             m=re.match(r"field identity D\(([a-z])\) - D_\1: (.*)$",s)
@@ -164,7 +180,7 @@ def convert(source):
             return super().say(*args)
         def run_steps(self,steps,eqs,nonzero,label):
             assert label=="root"
-            emit(source,self,eqs,cuts,orders)
+            emit(source,self,eqs,cuts,orders,preinv)
     cuts=cut
     Export(source).run()
 
