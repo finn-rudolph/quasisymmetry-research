@@ -88,9 +88,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
-  - X106 (D1) ENDED 16:17; continued by X118. Its full check on the cluster (job 32556186 at 6f6098a; preempted
-    once, restarted 17:41): when it ends, `cluster_out.py X106/full_check 32556186`, meaning, and copy the cluster's
-    compiled X106 modules into X118's worktree build (the user's option a); tell X118.
+  - X106 (D1) ENDED 16:17; continued by X118. Its cluster job 32556186 was cancelled 18:26 (superseded: X118 found 26
+    static-band checks false, an export fault in X106's generator, fixed at 64004e6). X118/full_check 32568606 at 64004e6
+    (cluster worktree `lean_X118`, build cache from `lean_X106`): when it ends, `cluster_out.py X118/full_check 32568606`,
+    meaning, and copy the cluster-built proof files into X118's worktree build (the user's option a); tell X118.
   - X118 (D1 continued, X106's branch with swarm merged; E1-E8 as the user decided) cores 8-11, 4 GB, from 17:54, 4 h
     (stop about 22:09). Its build has the cluster-built M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
     M164NormsAccept. At its end: a light re-review of the changed statements, the freeze (user's go), merge with the
@@ -112,7 +113,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
 - Next from the plan when a slot frees (standing go): X112's, X111's and X103's named lemmas (continuations), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
-- Cluster: job 32556186 (X106/full_check) running. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
+- Cluster: job 32568606 (X118/full_check) running. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
