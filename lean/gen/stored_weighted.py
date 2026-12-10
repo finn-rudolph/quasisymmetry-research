@@ -36,13 +36,15 @@ def emit(source):
             item = items[len(done)]
             label = item["name"]
             if label in expects:
-                form = self.poly(expects[label])
+                assert form == self.poly(expects[label]), (base, label, "M152 expect")
             ws = [ratio(w[n]) if n in w else 0 for n in self.vars]
             k = math.lcm(*(v.denominator for v in ws))
             ws = [int(k * v) for v in ws]
-            degree = k * ratio(top)
-            assert degree.denominator == 1
-            assert k * ratio(top) == k * Fraction(item["top_weight"])
+            scaled = k * ratio(top)
+            assert scaled.denominator == 1 and scaled == k * Fraction(item["top_weight"])
+            # weight(ws, code) may be a FLINT fmpz. Compare two integers: its
+            # mixed equality with Fraction can be false even at the same value.
+            degree = scaled.numerator
             ps = [(self.vars.index(a), self.vars.index(b)) for a,b in cert["chart"]["inverse_pairs"]]
             den, terms = pack(f)
             mod = base + label
@@ -53,10 +55,15 @@ def emit(source):
             end = "\n\nend\n\nend " + ns
             imports = ["QS.Defs.CertWeighted"]
             chunks = []
+            selected = []
             for i in range(0, len(terms), 96):
                 block = terms[i:i + 96]
                 band = [(c,m) for c,m in block if weight(ws,m) == degree]
+                selected.extend(band)
                 chunks.append(f"def band{i//96} : Poly × Poly :=\n  ({poly(den,block)}, {poly(den,band)})")
+            fd,ft = pack(form)
+            assert ft and [(c*fd,m) for c,m in selected] == [(c*den,m) for c,m in ft], (
+                base, label, "exported bands disagree with the source's complete top form")
             prefix = mod + "Part"
             # Group many short polynomial declarations into a module.
             for start in range(0, len(chunks), 40):

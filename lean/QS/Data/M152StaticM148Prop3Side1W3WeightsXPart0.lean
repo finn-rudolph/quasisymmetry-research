@@ -212,7 +212,12 @@ def band1 : Poly × Poly :=
     (Int.negSucc (nat_lit 137215), nat_lit 36894051110324666624),
     (Int.negSucc (nat_lit 12287), nat_lit 36894051110324731904),
     (Int.ofNat (nat_lit 5888), nat_lit 36894332576677756928),
-    (Int.ofNat (nat_lit 40960), nat_lit 36894332580972724225)], 128⟩, ⟨[], 128⟩)
+    (Int.ofNat (nat_lit 40960), nat_lit 36894332580972724225)], 128⟩, ⟨[(Int.ofNat (nat_lit 45056), nat_lit 36894051110324535553),
+    (Int.ofNat (nat_lit 11520), nat_lit 36894051110324536064),
+    (Int.ofNat (nat_lit 12288), nat_lit 36894051110324600833),
+    (Int.negSucc (nat_lit 161279), nat_lit 36894051110324601344),
+    (Int.negSucc (nat_lit 137215), nat_lit 36894051110324666624),
+    (Int.negSucc (nat_lit 12287), nat_lit 36894051110324731904)], 128⟩)
 
 def band2 : Poly × Poly :=
   (⟨[(Int.negSucc (nat_lit 141567), nat_lit 36894332580972724736),
