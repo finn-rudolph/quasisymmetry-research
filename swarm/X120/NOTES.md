@@ -1,5 +1,5 @@
-STATUS 18:23 | now: constructing coordinates for the truncated jet ring | since last: kind 13 proved and targeted build passed at a888c09 | next: identify the ideal rank with the product-row matrix rank
+STATUS 18:35 | now: both frozen soundness statements proved | since last: branch rank proof completed and full check passed on Lean source 68583ea | next: handoff for review
 
-The kind 13 proof in CertLowDegreePolynomial and CertLowDegreeLift uses the sorted last term to recover the degree and leading coefficient. Gauss's lemma applies to the primitive part even when the checked numerator has content. No gap encountered.
+Both proofs have only the three standard axioms. The report and extracted check rows are in result.md and check.txt.
 
-For kind 9, the column codes enumerate bounded three-variable exponents. The ideal power of the variables is the kernel of coefficient restriction to those exponents (Mathlib's mem_pow_idealOfVars_iff'). Polynomial relations bound the generic column span. To transport this bound through a zero diagonal at specialization, use a largest nonzero minor of the specialized matrix.
+Kind 9 uses quotient coefficient coordinates, the exact span of generator multiples and an integer parameter matrix. A nonzero maximal specialized minor gives the specialization inequality even when a relation diagonal vanishes. Kind 13 lifts root-free, degree-preserving reduction through the primitive part. The stored-jet tie to the original chart rows is downstream.

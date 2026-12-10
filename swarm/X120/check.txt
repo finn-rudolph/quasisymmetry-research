@@ -1,0 +1,13 @@
+Lean source commit 68583ea (branch X120)
+Command: swarm/sw lean X120 lean/check.sh
+Scope cap: 3072 MB. Exit status: 0.
+Selected lines from the full check:
+  229 rows, 200 frozen; 599 project files
+  0 hits
+  exit 0; declarations that use sorry: 47
+  9545 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CertBranchRankSound.proof             frozen   proved
+  QS.CertLowDegreeIrredSound.proof         frozen   proved
+  PASS
+AX	QS.Proofs.CertBranchRankSound	QS.CertBranchRankSound.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertLowDegreeIrredSound	QS.CertLowDegreeIrredSound.proof	propext,Classical.choice,Quot.sound
