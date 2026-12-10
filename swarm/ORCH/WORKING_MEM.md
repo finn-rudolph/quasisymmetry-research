@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 19:22.
+10:26 on 272597c. Written 9 Dec 19:24.
 
 ## Aim of round 19
 
@@ -36,8 +36,11 @@ independent lanes never get it.
   option). At its end: light referee, plus careful for IsGerm and PlaceLeaf.
 - **X99** (checkers, kinds 10, 11; light) RUNNING from 19:22, 3 h, cores 4-7, 2 GB, PID 1547566, worktree
   `~/Code/mhd_wt/X99`; waiter `scratchpad/wait_x99.sh`.
-- **X100** (checkers, kinds 7, 8 in M173's forms; light) RUNNING from 19:22, 3 h, cores 8-11, 3 GB, PID 1547619,
-  worktree `~/Code/mhd_wt/X100`; waiter `scratchpad/wait_x100.sh`.
+- **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
+  user wants it on Opus) RUNNING from 19:25, 3 h, Opus subagent, cores 8-11, 3 GB, worktree `~/Code/mhd_wt/M177`;
+  agent ID in `swarm/.state/M177.agent` (its end notifies me).
+- **M174's referee** checks the edits I applied (a7cdf11; the user asked, 9 Dec); it appends to
+  `swarm/M174/REVIEW.md` in the main checkout, no Lean run. A correction goes to the user (rows frozen).
 - **Queue:** kind 12 needs a fan format (a design lane); M176-a (cell (ii) for germs, Opus); proof lanes (the
   user's go on which, tomorrow's Codex limits).
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
@@ -45,8 +48,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 X98; 4-7 X99; 8-11 X100; 12-15 free; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: X98 4, X99 2, X100 3 (full). Lean's oleans are
+- **Cores:** 0-3 X98; 4-7 X99; 8-11 M177; 12-15 free; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: X98 4, X99 2, M177 3 (full). Lean's oleans are
   shared file pages, so real use is below the shares. A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
@@ -123,6 +126,7 @@ independent lanes never get it.
   lane dropped (9 Dec). Careful reviews by Opus, never Codex. Review tier (careful or light) agreed with the
   user per lane (ORCH.md, 9 Dec): the tiers in the plan below are proposals to agree.
 - (T0) parked as M166-a; no larger rerun of M166/w2.
+- **No more Astra (Codex) lanes after X99** (the user, 9 Dec 19:25: Astra usage almost up). New lanes: Claude.
 - No new certificates go through the Python checkers of M152, M155: new certificates go through the Lean checkers
   only (the user, 9 Dec, after M172's referee; no M172-a).
 - K4's research lane: Opus, with a brief writer (`rules/BRIEF_REPO.md`), at the first free slot (the user, 9 Dec).
@@ -171,5 +175,5 @@ cluster's base Lean project.
   script as it goes, so an in-place edit broke two of M173's referee's runs (9 Dec).
 - Take every time from `date` or git, never from memory. Record a thing before saying it is recorded.
 - A stuck agent: check its wait loops (`pgrep -x sleep`, their parents) before anything else.
-- Next free IDs: M177 (Claude), X101 (Codex), S6 (strategy agents), Q5 (checking
+- Next free IDs: M178 (Claude), X101 (Codex), S6 (strategy agents), Q5 (checking
   agents).
