@@ -12,7 +12,7 @@ namespace QS.Cert.Place
 
 variable {F : Type} [Field F] (ν : AddValuation F (WithTop ℤ))
 
-theorem qeval_eq_value [CharZero F] (p : Poly) (x : ℕ → F) : p.qeval x = p.value x := by
+theorem qeval_eq_value {K : Type*} [Field K] [CharZero K] (p : Poly) (x : ℕ → K) : p.qeval x = p.value x := by
   simp [Poly.qeval, Poly.value, div_eq_mul_inv, mul_comm]
 
 theorem rat_integral [Algebra ℂ F] [CharZero F] (hp : TStar.IsPlace ν) (r : ℚ) :
