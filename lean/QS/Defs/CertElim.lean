@@ -126,7 +126,9 @@ def evalAllAt (w : List ℕ) (f : List CPoly) : List ℤ :=
 descending, of lengths `m + 1`, `n + 1`; returns `(F, V)` with `Res(f₀, g₀) · F ≡ V`. Each step is one of Mathlib's
 lemmas: `n = 0`: `g₀^m` (`resultant_zero_right_deg`); `m = 0`: `f₀^n` (`resultant_zero_left_deg`); `m < n`: swap,
 times `(-1)^(mn)` (`resultant_comm`); else `f ← b f - a U^(m-n) g` without its zero head, `F ← F b^n`,
-`C ← C (-1)^n b` (`resultant_C_mul_left`, `resultant_add_mul_left`, `resultant_succ_left_deg`). -/
+`C ← C (-1)^n b` (`resultant_C_mul_left`, `resultant_add_mul_left`, `resultant_succ_left_deg`); a head `0` of `g`:
+drop it, `C ← C a` (`Res_{m,n}(f, g) = f_m Res_{m,n−1}(f, g)` when `g_n = 0`: `resultant_comm`,
+`resultant_succ_left_deg`, `resultant_comm`; the signs cancel, `(−1)^{2mn}`). -/
 def resLoop (M : ℕ) (fuel : ℕ) :
     ℕ → ℕ → List ℕ → List ℕ → ℕ → ℕ → Option (ℕ × ℕ) :=
   Nat.rec (motive := fun _ => ℕ → ℕ → List ℕ → List ℕ → ℕ → ℕ → Option (ℕ × ℕ))
@@ -135,6 +137,7 @@ def resLoop (M : ℕ) (fuel : ℕ) :
       bif Nat.beq n 0 then some (F, Nat.mod (Nat.mul C (Nat.mod (Nat.pow (headN g) m) M)) M)
       else bif Nat.beq m 0 then some (F, Nat.mod (Nat.mul C (Nat.mod (Nat.pow (headN f) n) M)) M)
       else bif Nat.blt m n then r n m g f F (Nat.mod (Nat.mul C (negPow M (Nat.mul m n))) M)
+      else bif Nat.beq (headN g) 0 then r m (Nat.sub n 1) f (tailN g) F (Nat.mod (Nat.mul C (headN f)) M)
       else forceN (headN g) (fun b => forceN (headN f) (fun a =>
              forceN (Nat.mod (Nat.mul F (Nat.mod (Nat.pow b n) M)) M) (fun F' =>
              forceN (Nat.mod (Nat.mul (Nat.mul C b) (negPow M n)) M) (fun C' =>

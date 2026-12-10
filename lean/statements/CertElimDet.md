@@ -75,7 +75,8 @@ $D_j=n\deg_{x_j}f+m\deg_{x_j}g$ ($\deg_{x_j}f$ the largest digit $j$ of a code i
 - *at each point* $w$ of the grid $\prod_{j<r}\{1,\dots,D_j+1\}$ (a single empty point if $r=0$): with $f(w)$,
   $g(w)$ the integer polynomials in $U$ at $x_j=w_j$ and $c$ the largest absolute value of their coefficients,
   $N!\,c^N+|\kappa R(w)|<M$ ($N=m+n$); M173's Euclidean loop on $f(w),g(w)$ modulo $M$ (pseudo-remainders with
-  formal degrees, each step one of Mathlib's resultant lemmas) returns a multiplier $F$ and a value $V$ with
+  formal degrees, each step one of Mathlib's resultant lemmas; a head of $g(w)$ that is 0 mod $M$ is dropped and $C$
+  multiplied by the head of $f$) returns a multiplier $F$ and a value $V$ with
   $\gcd(F,M)=1$ and $V\equiv\kappa R(w)\,F\pmod M$.
 Each point is a separate Boolean check, so that a certificate theorem can check each point in a theorem of its own.
 
@@ -97,7 +98,7 @@ ascending); checkpoints, a list of (number of steps, packed rows). The checker c
   one natural number in 72-bit slots, the minor's column $j$ in slot $N-j$, a salt in slot 0 that is combined like
   a column and never pivoted; a pivot is a row whose head is nonzero mod $p$). Segment 0 starts from the selected
   rows packed by the kernel (one walk through the rows and the row indices, and through each row and the omitted
-  columns; columns of a row strictly ascending and below $n_c$), segment $k>0$ from checkpoint $k$; segment $k$ runs the
+  columns; columns of a row strictly ascending and below $n_c$), segment $k>0$ from checkpoint $k$ (counted from 1); segment $k$ runs the
   steps of checkpoint $k+1$ and must give exactly its packed rows; the last segment must eliminate every remaining
   column, a pivot found at every step.
 
@@ -117,10 +118,11 @@ this is the identity of polynomials $\operatorname{Res}_U(f,g)=\kappa R$.
 **2. Coprimality (`QS.CertCoprimeSound`).** If a stored form 7b passes, then $P_1=G_1S_1$ and $P_2=G_2S_2$ in
 $\mathbb Z[X]$ ($P_i$ the eliminants at $x_0=X$), and $S_1$, $S_2$ are coprime in $\mathbb Q[X]$ (there are $a,b\in\mathbb Q[X]$ with
 $aS_1+bS_2=1$). In particular, if $G_1=G_2=G$, then $G$ is a greatest common divisor of $P_1$ and $P_2$ in
-$\mathbb Q[X]$.
+$\mathbb Q[X]$. The orders of $P_i$ at 0 are not claimed (no guard on $S_i(0)$).
 
 **3. Nonzero minors (`QS.CertMinorSound`).** If a stored form 8a passes the head check and every segment, then the
-minor has nonzero determinant (over $\mathbb Z$), and the rank of $A$ (over $\mathbb Q$) is at least $N$.
+minor has nonzero determinant (over $\mathbb Z$), and the rank of $A$ (over $\mathbb Q$) is at least $N$. $A$ is the
+stored matrix; that it is the Macaulay matrix of given polynomials is not part of this statement.
 
 **4. Exact determinants (`QS.CertDetSound`).** If a stored form 8b passes, the determinant of the matrix is $d$.
 
@@ -144,8 +146,9 @@ its sources and emulates every kernel check before it writes.
 - **`QS.CertCoprime_witness_accept`.** Statement 2's hypothesis holds for C8's closing: the two full guards
   (primitive resultant times $P(0,g)$, positions (1,3,5) and (1,2,3)), $G_1=G_2=g^2$, $p=65521$, so their gcd over
   $\mathbb Q$ is $g^2$ as X89 prints.
-- **`QS.CertCoprime_witness_control`.** It fails with one coefficient of $S_2$ changed, and with the second pair
-  replaced by the first (not coprime).
+- **`QS.CertCoprime_witness_control`.** It fails with one coefficient of $S_2$ changed (at the exact product
+  $P_2=G_2S_2$; the coprimality mod $p$ alone would pass), and with the second pair replaced by the first (at the
+  coprimality mod $p$: not coprime).
 - **`QS.CertMinor_witness_accept`.** Statement 3's hypotheses hold for N = 0's C3 minor of order 161, direction
   (1,3,5) (M173's export of M160's minor, residue 1036 mod 65521), in two segments (a checkpoint after 80 steps).
 - **`QS.CertMinor_witness_control`.** It fails when one entry is changed so that the minor becomes singular mod

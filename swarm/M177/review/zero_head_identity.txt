@@ -1,0 +1,1 @@
+Res_{m,n}(f,g) = f_m Res_{m,n-1}(f,g) when g_n = 0, 300 random cases: True

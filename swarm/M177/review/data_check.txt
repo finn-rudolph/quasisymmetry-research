@@ -1,0 +1,17 @@
+C8 f == X89 P (Y^0..Y^4): True
+C8 g == X89 Q (Y^0..Y^3): True
+C8 det(Mathlib sylvester P Q 4 3) == kappa * R: True
+C8 R == +- X89 printed primitive resultant (as printed, with its square factor): True False deg R = 12
+gcd: G1 = G2 = g^2: True
+gcd: P1 = G1 S1, P2 = G2 S2: True True
+gcd: P at (1, 3, 5) == +- X89's resultant * P(0, g): True
+gcd: P at (1, 2, 3) == +- X89's resultant * P(0, g): True
+gcd over Q of P1, P2: 49*g**2 ; of S1, S2: 49
+X73 f == 2(3v^3+26v^2+8v+152): True
+X73 h == v^4-57v^3-1362v^2-52v+552: True
+X73 det(Mathlib sylvester f h 3 4) = -5513786617356288 ; stored kappa*R = -5513786617356288 ; equal: True ; (-24)^3 * 398856092112 = -5513786617356288
+X73 det(sylvester f (g k^2) 3 4) = 398856092112 (X73 prints 398856092112)
+C3 rows: 161 ; det mod p (accepted) = 1036 (M160: 1036)
+C3 singular control: row 0 differs at [(0, -475968, -473454)] ; other columns equal: True ; det mod p = 0
+C6 matrix [[45, 0, -4], [-414, -18, -20], [396, -18, 20]] det = -90720 ; stored -90720
+n0.tex l. 258: $\left(\begin{smallmatrix}45&0&-4\\-414&-18&-20\\396&-18&20\end{smallmatrix}\right)$, determinant $-90720$
