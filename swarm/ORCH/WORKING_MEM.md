@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 20:02.
+10:26 on 272597c. Written 9 Dec 20:03.
 
 ## Aim of round 19
 
@@ -31,10 +31,8 @@ independent lanes never get it.
   - X97 C2: reviewed (all FAITHFUL), merged, frozen; notes for its proof lane in its review.
 - **M176** REVIEWED (Lemmas T, L, A, I accepted; b400eeac's place form accepted in outline, pending cell (ii) for
   germs: candidate M176-a).
-- **X98** REVIEWED (all FAITHFUL; `NoSurface` ready for K5; `swarm/X98/REVIEW.md`). Docstring edits E1-E4 applied by
-  me (c4ec94f, check PASS); the referee checks them; then merge, freeze. Asked the user: `letI` in proofs (REVIEW,
-  ambiguity 3: README forbids local instances, check.py does not flag `letI`), needed before the `NoTransversalTX`
-  proof lane. Ambiguities 1, 2 kept as recommended; 4 (composition statements per case proof) only if proofs split.
+- **X98** merged, frozen (18 rows). Open for the user: `letI` in proofs (X98 REVIEW ambiguity 3: README forbids
+  local instances, check.py does not flag `letI`); needed before the `NoTransversalTX` proof lane.
 - **X99** (checkers, kinds 10, 11) continued on Opus from 19:40, 3 h, cores 4-7, 2 GB, same worktree; its end
   notifies me. Then its light referee.
 - **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
@@ -47,8 +45,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 0-3 X98; 4-7 X99; 8-11 M177; 12-15 free; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: X98 4, X99 2, M177 3 (full). Lean's oleans are
+- **Cores:** 4-7 X99; 8-11 M177; 0-3, 12-15 free; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: X99 2, M177 3. Lean's oleans are
   shared file pages, so real use is below the shares. A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
@@ -66,8 +64,8 @@ independent lanes never get it.
 ## Lean state
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
-  sha256. Keep states there, never here. On swarm: 133 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
-  M171 13, X95 10, X96 2, M175 22, X97 6, M174 23). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
+  sha256. Keep states there, never here. On swarm: 151 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
+  M171 13, X95 10, X96 2, M175 22, X97 6, M174 23, X98 18). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
   `QZero_witness`, X95's seven K3 statements, `TopInputs`, `NOfInputsOfTopInputs`, M175's
   statements, X97's four. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
   `QS.TStar4OfParts` (e384a4f).
