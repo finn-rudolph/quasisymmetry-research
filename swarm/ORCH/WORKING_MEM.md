@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 18:46.
+10:26 on 272597c. Written 9 Dec 19:17.
 
 ## Aim of round 19
 
@@ -18,10 +18,7 @@ independent lanes never get it.
   `cluster_out.py`, then a referee before any use (M173 REVIEW says what to read).
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as
   proposed). Worktrees `~/Code/mhd_wt/<ID>`. At each end: referee per tier, merge, freeze.
-  - M174 K2 ENDED 18:17; REVIEWED (careful: the place lemma and `Places` FAITHFUL; `CurvePoleCells` needs edit 1,
-    X = 2 h_F L; edits 2, 3 new witnesses). The user allowed the referee to edit the lane's files (9 Dec); it is
-    applying edits 1-3 and rerunning the check. Then merge, freeze. Ambiguities A1-A6 taken as recommended. For the
-    round's close: the zero-constant invariant curve on which the four rows vanish (M174 REVIEW §3, §8).
+  - M174 K2: reviewed (FAITHFUL after edits, applied by me with the user's go), merged, frozen (23 rows).
   - M175 H: reviewed (all FAITHFUL, careful `GenuineRows` included), merged, frozen. For H's proof lanes: prove
     `Hierarchy`, `LevelTwo`, `ProfileRelation`, `ChartIdentities` (its four row identities), `QZeroJets`;
     `GenuineRows` is off that path. Its notes are in (the user, 9 Dec): `lean/README.md` (tests, `meta import`,
@@ -34,8 +31,8 @@ independent lanes never get it.
 - **M176** REVIEWED (Lemmas T, L, A, I accepted; b400eeac's place form accepted in outline, pending cell (ii) for
   germs: candidate M176-a). X98 (the user, 9 Dec): one Astra lane for K4's statements from `swarm/M176/K4_sheet.md`
   with the four corrections of `swarm/M176/REVIEW.md` ("What to change") and K2's germ statements (IsGerm,
-  PlaceLeaf, G1 with X = 2 h_F L, G2); after M174's freeze. The referee advises careful for IsGerm and PlaceLeaf
-  (asked the user).
+  PlaceLeaf, G1 with X = 2 h_F L, G2); after M174's freeze (done). Tier (the user, 9 Dec): careful for IsGerm and
+  PlaceLeaf, light for the rest.
 - **Queue** (4-lane limit, 9 GB): the checkers for kinds 10, 11 after M174's review freezes `Places`
   (`TStarGradings` frozen); kinds 7, 8 in M173's forms after its review; kind 12 needs a fan format (a design lane);
   K4's statements after M176; proof lanes (the user's go on which, tomorrow's Codex limits).
@@ -63,8 +60,8 @@ independent lanes never get it.
 ## Lean state
 
 - The register `lean/STATEMENTS.md` (on swarm) holds every row's state: planned, draft, review, reviewed, frozen with
-  sha256. Keep states there, never here. On swarm: 110 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
-  M171 13, X95 10, X96 2, M175 22, X97 6). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
+  sha256. Keep states there, never here. On swarm: 133 rows, all frozen ((N) 7, X91 8, M170 7, M169 25, X93 10,
+  M171 13, X95 10, X96 2, M175 22, X97 6, M174 23). `sorry`: the proofs of N, TStar4, TCore, TCurve, TConstCurv, Level2, Bridge, QZero, NOfInputs,
   `QZero_witness`, X95's seven K3 statements, `TopInputs`, `NOfInputsOfTopInputs`, M175's
   statements, X97's four. Proved: checker soundness CertSum, CertDeriv, CertTable (M169), CertBranch (X94);
   `QS.TStar4OfParts` (e384a4f).
