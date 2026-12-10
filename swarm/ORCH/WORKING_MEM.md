@@ -97,7 +97,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   - X106 (D1, data) cores 12-15, from 14:45, 4 h (18:59); scope at 6 GB since 15:34 (this turn only). Cluster: job
     32550352 (M164NormsAccept) PASSED, 4.7 GB; job 32549735 (M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
     NZeroC3D123N560Accept) PASSED, 7.3 / 6.9 / 6.9 GB each alone (OUT 16ccc47): X106's merge check needs SW_MEM_GB >= 8
-    with few lanes running, or runs on the cluster.
+    with few lanes running, or runs on the cluster. Full check at 6f6098a: job 32556186 (X106/full_check, 4 cores,
+    64 GB, 8 h); when it ends: `cluster_out.py X106/full_check 32556186`, meaning, X106's INBOX or its merge.
     Cluster worktrees `lean_X106` (f9956642), `lean_X106b` (8ebdf705); branch X106 on origin.
   - X111 (K4a: surface leaves, `NoSurfaceOfLeaves`, `NoSurface`) cores 0-3, 3 GB, from 16:08, 4 h (stop about 20:23).
   - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24). URGENT 15:12: M152 §1's proof of clause E
