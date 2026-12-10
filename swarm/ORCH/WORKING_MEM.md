@@ -36,9 +36,9 @@ independent lanes never get it.
 - **X99** ENDED 20:03 (5 soundness statements, 4 witnesses proved, check PASS); its light referee (Opus) RUNNING from
   20:04, cores 4-7, 3 GB, worktree `~/Code/mhd_wt/X99`; its end notifies me. Then: apply edits, referee checks, merge,
   freeze. For later lanes: jet-form rows R3-R7 (2019-2235 terms) need chunking in clearing checks (X99 result.md).
-- **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
-  user wants it on Opus) RUNNING from 19:25, 3 h, Opus subagent, cores 8-11, 3 GB, worktree `~/Code/mhd_wt/M177`;
-  agent ID in `swarm/.state/M177.agent` (its end notifies me).
+- **M177** ENDED 20:05 (4 soundness statements, 9 witnesses proved, check PASS); its light referee (Opus) RUNNING from
+  20:05, cores 8-11, 3 GB, worktree `~/Code/mhd_wt/M177`; its end notifies me. Then: apply edits, referee checks,
+  merge, freeze. Order-560 segments: segment 0 needs an early checkpoint, 6.9 MB checkpoints split for the 2 MB rule.
 - **Queue:** kind 12 needs a fan format (a design lane); M176-a (cell (ii) for germs, Opus); proof lanes (the
   user's go on which, tomorrow's Codex limits).
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
@@ -46,8 +46,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 4-7 X99's referee; 8-11 M177; 0-3, 12-15 free; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: X99's referee 3, M177 3. Lean's oleans are
+- **Cores:** 4-7 X99's referee; 8-11 M177's referee; 0-3, 12-15 free; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: X99's referee 3, M177's referee 3. Lean's oleans are
   shared file pages, so real use is below the shares. A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
