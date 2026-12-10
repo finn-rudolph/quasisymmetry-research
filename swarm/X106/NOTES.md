@@ -1,4 +1,4 @@
-STATUS 14:47 | now: inventory complete | since last: mapped stored sources to consumers | next: C3 Macaulay row tie and six minors
+STATUS 14:54 | MEMORY: direct C3 135 order-560 acceptance killed at 4 GiB | now: segment the packing proof | since last: full 336x161 pilot passed | next: six minors and curve terminals
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 
