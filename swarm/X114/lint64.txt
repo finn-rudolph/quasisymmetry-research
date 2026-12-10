@@ -1,0 +1,6 @@
+lean/QS/Data/CertBranchRankU.lean: 2702 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 21; 0 with valuation >= 32
+    codes: 447 distinct, 176 >= 2^64 in 147 low-64 classes (largest 3)
+lean/QS/Data/CertBranchRankV.lean: 2732 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 21; 0 with valuation >= 32
+    codes: 427 distinct, 161 >= 2^64 in 133 low-64 classes (largest 3)
+lean/QS/Data/CertIrredC4.lean: 14 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 10; 0 with valuation >= 32
+    codes: 5 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
