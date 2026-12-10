@@ -90,10 +90,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
   - X103 (H2) ENDED 17:00: `ChartIdentities`, `BridgeOfHierarchy` proved; `Hierarchy` (so `Bridge`) rests on two named
     sorry lemmas `QS.Hierarchy.ResidualSeries.cubic_rows`, `quartic_rows`. Full check PASS on the cluster at d563e3d
-    (job 32558584, OUT 42c75a8); no Lean change after d563e3d. Opus proof referee (Agent, since 17:05, cores 8-11,
-    no local check) writes `swarm/X103/REVIEW.md`: commit it in the worktree, then merge. Merge check: not on the
-    workstation (ChartRowH04Division 10.4 GB): the cluster check of the merged Lean, or accept d563e3d's if swarm's
-    Lean merges cleanly; decide at the merge. Branch X103 on origin at d563e3d; cluster worktree `lean_X103`.
+    (job 32558584, OUT 42c75a8); no Lean change after d563e3d. Opus proof referee: both lemmas ACCEPTED as named gaps
+    (REVIEW committed 1867d29 on branch X103); data and defs feed only proofs. Merge BLOCKED on memory: swarm.slice
+    caps all runs at about 9.2 GB, ChartRowH04Division took 10.4 GB (default threads), so after the merge no local
+    check (swarm's or a lane's) could build it. Measuring it with 1 and 4 threads: job 32562688 (X103/h04_threads).
+    Then the user's call: build locally if it fits, or import the cluster-built artifacts, or merge checks on the
+    cluster. Branch X103 on origin at d563e3d; cluster worktree `lean_X103`.
   - X106 (D1, data) ENDED 16:17 (context limit; 245 acceptance statements, 410 data modules, 84 MB; 38 kernel-checked).
     Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
     ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the light referee's edits: REVIEW (18fd25c on branch X106) has
