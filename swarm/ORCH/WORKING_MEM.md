@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:05 (wave 1 launched).
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:35 (X101 merged).
 
 ## Start of a session
 
@@ -88,10 +88,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, launched 14:01, 2 GB each, max 3 turns; launcher PIDs in `swarm/.state/<ID>.pid`; worktrees
-  `~/Code/mhd_wt/<ID>`): X101 cores 0-3, 1 h (stop 15:16); X102 cores 4-7, 4 h (18:16); X103 cores 8-11, 4 h (18:16);
-  X104 cores 12-15, 2 h (16:16). The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a
-  background task (`notes_watch.sh` in the session's scratchpad) wakes on URGENT:/MEMORY: there; otherwise read the
-  four status lines about hourly.
+  `~/Code/mhd_wt/<ID>`): X102 cores 4-7, 4 h (stop 18:16); X103 cores 8-11, 4 h (18:16); X104 cores 12-15, 2 h
+  (16:16). X101 ended 14:11, merged 6d50461 (check PASS): `QS.N.proof` rests on 18 named inputs. Cores 0-3 free:
+  S1's brief drafted as `swarm/X105/BRIEF.md` (uncommitted), waiting for the user's go. The watcher wakes on a
+  launcher's exit; it does not read worktree NOTES.md, so a background task (`notes_watch.sh` in the session's
+  scratchpad) wakes on URGENT:/MEMORY: there; otherwise read the status lines about hourly.
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
