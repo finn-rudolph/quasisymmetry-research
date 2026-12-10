@@ -18,7 +18,8 @@ orders are in units of `ν t / 2`; `X`, `L`, `Z` are the leading coefficients of
 (i), the wall: `x`, `ℓ` units, `z` has a pole of order 1, and `L = 2X`, or `L = 4X/3` with
 `Z² = 4`.
 (ii): `ℓ` has a pole of order 1 with `L² = -1`; `z` is a unit or vanishes to order above 1;
-`x` is a unit, or vanishes to order 1 with `X = 2L`.
+`x` is a unit, or vanishes to order 1 with `X = 2 h_F L`
+(M158's `X = 2L` at `h_F = 1`).
 (iii): `x` has a pole of order 1 and `L = -2X`; either `z` is bounded and
 `(9X² + 1)(583X² - 5) = 0`, or `z` has a pole of order 1, `57904 X² + 3711 = 0` and
 `14476 Z² + 119795 = 0`. -/
@@ -38,7 +39,7 @@ def CurvePoleCells : Prop :=
           (0 < val (l - 2 * x) ∨ (0 < val (3 * l - 4 * x) ∧ 0 < val (t * z ^ 2 - 4)))) ∨
         (2 • val l + val t = 0 ∧ 0 < val (t * l ^ 2 + 1) ∧
           (val z = 0 ∨ val t < 2 • val z) ∧
-          (val x = 0 ∨ (2 • val x = val t ∧ val t < 2 • val (x - 2 * t * l)))) ∨
+          (val x = 0 ∨ (2 • val x = val t ∧ val t < 2 • val (x - algebraMap ℂ ChartRing (2 * k.hF) * t * l)))) ∨
         (2 • val x + val t = 0 ∧ val x < val (l + 2 * x) ∧
           ((0 ≤ val z ∧
               (0 < val (9 * t * x ^ 2 + 1) ∨ 0 < val (583 * t * x ^ 2 - 5))) ∨

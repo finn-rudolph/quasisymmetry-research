@@ -119,7 +119,7 @@ The statements in short. `val f` is `ν (toFF I f)`, the valuation of the class 
 6. **`CurvePoleCells`: the cells, as conditions on valuations.** M158's exponents (m, d, w) are the pole orders of
    x, ℓ, z in units of ν(t)/2, and X, L, Z the leading coefficients; "L = 2X" is written `0 < val (ℓ − 2x)`,
    "Z² = 4" is `0 < val (t z² − 4)`, and so on. The cells are those of the accepted third entry of [58f63063].
-   Two choices: (a) cell (ii) *includes* the m = −1 cells (x → 0, X = 2L), which survive M158's fan and are emptied
+   Two choices: (a) cell (ii) *includes* the m = −1 cells (x → 0, X = 2h_F L), which survive M158's fan and are emptied
    only by `curve_ii_full` (M158 REVIEW verdict 5); so the Lean conclusion is the fan's, weaker than the fact's
    list, and `CurveNoPoleII` covers them (its hypothesis is "x bounded"). (b) On the wall the cell does not assert
    X² = h_F (the fact does not list it there); the leaf does not need it.

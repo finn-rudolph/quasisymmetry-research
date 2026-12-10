@@ -340,11 +340,12 @@ $\mathbb C(S)$, and its transcendence degree over $\mathbb C$ is $\dim S$.
   $Da=h_F-a^2-2\delta tc$ is a unit there and $D$ maps $\mathcal O$ into itself.
 - **`QS.PlaceLemma_witness_regular`**: the hypotheses of Statements 6 and 7 can be met, and $D$-regular places
   (Statements 1 and 2) exist. At some constants, $F=\mathbb C(U)$ with $D\ne0$ has a $D$-regular place and a nonzero $\tau$ of
-  positive valuation. Expected: at $\delta=0$, the order of vanishing along $a=a_0$ with $a_0^2=h_F$, because then
-  $D(a-a_0)=-(a+a_0)(a-a_0)$. No $D$-regular place at $\delta\ne0$ is recorded in the sources (with the rows, at
+  positive valuation, and the place is tangent: some $g$ with $\nu(g)\ge0$ and $\nu(Dg)=0$ (Lemma 0 (e) with
+  $D'=D$, $s=0$). Expected: at $\delta=0$, the order of vanishing along $a=a_0$ with $a_0^2=h_F$, because then
+  $D(a-a_0)=-(a+a_0)(a-a_0)$; and $Dt=2t(c+d-a_0)$ is a unit there. No $D$-regular place at $\delta\ne0$ is recorded in the sources (with the rows, at
   $\delta h_F\ne0$ and over $t=0$, (P3.2) says there is none).
-- Not stated: a tangent place for Lemma 0 (e). The place of `QS.PlaceLemma_witness` is expected to be tangent
-  ($D\eta$ has a pole of order 2 along $t=0$ and $\eta$ is a unit there).
-- Not stated: a witness for Statement 4. Its hypotheses ask for a $D$-invariant curve in $U$ on which $D\ne0$; none
-  is recorded in the sources ([`TCurve.md`](TCurve.md), Witnesses). `QS.PlaceLemma_witness` meets all its
-  hypotheses but "transcendence degree 1".
+- **`QS.PlaceCurve_witness`**: the hypotheses of Statement 4 can be met. At some constants a prime $I$ is
+  $D$-stable and moving, of transcendence degree 1, and its function field has a place. Expected (M174's referee,
+  `swarm/M174/REVIEW.md` §3): at all fourteen constants zero the field is weighted homogeneous (weights $t$ $-2$;
+  $c,d,a,u,v$ $1$; $\eta$ $2$), and the scaling orbit $(t,c,d,a,u,v,\eta)=(-1/(4\lambda^2),-\lambda/2,-\lambda/2,0,
+  \lambda,\lambda,0)$ is invariant, lies in $U$, and has $D\ne0$; its ideal $(a,\eta,c-d,u-v,2c+u,4tu^2+1)$ is prime.
