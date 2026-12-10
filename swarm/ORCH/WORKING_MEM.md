@@ -92,8 +92,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     32549242 built only `sorry` placeholders (correction row acca37a; check a lane's build log for "uses `sorry`"
     before calling a cluster check passed). Rerun on acff89e (actual proofs), job 32551911: both PASS,
     ChartRowH04Division 10.4 GB alone, ChartJetStepR6 5.9 GB (OUT c5caf91). X103's merge check needs about 11 GB on
-    the workstation with the other lanes stopped, or runs on the cluster. Full check at cc346e8: job 32556063
-    (X103/full_check); when it ends: `cluster_out.py X103/full_check 32556063`, meaning, X103's INBOX. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
+    the workstation with the other lanes stopped, or runs on the cluster. Full check at cc346e8 (job 32556063) FAILED on
+    forbidden constructs only (build, axioms pass; OUT 9fe7146); rerun at d563e3d (none of them): job 32558584
+    (X103/full_check2); when it ends: `cluster_out.py X103/full_check2 32558584`, meaning, X103's INBOX. Two named
+    sorry lemmas left in `Hierarchy` (`cubic_residual_half`, `quartic_residual_half`): a proof referee at X103's end.
+    Lanes flag cluster checks with `CLUSTER CHECK <commit>`; notes_watch.sh now wakes on it too. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
   - X106 (D1, data) ENDED 16:17 (context limit; 245 acceptance statements, 410 data modules, 84 MB; 38 kernel-checked).
     Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
     ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the Opus light referee (Agent, running since about 16:20,
