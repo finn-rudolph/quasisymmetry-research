@@ -78,11 +78,12 @@ $D_j=n\deg_{x_j}f+m\deg_{x_j}g$ ($\deg_{x_j}f$ the largest digit $j$ of a code i
   $\gcd(F,M)=1$ and $V\equiv\kappa R(w)\,F\pmod M$.
 Each point is a separate Boolean check, so that a certificate theorem can check each point in a theorem of its own.
 
-**7b · Coprimality mod p, with stored factors.** Data: a natural number $p$; integer lists $P_1,P_2$ (the two
-polynomials), $G_1,G_2$ (stored factors), $S_1,S_2$ (stored cofactors). The checker checks: $p$ is prime (trial
-division); $P_i=G_iS_i$ as lists (product computed exactly over $\mathbb Z$); $S_1$ is not empty and $p$ does not
-divide its last entry (the leading coefficient as stored); the reductions of $S_1,S_2$ mod $p$ are coprime in
-$\mathbb F_p[X]$ (Euclid). $G_i=X^{L_i}$ is M173's closing (the $L_i$ dropped coefficients exactly zero);
+**7b · Coprimality mod p, with stored factors.** Data: a natural number $p$; two eliminants $P_1,P_2$ in one
+variable (the two polynomials; an eliminant of a form 7a with $r=1$ can be used as it is); integer lists $G_1,G_2$
+(stored factors) and $S_1,S_2$ (stored cofactors). The checker checks: $p$ is prime (trial division); every term of
+$P_i$ has at most one exponent, the exponents strictly ascending, and $P_i=G_iS_i$ as dense lists (product computed
+exactly over $\mathbb Z$); $S_1$ is not empty and $p$ does not divide its last entry (the leading coefficient as
+stored); the reductions of $S_1,S_2$ mod $p$ are coprime in $\mathbb F_p[X]$ (Euclid). $G_i=X^{L_i}$ is M173's closing (the $L_i$ dropped coefficients exactly zero);
 $G_1=G_2=g^2$ is the referee's "gcd $g^2$".
 
 **8a · Nonzero minor mod p.** Data: a natural number $p$; the number of columns $n_c$; the sparse rows of an integer
@@ -112,7 +113,7 @@ with $m,n$ the formal degrees ($R(x)$ the value of the eliminant at $x_j$). Taki
 this is the identity of polynomials $\operatorname{Res}_U(f,g)=\kappa R$.
 
 **2. Coprimality (`QS.CertCoprimeSound`).** If a stored form 7b passes, then $P_1=G_1S_1$ and $P_2=G_2S_2$ in
-$\mathbb Z[X]$, and $S_1$, $S_2$ are coprime in $\mathbb Q[X]$ (there are $a,b\in\mathbb Q[X]$ with
+$\mathbb Z[X]$ ($P_i$ the eliminants at $x_0=X$), and $S_1$, $S_2$ are coprime in $\mathbb Q[X]$ (there are $a,b\in\mathbb Q[X]$ with
 $aS_1+bS_2=1$). In particular, if $G_1=G_2=G$, then $G$ is a greatest common divisor of $P_1$ and $P_2$ in
 $\mathbb Q[X]$.
 
@@ -134,13 +135,17 @@ its sources and emulates every kernel check before it writes.
   (degree 3) with coefficients in $\mathbb Z[g]$, eliminant of degree 12 in $g$ (the printed primitive part) and its
   content; 25 points.
 - **`QS.CertResultant_witness_control`.** The same with one coefficient of the eliminant changed by 1 fails.
+- **`QS.CertResultant_witness_const`.** An eliminant with no variables ($r=0$, one point): [90f798f4]'s constant
+  resultant (X73's `constant_curvature_certificate.py` l. 25-27). The top parts are $f=2(3v^3+26v^2+8v+152)$ and
+  $gk^2=-h/24$ with $h=v^4-57v^3-1362v^2-52v+552$; X73's $\operatorname{Res}_v(f,gk^2)=398856092112$ gives
+  $\operatorname{Res}_v(f,h)=(-24)^3\cdot398856092112$, which passes; the constant changed by 1 fails.
 - **`QS.CertCoprime_witness_accept`.** Statement 2's hypothesis holds for C8's closing: the two full guards
-  (primitive resultant times $P(0,g)$, positions (1,3,5) and (1,2,3)), $G_1=G_2=g^2$, so their gcd over
+  (primitive resultant times $P(0,g)$, positions (1,3,5) and (1,2,3)), $G_1=G_2=g^2$, $p=65521$, so their gcd over
   $\mathbb Q$ is $g^2$ as X89 prints.
 - **`QS.CertCoprime_witness_control`.** It fails with one coefficient of $S_2$ changed, and with the second pair
   replaced by the first (not coprime).
 - **`QS.CertMinor_witness_accept`.** Statement 3's hypotheses hold for N = 0's C3 minor of order 161, direction
-  (1,3,5) (M173's export of M160's minor, residue 11206 mod 65521), in two segments.
+  (1,3,5) (M173's export of M160's minor, residue 1036 mod 65521), in two segments (a checkpoint after 80 steps).
 - **`QS.CertMinor_witness_control`.** It fails when one entry is changed so that the minor becomes singular mod
   $p$ (one segment), and when one checkpoint datum is changed.
 - **`QS.CertDet_witness_accept`.** Statement 4's hypothesis holds for C6, the $3\times3$ matrix with determinant

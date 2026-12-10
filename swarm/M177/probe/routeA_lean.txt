@@ -1,0 +1,53 @@
+elaboration took 407ms
+linting took 144ms
+elaboration took 986ms
+linting took 171ms
+type checking took 362ms
+type checking took 487ms
+type checking took 613ms
+type checking took 15.4s
+'_private.scratch.M177_routeA.0.closing' does not depend on any axioms
+elaboration took 15.4s
+cumulative profiling times:
+	attribute application 0.0608ms
+	compilation (IR) 72.1ms
+	compilation (LCNF base) 142ms
+	compilation (LCNF impure) 89.1ms
+	compilation (LCNF mono) 213ms
+	declTypeLinter 7.86ms
+	elaboration 16.8s
+	fix level params 0.348ms
+	instantiate metavars 0.0441ms
+	let-to-have transformation 30.5ms
+	linting 340ms
+	module linting 0.145ms
+	parsing 100ms
+	process pre-definitions 27.4ms
+	share common exprs 6.19ms
+	tactic execution 1.48ms
+	tacticAnalysis 7.6ms
+	type checking 16.9s
+	typeclass inference 1.63ms
+	Command being timed: "lean scratch/M177_routeA.lean"
+	User time (seconds): 16.73
+	System time (seconds): 1.57
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2657820
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 454343
+	Voluntary context switches: 1375
+	Involuntary context switches: 754
+	Swaps: 0
+	File system inputs: 5528
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

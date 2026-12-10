@@ -7,12 +7,14 @@ Sources (sha256 recorded in the output and checked here where a reference exists
   swarm/M173/pilot/export_minors.py from M160's state_minors9.json; its sha256 must equal the one recorded in
   swarm/M173/pilot/gen_sha256.txt (regenerate with `swarm/sw run <ID> swarm/M173/pilot/export_minors.py`).
 - swarm/M165/n0.tex l. 258: C6, the 3x3 matrix with determinant -90720.
+- swarm/X73/constant_curvature_certificate.py l. 25-27: [90f798f4]'s constant resultant 398856092112 of the top
+  parts f, g k^2 of W11, H03 (an eliminant with no variables, r = 0).
 
 Every kernel check is emulated in Python before anything is written (the functions below follow
 QS/Defs/CertElim.lean and QS/Defs/CertMinor.lean step by step).
 
 Run: swarm/sw run <ID> lean/gen/cert_elim_det.py
-Writes lean/QS/Data/CertElimC8.lean, CertMinorC3.lean, CertDetC6.lean and prints their sha256.
+Writes lean/QS/Data/CertElimC8.lean, CertElimX73.lean, CertMinorC3.lean, CertDetC6.lean and prints their sha256.
 """
 import hashlib
 import json
@@ -29,6 +31,7 @@ X89 = ROOT / "swarm/X89/collision_certificate.txt"
 MINOR = ROOT / "scratch/M173/minors/minor161_135.json"
 M173SHA = ROOT / "swarm/M173/pilot/gen_sha256.txt"
 N0TEX = ROOT / "swarm/M165/n0.tex"
+X73 = ROOT / "swarm/X73/constant_curvature_certificate.py"
 MERSENNE = [2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279, 2203, 2281, 3217, 4253, 4423, 9689]
 
 
@@ -417,6 +420,7 @@ def cpoly_of(poly):
 
 def main():
     srcs = {"swarm/X89/collision_certificate.txt": sha(X89), "swarm/M165/n0.tex": sha(N0TEX),
+            "swarm/X73/constant_curvature_certificate.py": sha(X73),
             "scratch/M173/minors/minor161_135.json": sha(MINOR)}
     recorded = {ln.split()[1]: ln.split()[0] for ln in M173SHA.read_text().splitlines()
                 if ln and not ln.startswith("#")}
@@ -448,6 +452,24 @@ def main():
     cop_coef = dict(cop, S2=[S2[0] + 1] + S2[1:])
     cop_pair = dict(cop, P2=elim1, S2=S1)
     assert not coprime_check(cop_coef) and not coprime_check(cop_pair)
+
+    # ---- kind 7a with r = 0: [90f798f4], Res_v(f, g k^2) = 398856092112 (X73)
+    src = X73.read_text()
+    v = sp.Symbol("v")
+    fx = sp.sympify(re.search(r"equal\(f,(.*)\)\n", src).group(1))
+    gx = sp.sympify(re.search(r"equal\(g\*k\*\*2,(.*)\)\n", src).group(1))
+    rx = int(re.search(r"equal\(sp\.resultant\(f,g\*k\*\*2,v\),(\d+)\)", src).group(1))
+    assert sp.resultant(fx, gx, v) == rx == 398856092112
+    fP, hP = sp.Poly(fx, v), sp.Poly(-24 * gx, v)      # g k^2 = -h / 24 with h integral
+    assert hP.degree() == 4 and fP.degree() == 3 and all(c.is_integer for c in hP.all_coeffs())
+    resh = int(sp.resultant(fx, -24 * gx, v))
+    assert resh == (-24) ** 3 * rx                       # Res(f, c h) = c^deg f Res(f, h)
+    const = dict(r=0, f=[[(int(c), 0)] if c else [] for c in asc(fP)], g=[[(int(c), 0)] if c else [] for c in asc(hP)],
+                 content=1, elim=[(resh, [])], K=0)
+    const["K"] = choose_K(const)
+    assert res_passes(const) and grid(res_bounds(const)) == [[]]
+    const_ctl = dict(const, elim=[(resh + 1, [])])
+    assert not res_passes(const_ctl)
 
     # ---- kind 8a: C3 minor 161 (1,3,5)
     data = json.loads(MINOR.read_text())
@@ -535,6 +557,19 @@ def main():
     body += footer(ns)
     (OUT / "CertElimC8.lean").write_text(body)
 
+    # ---------- CertElimX73.lean
+    ns = "QS.Cert.Data.X73"
+    body = header(["QS.Defs.CertElim"],
+                  "[90f798f4] (X73, `constant_curvature_certificate.py` l. 25-27): the top parts f = 2(3v³+26v²+8v+152) "
+                  "of W11 and g k² = -h/24, h = v⁴-57v³-1362v²-52v+552, of H03; Res_v(f, g k²) = 398856092112, so "
+                  f"Res_v(f, h) = (-24)³ · 398856092112 = {resh}: an eliminant with no variables (r = 0).",
+                  ns)
+    body = body.replace(f"namespace {ns}\n", f"namespace {ns}\n\nopen QS.Cert\n")
+    body += rescert("resConst", const, "Res_v(f, h) = (-24)³ · 398856092112, as a constant eliminant (r = 0).")
+    body += rescert("resConst_control", const_ctl, "The same with the constant changed by 1.")
+    body += footer(ns)
+    (OUT / "CertElimX73.lean").write_text(body)
+
     # ---------- CertMinorC3.lean
     def rows_lit(rs):
         return "[" + ",\n    ".join("[" + ", ".join(f"({nlit(j)}, {zlit(x)})" for j, x in r) + "]" for r in rs) + "]"
@@ -577,10 +612,10 @@ def main():
     body += footer("QS.Cert.Data.C6")
     (OUT / "CertDetC6.lean").write_text(body)
 
-    for name in ("CertElimC8.lean", "CertMinorC3.lean", "CertDetC6.lean"):
+    for name in ("CertElimC8.lean", "CertElimX73.lean", "CertMinorC3.lean", "CertDetC6.lean"):
         path = OUT / name
         print(name, path.stat().st_size, "bytes, sha256", sha(path))
-    print("K (resultant) =", res["K"], "points", len(grid(Ds)), "; K (C6) =", K6, "; minor det mod p =", det_p,
+    print("K (X73 constant) =", const["K"], "; K (resultant) =", res["K"], "points", len(grid(Ds)), "; K (C6) =", K6, "; minor det mod p =", det_p,
           "; control delta =", delta, "at", (i0, j0))
     for k, v in srcs.items():
         print("source", k, v)

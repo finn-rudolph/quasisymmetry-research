@@ -1,4 +1,4 @@
-STATUS 19:47 | now: review of the statements, English update, result.md | since last: Defs (CertModArith, CertElim, CertMinor), 4 soundness statements, 8 witnesses proved (decide +kernel), generator + data, check.sh PASS | next: reread statements, fix English (7b eliminants, residue 1036), result.md
+STATUS 19:55 | now: final commit and handback | since last: r = 0 witness ([90f798f4] constant resultant), code-path probe (bivariate grid, formal degree, selections, pivot search: 10/10 agree with ground truth), check.sh PASS | next: commit, sync, return
 
 # M177 notes (kinds 7 and 8: resultants, gcds, integer determinants)
 
