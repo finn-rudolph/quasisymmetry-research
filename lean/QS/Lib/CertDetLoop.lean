@@ -43,7 +43,7 @@ private theorem maxRows_mem {row : List ℤ} {rows : List (List ℤ)} (h : row �
     change _ ≤ maxN _ _
     rw [maxN_eq]
     rcases List.mem_cons.mp h with rfl | ht
-    · exact le_max_left .. 
+    · exact le_max_left ..
     · exact (ih ht).trans (le_max_right ..)
 
 private noncomputable def reduceInts (M : ℕ) (rows : List (List ℤ)) : List (List ℕ) :=

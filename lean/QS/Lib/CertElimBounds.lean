@@ -37,7 +37,7 @@ private theorem mergeD_spec (acc : List ℕ) (q : CPoly) :
     rw [(maxDigits_spec ..).2 j (by rwa [ih.1])]
     refine ⟨(ih.2 j hj).1.trans (le_max_left ..), fun u hu => ?_⟩
     rcases List.mem_cons.mp hu with rfl | hu
-    · exact le_max_right .. 
+    · exact le_max_right ..
     · exact ((ih.2 j hj).2 u hu).trans (le_max_left ..)
 
 theorem degsOf_spec (r : ℕ) (f : List CPoly) : (degsOf r f).length = r ∧

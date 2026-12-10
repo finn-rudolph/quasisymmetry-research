@@ -69,7 +69,7 @@ theorem dense_step {M n k a : ℕ} (hm : 0 < M) (pt : List ℕ) (rs : List (List
     intro i j
     let row := rs.getD (pivot.succAbove i) []
     have hi : (pivot.succAbove i).val < rs.length := by rw [hsize]; exact (pivot.succAbove i).isLt
-    have hrow : row ∈ rs := by simp [row,List.getD,hi]
+    have hrow : row ∈ rs := by simp [row,hi]
     have hri : i.val < (rs.eraseIdx k).length := by rw [her]; exact i.isLt
     have hh := (reduceRow_spec M a hm pt row hlp (hrows _ hrow).1 (hrows _ hrow).2).2.2 j j.isLt
     have he' := eraseIdx_getD [] rs hsize pivot i
