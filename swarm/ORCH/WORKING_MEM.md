@@ -96,7 +96,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     (stop about 22:09). Its build has the cluster-built M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
     M164NormsAccept. At its end: a light re-review of the changed statements, the freeze (user's go), merge with the
     cluster-built files copied into swarm's build.
-  - X117 (K4b continued: X113's 18 lemmas) cores 0-3, 3 GB, from 17:54, 4 h (stop about 22:09).
+  - X117 (K4b continued) ENDED 18:25 (context limit): 18 lemmas down to 12; check PASS in its worktree. Opus proof
+    referee (Agent, cores 0-3) writes `swarm/X117/REVIEW.md`, uncommitted; then commit, merge, copy build.
+  - X121 (K4a continued: X111's five lemmas) cores 0-3, 3 GB, from 18:32, 4 h (stop about 22:47).
   - X116 (M176-a) ENDED 18:09 (14 min): written proof of the frozen `GermCellII`, certificates and checker
     (committed 2628139 on branch X116). Opus research referee (Agent, cores 4-7) writes `swarm/X116/REVIEW.md` in the
     worktree, uncommitted; then commit it, merge, and brief a Lean lane for `GermCellII` if ACCEPTED.
@@ -112,7 +114,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): X112's, X111's and X103's named lemmas (continuations), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): X103's two hierarchy lemmas (H04 data: cluster checks), then X112's and X117's named lemmas after their referees (continuations), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - Cluster: job 32568606 (X118/full_check) running. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
