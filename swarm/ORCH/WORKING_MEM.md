@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 15:10.
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 15:35.
 
 ## Start of a session
 
@@ -88,13 +88,13 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
-  - X103 (H2) cores 8-11, from 14:01, 4 h (stop 18:16); scope raised live to 4 GB at 14:18 (this turn only). Its two
-    whole checks (`QS.Proofs.ChartRowH04Division`, `QS.Proofs.ChartJetStepR6`, need 8-12 GB) run on the cluster:
-    job 32549242 (X103/whole_checks, JOBS row; cluster worktree `~/orcd/scratch/orch/lean_X103` at 13c21293, branch
-    X103 pushed to origin). When it ends: `cluster_out.py X103/whole_checks 32549242`, then write the result (pass,
-    peak) into X103's INBOX. Its merge then needs those modules built on the workstation once (8-12 GB) or their
-    build copied back from the cluster: decide with the user.
-  - X106 (D1, data) cores 12-15, 4 GB, from 14:45, 4 h (18:59); segments the order-560 minor (MEMORY at 14:54).
+  - X103 (H2) cores 8-11, from 14:01, 4 h (stop 18:16); scope at 6 GB since 15:34 (this turn only). Cluster job
+    32549242 (its two whole checks) PASSED: 3.2 GB and 0.9 GB alone (OUT row 24d5b2d); the 4 GB kills were parallel
+    builds plus Codex in one cap. Branch X103 pushed to origin; cluster worktree `~/orcd/scratch/orch/lean_X103`.
+  - X106 (D1, data) cores 12-15, from 14:45, 4 h (18:59); scope at 6 GB since 15:34 (this turn only). Cluster: job
+    32550352 (M164NormsAccept) PASSED, 4.7 GB; job 32549735 (M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
+    NZeroC3D123N560Accept) queued; when it ends: `cluster_out.py X106/kernel_replays 32549735`, meaning, X106's INBOX.
+    Cluster worktrees `lean_X106` (f9956642), `lean_X106b` (8ebdf705); branch X106 on origin.
   - X108 (C1011) cores 0-3, 3 GB, from 15:09, 3 h (18:24).
   - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24). URGENT 15:12: M152 §1's proof of clause E
     bounds Dw/w only after bounding Dε/ε for a general unit (incomplete as written); X109 closes it with a chosen
