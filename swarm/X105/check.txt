@@ -1,0 +1,15 @@
+== lean/check.sh in X105/lean
+== 1. register and hashes
+  190 rows, 189 frozen; 386 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 64
+== 4. axioms (every declaration outside QS/Tests/)
+  4676 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.TCoreOfParts.proof                    draft    sorry: QS.TCoreOfParts
+  QS.TParts_witness_moving.proof           frozen   proved
+  QS.TParts_witness_stationary.proof       frozen   proved
+== result
+  PASS

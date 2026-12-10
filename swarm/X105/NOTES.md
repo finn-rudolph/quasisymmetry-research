@@ -1,3 +1,3 @@
-STATUS 14:46 | now: checking the K5 composition | since last: drafted TCoreOfParts with the constant-t input | next: run the full Lean check and record the source fit
+STATUS 14:49 | now: finished | since last: full Lean check passed and the source fit is in result.md | next: light review
 
-The four inputs in the brief cover varying t. The frozen `TConstCurv` supplies (P5) at δ ≠ 0 for a prime of any dimension. Its use for constant t is explicit in X95's result and M170's discussion of (P5). The statement and proof stub are under `lean/QS/{Statements,Proofs}/TCoreOfParts.lean`.
+Lean commit `307f95c`. The fifth input, `TConstCurv`, supplies the varying-t hypothesis of both threefold inputs. The source reading, sketch and check excerpt are in [result.md](result.md) and [check.txt](check.txt). No inbox file was present at wrap-up. The sync helper encountered a read-only shared worktree index, so the lane files were committed with the approved Git commands.
