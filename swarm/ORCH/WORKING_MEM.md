@@ -92,24 +92,23 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     static-band checks false, an export fault in X106's generator, fixed at 64004e6). X118/full_check 32568606 at 64004e6
     (cluster worktree `lean_X118`, build cache from `lean_X106`): when it ends, `cluster_out.py X118/full_check 32568606`,
     meaning, and copy the cluster-built proof files into X118's worktree build (the user's option a); tell X118.
-  - X118 (D1 continued, X106's branch with swarm merged; E1-E8 as the user decided) cores 8-11, 4 GB, from 17:54, 4 h
-    (stop about 22:09). Its build has the cluster-built M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
-    M164NormsAccept. At its end: a light re-review of the changed statements, the freeze (user's go), merge with the
-    cluster-built files copied into swarm's build.
+  - X118 (D1 continued) ENDED 18:48 (context limit), last commit f7b5bf5: E1-E8 applied, 29 revised acceptances
+    kernel-checked, X106's weighted-export fault fixed. Opus light re-review (Agent, cores 8-11) writes
+    `swarm/X118/REVIEW.md`, uncommitted. Cluster: 32568606 at 64004e6 running; then a follow-up check at f7b5bf5 in
+    `lean_X118` (only the two weighted proofs and a helper changed). Then: the freeze of the changed rows (user's go),
+    merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after that merge.
   - X121 (K4a continued: X111's five lemmas) cores 0-3, 3 GB, from 18:32, 4 h (stop about 22:47).
   - X122 (Lean `GermCellII` from X116's accepted proof, REVIEW §8) cores 4-7, 3 GB, from 18:36, 4 h (stop about 22:51).
-  - X112 (K3) ENDED 18:16 (context limit): `RadialDepths`, `VelocityBoundary` proved; the other four rest on eight
-    named lemmas. Check PASS in its worktree. Opus proof referee (Agent, cores 12-15) writes `swarm/X112/REVIEW.md`,
-    uncommitted; then commit, merge, copy build. Its branch predates X109's merge (`PlaceInduced` shows as sorry there).
+  - X124 (K4b continued: X117's twelve lemmas, the row dictionary first) cores 8-11, 3 GB, from 18:54, 4 h.
   - X123 (H2 continued: X103's `cubic_rows`, `quartic_rows`) cores 12-15, 3 GB, from 18:47, 4 h.
   Follow-ups not yet launched (continuations of plan items): X111's five lemmas (cheapest first: stationary slope,
   row coefficients, canonical chart, log pole, algebraic centre); X103's two hierarchy lemmas.
-  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X119 (H3; all three proved; 34f4af2), X117 (K4b; 12 named lemmas accepted; be65e94), X120 (kinds 9, 13 soundness proved; 3e34bea), X116 (M176-a; `GermCellII` proof ACCEPTED by its referee; b411e6e), X105 (`TCoreOfParts`, statement;
+  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X119 (H3; all three proved; 34f4af2), X117 (K4b; 12 named lemmas accepted; be65e94), X120 (kinds 9, 13 soundness proved; 3e34bea), X112 (K3; 2 proved, 7 named lemmas; 6b8fffc), X116 (M176-a; `GermCellII` proof ACCEPTED by its referee; b411e6e), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): X117's 12 lemmas (four face transfers share the raw-to-chart row dictionary, K4 sheet §4; X117 REVIEW), X112's 8 after its referee (continuations), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): X112's seven lemmas (split the three restatements; move its ten generated `QS/Lib/` files to `QS/Data/` with generators in `lean/gen/` and register rows; X112 REVIEW), K2b and N = 0 after X118's merge, K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
