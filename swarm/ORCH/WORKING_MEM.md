@@ -100,12 +100,15 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
-- Memory: `swarm.slice` caps all lanes at 9 GB together (15 GB machine); Lean's `.olean` pages are shared, so real
-  use is below the shares.
+- Memory: shares by what is free (the user, 10 Dec); `swarm.slice` still caps all runs at 9 GB together (15 GB
+  machine, `swarm/sw` resets it); Lean's `.olean` pages are shared, so real use is below the shares.
 
 ## Decisions of the user (standing)
 
-- At most 4 lanes at a time. New lanes need the user's go. Lean briefs have no brief writer.
+- At most 4 lanes at a time. Lean briefs have no brief writer; research and tooling lanes get a brief writer.
+- When slots are free, launch the lanes of `rounds/R20/proof_plan.md` without asking (the user, 10 Dec 14:40); new
+  lanes outside the plan need the user's go.
+- Memory shares follow what is actually free (`free -m`, available), not a fixed 9 GB (the user, 10 Dec).
 - Proof lanes on Astra (Codex) again from the reset (the user, 9 Dec). Careful reviews by Opus, never Codex.
 - Claude agents run as tracked background tasks (Agent tool), not setsid/nohup; only `codex_lane.sh` uses setsid.
 - No new certificates through the Python checkers of M152, M155: only the Lean checkers (no M172-a).
@@ -126,4 +129,4 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded.
 - Open items, tooling backlog and rule suggestions for the user: `rounds/R20/LANES.md`, Open items carried over.
-- Next free IDs: M178 (Claude), X105 (Codex), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: M178 (Claude), X108 (Codex), S6 (strategy agents), Q5 (checking agents).

@@ -12,8 +12,9 @@ lane and an agent under its ID on different cores at the same time: resume a pau
 cores its file names.
 
 Workstation memory: all agents' runs share one cap, `swarm.slice` (the RAM less 6 GB, so 9 GB), independent lanes'
-scopes included. When agents run side by side, give each a memory share in its prompt, the shares summing to at most
-9 GB; two runs of 3 GB or more collide otherwise. `SW_MEM_GB` takes whole numbers (`3.5` skips `swarm/sw`'s check of
+scopes included. When agents run side by side, give each a memory share in its prompt, sized by what is actually
+free (`free -m`, available, less a margin for the desktop), not by a fixed 9 GB (the user, 10 Dec); the slice's cap
+stays as the safety net (`swarm/sw` sets it again on every run; past it, a run is killed alone). `SW_MEM_GB` takes whole numbers (`3.5` skips `swarm/sw`'s check of
 free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/.state/ORCH.cores`, 16-19).
 
 - **Brief writer:** Agent tool, opus, in the background. Prompt: the few lines agreed with the user, then "You are
