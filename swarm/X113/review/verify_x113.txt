@@ -1,0 +1,19 @@
+lean/QS/Data/RegularWallMinor.lean written; nine rows checked
+PASS A replay RegularPolarFaces.lean: e0c16d3a5069e0ebe8f7050087480cb5994afc84f954271c1f7e5b5dd88e04bf
+PASS A replay RegularWallMinor.lean: 99bda5d94d57ad6678b31822ea363a236141658fe4057984c3b2b84a3efd29b0
+PASS B0 face symbols
+PASS B1 C3 first order [h=0]: order0=0, linear minus Lean row = 4*e
+PASS B1 H30 first order [h=0]: order0=0, linear minus Lean row = 76*e
+PASS B1 H40 first order [h=0]: order0=0, linear minus Lean row = 1116*e
+PASS B1 C3 first order [omG=mGGG=0]: order0=0, linear minus Lean row = 4*e
+PASS B1 H30 first order [omG=mGGG=0]: order0=0, linear minus Lean row = 76*e
+PASS B1 H40 first order [omG=mGGG=0]: order0=0, linear minus Lean row = 1116*e
+PASS B2 W11 pivot at B=1 is linear in u: [-3*L**2/2 + 9*L*X/2 - 5*X**2 + 2*h]
+PASS B2 W30 = unit * E1: W30/E1 = 3/4
+PASS B2 W31 = unit * E2 mod E1: ratio = 3/8; W31 numerator -3*(-4*L**3 + 18*L**2*X - 28*L*X**2 + 4*L*h + 17*X**3 - 9*X*h)/8
+PASS B3 W11 pivot at B=4 is linear in u: [-L**2/2 + 5*L*X/3 - 8*X**2/3 + 4*h/3]
+PASS B3 C3 profile part is q(X)
+PASS B3 invariant divisor at B=4 is L - 4X/3: (3*L - 4*X)/3
+PASS B4 thirteen faces at B=4, L=4X/3 give WallProfile (h=1): 11 generators: [hFF - 3, hFFF - 3, hFFFF, omF, omG, lFF - mFFF/3, lFG, lGG + mFFF/3, mFFG, mFGG, mGGG]
+PASS B4 thirteen faces at B=4, L=4X/3 give WallProfile (h=3): 11 generators: [hFF - 9, hFFF - 9, hFFFF, omF, omG, lFF - mFFF/3, lFG, lGG + mFFF/9, mFFG, mFGG, mGGG]
+ALL PASS
