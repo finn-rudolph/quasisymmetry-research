@@ -1,0 +1,26 @@
+STATUS 14:47 | now: inventory complete | since last: mapped stored sources to consumers | next: C3 Macaulay row tie and six minors
+
+Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
+
+| Source family | Kind | Consumer | Frozen form / work needed |
+|---|---|---|---|
+| M160/M165 C1, X89 rows 0–8 | 1,3 | NineRowsGenericFibre | CertTable/CertCheck; row hashes and generator stored |
+| C2, five lifts9.json syzygies | 2 | NineRowsGenericFibre, VelocityBoundary | checkSum |
+| C3, state_minors9.json, 560/161/203 in each of 135/123 | 8 | NineRowsGenericFibre | MinorCert + row tie; M177's 161 witness concerns an extracted square matrix |
+| C4, three centres, four truncations at each of two positions | 8 | NineRowsGenericFibre | minor lower bound and kernel-vector identities for upper bounds; ranks recomputed, witnesses not stored |
+| C5, symbolic four-jets | 9 | NineRowsGenericFibre | no format |
+| C6, pivot of order three | 8 | NineRowsGenericFibre | DetCert already in CertDetC6 with acceptance |
+| C7, nine axis-layer identities | 2 | CollisionFirstLayer, NineRowsGenericFibre | checkSum; axis9.py computes |
+| C8, Newton faces, two resultants and guard gcd | 7,10,11,16 | NineRowsGenericFibre, CollisionBoundaryOrders | ResCert/CoprimeCert, CertSeries/Weighted for appropriate coefficients; 135 and gcd already in M177; order scans have no format |
+| V, boundary restrictions and orders at the two lines | 2,10,16 | CollisionBoundaryOrders | polynomial identities, supported series only; order tables excluded |
+| M152 curve_ii_{alt2,full}, both normalized branches, including resultant chain | 2,5,6,7,10 | CurveNoPoleII | CertBranch, CertElim, CertPlaceCurve; full contains restricted alternative; actual eliminants are recomputed in original checker |
+| M155 alt1_R1, alt1_R2 finite, alt3_finite | 2,5,6,10 | CurveNoPoleI, CurveNoPoleIII | CertBranch + CertPlaceCurve |
+| M155 alt1_R2_sqrt finite W2ne1,W0p1,W0m1; alt1_R4_3_sqrt finite | 2,5,6,10 | CurveNoPoleI | CertBranch, CertTwisted, curve coefficients |
+| M155 first_exponent (R1,R2,R2_sqrt,R4_3_sqrt,alt3) | 2,5,6,10,12 | CurveNoPoleI, CurveNoPoleIII | finite polynomial parts available; symbolic exponent tests have no format |
+| M152 static_M148_prop2; prop3 side1/side2, w1/w2/w3 | 2,5,11,13 | ThreefoldDominance | CertWeighted, CertBranch/checkSum; C4 irreducibility excluded |
+| M152 static_M146_6.4_scaling | 5,11 | CurvePoleCells (leading forms only) | CertWeighted, CertBranch |
+| M152 dreg_a5f03b8f_first | 5,10 | RegularSlope and regular-place leaves (pilot) | CertPlaceRegular; the two residual witnesses already in X99 |
+| M164 G_cert, phi.txt, census8 row source | 2,5,6,7,13 | NoSurfaceAlgCentre; ThreefoldDominance | CertBranch/CertElim for identities, specialized resultants and coprimality. G_cert.txt records checks and hashes, not a stored unit lift. Generic specialization and irreducibility need mathematical arguments. |
+| M158 fan; M152 clause G and mixed regular residue-field series; X88 Hilbert, M145 PDE, M162/M165 order tables | 12; 10; 14,15,16 | CurvePoleCells; regular surface leaves; ThreefoldDimension; Hierarchy; RadialDepths/CollisionBoundaryOrders | no corresponding frozen formats in D1 |
+
+Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=4 on all Python runs; Lean reads the main worktree's core assignment. Intake inbox absent.
