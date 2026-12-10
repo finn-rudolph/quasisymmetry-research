@@ -212,3 +212,17 @@ written in §5; applying them needs the user's permission or another agent.
 **Orchestrator, 9 Dec 19:16.** With the user's go, the orchestrator applied edits 1, 2 and 3 of §5 as written (edit 1
 with `X = 2 h_F L`), together with the matching docstring of `PlaceLemma_witness_regular` and the witness bullets
 of `PlaceLemma.md`. `lean/check.sh` on the worktree: PASS.
+
+## Addendum, 09 Dec 2026 19:25: the applied edits (commit a7cdf11, identical on `swarm`)
+
+**FAITHFUL.** Edits 1-3 are §5 as written: the `CurvePoleCells` line, its docstring and `result.md` §2 item 6(a)
+(X = 2 h_F L); `PlaceCurve_witness` with its `sorry` proof, its careful `draft M174` row and its `PlaceLemma.md`
+bullet, which replaces "Not stated: a witness for Statement 4" correctly (weights, orbit, prime ideal); the tangent
+clause of `PlaceLemma_witness_regular`, which replaces "Not stated: a tangent place". The two additions not written
+out in §5 are right: the docstring sentence (Lemma 0 (e) with D' = δ, s = 0: `IsDRegular` plus ν(δg) = 0 for some
+g with ν(g) ≥ 0 is exactly its hypothesis) and the English of the regular-witness bullet. One imprecision, copied
+from my own §3, optional to fix (English only, no change of meaning): in `lean/statements/PlaceLemma.md`,
+"$Dt=2t(c+d-a_0)$ is a unit there" should read "$Dt=2t(c+d-a)$ is a unit there (its residue $2t(c+d-a_0)$ is not
+zero)"; as an identity D t = 2t(c + d − a) at
+δ = 0, and 2t(c + d − a₀) is only its residue on a = a₀. No Lean run needed: the Lean text is what
+`review/lean/Proposed.lean` typechecked, and the check passed on the merged result.
