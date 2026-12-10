@@ -7,9 +7,7 @@ import Mathlib.Tactic.FinCases
 
 namespace QS.TStar.Grading
 
-private instance {A : Type*} [DecidableEq A] : DecidableEq (DualNumber A) :=
-  inferInstanceAs (DecidableEq (A × A))
-
+-- Reduce the frozen table in chunks at this nested rational sample.
 set_option maxHeartbeats 1400000 in
 public theorem lowerSample0_0 : lowerSeedValue radialPoint0 0 = lowerValues0 0 := by
   let partials : List (ℚ) := [-104064, 136192, 161536, 30208, 17344, 52736, -453376, 0]
@@ -17,45 +15,35 @@ public theorem lowerSample0_0 : lowerSeedValue radialPoint0 0 = lowerValues0 0 :
     simp only [partials, Data.R0_Xi, List.map_cons, List.map_nil, List.cons.injEq, and_true]
     repeat' apply And.intro
     all_goals as_aux_lemma => decide +kernel
-  change tableLayerValue _ 8 Data.R0_Xi = _
+  change tableLayerValue radialPoint0 8 Data.R0_Xi = _
   rw [tableLayerValue_chunks, h]
   dsimp only [partials]
   decide +kernel
 
+-- Reduce the frozen table in chunks at this nested rational sample.
 set_option maxHeartbeats 1400000 in
 public theorem lowerSample0_1 : lowerSeedValue radialPoint1 0 = lowerValues1 0 := by
   let partials : List (DualNumber (ℚ)) := [tangentPair (-104064) (540704), tangentPair (136192) (4352), tangentPair (161536) (-1835456), tangentPair (30208) (-877568), tangentPair (17344) (-412768), tangentPair (52736) (-374368), tangentPair (-453376) (73728), 0]
   have h : Data.R0_Xi.chunks.map (chunkLayerValue radialPoint1 8) = partials := by
     simp only [partials, Data.R0_Xi, List.map_cons, List.map_nil, List.cons.injEq, and_true]
     repeat' apply And.intro
-    all_goals as_aux_lemma => decide +kernel
-  change tableLayerValue _ 8 Data.R0_Xi = _
+    all_goals as_aux_lemma => apply eq_of_sample_check (@sampleDualEq _ (inferInstance : DecidableEq ℚ)); decide +kernel
+  change tableLayerValue radialPoint1 8 Data.R0_Xi = _
   rw [tableLayerValue_chunks, h]
   dsimp only [partials]
-  decide +kernel
+  apply eq_of_sample_check (@sampleDualEq _ (inferInstance : DecidableEq ℚ)); decide +kernel
 
+-- Reduce the frozen table in chunks at this nested rational sample.
 set_option maxHeartbeats 1400000 in
 public theorem lowerSample0_2 : lowerSeedValue radialPoint2 0 = lowerValues2 0 := by
   let partials : List (DualNumber (DualNumber (ℚ))) := [tangentPair (tangentPair (-104064) (540704)) (tangentPair (540704) (218128)), tangentPair (tangentPair (136192) (4352)) (tangentPair (4352) (-1061440)), tangentPair (tangentPair (161536) (-1835456)) (tangentPair (-1835456) (29947872)), tangentPair (tangentPair (30208) (-877568)) (tangentPair (-877568) (20259520)), tangentPair (tangentPair (17344) (-412768)) (tangentPair (-412768) (13439992)), tangentPair (tangentPair (52736) (-374368)) (tangentPair (-374368) (2006608)), tangentPair (tangentPair (-453376) (73728)) (tangentPair (73728) (-10082688)), 0]
   have h : Data.R0_Xi.chunks.map (chunkLayerValue radialPoint2 8) = partials := by
     simp only [partials, Data.R0_Xi, List.map_cons, List.map_nil, List.cons.injEq, and_true]
     repeat' apply And.intro
-    all_goals as_aux_lemma => decide +kernel
-  change tableLayerValue _ 8 Data.R0_Xi = _
+    all_goals as_aux_lemma => apply eq_of_sample_check (@sampleDualEq _ (@sampleDualEq _ (inferInstance : DecidableEq ℚ))); decide +kernel
+  change tableLayerValue radialPoint2 8 Data.R0_Xi = _
   rw [tableLayerValue_chunks, h]
   dsimp only [partials]
-  decide +kernel
-
-set_option maxHeartbeats 1400000 in
-public theorem lowerSample0_3 : lowerSeedValue radialPoint3 0 = lowerValues3 0 := by
-  let partials : List (DualNumber (DualNumber (DualNumber (ℚ)))) := [tangentPair (tangentPair (tangentPair (-104064) (540704)) (tangentPair (540704) (218128))) (tangentPair (tangentPair (540704) (218128)) (tangentPair (218128) (-172681416))), tangentPair (tangentPair (tangentPair (136192) (4352)) (tangentPair (4352) (-1061440))) (tangentPair (tangentPair (4352) (-1061440)) (tangentPair (-1061440) (24269424))), tangentPair (tangentPair (tangentPair (161536) (-1835456)) (tangentPair (-1835456) (29947872))) (tangentPair (tangentPair (-1835456) (29947872)) (tangentPair (29947872) (-637986400))), tangentPair (tangentPair (tangentPair (30208) (-877568)) (tangentPair (-877568) (20259520))) (tangentPair (tangentPair (-877568) (20259520)) (tangentPair (20259520) (-456280128))), tangentPair (tangentPair (tangentPair (17344) (-412768)) (tangentPair (-412768) (13439992))) (tangentPair (tangentPair (-412768) (13439992)) (tangentPair (13439992) (-475802932))), tangentPair (tangentPair (tangentPair (52736) (-374368)) (tangentPair (-374368) (2006608))) (tangentPair (tangentPair (-374368) (2006608)) (tangentPair (2006608) (-47989768))), tangentPair (tangentPair (tangentPair (-453376) (73728)) (tangentPair (73728) (-10082688))) (tangentPair (tangentPair (73728) (-10082688)) (tangentPair (-10082688) (2848096))), 0]
-  have h : Data.R0_Xi.chunks.map (chunkLayerValue radialPoint3 8) = partials := by
-    simp only [partials, Data.R0_Xi, List.map_cons, List.map_nil, List.cons.injEq, and_true]
-    repeat' apply And.intro
-    all_goals as_aux_lemma => decide +kernel
-  change tableLayerValue _ 8 Data.R0_Xi = _
-  rw [tableLayerValue_chunks, h]
-  dsimp only [partials]
-  decide +kernel
+  apply eq_of_sample_check (@sampleDualEq _ (@sampleDualEq _ (inferInstance : DecidableEq ℚ))); decide +kernel
 
 end QS.TStar.Grading

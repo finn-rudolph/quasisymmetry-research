@@ -46,7 +46,7 @@ private theorem vconnection (m : ℤ) :
   constructor
   · have hh {p : Universal} {n : ℤ} (h : p.IsWeightedHomogeneous velocityLetter n) :
         velocityBound n p := fun _ ha => by rw [h (MvPolynomial.mem_support_iff.mp ha), sub_self]; exact (allowedDepths 0).zero_mem
-    exact (hh h1).add (((hh h0).mono (show (1 : ℤ)-0 ∈ allowedDepths 0 by change 0 ≤ _ ∧ ((0 : Fin 3) = 1 → _ ≠ 1); decide)).neg)
+    simpa only [sub_eq_add_neg] using (hh h1).add (((hh h0).mono (show (1 : ℤ)-0 ∈ allowedDepths 0 by change 0 ≤ _ ∧ ((0 : Fin 3) = 1 → _ ≠ 1); decide)).neg)
   · rw [map_sub, h1.weightedHomogeneousComponent_same, h0.weightedHomogeneousComponent_ne _ (by decide), sub_zero]
 
 theorem velocityLayerValue_charged {A : Type*} [CommRing A] [Algebra ℚ A]

@@ -43,7 +43,10 @@ theorem depth_zero_attained (i : Fin 24) : ∃ m ∈ (depthRow false i).support,
     have e : i.val % 3 = 0 ∨ i.val % 3 = 1 ∨ i.val % 3 = 2 := by omega
     rcases e with h | h | h
     · rw [h]; simpa [b, rowLayerValue_seed] using h0
-    · rw [h]; simpa only [Nat.cast_one, Function.iterate_one, rowLayerValue_one] using h1
+    · rw [h]
+      change rowLayerValue radialPoint0 (seedBound 1 b+1) (charged (seedCharge b) (universalSeed b)) ≠ 0
+      rw [rowLayerValue_one]
+      exact h1
     · rw [h]
       change rowLayerValue radialPoint0 (seedBound 1 b + 2) (charged _ (charged _ (universalSeed b))) ≠ 0
       rw [show seedBound 1 b + 2 = (seedBound 1 b+1)+1 by omega, rowLayerValue_two]

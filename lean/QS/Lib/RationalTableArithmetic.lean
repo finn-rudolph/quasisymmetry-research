@@ -33,7 +33,7 @@ structure Represents (o : TableOps E) (A : Type*) [CommRing A] [Algebra ℚ A] w
 
 def Represents.jet {o : TableOps E} (t : o.Represents A) : o.jet.Represents (DualNumber A) where
   rel p a := t.rel p.1 a.fst ∧ t.rel p.2 a.snd
-  rat q := ⟨t.rat q, by simpa only [map_zero] using t.rat 0⟩
+  rat q := ⟨t.rat q, by change t.rel (o.rat 0) 0; simpa only [map_zero] using t.rat 0⟩
   add hp hq := ⟨t.add hp.1 hq.1,t.add hp.2 hq.2⟩
   mul hp hq := ⟨t.mul hp.1 hq.1, by
     convert t.add (t.mul hp.1 hq.2) (t.mul hp.2 hq.1) using 1 <;> first | rfl | apply congrArg _; exact mul_comm ..⟩

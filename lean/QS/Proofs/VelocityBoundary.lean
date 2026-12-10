@@ -1,12 +1,17 @@
 module
 
 public import QS.Statements.VelocityBoundary
+import QS.Lib.VelocityFaceIdeals
+import QS.Lib.VelocityTorus
 import QS.Lib.VelocityFieldComputation
 import QS.Lib.SpecializedRowWeights
 
 namespace QS
 
 open TStar TStar.Grading
+
+/-- Nine Laurent polynomial identities in the independent position units and profiles. -/
+theorem torusCompare_matches (i : Fin 9) : torusCompare i = true := sorry
 
 /-- Unit normalization of the nine leading forms over the full position torus (X88 §3). -/
 theorem velocity_top_position_formula :
@@ -16,7 +21,8 @@ theorem velocity_top_position_formula :
       let vals := chartLetters (RingHom.id ℂ) k q (fun j => (q j)⁻¹) a u v e
       homogenizedAt (algebraMap ℚ ℂ) (nineIndex i) vals 1 0 =
         q 0 ^ unitExponent (nineIndex i) * q 1 * q 2 *
-          MvPolynomial.aeval ![a, u, v, e, G] (boundaryForm i) := sorry
+          MvPolynomial.aeval ![a, u, v, e, G] (boundaryForm i) :=
+  fun k _ q hq i a u v e => torusFormula_of_checks torusCompare_matches k q hq i a u v e
 
 /-- M160's two boundary chart computations over the rational polynomial ring. -/
 theorem velocity_boundary_faces :
@@ -30,7 +36,9 @@ theorem velocity_boundary_faces :
    face 0 0 e = 16 * (u * (u+v) - e) * (e + v * (u+v)) ∧
    (∀ i, face i 0 (u * (u+v)) = 0 ∧ face i 0 (-v * (u+v)) = 0) ∧
    Ideal.span (Set.range fun i => face i 1 e) =
-     Ideal.span {3 * (u+v) - 4 * G, 2 * e - (u-v), u*v} := sorry
+     Ideal.span {3 * (u+v) - 4 * G, 2 * e - (u-v), u*v} := by
+  let x (n : ℕ) : MvPolynomial (Fin 4) ℚ := MvPolynomial.X (Fin.ofNat 4 n)
+  exact ⟨zeroFace_eq x, fun i => ⟨conicFace_eq_zero x i true, conicFace_eq_zero x i false⟩, faceOne_span x⟩
 
 public theorem VelocityBoundary.proof : VelocityBoundary :=
   ⟨fun i => universalRow_velocity_le (nineIndex i),

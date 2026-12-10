@@ -33,7 +33,7 @@ for p, (table, depth) in enumerate(samples):
         vals.append(val)
     assert sum(vals)
     out += [
-        *(["set_option maxHeartbeats 1200000 in"] if p == 3 else []),
+        *(["-- Profile 3 evaluates the 99 chunks of the H04 seed.", "set_option maxHeartbeats 1200000 in"] if p == 3 else []),
         f"private theorem sample_{p} : (((rowTable (witnessSeed {p})).chunks.map (sampleChunk {p})).sum : ℤ) ≠ 0 := by",
         f"  have h : Data.{table}.chunks.map (sampleChunk {p}) = {vals} := by",
         f"    simp only [Data.{table}, List.map_cons, List.map_nil, List.cons.injEq, and_true]",

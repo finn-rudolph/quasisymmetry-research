@@ -7,8 +7,12 @@ import Mathlib.Tactic.FinCases
 
 namespace QS.TStar.Grading
 
-private instance {A : Type*} [DecidableEq A] : DecidableEq (DualNumber A) :=
+@[expose] public abbrev sampleDualRing {A : Type*} [CommRing A] : CommRing (DualNumber A) := inferInstance
+@[expose] public abbrev sampleDualAlgebra {A : Type*} [CommRing A] [Algebra ℚ A] : Algebra ℚ (DualNumber A) := inferInstance
+@[expose] public def sampleDualEq {A : Type*} [DecidableEq A] : DecidableEq (DualNumber A) :=
   inferInstanceAs (DecidableEq (A × A))
+public theorem eq_of_sample_check {A : Type*} (d : DecidableEq A) {x y : A}
+    (h : @decide (x = y) (d x y) = true) : x = y := @of_decide_eq_true _ (d x y) h
 
 @[expose] public def radialPoint0 : Fin 24 → ℚ :=
   ![1,
@@ -70,7 +74,7 @@ private instance {A : Type*} [DecidableEq A] : DecidableEq (DualNumber A) :=
 
 public theorem radialJet1 : fieldJet radialPoint0 = radialPoint1 := by
   funext i
-  fin_cases i <;> as_aux_lemma => decide +kernel
+  fin_cases i <;> as_aux_lemma => apply eq_of_sample_check (@sampleDualEq _ (inferInstance : DecidableEq ℚ)); decide +kernel
 
 @[expose] public def lowerValues1 : Fin 4 → DualNumber (ℚ) :=
   ![tangentPair (-2491) (-90043/2),
@@ -106,7 +110,7 @@ public theorem radialJet1 : fieldJet radialPoint0 = radialPoint1 := by
 
 public theorem radialJet2 : fieldJet radialPoint1 = radialPoint2 := by
   funext i
-  fin_cases i <;> as_aux_lemma => decide +kernel
+  fin_cases i <;> as_aux_lemma => apply eq_of_sample_check (@sampleDualEq _ (@sampleDualEq _ (inferInstance : DecidableEq ℚ))); decide +kernel
 
 @[expose] public def lowerValues2 : Fin 4 → DualNumber (DualNumber (ℚ)) :=
   ![tangentPair (tangentPair (-2491) (-90043/2)) (tangentPair (-90043/2) (6840999/8)),
@@ -142,7 +146,7 @@ public theorem radialJet2 : fieldJet radialPoint1 = radialPoint2 := by
 
 public theorem radialJet3 : fieldJet radialPoint2 = radialPoint3 := by
   funext i
-  fin_cases i <;> as_aux_lemma => decide +kernel
+  fin_cases i <;> as_aux_lemma => apply eq_of_sample_check (@sampleDualEq _ (@sampleDualEq _ (@sampleDualEq _ (inferInstance : DecidableEq ℚ)))); decide +kernel
 
 @[expose] public def lowerValues3 : Fin 4 → DualNumber (DualNumber (DualNumber (ℚ))) :=
   ![tangentPair (tangentPair (tangentPair (-2491) (-90043/2)) (tangentPair (-90043/2) (6840999/8))) (tangentPair (tangentPair (-90043/2) (6840999/8)) (tangentPair (6840999/8) (-440905781/16))),

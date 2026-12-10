@@ -35,6 +35,7 @@ private theorem sample_2 : (((rowTable (witnessSeed 2)).chunks.map (sampleChunk 
   rw [h]
   decide +kernel
 
+-- Profile 3 evaluates the 99 chunks of the H04 seed.
 set_option maxHeartbeats 1200000 in
 private theorem sample_3 : (((rowTable (witnessSeed 3)).chunks.map (sampleChunk 3)).sum : ℤ) ≠ 0 := by
   have h : Data.R3_H04.chunks.map (sampleChunk 3) = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -8192] := by
