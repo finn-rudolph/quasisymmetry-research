@@ -1,0 +1,213 @@
+[sw] no systemd user scope here (a sandbox): running inside run-p66820-i39988.scope, whose cap of 3072 MB is the share (SW_MEM_GB does not apply)
+== lean/check.sh in X107/lean
+
+== 1. register and hashes
+  189 rows, 189 frozen; 396 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 62
+    QS/Proofs/BridgeOfHierarchy.lean:9
+    QS/Proofs/CertA2.lean:5
+    QS/Proofs/CertA3.lean:5
+    QS/Proofs/CertA4.lean:5
+    QS/Proofs/CertCurveCoeffSound.lean:5
+    QS/Proofs/CertRegularCoeffSound.lean:5
+    QS/Proofs/CertTwistClearSound.lean:5
+    QS/Proofs/CertWeightedBlocksSound.lean:5
+    QS/Proofs/CertWeightedSound.lean:5
+    QS/Proofs/ChartIdentities.lean:9
+    QS/Proofs/CollisionBoundaryOrders.lean:5
+    QS/Proofs/CollisionFirstLayer.lean:5
+    QS/Proofs/ConstCurvAlgebraic.lean:5
+    QS/Proofs/ConstCurvNoPole.lean:5
+    QS/Proofs/CurveNoPoleI.lean:5
+    QS/Proofs/CurveNoPoleII.lean:5
+    QS/Proofs/CurveNoPoleIII.lean:5
+    QS/Proofs/CurvePoleCells.lean:5
+    QS/Proofs/EightRowsAreFour.lean:6
+    QS/Proofs/GenuineRows.lean:9
+    QS/Proofs/GermCellII.lean:5
+    QS/Proofs/GermTypeIIFirst.lean:5
+    QS/Proofs/Hierarchy.lean:9
+    QS/Proofs/Multipoles.lean:9
+    QS/Proofs/NineRowsGenericFibre.lean:5
+    QS/Proofs/NoLogPoleTX.lean:5
+    QS/Proofs/NoSurface.lean:5
+    QS/Proofs/NoSurfaceAlgCentre.lean:5
+    QS/Proofs/NoSurfaceOfLeaves.lean:5
+    QS/Proofs/NoTransversalTX.lean:5
+    QS/Proofs/OneSlopeSurface.lean:5
+    QS/Proofs/PlaceCurve.lean:5
+    QS/Proofs/PlaceCurve_witness.lean:5
+    QS/Proofs/PlaceGraded.lean:5
+    QS/Proofs/PlaceInduced.lean:5
+    QS/Proofs/PlaceLeading.lean:5
+    QS/Proofs/PlaceLeaf.lean:5
+    QS/Proofs/PlaceLemma_witness.lean:5
+    QS/Proofs/PlaceLemma_witness_regular.lean:5
+    QS/Proofs/PlaceLemma_witness_transversal.lean:5
+    QS/Proofs/PlaceRamified.lean:5
+    QS/Proofs/PlaceRegular.lean:5
+    QS/Proofs/PlaceShift.lean:5
+    QS/Proofs/PlaceShiftTX.lean:5
+    QS/Proofs/PlaceStatic.lean:5
+    QS/Proofs/PlaceTaylor.lean:5
+    QS/Proofs/PlaceTwisted.lean:5
+    QS/Proofs/QZeroJets.lean:9
+    QS/Proofs/QZeroOfHierarchy.lean:9
+    QS/Proofs/QZero_witness.lean:5
+    QS/Proofs/QuadrupoleIsC2.lean:9
+    QS/Proofs/RadialDepths.lean:5
+    QS/Proofs/RegularBoundedCentre.lean:5
+    QS/Proofs/RegularSlope.lean:5
+    QS/Proofs/RegularSubwall.lean:5
+    QS/Proofs/RegularWallMoving.lean:5
+    QS/Proofs/TConstCurvOfLeaves.lean:5
+    QS/Proofs/TCore.lean:5
+    QS/Proofs/TCurveOfLeaves.lean:5
+    QS/Proofs/ThreefoldDimension.lean:5
+    QS/Proofs/ThreefoldDominance.lean:5
+    QS/Proofs/VelocityBoundary.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  4739 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.Bridge.proof                          frozen   sorry: QS.BridgeOfHierarchy, QS.ChartIdentities, QS.Hierarchy
+  QS.BridgeOfHierarchy.proof               frozen   sorry: QS.BridgeOfHierarchy
+  QS.Bridge_witness.proof                  frozen   proved
+  QS.Bridge_witness_axis.proof             frozen   proved
+  QS.CertA1.proof                          frozen   proved
+  QS.CertA2.proof                          frozen   sorry: QS.CertA2
+  QS.CertA3.proof                          frozen   sorry: QS.CertA3
+  QS.CertA4.proof                          frozen   sorry: QS.CertA4
+  QS.CertBranchSound.proof                 frozen   proved
+  QS.CertBranch_witness_controls.proof     frozen   proved
+  QS.CertBranch_witness_identity.proof     frozen   proved
+  QS.CertBranch_witness_point.proof        frozen   proved
+  QS.CertBranch_witness_steps.proof        frozen   proved
+  QS.CertBranch_witness_unit.proof         frozen   proved
+  QS.CertCoprimeSound.proof                frozen   proved
+  QS.CertCoprime_witness_accept.proof      frozen   proved
+  QS.CertCoprime_witness_control.proof     frozen   proved
+  QS.CertCurveCoeffSound.proof             frozen   sorry: QS.CertCurveCoeffSound
+  QS.CertDerivSound.proof                  frozen   proved
+  QS.CertDeriv_witness_accept.proof        frozen   proved
+  QS.CertDeriv_witness_carry.proof         frozen   proved
+  QS.CertDeriv_witness_chart.proof         frozen   proved
+  QS.CertDeriv_witness_control.proof       frozen   proved
+  QS.CertDeriv_witness_repeat.proof        frozen   proved
+  QS.CertDetSound.proof                    frozen   proved
+  QS.CertDet_witness_accept.proof          frozen   proved
+  QS.CertDet_witness_control.proof         frozen   proved
+  QS.CertMinorSound.proof                  frozen   proved
+  QS.CertMinor_witness_accept.proof        frozen   proved
+  QS.CertMinor_witness_control.proof       frozen   proved
+  QS.CertPlace_witness_clearing.proof      frozen   proved
+  QS.CertPlace_witness_curve.proof         frozen   proved
+  QS.CertPlace_witness_regular.proof       frozen   proved
+  QS.CertPlace_witness_static.proof        frozen   proved
+  QS.CertRegularCoeffSound.proof           frozen   sorry: QS.CertRegularCoeffSound
+  QS.CertResultantSound.proof              frozen   proved
+  QS.CertResultant_witness_accept.proof    frozen   proved
+  QS.CertResultant_witness_const.proof     frozen   proved
+  QS.CertResultant_witness_control.proof   frozen   proved
+  QS.CertSumSound.proof                    frozen   proved
+  QS.CertSum_witness_accept.proof          frozen   proved
+  QS.CertSum_witness_carry.proof           frozen   proved
+  QS.CertSum_witness_control.proof         frozen   proved
+  QS.CertSum_witness_ctl_carry.proof       frozen   proved
+  QS.CertTableSound.proof                  frozen   proved
+  QS.CertTable_witness_accept.proof        frozen   proved
+  QS.CertTable_witness_borrow.proof        frozen   proved
+  QS.CertTable_witness_chart.proof         frozen   proved
+  QS.CertTable_witness_control.proof       frozen   proved
+  QS.CertTwistClearSound.proof             frozen   sorry: QS.CertTwistClearSound
+  QS.CertWeightedBlocksSound.proof         frozen   sorry: QS.CertWeightedBlocksSound
+  QS.CertWeightedSound.proof               frozen   sorry: QS.CertWeightedSound
+  QS.ChartIdentities.proof                 frozen   sorry: QS.ChartIdentities
+  QS.CollisionBoundaryOrders.proof         frozen   sorry: QS.CollisionBoundaryOrders
+  QS.CollisionFirstLayer.proof             frozen   sorry: QS.CollisionFirstLayer
+  QS.CollisionProfiles_witness.proof       frozen   proved
+  QS.ConstCurvAlgebraic.proof              frozen   sorry: QS.ConstCurvAlgebraic
+  QS.ConstCurvNoPole.proof                 frozen   sorry: QS.ConstCurvNoPole
+  QS.CurveNoPoleI.proof                    frozen   sorry: QS.CurveNoPoleI
+  QS.CurveNoPoleII.proof                   frozen   sorry: QS.CurveNoPoleII
+  QS.CurveNoPoleIII.proof                  frozen   sorry: QS.CurveNoPoleIII
+  QS.CurvePoleCells.proof                  frozen   sorry: QS.CurvePoleCells
+  QS.EightRowsAreFour.proof                frozen   sorry: QS.EightRowsAreFour
+  QS.GenuineRows.proof                     frozen   sorry: QS.GenuineRows
+  QS.GenuineRows_witness.proof             frozen   proved
+  QS.GenuineRows_witness_levels.proof      frozen   proved
+  QS.GermCellII.proof                      frozen   sorry: QS.GermCellII
+  QS.GermTypeIIFirst.proof                 frozen   sorry: QS.GermTypeIIFirst
+  QS.Hierarchy.proof                       frozen   sorry: QS.Hierarchy
+  QS.IsGerm_witness.proof                  frozen   proved
+  QS.Level2.proof                          frozen   proved
+  QS.Level2OfLevels.proof                  frozen   proved
+  QS.Level2_witness.proof                  frozen   proved
+  QS.LevelTwo.proof                        frozen   proved
+  QS.Multipoles.proof                      frozen   sorry: QS.Multipoles
+  QS.N.proof                               frozen   sorry: QS.BridgeOfHierarchy, QS.ChartIdentities, QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.Hierarchy, QS.QZeroJets, QS.QZeroOfHierarchy, QS.TConstCurvOfLeaves, QS.TCore, QS.TCurveOfLeaves
+  QS.NOfInputs.proof                       frozen   proved
+  QS.NOfInputsOfTopInputs.proof            frozen   proved
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.NineRowsGenericFibre.proof            frozen   sorry: QS.NineRowsGenericFibre
+  QS.NoLogPoleTX.proof                     frozen   sorry: QS.NoLogPoleTX
+  QS.NoSurface.proof                       frozen   sorry: QS.NoSurface
+  QS.NoSurfaceAlgCentre.proof              frozen   sorry: QS.NoSurfaceAlgCentre
+  QS.NoSurfaceOfLeaves.proof               frozen   sorry: QS.NoSurfaceOfLeaves
+  QS.NoTransversalTX.proof                 frozen   sorry: QS.NoTransversalTX
+  QS.OneSlopeSurface.proof                 frozen   sorry: QS.OneSlopeSurface
+  QS.PlaceCurve.proof                      frozen   sorry: QS.PlaceCurve
+  QS.PlaceCurve_witness.proof              frozen   sorry: QS.PlaceCurve_witness
+  QS.PlaceGraded.proof                     frozen   sorry: QS.PlaceGraded
+  QS.PlaceInduced.proof                    frozen   sorry: QS.PlaceInduced
+  QS.PlaceLeading.proof                    frozen   sorry: QS.PlaceLeading
+  QS.PlaceLeaf.proof                       frozen   sorry: QS.PlaceLeaf
+  QS.PlaceLeaf_witness.proof               frozen   proved
+  QS.PlaceLemma_witness.proof              frozen   sorry: QS.PlaceLemma_witness
+  QS.PlaceLemma_witness_regular.proof      frozen   sorry: QS.PlaceLemma_witness_regular
+  QS.PlaceLemma_witness_transversal.proof  frozen   sorry: QS.PlaceLemma_witness_transversal
+  QS.PlaceRamified.proof                   frozen   sorry: QS.PlaceRamified
+  QS.PlaceRegular.proof                    frozen   sorry: QS.PlaceRegular
+  QS.PlaceShift.proof                      frozen   sorry: QS.PlaceShift
+  QS.PlaceShiftTX.proof                    frozen   sorry: QS.PlaceShiftTX
+  QS.PlaceStatic.proof                     frozen   sorry: QS.PlaceStatic
+  QS.PlaceTaylor.proof                     frozen   sorry: QS.PlaceTaylor
+  QS.PlaceTwisted.proof                    frozen   sorry: QS.PlaceTwisted
+  QS.ProfileRelation.proof                 frozen   proved
+  QS.QZero.proof                           frozen   sorry: QS.Hierarchy, QS.QZeroJets, QS.QZeroOfHierarchy
+  QS.QZeroJets.proof                       frozen   sorry: QS.QZeroJets
+  QS.QZeroOfHierarchy.proof                frozen   sorry: QS.QZeroOfHierarchy
+  QS.QZero_witness.proof                   frozen   sorry: QS.QZero_witness
+  QS.QZero_witness_axis.proof              frozen   proved
+  QS.QuadrupoleIsC2.proof                  frozen   sorry: QS.QuadrupoleIsC2
+  QS.RadialDepths.proof                    frozen   sorry: QS.RadialDepths
+  QS.RegularBoundedCentre.proof            frozen   sorry: QS.RegularBoundedCentre
+  QS.RegularSlope.proof                    frozen   sorry: QS.RegularSlope
+  QS.RegularSubwall.proof                  frozen   sorry: QS.RegularSubwall
+  QS.RegularWallMoving.proof               frozen   sorry: QS.RegularWallMoving
+  QS.TConstCurv.proof                      frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.TConstCurvOfLeaves
+  QS.TConstCurvOfLeaves.proof              frozen   sorry: QS.TConstCurvOfLeaves
+  QS.TCore.proof                           frozen   sorry: QS.TCore
+  QS.TCurve.proof                          frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.TCurveOfLeaves
+  QS.TCurveOfLeaves.proof                  frozen   sorry: QS.TCurveOfLeaves
+  QS.TParts_witness_moving.proof           frozen   proved
+  QS.TParts_witness_stationary.proof       frozen   proved
+  QS.TStar4.proof                          frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.TConstCurvOfLeaves, QS.TCore, QS.TCurveOfLeaves
+  QS.TStar4OfParts.proof                   frozen   proved
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+  QS.ThreefoldDimension.proof              frozen   sorry: QS.ThreefoldDimension
+  QS.ThreefoldDominance.proof              frozen   sorry: QS.ThreefoldDominance
+  QS.TopInputs.proof                       frozen   proved
+  QS.VelocityBoundary.proof                frozen   sorry: QS.VelocityBoundary
+
+== result
+  PASS

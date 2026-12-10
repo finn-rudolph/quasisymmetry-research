@@ -1,3 +1,3 @@
-STATUS 14:47 | now: deriving the field invariants | since last: read the frozen statement and its sources | next: normalization and global parametrization
+STATUS 15:01 | now: solved | since last: proved TopInputs and checked its NOfInputs consumer; full check PASS | next: independent review
 
-The intended witnesses are the normalized pair on the original neighbourhood and an oriented unit-speed reparametrization through the elliptic point. The flow-box conclusion only needs a neighbourhood of each point, so a linear first coordinate transverse to the fibres of `(F,G)` will suffice. No periodicity is required of the frame.
+Proof commit `42db1c6`. Both declarations use only the three standard axioms. The construction, source departures and verification are in [result.md](result.md) and [check.txt](check.txt). The 14:54 inbox update was read. All checks fit the assigned 3 GB scope.
