@@ -1,0 +1,14 @@
+  189 rows, 189 frozen; 355 project files
+  0 hits
+  exit 0; declarations that use sorry: 70
+  4222 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.Bridge.proof                          frozen   sorry: QS.BridgeOfHierarchy, QS.ChartIdentities, QS.Hierarchy, QS.LevelTwo, QS.ProfileRelation
+  QS.Level2.proof                          frozen   sorry: QS.Level2OfLevels, QS.LevelTwo, QS.ProfileRelation
+  QS.N.proof                               frozen   sorry: QS.BridgeOfHierarchy, QS.ChartIdentities, QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.Hierarchy, QS.Level2OfLevels, QS.LevelTwo, QS.ProfileRelation, QS.QZeroJets, QS.QZeroOfHierarchy, QS.TConstCurvOfLeaves, QS.TCore, QS.TCurveOfLeaves, QS.TopInputs
+  QS.NOfInputs.proof                       frozen   sorry: QS.TopInputs
+  QS.NOfInputsOfTopInputs.proof            frozen   proved
+  QS.QZero.proof                           frozen   sorry: QS.Hierarchy, QS.LevelTwo, QS.ProfileRelation, QS.QZeroJets, QS.QZeroOfHierarchy
+  QS.TConstCurv.proof                      frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.TConstCurvOfLeaves
+  QS.TCurve.proof                          frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.TCurveOfLeaves
+  QS.TStar4.proof                          frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.TConstCurvOfLeaves, QS.TCore, QS.TCurveOfLeaves
+  PASS

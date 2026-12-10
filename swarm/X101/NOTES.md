@@ -1,3 +1,3 @@
-STATUS 14:02 | now: checking nine composition proofs | since last: applied the frozen input theorems | next: verify the named dependencies of QS.N.proof
+STATUS 14:07 | now: all nine compositions checked | since last: QS.N.proof has 18 open inputs | next: handoff to the input lanes
 
-All nine proof files in the brief now apply their registered implications. The top implication uses M171's `QS.N_of_inputs_of_flowBox` directly. The full check is running under X101's 2 GB cap.
+Proof commit `c4631d5` passes the full check at 2 GB. The branch-by-branch dependencies and reproduction command are in [the lane result](result.md).
