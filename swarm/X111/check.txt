@@ -1,0 +1,14 @@
+  190 rows, 190 frozen; 440 project files
+  0 hits
+  exit 0; declarations that use sorry: 52
+  5424 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.GermTypeIIFirst.proof                 frozen   sorry: QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.NoLogPoleTX.proof                     frozen   sorry: QS.PlaceGraded, QS.PlaceShift, QS.scaledLogPole_rows
+  QS.NoSurface.proof                       frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.GermCellII, QS.PlaceGraded, QS.PlaceInduced, QS.PlaceShift, QS.RegularBoundedCentre, QS.RegularSlope, QS.RegularSubwall, QS.RegularWallMoving, QS.TConstCurvOfLeaves, QS.algebraicCentre_positionPole, QS.scaledLogPole_rows, QS.stationarySlope_chart_rows, QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.NoSurfaceAlgCentre.proof              frozen   sorry: QS.PlaceInduced, QS.algebraicCentre_positionPole, QS.stationarySlope_chart_rows
+  QS.NoSurfaceOfLeaves.proof               frozen   sorry: QS.PlaceInduced, QS.PlaceShift
+  QS.NoTransversalTX.proof                 frozen   sorry: QS.GermCellII, QS.PlaceGraded, QS.PlaceShift, QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.OneSlopeSurface.proof                 frozen   sorry: QS.PlaceInduced, QS.stationarySlope_chart_rows
+  QS.PlaceLeaf.proof                       frozen   proved
+  QS.PlaceShiftTX.proof                    frozen   sorry: QS.PlaceGraded, QS.PlaceShift
+  PASS

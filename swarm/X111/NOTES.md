@@ -1,4 +1,4 @@
-STATUS 16:58 | now: auditing the final proof bodies and their open dependencies | since last: derived the algebraic position ratio, stationary charts, exact pole rescaling and type-(ii) arclength balance | next: record the per-statement dependency audit in result.md
+STATUS 16:59 | now: final report written | since last: repository check passed on all 5424 declarations with all 190 frozen hashes intact | next: five named local obligations are listed in result.md
 
 The nine assigned statements have checked proof bodies. Five complete their own inference using only authorized frozen inputs, including PlaceLeaf without any admitted input. Four depend on five named mathematical steps in QS/Proofs. The stationary face checker reads the frozen tables back before computing the two resultants. Its transcript and the kernel's direct checks of the two candidate roots are in this worktree.
 
