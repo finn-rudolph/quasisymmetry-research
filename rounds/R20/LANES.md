@@ -80,10 +80,14 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M178 (Claude), X101 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M178 (Claude), X105 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| X101 | Lean proof lane P1 (wave 1, the user's go 10 Dec): the compositions on `QS.N`'s tree (`N`, `NOfInputs`, `NOfInputsOfTopInputs`, `TStar4`, `TCurve`, `TConstCurv`, `Level2`, `Bridge`, `QZero`) from their frozen parts; brief `swarm/X101/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X101` (branch X101), Codex gpt-6.2-astra xhigh, cores 0-3, cap 2 GB (Lean included) | 2026-12-10 14:05, 1 h | RUNNING |
+| X102 | Lean proof lane H1 (wave 1, the user's go 10 Dec): `ProfileRelation`, `LevelTwo`, `Level2OfLevels`; `Multipoles`, `QuadrupoleIsC2` dropped (off `QS.N`'s tree, the user); brief `swarm/X102/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X102` (branch X102), Codex gpt-6.2-astra xhigh, cores 4-7, cap 2 GB (Lean included) | 2026-12-10 14:05, 4 h | RUNNING |
+| X103 | Lean proof lane H2 (wave 1, the user's go 10 Dec): `ChartIdentities`, `BridgeOfHierarchy`, then `Hierarchy` (order: the user); brief `swarm/X103/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X103` (branch X103), Codex gpt-6.2-astra xhigh, cores 8-11, cap 2 GB (Lean included) | 2026-12-10 14:05, 4 h | RUNNING |
+| X104 | Lean proof lane C78 (wave 1, the user's go 10 Dec): soundness of the checkers for kinds 7 and 8 (`CertResultantSound`, `CertCoprimeSound`, `CertMinorSound`, `CertDetSound`), X94 the model; brief `swarm/X104/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X104` (branch X104), Codex gpt-6.2-astra xhigh, cores 12-15, cap 2 GB (Lean included) | 2026-12-10 14:05, 2 h | RUNNING |
