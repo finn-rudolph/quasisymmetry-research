@@ -20,6 +20,7 @@ def chartLetter : ℕ → Expr
   | 7 => .invVar 0
   | 8 => .invVar 1
   | 9 => .invVar 2
+  | 24 | 25 => .rat 0
   | i => .var i
 
 def fieldExpr (i : Coord) : Expr := Expr.chart (fun l => .var l.val) (fieldTable i)
