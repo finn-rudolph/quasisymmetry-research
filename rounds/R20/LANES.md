@@ -25,6 +25,9 @@ option (a) of `rounds/R19/RESULTS.md` §2). The proof lanes: `proof_plan.md` (dr
 Tooling backlog, no lane (from the orchestrator's working memory, 9 Dec):
 
 - `lean/check.sh` checks files on disk: a referee of a running lane needs a clean export; a `--commit <sha>` option.
+- `lean/check.py`'s status table calls `QS.X.proof` proved when it is free of `sorry`, without checking that its type
+  is `QS.X` (universe levels included); all 132 are today (10 Dec), and P1's compositions pin the types on `QS.N`'s
+  tree. A few lines in `AXIOMS_LEAN` and a planted case in `check_tests/`.
 - `swarm/sw`: `sw run` fails in a lane worktree without the `.venv` link (link `~/Code/mhd/.venv` into the worktree); SW_MEM_GB takes whole
   numbers only; `sw changed <ID>` refuses without BRIEF.md; `sw run` runs only Python. `swarm/.gitignore`:
   `*/scratch/` misses deeper scratch directories.
