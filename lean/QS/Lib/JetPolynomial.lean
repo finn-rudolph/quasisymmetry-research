@@ -1,5 +1,6 @@
 module
 
+public import QS.Defs.JetExpressions
 public import QS.Lib.DirectionalJets
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -13,22 +14,9 @@ of each letter. A letter may stand for a mixed derivative of a field or profile.
 
 namespace QS.DirectionalJets
 
-inductive JetPoly (α : Type*) where
-  | coeff (c : ℚ)
-  | atom (i : α)
-  | add (a b : JetPoly α)
-  | mul (a b : JetPoly α)
-  | neg (a : JetPoly α)
-
 namespace JetPoly
 
 variable {α : Type*}
-
-instance : Add (JetPoly α) := ⟨.add⟩
-instance : Mul (JetPoly α) := ⟨.mul⟩
-instance : Neg (JetPoly α) := ⟨.neg⟩
-instance : Sub (JetPoly α) := ⟨fun a b => a + -b⟩
-instance (n : ℕ) : OfNat (JetPoly α) n := ⟨.coeff n⟩
 
 def value {F : Type*} [Field F] [CharZero F] (x : α → F) : JetPoly α → F
   | .coeff c => c

@@ -2,7 +2,7 @@ module
 
 public import QS.Statements.Hierarchy
 public import QS.Proofs.LevelCoefficients
-public import QS.Proofs.HierarchyQuadraticSolve
+public import QS.Proofs.HierarchyResidualSeries
 public import QS.Proofs.HierarchyQuadraticValue
 import QS.Proofs.HierarchyRowConjugation
 import Mathlib.Tactic.FinCases
@@ -51,11 +51,25 @@ theorem quadratic_residual (l : IsLevel 2 B σ e₁ e₂ h w (Set.Ioo a b))
   rw [e11,e02,pow_two,← mul_assoc]
   exact ⟨h11,h02⟩
 
+omit hv hf hp hK in
+/-- The remaining coefficient comparisons in M145 (13), stated in the local Taylor
+equations after the physical field and both profile compositions have been eliminated. -/
+theorem ResidualSeries.cubic_rows {A : ResidualSeries} {x : AxisLetters} {I : Set ℝ}
+    (d : A.Satisfies x I 3) {s : ℝ} (hs : s ∈ I) :
+    A.W 1 1 s = jetValue JetRows.W11 JetRows.W11_den (x s) ∧
+    A.H 0 3 s = jetValue JetRows.H03 JetRows.H03_den (x s) ∧
+    A.H 1 2 s = jetValue JetRows.H12 JetRows.H12_den (x s) := sorry
+
 theorem cubic_residual_half (l : IsLevel 3 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs2 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 2 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :
     fibreCoeff (residualW B w) σ e₁ e₂ s 1 1 = rowAt JetRows.W11 JetRows.W11_den B σ e₁ e₂ h w s ∧
     fibreCoeff (residualH B h) σ e₁ e₂ s 0 3 = rowAt JetRows.H03 JetRows.H03_den B σ e₁ e₂ h w s ∧
-    fibreCoeff (residualH B h) σ e₁ e₂ s 1 2 = rowAt JetRows.H12 JetRows.H12_den B σ e₁ e₂ h w s := sorry
+    fibreCoeff (residualH B h) σ e₁ e₂ s 1 2 = rowAt JetRows.H12 JetRows.H12_den B σ e₁ e₂ h w s := by
+  obtain ⟨I,A,hsI,d,eH,eW⟩ := exists_residual_series hv hf hp hK (by decide) l hs2 hs
+  obtain ⟨e0,e1,e2⟩ := ResidualSeries.cubic_rows d hsI
+  exact ⟨(eW 1 1).symm.trans e0,
+    (eH 0 3).symm.trans e1,
+    (eH 1 2).symm.trans e2⟩
 
 theorem cubic_residual (l : IsLevel 3 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs2 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 2 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :
@@ -73,12 +87,28 @@ theorem cubic_residual (l : IsLevel 3 B σ e₁ e₂ h w (Set.Ioo a b))
   · exact (conj_fibreCoeff ..).symm.trans ((congrArg conj h12).trans (conj_h12 ..))
   · exact (conj_fibreCoeff ..).symm.trans ((congrArg conj h03).trans (conj_h03 ..))
 
+omit hv hf hp hK in
+/-- The remaining coefficient comparisons in M145 (13), stated in the local Taylor
+equations after the physical field and both profile compositions have been eliminated. -/
+theorem ResidualSeries.quartic_rows {A : ResidualSeries} {x : AxisLetters} {I : Set ℝ}
+    (d : A.Satisfies x I 4) {s : ℝ} (hs : s ∈ I) :
+    A.W 1 2 s = jetValue JetRows.W12 JetRows.W12_den (x s) ∧
+    A.H 0 4 s = jetValue JetRows.H04 JetRows.H04_den (x s) ∧
+    A.H 1 3 s = jetValue JetRows.H13 JetRows.H13_den (x s) ∧
+    A.H 2 2 s = jetValue JetRows.H22 JetRows.H22_den (x s) := sorry
+
 theorem quartic_residual_half (l : IsLevel 4 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs3 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 3 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :
     fibreCoeff (residualW B w) σ e₁ e₂ s 1 2 = rowAt JetRows.W12 JetRows.W12_den B σ e₁ e₂ h w s ∧
     fibreCoeff (residualH B h) σ e₁ e₂ s 0 4 = rowAt JetRows.H04 JetRows.H04_den B σ e₁ e₂ h w s ∧
     fibreCoeff (residualH B h) σ e₁ e₂ s 1 3 = rowAt JetRows.H13 JetRows.H13_den B σ e₁ e₂ h w s ∧
-    fibreCoeff (residualH B h) σ e₁ e₂ s 2 2 = rowAt JetRows.H22 JetRows.H22_den B σ e₁ e₂ h w s := sorry
+    fibreCoeff (residualH B h) σ e₁ e₂ s 2 2 = rowAt JetRows.H22 JetRows.H22_den B σ e₁ e₂ h w s := by
+  obtain ⟨I,A,hsI,d,eH,eW⟩ := exists_residual_series hv hf hp hK (by decide) l hs3 hs
+  obtain ⟨e0,e1,e2,e3⟩ := ResidualSeries.quartic_rows d hsI
+  exact ⟨(eW 1 2).symm.trans e0,
+    (eH 0 4).symm.trans e1,
+    (eH 1 3).symm.trans e2,
+    (eH 2 2).symm.trans e3⟩
 
 theorem quartic_residual (l : IsLevel 4 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs3 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 3 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :

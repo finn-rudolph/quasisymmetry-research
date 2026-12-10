@@ -1,5 +1,6 @@
 module
 
+public import QS.Defs.JetExpressions
 public import QS.Proofs.HierarchyFibreOperators
 
 /-! A coefficient interpreter for the local field equations. Products use the ordinary
@@ -13,22 +14,9 @@ namespace QS.BishopTube
 open DirectionalJets ProfileJet.Fibre
 open scoped ContDiff Topology
 
-inductive Formula (A : Type*) where
-  | atom (v : A)
-  | sub (f g : Formula A)
-  | add (f g : Formula A)
-  | mul (f g : Formula A)
-  | ds (f : Formula A)
-  | dx (f : Formula A)
-  | dy (f : Formula A)
-
 namespace Formula
 
 variable {A : Type*}
-
-instance : Add (Formula A) := ⟨.add⟩
-instance : Sub (Formula A) := ⟨.sub⟩
-instance : Mul (Formula A) := ⟨.mul⟩
 
 noncomputable section
 

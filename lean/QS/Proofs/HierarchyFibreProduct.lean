@@ -17,6 +17,7 @@ open scoped ContDiff
 
 noncomputable section
 
+-- The degree-four product expands into all Cartesian mixed partials before normalization.
 set_option maxHeartbeats 4000000
 
 def conv (F G : ℕ → ℕ → ℂ) (i j : ℕ) : ℂ :=
@@ -45,24 +46,25 @@ private theorem productJet_actual {u v : Plane → ℝ} (hu : ContDiffAt ℝ ∞
   rw [← h]
   exact partial_eval hf seed a b
 
-local macro "small_moment" : tactic =>
-  `(tactic| (norm_num [moment,conv,antidiag1,antidiag2,antidiag3,antidiag4,antidiag5,
-    Nat.factorial,Nat.choose,Complex.I_sq,Complex.I_mul_I] <;> ring_nf <;>
-    norm_num [Complex.I_sq] <;> ring))
-
 theorem moment_dx (A : ℕ → ℕ → ℂ) {i j : ℕ} (h : i+j ≤ 4) :
     moment (fun a b => A (a+1) b) i j =
       (i+1 : ℕ) * moment A (i+1) j + (j+1 : ℕ) * moment A i (j+1) := by
   have hi : i ≤ 4 := by omega
   have hj : j ≤ 4 := by omega
-  interval_cases i <;> interval_cases j <;> first | omega | small_moment
+  interval_cases i <;> interval_cases j <;> first | omega |
+    (norm_num [moment,conv,antidiag1,antidiag2,antidiag3,antidiag4,antidiag5,
+      Nat.factorial,Nat.choose,Complex.I_sq,Complex.I_mul_I] <;> ring_nf <;>
+      norm_num [Complex.I_sq] <;> ring)
 
 theorem moment_dy (A : ℕ → ℕ → ℂ) {i j : ℕ} (h : i+j ≤ 4) :
     moment (fun a b => A a (b+1)) i j =
       Complex.I * ((i+1 : ℕ) * moment A (i+1) j - (j+1 : ℕ) * moment A i (j+1)) := by
   have hi : i ≤ 4 := by omega
   have hj : j ≤ 4 := by omega
-  interval_cases i <;> interval_cases j <;> first | omega | small_moment
+  interval_cases i <;> interval_cases j <;> first | omega |
+    (norm_num [moment,conv,antidiag1,antidiag2,antidiag3,antidiag4,antidiag5,
+      Nat.factorial,Nat.choose,Complex.I_sq,Complex.I_mul_I] <;> ring_nf <;>
+      norm_num [Complex.I_sq] <;> ring)
 
 theorem taylor_mul {u v : Plane → ℝ} (hu : ContDiffAt ℝ ∞ u 0) (hv : ContDiffAt ℝ ∞ v 0)
     {i j : ℕ} (h : i+j ≤ 4) :
