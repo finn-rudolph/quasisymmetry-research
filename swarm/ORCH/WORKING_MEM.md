@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 20:29.
+10:26 on 272597c. Written 9 Dec 20:38.
 
 ## Aim of round 19
 
@@ -120,7 +120,6 @@ independent lanes never get it.
   lane dropped (9 Dec). Careful reviews by Opus, never Codex. Review tier (careful or light) agreed with the
   user per lane (ORCH.md, 9 Dec): the tiers in the plan below are proposals to agree.
 - (T0) parked as M166-a; no larger rerun of M166/w2.
-- **No more Astra (Codex) lanes after X99** (the user, 9 Dec 19:25: Astra usage almost up). New lanes: Claude.
 - No new certificates go through the Python checkers of M152, M155: new certificates go through the Lean checkers
   only (the user, 9 Dec, after M172's referee; no M172-a).
 - K4's research lane: Opus, with a brief writer (`rules/BRIEF_REPO.md`), at the first free slot (the user, 9 Dec).
@@ -129,6 +128,8 @@ independent lanes never get it.
 
 ## Round-close items
 
+The graph merge's diff from 272597c misses `swarm/M163/REVIEW.md` (reviewed 8 Dec 01:35, after R18's close, before
+272597c; Theorems A-F, G.1-G.6 not in the graph): name it in the merge prompt.
 `rounds/R19/LANES.md`, Open items carried over, and the S5 row (stale lines of `statements/N_proof_nodes.md`: l. 184,
 (F1)(b), (F2) "real-analytic", (P2) via the prime tree, N = 0 not stated). Also: (T*_4) as a graph fact; M167's
 evidence line; M153 `scoping.tex` l. 642-644 outdated on native_decide; two test files `ClusterCheck*.lean` in the
