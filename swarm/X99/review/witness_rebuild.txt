@@ -1,0 +1,5 @@
+static exit 0 1337800 KB 0:04.82
+regular exit 0 1333236 KB 0:04.86
+curve exit 0 1074688 KB 0:03.14
+clearing exit 0 2557532 KB 0:32.16
+clearing at 2 GB: exit 0 2562024 KB 0:35.02

@@ -1,0 +1,8 @@
+lean/QS/Data/CertPlaceStatic.lean: 227 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 776 distinct, 615 >= 2^64 in 274 low-64 classes (largest 17)
+lean/QS/Data/CertPlaceRegular.lean: 41 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 4; 0 with valuation >= 32
+    codes: 86 distinct, 49 >= 2^64 in 22 low-64 classes (largest 23)
+lean/QS/Data/CertPlaceCurve.lean: 3 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 1; 0 with valuation >= 32
+    codes: 27 distinct, 17 >= 2^64 in 1 low-64 classes (largest 17)
+lean/QS/Data/CertPlaceClearing.lean: 405 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 2173 distinct, 1922 >= 2^64 in 368 low-64 classes (largest 55)
