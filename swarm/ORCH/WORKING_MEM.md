@@ -101,7 +101,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
     ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the light referee's edits: REVIEW (18fd25c on branch X106) has
     NOT FAITHFUL items (C1 rows 0/3/6, vertex sums, M164 steps 1, 4) and edits E1-E8; ambiguities 1-4 asked of the
-    user 16:5x; then an edit lane from branch X106 (D1 continued), a short re-review, the freeze (user's go). Merge check: not on the workstation
+    user 16:40; then an edit lane from branch X106 (D1 continued), a short re-review, the freeze (user's go). Merge check: not on the workstation
     (three modules need about 7 GB alone): take the cluster check at the merged commit's Lean, or rerun it there.
     Earlier cluster replays: 32550352, 32549735 (OUT 16ccc47). Cluster worktrees `lean_X106` (6f6098a), `lean_X106b`.
   - X111 (K4a: surface leaves, `NoSurfaceOfLeaves`, `NoSurface`) cores 0-3, 3 GB, from 16:08, 4 h (stop about 20:23).
