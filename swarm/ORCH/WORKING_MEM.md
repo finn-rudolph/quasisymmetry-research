@@ -1,16 +1,15 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:00 (cluster, watcher).
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:05 (wave 1 launched).
 
-## Start of the session (10 Dec)
+## Start of a session
 
 1. ORCH.md's start: `git log --oneline -30`, this file, `rounds/R20/LANES.md`, the tail of `rounds/R20/JOBS.md`.
-2. The watcher of 9 Dec's session may still run: `pgrep -a -f watch_cluster_local` (listing only); if one runs, kill
-   that PID (never `pkill -f`), then start yours (command under Running).
+2. Watcher: `pgrep -a -f watch_cluster_local` (listing only); kill a stale one by PID, start yours (under Running).
 3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`; on "Permission denied" ask the user for
    `! ssh engaging true` (Duo).
-4. Ask the user for the go on wave 1 (below). Nothing runs; cores 0-15 are free.
+4. Wave 1 runs (below): read `head -1` of each worktree's `swarm/<ID>/NOTES.md`.
 
 ## Aim of round 20
 
@@ -22,10 +21,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 - 79 files in `lean/QS/Proofs/` still hold `sorry` (`grep -rl sorry lean/QS/Proofs`); the plan puts them into about
   13 proof lanes, plus 4 statement, data or research lanes the proofs need.
-- **Wave 1, waiting for the user's go:** P1 (compositions: `N`, `NOfInputs`, `NOfInputsOfTopInputs`, `TStar4`,
-  `TCurve`, `TConstCurv`, `Level2`, `Bridge`, `QZero` from their frozen parts), H1, H2, C78. Astra (Codex), from the
-  Codex reset at 08:39. When P1 ends, S1 (statement: `TCore` from its parts) takes its slot; D1 (the stored
-  certificates in the Lean formats, form 8a's tie check) next. Wave 2: the rest of the plan, agreed with the user.
+- **Wave 1 runs** (the user's go, 10 Dec 14:00): X101 = P1 (compositions), X102 = H1 (`ProfileRelation`,
+  `LevelTwo`, `Level2OfLevels`; `Multipoles` and `QuadrupoleIsC2` dropped, off `QS.N`'s tree, the user), X103 = H2
+  (`ChartIdentities`, `BridgeOfHierarchy`, then `Hierarchy`, order by the user), X104 = C78. When X101 ends, S1
+  (statement: `TCore` from its parts) takes cores 0-3; D1 (the stored certificates in the Lean formats, form 8a's tie
+  check) next. Wave 2: the rest of the plan, agreed with the user.
 - What each review hands the proof lanes: `rounds/R19/RESULTS.md` §2 (a table by layer). Name the relevant reviews in
   each brief. `NOfInputsOfTopInputs.proof` is `fun h => QS.N_of_inputs_of_flowBox h` (X96 REVIEW).
 - Speed seen on 9 Dec: Astra proved `CertBranchSound` (855 lines) in 14 min (X94); statement lanes took 4-60 min.
@@ -87,6 +87,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Running
 
+- Lanes (Astra xhigh, launched 14:01, 2 GB each, max 3 turns; launcher PIDs in `swarm/.state/<ID>.pid`; worktrees
+  `~/Code/mhd_wt/<ID>`): X101 cores 0-3, 1 h (stop 15:16); X102 cores 4-7, 4 h (18:16); X103 cores 8-11, 4 h (18:16);
+  X104 cores 12-15, 2 h (16:16). The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a
+  background task (`notes_watch.sh` in the session's scratchpad) wakes on URGENT:/MEMORY: there; otherwise read the
+  four status lines about hourly.
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
@@ -117,4 +122,4 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded.
 - Open items, tooling backlog and rule suggestions for the user: `rounds/R20/LANES.md`, Open items carried over.
-- Next free IDs: M178 (Claude), X101 (Codex), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: M178 (Claude), X105 (Codex), S6 (strategy agents), Q5 (checking agents).
