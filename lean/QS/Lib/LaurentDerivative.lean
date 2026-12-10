@@ -2,7 +2,7 @@ module
 
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Tactic.Ring
 
 /-! Product rule for the Laurent derivative used by the two formal-germ witnesses. -/
@@ -28,7 +28,7 @@ private theorem derivative_shift (m : ℤ) (f : LaurentSeries K) :
   push_cast
   ring
 
-private theorem derivative_ofPowerSeries (f : PowerSeries K) :
+theorem laurentDerivative_ofPowerSeries (f : PowerSeries K) :
     derivative K (f : LaurentSeries K) = (PowerSeries.derivative f : PowerSeries K) := by
   ext i
   rw [derivative_coeff]
@@ -51,9 +51,9 @@ theorem laurentDerivative_mul (f g : LaurentSeries K) :
       derivative K ((u : LaurentSeries K) * (v : LaurentSeries K)) =
         (u : LaurentSeries K) * derivative K (v : LaurentSeries K) +
         (v : LaurentSeries K) * derivative K (u : LaurentSeries K) := by
-    rw [← PowerSeries.coe_mul, derivative_ofPowerSeries, Derivation.leibniz,
+    rw [← PowerSeries.coe_mul, laurentDerivative_ofPowerSeries, Derivation.leibniz,
       smul_eq_mul, smul_eq_mul, PowerSeries.coe_add, PowerSeries.coe_mul,
-      PowerSeries.coe_mul, derivative_ofPowerSeries, derivative_ofPowerSeries]
+      PowerSeries.coe_mul, laurentDerivative_ofPowerSeries, laurentDerivative_ofPowerSeries]
   obtain ⟨m, u, rfl⟩ : ∃ (m : ℤ) (u : PowerSeries K), f = single m 1 * (u : LaurentSeries K) :=
     ⟨_, _, f.single_order_mul_powerSeriesPart.symm⟩
   obtain ⟨n, v, rfl⟩ : ∃ (n : ℤ) (v : PowerSeries K), g = single n 1 * (v : LaurentSeries K) :=
