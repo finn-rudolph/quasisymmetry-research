@@ -88,15 +88,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
-  - X103 (H2) cores 8-11, from 14:01, 4 h (stop 18:16); scope at 6 GB since 15:34 (this turn only). Cluster job
-    32549242 built only `sorry` placeholders (correction row acca37a; check a lane's build log for "uses `sorry`"
-    before calling a cluster check passed). Rerun on acff89e (actual proofs), job 32551911: both PASS,
-    ChartRowH04Division 10.4 GB alone, ChartJetStepR6 5.9 GB (OUT c5caf91). X103's merge check needs about 11 GB on
-    the workstation with the other lanes stopped, or runs on the cluster. Full check at cc346e8 (job 32556063) FAILED on
-    forbidden constructs only (build, axioms pass; OUT 9fe7146); rerun at d563e3d (none of them): job 32558584
-    (X103/full_check2); when it ends: `cluster_out.py X103/full_check2 32558584`, meaning, X103's INBOX. Two named
-    sorry lemmas left in `Hierarchy` (`cubic_residual_half`, `quartic_residual_half`): a proof referee at X103's end.
-    Lanes flag cluster checks with `CLUSTER CHECK <commit>`; notes_watch.sh now wakes on it too. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
+  - X103 (H2) ENDED 17:00: `ChartIdentities`, `BridgeOfHierarchy` proved; `Hierarchy` (so `Bridge`) rests on two named
+    sorry lemmas `QS.Hierarchy.ResidualSeries.cubic_rows`, `quartic_rows`. Full check PASS on the cluster at d563e3d
+    (job 32558584, OUT 42c75a8); no Lean change after d563e3d. Opus proof referee (Agent, since 17:05, cores 8-11,
+    no local check) writes `swarm/X103/REVIEW.md`: commit it in the worktree, then merge. Merge check: not on the
+    workstation (ChartRowH04Division 10.4 GB): the cluster check of the merged Lean, or accept d563e3d's if swarm's
+    Lean merges cleanly; decide at the merge. Branch X103 on origin at d563e3d; cluster worktree `lean_X103`.
   - X106 (D1, data) ENDED 16:17 (context limit; 245 acceptance statements, 410 data modules, 84 MB; 38 kernel-checked).
     Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
     ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the light referee's edits: REVIEW (18fd25c on branch X106) has
@@ -104,16 +101,20 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     user 16:40; then an edit lane from branch X106 (D1 continued), a short re-review, the freeze (user's go). Merge check: not on the workstation
     (three modules need about 7 GB alone): take the cluster check at the merged commit's Lean, or rerun it there.
     Earlier cluster replays: 32550352, 32549735 (OUT 16ccc47). Cluster worktrees `lean_X106` (6f6098a), `lean_X106b`.
-  - X111 (K4a: surface leaves, `NoSurfaceOfLeaves`, `NoSurface`) cores 0-3, 3 GB, from 16:08, 4 h (stop about 20:23).
+  - X111 (K4a) ENDED 17:01 (context limit): `PlaceLeaf` proved; `NoSurface` and three leaves proved relative to frozen
+    inputs; five named sorry lemmas in `OneSlopeSurface`, `NoSurfaceAlgCentre`, `NoLogPoleTX`, `GermTypeIIFirst`.
+    Opus proof referee (Agent, since 17:05, cores 0-3) writes `swarm/X111/REVIEW.md`: commit it, then merge.
   - X112 (K3: `ThreefoldDimension`, `ThreefoldDominance`, then four more) cores 12-15 (shared with X106's referee,
-    which builds little), 3 GB, from 16:21, 4 h (stop about 20:36).
+    which has ended), 3 GB, from 16:21, 4 h (stop about 20:36).
   - X113 (K4b: the four `Regular*` leaves) cores 4-7, 3 GB, from 16:30, 3 h (stop about 19:45).
+  - X114 (S2: formats for kinds 9, 13, 15, 16 where still needed; kind 12 design note; statement lane, light)
+    cores 8-11, 3 GB, from 17:06, 3 h (stop about 20:21). Needs a light referee at its end.
   Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), CA (pilot first), K2b (after D1; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW), S2; M176-a (research: brief writer). Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), CA (pilot first; not on `QS.N`'s tree today), K2b (after D1; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  M176-a (research: brief writer). Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
