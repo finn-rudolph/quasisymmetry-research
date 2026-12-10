@@ -169,16 +169,49 @@ def run_gcd(mods, mod, polys, label):
         conditions.append(f"Cert.coprimeCheck Cert.Data.{mod}.{nm} = true")
         proofs.append(f"private theorem factor{i} : {conditions[-1]} := by decide +kernel")
         left = common
-    mods.write("Data", mod, ["QS.Defs.CertElim"], header(mod, label) + "\n\n".join(ds) + "\n\nend\n\nend " + ns,
+    imports = ["QS.Defs.CertElim"]
+    if sum(map(len,ds)) > 1_600_000:
+        # A single large terminal gcd repeats both operands in its factor checks.
+        # Store each ascending list in chunks and derive the sparse lists by indexing
+        # their coefficients. These are exactly the P1/P2 used in the small encoding.
+        assert len(ds)==1
+        common = fs[0].gcd(fs[1])
+        docs = []
+        for tag,v in [("input1",fs[0]),("input2",fs[1]),("factor",common),
+                      ("cofactor1",fs[0]//common),("cofactor2",fs[1]//common)]:
+            cs = list(v.coeffs())
+            chunks = []
+            for off in range(0,len(cs),64):
+                nm = tag+"Chunk"+str(off//64)
+                chunk_mod = mod+nm[0].upper()+nm[1:]
+                block = f"def {nm} : List ℤ := {fmt.zlist(cs[off:off+64])}"
+                mods.write("Data",chunk_mod,["QS.Defs.CertElim"],header(mod,label)+block+"\n\nend\n\nend "+ns,
+                           f"`{ns}.{nm}`",label)
+                imports.append("QS.Data."+chunk_mod)
+                chunks.append(nm)
+            docs.append(f"def {tag} : List ℤ := {ls(chunks)}.flatten")
+        docs.append("""def sparse (zs : List ℤ) : Elim :=
+  zs.zipIdx.filterMap fun (z,i) => if z = 0 then none else some (z,[i])
+
+def cert0 : CoprimeCert where
+  p := 65521
+  P1 := sparse input1
+  P2 := sparse input2
+  G1 := factor
+  G2 := factor
+  S1 := cofactor1
+  S2 := cofactor2""")
+        ds=docs
+    mods.write("Data", mod, imports, header(mod, label) + "\n\n".join(ds) + "\n\nend\n\nend " + ns,
                f"`{ns}.cert0` and consecutive gcd steps", label)
     st = mod+"Accept"
     mods.write("Statements", st, ["QS.Data."+mod],
                f"@[expose] public section\n\nnamespace QS\n\n/-- {label}. The frozen gcd checks accept. -/\ndef {st} : Prop :=\n  " +
                " ∧\n  ".join(conditions) + "\n\nend QS",f"`QS.{st}`",label)
-    pf = "factor0" if len(ds)==1 else "⟨" + ", ".join("factor"+str(i) for i in range(len(ds))) + "⟩"
+    pf = "factor0" if len(proofs)==1 else "⟨" + ", ".join("factor"+str(i) for i in range(len(proofs))) + "⟩"
     mods.write("Proofs",st,["QS.Statements."+st],"namespace QS\n\n"+"\n\n".join(proofs)+
                f"\n\npublic theorem {st}.proof : {st} := {pf}\n\nend QS","","")
-    print(mod, "gcd", len(ds), "steps", flush=True)
+    print(mod, "gcd", len(proofs), "steps", flush=True)
 
 
 def curve(family):

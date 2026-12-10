@@ -1,4 +1,4 @@
-STATUS 15:12 | MEMORY: C3 560 minor, M155 R2 lift and M164 step 3 norms exceed 4 GiB, peaks unknown | now: twisted and elimination data | since last: C2, C8(123), M164 steps 1, 2 and line division/gcd built | next: curve replay
+STATUS 15:20 | MEMORY: M164 step 3 target QS.Proofs.M164NormsAccept is in the committed cluster/README.md (32 GiB requested); other three replays in job 32549735 | now: finite chart/tree ties | since last: 24 curve resultants and M164 RA/RB emitted | next: kernel windows and trees
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 
@@ -30,3 +30,5 @@ Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=4 on all Python runs; Lean re
 15:09. Reread inbox. The separate theorem `QS.Cert.Data.C3.tieD135N560` built in 408 seconds. Then the form-8a acceptance file exited 137 after 36 seconds (third cgroup OOM kill). The exact build target and resource request are in cluster/README.md.
 
 15:12. Reread inbox. M164 step 3 (`QS.Proofs.M164NormsAccept`) hit the 4 GiB cap in 43 seconds. M164 conic inclusion, the three z-pseudodivisions and factorization, the two line divisions and the specialized line gcd passed. All five C2 syzygies and all 25 C8(123) points passed in the Lean kernel.
+
+15:20. Read 15:13 inbox. The requested M164 step-3 target was already committed in cluster/README.md, in the same commit as the M164 proof and data. The three targets in 32549735 stay fixed. M152's last gcd needs multiple data modules to satisfy the 2 MB rule; the individual input polynomials and the mathematical target remain the same.
