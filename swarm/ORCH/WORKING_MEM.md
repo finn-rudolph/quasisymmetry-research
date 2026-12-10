@@ -94,18 +94,18 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     ChartRowH04Division 10.4 GB alone, ChartJetStepR6 5.9 GB (OUT c5caf91). X103's merge check needs about 11 GB on
     the workstation with the other lanes stopped, or runs on the cluster. Full check at cc346e8: job 32556063
     (X103/full_check); when it ends: `cluster_out.py X103/full_check 32556063`, meaning, X103's INBOX. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
-  - X106 (D1, data) cores 12-15, from 14:45, 4 h (18:59); scope at 6 GB since 15:34 (this turn only). Cluster: job
-    32550352 (M164NormsAccept) PASSED, 4.7 GB; job 32549735 (M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
-    NZeroC3D123N560Accept) PASSED, 7.3 / 6.9 / 6.9 GB each alone (OUT 16ccc47): X106's merge check needs SW_MEM_GB >= 8
-    with few lanes running, or runs on the cluster. Full check at 6f6098a: job 32556186 (X106/full_check, 4 cores,
-    64 GB, 8 h); when it ends: `cluster_out.py X106/full_check 32556186`, meaning, X106's INBOX or its merge.
-    Cluster worktrees `lean_X106` (f9956642), `lean_X106b` (8ebdf705); branch X106 on origin.
+  - X106 (D1, data) ENDED 16:17 (context limit; 245 acceptance statements, 410 data modules, 84 MB; 38 kernel-checked).
+    Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
+    ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the Opus light referee (Agent, running since 16:25,
+    cores 12-15, writes `swarm/X106/REVIEW.md`; commit it in the worktree). Merge check: not on the workstation
+    (three modules need about 7 GB alone): take the cluster check at the merged commit's Lean, or rerun it there.
+    Earlier cluster replays: 32550352, 32549735 (OUT 16ccc47). Cluster worktrees `lean_X106` (6f6098a), `lean_X106b`.
   - X111 (K4a: surface leaves, `NoSurfaceOfLeaves`, `NoSurface`) cores 0-3, 3 GB, from 16:08, 4 h (stop about 20:23).
-  - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24). URGENT 15:12: M152 §1's proof of clause E
-    bounds Dw/w only after bounding Dε/ε for a general unit (incomplete as written); X109 closes it with a chosen
-    uniformizer (Hensel lift), frozen statements unchanged. The user (10 Dec): do not mark b3997828 disputed; when
-    X109 ends, run a proof referee (Opus, `rules/lean/PROOF_REFEREE.md`) even if the check passes, to assess the
-    gap and its closing and to check that the Lean statements are really the graph statement b3997828.
+  - X109 (K2a, place lemma) ENDED 16:16: all fourteen proved, no sorry; check PASS in its worktree. Clause E's gap
+    (M152 §1) closed in Lean by a residue-extension argument (not the Hensel route of its NOTES). The user (10 Dec):
+    do not mark b3997828 disputed; an Opus proof referee assesses clause E and checks that the Lean statements are
+    the graph statement: Agent running since 16:23 on cores 4-7, writes `swarm/X109/REVIEW.md` (commit it in the
+    worktree). Merge after it; report both verdicts to the user.
   Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
