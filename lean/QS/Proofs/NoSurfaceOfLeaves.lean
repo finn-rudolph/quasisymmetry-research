@@ -6,8 +6,7 @@ import QS.Proofs.PlaceInduced
 import QS.Proofs.PlaceShift
 import QS.Lib.ValuationTaylor
 import QS.Lib.GenericParameterPlace
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.EssentialFiniteness
+import QS.Proofs.SurfaceParameters
 
 namespace QS
 
@@ -61,19 +60,6 @@ private theorem no_surface_at_generic_place
     rcases lt_or_ge (v (ell k)) (v (D k (xMean k))) with h | h
     · exact tr k hk I hI hJ hD hm hdim F δ hi ν hν ht' hx' (by simpa only [min_eq_left h.le] using hmin) h
     · exact log k hdl I hI hJ hD hm hdim F δ hi ν hν ht' hx' (by simpa only [min_eq_right h] using hmin) h
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem functionField_essFiniteType (I : Ideal ChartRing) [I.IsPrime] :
-    Algebra.EssFiniteType ℂ (FunctionField I) := by
-  let cs : Fin 7 → Coord := ![.t, .c, .d, .a, .u, .v, .eta]
-  let : Finite Coord := Finite.of_surjective cs (by
-    intro i
-    cases i
-    all_goals first | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩ |
-      exact ⟨4, rfl⟩ | exact ⟨5, rfl⟩ | exact ⟨6, rfl⟩)
-  let : Algebra.EssFiniteType (ChartRing ⧸ I) (FunctionField I) :=
-    Algebra.EssFiniteType.of_isLocalization (FunctionField I) (nonZeroDivisors (ChartRing ⧸ I))
-  exact Algebra.EssFiniteType.comp ℂ (ChartRing ⧸ I) (FunctionField I)
 
 public theorem NoSurfaceOfLeaves.proof : NoSurfaceOfLeaves := by
   intro ct alg sh rs bc sub wall tr log k hk I hI hJ hD hm hdim
