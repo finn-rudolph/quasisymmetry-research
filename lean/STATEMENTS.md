@@ -182,3 +182,4 @@ The user's decisions that bear on the rows (8 Dec):
 | `QS/Statements/NoLogPoleTX.lean` | `QS.NoLogPoleTX` | `swarm/M176/K4_sheet.md` §2.9 [0e11e0c0] (i), `swarm/X84/slope_projection.md` lines 9–53 | light | draft X98 | |
 | `QS/Statements/NoSurface.lean` | `QS.NoSurface` | `swarm/M176/K4_sheet.md` §2.10 [0e11e0c0], (P3) of `statements/N_proof_nodes.md` §5 | light | draft X98 | |
 | `QS/Statements/NoSurfaceOfLeaves.lean` | `QS.NoSurfaceOfLeaves` | `swarm/M176/K4_sheet.md` §2.10, the (P3) case split; cf. `QS.TCurveOfLeaves` | light | draft X98 | |
+| `QS/Data/GermOrbit.lean` | `QS.TStar.GermOrbit.rowDegree`, `blockSums` | M174 REVIEW §3 scaling orbit in the M176 REVIEW parameter, frozen four-row table blocks. Run `SW_CORES=0-3 swarm/sw run X98 lean/gen/germ_orbit.py`. Output sha256 `12fd9126bf90ddf68487b079508563a34bfa90e8d49daaec62d47a28093166c4` | light | draft X98 | |
