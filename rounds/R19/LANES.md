@@ -4,7 +4,7 @@ Last updated 2026-12-09 14:58 by the orchestrator
 
 Last merge commit: `272597c916781bfd925e2e1d046bc491f8bf272e` (2026-12-08 09:58, "[ORCH] S4 ended: strategy between R18 and R19 (no major simplification in sight; start the formalization with a blueprin...").
 
-Status: CLOSING (the user, 9 Dec 20:39): graph merge and record started 20:40 (Opus), merge point 2fb7123. Opened 8 Dec 10:26 after round 18's close. Agreed with the user: the aim in `aim.md` (the user, 8 Dec:
+Status: CLOSED 9 Dec 21:17 (the user's go 20:39): graph merge, record `RESULTS.md`, its review `RESULTS_REVIEW.md` (corrections applied), snapshot `STATUS.md`. Opened 8 Dec 10:26 after round 18's close. Agreed with the user: the aim in `aim.md` (the user, 8 Dec:
 Lean definitions and statements of the proof of (N), no proofs yet); the Lean lanes start 9 Dec (the user), after the
 Lean rules are agreed. 8 Dec: the (T0) probe M166 ended and was reviewed, (T0) stays open and is parked (M166-a); the
 formalization uses the existing proof of (T).

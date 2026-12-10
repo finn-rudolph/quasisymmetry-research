@@ -1,6 +1,6 @@
 # Known results and open questions on exact quasisymmetric equilibria
 
-State of 7 December 2026, after round 18. What is marked proved or exact below is known: use it and cite it, do not
+State of 9 December 2026, after round 19. What is marked proved or exact below is known: use it and cite it, do not
 re-prove it. The main open questions are in Section 6. Ids in brackets are for the referee; you need not use them.
 
 **Evidence.** *proved*: a written proof; *exact*: an exact computation (over Q, or a certificate). Then a referee's
@@ -55,8 +55,7 @@ slices). *numerical*, *heuristic*. "Given X": the implication is proved; X is op
   symmetric [edee85c6]; so is an analytic equilibrium with B.grad|B| = 0 and closed curved lines [c8f41894]. (c) A
   non-degenerate elliptic zero-field axis (|B| not constant on the surfaces) is a round circle, and the field is
   axisymmetric if analytic [fc1ac294]. (d) J.B = 0 is impossible with nested regular pressure tori around a closed curve
-  with B != 0; no QS assumed [de2cb6c8]. (e) In a C^1 equilibrium on nested tori, symmetric shells of different symmetry
-  are separated by an open set with B = 0 [88a3983a]. (b)-(e) proved, ACCEPTED.
+  with B != 0; no QS assumed [de2cb6c8]. (b)-(d) proved, ACCEPTED.
 - The axis. Nested regular tori {s = c} collapsing to a closed curve with B != 0 (vacuum or MHS) and the two-term
   condition (B x grad s).grad|B|^2 = C(s) B.grad|B|^2 with any function C give |B| constant on the axis (proved,
   ACCEPTED) [950a3d5f]. In vacuum, or in MHS with grad p = 0 on the axis, a C^1 field u near the axis, nonzero and
@@ -123,18 +122,18 @@ constants of h, w, adding n - 2 real conditions [9229f3d5, c0286807]. Killing so
   complex with k = K Kb not identically 0) [c398917b] (all exact, ACCEPTED).
 - (T) (exact, ACCEPTED) [a6f912ca]: at all complex constants with w_0 != 0, on the frame quotient of the level-<=4 phase
   space where K Kb, Q Kb/K and Qb K/Kb are nonzero, no irreducible invariant subvariety of dimension >= 2 on which the
-  flow is nonzero satisfies level 5; so a moving level-5 orbit there has a curve as Zariski closure, and every solution
-  of levels <= 5 there is Killing [4033d044]. Proof: dimension <= 3 [bd5c8b3e]; a threefold would dominate the positions
+  flow is nonzero satisfies level 5. Proof: dimension <= 3 [bd5c8b3e]; a threefold would dominate the positions
   [5d4db2d5], over which the generic velocity fibre of the level-5 rows is empty [866bc8b6]; a surface is excluded at
   its primes over k = infinity [0e11e0c0, 1acb4528; at h_F = 0: 30ee138c, e7997b82, 8deda986]. The fibre is empty
   already for the level-4 row and the level-5 rows W12, W21 with their first two derivatives (free of h_FFFF and the
   quintupole): these three rows admit no invariant threefold of nonconstant curvature, at any constants (exact,
   ACCEPTED) [fa81b4a3, cce31876].
-- Hence every real solution of levels <= 5 with h_F != 0 is Killing [38754102]; an (N) field gives one with h_F < 0 on
-  every arc, and Killing data along a closed curve have h_F > 0 [aaa52484] (exact, ACCEPTED).
-- No first-power identity at level 4: at certified real constants with h_F < 0, near a real level-4 helix, no identity
-  D f + sum_j lambda_j D^j R = w |a'|^2 holds (R the level-4 row, a = g/K the slope, f C^1, lambda_j and w continuous,
-  w != 0 at the helix), at any degree; so none holds uniformly in the constants (exact, ACCEPTED) [5f4242d9].
+- (T*_4), from the previous two items: at all complex constants with w_0 != 0 every solution of levels <= 5 on that
+  quotient is constant there, i.e. Killing: every invariant subvariety of the zero set Z of the level-5 rows at fixed
+  constants consists of equilibria; the level-4 row and W12, W21, H04 suffice (proved by composition; row identities
+  exact, ACCEPTED) [61eecf32, 9229f3d5]. w_0 != 0 is needed: at all constants zero a moving algebraic curve carries
+  every row (exact) [9311f53e]. Real solutions with h_F != 0 are Killing [38754102]; an (N) field gives one with h_F <
+  0 on every arc, and Killing data on a closed curve have h_F > 0 [aaa52484] (exact, ACCEPTED).
 - On any flat metric, an analytic QS vacuum germ along an axis arc with W h_F != 0 is Killing [59382f99]; so is every
   flat QS vacuum tube about an elliptic axis, of any holonomy; none has trivial holonomy [d1f7594a] (exact, ACCEPTED).
 
@@ -161,10 +160,7 @@ finite statements are the open inputs.
   which satisfies level 5 [121e6f10, 1685d63f]. Levels 5 and 6 are affine in their new constants, of rank 6 and 7 on
   real orbits of varying curvature, and say that 6, resp. 7, rational functions of the lower state are constant
   [f485e47f, 384b89d8]. With real profile constants, level 6 excludes every curvature pole with bounded tilt, speed and
-  spin on an algebraic lower orbit of varying curvature [7beb21a4, eff94faa]. All exact, ACCEPTED. Levels <= 4 have two
-  non-real 2-dimensional non-Killing families, on 4 nu^2 kappa(s0)^2 = -1 at a symmetry point s0 (CLAIM) [700884f7].
-- Vacuum, Boozer coordinates: levels 2 and 3 are first- and second-order QS of |B| in some flux label (exact, in
-  outline) [4c382de0]; level 3's row is (3/2) kappa^2 times Garren-Boozer's second-order one [64f35a61].
+  spin on an algebraic lower orbit of varying curvature [7beb21a4, eff94faa]. All exact, ACCEPTED.
 
 ## 6. Main open questions
 
@@ -193,7 +189,11 @@ finite statements are the open inputs.
    off a Zariski-closed set (exact, in outline) [54fb1e1b, 5b51296f]. Isodynamic seeds [f67de93b, 5057053f].
 7. Outside every theorem [06d4c149]: degenerate or zero-field axes (B = O(r^m), m >= 2), u.B = 0 on a degenerate axis,
    smooth non-analytic fields with pressure, shells without an axis, J.B = 0 with a null axis or constant p.
-8. A shorter proof of (N). At h_F != 0, is every invariant set of the level-<=4 flow on K Kb Q Qb != 0 on which the
-   level-4 row and W12, W21 vanish with their derivatives a set of equilibria [bb93df15]? Threefolds are excluded (Sec.
-   3), surfaces in outline, curves open; at Q = 0 a complex invariant curve carries these rows but no level 5 (exact,
-   ACCEPTED) [cb52114e]. A first-power identity at level 5 [79b92cce]?
+8. A shorter proof of (N). (T) without the case tree: Z of Sec. 3 is empty or a curve off a closed set of constants of
+   dimension <= 12 in C^14 (exact, ACCEPTED) [7a3db9fc]; at every constant with w_0 != 0 [19a7fd1f]? Sampled special
+   constants give no larger component (CLAIM). (T*_3): at h_F != 0, is every invariant set on K Kb Q Qb != 0 on which
+   the level-4 row and W12, W21 vanish with their derivatives a set of equilibria [bb93df15]? Threefolds are excluded
+   (Sec. 3), surfaces in outline, curves open; at Q = 0 a complex invariant curve carries these rows but no level 5
+   (exact, ACCEPTED) [cb52114e]. A first-power identity at level 5 [79b92cce]? One holds locally (numerical) at
+   certified real Killing data with h_F > 0 where linearised level 5 is not rigid but second order is (exact, ACCEPTED)
+   [e79475d4].

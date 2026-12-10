@@ -1,4 +1,4 @@
-# Last updated 2026-12-03 21:15 by the record's referee of round 15's close (Claude Opus 5.5)
+# Last updated 2026-12-09 21:00 by the graph merge of round 19 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -60,7 +60,7 @@ name = "Closed elliptic axes: (N), (N_sigma) (the geometric route, round 13; pro
 note = """(N) is the closed-axis conclusion of Theorems G, G* and (with stellarator symmetry) Theorem 1 without their finite
 inputs. It is proved (round 16) through (T) at h_F != 0, a finite case tree on the level-5 orbit closures; its parts
 are the classes on which it was proved before. The degenerate-axis route is stopped (X62 REVIEW)."""
-groups = ["(N)", "(N) structure", "Area condition", "(R4), (R5)", "(T) tree", "N = 0 structure",
+groups = ["(N)", "(N) structure", "Area condition", "(R4), (R5)", "Z(kappa)", "(T) tree", "N = 0 structure",
           "Degenerate-axis system", "Degenerate-axis a_F = a_G = 0",
           "Near-axis (round 3)", "Near-axis pressure"]
 
@@ -112,6 +112,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(N) structure" = "(N): the near-axis hierarchy at W != 0 (identities, reductions, what does not lift)"
 "Area condition" = "The area condition and the off-diagonal criterion on flat vacuum tubes (M139, X80; Question A answered by M143)"
 "(R4), (R5)" = "(R4), (R5): the local germ questions at W != 0 ((R4) refuted by P*; (R5) proved for real data at h_F != 0, and on K Kb Q Qb != 0 over C)"
+"Z(kappa)" = "Z(kappa): the level-5 locus at fixed constants (profile map, jumped fibres, (T^0); M163, M166, M174)"
 "(T) tree" = "(T): the case tree at a fixed profile (X78, X83, X84, X86, X88, X89, M154; composed in M142): proved at every profile"
 "N = 0 structure" = "N = 0 seen from the radial family: depths, the boundary function at q, the four-jets (M159, M162, M165)"
 "(N)" = "(N), (N_sigma): no exactly QS vacuum field with a closed elliptic axis (proved; M126 brief; statements/N_closed_axis.md)"
@@ -485,6 +486,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "30c53de1",  # M120's certificate pipeline and checkers (maccert.py, dixon_abcd.c; certcheck.py, refcheck.py)
   "920606a2",  # M123's family certificate tools (affcert.py, dixon_wide.c; refcheck.py)
   "b3997828",  # The place lemma: weighted leading forms at a place of a differential function field (M152, M155)
+  "4900edb6",  # The place lemma, clause L (the formal leaf) and Lemma T (the exact shift at a (t, x)-place) (M176)
+  "225e0b22",  # M152's certificate checker check.py (format M152/1, commit 3357330)
+  "e1fcfded",  # M155's certificate checker check.py (format M155/1, commit 3357330)
   "eb941ee0",  # M152's certificate checker check.py (format M152/1)
   "dc6ef8d6",  # M155's certificate checker check.py (format M155/1, commit 4534478)
   "b5a0c4ca",  # M155's certificate checker check.py (format M155/1)
@@ -607,6 +611,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "c1e7083a",  # The symmetric stratum is an excess component of the level-5 loci Z'_J (M140)
   "bf6c8cd9",  # The linearised level-5 system is not rigid at six real quadrupole-free helices with h_F < 0 (M149)
   "ad3f9f88",  # Bounded solutions near a helix with q != 0: a first- and a second-order test (M149 Props. 8, 10)
+  "e79475d4",  # Resonant Killing data on the level-5 chart: not rigid at first order, rigid at second (M163 Theorem G)
+  "0d9a96d4",  # The resonant Killing locus: where is dim T_p Z_infinity >= 2, and do Omega, rho_j vanish there? (M163)
 ]
 "Area condition" = [
   "d1f7594a",  # Every flat QS vacuum tube is Killing: the area condition holds in vacuum (Question A; M139, X80, M143)
@@ -624,6 +630,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "42a45e8c",  # P*: a real elliptic non-Killing stellarator-symmetric solution of levels <= 4 that fails level 5 (M132)
   "85a384b9",  # (R4^hel): non-Killing solutions of levels <= 4 other than the four helical points (M132)
   "4033d044",  # (R5): non-Killing solutions of levels <= 5 (X73, M132)
+  "61eecf32",  # (T*_4): every invariant subvariety of the level-5 locus Z(kappa) is stationary, at every delta != 0
   "38754102",  # (R5) for real solutions with h_F != 0 (M142)
   "a6f912ca",  # (T): no transcendental level-5 orbit closure (X78)
   "c398917b",  # (R5) for algebraic orbits (X75)
@@ -640,12 +647,19 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "a5f03b8f",  # Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78)
   "051b4d93",  # Level 6 at generic constants: does V(G, D Phi_6) have dimension <= 1? (X78)
 ]
+"Z(kappa)" = [
+  "7a3db9fc",  # The level-5 locus Z(kappa) is a fibre of a rank-6 profile map, a curve off codimension 2 (M163 Thm B)
+  "19a7fd1f",  # (T^0): is Z(kappa) empty or a curve at every kappa with delta != 0, i.e. is E_0 empty? (M163, M166)
+  "cbd92fbd",  # Local criterion for jumped fibres of Z(kappa): E_0 lies over {rank 5, g = 0} and {rank <= 4} (M166)
+  "9311f53e",  # At all fourteen constants zero a moving algebraic invariant curve carries the eight rows (M174, M176)
+]
 "(T) tree" = [
   "a282cf5c",  # (T) at h_F != 0
   "30ee138c",  # (T) at h_F = 0
   "bd5c8b3e",  # dim S <= 3 and degree <= 23 for a fixed-profile level-5 invariant variety (X88)
   "beca9ab9",  # The velocity boundary of the fixed-profile level-5 rows (X88)
   "b400eeac",  # Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are invariant (X75)
+  "29da3975",  # Type-(ii) poles on formal germs: cell (ii), the chart normal form, 2 x_0^2 = h_F (M176 Lemmas A, I)
   "0d12eb98",  # Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving centre (X78)
   "1acb4528",  # No logarithmically regular polar prime at h_F != 0 (X83)
   "0e11e0c0",  # No invariant surface at h_F != 0 (X84)
@@ -657,7 +671,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "866bc8b6",  # N = 0: the generic affine velocity fibre is empty at every profile (X88, X89)
   "fa81b4a3",  # N = 0 with rows 0-8: the nine h_FFFF-free generators suffice (M160, M165)
   "cce31876",  # (T_3): no invariant threefold with rows 0-8, at every complex profile (M160)
-  "bb93df15",  # 9-row (T*) on X88's chart: is every invariant set of rows 0-8 a set of equilibria?
+  "bb93df15",  # (T*_3): is every invariant set of rows 0-8 on X88's chart a set of equilibria?
   "d25aee00",  # X88's raw-row field D and the eight fixed-profile rows are Laurent in t, c, d (X88 §1)
   "e7997b82",  # No log-regular polar prime with a sub-wall spin pole and moving centre (M154)
   "8deda986",  # No log-regular polar prime on the square-root wall with moving centre at h_F = 0 (M154 first test)

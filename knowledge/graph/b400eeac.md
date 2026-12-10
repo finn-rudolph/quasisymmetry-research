@@ -6,7 +6,7 @@ group = "(T) tree"
 tags = ["N", "vacuum", "near-axis"]
 status = "proved"
 part_of = "29f45d4d|Restrictions on a transcendental level-5 closure (X75, X78)"
-updated = "2026-12-05 21:20 by the graph merge of round 16 (Claude Opus 5.5)"
+updated = "2026-12-09 21:15 by the record's referee of round 19 (Claude Opus 5.5)"
 statement = """
 Fix complex constants. Let S be an irreducible D-invariant subvariety of the guarded chart K Kb Q Qb w_0 != 0 with D
 not identically 0 on S, on which the rows of levels <= 5 hold in C(S) and k = K Kb is not constant. Then every prime
@@ -34,6 +34,35 @@ files = ["swarm/X75/orbit_closure.md (last section)", "swarm/X75/arclength.md"]
 depends_on = [
   "58f63063|Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73)",
   "c398917b|(R5) for algebraic orbits (X75)",
+]
+
+[[evidence]]
+level = "exact"
+grade = "accepted in outline"
+verdict = """
+Theorem B_N, the form (N) uses (§6). Statement. delta != 0, h_F arbitrary. S is as in Lemma T, and nu is a place of
+F' extending nu_0. Then nu l >= 0 or nu Dx <= nu l. Grade: accepted in outline. The composition T -> L, L' -> cell
+(ii) -> A -> I -> "2X^2 = h_F with X transcendental" is correct. Every link is ACCEPTED except item 5. ... Missing:
+item 5's write-up. delta != 0 enters only through cell (ii); h_F != 0 is not used (M176 REVIEW, verdict 6)"""
+verdict_refs = ["swarm/M176/REVIEW.md#6. Theorem B_N", "swarm/M176/REVIEW.md#Relation to the graph"]
+covers = """
+the place form (N) uses, on X88's chart at delta != 0 and every h_F: S irreducible, D-invariant, R_0..R_3 in I(S), D
+!= 0 on S, dim S = 2 with t and x = a + delta t/2 algebraically independent; every place nu of a finite extension of
+C(S) extending the t-adic valuation of C(t, x) has nu(l) >= 0 or nu(Dx) <= nu(l): entry II of [[0e11e0c0|No invariant
+surface at h_F != 0 (X84)]] (i) does not occur"""
+note = """
+M176 Theorem B_N (`swarm/M176/b400eeac_place.md` §6). Proof: by Lemma T a place with nu(l) < nu(Dx) is transversal;
+the formal leaf (clause L) gives a germ over an algebraic closure of the residue field; on it x is bounded and nu(l)
+< 0, so the germ is in cell (ii) (accepted in outline); Lemma A gives the canonical chart and Lemma I 2 x_0^2 = h_F,
+while x_0 = X is transcendental: a contradiction. No model, foliation, holomorphic disc or completion. Missing for
+ACCEPTED: the written germ setting of cell (ii) (lane candidate M176-a). Theorem B in general (all places, every
+dimension; the place form of the whole statement) is CLAIM (verdict 7): the germ forms of alternatives 1 and 3 are not
+examined. The referee's "proved" is entered at level exact: Lemmas A and I are computations (29da3975)."""
+files = ["swarm/M176/b400eeac_place.md (§§2-6)", "swarm/M176/REVIEW.md"]
+depends_on = [
+  "4900edb6|The place lemma, clause L (the formal leaf) and Lemma T (the exact shift at a (t, x)-place) (M176)",
+  "29da3975|Type-(ii) poles on formal germs: cell (ii), the chart normal form, 2 x_0^2 = h_F (M176 Lemmas A, I)",
+  "b3997828|The place lemma: weighted leading forms at a place of a differential function field (M152, M155)",
 ]
 +++
 Input of [[0e11e0c0|No invariant surface at h_F != 0 (X84)]] (the strictly dominant Dt/t case).
