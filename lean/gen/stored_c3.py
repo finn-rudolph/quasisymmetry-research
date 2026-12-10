@@ -17,13 +17,15 @@ from flint import fmpq_mpoly_ctx
 from cert_elim_det import cpoly, pack_minor, run_steps
 from stored_io import Modules, ROOT, ls
 
-sys.path.insert(0, str(ROOT / "swarm/M160/n0"))
-import common
+sys.path.insert(0, str(ROOT / "swarm/X89"))
 import generators
 from lifts import corrected, sources
 from state_ranks import macaulay
 
-M160 = common.HERE
+M160 = ROOT / "swarm/M160/n0"
+# Reuse checked source bytes if a previous reconstruction is present.
+old_cache = M160.parent / "scratch/rows"
+generators.OUT = old_cache if all((old_cache / f"{i:02d}.gz").is_file() for i in range(24)) else ROOT / "scratch/X106/rows"
 SOURCES = [
     "swarm/M160/n0/state_minors9.json", "swarm/M160/n0/lifts9.json", "swarm/M160/n0/verify9.txt",
     "swarm/M173/pilot/gen_sha256.txt", "swarm/X64/lane/polys/C3.txt", "swarm/X73/brief/res_L45.json",
@@ -36,6 +38,7 @@ END = "\n\nend\n\nend QS.Cert.Data.C3"
 
 def verify_rows():
     if not all((generators.OUT / f"{i:02d}.gz").is_file() for i in range(24)):
+        generators.OUT.mkdir(parents=True, exist_ok=True)
         generators.main()
     expected = re.findall(r"^\d\d \S+ \d \d+ ([0-9a-f]{64})$", (M160 / "verify9.txt").read_text(), re.M)
     assert len(expected) == 24
@@ -198,7 +201,7 @@ def main():
     wit, rels = (json.loads((ROOT / path).read_text()) for path in SOURCES[:2])
     for where in ([args.pos] if args.pos else ["135", "123"]):
         b, f = sources(tuple(map(int, where)))
-        full = [f[i] for i in common.SUB] + [corrected(r, b, f) for r in rels]
+        full = [f[i] for i in range(9)] + [corrected(r, b, f) for r in rels]
         R = fmpq_mpoly_ctx.get(("u", "v", "e", "h"))
         u, v, e, h = R.gens()
         hyper = [p.compose(-u-v, u, v, e, h, ctx=R) for p in full]

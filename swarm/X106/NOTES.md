@@ -1,4 +1,4 @@
-STATUS 14:59 | MEMORY: C3 560 direct and M155 alt1_R2_finite terminal lift exceed 4 GiB; exact peaks unknown | now: separate C3 row tie | since last: four smaller minors passed | next: full matrices and curve families
+STATUS 15:09 | MEMORY: tied 135 order-560 minor and M155 alt1_R2_finite closing exceed 4 GiB, peaks unknown | now: curve and static data | since last: 135 order-560 full row tie passed in kernel (408 s) | next: check smaller exports
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 
@@ -26,3 +26,5 @@ Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage
 Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=4 on all Python runs; Lean reads the main worktree's core assignment. Intake inbox absent.
 
 14:59. Read 14:54 inbox (memory is not a design constraint). The first 560 and the M155 bounded-spin R2 terminal cofactor run exited 137 with a cgroup OOM event. On C3, keep the requested separate equality of the stored indices with the canonical shifted generators and direct form-8a segments. No longer pursuing the extra packing proof. The original four direct order-161/203 proofs passed shape, homogeneity, head and all segments before adding the explicit stored-row equality.
+
+15:09. Reread inbox. The separate theorem `QS.Cert.Data.C3.tieD135N560` built in 408 seconds. Then the form-8a acceptance file exited 137 after 36 seconds (third cgroup OOM kill). The exact build target and resource request are in cluster/README.md.
