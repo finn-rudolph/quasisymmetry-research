@@ -2,7 +2,9 @@ module
 
 public import QS.Defs.CertPlacePoly
 
-/-! M152/1, static chart and `expect`. The input is the polynomial after chart substitution. -/
+/-! The weighted leading form checker of kind 11 (`lean/statements/CertPlaceSound.md`, Weighted forms;
+`swarm/M152/lemma.md`, clause S; M152/1, static charts and `expect`). The input is the polynomial after the
+chart's substitution, in letters with integer weights and inverse pairs. -/
 
 @[expose] public section
 
@@ -10,6 +12,7 @@ namespace QS.Cert.Place
 
 noncomputable section
 
+/-- Weights, inverse pairs, the source polynomial, the top weight and the stored form. -/
 structure Weighted where
   weights : List ℤ
   inverses : Pairs
@@ -36,6 +39,8 @@ def checkWeighted (c : Weighted) : Bool :=
 def chartWeights (ws : List ℤ) (p : Poly) (d : ℤ) (q : Poly) : Bool :=
   ws.length == 24 && checkWeighted ⟨ws, [(0,7),(1,8),(2,9)], p, d, q⟩
 
+/-- The same with the source given as a list of blocks (summands), each with its stored part of the
+top weight. -/
 structure WeightedBlocks where
   weights : List ℤ
   inverses : Pairs

@@ -2,8 +2,12 @@ module
 
 public import QS.Defs.CertPlacePoly
 
-/-! Truncated Laurent computations (M152, Lemma C1). Each sparse table has an exclusive
-absolute precision. `none` denotes an exact finite Laurent polynomial. -/
+/-! The series checker of kind 10 (`lean/statements/CertPlaceSound.md`, Series data; `swarm/M152/lemma.md`,
+Lemma C1, clauses C and R; M152/1 Laurent and congruence charts; M155/1 §2).
+
+A *window* is a sparse list of (order, coefficient polynomial), sorted by strictly increasing order, with an
+exclusive absolute precision (`none`: exact, a finite Laurent polynomial). An expression (`Expr`) is evaluated on
+windows by the precision rules of Lemma C1; its meaning (`Expr.value`) is its value in a differential field. -/
 
 @[expose] public section
 
@@ -11,25 +15,31 @@ namespace QS.Cert.Place
 
 noncomputable section
 
+/-- An exclusive precision: coefficients below it are known; `none` is exact. -/
 abbrev Order := Option ℤ
 abbrev Terms := List (ℤ × Poly)
 
+/-- The sum of two precisions; `none` if either is `none`. -/
 def Order.plus : Order → Order → Order
   | some a, some b => some (a + b)
   | _, _ => none
 
+/-- The smaller precision (`none` is the largest). -/
 def Order.lower : Order → Order → Order
   | none, b => b
   | a, none => a
   | some a, some b => some (min a b)
 
+/-- The order `i` lies below the precision. -/
 def Order.below (i : ℤ) (p : Order) : Bool := p.elim true (i < ·)
 
+/-- `a ≤ b`, with `none` the largest. -/
 def Order.atMost : Order → Order → Bool
   | _, none => true
   | none, some _ => false
   | some a, some b => a ≤ b
 
+/-- A truncated Laurent series: listed coefficients and an exclusive precision. -/
 structure Window where
   terms : Terms
   cut : Order
@@ -39,11 +49,14 @@ def Window.zero : Window := ⟨[], none⟩
 def Window.single (i : ℤ) (c : Poly) : Window :=
   ⟨if c.num.isEmpty then [] else [(i,c)], none⟩
 
+/-- A lower bound of the valuation: the first listed order, or the precision if smaller. -/
 def Window.bound (a : Window) : Order := Order.lower (a.terms.head?.map Prod.fst) a.cut
 
+/-- Forget the precision beyond `p`. -/
 def Window.truncate (a : Window) (p : Order) : Window :=
   ⟨a.terms.filter (fun t => Order.below t.1 p), a.cut.lower p⟩
 
+/-- Add the coefficient `p` at order `i` to a sorted list, merging equal orders. -/
 def insertTerm (i : ℤ) (p : Poly) : Terms → Terms
   | [] => if p.num.isEmpty then [] else [(i,p)]
   | (j,q) :: rest =>
@@ -54,6 +67,7 @@ def insertTerm (i : ℤ) (p : Poly) : Terms → Terms
       if s.num.isEmpty then rest else (i,s) :: rest
     else (j,q) :: insertTerm i p rest
 
+/-- The sum: the smaller precision. -/
 def Window.add (a b : Window) : Window :=
   let cut := a.cut.lower b.cut
   let ts := a.terms.foldr (fun (i,p) acc => insertTerm i p acc) b.terms
@@ -62,6 +76,7 @@ def Window.add (a b : Window) : Window :=
 def Window.neg (a : Window) : Window :=
   {a with terms := a.terms.map fun (i,p) => (i,p.neg)}
 
+/-- The product, at precision `min (P_a + v_b) (P_b + v_a)` (Lemma C1); fails on a carry. -/
 def Window.mul (ps : Pairs) (a b : Window) : Option Window := do
   let cut := (a.cut.plus b.bound).lower (b.cut.plus a.bound)
   let ts ← a.terms.foldlM (fun acc (i,p) =>
@@ -117,8 +132,9 @@ def Window.derivative (ps : Pairs) (images : Option (List (Option Poly)))
       return insertTerm i (← coeffDerivative ps ds p) acc) []
     return main.add ⟨ts,a.cut⟩
 
-/-- An expression describes its actual field value independently of the supplied hints.
-`inv` carries a proposed expansion of the reciprocal; `cut` may forget precision. -/
+/-- An expression of a chart: inputs (windows), the parameter `p`, coefficient polynomials, ring
+operations, a reciprocal with a proposed expansion, `D`, a cut of the precision, and the twisted
+derivative `(D ∓ σ) ^ k` (`minus = true`: `D - σ`). -/
 inductive Expr where
   | input (i : ℕ)
   | parameter
@@ -132,6 +148,8 @@ inductive Expr where
   | cut (a : Expr) (precision : ℤ)
   | twist (minus : Bool) (order : ℕ) (sigma a : Expr)
 
+/-- The meaning of an expression in a field `K`: letters `x`, inputs `input`, parameter `z`, derivation
+`D`. The proposed expansion of a reciprocal and a cut do not change the value. -/
 def Expr.value {K : Type*} [Field K] (x input : ℕ → K) (z : K) (D : K → K) : Expr → K
   | .input i => input i
   | .parameter => z
@@ -162,6 +180,8 @@ def Mode.images : Mode → Option (List (Option Poly))
   | .curve => none
   | .regular _ ds => some ds
 
+/-- A series certificate: letters, input windows, the expression for `D p`, the residual, the first
+order and the expected coefficients from it on. -/
 structure SeriesCert where
   arity : ℕ
   inputs : List Window

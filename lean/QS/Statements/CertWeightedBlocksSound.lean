@@ -8,8 +8,10 @@ namespace QS
 
 open Cert.Place
 
-/-- S5 Requirements 7 and kind 11. The sum of the block inputs has the claimed greatest
-weight and leading component after cancellation, including coincidences between blocks. -/
+/-- Kind 11 in blocks (`lean/statements/CertPlaceSound.md`, Statement 5; inventory,
+Requirements 7).
+If a check in blocks passes, the Laurent normalization of the sum of the blocks has weighted total degree exactly
+the stated `N`, and its weight-`N` component is the stored form, including coincidences between blocks. -/
 def CertWeightedBlocksSound : Prop :=
   ∀ c : WeightedBlocks, checkBlocks c = true →
     let n := c.weights.length

@@ -8,9 +8,12 @@ namespace QS
 
 open Cert.Place TStar
 
-/-- M152 static charts, clause S and `expect`. The checked weight is attained, the stored
-form is its whole component, and evaluation at a place gives the leading residue. The
-24-letter specialization computes TStarGradings' frozen weighted leading form. -/
+/-- Kind 11 (`lean/statements/CertPlaceSound.md`, Statement 4; `swarm/M152/lemma.md`, clause S;
+M152/1 static charts and `expect`).
+If a weighted check passes: the Laurent normalization of the source has weighted total degree exactly the stated
+`N`, with weight-`N` component the stored form; at a place with uniformizer `z`, for values `y` on the inverse pairs
+with `ν (y i) ≥ -w i` and `b i` congruent to `z ^ (w i) * y i`, `z ^ N P(y)` is integral and congruent to the form at
+`b`. With X91's 24 letters and pairs the stored form is `TStarGradings`' weighted leading form. -/
 def CertWeightedSound : Prop :=
   (∀ c : Weighted, checkWeighted c = true →
     let n := c.weights.length

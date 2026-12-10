@@ -2,10 +2,11 @@ module
 
 public import QS.Defs.CertSeries
 
-/-! M155 clause T. The alphabet starts in the frozen order t,c,d,a,u,v,η,ti,ci,di and the
-fourteen constants. Next are Dt,Da, then pairs r₁,s₁,r₂,s₂,… on input and c_[1],d_[1],…
-on output. Clearing is checked before the series substitution, even when c or d has
-zero or symbolic leading coefficient. -/
+/-! Clearing in twisted jets (`lean/statements/CertPlaceSound.md`, Clearing in twisted jets;
+`swarm/M155/lemma_addendum.md`, clause T; M155/1 §2). The letters: X91's 24 (`t c d a u v η ti ci di` and the
+fourteen constants, slots 0-23), then `D t`, `D a` (24, 25), then the jet pairs: `r_k, s_k` (slots `24 + 2k`,
+`25 + 2k`) in the source, `c_[k], d_[k]` in the result. The check is an identity of polynomials, independent of
+any series: it holds even where `c` or `d` vanishes at the place. -/
 
 @[expose] public section
 
@@ -13,19 +14,24 @@ namespace QS.Cert.Place
 
 noncomputable section
 
+/-- The letter `j`. -/
 def Poly.variable (j : ℕ) : Poly := ⟨Branch.coord j, 1⟩
 
+/-- The inverse pairs `(t, ti)`, `(c, ci)`, `(d, di)`. -/
 def twistPairs : Pairs := [(0,7), (1,8), (2,9)]
 
 /-- c_[j]/c or d_[j]/d at slot j in the paired tail. -/
 def ratioAt (j : ℕ) : Poly :=
   ⟨[(1, 256^(26+j) + 256^(8+j%2))],1⟩
 
+/-- Clause T (i): `u = c_[1]/c`, `v = d_[1]/d`, `η = (c_[2]/c - d_[2]/d)/2`, `r_k = c_[k]/c`,
+`s_k = d_[k]/d`; every other letter is itself. -/
 def twistImage (i : ℕ) : Poly :=
   if i == 4 then ratioAt 0 else if i == 5 then ratioAt 1 else if i == 6 then
     ⟨addP (ratioAt 2).num (negP (ratioAt 3).num), 2⟩
   else if 26 ≤ i then ratioAt (i-26) else .variable i
 
+/-- `acc * q ^ e`, normalized; fails on a carry. -/
 def Poly.times (ps : Pairs) (q : Poly) : ℕ → Poly → Option Poly
   | 0, acc => some acc
   | e+1, acc => do q.times ps e (← acc.mul ps q)
@@ -38,6 +44,8 @@ def Poly.substitute (n : ℕ) (ps : Pairs) (image : ℕ → Poly) (p : Poly) : O
       (Poly.mk [(c,0)] p.den)
     return acc.add t) .zero
 
+/-- A clearing: the source `B` in the true jets, the powers of `c, d, t`, the scale `scaleNum / scaleDen`
+and the result `C` in the twisted jets. -/
 structure Clearing where
   jets : ℕ
   source : Poly
@@ -50,6 +58,8 @@ structure Clearing where
 
 def Clearing.arity (c : Clearing) : ℕ := 26 + 2*c.jets
 
+/-- The check: `C` is free of `u v η ti ci di`, and `scale * c ^ m * d ^ n * t ^ g * B` with clause T (i)
+substituted and normalized is `C`. -/
 def checkClearing (c : Clearing) : Bool := Id.run do
   if !(2 ≤ c.jets && c.source.valid c.arity && c.result.valid c.arity &&
       c.scaleNum != 0 && 0 < c.scaleDen) then return false

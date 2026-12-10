@@ -8,8 +8,13 @@ namespace QS
 
 open Cert.Place TStar
 
-/-- M152's congruence charts, clause R(iii). Extracting the first surviving coefficient
-gives a congruence modulo T, hence a residue equation for a vanishing residual. -/
+/-- Kind 10 at a regular place (`lean/statements/CertPlaceSound.md`, Statement 2; `swarm/M152/lemma.md`,
+clause R (iii); M152/1 congruence charts).
+At a `δ`-regular place `ν` and for `T ≠ 0` with `ν T > 0`, `ν (δ T) ≥ ν T`: if the letters take values of
+nonnegative valuation (except the inverse letters), satisfy the inverse pairs and the declared derivatives, and the
+inputs and `δ T` are the values of the exact windows and of the speed expression, then a passing certificate with
+expected coefficient `E` at order `m` gives `T ^ (-m) f ≡ E(x)` modulo `T` times the valuation ring, so `E(x)` has
+positive valuation when the residual `f` vanishes; a passing field check gives `f = 0`. -/
 def CertRegularCoeffSound : Prop :=
   ∀ (ps : Pairs) (ds : List (Option Cert.Place.Poly)) (c : SeriesCert),
     ∀ (F : Type) [Field F] [Algebra ℂ F] (ν : AddValuation F (WithTop ℤ))

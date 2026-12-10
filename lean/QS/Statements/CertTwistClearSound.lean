@@ -10,9 +10,11 @@ namespace QS
 
 open Cert.Place TStar
 
-/-- M155, clause T(ii,iii). After multiplying by the indicated powers of c,d,t, a
-residual in the true jets is the stored division-free polynomial in the twisted jets.
-This is an identity of the frozen chart ring at every specialization of the constants. -/
+/-- Clause T's clearing (`lean/statements/CertPlaceSound.md`, Statement 3;
+`swarm/M155/lemma_addendum.md`, clause T (ii), (iii); M155/1 §2).
+If a clearing passes, then at all complex constants, in the chart ring, its result at `t, c, d, a`, the constants,
+`D t`, `D a` and the twisted jets `c_[k]`, `d_[k]` equals the scale times `c ^ m d ^ n t ^ g` times its source at
+X91's 24 letters, `D t`, `D a` and the true jets `r_k`, `s_k`. -/
 def CertTwistClearSound : Prop :=
   ∀ c : Clearing, checkClearing c = true → ∀ k : Constants ℂ,
     let letters := fun (twisted : Bool) (j : ℕ) =>
