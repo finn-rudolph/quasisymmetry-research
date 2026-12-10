@@ -1,4 +1,4 @@
-STATUS 16:14 | MEMORY: full lean/check.sh on 6f6098a33bf2 requested on cluster, initially 32 GiB and one Lean thread; verified peaks 6.9 GB for C3 order 560, 7.3 GB for M155 R2, 4.7 GB for M164 norms | now: closing under context limit | since last: 38 of 245 kernel acceptances passed, including both M165 vertices and both M164 specializations | next: merge check and unchecked targets in kernel_status.txt
+STATUS 16:18 | MEMORY: orchestrator's full check on 6f6098a33bf2 is cluster job 32556186, 4 cores, 64 GB, one Lean thread per build | now: closed under context limit, all workstation runs finished | since last: 38 of 245 kernel acceptances passed, including both M165 vertices and both M164 specializations | next: orchestrator records the full check in the inbox or merge
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 

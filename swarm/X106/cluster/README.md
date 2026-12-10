@@ -20,9 +20,9 @@ The separate step-3 target `QS.Proofs.M164NormsAccept` exhausted the same 4 GiB 
 
 The orchestrator recorded job 32549735 (commit f9956642) and job 32550352 (8ebdf705) as successful kernel replays. The largest single Lean processes were 7.3 GB for the R2 closing, 6.9 GB for each order-560 minor, and 4.7 GB for the M164 norms. The run logs are under `rounds/R20/cluster_out/X106_kernel_replays/` and `rounds/R20/cluster_out/X106_m164_norms/` on the swarm branch.
 
-## Full project check requested for merge
+## Full project check for merge
 
-Use the final X106 source commit recorded in `result.md` and the round's toolchain and Mathlib cache. Request one core and initially 32 GiB. Run the project entry point with one Lean thread.
+The orchestrator submitted job 32556186 at source commit `6f6098a33bf2` with the round's toolchain and Mathlib cache, four cores, 64 GB and eight hours. It runs four builds in parallel with one Lean thread per build.
 
 ```sh
 cd lean
