@@ -103,13 +103,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     user 16:40; then an edit lane from branch X106 (D1 continued), a short re-review, the freeze (user's go). Merge check: not on the workstation
     (three modules need about 7 GB alone): take the cluster check at the merged commit's Lean, or rerun it there.
     Earlier cluster replays: 32550352, 32549735 (OUT 16ccc47). Cluster worktrees `lean_X106` (6f6098a), `lean_X106b`.
-  - X115 (CA: `CertA2`-`CertA4`, `EightRowsAreFour`; pilot first) cores 0-3, 4 GB, from 17:24, 3 h (stop about 20:39).
   - X112 (K3: `ThreefoldDimension`, `ThreefoldDominance`, then four more) cores 12-15 (shared with X106's referee,
     which has ended), 3 GB, from 16:21, 4 h (stop about 20:36).
   - X114 (S2) ENDED 17:25: kinds 9, 13 as draft statements with kernel-checked witnesses; designs for kind 10
     (mixed mode) and 12. Opus light referee (Agent, since 17:29, cores 8-11) writes `swarm/X114/REVIEW.md`; then
     edits if any, the freeze (user's go), merge.
-  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X105 (`TCoreOfParts`, statement;
+  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13 FAITHFUL, freeze waits for the user; 4f3d8d6), X115 (CA; Theorem A all proved; b4cc534), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
