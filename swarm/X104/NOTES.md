@@ -1,3 +1,5 @@
-STATUS 14:02 | now: checker soundness | since last: read the four frozen statements and M177's review | next: prove polynomial reductions and modular arithmetic
+STATUS 14:15 | now: dense and packed matrix checkers | since last: 7a and 7b compiled in full | next: eliminate a dense pivot, then verify the packed rows
 
-Started at 14:01. The coprimality lift can use the integer resultant with formal degrees, its image modulo p nonzero because the first input retains degree. The same resultant tools support 7a.
+- 14:07 approximately. Lean first compiled `CertCoprimeSound.proof`. The guarded reduction preserves the first degree. Extending the second formal degree multiplies the finite-field resultant by a power of the nonzero first leading coefficient. Its nonvanishing lifts to the integer and rational resultants.
+- 14:14. Lean compiled `CertResultantSound.proof`. The pseudo-division invariant works over an arbitrary positive modulus. The pointwise integer equalities and separate Sylvester-column degree bounds feed Mathlib's finite-grid vanishing theorem. Both proofs are in `2f15298`.
+- 14:15. No inbox file at this checkpoint. The runner confirms cores 12–15's enclosing 2048 MB cap.
