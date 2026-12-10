@@ -1,0 +1,7 @@
+Four level-two components agree coefficientwise.
+C3 pivots 8 8 times {'c': 1, 'd': 1, 't': -1} and zero remainder.
+W11 pivots 16 -16 times {'c': 1, 'd': 1} and zero remainder.
+R0_Xi H03 charge 3 scale 6 terms 768 difference 0
+R1_W12 W12 charge 1 scale 1 terms 2902 difference 0
+R2_W21 W21 charge -1 scale 1 terms 2895 difference 0
+R3_H04 H04 charge 4 scale 1 terms 9424 difference 0
