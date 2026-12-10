@@ -11,7 +11,7 @@ namespace QS.TStar
 
 /-- The two stationary charts use j=c,d and velocity u,v respectively. Their
 coordinates satisfy tj=C and velocity=2A-4j for complex constants A and C≠0. -/
-public def StationaryCoordinates (k : Constants ℂ) (I : Ideal ChartRing) [I.IsPrime] (barred : Bool) : Prop :=
+@[expose] public def StationaryCoordinates (k : Constants ℂ) (I : Ideal ChartRing) [I.IsPrime] (barred : Bool) : Prop :=
   let slope := if barred then coord .a + algebraMap ℂ ChartRing k.dl * coord .t else coord .a
   let pos := if barred then coord .d else coord .c
   let vel := if barred then coord .v else coord .u
