@@ -1,0 +1,85 @@
+cluster_out.py copy of job 32551911 (request X103/whole_checks2), 12-10 15:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32551911|X103-whole_checks2|mit_preemptable|COMPLETED|0:0|00:03:16|02:00:00|2026-12-10T15:46:02|2026-12-10T15:49:18|0|node2616|8|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X103/whole_checks2/slurm-%j.out
+32551911.batch|batch||COMPLETED|0:0|00:03:16||2026-12-10T15:46:02|2026-12-10T15:49:18||node2616|8||11716256K||
+32551911.extern|extern||COMPLETED|0:0|00:03:35||2026-12-10T15:46:02|2026-12-10T15:49:37||node2616|8||||
+
+== Slurm log slurm-32551911.out (3951 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X103/whole_checks2/slurm-32551911.out
+host node2616 job 32551911 restart 0 start 2026-12-10T15:46:07-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X103/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X103 commit $(git rev-parse HEAD) (expected acff89eca5564269b7e913d4952a3f28e8162d1c)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; rc=0; for t in QS.Proofs.ChartJetStepR6 QS.Proofs.ChartRowH04Division; do echo "== $t"; /usr/bin/time -v lake build $t 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit $t $r"; [ $r -eq 0 ] || rc=$r; done; echo "== sorry warnings in the two target files (expect none):"; lake env lean --version >/dev/null; grep -n sorry QS/Proofs/ChartRowH04Division.lean QS/Proofs/ChartJetStepR6.lean || echo "no sorry in the two target files"; exit $rc
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X103 commit acff89eca5564269b7e913d4952a3f28e8162d1c (expected acff89eca5564269b7e913d4952a3f28e8162d1c)
+== QS.Proofs.ChartJetStepR6
+✔ [1468/1469] Built QS.Proofs.ChartJetStepR6 (37s)
+Build completed successfully (1469 jobs).
+	Command being timed: "lake build QS.Proofs.ChartJetStepR6"
+	User time (seconds): 28.72
+	System time (seconds): 2.43
+	Percent of CPU this job got: 67%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:46.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5914244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6586
+	Minor (reclaiming a frame) page faults: 62491
+	Voluntary context switches: 87324
+	Involuntary context switches: 257
+	Swaps: 0
+	File system inputs: 725040
+	File system outputs: 888
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit QS.Proofs.ChartJetStepR6 0
+== QS.Proofs.ChartRowH04Division
+⚠ [3017/3099] Replayed QS.Lib.ChartFraction
+warning: QS/Lib/ChartFraction.lean:75:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.ChartFraction.0.QS.ChartCalc.Frac.eval_liftNum`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3019/3099] Replayed QS.Lib.ChartExpressions
+warning: QS/Lib/ChartExpressions.lean:176:87: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value, rawMon_value _ _ _ _ (of_decide_eq_true (List.all_eq_true.mp hp _ ht))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3138/3139] Built QS.Proofs.ChartRowH04Division (75s)
+Build completed successfully (3139 jobs).
+	Command being timed: "lake build QS.Proofs.ChartRowH04Division"
+	User time (seconds): 65.81
+	System time (seconds): 4.55
+	Percent of CPU this job got: 80%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:27.77
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10448968
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5420
+	Minor (reclaiming a frame) page faults: 412756
+	Voluntary context switches: 127715
+	Involuntary context switches: 428
+	Swaps: 0
+	File system inputs: 504824
+	File system outputs: 2168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit QS.Proofs.ChartRowH04Division 0
+== sorry warnings in the two target files (expect none):
+no sorry in the two target files
+rc=0 end 2026-12-10T15:48:59-05:00
+
