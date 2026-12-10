@@ -214,7 +214,7 @@ def cert0 : CoprimeCert where
     print(mod, "gcd", len(proofs), "steps", flush=True)
 
 
-def curve(family):
+def curve(family, only=None):
     filename = "curve_ii_full" if family=="M152" else "alt1_R1_finite"
     path = SRC/family/"cert"/(filename+".json")
     inputs = json.loads(path.read_text())["input"]
@@ -232,11 +232,13 @@ def curve(family):
                 label = f"{family}/{filename} {ctx['label']} step {st['name']}"
                 mod = family + "Elim" + ident(st["name"])
                 if st["op"]=="resultant":
+                    if only and mod != only: return line
                     run_resultant(mods,mod,eqs[st["a"]],eqs[st["b"]],st["var"],label)
                 else:
                     # M152 uses 'g' at three different leaves.
                     mod += "Step"+str(len(gcds))
                     gcds.append(mod)
+                    if only and mod != only: return line
                     run_gcd(mods,mod,[eqs[n] for n in st["eqs"]],label)
                 mods.register()
         return line
@@ -295,6 +297,7 @@ def centre():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--family", choices=["M152","M155","C8","M164"])
+    ap.add_argument("--only-step", help="one exact M152/M155 output module; retain all original source steps")
     args = ap.parse_args()
     for family in ([args.family] if args.family else ["C8","M152","M155","M164"]):
         if family == "C8":
@@ -302,4 +305,4 @@ if __name__ == "__main__":
         elif family == "M164":
             centre()
         else:
-            curve(family)
+            curve(family,args.only_step)

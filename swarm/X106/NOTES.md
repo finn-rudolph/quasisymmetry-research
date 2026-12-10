@@ -1,4 +1,4 @@
-STATUS 15:45 | MEMORY: share raised to 6 GiB; M164 norms passed cluster 4.7 GB peak; C3 560 and M155 R2 closing in cluster job 32549735 | now: additional kernel checks | since last: four tied C3 acceptances and complete finite W0p1 tree passed | next: mixed transitions and global project check
+STATUS 15:50 | MEMORY: all six C3 acceptances complete; 560 peaks 6.9 GB, M155 R2 closing 7.3 GB, M164 norms 4.7 GB; merge check needs these cached or more RAM | now: mixed chart transfers and local replay inventory | since last: both cluster jobs passed | next: remaining kernel checks
 
 Families on the D1 route (R19 inventory, M165 §Certificates, M152/M155 coverage tables). “Stored” distinguishes data from a transcript of a recomputation. Consumer names are in QS.
 
@@ -34,3 +34,5 @@ Worktree branch X106. Use SW_CORES=12-15 SW_MEM_GB=4 on all Python runs; Lean re
 15:20. Read 15:13 inbox. The requested M164 step-3 target was already committed in cluster/README.md, in the same commit as the M164 proof and data. The three targets in 32549735 stay fixed. M152's last gcd needs multiple data modules to satisfy the 2 MB rule; the individual input polynomials and the mathematical target remain the same.
 
 15:45. Read the 15:32 inbox. The orchestrator reports that `QS.Proofs.M164NormsAccept` passed in cluster job 32550352 at 8ebdf705, exit 0 in 65 seconds, largest Lean process 4.7 GB. Local share now 6 GiB. The remaining original cluster job is 32549735. Locally, all four order-161/203 acceptances passed with the explicit ties; the complete W0=+1 tree built in 7.8 seconds. A tool transport interruption left the active Lake invocation running under its original timeout; its output file is being monitored.
+
+15:50. Read the 15:49 inbox. Job 32549735 on f9956642 returned exit 0 on all three targets. The 135 and 123 order-560 acceptances took 7m36s and 7m00s respectively, with largest Lean processes of 6.9 GB each. M155Alt1R2FiniteClosings took 1m48s, largest Lean process 7.3 GB. These three targets are unchanged. The queued local full-project build was canceled before it started, as directed. The full merge check needs either their trusted compiled artifacts or a larger runner. The 900-second finite-tree batch timed out while checking W2ne1; that timeout has no checker verdict.

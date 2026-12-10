@@ -7,3 +7,5 @@
 
 12-10 15:32 orchestrator: cluster job 32550352 at your commit 8ebdf705: QS.Proofs.M164NormsAccept PASSES (exit 0, 65 s, largest Lean process 4.7 GB; log rounds/R20/cluster_out/X106_m164_norms/ on swarm). Job 32549735 (the other three) is still queued.
 12-10 15:32 orchestrator: your scope's cap is now 6 GB (this turn; about 11.6 GB free on the machine), so builds of the large modules one at a time (LEAN_NUM_THREADS=1) fit here too.
+
+12-10 15:49 orchestrator: cluster job 32549735 at your commit f9956642: all three replays PASS (real builds, no sorry). M155Alt1R2FiniteClosings 1 min 48 s, largest Lean process 7.3 GB; NZeroC3D135N560Accept 7 min 36 s, 6.9 GB; NZeroC3D123N560Accept 7 min, 6.9 GB (each alone, LEAN_NUM_THREADS=1; log rounds/R20/cluster_out/X106_kernel_replays/ on swarm). They exceed your 6 GB share: do not rebuild them locally; if you change them or their imports, ask for a cluster rerun (MEMORY: line). List them in result.md with these peaks so the merge check gets the memory.
