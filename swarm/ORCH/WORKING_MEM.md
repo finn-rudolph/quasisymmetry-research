@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 19:36.
+10:26 on 272597c. Written 9 Dec 19:39.
 
 ## Aim of round 19
 
@@ -31,10 +31,10 @@ independent lanes never get it.
   - X97 C2: reviewed (all FAITHFUL), merged, frozen; notes for its proof lane in its review.
 - **M176** REVIEWED (Lemmas T, L, A, I accepted; b400eeac's place form accepted in outline, pending cell (ii) for
   germs: candidate M176-a).
-- **X98 and X99 STOPPED 19:35** by Astra's usage limit (resets 10 Dec 08:39). X98: all statements committed
-  (8aa9117, 18 rows `draft X98`), result.md drafted, a witness check uncommitted; X99: English spec committed
-  (176034b), checker defs and data uncommitted. Worktrees kept. Asked the user: continue both on Opus now (same IDs
-  and worktrees) or later.
+- **X98 and X99** stopped 19:35 by Astra's usage limit; CONTINUED on Opus subagents (the user, 9 Dec) from 19:40 in
+  the same worktrees: X98 1.5 h, cores 0-3, 4 GB (statements committed; witness, check, result.md left); X99 3 h,
+  cores 4-7, 2 GB. Agent IDs in `swarm/.state/<ID>.agent`; their ends notify me. Then: X98's referee (light, plus
+  careful for IsGerm and PlaceLeaf), X99's (light).
 - **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
   user wants it on Opus) RUNNING from 19:25, 3 h, Opus subagent, cores 8-11, 3 GB, worktree `~/Code/mhd_wt/M177`;
   agent ID in `swarm/.state/M177.agent` (its end notifies me).
@@ -45,8 +45,8 @@ independent lanes never get it.
   It is blind to statuses inside worktrees: wait on a lane's PID (`kill -0`, PID in `swarm/.state/<ID>.pid`; check
   with `ps` that it is `codex_lane.sh`, not the parent shell) and check `head -1` of the worktree's NOTES.md for
   `MEMORY:` or `URGENT`. A `MEMORY:` status goes to the user at once.
-- **Cores:** 8-11 M177; 0-7, 12-15 free; 16-19 the orchestrator's.
-- **Memory:** `swarm.slice` caps all lanes at 9 GB together: M177 3. Lean's oleans are
+- **Cores:** 0-3 X98; 4-7 X99; 8-11 M177; 12-15 free; 16-19 the orchestrator's.
+- **Memory:** `swarm.slice` caps all lanes at 9 GB together: X98 4, X99 2, M177 3 (full). Lean's oleans are
   shared file pages, so real use is below the shares. A statement file
   checks in 1.2-1.6 GB, the 380 KB row data in 1.4 GB (measured 17:15).
 
