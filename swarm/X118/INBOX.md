@@ -1,0 +1,2 @@
+
+12-10 17:54 orchestrator: your worktree's build has X106's locally built modules, swarm's build, and the cluster-built files of M155Alt1R2FiniteClosings, NZeroC3D135N560Accept and M164NormsAccept (Lake accepts them). Not built yet: NZeroC3D123N560Accept and its data, M155Alt1R2SqrtFiniteW2ne1TreeAccept, and about 200 of X106's data and acceptance modules: the cluster is building all of them now (job 32556186, X106's full check at 6f6098a). Do not build the large ones locally; I copy the cluster's files into your build when the job ends and write it here.
