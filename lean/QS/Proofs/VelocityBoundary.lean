@@ -2,7 +2,12 @@ module
 
 public import QS.Statements.VelocityBoundary
 import QS.Lib.VelocityFaceIdeals
-import QS.Lib.VelocityTorus
+import QS.Lib.VelocityTorusSeeds
+import QS.Lib.VelocityTorusFirst
+import QS.Lib.VelocityTorusXiSecond
+import QS.Lib.VelocityTorusW12Second
+import QS.Lib.VelocityTorusW21Second
+import Mathlib.Tactic.FinCases
 import QS.Lib.VelocityFieldComputation
 import QS.Lib.SpecializedRowWeights
 
@@ -10,8 +15,18 @@ namespace QS
 
 open TStar TStar.Grading
 
-/-- Nine Laurent polynomial identities in the independent position units and profiles. -/
-theorem torusCompare_matches (i : Fin 9) : torusCompare i = true := sorry
+/-- The nine nominal leading forms have their indicated position-unit factors. -/
+theorem torusCompare_matches (i : Fin 9) : torusCompare i = true := by
+  fin_cases i
+  · exact torusComparison0
+  · exact torusComparison1
+  · exact torusComparison2
+  · exact torusComparison3
+  · exact torusComparison4
+  · exact torusComparison5
+  · exact torusComparison6
+  · exact torusComparison7
+  · exact torusComparison8
 
 /-- Unit normalization of the nine leading forms over the full position torus (X88 §3). -/
 theorem velocity_top_position_formula :
