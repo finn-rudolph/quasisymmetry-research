@@ -18,10 +18,6 @@ variable {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
     {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}
 
 private noncomputable abbrev B (p : RegularChartPoint k δ ν) := p.t*p.z^2
-private noncomputable abbrev Lrate (p : RegularChartPoint k δ ν) := p.l/p.x
-private noncomputable abbrev Prate (p : RegularChartPoint k δ ν) := (δ p.z/p.z)/p.x
-private noncomputable abbrev openFactor (p : RegularChartPoint k δ ν) :=
-  -(B p)*Lrate p+B p*Prate p+B p+2*Lrate p-4
 
 /-- The two resultant eliminations over ℚ(B), including the denominators cleared
 in the Bézout step. On the F factor use q''' and its two derivatives. On the

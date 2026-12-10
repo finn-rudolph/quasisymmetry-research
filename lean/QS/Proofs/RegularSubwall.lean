@@ -4,6 +4,7 @@ public import QS.Statements.RegularSubwall
 import QS.Proofs.RegularChart
 import QS.Proofs.EightRowsAreFour
 import QS.Lib.ValuationLinearSystem
+import QS.Proofs.SubwallProfiles
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -18,52 +19,6 @@ variable {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
 private noncomputable abbrev normal (p : RegularChartPoint k δ ν) := p.l - 2*p.x
 private noncomputable abbrev amp (p : RegularChartPoint k δ ν) := p.t*p.z^2
 private noncomputable abbrev rate (p : RegularChartPoint k δ ν) := δ p.z / p.z
-
-/-- Leading spin-linear combination of R₁, the trace obtained from the η equation,
-and the cleared sum of the two velocity equations (M154 REVIEW, item 1). -/
-private theorem subwall_mixed_product (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hz : ν p.z < 0) (hB : 0 < ν (amp p)) :
-    0 < ν (normal p * (3*p.l - 4*p.x)) := sorry
-
-/-- Leading R₁ − t R₂ face on the second root of the mixed product. -/
-private theorem subwall_second_root (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hz : ν p.z < 0) (hB : 0 < ν (amp p))
-    (hL : 0 < ν (3*p.l-4*p.x)) : 0 < ν (3*algebraMap ℂ F k.hF - 5*p.x^2) := sorry
-
-private theorem subwall_normal_pos (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hz : ν p.z < 0) (hB : 0 < ν (amp p)) :
-    0 < ν (normal p) := by
-  by_contra! h
-  have hh := subwall_mixed_product p hd hx hz hB
-  rw [ν.map_mul] at hh
-  have hL : 0 < ν (3*p.l-4*p.x) := by
-    by_contra! h'
-    exact hh.not_ge (add_nonpos h h')
-  let P : Polynomial ℂ := C (3*k.hF) - C 5*X^2
-  have hP : P ≠ 0 := by
-    intro he
-    have hh := congrArg (fun f : Polynomial ℂ => f.coeff 2) he
-    simp only [P,coeff_sub,coeff_C,coeff_C_mul,coeff_X_pow,coeff_zero] at hh
-    norm_num at hh
-  have hv := hx.val_aeval P hP
-  simp only [P,map_sub,map_mul,map_pow,aeval_C,aeval_X,map_ofNat] at hv
-  exact (subwall_second_root p hd hx hz hB hL).ne' hv
-
-/-- The trace on the first root fixes the derivative of the logarithmic spin rate. -/
-private theorem subwall_trace (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
-    (hz : ν p.z < 0) (hB : 0 < ν (amp p)) (hn : 0 < ν (normal p)) :
-    0 < ν (δ (rate p) - rate p * (p.x-rate p)) := sorry
-
-/-- The common constant coefficient conditions of the two subwall strata. -/
-private def SubwallProfile (k : Constants ℂ) : Prop :=
-  k.omF = 4 ∧ k.hFF = 5*k.hF ∧ k.lFG = -2*k.omG ∧ k.hF*k.omG = 0 ∧
-  k.lFF = -4-k.hF*k.lGG ∧ k.hFFF = 11*k.hF ∧ k.mFGG = -4*k.lGG ∧
-  k.mFFF = 8+3*k.hF*k.lGG ∧ k.hFFFF = 6*k.hF ∧ k.mFFG = 6*k.omG ∧ k.hF*k.mGGG = 0
-
-/-- Spin-free coefficients of the eight rows on L = 2X (M154, Step 2). -/
-private theorem subwall_profile (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hz : ν p.z < 0) (hB : 0 < ν (amp p))
-    (hn : 0 < ν (normal p)) (hrows : ∀ i, p.point (row8 k i) = 0) : SubwallProfile k := sorry
 
 /-- Rows 4 C₃, 6 H₃₀, 24 H₄₀ in columns ℓ−2x, D(ℓ−2x), tz². -/
 private def subwallMatrix {R : Type*} [CommRing R] (x P h : R) : Matrix (Fin 3) (Fin 3) R :=
@@ -86,17 +41,26 @@ private noncomputable abbrev boundMatrix (p : RegularChartPoint k δ ν) (hx : R
 The D-regularity inequality lets the minimum omit D(ℓ−2x). -/
 private theorem subwall_linear_forms (p : RegularChartPoint k δ ν) (hx : ResidueIndep ν ![p.x])
     (hz : ν p.z < 0) (hB : 0 < ν (amp p)) (hn : 0 < ν (normal p))
-    (hP : 0 < ν (δ (rate p) - rate p*(p.x-rate p))) (hprof : SubwallProfile k)
+    (hP : 0 < ν (δ (rate p) - rate p*(p.x-rate p))) (hprof : PolarFace.SubwallProfile k)
     (hrows : ∀ i, p.point (row8 k i) = 0) :
     ∀ i, min (ν (normal p)) (ν (amp p)) <
       ν (((valRing ν).subtype.mapMatrix (boundMatrix p hx) *ᵥ ![normal p,δ (normal p),amp p]) i) := sorry
 
 private theorem subwall_false (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
     (hx : ResidueIndep ν ![p.x]) (hz : ν p.z < 0) (hB : 0 < ν (amp p)) : False := by
-  have hn := subwall_normal_pos p hd hx hz hB
-  have hP := subwall_trace p hd hz hB hn
   have hrows (i : Fin 8) := p.vanishes _ ((EightRowsAreFour.proof k).2 i)
-  have hk := subwall_profile p hd hx hz hB hn hrows
+  let := ((resMap ν).comp (placeConstants p.place)).toAlgebra
+  let a := p.polarJet hx.singleton_val.ge hB.le
+  let j := a.map (resMap ν)
+  obtain ⟨hL,hU,hR⟩ := p.subwall_leading hx hz hB hrows
+  have hb : j.b = 0 := (resMap_eq_zero_iff _).mpr hB
+  have faces := p.residue_face_zero hz hx.singleton_val.ge hB.le hrows
+  have hk := PolarFace.subwall_profile_of_faces (j := j) k rfl
+    (hx.transcendental_residue p.place a.x) hb hL hU (faces .c3 (Or.inl (Or.inl rfl)))
+    (faces .h30 (Or.inl (Or.inr (Or.inr (Or.inl rfl)))))
+    (faces .h40 (Or.inl (Or.inr (Or.inr (Or.inr rfl)))))
+  have hn := (resMap_eq_zero_iff (a.l-2*a.x)).mp (by rw [map_sub,map_mul,map_ofNat,sub_eq_zero]; exact hL)
+  have hP := (resMap_eq_zero_iff (a.dp-a.p*(a.x-a.p))).mp (by rw [map_sub,map_mul,map_sub,sub_eq_zero]; exact hR)
   have hdet : ν ((boundMatrix p hx).det : F) = 0 := by
     have hc := p.place.trivial_on_const (-128) (by norm_num)
     simp only [map_neg,map_ofNat,ν.map_neg] at hc
