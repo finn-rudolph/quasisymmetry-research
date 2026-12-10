@@ -1,5 +1,4 @@
 """Reproduce the X115 row-size checkDeriv pilot (run with swarm/sw run X115)."""
-from pathlib import Path
 
 import cert_witness as cw
 import certfmt as cf
@@ -21,6 +20,7 @@ def derivative(p, comps):
 
 
 def pilot():
+    (cw.ROOT / "lean/scratch").mkdir(exist_ok=True)
     _, row = cf.encode(cw.R["R1_W12"])
     p = row[:512]
     comps = components()
