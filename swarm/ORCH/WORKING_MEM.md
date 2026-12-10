@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 20:24.
+10:26 on 272597c. Written 9 Dec 20:27.
 
 ## Aim of round 19
 
@@ -34,9 +34,12 @@ independent lanes never get it.
 - **X98** merged, frozen (18 rows). Open for the user: `letI` in proofs (X98 REVIEW ambiguity 3: README forbids
   local instances, check.py does not flag `letI`); needed before the `NoTransversalTX` proof lane.
 - **X99** merged, frozen (18 rows). Open for K4/C4: a mixed mode for series over a residue field (LANES, before Next lanes).
-- **M177** ENDED 20:05 (4 soundness statements, 9 witnesses proved, check PASS); its light referee (Opus) RUNNING from
-  20:05, cores 8-11, 3 GB, worktree `~/Code/mhd_wt/M177`; its end notifies me. Then: apply edits, referee checks,
-  merge, freeze. Order-560 segments: segment 0 needs an early checkpoint, 6.9 MB checkpoints split for the 2 MB rule.
+- **M177** REVIEWED (all FAITHFUL; `swarm/M177/REVIEW.md`). Edits E1 (zero head of g in `resLoop`; identity checked
+  against Mathlib by me), E3-E5 (wording) applied (525a224, check PASS); the referee checks them; then merge, freeze,
+  and a README Data line on sympy's resultant sign. Ambiguities as recommended: 8a stays a stored-matrix statement,
+  a tie check (rows = Macaulay rows of given polynomials) is needed before [fa81b4a3], X88's minors or the
+  surfaces' 9×9 minor use it; 7b over Q without the trailing guard; E2 (det = 0) only if a node needs it; rank upper
+  bounds via kind 2 plus a glue lemma.
 - **Queue:** kind 12 needs a fan format (a design lane); M176-a (cell (ii) for germs, Opus); proof lanes (the
   user's go on which, tomorrow's Codex limits).
 - **Watcher** (cluster and lanes) running; restart it after every exit, without exception (run_in_background):
