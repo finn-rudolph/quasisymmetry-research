@@ -1,6 +1,7 @@
 module
 
 public import QS.Statements.RegularWallMoving
+import QS.Proofs.ConstantWallAmplitude
 import QS.Proofs.ExceptionalWallProfile
 import QS.Proofs.ExceptionalWallSlope
 import QS.Proofs.EightRowsAreFour
@@ -29,16 +30,11 @@ private theorem moving_amplitude_eliminants (p : RegularChartPoint k δ ν) (hd 
     (hB' : ν (δ (B p)) = 0) :
     ∃ q : Polynomial ℂ, q ≠ 0 ∧ 0 < ν (aeval (B p) q) := sorry
 
-/-- The coefficients in h/x² of the constant-amplitude resultants have this gcd,
-including when B lies in an enlarged field of differential constants. -/
-private theorem constant_amplitude_gcd (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hB : ν (B p) = 0)
-    (h1 : ν (B p-1) = 0) (h4 : ν (B p-4) = 0) (hB' : 0 < ν (δ (B p))) :
-    0 < ν (32*(B p)^2*(B p-4)*(B p-1)^2) := sorry
-
 private theorem wall_amplitudes (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
     (hx : ResidueIndep ν ![p.x]) (hB : ν (B p) = 0) :
+    (ν (B p-4) = 0 → 0 < ν (δ (B p)) → False) →
     0 < ν (B p-1) ∨ 0 < ν (B p-4) := by
+  intro hfixed
   by_contra! H
   have h1 := H.1.antisymm (ν.map_le_sub hB.ge (by simp))
   have h4 := H.2.antisymm (ν.map_le_sub hB.ge ((mem_valRing _ _).mp (ofNat_mem _ 4)))
@@ -50,12 +46,7 @@ private theorem wall_amplitudes (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF 
     have hv := p.regular.2 _ hc
     simp only [map_sub,Derivation.map_algebraMap,sub_zero,← hD] at hv
     exact hv.false
-  · have hv := constant_amplitude_gcd p hd hx hB h1 h4 hD
-    have h32 : ν (32:F) = 0 := by
-      simpa only [map_ofNat] using p.place.trivial_on_const (32 : ℂ) (by norm_num)
-    rw [ν.map_mul,ν.map_mul,ν.map_mul,ν.map_pow,ν.map_pow,h32,hB,h4,h1] at hv
-    simp only [nsmul_zero,add_zero] at hv
-    exact hv.false
+  · exact hfixed h4 hD
 
 private noncomputable abbrev integralX (p : RegularChartPoint k δ ν) (hx : ResidueIndep ν ![p.x]) :
     valRing ν := ⟨p.x,(mem_valRing _ _).mpr hx.singleton_val.ge⟩
@@ -132,7 +123,25 @@ private theorem wall_false (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0
   have face (r : Row) : value j r = 0 :=
     p.residue_face_zero hpole hx.singleton_val.ge hB.ge r (.inr (.inr (.inr ⟨hB,hrows⟩)))
   have ht := hx.transcendental_residue p.place a.x
-  rcases wall_amplitudes p hd hx hB with he | he
+  have fixed (h4 : ν (B p-4) = 0) (hDb : 0 < ν (δ (B p))) : False := by
+    have hb : j.b ≠ 0 := (resMap_ne_zero_iff _).mpr hB
+    have hne := (resMap_ne_zero_iff (a.b-4)).mpr h4
+    rw [map_sub,map_ofNat,sub_ne_zero] at hne
+    have hDb' := (resMap_eq_zero_iff (derivValRing δ p.regular a.b)).mpr hDb
+    rw [show derivValRing δ p.regular a.b = a.b*(2*a.p-a.l) from
+      p.polar_amplitude_deriv hx.singleton_val.ge hB.ge hpole] at hDb'
+    simp only [map_mul,map_sub,map_ofNat] at hDb'
+    have hdx : d j.x ≠ 0 := by
+      intro he
+      have h := sub_eq_zero.mp (m.dx.symm.trans he)
+      apply ht.pow (by decide : 0 < 2)
+      change IsAlgebraic ℂ (j.x^2)
+      rw [←show algebraMap ℂ (ResField ν) k.hF = _ from h]
+      exact isAlgebraic_algebraMap _
+    exact constant_amplitude_false j m
+      ((_root_.map_ne_zero ((resMap ν).comp (placeConstants p.place))).mpr (right_ne_zero_of_mul hd))
+      ht.ne_zero hdx hb hne (m.db.trans hDb') (face .w11) (face .w30)
+  rcases wall_amplitudes p hd hx hB fixed with he | he
   · exact unit_amplitude_false p hx (PolarFace.unit_amplitude_faces m (by simpa only [Nat.cast_one] using resB 1 (by simpa only [Nat.cast_one] using he))
       (face .w11) (face .w30) (face .w31))
   have hLr := PolarFace.four_amplitude_slope k j m rfl (right_ne_zero_of_mul hd) ht (by simpa only [Nat.cast_ofNat] using resB 4 (by simpa only [Nat.cast_ofNat] using he))
