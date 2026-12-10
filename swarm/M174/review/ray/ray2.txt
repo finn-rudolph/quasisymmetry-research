@@ -1,0 +1,14 @@
+weighted homogeneous t True
+weighted homogeneous c True
+weighted homogeneous d True
+weighted homogeneous a True
+weighted homogeneous u True
+weighted homogeneous v True
+weighted homogeneous e True
+a0 = 0 first four equations hold: [0, 0, 0, 0]
+ degrees 3 8
+ resultant in c: -3072*c**2*(c + 1)**3*(2*c + 1)
+  RAY SOLUTION: c = (-0.5+0j) t = (-0.25+0j) d = (-0.5+0j)
+a0 = -1 first four equations hold: [0, 0, 0, 0]
+ degrees 3 8
+ resultant in c: 0
