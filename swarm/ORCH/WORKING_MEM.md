@@ -135,4 +135,4 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded.
 - Open items, tooling backlog and rule suggestions for the user: `rounds/R20/LANES.md`, Open items carried over.
-- Next free IDs: M178 (Claude), X108 (Codex), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: M178 (Claude), X110 (Codex), S6 (strategy agents), Q5 (checking agents).
