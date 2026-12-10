@@ -1,0 +1,16 @@
+71e104b1c019153ece13bde6170cb66fc5235b9cc6cfe37a95fa860ce326f3f0 SupercriticalSlope.lean
+A replay sha256 71e104b1c019153ece13bde6170cb66fc5235b9cc6cfe37a95fa860ce326f3f0
+A disk   sha256 71e104b1c019153ece13bde6170cb66fc5235b9cc6cfe37a95fa860ce326f3f0
+A integer literals: 162 largest 234118707200 (< 2^64: True )
+lane face C3 : -6*b + 2*h + 8*l*p - 2*l*x - 16*p**2 - 20*p*x - 8*v + 4*x**2
+lane face L4_W11 : -8*b - 8*h - 16*l*p + 4*l*x + 32*p**2 - 12*p*x + 16*v + 12*x**2
+lane face W30 : 28*b + 20*h - 8*l**2 + 76*l*p - 4*l*x - 116*p**2 + 16*p*x + 4*u - 52*v - 32*x**2
+B C3 layers [(-2, 2), (0, 3)] engine/lane = 1/8
+B L4_W11 layers [(0, 3), (2, 4)] engine/lane = 1/8
+B W30 layers [(1, 5), (3, 6)] engine/lane = 1/8
+C 2 radial + trace = -4 (13XP - 5X^2 + h + 5B)
+C coefficient of L in the radial face: -2*(-7*X**2 + 40*b + 4*h)/(13*X)
+C radial face on the pivot 40B = 7X^2 - 4h: -(6265*X**4 - 2168*X**2*h + 976*h**2)/(3380*X**2)
+C mixed face at b = 0: -16*(13230*X**8 - 19775*X**6*h + 12712*X**4*h**2 - 1844*X**2*h**3 + 672*h**4)/(169*X**2*(-7*X**2 + 4*h)**2)
+time 1.3 s
+EXIT 0

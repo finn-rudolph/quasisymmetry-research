@@ -73,7 +73,7 @@ With s=1/z, a monomial T^i Z^j of positive T-degree and even parity
 has the form s^i B^((i+j)/2), hence is divisible by sB. -/
 theorem even_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
     (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p))
-    (hrows : ∀ i, p.point (row8 k i) = 0) (r : Row) (hr : Even r) :
+    (r : Row) (hr : Even r) :
     let j := polarJet p hx hB
     ∃ u : valRing ν, value j r = j.b * spinParameter p hz * u := sorry
 
@@ -81,21 +81,23 @@ theorem even_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
 at unit amplitude. Positive T-degree leaves a factor of s = 1/z. -/
 theorem other_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
     (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p))
-    (hrows : ∀ i, p.point (row8 k i) = 0) (r : Row)
-    (hr : r = .w11 ∨ r = .w30 ∨ ν (spinAmplitude p) = 0) :
+    (r : Row)
+    (hr : r = .w11 ∨ r = .w30 ∨
+      (ν (spinAmplitude p) = 0 ∧ ∀ i, p.point (row8 k i) = 0)) :
     ∃ u : valRing ν, value (polarJet p hx hB) r = spinParameter p hz * u := sorry
 
 theorem residue_face_zero (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
     (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p))
-    (hrows : ∀ i, p.point (row8 k i) = 0) (r : Row)
-    (hr : Even r ∨ r = .w11 ∨ r = .w30 ∨ ν (spinAmplitude p) = 0) :
+    (r : Row)
+    (hr : Even r ∨ r = .w11 ∨ r = .w30 ∨
+      (ν (spinAmplitude p) = 0 ∧ ∀ i, p.point (row8 k i) = 0)) :
     value ((polarJet p hx hB).map (resMap ν)) r = 0 := by
   rw [←map_value]
   have hs : resMap ν (spinParameter p hz) = 0 := (resMap_eq_zero_iff (spinParameter p hz)).mpr (p.inv_spin_pos hz)
   rcases hr with he | ho
-  · obtain ⟨u,hu⟩ := even_polar_remainder p hz hx hB hrows r he
+  · obtain ⟨u,hu⟩ := even_polar_remainder p hz hx hB r he
     rw [hu,map_mul,map_mul,hs,mul_zero,zero_mul]
-  · obtain ⟨u,hu⟩ := other_polar_remainder p hz hx hB hrows r ho
+  · obtain ⟨u,hu⟩ := other_polar_remainder p hz hx hB r ho
     rw [hu,map_mul,hs,zero_mul]
 
 /-- The remaining contribution to Dx has a factor B/z on both the wall and the subwall. -/
