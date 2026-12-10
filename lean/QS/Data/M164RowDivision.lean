@@ -205,44 +205,44 @@ def p3_0 : CPoly :=
 def p3 : CPoly := List.flatten [p3_0]
 
 def p4_0 : CPoly :=
-  [(Int.negSucc (nat_lit 1279), nat_lit 0),
-    (Int.negSucc (nat_lit 4095), nat_lit 1),
-    (Int.negSucc (nat_lit 1535), nat_lit 2),
-    (Int.ofNat (nat_lit 2560), nat_lit 512),
-    (Int.negSucc (nat_lit 13183), nat_lit 16777472),
-    (Int.negSucc (nat_lit 3071), nat_lit 16777473),
-    (Int.ofNat (nat_lit 35840), nat_lit 33554432),
-    (Int.ofNat (nat_lit 45056), nat_lit 33554433),
-    (Int.ofNat (nat_lit 8192), nat_lit 33554434),
-    (Int.negSucc (nat_lit 8191), nat_lit 33554944),
-    (Int.ofNat (nat_lit 41344), nat_lit 50331904),
-    (Int.ofNat (nat_lit 8192), nat_lit 50331905),
-    (Int.negSucc (nat_lit 159999), nat_lit 67108864),
-    (Int.negSucc (nat_lit 139263), nat_lit 67108865),
-    (Int.negSucc (nat_lit 15359), nat_lit 67108866),
-    (Int.ofNat (nat_lit 9216), nat_lit 67109376),
-    (Int.negSucc (nat_lit 33535), nat_lit 83886336),
-    (Int.negSucc (nat_lit 6143), nat_lit 83886337),
-    (Int.ofNat (nat_lit 307200), nat_lit 100663296),
-    (Int.ofNat (nat_lit 188416), nat_lit 100663297),
-    (Int.ofNat (nat_lit 12288), nat_lit 100663298),
-    (Int.negSucc (nat_lit 4095), nat_lit 100663808),
-    (Int.negSucc (nat_lit 15615), nat_lit 117440768),
-    (Int.negSucc (nat_lit 300799), nat_lit 134217728),
-    (Int.negSucc (nat_lit 118783), nat_lit 134217729),
-    (Int.negSucc (nat_lit 3583), nat_lit 134217730),
-    (Int.ofNat (nat_lit 512), nat_lit 134218240),
-    (Int.ofNat (nat_lit 32384), nat_lit 150995200),
-    (Int.ofNat (nat_lit 1024), nat_lit 150995201),
-    (Int.ofNat (nat_lit 148480), nat_lit 167772160),
-    (Int.ofNat (nat_lit 28672), nat_lit 167772161),
-    (Int.negSucc (nat_lit 11391), nat_lit 184549632),
-    (Int.negSucc (nat_lit 29439), nat_lit 201326592)]
+  [(Int.negSucc (nat_lit 0), nat_lit 65536)]
 
 def p4 : CPoly := List.flatten [p4_0]
 
 def p5_0 : CPoly :=
-  [(Int.ofNat (nat_lit 1), nat_lit 65536)]
+  [(Int.ofNat (nat_lit 1280), nat_lit 0),
+    (Int.ofNat (nat_lit 4096), nat_lit 1),
+    (Int.ofNat (nat_lit 1536), nat_lit 2),
+    (Int.negSucc (nat_lit 2559), nat_lit 512),
+    (Int.ofNat (nat_lit 13184), nat_lit 16777472),
+    (Int.ofNat (nat_lit 3072), nat_lit 16777473),
+    (Int.negSucc (nat_lit 35839), nat_lit 33554432),
+    (Int.negSucc (nat_lit 45055), nat_lit 33554433),
+    (Int.negSucc (nat_lit 8191), nat_lit 33554434),
+    (Int.ofNat (nat_lit 8192), nat_lit 33554944),
+    (Int.negSucc (nat_lit 41343), nat_lit 50331904),
+    (Int.negSucc (nat_lit 8191), nat_lit 50331905),
+    (Int.ofNat (nat_lit 160000), nat_lit 67108864),
+    (Int.ofNat (nat_lit 139264), nat_lit 67108865),
+    (Int.ofNat (nat_lit 15360), nat_lit 67108866),
+    (Int.negSucc (nat_lit 9215), nat_lit 67109376),
+    (Int.ofNat (nat_lit 33536), nat_lit 83886336),
+    (Int.ofNat (nat_lit 6144), nat_lit 83886337),
+    (Int.negSucc (nat_lit 307199), nat_lit 100663296),
+    (Int.negSucc (nat_lit 188415), nat_lit 100663297),
+    (Int.negSucc (nat_lit 12287), nat_lit 100663298),
+    (Int.ofNat (nat_lit 4096), nat_lit 100663808),
+    (Int.ofNat (nat_lit 15616), nat_lit 117440768),
+    (Int.ofNat (nat_lit 300800), nat_lit 134217728),
+    (Int.ofNat (nat_lit 118784), nat_lit 134217729),
+    (Int.ofNat (nat_lit 3584), nat_lit 134217730),
+    (Int.negSucc (nat_lit 511), nat_lit 134218240),
+    (Int.negSucc (nat_lit 32383), nat_lit 150995200),
+    (Int.negSucc (nat_lit 1023), nat_lit 150995201),
+    (Int.negSucc (nat_lit 148479), nat_lit 167772160),
+    (Int.negSucc (nat_lit 28671), nat_lit 167772161),
+    (Int.ofNat (nat_lit 11392), nat_lit 184549632),
+    (Int.ofNat (nat_lit 29440), nat_lit 201326592)]
 
 def p5 : CPoly := List.flatten [p5_0]
 
@@ -458,6 +458,11 @@ def p11_0 : CPoly :=
 def p11 : CPoly := List.flatten [p11_0]
 
 def p12_0 : CPoly :=
+  [(Int.ofNat (nat_lit 1), nat_lit 65536)]
+
+def p12 : CPoly := List.flatten [p12_0]
+
+def p13_0 : CPoly :=
   [(Int.negSucc (nat_lit 16383), nat_lit 1),
     (Int.negSucc (nat_lit 35839), nat_lit 2),
     (Int.negSucc (nat_lit 15359), nat_lit 3),
@@ -529,21 +534,21 @@ def p12_0 : CPoly :=
     (Int.ofNat (nat_lit 12288), nat_lit 184549632),
     (Int.ofNat (nat_lit 3072), nat_lit 184549633)]
 
-def p12 : CPoly := List.flatten [p12_0]
+def p13 : CPoly := List.flatten [p13_0]
 
 -- W31
-def sum1 : List (CPoly × CPoly) := [(p0, p9), (p10, p3), (p11, p5), (p6, p12)]
+def sum1 : List (CPoly × CPoly) := [(p0, p9), (p10, p3), (p11, p12), (p6, p13)]
 
-def p14_0 : CPoly :=
+def p15_0 : CPoly :=
   [(Int.ofNat (nat_lit 256), nat_lit 0),
     (Int.negSucc (nat_lit 1023), nat_lit 33554432),
     (Int.ofNat (nat_lit 1536), nat_lit 67108864),
     (Int.negSucc (nat_lit 1023), nat_lit 100663296),
     (Int.ofNat (nat_lit 256), nat_lit 134217728)]
 
-def p14 : CPoly := List.flatten [p14_0]
+def p15 : CPoly := List.flatten [p15_0]
 
-def p15_0 : CPoly :=
+def p16_0 : CPoly :=
   [(Int.ofNat (nat_lit 384), nat_lit 256),
     (Int.ofNat (nat_lit 928), nat_lit 257),
     (Int.ofNat (nat_lit 168), nat_lit 258),
@@ -752,9 +757,9 @@ def p15_0 : CPoly :=
     (Int.ofNat (nat_lit 32), nat_lit 201326848),
     (Int.ofNat (nat_lit 16), nat_lit 201392128)]
 
-def p15 : CPoly := List.flatten [p15_0]
+def p16 : CPoly := List.flatten [p16_0]
 
-def p16_0 : CPoly :=
+def p17_0 : CPoly :=
   [(Int.ofNat (nat_lit 448), nat_lit 256),
     (Int.ofNat (nat_lit 3072), nat_lit 257),
     (Int.negSucc (nat_lit 383), nat_lit 65536),
@@ -801,9 +806,9 @@ def p16_0 : CPoly :=
     (Int.negSucc (nat_lit 383), nat_lit 201392128),
     (Int.ofNat (nat_lit 640), nat_lit 218103808)]
 
-def p16 : CPoly := List.flatten [p16_0]
+def p17 : CPoly := List.flatten [p17_0]
 
-def p17_0 : CPoly :=
+def p18_0 : CPoly :=
   [(Int.negSucc (nat_lit 26623), nat_lit 1),
     (Int.negSucc (nat_lit 12287), nat_lit 2),
     (Int.negSucc (nat_lit 77823), nat_lit 3),
@@ -890,9 +895,9 @@ def p17_0 : CPoly :=
     (Int.ofNat (nat_lit 51200), nat_lit 301989889),
     (Int.negSucc (nat_lit 4095), nat_lit 335544320)]
 
-def p17 : CPoly := List.flatten [p17_0]
+def p18 : CPoly := List.flatten [p18_0]
 
-def p18_0 : CPoly :=
+def p19_0 : CPoly :=
   [(Int.ofNat (nat_lit 40960), nat_lit 256),
     (Int.negSucc (nat_lit 313343), nat_lit 257),
     (Int.negSucc (nat_lit 1038335), nat_lit 258),
@@ -1073,17 +1078,17 @@ def p18_0 : CPoly :=
     (Int.ofNat (nat_lit 4096), nat_lit 318767616),
     (Int.ofNat (nat_lit 8192), nat_lit 335544576)]
 
-def p18 : CPoly := List.flatten [p18_0]
+def p19 : CPoly := List.flatten [p19_0]
 
 -- H41
-def sum2 : List (CPoly × CPoly) := [(p14, p15), (p16, p3), (p17, p5), (p6, p18)]
-
-def p20_0 : CPoly :=
-  [(Int.ofNat (nat_lit 1), nat_lit 0)]
-
-def p20 : CPoly := List.flatten [p20_0]
+def sum2 : List (CPoly × CPoly) := [(p15, p16), (p17, p3), (p18, p12), (p6, p19)]
 
 def p21_0 : CPoly :=
+  [(Int.ofNat (nat_lit 1), nat_lit 0)]
+
+def p21 : CPoly := List.flatten [p21_0]
+
+def p22_0 : CPoly :=
   [(Int.negSucc (nat_lit 2047), nat_lit 257),
     (Int.ofNat (nat_lit 7168), nat_lit 16777217),
     (Int.ofNat (nat_lit 5120), nat_lit 16777218),
@@ -1109,9 +1114,9 @@ def p21_0 : CPoly :=
     (Int.negSucc (nat_lit 3071), nat_lit 150995456),
     (Int.negSucc (nat_lit 7167), nat_lit 167772416)]
 
-def p21 : CPoly := List.flatten [p21_0]
+def p22 : CPoly := List.flatten [p22_0]
 
-def p22_0 : CPoly :=
+def p23_0 : CPoly :=
   [(Int.negSucc (nat_lit 0), nat_lit 1),
     (Int.ofNat (nat_lit 1), nat_lit 16777472),
     (Int.ofNat (nat_lit 3), nat_lit 33554433),
@@ -1121,21 +1126,21 @@ def p22_0 : CPoly :=
     (Int.ofNat (nat_lit 1), nat_lit 100663297),
     (Int.negSucc (nat_lit 0), nat_lit 117440768)]
 
-def p22 : CPoly := List.flatten [p22_0]
+def p23 : CPoly := List.flatten [p23_0]
 
-def p23_0 : CPoly :=
+def p24_0 : CPoly :=
   [(Int.negSucc (nat_lit 2047), nat_lit 256),
     (Int.ofNat (nat_lit 7168), nat_lit 16777216),
     (Int.ofNat (nat_lit 5120), nat_lit 16777217),
     (Int.negSucc (nat_lit 3071), nat_lit 33554688),
     (Int.negSucc (nat_lit 7167), nat_lit 50331648)]
 
-def p23 : CPoly := List.flatten [p23_0]
+def p24 : CPoly := List.flatten [p24_0]
 
 -- Q31 coefficient of z
-def sum3 : List (CPoly × CPoly) := [(p20, p21), (p22, p23)]
+def sum3 : List (CPoly × CPoly) := [(p21, p22), (p23, p24)]
 
-def p25_0 : CPoly :=
+def p26_0 : CPoly :=
   [(Int.negSucc (nat_lit 16383), nat_lit 0),
     (Int.negSucc (nat_lit 35839), nat_lit 1),
     (Int.negSucc (nat_lit 15359), nat_lit 2),
@@ -1154,10 +1159,10 @@ def p25_0 : CPoly :=
     (Int.ofNat (nat_lit 12288), nat_lit 67108864),
     (Int.ofNat (nat_lit 3072), nat_lit 67108865)]
 
-def p25 : CPoly := List.flatten [p25_0]
+def p26 : CPoly := List.flatten [p26_0]
 
 -- Q31 constant coefficient
-def sum4 : List (CPoly × CPoly) := [(p20, p12), (p22, p25)]
+def sum4 : List (CPoly × CPoly) := [(p21, p13), (p23, p26)]
 
 end
 

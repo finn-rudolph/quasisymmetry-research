@@ -13,7 +13,7 @@ public import QS.Data.M164ConicRows
 
 namespace QS
 
-/-- M164 G_cert step 1, eight row restrictions to the conic. All listed polynomial sums vanish. -/
+/-- [0e11e0c0] M164 G_cert step 1, each of the eight census rows belongs to (w, z-Z, u-rv). All listed polynomial sums vanish. -/
 def M164ConicRowsAccept : Prop :=
   Cert.checkSum Cert.Data.M164ConicRows.sum0 = true ∧
   Cert.checkSum Cert.Data.M164ConicRows.sum1 = true ∧

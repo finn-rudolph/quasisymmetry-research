@@ -11,7 +11,7 @@ public import QS.Data.M152StaticM14664ScalingReduction
 
 namespace QS
 
-/-- static_M146_6.4_scaling.json static reduction from its checked weighted forms. All steps return the closing identity on the resulting state. -/
+/-- [58f63063] static_M146_6.4_scaling.json static reduction from its checked weighted forms. All steps return the closing identity on the resulting state. -/
 def M152StaticM14664ScalingReductionAccept : Prop := Cert.Data.M152StaticM14664ScalingReduction.replay = some true
 
 end QS

@@ -12,7 +12,7 @@ public import QS.Data.M164RAAtFive
 
 namespace QS
 
-/-- M164 G_cert step 5, RA at r=5 with a-degree 46 retained and the recorded positive content. The specialized polynomial is precisely the operand of the gcd test. -/
+/-- [0e11e0c0] M164 G_cert step 5, RA at r=5 with a-degree 46 retained and the recorded positive content. The specialized polynomial is precisely the operand of the gcd test. -/
 def M164RAAtFiveAccept : Prop := Cert.Data.M164RAAtFive.agrees = true
 
 end QS

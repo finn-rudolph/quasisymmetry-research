@@ -52,13 +52,13 @@ def vertex(pos,mods,transcript):
                Fraction(re.search(r"\[z\^5\] rU = \((.*?)\) k",block)[1]).denominator)
     h0=layer(F)
     quotient=(r0*ru-h0)/zpow
-    ids=[("V1 s0 restriction",[(one,layer(s0))]),
-         ("V1 s1 restriction",[(one,layer(s1)),(-z**3,g/(12*pos[1]*pos[2]))]),
+    assert not layer(s0)
+    assert layer(r0,order=6).subs({"k":0}) == f0
+    assert layer(ru,order=6).subs({"k":0}) == fu
+    ids=[("V1 s1 restriction",[(one,layer(s1)),(-z**3,g/(12*pos[1]*pos[2]))]),
          ("V2 boundary norm through z^12",[(one,h0),(-r0,ru),(zpow,quotient)]),
          ("V3 coefficients of r0 through order 5",[(one,layer(r0,zmax=5)),(-z**5,slope*k)]),
          ("V3 coefficients of rU through order 5",[(one,layer(ru,zmax=5)),(-z**5,slope*k)]),
-         ("V3 r0 at order 6 on k=0",[(one,layer(r0,order=6).subs({"k":0})),(-one,f0)]),
-         ("V3 rU at order 6 on k=0",[(one,layer(ru,order=6).subs({"k":0})),(-one,fu)]),
          ("V3 norm coefficient at z^10",[(one,layer(F,order=10)),(-slope*k,slope*k)]),
          ("V3 norm on k=0",[(one,h0.subs({"k":0})),(-z**12,prod)]),
          ("V3 product of printed factors",[(one,prod),(-f0,fu)])]
@@ -72,7 +72,7 @@ def vertex(pos,mods,transcript):
     D=ctx.constant(0)
     for j,(a,b) in rem.items():
         if j not in (1,2,4,7): continue
-        ids.append((f"V4 A{j}",[(one,layer(a,gk=True))]))
+        assert not layer(a,gk=True), j
         if j==1: continue
         ids.append((f"V4 B{j} multiple",[(one,layer(b,gk=True)),(ctx.constant(-coeff[j]),bs)]))
         D+=mult[j]*cache.cut(A*b-B*a,12)
@@ -87,7 +87,10 @@ def vertex(pos,mods,transcript):
     for label,terms in ids:
         assert not sum((a*b for a,b in terms),ctx.constant(0)),label
     mod="NZeroVertex"+"".join(map(str,pos))
-    write_sums(mods,mod,ids,ctx.names(),f"M165 verify.txt V1–V4 polynomial layers at {pos}")
+    assert len(ids)==13
+    write_sums(mods,mod,ids,ctx.names(),f"M165 verify.txt V1–V4 at {pos}, 13 polynomial relations "
+               "among the generator-extracted radial layers. The generator checks the vanishing s0 "
+               "and A layers and the two order-six factors")
 
 
 def main():

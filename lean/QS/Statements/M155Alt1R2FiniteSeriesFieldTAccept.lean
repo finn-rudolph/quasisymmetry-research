@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R2FiniteSeries
 
 namespace QS
 
-/-- alt1_R2_finite.json field equation for t. The frozen checker verifies the stated coefficient window. -/
+/-- [c398917b] alt1_R2_finite.json field equation for t. The frozen checker verifies the stated coefficient window. -/
 def M155Alt1R2FiniteSeriesFieldTAccept : Prop :=
   Cert.Place.checkField .curve Cert.Data.M155Alt1R2FiniteSeries.tField (some 5) = true
 

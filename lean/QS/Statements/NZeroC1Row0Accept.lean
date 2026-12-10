@@ -8,16 +8,20 @@ module
 -- sha256 swarm/X89/generators.py 27c2f76061cacbbacc73b152c717c3853066262f8568776d1c7edd3600e0eb5d
 -- sha256 swarm/X88/review/own.py ff395c8f2967ec61463b1f9ec384e674cc5d980fb4c362692a7e103a645a98c4
 -- sha256 swarm/M146/attach/rows/field.txt 6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a
+-- sha256 lean/QS/Data/TStar4.lean 6c21b94fee4b9b0a46c368689959f02afdfe53eb196bb5fa90a426ad64882773
 
 public import QS.Data.NZeroC1Group0
+public import QS.Defs.CertTableAtOne
+public import QS.Defs.TStarSystem
 
 @[expose] public section
 
 namespace QS
 open Cert Cert.Data.NZeroC1
 
-/-- M160 C1 row 0, L4_H03 at derivative order 0 and dl=1. The stored row passes the frozen checker. -/
+/-- [fa81b4a3] M160 C1 row 0, L4_H03 at derivative order 0 and dl=1. The frozen X91 seed gives this row and its scale. -/
 def NZeroC1Row0Accept : Prop :=
-  checkTable x91Alph bias 1 table0 row0 = true
+  (den0 : ℚ) * (TStar.rowTable 0).scale = 1 ∧
+  checkTableAtOne x91Alph bias 1 (TStar.rowTable 0) 7 row0 = true
 
 end QS

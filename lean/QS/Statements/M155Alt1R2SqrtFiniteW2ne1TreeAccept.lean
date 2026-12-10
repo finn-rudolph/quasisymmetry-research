@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R2SqrtFiniteW2ne1Tree
 
 namespace QS
 
-/-- alt1_R2_sqrt_finite_W2ne1.json. The full finite tree closes on the stored series coefficients. -/
+/-- [c398917b] alt1_R2_sqrt_finite_W2ne1.json. The full finite tree closes on the stored series coefficients. -/
 def M155Alt1R2SqrtFiniteW2ne1TreeAccept : Prop := Cert.Branch.check Cert.Data.M155Alt1R2SqrtFiniteW2ne1Tree.cert = true
 
 end QS

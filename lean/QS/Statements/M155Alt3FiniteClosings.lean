@@ -16,7 +16,7 @@ public import QS.Data.M155Alt3FiniteClosing4
 
 namespace QS
 
-/-- swarm/M155/cert/alt3_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
+/-- [c398917b] swarm/M155/cert/alt3_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
 def M155Alt3FiniteClosings : Prop :=
   Cert.Branch.check Cert.Data.M155Alt3FiniteClosing0.cert = true ∧
   Cert.Branch.check Cert.Data.M155Alt3FiniteClosing1.cert = true ∧

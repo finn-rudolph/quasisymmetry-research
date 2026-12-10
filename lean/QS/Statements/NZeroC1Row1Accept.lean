@@ -16,7 +16,7 @@ public import QS.Data.NZeroC1Group0
 namespace QS
 open Cert Cert.Data.NZeroC1
 
-/-- M160 C1 row 1, L4_H03 at derivative order 1 and dl=1. The stored row passes the frozen checker. -/
+/-- [fa81b4a3] M160 C1 row 1, L4_H03 at derivative order 1 and dl=1. The stored row passes the frozen checker. -/
 def NZeroC1Row1Accept : Prop :=
   noCarry (orAll log0) (orAll row0) = true ∧
   checkDeriv bias 1 components (shiftP den1 0 row0)

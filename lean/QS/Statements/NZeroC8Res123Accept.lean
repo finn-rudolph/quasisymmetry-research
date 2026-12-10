@@ -9,7 +9,7 @@ public import QS.Data.NZeroC8Res123
 
 namespace QS
 
-/-- X89 collision_certificate.txt, M165 C8 at (1,2,3). The frozen checker accepts the eliminant on its full degree grid. -/
+/-- [fa81b4a3] X89 collision_certificate.txt, M165 C8 at (1,2,3). The frozen checker accepts the eliminant on its full degree grid. -/
 def NZeroC8Res123Accept : Prop :=
   Cert.resHead Cert.Data.NZeroC8Res123.cert = true ∧ ∀ w ∈ Cert.resPoints Cert.Data.NZeroC8Res123.cert, Cert.resAt Cert.Data.NZeroC8Res123.cert w = true
 

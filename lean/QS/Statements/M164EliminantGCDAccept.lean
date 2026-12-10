@@ -12,8 +12,10 @@ public import QS.Data.M164EliminantGCD
 
 namespace QS
 
-/-- M164 G_cert step 5, gcd of RA(5,a) and RB(5,a). The frozen gcd checks accept. -/
+/-- [0e11e0c0] M164 G_cert step 5, gcd of RA(5,a) and RB(5,a). The frozen gcd checks accept. -/
 def M164EliminantGCDAccept : Prop :=
-  Cert.coprimeCheck Cert.Data.M164EliminantGCD.cert0 = true
+  Cert.coprimeCheck Cert.Data.M164EliminantGCD.cert0 = true ∧
+  Cert.Data.M164EliminantGCD.cert0.G1 = [1] ∧
+  Cert.Data.M164EliminantGCD.cert0.G2 = [1]
 
 end QS

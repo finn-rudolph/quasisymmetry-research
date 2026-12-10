@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R2FiniteSeriesR6H31
 
 namespace QS
 
-/-- alt1_R2_finite.json, R6_H31 coefficients from 0 to 3. The frozen checker verifies the stated coefficient window. -/
+/-- [c398917b] alt1_R2_finite.json, R6_H31 coefficients from 0 to 3. The frozen checker verifies the stated coefficient window. -/
 def M155Alt1R2FiniteSeriesR6H31Accept : Prop :=
   Cert.Place.checkSeries .curve Cert.Data.M155Alt1R2FiniteSeriesR6H31.cert = true
 

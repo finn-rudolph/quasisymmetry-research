@@ -12,6 +12,6 @@ namespace QS
 
 private theorem factor0 : Cert.coprimeCheck Cert.Data.M164EliminantGCD.cert0 = true := by decide +kernel
 
-public theorem M164EliminantGCDAccept.proof : M164EliminantGCDAccept := factor0
+public theorem M164EliminantGCDAccept.proof : M164EliminantGCDAccept := ⟨factor0, rfl, rfl⟩
 
 end QS

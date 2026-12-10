@@ -12,7 +12,7 @@ public import QS.Data.M152Elimr1
 
 namespace QS
 
-/-- M152/curve_ii_full root/x0=1/W0=0 step r1. The frozen checker accepts the eliminant on its full degree grid. -/
+/-- [c398917b] M152/curve_ii_full root/x0=1/W0=0 step r1. The frozen checker accepts the eliminant on its full degree grid. -/
 def M152Elimr1Accept : Prop :=
   Cert.resHead Cert.Data.M152Elimr1.cert = true ∧ ∀ w ∈ Cert.resPoints Cert.Data.M152Elimr1.cert, Cert.resAt Cert.Data.M152Elimr1.cert w = true
 

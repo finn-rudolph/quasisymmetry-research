@@ -12,7 +12,7 @@ public import QS.Data.M152ElimgStep0
 
 namespace QS
 
-/-- M152/curve_ii_full root/x0=1/W0=0 step g. The frozen gcd checks accept. -/
+/-- [c398917b] M152/curve_ii_full root/x0=1/W0=0 step g. The frozen gcd checks accept. -/
 def M152ElimgStep0Accept : Prop :=
   Cert.coprimeCheck Cert.Data.M152ElimgStep0.cert0 = true
 

@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R43SqrtFiniteTree
 
 namespace QS
 
-/-- alt1_R4_3_sqrt_finite.json. The full finite tree closes on the stored series coefficients. -/
+/-- [c398917b] alt1_R4_3_sqrt_finite.json. The full finite tree closes on the stored series coefficients. -/
 def M155Alt1R43SqrtFiniteTreeAccept : Prop := Cert.Branch.check Cert.Data.M155Alt1R43SqrtFiniteTree.cert = true
 
 end QS

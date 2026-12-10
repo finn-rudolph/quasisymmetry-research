@@ -11,7 +11,7 @@ public import QS.Data.M152StaticM14664ScalingClosing0
 
 namespace QS
 
-/-- swarm/M152/cert/static_M146_6.4_scaling.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
+/-- [58f63063] swarm/M152/cert/static_M146_6.4_scaling.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
 def M152StaticM14664ScalingClosings : Prop :=
   Cert.Branch.check Cert.Data.M152StaticM14664ScalingClosing0.cert = true
 

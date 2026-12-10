@@ -12,7 +12,7 @@ public import QS.Data.M155ElimGdStep0
 
 namespace QS
 
-/-- M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Gd. The frozen gcd checks accept. -/
+/-- [c398917b] M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Gd. The frozen gcd checks accept. -/
 def M155ElimGdStep0Accept : Prop :=
   Cert.coprimeCheck Cert.Data.M155ElimGdStep0.cert0 = true
 

@@ -10,6 +10,26 @@ from stored_io import ROOT, Modules
 from stored_elim import primitive
 from cert_elim_det import zlit
 
+def line_at_five(mods,name,q,index):
+    """Use step 4's packed numerator and the actual specialized gcd operand."""
+    from stored_series import packed
+    den,_=packed(q)
+    degree=int(q.degrees()[1])
+    specialized=(den*q).subs({"r":5})
+    content,_=primitive(specialized,["v"])
+    assert int(specialized.degrees()[1])==degree and content.denominator==1 and content>0
+    mod="M164"+name.upper()+"AtFive"
+    st=mod+"Accept"
+    label=(f"M164 G_cert step 4, {name} at r=5 retains v-degree {degree} "
+           "and is a positive multiple of the corresponding gcd operand")
+    cond=(f"Cert.lineAtFive Cert.Data.M164LineDivision.{name} {degree} {content.numerator} "
+          f"Cert.Data.M164LineGCD.cert0.P{index} = true")
+    mods.write("Statements",st,["QS.Defs.CertLineSpecialize","QS.Data.M164LineDivision","QS.Data.M164LineGCD"],
+               "@[expose] public section\n\nnamespace QS\n\n"
+               f"/-- {label}. -/\ndef {st} : Prop :=\n  {cond}\n\nend QS",f"`QS.{st}`",label)
+    mods.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
+               f"  unfold {st}\n  decide +kernel\n\nend QS","","")
+
 def main():
     sys.path.insert(0,str(ROOT/"swarm/M164/cert"))
     from polyparse import parse

@@ -17,7 +17,7 @@ public import QS.Data.NZeroVertex135
 
 namespace QS
 
-/-- M165 verify.txt V1–V4 polynomial layers at (1, 3, 5). All listed polynomial sums vanish. -/
+/-- [fa81b4a3] M165 verify.txt V1–V4 at (1, 3, 5), 13 polynomial relations among the generator-extracted radial layers. The generator checks the vanishing s0 and A layers and the two order-six factors. All listed polynomial sums vanish. -/
 def NZeroVertex135Accept : Prop :=
   Cert.checkSum Cert.Data.NZeroVertex135.sum0 = true ∧
   Cert.checkSum Cert.Data.NZeroVertex135.sum1 = true ∧
@@ -31,13 +31,6 @@ def NZeroVertex135Accept : Prop :=
   Cert.checkSum Cert.Data.NZeroVertex135.sum9 = true ∧
   Cert.checkSum Cert.Data.NZeroVertex135.sum10 = true ∧
   Cert.checkSum Cert.Data.NZeroVertex135.sum11 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum12 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum13 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum14 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum15 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum16 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum17 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum18 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex135.sum19 = true
+  Cert.checkSum Cert.Data.NZeroVertex135.sum12 = true
 
 end QS

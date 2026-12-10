@@ -8,15 +8,40 @@ import argparse
 import json
 import math
 import sys
+from collections import Counter
 
 from certfmt import encode, lean_poly
 from stored_closings import ratio
 from stored_io import Modules, ROOT, ls
 
 
-def write_sums(mods, mod, identities, alphabet, source):
+def packed(f):
+    return encode({e:ratio(c) for e,c in f.terms()}, depth=0)
+
+
+def reject_vacuous(label, pairs):
+    live = [(a,b) for a,b in pairs if a and b]
+    if len(live) < 2:
+        raise ValueError(f"{label}: fewer than two nonzero products")
+    balance=Counter()
+    for pair in live:
+        sign=1
+        factors=[]
+        for terms in pair:
+            s=1 if terms[0][0]>0 else -1
+            sign*=s
+            positive=tuple((n*s,m) for n,m in terms)
+            if positive!=((1,0),):
+                factors.append(positive)
+        balance[tuple(sorted(factors))]+=sign
+    if not any(balance.values()):
+        raise ValueError(f"{label}: the signed products cancel symbolically")
+
+
+def write_sums(mods, mod, identities, alphabet, source, *, imports=(), borrowed=None,
+               aliases=None, checks=()):
     """Each original pair (a,b) represents a*b. Clear a common denominator per identity."""
-    poly_names = {}
+    poly_names = dict(borrowed or {})
     decls = []
     def named(p):
         key = tuple(p)
@@ -25,25 +50,26 @@ def write_sums(mods, mod, identities, alphabet, source):
             poly_names[key] = n
             decls.append(lean_poly(n, p))
         return poly_names[key]
-    def terms(f):
-        return encode({e:ratio(c) for e,c in f.terms()}, depth=0)
     names = []
     for i, (label, products) in enumerate(identities):
-        # An identically zero input polynomial is a legitimate summand. An empty list is
-        # not sufficient to document an identity, so always retain the original products.
-        encoded = [(terms(a), terms(b)) for a,b in products]
+        encoded = [(packed(a), packed(b)) for a,b in products]
         den = math.lcm(*(d*e for (d,_),(e,_) in encoded))
-        pairs = [(named([(c*(den//(d*e)),m) for c,m in a]), named(b)) for (d,a),(e,b) in encoded]
+        cleared = [([(c*(den//(d*e)),m) for c,m in a], b) for (d,a),(e,b) in encoded]
+        reject_vacuous(f"{mod} {label}", cleared)
+        pairs = [(named(a),named(b)) for a,b in cleared]
         n = "sum"+str(i)
         names.append(n)
         decls.append(f"-- {label}\ndef {n} : List (CPoly × CPoly) := {ls('('+a+', '+b+')' for a,b in pairs)}")
     ns = "QS.Cert.Data."+mod
+    for alias,f in (aliases or {}).items():
+        n = poly_names[tuple(packed(f)[1])]
+        decls.append(f"def {alias} : CPoly := {n}")
     hd = (f"@[expose] public section\n\nnamespace {ns}\n\nnoncomputable section\n\n"
           f"-- Variables in base-256 digit order: {', '.join(alphabet)}.\n\n")
     end = "\n\nend\n\nend "+ns
-    mods.write("Data",mod,["QS.Defs.CertCheck"],hd+"\n\n".join(decls)+end, f"`{ns}.sum0` and subsequent sums",source)
+    mods.write("Data",mod,["QS.Defs.CertCheck", *imports],hd+"\n\n".join(decls)+end, f"`{ns}.sum0` and subsequent sums",source)
     st = mod + "Accept"
-    conds = [f"Cert.checkSum Cert.Data.{mod}.{s} = true" for s in names]
+    conds = [f"Cert.checkSum Cert.Data.{mod}.{s} = true" for s in names] + list(checks)
     mods.write("Statements",st,["QS.Data."+mod],"@[expose] public section\n\nnamespace QS\n\n"
                f"/-- {source}. All listed polynomial sums vanish. -/\ndef {st} : Prop :=\n  "+
                " ∧\n  ".join(conds)+"\n\nend QS",f"`QS.{st}`",source)
@@ -52,6 +78,7 @@ def write_sums(mods, mod, identities, alphabet, source):
         f"private theorem sum{i} : {c} := by decide +kernel" for i,c in enumerate(conds))+
         f"\n\npublic theorem {st}.proof : {st} := {pf}\n\nend QS","","")
     print(mod, len(conds), flush=True)
+    return {k:(v if "." in v else f"{ns}.{v}") for k,v in poly_names.items()}
 
 
 def boundary():
@@ -68,8 +95,12 @@ def boundary():
         pairs = [(RG.from_dict({tuple(row[1:-1]):row[-1] for row in rel if row[0]==j}), b[j]) for j in indices]
         assert sum((a*f for a,f in pairs), RG.constant(0)) == 0
         ids.append((f"C2 lift {i}, row indices {indices}", pairs))
-    write_sums(mods,"NZeroC2Lifts",ids,RG.names(),"M160 n0/lifts9.json, all five nine-row boundary syzygies")
+    refs=write_sums(mods,"NZeroC2Lifts",ids,RG.names(),"M160 n0/lifts9.json, all five nine-row boundary syzygies")
     mods.register()
+    from stored_lift_ties import emit
+    for pos in ((1,3,5),(1,2,3)):
+        _,state=sources(pos)
+        emit(pos,b,state,syz,ids,refs)
 
 
 def axis():
@@ -130,14 +161,17 @@ def centre():
     u,v,z,r = CTX.gens()
     zero,one = CTX.constant(0),CTX.constant(1)
     w = v*v-4*r*v+2*(r*r+1)
-    sub = [r*v,v,(4*r*r+2)*v-2*r*(r*r+1),r]
+    Z = (4*r*r+2)*v-2*r*(r*r+1)
+    sub = [r*v,v,Z,r]
     conics = []
     for k,p in P.items():
         f = p.compose(*sub)
         q,rem = divmod(f,w)
         assert not rem
-        conics.append((k,[(one,f),(-q,w)]))
-    write_sums(mods,"M164ConicRows",conics,CTX.names(),"M164 G_cert step 1, eight row restrictions to the conic")
+        pz = p.compose(u,v,Z,r)
+        cz,cu = (p-pz)/(z-Z),(pz-f)/(u-r*v)
+        conics.append((k,[(one,p),(-q,w),(-cz,z-Z),(-cu,u-r*v)]))
+    write_sums(mods,"M164ConicRows",conics,CTX.names(),"M164 G_cert step 1, each of the eight census rows belongs to (w, z-Z, u-rv)")
     def coeff(f,j):
         return CTX.from_dict({(e[0],e[1],0,e[3]):c for e,c in f.terms() if e[2]==j})
     H = P["H30"]
@@ -154,12 +188,14 @@ def centre():
         A,B = coeff(rem,1),coeff(rem,0)
         q = (f-rem)/H
         parts[k] = A,B
-        divs.append((k, [(alpha**d,P[k]),(-q,H),(-A,z),(-one,B)]))
+        # Place A30 on the right so its numerator is directly available to step 4.
+        linear=(-z,A) if k=="W30" else (-A,z)
+        divs.append((k, [(alpha**d,P[k]),(-q,H),linear,(-one,B)]))
     fac=(r*r-1)**3*(r*v-u)
     a,b = parts["W31"]
     ap,bp=a/fac,b/fac
     divs.extend([("Q31 coefficient of z",[(one,a),(-fac,ap)]),("Q31 constant coefficient",[(one,b),(-fac,bp)])])
-    write_sums(mods,"M164RowDivision",divs,CTX.names(),"M164 G_cert step 2, pseudo-remainders in z and Q31 factors")
+    row_refs=write_sums(mods,"M164RowDivision",divs,CTX.names(),"M164 G_cert step 2, pseudo-remainders in z and Q31 factors")
     norms, ids = {}, []
     for k,(A,B) in [("N30",parts["W30"]),("N41",parts["H41"]),("N31",(ap,bp))]:
         L = A*z+B
@@ -169,17 +205,37 @@ def centre():
     a41,b41=parts["H41"]
     M=ap*b41-a41*bp
     ids.append(("M31_41",[(one,M),(-ap,a41*z+b41),(a41,ap*z+bp)]))
-    write_sums(mods,"M164Norms",ids,CTX.names(),"M164 G_cert step 3, three norm identities and M31_41")
-    per_line, qs = [], []
+    norm_refs=write_sums(mods,"M164Norms",ids,CTX.names(),"M164 G_cert step 3, three norm identities and M31_41")
+    per_line, qs = [], {}
     for k in ["N30","N41"]:
         f = norms[k].compose(r*v,v,z,r)
         q,rem = divmod(f,w)
         assert not rem
-        per_line.append((k,[(one,f),(-q,w)]))
-        qs.append(q.subs({"r":5}))
-    write_sums(mods,"M164LineDivision",per_line,CTX.names(),"M164 G_cert step 4, divisibility by w on u = rv")
+        per_line.append((k,[(one,norms[k]),(-w,q),(-(norms[k]-f)/(u-r*v),u-r*v)]))
+        qs[k.replace("N","q")]=q
+    borrowed={key:norm_refs[key] for p in (norms["N30"],norms["N41"]) if (key:=tuple(packed(p)[1]))}
+    write_sums(mods,"M164LineDivision",per_line,CTX.names(),"M164 G_cert step 4, step 3 norms in (w, u-rv) with quotients q30 and q41 on the line",
+               imports=["QS.Data.M164Norms"],borrowed=borrowed,aliases=qs)
+    A=parts["W30"][0]
+    on_line=A.compose(r*v,v,z,r)
+    aq,rem=divmod(on_line,w)
+    ar=tuple(packed(A)[1])
+    assert rem and rem.degrees()[1] < 2
+    rem_ref="Cert.Data.M164A30Remainder.remainder"
+    write_sums(mods,"M164A30Remainder",
+               [("A30 on u=rv",[(one,A),(-aq,w),(-(A-on_line)/(u-r*v),u-r*v),(-one,rem)])],
+               CTX.names(),"M164 G_cert step 4, the remainder of A30(rv,v) modulo the monic quadratic w is nonzero",
+               imports=["QS.Data.M164RowDivision","QS.Defs.CertBranchPoly"],borrowed={ar:row_refs[ar]},
+               aliases={"remainder":rem},
+               checks=[f"{rem_ref} ≠ []",f"Cert.Branch.inScope 4 {rem_ref} = true",
+                       f"Cert.Branch.degreeAt 1 {rem_ref} < 2",
+                       f"Cert.Branch.degreeAt 0 {rem_ref} = 0",
+                       f"Cert.Branch.degreeAt 2 {rem_ref} = 0"])
     from stored_elim import run_gcd
-    run_gcd(mods,"M164LineGCD", qs, "M164 G_cert step 4, residual quotients at r=5")
+    run_gcd(mods,"M164LineGCD", [q.subs({"r":5}) for q in qs.values()], "M164 G_cert step 4, residual quotients at r=5")
+    from stored_specialize import line_at_five
+    for i,(name,q) in enumerate(qs.items(),1):
+        line_at_five(mods,name,q,i)
     mods.register()
 
 

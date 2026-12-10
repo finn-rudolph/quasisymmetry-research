@@ -25,7 +25,7 @@ public import QS.Data.M155ClearingR4H13
 
 namespace QS
 
-/-- M155 R4_H13, R4_H13, clearing powers [0, 0, 1] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
+/-- [c398917b] M155 R4_H13, R4_H13, clearing powers [0, 0, 1] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
 def M155ClearingR4H13Accept : Prop :=
   Cert.Place.checkClearing Cert.Data.M155ClearingR4H13.cert = true
 

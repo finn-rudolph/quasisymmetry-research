@@ -12,7 +12,7 @@ public import QS.Data.M152CurveIiFullSeriesR3H04
 
 namespace QS
 
-/-- curve_ii_full.json, R3_H04 coefficients from -2 to 5. The frozen checker verifies the stated coefficient window. -/
+/-- [c398917b] curve_ii_full.json, R3_H04 coefficients from -2 to 5. The frozen checker verifies the stated coefficient window. -/
 def M152CurveIiFullSeriesR3H04Accept : Prop :=
   Cert.Place.checkSeries .curve Cert.Data.M152CurveIiFullSeriesR3H04.cert = true
 

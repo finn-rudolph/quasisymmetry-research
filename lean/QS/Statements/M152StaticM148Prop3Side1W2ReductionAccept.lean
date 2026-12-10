@@ -12,7 +12,9 @@ public import QS.Data.M152StaticM148Prop3Side1W2Reduction
 
 namespace QS
 
-/-- static_M148_prop3_side1_w2.json static reduction from its checked weighted forms. All steps return the closing identity on the resulting state. -/
-def M152StaticM148Prop3Side1W2ReductionAccept : Prop := Cert.Data.M152StaticM148Prop3Side1W2Reduction.replay = some true
+/-- [5d4db2d5] static_M148_prop3_side1_w2.json static reduction from its checked weighted forms. The homogeneous target passes the branch checker at the root and gives the printed target at a=1. -/
+def M152StaticM148Prop3Side1W2ReductionAccept : Prop :=
+  Cert.Branch.check Cert.Data.M152StaticM148Prop3Side1W2Reduction.cert = true ∧
+  Cert.Branch.atOne 1 Cert.Data.M152StaticM148Prop3Side1W2Reduction.rootTarget = Cert.Data.M152StaticM148Prop3Side1W2Reduction.target
 
 end QS

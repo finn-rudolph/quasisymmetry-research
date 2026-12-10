@@ -25,7 +25,7 @@ public import QS.Data.M155ClearingCv
 
 namespace QS
 
-/-- M155 Cv, D(v) - D_v, clearing powers [1, 1, 1] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
+/-- [c398917b] M155 Cv, D(v) - D_v, clearing powers [1, 1, 1] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
 def M155ClearingCvAccept : Prop :=
   Cert.Place.checkClearing Cert.Data.M155ClearingCv.cert = true
 

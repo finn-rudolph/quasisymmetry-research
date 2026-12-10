@@ -16,7 +16,7 @@ public import QS.Data.NZeroC2Lifts
 
 namespace QS
 
-/-- M160 n0/lifts9.json, all five nine-row boundary syzygies. All listed polynomial sums vanish. -/
+/-- [fa81b4a3] M160 n0/lifts9.json, all five nine-row boundary syzygies. All listed polynomial sums vanish. -/
 def NZeroC2LiftsAccept : Prop :=
   Cert.checkSum Cert.Data.NZeroC2Lifts.sum0 = true ∧
   Cert.checkSum Cert.Data.NZeroC2Lifts.sum1 = true ∧

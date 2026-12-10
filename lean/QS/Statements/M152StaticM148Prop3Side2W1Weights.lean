@@ -14,7 +14,7 @@ public import QS.Data.M152StaticM148Prop3Side2W1WeightsX
 
 namespace QS
 
-/-- static_M148_prop3_side2_w1.json. Each substituted residual has the listed highest-weight component. -/
+/-- [5d4db2d5] static_M148_prop3_side2_w1.json. Each substituted residual has the listed highest-weight component. -/
 def M152StaticM148Prop3Side2W1Weights : Prop :=
   Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop3Side2W1WeightsL0.cert = true ∧
   Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop3Side2W1WeightsL1.cert = true ∧

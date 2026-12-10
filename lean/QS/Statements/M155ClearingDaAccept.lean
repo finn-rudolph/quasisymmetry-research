@@ -25,7 +25,7 @@ public import QS.Data.M155ClearingDa
 
 namespace QS
 
-/-- M155 Da, D(a) - D_a, clearing powers [0, 0, 0] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
+/-- [c398917b] M155 Da, D(a) - D_a, clearing powers [0, 0, 0] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
 def M155ClearingDaAccept : Prop :=
   Cert.Place.checkClearing Cert.Data.M155ClearingDa.cert = true
 

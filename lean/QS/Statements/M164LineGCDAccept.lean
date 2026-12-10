@@ -8,13 +8,21 @@ module
 -- sha256 swarm/M164/cert/phi.txt 0aa08ac6760611369092c7d7ee86304e4a659dda6160d91b1145259a15452130
 
 public import QS.Data.M164LineGCD
+public import QS.Statements.M164Q30AtFiveAccept
+public import QS.Statements.M164Q41AtFiveAccept
+public import QS.Statements.M164A30RemainderAccept
 
 @[expose] public section
 
 namespace QS
 
-/-- M164 G_cert step 4, residual quotients at r=5. The frozen gcd checks accept. -/
+/-- [0e11e0c0] M164 G_cert step 4, residual quotients at r=5. The frozen gcd checks accept. -/
 def M164LineGCDAccept : Prop :=
-  Cert.coprimeCheck Cert.Data.M164LineGCD.cert0 = true
+  Cert.coprimeCheck Cert.Data.M164LineGCD.cert0 = true ∧
+  Cert.Data.M164LineGCD.cert0.G1 = [1] ∧
+  Cert.Data.M164LineGCD.cert0.G2 = [1] ∧
+  M164Q30AtFiveAccept ∧
+  M164Q41AtFiveAccept ∧
+  M164A30RemainderAccept
 
 end QS

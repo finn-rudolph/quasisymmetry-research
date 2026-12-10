@@ -10,7 +10,7 @@ public import QS.Data.M152DivideRUY3PY45
 
 namespace QS
 
-/-- M152 curve_ii_full, RUY3PY45 divided by W0^7 on W0 nonzero. The subsequent gcd operand is the full quotient of the checked primitive eliminant. -/
+/-- [c398917b] M152 curve_ii_full, RUY3PY45 divided by W0^7 on W0 nonzero. The subsequent gcd operand is the full quotient of the checked primitive eliminant. -/
 def M152DivideRUY3PY45Accept : Prop := Cert.Data.M152DivideRUY3PY45.witness.any Cert.coprimeCheck = true
 
 end QS

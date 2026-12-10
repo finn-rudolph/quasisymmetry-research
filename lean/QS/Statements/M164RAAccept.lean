@@ -12,7 +12,7 @@ public import QS.Data.M164RA
 
 namespace QS
 
-/-- M164 G_cert step 5, generic RA (u denotes a). The frozen checker accepts the eliminant on its full degree grid. -/
+/-- [0e11e0c0] M164 G_cert step 5, generic RA (u denotes a). The frozen checker accepts the eliminant on its full degree grid. -/
 def M164RAAccept : Prop :=
   Cert.resHead Cert.Data.M164RA.cert = true ∧ ∀ w ∈ Cert.resPoints Cert.Data.M164RA.cert, Cert.resAt Cert.Data.M164RA.cert w = true
 

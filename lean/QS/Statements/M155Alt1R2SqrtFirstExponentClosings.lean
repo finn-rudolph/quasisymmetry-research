@@ -14,7 +14,7 @@ public import QS.Data.M155Alt1R2SqrtFirstExponentClosing2
 
 namespace QS
 
-/-- swarm/M155/cert/alt1_R2_sqrt_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
+/-- [c398917b] swarm/M155/cert/alt1_R2_sqrt_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
 def M155Alt1R2SqrtFirstExponentClosings : Prop :=
   Cert.Branch.check Cert.Data.M155Alt1R2SqrtFirstExponentClosing0.cert = true ∧
   Cert.Branch.check Cert.Data.M155Alt1R2SqrtFirstExponentClosing1.cert = true ∧

@@ -11,7 +11,7 @@ public import QS.Data.M152StaticM148Prop2Reduction
 
 namespace QS
 
-/-- static_M148_prop2.json static reduction from its checked weighted forms. All steps return the closing identity on the resulting state. -/
+/-- [5d4db2d5] static_M148_prop2.json static reduction from its checked weighted forms. All steps return the closing identity on the resulting state. -/
 def M152StaticM148Prop2ReductionAccept : Prop := Cert.Data.M152StaticM148Prop2Reduction.replay = some true
 
 end QS

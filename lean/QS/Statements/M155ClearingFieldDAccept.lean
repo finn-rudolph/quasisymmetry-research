@@ -25,7 +25,7 @@ public import QS.Data.M155ClearingFieldD
 
 namespace QS
 
-/-- M155 FieldD, D(d) - D_d, clearing powers [0, 0, 0] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
+/-- [c398917b] M155 FieldD, D(d) - D_d, clearing powers [0, 0, 0] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
 def M155ClearingFieldDAccept : Prop :=
   Cert.Place.checkClearing Cert.Data.M155ClearingFieldD.cert = true
 

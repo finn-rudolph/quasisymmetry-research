@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R1FiniteDivisions
 
 namespace QS
 
-/-- alt1_R1_finite.json Divisions. All listed frozen polynomial checks accept. -/
+/-- [c398917b] alt1_R1_finite.json Divisions. All listed frozen polynomial checks accept. -/
 def M155Alt1R1FiniteDivisionsAccept : Prop :=
   Cert.Data.M155Alt1R1FiniteDivisions.step0 = true ∧
   Cert.Data.M155Alt1R1FiniteDivisions.step1 = true ∧

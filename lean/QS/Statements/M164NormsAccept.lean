@@ -13,7 +13,7 @@ public import QS.Data.M164Norms
 
 namespace QS
 
-/-- M164 G_cert step 3, three norm identities and M31_41. All listed polynomial sums vanish. -/
+/-- [0e11e0c0] M164 G_cert step 3, three norm identities and M31_41. All listed polynomial sums vanish. -/
 def M164NormsAccept : Prop :=
   Cert.checkSum Cert.Data.M164Norms.sum0 = true ∧
   Cert.checkSum Cert.Data.M164Norms.sum1 = true ∧

@@ -15,7 +15,7 @@ public import QS.Data.NZeroC7Axis
 
 namespace QS
 
-/-- M160 n0/axis9.py and verify9.txt, nine first-h remainders. All listed polynomial sums vanish. -/
+/-- [fa81b4a3] M160 n0/axis9.py and verify9.txt, nine first-h remainders. All listed polynomial sums vanish. -/
 def NZeroC7AxisAccept : Prop :=
   Cert.checkSum Cert.Data.NZeroC7Axis.sum0 = true ∧
   Cert.checkSum Cert.Data.NZeroC7Axis.sum1 = true ∧

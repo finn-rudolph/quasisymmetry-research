@@ -16,7 +16,7 @@ public import QS.Data.M152StaticM14664ScalingWeightsL7
 
 namespace QS
 
-/-- static_M146_6.4_scaling.json. Each substituted residual has the listed highest-weight component. -/
+/-- [58f63063] static_M146_6.4_scaling.json. Each substituted residual has the listed highest-weight component. -/
 def M152StaticM14664ScalingWeights : Prop :=
   Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL0.cert = true ∧
   Cert.Place.checkBlocks Cert.Data.M152StaticM14664ScalingWeightsL3.cert = true ∧

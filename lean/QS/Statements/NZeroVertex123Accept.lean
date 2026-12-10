@@ -17,7 +17,7 @@ public import QS.Data.NZeroVertex123
 
 namespace QS
 
-/-- M165 verify.txt V1–V4 polynomial layers at (1, 2, 3). All listed polynomial sums vanish. -/
+/-- [fa81b4a3] M165 verify.txt V1–V4 at (1, 2, 3), 13 polynomial relations among the generator-extracted radial layers. The generator checks the vanishing s0 and A layers and the two order-six factors. All listed polynomial sums vanish. -/
 def NZeroVertex123Accept : Prop :=
   Cert.checkSum Cert.Data.NZeroVertex123.sum0 = true ∧
   Cert.checkSum Cert.Data.NZeroVertex123.sum1 = true ∧
@@ -31,13 +31,6 @@ def NZeroVertex123Accept : Prop :=
   Cert.checkSum Cert.Data.NZeroVertex123.sum9 = true ∧
   Cert.checkSum Cert.Data.NZeroVertex123.sum10 = true ∧
   Cert.checkSum Cert.Data.NZeroVertex123.sum11 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum12 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum13 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum14 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum15 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum16 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum17 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum18 = true ∧
-  Cert.checkSum Cert.Data.NZeroVertex123.sum19 = true
+  Cert.checkSum Cert.Data.NZeroVertex123.sum12 = true
 
 end QS

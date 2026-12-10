@@ -69,13 +69,18 @@ def co0_0 : CPoly :=
 
 def co0 : CPoly := List.flatten [co0_0]
 
-def replay : Option Bool := do
-  let _ ← Branch.requireB (roots.all (Branch.inScope 26) && nonzero.all (fun h => Branch.inScope 26 h && !isNil h))
-  let st : Branch.State := ⟨26+nonzero.length, roots, nonzero.zipIdx 26, none⟩
-  let st ← Branch.applyStep st (.pivot 0 0 1 ⟨-16, [(1, 2), (2, 2), (3, 1), (4, 1)]⟩ pivotRhs)
-  let st ← Branch.applyStep st (.keep [1])
-  let st ← Branch.applyStep st (.normalize 1 0 [2, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -2, 0, 0, 0])
-  return Branch.checkTree (.identity 16 [(.eq 0, co0)]) { st with target := some target }
+def rootTarget_0 : CPoly :=
+  [(Int.ofNat (nat_lit 162), nat_lit 55341076667534017280),
+    (Int.negSucc (nat_lit 207), nat_lit 55341076667550794240),
+    (Int.negSucc (nat_lit 191), nat_lit 55341076667567571200),
+    (Int.negSucc (nat_lit 655), nat_lit 55341358142510792960),
+    (Int.negSucc (nat_lit 511), nat_lit 55341358142527569920)]
+
+def rootTarget : CPoly := List.flatten [rootTarget_0]
+
+def cert : Branch.Certificate :=
+  ⟨26, roots, nonzero, some rootTarget,
+    .step (.pivot 0 0 1 ⟨-16, [(1, 2), (2, 2), (3, 1), (4, 1)]⟩ pivotRhs) (.step (.keep [1]) (.step (.normalize 1 0 [2, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -2, 0, 0, 0]) (.identity 16 [(.eq 0, co0)])))⟩
 
 end
 

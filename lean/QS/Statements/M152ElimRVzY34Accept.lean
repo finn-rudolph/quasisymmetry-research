@@ -12,7 +12,7 @@ public import QS.Data.M152ElimRVzY34
 
 namespace QS
 
-/-- M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY34. The frozen checker accepts the eliminant on its full degree grid. -/
+/-- [c398917b] M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY34. The frozen checker accepts the eliminant on its full degree grid. -/
 def M152ElimRVzY34Accept : Prop :=
   Cert.resHead Cert.Data.M152ElimRVzY34.cert = true ∧ ∀ w ∈ Cert.resPoints Cert.Data.M152ElimRVzY34.cert, Cert.resAt Cert.Data.M152ElimRVzY34.cert w = true
 

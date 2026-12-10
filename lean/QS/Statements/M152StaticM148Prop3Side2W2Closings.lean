@@ -12,7 +12,7 @@ public import QS.Data.M152StaticM148Prop3Side2W2Closing0
 
 namespace QS
 
-/-- swarm/M152/cert/static_M148_prop3_side2_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
+/-- [5d4db2d5] swarm/M152/cert/static_M148_prop3_side2_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
 def M152StaticM148Prop3Side2W2Closings : Prop :=
   Cert.Branch.check Cert.Data.M152StaticM148Prop3Side2W2Closing0.cert = true
 

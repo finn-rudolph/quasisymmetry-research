@@ -25,7 +25,7 @@ public import QS.Data.M155ClearingR0Xi
 
 namespace QS
 
-/-- M155 R0_Xi, R0_Xi, clearing powers [0, 0, 0] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
+/-- [c398917b] M155 R0_Xi, R0_Xi, clearing powers [0, 0, 0] in (c,d,t) order. The transformed residual equals the recorded polynomial. -/
 def M155ClearingR0XiAccept : Prop :=
   Cert.Place.checkClearing Cert.Data.M155ClearingR0Xi.cert = true
 

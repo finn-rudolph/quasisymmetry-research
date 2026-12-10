@@ -12,7 +12,7 @@ public import QS.Data.M152CurveIiFullSeries
 
 namespace QS
 
-/-- curve_ii_full.json field equation for d. The frozen checker verifies the stated coefficient window. -/
+/-- [c398917b] curve_ii_full.json field equation for d. The frozen checker verifies the stated coefficient window. -/
 def M152CurveIiFullSeriesFieldDAccept : Prop :=
   Cert.Place.checkField .curve Cert.Data.M152CurveIiFullSeries.dField (some 6) = true
 

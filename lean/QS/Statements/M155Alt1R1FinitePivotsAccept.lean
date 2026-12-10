@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R1FinitePivots
 
 namespace QS
 
-/-- alt1_R1_finite.json Pivots. All listed frozen polynomial checks accept. -/
+/-- [c398917b] alt1_R1_finite.json Pivots. All listed frozen polynomial checks accept. -/
 def M155Alt1R1FinitePivotsAccept : Prop :=
   Cert.Data.M155Alt1R1FinitePivots.step0 = true ∧
   Cert.Data.M155Alt1R1FinitePivots.step1 = true ∧

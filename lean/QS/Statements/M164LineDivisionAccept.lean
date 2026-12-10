@@ -13,7 +13,7 @@ public import QS.Data.M164LineDivision
 
 namespace QS
 
-/-- M164 G_cert step 4, divisibility by w on u = rv. All listed polynomial sums vanish. -/
+/-- [0e11e0c0] M164 G_cert step 4, step 3 norms in (w, u-rv) with quotients q30 and q41 on the line. All listed polynomial sums vanish. -/
 def M164LineDivisionAccept : Prop :=
   Cert.checkSum Cert.Data.M164LineDivision.sum0 = true ∧
   Cert.checkSum Cert.Data.M164LineDivision.sum1 = true

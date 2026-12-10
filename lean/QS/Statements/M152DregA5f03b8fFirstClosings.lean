@@ -11,7 +11,7 @@ public import QS.Data.M152DregA5f03b8fFirstClosing0
 
 namespace QS
 
-/-- swarm/M152/cert/dreg_a5f03b8f_first.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
+/-- [a5f03b8f] swarm/M152/cert/dreg_a5f03b8f_first.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
 def M152DregA5f03b8fFirstClosings : Prop :=
   Cert.Branch.check Cert.Data.M152DregA5f03b8fFirstClosing0.cert = true
 

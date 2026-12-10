@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R1FiniteLinear
 
 namespace QS
 
-/-- alt1_R1_finite.json Linear. All listed frozen polynomial checks accept. -/
+/-- [c398917b] alt1_R1_finite.json Linear. All listed frozen polynomial checks accept. -/
 def M155Alt1R1FiniteLinearAccept : Prop :=
   Cert.Data.M155Alt1R1FiniteLinear.step0 = true ∧
   Cert.Data.M155Alt1R1FiniteLinear.step1 = true ∧

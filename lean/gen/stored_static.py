@@ -1,9 +1,8 @@
 """Replay M152's static algebraic reductions starting from the frozen weighted forms.
 
 SW_CORES=12-15 SW_MEM_GB=4 swarm/sw run X106 lean/gen/stored_static.py
-The identity target in Proposition 3 is stated *after* normalization at a=1. Install
-that target on the normalized state, as in the source; it is not homogeneous before
-normalization.
+Proposition 3 gives its printed identity on a=1. Lift it homogeneously and carry
+that target from the root through the pivot, keep and normalization.
 """
 import json
 import math
@@ -50,6 +49,8 @@ def emit(source):
     docs.append(f"def roots : List CPoly := {ls(roots)}\n\ndef nonzero : List CPoly := {ls(root_h)}")
     body=[f"  let _ ← Branch.requireB (roots.all (Branch.inScope {arity}) && nonzero.all (fun h => Branch.inScope {arity} h && !isNil h))",
           f"  let st : Branch.State := ⟨{arity}+nonzero.length, roots, nonzero.zipIdx {arity}, none⟩"]
+    steps=[]
+    normalization=None
     for st in data["steps"]:
         op=st["op"]
         if op in ("expect","drop_zero"): continue
@@ -62,7 +63,7 @@ def emit(source):
             [(powers,coeff)]=list(D.terms())
             assert coeff.q==1 and integral("pivotRhs",-rest)==1
             factors=[(hyps.index(name),int(p)) for name,p in zip(ck.vars,powers,strict=True) if p]
-            body.append(f"  let st ← Branch.applyStep st (.pivot {order.index(n)} {coord} 1 ⟨{coeff.p}, {ls(factors)}⟩ pivotRhs)")
+            steps.append(f".pivot {order.index(n)} {coord} 1 ⟨{coeff.p}, {ls(factors)}⟩ pivotRhs")
             order.remove(n)
             m=ck.poly(st.get("unit","1"))
             roc=rest/coeff
@@ -73,13 +74,14 @@ def emit(source):
             assert all(ck.poly(k).degrees()[coord]<=0 for k in hyps)
         elif op=="keep":
             kept=[n for n in order if n in st["eqs"]]
-            body.append(f"  let st ← Branch.applyStep st (.keep {ls(order.index(n) for n in kept)})")
+            steps.append(f".keep {ls(order.index(n) for n in kept)}")
             order=kept
         elif op=="normalize":
             n=st["var"]
             weights=st["weights"]
             ws=[weights.get(n,0) for n in ck.vars]+[-weights.get(k,0) for k in hyps]
-            body.append(f"  let st ← Branch.applyStep st (.normalize {ck.vars.index(n)} {hyps.index(n)} {ls(ws)})")
+            normalization=(ck.vars.index(n), ws)
+            steps.append(f".normalize {ck.vars.index(n)} {hyps.index(n)} {ls(ws)}")
             for k in order: eqs[k]=ck.substitute(eqs[k],n,ck.ctx.constant(1))
         elif op=="identity":
             target=ck.poly(st["target"])
@@ -96,19 +98,51 @@ def emit(source):
             for j,(k,a) in enumerate(pairs):
                 assert integral("co"+str(j),a*s)==1
                 refs.append(f"(.eq {k}, co{j})")
-            body.append(f"  return Branch.checkTree (.identity {s} {ls(refs)}) {{ st with target := some target }}")
+            leaf=f".identity {s} {ls(refs)}"
+            if normalization:
+                j,ws=normalization
+                weights=ws[:arity]
+                weighted=[(list(ex),sum(e*w for e,w in zip(ex,weights,strict=True)),c)
+                          for ex,c in target.terms()]
+                degree=max(d for ex,d,c in weighted)
+                assert weights[j]>0
+                lifted={}
+                for ex,d,c in weighted:
+                    assert ex[j]==0 and (degree-d)%weights[j]==0
+                    ex[j]=(degree-d)//weights[j]
+                    lifted[tuple(ex)]=c
+                root=ck.ctx.from_dict(lifted)
+                assert ck.substitute(root,ck.vars[j],ck.ctx.constant(1))==target
+                assert integral("rootTarget",root)==tden
+                tree=leaf
+                for op in reversed(steps):
+                    tree=f".step ({op}) ({tree})"
+                docs.append(f"def cert : Branch.Certificate :=\n  ⟨{arity}, roots, nonzero, some rootTarget,\n    {tree}⟩")
+            else:
+                assert not steps
+                body.append(f"  return Branch.checkTree ({leaf}) {{ st with target := some target }}")
         else: raise ValueError(op)
-    docs.append("def replay : Option Bool := do\n"+"\n".join(body))
+    if not normalization:
+        docs.append("def replay : Option Bool := do\n"+"\n".join(body))
     label=source.name+" static reduction from its checked weighted forms"
-    mods.write("Data",mod,imports,hd+"\n\n".join(docs)+"\n\nend\n\nend "+ns,f"`{ns}.replay`",label)
+    name="cert" if normalization else "replay"
+    mods.write("Data",mod,imports,hd+"\n\n".join(docs)+"\n\nend\n\nend "+ns,f"`{ns}.{name}`",label)
     st=mod+"Accept"
+    if normalization:
+        ref=f"Cert.Data.{mod}"
+        cond=(f"\n  Cert.Branch.check {ref}.cert = true ∧\n  "
+              f"Cert.Branch.atOne {j} {ref}.rootTarget = {ref}.target")
+        reading="The homogeneous target passes the branch checker at the root and gives the printed target at a=1."
+    else:
+        cond=f" Cert.Data.{mod}.replay = some true"
+        reading="All steps return the closing identity on the resulting state."
     mods.write("Statements",st,["QS.Data."+mod],"@[expose] public section\n\nnamespace QS\n\n"
-               f"/-- {label}. All steps return the closing identity on the resulting state. -/\n"
-               f"def {st} : Prop := Cert.Data.{mod}.replay = some true\n\nend QS",f"`QS.{st}`",label)
+               f"/-- {label}. {reading} -/\n"
+               f"def {st} : Prop :={cond}\n\nend QS",f"`QS.{st}`",label)
     mods.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
                f"  unfold {st}\n  decide +kernel\n\nend QS","","")
     mods.register()
-    print(mod,len(body),flush=True)
+    print(mod, len(steps), "branch steps", flush=True)
 
 
 if __name__=="__main__":

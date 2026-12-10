@@ -12,7 +12,7 @@ public import QS.Data.M155Alt3FirstExponentClosing0
 
 namespace QS
 
-/-- swarm/M155/cert/alt3_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
+/-- [c398917b] swarm/M155/cert/alt3_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
 def M155Alt3FirstExponentClosings : Prop :=
   Cert.Branch.check Cert.Data.M155Alt3FirstExponentClosing0.cert = true
 

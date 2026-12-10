@@ -1,4 +1,4 @@
-"""M160 C1: stored row hashes, three base word tables and six charged derivative checks.
+"""M160 C1: frozen X91 word tables at dl=1 and six charged derivative checks.
 
 SW_CORES=12-15 SW_MEM_GB=4 swarm/sw run X106 lean/gen/stored_rows.py
 The source fixes dl=1. The dl digit stays in the universal chart alphabet at exponent zero.
@@ -6,11 +6,11 @@ The derivative uses a common positive field denominator and one extra bias depth
 """
 import argparse
 import math
+import re
 from collections import defaultdict
 from fractions import Fraction
 
 import certfmt as cf
-from cert_a1 import table_lean
 from cert_place import ROWS, laurent
 from stored_c3 import SOURCES, generators, verify_rows
 from stored_closings import ratio
@@ -29,6 +29,9 @@ def main():
     paths=[p for p in SOURCES if any(s in p for s in ["verify9","C3.txt","res_L45","generators.py","own.py","common.py"])]
     paths+=["swarm/M146/attach/rows/field.txt"]
     mods=Modules(__file__,paths)
+    frozen="lean/QS/Data/TStar4.lean"
+    seed_mods=Modules(__file__,[*paths, frozen])
+    tables=(ROOT/frozen).read_text()
     names=laurent.ALL
     assert names==tuple(["t","c","d","a","u","v","e","dl",*generators.own.PROF])
     fields=laurent._read(ROWS/"field.txt",names)
@@ -72,11 +75,9 @@ def main():
                 chunks.append(ch)
             saved.append(f"def row{i} : CPoly := {ls(chunks)}.flatten\n\ndef den{i} : ℤ := {den}")
             if order==0:
-                table,tscale,_=table_lean(f"table{group}",poly,f"M160 C1 initial row {i} at dl=1")
-                assert tscale==den
-                part="NZeroC1Table"+str(group)
-                mods.write("Data",part,["QS.Defs.CertTable"],HD+table+END,f"`{NS}.table{group}`",source)
-                imports.append("QS.Data."+part)
+                seed=("R0_Xi","R1_W12","R2_W21")[group]
+                scale=re.search(rf"def {seed} : TermTable where\s+scale := (\d+) / (\d+)", tables)
+                assert scale and den * Fraction(*map(int,scale.groups())) == 1
         # dF times beta (a - 2c) times the original charge.
         co=defaultdict(Fraction)
         for v,mul in [("a",1),("c",-2)]:
@@ -91,21 +92,27 @@ def main():
         for order in range(3):
             i=3*group+order
             st=f"NZeroC1Row{i}Accept"
+            out=seed_mods if order==0 else mods
+            deps=["QS.Data."+mod]
             if order==0:
-                test=f"checkTable x91Alph bias 1 table{group} row{i} = true"
+                deps.extend(["QS.Defs.CertTableAtOne","QS.Defs.TStarSystem"])
+                test=(f"(den{i} : ℚ) * (TStar.rowTable {group}).scale = 1 ∧\n  "
+                      f"checkTableAtOne x91Alph bias 1 (TStar.rowTable {group}) 7 row{i} = true")
             else:
                 test=(f"noCarry (orAll log{group}) (orAll row{i-1}) = true ∧\n  "
                       f"checkDeriv bias {order} components (shiftP den{i} 0 row{i-1})\n    "
                       f"(addP (shiftP (den{i-1} * fieldDen) 0 row{i})\n"
                       f"      (negP (mulP (shiftP den{i} 0 log{group}) row{i-1}))) = true")
             label=f"M160 C1 row {i}, {source} at derivative order {order} and dl=1"
-            mods.write("Statements",st,["QS.Data."+mod],"@[expose] public section\n\nnamespace QS\n"
-                       f"open Cert Cert.Data.NZeroC1\n\n/-- {label}. The stored row passes the frozen checker. -/\n"
+            reading="The frozen X91 seed gives this row and its scale." if order==0 else "The stored row passes the frozen checker."
+            out.write("Statements",st,deps,"@[expose] public section\n\nnamespace QS\n"
+                       f"open Cert Cert.Data.NZeroC1\n\n/-- {label}. {reading} -/\n"
                        f"def {st} : Prop :=\n  {test}\n\nend QS", f"`QS.{st}`",label)
-            mods.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
+            out.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
                        f"  unfold {st}\n  decide +kernel\n\nend QS","","")
         print(group,source,charge,flush=True)
     mods.register()
+    seed_mods.register()
 
 
 if __name__=="__main__":

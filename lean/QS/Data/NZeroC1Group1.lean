@@ -11,7 +11,6 @@ module
 
 public import QS.Data.NZeroC1Field
 public import QS.Data.NZeroC1Row3Block0
-public import QS.Data.NZeroC1Table1
 public import QS.Data.NZeroC1Row4Block0
 public import QS.Data.NZeroC1Row4Block1
 public import QS.Data.NZeroC1Row4Block2

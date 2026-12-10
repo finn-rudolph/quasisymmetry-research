@@ -14,7 +14,7 @@ public import QS.Data.M152CurveIiAlt2Closing2
 
 namespace QS
 
-/-- swarm/M152/cert/curve_ii_alt2.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
+/-- [c398917b] swarm/M152/cert/curve_ii_alt2.json, terminal polynomial obligations. The frozen checker accepts every listed closing. -/
 def M152CurveIiAlt2Closings : Prop :=
   Cert.Branch.check Cert.Data.M152CurveIiAlt2Closing0.cert = true ∧
   Cert.Branch.check Cert.Data.M152CurveIiAlt2Closing1.cert = true ∧

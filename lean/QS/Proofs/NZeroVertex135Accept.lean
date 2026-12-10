@@ -41,20 +41,6 @@ private theorem sum11 : Cert.checkSum Cert.Data.NZeroVertex135.sum11 = true := b
 
 private theorem sum12 : Cert.checkSum Cert.Data.NZeroVertex135.sum12 = true := by decide +kernel
 
-private theorem sum13 : Cert.checkSum Cert.Data.NZeroVertex135.sum13 = true := by decide +kernel
-
-private theorem sum14 : Cert.checkSum Cert.Data.NZeroVertex135.sum14 = true := by decide +kernel
-
-private theorem sum15 : Cert.checkSum Cert.Data.NZeroVertex135.sum15 = true := by decide +kernel
-
-private theorem sum16 : Cert.checkSum Cert.Data.NZeroVertex135.sum16 = true := by decide +kernel
-
-private theorem sum17 : Cert.checkSum Cert.Data.NZeroVertex135.sum17 = true := by decide +kernel
-
-private theorem sum18 : Cert.checkSum Cert.Data.NZeroVertex135.sum18 = true := by decide +kernel
-
-private theorem sum19 : Cert.checkSum Cert.Data.NZeroVertex135.sum19 = true := by decide +kernel
-
-public theorem NZeroVertex135Accept.proof : NZeroVertex135Accept := ⟨sum0, sum1, sum2, sum3, sum4, sum5, sum6, sum7, sum8, sum9, sum10, sum11, sum12, sum13, sum14, sum15, sum16, sum17, sum18, sum19⟩
+public theorem NZeroVertex135Accept.proof : NZeroVertex135Accept := ⟨sum0, sum1, sum2, sum3, sum4, sum5, sum6, sum7, sum8, sum9, sum10, sum11, sum12⟩
 
 end QS

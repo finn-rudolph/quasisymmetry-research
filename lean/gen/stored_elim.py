@@ -205,11 +205,24 @@ def cert0 : CoprimeCert where
     mods.write("Data", mod, imports, header(mod, label) + "\n\n".join(ds) + "\n\nend\n\nend " + ns,
                f"`{ns}.cert0` and consecutive gcd steps", label)
     st = mod+"Accept"
-    mods.write("Statements", st, ["QS.Data."+mod],
+    deps=["QS.Data."+mod]
+    proof_deps=["QS.Statements."+st]
+    lemmas=["factor"+str(i) for i in range(len(proofs))]
+    if mod in ("M164LineGCD","M164EliminantGCD"):
+        for factor in ("G1","G2"):
+            conditions.append(f"Cert.Data.{mod}.cert0.{factor} = [1]")
+            lemmas.append("rfl")
+    if mod=="M164LineGCD":
+        for link in ("M164Q30AtFiveAccept","M164Q41AtFiveAccept","M164A30RemainderAccept"):
+            deps.append("QS.Statements."+link)
+            proof_deps.append("QS.Proofs."+link)
+            conditions.append(link)
+            lemmas.append(link+".proof")
+    mods.write("Statements", st, deps,
                f"@[expose] public section\n\nnamespace QS\n\n/-- {label}. The frozen gcd checks accept. -/\ndef {st} : Prop :=\n  " +
                " ∧\n  ".join(conditions) + "\n\nend QS",f"`QS.{st}`",label)
-    pf = "factor0" if len(proofs)==1 else "⟨" + ", ".join("factor"+str(i) for i in range(len(proofs))) + "⟩"
-    mods.write("Proofs",st,["QS.Statements."+st],"namespace QS\n\n"+"\n\n".join(proofs)+
+    pf = lemmas[0] if len(lemmas)==1 else "⟨" + ", ".join(lemmas) + "⟩"
+    mods.write("Proofs",st,proof_deps,"namespace QS\n\n"+"\n\n".join(proofs)+
                f"\n\npublic theorem {st}.proof : {st} := {pf}\n\nend QS","","")
     print(mod, "gcd", len(proofs), "steps", flush=True)
 
@@ -269,7 +282,7 @@ def c8():
     mods.register()
 
 
-def centre():
+def centre(only=None):
     sys.path.insert(0, str(ROOT/"swarm/M164/cert"))
     from polyparse import parse
     source = "swarm/M164/cert/phi.txt"
@@ -288,21 +301,23 @@ def centre():
             h = hashlib.sha256((str(p).replace("u","a")+"\n").encode()).hexdigest()
             assert any(line.startswith(name+" sha256") and h in line for line in ref.splitlines()), name
         special.append(spec)
-        run_resultant(mods,"M164"+n,f,g,"v","M164 G_cert step 5, generic "+n+" (u denotes a)")
-        mods.register()
-    run_gcd(mods,"M164EliminantGCD",special,"M164 G_cert step 5, gcd of RA(5,a) and RB(5,a)")
+        if only in (None,"M164"+n):
+            run_resultant(mods,"M164"+n,f,g,"v","M164 G_cert step 5, generic "+n+" (u denotes a)")
+            mods.register()
+    if only in (None,"M164EliminantGCD"):
+        run_gcd(mods,"M164EliminantGCD",special,"M164 G_cert step 5, gcd of RA(5,a) and RB(5,a)")
     mods.register()
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--family", choices=["M152","M155","C8","M164"])
-    ap.add_argument("--only-step", help="one exact M152/M155 output module; retain all original source steps")
+    ap.add_argument("--only-step", help="one exact M152/M155/M164 output module; retain all original source steps")
     args = ap.parse_args()
     for family in ([args.family] if args.family else ["C8","M152","M155","M164"]):
         if family == "C8":
             c8()
         elif family == "M164":
-            centre()
+            centre(args.only_step)
         else:
             curve(family,args.only_step)

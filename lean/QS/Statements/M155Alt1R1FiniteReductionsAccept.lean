@@ -12,7 +12,7 @@ public import QS.Data.M155Alt1R1FiniteReductions
 
 namespace QS
 
-/-- alt1_R1_finite.json Reductions. All listed frozen polynomial checks accept. -/
+/-- [c398917b] alt1_R1_finite.json Reductions. All listed frozen polynomial checks accept. -/
 def M155Alt1R1FiniteReductionsAccept : Prop :=
   Cert.Data.M155Alt1R1FiniteReductions.step0 = true ∧
   Cert.Data.M155Alt1R1FiniteReductions.step1 = true ∧

@@ -8,11 +8,14 @@ module
 -- sha256 swarm/M164/cert/phi.txt 0aa08ac6760611369092c7d7ee86304e4a659dda6160d91b1145259a15452130
 
 public import QS.Statements.M164LineGCDAccept
+public import QS.Proofs.M164Q30AtFiveAccept
+public import QS.Proofs.M164Q41AtFiveAccept
+public import QS.Proofs.M164A30RemainderAccept
 
 namespace QS
 
 private theorem factor0 : Cert.coprimeCheck Cert.Data.M164LineGCD.cert0 = true := by decide +kernel
 
-public theorem M164LineGCDAccept.proof : M164LineGCDAccept := factor0
+public theorem M164LineGCDAccept.proof : M164LineGCDAccept := ⟨factor0, rfl, rfl, M164Q30AtFiveAccept.proof, M164Q41AtFiveAccept.proof, M164A30RemainderAccept.proof⟩
 
 end QS

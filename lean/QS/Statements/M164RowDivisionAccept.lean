@@ -13,7 +13,7 @@ public import QS.Data.M164RowDivision
 
 namespace QS
 
-/-- M164 G_cert step 2, pseudo-remainders in z and Q31 factors. All listed polynomial sums vanish. -/
+/-- [0e11e0c0] M164 G_cert step 2, pseudo-remainders in z and Q31 factors. All listed polynomial sums vanish. -/
 def M164RowDivisionAccept : Prop :=
   Cert.checkSum Cert.Data.M164RowDivision.sum0 = true ∧
   Cert.checkSum Cert.Data.M164RowDivision.sum1 = true ∧

@@ -12,7 +12,7 @@ public import QS.Data.M155ElimG2
 
 namespace QS
 
-/-- M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step G2. The frozen checker accepts the eliminant on its full degree grid. -/
+/-- [c398917b] M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step G2. The frozen checker accepts the eliminant on its full degree grid. -/
 def M155ElimG2Accept : Prop :=
   Cert.resHead Cert.Data.M155ElimG2.cert = true ∧ ∀ w ∈ Cert.resPoints Cert.Data.M155ElimG2.cert, Cert.resAt Cert.Data.M155ElimG2.cert w = true
 
