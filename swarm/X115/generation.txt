@@ -1,0 +1,9 @@
+CertARow2: 201145 bytes; 33a19ff261151e160b1b24e32b6e779a4bd309fdb043517e8a7fc0c04053f814
+CertADeriv1: 1433397 bytes; 4888bb0955bae89b0e555043dcf20673fb225d53ebaf555f9aa4f00f1c03d66b
+CertADeriv2: 1418447 bytes; 84acc32033a4b9dce2bfce97d843ae154ffa5d79947b7245173774ba93f4e94f
+A2: 39104 products, changed target rejected
+CertAUpper2: 627741 bytes; 2f934e412a690ceec34864c9d3a7495f7f90fe2fe1d5f608afdad9ae6fc70833
+A3: 54785 products, changed target rejected
+CertAUpper3: 681478 bytes; a100b30192fed634ac4ccca4143fd198bc4a94474a389b1dae55157b251ff92c
+A4: 56946 products, changed target rejected
+CertAUpper4: 684079 bytes; 2ae3f8cc25dfc91c04c270de3a41ca2ac1170a667b0210a11e10b9197bf08b02
