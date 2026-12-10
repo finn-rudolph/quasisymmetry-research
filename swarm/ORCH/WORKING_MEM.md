@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:50 (wave 2 started: X105-X107).
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 15:10.
 
 ## Start of a session
 
@@ -88,18 +88,21 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
-  - X103 (H2) cores 8-11, from 14:01, 4 h (stop 18:16); scope raised live to 4 GB at 14:18 after its MEMORY line
-    (this turn only; a later turn starts at 2 GB); R0's monolithic check exceeded 4 GB too (14:25), it stages it.
-  - X105 (S1, statement) cores 0-3, 2 GB, from 14:45, 2 h (16:59).
-  - X106 (D1, data) cores 12-15, 4 GB, from 14:45, 4 h (18:59).
-  - X107 (M1, `TopInputs`) cores 4-7, 3 GB, from 14:45, 4 h (18:59).
-  Ended and merged: X101 (6d50461; `QS.N.proof` rests on 18 named inputs), X102 (3db7289; `QS.Level2` proved),
-  X104 (7cbcd01; soundness of kinds 7, 8 proved).
+  - X103 (H2) cores 8-11, from 14:01, 4 h (stop 18:16); scope raised live to 4 GB at 14:18 (this turn only). Its two
+    whole checks (`QS.Proofs.ChartRowH04Division`, `QS.Proofs.ChartJetStepR6`, need 8-12 GB) run on the cluster:
+    job 32549242 (X103/whole_checks, JOBS row; cluster worktree `~/orcd/scratch/orch/lean_X103` at 13c21293, branch
+    X103 pushed to origin). When it ends: `cluster_out.py X103/whole_checks 32549242`, then write the result (pass,
+    peak) into X103's INBOX. Its merge then needs those modules built on the workstation once (8-12 GB) or their
+    build copied back from the cluster: decide with the user.
+  - X106 (D1, data) cores 12-15, 4 GB, from 14:45, 4 h (18:59); segments the order-560 minor (MEMORY at 14:54).
+  - X108 (C1011) cores 0-3, 3 GB, from 15:09, 3 h (18:24).
+  - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24).
+  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X105 (`TCoreOfParts`, statement;
+  review FAITHFUL; the freeze waits for the user's go), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): C1011 (kinds 10, 11 soundness), H3 (after X103's
-  `Hierarchy`), K2a, K4a, K4b, K3, CA (pilot first), K2b (after D1), S2; M176-a (research: brief writer). All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), K4a, K4b, K3, CA (pilot first), K2b (after D1), S2; M176-a (research: brief writer). All on Astra today (the user).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
