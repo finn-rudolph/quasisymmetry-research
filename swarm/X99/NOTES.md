@@ -1,0 +1,3 @@
+STATUS 19:26 | now: implementing coefficient and leading-form steps | since last: read the brief and sources, wrote the common English specification | next: build the kernel checkers and generate real witnesses
+
+The curve case uses ordinary Laurent coefficients, the regular case tests exact cancellation and boundedness of every surviving coefficient, and the static case normalizes inverse pairs before taking the greatest weight. Sources and decisions are in lean/statements/CertPlaceSound.md. The certificate step consumes an expression on a chart. The leaf must establish that the expression is its residual and that the chart applies.
