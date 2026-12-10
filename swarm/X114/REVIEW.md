@@ -164,3 +164,14 @@ The lane's own run and its reproduction are in `check.txt`.
 - **X112:** `Irreducible` is the right interface. For the cubic there is a route without Galois theory. If
   κᵢ = q ∈ ℚ, then xᵢ is a root of 16(32x+41) − qP′(x), which has degree ≤ 2 and is nonzero (look at the x²
   coefficient −288q, and at 512x + 656 when q = 0). This contradicts the degree-3 minimal polynomial.
+
+## Re-check (diff 3f505b6..ca37b1c)
+
+The diff changes only docstrings, the English text and result.md (5 files, +7/−6). No definition or proposition
+changed: every changed Lean line is a docstring line. E1 is applied word for word: l. 7 and l. 20 of
+`CertBranchRankIrred.md`, the witness docstring and result.md's boundary paragraph. E2 is applied: fa81b4a3 and
+5d4db2d5 in the two soundness docstrings. E3 and E4 were optional and were not applied. I did not re-run the
+check, since only comments changed; the orchestrator reports that it passes.
+
+Final verdicts: `QS.CertBranchRankSound` FAITHFUL; `QS.CertBranchRank_witness` FAITHFUL; `QS.CertLowDegreeIrredSound`
+FAITHFUL; `QS.CertLowDegreeIrred_witness` FAITHFUL.
