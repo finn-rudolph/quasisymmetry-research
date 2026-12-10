@@ -1,0 +1,3 @@
+STATUS 15:12 | URGENT: clause E's proof needs a choice of uniformizer | now: twisted jets | since last: read brief and sources | next: kernel-check T, then valuation and derivation lemmas
+
+In M152 §1, the displayed formula bounds Dw/w only after bounding Dε/ε. For a general unit ε of the full extension that is part of what the proof is trying to show. In the complete extension start with a uniformizer w₀, lift the residue of w₀^e/z to a unit b of the maximal unramified subfield, and apply Hensel to U^e = (w₀^e/z)/b with residue 1 (e is a residue unit). Taking w = w₀/U gives w^e = zb. Its logarithmic derivative is controlled by the already established unramified bound. The frozen statement needs no change.
