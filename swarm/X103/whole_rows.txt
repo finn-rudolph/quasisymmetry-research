@@ -1,0 +1,7 @@
+Generator: SW_CORES=8-11 SW_MEM_GB=4 swarm/sw run X103 lean/gen/chart_row_cert.py
+H03 whole row 23 cofactors 11159 products
+W12 whole row 28 cofactors 50080 products
+W21 whole row 28 cofactors 48243 products
+H04 whole row 32 cofactors 185269 products
+Each complete integer cofactor sum is exactly zero in the generator's coefficientwise check.
+H03, W12 and W21 also passed Lean's kernel check in the 4 GB scope.

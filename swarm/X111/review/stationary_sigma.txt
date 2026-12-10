@@ -1,0 +1,25 @@
+draw 0 side a: C=-2 A=1/4 dl=8/3  free-velocity degree of W_full = 2
+  W_full lowest T-order -3: lead coeff 16 = C^3 * -2; monic coeffs ['96', '-20', '1']
+  R0     lowest T-order -4: lead coeff 1024 = C^4 * 64; monic coeffs ['256', '-72', '-2', '1']
+  matches a(X-12)(X-8) and b(X-4)(X^2+2X-64): True
+draw 0 side b: C=-2 A=1/4 dl=8/3  free-velocity degree of W_full = 2
+  W_full lowest T-order -3: lead coeff -16 = C^3 * 2; monic coeffs ['96', '-20', '1']
+  R0     lowest T-order -4: lead coeff 1024 = C^4 * 64; monic coeffs ['256', '-72', '-2', '1']
+  matches a(X-12)(X-8) and b(X-4)(X^2+2X-64): True
+draw 1 side a: C=-4 A=1 dl=9/4  free-velocity degree of W_full = 2
+  W_full lowest T-order -3: lead coeff 128 = C^3 * -2; monic coeffs ['96', '-20', '1']
+  R0     lowest T-order -4: lead coeff 65536 = C^4 * 256; monic coeffs ['256', '-72', '-2', '1']
+  matches a(X-12)(X-8) and b(X-4)(X^2+2X-64): True
+draw 1 side b: C=-4 A=1 dl=9/4  free-velocity degree of W_full = 2
+  W_full lowest T-order -3: lead coeff -128 = C^3 * 2; monic coeffs ['96', '-20', '1']
+  R0     lowest T-order -4: lead coeff 65536 = C^4 * 256; monic coeffs ['256', '-72', '-2', '1']
+  matches a(X-12)(X-8) and b(X-4)(X^2+2X-64): True
+draw 2 side a: C=-8 A=7/5 dl=-9/2  free-velocity degree of W_full = 2
+  W_full lowest T-order -3: lead coeff 1024 = C^3 * -2; monic coeffs ['96', '-20', '1']
+  R0     lowest T-order -4: lead coeff 4194304 = C^4 * 1024; monic coeffs ['256', '-72', '-2', '1']
+  matches a(X-12)(X-8) and b(X-4)(X^2+2X-64): True
+draw 2 side b: C=-8 A=7/5 dl=-9/2  free-velocity degree of W_full = 2
+  W_full lowest T-order -3: lead coeff -1024 = C^3 * 2; monic coeffs ['96', '-20', '1']
+  R0     lowest T-order -4: lead coeff 4194304 = C^4 * 1024; monic coeffs ['256', '-72', '-2', '1']
+  matches a(X-12)(X-8) and b(X-4)(X^2+2X-64): True
+ALL MATCH

@@ -1,0 +1,5 @@
+STATUS 16:59 | now: final report written | since last: repository check passed on all 5424 declarations with all 190 frozen hashes intact | next: five named local obligations are listed in result.md
+
+The nine assigned statements have checked proof bodies. Five complete their own inference using only authorized frozen inputs, including PlaceLeaf without any admitted input. Four depend on five named mathematical steps in QS/Proofs. The stationary face checker reads the frozen tables back before computing the two resultants. Its transcript and the kernel's direct checks of the two candidate roots are in this worktree.
+
+The algebraic-centre remaining lemma starts at a pole of the position sum, with the affine position ratio identified in residue and both stationary slopes excluded. The logarithmic-pole lemma starts after rescaling to a derivation preserving every valuation bound. The type-(ii) germ lemma has its arclength order and two leading-coefficient identities proved. No frozen statement change has been identified.

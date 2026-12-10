@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:45 (X101, X102, X104 merged).
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 15:35.
 
 ## Start of a session
 
@@ -87,15 +87,25 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Running
 
-- Lanes (Astra xhigh, launched 14:01, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree
-  `~/Code/mhd_wt/<ID>`): X103 cores 8-11, 4 h (stop 18:16), its scope raised live to 4 GB at 14:18 after its
-  MEMORY line (this turn only; a later turn starts at 2 GB again); at 14:25 R0's monolithic check exceeded 4 GB
-  too, the lane stages it.
-  Ended and merged: X101 (6d50461; `QS.N.proof` rests on 18 named inputs), X102 (3db7289; `QS.Level2` proved),
-  X104 (7cbcd01; soundness of kinds 7, 8 proved).
-  Cores 0-7, 12-15 free. S1's brief drafted as `swarm/X105/BRIEF.md` (uncommitted), waiting for the user's go. The
-  watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task (`notes_watch.sh` in
-  the session's scratchpad) wakes on URGENT:/MEMORY: there; otherwise read the status lines about hourly.
+- Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
+  - X106 (D1, data) ENDED 16:17 (context limit; 245 acceptance statements, 410 data modules, 84 MB; 38 kernel-checked).
+    Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
+    ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the light referee's edits: REVIEW (18fd25c on branch X106) has
+    NOT FAITHFUL items (C1 rows 0/3/6, vertex sums, M164 steps 1, 4) and edits E1-E8; ambiguities 1-4 asked of the
+    user 16:40; then an edit lane from branch X106 (D1 continued), a short re-review, the freeze (user's go). Merge check: not on the workstation
+    (three modules need about 7 GB alone): take the cluster check at the merged commit's Lean, or rerun it there.
+    Earlier cluster replays: 32550352, 32549735 (OUT 16ccc47). Cluster worktrees `lean_X106` (6f6098a), `lean_X106b`.
+  - X112 (K3: `ThreefoldDimension`, `ThreefoldDominance`, then four more) cores 12-15 (shared with X106's referee,
+    which has ended), 3 GB, from 16:21, 4 h (stop about 20:36).
+  - X114 (S2) ENDED 17:25: kinds 9, 13 as draft statements with kernel-checked witnesses; designs for kind 10
+    (mixed mode) and 12. Opus light referee (Agent, since 17:29, cores 8-11) writes `swarm/X114/REVIEW.md`; then
+    edits if any, the freeze (user's go), merge.
+  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13 FAITHFUL, freeze waits for the user; 4f3d8d6), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X105 (`TCoreOfParts`, statement;
+  review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
+  The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
+  (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
+  otherwise read the status lines about hourly.
+- Next from the plan when a slot frees (standing go): H3 (X103 merged: ready), K2b (after D1; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  M176-a as X116 (research on Astra; `GermCellII` is on `QS.N`'s tree since X111's merge): Opus brief writer running since 17:27 (cores 4-7, writes `swarm/X116/BRIEF.md`); then launch with `CODEX_RULES=rules/LANE.md`, cores 4-7, 3 h; a research referee (Opus, `rules/REFEREE.md`) at its end. Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
@@ -109,11 +119,19 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - When slots are free, launch the lanes of `rounds/R20/proof_plan.md` without asking (the user, 10 Dec 14:40); new
   lanes outside the plan need the user's go.
 - Memory shares follow what is actually free (`free -m`, available), not a fixed 9 GB (the user, 10 Dec).
+- Today (10 Dec): every lane on Astra (Codex), research lanes and CA's pilot included (the plan's "Opus" marks are
+  overridden); every review (statement referees, proof referees, research referees) on Opus (the user, 10 Dec).
 - Proof lanes on Astra (Codex) again from the reset (the user, 9 Dec). Careful reviews by Opus, never Codex.
 - Claude agents run as tracked background tasks (Agent tool), not setsid/nohup; only `codex_lane.sh` uses setsid.
 - No new certificates through the Python checkers of M152, M155: only the Lean checkers (no M172-a).
 - (T0) parked as M166-a. Weyl's lemma lane dropped. PDFs are never committed.
 - `pre-squash-swarm` (local branch, large blobs): never push; delete once the user is content.
+- Modules too large for the workstation (swarm.slice about 9.2 GB): copy the cluster-built compiled artifacts into
+  the workstation's build cache (X103's ChartRowH04Division; X106's large replays) (the user, 10 Dec 17:42, option a).
+- X106: a new Astra lane (new ID) continues X106's branch with the referee's four recommendations: C1 rows 0, 3, 6
+  tied to the frozen X91 seeds (E1); the 13 real vertex relations now, layer extraction later (E2); M148 Prop 3
+  static charts with a homogenized target and the frozen branch checker where it exists, else a soundness lemma;
+  the Lean ties E3 (and E4, E5) now, E7 before [fa81b4a3] uses C3 (the user, 10 Dec).
 
 ## Cluster (when needed)
 
@@ -129,4 +147,4 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded.
 - Open items, tooling backlog and rule suggestions for the user: `rounds/R20/LANES.md`, Open items carried over.
-- Next free IDs: M178 (Claude), X108 (Codex), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: M178 (Claude), X110 (Codex), S6 (strategy agents), Q5 (checking agents).

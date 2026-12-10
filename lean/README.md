@@ -137,6 +137,9 @@ A statement missing a hypothesis still compiles and silently means something els
   sets `LEAN_NUM_THREADS` to one per 2 GB of your share (at most your cores). Raise it only if your share allows.
 - If `lake build` starts compiling Mathlib itself (thousands of files), stop it and say so.
 - If your imports do not fit your memory share, stop and say so.
+- Memory is not a design constraint. Small changes that lower a check's memory are welcome; never make a proof
+  significantly longer or more complicated only to fit your share. If a check needs more, say so in your status line
+  (`MEMORY: <which check, how much>`).
 
 ## The check
 

@@ -1,0 +1,22 @@
+cluster_out.py copy of job 32562688 (request X103/h04_threads), 12-10 17:28 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32562688|X103-h04_threads|mit_preemptable|COMPLETED|0:0|00:03:51|00:30:00|2026-12-10T17:23:40|2026-12-10T17:27:31|0|node2309|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X103/h04_threads/slurm-%j.out
+32562688.batch|batch||COMPLETED|0:0|00:03:51||2026-12-10T17:23:40|2026-12-10T17:27:31||node2309|4||11406624K||
+32562688.extern|extern||COMPLETED|0:0|00:03:51||2026-12-10T17:23:40|2026-12-10T17:27:31||node2309|4||||
+
+== Slurm log slurm-32562688.out (896 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X103/h04_threads/slurm-32562688.out
+host node2309 job 32562688 restart 0 start 2026-12-10T17:23:44-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X103/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X103 commit $(git rev-parse HEAD) (expected d563e3d)" && for th in 1 4; do echo "== LEAN_NUM_THREADS=$th"; LEAN_NUM_THREADS=$th /usr/bin/time -v lake env lean QS/Proofs/ChartRowH04Division.lean 2>&1 | grep -E "Elapsed|Maximum resident|Exit status|error" ; done
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X103 commit d563e3d982b1c7c9339c9b3cb399ef3a8b668041 (expected d563e3d)
+== LEAN_NUM_THREADS=1
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:25.10
+	Maximum resident set size (kbytes): 10481880
+	Exit status: 0
+== LEAN_NUM_THREADS=4
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:20.70
+	Maximum resident set size (kbytes): 10525432
+	Exit status: 0
+rc=0 end 2026-12-10T17:27:31-05:00
+

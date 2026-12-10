@@ -1,0 +1,12 @@
+lean/QS/Data/CertARow2.lean: 1241 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 22; 0 with valuation >= 32
+    codes: 2895 distinct, 2090 >= 2^64 in 1195 low-64 classes (largest 11)
+lean/QS/Data/CertADeriv1.lean: 7170 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 31; 0 with valuation >= 32
+    codes: 9320 distinct, 7434 >= 2^64 in 3543 low-64 classes (largest 16)
+lean/QS/Data/CertADeriv2.lean: 6860 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 31; 0 with valuation >= 32
+    codes: 9324 distinct, 7444 >= 2^64 in 3540 low-64 classes (largest 16)
+lean/QS/Data/CertAUpper2.lean: 3259 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 26; 0 with valuation >= 32
+    codes: 8730 distinct, 6984 >= 2^64 in 3386 low-64 classes (largest 14)
+lean/QS/Data/CertAUpper3.lean: 4710 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 25; 0 with valuation >= 32
+    codes: 9422 distinct, 7521 >= 2^64 in 3607 low-64 classes (largest 14)
+lean/QS/Data/CertAUpper4.lean: 4663 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 26; 0 with valuation >= 32
+    codes: 9456 distinct, 7551 >= 2^64 in 3605 low-64 classes (largest 14)

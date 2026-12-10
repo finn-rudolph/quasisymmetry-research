@@ -1,0 +1,125 @@
+cluster_out.py copy of job 32549735 (request X106/kernel_replays), 12-10 15:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32549735|X106-kernel_replays|mit_preemptable|COMPLETED|0:0|00:17:00|04:00:00|2026-12-10T15:24:49|2026-12-10T15:41:49|0|node2524|4|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X106/kernel_replays/slurm-%j.out
+32549735.batch|batch||COMPLETED|0:0|00:17:00||2026-12-10T15:24:49|2026-12-10T15:41:49||node2524|4||8465508K||
+32549735.extern|extern||COMPLETED|0:0|00:17:05||2026-12-10T15:24:49|2026-12-10T15:41:54||node2524|4||||
+
+== Slurm log slurm-32549735.out (5659 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X106/kernel_replays/slurm-32549735.out
+host node2524 job 32549735 restart 0 start 2026-12-10T15:24:52-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X106/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X106 commit $(git rev-parse HEAD) (expected f995664226248309d2bad6b0eeac25e0a6d67424)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; rc=0; for t in QS.Proofs.M155Alt1R2FiniteClosings QS.Proofs.NZeroC3D135N560Accept QS.Proofs.NZeroC3D123N560Accept; do echo "== $t"; LEAN_NUM_THREADS=1 /usr/bin/time -v lake build $t 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit $t $r"; [ $r -eq 0 ] || rc=$r; done; exit $rc
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2524: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+X106 commit f995664226248309d2bad6b0eeac25e0a6d67424 (expected f995664226248309d2bad6b0eeac25e0a6d67424)
+== QS.Proofs.M155Alt1R2FiniteClosings
+✔ [1458/1471] Built QS.Defs.CertPoly (18s)
+✔ [1460/1471] Built QS.Defs.CertCheck (4.5s)
+✔ [1462/1471] Built QS.Defs.CertBranchPoly (3.7s)
+✔ [1464/1471] Built QS.Defs.CertBranch (3.7s)
+✔ [1466/1471] Built QS.Data.M155Alt1R2FiniteClosing0 (7.4s)
+✔ [1468/1471] Built QS.Statements.M155Alt1R2FiniteClosings (3.6s)
+✔ [1470/1471] Built QS.Proofs.M155Alt1R2FiniteClosings (55s)
+Build completed successfully (1471 jobs).
+	Command being timed: "lake build QS.Proofs.M155Alt1R2FiniteClosings"
+	User time (seconds): 54.42
+	System time (seconds): 9.57
+	Percent of CPU this job got: 59%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:47.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7314384
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6621
+	Minor (reclaiming a frame) page faults: 259052
+	Voluntary context switches: 172681
+	Involuntary context switches: 242
+	Swaps: 0
+	File system inputs: 821488
+	File system outputs: 91800
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit QS.Proofs.M155Alt1R2FiniteClosings 0
+== QS.Proofs.NZeroC3D135N560Accept
+✔ [194/210] Built QS.Defs.CertModArith (2.1s)
+✔ [2470/2495] Built QS.Defs.CertMinor (5.0s)
+✔ [2472/2495] Built QS.Defs.CertMacaulay (3.0s)
+✔ [2474/2495] Built QS.Data.NZeroC3D135N560S207 (4.3s)
+✔ [2475/2495] Built QS.Data.NZeroC3D135N560S115 (4.0s)
+✔ [2476/2495] Built QS.Data.NZeroC3D135N560S60 (5.1s)
+✔ [2477/2495] Built QS.Data.NZeroC3D135N560S25 (5.8s)
+✔ [2478/2495] Built QS.Data.NZeroC3D135N560S0 (5.3s)
+✔ [2479/2495] Built QS.Data.NZeroC3Full135 (4.6s)
+✔ [2486/2495] Built QS.Data.NZeroC3D135N560Rows (14s)
+✔ [2488/2495] Built QS.Proofs.NZeroC3D135N560RowsTie (334s)
+✔ [2489/2495] Built QS.Data.NZeroC3D135N560 (6.0s)
+✔ [2492/2495] Built QS.Statements.NZeroC3D135N560Accept (4.8s)
+✔ [2494/2495] Built QS.Proofs.NZeroC3D135N560Accept (40s)
+Build completed successfully (2495 jobs).
+	Command being timed: "lake build QS.Proofs.NZeroC3D135N560Accept"
+	User time (seconds): 387.73
+	System time (seconds): 14.44
+	Percent of CPU this job got: 88%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:35.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6867216
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2414
+	Minor (reclaiming a frame) page faults: 2219371
+	Voluntary context switches: 289116
+	Involuntary context switches: 765
+	Swaps: 0
+	File system inputs: 404696
+	File system outputs: 192536
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit QS.Proofs.NZeroC3D135N560Accept 0
+== QS.Proofs.NZeroC3D123N560Accept
+✔ [2474/2495] Built QS.Data.NZeroC3D123N560S207 (4.5s)
+✔ [2475/2495] Built QS.Data.NZeroC3D123N560S115 (5.2s)
+✔ [2476/2495] Built QS.Data.NZeroC3D123N560S60 (4.0s)
+✔ [2477/2495] Built QS.Data.NZeroC3D123N560S25 (5.2s)
+✔ [2478/2495] Built QS.Data.NZeroC3D123N560S0 (5.5s)
+✔ [2479/2495] Built QS.Data.NZeroC3Full123 (4.0s)
+✔ [2486/2495] Built QS.Data.NZeroC3D123N560Rows (15s)
+✔ [2488/2495] Built QS.Proofs.NZeroC3D123N560RowsTie (312s)
+✔ [2489/2495] Built QS.Data.NZeroC3D123N560 (4.6s)
+✔ [2492/2495] Built QS.Statements.NZeroC3D123N560Accept (3.7s)
+✔ [2494/2495] Built QS.Proofs.NZeroC3D123N560Accept (38s)
+Build completed successfully (2495 jobs).
+	Command being timed: "lake build QS.Proofs.NZeroC3D123N560Accept"
+	User time (seconds): 363.77
+	System time (seconds): 14.08
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:59.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6869080
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2703673
+	Voluntary context switches: 247889
+	Involuntary context switches: 706
+	Swaps: 0
+	File system inputs: 183736
+	File system outputs: 188088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit QS.Proofs.NZeroC3D123N560Accept 0
+rc=0 end 2026-12-10T15:41:46-05:00
+
