@@ -96,7 +96,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     build copied back from the cluster: decide with the user.
   - X106 (D1, data) cores 12-15, 4 GB, from 14:45, 4 h (18:59); segments the order-560 minor (MEMORY at 14:54).
   - X108 (C1011) cores 0-3, 3 GB, from 15:09, 3 h (18:24).
-  - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24).
+  - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24). URGENT 15:12: M152 §1's proof of clause E
+    bounds Dw/w only after bounding Dε/ε for a general unit (incomplete as written); X109 closes it with a chosen
+    uniformizer (Hensel lift), frozen statements unchanged. The user (10 Dec): do not mark b3997828 disputed; when
+    X109 ends, run a proof referee (Opus, `rules/lean/PROOF_REFEREE.md`) even if the check passes, to assess the
+    gap and its closing and to check that the Lean statements are really the graph statement b3997828.
   Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; the freeze waits for the user's go), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
