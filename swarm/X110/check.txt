@@ -1,0 +1,7 @@
+  190 rows, 190 frozen; 419 project files
+  0 hits
+  exit 0; declarations that use sorry: 56
+  5258 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.TCore.proof                           frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.NineRowsGenericFibre, QS.NoSurface, QS.TConstCurvOfLeaves, QS.ThreefoldDimension, QS.ThreefoldDominance
+  QS.TCoreOfParts.proof                    frozen   proved
+  PASS
