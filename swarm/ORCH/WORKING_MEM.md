@@ -95,7 +95,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     at 6 GB locally. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
   - X106 (D1, data) cores 12-15, from 14:45, 4 h (18:59); scope at 6 GB since 15:34 (this turn only). Cluster: job
     32550352 (M164NormsAccept) PASSED, 4.7 GB; job 32549735 (M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
-    NZeroC3D123N560Accept) queued; when it ends: `cluster_out.py X106/kernel_replays 32549735`, meaning, X106's INBOX.
+    NZeroC3D123N560Accept) PASSED, 7.3 / 6.9 / 6.9 GB each alone (OUT 16ccc47): X106's merge check needs SW_MEM_GB >= 8
+    with few lanes running, or runs on the cluster.
     Cluster worktrees `lean_X106` (f9956642), `lean_X106b` (8ebdf705); branch X106 on origin.
   - X108 (C1011) cores 0-3, 3 GB, from 15:09, 3 h (18:24).
   - X109 (K2a, place lemma) cores 4-7, 3 GB, from 15:09, 4 h (19:24). URGENT 15:12: M152 §1's proof of clause E
@@ -104,11 +105,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     X109 ends, run a proof referee (Opus, `rules/lean/PROOF_REFEREE.md`) even if the check passes, to assess the
     gap and its closing and to check that the Lean statements are really the graph statement b3997828.
   Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X105 (`TCoreOfParts`, statement;
-  review FAITHFUL; the freeze waits for the user's go), X107 (`TopInputs`, so `NOfInputs`).
+  review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), K4a, K4b, K3, CA (pilot first), K2b (after D1), S2; M176-a (research: brief writer). All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): K5 proof (`TCoreOfParts.proof`, then `TCore.proof`; S1's statement is frozen), H3 (after X103's `Hierarchy`), K4a, K4b, K3, CA (pilot first), K2b (after D1), S2; M176-a (research: brief writer). All on Astra today (the user).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
