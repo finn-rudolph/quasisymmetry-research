@@ -1,3 +1,3 @@
-STATUS 14:03 | now: ProfileRelation | since last: Level2OfLevels and axis scalar lemmas build | next: gradient transport and submersion
+STATUS 14:11 | now: full Lean check | since last: all three assigned proofs build | next: verify axiom status and record result
 
-The composition uses IsPair.isVacuumArc and differentiates the constant axis values F and G on the open interval. The calculus lemmas are public in QS.Proofs.VacuumArcCalculus. For the remaining two statements, the plan is to differentiate gradients in Cartesian space and resolve them on the Bishop frame for LevelTwo.
+ProfileRelation obtains the profile PDE on a neighbourhood by transporting W and applying the submersion theorem to (F,G). LevelTwo uses the transported transverse gradients in BishopTransport and the low-degree coefficient formulas in FirstFibreCoefficients. Level2OfLevels is the composition in the brief. All auxiliary proof files are under lean/QS/Proofs/.
