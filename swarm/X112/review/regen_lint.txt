@@ -1,0 +1,25 @@
+# Regeneration of the lane's ten generated files in a scratch copy (generators and frozen QS/Data/TStar4.lean copied),
+# each run as: SW_CORES=12-15 swarm/sw run X112 <copy>/swarm/X112/<gen>.py ; then sha256sum -c against swarm/X112/outputs.sha256
+lean/QS/Lib/VelocityFieldWords.lean: OK
+lean/QS/Lib/VelocityFaceCertificate.lean: OK
+lean/QS/Lib/RadialSampleChunks.lean: OK
+lean/QS/Lib/RadialSamplePoints.lean: OK
+lean/QS/Lib/RadialSeedSample0.lean: OK
+lean/QS/Lib/RadialSeedSample1.lean: OK
+lean/QS/Lib/RadialSeedSample2.lean: OK
+lean/QS/Lib/RadialSeedSample3.lean: OK
+lean/QS/Lib/RadialThirdSamples.lean: OK
+lean/QS/Lib/RadialTopSamples.lean: OK
+
+# M173 lint64 of the same ten files
+lean/QS/Lib/VelocityFieldWords.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/VelocityFaceCertificate.lean: 1618 distinct coefficients, 314 of them >= 2^64 in 227 low-64 classes (largest 2); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 166 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Lib/RadialSampleChunks.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/RadialSamplePoints.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/RadialSeedSample0.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/RadialSeedSample1.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/RadialSeedSample2.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/RadialSeedSample3.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/RadialThirdSamples.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Lib/RadialTopSamples.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
