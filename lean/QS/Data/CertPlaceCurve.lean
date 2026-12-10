@@ -26,8 +26,14 @@ def curve_t : Expr :=
 def curve_c : Expr :=
   (.mul (.add (.add (.mul (.input 0) (.inv .parameter (.single (-1) .one))) (.input 1)) (.input 2)) (.coeff ⟨[(Int.ofNat (nat_lit 1), nat_lit 0)], 2⟩))
 
+def curve_d : Expr :=
+  (.mul (.add (.add (.mul (.input 0) (.inv .parameter (.single (-1) .one))) (.input 1)) (.neg (.input 2))) (.coeff ⟨[(Int.ofNat (nat_lit 1), nat_lit 0)], 2⟩))
+
 def curve_a : Expr :=
   (.add (.input 1) (.neg (.mul (.mul (.coeff ⟨[(Int.ofNat (nat_lit 1), nat_lit 4294967296)], 1⟩) curve_t) (.coeff ⟨[(Int.ofNat (nat_lit 1), nat_lit 0)], 2⟩))))
+
+def curve_sigma : Expr :=
+  (.add (.mul (.coeff ⟨[(Int.ofNat (nat_lit 1), nat_lit 4294967296)], 1⟩) curve_t) (.mul (.coeff ⟨[(Int.ofNat (nat_lit 2), nat_lit 0)], 1⟩) (.add curve_c (.neg curve_d))))
 
 def curve_D_a : Expr :=
   (.add (.add (.neg (.pow curve_a 2)) (.neg (.mul (.mul (.mul (.coeff ⟨[(Int.ofNat (nat_lit 2), nat_lit 0)], 1⟩) curve_c) (.coeff ⟨[(Int.ofNat (nat_lit 1), nat_lit 4294967296)], 1⟩)) curve_t))) (.coeff ⟨[(Int.ofNat (nat_lit 1), nat_lit 1099511627776)], 1⟩))
@@ -73,6 +79,22 @@ def curveDaShort : SeriesCert where
   expected := [.zero, ⟨[(Int.ofNat (nat_lit 1), nat_lit 2),
     (Int.ofNat (nat_lit 1), nat_lit 256),
     (Int.negSucc (nat_lit 0), nat_lit 1099511627776)], 1⟩]
+
+def curveTwist (k : ℕ) : SeriesCert where
+  arity := 56
+  inputs := curveInputs
+  speed := (.input 0)
+  residual := if k = 1 then (.add (.twist true 1 curve_sigma curve_c) (.neg (.add (.deriv curve_c) (.neg (.mul curve_sigma curve_c))))) else (.add (.twist true 2 curve_sigma curve_c) (.neg (.add (.deriv (.add (.deriv curve_c) (.neg (.mul curve_sigma curve_c)))) (.neg (.mul curve_sigma (.add (.deriv curve_c) (.neg (.mul curve_sigma curve_c))))))))
+  first := 0
+  expected := []
+
+def curveTwistWrong (k : ℕ) : SeriesCert where
+  arity := 56
+  inputs := curveInputs
+  speed := (.input 0)
+  residual := if k = 1 then (.add (.twist false 1 curve_sigma curve_c) (.neg (.add (.deriv curve_c) (.neg (.mul curve_sigma curve_c))))) else (.add (.twist false 2 curve_sigma curve_c) (.neg (.add (.deriv (.add (.deriv curve_c) (.neg (.mul curve_sigma curve_c)))) (.neg (.mul curve_sigma (.add (.deriv curve_c) (.neg (.mul curve_sigma curve_c))))))))
+  first := 0
+  expected := []
 
 end
 

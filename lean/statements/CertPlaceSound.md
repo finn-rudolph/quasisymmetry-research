@@ -123,7 +123,8 @@ Data from `lean/gen/cert_place.py`, which pins every input by sha256; all checks
   a coefficient containing $c_0^{-1}$ are rejected.
 - `CertPlace_witness_curve`: `curve_ii_full.json`, $D(a)-D_a$ with $t$ cut at $p^{10}$: orders $-1$ (zero) and $0$
   (the stored $x_0^2+x_1-h_F$) are accepted; a changed coefficient, and the same request with $t$ cut at $p^1$ (order 0
-  beyond the computed precision), are rejected.
+  beyond the computed precision), are rejected. In the same chart the twisted derivatives $c_{[1]},c_{[2]}$ agree with
+  $D$ and $\sigma$ written out to the computed precision ($p^6$, $p^5$), and with the wrong sign they do not.
 - `CertPlace_witness_clearing`: `alt1_R2_sqrt_finite_W0p1.json`: R0_Xi (no clearing), R1_W12 (cleared by $t$) and
   C3 $=-cdt\,(D(u)-D_u)$ are accepted; a changed coefficient, R1_W12 without the factor $t$ and C3 without the factor
   $c$ are rejected.

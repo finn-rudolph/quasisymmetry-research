@@ -1,4 +1,4 @@
-# lean/check.sh on branch X99, 09 Dec 20:02, SW_MEM_GB=2 SW_CORES=4-7, exit 0
+# lean/check.sh on branch X99, 09 Dec 20:03, SW_MEM_GB=2 SW_CORES=4-7, exit 0
 == lean/check.sh in X99/lean
 
 == 1. register and hashes
@@ -72,7 +72,7 @@
     QS/Proofs/VelocityBoundary.lean:5
 
 == 4. axioms (every declaration outside QS/Tests/)
-  3483 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  3487 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
 
 == status of the statements (X.proof)
   QS.Bridge.proof                          frozen   sorry: QS.Bridge
@@ -180,4 +180,8 @@
   QS.VelocityBoundary.proof                frozen   sorry: QS.VelocityBoundary
 
 == result
+  note: uncommitted changes (the check covers the files on disk):
+ M lean/QS/Data/CertPlaceCurve.lean
+ M lean/QS/Statements/CertPlace_witness_curve.lean
+ M lean/STATEMENTS.md
   PASS

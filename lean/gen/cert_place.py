@@ -344,7 +344,7 @@ def mkcurve():
     for prefix, tcut in (("curve", 10), ("curveShort", 1)):
         e = Expressions(names, chart["uniformizer"], series, prefix)
         for name, rhs in chart["define"]:
-            if name in {"t", "c", "a"}:
+            if name in ({"t", "c", "d", "a", "sigma"} if prefix == "curve" else {"t", "c", "a"}):
                 # M155's precision cut of t (FORMAT_M155.md §1 item 2): t + O(p^10) in this chart.
                 # The control cuts t at p^1, below its valuation 2.
                 e.bind(name, rhs, tcut if name == "t" else None)
@@ -365,6 +365,22 @@ def mkcurve():
   residual := (.add (.deriv {prefix}_a) (.neg {prefix}_D_a))
   first := -1
   expected := [.zero, {value}]""")
+    # Clause T in this chart: the twisted derivatives (D - sigma)^k c against D and sigma written out, and with
+    # the wrong sign (D + sigma)^k c; field checks of their difference.
+    def twist_check(name, minus):
+        c1 = f"(.twist {'true' if minus else 'false'} 1 curve_sigma curve_c)"
+        c2 = f"(.twist {'true' if minus else 'false'} 2 curve_sigma curve_c)"
+        e1 = "(.add (.deriv curve_c) (.neg (.mul curve_sigma curve_c)))"
+        e2 = f"(.add (.deriv {e1}) (.neg (.mul curve_sigma {e1})))"
+        ds.append(f"""def {name} (k : ℕ) : SeriesCert where
+  arity := {len(names)}
+  inputs := curveInputs
+  speed := {speed}
+  residual := if k = 1 then (.add {c1} (.neg {e1})) else (.add {c2} (.neg {e2}))
+  first := 0
+  expected := []""")
+    twist_check("curveTwist", True)
+    twist_check("curveTwistWrong", False)
     write("CertPlaceCurve", src_digests(CURVE, data), ds)
 
 
