@@ -1,0 +1,61 @@
+Last updated 2026-12-09 21:17 by the orchestrator (swarm/ORCH/open_round.sh)
+
+# Round 20: lanes
+
+Last merge commit: `ccdc9cb382ffcb5f6274b44b1b9a21e1437881c3` (2026-12-09 21:17, "[ORCH] round 19 closed: graph merge (M163 Theorems B, G and (T^0); (T*_4) by composition; M166's local criterion; M176's...").
+
+Status: opened 9 Dec 21:17 after round 19's close. Agreed with the user: the aim in `aim.md` (the user, 9 Dec: "Prove QS.N in Lean"), `Bridge` included (the user, 9 Dec,
+option (a) of `rounds/R19/RESULTS.md` §2). The proof lanes: `proof_plan.md` (draft; wave 1 waits for the user's go).
+
+## Open items carried over
+
+- From R18: mark in M158's table the t = 0 closings that use H40 (M160 REVIEW); `swarm/M164/G_proof.md` l. 3-5 still
+  says "not yet refereed".
+- `statements/N_proof_nodes.md`: l. 184 ("At h_F = 0, (T*) is open") stale since R17; (F1)(b), (F2) "real-analytic",
+  (P2) via the prime tree, N = 0 not stated (S5).
+- Evidence cited but untracked: `swarm/M163/lane/rows/`, `source_rows/` (X97 REVIEW; no graph fact cites them), and
+  the rows of M146, M148, M149, M150 (`git status`).
+- For K4's proof work and track C4 (X99 REVIEW, scope): the kind-10 checkers do not cover series with coefficients in
+  a residue field of transcendence degree 1, nor M152's clause G; if the surface certificates need them, C4 needs a
+  mixed mode.
+- Before [fa81b4a3] or other users of form 8a: the tie check (M177 REVIEW, ambiguity 1); in `proof_plan.md` as D1.
+- `swarm/M153/scoping.tex` l. 642-644 outdated on native_decide; two test files `ClusterCheck*.lean` in the cluster's
+  base Lean project.
+
+## Next lanes
+
+Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
+(`rules/ORCH.md`, A lane's life). Source in brackets.
+
+- M176-a. **Cell (ii) of the curve classification for germs** (M176 REVIEW, next step 3): write the germ setting of
+  M137's family B (uniformizer, Frenet section, scaling, the dictionary to R_0..R_3), or a short face proof when x_0
+  is transcendental; makes Theorem B_N (b400eeac in place form) ACCEPTED. Opus, 1-2 h, under 1 GB. [`swarm/M176/REVIEW.md`]
+- M151-a (parked, the user 7 Dec: useful for exposition later). **Level 4 against the literature:** repeat M151's Results A/B at level 4: is level 4 the same as QS through
+  r³ in some flux label? About an hour. [`swarm/M151/REVIEW.md`, Next steps]
+- S4-1. **Blueprint of (N)** (S4 FU1): one LaTeX text of the minimal route with dependencies (leanblueprint style), the
+  "ends" story as introduction; the user and the orchestrator (8 Dec): start as statements and dependencies, proof texts
+  per node when it is formalized. [`rounds/R19/strategy/strategy.tex` Sec. 5]
+- M167-c. **The row layer as chunked theorems**, built in one go (after M167-a). [`swarm/M167/REVIEW.md`]
+- S4-4. **The trust base in four rows** (S4 FU4): which rows each certificate of the minimal route uses; re-close
+  those using H13, H22, H31, H40 with R_0..R_3, DR_1, DR_2; the hierarchy around (DI). Opus, 3 h. [S4 Sec. 5]
+- S4-5. **(T*_3)** [bb93df15] (S4 FU5): the curve leaves with rows 0-8 (alt. 3's first exponent, alt1_R1 over Q,
+  E-form certificates); surface reruns in a second engine. Opus, 4 h. [S4 Sec. 5; M160 REVIEW]
+- S4-6. **Level-5 first-power filter** (S4 FU6, low priority): certify M149's level-5 helices with M163's Krawczyk
+  code, M161's harmonic-0 bracket vector; M163 REVIEW next step 4. Opus, 2 h. [S4 Sec. 5]
+- M166-a (parked, the user 8 Dec 14:03: no larger rerun of M166/w2; formalize the existing proof of (T)). **(T0) by a uniform
+  argument:** prove E_0 empty for all kappa (then (T) follows from M163's Theorems A and B, and the threefold and surface
+  nodes need no formalization). Random-point checks cannot give this; revive only with an idea for a uniform argument (S4:
+  a grading with positive weights at every end of the fibres) or a proof of emptiness of M166's jet strata. Untested:
+  off-theta q = 0 (w2 hit 60 GB), Sigma_4^theta, the ends. [`swarm/M166/result.md` Sec. 7; `rounds/R19/strategy/strategy.tex` Sec. 1.3]
+- T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec; not for the R18 strategy agent): a minimal runner in the
+  independent-lane package that stops on Singular's `?` error lines, like `qslib.singular.run`. [`swarm/M149/REVIEW.md`]
+
+## Lanes
+
+Next free IDs: M178 (Claude), X101 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+(independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
+about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
+this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
+
+| ID | Problem | Setup | Started, time limit | State |
+|---|---|---|---|---|
