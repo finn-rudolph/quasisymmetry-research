@@ -1,0 +1,14 @@
+cluster_out.py copy of job 32556186 (request X106/full_check), 12-10 18:29 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32556186|X106-full_check|mit_preemptable|CANCELLED by <uid>|0:0|00:44:25|08:00:00|2026-12-10T17:41:33|2026-12-10T18:25:58|1|node1326|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X106/full_check/slurm-%j.out
+32556186.batch|batch||CANCELLED|0:15|00:44:54||2026-12-10T17:41:33|2026-12-10T18:26:27||node1326|4||29512684K||
+32556186.extern|extern||COMPLETED|0:0|00:44:59||2026-12-10T17:41:33|2026-12-10T18:26:32||node1326|4||||
+
+== Slurm log slurm-32556186.out (935 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X106/full_check/slurm-32556186.out
+host node1326 job 32556186 restart 1 start 2026-12-10T17:41:38-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X106/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X106 commit $(git rev-parse HEAD) (expected 6f6098a33bf2ba7e9255ac497f7d19c2d0380c0c)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit check.sh $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X106 commit 6f6098a33bf2ba7e9255ac497f7d19c2d0380c0c (expected 6f6098a33bf2ba7e9255ac497f7d19c2d0380c0c)
+[2026-12-10T18:25:58.432] error: *** JOB 32556186 ON node1326 CANCELLED AT 2026-12-10T18:25:58 DUE to SIGNAL Terminated ***
+
