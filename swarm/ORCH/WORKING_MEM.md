@@ -89,8 +89,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
   - X103 (H2) cores 8-11, from 14:01, 4 h (stop 18:16); scope at 6 GB since 15:34 (this turn only). Cluster job
-    32549242 (its two whole checks) PASSED: 3.2 GB and 0.9 GB alone (OUT row 24d5b2d); the 4 GB kills were parallel
-    builds plus Codex in one cap. Branch X103 pushed to origin; cluster worktree `~/orcd/scratch/orch/lean_X103`.
+    32549242 built only `sorry` placeholders (correction row acca37a; check a lane's build log for "uses `sorry`"
+    before calling a cluster check passed). Rerun on acff89e (actual proofs) as job 32551911 (X103/whole_checks2);
+    when it ends: `cluster_out.py X103/whole_checks2 32551911`, meaning, X103's INBOX. X103 also tries both serially
+    at 6 GB locally. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
   - X106 (D1, data) cores 12-15, from 14:45, 4 h (18:59); scope at 6 GB since 15:34 (this turn only). Cluster: job
     32550352 (M164NormsAccept) PASSED, 4.7 GB; job 32549735 (M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
     NZeroC3D123N560Accept) queued; when it ends: `cluster_out.py X106/kernel_replays 32549735`, meaning, X106's INBOX.
