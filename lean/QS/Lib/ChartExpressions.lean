@@ -142,7 +142,7 @@ def rawMon (z : ℕ → Expr) : ℕ → ℕ → Expr
       let tail := rawMon (fun i => z (i + 1)) n (m / 256)
       if m % 256 = 0 then tail else .mul (.pow (z 0) (m % 256)) tail
 
-private theorem mono_uncons {F : Type*} [CommMonoid F] (x : ℕ → F) (m : ℕ) :
+theorem mono_uncons {F : Type*} [CommMonoid F] (x : ℕ → F) (m : ℕ) :
     mono x m = x 0 ^ (m % 256) * mono (fun i => x (i + 1)) (m / 256) := by
   rw [mono_eq_prod x (Nat.le_succ m), Finset.prod_range_succ', digit_zero,
     mono_eq_prod (fun i => x (i + 1)) (Nat.div_le_self m 256)]
