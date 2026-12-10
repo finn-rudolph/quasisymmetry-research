@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 20:04.
+10:26 on 272597c. Written 9 Dec 20:05.
 
 ## Aim of round 19
 
@@ -14,7 +14,7 @@ independent lanes never get it.
 - **M173** REVIEWED (pitfall accepted; stored forms accepted with additions: a length R ≤ D+1 check, forms for
   bivariate eliminants and nontrivial gcds; `swarm/M173/REVIEW.md`). For every track C brief: lint data with
   `swarm/M173/review/lint64.py`, chunk, time one real step first; M152 alt. 2's data collide (15-62 % of products
-  0 mod 2^64). Request p2_big: the two order-560 jobs (32445039, 32445040) still queued; when they end:
+  0 mod 2^64). Request p2_big: 32445040 OUT (timeout at 2 h, recorded 20:04); 32445039 still queued; when it ends:
   `cluster_out.py`, then a referee before any use (M173 REVIEW says what to read).
 - **Statement lanes, all statements today** (the user, 9 Dec evening: one lane per row of my table, tiers as
   proposed). Worktrees `~/Code/mhd_wt/<ID>`. At each end: referee per tier, merge, freeze.
