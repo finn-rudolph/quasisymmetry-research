@@ -1,0 +1,12 @@
+swarm/M177/review/indep_tests.lean:1190:102: error: Tactic `decide` proved that the proposition
+  (resHead compositeM_ok && (resPoints compositeM_ok).all (resAt compositeM_ok)) = true
+is false
+swarm/M177/review/indep_tests.lean:1237:44: error: Tactic `decide` proved that the proposition
+  detCheck det0_N1_K31 = true
+is false
+swarm/M177/review/indep_tests.lean:1242:44: error: Tactic `decide` proved that the proposition
+  detCheck det2_N3_K61 = true
+is false
+swarm/M177/review/indep_tests.lean:1250:44: error: Tactic `decide` proved that the proposition
+  detCheck det5_N3_K11 = true
+is false

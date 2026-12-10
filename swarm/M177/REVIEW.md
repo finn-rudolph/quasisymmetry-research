@@ -234,3 +234,17 @@ files (`scratch/M173/minors/minor161_135.json` also matches `swarm/M173/pilot/ge
 | `data_check.py`, `data_check.txt` | the witness data against X89, X73, M160's residue, `n0.tex` |
 | `sympy_sign_survey.py`, `.txt` | sympy's `resultant` against Mathlib's Sylvester determinant, 400 random pairs |
 | `zero_head_identity.py`, `.txt` | the identity behind E1, 300 random cases |
+
+## Addendum, 2026-12-09: re-check of the applied edits (commit 525a224)
+
+**FAITHFUL.** `git show 525a224 -- lean/` changes only `lean/QS/Defs/CertElim.lean` and
+`lean/statements/CertElimDet.md`, and the changes are my edits exactly:
+- **E1:** the one inserted line of `resLoop` and its docstring sentence, as proposed. The new `resLoop` is identical
+  to the `resLoop2` I tested (`diff` of the two definitions, names aside: none). The 7a sentence of the English is
+  added too.
+- **E3, E4** (the "counted from 1" variant in the English), **E5:** the proposed wording, verbatim. E2 is not applied.
+
+Rerun under `SW_CORES=8-11 SW_MEM_GB=3` against the edited checker (`review/indep_tests_lean_after_E1.txt`). All 98
+false claims are still rejected. The five 7a zero-head cases now pass. The 4 remaining rejections of correct claims
+are the composite-`M` case (`3 | lc` with `M = 2^128 − 1`) and the three `det = 0` cases (E2 not applied), as
+expected. `review/controls.lean` still passes, exit 0. The statement files are unchanged, so the verdicts stand.
