@@ -1,4 +1,4 @@
-# Lean statement lane X100: checkers for resultants, gcds and integer determinants (kinds 7 and 8)
+# Lean statement lane M177: checkers for resultants, gcds and integer determinants (kinds 7 and 8)
 
 **Rules:** `rules/lean/STATEMENT_LANE.md` (with `rules/COMMON.md`, `lean/README.md`).
 
@@ -29,11 +29,11 @@ statements: M169's format (`swarm/M169/result.md`, `lean/QS/Defs/CertPoly.lean`,
 - Do not prove the soundness statements, not even outside `QS/`. In `result.md`, say for each why you expect it to be
   true and which step is the delicate one.
 - Running beside you: X98 (statements for the surfaces and germs) and X99 (checkers for kinds 10 and 11). None of you
-  writes another's files.
+  writes another's files. (This brief was first X100's, a Codex lane stopped before it wrote anything.)
 
 **Small proofs:** the witnesses.
 
-**Setup:** cores 8-11, memory: your scope's cap of 3 GB, Lean included (a statement file checks in 1.2-1.6 GB;
-`swarm/sw lean` sets Lean's threads from your share), worktree `~/Code/mhd_wt/X100` (branch X100), time limit 3 h from
-the start your log gives. If 3 GB is not enough for a check you need, say so at once in your status line (`STATUS
+**Setup:** cores 8-11, memory 3 GB (`SW_MEM_GB=3 swarm/sw lean M177 …`; a statement file checks in 1.2-1.6 GB, and
+`swarm/sw lean` sets Lean's threads from the share), worktree `~/Code/mhd_wt/M177` (branch M177), time limit 3 h from
+the start in your prompt. If 3 GB is not enough for a check you need, say so at once in your status line (`STATUS
 HH:MM | MEMORY: <which check, how much> | ...`) and in result.md; never weaken a statement or skip a check to fit.
