@@ -1,0 +1,52 @@
+../swarm/M177/review/indep_tests.lean:1159:90: error: Tactic `decide` proved that the proposition
+  (resHead r1m2n3_ok && (resPoints r1m2n3_ok).all (resAt r1m2n3_ok)) = true
+is false
+../swarm/M177/review/indep_tests.lean:1172:90: error: Tactic `decide` proved that the proposition
+  (resHead r2m1n2_ok && (resPoints r2m1n2_ok).all (resAt r2m1n2_ok)) = true
+is false
+../swarm/M177/review/indep_tests.lean:1181:108: error: Tactic `decide` proved that the proposition
+  (resHead formal_f_r1m2n3 && (resPoints formal_f_r1m2n3).all (resAt formal_f_r1m2n3)) = true
+is false
+../swarm/M177/review/indep_tests.lean:1185:108: error: Tactic `decide` proved that the proposition
+  (resHead formal_g_r1m3n2 && (resPoints formal_g_r1m3n2).all (resAt formal_g_r1m3n2)) = true
+is false
+../swarm/M177/review/indep_tests.lean:1189:117: error: Tactic `decide` proved that the proposition
+  (resHead formal_both_r0m2n2 && (resPoints formal_both_r0m2n2).all (resAt formal_both_r0m2n2)) = true
+is false
+../swarm/M177/review/indep_tests.lean:1190:102: error: Tactic `decide` proved that the proposition
+  (resHead compositeM_ok && (resPoints compositeM_ok).all (resAt compositeM_ok)) = true
+is false
+../swarm/M177/review/indep_tests.lean:1237:44: error: Tactic `decide` proved that the proposition
+  detCheck det0_N1_K31 = true
+is false
+../swarm/M177/review/indep_tests.lean:1242:44: error: Tactic `decide` proved that the proposition
+  detCheck det2_N3_K61 = true
+is false
+../swarm/M177/review/indep_tests.lean:1250:44: error: Tactic `decide` proved that the proposition
+  detCheck det5_N3_K11 = true
+is false
+Command exited with non-zero status 1
+	Command being timed: "lean ../swarm/M177/review/indep_tests.lean"
+	User time (seconds): 3.97
+	System time (seconds): 0.66
+	Percent of CPU this job got: 131%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1143732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1014
+	Minor (reclaiming a frame) page faults: 58703
+	Voluntary context switches: 8144
+	Involuntary context switches: 326
+	Swaps: 0
+	File system inputs: 194008
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+EXIT 1

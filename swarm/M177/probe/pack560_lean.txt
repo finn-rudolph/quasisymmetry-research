@@ -1,0 +1,44 @@
+type checking took 5.42s
+cumulative profiling times:
+	attribute application 0.0258ms
+	compilation (IR) 0.0944ms
+	compilation (LCNF base) 0.591ms
+	compilation (LCNF impure) 0.283ms
+	compilation (LCNF mono) 0.361ms
+	declTypeLinter 1.25ms
+	elaboration 5.75ms
+	fix level params 0.017ms
+	instantiate metavars 0.0185ms
+	let-to-have transformation 0.0201ms
+	linting 17.6ms
+	module linting 0.147ms
+	parsing 0.81ms
+	process pre-definitions 0.328ms
+	share common exprs 0.226ms
+	tactic execution 0.525ms
+	tacticAnalysis 1.43ms
+	type checking 5.46s
+	typeclass inference 1.47ms
+	Command being timed: "lean scratch/M177_pack560.lean"
+	User time (seconds): 4.04
+	System time (seconds): 2.19
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1771908
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 879
+	Minor (reclaiming a frame) page faults: 235682
+	Voluntary context switches: 2720
+	Involuntary context switches: 85
+	Swaps: 0
+	File system inputs: 104664
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
