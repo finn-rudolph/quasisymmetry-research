@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec.
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:00 (cluster, watcher).
 
 ## Start of the session (10 Dec)
 
@@ -87,9 +87,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Running
 
-- Cluster: 32445039 (M173/p2_big, comparison only) queued; NOTE row in R20's JOBS. When it ends:
-  `swarm/ORCH/cluster_out.py M173/p2_big 32445039`, check the log for home paths, then again with
-  `--meaning "..." --append`; commit; a referee before any use (M173 REVIEW says what to read).
+- Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
+  at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 - Memory: `swarm.slice` caps all lanes at 9 GB together (15 GB machine); Lean's `.olean` pages are shared, so real
