@@ -1,0 +1,46 @@
+X114, Lean commit 4de5a3a, cores 8-11, 3 GiB scope.
+
+Generation from the committed X89 source and C4
+SW_CORES=8-11 swarm/sw run X114 lean/gen/cert_branch_rank.py
+SW_CORES=8-11 swarm/sw run X114 lean/gen/cert_low_degree_irred.py
+
+The initial rank generation built the X89 row cache from scratch. All 24 raw hashes
+matched X89/verify.txt before branch extraction. A second invocation of both generators
+after commit completed with git diff --exit-code -- lean/QS/Data lean/QS/Tests equal to 0.
+wrote CertBranchRankU.lean, 297417 bytes
+wrote CertBranchRankV.lean, 286318 bytes
+C4 polynomial data, prime 11
+
+Hash lint, performed before kernel checks and after generating the mutation
+SW_CORES=8-11 swarm/sw run X114 swarm/M173/review/lint64.py lean/QS/Data/CertBranchRankU.lean lean/QS/Data/CertBranchRankV.lean lean/QS/Data/CertIrredC4.lean
+See swarm/X114/lint64.txt.
+
+Single-kernel probes (wall time includes Lean startup)
+swarm/sw lean X114 lake lean scratch/X114/one.lean
+  generatorCheck Examples.V.cert0 Examples.V.jet1 = true, exit 0, 1.45 s, maximum RSS 1003444 KiB
+swarm/sw lean X114 lake lean scratch/X114/oneFull.lean
+  check Examples.V.cert0 = true, exit 0, 4.54 s, maximum RSS 1529196 KiB
+The second fact also occurs in the committed witness as v0.
+
+All C5 certificates, controls, C4 inputs and the C5 evaluation tests
+swarm/sw lean X114 lake build QS.Proofs.CertBranchRank_witness QS.Proofs.CertLowDegreeIrred_witness QS.Tests.CertBranchRank
+✔ [2568/2581] Built QS.Data.CertBranchRankV (2.3s)
+✔ [2569/2581] Built QS.Data.CertBranchRankU (2.5s)
+✔ [2574/2581] Built QS.Tests.CertBranchRank (1.1s)
+✔ [2575/2581] Built QS.Statements.CertBranchRank_witness (534ms)
+✔ [2577/2581] Built QS.Proofs.CertLowDegreeIrred_witness (510ms)
+✔ [2580/2581] Built QS.Proofs.CertBranchRank_witness (24s)
+Build completed successfully (2581 jobs).
+wall 32.06 seconds; maximum RSS 1559888 KiB
+
+Full project run on the committed Lean files, exit 0
+swarm/sw lean X114 lean/check.sh
+  200 rows, 190 frozen; 460 project files
+  0 hits
+  exit 0; declarations that use sorry: 44
+  5725 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CertBranchRankSound.proof             draft    sorry: QS.CertBranchRankSound
+  QS.CertBranchRank_witness.proof          draft    proved
+  QS.CertLowDegreeIrredSound.proof         draft    sorry: QS.CertLowDegreeIrredSound
+  QS.CertLowDegreeIrred_witness.proof      draft    proved
+  PASS

@@ -1,0 +1,2 @@
+
+12-10 17:13 orchestrator: one more format question in your scope (`rounds/R19/RESULTS.md` §2 item 2): kind 10 does not cover series over a residue field of transcendence degree one, nor clause G. X113 (regular leaves, ended, branch X113, `swarm/X113/result.md`, RegularBoundedCentre) has six named lemmas that need it. Include it in your per-kind answer in result.md (is an extension of kind 10 needed, and what would it carry); if you make it, it is a new checker beside the frozen ones, never an edit of them.
