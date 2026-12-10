@@ -1,0 +1,10 @@
+chart U: 8 jets, local terms per jet [26, 26, 26, 26, 26, 26, 26, 26]
+  cert0: rank 18, nonempty rows 80, relations 17 (match free columns: True), free columns absent from every row 9, relations meeting a row 8, relations whose column occurs 8
+  cert1: rank 25, nonempty rows 100, relations 10 (match free columns: True), free columns absent from every row 8, relations meeting a row 2, relations whose column occurs 2
+  cert2: rank 19, nonempty rows 90, relations 16 (match free columns: True), free columns absent from every row 9, relations meeting a row 7, relations whose column occurs 7
+  cert3: rank 18, nonempty rows 84, relations 17 (match free columns: True), free columns absent from every row 9, relations meeting a row 8, relations whose column occurs 8
+chart V: 8 jets, local terms per jet [26, 26, 26, 26, 26, 26, 26, 26]
+  cert0: rank 18, nonempty rows 80, relations 17 (match free columns: True), free columns absent from every row 9, relations meeting a row 8, relations whose column occurs 8
+  cert1: rank 25, nonempty rows 100, relations 10 (match free columns: True), free columns absent from every row 8, relations meeting a row 2, relations whose column occurs 2
+  cert2: rank 19, nonempty rows 90, relations 16 (match free columns: True), free columns absent from every row 9, relations meeting a row 7, relations whose column occurs 7
+  cert3: rank 18, nonempty rows 84, relations 17 (match free columns: True), free columns absent from every row 9, relations meeting a row 8, relations whose column occurs 8
