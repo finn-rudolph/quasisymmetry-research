@@ -100,8 +100,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     (committed 2628139 on branch X116). Opus research referee (Agent, cores 4-7) writes `swarm/X116/REVIEW.md` in the
     worktree, uncommitted; then commit it, merge, and brief a Lean lane for `GermCellII` if ACCEPTED.
   - X119 (H3: `QZeroJets`, `QZeroOfHierarchy`, `QZero_witness`) cores 4-7, 3 GB, from 18:13, 3 h (stop about 21:28).
-  - X112 (K3: `ThreefoldDimension`, `ThreefoldDominance`, then four more) cores 12-15 (shared with X106's referee,
-    which has ended), 3 GB (raised to 6 GB at 18:12 for this turn, scope run-p181254-i198838), from 16:21, 4 h (stop about 20:36).
+  - X112 (K3) ENDED 18:16 (context limit): `RadialDepths`, `VelocityBoundary` proved; the other four rest on eight
+    named lemmas. Check PASS in its worktree. Opus proof referee (Agent, cores 12-15) writes `swarm/X112/REVIEW.md`,
+    uncommitted; then commit, merge, copy build. Its branch predates X109's merge (`PlaceInduced` shows as sorry there).
+  - X120 (kinds 9, 13 soundness: `CertBranchRankSound`, `CertLowDegreeIrredSound`) cores 12-15, 3 GB, from 18:19, 3 h.
   Follow-ups not yet launched (continuations of plan items): X111's five lemmas (cheapest first: stationary slope,
   row coefficients, canonical chart, log pole, algebraic centre); X103's two hierarchy lemmas.
   Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X105 (`TCoreOfParts`, statement;
@@ -109,7 +111,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): the soundness proofs of kinds 9 and 13 (`CertBranchRankSound`, `CertLowDegreeIrredSound`, frozen, `sorry`), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): X112's, X111's and X103's named lemmas (continuations), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - Cluster: job 32556186 (X106/full_check) running. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
