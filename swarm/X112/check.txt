@@ -1,0 +1,8 @@
+  7604 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CollisionBoundaryOrders.proof         frozen   sorry: QS.TStar.Grading.collisionFormalPivot, QS.TStar.Grading.lineFactor_axis, QS.TStar.Grading.lineFactor_coefficients
+  QS.CollisionFirstLayer.proof             frozen   sorry: QS.TStar.Grading.collisionFormalPivot, QS.TStar.Grading.collision_axis_equations, QS.TStar.Grading.collision_centered_coefficients
+  QS.RadialDepths.proof                    frozen   proved
+  QS.ThreefoldDimension.proof              frozen   sorry: QS.NineRowsGenericFibre, QS.PlaceInduced, QS.fourfold_has_transcendental_boundary_slope
+  QS.ThreefoldDominance.proof              frozen   sorry: QS.PlaceInduced, QS.no_threefold_over_position_surface
+  QS.VelocityBoundary.proof                frozen   proved
+  PASS
