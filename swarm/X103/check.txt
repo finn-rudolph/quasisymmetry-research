@@ -42,3 +42,10 @@ Exit 0. Selected output:
 The project import closures of the two cluster-checked targets have identical sources
 at acff89e and d563e3d. ChartJetStepR6 has 6 project modules including itself;
 ChartRowH04Division has 34. Checked using check.py import_graph/closure and git diff.
+
+Supplemental 6 GB build: ChartJetStepR6 built in 38 seconds. All 441 modules outside
+the H04 closure other than the empty library root built (8311 Lake jobs, exit 0).
+Standard check.py axiom walk over the available non-test modules:
+PROOF	QS.BridgeOfHierarchy.proof
+PROOF	QS.Hierarchy.proof	QS.Hierarchy.ResidualSeries.quartic_rows,QS.Hierarchy.ResidualSeries.cubic_rows
+6540 declarations checked across 437 imported modules; 0 failures
