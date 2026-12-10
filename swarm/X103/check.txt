@@ -1,0 +1,44 @@
+Proof source d563e3d982b1c7c9339c9b3cb399ef3a8b668041
+
+Local builds through swarm/sw lean X103 (6 GB, one Lean thread):
+lake build QS.Proofs.Hierarchy QS.Proofs.BridgeOfHierarchy — exit 0.
+lake build QS.Proofs.HierarchyResidualSeries — exit 0.
+Last lake build QS.Proofs.Hierarchy — exit 0 with its two named row lemmas open.
+
+lake env lean on imports QS.Proofs.BridgeOfHierarchy and QS.Proofs.Hierarchy:
+'QS.BridgeOfHierarchy.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Hierarchy.quadratic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Hierarchy.level_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Hierarchy.proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.Hierarchy.exists_residual_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.Hierarchy.ResidualSeries.cubic_rows' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QS.Hierarchy.ResidualSeries.quartic_rows' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+Project source checks (check.py register, hashes and forbidden-source functions):
+448 Lean source files, 210 register entries, 189 frozen hashes
+0 register errors, 0 forbidden source hits
+
+SW_CORES=8-11 SW_MEM_GB=6 swarm/sw run X103 swarm/M145/hierarchy_check.py
+Exit 0. Selected output:
+[  5.8s] (13) R and S are sigma-invariant (real)
+[ 11.6s] (13) C3 agrees symbolically (35 terms)
+[ 11.6s] (13) L4_W11 agrees symbolically (126 terms)
+[ 11.6s] (13) L4_H03 agrees symbolically (363 terms)
+[ 11.6s] (13) L4_H12 agrees symbolically (331 terms)
+[ 11.6s] (13) L4_H21 agrees symbolically (331 terms)
+[ 11.6s] (13) L4_H30 agrees symbolically (363 terms)
+[ 11.6s] (13) L5_W12 agrees symbolically (990 terms)
+[ 11.6s] (13) L5_W21 agrees symbolically (990 terms)
+[ 11.6s] (13) L5_H04 agrees symbolically (2417 terms)
+[ 11.6s] (13) L5_H13 agrees symbolically (2269 terms)
+[ 11.6s] (13) L5_H22 agrees symbolically (2281 terms)
+[ 11.6s] (13) L5_H31 agrees symbolically (2269 terms)
+[ 11.6s] (13) L5_H40 agrees symbolically (2417 terms)
+[ 11.6s] (13) W03, W30 vanish after the quintupole
+[ 11.6s] (13) files: sigma(H03) = H30, sigma(H12) = H21, sigma(W12) = W21, sigma(H04) = H40, sigma(H13) = H31; C3, W11, H22 sigma-invariant
+[ 12.3s] (17) genuine rows up to sigma: {'C3': 35, 'W11': 126, 'H03': 363, 'W12': 990, 'H22': 2281} total 3795 terms; all thirteen rows: 15182
+[ 12.3s] ALL CHECKS PASS
+
+The project import closures of the two cluster-checked targets have identical sources
+at acff89e and d563e3d. ChartJetStepR6 has 6 project modules including itself;
+ChartRowH04Division has 34. Checked using check.py import_graph/closure and git diff.
