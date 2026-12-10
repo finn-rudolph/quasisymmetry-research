@@ -172,3 +172,15 @@ tree, `lean/gen/cert_place.py` reproduces all four data files byte for byte, wit
 `review/check_referee.txt` (check.sh), `review/controls.lean` and `.txt` (stated reasons of the controls),
 `review/sanity.lean` and `.txt` (false facts fail), `review/probes.lean` and `.txt` (guards of Lemma C1),
 `review/witness_rebuild.txt` (times and peaks), `review/regen.txt` (the generator reproduces the data).
+
+## Addendum, 9 Dec: check of the applied edits (commit 47a3f8c)
+
+**FAITHFUL.** Outside `REVIEW.md` and `review/`, commit 47a3f8c changes three files, and nothing else:
+- `CertPlace_witness_static.lean` gets E2 exactly: the conjunct `chartWeights staticWeights cancelZero 0 cancelZero
+  = false`, and the docstring with its line wrapped before "second", which only changes the layout.
+- `CertPlaceSound.md` gets E1 in E2's wording, without the parenthesis "(zero after normalization)". The sentence stays
+  accurate, so the parenthesis is optional.
+- `result.md` gets the static row "the forms 1 and `t ti - 1` for `t ti - 1`", as proposed.
+
+The witness's proof needs no change. The new conjunct is the last example of `review/controls.lean`, proved by the
+kernel.
