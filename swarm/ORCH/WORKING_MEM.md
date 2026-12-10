@@ -109,8 +109,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   - X113 (K4b) ENDED 17:07 (context limit): four leaves conditional on 18 named sorry lemmas (row calculations) and
     `EightRowsAreFour` (CA: now on `QS.N`'s tree, so CA is next). Opus proof referee (Agent, since 17:12, cores 4-7)
     writes `swarm/X113/REVIEW.md`: commit it, then merge. Kind 10 at residue fields of trdeg 1: asked of X114.
-  - X114 (S2: formats for kinds 9, 13, 15, 16 where still needed; kind 12 design note; statement lane, light)
-    cores 8-11, 3 GB, from 17:06, 3 h (stop about 20:21). Needs a light referee at its end.
+  - X114 (S2) ENDED 17:25: kinds 9, 13 as draft statements with kernel-checked witnesses; designs for kind 10
+    (mixed mode) and 12. Opus light referee (Agent, since 17:29, cores 8-11) writes `swarm/X114/REVIEW.md`; then
+    edits if any, the freeze (user's go), merge.
   Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
