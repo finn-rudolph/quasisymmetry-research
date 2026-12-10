@@ -1,5 +1,176 @@
 module
 
 public import QS.Statements.RegularWallMoving
+import QS.Proofs.RegularChart
+import QS.Proofs.EightRowsAreFour
+import QS.Proofs.RegularWallMinor
+import QS.Lib.ValuationLinearSystem
+import Mathlib.Algebra.CharP.Algebra
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Tactic.LinearCombination
 
-public theorem QS.RegularWallMoving.proof : QS.RegularWallMoving := sorry
+namespace QS
+namespace TStar.RegularChartPoint
+
+open Matrix Polynomial
+
+variable {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
+    {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}
+
+private noncomputable abbrev B (p : RegularChartPoint k δ ν) := p.t*p.z^2
+
+/-- The two resultant eliminations over ℚ(B), including the denominators cleared
+in the Bézout step. On the F factor use q''' and its two derivatives. On the
+complement use EG and its two derivatives after solving G for h/x². -/
+private theorem moving_amplitude_eliminants (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : ν (B p) = 0)
+    (hB1 : ν (B p - 1) = 0) (hB4 : ν (B p - 4) = 0)
+    (hB' : ν (δ (B p)) = 0) :
+    ∃ q : Polynomial ℂ, q ≠ 0 ∧ 0 < ν (aeval (B p) q) := sorry
+
+/-- The coefficients in h/x² of the constant-amplitude resultants have this gcd,
+including when B lies in an enlarged field of differential constants. -/
+private theorem constant_amplitude_gcd (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : ν (B p) = 0)
+    (h1 : ν (B p-1) = 0) (h4 : ν (B p-4) = 0) (hB' : 0 < ν (δ (B p))) :
+    0 < ν (32*(B p)^2*(B p-4)*(B p-1)^2) := sorry
+
+private theorem wall_amplitudes (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : ν (B p) = 0) :
+    0 < ν (B p-1) ∨ 0 < ν (B p-4) := by
+  by_contra! H
+  have h1 := H.1.antisymm (ν.map_le_sub hB.ge (by simp))
+  have h4 := H.2.antisymm (ν.map_le_sub hB.ge ((mem_valRing _ _).mp (ofNat_mem _ 4)))
+  rcases (p.regular.1 _ hB.ge).eq_or_lt with hD | hD
+  · obtain ⟨q,hq,hval⟩ := moving_amplitude_eliminants p hd hx hB h1 h4 hD.symm
+    by_cases hind : ResidueIndep ν ![B p]
+    · exact (hind.val_aeval q hq).not_gt hval
+    obtain ⟨c,hc⟩ := exists_const_residue_of_not_indep p.place hB.ge hind
+    have hv := p.regular.2 _ hc
+    simp only [map_sub,Derivation.map_algebraMap,sub_zero,← hD] at hv
+    exact hv.false
+  · have hv := constant_amplitude_gcd p hd hx hB h1 h4 hD
+    have h32 : ν (32:F) = 0 := by
+      simpa only [map_ofNat] using p.place.trivial_on_const (32 : ℂ) (by norm_num)
+    rw [ν.map_mul,ν.map_mul,ν.map_mul,ν.map_pow,ν.map_pow,h32,hB,h4,h1] at hv
+    simp only [nsmul_zero,add_zero] at hv
+    exact hv.false
+
+private noncomputable abbrev integralX (p : RegularChartPoint k δ ν) (hx : ResidueIndep ν ![p.x]) :
+    valRing ν := ⟨p.x,(mem_valRing _ _).mpr hx.singleton_val.ge⟩
+private noncomputable abbrev residueL (p : RegularChartPoint k δ ν) :=
+  resMap ν (⟨p.l,(mem_valRing _ _).mpr p.l_bounded⟩ : valRing ν)
+
+/-- W₃₀ and W₃₁ after the W₁₁ pivot at B=1. The powers of h undo X83's choice h=1. -/
+private theorem unit_amplitude_faces (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-1)) :
+    let X := resMap ν (integralX p hx)
+    let L := residueL p
+    let h := resMap ν (placeConstants p.place k.hF)
+    L^2-2*L*X+2*X^2-2*h = 0 ∧
+      4*L^3-18*L^2*X+28*L*X^2-4*h*L-17*X^3+9*h*X = 0 := sorry
+
+private theorem unit_amplitude_false (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-1)) : False := by
+  let := ((resMap ν).comp (placeConstants p.place)).toAlgebra
+  let X := resMap ν (integralX p hx)
+  let L := residueL p
+  let H := algebraMap ℂ (ResField ν) k.hF
+  obtain ⟨hA,hC⟩ := unit_amplitude_faces p hd hx hB
+  change L^2-2*L*X+2*X^2-2*H = 0 at hA
+  change 4*L^3-18*L^2*X+28*L*X^2-4*H*L-17*X^3+9*H*X = 0 at hC
+  let q : Polynomial ℂ := C 9*Polynomial.X^6 - C (42*k.hF)*Polynomial.X^4 +
+    C (65*k.hF^2)*Polynomial.X^2 - C (32*k.hF^3)
+  apply hx.transcendental_residue p.place (integralX p hx)
+  refine ⟨q,fun he => ?_,?_⟩
+  · have h := congrArg (fun f : Polynomial ℂ => f.coeff 6) he
+    simp only [q,coeff_sub,coeff_add,coeff_C,coeff_C_mul,coeff_X_pow,coeff_zero] at h
+    norm_num at h
+  · simp only [q,map_sub,map_add,map_mul,map_pow,aeval_X,aeval_C,map_ofNat]
+    change 9*X^6 - 42*H*X^4 + 65*H^2*X^2 - 32*H^3 = 0
+    linear_combination 2*(8*H*L^2-6*L*X^3-14*H*L*X+15*X^4-15*H*X^2+8*H^2)*hA -
+      (4*H*L-3*X^3+3*H*X)*hC
+
+/-- Stable divisor remaining after differentiating the C₃ profile contribution
+three times in x at B = 4. -/
+private theorem four_amplitude_slope (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-4)) : 0 < ν (3*p.l - 4*p.x) := sorry
+
+private def WallProfile (k : Constants ℂ) : Prop :=
+  k.hFF = 3*k.hF ∧ k.hFFF = 3*k.hF ∧ k.omF = 0 ∧ k.omG = 0 ∧ k.lFG = 0 ∧
+  k.hFFFF = 0 ∧ k.mFFG = 0 ∧ k.mFGG = 0 ∧ k.mGGG = 0 ∧
+  3*k.lFF = k.mFFF ∧ k.lFF = -k.hF*k.lGG
+
+/-- The thirteen wall faces on the surviving residue, with the remaining five
+level-five faces supplied by the eight-row theorem. -/
+private theorem four_amplitude_profile (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-4)) (hL : 0 < ν (3*p.l-4*p.x))
+    (hrows : ∀ i, p.point (row8 k i) = 0) : WallProfile k := sorry
+
+private noncomputable abbrev wallSpeed (p : RegularChartPoint k δ ν) (a : ℂ) :=
+  algebraMap ℂ F a * (p.l - 4*p.x/3)
+private noncomputable abbrev wallSpin (p : RegularChartPoint k δ ν) := (B p-4)/4
+private noncomputable abbrev forcing (p : RegularChartPoint k δ ν) (a : ℂ) :=
+  2*p.beta*(algebraMap ℂ F a)^2 / p.z
+
+private noncomputable def wallColumns (p : RegularChartPoint k δ ν) (a : ℂ) : Fin 9 → F :=
+  let D := algebraMap ℂ F a • δ
+  let n := wallSpeed p a
+  let v := wallSpin p
+  let T := forcing p a
+  ![n,D n,D (D n),v,D v,D (D v),D (D (D v)),T,algebraMap ℂ F k.mFFF*T]
+
+private noncomputable abbrev wallCut (p : RegularChartPoint k δ ν) (a : ℂ) :=
+  min (ν (wallSpeed p a)) (min (ν (wallSpin p)) (ν (forcing p a)))
+
+/-- The nine conormal equations at the +2 square root. One may use 1/z in the
+original field: Z-2 = (B-4)/4 and T = 2/z modulo products of two normals.
+Here a² h = 1 and aD is the normalized derivation. -/
+private theorem wall_normal_rows (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-4)) (hL : 0 < ν (3*p.l-4*p.x))
+    (hprof : WallProfile k) (hrows : ∀ i, p.point (row8 k i) = 0)
+    (a : ℂ) (ha : a^2*k.hF = 1) :
+    ∀ i, wallCut p a < ν ((WallMinor.matrix (algebraMap ℂ F a*p.x) *ᵥ wallColumns p a) i) := sorry
+
+private theorem wall_false (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
+    (hx : ResidueIndep ν ![p.x]) (hwall : ν p.t + 2 • ν p.z = 0) : False := by
+  have hB : ν (B p) = 0 := by rwa [B,ν.map_mul,ν.map_pow]
+  rcases wall_amplitudes p hd hx hB with he | he
+  · exact unit_amplitude_false p hd hx he
+  have hL := four_amplitude_slope p hd hx he
+  have hrows (i : Fin 8) := p.vanishes _ ((EightRowsAreFour.proof k).2 i)
+  have hk := four_amplitude_profile p hd hx he hL hrows
+  obtain ⟨s,hs⟩ := IsAlgClosed.exists_pow_nat_eq k.hF (by decide : 0 < 2)
+  have hs' : s ≠ 0 := by
+    rintro rfl
+    exact (right_ne_zero_of_mul hd) (by simpa using hs.symm)
+  let a := s⁻¹
+  have ha : a^2*k.hF = 1 := by rw [←hs]; simp [a,hs']
+  let A := WallMinor.matrix (placeConstants p.place a * integralX p hx)
+  have hmap : (valRing ν).subtype.mapMatrix A = WallMinor.matrix (algebraMap ℂ F a*p.x) :=
+    WallMinor.map_matrix _ _
+  have hdet : ν (A.det : F) = 0 := by
+    rw [show (A.det : F) = _ from (valRing ν).subtype.map_det A,hmap]
+    exact WallMinor.determinant_unit hx a (inv_ne_zero hs')
+  have hz : p.z ≠ 0 := by intro H; simp [B,H] at hB
+  have hforce : forcing p a ≠ 0 := by
+    let : CharZero F := charZero_of_injective_ringHom (algebraMap ℂ F).injective
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (p.beta_ne (left_ne_zero_of_mul hd)))
+      (pow_ne_zero _ ((map_ne_zero (algebraMap ℂ F)).mpr (inv_ne_zero hs')))) hz
+  have hμ : wallCut p a ≠ ⊤ := (lt_of_le_of_lt
+    ((min_le_right ..).trans (min_le_right ..)) (lt_top_iff_ne_top.mpr (ν.ne_top_iff.mpr hforce))).ne
+  have h := wall_normal_rows p hd hx he hL hk hrows a ha
+  rw [←hmap] at h
+  have H := (valuation_mulVec_gt_iff A _ hdet hμ).mp h
+  exact (lt_min (H 0) (lt_min (H 3) (H 7))).false
+
+end TStar.RegularChartPoint
+
+open TStar
+
+public theorem RegularWallMoving.proof : RegularWallMoving := by
+  intro k hd I hI hJ _ _ F _ _ _ _ _ δ hi ν hp val ht hr hx hw
+  let p := RegularChartPoint.ofPrime I hJ hi hp hr ht
+  exact RegularChartPoint.wall_false p hd hx hw
+
+end QS
