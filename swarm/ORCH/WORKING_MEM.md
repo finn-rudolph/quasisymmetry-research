@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 19:47.
+10:26 on 272597c. Written 9 Dec 20:02.
 
 ## Aim of round 19
 
@@ -31,9 +31,10 @@ independent lanes never get it.
   - X97 C2: reviewed (all FAITHFUL), merged, frozen; notes for its proof lane in its review.
 - **M176** REVIEWED (Lemmas T, L, A, I accepted; b400eeac's place form accepted in outline, pending cell (ii) for
   germs: candidate M176-a).
-- **X98** ENDED 19:48 (all statements, both witnesses proved, check PASS); its referee (Opus, careful for IsGerm
-  and PlaceLeaf, light for the rest) RUNNING from 19:47, cores 0-3, 4 GB, worktree `~/Code/mhd_wt/X98`; its end
-  notifies me. Then: I apply its edits (a referee's writes outside REVIEW are refused), it checks them, merge, freeze.
+- **X98** REVIEWED (all FAITHFUL; `NoSurface` ready for K5; `swarm/X98/REVIEW.md`). Docstring edits E1-E4 applied by
+  me (c4ec94f, check PASS); the referee checks them; then merge, freeze. Asked the user: `letI` in proofs (REVIEW,
+  ambiguity 3: README forbids local instances, check.py does not flag `letI`), needed before the `NoTransversalTX`
+  proof lane. Ambiguities 1, 2 kept as recommended; 4 (composition statements per case proof) only if proofs split.
 - **X99** (checkers, kinds 10, 11) continued on Opus from 19:40, 3 h, cores 4-7, 2 GB, same worktree; its end
   notifies me. Then its light referee.
 - **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
