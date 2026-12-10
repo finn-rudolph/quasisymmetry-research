@@ -92,7 +92,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     32549242 built only `sorry` placeholders (correction row acca37a; check a lane's build log for "uses `sorry`"
     before calling a cluster check passed). Rerun on acff89e (actual proofs), job 32551911: both PASS,
     ChartRowH04Division 10.4 GB alone, ChartJetStepR6 5.9 GB (OUT c5caf91). X103's merge check needs about 11 GB on
-    the workstation with the other lanes stopped, or runs on the cluster. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
+    the workstation with the other lanes stopped, or runs on the cluster. Full check at cc346e8: job 32556063
+    (X103/full_check); when it ends: `cluster_out.py X103/full_check 32556063`, meaning, X103's INBOX. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
   - X106 (D1, data) cores 12-15, from 14:45, 4 h (18:59); scope at 6 GB since 15:34 (this turn only). Cluster: job
     32550352 (M164NormsAccept) PASSED, 4.7 GB; job 32549735 (M155Alt1R2FiniteClosings, NZeroC3D135N560Accept,
     NZeroC3D123N560Accept) PASSED, 7.3 / 6.9 / 6.9 GB each alone (OUT 16ccc47): X106's merge check needs SW_MEM_GB >= 8
