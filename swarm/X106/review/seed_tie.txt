@@ -1,0 +1,8 @@
+# command: swarm/sw run X106 swarm/X106/review/seed_tie.py swarm/M160/scratch/rows
+# cached rows checked against swarm/M160/n0/verify9.txt (sha256 of the decompressed files):
+#   00 d048ff14b4a5f80c8e408a1f93f5ba30049a9f46c4d8d7647f76bd8806c00921 matches
+#   03 3e519f782de8fa441afa3431119fe77c30aa50eccf643f3a00fbf04bbcaf1624 matches
+#   06 b90f01b82884384aafdf06ce64c0c227d6c7428cac6e8efbc38975beb1e2fdc9 matches
+row 00 vs R0_Xi at dl=1: terms 768 / 768, same support True, ratios [Fraction(1, 1)]
+row 03 vs R1_W12 at dl=1: terms 2902 / 2902, same support True, ratios [Fraction(1, 1)]
+row 06 vs R2_W21 at dl=1: terms 2895 / 2895, same support True, ratios [Fraction(1, 1)]

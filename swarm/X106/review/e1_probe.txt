@@ -1,0 +1,10 @@
+# Referee probe for edit E1 (swarm/X106/REVIEW.md), worktree X106 at 6f6098a (Lean sources unchanged after it).
+# command: SW_MEM_GB=4 swarm/sw lean X106 lake lean ../swarm/X106/review/e1_probe.lean
+# result: exit 0, no messages; wall 0:14.21 (dependencies already built), max RSS 1.71 GB.
+#   The three `checkTableAtOne x91Alph bias 1 (TStar.rowTable b) 7 row{3b} = true` (b = 0, 1, 2) and the
+#   negative control `checkTable x91Alph bias 1 (TStar.rowTable 0) row0 = false` all pass `decide +kernel`.
+# negative control 2: the same file with `(TStar.rowTable 0) 7 row3` in place of `(TStar.rowTable 1) 7 row3`
+#   fails with "(kernel) application type mismatch" at that example (exit 1), so the file is really checked.
+# Python cross-check (seed_tie.txt): X89 rows 00, 03, 06 equal M146 R0_Xi, R1_W12, R2_W21 at dl = 1 term by term.
+# Scales: den0 = 64, den3 = den6 = 1024; TStar.Data.R0_Xi.scale = 1/64, R1_W12.scale = R2_W21.scale = 1/1024,
+#   so the coefficient multiplier of checkTable is 1.
