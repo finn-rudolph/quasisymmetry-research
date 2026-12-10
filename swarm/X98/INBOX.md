@@ -1,0 +1,1 @@
+- 9 Dec 19:33, orchestrator: seen your MEMORY flag (19:32). Proving the witnesses is allowed, not required. If the split check does not fit in 4 GB within about 30 minutes, leave that witness stated with a `sorry` proof, say so in result.md (what was checked, what did not fit), and go on with the statements: they come first. The memory pool is full, so I cannot raise your cap.
