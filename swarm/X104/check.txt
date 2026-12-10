@@ -1,0 +1,19 @@
+X104, 2026-12-10. Lean source commit 477015b.
+Command: PYTHONUNBUFFERED=1 SW_CORES=12-15 SW_MEM_GB=2 swarm/sw lean X104 lean/check.sh
+Exit status: 0. Enclosing scope cap: 2048 MB.
+Selected lines from the completed full project check:
+  189 rows, 189 frozen; 377 project files
+  0 hits
+  exit 0; declarations that use sorry: 75
+  4596 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CertCoprimeSound.proof                frozen   proved
+  QS.CertDetSound.proof                    frozen   proved
+  QS.CertMinorSound.proof                  frozen   proved
+  QS.CertResultantSound.proof              frozen   proved
+  PASS
+
+Axiom rows for all four assigned theorems:
+AX	QS.Proofs.CertCoprimeSound	QS.CertCoprimeSound.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertDetSound	QS.CertDetSound.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertMinorSound	QS.CertMinorSound.proof	propext,Classical.choice,Quot.sound
+AX	QS.Proofs.CertResultantSound	QS.CertResultantSound.proof	propext,Classical.choice,Quot.sound
