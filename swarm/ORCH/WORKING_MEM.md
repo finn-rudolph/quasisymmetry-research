@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R19 (`rounds/R19/LANES.md`), opened 8 Dec
-10:26 on 272597c. Written 9 Dec 19:25.
+10:26 on 272597c. Written 9 Dec 19:33.
 
 ## Aim of round 19
 
@@ -35,6 +35,8 @@ independent lanes never get it.
   9 Dec) RUNNING from 19:19, 6 h, cores 0-3, 4 GB, PID 1545471, worktree `~/Code/mhd_wt/X98`; waiter
   `scratchpad/wait_x98.sh`. Brief's own choice to tell the user: 2.3 and G1 at `k.dl * k.hF ≠ 0` (REVIEW's first
   option). At its end: light referee, plus careful for IsGerm and PlaceLeaf.
+  19:32 MEMORY flag: the kernel check of the zero-constant witness exceeded 4 GB; it splits it. INBOX 19:3x:
+  witness proofs optional, leave `sorry` if it does not fit. Waiter ignores that flag.
 - **X99** (checkers, kinds 10, 11; light) RUNNING from 19:22, 3 h, cores 4-7, 2 GB, PID 1547566, worktree
   `~/Code/mhd_wt/X99`; waiter `scratchpad/wait_x99.sh`.
 - **M177** (checkers, kinds 7, 8 in M173's forms; light; was X100, stopped 19:24 before it wrote anything: the
