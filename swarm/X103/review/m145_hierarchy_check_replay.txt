@@ -1,0 +1,64 @@
+[  0.0s] (3) orders 1-3 of h from (D) equal the hand list of (3)
+[  0.0s] (3) h_(3,1) = 3*hF*mFFG + 3*hFF*lFG + hFFF*omG
+[  0.0s] (3) h_(2,2) = 4*hF*omG*lFG + 2*hF*mFGG + hFF*omG^2 + hFF*lGG + mFFF
+[  0.0s] (3) h_(1,3) = hF*omG^3 + 3*hF*omG*lGG + hF*mGGG + omF*lFG + omG*lFF + 2*mFFG
+[  0.0s] (3) h_(0,4) = omF*omG^2 + 3*omF*lGG + 2*omG*lFG + 3*mFGG
+[  0.0s] (10) n=3: X_3 first enters G_2, W_1 (none of F_<=2)
+[  0.0s] (10) n=3: S_1 has no derivative of X_3; its mixed parts have no X_3
+[  0.0s] (12) n=3: coefficient of X_3 in the Zb^1 part of S_1 = -12 i Kb^2
+[  0.0s] (12) n=3: both pure parts of S_1 vanish; P_3: 4 terms, X_3: 14 terms
+[  0.4s] (10) n=4: X_4 first enters G_3, W_2 (none of F_<=3)
+[  0.4s] (10) n=4: S_2 has no derivative of X_4; its mixed parts have no X_4
+[  0.4s] (12) n=4: coefficient of X_4 in the Zb^2 part of S_2 = -24 i Kb^2
+[  0.5s] (12) n=4: both pure parts of S_2 vanish; P_4: 32 terms, X_4: 159 terms
+[  5.6s] (10) n=5: X_5 first enters G_4, W_3, H_4 (none of F_<=4)
+[  5.6s] (10) n=5: S_3 has no derivative of X_5; its mixed parts have no X_5
+[  5.7s] (12) n=5: coefficient of X_5 in the Zb^3 part of S_3 = -40 i Kb^2
+[  7.8s] (12) n=5: both pure parts of S_3 vanish; P_5: 356 terms, X_5: 1148 terms
+[ 11.1s] fields: {'F': 1521, 'G': 4470, 'H': 12639, 'W': 2742, 'R': 13146, 'S': 2106}
+[ 11.1s] (11) F_1 = 2P, G_1 = g Zb + gb Z, H_1 = h_F F_1 under (L2)
+[ 11.1s] (11) W_0 = 2i(K gb - Kb g), D W_0 = 0 under (L2)
+[ 11.1s] (11) R_0 = R_1 = 0 and S_0 = 0 identically
+[ 11.2s] (13) R and S are sigma-invariant (real)
+[ 13.0s] (4) degree 0: B.grad S - h_G S - {F,R} + w_G R = 0
+[ 14.7s] (4) degree 1: B.grad S - h_G S - {F,R} + w_G R = 0
+[ 16.6s] (4) degree 2: B.grad S - h_G S - {F,R} + w_G R = 0
+[ 20.2s] (4) degree 3: B.grad S - h_G S - {F,R} + w_G R = 0
+[ 20.2s] (15) R_2 = C3 F_1^2 / (2 K^2 Kb^2)
+[ 20.2s] (15) S_2 = w11 Z Zb (pure parts solved)
+[ 20.4s] (16) degree 1: (4) on symbolic rows is linear in the rows; rows used: []
+[ 20.4s] (16) degree 1: top-row coefficients = 2i(K d_Z - Kb d_Zb) and S' + 2(Qb Z d_Zb + Q Zb d_Z) (hand); the lower-row remainder Lambda has 0 terms
+[ 20.6s] (16) degree 2: (4) on symbolic rows is linear in the rows; rows used: ['rC3', 'rH03', 'rH12', 'rH21', 'rH30', 'rW11', 'rW11d']
+[ 20.6s] (16) degree 2: top-row coefficients = 2i(K d_Z - Kb d_Zb) and S' + 2(Qb Z d_Zb + Q Zb d_Z) (hand); the lower-row remainder Lambda has 12 terms
+[ 20.6s] (16) degree 2: Lambda_2 = [F_2, R_2] - w0 omG R_2, a multiple of C3 alone
+[ 20.8s] (16) degree 3: (4) on symbolic rows is linear in the rows; rows used: ['rC3', 'rC3d', 'rH03', 'rH04', 'rH12', 'rH13', 'rH21', 'rH22', 'rH30', 'rH31', 'rH40', 'rW11', 'rW11d', 'rW12', 'rW12d', 'rW21', 'rW21d']
+[ 20.8s] (16) degree 3: top-row coefficients = 2i(K d_Z - Kb d_Zb) and S' + 2(Qb Z d_Zb + Q Zb d_Z) (hand); the lower-row remainder Lambda has 282 terms
+[ 21.5s] (16) the solved forms for H12, H21, H30, H13, H04, H31, H40 satisfy (16) with Lambda = 0 and give R_3 = (H03/K^3) F_1^3, R_4 = H22/(6K^2Kb^2) F_1^4 when the W rows vanish
+[ 21.6s] (17) W12, W21, H22 built with X_5 left free contain no X_5 and no derivative of it
+[ 21.8s] (17) with X_5 free (DUMMY = its derivative): {'H04': ['DUMMY', 'X5'], 'H13': ['X5'], 'H31': ['Xb5'], 'H40': ['DUMMY', 'Xb5']}
+[ 21.8s] input swarm/X64/lane/polys/C3.txt sha256 56ef5b1555b608c436e0f51b1341bdbdba52027a045a77e1e8c99a92cbab9a18
+[ 21.8s] input swarm/X73/brief/res_L45.json sha256 70534653b03d4a100f7fe35520bf0beb3d5820c6697d27b6298309d1081eabfc
+[ 22.6s] files: {'C3': 35, 'L4_W11': 126, 'L4_H03': 363, 'L4_H12': 331, 'L4_H21': 331, 'L4_H30': 363, 'L5_W12': 990, 'L5_W21': 990, 'L5_H04': 2417, 'L5_H13': 2269, 'L5_H22': 2281, 'L5_H31': 2269, 'L5_H40': 2417} terms
+[ 22.6s] (13) C3 agrees symbolically (35 terms)
+[ 22.6s] (13) L4_W11 agrees symbolically (126 terms)
+[ 22.6s] (13) L4_H03 agrees symbolically (363 terms)
+[ 22.6s] (13) L4_H12 agrees symbolically (331 terms)
+[ 22.6s] (13) L4_H21 agrees symbolically (331 terms)
+[ 22.6s] (13) L4_H30 agrees symbolically (363 terms)
+[ 22.6s] (13) L5_W12 agrees symbolically (990 terms)
+[ 22.6s] (13) L5_W21 agrees symbolically (990 terms)
+[ 22.6s] (13) L5_H04 agrees symbolically (2417 terms)
+[ 22.6s] (13) L5_H13 agrees symbolically (2269 terms)
+[ 22.6s] (13) L5_H22 agrees symbolically (2281 terms)
+[ 22.6s] (13) L5_H31 agrees symbolically (2269 terms)
+[ 22.6s] (13) L5_H40 agrees symbolically (2417 terms)
+[ 22.6s] (13) W03, W30 vanish after the quintupole
+[ 22.7s] (13) files: sigma(H03) = H30, sigma(H12) = H21, sigma(W12) = W21, sigma(H04) = H40, sigma(H13) = H31; C3, W11, H22 sigma-invariant
+[ 22.9s] (16) degree 1: (4) holds exactly on the file rows (C3.txt, res_L45.json)
+[ 23.0s] (16) degree 2: (4) holds exactly on the file rows (C3.txt, res_L45.json)
+[ 24.1s] (16) degree 3: (4) holds exactly on the file rows (C3.txt, res_L45.json)
+[ 24.1s] (17) W12, W21, H22 built with X_5 left free agree with the files
+[ 24.1s] (17) genuine rows up to sigma: {'C3': 35, 'W11': 126, 'H03': 363, 'W12': 990, 'H22': 2281} total 3795 terms; all thirteen rows: 15182
+[ 24.1s] maxrss 101 MB
+[ 24.1s] ALL CHECKS PASS
+exit 0

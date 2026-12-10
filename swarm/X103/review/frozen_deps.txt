@@ -1,0 +1,33 @@
+# cd lean && python3 -I ../swarm/X103/review/frozen_deps.py   (worktree f8b7738)
+frozen rows 189 draft rows 21
+X103 draft rows: 21
+frozen closure size 189 ; X103 files in it: none
+directories of importers: ['QS.Data', 'QS.Lib', 'QS.Proofs']
+QS.Data.ChartJetField <- ['QS.Proofs.ChartJetComponents', 'QS.Proofs.ChartJetStepR2', 'QS.Proofs.ChartJetStepR3', 'QS.Proofs.ChartJetStepR4', 'QS.Proofs.ChartJetStepR5', 'QS.Proofs.ChartJetStepR6', 'QS.Proofs.ChartJetStepS2', 'QS.Proofs.ChartJetStepS3', 'QS.Proofs.ChartJetStepS4', 'QS.Proofs.ChartJetStepS5']
+QS.Data.ChartJetR1 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepR2']
+QS.Data.ChartJetR2 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepR2', 'QS.Proofs.ChartJetStepR3']
+QS.Data.ChartJetR3 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepR3', 'QS.Proofs.ChartJetStepR4']
+QS.Data.ChartJetR4 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepR4', 'QS.Proofs.ChartJetStepR5']
+QS.Data.ChartJetR5 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepR5', 'QS.Proofs.ChartJetStepR6']
+QS.Data.ChartJetR6 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepR6']
+QS.Data.ChartJetS1 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepS2']
+QS.Data.ChartJetS2 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepS2', 'QS.Proofs.ChartJetStepS3']
+QS.Data.ChartJetS3 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepS3', 'QS.Proofs.ChartJetStepS4']
+QS.Data.ChartJetS4 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepS4', 'QS.Proofs.ChartJetStepS5']
+QS.Data.ChartJetS5 <- ['QS.Data.ChartRowRelations', 'QS.Proofs.ChartJetStepS5']
+QS.Data.ChartRowH03Cofactors0 <- ['QS.Proofs.ChartRowH03Division']
+QS.Data.ChartRowH04Cofactors0 <- ['QS.Proofs.ChartRowH04Division']
+QS.Data.ChartRowH04Cofactors1 <- ['QS.Proofs.ChartRowH04Division']
+QS.Data.ChartRowH04Cofactors2 <- ['QS.Proofs.ChartRowH04Division']
+QS.Data.ChartRowRelations <- ['QS.Proofs.ChartRowAlphabet', 'QS.Proofs.ChartRowH03Division', 'QS.Proofs.ChartRowH04Division', 'QS.Proofs.ChartRowW12Division', 'QS.Proofs.ChartRowW21Division']
+QS.Data.ChartRowW12Cofactors0 <- ['QS.Proofs.ChartRowW12Division']
+QS.Data.ChartRowW21Cofactors0 <- ['QS.Proofs.ChartRowW21Division']
+QS.Data.ChartRowW21Table <- ['QS.Proofs.ChartRowW21Division']
+QS.Defs.JetExpressions <- ['QS.Lib.JetPolynomial', 'QS.Proofs.HierarchySeries']
+
+# chart closure (ChartRowH04Division + ChartJetStepR6) unchanged acff89e..d563e3d:
+modules: 36
+changed-file lines in git diff --stat: 0
+
+# lean/ unchanged d563e3d..f8b7738:
+changed-file lines: 0
