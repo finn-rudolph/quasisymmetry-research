@@ -1,7 +1,8 @@
 module
 
 public import QS.Statements.RegularWallMoving
-import QS.Proofs.RegularChart
+import QS.Proofs.ExceptionalWallProfile
+import QS.Proofs.ExceptionalWallSlope
 import QS.Proofs.EightRowsAreFour
 import QS.Proofs.RegularWallMinor
 import QS.Lib.ValuationLinearSystem
@@ -12,7 +13,7 @@ import Mathlib.Tactic.LinearCombination
 namespace QS
 namespace TStar.RegularChartPoint
 
-open Matrix Polynomial
+open Matrix Polynomial PolarFace
 
 variable {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
     {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}
@@ -61,22 +62,17 @@ private noncomputable abbrev integralX (p : RegularChartPoint k δ ν) (hx : Res
 private noncomputable abbrev residueL (p : RegularChartPoint k δ ν) :=
   resMap ν (⟨p.l,(mem_valRing _ _).mpr p.l_bounded⟩ : valRing ν)
 
-/-- W₃₀ and W₃₁ after the W₁₁ pivot at B=1. The powers of h undo X83's choice h=1. -/
-private theorem unit_amplitude_faces (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-1)) :
-    let X := resMap ν (integralX p hx)
-    let L := residueL p
-    let h := resMap ν (placeConstants p.place k.hF)
-    L^2-2*L*X+2*X^2-2*h = 0 ∧
-      4*L^3-18*L^2*X+28*L*X^2-4*h*L-17*X^3+9*h*X = 0 := sorry
-
-private theorem unit_amplitude_false (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-1)) : False := by
+private theorem unit_amplitude_false (p : RegularChartPoint k δ ν) (hx : ResidueIndep ν ![p.x])
+    (he : let X := resMap ν (integralX p hx)
+          let L := residueL p
+          let h := resMap ν (placeConstants p.place k.hF)
+          L^2-2*L*X+2*X^2-2*h = 0 ∧
+            4*L^3-18*L^2*X+28*L*X^2-4*h*L-17*X^3+9*h*X = 0) : False := by
   let := ((resMap ν).comp (placeConstants p.place)).toAlgebra
   let X := resMap ν (integralX p hx)
   let L := residueL p
   let H := algebraMap ℂ (ResField ν) k.hF
-  obtain ⟨hA,hC⟩ := unit_amplitude_faces p hd hx hB
+  obtain ⟨hA,hC⟩ := he
   change L^2-2*L*X+2*X^2-2*H = 0 at hA
   change 4*L^3-18*L^2*X+28*L*X^2-4*H*L-17*X^3+9*H*X = 0 at hC
   let q : Polynomial ℂ := C 9*Polynomial.X^6 - C (42*k.hF)*Polynomial.X^4 +
@@ -90,22 +86,6 @@ private theorem unit_amplitude_false (p : RegularChartPoint k δ ν) (hd : k.dl*
     change 9*X^6 - 42*H*X^4 + 65*H^2*X^2 - 32*H^3 = 0
     linear_combination 2*(8*H*L^2-6*L*X^3-14*H*L*X+15*X^4-15*H*X^2+8*H^2)*hA -
       (4*H*L-3*X^3+3*H*X)*hC
-
-/-- Stable divisor remaining after differentiating the C₃ profile contribution
-three times in x at B = 4. -/
-private theorem four_amplitude_slope (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-4)) : 0 < ν (3*p.l - 4*p.x) := sorry
-
-private def WallProfile (k : Constants ℂ) : Prop :=
-  k.hFF = 3*k.hF ∧ k.hFFF = 3*k.hF ∧ k.omF = 0 ∧ k.omG = 0 ∧ k.lFG = 0 ∧
-  k.hFFFF = 0 ∧ k.mFFG = 0 ∧ k.mFGG = 0 ∧ k.mGGG = 0 ∧
-  3*k.lFF = k.mFFF ∧ k.lFF = -k.hF*k.lGG
-
-/-- The thirteen wall faces on the surviving residue, with the remaining five
-level-five faces supplied by the eight-row theorem. -/
-private theorem four_amplitude_profile (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
-    (hx : ResidueIndep ν ![p.x]) (hB : 0 < ν (B p-4)) (hL : 0 < ν (3*p.l-4*p.x))
-    (hrows : ∀ i, p.point (row8 k i) = 0) : WallProfile k := sorry
 
 private noncomputable abbrev wallSpeed (p : RegularChartPoint k δ ν) (a : ℂ) :=
   algebraMap ℂ F a * (p.l - 4*p.x/3)
@@ -135,11 +115,32 @@ private theorem wall_normal_rows (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF
 private theorem wall_false (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
     (hx : ResidueIndep ν ![p.x]) (hwall : ν p.t + 2 • ν p.z = 0) : False := by
   have hB : ν (B p) = 0 := by rwa [B,ν.map_mul,ν.map_pow]
-  rcases wall_amplitudes p hd hx hB with he | he
-  · exact unit_amplitude_false p hd hx he
-  have hL := four_amplitude_slope p hd hx he
+  have hpole : ν p.z < 0 := by
+    by_contra! hn
+    exact (p.positive.trans_le (le_add_of_nonneg_right (nsmul_nonneg hn 2))).ne' hwall
+  let := ((resMap ν).comp (placeConstants p.place)).toAlgebra
+  let : CharZero (ResField ν) := charZero_resField p.place
+  let a := p.polarJet hx.singleton_val.ge hB.ge
+  let j := a.map (resMap ν)
+  obtain ⟨d,dx,dl,ddl,dp,ddp,db,dc⟩ := p.polar_residue_motion hx.singleton_val.ge hB.ge hpole
+  let m : WallMotion j := ⟨d,dx,dl,ddl,dp,ddp,db,dc k.hF⟩
+  have resB (c : ℕ) (hc : 0 < ν (B p-c)) : j.b = (c : ResField ν) := by
+    have he := (resMap_eq_zero_iff (a.b-(c : valRing ν))).mpr hc
+    rw [map_sub,map_natCast,sub_eq_zero] at he
+    exact he
   have hrows (i : Fin 8) := p.vanishes _ ((EightRowsAreFour.proof k).2 i)
-  have hk := four_amplitude_profile p hd hx he hL hrows
+  have face (r : Row) : value j r = 0 :=
+    p.residue_face_zero hpole hx.singleton_val.ge hB.ge r (.inr (.inr (.inr ⟨hB,hrows⟩)))
+  have ht := hx.transcendental_residue p.place a.x
+  rcases wall_amplitudes p hd hx hB with he | he
+  · exact unit_amplitude_false p hx (PolarFace.unit_amplitude_faces m (by simpa only [Nat.cast_one] using resB 1 (by simpa only [Nat.cast_one] using he))
+      (face .w11) (face .w30) (face .w31))
+  have hLr := PolarFace.four_amplitude_slope k j m rfl (right_ne_zero_of_mul hd) ht (by simpa only [Nat.cast_ofNat] using resB 4 (by simpa only [Nat.cast_ofNat] using he))
+    (face .w11) (face .c3) (dc k.omF) (dc k.omG) (dc k.hFF)
+  have hL : 0 < ν (3*p.l-4*p.x) := (resMap_eq_zero_iff (3*a.l-4*a.x)).mp
+    (by rw [map_sub,map_mul,map_mul,map_ofNat,map_ofNat,sub_eq_zero]; exact hLr)
+  have hk := PolarFace.four_amplitude_profile k j m rfl (right_ne_zero_of_mul hd) ht (by simpa only [Nat.cast_ofNat] using resB 4 (by simpa only [Nat.cast_ofNat] using he)) hLr
+    (face .c3) (face .h30) (face .h40)
   obtain ⟨s,hs⟩ := IsAlgClosed.exists_pow_nat_eq k.hF (by decide : 0 < 2)
   have hs' : s ≠ 0 := by
     rintro rfl
