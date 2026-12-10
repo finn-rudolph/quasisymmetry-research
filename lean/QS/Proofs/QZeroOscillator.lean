@@ -29,7 +29,8 @@ private theorem wronskian {a b h : ℝ} {f p y q : ℝ → ℂ}
   have dw (s) (hs : s ∈ Ioo a b) : HasDerivAt w 0 s := by
     obtain ⟨df, dp⟩ := hf s hs
     obtain ⟨dy, dq⟩ := hy s hs
-    convert (df.mul dq).sub (dy.mul dp) using 1 <;> ring
+    convert (df.mul dq).sub (dy.mul dp) using 1
+    ring
   exact isOpen_Ioo.exists_is_const_of_deriv_eq_zero (f := w) isPreconnected_Ioo
     (fun s hs => (dw s hs).differentiableAt.differentiableWithinAt) (fun s hs => (dw s hs).deriv)
 
