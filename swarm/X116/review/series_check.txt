@@ -1,0 +1,53 @@
+Z (b,q)=(1/2,1/4) n=8 small q<b                    seed 1: S: index -2 face 0 ok; F: index -4 face nonzero ok; G: index -5 face nonzero ok
+Z (b,q)=(1/2,1/4) n=8 small q<b                    seed 2: S: index -2 face 0 ok; F: index -4 face nonzero ok; G: index -5 face nonzero ok
+Z (b,q)=(1,0) n=2 cell ii                      seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -2 face nonzero ok
+Z (b,q)=(1,0) n=2 cell ii                      seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -2 face nonzero ok
+Z (b,q)=(1,0) n=2 cell ii, x->0, z->0          seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -2 face 0 ok
+Z (b,q)=(1,0) n=2 cell ii, x->0, z->0          seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -2 face 0 ok
+Z (b,q)=(1/2,0) n=4 small, z->0                  seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -2 face 0 ok
+Z (b,q)=(1/2,0) n=4 small, z->0                  seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -2 face 0 ok
+Z (b,q)=(1,1/2) n=4 polar spin below tie         seed 1: S: index -2 face 0 ok; F: index -4 face nonzero ok; G: index -5 face nonzero ok
+Z (b,q)=(1,1/2) n=4 polar spin below tie         seed 2: S: index -2 face 0 ok; F: index -4 face nonzero ok; G: index -5 face nonzero ok
+Z (b,q)=(2,1) n=2 large ell                    seed 1: S: index -2 face 0 ok; F: index -6 face nonzero ok; G: index -9 face nonzero ok
+Z (b,q)=(2,1) n=2 large ell                    seed 2: S: index -2 face 0 ok; F: index -6 face nonzero ok; G: index -9 face nonzero ok
+Z (b,q)=(2,0) n=2 large ell, z bounded         seed 1: S: index -2 face 0 ok; F: index -6 face nonzero ok; G: index -8 face nonzero ok
+Z (b,q)=(2,0) n=2 large ell, z bounded         seed 2: S: index -2 face 0 ok; F: index -6 face nonzero ok; G: index -8 face nonzero ok
+Z (b,q)=(1/2,1/2) n=4 small q=b                    seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+Z (b,q)=(1/2,1/2) n=4 small q=b                    seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+Z (b,q)=(1,1) n=2 double tie                   seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+Z (b,q)=(1,1) n=2 double tie                   seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+Z (b,q)=(2,2) n=2 transfer                     seed 1: S: index -2 face 0 ok; F: index -6 face nonzero ok; G: index -10 face nonzero ok
+Z (b,q)=(2,2) n=2 transfer                     seed 2: S: index -2 face 0 ok; F: index -6 face nonzero ok; G: index -10 face nonzero ok
+Z (b,q)=(1/4,1/2) n=8 small q>b                    seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -4 face nonzero ok
+Z (b,q)=(1/4,1/2) n=8 small q>b                    seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -4 face nonzero ok
+Z (b,q)=(1/2,1) n=4 unit spin exponent           seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -4 face nonzero ok
+Z (b,q)=(1/2,1) n=4 unit spin exponent           seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -4 face nonzero ok
+Z (b,q)=(1,2) n=2 large spin                   seed 1: S: index -1 face 0 ok; F: index -4 face nonzero ok; G: index -8 face nonzero ok
+Z (b,q)=(1,2) n=2 large spin                   seed 2: S: index -1 face 0 ok; F: index -4 face nonzero ok; G: index -8 face nonzero ok
+Z (b,q)=(1,3) n=2 slope tie                    seed 1: S: index -1 face nonzero ok; F: index -6 face nonzero ok; G: index -13 face nonzero ok
+Z (b,q)=(1,3) n=2 slope tie                    seed 2: S: index -1 face nonzero ok; F: index -6 face nonzero ok; G: index -13 face nonzero ok
+Z (b,q)=(1,4) n=2 slope strict                 seed 1: S: index -2 face nonzero ok; F: index -8 face nonzero ok; G: index -18 face nonzero ok
+Z (b,q)=(1,4) n=2 slope strict                 seed 2: S: index -2 face nonzero ok; F: index -8 face nonzero ok; G: index -18 face nonzero ok
+Z (b,q)=(3/2,3/2) n=4 transfer, x->0               seed 1: S: index -3 face 0 ok; F: index -8 face nonzero ok; G: index -13 face nonzero ok
+Z (b,q)=(3/2,3/2) n=4 transfer, x->0               seed 2: S: index -3 face 0 ok; F: index -8 face nonzero ok; G: index -13 face nonzero ok
+C (b,q)=(1,-1) n=2 small                        seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+C (b,q)=(1,-1) n=2 small                        seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+C (b,q)=(3,-1) n=2 quadrupole tie               seed 1: S: index -3 face 0 ok; F: index -6 face nonzero ok; G: index -9 face nonzero ok
+C (b,q)=(3,-1) n=2 quadrupole tie               seed 2: S: index -3 face 0 ok; F: index -6 face nonzero ok; G: index -9 face nonzero ok
+C (b,q)=(2,1) n=2 large quadrupole             seed 1: S: index -2 face 0 ok; F: index -5 face nonzero ok; G: index -8 face nonzero ok
+C (b,q)=(2,1) n=2 large quadrupole             seed 2: S: index -2 face 0 ok; F: index -5 face nonzero ok; G: index -8 face nonzero ok
+C (b,q)=(1/2,-3) n=4 small, c->0                  seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+C (b,q)=(1/2,-3) n=4 small, c->0                  seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+D (b,q)=(1,-1) n=2 small                        seed 1: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+D (b,q)=(1,-1) n=2 small                        seed 2: S: index -1 face 0 ok; F: index -2 face nonzero ok; G: index -3 face nonzero ok
+D (b,q)=(3,-1) n=2 quadrupole tie               seed 1: S: index -3 face 0 ok; F: index -6 face nonzero ok; G: index -9 face nonzero ok
+D (b,q)=(3,-1) n=2 quadrupole tie               seed 2: S: index -3 face 0 ok; F: index -6 face nonzero ok; G: index -9 face nonzero ok
+D (b,q)=(2,1) n=2 large quadrupole             seed 1: S: index -2 face 0 ok; F: index -5 face nonzero ok; G: index -8 face nonzero ok
+D (b,q)=(2,1) n=2 large quadrupole             seed 2: S: index -2 face 0 ok; F: index -5 face nonzero ok; G: index -8 face nonzero ok
+D (b,q)=(5/2,2) n=4 large quadrupole, x->0       seed 1: S: index -5 face 0 ok; F: index -15 face nonzero ok; G: index -25 face nonzero ok
+D (b,q)=(5/2,2) n=4 large quadrupole, x->0       seed 2: S: index -5 face 0 ok; F: index -15 face nonzero ok; G: index -25 face nonzero ok
+ALL FACES AGREE
+
+real	0m38.754s
+user	0m38.307s
+sys	0m0.053s

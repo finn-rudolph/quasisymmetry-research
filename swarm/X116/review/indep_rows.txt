@@ -1,0 +1,19 @@
+Lean tables (own decoder) = field.txt (own parser) for all seven components
+structure: D_t, D_c, D_d, D_a forms; D_u - D_v = 2e - u^2 + v^2; Q = D_u + D_v + u^2 + v^2 free of e; D_e affine in e
+chart Z: terms {'S': 4, 'F': 65, 'G': 718} max jet index 3 groups {'S': 3, 'F': 24, 'G': 104} (0.4s)
+   F: keys equal True, coefficients equal True
+   G: keys equal True, coefficients equal True
+   S: keys equal True, coefficients equal True
+chart C: terms {'S': 7, 'F': 63, 'G': 539} max jet index 3 groups {'S': 6, 'F': 23, 'G': 85} (0.6s)
+   F: keys equal True, coefficients equal True
+   G: keys equal True, coefficients equal True
+   S: not in the lane's C certificate (extra row of mine)
+chart D: terms {'S': 7, 'F': 63, 'G': 539} max jet index 3 groups {'S': 6, 'F': 23, 'G': 85} (0.9s)
+   F: keys equal True, coefficients equal True
+   G: keys equal True, coefficients equal True
+   S: not in the lane's D certificate (extra row of mine)
+wrote indep_groups.json; total 1.2s
+
+real	0m1.486s
+user	0m1.396s
+sys	0m0.055s
