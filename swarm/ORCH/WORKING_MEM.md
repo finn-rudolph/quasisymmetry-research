@@ -106,7 +106,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     Opus proof referee (Agent, since 17:05, cores 0-3) writes `swarm/X111/REVIEW.md`: commit it, then merge.
   - X112 (K3: `ThreefoldDimension`, `ThreefoldDominance`, then four more) cores 12-15 (shared with X106's referee,
     which has ended), 3 GB, from 16:21, 4 h (stop about 20:36).
-  - X113 (K4b: the four `Regular*` leaves) cores 4-7, 3 GB, from 16:30, 3 h (stop about 19:45).
+  - X113 (K4b) ENDED 17:07 (context limit): four leaves conditional on 18 named sorry lemmas (row calculations) and
+    `EightRowsAreFour` (CA: now on `QS.N`'s tree, so CA is next). Opus proof referee (Agent, since 17:12, cores 4-7)
+    writes `swarm/X113/REVIEW.md`: commit it, then merge. Kind 10 at residue fields of trdeg 1: asked of X114.
   - X114 (S2: formats for kinds 9, 13, 15, 16 where still needed; kind 12 design note; statement lane, light)
     cores 8-11, 3 GB, from 17:06, 3 h (stop about 20:21). Needs a light referee at its end.
   Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X105 (`TCoreOfParts`, statement;
@@ -114,7 +116,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), CA (pilot first; not on `QS.N`'s tree today), K2b (after D1; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  M176-a (research: brief writer). Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
+- Next from the plan when a slot frees (standing go): H3 (after X103's `Hierarchy`), CA (pilot first; on `QS.N`'s tree through `RegularSubwall`, `RegularWallMoving`), K2b (after D1; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  M176-a (research: brief writer). Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
