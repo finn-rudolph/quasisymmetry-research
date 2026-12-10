@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R20 (`rounds/R20/LANES.md`), opened 9 Dec
-21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:45 (X101, X102, X104 merged).
+21:17 on ccdc9cb (R19's close). Written 9 Dec 21:21 for a fresh session on 10 Dec; updated 10 Dec 14:50 (wave 2 started: X105-X107).
 
 ## Start of a session
 
@@ -87,15 +87,19 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Running
 
-- Lanes (Astra xhigh, launched 14:01, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree
-  `~/Code/mhd_wt/<ID>`): X103 cores 8-11, 4 h (stop 18:16), its scope raised live to 4 GB at 14:18 after its
-  MEMORY line (this turn only; a later turn starts at 2 GB again); at 14:25 R0's monolithic check exceeded 4 GB
-  too, the lane stages it.
+- Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
+  - X103 (H2) cores 8-11, from 14:01, 4 h (stop 18:16); scope raised live to 4 GB at 14:18 after its MEMORY line
+    (this turn only; a later turn starts at 2 GB); R0's monolithic check exceeded 4 GB too (14:25), it stages it.
+  - X105 (S1, statement) cores 0-3, 2 GB, from 14:45, 2 h (16:59).
+  - X106 (D1, data) cores 12-15, 4 GB, from 14:45, 4 h (18:59).
+  - X107 (M1, `TopInputs`) cores 4-7, 3 GB, from 14:45, 4 h (18:59).
   Ended and merged: X101 (6d50461; `QS.N.proof` rests on 18 named inputs), X102 (3db7289; `QS.Level2` proved),
   X104 (7cbcd01; soundness of kinds 7, 8 proved).
-  Cores 0-7, 12-15 free. S1's brief drafted as `swarm/X105/BRIEF.md` (uncommitted), waiting for the user's go. The
-  watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task (`notes_watch.sh` in
-  the session's scratchpad) wakes on URGENT:/MEMORY: there; otherwise read the status lines about hourly.
+  The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
+  (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
+  otherwise read the status lines about hourly.
+- Next from the plan when a slot frees (standing go): C1011 (kinds 10, 11 soundness), H3 (after X103's
+  `Hierarchy`), K2a, K4a, K4b, K3, CA (Opus pilot first), K2b (after D1), S2; M176-a (research: brief writer).
 - Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
