@@ -38,6 +38,10 @@ def revision(name):
         return "E2, 13 nonvacuous relations"
     if name.startswith("M152StaticM148Prop3") and name.endswith("ReductionAccept"):
         return "homogeneous root target, frozen branch check, explicit a=1 equality"
+    if name.startswith("M152Static") and name.endswith("Weights"):
+        return "weighted export correction, original M152 top bands on every source row"
+    if name.startswith("M152Static") and name.endswith("ReductionAccept"):
+        return "E8, same root-form numerators; imported weighted blocks regenerated"
     if name.startswith("NZeroC2Corrections"):
         return "E7, imported C2 multipliers give h times the five corrected C3 generators"
     return {

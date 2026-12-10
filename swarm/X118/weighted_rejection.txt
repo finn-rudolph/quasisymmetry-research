@@ -7,3 +7,9 @@ is false
 error: QS/Proofs/M152StaticM148Prop3Side1W1Weights.lean:17:109: Tactic `decide` proved that the proposition
   Cert.Place.checkBlocks Cert.Data.M152StaticM148Prop3Side1W1WeightsX.cert = true
 is false
+
+At 5f535a9 (Lean source cce94e2), all 26 generated rows in the eight inherited
+chart certificates give checkBlocks = false. Independently of the failed positive
+proof above, the kernel verified every negative equality in weighted_rejected.lean.
+Command: SW_MEM_GB=4 LEAN_NUM_THREADS=1 swarm/sw lean X118 lake lean ../swarm/X118/weighted_rejected.lean
+Exit code: 0.
