@@ -99,8 +99,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     Lanes flag cluster checks with `CLUSTER CHECK <commit>`; notes_watch.sh now wakes on it too. Branch X103 on origin at acff89e; cluster worktree `~/orcd/scratch/orch/lean_X103` there.
   - X106 (D1, data) ENDED 16:17 (context limit; 245 acceptance statements, 410 data modules, 84 MB; 38 kernel-checked).
     Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
-    ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the Opus light referee (Agent, running since about 16:20,
-    cores 12-15, writes `swarm/X106/REVIEW.md`; commit it in the worktree). Merge check: not on the workstation
+    ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the light referee's edits: REVIEW (18fd25c on branch X106) has
+    NOT FAITHFUL items (C1 rows 0/3/6, vertex sums, M164 steps 1, 4) and edits E1-E8; ambiguities 1-4 asked of the
+    user 16:5x; then an edit lane from branch X106 (D1 continued), a short re-review, the freeze (user's go). Merge check: not on the workstation
     (three modules need about 7 GB alone): take the cluster check at the merged commit's Lean, or rerun it there.
     Earlier cluster replays: 32550352, 32549735 (OUT 16ccc47). Cluster worktrees `lean_X106` (6f6098a), `lean_X106b`.
   - X111 (K4a: surface leaves, `NoSurfaceOfLeaves`, `NoSurface`) cores 0-3, 3 GB, from 16:08, 4 h (stop about 20:23).
