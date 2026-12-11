@@ -4,9 +4,10 @@ public import QS.Statements.NoSurfaceAlgCentre
 import QS.Proofs.AlgebraicCentreReduction
 import QS.Proofs.AlgebraicPositionRatio
 import QS.Lib.ResidueParameters
+import QS.Lib.PositionField
 import QS.Proofs.SurfaceParameters
 import QS.Proofs.OneSlopeSurface
-import QS.Proofs.PositionPoleSpeed
+import QS.Proofs.PositionPoleBounded
 import QS.Proofs.PlaceInduced
 import QS.Lib.GenericParameterPlace
 
@@ -15,20 +16,14 @@ namespace QS
 open TStar
 open scoped IntermediateField
 
-/-- X84's finite-curvature position divisor after the speed estimate. The two positions
-have the same finite pole order and the scaled derivation preserves all order cutoffs. -/
-theorem positionPole_regular_rows (k : Constants ℂ) (hk : k.dl * k.hF ≠ 0)
-    (I : Ideal ChartRing) [I.IsPrime] (hJ : J k ≤ I)
-    (δ : Derivation ℂ (FunctionField I) (FunctionField I)) (hi : IsInduced k I δ)
-    (ν : AddValuation (FunctionField I) (WithTop ℤ)) (hν : IsPlace ν)
-    (ht : ResidueIndep ν ![toFF I (coord .t)]) (n : ℤ) (hn : n < 0)
-    (hs : ν (toFF I (coord .c + coord .d)) = n)
-    (hc : ν (toFF I (coord .c)) = n) (hd : ν (toFF I (coord .d)) = n)
-    (hx : IsAlgebraic ℂ⟮toFF I (coord .t)⟯ (toFF I (xMean k)))
-    (f g : FunctionField I) (hf : IsAlgebraic ℂ⟮toFF I (coord .t)⟯ f)
-    (hg : IsAlgebraic ℂ⟮toFF I (coord .t)⟯ g)
-    (hy : toFF I (coord .c - coord .d) = f * toFF I (coord .c + coord .d) + g)
-    (hreg : ∀ z, ν z ≤ ν ((toFF I (coord .c + coord .d))⁻¹ * δ z)) : False := sorry
+/-- The remaining equations on the bounded position chart. See
+`swarm/X130/position_pole.md` for the residue conic and its first-order exclusion. -/
+theorem positionPole_bounded_rows (k : Constants ℂ) (hdl : k.dl ≠ 0)
+    {F : Type} [Field F] [Algebra ℂ F] [CharZero F]
+    (φ : ChartRing →ₐ[ℂ] F) (δ : Derivation ℂ F F)
+    (hi : ∀ z, δ (φ z) = φ (D k z)) (hr : ∀ j : Fin 3, φ (row k j.castSucc) = 0)
+    (ν : AddValuation F (WithTop ℤ)) (hν : IsPlace ν)
+    (P : PositionPole.BoundedChart k φ δ ν) : False := sorry
 
 /-- The remaining raw-row exclusion at a pole of the position sum, generic in the
 curvature parameter. Both stationary metric slopes have already been excluded. -/
@@ -70,7 +65,13 @@ theorem algebraicCentre_positionPole (k : Constants ℂ) (hk : k.dl * k.hF ≠ 0
     (bounded hg) (val_natCast_at_place hν 2 (by decide)) (by simpa only [π,map_sub,map_add] using hy)
   obtain ⟨δ,hi,_⟩ := PlaceInduced.proof k I inferInstance hD (FunctionField I)
   have he := PositionPole.scaled_derivation I hD hi hν hdim ht (bounded hx) n hn hval.symm hc hd
-  exact positionPole_regular_rows k hk I hJ δ hi ν hν ht n hn hval.symm hc hd hx f g hf hg hy he
+  let : CharZero (FunctionField I) := charZero_of_injective_ringHom (algebraMap ℂ (FunctionField I)).injective
+  let φ := IsScalarTower.toAlgHom ℂ ChartRing (FunctionField I)
+  have hi' (z) : δ (φ z) = φ (D k z) := hi z
+  obtain ⟨P⟩ := PositionPole.exists_boundedChart φ hi' hν ht.singleton_val
+    (bounded hx) n hn hval.symm hc hd he
+  apply positionPole_bounded_rows k (left_ne_zero_of_mul hk) φ δ hi' _ ν hν P
+  exact fun j => (toFF_eq_zero_iff_mem I _).2 (hJ (Ideal.subset_span ⟨(0,j.castSucc),rfl⟩))
 
 public theorem NoSurfaceAlgCentre.proof : NoSurfaceAlgCentre := by
   intro k hk I hI hJ hD hm hdim ht hrel

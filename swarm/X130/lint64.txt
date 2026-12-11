@@ -1,0 +1,1 @@
+lean/scratch/X130lits.json: 1560 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 16; 0 with valuation >= 32
