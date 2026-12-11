@@ -102,8 +102,8 @@ theorem flat_radial (p : RegularChartPoint k δ ν) (hc : 0 ≤ ν p.c) (hd : 0 
   let m := initialModel p hc hd .flat rfl rfl hk ⟨fun _ => hh,fun _ => hg⟩ hs
   let v := min (ν p.t) (ν (p.c-p.d))
   have hv : 0 ≤ v := le_min p.positive.le (ν.map_le_sub hc hd)
-  have ht : v ≤ ν p.t := min_le_left .. 
-  have hy : v ≤ ν (m.y:F) := min_le_right .. 
+  have ht : v ≤ ν p.t := min_le_left ..
+  have hy : v ≤ ν (m.y:F) := min_le_right ..
   have hsm := flat_pivot m hx v hv ht hy
   have orders (i : ℕ) (hi : i = 0 ∨ 5 ≤ i) : v ≤ ν (m.vals i : F) :=
     small_bound m ht hy hi (fun _ _ => hsm)

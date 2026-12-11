@@ -1,4 +1,4 @@
-STATUS 21:56 | now: project-wide check | since last: all six named lemmas built, with no new admissions | next: check the final proof commit and record the dependency audit
+STATUS 22:02 | now: all six proved | since last: full project check passed, axiom audit marks RegularBoundedCentre proved | next: referee review of result.md
 
 Order of work. The trace and mixed cubic involve the lowest coefficient and establish the row normalization for the transverse and flat calculations. I will do those first, then the transverse and flat rows, and use the general leading equations for the profile argument. The latter requires excluding the varying sum as well as comparing profile coefficients. The calculations must work in the valuation ring modulo a power of t even when the place is ramified.
 
@@ -11,3 +11,5 @@ The transverse and flat routes above are now kernel checked. DifferentialValuati
 Leading profile. In the residue field H03 and the radial equation give a quadratic with constant leading coefficient 48 in S. Completing its square gives w²=V(x), deg V≤3, and Dw=−3xw+U(x). Differentiation gives 2Uw=N(x). If U vanishes, comparing descending coefficients forces V=0. Otherwise (2U)² divides N² in ℂ[X], so 2U divides N and w is polynomial of degree at most one. The affine slope is 0 or 3/4 by W31. In the latter case the mixed-minus-trace row makes 60x²Y a cubic polynomial. Differentiating twice in the trace gives constant term 900β, impossible. For zero slope compare the radial cubic, mixed-minus-trace and radial quartic to get all twelve profile identities. This works for both hF branches. The generic square lemma is QS.ShortSquare.affine.
 
 The differential quotient module has the filename DifferentialValuationCutoff to avoid a filename collision with the concurrently merged X129 work. Both data generators reproduce the registered tables. The coefficient lint found no coefficient ≥2^64 or divisible by 2^32. The largest low-64 code classes contain 18 and 5 distinct codes respectively. All row and face checks have run on this lane.
+
+Full check on 8210a55: PASS, 19,096 audited declarations. RegularBoundedCentre.proof uses only propext, Classical.choice and Quot.sound. Its six local statements and their proof files are listed in result.md.

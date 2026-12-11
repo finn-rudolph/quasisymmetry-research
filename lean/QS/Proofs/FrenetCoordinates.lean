@@ -335,14 +335,14 @@ theorem image_eq_all (p : RegularChartPoint k δ ν) (i : ℕ) (hi : i < 34) :
       simp [den,off,letters,parity,hjt,t]
       field_simp [p.t_ne]
 
-theorem motion (p : RegularChartPoint k δ ν) (_hz : p.z ≠ 0) : Motion δ (coords p) :=
+theorem motion (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) : Motion δ (coords p) :=
   motion_all p
 
-theorem true_jet (p : RegularChartPoint k δ ν) (_hz : p.z ≠ 0) (b : Bool) (n : ℕ) (hn : n ≤ 6) :
+theorem true_jet (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (b : Bool) (n : ℕ) (hn : n ≤ 6) :
     eval (coords p) (jet b n) = 4*p.point (if b then twistD k n else twistC k n) :=
   true_jet_all p b n hn
 
-theorem image_eq (p : RegularChartPoint k δ ν) (_hz : p.z ≠ 0) (i : ℕ) (hi : i < 34) :
+theorem image_eq (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (i : ℕ) (hi : i < 34) :
     eval (coords p) (image i) = (den i : F)*p.t^(off i)*letters k p.point 1 1 i :=
   image_eq_all p i hi
 
