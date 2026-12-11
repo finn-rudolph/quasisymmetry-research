@@ -112,12 +112,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - Cluster: job 32583964 (X118/full_check3 at 4a48d78, 32 cores, 320 GB, 12 h; replaces 32568606, cancelled after 2 h 50
   with 215 of 256 proof modules unbuilt, and 32573018); 32582681
-  (X125/collision_rows at be2535a, worktree `lean_X125`: the 24 row modules and `CollisionSourceChecks`); 32584235
-  (X131/germpole_rows at 79f51c0, worktree `lean_X131`: eight GermPole modules); 32585922 (X133/gchecks at d99bc49,
+  (X125/collision_rows at be2535a, worktree `lean_X125`: the 24 row modules and `CollisionSourceChecks`); 32585922 (X133/gchecks at d99bc49,
   worktree `lean_X133`: `MovingWallGChecks`, then copy into X133's worktree). When each ends:
   `cluster_out.py`, meaning, results to the lane's INBOX. Done: X124/w30_check, w31_h04_check, frenet_build PASS (the three
   Frenet check modules' compiled files copied into X124's worktree at 20:47; at X124's merge copy them into swarm's build
-  too; `lean_X124b` unused, remove at the end). X123/hierarchy_check 32574899 PASS at 2fc9d6b: `Hierarchy` and `Bridge`
+  too; `lean_X124b` unused, remove at the end). X131/germpole_rows 32584235 PASS, its eight modules copied into X131's worktree at 21:55 (at X131's merge, copy them
+  into swarm's build too; a copy in the scratchpad `germpole_art/`). X123/hierarchy_check 32574899 PASS at 2fc9d6b: `Hierarchy` and `Bridge`
   proved; at X123's merge copy `QS.Proofs.Hierarchy`'s cluster-built files from `lean_X123` (10.5 GB build). Earlier:
   M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
