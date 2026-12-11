@@ -84,53 +84,72 @@ variable {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
 noncomputable abbrev logC (p : RegularChartPoint k δ ν) := δ p.c / p.c
 noncomputable abbrev logD (p : RegularChartPoint k δ ν) := δ p.d / p.d
 
-theorem velocityRow_zero (p : RegularChartPoint k δ ν) :
-    velocityRow p.t p.c p.d p.x p.beta p.logC p.logD (δ (p.logC+p.logD))
+/-- The velocity trace uses only the chart homomorphism and its differential equation. -/
+theorem velocityRow_of_chart (φ : ChartRing →ₐ[ℂ] F) (hi : ∀ z, δ (φ z) = φ (D k z)) :
+    let c₀ := φ (coord .c)
+    let d₀ := φ (coord .d)
+    let X := φ (xMean k)
+    let b := algebraMap ℂ F (-(k.dl/2))
+    let U := δ c₀ / c₀
+    let V := δ d₀ / d₀
+    velocityRow (φ (coord .t)) c₀ d₀ X b U V (δ (U+V))
       (algebraMap ℂ F k.hF) (algebraMap ℂ F k.hFF) (algebraMap ℂ F k.omF)
       (algebraMap ℂ F k.omG) = 0 := by
+  intro c₀ d₀ X b U V
+  have ht := ((Cert.isUnit_coord_t).map φ).ne_zero
+  have hc := ((Cert.isUnit_coord_c).map φ).ne_zero
+  have hd := ((Cert.isUnit_coord_d).map φ).ne_zero
   let : CharZero F := charZero_of_injective_ringHom (algebraMap ℂ F).injective
-  let w := p.point.toRingHom ∘ Cert.chartSymbols k
-  have hinv (i : Fin 3) : p.point (proj (xi i)) = (p.point (coord (position i)))⁻¹ := by
+  let w := φ.toRingHom ∘ Cert.chartSymbols k
+  have hinv (i : Fin 3) : φ (proj (xi i)) = (φ (coord (position i)))⁻¹ := by
     symm
     apply inv_eq_of_mul_eq_one_right
     rw [← map_mul,Cert.coord_mul_inv,map_one]
-  have h := trace_tables w p.t_ne p.c_ne p.d_ne (hinv 0) (hinv 1) (hinv 2)
-  have hU : p.logC = w 4 + p.point (sigma k) := by
-    rw [logC,c,p.deriv,D_coord_c,map_mul,map_add,mul_div_cancel_left₀ _ p.c_ne]
+  have h := trace_tables w ht hc hd (hinv 0) (hinv 1) (hinv 2)
+  have hU : U = w 4 + φ (sigma k) := by
+    change δ (φ (coord .c)) / φ (coord .c) = _
+    rw [hi,D_coord_c,map_mul,map_add,mul_div_cancel_left₀ _ hc]
     rfl
-  have hV : p.logD = w 5 - p.point (sigma k) := by
-    rw [logD,d,p.deriv,D_coord_d,map_mul,map_sub,mul_div_cancel_left₀ _ p.d_ne]
+  have hV : V = w 5 - φ (sigma k) := by
+    change δ (φ (coord .d)) / φ (coord .d) = _
+    rw [hi,D_coord_d,map_mul,map_sub,mul_div_cancel_left₀ _ hd]
     rfl
-  have hsum : p.logC+p.logD = p.point (coord .u) + p.point (coord .v) := by
+  have hsum : U+V = φ (coord .u) + φ (coord .v) := by
     rw [hU,hV]
     change _ = w 4 + w 5
     ring
   have hnum (i : Coord) (hs : (fieldTable i).scale * 32 = 1) :
-      (fieldTable i).numerator w = 32 * δ (p.point (coord i)) := by
-    rw [p.deriv,D,chartDerivation_coord,field]
-    have he := congrArg p.point (Cert.numerator_eq k (fieldTable i) 32 hs)
-    change p.point.toRingHom _ = p.point.toRingHom _ at he
+      (fieldTable i).numerator w = 32 * δ (φ (coord i)) := by
+    rw [hi,D,chartDerivation_coord,field]
+    have he := congrArg φ (Cert.numerator_eq k (fieldTable i) 32 hs)
+    change φ.toRingHom _ = φ.toRingHom _ at he
     simpa [w,Cert.numerator_map,map_mul,map_natCast,Nat.cast_ofNat,map_ofNat] using he
   have hu := hnum .u (by norm_num [fieldTable,Data.D_u])
   have hv := hnum .v (by norm_num [fieldTable,Data.D_v])
   change Data.D_u.numerator w = _ at hu
   change Data.D_v.numerator w = _ at hv
   rw [hu,hv] at h
-  have he : (32 * δ (p.point (coord .u)) + 32 * δ (p.point (coord .v))) / 32 =
-      δ (p.logC+p.logD) := by rw [hsum,map_add]; ring
+  have he : (32 * δ (φ (coord .u)) + 32 * δ (φ (coord .v))) / 32 =
+      δ (U+V) := by rw [hsum,map_add]; ring
   rw [he] at h
-  have hdl : w 10 = algebraMap ℂ F k.dl := p.point.commutes _
-  have hsig : p.point (sigma k) = w 10 * w 0 + 2*(w 1-w 2) := by
+  have hdl : w 10 = algebraMap ℂ F k.dl := φ.commutes _
+  have hsig : φ (sigma k) = w 10 * w 0 + 2*(w 1-w 2) := by
     rw [hdl]; simp only [sigma,map_add,map_sub,map_mul,map_ofNat,AlgHom.commutes]; rfl
-  have hx : p.x = w 3 + w 10 / 2 * w 0 := by
-    rw [hdl]; simp only [x,xMean,map_add,map_mul,AlgHom.commutes,map_div₀,map_ofNat]; rfl
-  have hb : p.beta = -(w 10/2) := by simp only [beta,map_neg,map_div₀,map_ofNat,hdl]
+  have hx : X = w 3 + w 10 / 2 * w 0 := by
+    rw [hdl]; simp only [X,xMean,map_add,map_mul,AlgHom.commutes,map_div₀,map_ofNat]; rfl
+  have hb : b = -(w 10/2) := by simp only [b,map_neg,map_div₀,map_ofNat,hdl]
   dsimp only at h
   rw [←hsig,←hU,←hV,←hx,←hb] at h
-  have hf : w 11 = algebraMap ℂ F k.hF := p.point.commutes _
-  have hff : w 12 = algebraMap ℂ F k.hFF := p.point.commutes _
-  have ho : w 15 = algebraMap ℂ F k.omF := p.point.commutes _
-  have hg : w 16 = algebraMap ℂ F k.omG := p.point.commutes _
+  have hf : w 11 = algebraMap ℂ F k.hF := φ.commutes _
+  have hff : w 12 = algebraMap ℂ F k.hFF := φ.commutes _
+  have ho : w 15 = algebraMap ℂ F k.omF := φ.commutes _
+  have hg : w 16 = algebraMap ℂ F k.omG := φ.commutes _
   rwa [hf,hff,ho,hg] at h
+
+theorem velocityRow_zero (p : RegularChartPoint k δ ν) :
+    velocityRow p.t p.c p.d p.x p.beta p.logC p.logD (δ (p.logC+p.logD))
+      (algebraMap ℂ F k.hF) (algebraMap ℂ F k.hFF) (algebraMap ℂ F k.omF)
+      (algebraMap ℂ F k.omG) = 0 := by
+  exact velocityRow_of_chart p.point p.deriv
 
 end QS.TStar.RegularChartPoint

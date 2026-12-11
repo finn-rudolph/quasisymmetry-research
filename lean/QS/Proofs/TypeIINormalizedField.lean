@@ -54,7 +54,7 @@ theorem lead_normalized (h : ℤ) (p : Row) (hb : bounded p weightOf h)
     RegularLead ((par K)^h*val x p) (val a (face p weightOf h)) :=
   lead_scaled_parameter PowerSeries.X PowerSeries.coe_X par_ne_zero PowerSeries.constantCoeff_X h p hb x a hx
 
-def withoutEta := (words Data.D_u).filter (fun t => !t.2.contains 6)
+@[expose] def withoutEta := (words Data.D_u).filter (fun t => !t.2.contains 6)
 theorem withoutEta_bound : bounded withoutEta weightOf 2 := by decide +kernel
 
 theorem val_withoutEta {S : Type*} [CommRing S] [Algebra ℚ S] (x : Fin 24 → S) :
