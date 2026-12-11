@@ -34,6 +34,16 @@ def series_proof(mod):
         sibling = st.replace("CurveIiFull", "CurveIiAlt2")
         return (f"namespace QS\n\npublic theorem {st}.proof : {st} :=\n"
                 f"  {sibling}.proof\n\nend QS", ["QS.Proofs." + sibling])
+    if mod == "M152CurveIiAlt2SeriesDv":
+        replay = "M152CurveIiAlt2SeriesReplayResidualDv"
+        return (f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
+                f"  apply Cert.Place.SeriesReplay.accept Cert.Data.{mod}.cert _ _\n"
+                f"    Cert.Place.M152CurveIiAlt2SeriesReplayContext.prepared\n"
+                f"    Cert.Place.{replay}.residualChecked\n"
+                f"  decide +kernel\n\nend QS", ["QS.Proofs." + replay])
+    if mod.startswith("M152CurveIiAlt2SeriesR"):
+        return (f"namespace QS\n\npublic theorem {st}.proof : {st} :=\n"
+                f"  Cert.Place.{mod}Replay.accepted\n\nend QS", ["QS.Proofs." + mod + "Replay"])
     limit = ""
     if mod == "M152CurveIiAlt2SeriesDe":
         limit = ("-- The measured unsegmented curve expansion exceeds the default kernel limit.\n"

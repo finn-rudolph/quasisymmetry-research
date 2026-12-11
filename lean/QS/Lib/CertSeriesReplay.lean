@@ -1,6 +1,7 @@
 module
 
 public import QS.Defs.CertStoredChart
+public import QS.Lib.CertWindowReplay
 
 /-! Checkpoints for the curve-window interpreter. Each checkpoint is an exact structural
 equality, including the denominator chosen by the frozen checker. -/
@@ -60,21 +61,21 @@ variable {k : Context}
 
 @[expose] def add (a b : Node k) : Node k where
   expr := .add a.expr b.expr
-  value := do return (← a.value).add (← b.value)
+  value := do return SeriesReplay.add (← a.value) (← b.value)
   eqn := by
     have ha := a.eqn
     have hb := b.eqn
     unfold Context.eval at *
-    simp only [expand, ha, hb]
+    simp only [add_eq, expand, ha, hb]
 
 @[expose] def mul (a b : Node k) : Node k where
   expr := .mul a.expr b.expr
-  value := do (← a.value).mul [] (← b.value)
+  value := do SeriesReplay.mul (← a.value) (← b.value)
   eqn := by
     have ha := a.eqn
     have hb := b.eqn
     unfold Context.eval at *
-    simp only [expand, ha, hb]
+    simp only [mul_eq, expand, ha, hb]
     rfl
 
 @[expose] def neg (a : Node k) : Node k where
@@ -87,11 +88,11 @@ variable {k : Context}
 
 @[expose] def pow (a : Node k) (n : ℕ) : Node k where
   expr := .pow a.expr n
-  value := do (← a.value).pow [] n
+  value := do power (← a.value) n
   eqn := by
     have ha := a.eqn
     unfold Context.eval at *
-    simp only [expand, ha]
+    simp only [power_eq, expand, ha]
     rfl
 
 @[expose] def deriv (a : Node k) : Node k where
@@ -123,13 +124,29 @@ variable {k : Context}
     simp only [expand, ha]
     rfl
 
+@[expose] def twist (minus : Bool) (n : ℕ) (s a : Node k) : Node k where
+  expr := .twist minus n s.expr a.expr
+  value := do
+    let v ← k.speed
+    let sigma ← s.value
+    let initial ← a.value
+    (List.range n).foldlM (fun b _ => do
+      return SeriesReplay.add (← Window.derivative [] none v b)
+        (← SeriesReplay.mul (if minus then sigma.neg else sigma) b)) initial
+  eqn := by
+    have hs := s.eqn
+    have ha := a.eqn
+    unfold Context.eval at *
+    simp only [expand, hs, ha, mul_eq, add_eq]
+    rfl
+
 end Node
 
 /-- A representation with decidable structural equality. -/
 @[expose] def view (w : Window) : Order × List (ℤ × ℕ × CPoly) :=
   (w.cut, w.terms.map fun (i,p) => (i,p.den,p.num))
 
-private theorem view_injective : Function.Injective view := by
+theorem view_injective : Function.Injective view := by
   let unpack (s : Order × List (ℤ × ℕ × CPoly)) : Window :=
     ⟨s.2.map (fun (i,d,ts) => (i, ⟨ts,d⟩)), s.1⟩
   have inv : Function.LeftInverse unpack view := by

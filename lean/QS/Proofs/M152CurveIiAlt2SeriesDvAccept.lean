@@ -7,11 +7,14 @@ module
 -- sha256 swarm/M146/attach/rows/rows_jet.txt bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8
 
 public import QS.Statements.M152CurveIiAlt2SeriesDvAccept
+import QS.Proofs.M152CurveIiAlt2SeriesReplayResidualDv
 
 namespace QS
 
 public theorem M152CurveIiAlt2SeriesDvAccept.proof : M152CurveIiAlt2SeriesDvAccept := by
-  unfold M152CurveIiAlt2SeriesDvAccept
+  apply Cert.Place.SeriesReplay.accept Cert.Data.M152CurveIiAlt2SeriesDv.cert _ _
+    Cert.Place.M152CurveIiAlt2SeriesReplayContext.prepared
+    Cert.Place.M152CurveIiAlt2SeriesReplayResidualDv.residualChecked
   decide +kernel
 
 end QS
