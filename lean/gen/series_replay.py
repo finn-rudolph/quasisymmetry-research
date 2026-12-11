@@ -269,8 +269,7 @@ def prefix_modules(writer,base,rows,depth=4):
         fragments.append(mod)
         data=[]
         proofs=["noncomputable section","set_option Elab.async false",
-                "-- Some mixed chart powers exceed the default reduction budget.",
-                "set_option maxHeartbeats 8000000"]
+                "-- Some mixed chart powers exceed the default reduction budget.\nset_option maxHeartbeats 8000000"]
         names=[]
         for code in keys[pos:pos+12]:
             name="p"+str(code)

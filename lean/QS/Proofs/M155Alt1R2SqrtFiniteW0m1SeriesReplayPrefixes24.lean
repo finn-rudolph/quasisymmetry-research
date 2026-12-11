@@ -16,7 +16,6 @@ noncomputable section
 set_option Elab.async false
 
 -- Some mixed chart powers exceed the default reduction budget.
-
 set_option maxHeartbeats 8000000
 
 def p33751298 : PrefixValue (QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands.take 4) where
