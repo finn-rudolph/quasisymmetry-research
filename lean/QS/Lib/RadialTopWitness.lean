@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.RadialTopSamples
+public import QS.Data.RadialTopSamples
 public import QS.Lib.SpecializedRowWeights
 import Mathlib.Tactic.FinCases
 

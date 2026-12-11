@@ -1,7 +1,7 @@
 module
 
 public import QS.Lib.BoundaryChartPoints
-public import QS.Lib.VelocityFaceCertificate
+public import QS.Data.VelocityFaceCertificate
 
 public section
 namespace QS.TStar.Grading

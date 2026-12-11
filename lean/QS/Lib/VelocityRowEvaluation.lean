@@ -4,7 +4,7 @@ public import QS.Lib.SpecializedRowWeights
 public import QS.Lib.PolynomialLeadingComponent
 public import QS.Lib.DualNumberDerivative
 public import QS.Lib.TermTableComponent
-public import QS.Lib.VelocityFieldWords
+public import QS.Data.VelocityFieldWords
 import Mathlib.Tactic.FinCases
 
 /-! Evaluation of the velocity tops of the first nine rows over any rational algebra. -/
