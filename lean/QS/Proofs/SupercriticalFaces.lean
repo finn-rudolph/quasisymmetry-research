@@ -1,5 +1,6 @@
 module
 
+public import QS.Proofs.FrenetMixedLayer
 public import QS.Proofs.RegularSlopeBound
 public import QS.Proofs.RegularPolarFaces
 public import QS.Proofs.SupercriticalElimination
@@ -174,17 +175,83 @@ theorem slope_radial_face (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
   unfold SupercriticalSlope.radial
   linear_combination z/2 + (8*q a.p-2*q a.x)*hs2 + 6*hY2
 
+private theorem higher_integral (p : RegularChartPoint k δ ν) (i : ℕ) :
+    0 ≤ ν (Frenet.Expansion.coords p (i+2)) := by
+  have iter (f : F) (hf : 0 ≤ ν f) (j : ℕ) : 0 ≤ ν (δ^[j] f) := by
+    induction j with
+    | zero => exact hf
+    | succ j ih => rw [Function.iterate_succ_apply']; exact p.regular.1 _ ih
+  have hP := regular_log_derivative p.place δ p.regular p.z
+  by_cases hi : i < 29
+  · interval_cases i <;> first
+      | exact p.x_bounded
+      | exact p.l_bounded
+      | exact hP
+      | exact place_const_nonneg p.place _
+      | exact iter _ p.l_bounded _
+      | exact iter _ hP _
+  · obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le (by omega : 29 ≤ i)
+    rw [Nat.add_comm 29 j]
+    change 0 ≤ ν 0
+    simp
+
+private noncomputable def faceCoords (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
+    (hr : 0 < ν (p.t*p.z^2)⁻¹) : ℕ → valRing ν
+  | 0 => ⟨p.t*p.z,(mem_valRing _ _).mpr (p.tz_bounded hd p.x_bounded)⟩
+  | 1 => ⟨(p.t*p.z^2)⁻¹,(mem_valRing _ _).mpr hr.le⟩
+  | i+2 => ⟨Frenet.Expansion.coords p (i+2),(mem_valRing _ _).mpr (higher_integral p i)⟩
+
+private theorem face_residue (y : ℕ → valRing ν) (hr : 0 < ν (y 1 : F))
+    (f r : Cert.CPoly) (a b : ℕ)
+    (he : (a:F)*Cert.eval (fun i => (y i : F)) f + b*(y 1 : F)*Cert.eval (fun i => (y i : F)) r = 0)
+    (ha : (a : ResField ν) ≠ 0) : Cert.eval (fun i => resMap ν (y i)) f = 0 := by
+  let incl := (valRing ν).subtype
+  have hO : (a:valRing ν)*Cert.eval y f + b*y 1*Cert.eval y r = 0 := by
+    apply Subtype.ext
+    change incl ((a:valRing ν)*Cert.eval y f + b*y 1*Cert.eval y r) = incl 0
+    simp only [map_add,map_mul,map_natCast,map_zero,Cert.ChartRowCert.map_eval]
+    exact he
+  have e := congrArg (resMap ν) hO
+  simp only [map_add,map_mul,map_natCast,map_zero,show resMap ν (y 1) = 0 from
+    (resMap_eq_zero_iff _).mpr hr,mul_zero,zero_mul,add_zero,Cert.ChartRowCert.map_eval] at e
+  exact (mul_eq_zero.mp e).resolve_left ha
+
+private theorem face_amplitude (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
+    (hr : 0 < ν (p.t*p.z^2)⁻¹) :
+    let y := faceCoords p hd hr
+    resMap ν (y 0)*resMap ν (y 6) = resMap ν (p.slopeJet hd).b := by
+  dsimp only
+  rw [←map_mul]
+  apply congrArg (resMap ν)
+  apply Subtype.ext
+  exact mul_comm _ _
+
 /-- The W₁₁ face, normalized by the top spin degree. -/
 theorem slope_trace_face (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
     (hw : ν p.t + 2 • ν p.z < 0) :
     let j := (p.slopeJet hd).map (resMap ν)
-    SupercriticalSlope.trace j.x j.l j.p j.b j.k.hF j.dp = 0 := sorry
+    SupercriticalSlope.trace j.x j.l j.p j.b j.k.hF j.dp = 0 := by
+  have hz : p.z ≠ 0 := by intro he; have h := p.slope_pole hw; simp [he] at h
+  have hr : 0 < ν (p.t*p.z^2)⁻¹ := reciprocal_pos (by rwa [ν.map_mul,ν.map_pow])
+  let y := faceCoords p hd hr
+  obtain ⟨r,he⟩ := Frenet.trace_equation p hz (fun i => (y i : F)) rfl rfl (fun _ => rfl)
+  have e := face_residue y hr _ r 1 2 (by simpa only [Nat.cast_one,Nat.cast_ofNat,one_mul] using he) (by simp)
+  rw [Frenet.trace_value,face_amplitude p hd hr] at e
+  exact e
 
 /-- The W₃₀ face, with the βtz correction retained through the endpoint. -/
 theorem slope_mixed_face (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
     (hw : ν p.t + 2 • ν p.z < 0) :
     let j := (p.slopeJet hd).map (resMap ν)
-    SupercriticalSlope.mixed j.x j.l j.p j.b j.k.hF j.dl j.dp = 0 := sorry
+    SupercriticalSlope.mixed j.x j.l j.p j.b j.k.hF j.dl j.dp = 0 := by
+  let : CharZero (ResField ν) := charZero_resField p.place
+  have hz : p.z ≠ 0 := by intro he; have h := p.slope_pole hw; simp [he] at h
+  have hr : 0 < ν (p.t*p.z^2)⁻¹ := reciprocal_pos (by rwa [ν.map_mul,ν.map_pow])
+  let y := faceCoords p hd hr
+  obtain ⟨r,he⟩ := Frenet.mixed_equation p hz (fun i => (y i : F)) rfl rfl (fun _ => rfl)
+  have e := face_residue y hr _ r 2 1 (by simpa only [Nat.cast_one,Nat.cast_ofNat,one_mul] using he) (by norm_num)
+  rw [Frenet.mixed_value,face_amplitude p hd hr] at e
+  exact e
 
 theorem half_bound (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
     (hx : ResidueIndep ν ![p.x]) : 0 ≤ ν p.t + 2 • ν p.z := by

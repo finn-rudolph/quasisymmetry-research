@@ -1,0 +1,20 @@
+lean/QS/Data/FrenetC3Expansion.lean: 28 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 6; 0 with valuation >= 32
+    codes: 53 distinct, 12 >= 2^64 in 12 low-64 classes (largest 1)
+lean/QS/Data/FrenetC3Quotients0.lean: 33 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 7; 0 with valuation >= 32
+    codes: 213 distinct, 158 >= 2^64 in 36 low-64 classes (largest 48)
+lean/QS/Data/FrenetFieldRows.lean: 69 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 28; 0 with valuation >= 32
+    codes: 955 distinct, 955 >= 2^64 in 123 low-64 classes (largest 332)
+lean/QS/Data/FrenetJetExpansion.lean: 427 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 8; 0 with valuation >= 32
+    codes: 1111 distinct, 357 >= 2^64 in 159 low-64 classes (largest 17)
+lean/QS/Data/FrenetW11Expansion.lean: 71 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 7; 0 with valuation >= 32
+    codes: 138 distinct, 49 >= 2^64 in 42 low-64 classes (largest 3)
+lean/QS/Data/FrenetW11Quotients0.lean: 132 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 10; 0 with valuation >= 32
+    codes: 879 distinct, 734 >= 2^64 in 127 low-64 classes (largest 277)
+lean/QS/Data/FrenetW30Expansion.lean: 476 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 809 distinct, 454 >= 2^64 in 302 low-64 classes (largest 7)
+lean/QS/Data/FrenetW30Quotients0.lean: 903 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 8746 distinct, 8741 >= 2^64 in 81 low-64 classes (largest 3681)
+lean/QS/Data/FrenetW30Quotients1.lean: 1205 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 13; 0 with valuation >= 32
+    codes: 3313 distinct, 2574 >= 2^64 in 820 low-64 classes (largest 36)
+lean/QS/Data/RegularSlopeChart.lean: 14 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 5; 0 with valuation >= 32
+    codes: 10 distinct, 1 >= 2^64 in 1 low-64 classes (largest 1)
