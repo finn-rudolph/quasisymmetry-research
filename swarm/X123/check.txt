@@ -50,3 +50,19 @@ All seven final rows also matched using that order, including its one-sided quar
 Exit 0.
 200 frozen hashes matched; 9 generated output hashes matched
 653 Lean project files passed the register and forbidden construct checks
+
+Cluster job 32574899. Hierarchy build, then full lean/check.sh.
+X123 commit 2fc9d6b5908cf5fbcbcc314bb02e6f449170edf3 (expected 2fc9d6b)
+Elapsed (wall clock) time (h:mm:ss or m:ss): 12:18.82
+Maximum resident set size (kbytes): 10533800
+exit Hierarchy 0
+240 rows, 200 frozen; 653 project files
+0 hits
+11599 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+QS.Bridge.proof                          frozen   proved
+QS.Hierarchy.proof                       frozen   proved
+QS.QZero.proof                           frozen   proved
+PASS
+Elapsed (wall clock) time (h:mm:ss or m:ss): 37:49.11
+Maximum resident set size (kbytes): 4431632
+exit check.sh 0

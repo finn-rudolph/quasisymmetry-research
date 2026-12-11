@@ -5,7 +5,18 @@
 | `QS.Hierarchy.ResidualSeries.cubic_rows` | Proved for W11, H03 and H12. |
 | `QS.Hierarchy.ResidualSeries.quartic_rows` | Proved for W12, H04, H13 and H22. |
 
-The two lemmas close the admissions in X103's proof of the frozen `QS.Hierarchy` with their original statements. [HierarchyCoefficients.lean](../../lean/QS/Proofs/HierarchyCoefficients.lean) The cluster built `QS.Proofs.Hierarchy` at proof commit `2fc9d6b` in 12 minutes 19 seconds with peak RSS reported as 10.5 GB. The complete project check is in progress in job `32574899`.
+The two lemmas close the admissions in X103's proof of the frozen `QS.Hierarchy` with their original statements. The project audit also marks `QS.Bridge.proof` and `QS.QZero.proof` proved. Other named lemmas remain open under `QS.N.proof`. [HierarchyCoefficients.lean](../../lean/QS/Proofs/HierarchyCoefficients.lean)
+
+## Final commit and verification
+
+The **final Lean commit is `2fc9d6b5908cf5fbcbcc314bb02e6f449170edf3`**. Later X123 commits contain only lane records and the supplementary replay under `swarm/X123/`. The branch tip has the identical `lean/` tree, including every file imported by `Hierarchy`. The cluster-built files from job `32574899` therefore apply to the merge.
+
+| Cluster command | Exit | Wall time | Peak RSS |
+| --- | ---: | ---: | ---: |
+| `lake build QS.Proofs.Hierarchy` | 0 | 12m 19s | 10,533,800 KiB |
+| `./check.sh` from `lean/` | 0, PASS | 37m 49s | 4,431,632 KiB |
+
+The audit checked 200 frozen hashes and 11,599 declarations across 653 project files. It reported zero forbidden constructs. The cluster transcript is `rounds/R20/cluster_out/X123_hierarchy_check/hierarchy_check_32574899.txt` on branch `swarm`. [Verification excerpts](check.txt)
 
 ## Derivation from the Taylor equations
 
@@ -13,7 +24,7 @@ At degree $d$, the longitudinal gradient equation gives the tangent coefficients
 
 Each elimination step checks the pivot by multiplying back into the original equation. Each intermediate identity holds throughout the open interval, so the derivative of a recovered coefficient agrees with the derivative of its jet polynomial at every point. Finally, repeated transverse derivatives recover the Cartesian derivatives of $F$ and $G$ from their complex moments. This identifies the actual composed profile to subtract from each raw field coefficient. [Elimination](../../lean/QS/Proofs/HierarchyCoefficientElimination.lean) · [Interval differentiation](../../lean/QS/Proofs/HierarchyPackedCheck.lean) · [Profile composition](../../lean/QS/Proofs/HierarchyCoefficientProfile.lean)
 
-The [generator](../../lean/gen/hierarchy_coefficients.py) reads the SHA-checked M145 calculation and frozen row source. Its 78 coefficient candidates are organized in nine groups. For each candidate, Lean checks its equation using only previously established coefficients. It then checks the seven residuals against the frozen polynomials by kernel reduction. The largest comparison, H04, has 2,417 numerator terms. A second, internally checked Laurent replay reconstructs all seven rows without using any of the 78 stored values. Run `swarm/sw lean X123 lake lean ../swarm/X123/replay.lean`. [Local verification](check.txt) · [Data lint](lint64.txt)
+The generator reads the SHA-checked M145 calculation and frozen row source. Its 78 coefficient candidates are organized in nine groups. For each candidate, Lean checks its equation using only previously established coefficients. It then checks the seven residuals against the frozen polynomials by kernel reduction. The largest comparison, H04, has 2,417 numerator terms. A second, internally checked Laurent replay reconstructs all seven rows without using any of the 78 stored values. Run `swarm/sw lean X123 lake lean ../swarm/X123/replay.lean`. [Generator](../../lean/gen/hierarchy_coefficients.py) · [Local verification](check.txt) · [Data lint](lint64.txt)
 
 ## Gaps and scope
 
