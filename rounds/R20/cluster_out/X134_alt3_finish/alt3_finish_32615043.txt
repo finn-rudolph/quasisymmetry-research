@@ -1,0 +1,76 @@
+cluster_out.py copy of job 32615043 (request X134/alt3_finish), 12-11 04:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32615043|X134-alt3_finish|mit_preemptable|FAILED|1:0|00:03:56|01:00:00|2026-12-11T03:59:16|2026-12-11T04:03:12|0|node1620|16|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/alt3_finish/slurm-%j.out
+32615043.batch|batch||FAILED|1:0|00:03:56||2026-12-11T03:59:16|2026-12-11T04:03:12||node1620|16||7390280K||
+32615043.extern|extern||COMPLETED|0:0|00:04:16||2026-12-11T03:59:16|2026-12-11T04:03:32||node1620|16||||
+
+== Slurm log slurm-32615043.out (4824 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/alt3_finish/slurm-32615043.out
+host node1620 job 32615043 restart 0 start 2026-12-11T03:59:18-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134e/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected b79eada)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=12; /usr/bin/time -v lake build QS.Proofs.M155Alt3FiniteSeries{W11,R0Xi,R1W12,R2W21,R3H04,R4H13,R5H22,R6H31,R7H40}Accept > ../../out/X134/alt3_finish/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -vE "^(warning|  )" ../../out/X134/alt3_finish/build_$SLURM_JOB_ID.log | grep -E "✖|error|Elapsed|Maximum resident|Build completed" | head -60; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1620: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit b79eada33359b112d102c5f08249dcd995dd4bc9 (expected b79eada)
+✖ [2214/2529] Building QS.Data.M155Alt3FiniteSeriesR7H40Replay8 (9.5s)
+unknown system error -122 (error code: 122)
+error: Lean exited with code 1
+✖ [2215/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes9 (13ms)
+error: unknown system error -122 (error code: 122)
+✖ [2216/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes10 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2217/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes11 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2218/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes12 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2219/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes13 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2220/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes14 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2221/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes15 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2222/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes16 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2223/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes17 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2224/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes18 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2225/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes19 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2237/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes20 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2239/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes21 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2241/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes22 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2243/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes23 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2245/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes24 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2247/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes25 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2249/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes26 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2251/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes27 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [2253/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes28 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [2256/2529] Building QS.Data.M155Alt3FiniteSeriesR3H04Replay8 (12s)
+error: unknown system error -122 (error code: 122)
+✖ [2268/2529] Building QS.Data.M155Alt3FiniteSeriesR4H13Replay9 (13ms)
+error: unknown system error -122 (error code: 122)
+✖ [2288/2529] Building QS.Data.M155Alt3FiniteSeriesR6H31Replay8 (16s)
+error: Lean exited with code 1
+✖ [2298/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes0 (16s)
+error: Lean exited with code 1
+✖ [2300/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes1 (16s)
+error: Lean exited with code 1
+✖ [2302/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes3 (16s)
+error: Lean exited with code 1
+✖ [2304/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes6 (20s)
+error: Lean exited with code 1
+✖ [2306/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes2 (20s)
+error: Lean exited with code 1
+✖ [2308/2529] Building QS.Proofs.M155Alt3FiniteSeriesReplayPrefixes4 (23s)
+exit build 1
+rc=1 end 2026-12-11T04:03:01-05:00
+

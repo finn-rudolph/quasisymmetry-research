@@ -1,4 +1,4 @@
-cluster_out.py copy of job 32608365 (request X134/curve_rows), 12-11 03:15 (workstation clock); stripped as in rules/CLUSTER.md
+cluster_out.py copy of job 32608365 (request X134/curve_rows), 12-11 03:20 (workstation clock); stripped as in rules/CLUSTER.md
 
 == sacct -P
 JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut

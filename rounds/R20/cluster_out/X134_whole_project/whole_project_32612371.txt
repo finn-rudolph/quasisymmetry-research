@@ -1,0 +1,412 @@
+cluster_out.py copy of job 32612371 (request X134/whole_project), 12-11 04:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32612371|X134-whole_project|mit_preemptable|FAILED|1:0|00:48:14|03:00:00|2026-12-11T03:19:26|2026-12-11T04:07:40|0|node4117|32|360G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/whole_project/slurm-%j.out
+32612371.batch|batch||FAILED|1:0|00:48:14||2026-12-11T03:19:26|2026-12-11T04:07:40||node4117|32||62530084K||
+32612371.extern|extern||COMPLETED|0:0|00:48:14||2026-12-11T03:19:26|2026-12-11T04:07:40||node4117|32||||
+
+== Slurm log slurm-32612371.out (28477 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/whole_project/slurm-32612371.out
+host node4117 job 32612371 restart 0 start 2026-12-11T03:19:28-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134f/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected 0840ed7)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit check.sh $r"; cp .lake/check/build.log ../../out/X134/whole_project/build_$SLURM_JOB_ID.log; grep -E "^(✖|error)" .lake/check/build.log | head -200; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node4117: 32 CPUs are second threads of a core already in the allocation: workers beyond 32 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit 0840ed7e80e6e2f465afb3ac97af26a0e8dd24fe (expected 0840ed7)
+== lean/check.sh in lean_X134f/lean
+
+== 1. register and hashes
+  2428 rows, 865 frozen; 4915 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+    ⚠ [3069/3171] Replayed QS.Lib.ChartFraction
+    warning: QS/Lib/ChartFraction.lean:75:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.ChartFraction.0.QS.ChartCalc.Frac.eval_liftNum`:
+      [CharZero F]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero F] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ⚠ [3071/3171] Replayed QS.Lib.ChartExpressions
+    warning: QS/Lib/ChartExpressions.lean:176:87: This simp argument is unused:
+      Function.comp_def
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp [value, rawMon_value _ _ _ _ (of_decide_eq_true (List.all_eq_true.mp hp _ ht))]
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    ⚠ [7501/10091] Built QS.Lib.IntegerPolynomialIdentity (14s)
+    warning: QS/Lib/IntegerPolynomialIdentity.lean:270:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+    warning: QS/Lib/IntegerPolynomialIdentity.lean:285:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+    ⚠ [8046/10095] Replayed QS.Proofs.ChartJetPacked
+    warning: QS/Proofs/ChartJetPacked.lean:69:70: Unused tactic linter: `<;>` can be replaced with `;`.
+    
+    Note: This linter can be disabled with `set_option linter.unusedTactic false`
+    warning: QS/Proofs/ChartJetPacked.lean:69:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+    
+    Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+    warning: QS/Proofs/ChartJetPacked.lean:88:13: This simp argument is unused:
+      scaled_apply
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp only [Int.cast_natCast, Int.cast_neg, Int.cast_ofNat] at e
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+    ⚠ [8926/11145] Built QS.Lib.DualNumberDerivative (10s)
+    warning: QS/Lib/DualNumberDerivative.lean:32:14: Unused tactic linter: `rfl` does not change the goal.
+    
+    Note: This linter can be disabled with `set_option linter.unusedTactic false`
+    ⚠ [8957/11145] Built QS.Proofs.GermCellState (12s)
+    warning: QS/Proofs/GermCellState.lean:36:0: automatically included section variable(s) unused in theorem `QS.GermCell.State.δ_apply`:
+      [CharZero F]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero F] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Proofs/GermCellState.lean:85:26: This simp argument is unused:
+      hz
+    
+    Hint: Omit it from the simp argument list.
+      [apply] simp [velocity, hi, jets, hm, he, h1, Expr.value, Function.iterate_succ_apply']
+    
+    Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+      [apply] ring_nf
+      
+      The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+        
+      Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+    warning: QS/Proofs/GermCellState.lean:90:19: Unused tactic linter: `<;>` can be replaced with `;`.
+    
+    Note: This linter can be disabled with `set_option linter.unusedTactic false`
+    warning: QS/Proofs/GermCellState.lean:90:28: Unused tactic linter: `<;>` can be replaced with `;`.
+    
+    Note: This linter can be disabled with `set_option linter.unusedTactic false`
+    warning: QS/Proofs/GermCellState.lean:90:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+    
+    Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+    warning: QS/Proofs/GermCellState.lean:90:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+    
+    Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+    ⚠ [8961/11145] Built QS.Proofs.GermCellFaces (16s)
+    warning: QS/Proofs/GermCellFaces.lean:90:8: automatically included section variable(s) unused in theorem `_private.QS.Proofs.GermCellFaces.0.QS.GermCell.word_at`:
+      [CharZero K]
+      [CharZero (LaurentSeries K)]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero K] [CharZero (LaurentSeries K)] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ✖ [9213/11145] Building QS.Data.NZeroC1Deriv5Sum1 (11s)
+    error: QS/Data/NZeroC1Deriv5Sum1.lean:18:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9242/11145] Building QS.Data.NZeroC1Deriv8Sum0 (11s)
+    error: QS/Data/NZeroC1Deriv8Sum0.lean:16:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9243/11145] Building QS.Data.NZeroC1Deriv8Sum1 (11s)
+    error: QS/Data/NZeroC1Deriv8Sum1.lean:18:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ⚠ [9277/11145] Built QS.Proofs.GermCellOrbit (19s)
+    warning: QS/Proofs/GermCellOrbit.lean:52:0: automatically included section variable(s) unused in theorem `QS.GermCell.source_value`:
+      [CharZero K]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero K] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ⚠ [9592/11145] Built QS.Proofs.GermCellLeading (10s)
+    warning: QS/Proofs/GermCellLeading.lean:19:0: automatically included section variable(s) unused in theorem `QS.GermCell.exists_scale`:
+      [CharZero K]
+      [CharZero (LaurentSeries K)]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero K] [CharZero (LaurentSeries K)] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Proofs/GermCellLeading.lean:30:0: automatically included section variable(s) unused in theorem `QS.GermCell.bounded_primary_index`:
+      [CharZero K]
+      [CharZero (LaurentSeries K)]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero K] [CharZero (LaurentSeries K)] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    warning: QS/Proofs/GermCellLeading.lean:50:0: automatically included section variable(s) unused in theorem `QS.GermCell.scaled_ne`:
+      [CharZero K]
+      [CharZero (LaurentSeries K)]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero K] [CharZero (LaurentSeries K)] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ✖ [9636/11145] Building QS.Data.NZeroC1Deriv5Sum31 (12s)
+    error: QS/Data/NZeroC1Deriv5Sum31.lean:16:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9647/11145] Building QS.Data.NZeroC1Deriv5Sum33 (11s)
+    error: QS/Data/NZeroC1Deriv5Sum33.lean:16:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9648/11145] Building QS.Data.NZeroC1Deriv5Sum32 (11s)
+    error: QS/Data/NZeroC1Deriv5Sum32.lean:16:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9650/11145] Building QS.Data.NZeroC1Deriv8Sum31 (12s)
+    error: QS/Data/NZeroC1Deriv8Sum31.lean:16:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9652/11145] Building QS.Data.NZeroC1Deriv8Sum33 (12s)
+    error: QS/Data/NZeroC1Deriv8Sum33.lean:16:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9653/11145] Building QS.Data.NZeroC1Deriv8Sum32 (12s)
+    error: QS/Data/NZeroC1Deriv8Sum32.lean:16:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    ✖ [9716/11147] Building QS.Data.M155Alt3FiniteSeriesR7H40Replay1 (12s)
+    error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:26:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:29:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w220', which is 'noncomputable'
+    error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:32:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w240' uses 'sorry' and/or contains errors
+    error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:35:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w260' uses 'sorry' and/or contains errors
+    error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w280' uses 'sorry' and/or contains errors
+    error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w300' uses 'sorry' and/or contains errors
+    ⚠ [9843/11147] Built QS.Proofs.GermPoleEuler (17s)
+    warning: QS/Proofs/GermPoleEuler.lean:76:23: `if_false` has been deprecated: Use `ite_false` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+    ✖ [9846/11147] Building QS.Data.M155Alt3FiniteSeriesR6H31Replay1 (11s)
+    error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:32:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:35:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w260', which is 'noncomputable'
+    error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR6H31Replay1.w280' uses 'sorry' and/or contains errors
+    error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR6H31Replay1.w300' uses 'sorry' and/or contains errors
+    ✖ [9848/11147] Building QS.Data.M155Alt3FiniteSeriesR4H13Replay1 (10s)
+    error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:32:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:35:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w260', which is 'noncomputable'
+    error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR4H13Replay1.w280' uses 'sorry' and/or contains errors
+    error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR4H13Replay1.w300' uses 'sorry' and/or contains errors
+    ✖ [9849/11147] Building QS.Data.M155Alt3FiniteSeriesR3H04Replay1 (9.3s)
+    error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:29:4: maximum recursion depth has been reached
+    use `set_option maxRecDepth <num>` to increase limit
+    use `set_option diagnostics true` to get diagnostic information
+    error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:32:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w240', which is 'noncomputable'
+    error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:35:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR3H04Replay1.w260' uses 'sorry' and/or contains errors
+    error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR3H04Replay1.w280' uses 'sorry' and/or contains errors
+    error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR3H04Replay1.w300' uses 'sorry' and/or contains errors
+    ⚠ [9852/11147] Built QS.Proofs.GermPoleFaces (14s)
+    warning: QS/Proofs/GermPoleFaces.lean:72:8: automatically included section variable(s) unused in theorem `_private.QS.Proofs.GermPoleFaces.0.QS.GermPole.word_at`:
+      [CharZero K]
+      [CharZero (LaurentSeries K)]
+    consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+      omit [CharZero K] [CharZero (LaurentSeries K)] in theorem ...
+    
+    Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+    ⚠ [10282/11167] Built QS.Lib.PolynomialLeadingComponent (10s)
+    warning: QS/Lib/PolynomialLeadingComponent.lean:42:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+    warning: QS/Lib/PolynomialLeadingComponent.lean:42:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+    
+    Hint: Replace the deprecated name:
+      i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+    warning: QS/Lib/PolynomialLeadingComponent.lean:42:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+    ... (7857 more lines in the log)
+  exit 1; declarations that use sorry: 7
+    QS/Proofs/CurveNoPoleI.lean:5
+    QS/Proofs/CurveNoPoleII.lean:5
+    QS/Proofs/CurveNoPoleIII.lean:5
+    QS/Proofs/GenuineRows.lean:9
+    QS/Proofs/Multipoles.lean:9
+    QS/Proofs/NineRowsGenericFibre.lean:5
+    QS/Proofs/QuadrupoleIsC2.lean:9
+
+== 4. axioms (every declaration outside QS/Tests/)
+  skipped: the build failed
+
+== status of the statements (X.proof)
+  (no X.proof yet)
+
+== result
+  note: axioms not checked: the build failed
+  FAIL: lake build failed (exit 1); the log: .lake/check/build.log
+  FAIL (1)
+Command exited with non-zero status 1
+	Command being timed: "./check.sh"
+	User time (seconds): 10229.14
+	System time (seconds): 487.77
+	Percent of CPU this job got: 372%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 47:53.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 26025064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 34565
+	Minor (reclaiming a frame) page faults: 148836062
+	Voluntary context switches: 17309741
+	Involuntary context switches: 29488
+	Swaps: 0
+	File system inputs: 12528752
+	File system outputs: 10405064
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit check.sh 1
+cp: cannot create regular file '../../out/X134/whole_project/build_32612371.log': Disk quota exceeded
+✖ [9213/11145] Building QS.Data.NZeroC1Deriv5Sum1 (11s)
+error: QS/Data/NZeroC1Deriv5Sum1.lean:18:4: maximum recursion depth has been reached
+✖ [9242/11145] Building QS.Data.NZeroC1Deriv8Sum0 (11s)
+error: QS/Data/NZeroC1Deriv8Sum0.lean:16:4: maximum recursion depth has been reached
+✖ [9243/11145] Building QS.Data.NZeroC1Deriv8Sum1 (11s)
+error: QS/Data/NZeroC1Deriv8Sum1.lean:18:4: maximum recursion depth has been reached
+✖ [9636/11145] Building QS.Data.NZeroC1Deriv5Sum31 (12s)
+error: QS/Data/NZeroC1Deriv5Sum31.lean:16:4: maximum recursion depth has been reached
+✖ [9647/11145] Building QS.Data.NZeroC1Deriv5Sum33 (11s)
+error: QS/Data/NZeroC1Deriv5Sum33.lean:16:4: maximum recursion depth has been reached
+✖ [9648/11145] Building QS.Data.NZeroC1Deriv5Sum32 (11s)
+error: QS/Data/NZeroC1Deriv5Sum32.lean:16:4: maximum recursion depth has been reached
+✖ [9650/11145] Building QS.Data.NZeroC1Deriv8Sum31 (12s)
+error: QS/Data/NZeroC1Deriv8Sum31.lean:16:4: maximum recursion depth has been reached
+✖ [9652/11145] Building QS.Data.NZeroC1Deriv8Sum33 (12s)
+error: QS/Data/NZeroC1Deriv8Sum33.lean:16:4: maximum recursion depth has been reached
+✖ [9653/11145] Building QS.Data.NZeroC1Deriv8Sum32 (12s)
+error: QS/Data/NZeroC1Deriv8Sum32.lean:16:4: maximum recursion depth has been reached
+✖ [9716/11147] Building QS.Data.M155Alt3FiniteSeriesR7H40Replay1 (12s)
+error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:26:4: maximum recursion depth has been reached
+error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:29:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w220', which is 'noncomputable'
+error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:32:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w240' uses 'sorry' and/or contains errors
+error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:35:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w260' uses 'sorry' and/or contains errors
+error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w280' uses 'sorry' and/or contains errors
+error: QS/Data/M155Alt3FiniteSeriesR7H40Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay1.w300' uses 'sorry' and/or contains errors
+✖ [9846/11147] Building QS.Data.M155Alt3FiniteSeriesR6H31Replay1 (11s)
+error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:32:4: maximum recursion depth has been reached
+error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:35:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w260', which is 'noncomputable'
+error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR6H31Replay1.w280' uses 'sorry' and/or contains errors
+error: QS/Data/M155Alt3FiniteSeriesR6H31Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR6H31Replay1.w300' uses 'sorry' and/or contains errors
+✖ [9848/11147] Building QS.Data.M155Alt3FiniteSeriesR4H13Replay1 (10s)
+error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:32:4: maximum recursion depth has been reached
+error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:35:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w260', which is 'noncomputable'
+error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR4H13Replay1.w280' uses 'sorry' and/or contains errors
+error: QS/Data/M155Alt3FiniteSeriesR4H13Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR4H13Replay1.w300' uses 'sorry' and/or contains errors
+✖ [9849/11147] Building QS.Data.M155Alt3FiniteSeriesR3H04Replay1 (9.3s)
+error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:29:4: maximum recursion depth has been reached
+error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:32:47: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'w240', which is 'noncomputable'
+error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:35:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR3H04Replay1.w260' uses 'sorry' and/or contains errors
+error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:38:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR3H04Replay1.w280' uses 'sorry' and/or contains errors
+error: QS/Data/M155Alt3FiniteSeriesR3H04Replay1.lean:41:47: cannot evaluate code because 'QS.Cert.Data.M155Alt3FiniteSeriesR3H04Replay1.w300' uses 'sorry' and/or contains errors
+✖ [10394/11167] Building QS.Data.NZeroC1Deriv5Sum55 (10s)
+error: QS/Data/NZeroC1Deriv5Sum55.lean:16:4: maximum recursion depth has been reached
+✖ [10395/11167] Building QS.Data.NZeroC1Deriv8Sum55 (10s)
+error: QS/Data/NZeroC1Deriv8Sum55.lean:16:4: maximum recursion depth has been reached
+✖ [13608/17460] Building QS.Proofs.M155Alt3FiniteTreeAccept (88s)
+error: QS/Proofs/M155Alt3FiniteTreeAccept.lean:15:2: (kernel) deterministic timeout
+✖ [13629/17460] Building QS.Proofs.M155Alt1R43SqrtFiniteTreeAccept (130s)
+error: QS/Proofs/M155Alt1R43SqrtFiniteTreeAccept.lean:15:2: (kernel) deterministic timeout
+✖ [13631/17460] Building QS.Proofs.M155Alt1R43SqrtFiniteSeriesR0XiAccept (138s)
+error: QS/Proofs/M155Alt1R43SqrtFiniteSeriesR0XiAccept.lean:15:2: (kernel) deterministic timeout
+✖ [17010/17460] Building QS.Lib.VelocityFaceChecks (170s)
+error: Lean exited with code 1
+✖ [17011/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay6 (16ms)
+error: unknown system error -122 (error code: 122)
+✖ [17012/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay7 (23ms)
+error: unknown system error -122 (error code: 122)
+✖ [17013/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay8 (22ms)
+error: unknown system error -122 (error code: 122)
+✖ [17014/17460] Building QS.Proofs.M155Alt3FiniteSeriesR2W21Replay1 (6ms)
+error: unknown system error -122 (error code: 122)
+✖ [17015/17460] Building QS.Proofs.M155Alt3FiniteSeriesR2W21Replay2 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17016/17460] Building QS.Proofs.M155Alt3FiniteSeriesR2W21Replay3 (6ms)
+error: unknown system error -122 (error code: 122)
+✖ [17017/17460] Building QS.Proofs.M155Alt3FiniteSeriesR2W21Replay4 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17018/17460] Building QS.Proofs.M155Alt3FiniteSeriesR2W21Replay5 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17019/17460] Building QS.Proofs.M155Alt3FiniteSeriesR3H04Replay0 (6ms)
+error: unknown system error -122 (error code: 122)
+✖ [17030/17460] Building QS.Proofs.M155Alt3FiniteSeriesR4H13Replay0 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17044/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay0 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17045/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay1 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17046/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay2 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [17047/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay3 (12ms)
+error: unknown system error -122 (error code: 122)
+✖ [17048/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay4 (15ms)
+error: unknown system error -122 (error code: 122)
+✖ [17049/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay5 (15ms)
+error: unknown system error -122 (error code: 122)
+✖ [17074/17460] Building QS.Proofs.M155Alt3FiniteSeriesR0XiReplay0 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17076/17460] Building QS.Proofs.M155Alt3FiniteSeriesR0XiReplay1 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [17078/17460] Building QS.Proofs.M155Alt3FiniteSeriesR0XiReplay2 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [17081/17460] Building QS.Proofs.M155Alt3FiniteSeriesR1W12Replay0 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [17083/17460] Building QS.Proofs.M155Alt3FiniteSeriesR1W12Replay1 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [17085/17460] Building QS.Proofs.M155Alt3FiniteSeriesR1W12Replay2 (9ms)
+error: unknown system error -122 (error code: 122)
+✖ [17087/17460] Building QS.Proofs.M155Alt3FiniteSeriesR1W12Replay3 (8ms)
+error: unknown system error -122 (error code: 122)
+✖ [17089/17460] Building QS.Proofs.M155Alt3FiniteSeriesR1W12Replay4 (6ms)
+error: unknown system error -122 (error code: 122)
+✖ [17091/17460] Building QS.Proofs.M155Alt3FiniteSeriesR1W12Replay5 (6ms)
+error: unknown system error -122 (error code: 122)
+✖ [17094/17460] Building QS.Proofs.M155Alt3FiniteSeriesR2W21Replay0 (7ms)
+error: unknown system error -122 (error code: 122)
+✖ [17127/17460] Building QS.Proofs.PositionPoleResidue (48ms)
+error: unknown system error -122 (error code: 122)
+✖ [17128/17460] Building QS.Proofs.NZeroC1Row4Accept (3.3s)
+error: Lean exited with code 1
+✖ [17129/17460] Building QS.Lib.BigradedRowValidity (21ms)
+error: unknown system error -122 (error code: 122)
+✖ [17130/17460] Building QS.Proofs.PositionPoleDynamics (43ms)
+error: unknown system error -122 (error code: 122)
+✖ [17132/17460] Building QS.Proofs.BoundedResidueAlgebra (59ms)
+error: unknown system error -122 (error code: 122)
+✖ [17152/17460] Building QS.Proofs.LogPoleExclusion (57ms)
+error: unknown system error -122 (error code: 122)
+✖ [17181/17460] Building QS.Proofs.SupercriticalFaces (51ms)
+error: unknown system error -122 (error code: 122)
+✖ [17182/17460] Building QS.Proofs.WallNormalRaw (40ms)
+error: unknown system error -122 (error code: 122)
+✖ [17200/17460] Building QS.Proofs.ExceptionalWallFaces (50ms)
+error: unknown system error -122 (error code: 122)
+✖ [17332/17460] Building QS.Proofs.HierarchyLaurentJets (41ms)
+error: unknown system error -122 (error code: 122)
+✖ [17414/17460] Building QS.Proofs.SubwallLinearization (54ms)
+error: unknown system error -122 (error code: 122)
+✖ [17430/17460] Building QS.Proofs.M155Alt3FiniteSeriesR7H40Replay0 (220s)
+error: Lean exited with code 1
+✖ [17436/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay9 (220s)
+error: Lean exited with code 1
+✖ [17438/17460] Building QS.Proofs.M155Alt3FiniteSeriesR6H31Replay0 (235s)
+error: Lean exited with code 1
+✖ [17444/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay12 (302s)
+error: Lean exited with code 1
+✖ [17446/17460] Building QS.Proofs.M155Alt3FiniteSeriesW11Replay0 (364s)
+error: Lean exited with code 1
+✖ [17452/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay10 (354s)
+error: Lean exited with code 1
+✖ [17454/17460] Building QS.Proofs.M155Alt3FiniteSeriesR5H22Replay11 (378s)
+error: Lean exited with code 1
+error: build failed
+rc=1 end 2026-12-11T04:07:40-05:00
+
