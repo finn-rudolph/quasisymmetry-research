@@ -97,12 +97,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     running; then the follow-up check 32573018 at 4a48d78 in `lean_X118` (dependent job, queued) (only two weighted proofs, a helper and the register
     changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
   - X121 (K4a continued: X111's five lemmas) cores 0-3, 3 GB, from 18:32, 4 h (stop about 22:47).
-  - X122 (Lean `GermCellII` from X116's accepted proof, REVIEW §8) cores 4-7, 3 GB, from 18:36, 4 h (stop about 22:51).
   - X124 (K4b continued: X117's twelve lemmas, the row dictionary first) cores 8-11, 3 GB, from 18:54, 4 h.
   - X123 (H2 continued: X103's `cubic_rows`, `quartic_rows`) cores 12-15, 3 GB, from 18:47, 4 h.
   Follow-ups not yet launched (continuations of plan items): X111's five lemmas (cheapest first: stationary slope,
   row coefficients, canonical chart, log pole, algebraic centre); X103's two hierarchy lemmas.
-  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X119 (H3; all three proved; 34f4af2), X117 (K4b; 12 named lemmas accepted; be65e94), X120 (kinds 9, 13 soundness proved; 3e34bea), X112 (K3; 2 proved, 7 named lemmas; 6b8fffc), X116 (M176-a; `GermCellII` proof ACCEPTED by its referee; b411e6e), X105 (`TCoreOfParts`, statement;
+  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X119 (H3; all three proved; 34f4af2), X117 (K4b; 12 named lemmas accepted; be65e94), X120 (kinds 9, 13 soundness proved; 3e34bea), X112 (K3; 2 proved, 7 named lemmas; 6b8fffc), X122 (`GermCellII` proved; 45b22b6), X116 (M176-a; `GermCellII` proof ACCEPTED by its referee; b411e6e), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
@@ -120,7 +119,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Decisions of the user (standing)
 
-- At most 4 lanes at a time. Lean briefs have no brief writer; research and tooling lanes get a brief writer.
+- At most 6 lanes at a time (the user, 10 Dec 19:24; was 4). Cores: blocks 0-3, 4-7, 8-11, 12-15; a fifth lane takes
+  16-19 (shared with the orchestrator's short runs), a sixth shares a block. Lean briefs have no brief writer; research and tooling lanes get a brief writer.
 - When slots are free, launch the lanes of `rounds/R20/proof_plan.md` without asking (the user, 10 Dec 14:40); new
   lanes outside the plan need the user's go.
 - Memory shares follow what is actually free (`free -m`, available), not a fixed 9 GB (the user, 10 Dec).
