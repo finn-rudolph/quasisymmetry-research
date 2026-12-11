@@ -1,7 +1,7 @@
 module
 
 public import QS.Lib.BigradedRowHomogenization
-public import QS.Lib.CollisionSymbolicRepresentation
+public import QS.Lib.CollisionHornerChecks
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
@@ -56,10 +56,18 @@ private theorem normalize_rep {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ �
     change r.rel (quickOps.mul _ (quickOps.mul _ (quickOps.product _))) _
     simpa [mul_inv_rev,map_mul,map_pow,mul_comm,mul_left_comm,mul_assoc] using h
 
-theorem symbolicFirst_rep {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ →+* R) (k : Constants ℂ)
+@[expose] noncomputable def cachedFirst (e : CollisionHorner.Cached) (i : Fin 24) (im : Bool) : Sym :=
+  let o := quickOps
+  let v := e.calculate symbolicOps symbolicRawLetters (symbolicScalar (some (varPoly 0)))
+    ((o.rat 0,o.rat 1),(o.rat 0,o.rat 0))
+  let nt : List Sym := if unitExponent i < 0 then List.replicate (unitExponent i).natAbs (some (varPoly 1))
+    else List.replicate (unitExponent i).natAbs (some (varPoly 4))
+  o.mul (o.product ((some (varPoly 5)) :: some (varPoly 6) :: nt)) (if im then v.2.2 else v.1.2)
+
+theorem cachedFirst_rep {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ →+* R) (k : Constants ℂ)
     (hk : k.dl = 1) (q : Fin 3 → ℂ) (hq : ∀ j,q j ≠ 0) (z : R) (p : FirstCorrection R)
-    (i : Fin 24) (im : Bool) :
-    polyRep (symbolValues c k q z p) (symbolicFirst i im) (layerPart c k q z p i im) := by
+    (i : Fin 24) (im : Bool) (E : CollisionHorner.Cached) (hE : E.Valid) (hr : E.program = RowProgram.row i) :
+    polyRep (symbolValues c k q z p) (cachedFirst E i im) (layerPart c k q z p i im) := by
   let x := symbolValues c k q z p
   let o := quickOps
   let r := quickRep x (symbolValues_units c k q hq z p)
@@ -141,7 +149,18 @@ theorem symbolicFirst_rep {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ →+*
     rw [show hh = inc (t 6) from rfl,← map_pow,hn,map_zero]
   have hZ := scalar (hx 0)
   let a := (RowProgram.row i).ringEval v (lifts z) hh
-  have EV := RowProgram.trimEvaluate_rep (RowProgram.row i) Q env hZ hH hH2
+  have admiss : CollisionHorner.Admissible v := by
+    constructor
+    · change sc k.dl=1
+      rw [hk,map_one]
+    · intro j
+      have hi (l : Fin 3) : sc (q l)*sc ((q l)⁻¹)=1 := by rw [← map_mul,mul_inv_cancel₀ (hq l),map_one]
+      fin_cases j
+      · exact hi 0
+      · exact hi 1
+      · exact hi 2
+  have EV := E.calculate_rep hE Q admiss env hZ hH hH2
+  rw [hr] at EV
   let n := c ((q 0^unitExponent i*q 1*q 2)⁻¹)
   have hn := normalize_rep c k q hq z p (unitExponent i)
   have hpart : layerPart c k q z p i im = n*(if im then a.im else a.re).snd := by
@@ -157,6 +176,20 @@ theorem symbolicFirst_rep {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ →+*
   cases im
   · exact r.mul hn EV.1.2
   · exact r.mul hn EV.2.2
+
+theorem symbolicFirst_rep {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ →+* R) (k : Constants ℂ)
+    (hk : k.dl = 1) (q : Fin 3 → ℂ) (hq : ∀ j,q j ≠ 0) (z : R) (p : FirstCorrection R)
+    (i : Fin 24) (im : Bool) :
+    polyRep (symbolValues c k q z p) (symbolicFirst i im) (layerPart c k q z p i im) :=
+  cachedFirst_rep c k hk q hq z p i im (.direct (RowProgram.row i)) trivial rfl
+
+theorem affineAt_of_horner (f : Fin 24 → CollisionHorner.Form) (models : ∀ i,CollisionHorner.Models (RowProgram.row i) (f i))
+    (checks : ∀ i im,CollisionHorner.chartTest (f i) i im = true)
+    {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ →+* R) (k : Constants ℂ) (hk : k.dl=1)
+    (q : Fin 3 → ℂ) (hq : ∀ j,q j ≠ 0) (z : R) : AffineAt c k q z := by
+  intro p i im
+  have he := cachedFirst_rep c k hk q hq z p i im (.useForm (RowProgram.row i) (f i)) (models i) rfl
+  exact samePoly_sound _ he (symbolicExpectation_rep c k q hq z p i im) (checks i im)
 
 theorem affineAt_of_rawBandChecks (checks : ∀ (i : Fin 24) (im : Bool), rawBandCheck i im = true)
     {R : Type} [CommRing R] [Algebra ℚ R] (c : ℂ →+* R) (k : Constants ℂ) (hk : k.dl=1)

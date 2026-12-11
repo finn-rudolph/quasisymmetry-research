@@ -94,7 +94,7 @@ private theorem slope_rep {A E : Type*} [CommRing A] [Algebra ℚ A] {o : TableO
     · exact r.mul (r.mul (by simpa only [map_neg,map_one] using r.rat (-1)) (r.mul (hx _) (hx _))) (table_rep r hx hz hh _ _ _)
     · simpa only [map_zero] using r.rat 0
 
-private theorem trim_slope_rep {A E : Type*} [CommRing A] [Algebra ℚ A] {o : TableOps E} (r : o.Represents A)
+theorem trim_slope_rep {A E : Type*} [CommRing A] [Algebra ℚ A] {o : TableOps E} (r : o.Represents A)
     {v : Fin 24 → E} {x : Fin 24 → A} (hx : ∀ i, r.rel (v i) (x i)) {Z H : E} {z h : A}
     (hz : r.rel Z z) (hh : r.rel H h) (h0 : h^2=0) (i : Fin 24) :
     r.rel (trimSlope o v Z H i) (ringSlope x z h i) := by
