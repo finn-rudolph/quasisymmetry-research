@@ -1,2 +1,3 @@
-STATUS 18:35 | now: stationary-slope specialization | since last: read the brief, reviews and frozen chart | next: construct scaled field and row polynomials with a unit for the moving position
-Use p=t/C and r=p times the other position. On the stationary chart the positions are 1/p and r/p, the stationary velocity is 2A−4/p, and the free velocity is Z/p. Specialize p=0, r=1 after clearing p by chart weight. Differentiating the stationary velocity relation twice avoids differentiating a solved coordinate substitution.
+STATUS 19:32 | now: finished at context limit, two of five proved | since last: stationary-slope and canonical W12 proofs passed full audit | next: three named admissions listed in result.md
+
+The two proof commits are `4b159e2` and `28a604e`. `result.md` records the construction, audit and outstanding work. `OneSlopeSurface` is proved. The only admission below each of `GermTypeIIFirst`, `NoLogPoleTX` and `NoSurfaceAlgCentre` is its remaining named local lemma. The certificate generator reproduced its registered hash, and the integer-literal lint completed.
