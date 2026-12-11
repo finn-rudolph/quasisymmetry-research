@@ -29,6 +29,6 @@ The ten X112 generated files are in `lean/QS/Data/`. Their four generators are i
 
 The whole-project check passed at the registered Lean tree in `check.txt`. It built all 765 project files, found zero forbidden constructs and audited 20,395 declarations. All 200 frozen hashes matched. The 6 GB workstation scope sufficed, including separate rebuilds of W12Second and W21Second. The two-point cross-check built in 2.8 seconds. These are internal kernel and generator checks. [Audit extract](check.txt) and [data register](../../lean/STATEMENTS.md)
 
-The direct nested-dual audit at `be2535a` exceeded the local memory cap on row 23. The orchestrator launched job 32582681 for that route. The local proof replaced it, and I requested release of the job at 22:06.
+The direct nested-dual audit at `be2535a` exceeded the local memory cap on row 23. In cluster job 32582681, row 23 alone built in 33 min 24 s at 156 GB peak. The parallel build exhausted its 256 GB allocation on rows 19 and 20 at 22:17. The source aggregator never ran in that job. The final proof uses the sparse and Horner comparisons checked locally within 6 GB. The orchestrator recorded the job outcome in the R20 job ledger at 22:25.
 
 I found no mathematical gap and propose no change to a frozen statement. The deferred work is the three certificate-dependent lemmas listed above. The upstream generic-fibre proof is also outside this lane.
