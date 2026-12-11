@@ -2,7 +2,8 @@ module
 
 public import QS.Statements.RegularBoundedCentre
 import QS.Proofs.RegularBoundedVelocity
-import QS.Proofs.BoundedResidueAlgebra
+import QS.Proofs.BoundedFlatMixed
+import QS.Proofs.BoundedTransverse
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -68,7 +69,9 @@ private theorem bounded_transverse (p : RegularChartPoint k δ ν) (hc : 0 ≤ �
     (he : 0 ≤ ν p.d) (hk : BoundedProfile k) (hS : ν p.t ≤ ν (S p))
     (hP : ν p.t ≤ ν (δ (P p)-p.x*(P p+2*p.beta*g p))) :
     0 < ν (p.x^2*(Y p)^2) ∧
-    0 < ν (8*p.x*Y p*(p.x*(Y p)^2-Y p*P p+S p/p.t-Y p*p.beta*g p) + 2*p.beta*h p) := sorry
+    0 < ν (8*p.x*Y p*(p.x*(Y p)^2-Y p*P p+S p/p.t-Y p*p.beta*g p) + 2*p.beta*h p) := by
+  simpa only [Y,P,S,h,g,AlgHom.commutes] using Bounded.transverse p hc he hk hS
+    (by simpa only [Y,P,g,AlgHom.commutes] using hP)
 
 /-- The C₃/t coefficient of 2βY is a unit. Its error belongs to
 (Y,P)² + t(Y,P) + t²O after the three successive trace and radial pivots. -/
@@ -76,14 +79,20 @@ private theorem flat_radial_order (p : RegularChartPoint k δ ν) (hd : k.dl ≠
     (hc : 0 ≤ ν p.c) (he : 0 ≤ ν p.d) (hx : ResidueIndep ν ![p.x])
     (hk : BoundedProfile k) (hh : k.hF = 0) (hg : k.omG = 0)
     (hS : ν p.t ≤ ν (S p)) (hY : 0 < ν (Y p)) :
-    min (2 • ν (Y p)) (min (ν p.t + ν (Y p)) (2 • ν p.t)) ≤ ν (2*p.beta*Y p) := sorry
+    min (2 • ν (Y p)) (min (ν p.t + ν (Y p)) (2 • ν p.t)) ≤ ν (2*p.beta*Y p) := by
+  have H := Bounded.flat_radial p hc he hx hk hh hg hS
+  rcases le_total (ν p.t) (ν (Y p)) with hty | hyt
+  · rw [min_eq_left hty] at H
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans H)
+  · rw [min_eq_right hyt] at H
+    exact (min_le_left _ _).trans H
 
 /-- The flat mixed row is −32 β³ t³ modulo t⁴ once Y and DY belong to t²O. -/
 private theorem flat_mixed_order (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
     (hc : 0 ≤ ν p.c) (he : 0 ≤ ν p.d) (hx : ResidueIndep ν ![p.x])
     (hk : BoundedProfile k) (hh : k.hF = 0) (hg : k.omG = 0)
     (hS : ν p.t ≤ ν (S p)) (hY : 2 • ν p.t ≤ ν (Y p)) :
-    4 • ν p.t ≤ ν (-32*p.beta^3*p.t^3) := sorry
+    4 • ν p.t ≤ ν (-32*p.beta^3*p.t^3) := Bounded.flat_mixed p hc he hx hk hh hg hS hY
 
 private theorem bounded_false (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
     (hc : 0 ≤ ν p.c) (he : 0 ≤ ν p.d) (hx : ResidueIndep ν ![p.x]) : False := by
