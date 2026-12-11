@@ -92,7 +92,7 @@ theorem collision_pivot_faces (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) 
       · have hr24 := h 24 (by rw [hc']; decide)
         rw [hc'] at hr24
         exact axial_face_of_contact ρ r hr hr0 x hG (hh' ▸ m.h_nonzero) (hh' ▸ hdiv) hr24
-      · exact axial_face_at_root ρ r hr hr0 x hG (deep_axial_root k hd hf hg hk m hc r Z H hr hr0 hz' hh' hdiv)
+      · exact axial_face_at_root ρ r hr hr0 x hG (deep_axial_root k hd hf hg hk m hc r Z H hr hr0 hz' hh' hdiv (certified_collision_rows .g135))
 
 theorem exclude_collision (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (d : Direction) (ha : d.admissible k)
     (m : RadialModel k d) (hc : m.y 0=1) : False := by
