@@ -1,4 +1,4 @@
-STATUS 03:18 | now: MEMORY: CLUSTER CHECK two remaining finite trees; whole_project job 32612371 at 0840ed7 | since last: all four cluster series jobs pass; exact X118 failure list leaves R43 R0Xi plus two finite trees to address | next: revised R0Xi, tree checks, complete C1 and merged check
+STATUS 03:18 | now: MEMORY: CLUSTER CHECK 826f692 two remaining finite trees; whole_project job 32612371 at 0840ed7 | since last: all four cluster series jobs pass; exact X118 failure list leaves R43 R0Xi plus two finite trees to address | next: revised R0Xi, tree checks, complete C1 and merged check
 
 The Alt2 De baseline is 14:39 and 60.2 GB on the cluster. On the workstation the isolated import, shared inputs/speed, frozen expected-table validation and comparison of each explicit coefficient with itself took 1.30, 1.32, 1.57 and 1.72 s respectively (peak 0.81–0.86 GiB). Checking all coefficients of chart_u took 3.24 s at 1.06 GiB. The same test on chart_e reached the 6 GiB cgroup limit in 41.73 s. The bottleneck is present even before computing the residual. The phase script and cluster request are in cluster/.
 
