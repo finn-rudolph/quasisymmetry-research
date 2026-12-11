@@ -100,18 +100,14 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   - X129 (K4a continued from branch X127: `logPole_normalized_rows`) cores 0-3, 3 GB, from 20:35, 4 h, pid 519825.
   - X130 (K4a continued from branch X127: `algebraicCentre_positionPole`) cores 12-15, 3 GB, from 20:35, 4 h, pid 519827.
   - Ended, awaiting review: X128 (research, `CurvePoleCells` in germ form; ended 20:29, CLAIM of a complete proof with
-    certificates; files committed by the orchestrator, d79dd01; research referee (Opus) running on cores 0-3). X127
-    (ended 20:29: `GermTypeIIFirst` proved; `NoLogPoleTX` on new `logPole_normalized_rows`; `algebraicCentre_positionPole`
-    untouched; check PASS; proof referee (Opus) running on cores 16-19; send its findings to X129's and X130's INBOX,
-    then merge X127).
+    certificates; files committed by the orchestrator, d79dd01; research referee (Opus) running on cores 0-3). If it
+    is accepted: a Lean proof lane for `CurvePoleCells` through the germ form (plan K2b part two; it needs no D1 data,
+    so it need not wait for X118) in the free slot.
   - X125 (K3 continued: X112's files to `QS/Data/`, four of its lemmas) cores 4-7, 3 GB (raised to 6 GB at 19:52 for
     this turn, scope run-p421843-i413304: the two VelocityTorus modules), from 19:29, 4 h.
   - X126 (K2b part one: `TCurveOfLeaves`, `TConstCurvOfLeaves`, `ConstCurvAlgebraic`, `ConstCurvNoPole`) cores 16-19
     (shared with my short runs), 3 GB, from 19:29, 4 h.
-  - X123 (H2 continued: X103's `cubic_rows`, `quartic_rows`) cores 12-15, 3 GB, from 18:47, 4 h.
-  Follow-ups not yet launched (continuations of plan items): X111's five lemmas (cheapest first: stationary slope,
-  row coefficients, canonical chart, log pole, algebraic centre); X103's two hierarchy lemmas.
-  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X119 (H3; all three proved; 34f4af2), X117 (K4b; 12 named lemmas accepted; be65e94), X120 (kinds 9, 13 soundness proved; 3e34bea), X112 (K3; 2 proved, 7 named lemmas; 6b8fffc), X122 (`GermCellII` proved; 45b22b6), X121 (K4a; `OneSlopeSurface` proved, three of X111's lemmas left; ef9f94b), X116 (M176-a; `GermCellII` proof ACCEPTED by its referee; b411e6e), X105 (`TCoreOfParts`, statement;
+    Ended and merged: X127 (K4a; `GermTypeIIFirst`, `NoTransversalTX` proved; `logPole_normalized_rows` ACCEPTED; 6b7e407), X123 (H2; `cubic_rows`, `quartic_rows` proved, so `Hierarchy`, `Bridge`, `QZero` proved; b50f42a, `Hierarchy`'s cluster-built files copied), X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X119 (H3; all three proved; 34f4af2), X117 (K4b; 12 named lemmas accepted; be65e94), X120 (kinds 9, 13 soundness proved; 3e34bea), X112 (K3; 2 proved, 7 named lemmas; 6b8fffc), X122 (`GermCellII` proved; 45b22b6), X121 (K4a; `OneSlopeSurface` proved, three of X111's lemmas left; ef9f94b), X116 (M176-a; `GermCellII` proof ACCEPTED by its referee; b411e6e), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
@@ -134,6 +130,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Decisions of the user (standing)
 
+- Codex lane prompts (`swarm/ORCH/codex_lane.sh`) say only what the lane's rules do not (the user, 10 Dec 20:40-21:05):
+  read your rules and work as they say, the Codex turn mechanics, the time limit; Lean lanes also the stop conditions
+  (their rules have none). No "context nearly used up" (lanes stopped a few minutes after Codex's first automatic
+  compaction) and no "do not move on to new questions".
 - At most 6 lanes at a time (the user, 10 Dec 19:24; was 4). Cores: blocks 0-3, 4-7, 8-11, 12-15; a fifth lane takes
   16-19 (shared with the orchestrator's short runs), a sixth shares a block. Lean briefs have no brief writer; research and tooling lanes get a brief writer.
 - When slots are free, launch the lanes of `rounds/R20/proof_plan.md` without asking (the user, 10 Dec 14:40); new
