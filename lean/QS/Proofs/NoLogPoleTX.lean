@@ -1,7 +1,7 @@
 module
 
 public import QS.Statements.NoLogPoleTX
-import QS.Proofs.LogPoleCoordinates
+import QS.Proofs.LogPoleExclusion
 import QS.Proofs.PlaceShiftTX
 import QS.Proofs.SurfaceCoordinates
 import Mathlib.Algebra.CharP.Algebra
@@ -22,7 +22,8 @@ theorem logPole_normalized_rows (k : Constants ℂ) (hdl : k.dl ≠ 0)
     (hn : q.w ≠ 0) (hw : 0 < ν q.w) (ht : 0 < ν q.t)
     (hx : 0 ≤ ν q.x) (ha : 0 ≤ ν q.a) (hb : 0 ≤ ν q.b)
     (hh : 0 ≤ ν q.h) (hz : 0 ≤ ν q.z) (hL : ν q.L = 0)
-    (hreg : ∀ f, ν f ≤ ν (q.w * δ f)) : False := sorry
+    (hreg : ∀ f, ν f ≤ ν (q.w * δ f)) : False :=
+  LogPole.exclude k hdl φ δ hi hr ν hν.trivial_on_const q hc hn hw ht hx ha hb hh hz hL hreg
 
 /-- A logarithmically regular scale supplies the bounded chart at a position pole. -/
 theorem scaledLogPole_rows (k : Constants ℂ) (hdl : k.dl ≠ 0)
