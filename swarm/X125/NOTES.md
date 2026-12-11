@@ -1,4 +1,6 @@
-STATUS 22:06 | now: complete local proof, please stop superseded cluster job 32582681 | since last: all eight source modules, all 48 components, both numerical test points and QS.Proofs.CollisionFirstLayer built under 6 GB | next: whole-project audit and result
+STATUS 22:08 | now: solved; result.md and audit extract ready | since last: lean/check.sh PASS, 20395 declarations, CollisionFirstLayer proved and ThreefoldDimension only uses the upstream generic-fibre statement | next: final commit check and release of superseded job 32582681
+
+The 6 GB whole-project check passed with the local Horner and sparse certificates. See result.md and check.txt. The superseded cluster audit can stop immediately.
 
 The Horner/sparse route completed on the workstation. Source4 through Source7 checked all upper coefficient tables and charged derivatives. CollisionH04Words checked all 99 H04 chunks, and the final aggregator built the frozen CollisionFirstLayer proof. QS.Tests.CollisionHorner compares both forms of all 24 rows at two rational points against the separately derived signed-exponent Python values. It clears a common denominator of six and builds in 2.8 s. The local route supersedes be2535a. No cluster-built files are needed.
 
