@@ -77,7 +77,7 @@ theorem axisRowRun_rep {E A : Type*} [CommRing A] [Algebra ℚ A] {o : TableOps 
     · simp only [run,tr,ite_false]; exact std T
   let G' := run (env' (o.rat 0)) X 2 2 (if side then Data.D_v else Data.D_u)
   let G := axisRingTable (env 0) x 2 2 (if side then Data.D_v else Data.D_u)
-  have hG : r.rel G' G := ht h0 .. 
+  have hG : r.rel G' G := ht h0 ..
   let E' := if side then o.add (o.add G' (o.mul N' N')) (o.mul (o.rat (-1)) R')
     else o.add R' (o.mul (o.rat (-1)) (o.add G' (o.mul N' N')))
   let η := if side then (G+N*N)+(-1)*R else R+(-1)*(G+N*N)

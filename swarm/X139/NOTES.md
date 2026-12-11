@@ -1,4 +1,4 @@
-STATUS 12:36 | now: isolated affine-direction trace | since last: corrected cubic prefactor after cluster failure; full cubic kernel comparison passed locally on both axes | next: compare the linear and constant coefficients of the frozen velocity trace on the line
+STATUS 12:50 | now: repository-wide check of the complete lane | since last: both affine directions and all three assigned statements build without named placeholders | next: verify the full build and axiom scan and record the result
 
 ## Item 1 plan
 
@@ -45,3 +45,7 @@ The orchestrator assigned cluster job 32647930 for a251643. The two old axis pla
 ## 12:36
 
 Cluster job 32647930 failed on the submitted comparison. The coefficient list was correct but the common prefactor was t²cd, not tcd: exact expansion of the two frozen rows found the extra t. Corrected the expression and its semantic formula. The original word filter now has a compact kernel-checked intermediary (100 s); on that intermediary the complete cubic comparison for both axes passed locally (22 s). No cluster retry is needed. Since t is a unit the differential slope equation is identical. The correction concerns my stronger auxiliary comparison, not the frozen statements or M148.
+
+## 12:50
+
+Both affine directions are excluded and the complete ThreefoldDominance target passed. The new argument needs only the velocity sum field after the line normal form. Extract the constant and linear coefficients of the ambient derivation by two linear projections onto the polynomial subalgebra in a. Writing p=cd, z=p−κ/(2t), the leading field ξ fixes z and the nonpolar position and gives ξ(ps₀) = −ps₀/2+b, with b quadratic in 1/t over the z-curve. A quadratic particular solution leaves B with B⁴/t on the same algebraic z-curve. When z varies, a pole of time over that curve bounds the scaled logarithmic velocities and their scaled derivative sum. The order-zero trace times t⁻³ then has nonzero residue 4δ²cd. When z is constant the linear trace gives a quadratic in the free position. The middle coefficient forces h_Fω_G = ±δκt, hence κ=ω_G=0; the quadratic coefficient then forces 8tcd+3=0 with cd constant. Neither the coupled η equation nor a Puiseux embedding is needed. No natural-language proof gap was found.

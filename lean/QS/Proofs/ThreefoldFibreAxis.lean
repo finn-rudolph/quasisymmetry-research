@@ -10,9 +10,9 @@ public import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Tactic.LinearCombination
 
-/-! From the Newton polygon at a coordinate-axis pole to the two algebraic
-differential equations in M148 Prop. 3. All three bands use their own
-checked reduction, for both choices of the polar velocity. -/
+/-! The M152 initial forms give two differential slope obstructions.
+The actual axis exclusion compares the two seed rows in a single valuation
+chart and treats the exceptional surface at a second pole. -/
 
 public section
 namespace QS.ThreefoldFibreProof

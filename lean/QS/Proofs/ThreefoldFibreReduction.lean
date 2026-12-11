@@ -5,6 +5,7 @@ public import QS.Proofs.ThreefoldFibreBoundary
 public import QS.Lib.ThreefoldFibreAffinePole
 public import QS.Lib.ThreefoldFibreRegular
 public import QS.Lib.ThreefoldFibreAntidiagonalPole
+import QS.Lib.ThreefoldFibreLineExclusion
 import Mathlib.Algebra.CharP.Algebra
 
 /-! M148 Props. 2, 4–6. The valuation-theoretic and certificate deductions
@@ -43,16 +44,20 @@ theorem affine_velocities_of_algebraic_sum (k : Constants ℂ) (hk : k.dl*k.hF �
       planeVelocity I 2 = (V : FunctionField I)*planeVelocity I 0 + v₀ :=
   affine_velocities k hk hs ht hb hA ha hsum
 
-/-- M148 §§5–6. The two affine directions give the linear differential
-system (5.1). Its exponents at t-infinity bound the intercepts and then
-the order-zero part of the field contradicts tangency to the position surface. -/
+/-- The scalar equation for the sum of the intercepts and the order-zero
+velocity trace rule out both isolated directions. -/
 theorem affine_direction_excluded (k : Constants ℂ) (hk : k.dl*k.hF ≠ 0)
     (hs : IsDStable k I) (ht : ¬ ConstMod I (coord .t)) (hb : Algebra.trdeg ℂ (positionField I) = 2)
     (ha : Transcendental (FibreConstants I) (planeVelocity I 0)) (U V u₀ v₀ : FibreConstants I)
     (hu : planeVelocity I 1 = (U : FunctionField I)*planeVelocity I 0 + u₀)
     (hv : planeVelocity I 2 = (V : FunctionField I)*planeVelocity I 0 + v₀)
     (hUV : (U = 0 ∧ V = algebraMap (positionField I) (FibreConstants I) (InfinityPlace.slope k I)) ∨
-      (U = algebraMap (positionField I) (FibreConstants I) (InfinityPlace.slope k I) ∧ V = 0)) : False := sorry
+      (U = algebraMap (positionField I) (FibreConstants I) (InfinityPlace.slope k I) ∧ V = 0)) : False := by
+  rcases hUV with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · apply isolated_line_excluded k hk hs ht hb ha true u₀ v₀ hu
+    simpa only [LineTrace.v₁,ite_true,line_slope] using hv
+  · apply isolated_line_excluded k hk hs ht hb ha false u₀ v₀ _ hv
+    simpa only [LineTrace.u₁,Bool.false_eq_true,ite_false,line_slope] using hu
 
 end
 end QS.ThreefoldFibreProof
