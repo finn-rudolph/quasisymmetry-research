@@ -1,5 +1,6 @@
 module
 
+public import QS.Proofs.NineRowsGenericFibreAxialLift
 public import QS.Proofs.NineRowsGenericFibreCentres
 public import QS.Proofs.NineRowsGenericFibreLocalMoments
 public import QS.Proofs.NineRowsGenericFibreEdgeBridge
@@ -39,17 +40,13 @@ theorem RadialModel.h_residue {k : Constants ℂ} {d : Direction} (m : RadialMod
 def faceZWeight (k : Constants ℂ) : ℕ := if profileK k ≠ 0 then 4 else 2
 def faceHWeight (k : Constants ℂ) : ℕ := if profileK k ≠ 0 then 5 else 3
 
-/-- M165 C6–C8, quadratic presentation and divided rows, with the
-precision needed by each of the two faces. The axial root is u/h. -/
-theorem collision_divided_roots (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (d : Direction) (ha : d.admissible k)
-    (m : RadialModel k d) (hc : m.y 0=1) (r Z H : m.V) (hr : r≠0) (hr0 : IsLocalRing.residue m.V r=0)
-    (hz : m.base (MvPowerSeries.X 0)=r^faceZWeight k*Z) (hh : m.y 4=r^faceHWeight k*H) :
-    let σ := m.base.comp MvPowerSeries.C
-    letI : Algebra ℚ m.V := (σ.comp (algebraMap ℚ ℂ)).toAlgebra
-    let c := collisionPairCase k d
-    let x := collisionInput σ k Z H
-    (∀ n, ∃ u, hasResidualRoot (faceQuot r (scalarOrder c n) ∘ weightedInput c.wz c.wh r x) c u) ∧
-      (axialCase k=true → ∃ u, hasAxialRoot (faceQuot r 18 ∘ weightedInput 2 3 r x) u) := sorry
+/-- The 19 C1 coefficient regroupings and their 19 quadratic comparisons. -/
+theorem certified_collision_rows (c : CollisionCase) : collisionRowsChecked c := sorry
+
+theorem collision_weights (k : Constants ℂ) (d : Direction) :
+    (collisionPairCase k d).wz=faceZWeight k ∧ (collisionPairCase k d).wh=faceHWeight k := by
+  by_cases hk : profileK k≠0 <;> cases d <;>
+    simp [collisionPairCase,faceZWeight,faceHWeight,hk,CollisionCase.wz,CollisionCase.wh]
 
 /-- M165, Theorem 1, C6–C8 and X89 collision_certificate.py. The two
 weighted initial equations after the three pivot rows have been eliminated.
@@ -66,22 +63,36 @@ theorem collision_pivot_faces (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) 
   letI : CharZero (IsLocalRing.ResidueField m.V) := charZero_of_injective_ringHom (ρ.comp σ).injective
   let c := collisionPairCase k d
   let x := collisionInput σ k Z H
-  obtain ⟨h,ha'⟩ := collision_divided_roots k hd hf d ha m hc r Z H hr hr0 hz hh
+  obtain ⟨hw,hv⟩ := collision_weights k d
+  obtain ⟨hdc,hK⟩ := collision_direction k d ha
+  have h (n : ℕ) (hn : n≤c.pOrder) :
+      ∃ u, hasResidualRoot (faceQuot r n ∘ weightedInput c.wz c.wh r x) c u :=
+    ⟨_,ordinary_residual_root m hd hc c hdc hK (certified_collision_rows c) r Z H n hn
+      (by simpa only [c,hw] using hz) (by simpa only [c,hv] using hh)⟩
+  have ho (n : Bool) : scalarOrder c n≤c.pOrder := by cases c <;> cases n <;> decide
   have hx : ρ ∘ x = collisionInput (ρ.comp σ) k (ρ Z) (ρ H) := by
     funext j; cases j with | zero => rfl | succ j => cases j <;> rfl
   apply faces_of_arrays (ρ.comp σ) k d ha (ρ Z) (ρ H)
   · rw [← hx]
-    exact scalar_face_at_root ρ r hr hr0 c true x (h true)
+    exact scalar_face_at_root ρ r hr hr0 c true x (h _ (ho true))
   · rw [← hx]
     cases he : axialCase k with
-    | false => exact scalar_face_at_root ρ r hr hr0 c false x (h false)
+    | false => exact scalar_face_at_root ρ r hr hr0 c false x (h _ (ho false))
     | true =>
       obtain ⟨hk,hg⟩ := of_decide_eq_true he
-      have hc' : collisionPairCase k d=.g135 := by
-        have hd' : d=.d135 := by simpa [Direction.admissible,hk,hg] using ha
-        simp [collisionPairCase,hk,hd']
+      have hd' : d=.d135 := by simpa [Direction.admissible,hk,hg] using ha
+      subst d
+      have hc' : c=.g135 := by simp [c,collisionPairCase,hk]
+      have hG : σ (profileG k)=0 := (congrArg σ hg).trans (map_zero σ)
+      have hz' : m.base (MvPowerSeries.X 0)=r^2*Z := by simpa [faceZWeight,hk] using hz
+      have hh' : m.y 4=r^3*H := by simpa [faceHWeight,hk] using hh
+      change (facePoly c false true).qeval (ρ ∘ x)=0
       rw [hc']
-      exact axial_face_at_root ρ r hr hr0 x (show σ (profileG k)=0 from (congrArg σ hg).trans (map_zero σ)) (ha' he)
+      by_cases hdiv : m.y 4 ∣ r^6
+      · have hr24 := h 24 (by rw [hc']; decide)
+        rw [hc'] at hr24
+        exact axial_face_of_contact ρ r hr hr0 x hG (hh' ▸ m.h_nonzero) (hh' ▸ hdiv) hr24
+      · exact axial_face_at_root ρ r hr hr0 x hG (deep_axial_root k hd hf hg hk m hc r Z H hr hr0 hz' hh' hdiv)
 
 theorem exclude_collision (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (d : Direction) (ha : d.admissible k)
     (m : RadialModel k d) (hc : m.y 0=1) : False := by
