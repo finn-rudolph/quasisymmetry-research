@@ -6,6 +6,7 @@ public import QS.Proofs.NineRowsGenericFibreCoefficientsG123
 public import QS.Proofs.NineRowsGenericFibreDividedK135
 public import QS.Proofs.NineRowsGenericFibreDividedG135
 public import QS.Proofs.NineRowsGenericFibreDividedG123
+public import QS.Proofs.NineRowsGenericFibreFiniteLift
 import Mathlib.Tactic.FinCases
 
 public section
@@ -45,6 +46,19 @@ theorem collision_comparisons (c : CollisionCase) (i : Fin 9) (hi : usesCollisio
   · exact ⟨coefficients_g123_6,divided_g123_6⟩
   · exact ⟨coefficients_g123_7,divided_g123_7⟩
   · simp [usesCollisionRow] at hi
+
+theorem collision_rows_from_comparisons (c : CollisionCase) : collisionRowsChecked c := by
+  constructor
+  · intro j
+    apply collision_comparisons
+    left
+    fin_cases j <;> decide
+  · intro j hj
+    apply collision_comparisons
+    cases c <;> fin_cases j <;> first
+      | exact Or.inl (by decide)
+      | exact Or.inr ⟨by decide,by decide⟩
+      | simp [neededResidual] at hj
 
 end
 end QS.NineRowsGenericFibreProof
