@@ -108,8 +108,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - The user (10 Dec night): while cluster jobs run, check every 30 min that all runs as intended (session cron job
   b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
-- Cluster: 32595909 (X118/full_check4 at 4a48d78, `LEAN_NUM_THREADS=24`, 32 cores, 320 GB, 6 h): expected FAIL; it gives
-  the full list of failing acceptance proofs for X118's continuation (X134). full_check3 32583964 CANCELLED 23:35 (18
+- Cluster: 32602112 (X118/full_check5 at 4a48d78, `LEAN_NUM_THREADS=10`, 32 cores, 320 GB, 8 h): expected FAIL; it gives
+  the full list of failing acceptance proofs for X118's continuation (X134). full_check4 preempted, 24 side by side
+  hit 320 GB. timeout_measure: De passes unlimited in 14:39 at 60 GB; R3H04 needs > 55 GB. full_check3 32583964 CANCELLED 23:35 (18
   kernel deterministic timeouts; serial because of `LEAN_NUM_THREADS=1`). When each ends:
   `cluster_out.py`, meaning, results to the lane's INBOX. Done: X124/w30_check, w31_h04_check, frenet_build PASS (the three
   Frenet check modules' compiled files copied into X124's worktree at 20:47; at X124's merge copy them into swarm's build
