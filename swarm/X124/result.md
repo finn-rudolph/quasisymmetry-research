@@ -1,13 +1,13 @@
 # X124 · Regular leaves
 
-The frozen `RegularSlope` and `RegularSubwall` proofs are complete in source. All three large numerical checks passed in the Lean kernel on the cluster, and the project modules contain those proofs. The bounded-centre statement retains six admissions. The moving-wall statement retains three. No mathematical GAP was found and no frozen statement change is proposed.
+The frozen `RegularSlope` and `RegularSubwall` proofs are complete in source. All three large numerical checks passed in the Lean kernel on the cluster, and the project modules contain those proofs. The bounded-centre statement retains six admissions. The moving-wall statement retains two. Four of the twelve assigned admissions have been discharged, including their row-to-chart transfers. No mathematical GAP was found and no frozen statement change is proposed.
 
 | Frozen statement | Lean status | Remaining local obligations |
 | --- | --- | --- |
 | `RegularSlope` | Proved in source | None |
 | `RegularBoundedCentre` | Proved except for six named lemmas | The six bounded-chart obligations below |
 | `RegularSubwall` | Proved in source | None |
-| `RegularWallMoving` | Proved except for three named lemmas | `unit_harmonic_remainder`, `moving_amplitude_eliminants`, `wall_normal_rows` |
+| `RegularWallMoving` | Proved except for two named lemmas | `moving_amplitude_eliminants`, `wall_normal_rows` |
 
 ## Shared raw-row dictionary
 
@@ -55,11 +55,12 @@ Each odd row has a multiplying B, so its s remainder contributes at order Bs. Le
 
 **MEMORY: CLUSTER CHECK 64eedf4.** `W31Division` identifies the 729-term raw difference expansion with 13,447 cofactor terms. `H04Division` identifies the 3,971-term quartic expansion with 27,679 cofactor terms. Job 32577302 verified both replays with exit 0. W₃₁ took 1 minute 12 seconds at 5.0 GB peak. H₀₄ took 2 minutes 9 seconds at 10.1 GB peak. The project proofs are in commit `817c279`. The generator also multiplies out both identities exactly and checks the carry bounds. The H₀₃ expansion is kernel-checked locally, with 693 expanded terms and 3,365 cofactor terms. [W₃₁ kernel replay](W31Division.lean) · [H₀₄ kernel replay](H04Division.lean)
 
+The seven other harmonic faces follow from integral differential identities in the six checked faces. For example, in the integral normalization H₃₂ = −C₃ − 2W₁₁ and H₄₄ = C₃ + 4W₁₁. Four identities also use first derivatives of C₃, W₁₁ or W₃₀. Since Ds = −Ps, the derivation acts on the entire quotient by (s). In that quotient DB = B(2P−ℓ) and Dx = h−x², so the identities apply even when B has positive valuation. This proves `other_polar_remainder` for all thirteen rows under the integrality hypotheses alone, and removes the unit-amplitude and eight-row hypotheses from that transfer. The separate wall-normal admission retains its eight-row input. [Seven identities](../../lean/QS/Lib/PolarRowConsequences.lean) · [Application to the valuation-ring quotient](../../lean/QS/Proofs/RegularPolarFaces.lean)
+
 ## Other open named lemmas
 
 | Lemma | Remaining mathematical or computational step |
 | --- | --- |
-| `unit_harmonic_remainder` | For H₃₁, H₃₂, H₃₃, H₄₁, H₄₂, H₄₃ and H₄₄ at ν(B) = 0, use the eight chart rows to identify the normalized faces modulo s. The six remaining row cases already have their transfers. |
 | `moving_amplitude_eliminants` | Transfer X83's eliminations on the two open factors to ℚ(b), including the denominator guards for varying b. |
 | `wall_normal_rows` | Derive the nine first-order rows at amplitude four and their forcing column, with errors strictly above the cutoff. |
 | `bounded_leading_profile` | Recover the profile from the varying-S case in the leading cubic and radial equations, including h = 0. |
@@ -69,7 +70,7 @@ Each odd row has a multiplying B, so its s remainder contributes at order Bs. Le
 | `flat_radial_order` | Check the error ideal after each of the three flat radial and trace substitutions. |
 | `flat_mixed_order` | Establish the coefficient −32β³ of t³ modulo t⁴ under the two order-two hypotheses. |
 
-The seven harmonic faces occur only in the moving-wall proof. The six bounded-centre obligations retain their original statements. [Polar faces](../../lean/QS/Proofs/RegularPolarFaces.lean) · [Moving wall](../../lean/QS/Proofs/RegularWallMoving.lean) · [Bounded centre](../../lean/QS/Proofs/RegularBoundedCentre.lean)
+The six bounded-centre obligations retain their original statements. [Polar faces](../../lean/QS/Proofs/RegularPolarFaces.lean) · [Moving wall](../../lean/QS/Proofs/RegularWallMoving.lean) · [Bounded centre](../../lean/QS/Proofs/RegularBoundedCentre.lean)
 
 ## Verification and handoff
 
@@ -77,4 +78,4 @@ The full audit of the polar proofs passed on `0ece68c`, including the frozen has
 
 The raw dictionary is commit `2af81d9`. The field expansions and residue proofs are commit `ceaabbd`. The data register gives the generator commands and output hashes. Each generated file is below 2 MB. Across the new data the coefficient lint found zero coefficients of magnitude at least 2⁶⁴. The largest low-64-bit class of packed codes contains 4,818 distinct codes in a quartic H₀₄ cofactor file. [Data register](../../lean/STATEMENTS.md) · [Lint output](lint64.txt)
 
-The stopping condition was context usage. The shared dictionary was pursued first as briefed. The transfer uses exact Laurent polynomials; a direct kind-10 series replay of W₁₁ exhausted the local share. Ideas left unpursued are to extend the raw dictionary to the remaining upper harmonic rows and to use smaller independent raw-row blocks if the large kernel replays cannot finish. The bounded charts and the moving-amplitude elimination require separate calculations.
+The stopping condition was context usage. The shared dictionary was pursued first as briefed. The transfer uses exact Laurent polynomials; a direct kind-10 series replay of W₁₁ exhausted the local share. An idea left unpursued is to retain the first coefficient in s in the same six raw expansions at B = 4 and differentiate the corrected equations for the wall-normal matrix. The bounded charts and the moving-amplitude elimination require separate calculations.

@@ -123,11 +123,9 @@ private theorem subwall_false (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
   let j := a.map (resMap ν)
   obtain ⟨hL,hU,hR⟩ := p.subwall_leading hx hz hB
   have hb : j.b = 0 := (resMap_eq_zero_iff _).mpr hB
-  have faces := p.subwall_face_zero hz hx.singleton_val.ge hB.le
+  have faces := p.residue_face_zero hz hx.singleton_val.ge hB.le
   have hk := PolarFace.subwall_profile_of_faces (j := j) k rfl
-    (hx.transcendental_residue p.place a.x) hb hL hU (faces .c3 (Or.inl (Or.inl rfl)))
-    (faces .h30 (Or.inl (Or.inr (Or.inr (Or.inl rfl)))))
-    (faces .h40 (Or.inl (Or.inr (Or.inr (Or.inr rfl)))))
+    (hx.transcendental_residue p.place a.x) hb hL hU (faces .c3) (faces .h30) (faces .h40)
   have hn := (resMap_eq_zero_iff (a.l-2*a.x)).mp (by rw [map_sub,map_mul,map_ofNat,sub_eq_zero]; exact hL)
   have hP := (resMap_eq_zero_iff (a.dp-a.p*(a.x-a.p))).mp (by rw [map_sub,map_mul,map_sub,sub_eq_zero]; exact hR)
   have hdet : ν ((boundMatrix p hx).det : F) = 0 := by

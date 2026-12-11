@@ -121,7 +121,7 @@ private theorem wall_false (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0
     exact he
   have hrows (i : Fin 8) := p.vanishes _ ((EightRowsAreFour.proof k).2 i)
   have face (r : Row) : value j r = 0 :=
-    p.residue_face_zero hpole hx.singleton_val.ge hB.ge r (.inr (.inr (.inr ⟨hB,hrows⟩)))
+    p.residue_face_zero hpole hx.singleton_val.ge hB.ge r
   have ht := hx.transcendental_residue p.place a.x
   have fixed (h4 : ν (B p-4) = 0) (hDb : 0 < ν (δ (B p))) : False := by
     have hb : j.b ≠ 0 := (resMap_ne_zero_iff _).mpr hB

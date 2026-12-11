@@ -1,5 +1,6 @@
 module
 
+public import QS.Lib.PolarRowConsequences
 public import QS.Proofs.FrenetHarmonicLayer
 public import QS.Proofs.RegularChart
 public import QS.Data.RegularPolarFaces
@@ -133,52 +134,6 @@ theorem even_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
   · exact p.radial_polar_remainder hz hx hB
   · exact p.even_harmonic_remainder hz hx hB r he
 
-/-- The other seven harmonic faces at unit amplitude (M154, Lemma 1). -/
-theorem unit_harmonic_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
-    (hx : 0 ≤ ν p.x) (hB : ν (spinAmplitude p) = 0) (hrows : ∀ i, p.point (row8 k i) = 0)
-    (r : Row) (he : ¬ Even r) (ho : ¬ (r = .w11 ∨ r = .w30)) :
-    ∃ u : valRing ν, value (polarJet p hx hB.ge) r = spinParameter p hz * u := sorry
-
-theorem other_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
-    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row)
-    (hr : r = .w11 ∨ r = .w30 ∨ (ν (spinAmplitude p) = 0 ∧ ∀ i, p.point (row8 k i) = 0)) :
-    ∃ u : valRing ν, value (polarJet p hx hB) r = spinParameter p hz * u := by
-  by_cases ho : r = .w11 ∨ r = .w30
-  · exact p.odd_field_remainder hz hx hB r ho
-  have ⟨h,hrows⟩ := hr.resolve_left (fun e => ho (.inl e)) |>.resolve_left (fun e => ho (.inr e))
-  by_cases he : Even r
-  · obtain ⟨u,hu⟩ := p.even_polar_remainder hz hx hB r he
-    exact ⟨(p.polarJet hx hB).b*u,by rw [hu]; ring⟩
-  · exact p.unit_harmonic_remainder hz hx h hrows r he ho
-
-/-- At subwall amplitudes only even rows and the two odd field rows occur. -/
-theorem subwall_face_zero (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
-    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row)
-    (hr : Even r ∨ r = .w11 ∨ r = .w30) : value ((polarJet p hx hB).map (resMap ν)) r = 0 := by
-  rw [←map_value]
-  have hs := (resMap_eq_zero_iff (spinParameter p hz)).mpr (p.inv_spin_pos hz)
-  cases hr with
-  | inl he =>
-    obtain ⟨u,hu⟩ := p.even_polar_remainder hz hx hB r he
-    rw [hu,map_mul,map_mul,hs,mul_zero,zero_mul]
-  | inr ho =>
-    obtain ⟨u,hu⟩ := p.odd_field_remainder hz hx hB r ho
-    rw [hu,map_mul,hs,zero_mul]
-
-theorem residue_face_zero (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
-    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p))
-    (r : Row)
-    (hr : Even r ∨ r = .w11 ∨ r = .w30 ∨
-      (ν (spinAmplitude p) = 0 ∧ ∀ i, p.point (row8 k i) = 0)) :
-    value ((polarJet p hx hB).map (resMap ν)) r = 0 := by
-  rw [←map_value]
-  have hs : resMap ν (spinParameter p hz) = 0 := (resMap_eq_zero_iff (spinParameter p hz)).mpr (p.inv_spin_pos hz)
-  rcases hr with he | ho
-  · obtain ⟨u,hu⟩ := even_polar_remainder p hz hx hB r he
-    rw [hu,map_mul,map_mul,hs,mul_zero,zero_mul]
-  · obtain ⟨u,hu⟩ := other_polar_remainder p hz hx hB r ho
-    rw [hu,map_mul,hs,zero_mul]
-
 /-- The remaining contribution to Dx has a factor B/z on both the wall and the subwall. -/
 theorem polar_slope (p : RegularChartPoint k δ ν) (hx : 0 ≤ ν p.x)
     (hB : 0 ≤ ν (spinAmplitude p)) (hz : ν p.z < 0) :
@@ -201,6 +156,55 @@ theorem polar_amplitude_deriv (p : RegularChartPoint k δ ν) (hx : 0 ≤ ν p.x
   simp only [smul_eq_mul,nsmul_eq_mul,Nat.cast_ofNat, Nat.reduceSub,pow_one]
   field_simp [p.t_ne,hn]
   ring
+
+/-- Every wall polynomial vanishes in O/(1/z), even when the amplitude has positive valuation.
+The four even and two odd equations generate the other seven after differentiation. -/
+theorem other_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row) :
+    ∃ u : valRing ν, value (polarJet p hx hB) r = spinParameter p hz * u := by
+  let s := spinParameter p hz
+  let I := Ideal.span ({s} : Set (valRing ν))
+  let q := Ideal.Quotient.mk I
+  let D := derivValRing δ p.regular
+  let a := p.polarJet hx hB
+  let j := a.map q
+  have hzero : q s = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self s)
+  have hs : D s = s*(-a.p) := by
+    apply Subtype.ext
+    change δ p.z⁻¹ = p.z⁻¹*(-(δ p.z/p.z))
+    rw [δ.leibniz_inv,smul_eq_mul,div_eq_mul_inv]
+    ring
+  obtain ⟨d,hd⟩ := quotient_motion D s (-a.p) hs
+  have even (n : Row) (hn : Even n) : value j n = 0 := by
+    obtain ⟨u,hu⟩ := p.even_polar_remainder hz hx hB n hn
+    rw [←map_value,show value a n = a.b*s*u from hu,map_mul,map_mul,hzero,mul_zero,zero_mul]
+  have odd (n : Row) (hn : n = .w11 ∨ n = .w30) : value j n = 0 := by
+    obtain ⟨u,hu⟩ := p.odd_field_remainder hz hx hB n hn
+    rw [←map_value,show value a n = s*u from hu,map_mul,hzero,zero_mul]
+  have constant (v : ℂ) : d (q (placeConstants p.place v)) = 0 := by
+    rw [hd, show D (placeConstants p.place v) = 0 from Subtype.ext (δ.map_algebraMap v),map_zero]
+  have db : d j.b = j.b*(2*j.p-j.l) := by
+    change d (q a.b) = _
+    rw [hd,p.polar_amplitude_deriv hx hB hz,map_mul,map_sub,map_mul,map_ofNat]
+    rfl
+  have dx : d j.x = j.k.hF-j.x^2 := by
+    change d (q a.x) = _
+    rw [hd,p.polar_slope hx hB hz,map_add,map_sub,map_pow,map_mul,hzero,mul_zero,add_zero]
+    rfl
+  have h := all_faces_of_six d j db dx (hd a.l) (hd a.p) (hd a.dl) (hd a.dp)
+    (constant k.hF) (constant k.hFF) (constant k.omF) (constant k.omG)
+    (even .c3 (.inl rfl)) (odd .w11 (.inl rfl)) (odd .w30 (.inr rfl))
+    (even .w31 (.inr (.inl rfl))) (even .h30 (.inr (.inr (.inl rfl))))
+    (even .h40 (.inr (.inr (.inr rfl)))) r
+  change value (a.map q) r = 0 at h
+  rw [←map_value] at h
+  exact Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp h)
+
+theorem residue_face_zero (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row) :
+    value ((polarJet p hx hB).map (resMap ν)) r = 0 := by
+  obtain ⟨u,hu⟩ := p.other_polar_remainder hz hx hB r
+  rw [←map_value,hu,map_mul,(resMap_eq_zero_iff _).mpr (p.inv_spin_pos hz),zero_mul]
 
 /-- The residue motion on the spin charts. Coefficients in the image of ℂ
 are constants for the induced derivation. -/
