@@ -68,7 +68,7 @@ theorem allJets_lower (d : Direction) : 21 ≤ Module.finrank ℚ (AllJets d) :=
   have hu := closed_jet_lower d (centreOf 0) ℚ
   have hv := closed_jet_lower d (centreOf 1) ℚ
   have hq := closed_jet_lower d (centreOf 2) ℚ
-  omega
+  exact Nat.add_le_add (Nat.add_le_add hu hv) hq
 
 def allJetPoint (d : Direction) (n : ℕ) : AllJets d := fun j => closedImage d (centreOf j) ℚ n
 
@@ -88,6 +88,119 @@ theorem moment_pad (d : Direction) (k : Fin 3) (m : Col (centreOf k).order) :
     apply read_other_pad
     intro he
     fin_cases k <;> fin_cases j <;> first | contradiction | cases he
+
+def closedWeights : List ℕ := [1,1,1,2,1]
+abbrev moments {A : Type*} [CommRing A] [Algebra ℚ A] (x : ℕ → A) := columnSpan x closedWeights 10
+
+theorem mem_moments {A : Type*} [CommRing A] [Algebra ℚ A] (x : ℕ → A) {m : ℕ}
+    (hm : m ∈ Macaulay.columns closedWeights 10) : mono x m ∈ moments x := by
+  let k : Fin (Macaulay.columns closedWeights 10).length := ⟨_,List.idxOf_lt_length_of_mem hm⟩
+  exact Submodule.subset_span ⟨k,congrArg (mono x) (List.getElem_idxOf k.isLt)⟩
+
+theorem spans_all_jets (d : Direction) : moments (allJetPoint d) = ⊤ := by
+  classical
+  let S := moments (allJetPoint d)
+  have incl (j : Fin 3) (a : ClosedAlgebra d (centreOf j) ℚ) : Pi.single j a ∈ S := by
+    let b := centreOf j
+    let J := jetIdeal (fun _ => (0:ℚ)) b.order (closedCertificate d b).generators
+    let f := (LinearMap.single ℚ (fun j => ClosedAlgebra d (centreOf j) ℚ) j).comp (Ideal.Quotient.mkₐ ℚ J).toLinearMap
+    have hle : Submodule.span ℚ (Set.range (jetMono ℚ (e := b.order))) ≤ S.comap f := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨k,rfl⟩
+      change Pi.single j (Ideal.Quotient.mk J (jetMono ℚ k)) ∈ S
+      rw [← moment_pad d j k]
+      exact mem_moments _ (pad_mem (List.mem_toFinset.mp k.property))
+    rw [span_jetMonos ℚ (lt_of_le_of_lt (centre_order b) (by decide))] at hle
+    obtain ⟨v,rfl⟩ := Ideal.Quotient.mk_surjective a
+    exact hle (Submodule.mem_top (x := v))
+  apply top_unique
+  intro x _
+  rw [← Finset.univ_sum_single x]
+  exact S.sum_mem (fun j _ => incl j (x j))
+
+private theorem map_certificate {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B)
+    (x : ℕ → A) (p : CPoly) : f (Cert.eval x p) = Cert.eval (f ∘ x) p := by
+  simp [Cert.eval,mono,map_list_sum,List.map_map,Function.comp_def]
+
+private theorem pair_value {A B : Type*} [CommRing A] [CommRing B] (x : ℕ → A) (y : ℕ → B) (p : CPoly) :
+    Cert.eval (fun n => (x n,y n)) p = (Cert.eval x p,Cert.eval y p) := by
+  apply Prod.ext
+  · exact map_certificate (RingHom.fst A B) (fun n => (x n,y n)) p
+  · exact map_certificate (RingHom.snd A B) (fun n => (x n,y n)) p
+
+private theorem pair_monomial {A B : Type*} [CommMonoid A] [CommMonoid B] (x : ℕ → A) (y : ℕ → B) (m : ℕ) :
+    mono (fun n => (x n,y n)) m = (mono x m,mono y m) := by
+  apply Prod.ext
+  · exact map_mono' (MonoidHom.fst A B) (fun n => (x n,y n)) m
+  · exact map_mono' (MonoidHom.snd A B) (fun n => (x n,y n)) m
+
+private theorem pi_value {ι : Type} {A : ι → Type} [∀ i, CommRing (A i)] (x : (i : ι) → ℕ → A i)
+    (p : CPoly) (j : ι) : Cert.eval (fun n i => x i n) p j = Cert.eval (x j) p :=
+  map_certificate (A := (i : ι) → A i) (B := A j) (Pi.evalRingHom A j) (fun n i => x i n) p
+
+private theorem range_fst {A B I : Type*} [CommRing A] [CommRing B] [Algebra ℚ A] [Algebra ℚ B]
+    (v : I → A × B) (w : I → A) (hv : ∀ j, (v j).1 = w j)
+    (hw : Submodule.span ℚ (Set.range w) = ⊤) :
+    LinearMap.range ((LinearMap.fst ℚ A B).comp (Submodule.span ℚ (Set.range v)).subtype) = ⊤ := by
+  apply top_unique
+  rw [← hw]
+  apply Submodule.span_le.mpr
+  rintro _ ⟨j,rfl⟩
+  exact ⟨⟨v j,Submodule.subset_span ⟨j,rfl⟩⟩,hv j⟩
+
+theorem jets_are_zeros (d : Direction) (p : ℕ × CPoly) (hp : p ∈ d.full) : Cert.eval (allJetPoint d) p.2 = 0 := by
+  obtain ⟨k,hk,rfl⟩ := List.getElem_of_mem hp
+  let i : Fin 14 := ⟨k,by rw [← d.full_length]; exact hk⟩
+  funext j
+  refine (pi_value (fun j => closedImage d (centreOf j) ℚ) d.full[k].2 j).trans ?_
+  change Cert.eval (closedImage d (centreOf j) ℚ) _ = 0
+  have h := closed_full_vanish d (centreOf j) ℚ i
+  simpa only [Direction.fullAt,List.getD,i,List.getElem?_eq_getElem hk,Option.getD_some] using h
+
+private theorem injective_of_quotient_bound {P Q : Type*} [AddCommGroup P] [AddCommGroup Q]
+    [Module ℚ P] [Module ℚ Q] [Module.Finite ℚ P] (f : P →ₗ[ℚ] Q) (hf : LinearMap.range f = ⊤)
+    (hP : Module.finrank ℚ P ≤ 21) (hQ : 21 ≤ Module.finrank ℚ Q) : Function.Injective f := by
+  have he := f.finrank_range_add_finrank_ker
+  rw [hf,finrank_top] at he
+  exact LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp (by omega))
+
+-- Instantiating the projection compares dependent types indexed by the 581 Macaulay columns.
+set_option maxHeartbeats 1000000 in
+/-- Restricting a degree-ten moment of a second zero algebra to the
+three closed jets detects equality. The second factor may be nonreduced. -/
+theorem moments_injective {A : Type} [CommRing A] [Algebra ℚ A] (d : Direction) (x : ℕ → A)
+    (hx : ∀ p ∈ d.full, Cert.eval x p.2 = 0) :
+    let T := moments (fun n => (allJetPoint d n,x n))
+    Function.Injective ((LinearMap.fst ℚ (AllJets d) A).comp T.subtype) := by
+  let y (n : ℕ) := (allJetPoint d n,x n)
+  let T := moments y
+  let f := (LinearMap.fst ℚ (AllJets d) A).comp T.subtype
+  have hT : Module.finrank ℚ T ≤ 21 := c3_degree_ten d y (by
+    intro p hp
+    change Cert.eval (fun n => (allJetPoint d n,x n)) p.2 = 0
+    rw [pair_value,jets_are_zeros d p hp,hx p hp]
+    rfl)
+  let nums := Macaulay.columns closedWeights 10
+  let codes (j : Fin nums.length) := nums[j]
+  have hr : LinearMap.range f = ⊤ := range_fst (fun j => mono y (codes j))
+    (fun j => mono (allJetPoint d) (codes j)) (fun j => congrArg Prod.fst (pair_monomial (allJetPoint d) x (codes j)))
+    (spans_all_jets d)
+  letI : Module.Finite ℚ T := Module.Finite.span_of_finite ℚ (Set.finite_range (fun j => mono y (codes j)))
+  have he := f.finrank_range_add_finrank_ker
+  rw [hr,finrank_top] at he
+  have hQ := allJets_lower d
+  have hk : Module.finrank ℚ (LinearMap.ker f) = 0 := by omega
+  exact LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp hk)
+
+theorem transfer_monomial {A : Type} [CommRing A] [Algebra ℚ A] (d : Direction) (x : ℕ → A)
+    (hx : ∀ p ∈ d.full, Cert.eval x p.2 = 0) {m : ℕ} (hm : m ∈ Macaulay.columns closedWeights 10)
+    (hz : mono (allJetPoint d) m = 0) : mono x m = 0 := by
+  let y (n : ℕ) := (allJetPoint d n,x n)
+  let v : moments y := ⟨mono y m,mem_moments y hm⟩
+  let f := (LinearMap.fst ℚ (AllJets d) A).comp (moments y).subtype
+  have hv : f v = 0 := (congrArg Prod.fst (pair_monomial (allJetPoint d) x m)).trans hz
+  have h := (moments_injective d x hx) (hv.trans (map_zero f).symm)
+  exact (congrArg Prod.snd (pair_monomial (allJetPoint d) x m)).symm.trans (congrArg (fun a : moments y => a.val.2) h)
 
 end
 end QS.NineRowsGenericFibreProof

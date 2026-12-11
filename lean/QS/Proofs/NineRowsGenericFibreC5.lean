@@ -21,9 +21,10 @@ def branchCert : SlopeCentre → Fin 4 → Certificate
 
 def fourJetLengths : Fin 4 → ℕ := ![17,10,16,17]
 
-private theorem branch_checks (b : SlopeCentre) (p : Fin 4) : check (branchCert b p) = true := by
+theorem branch_checks (b : SlopeCentre) (p : Fin 4) : check (branchCert b p) = true := by
   obtain ⟨u0,u1,u2,u3,v0,v1,v2,v3,_⟩ := CertBranchRank_witness.proof
-  cases b <;> fin_cases p <;> assumption
+  cases b <;> fin_cases p
+  exacts [u0,u1,u2,u3,v0,v1,v2,v3]
 
 theorem branch_jet_lower (b : SlopeCentre) (p : Fin 4) (K : Type) [Field K] [CharZero K] (x : ℕ → K) :
     fourJetLengths p ≤ Module.finrank K (JetRing K 4 ⧸ jetIdeal x 4 (branchCert b p).generators) := by
@@ -31,8 +32,10 @@ theorem branch_jet_lower (b : SlopeCentre) (p : Fin 4) (K : Type) [Field K] [Cha
   have h := (CertBranchRankSound.proof c (branch_checks b p)).2.2 K x
   have hc : c.order = 4 := by cases b <;> fin_cases p <;> rfl
   have hr : fourJetLengths p + c.rank = 35 := by cases b <;> fin_cases p <;> rfl
-  rw [hc,show (4+3).choose 3 = 35 from rfl,← hr] at h
-  exact Nat.le_of_add_le_add_right h
+  have hn : (c.order+3).choose 3 = fourJetLengths p + c.rank := (congrArg (fun n : ℕ => (n+3).choose 3) hc).trans hr.symm
+  rw [hn] at h
+  have H := Nat.le_of_add_le_add_right h
+  cases b <;> fin_cases p <;> exact H
 
 theorem branch_jet_generic (b : SlopeCentre) (p : Fin 4) :
     let K := FractionRing (MvPolynomial (Fin 16) ℚ)
@@ -42,8 +45,10 @@ theorem branch_jet_generic (b : SlopeCentre) (p : Fin 4) :
   have hc : c.order = 4 := by cases b <;> fin_cases p <;> rfl
   have hn : c.point.length = 16 := by cases b <;> fin_cases p <;> rfl
   have hr : fourJetLengths p + c.rank = 35 := by cases b <;> fin_cases p <;> rfl
-  rw [hc,hn,show (4+3).choose 3 = 35 from rfl,← hr] at h
-  exact Nat.add_right_cancel h
+  have hs : (c.order+3).choose 3 = fourJetLengths p + c.rank := (congrArg (fun n : ℕ => (n+3).choose 3) hc).trans hr.symm
+  rw [hs] at h
+  have H := Nat.add_right_cancel h
+  cases b <;> fin_cases p <;> exact H
 
 /-- Multiplication by h identifies the dimension used by the boundary
 with the difference between the whole quotient and its quotient modulo h. -/

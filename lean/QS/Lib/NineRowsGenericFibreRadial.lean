@@ -14,7 +14,7 @@ namespace QS.NineRowsGenericFibreProof
 open TStar.Grading MvPolynomial
 noncomputable section
 
-def radialPosition {F : Type} [Field F] [Algebra ℂ F] (x : Fin 3 → F) (c d : ℂ) (M : ℕ) : Fin 3 → F :=
+@[expose] def radialPosition {F : Type} [Field F] [Algebra ℂ F] (x : Fin 3 → F) (c d : ℂ) (M : ℕ) : Fin 3 → F :=
   ![(x 0)⁻¹,(algebraMap ℂ F c+x 1*x 0^M)/x 0,(algebraMap ℂ F d+x 2*x 0^M)/x 0]
 
 theorem radial_independent {F : Type} [Field F] [Algebra ℂ F] (x : Fin 3 → F)
@@ -45,7 +45,7 @@ theorem radial_independent {F : Type} [Field F] [Algebra ℂ F] (x : Fin 3 → F
 abbrev RadialBase := MvPowerSeries (Fin 3) ℂ
 abbrev RadialK := FractionRing RadialBase
 
-def radialParameter (i : Fin 3) : RadialK := algebraMap RadialBase RadialK (MvPowerSeries.X i)
+@[expose] def radialParameter (i : Fin 3) : RadialK := algebraMap RadialBase RadialK (MvPowerSeries.X i)
 
 private theorem radial_parameter_independent : AlgebraicIndependent ℂ radialParameter := by
   let φ := (IsScalarTower.toAlgHom ℂ RadialBase RadialK).comp (MvPolynomial.coeToMvPowerSeries.algHom ℂ)

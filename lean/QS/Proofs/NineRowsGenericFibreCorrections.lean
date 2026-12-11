@@ -29,7 +29,8 @@ def correctionPairs (d : Direction) (l : Fin 5) : List (CPoly × CPoly) :=
 private theorem correction_checks (d : Direction) (l : Fin 5) : checkSum (correctionPairs d l) = true := by
   obtain ⟨a,b,c,e,f⟩ := NZeroC2Corrections135Accept.proof
   obtain ⟨a',b',c',e',f'⟩ := NZeroC2Corrections123Accept.proof
-  cases d <;> fin_cases l <;> assumption
+  cases d <;> fin_cases l
+  exacts [a,b,c,e,f,a',b',c',e',f']
 
 theorem state_correction_sum {A : Type} [CommRing A] (d : Direction) (l : Fin 5) (x : ℕ → A) :
     Cert.eval x (d.fullAt (9+l.val)) * ((liftHead l : A)*x 4) +
