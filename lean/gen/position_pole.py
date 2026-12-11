@@ -246,12 +246,17 @@ def write_matrix(use,cols,rel,null,inv,polys,us,ui):
         text+=f'def coeffs{k} : List (List ℤ) := '+nlist(dense(row,col) for col in cols)+'\n'
     text+='def coeffs : List (List (List ℤ)) := '+nlist(f'coeffs{k}' for k in range(len(use)))+'\n'
     text+='def binomial : ℕ × ℕ × ℕ × ℕ := ('+','.join(map(str,rel))+')\n'
+    for i,(_,ent) in enumerate(use):
+        values=[sum(v*pow(2,k,PRIME) for k,v in ent.get(col,{}).items())%PRIME for col in cols]
+        text+=f'def atTwo{i} : List ℕ := '+nlist(values)+'\n'
+    text+='def atTwo : List (List ℕ) := '+nlist(f'atTwo{i}' for i in range(len(use)))+'\n'
     text+='def normalAtTwo : List ℕ := '+nlist(null)+'\n'
     text+='def inverseAtTwo : List (List ℕ) := [\n'+',\n'.join(nlist(int(x) for x in row) for row in inv.tolist())+']\n'
     text+=form_list('quotientsAtZero',polys)
     text+='def powersAtZero : List (ℕ × ℕ) := '+nlist(f"({i},{j})" for i,j,p in us)+'\n'
-    text+='def zeroCoeffs : List (List (List ℚ)) := [\n'+',\n'.join(
-        nlist(nlist(rat(p.to_dict().get((k,0,j,0,0,0), fmpq(0))) for k in range(coeff(p,2,j).degrees()[0]+1)) for j in range(len(us)))
+    assert all(q.denominator==1 for _,_,p in us for _,q in p.terms())
+    text+='def zeroCoeffs : List (List (List ℤ)) := [\n'+',\n'.join(
+        nlist(nlist(int(p.to_dict().get((k,0,j,0,0,0), fmpq(0))) for k in range(coeff(p,2,j).degrees()[0]+1)) for j in range(len(us)))
         for i,h,p in us)+']\n'
     text+='def zeroInverse : List (List ℕ) := '+nlist(nlist(int(x) for x in row) for row in ui.tolist())+'\n'
     (DATA/'PositionPoleMinor.lean').write_text(text+'\nend QS.TStar.PositionPoleData\n')

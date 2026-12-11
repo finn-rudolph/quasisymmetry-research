@@ -7,7 +7,7 @@ import QS.Lib.ResidueParameters
 import QS.Lib.PositionField
 import QS.Proofs.SurfaceParameters
 import QS.Proofs.OneSlopeSurface
-import QS.Proofs.PositionPoleBounded
+import QS.Proofs.PositionPoleExclusion
 import QS.Proofs.PlaceInduced
 import QS.Lib.GenericParameterPlace
 
@@ -23,7 +23,8 @@ theorem positionPole_bounded_rows (k : Constants ℂ) (hdl : k.dl ≠ 0)
     (φ : ChartRing →ₐ[ℂ] F) (δ : Derivation ℂ F F)
     (hi : ∀ z, δ (φ z) = φ (D k z)) (hr : ∀ j : Fin 3, φ (row k j.castSucc) = 0)
     (ν : AddValuation F (WithTop ℤ)) (hν : IsPlace ν)
-    (P : PositionPole.BoundedChart k φ δ ν) : False := sorry
+    (P : PositionPole.BoundedChart k φ δ ν) : False :=
+  PositionPole.bounded_exclusion hν hdl hi hr P
 
 /-- The remaining raw-row exclusion at a pole of the position sum, generic in the
 curvature parameter. Both stationary metric slopes have already been excluded. -/
