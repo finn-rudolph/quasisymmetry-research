@@ -1,0 +1,14 @@
+iiSpin shallow spin, -1<q<0                roots [-3, -2]  in cell: none
+C/D quadrupole tie, q<1                    roots [2.32797, 12/5, 18/7, 8/3, 3, 4.21748]  in cell: none
+polar small pole wall, 0<m<1               roots [-3/2]  in cell: none
+polar unit pole subwall, 0<q<1             roots [-24.6957, -5.02687, -4.37931, -4, -0.348129]  in cell: none
+polar unit pole large spin, 1<q<4          roots []  in cell: none
+fast tie: q > b + 2, b > 0                 {q: b + s + 2, b: b} -> coefficients all positive: True
+C/D small quadrupole: m > 1                {b: s + 1} -> coefficients all positive: True
+C/D large quadrupole: (b+1)(3b+2q)         {q: -b + r + 2, b: s + 1} -> coefficients all positive: True
+C/D large quadrupole: -(q-b-2), q<b        {q: b - r, b: b} -> coefficients all positive: True
+polar small below wall: 0<m<1              {b: b} -> coefficients all positive: True
+polar small large spin: 0<m, q>1           {q: r + 1, b: b} -> coefficients all positive: True
+polar large lower spin: m>1                {b: s + 1} -> coefficients all positive: True
+polar large higher spin: q>m>1             {q: r + s + 1, b: s + 1} -> coefficients all positive: True
+ALL True

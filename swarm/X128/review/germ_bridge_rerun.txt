@@ -1,0 +1,5 @@
+'_private._stdin.0.QS.curvePoleCells_of_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m58.525s
+user	0m9.255s
+sys	0m12.691s

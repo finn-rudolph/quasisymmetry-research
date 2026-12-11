@@ -1,0 +1,44 @@
+R1_W12 jet to chart to frozen table: 840 2902
+R2_W21 jet to chart to frozen table: 818 2895
+Z terms/groups [('S', 4, 4), ('F', 55, 34), ('W', 142, 65), ('A', 902, 211), ('B', 849, 198)]
+C terms/groups [('F', 60, 34), ('W', 198, 78), ('B', 1395, 244)]
+D terms/groups [('F', 60, 34), ('W', 198, 78), ('B', 1395, 244)]
+regular
+  bounded bounded SB
+  subwall exclude SWAB
+  wall wall SWAB
+  above wall exclude SFWA
+  slope tie exclude SFWA
+  slope strict exclude S
+iiX
+  vanishing mean iiX S
+  shallow mean exclude S
+iiSpin
+  spin at threshold exclude W
+  shallow spin exclude W
+fast
+  derivative dominates exclude S
+  derivative-spin tie exclude F
+  spin dominates exclude S
+C
+  small quadrupole exclude W
+  quadrupole tie exclude WB
+  large quadrupole exclude F
+D
+  small quadrupole exclude W
+  quadrupole tie exclude WB
+  large quadrupole exclude F
+polar
+  small pole, below wall exclude SB
+  small pole, wall exclude SWAB
+  small pole, large spin exclude SW
+  unit pole, bounded spin iiiBound SB
+  unit pole, subwall exclude SWB
+  unit pole, wall iiiWall SWB
+  unit pole, large spin exclude SW
+  large pole, lower spin exclude SF
+  quadrupole cancellation transfer SF
+  large pole, higher spin exclude SW
+  polar slope tie exclude SFWA
+  polar slope strict exclude S
+PASS {'bounded': 1, 'comparisons': 4855, 'empty': 4, 'exclude': 25, 'faces': 63, 'iiX': 1, 'iiiBound': 1, 'iiiWall': 1, 'transfer': 1, 'wall': 1}

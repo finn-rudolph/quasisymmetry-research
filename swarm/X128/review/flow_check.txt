@@ -1,0 +1,13 @@
+Z 0 S:ok(0) F:ok W:ok A:ok B:ok
+Z 1 S:ok(0) F:ok W:ok A:ok B:ok
+Z 2 S:ok(0) F:ok W:ok A:ok B:ok
+Z 3 S:ok(0) F:ok W:ok A:ok B:ok
+C 0 F:ok W:ok B:ok
+C 1 F:ok W:ok B:ok
+C 2 F:ok W:ok B:ok
+C 3 F:ok W:ok B:ok
+D 0 F:ok W:ok B:ok
+D 1 F:ok W:ok B:ok
+D 2 F:ok W:ok B:ok
+D 3 F:ok W:ok B:ok
+time 0.4s
