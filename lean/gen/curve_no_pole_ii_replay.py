@@ -6,7 +6,6 @@ an explicit cofactor for every premise, including the eliminated pivot itself.
 """
 import ast
 from dataclasses import dataclass
-from fractions import Fraction
 from functools import reduce
 import hashlib
 import json
@@ -107,7 +106,6 @@ class Replay:
         self.ws = [self.weights.get(n,0) for n in self.vars[:37]]
         self.nodes = []
         self.results = {}
-        self.outputs = []
         self.leaves = {}
         self.label = "root"
 
@@ -152,6 +150,8 @@ class Replay:
         return eqs
 
     def pivot(self,eqs,st,units):
+        """Write the cleared specialization as a multiple of the old equation plus
+        a multiple of the pivot. Any factor stripped from the output is a unit."""
         v=st['var']; i=self.vars.index(v); pivot=eqs.pop(st['eq'])
         m=self.ck.poly(st.get('unit','1')); slope=pivot.raw.derivative(v)
         assert slope and (slope/m).is_constant()
@@ -210,7 +210,6 @@ class Replay:
                 a,b=eqs[st['a']],eqs[st['b']]
                 tag=st['name']; var=st['var']
                 self.results[tag]=(a,b,var)
-                self.outputs.extend([a,b])
                 if tag in ('r0','r1','RUzY34','RUzY3P','RUzY45','RUY3PY34','RUY3PY45'):
                     # These lead directly to the stored univariate gcds.
                     eqs[tag]=None
@@ -222,6 +221,7 @@ class Replay:
             else:raise ValueError(op)
 
     def algebra(self):
+        """Take the canonical first coefficients before the original M152 pivots."""
         eqs=self.root();eqs['v1 given']=self.make(self.gen['v1'],'given','v1')
         eqs['hF given']=self.make(self.gen['hF']-2,'given','hF')
         early=[dict(op='pivot',eq=n,var=v) for n,v in [('v1 given','v1'),('hF given','hF'),
@@ -230,6 +230,7 @@ class Replay:
         self.run(eqs,early+[s for s in self.steps if s.get('eq') not in skip],'root',{'dl'})
 
     def used(self):
+        """Retain the ancestors of the first coprime pair in each terminal branch."""
         visited=set()
         def visit(h):
             if h is None or h in visited:return
@@ -265,9 +266,7 @@ class Emit:
         self.register={}
         self.proof_modules=set()
         self.check_mod={}
-        self.check_imports={}
         self.refs={}
-        self.norms={}
         self.relations={}
         for n in self.nodes:
             self.refs[n]=self.intern(n.poly)
@@ -436,7 +435,7 @@ theorem seed{n.idx} {{x : ℕ → ℂ}} (h : Initial x) (hc : normalized weights
             self.proof_file(mod,'\n'.join(out)+'\n',imports)
             self.terminal_mod[label]='QS.Proofs.'+mod
 
-    def small(self,poly,n):
+    def small(self,poly):
         ss=[];vs=[];ats=[]
         for c,m in self.polys[poly]:
             s=f'(ChartCalc.Expr.rat ({c}))'; w=f'(({c} : ℚ) : ℂ)'; u=w
@@ -457,7 +456,7 @@ theorem seed{n.idx} {{x : ℕ → ℂ}} (h : Initial x) (hc : normalized weights
         for n in self.nodes:
             if n.kind not in ('given','define'):continue
             p=self.refs[n];imports.append(self.mods[p])
-            expr,val,aux=self.small(p,n)
+            expr,val,aux=self.small(p)
             out.append(f'''private theorem expr{n.idx} : numeratorCheck {expr} p{p} = true := by decide +kernel
 
 theorem auxiliary{n.idx} {{x : ℕ → ℂ}} (h : Initial x) : eval (normalized weights x) p{p} = 0 := by
