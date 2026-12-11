@@ -1,7 +1,7 @@
 module
 
 public import QS.Statements.GermTypeIIFirst
-import QS.Proofs.TypeIIArclength
+import QS.Proofs.TypeIICanonicalJets
 import Mathlib.Algebra.CharP.Algebra
 
 namespace QS
@@ -35,7 +35,9 @@ theorem typeII_canonical_row_coefficients (k : Constants ℂ) {K : Type*} [Field
     (hy : 0 ≤ (φ (coord .c - coord .d)).orderTop) :
     (φ (row k 1)).coeff (-4) = -60 * W.coeff 1 ∧
     (W.coeff 1 = 0 → -(φ (row k 1)).coeff (-3) / 12 =
-      2 * (φ (xMean k)).coeff 0 ^ 2 - algebraMap ℂ K k.hF) := sorry
+      2 * (φ (xMean k)).coeff 0 ^ 2 - algebraMap ℂ K k.hF) := by
+  let : CharZero K := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
+  exact TypeIIJets.canonical_row k φ W hg ht hw hw0 hx hy
 
 public theorem GermTypeIIFirst.proof : GermTypeIIFirst := by
   intro k K _ _ _ ψ V hg ord hx hy hl ht hunit
