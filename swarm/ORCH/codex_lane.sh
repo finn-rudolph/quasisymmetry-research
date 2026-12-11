@@ -76,53 +76,38 @@ $(date -d "@$start" '+%H:%M')); $(( (hard - deadline) / 60 )) minutes after it y
 fi
 left() { echo $(( hard - $(date +%s) )); }
 
-# The prompts. A research lane (rules/LANE.md) is told only what its rules do not say: rules/LANE.md and
-# rules/COMMON.md already give the brief, the cores, NOTES.md and INBOX.md, sync, the cluster pause (PAUSED), when to
-# stop and what result.md holds. Lean lanes keep the longer prompts below.
+# The prompts say only what the lane's rules do not: rules/LANE.md, rules/lean/PROOF_LANE.md and
+# rules/lean/STATEMENT_LANE.md (with rules/COMMON.md) already give the brief, the cores, NOTES.md and INBOX.md, commit
+# and sync, the cluster pause (PAUSED; research lanes) and what result.md holds; rules/LANE.md also says when to stop.
 if [ "$RULES" = rules/LANE.md ]; then
-  STOP_LINE="Do not move on to new questions. $LIMIT_LINE"
-  FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
+  STOP_LINE="$LIMIT_LINE"
+else
+  STOP_LINE="Stop when your problem is solved, every route you see is dead, your time limit is near, or the \
+orchestrator asks you to stop; then write swarm/$id/result.md as $RULES says (End).${LIMIT_LINE:+ $LIMIT_LINE}"
+fi
+FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
 running non-interactively: nobody will answer questions, so decide for yourself and record your reasoning.
 
-Read rules/LANE.md (your rules; they apply to you exactly as to the other agents, with your ID $id) and work your \
-lane as it says.
+Read $RULES (your rules; they apply to you exactly as to the other agents, with your ID $id) and work your lane as \
+it says.
 
 How your turns work (Codex only):
 - A turn ends when you send a final message. Do not end it while one of your runs is still going: poll its output \
-file.
-- $STOP_LINE"
-  NEXT="Continue your lane $id where you left off, as rules/LANE.md says. First check swarm/sw changed $id and your \
-run outputs. $STOP_LINE"
-  WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you have, as rules/LANE.md says (End), \
-and stop. Start no new computations."
-else
-  STOP_LINE="Stop when your problem is solved, every route you see is dead, your time limit is near, or the \
-orchestrator asks you to stop (swarm/$id/INBOX.md); then write swarm/$id/result.md \
-($RULES). Do not move on to new questions: list them in result.md as ideas you did not pursue. $LIMIT_LINE"
-  FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
-running non-interactively: nobody will answer questions, so decide for yourself and record your reasoning.
-
-Read rules/COMMON.md and $RULES (the rules; they apply to you exactly as to the other agents, with your ID \
-$id), then $brief (your brief) and what it names. Then work your lane.
-
-How your turns work (Codex only; everything else is in the rules):
-- Your cores are $cores; swarm/sw run $id ... pins them and sets the thread counts.
-- A turn ends when you send a final message. Do not end it while one of your runs is still going: poll its output \
-file.
-- $STOP_LINE"
-  NEXT="Continue your lane $id where you left off. First check swarm/sw changed $id and your run outputs, sync \
-anything uncommitted, re-read swarm/$id/NOTES.md and swarm/$id/INBOX.md, then carry on. Same rules as before. \
-$STOP_LINE If the lane is finished, write swarm/$id/result.md, sync, and stop."
-  WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you have, as $RULES says (End), commit, \
-sync it, and stop. Start no new runs."
-fi
+file.${STOP_LINE:+
+- $STOP_LINE}"
+NEXT="Continue your lane $id where you left off, as $RULES says. First check swarm/sw changed $id and your run \
+outputs."
+[ "$RULES" = rules/LANE.md ] || NEXT="$NEXT Re-read swarm/$id/NOTES.md."
+NEXT="$NEXT${STOP_LINE:+ $STOP_LINE}"
+WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you have, as $RULES says (End), and \
+stop. Start no new runs."
 FINAL=$(( ${CODEX_FINAL_MIN:-15} * 60 ))
 [ "$hard" -gt 0 ] && WRAP="$WRAP You have $((FINAL / 60)) minutes."
 
 thread=${CODEX_THREAD:-}
 if [ -n "${CODEX_RESUME_MSG:-}" ]; then   # first turn of a resumed session: the orchestrator's focused message
   [ -n "$thread" ] && [ -f "$CODEX_RESUME_MSG" ] || { echo "CODEX_RESUME_MSG needs CODEX_THREAD and a file" >&2; exit 2; }
-  NEXT="$(cat "$CODEX_RESUME_MSG") $STOP_LINE"
+  NEXT="$(cat "$CODEX_RESUME_MSG")${STOP_LINE:+ $STOP_LINE}"
 fi
 # run a turn: codex exec ..., under the time limit when there is one, in the lane's checkout (`exec resume` has no -C)
 turn_cmd() { ( cd "$WT" || exit 2
