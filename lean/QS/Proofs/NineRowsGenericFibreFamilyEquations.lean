@@ -76,7 +76,7 @@ theorem equations_closed {A : Type} [CommRing A] [Algebra ℚ A] (σ : ℂ →+*
     (d : Direction) (p : Fin 3 → A) (hp : ∀ j, p j = (dirNat d j : A)) (s : A) (hinv : s*(p 1*p 2)=1)
     (v : Fin 5 → A) (hr : ∀ j, equation σ k p s 0 v j = 0) :
     ∃ x : ℕ → A, (∀ i : Fin 5, x i = v i) ∧ ∀ f ∈ d.full, Cert.eval x f.2 = 0 := by
-  have hz : p 0=1 := (hp 0).trans (by cases d <;> rfl)
+  have hz : p 0=1 := (hp 0).trans (by rw [show dirNat d 0=1 by cases d <;> rfl,Nat.cast_one])
   let x := familySlots σ k p v
   let y := familyParams σ k v (p 1) (p 2) s 0
   have h : correctedAt x y s (v 4) := ⟨fun i => hr (.inl i),fun l => hr (.inr l)⟩

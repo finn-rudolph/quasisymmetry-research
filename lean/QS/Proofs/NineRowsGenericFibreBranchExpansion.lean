@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.NineRowsGenericFibreBranchProgram
 import QS.Lib.CertSum
+import QS.Lib.CertElimUniversal
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
@@ -21,7 +22,6 @@ theorem mono_split_prefix {A : Type} [CommMonoid A] (x : ℕ → A) (n m : ℕ) 
     rw [ChartCalc.Expr.mono_uncons x m,ih (fun j => x (j+1)) (m/256),Fin.prod_univ_succ]
     simp only [Fin.val_zero,Fin.val_succ,digit_succ,digit_zero,Nat.div_div_eq_div_mul,
       pow_succ',Nat.add_assoc,mul_assoc]
-    rfl
 
 def branchTau {A : Type} [CommMonoid A] (x : ℕ → A) := x 3*x 4*x 5
 
@@ -64,7 +64,7 @@ theorem branch_term_small {A : Type} [CommMonoid A] (b : SlopeCentre) (i : Fin 9
     (t : ℤ × ℕ) (ht : t ∈ storedRow i) (h : branchOrd b i t.2 ≤ 4) :
     mono (branchLetters b x e) t.2 * branchHom x^localH i t.2 = mono x (branchCode b i t.2)*e^digit t.2 6 := by
   have H := List.all_eq_true.mp (branch_code_fits b i) t ht
-  rw [ite_pos h] at H
+  simp only [if_pos h] at H
   rw [branch_term_value,branch_low_value b i x _ H]
   ac_rfl
 

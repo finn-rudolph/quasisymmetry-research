@@ -68,10 +68,10 @@ theorem corrected_generic_bound {R E A : Type} [CommRing R] [IsLocalRing R] [Fie
   let q := Ideal.Quotient.mkₐ R J
   letI : Algebra ℚ B := (ψ.comp (σ.comp (algebraMap ℚ ℂ))).toAlgebra
   letI : CharZero κ := charZero_of_injective_ringHom (ρ.comp σ).injective
-  letI : Algebra ℚ S := ((algebraMap κ S).comp (algebraMap ℚ κ)).toAlgebra
-  letI : IsScalarTower ℚ κ S := IsScalarTower.of_algebraMap_eq' rfl
+  letI : IsScalarTower ℚ κ S := IsScalarTower.of_algebraMap_eq' (R := ℚ) (S := κ) (A := S) (Subsingleton.elim _ _)
   have hb (j) : equation (ψ.comp σ) k (ψ ∘ hp) (ψ s) (ψ z) b j = 0 := by
-    apply B.val.injective
+    apply Subtype.ext
+    change B.val.toRingHom _ = B.val.toRingHom 0
     rw [map_zero,equation_map B.val.toRingHom]
     exact hzero j
   have hq (j) := congrArg q.toRingHom (hb j)
@@ -85,7 +85,8 @@ theorem corrected_generic_bound {R E A : Type} [CommRing R] [IsLocalRing R] [Fie
     change q (ψ s)*(q (ψ (hp 1))*q (ψ (hp 2)))=1
     rw [← map_mul,← map_mul,← map_mul,← map_mul,hinv,map_one,map_one]
   have hr (j) : equation (q.toRingHom.comp (ψ.comp σ)) k (q ∘ ψ ∘ hp) (q (ψ s)) 0 (q ∘ b) j = 0 := by
-    rw [← z0]; exact hq j
+    conv_lhs => rw [← z0]
+    exact hq j
   obtain ⟨v,hv,hfull⟩ := equations_closed _ k d _ hdir _ hs _ hr
   have hc : v (centreOf i).index=1 := by
     rw [hv,Function.comp_apply,show b (centreOf i).index=1 from Subtype.ext hi,map_one]

@@ -3,7 +3,11 @@ module
 public import QS.Statements.NineRowsGenericFibre
 public import QS.Proofs.NineRowsGenericFibreAffine
 public import QS.Proofs.NineRowsGenericFibreC1Rows
+public import QS.Proofs.NineRowsGenericFibreSlope
+public import QS.Proofs.NineRowsGenericFibreCollision
+import QS.Proofs.NineRowsGenericFibreRechart
 import QS.Proofs.NineRowsGenericFibreScale
+import Mathlib.Tactic.FinCases
 
 public section
 namespace QS.NineRowsGenericFibreProof
@@ -14,7 +18,16 @@ open TStar TStar.Grading
 have no affine common zero over the generic position field. -/
 theorem no_affine_stored_rows (k : Constants ℂ) (hd : k.dl = 1) (hf : k.hF ≠ 0)
     (F : Type) [Field F] (κ : PositionK →+* F) (a u v e : F) :
-    (∀ i, Cert.eval (affineChart κ a u v e ∘ Cert.chartVal k) (storedRow i) = 0) → False := sorry
+    (∀ i, Cert.eval (affineChart κ a u v e ∘ Cert.chartVal k) (storedRow i) = 0) → False := by
+  intro hr
+  obtain ⟨d,ha⟩ := exists_admissible k
+  obtain ⟨m⟩ := radial_model_of_affine k d F κ a u v e hr
+  obtain ⟨j,hj⟩ := m.some_unit
+  obtain ⟨M,hM⟩ := m.rechart (j.castLE (by decide : 3≤5)) hj
+  fin_cases j
+  · exact exclude_collision k hd hf d ha M hM
+  · exact exclude_slope k hd hf d M .u hM
+  · exact exclude_slope k hd hf d M .v hM
 
 private theorem map_packed_eval {A B : Type} [CommRing A] [CommRing B] (φ : A →+* B)
     (x : ℕ → A) (p : Cert.CPoly) : φ (Cert.eval x p) = Cert.eval (φ ∘ x) p := by
