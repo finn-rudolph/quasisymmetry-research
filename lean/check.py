@@ -354,7 +354,8 @@ partial def qsCheckSorries (env : Environment) (root : Name) : Array Name := Id.
 #eval show CommandElabM Unit from do
   let env ← getEnv
   let mut lines : Array String := #[]
-  for m in MODULES do
+  -- the module names come as one string: a literal array of some thousand names overflows the code generator
+  for m in (MODULES.splitOn "\n").map String.toName do
     match env.getModuleIdx? m with
     | none => lines := lines.push s!"NOMOD\t{m}"
     | some idx =>
@@ -483,7 +484,7 @@ def check(root, comparator=False, paranoid=False):
         if os.path.exists(out_file):
             os.remove(out_file)
         src = "import Lean\n" + "".join("import %s\n" % m for m in mods)
-        src += AXIOMS_LEAN.replace("MODULES", "#[" + ", ".join("`" + m for m in mods) + "]") \
+        src += AXIOMS_LEAN.replace("MODULES", '"' + "\\n".join(mods) + '"') \
                           .replace("OUTFILE", '"' + out_file + '"')
         gen = os.path.join(work, "Axioms.lean")
         with open(gen, "w") as f:

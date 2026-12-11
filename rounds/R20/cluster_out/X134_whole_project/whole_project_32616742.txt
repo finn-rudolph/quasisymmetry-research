@@ -1,0 +1,73 @@
+cluster_out.py copy of job 32616742 (request X134/whole_project), 12-11 06:18 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32616742|X134-whole_project2|mit_preemptable|FAILED|1:0|01:02:11|03:00:00|2026-12-11T04:51:54|2026-12-11T05:54:05|1|node5005|32|360G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/whole_project/slurm-%j.out
+32616742.batch|batch||FAILED|1:0|01:02:11||2026-12-11T04:51:54|2026-12-11T05:54:05||node5005|32||94616844K||
+32616742.extern|extern||COMPLETED|0:0|01:02:11||2026-12-11T04:51:54|2026-12-11T05:54:05||node5005|32||||
+
+== Slurm log slurm-32616742.out (2999 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/whole_project/slurm-32616742.out
+host node5005 job 32616742 restart 1 start 2026-12-11T04:51:58-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134f/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected b4dd6b8)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit check.sh $r"; cp .lake/check/build.log ../../out/X134/whole_project/build_$SLURM_JOB_ID.log; grep -E "^(✖|error)" .lake/check/build.log | head -200; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node5005: 32 CPUs are second threads of a core already in the allocation: workers beyond 32 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit b4dd6b8e745f60ff0b6f0645d67e9662f918d577 (expected b4dd6b8)
+== lean/check.sh in lean_X134f/lean
+
+== 1. register and hashes
+  2431 rows, 865 frozen; 4922 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 10
+    QS/Lib/CollisionLineFactors.lean:21
+    QS/Lib/CollisionLineFactors.lean:36
+    QS/Proofs/CurveNoPoleI.lean:5
+    QS/Proofs/CurveNoPoleII.lean:5
+    QS/Proofs/CurveNoPoleIII.lean:5
+    QS/Proofs/GenuineRows.lean:9
+    QS/Proofs/Multipoles.lean:9
+    QS/Proofs/NineRowsGenericFibre.lean:5
+    QS/Proofs/QuadrupoleIsC2.lean:9
+    QS/Proofs/ThreefoldDominance.lean:13
+
+== 4. axioms (every declaration outside QS/Tests/)
+    ~/orcd/scratch/orch/lean_X134f/lean/.lake/check/Axioms.lean:4936:0: error: maximum recursion depth reached in the code generator
+    function inline stack:
+    inferInstance
+    
+
+== status of the statements (X.proof)
+  (no X.proof yet)
+
+== result
+  FAIL: the axioms file did not run (exit 1); its log: .lake/check/axioms.log
+  FAIL (1)
+Command exited with non-zero status 1
+	Command being timed: "./check.sh"
+	User time (seconds): 21909.73
+	System time (seconds): 1517.74
+	Percent of CPU this job got: 636%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:01:22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 27220016
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 122053
+	Minor (reclaiming a frame) page faults: 679283216
+	Voluntary context switches: 4018597
+	Involuntary context switches: 50042
+	Swaps: 0
+	File system inputs: 14897128
+	File system outputs: 797144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit check.sh 1
+rc=1 end 2026-12-11T05:54:01-05:00
+
