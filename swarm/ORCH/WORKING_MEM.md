@@ -108,7 +108,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: no orchestrator job runs (11 Dec 07:00). The 30-min check (cron b138d2f9) deleted. The scratch quota filled at
+- Cluster: 32628646 (X137/rows at 5f9d1ed in `lean_X137`; when it ends: cluster_out.py, meaning, copy the seven
+  `CurveNoPoleIIICheck*` modules' lib and ir files into X137's worktree, write X137's INBOX). Lane cluster worktrees:
+  `git worktree add --detach ../lean_<ID> <commit>`, packages linked, `.lake/config` copied, the build a hard-linked
+  copy `cp -al ../../lean_X134f/lean/.lake/build` (24 s, no new files for the file-count limit); a job first checks
+  with `lake build --no-build` that the base modules are up to date, so no shared (hard-linked) file is rewritten.
+  Until 07:00 no orchestrator job ran. The 30-min check (cron b138d2f9) deleted. The scratch quota filled at
   03:55 (error -122) at only 192 GB used: most likely the file count (a Lean build cache has about 100,000 files). Keep few
   cluster worktrees with a build cache; delete merged lanes' caches (cluster_rm.sh <worktree>/lean/.lake/build). Caches
   kept: `lean_X134f` (the full build at b4dd6b8: the base for the next lanes' cluster checks), lean_X103, X123, X124,
