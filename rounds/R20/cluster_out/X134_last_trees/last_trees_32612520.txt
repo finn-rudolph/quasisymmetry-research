@@ -1,0 +1,42 @@
+cluster_out.py copy of job 32612520 (request X134/last_trees), 12-11 03:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32612520|X134-last_trees|mit_preemptable|COMPLETED|0:0|00:06:39|01:25:00|2026-12-11T03:21:37|2026-12-11T03:28:16|0|node1632|2|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/last_trees/slurm-%j.out
+32612520.batch|batch||COMPLETED|0:0|00:06:39||2026-12-11T03:21:37|2026-12-11T03:28:16||node1632|2||46001264K||
+32612520.extern|extern||COMPLETED|0:0|00:06:43||2026-12-11T03:21:37|2026-12-11T03:28:20||node1632|2||||
+
+== Slurm log slurm-32612520.out (2054 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/last_trees/slurm-32612520.out
+host node1632 job 32612520 restart 0 start 2026-12-11T03:21:39-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134e/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected 826f692)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=2; /usr/bin/time -v lake build QS.Proofs.M155Alt1R43SqrtFiniteTreeAccept QS.Proofs.M155Alt3FiniteTreeAccept 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)|^warning|^  "; r=${PIPESTATUS[0]}; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1632: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit 826f69270a29b21fdc99004714c03a00d2c913bf (expected 826f692)
+✔ [1586/1589] Built QS.Proofs.M155Alt1R43SqrtFiniteTreeAccept (209s)
+✔ [1588/1589] Built QS.Proofs.M155Alt3FiniteTreeAccept (368s)
+Build completed successfully (1589 jobs).
+	Command being timed: "lake build QS.Proofs.M155Alt1R43SqrtFiniteTreeAccept QS.Proofs.M155Alt3FiniteTreeAccept"
+	User time (seconds): 554.55
+	System time (seconds): 13.20
+	Percent of CPU this job got: 151%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:15.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 42892588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 12451
+	Minor (reclaiming a frame) page faults: 554519
+	Voluntary context switches: 107472
+	Involuntary context switches: 682
+	Swaps: 0
+	File system inputs: 874176
+	File system outputs: 1832
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit build 0
+rc=0 end 2026-12-11T03:28:15-05:00
+
