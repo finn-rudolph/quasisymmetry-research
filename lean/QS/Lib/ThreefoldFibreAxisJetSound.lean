@@ -117,8 +117,8 @@ abbrev axisQuadratic {A : Type*} [CommRing A] (t c d y Q W U R V : A) :=
 abbrev axisCubic {A : Type*} [CommRing A] (side : Bool) (t c d y Q W U R V : A) :=
   let z := R*Q^2+V*W
   let u := U*Q
-  if side then t*c*d*(112*z*Q-45*Q^3+144*z*u-434*Q^2*u-424*Q*u^2-144*u^3-440*Q*y*W-400*u*y*W)
-  else t*c*d*(176*z*Q+45*Q^3+48*z*u-630*Q^2*u-536*Q*u^2-48*u^3-1160*Q*y*W-816*u*y*W)
+  if side then t^2*c*d*(112*z*Q-45*Q^3+144*z*u-434*Q^2*u-424*Q*u^2-144*u^3-440*Q*y*W-400*u*y*W)
+  else t^2*c*d*(176*z*Q+45*Q^3+48*z*u-630*Q^2*u-536*Q*u^2-48*u^3-1160*Q*y*W-816*u*y*W)
 
 abbrev expectValue {A : Type*} [CommRing A] (side : Bool) (mode : AxisExpansion) (v : ℕ → A) :=
   let t := v 9

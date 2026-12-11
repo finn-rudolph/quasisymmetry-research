@@ -82,7 +82,7 @@ def axisExpected {A : Type*} (o : TableOps A) (side : Bool) (mode : AxisExpansio
   let c := w 10
   let d := w 11
   let y := if side then c else d
-  let p := m (m t c) d
+  let p := m (m (sq t) c) d
   match mode with
   | .quadratic =>
     m (m (sq ε) (m (sq t) (m c d)))

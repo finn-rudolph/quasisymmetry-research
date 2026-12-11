@@ -1,4 +1,4 @@
-STATUS 12:30 | now: affine-direction tangency over the position surface | since last: both axis exclusions built through the top theorem, with just the cubic Boolean check pending cluster job 32647930 at a251643 | next: exclude the affine line when the position product is algebraic over time, then descend the isolated-direction time-infinity equations
+STATUS 12:36 | now: isolated affine-direction trace | since last: corrected cubic prefactor after cluster failure; full cubic kernel comparison passed locally on both axes | next: compare the linear and constant coefficients of the frozen velocity trace on the line
 
 ## Item 1 plan
 
@@ -41,3 +41,7 @@ For the two rows take q=a/v and x=1/v (mirror interchanges u,v). At x=ε²W and 
 ## 12:30
 
 The orchestrator assigned cluster job 32647930 for a251643. The two old axis placeholders have been removed. The only new local placeholder is the exact Boolean cubic check while that job runs. The exceptional axis is fully proved. At slope one, tc² or td² is constant. The transcendence theorem supplies a pole of a. If the polar velocity divided by a is regular, the isolated-direction face would have slope one, contradicted by the original axis tangent field. Otherwise q=a/v and 1/a are infinitesimal and the straight-chart coefficient gives 58t²cd=0. For nonexceptional axes the valuation compares q with a square root of x=1/v. If q/√x is infinitesimal the quadratic coefficient forces slope one. Otherwise W=x/q² is regular; the same two row coefficients with Q=1 give the single cubic slope equation at every W, including zero. The full targeted dominance build passed. Its two remaining named leaves are axis_cubic_check and affine_direction_excluded.
+
+## 12:36
+
+Cluster job 32647930 failed on the submitted comparison. The coefficient list was correct but the common prefactor was t²cd, not tcd: exact expansion of the two frozen rows found the extra t. Corrected the expression and its semantic formula. The original word filter now has a compact kernel-checked intermediary (100 s); on that intermediary the complete cubic comparison for both axes passed locally (22 s). No cluster retry is needed. Since t is a unit the differential slope equation is identical. The correction concerns my stronger auxiliary comparison, not the frozen statements or M148.

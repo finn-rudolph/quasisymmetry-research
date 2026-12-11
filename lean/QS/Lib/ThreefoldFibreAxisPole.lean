@@ -24,10 +24,10 @@ private theorem axis_ode {K : Type*} [Field K] [CharZero K] (s : Bool) (t c d y 
   have hh : 8*(1-U)*W*y = 9+20*U+16*Lu := by rw [hR,hV] at H; linear_combination -H/2
   have hh' : (256*U+328)*W*y+96*U^2+104*U-81=0 := by
     cases s
-    · have C := (mul_eq_zero.mp b).resolve_left (mul_ne_zero (mul_ne_zero ht hc) hd)
+    · have C := (mul_eq_zero.mp b).resolve_left (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ht) hc) hd)
       simp only [one_pow,mul_one,one_mul] at C
       linear_combination -(C+(11+3*U)*H)/3
-    · have C := (mul_eq_zero.mp b).resolve_left (mul_ne_zero (mul_ne_zero ht hc) hd)
+    · have C := (mul_eq_zero.mp b).resolve_left (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ht) hc) hd)
       simp only [one_pow,mul_one,one_mul] at C
       linear_combination -(C+(7+9*U)*H)
   linear_combination (1-U)*hh'-(32*U+41)*hh
