@@ -89,7 +89,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`), from 11 Dec
   07:55, 4 h, 3 GB each (12.8 GB available; importing a certificate family takes about 2.5 GB): X135 `CurveNoPoleI`
-  (cores 0-3), X136 `CurveNoPoleII` (4-7), X137 `CurveNoPoleIII` (8-11), X138 `NineRowsGenericFibre` with E1b first
+  (cores 0-3), X136 `CurveNoPoleII` (4-7), X137 `CurveNoPoleIII` (8-11; PROVED, MERGED 84340c8 at 08:55), X138 `NineRowsGenericFibre` with E1b first
   (12-15). Worktrees from swarm 651af31 with swarm's whole build (the acceptance proofs included: never let lake
   rebuild them locally). Next slot: X112's three lemmas (`no_threefold_over_position_surface` on `QS.N`'s path;
   `lineFactor_coefficients`, `lineFactor_axis` for `CollisionBoundaryOrders`).
@@ -104,7 +104,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   otherwise read the status lines about hourly.
 - Next (standing go, now that D1 is merged): K2b part two (`CurveNoPoleI`-`III`), N = 0 (`NineRowsGenericFibre`), X112's
   three D1 lemmas (`no_threefold_over_position_surface`, `lineFactor_coefficients`, `lineFactor_axis`). `QS.N` rests on
-  `CurveNoPoleI`-`III`, `NineRowsGenericFibre`, `no_threefold_over_position_surface`.
+  `CurveNoPoleI`, `II`, `NineRowsGenericFibre`, `no_threefold_over_position_surface` (11 Dec 08:55).
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
