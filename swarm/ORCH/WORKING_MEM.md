@@ -112,6 +112,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   and 47 source-filter hits; result.md renamed result_1.md (the launcher stops a lane that has one); continued 13:34 on
   the same thread, 2 h. On 32648063's PASS: copy its six numerical modules into X138's build, INBOX; then X138 asks for
   a cluster `lean/check.sh`.
+- Boozer form (the user, 11 Dec): no Lean statement in Boozer coordinates (their regularity at the axis); the user's
+  write-up published with the Lean proof explains the translation Boozer form -> (B, u) pair. Points it must cover
+  (orchestrator's sketch, unchecked): u = (N d_theta + M d_phi)/(MG); the regularity assumption at the axis; M = 0 and
+  iota(0) = N/M fall outside (N).
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
