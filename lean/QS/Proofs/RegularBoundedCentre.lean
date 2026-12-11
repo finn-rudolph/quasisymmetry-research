@@ -2,6 +2,7 @@ module
 
 public import QS.Statements.RegularBoundedCentre
 import QS.Proofs.RegularBoundedVelocity
+import QS.Proofs.BoundedResidueAlgebra
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -20,10 +21,7 @@ private noncomputable abbrev h (p : RegularChartPoint k δ ν) := p.point (algeb
 private noncomputable abbrev g (p : RegularChartPoint k δ ν) := p.point (algebraMap ℂ ChartRing k.omG)
 
 /-- The bounded leading profile in the notation of X78, including the parabolic family. -/
-private def BoundedProfile (k : Constants ℂ) : Prop :=
-  k.omF = 4 ∧ k.hFF = 5*k.hF ∧ k.hF*k.omG = 0 ∧ k.lFF = -4 ∧
-  k.lFG = -2*k.omG ∧ k.lGG = -k.omG^2 ∧ k.mFFF = 8 ∧ k.mFFG = 6*k.omG ∧
-  k.mFGG = 4*k.omG^2 ∧ k.mGGG = 2*k.omG^3 ∧ k.hFFF = 11*k.hF ∧ k.hFFFF = 6*k.hF
+private abbrev BoundedProfile := Bounded.Profile
 
 /-- X75's mixed cubic and X78's leading H₃,W₃,H₄ coefficient comparisons. -/
 private theorem bounded_leading_profile (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
@@ -35,7 +33,8 @@ private theorem bounded_leading_profile (p : RegularChartPoint k δ ν) (hd : k.
 /-- The mixed cubic on the determined profile as an identity modulo tO. -/
 private theorem bounded_mixed_cubic (p : RegularChartPoint k δ ν) (hc : 0 ≤ ν p.c)
     (he : 0 ≤ ν p.d) (hk : BoundedProfile k) :
-    ν p.t ≤ ν (S p*((2*h p-8*p.x^2) + S p*(8*S p-10*p.x))) := sorry
+    ν p.t ≤ ν (S p*((2*h p-8*p.x^2) + S p*(8*S p-10*p.x))) := by
+  simpa only [S,h,AlgHom.commutes] using Bounded.mixed_cubic p hc he hk
 
 private theorem sum_order (p : RegularChartPoint k δ ν) (hc : 0 ≤ ν p.c) (he : 0 ≤ ν p.d)
     (hx : ResidueIndep ν ![p.x]) (hS : 0 < ν (S p)) (hk : BoundedProfile k) :
@@ -61,7 +60,8 @@ private theorem sum_order (p : RegularChartPoint k δ ν) (hc : 0 ≤ ν p.c) (h
 /-- Trace equation through its leading coefficient, with a remainder divisible by t. -/
 private theorem bounded_trace (p : RegularChartPoint k δ ν) (hc : 0 ≤ ν p.c)
     (he : 0 ≤ ν p.d) (hk : BoundedProfile k) (hS : ν p.t ≤ ν (S p)) :
-    ν p.t ≤ ν (δ (P p)-p.x*(P p+2*p.beta*g p)) := sorry
+    ν p.t ≤ ν (δ (P p)-p.x*(P p+2*p.beta*g p)) := by
+  simpa only [P,Y,g,AlgHom.commutes] using Bounded.trace p hc he hk hS
 
 /-- The two first transverse coefficients in X78's H₄−H₃ and mixed-trace combinations. -/
 private theorem bounded_transverse (p : RegularChartPoint k δ ν) (hc : 0 ≤ ν p.c)

@@ -112,7 +112,7 @@ private theorem cast_two : ((Int.ofNat 2 : ℤ) : F) = 2 := Int.cast_ofNat 2
 theorem dt (p : RegularChartPoint k δ ν) : δ p.t = -p.l*p.t := by
   rw [p.l_eq_log]; field_simp [p.t_ne]
 
-theorem motion (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) : Motion δ (coords p) := by
+theorem motion_all (p : RegularChartPoint k δ ν) : Motion δ (coords p) := by
   let : CharZero F := charZero_of_injective_ringHom (algebraMap ℂ F).injective
   constructor
   · intro j hj
@@ -131,7 +131,9 @@ theorem motion (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) : Motion δ (coo
       refine ⟨Nat.zero_lt_one,?_⟩
       change δ p.z = (⟨[(Int.ofNat (nat_lit 1), nat_lit 4294967552)],1⟩ : Cert.Place.Poly).value (coords p)
       simp only [Cert.Place.Poly.value,Nat.cast_one,div_one,eval_cons,eval_nil,letterMon4294967552,coords,cast_minus_one,cast_plus_one,cast_two,Int.cast_one,Int.cast_neg,Int.cast_natCast,Int.cast_ofNat,one_mul,neg_one_mul,add_zero]
-      field_simp [hz]
+      by_cases hz : p.z = 0
+      · rw [hz,map_zero]; simp
+      · field_simp [hz]
     · obtain rfl : u = _ := (Option.some.inj (Option.some.inj hj)).symm
       refine ⟨Nat.zero_lt_one,?_⟩
       change δ p.x = (⟨[(Int.negSucc (nat_lit 0), nat_lit 131072),
@@ -268,7 +270,7 @@ private theorem sigma_value (p : RegularChartPoint k δ ν) :
   simp only [beta,map_neg,t]
   ring
 
-theorem true_jet (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (b : Bool) (n : ℕ) (hn : n ≤ 6) :
+theorem true_jet_all (p : RegularChartPoint k δ ν) (b : Bool) (n : ℕ) (hn : n ≤ 6) :
     eval (coords p) (jet b n) = 4*p.point (if b then twistD k n else twistC k n) := by
   let : CharZero F := charZero_of_injective_ringHom (algebraMap ℂ F).injective
   induction n with
@@ -279,7 +281,7 @@ theorem true_jet (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (b : Bool) (n 
       Int.cast_ofNat,Int.cast_neg,cast_minus_one,cast_plus_one,cast_two,Int.cast_one,one_mul,neg_one_mul,add_zero] <;>
       rw [p.l_eq_sum,p.z_eq_diff] <;> change _ = 4*_ <;> dsimp only [c,d] <;> ring
   | succ n ih =>
-    rw [jet_step δ _ (motion p hz) b n (by omega),ih (by omega),sigma_value]
+    rw [jet_step δ _ (motion_all p) b n (by omega),ih (by omega),sigma_value]
     have h4 : δ (4:F) = 0 := by simpa only [Nat.cast_ofNat] using δ.map_natCast 4
     cases b <;>
       simp [twistC,twistD,δ.leibniz,h4,p.deriv,smul_eq_mul] <;> ring
@@ -291,7 +293,7 @@ private theorem c_shift (x : ℕ → F) (j : ℕ) (hj : j < 7) :
     interval_cases j <;> decide +kernel
   rw [eval_shift_checked _ _ _ hc,show mono x 1 = x 0 from mono_unit x 0]
 
-theorem image_eq (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (i : ℕ) (hi : i < 34) :
+theorem image_eq_all (p : RegularChartPoint k δ ν) (i : ℕ) (hi : i < 34) :
     eval (coords p) (image i) = (den i : F)*p.t^(off i)*letters k p.point 1 1 i := by
   let : CharZero F := charZero_of_injective_ringHom (algebraMap ℂ F).injective
   by_cases h : i < 20
@@ -316,7 +318,7 @@ theorem image_eq (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (i : ℕ) (hi 
     rw [Nat.add_comm 20 j]
     by_cases parity : j%2 = 0
     · have hjt : (j+20)%2 = 0 := by omega
-      have hJ := true_jet p hz false (j/2) (by omega)
+      have hJ := true_jet_all p false (j/2) (by omega)
       change eval _ (cJet (j/2)) = 4*p.point (twistC k (j/2)) at hJ
       have him : image (j+20) = shiftP 1 1 (cJet (j/2)) := by
         change (if j+12 < 12 then _ else _) = _
@@ -324,7 +326,7 @@ theorem image_eq (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (i : ℕ) (hi 
       rw [him,c_shift _ _ hj,hJ]
       simp [den,off,letters,parity,hjt,coords,t] <;> ring
     · have hjt : (j+20)%2 = 1 := by omega
-      have hJ := true_jet p hz true (j/2) (by omega)
+      have hJ := true_jet_all p true (j/2) (by omega)
       change eval _ (dJet (j/2)) = 4*p.point (twistD k (j/2)) at hJ
       have him : image (j+20) = dJet (j/2) := by
         change (if j+12 < 12 then _ else _) = _
@@ -332,6 +334,17 @@ theorem image_eq (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (i : ℕ) (hi 
       rw [him,hJ]
       simp [den,off,letters,parity,hjt,t]
       field_simp [p.t_ne]
+
+theorem motion (p : RegularChartPoint k δ ν) (_hz : p.z ≠ 0) : Motion δ (coords p) :=
+  motion_all p
+
+theorem true_jet (p : RegularChartPoint k δ ν) (_hz : p.z ≠ 0) (b : Bool) (n : ℕ) (hn : n ≤ 6) :
+    eval (coords p) (jet b n) = 4*p.point (if b then twistD k n else twistC k n) :=
+  true_jet_all p b n hn
+
+theorem image_eq (p : RegularChartPoint k δ ν) (_hz : p.z ≠ 0) (i : ℕ) (hi : i < 34) :
+    eval (coords p) (image i) = (den i : F)*p.t^(off i)*letters k p.point 1 1 i :=
+  image_eq_all p i hi
 
 theorem higher_integral (p : RegularChartPoint k δ ν) (hx : 0 ≤ ν p.x) (i : ℕ) :
     0 ≤ ν (coords p (i+2)) := by
