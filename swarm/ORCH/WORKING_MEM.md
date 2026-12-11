@@ -110,8 +110,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
 - Cluster: 32616742 (X134/whole_project at b4dd6b8 in the canonical cluster worktree `lean_X134f`; copy its build back to
   X134's worktree; results to X134's INBOX). The scratch quota (1 TB) filled at 03:55 (two X134 jobs failed with error
-  -122); 32 GB freed by deleting finished worktrees' caches. Find what else fills the quota (du of ~/orcd/scratch/orch
-  takes over 5 min) before submitting more large jobs. Left: `lean_X134e`, `lean_X134f` (and the emptied `lean_X134`,
+  -122). Measured 05:30: all of ~/orcd/scratch holds only 192 GB (out 81 GB, lean_X134e/f 21-22 GB, each older
+  lean_X* 3-9 GB), so the limit hit was most likely the number of files: a Lean build cache has about 100,000 files.
+  Deleting five caches (32 GB, about 400k files) made writing work again. Keep few cluster worktrees with a build cache;
+  delete merged lanes' caches (cluster_rm.sh <worktree>/lean/.lake/build), except those whose cluster-built modules
+  swarm's build relies on (lean_X103, X123, X124, X131, X133). lean_X125's deleted 05:35. Left: `lean_X134e`, `lean_X134f` (and the emptied `lean_X134`,
   `b`, `c`, `d`, `lean_X124b`): remove with cluster_rm.sh after X134's merge. Cluster repo `.git/gc.log` blocks auto-gc.
   Cluster: 32602112 (X118/full_check5 at 4a48d78, `LEAN_NUM_THREADS=10`, 32 cores, 320 GB, 8 h): expected FAIL; it gives
   the full list of failing acceptance proofs for X118's continuation (X134). full_check4 preempted, 24 side by side
