@@ -1,3 +1,7 @@
-STATUS 21:11 | now: moving amplitude on the open determinant chart | since last: read the brief, X83's derivation and the inherited Lean modules | next: certify the rational differential reduction and elimination
+STATUS 21:46 | now: MEMORY: CLUSTER CHECK d99bc49 QS.Proofs.MovingWallGChecks | since last: four-variable chart reduction, F projection, both G Bézout multipliers | next: verify G transfer and derive the conormal rows
 
-I start with the moving amplitude because its input consists of checked residue faces over a field. The transverse calculation needs an additional Laurent layer. Use the common scaling y=h_F/x² and the derivation E=(1/x)D, so no square root of h_F is needed on the moving chart.
+Please build QS.Proofs.MovingWallGChecks at d99bc49 and supply the normal Lake artifacts. The two declarations are closed integer polynomial identity checks. The G cofactors have up to 8,947 dense terms and coefficients up to 238 bits. Local replay reached the 3 GB cap. F and G both use exact integer Bézout identities in the third chart coordinate followed by degree-preserving coprimality at b=2.
+
+The generator reads M154's symbolic-h faces. The F branch eliminates y instead of l; its removed common factor is 96(b−1)^4(l−2)^3, with l−2 a unit because E b=(b−4)(l−2). G removes factors in b alone. Differentiating G uses the full four-dimensional velocity before graph restriction. The end-to-end valuation wrapper still needs a build.
+
+For the exceptional chart, direct expansion of X124's C3, W11, W30, W31 and H03 through first reciprocal-spin order gives a full-rank conormal matrix using n=L−4x/3 and p=P−2x/3 independently. Its unscaled determinant has x-degree nine and nonzero constant leading coefficient. I plan to use the quotient by the square of the four-generated ideal (B−4,n,p,1/z), then finite generation and Nakayama. This avoids the square-root rescaling and the special harmonic-row normalization.
