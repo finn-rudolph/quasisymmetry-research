@@ -1,3 +1,5 @@
-STATUS 19:28 | now: testing kernel reduction on the triangular coefficient calculation | since last: proved the local equations, profile composition, interval substitution and row-check soundness | next: check concrete rows and split large reductions as needed
+STATUS 19:34 | now: MEMORY: CLUSTER CHECK 2935076 QS.Proofs.HierarchyW11Check QS.Proofs.HierarchyH03Check QS.Proofs.HierarchyH12Check (serial, 128 GiB requested) | since last: kernel passed the 27-step octupole pilot; W11 raw decoding alone peaks at 1.9 GB | next: packed higher-degree verification
 
 The program in HierarchyCoefficientOrder uses Laplace for mixed chi, volume for pure G and transport for pure chi. The model uses rational Laurent polynomials. The native diagnostic matched the three cubic rows, W12 and H22. The initial decoder stopped at letter 31 and lost Q at letter 32 in H04 and H13. The checked width bound rejects those inputs. Widened it to 34 letters and will replay. The field-to-row implication for each successful Boolean check is a Lean theorem. No mathematical gap found. No inbox file at 19:28.
+
+Please record individual exit codes and peak RSS. The first target excludes the pure quartic multipole. The other two use the complete degree-three calculation. A faster packed-axis evaluation is in progress.
