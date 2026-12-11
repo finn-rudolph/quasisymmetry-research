@@ -109,7 +109,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - The user (10 Dec night): while cluster jobs run, check every 30 min that all runs as intended (session cron job
   b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
 - Cluster: 32603990 (X134/series_profile at b440f04 in `lean_X134`; results to X134's INBOX); 32606844 (X134/curve_rows
-  at 476eea8 in `lean_X134b`: copy its built modules into X134's worktree; then remove `lean_X134b` with cluster_rm.sh). X134/curve_de PASS
+  at 476eea8 in `lean_X134b`: copy its built modules into X134's worktree; then remove `lean_X134b` with cluster_rm.sh; X134 wants its eight final Replay
+  modules built afterwards at its newer commit); 32608200/1/2 (X134/finite_rows, sqrt_plus, sqrt_minus at 8af2eac in
+  `lean_X134c`/`d`/`e`). Remove the extra cluster worktrees with cluster_rm.sh once copied. Cluster repo: a
+  `.git/gc.log` (01:51, auto-gc raced the worktree add of `lean_X134b`) blocks auto-gc; harmless, clear it later. X134/curve_de PASS
   (61 GB; its two De proof modules in X134's worktree, a copy in the scratchpad `curvede_art/`).
   Cluster: 32602112 (X118/full_check5 at 4a48d78, `LEAN_NUM_THREADS=10`, 32 cores, 320 GB, 8 h): expected FAIL; it gives
   the full list of failing acceptance proofs for X118's continuation (X134). full_check4 preempted, 24 side by side
