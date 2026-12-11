@@ -18,7 +18,13 @@ set_option maxRecDepth 32000 in
 theorem accepted : checkSeries .curve QS.Cert.Data.M152CurveIiAlt2SeriesR0Xi.cert = true := by
   apply acceptSegments QS.Cert.Data.M152CurveIiAlt2SeriesR0Xi.cert QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.source 331 QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay3.w331
     QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.prepared rfl (by decide +kernel)
-    (joinSegments (joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay0.block QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay1.block) (joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay2.block QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay3.block))
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.source 0 192 139 (QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay1.w192) (some QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay3.w331)
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.source 0 96 96 (QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay0.w96) (some QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay1.w192)
+    QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay0.block
+    QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay1.block)
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.source 192 96 43 (some QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay1.w192) (some QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay2.w288) (some QS.Cert.Data.M152CurveIiAlt2SeriesR0XiReplay3.w331)
+    QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay2.block
+    QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay3.block))
   decide +kernel
 
 end QS.Cert.Place.M152CurveIiAlt2SeriesR0XiReplay

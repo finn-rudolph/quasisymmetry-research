@@ -28,7 +28,11 @@ theorem s2232 : segment QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.
   segment_check _ _ _ _ _ _ _ (by decide +kernel)
 
 theorem block : segment QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.source 2208 27 (some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay22.w2208) = some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay23.w2235 :=
-  (joinSegments s2208 (joinSegments s2220 s2232))
+  (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.source 2208 12 15 (some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay22.w2208) (some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay23.w2220) (some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay23.w2235)
+    s2208
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.source 2220 12 3 (some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay23.w2220) (some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay23.w2232) (some QS.Cert.Data.M152CurveIiAlt2SeriesR3H04Replay23.w2235)
+    s2220
+    s2232))
 
 end
 

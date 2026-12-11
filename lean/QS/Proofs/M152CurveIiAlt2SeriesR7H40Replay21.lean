@@ -48,7 +48,19 @@ theorem s2088 : segment QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.
   segment_check _ _ _ _ _ _ _ (by decide +kernel)
 
 theorem block : segment QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR7H40.cert.source 2016 81 (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay20.w2016) = some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2097 :=
-  (joinSegments (joinSegments s2016 (joinSegments s2028 s2040)) (joinSegments (joinSegments s2052 s2064) (joinSegments s2076 s2088)))
+  (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR7H40.cert.source 2016 36 45 (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay20.w2016) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2052) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2097)
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR7H40.cert.source 2016 12 24 (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay20.w2016) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2028) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2052)
+    s2016
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR7H40.cert.source 2028 12 12 (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2028) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2040) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2052)
+    s2028
+    s2040))
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR7H40.cert.source 2052 24 21 (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2052) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2076) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2097)
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR7H40.cert.source 2052 12 12 (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2052) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2064) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2076)
+    s2052
+    s2064)
+    (@joinSegments QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR7H40.cert.source 2076 12 9 (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2076) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2088) (some QS.Cert.Data.M152CurveIiAlt2SeriesR7H40Replay21.w2097)
+    s2076
+    s2088)))
 
 end
 

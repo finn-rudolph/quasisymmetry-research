@@ -42,7 +42,15 @@ theorem s2040 : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContex
   prefixSegment_check QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPrefixes.plan _ _ _ _ _ (by decide +kernel)
 
 theorem block : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR5H22.cert.result 2000 44 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay24.w2000) = some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2044 :=
-  (joinSegments (joinSegments s2000 s2010) (joinSegments s2020 (joinSegments s2030 s2040)))
+  (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR5H22.cert.result 2000 20 24 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay24.w2000) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2020) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2044)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR5H22.cert.result 2000 10 10 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay24.w2000) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2010) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2020)
+    s2000
+    s2010)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR5H22.cert.result 2020 10 14 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2020) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2030) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2044)
+    s2020
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR5H22.cert.result 2030 10 4 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2030) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2040) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Replay25.w2044)
+    s2030
+    s2040)))
 
 end
 

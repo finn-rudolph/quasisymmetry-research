@@ -303,10 +303,16 @@ def source_name(base,row):
     return f"QS.Cert.Data.M155Clearing{row}.cert.{attr}"
 
 
-def binary(names):
-    if len(names)==1:return names[0]
-    mid=len(names)//2
-    return f"(joinSegments {binary(names[:mid])} {binary(names[mid:])})"
+def binary(parts,ctx,images,poly):
+    if len(parts)==1:
+        return parts[0][0]
+    mid=len(parts)//2
+    left,right=parts[:mid],parts[mid:]
+    start,split=left[0][1],right[0][1]
+    end=right[-1][2]
+    return (f"(@joinSegments {ctx} {images} {poly} {start} {split-start} {end-split} "
+            f"{left[0][3]} {right[0][3]} {right[-1][4]}\n    "
+            +binary(left,ctx,images,poly)+"\n    "+binary(right,ctx,images,poly)+")")
 
 
 def chunks(writer,base,row,chunk=12,per=8):
@@ -320,6 +326,7 @@ def chunks(writer,base,row,chunk=12,per=8):
     plan="QS.Cert.Place."+base+"ReplayPrefixes.plan"
     poly=source_name(base,row)
     groups=[]
+    blocks=[]
     before=None
     while pos<length:
         group=rowmod+"Replay"+str(len(groups))
@@ -343,22 +350,23 @@ def chunks(writer,base,row,chunk=12,per=8):
                           f"set_option maxHeartbeats 8000000 in\n"
                           f"theorem {name} : segment {ctx} {xp} {poly} {pos} {n} {acc} = some {after} :=\n"
                           f"  {check} (by decide +kernel)")
-            steps.append(name)
+            steps.append((name,pos,pos+n,acc,f"(some {after})"))
             before=after
             pos+=n
         acc=f"({ctx}.eval (.coeff .zero))" if prev is None else f"(some {prev})"
         proofs.extend([f"theorem block : segment {ctx} {xp} {poly} {start} {pos-start} {acc} = some {before} :=\n  "
-                       +binary(steps),"end"])
+                       +binary(steps,ctx,xp,poly),"end"])
         writer.write("Data",group,imps,data,native=True)
         writer.write("Proofs",group,["QS.Data."+group,"QS.Proofs."+(parent if base==M152 else base+"ReplayPrefixes")],proofs)
         groups.append(group)
+        blocks.append(("QS.Cert.Place."+group+".block",start,pos,acc,f"(some {before})"))
     accept=rowmod+"Replay"
     cert=f"QS.Cert.Data.{rowmod}.cert"
     body=["-- The frozen residual expands a left-associated expression with thousands of nodes.",
           "set_option maxRecDepth 32000 in\n"+f"theorem accepted : checkSeries .curve {cert} = true := by\n"
           f"  apply acceptSegments {cert} {ctx} {xp} {poly} {length} {before}\n"
           f"    QS.Cert.Place.{base}ReplayContext.prepared rfl (by decide +kernel)\n"
-          f"    {binary(['QS.Cert.Place.'+g+'.block' for g in groups])}\n  decide +kernel"]
+          f"    {binary(blocks,ctx,xp,poly)}\n  decide +kernel"]
     writer.write("Proofs",accept,["QS.Proofs."+g for g in groups],body)
 
 

@@ -14,3 +14,8 @@
 - curve_rows: job 32606844 (32 cores, 380 GB, 2 h 40, `LEAN_NUM_THREADS=20`) in a second cluster worktree at 476eea8, with the build cache of the first. The whole build log is kept. I copy the built modules into your worktree when it ends.
 - series_profile so far (De all phases, R3H04 still running): import 21 s / 0.8 GB, speed 19 s / 0.8 GB, expected 12 s / 0.8 GB, comparison 12 s / 0.9 GB, chart_u 16 s / 1.1 GB, chart_e 101 s / 12.1 GB, structure 391 s / 44.0 GB, computed 551 s / 60.9 GB. R3H04: chart_e 107 s / 12.1 GB, the small phases alike.
 - X118/full_check5 so far: 60 failures, 55 `(kernel) deterministic timeout` and 5 `(kernel) deep recursion detected`; series of M152CurveIi{Full,Alt2} (9 each), M155Alt1R2SqrtFinite{W0p1,W0m1} (9 each), W2ne1 (8), M155Alt1R43SqrtFinite (6), M155Alt1R2Finite (5), M155Alt1R1Finite (5), others. The full list follows when it ends.
+
+## 11 Dec 02:10 (orchestrator)
+
+- finite_rows, sqrt_plus, sqrt_minus: jobs 32608200, 32608201, 32608202 (32 cores, 380 GB, 2 h 40 each), each in its own cluster worktree at 8af2eac with the X118 data cache; whole build logs kept. Results and built modules here when each ends.
+- curve_rows (32606844) keeps its checkout at 476eea8. Its eight final Replay modules at your newer commit: say which commit when it ends.

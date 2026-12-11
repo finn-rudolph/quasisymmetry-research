@@ -57,7 +57,21 @@ theorem s140 : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContex
   prefixSegment_check QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPrefixes.plan _ _ _ _ _ (by decide +kernel)
 
 theorem block : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 0 160 (QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx.eval (.coeff .zero)) = some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w160 :=
-  (joinSegments (joinSegments (joinSegments s0 s20) (joinSegments s40 s60)) (joinSegments (joinSegments s80 s100) (joinSegments s120 s140)))
+  (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 0 80 80 (QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w80) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w160)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 0 40 40 (QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w40) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w80)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 0 20 20 (QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w20) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w40)
+    s0
+    s20)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 40 20 20 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w40) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w60) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w80)
+    s40
+    s60))
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 80 40 40 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w80) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w120) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w160)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 80 20 20 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w80) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w100) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w120)
+    s80
+    s100)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR3H04.cert.result 120 20 20 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w120) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w140) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Replay0.w160)
+    s120
+    s140)))
 
 end
 

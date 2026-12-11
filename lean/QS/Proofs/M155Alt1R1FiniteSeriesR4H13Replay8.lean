@@ -37,7 +37,13 @@ theorem s2144 : segment QS.Cert.Place.M155Alt1R1FiniteSeriesReplayContext.ctx QS
   prefixSegment_check QS.Cert.Place.M155Alt1R1FiniteSeriesReplayPrefixes.plan _ _ _ _ _ (by decide +kernel)
 
 theorem block : segment QS.Cert.Place.M155Alt1R1FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R1FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR4H13.cert.result 2048 103 (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay7.w2048) = some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2151 :=
-  (joinSegments (joinSegments s2048 s2080) (joinSegments s2112 s2144))
+  (@joinSegments QS.Cert.Place.M155Alt1R1FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R1FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR4H13.cert.result 2048 64 39 (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay7.w2048) (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2112) (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2151)
+    (@joinSegments QS.Cert.Place.M155Alt1R1FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R1FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR4H13.cert.result 2048 32 32 (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay7.w2048) (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2080) (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2112)
+    s2048
+    s2080)
+    (@joinSegments QS.Cert.Place.M155Alt1R1FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R1FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR4H13.cert.result 2112 32 7 (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2112) (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2144) (some QS.Cert.Data.M155Alt1R1FiniteSeriesR4H13Replay8.w2151)
+    s2112
+    s2144))
 
 end
 

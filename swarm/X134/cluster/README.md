@@ -41,3 +41,7 @@ These scripts also log the version in the running worktree. Return early failure
 ## finite_source
 
 For finite_rows, sqrt_plus, and sqrt_minus use **bbdc45e** (the three source trees are identical except the comment explaining maxHeartbeats has moved up one line in prefix proofs, as required by lean/check.py). If already submitted, replace only prefix-proof sources before their expensive row checks. No additional allocation requested. All 1,962 new/changed Lean source files pass the project's forbidden-construct scan at this commit. A real ten-monomial W0p1 W11 transition passed locally with exactly the three allowed axioms.
+
+## explicit_joins
+
+For the M152 and M155 row builds the final block composition must specify the start, both lengths, and the intermediate windows. Otherwise the elaborator unfolds the raw arithmetic to infer the arguments, then can hit its default whnf limit. Both groups of W0p1 W11 passed all individual kernel decisions but failed only on this composition. The new version changes the composition lines of the group and final proof files, leaving every individual reduction, every chart/power proof and all data files intact. Use the new sources for all four row builds, preferably in their existing allocations using their caches. If a build is already making progress, retain that cache. The update only affects generated Proofs/*Replay[0-9].lean and final row Replay files, not prefix proofs. The final lake build should use the new checkout at the exact stated revision. No extra allocation is needed for this update.

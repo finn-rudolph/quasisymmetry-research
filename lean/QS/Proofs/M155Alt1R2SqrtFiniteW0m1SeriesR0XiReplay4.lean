@@ -27,7 +27,9 @@ theorem s330 : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext
   prefixSegment_check QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPrefixes.plan _ _ _ _ _ (by decide +kernel)
 
 theorem block : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.result 320 11 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR0XiReplay3.w320) = some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR0XiReplay4.w331 :=
-  (joinSegments s320 s330)
+  (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.result 320 10 1 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR0XiReplay3.w320) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR0XiReplay4.w330) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR0XiReplay4.w331)
+    s320
+    s330)
 
 end
 

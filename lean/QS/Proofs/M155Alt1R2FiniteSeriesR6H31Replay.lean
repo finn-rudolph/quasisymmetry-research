@@ -22,7 +22,21 @@ set_option maxRecDepth 32000 in
 theorem accepted : checkSeries .curve QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31.cert = true := by
   apply acceptSegments QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31.cert QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 2019 QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay7.w2019
     QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.prepared rfl (by decide +kernel)
-    (joinSegments (joinSegments (joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay0.block QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay1.block) (joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay2.block QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay3.block)) (joinSegments (joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay4.block QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay5.block) (joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.block QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay7.block)))
+    (@joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 0 1024 995 (QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay3.w1024) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay7.w2019)
+    (@joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 0 512 512 (QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay1.w512) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay3.w1024)
+    (@joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 0 256 256 (QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay0.w256) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay1.w512)
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay0.block
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay1.block)
+    (@joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 512 256 256 (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay1.w512) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay2.w768) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay3.w1024)
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay2.block
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay3.block))
+    (@joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 1024 512 483 (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay3.w1024) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay5.w1536) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay7.w2019)
+    (@joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 1024 256 256 (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay3.w1024) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay4.w1280) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay5.w1536)
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay4.block
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay5.block)
+    (@joinSegments QS.Cert.Place.M155Alt1R2FiniteSeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2FiniteSeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.result 1536 256 227 (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay5.w1536) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay6.w1792) (some QS.Cert.Data.M155Alt1R2FiniteSeriesR6H31Replay7.w2019)
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay6.block
+    QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay7.block)))
   decide +kernel
 
 end QS.Cert.Place.M155Alt1R2FiniteSeriesR6H31Replay

@@ -17,7 +17,11 @@ set_option maxRecDepth 32000 in
 theorem accepted : checkSeries .curve QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0Xi.cert = true := by
   apply acceptSegments QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0Xi.cert QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.result 331 QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay2.w331
     QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.prepared rfl (by decide +kernel)
-    (joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay0.block (joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay1.block QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay2.block))
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.result 0 160 171 (QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx.eval (.coeff .zero)) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay0.w160) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay2.w331)
+    QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay0.block
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR0Xi.cert.result 160 160 11 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay0.w160) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay1.w320) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay2.w331)
+    QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay1.block
+    QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay2.block))
   decide +kernel
 
 end QS.Cert.Place.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiReplay

@@ -37,7 +37,13 @@ theorem s830 : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext
   prefixSegment_check QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPrefixes.plan _ _ _ _ _ (by decide +kernel)
 
 theorem block : segment QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR1W12.cert.result 800 40 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay9.w800) = some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w840 :=
-  (joinSegments (joinSegments s800 s810) (joinSegments s820 s830))
+  (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR1W12.cert.result 800 20 20 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay9.w800) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w820) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w840)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR1W12.cert.result 800 10 10 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay9.w800) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w810) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w820)
+    s800
+    s810)
+    (@joinSegments QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayContext.ctx QS.Cert.Place.M155Alt1R2SqrtFiniteW0m1SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR1W12.cert.result 820 10 10 (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w820) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w830) (some QS.Cert.Data.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Replay10.w840)
+    s820
+    s830))
 
 end
 
