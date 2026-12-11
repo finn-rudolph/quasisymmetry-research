@@ -1,13 +1,13 @@
 # X124 · Regular leaves
 
-Both supercritical slope faces are proved. The W₃₀ kernel replay passed on the cluster and its proof is in the project module. The four sharp even polar remainders now reduce to two outstanding explicit integer-polynomial checks. Only seven unit-amplitude harmonic rows remain in the other polar transfer. No mathematical GAP was found and no frozen statement change is proposed.
+The frozen `RegularSlope` and `RegularSubwall` proofs are complete in source. All three large numerical checks passed in the Lean kernel on the cluster, and the project modules contain those proofs. The bounded-centre statement retains six admissions. The moving-wall statement retains three. No mathematical GAP was found and no frozen statement change is proposed.
 
 | Frozen statement | Lean status | Remaining local obligations |
 | --- | --- | --- |
 | `RegularSlope` | Proved in source | None |
 | `RegularBoundedCentre` | Proved except for six named lemmas | The six bounded-chart obligations below |
-| `RegularSubwall` | Proved except for two numerical lemmas | `W31Division`, `H04Division` |
-| `RegularWallMoving` | Proved except for five named lemmas | The two numerical lemmas, `unit_harmonic_remainder`, `moving_amplitude_eliminants`, `wall_normal_rows` |
+| `RegularSubwall` | Proved in source | None |
+| `RegularWallMoving` | Proved except for three named lemmas | `unit_harmonic_remainder`, `moving_amplitude_eliminants`, `wall_normal_rows` |
 
 ## Shared raw-row dictionary
 
@@ -29,7 +29,7 @@ On the chart ν(tz²) < 0 put A = tz and r = 1/(tz²). A is integral and r has s
 - `slope_trace_face` is proved. After factoring t¹⁶z³ from the expanded W₁₁ numerator, twice the constant coefficient in r is the source trace. The kernel checks every term of the remainder.
 - `slope_mixed_face` is proved. After factoring t¹⁷z⁵ from the proposed expanded mixed numerator, its constant coefficient is twice the source mixed expression. The full layer decomposition, integral tail, evaluation at r = 0 and cancellation of 2 in the residue field are kernel-checked. The cluster-checked equality identifies that expanded numerator with the raw combination W₁₂ + tW₂₁, using raw numerators before division by their common denominator 8.
 
-**MEMORY: CLUSTER CHECK ceaabbd.** The standalone module below checks exactly the missing Boolean identity by kernel reduction and imports only the checker and generated data. The single-module local run returned wrapper exit 3 after Lean was killed with exit 137 under the 3 GB share. The orchestrator reports a successful standalone kernel replay in job 32575650, exit 0 in two minutes with 5.1 GB peak memory. The source proof is committed in `QS/Proofs/FrenetW30Check.lean` at `b89720f`. The generator multiplies out the candidate certificate in exact arithmetic. All terms cancel across 1,980 raw terms, 809 expanded terms and 13,680 cofactor terms. The replay also checks the frozen checker’s digitwise carry bounds. The Python replay is internal evidence. An audit using the updated cluster-built module is pending. [Numerical obligation](../../lean/QS/Proofs/FrenetW30Check.lean) · [Standalone kernel replay](W30Division.lean) · [Generator and exact replay](../../lean/gen/frenet_expansion.py)
+**MEMORY: CLUSTER CHECK ceaabbd.** The standalone module below checks the W₃₀ Boolean identity by kernel reduction and imports only the checker and generated data. The single-module local run returned wrapper exit 3 after Lean was killed with exit 137 under the 3 GB share. The orchestrator reports a successful standalone kernel replay in job 32575650, exit 0 in two minutes with 5.1 GB peak memory. The source proof is committed in `QS/Proofs/FrenetW30Check.lean` at `b89720f`. The generator multiplies out the candidate certificate in exact arithmetic. All terms cancel across 1,980 raw terms, 809 expanded terms and 13,680 cofactor terms. The replay also checks the frozen checker’s digitwise carry bounds. The Python replay is internal evidence. An audit using the updated cluster-built module is pending. [Numerical obligation](../../lean/QS/Proofs/FrenetW30Check.lean) · [Standalone kernel replay](W30Division.lean) · [Generator and exact replay](../../lean/gen/frenet_expansion.py)
 
 ```sh
 # From the checkout root, with the project toolchain available on the cluster.
@@ -38,7 +38,7 @@ lake build QS.Lib.FrenetExpansionRows QS.Data.FrenetW30Expansion
 lake lean ../swarm/X124/W30Division.lean
 ```
 
-The cluster build of the project module must be installed for the final local audit because the kernel replay exceeds the local memory share.
+The standalone replay and the project module use the same `by decide +kernel` proof.
 
 ## Subwall and wall remainders
 
@@ -53,7 +53,7 @@ H₄₀ = 4F₄ + 6B H₃₀ + (48B − 15B²) C₃ + 24B W₃₀ + (24B² − 2
 
 Each odd row has a multiplying B, so its s remainder contributes at order Bs. Lean constructs the witnesses in the valuation ring, without assuming B is a unit. The `RegularSubwall` proof now uses the even and two odd field rows directly and has no dependency on the seven unit-wall harmonic faces. [Harmonic identities and remainder witnesses](../../lean/QS/Proofs/FrenetHarmonicLayer.lean) · [Transfer to the original polar jet](../../lean/QS/Proofs/RegularPolarFaces.lean)
 
-**MEMORY: CLUSTER CHECK 64eedf4.** `W31Division` identifies the 729-term raw difference expansion with 13,447 cofactor terms. `H04Division` identifies the 3,971-term quartic expansion with 27,679 cofactor terms. The generator multiplies out both of these identities exactly and checks the carry bounds. The H₀₃ expansion is kernel-checked locally, with 693 expanded terms and 3,365 cofactor terms. [W₃₁ kernel replay](W31Division.lean) · [H₀₄ kernel replay](H04Division.lean)
+**MEMORY: CLUSTER CHECK 64eedf4.** `W31Division` identifies the 729-term raw difference expansion with 13,447 cofactor terms. `H04Division` identifies the 3,971-term quartic expansion with 27,679 cofactor terms. Job 32577302 verified both replays with exit 0. W₃₁ took 1 minute 12 seconds at 5.0 GB peak. H₀₄ took 2 minutes 9 seconds at 10.1 GB peak. The project proofs are in commit `817c279`. The generator also multiplies out both identities exactly and checks the carry bounds. The H₀₃ expansion is kernel-checked locally, with 693 expanded terms and 3,365 cofactor terms. [W₃₁ kernel replay](W31Division.lean) · [H₀₄ kernel replay](H04Division.lean)
 
 ## Other open named lemmas
 
@@ -73,7 +73,7 @@ The seven harmonic faces occur only in the moving-wall proof. The six bounded-ce
 
 ## Verification and handoff
 
-The full audit of the slope changes passed, including frozen hashes and 13,167 declarations. The expanded polar proof and the full `RegularSubwall` target build on the local share. A new audit is running.
+The full audit of the polar proofs passed on `0ece68c`, including the frozen hashes and 13,898 declarations. It reported precisely the three subsequent cluster-verified checks for `RegularSubwall`. The final audit is pending delivery of the matching compiled modules.
 
 The raw dictionary is commit `2af81d9`. The field expansions and residue proofs are commit `ceaabbd`. The data register gives the generator commands and output hashes. Each generated file is below 2 MB. Across the new data the coefficient lint found zero coefficients of magnitude at least 2⁶⁴. The largest low-64-bit class of packed codes contains 4,818 distinct codes in a quartic H₀₄ cofactor file. [Data register](../../lean/STATEMENTS.md) · [Lint output](lint64.txt)
 
