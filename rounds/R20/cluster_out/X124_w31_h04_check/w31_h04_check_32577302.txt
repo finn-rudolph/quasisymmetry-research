@@ -1,0 +1,29 @@
+cluster_out.py copy of job 32577302 (request X124/w31_h04_check), 12-10 20:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32577302|X124-w31_h04_check|mit_preemptable|COMPLETED|0:0|00:04:14|04:00:00|2026-12-10T20:18:41|2026-12-10T20:22:55|0|node2809|4|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X124/w31_h04_check/slurm-%j.out
+32577302.batch|batch||COMPLETED|0:0|00:04:14||2026-12-10T20:18:41|2026-12-10T20:22:55||node2809|4||12021252K||
+32577302.extern|extern||COMPLETED|0:0|00:04:25||2026-12-10T20:18:41|2026-12-10T20:23:06||node2809|4||||
+
+== Slurm log slurm-32577302.out (2000 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X124/w31_h04_check/slurm-32577302.out
+host node2809 job 32577302 restart 0 start 2026-12-10T20:18:46-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X124/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X124 commit $(git rev-parse HEAD) (expected 64eedf4)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build QS.Lib.FrenetExpansionRows QS.Data.FrenetW31Expansion QS.Data.JetRowsH04 QS.Data.FrenetH04Expansion 2>&1 | tail -3; echo "deps exit ${PIPESTATUS[0]}"; export LEAN_NUM_THREADS=1; d=$(mktemp -d); for f in W31 H04; do ( echo "start ${f}DivisionReplay $(date -Is)" > $d/$f.log; /usr/bin/time -v lake env lean ../swarm/X124/${f}Division.lean >> $d/$f.log 2>&1; echo $? > $d/$f.rc ) & done; wait; r=0; for f in W31 H04; do echo "=== ${f}DivisionReplay (swarm/X124/${f}Division.lean)"; grep -E "^start|Maximum resident|Elapsed|error|sorry|warning" $d/$f.log; echo "exit ${f}DivisionReplay $(cat $d/$f.rc)"; [ "$(cat $d/$f.rc)" = 0 ] || r=1; done; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2809: 4 CPUs are second threads of a core already in the allocation: workers beyond 4 share cores (sbatch --hint=nomultithread asks for whole cores)
+X124 commit 64eedf46ac3133bc51496a2c6496e7ec1efaa397 (expected 64eedf4)
+✔ [7050/7053] Built QS.Data.FrenetW31Expansion (4.9s)
+✔ [7052/7053] Built QS.Data.FrenetH04Expansion (7.7s)
+Build completed successfully (7053 jobs).
+deps exit 0
+=== W31DivisionReplay (swarm/X124/W31Division.lean)
+start W31DivisionReplay 2026-12-10T20:20:21-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:12.03
+	Maximum resident set size (kbytes): 4994748
+exit W31DivisionReplay 0
+=== H04DivisionReplay (swarm/X124/H04Division.lean)
+start H04DivisionReplay 2026-12-10T20:20:21-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:08.59
+	Maximum resident set size (kbytes): 10099560
+exit H04DivisionReplay 0
+rc=0 end 2026-12-10T20:22:30-05:00
+
