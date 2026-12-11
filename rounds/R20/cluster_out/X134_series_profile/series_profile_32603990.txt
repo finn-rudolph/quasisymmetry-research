@@ -1,0 +1,48 @@
+cluster_out.py copy of job 32603990 (request X134/series_profile), 12-11 03:18 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32603990|X134-series_profile|mit_preemptable|OUT_OF_MEMORY|0:125|01:48:00|02:00:00|2026-12-11T01:17:23|2026-12-11T03:05:23|0|node1634|2|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/series_profile/slurm-%j.out
+32603990.batch|batch||OUT_OF_MEMORY|0:125|01:48:00||2026-12-11T01:17:23|2026-12-11T03:05:23||node1634|2||268436136K||
+32603990.extern|extern||COMPLETED|0:0|01:48:04||2026-12-11T01:17:23|2026-12-11T03:05:27||node1634|2||||
+
+== Slurm log slurm-32603990.out (2620 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/series_profile/slurm-32603990.out
+host node1634 job 32603990 restart 0 start 2026-12-11T01:17:25-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected b440f04)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries QS.Data.M152CurveIiAlt2SeriesDe QS.Data.M152CurveIiAlt2SeriesR3H04 >/dev/null || { echo DEPENDENCIES_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; for row in De R3H04; do ( for phase in import speed expected comparison chart_u chart_e structure computed; do bash ../swarm/X134/cluster/profile.sh "$row" "$phase" > "profile_${row}_${phase}.log" 2>&1; done ) & done; wait; for f in profile_*.log; do echo "== $f"; grep -E "elapsed=|error" $f | head -5; done; mkdir -p ../../out/X134/series_profile/logs && cp profile_*.log ../../out/X134/series_profile/logs/
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1634: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit b440f04052c4985b77b9a8dfdbbbdb09ee6bf727 (expected b440f04)
+== profile_De_chart_e.log
+De chart_e elapsed=101.33 rss_kib=12125420 exit=0
+== profile_De_chart_u.log
+De chart_u elapsed=15.61 rss_kib=1129436 exit=0
+== profile_De_comparison.log
+De comparison elapsed=11.96 rss_kib=916632 exit=0
+== profile_De_computed.log
+De computed elapsed=551.23 rss_kib=60863668 exit=0
+== profile_De_expected.log
+De expected elapsed=12.09 rss_kib=847312 exit=0
+== profile_De_import.log
+De import elapsed=21.42 rss_kib=814552 exit=0
+== profile_De_speed.log
+De speed elapsed=19.35 rss_kib=845472 exit=0
+== profile_De_structure.log
+De structure elapsed=391.44 rss_kib=43975008 exit=0
+== profile_R3H04_chart_e.log
+R3H04 chart_e elapsed=107.43 rss_kib=12128608 exit=0
+== profile_R3H04_chart_u.log
+R3H04 chart_u elapsed=15.20 rss_kib=1130588 exit=0
+== profile_R3H04_comparison.log
+R3H04 comparison elapsed=13.87 rss_kib=1109728 exit=0
+== profile_R3H04_computed.log
+R3H04 computed elapsed=3534.12 rss_kib=267816404 exit=137
+== profile_R3H04_expected.log
+R3H04 expected elapsed=16.73 rss_kib=934852 exit=0
+== profile_R3H04_import.log
+R3H04 import elapsed=23.36 rss_kib=815428 exit=0
+== profile_R3H04_speed.log
+R3H04 speed elapsed=15.19 rss_kib=852628 exit=0
+== profile_R3H04_structure.log
+R3H04 structure elapsed=2716.50 rss_kib=267793964 exit=137
+rc=0 end 2026-12-11T03:05:21-05:00
+[2026-12-11T03:05:21.620] error: Detected 2 oom_kill events in StepId=32603990.batch. Some of the step tasks have been OOM Killed.
+

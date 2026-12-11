@@ -1,0 +1,16 @@
+De chart_e elapsed=101.33 rss_kib=12125420 exit=0
+De chart_u elapsed=15.61 rss_kib=1129436 exit=0
+De comparison elapsed=11.96 rss_kib=916632 exit=0
+De computed elapsed=551.23 rss_kib=60863668 exit=0
+De expected elapsed=12.09 rss_kib=847312 exit=0
+De import elapsed=21.42 rss_kib=814552 exit=0
+De speed elapsed=19.35 rss_kib=845472 exit=0
+De structure elapsed=391.44 rss_kib=43975008 exit=0
+R3H04 chart_e elapsed=107.43 rss_kib=12128608 exit=0
+R3H04 chart_u elapsed=15.20 rss_kib=1130588 exit=0
+R3H04 comparison elapsed=13.87 rss_kib=1109728 exit=0
+R3H04 computed elapsed=3534.12 rss_kib=267816404 exit=137
+R3H04 expected elapsed=16.73 rss_kib=934852 exit=0
+R3H04 import elapsed=23.36 rss_kib=815428 exit=0
+R3H04 speed elapsed=15.19 rss_kib=852628 exit=0
+R3H04 structure elapsed=2716.50 rss_kib=267793964 exit=137
