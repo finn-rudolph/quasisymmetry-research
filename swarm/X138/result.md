@@ -1,6 +1,6 @@
 # X138 · NineRowsGenericFibre
 
-The proof of the frozen statement `QS.NineRowsGenericFibre` is complete in source at `637b618`. The lane has no remaining `sorry` or `admit`. The kernel checked all 38 numerical comparison statements on the cluster and checked the final deduction from those exact statements locally. The whole-project check on the integrated commit is cluster job `32663958`. Its result is pending.
+The proof of the frozen statement `QS.NineRowsGenericFibre` is complete in source at `637b618`. The lane has no remaining `sorry` or `admit`. The kernel checked all 38 numerical comparison statements on the cluster and checked the final deduction from those exact statements locally. The whole-project check on the integrated commit is cluster job `32663958`. No pass or failure had been reported by the 15:28 lane handoff.
 
 ## Collision proof
 

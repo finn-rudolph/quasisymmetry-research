@@ -1,4 +1,4 @@
-STATUS 14:36 | now: complete proof at 637b618, lean/check.sh cluster job 32663958 pending | since last: orchestrator accepted the final check request (300 GB, 4 h) | next: record its result if available before the lane cutoff
+STATUS 15:28 | now: finished; complete proof at 637b618, whole-project check job 32663958 | since last: monitored the inbox to the handoff; no project-check outcome reported | next: orchestrator reports job 32663958
 
 Plan for NineRowsGenericFibre, following M165 Theorem 1.
 
@@ -59,3 +59,5 @@ Final check at 36dbf4f, with the same lean/ contents as the final reporting comm
 14:33. The source-filter count includes the seven restored modules. The check_collision_assembly.py harness passed from the final sources. The helper checks the entire deduction of the frozen statement, assuming precisely the types of the 38 individually checked cluster leaves. The axiom reports for this implication, rowCoefficientCheck and quadraticCheck are all [propext, Classical.choice, Quot.sound]. No local build of the six numerical modules was attempted after the orchestrator retained their old artifacts. The new result.md records the proof and the pending project check.
 
 14:36. INBOX confirms job 32663958 for the whole project on the complete commit, pending at submission. The six numerical modules take about two hours at eight threads, followed by the axiom audit. result.md records the job number.
+
+End, 15:28. The 14:36 job submission remains the latest inbox entry. The final source tree is identical to the Lean tree submitted at 637b618. All local runs ended, and result.md records the remaining project-wide verification.
