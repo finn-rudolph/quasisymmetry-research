@@ -82,3 +82,11 @@ Including their preceding dependencies: 81.33 s, 1,222,360 KiB, 1,523 jobs, exit
 The project hash audit counted 865 frozen files, 1,428 draft hashes, and 3,049
 changed Lean sources. Hash lint on 16 corrected R3H04/R7H40 proposal windows found
 2,679 distinct packed literals, 2,675 low words, largest class 2, no even literals.
+
+The late Alt3 proposals compiled through the final accumulator for all nine rows.
+The final checker comparisons and chart expression shapes, conditional only on the
+segment equality, passed on all nine, in 1.00–3.23 seconds each. These tests do not
+count as full acceptances; the cluster interval modules supply the segment equalities.
+Reproduce with swarm/X134/cluster/alt3_guards.py. The original public build stopped
+at the 6 GiB aggregate workstation cap during the shared Alt3 prefix table; groups
+0 through 8 and the complete chart powers passed locally before that stop.
