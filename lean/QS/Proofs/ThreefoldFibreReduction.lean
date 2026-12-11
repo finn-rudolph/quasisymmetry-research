@@ -4,7 +4,7 @@ public import QS.Proofs.ThreefoldFibreAxis
 public import QS.Proofs.ThreefoldFibreBoundary
 public import QS.Lib.ThreefoldFibreAffinePole
 public import QS.Lib.ThreefoldFibreRegular
-public import QS.Lib.ThreefoldFibreAntidiagonal
+public import QS.Lib.ThreefoldFibreAntidiagonalPole
 import Mathlib.Algebra.CharP.Algebra
 
 /-! M148 Props. 2, 4–6. The valuation-theoretic and certificate deductions
@@ -17,18 +17,6 @@ open Cert Cert.Data
 noncomputable section
 variable {I : Ideal ChartRing} [I.IsPrime]
 
-/-- M148 Lemma 2 and M160 §3. On the antidiagonal, m is quadratic and s
-is affine in a. At their leading coefficients E₃ gives the combination
-of T₃ and T₅ with denominators cleared. -/
-theorem antidiagonal_weighted_input (k : Constants ℂ) (hk : k.dl*k.hF ≠ 0)
-    (hs : IsDStable k I) (hr : nineRowIdeal k ≤ I) (ht : ¬ ConstMod I (coord .t))
-    (hb : Algebra.trdeg ℂ (positionField I) = 2)
-    (P : InfinityPlace I) (hP : ConicCentre P 1 (-1)) :
-    ∃ x : ℕ → positionField I, x 1 ≠ 0 ∧ x 4 = positionParam I 0 ∧
-      x 6 = positionParam I 1 ∧ x 8 = positionParam I 2 ∧
-      (x 4)^2 * eval x M152StaticM148Prop2WeightsT5.cert.form.num =
-        eval x M152StaticM148Prop2WeightsT3.cert.form.num := sorry
-
 theorem all_poles_in_a_chart (hv : VelocityBoundary) (k : Constants ℂ) (hk : k.dl*k.hF ≠ 0)
     (hs : IsDStable k I) (hr : nineRowIdeal k ≤ I) (ht : ¬ ConstMod I (coord .t))
     (hb : Algebra.trdeg ℂ (positionField I) = 2)
@@ -36,11 +24,8 @@ theorem all_poles_in_a_chart (hv : VelocityBoundary) (k : Constants ℂ) (hk : k
     P.InAChart := by
   by_contra hn
   rcases conic_centres hv k hs hr ht hb hdim P hn with h | h | h
-  · obtain ⟨x,hm,h4,h6,h8,H⟩ := antidiagonal_weighted_input k hk hs hr ht hb P h
-    letI : CharZero (positionField I) := Algebra.charZero_of_charZero ℂ _
-    have hp (j) : positionParam I j ≠ 0 := fun he => positionImage_ne_zero I j (congrArg Subtype.val he)
-    have hz := antidiagonal_sum_zero x hm (h4 ▸ hp 0) (h6 ▸ hp 1) (h8 ▸ hp 2) H
-    exact antidiagonal_sum_ne_zero P h (by simpa only [h6,h8] using hz)
+  · exact antidiagonal_pole_excluded k hk hs
+      (hr (Ideal.subset_span (show chargedRow k 0 ∈ Set.range (chargedRow k) from ⟨0,rfl⟩))) ht hb P h
   · exact axis_centre_excluded hv k hk hs hr ht hb hdim P false h
   · exact axis_centre_excluded hv k hk hs hr ht hb hdim P true h
 

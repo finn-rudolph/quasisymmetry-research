@@ -42,9 +42,11 @@ variable {I : Ideal ChartRing} [I.IsPrime]
 set_option maxHeartbeats 1100000 in
 /-- The coefficients lie in the position field itself. No finite extension
 or choice of a valuation is needed for the quadratic parametrization. -/
-theorem quadratic_difference (k : Constants ℂ) (hk : k.dl ≠ 0) (hs : IsDStable k I)
+theorem quadratic_normal_form (k : Constants ℂ) (hk : k.dl ≠ 0) (hs : IsDStable k I)
     (ht : ¬ ConstMod I (coord .t)) (hb : Algebra.trdeg ℂ (positionField I) = 2)
     (hp : IsAlgebraic (TimeField I) (positionParam I 1*positionParam I 2)) :
+    (∃ s₁ s₀ : positionField I, planeVelocity I 1+planeVelocity I 2 =
+      (s₁ : FunctionField I)*planeVelocity I 0+s₀) ∧
     ∃ q₂ q₁ q₀ : positionField I, planeVelocity I 1-planeVelocity I 2 =
       (q₂ : FunctionField I)*(planeVelocity I 0)^2+q₁*planeVelocity I 0+q₀ := by
   let B := positionField I
@@ -125,6 +127,11 @@ theorem quadratic_difference (k : Constants ℂ) (hk : k.dl ≠ 0) (hs : IsDStab
   let q₀ := r.equation 0 0
   let q₁ := (r.equation 1 0-r.equation (-1) 0)/2
   let q₂ := (r.equation 1 0+r.equation (-1) 0)/2-q₀
+  refine ⟨⟨-2*(l : B),(l : B)*timeOffset k I,?_⟩,?_⟩
+  · change u+v = f (-2*(l:B))*a+f ((l:B)*timeOffset k I)
+    rw [hsum,map_mul,map_mul,map_neg,map_ofNat]
+    change f (l:B)*(2*(z.c+z.d-a)-z.dl*z.t) = -2*f (l:B)*a+f (l:B)*(2*(z.c+z.d)-z.dl*z.t)
+    ring
   refine ⟨-q₂/r.coefficient,-q₁/r.coefficient,-q₀/r.coefficient,?_⟩
   change u-v = f (-q₂/r.coefficient)*a^2+f (-q₁/r.coefficient)*a+f (-q₀/r.coefficient)
   simp only [map_div₀,map_neg]
@@ -134,6 +141,13 @@ theorem quadratic_difference (k : Constants ℂ) (hk : k.dl ≠ 0) (hs : IsDStab
   dsimp only [q₂,q₁,q₀]
   simp only [map_div₀,map_sub,map_add,map_ofNat]
   linear_combination hzero
+
+theorem quadratic_difference (k : Constants ℂ) (hk : k.dl ≠ 0) (hs : IsDStable k I)
+    (ht : ¬ ConstMod I (coord .t)) (hb : Algebra.trdeg ℂ (positionField I) = 2)
+    (hp : IsAlgebraic (TimeField I) (positionParam I 1*positionParam I 2)) :
+    ∃ q₂ q₁ q₀ : positionField I, planeVelocity I 1-planeVelocity I 2 =
+      (q₂ : FunctionField I)*(planeVelocity I 0)^2+q₁*planeVelocity I 0+q₀ :=
+  (quadratic_normal_form k hk hs ht hb hp).2
 
 end
 end QS.ThreefoldFibreProof
