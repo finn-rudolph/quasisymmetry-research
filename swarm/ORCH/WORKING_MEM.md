@@ -119,7 +119,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it; 32574899
   (X123/hierarchy_check at 2fc9d6b, worktree `lean_X123`; 32574133 cancelled, superseded); When each ends: `cluster_out.py`,
-  meaning, results to the lane's INBOX; 32577731 (X124/w30_build at b89720f, worktree `lean_X124b`): then copy its compiled files into X124's worktree build (option (a)). Done: 32575650 (X124/w30_check) PASS, 2:00, 5.1 GB; 32577302 (X124/w31_h04_check) PASS, 5.0 and 10.1 GB; X124 told. X123's 32574899: Hierarchy built (12:19, 10.5 GB), check.sh running; X123 told at 20:24. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
+  meaning, results to the lane's INBOX; 32578636 (X124/frenet_build at 817c279, worktree `lean_X124`; three Frenet check modules; `lean_X124b` unused, remove at the end): then copy its compiled files into X124's worktree build (option (a)). Done: 32575650 (X124/w30_check) PASS, 2:00, 5.1 GB; 32577302 (X124/w31_h04_check) PASS, 5.0 and 10.1 GB; X124 told. X123's 32574899: Hierarchy built (12:19, 10.5 GB), check.sh running; X123 told at 20:24. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
