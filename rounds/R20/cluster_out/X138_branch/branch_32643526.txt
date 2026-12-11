@@ -1,0 +1,18 @@
+cluster_out.py copy of job 32643526 (request X138/branch), 12-11 12:37 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32643526|X138-branch|mit_preemptable|COMPLETED|0:0|00:45:08|01:00:00|2026-12-11T11:51:02|2026-12-11T12:36:10|1|node1414|16|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X138/branch/slurm-%j.out
+32643526.batch|batch||COMPLETED|0:0|00:45:08||2026-12-11T11:51:02|2026-12-11T12:36:10||node1414|16||19998536K||
+32643526.extern|extern||COMPLETED|0:0|00:45:08||2026-12-11T11:51:02|2026-12-11T12:36:10||node1414|16||||
+
+== Slurm log slurm-32643526.out (1431 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X138/branch/slurm-32643526.out
+host node1414 job 32643526 restart 1 start 2026-12-11T11:51:06-05:00 checkout b80152f03: cd ~/orcd/scratch/orch/lean_X138/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X138 commit $(git rev-parse HEAD) (expected 4f832ea)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.NZeroC1Row0Accept QS.Proofs.NZeroC3D135N560Accept QS.Proofs.NZeroVertex123Accept QS.Proofs.EightRowsAreFour >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v lake build QS.Proofs.NineRowsGenericFibreBranchChecks > ../../out/X138/branch/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✔|✖)" ../../out/X138/branch/build_$SLURM_JOB_ID.log | cut -c1-160 | head -80; grep -E "^error" ../../out/X138/branch/build_$SLURM_JOB_ID.log | head -20 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X138/branch/build_$SLURM_JOB_ID.log; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X138 commit 4f832ea320b550bcc441f55b2ddf4e722736e5d0 (expected 4f832ea)
+✔ [8972/8973] Built QS.Proofs.NineRowsGenericFibreBranchChecks (2639s)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 44:15.83
+	Maximum resident set size (kbytes): 18482436
+exit build 0
+rc=0 end 2026-12-11T12:36:09-05:00
+
