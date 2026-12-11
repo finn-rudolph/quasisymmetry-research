@@ -1,5 +1,3 @@
-STATUS 18:57 | now: composing the chart transfer and the frozen conclusion | since last: kernel checked the field-to-row identities, Euler faces and three complete sign trees | next: prove the transfer, then run the project check
+STATUS 19:04 | now: finished, GermCellII proved | since last: closed cross-chart transfer, verified field-only theorem, project check PASS | next: independent proof review
 
-The residuals use X116 REVIEW's polynomial coordinates cu, dv and cdη. The normalized coefficients use the original Laurent parameter and a root of the leading coefficient of t. GermCellLeading.boundary_faces supplies the input for CoverZ.classify and CoverC/D.classify. All these modules build through the lane wrapper with its 3 GB cap.
-
-The certificate orders its keys by (l,p,-2t), while the generated row groups use (l,p,t). The cover generator aligns the witnesses by the actual keys. The kernel rejected the unpermuted comparisons in a development build and accepted the corrected ones. No mathematical gap found.
+Proof commit c2abb6b. See result.md for the theorem, its scope, the checks and reusable lemmas. Both generators reproduce the committed files. The lane sync wrapper cannot write this worktree's Git index inside the sandbox, so the notes and result are committed with the approved Git command.
