@@ -88,14 +88,13 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
-  - X118/full_check 32568606 (cluster worktree `lean_X118`, build cache from `lean_X106`): when it ends,
-    `cluster_out.py X118/full_check 32568606`, meaning; copy the cluster-built proof files into swarm's build at the merge.
   - X118 (D1 continued) ENDED 18:48 (context limit). Light re-review: all faithful (`swarm/X118/REVIEW.md`, 7887f66).
     The user's go (10 Dec 19:20): 665 rows frozen in X118's register (4a48d78, pushed), with the referee's two
     recommendations: the vertex wording "13 relations, 12 distinct" at the next regeneration; E1b (C1 derivative rows
-    tied to the frozen field) in the lane that proves [fa81b4a3], before it uses them. Cluster: 32568606 at 64004e6
-    running; then the follow-up check 32573018 at 4a48d78 in `lean_X118` (dependent job, queued) (only two weighted proofs, a helper and the register
-    changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
+    tied to the frozen field) in the lane that proves [fa81b4a3], before it uses them. Cluster: 32583964
+    (X118/full_check3) at 4a48d78 in `lean_X118`, 32 cores; when it ends, `cluster_out.py X118/full_check3 32583964`,
+    meaning; then merge with the cluster-built files of X118's 256 proof modules (and its data modules) copied into
+    swarm's build (option (a)). K2b and N = 0 start after it.
   - X130 (K4a continued from branch X127: `algebraicCentre_positionPole`) cores 12-15, 3 GB, from 20:35, 4 h, pid 519827.
   - X132 (K4b continued: `RegularBoundedCentre`'s six lemmas) cores 8-11, 3 GB, from 21:08, 4 h, pid 564376.
   - X133 (K4b continued: `RegularWallMoving`'s two lemmas) cores 12-15, 3 GB, from 21:08, 4 h, pid 564378.
@@ -111,7 +110,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it; 32582681
+- Cluster: job 32583964 (X118/full_check3 at 4a48d78, 32 cores, 320 GB, 12 h; replaces 32568606, cancelled after 2 h 50
+  with 215 of 256 proof modules unbuilt, and 32573018); 32582681
   (X125/collision_rows at be2535a, worktree `lean_X125`: the 24 row modules and `CollisionSourceChecks`). When each ends:
   `cluster_out.py`, meaning, results to the lane's INBOX. Done: X124/w30_check, w31_h04_check, frenet_build PASS (the three
   Frenet check modules' compiled files copied into X124's worktree at 20:47; at X124's merge copy them into swarm's build
