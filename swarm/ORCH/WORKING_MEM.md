@@ -108,7 +108,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - The user (10 Dec night): while cluster jobs run, check every 30 min that all runs as intended (session cron job
   b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
-- Cluster: 32616742 (X134/whole_project at b4dd6b8 in the canonical cluster worktree `lean_X134f`; copy its build back to
+- Cluster: 32623163 (X134/whole_project at b4dd6b8 with swarm ea32b8d's check.py in the canonical cluster worktree `lean_X134f`; copy its build back to
   X134's worktree; results to X134's INBOX). The scratch quota (1 TB) filled at 03:55 (two X134 jobs failed with error
   -122). Measured 05:30: all of ~/orcd/scratch holds only 192 GB (out 81 GB, lean_X134e/f 21-22 GB, each older
   lean_X* 3-9 GB), so the limit hit was most likely the number of files: a Lean build cache has about 100,000 files.
