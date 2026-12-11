@@ -1,4 +1,4 @@
-STATUS 20:24 | now: final audit | since last: GermTypeIIFirst proved, bounded log-pole chart kernel-checked, weighted exclusion derived and checked in FLINT | next: record remaining admissions and sync
+STATUS 20:27 | now: finished at context limit | since last: full audit passed, 14,394 declarations, one of three frozen targets proved | next: referee review of logPole_normalized_rows; algebraicCentre_positionPole open
 
 The local log-pole lemma inherited from X111 allowed w = 0 because 0 < ν 0 is true. Its slope source uses w as a nonzero scale. The frozen consumer already has ν w = ↑(-s), so Lean can supply w ≠ 0. I added that hypothesis to the local lemma. This is a mismatch in the reduction, with no change needed to the frozen statement. I have no counterexample to the old lemma.
 

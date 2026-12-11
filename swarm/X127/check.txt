@@ -1,0 +1,13 @@
+== 1. register and hashes
+  243 rows, 200 frozen; 718 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 35
+== 4. axioms (every declaration outside QS/Tests/)
+  14394 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.GermTypeIIFirst.proof                 frozen   proved
+  QS.NoLogPoleTX.proof                     frozen   sorry: QS.logPole_normalized_rows
+  QS.NoSurfaceAlgCentre.proof              frozen   sorry: QS.algebraicCentre_positionPole
+== result
+  PASS
