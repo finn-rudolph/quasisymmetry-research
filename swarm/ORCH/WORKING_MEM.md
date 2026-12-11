@@ -108,8 +108,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - The user (10 Dec night): while cluster jobs run, check every 30 min that all runs as intended (session cron job
   b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
-- Cluster: 32603990 (X134/series_profile) and 32603991 (X134/curve_de) at b440f04 in `lean_X134` (results to X134's
-  INBOX; curve_de's two proof modules to be copied into X134's worktree).
+- Cluster: 32603990 (X134/series_profile at b440f04 in `lean_X134`; results to X134's INBOX). X134/curve_de PASS
+  (61 GB; its two De proof modules in X134's worktree, a copy in the scratchpad `curvede_art/`).
   Cluster: 32602112 (X118/full_check5 at 4a48d78, `LEAN_NUM_THREADS=10`, 32 cores, 320 GB, 8 h): expected FAIL; it gives
   the full list of failing acceptance proofs for X118's continuation (X134). full_check4 preempted, 24 side by side
   hit 320 GB. timeout_measure: De passes unlimited in 14:39 at 60 GB; R3H04 needs > 55 GB. full_check3 32583964 CANCELLED 23:35 (18

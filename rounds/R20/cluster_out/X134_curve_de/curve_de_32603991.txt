@@ -1,0 +1,41 @@
+cluster_out.py copy of job 32603991 (request X134/curve_de), 12-11 01:38 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32603991|X134-curve_de|mit_preemptable|COMPLETED|0:0|00:14:49|01:00:00|2026-12-11T01:17:23|2026-12-11T01:32:12|0|node1392|1|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/curve_de/slurm-%j.out
+32603991.batch|batch||COMPLETED|0:0|00:14:49||2026-12-11T01:17:23|2026-12-11T01:32:12||node1392|1||62049924K||
+32603991.extern|extern||COMPLETED|0:0|00:14:49||2026-12-11T01:17:23|2026-12-11T01:32:12||node1392|1||||
+
+== Slurm log slurm-32603991.out (1820 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/curve_de/slurm-32603991.out
+host node1392 job 32603991 restart 0 start 2026-12-11T01:17:27-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected b440f04)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; /usr/bin/time -v lake build QS.Proofs.M152CurveIiFullSeriesDeAccept 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)|^warning|^  "; r=${PIPESTATUS[0]}; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X134 commit b440f04052c4985b77b9a8dfdbbbdb09ee6bf727 (expected b440f04)
+✔ [1488/1491] Built QS.Proofs.M152CurveIiAlt2SeriesDeAccept (827s)
+✔ [1490/1491] Built QS.Proofs.M152CurveIiFullSeriesDeAccept (5.5s)
+Build completed successfully (1491 jobs).
+	Command being timed: "lake build QS.Proofs.M152CurveIiFullSeriesDeAccept"
+	User time (seconds): 685.71
+	System time (seconds): 112.57
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:05.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 60956392
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6652
+	Minor (reclaiming a frame) page faults: 14443508
+	Voluntary context switches: 114639
+	Involuntary context switches: 16005
+	Swaps: 0
+	File system inputs: 735208
+	File system outputs: 1776
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit build 0
+rc=0 end 2026-12-11T01:32:12-05:00
+
