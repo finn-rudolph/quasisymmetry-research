@@ -1,0 +1,319 @@
+cluster_out.py copy of job 32578636 (request X124/frenet_build), 12-10 20:43 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32578636|X124-frenet_build|mit_preemptable|COMPLETED|0:0|00:05:05|02:00:00|2026-12-10T20:34:57|2026-12-10T20:40:02|0|node1385|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X124/frenet_build/slurm-%j.out
+32578636.batch|batch||COMPLETED|0:0|00:05:05||2026-12-10T20:34:57|2026-12-10T20:40:02||node1385|4||11367580K||
+32578636.extern|extern||COMPLETED|0:0|00:05:16||2026-12-10T20:34:57|2026-12-10T20:40:13||node1385|4||||
+
+== Slurm log slurm-32578636.out (29965 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X124/frenet_build/slurm-32578636.out
+host node1385 job 32578636 restart 0 start 2026-12-10T20:35:03-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X124/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X124 commit $(git rev-parse HEAD) (expected 817c279)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; echo "=== build QS.Proofs.FrenetW30Check QS.Proofs.FrenetW31Check QS.Proofs.FrenetH04Check $(date -Is)"; /usr/bin/time -v lake build QS.Proofs.FrenetW30Check QS.Proofs.FrenetW31Check QS.Proofs.FrenetH04Check 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|warning:|Build completed|✖|Built QS.Proofs.Frenet"; r=${PIPESTATUS[0]}; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X124 commit 817c27906119762df6995c2c2c4bf11bedf5d3bb (expected 817c279)
+=== build QS.Proofs.FrenetW30Check QS.Proofs.FrenetW31Check QS.Proofs.FrenetH04Check 2026-12-10T20:35:45-05:00
+warning: QS/Proofs/ChartJetPacked.lean:69:70: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartJetPacked.lean:69:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartJetPacked.lean:88:13: This simp argument is unused:
+warning: QS/Lib/ChartFraction.lean:75:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.ChartFraction.0.QS.ChartCalc.Frac.eval_liftNum`:
+warning: QS/Lib/ChartExpressions.lean:176:87: This simp argument is unused:
+warning: QS/Proofs/ChartRowAlphabet.lean:54:39: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Proofs/ChartRowAlphabet.lean:54:32: Variable name `i` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Proofs/ChartRowMonomials.lean:15:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:15:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:15:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:19:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:19:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:19:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:23:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:23:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:23:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:27:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:27:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:27:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:31:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:31:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:31:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:35:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:35:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:35:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:39:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:39:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:39:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:43:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:43:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:43:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:47:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:47:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:47:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:51:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:51:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:51:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:55:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:55:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:55:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:59:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:59:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:59:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:63:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:63:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:63:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:67:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:67:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:67:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:71:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:71:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:71:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:75:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:75:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:75:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:79:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:79:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:79:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:83:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:83:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:83:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:87:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:87:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:87:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:91:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:91:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:91:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:95:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:95:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:95:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:99:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:99:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:99:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:103:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:103:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:103:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:107:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:107:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:107:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:111:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:111:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:111:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:115:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:115:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:115:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:119:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:119:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:119:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:123:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:123:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:123:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:127:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:127:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:127:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:131:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:131:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:131:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:135:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:135:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:135:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:139:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:139:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:139:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:143:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:143:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:143:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:147:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:147:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:147:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:151:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:151:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:151:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:155:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:155:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:155:47: this tactic is never executed
+warning: QS/Proofs/ChartRowMonomials.lean:159:43: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowMonomials.lean:159:47: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowMonomials.lean:159:47: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:19:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:19:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:21:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:21:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:21:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:29:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:29:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:31:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:31:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:31:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:39:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:39:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:41:29: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:41:52: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:41:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:41:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:43:78: Variable name `ht` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Proofs/ChartRowRelationsSound.lean:49:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:49:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:51:29: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:51:52: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:51:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:51:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:59:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:59:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:61:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:61:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:61:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:69:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:69:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:71:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:71:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:71:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:80:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:80:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:82:29: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:82:52: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:82:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:82:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:90:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:90:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:92:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:92:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:92:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:100:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:100:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:102:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:102:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:102:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:110:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:110:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:112:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:112:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:112:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:120:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:120:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:122:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:122:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:122:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:130:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:130:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:132:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:132:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:132:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:140:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:140:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:142:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:142:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:142:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:150:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:150:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:152:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:152:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:152:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:160:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:160:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:162:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:162:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:162:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:170:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:170:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:172:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:172:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:172:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:180:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:180:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:182:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:182:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:182:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:190:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:190:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:192:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:192:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:192:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:200:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:200:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:202:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:202:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:202:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:210:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:210:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:212:29: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:212:33: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:212:33: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:220:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:220:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:222:32: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:222:36: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:222:36: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:230:32: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:230:45: This simp argument is unused:
+warning: QS/Proofs/ChartRowRelationsSound.lean:232:32: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:232:55: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:232:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:232:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:243:44: Unused tactic linter: `<;>` can be removed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:243:48: Unused tactic linter: `ring` is never executed.
+warning: QS/Proofs/ChartRowRelationsSound.lean:243:48: this tactic is never executed
+warning: QS/Proofs/ChartRowRelationsSound.lean:254:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:254:67: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:254:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:254:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:265:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:265:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:267:79: Variable name `ht` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Proofs/ChartRowRelationsSound.lean:276:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:276:67: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:276:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:276:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:287:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:287:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:289:79: Variable name `ht` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Proofs/ChartRowRelationsSound.lean:298:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:298:67: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:298:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:298:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:309:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:309:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:311:79: Variable name `ht` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Proofs/ChartRowRelationsSound.lean:320:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:320:67: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:320:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:320:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:331:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:331:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:333:79: Variable name `ht` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: QS/Proofs/ChartRowRelationsSound.lean:342:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:342:67: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:342:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:342:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartRowRelationsSound.lean:353:44: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartRowRelationsSound.lean:353:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Lib/FrenetRows.lean:113:51: This simp argument is unused:
+warning: QS/Lib/FrenetRows.lean:131:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Lib/FrenetRows.lean:140:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Lib/FrenetRows.lean:149:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Lib/FrenetRows.lean:158:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Lib/CertSeriesTerms.lean:26:61: This simp argument is unused:
+warning: QS/Lib/CertSeriesTerms.lean:125:8: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_nil`:
+warning: QS/Lib/CertSeriesTerms.lean:126:8: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_cons`:
+warning: QS/Lib/CertSeriesTerms.lean:132:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.empty_value`:
+warning: QS/Lib/CertSeriesTerms.lean:165:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_filter`:
+warning: QS/Lib/CertSeriesOperations.lean:17:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.value_one`:
+warning: QS/Lib/CertSeriesOperations.lean:18:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.value_zero`:
+warning: QS/Lib/CertSeriesOperations.lean:148:6: This simp argument is unused:
+warning: QS/Lib/CertSeriesOperations.lean:148:52: This simp argument is unused:
+warning: QS/Lib/CertSeriesOperations.lean:155:53: This simp argument is unused:
+warning: QS/Lib/CertRegularDerivative.lean:18:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.CertRegularDerivative.0.QS.Cert.Place.partial_cons`:
+warning: QS/Lib/CertRegularDerivative.lean:58:8: This simp argument is unused:
+warning: QS/Lib/CertRegularDerivative.lean:58:40: This simp argument is unused:
+warning: QS/Lib/FrenetExpansion.lean:84:60: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/FrenetExpansion.lean:71:0: automatically included section variable(s) unused in theorem `QS.TStar.Frenet.Expansion.rel_vanish`:
+warning: QS/Lib/FrenetExpansionRows.lean:30:47: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [7060/7065] Built QS.Proofs.FrenetH04Check (126s)
+✔ [7061/7065] Built QS.Proofs.FrenetW31Check (42s)
+✔ [7062/7065] Built QS.Proofs.FrenetW30Check (40s)
+Build completed successfully (7065 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:09.91
+	Maximum resident set size (kbytes): 9999352
+exit build 0
+rc=0 end 2026-12-10T20:39:55-05:00
+
