@@ -14,6 +14,7 @@ theorem actual_faces {ch m k φ B d} (h : Lifted ch m k φ B) (hd : d ∉ allowe
     (i : Fin 12) :
     eval (fun j => (Response.jets ch j).dual (firstLetters ch m k φ d))
       (Formal.face (isWall ch) i) = 0 := by
+  letI : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
   have root (j : Fin 12) : eval (actual k φ) (clearings[j.val]'j.isLt).result.num = 0 :=
     actual_zero h.germ (List.getElem_mem (l := clearings) (n := j.val) j.isLt)
   have fromRow {b D r s : ℕ} (j : Fin 12) {f : CPoly}

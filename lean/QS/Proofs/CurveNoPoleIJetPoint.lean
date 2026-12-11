@@ -12,7 +12,7 @@ namespace QS.CurveNoPoleIProof
 open Cert TStar HahnSeries LaurentSeries
 noncomputable section
 
-local instance : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
+variable [CharZero Series]
 
 def jetIndex (i : ℕ) : Fin 3 := ⟨((i-1)/8)%3,by omega⟩
 

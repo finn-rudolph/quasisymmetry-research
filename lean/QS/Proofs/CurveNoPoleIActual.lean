@@ -15,7 +15,7 @@ namespace QS.CurveNoPoleIProof
 open Cert Cert.Place TStar HahnSeries LaurentSeries
 noncomputable section
 
-local instance : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
+variable [CharZero Series]
 
 def actual (k : Constants ℂ) (φ : ChartRing →ₐ[ℂ] Series) (i : ℕ) : Series :=
   if i < 38 ∧ (i < 4 ∨ 10 ≤ i) then φ (clearingLetters k true i) else 0
