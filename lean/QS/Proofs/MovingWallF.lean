@@ -115,7 +115,7 @@ public theorem impossible {K : Type} [Field K] [CharZero K] (E : Derivation ℤ 
   apply projected_false x hb _ e0 e1 e2
   apply parameter_factor_ne 0 ![x 0,x 1] (show Transcendental ℤ (x 0) from hb) common (common.subst ![.var 0,.lit 3])
     (((Expr.var 1).sub (.lit 2)).pow 3) (by decide +kernel) _ (by decide +kernel)
-  change (x 1 - 2)^3 ≠ 0
-  exact pow_ne_zero 3 hl
+  simpa only [Expr.eval_pow,Expr.eval_sub,Expr.eval,Int.cast_ofNat,Matrix.cons_val_one,
+    Matrix.cons_val_zero] using pow_ne_zero 3 hl
 
 end QS.TStar.MovingWall.F
