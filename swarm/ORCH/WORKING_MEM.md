@@ -107,11 +107,16 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   otherwise read the status lines about hourly.
 - Next (standing go, now that D1 is merged): K2b part two (`CurveNoPoleI`-`III`), N = 0 (`NineRowsGenericFibre`), X112's
   three D1 lemmas (`no_threefold_over_position_surface`, `lineFactor_coefficients`, `lineFactor_axis`). `QS.N` rests on
-  `NineRowsGenericFibre` (X138), `no_threefold_over_position_surface` (X139) (11 Dec 12:05; X135, X136, X137 merged).
+  `NineRowsGenericFibre` (X138) only (11 Dec 13:45; X135, X136, X137, X139 merged; X139 8e12fb8, check PASS).
+  X138 ended 13:30 at its limit on one `sorry` `certified_collision_rows` (38 finite comparisons = cluster job 32648063)
+  and 47 source-filter hits; result.md renamed result_1.md (the launcher stops a lane that has one); continued 13:34 on
+  the same thread, 2 h. On 32648063's PASS: copy its six numerical modules into X138's build, INBOX; then X138 asks for
+  a cluster `lean/check.sh`.
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: 32643526 (X138/branch at 4f832ea in `lean_X138`). X135 merged 5f16d91 with its cluster modules. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
+- Cluster: 32648063 (X138/collision at 36b66af in `lean_X138b`, lean-only). Done: 32643526 (X138/branch PASS, 18 modules
+  copied into X138's build), 32647930 (X139/cubic FAIL, the lane's own error; X139 merged; `lean_X139` cache deleted). X135 merged 5f16d91 with its cluster modules. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
   `CurveNoPoleIIICheck*` modules' lib and ir files into X137's worktree, write X137's INBOX). Lane cluster worktrees:
   `git worktree add --no-checkout --detach ../lean_<ID> <commit>`, then in it `git sparse-checkout set --cone lean`
   and `git checkout -q --detach <commit>` (only `lean/`, about 5,200 files instead of 36,500: a whole checkout hit
