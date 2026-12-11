@@ -1,4 +1,4 @@
-STATUS 01:10 | now: MEMORY: CLUSTER CHECK b440f04 QS.Proofs.M152CurveIiFullSeriesDeAccept (Alt2 dependency 64 GiB, 96 GiB job); phase probes at 35b05fd | since last: all 15 Full statements share Alt2; isolated chart_e exceeds 6 GiB | next: test kernel-checked arithmetic checkpoints
+STATUS 01:51 | now: MEMORY: CLUSTER CHECK c7a3727 QS.Proofs.M152CurveIiFullSeries{Dv,R0Xi,R1W12,R2W21,R3H04,R4H13,R5H22,R6H31,R7H40}Accept (est. 3–16 GiB per kernel group, 20 at once) | since last: De pair accepted; shared chart and powers pass in 188 s / 2.1 GiB | next: verify a whole row, finish other X118 failures
 
 The Alt2 De baseline is 14:39 and 60.2 GB on the cluster. On the workstation the isolated import, shared inputs/speed, frozen expected-table validation and comparison of each explicit coefficient with itself took 1.30, 1.32, 1.57 and 1.72 s respectively (peak 0.81–0.86 GiB). Checking all coefficients of chart_u took 3.24 s at 1.06 GiB. The same test on chart_e reached the 6 GiB cgroup limit in 41.73 s. The bottleneck is present even before computing the residual. The phase script and cluster request are in cluster/.
 
