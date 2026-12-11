@@ -30,6 +30,7 @@ theorem field_weights (i : Coord) : weightCheck (fieldTable i) (coordWeight i + 
     Data.D_a, Data.D_u, Data.D_v, Data.D_e, List.all_cons, Bool.and_eq_true, List.all_nil, and_true]
     <;> (repeat' apply And.intro) <;> decide +kernel
 
+-- Each row contains multiple packed term tables whose monomial weights are checked by reduction.
 set_option maxHeartbeats 4000000 in
 theorem row_weights (i : Fin 4) : weightCheck (rowTable i) (rowWeight i) = true := by
   fin_cases i <;> simp [rowTable,rowWeight,weightCheck,Data.R0_Xi,Data.R1_W12,Data.R2_W21,Data.R3_H04,

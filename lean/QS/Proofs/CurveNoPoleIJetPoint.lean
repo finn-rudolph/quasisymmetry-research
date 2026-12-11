@@ -136,7 +136,7 @@ theorem sample_jet {ch m k φ B d} (h : Lifted ch m k φ B) (hd : d ∉ allowed 
     rw [ai] at b amp
     change tangentPair ((jetPoint ch m k φ i).coeff 0) ((jetPoint ch m k φ i).coeff (d:ℤ)) = _
     rw [hj,show (0:ℤ) = ((0:ℕ):ℤ) from rfl,iter_coeff t (hf a) 0 j,iter_coeff t (hf a) d j]
-    simp only [Nat.cast_zero] 
+    simp only [Nat.cast_zero]
     rw [b,amp,← hρ]
     simp only [Response.jets,hi0,hi,ite_true,ite_false,Response.Pair.dual,ChartCalc.QuadraticJet.times_value,
       ChartCalc.Expr.value,Nat.cast_zero,zero_div,zero_pow_eq,ite_mul,one_mul,zero_mul,
