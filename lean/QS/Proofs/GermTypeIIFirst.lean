@@ -2,6 +2,8 @@ module
 
 public import QS.Statements.GermTypeIIFirst
 import QS.Proofs.TypeIICanonicalJets
+import QS.Proofs.TypeIIDescent
+import QS.Lib.LaurentSubstitution
 import Mathlib.Algebra.CharP.Algebra
 
 namespace QS
@@ -24,7 +26,15 @@ theorem typeII_canonical_chart (k : Constants ℂ) {K : Type*} [Field K] [Algebr
       IsGerm k φ W ∧ φ (coord .t) = HahnSeries.single (2 : ℤ) (-1/4) ∧
       0 ≤ W.orderTop ∧ W.coeff 0 = 1 ∧ 0 ≤ (φ (xMean k)).orderTop ∧
       0 ≤ (φ (coord .c - coord .d)).orderTop ∧
-      (φ (xMean k)).coeff 0 = (ψ (xMean k)).coeff 0 := sorry
+      (φ (xMean k)).coeff 0 = (ψ (xMean k)).coeff 0 := by
+  let : CharZero K := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
+  lift n to ℕ using hn.le with m
+  obtain ⟨φ,B,hg',ht',hW,hx',hy'⟩ := TypeIIJets.ramified_chart k ψ V hg m (by exact_mod_cast hn)
+    s hs ht hl hsl hst hx hy
+  obtain ⟨θ,W,hθ,htθ,hWθ,hxθ,hyθ⟩ := TypeIIJets.descend_chart k φ B hg' m
+    (by exact_mod_cast hn) ht' hW _ _ hx' hy'
+  exact ⟨θ,W,hθ,htθ,LaurentSubstitution.RegularLead_nonneg hWθ,hWθ.coeff_eq,
+    LaurentSubstitution.RegularLead_nonneg hxθ,LaurentSubstitution.RegularLead_nonneg hyθ,hxθ.coeff_eq⟩
 
 /-- The two initial coefficients of the frozen W12 row in the canonical type-(ii) chart,
 after applying the field equations to eliminate the two derivative residuals. -/

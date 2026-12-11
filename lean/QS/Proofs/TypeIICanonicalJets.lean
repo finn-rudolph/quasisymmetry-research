@@ -77,31 +77,7 @@ theorem canonical_row (k : Constants ℂ) (φ : ChartRing →ₐ[ℂ] LaurentSer
   have speedM : Models X speed S := by
     refine ⟨?_,rfl,rfl⟩
     simpa [speed,Expr.value,PowerSeries.coeff_zero_eq_constantCoeff_apply,hw0] using hs0.symm
-  have invs (j : Fin 3) : φ (proj (xi j)) = (φ (coord (position j)))⁻¹ := by
-    apply Eq.symm; apply inv_eq_of_mul_eq_one_right
-    rw [← map_mul,Cert.coord_mul_inv,map_one]
-  have ht0 : p^(-2 : ℤ)*φ (coord .t) = -1/4 := by
-    rw [t_canonical ht,zpow_neg]; push_cast; field_simp <;> rfl
-  have ht7 : p^(2 : ℤ)*φ (proj (xi 0)) = -4 := by
-    rw [invs]; change _ * (φ (coord .t))⁻¹ = _
-    rw [t_canonical ht]; push_cast; field_simp <;> rfl
-  have eq0 (i : Fin 24) (hi : i = 0 ∨ i = 7 ∨ 10 ≤ i.val) : P i = PowerSeries.C (leading k i) := by
-    apply ofPowerSeries_injective (Γ := ℤ)
-    rw [hp,ofPowerSeries_C]
-    rcases hi with rfl | rfl | hi
-    · change p^(-2 : ℤ)*φ (coord .t) = HahnSeries.C (-1/4 : K)
-      rw [ht0,map_div₀,map_neg,map_one,map_ofNat]
-    · change p^(2 : ℤ)*φ (proj (xi 0)) = HahnSeries.C (-4 : K)
-      rw [ht7,map_neg,map_ofNat]
-    · fin_cases i <;> norm_num at hi <;>
-        simp [x,StationaryRows.inputs,Cert.chartSymbols,symbols,weightOf,leading,
-          HahnSeries.algebraMap_apply',PowerSeries.algebraMap_apply,ofPowerSeries_C]
-  have mulInv (i j : Fin 24) (he : weightOf i + weightOf j = 0) (hh : x i*x j=1) :
-      P i * P j = 1 := by
-    apply ofPowerSeries_injective (Γ := ℤ)
-    rw [map_mul,map_one,hp,hp,mul_mul_mul_comm,← zpow_add₀ pn,he,hh,zpow_zero,mul_one]
-  have hci : P 1*P 8 = 1 := mulInv 1 8 rfl (by change φ (coord .c)*φ (proj (xi 1))=1; rw [← map_mul,Cert.coord_c_mul_inv,map_one])
-  have hdi : P 2*P 9 = 1 := mulInv 2 9 rfl (by change φ (coord .d)*φ (proj (xi 2))=1; rw [← map_mul,Cert.coord_d_mul_inv,map_one])
+  obtain ⟨eq0,hci,hdi⟩ := normalized_relations k φ p pn (t_canonical ht) P hp
   have hm := canonical_models k P S h0 eq0 hci hdi
   have hfield (i : Fin 6) :
       derivN S (weightOf ⟨i,i.isLt.trans (by decide)⟩) (P ⟨i,i.isLt.trans (by decide)⟩) =
