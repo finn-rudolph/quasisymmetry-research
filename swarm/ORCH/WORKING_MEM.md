@@ -96,7 +96,6 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     tied to the frozen field) in the lane that proves [fa81b4a3], before it uses them. Cluster: 32568606 at 64004e6
     running; then the follow-up check 32573018 at 4a48d78 in `lean_X118` (dependent job, queued) (only two weighted proofs, a helper and the register
     changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
-
   - X130 (K4a continued from branch X127: `algebraicCentre_positionPole`) cores 12-15, 3 GB, from 20:35, 4 h, pid 519827.
   - X132 (K4b continued: `RegularBoundedCentre`'s six lemmas) cores 8-11, 3 GB, from 21:08, 4 h, pid 564376.
   - X133 (K4b continued: `RegularWallMoving`'s two lemmas) cores 12-15, 3 GB, from 21:08, 4 h, pid 564378.
