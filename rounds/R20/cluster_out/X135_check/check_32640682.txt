@@ -1,0 +1,80 @@
+cluster_out.py copy of job 32640682 (request X135/check), 12-11 11:07 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32640682|X135-check|mit_preemptable|COMPLETED|0:0|00:08:35|02:00:00|2026-12-11T10:55:20|2026-12-11T11:03:55|0|node1805|16|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X135/check/slurm-%j.out
+32640682.batch|batch||COMPLETED|0:0|00:08:35||2026-12-11T10:55:20|2026-12-11T11:03:55||node1805|16||92296256K||
+32640682.extern|extern||COMPLETED|0:0|00:08:35||2026-12-11T10:55:20|2026-12-11T11:03:55||node1805|16||||
+
+== Slurm log slurm-32640682.out (5934 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X135/check/slurm-32640682.out
+host node1805 job 32640682 restart 0 start 2026-12-11T10:55:22-05:00 checkout 961ed76f1: cd ~/orcd/scratch/orch/lean_X135b/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X135 commit $(git rev-parse HEAD) (expected 0daf922)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.M155Alt1R1FiniteSeriesW11Accept QS.Proofs.M155ElimK1Accept QS.Proofs.EightRowsAreFour QS.Proofs.PlaceCurve QS.Proofs.M155Alt3FiniteTreeAccept >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)" | grep -vE "^\s+QS\..*proved$"; r=${PIPESTATUS[0]}; echo "exit check.sh $r"; grep -E "^(✖|error)" .lake/check/build.log | head -50 | cut -c1-300; grep "^✔" .lake/check/build.log | grep -v "Replayed" | sed "s/.*Built //" | tr "\n" " " | cut -c1-3000; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1805: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X135 commit 0daf922dca5933fe32b639c19d888202738ba899 (expected 0daf922)
+== lean/check.sh in lean_X135b/lean
+
+== 1. register and hashes
+  2441 rows, 865 frozen; 5004 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 9
+    QS/Lib/CollisionLineFactors.lean:21
+    QS/Lib/CollisionLineFactors.lean:36
+    QS/Proofs/CurveNoPoleII.lean:5
+    QS/Proofs/CurveNoPoleIII.lean:5
+    QS/Proofs/GenuineRows.lean:9
+    QS/Proofs/Multipoles.lean:9
+    QS/Proofs/NineRowsGenericFibre.lean:5
+    QS/Proofs/QuadrupoleIsC2.lean:9
+    QS/Proofs/ThreefoldDominance.lean:13
+
+== 4. axioms (every declaration outside QS/Tests/)
+  96208 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.CollisionBoundaryOrders.proof         frozen   sorry: QS.TStar.Grading.lineFactor_axis, QS.TStar.Grading.lineFactor_coefficients
+  QS.CurveNoPoleII.proof                   frozen   sorry: QS.CurveNoPoleII
+  QS.CurveNoPoleIII.proof                  frozen   sorry: QS.CurveNoPoleIII
+  QS.GenuineRows.proof                     frozen   sorry: QS.GenuineRows
+  QS.Multipoles.proof                      frozen   sorry: QS.Multipoles
+  QS.N.proof                               frozen   sorry: QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.NineRowsGenericFibre, QS.no_threefold_over_position_surface
+  QS.NineRowsGenericFibre.proof            frozen   sorry: QS.NineRowsGenericFibre
+  QS.QuadrupoleIsC2.proof                  frozen   sorry: QS.QuadrupoleIsC2
+  QS.TCore.proof                           frozen   sorry: QS.NineRowsGenericFibre, QS.no_threefold_over_position_surface
+  QS.TCurve.proof                          frozen   sorry: QS.CurveNoPoleII, QS.CurveNoPoleIII
+  QS.TStar4.proof                          frozen   sorry: QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.NineRowsGenericFibre, QS.no_threefold_over_position_surface
+  QS.ThreefoldDimension.proof              frozen   sorry: QS.NineRowsGenericFibre
+  QS.ThreefoldDominance.proof              frozen   sorry: QS.no_threefold_over_position_surface
+
+== result
+  PASS
+	Command being timed: "./check.sh"
+	User time (seconds): 951.56
+	System time (seconds): 72.40
+	Percent of CPU this job got: 219%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:46.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 20610204
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 178147
+	Minor (reclaiming a frame) page faults: 3248862
+	Voluntary context switches: 1951355
+	Involuntary context switches: 9767
+	Swaps: 0
+	File system inputs: 15517632
+	File system outputs: 464200
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit check.sh 0
+QS.Data.CurveNoPoleIR1TreePart0 (19s) QS.Proofs.CurveNoPoleISourceR2 (43s) QS.Proofs.CurveNoPoleISourceR1 (33s) QS.Proofs.CurveNoPoleISourceR0 (9.1s) QS.Proofs.CurveNoPoleIWeights (54s) QS.Data.CurveNoPoleIR1TreePart1 (8.4s) QS.Proofs.CurveNoPoleIR2Finite (5.5s) QS.Proofs.CurveNoPoleIR2SqrtFiniteW0m1 (5.4s) QS.Data.CurveNoPoleIR1Tree (6.3s) QS.Proofs.CurveNoPoleIR2SqrtFiniteW0p1 (6.6s) QS.Proofs.CurveNoPoleIR2SqrtFiniteW2ne1 (6.9s) QS.Proofs.CurveNoPoleIR43SqrtFinite (6.7s) QS.Proofs.CurveNoPoleIParameter (7.9s) QS.Proofs.CurveNoPoleIClearing (4.8s) QS.Proofs.CurveNoPoleIPlace (5.5s) QS.Proofs.CurveNoPoleIReduction (4.8s) QS.Proofs.CurveNoPoleIDescent (7.4s) QS.Proofs.CurveNoPoleISupport (5.1s) QS.Proofs.CurveNoPoleISourceR6 (110s) QS.Proofs.CurveNoPoleIResonance (5.7s) QS.Proofs.CurveNoPoleISourceR7 (114s) QS.Proofs.CurveNoPoleIIndicial (5.9s) QS.Proofs.CurveNoPoleISourceR4 (120s) QS.Data.CurveNoPoleIFormR1 (7.9s) QS.Data.CurveNoPoleIFormR2 (7.9s) QS.Data.CurveNoPoleIFormS43 (8.0s) QS.Data.CurveNoPoleIFormS2 (6.8s) QS.Proofs.CurveNoPoleISourceR5 (126s) QS.Proofs.CurveNoPoleISourceR3 (131s) QS.Proofs.CurveNoPoleIExponentS43 (11s) QS.Proofs.CurveNoPoleIFirstData (10s) QS.Proofs.CurveNoPoleISources (9.5s) QS.Proofs.CurveNoPoleIModel (6.6s) QS.Proofs.CurveNoPoleIArgBounded (12s) QS.Proofs.CurveNoPoleIArgWall (14s) QS.Proofs.CurveNoPoleIResponseChecks (48s) QS.Proofs.CurveNoPoleIFirst (4.5s) QS.Proofs.CurveNoPoleIR1TreeCheck (160s) QS.Proofs.CurveNoPoleIR1Finite (4.0s) QS.Proofs.CurveNoPoleI (4.8s) QS.Proofs.TCurve (5.1s) 
+rc=0 end 2026-12-11T11:03:55-05:00
+
