@@ -76,8 +76,8 @@ $(date -d "@$start" '+%H:%M')): wrap up before it; $(( (hard - deadline) / 60 ))
 fi
 left() { echo $(( hard - $(date +%s) )); }
 
-STOP_LINE="Stop when your problem is solved, every route you see is dead, your time limit is near, your context is \
-nearly used up, or the orchestrator asks you to stop (swarm/$id/INBOX.md); then write swarm/$id/result.md \
+STOP_LINE="Stop when your problem is solved, every route you see is dead, your time limit is near, or the \
+orchestrator asks you to stop (swarm/$id/INBOX.md); then write swarm/$id/result.md \
 ($RULES). Do not move on to new questions: list them in result.md as ideas you did not pursue. $LIMIT_LINE"
 
 PAUSE_LINE=""
