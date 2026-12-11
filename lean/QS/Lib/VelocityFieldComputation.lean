@@ -1,7 +1,7 @@
 module
 
 public import QS.Defs.TStarGradings
-import QS.Lib.VelocityFieldWords
+import QS.Data.VelocityFieldWords
 import QS.Lib.CertChart
 import Mathlib.Tactic.Algebra.Basic
 import Mathlib.Tactic.FinCases

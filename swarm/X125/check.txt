@@ -1,0 +1,14 @@
+X125 whole-project kernel audit
+Lean tree 511bcc6b5193768df1723e6553407c52448d4d72
+Command: SW_MEM_GB=6 LEAN_NUM_THREADS=1 swarm/sw lean X125 lean/check.sh
+Workstation scope: 6144 MB. Exit status: 0.
+
+  265 rows, 200 frozen; 765 project files
+  0 hits
+  exit 0; declarations that use sorry: 34
+  20395 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CollisionBoundaryOrders.proof         frozen   sorry: QS.TStar.Grading.lineFactor_axis, QS.TStar.Grading.lineFactor_coefficients
+  QS.CollisionFirstLayer.proof             frozen   proved
+  QS.ThreefoldDimension.proof              frozen   sorry: QS.NineRowsGenericFibre
+  QS.ThreefoldDominance.proof              frozen   sorry: QS.no_threefold_over_position_surface
+  PASS

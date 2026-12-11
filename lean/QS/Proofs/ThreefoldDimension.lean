@@ -1,7 +1,7 @@
 module
 
 public import QS.Statements.ThreefoldDimension
-import QS.Lib.PositionTangentBound
+import QS.Lib.FourfoldBoundarySlope
 import QS.Lib.VelocityBoundaryRoots
 import QS.Proofs.NineRowsGenericFibre
 import QS.Proofs.VelocityBoundary
@@ -12,17 +12,6 @@ namespace QS
 
 open TStar
 
-/-- The generic point of the tangent plane's line at infinity lifts to the covered
-closure. Nonconstant t lets one use the chart a=1 at that point (X88 §5). -/
-theorem fourfold_has_transcendental_boundary_slope
-    (k : Constants ℂ) (hk : k.dl * k.hF ≠ 0) (I : Ideal ChartRing) [I.IsPrime]
-    (hs : IsDStable k I) (ht : ¬ ConstMod I (coord .t)) (hr : nineRowIdeal k ≤ I)
-    (hb : Algebra.trdeg ℂ (positionField I) = 2) (h4 : trdegMod I = 4) :
-    ∃ (L : Type) (_ : Field L) (_ : CharZero L) (_ : Algebra (positionField I) L)
-      (u v e : L) (G : positionField I),
-      (∀ i : Fin 9, MvPolynomial.aeval ![1,u,v,e,algebraMap (positionField I) L G] (Grading.boundaryForm i) = 0) ∧
-      (Transcendental (positionField I) u ∨ Transcendental (positionField I) v) := sorry
-
 theorem no_fourfold_over_position_surface (hv : VelocityBoundary)
     (k : Constants ℂ) (hk : k.dl * k.hF ≠ 0) (I : Ideal ChartRing) [I.IsPrime]
     (hs : IsDStable k I) (ht : ¬ ConstMod I (coord .t)) (hr : nineRowIdeal k ≤ I)
@@ -30,7 +19,7 @@ theorem no_fourfold_over_position_surface (hv : VelocityBoundary)
   intro h4
   letI : CharZero (positionField I) := charZero_of_injective_algebraMap (algebraMap ℂ (positionField I)).injective
   obtain ⟨L, hL, h0, hA, u, v, e, G, hrows, hu | hv'⟩ :=
-    fourfold_has_transcendental_boundary_slope k hk I hs ht hr hb h4
+    fourfold_has_transcendental_boundary_slope hv torusCompare_matches k I hs ht hr hb h4
   · exact hu (Grading.velocity_face_slopes_algebraic hv u v e G hrows).1
   · exact hv' (Grading.velocity_face_slopes_algebraic hv u v e G hrows).2
 

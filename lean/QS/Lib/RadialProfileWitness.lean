@@ -3,7 +3,7 @@ module
 public import QS.Lib.SpecializedRowWeights
 import QS.Lib.PolynomialLeadingComponent
 import QS.Lib.TermTableComponent
-import QS.Lib.RadialSampleChunks
+import QS.Data.RadialSampleChunks
 import Mathlib.Tactic.FinCases
 
 /-! A profile is visible in a layer when two evaluations that differ only at its

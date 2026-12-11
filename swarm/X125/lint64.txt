@@ -1,0 +1,11 @@
+lean/QS/Data/VelocityFieldWords.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/VelocityFaceCertificate.lean: 1618 distinct coefficients, 314 of them >= 2^64 in 227 low-64 classes (largest 2); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 166 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/RadialSampleChunks.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/RadialSamplePoints.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/RadialSeedSample0.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/RadialSeedSample1.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/RadialSeedSample2.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/RadialSeedSample3.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/RadialThirdSamples.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/RadialTopSamples.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32

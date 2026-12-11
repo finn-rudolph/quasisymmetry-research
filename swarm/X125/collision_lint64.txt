@@ -1,0 +1,23 @@
+lean/QS/Data/CollisionAffineRows.lean: 1136 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 17; 0 with valuation >= 32
+    codes: 81 distinct, 34 >= 2^64 in 22 low-64 classes (largest 3)
+lean/QS/Data/CollisionSeriesCandidate.lean: 159 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 7; 0 with valuation >= 32
+    codes: 38 distinct, 14 >= 2^64 in 10 low-64 classes (largest 3)
+lean/QS/Data/CollisionPivotMatrix.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/CollisionHornerSeed0.lean: 503 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 17; 0 with valuation >= 32
+    codes: 1051 distinct, 1015 >= 2^64 in 93 low-64 classes (largest 34)
+lean/QS/Data/CollisionHornerSeed1.lean: 1819 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 21; 0 with valuation >= 32
+    codes: 1957 distinct, 1915 >= 2^64 in 117 low-64 classes (largest 55)
+lean/QS/Data/CollisionHornerSeed2.lean: 1829 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 22; 0 with valuation >= 32
+    codes: 1957 distinct, 1915 >= 2^64 in 117 low-64 classes (largest 55)
+lean/QS/Data/CollisionHornerSeed3.lean: 2820 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 23; 0 with valuation >= 32
+    codes: 3302 distinct, 3254 >= 2^64 in 149 low-64 classes (largest 81)
+lean/QS/Data/CollisionHornerSeed4.lean: 2818 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 23; 0 with valuation >= 32
+    codes: 3298 distinct, 3250 >= 2^64 in 149 low-64 classes (largest 81)
+lean/QS/Data/CollisionHornerSeed5.lean: 1715 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 24; 0 with valuation >= 32
+    codes: 2996 distinct, 2960 >= 2^64 in 142 low-64 classes (largest 66)
+lean/QS/Data/CollisionHornerSeed6.lean: 2816 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 23; 0 with valuation >= 32
+    codes: 3299 distinct, 3251 >= 2^64 in 149 low-64 classes (largest 81)
+lean/QS/Data/CollisionHornerSeed7.lean: 2824 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 23; 0 with valuation >= 32
+    codes: 3300 distinct, 3252 >= 2^64 in 149 low-64 classes (largest 81)
+lean/QS/Data/CollisionH04Chunks.lean: 484 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 22; 0 with valuation >= 32
+    codes: 607 distinct, 593 >= 2^64 in 90 low-64 classes (largest 18)
