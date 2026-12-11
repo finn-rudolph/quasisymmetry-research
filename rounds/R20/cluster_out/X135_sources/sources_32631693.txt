@@ -1,0 +1,35 @@
+cluster_out.py copy of job 32631693 (request X135/sources), 12-11 09:07 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32631693|X135-sources|mit_preemptable|COMPLETED|0:0|00:04:24|01:00:00|2026-12-11T08:54:12|2026-12-11T08:58:36|0|node3000|16|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X135/sources/slurm-%j.out
+32631693.batch|batch||COMPLETED|0:0|00:04:24||2026-12-11T08:54:12|2026-12-11T08:58:36||node3000|16||87437712K||
+32631693.extern|extern||COMPLETED|0:0|00:04:24||2026-12-11T08:54:12|2026-12-11T08:58:36||node3000|16||||
+
+== Slurm log slurm-32631693.out (2517 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X135/sources/slurm-32631693.out
+host node3000 job 32631693 restart 0 start 2026-12-11T08:54:14-05:00 checkout 781d2e21b: cd ~/orcd/scratch/orch/lean_X135b/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X135 commit $(git rev-parse HEAD) (expected f1cf22c)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.M155Alt1R1FiniteSeriesW11Accept QS.Proofs.M155ElimK1Accept QS.Proofs.EightRowsAreFour QS.Proofs.PlaceCurve >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v lake build QS.Proofs.CurveNoPoleISources > ../../out/X135/sources/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✔|✖)" ../../out/X135/sources/build_$SLURM_JOB_ID.log | cut -c1-160 | head -60; grep -E "^error" ../../out/X135/sources/build_$SLURM_JOB_ID.log | head -20 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X135/sources/build_$SLURM_JOB_ID.log; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3000: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X135 commit f1cf22c48759ab338f7b9e7724e3f90be458fbe6 (expected f1cf22c)
+✔ [7858/7901] Built QS.Proofs.CurveNoPoleIPolynomial (9.2s)
+✔ [7860/7901] Built QS.Proofs.CurveNoPoleIFinite (14s)
+✔ [7862/7901] Built QS.Data.CurveNoPoleIJetS6 (11s)
+✔ [7866/7901] Built QS.Proofs.CurveNoPoleICharts (5.6s)
+✔ [7868/7901] Built QS.Proofs.CurveNoPoleISourceRows (7.2s)
+✔ [7872/7901] Built QS.Proofs.CurveNoPoleIJetS6 (43s)
+✔ [7876/7901] Built QS.Proofs.CurveNoPoleISourceR0 (10s)
+✔ [7878/7901] Built QS.Proofs.CurveNoPoleISourceR2 (44s)
+✔ [7880/7901] Built QS.Proofs.CurveNoPoleISourceR1 (43s)
+✔ [7882/7901] Built QS.Proofs.CurveNoPoleIGerm (4.3s)
+✔ [7888/7901] Built QS.Proofs.CurveNoPoleIClearing (3.9s)
+✔ [7890/7901] Built QS.Proofs.CurveNoPoleISourceR6 (146s)
+✔ [7892/7901] Built QS.Proofs.CurveNoPoleISourceR7 (152s)
+✔ [7894/7901] Built QS.Proofs.CurveNoPoleISourceR4 (159s)
+✔ [7896/7901] Built QS.Proofs.CurveNoPoleISourceR3 (168s)
+✔ [7898/7901] Built QS.Proofs.CurveNoPoleISourceR5 (175s)
+✔ [7900/7901] Built QS.Proofs.CurveNoPoleISources (6.1s)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:40.96
+	Maximum resident set size (kbytes): 19567336
+exit build 0
+rc=0 end 2026-12-11T08:58:36-05:00
+
