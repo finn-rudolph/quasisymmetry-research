@@ -178,7 +178,7 @@ M155Alt3FiniteSeriesC3Accept	proved	lake build --no-build QS.Proofs.M155Alt3Fini
 M155Alt3FiniteSeriesCvAccept	proved	lake build --no-build QS.Proofs.M155Alt3FiniteSeriesCvAccept exit 0	current
 M155Alt3FiniteSeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt3FiniteSeriesDaAccept exit 0	current
 M155Alt3FiniteSeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt3FiniteSeriesFieldTAccept exit 0	current
-M155Alt3FiniteSeriesR0XiAccept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR0XiAccept	proved (alternate replay)	Local isolated QS.M155Alt3FiniteSeriesR0XiAccept.proof, small_alt3.py R0Xi; standard three axioms; production module awaiting cluster	missing
 M155Alt3FiniteSeriesR1W12Accept	unverified	No completed public kernel run available	missing
 M155Alt3FiniteSeriesR2W21Accept	unverified	No completed public kernel run available	missing
 M155Alt3FiniteSeriesR3H04Accept	unverified	No completed public kernel run available	missing

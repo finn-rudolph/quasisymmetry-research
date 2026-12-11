@@ -107,3 +107,12 @@ The 250 production proof roots import 3,885 distinct QS modules and 18 external
 Mathlib roots. There are zero sorry/admit/sorryAx occurrences in those QS sources
 after removing comments and strings (cluster/audit.py). This source scan is
 separate from the compiler's axiom report.
+
+Alt3 R0Xi also passed in the separate local route. All 331 source monomials and the
+final frozen comparison were checked. The exact public theorem compiled in the
+isolated import root in 654.02 s, with maximum process RSS of 2,962,212 KiB,
+using the nine prefix groups already built for W11. All 147 generated module
+sources matched the tested sources token-for-token (comments and whitespace ignored).
+  'QS.M155Alt3FiniteSeriesR0XiAccept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reproduce with cluster/small_alt3.py R0Xi. The main project still uses its shared
+prefix table, so there is no change to the active corrected canonical checkout.
