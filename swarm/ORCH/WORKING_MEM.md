@@ -118,8 +118,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it; 32574899
-  (X123/hierarchy_check at 2fc9d6b, worktree `lean_X123`; 32574133 cancelled, superseded); 32575650 (X124/w30_check at
-  ceaabbd, worktree `lean_X124`: `lake env lean ../swarm/X124/W30Division.lean`): when it ends, `cluster_out.py`, meaning, results to X123's INBOX. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
+  (X123/hierarchy_check at 2fc9d6b, worktree `lean_X123`; 32574133 cancelled, superseded); 32577302
+  (X124/w31_h04_check at 64eedf4, worktree `lean_X124`: W31 and H04 replays in parallel). When each ends: `cluster_out.py`,
+  meaning, results to the lane's INBOX. Done: 32575650 (X124/w30_check) PASS, 2:00, 5.1 GB, told X124 at 20:16. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
