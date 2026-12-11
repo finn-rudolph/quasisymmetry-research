@@ -112,6 +112,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   `git worktree add --detach ../lean_<ID> <commit>`, packages linked, `.lake/config` copied, the build a hard-linked
   copy `cp -al ../../lean_X134f/lean/.lake/build` (24 s, no new files for the file-count limit); a job first checks
   with `lake build --no-build` that the base modules are up to date, so no shared (hard-linked) file is rewritten.
+  Copying a lane's cluster-built modules back: only modules whose sources (and imports) have no uncommitted edits in
+  the lane's worktree (`git status --short`); otherwise the copy replaces the lane's newer local build (X135, 09:28).
   Until 07:00 no orchestrator job ran. The 30-min check (cron b138d2f9) deleted. The scratch quota filled at
   03:55 (error -122) at only 192 GB used: most likely the file count (a Lean build cache has about 100,000 files). Keep few
   cluster worktrees with a build cache; delete merged lanes' caches (cluster_rm.sh <worktree>/lean/.lake/build). Caches
