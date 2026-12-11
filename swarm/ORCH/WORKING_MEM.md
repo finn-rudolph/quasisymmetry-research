@@ -101,7 +101,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     (Agent, cores 12-15; writes `swarm/X128/BRIEF.md`). Then launch with `CODEX_RULES=rules/LANE.md`, cores 12-15, 3 GB, 3 h;
     if its `sw sync` fails as X116's did, the orchestrator commits its files at the end. Research referee at its end.
   - X127 (K4a continued: X111's last three lemmas) cores 0-3, 3 GB, from 19:44, 4 h.
-  - X125 (K3 continued: X112's files to `QS/Data/`, four of its lemmas) cores 4-7, 3 GB, from 19:29, 4 h.
+  - X125 (K3 continued: X112's files to `QS/Data/`, four of its lemmas) cores 4-7, 3 GB (raised to 6 GB at 19:52 for
+    this turn, scope run-p421843-i413304: the two VelocityTorus modules), from 19:29, 4 h.
   - X126 (K2b part one: `TCurveOfLeaves`, `TConstCurvOfLeaves`, `ConstCurvAlgebraic`, `ConstCurvNoPole`) cores 16-19
     (shared with my short runs), 3 GB, from 19:29, 4 h.
   - X123 (H2 continued: X103's `cubic_rows`, `quartic_rows`) cores 12-15, 3 GB, from 18:47, 4 h.
