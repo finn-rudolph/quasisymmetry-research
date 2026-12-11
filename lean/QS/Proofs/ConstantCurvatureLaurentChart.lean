@@ -16,7 +16,7 @@ Bishop connection terms. -/
 namespace QS.TStar.FixedCurvature.Pole
 open LaurentSeries HahnSeries ChartRows Cert LaurentBoundary
 noncomputable section
-local instance : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
+
 
 def profiles (k : Constants ℂ) : ℕ → ℂ
   | 0 => k.hF | 1 => k.hFF | 2 => k.hFFF | 3 => k.hFFFF | 4 => k.omF | 5 => k.omG
@@ -39,6 +39,7 @@ theorem exists_pole_germ (k : Constants ℂ) (I : Ideal ChartRing) [hI : I.IsPri
     (dim : trdegMod I = 1) (ν : AddValuation (FunctionField I) (WithTop ℤ)) (hv : IsPlace ν)
     (hpole : ν (toFF I (xMean k)) < 0) :
     ∃ g : Germ, g.dl = k.dl ∧ g.Solves ∧ g.x.orderTop < 0 := by
+  let : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
   let F := FunctionField I
   obtain ⟨δ,hδ,_⟩ := PlaceInduced.proof k I hI hs F
   obtain ⟨p,hp⟩ := hv.normalized

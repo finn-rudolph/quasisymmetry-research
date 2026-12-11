@@ -60,71 +60,67 @@ def Test.weight (s : Test) (left : Bool) (i : ℕ) : Degree :=
     if small left ((i-24)%2 != 0) then ⟨j,1⟩ else ⟨j+1,0⟩
   else ⟨0,1⟩
 
-scoped instance (n : ℕ) : OfNat Expr n := ⟨.rat n⟩
-scoped instance : Add Expr := ⟨.add⟩
-scoped instance : Neg Expr := ⟨.neg⟩
-scoped instance : Sub Expr := ⟨sub⟩
-scoped instance : Mul Expr := ⟨.mul⟩
-scoped instance : Pow Expr ℕ := ⟨.pow⟩
+/-- Left-associated products make the small displayed face equations evaluable
+without an auxiliary ring structure on the syntax of expressions. -/
+@[simp] def product (a : Expr) : List Expr → Expr
+  | [] => a
+  | b :: bs => product (a.mul b) bs
 
-section
-variable {K : Type*} [Field K] [CharZero K] (x : ℕ → K) (f g : Expr)
+@[simp] def quadratic (a b c : ℚ) (z : Expr) : Expr :=
+  ((times a (z.pow 2)).add (times b z)).add (.rat c)
 
-@[simp] theorem value_add : (f+g).value x = f.value x + g.value x := rfl
-@[simp] theorem value_neg : (-f).value x = -f.value x := rfl
-@[simp] theorem value_sub : (f-g).value x = f.value x - g.value x := (sub_eq_add_neg ..).symm
-@[simp] theorem value_mul : (f*g).value x = f.value x * g.value x := rfl
-@[simp] theorem value_pow (n : ℕ) : (f^n).value x = f.value x ^ n := rfl
-@[simp] theorem value_nat (n : ℕ) : (OfNat.ofNat n : Expr).value x = (n : K) := by
-  change ((n : ℚ) : K) = (n : K)
-  simp
-end
+@[simp] theorem times_value {K : Type*} [Field K] [CharZero K] (x : ℕ → K) (q : ℚ) (f : Expr) :
+    (times q f).value x = (q : K) * f.value x := rfl
+
+@[simp] theorem sub_value {K : Type*} [Field K] [CharZero K] (x : ℕ → K) (f g : Expr) :
+    (sub f g).value x = f.value x - g.value x := (sub_eq_add_neg ..).symm
 
 def Test.slope : Test → Expr
-  | .doubleC | .doubleW => 2
-  | .diagW | .diagHalf => 1
-  | .lowW | .lowShort | .lowLong => -1
+  | .doubleC | .doubleW => .rat 2
+  | .diagW | .diagHalf => .rat 1
+  | .lowW | .lowShort | .lowLong => .rat (-1)
   | _ => .var 0
 
 def Test.amp (s : Test) : Expr := if s = .diagHalf then .rat (1/2) else .var 17
 
-def orientation (left : Bool) : Expr := if left then 1 else -1
+def orientation (left : Bool) : Expr := if left then .rat 1 else .rat (-1)
 
 def Test.twist (s : Test) (left : Bool) : Expr :=
-  2 * orientation left * (if s.low then -1 else 2*s.amp-1)
+  product (.rat 2) [orientation left, if s.low then .rat (-1) else sub (times 2 s.amp) (.rat 1)]
 
 def Test.jetLead (s : Test) (left bar : Bool) : ℕ → Expr
-  | 0 => (if bar then .invVar 1 else T) *
-    (if small left bar then s.amp else if s.low then 1 else 1-s.amp)
-  | j+1 => s.jetLead left bar j *
-    ((if bar then s.twist left else -(s.twist left)) -
-      ((if small left bar then s.slope else 1) + .rat j))
+  | 0 => (if bar then (Expr.invVar 1) else T).mul
+    (if small left bar then s.amp else if s.low then .rat 1 else sub (.rat 1) s.amp)
+  | j+1 => (s.jetLead left bar j).mul <| sub (if bar then s.twist left else (s.twist left).neg)
+      ((if small left bar then s.slope else .rat 1).add (.rat j))
 
 def Test.leading (s : Test) (left : Bool) (i : ℕ) : Expr :=
-  if i=0 then 1 else if i<17 then .var i
+  if i=0 then .rat 1 else if i<17 then .var i
   else if s.partialJets && 24 ≤ i then s.jetLead left ((i-24)%2 != 0) ((i-24)/2)
-  else s.amp * s.slope^(i-17)
+  else s.amp.mul (s.slope.pow (i-17))
 
 /-- The actual leading coefficients, with the frozen rows' rational denominators. -/
 def Test.expected (s : Test) (left : Bool) : Expr :=
   let A := s.amp
   let p := s.slope
   let eps := orientation left
-  let L := eps*A*T*dl
-  let B := eps*T*dl*(.var 9)
+  let L := product eps [A,T,dl]
+  let B := product eps [T,dl,.var 9]
   let i := Expr.var 3
   let ti := Expr.invVar 1
   match s with
-  | .middle => 4*A*(p-1)*(2*p+3)*ti
-  | .upper => -8*A^2*(p-1)*(4*p+1)*ti
-  | .huge => -64*A^4*T*dl^2*p*(3*p-1)
-  | .doubleC => -8*A^2*(80*L^2+57*L+9)*ti
-  | .doubleW => eps*32*A^3*i*(160*L^2+176*L+49)
-  | .diagW => eps*288*A*i*(A-1)*(2*A-1)
-  | .diagHalf => 2880*i*T
-  | .lowW => eps*2*i*ti*(256*A*T-20*B-5)
-  | .lowShort => times (-63/2) (eps*i*(if left then 1 else ti)*(40*A*T+4*B+5))
-  | .lowLong => times (-3/2) (eps*i*(if left then ti else 1)*(20120*A*T-556*B-55))
+  | .middle => product (.rat 4) [A,sub p (.rat 1),(times 2 p).add (.rat 3),ti]
+  | .upper => product (.rat (-8)) [A.pow 2,sub p (.rat 1),(times 4 p).add (.rat 1),ti]
+  | .huge => product (.rat (-64)) [A.pow 4,T,dl.pow 2,p,sub (times 3 p) (.rat 1)]
+  | .doubleC => product (.rat (-8)) [A.pow 2,quadratic 80 57 9 L,ti]
+  | .doubleW => product eps [.rat 32,A.pow 3,i,quadratic 160 176 49 L]
+  | .diagW => product eps [.rat 288,A,i,sub A (.rat 1),sub (times 2 A) (.rat 1)]
+  | .diagHalf => product (.rat 2880) [i,T]
+  | .lowW => product eps [.rat 2,i,ti,sub (sub (product (.rat 256) [A,T]) (times 20 B)) (.rat 5)]
+  | .lowShort => times (-63/2) (product eps [i,if left then .rat 1 else ti,
+      (((times 40 A).mul T).add (times 4 B)).add (.rat 5)])
+  | .lowLong => times (-3/2) (product eps [i,if left then ti else .rat 1,
+      sub (sub (product (.rat 20120) [A,T]) (times 556 B)) (.rat 55)])
 
 def Test.shiftedCorner (s : Test) (p : Frac) : Degree := ⟨s.corner.x+p.depth,s.corner.y⟩
 

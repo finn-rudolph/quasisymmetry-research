@@ -11,7 +11,7 @@ small boundary allows the quadrupole to decay faster than x⁻¹. -/
 namespace QS.TStar.FixedCurvature.Pole
 open ChartCalc LaurentBoundary LaurentSeries HahnSeries
 noncomputable section
-local instance : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
+
 
 theorem pole_scale (f : Series) {n : ℤ} (hf : f.orderTop = n) (hn : n < 0) :
     ∃ κ : ℂ, κ ≠ 0 ∧ At κ f n 1 := by
@@ -57,6 +57,7 @@ theorem deriv_ne : derivative ℂ g.x ≠ 0 := by
 
 theorem theta_at {f : Series} {i : ℤ} {a : ℂ} (h : At b.κ f i a) :
     At b.κ (g.theta f) i ((i : ℂ)/b.n*a) := by
+  let : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
   have hd := b.mean.derivative b.unit
   have hn : (b.n : ℂ) ≠ 0 := by exact_mod_cast b.neg.ne
   have hi := hd.inv b.unit (by simp [b.unit,hn])
@@ -113,6 +114,7 @@ theorem dx_at (h : g.Solves) (s : Test) (hm : b.m = if s.low then -b.n else b.n)
 theorem time_at (h : g.Solves) (s : Test) (hm : b.m = if s.low then -b.n else b.n)
     {f : Series} {i : ℤ} {a : ℂ} (hf : At b.κ f i a) :
     At b.κ (g.time f) (i+b.n) (-(i : ℂ)/b.n*a) := by
+  let : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
   have hp := (((b.dx_at h s hm).mul (b.mean.inv b.unit one_ne_zero) b.unit).mul (b.theta_at hf) b.unit)
   have he : g.time f = (g.dx*g.x⁻¹)*g.theta f := by
     rw [← h.flow,Germ.time_apply,Germ.time_apply,Germ.theta_apply]

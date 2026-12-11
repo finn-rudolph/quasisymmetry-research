@@ -13,7 +13,7 @@ open ChartCalc LaurentSeries HahnSeries LaurentBoundary
 noncomputable section
 
 abbrev Series := LaurentSeries ℂ
-local instance : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
+variable [CharZero Series]
 
 structure Germ where
   tau : ℂ

@@ -7,7 +7,7 @@ public import QS.Lib.ConstantCurvatureBoundary
 namespace QS.TStar.FixedCurvature.Pole.Boundary
 open ChartCalc LaurentBoundary LaurentSeries HahnSeries
 noncomputable section
-local instance : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
+
 
 variable {g : Germ} {left : Bool} (b : Boundary g left)
 
@@ -103,12 +103,13 @@ theorem all_letters (h : g.Solves) (s : Test)
   · simp only [Germ.testVars,Germ.vars,Test.weight,Test.leading,h0,hi,hj,
       if_false,show i≠1 by omega,show i≠2 by omega,show i≠3 by omega,Expr.value,hs,ha,
       Degree.atIndex,zero_mul,one_mul,zero_add]
-    simpa [ha,hs] using b.iter_at (i-17)
+    simpa [Expr.value,ha,hs] using b.iter_at (i-17)
 
 theorem expectation (h : g.Solves) (s : Test) (hc : s.cone.Contains b.n b.m)
     (hm : s.partialJets = true → b.m = if s.low then -b.n else b.n)
     (hs : s.slope.value b.args = b.p) (ha : s.amp.value b.args = b.A)
     (checked : s.check left = true) : (s.expected left).value b.args = 0 := by
+  let : CharZero Series := charZero_of_injective_ringHom (C : ℂ →+* Series).injective
   apply s.zero_of_boundary left checked b.unit hc (g.testVars s left) b.args
     (by simpa [Germ.testVars,Germ.vars] using b.x_ne)
     (by simpa [Germ.testVars,Germ.vars] using ((map_ne_zero (C : ℂ →+* Series)).mpr h.dt))
