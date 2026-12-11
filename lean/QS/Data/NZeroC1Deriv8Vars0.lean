@@ -13,6 +13,8 @@ public meta import QS.Data.NZeroC1Deriv8Input
 namespace QS.Cert.Data.NZeroC1Deriv8Vars0
 open QS.Cert QS.Cert.DerivReplay QS.Cert.Data.NZeroC1
 
+set_option maxRecDepth 100000
+
 def value : CPoly := unpack (eval% pack (var 1052688 2 0 (shift 65536 0 QS.Cert.Data.NZeroC1Deriv8Input.source)))
 
 end QS.Cert.Data.NZeroC1Deriv8Vars0

@@ -10,6 +10,10 @@ public import QS.Statements.M155Alt1R43SqrtFiniteTreeAccept
 
 namespace QS
 
+-- This frozen 166- or 671-node finite tree exceeded the default kernel budget.
+set_option maxRecDepth 32000 in
+-- Allow the closed pivot and cofactor checks to finish on the cluster.
+set_option maxHeartbeats 12000000 in
 public theorem M155Alt1R43SqrtFiniteTreeAccept.proof : M155Alt1R43SqrtFiniteTreeAccept := by
   unfold M155Alt1R43SqrtFiniteTreeAccept
   decide +kernel

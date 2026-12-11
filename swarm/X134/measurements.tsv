@@ -41,3 +41,5 @@ c054dc4	cluster 32608396	M155 W0m1 nine series rows	all public proofs including 
 X118 original	workstation	NZeroC1Row2Accept	direct frozen C1 derivative check	23	4 GiB cap	killed
 X134 staged	workstation	NZeroC1Row2Accept	seven derivative variables, 57 balanced addition nodes, full public theorem	191.58	1782088 KiB	pass
 X118 original	workstation	M155 Alt3 finite R3H04	direct frozen series acceptance	37.32	6476320 KiB	killed, exit 137
+c054dc4	cluster 32608365	M152 18 public Dv/R rows	all staged M152 curve polynomials and Full sharing	1725.47	16170568 KiB max process; 127093628 KiB batch	pass
+c054dc4	cluster 32608379	M155 25 finite public rows	four charts' assigned R rows	1682.75	6085488 KiB max process	pass

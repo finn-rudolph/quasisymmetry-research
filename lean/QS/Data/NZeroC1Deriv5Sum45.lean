@@ -13,6 +13,8 @@ public meta import QS.Data.NZeroC1Deriv5Sum34
 namespace QS.Cert.Data.NZeroC1Deriv5Sum45
 open QS.Cert QS.Cert.DerivReplay QS.Cert.Data.NZeroC1
 
+set_option maxRecDepth 100000
+
 def value : CPoly := unpack (eval% pack (plus QS.Cert.Data.NZeroC1Deriv5Sum33.value QS.Cert.Data.NZeroC1Deriv5Sum34.value))
 
 end QS.Cert.Data.NZeroC1Deriv5Sum45

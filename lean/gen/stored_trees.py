@@ -316,7 +316,12 @@ class TreeWriter:
         self.mods.write("Statements",st,["QS.Data."+self.mod],"@[expose] public section\n\nnamespace QS\n\n"
                         f"/-- {self.source.name}. The full finite tree closes on the stored series coefficients. -/\n"
                         f"def {st} : Prop := Cert.Branch.check Cert.Data.{self.mod}.cert = true\n\nend QS",f"`QS.{st}`",self.source.name)
-        self.mods.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
+        options=("-- This frozen 166- or 671-node finite tree exceeded the default kernel budget.\n"
+                 "set_option maxRecDepth 32000 in\n"
+                 "-- Allow the closed pivot and cofactor checks to finish on the cluster.\n"
+                 "set_option maxHeartbeats 12000000 in\n"
+                 if self.mod in ("M155Alt1R43SqrtFiniteTree","M155Alt3FiniteTree") else "")
+        self.mods.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\n{options}public theorem {st}.proof : {st} := by\n"
                         f"  unfold {st}\n  decide +kernel\n\nend QS","","")
         self.mods.register()
         print(self.mod,self.node_count,"tree nodes",flush=True)

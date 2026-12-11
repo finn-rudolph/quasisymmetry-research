@@ -44,6 +44,7 @@ def generate(w,row):
         chunks+=re.findall(rf'^def ({source}Block\d+_\d+) : CPoly',p.read_text(),re.M)
     chunks.sort(key=lambda n:tuple(map(int,re.search(r'Block(\d+)_(\d+)',n).groups())))
     assert chunks
+    data_options=['set_option maxRecDepth 100000'] if len(chunks)>16 else []
     rawdefs=['set_option maxRecDepth 32000']
     if len(chunks)>16:
         parts=[f'part{i}' for i in range(len(chunks))]
@@ -65,7 +66,7 @@ def generate(w,row):
     for j,terms in enumerate(fieldterms):
         mod=var+str(j); val=f'QS.Cert.Data.{mod}.value'; pr=f'QS.Cert.{mod}.checked'
         w.write('Data',mod,['QS.Lib.CertDerivReplay','QS.Data.'+raw],
-                [f'def value : CPoly := '+packed(f'(var {bias} {order} {j} (shift {den} 0 {srcname}))')],opens=OPENS,native=True)
+                [*data_options,f'def value : CPoly := '+packed(f'(var {bias} {order} {j} (shift {den} 0 {srcname}))')],opens=OPENS,native=True)
         w.write('Proofs',mod,['QS.Data.'+mod],['set_option maxRecDepth 100000',
                 f'theorem checked : derivVar bias {order} {j} {scaled} = {val} :=\n  beq_iff_eq.mp (by decide +kernel)'],
                 ns='QS.Cert.'+mod,opens=OPENS)
@@ -78,7 +79,7 @@ def generate(w,row):
         mod=f'{root}Sum{serial}'; serial+=1
         val=f'QS.Cert.Data.{mod}.value'; name='QS.Cert.'+mod+'.node'
         mods=sorted(a.imports)
-        w.write('Data',mod,['QS.Data.'+m for m in mods],[f'def value : CPoly := '+packed(a.value)],opens=OPENS,native=True)
+        w.write('Data',mod,['QS.Data.'+m for m in mods],[*data_options,f'def value : CPoly := '+packed(a.value)],opens=OPENS,native=True)
         w.write('Proofs',mod,['QS.Data.'+mod,*['QS.Proofs.'+m for m in mods]],['noncomputable section',
                 'set_option maxRecDepth 100000',
                 f'def compute : Node bias {order} {scaled} :=\n  {a.proof}',

@@ -11,6 +11,8 @@ public meta import QS.Data.NZeroC1Deriv8Vars6
 namespace QS.Cert.Data.NZeroC1Deriv8Sum17
 open QS.Cert QS.Cert.DerivReplay QS.Cert.Data.NZeroC1
 
+set_option maxRecDepth 100000
+
 def value : CPoly := unpack (eval% pack (plus (plus (plus (shift 2 (nat_lit 1099512614670) QS.Cert.Data.NZeroC1Deriv8Vars6.value) (shift (-32) (nat_lit 1099512615183) QS.Cert.Data.NZeroC1Deriv8Vars6.value)) (plus (shift (-2) (nat_lit 1099512679950) QS.Cert.Data.NZeroC1Deriv8Vars6.value) (shift 856 (nat_lit 1099512680208) QS.Cert.Data.NZeroC1Deriv8Vars6.value))) (plus (plus (shift (-64) (nat_lit 1099512680463) QS.Cert.Data.NZeroC1Deriv8Vars6.value) (shift (-640) (nat_lit 1099512680721) QS.Cert.Data.NZeroC1Deriv8Vars6.value)) (plus (shift (-160) (nat_lit 1099512745743) QS.Cert.Data.NZeroC1Deriv8Vars6.value) (shift (-3200) (nat_lit 1099512746001) QS.Cert.Data.NZeroC1Deriv8Vars6.value)))))
 
 end QS.Cert.Data.NZeroC1Deriv8Sum17
