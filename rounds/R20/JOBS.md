@@ -90,3 +90,8 @@ report).
 | 12-11 02:10 | X134/finite_rows | SUB | 32608200 | mit_preemptable, 32 cores (nomultithread), 380 GB, 2 h 40: cluster worktree `lean_X134c` at 8af2eac (build cache copied from `lean_X134`), `finite.sh finite_rows` (20 side by side); build log `../out/X134/finite_rows/build_<job>.log` |
 | 12-11 02:10 | X134/sqrt_plus | SUB | 32608201 | as finite_rows, in `lean_X134d`, `finite.sh sqrt_plus` (16 side by side) |
 | 12-11 02:10 | X134/sqrt_minus | SUB | 32608202 | as finite_rows, in `lean_X134e`, `finite.sh sqrt_minus` (16 side by side) |
+| 12-11 02:14 | X134/curve_rows, finite_rows, sqrt_plus, sqrt_minus | NOTE | 32606844, 32608200-2 | cancelled by the orchestrator (curve_rows after 17 min, the three while pending): X134's 02:12 request (`swarm/X134/cluster/README.md`, explicit_joins) replaces their sources; 144 of the M152 proof files changed since 476eea8, so little of curve_rows' work would have been reused |
+| 12-11 02:14 | X134/curve_rows | SUB | 32608365 | as 32606844, in `lean_X134b` moved to c054dc4 (Lean as af53b2c), keeping its build cache |
+| 12-11 02:14 | X134/finite_rows | SUB | 32608379 | as 32608200, in `lean_X134c` moved to c054dc4 |
+| 12-11 02:14 | X134/sqrt_plus | SUB | 32608389 | as 32608201, in `lean_X134d` moved to c054dc4 |
+| 12-11 02:14 | X134/sqrt_minus | SUB | 32608396 | as 32608202, in `lean_X134e` moved to c054dc4 |
