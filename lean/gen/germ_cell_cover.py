@@ -7,12 +7,11 @@ against its actual selected monomials. Sign trichotomies generate the covering p
 from fractions import Fraction
 from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import sys
 
 import sympy as sp
-from germ_cell import ROOT, SOURCE, ref, render_list
+from germ_cell import ROOT, ref, render_list, update_register
 
 sys.path.insert(0, str(ROOT / "swarm/X116"))
 import affine as af
@@ -245,8 +244,7 @@ def generate(ch):
 def main():
     for ch in "CDZ":
         generate(ch)
-    reg = ROOT / "lean/STATEMENTS.md"
-    reg.write_text("\n".join([s for s in reg.read_text().splitlines() if "lean/gen/germ_cell_cover.py" not in s] + rows) + "\n")
+    update_register(rows)
 
 
 if __name__ == "__main__":
