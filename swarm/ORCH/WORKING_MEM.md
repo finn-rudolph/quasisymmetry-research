@@ -107,7 +107,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   otherwise read the status lines about hourly.
 - Next (standing go, now that D1 is merged): K2b part two (`CurveNoPoleI`-`III`), N = 0 (`NineRowsGenericFibre`), X112's
   three D1 lemmas (`no_threefold_over_position_surface`, `lineFactor_coefficients`, `lineFactor_axis`). `QS.N` rests on
-  `CurveNoPoleII`, `NineRowsGenericFibre`, `no_threefold_over_position_surface` (11 Dec 11:40).
+  `NineRowsGenericFibre` (X138), `no_threefold_over_position_surface` (X139) (11 Dec 12:05; X135, X136, X137 merged).
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
@@ -127,7 +127,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   `lean_X134`, `b`-`e`, `lean_X124b`, `lean_X118`, `lean_X106`: cluster_rm.sh refuses `--worktree` for `lean_*` names
   (it expects `mhd_<name>`); the user (11 Dec): leave them in place. Cluster repo `.git/gc.log` blocks auto-gc (`bad object
   worktrees/lean_X134b/HEAD`). `LEAN_NUM_THREADS` bounds how many modules lake builds side by side: never 1 for a
-  build of many modules. check.py fixed (ea32b8d): the axioms file gets the module names as one string.
+  build of many modules. check.py fixed (ea32b8d): the axioms file gets the module names as one string. check.py passed a register that
+  still held merge-conflict markers (X136's merge): a check for them would help.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 - Memory: shares by what is free (the user, 10 Dec); `swarm.slice` still caps all runs at 9 GB together (15 GB
