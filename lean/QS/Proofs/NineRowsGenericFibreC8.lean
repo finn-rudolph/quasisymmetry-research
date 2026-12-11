@@ -30,7 +30,7 @@ def Direction.guard : Direction → Elim
   | .d135 => Data.C8.gcd.P1
   | .d123 => Data.C8.gcd.P2
 
-private theorem map_elim {A B : Type*} [CommRing A] [CommRing B]
+theorem map_elim {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (x : ℕ → A) (p : Elim) : f (elimEval x p) = elimEval (fun j => f (x j)) p := by
   simp [elimEval,emono,map_list_sum,map_list_prod,List.map_map,Function.comp_def]
 

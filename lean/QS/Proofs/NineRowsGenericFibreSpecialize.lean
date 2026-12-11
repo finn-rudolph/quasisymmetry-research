@@ -2,7 +2,7 @@ module
 
 public import QS.Lib.NineRowsGenericFibreValuation
 public import QS.Proofs.NineRowsGenericFibrePackedState
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.Tactic.FinCases
 
@@ -30,6 +30,7 @@ def movingPosition (d : Direction) : Fin 3 → RadialBase :=
 structure RadialModel (k : Constants ℂ) (d : Direction) where
   E : Type
   [field : Field E]
+  [closed : IsAlgClosed E]
   V : ValuationSubring E
   base : RadialBase →+* V
   [localBase : IsLocalHom base]
@@ -40,7 +41,7 @@ structure RadialModel (k : Constants ℂ) (d : Direction) where
   rows : ∀ i, familyRow i (rawInput (base.comp MvPowerSeries.C) k (base ∘ movingPosition d) y)
     (base (MvPowerSeries.X 0)) (y 4) = 0
 
-attribute [instance] RadialModel.field RadialModel.localBase
+attribute [instance] RadialModel.field RadialModel.closed RadialModel.localBase
 
 theorem map_evalRaw {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (x : ℕ → A) (p : CPoly) :
     f (Cert.eval x p) = Cert.eval (f ∘ x) p := by simp [Cert.eval,mono,map_list_sum,List.map_map,Function.comp_def]
@@ -89,7 +90,8 @@ theorem radial_model_of_affine (k : Constants ℂ) (d : Direction) (F : Type) [F
   obtain ⟨H,y,hH,hy,hone⟩ := valuation_normalize V q rfl
   have hy4 : (y 4 : E) = H := by simpa [q,Matrix.cons_val] using hy 4
   have hh : y 4 ≠ 0 := fun he => hH (hy4.symm.trans (congrArg Subtype.val he))
-  refine ⟨⟨E,inferInstance,V,θ,hlocal,hθ,y,hone,hh,?_⟩⟩
+  refine ⟨{ E := E, field := inferInstance, closed := inferInstance, V := V, base := θ, localBase := hlocal,
+            base_injective := hθ, y := y, unit_coord := hone, h_nonzero := hh, rows := ?_ }⟩
   let σ := θ.comp MvPowerSeries.C
   let X := rawInput σ k (θ ∘ movingPosition d) y
   let Y := f' ∘ affineChart κ a u v e ∘ chartVal k
@@ -104,18 +106,18 @@ theorem radial_model_of_affine (k : Constants ℂ) (d : Direction) (F : Type) [F
   have hs : V.subtype ∘ X = fun j => (z^rawStateWeight j * H^rawVelocityWeight j)*Y j := by
     funext j
     by_cases hj : j < 7
-    · let i : Fin 7 := ⟨j,hj⟩
-      change (X i : E) = (z^rawStateWeight i * H^rawVelocityWeight i)*Y i
-      fin_cases i
+    · suffices ∀ r : Fin 7, (X r : E) = (z^rawStateWeight r * H^rawVelocityWeight r)*Y r from this ⟨j,hj⟩
+      intro r
+      fin_cases r
       all_goals simp only [X,Y,rawInput,Function.comp_apply,chartVal,Fin.isValue,Nat.reduceLT,dite_true,
         Matrix.cons_val,affineChart_coord,affineCoord,rawStateWeight,rawVelocityWeight,ite_true,ite_false,pow_one,pow_zero,mul_one]
       · exact (hp 0).symm
       · exact (hp 1).symm
       · exact (hp 2).symm
-      · simpa [q,mul_left_comm,Matrix.cons_val] using hy 0
-      · simpa [q,mul_left_comm,Matrix.cons_val] using hy 1
-      · simpa [q,mul_left_comm,Matrix.cons_val] using hy 2
-      · change (y 3 : E)^2 = _
+      · simpa [q,mul_assoc,mul_left_comm,mul_comm,Matrix.cons_val] using hy 0
+      · simpa [q,mul_assoc,mul_left_comm,mul_comm,Matrix.cons_val] using hy 1
+      · simpa [q,mul_assoc,mul_left_comm,mul_comm,Matrix.cons_val] using hy 2
+      · change (y 3 : E)^2 = (z^2*H^2)*f' e
         have h3 : (y 3 : E) = H*(z*w) := hy 3
         rw [h3,mul_pow,mul_pow,hw]
         ring
@@ -130,7 +132,7 @@ theorem radial_model_of_affine (k : Constants ℂ) (d : Direction) (F : Type) [F
   intro i
   apply Subtype.ext
   change V.subtype (familyRow i X (θ (MvPowerSeries.X 0)) (y 4)) = 0
-  rw [familyRow_map,hs,show V.subtype (θ (MvPowerSeries.X 0)) = z from rfl,hy4,familyRow_at_scaled]
+  rw [familyRow_map,hs,show V.subtype (θ (MvPowerSeries.X 0)) = z from rfl,show V.subtype (y 4) = H from hy4,familyRow_at_scaled]
   have hr := congrArg f' (rows i)
   rw [map_evalRaw,map_zero] at hr
   exact mul_eq_zero_of_right _ hr

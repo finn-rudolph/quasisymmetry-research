@@ -16,7 +16,7 @@ namespace QS.NineRowsGenericFibreProof
 open Cert Cert.BranchRank
 noncomputable section
 
-def centreOf : Fin 3 → Centre := ![.u,.v,.q]
+@[expose] def centreOf : Fin 3 → Centre := ![.u,.v,.q]
 abbrev AllJets (d : Direction) := (j : Fin 3) → ClosedAlgebra d (centreOf j) ℚ
 
 theorem centre_order (b : Centre) : b.order ≤ 4 := by cases b <;> decide
@@ -70,7 +70,7 @@ theorem allJets_lower (d : Direction) : 21 ≤ Module.finrank ℚ (AllJets d) :=
   have hq := closed_jet_lower d (centreOf 2) ℚ
   exact Nat.add_le_add (Nat.add_le_add hu hv) hq
 
-def allJetPoint (d : Direction) (n : ℕ) : AllJets d := fun j => closedImage d (centreOf j) ℚ n
+@[expose] def allJetPoint (d : Direction) (n : ℕ) : AllJets d := fun j => closedImage d (centreOf j) ℚ n
 
 theorem map_mono' {A B : Type*} [CommMonoid A] [CommMonoid B] (φ : A →* B) (x : ℕ → A) (m : ℕ) :
     φ (mono x m) = mono (φ ∘ x) m := by simp [mono,Function.comp_def]
@@ -89,7 +89,7 @@ theorem moment_pad (d : Direction) (k : Fin 3) (m : Col (centreOf k).order) :
     intro he
     fin_cases k <;> fin_cases j <;> first | contradiction | cases he
 
-def closedWeights : List ℕ := [1,1,1,2,1]
+@[expose] def closedWeights : List ℕ := [1,1,1,2,1]
 abbrev moments {A : Type*} [CommRing A] [Algebra ℚ A] (x : ℕ → A) := columnSpan x closedWeights 10
 
 theorem mem_moments {A : Type*} [CommRing A] [Algebra ℚ A] (x : ℕ → A) {m : ℕ}
@@ -128,7 +128,7 @@ private theorem pair_value {A B : Type*} [CommRing A] [CommRing B] (x : ℕ → 
   · exact map_certificate (RingHom.fst A B) (fun n => (x n,y n)) p
   · exact map_certificate (RingHom.snd A B) (fun n => (x n,y n)) p
 
-private theorem pair_monomial {A B : Type*} [CommMonoid A] [CommMonoid B] (x : ℕ → A) (y : ℕ → B) (m : ℕ) :
+theorem pair_monomial {A B : Type*} [CommMonoid A] [CommMonoid B] (x : ℕ → A) (y : ℕ → B) (m : ℕ) :
     mono (fun n => (x n,y n)) m = (mono x m,mono y m) := by
   apply Prod.ext
   · exact map_mono' (MonoidHom.fst A B) (fun n => (x n,y n)) m
@@ -157,40 +157,47 @@ theorem jets_are_zeros (d : Direction) (p : ℕ × CPoly) (hp : p ∈ d.full) : 
   have h := closed_full_vanish d (centreOf j) ℚ i
   simpa only [Direction.fullAt,List.getD,i,List.getElem?_eq_getElem hk,Option.getD_some] using h
 
-private theorem injective_of_quotient_bound {P Q : Type*} [AddCommGroup P] [AddCommGroup Q]
-    [Module ℚ P] [Module ℚ Q] [Module.Finite ℚ P] (f : P →ₗ[ℚ] Q) (hf : LinearMap.range f = ⊤)
-    (hP : Module.finrank ℚ P ≤ 21) (hQ : 21 ≤ Module.finrank ℚ Q) : Function.Injective f := by
-  have he := f.finrank_range_add_finrank_ker
-  rw [hf,finrank_top] at he
-  exact LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp (by omega))
+theorem projected_moments_surjective {B A : Type} [CommRing B] [CommRing A] [Algebra ℚ B] [Algebra ℚ A]
+    (b : ℕ → B) (x : ℕ → A) (ws : List ℕ) (n : ℕ) (hb : columnSpan b ws n = ⊤) :
+    LinearMap.range ((LinearMap.fst ℚ B A).comp (columnSpan (fun j => (b j,x j)) ws n).subtype) = ⊤ := by
+  let c (j : Fin (Macaulay.columns ws n).length) := (Macaulay.columns ws n)[j]
+  exact range_fst (fun j => mono (fun k => (b k,x k)) (c j)) (fun j => mono b (c j))
+    (fun j => congrArg Prod.fst (pair_monomial b x (c j))) hb
 
--- Instantiating the projection compares dependent types indexed by the 581 Macaulay columns.
-set_option maxHeartbeats 1000000 in
+theorem finite_columns {A : Type} [CommRing A] [Algebra ℚ A] (x : ℕ → A) (ws : List ℕ) (n : ℕ) :
+    Module.Finite ℚ (columnSpan x ws n) :=
+  Module.Finite.span_of_finite ℚ (Set.finite_range (fun j : Fin (Macaulay.columns ws n).length =>
+    mono x ((Macaulay.columns ws n)[j])))
+
+private theorem injective_projection {B A : Type} [CommRing B] [CommRing A] [Algebra ℚ B] [Algebra ℚ A]
+    (b : ℕ → B) (x : ℕ → A) (ws : List ℕ) (n : ℕ)
+    (hB : columnSpan b ws n = ⊤) (hQ : 21 ≤ Module.finrank ℚ B)
+    (hT : Module.finrank ℚ (columnSpan (fun i => (b i,x i)) ws n) ≤ 21) :
+    let T := columnSpan (fun i => (b i,x i)) ws n
+    Function.Injective ((LinearMap.fst ℚ B A).comp T.subtype) := by
+  let y (i : ℕ) := (b i,x i)
+  let T := columnSpan y ws n
+  let f := (LinearMap.fst ℚ B A).comp T.subtype
+  letI := finite_columns y ws n
+  have hr := projected_moments_surjective b x ws n hB
+  have he := LinearMap.finrank_range_add_finrank_ker (K := ℚ) (V := T) (V₂ := B) f
+  change LinearMap.range f = ⊤ at hr
+  rw [hr,finrank_top] at he
+  change Module.finrank ℚ T ≤ 21 at hT
+  have hk : Module.finrank ℚ (LinearMap.ker f) = 0 := by omega
+  exact LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp hk)
+
 /-- Restricting a degree-ten moment of a second zero algebra to the
 three closed jets detects equality. The second factor may be nonreduced. -/
 theorem moments_injective {A : Type} [CommRing A] [Algebra ℚ A] (d : Direction) (x : ℕ → A)
     (hx : ∀ p ∈ d.full, Cert.eval x p.2 = 0) :
     let T := moments (fun n => (allJetPoint d n,x n))
     Function.Injective ((LinearMap.fst ℚ (AllJets d) A).comp T.subtype) := by
-  let y (n : ℕ) := (allJetPoint d n,x n)
-  let T := moments y
-  let f := (LinearMap.fst ℚ (AllJets d) A).comp T.subtype
-  have hT : Module.finrank ℚ T ≤ 21 := c3_degree_ten d y (by
-    intro p hp
-    change Cert.eval (fun n => (allJetPoint d n,x n)) p.2 = 0
-    rw [pair_value,jets_are_zeros d p hp,hx p hp]
-    rfl)
-  let nums := Macaulay.columns closedWeights 10
-  let codes (j : Fin nums.length) := nums[j]
-  have hr : LinearMap.range f = ⊤ := range_fst (fun j => mono y (codes j))
-    (fun j => mono (allJetPoint d) (codes j)) (fun j => congrArg Prod.fst (pair_monomial (allJetPoint d) x (codes j)))
-    (spans_all_jets d)
-  letI : Module.Finite ℚ T := Module.Finite.span_of_finite ℚ (Set.finite_range (fun j => mono y (codes j)))
-  have he := f.finrank_range_add_finrank_ker
-  rw [hr,finrank_top] at he
-  have hQ := allJets_lower d
-  have hk : Module.finrank ℚ (LinearMap.ker f) = 0 := by omega
-  exact LinearMap.ker_eq_bot.mp (Submodule.finrank_eq_zero.mp hk)
+  apply injective_projection (allJetPoint d) x closedWeights 10 (spans_all_jets d) (allJets_lower d)
+  apply c3_degree_ten d
+  intro p hp
+  rw [pair_value,jets_are_zeros d p hp,hx p hp]
+  rfl
 
 theorem transfer_monomial {A : Type} [CommRing A] [Algebra ℚ A] (d : Direction) (x : ℕ → A)
     (hx : ∀ p ∈ d.full, Cert.eval x p.2 = 0) {m : ℕ} (hm : m ∈ Macaulay.columns closedWeights 10)

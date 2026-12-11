@@ -15,7 +15,7 @@ noncomputable section
   | 0 => ⟨[(-1,1),(-1,256)],1⟩
   | j+1 => varPoly j
 
-def hyperPoint {A : Type*} [CommRing A] (x : ℕ → A) : ℕ → A
+@[expose] def hyperPoint {A : Type*} [CommRing A] (x : ℕ → A) : ℕ → A
   | 0 => -(x 0+x 1)
   | j+1 => x j
 

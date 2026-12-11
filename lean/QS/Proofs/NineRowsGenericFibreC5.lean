@@ -15,6 +15,8 @@ noncomputable section
 inductive SlopeCentre | u | v
   deriving DecidableEq
 
+def branchJets : SlopeCentre → List Jet | .u => U.jets | .v => V.jets
+
 def branchCert : SlopeCentre → Fin 4 → Certificate
   | .u => ![U.cert0,U.cert1,U.cert2,U.cert3]
   | .v => ![V.cert0,V.cert1,V.cert2,V.cert3]

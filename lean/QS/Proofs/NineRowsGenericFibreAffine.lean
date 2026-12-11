@@ -20,7 +20,7 @@ abbrev positionX (j : Fin 3) : PositionK :=
 private theorem positionX_ne (j : Fin 3) : positionX j ≠ 0 :=
   fun h => MvPolynomial.X_ne_zero j ((IsFractionRing.injective _ PositionK) (h.trans (map_zero _).symm))
 
-def affineCoord {F : Type*} [Field F] (κ : PositionK →+* F) (a u v e : F) : Coord → F
+@[expose] def affineCoord {F : Type*} [Field F] (κ : PositionK →+* F) (a u v e : F) : Coord → F
   | .t => κ (positionX 0)
   | .c => κ (positionX 1)
   | .d => κ (positionX 2)

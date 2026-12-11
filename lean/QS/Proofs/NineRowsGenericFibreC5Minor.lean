@@ -17,8 +17,6 @@ namespace QS.NineRowsGenericFibreProof
 open TStar.Grading Cert Cert.Place Cert.BranchRank Cert.BranchRank.Examples
 noncomputable section
 
-def branchJets : SlopeCentre → List Jet | .u => U.jets | .v => V.jets
-
 def hJet : Jet := ⟨[(65536,[(1,0)])],1⟩
 
 def modHCert (b : SlopeCentre) : Certificate :=
@@ -71,18 +69,31 @@ private def hRow (b : SlopeCentre) (j : Col 3) : Row (modHCert b) :=
     obtain ⟨h,s,a,hh,he⟩ := mem_columns.mp (List.mem_toFinset.mp j.property)
     exact mem_columns.mpr ⟨h,s,a,show a+s+h≤4 by omega,he⟩)⟩)
 
+private theorem h_coeff (i j : ℕ) (hi : localDegree i ≤ 3) :
+    ((productRow 4 i hJet).lookup j).getD [] = if j = i+65536 then [(1,0)] else [] := by
+  have he : localDegree 65536 = 1 := by decide
+  have hp : productRow 4 i hJet = [(i+65536,[(1,0)])] := by
+    simp [productRow,hJet,he,show 1+localDegree i ≤ 4 by omega,Nat.add_comm 65536]
+  rw [hp]
+  by_cases hx : j = i+65536
+  · subst j; simp
+  · have hb : (j == i+65536) = false := beq_eq_false_iff_ne.mpr hx
+    simp [List.lookup_cons,hx,hb]
+
+private theorem h_entry_of (c : Certificate) (i : Row c) (j : Col c.order) (s t : ℕ)
+    (ho : c.order = 4) (hgen : c.generators[i.1] = hJet)
+    (hu : i.2.val = s) (hv : j.val = t) (hd : localDegree s ≤ 3) :
+    entry c i j = if t = s+65536 then [(1,0)] else [] := by
+  simp only [entry,hgen,hu,hv,ho]
+  exact h_coeff s t hd
+
 private theorem h_entry (b : SlopeCentre) (i : Col 3) (j : Col 4) :
     entry (modHCert b) (hRow b i) j = if j.val = i.val+65536 then [(1,0)] else [] := by
-  have h := (col_bounds (by decide : 3<256) (List.mem_toFinset.mp i.property)).2
-  have he : localDegree 65536 = 1 := by decide
-  change ((productRow 4 i.val (((branchJets b) ++ [hJet])[(branchJets b).length]'(by simp))).lookup j.val).getD [] = _
-  rw [List.getElem_append_right (le_refl _)]
-  simp only [Nat.sub_self,List.getElem_cons_zero,productRow,hJet,List.filterMap_cons,List.filterMap_nil,
-    he,ite_eq_left (show 1+localDegree i.val ≤ 4 by omega),Nat.add_comm 65536]
-  by_cases hx : j.val = i.val + 65536
-  · rw [if_pos hx,hx]; simp
-  · rw [if_neg hx]; simp [List.lookup_cons,hx,Ne.symm hx]
-
+  let k := (hRow b i).1
+  have hk : (modHCert b).generators[k] = hJet :=
+    List.getElem_concat_length (l := branchJets b) (a := hJet) rfl k.isLt
+  have hd := (col_bounds (e := 3) (by decide) (List.mem_toFinset.mp i.property)).2
+  exact h_entry_of (modHCert b) (hRow b i) j i.val j.val rfl hk (by unfold hRow; exact Eq.refl i.val) rfl hd
 
 theorem branch_mod_h_upper {K : Type} [Field K] [CharZero K] (b : SlopeCentre) (x : ℕ → K)
     (ht : x 0 ≠ 0) (hc : x 1 ≠ 0) (hd : x 2 ≠ 0) :

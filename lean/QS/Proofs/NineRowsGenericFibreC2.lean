@@ -19,7 +19,7 @@ theorem boundary_value {A : Type} [CommRing A] [Algebra ℚ A] (x : ℕ → A) (
   exact t.nine (t.unitAlphabet (ordinaryRep_var x 0) (ordinaryRep_var x 1) (ordinaryRep_var x 2)
     (ordinaryRep_var x 3) (ordinaryRep_var x 4)) i
 
-private theorem lift_check (l : Fin 5) :
+theorem lift_check (l : Fin 5) :
     checkSum ((liftTerms l).map fun t => (t.1,packedBoundary t.2)) = true := by
   obtain ⟨h0,h1,h2,h3,h4⟩ := NZeroC2LiftsAccept.proof
   fin_cases l
