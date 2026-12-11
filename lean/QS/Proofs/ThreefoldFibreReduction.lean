@@ -2,6 +2,7 @@ module
 
 public import QS.Proofs.ThreefoldFibreAxis
 public import QS.Proofs.ThreefoldFibreBoundary
+public import QS.Lib.ThreefoldFibreAffinePole
 public import QS.Lib.ThreefoldFibreRegular
 public import QS.Lib.ThreefoldFibreAntidiagonal
 import Mathlib.Algebra.CharP.Algebra
@@ -54,7 +55,8 @@ theorem affine_velocities_of_algebraic_sum (k : Constants ℂ) (hk : k.dl*k.hF �
       (InfinityPlace.slope k I : FunctionField I)*planeVelocity I 0)) :
     ∃ U V u₀ v₀ : FibreConstants I,
       planeVelocity I 1 = (U : FunctionField I)*planeVelocity I 0 + u₀ ∧
-      planeVelocity I 2 = (V : FunctionField I)*planeVelocity I 0 + v₀ := sorry
+      planeVelocity I 2 = (V : FunctionField I)*planeVelocity I 0 + v₀ :=
+  affine_velocities k hk hs ht hb hA ha hsum
 
 /-- M148 §§5–6. The two affine directions give the linear differential
 system (5.1). Its exponents at t-infinity bound the intercepts and then

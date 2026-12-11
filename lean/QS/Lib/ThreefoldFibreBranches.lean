@@ -73,6 +73,7 @@ private theorem axis_nonzero_input (mirror : Bool) (band : Fin 3) (x : ℕ → F
 
 -- The longest target has five monomials, each decoded on the first nine letters.
 set_option maxRecDepth 4096 in
+-- Decoding the branch targets repeatedly reduces the evaluation of the first nine letters.
 set_option maxHeartbeats 1200000 in
 private theorem axis_target_value (mirror : Bool) (band : Fin 3) (x : ℕ → F) (ha : x 1 = 1) :
     eval x ((axisCert mirror band).target.getD []) =

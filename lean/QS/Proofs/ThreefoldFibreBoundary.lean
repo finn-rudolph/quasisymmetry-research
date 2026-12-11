@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.ThreefoldFibreFlow
+public import QS.Lib.ThreefoldFibreConicFlow
 import QS.Lib.VelocityBoundaryRoots
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Tactic.FinCases
@@ -25,7 +25,8 @@ theorem conic_chart_has_flow (k : Constants ℂ) (hs : IsDStable k I)
     (P : InfinityPlace I) (h : P.ring) (x : Fin 3 → P.ring) (e : P.ring)
     (hh : P.residue h = 0) (hx : ∀ j, (x j : Closure I) = (h : Closure I)*velocity I j)
     (he : (e : Closure I) = (h : Closure I)^2*incl I (toFF I (coord .eta)))
-    (ha : P.residue (x 0) = 0) (hunit : ∃ j, x j = 1) : P.HasConicFlow x e := sorry
+    (ha : P.residue (x 0) = 0) (hunit : ∃ j, x j = 1) : P.HasConicFlow x e :=
+  conic_flow k hs ht hb hdim P h x e hh hx he ha hunit
 
 private theorem negate_centre (P : InfinityPlace I) (u v : ℤ) (H : ConicCentre P u v) :
     ConicCentre P (-u) (-v) := by
