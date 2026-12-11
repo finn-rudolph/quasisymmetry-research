@@ -274,3 +274,4 @@ The user's decisions that bear on the rows (8 Dec):
 | `QS/Data/GermCellCoverC.lean` | GermCellII C sign tree leaves | `swarm/sw run X122 lean/gen/germ_cell_cover.py` (output sha256 27e325f28081c505df6857cd1cb9f26526e62e6e0a8f164bb757685f3548fe2b) | light | draft X122 | |
 | `QS/Data/GermCellCoverD.lean` | GermCellII D sign tree leaves | `swarm/sw run X122 lean/gen/germ_cell_cover.py` (output sha256 7f25bc77290eed1d7ab61a4ae9d317bb13e494c13890a1156c38113e8134fcf4) | light | draft X122 | |
 | `QS/Data/GermCellCoverZ.lean` | GermCellII Z sign tree leaves | `swarm/sw run X122 lean/gen/germ_cell_cover.py` (output sha256 de63b3a1cd0b8b318f7e24f1044dfc5a5b836ff1a54aff262aa199fb0fb0dbed) | light | draft X122 | |
+| `QS/Data/ConstantCurvatureFaces.lean` | fixed-curvature quartic and quintic at c/x = 2 | `swarm/sw run X126 lean/gen/constant_curvature_faces.py` (output sha256 5bd5e5d62c45097f55fe18d7c3ad2c4b7d342c408ddd6f2cfda906befc07d7a7) | light | draft X126 | |
