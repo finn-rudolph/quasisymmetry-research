@@ -115,7 +115,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   X131, X133 (their cluster-built modules are in swarm's build; a copy of some in the scratchpad: `hier_art`,
   `frenet_art`, `germpole_art`, `mwg_art`; swarm's build now also holds X134f's whole QS build). Emptied worktrees
   `lean_X134`, `b`-`e`, `lean_X124b`, `lean_X118`, `lean_X106`: cluster_rm.sh refuses `--worktree` for `lean_*` names
-  (it expects `mhd_<name>`); ask the user or leave them. Cluster repo `.git/gc.log` blocks auto-gc (`bad object
+  (it expects `mhd_<name>`); the user (11 Dec): leave them in place. Cluster repo `.git/gc.log` blocks auto-gc (`bad object
   worktrees/lean_X134b/HEAD`). `LEAN_NUM_THREADS` bounds how many modules lake builds side by side: never 1 for a
   build of many modules. check.py fixed (ea32b8d): the axioms file gets the module names as one string.
 - Watcher, restarted after every exit (run_in_background):
