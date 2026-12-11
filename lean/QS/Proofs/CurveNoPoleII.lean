@@ -12,6 +12,8 @@ import QS.Proofs.CurveNoPoleIIZeros7
 namespace QS
 open TStar CurveNoPoleIIProof
 
+namespace CurveNoPoleIIProof
+
 private theorem initial_of_canonical {k : Constants ℂ} (c : Canonical k) (hk : k.dl * k.hF ≠ 0) :
     Initial (letters c) := by
   obtain ⟨hv,hh⟩ := first_coefficients c
@@ -21,6 +23,8 @@ private theorem initial_of_canonical {k : Constants ℂ} (c : Canonical k) (hk :
   change (c.φ (xMean k)).coeff 0 ≠ 0
   intro h
   exact hf (by simpa [h] using hh.symm)
+
+end CurveNoPoleIIProof
 
 public theorem CurveNoPoleII.proof : CurveNoPoleII := by
   intro k hk I hi hj hd hm ht ν hν hp hx hy hr
