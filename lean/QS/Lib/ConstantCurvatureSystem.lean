@@ -1,12 +1,8 @@
 module
 
 public import QS.Lib.ConstantCurvatureWeights
-import QS.Proofs.TConstCurvOfLeaves
-import QS.Proofs.PlaceInduced
-import QS.Proofs.Places
-import QS.Proofs.TStarPrimes
-import QS.Lib.PositionField
-import QS.Lib.CertChart
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 /-! The two tangencies to a constant-curvature slice and rows zero and two,
