@@ -97,9 +97,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     running; then the follow-up check 32573018 at 4a48d78 in `lean_X118` (dependent job, queued) (only two weighted proofs, a helper and the register
     changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
   - X124 (K4b continued: X117's twelve lemmas, the row dictionary first) cores 8-11, 3 GB, from 18:54, 4 h.
-  - X128 (research, `CurvePoleCells` by X116's lower-bound faces; the user's go, no Lean): Opus brief writer running
-    (Agent, cores 12-15; writes `swarm/X128/BRIEF.md`). Then launch with `CODEX_RULES=rules/LANE.md`, cores 12-15, 3 GB, 3 h;
-    if its `sw sync` fails as X116's did, the orchestrator commits its files at the end. Research referee at its end.
+  - X128 (research, `CurvePoleCells` in germ form; the user's go, no Lean) cores 12-15, 3 GB, from 20:06, 3 h, pid 488696,
+    `rules/LANE.md`. Brief 33ee46c: the germ form gives the frozen statement (bridge compiled); M158's fan has no stored
+    certificates for it (kind 12 is only a design). If its `sw sync` fails as X116's did, the orchestrator commits its files at the end. Research referee at its end.
   - X127 (K4a continued: X111's last three lemmas) cores 0-3, 3 GB, from 19:44, 4 h.
   - X125 (K3 continued: X112's files to `QS/Data/`, four of its lemmas) cores 4-7, 3 GB (raised to 6 GB at 19:52 for
     this turn, scope run-p421843-i413304: the two VelocityTorus modules), from 19:29, 4 h.
