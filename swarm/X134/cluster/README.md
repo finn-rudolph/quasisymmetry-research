@@ -61,3 +61,7 @@ Run the canonical `lean/check.sh` on **6fcce17** using the union of X118/full_ch
 ## check_source
 
 For `whole_project` use **1c4ff1b**. It removes one redundant direct Batteries import, caught by the project's source scanner; the remaining QS imports already expose List.toChunks. This is the only Lean difference from 6fcce17. All 2,787 changed Lean files now pass the forbidden-source scan. No additional allocation is requested.
+
+## alt3_rows
+
+At **0840ed7**, `LEAN_NUM_THREADS=10 lake build QS.Proofs.M155Alt3FiniteSeries{W11,R0Xi,R1W12,R2W21,R3H04,R4H13,R5H22,R6H31,R7H40}Accept` from lean/ on 12 cores, 96 GB, 1 h. The original Alt3 R3H04 exhausted the workstation's 6 GiB in 37 s. The same prefix replay on two larger charts takes about 15 minutes each on the cluster at 3.4 GB maximum process size. The only Lean changes after 1c4ff1b are this new chart; the four established series jobs and C1 sources are independent. The whole-project job should use **0840ed7** and the resulting cache; building these in its canonical worktree is equally good if it can start now. Please return the logs of the two other finished series allocations (32608365, 32608379) and the X118 interim failures as soon as available.
