@@ -46,6 +46,7 @@ namespace QS.CurveNoPoleIIProof
         assert set(re.findall(r"\.([a-zA-Z]+)", body)) <= {"v", "num", "add", "mul", "neg", "pow"}
         # Whitespace between constructors keeps the output readable and parsable.
         body = body.replace(" (.add", "\n    (.add")
+        body = "\n".join(line.rstrip() for line in body.splitlines()).lstrip("\n")
         formulas.append(f"def {output} : Formula :=\n{body}")
     result = header + "\n" + "\n\n".join(formulas) + "\n\nend QS.CurveNoPoleIIProof\n"
     path = ROOT / "QS/Data/CurveNoPoleIIFields.lean"

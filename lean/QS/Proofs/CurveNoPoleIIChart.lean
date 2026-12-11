@@ -8,8 +8,6 @@ import QS.Lib.LaurentDerivative
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Tactic
 
-
-
 @[expose] public section
 namespace QS.CurveNoPoleIIProof
 
@@ -99,7 +97,7 @@ theorem chart_a_value : value c chart_a = c.φ (coord .a) := by
   apply Eq.trans (show value c chart_a = _ from rhs)
   have h := congrArg c.φ (xMean_eq k)
   simp only [map_mul,map_add,map_ofNat] at h
-  norm_num only [Int.cast_ofNat, Nat.cast_one, Nat.cast_ofNat] 
+  norm_num only [Int.cast_ofNat, Nat.cast_one, Nat.cast_ofNat]
   linear_combination h / 2
 
 theorem chart_sigma_value : value c chart_sigma = c.φ (sigma k) := by

@@ -39,5 +39,12 @@ theorem row_coeff_zero (s : SeriesCert) (p : Cert.Place.Poly)
   rw [hr,polynomial_value c images (rawValue c) (images_value c) p
     (fun t ht => of_decide_eq_true (List.all_eq_true.mp hp t ht)),hz]
 
+theorem stored_row_zeros (p : Cert.Place.Poly) (lo : ℤ) (ps : List Cert.Place.Poly)
+    (hp : p.num.all (fun t => t.2 < 256^38) = true)
+    (hc : checkSeries .curve (series (chartPolynomial images p) lo ps) = true)
+    (hz : p.value (rawValue c) = 0) :
+    WindowZeros (letters c) (series (chartPolynomial images p) lo ps) :=
+  row_coeff_zero c _ p rfl rfl rfl hp hc hz
+
 end
 end QS.CurveNoPoleIIProof

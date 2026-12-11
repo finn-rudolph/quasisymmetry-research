@@ -97,6 +97,7 @@ theorem row_zero {r : Frac} (hr : r.Represents (packedPoint c) B 0) (p : Cert.Pl
     exact h
   · contradiction
 
+omit [CharZero (LaurentSeries ℂ)] in
 theorem numerator_value {F : Type} [Field F] [CharZero F] (x : ℕ → F)
     (e : Expr) (p : CPoly) (hc : numeratorCheck e p = true) :
     e.value x = eval x p := by

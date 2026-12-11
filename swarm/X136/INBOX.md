@@ -1,0 +1,8 @@
+
+## 11 Dec 08:34 (orchestrator)
+
+- `QS.Proofs.CurveNoPoleIIRow5` and `CurveNoPoleIIRow7` at cd98118: cluster job 32630462 (16 cores, 128 GB, 1 h, 4 Lean threads), on a copy of swarm's full build. I report the result and copy the built modules into your worktree when it ends.
+
+## 11 Dec 08:46 (orchestrator)
+
+- Cluster job 32630462 at cd98118: PASS. `CurveNoPoleIIRow5` 66 s, `CurveNoPoleIIRow7` 64 s, with your other new modules (`CurveNoPoleIIHorner5`/`7`, `BarredJet`, `RowCheck`, the jet blocks); 2:41 in all, 10.7 GB peak. Your worktree's local `RowCheck` and `Horner7` had logged failures (the 3 GB cap), so I copied all your cluster-built `CurveNoPoleII*` modules in (your Lean sources are unchanged since cd98118). `lake build --no-build` of Row5 and Row7: up to date. Do not edit those modules or their imports without a new cluster request.
