@@ -1,4 +1,4 @@
-STATUS 14:33 | now: MEMORY: CLUSTER CHECK 637b618 lean/check.sh | since last: final source filter 0/5043, all 865 hashes match, kernel checked the final deduction with only standard axioms | next: record the whole-project job status
+STATUS 14:36 | now: complete proof at 637b618, lean/check.sh cluster job 32663958 pending | since last: orchestrator accepted the final check request (300 GB, 4 h) | next: record its result if available before the lane cutoff
 
 Plan for NineRowsGenericFibre, following M165 Theorem 1.
 
@@ -57,3 +57,5 @@ Final check at 36dbf4f, with the same lean/ contents as the final reporting comm
 14:28. Read the new inbox report. Job 32658500 passed for the revised branch and its four products returned; the conditional main target rebuilt locally (9,439 jobs). In job 32648063 all six numerical modules passed at 36b66af. Only the old aggregate failed, on its untyped by tactic. The corrected explicit dispatch had already passed on the exact 38 assumptions. Commit 637b618 restores the seven source files and applies collision_rows_from_comparisons at certified_collision_rows. A direct comparison with 36b66af verified that the six modules differ only in the location of explanatory comments. The numerical module imports have changed since that build, so the orchestrator could not transfer their artifacts. The complete project at 637b618 should now run on the cluster, as requested.
 
 14:33. The source-filter count includes the seven restored modules. The check_collision_assembly.py harness passed from the final sources. The helper checks the entire deduction of the frozen statement, assuming precisely the types of the 38 individually checked cluster leaves. The axiom reports for this implication, rowCoefficientCheck and quadraticCheck are all [propext, Classical.choice, Quot.sound]. No local build of the six numerical modules was attempted after the orchestrator retained their old artifacts. The new result.md records the proof and the pending project check.
+
+14:36. INBOX confirms job 32663958 for the whole project on the complete commit, pending at submission. The six numerical modules take about two hours at eight threads, followed by the axiom audit. result.md records the job number.

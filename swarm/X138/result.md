@@ -1,6 +1,6 @@
 # X138 · NineRowsGenericFibre
 
-The proof of the frozen statement `QS.NineRowsGenericFibre` is complete in source at `637b618`. The lane has no remaining `sorry` or `admit`. The kernel checked all 38 numerical comparison statements on the cluster and checked the final deduction from those exact statements locally. The whole-project check on the integrated commit was requested in the lane status and its result is pending.
+The proof of the frozen statement `QS.NineRowsGenericFibre` is complete in source at `637b618`. The lane has no remaining `sorry` or `admit`. The kernel checked all 38 numerical comparison statements on the cluster and checked the final deduction from those exact statements locally. The whole-project check on the integrated commit is cluster job `32663958`. Its result is pending.
 
 ## Collision proof
 
@@ -15,6 +15,6 @@ The local kernel check supplied precisely the 38 cluster-verified propositions a
 - The final source filter checked 5,043 files and reported zero hits. All 865 frozen hashes matched. The register had zero errors and zero missing entries.
 - The 37 misplaced heartbeat explanations now appear immediately before their settings. The seven instance-related declarations were repaired using named finiteness theorems, proof-local instances and an explicit field parameter for the radial model. The six restored numerical modules follow the same heartbeat rule.
 - Job `32658500` passed the revised slope-branch checks at `034011f`. After its artifacts returned, the local main target built all 9,439 jobs before collision integration.
-- The six numerical build products from `36b66af` had changed imports. The orchestrator retained them on the cluster. A fresh `lean/check.sh` on `637b618` will verify the exact final import graph and run the project-wide axiom audit.
+- The six numerical build products from `36b66af` had changed imports. The orchestrator retained them on the cluster. Job `32663958` runs `lean/check.sh` on `637b618` with 16 cores, 300 GB and a four-hour limit. It rebuilds the six modules against the final import graph, then runs the project-wide axiom audit. The orchestrator reported it pending at submission.
 
 No mathematical GAP or proposed frozen-statement change. The valuation-ring argument, finite-algebra dimension bound and double division on the exceptional axis are described in [the first report](result_1.md).
