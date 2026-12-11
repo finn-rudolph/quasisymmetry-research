@@ -1,0 +1,49 @@
+cluster_out.py copy of job 32630462 (request X136/rows), 12-11 08:45 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32630462|X136-rows|mit_preemptable|COMPLETED|0:0|00:03:33|01:00:00|2026-12-11T08:36:34|2026-12-11T08:40:07|0|node2106|16|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X136/rows/slurm-%j.out
+32630462.batch|batch||COMPLETED|0:0|00:03:33||2026-12-11T08:36:34|2026-12-11T08:40:07||node2106|16||21479892K||
+32630462.extern|extern||COMPLETED|0:0|00:03:33||2026-12-11T08:36:34|2026-12-11T08:40:07||node2106|16||||
+
+== Slurm log slurm-32630462.out (3273 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X136/rows/slurm-32630462.out
+host node2106 job 32630462 restart 0 start 2026-12-11T08:36:38-05:00 checkout ba7f79b17: cd ~/orcd/scratch/orch/lean_X136/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X136 commit $(git rev-parse HEAD) (expected cd98118)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.M152CurveIiAlt2SeriesDeAccept QS.Proofs.M152CurveIiAlt2SeriesR6H31Accept QS.Proofs.EightRowsAreFour QS.Proofs.PlaceCurve >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=4; /usr/bin/time -v lake build QS.Proofs.CurveNoPoleIIRow5 QS.Proofs.CurveNoPoleIIRow7 > ../../out/X136/rows/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✔|⚠|✖)" ../../out/X136/rows/build_$SLURM_JOB_ID.log | cut -c1-160 | head -60; grep -E "^error" ../../out/X136/rows/build_$SLURM_JOB_ID.log | head -20 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X136/rows/build_$SLURM_JOB_ID.log; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X136 commit cd981186e76ef49221eb10b5d2754dd48417ec11 (expected cd98118)
+⚠ [6791/6851] Replayed QS.Proofs.ChartJetPacked
+✔ [6837/6855] Built QS.Data.CurveNoPoleIIJetBlock0 (12s)
+✔ [6839/6855] Built QS.Data.CurveNoPoleIIJetBlock2 (12s)
+✔ [6840/6859] Built QS.Data.CurveNoPoleIIJetBlock1 (13s)
+✔ [6843/6859] Built QS.Data.CurveNoPoleIIBarredJet (16s)
+✔ [6844/6859] Built QS.Data.CurveNoPoleIIJetBlock3 (5.1s)
+✔ [6846/6863] Built QS.Proofs.CurveNoPoleIIJetBlock0 (6.6s)
+✔ [6849/6863] Built QS.Data.CurveNoPoleIIJetBlock4 (4.6s)
+✔ [6850/6867] Built QS.Proofs.CurveNoPoleIIJetBlock2 (7.6s)
+✔ [6853/6867] Built QS.Data.CurveNoPoleIIJetBlock5 (4.6s)
+✔ [6854/6871] Built QS.Proofs.CurveNoPoleIIJetBlock1 (8.1s)
+✔ [6857/6871] Built QS.Proofs.CurveNoPoleIIJetBlock3 (5.0s)
+✔ [6859/6875] Built QS.Proofs.CurveNoPoleIIJetBlock4 (6.2s)
+✔ [6861/6879] Built QS.Data.CurveNoPoleIIJetBlock6 (5.3s)
+✔ [6863/6885] Built QS.Proofs.CurveNoPoleIIJetBlock5 (6.7s)
+✔ [6865/6885] Built QS.Data.CurveNoPoleIIJetBlock7 (5.6s)
+✔ [6867/6885] Built QS.Data.CurveNoPoleIIJetBlock8 (5.5s)
+✔ [6868/6885] Built QS.Proofs.CurveNoPoleIIJetBlock6 (7.3s)
+✔ [6871/6893] Built QS.Data.CurveNoPoleIIJetBlock10 (5.3s)
+✔ [6873/6893] Built QS.Data.CurveNoPoleIIJetBlock9 (5.6s)
+✔ [6879/6939] Built QS.Proofs.CurveNoPoleIIJetBlock7 (7.1s)
+⚠ [6917/6949] Replayed QS.Lib.ChartFraction
+⚠ [6919/6949] Replayed QS.Lib.ChartExpressions
+✔ [6930/6949] Built QS.Proofs.CurveNoPoleIIJetBlock8 (6.3s)
+✔ [6932/6949] Built QS.Proofs.CurveNoPoleIIJetBlock10 (5.3s)
+✔ [6936/6949] Built QS.Proofs.CurveNoPoleIIJetBlock9 (5.9s)
+✔ [6938/6949] Built QS.Data.CurveNoPoleIIHorner7 (10s)
+✔ [6940/6949] Built QS.Data.CurveNoPoleIIHorner5 (8.3s)
+✔ [6942/6949] Built QS.Proofs.CurveNoPoleIIBarredJet (28s)
+✔ [6944/6949] Built QS.Proofs.CurveNoPoleIIRowCheck (6.8s)
+✔ [6946/6949] Built QS.Proofs.CurveNoPoleIIRow7 (64s)
+✔ [6948/6949] Built QS.Proofs.CurveNoPoleIIRow5 (66s)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:41.04
+	Maximum resident set size (kbytes): 10708372
+exit build 0
+rc=0 end 2026-12-11T08:40:07-05:00
+
