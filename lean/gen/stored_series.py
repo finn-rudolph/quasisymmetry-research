@@ -27,13 +27,28 @@ def inv_window(s):
     return "⟨"+ls(coeffs)+", "+order+"⟩"
 
 
+def series_proof(mod):
+    st = mod + "Accept"
+    if mod.startswith("M152CurveIiFullSeries"):
+        # The two branch certificates have definitionally identical curve windows.
+        sibling = st.replace("CurveIiFull", "CurveIiAlt2")
+        return (f"namespace QS\n\npublic theorem {st}.proof : {st} :=\n"
+                f"  {sibling}.proof\n\nend QS", ["QS.Proofs." + sibling])
+    limit = ""
+    if mod == "M152CurveIiAlt2SeriesDe":
+        limit = ("-- The measured unsegmented curve expansion exceeds the default kernel limit.\n"
+                 "set_option maxHeartbeats 16000000 in\n")
+    return (f"namespace QS\n\n{limit}public theorem {st}.proof : {st} := by\n"
+            f"  unfold {st}\n  decide +kernel\n\nend QS", [])
+
+
 def write_accept(mods,mod,imports,cond,label):
     st=mod+"Accept"
     mods.write("Statements",st,imports,"@[expose] public section\n\nnamespace QS\n\n"
                f"/-- {label}. The frozen checker verifies the stated coefficient window. -/\n"
                f"def {st} : Prop :=\n  {cond}\n\nend QS",f"`QS.{st}`",label)
-    mods.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
-               f"  unfold {st}\n  decide +kernel\n\nend QS","","")
+    proof, proof_imports = series_proof(mod)
+    mods.write("Proofs",st,["QS.Statements."+st],proof,"","",proof_imports=proof_imports)
 
 
 def emit(source,check,eqs,cut,field_orders,preinv):

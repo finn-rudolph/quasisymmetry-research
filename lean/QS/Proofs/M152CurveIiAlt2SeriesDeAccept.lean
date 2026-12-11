@@ -10,6 +10,8 @@ public import QS.Statements.M152CurveIiAlt2SeriesDeAccept
 
 namespace QS
 
+-- The measured unsegmented curve expansion exceeds the default kernel limit.
+set_option maxHeartbeats 16000000 in
 public theorem M152CurveIiAlt2SeriesDeAccept.proof : M152CurveIiAlt2SeriesDeAccept := by
   unfold M152CurveIiAlt2SeriesDeAccept
   decide +kernel
