@@ -1,6 +1,7 @@
 module
 
 public import QS.Statements.VelocityBoundary
+public import QS.Lib.VelocityTorus
 import QS.Lib.VelocityFaceIdeals
 import QS.Lib.VelocityTorusSeeds
 import QS.Lib.VelocityTorusFirst

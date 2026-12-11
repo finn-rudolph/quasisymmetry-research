@@ -1,6 +1,8 @@
 module
 
 public import QS.Defs.TStarGradings
+import QS.Lib.CollisionPivotJacobian
+import QS.Proofs.VelocityBoundary
 
 /-! M162's common coefficient and the coefficient of K in the imaginary part,
 in frozen row order (q/axis_k.txt and review/q1_indep.txt). -/
@@ -45,7 +47,8 @@ theorem collision_axis_equations :
 /-- The formal pivot common to the line and all-position calculations. -/
 theorem collisionFormalPivot (k : Constants ℂ) (hk : k.dl = 1) (hh : k.hF ≠ 0)
     (q : Fin 3 → ℂ) (hq : ∀ j, q j ≠ 0) :
-    ∃! p, IsPivotCorrection PowerSeries.C k q PowerSeries.X p := sorry
+    ∃! p, IsPivotCorrection PowerSeries.C k q PowerSeries.X p :=
+  formalPivot_unique QS.VelocityBoundary.proof k (by rwa [hk,one_mul]) q hq
 
 /-- M162's centered row coefficients after solving the pivot, through depth nine. -/
 theorem collision_centered_coefficients :
