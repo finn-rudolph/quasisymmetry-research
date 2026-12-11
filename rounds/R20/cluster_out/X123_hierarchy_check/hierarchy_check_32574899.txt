@@ -1,0 +1,235 @@
+cluster_out.py copy of job 32574899 (request X123/hierarchy_check), 12-10 20:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32574899|X123-hierarchy_check|mit_preemptable|COMPLETED|0:0|00:51:55|08:00:00|2026-12-10T19:50:25|2026-12-10T20:42:20|0|node1389|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X123/hierarchy_check/slurm-%j.out
+32574899.batch|batch||COMPLETED|0:0|00:51:55||2026-12-10T19:50:25|2026-12-10T20:42:20||node1389|4||12015752K||
+32574899.extern|extern||COMPLETED|0:0|00:51:59||2026-12-10T19:50:25|2026-12-10T20:42:24||node1389|4||||
+
+== Slurm log slurm-32574899.out (17184 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X123/hierarchy_check/slurm-32574899.out
+host node1389 job 32574899 restart 0 start 2026-12-10T19:50:29-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X123 && git checkout -q --detach 2fc9d6b && cd lean && export PATH=$HOME/.elan/bin:$PATH && echo "X123 commit $(git rev-parse HEAD) (expected 2fc9d6b)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; echo "=== QS.Proofs.Hierarchy $(date -Is)"; /usr/bin/time -v lake build QS.Proofs.Hierarchy 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|Build completed|✖"; r=${PIPESTATUS[0]}; echo "exit Hierarchy $r"; echo "=== check.sh $(date -Is)"; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; c=${PIPESTATUS[0]}; echo "exit check.sh $c"; [ $r -ne 0 ] && exit $r; exit $c
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X123 commit 2fc9d6b5908cf5fbcbcc314bb02e6f449170edf3 (expected 2fc9d6b)
+=== QS.Proofs.Hierarchy 2026-12-10T19:51:27-05:00
+Build completed successfully (7407 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:18.82
+	Maximum resident set size (kbytes): 10533800
+exit Hierarchy 0
+=== check.sh 2026-12-10T20:03:46-05:00
+== lean/check.sh in lean_X123/lean
+
+== 1. register and hashes
+  240 rows, 200 frozen; 653 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 36
+    QS/Proofs/CollisionBoundaryOrders.lean:5
+    QS/Proofs/CollisionFirstLayer.lean:5
+    QS/Proofs/ConstCurvAlgebraic.lean:5
+    QS/Proofs/ConstCurvNoPole.lean:5
+    QS/Proofs/CurveNoPoleI.lean:5
+    QS/Proofs/CurveNoPoleII.lean:5
+    QS/Proofs/CurveNoPoleIII.lean:5
+    QS/Proofs/CurvePoleCells.lean:5
+    QS/Proofs/GenuineRows.lean:9
+    QS/Proofs/GermCellII.lean:5
+    QS/Proofs/GermTypeIIFirst.lean:14
+    QS/Proofs/GermTypeIIFirst.lean:31
+    QS/Proofs/Multipoles.lean:9
+    QS/Proofs/NineRowsGenericFibre.lean:5
+    QS/Proofs/NoLogPoleTX.lean:14
+    QS/Proofs/NoSurfaceAlgCentre.lean:18
+    QS/Proofs/OneSlopeSurface.lean:18
+    QS/Proofs/QuadrupoleIsC2.lean:9
+    QS/Proofs/RadialDepths.lean:5
+    QS/Proofs/RegularBoundedCentre.lean:29
+    QS/Proofs/RegularBoundedCentre.lean:36
+    QS/Proofs/RegularBoundedCentre.lean:62
+    QS/Proofs/RegularBoundedCentre.lean:67
+    QS/Proofs/RegularBoundedCentre.lean:75
+    QS/Proofs/RegularBoundedCentre.lean:82
+    QS/Proofs/RegularPolarFaces.lean:74
+    QS/Proofs/RegularPolarFaces.lean:82
+    QS/Proofs/RegularWallMoving.lean:100
+    QS/Proofs/RegularWallMoving.lean:27
+    QS/Proofs/SupercriticalFaces.lean:178
+    QS/Proofs/SupercriticalFaces.lean:184
+    QS/Proofs/TConstCurvOfLeaves.lean:5
+    QS/Proofs/TCurveOfLeaves.lean:5
+    QS/Proofs/ThreefoldDimension.lean:5
+    QS/Proofs/ThreefoldDominance.lean:5
+    QS/Proofs/VelocityBoundary.lean:5
+
+== 4. axioms (every declaration outside QS/Tests/)
+  11599 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.Bridge.proof                          frozen   proved
+  QS.BridgeOfHierarchy.proof               frozen   proved
+  QS.Bridge_witness.proof                  frozen   proved
+  QS.Bridge_witness_axis.proof             frozen   proved
+  QS.CertA1.proof                          frozen   proved
+  QS.CertA2.proof                          frozen   proved
+  QS.CertA3.proof                          frozen   proved
+  QS.CertA4.proof                          frozen   proved
+  QS.CertBranchRankSound.proof             frozen   proved
+  QS.CertBranchRank_witness.proof          frozen   proved
+  QS.CertBranchSound.proof                 frozen   proved
+  QS.CertBranch_witness_controls.proof     frozen   proved
+  QS.CertBranch_witness_identity.proof     frozen   proved
+  QS.CertBranch_witness_point.proof        frozen   proved
+  QS.CertBranch_witness_steps.proof        frozen   proved
+  QS.CertBranch_witness_unit.proof         frozen   proved
+  QS.CertCoprimeSound.proof                frozen   proved
+  QS.CertCoprime_witness_accept.proof      frozen   proved
+  QS.CertCoprime_witness_control.proof     frozen   proved
+  QS.CertCurveCoeffSound.proof             frozen   proved
+  QS.CertDerivSound.proof                  frozen   proved
+  QS.CertDeriv_witness_accept.proof        frozen   proved
+  QS.CertDeriv_witness_carry.proof         frozen   proved
+  QS.CertDeriv_witness_chart.proof         frozen   proved
+  QS.CertDeriv_witness_control.proof       frozen   proved
+  QS.CertDeriv_witness_repeat.proof        frozen   proved
+  QS.CertDetSound.proof                    frozen   proved
+  QS.CertDet_witness_accept.proof          frozen   proved
+  QS.CertDet_witness_control.proof         frozen   proved
+  QS.CertLowDegreeIrredSound.proof         frozen   proved
+  QS.CertLowDegreeIrred_witness.proof      frozen   proved
+  QS.CertMinorSound.proof                  frozen   proved
+  QS.CertMinor_witness_accept.proof        frozen   proved
+  QS.CertMinor_witness_control.proof       frozen   proved
+  QS.CertPlace_witness_clearing.proof      frozen   proved
+  QS.CertPlace_witness_curve.proof         frozen   proved
+  QS.CertPlace_witness_regular.proof       frozen   proved
+  QS.CertPlace_witness_static.proof        frozen   proved
+  QS.CertRegularCoeffSound.proof           frozen   proved
+  QS.CertResultantSound.proof              frozen   proved
+  QS.CertResultant_witness_accept.proof    frozen   proved
+  QS.CertResultant_witness_const.proof     frozen   proved
+  QS.CertResultant_witness_control.proof   frozen   proved
+  QS.CertSumSound.proof                    frozen   proved
+  QS.CertSum_witness_accept.proof          frozen   proved
+  QS.CertSum_witness_carry.proof           frozen   proved
+  QS.CertSum_witness_control.proof         frozen   proved
+  QS.CertSum_witness_ctl_carry.proof       frozen   proved
+  QS.CertTableSound.proof                  frozen   proved
+  QS.CertTable_witness_accept.proof        frozen   proved
+  QS.CertTable_witness_borrow.proof        frozen   proved
+  QS.CertTable_witness_chart.proof         frozen   proved
+  QS.CertTable_witness_control.proof       frozen   proved
+  QS.CertTwistClearSound.proof             frozen   proved
+  QS.CertWeightedBlocksSound.proof         frozen   proved
+  QS.CertWeightedSound.proof               frozen   proved
+  QS.ChartIdentities.proof                 frozen   proved
+  QS.CollisionBoundaryOrders.proof         frozen   sorry: QS.CollisionBoundaryOrders
+  QS.CollisionFirstLayer.proof             frozen   sorry: QS.CollisionFirstLayer
+  QS.CollisionProfiles_witness.proof       frozen   proved
+  QS.ConstCurvAlgebraic.proof              frozen   sorry: QS.ConstCurvAlgebraic
+  QS.ConstCurvNoPole.proof                 frozen   sorry: QS.ConstCurvNoPole
+  QS.CurveNoPoleI.proof                    frozen   sorry: QS.CurveNoPoleI
+  QS.CurveNoPoleII.proof                   frozen   sorry: QS.CurveNoPoleII
+  QS.CurveNoPoleIII.proof                  frozen   sorry: QS.CurveNoPoleIII
+  QS.CurvePoleCells.proof                  frozen   sorry: QS.CurvePoleCells
+  QS.EightRowsAreFour.proof                frozen   proved
+  QS.GenuineRows.proof                     frozen   sorry: QS.GenuineRows
+  QS.GenuineRows_witness.proof             frozen   proved
+  QS.GenuineRows_witness_levels.proof      frozen   proved
+  QS.GermCellII.proof                      frozen   sorry: QS.GermCellII
+  QS.GermTypeIIFirst.proof                 frozen   sorry: QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.Hierarchy.proof                       frozen   proved
+  QS.IsGerm_witness.proof                  frozen   proved
+  QS.Level2.proof                          frozen   proved
+  QS.Level2OfLevels.proof                  frozen   proved
+  QS.Level2_witness.proof                  frozen   proved
+  QS.LevelTwo.proof                        frozen   proved
+  QS.Multipoles.proof                      frozen   sorry: QS.Multipoles
+  QS.N.proof                               frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.GermCellII, QS.NineRowsGenericFibre, QS.TConstCurvOfLeaves, QS.TCurveOfLeaves, QS.TStar.RegularChartPoint.bounded_leading_profile, QS.TStar.RegularChartPoint.bounded_mixed_cubic, QS.TStar.RegularChartPoint.bounded_trace, QS.TStar.RegularChartPoint.bounded_transverse, QS.TStar.RegularChartPoint.even_polar_remainder, QS.TStar.RegularChartPoint.flat_mixed_order, QS.TStar.RegularChartPoint.flat_radial_order, QS.TStar.RegularChartPoint.moving_amplitude_eliminants, QS.TStar.RegularChartPoint.other_polar_remainder, QS.TStar.RegularChartPoint.slope_mixed_face, QS.TStar.RegularChartPoint.slope_trace_face, QS.TStar.RegularChartPoint.wall_normal_rows, QS.ThreefoldDimension, QS.ThreefoldDominance, QS.algebraicCentre_positionPole, QS.scaledLogPole_rows, QS.stationarySlope_chart_rows, QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.NOfInputs.proof                       frozen   proved
+  QS.NOfInputsOfTopInputs.proof            frozen   proved
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.NineRowsGenericFibre.proof            frozen   sorry: QS.NineRowsGenericFibre
+  QS.NoLogPoleTX.proof                     frozen   sorry: QS.scaledLogPole_rows
+  QS.NoSurface.proof                       frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.GermCellII, QS.TConstCurvOfLeaves, QS.TStar.RegularChartPoint.bounded_leading_profile, QS.TStar.RegularChartPoint.bounded_mixed_cubic, QS.TStar.RegularChartPoint.bounded_trace, QS.TStar.RegularChartPoint.bounded_transverse, QS.TStar.RegularChartPoint.even_polar_remainder, QS.TStar.RegularChartPoint.flat_mixed_order, QS.TStar.RegularChartPoint.flat_radial_order, QS.TStar.RegularChartPoint.moving_amplitude_eliminants, QS.TStar.RegularChartPoint.other_polar_remainder, QS.TStar.RegularChartPoint.slope_mixed_face, QS.TStar.RegularChartPoint.slope_trace_face, QS.TStar.RegularChartPoint.wall_normal_rows, QS.algebraicCentre_positionPole, QS.scaledLogPole_rows, QS.stationarySlope_chart_rows, QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.NoSurfaceAlgCentre.proof              frozen   sorry: QS.algebraicCentre_positionPole, QS.stationarySlope_chart_rows
+  QS.NoSurfaceOfLeaves.proof               frozen   proved
+  QS.NoTransversalTX.proof                 frozen   sorry: QS.GermCellII, QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.OneSlopeSurface.proof                 frozen   sorry: QS.stationarySlope_chart_rows
+  QS.PlaceCurve.proof                      frozen   proved
+  QS.PlaceCurve_witness.proof              frozen   proved
+  QS.PlaceGraded.proof                     frozen   proved
+  QS.PlaceInduced.proof                    frozen   proved
+  QS.PlaceLeading.proof                    frozen   proved
+  QS.PlaceLeaf.proof                       frozen   proved
+  QS.PlaceLeaf_witness.proof               frozen   proved
+  QS.PlaceLemma_witness.proof              frozen   proved
+  QS.PlaceLemma_witness_regular.proof      frozen   proved
+  QS.PlaceLemma_witness_transversal.proof  frozen   proved
+  QS.PlaceRamified.proof                   frozen   proved
+  QS.PlaceRegular.proof                    frozen   proved
+  QS.PlaceShift.proof                      frozen   proved
+  QS.PlaceShiftTX.proof                    frozen   proved
+  QS.PlaceStatic.proof                     frozen   proved
+  QS.PlaceTaylor.proof                     frozen   proved
+  QS.PlaceTwisted.proof                    frozen   proved
+  QS.ProfileRelation.proof                 frozen   proved
+  QS.QZero.proof                           frozen   proved
+  QS.QZeroJets.proof                       frozen   proved
+  QS.QZeroOfHierarchy.proof                frozen   proved
+  QS.QZero_witness.proof                   frozen   proved
+  QS.QZero_witness_axis.proof              frozen   proved
+  QS.QuadrupoleIsC2.proof                  frozen   sorry: QS.QuadrupoleIsC2
+  QS.RadialDepths.proof                    frozen   sorry: QS.RadialDepths
+  QS.RegularBoundedCentre.proof            frozen   sorry: QS.TStar.RegularChartPoint.bounded_leading_profile, QS.TStar.RegularChartPoint.bounded_mixed_cubic, QS.TStar.RegularChartPoint.bounded_trace, QS.TStar.RegularChartPoint.bounded_transverse, QS.TStar.RegularChartPoint.flat_mixed_order, QS.TStar.RegularChartPoint.flat_radial_order
+  QS.RegularSlope.proof                    frozen   sorry: QS.TStar.RegularChartPoint.slope_mixed_face, QS.TStar.RegularChartPoint.slope_trace_face
+  QS.RegularSubwall.proof                  frozen   sorry: QS.TStar.RegularChartPoint.even_polar_remainder, QS.TStar.RegularChartPoint.other_polar_remainder
+  QS.RegularWallMoving.proof               frozen   sorry: QS.TStar.RegularChartPoint.even_polar_remainder, QS.TStar.RegularChartPoint.moving_amplitude_eliminants, QS.TStar.RegularChartPoint.other_polar_remainder, QS.TStar.RegularChartPoint.wall_normal_rows
+  QS.TConstCurv.proof                      frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.TConstCurvOfLeaves
+  QS.TConstCurvOfLeaves.proof              frozen   sorry: QS.TConstCurvOfLeaves
+  QS.TCore.proof                           frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.GermCellII, QS.NineRowsGenericFibre, QS.TConstCurvOfLeaves, QS.TStar.RegularChartPoint.bounded_leading_profile, QS.TStar.RegularChartPoint.bounded_mixed_cubic, QS.TStar.RegularChartPoint.bounded_trace, QS.TStar.RegularChartPoint.bounded_transverse, QS.TStar.RegularChartPoint.even_polar_remainder, QS.TStar.RegularChartPoint.flat_mixed_order, QS.TStar.RegularChartPoint.flat_radial_order, QS.TStar.RegularChartPoint.moving_amplitude_eliminants, QS.TStar.RegularChartPoint.other_polar_remainder, QS.TStar.RegularChartPoint.slope_mixed_face, QS.TStar.RegularChartPoint.slope_trace_face, QS.TStar.RegularChartPoint.wall_normal_rows, QS.ThreefoldDimension, QS.ThreefoldDominance, QS.algebraicCentre_positionPole, QS.scaledLogPole_rows, QS.stationarySlope_chart_rows, QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.TCoreOfParts.proof                    frozen   proved
+  QS.TCurve.proof                          frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.TCurveOfLeaves
+  QS.TCurveOfLeaves.proof                  frozen   sorry: QS.TCurveOfLeaves
+  QS.TParts_witness_moving.proof           frozen   proved
+  QS.TParts_witness_stationary.proof       frozen   proved
+  QS.TStar4.proof                          frozen   sorry: QS.ConstCurvAlgebraic, QS.ConstCurvNoPole, QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.CurvePoleCells, QS.GermCellII, QS.NineRowsGenericFibre, QS.TConstCurvOfLeaves, QS.TCurveOfLeaves, QS.TStar.RegularChartPoint.bounded_leading_profile, QS.TStar.RegularChartPoint.bounded_mixed_cubic, QS.TStar.RegularChartPoint.bounded_trace, QS.TStar.RegularChartPoint.bounded_transverse, QS.TStar.RegularChartPoint.even_polar_remainder, QS.TStar.RegularChartPoint.flat_mixed_order, QS.TStar.RegularChartPoint.flat_radial_order, QS.TStar.RegularChartPoint.moving_amplitude_eliminants, QS.TStar.RegularChartPoint.other_polar_remainder, QS.TStar.RegularChartPoint.slope_mixed_face, QS.TStar.RegularChartPoint.slope_trace_face, QS.TStar.RegularChartPoint.wall_normal_rows, QS.ThreefoldDimension, QS.ThreefoldDominance, QS.algebraicCentre_positionPole, QS.scaledLogPole_rows, QS.stationarySlope_chart_rows, QS.typeII_canonical_chart, QS.typeII_canonical_row_coefficients
+  QS.TStar4OfParts.proof                   frozen   proved
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+  QS.ThreefoldDimension.proof              frozen   sorry: QS.ThreefoldDimension
+  QS.ThreefoldDominance.proof              frozen   sorry: QS.ThreefoldDominance
+  QS.TopInputs.proof                       frozen   proved
+  QS.VelocityBoundary.proof                frozen   sorry: QS.VelocityBoundary
+
+== result
+  PASS
+	Command being timed: "./check.sh"
+	User time (seconds): 1170.07
+	System time (seconds): 102.37
+	Percent of CPU this job got: 56%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 37:49.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4431632
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 50720
+	Minor (reclaiming a frame) page faults: 11734218
+	Voluntary context switches: 4565092
+	Involuntary context switches: 6315
+	Swaps: 0
+	File system inputs: 7262800
+	File system outputs: 1451368
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit check.sh 0
+rc=0 end 2026-12-10T20:41:35-05:00
+
