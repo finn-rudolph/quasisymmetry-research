@@ -7,11 +7,11 @@ module
 -- sha256 swarm/M146/attach/rows/rows_jet.txt bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8
 
 public import QS.Statements.M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept
+import QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesR0XiReplay
 
 namespace QS
 
-public theorem M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept.proof : M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept := by
-  unfold M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept
-  decide +kernel
+public theorem M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept.proof : M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept :=
+  Cert.Place.M155Alt1R2SqrtFiniteW0p1SeriesR0XiReplay.accepted
 
 end QS

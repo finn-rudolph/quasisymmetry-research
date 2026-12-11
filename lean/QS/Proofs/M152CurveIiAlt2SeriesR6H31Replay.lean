@@ -30,6 +30,9 @@ public import QS.Proofs.M152CurveIiAlt2SeriesR6H31Replay21
 namespace QS.Cert.Place.M152CurveIiAlt2SeriesR6H31Replay
 open QS.Cert QS.Cert.Place QS.Cert.Place.SeriesReplay
 
+-- The frozen residual expands a left-associated expression with thousands of nodes.
+
+set_option maxRecDepth 32000 in
 theorem accepted : checkSeries .curve QS.Cert.Data.M152CurveIiAlt2SeriesR6H31.cert = true := by
   apply acceptSegments QS.Cert.Data.M152CurveIiAlt2SeriesR6H31.cert QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx QS.Cert.Place.M152CurveIiAlt2SeriesReplayPowers.operands QS.Cert.Data.M155ClearingR6H31.cert.source 2019 QS.Cert.Data.M152CurveIiAlt2SeriesR6H31Replay21.w2019
     QS.Cert.Place.M152CurveIiAlt2SeriesReplayContext.prepared rfl (by decide +kernel)

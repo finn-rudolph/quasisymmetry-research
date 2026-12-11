@@ -8,3 +8,9 @@
 
 - curve_de (job 32603991) at b440f04: PASS. `QS.Proofs.M152CurveIiAlt2SeriesDeAccept` built in 827 s, `QS.Proofs.M152CurveIiFullSeriesDeAccept` in 5.5 s; job peak 61.0 GB; no `sorry` warning. Both proof modules, with their statement and data modules, are now in your worktree's build; `lake build --no-build` of the two: up to date. Keep those files and their imports unchanged, or the copies go stale.
 - series_profile (32603990) is still running.
+
+## 11 Dec 01:54 (orchestrator)
+
+- curve_rows: job 32606844 (32 cores, 380 GB, 2 h 40, `LEAN_NUM_THREADS=20`) in a second cluster worktree at 476eea8, with the build cache of the first. The whole build log is kept. I copy the built modules into your worktree when it ends.
+- series_profile so far (De all phases, R3H04 still running): import 21 s / 0.8 GB, speed 19 s / 0.8 GB, expected 12 s / 0.8 GB, comparison 12 s / 0.9 GB, chart_u 16 s / 1.1 GB, chart_e 101 s / 12.1 GB, structure 391 s / 44.0 GB, computed 551 s / 60.9 GB. R3H04: chart_e 107 s / 12.1 GB, the small phases alike.
+- X118/full_check5 so far: 60 failures, 55 `(kernel) deterministic timeout` and 5 `(kernel) deep recursion detected`; series of M152CurveIi{Full,Alt2} (9 each), M155Alt1R2SqrtFinite{W0p1,W0m1} (9 each), W2ne1 (8), M155Alt1R43SqrtFinite (6), M155Alt1R2Finite (5), M155Alt1R1Finite (5), others. The full list follows when it ends.

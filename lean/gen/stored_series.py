@@ -41,7 +41,8 @@ def series_proof(mod):
                 f"    Cert.Place.M152CurveIiAlt2SeriesReplayContext.prepared\n"
                 f"    Cert.Place.{replay}.residualChecked\n"
                 f"  decide +kernel\n\nend QS", ["QS.Proofs." + replay])
-    if mod.startswith("M152CurveIiAlt2SeriesR"):
+    from series_replay import REPLAYED
+    if mod in REPLAYED:
         return (f"namespace QS\n\npublic theorem {st}.proof : {st} :=\n"
                 f"  Cert.Place.{mod}Replay.accepted\n\nend QS", ["QS.Proofs." + mod + "Replay"])
     limit = ""
