@@ -1,5 +1,6 @@
 module
 
+public import QS.Proofs.NineRowsGenericFibreCollisionComparisons
 public import QS.Proofs.NineRowsGenericFibreAxialLift
 public import QS.Proofs.NineRowsGenericFibreCentres
 public import QS.Proofs.NineRowsGenericFibreLocalMoments
@@ -43,7 +44,8 @@ def faceZWeight (k : Constants ℂ) : ℕ := if profileK k ≠ 0 then 4 else 2
 def faceHWeight (k : Constants ℂ) : ℕ := if profileK k ≠ 0 then 5 else 3
 
 /-- The 19 C1 coefficient regroupings and their 19 quadratic comparisons. -/
-theorem certified_collision_rows (c : CollisionCase) : collisionRowsChecked c := sorry
+theorem certified_collision_rows (c : CollisionCase) : collisionRowsChecked c :=
+  collision_rows_from_comparisons c
 
 theorem collision_weights (k : Constants ℂ) (d : Direction) :
     (collisionPairCase k d).wz=faceZWeight k ∧ (collisionPairCase k d).wh=faceHWeight k := by
