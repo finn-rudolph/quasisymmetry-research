@@ -1,4 +1,4 @@
-STATUS 09:08 | now: curve fibre over the position surface | since last: mapped M148's steps to the checked inputs | next: construct the case split and discharge its algebraic endings
+STATUS 10:55 | now: specialize the formal collision pivot on both lines | since last: rebuilt all resumed proofs and connected ThreefoldDominance to six named geometric lemmas | next: finish both collision statements, then return to the boundary derivation and affine cases
 
 ## Item 1 plan
 
@@ -9,3 +9,9 @@ STATUS 09:08 | now: curve fibre over the position surface | since last: mapped M
 5. For the collision statements, specialize X125's checked generic affine evaluation to the two lines. Reuse its formal pivot and finite jet arithmetic for the two factor coefficients, and its full axis evaluation for the identities at g=K=0.
 
 There was no INBOX.md at the opening update.
+
+## Resumption at 10:49
+
+The worktree retained ten Lean modules. The build replayed the checked results and built the two-conic orbit lemma. The previously interrupted restriction of the boundary derivation needs an elaboration fix. No X139 inbox was present in the worktree or in the swarm branch at this check. The extended deadline is 14:16. The valuation ring lives on the algebraic closure of the function field. Both the descent of logarithmic derivatives by minimal-polynomial constant term and the stronger divisibility by the chart parameter in the actual valuation ring are available independently.
+
+The top theorem builds. Its six remaining leaves are conic_chart_has_flow (boundary tangency and residue dimension), antidiagonal_weighted_input, axis_weighted_input, exceptional_axis_excluded, affine_velocities_of_algebraic_sum, and affine_direction_excluded. The conic orbit exclusion and descent to the position field, the field differential contradictions for both axis bands, the row combination at the antidiagonal, algebraicity of the corrected sum, transcendence of the affine parameter, and the two directions of the line are now proved. The full chain was checked by lake build QS.Proofs.ThreefoldDominance. Inbox rechecked at 10:55, still absent.
