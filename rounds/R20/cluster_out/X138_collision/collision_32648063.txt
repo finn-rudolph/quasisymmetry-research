@@ -1,0 +1,88 @@
+cluster_out.py copy of job 32648063 (request X138/collision), 12-11 14:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32648063|X138-collision|mit_preemptable|FAILED|1:0|01:51:24|02:00:00|2026-12-11T12:27:32|2026-12-11T14:18:56|0|node3300|16|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X138/collision/slurm-%j.out
+32648063.batch|batch||FAILED|1:0|01:51:24||2026-12-11T12:27:32|2026-12-11T14:18:56||node3300|16||163900240K||
+32648063.extern|extern||COMPLETED|0:0|01:51:24||2026-12-11T12:27:32|2026-12-11T14:18:56||node3300|16||||
+
+== Slurm log slurm-32648063.out (7518 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X138/collision/slurm-32648063.out
+host node3300 job 32648063 restart 0 start 2026-12-11T12:27:34-05:00 checkout e6cbe774e: cd ~/orcd/scratch/orch/lean_X138b/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X138 commit $(git rev-parse HEAD) (expected 36b66af)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.NZeroC1Row0Accept QS.Proofs.NZeroC3D135N560Accept QS.Proofs.NZeroVertex123Accept QS.Proofs.EightRowsAreFour >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v lake build QS.Proofs.NineRowsGenericFibreCollisionComparisons > ../../out/X138/collision/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✔|✖)" ../../out/X138/collision/build_$SLURM_JOB_ID.log | cut -c1-160 | head -80; grep -E "^error" ../../out/X138/collision/build_$SLURM_JOB_ID.log | head -20 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X138/collision/build_$SLURM_JOB_ID.log; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3300: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X138 commit 36b66afbd8d7617282693cc1ef336e259f2df488 (expected 36b66af)
+✔ [8997/9081] Built QS.Proofs.NineRowsGenericFibreField (17s)
+✔ [9003/9121] Built QS.Lib.NineRowsGenericFibreDirections (12s)
+✔ [9113/9197] Built QS.Lib.NineRowsGenericFibreCompare (14s)
+✔ [9115/9197] Built QS.Lib.NineRowsGenericFibreMacaulay (13s)
+✔ [9120/9203] Built QS.Data.NineRowsGenericFibreCollisionJets (15s)
+✔ [9121/9203] Built QS.Lib.NineRowsGenericFibreRadial (15s)
+✔ [9122/9207] Built QS.Proofs.NineRowsGenericFibreChart (20s)
+✔ [9132/9215] Built QS.Lib.NineRowsGenericFibreRank (13s)
+✔ [9139/9215] Built QS.Proofs.NineRowsGenericFibreC8 (14s)
+✔ [9149/9241] Built QS.Data.NineRowsGenericFibreClosedJets (22s)
+✔ [9155/9245] Built QS.Proofs.NineRowsGenericFibreAffine (10s)
+✔ [9161/9247] Built QS.Proofs.NineRowsGenericFibreC1Rows (8.9s)
+✔ [9163/9253] Built QS.Proofs.NineRowsGenericFibreC3 (9.3s)
+✔ [9169/9255] Built QS.Proofs.NineRowsGenericFibreHyper (30s)
+✔ [9175/9257] Built QS.Lib.NineRowsGenericFibreJetMeaning (13s)
+✔ [9177/9273] Built QS.Data.NineRowsGenericFibreCollisionRowsK135 (10s)
+✔ [9183/9279] Built QS.Data.NineRowsGenericFibreCollisionRowsG135 (11s)
+✔ [9248/9341] Built QS.Data.NineRowsGenericFibreBranchPivots (8.5s)
+✔ [9250/9341] Built QS.Data.NineRowsGenericFibreCollisionRowsG123 (10s)
+✔ [9254/9341] Built QS.Proofs.NineRowsGenericFibreC4Input (26s)
+✔ [9256/9341] Built QS.Proofs.NineRowsGenericFibreC5 (10s)
+✔ [9262/9341] Built QS.Proofs.NineRowsGenericFibreC4 (7.4s)
+✔ [9264/9341] Built QS.Proofs.NineRowsGenericFibrePacked (31s)
+✔ [9268/9341] Built QS.Proofs.NineRowsGenericFibreCollisionInput (8.8s)
+✔ [9270/9341] Built QS.Proofs.NineRowsGenericFibreClosedTies (8.7s)
+✔ [9276/9341] Built QS.Proofs.NineRowsGenericFibreC2Inputs (73s)
+✔ [9278/9341] Built QS.Proofs.NineRowsGenericFibreC2 (3.7s)
+✔ [9280/9341] Built QS.Proofs.NineRowsGenericFibreCorrections (4.9s)
+✔ [9282/9341] Built QS.Proofs.NineRowsGenericFibrePackedState (34s)
+✔ [9286/9341] Built QS.Proofs.NineRowsGenericFibreTop (65s)
+✔ [9288/9341] Built QS.Lib.NineRowsGenericFibreWeightedMul (99s)
+✔ [9290/9341] Built QS.Proofs.NineRowsGenericFibreClosedChecks (88s)
+✔ [9292/9341] Built QS.Proofs.NineRowsGenericFibreStateChecks (64s)
+✔ [9296/9341] Built QS.Proofs.NineRowsGenericFibreNormMinor (15s)
+✔ [9300/9341] Built QS.Proofs.NineRowsGenericFibreBranchProgram (86s)
+✔ [9306/9341] Built QS.Proofs.NineRowsGenericFibreDividedState (5.5s)
+✔ [9308/9341] Built QS.Proofs.NineRowsGenericFibreFamily (5.0s)
+✔ [9310/9341] Built QS.Proofs.NineRowsGenericFibreFamilyEquations (5.0s)
+✔ [9314/9341] Built QS.Proofs.NineRowsGenericFibreCollisionRows (5.7s)
+✔ [9318/9341] Built QS.Lib.NineRowsGenericFibreTableMap (6.7s)
+✔ [9320/9341] Built QS.Proofs.NineRowsGenericFibrePivotOrigin (6.0s)
+✔ [9322/9341] Built QS.Proofs.NineRowsGenericFibreCoefficientInput (6.1s)
+✔ [9326/9341] Built QS.Proofs.NineRowsGenericFibreQuadraticCheck (5.8s)
+✔ [9328/9341] Built QS.Proofs.NineRowsGenericFibreCoefficientsK135 (237s)
+✔ [9330/9341] Built QS.Proofs.NineRowsGenericFibreCoefficientsG135 (529s)
+✔ [9332/9341] Built QS.Proofs.NineRowsGenericFibreCoefficientsG123 (534s)
+✔ [9334/9341] Built QS.Proofs.NineRowsGenericFibreDividedK135 (884s)
+✔ [9336/9341] Built QS.Proofs.NineRowsGenericFibreDividedG135 (2915s)
+✔ [9338/9341] Built QS.Proofs.NineRowsGenericFibreDividedG123 (6303s)
+✖ [9340/9341] Building QS.Proofs.NineRowsGenericFibreCollisionComparisons (5.8s)
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+error: QS/Proofs/NineRowsGenericFibreCollisionComparisons.lean:20:55: invalid 'by' tactic, expected type has not been provided
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:50:53
+	Maximum resident set size (kbytes): 71542612
+exit build 1
+rc=1 end 2026-12-11T14:18:56-05:00
+

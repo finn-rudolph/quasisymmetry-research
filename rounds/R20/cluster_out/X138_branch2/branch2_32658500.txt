@@ -1,0 +1,22 @@
+cluster_out.py copy of job 32658500 (request X138/branch2), 12-11 14:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32658500|X138-branch2|mit_preemptable|COMPLETED|0:0|00:28:14|01:30:00|2026-12-11T13:53:46|2026-12-11T14:22:00|0|node1703|32|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X138/branch2/slurm-%j.out
+32658500.batch|batch||COMPLETED|0:0|00:28:14||2026-12-11T13:53:46|2026-12-11T14:22:00||node1703|32||18385592K||
+32658500.extern|extern||COMPLETED|0:0|00:28:15||2026-12-11T13:53:46|2026-12-11T14:22:01||node1703|32||||
+
+== Slurm log slurm-32658500.out (1802 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X138/branch2/slurm-32658500.out
+host node1703 job 32658500 restart 0 start 2026-12-11T13:53:48-05:00 checkout 07029c3c4: cd ~/orcd/scratch/orch/lean_X138/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X138 commit $(git rev-parse HEAD) (expected 034011f)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.NZeroC1Row0Accept QS.Proofs.NZeroC3D135N560Accept QS.Proofs.NZeroVertex123Accept QS.Proofs.EightRowsAreFour >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v lake build QS.Proofs.NineRowsGenericFibreBranchChecks > ../../out/X138/branch2/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✔|✖)" ../../out/X138/branch2/build_$SLURM_JOB_ID.log | cut -c1-160 | head -80; grep -E "^error" ../../out/X138/branch2/build_$SLURM_JOB_ID.log | head -20 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X138/branch2/build_$SLURM_JOB_ID.log; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1703: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X138 commit 034011f6a37db575bcd14c082265bd1d9a6f36ad (expected 034011f)
+✔ [8966/8973] Built QS.Proofs.NineRowsGenericFibrePacked (30s)
+✔ [8968/8973] Built QS.Proofs.NineRowsGenericFibreTop (49s)
+✔ [8970/8973] Built QS.Proofs.NineRowsGenericFibreBranchProgram (71s)
+✔ [8972/8973] Built QS.Proofs.NineRowsGenericFibreBranchChecks (1444s)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 26:51.66
+	Maximum resident set size (kbytes): 18502116
+exit build 0
+rc=0 end 2026-12-11T14:21:08-05:00
+
