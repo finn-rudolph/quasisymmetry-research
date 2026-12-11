@@ -1,13 +1,13 @@
 # X124 · Regular leaves
 
-The W₁₁ supercritical trace face is proved. The W₃₀ mixed face, including its residue transfer, now depends only on a concrete integer-polynomial check, `Frenet.Expansion.W30Division`. The four sharp even polar remainders now reduce to three explicit integer-polynomial checks, with W₃₀ shared. Only seven unit-amplitude harmonic rows remain in the other polar transfer. No mathematical GAP was found and no frozen statement change is proposed.
+Both supercritical slope faces are proved. The W₃₀ kernel replay passed on the cluster and its proof is in the project module. The four sharp even polar remainders now reduce to two outstanding explicit integer-polynomial checks. Only seven unit-amplitude harmonic rows remain in the other polar transfer. No mathematical GAP was found and no frozen statement change is proposed.
 
 | Frozen statement | Lean status | Remaining local obligations |
 | --- | --- | --- |
-| `RegularSlope` | Proved except for one named lemma | `W30Division`, detailed below |
+| `RegularSlope` | Proved in source | None |
 | `RegularBoundedCentre` | Proved except for six named lemmas | The six bounded-chart obligations below |
-| `RegularSubwall` | Proved except for three numerical lemmas | `W30Division`, `W31Division`, `H04Division` |
-| `RegularWallMoving` | Proved except for six named lemmas | The three numerical lemmas, `unit_harmonic_remainder`, `moving_amplitude_eliminants`, `wall_normal_rows` |
+| `RegularSubwall` | Proved except for two numerical lemmas | `W31Division`, `H04Division` |
+| `RegularWallMoving` | Proved except for five named lemmas | The two numerical lemmas, `unit_harmonic_remainder`, `moving_amplitude_eliminants`, `wall_normal_rows` |
 
 ## Shared raw-row dictionary
 
@@ -27,9 +27,9 @@ Use the unit frame and expand in the two Laurent coordinates t and z, keeping �
 On the chart ν(tz²) < 0 put A = tz and r = 1/(tz²). A is integral and r has strictly positive valuation. The proof reindexes each monomial, checks the exact t and z exponents, and exhibits the entire remainder. Its coefficients are polynomials in integral letters. This handles both ν(A) > 0 and ν(A) = 0 and avoids differentiating a truncated series. It also proves the exact face coefficients and their normalization relative to X78's expressions. [Laurent reindexing](../../lean/QS/Lib/FrenetLayers.lean) · [W₁₁ layer](../../lean/QS/Proofs/FrenetTraceLayer.lean) · [W₃₀ layer](../../lean/QS/Proofs/FrenetMixedLayer.lean) · [Reduction to the residue field](../../lean/QS/Proofs/SupercriticalFaces.lean)
 
 - `slope_trace_face` is proved. After factoring t¹⁶z³ from the expanded W₁₁ numerator, twice the constant coefficient in r is the source trace. The kernel checks every term of the remainder.
-- `slope_mixed_face` is proved except for `W30Division`. After factoring t¹⁷z⁵ from the proposed expanded mixed numerator, its constant coefficient is twice the source mixed expression. The full layer decomposition, integral tail, evaluation at r = 0 and cancellation of 2 in the residue field are kernel-checked. The outstanding equality identifies that expanded numerator with the raw combination W₁₂ + tW₂₁, using raw numerators before division by their common denominator 8.
+- `slope_mixed_face` is proved. After factoring t¹⁷z⁵ from the proposed expanded mixed numerator, its constant coefficient is twice the source mixed expression. The full layer decomposition, integral tail, evaluation at r = 0 and cancellation of 2 in the residue field are kernel-checked. The cluster-checked equality identifies that expanded numerator with the raw combination W₁₂ + tW₂₁, using raw numerators before division by their common denominator 8.
 
-**MEMORY: CLUSTER CHECK ceaabbd.** The standalone module below checks exactly the missing Boolean identity by kernel reduction and imports only the checker and generated data. The single-module local run returned wrapper exit 3 after Lean was killed with exit 137 under the 3 GB share. The required peak beyond this share was not measured. The generator multiplies out the candidate certificate in exact arithmetic. All terms cancel across 1,980 raw terms, 809 expanded terms and 13,680 cofactor terms. The replay also checks the frozen checker’s digitwise carry bounds. The Python replay is internal evidence. The Lean admission remains in the dependency audit. [Numerical obligation](../../lean/QS/Proofs/FrenetW30Check.lean) · [Standalone kernel replay](W30Division.lean) · [Generator and exact replay](../../lean/gen/frenet_expansion.py)
+**MEMORY: CLUSTER CHECK ceaabbd.** The standalone module below checks exactly the missing Boolean identity by kernel reduction and imports only the checker and generated data. The single-module local run returned wrapper exit 3 after Lean was killed with exit 137 under the 3 GB share. The orchestrator reports a successful standalone kernel replay in job 32575650, exit 0 in two minutes with 5.1 GB peak memory. The source proof is committed in `QS/Proofs/FrenetW30Check.lean` at `b89720f`. The generator multiplies out the candidate certificate in exact arithmetic. All terms cancel across 1,980 raw terms, 809 expanded terms and 13,680 cofactor terms. The replay also checks the frozen checker’s digitwise carry bounds. The Python replay is internal evidence. An audit using the updated cluster-built module is pending. [Numerical obligation](../../lean/QS/Proofs/FrenetW30Check.lean) · [Standalone kernel replay](W30Division.lean) · [Generator and exact replay](../../lean/gen/frenet_expansion.py)
 
 ```sh
 # From the checkout root, with the project toolchain available on the cluster.
@@ -38,7 +38,7 @@ lake build QS.Lib.FrenetExpansionRows QS.Data.FrenetW30Expansion
 lake lean ../swarm/X124/W30Division.lean
 ```
 
-If the replay passes, replace the whole proof of `W30Division` with `by decide +kernel` and rerun the project audit. The frozen `RegularSlope.proof` already uses the two transferred faces.
+The cluster build of the project module must be installed for the final local audit because the kernel replay exceeds the local memory share.
 
 ## Subwall and wall remainders
 
