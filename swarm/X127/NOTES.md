@@ -1,0 +1,3 @@
+STATUS 19:47 | now: type-(ii) parameter change | since last: read the three sources and reductions | next: construct a ramified monomial parameter and descend the normalized field equations
+
+Order: GermTypeIIFirst first because X121 already proved the final W12 coefficient identity. I will try straightening the curvature parameter directly, with a root having the prescribed arclength leading coefficient. In a parameter where t is a monomial of degree 2n, the normalized field gives a coefficient recurrence. Then NoLogPoleTX (one chart), then NoSurfaceAlgCentre (two transverse families and a large elimination).
