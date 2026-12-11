@@ -9,11 +9,11 @@ open ChartCalc
 
 def fast0Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨1, 1, -1, 2⟩, true⟩]
 
-def fast0M : ChartCalc.Expr := (.var 0)
+def fast0SubM : ChartCalc.Expr := (.var 0)
 
-def fast0B : ChartCalc.Expr := (.var 1)
+def fast0SubB : ChartCalc.Expr := (.var 1)
 
-def fast0Q : ChartCalc.Expr := (.var 2)
+def fast0SubQ : ChartCalc.Expr := (.var 2)
 
 def fast0S : FaceRecord where
   eq := .S
@@ -26,11 +26,11 @@ def fast0S : FaceRecord where
 
 def fast1Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨-1, -1, 1, -2⟩, false⟩, ⟨⟨1, 1, -1, 2⟩, false⟩]
 
-def fast1M : ChartCalc.Expr := (.var 0)
+def fast1SubM : ChartCalc.Expr := (.var 0)
 
-def fast1B : ChartCalc.Expr := (.var 1)
+def fast1SubB : ChartCalc.Expr := (.var 1)
 
-def fast1Q : ChartCalc.Expr := (.add (.add (.rat (2)) (.var 1)) (.var 0))
+def fast1SubQ : ChartCalc.Expr := (.add (.add (.rat (2)) (.var 1)) (.var 0))
 
 def fast1F : FaceRecord where
   eq := .F
@@ -73,11 +73,11 @@ def fast1F : FaceRecord where
 
 def fast2Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨-1, -1, 1, -2⟩, true⟩]
 
-def fast2M : ChartCalc.Expr := (.var 0)
+def fast2SubM : ChartCalc.Expr := (.var 0)
 
-def fast2B : ChartCalc.Expr := (.var 1)
+def fast2SubB : ChartCalc.Expr := (.var 1)
 
-def fast2Q : ChartCalc.Expr := (.var 2)
+def fast2SubQ : ChartCalc.Expr := (.var 2)
 
 def fast2S : FaceRecord where
   eq := .S

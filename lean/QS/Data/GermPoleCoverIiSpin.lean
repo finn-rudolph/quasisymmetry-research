@@ -9,11 +9,11 @@ open ChartCalc
 
 def iiSpin0Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 1⟩, false⟩, ⟨⟨0, 0, -1, 0⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, -1⟩, false⟩, ⟨⟨0, -1, 0, 1⟩, false⟩, ⟨⟨0, 0, 1, 1⟩, false⟩, ⟨⟨0, 0, -1, -1⟩, false⟩]
 
-def iiSpin0M : ChartCalc.Expr := (.rat (0))
+def iiSpin0SubM : ChartCalc.Expr := (.rat (0))
 
-def iiSpin0B : ChartCalc.Expr := (.rat (1))
+def iiSpin0SubB : ChartCalc.Expr := (.rat (1))
 
-def iiSpin0Q : ChartCalc.Expr := (.rat (-1))
+def iiSpin0SubQ : ChartCalc.Expr := (.rat (-1))
 
 def iiSpin0W : FaceRecord where
   eq := .W
@@ -87,11 +87,11 @@ def iiSpin0W : FaceRecord where
 
 def iiSpin1Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 1⟩, false⟩, ⟨⟨0, 0, -1, 0⟩, true⟩, ⟨⟨0, 0, 1, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, -1⟩, false⟩, ⟨⟨0, -1, 0, 1⟩, false⟩]
 
-def iiSpin1M : ChartCalc.Expr := (.rat (0))
+def iiSpin1SubM : ChartCalc.Expr := (.rat (0))
 
-def iiSpin1B : ChartCalc.Expr := (.rat (1))
+def iiSpin1SubB : ChartCalc.Expr := (.rat (1))
 
-def iiSpin1Q : ChartCalc.Expr := (.var 2)
+def iiSpin1SubQ : ChartCalc.Expr := (.var 2)
 
 def iiSpin1W : FaceRecord where
   eq := .W

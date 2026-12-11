@@ -30,13 +30,13 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [fast0Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : fast0M.value p.env = (p.m : K) := by
+  have hmSub : fast0SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : fast0B.value p.env = (p.b : K) := by
+  have hbSub : fast0SubB.value p.env = (p.b : K) := by
     change (p.b : K) = (p.b : K)
     exact_mod_cast (show p.b = p.b by linarith)
-  have hqSub : fast0Q.value p.env = (p.q : K) := by
+  have hqSub : fast0SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub fast0S (by decide +kernel)
@@ -67,7 +67,7 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht7 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq5
-  exact False.elim (hn6 (pow_eq_zero ht7))
+  exact False.elim (hn6 (eq_zero_of_pow_eq_zero ht7))
 
 /-- derivative-spin tie. -/
 private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hL : p.L ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -80,13 +80,13 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [fast1Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : fast1M.value p.env = (p.m : K) := by
+  have hmSub : fast1SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : fast1B.value p.env = (p.b : K) := by
+  have hbSub : fast1SubB.value p.env = (p.b : K) := by
     change (p.b : K) = (p.b : K)
     exact_mod_cast (show p.b = p.b by linarith)
-  have hqSub : fast1Q.value p.env = (p.q : K) := by
+  have hqSub : fast1SubQ.value p.env = (p.q : K) := by
     change ((((2 : ℚ) : K) + (p.b : K)) + (p.m : K)) = (p.q : K)
     exact_mod_cast (show (((2 : ℚ) + p.b) + p.m) = p.q by linarith)
   have fF := FaceRecord.sound sys hc hmSub hbSub hqSub fast1F (by decide +kernel)
@@ -122,7 +122,7 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht8 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq6
-  exact False.elim (hn7 (pow_eq_zero ht8))
+  exact False.elim (hn7 (eq_zero_of_pow_eq_zero ht8))
 
 /-- spin dominates. -/
 private theorem leaf2 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hL : p.L ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -135,13 +135,13 @@ private theorem leaf2 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [fast2Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : fast2M.value p.env = (p.m : K) := by
+  have hmSub : fast2SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : fast2B.value p.env = (p.b : K) := by
+  have hbSub : fast2SubB.value p.env = (p.b : K) := by
     change (p.b : K) = (p.b : K)
     exact_mod_cast (show p.b = p.b by linarith)
-  have hqSub : fast2Q.value p.env = (p.q : K) := by
+  have hqSub : fast2SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub fast2S (by decide +kernel)
@@ -169,7 +169,7 @@ private theorem leaf2 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht6 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq4
-  exact False.elim (hn5 (pow_eq_zero ht6))
+  exact False.elim (hn5 (eq_zero_of_pow_eq_zero ht6))
 
 theorem classify (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hL : p.L ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
     (c0 : 0 < p.m) (c1 : 0 < (p.b + ((-1 : ℚ) * p.m))) (c2 : 0 ≤ p.q) : False := by

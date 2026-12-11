@@ -31,13 +31,13 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [iiSpin0Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : iiSpin0M.value p.env = (p.m : K) := by
+  have hmSub : iiSpin0SubM.value p.env = (p.m : K) := by
     change ((0 : ℚ) : K) = (p.m : K)
     exact_mod_cast (show (0 : ℚ) = p.m by linarith)
-  have hbSub : iiSpin0B.value p.env = (p.b : K) := by
+  have hbSub : iiSpin0SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : iiSpin0Q.value p.env = (p.q : K) := by
+  have hqSub : iiSpin0SubQ.value p.env = (p.q : K) := by
     change ((-1 : ℚ) : K) = (p.q : K)
     exact_mod_cast (show (-1 : ℚ) = p.q by linarith)
   have fW := FaceRecord.sound sys hc hmSub hbSub hqSub iiSpin0W (by decide +kernel)
@@ -64,7 +64,7 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht6 : p.P ^ 1 = 0 := by
     linear_combination (p.L) * eq3 + (((p.P + (((-5 : K) * p.P) * (p.L ^ 2))) + ((((2 : K) * p.L) * (p.param 0)) * (p.param 6)))) * hII
-  exact False.elim (hn5 (pow_eq_zero ht6))
+  exact False.elim (hn5 (eq_zero_of_pow_eq_zero ht6))
 
 /-- shallow spin. -/
 private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hL : p.L ≠ 0) (hP : p.P ≠ 0) (hII : p.L^2+1 = 0)
@@ -78,13 +78,13 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [iiSpin1Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : iiSpin1M.value p.env = (p.m : K) := by
+  have hmSub : iiSpin1SubM.value p.env = (p.m : K) := by
     change ((0 : ℚ) : K) = (p.m : K)
     exact_mod_cast (show (0 : ℚ) = p.m by linarith)
-  have hbSub : iiSpin1B.value p.env = (p.b : K) := by
+  have hbSub : iiSpin1SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : iiSpin1Q.value p.env = (p.q : K) := by
+  have hqSub : iiSpin1SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fW := FaceRecord.sound sys hc hmSub hbSub hqSub iiSpin1W (by decide +kernel)
@@ -123,7 +123,7 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht9 : ((((p.q : K) ^ 3) + ((5 : K) * ((p.q : K) ^ 2))) + ((6 : K) * (p.q : K))) ^ 1 = 0 := by
     linear_combination ((-1 : K)) * eq4 + (((((-10 : K) + ((p.q : K) ^ 3)) + ((5 : K) * (p.q : K))) + ((6 : K) * ((p.q : K) ^ 2)))) * hII
-  exact False.elim (hn8 (pow_eq_zero ht9))
+  exact False.elim (hn8 (eq_zero_of_pow_eq_zero ht9))
 
 theorem classify (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hL : p.L ≠ 0) (hP : p.P ≠ 0) (hII : p.L^2+1 = 0)
     (c0 : p.m = 0) (c1 : ((-1 : ℚ) + p.b) = 0) (c2 : 0 ≤ ((1 : ℚ) + p.q)) (c3 : 0 < ((-1 : ℚ) * p.q)) : False := by

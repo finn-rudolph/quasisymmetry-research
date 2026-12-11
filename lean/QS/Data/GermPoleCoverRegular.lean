@@ -9,11 +9,11 @@ open ChartCalc
 
 def regular0Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨0, 0, -1, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, 0⟩, false⟩, ⟨⟨0, -1, 0, 0⟩, false⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨0, 0, -1, 0⟩, false⟩]
 
-def regular0M : ChartCalc.Expr := (.rat (0))
+def regular0SubM : ChartCalc.Expr := (.rat (0))
 
-def regular0B : ChartCalc.Expr := (.rat (0))
+def regular0SubB : ChartCalc.Expr := (.rat (0))
 
-def regular0Q : ChartCalc.Expr := (.rat (0))
+def regular0SubQ : ChartCalc.Expr := (.rat (0))
 
 def regular0S : FaceRecord where
   eq := .S
@@ -229,11 +229,11 @@ def regular0B : FaceRecord where
 
 def regular1Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨0, 0, -1, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, 0⟩, false⟩, ⟨⟨0, -1, 0, 0⟩, false⟩]
 
-def regular1M : ChartCalc.Expr := (.rat (0))
+def regular1SubM : ChartCalc.Expr := (.rat (0))
 
-def regular1B : ChartCalc.Expr := (.rat (0))
+def regular1SubB : ChartCalc.Expr := (.rat (0))
 
-def regular1Q : ChartCalc.Expr := (.var 2)
+def regular1SubQ : ChartCalc.Expr := (.var 2)
 
 def regular1S : FaceRecord where
   eq := .S
@@ -735,11 +735,11 @@ def regular1B : FaceRecord where
 
 def regular2Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, 0⟩, false⟩, ⟨⟨0, -1, 0, 0⟩, false⟩, ⟨⟨0, 0, 1, -1⟩, false⟩, ⟨⟨0, 0, -1, 1⟩, false⟩]
 
-def regular2M : ChartCalc.Expr := (.rat (0))
+def regular2SubM : ChartCalc.Expr := (.rat (0))
 
-def regular2B : ChartCalc.Expr := (.rat (0))
+def regular2SubB : ChartCalc.Expr := (.rat (0))
 
-def regular2Q : ChartCalc.Expr := (.rat (1))
+def regular2SubQ : ChartCalc.Expr := (.rat (1))
 
 def regular2S : FaceRecord where
   eq := .S
@@ -1241,11 +1241,11 @@ def regular2B : FaceRecord where
 
 def regular3Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨0, 0, 1, -1⟩, true⟩, ⟨⟨0, 0, -1, 2⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, 0⟩, false⟩, ⟨⟨0, -1, 0, 0⟩, false⟩]
 
-def regular3M : ChartCalc.Expr := (.rat (0))
+def regular3SubM : ChartCalc.Expr := (.rat (0))
 
-def regular3B : ChartCalc.Expr := (.rat (0))
+def regular3SubB : ChartCalc.Expr := (.rat (0))
 
-def regular3Q : ChartCalc.Expr := (.var 2)
+def regular3SubQ : ChartCalc.Expr := (.var 2)
 
 def regular3S : FaceRecord where
   eq := .S
@@ -1583,11 +1583,11 @@ def regular3A : FaceRecord where
 
 def regular4Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨0, 0, 1, -1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, 0⟩, false⟩, ⟨⟨0, -1, 0, 0⟩, false⟩, ⟨⟨0, 0, 1, -2⟩, false⟩, ⟨⟨0, 0, -1, 2⟩, false⟩]
 
-def regular4M : ChartCalc.Expr := (.rat (0))
+def regular4SubM : ChartCalc.Expr := (.rat (0))
 
-def regular4B : ChartCalc.Expr := (.rat (0))
+def regular4SubB : ChartCalc.Expr := (.rat (0))
 
-def regular4Q : ChartCalc.Expr := (.rat (2))
+def regular4SubQ : ChartCalc.Expr := (.rat (2))
 
 def regular4S : FaceRecord where
   eq := .S
@@ -1925,11 +1925,11 @@ def regular4A : FaceRecord where
 
 def regular5Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨0, 0, 1, -1⟩, true⟩, ⟨⟨0, 0, 1, -2⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, false⟩, ⟨⟨-1, 0, 0, 0⟩, false⟩, ⟨⟨0, 1, 0, 0⟩, false⟩, ⟨⟨0, -1, 0, 0⟩, false⟩]
 
-def regular5M : ChartCalc.Expr := (.rat (0))
+def regular5SubM : ChartCalc.Expr := (.rat (0))
 
-def regular5B : ChartCalc.Expr := (.rat (0))
+def regular5SubB : ChartCalc.Expr := (.rat (0))
 
-def regular5Q : ChartCalc.Expr := (.var 2)
+def regular5SubQ : ChartCalc.Expr := (.var 2)
 
 def regular5S : FaceRecord where
   eq := .S

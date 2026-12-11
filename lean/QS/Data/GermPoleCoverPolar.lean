@@ -9,11 +9,11 @@ open ChartCalc
 
 def polar0Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨-1, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, -1, 1⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩]
 
-def polar0M : ChartCalc.Expr := (.var 0)
+def polar0SubM : ChartCalc.Expr := (.var 0)
 
-def polar0B : ChartCalc.Expr := (.var 0)
+def polar0SubB : ChartCalc.Expr := (.var 0)
 
-def polar0Q : ChartCalc.Expr := (.var 2)
+def polar0SubQ : ChartCalc.Expr := (.var 2)
 
 def polar0S : FaceRecord where
   eq := .S
@@ -229,11 +229,11 @@ def polar0B : FaceRecord where
 
 def polar1Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨-1, 0, 0, 1⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨0, 0, 1, -1⟩, false⟩, ⟨⟨0, 0, -1, 1⟩, false⟩]
 
-def polar1M : ChartCalc.Expr := (.var 0)
+def polar1SubM : ChartCalc.Expr := (.var 0)
 
-def polar1B : ChartCalc.Expr := (.var 0)
+def polar1SubB : ChartCalc.Expr := (.var 0)
 
-def polar1Q : ChartCalc.Expr := (.rat (1))
+def polar1SubQ : ChartCalc.Expr := (.rat (1))
 
 def polar1S : FaceRecord where
   eq := .S
@@ -735,11 +735,11 @@ def polar1B : FaceRecord where
 
 def polar2Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨-1, 0, 0, 1⟩, true⟩, ⟨⟨0, 0, 1, -1⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩]
 
-def polar2M : ChartCalc.Expr := (.var 0)
+def polar2SubM : ChartCalc.Expr := (.var 0)
 
-def polar2B : ChartCalc.Expr := (.var 0)
+def polar2SubB : ChartCalc.Expr := (.var 0)
 
-def polar2Q : ChartCalc.Expr := (.var 2)
+def polar2SubQ : ChartCalc.Expr := (.var 2)
 
 def polar2S : FaceRecord where
   eq := .S
@@ -822,11 +822,11 @@ def polar2W : FaceRecord where
 
 def polar3Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨0, 0, -1, 1⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨1, 0, 0, -1⟩, false⟩, ⟨⟨-1, 0, 0, 1⟩, false⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨0, 0, -1, 0⟩, false⟩]
 
-def polar3M : ChartCalc.Expr := (.rat (1))
+def polar3SubM : ChartCalc.Expr := (.rat (1))
 
-def polar3B : ChartCalc.Expr := (.rat (1))
+def polar3SubB : ChartCalc.Expr := (.rat (1))
 
-def polar3Q : ChartCalc.Expr := (.rat (0))
+def polar3SubQ : ChartCalc.Expr := (.rat (0))
 
 def polar3S : FaceRecord where
   eq := .S
@@ -1042,11 +1042,11 @@ def polar3B : FaceRecord where
 
 def polar4Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨0, 0, -1, 1⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨1, 0, 0, -1⟩, false⟩, ⟨⟨-1, 0, 0, 1⟩, false⟩]
 
-def polar4M : ChartCalc.Expr := (.rat (1))
+def polar4SubM : ChartCalc.Expr := (.rat (1))
 
-def polar4B : ChartCalc.Expr := (.rat (1))
+def polar4SubB : ChartCalc.Expr := (.rat (1))
 
-def polar4Q : ChartCalc.Expr := (.var 2)
+def polar4SubQ : ChartCalc.Expr := (.var 2)
 
 def polar4S : FaceRecord where
   eq := .S
@@ -1332,11 +1332,11 @@ def polar4B : FaceRecord where
 
 def polar5Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨1, 0, 0, -1⟩, false⟩, ⟨⟨-1, 0, 0, 1⟩, false⟩, ⟨⟨0, 0, 1, -1⟩, false⟩, ⟨⟨0, 0, -1, 1⟩, false⟩]
 
-def polar5M : ChartCalc.Expr := (.rat (1))
+def polar5SubM : ChartCalc.Expr := (.rat (1))
 
-def polar5B : ChartCalc.Expr := (.rat (1))
+def polar5SubB : ChartCalc.Expr := (.rat (1))
 
-def polar5Q : ChartCalc.Expr := (.rat (1))
+def polar5SubQ : ChartCalc.Expr := (.rat (1))
 
 def polar5S : FaceRecord where
   eq := .S
@@ -1622,11 +1622,11 @@ def polar5B : FaceRecord where
 
 def polar6Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨0, 0, 1, -1⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨1, 0, 0, -1⟩, false⟩, ⟨⟨-1, 0, 0, 1⟩, false⟩]
 
-def polar6M : ChartCalc.Expr := (.rat (1))
+def polar6SubM : ChartCalc.Expr := (.rat (1))
 
-def polar6B : ChartCalc.Expr := (.rat (1))
+def polar6SubB : ChartCalc.Expr := (.rat (1))
 
-def polar6Q : ChartCalc.Expr := (.var 2)
+def polar6SubQ : ChartCalc.Expr := (.var 2)
 
 def polar6S : FaceRecord where
   eq := .S
@@ -1709,11 +1709,11 @@ def polar6W : FaceRecord where
 
 def polar7Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨1, 0, 0, -1⟩, true⟩, ⟨⟨1, 0, -1, 0⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩]
 
-def polar7M : ChartCalc.Expr := (.var 0)
+def polar7SubM : ChartCalc.Expr := (.var 0)
 
-def polar7B : ChartCalc.Expr := (.var 0)
+def polar7SubB : ChartCalc.Expr := (.var 0)
 
-def polar7Q : ChartCalc.Expr := (.var 2)
+def polar7SubQ : ChartCalc.Expr := (.var 2)
 
 def polar7S : FaceRecord where
   eq := .S
@@ -1765,11 +1765,11 @@ def polar7F : FaceRecord where
 
 def polar8Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨1, 0, 0, -1⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨-1, 0, 1, 0⟩, false⟩, ⟨⟨1, 0, -1, 0⟩, false⟩]
 
-def polar8M : ChartCalc.Expr := (.var 0)
+def polar8SubM : ChartCalc.Expr := (.var 0)
 
-def polar8B : ChartCalc.Expr := (.var 0)
+def polar8SubB : ChartCalc.Expr := (.var 0)
 
-def polar8Q : ChartCalc.Expr := (.var 0)
+def polar8SubQ : ChartCalc.Expr := (.var 0)
 
 def polar8S : FaceRecord where
   eq := .S
@@ -1821,11 +1821,11 @@ def polar8F : FaceRecord where
 
 def polar9Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, true⟩, ⟨⟨1, 0, 0, -1⟩, true⟩, ⟨⟨-1, 0, 1, 0⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩]
 
-def polar9M : ChartCalc.Expr := (.var 0)
+def polar9SubM : ChartCalc.Expr := (.var 0)
 
-def polar9B : ChartCalc.Expr := (.var 0)
+def polar9SubB : ChartCalc.Expr := (.var 0)
 
-def polar9Q : ChartCalc.Expr := (.var 2)
+def polar9SubQ : ChartCalc.Expr := (.var 2)
 
 def polar9S : FaceRecord where
   eq := .S
@@ -1908,11 +1908,11 @@ def polar9W : FaceRecord where
 
 def polar10Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨-2, 0, 1, -2⟩, false⟩, ⟨⟨2, 0, -1, 2⟩, false⟩]
 
-def polar10M : ChartCalc.Expr := (.var 0)
+def polar10SubM : ChartCalc.Expr := (.var 0)
 
-def polar10B : ChartCalc.Expr := (.var 0)
+def polar10SubB : ChartCalc.Expr := (.var 0)
 
-def polar10Q : ChartCalc.Expr := (.add (.rat (2)) (.mul (.rat (2)) (.var 0)))
+def polar10SubQ : ChartCalc.Expr := (.add (.rat (2)) (.mul (.rat (2)) (.var 0)))
 
 def polar10S : FaceRecord where
   eq := .S
@@ -2250,11 +2250,11 @@ def polar10A : FaceRecord where
 
 def polar11Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, 0⟩, true⟩, ⟨⟨0, 0, 1, 0⟩, false⟩, ⟨⟨-2, 0, 1, -2⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩]
 
-def polar11M : ChartCalc.Expr := (.var 0)
+def polar11SubM : ChartCalc.Expr := (.var 0)
 
-def polar11B : ChartCalc.Expr := (.var 0)
+def polar11SubB : ChartCalc.Expr := (.var 0)
 
-def polar11Q : ChartCalc.Expr := (.var 2)
+def polar11SubQ : ChartCalc.Expr := (.var 2)
 
 def polar11S : FaceRecord where
   eq := .S

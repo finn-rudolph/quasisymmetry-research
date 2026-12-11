@@ -18,6 +18,8 @@ sys.path.insert(0, str(LANE))
 import rows
 
 SOURCES = {
+    "lean/QS/Data/TStar4.lean": "6c21b94fee4b9b0a46c368689959f02afdfe53eb196bb5fa90a426ad64882773",
+    "lean/QS/Statements/CurvePoleCells.lean": "732df071c46d348159c19ea203eaf42ca25a43b57475cca1f20dd0ec42fb3264",
     "swarm/X128/rows.py": "5384a73ab0f0ea834dcec9e7065cb524fe641196ada4f5db93c289f6ef8e3df9",
     "swarm/X116/field_faces.py": "18bd83f5036688052760b26ffc220518c86aaf27bbe910cda71709c8bbc541a3",
     "swarm/M146/attach/rows/rows_jet.txt": "bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8",
@@ -44,12 +46,34 @@ noncomputable section
 register = {}
 
 
+def lint_literals(body):
+    numbers = {int(n) for n in re.findall(r"(?<!\w)\d+(?!\w)", body)}
+    assert max(numbers) < 2**64, "large literal in kernel data"
+    assert all(n % 2**32 for n in numbers if n), "large power of two in kernel data"
+
+
+def write_changed(path, content):
+    if not path.exists() or path.read_text() != content:
+        path.write_text(content)
+
+
+def update_register(entries):
+    path = ROOT / "lean/STATEMENTS.md"
+    lines = path.read_text().splitlines()
+    pending = entries.copy()
+    for i, line in enumerate(lines):
+        if line.startswith("|"):
+            key = line.split("|")[1].strip()
+            if key in pending:
+                lines[i] = pending.pop(key)
+    write_changed(path, "\n".join([*lines, *pending.values()]) + "\n")
+
+
 def emit(name, body):
     path = ROOT / f"lean/QS/Data/GermPole{name}.lean"
     src = HEADER + body + "\nend\nend QS.GermPole.Data\n"
-    numbers = re.findall(r"(?<!\w)\d+(?!\w)", body)
-    assert max(map(int, numbers)) < 2**63
-    path.write_text(src)
+    lint_literals(body)
+    write_changed(path, src)
     digest = sha256(src.encode()).hexdigest()
     key = f"`QS/Data/{path.name}`"
     register[key] = (f"| {key} | Pole fan {name} | `swarm/sw run X131 lean/gen/germ_pole_rows.py` "
@@ -62,10 +86,6 @@ def jet_slot(name):
     if name in ("t", "x", "x1"):
         return {"t": 0, "x": 1, "x1": 5}[name]
     return 4 * int(name[1:]) + {"l": 2, "p": 3}[name[0]]
-
-
-def jet_word(exps):
-    return sorted(jet_slot(n) for n, e in zip(rows.NAMES, exps, strict=True) for _ in range(e))
 
 
 def rat(q):
@@ -102,90 +122,92 @@ def expr(name, terms):
     return "\n".join(defs + [f"def {name} : Expr := {val}\n"])
 
 
+# Slot order shared by the packed jet and Euler evaluations.
+JET_NAMES = [name for j in range(1, 6) for name in
+             (("u", "v") if j == 1 else (f"r{j}", f"s{j}"))]
+SOURCE_SLOTS = ["t", "c", "d", "a", *rows.PARAM, *JET_NAMES]
+
+
+def clear_terms(polynomial, t_power):
+    """Transfer each jet's denominator onto its quadrupole before substitution."""
+    terms = defaultdict(lambda: 0)
+    for powers, coefficient in polynomial.terms():
+        exponents = dict(zip(rows.SOURCE, map(int, powers), strict=True))
+        assert exponents["e"] == exponents["r6"] == exponents["s6"] == 0
+        for base in ("t", "c", "d"):
+            exponents[base] -= exponents[base + "i"]
+        exponents["t"] += t_power
+        exponents["c"] -= sum(exponents[name] for name in JET_NAMES[::2])
+        exponents["d"] -= sum(exponents[name] for name in JET_NAMES[1::2])
+        key = tuple(exponents[name] for name in SOURCE_SLOTS)
+        assert min(key) >= 0, key
+        terms[key] += coefficient
+    return {key: q for key, q in terms.items() if q}
+
+
+def word_terms(terms, slots):
+    return {tuple(sorted(i for i, e in zip(slots, powers, strict=True)
+                         for _ in range(e))): rat(coefficient)
+            for powers, coefficient in terms}
+
+
 def cleared():
-    src = rows.source_rows()
-    for name, f, clear in [
-        ("F", src["F"], 0), ("W", src["W"], 1),
+    sources = rows.source_rows()
+    for name, polynomial, power in (
+        ("F", sources["F"], 0), ("W", sources["W"], 1),
         ("R1", rows.read("rows_jet.txt", "R1_W12", rows.CTX), 1),
         ("R2", rows.read("rows_jet.txt", "R2_W21", rows.CTX), 2),
-    ]:
-        ts = {}
-        for powers, coeff in f.terms():
-            ds = dict(zip(rows.SOURCE, map(int, powers), strict=True))
-            ex = [ds["t"]-ds["ti"]+clear, ds["c"]-ds["ci"], ds["d"]-ds["di"], ds["a"]]
-            ex += [ds[p] for p in rows.PARAM]
-            assert ds["e"] == ds["r6"] == ds["s6"] == 0
-            for j in range(1, 6):
-                r = ds["u" if j == 1 else f"r{j}"]
-                s = ds["v" if j == 1 else f"s{j}"]
-                ex[1] -= r
-                ex[2] -= s
-                ex += [r, s]
-            assert min(ex) >= 0, (name, ex)
-            w = tuple(i for i, e in enumerate(ex) for _ in range(e))
-            ts[w] = ts.get(w, 0) + rat(coeff)
-        emit("Source"+name, expr("source"+name, {w:q for w,q in ts.items() if q}))
+    ):
+        terms = clear_terms(polynomial, power)
+        emit("Source" + name, expr("source" + name, word_terms(terms.items(), range(len(SOURCE_SLOTS)))))
+
+
+def chart_substitution(ch, depth):
+    """Expand twistC and twistD through depth. Higher jets stay independent."""
+    names = rows.NAMES + JET_NAMES[2*depth:]
+    ctx, y = rows.ff.variables(names)
+    t, x, l, p, dl, h = (y[name] for name in "t x l0 p0 dl hF".split())
+    total = x - l/2
+    c = {"Z": total/2 + p/4 - dl*t/8, "C": p, "D": total-p}[ch]
+    d = total - c
+    sigma = dl*t + 2*(c-d)
+    spin = 2*(c-d) + dl*t/2
+    rates = {"t": -l*t, "x": h - x*x - dl*t*spin/2}
+    rates.update({f"{v}{i}": -l*y[f"{v}{i+1}"]/2 for v in "lp" for i in range(5)})
+    result = dict(t=t, c=c, d=d, a=x-dl*t/2, **{n: y[n] for n in rows.PARAM})
+    for base, sign, jets in [(c, -1, JET_NAMES[::2]), (d, 1, JET_NAMES[1::2])]:
+        for j, name in enumerate(jets, start=1):
+            if j <= depth:
+                derivative = sum((v*base.derivative(names.index(n)) for n, v in rates.items()),
+                                 ctx.constant(0))
+                base = derivative + sign*sigma*base
+            else:
+                base = y[name]
+            result[name] = base
+    return ctx, result
 
 
 def twisted(ch):
-    y, J = rows.y, rows.J
-    t, x, l, p, dl, h = (y[n] for n in "t x l0 p0 dl hF".split())
-    total = x-l/2
-    c = {"Z": total/2+p/4-dl*t/8, "C":p, "D":total-p}[ch]
-    d = total-c
-    sig = dl*t+2*(c-d)
-    rates = {"t": -l*t, "x": h-x*x-dl*t*(2*(c-d)+dl*t/2)/2}
-    rates.update({f"{y}{i}": -l*rows.y[f"{y}{i+1}"]/2 for y in "lp" for i in range(5)})
-    def deriv(f):
-        return sum((v*f.derivative(rows.NAMES.index(n)) for n,v in rates.items()), J.constant(0))
-    decls = []
-    for base, sign, side in [(c,-1,"R"),(d,1,"S")]:
-        for j in range(1,6):
-            base = deriv(base) + sign*sig*base
-            decls.append(expr(f"twist{ch}{side}{j}", {
-                tuple(jet_word(e)):rat(q) for e,q in base.terms()}))
-    emit("Twist"+ch, "\n".join(decls))
-
+    _, substitution = chart_substitution(ch, 5)
+    slots = [jet_slot(n) for n in rows.NAMES]
+    declarations = []
+    for side, jets in [("R", JET_NAMES[::2]), ("S", JET_NAMES[1::2])]:
+        for j, name in enumerate(jets, start=1):
+            declarations.append(expr(f"twist{ch}{side}{j}",
+                                     word_terms(substitution[name].terms(), slots)))
+    emit("Twist" + ch, "\n".join(declarations))
 
 
 def middle(ch):
-    # Stage the substitution after order two. Higher twisted jets are still
-    # independent letters, so cancellations at low orders occur only once.
-    names = rows.NAMES + [f"{side}{j}" for j in range(3,6) for side in "rs"]
-    J, y = rows.ff.variables(names)
-    t,x,l,p,dl,h = (y[n] for n in "t x l0 p0 dl hF".split())
-    total = x-l/2
-    c = {"Z": total/2+p/4-dl*t/8, "C":p, "D":total-p}[ch]
-    d = total-c
-    sig = dl*t+2*(c-d)
-    rates = {"t":-l*t,"x":h-x*x-dl*t*(2*(c-d)+dl*t/2)/2}
-    rates.update({f"{v}{j}":-l*y[f"{v}{j+1}"]/2 for v in "lp" for j in range(5)})
-    sub = dict(t=t,c=c,d=d,a=x-dl*t/2,**{n:y[n] for n in rows.PARAM})
-    for base,sg,side in [(c,-1,"r"),(d,1,"s")]:
-        for j in range(1,6):
-            if j < 3:
-                base = sum((v*base.derivative(names.index(n)) for n,v in rates.items()),J.constant(0))+sg*sig*base
-            else:
-                base = y[f"{side}{j}"]
-            sub[("u" if side=="r" else "v") if j==1 else f"{side}{j}"] = base
-    ctx, _ = rows.ff.variables(tuple(sub))
-    for eq in ("AB" if ch=="Z" else "B"):
-        ts = {}
-        for ex,q in rows.source_rows()[eq].terms():
-            ds=dict(zip(rows.SOURCE,map(int,ex),strict=True))
-            for n in "tcd":
-                ds[n] -= ds[n+"i"]
-            ds["t"] += 1
-            for pos,vel,side in [("c","u","r"),("d","v","s")]:
-                ds[pos] -= ds[vel]+sum(ds[f"{side}{j}"] for j in range(2,6))
-            ex2=tuple(ds[n] for n in sub)
-            assert min(ex2)>=0 and ex2 not in ts
-            ts[ex2]=q
-        mid=ctx.from_dict(ts).compose(*sub.values(),ctx=J)
-        slots=[jet_slot(n) for n in rows.NAMES]+list(range(64,70))
-        emit("Middle"+ch+eq,expr("middle"+ch+eq,{
-            tuple(sorted(i for i,n in zip(slots,ex,strict=True) for _ in range(n))):rat(q)
-            for ex,q in mid.terms()}))
+    # Keep the six third-, fourth-, and fifth-order jets in slots 64 through 69.
+    ctx, substitution = chart_substitution(ch, 2)
+    source_ctx, _ = rows.ff.variables(SOURCE_SLOTS)
+    slots = [jet_slot(n) for n in rows.NAMES] + list(range(64, 70))
+    for eq in ("AB" if ch == "Z" else "B"):
+        polynomial = source_ctx.from_dict(clear_terms(rows.source_rows()[eq], 1))
+        middle_row = polynomial.compose(*(substitution[n] for n in SOURCE_SLOTS), ctx=ctx)
+        name = ch + eq
+        emit("Middle" + name, expr("middle" + name, word_terms(middle_row.terms(), slots)))
 
 
 def grouped(ch):
@@ -217,12 +239,8 @@ def main():
         twisted(ch)
         middle(ch)
         grouped(ch)
-    file = ROOT / "lean/STATEMENTS.md"
-    lines = file.read_text().splitlines()
-    for i, line in enumerate(lines):
-        if line.startswith("|") and (k := line.split("|")[1].strip()) in register:
-            lines[i] = register.pop(k)
-    file.write_text("\n".join(lines + list(register.values()))+"\n")
+    update_register(register)
+
 
 if __name__ == "__main__":
     main()

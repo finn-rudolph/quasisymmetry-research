@@ -31,13 +31,13 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [iiX0Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : iiX0M.value p.env = (p.m : K) := by
+  have hmSub : iiX0SubM.value p.env = (p.m : K) := by
     change ((-1 : ℚ) : K) = (p.m : K)
     exact_mod_cast (show (-1 : ℚ) = p.m by linarith)
-  have hbSub : iiX0B.value p.env = (p.b : K) := by
+  have hbSub : iiX0SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : iiX0Q.value p.env = (p.q : K) := by
+  have hqSub : iiX0SubQ.value p.env = (p.q : K) := by
     change ((0 : ℚ) : K) = (p.q : K)
     exact_mod_cast (show (0 : ℚ) = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub iiX0S (by decide +kernel)
@@ -57,20 +57,17 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq2
   have hs5 : (0 : K) = (2 : K)^1 * (((2 : K) * (p.param 1)) + (p.L * p.X)) := by
     rw [sol4] <;> field_simp [hn3] <;> ring
-  have hi6 : (0 : K) = 0 ↔ (((2 : K) * (p.param 1)) + (p.L * p.X)) = 0 :=
-    hs5 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn3))
+  have hi6 := scale_iff hs5 (pow_ne_zero 1 hn3)
   have hs7 : (((-1 : K) * p.L) * p.X) = (2 : K)^1 * (p.param 1) := by
     rw [sol4] <;> field_simp [hn3] <;> ring
-  have hi8 : (((-1 : K) * p.L) * p.X) = 0 ↔ (p.param 1) = 0 :=
-    hs7 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn3))
+  have hi8 := scale_iff hs7 (pow_ne_zero 1 hn3)
   have hs9 : (((2 : K) * p.X) + (((2 : K) * p.X) * (p.L ^ 2))) = (2 : K)^1 * (p.X + (((-2 : K) * p.L) * (p.param 1))) := by
     rw [sol4] <;> field_simp [hn3] <;> ring
-  have hi10 : (((2 : K) * p.X) + (((2 : K) * p.X) * (p.L ^ 2))) = 0 ↔ (p.X + (((-2 : K) * p.L) * (p.param 1))) = 0 :=
-    hs9 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn3))
+  have hi10 := scale_iff hs9 (pow_ne_zero 1 hn3)
   have ht11 : (((2 : K) * p.X) + (((2 : K) * p.X) * (p.L ^ 2))) ^ 1 = 0 := by
     linear_combination (((2 : K) * p.X)) * hII
   have target12 : (p.X + (((-2 : K) * p.L) * (p.param 1))) = 0 := by
-    linear_combination (hi10.1 (pow_eq_zero ht11))
+    linear_combination (hi10.1 (eq_zero_of_pow_eq_zero ht11))
   refine  ⟨by linarith, (by linear_combination target12)⟩
 
 /-- shallow mean. -/
@@ -85,13 +82,13 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [iiX1Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : iiX1M.value p.env = (p.m : K) := by
+  have hmSub : iiX1SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : iiX1B.value p.env = (p.b : K) := by
+  have hbSub : iiX1SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : iiX1Q.value p.env = (p.q : K) := by
+  have hqSub : iiX1SubQ.value p.env = (p.q : K) := by
     change ((0 : ℚ) : K) = (p.q : K)
     exact_mod_cast (show (0 : ℚ) = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub iiX1S (by decide +kernel)
@@ -123,7 +120,7 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht7 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq5
-  exact False.elim (hn6 (pow_eq_zero ht7))
+  exact False.elim (hn6 (eq_zero_of_pow_eq_zero ht7))
 
 theorem classify (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hL : p.L ≠ 0) (hX : -1 < p.m → p.X ≠ 0) (hII : p.L^2+1 = 0)
     (c0 : p.q = 0) (c1 : ((-1 : ℚ) + p.b) = 0) (c2 : 0 ≤ ((1 : ℚ) + p.m)) (c3 : 0 < ((-1 : ℚ) * p.m)) : MeanResult p := by

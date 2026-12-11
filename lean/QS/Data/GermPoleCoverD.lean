@@ -9,11 +9,11 @@ open ChartCalc
 
 def D0Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, -1⟩, true⟩, ⟨⟨1, 0, -1, 0⟩, true⟩, ⟨⟨-1, 0, -1, 2⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩]
 
-def D0M : ChartCalc.Expr := (.var 0)
+def D0SubM : ChartCalc.Expr := (.var 0)
 
-def D0B : ChartCalc.Expr := (.var 0)
+def D0SubB : ChartCalc.Expr := (.var 0)
 
-def D0Q : ChartCalc.Expr := (.var 2)
+def D0SubQ : ChartCalc.Expr := (.var 2)
 
 def D0W : FaceRecord where
   eq := .W
@@ -100,11 +100,11 @@ def D0W : FaceRecord where
 
 def D1Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, -1⟩, true⟩, ⟨⟨1, 0, -1, 0⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩, ⟨⟨1, 0, 1, -2⟩, false⟩, ⟨⟨-1, 0, -1, 2⟩, false⟩]
 
-def D1M : ChartCalc.Expr := (.var 0)
+def D1SubM : ChartCalc.Expr := (.var 0)
 
-def D1B : ChartCalc.Expr := (.var 0)
+def D1SubB : ChartCalc.Expr := (.var 0)
 
-def D1Q : ChartCalc.Expr := (.add (.rat (2)) (.mul (.rat (-1)) (.var 0)))
+def D1SubQ : ChartCalc.Expr := (.add (.rat (2)) (.mul (.rat (-1)) (.var 0)))
 
 def D1W : FaceRecord where
   eq := .W
@@ -440,11 +440,11 @@ def D1B : FaceRecord where
 
 def D2Basis : List Inequality := [⟨⟨0, 0, 0, 1⟩, true⟩, ⟨⟨1, 0, 0, -1⟩, true⟩, ⟨⟨1, 0, -1, 0⟩, true⟩, ⟨⟨1, 0, 1, -2⟩, true⟩, ⟨⟨-1, 1, 0, 0⟩, false⟩, ⟨⟨1, -1, 0, 0⟩, false⟩]
 
-def D2M : ChartCalc.Expr := (.var 0)
+def D2SubM : ChartCalc.Expr := (.var 0)
 
-def D2B : ChartCalc.Expr := (.var 0)
+def D2SubB : ChartCalc.Expr := (.var 0)
 
-def D2Q : ChartCalc.Expr := (.var 2)
+def D2SubQ : ChartCalc.Expr := (.var 2)
 
 def D2F : FaceRecord where
   eq := .F

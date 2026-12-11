@@ -7,7 +7,6 @@ from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 import json
-import re
 import sys
 import sympy as sp
 
@@ -18,6 +17,7 @@ from geometry import (Cell, EX, SY, m,b,q,X,L,P,R,hF,dl, poly, vector, expr as a
                       initial, branch, chart)
 from algebra import targets
 from rows import CNAMES, PARAM
+from germ_pole_rows import lint_literals, update_register, write_changed
 HASHES = {
     "C":"181998254f69ad0f48b7e160909b98be6cd9842772c4aed985243046e1bd528f",
     "D":"580d7ac10ce10386b5d162a81cbb1509ed87d2154e150dc70fb25634bf37e25a",
@@ -27,7 +27,14 @@ HASHES = {
     "polar":"e415c6db39487cf078ad0c81683c9401048df1158b7f98d2bbbe48ef4d3071ee",
     "regular":"a8b3356128338ba3c5450dc6427a6d7ce7360238bff85b0203dd81928926f5a4",
 }
-register={}
+for name, digest in {
+    "geometry.py": "4bd79265c83d124d37ae7c08c86b37d896102318f3f2ac029e59ee85b79a0ebc",
+    "algebra.py": "e1791a3b017cf4d954a1502af6901c4e36be1c90969f313a1c1db9647cb6e01d",
+}.items():
+    assert sha256((LANE / name).read_bytes()).hexdigest() == digest, name
+
+register = {}
+
 def cap(s): return s[0].upper()+s[1:]
 def ls(items): return "["+", ".join(items)+"]"
 def form(v):return "⟨"+", ".join(str(i) for i in v)+"⟩"
@@ -70,8 +77,8 @@ namespace QS.GermPole.Data
 open ChartCalc
 
 """+src+"\nend QS.GermPole.Data\n"
-    assert max(map(int,re.findall(r"(?<!\w)\d+(?!\w)",text))) < 2**63
-    (ROOT/"lean/QS/Data"/filename).write_text(text)
+    lint_literals(text)
+    write_changed(ROOT / "lean/QS/Data" / filename, text)
     k=f"`QS/Data/{filename}`"
     register[k]=f"| {k} | Pole fan {mode} | `swarm/sw run X131 lean/gen/germ_pole_cover.py` (output sha256 {sha256(text.encode()).hexdigest()}) | light | draft X131 | |"
 
@@ -88,15 +95,13 @@ def geometry(mode, extra, node, pref, rows, data, proof):
               f"    simp only [{pref}Basis, List.mem_cons, List.not_mem_nil, or_false] at hv",
               "    rcases hv with "+" | ".join("rfl" for _ in basis)+" <;>",
               "      norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith"]
-    subs=[]
     for sym in EX:
         sub=cell.on(sym)
-        d=pref+str(sym).upper()
+        d=pref+'Sub'+str(sym).upper()
         data.append(f"def {d} : ChartCalc.Expr := {expr(sub)}")
         proof += [f"  have h{sym}Sub : {d}.value p.env = (p.{sym} : K) := by",
                   f"    change {arith(sub,'value')} = (p.{sym} : K)",
                   f"    exact_mod_cast (show {rat(sub)} = p.{sym} by linarith)"]
-        subs.append(d)
     def lift(goal,w):
         # Lift the supplied weights out of the affine hull. A signed equality
         # contributes to one of the two weak inequalities for that equality.
@@ -153,7 +158,7 @@ class Algebra:
         self.eqs=faces.copy()
         self.known=[(dl,"hδ"),(hF,"hh")]
         if mode.startswith("ii"): self.eqs["II"]=(L**2+1,"hII")
-        if mode in "CD":
+        if mode in ("C", "D"):
             self.eqs["cross"]=(cell.on(m*L+2*X),"hCross0")
             out.append(f"  have hCross0 : {lean(self.eqs['cross'][0])} = 0 := by")
             # The modes C,D do not eliminate m except on affine hulls that solve for m.
@@ -217,8 +222,7 @@ class Algebra:
             # ring after replacing the chosen variable. ratio is a fresh residue symbol.
             self.out.append(f"    rw [{hsub}] <;> field_simp [{hden}] <;> ring")
             hiff=self.fresh("hi")
-            self.out+=[f"  have {hiff} : {lean(new)} = 0 ↔ {lean(f)} = 0 :=",
-                       f"    {h} ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero {j} {hden}))"]
+            self.out+=[f"  have {hiff} := scale_iff {h} (pow_ne_zero {j} {hden})"]
             cache[f]=new,hiff
             return new,hiff
         for key,(f,old) in list(self.eqs.items()):
@@ -262,7 +266,7 @@ class Algebra:
             cs=[f"({lean(poly(c))}) * {self.eqs[k][1]}" for k,c in ident["cofactors"].items()]
             self.out.append(f"  have {h} : {lean(f)} ^ {e} = 0 := by")
             self.out.append("    linear_combination "+" + ".join(cs) if cs else "    ring")
-            hz=f"(pow_eq_zero {h})"
+            hz=f"(eq_zero_of_pow_eq_zero {h})"
             for imp in reversed(back):hz=f"({imp}.1 {hz})"
             final.append(hz)
         kind=n["kind"]
@@ -284,8 +288,8 @@ class Algebra:
                     if v in orig.free_symbols and self.cell.on(v)!=v:
                         self.out += [f"    have H : (p.{v} : K) = {lean(self.cell.on(v))} := by exact_mod_cast (show p.{v} = {rat(self.cell.on(v))} by linarith)","    rw [H]"]
             self.out.append(f"    linear_combination {h}")
-            fins.append(nn)
-        self.out.append("  exact "+prefix+" ⟨"+", ".join(condproof+fins)+"⟩"+(")" if "(" in prefix else ""))
+            fins.append(f"(by linear_combination {nn})")
+        self.out.append("  refine "+prefix+" ⟨"+", ".join(condproof+fins)+"⟩"+(")" if "(" in prefix else ""))
 
 def mode_proofs(mode):
     path=LANE/f"cert_{mode}.json"
@@ -351,22 +355,16 @@ set_option maxRecDepth 16384
 set_option maxHeartbeats 8000000
 
 """
-    # The final conjunction uses the factored names from the frozen conclusion.
-    # Ring-normalize just the concluding equalities.
-    output="\n\n".join(leaves)
-    output=re.sub(r"  exact (Or\.in[l r].*?⟨| ⟨)([^\n]*?)⟩(\)?)",
-                  lambda g:"  refine "+g[1]+re.sub(r"(target\d+)",r"(by linear_combination \1)",g[2])+"⟩"+g[3],output)
-    (ROOT/f"lean/QS/Proofs/GermPoleCover{cap(mode)}.lean").write_text(prefix+output+f"\n\nend QS.GermPole.{ns}\n")
+    output = "\n\n".join(leaves)
+    path = ROOT / f"lean/QS/Proofs/GermPoleCover{cap(mode)}.lean"
+    write_changed(path, prefix + output + f"\n\nend QS.GermPole.{ns}\n")
+
 
 def main():
     for mode in sys.argv[1:] or HASHES:
         mode_proofs(mode)
-    reg=ROOT/"lean/STATEMENTS.md"
-    lines=reg.read_text().splitlines()
-    for i,line in enumerate(lines):
-        if line.startswith("|") and (k:=line.split("|")[1].strip()) in register:
-            lines[i]=register.pop(k)
-    reg.write_text("\n".join(lines+list(register.values()))+"\n")
+    update_register(register)
+
 
 if __name__=="__main__":
     main()

@@ -32,13 +32,13 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar0Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar0M.value p.env = (p.m : K) := by
+  have hmSub : polar0SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar0B.value p.env = (p.b : K) := by
+  have hbSub : polar0SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar0Q.value p.env = (p.q : K) := by
+  have hqSub : polar0SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar0S (by decide +kernel)
@@ -66,16 +66,13 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (((2 : K) * p.X) + (p.L * (p.m : K))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (((2 : K) * p.X) + (p.L * (p.m : K))) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : (((((8 : K) * (p.L ^ 3)) + (((2 : K) * (p.L ^ 3)) * ((p.m : K) ^ 3))) + (((12 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((18 : K) * (p.m : K)) * (p.L ^ 3))) = (2 : K)^3 * (((((((p.L ^ 3) + ((-2 : K) * (p.X ^ 3))) + (((-5 : K) * p.X) * (p.L ^ 2))) + (((-1/4 : K) * (p.m : K)) * (p.L ^ 3))) + (((-1/4 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + ((((1/4 : K) * p.X) * (p.m : K)) * (p.L ^ 2))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : (((((8 : K) * (p.L ^ 3)) + (((2 : K) * (p.L ^ 3)) * ((p.m : K) ^ 3))) + (((12 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((18 : K) * (p.m : K)) * (p.L ^ 3))) = 0 ↔ (((((((p.L ^ 3) + ((-2 : K) * (p.X ^ 3))) + (((-5 : K) * p.X) * (p.L ^ 2))) + (((-1/4 : K) * (p.m : K)) * (p.L ^ 3))) + (((-1/4 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + ((((1/4 : K) * p.X) * (p.m : K)) * (p.L ^ 2))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 3 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 3 hn4)
   have hs10 : (((-1 : K) * p.L) * (p.m : K)) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : (((-1 : K) * p.L) * (p.m : K)) = 0 ↔ p.X = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hg12 : ((4 : K) + (p.m : K)) ≠ 0 := by
     have hp : 0 < ((4 : ℚ) + p.m) := by
       linarith
@@ -100,7 +97,7 @@ private theorem leaf0 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht18 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq16
-  exact False.elim (hn17 (pow_eq_zero ht18))
+  exact False.elim (hn17 (eq_zero_of_pow_eq_zero ht18))
 
 /-- small pole, wall. -/
 private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -115,13 +112,13 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar1Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar1M.value p.env = (p.m : K) := by
+  have hmSub : polar1SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar1B.value p.env = (p.b : K) := by
+  have hbSub : polar1SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar1Q.value p.env = (p.q : K) := by
+  have hqSub : polar1SubQ.value p.env = (p.q : K) := by
     change ((1 : ℚ) : K) = (p.q : K)
     exact_mod_cast (show (1 : ℚ) = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar1S (by decide +kernel)
@@ -156,24 +153,19 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (((2 : K) * p.X) + (p.L * (p.m : K))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (((2 : K) * p.X) + (p.L * (p.m : K))) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : (((((((9 : K) * p.P) * (p.L ^ 2)) + ((((6 : K) * p.P) * (p.L ^ 2)) * ((p.m : K) ^ 2))) + ((((14 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) + ((((3/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + ((((5/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) = (2 : K)^2 * (((((((((6 : K) * p.P) * (p.X ^ 2)) + (((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2))) + (((9/4 : K) * p.P) * (p.L ^ 2))) + ((((1/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-13/2 : K) * p.L) * p.P) * p.X)) + ((((-1/4 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((1/4 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : (((((((9 : K) * p.P) * (p.L ^ 2)) + ((((6 : K) * p.P) * (p.L ^ 2)) * ((p.m : K) ^ 2))) + ((((14 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) + ((((3/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + ((((5/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) = 0 ↔ (((((((((6 : K) * p.P) * (p.X ^ 2)) + (((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2))) + (((9/4 : K) * p.P) * (p.L ^ 2))) + ((((1/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-13/2 : K) * p.L) * p.P) * p.X)) + ((((-1/4 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((1/4 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 2 hn4)
   have hs10 : (((((((((((1/2 : K) * (p.L ^ 2)) * (p.P ^ 5)) + (((-61/2 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((267/4 : K) * p.P) * (p.L ^ 2))) + ((((-4 : K) * (p.L ^ 2)) * (p.P ^ 5)) * ((p.m : K) ^ 2))) + ((((-249/8 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-87/8 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + ((((-13/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 5))) + ((((89/2 : K) * p.P) * (p.L ^ 2)) * ((p.m : K) ^ 2))) + ((((205/2 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) = (2 : K)^2 * ((((((((((((((-4 : K) * (p.P ^ 5)) * (p.X ^ 2)) + (((-87/8 : K) * (p.P ^ 3)) * (p.X ^ 2))) + (((-61/8 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((1/8 : K) * (p.L ^ 2)) * (p.P ^ 5))) + (((89/2 : K) * p.P) * (p.X ^ 2))) + (((267/16 : K) * p.P) * (p.L ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 5))) + ((((2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-375/8 : K) * p.L) * p.P) * p.X)) + ((((-11/8 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 5))) + ((((35/16 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) + ((((313/16 : K) * p.L) * p.X) * (p.P ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : (((((((((((1/2 : K) * (p.L ^ 2)) * (p.P ^ 5)) + (((-61/2 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((267/4 : K) * p.P) * (p.L ^ 2))) + ((((-4 : K) * (p.L ^ 2)) * (p.P ^ 5)) * ((p.m : K) ^ 2))) + ((((-249/8 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-87/8 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + ((((-13/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 5))) + ((((89/2 : K) * p.P) * (p.L ^ 2)) * ((p.m : K) ^ 2))) + ((((205/2 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) = 0 ↔ ((((((((((((((-4 : K) * (p.P ^ 5)) * (p.X ^ 2)) + (((-87/8 : K) * (p.P ^ 3)) * (p.X ^ 2))) + (((-61/8 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((1/8 : K) * (p.L ^ 2)) * (p.P ^ 5))) + (((89/2 : K) * p.P) * (p.X ^ 2))) + (((267/16 : K) * p.P) * (p.L ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 5))) + ((((2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-375/8 : K) * p.L) * p.P) * p.X)) + ((((-11/8 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 5))) + ((((35/16 : K) * p.P) * (p.m : K)) * (p.L ^ 2))) + ((((313/16 : K) * p.L) * p.X) * (p.P ^ 3))) = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 2 hn4)
   have hs12 : ((((((((((((8 : K) * (p.L ^ 3)) + (((2 : K) * (p.L ^ 3)) * ((p.m : K) ^ 3))) + (((12 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((18 : K) * (p.m : K)) * (p.L ^ 3))) + (((88 : K) * (p.L ^ 3)) * (p.P ^ 2))) + ((((20 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 4))) + ((((77 : K) * (p.L ^ 3)) * (p.P ^ 2)) * ((p.m : K) ^ 3))) + ((((239 : K) * (p.L ^ 3)) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + ((((250 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 2))) + ((((65/2 : K) * (p.L ^ 3)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((97/8 : K) * (p.L ^ 3)) * (p.P ^ 4)) * ((p.m : K) ^ 3))) = (2 : K)^3 * ((((((((((((((((((((p.L ^ 3) + ((-2 : K) * (p.X ^ 3))) + (((-77 : K) * (p.P ^ 2)) * (p.X ^ 3))) + (((-5 : K) * p.X) * (p.L ^ 2))) + (((11 : K) * (p.L ^ 3)) * (p.P ^ 2))) + (((-97/8 : K) * (p.P ^ 4)) * (p.X ^ 3))) + (((-1/4 : K) * (p.m : K)) * (p.L ^ 3))) + (((-1/4 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((p.L ^ 3) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + ((((-1 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-48 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 2))) + ((((2 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 4))) + ((((1/4 : K) * p.X) * (p.m : K)) * (p.L ^ 2))) + ((((3/4 : K) * (p.L ^ 3)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((15/2 : K) * p.L) * (p.P ^ 4)) * (p.X ^ 2))) + ((((29/4 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 2))) + ((((375/4 : K) * p.L) * (p.P ^ 2)) * (p.X ^ 2))) + (((((-87/8 : K) * p.X) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) + (((((-23/8 : K) * p.X) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 4))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi13 : ((((((((((((8 : K) * (p.L ^ 3)) + (((2 : K) * (p.L ^ 3)) * ((p.m : K) ^ 3))) + (((12 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((18 : K) * (p.m : K)) * (p.L ^ 3))) + (((88 : K) * (p.L ^ 3)) * (p.P ^ 2))) + ((((20 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 4))) + ((((77 : K) * (p.L ^ 3)) * (p.P ^ 2)) * ((p.m : K) ^ 3))) + ((((239 : K) * (p.L ^ 3)) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + ((((250 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 2))) + ((((65/2 : K) * (p.L ^ 3)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((97/8 : K) * (p.L ^ 3)) * (p.P ^ 4)) * ((p.m : K) ^ 3))) = 0 ↔ ((((((((((((((((((((p.L ^ 3) + ((-2 : K) * (p.X ^ 3))) + (((-77 : K) * (p.P ^ 2)) * (p.X ^ 3))) + (((-5 : K) * p.X) * (p.L ^ 2))) + (((11 : K) * (p.L ^ 3)) * (p.P ^ 2))) + (((-97/8 : K) * (p.P ^ 4)) * (p.X ^ 3))) + (((-1/4 : K) * (p.m : K)) * (p.L ^ 3))) + (((-1/4 : K) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((p.L ^ 3) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + ((((-1 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-48 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 2))) + ((((2 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 4))) + ((((1/4 : K) * p.X) * (p.m : K)) * (p.L ^ 2))) + ((((3/4 : K) * (p.L ^ 3)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((15/2 : K) * p.L) * (p.P ^ 4)) * (p.X ^ 2))) + ((((29/4 : K) * (p.m : K)) * (p.L ^ 3)) * (p.P ^ 2))) + ((((375/4 : K) * p.L) * (p.P ^ 2)) * (p.X ^ 2))) + (((((-87/8 : K) * p.X) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) + (((((-23/8 : K) * p.X) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 4))) = 0 :=
-    hs12 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 3 hn4))
+  have hi13 := scale_iff hs12 (pow_ne_zero 3 hn4)
   have hs14 : (((-1 : K) * p.L) * (p.m : K)) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi15 : (((-1 : K) * p.L) * (p.m : K)) = 0 ↔ p.X = 0 :=
-    hs14 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi15 := scale_iff hs14 (pow_ne_zero 1 hn4)
   have hg16 : p.P ≠ 0 := by
     intro hz
     apply hP0
@@ -230,7 +222,7 @@ private theorem leaf1 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht30 : (((3/4 : K) + ((p.m : K) ^ 2)) + ((2 : K) * (p.m : K))) ^ 1 = 0 := by
     linear_combination (((((((((((1537345/14831448 : K) + ((421377/617977 : K) * (p.P ^ 2))) + ((9202058/1853931 : K) * (p.m : K))) + ((62527003/14831448 : K) * ((p.m : K) ^ 4))) + ((428760463/29662896 : K) * ((p.m : K) ^ 3))) + ((1866469987/118651584 : K) * ((p.m : K) ^ 2))) + (((-18853847/14831448 : K) * (p.P ^ 2)) * ((p.m : K) ^ 3))) + (((-15606899/29662896 : K) * (p.P ^ 2)) * ((p.m : K) ^ 4))) + (((6507629/59325792 : K) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + (((17712989/9887632 : K) * (p.m : K)) * (p.P ^ 2)))) * eq19 + ((((((191535/1235954 : K) * (p.m : K)) + ((695849/4943816 : K) * ((p.m : K) ^ 4))) + ((4771263/9887632 : K) * ((p.m : K) ^ 3))) + ((61509073/118651584 : K) * ((p.m : K) ^ 2)))) * eq23 + (((((-344763/19775264 : K) + ((-4618027/59325792 : K) * (p.m : K))) + ((-2591507/29662896 : K) * ((p.m : K) ^ 2))) + ((-298221/9887632 : K) * ((p.m : K) ^ 3)))) * eq26
-  exact False.elim (hn29 (pow_eq_zero ht30))
+  exact False.elim (hn29 (eq_zero_of_pow_eq_zero ht30))
 
 /-- small pole, large spin. -/
 private theorem leaf2 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -245,13 +237,13 @@ private theorem leaf2 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar2Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar2M.value p.env = (p.m : K) := by
+  have hmSub : polar2SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar2B.value p.env = (p.b : K) := by
+  have hbSub : polar2SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar2Q.value p.env = (p.q : K) := by
+  have hqSub : polar2SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar2S (by decide +kernel)
@@ -280,16 +272,13 @@ private theorem leaf2 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (((2 : K) * p.X) + (p.L * (p.m : K))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (((2 : K) * p.X) + (p.L * (p.m : K))) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : ((((((((-1 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3)) + ((((-4 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((4 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((3/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((7/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) = (2 : K)^2 * ((((((((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2)) + (((p.L ^ 2) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-1 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((1/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/4 : K) * p.L) * p.X) * (p.q : K)) * (p.P ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : ((((((((-1 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3)) + ((((-4 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((4 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((3/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((7/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) = 0 ↔ ((((((((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2)) + (((p.L ^ 2) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-1 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((1/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/4 : K) * p.L) * p.X) * (p.q : K)) * (p.P ^ 3))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 2 hn4)
   have hs10 : (((-1 : K) * p.L) * (p.m : K)) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : (((-1 : K) * p.L) * (p.m : K)) = 0 ↔ p.X = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hg12 : p.L ≠ 0 := by
     intro hz
     apply (hi11.not.mpr hX)
@@ -318,7 +307,7 @@ private theorem leaf2 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht20 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq18
-  exact False.elim (hn19 (pow_eq_zero ht20))
+  exact False.elim (hn19 (eq_zero_of_pow_eq_zero ht20))
 
 /-- unit pole, bounded spin. -/
 private theorem leaf3 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -334,13 +323,13 @@ private theorem leaf3 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar3Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar3M.value p.env = (p.m : K) := by
+  have hmSub : polar3SubM.value p.env = (p.m : K) := by
     change ((1 : ℚ) : K) = (p.m : K)
     exact_mod_cast (show (1 : ℚ) = p.m by linarith)
-  have hbSub : polar3B.value p.env = (p.b : K) := by
+  have hbSub : polar3SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : polar3Q.value p.env = (p.q : K) := by
+  have hqSub : polar3SubQ.value p.env = (p.q : K) := by
     change ((0 : ℚ) : K) = (p.q : K)
     exact_mod_cast (show (0 : ℚ) = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar3S (by decide +kernel)
@@ -368,20 +357,16 @@ private theorem leaf3 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (p.L + ((2 : K) * p.X)) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (p.L + ((2 : K) * p.X)) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : ((((-41976 : K) * (p.L ^ 7)) + ((-17216 : K) * (p.L ^ 5))) + ((640 : K) * (p.L ^ 3))) = (2 : K)^7 * (((((((((((((((((((1/2 : K) * (p.L ^ 3)) + ((-2 : K) * (p.X ^ 3))) + ((280 : K) * (p.X ^ 5))) + ((5760 : K) * (p.X ^ 7))) + ((-43/4 : K) * (p.L ^ 7))) + ((-41/4 : K) * (p.L ^ 5))) + (((-4544 : K) * p.L) * (p.X ^ 6))) + (((-648 : K) * (p.L ^ 3)) * (p.X ^ 4))) + (((-312 : K) * p.L) * (p.X ^ 4))) + (((-160 : K) * (p.L ^ 5)) * (p.X ^ 2))) + (((329 : K) * (p.L ^ 4)) * (p.X ^ 3))) + (((1632 : K) * (p.L ^ 2)) * (p.X ^ 5))) + (((-293/2 : K) * (p.L ^ 3)) * (p.X ^ 2))) + (((-19/4 : K) * p.X) * (p.L ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((419/8 : K) * p.X) * (p.L ^ 4))) + (((457/8 : K) * p.X) * (p.L ^ 6))) + (((531/2 : K) * (p.L ^ 2)) * (p.X ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : ((((-41976 : K) * (p.L ^ 7)) + ((-17216 : K) * (p.L ^ 5))) + ((640 : K) * (p.L ^ 3))) = 0 ↔ (((((((((((((((((((1/2 : K) * (p.L ^ 3)) + ((-2 : K) * (p.X ^ 3))) + ((280 : K) * (p.X ^ 5))) + ((5760 : K) * (p.X ^ 7))) + ((-43/4 : K) * (p.L ^ 7))) + ((-41/4 : K) * (p.L ^ 5))) + (((-4544 : K) * p.L) * (p.X ^ 6))) + (((-648 : K) * (p.L ^ 3)) * (p.X ^ 4))) + (((-312 : K) * p.L) * (p.X ^ 4))) + (((-160 : K) * (p.L ^ 5)) * (p.X ^ 2))) + (((329 : K) * (p.L ^ 4)) * (p.X ^ 3))) + (((1632 : K) * (p.L ^ 2)) * (p.X ^ 5))) + (((-293/2 : K) * (p.L ^ 3)) * (p.X ^ 2))) + (((-19/4 : K) * p.X) * (p.L ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((419/8 : K) * p.X) * (p.L ^ 4))) + (((457/8 : K) * p.X) * (p.L ^ 6))) + (((531/2 : K) * (p.L ^ 2)) * (p.X ^ 3))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 7 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 7 hn4)
   have hs10 : ((-1 : K) * p.L) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : ((-1 : K) * p.L) = 0 ↔ p.X = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hs12 : (((-80 : K) + ((2152 : K) * (p.L ^ 2))) + ((5247 : K) * (p.L ^ 4))) = (2 : K)^4 * (((-5 : K) + ((538 : K) * (p.X ^ 2))) + ((5247 : K) * (p.X ^ 4))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi13 : (((-80 : K) + ((2152 : K) * (p.L ^ 2))) + ((5247 : K) * (p.L ^ 4))) = 0 ↔ (((-5 : K) + ((538 : K) * (p.X ^ 2))) + ((5247 : K) * (p.X ^ 4))) = 0 :=
-    hs12 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 4 hn4))
+  have hi13 := scale_iff hs12 (pow_ne_zero 4 hn4)
   have hg14 : p.L ≠ 0 := by
     intro hz
     apply (hi11.not.mpr hX)
@@ -398,9 +383,9 @@ private theorem leaf3 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
   have ht18 : (((-80 : K) + ((2152 : K) * (p.L ^ 2))) + ((5247 : K) * (p.L ^ 4))) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq16
   have target19 : (p.L + ((2 : K) * p.X)) = 0 := by
-    linear_combination (hi7.1 (pow_eq_zero ht17))
+    linear_combination (hi7.1 (eq_zero_of_pow_eq_zero ht17))
   have target20 : (((1 : K) + ((9 : K) * (p.X ^ 2))) * ((-5 : K) + ((583 : K) * (p.X ^ 2)))) = 0 := by
-    linear_combination (hi13.1 (pow_eq_zero ht18))
+    linear_combination (hi13.1 (eq_zero_of_pow_eq_zero ht18))
   refine Or.inl ⟨by linarith, by linarith, (by linear_combination target19), (by linear_combination target20)⟩
 
 /-- unit pole, subwall. -/
@@ -417,13 +402,13 @@ private theorem leaf4 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar4Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar4M.value p.env = (p.m : K) := by
+  have hmSub : polar4SubM.value p.env = (p.m : K) := by
     change ((1 : ℚ) : K) = (p.m : K)
     exact_mod_cast (show (1 : ℚ) = p.m by linarith)
-  have hbSub : polar4B.value p.env = (p.b : K) := by
+  have hbSub : polar4SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : polar4Q.value p.env = (p.q : K) := by
+  have hqSub : polar4SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar4S (by decide +kernel)
@@ -455,20 +440,16 @@ private theorem leaf4 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (p.L + ((2 : K) * p.X)) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (p.L + ((2 : K) * p.X)) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : (((((((((112 : K) * p.P) * (p.L ^ 2)) + (((196 : K) * p.P) * (p.L ^ 4))) + ((((-168 : K) * p.P) * (p.q : K)) * (p.L ^ 4))) + ((((-84 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 2))) + ((((-8 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 3))) + ((((-4 : K) * p.P) * (p.L ^ 2)) * ((p.q : K) ^ 2))) + ((((8 : K) * p.P) * (p.q : K)) * (p.L ^ 2))) = (2 : K)^4 * ((((((((((((((((((((((6 : K) * p.P) * (p.X ^ 2)) + (((56 : K) * p.P) * (p.X ^ 4))) + (((5/2 : K) * p.P) * (p.L ^ 2))) + (((5/2 : K) * p.P) * (p.L ^ 4))) + ((((-8 : K) * p.L) * p.P) * (p.X ^ 3))) + ((((-6 : K) * p.L) * p.P) * p.X)) + ((((-6 : K) * p.P) * p.X) * (p.L ^ 3))) + ((((9 : K) * p.P) * (p.L ^ 2)) * (p.X ^ 2))) + ((((-5/4 : K) * p.P) * (p.q : K)) * (p.L ^ 4))) + ((((-3/2 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 2))) + ((((-1/4 : K) * p.P) * (p.L ^ 2)) * ((p.q : K) ^ 2))) + ((((-1/4 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 3))) + ((((1/4 : K) * p.P) * (p.q : K)) * (p.L ^ 2))) + (((((1/2 : K) * p.P) * p.X) * (p.L ^ 3)) * ((p.q : K) ^ 3))) + (((((-17 : K) * p.P) * (p.q : K)) * (p.L ^ 2)) * (p.X ^ 2))) + (((((7 : K) * p.P) * p.X) * (p.q : K)) * (p.L ^ 3))) + (((((12 : K) * p.L) * p.P) * (p.q : K)) * (p.X ^ 3))) + (((((-11/2 : K) * p.P) * (p.L ^ 2)) * (p.X ^ 2)) * ((p.q : K) ^ 2))) + (((((-1/2 : K) * p.L) * p.P) * p.X) * (p.q : K))) + (((((19/4 : K) * p.P) * p.X) * (p.L ^ 3)) * ((p.q : K) ^ 2))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : (((((((((112 : K) * p.P) * (p.L ^ 2)) + (((196 : K) * p.P) * (p.L ^ 4))) + ((((-168 : K) * p.P) * (p.q : K)) * (p.L ^ 4))) + ((((-84 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 2))) + ((((-8 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 3))) + ((((-4 : K) * p.P) * (p.L ^ 2)) * ((p.q : K) ^ 2))) + ((((8 : K) * p.P) * (p.q : K)) * (p.L ^ 2))) = 0 ↔ ((((((((((((((((((((((6 : K) * p.P) * (p.X ^ 2)) + (((56 : K) * p.P) * (p.X ^ 4))) + (((5/2 : K) * p.P) * (p.L ^ 2))) + (((5/2 : K) * p.P) * (p.L ^ 4))) + ((((-8 : K) * p.L) * p.P) * (p.X ^ 3))) + ((((-6 : K) * p.L) * p.P) * p.X)) + ((((-6 : K) * p.P) * p.X) * (p.L ^ 3))) + ((((9 : K) * p.P) * (p.L ^ 2)) * (p.X ^ 2))) + ((((-5/4 : K) * p.P) * (p.q : K)) * (p.L ^ 4))) + ((((-3/2 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 2))) + ((((-1/4 : K) * p.P) * (p.L ^ 2)) * ((p.q : K) ^ 2))) + ((((-1/4 : K) * p.P) * (p.L ^ 4)) * ((p.q : K) ^ 3))) + ((((1/4 : K) * p.P) * (p.q : K)) * (p.L ^ 2))) + (((((1/2 : K) * p.P) * p.X) * (p.L ^ 3)) * ((p.q : K) ^ 3))) + (((((-17 : K) * p.P) * (p.q : K)) * (p.L ^ 2)) * (p.X ^ 2))) + (((((7 : K) * p.P) * p.X) * (p.q : K)) * (p.L ^ 3))) + (((((12 : K) * p.L) * p.P) * (p.q : K)) * (p.X ^ 3))) + (((((-11/2 : K) * p.P) * (p.L ^ 2)) * (p.X ^ 2)) * ((p.q : K) ^ 2))) + (((((-1/2 : K) * p.L) * p.P) * p.X) * (p.q : K))) + (((((19/4 : K) * p.P) * p.X) * (p.L ^ 3)) * ((p.q : K) ^ 2))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 4 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 4 hn4)
   have hs10 : ((((-41976 : K) * (p.L ^ 7)) + ((-17216 : K) * (p.L ^ 5))) + ((640 : K) * (p.L ^ 3))) = (2 : K)^7 * (((((((((((((((((((1/2 : K) * (p.L ^ 3)) + ((-2 : K) * (p.X ^ 3))) + ((280 : K) * (p.X ^ 5))) + ((5760 : K) * (p.X ^ 7))) + ((-43/4 : K) * (p.L ^ 7))) + ((-41/4 : K) * (p.L ^ 5))) + (((-4544 : K) * p.L) * (p.X ^ 6))) + (((-648 : K) * (p.L ^ 3)) * (p.X ^ 4))) + (((-312 : K) * p.L) * (p.X ^ 4))) + (((-160 : K) * (p.L ^ 5)) * (p.X ^ 2))) + (((329 : K) * (p.L ^ 4)) * (p.X ^ 3))) + (((1632 : K) * (p.L ^ 2)) * (p.X ^ 5))) + (((-293/2 : K) * (p.L ^ 3)) * (p.X ^ 2))) + (((-19/4 : K) * p.X) * (p.L ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((419/8 : K) * p.X) * (p.L ^ 4))) + (((457/8 : K) * p.X) * (p.L ^ 6))) + (((531/2 : K) * (p.L ^ 2)) * (p.X ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : ((((-41976 : K) * (p.L ^ 7)) + ((-17216 : K) * (p.L ^ 5))) + ((640 : K) * (p.L ^ 3))) = 0 ↔ (((((((((((((((((((1/2 : K) * (p.L ^ 3)) + ((-2 : K) * (p.X ^ 3))) + ((280 : K) * (p.X ^ 5))) + ((5760 : K) * (p.X ^ 7))) + ((-43/4 : K) * (p.L ^ 7))) + ((-41/4 : K) * (p.L ^ 5))) + (((-4544 : K) * p.L) * (p.X ^ 6))) + (((-648 : K) * (p.L ^ 3)) * (p.X ^ 4))) + (((-312 : K) * p.L) * (p.X ^ 4))) + (((-160 : K) * (p.L ^ 5)) * (p.X ^ 2))) + (((329 : K) * (p.L ^ 4)) * (p.X ^ 3))) + (((1632 : K) * (p.L ^ 2)) * (p.X ^ 5))) + (((-293/2 : K) * (p.L ^ 3)) * (p.X ^ 2))) + (((-19/4 : K) * p.X) * (p.L ^ 2))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((419/8 : K) * p.X) * (p.L ^ 4))) + (((457/8 : K) * p.X) * (p.L ^ 6))) + (((531/2 : K) * (p.L ^ 2)) * (p.X ^ 3))) = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 7 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 7 hn4)
   have hs12 : ((-1 : K) * p.L) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi13 : ((-1 : K) * p.L) = 0 ↔ p.X = 0 :=
-    hs12 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi13 := scale_iff hs12 (pow_ne_zero 1 hn4)
   have hg14 : p.P ≠ 0 := by
     intro hz
     apply hP0
@@ -521,7 +502,7 @@ private theorem leaf4 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht28 : (((((((-15141/5 : K) + ((p.q : K) ^ 6)) + ((-10115 : K) * (p.q : K))) + ((-325567/80 : K) * ((p.q : K) ^ 2))) + ((689/20 : K) * ((p.q : K) ^ 5))) + ((6479/80 : K) * ((p.q : K) ^ 3))) + ((80057/320 : K) * ((p.q : K) ^ 4))) ^ 1 = 0 := by
     linear_combination (((((((((10367/80 : K) + ((-257103/320 : K) * (p.L ^ 2))) + ((269/20 : K) * ((p.q : K) ^ 3))) + ((7989/64 : K) * ((p.q : K) ^ 2))) + ((50439/160 : K) * (p.q : K))) + (((5247/160 : K) * (p.L ^ 2)) * ((p.q : K) ^ 3))) + (((110187/160 : K) * (p.q : K)) * (p.L ^ 2))) + (((110187/320 : K) * (p.L ^ 2)) * ((p.q : K) ^ 2)))) * eq17 + ((((((((-2401/320 : K) + ((-609/320 : K) * ((p.q : K) ^ 4))) + ((-49/10 : K) * ((p.q : K) ^ 3))) + ((-21/80 : K) * ((p.q : K) ^ 5))) + ((-1/80 : K) * ((p.q : K) ^ 6))) + ((147/160 : K) * ((p.q : K) ^ 2))) + ((1029/80 : K) * (p.q : K)))) * eq20
-  exact False.elim (hn27 (pow_eq_zero ht28))
+  exact False.elim (hn27 (eq_zero_of_pow_eq_zero ht28))
 
 /-- unit pole, wall. -/
 private theorem leaf5 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -536,13 +517,13 @@ private theorem leaf5 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar5Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar5M.value p.env = (p.m : K) := by
+  have hmSub : polar5SubM.value p.env = (p.m : K) := by
     change ((1 : ℚ) : K) = (p.m : K)
     exact_mod_cast (show (1 : ℚ) = p.m by linarith)
-  have hbSub : polar5B.value p.env = (p.b : K) := by
+  have hbSub : polar5SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : polar5Q.value p.env = (p.q : K) := by
+  have hqSub : polar5SubQ.value p.env = (p.q : K) := by
     change ((1 : ℚ) : K) = (p.q : K)
     exact_mod_cast (show (1 : ℚ) = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar5S (by decide +kernel)
@@ -574,24 +555,19 @@ private theorem leaf5 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (p.L + ((2 : K) * p.X)) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (p.L + ((2 : K) * p.X)) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : (((((-64 : K) * p.P) * (p.L ^ 4)) + (((16 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((116 : K) * p.P) * (p.L ^ 2))) = (2 : K)^4 * (((((((((((((1/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) + (((6 : K) * p.P) * (p.X ^ 2))) + (((56 : K) * p.P) * (p.X ^ 4))) + (((-1/2 : K) * p.P) * (p.L ^ 4))) + (((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2))) + (((5/2 : K) * p.P) * (p.L ^ 2))) + ((((4 : K) * p.L) * p.P) * (p.X ^ 3))) + ((((-27/2 : K) * p.P) * (p.L ^ 2)) * (p.X ^ 2))) + ((((-13/2 : K) * p.L) * p.P) * p.X)) + ((((-1/4 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((25/4 : K) * p.P) * p.X) * (p.L ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : (((((-64 : K) * p.P) * (p.L ^ 4)) + (((16 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((116 : K) * p.P) * (p.L ^ 2))) = 0 ↔ (((((((((((((1/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) + (((6 : K) * p.P) * (p.X ^ 2))) + (((56 : K) * p.P) * (p.X ^ 4))) + (((-1/2 : K) * p.P) * (p.L ^ 4))) + (((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2))) + (((5/2 : K) * p.P) * (p.L ^ 2))) + ((((4 : K) * p.L) * p.P) * (p.X ^ 3))) + ((((-27/2 : K) * p.P) * (p.L ^ 2)) * (p.X ^ 2))) + ((((-13/2 : K) * p.L) * p.P) * p.X)) + ((((-1/4 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((25/4 : K) * p.P) * p.X) * (p.L ^ 3))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 4 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 4 hn4)
   have hs10 : (((((((-41976 : K) * (p.L ^ 7)) + ((-17216 : K) * (p.L ^ 5))) + ((640 : K) * (p.L ^ 3))) + (((1034 : K) * (p.L ^ 3)) * (p.P ^ 4))) + (((6358 : K) * (p.L ^ 5)) * (p.P ^ 2))) + (((10464 : K) * (p.L ^ 3)) * (p.P ^ 2))) = (2 : K)^7 * (((((((((((((((((((((((((((((((((1/2 : K) * (p.L ^ 3)) + ((-2 : K) * (p.X ^ 3))) + ((280 : K) * (p.X ^ 5))) + ((5760 : K) * (p.X ^ 7))) + ((-43/4 : K) * (p.L ^ 7))) + ((-41/4 : K) * (p.L ^ 5))) + (((-4544 : K) * p.L) * (p.X ^ 6))) + (((-1098 : K) * (p.P ^ 2)) * (p.X ^ 5))) + (((-648 : K) * (p.L ^ 3)) * (p.X ^ 4))) + (((-312 : K) * p.L) * (p.X ^ 4))) + (((-160 : K) * (p.L ^ 5)) * (p.X ^ 2))) + (((-77 : K) * (p.P ^ 2)) * (p.X ^ 3))) + (((8 : K) * (p.L ^ 5)) * (p.P ^ 2))) + (((329 : K) * (p.L ^ 4)) * (p.X ^ 3))) + (((1632 : K) * (p.L ^ 2)) * (p.X ^ 5))) + (((-293/2 : K) * (p.L ^ 3)) * (p.X ^ 2))) + (((-97/8 : K) * (p.P ^ 4)) * (p.X ^ 3))) + (((-19/4 : K) * p.X) * (p.L ^ 2))) + (((11/4 : K) * (p.L ^ 3)) * (p.P ^ 4))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((77/4 : K) * (p.L ^ 3)) * (p.P ^ 2))) + (((419/8 : K) * p.X) * (p.L ^ 4))) + (((457/8 : K) * p.X) * (p.L ^ 6))) + (((531/2 : K) * (p.L ^ 2)) * (p.X ^ 3))) + ((((326 : K) * p.L) * (p.P ^ 2)) * (p.X ^ 4))) + ((((-471/8 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 2))) + ((((-79/2 : K) * (p.L ^ 3)) * (p.P ^ 2)) * (p.X ^ 2))) + ((((-31/8 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-15/8 : K) * (p.L ^ 2)) * (p.P ^ 2)) * (p.X ^ 3))) + ((((15/2 : K) * p.L) * (p.P ^ 4)) * (p.X ^ 2))) + ((((27/4 : K) * p.X) * (p.L ^ 4)) * (p.P ^ 2))) + ((((375/4 : K) * p.L) * (p.P ^ 2)) * (p.X ^ 2))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : (((((((-41976 : K) * (p.L ^ 7)) + ((-17216 : K) * (p.L ^ 5))) + ((640 : K) * (p.L ^ 3))) + (((1034 : K) * (p.L ^ 3)) * (p.P ^ 4))) + (((6358 : K) * (p.L ^ 5)) * (p.P ^ 2))) + (((10464 : K) * (p.L ^ 3)) * (p.P ^ 2))) = 0 ↔ (((((((((((((((((((((((((((((((((1/2 : K) * (p.L ^ 3)) + ((-2 : K) * (p.X ^ 3))) + ((280 : K) * (p.X ^ 5))) + ((5760 : K) * (p.X ^ 7))) + ((-43/4 : K) * (p.L ^ 7))) + ((-41/4 : K) * (p.L ^ 5))) + (((-4544 : K) * p.L) * (p.X ^ 6))) + (((-1098 : K) * (p.P ^ 2)) * (p.X ^ 5))) + (((-648 : K) * (p.L ^ 3)) * (p.X ^ 4))) + (((-312 : K) * p.L) * (p.X ^ 4))) + (((-160 : K) * (p.L ^ 5)) * (p.X ^ 2))) + (((-77 : K) * (p.P ^ 2)) * (p.X ^ 3))) + (((8 : K) * (p.L ^ 5)) * (p.P ^ 2))) + (((329 : K) * (p.L ^ 4)) * (p.X ^ 3))) + (((1632 : K) * (p.L ^ 2)) * (p.X ^ 5))) + (((-293/2 : K) * (p.L ^ 3)) * (p.X ^ 2))) + (((-97/8 : K) * (p.P ^ 4)) * (p.X ^ 3))) + (((-19/4 : K) * p.X) * (p.L ^ 2))) + (((11/4 : K) * (p.L ^ 3)) * (p.P ^ 4))) + (((15/2 : K) * p.L) * (p.X ^ 2))) + (((77/4 : K) * (p.L ^ 3)) * (p.P ^ 2))) + (((419/8 : K) * p.X) * (p.L ^ 4))) + (((457/8 : K) * p.X) * (p.L ^ 6))) + (((531/2 : K) * (p.L ^ 2)) * (p.X ^ 3))) + ((((326 : K) * p.L) * (p.P ^ 2)) * (p.X ^ 4))) + ((((-471/8 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 2))) + ((((-79/2 : K) * (p.L ^ 3)) * (p.P ^ 2)) * (p.X ^ 2))) + ((((-31/8 : K) * p.X) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-15/8 : K) * (p.L ^ 2)) * (p.P ^ 2)) * (p.X ^ 3))) + ((((15/2 : K) * p.L) * (p.P ^ 4)) * (p.X ^ 2))) + ((((27/4 : K) * p.X) * (p.L ^ 4)) * (p.P ^ 2))) + ((((375/4 : K) * p.L) * (p.P ^ 2)) * (p.X ^ 2))) = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 7 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 7 hn4)
   have hs12 : ((-1 : K) * p.L) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi13 : ((-1 : K) * p.L) = 0 ↔ p.X = 0 :=
-    hs12 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi13 := scale_iff hs12 (pow_ne_zero 1 hn4)
   have hs14 : ((14844 : K) + ((57904 : K) * (p.L ^ 2))) = (2 : K)^2 * ((3711 : K) + ((57904 : K) * (p.X ^ 2))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi15 : ((14844 : K) + ((57904 : K) * (p.L ^ 2))) = 0 ↔ ((3711 : K) + ((57904 : K) * (p.X ^ 2))) = 0 :=
-    hs14 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 hn4))
+  have hi15 := scale_iff hs14 (pow_ne_zero 2 hn4)
   have hg16 : p.P ≠ 0 := by
     intro hz
     apply hP0
@@ -626,11 +602,11 @@ private theorem leaf5 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
   have ht25 : ((119795 : K) + ((14476 : K) * (p.P ^ 2))) ^ 1 = 0 := by
     linear_combination ((((-37319/9 : K) + ((-9328/5 : K) * (p.L ^ 2))) + ((-8272/45 : K) * (p.P ^ 2)))) * eq19 + ((64/45 : K)) * eq22
   have target26 : (p.L + ((2 : K) * p.X)) = 0 := by
-    linear_combination (hi7.1 (pow_eq_zero ht23))
+    linear_combination (hi7.1 (eq_zero_of_pow_eq_zero ht23))
   have target27 : ((3711 : K) + ((57904 : K) * (p.X ^ 2))) = 0 := by
-    linear_combination (hi15.1 (pow_eq_zero ht24))
+    linear_combination (hi15.1 (eq_zero_of_pow_eq_zero ht24))
   have target28 : ((119795 : K) + ((14476 : K) * (p.P ^ 2))) = 0 := by
-    linear_combination (pow_eq_zero ht25)
+    linear_combination (eq_zero_of_pow_eq_zero ht25)
   refine Or.inr (Or.inl ⟨by linarith, by linarith, (by linear_combination target26), (by linear_combination target27), (by linear_combination target28)⟩)
 
 /-- unit pole, large spin. -/
@@ -646,13 +622,13 @@ private theorem leaf6 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar6Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar6M.value p.env = (p.m : K) := by
+  have hmSub : polar6SubM.value p.env = (p.m : K) := by
     change ((1 : ℚ) : K) = (p.m : K)
     exact_mod_cast (show (1 : ℚ) = p.m by linarith)
-  have hbSub : polar6B.value p.env = (p.b : K) := by
+  have hbSub : polar6SubB.value p.env = (p.b : K) := by
     change ((1 : ℚ) : K) = (p.b : K)
     exact_mod_cast (show (1 : ℚ) = p.b by linarith)
-  have hqSub : polar6Q.value p.env = (p.q : K) := by
+  have hqSub : polar6SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar6S (by decide +kernel)
@@ -681,16 +657,13 @@ private theorem leaf6 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (p.L + ((2 : K) * p.X)) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (p.L + ((2 : K) * p.X)) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : (((((1/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) + ((((4 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((-1/2 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) = (2 : K)^2 * (((((((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2)) + (((p.L ^ 2) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-1/2 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/4 : K) * p.L) * p.X) * (p.q : K)) * (p.P ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : (((((1/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) + ((((4 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((-1/2 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) = 0 ↔ (((((((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2)) + (((p.L ^ 2) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-1/2 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/4 : K) * p.L) * p.X) * (p.q : K)) * (p.P ^ 3))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 2 hn4)
   have hs10 : ((-1 : K) * p.L) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : ((-1 : K) * p.L) = 0 ↔ p.X = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hg12 : p.L ≠ 0 := by
     intro hz
     apply (hi11.not.mpr hX)
@@ -718,7 +691,7 @@ private theorem leaf6 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht19 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq17
-  exact False.elim (hn18 (pow_eq_zero ht19))
+  exact False.elim (hn18 (eq_zero_of_pow_eq_zero ht19))
 
 /-- large pole, lower spin. -/
 private theorem leaf7 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -733,13 +706,13 @@ private theorem leaf7 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar7Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar7M.value p.env = (p.m : K) := by
+  have hmSub : polar7SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar7B.value p.env = (p.b : K) := by
+  have hbSub : polar7SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar7Q.value p.env = (p.q : K) := by
+  have hqSub : polar7SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar7S (by decide +kernel)
@@ -767,16 +740,13 @@ private theorem leaf7 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (((2 : K) * p.X) + (p.L * (p.m : K))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (((2 : K) * p.X) + (p.L * (p.m : K))) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : (((((-5/8 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2)) + (((-5/16 : K) * (p.m : K)) * (p.L ^ 4))) + (((-5/16 : K) * (p.L ^ 4)) * ((p.m : K) ^ 3))) = (2 : K)^3 * ((((((((((1/2 : K) * p.L) * (p.X ^ 3)) + (((-7/32 : K) * (p.L ^ 2)) * (p.X ^ 2))) + (((-1/32 : K) * (p.m : K)) * (p.L ^ 4))) + (((1/64 : K) * p.X) * (p.L ^ 3))) + (((3/64 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2))) + ((((-1/16 : K) * p.X) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + ((((-1/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.X ^ 2))) + ((((9/64 : K) * p.X) * (p.m : K)) * (p.L ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : (((((-5/8 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2)) + (((-5/16 : K) * (p.m : K)) * (p.L ^ 4))) + (((-5/16 : K) * (p.L ^ 4)) * ((p.m : K) ^ 3))) = 0 ↔ ((((((((((1/2 : K) * p.L) * (p.X ^ 3)) + (((-7/32 : K) * (p.L ^ 2)) * (p.X ^ 2))) + (((-1/32 : K) * (p.m : K)) * (p.L ^ 4))) + (((1/64 : K) * p.X) * (p.L ^ 3))) + (((3/64 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2))) + ((((-1/16 : K) * p.X) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + ((((-1/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.X ^ 2))) + ((((9/64 : K) * p.X) * (p.m : K)) * (p.L ^ 3))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 3 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 3 hn4)
   have hs10 : (((-1 : K) * p.L) * (p.m : K)) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : (((-1 : K) * p.L) * (p.m : K)) = 0 ↔ p.X = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hg12 : (p.m : K) ≠ 0 := by
     intro hz
     apply (hi11.not.mpr hX)
@@ -802,7 +772,7 @@ private theorem leaf7 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht18 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq16
-  exact False.elim (hn17 (pow_eq_zero ht18))
+  exact False.elim (hn17 (eq_zero_of_pow_eq_zero ht18))
 
 /-- quadrupole cancellation. -/
 private theorem leaf8 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -817,13 +787,13 @@ private theorem leaf8 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar8Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar8M.value p.env = (p.m : K) := by
+  have hmSub : polar8SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar8B.value p.env = (p.b : K) := by
+  have hbSub : polar8SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar8Q.value p.env = (p.q : K) := by
+  have hqSub : polar8SubQ.value p.env = (p.q : K) := by
     change (p.m : K) = (p.q : K)
     exact_mod_cast (show p.m = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar8S (by decide +kernel)
@@ -852,20 +822,16 @@ private theorem leaf8 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (((2 : K) * p.X) + (p.L * (p.m : K))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (((2 : K) * p.X) + (p.L * (p.m : K))) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : ((((((-5/8 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2)) + (((-5/16 : K) * (p.m : K)) * (p.L ^ 4))) + (((-5/16 : K) * (p.L ^ 4)) * ((p.m : K) ^ 3))) + ((((5/16 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) = (2 : K)^3 * (((((((((((((((1/2 : K) * p.L) * (p.X ^ 3)) + (((-7/32 : K) * (p.L ^ 2)) * (p.X ^ 2))) + (((-1/32 : K) * (p.m : K)) * (p.L ^ 4))) + (((1/32 : K) * (p.P ^ 2)) * (p.X ^ 2))) + (((1/64 : K) * p.X) * (p.L ^ 3))) + (((3/64 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2))) + ((((-3/64 : K) * (p.L ^ 2)) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + ((((-1/16 : K) * p.X) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + ((((-1/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.X ^ 2))) + ((((-1/64 : K) * p.L) * p.X) * (p.P ^ 2))) + ((((1/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) + ((((9/64 : K) * p.X) * (p.m : K)) * (p.L ^ 3))) + (((((-5/64 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 2))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : ((((((-5/8 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2)) + (((-5/16 : K) * (p.m : K)) * (p.L ^ 4))) + (((-5/16 : K) * (p.L ^ 4)) * ((p.m : K) ^ 3))) + ((((5/16 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) = 0 ↔ (((((((((((((((1/2 : K) * p.L) * (p.X ^ 3)) + (((-7/32 : K) * (p.L ^ 2)) * (p.X ^ 2))) + (((-1/32 : K) * (p.m : K)) * (p.L ^ 4))) + (((1/32 : K) * (p.P ^ 2)) * (p.X ^ 2))) + (((1/64 : K) * p.X) * (p.L ^ 3))) + (((3/64 : K) * (p.L ^ 4)) * ((p.m : K) ^ 2))) + ((((-3/64 : K) * (p.L ^ 2)) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + ((((-1/16 : K) * p.X) * (p.L ^ 3)) * ((p.m : K) ^ 2))) + ((((-1/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.X ^ 2))) + ((((-1/64 : K) * p.L) * p.X) * (p.P ^ 2))) + ((((1/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) + ((((9/64 : K) * p.X) * (p.m : K)) * (p.L ^ 3))) + (((((-5/64 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 2))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 3 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 3 hn4)
   have hs10 : (((-1 : K) * p.L) * (p.m : K)) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : (((-1 : K) * p.L) * (p.m : K)) = 0 ↔ p.X = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hs12 : (((((-4 : K) * (p.L ^ 2)) + ((4 : K) * (p.P ^ 2))) + (((-8 : K) * (p.m : K)) * (p.L ^ 2))) + (((-4 : K) * (p.L ^ 2)) * ((p.m : K) ^ 2))) = (2 : K)^2 * ((((p.P ^ 2) + ((-1 : K) * (p.L ^ 2))) + ((-4 : K) * (p.X ^ 2))) + (((4 : K) * p.L) * p.X)) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi13 : (((((-4 : K) * (p.L ^ 2)) + ((4 : K) * (p.P ^ 2))) + (((-8 : K) * (p.m : K)) * (p.L ^ 2))) + (((-4 : K) * (p.L ^ 2)) * ((p.m : K) ^ 2))) = 0 ↔ ((((p.P ^ 2) + ((-1 : K) * (p.L ^ 2))) + ((-4 : K) * (p.X ^ 2))) + (((4 : K) * p.L) * p.X)) = 0 :=
-    hs12 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 hn4))
+  have hi13 := scale_iff hs12 (pow_ne_zero 2 hn4)
   have hg14 : (p.m : K) ≠ 0 := by
     intro hz
     apply (hi11.not.mpr hX)
@@ -887,9 +853,9 @@ private theorem leaf8 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
   have ht19 : (((((-4 : K) * (p.L ^ 2)) + ((4 : K) * (p.P ^ 2))) + (((-8 : K) * (p.m : K)) * (p.L ^ 2))) + (((-4 : K) * (p.L ^ 2)) * ((p.m : K) ^ 2))) ^ 1 = 0 := by
     linear_combination ((-4 : K)) * eq17
   have target20 : (((2 : K) * p.X) + (p.L * (p.m : K))) = 0 := by
-    linear_combination (hi7.1 (pow_eq_zero ht18))
+    linear_combination (hi7.1 (eq_zero_of_pow_eq_zero ht18))
   have target21 : ((p.P ^ 2) + ((-1 : K) * ((((-1 : K) * p.L) + ((2 : K) * p.X)) ^ 2))) = 0 := by
-    linear_combination (hi13.1 (pow_eq_zero ht19))
+    linear_combination (hi13.1 (eq_zero_of_pow_eq_zero ht19))
   refine Or.inr (Or.inr ⟨by linarith, by linarith, (by linear_combination target20), (by linear_combination target21)⟩)
 
 /-- large pole, higher spin. -/
@@ -905,13 +871,13 @@ private theorem leaf9 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     simp only [polar9Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar9M.value p.env = (p.m : K) := by
+  have hmSub : polar9SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar9B.value p.env = (p.b : K) := by
+  have hbSub : polar9SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar9Q.value p.env = (p.q : K) := by
+  have hqSub : polar9SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar9S (by decide +kernel)
@@ -940,16 +906,13 @@ private theorem leaf9 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     linear_combination eq3
   have hs6 : (0 : K) = (2 : K)^1 * (((2 : K) * p.X) + (p.L * (p.m : K))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ (((2 : K) * p.X) + (p.L * (p.m : K))) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : ((((((((-1 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3)) + ((((-4 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((4 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((3/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((7/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) = (2 : K)^2 * ((((((((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2)) + (((p.L ^ 2) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-1 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((1/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/4 : K) * p.L) * p.X) * (p.q : K)) * (p.P ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : ((((((((-1 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3)) + ((((-4 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((4 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((3/2 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((7/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) = 0 ↔ ((((((((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2)) + (((p.L ^ 2) * (p.P ^ 3)) * ((p.q : K) ^ 2))) + ((((1/2 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-1 : K) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((1/2 : K) * (p.m : K)) * (p.q : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/4 : K) * p.L) * p.X) * (p.q : K)) * (p.P ^ 3))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 2 hn4)
   have hs10 : (((-1 : K) * p.L) * (p.m : K)) = (2 : K)^1 * p.X := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : (((-1 : K) * p.L) * (p.m : K)) = 0 ↔ p.X = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hg12 : p.L ≠ 0 := by
     intro hz
     apply (hi11.not.mpr hX)
@@ -978,7 +941,7 @@ private theorem leaf9 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠
     convert h using 1 <;> ring
   have ht20 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq18
-  exact False.elim (hn19 (pow_eq_zero ht20))
+  exact False.elim (hn19 (eq_zero_of_pow_eq_zero ht20))
 
 /-- polar slope tie. -/
 private theorem leaf10 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -991,13 +954,13 @@ private theorem leaf10 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 �
     simp only [polar10Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar10M.value p.env = (p.m : K) := by
+  have hmSub : polar10SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar10B.value p.env = (p.b : K) := by
+  have hbSub : polar10SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar10Q.value p.env = (p.q : K) := by
+  have hqSub : polar10SubQ.value p.env = (p.q : K) := by
     change (((2 : ℚ) : K) + (((2 : ℚ) : K) * (p.m : K))) = (p.q : K)
     exact_mod_cast (show ((2 : ℚ) + ((2 : ℚ) * p.m)) = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar10S (by decide +kernel)
@@ -1032,24 +995,19 @@ private theorem leaf10 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 �
     linear_combination eq2
   have hs6 : (0 : K) = p.P^1 * ((((2 : K) * (p.X ^ 2)) + (p.P * (p.param 0))) + ((p.L * p.X) * (p.m : K))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi7 : (0 : K) = 0 ↔ ((((2 : K) * (p.X ^ 2)) + (p.P * (p.param 0))) + ((p.L * p.X) * (p.m : K))) = 0 :=
-    hs6 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi7 := scale_iff hs6 (pow_ne_zero 1 hn4)
   have hs8 : ((((((((-1/16 : K) * (p.L ^ 2)) * (p.P ^ 3)) + (((-1/64 : K) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-11/64 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-7/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-5/32 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((-23/128 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 3))) = p.P^1 * (((((((((-1/16 : K) * (p.L ^ 2)) * (p.P ^ 2)) + (((1/32 : K) * (p.P ^ 2)) * (p.X ^ 2))) + (((3/128 : K) * (p.param 0)) * (p.P ^ 3))) + ((((-11/64 : K) * p.L) * p.X) * (p.P ^ 2))) + ((((-7/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) + ((((-5/32 : K) * (p.L ^ 2)) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + (((((-5/32 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 2))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi9 : ((((((((-1/16 : K) * (p.L ^ 2)) * (p.P ^ 3)) + (((-1/64 : K) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-11/64 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-7/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-5/32 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((-23/128 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 3))) = 0 ↔ (((((((((-1/16 : K) * (p.L ^ 2)) * (p.P ^ 2)) + (((1/32 : K) * (p.P ^ 2)) * (p.X ^ 2))) + (((3/128 : K) * (p.param 0)) * (p.P ^ 3))) + ((((-11/64 : K) * p.L) * p.X) * (p.P ^ 2))) + ((((-7/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 2))) + ((((-5/32 : K) * (p.L ^ 2)) * (p.P ^ 2)) * ((p.m : K) ^ 2))) + (((((-5/32 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 2))) = 0 :=
-    hs8 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi9 := scale_iff hs8 (pow_ne_zero 1 hn4)
   have hs10 : ((((((((1/2 : K) * (p.P ^ 4)) * (p.X ^ 2)) + (((2 : K) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-1 : K) * p.L) * p.X) * (p.P ^ 4))) + ((((5 : K) * (p.L ^ 2)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((7 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 4))) + (((((-2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 4))) = p.P^1 * (((((((((1/2 : K) * (p.param 0)) * (p.P ^ 4)) + (((2 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-1 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((5 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + ((((7 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 3))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi11 : ((((((((1/2 : K) * (p.P ^ 4)) * (p.X ^ 2)) + (((2 : K) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-1 : K) * p.L) * p.X) * (p.P ^ 4))) + ((((5 : K) * (p.L ^ 2)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((7 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 4))) + (((((-2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 4))) = 0 ↔ (((((((((1/2 : K) * (p.param 0)) * (p.P ^ 4)) + (((2 : K) * (p.L ^ 2)) * (p.P ^ 3))) + (((3/2 : K) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-1 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((5 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + ((((7 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + (((((-3/2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 3))) = 0 :=
-    hs10 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi11 := scale_iff hs10 (pow_ne_zero 1 hn4)
   have hs12 : ((((((((-6 : K) * (p.L ^ 2)) * (p.P ^ 6)) + (((-1/2 : K) * (p.P ^ 6)) * (p.X ^ 2))) + ((((-71/4 : K) * (p.L ^ 2)) * (p.P ^ 6)) * ((p.m : K) ^ 2))) + ((((-45/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 6))) + ((((3/2 : K) * p.L) * p.X) * (p.P ^ 6))) + (((((15/4 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 6))) = p.P^1 * (((((((((-6 : K) * (p.L ^ 2)) * (p.P ^ 5)) + (((-4 : K) * (p.P ^ 5)) * (p.X ^ 2))) + (((-7/4 : K) * (p.param 0)) * (p.P ^ 6))) + ((((-71/4 : K) * (p.L ^ 2)) * (p.P ^ 5)) * ((p.m : K) ^ 2))) + ((((-45/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 5))) + ((((3/2 : K) * p.L) * p.X) * (p.P ^ 5))) + (((((2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 5))) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi13 : ((((((((-6 : K) * (p.L ^ 2)) * (p.P ^ 6)) + (((-1/2 : K) * (p.P ^ 6)) * (p.X ^ 2))) + ((((-71/4 : K) * (p.L ^ 2)) * (p.P ^ 6)) * ((p.m : K) ^ 2))) + ((((-45/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 6))) + ((((3/2 : K) * p.L) * p.X) * (p.P ^ 6))) + (((((15/4 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 6))) = 0 ↔ (((((((((-6 : K) * (p.L ^ 2)) * (p.P ^ 5)) + (((-4 : K) * (p.P ^ 5)) * (p.X ^ 2))) + (((-7/4 : K) * (p.param 0)) * (p.P ^ 6))) + ((((-71/4 : K) * (p.L ^ 2)) * (p.P ^ 5)) * ((p.m : K) ^ 2))) + ((((-45/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 5))) + ((((3/2 : K) * p.L) * p.X) * (p.P ^ 5))) + (((((2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 5))) = 0 :=
-    hs12 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi13 := scale_iff hs12 (pow_ne_zero 1 hn4)
   have hs14 : (((-2 : K) * (p.X ^ 2)) + ((((-1 : K) * p.L) * p.X) * (p.m : K))) = p.P^1 * (p.param 0) := by
     rw [sol5] <;> field_simp [hn4] <;> ring
-  have hi15 : (((-2 : K) * (p.X ^ 2)) + ((((-1 : K) * p.L) * p.X) * (p.m : K))) = 0 ↔ (p.param 0) = 0 :=
-    hs14 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 hn4))
+  have hi15 := scale_iff hs14 (pow_ne_zero 1 hn4)
   have hg16 : p.X ≠ 0 := by
     intro hz
     apply (hi15.not.mpr hδ)
@@ -1062,20 +1020,16 @@ private theorem leaf10 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 �
   have ratio_eq : p.L = ratio*p.X := (div_mul_cancel₀ p.L hn17).symm
   have hs18 : ((((((((-1/64 : K) * (p.P ^ 3)) * (p.X ^ 2)) + ((((-11/64 : K) * ratio) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-1/16 : K) * (p.P ^ 3)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((-23/128 : K) * ratio) * (p.m : K)) * (p.P ^ 3)) * (p.X ^ 2))) + (((((-7/32 : K) * (p.m : K)) * (p.P ^ 3)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((-5/32 : K) * (p.P ^ 3)) * (ratio ^ 2)) * (p.X ^ 2)) * ((p.m : K) ^ 2))) = (1 : K)^2 * ((((((((-1/16 : K) * (p.L ^ 2)) * (p.P ^ 3)) + (((-1/64 : K) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-11/64 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-7/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-5/32 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((-23/128 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 3))) := by
     rw [ratio_eq] <;> field_simp [one_ne_zero] <;> ring
-  have hi19 : ((((((((-1/64 : K) * (p.P ^ 3)) * (p.X ^ 2)) + ((((-11/64 : K) * ratio) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-1/16 : K) * (p.P ^ 3)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((-23/128 : K) * ratio) * (p.m : K)) * (p.P ^ 3)) * (p.X ^ 2))) + (((((-7/32 : K) * (p.m : K)) * (p.P ^ 3)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((-5/32 : K) * (p.P ^ 3)) * (ratio ^ 2)) * (p.X ^ 2)) * ((p.m : K) ^ 2))) = 0 ↔ ((((((((-1/16 : K) * (p.L ^ 2)) * (p.P ^ 3)) + (((-1/64 : K) * (p.P ^ 3)) * (p.X ^ 2))) + ((((-11/64 : K) * p.L) * p.X) * (p.P ^ 3))) + ((((-7/32 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 3))) + ((((-5/32 : K) * (p.L ^ 2)) * (p.P ^ 3)) * ((p.m : K) ^ 2))) + (((((-23/128 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 3))) = 0 :=
-    hs18 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 one_ne_zero))
+  have hi19 := scale_iff hs18 (pow_ne_zero 2 one_ne_zero)
   have hs20 : ((((((((1/2 : K) * (p.P ^ 4)) * (p.X ^ 2)) + ((((-1 : K) * ratio) * (p.P ^ 4)) * (p.X ^ 2))) + ((((2 : K) * (p.P ^ 4)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((-2 : K) * ratio) * (p.m : K)) * (p.P ^ 4)) * (p.X ^ 2))) + (((((5 : K) * (p.P ^ 4)) * (ratio ^ 2)) * (p.X ^ 2)) * ((p.m : K) ^ 2))) + (((((7 : K) * (p.m : K)) * (p.P ^ 4)) * (ratio ^ 2)) * (p.X ^ 2))) = (1 : K)^2 * ((((((((1/2 : K) * (p.P ^ 4)) * (p.X ^ 2)) + (((2 : K) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-1 : K) * p.L) * p.X) * (p.P ^ 4))) + ((((5 : K) * (p.L ^ 2)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((7 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 4))) + (((((-2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 4))) := by
     rw [ratio_eq] <;> field_simp [one_ne_zero] <;> ring
-  have hi21 : ((((((((1/2 : K) * (p.P ^ 4)) * (p.X ^ 2)) + ((((-1 : K) * ratio) * (p.P ^ 4)) * (p.X ^ 2))) + ((((2 : K) * (p.P ^ 4)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((-2 : K) * ratio) * (p.m : K)) * (p.P ^ 4)) * (p.X ^ 2))) + (((((5 : K) * (p.P ^ 4)) * (ratio ^ 2)) * (p.X ^ 2)) * ((p.m : K) ^ 2))) + (((((7 : K) * (p.m : K)) * (p.P ^ 4)) * (ratio ^ 2)) * (p.X ^ 2))) = 0 ↔ ((((((((1/2 : K) * (p.P ^ 4)) * (p.X ^ 2)) + (((2 : K) * (p.L ^ 2)) * (p.P ^ 4))) + ((((-1 : K) * p.L) * p.X) * (p.P ^ 4))) + ((((5 : K) * (p.L ^ 2)) * (p.P ^ 4)) * ((p.m : K) ^ 2))) + ((((7 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 4))) + (((((-2 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 4))) = 0 :=
-    hs20 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 one_ne_zero))
+  have hi21 := scale_iff hs20 (pow_ne_zero 2 one_ne_zero)
   have hs22 : ((((((((-1/2 : K) * (p.P ^ 6)) * (p.X ^ 2)) + ((((-6 : K) * (p.P ^ 6)) * (ratio ^ 2)) * (p.X ^ 2))) + ((((3/2 : K) * ratio) * (p.P ^ 6)) * (p.X ^ 2))) + (((((-71/4 : K) * (p.P ^ 6)) * (ratio ^ 2)) * (p.X ^ 2)) * ((p.m : K) ^ 2))) + (((((-45/2 : K) * (p.m : K)) * (p.P ^ 6)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((15/4 : K) * ratio) * (p.m : K)) * (p.P ^ 6)) * (p.X ^ 2))) = (1 : K)^2 * ((((((((-6 : K) * (p.L ^ 2)) * (p.P ^ 6)) + (((-1/2 : K) * (p.P ^ 6)) * (p.X ^ 2))) + ((((-71/4 : K) * (p.L ^ 2)) * (p.P ^ 6)) * ((p.m : K) ^ 2))) + ((((-45/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 6))) + ((((3/2 : K) * p.L) * p.X) * (p.P ^ 6))) + (((((15/4 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 6))) := by
     rw [ratio_eq] <;> field_simp [one_ne_zero] <;> ring
-  have hi23 : ((((((((-1/2 : K) * (p.P ^ 6)) * (p.X ^ 2)) + ((((-6 : K) * (p.P ^ 6)) * (ratio ^ 2)) * (p.X ^ 2))) + ((((3/2 : K) * ratio) * (p.P ^ 6)) * (p.X ^ 2))) + (((((-71/4 : K) * (p.P ^ 6)) * (ratio ^ 2)) * (p.X ^ 2)) * ((p.m : K) ^ 2))) + (((((-45/2 : K) * (p.m : K)) * (p.P ^ 6)) * (ratio ^ 2)) * (p.X ^ 2))) + (((((15/4 : K) * ratio) * (p.m : K)) * (p.P ^ 6)) * (p.X ^ 2))) = 0 ↔ ((((((((-6 : K) * (p.L ^ 2)) * (p.P ^ 6)) + (((-1/2 : K) * (p.P ^ 6)) * (p.X ^ 2))) + ((((-71/4 : K) * (p.L ^ 2)) * (p.P ^ 6)) * ((p.m : K) ^ 2))) + ((((-45/2 : K) * (p.m : K)) * (p.L ^ 2)) * (p.P ^ 6))) + ((((3/2 : K) * p.L) * p.X) * (p.P ^ 6))) + (((((15/4 : K) * p.L) * p.X) * (p.m : K)) * (p.P ^ 6))) = 0 :=
-    hs22 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 2 one_ne_zero))
+  have hi23 := scale_iff hs22 (pow_ne_zero 2 one_ne_zero)
   have hs24 : (((-2 : K) * (p.X ^ 2)) + ((((-1 : K) * ratio) * (p.m : K)) * (p.X ^ 2))) = (1 : K)^1 * (((-2 : K) * (p.X ^ 2)) + ((((-1 : K) * p.L) * p.X) * (p.m : K))) := by
     rw [ratio_eq] <;> field_simp [one_ne_zero] <;> ring
-  have hi25 : (((-2 : K) * (p.X ^ 2)) + ((((-1 : K) * ratio) * (p.m : K)) * (p.X ^ 2))) = 0 ↔ (((-2 : K) * (p.X ^ 2)) + ((((-1 : K) * p.L) * p.X) * (p.m : K))) = 0 :=
-    hs24 ▸ mul_eq_zero.trans (or_iff_right (pow_ne_zero 1 one_ne_zero))
+  have hi25 := scale_iff hs24 (pow_ne_zero 1 one_ne_zero)
   have hg26 : p.X ≠ 0 := by
     intro hz
     apply (hi25.not.mpr (hi15.not.mpr hδ))
@@ -1129,7 +1083,7 @@ private theorem leaf10 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 �
     convert h using 1 <;> ring
   have ht39 : (1 : K) ^ 1 = 0 := by
     linear_combination ((((((((-4608455113/13466262810 : K) + ((-586102149/897750854 : K) * (p.m : K))) + ((-94536608/1346626281 : K) * (ratio ^ 2))) + ((209840922/320625305 : K) * ratio)) + (((-52778988/448875427 : K) * (p.m : K)) * (ratio ^ 2))) + (((769977333/448875427 : K) * ratio) * ((p.m : K) ^ 2))) + (((9693564733/4488754270 : K) * ratio) * (p.m : K)))) * eq29 + ((((((((15942383477/6733131405 : K) + ((189073216/1346626281 : K) * (ratio ^ 2))) + ((586102149/448875427 : K) * (p.m : K))) + ((92813534876/6733131405 : K) * ratio)) + (((105557976/448875427 : K) * (p.m : K)) * (ratio ^ 2))) + (((12114200741/320625305 : K) * ratio) * (p.m : K))) + (((22214420667/897750854 : K) * ratio) * ((p.m : K) ^ 2)))) * eq33 + (((((-6529/19110 : K) + ((-3285147128/1346626281 : K) * ratio)) + (((-1781290845/448875427 : K) * ratio) * ((p.m : K) ^ 2))) + (((-222892821/34528879 : K) * ratio) * (p.m : K)))) * eq37
-  exact False.elim (hn38 (pow_eq_zero ht39))
+  exact False.elim (hn38 (eq_zero_of_pow_eq_zero ht39))
 
 /-- polar slope strict. -/
 private theorem leaf11 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
@@ -1142,13 +1096,13 @@ private theorem leaf11 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 �
     simp only [polar11Basis, List.mem_cons, List.not_mem_nil, or_false] at hv
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [Inequality.Holds, Form.value] <;> (try constructor) <;> linarith
-  have hmSub : polar11M.value p.env = (p.m : K) := by
+  have hmSub : polar11SubM.value p.env = (p.m : K) := by
     change (p.m : K) = (p.m : K)
     exact_mod_cast (show p.m = p.m by linarith)
-  have hbSub : polar11B.value p.env = (p.b : K) := by
+  have hbSub : polar11SubB.value p.env = (p.b : K) := by
     change (p.m : K) = (p.b : K)
     exact_mod_cast (show p.m = p.b by linarith)
-  have hqSub : polar11Q.value p.env = (p.q : K) := by
+  have hqSub : polar11SubQ.value p.env = (p.q : K) := by
     change (p.q : K) = (p.q : K)
     exact_mod_cast (show p.q = p.q by linarith)
   have fS := FaceRecord.sound sys hc hmSub hbSub hqSub polar11S (by decide +kernel)
@@ -1176,7 +1130,7 @@ private theorem leaf11 (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 �
     convert h using 1 <;> ring
   have ht6 : (1 : K) ^ 1 = 0 := by
     linear_combination ((1 : K)) * eq4
-  exact False.elim (hn5 (pow_eq_zero ht6))
+  exact False.elim (hn5 (eq_zero_of_pow_eq_zero ht6))
 
 theorem classify (p : Point K) (sys : FaceSystem .Z p) (hδ : p.param 0 ≠ 0) (hh : p.param 1 ≠ 0) (hX : p.X ≠ 0) (hP : 0 < p.q → p.P ≠ 0)
     (c0 : 0 < p.m) (c1 : (p.b + ((-1 : ℚ) * p.m)) = 0) (c2 : 0 ≤ p.q) : PolarResult p := by
