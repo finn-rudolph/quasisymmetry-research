@@ -1,0 +1,13 @@
+== 1. register and hashes
+  244 rows, 200 frozen; 734 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 34
+== 4. axioms (every declaration outside QS/Tests/)
+  14797 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.NoLogPoleTX.proof                     frozen   proved
+== result
+  PASS
+'QS.TStar.LogPole.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.NoLogPoleTX.proof' depends on axioms: [propext, Classical.choice, Quot.sound]

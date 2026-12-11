@@ -1,4 +1,4 @@
-STATUS 21:03 | now: NoLogPoleTX target builds | since last: kernel checked all three frozen rows, the scaled field identities, and the valuation induction | next: run the full project audit and record the result
+STATUS 21:06 | now: finished, NoLogPoleTX proved | since last: full check passed and both axiom lists contain only the three standard axioms | next: proof referee
 
 The proof is connected at logPole_normalized_rows. Its last step uses the finite value of w to contradict an induction on n after multiplying the valuation by 12. At every level the orders of a,b,h,z improve strictly past n,n,2n,3n. The cleared trace gives 2T+4n<W, where T and W are the rescaled orders of t,w.
 
