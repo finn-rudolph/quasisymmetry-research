@@ -1,4 +1,4 @@
-STATUS 04:30 | now: MEMORY: CLUSTER CHECK b4dd6b8 job 32616742 full lean/check.sh, with corrected C1/Alt3 data | since last: 241 production proofs verified; a separate local kernel proof of the exact Alt3 W11 also passed, all nine final guards pass | next: eight outstanding Alt3 propositions, final canonical check
+STATUS 04:50 | now: lane deadline near; 243/250 propositions kernel-verified; final canonical job 32616742 has no terminal report | since last: exact local W11 and R0Xi packets and axiom reports verified, plus all 178 current production axiom reports | next: orchestrator reports R1W12–R7H40 and canonical check at b4dd6b8
 
 The Alt2 De baseline is 14:39 and 60.2 GB on the cluster. On the workstation the isolated import, shared inputs/speed, frozen expected-table validation and comparison of each explicit coefficient with itself took 1.30, 1.32, 1.57 and 1.72 s respectively (peak 0.81–0.86 GiB). Checking all coefficients of chart_u took 3.24 s at 1.06 GiB. The same test on chart_e reached the 6 GiB cgroup limit in 41.73 s. The bottleneck is present even before computing the residual. The phase script and cluster request are in cluster/.
 
