@@ -106,8 +106,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: none running. X118/full_check3 32583964 CANCELLED 23:35 (18 acceptance proofs failed with kernel
-  deterministic timeouts; one Lean process at a time; 265 modules unbuilt; see JOBS). When each ends:
+- Cluster: 32595909 (X118/full_check4 at 4a48d78, `LEAN_NUM_THREADS=24`, 32 cores, 320 GB, 6 h): expected FAIL; it gives
+  the full list of failing acceptance proofs for X118's continuation (X134). full_check3 32583964 CANCELLED 23:35 (18
+  kernel deterministic timeouts; serial because of `LEAN_NUM_THREADS=1`). When each ends:
   `cluster_out.py`, meaning, results to the lane's INBOX. Done: X124/w30_check, w31_h04_check, frenet_build PASS (the three
   Frenet check modules' compiled files copied into X124's worktree at 20:47; at X124's merge copy them into swarm's build
   too; `lean_X124b` unused, remove at the end). X131/germpole_rows 32584235 PASS (its eight modules in swarm's build; a copy in the scratchpad `germpole_art/`). X133/gchecks 32585922 PASS (`MovingWallGChecks` in swarm's build; a copy in `mwg_art/`). X123/hierarchy_check 32574899 PASS at 2fc9d6b: `Hierarchy` and `Bridge`
@@ -144,6 +145,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (it happened at X124's merge, and at X129's for X124's light `ChartRowAlphabet`, a dependency of the Frenet checks):
   copy lane builds with `cp -a -u --reflink=auto` (only newer files), then copy these again, rebuild the heavy
   modules' imports with `lake build <imports>`, and confirm `lake build --no-build` of the heavy modules.
+- Cluster Lean builds: `LEAN_NUM_THREADS` bounds how many modules `lake build` compiles side by side. Never pass
+  `LEAN_NUM_THREADS=1` to a build of many modules (it made X106's and X118's full checks serial); set it to the number
+  of modules the memory allows at once (memory / peak per module, at most the cores). Use 1 only for one module.
 - Merging: lanes' checks cannot see clashes with other lanes. Before a merge, look for added files whose path swarm
   already has (X130's `ValuationCutoff`); after it, the axioms step of `check.sh` on swarm, which imports every module,
   finds clashing declaration names (X130/X131 `Expr.polynomial`). Rename in the lane whose modules are not
