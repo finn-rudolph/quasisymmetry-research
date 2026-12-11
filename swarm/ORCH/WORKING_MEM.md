@@ -94,7 +94,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     The user's go (10 Dec 19:20): 665 rows frozen in X118's register (4a48d78, pushed), with the referee's two
     recommendations: the vertex wording "13 relations, 12 distinct" at the next regeneration; E1b (C1 derivative rows
     tied to the frozen field) in the lane that proves [fa81b4a3], before it uses them. Cluster: 32568606 at 64004e6
-    running; then a follow-up check at 4a48d78 in `lean_X118` (only two weighted proofs, a helper and the register
+    running; then the follow-up check 32573018 at 4a48d78 in `lean_X118` (dependent job, queued) (only two weighted proofs, a helper and the register
     changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
   - X121 (K4a continued: X111's five lemmas) cores 0-3, 3 GB, from 18:32, 4 h (stop about 22:47).
   - X122 (Lean `GermCellII` from X116's accepted proof, REVIEW §8) cores 4-7, 3 GB, from 18:36, 4 h (stop about 22:51).
