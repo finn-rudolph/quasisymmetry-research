@@ -1,4 +1,4 @@
-STATUS 13:34 | now: repair the project source filter | since last: continuation opened, cluster job 32648063 still running per orchestrator | next: rebuild affected proofs, integrate the collision comparisons, submit the final whole-project check
+STATUS 13:48 | now: MEMORY: CLUSTER CHECK 034011f QS.Proofs.NineRowsGenericFibreBranchChecks | since last: instance repairs built through the main theorem; 37 misplaced heartbeat rationales fixed | next: integrate job 32648063 and request lean/check.sh on the complete commit
 
 Plan for NineRowsGenericFibre, following M165 Theorem 1.
 
@@ -49,3 +49,5 @@ End. The kernel checked the original nine moving first-layer identities using C 
 Final check at 36dbf4f, with the same lean/ contents as the final reporting commits: 17,708 Lake jobs completed. Source filter found 37 heartbeat-comment placement hits and ten hits at seven instance declarations/attributes. Global axiom audit timed out at the handoff cutoff, exit 3. Details in result.md. The latest INBOX still reports job 32648063 queued as of 12:41.
 
 13:34 continuation. Read the inbox, result_1.md, the source-filter diagnostics and the current brief. The earlier branch check passed. The newer user update says the collision job is running. The revised deadline is 15:34. The final whole-project check belongs on the cluster.
+
+13:48. The inbox still ends with the 12:41 report. The indexed radial model, finite algebra proofs and their consumers build together (9,439 Lake jobs). The aggregate case dispatch also passed a kernel test taking precisely the 38 computation propositions as its hypotheses. Commit 034011f includes the 37 heartbeat rationale repairs, all of which leave the Lean commands in their original order. The two BranchChecks files with changed comments invalidate the previous Lake source traces. Rebuild this 18.5 GB target now to overlap with the pending collision computations; the full check will be requested separately after the final integration.
