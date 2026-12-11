@@ -186,7 +186,7 @@ M155Alt3FiniteSeriesR4H13Accept	unverified	No completed public kernel run availa
 M155Alt3FiniteSeriesR5H22Accept	unverified	No completed public kernel run available	missing
 M155Alt3FiniteSeriesR6H31Accept	unverified	No completed public kernel run available	missing
 M155Alt3FiniteSeriesR7H40Accept	unverified	No completed public kernel run available	missing
-M155Alt3FiniteSeriesW11Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesW11Accept	proved (alternate replay)	Local isolated QS.M155Alt3FiniteSeriesW11Accept.proof, small_alt3.py; standard three axioms; production module awaiting cluster	missing
 M155Alt3FiniteTreeAccept	proved	826f692; cluster 32612520	current
 M155Alt3FirstExponentClosings	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
 M155ClearingC3Accept	proved	lake build --no-build QS.Proofs.M155ClearingC3Accept exit 0	current

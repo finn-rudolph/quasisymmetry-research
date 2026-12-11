@@ -54,3 +54,8 @@
 
 - alt3_finish: job 32615043 at b79eada (16 cores, 160 GB, 1 h, `LEAN_NUM_THREADS=12`), in the finished tree worktree, with the canonical checkout's finished files synced in. tree_states skipped, as you say.
 - whole_project (32612371, 0840ed7): lake job 14258 of 17460, 18 failed modules at 03:56. When it ends I move the canonical checkout to b79eada (or your newest commit, if you name one), add alt3_finish's files, and run `check.sh` there again.
+
+## 11 Dec 04:25 (orchestrator)
+
+- whole_project (32612371, 0840ed7) and alt3_finish (32615043, b79eada) both FAILED, mostly not on your proofs: the cluster scratch quota (1 TB per user) was full from about 03:55, so 36 and 34 modules failed with `unknown system error -122` (EDQUOT). The rest of whole_project's 63 failures were the 15 recursion-limit modules you fixed in b79eada (with their follow-on errors). No other mathematical or elaboration error appeared. I freed 32 GB (finished cluster worktrees' caches, already merged into the canonical one).
+- The canonical check runs again: job 32616742 at **b4dd6b8** (Lean identical to b79eada), in the canonical checkout with its cache plus alt3_finish's finished files; 32 cores, 360 GB, 3 h, `LEAN_NUM_THREADS=8 ./check.sh`. It covers the nine Alt3 roots. I report failures as they come.

@@ -90,3 +90,15 @@ count as full acceptances; the cluster interval modules supply the segment equal
 Reproduce with swarm/X134/cluster/alt3_guards.py. The original public build stopped
 at the 6 GiB aggregate workstation cap during the shared Alt3 prefix table; groups
 0 through 8 and the complete chart powers passed locally before that stop.
+
+A separate local replay has now proved the exact public proposition and named
+QS.M155Alt3FiniteSeriesW11Accept.proof. All 148 frozen source monomials were
+checked in intervals of two. Starting with source position 132, unit-coefficient
+products are checked one image power at a time. The unsplit two-monomial decision
+was killed at 6,473,084 KiB. The final materialized-product run completed in
+261.89 s at 3,501,512 KiB, following previously compiled initial intervals.
+This time excludes those preceding stages. Every original guard and the published
+coefficient comparison are included. The isolated import gave:
+  'QS.M155Alt3FiniteSeriesW11Accept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+The production module uses the common chart prefix table in canonical job 32616742.
+The local route is reproducible with cluster/small_alt3.py (W11).
