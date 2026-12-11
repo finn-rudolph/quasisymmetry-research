@@ -1,3 +1,5 @@
-STATUS 18:56 | now: raw-row dictionary | since last: located four checked division certificates and two field pivots | next: evaluate them over arbitrary complex extension fields
+STATUS 19:53 | now: final project audit | since last: raw row dictionary and slope_trace_face proved; mixed face reduced to W30Division | next: MEMORY: CLUSTER CHECK ceaabbd, QS.Proofs.FrenetW30Check (swarm/X124/W30Division.lean)
 
-The four row certificates are in QS/Proofs/ChartRow*Division. Their checker is polymorphic. The existing application specializes to complex points. The field pivot checks in ChartFieldCertificates also have polymorphic semantics. Work in the arbitrary field used by K2 and K4.
+The shared six-row dictionary is in QS/Lib/FrenetRows. The differential jet expansion through order six and the two-variable Laurent chart split are reusable. RegularSlope now depends on one closed Boolean check. Python multiplies out its integer identity exactly. The standalone Lean kernel replay on the 3 GB share returned exit 3, after the Lean process was killed with exit 137. The memory requirement beyond this share is unmeasured. Run the module in the lane directory with lake lean after building its imports. It imports no local admissions.
+
+The residue proofs allow the whole chart ν(tz²) < 0, including ν(tz) = 0. The four frozen statements and the ten named obligations outside the supercritical chart carry their original statements. No mathematical GAP found. See result.md for the handoff.
