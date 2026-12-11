@@ -87,10 +87,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Running
 
-- **11 Dec 09:30: the Codex account hit its usage limit ("try again at Dec 17th, 2026 2:01 PM").** X135, X136, X138,
+- 11 Dec 09:30: the Codex account hit its usage limit ("try again at Dec 17th, 2026 2:01 PM"). X135, X136, X138,
   X139 stopped at once (rc 1, `usage_limit_exceeded` in `swarm/.state/codex_<ID>.jsonl`), without result.md; their
-  worktrees keep committed (pushed) and uncommitted work. No Astra lane can start before then. Asked the user: wait,
-  buy credits, or continue on Claude (the standing decision says all lanes run on Astra).
+  worktrees kept their work. The user reset the limit (10:46): all four resumed on their threads
+  (`CODEX_THREAD`, `CODEX_RESUME_MSG`), limits 13:16 (X135, X136, X138) and 14:16 (X139). Watch the Codex usage.
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`), from 11 Dec
   07:55, 4 h, 3 GB each (12.8 GB available; importing a certificate family takes about 2.5 GB): X135 `CurveNoPoleI`
   (cores 0-3), X136 `CurveNoPoleII` (4-7), X137 `CurveNoPoleIII` (PROVED, MERGED 84340c8 at 08:55), X139 (cores 8-11, from 09:05: `no_threefold_over_position_surface`, then `lineFactor_*`), X138 `NineRowsGenericFibre` with E1b first
