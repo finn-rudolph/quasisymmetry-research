@@ -1,0 +1,19 @@
+cluster_out.py copy of job 32602112 (request X118/full_check5), 12-11 06:49 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32602112|X118-full_check5|mit_preemptable|CANCELLED by <uid>|0:0|05:42:55|08:00:00|2026-12-11T01:06:14|2026-12-11T06:49:09|0|node5003|32|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X118/full_check5/slurm-%j.out
+32602112.batch|batch||CANCELLED|0:0|05:42:55||2026-12-11T01:06:14|2026-12-11T06:49:09||node5003|32||||
+32602112.extern|extern||CANCELLED|0:0|05:42:55||2026-12-11T01:06:14|2026-12-11T06:49:09||node5003|32||||
+32602112.0|bash||COMPLETED|0:0|00:00:01||2026-12-11T01:17:28|2026-12-11T01:17:29||node5003|32||4996K||
+32602112.1|bash||COMPLETED|0:0|00:00:02||2026-12-11T01:47:29|2026-12-11T01:47:31||node5003|32||2688K||
+32602112.2|bash||COMPLETED|0:0|00:00:00||2026-12-11T02:17:28|2026-12-11T02:17:28||node5003|32||2888K||
+32602112.3|bash||COMPLETED|0:0|00:00:00||2026-12-11T02:57:57|2026-12-11T02:57:57||node5003|32||3576K||
+
+== Slurm log slurm-32602112.out (1096 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X118/full_check5/slurm-32602112.out
+host node5003 job 32602112 restart 0 start 2026-12-11T01:06:18-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X118/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X118 commit $(git rev-parse HEAD) (expected 4a48d78)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=10; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit check.sh $r"; grep -E "^(✖|error)" .lake/check/build.log | head -400; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node5003: 32 CPUs are second threads of a core already in the allocation: workers beyond 32 share cores (sbatch --hint=nomultithread asks for whole cores)
+X118 commit 4a48d780ebe0b1c9c9937e1a8cfef91c834414bf (expected 4a48d78)
+[2026-12-11T06:49:09.773] error: *** JOB 32602112 ON node5003 CANCELLED AT 2026-12-11T06:49:09 DUE to SIGNAL Terminated ***
+

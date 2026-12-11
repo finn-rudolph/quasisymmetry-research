@@ -1,0 +1,455 @@
+cluster_out.py copy of job 32623163 (request X134/whole_project), 12-11 06:49 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32623163|X134-whole_project3|mit_preemptable|COMPLETED|0:0|00:04:35|02:00:00|2026-12-11T06:22:32|2026-12-11T06:27:07|0|node1621|16|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/whole_project/slurm-%j.out
+32623163.batch|batch||COMPLETED|0:0|00:04:35||2026-12-11T06:22:32|2026-12-11T06:27:07||node1621|16||7828336K||
+32623163.extern|extern||COMPLETED|0:0|00:04:35||2026-12-11T06:22:32|2026-12-11T06:27:07||node1621|16||||
+
+== Slurm log slurm-32623163.out (27014 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/whole_project/slurm-32623163.out
+host node1621 job 32623163 restart 0 start 2026-12-11T06:22:34-05:00 checkout ea32b8da5: cd ~/orcd/scratch/orch/lean_X134f/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected b4dd6b8), check.py $(git diff --cached --stat | tail -1)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit check.sh $r"; cp .lake/check/build.log ../../out/X134/whole_project/build_$SLURM_JOB_ID.log; grep -E "^(✖|error)" .lake/check/build.log | head -200; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1621: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit b4dd6b8e745f60ff0b6f0645d67e9662f918d577 (expected b4dd6b8), check.py  1 file changed, 3 insertions(+), 2 deletions(-)
+== lean/check.sh in lean_X134f/lean
+
+== 1. register and hashes
+  2431 rows, 865 frozen; 4922 project files
+
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 10
+    QS/Lib/CollisionLineFactors.lean:21
+    QS/Lib/CollisionLineFactors.lean:36
+    QS/Proofs/CurveNoPoleI.lean:5
+    QS/Proofs/CurveNoPoleII.lean:5
+    QS/Proofs/CurveNoPoleIII.lean:5
+    QS/Proofs/GenuineRows.lean:9
+    QS/Proofs/Multipoles.lean:9
+    QS/Proofs/NineRowsGenericFibre.lean:5
+    QS/Proofs/QuadrupoleIsC2.lean:9
+    QS/Proofs/ThreefoldDominance.lean:13
+
+== 4. axioms (every declaration outside QS/Tests/)
+  93617 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+
+== status of the statements (X.proof)
+  QS.Bridge.proof                          frozen   proved
+  QS.BridgeOfHierarchy.proof               frozen   proved
+  QS.Bridge_witness.proof                  frozen   proved
+  QS.Bridge_witness_axis.proof             frozen   proved
+  QS.CertA1.proof                          frozen   proved
+  QS.CertA2.proof                          frozen   proved
+  QS.CertA3.proof                          frozen   proved
+  QS.CertA4.proof                          frozen   proved
+  QS.CertBranchRankSound.proof             frozen   proved
+  QS.CertBranchRank_witness.proof          frozen   proved
+  QS.CertBranchSound.proof                 frozen   proved
+  QS.CertBranch_witness_controls.proof     frozen   proved
+  QS.CertBranch_witness_identity.proof     frozen   proved
+  QS.CertBranch_witness_point.proof        frozen   proved
+  QS.CertBranch_witness_steps.proof        frozen   proved
+  QS.CertBranch_witness_unit.proof         frozen   proved
+  QS.CertCoprimeSound.proof                frozen   proved
+  QS.CertCoprime_witness_accept.proof      frozen   proved
+  QS.CertCoprime_witness_control.proof     frozen   proved
+  QS.CertCurveCoeffSound.proof             frozen   proved
+  QS.CertDerivSound.proof                  frozen   proved
+  QS.CertDeriv_witness_accept.proof        frozen   proved
+  QS.CertDeriv_witness_carry.proof         frozen   proved
+  QS.CertDeriv_witness_chart.proof         frozen   proved
+  QS.CertDeriv_witness_control.proof       frozen   proved
+  QS.CertDeriv_witness_repeat.proof        frozen   proved
+  QS.CertDetSound.proof                    frozen   proved
+  QS.CertDet_witness_accept.proof          frozen   proved
+  QS.CertDet_witness_control.proof         frozen   proved
+  QS.CertLowDegreeIrredSound.proof         frozen   proved
+  QS.CertLowDegreeIrred_witness.proof      frozen   proved
+  QS.CertMinorSound.proof                  frozen   proved
+  QS.CertMinor_witness_accept.proof        frozen   proved
+  QS.CertMinor_witness_control.proof       frozen   proved
+  QS.CertPlace_witness_clearing.proof      frozen   proved
+  QS.CertPlace_witness_curve.proof         frozen   proved
+  QS.CertPlace_witness_regular.proof       frozen   proved
+  QS.CertPlace_witness_static.proof        frozen   proved
+  QS.CertRegularCoeffSound.proof           frozen   proved
+  QS.CertResultantSound.proof              frozen   proved
+  QS.CertResultant_witness_accept.proof    frozen   proved
+  QS.CertResultant_witness_const.proof     frozen   proved
+  QS.CertResultant_witness_control.proof   frozen   proved
+  QS.CertSumSound.proof                    frozen   proved
+  QS.CertSum_witness_accept.proof          frozen   proved
+  QS.CertSum_witness_carry.proof           frozen   proved
+  QS.CertSum_witness_control.proof         frozen   proved
+  QS.CertSum_witness_ctl_carry.proof       frozen   proved
+  QS.CertTableSound.proof                  frozen   proved
+  QS.CertTable_witness_accept.proof        frozen   proved
+  QS.CertTable_witness_borrow.proof        frozen   proved
+  QS.CertTable_witness_chart.proof         frozen   proved
+  QS.CertTable_witness_control.proof       frozen   proved
+  QS.CertTwistClearSound.proof             frozen   proved
+  QS.CertWeightedBlocksSound.proof         frozen   proved
+  QS.CertWeightedSound.proof               frozen   proved
+  QS.ChartIdentities.proof                 frozen   proved
+  QS.CollisionBoundaryOrders.proof         frozen   sorry: QS.TStar.Grading.lineFactor_axis, QS.TStar.Grading.lineFactor_coefficients
+  QS.CollisionFirstLayer.proof             frozen   proved
+  QS.CollisionProfiles_witness.proof       frozen   proved
+  QS.ConstCurvAlgebraic.proof              frozen   proved
+  QS.ConstCurvNoPole.proof                 frozen   proved
+  QS.CurveNoPoleI.proof                    frozen   sorry: QS.CurveNoPoleI
+  QS.CurveNoPoleII.proof                   frozen   sorry: QS.CurveNoPoleII
+  QS.CurveNoPoleIII.proof                  frozen   sorry: QS.CurveNoPoleIII
+  QS.CurvePoleCells.proof                  frozen   proved
+  QS.EightRowsAreFour.proof                frozen   proved
+  QS.GenuineRows.proof                     frozen   sorry: QS.GenuineRows
+  QS.GenuineRows_witness.proof             frozen   proved
+  QS.GenuineRows_witness_levels.proof      frozen   proved
+  QS.GermCellII.proof                      frozen   proved
+  QS.GermPoleCells.proof                   no row   proved
+  QS.GermTypeIIFirst.proof                 frozen   proved
+  QS.Hierarchy.proof                       frozen   proved
+  QS.IsGerm_witness.proof                  frozen   proved
+  QS.Level2.proof                          frozen   proved
+  QS.Level2OfLevels.proof                  frozen   proved
+  QS.Level2_witness.proof                  frozen   proved
+  QS.LevelTwo.proof                        frozen   proved
+  QS.M152CurveIiAlt2Closings.proof         frozen   proved
+  QS.M152CurveIiAlt2SeriesDaAccept.proof   frozen   proved
+  QS.M152CurveIiAlt2SeriesDeAccept.proof   frozen   proved
+  QS.M152CurveIiAlt2SeriesDvAccept.proof   frozen   proved
+  QS.M152CurveIiAlt2SeriesFieldCAccept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesFieldDAccept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesFieldTAccept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesFieldUAccept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR0XiAccept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR1W12Accept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR2W21Accept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR3H04Accept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR4H13Accept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR5H22Accept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR6H31Accept.proof frozen   proved
+  QS.M152CurveIiAlt2SeriesR7H40Accept.proof frozen   proved
+  QS.M152CurveIiFullClosings.proof         frozen   proved
+  QS.M152CurveIiFullSeriesDaAccept.proof   frozen   proved
+  QS.M152CurveIiFullSeriesDeAccept.proof   frozen   proved
+  QS.M152CurveIiFullSeriesDvAccept.proof   frozen   proved
+  QS.M152CurveIiFullSeriesFieldCAccept.proof frozen   proved
+  QS.M152CurveIiFullSeriesFieldDAccept.proof frozen   proved
+  QS.M152CurveIiFullSeriesFieldTAccept.proof frozen   proved
+  QS.M152CurveIiFullSeriesFieldUAccept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR0XiAccept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR1W12Accept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR2W21Accept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR3H04Accept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR4H13Accept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR5H22Accept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR6H31Accept.proof frozen   proved
+  QS.M152CurveIiFullSeriesR7H40Accept.proof frozen   proved
+  QS.M152DivideRUY3PY34Accept.proof        frozen   proved
+  QS.M152DivideRUY3PY45Accept.proof        frozen   proved
+  QS.M152DregA5f03b8fFirstClosings.proof   frozen   proved
+  QS.M152ElimRUY3PY34Accept.proof          frozen   proved
+  QS.M152ElimRUY3PY45Accept.proof          frozen   proved
+  QS.M152ElimRUzY34Accept.proof            frozen   proved
+  QS.M152ElimRUzY3PAccept.proof            frozen   proved
+  QS.M152ElimRUzY45Accept.proof            frozen   proved
+  QS.M152ElimRVY34Accept.proof             frozen   proved
+  QS.M152ElimRVY3PAccept.proof             frozen   proved
+  QS.M152ElimRVY45Accept.proof             frozen   proved
+  QS.M152ElimRVzY34Accept.proof            frozen   proved
+  QS.M152ElimRVzY3PAccept.proof            frozen   proved
+  QS.M152ElimRVzY45Accept.proof            frozen   proved
+  QS.M152ElimY45Accept.proof               frozen   proved
+  QS.M152ElimgStep0Accept.proof            frozen   proved
+  QS.M152ElimgStep1Accept.proof            frozen   proved
+  QS.M152ElimgStep2Accept.proof            frozen   proved
+  QS.M152Elimr0Accept.proof                frozen   proved
+  QS.M152Elimr1Accept.proof                frozen   proved
+  QS.M152StaticM14664ScalingClosings.proof frozen   proved
+  QS.M152StaticM14664ScalingReductionAccept.proof frozen   proved
+  QS.M152StaticM14664ScalingWeights.proof  frozen   proved
+  QS.M152StaticM148Prop2Closings.proof     frozen   proved
+  QS.M152StaticM148Prop2ReductionAccept.proof frozen   proved
+  QS.M152StaticM148Prop2Weights.proof      frozen   proved
+  QS.M152StaticM148Prop3Side1W1Closings.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W1ReductionAccept.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W1Weights.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W2Closings.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W2ReductionAccept.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W2Weights.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W3Closings.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W3ReductionAccept.proof frozen   proved
+  QS.M152StaticM148Prop3Side1W3Weights.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W1Closings.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W1ReductionAccept.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W1Weights.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W2Closings.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W2ReductionAccept.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W2Weights.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W3Closings.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W3ReductionAccept.proof frozen   proved
+  QS.M152StaticM148Prop3Side2W3Weights.proof frozen   proved
+  QS.M155Alt1R1FiniteClosings.proof        frozen   proved
+  QS.M155Alt1R1FiniteDivisionsAccept.proof frozen   proved
+  QS.M155Alt1R1FiniteLinearAccept.proof    frozen   proved
+  QS.M155Alt1R1FinitePivotsAccept.proof    frozen   proved
+  QS.M155Alt1R1FiniteReductionsAccept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesC3Accept.proof  frozen   proved
+  QS.M155Alt1R1FiniteSeriesCvAccept.proof  frozen   proved
+  QS.M155Alt1R1FiniteSeriesDaAccept.proof  frozen   proved
+  QS.M155Alt1R1FiniteSeriesFieldTAccept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR0XiAccept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR1W12Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR2W21Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR3H04Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR4H13Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR5H22Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR6H31Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesR7H40Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSeriesW11Accept.proof frozen   proved
+  QS.M155Alt1R1FiniteSplitsAccept.proof    frozen   proved
+  QS.M155Alt1R1FirstExponentClosings.proof frozen   proved
+  QS.M155Alt1R2FiniteClosings.proof        frozen   proved
+  QS.M155Alt1R2FiniteSeriesC3Accept.proof  frozen   proved
+  QS.M155Alt1R2FiniteSeriesCvAccept.proof  frozen   proved
+  QS.M155Alt1R2FiniteSeriesDaAccept.proof  frozen   proved
+  QS.M155Alt1R2FiniteSeriesFieldTAccept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR0XiAccept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR1W12Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR2W21Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR3H04Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR4H13Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR5H22Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR6H31Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesR7H40Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteSeriesW11Accept.proof frozen   proved
+  QS.M155Alt1R2FiniteTreeAccept.proof      frozen   proved
+  QS.M155Alt1R2FirstExponentClosings.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1Closings.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesC3Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesCvAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesDaAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesFieldTAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR0XiAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR1W12Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR2W21Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR3H04Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR4H13Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR5H22Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR6H31Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesR7H40Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1SeriesW11Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0m1TreeAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1Closings.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesC3Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesCvAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesDaAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesFieldTAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR1W12Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR2W21Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR3H04Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR4H13Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR5H22Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR6H31Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesR7H40Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesW11Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW0p1TreeAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1Closings.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesC3Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesCvAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesDaAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesFieldTAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR0XiAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR1W12Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR2W21Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR4H13Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR5H22Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR6H31Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesR7H40Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1SeriesW11Accept.proof frozen   proved
+  QS.M155Alt1R2SqrtFiniteW2ne1TreeAccept.proof frozen   proved
+  QS.M155Alt1R2SqrtFirstExponentClosings.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteClosings.proof   frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesC3Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesCvAccept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesDaAccept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesFieldTAccept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR0XiAccept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR1W12Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR2W21Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR3H04Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR4H13Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR5H22Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR6H31Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesR7H40Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteSeriesW11Accept.proof frozen   proved
+  QS.M155Alt1R43SqrtFiniteTreeAccept.proof frozen   proved
+  QS.M155Alt1R43SqrtFirstExponentClosings.proof frozen   proved
+  QS.M155Alt3FiniteClosings.proof          frozen   proved
+  QS.M155Alt3FiniteSeriesC3Accept.proof    frozen   proved
+  QS.M155Alt3FiniteSeriesCvAccept.proof    frozen   proved
+  QS.M155Alt3FiniteSeriesDaAccept.proof    frozen   proved
+  QS.M155Alt3FiniteSeriesFieldTAccept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesR0XiAccept.proof  frozen   proved
+  QS.M155Alt3FiniteSeriesR1W12Accept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesR2W21Accept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesR3H04Accept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesR4H13Accept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesR5H22Accept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesR6H31Accept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesR7H40Accept.proof frozen   proved
+  QS.M155Alt3FiniteSeriesW11Accept.proof   frozen   proved
+  QS.M155Alt3FiniteTreeAccept.proof        frozen   proved
+  QS.M155Alt3FirstExponentClosings.proof   frozen   proved
+  QS.M155ClearingC3Accept.proof            frozen   proved
+  QS.M155ClearingCvAccept.proof            frozen   proved
+  QS.M155ClearingDaAccept.proof            frozen   proved
+  QS.M155ClearingFieldCAccept.proof        frozen   proved
+  QS.M155ClearingFieldDAccept.proof        frozen   proved
+  QS.M155ClearingR0XiAccept.proof          frozen   proved
+  QS.M155ClearingR1W12Accept.proof         frozen   proved
+  QS.M155ClearingR2W21Accept.proof         frozen   proved
+  QS.M155ClearingR3H04Accept.proof         frozen   proved
+  QS.M155ClearingR4H13Accept.proof         frozen   proved
+  QS.M155ClearingR5H22Accept.proof         frozen   proved
+  QS.M155ClearingR6H31Accept.proof         frozen   proved
+  QS.M155ClearingR7H40Accept.proof         frozen   proved
+  QS.M155ClearingW11Accept.proof           frozen   proved
+  QS.M155ElimG1Accept.proof                frozen   proved
+  QS.M155ElimG2Accept.proof                frozen   proved
+  QS.M155ElimGdStep0Accept.proof           frozen   proved
+  QS.M155ElimHAccept.proof                 frozen   proved
+  QS.M155ElimK1Accept.proof                frozen   proved
+  QS.M155ElimK2Accept.proof                frozen   proved
+  QS.M155ElimUAccept.proof                 frozen   proved
+  QS.M155ElimVAccept.proof                 frozen   proved
+  QS.M155ElimY0Accept.proof                frozen   proved
+  QS.M155ElimY3Accept.proof                frozen   proved
+  QS.M155ElimZ03Accept.proof               frozen   proved
+  QS.M164A30RemainderAccept.proof          frozen   proved
+  QS.M164ConicRowsAccept.proof             frozen   proved
+  QS.M164EliminantGCDAccept.proof          frozen   proved
+  QS.M164LineDivisionAccept.proof          frozen   proved
+  QS.M164LineGCDAccept.proof               frozen   proved
+  QS.M164NormsAccept.proof                 frozen   proved
+  QS.M164Q30AtFiveAccept.proof             frozen   proved
+  QS.M164Q41AtFiveAccept.proof             frozen   proved
+  QS.M164RAAccept.proof                    frozen   proved
+  QS.M164RAAtFiveAccept.proof              frozen   proved
+  QS.M164RBAccept.proof                    frozen   proved
+  QS.M164RBAtFiveAccept.proof              frozen   proved
+  QS.M164RowDivisionAccept.proof           frozen   proved
+  QS.Multipoles.proof                      frozen   sorry: QS.Multipoles
+  QS.N.proof                               frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.NineRowsGenericFibre, QS.no_threefold_over_position_surface
+  QS.NOfInputs.proof                       frozen   proved
+  QS.NOfInputsOfTopInputs.proof            frozen   proved
+  QS.NZeroC1Row0Accept.proof               frozen   proved
+  QS.NZeroC1Row1Accept.proof               frozen   proved
+  QS.NZeroC1Row2Accept.proof               frozen   proved
+  QS.NZeroC1Row3Accept.proof               frozen   proved
+  QS.NZeroC1Row4Accept.proof               frozen   proved
+  QS.NZeroC1Row5Accept.proof               frozen   proved
+  QS.NZeroC1Row6Accept.proof               frozen   proved
+  QS.NZeroC1Row7Accept.proof               frozen   proved
+  QS.NZeroC1Row8Accept.proof               frozen   proved
+  QS.NZeroC2Corrections123Accept.proof     frozen   proved
+  QS.NZeroC2Corrections135Accept.proof     frozen   proved
+  QS.NZeroC2LiftsAccept.proof              frozen   proved
+  QS.NZeroC3D123N161Accept.proof           frozen   proved
+  QS.NZeroC3D123N203Accept.proof           frozen   proved
+  QS.NZeroC3D123N560Accept.proof           frozen   proved
+  QS.NZeroC3D135N161Accept.proof           frozen   proved
+  QS.NZeroC3D135N203Accept.proof           frozen   proved
+  QS.NZeroC3D135N560Accept.proof           frozen   proved
+  QS.NZeroC7AxisAccept.proof               frozen   proved
+  QS.NZeroC8Res123Accept.proof             frozen   proved
+  QS.NZeroVertex123Accept.proof            frozen   proved
+  QS.NZeroVertex135Accept.proof            frozen   proved
+  QS.N_witness_elliptic.proof              frozen   proved
+  QS.N_witness_elliptic_vacuum.proof       frozen   proved
+  QS.N_witness_pair.proof                  frozen   proved
+  QS.NineRowsGenericFibre.proof            frozen   sorry: QS.NineRowsGenericFibre
+  QS.NoLogPoleTX.proof                     frozen   proved
+  QS.NoSurface.proof                       frozen   proved
+  QS.NoSurfaceAlgCentre.proof              frozen   proved
+  QS.NoSurfaceOfLeaves.proof               frozen   proved
+  QS.NoTransversalTX.proof                 frozen   proved
+  QS.OneSlopeSurface.proof                 frozen   proved
+  QS.PlaceCurve.proof                      frozen   proved
+  QS.PlaceCurve_witness.proof              frozen   proved
+  QS.PlaceGraded.proof                     frozen   proved
+  QS.PlaceInduced.proof                    frozen   proved
+  QS.PlaceLeading.proof                    frozen   proved
+  QS.PlaceLeaf.proof                       frozen   proved
+  QS.PlaceLeaf_witness.proof               frozen   proved
+  QS.PlaceLemma_witness.proof              frozen   proved
+  QS.PlaceLemma_witness_regular.proof      frozen   proved
+  QS.PlaceLemma_witness_transversal.proof  frozen   proved
+  QS.PlaceRamified.proof                   frozen   proved
+  QS.PlaceRegular.proof                    frozen   proved
+  QS.PlaceShift.proof                      frozen   proved
+  QS.PlaceShiftTX.proof                    frozen   proved
+  QS.PlaceStatic.proof                     frozen   proved
+  QS.PlaceTaylor.proof                     frozen   proved
+  QS.PlaceTwisted.proof                    frozen   proved
+  QS.ProfileRelation.proof                 frozen   proved
+  QS.QZero.proof                           frozen   proved
+  QS.QZeroJets.proof                       frozen   proved
+  QS.QZeroOfHierarchy.proof                frozen   proved
+  QS.QZero_witness.proof                   frozen   proved
+  QS.QZero_witness_axis.proof              frozen   proved
+  QS.QuadrupoleIsC2.proof                  frozen   sorry: QS.QuadrupoleIsC2
+  QS.RadialDepths.proof                    frozen   proved
+  QS.RegularBoundedCentre.proof            frozen   proved
+  QS.RegularSlope.proof                    frozen   proved
+  QS.RegularSubwall.proof                  frozen   proved
+  QS.RegularWallMoving.proof               frozen   proved
+  QS.TConstCurv.proof                      frozen   proved
+  QS.TConstCurvOfLeaves.proof              frozen   proved
+  QS.TCore.proof                           frozen   sorry: QS.NineRowsGenericFibre, QS.no_threefold_over_position_surface
+  QS.TCoreOfParts.proof                    frozen   proved
+  QS.TCurve.proof                          frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII
+  QS.TCurveOfLeaves.proof                  frozen   proved
+  QS.TParts_witness_moving.proof           frozen   proved
+  QS.TParts_witness_stationary.proof       frozen   proved
+  QS.TStar4.proof                          frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.NineRowsGenericFibre, QS.no_threefold_over_position_surface
+  QS.TStar4OfParts.proof                   frozen   proved
+  QS.TStar4Proper.proof                    frozen   proved
+  QS.TStar4RowsOnly.proof                  frozen   proved
+  QS.ThreefoldDimension.proof              frozen   sorry: QS.NineRowsGenericFibre
+  QS.ThreefoldDominance.proof              frozen   sorry: QS.no_threefold_over_position_surface
+  QS.TopInputs.proof                       frozen   proved
+  QS.VelocityBoundary.proof                frozen   proved
+
+== result
+  PASS
+	Command being timed: "./check.sh"
+	User time (seconds): 141.36
+	System time (seconds): 21.25
+	Percent of CPU this job got: 62%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:18.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7484016
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 97316
+	Minor (reclaiming a frame) page faults: 449272
+	Voluntary context switches: 929661
+	Involuntary context switches: 2212
+	Swaps: 0
+	File system inputs: 13146344
+	File system outputs: 31672
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit check.sh 0
+rc=0 end 2026-12-11T06:27:07-05:00
+
