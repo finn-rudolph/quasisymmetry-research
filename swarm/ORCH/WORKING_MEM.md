@@ -107,11 +107,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   otherwise read the status lines about hourly.
 - Next (standing go, now that D1 is merged): K2b part two (`CurveNoPoleI`-`III`), N = 0 (`NineRowsGenericFibre`), X112's
   three D1 lemmas (`no_threefold_over_position_surface`, `lineFactor_coefficients`, `lineFactor_axis`). `QS.N` rests on
-  `CurveNoPoleI`, `II`, `NineRowsGenericFibre`, `no_threefold_over_position_surface` (11 Dec 08:55).
+  `CurveNoPoleII`, `NineRowsGenericFibre`, `no_threefold_over_position_surface` (11 Dec 11:40).
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: none running. X135/check 32640682 PASS at 0daf922: at the merge copy `CurveNoPoleI*` from `lean_X135b` (if unchanged). Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
+- Cluster: 32643526 (X138/branch at 4f832ea in `lean_X138`). X135 merged 5f16d91 with its cluster modules. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
   `CurveNoPoleIIICheck*` modules' lib and ir files into X137's worktree, write X137's INBOX). Lane cluster worktrees:
   `git worktree add --detach ../lean_<ID> <commit>`, packages linked, `.lake/config` copied, the build a hard-linked
   copy `cp -al ../../lean_X134f/lean/.lake/build` (24 s, no new files for the file-count limit); a job first checks
