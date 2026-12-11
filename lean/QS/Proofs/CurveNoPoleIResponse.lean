@@ -51,10 +51,10 @@ theorem mon_dual (x : ℕ → ℂ) (z : ℕ → Pair) (n m : ℕ) (hm : m < 256^
     (mon z n m).dual x = mono (fun j => (z j).dual x) m := by
   induction n generalizing m z with
   | zero => have : m = 0 := by simpa using hm
-            subst m; rw [mono_zero]; rfl
+            subst m; simp [mon,mono_zero,Pair.dual,Pair.constant,Expr.value]; rfl
   | succ n ih =>
     by_cases h0 : m = 0
-    · subst m; rw [mono_zero]; rfl
+    · subst m; simp [mon,mono_zero,Pair.dual,Pair.constant,Expr.value]; rfl
     have hdiv := (Nat.div_lt_iff_lt_mul (by decide : 0<256)).mpr (show m < 256^n*256 by simpa [pow_succ] using hm)
     rw [Expr.mono_uncons,mon,if_neg h0]
     split
@@ -68,14 +68,13 @@ def poly (z : ℕ → Pair) : CPoly → Pair
 theorem poly_dual (x : ℕ → ℂ) (z : ℕ → Pair) (p : CPoly) (hp : p.all (fun t => t.2 < 256^43) = true) :
     (poly z p).dual x = eval (fun j => (z j).dual x) p := by
   induction p with
-  | nil => rfl
+  | nil => simp [poly,Pair.dual,Pair.constant,Expr.value]; rfl
   | cons t ts ih =>
     obtain ⟨c,m⟩ := t
     obtain ⟨ht,hp⟩ := Bool.and_eq_true_iff.mp hp
     rw [poly,Pair.dual_plus,Pair.dual_times,mon_dual _ _ _ _ (of_decide_eq_true ht),ih hp,eval_cons]
     congr 2
-    change tangentPair (↑(↑c : ℚ) : ℂ) (0:ℂ) = _
-    push_cast
+    simp only [Pair.dual,Pair.constant,Expr.value,Rat.cast_intCast,Rat.cast_zero]
     exact (map_intCast (TrivSqZeroExt.inlAlgHom ℂ ℂ ℂ) c)
 
 def jets (ch : FiniteChart) (i : ℕ) : Pair :=
@@ -96,7 +95,7 @@ def equalScaled (p : Expr) (a : ℕ) (q : Expr) (b : ℕ) : Bool :=
 theorem equalScaled_spec (x : ℕ → ℂ) {p q : Expr} {a b : ℕ} (h : equalScaled p a q b = true) :
     p.value x*a = q.value x*b := by
   have H := Expr.value_zero_of_check x (B := 0) (by simp [mono_zero]) _ h
-  simpa [Expr.value,← sub_eq_add_neg] using H
+  exact sub_eq_zero.mp (by simpa [Expr.value,← sub_eq_add_neg] using H)
 
 def check (ch : FiniteChart) (f : CPoly) (fd : ℕ) (r : Indicial.Row) : Bool :=
   let u := poly (jets ch) f
@@ -125,7 +124,8 @@ theorem spec {ch : FiniteChart} {f : CPoly} {fd : ℕ} {r : Indicial.Row} (x : �
       change u.base.value x*_ = _ at ee
       rw [base,zero_mul,raw _ hr0] at ee
       exact (mul_eq_zero.mp ee.symm).resolve_right hn
-  · have gr (i : Fin 3) := List.all_eq_true.mp hrg i.val (List.mem_range.mpr i.isLt)
+  · have gr (i : Fin 3) : (r.grad i).all (fun t => t.2 < 256^43) = true := by
+      simpa [Nat.mod_eq_of_lt i.isLt] using List.all_eq_true.mp hrg i.val (List.mem_range.mpr i.isLt)
     rcases ht with h | h
     · have z (i : Fin 3) := List.isEmpty_iff.mp (List.all_eq_true.mp h i.val (List.mem_range.mpr i.isLt))
       simp [show r.grad 0 = [] from z 0,show r.grad 1 = [] from z 1,show r.grad 2 = [] from z 2]

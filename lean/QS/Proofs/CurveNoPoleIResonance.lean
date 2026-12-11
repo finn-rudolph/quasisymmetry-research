@@ -15,7 +15,7 @@ theorem tick_pos (ch : FiniteChart) {m : ℕ} (hm : 0 < m) : 0 < tick ch m := by
   unfold tick
   split <;> omega
 
-def exponent (ch : FiniteChart) (m d : ℕ) : ℚ := d / (tick ch m : ℚ)
+@[expose] def exponent (ch : FiniteChart) (m d : ℕ) : ℚ := d / (tick ch m : ℚ)
 
 private theorem exponent_pos {ch m d} (hm : 0 < m) (hd : d ∉ allowed ch m) :
     0 < exponent ch m d := by

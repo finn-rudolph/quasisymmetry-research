@@ -38,7 +38,7 @@ theorem clearings_spec : ∀ c ∈ clearings, checkClearing c = true ∧ c.arity
     ⟨M155ClearingW11Accept.proof,rfl⟩,
     ⟨M155ClearingDaAccept.proof,rfl⟩,by simp⟩
 
-private theorem bounds {c : Clearing} (hc : checkClearing c = true) :
+theorem clearingBounds {c : Clearing} (hc : checkClearing c = true) :
     (∀ t ∈ c.result.num, t.2 < 256^c.arity) ∧
     (∀ t ∈ c.result.num, ∀ i : ℕ, 4 ≤ i → i < 10 → digit t.2 i = 0) := by
   simp only [checkClearing,Id.run] at hc
@@ -57,7 +57,7 @@ private theorem bounds {c : Clearing} (hc : checkClearing c = true) :
   apply hb t ht i
   interval_cases i <;> decide
 
-private theorem map_qeval {A B : Type*} [CommRing A] [Algebra ℚ A] [CommRing B] [Algebra ℚ B]
+theorem map_qeval {A B : Type*} [CommRing A] [Algebra ℚ A] [CommRing B] [Algebra ℚ B]
     (f : A →+* B) (x : ℕ → A) (p : Place.Poly) : f (p.qeval x) = p.qeval (f ∘ x) := by
   have hh : f.comp (algebraMap ℚ A) = algebraMap ℚ B := Subsingleton.elim _ _
   simp only [Place.Poly.qeval,map_mul,← RingHom.comp_apply,hh]
@@ -72,7 +72,7 @@ theorem Canonical.finiteSolution {ch k ψ V} (h : Canonical ch k ψ V)
   refine ⟨h.windows,h.speed_expr,?_,h.guards⟩
   intro c hc
   obtain ⟨ha,hn⟩ := clearings_spec c hc
-  obtain ⟨hm,hi⟩ := bounds ha
+  obtain ⟨hm,hi⟩ := clearingBounds ha
   let y := ψ.toRingHom ∘ clearingLetters k true
   unfold curveValue
   rw [chartPolynomial_value _ _ _ _ _ y c.result

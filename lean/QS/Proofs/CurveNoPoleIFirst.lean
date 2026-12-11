@@ -2,6 +2,8 @@ module
 
 public import QS.Proofs.CurveNoPoleIFirstData
 public import QS.Proofs.CurveNoPoleIResonance
+import QS.Proofs.CurveNoPoleIFaces
+import QS.Proofs.CurveNoPoleIResponseChecks
 public import QS.Proofs.CurveNoPoleIExponentR1
 public import QS.Proofs.CurveNoPoleIExponentR2
 public import QS.Proofs.CurveNoPoleIExponentS43
@@ -17,7 +19,9 @@ their formal leading coefficients and first variations at d both vanish. -/
 theorem first_equations {ch m k φ B} (h : Lifted ch m k φ B) (d : ℕ)
     (hd : d ∉ allowed ch m)
     (hs : ∀ j < d, j ∉ allowed ch m → ∀ i, (expanded ch m k φ i).coeff (j : ℤ) = 0) :
-    Realizes (forms ch) (firstLetters ch m k φ d) (amplitude ch m k φ d) := sorry
+    Realizes (forms ch) (firstLetters ch m k φ d) (amplitude ch m k φ d) := by
+  intro i
+  exact Response.spec (firstLetters ch m k φ d) (Response.checked ch i) (actual_faces h hd hs i)
 
 theorem Lifted.canonical {ch m k φ B} (h : Lifted ch m k φ B) : ∃ ψ V, Canonical ch k ψ V := by
   apply support_of_first h
