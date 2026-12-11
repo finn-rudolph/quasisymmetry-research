@@ -108,12 +108,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - The user (10 Dec night): while cluster jobs run, check every 30 min that all runs as intended (session cron job
   b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
-- Cluster: 32612371 (X134/whole_project: `check.sh` at 0840ed7 in the canonical cluster worktree `lean_X134f`, caches
-  of all X134 jobs and X118/full_check5 merged; copy its build back to X134's worktree; results to X134's INBOX);
-  32615043 (X134/alt3_finish at b79eada in `lean_X134e`). When whole_project ends: move `lean_X134f` to b79eada (or
-  X134's newest commit), sync in alt3_finish's files, run `check.sh` again (X134's README, alt3_finish). X134 jobs done: curve_de, curve_rows, finite_rows, sqrt_plus,
-  sqrt_minus PASS (the new route: 3-16 GB per process). Extra cluster worktrees `lean_X134`, `b`-`f`: remove with
-  cluster_rm.sh after X134's merge. Cluster repo `.git/gc.log` (auto-gc raced a worktree add) blocks auto-gc; harmless.
+- Cluster: 32616742 (X134/whole_project at b4dd6b8 in the canonical cluster worktree `lean_X134f`; copy its build back to
+  X134's worktree; results to X134's INBOX). The scratch quota (1 TB) filled at 03:55 (two X134 jobs failed with error
+  -122); 32 GB freed by deleting finished worktrees' caches. Find what else fills the quota (du of ~/orcd/scratch/orch
+  takes over 5 min) before submitting more large jobs. Left: `lean_X134e`, `lean_X134f` (and the emptied `lean_X134`,
+  `b`, `c`, `d`, `lean_X124b`): remove with cluster_rm.sh after X134's merge. Cluster repo `.git/gc.log` blocks auto-gc.
   Cluster: 32602112 (X118/full_check5 at 4a48d78, `LEAN_NUM_THREADS=10`, 32 cores, 320 GB, 8 h): expected FAIL; it gives
   the full list of failing acceptance proofs for X118's continuation (X134). full_check4 preempted, 24 side by side
   hit 320 GB. timeout_measure: De passes unlimited in 14:39 at 60 GB; R3H04 needs > 55 GB. full_check3 32583964 CANCELLED 23:35 (18
