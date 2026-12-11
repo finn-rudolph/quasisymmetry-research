@@ -1,4 +1,4 @@
-STATUS 07:57 | now: E1b and the two chart conclusions | since last: traced M165 and inventoried the existing bridges | next: kernel-check the frozen field components and descend radical membership to a position equation
+STATUS 08:16 | now: connect the normalized affine problem to the closed and generic fibres | since last: C1 rows, dilation, chart contraction and all six C3 rank consequences built | next: C3 source ties, branch jets and radial geometry
 
 Plan for NineRowsGenericFibre, following M165 Theorem 1.
 
@@ -9,3 +9,7 @@ Plan for NineRowsGenericFibre, following M165 Theorem 1.
 5. Record separately any formal obligations still open and the particular missing evidence. No circular use of ThreefoldDimension, TCore or N.
 
 No inbox file at the initial update. Source checks already available for the dilation weights and field evaluation will be preferred to re-expanding the universal rows.
+
+08:16. No inbox file. Kernel targets NineRowsGenericFibreChart, Field, Dilation, Scale, C1Rows, C3 and their new dependencies passed locally. C1Rows consumes all nine acceptance proofs and CertDerivSound after proving soundness for checkTableAtOne on the slice. Scale transports the radical by a covered-ring endomorphism. Chart gives a nonzero ordinary position polynomial in the original ideal. C3 bounds the dimension of the degree-10 monomial span by 21 and kills degree 10 and 11 hyperplane monomials in every algebra annihilating the stored inputs. Its proof uses the actual Macaulay columns, row entries and six acceptance proofs.
+
+Correction to the brief and initial inventory: X114 already stored all eight C5 certificates as CertBranchRank_witness, and CertBranchRankSound is proved. The remaining C5 tie is dehomogenization, rescaling and elimination of η to obtain the eight stored jets. C3 still needs the tie of the first nine full generators to the state slice of C1 and the primitive hyperplane restrictions. C2Corrections is the tie for the other five full generators. No defect found in M165’s mathematical argument.
