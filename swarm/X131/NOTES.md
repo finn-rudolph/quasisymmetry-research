@@ -1,0 +1,3 @@
+STATUS 21:04 | now: jet link | since last: located existing packed chart jets through order five | next: check the four cleared source rows at those jets
+
+Work order: first tie X128's polarized rows to the frozen generators. The already checked chart jets in ChartNormalizedJets give sparse numerators and known denominators for both polarizations through order five. Reuse them to check the cleared polynomials in the ordinary chart, then substitute the same sources into Euler jets and extract faces. This tests the referee's main risk before proceeding to the fan. The germ-to-curve bridge is available in X128's brief. X128's referee corrections govern the transfer and guards.
