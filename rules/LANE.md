@@ -65,8 +65,8 @@ fitting one into the workstation. Limits per job: 32 cores, 380 GB (nodes up to 
 
 ## End
 
-Stop when the problem is solved, every route you see is dead, your time limit is near, your context is nearly used
-up, or the orchestrator asks you to stop. A pause is not an end.
+Stop when the problem is solved, every route you see is dead, your time limit is near or the orchestrator asks you
+to stop. A pause is not an end.
 
 Write `swarm/<ID>/result.md`:
 - results, each with its evidence level and file;
