@@ -106,6 +106,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
+- The user (10 Dec night): while cluster jobs run, check every 30 min that all runs as intended (session cron job
+  b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
 - Cluster: 32595909 (X118/full_check4 at 4a48d78, `LEAN_NUM_THREADS=24`, 32 cores, 320 GB, 6 h): expected FAIL; it gives
   the full list of failing acceptance proofs for X118's continuation (X134). full_check3 32583964 CANCELLED 23:35 (18
   kernel deterministic timeouts; serial because of `LEAN_NUM_THREADS=1`). When each ends:
