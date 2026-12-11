@@ -39,8 +39,10 @@ def main():
     entry = (f"{key} Two expected supercritical coefficients in the Laurent chart | "
              f"`SW_CORES=8-11 swarm/sw run X124 lean/gen/regular_slope_chart.py`, "
              f"SHA-256 `{digest}` | light | draft X124 | |")
-    lines = [line for line in register.read_text().splitlines() if not line.startswith(key)]
-    register.write_text("\n".join(lines + [entry]) + "\n")
+    lines = [entry if line.startswith(key) else line for line in register.read_text().splitlines()]
+    if entry not in lines:
+        lines.append(entry)
+    register.write_text("\n".join(lines) + "\n")
     print(OUT.name, digest)
 
 

@@ -9,6 +9,8 @@ from pathlib import Path
 from fractions import Fraction as Q
 from collections import defaultdict
 from math import lcm
+from functools import reduce
+from operator import or_
 import chart_row_cert as c
 import certfmt
 from flint import fmpz_mpoly_ctx
@@ -54,11 +56,11 @@ rows = c.reader.cc.load_rows()
 
 
 def row(name):
-    if name != 'W30':
+    if name not in ('W30', 'W31'):
         return rows[name][0]
     mixed = defaultdict(int)
     for coeff, code in rows['W12'][0]:
-        mixed[code] += coeff
+        mixed[code] += coeff if name == 'W30' else -coeff
     for coeff, code in rows['W21'][0]:
         mixed[code + 256**4] += coeff
     return [(a, m) for m, a in mixed.items() if a]
@@ -92,9 +94,19 @@ def calc(name):
     return denominator, current, cofactors
 
 
+def check_carries(left, right):
+    """Check the digitwise OR bound used by the frozen checker."""
+    a, b = reduce(or_, left, 0), reduce(or_, right, 0)
+    while a and b:
+        assert (a % 256) + (b % 256) < 256
+        a //= 256
+        b //= 256
+
+
 def replay(name, target, denominator, shift, cofactors):
     """Multiply out the entire integral division identity, term by term."""
     raw_stride = 256**len(NAMES)
+    check_carries([shift], (raw_stride*m for _, m in row(name)))
     remaining = {raw_stride*m+shift: a*denominator for a,m in row(name)}
     for m, coeff in target.items():
         c.add(remaining, m, -coeff)
@@ -102,6 +114,7 @@ def replay(name, target, denominator, shift, cofactors):
         relation = {raw_stride*256**i+off: d}
         for m, coeff in packed(q).items():
             c.add(relation, m, -coeff)
+        check_carries((raw_stride*u+m+shift for u,m in cofactors[i]), relation)
         for (raw, chart), weight in cofactors[i].items():
             coeff = weight * denominator
             assert coeff.denominator == 1
@@ -129,8 +142,10 @@ def write_module(name, decls, imports, folder=OUT):
         digest = sha256(path.read_bytes()).hexdigest()
         key = f'| `QS/Data/{name}.lean` |'
         row = f'{key} Frenet expansion certificate coefficients | `SW_CORES=8-11 swarm/sw run X124 lean/gen/frenet_expansion.py`, SHA-256 `{digest}` | light | draft X124 | |'
-        lines = [line for line in REG.read_text().splitlines() if not line.startswith(key)]
-        REG.write_text('\n'.join(lines + [row]) + '\n')
+        lines = [row if line.startswith(key) else line for line in REG.read_text().splitlines()]
+        if row not in lines:
+            lines.append(row)
+        REG.write_text('\n'.join(lines) + '\n')
     return 'QS.Data.' + name
 
 
@@ -184,9 +199,10 @@ def division_data(name):
 
 
 if __name__ == '__main__':
-    for name,digest in {'JetRowsL34':'b76fb123596b917df53a2031e271eb6f6ece4d950d1003bf5d5da2620e8c4828',
+    for name,digest in {'JetRowsH04':'5b5660fc94574bb7c8521ae0d7424505c0b141d844db5a7f662ce780325a6987',
+                        'JetRowsL34':'b76fb123596b917df53a2031e271eb6f6ece4d950d1003bf5d5da2620e8c4828',
                         'JetRowsW5':'9fdf835177cc3b5d4bc50d84e7eba6bffa7526703c05752531084552c617d466'}.items():
         assert sha256((OUT/(name+'.lean')).read_bytes()).hexdigest() == digest
     jets_data()
-    for name in ('C3','W11','W30'):
+    for name in ('C3','W11','W30','W31','H03','H04'):
         division_data(name)
