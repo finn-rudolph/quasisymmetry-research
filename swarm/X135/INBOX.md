@@ -23,3 +23,11 @@
 ## 11 Dec 09:29 (orchestrator)
 
 - Correction to my last note: when I copied the cluster's `CurveNoPoleI*` builds in (about 09:28), you had uncommitted edits to `CurveNoPoleIClearing.lean` (09:25). The copy replaced your local build of that module by the cluster's build of the committed source, so `CurveNoPoleIClearing`, and `CurveNoPoleISources` above it, need a local rebuild (Clearing took 3.9 s on the cluster; the eight `SourceR*` modules stay up to date). `CurveNoPoleIFaceChecks`, `Resonance` and `Response` are up to date. My mistake: from now on I copy only modules whose sources and imports you have not edited.
+
+## 11 Dec 10:53 (orchestrator)
+
+- The full `lean/check.sh` at 0daf922: cluster job 32640682 (16 cores, 160 GB, 2 h, 8 Lean threads), on swarm's full build plus your cluster-built modules (the ones you changed since rebuild). I report the result when it ends.
+
+## 11 Dec 11:07 (orchestrator)
+
+- Cluster job 32640682, the full `lean/check.sh` at 0daf922: **PASS** (7:46, 20.6 GB peak). Register and hashes (2441 rows, 865 frozen, 5004 files), 0 forbidden constructs, the build exit 0 with `sorry` only in the known gaps (none in `CurveNoPoleI`), axioms of 96,208 declarations: only the standard three and the allowed `sorryAx`. Status: `QS.CurveNoPoleI.proof` proved. Cite this job in your result.md; I copy the cluster-built modules into swarm's build at the merge.

@@ -14,3 +14,9 @@
 The chart split and coefficient obstructions are M155's. The first-exponent computations had no frozen consumer for the extraction or the passage from the three-column minors to the closing equations. The proof supplies both. For bounded $R=1$, a 204-node branch certificate rooted at the twelve frozen numerator lists verifies M155's eliminations with explicit Bézout identities, including the ten resultants and the final univariate gcd. [Indicial generator](../../lean/gen/curve_no_pole_i_indicial.py) · [Face generator](../../lean/gen/curve_no_pole_i_faces.py) · [Tree generator](../../lean/gen/curve_no_pole_i_tree.py)
 
 There are no open gaps or proposed changes to the frozen statement. The first-coefficient ring map in `CurveNoPoleISparse` works for any additive submonoid of the natural numbers. The proof uses $h_F\ne 0$ to deduce the nonvanishing residue needed for dilation.
+
+## Verification
+
+The theorem target built with `swarm/sw lean X135 lake build QS.Proofs.CurveNoPoleI`. A separate `#print axioms QS.CurveNoPoleI.proof` returned the three axioms listed above. The cluster also verified the bounded $R=1$ branch tree, the eight source comparisons, and all fourteen leading-face comparisons. The orchestrator recorded the individual jobs and their results in [INBOX.md](INBOX.md).
+
+The full `lean/check.sh` passed on Lean revision `0daf922` in cluster job **32640682** (7 min 46 s, 20.6 GB peak). It verified all 865 frozen hashes, found zero forbidden constructs in 5,004 project files, built the project, and audited 96,208 declarations. Its status table marks `QS.CurveNoPoleI.proof` **frozen, proved**. The commits after `0daf922` only update the lane records. [Cluster report](INBOX.md)

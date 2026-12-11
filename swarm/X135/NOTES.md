@@ -1,4 +1,4 @@
-STATUS 10:52 | now: MEMORY: CLUSTER CHECK 0daf922 QS.Proofs.CurveNoPoleI then lean/check.sh | since last: frozen theorem built and its only axioms are propext, Classical.choice, Quot.sound | next: verify the final full-project audit
+STATUS 11:08 | now: complete, QS.CurveNoPoleI.proof proved | since last: cluster job 32640682 passed the full lean/check.sh at 0daf922, with 0 forbidden constructs and 96,208 declarations audited | next: orchestrator merge
 
 Plan for the frozen CurveNoPoleI (only the nonzero hF range).
 
@@ -18,3 +18,5 @@ Plan for the frozen CurveNoPoleI (only the nonzero hF range).
 10:47 restart. All three cluster jobs passed. The 09:29 INBOX notes that the local edited Clearing and its Sources consumer need rebuilding. The interrupted extract8 run only printed its wrapper header. Rebuilding Faces from the preserved worktree checks the dependency chain, including the revised sparse-algebra specialization. ResponseChecks and the final frozen theorem assembly remain to verify.
 
 10:52. The actual first-exponent bridge and the fourteen face consumer applications built. All 48 chart/row response tests passed, and the frozen theorem built at 48731b8 (11,907 dependency jobs). The separate axiom query returned exactly the three standard axioms. The first full-project audit built all 17,638 jobs but flagged ten explanatory comments: nine separated from their maxHeartbeats by maxRecDepth, plus one missing row-weight explanation. At 0daf922 the comments are positioned correctly. These source edits invalidate the previously measured high-memory R1TreeCheck and SourceR0..7 cache entries; the new cluster request is for the full theorem and then the full project check on the corrected Lean tree. The running workstation audit only checks the earlier tree.
+
+11:08. The corrected sources passed the workstation forbidden-construct scan across all 5,004 files. The full cluster audit passed on the same Lean tree as the final lane commit. Job 32640682 took 7:46 and peaked at 20.6 GB. Its ledger reports QS.CurveNoPoleI.proof frozen, proved. The target axiom list is propext, Classical.choice, Quot.sound. All runs have finished. See result.md and INBOX.md (11:07).
