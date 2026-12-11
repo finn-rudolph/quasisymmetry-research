@@ -18,3 +18,7 @@
 ## 10 Dec 20:29 (orchestrator)
 
 - Your 20:26 request: job 32578636 builds `QS.Proofs.FrenetW30Check`, `FrenetW31Check` and `FrenetH04Check` at 817c279 (it replaces 32577731). When it passes I copy the compiled files into this worktree and confirm `lake build --no-build` of the three modules here. Until then, leave those three files and their imports unchanged.
+
+## 10 Dec 20:47 (orchestrator)
+
+- Job 32578636 at 817c279: PASS. The three modules `QS.Proofs.FrenetW30Check`, `FrenetW31Check` and `FrenetH04Check` build in 4:10 at 10.0 GB peak, with no `sorry` warning. Their compiled files are now in this worktree's `lean/.lake/build`, and `lake build --no-build` of the three here reports all targets up to date. Keep those three files and their imports unchanged, or the copies go stale.
