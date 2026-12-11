@@ -1,7 +1,10 @@
 module
 
 public import QS.Defs.TStarGradings
-import QS.Lib.CollisionPivotJacobian
+public import QS.Data.CollisionSeriesCandidate
+import QS.Lib.CollisionAffineInput
+import QS.Lib.CollisionAxisReduction
+import QS.Lib.CollisionCenteredReduction
 import QS.Proofs.VelocityBoundary
 
 /-! M162's common coefficient and the coefficient of K in the imaginary part,
@@ -9,14 +12,6 @@ in frozen row order (q/axis_k.txt and review/q1_indep.txt). -/
 
 public section
 namespace QS.TStar.Grading
-
-@[expose] def collisionC : Fin 24 → ℚ :=
-  ![0,-9/4,189/8, 0,45/4,-765/8, 0,-45/4,765/8, -15/32,285/64,-5325/128,
-    -15/8,285/16,-5325/32, 0,0,0, -15/8,285/16,-5325/32, -15/32,285/64,-5325/128]
-
-@[expose] def collisionKappa : Fin 24 → ℚ :=
-  ![0,0,0, 0,-25/6,215/12, 0,-25/6,215/12, 25/144,-265/288,3355/576,
-    25/36,-265/72,3355/144, 0,0,0, -25/36,265/72,-3355/144, -25/144,265/288,-3355/576]
 
 theorem collisionC_zero_iff (i : Fin 24) :
     collisionC i = 0 ↔ i ∈ ({0,3,6,15,16,17} : Finset (Fin 24)) := by
@@ -42,7 +37,18 @@ theorem collision_axis_equations :
           k.hF*k.omG/(20*t*C*D) - W/(8*t*C*D) - K/(252*den) ∧
         ∀ i : Fin 24, let r := firstLayer (RingHom.id ℂ) k q 1 p i
           r.re = (collisionC i : ℂ) * K / den ∧
-          r.im = (2 * (collisionC i : ℂ) * t * (2*C - 2*D - 3*W) + (collisionKappa i : ℂ) * K) / den := sorry
+          r.im = (2 * (collisionC i : ℂ) * t * (2*C - 2*D - 3*W) + (collisionKappa i : ℂ) * K) / den := by
+  intro q hq k hk hh hg
+  let ha := frozen_affine_at (RingHom.id ℂ) k hk q hq 1
+  have hd : k.dl*k.hF ≠ 0 := by rwa [hk,one_mul]
+  have hu := axisPivot_unique QS.VelocityBoundary.proof k hd q hq hg
+  refine ⟨hu,?_⟩
+  intro p hp
+  obtain ⟨s,_,hs⟩ := hu
+  have hc := candidate_pivot (.id ℂ) QS.VelocityBoundary.proof k hd q hq 1 ha (by simp [hg])
+  rw [(hs p hp).trans (hs _ hc).symm]
+  obtain ⟨h1,h2,h3⟩ := axisCandidate_coordinates k q hq hg
+  exact ⟨h1,h2,h3,axisCandidate_residuals k q hq hg ha⟩
 
 /-- The formal pivot common to the line and all-position calculations. -/
 theorem collisionFormalPivot (k : Constants ℂ) (hk : k.dl = 1) (hh : k.hF ≠ 0)
@@ -70,6 +76,17 @@ theorem collision_centered_coefficients :
          PowerSeries.coeff 6 A = r * (ev q d6 * g + ev q d66 * g^2) ∧
          PowerSeries.coeff 7 A = r * ev q d7 * g * k.hF * k.omG ∧
          PowerSeries.coeff 8 A = ev q (d8 i) * g * K + r * ev q d8ω * g^2 * k.omG ∧
-         PowerSeries.coeff 9 A = ev q (d9 i) * g^2 + ev q (d99 i) * g^3 := sorry
+         PowerSeries.coeff 9 A = ev q (d9 i) * g^2 + ev q (d99 i) * g^3 := by
+  refine ⟨positionWitness collision_d6,positionWitness collision_d66,positionWitness collision_d7,
+    positionWitness collision_d8omega,fun i => positionWitness (collision_d8 i),
+    fun i => positionWitness (collision_d9 i),fun i => positionWitness (collision_d99 i),collision_d7_witness,?_⟩
+  intro q hq k hk hh _
+  dsimp only
+  intro p hp i
+  have hd : k.dl*k.hF ≠ 0 := by rwa [hk,one_mul]
+  have h := centered_series_jet QS.VelocityBoundary.proof k hd q hq
+    (frozen_affine_at _ k hk q hq _) p hp i
+  obtain ⟨hz,hc⟩ := centered_coeff_at h
+  exact ⟨hz,hc 0,hc 1,hc 2,hc 3,hc 4⟩
 
 end QS.TStar.Grading
