@@ -15,20 +15,27 @@ private theorem mixedSplit : Layer.split mixedChart expandedW30 = some (parts.1,
 private theorem mixedFace :
     checkSum [([(1,0)],parts.1),([(-2,0)],SlopeChart.mixed.num)] = true := by decide +kernel
 
-private theorem mixed_zero {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
+theorem raw_at_zero {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
+    {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}
+    (p : RegularChartPoint k δ ν) (j : Fin 4) :
+    eval (letters k p.point 1 1) (ChartRowCert.rawTarget j) = 0 := by
+  let : CharZero F := charZero_of_injective_ringHom (algebraMap ℂ F).injective
+  have h := raw_row k p.point one_ne_zero 1 j
+  rw [p.vanishes (row k j) (Ideal.subset_span ⟨(0,j),rfl⟩),mul_zero] at h
+  apply (div_eq_zero_iff.mp h).resolve_right
+  fin_cases j <;> norm_num [rowDen,JetRows.H03_den,JetRows.W12_den,JetRows.W21_den,JetRows.H04_den]
+
+theorem mixed_at_zero {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
+    {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}
+    (p : RegularChartPoint k δ ν) (b : Bool) :
+    eval (letters k p.point 1 1) (mixedRaw b) = 0 :=
+  mixedRaw_zero _ (raw_at_zero p 1) (raw_at_zero p 2) b
+
+theorem mixed_zero {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
     {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}
     (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) : eval (coords p) expandedW30 = 0 := by
   let : CharZero F := charZero_of_injective_ringHom (algebraMap ℂ F).injective
-  let v := letters k p.point 1 1
-  have raw (j : Fin 4) : eval v (ChartRowCert.rawTarget j) / rowDen j = 0 := by
-    rw [raw_row k p.point one_ne_zero 1 j,
-      p.vanishes (row k j) (Ideal.subset_span ⟨(0,j),rfl⟩),mul_zero]
-  have a := raw 1
-  have b := raw 2
-  change eval v JetRows.W12 / (8:F) = 0 at a
-  change eval v JetRows.W21 / (8:F) = 0 at b
-  exact expanded_zero _ _ (image_eq p hz) _ _ _ _ _ W30Division W30Bound (mixedRaw_zero v
-    ((div_eq_zero_iff.mp a).resolve_right (by norm_num)) ((div_eq_zero_iff.mp b).resolve_right (by norm_num)) false)
+  exact expanded_zero _ _ (image_eq p hz) _ _ _ _ _ W30Division W30Bound (mixed_at_zero p false)
 
 theorem mixed_equation {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
     {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}

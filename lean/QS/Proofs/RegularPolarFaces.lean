@@ -1,5 +1,6 @@
 module
 
+public import QS.Proofs.FrenetHarmonicLayer
 public import QS.Proofs.RegularChart
 public import QS.Data.RegularPolarFaces
 public import QS.Statements.EightRowsAreFour
@@ -68,23 +69,101 @@ noncomputable abbrev spinParameter (p : RegularChartPoint k δ ν) (hz : ν p.z 
   ⟨⟨spinAmplitude p,(mem_valRing _ _).mpr hB⟩,⟨p.x,(mem_valRing _ _).mpr hx⟩,
     l,P,D l,D (D l),D P,D (D P),mapConstants (placeConstants p.place) k⟩
 
-/-- Polynomial layer transfer for the even rows (M154, precision lemma).
-With s=1/z, a monomial T^i Z^j of positive T-degree and even parity
-has the form s^i B^((i+j)/2), hence is divisible by sB. -/
-theorem even_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
-    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p))
-    (r : Row) (hr : Even r) :
-    let j := polarJet p hx hB
-    ∃ u : valRing ν, value j r = j.b * spinParameter p hz * u := sorry
+private noncomputable def polarCoords (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) : ℕ → valRing ν
+  | 0 => ⟨spinAmplitude p,(mem_valRing _ _).mpr hB⟩
+  | 1 => spinParameter p hz
+  | i+2 => ⟨Frenet.Expansion.coords p (i+2),(mem_valRing _ _).mpr (Frenet.Expansion.higher_integral p hx i)⟩
 
-/-- Odd W₁₁, W₃₀ after removing their spin factor, and all other wall rows
-at unit amplitude. Positive T-degree leaves a factor of s = 1/z. -/
+private theorem raw_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (w : Frenet.Polar.FieldRow)
+    (hw : Cert.eval (Frenet.Expansion.coords p) w.expanded = 0) :
+    ∃ u : valRing ν, value (p.polarJet hx hB) w.row =
+      (p.polarJet hx hB).b^w.chart.ampFactor * spinParameter p hz * u := by
+  have hn : p.z ≠ 0 := by intro h; simp [h] at hz
+  exact Frenet.Polar.integral_remainder p hn (polarCoords p hz hx hB) rfl rfl (fun _ => rfl)
+    w hw (placeConstants p.place k.dl)
+
+/-- The radial row has a remainder divisible by both the amplitude and the reciprocal spin. -/
+theorem radial_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) :
+    let j := polarJet p hx hB
+    ∃ u : valRing ν, value j .c3 = j.b * spinParameter p hz * u := by
+  have hn : p.z ≠ 0 := by intro h; simp [h] at hz
+  simpa only [Frenet.Polar.FieldRow.row,Frenet.Polar.FieldRow.chart, Frenet.Layer.Chart.ampFactor,
+    ite_true,pow_one] using raw_polar_remainder p hz hx hB .radial (Frenet.Expansion.field_radial_zero p hn)
+
+private theorem odd_field_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row) (hr : r = .w11 ∨ r = .w30) :
+    ∃ u : valRing ν, value (polarJet p hx hB) r = spinParameter p hz * u := by
+  have hn : p.z ≠ 0 := by intro h; simp [h] at hz
+  rcases hr with rfl | rfl
+  · simpa only [Frenet.Polar.FieldRow.row,Frenet.Polar.FieldRow.chart,Frenet.Layer.Chart.ampFactor,
+      Bool.false_eq_true,ite_false,pow_zero,one_mul] using
+      raw_polar_remainder p hz hx hB .trace (Frenet.Expansion.field_trace_zero p hn)
+  · simpa only [Frenet.Polar.FieldRow.row,Frenet.Polar.FieldRow.chart,Frenet.Layer.Chart.ampFactor,
+      Bool.false_eq_true,ite_false,pow_zero,one_mul] using
+      raw_polar_remainder p hz hx hB .mixed (Frenet.mixed_zero p hn)
+
+/-- The remaining sharp even layers of M154, Lemma 1. -/
+theorem even_harmonic_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row)
+    (hr : r = .w31 ∨ r = .h30 ∨ r = .h40) :
+    let j := polarJet p hx hB
+    ∃ u : valRing ν, value j r = j.b * spinParameter p hz * u := by
+  have hn : p.z ≠ 0 := by intro h; simp [h] at hz
+  let y := polarCoords p hz hx hB
+  let dl := placeConstants p.place k.dl
+  rcases hr with rfl | rfl | rfl
+  · simpa only [Frenet.Polar.FieldRow.row,Frenet.Polar.FieldRow.chart,
+      Frenet.Layer.Chart.ampFactor,ite_true,pow_one] using
+      raw_polar_remainder p hz hx hB .difference (Frenet.Polar.difference_zero p hn)
+  · obtain ⟨u,hu⟩ := Frenet.Polar.h30_remainder p hn y rfl rfl (fun _ => rfl)
+    rw [Frenet.Polar.h30_value dl] at hu
+    exact ⟨u,hu⟩
+  · obtain ⟨u,hu⟩ := Frenet.Polar.h40_remainder p hn y rfl rfl (fun _ => rfl)
+    rw [Frenet.Polar.h40_value dl] at hu
+    exact ⟨u,hu⟩
+
+theorem even_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row) (hr : Even r) :
+    let j := polarJet p hx hB
+    ∃ u : valRing ν, value j r = j.b * spinParameter p hz * u := by
+  rcases hr with rfl | he
+  · exact p.radial_polar_remainder hz hx hB
+  · exact p.even_harmonic_remainder hz hx hB r he
+
+/-- The other seven harmonic faces at unit amplitude (M154, Lemma 1). -/
+theorem unit_harmonic_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : ν (spinAmplitude p) = 0) (hrows : ∀ i, p.point (row8 k i) = 0)
+    (r : Row) (he : ¬ Even r) (ho : ¬ (r = .w11 ∨ r = .w30)) :
+    ∃ u : valRing ν, value (polarJet p hx hB.ge) r = spinParameter p hz * u := sorry
+
 theorem other_polar_remainder (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
-    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p))
-    (r : Row)
-    (hr : r = .w11 ∨ r = .w30 ∨
-      (ν (spinAmplitude p) = 0 ∧ ∀ i, p.point (row8 k i) = 0)) :
-    ∃ u : valRing ν, value (polarJet p hx hB) r = spinParameter p hz * u := sorry
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row)
+    (hr : r = .w11 ∨ r = .w30 ∨ (ν (spinAmplitude p) = 0 ∧ ∀ i, p.point (row8 k i) = 0)) :
+    ∃ u : valRing ν, value (polarJet p hx hB) r = spinParameter p hz * u := by
+  by_cases ho : r = .w11 ∨ r = .w30
+  · exact p.odd_field_remainder hz hx hB r ho
+  have ⟨h,hrows⟩ := hr.resolve_left (fun e => ho (.inl e)) |>.resolve_left (fun e => ho (.inr e))
+  by_cases he : Even r
+  · obtain ⟨u,hu⟩ := p.even_polar_remainder hz hx hB r he
+    exact ⟨(p.polarJet hx hB).b*u,by rw [hu]; ring⟩
+  · exact p.unit_harmonic_remainder hz hx h hrows r he ho
+
+/-- At subwall amplitudes only even rows and the two odd field rows occur. -/
+theorem subwall_face_zero (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
+    (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p)) (r : Row)
+    (hr : Even r ∨ r = .w11 ∨ r = .w30) : value ((polarJet p hx hB).map (resMap ν)) r = 0 := by
+  rw [←map_value]
+  have hs := (resMap_eq_zero_iff (spinParameter p hz)).mpr (p.inv_spin_pos hz)
+  cases hr with
+  | inl he =>
+    obtain ⟨u,hu⟩ := p.even_polar_remainder hz hx hB r he
+    rw [hu,map_mul,map_mul,hs,mul_zero,zero_mul]
+  | inr ho =>
+    obtain ⟨u,hu⟩ := p.odd_field_remainder hz hx hB r ho
+    rw [hu,map_mul,hs,zero_mul]
 
 theorem residue_face_zero (p : RegularChartPoint k δ ν) (hz : ν p.z < 0)
     (hx : 0 ≤ ν p.x) (hB : 0 ≤ ν (spinAmplitude p))

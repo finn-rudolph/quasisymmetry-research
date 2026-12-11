@@ -1,0 +1,80 @@
+# X124 · Regular leaves
+
+The W₁₁ supercritical trace face is proved. The W₃₀ mixed face, including its residue transfer, now depends only on a concrete integer-polynomial check, `Frenet.Expansion.W30Division`. The four sharp even polar remainders now reduce to three explicit integer-polynomial checks, with W₃₀ shared. Only seven unit-amplitude harmonic rows remain in the other polar transfer. No mathematical GAP was found and no frozen statement change is proposed.
+
+| Frozen statement | Lean status | Remaining local obligations |
+| --- | --- | --- |
+| `RegularSlope` | Proved except for one named lemma | `W30Division`, detailed below |
+| `RegularBoundedCentre` | Proved except for six named lemmas | The six bounded-chart obligations below |
+| `RegularSubwall` | Proved except for three numerical lemmas | `W30Division`, `W31Division`, `H04Division` |
+| `RegularWallMoving` | Proved except for six named lemmas | The three numerical lemmas, `unit_harmonic_remainder`, `moving_amplitude_eliminants`, `wall_normal_rows` |
+
+## Shared raw-row dictionary
+
+For every field extension of ℂ and every field-valued point of the chart, `Frenet.raw_row` identifies the four raw rows divided by their source denominators with the chart rows times the factors below. It uses only a nonzero frame scale K. The odd-row normalization I is unrestricted. `Frenet.raw_field` proves that the raw C₃ and W₁₁ numerators vanish identically at those points. `Frenet.letters_eq` identifies the actual iterated Frenet jets with the raw alphabet. K2 can use these statements without choosing a valuation or setting K = 1. [FrenetRows.lean](../../lean/QS/Lib/FrenetRows.lean)
+
+| Raw row | Source denominator | Multiple of the corresponding chart row |
+| --- | ---: | --- |
+| H₀₃ | 24 | K³/6 |
+| W₁₂ | 8 | KI |
+| W₂₁ | 8 | I/K |
+| H₀₄ | 192 | K⁴ |
+
+## Supercritical slope
+
+Use the unit frame and expand in the two Laurent coordinates t and z, keeping ℓ, P = Dz/z and their successive derivatives as ordinary polynomial letters. Lean checks the twisted recurrence up to order six, then identifies every one of the 34 raw letters at a regular point with z ≠ 0. The integer expansion certificates for C₃ and W₁₁ are kernel-checked. Their evaluated 53-term and 138-term polynomials therefore vanish at actual chart points. [Coordinate proof](../../lean/QS/Proofs/FrenetCoordinates.lean) · [Field equations](../../lean/QS/Proofs/FrenetFieldExpansion.lean)
+
+On the chart ν(tz²) < 0 put A = tz and r = 1/(tz²). A is integral and r has strictly positive valuation. The proof reindexes each monomial, checks the exact t and z exponents, and exhibits the entire remainder. Its coefficients are polynomials in integral letters. This handles both ν(A) > 0 and ν(A) = 0 and avoids differentiating a truncated series. It also proves the exact face coefficients and their normalization relative to X78's expressions. [Laurent reindexing](../../lean/QS/Lib/FrenetLayers.lean) · [W₁₁ layer](../../lean/QS/Proofs/FrenetTraceLayer.lean) · [W₃₀ layer](../../lean/QS/Proofs/FrenetMixedLayer.lean) · [Reduction to the residue field](../../lean/QS/Proofs/SupercriticalFaces.lean)
+
+- `slope_trace_face` is proved. After factoring t¹⁶z³ from the expanded W₁₁ numerator, twice the constant coefficient in r is the source trace. The kernel checks every term of the remainder.
+- `slope_mixed_face` is proved except for `W30Division`. After factoring t¹⁷z⁵ from the proposed expanded mixed numerator, its constant coefficient is twice the source mixed expression. The full layer decomposition, integral tail, evaluation at r = 0 and cancellation of 2 in the residue field are kernel-checked. The outstanding equality identifies that expanded numerator with the raw combination W₁₂ + tW₂₁, using raw numerators before division by their common denominator 8.
+
+**MEMORY: CLUSTER CHECK ceaabbd.** The standalone module below checks exactly the missing Boolean identity by kernel reduction and imports only the checker and generated data. The single-module local run returned wrapper exit 3 after Lean was killed with exit 137 under the 3 GB share. The required peak beyond this share was not measured. The generator multiplies out the candidate certificate in exact arithmetic. All terms cancel across 1,980 raw terms, 809 expanded terms and 13,680 cofactor terms. The replay also checks the frozen checker’s digitwise carry bounds. The Python replay is internal evidence. The Lean admission remains in the dependency audit. [Numerical obligation](../../lean/QS/Proofs/FrenetW30Check.lean) · [Standalone kernel replay](W30Division.lean) · [Generator and exact replay](../../lean/gen/frenet_expansion.py)
+
+```sh
+# From the checkout root, with the project toolchain available on the cluster.
+cd lean
+lake build QS.Lib.FrenetExpansionRows QS.Data.FrenetW30Expansion
+lake lean ../swarm/X124/W30Division.lean
+```
+
+If the replay passes, replace the whole proof of `W30Division` with `by decide +kernel` and rerun the project audit. The frozen `RegularSlope.proof` already uses the two transferred faces.
+
+## Subwall and wall remainders
+
+Set B = tz² and s = 1/z. In the subwall and wall chart B is integral, and ν(s) > 0. For a monomial outside the face, the checker requires a factor Bs for even rows and s for the two odd rows. The calculation extracts the sharp remainder of C₃ and the s remainder of W₁₁ without numerical admissions. W₃₀ requires the same division as the supercritical mixed face, and W₃₁ requires its difference counterpart. [Polar layer proof](../../lean/QS/Proofs/FrenetPolarLayer.lean)
+
+Write F₃ and F₄ for the faces of the expanded raw H₀₃ and H₀₄ after t¹⁶ is removed. The kernel checks the following exact polynomial identities. All named faces on the right use the integral normalization in `RegularPolarFaces`. These corrections make the full polar transfer independent of the first-order profile used in M154's transverse calculation.
+
+```text
+H₃₀ = 2F₃ + 3B C₃ + 6B W₁₁
+H₄₀ = 4F₄ + 6B H₃₀ + (48B − 15B²) C₃ + 24B W₃₀ + (24B² − 240B) W₁₁
+```
+
+Each odd row has a multiplying B, so its s remainder contributes at order Bs. Lean constructs the witnesses in the valuation ring, without assuming B is a unit. The `RegularSubwall` proof now uses the even and two odd field rows directly and has no dependency on the seven unit-wall harmonic faces. [Harmonic identities and remainder witnesses](../../lean/QS/Proofs/FrenetHarmonicLayer.lean) · [Transfer to the original polar jet](../../lean/QS/Proofs/RegularPolarFaces.lean)
+
+**MEMORY: CLUSTER CHECK 64eedf4.** `W31Division` identifies the 729-term raw difference expansion with 13,447 cofactor terms. `H04Division` identifies the 3,971-term quartic expansion with 27,679 cofactor terms. The generator multiplies out both of these identities exactly and checks the carry bounds. The H₀₃ expansion is kernel-checked locally, with 693 expanded terms and 3,365 cofactor terms. [W₃₁ kernel replay](W31Division.lean) · [H₀₄ kernel replay](H04Division.lean)
+
+## Other open named lemmas
+
+| Lemma | Remaining mathematical or computational step |
+| --- | --- |
+| `unit_harmonic_remainder` | For H₃₁, H₃₂, H₃₃, H₄₁, H₄₂, H₄₃ and H₄₄ at ν(B) = 0, use the eight chart rows to identify the normalized faces modulo s. The six remaining row cases already have their transfers. |
+| `moving_amplitude_eliminants` | Transfer X83's eliminations on the two open factors to ℚ(b), including the denominator guards for varying b. |
+| `wall_normal_rows` | Derive the nine first-order rows at amplitude four and their forcing column, with errors strictly above the cutoff. |
+| `bounded_leading_profile` | Recover the profile from the varying-S case in the leading cubic and radial equations, including h = 0. |
+| `bounded_mixed_cubic` | Transfer the factored mixed cubic to the valuation-ring quotient by t. |
+| `bounded_trace` | Identify the trace equation modulo t on the resulting profile. |
+| `bounded_transverse` | Divide the radial and mixed combinations by t and identify the first transverse coefficients. |
+| `flat_radial_order` | Check the error ideal after each of the three flat radial and trace substitutions. |
+| `flat_mixed_order` | Establish the coefficient −32β³ of t³ modulo t⁴ under the two order-two hypotheses. |
+
+The seven harmonic faces occur only in the moving-wall proof. The six bounded-centre obligations retain their original statements. [Polar faces](../../lean/QS/Proofs/RegularPolarFaces.lean) · [Moving wall](../../lean/QS/Proofs/RegularWallMoving.lean) · [Bounded centre](../../lean/QS/Proofs/RegularBoundedCentre.lean)
+
+## Verification and handoff
+
+The full audit of the slope changes passed, including frozen hashes and 13,167 declarations. The expanded polar proof and the full `RegularSubwall` target build on the local share. A new audit is running.
+
+The raw dictionary is commit `2af81d9`. The field expansions and residue proofs are commit `ceaabbd`. The data register gives the generator commands and output hashes. Each generated file is below 2 MB. Across the new data the coefficient lint found zero coefficients of magnitude at least 2⁶⁴. The largest low-64-bit class of packed codes contains 4,818 distinct codes in a quartic H₀₄ cofactor file. [Data register](../../lean/STATEMENTS.md) · [Lint output](lint64.txt)
+
+The stopping condition was context usage. The shared dictionary was pursued first as briefed. The transfer uses exact Laurent polynomials; a direct kind-10 series replay of W₁₁ exhausted the local share. Ideas left unpursued are to extend the raw dictionary to the remaining upper harmonic rows and to use smaller independent raw-row blocks if the large kernel replays cannot finish. The bounded charts and the moving-amplitude elimination require separate calculations.

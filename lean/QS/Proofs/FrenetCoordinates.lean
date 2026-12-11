@@ -333,4 +333,24 @@ theorem image_eq (p : RegularChartPoint k δ ν) (hz : p.z ≠ 0) (i : ℕ) (hi 
       simp [den,off,letters,parity,hjt,t]
       field_simp [p.t_ne]
 
+theorem higher_integral (p : RegularChartPoint k δ ν) (hx : 0 ≤ ν p.x) (i : ℕ) :
+    0 ≤ ν (coords p (i+2)) := by
+  have iter (f : F) (hf : 0 ≤ ν f) (j : ℕ) : 0 ≤ ν (δ^[j] f) := by
+    induction j with
+    | zero => exact hf
+    | succ j ih => rw [Function.iterate_succ_apply']; exact p.regular.1 _ ih
+  have hP := regular_log_derivative p.place δ p.regular p.z
+  by_cases hi : i < 29
+  · interval_cases i <;> first
+      | exact hx
+      | exact p.l_bounded
+      | exact hP
+      | exact place_const_nonneg p.place _
+      | exact iter _ p.l_bounded _
+      | exact iter _ hP _
+  · obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le (by omega : 29 ≤ i)
+    rw [Nat.add_comm 29 j]
+    change 0 ≤ ν 0
+    simp
+
 end QS.TStar.Frenet.Expansion

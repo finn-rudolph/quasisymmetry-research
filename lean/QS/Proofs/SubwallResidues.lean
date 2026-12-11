@@ -69,9 +69,9 @@ public theorem subwall_leading (p : RegularChartPoint k δ ν) (hx : ResidueInde
       simp only [coeff_sub,coeff_C,coeff_C_mul,coeff_X_pow,coeff_zero] at H
       norm_num at H
     · simpa only [map_sub,map_pow,map_mul,aeval_C,aeval_X,map_ofNat] using! he
-  have faces := p.residue_face_zero hz hx.singleton_val.ge hB.le
+  have faces := p.subwall_face_zero hz hx.singleton_val.ge hB.le
   obtain ⟨hL,hP⟩ := subwall_speed d j hB0 dx dl d2l (dc k.hF) hX0 hpiv
-    (faces .w11 (.inr (.inl rfl))) (faces .w30 (.inr (.inr (.inl rfl))))
+    (faces .w11 (.inr (.inl rfl))) (faces .w30 (.inr (.inr rfl)))
     (faces .w31 (Or.inl (Or.inr (Or.inl rfl))))
   have hU := congrArg d hL
   have dTwo : d (2 : ResField ν) = 0 := by simpa only [Nat.cast_ofNat] using d.map_natCast 2

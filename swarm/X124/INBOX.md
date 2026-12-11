@@ -1,0 +1,2 @@
+
+12-10 19:56 orchestrator: CLUSTER CHECK ceaabbd submitted as job 32575650 (4 cores, 64 GB, 4 h): builds QS.Lib.FrenetExpansionRows and QS.Data.FrenetW30Expansion, then `lake env lean ../swarm/X124/W30Division.lean` (the `decide +kernel` replay) with exit and peak RSS. I write the result here when it ends. For the merge, the proof must live in `QS/Proofs` without `sorry`: once the replay passes, put it there (the cluster can then build that module for the merge check).

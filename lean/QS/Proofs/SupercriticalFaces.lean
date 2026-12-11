@@ -175,31 +175,11 @@ theorem slope_radial_face (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
   unfold SupercriticalSlope.radial
   linear_combination z/2 + (8*q a.p-2*q a.x)*hs2 + 6*hY2
 
-private theorem higher_integral (p : RegularChartPoint k δ ν) (i : ℕ) :
-    0 ≤ ν (Frenet.Expansion.coords p (i+2)) := by
-  have iter (f : F) (hf : 0 ≤ ν f) (j : ℕ) : 0 ≤ ν (δ^[j] f) := by
-    induction j with
-    | zero => exact hf
-    | succ j ih => rw [Function.iterate_succ_apply']; exact p.regular.1 _ ih
-  have hP := regular_log_derivative p.place δ p.regular p.z
-  by_cases hi : i < 29
-  · interval_cases i <;> first
-      | exact p.x_bounded
-      | exact p.l_bounded
-      | exact hP
-      | exact place_const_nonneg p.place _
-      | exact iter _ p.l_bounded _
-      | exact iter _ hP _
-  · obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le (by omega : 29 ≤ i)
-    rw [Nat.add_comm 29 j]
-    change 0 ≤ ν 0
-    simp
-
 private noncomputable def faceCoords (p : RegularChartPoint k δ ν) (hd : k.dl ≠ 0)
     (hr : 0 < ν (p.t*p.z^2)⁻¹) : ℕ → valRing ν
   | 0 => ⟨p.t*p.z,(mem_valRing _ _).mpr (p.tz_bounded hd p.x_bounded)⟩
   | 1 => ⟨(p.t*p.z^2)⁻¹,(mem_valRing _ _).mpr hr.le⟩
-  | i+2 => ⟨Frenet.Expansion.coords p (i+2),(mem_valRing _ _).mpr (higher_integral p i)⟩
+  | i+2 => ⟨Frenet.Expansion.coords p (i+2),(mem_valRing _ _).mpr (Frenet.Expansion.higher_integral p p.x_bounded i)⟩
 
 private theorem face_residue (y : ℕ → valRing ν) (hr : 0 < ν (y 1 : F))
     (f r : Cert.CPoly) (a b : ℕ)
