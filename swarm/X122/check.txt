@@ -1,0 +1,41 @@
+X122 proof commit c2abb6bbf3e8cf4fa159466582f2464de64e59bd
+
+swarm/sw lean X122 lean/check.sh
+Selected output (exit 0)
+== 1. register and hashes
+  241 rows, 200 frozen; 622 project files
+== 2. forbidden constructs (a first filter, comments and strings removed)
+  0 hits
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 45
+== 4. axioms (every declaration outside QS/Tests/)
+  10891 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.GermCellII.proof                      frozen   proved
+== result
+  PASS
+
+swarm/sw lean X122 lake lean scratch/X122-axioms.lean
+Input
+module
+import QS.Proofs.GermCellII
+#print axioms QS.GermCellII.of_field
+#print axioms QS.GermCellII.proof
+Selected output (exit 0)
+'QS.GermCellII.of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.GermCellII.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SW_CORES=4-7 swarm/sw run X122 lean/gen/germ_cell.py
+SW_CORES=4-7 swarm/sw run X122 lean/gen/germ_cell_cover.py
+git diff --exit-code HEAD -- lean
+All three commands exited 0. Generator output
+GermCellField.lean e5820fd27ca165d222f514bd201605671c09130a5ae2a07b3fcb98ae550fa6a4 largest literal 512
+GermCellZS.lean 926af1edaf82fbd8c36d976678216bfa0c353f930e8f946fe61b256e5a095754 largest literal 8
+GermCellZF.lean 7afbd7213355234eb12c246387dfa26b19fb0c525f6a2c5ef6ae6a0f57766f40 largest literal 1024
+GermCellZG.lean 670a196f10697119e9a76c17a1d5e252ede6a978f100d82b1e0d5a08265b66ed largest literal 262144
+GermCellCF.lean bc2ef9469e189317b731ce5d253d418ea88bf85eb14b75be7683d9b33d8c4653 largest literal 64
+GermCellCG.lean 8e1b84abc0cf8e939483f3dca4376ac72867c73f670ff42b9d413461bc9d8a96 largest literal 2048
+GermCellDF.lean 3e80ae634e0706d0110e44c1bda43b86966c8a1d2a50c596d41d477292457b03 largest literal 64
+GermCellDG.lean c6b64a40a2ad7b1c89799260c302aef83dd90d9a55df440e59c3b1f926114a33 largest literal 2048
+C 3 leaves largest literal 131072 27e325f28081c505df6857cd1cb9f26526e62e6e0a8f164bb757685f3548fe2b
+D 3 leaves largest literal 131072 7f25bc77290eed1d7ab61a4ae9d317bb13e494c13890a1156c38113e8134fcf4
+Z 12 leaves largest literal 131072 de63b3a1cd0b8b318f7e24f1044dfc5a5b836ff1a54aff262aa199fb0fb0dbed
