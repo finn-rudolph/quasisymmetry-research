@@ -1,0 +1,117 @@
+== 1. statement diff audit
+PASS statement_changes.tsv covers every changed statement and nothing else  [{'docstring': 232, 'statement': 13, 'new': 5}; tsv rows 250]
+== 2. weighted export fix
+PASS eight charts  [M152StaticM14664ScalingWeights, M152StaticM148Prop2Weights, M152StaticM148Prop3Side1W1Weights, M152StaticM148Prop3Side1W2Weights, M152StaticM148Prop3Side1W3Weights, M152StaticM148Prop3Side2W1Weights, M152StaticM148Prop3Side2W2Weights, M152StaticM148Prop3Side2W3Weights]
+PASS M152StaticM14664ScalingWeightsL0Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM14664ScalingWeightsL3Part2: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM14664ScalingWeightsL4Part2: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM14664ScalingWeightsL5Part1: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM14664ScalingWeightsL5Part2: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM14664ScalingWeightsL6Part2: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM14664ScalingWeightsL7Part2: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop2WeightsT3Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop2WeightsT5Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W1WeightsL0Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W1WeightsL1Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W1WeightsXPart0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W2WeightsL0Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W2WeightsL1Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W2WeightsXPart0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W3WeightsL0Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W3WeightsL1Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side1W3WeightsXPart0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W1WeightsL0Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W1WeightsL1Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W1WeightsXPart0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W2WeightsL0Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W2WeightsL1Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W2WeightsXPart0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W3WeightsL0Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W3WeightsL1Part0: only empty bands filled; sources, headers, other defs equal
+PASS M152StaticM148Prop3Side2W3WeightsXPart0: only empty bands filled; sources, headers, other defs equal
+   bands changed 56, nonempty bands now 56
+PASS 13 unchanged Part modules keep empty bands (no top-weight terms in those blocks)
+PASS 26 row modules (weights, degree, inverses, form) byte-identical
+PASS every one of the rows gets a filled band  [26 rows]
+== 3. M148 Prop 3 static reductions
+PASS M152StaticM148Prop3Side1W1Reduction: all old definitions except replay unchanged; added cert, rootTarget
+PASS   M152StaticM148Prop3Side1W1Reduction: a is var 1, statement uses atOne 1
+PASS   M152StaticM148Prop3Side1W1Reduction: rootTarget weighted-homogeneous {'a': 1, 'u': 1, 'v': 2, 'rho': 2}  [degree {15}]
+PASS   M152StaticM148Prop3Side1W1Reduction: rootTarget at a=1 equals target
+PASS   M152StaticM148Prop3Side1W1Reduction: target = 1 * printed JSON target
+PASS   M152StaticM148Prop3Side1W1Reduction: cert arity 26, roots, nonzero, some rootTarget
+PASS M152StaticM148Prop3Side1W2Reduction: all old definitions except replay unchanged; added cert, rootTarget
+PASS   M152StaticM148Prop3Side1W2Reduction: a is var 1, statement uses atOne 1
+PASS   M152StaticM148Prop3Side1W2Reduction: rootTarget weighted-homogeneous {'a': 2, 'u': 2, 'v': 3, 'rho': 4}  [degree {22}]
+PASS   M152StaticM148Prop3Side1W2Reduction: rootTarget at a=1 equals target
+PASS   M152StaticM148Prop3Side1W2Reduction: target = 1 * printed JSON target
+PASS   M152StaticM148Prop3Side1W2Reduction: cert arity 26, roots, nonzero, some rootTarget
+PASS M152StaticM148Prop3Side1W3Reduction: all old definitions except replay unchanged; added cert, rootTarget
+PASS   M152StaticM148Prop3Side1W3Reduction: a is var 1, statement uses atOne 1
+PASS   M152StaticM148Prop3Side1W3Reduction: rootTarget weighted-homogeneous {'a': 3, 'u': 3, 'v': 4, 'rho': 6}  [degree {30}]
+PASS   M152StaticM148Prop3Side1W3Reduction: rootTarget at a=1 equals target
+PASS   M152StaticM148Prop3Side1W3Reduction: target = 1 * printed JSON target
+PASS   M152StaticM148Prop3Side1W3Reduction: cert arity 26, roots, nonzero, some rootTarget
+PASS M152StaticM148Prop3Side2W1Reduction: all old definitions except replay unchanged; added cert, rootTarget
+PASS   M152StaticM148Prop3Side2W1Reduction: a is var 1, statement uses atOne 1
+PASS   M152StaticM148Prop3Side2W1Reduction: rootTarget weighted-homogeneous {'a': 1, 'v': 1, 'u': 2, 'rho': 2}  [degree {15}]
+PASS   M152StaticM148Prop3Side2W1Reduction: rootTarget at a=1 equals target
+PASS   M152StaticM148Prop3Side2W1Reduction: target = 1 * printed JSON target
+PASS   M152StaticM148Prop3Side2W1Reduction: cert arity 26, roots, nonzero, some rootTarget
+PASS M152StaticM148Prop3Side2W2Reduction: all old definitions except replay unchanged; added cert, rootTarget
+PASS   M152StaticM148Prop3Side2W2Reduction: a is var 1, statement uses atOne 1
+PASS   M152StaticM148Prop3Side2W2Reduction: rootTarget weighted-homogeneous {'a': 2, 'v': 2, 'u': 3, 'rho': 4}  [degree {22}]
+PASS   M152StaticM148Prop3Side2W2Reduction: rootTarget at a=1 equals target
+PASS   M152StaticM148Prop3Side2W2Reduction: target = 1 * printed JSON target
+PASS   M152StaticM148Prop3Side2W2Reduction: cert arity 26, roots, nonzero, some rootTarget
+PASS M152StaticM148Prop3Side2W3Reduction: all old definitions except replay unchanged; added cert, rootTarget
+PASS   M152StaticM148Prop3Side2W3Reduction: a is var 1, statement uses atOne 1
+PASS   M152StaticM148Prop3Side2W3Reduction: rootTarget weighted-homogeneous {'a': 3, 'v': 3, 'u': 4, 'rho': 6}  [degree {30}]
+PASS   M152StaticM148Prop3Side2W3Reduction: rootTarget at a=1 equals target
+PASS   M152StaticM148Prop3Side2W3Reduction: target = 1 * printed JSON target
+PASS   M152StaticM148Prop3Side2W3Reduction: cert arity 26, roots, nonzero, some rootTarget
+== 4. M164 E3, E4, E5 against census8.txt and G_cert.py
+PASS census8.txt sha256 pinned
+PASS E3 M164ConicRows sum0 (H30): c*H30 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS E3 M164ConicRows sum1 (W30): c*W30 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS E3 M164ConicRows sum2 (W31): c*W31 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS E3 M164ConicRows sum3 (H40): c*H40 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS E3 M164ConicRows sum4 (H41): c*H41 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS E3 M164ConicRows sum5 (H42): c*H42 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS E3 M164ConicRows sum6 (H43): c*H43 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS E3 M164ConicRows sum7 (H44): c*H44 - q w - cz (z-Z) - cu (u-rv) = 0, census row the subject
+PASS G_cert: w | n30, w | n41, w does not divide A30(rv,v)
+PASS G_cert: v-degrees q30 = 6, q41 = 8
+PASS E4 M164LineDivision sum0 (N30): imported step-3 norm p1
+PASS E4 alias q30 := p2 is a positive multiple of n30/w
+PASS E4 M164LineDivision sum1 (N41): imported step-3 norm p7
+PASS E4 alias q41 := p6 is a positive multiple of n41/w
+PASS E4 M164Norms.p1 / p7 are the subjects of its N30 / N41 identities
+PASS E5 M164A30Remainder: imported RowDivision.p5 = c*A30; remainder = c'*rem(A30(rv,v), w)
+PASS E5 RowDivision.p5 is the A30 factor of the W30 pseudo-division
+PASS E5 Q30AtFive: degree 6 = generic v-degree, content 239339748956940376473600 > 0
+PASS E5 Q41AtFive: degree 8 = generic v-degree, content 117090658049956356604583284310016 > 0
+== 5. vacuity scan
+PASS NZeroC2Lifts: 5 identities, none holds for any data
+PASS NZeroC7Axis: 9 identities, none holds for any data
+PASS NZeroVertex135: 13 identities, none holds for any data
+PASS NZeroVertex123: 13 identities, none holds for any data
+PASS M164ConicRows: 8 identities, none holds for any data
+PASS M164RowDivision: 5 identities, none holds for any data
+PASS M164Norms: 4 identities, none holds for any data
+PASS M164LineDivision: 2 identities, none holds for any data
+PASS M164A30Remainder: 1 identities, none holds for any data
+   123 sum0: h*full123P9 against 9 live lift terms
+   123 sum1: h*full123P10 against 7 live lift terms
+   123 sum2: h*full123P11 against 8 live lift terms; zero at g=0: ['full123P8']
+   123 sum3: h*full123P12 against 8 live lift terms
+   123 sum4: h*full123P13 against 8 live lift terms
+PASS NZeroC2Corrections123: each sum is c*h*P(9+r) against live C2 lift terms on P0..P8
+   135 sum0: h*full135P9 against 9 live lift terms
+   135 sum1: h*full135P10 against 7 live lift terms
+   135 sum2: h*full135P11 against 8 live lift terms; zero at g=0: ['full135P8']
+   135 sum3: h*full135P12 against 8 live lift terms
+   135 sum4: h*full135P13 against 8 live lift terms
+PASS NZeroC2Corrections135: each sum is c*h*P(9+r) against live C2 lift terms on P0..P8
+
+0 failures
