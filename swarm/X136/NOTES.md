@@ -1,4 +1,4 @@
-STATUS 10:52 | now: CurveNoPoleII proved with the three standard axioms | since last: finite cluster build passed and the frozen target compiled at 2207346 | next: whole-project lean/check.sh on the report commit
+STATUS 11:03 | now: complete, CurveNoPoleII proved | since last: lean/check.sh passed on 9cf1605 and marked the frozen target proved across 98,870 declarations | next: repeat the whole-project check on the final report commit
 
 Plan for the frozen CurveNoPoleII. PlaceInduced and PlaceCurve embed the function field in complex Laurent series. TypeIIArclength, TypeIIRamifiedChart and TypeIIDescent put a type-II germ in t = -p²/4, with speed of constant coefficient one and bounded centre and c-d. The initial W12 coefficient gives hF = 2 x0², so this lane's guard forces x0 ≠ 0 and dl ≠ 0. EightRowsAreFour gives all eight vanishing rows.
 
@@ -21,3 +21,5 @@ At 34ae93d the complete finite replay is committed, with no placeholder proof. T
 On resumption the 09:07 INBOX submission is still the latest cluster report. The local no-build check still singles out CurveNoPoleIIResultRVY45. Both earlier diagnostic assemblies and the thirteen geometry/window/terminal axiom checks passed. The finite sources match the requested cluster commit. The 2207346 target adds the reusable canonical_impossible theorem. A whole-project source scan found zero issues in 5,067 modules and validated all 865 frozen hashes. The three branch closures, replay, and final target are written without placeholders. The extended lane limit is 13:16 EST.
 
 The 10:51 INBOX reports job 32632556 PASS for the finite contradiction at 34ae93d. The workstation rebuilt the guarded curve theorem and both public axiom queries returned exactly the three standard axioms. All lane-local Lean runs have exited. The report and evidence name the sources of the branch decisions. The remaining check is the project-wide build and axiom inventory.
+
+At 11:03 the whole-project workstation check exited 0 on 9cf1605. The register has 2,476 rows and 865 frozen hashes, the source scan found zero forbidden constructs, the build passed all 17,764 jobs, and the axiom scan marked QS.CurveNoPoleII.proof proved. No Lean source has changed since 2207346. The report and check excerpts include this verdict.
