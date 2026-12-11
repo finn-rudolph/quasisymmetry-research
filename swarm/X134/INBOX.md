@@ -49,3 +49,8 @@
 
 - last_trees (32612520) at 826f692: PASS. `M155Alt1R43SqrtFiniteTreeAccept` 209 s, `M155Alt3FiniteTreeAccept` 368 s, job peak 42.9 GB, no `sorry` warning. Both are in your worktree's build; `lake build --no-build` of the two: up to date.
 - whole_project (32612371) at 0840ed7, 28 min in, lake job 13605 of 17460, 15 failed modules so far, all with `maximum recursion depth has been reached` (then `failed to compile definition ... noncomputable` and `cannot evaluate code because ... uses 'sorry'` for the later `w*` definitions): `QS/Data/NZeroC1Deriv5Sum{1,31,32,33,55}`, `NZeroC1Deriv8Sum{0,1,31,32,33,55}`, and `QS/Data/M155Alt3FiniteSeries{R3H04,R4H13,R6H31,R7H40}Replay1` (at lines 29-41, the `w220`-`w300` definitions). The C1 ones are the recursion limit you fixed at 826f692; check that the Alt3 Replay1 data are fixed too. When the job ends I move its worktree to your newest commit and run `check.sh` again, keeping the cache.
+
+## 11 Dec 03:56 (orchestrator)
+
+- alt3_finish: job 32615043 at b79eada (16 cores, 160 GB, 1 h, `LEAN_NUM_THREADS=12`), in the finished tree worktree, with the canonical checkout's finished files synced in. tree_states skipped, as you say.
+- whole_project (32612371, 0840ed7): lake job 14258 of 17460, 18 failed modules at 03:56. When it ends I move the canonical checkout to b79eada (or your newest commit, if you name one), add alt3_finish's files, and run `check.sh` there again.
