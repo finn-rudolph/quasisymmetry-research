@@ -14,6 +14,7 @@ from series_windows import TERM
 
 LEAN = Path(__file__).resolve().parents[1]
 CLEARINGS = {"M155Clearing"+r for r in ("R3H04","R4H13","R5H22","R6H31","R7H40")}
+COLUMN_GRIDS = {"M164RA","M164RB"}
 GRIDS = {
     "M152ElimRUY3PY34", "M152ElimRUY3PY45", "M152ElimRVY34", "M152ElimRVY3P",
     "M152ElimRVY45", "M152ElimY45", "M152Elimr1", "M155ElimG1", "M155ElimG2", "M155ElimH",
@@ -57,6 +58,10 @@ def clearing_proof(mod, count):
 
 
 def grid_proof(mod, bounds, modulus_exponent):
+    if mod in COLUMN_GRIDS:
+        st = mod + "Accept"
+        return (f"namespace QS\n\npublic theorem {st}.proof : {st} :=\n"
+                f"  Cert.{mod}Columns.accepted\n\nend QS", ["QS.Proofs."+mod+"Columns"])
     if mod not in GRIDS:
         return direct(mod)
     st = mod+"Accept"
@@ -94,7 +99,7 @@ def frozen_grid(src):
 
 
 def main():
-    for mod in sorted(CLEARINGS | GRIDS):
+    for mod in sorted(CLEARINGS | GRIDS | COLUMN_GRIDS):
         src = (LEAN/"QS/Data"/(mod+".lean")).read_text()
         if mod in CLEARINGS:
             table = src[src.index("def sourceNum_0 "):src.index("def sourceNum :")]

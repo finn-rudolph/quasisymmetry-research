@@ -30,3 +30,6 @@ X118 original	workstation	M152 Alt2 FieldU	whole original field proof	43	6 GiB c
 X134 staged	workstation	M152 Alt2/Full FieldU	uncut inputs and both public proofs	96.49	2123316 KiB	pass
 X134 staged	workstation	M152 ElimY45	all 729 original grid points and head	27.26	1350556 KiB	pass
 X134 staged	workstation	M155 ElimG1	all 4455 original grid points and head	86.61	1317188 KiB	pass
+X134 staged	workstation	M152 Elimr1/RUY3PY45/RUY3PY34	three complete large-modulus grids	522.79	1507592 KiB	pass (12/335/171 s)
+X134 bivariate	workstation	M164 RA	first eight column certificates and all 776 original points	30.49	1294660 KiB	pass
+X134 bivariate	workstation	M164 RA/RB	two original resHead equalities	1.53	1106984 KiB	pass

@@ -7,11 +7,11 @@ module
 -- sha256 swarm/M164/cert/polyparse.py 21301f6ff2b666b050d351731bc71660faa43d4c26d8c43f91c6f1d988763330
 
 public import QS.Statements.M164RBAccept
+import QS.Proofs.M164RBColumns
 
 namespace QS
 
-public theorem M164RBAccept.proof : M164RBAccept := by
-  unfold M164RBAccept
-  decide +kernel
+public theorem M164RBAccept.proof : M164RBAccept :=
+  Cert.M164RBColumns.accepted
 
 end QS

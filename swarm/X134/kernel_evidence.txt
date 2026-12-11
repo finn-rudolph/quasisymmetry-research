@@ -33,3 +33,9 @@ lake build QS.Proofs.M152CurveIiFullSeriesFieldUAccept
   Alt2 and Full both pass. Job 96.49 s, 2123316 KiB peak. The original Alt2 proof was
   killed at the 6 GiB cap after 43 s in this lane; X118 stopped it at 4 GiB.
   The corrected W11 timings in the local build log are 22 s and 48 s.
+
+All ten M152/M155 grid replays passed: seven medium grids in 414 s, three large-modulus in 522.79 s.
+M164RAColumns0 passes eight checked univariate specializations and 776 point checks in 30.49 s.
+The two full M164 grids have 29,585 + 17,155 = 46,740 points. Both resHead guards pass.
+The 69 input-specialization files contain 51,229 distinct packed integers. Every low word
+is odd, and all 51,229 low words are distinct. The largest source file is under 2 MB.
