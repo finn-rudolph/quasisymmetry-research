@@ -1,0 +1,53 @@
+cluster_out.py copy of job 32584235 (request X131/germpole_rows), 12-10 21:50 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32584235|X131-germpole_rows|mit_preemptable|COMPLETED|0:0|00:11:52|04:00:00|2026-12-10T21:37:24|2026-12-10T21:49:16|0|node1621|8|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X131/germpole_rows/slurm-%j.out
+32584235.batch|batch||COMPLETED|0:0|00:11:52||2026-12-10T21:37:24|2026-12-10T21:49:16||node1621|8||9403736K||
+32584235.extern|extern||COMPLETED|0:0|00:11:52||2026-12-10T21:37:24|2026-12-10T21:49:16||node1621|8||||
+
+== Slurm log slurm-32584235.out (4473 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X131/germpole_rows/slurm-32584235.out
+host node1621 job 32584235 restart 0 start 2026-12-10T21:37:27-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X131/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X131 commit $(git rev-parse HEAD) (expected 79f51c0)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; T=""; for s in za zb cb db; do T="$T QS.Proofs.GermPoleEarly$s QS.Proofs.GermPoleLate$s"; done; echo "=== build$T $(date -Is)"; /usr/bin/time -v lake build $T 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|warning:|Build completed|✖|Built QS.Proofs.GermPole"; r=${PIPESTATUS[0]}; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node1621: 8 CPUs are second threads of a core already in the allocation: workers beyond 8 share cores (sbatch --hint=nomultithread asks for whole cores)
+X131 commit 79f51c011fb997ee0405d0eedcb262d4001e2a10 (expected 79f51c0)
+=== build QS.Proofs.GermPoleEarlyza QS.Proofs.GermPoleLateza QS.Proofs.GermPoleEarlyzb QS.Proofs.GermPoleLatezb QS.Proofs.GermPoleEarlycb QS.Proofs.GermPoleLatecb QS.Proofs.GermPoleEarlydb QS.Proofs.GermPoleLatedb 2026-12-10T21:38:07-05:00
+warning: QS/Lib/ChartFraction.lean:75:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.ChartFraction.0.QS.ChartCalc.Frac.eval_liftNum`:
+warning: QS/Lib/ChartExpressions.lean:176:87: This simp argument is unused:
+warning: QS/Proofs/ChartJetPacked.lean:69:70: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/ChartJetPacked.lean:69:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/ChartJetPacked.lean:88:13: This simp argument is unused:
+✔ [6875/6885] Built QS.Proofs.GermPoleJetCheck (15s)
+warning: QS/Proofs/GermCellState.lean:36:0: automatically included section variable(s) unused in theorem `QS.GermCell.State.δ_apply`:
+warning: QS/Proofs/GermCellState.lean:85:26: This simp argument is unused:
+warning: QS/Proofs/GermCellState.lean:90:19: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/GermCellState.lean:90:28: Unused tactic linter: `<;>` can be replaced with `;`.
+warning: QS/Proofs/GermCellState.lean:90:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/GermCellState.lean:90:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: QS/Proofs/GermCellOrbit.lean:52:0: automatically included section variable(s) unused in theorem `QS.GermCell.source_value`:
+warning: QS/Proofs/GermCellFaces.lean:90:8: automatically included section variable(s) unused in theorem `_private.QS.Proofs.GermCellFaces.0.QS.GermCell.word_at`:
+⚠ [7029/7039] Built QS.Proofs.GermPoleEuler (6.5s)
+warning: QS/Proofs/GermPoleEuler.lean:76:23: `if_false` has been deprecated: Use `ite_false` instead
+warning: QS/Proofs/GermCellLeading.lean:19:0: automatically included section variable(s) unused in theorem `QS.GermCell.exists_scale`:
+warning: QS/Proofs/GermCellLeading.lean:30:0: automatically included section variable(s) unused in theorem `QS.GermCell.bounded_primary_index`:
+warning: QS/Proofs/GermCellLeading.lean:50:0: automatically included section variable(s) unused in theorem `QS.GermCell.scaled_ne`:
+⚠ [7039/7045] Built QS.Proofs.GermPoleFaces (6.4s)
+warning: QS/Proofs/GermPoleFaces.lean:72:8: automatically included section variable(s) unused in theorem `_private.QS.Proofs.GermPoleFaces.0.QS.GermPole.word_at`:
+✔ [7057/7063] Built QS.Proofs.GermPoleRows (8.6s)
+⚠ [7065/7079] Built QS.Proofs.GermPoleRowStages (7.6s)
+warning: QS/Proofs/GermPoleRowStages.lean:40:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Proofs/GermPoleRowStages.lean:42:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [7067/7079] Built QS.Proofs.GermPoleLatezb (21s)
+✔ [7068/7079] Built QS.Proofs.GermPoleEarlyzb (43s)
+✔ [7069/7079] Built QS.Proofs.GermPoleLateza (21s)
+✔ [7070/7079] Built QS.Proofs.GermPoleEarlyza (43s)
+✔ [7075/7081] Built QS.Proofs.GermPoleEarlycb (29s)
+✔ [7078/7083] Built QS.Proofs.GermPoleLatecb (27s)
+✔ [7080/7083] Built QS.Proofs.GermPoleEarlydb (30s)
+✔ [7082/7083] Built QS.Proofs.GermPoleLatedb (27s)
+Build completed successfully (7083 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:08.70
+	Maximum resident set size (kbytes): 7824008
+exit build 0
+rc=0 end 2026-12-10T21:49:16-05:00
+
