@@ -87,8 +87,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Running
 
-- Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`): none running
-  since X134's end (11 Dec 04:52).
+- Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`), from 11 Dec
+  07:55, 4 h, 3 GB each (12.8 GB available; importing a certificate family takes about 2.5 GB): X135 `CurveNoPoleI`
+  (cores 0-3), X136 `CurveNoPoleII` (4-7), X137 `CurveNoPoleIII` (8-11), X138 `NineRowsGenericFibre` with E1b first
+  (12-15). Worktrees from swarm 651af31 with swarm's whole build (the acceptance proofs included: never let lake
+  rebuild them locally). Next slot: X112's three lemmas (`no_threefold_over_position_surface` on `QS.N`'s path;
+  `lineFactor_coefficients`, `lineFactor_axis` for `CollisionBoundaryOrders`).
     Ended and merged: X134 with X118 and X106 (D1: 665 rows frozen 10 Dec with the user's go; all 250 acceptance proofs
     through the kernel; canonical cluster check 32623163 PASS; 9be95ed; the cluster build copied into swarm's, option (a)).
     Open from X118's re-review: the vertex wording "13 relations, 12 distinct" at the next regeneration; E1b (C1 derivative
