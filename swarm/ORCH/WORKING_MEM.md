@@ -113,8 +113,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it; 32574133
-  (X123/cubic_replay at 2935076, worktree `lean_X123`): when it ends, `cluster_out.py`, meaning, results to X123's INBOX. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
+- Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it; 32574899
+  (X123/hierarchy_check at 2fc9d6b, worktree `lean_X123`; 32574133 cancelled, superseded): when it ends, `cluster_out.py`, meaning, results to X123's INBOX. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
