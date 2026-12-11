@@ -88,15 +88,14 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
-  - X106 (D1) ENDED 16:17; continued by X118. Its cluster job 32556186 was cancelled 18:26 (superseded: X118 found 26
-    static-band checks false, an export fault in X106's generator, fixed at 64004e6). X118/full_check 32568606 at 64004e6
-    (cluster worktree `lean_X118`, build cache from `lean_X106`): when it ends, `cluster_out.py X118/full_check 32568606`,
-    meaning, and copy the cluster-built proof files into X118's worktree build (the user's option a); tell X118.
-  - X118 (D1 continued) ENDED 18:48 (context limit), last commit f7b5bf5: E1-E8 applied, 29 revised acceptances
-    kernel-checked, X106's weighted-export fault fixed. Opus light re-review (Agent, cores 8-11) writes
-    `swarm/X118/REVIEW.md`, uncommitted. Cluster: 32568606 at 64004e6 running; then a follow-up check at f7b5bf5 in
-    `lean_X118` (only the two weighted proofs and a helper changed). Then: the freeze of the changed rows (user's go),
-    merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after that merge.
+  - X118/full_check 32568606 (cluster worktree `lean_X118`, build cache from `lean_X106`): when it ends,
+    `cluster_out.py X118/full_check 32568606`, meaning; copy the cluster-built proof files into swarm's build at the merge.
+  - X118 (D1 continued) ENDED 18:48 (context limit). Light re-review: all faithful (`swarm/X118/REVIEW.md`, 7887f66).
+    The user's go (10 Dec 19:20): 665 rows frozen in X118's register (4a48d78, pushed), with the referee's two
+    recommendations: the vertex wording "13 relations, 12 distinct" at the next regeneration; E1b (C1 derivative rows
+    tied to the frozen field) in the lane that proves [fa81b4a3], before it uses them. Cluster: 32568606 at 64004e6
+    running; then a follow-up check at 4a48d78 in `lean_X118` (only two weighted proofs, a helper and the register
+    changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
   - X121 (K4a continued: X111's five lemmas) cores 0-3, 3 GB, from 18:32, 4 h (stop about 22:47).
   - X122 (Lean `GermCellII` from X116's accepted proof, REVIEW §8) cores 4-7, 3 GB, from 18:36, 4 h (stop about 22:51).
   - X124 (K4b continued: X117's twelve lemmas, the row dictionary first) cores 8-11, 3 GB, from 18:54, 4 h.
