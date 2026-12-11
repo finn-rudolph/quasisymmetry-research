@@ -1,7 +1,5 @@
 module
 
-import QS.Lib.CollisionHornerForm
-meta import QS.Lib.CollisionHornerForm
 import QS.Data.CollisionHornerSeed0
 meta import QS.Data.CollisionHornerSeed0
 import QS.Data.CollisionHornerSeed1
@@ -24,24 +22,57 @@ evaluations of the separate signed-exponent expansion in collision_rows.py. -/
 
 open QS QS.TStar.Grading QS.TStar.Grading.CollisionHorner
 
-private def forms : Fin 24 → Form := ![Row0, Row1, Row2, Row3, Row4, Row5, Row6, Row7, Row8, Row9, Row10, Row11, Row12, Row13, Row14, Row15, Row16, Row17, Row18, Row19, Row20, Row21, Row22, Row23]
+private def forms : Array Form := #[Row0, Row1, Row2, Row3, Row4, Row5, Row6, Row7, Row8, Row9, Row10, Row11, Row12, Row13, Row14, Row15, Row16, Row17, Row18, Row19, Row20, Row21, Row22, Row23]
 
-private def packed (p : QS.Cert.Place.Poly) (point : Fin 26 → ℚ) : ℚ :=
-  let cols : Fin 24 → Fin 26 := ![24,0,1,2,7,8,9,3,4,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23]
-  let value := (p.num.map fun t => (t.1 : ℚ) * ((List.finRange 24).map fun j =>
-    point (cols j) ^ QS.Cert.digit t.2 j.val).prod).sum
-  value / p.den
+private def slots : Array Nat := #[24,0,1,2,7,8,9,3,4,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23]
 
-private def check (point : Fin 26 → ℚ) (expected : Fin 24 → ℚ) : IO Unit := do
-  let ops : TableOps ℚ := ⟨id,(·+·),(·*·)⟩
-  for j in List.finRange 24 do
-    let f := forms j
-    let bands := packed f.bands.top point + point 25 * packed f.bands.lower point
-    unless bands == expected j && f.run ops point == expected j do
-      throw (IO.userError s!"collision row {j.val} differs at the rational test point")
+-- All coordinates of the two test points have denominator dividing six.
+private def monomial (v : Array ℤ) (code : ℕ) : ℤ × ℕ := Id.run do
+  let mut m := code
+  let mut value := (1 : ℤ)
+  let mut degree := 0
+  for j in slots do
+    if m=0 then break
+    let e := m % 256
+    if e ≠ 0 then
+      value := value*v[j]!^e
+      degree := degree+e
+    m := m >>> 8
+  return (value,degree)
+
+private def packed (p : QS.Cert.Place.Poly) (v : Array ℤ) : ℚ := Id.run do
+  let mut value := (0 : ℤ)
+  for (c,m) in p.num do
+    let (a,d) := monomial v m
+    if d>64 then panic! "unexpected test monomial degree"
+    value := value+c*a*6^(64-d)
+  return (value : ℚ) / ((p.den : ℚ)*6^64)
+
+private def horner (v : Array ℤ) : Expression → ℤ × ℕ
+  | .const c => (c,0)
+  | .times j p =>
+    let (a,d) := horner v p
+    (v[j.val]!*a,d+1)
+  | .hor j p q =>
+    let (a,d) := horner v p
+    let (b,e) := horner v q
+    let n := max (d+1) e
+    (v[j.val]!*a*6^(n-(d+1))+b*6^(n-e),n)
+
+private def check (v : Array ℤ) (expected : Array ℚ) : IO Unit := do
+  unless v.size == 26 && expected.size == forms.size do throw (IO.userError "incorrect collision test dimensions")
+  let h := (v[25]! : ℚ) / 6
+  let mut j := 0
+  for (f,y) in forms.zip expected do
+    let bands := packed f.bands.top v + h * packed f.bands.lower v
+    let (a,d) := horner v f.num
+    let direct := (a : ℚ) / ((f.den : ℚ)*6^d)
+    unless bands == y && direct == y do
+      throw (IO.userError s!"collision row {j} differs at the rational test point")
+    j := j+1
 
 #eval do
-  check ![(-1/3), -1, -1, -3, (3/2), -3, (-1/2), -3, -1, -1, 1, -1, (1/2), (3/2), -1, 1, 1, (1/2), (1/2), -2, (-1/2), -3, -1, -3, 1, 3]
-    ![(-78275/288), (-27805903/1152), (-1218990773/1536), (2989831/16), (1424323657/512), (149067850999/3072), (10250349/32), (2476152825/512), (95777288479/1024), (-1395022969/110592), (-57609999545/221184), (-10651567970419/1769472), (1442705113/9216), (19581692807/6144), (11020743403987/147456), (-2012169/128), (165597323/6144), (115088812947/8192), (890118467/1024), (36799658817/2048), (7689615761161/16384), (-2732515017/4096), (-105910038663/8192), (-21698664881691/65536)]
-  check ![-3, 2, 1, -1, 1, (1/3), (-2/3), (-1/3), (1/2), 1, 1, -3, (1/3), (-1/3), 1, -3, -1, 2, (3/2), 3, 1, (-1/3), (-1/2), -1, (-3/2), (1/2)]
-    ![(171351835/24576), (24448600153/1048576), (2224289216063/9437184), (-105128680841/9437184), (-322408670183/3538944), (-862383639263783/2415919104), (-83842757027/28311552), (-531105609061/14155776), (-537606870002621/7247757312), (4800989377019/150994944), (2244313432741223/19327352832), (11382661812528185/9663676416), (-5242385678843/113246208), (-2891483510924903/14495514624), (-13971416608060729/7247757312), (-250375645301/226492416), (-99976189111853/4831838208), (-21353150027529587/173946175488), (-697932587471/113246208), (-613686646048867/43486543872), (-125588374701615575/391378894848), (2031559968109/4076863488), (1590731791714345/1565515579392), (40711090593242525/1565515579392)]
+  check #[-2, -6, -6, -18, 9, -18, -3, -18, -6, -6, 6, -6, 3, 9, -6, 6, 6, 3, 3, -12, -3, -18, -6, -18, 6, 18]
+    #[(-78275/288), (-27805903/1152), (-1218990773/1536), (2989831/16), (1424323657/512), (149067850999/3072), (10250349/32), (2476152825/512), (95777288479/1024), (-1395022969/110592), (-57609999545/221184), (-10651567970419/1769472), (1442705113/9216), (19581692807/6144), (11020743403987/147456), (-2012169/128), (165597323/6144), (115088812947/8192), (890118467/1024), (36799658817/2048), (7689615761161/16384), (-2732515017/4096), (-105910038663/8192), (-21698664881691/65536)]
+  check #[-18, 12, 6, -6, 6, 2, -4, -2, 3, 6, 6, -18, 2, -2, 6, -18, -6, 12, 9, 18, 6, -2, -3, -6, -9, 3]
+    #[(171351835/24576), (24448600153/1048576), (2224289216063/9437184), (-105128680841/9437184), (-322408670183/3538944), (-862383639263783/2415919104), (-83842757027/28311552), (-531105609061/14155776), (-537606870002621/7247757312), (4800989377019/150994944), (2244313432741223/19327352832), (11382661812528185/9663676416), (-5242385678843/113246208), (-2891483510924903/14495514624), (-13971416608060729/7247757312), (-250375645301/226492416), (-99976189111853/4831838208), (-21353150027529587/173946175488), (-697932587471/113246208), (-613686646048867/43486543872), (-125588374701615575/391378894848), (2031559968109/4076863488), (1590731791714345/1565515579392), (40711090593242525/1565515579392)]
