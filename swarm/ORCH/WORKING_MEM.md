@@ -98,6 +98,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
   - X129 (K4a continued from branch X127: `logPole_normalized_rows`) cores 0-3, 3 GB, from 20:35, 4 h, pid 519825.
   - X130 (K4a continued from branch X127: `algebraicCentre_positionPole`) cores 12-15, 3 GB, from 20:35, 4 h, pid 519827.
+  - X132 (K4b continued: `RegularBoundedCentre`'s six lemmas) cores 8-11, 3 GB, from 21:08, 4 h, pid 564376.
+  - X133 (K4b continued: `RegularWallMoving`'s two lemmas) cores 12-15, 3 GB, from 21:08, 4 h, pid 564378.
   - X131 (K2b part two: `CurvePoleCells` through X128's germ form) cores 16-19, 6 GB, from 21:00, 4 h, pid 552281.
   - X125 (K3 continued: X112's files to `QS/Data/`, four of its lemmas) cores 4-7, 3 GB (raised to 6 GB at 19:52 for
     this turn, scope run-p421843-i413304: the two VelocityTorus modules), from 19:29, 4 h.
@@ -110,7 +112,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it. When each ends:
+- Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it; 32582681
+  (X125/collision_rows at be2535a, worktree `lean_X125`: the 24 row modules and `CollisionSourceChecks`). When each ends:
   `cluster_out.py`, meaning, results to the lane's INBOX. Done: X124/w30_check, w31_h04_check, frenet_build PASS (the three
   Frenet check modules' compiled files copied into X124's worktree at 20:47; at X124's merge copy them into swarm's build
   too; `lean_X124b` unused, remove at the end). X123/hierarchy_check 32574899 PASS at 2fc9d6b: `Hierarchy` and `Bridge`

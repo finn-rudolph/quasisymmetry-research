@@ -80,7 +80,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M178 (Claude), X132 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M178 (Claude), X134 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -118,3 +118,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X129 | Lean proof lane K4a continued (standing go: continuation of the plan's K4a): X127's `logPole_normalized_rows` (so `NoLogPoleTX`); continues branch X127 before its merge; brief `swarm/X129/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X129` (branch X129, from X127 ab192fe), Codex gpt-6.2-astra xhigh, cores 0-3 (shared with X128's referee), cap 3 GB (Lean included) | 2026-12-10 20:35, 4 h | RUNNING |
 | X130 | Lean proof lane K4a continued (standing go: continuation of the plan's K4a): X111's `algebraicCentre_positionPole` (so `NoSurfaceAlgCentre`); continues branch X127 before its merge; brief `swarm/X130/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X130` (branch X130, from X127 ab192fe), Codex gpt-6.2-astra xhigh, cores 12-15 (shared with X123), cap 3 GB (Lean included) | 2026-12-10 20:35, 4 h | RUNNING |
 | X131 | Lean proof lane K2b part two (standing go: the plan's K2b): `CurvePoleCells` through X128's germ form (ACCEPTED) and the bridge `curvePoleCells_of_germ`; brief `swarm/X131/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X131` (branch X131), Codex gpt-6.2-astra xhigh, cores 16-19 (shared with the orchestrator's runs), cap 6 GB (Lean included; the referee's advice) | 2026-12-10 21:00, 4 h | RUNNING |
+| X132 | Lean proof lane K4b continued (standing go: continuation of the plan's K4b): `RegularBoundedCentre`'s six named lemmas (X113's, unchanged); brief `swarm/X132/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X132` (branch X132), Codex gpt-6.2-astra xhigh, cores 8-11, cap 3 GB (Lean included) | 2026-12-10 21:08, 4 h | RUNNING |
+| X133 | Lean proof lane K4b continued (standing go: continuation of the plan's K4b): `RegularWallMoving`'s two named lemmas `moving_amplitude_eliminants`, `wall_normal_rows`; brief `swarm/X133/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X133` (branch X133), Codex gpt-6.2-astra xhigh, cores 12-15 (shared with X130), cap 3 GB (Lean included) | 2026-12-10 21:08, 4 h | RUNNING |
