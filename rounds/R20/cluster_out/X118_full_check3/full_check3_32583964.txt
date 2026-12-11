@@ -1,0 +1,16 @@
+cluster_out.py copy of job 32583964 (request X118/full_check3), 12-10 23:35 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32583964|X118-full_check3|mit_preemptable|CANCELLED by <uid>|0:0|01:31:12|12:00:00|2026-12-10T22:04:09|2026-12-10T23:35:21|0|node5004|32|320G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X118/full_check3/slurm-%j.out
+32583964.batch|batch||CANCELLED|0:0|01:31:12||2026-12-10T22:04:09|2026-12-10T23:35:21||node5004|32||||
+32583964.extern|extern||CANCELLED|0:0|01:31:12||2026-12-10T22:04:09|2026-12-10T23:35:21||node5004|32||||
+32583964.0|bash||COMPLETED|0:0|00:00:06||2026-12-10T23:33:45|2026-12-10T23:33:51||node5004|32||6780K||
+
+== Slurm log slurm-32583964.out (1037 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X118/full_check3/slurm-32583964.out
+host node5004 job 32583964 restart 0 start 2026-12-10T22:04:15-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X118/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X118 commit $(git rev-parse HEAD) (expected 4a48d78)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; /usr/bin/time -v ./check.sh 2>&1 | grep -vE "^(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)"; r=${PIPESTATUS[0]}; echo "exit check.sh $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node5004: 32 CPUs are second threads of a core already in the allocation: workers beyond 32 share cores (sbatch --hint=nomultithread asks for whole cores)
+X118 commit 4a48d780ebe0b1c9c9937e1a8cfef91c834414bf (expected 4a48d78)
+[2026-12-10T23:35:21.262] error: *** JOB 32583964 ON node5004 CANCELLED AT 2026-12-10T23:35:21 DUE to SIGNAL Terminated ***
+
