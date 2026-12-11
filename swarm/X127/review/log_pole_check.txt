@@ -1,0 +1,60 @@
+source lean/QS/Data/TStar4.lean 6c21b94fee4b9b0a46c368689959f02afdfe53eb196bb5fa90a426ad64882773
+seed 1
+  sanity: D_t, D_a, D_c, D_d, D_u - D_v agree with the kernel-checked chart identities
+  R0_Xi: clearing t^-2 w^-6 L^-1; face at t=w=0 equals Q; weighted bound 4 holds; 141 terms (T,W,e)
+    [e^4] at T=0 is zero; [e^4] total terms 1
+  R1_W12: clearing t^-4 w^-7 L^-2; face at t=w=0 equals Q; weighted bound 2 holds; 461 terms (T,W,e)
+    [e^2] at T=0 is zero; [e^2] total terms 0
+  R3_H04: clearing t^-3 w^-8 L^-3; face at t=w=0 equals Q; weighted bound 2 holds; 867 terms (T,W,e)
+    [e^2] at T=0 is zero; [e^2] total terms 0
+  t^2 L^2 Ez in (w, t^2); residue U = 5 dl/2, residue V = 0; Ez = poly t^-2 w^0 L^-2
+  Ea = expected modulo weight > 4 or weight 4 with t factor (L power 0)
+  Eb = expected modulo weight > 4 or weight 4 with t factor (L power -1)
+  Ez = expected modulo weight > 4 or weight 4 with t factor (L power -2)
+seed 2
+  sanity: D_t, D_a, D_c, D_d, D_u - D_v agree with the kernel-checked chart identities
+  R0_Xi: clearing t^-2 w^-6 L^-1; face at t=w=0 equals Q; weighted bound 4 holds; 141 terms (T,W,e)
+  R1_W12: clearing t^-4 w^-7 L^-2; face at t=w=0 equals Q; weighted bound 2 holds; 461 terms (T,W,e)
+  R3_H04: clearing t^-3 w^-8 L^-3; face at t=w=0 equals Q; weighted bound 2 holds; 867 terms (T,W,e)
+  t^2 L^2 Ez in (w, t^2); residue U = 5 dl/2, residue V = 0; Ez = poly t^-2 w^0 L^-2
+  Ea = expected modulo weight > 4 or weight 4 with t factor (L power 0)
+  Eb = expected modulo weight > 4 or weight 4 with t factor (L power -1)
+  Ez = expected modulo weight > 4 or weight 4 with t factor (L power -2)
+seed 3
+  sanity: D_t, D_a, D_c, D_d, D_u - D_v agree with the kernel-checked chart identities
+  R0_Xi: clearing t^-2 w^-6 L^-1; face at t=w=0 equals Q; weighted bound 4 holds; 141 terms (T,W,e)
+  R1_W12: clearing t^-4 w^-7 L^-2; face at t=w=0 equals Q; weighted bound 2 holds; 461 terms (T,W,e)
+  R3_H04: clearing t^-3 w^-8 L^-3; face at t=w=0 equals Q; weighted bound 2 holds; 867 terms (T,W,e)
+  t^2 L^2 Ez in (w, t^2); residue U = 5 dl/2, residue V = 0; Ez = poly t^-2 w^0 L^-2
+  Ea = expected modulo weight > 4 or weight 4 with t factor (L power 0)
+  Eb = expected modulo weight > 4 or weight 4 with t factor (L power -1)
+  Ez = expected modulo weight > 4 or weight 4 with t factor (L power -2)
+seed 4
+  sanity: D_t, D_a, D_c, D_d, D_u - D_v agree with the kernel-checked chart identities
+  R0_Xi: clearing t^-2 w^-6 L^-1; face at t=w=0 equals Q; weighted bound 4 holds; 141 terms (T,W,e)
+  R1_W12: clearing t^-4 w^-7 L^-2; face at t=w=0 equals Q; weighted bound 2 holds; 461 terms (T,W,e)
+  R3_H04: clearing t^-3 w^-8 L^-3; face at t=w=0 equals Q; weighted bound 2 holds; 867 terms (T,W,e)
+  t^2 L^2 Ez in (w, t^2); residue U = 5 dl/2, residue V = 0; Ez = poly t^-2 w^0 L^-2
+  Ea = expected modulo weight > 4 or weight 4 with t factor (L power 0)
+  Eb = expected modulo weight > 4 or weight 4 with t factor (L power -1)
+  Ez = expected modulo weight > 4 or weight 4 with t factor (L power -2)
+seed 5
+  sanity: D_t, D_a, D_c, D_d, D_u - D_v agree with the kernel-checked chart identities
+  R0_Xi: clearing t^-2 w^-6 L^-1; face at t=w=0 equals Q; weighted bound 4 holds; 141 terms (T,W,e)
+  R1_W12: clearing t^-4 w^-7 L^-2; face at t=w=0 equals Q; weighted bound 2 holds; 461 terms (T,W,e)
+  R3_H04: clearing t^-3 w^-8 L^-3; face at t=w=0 equals Q; weighted bound 2 holds; 867 terms (T,W,e)
+  t^2 L^2 Ez in (w, t^2); residue U = 5 dl/2, residue V = 0; Ez = poly t^-2 w^0 L^-2
+  Ea = expected modulo weight > 4 or weight 4 with t factor (L power 0)
+  Eb = expected modulo weight > 4 or weight 4 with t factor (L power -1)
+  Ez = expected modulo weight > 4 or weight 4 with t factor (L power -2)
+seed 6
+  sanity: D_t, D_a, D_c, D_d, D_u - D_v agree with the kernel-checked chart identities
+  R0_Xi: clearing t^-2 w^-6 L^-1; face at t=w=0 equals Q; weighted bound 4 holds; 141 terms (T,W,e)
+  R1_W12: clearing t^-4 w^-7 L^-2; face at t=w=0 equals Q; weighted bound 2 holds; 461 terms (T,W,e)
+  R3_H04: clearing t^-3 w^-8 L^-3; face at t=w=0 equals Q; weighted bound 2 holds; 867 terms (T,W,e)
+  t^2 L^2 Ez in (w, t^2); residue U = 5 dl/2, residue V = 0; Ez = poly t^-2 w^0 L^-2
+  Ea = expected modulo weight > 4 or weight 4 with t factor (L power 0)
+  Eb = expected modulo weight > 4 or weight 4 with t factor (L power -1)
+  Ez = expected modulo weight > 4 or weight 4 with t factor (L power -2)
+PASS
+exit 0
