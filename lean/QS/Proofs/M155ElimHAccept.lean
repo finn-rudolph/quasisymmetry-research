@@ -7,11 +7,322 @@ module
 -- sha256 swarm/M146/attach/rows/rows_jet.txt bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8
 
 public import QS.Statements.M155ElimHAccept
+import QS.Lib.CertGridReplay
 
 namespace QS
 
-public theorem M155ElimHAccept.proof : M155ElimHAccept := by
-  unfold M155ElimHAccept
-  decide +kernel
+open Cert.ElimReplay
+
+set_option Elab.async false
+
+set_option maxRecDepth 32000
+
+private theorem points0 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 32 = true := by decide +kernel
+
+private theorem points32 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 32 32 = true := by decide +kernel
+
+private theorem points64 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 64 32 = true := by decide +kernel
+
+private theorem points96 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 96 32 = true := by decide +kernel
+
+private theorem points128 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 128 32 = true := by decide +kernel
+
+private theorem points160 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 160 32 = true := by decide +kernel
+
+private theorem points192 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 192 32 = true := by decide +kernel
+
+private theorem points224 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 224 32 = true := by decide +kernel
+
+private theorem points256 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 256 32 = true := by decide +kernel
+
+private theorem points288 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 288 32 = true := by decide +kernel
+
+private theorem points320 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 320 32 = true := by decide +kernel
+
+private theorem points352 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 352 32 = true := by decide +kernel
+
+private theorem points384 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 384 32 = true := by decide +kernel
+
+private theorem points416 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 416 32 = true := by decide +kernel
+
+private theorem points448 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 448 32 = true := by decide +kernel
+
+private theorem points480 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 480 32 = true := by decide +kernel
+
+private theorem points512 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 512 32 = true := by decide +kernel
+
+private theorem points544 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 544 32 = true := by decide +kernel
+
+private theorem points576 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 576 32 = true := by decide +kernel
+
+private theorem points608 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 608 32 = true := by decide +kernel
+
+private theorem points640 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 640 32 = true := by decide +kernel
+
+private theorem points672 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 672 32 = true := by decide +kernel
+
+private theorem points704 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 704 32 = true := by decide +kernel
+
+private theorem points736 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 736 32 = true := by decide +kernel
+
+private theorem points768 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 768 32 = true := by decide +kernel
+
+private theorem points800 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 800 32 = true := by decide +kernel
+
+private theorem points832 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 832 32 = true := by decide +kernel
+
+private theorem points864 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 864 32 = true := by decide +kernel
+
+private theorem points896 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 896 32 = true := by decide +kernel
+
+private theorem points928 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 928 32 = true := by decide +kernel
+
+private theorem points960 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 960 32 = true := by decide +kernel
+
+private theorem points992 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 992 32 = true := by decide +kernel
+
+private theorem points1024 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1024 32 = true := by decide +kernel
+
+private theorem points1056 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1056 32 = true := by decide +kernel
+
+private theorem points1088 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1088 32 = true := by decide +kernel
+
+private theorem points1120 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1120 32 = true := by decide +kernel
+
+private theorem points1152 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1152 32 = true := by decide +kernel
+
+private theorem points1184 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1184 32 = true := by decide +kernel
+
+private theorem points1216 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1216 32 = true := by decide +kernel
+
+private theorem points1248 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1248 32 = true := by decide +kernel
+
+private theorem points1280 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1280 32 = true := by decide +kernel
+
+private theorem points1312 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1312 32 = true := by decide +kernel
+
+private theorem points1344 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1344 32 = true := by decide +kernel
+
+private theorem points1376 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1376 32 = true := by decide +kernel
+
+private theorem points1408 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1408 32 = true := by decide +kernel
+
+private theorem points1440 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1440 32 = true := by decide +kernel
+
+private theorem points1472 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1472 32 = true := by decide +kernel
+
+private theorem points1504 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1504 32 = true := by decide +kernel
+
+private theorem points1536 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1536 32 = true := by decide +kernel
+
+private theorem points1568 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1568 32 = true := by decide +kernel
+
+private theorem points1600 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1600 32 = true := by decide +kernel
+
+private theorem points1632 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1632 32 = true := by decide +kernel
+
+private theorem points1664 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1664 32 = true := by decide +kernel
+
+private theorem points1696 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1696 32 = true := by decide +kernel
+
+private theorem points1728 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1728 32 = true := by decide +kernel
+
+private theorem points1760 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1760 32 = true := by decide +kernel
+
+private theorem points1792 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1792 32 = true := by decide +kernel
+
+private theorem points1824 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1824 32 = true := by decide +kernel
+
+private theorem points1856 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1856 32 = true := by decide +kernel
+
+private theorem points1888 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1888 32 = true := by decide +kernel
+
+private theorem points1920 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1920 32 = true := by decide +kernel
+
+private theorem points1952 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1952 32 = true := by decide +kernel
+
+private theorem points1984 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1984 32 = true := by decide +kernel
+
+private theorem points2016 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2016 32 = true := by decide +kernel
+
+private theorem points2048 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2048 32 = true := by decide +kernel
+
+private theorem points2080 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2080 32 = true := by decide +kernel
+
+private theorem points2112 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2112 32 = true := by decide +kernel
+
+private theorem points2144 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2144 32 = true := by decide +kernel
+
+private theorem points2176 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2176 32 = true := by decide +kernel
+
+private theorem points2208 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2208 32 = true := by decide +kernel
+
+private theorem points2240 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2240 32 = true := by decide +kernel
+
+private theorem points2272 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2272 32 = true := by decide +kernel
+
+private theorem points2304 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2304 32 = true := by decide +kernel
+
+private theorem points2336 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2336 32 = true := by decide +kernel
+
+private theorem points2368 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2368 32 = true := by decide +kernel
+
+private theorem points2400 : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2400 30 = true := by decide +kernel
+
+private theorem allPoints : interval Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 2430 = true :=
+  (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 1216 1214
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 608 608
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 288 320
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 128 160
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 64 64
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 0 32 32
+    points0
+    points32)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 64 32 32
+    points64
+    points96))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 128 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 128 32 32
+    points128
+    points160)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 192 32 64
+    points192
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 224 32 32
+    points224
+    points256))))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 288 160 160
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 288 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 288 32 32
+    points288
+    points320)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 352 32 64
+    points352
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 384 32 32
+    points384
+    points416)))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 448 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 448 32 32
+    points448
+    points480)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 512 32 64
+    points512
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 544 32 32
+    points544
+    points576)))))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 608 288 320
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 608 128 160
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 608 64 64
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 608 32 32
+    points608
+    points640)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 672 32 32
+    points672
+    points704))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 736 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 736 32 32
+    points736
+    points768)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 800 32 64
+    points800
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 832 32 32
+    points832
+    points864))))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 896 160 160
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 896 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 896 32 32
+    points896
+    points928)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 960 32 64
+    points960
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 992 32 32
+    points992
+    points1024)))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1056 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1056 32 32
+    points1056
+    points1088)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1120 32 64
+    points1120
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1152 32 32
+    points1152
+    points1184))))))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1216 608 606
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1216 288 320
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1216 128 160
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1216 64 64
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1216 32 32
+    points1216
+    points1248)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1280 32 32
+    points1280
+    points1312))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1344 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1344 32 32
+    points1344
+    points1376)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1408 32 64
+    points1408
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1440 32 32
+    points1440
+    points1472))))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1504 160 160
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1504 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1504 32 32
+    points1504
+    points1536)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1568 32 64
+    points1568
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1600 32 32
+    points1600
+    points1632)))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1664 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1664 32 32
+    points1664
+    points1696)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1728 32 64
+    points1728
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1760 32 32
+    points1760
+    points1792)))))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1824 288 318
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1824 128 160
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1824 64 64
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1824 32 32
+    points1824
+    points1856)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1888 32 32
+    points1888
+    points1920))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1952 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 1952 32 32
+    points1952
+    points1984)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2016 32 64
+    points2016
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2048 32 32
+    points2048
+    points2080))))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2112 160 158
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2112 64 96
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2112 32 32
+    points2112
+    points2144)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2176 32 64
+    points2176
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2208 32 32
+    points2208
+    points2240)))
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2272 64 94
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2272 32 32
+    points2272
+    points2304)
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2336 32 62
+    points2336
+    (join Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2368 32 30
+    points2368
+    points2400)))))))
+
+public theorem M155ElimHAccept.proof : M155ElimHAccept :=
+  ⟨by decide +kernel, cover Cert.Data.M155ElimH.cert [2, 2, 17, 4, 2] 2430 (by decide +kernel) (by decide +kernel) allPoints⟩
 
 end QS

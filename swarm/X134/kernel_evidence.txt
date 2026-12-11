@@ -1,0 +1,35 @@
+Local compiler: Lean 4.36.0, LEAN_NUM_THREADS=1, lane X134, cgroup cap 6 GiB.
+X134 branch af53b2c; final checked statements are identical at c054dc4.
+
+lake build QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Accept
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Replay1 (48s)
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Replay0 (22s)
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Replay (573ms)
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Accept (471ms)
+  Build completed successfully (2121 jobs).
+The two interval groups cover 148 actual source monomials. Chart/power/prefix setup was built separately.
+
+#print axioms, after importing each of the three named public modules
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesW11Accept.proof: [propext, Classical.choice, Quot.sound]
+  QS.M152CurveIiAlt2SeriesDeAccept.proof: [propext, Classical.choice, Quot.sound]
+  QS.M152CurveIiFullSeriesDeAccept.proof: [propext, Classical.choice, Quot.sound]
+
+Hash lint of materialized (eval%) literals: use cluster/lint_packed.py (docstring).
+43 accumulator windows covering complete R0Xi (M152 Alt2) and W11 (M155 W0p1).
+  1054 distinct block payloads; all >= 2^64; 1054 distinct low-64 classes; largest class 1.
+  Maximum 2-adic valuation 0; 0 payloads with valuation >= 32.
+All 865 frozen file hashes and all 911 draft source file hashes at af53b2c match the register.
+
+Source lint on all 911 series witness files at af53b2c found an explicit low-word class of
+14 in each chart's ReplayPowers. These are the frozen alphabet's 14 constant single-letter
+monomials, each used once in the image list. The M152 power data took 2.5 s to build.
+The separate packed-payload sample above measures the format used for the large tables.
+
+Workstation follow-up (exact public proof sources, X134).
+lake build QS.Proofs.M155Clearing{R3H04,R4H13,R5H22,R6H31,R7H40}Accept
+  Five successful public proofs, 33–41 s per module; 179.91 s for the job, 3882212 KiB peak.
+  Before the change X118 had stopped R3H04 at 4 GiB and the other four were pending.
+lake build QS.Proofs.M152CurveIiFullSeriesFieldUAccept
+  Alt2 and Full both pass. Job 96.49 s, 2123316 KiB peak. The original Alt2 proof was
+  killed at the 6 GiB cap after 43 s in this lane; X118 stopped it at 4 GiB.
+  The corrected W11 timings in the local build log are 22 s and 48 s.

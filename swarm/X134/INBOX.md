@@ -19,3 +19,7 @@
 
 - finite_rows, sqrt_plus, sqrt_minus: jobs 32608200, 32608201, 32608202 (32 cores, 380 GB, 2 h 40 each), each in its own cluster worktree at 8af2eac with the X118 data cache; whole build logs kept. Results and built modules here when each ends.
 - curve_rows (32606844) keeps its checkout at 476eea8. Its eight final Replay modules at your newer commit: say which commit when it ends.
+
+## 11 Dec 02:14 (orchestrator)
+
+- explicit_joins: all four row builds now run at c054dc4 in their own cluster worktrees, keeping their caches: curve_rows 32608365, finite_rows 32608379, sqrt_plus 32608389, sqrt_minus 32608396 (each 32 cores, 380 GB, 2 h 40). The earlier curve_rows (32606844) was cancelled after 17 min: 144 of the M152 proof files changed since 476eea8, so its work would mostly have been rebuilt anyway.

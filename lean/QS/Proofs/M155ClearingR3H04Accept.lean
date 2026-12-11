@@ -20,11 +20,300 @@ module
 -- sha256 swarm/M146/attach/rows/field.txt 6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a
 
 public import QS.Statements.M155ClearingR3H04Accept
+import QS.Lib.CertClearingReplay
 
 namespace QS
 
+open Cert.Place.ClearingReplay
+
+set_option Elab.async false
+
+set_option maxRecDepth 32000
+
+private theorem terms0 : interval Cert.Data.M155ClearingR3H04.cert 0 32 = true := by decide +kernel
+
+private theorem terms32 : interval Cert.Data.M155ClearingR3H04.cert 32 32 = true := by decide +kernel
+
+private theorem terms64 : interval Cert.Data.M155ClearingR3H04.cert 64 32 = true := by decide +kernel
+
+private theorem terms96 : interval Cert.Data.M155ClearingR3H04.cert 96 32 = true := by decide +kernel
+
+private theorem terms128 : interval Cert.Data.M155ClearingR3H04.cert 128 32 = true := by decide +kernel
+
+private theorem terms160 : interval Cert.Data.M155ClearingR3H04.cert 160 32 = true := by decide +kernel
+
+private theorem terms192 : interval Cert.Data.M155ClearingR3H04.cert 192 32 = true := by decide +kernel
+
+private theorem terms224 : interval Cert.Data.M155ClearingR3H04.cert 224 32 = true := by decide +kernel
+
+private theorem terms256 : interval Cert.Data.M155ClearingR3H04.cert 256 32 = true := by decide +kernel
+
+private theorem terms288 : interval Cert.Data.M155ClearingR3H04.cert 288 32 = true := by decide +kernel
+
+private theorem terms320 : interval Cert.Data.M155ClearingR3H04.cert 320 32 = true := by decide +kernel
+
+private theorem terms352 : interval Cert.Data.M155ClearingR3H04.cert 352 32 = true := by decide +kernel
+
+private theorem terms384 : interval Cert.Data.M155ClearingR3H04.cert 384 32 = true := by decide +kernel
+
+private theorem terms416 : interval Cert.Data.M155ClearingR3H04.cert 416 32 = true := by decide +kernel
+
+private theorem terms448 : interval Cert.Data.M155ClearingR3H04.cert 448 32 = true := by decide +kernel
+
+private theorem terms480 : interval Cert.Data.M155ClearingR3H04.cert 480 32 = true := by decide +kernel
+
+private theorem terms512 : interval Cert.Data.M155ClearingR3H04.cert 512 32 = true := by decide +kernel
+
+private theorem terms544 : interval Cert.Data.M155ClearingR3H04.cert 544 32 = true := by decide +kernel
+
+private theorem terms576 : interval Cert.Data.M155ClearingR3H04.cert 576 32 = true := by decide +kernel
+
+private theorem terms608 : interval Cert.Data.M155ClearingR3H04.cert 608 32 = true := by decide +kernel
+
+private theorem terms640 : interval Cert.Data.M155ClearingR3H04.cert 640 32 = true := by decide +kernel
+
+private theorem terms672 : interval Cert.Data.M155ClearingR3H04.cert 672 32 = true := by decide +kernel
+
+private theorem terms704 : interval Cert.Data.M155ClearingR3H04.cert 704 32 = true := by decide +kernel
+
+private theorem terms736 : interval Cert.Data.M155ClearingR3H04.cert 736 32 = true := by decide +kernel
+
+private theorem terms768 : interval Cert.Data.M155ClearingR3H04.cert 768 32 = true := by decide +kernel
+
+private theorem terms800 : interval Cert.Data.M155ClearingR3H04.cert 800 32 = true := by decide +kernel
+
+private theorem terms832 : interval Cert.Data.M155ClearingR3H04.cert 832 32 = true := by decide +kernel
+
+private theorem terms864 : interval Cert.Data.M155ClearingR3H04.cert 864 32 = true := by decide +kernel
+
+private theorem terms896 : interval Cert.Data.M155ClearingR3H04.cert 896 32 = true := by decide +kernel
+
+private theorem terms928 : interval Cert.Data.M155ClearingR3H04.cert 928 32 = true := by decide +kernel
+
+private theorem terms960 : interval Cert.Data.M155ClearingR3H04.cert 960 32 = true := by decide +kernel
+
+private theorem terms992 : interval Cert.Data.M155ClearingR3H04.cert 992 32 = true := by decide +kernel
+
+private theorem terms1024 : interval Cert.Data.M155ClearingR3H04.cert 1024 32 = true := by decide +kernel
+
+private theorem terms1056 : interval Cert.Data.M155ClearingR3H04.cert 1056 32 = true := by decide +kernel
+
+private theorem terms1088 : interval Cert.Data.M155ClearingR3H04.cert 1088 32 = true := by decide +kernel
+
+private theorem terms1120 : interval Cert.Data.M155ClearingR3H04.cert 1120 32 = true := by decide +kernel
+
+private theorem terms1152 : interval Cert.Data.M155ClearingR3H04.cert 1152 32 = true := by decide +kernel
+
+private theorem terms1184 : interval Cert.Data.M155ClearingR3H04.cert 1184 32 = true := by decide +kernel
+
+private theorem terms1216 : interval Cert.Data.M155ClearingR3H04.cert 1216 32 = true := by decide +kernel
+
+private theorem terms1248 : interval Cert.Data.M155ClearingR3H04.cert 1248 32 = true := by decide +kernel
+
+private theorem terms1280 : interval Cert.Data.M155ClearingR3H04.cert 1280 32 = true := by decide +kernel
+
+private theorem terms1312 : interval Cert.Data.M155ClearingR3H04.cert 1312 32 = true := by decide +kernel
+
+private theorem terms1344 : interval Cert.Data.M155ClearingR3H04.cert 1344 32 = true := by decide +kernel
+
+private theorem terms1376 : interval Cert.Data.M155ClearingR3H04.cert 1376 32 = true := by decide +kernel
+
+private theorem terms1408 : interval Cert.Data.M155ClearingR3H04.cert 1408 32 = true := by decide +kernel
+
+private theorem terms1440 : interval Cert.Data.M155ClearingR3H04.cert 1440 32 = true := by decide +kernel
+
+private theorem terms1472 : interval Cert.Data.M155ClearingR3H04.cert 1472 32 = true := by decide +kernel
+
+private theorem terms1504 : interval Cert.Data.M155ClearingR3H04.cert 1504 32 = true := by decide +kernel
+
+private theorem terms1536 : interval Cert.Data.M155ClearingR3H04.cert 1536 32 = true := by decide +kernel
+
+private theorem terms1568 : interval Cert.Data.M155ClearingR3H04.cert 1568 32 = true := by decide +kernel
+
+private theorem terms1600 : interval Cert.Data.M155ClearingR3H04.cert 1600 32 = true := by decide +kernel
+
+private theorem terms1632 : interval Cert.Data.M155ClearingR3H04.cert 1632 32 = true := by decide +kernel
+
+private theorem terms1664 : interval Cert.Data.M155ClearingR3H04.cert 1664 32 = true := by decide +kernel
+
+private theorem terms1696 : interval Cert.Data.M155ClearingR3H04.cert 1696 32 = true := by decide +kernel
+
+private theorem terms1728 : interval Cert.Data.M155ClearingR3H04.cert 1728 32 = true := by decide +kernel
+
+private theorem terms1760 : interval Cert.Data.M155ClearingR3H04.cert 1760 32 = true := by decide +kernel
+
+private theorem terms1792 : interval Cert.Data.M155ClearingR3H04.cert 1792 32 = true := by decide +kernel
+
+private theorem terms1824 : interval Cert.Data.M155ClearingR3H04.cert 1824 32 = true := by decide +kernel
+
+private theorem terms1856 : interval Cert.Data.M155ClearingR3H04.cert 1856 32 = true := by decide +kernel
+
+private theorem terms1888 : interval Cert.Data.M155ClearingR3H04.cert 1888 32 = true := by decide +kernel
+
+private theorem terms1920 : interval Cert.Data.M155ClearingR3H04.cert 1920 32 = true := by decide +kernel
+
+private theorem terms1952 : interval Cert.Data.M155ClearingR3H04.cert 1952 32 = true := by decide +kernel
+
+private theorem terms1984 : interval Cert.Data.M155ClearingR3H04.cert 1984 32 = true := by decide +kernel
+
+private theorem terms2016 : interval Cert.Data.M155ClearingR3H04.cert 2016 32 = true := by decide +kernel
+
+private theorem terms2048 : interval Cert.Data.M155ClearingR3H04.cert 2048 32 = true := by decide +kernel
+
+private theorem terms2080 : interval Cert.Data.M155ClearingR3H04.cert 2080 32 = true := by decide +kernel
+
+private theorem terms2112 : interval Cert.Data.M155ClearingR3H04.cert 2112 32 = true := by decide +kernel
+
+private theorem terms2144 : interval Cert.Data.M155ClearingR3H04.cert 2144 32 = true := by decide +kernel
+
+private theorem terms2176 : interval Cert.Data.M155ClearingR3H04.cert 2176 32 = true := by decide +kernel
+
+private theorem terms2208 : interval Cert.Data.M155ClearingR3H04.cert 2208 27 = true := by decide +kernel
+
+private theorem allTerms : interval Cert.Data.M155ClearingR3H04.cert 0 2235 = true :=
+  (join Cert.Data.M155ClearingR3H04.cert 0 1120 1115
+    (join Cert.Data.M155ClearingR3H04.cert 0 544 576
+    (join Cert.Data.M155ClearingR3H04.cert 0 256 288
+    (join Cert.Data.M155ClearingR3H04.cert 0 128 128
+    (join Cert.Data.M155ClearingR3H04.cert 0 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 0 32 32
+    terms0
+    terms32)
+    (join Cert.Data.M155ClearingR3H04.cert 64 32 32
+    terms64
+    terms96))
+    (join Cert.Data.M155ClearingR3H04.cert 128 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 128 32 32
+    terms128
+    terms160)
+    (join Cert.Data.M155ClearingR3H04.cert 192 32 32
+    terms192
+    terms224)))
+    (join Cert.Data.M155ClearingR3H04.cert 256 128 160
+    (join Cert.Data.M155ClearingR3H04.cert 256 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 256 32 32
+    terms256
+    terms288)
+    (join Cert.Data.M155ClearingR3H04.cert 320 32 32
+    terms320
+    terms352))
+    (join Cert.Data.M155ClearingR3H04.cert 384 64 96
+    (join Cert.Data.M155ClearingR3H04.cert 384 32 32
+    terms384
+    terms416)
+    (join Cert.Data.M155ClearingR3H04.cert 448 32 64
+    terms448
+    (join Cert.Data.M155ClearingR3H04.cert 480 32 32
+    terms480
+    terms512)))))
+    (join Cert.Data.M155ClearingR3H04.cert 544 288 288
+    (join Cert.Data.M155ClearingR3H04.cert 544 128 160
+    (join Cert.Data.M155ClearingR3H04.cert 544 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 544 32 32
+    terms544
+    terms576)
+    (join Cert.Data.M155ClearingR3H04.cert 608 32 32
+    terms608
+    terms640))
+    (join Cert.Data.M155ClearingR3H04.cert 672 64 96
+    (join Cert.Data.M155ClearingR3H04.cert 672 32 32
+    terms672
+    terms704)
+    (join Cert.Data.M155ClearingR3H04.cert 736 32 64
+    terms736
+    (join Cert.Data.M155ClearingR3H04.cert 768 32 32
+    terms768
+    terms800))))
+    (join Cert.Data.M155ClearingR3H04.cert 832 128 160
+    (join Cert.Data.M155ClearingR3H04.cert 832 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 832 32 32
+    terms832
+    terms864)
+    (join Cert.Data.M155ClearingR3H04.cert 896 32 32
+    terms896
+    terms928))
+    (join Cert.Data.M155ClearingR3H04.cert 960 64 96
+    (join Cert.Data.M155ClearingR3H04.cert 960 32 32
+    terms960
+    terms992)
+    (join Cert.Data.M155ClearingR3H04.cert 1024 32 64
+    terms1024
+    (join Cert.Data.M155ClearingR3H04.cert 1056 32 32
+    terms1056
+    terms1088))))))
+    (join Cert.Data.M155ClearingR3H04.cert 1120 544 571
+    (join Cert.Data.M155ClearingR3H04.cert 1120 256 288
+    (join Cert.Data.M155ClearingR3H04.cert 1120 128 128
+    (join Cert.Data.M155ClearingR3H04.cert 1120 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 1120 32 32
+    terms1120
+    terms1152)
+    (join Cert.Data.M155ClearingR3H04.cert 1184 32 32
+    terms1184
+    terms1216))
+    (join Cert.Data.M155ClearingR3H04.cert 1248 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 1248 32 32
+    terms1248
+    terms1280)
+    (join Cert.Data.M155ClearingR3H04.cert 1312 32 32
+    terms1312
+    terms1344)))
+    (join Cert.Data.M155ClearingR3H04.cert 1376 128 160
+    (join Cert.Data.M155ClearingR3H04.cert 1376 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 1376 32 32
+    terms1376
+    terms1408)
+    (join Cert.Data.M155ClearingR3H04.cert 1440 32 32
+    terms1440
+    terms1472))
+    (join Cert.Data.M155ClearingR3H04.cert 1504 64 96
+    (join Cert.Data.M155ClearingR3H04.cert 1504 32 32
+    terms1504
+    terms1536)
+    (join Cert.Data.M155ClearingR3H04.cert 1568 32 64
+    terms1568
+    (join Cert.Data.M155ClearingR3H04.cert 1600 32 32
+    terms1600
+    terms1632)))))
+    (join Cert.Data.M155ClearingR3H04.cert 1664 288 283
+    (join Cert.Data.M155ClearingR3H04.cert 1664 128 160
+    (join Cert.Data.M155ClearingR3H04.cert 1664 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 1664 32 32
+    terms1664
+    terms1696)
+    (join Cert.Data.M155ClearingR3H04.cert 1728 32 32
+    terms1728
+    terms1760))
+    (join Cert.Data.M155ClearingR3H04.cert 1792 64 96
+    (join Cert.Data.M155ClearingR3H04.cert 1792 32 32
+    terms1792
+    terms1824)
+    (join Cert.Data.M155ClearingR3H04.cert 1856 32 64
+    terms1856
+    (join Cert.Data.M155ClearingR3H04.cert 1888 32 32
+    terms1888
+    terms1920))))
+    (join Cert.Data.M155ClearingR3H04.cert 1952 128 155
+    (join Cert.Data.M155ClearingR3H04.cert 1952 64 64
+    (join Cert.Data.M155ClearingR3H04.cert 1952 32 32
+    terms1952
+    terms1984)
+    (join Cert.Data.M155ClearingR3H04.cert 2016 32 32
+    terms2016
+    terms2048))
+    (join Cert.Data.M155ClearingR3H04.cert 2080 64 91
+    (join Cert.Data.M155ClearingR3H04.cert 2080 32 32
+    terms2080
+    terms2112)
+    (join Cert.Data.M155ClearingR3H04.cert 2144 32 59
+    terms2144
+    (join Cert.Data.M155ClearingR3H04.cert 2176 32 27
+    terms2176
+    terms2208)))))))
+
 public theorem M155ClearingR3H04Accept.proof : M155ClearingR3H04Accept := by
-  unfold M155ClearingR3H04Accept
+  unfold M155ClearingR3H04Accept Cert.Place.checkClearing
+  rw [substitute Cert.Data.M155ClearingR3H04.cert 2235 (by decide +kernel) allTerms]
   decide +kernel
 
 end QS

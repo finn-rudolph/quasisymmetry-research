@@ -7,11 +7,198 @@ module
 -- sha256 swarm/M146/attach/rows/rows_jet.txt bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8
 
 public import QS.Statements.M152ElimRUY3PY34Accept
+import QS.Lib.CertGridReplay
 
 namespace QS
 
-public theorem M152ElimRUY3PY34Accept.proof : M152ElimRUY3PY34Accept := by
-  unfold M152ElimRUY3PY34Accept
-  decide +kernel
+open Cert.ElimReplay
+
+set_option Elab.async false
+
+set_option maxRecDepth 32000
+
+private theorem points0 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 0 12 = true := by decide +kernel
+
+private theorem points12 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 12 12 = true := by decide +kernel
+
+private theorem points24 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 24 12 = true := by decide +kernel
+
+private theorem points36 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 36 12 = true := by decide +kernel
+
+private theorem points48 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 48 12 = true := by decide +kernel
+
+private theorem points60 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 60 12 = true := by decide +kernel
+
+private theorem points72 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 72 12 = true := by decide +kernel
+
+private theorem points84 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 84 12 = true := by decide +kernel
+
+private theorem points96 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 96 12 = true := by decide +kernel
+
+private theorem points108 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 108 12 = true := by decide +kernel
+
+private theorem points120 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 120 12 = true := by decide +kernel
+
+private theorem points132 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 132 12 = true := by decide +kernel
+
+private theorem points144 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 144 12 = true := by decide +kernel
+
+private theorem points156 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 156 12 = true := by decide +kernel
+
+private theorem points168 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 168 12 = true := by decide +kernel
+
+private theorem points180 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 180 12 = true := by decide +kernel
+
+private theorem points192 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 192 12 = true := by decide +kernel
+
+private theorem points204 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 204 12 = true := by decide +kernel
+
+private theorem points216 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 216 12 = true := by decide +kernel
+
+private theorem points228 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 228 12 = true := by decide +kernel
+
+private theorem points240 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 240 12 = true := by decide +kernel
+
+private theorem points252 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 252 12 = true := by decide +kernel
+
+private theorem points264 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 264 12 = true := by decide +kernel
+
+private theorem points276 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 276 12 = true := by decide +kernel
+
+private theorem points288 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 288 12 = true := by decide +kernel
+
+private theorem points300 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 300 12 = true := by decide +kernel
+
+private theorem points312 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 312 12 = true := by decide +kernel
+
+private theorem points324 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 324 12 = true := by decide +kernel
+
+private theorem points336 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 336 12 = true := by decide +kernel
+
+private theorem points348 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 348 12 = true := by decide +kernel
+
+private theorem points360 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 360 12 = true := by decide +kernel
+
+private theorem points372 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 372 12 = true := by decide +kernel
+
+private theorem points384 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 384 12 = true := by decide +kernel
+
+private theorem points396 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 396 12 = true := by decide +kernel
+
+private theorem points408 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 408 12 = true := by decide +kernel
+
+private theorem points420 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 420 12 = true := by decide +kernel
+
+private theorem points432 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 432 12 = true := by decide +kernel
+
+private theorem points444 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 444 12 = true := by decide +kernel
+
+private theorem points456 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 456 12 = true := by decide +kernel
+
+private theorem points468 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 468 12 = true := by decide +kernel
+
+private theorem points480 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 480 12 = true := by decide +kernel
+
+private theorem points492 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 492 12 = true := by decide +kernel
+
+private theorem points504 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 504 12 = true := by decide +kernel
+
+private theorem points516 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 516 12 = true := by decide +kernel
+
+private theorem points528 : interval Cert.Data.M152ElimRUY3PY34.cert [533] 528 6 = true := by decide +kernel
+
+private theorem allPoints : interval Cert.Data.M152ElimRUY3PY34.cert [533] 0 534 = true :=
+  (join Cert.Data.M152ElimRUY3PY34.cert [533] 0 264 270
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 0 132 132
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 0 60 72
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 0 24 36
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 0 12 12
+    points0
+    points12)
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 24 12 24
+    points24
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 36 12 12
+    points36
+    points48)))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 60 36 36
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 60 12 24
+    points60
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 72 12 12
+    points72
+    points84))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 96 12 24
+    points96
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 108 12 12
+    points108
+    points120))))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 132 60 72
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 132 24 36
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 132 12 12
+    points132
+    points144)
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 156 12 24
+    points156
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 168 12 12
+    points168
+    points180)))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 192 36 36
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 192 12 24
+    points192
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 204 12 12
+    points204
+    points216))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 228 12 24
+    points228
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 240 12 12
+    points240
+    points252)))))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 264 132 138
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 264 60 72
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 264 24 36
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 264 12 12
+    points264
+    points276)
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 288 12 24
+    points288
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 300 12 12
+    points300
+    points312)))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 324 36 36
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 324 12 24
+    points324
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 336 12 12
+    points336
+    points348))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 360 12 24
+    points360
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 372 12 12
+    points372
+    points384))))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 396 72 66
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 396 36 36
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 396 12 24
+    points396
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 408 12 12
+    points408
+    points420))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 432 12 24
+    points432
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 444 12 12
+    points444
+    points456)))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 468 36 30
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 468 12 24
+    points468
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 480 12 12
+    points480
+    points492))
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 504 12 18
+    points504
+    (join Cert.Data.M152ElimRUY3PY34.cert [533] 516 12 6
+    points516
+    points528))))))
+
+public theorem M152ElimRUY3PY34Accept.proof : M152ElimRUY3PY34Accept :=
+  ⟨by decide +kernel, cover Cert.Data.M152ElimRUY3PY34.cert [533] 534 (by decide +kernel) (by decide +kernel) allPoints⟩
 
 end QS

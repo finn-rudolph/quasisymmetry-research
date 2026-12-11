@@ -12,6 +12,7 @@ from pathlib import Path
 import certfmt
 import cert_place as cp
 from stored_io import ROOT, Modules, ls
+from stored_checker_replay import clearing_proof
 
 DIR = ROOT/"swarm/M155"
 sys.path.insert(0,str(DIR/"review"))
@@ -91,8 +92,8 @@ def main():
         mods.write("Statements",st,["QS.Data."+mod],"@[expose] public section\n\nnamespace QS\n\n"
                    f"/-- {label}. The transformed residual equals the recorded polynomial. -/\ndef {st} : Prop :=\n"
                    f"  Cert.Place.checkClearing Cert.Data.{mod}.cert = true\n\nend QS",f"`QS.{st}`",label)
-        mods.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
-                   f"  unfold {st}\n  decide +kernel\n\nend QS","","")
+        proof,imports=clearing_proof(mod,len(src))
+        mods.write("Proofs",st,["QS.Statements."+st],proof,"","",proof_imports=imports)
         print(mod,len(src),len(result),flush=True)
     mods.register()
 

@@ -7,11 +7,15 @@ module
 -- sha256 swarm/M146/attach/rows/rows_jet.txt bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8
 
 public import QS.Statements.M152CurveIiAlt2SeriesFieldUAccept
+import QS.Proofs.M152CurveIiAlt2SeriesReplayFieldU
 
 namespace QS
 
 public theorem M152CurveIiAlt2SeriesFieldUAccept.proof : M152CurveIiAlt2SeriesFieldUAccept := by
-  unfold M152CurveIiAlt2SeriesFieldUAccept
+  unfold M152CurveIiAlt2SeriesFieldUAccept Cert.Place.checkField
+  rw [Cert.Place.SeriesReplay.compute_of_prepared Cert.Data.M152CurveIiAlt2Series.uField
+    Cert.Place.M152CurveIiAlt2SeriesReplayContext.ctx Cert.Place.M152CurveIiAlt2SeriesReplayContext.prepared,
+    Cert.Place.M152CurveIiAlt2SeriesReplayFieldU.residualChecked]
   decide +kernel
 
 end QS

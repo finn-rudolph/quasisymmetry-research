@@ -129,13 +129,9 @@ def {st} : Prop :=
 
 end QS""", f"`QS.{st}`", label)
     # The frozen grid is fixed. No change of coordinates and no removal of exceptional points.
-    mods.write("Proofs", st, ["QS.Statements."+st], f"""namespace QS
-
-public theorem {st}.proof : {st} := by
-  unfold {st}
-  decide +kernel
-
-end QS""", "", "")
+    from stored_checker_replay import grid_proof
+    proof, imports = grid_proof(mod, Ds, c["K"])
+    mods.write("Proofs",st,["QS.Statements."+st],proof,"","",proof_imports=imports)
     print(mod, names, "orders", len(c['f'])-1, len(c['g'])-1, "grid", end, count, "K", c['K'], flush=True)
 
 

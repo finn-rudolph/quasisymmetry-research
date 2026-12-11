@@ -1,0 +1,32 @@
+revision	location	certificate	what was forced	elapsed seconds	peak memory	outcome
+35b05fd	workstation	M152 Alt2 De	imports only	1.30	846616 KiB	pass
+35b05fd	workstation	M152 Alt2 De	input validation and speed	1.32	848288 KiB	pass
+35b05fd	workstation	M152 Alt2 De	expected table validity	1.57	847764 KiB	pass
+35b05fd	workstation	M152 Alt2 De	explicit expected coefficient self-comparison	1.72	906592 KiB	pass
+35b05fd	workstation	M152 Alt2 De	all chart_u coefficients	3.24	1115976 KiB	pass
+35b05fd	workstation	M152 Alt2 De	all chart_e coefficients	41.73	6 GiB cap	killed
+b440f04	cluster 32603990	M152 Alt2 De	imports only	21	0.8 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	input validation and speed	19	0.8 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	expected table validity	12	0.8 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	explicit expected coefficient self-comparison	12	0.9 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	all chart_u coefficients	16	1.1 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	all chart_e coefficients	101	12.1 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	residual window exists	391	44.0 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	all computed residual coefficients valid	551	60.9 GB	pass
+b440f04	cluster 32603990	M152 Alt2 R3H04	all chart_e coefficients	107	12.1 GB	pass
+b440f04	cluster 32603991	M152 Alt2 De	public direct proof with finite limit	827	61.0 GB whole job	pass
+b440f04	cluster 32603991	M152 Full De	public proof using Alt2	5.5	61.0 GB whole job	pass
+c7a3727	workstation	M152 Alt2 shared	chart inputs, jets and powers	188	2.05 GiB	pass
+c7a3727	workstation	M152 Alt2 R0Xi	original grouping of 96 monomials	154	6 GiB cap	killed
+af53b2c	workstation	M155 W0p1 shared	twelve twisted jets	169	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 shared	powers of all images	60	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 W11	first 80 monomials (8 checkpoint decisions)	22	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 W11	final 68 monomials (7 checkpoint decisions)	48	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 W11	assembly, frozen comparison and public wrapper	1.044	under 6 GiB	pass
+af53b2c	workstation	M152 Alt2 Dv	derivative residual on existing shared chart	13.7	under 6 GiB	pass
+af53b2c	workstation	M152 Full Dv	public proof using Alt2	0.42	under 6 GiB	pass
+X134 staged	workstation	M155 clearing R3H04–R7H40	five public proofs in sequence	179.91	3882212 KiB	pass
+X118 original	workstation	M152 Alt2 FieldU	whole original field proof	43	6 GiB cap	killed
+X134 staged	workstation	M152 Alt2/Full FieldU	uncut inputs and both public proofs	96.49	2123316 KiB	pass
+X134 staged	workstation	M152 ElimY45	all 729 original grid points and head	27.26	1350556 KiB	pass
+X134 staged	workstation	M155 ElimG1	all 4455 original grid points and head	86.61	1317188 KiB	pass

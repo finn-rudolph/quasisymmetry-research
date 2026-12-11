@@ -1,10 +1,8 @@
 """Investigate sparse-window replay directly on the published Lean literals."""
-from collections import Counter
 from dataclasses import dataclass
 from functools import cache
 from math import gcd
 from pathlib import Path
-import argparse
 import re
 import sys
 
@@ -116,7 +114,6 @@ class Chart:
     def __init__(self, key):
         self.key=key
         self.defs={}
-        self.witnesses={}
         src=(DATA/(key+".lean")).read_text()
         for name, typ, rhs in re.findall(r"^def (\w+) : (Expr|List Expr|List Window) :=\s*(.*?)(?=\n\n)", src,re.M|re.S):
             self.defs[name]=parse(rhs)

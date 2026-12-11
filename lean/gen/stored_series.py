@@ -34,6 +34,19 @@ def series_proof(mod):
         sibling = st.replace("CurveIiFull", "CurveIiAlt2")
         return (f"namespace QS\n\npublic theorem {st}.proof : {st} :=\n"
                 f"  {sibling}.proof\n\nend QS", ["QS.Proofs." + sibling])
+    if mod == "M152CurveIiAlt2SeriesFieldU":
+        base = "M152CurveIiAlt2Series"
+        proof = f"""namespace QS
+
+public theorem {st}.proof : {st} := by
+  unfold {st} Cert.Place.checkField
+  rw [Cert.Place.SeriesReplay.compute_of_prepared Cert.Data.{base}.uField
+    Cert.Place.{base}ReplayContext.ctx Cert.Place.{base}ReplayContext.prepared,
+    Cert.Place.{base}ReplayFieldU.residualChecked]
+  decide +kernel
+
+end QS"""
+        return proof, ["QS.Proofs."+base+"ReplayFieldU"]
     if mod == "M152CurveIiAlt2SeriesDv":
         replay = "M152CurveIiAlt2SeriesReplayResidualDv"
         return (f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"

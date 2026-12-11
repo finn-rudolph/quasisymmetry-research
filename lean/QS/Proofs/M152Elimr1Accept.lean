@@ -7,11 +7,70 @@ module
 -- sha256 swarm/M146/attach/rows/rows_jet.txt bd716e9dc903a54e88061f04a9a5147650be63746d174ecea4eebd4e17e3f4d8
 
 public import QS.Statements.M152Elimr1Accept
+import QS.Lib.CertGridReplay
 
 namespace QS
 
-public theorem M152Elimr1Accept.proof : M152Elimr1Accept := by
-  unfold M152Elimr1Accept
-  decide +kernel
+open Cert.ElimReplay
+
+set_option Elab.async false
+
+set_option maxRecDepth 32000
+
+private theorem points0 : interval Cert.Data.M152Elimr1.cert [144] 0 12 = true := by decide +kernel
+
+private theorem points12 : interval Cert.Data.M152Elimr1.cert [144] 12 12 = true := by decide +kernel
+
+private theorem points24 : interval Cert.Data.M152Elimr1.cert [144] 24 12 = true := by decide +kernel
+
+private theorem points36 : interval Cert.Data.M152Elimr1.cert [144] 36 12 = true := by decide +kernel
+
+private theorem points48 : interval Cert.Data.M152Elimr1.cert [144] 48 12 = true := by decide +kernel
+
+private theorem points60 : interval Cert.Data.M152Elimr1.cert [144] 60 12 = true := by decide +kernel
+
+private theorem points72 : interval Cert.Data.M152Elimr1.cert [144] 72 12 = true := by decide +kernel
+
+private theorem points84 : interval Cert.Data.M152Elimr1.cert [144] 84 12 = true := by decide +kernel
+
+private theorem points96 : interval Cert.Data.M152Elimr1.cert [144] 96 12 = true := by decide +kernel
+
+private theorem points108 : interval Cert.Data.M152Elimr1.cert [144] 108 12 = true := by decide +kernel
+
+private theorem points120 : interval Cert.Data.M152Elimr1.cert [144] 120 12 = true := by decide +kernel
+
+private theorem points132 : interval Cert.Data.M152Elimr1.cert [144] 132 12 = true := by decide +kernel
+
+private theorem points144 : interval Cert.Data.M152Elimr1.cert [144] 144 1 = true := by decide +kernel
+
+private theorem allPoints : interval Cert.Data.M152Elimr1.cert [144] 0 145 = true :=
+  (join Cert.Data.M152Elimr1.cert [144] 0 72 73
+    (join Cert.Data.M152Elimr1.cert [144] 0 36 36
+    (join Cert.Data.M152Elimr1.cert [144] 0 12 24
+    points0
+    (join Cert.Data.M152Elimr1.cert [144] 12 12 12
+    points12
+    points24))
+    (join Cert.Data.M152Elimr1.cert [144] 36 12 24
+    points36
+    (join Cert.Data.M152Elimr1.cert [144] 48 12 12
+    points48
+    points60)))
+    (join Cert.Data.M152Elimr1.cert [144] 72 36 37
+    (join Cert.Data.M152Elimr1.cert [144] 72 12 24
+    points72
+    (join Cert.Data.M152Elimr1.cert [144] 84 12 12
+    points84
+    points96))
+    (join Cert.Data.M152Elimr1.cert [144] 108 24 13
+    (join Cert.Data.M152Elimr1.cert [144] 108 12 12
+    points108
+    points120)
+    (join Cert.Data.M152Elimr1.cert [144] 132 12 1
+    points132
+    points144))))
+
+public theorem M152Elimr1Accept.proof : M152Elimr1Accept :=
+  ⟨by decide +kernel, cover Cert.Data.M152Elimr1.cert [144] 145 (by decide +kernel) (by decide +kernel) allPoints⟩
 
 end QS
