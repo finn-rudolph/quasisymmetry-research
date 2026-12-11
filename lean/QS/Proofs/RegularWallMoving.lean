@@ -1,6 +1,8 @@
 module
 
 public import QS.Statements.RegularWallMoving
+import QS.Proofs.MovingWallF
+import QS.Proofs.MovingWallG
 import QS.Proofs.ConstantWallAmplitude
 import QS.Proofs.ExceptionalWallProfile
 import QS.Proofs.ExceptionalWallSlope
@@ -21,14 +23,62 @@ variable {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
 
 private noncomputable abbrev B (p : RegularChartPoint k δ ν) := p.t*p.z^2
 
-/-- The two resultant eliminations over ℚ(B), including the denominators cleared
-in the Bézout step. On the F factor use q''' and its two derivatives. On the
-complement use EG and its two derivatives after solving G for h/x². -/
+/-- On the open determinant chart, the two projected common-root certificates
+force a polynomial relation in the amplitude. -/
 private theorem moving_amplitude_eliminants (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
     (hx : ResidueIndep ν ![p.x]) (hB : ν (B p) = 0)
-    (hB1 : ν (B p - 1) = 0) (hB4 : ν (B p - 4) = 0)
+    (_hB1 : ν (B p - 1) = 0) (_hB4 : ν (B p - 4) = 0)
     (hB' : ν (δ (B p)) = 0) :
-    ∃ q : Polynomial ℂ, q ≠ 0 ∧ 0 < ν (aeval (B p) q) := sorry
+    ∃ q : Polynomial ℂ, q ≠ 0 ∧ 0 < ν (aeval (B p) q) := by
+  by_cases hind : ResidueIndep ν ![B p]
+  · exfalso
+    have hpole : ν p.z < 0 := by
+      by_contra! hz
+      rw [B,ν.map_mul,ν.map_pow] at hB
+      exact (p.positive.trans_le (le_add_of_nonneg_right (nsmul_nonneg hz 2))).ne' hB
+    let := ((resMap ν).comp (placeConstants p.place)).toAlgebra
+    let : CharZero (ResField ν) := charZero_resField p.place
+    let a := p.polarJet hx.singleton_val.ge hB.ge
+    let j := a.map (resMap ν)
+    obtain ⟨d,dx,dl,ddl,dp,ddp,db,dc⟩ := p.polar_residue_motion hx.singleton_val.ge hB.ge hpole
+    let m : WallMotion j := ⟨d,dx,dl,ddl,dp,ddp,db,dc k.hF⟩
+    have ht := hx.transcendental_residue p.place a.x
+    have hb : Transcendental ℤ j.b := (hind.transcendental_residue p.place a.b).of_tower_top
+    have face (r : Row) : value j r = 0 := p.residue_face_zero hpole hx.singleton_val.ge hB.ge r
+    let z := MovingWall.chart j
+    let E := j.x⁻¹ • d
+    have M := MovingWall.chart_motion j m ht.ne_zero
+    have R := MovingWall.chart_faces j ht.ne_zero (face .w11) (face .w30) (face .w31) (face .c3)
+    have oc := MovingWall.open_chart E z _ _ _ _ _ hb M R
+    rcases oc.factors with hf | hg
+    · have hdb : E (z 0) ≠ 0 := by
+        have hn := (resMap_ne_zero_iff (derivValRing δ p.regular a.b)).mpr hB'
+        rw [show derivValRing δ p.regular a.b = _ from
+          p.polar_amplitude_deriv hx.singleton_val.ge hB.ge hpole] at hn
+        simp only [map_mul,map_sub,map_ofNat] at hn
+        exact mul_ne_zero (inv_ne_zero ht.ne_zero) (m.db ▸ hn)
+      have hy : z 3-1 ≠ 0 := by
+        intro he
+        have h : j.k.hF = j.x^2 := by
+          have hr : j.k.hF/j.x^2 = 1 := sub_eq_zero.mp he
+          exact (div_eq_one_iff_eq (pow_ne_zero _ ht.ne_zero)).mp hr
+        apply ht.pow (by decide : 0 < 2)
+        change IsAlgebraic ℂ (j.x^2)
+        rw [←h]; exact isAlgebraic_algebraMap _
+      apply MovingWall.F.impossible E z _ oc hb hf hdb hy j.k.omF (2*j.k.hF*j.k.omG)
+        j.k.hFF j.x⁻¹
+      · change j.x⁻¹*d _ = 0; rw [dc k.omF,mul_zero]
+      · change j.x⁻¹*d _ = 0
+        simp only [d.leibniz,show d (2 : ResField ν) = 0 from d.map_natCast 2,
+          dc k.hF,dc k.omG,smul_eq_mul,mul_zero,zero_mul,add_zero]
+      · change j.x⁻¹*d _ = 0; rw [dc k.hFF,mul_zero]
+      · change j.x⁻¹*d j.x⁻¹ = -j.x⁻¹*(j.k.hF/j.x^2-1)
+        rw [d.leibniz_inv,m.dx]; field_simp [ht.ne_zero]; ring
+      · simp only [MovingWall.profileValue,div_eq_mul_inv,inv_pow]
+    · exact MovingWall.G.impossible E z _ oc hb hg
+  obtain ⟨c,hc⟩ := exists_const_residue_of_not_indep p.place hB.ge hind
+  refine ⟨Polynomial.X-Polynomial.C c,sub_ne_zero.mpr (Polynomial.X_ne_C c),?_⟩
+  simpa only [map_sub,aeval_X,aeval_C] using hc
 
 private theorem wall_amplitudes (p : RegularChartPoint k δ ν) (hd : k.dl*k.hF ≠ 0)
     (hx : ResidueIndep ν ![p.x]) (hB : ν (B p) = 0) :
