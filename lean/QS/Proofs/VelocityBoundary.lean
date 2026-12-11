@@ -16,7 +16,7 @@ namespace QS
 open TStar TStar.Grading
 
 /-- The nine nominal leading forms have their indicated position-unit factors. -/
-theorem torusCompare_matches (i : Fin 9) : torusCompare i = true := by
+public theorem torusCompare_matches (i : Fin 9) : torusCompare i = true := by
   fin_cases i
   · exact torusComparison0
   · exact torusComparison1
