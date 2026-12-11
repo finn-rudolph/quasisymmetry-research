@@ -1,0 +1,4 @@
+Az0 {'m': '0', 'lam': '1'} dim 0 range None -> survives | E1: L^2+1 | E2: 
+Az0 {'m': '1', 'lam': '1'} dim 0 range None -> survives | E1: 2*X+L,5247*L^4+2152*L^2-80 | E2: 
+Az0 {'m': '-1', 'lam': '1'} dim 0 range None -> survives | E1: 2*L*hF-X,L^2+1,X*L+2*hF,X^2+4*hF^2 | E2: 
+Az0 {'m': '0', 'lam': '0'} dim 0 range None -> survives | E1: X-L,L^2-hF | E2: 
