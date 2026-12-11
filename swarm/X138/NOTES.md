@@ -1,4 +1,4 @@
-STATUS 13:29 | now: handoff | since last: full Lake build passed, project check flagged 47 source-rule hits and timed out in the all-project axiom audit | next: await cluster job 32648063 for the sole mathematical lemma and resolve the source-rule findings
+STATUS 13:34 | now: repair the project source filter | since last: continuation opened, cluster job 32648063 still running per orchestrator | next: rebuild affected proofs, integrate the collision comparisons, submit the final whole-project check
 
 Plan for NineRowsGenericFibre, following M165 Theorem 1.
 
@@ -47,3 +47,5 @@ OrdinaryRoot.ordinary_residual_root uses genuine polynomial division at the movi
 End. The kernel checked the original nine moving first-layer identities using C and D as variables, the three straight-line first-pivot comparisons, the two divisions and the actual scaled specialization modulo r^22. NineRowsGenericFibre builds. The only remaining named lemma is certified_collision_rows. Cluster job 32648063 has no result in INBOX. Its six unchanged numeric modules are also in swarm/X138/cluster/QS/Proofs for immediate restoration after the job; the aggregate there uses explicit cases. The checker's default QS build can verify the partial proof while that job runs. No mathematical GAP identified.
 
 Final check at 36dbf4f, with the same lean/ contents as the final reporting commits: 17,708 Lake jobs completed. Source filter found 37 heartbeat-comment placement hits and ten hits at seven instance declarations/attributes. Global axiom audit timed out at the handoff cutoff, exit 3. Details in result.md. The latest INBOX still reports job 32648063 queued as of 12:41.
+
+13:34 continuation. Read the inbox, result_1.md, the source-filter diagnostics and the current brief. The earlier branch check passed. The newer user update says the collision job is running. The revised deadline is 15:34. The final whole-project check belongs on the cluster.
