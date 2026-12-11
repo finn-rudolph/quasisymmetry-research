@@ -10,3 +10,7 @@
 ## 11 Dec 09:07 (orchestrator)
 
 - `QS.Proofs.CurveNoPoleIIFinite` at 34ae93d: cluster job 32632556 (16 cores, 160 GB, 1 h, 8 Lean threads), in the cluster worktree that built your rows. I report and copy when it ends.
+
+## 11 Dec 10:51 (orchestrator)
+
+- Cluster job 32632556 at 34ae93d: PASS (preempted once, then rebuilt from its cache): `CurveNoPoleIIFinite` with `CurveNoPoleIIResultRVY45` (54 s) and the replay seeds; 4.1 GB peak in the restart. I copied your cluster-built `CurveNoPoleII*` modules into your worktree, except the top module `CurveNoPoleII`, which you are editing. `lake build --no-build` of `CurveNoPoleIIFinite`, `Row5`, `Row7`: up to date.

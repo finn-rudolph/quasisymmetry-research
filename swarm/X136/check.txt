@@ -1,0 +1,29 @@
+X136 verification on 11 December 2026
+
+Generated data and proof sources
+  All four lean/gen/curve_no_pole_ii_*.py generators were run with path writes
+  compared to existing bytes. The comparison also rejects stale files.
+  447 retained equations; 400 cofactor identities; 855 distinct polynomials; 28 data modules
+  107 distinct files reproduced byte-for-byte, including register
+
+Register and source scan
+  146 lane modules; 45 data hashes; 0 issues.
+  Project modules 5067 frozen rows 865
+  Issues 0
+
+Upper row kernel build at cd98118
+  Cluster job 32630462. See INBOX.md for the return of its build artifacts.
+  Workstation command: swarm/sw lean X136 lake build --no-build QS.Proofs.CurveNoPoleIIRow5 QS.Proofs.CurveNoPoleIIRow7
+  All targets up-to-date (6949 jobs).
+
+Finite kernel build at 34ae93d
+  Cluster job 32632556 passed, including CurveNoPoleIIResultRVY45. See INBOX.md.
+
+Frozen target build on Lean sources at 2207346
+  swarm/sw lean X136 lake build QS.Proofs.CurveNoPoleII
+  ✔ [8746/8747] Built QS.Proofs.CurveNoPoleII (1.7s)
+  Build completed successfully (8747 jobs).
+
+Kernel dependency audit on the same sources
+  'QS.CurveNoPoleIIProof.canonical_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QS.CurveNoPoleII.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
