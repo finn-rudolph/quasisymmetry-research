@@ -56,3 +56,6 @@ become an expression tree with exactly the shape of sumRounds. The kernel checks
 variable and the intermediate balanced sums, then the full public comparison. The
 largest result for C1 row 2 has 8,992 terms. Repacking a partial, a variable derivative
 and the final result produced 1,092 distinct payloads and 1,092 distinct odd low words.
+Post-C1 register audit: 865 frozen file hashes, 1,309 X134 draft data hashes and 2,787
+changed Lean sources pass. The C1 helper takes List.toChunks through its existing QS/Mathlib
+imports, as required by the project's source import scan.

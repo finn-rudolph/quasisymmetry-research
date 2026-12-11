@@ -1,6 +1,5 @@
 module
 public import QS.Lib.CertSum
-public import Batteries.Data.List.Basic
 public import QS.Lib.CertSeriesWideWitness
 
 /-! Reify the exact balanced additions in the frozen C1 derivation. A leaf is a shift of a
