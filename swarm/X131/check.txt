@@ -1,0 +1,14 @@
+Lean sources at 8907f03. Selected output.
+
+#print axioms QS.GermPoleCells.proof
+#print axioms QS.CurvePoleCells.proof
+'QS.GermPoleCells.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.CurvePoleCells.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SW_MEM_GB=6 swarm/sw lean X131 lean/check.sh
+  282 rows, 200 frozen; 852 project files
+  0 hits
+  20364 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+  QS.CurvePoleCells.proof                  frozen   proved
+  QS.GermPoleCells.proof                   no row   proved
+  PASS
