@@ -98,6 +98,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
     changed). Then merge with the cluster-built proof files copied into swarm's build. K2b and N = 0 start after it.
   - X121 (K4a continued: X111's five lemmas) cores 0-3, 3 GB, from 18:32, 4 h (stop about 22:47).
   - X124 (K4b continued: X117's twelve lemmas, the row dictionary first) cores 8-11, 3 GB, from 18:54, 4 h.
+  - X125 (K3 continued: X112's files to `QS/Data/`, four of its lemmas) cores 4-7, 3 GB, from 19:29, 4 h.
+  - X126 (K2b part one: `TCurveOfLeaves`, `TConstCurvOfLeaves`, `ConstCurvAlgebraic`, `ConstCurvNoPole`) cores 16-19
+    (shared with my short runs), 3 GB, from 19:29, 4 h.
   - X123 (H2 continued: X103's `cubic_rows`, `quartic_rows`) cores 12-15, 3 GB, from 18:47, 4 h.
   Follow-ups not yet launched (continuations of plan items): X111's five lemmas (cheapest first: stationary slope,
   row coefficients, canonical chart, log pole, algebraic centre); X103's two hierarchy lemmas.
@@ -106,7 +109,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): X112's seven lemmas (split the three restatements; move its ten generated `QS/Lib/` files to `QS/Data/` with generators in `lean/gen/` and register rows; X112 REVIEW), K2b and N = 0 after X118's merge, K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
+- Next from the plan when a slot frees (standing go), after X118's merge: K2b part two (`CurvePoleCells`, `CurveNoPoleI`-`III`), N = 0 (`NineRowsGenericFibre`), X112's three D1 lemmas (`no_threefold_over_position_surface`, `lineFactor_coefficients`, `lineFactor_axis`), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
