@@ -1,4 +1,4 @@
-STATUS 03:06 | now: MEMORY: CLUSTER CHECK 6fcce17 canonical lean/check.sh (8 workers, 360 GB); C1 rows 4,5,7,8 locally | since last: 18 W0±, both M164 grids and C1 row 2 passed; all 18 returned artifacts locally current | next: M152/finite results, X118 complete failure list, merged whole check
+STATUS 03:09 | now: MEMORY: CLUSTER CHECK 1c4ff1b canonical lean/check.sh (8 workers, 360 GB); C1 rows 4,5,7,8 locally | since last: 18 W0±, both M164 grids and C1 row 2 passed; all 18 returned artifacts locally current | next: M152/finite results, X118 complete failure list, merged whole check
 
 The Alt2 De baseline is 14:39 and 60.2 GB on the cluster. On the workstation the isolated import, shared inputs/speed, frozen expected-table validation and comparison of each explicit coefficient with itself took 1.30, 1.32, 1.57 and 1.72 s respectively (peak 0.81–0.86 GiB). Checking all coefficients of chart_u took 3.24 s at 1.06 GiB. The same test on chart_e reached the 6 GiB cgroup limit in 41.73 s. The bottleneck is present even before computing the residual. The phase script and cluster request are in cluster/.
 
