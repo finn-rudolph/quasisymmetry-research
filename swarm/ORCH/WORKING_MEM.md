@@ -115,7 +115,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: none running (14:35). X138/collision 32648063: the 38 comparisons through the kernel at 36b66af, aggregate
+- Cluster: 32663958 (X138/check, `lean/check.sh` at 637b618 in `lean_X138`, 300 GB, 4 h). Caches left: `lean_X134f` (base),
+  `lean_X138`, and X103, X123, X124, X131, X133 (merged; deletable). X138/collision 32648063: the 38 comparisons through the kernel at 36b66af, aggregate
   failed (line 20:55); its six numerical modules import modules X138 changed since, so the final cluster `lean/check.sh`
   rebuilds them (about 2 h; DividedG123 6303 s; job peak 164 GB: ask about 250 GB). X138/branch2 32658500 PASS, copied. Done: 32643526 (X138/branch PASS, 18 modules
   copied into X138's build), 32647930 (X139/cubic FAIL, the lane's own error; X139 merged; `lean_X139` cache deleted). X135 merged 5f16d91 with its cluster modules. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
@@ -124,8 +125,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   and `git checkout -q --detach <commit>` (only `lean/`, about 5,200 files instead of 36,500: a whole checkout hit
   "Disk quota exceeded" on 11 Dec 12:15 although scratch is only 16% used, the user; the main `mhd` checkout stays
   not sparse), packages linked, `.lake/config` copied, the build a hard-linked
-  copy `cp -al ../../lean_X134f/lean/.lake/build` (24 s, no new files for the file-count limit); a job first checks
-  with `lake build --no-build` that the base modules are up to date, so no shared (hard-linked) file is rewritten.
+  copy `cp -al ../../lean_X134f/lean/.lake/build` (24 s, no new files for the file-count limit). Lake rewrites `.trace` and
+  `.setup.json` IN PLACE (every other build file gets a new inode): right after `cp -al`, replace the shared ones by private
+  copies (`find .lake/build -links +1 \( -name '*.trace' -o -name '*.setup.json' \)`, cp -p + mv; about 9,800 files),
+  and let the job refuse to start if any is still shared. (X135b's check had rewritten `CurveNoPoleI`/`TCurve` traces of
+  `lean_X134f` and all copies; deleted from `lean_X134f` 11 Dec 14:33.) The base guard (`lake build --no-build`) is then
+  optional.
   Copying a lane's cluster-built modules back: only modules whose sources (and imports) have no uncommitted edits in
   the lane's worktree (`git status --short`); otherwise the copy replaces the lane's newer local build (X135, 09:28).
   Until 07:00 no orchestrator job ran. The 30-min check (cron b138d2f9) deleted. The scratch quota filled at
