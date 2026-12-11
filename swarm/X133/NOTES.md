@@ -1,4 +1,4 @@
-STATUS 22:10 | now: RegularWallMoving builds with both assigned gaps closed | since last: both G checks passed on the cluster and Lean checked the exceptional first-order rows, their adjugate and the valuation-ring contradiction | next: full repository build and axiom audit
+STATUS 22:13 | now: finished | since last: repository check passed and the axiom audit marks RegularWallMoving proved | next: referee review of proof commit 0e2aaf4
 
 I started with the moving-amplitude lemma because its chart can be certified separately from the exceptional normal neighborhood. The generator reads M154's symbolic-h faces. Both branches use exact integer Bézout identities in the third chart coordinate followed by degree-preserving coprimality at b=2 modulo 101. F eliminates y, and its removed common factor is 96(b−1)^4(l−2)^3. The equation E b=(b−4)(l−2) excludes l=2. G removes factors in b alone. Its first tangency equation differentiates G in the original four-dimensional normalized field before restricting to its graph.
 
