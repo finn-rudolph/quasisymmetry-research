@@ -40,3 +40,4 @@ c054dc4	cluster 32608396	M155 W0m1 nine series rows	all public proofs including 
 233ac60	workstation	M164 RA at y=305, x=1..16	proved specialization with pre-certified column, including import	1.27	1086664 KiB	pass
 X118 original	workstation	NZeroC1Row2Accept	direct frozen C1 derivative check	23	4 GiB cap	killed
 X134 staged	workstation	NZeroC1Row2Accept	seven derivative variables, 57 balanced addition nodes, full public theorem	191.58	1782088 KiB	pass
+X118 original	workstation	M155 Alt3 finite R3H04	direct frozen series acceptance	37.32	6476320 KiB	killed, exit 137

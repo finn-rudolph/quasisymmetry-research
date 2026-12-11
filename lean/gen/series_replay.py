@@ -27,6 +27,7 @@ SCHEDULE = {
     "M155Alt1R2SqrtFiniteW0p1Series": (["W11", *ROWS], 10),
     "M155Alt1R2SqrtFiniteW2ne1Series": (ROWS, 20),
     "M155Alt1R43SqrtFiniteSeries": (ROWS[1:], 20),
+    "M155Alt3FiniteSeries": (["W11", *ROWS], 20),
 }
 REPLAYED = {base+row for base,(rows,_) in SCHEDULE.items() for row in rows}
 
