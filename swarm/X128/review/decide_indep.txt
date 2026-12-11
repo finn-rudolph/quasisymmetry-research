@@ -1,0 +1,32 @@
+regular  bounded                      bounded   free=[] nz=['dl', 'hF'] | targets in radical: [True, True]
+regular  subwall                      exclude   free=['q'] nz=['dl', 'hF', 'P', '1 - q', 'q', 'q'] | E=(1)
+regular  wall                         wall      free=[] nz=['dl', 'hF', 'P'] | targets in radical: [True, True, True]
+regular  above wall                   exclude   free=['q'] nz=['dl', 'hF', 'P', 'q - 1', '2 - q', 'q'] | E=(1)
+regular  slope tie                    exclude   free=[] nz=['dl', 'hF', 'P'] | E=(1)
+regular  slope strict                 exclude   free=['q'] nz=['dl', 'hF', 'P', 'q - 1', 'q - 2', 'q'] | E=(1)
+iiX      vanishing mean               iiX       free=[] nz=['dl', 'hF', 'L'] | targets in radical: [True]
+iiX      shallow mean                 exclude   free=['m'] nz=['dl', 'hF', 'L', 'X', '-m', 'm + 1', '-m'] | E=(1)
+iiSpin   spin at threshold            exclude   free=[] nz=['dl', 'hF', 'L', 'P'] | E=(1)
+iiSpin   shallow spin                 exclude   free=['q'] nz=['dl', 'hF', 'L', 'P', '-q', 'q + 1', '-q'] | E=(q + 2)*(q + 3)
+fast     derivative dominates         exclude   free=['m', 'b', 'q'] nz=['dl', 'hF', 'L', 'X', 'm', 'b - m', 'b + m - q + 2', 'm', 'b'] | E=(1)
+fast     derivative-spin tie          exclude   free=['b', 'q'] nz=['dl', 'hF', 'L', 'X', 'P', '-b + q - 2', '2*b - q + 2', 'b', 'q'] | E=b + 2*q - 2
+fast     spin dominates               exclude   free=['m', 'b', 'q'] nz=['dl', 'hF', 'L', 'X', 'P', 'm', 'b - m', '-b - m + q - 2', 'm', 'b', 'q'] | E=(1)
+C        small quadrupole             exclude   free=['b', 'q'] nz=['dl', 'hF', 'L', 'X', 'P', 'b - 1', 'b - q', '-b - q + 2', 'b'] | E=(b + 1)*(5*b**2 + 16*b + 8)
+C        quadrupole tie               exclude   free=['q'] nz=['dl', 'hF', 'L', 'X', 'P', '1 - q', '2 - 2*q'] | E=(q - 3)*(3*q - 8)*(5*q - 12)*(7*q - 18)*(11*q**2 - 72*q + 108)
+C        large quadrupole             exclude   free=['b', 'q'] nz=['dl', 'hF', 'L', 'X', 'P', 'b - 1', 'b - q', 'b + q - 2', 'b'] | E=-(b + 1)*(3*b + 2*q)*(-b + q - 2)
+D        small quadrupole             exclude   free=['b', 'q'] nz=['dl', 'hF', 'L', 'X', 'P', 'b - 1', 'b - q', '-b - q + 2', 'b'] | E=(b + 1)*(5*b**2 + 16*b + 8)
+D        quadrupole tie               exclude   free=['q'] nz=['dl', 'hF', 'L', 'X', 'P', '1 - q', '2 - 2*q'] | E=(q - 3)*(3*q - 8)*(5*q - 12)*(7*q - 18)*(11*q**2 - 72*q + 108)
+D        large quadrupole             exclude   free=['b', 'q'] nz=['dl', 'hF', 'L', 'X', 'P', 'b - 1', 'b - q', 'b + q - 2', 'b'] | E=-(b + 1)*(3*b + 2*q)*(-b + q - 2)
+polar    small pole, below wall       exclude   free=['b', 'q'] nz=['dl', 'hF', 'X', 'b', '2*b - q + 2', '1 - b', '1 - q', 'b'] | E=(b + 1)**2*(b + 4)
+polar    small pole, wall             exclude   free=['b'] nz=['dl', 'hF', 'X', 'P', 'b', '2*b + 1', '1 - b', 'b'] | E=2*b + 3
+polar    small pole, large spin       exclude   free=['b', 'q'] nz=['dl', 'hF', 'X', 'P', 'b', '2*b - q + 2', '1 - b', 'q - 1', 'b', 'q'] | E=3*b**2 + 7*b*q - 2*b + 8*q**2 - 8*q
+polar    unit pole, bounded spin      iiiBound  free=[] nz=['dl', 'hF', 'X'] | targets in radical: [True, True]
+polar    unit pole, subwall           exclude   free=['q'] nz=['dl', 'hF', 'X', 'P', '4 - q', '1 - q', 'q', 'q'] | E=(q + 4)*(8*q**2 + 43*q + 14)*(40*q**2 + 1163*q + 4326)
+polar    unit pole, wall              iiiWall   free=[] nz=['dl', 'hF', 'X', 'P'] | targets in radical: [True, True, True]
+polar    unit pole, large spin        exclude   free=['q'] nz=['dl', 'hF', 'X', 'P', '4 - q', 'q - 1', 'q'] | E=8*q**2 - q + 1
+polar    large pole, lower spin       exclude   free=['b', 'q'] nz=['dl', 'hF', 'X', 'b', '2*b - q + 2', 'b - 1', 'b - q', 'b'] | E=(b + 1)**2
+polar    quadrupole cancellation      transfer  free=['q'] nz=['dl', 'hF', 'X', 'P', 'q', 'q + 2', 'q - 1', 'q'] | targets in radical: [True, True]
+polar    large pole, higher spin      exclude   free=['b', 'q'] nz=['dl', 'hF', 'X', 'P', 'b', '2*b - q + 2', 'b - 1', '-b + q', 'b', 'q'] | E=3*b**2 + 7*b*q - 2*b + 8*q**2 - 8*q
+polar    polar slope tie              exclude   free=['q'] nz=['dl', 'hF', 'X', 'P', 'q/2 - 1', 'q'] | E=(1)
+polar    polar slope strict           exclude   free=['b', 'q'] nz=['dl', 'hF', 'X', 'P', 'b', '-2*b + q - 2', 'b', 'q'] | E=(1)
+time 3.1s

@@ -1,0 +1,30 @@
+// Referee: jet form of R1, R2 at the true jets r_{j+1} = D r_j + u r_j equals the chart form (second engine).
+ring R = 0, (t,ti,c,ci,d,di,a,u,v,e,r2,r3,r4,r5,r6,s2,s3,s4,s5,s6,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG), dp;
+short = 0;
+ideal TOR = t*ti-1, c*ci-1, d*di-1;
+ideal T = std(TOR);
+execute(read("swarm/M146/attach/rows/field.txt"));
+execute(read("swarm/M146/attach/rows/rows_jet.txt"));
+poly J1 = R1_W12; poly J2 = R2_W21;
+kill R0_Xi, R1_W12, R2_W21, R3_H04, R4_H13, R5_H22, R6_H31, R7_H40;
+execute(read("swarm/M146/attach/rows/rows_chart.txt"));
+proc Dx(poly f)
+{
+  poly Dti = -ti^2*D_t; poly Dci = -ci^2*D_c; poly Ddi = -di^2*D_d;
+  return(reduce(diff(f,t)*D_t + diff(f,ti)*Dti + diff(f,c)*D_c + diff(f,ci)*Dci + diff(f,d)*D_d + diff(f,di)*Ddi
+         + diff(f,a)*D_a + diff(f,u)*D_u + diff(f,v)*D_v + diff(f,e)*D_e, T));
+}
+poly R2 = reduce(Dx(u) + u*u, T); poly R3 = reduce(Dx(R2) + u*R2, T);
+poly R4 = reduce(Dx(R3) + u*R3, T); poly R5 = reduce(Dx(R4) + u*R4, T);
+poly S2 = reduce(Dx(v) + v*v, T); poly S3 = reduce(Dx(S2) + v*S2, T);
+poly S4 = reduce(Dx(S3) + v*S3, T); poly S5 = reduce(Dx(S4) + v*S4, T);
+map phi = R, t,ti,c,ci,d,di,a,u,v,e,R2,R3,R4,R5,r6,S2,S3,S4,S5,s6,
+             dl,hF,hFF,hFFF,hFFFF,omF,omG,lFF,lFG,lGG,mFFF,mFFG,mFGG,mGGG;
+poly d1 = reduce(phi(J1) - R1_W12, T);
+poly d2 = reduce(phi(J2) - R2_W21, T);
+print("sizes r5 s5: " + string(size(R5)) + " " + string(size(S5)));
+print("jet J1 terms " + string(size(J1)) + ", chart R1 terms " + string(size(R1_W12)) + ", difference " + string(size(d1)));
+print("jet J2 terms " + string(size(J2)) + ", chart R2 terms " + string(size(R2_W21)) + ", difference " + string(size(d2)));
+print("occurrences of r6,s6,s5 in J1: " + string(size(diff(J1,r6))) + " " + string(size(diff(J1,s6))) + " " + string(size(diff(J1,s5))));
+print("occurrences of r6,s6,r5 in J2: " + string(size(diff(J2,r6))) + " " + string(size(diff(J2,s6))) + " " + string(size(diff(J2,r5))));

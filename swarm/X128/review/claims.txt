@@ -1,0 +1,17 @@
+m=1,q=0: B after L=-2X is 8X^3(9X^2+1)(583X^2-5)                       True
+m=q=1: W after L=-2X is P X^2 (4P^2 - 64X^2 + 29)                      True
+m=q=1: B/(-X^3/8) at P^2=16X^2-29/4 is -45(57904X^2+3711)/16           True
+  and back substitution gives 14476P^2+119795                          True
+iiSpin: W mod L^2+1 is -P q (q+2)(q+3)/4                               True
+iiSpin q=-1: W mod L^2+1 is P/2                                        True
+fast tie: F = -L^2P^2(b+m+2)(3b+2m+2)/64                               True
+C small: W after L=-2X/m is +-2X^3(m+1)(5m^2+16m+8)/m^3                True
+C large: F after L=-2X/m is P X^3 (m+1)(3m+2q)(q-m-2)/(4m^3)           True
+D small: W after L=-2X/m is +-2X^3(m+1)(5m^2+16m+8)/m^3                True
+D large: F after L=-2X/m is P X^3 (m+1)(3m+2q)(q-m-2)/(4m^3)           True
+   polar large-spin W after L=-2X/m: P**3*X**2*(3*b**2 + 7*b*q - 2*b + 8*q**2 - 8*q)/(2*b**2)
+polar large spin: exponent factor 3m^2+m(7q-2)+8q(q-1)                 True
+   transfer F after L=-2X/m: 5*X**2*(P*q - 2*X*q - 2*X)*(P*q + 2*X*q + 2*X)/(32*q**3)
+   ratio F / (P^2-(2X-L)^2): 5*X**2/(32*q)
+transfer: F = 5X^2/(32m) (P^2-(2X-L)^2) at L=-2X/m                     True
+ALL True

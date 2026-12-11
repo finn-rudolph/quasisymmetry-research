@@ -1,0 +1,42 @@
+regular
+  bounded
+  subwall
+  wall
+  above wall
+  slope tie
+  slope strict
+iiX
+  vanishing mean
+  shallow mean
+iiSpin
+  spin at threshold
+  shallow spin
+fast
+  derivative dominates
+  derivative-spin tie
+  spin dominates
+C
+  small quadrupole
+  quadrupole tie
+  large quadrupole
+D
+  small quadrupole
+  quadrupole tie
+  large quadrupole
+polar
+  small pole, below wall
+  small pole, wall
+  small pole, large spin
+  unit pole, bounded spin
+  unit pole, subwall
+  unit pole, wall
+  unit pole, large spin
+  large pole, lower spin
+  quadrupole cancellation
+  large pole, higher spin
+  polar slope tie
+  polar slope strict
+
+real	0m9.556s
+user	0m8.649s
+sys	0m0.551s
