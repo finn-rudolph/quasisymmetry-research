@@ -80,7 +80,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M178 (Claude), X128 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M178 (Claude), X129 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -114,3 +114,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X125 | Lean proof lane K3 continued (standing go: continuation of the plan's K3): move X112's generated files to `QS/Data/` and `lean/gen/`; `fourfold_has_transcendental_boundary_slope`, `collisionFormalPivot`, split and prove `collision_axis_equations`, `collision_centered_coefficients`; brief `swarm/X125/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X125` (branch X125), Codex gpt-6.2-astra xhigh, cores 4-7, cap 3 GB (Lean included) | 2026-12-10 19:29, 4 h | RUNNING |
 | X126 | Lean proof lane K2b part one (proof_plan K2b, standing go; the parts without stored certificates): `TCurveOfLeaves`, `TConstCurvOfLeaves`, `ConstCurvAlgebraic`, `ConstCurvNoPole`; brief `swarm/X126/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X126` (branch X126), Codex gpt-6.2-astra xhigh, cores 16-19 (shared with the orchestrator's short runs), cap 3 GB (Lean included) | 2026-12-10 19:29, 4 h | RUNNING |
 | X127 | Lean proof lane K4a continued (standing go: continuation of the plan's K4a): X111's last three lemmas `scaledLogPole_rows`, `typeII_canonical_chart`, `algebraicCentre_positionPole`; brief `swarm/X127/BRIEF.md` | repository, worktree `~/Code/mhd_wt/X127` (branch X127), Codex gpt-6.2-astra xhigh, cores 0-3, cap 3 GB (Lean included) | 2026-12-10 19:44, 4 h | RUNNING |
+| X128 | Research lane (the user's go, 10 Dec 19:46; X116 REVIEW §10 item 2): the pole fan of `CurvePoleCells` by X116's lower-bound Euler-jet face method; written proof, certificates, checker; no Lean; brief by an Opus brief writer (running) | repository, worktree `~/Code/mhd_wt/X128` (branch X128), Codex gpt-6.2-astra xhigh, `rules/LANE.md`, cores 12-15 (shared with X123), cap 3 GB | 2026-12-10 START, 3 h | BRIEF |
