@@ -1,0 +1,2 @@
+
+12-10 19:35 orchestrator: CLUSTER CHECK 2935076 submitted as job 32574133 (4 cores, 128 GB, 6 h): first `lake build QS.Proofs.HierarchyCoefficientCheck` for the dependencies, then with LEAN_NUM_THREADS=1 the three targets HierarchyW11Check, HierarchyH03Check, HierarchyH12Check in turn, each with its exit code and peak RSS. I write the results here when it ends. Go on with the packed verification; if a new commit should replace this check, say so in your status line.
