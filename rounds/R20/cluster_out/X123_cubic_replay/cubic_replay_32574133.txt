@@ -1,0 +1,24 @@
+cluster_out.py copy of job 32574133 (request X123/cubic_replay), 12-10 19:45 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32574133|X123-cubic_replay|mit_preemptable|CANCELLED by <uid>|0:0|00:05:04|06:00:00|2026-12-10T19:39:23|2026-12-10T19:44:27|0|node2319|4|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X123/cubic_replay/slurm-%j.out
+32574133.batch|batch||CANCELLED|0:15|00:05:12||2026-12-10T19:39:23|2026-12-10T19:44:35||node2319|4||12340688K||
+32574133.extern|extern||COMPLETED|0:0|00:05:14||2026-12-10T19:39:23|2026-12-10T19:44:37||node2319|4||||
+
+== Slurm log slurm-32574133.out (1506 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X123/cubic_replay/slurm-32574133.out
+host node2319 job 32574133 restart 0 start 2026-12-10T19:39:26-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X123/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X123 commit $(git rev-parse HEAD) (expected 2935076)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build QS.Proofs.HierarchyCoefficientCheck 2>&1 | tail -3; echo "deps exit ${PIPESTATUS[0]}"; export LEAN_NUM_THREADS=1; rc=0; for m in HierarchyW11Check HierarchyH03Check HierarchyH12Check; do echo "=== $m $(date -Is)"; /usr/bin/time -v lake build QS.Proofs.$m 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|Build completed|✖"; r=${PIPESTATUS[0]}; echo "exit $m $r"; [ $r -ne 0 ] && rc=$r; done; exit $rc
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X123 commit 2935076a396887ad0964f0976702cf82a97bef65 (expected 2935076)
+✔ [7318/7321] Built QS.Proofs.HierarchyCoefficientOrder (6.5s)
+✔ [7320/7321] Built QS.Proofs.HierarchyCoefficientCheck (6.5s)
+Build completed successfully (7321 jobs).
+deps exit 0
+=== HierarchyW11Check 2026-12-10T19:41:13-05:00
+Build completed successfully (7323 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:13.68
+	Maximum resident set size (kbytes): 5678672
+exit HierarchyW11Check 0
+=== HierarchyH03Check 2026-12-10T19:42:27-05:00
+[2026-12-10T19:44:27.649] error: *** JOB 32574133 ON node2319 CANCELLED AT 2026-12-10T19:44:27 DUE to SIGNAL Terminated ***
+
