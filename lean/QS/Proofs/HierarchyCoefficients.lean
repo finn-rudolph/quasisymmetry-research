@@ -4,6 +4,9 @@ public import QS.Statements.Hierarchy
 public import QS.Proofs.LevelCoefficients
 public import QS.Proofs.HierarchyResidualSeries
 public import QS.Proofs.HierarchyQuadraticValue
+import QS.Proofs.HierarchyW11Check
+import QS.Proofs.HierarchyH03Check
+import QS.Proofs.HierarchyH12Check
 import QS.Proofs.HierarchyRowConjugation
 import Mathlib.Tactic.FinCases
 
@@ -58,7 +61,10 @@ theorem ResidualSeries.cubic_rows {A : ResidualSeries} {x : AxisLetters} {I : Se
     (d : A.Satisfies x I 3) {s : ℝ} (hs : s ∈ I) :
     A.W 1 1 s = jetValue JetRows.W11 JetRows.W11_den (x s) ∧
     A.H 0 3 s = jetValue JetRows.H03 JetRows.H03_den (x s) ∧
-    A.H 1 2 s = jetValue JetRows.H12 JetRows.H12_den (x s) := sorry
+    A.H 1 2 s = jetValue JetRows.H12 JetRows.H12_den (x s) := by
+  exact ⟨Coefficients.checked_row d hs _ _ _ _ _ _ Coefficients.checkW11,
+    Coefficients.checked_row d hs _ _ _ _ _ _ Coefficients.checkH03,
+    Coefficients.checked_row d hs _ _ _ _ _ _ Coefficients.checkH12⟩
 
 theorem cubic_residual_half (l : IsLevel 3 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs2 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 2 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :

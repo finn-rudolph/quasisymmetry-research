@@ -10,22 +10,19 @@ namespace QS.Hierarchy.Coefficients
 open Laurent
 
 def checkRow (n : ℕ) (steps : List Step) (w : Bool) (i j : ℕ) (r : Cert.CPoly) (den : ℕ) : Bool :=
-  match run n steps [] with
-  | none => false
-  | some m =>
-    match calculate n m (residualStep w i j) with
-    | none => false
-    | some p => (add p (neg (row r den))).isEmpty && r.all (fun t => t.2 < 256^34)
+  let result := do
+    let m ← run n steps []
+    let p ← calculate n m (residualStep w i j)
+    return (add p (neg (row r den))).isEmpty && r.all (fun t => t.2 < 256^34)
+  result == some true
 
 theorem checked_row {A : ResidualSeries} {x : AxisLetters} {I : Set ℝ} {n : ℕ}
     (d : A.Satisfies x I n) {s : ℝ} (hs : s ∈ I) (steps : List Step) (w : Bool) (i j : ℕ)
     (r : Cert.CPoly) (den : ℕ) (h : checkRow n steps w i j r den = true) :
     val A x s (.residual w i j) = jetValue r den (x s) := by
-  unfold checkRow at h
-  split at h <;> try contradiction
-  rename_i m hm
-  split at h <;> try contradiction
-  rename_i p hp
+  obtain ⟨m,hm,h⟩ := Option.bind_eq_some_iff.mp (beq_iff_eq.mp h)
+  obtain ⟨p,hp,h⟩ := Option.bind_eq_some_iff.mp h
+  have h := Option.some.inj h
   obtain ⟨he,hb⟩ := Bool.and_eq_true_iff.mp h
   have empty : Represents [] A x I := fun _ _ eq => by cases eq
   have eq := calculate_spec d (run_spec d steps empty hm) hp hs

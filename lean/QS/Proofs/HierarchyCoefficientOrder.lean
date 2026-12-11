@@ -37,4 +37,12 @@ def stages (n : ℕ) : List Step :=
 
 def residualStep (w : Bool) (i j : ℕ) : Step := ⟨.residual w i j,.residual w i j⟩
 
+/-- W11 uses the mixed cubic G coefficients and no quartic harmonic. -/
+def w11Steps : List Step := ((stages 3).filter fun st =>
+  match st.target with
+  | .field .H _ _ => false
+  | .field .potential 0 4 | .field .potential 4 0 | .field .G 0 3 | .field .G 3 0 => false
+  | .field .W 0 2 | .field .W 2 0 => false
+  | _ => true)
+
 end QS.Hierarchy.Coefficients
