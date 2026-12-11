@@ -165,3 +165,5 @@ report).
 | 12-11 12:13 | X139/cubic | REQ | - | X139's status line: `MEMORY: CLUSTER CHECK a251643 QS.Lib.ThreefoldFibreAxisCheckCubic` (the cubic axis-jet `decide +kernel` exceeds the local share) |
 | 12-11 12:15 | X139/cubic | SUB | 32647294 | cancelled before it started: creating the cluster worktree `lean_X139` failed with "Disk quota exceeded" while checking out the whole repository (about 36,500 files); the job would have found no worktree |
 | 12-11 12:23 | X139/cubic | SUB | 32647930 | mit_preemptable, 16 cores (nomultithread), 160 GB, 1 h, `LEAN_NUM_THREADS=8`: new cluster worktree `lean_X139` at a251643 with only `lean/` checked out (sparse, 5,155 files), its build a hard-linked copy of `lean_X134f`'s |
+| 12-11 12:24 | X138/collision | REQ | - | X138's status line (12:18): `MEMORY: CLUSTER CHECK 36b66af QS.Proofs.NineRowsGenericFibreCollisionComparisons` |
+| 12-11 12:25 | X138/collision | SUB | 32648063 | mit_preemptable, 16 cores (nomultithread), 160 GB, 2 h, `LEAN_NUM_THREADS=8`: new lean-only cluster worktree `lean_X138b` at 36b66af, its build a hard-linked copy of `lean_X134f`'s (X138/branch 32643526 still runs in `lean_X138`) |
