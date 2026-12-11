@@ -37,7 +37,7 @@ def before (i : Fin 7) : Expr :=
 def after (i : Fin 7) : Expr :=
   ((fromForm division i).mul (p 3)).add (if i=0 then (rv 1).mul (lin 0) else lin i)
 
-noncomputable def eqCheck (x y : Expr) : Bool := (minus x y).polynomial && (minus x y).zeroCheck 0
+noncomputable def eqCheck (x y : Expr) : Bool := (minus x y).ratPolynomial && (minus x y).zeroCheck 0
 
 -- Seven polynomial divisions use derivatives through order two.
 set_option maxHeartbeats 4000000 in

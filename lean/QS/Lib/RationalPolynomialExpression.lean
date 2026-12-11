@@ -13,11 +13,11 @@ public section
 namespace QS.ChartCalc.Expr
 variable {A B : Type*} [CommRing A] [Algebra ℚ A] [CommRing B] [Algebra ℚ B]
 
-@[expose] def polynomial : Expr → Bool
+@[expose] def ratPolynomial : Expr → Bool
   | .var _ | .rat _ => true
   | .invVar _ => false
-  | .add a b | .mul a b => a.polynomial && b.polynomial
-  | .neg a | .pow a _ => a.polynomial
+  | .add a b | .mul a b => a.ratPolynomial && b.ratPolynomial
+  | .neg a | .pow a _ => a.ratPolynomial
 
 @[expose] noncomputable def ringValue (x : ℕ → A) : Expr → A
   | .var i => x i
@@ -32,11 +32,11 @@ theorem map_ringValue (f : A →+* B) (x : ℕ → A) (e : Expr) :
     f (e.ringValue x) = e.ringValue (f ∘ x) := by
   induction e <;> simp_all [ringValue,RingHom.map_rat_algebraMap]
 
-theorem ringValue_field {F : Type*} [Field F] [CharZero F] (x : ℕ → F) (e : Expr) (h : e.polynomial) :
+theorem ringValue_field {F : Type*} [Field F] [CharZero F] (x : ℕ → F) (e : Expr) (h : e.ratPolynomial) :
     e.ringValue x = e.value x := by
-  induction e <;> simp_all [polynomial,ringValue,value]
+  induction e <;> simp_all [ratPolynomial,ringValue,value]
 
-theorem ringValue_zero_of_check (x : ℕ → A) (e : Expr) (he : e.polynomial) (hc : e.zeroCheck 0) :
+theorem ringValue_zero_of_check (x : ℕ → A) (e : Expr) (he : e.ratPolynomial) (hc : e.zeroCheck 0) :
     e.ringValue x = 0 := by
   let P := MvPolynomial ℕ ℚ
   let F := FractionRing P

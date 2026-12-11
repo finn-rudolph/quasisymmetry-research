@@ -34,7 +34,7 @@ theorem diff_ringValue (D : Derivation ℚ A A) (x : ℕ → A) (v : ℕ → Exp
       nsmul_eq_mul,smul_eq_mul,mul_assoc]
 
 theorem ringValue_eq_of_check (x : ℕ → A) (a b : Expr)
-    (h : (a.add b.neg).polynomial && (a.add b.neg).zeroCheck 0) :
+    (h : (a.add b.neg).ratPolynomial && (a.add b.neg).zeroCheck 0) :
     a.ringValue x = b.ringValue x := by
   have H := Bool.and_eq_true_iff.mp h
   exact sub_eq_zero.mp (by simpa only [sub_eq_add_neg,ringValue] using

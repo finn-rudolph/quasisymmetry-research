@@ -61,7 +61,7 @@ theorem table_bounds (i : Fin 6) : bounded (words (tables i)) weights (heights i
 
 -- Kernel reduction compares the top two layers of six frozen word tables.
 set_option maxHeartbeats 3000000 in
-theorem face_check (i : Fin 6) : (difference i).polynomial && (difference i).zeroCheck 0 := by
+theorem face_check (i : Fin 6) : (difference i).ratPolynomial && (difference i).zeroCheck 0 := by
   fin_cases i <;> decide +kernel
 
 end QS.TStar.PositionPole
