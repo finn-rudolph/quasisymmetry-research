@@ -1,0 +1,3 @@
+STATUS 21:09 | now: bounded trace and mixed leading equations | since last: read brief and both source arguments | next: extract bounded layers from the frozen rows and verify their transfer
+
+Order of work. The trace and mixed cubic involve the lowest coefficient and establish the row normalization for the transverse and flat calculations. I will do those first, then the transverse and flat rows, and use the general leading equations for the profile argument. The latter requires excluding the varying sum as well as comparing profile coefficients. The calculations must work in the valuation ring modulo a power of t even when the place is ramified.
