@@ -31,7 +31,7 @@ theorem ram_parameter {m : ℕ} (hm : 0 < m) : ram hm parameter = parameter^m :=
 theorem ram_coeff {m : ℕ} (hm : 0 < m) (f : Series) (j : ℤ) :
     (ram hm f).coeff ((m:ℤ)*j) = f.coeff j := ramify_coeff hm.ne' f j
 
-private theorem deriv_parameter_pow (n : ℕ) :
+theorem deriv_parameter_pow (n : ℕ) :
     derivative ℂ (parameter^n) = (n : Series) * parameter^(n-1) := by
   change laurentDerivation ℂ _ = _
   rw [Derivation.leibniz_pow,nsmul_eq_mul,smul_eq_mul,laurentDerivation_apply,
