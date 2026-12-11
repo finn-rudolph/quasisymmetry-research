@@ -43,3 +43,5 @@ X134 staged	workstation	NZeroC1Row2Accept	seven derivative variables, 57 balance
 X118 original	workstation	M155 Alt3 finite R3H04	direct frozen series acceptance	37.32	6476320 KiB	killed, exit 137
 c054dc4	cluster 32608365	M152 18 public Dv/R rows	all staged M152 curve polynomials and Full sharing	1725.47	16170568 KiB max process; 127093628 KiB batch	pass
 c054dc4	cluster 32608379	M155 25 finite public rows	four charts' assigned R rows	1682.75	6085488 KiB max process	pass
+b440f04	cluster 32603990	M152 Alt2 R3H04	force residual structure alone	2716.50	267793964 KiB	killed at 256 GiB allocation
+b440f04	cluster 32603990	M152 Alt2 R3H04	force full computed polynomial alone	3534	267816404 KiB	killed at 256 GiB allocation

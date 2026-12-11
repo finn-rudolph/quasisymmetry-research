@@ -36,3 +36,11 @@
 
 - series_profile (32603990) ended OUT_OF_MEMORY at 1:48: R3H04 structure and computed were both killed at 268 GB (after 2716 s and 3534 s), the job's 256 GB limit. All other phases passed (De and R3H04 timings in my 03:24 note and in `rounds/R20/cluster_out/X134_series_profile/phases.txt` on swarm).
 - whole_project (32612371) is queued.
+
+## 11 Dec 03:19 (orchestrator)
+
+- last_trees: job 32612520 at 826f692 (2 cores, 320 GB, 1 h 25), in the cluster worktree of sqrt_minus with the X118 tree data cache. whole_project (32612371, 0840ed7) is still queued and stays; if it meets the R43 R0Xi or C1 recursion errors, I move its worktree to 826f692 and run `check.sh` again as you ask.
+
+## 11 Dec 03:20 (orchestrator)
+
+- The curve_rows and finite_rows builds (c054dc4) are copied into your worktree, but for the 34 public rows `lake build --no-build` reports stale modules: you changed their replay input, context and jet modules after c054dc4 (e.g. `QS.Proofs.M152CurveIiAlt2SeriesReplayRJets`, `QS.Data.M155Alt1R1FiniteSeriesReplayInputs`). The canonical whole_project build will give current ones; I copy that back when it ends.
