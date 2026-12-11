@@ -17,6 +17,9 @@ public meta import QS.Lib.CertSeriesWideWitness
 namespace QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay9
 open QS.Cert QS.Cert.Place
 
+-- Later Alt3 accumulator windows contain long lists of packed blocks.
+set_option maxRecDepth 100000
+
 def w1460 : Window := SeriesWideWitness.unpack (eval% SeriesWideWitness.pack
   (SeriesWitness.segment QS.Cert.Data.M155Alt3FiniteSeriesReplayPowers.windowImages QS.Cert.Data.M155ClearingR7H40.cert.result 1440 20 QS.Cert.Data.M155Alt3FiniteSeriesR7H40Replay8.w1440))
 

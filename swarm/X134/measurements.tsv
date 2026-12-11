@@ -45,3 +45,5 @@ c054dc4	cluster 32608365	M152 18 public Dv/R rows	all staged M152 curve polynomi
 c054dc4	cluster 32608379	M155 25 finite public rows	four charts' assigned R rows	1682.75	6085488 KiB max process	pass
 b440f04	cluster 32603990	M152 Alt2 R3H04	force residual structure alone	2716.50	267793964 KiB	killed at 256 GiB allocation
 b440f04	cluster 32603990	M152 Alt2 R3H04	force full computed polynomial alone	3534	267816404 KiB	killed at 256 GiB allocation
+826f692	cluster 32612520	M155 R43 and Alt3 finite trees	both complete direct proofs, finite budget	375.71	42892588 KiB maximum process; 46.0 GB batch	pass (209 and 368 s)
+826f692	workstation	M155 R43 R0Xi	three staged intervals plus public comparison/assembly	105.832	3619072 KiB peak for combined C1/R43 run	pass

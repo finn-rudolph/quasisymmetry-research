@@ -351,6 +351,9 @@ def chunks(writer,base,row,chunk=12,per=8):
         imps=["QS.Data."+parent,"QS.Data."+rowmod]
         if groups: imps+=["QS.Data."+groups[-1]]
         data=[]; proofs=["noncomputable section"]; steps=[]
+        if base == "M155Alt3FiniteSeries" and groups:
+            data.append("-- Later Alt3 accumulator windows contain long lists of packed blocks.\n"
+                        "set_option maxRecDepth 100000")
         if base!=M152: proofs.extend(["set_option maxRecDepth 32000", "set_option Elab.async false"])
         start=pos
         prev=before

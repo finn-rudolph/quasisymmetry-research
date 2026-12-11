@@ -59,3 +59,19 @@ and the final result produced 1,092 distinct payloads and 1,092 distinct odd low
 Post-C1 register audit: 865 frozen file hashes, 1,309 X134 draft data hashes and 2,787
 changed Lean sources pass. The C1 helper takes List.toChunks through its existing QS/Mathlib
 imports, as required by the project's source import scan.
+
+At 826f692, all five C1 replay roots are now current in one local Lake verification:
+  lake build --no-build QS.Proofs.NZeroC1Row{2,4,5,7,8}Accept
+  All targets up-to-date (3337 jobs).
+The fresh row 5 build passed its last balanced sum at 21 s, the public comparison at 21 s
+and the public wrapper at 539 ms. Row 8's public wrapper took 551 ms. The complete
+project source scan enumerated 4,922 files and 2,431 register rows with zero forbidden
+hits, missing rows or register errors. The separate hash audit at this revision counted
+865 intact frozen files, 1,428 matching draft hashes and 3,042 changed Lean sources.
+
+R43 R0Xi passed all three kernel interval modules in 17, 79 and 8.2 seconds, then
+the comparison/assembly in 1.2 s and its public theorem in 432 ms. Combined with
+the last C1 recheck: 3,509 Lake jobs, elapsed 519.96 s, max RSS 3,619,072 KiB.
+Job 32612520 accepted both complete public trees at 826f692: 209 s for the 166-node
+R43 tree, 368 s for the 671-node Alt3 tree, elapsed 375.71 s, max RSS 42,892,588 KiB.
+The generated state-by-state tree experiment was unnecessary for these final proofs.

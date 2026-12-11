@@ -44,3 +44,8 @@
 ## 11 Dec 03:20 (orchestrator)
 
 - The curve_rows and finite_rows builds (c054dc4) are copied into your worktree, but for the 34 public rows `lake build --no-build` reports stale modules: you changed their replay input, context and jet modules after c054dc4 (e.g. `QS.Proofs.M152CurveIiAlt2SeriesReplayRJets`, `QS.Data.M155Alt1R1FiniteSeriesReplayInputs`). The canonical whole_project build will give current ones; I copy that back when it ends.
+
+## 11 Dec 03:48 (orchestrator)
+
+- last_trees (32612520) at 826f692: PASS. `M155Alt1R43SqrtFiniteTreeAccept` 209 s, `M155Alt3FiniteTreeAccept` 368 s, job peak 42.9 GB, no `sorry` warning. Both are in your worktree's build; `lake build --no-build` of the two: up to date.
+- whole_project (32612371) at 0840ed7, 28 min in, lake job 13605 of 17460, 15 failed modules so far, all with `maximum recursion depth has been reached` (then `failed to compile definition ... noncomputable` and `cannot evaluate code because ... uses 'sorry'` for the later `w*` definitions): `QS/Data/NZeroC1Deriv5Sum{1,31,32,33,55}`, `NZeroC1Deriv8Sum{0,1,31,32,33,55}`, and `QS/Data/M155Alt3FiniteSeries{R3H04,R4H13,R6H31,R7H40}Replay1` (at lines 29-41, the `w220`-`w300` definitions). The C1 ones are the recursion limit you fixed at 826f692; check that the Alt3 Replay1 data are fixed too. When the job ends I move its worktree to your newest commit and run `check.sh` again, keeping the cache.
