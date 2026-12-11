@@ -58,11 +58,12 @@ private theorem read_other_pad (d : Direction) (b b' : Centre) (hbb : b ≠ b') 
   have hv := hpow 1
   cases b <;> cases b' <;> first | contradiction | simp [padExp,closedPoint,chartSlots,Centre.lift,Matrix.cons_val] at hu hv ⊢ <;> simp_all
 
-instance finiteClosed (d : Direction) (b : Centre) : Module.Finite ℚ (ClosedAlgebra d b ℚ) := by
+theorem finiteClosed (d : Direction) (b : Centre) : Module.Finite ℚ (ClosedAlgebra d b ℚ) := by
   letI : Module.Finite ℚ (JetRing ℚ b.order) := Module.Finite.of_basis (jetBasis ℚ (lt_of_le_of_lt (centre_order b) (by decide)))
   exact Module.Finite.of_surjective (Ideal.Quotient.mkₐ ℚ _).toLinearMap (Ideal.Quotient.mk_surjective)
 
 theorem allJets_lower (d : Direction) : 21 ≤ Module.finrank ℚ (AllJets d) := by
+  letI (j : Fin 3) : Module.Finite ℚ (ClosedAlgebra d (centreOf j) ℚ) := finiteClosed d (centreOf j)
   letI (j : Fin 3) : Module.Free ℚ (ClosedAlgebra d (centreOf j) ℚ) := Module.Free.of_divisionRing ℚ _
   rw [Module.finrank_pi_fintype,Fin.sum_univ_three]
   have hu := closed_jet_lower d (centreOf 0) ℚ

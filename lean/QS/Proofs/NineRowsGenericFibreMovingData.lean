@@ -12,6 +12,8 @@ namespace QS.NineRowsGenericFibreProof
 open Cert TStar TStar.Grading
 noncomputable section
 
+variable {E : Type} [Field E]
+
 theorem collision_direction (k : Constants ℂ) (d : Direction) (ha : d.admissible k) :
     (collisionPairCase k d).direction=d ∧ (collisionPairCase k d=.k135 ∨ profileK k=0) := by
   classical
@@ -28,7 +30,7 @@ theorem contact_power {A : Type} [CommRing A] (r Z z : A) (w n : ℕ) (hw : 0<w)
   change π _=0
   rw [hz,mul_pow,← pow_mul,hb,pow_add,map_mul,map_mul,map_pow,faceQuot_nil,zero_mul,zero_mul]
 
-theorem moving_mod_face {k : Constants ℂ} {d : Direction} (m : RadialModel k d) (r Z : m.V) (w n : ℕ)
+theorem moving_mod_face {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) (r Z : m.V) (w n : ℕ)
     (hw : 0<w) (hn : n<100) (hz : m.base (MvPowerSeries.X 0)=r^w*Z) (j : Fin 3) :
     faceQuot r n (m.base (movingPosition d j))=(dirNat d j : m.V ⧸ faceIdeal r n) := by
   let π := faceQuot r n

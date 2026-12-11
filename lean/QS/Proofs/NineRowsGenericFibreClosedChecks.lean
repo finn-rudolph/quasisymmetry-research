@@ -7,8 +7,8 @@ public section
 namespace QS.NineRowsGenericFibreProof
 open Cert Cert.Place Cert.BranchRank
 
--- Each check recomputes truncated substitutions in fourteen integer generators.
 set_option maxRecDepth 16000
+-- Each check recomputes truncated substitutions in fourteen integer generators.
 set_option maxHeartbeats 1500000
 
 private theorem ties_d135_u (i : Fin 14) : closedTie .d135 .u i = true := by

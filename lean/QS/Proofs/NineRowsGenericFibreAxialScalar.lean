@@ -64,8 +64,8 @@ theorem axialProgram_read {A : Type} [CommRing A] [Algebra ℚ A] (x : ℕ → A
   · exact fun j => hP _ (hp j).1
   · exact fun j => hP _ (hp j).2
 
--- All four pairs are multiplied after setting g=0 and cancelling one h.
 set_option maxRecDepth 12000 in
+-- All four pairs are multiplied after setting g=0 and cancelling one h.
 set_option maxHeartbeats 1600000 in
 theorem axial_scalar_check : matchesPoly axialProgram axialEdge = true := by decide +kernel
 

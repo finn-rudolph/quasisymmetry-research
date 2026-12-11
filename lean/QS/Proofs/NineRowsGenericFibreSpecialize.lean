@@ -27,21 +27,17 @@ def movingPosition (d : Direction) : Fin 3 → RadialBase :=
   ![1,(dirNat d 1 : RadialBase)+MvPowerSeries.X 1*MvPowerSeries.X 0^100,
       (dirNat d 2 : RadialBase)+MvPowerSeries.X 2*MvPowerSeries.X 0^100]
 
-structure RadialModel (k : Constants ℂ) (d : Direction) where
-  E : Type
-  [field : Field E]
-  [closed : IsAlgClosed E]
+structure RadialModel (E : Type) [Field E] (k : Constants ℂ) (d : Direction) where
+  closed : IsAlgClosed E
   V : ValuationSubring E
   base : RadialBase →+* V
-  [localBase : IsLocalHom base]
+  localBase : IsLocalHom base
   base_injective : Function.Injective base
   y : Fin 5 → V
   unit_coord : ∃ j, y j = 1
   h_nonzero : y 4 ≠ 0
   rows : ∀ i, familyRow i (rawInput (base.comp MvPowerSeries.C) k (base ∘ movingPosition d) y)
     (base (MvPowerSeries.X 0)) (y 4) = 0
-
-attribute [instance] RadialModel.field RadialModel.closed RadialModel.localBase
 
 theorem map_evalRaw {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (x : ℕ → A) (p : CPoly) :
     f (Cert.eval x p) = Cert.eval (f ∘ x) p := by simp [Cert.eval,mono,map_list_sum,List.map_map,Function.comp_def]
@@ -70,7 +66,7 @@ private theorem movingPosition_map {E : Type} [Field E] (d : Direction) (γ : Ra
 theorem radial_model_of_affine (k : Constants ℂ) (d : Direction) (F : Type) [Field F]
     (κ : PositionK →+* F) (a u v e : F)
     (rows : ∀ i, Cert.eval (affineChart κ a u v e ∘ chartVal k) (storedRow i) = 0) :
-    Nonempty (RadialModel k d) := by
+    ∃ (E : Type) (f : Field E), Nonempty (@RadialModel E f k d) := by
   let γ := radialEmbedding (dirNat d 1) (dirNat d 2) 100
   obtain ⟨L,hL,f,g,hfg⟩ := field_amalgam κ γ
   letI := hL
@@ -90,8 +86,16 @@ theorem radial_model_of_affine (k : Constants ℂ) (d : Direction) (F : Type) [F
   obtain ⟨H,y,hH,hy,hone⟩ := valuation_normalize V q rfl
   have hy4 : (y 4 : E) = H := by simpa [q,Matrix.cons_val] using hy 4
   have hh : y 4 ≠ 0 := fun he => hH (hy4.symm.trans (congrArg Subtype.val he))
-  refine ⟨{ E := E, field := inferInstance, closed := inferInstance, V := V, base := θ, localBase := hlocal,
-            base_injective := hθ, y := y, unit_coord := hone, h_nonzero := hh, rows := ?_ }⟩
+  refine ⟨E, inferInstance, ⟨{
+    closed := inferInstance
+    V := V
+    base := θ
+    localBase := hlocal
+    base_injective := hθ
+    y := y
+    unit_coord := hone
+    h_nonzero := hh
+    rows := ?_ }⟩⟩
   let σ := θ.comp MvPowerSeries.C
   let X := rawInput σ k (θ ∘ movingPosition d) y
   let Y := f' ∘ affineChart κ a u v e ∘ chartVal k

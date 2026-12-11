@@ -78,8 +78,6 @@ theorem generic_span_of_adjoin {R E A : Type} [CommRing R] [Field E] [CommRing A
   rw [Submonoid.closure_eq,hB] at he
   exact he.symm
 
-attribute [local instance] Ideal.Quotient.field
-
 theorem generic_rank_le_residue {R E A : Type} [CommRing R] [IsLocalRing R] [Field E] [Algebra R E]
     [CommRing A] [Algebra E A] [Algebra R A] [IsScalarTower R E A]
     (B : Subalgebra R A) [Module.Finite R B] (hs : Submodule.span E (B : Set A) = ⊤) :
@@ -87,6 +85,7 @@ theorem generic_rank_le_residue {R E A : Type} [CommRing R] [IsLocalRing R] [Fie
       (B ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R B)) := by
   classical
   let k := R ⧸ IsLocalRing.maximalIdeal R
+  letI : Field k := Ideal.Quotient.field (IsLocalRing.maximalIdeal R)
   let J := (IsLocalRing.maximalIdeal R).map (algebraMap R B)
   let S := B ⧸ J
   letI : Module.Finite k S := Module.Finite.of_restrictScalars_finite R _ _

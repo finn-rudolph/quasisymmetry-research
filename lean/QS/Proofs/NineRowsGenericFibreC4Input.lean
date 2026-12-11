@@ -53,8 +53,8 @@ def closedPivot : Direction → Centre → Place.Poly
   | .d123,.v => D123V.pivot
   | .d123,.q => D123Q.pivot
 
--- The six matrices have twenty or thirty-five jet monomial columns.
 set_option maxRecDepth 12000 in
+-- The six matrices have twenty or thirty-five jet monomial columns.
 set_option maxHeartbeats 1000000 in
 theorem closed_checks (d : Direction) (b : Centre) : check (closedCertificate d b) = true := by
   cases d <;> cases b <;> decide +kernel

@@ -62,8 +62,8 @@ def branchExpected (b : SlopeCentre) (i : Fin 9) :=
 
 def branchSourceCheck (b : SlopeCentre) (i : Fin 9) := samePoly (branchProgram b i) (branchExpected b i)
 
--- The C1 generator stored twenty-one slots and the mixed comparison uses nineteen nonnegative bytes.
 set_option maxRecDepth 16000 in
+-- The C1 generator stored twenty-one slots and the mixed comparison uses nineteen nonnegative bytes.
 set_option maxHeartbeats 1500000 in
 theorem branch_code_fits (b : SlopeCentre) (i : Fin 9) :
     (storedRow i).all (fun t => if branchOrd b i t.2 ≤ 4 then branchCodeFits b i t.2 else true) = true := by

@@ -39,8 +39,8 @@ def offHDet (b : SlopeCentre) := detProgram ordinaryOps 5 (fun i j => some (sort
 
 def boundaryProduct : CPoly := [(1,48*(1+256+65536))]
 
--- The determinant has 120 signed products of parameter polynomials.
 set_option maxRecDepth 10000 in
+-- The determinant has 120 signed products of parameter polynomials.
 set_option maxHeartbeats 1000000 in
 private theorem offHCheck (b : SlopeCentre) : proportional (offHDet b) boundaryProduct = true := by
   cases b <;> decide +kernel

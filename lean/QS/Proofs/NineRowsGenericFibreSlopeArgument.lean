@@ -13,15 +13,17 @@ namespace QS.NineRowsGenericFibreProof
 open Cert Cert.BranchRank TStar TStar.Grading
 noncomputable section
 
+variable {E : Type} [Field E]
+
 def slopeIndex (b : SlopeCentre) : Fin 3 := match b with | .u => 0 | .v => 1
 
 theorem slope_index_eq (b : SlopeCentre) : (centreOf (slopeIndex b)).index = slopeCoordinate b := by
   cases b <;> rfl
 
 theorem exclude_slope_of_checks (k : Constants ℂ) (hd : k.dl=1) (d : Direction)
-    (m : RadialModel k d) (b : SlopeCentre) (hc : ∀ i, branchSourceCheck b i=true) (hb : m.y (slopeCoordinate b)=1) : False := by
+    (m : RadialModel E k d) (b : SlopeCentre) (hc : ∀ i, branchSourceCheck b i=true) (hb : m.y (slopeCoordinate b)=1) : False := by
+  letI := m.localBase
   let V := m.V
-  let E := m.E
   let σ := m.base.comp MvPowerSeries.C
   let ι : V →+* E := V.subtype
   letI : Algebra ℚ V := (σ.comp (algebraMap ℚ ℂ)).toAlgebra
@@ -42,6 +44,7 @@ theorem exclude_slope_of_checks (k : Constants ℂ) (hd : k.dl=1) (d : Direction
   have hsE : ι s*(q 1*q 2)=1 := by change ι s*(ι (p 1)*ι (p 2))=1; rw [← map_mul,← map_mul,hs,map_one]
   let P := branchParams (ι.comp σ) k q (ι z)
   let T := BranchResidual b P
+  letI : Module.Finite E T := finiteBranchResidual b P
   let t := residualPoint b P (ι z)
   have ht0 : P 0≠0 := div_ne_zero (hq 0) hz
   have ht1 : P 1≠0 := div_ne_zero (hq 1) hz

@@ -15,6 +15,7 @@ noncomputable section
 
 theorem closed_dim (d : Direction) (j : Fin 3) :
     Module.finrank ℚ (ClosedAlgebra d (centreOf j) ℚ) = 7 := by
+  letI (i : Fin 3) : Module.Finite ℚ (ClosedAlgebra d (centreOf i) ℚ) := finiteClosed d (centreOf i)
   letI (i : Fin 3) : Module.Free ℚ (ClosedAlgebra d (centreOf i) ℚ) := Module.Free.of_divisionRing ℚ _
   have H := c3_degree_ten d (allJetPoint d) (jets_are_zeros d)
   change Module.finrank ℚ (moments (allJetPoint d)) ≤ 21 at H

@@ -10,93 +10,93 @@ public section
 namespace QS.NineRowsGenericFibreProof
 noncomputable section
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u0_jet_check : branchSourceCheck .u 0 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u1_jet_check : branchSourceCheck .u 1 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u2_jet_check : branchSourceCheck .u 2 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u3_jet_check : branchSourceCheck .u 3 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u4_jet_check : branchSourceCheck .u 4 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u5_jet_check : branchSourceCheck .u 5 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u6_jet_check : branchSourceCheck .u 6 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u7_jet_check : branchSourceCheck .u 7 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem u8_jet_check : branchSourceCheck .u 8 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v0_jet_check : branchSourceCheck .v 0 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v1_jet_check : branchSourceCheck .v 1 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v2_jet_check : branchSourceCheck .v 2 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v3_jet_check : branchSourceCheck .v 3 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v4_jet_check : branchSourceCheck .v 4 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v5_jet_check : branchSourceCheck .v 5 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v6_jet_check : branchSourceCheck .v 6 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v7_jet_check : branchSourceCheck .v 7 = true := by decide +kernel
 
--- One truncated C1 numerator and its parameter-polynomial primitive jet.
 set_option maxRecDepth 20000 in
+-- Kernel reduction expands the truncated C1 numerator and compares all coefficients with the C5 jet.
 set_option maxHeartbeats 2200000 in
 private theorem v8_jet_check : branchSourceCheck .v 8 = true := by decide +kernel
 

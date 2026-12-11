@@ -15,8 +15,11 @@ namespace QS.NineRowsGenericFibreProof
 open TStar TStar.Grading Cert
 noncomputable section
 
-theorem RadialModel.position_units {k : Constants ℂ} {d : Direction} (m : RadialModel k d) (j : Fin 3) :
+variable {E : Type} [Field E]
+
+theorem RadialModel.position_units {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) (j : Fin 3) :
     IsUnit (m.base (movingPosition d j)) := by
+  letI := m.localBase
   let ρ := IsLocalRing.residue m.V
   let c := ρ.comp (m.base.comp MvPowerSeries.C)
   letI : CharZero (IsLocalRing.ResidueField m.V) := charZero_of_injective_ringHom c.injective
@@ -24,9 +27,10 @@ theorem RadialModel.position_units {k : Constants ℂ} {d : Direction} (m : Radi
   have hn : dirNat d j ≠ 0 := by cases d <;> fin_cases j <;> decide
   exact Nat.cast_ne_zero.mpr hn
 
-theorem RadialModel.full_specialization {k : Constants ℂ} {d : Direction} (m : RadialModel k d) :
+theorem RadialModel.full_specialization {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) :
     ∃ v : ℕ → IsLocalRing.ResidueField m.V, (∀ j : Fin 5, v j = IsLocalRing.residue m.V (velocities m.y j)) ∧
       ∀ p ∈ d.full, Cert.eval v p.2 = 0 := by
+  letI := m.localBase
   let V := m.V
   let K := IsLocalRing.ResidueField V
   let ρ := IsLocalRing.residue V
@@ -75,7 +79,7 @@ theorem hyper_no_point {K : Type} [Field K] [CharZero K] (d : Direction) (x : �
   norm_num [digit,y] at e h
   exact ⟨e,h⟩
 
-theorem RadialModel.some_unit {k : Constants ℂ} {d : Direction} (m : RadialModel k d) :
+theorem RadialModel.some_unit {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) :
     ∃ j : Fin 3, IsUnit (m.y (j.castLE (by decide : 3 ≤ 5))) := by
   let V := m.V
   let K := IsLocalRing.ResidueField V

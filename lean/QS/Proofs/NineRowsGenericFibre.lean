@@ -21,7 +21,9 @@ theorem no_affine_stored_rows (k : Constants ℂ) (hd : k.dl = 1) (hf : k.hF ≠
     (∀ i, Cert.eval (affineChart κ a u v e ∘ Cert.chartVal k) (storedRow i) = 0) → False := by
   intro hr
   obtain ⟨d,ha⟩ := exists_admissible k
-  obtain ⟨m⟩ := radial_model_of_affine k d F κ a u v e hr
+  obtain ⟨E,field,hm⟩ := radial_model_of_affine k d F κ a u v e hr
+  letI := field
+  obtain ⟨m⟩ := hm
   obtain ⟨j,hj⟩ := m.some_unit
   obtain ⟨M,hM⟩ := m.rechart (j.castLE (by decide : 3≤5)) hj
   fin_cases j

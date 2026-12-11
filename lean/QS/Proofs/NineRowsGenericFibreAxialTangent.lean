@@ -47,8 +47,8 @@ def tangentProgram {E : Type} (o : TableOps E) (x : ℕ → E) (i : Fin 9) : E :
 
 def tangentCheck (i : Fin 9) := matchesPoly (tangentProgram ordinaryOps (fun j => some (varPoly j)) i) Poly.zero
 
--- The C7 projection retains only the constant first-layer and two linear tangent terms.
 set_option maxRecDepth 12000 in
+-- The C7 projection retains only the constant first-layer and two linear tangent terms.
 set_option maxHeartbeats 1200000 in
 theorem tangent_checks (i : Fin 9) : tangentCheck i=true := by fin_cases i <;> decide +kernel
 

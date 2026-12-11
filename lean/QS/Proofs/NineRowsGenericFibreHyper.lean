@@ -31,8 +31,8 @@ theorem hyperImage_value {A : Type*} [CommRing A] [Algebra ℚ A] (x : ℕ → A
 @[expose] def hyperCheck (d : Direction) (i : Fin 14) : Bool :=
   proportional (substituteSource 5 hyperImage (d.fullAt i)) (d.hyperAt i)
 
--- Each direction checks fourteen full substitutions and primitive integer scalings.
 set_option maxRecDepth 16000 in
+-- Each direction checks fourteen full substitutions and primitive integer scalings.
 set_option maxHeartbeats 1200000 in
 private theorem hyperChecks (d : Direction) (i : Fin 14) : hyperCheck d i = true := by
   cases d <;> fin_cases i <;> decide +kernel

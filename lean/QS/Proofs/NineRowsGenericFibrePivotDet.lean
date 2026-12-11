@@ -21,9 +21,9 @@ def originMatrix (d : Direction) := PivotTrace.jacobian (fun j => originRow d (p
 
 def c6Matrix : Matrix (Fin 3) (Fin 3) ℤ := detMat Data.C6.c6
 
+set_option maxRecDepth 12000 in
 -- The closed terms of each C1 pivot row are evaluated with their original
 -- integer numerator and the common position factor still present.
-set_option maxRecDepth 12000 in
 set_option maxHeartbeats 1800000 in
 theorem origin_entry (d : Direction) (i j : Fin 3) :
     originMatrix d i j = pivotDen d i*(c6Matrix i j : ℚ) := by

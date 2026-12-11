@@ -35,8 +35,8 @@ def stateCoeff (d : Direction) (m : ℕ) : ℕ := (dirNat d 0)^digit m 0 * (dirN
 
 def stateArray (d : Direction) (i : Fin 9) : CPoly := (stateSlice i).map fun t => (t.1*stateCoeff d t.2,stateCode i t.2)
 
--- Degree and digit checks on the actual depth-zero terms of each C1 row.
 set_option maxRecDepth 15000 in
+-- Degree and digit checks on the actual depth-zero terms of each C1 row.
 set_option maxHeartbeats 1200000 in
 theorem state_fits (i : Fin 9) : (stateSlice i).all (fun t => stateFit i t.2) = true := by fin_cases i <;> decide +kernel
 

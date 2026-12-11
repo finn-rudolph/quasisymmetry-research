@@ -16,7 +16,9 @@ namespace QS.NineRowsGenericFibreProof
 open Cert Cert.BranchRank TStar TStar.Grading
 noncomputable section
 
-theorem RadialModel.h_residue {k : Constants ℂ} {d : Direction} (m : RadialModel k d) :
+variable {E : Type} [Field E]
+
+theorem RadialModel.h_residue {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) :
     IsLocalRing.residue m.V (m.y 4) = 0 := by
   let R := IsLocalRing.ResidueField m.V
   letI : CharZero R := charZero_of_injective_ringHom ((IsLocalRing.residue m.V).comp (m.base.comp MvPowerSeries.C)).injective
@@ -52,7 +54,7 @@ theorem collision_weights (k : Constants ℂ) (d : Direction) :
 weighted initial equations after the three pivot rows have been eliminated.
 At g=k=0 the second equation uses the minor divided by h. -/
 theorem collision_pivot_faces (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (d : Direction) (ha : d.admissible k)
-    (m : RadialModel k d) (hc : m.y 0=1) (r Z H : m.V) (hr : r ≠ 0) (hr0 : IsLocalRing.residue m.V r=0)
+    (m : RadialModel E k d) (hc : m.y 0=1) (r Z H : m.V) (hr : r ≠ 0) (hr0 : IsLocalRing.residue m.V r=0)
     (hz : m.base (MvPowerSeries.X 0)=r^faceZWeight k*Z) (hh : m.y 4=r^faceHWeight k*H) :
     let ρ := IsLocalRing.residue m.V
     let σ := ρ.comp (m.base.comp MvPowerSeries.C)
@@ -95,7 +97,9 @@ theorem collision_pivot_faces (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) 
       · exact axial_face_at_root ρ r hr hr0 x hG (deep_axial_root k hd hf hg hk m hc r Z H hr hr0 hz' hh' hdiv (certified_collision_rows .g135))
 
 theorem exclude_collision (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (d : Direction) (ha : d.admissible k)
-    (m : RadialModel k d) (hc : m.y 0=1) : False := by
+    (m : RadialModel E k d) (hc : m.y 0=1) : False := by
+  letI := m.localBase
+  letI := m.closed
   let ρ := IsLocalRing.residue m.V
   let σ := ρ.comp (m.base.comp MvPowerSeries.C)
   letI : CharZero (IsLocalRing.ResidueField m.V) := charZero_of_injective_ringHom σ.injective

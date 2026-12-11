@@ -37,12 +37,13 @@ def branchH {K : Type} [Field K] (b : SlopeCentre) (x : ℕ → K) : BranchT b x
 
 abbrev BranchResidual {K : Type} [Field K] (b : SlopeCentre) (x : ℕ → K) := (BranchT b x) ⧸ killBy (branchH b x)
 
-instance finiteBranchT {K : Type} [Field K] (b : SlopeCentre) (x : ℕ → K) : Module.Finite K (BranchT b x) := by
+theorem finiteBranchT {K : Type} [Field K] (b : SlopeCentre) (x : ℕ → K) : Module.Finite K (BranchT b x) := by
   letI := Module.Finite.of_basis (jetBasis K (by decide : 4<256))
   exact Module.Finite.of_surjective (Ideal.Quotient.mkₐ K _).toLinearMap Ideal.Quotient.mk_surjective
 
-instance finiteBranchResidual {K : Type} [Field K] (b : SlopeCentre) (x : ℕ → K) : Module.Finite K (BranchResidual b x) :=
-  Module.Finite.of_surjective (Ideal.Quotient.mkₐ K _).toLinearMap Ideal.Quotient.mk_surjective
+theorem finiteBranchResidual {K : Type} [Field K] (b : SlopeCentre) (x : ℕ → K) : Module.Finite K (BranchResidual b x) := by
+  letI := finiteBranchT b x
+  exact Module.Finite.of_surjective (Ideal.Quotient.mkₐ K _).toLinearMap Ideal.Quotient.mk_surjective
 
 theorem jetIdeal_append {K : Type} [Field K] (x : ℕ → K) (n : ℕ) (fs : List Jet) (f : Jet) :
     jetIdeal x n (fs ++ [f]) = jetIdeal x n fs ⊔ Ideal.span {jetElement x n f} := by
@@ -61,6 +62,7 @@ private theorem double_quot_dimension {K A : Type} [Field K] [CommRing A] [Algeb
 
 theorem branch_residual_lower {K : Type} [Field K] [CharZero K] (b : SlopeCentre) (x : ℕ → K)
     (ht : x 0 ≠ 0) (hc : x 1 ≠ 0) (hd : x 2 ≠ 0) : 7 ≤ Module.finrank K (BranchResidual b x) := by
+  letI := finiteBranchT b x
   rw [residual_length]
   apply branch_h_length
   · have he : (branchCert b 0).generators = branchJets b := by cases b <;> rfl

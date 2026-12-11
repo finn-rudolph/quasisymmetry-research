@@ -48,6 +48,7 @@ theorem chart_length_upper {K A : Type} [Field K] [Algebra ℚ K] [CommRing A] [
     (hz : ∀ p ∈ d.full, Cert.eval x p.2 = 0) (i : Fin 3) (hi : x (centreOf i).index = 1)
     (hx : Algebra.adjoin K (Set.range (fun j : Fin 5 => x j)) = ⊤) : Module.finrank K A ≤ 7 := by
   obtain ⟨f,h1,hc⟩ := chart_reader d x hz i hi
+  letI := finiteClosed d (centreOf i)
   have h := dimension_of_reader (K := K) (B := ClosedAlgebra d (centreOf i) ℚ) (A := A) f h1 (fun j => x j) (fun j => closedImage d (centreOf i) ℚ j) hc hx
   rwa [closed_dim d i] at h
 

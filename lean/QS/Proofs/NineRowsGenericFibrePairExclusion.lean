@@ -10,8 +10,6 @@ namespace QS.NineRowsGenericFibreProof
 open Cert TStar TStar.Grading
 noncomputable section
 
-attribute [local instance] Ideal.Quotient.field
-
 theorem pair_excludes_point {R E T : Type} [CommRing R] [IsLocalRing R] [Field E] [CommRing T]
     [Algebra R E] [Algebra E T] [Algebra R T] [IsScalarTower R E T] [Algebra ℚ R] [Algebra ℚ E] [Algebra ℚ T]
     [Module.Finite E T] (σ : ℂ →+* R) (k : Constants ℂ) (d : Direction) (j : Fin 3)

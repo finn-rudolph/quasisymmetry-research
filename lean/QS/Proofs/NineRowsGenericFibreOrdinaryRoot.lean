@@ -12,9 +12,12 @@ namespace QS.NineRowsGenericFibreProof
 open Cert TStar TStar.Grading
 noncomputable section
 
-theorem moving_slot_origin {k : Constants ℂ} {d : Direction} (m : RadialModel k d) (ha : m.y 0=1)
+variable {E : Type} [Field E]
+
+theorem moving_slot_origin {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) (ha : m.y 0=1)
     (j : ℕ) (hj : j<7) :
     IsLocalRing.residue m.V (rawInput (m.base.comp MvPowerSeries.C) k (m.base ∘ movingPosition d) m.y j)=originLetters d j := by
+  letI := m.localBase
   let ρ := IsLocalRing.residue m.V
   have hp := moving_residue m.V m.base d
   obtain ⟨hu,hv,he,hh⟩ := collision_residues m ha
@@ -35,12 +38,13 @@ theorem quotient_origin_cast {A : Type} [CommRing A] [Algebra ℚ A] [IsLocalRin
 -- Scalar towers involve the valuation ring, its two quotients, and the
 -- two nested quadratic algebras used to read the divided coefficients.
 set_option maxHeartbeats 1000000 in
-theorem ordinary_residual_root {k : Constants ℂ} {d : Direction} (m : RadialModel k d) [Algebra ℚ m.V]
+theorem ordinary_residual_root {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) [Algebra ℚ m.V]
     (hd : k.dl=1) (ha : m.y 0=1) (c : CollisionCase) (hc : c.direction=d) (hK : c=.k135 ∨ profileK k=0)
     (checked : collisionRowsChecked c) (r Z H : m.V) (n : ℕ) (hn : n≤c.pOrder)
     (hz : m.base (MvPowerSeries.X 0)=r^c.wz*Z) (hh : m.y 4=r^c.wh*H) :
     let x := collisionInput (m.base.comp MvPowerSeries.C) k Z H
     hasResidualRoot (faceQuot r n ∘ weightedInput c.wz c.wh r x) c (faceQuot r n (m.y 1)) := by
+  letI := m.localBase
   let σ := m.base.comp MvPowerSeries.C
   let q := m.base ∘ movingPosition d
   let z := m.base (MvPowerSeries.X 0)

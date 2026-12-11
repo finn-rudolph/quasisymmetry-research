@@ -88,8 +88,8 @@ def stateNormalizer (d : Direction) (i : Fin 9) : ℚ :=
 
 def correctionScale (d : Direction) : ℚ := stateNormalizer d 0 / liftWeight 0
 
--- Each comparison reads the first nonzero coefficient of the packed C1 state and boundary arrays.
 set_option maxRecDepth 16000 in
+-- Each comparison reads the first nonzero coefficient of the packed C1 state and boundary arrays.
 set_option maxHeartbeats 1500000 in
 theorem stateNormalizers (d : Direction) (i : Fin 9) :
     stateNormalizer d i = correctionScale d * liftWeight i := by

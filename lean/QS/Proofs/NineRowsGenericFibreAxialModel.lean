@@ -11,7 +11,9 @@ namespace QS.NineRowsGenericFibreProof
 open Cert Cert.Place TStar TStar.Grading
 noncomputable section
 
-theorem axial_model_coeff {k : Constants ℂ} (m : RadialModel k .d135) [Algebra ℚ m.V]
+variable {E : Type} [Field E]
+
+theorem axial_model_coeff {k : Constants ℂ} (m : RadialModel E k .d135) [Algebra ℚ m.V]
     (hd : k.dl=1) (ha : m.y 0=1) (hk : profileK k=0) (hg : profileG k=0)
     (r Z H v e : m.V) (hr : r≠0) (hz : m.base (MvPowerSeries.X 0)=r^2*Z) (hh : m.y 4=r^3*H)
     (i : Fin 9) (checks : rowCoefficientCheck .g135 i=true ∧ quadraticCheck .g135 i=true) :

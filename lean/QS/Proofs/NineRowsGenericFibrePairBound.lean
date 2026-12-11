@@ -44,8 +44,6 @@ theorem quotient_generators {R B K S : Type} [CommRing R] [CommRing B] [CommRing
   obtain ⟨b,rfl⟩ := hq a
   exact h (Algebra.mem_top (x := b))
 
-attribute [local instance] Ideal.Quotient.field
-
 theorem corrected_generic_bound {R E A : Type} [CommRing R] [IsLocalRing R] [Field E] [Algebra R E]
     [CommRing A] [Algebra R A] [Algebra E A] [Algebra ℚ A] [IsScalarTower R E A]
     (σ : ℂ →+* R) (k : Constants ℂ) (d : Direction) (x : Fin 5 → A)
@@ -60,6 +58,7 @@ theorem corrected_generic_bound {R E A : Type} [CommRing R] [IsLocalRing R] [Fie
   let B := Algebra.adjoin R (Set.range x)
   letI : Module.Finite R B := hfin
   let κ := R ⧸ IsLocalRing.maximalIdeal R
+  letI : Field κ := Ideal.Quotient.field (IsLocalRing.maximalIdeal R)
   let ρ := Ideal.Quotient.mk (IsLocalRing.maximalIdeal R)
   let J := (IsLocalRing.maximalIdeal R).map (algebraMap R B)
   let S := B ⧸ J

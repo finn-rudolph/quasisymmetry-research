@@ -45,8 +45,8 @@ def boundaryArray (i : Fin 9) : CPoly :=
 def packedTopScale (i : Fin 9) := comparisonScale (topProgram i) (boundaryArray i)
 def topCheck (i : Fin 9) := proportional (topProgram i) (boundaryArray i)
 
--- All source terms are checked before the computation projects any position or profile digit.
 set_option maxRecDepth 16000 in
+-- All source terms are checked before the computation projects any position or profile digit.
 set_option maxHeartbeats 1000000 in
 theorem top_fits (i : Fin 9) : (topSlice i).all (fun t => topFits i t.2) = true := by
   fin_cases i <;> decide +kernel

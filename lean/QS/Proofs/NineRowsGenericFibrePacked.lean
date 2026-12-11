@@ -30,8 +30,8 @@ def stateTarget (i : Fin 9) : ℕ := velocityTarget i + (unitExponent (nineIndex
 def goodTerm (i : Fin 9) (m : ℕ) : Bool :=
   m < 256^21 && packedVelocity m ≤ velocityTarget i && packedState m ≤ stateTarget i
 
--- Check all digits of the bias-shifted C1 arrays before using natural subtraction.
 set_option maxRecDepth 12000 in
+-- Check all digits of the bias-shifted C1 arrays before using natural subtraction.
 set_option maxHeartbeats 1200000 in
 private theorem packed_supp (i : Fin 9) : (storedRow i).all (fun t => goodTerm i t.2) = true := by
   fin_cases i <;> decide +kernel

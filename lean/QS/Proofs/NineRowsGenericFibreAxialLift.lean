@@ -12,11 +12,13 @@ namespace QS.NineRowsGenericFibreProof
 open TStar TStar.Grading
 noncomputable section
 
+variable {E : Type} [Field E]
+
 /-- M165 C7 and C8 on the high-contact branch. Lift the three pivot rows
 on the moving base using the exact first layer at g=K=0 and match the four
 remaining twice-divided constants and once-divided linear coefficients. -/
 theorem deep_axial_lift (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (hg : profileG k=0)
-    (hk : profileK k=0) (m : RadialModel k .d135) (ha : m.y 0=1) [Algebra ℚ m.V]
+    (hk : profileK k=0) (m : RadialModel E k .d135) (ha : m.y 0=1) [Algebra ℚ m.V]
     (r Z H : m.V) (hr : r≠0) (hr₀ : IsLocalRing.residue m.V r=0)
     (hz : m.base (MvPowerSeries.X 0)=r^2*Z) (hh : m.y 4=r^3*H) (hdeep : ¬m.y 4 ∣ r^6)
     (checked : collisionRowsChecked .g135) :
@@ -83,12 +85,13 @@ theorem deep_axial_lift (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (hg : 
     exact ⟨_,row_factor_unit .g135 i,(Prod.mk.inj H).1,(Prod.mk.inj H).2⟩
 
 theorem deep_axial_root (k : Constants ℂ) (hd : k.dl=1) (hf : k.hF≠0) (hg : profileG k=0)
-    (hk : profileK k=0) (m : RadialModel k .d135) (ha : m.y 0=1) [Algebra ℚ m.V]
+    (hk : profileK k=0) (m : RadialModel E k .d135) (ha : m.y 0=1) [Algebra ℚ m.V]
     (r Z H : m.V) (hr : r≠0) (hr₀ : IsLocalRing.residue m.V r=0)
     (hz : m.base (MvPowerSeries.X 0)=r^2*Z) (hh : m.y 4=r^3*H) (hdeep : ¬m.y 4 ∣ r^6)
     (checked : collisionRowsChecked .g135) :
     let σ := m.base.comp MvPowerSeries.C
     ∃ u, hasAxialRoot (faceQuot r 18 ∘ weightedInput 2 3 r (collisionInput σ k Z H)) u := by
+  letI := m.localBase
   obtain ⟨p,a,b,ho,he,hs,hp,hR⟩ := deep_axial_lift k hd hf hg hk m ha r Z H hr hr₀ hz hh hdeep checked
   let σ := m.base.comp MvPowerSeries.C
   letI := quotient_origin_cast σ

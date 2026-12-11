@@ -12,6 +12,8 @@ namespace QS.NineRowsGenericFibreProof
 open Cert Cert.BranchRank TStar
 noncomputable section
 
+variable {E : Type} [Field E]
+
 private theorem zero_from_reader {B A : Type} [CommRing B] [Algebra ℚ B] [Field A] [CharZero A]
     (f : B →ₗ[ℚ] A) (b : B) (a : A) (n : ℕ) (h1 : f 1=1) (hf : ∀ v, f (b*v)=a*f v) (hn : b^n=0) : a=0 := by
   have he (j : ℕ) : f (b^j) = a^j := by
@@ -39,7 +41,7 @@ private theorem q_pivot_nil (d : Direction) : (closedPoint d .q ℚ 3)^5=0 := by
   rw [show M^5=⊥ from mixedIdeal_power ℚ 4,Ideal.mem_bot] at he
   exact he
 
-theorem collision_residues {k : Constants ℂ} {d : Direction} (m : RadialModel k d) (ha : m.y 0=1) :
+theorem collision_residues {k : Constants ℂ} {d : Direction} (m : RadialModel E k d) (ha : m.y 0=1) :
     let ρ := IsLocalRing.residue m.V
     ρ (m.y 1)=0 ∧ ρ (m.y 2)=0 ∧ ρ ((m.y 3)^2)=0 ∧ ρ (m.y 4)=0 := by
   let R := IsLocalRing.ResidueField m.V

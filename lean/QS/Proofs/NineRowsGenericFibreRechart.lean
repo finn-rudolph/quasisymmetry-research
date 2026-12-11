@@ -12,6 +12,8 @@ namespace QS.NineRowsGenericFibreProof
 open Cert TStar.Grading
 noncomputable section
 
+variable {E : Type} [Field E]
+
 theorem family_velocity_scale {R : Type} [CommRing R] (i : Fin 9) (x : ℕ → R) (s z h : R) :
     familyRow i (fun j => s^rawVelocityWeight j*x j) z (s*h) = s^velocityTarget i*familyRow i x z h := by
   unfold familyRow
@@ -28,8 +30,8 @@ theorem family_velocity_scale {R : Type} [CommRing R] (i : Fin 9) (x : ℕ → R
   rw [← hs]
   ring
 
-theorem RadialModel.rechart {k : TStar.Constants ℂ} {d : Direction} (m : RadialModel k d) (i : Fin 5)
-    (hu : IsUnit (m.y i)) : ∃ m' : RadialModel k d, m'.y i = 1 := by
+theorem RadialModel.rechart {k : TStar.Constants ℂ} {d : Direction} (m : RadialModel E k d) (i : Fin 5)
+    (hu : IsUnit (m.y i)) : ∃ m' : RadialModel E k d, m'.y i = 1 := by
   obtain ⟨s,hs⟩ := hu.exists_left_inv
   have hs0 := left_ne_zero_of_mul (hs.trans_ne one_ne_zero)
   let y (j : Fin 5) := s*m.y j
@@ -47,7 +49,7 @@ theorem RadialModel.rechart {k : TStar.Constants ℂ} {d : Direction} (m : Radia
   have hr (a : Fin 9) : familyRow a (rawInput σ k p y) (m.base (MvPowerSeries.X 0)) (y 4) = 0 := by
     change familyRow a (rawInput σ k p y) _ (s*m.y 4) = 0
     rw [he,family_velocity_scale,m.rows,mul_zero]
-  let m' : RadialModel k d :=
+  let m' : RadialModel E k d :=
     { m with
       y := y
       unit_coord := ⟨i,hs⟩
