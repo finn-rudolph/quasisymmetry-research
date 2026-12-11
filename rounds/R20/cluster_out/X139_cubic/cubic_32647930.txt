@@ -1,0 +1,24 @@
+cluster_out.py copy of job 32647930 (request X139/cubic), 12-11 12:31 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32647930|X139-cubic|mit_preemptable|FAILED|1:0|00:02:28|01:00:00|2026-12-11T12:27:32|2026-12-11T12:30:00|0|node3100|32|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X139/cubic/slurm-%j.out
+32647930.batch|batch||FAILED|1:0|00:02:28||2026-12-11T12:27:32|2026-12-11T12:30:00||node3100|32||6286748K||
+32647930.extern|extern||COMPLETED|0:0|00:02:28||2026-12-11T12:27:32|2026-12-11T12:30:00||node3100|32||||
+
+== Slurm log slurm-32647930.out (1893 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X139/cubic/slurm-32647930.out
+host node3100 job 32647930 restart 0 start 2026-12-11T12:27:34-05:00 checkout e6cbe774e: cd ~/orcd/scratch/orch/lean_X139/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X139 commit $(git rev-parse HEAD) (expected a251643)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.NZeroC1Row0Accept QS.Proofs.NZeroC3D135N560Accept QS.Proofs.NZeroVertex123Accept QS.Proofs.EightRowsAreFour >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v lake build QS.Lib.ThreefoldFibreAxisCheckCubic > ../../out/X139/cubic/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✔|✖)" ../../out/X139/cubic/build_$SLURM_JOB_ID.log | cut -c1-160 | head -80; grep -E "^error" ../../out/X139/cubic/build_$SLURM_JOB_ID.log | head -20 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X139/cubic/build_$SLURM_JOB_ID.log; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3100: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X139 commit a251643c9c66ba0fbf9e09190384ea1b01173d93 (expected a251643)
+✔ [7574/7585] Built QS.Lib.ThreefoldFibreScaling (5.3s)
+✔ [7580/7585] Built QS.Lib.ThreefoldFibreAxisTrim (5.2s)
+✖ [7584/7585] Building QS.Lib.ThreefoldFibreAxisCheckCubic (46s)
+error: QS/Lib/ThreefoldFibreAxisCheckCubic.lean:11:33: Tactic `decide` failed to reduce
+error: QS/Lib/ThreefoldFibreAxisCheckCubic.lean:11:33: Tactic `decide` failed to reduce
+error: build failed
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:45.25
+	Maximum resident set size (kbytes): 4924924
+exit build 1
+rc=1 end 2026-12-11T12:30:00-05:00
+
