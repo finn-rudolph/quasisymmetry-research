@@ -16,18 +16,8 @@ namespace QS
 open TStar
 open scoped IntermediateField
 
-/-- The remaining equations on the bounded position chart. See
-`swarm/X130/position_pole.md` for the residue conic and its first-order exclusion. -/
-theorem positionPole_bounded_rows (k : Constants ℂ) (hdl : k.dl ≠ 0)
-    {F : Type} [Field F] [Algebra ℂ F] [CharZero F]
-    (φ : ChartRing →ₐ[ℂ] F) (δ : Derivation ℂ F F)
-    (hi : ∀ z, δ (φ z) = φ (D k z)) (hr : ∀ j : Fin 3, φ (row k j.castSucc) = 0)
-    (ν : AddValuation F (WithTop ℤ)) (hν : IsPlace ν)
-    (P : PositionPole.BoundedChart k φ δ ν) : False :=
-  PositionPole.bounded_exclusion hν hdl hi hr P
-
-/-- The remaining raw-row exclusion at a pole of the position sum, generic in the
-curvature parameter. Both stationary metric slopes have already been excluded. -/
+/-- A generic finite-curvature pole of the position sum would produce an
+integral position chart satisfying the three incompatible normal equations. -/
 theorem algebraicCentre_positionPole (k : Constants ℂ) (hk : k.dl * k.hF ≠ 0)
     (I : Ideal ChartRing) [I.IsPrime] (hJ : J k ≤ I) (hD : IsDStable k I)
     (_hm : Moving k I) (hdim : trdegMod I = 2)
@@ -71,7 +61,7 @@ theorem algebraicCentre_positionPole (k : Constants ℂ) (hk : k.dl * k.hF ≠ 0
   have hi' (z) : δ (φ z) = φ (D k z) := hi z
   obtain ⟨P⟩ := PositionPole.exists_boundedChart φ hi' hν ht.singleton_val
     (bounded hx) n hn hval.symm hc hd he
-  apply positionPole_bounded_rows k (left_ne_zero_of_mul hk) φ δ hi' _ ν hν P
+  apply PositionPole.bounded_exclusion hν (left_ne_zero_of_mul hk) hi' _ P
   exact fun j => (toFF_eq_zero_iff_mem I _).2 (hJ (Ideal.subset_span ⟨(0,j.castSucc),rfl⟩))
 
 public theorem NoSurfaceAlgCentre.proof : NoSurfaceAlgCentre := by

@@ -1,6 +1,9 @@
 module
 
 public import QS.Proofs.PositionPoleReduction
+public import QS.Proofs.PositionPoleNormals
+import QS.Proofs.PositionPoleMacaulay
+import QS.Proofs.PositionPoleNormalZero
 public import QS.Lib.SmallestValuationCutoff
 import Mathlib.Tactic
 
@@ -9,31 +12,9 @@ import Mathlib.Tactic
 public section
 namespace QS.TStar.PositionPole
 
-@[expose] def normal {A : Type*} [CommRing A] (x : ℕ → A) : Fin 5 → A :=
-  ![x 1,x 3,(x 2)^2-8*((x 0)^2-1),x 4,x 5]
-
-theorem map_normal {A B : Type*} [CommRing A] [CommRing B] (q : A →+* B) (x : ℕ → A) (i : Fin 5) :
-    q (normal x i) = normal (q ∘ x) i := by
-  fin_cases i <;> simp [normal,map_ofNat]
-
-/-- The two Macaulay obstructions over the rational function field in r.
-The matrices, binomial witness and specialization argument are in
-`swarm/X130/position_pole.md`, under Residue equations. -/
-theorem transcendental_conic {F : Type} [Field F] [CharZero F] (D : Derivation ℚ F F)
-    (r l m e : F) (sys : ResidueSystem D r l m e) (hr : Transcendental ℚ r) :
-    l=0 ∧ e=0 ∧ m^2=8*(r^2-1) := sorry
-
-/-- The determinant of the normal system on the conic. The derivative row
-choices and two exact determinants are in `swarm/X130/position_pole.md`. -/
-theorem conic_normal_zero {A F : Type} [CommRing A] [Algebra ℚ A] [Field F] [CharZero F]
-    (q : A →+* F) (hu : ∀ a, q a ≠ 0 → IsUnit a)
-    (D : Derivation ℚ A A) (x : ℕ → A) (dyn : Dynamics D x)
-    (hsq : ∀ i j, normal x i*normal x j=0)
-    (hconic : ∀ i, q (normal x i)=0)
-    (hr : Transcendental ℚ (q (x 0)) ∨
-      q (x 2)= -4*q (x 0) ∧ (q (x 0))^2= -1)
-    (hunit : 1-(q (x 0))^2 ≠ 0) : ∀ i, normal x i=0 := sorry
-
+/-- Three frozen compatibility rows exclude a bounded position chart. The
+first nonzero normal vector would survive in a quotient where its products
+vanish and the normal matrix is invertible. -/
 theorem bounded_exclusion {F : Type} [Field F] [CharZero F] [Algebra ℂ F]
     {φ : ChartRing →ₐ[ℂ] F} {δ : Derivation ℂ F F}
     {ν : AddValuation F (WithTop ℤ)} {k : Constants ℂ}
@@ -82,7 +63,7 @@ theorem bounded_exclusion {F : Type} [Field F] [CharZero F] [Algebra ℂ F]
     by_cases alg : IsAlgebraic ℚ (y 0)
     · obtain ⟨l,e,m,r⟩ := stationary_conic _ _ _ _ _ res alg
       exact ⟨l,e,by rw [m]; linear_combination 8*r,Or.inr ⟨m,r⟩⟩
-    · obtain ⟨l,e,m⟩ := transcendental_conic _ _ _ _ _ res alg
+    · obtain ⟨l,e,m⟩ := Macaulay.conic _ _ _ _ _ res alg
       exact ⟨l,e,m,Or.inl alg⟩
   have zn (i : Fin 5) : ρ (normal x i) = 0 := by
     rw [map_normal]
@@ -109,7 +90,7 @@ theorem bounded_exclusion {F : Type} [Field F] [CharZero F] [Algebra ℂ F]
     exact zn j
   apply ne
   rw [map_normal]
-  exact conic_normal_zero θ (fun a ha => (cutoff_isUnit_iff hn.le a).mpr ha) dn _ sys
+  exact Tangent.normal_zero θ (fun a ha => (cutoff_isUnit_iff hn.le a).mpr ha) dn _ sys
     (fun j k => by rw [←map_normal,←map_normal]; exact sq j k) trans conic.2.2.2 unit i
 
 end QS.TStar.PositionPole
