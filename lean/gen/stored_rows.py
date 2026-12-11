@@ -12,6 +12,7 @@ from fractions import Fraction
 
 import certfmt as cf
 from cert_place import ROWS, laurent
+from derivative_replay import ROWS as REPLAYED, public as replay_proof
 from stored_c3 import SOURCES, generators, verify_rows
 from stored_closings import ratio
 from stored_io import ROOT, Modules, ls
@@ -108,8 +109,13 @@ def main():
             out.write("Statements",st,deps,"@[expose] public section\n\nnamespace QS\n"
                        f"open Cert Cert.Data.NZeroC1\n\n/-- {label}. {reading} -/\n"
                        f"def {st} : Prop :=\n  {test}\n\nend QS", f"`QS.{st}`",label)
-            out.write("Proofs",st,["QS.Statements."+st],f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
-                       f"  unfold {st}\n  decide +kernel\n\nend QS","","")
+            if i in REPLAYED:
+                proof,imports=replay_proof(i)
+            else:
+                proof=(f"namespace QS\n\npublic theorem {st}.proof : {st} := by\n"
+                       f"  unfold {st}\n  decide +kernel\n\nend QS")
+                imports=[]
+            out.write("Proofs",st,["QS.Statements."+st],proof,"","",proof_imports=imports)
         print(group,source,charge,flush=True)
     mods.register()
     seed_mods.register()

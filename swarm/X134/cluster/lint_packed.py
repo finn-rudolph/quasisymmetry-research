@@ -20,9 +20,13 @@ imports = []
 tables = []
 for mod in modules:
     src = (data / (mod + ".lean")).read_text()
+    imports += [f"import QS.Data.{mod}", f"meta import QS.Data.{mod}"]
+    if mod.startswith("NZeroC1Deriv"):
+        assert "def value : CPoly" in src, mod
+        tables.append(f"(QS.Cert.DerivReplay.pack QS.Cert.Data.{mod}.value).map (·.2.2.2)")
+        continue
     names = re.findall(r"^def (\w+) : Window := (Series(?:Wide)?Witness)\.unpack", src, re.M)
     assert names, mod
-    imports += [f"import QS.Data.{mod}", f"meta import QS.Data.{mod}"]
     tables += [f"payloads ({codec}.pack QS.Cert.Data.{mod}.{name})" for name, codec in names]
 functions = """open QS.Cert.Place
 def payloads (w : SeriesWitness.Packed) : List Nat :=
@@ -31,4 +35,4 @@ def payloads (w : SeriesWitness.Packed) : List Nat :=
 body = "def allPayloads : List Nat := List.flatten [\n  " + ",\n  ".join(tables) + "]\n"
 write = '#eval IO.FS.writeFile "scratch/X134/packed.json" ("[" ++ String.intercalate "," (allPayloads.map toString) ++ "]")\n'
 (scratch / "LintPacked.lean").write_text("module\n" + "\n".join(imports) + "\n" + functions + body + write)
-print(f"selected {len(tables)} checked windows from {len(modules)} data modules")
+print(f"selected {len(tables)} witness tables from {len(modules)} data modules")

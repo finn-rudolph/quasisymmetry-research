@@ -39,3 +39,20 @@ M164RAColumns0 passes eight checked univariate specializations and 776 point che
 The two full M164 grids have 29,585 + 17,155 = 46,740 points. Both resHead guards pass.
 The 69 input-specialization files contain 51,229 distinct packed integers. Every low word
 is odd, and all 51,229 low words are distinct. The largest source file is under 2 MB.
+
+At 233ac60 the M164 RA and RB proofs both pass on all 46,740 original points (871.84 s,
+1,296,264 KiB maximum process with two Lake threads). Same-slice comparison: the 16
+points x=1..16 at y=305 took 16.70 s directly versus 1.27 s with the checked column;
+maximum RSS 2,864,360 and 1,086,664 KiB. Both include the Lean imports.
+At c054dc4 cluster 32608389 and 32608396 each accepted all nine public sqrt-chart rows
+without a sorry warning. Build times 15:33 and 14:46, maximum process under 3.5 GB,
+batch peaks 25.2 and 26.1 GB. The orchestrator verified the copied 18 artifacts with
+lake build --no-build. See rounds/R20/cluster_out/X134_sqrt_{plus,minus} in the main checkout.
+'QS.M164RAAccept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.M164RBAccept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NZeroC1Row2Accept passes in 191.58 s at 1,782,088 KiB. The 229 frozen field monomials
+become an expression tree with exactly the shape of sumRounds. The kernel checks each
+variable and the intermediate balanced sums, then the full public comparison. The
+largest result for C1 row 2 has 8,992 terms. Repacking a partial, a variable derivative
+and the final result produced 1,092 distinct payloads and 1,092 distinct odd low words.

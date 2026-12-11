@@ -10,11 +10,11 @@ module
 -- sha256 swarm/M146/attach/rows/field.txt 6d5aaf15b85519522fc98aec3876e22403f882e806b78e6d98b9bdcd5bf5602a
 
 public import QS.Statements.NZeroC1Row5Accept
+import QS.Proofs.NZeroC1Deriv5
 
 namespace QS
 
-public theorem NZeroC1Row5Accept.proof : NZeroC1Row5Accept := by
-  unfold NZeroC1Row5Accept
-  decide +kernel
+public theorem NZeroC1Row5Accept.proof : NZeroC1Row5Accept :=
+  Cert.NZeroC1Deriv5.accepted
 
 end QS

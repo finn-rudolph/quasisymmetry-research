@@ -33,3 +33,10 @@ X134 staged	workstation	M155 ElimG1	all 4455 original grid points and head	86.61
 X134 staged	workstation	M152 Elimr1/RUY3PY45/RUY3PY34	three complete large-modulus grids	522.79	1507592 KiB	pass (12/335/171 s)
 X134 bivariate	workstation	M164 RA	first eight column certificates and all 776 original points	30.49	1294660 KiB	pass
 X134 bivariate	workstation	M164 RA/RB	two original resHead equalities	1.53	1106984 KiB	pass
+c054dc4	cluster 32608389	M155 W0p1 nine series rows	all public proofs including shared chart and checkpoints	933.02	3407340 KiB maximum process; 25.2 GB batch	pass
+c054dc4	cluster 32608396	M155 W0m1 nine series rows	all public proofs including shared chart and checkpoints	886	at most 3.4 GB/process; 26.1 GB batch	pass
+233ac60	workstation	M164 RA and RB	both complete public resultants, 46,740 points	871.84	1296264 KiB maximum process (2 workers)	pass
+233ac60	workstation	M164 RA at y=305, x=1..16	direct frozen resAt, including import	16.70	2864360 KiB	pass
+233ac60	workstation	M164 RA at y=305, x=1..16	proved specialization with pre-certified column, including import	1.27	1086664 KiB	pass
+X118 original	workstation	NZeroC1Row2Accept	direct frozen C1 derivative check	23	4 GiB cap	killed
+X134 staged	workstation	NZeroC1Row2Accept	seven derivative variables, 57 balanced addition nodes, full public theorem	191.58	1782088 KiB	pass
