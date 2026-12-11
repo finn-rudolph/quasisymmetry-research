@@ -1,0 +1,44 @@
+groups {'Z': {'S': 4, 'F': 34, 'W': 65, 'A': 211, 'B': 198}, 'C': {'F': 34, 'W': 78, 'B': 244}, 'D': {'F': 34, 'W': 78, 'B': 244}}
+regular
+  EMPTY verified infeasible: -(0*m + 0*b + 1*q + -1) > 0 & -(0*m + 0*b + 1*q + 0) > 0
+  bounded                      bounded   faces SB  equal-to-lane True  top-equal True
+  subwall                      exclude   faces SWAB  equal-to-lane True  top-equal True
+  wall                         wall      faces SWAB  equal-to-lane True  top-equal True
+  above wall                   exclude   faces SFWA  equal-to-lane True  top-equal True
+  slope tie                    exclude   faces SFWA  equal-to-lane True  top-equal True
+  slope strict                 exclude   faces S  equal-to-lane True  top-equal True
+iiX
+  EMPTY verified infeasible: -(1*m + 0*b + 0*q + 1) > 0
+  vanishing mean               iiX       faces S  equal-to-lane True  top-equal True
+  shallow mean                 exclude   faces S  equal-to-lane True  top-equal True
+iiSpin
+  EMPTY verified infeasible: -(0*m + 0*b + 1*q + 1) > 0
+  spin at threshold            exclude   faces W  equal-to-lane True  top-equal True
+  shallow spin                 exclude   faces W  equal-to-lane True  top-equal True
+fast
+  derivative dominates         exclude   faces S  equal-to-lane True  top-equal True
+  derivative-spin tie          exclude   faces F  equal-to-lane True  top-equal True
+  spin dominates               exclude   faces S  equal-to-lane True  top-equal True
+C
+  small quadrupole             exclude   faces W  equal-to-lane True  top-equal True
+  quadrupole tie               exclude   faces WB  equal-to-lane True  top-equal True
+  large quadrupole             exclude   faces F  equal-to-lane True  top-equal True
+D
+  small quadrupole             exclude   faces W  equal-to-lane True  top-equal True
+  quadrupole tie               exclude   faces WB  equal-to-lane True  top-equal True
+  large quadrupole             exclude   faces F  equal-to-lane True  top-equal True
+polar
+  small pole, below wall       exclude   faces SB  equal-to-lane True  top-equal True
+  small pole, wall             exclude   faces SWAB  equal-to-lane True  top-equal True
+  small pole, large spin       exclude   faces SW  equal-to-lane True  top-equal True
+  EMPTY verified infeasible: -(-2*m + 0*b + 1*q + -2) > 0 & 1*m + 0*b + 0*q + -1 = 0 & -(0*m + 0*b + 1*q + -1) > 0 & -(0*m + 0*b + 1*q + 0) > 0
+  unit pole, bounded spin      iiiBound  faces SB  equal-to-lane True  top-equal True
+  unit pole, subwall           exclude   faces SWB  equal-to-lane True  top-equal True
+  unit pole, wall              iiiWall   faces SWB  equal-to-lane True  top-equal True
+  unit pole, large spin        exclude   faces SW  equal-to-lane True  top-equal True
+  large pole, lower spin       exclude   faces SF  equal-to-lane True  top-equal True
+  quadrupole cancellation      transfer  faces SF  equal-to-lane True  top-equal True
+  large pole, higher spin      exclude   faces SW  equal-to-lane True  top-equal True
+  polar slope tie              exclude   faces SFWA  equal-to-lane True  top-equal True
+  polar slope strict           exclude   faces S  equal-to-lane True  top-equal True
+FM decisions 5207 time 4.8s

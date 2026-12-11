@@ -1,0 +1,22 @@
+cluster_out.py copy of job 32575650 (request X124/w30_check), 12-10 20:13 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32575650|X124-w30_check|mit_preemptable|COMPLETED|0:0|00:05:44|04:00:00|2026-12-10T20:03:52|2026-12-10T20:09:36|0|node2014|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X124/w30_check/slurm-%j.out
+32575650.batch|batch||COMPLETED|0:0|00:05:44||2026-12-10T20:03:52|2026-12-10T20:09:36||node2014|4||6650916K||
+32575650.extern|extern||COMPLETED|0:0|00:05:48||2026-12-10T20:03:52|2026-12-10T20:09:40||node2014|4||||
+
+== Slurm log slurm-32575650.out (1300 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X124/w30_check/slurm-32575650.out
+host node2014 job 32575650 restart 0 start 2026-12-10T20:03:59-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X124/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X124 commit $(git rev-parse HEAD) (expected ceaabbd)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build QS.Lib.FrenetExpansionRows QS.Data.FrenetW30Expansion 2>&1 | tail -3; echo "deps exit ${PIPESTATUS[0]}"; export LEAN_NUM_THREADS=1; echo "=== W30DivisionReplay (swarm/X124/W30Division.lean) $(date -Is)"; /usr/bin/time -v lake env lean ../swarm/X124/W30Division.lean 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|warning"; r=${PIPESTATUS[0]}; echo "exit W30DivisionReplay $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X124 commit ceaabbd3135833a7e510d383f25fa7151444282d (expected ceaabbd)
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Build completed successfully (7043 jobs).
+deps exit 0
+=== W30DivisionReplay (swarm/X124/W30Division.lean) 2026-12-10T20:07:34-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.37
+	Maximum resident set size (kbytes): 5121840
+exit W30DivisionReplay 0
+rc=0 end 2026-12-10T20:09:35-05:00
+

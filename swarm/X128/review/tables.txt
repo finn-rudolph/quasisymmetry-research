@@ -1,0 +1,11 @@
+D_t field.txt == Lean table, 4 terms
+D_c field.txt == Lean table, 4 terms
+D_d field.txt == Lean table, 4 terms
+D_a field.txt == Lean table, 3 terms
+D_u field.txt == Lean table, 36 terms
+D_v field.txt == Lean table, 36 terms
+D_e field.txt == Lean table, 142 terms
+R1_W12 rows_chart.txt == Lean table, 2902 terms
+R2_W21 rows_chart.txt == Lean table, 2895 terms
+A: D_u = A + e - u^2 and D_v = A - e - v^2
+time 0.3s

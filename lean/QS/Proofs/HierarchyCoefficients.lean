@@ -4,6 +4,14 @@ public import QS.Statements.Hierarchy
 public import QS.Proofs.LevelCoefficients
 public import QS.Proofs.HierarchyResidualSeries
 public import QS.Proofs.HierarchyQuadraticValue
+import QS.Proofs.HierarchyStoredValues
+import QS.Proofs.HierarchyPackedW11
+import QS.Proofs.HierarchyPackedH03
+import QS.Proofs.HierarchyPackedH12
+import QS.Proofs.HierarchyPackedW12
+import QS.Proofs.HierarchyPackedH04
+import QS.Proofs.HierarchyPackedH13
+import QS.Proofs.HierarchyPackedH22
 import QS.Proofs.HierarchyRowConjugation
 import Mathlib.Tactic.FinCases
 
@@ -58,7 +66,10 @@ theorem ResidualSeries.cubic_rows {A : ResidualSeries} {x : AxisLetters} {I : Se
     (d : A.Satisfies x I 3) {s : ℝ} (hs : s ∈ I) :
     A.W 1 1 s = jetValue JetRows.W11 JetRows.W11_den (x s) ∧
     A.H 0 3 s = jetValue JetRows.H03 JetRows.H03_den (x s) ∧
-    A.H 1 2 s = jetValue JetRows.H12 JetRows.H12_den (x s) := sorry
+    A.H 1 2 s = jetValue JetRows.H12 JetRows.H12_den (x s) := by
+  have m := Stored.correct3 d
+  exact ⟨Packed.row_spec d m hs Stored.verifyW11, Packed.row_spec d m hs Stored.verifyH03,
+    Packed.row_spec d m hs Stored.verifyH12⟩
 
 theorem cubic_residual_half (l : IsLevel 3 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs2 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 2 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :
@@ -95,7 +106,10 @@ theorem ResidualSeries.quartic_rows {A : ResidualSeries} {x : AxisLetters} {I : 
     A.W 1 2 s = jetValue JetRows.W12 JetRows.W12_den (x s) ∧
     A.H 0 4 s = jetValue JetRows.H04 JetRows.H04_den (x s) ∧
     A.H 1 3 s = jetValue JetRows.H13 JetRows.H13_den (x s) ∧
-    A.H 2 2 s = jetValue JetRows.H22 JetRows.H22_den (x s) := sorry
+    A.H 2 2 s = jetValue JetRows.H22 JetRows.H22_den (x s) := by
+  have m := Stored.correct4 d
+  exact ⟨Packed.last_spec d m hs Stored.verifyW12, Packed.last_spec d m hs Stored.verifyH04,
+    Packed.last_spec d m hs Stored.verifyH13, Packed.last_spec d m hs Stored.verifyH22⟩
 
 theorem quartic_residual_half (l : IsLevel 4 B σ e₁ e₂ h w (Set.Ioo a b))
     (hs3 : ∀ s ∈ Set.Ioo a b, fibreCoeff (residualW B w) σ e₁ e₂ s 0 3 = 0) (s : ℝ) (hs : s ∈ Set.Ioo a b) :

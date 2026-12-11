@@ -5,6 +5,7 @@ import QS.Proofs.AlgebraicCentreReduction
 import QS.Proofs.SurfaceParameters
 import QS.Proofs.PlaceInduced
 import QS.Proofs.StationarySlopeCoordinates
+import QS.Proofs.StationarySpecialization
 import QS.Lib.ResultantSpecialization
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
@@ -26,7 +27,8 @@ theorem stationarySlope_chart_rows (k : Constants ℂ) (hdl : k.dl ≠ 0)
       a ≠ 0 ∧ b ≠ 0 ∧
       p.map σ = Polynomial.C a * ((Polynomial.X - Polynomial.C 12) * (Polynomial.X - Polynomial.C 8)) ∧
       q.map σ = Polynomial.C b * (Polynomial.X - Polynomial.C 4) *
-        (Polynomial.X ^ 2 + Polynomial.C 2 * Polynomial.X - Polynomial.C 64) := sorry
+        (Polynomial.X ^ 2 + Polynomial.C 2 * Polynomial.X - Polynomial.C 64) :=
+  StationaryRows.chart_rows k I hJ hD side h
 
 private theorem stationarySlope_speed_relation (k : Constants ℂ) (hdl : k.dl ≠ 0)
     (I : Ideal ChartRing) [I.IsPrime] (hJ : J k ≤ I) (hD : IsDStable k I)

@@ -1,0 +1,20 @@
+# X131 — Pole cells of a moving curve
+
+**Proved.** The frozen `QS.CurvePoleCells` holds as stated. Its proof applies the normalized-place bridge to the germ classification `QS.GermPoleCells.proof`. Lean reports exactly `propext`, `Classical.choice` and `Quot.sound` for each theorem. There are no open lemmas or mathematical gaps. No change to a frozen statement is proposed. [Final theorems](../../lean/QS/Proofs/CurvePoleCells.lean) · [Frozen statement](../../lean/QS/Statements/CurvePoleCells.lean) · [Place-to-germ bridge](../../lean/QS/Proofs/GermPoleBridge.lean)
+
+## Proof route
+
+1. The jet link uses the existing packed chart jets through order five. The kernel checks the two cleared polarized identities against the frozen rows, with factors `t` and `t²` for rows 1 and 2 respectively. The two field expressions vanish identically after the same substitution. The verified recurrence recovers all 30 twisted jets in charts Z, C and D. Only the original polarized rows need to vanish in the germ ideal. [Jet comparison](../../lean/QS/Proofs/GermPoleJetCheck.lean) · [Interpretation at a germ](../../lean/QS/Proofs/GermPoleSourceValues.lean)
+2. The Euler substitutions for the sum and difference of the polarized rows use an intermediate polynomial with the last three pairs of jets as indeterminates. This divides each identity into two kernel checks. The composition lemma and the field interpretation prove vanishing of the grouped rows at the same germ. [Staged substitution](../../lean/QS/Proofs/GermPoleRowStages.lean) · [Row vanishing](../../lean/QS/Proofs/GermPoleRowSound.lean)
+3. The face checker proves dominance on the whole rational cone, including its affine equalities. It evaluates coefficients at a common Laurent order, so a zero series or vanishing leading coefficient is allowed wherever only an order bound is known. The seven covers account for four empty branches and 31 nonempty leaves, with 63 row faces and 4,855 group comparisons. The nonempty leaves give 25 exclusions, five cell conclusions and one transfer. For the transfer, the quadrupole chart is chosen using the actual order of its primary coordinate. [Boundary lemma](../../lean/QS/Proofs/GermPoleFaces.lean) · [Face checker](../../lean/QS/Proofs/GermPoleFaceCheck.lean) · [Polar transfer](../../lean/QS/Proofs/GermPolePolar.lean)
+4. The orders of the mean and slope select the regular, type II or polar argument. The proof normalizes a leading coefficient while retaining the integer Laurent parameter. It follows X128's corrected transfer and keeps the other twelve profile constants arbitrary. The hypotheses and four conclusions of the frozen curve statement are preserved. [Germ classification](../../lean/QS/Proofs/GermPoleClassification.lean) · [X128 review](../X128/REVIEW.md)
+
+## Verification
+
+The full `swarm/sw lean X131 lean/check.sh` passed on the proof commit `8907f03` across 852 project files and 20,364 declarations. It verified all 200 frozen hashes, found zero forbidden constructs and marked both pole-cell theorems proved. [Verification excerpt](check.txt)
+
+The cluster checked all eight polarized Euler comparisons on commit `79f51c0`, in 21–43 seconds per module. The orchestrator recorded a peak of 7.8 GB for the job. The eight modules and all their transitive project imports, 133 modules in total, match the final sources. The workstation used the copied artifacts to build the two unconditional theorems. [Cluster report](INBOX.md)
+
+The Lean tests check 22 exact rational evaluations and reject two certificate mutations. A separate internal FLINT replay reads the emitted Lean expressions and confirms the same eight identities over a rational polynomial ring in 70 indeterminates. Both data generators reproduce their outputs byte-for-byte. [Lean tests](../../lean/QS/Tests/GermPole.lean) · [Symbolic replay](staged_rows.py) · [Replay output](staged_rows.txt)
+
+For reuse, `GermPole.face_of_row` extracts a boundary equation from a vanishing grouped row given exponent bounds. Its proof also applies to jets above the prescribed order, whose coefficient at that order is zero. [Lemma](../../lean/QS/Proofs/GermPoleFaces.lean)

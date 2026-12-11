@@ -1,0 +1,17 @@
+xz {'m': '0', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 range None -> survives | E1: C-D,L+4*D,16*D^2+1 | E2: 
+xz {'m': '-1', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 range None -> survives | E1: C-D,L+4*D,8*D*hF+X,16*D^2+1,2*X*D-hF,X^2+4*hF^2 | E2: 
+xz {'m': '1', 'lam': '1', 'gam': '1', 'eps': '1'} dim 0 range None -> survives | E1: L+C+D,2*X-C-D,64*C^2*D-64*C*D^2-29*C+29*D,231616*C^3-231616*D^3+164327*C-164327*D,441923328*D^4-146667213*C^2-175135486*C*D+367115211*D^2-421120,1343232*C*D^3+162855*C^2+420670*C*D-445797*D^2-1280 | E2: 
+xz {'m': '0', 'lam': '0', 'gam': '0', 'eps': '0'} dim 0 range None -> survives | E1: 2*X-L-2*C-2*D,L^2+4*L*C+4*C^2+4*L*D+8*C*D+4*D^2-4*hF,L*C^2-2*C^3+2*L*C*D-6*C^2*D+L*D^2-6*C*D^2-2*D^3,4*C^4+16*C^3*D+24*C^2*D^2+16*C*D^3+4*D^4-C^2*hF-2*C*D*hF-D^2*hF | E2: 
+xz {'m': '1', 'lam': '1', 'gam': '-14', 'eps': '1'} dim 1 range ['-oo', '1'] -> survives | E1: L+D,2*X-D,77*D^2+2 | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-13', 'eps': '0'} dim 1 range ['-oo', '0'] -> survives | E1: L-2*D,X-2*D,4*D^2-hF | E2: 0
+xz {'m': '1', 'lam': '1', 'gam': '1', 'eps': '-14'} dim 1 range ['-oo', '1'] -> survives | E1: L+C,2*X-C,77*C^2+2 | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '0', 'eps': '-13'} dim 1 range ['-oo', '0'] -> survives | E1: L-2*C,X-2*C,4*C^2-hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-2', 'eps': '-1'} dim 1 range ['-oo', '-1'] -> survives | E1: 2*X-L,L^2-4*hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-405/2', 'eps': '-403/2'} dim 2 range None -> survives | E1: 2*X-L,L^2-4*hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-3', 'eps': '-2'} dim 1 range ['-oo', '-2'] -> survives | E1: 2*X-L,L^2-4*hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-1', 'eps': '-2'} dim 1 range ['-oo', '-1'] -> survives | E1: 2*X-L,L^2-4*hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-406/3', 'eps': '-806/3'} dim 2 range None -> survives | E1: 2*X-L,L^2-4*hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-2', 'eps': '-3'} dim 1 range ['-oo', '-2'] -> survives | E1: 2*X-L,L^2-4*hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-13', 'eps': '-13'} dim 1 range ['-oo', '-2'] -> survives | E1: 2*X-L,L^2-4*hF | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-9/5', 'eps': '-9/5'} dim 1 range ['-2', '0'] -> survives | E1: 2*X-L,L^2-4*hF,C*z0^2+D*z0^2+C*z0+D*z0 | E2: 0
+xz {'m': '0', 'lam': '0', 'gam': '-2', 'eps': '-2'} dim 0 range None -> survives | E1: 2*X-L,L^2-4*hF | E2: 

@@ -1,0 +1,2 @@
+'_private._unknown.0.QS.curvePoleCells_of_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

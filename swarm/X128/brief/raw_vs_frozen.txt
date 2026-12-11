@@ -1,0 +1,2 @@
+L5_W12 terms 840 | R1_W12 terms 840 | raw/frozen = 1
+L5_W21 terms 818 | R2_W21 terms 818 | raw/frozen = 1

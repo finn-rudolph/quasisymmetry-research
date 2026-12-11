@@ -1,0 +1,42 @@
+lean/QS/Data/FrenetC3Expansion.lean: 28 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 6; 0 with valuation >= 32
+    codes: 53 distinct, 12 >= 2^64 in 12 low-64 classes (largest 1)
+lean/QS/Data/FrenetC3Quotients0.lean: 33 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 7; 0 with valuation >= 32
+    codes: 213 distinct, 158 >= 2^64 in 36 low-64 classes (largest 48)
+lean/QS/Data/FrenetFieldRows.lean: 69 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 28; 0 with valuation >= 32
+    codes: 955 distinct, 955 >= 2^64 in 123 low-64 classes (largest 332)
+lean/QS/Data/FrenetH03Expansion.lean: 300 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 11; 0 with valuation >= 32
+    codes: 693 distinct, 340 >= 2^64 in 268 low-64 classes (largest 3)
+lean/QS/Data/FrenetH03Quotients0.lean: 420 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 2978 distinct, 2630 >= 2^64 in 372 low-64 classes (largest 920)
+lean/QS/Data/FrenetH04Expansion.lean: 2116 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 3971 distinct, 2730 >= 2^64 in 1619 low-64 classes (largest 9)
+lean/QS/Data/FrenetH04Quotients0.lean: 951 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 5034 distinct, 5034 >= 2^64 in 4 low-64 classes (largest 4818)
+lean/QS/Data/FrenetH04Quotients1.lean: 1057 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 9780 distinct, 9778 >= 2^64 in 80 low-64 classes (largest 2234)
+lean/QS/Data/FrenetH04Quotients2.lean: 3537 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 20; 0 with valuation >= 32
+    codes: 9082 distinct, 8714 >= 2^64 in 1283 low-64 classes (largest 203)
+lean/QS/Data/FrenetH04Quotients3.lean: 1699 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 2736 distinct, 1558 >= 2^64 in 728 low-64 classes (largest 13)
+lean/QS/Data/FrenetJetExpansion.lean: 427 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 8; 0 with valuation >= 32
+    codes: 1111 distinct, 357 >= 2^64 in 159 low-64 classes (largest 17)
+lean/QS/Data/FrenetPolarLayers.lean: 152 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 11; 0 with valuation >= 32
+    codes: 155 distinct, 85 >= 2^64 in 41 low-64 classes (largest 5)
+lean/QS/Data/FrenetW11Expansion.lean: 71 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 7; 0 with valuation >= 32
+    codes: 138 distinct, 49 >= 2^64 in 42 low-64 classes (largest 3)
+lean/QS/Data/FrenetW11Quotients0.lean: 132 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 10; 0 with valuation >= 32
+    codes: 879 distinct, 734 >= 2^64 in 127 low-64 classes (largest 277)
+lean/QS/Data/FrenetW30Expansion.lean: 476 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 809 distinct, 454 >= 2^64 in 302 low-64 classes (largest 7)
+lean/QS/Data/FrenetW30Quotients0.lean: 903 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 8746 distinct, 8741 >= 2^64 in 81 low-64 classes (largest 3681)
+lean/QS/Data/FrenetW30Quotients1.lean: 1205 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 13; 0 with valuation >= 32
+    codes: 3313 distinct, 2574 >= 2^64 in 820 low-64 classes (largest 36)
+lean/QS/Data/FrenetW31Expansion.lean: 443 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 12; 0 with valuation >= 32
+    codes: 729 distinct, 407 >= 2^64 in 287 low-64 classes (largest 7)
+lean/QS/Data/FrenetW31Quotients0.lean: 679 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 8801 distinct, 8797 >= 2^64 in 88 low-64 classes (largest 3672)
+lean/QS/Data/FrenetW31Quotients1.lean: 1039 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 13; 0 with valuation >= 32
+    codes: 3098 distinct, 2359 >= 2^64 in 811 low-64 classes (largest 29)
+lean/QS/Data/RegularSlopeChart.lean: 14 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 5; 0 with valuation >= 32
+    codes: 10 distinct, 1 >= 2^64 in 1 low-64 classes (largest 1)

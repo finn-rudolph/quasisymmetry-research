@@ -35,6 +35,6 @@ polar face transfers (new data with an integral remainder).
 
 **Small proofs:** the proof is the task.
 
-**Setup:** cores 8-11, memory: your scope's cap of 3 GB, Lean included (the worktree has the built modules;
+**Setup:** cores 0-3, memory: your scope's cap of 3 GB, Lean included (the worktree has the built modules;
 `swarm/sw lean` sets Lean's threads from your share), worktree `~/Code/mhd_wt/X117` (branch X117), time limit 4 h
 from the start your log gives.

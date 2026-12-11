@@ -1,0 +1,869 @@
+⚠ [3816/3859] Replayed QS.Lib.ChartFraction
+warning: QS/Lib/ChartFraction.lean:75:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.ChartFraction.0.QS.ChartCalc.Frac.eval_liftNum`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3826/3861] Replayed QS.Lib.ChartExpressions
+warning: QS/Lib/ChartExpressions.lean:176:87: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value, rawMon_value _ _ _ _ (of_decide_eq_true (List.all_eq_true.mp hp _ ht))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8269/8369] Replayed QS.Lib.CertSeriesTerms
+warning: QS/Lib/CertSeriesTerms.lean:26:61: This simp argument is unused:
+  WithTop.coe_min
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Order.lower, Order.topValue]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/CertSeriesTerms.lean:125:8: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_nil`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesTerms.lean:126:8: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_cons`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesTerms.lean:132:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.empty_value`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesTerms.lean:165:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_filter`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8291/8373] Replayed QS.Lib.CertSeriesOperations
+warning: QS/Lib/CertSeriesOperations.lean:17:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.value_one`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesOperations.lean:18:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.value_zero`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesOperations.lean:148:6: This simp argument is unused:
+  Option.bind_eq_bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcut, Bool.not_true, Bool.false_eq_true, ↓reduceIte, Option.bind_eq_some_iff, Option.pure_def,
+    Option.some.injEq] at hout
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/CertSeriesOperations.lean:148:52: This simp argument is unused:
+  Option.pure_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcut, Bool.not_true, Bool.false_eq_true, ↓reduceIte, Option.bind_eq_bind, Option.bind_eq_some_iff,
+    Option.some.injEq] at hout
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/CertSeriesOperations.lean:155:53: This simp argument is unused:
+  Option.pure_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cutfalse, Bool.not_false, ↓reduceIte, Option.some.injEq] at hout
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8304/8373] Replayed QS.Lib.CertWeightedResidue
+warning: QS/Lib/CertWeightedResidue.lean:13:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.CertWeightedResidue.0.QS.Cert.Place.mono_first`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertWeightedResidue.lean:93:95: This simp argument is unused:
+  ← WithTop.coe_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8314/8393] Replayed QS.Lib.CertSeriesAccess
+warning: QS/Lib/CertSeriesAccess.lean:27:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_zero_of`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesAccess.lean:33:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_congr`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesAccess.lean:41:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.coefficient_sum`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertSeriesAccess.lean:47:8: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Lib/CertSeriesAccess.lean:47:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8322/8393] Replayed QS.Lib.CertRegularDerivative
+warning: QS/Lib/CertRegularDerivative.lean:18:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.CertRegularDerivative.0.QS.Cert.Place.partial_cons`:
+  [Algebra ℂ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℂ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertRegularDerivative.lean:58:8: This simp argument is unused:
+  part
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/CertRegularDerivative.lean:58:40: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [part, div_eq_mul_inv, mul_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8326/8393] Replayed QS.Lib.CertWeightedCodes
+warning: QS/Lib/CertWeightedCodes.lean:61:34: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [digit_succ, digit_zero, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8335/8393] Replayed QS.Lib.CertSeriesInterpreter
+warning: QS/Lib/CertSeriesInterpreter.lean:102:15: This simp argument is unused:
+  Option.bind_eq_bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Option.bind_eq_some_iff, Option.pure_def, Option.some.injEq] at hB
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8342/8393] Replayed QS.Lib.CertRegularWindow
+warning: QS/Lib/CertRegularWindow.lean:15:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.specialize_terms`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertRegularWindow.lean:32:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.termsValue_factor`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8349/8403] Replayed QS.Lib.CertCurveWindow
+warning: QS/Lib/CertCurveWindow.lean:138:13: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ring.choose_one_right, zsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/CertCurveWindow.lean:145:16: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [probe, show k = t.1 - 1 by omega, mul_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/CertCurveWindow.lean:145:53: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [probe, h, show k = t.1 - 1 by omega, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8365/8403] Replayed QS.Lib.CertRegularCompute
+warning: QS/Lib/CertRegularCompute.lean:13:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.value_scoped`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertRegularCompute.lean:18:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.scoped_pairs`:
+  [CharZero F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8374/8405] Replayed QS.Lib.CertRegularCongruence
+warning: QS/Lib/CertRegularCongruence.lean:10:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.CertRegularCongruence.0.QS.Cert.Place.mono_integral`:
+  [CharZero F]
+  [Algebra ℂ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] [Algebra ℂ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertRegularCongruence.lean:49:8: automatically included section variable(s) unused in theorem `_private.QS.Lib.CertRegularCongruence.0.QS.Cert.Place.shift_congr`:
+  [CharZero F]
+  [Algebra ℂ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] [Algebra ℂ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QS/Lib/CertRegularCongruence.lean:109:0: automatically included section variable(s) unused in theorem `QS.Cert.Place.regular_field_result`:
+  [CharZero F]
+  [Algebra ℂ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero F] [Algebra ℂ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8375/8405] Replayed QS.Lib.CertWeightedBand
+warning: QS/Lib/CertWeightedBand.lean:27:34: This simp argument is unused:
+  Ne.symm (h t List.mem_cons_self)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h t List.mem_cons_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Lib/CertWeightedBand.lean:59:46: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_monomial, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8787/8823] Replayed QS.Lib.JetPolynomial
+warning: QS/Lib/JetPolynomial.lean:98:30: `ContinuousLinearMap.neg_apply` has been deprecated: Use `neg_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.neg_apply` to `neg_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵n̵e̵g̵_̵a̵p̵p̵l̵y̵n̲e̲g̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/JetPolynomial.lean:104:15: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: QS/Lib/JetPolynomial.lean:104:45: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+⚠ [8816/8913] Replayed QS.Lib.RegularPlaceResidue
+warning: QS/Lib/RegularPlaceResidue.lean:76:0: automatically included section variable(s) unused in theorem `QS.TStar.val_div_nonneg_of_le`:
+  [Algebra ℂ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℂ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8822/8913] Built QS.Lib.CertWeightedReplay (18s)
+⚠ [8882/8917] Replayed QS.Proofs.HierarchyProfileTaylor
+warning: QS/Proofs/HierarchyProfileTaylor.lean:64:15: This simp argument is unused:
+  JetPoly.evalFun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [JetPoly.value, letter, profileDefect, partialFG_zero_zero, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/HierarchyProfileTaylor.lean:64:52: This simp argument is unused:
+  profileDefect
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [JetPoly.evalFun, JetPoly.value, letter, partialFG_zero_zero, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8897/8923] Replayed QS.Proofs.HierarchyFibreProduct
+warning: QS/Proofs/HierarchyFibreProduct.lean:56:61: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:56:73: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:57:30: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:56:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:66:61: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:66:73: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:67:30: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:66:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:66:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:78:48: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:79:6: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:79:16: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyFibreProduct.lean:79:20: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8908/9197] Replayed QS.Proofs.BridgeOfHierarchy
+warning: QS/Proofs/BridgeOfHierarchy.lean:39:106: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/BridgeOfHierarchy.lean:39:106: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8919/9197] Replayed QS.Proofs.HierarchyLowCoefficients
+warning: QS/Proofs/HierarchyLowCoefficients.lean:63:2: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8921/9197] Replayed QS.Proofs.HierarchyRowConjugation
+warning: QS/Proofs/HierarchyRowConjugation.lean:59:64: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/HierarchyRowConjugation.lean:71:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/HierarchyRowConjugation.lean:71:65: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: QS/Proofs/HierarchyRowConjugation.lean:71:37: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_pow, hx, Fin.val_zero, Fin.succ_ne_zero, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9051/9197] Replayed QS.Proofs.HierarchyAxisDerivation
+warning: QS/Proofs/HierarchyAxisDerivation.lean:60:102: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [k1, div_eq_mul_inv, pow_two, mul_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:58:34: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:58:110: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:60:57: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:60:127: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:58:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:58:110: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:60:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/HierarchyAxisDerivation.lean:60:127: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9053/9197] Replayed QS.Proofs.ChartJetPacked
+warning: QS/Proofs/ChartJetPacked.lean:69:70: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartJetPacked.lean:69:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/ChartJetPacked.lean:88:13: This simp argument is unused:
+  scaled_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_natCast, Int.cast_neg, Int.cast_ofNat] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9058/9197] Replayed QS.Proofs.CertBranchRankSound
+warning: QS/Proofs/CertBranchRankSound.lean:5:15: declaration uses `sorry`
+⚠ [9078/9201] Replayed QS.Proofs.CertLowDegreeIrredSound
+warning: QS/Proofs/CertLowDegreeIrredSound.lean:5:15: declaration uses `sorry`
+⚠ [9093/9207] Replayed QS.Proofs.ChartField
+warning: QS/Proofs/ChartField.lean:119:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartField.lean:142:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartField.lean:142:19: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartField.lean:119:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/ChartField.lean:142:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QS/Proofs/ChartField.lean:142:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9129/9207] Replayed QS.Proofs.CertRegularCoeffSound
+warning: QS/Proofs/CertRegularCoeffSound.lean:12:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9141/10630] Replayed QS.Proofs.ChartRowAlphabet
+warning: QS/Proofs/ChartRowAlphabet.lean:54:39: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QS/Proofs/ChartRowAlphabet.lean:54:32: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9852/10630] Built QS.Proofs.ChartRowMonomials (35s)
+warning: QS/Proofs/ChartRowMonomials.lean:15:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:15:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:15:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:19:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:19:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:19:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:23:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:23:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:23:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:27:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:27:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:27:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:31:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:31:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:31:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:35:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:35:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:35:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:39:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:39:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:39:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:43:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:43:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:43:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:47:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:47:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:47:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:51:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:51:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:51:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:55:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:55:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:55:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:59:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:59:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:59:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:63:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:63:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:63:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:67:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:67:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:67:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:71:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:71:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:71:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:75:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:75:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:75:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:79:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:79:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:79:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:83:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:83:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:83:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:87:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:87:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:87:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:91:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:91:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:91:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:95:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:95:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:95:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:99:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:99:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:99:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:103:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:103:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:103:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:107:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:107:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:107:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:111:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:111:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:111:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:115:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:115:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:115:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:119:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:119:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:119:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:123:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:123:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:123:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:127:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:127:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:127:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:131:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:131:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:131:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:135:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:135:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:135:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:139:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:139:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:139:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:143:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:143:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:143:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:147:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:147:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:147:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:151:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:151:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:151:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:155:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:155:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:155:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:159:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:159:47: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QS/Proofs/ChartRowMonomials.lean:159:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [9868/10630] Replayed QS.Proofs.CertWeightedSound
+warning: QS/Proofs/CertWeightedSound.lean:18:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9869/10630] Replayed QS.Proofs.CollisionBoundaryOrders
+warning: QS/Proofs/CollisionBoundaryOrders.lean:5:15: declaration uses `sorry`
+⚠ [9870/10630] Replayed QS.Proofs.CollisionFirstLayer
+warning: QS/Proofs/CollisionFirstLayer.lean:5:15: declaration uses `sorry`
+⚠ [9872/10630] Replayed QS.Proofs.ConstCurvAlgebraic
+warning: QS/Proofs/ConstCurvAlgebraic.lean:5:15: declaration uses `sorry`
+⚠ [9873/10630] Replayed QS.Proofs.ConstCurvNoPole
+warning: QS/Proofs/ConstCurvNoPole.lean:5:15: declaration uses `sorry`
+⚠ [9874/10630] Replayed QS.Proofs.CurveNoPoleI
+warning: QS/Proofs/CurveNoPoleI.lean:5:15: declaration uses `sorry`
+⚠ [9875/10630] Replayed QS.Proofs.CurveNoPoleII
+warning: QS/Proofs/CurveNoPoleII.lean:5:15: declaration uses `sorry`
+⚠ [9876/10630] Replayed QS.Proofs.CurveNoPoleIII
+warning: QS/Proofs/CurveNoPoleIII.lean:5:15: declaration uses `sorry`
+⚠ [9877/10630] Replayed QS.Proofs.CurvePoleCells
+warning: QS/Proofs/CurvePoleCells.lean:5:15: declaration uses `sorry`
+✔ [9878/10630] Built QS.Proofs.EightRowsAreFour (15s)
+⚠ [9879/10630] Replayed QS.Proofs.GenuineRows
+warning: QS/Proofs/GenuineRows.lean:9:8: declaration uses `sorry`
+⚠ [9881/10630] Replayed QS.Proofs.GermCellII
+warning: QS/Proofs/GermCellII.lean:5:15: declaration uses `sorry`
+⚠ [9882/10630] Replayed QS.Proofs.GermTypeIIFirst
+warning: QS/Proofs/GermTypeIIFirst.lean:14:8: declaration uses `sorry`
+warning: QS/Proofs/GermTypeIIFirst.lean:31:8: declaration uses `sorry`
+✖ [9888/10630] Building QS.Proofs.M152CurveIiAlt2SeriesDeAccept (180s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesDeAccept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesDeAccept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesDeAccept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesDeAccept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesDeAccept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesDeAccept.lean:15:2: (kernel) deterministic timeout
+✖ [9894/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR0XiAccept (172s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR0XiAccept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR0XiAccept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR0XiAccept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR0XiAccept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR0XiAccept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR0XiAccept.lean:15:2: (kernel) deterministic timeout
+✖ [9895/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR1W12Accept (185s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR1W12Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR1W12Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR1W12Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR1W12Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR1W12Accept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR1W12Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9896/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR2W21Accept (189s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR2W21Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR2W21Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR2W21Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR2W21Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR2W21Accept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR2W21Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9897/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR3H04Accept (196s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR3H04Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR3H04Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR3H04Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR3H04Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR3H04Accept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR3H04Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9898/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR4H13Accept (194s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR4H13Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR4H13Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR4H13Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR4H13Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR4H13Accept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR4H13Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9899/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR5H22Accept (179s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR5H22Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR5H22Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR5H22Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR5H22Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR5H22Accept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR5H22Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9900/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR6H31Accept (184s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR6H31Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR6H31Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR6H31Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR6H31Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR6H31Accept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR6H31Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9901/10630] Building QS.Proofs.M152CurveIiAlt2SeriesR7H40Accept (169s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiAlt2SeriesR7H40Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR7H40Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiAlt2SeriesR7H40Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR7H40Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiAlt2SeriesR7H40Accept.setup.json --json
+error: QS/Proofs/M152CurveIiAlt2SeriesR7H40Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9904/10630] Building QS.Proofs.M152CurveIiFullSeriesDeAccept (196s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesDeAccept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesDeAccept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesDeAccept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesDeAccept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesDeAccept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesDeAccept.lean:15:2: (kernel) deterministic timeout
+✖ [9910/10630] Building QS.Proofs.M152CurveIiFullSeriesR0XiAccept (178s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR0XiAccept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR0XiAccept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR0XiAccept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR0XiAccept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR0XiAccept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR0XiAccept.lean:15:2: (kernel) deterministic timeout
+✖ [9911/10630] Building QS.Proofs.M152CurveIiFullSeriesR1W12Accept (176s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR1W12Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR1W12Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR1W12Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR1W12Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR1W12Accept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR1W12Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9912/10630] Building QS.Proofs.M152CurveIiFullSeriesR2W21Accept (178s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR2W21Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR2W21Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR2W21Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR2W21Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR2W21Accept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR2W21Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9913/10630] Building QS.Proofs.M152CurveIiFullSeriesR3H04Accept (230s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR3H04Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR3H04Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR3H04Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR3H04Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR3H04Accept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR3H04Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9914/10630] Building QS.Proofs.M152CurveIiFullSeriesR4H13Accept (168s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR4H13Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR4H13Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR4H13Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR4H13Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR4H13Accept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR4H13Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9915/10630] Building QS.Proofs.M152CurveIiFullSeriesR5H22Accept (173s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR5H22Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR5H22Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR5H22Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR5H22Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR5H22Accept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR5H22Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9916/10630] Building QS.Proofs.M152CurveIiFullSeriesR6H31Accept (181s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR6H31Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR6H31Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR6H31Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR6H31Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR6H31Accept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR6H31Accept.lean:15:2: (kernel) deterministic timeout
+✖ [9917/10630] Building QS.Proofs.M152CurveIiFullSeriesR7H40Accept (173s)
+trace: .> LEAN_PATH=~/lean/mathlib_base/.lake/packages/Cli/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/batteries/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/Qq/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/aesop/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/proofwidgets/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/importGraph/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/plausible/.lake/build/lib/lean:~/lean/mathlib_base/.lake/packages/mathlib/.lake/build/lib/lean:~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean ~/orcd/scratch/orch/lean_X118/lean/QS/Proofs/M152CurveIiFullSeriesR7H40Accept.lean -o ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR7H40Accept.olean -i ~/orcd/scratch/orch/lean_X118/lean/.lake/build/lib/lean/QS/Proofs/M152CurveIiFullSeriesR7H40Accept.ilean -c ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR7H40Accept.c --setup ~/orcd/scratch/orch/lean_X118/lean/.lake/build/ir/QS/Proofs/M152CurveIiFullSeriesR7H40Accept.setup.json --json
+error: QS/Proofs/M152CurveIiFullSeriesR7H40Accept.lean:15:2: (kernel) deterministic timeout

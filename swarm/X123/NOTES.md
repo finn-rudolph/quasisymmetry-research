@@ -1,0 +1,3 @@
+STATUS 20:44 | now: finished, cubic_rows and quartic_rows proved | since last: job 32574899 passed full lean/check.sh, Hierarchy, Bridge and QZero all marked proved | next: orchestrator merges X123 using the cluster artifacts from 2fc9d6b
+
+The result, proof route, and merge details are in result.md. Final Lean commit 2fc9d6b5908cf5fbcbcc314bb02e6f449170edf3. No subsequent commit modifies lean/. The cluster hierarchy build took 12m19s at 10,533,800 KiB peak RSS. The full check passed in 37m49s with 200 frozen hashes, 11,599 declarations and zero forbidden constructs. The transcript is rounds/R20/cluster_out/X123_hierarchy_check/hierarchy_check_32574899.txt on swarm. Local check and replay excerpts are in check.txt.

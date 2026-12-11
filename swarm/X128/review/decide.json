@@ -1,0 +1,557 @@
+[
+ {
+  "mode": "regular",
+  "label": "bounded",
+  "kind": "bounded",
+  "free": [],
+  "nonzero": [
+   "dl",
+   "hF"
+  ],
+  "result": "targets in radical: [True, True]"
+ },
+ {
+  "mode": "regular",
+  "label": "subwall",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "P",
+   "1 - q",
+   "q",
+   "q"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "regular",
+  "label": "wall",
+  "kind": "wall",
+  "free": [],
+  "nonzero": [
+   "dl",
+   "hF",
+   "P"
+  ],
+  "result": "targets in radical: [True, True, True]"
+ },
+ {
+  "mode": "regular",
+  "label": "above wall",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "P",
+   "q - 1",
+   "2 - q",
+   "q"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "regular",
+  "label": "slope tie",
+  "kind": "exclude",
+  "free": [],
+  "nonzero": [
+   "dl",
+   "hF",
+   "P"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "regular",
+  "label": "slope strict",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "P",
+   "q - 1",
+   "q - 2",
+   "q"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "iiX",
+  "label": "vanishing mean",
+  "kind": "iiX",
+  "free": [],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L"
+  ],
+  "result": "targets in radical: [True]"
+ },
+ {
+  "mode": "iiX",
+  "label": "shallow mean",
+  "kind": "exclude",
+  "free": [
+   "m"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "-m",
+   "m + 1",
+   "-m"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "iiSpin",
+  "label": "spin at threshold",
+  "kind": "exclude",
+  "free": [],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "P"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "iiSpin",
+  "label": "shallow spin",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "P",
+   "-q",
+   "q + 1",
+   "-q"
+  ],
+  "result": "E=(q + 2)*(q + 3)"
+ },
+ {
+  "mode": "fast",
+  "label": "derivative dominates",
+  "kind": "exclude",
+  "free": [
+   "m",
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "m",
+   "b - m",
+   "b + m - q + 2",
+   "m",
+   "b"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "fast",
+  "label": "derivative-spin tie",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "-b + q - 2",
+   "2*b - q + 2",
+   "b",
+   "q"
+  ],
+  "result": "E=b + 2*q - 2"
+ },
+ {
+  "mode": "fast",
+  "label": "spin dominates",
+  "kind": "exclude",
+  "free": [
+   "m",
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "m",
+   "b - m",
+   "-b - m + q - 2",
+   "m",
+   "b",
+   "q"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "C",
+  "label": "small quadrupole",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "b - 1",
+   "b - q",
+   "-b - q + 2",
+   "b"
+  ],
+  "result": "E=(b + 1)*(5*b**2 + 16*b + 8)"
+ },
+ {
+  "mode": "C",
+  "label": "quadrupole tie",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "1 - q",
+   "2 - 2*q"
+  ],
+  "result": "E=(q - 3)*(3*q - 8)*(5*q - 12)*(7*q - 18)*(11*q**2 - 72*q + 108)"
+ },
+ {
+  "mode": "C",
+  "label": "large quadrupole",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "b - 1",
+   "b - q",
+   "b + q - 2",
+   "b"
+  ],
+  "result": "E=-(b + 1)*(3*b + 2*q)*(-b + q - 2)"
+ },
+ {
+  "mode": "D",
+  "label": "small quadrupole",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "b - 1",
+   "b - q",
+   "-b - q + 2",
+   "b"
+  ],
+  "result": "E=(b + 1)*(5*b**2 + 16*b + 8)"
+ },
+ {
+  "mode": "D",
+  "label": "quadrupole tie",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "1 - q",
+   "2 - 2*q"
+  ],
+  "result": "E=(q - 3)*(3*q - 8)*(5*q - 12)*(7*q - 18)*(11*q**2 - 72*q + 108)"
+ },
+ {
+  "mode": "D",
+  "label": "large quadrupole",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "L",
+   "X",
+   "P",
+   "b - 1",
+   "b - q",
+   "b + q - 2",
+   "b"
+  ],
+  "result": "E=-(b + 1)*(3*b + 2*q)*(-b + q - 2)"
+ },
+ {
+  "mode": "polar",
+  "label": "small pole, below wall",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "b",
+   "2*b - q + 2",
+   "1 - b",
+   "1 - q",
+   "b"
+  ],
+  "result": "E=(b + 1)**2*(b + 4)"
+ },
+ {
+  "mode": "polar",
+  "label": "small pole, wall",
+  "kind": "exclude",
+  "free": [
+   "b"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "b",
+   "2*b + 1",
+   "1 - b",
+   "b"
+  ],
+  "result": "E=2*b + 3"
+ },
+ {
+  "mode": "polar",
+  "label": "small pole, large spin",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "b",
+   "2*b - q + 2",
+   "1 - b",
+   "q - 1",
+   "b",
+   "q"
+  ],
+  "result": "E=3*b**2 + 7*b*q - 2*b + 8*q**2 - 8*q"
+ },
+ {
+  "mode": "polar",
+  "label": "unit pole, bounded spin",
+  "kind": "iiiBound",
+  "free": [],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X"
+  ],
+  "result": "targets in radical: [True, True]"
+ },
+ {
+  "mode": "polar",
+  "label": "unit pole, subwall",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "4 - q",
+   "1 - q",
+   "q",
+   "q"
+  ],
+  "result": "E=(q + 4)*(8*q**2 + 43*q + 14)*(40*q**2 + 1163*q + 4326)"
+ },
+ {
+  "mode": "polar",
+  "label": "unit pole, wall",
+  "kind": "iiiWall",
+  "free": [],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P"
+  ],
+  "result": "targets in radical: [True, True, True]"
+ },
+ {
+  "mode": "polar",
+  "label": "unit pole, large spin",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "4 - q",
+   "q - 1",
+   "q"
+  ],
+  "result": "E=8*q**2 - q + 1"
+ },
+ {
+  "mode": "polar",
+  "label": "large pole, lower spin",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "b",
+   "2*b - q + 2",
+   "b - 1",
+   "b - q",
+   "b"
+  ],
+  "result": "E=(b + 1)**2"
+ },
+ {
+  "mode": "polar",
+  "label": "quadrupole cancellation",
+  "kind": "transfer",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "q",
+   "q + 2",
+   "q - 1",
+   "q"
+  ],
+  "result": "targets in radical: [True, True]"
+ },
+ {
+  "mode": "polar",
+  "label": "large pole, higher spin",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "b",
+   "2*b - q + 2",
+   "b - 1",
+   "-b + q",
+   "b",
+   "q"
+  ],
+  "result": "E=3*b**2 + 7*b*q - 2*b + 8*q**2 - 8*q"
+ },
+ {
+  "mode": "polar",
+  "label": "polar slope tie",
+  "kind": "exclude",
+  "free": [
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "q/2 - 1",
+   "q"
+  ],
+  "result": "E=(1)"
+ },
+ {
+  "mode": "polar",
+  "label": "polar slope strict",
+  "kind": "exclude",
+  "free": [
+   "b",
+   "q"
+  ],
+  "nonzero": [
+   "dl",
+   "hF",
+   "X",
+   "P",
+   "b",
+   "-2*b + q - 2",
+   "b",
+   "q"
+  ],
+  "result": "E=(1)"
+ }
+]

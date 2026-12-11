@@ -1,0 +1,5 @@
+STATUS 21:54 | now: solved, QS.CurvePoleCells.proof | since last: eight cluster checks, unconditional theorem build, axiom audit, and full lean/check.sh passed | next: orchestrator integration from branch X131
+
+The proof source tip is 8907f03. Both the germ and curve theorem depend exactly on propext, Classical.choice and Quot.sound. The global check marks both proved, with zero forbidden hits and 200 frozen hashes matched. See result.md and check.txt. No GAP, new sorry, or change to a frozen statement.
+
+The work order was to establish the order-five jet link (X128's main review risk), check the Euler substitutions, certify face comparisons and apply them to the actual Laurent orders. The proof reuses packed chart jets and verifies each polarized Euler substitution in two stages. Job 32584235 at 79f51c0 built all eight large comparisons. The eight modules and their transitive source imports are unchanged, and the worktree uses their cluster-built artifacts. See INBOX.md for timing and peak memory.

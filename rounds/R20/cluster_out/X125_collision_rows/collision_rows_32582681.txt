@@ -1,0 +1,94 @@
+cluster_out.py copy of job 32582681 (request X125/collision_rows), 12-10 22:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32582681|X125-collision_rows|mit_preemptable|OUT_OF_MEMORY|0:125|01:04:48|08:00:00|2026-12-10T21:12:12|2026-12-10T22:17:00|0|node3612|16|256G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X125/collision_rows/slurm-%j.out
+32582681.batch|batch||OUT_OF_MEMORY|0:125|01:04:48||2026-12-10T21:12:12|2026-12-10T22:17:00||node3612|16||268435700K||
+32582681.extern|extern||COMPLETED|0:0|01:04:49||2026-12-10T21:12:12|2026-12-10T22:17:01||node3612|16||||
+
+== Slurm log slurm-32582681.out (7971 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X125/collision_rows/slurm-32582681.out
+host node3612 job 32582681 restart 0 start 2026-12-10T21:12:17-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X125/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X125 commit $(git rev-parse HEAD) (expected be2535a)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; echo "=== build QS.Lib.CollisionSourceRow23 (alone, to measure) $(date -Is)"; /usr/bin/time -v lake build QS.Lib.CollisionSourceRow23 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|warning:|Build completed|✖|Built QS.Lib.CollisionSource"; echo "exit row23 ${PIPESTATUS[0]}"; T="QS.Lib.CollisionSourceChecks"; for i in $(seq -w 0 23); do T="QS.Lib.CollisionSourceRow$i $T"; done; echo "=== build all rows and CollisionSourceChecks $(date -Is)"; /usr/bin/time -v lake build $T 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|warning:|Build completed|✖|Built QS.Lib.CollisionSource"; r=${PIPESTATUS[0]}; echo "exit all $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3612: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X125 commit be2535a31952adbc1e7e3ce8619f2ef90c9568dd (expected be2535a)
+=== build QS.Lib.CollisionSourceRow23 (alone, to measure) 2026-12-10T21:12:57-05:00
+warning: QS/Lib/PolynomialLeadingComponent.lean:42:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:42:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:42:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:43:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:45:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:46:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:70:76: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/DualNumberDerivative.lean:32:14: Unused tactic linter: `rfl` does not change the goal.
+warning: QS/Lib/UniversalRowSpecialization.lean:134:53: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: QS/Lib/VelocityRowEvaluation.lean:74:65: Unused tactic linter: `exact (of_decide_eq_false rfl h').elim` is never executed.
+warning: QS/Lib/VelocityRowEvaluation.lean:74:65: this tactic is never executed
+warning: QS/Lib/VelocityChargedRows.lean:101:4: Unused tactic linter: `change _ + _ = _` does not change the goal.
+warning: QS/Lib/RationalTableArithmetic.lean:39:80: Unused tactic linter: `apply congrArg _` is never executed.
+warning: QS/Lib/RationalTableArithmetic.lean:39:98: Unused tactic linter: `exact mul_comm ..` is never executed.
+warning: QS/Lib/RationalTableArithmetic.lean:39:80: this tactic is never executed
+warning: QS/Lib/RationalTableArithmetic.lean:39:98: this tactic is never executed
+warning: QS/Lib/LaurentTableOps.lean:31:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/BoundaryChartPoints.lean:50:2: `@[expose]` has no effect; this declaration would be exposed by default
+warning: QS/Lib/BoundaryChartPoints.lean:51:2: `@[expose]` has no effect; this declaration would be exposed by default
+warning: QS/Lib/CollisionSymbolicRows.lean:33:2: `@[expose]` has no effect; this declaration would be exposed by default
+warning: QS/Lib/CollisionSymbolicRows.lean:37:2: `@[expose]` has no effect; this declaration would be exposed by default
+✔ [6506/6507] Built QS.Lib.CollisionSourceRow23 (1812s)
+Build completed successfully (6507 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 33:24.24
+	Maximum resident set size (kbytes): 156336852
+exit row23 0
+=== build all rows and CollisionSourceChecks 2026-12-10T21:46:22-05:00
+warning: QS/Lib/PolynomialLeadingComponent.lean:42:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:42:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:42:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:43:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:45:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:46:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/PolynomialLeadingComponent.lean:70:76: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: QS/Lib/DualNumberDerivative.lean:32:14: Unused tactic linter: `rfl` does not change the goal.
+warning: QS/Lib/UniversalRowSpecialization.lean:134:53: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: QS/Lib/VelocityRowEvaluation.lean:74:65: Unused tactic linter: `exact (of_decide_eq_false rfl h').elim` is never executed.
+warning: QS/Lib/VelocityRowEvaluation.lean:74:65: this tactic is never executed
+warning: QS/Lib/VelocityChargedRows.lean:101:4: Unused tactic linter: `change _ + _ = _` does not change the goal.
+warning: QS/Lib/RationalTableArithmetic.lean:39:80: Unused tactic linter: `apply congrArg _` is never executed.
+warning: QS/Lib/RationalTableArithmetic.lean:39:98: Unused tactic linter: `exact mul_comm ..` is never executed.
+warning: QS/Lib/RationalTableArithmetic.lean:39:80: this tactic is never executed
+warning: QS/Lib/RationalTableArithmetic.lean:39:98: this tactic is never executed
+warning: QS/Lib/LaurentTableOps.lean:31:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/BoundaryChartPoints.lean:50:2: `@[expose]` has no effect; this declaration would be exposed by default
+warning: QS/Lib/BoundaryChartPoints.lean:51:2: `@[expose]` has no effect; this declaration would be exposed by default
+warning: QS/Lib/CollisionSymbolicRows.lean:33:2: `@[expose]` has no effect; this declaration would be exposed by default
+warning: QS/Lib/CollisionSymbolicRows.lean:37:2: `@[expose]` has no effect; this declaration would be exposed by default
+✔ [6508/6555] Built QS.Lib.CollisionSourceRow00 (60s)
+✔ [6510/6555] Built QS.Lib.CollisionSourceRow03 (71s)
+✔ [6512/6555] Built QS.Lib.CollisionSourceRow06 (99s)
+✔ [6514/6555] Built QS.Lib.CollisionSourceRow01 (102s)
+✔ [6516/6555] Built QS.Lib.CollisionSourceRow04 (198s)
+✔ [6518/6555] Built QS.Lib.CollisionSourceRow02 (198s)
+✔ [6520/6555] Built QS.Lib.CollisionSourceRow07 (202s)
+✔ [6522/6555] Built QS.Lib.CollisionSourceRow09 (204s)
+✔ [6524/6555] Built QS.Lib.CollisionSourceRow12 (224s)
+✖ [6526/6555] Building QS.Lib.CollisionSourceRow19 (251s)
+error: Lean exited with code 137
+✖ [6528/6555] Building QS.Lib.CollisionSourceRow20 (670s)
+error: Lean exited with code 137
+✔ [6530/6555] Built QS.Lib.CollisionSourceRow15 (686s)
+✔ [6532/6555] Built QS.Lib.CollisionSourceRow05 (712s)
+✔ [6534/6555] Built QS.Lib.CollisionSourceRow08 (739s)
+✔ [6536/6555] Built QS.Lib.CollisionSourceRow10 (752s)
+✔ [6538/6555] Built QS.Lib.CollisionSourceRow18 (800s)
+✔ [6540/6555] Built QS.Lib.CollisionSourceRow13 (801s)
+✔ [6542/6555] Built QS.Lib.CollisionSourceRow21 (809s)
+✔ [6544/6555] Built QS.Lib.CollisionSourceRow11 (1004s)
+✔ [6546/6555] Built QS.Lib.CollisionSourceRow16 (1056s)
+✔ [6548/6555] Built QS.Lib.CollisionSourceRow14 (1161s)
+✔ [6550/6555] Built QS.Lib.CollisionSourceRow22 (1265s)
+✔ [6552/6555] Built QS.Lib.CollisionSourceRow17 (1822s)
+error: build failed
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 30:38.52
+	Maximum resident set size (kbytes): 104114332
+exit all 1
+rc=1 end 2026-12-10T22:17:00-05:00
+[2026-12-10T22:17:00.569] error: Detected 2 oom_kill events in StepId=32582681.batch. Some of the step tasks have been OOM Killed.
+

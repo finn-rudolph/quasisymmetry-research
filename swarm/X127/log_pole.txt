@@ -1,0 +1,9 @@
+source lean/QS/Data/TStar4.lean 6c21b94fee4b9b0a46c368689959f02afdfe53eb196bb5fa90a426ad64882773
+R0_Xi (-2, -6, -1) terms 793 residue face 32*a^2 + 56*a*b + 64*b^2 + 8*h weighted bound 4
+R1_W12 (-4, -7, -2) terms 6919 residue face -64*a^2 - 112*a*b - 24*b^2 - 16*h weighted bound 2
+R3_H04 (-3, -8, -3) terms 27526 residue face -14*a^2 - 113/3*a*b - 44*b^2 - 11/3*h weighted bound 2
+t^2 L^2 Ez = w U + t^2 V; residue(U) = 5 dl/2; residue(V) = 0
+Ea weight <= 4 (w slot denotes B) -t^2*a^2*h - 2*a^2 + h
+Eb weight <= 4 (w slot denotes B) 3/4*t^2*w*dl - t^2*a*b*h - 4*a*b - 3*b^2
+Ez weight <= 4 (w slot denotes B) 5/2*w*dl - 8*a^2*h - 14*a*b*h - 8*a*z - 3*b^2*h - 7*b*z - 2*h^2
+PASS

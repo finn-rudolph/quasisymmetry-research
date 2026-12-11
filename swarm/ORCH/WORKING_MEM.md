@@ -88,25 +88,33 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 ## Running
 
 - Lanes (Astra xhigh, max 3 turns; launcher PID in `swarm/.state/<ID>.pid`; worktree `~/Code/mhd_wt/<ID>`):
-  - X106 (D1, data) ENDED 16:17 (context limit; 245 acceptance statements, 410 data modules, 84 MB; 38 kernel-checked).
-    Merge waits for: (1) cluster full check job 32556186 at 6f6098a (X106/full_check, 4 cores, 64 GB, 8 h; when it
-    ends: `cluster_out.py X106/full_check 32556186`, meaning); (2) the light referee's edits: REVIEW (18fd25c on branch X106) has
-    NOT FAITHFUL items (C1 rows 0/3/6, vertex sums, M164 steps 1, 4) and edits E1-E8; ambiguities 1-4 asked of the
-    user 16:40; then an edit lane from branch X106 (D1 continued), a short re-review, the freeze (user's go). Merge check: not on the workstation
-    (three modules need about 7 GB alone): take the cluster check at the merged commit's Lean, or rerun it there.
-    Earlier cluster replays: 32550352, 32549735 (OUT 16ccc47). Cluster worktrees `lean_X106` (6f6098a), `lean_X106b`.
-  - X112 (K3: `ThreefoldDimension`, `ThreefoldDominance`, then four more) cores 12-15 (shared with X106's referee,
-    which has ended), 3 GB, from 16:21, 4 h (stop about 20:36).
-  - X114 (S2) ENDED 17:25: kinds 9, 13 as draft statements with kernel-checked witnesses; designs for kind 10
-    (mixed mode) and 12. Opus light referee (Agent, since 17:29, cores 8-11) writes `swarm/X114/REVIEW.md`; then
-    edits if any, the freeze (user's go), merge.
-  Ended and merged: X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13 FAITHFUL, freeze waits for the user; 4f3d8d6), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X105 (`TCoreOfParts`, statement;
+  - X118 (D1 continued) ENDED 18:48 (context limit). Light re-review: all faithful (`swarm/X118/REVIEW.md`, 7887f66).
+    The user's go (10 Dec 19:20): 665 rows frozen in X118's register (4a48d78, pushed), with the referee's two
+    recommendations: the vertex wording "13 relations, 12 distinct" at the next regeneration; E1b (C1 derivative rows
+    tied to the frozen field) in the lane that proves [fa81b4a3], before it uses them. Cluster: 32583964
+    (X118/full_check3) at 4a48d78 in `lean_X118`, 32 cores; when it ends, `cluster_out.py X118/full_check3 32583964`,
+    meaning; then merge with the cluster-built files of X118's 256 proof modules (and its data modules) copied into
+    swarm's build (option (a)). K2b and N = 0 start after it.
+    Ended and merged: X125 (K3; `CollisionFirstLayer`, `fourfold_has_transcendental_boundary_slope` proved; 87b0980; `QS.N` on 5 named gaps: CurveNoPoleI-III, NineRowsGenericFibre, no_threefold_over_position_surface), X133 (K4b; `RegularWallMoving` proved; 04c01e7; `QS.N` on 6 named gaps: CurveNoPoleI-III, NineRowsGenericFibre, fourfold_has_transcendental_boundary_slope, no_threefold_over_position_surface), X132 (K4b; `RegularBoundedCentre` proved; d462f9e; X132's `cutoffIdeal` renamed `cutIdeal` after a clash with X130's, ed19bf9; `QS.N` on 8 named gaps), X131 (K2b part two; `CurvePoleCells` proved; 9e295bd; X130's `Expr.polynomial` renamed `ratPolynomial` after a clash, f85639f; `QS.N` on 14 named gaps), X130 (K4a; `algebraicCentre_positionPole` proved, so `NoSurfaceAlgCentre`; e856889; its `ValuationCutoff` renamed `ValuationCutoffQuotient` after a name collision with X129's; `QS.N` on 15 named gaps), X129 (K4a; `logPole_normalized_rows` proved, so `NoLogPoleTX`; 947ee9c; `QS.N` on 16 named gaps), X124 (K4b; `RegularSlope`, `RegularSubwall` proved; 8 of X117's lemmas left, unchanged; 2c82212, the three Frenet modules' cluster-built files copied; `QS.N` now on 17 named gaps), X126 (K2b part one; all four proved; 9e47ceb), X128 (research; `GermPoleCells` ACCEPTED; 30bc93c; at round close its REVIEW proposes an evidence entry for [58f63063]), X127 (K4a; `GermTypeIIFirst`, `NoTransversalTX` proved; `logPole_normalized_rows` ACCEPTED; 6b7e407), X123 (H2; `cubic_rows`, `quartic_rows` proved, so `Hierarchy`, `Bridge`, `QZero` proved; b50f42a, `Hierarchy`'s cluster-built files copied), X101 (compositions), X102 (`Level2`), X104 (kinds 7, 8), X108 (kinds 10, 11; fd4a2b2), X110 (`TCoreOfParts` proved, `TCore` from its parts; 37164cf), X109 (the place lemma, all 14; referee: clause E closed, Lean = b3997828 up to listed differences; ac3c848), X111 (K4a; `PlaceLeaf`, `PlaceShiftTX`, `NoSurfaceOfLeaves` proved, five named lemmas accepted; d98b6c4), X113 (K4b; 18 named lemmas accepted; 950060a), X114 (S2; kinds 9, 13; 4f3d8d6; frozen 10 Dec with the user's go, the three readings as recommended), X115 (CA; Theorem A all proved; b4cc534), X103 (H2; two named lemmas accepted; e22ea84, H04's compiled files from the cluster), X119 (H3; all three proved; 34f4af2), X117 (K4b; 12 named lemmas accepted; be65e94), X120 (kinds 9, 13 soundness proved; 3e34bea), X112 (K3; 2 proved, 7 named lemmas; 6b8fffc), X122 (`GermCellII` proved; 45b22b6), X121 (K4a; `OneSlopeSurface` proved, three of X111's lemmas left; ef9f94b), X116 (M176-a; `GermCellII` proof ACCEPTED by its referee; b411e6e), X105 (`TCoreOfParts`, statement;
   review FAITHFUL; frozen 10 Dec with the user's go, e33842f), X107 (`TopInputs`, so `NOfInputs`).
   The watcher wakes on a launcher's exit; it does not read worktree NOTES.md, so a background task
   (`notes_watch.sh` in the session's scratchpad, lane IDs in `notes_ids.txt` there) wakes on URGENT:/MEMORY:;
   otherwise read the status lines about hourly.
-- Next from the plan when a slot frees (standing go): H3 (X103 merged: ready), K2b (after D1; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  M176-a as X116 (research on Astra; `GermCellII` is on `QS.N`'s tree since X111's merge): Opus brief writer running since 17:27 (cores 4-7, writes `swarm/X116/BRIEF.md`); then launch with `CODEX_RULES=rules/LANE.md`, cores 4-7, 3 h; a research referee (Opus, `rules/REFEREE.md`) at its end. Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
-- Cluster: no jobs (10 Dec 13:55: M173/p2_big 32445039 timed out, comparison only, OUT row 07dd79a). Reachable
+- Next when a slot frees (standing go; six slots are full with X128), after X118's merge: K2b part two (`CurvePoleCells`, `CurveNoPoleI`-`III`), N = 0 (`NineRowsGenericFibre`), X112's three D1 lemmas (`no_threefold_over_position_surface`, `lineFactor_coefficients`, `lineFactor_axis`), K2b (after D1 = X118; its brief: clause P of b3997828 has no Lean form, `CurveNoPoleI` and `CurveNoPoleIII` must supply it, X109 REVIEW);  Not in any lane table: `NineRowsGenericFibre` (N = 0, M165 n0.tex Theorem 1, C1-C8), now on `TCore`'s path; the plan's Order line says N = 0 waits for D1 (X106) and S2 (kind 9): add it as a lane after them. All on Astra today (the user).
+- At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
+  [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
+  (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
+- The user (10 Dec night): while cluster jobs run, check every 30 min that all runs as intended (session cron job
+  b138d2f9 at :07 and :37; delete it when no orchestrator job runs).
+- Cluster: 32602112 (X118/full_check5 at 4a48d78, `LEAN_NUM_THREADS=10`, 32 cores, 320 GB, 8 h): expected FAIL; it gives
+  the full list of failing acceptance proofs for X118's continuation (X134). full_check4 preempted, 24 side by side
+  hit 320 GB. timeout_measure: De passes unlimited in 14:39 at 60 GB; R3H04 needs > 55 GB. full_check3 32583964 CANCELLED 23:35 (18
+  kernel deterministic timeouts; serial because of `LEAN_NUM_THREADS=1`). When each ends:
+  `cluster_out.py`, meaning, results to the lane's INBOX. Done: X124/w30_check, w31_h04_check, frenet_build PASS (the three
+  Frenet check modules' compiled files copied into X124's worktree at 20:47; at X124's merge copy them into swarm's build
+  too; `lean_X124b` unused, remove at the end). X131/germpole_rows 32584235 PASS (its eight modules in swarm's build; a copy in the scratchpad `germpole_art/`). X133/gchecks 32585922 PASS (`MovingWallGChecks` in swarm's build; a copy in `mwg_art/`). X123/hierarchy_check 32574899 PASS at 2fc9d6b: `Hierarchy` and `Bridge`
+  proved; at X123's merge copy `QS.Proofs.Hierarchy`'s cluster-built files from `lean_X123` (10.5 GB build). Earlier:
+  M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
@@ -115,7 +123,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 
 ## Decisions of the user (standing)
 
-- At most 4 lanes at a time. Lean briefs have no brief writer; research and tooling lanes get a brief writer.
+- Codex lane prompts (`swarm/ORCH/codex_lane.sh`) say only what the lane's rules do not (the user, 10 Dec 20:40-21:05):
+  read your rules and work as they say, the Codex turn mechanics, the time limit; Lean lanes also the stop conditions
+  (their rules have none). No "context nearly used up" (lanes stopped a few minutes after Codex's first automatic
+  compaction) and no "do not move on to new questions".
+- At most 6 lanes at a time (the user, 10 Dec 19:24; was 4). Cores: blocks 0-3, 4-7, 8-11, 12-15; a fifth lane takes
+  16-19 (shared with the orchestrator's short runs), a sixth shares a block. Lean briefs have no brief writer; research and tooling lanes get a brief writer.
 - When slots are free, launch the lanes of `rounds/R20/proof_plan.md` without asking (the user, 10 Dec 14:40); new
   lanes outside the plan need the user's go.
 - Memory shares follow what is actually free (`free -m`, available), not a fixed 9 GB (the user, 10 Dec).
@@ -126,6 +139,20 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - No new certificates through the Python checkers of M152, M155: only the Lean checkers (no M172-a).
 - (T0) parked as M166-a. Weyl's lemma lane dropped. PDFs are never committed.
 - `pre-squash-swarm` (local branch, large blobs): never push; delete once the user is content.
+- Cluster-built artifacts now in swarm's build: `QS.Proofs.Hierarchy*` (from `lean_X123`, 2fc9d6b; a copy in the
+  session scratchpad `hier_art/`), `QS.Proofs.Frenet{W30,W31,H04}Check` (from `lean_X124`, 817c279; `frenet_art/`),
+  X103's `ChartRowH04Division`, X131's eight `QS.Proofs.GermPole{Early,Late}{za,zb,cb,db}` (79f51c0; `germpole_art/`),
+  X133's `QS.Proofs.MovingWallGChecks` (d99bc49; `mwg_art/`). Copying a lane worktree's whole build into swarm overwrites them with stale versions
+  (it happened at X124's merge, and at X129's for X124's light `ChartRowAlphabet`, a dependency of the Frenet checks):
+  copy lane builds with `cp -a -u --reflink=auto` (only newer files), then copy these again, rebuild the heavy
+  modules' imports with `lake build <imports>`, and confirm `lake build --no-build` of the heavy modules.
+- Cluster Lean builds: `LEAN_NUM_THREADS` bounds how many modules `lake build` compiles side by side. Never pass
+  `LEAN_NUM_THREADS=1` to a build of many modules (it made X106's and X118's full checks serial); set it to the number
+  of modules the memory allows at once (memory / peak per module, at most the cores). Use 1 only for one module.
+- Merging: lanes' checks cannot see clashes with other lanes. Before a merge, look for added files whose path swarm
+  already has (X130's `ValuationCutoff`); after it, the axioms step of `check.sh` on swarm, which imports every module,
+  finds clashing declaration names (X130/X131 `Expr.polynomial`). Rename in the lane whose modules are not
+  cluster-built.
 - Modules too large for the workstation (swarm.slice about 9.2 GB): copy the cluster-built compiled artifacts into
   the workstation's build cache (X103's ChartRowH04Division; X106's large replays) (the user, 10 Dec 17:42, option a).
 - X106: a new Astra lane (new ID) continues X106's branch with the referee's four recommendations: C1 rows 0, 3, 6

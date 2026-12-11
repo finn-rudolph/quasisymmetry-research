@@ -1,0 +1,13 @@
+rows built 0.0s {'Lin': 3, 'S': 4, 'C3': 16, 'W11': 60}
+stage 0 (Lin,S): 25 cells 0.0s
+  decided: {'excluded': 20, 'survives': 5} 0.3s
+stage 1 (C3): 11 cells 0.3s
+  decided: {'excluded': 8, 'survives': 3} 0.9s
+stage 2 (W11): 5 cells 0.9s
+  decided: {'excluded': 2, 'survives': 3} 1.1s
+
+SURVIVORS after all stages (3 pieces):
+  dim 1 {'lam': '-5/3', 'gam': '2', 'eps': '2'} p0 ['0', '2', '2'] dirs [['1', '0', '0']]
+  dim 1 {'lam': '1/3', 'gam': '2', 'eps': '2'} p0 ['0', '2', '2'] dirs [['1', '0', '0']]
+  dim 0 {'lam': '0', 'gam': '2', 'eps': '2'} p0 ['0', '2', '2'] dirs []
+wrote swarm/X116/brief/runs/z_field.json 1.2s

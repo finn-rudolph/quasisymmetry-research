@@ -1,0 +1,24 @@
+cluster_out.py copy of job 32596240 (request X118/timeout_measure), 12-11 00:46 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32596240|X118-timeout_measure|mit_preemptable|OUT_OF_MEMORY|0:125|00:15:14|08:00:00|2026-12-10T23:51:10|2026-12-11T00:06:24|0|node2500|2|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X118/timeout_measure/slurm-%j.out
+32596240.batch|batch||OUT_OF_MEMORY|0:125|00:15:14||2026-12-10T23:51:10|2026-12-11T00:06:24||node2500|2||100663772K||
+32596240.extern|extern||COMPLETED|0:0|00:15:14||2026-12-10T23:51:10|2026-12-11T00:06:24||node2500|2||||
+
+== Slurm log slurm-32596240.out (1812 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X118/timeout_measure/slurm-32596240.out
+host node2500 job 32596240 restart 0 start 2026-12-10T23:51:12-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X118/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X118 commit $(git rev-parse HEAD) (expected 4a48d78)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; for m in M152CurveIiAlt2SeriesDeAccept M152CurveIiAlt2SeriesR3H04Accept; do ( echo "=== $m (maxHeartbeats 0, not written to the build) $(date -Is)"; /usr/bin/time -v lake env lean -DmaxHeartbeats=0 QS/Proofs/$m.lean 2>&1 | grep -E "error|Elapsed|Maximum resident"; echo "exit $m ${PIPESTATUS[0]} $(date -Is)" ) > ../../out_$m.txt 2>&1 & done; wait; cat ../../out_*.txt; rm -f ../../out_*.txt
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2500: 2 CPUs are second threads of a core already in the allocation: workers beyond 2 share cores (sbatch --hint=nomultithread asks for whole cores)
+X118 commit 4a48d780ebe0b1c9c9937e1a8cfef91c834414bf (expected 4a48d78)
+=== M152CurveIiAlt2SeriesDeAccept (maxHeartbeats 0, not written to the build) 2026-12-10T23:51:44-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:39.19
+	Maximum resident set size (kbytes): 60218752
+exit M152CurveIiAlt2SeriesDeAccept 0 2026-12-11T00:06:23-05:00
+=== M152CurveIiAlt2SeriesR3H04Accept (maxHeartbeats 0, not written to the build) 2026-12-10T23:51:44-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:42.47
+	Maximum resident set size (kbytes): 54847100
+exit M152CurveIiAlt2SeriesR3H04Accept 137 2026-12-11T00:02:27-05:00
+rc=0 end 2026-12-11T00:06:23-05:00
+[2026-12-11T00:06:23.837] error: Detected 1 oom_kill event in StepId=32596240.batch. Some of the step tasks have been OOM Killed.
+

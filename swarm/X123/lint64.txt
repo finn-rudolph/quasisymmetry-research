@@ -1,0 +1,18 @@
+lean/QS/Data/HierarchyJetFourthFields.lean: 525 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 3726 distinct, 3647 >= 2^64 in 619 low-64 classes (largest 49)
+lean/QS/Data/HierarchyJetFourthMultipoles.lean: 819 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 16; 0 with valuation >= 32
+    codes: 2520 distinct, 2490 >= 2^64 in 858 low-64 classes (largest 16)
+lean/QS/Data/HierarchyJetInitial.lean: 5 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 2; 0 with valuation >= 32
+    codes: 33 distinct, 27 >= 2^64 in 2 low-64 classes (largest 17)
+lean/QS/Data/HierarchyJetSecondFields.lean: 9 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 5; 0 with valuation >= 32
+    codes: 16 distinct, 9 >= 2^64 in 5 low-64 classes (largest 5)
+lean/QS/Data/HierarchyJetSecondMultipoles.lean: 12 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 6; 0 with valuation >= 32
+    codes: 60 distinct, 52 >= 2^64 in 45 low-64 classes (largest 2)
+lean/QS/Data/HierarchyJetSecondRows.lean: 12 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 5; 0 with valuation >= 32
+    codes: 102 distinct, 96 >= 2^64 in 48 low-64 classes (largest 7)
+lean/QS/Data/HierarchyJetThirdFields.lean: 55 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 9; 0 with valuation >= 32
+    codes: 322 distinct, 296 >= 2^64 in 98 low-64 classes (largest 13)
+lean/QS/Data/HierarchyJetThirdMultipoles.lean: 108 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 11; 0 with valuation >= 32
+    codes: 678 distinct, 652 >= 2^64 in 360 low-64 classes (largest 6)
+lean/QS/Data/HierarchyJetThirdRows.lean: 200 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 12; 0 with valuation >= 32
+    codes: 1494 distinct, 1464 >= 2^64 in 381 low-64 classes (largest 27)

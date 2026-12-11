@@ -1,0 +1,4 @@
+ZA: early 835 monomials, late 902 monomials: PASS
+ZB: early 802 monomials, late 849 monomials: PASS
+CB: early 1254 monomials, late 1395 monomials: PASS
+DB: early 1254 monomials, late 1395 monomials: PASS

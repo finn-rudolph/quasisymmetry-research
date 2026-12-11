@@ -1,0 +1,22 @@
+cluster_out.py copy of job 32585922 (request X133/gchecks), 12-10 22:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32585922|X133-gchecks|mit_preemptable|COMPLETED|0:0|00:04:16|04:00:00|2026-12-10T21:52:38|2026-12-10T21:56:54|0|node1386|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X133/gchecks/slurm-%j.out
+32585922.batch|batch||COMPLETED|0:0|00:04:16||2026-12-10T21:52:38|2026-12-10T21:56:54||node1386|4||7257912K||
+32585922.extern|extern||COMPLETED|0:0|00:04:16||2026-12-10T21:52:38|2026-12-10T21:56:54||node1386|4||||
+
+== Slurm log slurm-32585922.out (1352 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X133/gchecks/slurm-32585922.out
+host node1386 job 32585922 restart 0 start 2026-12-10T21:52:44-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X133/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X133 commit $(git rev-parse HEAD) (expected d99bc49)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; export LEAN_NUM_THREADS=1; echo "=== build QS.Proofs.MovingWallGChecks $(date -Is)"; /usr/bin/time -v lake build QS.Proofs.MovingWallGChecks 2>&1 | grep -E "Maximum resident|Elapsed|error|sorry|warning:|Build completed|✖|Built QS.Proofs.MovingWall"; r=${PIPESTATUS[0]}; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X133 commit d99bc49380f735aaec14275cd7bc5fe00c0028a9 (expected d99bc49)
+=== build QS.Proofs.MovingWallGChecks 2026-12-10T21:53:26-05:00
+warning: QS/Lib/IntegerPolynomialIdentity.lean:270:15: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: QS/Lib/IntegerPolynomialIdentity.lean:285:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [3020/3021] Built QS.Proofs.MovingWallGChecks (64s)
+Build completed successfully (3021 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:23.00
+	Maximum resident set size (kbytes): 5911652
+exit build 0
+rc=0 end 2026-12-10T21:56:49-05:00
+

@@ -1,0 +1,12 @@
+Z S denominator c^0 d^0 t^0 lane terms 4 numerator terms 4 EQUAL
+Z F denominator c^1 d^1 t^1 lane terms 55 numerator terms 218 EQUAL
+Z W denominator c^2 d^2 t^2 lane terms 142 numerator terms 1370 EQUAL
+Z A denominator c^3 d^3 t^2 lane terms 902 numerator terms 14855 EQUAL
+Z B denominator c^3 d^3 t^2 lane terms 849 numerator terms 14281 EQUAL
+C F denominator c^1 d^1 t^1 lane terms 60 numerator terms 135 EQUAL
+C W denominator c^2 d^2 t^2 lane terms 198 numerator terms 707 EQUAL
+C B denominator c^3 d^3 t^2 lane terms 1395 numerator terms 6631 EQUAL
+D F denominator c^1 d^1 t^1 lane terms 60 numerator terms 135 EQUAL
+D W denominator c^2 d^2 t^2 lane terms 198 numerator terms 707 EQUAL
+D B denominator c^3 d^3 t^2 lane terms 1395 numerator terms 6631 EQUAL
+time 0.6s

@@ -1,0 +1,1 @@
+survivors 3 | Lin top {c,d} (cross-chart): 3 | other: 0

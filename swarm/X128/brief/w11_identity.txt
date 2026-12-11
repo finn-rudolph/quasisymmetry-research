@@ -1,0 +1,5 @@
+raw W11 terms 108 | W11f terms 148 | C3f 36 | DC3f 138
+alpha = 32*c*d | gamma = 0
+remainder terms 138 | remainder on C3f = 0: 0
+beta = -2*(-64*c**2*d*t + 64*c*d**2*t + 20*c*d*dl*t**2 + c - d)/t
+IDENTITY (checked exactly): raw W11 = alpha*W11f + gamma*D(C3f) + beta*C3f

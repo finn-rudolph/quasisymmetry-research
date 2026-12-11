@@ -1,0 +1,10 @@
+Proof revision a954127
+Command: swarm/sw lean X124 lean/check.sh
+Exit: 0
+Selected audit lines
+13904 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+QS.RegularBoundedCentre.proof            frozen   sorry: QS.TStar.RegularChartPoint.bounded_leading_profile, QS.TStar.RegularChartPoint.bounded_mixed_cubic, QS.TStar.RegularChartPoint.bounded_trace, QS.TStar.RegularChartPoint.bounded_transverse, QS.TStar.RegularChartPoint.flat_mixed_order, QS.TStar.RegularChartPoint.flat_radial_order
+QS.RegularSlope.proof                    frozen   proved
+QS.RegularSubwall.proof                  frozen   proved
+QS.RegularWallMoving.proof               frozen   sorry: QS.TStar.RegularChartPoint.moving_amplitude_eliminants, QS.TStar.RegularChartPoint.wall_normal_rows
+PASS

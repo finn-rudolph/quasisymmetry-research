@@ -50,7 +50,7 @@ variable {F : Type} [Field F] [Algebra ℂ F] {k : Constants ℂ}
     {δ : Derivation ℂ F F} {ν : AddValuation F (WithTop ℤ)}
 
 public theorem subwall_leading (p : RegularChartPoint k δ ν) (hx : ResidueIndep ν ![p.x])
-    (hz : ν p.z < 0) (hB : 0 < ν (spinAmplitude p)) (hrows : ∀ i, p.point (row8 k i) = 0) :
+    (hz : ν p.z < 0) (hB : 0 < ν (spinAmplitude p)) :
     let j := (polarJet p hx.singleton_val.ge hB.le).map (resMap ν)
     j.l = 2*j.x ∧ j.dl = 2*(j.k.hF-j.x^2) ∧ j.dp = j.p*(j.x-j.p) := by
   let := ((resMap ν).comp (placeConstants p.place)).toAlgebra
@@ -69,10 +69,9 @@ public theorem subwall_leading (p : RegularChartPoint k δ ν) (hx : ResidueInde
       simp only [coeff_sub,coeff_C,coeff_C_mul,coeff_X_pow,coeff_zero] at H
       norm_num at H
     · simpa only [map_sub,map_pow,map_mul,aeval_C,aeval_X,map_ofNat] using! he
-  have faces := p.residue_face_zero hz hx.singleton_val.ge hB.le hrows
+  have faces := p.residue_face_zero hz hx.singleton_val.ge hB.le
   obtain ⟨hL,hP⟩ := subwall_speed d j hB0 dx dl d2l (dc k.hF) hX0 hpiv
-    (faces .w11 (.inr (.inl rfl))) (faces .w30 (.inr (.inr (.inl rfl))))
-    (faces .w31 (Or.inl (Or.inr (Or.inl rfl))))
+    (faces .w11) (faces .w30) (faces .w31)
   have hU := congrArg d hL
   have dTwo : d (2 : ResField ν) = 0 := by simpa only [Nat.cast_ofNat] using d.map_natCast 2
   change d j.l = j.dl at dl

@@ -1,0 +1,25 @@
+chart Z, rows ['F', 'G', 'S']: 33 lines, cells v/e/f = 87/220/133, excluded 423, surviving 17  (5.2s)
+   SURVIVES vertex (b,q)=(2,2): faces [L**2*(L - P)*(L + P)/8, -3*L**2*P*(L - P)**2*(L + P)**2/128, 0]; reduced basis [L*P*w - 1, -L + P**3*w, (L - P)*(L + P)]
+   SURVIVES vertex (b,q)=(4/3,4/3): faces [L**2*(L - P)*(L + P)/24, -L**2*P*(L - P)**2*(L + P)**2/128, 0]; reduced basis [L*P*w - 1, -L + P**3*w, (L - P)*(L + P)]
+   SURVIVES vertex (b,q)=(1,0): faces [L**2*(L**2 + 1)/64, L**2*P*(L**2 + 1)*(6*L**2 + 1)/2048, 0]; reduced basis [L + w, L**2 + 1]
+   SURVIVES edge on 1b+-1q+0=0 through (7/6,7/6): faces [L**2*b*(L - P)*(L + P)*(3*b - 2)/64, -3*L**2*P*b*(L - P)**2*(L + P)**2*(3*b - 2)/1024, 0]; reduced basis [L*P*w - 1, b*(-L + P**3*w)*(3*b - 2)/3, b*(L - P)*(L + P)*(3*b - 2)/3]
+   SURVIVES edge on 1b+-1q+0=0 through (5/3,5/3): faces [L**2*b*(L - P)*(L + P)*(3*b - 2)/64, -3*L**2*P*b*(L - P)**2*(L + P)**2*(3*b - 2)/1024, 0]; reduced basis [L*P*w - 1, b*(-L + P**3*w)*(3*b - 2)/3, b*(L - P)*(L + P)*(3*b - 2)/3]
+   SURVIVES edge on 1b+-1q+0=0 through (3,3): faces [L**2*b*(L - P)*(L + P)*(3*b - 2)/64, -3*L**2*P*b*(L - P)**2*(L + P)**2*(3*b - 2)/1024, 0]; reduced basis [L*P*w - 1, b*(-L + P**3*w)*(3*b - 2)/3, b*(L - P)*(L + P)*(3*b - 2)/3]
+   SURVIVES edge on 1b+0q+-2=0 through (2,7): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES edge on 1b+0q+-1=0 through (1,5): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES edge on 2b+0q+-1=0 through (1/2,5): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES edge on 3b+0q+-2=0 through (2/3,19/3): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES edge on 5b+0q+-4=0 through (4/5,43/5): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES 2-cell at (9/4,7): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES 2-cell at (7/4,7): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES 2-cell at (9/10,5): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES 2-cell at (1/5,3): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES 2-cell at (13/24,51/16): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+   SURVIVES 2-cell at (7/10,209/60): faces [3*P**3*dl/128, P**6*dl/512, P*dl/2]; reduced basis [L*P*w - 1, dl]
+chart C, rows ['F', 'G', 'S']: 22 lines, cells v/e/f = 24/65/42, excluded 131, surviving 0  (7.3s)
+chart D, rows ['F', 'G', 'S']: 22 lines, cells v/e/f = 24/65/42, excluded 131, surviving 0  (9.1s)
+total 9.1s
+
+real	0m9.814s
+user	0m9.440s
+sys	0m0.124s

@@ -1,0 +1,12 @@
+== regenerate certificates with the lane's make_certificate.py
+certificate_Z.json byte-identical
+certificate_C.json byte-identical
+certificate_D.json byte-identical
+== unmutated copy
+PASS {'conclude': 1, 'empty': 1, 'exclude': 16, 'group comparisons': 866, 'transfer': 1}
+== mutation 1: the face on the hull of Z's first leaf doubled
+AssertionError
+== mutation 2: one strict comparison witness of the leaf 'large spin' reweighted
+AssertionError: ((2, 2, 8), [[0, '2/3'], [1, '2'], [2, '2']], [((1, 0, 0), '>'), ((0, 1, 0), '>='), ((-1, 1, 0), '>'), ((0, 1, -1), '>'), ((1, -1, 2), '>')])
+== mutation 3: source term -1/4*ti of D_u, D_v (and A) changed to -9/32*ti in field.txt and the Lean tables
+AssertionError

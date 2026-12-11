@@ -1,0 +1,1 @@
+lean/scratch/x121_type_ii_literals.json: 99 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 4; 0 with valuation >= 32

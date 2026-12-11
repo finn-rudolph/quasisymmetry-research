@@ -1,0 +1,26 @@
+rows built 3.7s {'S': 4, 'g:c': 4, 'g:d': 4, 'C3': 34, 'W11': 200, 'P+1': 1772, 'P-1': 1688}
+stage 0 (S,g:c,g:d): 49 cells 3.8s
+  decided: {'excluded': 21, 'survives on sub-pieces': 3, 'survives': 25} 6.8s
+stage 1 (C3): 52 cells 7.1s
+  decided: {'excluded': 26, 'survives': 25, 'survives on sub-pieces': 1} 12.9s
+stage 2 (W11): 38 cells 13.2s
+  decided: {'survives': 25, 'survives on sub-pieces': 2, 'excluded': 11} 17.8s
+stage 3 (P+1): 27 cells 21.3s
+  decided: {'survives': 23, 'excluded': 3, 'survives (nonlinear exponent locus)': 1} 24.0s
+stage 4 (P-1): 24 cells 26.8s
+  decided: {'survives': 12, 'excluded': 12} 30.5s
+
+SURVIVORS after all stages (12 pieces):
+  dim 1 {'m': '0', 'lam': '1', 'w': '-35'} p0 ['0', '1', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '0', 'lam': '1', 'w': '0'} p0 ['0', '1', '0'] dirs []
+  dim 1 {'m': '-1', 'lam': '1', 'w': '-36'} p0 ['-1', '1', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '-1', 'lam': '1', 'w': '0'} p0 ['-1', '1', '0'] dirs []
+  dim 1 {'m': '0', 'lam': '0', 'w': '-27'} p0 ['0', '0', '0'] dirs [['0', '0', '1']]
+  dim 1 {'m': '0', 'lam': '0', 'w': '-21/11'} p0 ['0', '0', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '0', 'lam': '0', 'w': '-2'} p0 ['0', '0', '-2'] dirs []
+  dim 0 {'m': '0', 'lam': '0', 'w': '1'} p0 ['0', '0', '1'] dirs []
+  dim 0 {'m': '0', 'lam': '0', 'w': '0'} p0 ['0', '0', '0'] dirs []
+  dim 1 {'m': '1', 'lam': '1', 'w': '-35'} p0 ['1', '1', '0'] dirs [['0', '0', '1']]
+  dim 0 {'m': '1', 'lam': '1', 'w': '0'} p0 ['1', '1', '0'] dirs []
+  dim 0 {'m': '1', 'lam': '1', 'w': '1'} p0 ['1', '1', '1'] dirs []
+wrote swarm/X128/brief/runs/A_frozenpol.json 30.6s

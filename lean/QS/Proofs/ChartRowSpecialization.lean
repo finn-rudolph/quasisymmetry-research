@@ -29,23 +29,27 @@ def shift : Fin 4 → ℕ := ![7108743963977511794142723026332000607606455890087
   102141426429782143147419125588875587677713813564559376,
   101393137591468720853298838954524850771649976102555664,7482888383134222941202866343507369060638374621089808]
 
-private theorem transfer (x : ℕ → ℂ) (hr : ∀ j, eval x (rel j) = 0) (j : Fin 4) :
+theorem transfer {F : Type} [CommRing F] (x : ℕ → F) (hr : ∀ j, eval x (rel j) = 0) (j : Fin 4) :
     1048576 * mono x 5986310706507378352962293074805895248510699698135072 *
-      eval (fun i => x (23+i)) (rawTarget j) = (scale j : ℂ) * mono x (shift j) * eval x (target j) := by
+      eval (fun i => x (23+i)) (rawTarget j) = (scale j : F) * mono x (shift j) * eval x (target j) := by
   fin_cases j
-  · exact H03Transfer x hr
-  · exact W12Transfer x hr
-  · exact W21Transfer x hr
-  · exact H04Transfer x hr
+  · change 1048576 * _ * eval _ JetRows.H03 = ((65536 : ℕ) : F) * mono x 7108743963977511794142723026332000607606455890087952 * eval x A1.X0
+    simpa only [Int.cast_ofNat,Nat.cast_ofNat] using division_sound x hr H03DivisionCheck
+  · change 1048576 * _ * eval _ JetRows.W12 = ((8192 : ℕ) : F) * mono x 102141426429782143147419125588875587677713813564559376 * eval x A1.X1
+    simpa only [Int.cast_ofNat,Nat.cast_ofNat] using division_sound x hr W12DivisionCheck
+  · change 1048576 * _ * eval _ JetRows.W21 = ((8192 : ℕ) : F) * mono x 101393137591468720853298838954524850771649976102555664 * eval x X2
+    simpa only [Int.cast_ofNat,Nat.cast_ofNat] using division_sound x hr W21DivisionCheck
+  · change 1048576 * _ * eval _ JetRows.H04 = ((1024 : ℕ) : F) * mono x 7482888383134222941202866343507369060638374621089808 * eval x A1.X3
+    simpa only [Int.cast_ofNat,Nat.cast_ofNat] using division_sound x hr H04DivisionCheck
 
-private theorem table (j : Fin 4) : checkTable x91Alph 1052688 1 (rowTable j) (target j) = true := by
+theorem table (j : Fin 4) : checkTable x91Alph 1052688 1 (rowTable j) (target j) = true := by
   fin_cases j
   · exact H03Table
   · exact W12Table
   · exact W21Table
   · exact H04Table
 
-private theorem target_bound (j : Fin 4) : (target j).all (fun t => t.2 < 256^21) = true := by
+theorem target_bound (j : Fin 4) : (target j).all (fun t => t.2 < 256^21) = true := by
   fin_cases j <;> decide +kernel
 
 private theorem scale_ne (j : Fin 4) : scale j ≠ 0 := by fin_cases j <;> decide +kernel

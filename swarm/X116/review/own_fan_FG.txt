@@ -1,0 +1,14 @@
+chart Z, rows ['F', 'G']: 32 lines, cells v/e/f = 87/220/133, excluded 434, surviving 6  (4.6s)
+   SURVIVES vertex (b,q)=(2,2): faces [L**2*(L - P)*(L + P)/8, -3*L**2*P*(L - P)**2*(L + P)**2/128]; reduced basis [L*P*dl*w - 1, -L + P**3*dl*w, (L - P)*(L + P)]
+   SURVIVES vertex (b,q)=(4/3,4/3): faces [L**2*(L - P)*(L + P)/24, -L**2*P*(L - P)**2*(L + P)**2/128]; reduced basis [L*P*dl*w - 1, -L + P**3*dl*w, (L - P)*(L + P)]
+   SURVIVES vertex (b,q)=(1,0): faces [L**2*(L**2 + 1)/64, L**2*P*(L**2 + 1)*(6*L**2 + 1)/2048]; reduced basis [L + dl*w, L**2 + 1]
+   SURVIVES edge on 1b+-1q+0=0 through (7/6,7/6): faces [L**2*b*(L - P)*(L + P)*(3*b - 2)/64, -3*L**2*P*b*(L - P)**2*(L + P)**2*(3*b - 2)/1024]; reduced basis [L*P*dl*w - 1, b*(-L + P**3*dl*w)*(3*b - 2)/3, b*(L - P)*(L + P)*(3*b - 2)/3]
+   SURVIVES edge on 1b+-1q+0=0 through (5/3,5/3): faces [L**2*b*(L - P)*(L + P)*(3*b - 2)/64, -3*L**2*P*b*(L - P)**2*(L + P)**2*(3*b - 2)/1024]; reduced basis [L*P*dl*w - 1, b*(-L + P**3*dl*w)*(3*b - 2)/3, b*(L - P)*(L + P)*(3*b - 2)/3]
+   SURVIVES edge on 1b+-1q+0=0 through (3,3): faces [L**2*b*(L - P)*(L + P)*(3*b - 2)/64, -3*L**2*P*b*(L - P)**2*(L + P)**2*(3*b - 2)/1024]; reduced basis [L*P*dl*w - 1, b*(-L + P**3*dl*w)*(3*b - 2)/3, b*(L - P)*(L + P)*(3*b - 2)/3]
+chart C, rows ['F', 'G']: 22 lines, cells v/e/f = 24/65/42, excluded 131, surviving 0  (6.6s)
+chart D, rows ['F', 'G']: 22 lines, cells v/e/f = 24/65/42, excluded 131, surviving 0  (8.7s)
+total 8.7s
+
+real	0m9.309s
+user	0m8.977s
+sys	0m0.097s

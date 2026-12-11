@@ -1,0 +1,27 @@
+Frozen GermCellII hash and all seven field components agree. Clearing factors t*c*d and (t*c*d)^2.
+C affine groups {'F': 23, 'G': 85}
+  small                       exclude   b
+  quadrupole tie              exclude   2*b*(b + 1)*(b + 2)
+  large quadrupole            exclude   (b + q)*(2*b + q - 2)
+D affine groups {'F': 23, 'G': 85}
+  small                       exclude   b
+  quadrupole tie              exclude   2*b*(b + 1)*(b + 2)
+  large quadrupole            exclude   (b + q)*(2*b + q - 2)
+Z affine groups {'F': 24, 'G': 104, 'S': 3}
+  small                       exclude   b
+  cell ii                     conclude  L**2 + 1
+  polar spin below the tie    exclude   q*(q + 2)*(q + 3)
+  large ell                   exclude   b*(3*b - 2)
+  small                       exclude   b
+  double tie                  exclude   12
+  transfer                    transfer  (L - P)*(L + P)
+  small                       exclude   b
+  unit spin exponent          exclude   3*(b + 3)
+  large spin                  exclude   q*(b + 2*q - 2)
+  slope tie                   exclude   1
+  slope strict                exclude   1
+PASS {'conclude': 1, 'empty': 1, 'exclude': 16, 'group comparisons': 866, 'transfer': 1}
+
+real	0m0.783s
+user	0m0.674s
+sys	0m0.053s
