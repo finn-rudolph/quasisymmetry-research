@@ -1,10 +1,7 @@
 module
 
 public import QS.Lib.NineRowsGenericFibreRank
-public import QS.Data.NZeroC3Full135
-public import QS.Data.NZeroC3Full123
-public import QS.Data.NZeroC3Hyper135
-public import QS.Data.NZeroC3Hyper123
+public import QS.Lib.NineRowsGenericFibreDirections
 import QS.Proofs.NZeroC3D135N560Accept
 import QS.Proofs.NZeroC3D123N560Accept
 import QS.Proofs.NZeroC3D135N161Accept
@@ -18,19 +15,6 @@ spaces at both directions, in every characteristic-zero quotient algebra. -/
 public section
 namespace QS.NineRowsGenericFibreProof
 open Cert Data.C3
-
-inductive Direction
-  | d135
-  | d123
-  deriving DecidableEq
-
-@[expose] noncomputable def Direction.full : Direction → List (ℕ × CPoly)
-  | .d135 => full135
-  | .d123 => full123
-
-@[expose] noncomputable def Direction.hyper : Direction → List (ℕ × CPoly)
-  | .d135 => hyper135
-  | .d123 => hyper123
 
 private theorem full_pos : ∀ w ∈ ([1,1,1,2,1] : List ℕ), 0 < w := by simp
 private theorem hyper_pos : ∀ w ∈ ([1,1,2,1] : List ℕ), 0 < w := by simp
