@@ -12,7 +12,7 @@ namespace QS.TStar
 
 variable {F : Type} [Field F] {ν : AddValuation F (WithTop ℤ)}
 
-def cutoffIdeal (ν : AddValuation F (WithTop ℤ)) (v : WithTop ℤ) : Ideal (valRing ν) where
+def cutIdeal (ν : AddValuation F (WithTop ℤ)) (v : WithTop ℤ) : Ideal (valRing ν) where
   carrier := {x | v ≤ ν (x : F)}
   zero_mem' := by simp
   add_mem' := fun ha hb => ν.map_le_add ha hb
@@ -23,7 +23,7 @@ def cutoffIdeal (ν : AddValuation F (WithTop ℤ)) (v : WithTop ℤ) : Ideal (v
     exact ha.trans (le_add_of_nonneg_left ((mem_valRing _ _).mp c.2))
 
 noncomputable abbrev cutMap (ν : AddValuation F (WithTop ℤ)) (v : WithTop ℤ) :=
-  Ideal.Quotient.mk (cutoffIdeal ν v)
+  Ideal.Quotient.mk (cutIdeal ν v)
 
 theorem cut_zero_iff (v : WithTop ℤ) (f : valRing ν) : cutMap ν v f = 0 ↔ v ≤ ν (f : F) :=
   Ideal.Quotient.eq_zero_iff_mem
