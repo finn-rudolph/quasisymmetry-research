@@ -191,7 +191,7 @@ The route is yours.
 - Worktree: `~/Code/mhd_wt/X128` (branch X128).
 - Cores: 12-15, shared with X123, whose heavy checks run on the cluster.
 - Memory: 3 GB.
-- Time limit: 3 h. The orchestrator adds the start time at launch.
+- Time limit: 3 h from the start, 10 Dec 20:06.
 - The lane has the cluster (`rules/LANE.md`, Cluster). The first test needed seconds per run.
 - Write only in `swarm/X128/`. Import or copy other lanes' code; never edit it.
 - No Lean files. `brief/germ_bridge.lean` is the brief writer's test; it stays out of `lean/QS/`.
