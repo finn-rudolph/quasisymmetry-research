@@ -1,0 +1,26 @@
+cluster_out.py copy of job 32632556 (request X136/finite), 12-11 10:51 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32632556|X136-finite|mit_preemptable|COMPLETED|0:0|00:02:09|01:00:00|2026-12-11T09:31:05|2026-12-11T09:33:14|1|node2311|16|160G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X136/finite/slurm-%j.out
+32632556.batch|batch||COMPLETED|0:0|00:02:09||2026-12-11T09:31:05|2026-12-11T09:33:14||node2311|16||7306356K||
+32632556.extern|extern||COMPLETED|0:0|00:02:09||2026-12-11T09:31:05|2026-12-11T09:33:14||node2311|16||||
+
+== Slurm log slurm-32632556.out (1913 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X136/finite/slurm-32632556.out
+host node2311 job 32632556 restart 1 start 2026-12-11T09:31:09-05:00 checkout cab78b840: cd ~/orcd/scratch/orch/lean_X136/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X136 commit $(git rev-parse HEAD) (expected 34ae93d)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; lake build --no-build QS.Proofs.M152CurveIiAlt2SeriesDeAccept QS.Proofs.M152ElimRVY45Accept QS.Proofs.EightRowsAreFour QS.Proofs.PlaceCurve >/dev/null || { echo "BASE_NOT_UP_TO_DATE (the hard-linked cache must not be rebuilt)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v lake build QS.Proofs.CurveNoPoleIIFinite > ../../out/X136/finite/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✔|✖)" ../../out/X136/finite/build_$SLURM_JOB_ID.log | cut -c1-160 | head -80; grep -E "^error" ../../out/X136/finite/build_$SLURM_JOB_ID.log | head -20 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X136/finite/build_$SLURM_JOB_ID.log; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+X136 commit 34ae93d062ccdd7574ab4dba9d2650a38892c448 (expected 34ae93d)
+✔ [8206/8251] Built QS.Proofs.CurveNoPoleIIReplaySeedDa (27s)
+✔ [8342/8357] Built QS.Proofs.CurveNoPoleIIReplaySeedDv (29s)
+✔ [8344/8357] Built QS.Proofs.CurveNoPoleIIReplaySeedDe (32s)
+✔ [8346/8357] Built QS.Proofs.CurveNoPoleIIReplaySeedR0 (33s)
+✔ [8348/8357] Built QS.Proofs.CurveNoPoleIIReplaySeedR2 (34s)
+✔ [8350/8357] Built QS.Proofs.CurveNoPoleIIReplaySeedR1 (35s)
+✔ [8352/8357] Built QS.Proofs.CurveNoPoleIIReplaySeedR5 (45s)
+✔ [8354/8357] Built QS.Proofs.CurveNoPoleIIResultRVY45 (54s)
+✔ [8356/8357] Built QS.Proofs.CurveNoPoleIIFinite (9.5s)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:19.50
+	Maximum resident set size (kbytes): 4051652
+exit build 0
+rc=0 end 2026-12-11T09:33:14-05:00
+

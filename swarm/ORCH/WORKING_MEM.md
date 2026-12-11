@@ -111,7 +111,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: 32632556 (X136/finite at 34ae93d in `lean_X136`). Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
+- Cluster: none running. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
   `CurveNoPoleIIICheck*` modules' lib and ir files into X137's worktree, write X137's INBOX). Lane cluster worktrees:
   `git worktree add --detach ../lean_<ID> <commit>`, packages linked, `.lake/config` copied, the build a hard-linked
   copy `cp -al ../../lean_X134f/lean/.lake/build` (24 s, no new files for the file-count limit); a job first checks
