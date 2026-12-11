@@ -1,0 +1,2 @@
+lean/QS/Data/LogPoleWords.lean: 350 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 25; 0 with valuation >= 32
+    codes: 441 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
