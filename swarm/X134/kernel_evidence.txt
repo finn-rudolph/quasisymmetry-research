@@ -116,3 +116,12 @@ sources matched the tested sources token-for-token (comments and whitespace igno
   'QS.M155Alt3FiniteSeriesR0XiAccept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 Reproduce with cluster/small_alt3.py R0Xi. The main project still uses its shared
 prefix table, so there is no change to the active corrected canonical checkout.
+
+Direct #print axioms on the 178 Lake-current public roots completed in 17.14 s
+at 1,194,540 KiB: 22 used no axioms, 47 only propext, five propext and Quot.sound,
+and 104 propext, Classical.choice and Quot.sound. The ledger gives each result.
+The two isolated Alt3 proofs add two more standard-only axiom reports. All 71 W11
+and 147 R0Xi generated source files from the committed local reproducer match
+their kernel-checked counterparts after removing comments and whitespace. The
+final W11 factor/assembly replay using the exact reproducer's first two partial
+products passed with the same three axioms (warm replay: 133.42 s, 3,501,696 KiB).
