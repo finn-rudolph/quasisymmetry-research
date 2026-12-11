@@ -139,13 +139,13 @@ def write_semantics(data):
         exps=[cf.digit(m,i) for i in range(23)]
         n=max((j+1 for j,e in enumerate(exps) if e),default=0)
         value=' * '.join(f'x {j}'+(f' ^ {e}' if e>1 else '') for j,e in enumerate(exps) if e) or '1'
-        monodefs.append(f'theorem mon{m} (x : ℕ → ℂ) : mono x {m} = {value} := by\n'
+        monodefs.append(f'theorem mon{m} {{F : Type}} [CommMonoid F] (x : ℕ → F) : mono x {m} = {value} := by\n'
                         f'  rw [mono_eq_prod_of_lt x (N := {n}) (by decide +kernel)]\n'
                         '  norm_num [Finset.prod_range_succ, digit] <;> ring')
     literal_file('ChartRowMonomials',monodefs,['QS.Proofs.ChartRowAlphabet'],True)
     body=[]
     for j,(den,off,ts,num) in enumerate(data):
-        v='(v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)'
+        v='{F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)'
         hl='(ht : v 0 ≠ 0) (hK : K ≠ 0)' if j in (2,3,6) or (j>=20 and j%2) else ''
         hp=''
         if j>=20:
@@ -154,7 +154,7 @@ def write_semantics(data):
             name=('s' if j%2 else 'r')+str(n)
             if n==0: hp=f'(hp : J {flag} 0 = 1)'
             else:
-                hp=f'(hp : eval v ChartJet.{name} = (ChartJet.{name}Den : ℂ) * mono v ChartJet.B^{n-1} * J {flag} {n})'
+                hp=f'(hp : eval v ChartJet.{name} = (ChartJet.{name}Den : F) * mono v ChartJet.B^{n-1} * J {flag} {n})'
         s=[f'theorem valid{j} {v} {hl} {hp} :\n    eval (ambient v K I J) rel{j} = 0 := by',
            '  let x := ambient v K I J',
            f'  have e := eval_rel x {j} {off} {den} {num} (by decide +kernel)',
@@ -177,7 +177,7 @@ def write_semantics(data):
             s.append('  norm_num [x,ambient,rawAt]')
         s[-1]+=' <;> '+('field_simp [ht,hK] <;> ring' if hl else 'ring')
         body.append('\n'.join(s))
-    params='(k : TStar.Constants ℂ) (φ : TStar.ChartRing →ₐ[ℂ] ℂ) (K I : ℂ)'
+    params='(k : TStar.Constants ℂ) {F : Type} [Field F] [Algebra ℂ F] (φ : TStar.ChartRing →ₐ[ℂ] F) (K I : F)'
     theorem=[f'theorem relations_at {params}\n    (ht : φ (chartVal k 0) ≠ 0) (hK : K ≠ 0) (j : ℕ) :',
              '    eval (ambient (fun i => φ (chartVal k i)) K I (fun b n => φ (ChartRows.ringJet k b n))) (rel j) = 0 := by',
              '  match j with']

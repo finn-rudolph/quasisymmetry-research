@@ -10,7 +10,7 @@ namespace QS.Cert.ChartRowCert
 
 noncomputable section
 
-theorem valid0 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid0 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel0 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 0 0 1 [(Int.ofNat (nat_lit 1), nat_lit 95780971304118053647396689196894323976171195136475136)] (by decide +kernel)
@@ -20,7 +20,7 @@ theorem valid0 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon95780971304118053647396689196894323976171195136475136]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid1 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid1 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel1 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 1 0 1 [(Int.ofNat (nat_lit 1), nat_lit 374144419156711147060143317175368453031918731001856)] (by decide +kernel)
@@ -30,7 +30,7 @@ theorem valid1 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon374144419156711147060143317175368453031918731001856]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid2 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0)  :
+theorem valid2 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0)  :
     eval (ambient v K I J) rel2 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 2 374144419156711147060143317175368453031918731001857 1 [(Int.ofNat (nat_lit 1), nat_lit 0)] (by decide +kernel)
@@ -40,7 +40,7 @@ theorem valid2 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 
   simp only [mon0, mon374144419156711147060143317175368453031918731001857]
   norm_num [x,ambient,rawAt] <;> field_simp [ht,hK] <;> ring
 
-theorem valid3 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0)  :
+theorem valid3 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0)  :
     eval (ambient v K I J) rel3 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 3 374144419156711147060143317175368453031918731001856 1 [(Int.ofNat (nat_lit 1), nat_lit 0)] (by decide +kernel)
@@ -50,7 +50,7 @@ theorem valid3 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 
   simp only [mon0, mon374144419156711147060143317175368453031918731001856]
   norm_num [x,ambient,rawAt] <;> field_simp [ht,hK] <;> ring
 
-theorem valid4 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid4 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel4 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 4 0 1 [(Int.ofNat (nat_lit 1), nat_lit 374144419156711147060143317175368453031918731001857)] (by decide +kernel)
@@ -60,7 +60,7 @@ theorem valid4 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon374144419156711147060143317175368453031918731001857]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid5 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid5 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel5 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 5 0 1 [(Int.ofNat (nat_lit 1), nat_lit 374144419156711147060143317175368453031918747779072)] (by decide +kernel)
@@ -70,7 +70,7 @@ theorem valid5 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon374144419156711147060143317175368453031918747779072]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid6 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0)  :
+theorem valid6 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0)  :
     eval (ambient v K I J) rel6 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 6 374144419156711147060143317175368453031918731001857 1 [(Int.ofNat (nat_lit 1), nat_lit 16777216),
@@ -81,7 +81,7 @@ theorem valid6 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 
   simp only [mon16777216, mon72057594037927937, mon374144419156711147060143317175368453031918731001857]
   norm_num [x,ambient,rawAt] <;> field_simp [ht,hK] <;> ring
 
-theorem valid7 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid7 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel7 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 7 0 1 [(Int.ofNat (nat_lit 1), nat_lit 18446744073709551616)] (by decide +kernel)
@@ -91,7 +91,7 @@ theorem valid7 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon18446744073709551616]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid8 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid8 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel8 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 8 0 1 [(Int.ofNat (nat_lit 1), nat_lit 4722366482869645213696)] (by decide +kernel)
@@ -101,7 +101,7 @@ theorem valid8 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon4722366482869645213696]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid9 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid9 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel9 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 9 0 1 [(Int.ofNat (nat_lit 1), nat_lit 1208925819614629174706176)] (by decide +kernel)
@@ -111,7 +111,7 @@ theorem valid9 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon1208925819614629174706176]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid10 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid10 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel10 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 10 0 1 [(Int.ofNat (nat_lit 1), nat_lit 309485009821345068724781056)] (by decide +kernel)
@@ -121,7 +121,7 @@ theorem valid10 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon309485009821345068724781056]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid11 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid11 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel11 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 11 0 1 [(Int.ofNat (nat_lit 1), nat_lit 79228162514264337593543950336)] (by decide +kernel)
@@ -131,7 +131,7 @@ theorem valid11 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon79228162514264337593543950336]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid12 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid12 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel12 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 12 0 1 [(Int.ofNat (nat_lit 1), nat_lit 20282409603651670423947251286016)] (by decide +kernel)
@@ -141,7 +141,7 @@ theorem valid12 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon20282409603651670423947251286016]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid13 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid13 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel13 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 13 0 1 [(Int.ofNat (nat_lit 1), nat_lit 5192296858534827628530496329220096)] (by decide +kernel)
@@ -151,7 +151,7 @@ theorem valid13 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon5192296858534827628530496329220096]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid14 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid14 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel14 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 14 0 1 [(Int.ofNat (nat_lit 1), nat_lit 1329227995784915872903807060280344576)] (by decide +kernel)
@@ -161,7 +161,7 @@ theorem valid14 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon1329227995784915872903807060280344576]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid15 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid15 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel15 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 15 0 1 [(Int.ofNat (nat_lit 1), nat_lit 340282366920938463463374607431768211456)] (by decide +kernel)
@@ -171,7 +171,7 @@ theorem valid15 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon340282366920938463463374607431768211456]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid16 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid16 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel16 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 16 0 1 [(Int.ofNat (nat_lit 1), nat_lit 87112285931760246646623899502532662132736)] (by decide +kernel)
@@ -181,7 +181,7 @@ theorem valid16 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon87112285931760246646623899502532662132736]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid17 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid17 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel17 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 17 0 1 [(Int.ofNat (nat_lit 1), nat_lit 22300745198530623141535718272648361505980416)] (by decide +kernel)
@@ -191,7 +191,7 @@ theorem valid17 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon22300745198530623141535718272648361505980416]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid18 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid18 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel18 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 18 0 1 [(Int.ofNat (nat_lit 1), nat_lit 5708990770823839524233143877797980545530986496)] (by decide +kernel)
@@ -201,7 +201,7 @@ theorem valid18 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon5708990770823839524233143877797980545530986496]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid19 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
+theorem valid19 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)   :
     eval (ambient v K I J) rel19 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 19 0 1 [(Int.ofNat (nat_lit 1), nat_lit 1461501637330902918203684832716283019655932542976)] (by decide +kernel)
@@ -211,7 +211,7 @@ theorem valid19 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)   :
   simp only [mon0, mon1461501637330902918203684832716283019655932542976]
   norm_num [x,ambient,rawAt] <;> ring
 
-theorem valid20 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : J false 0 = 1) :
+theorem valid20 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)  (hp : J false 0 = 1) :
     eval (ambient v K I J) rel20 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 20 0 1 [(Int.ofNat (nat_lit 1), nat_lit 748288838313422294120286634350736906063837462003969)] (by decide +kernel)
@@ -221,7 +221,7 @@ theorem valid20 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : 
   simp only [mon0, mon748288838313422294120286634350736906063837462003969]
   norm_num [x,ambient,rawAt,hp] <;> ring
 
-theorem valid21 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : J true 0 = 1) :
+theorem valid21 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : J true 0 = 1) :
     eval (ambient v K I J) rel21 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 21 748288838313422294120286634350736906063837462003713 1 [(Int.ofNat (nat_lit 1), nat_lit 65536)] (by decide +kernel)
@@ -231,7 +231,7 @@ theorem valid21 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v
   simp only [mon65536, mon748288838313422294120286634350736906063837462003713]
   norm_num [x,ambient,rawAt,hp] <;> field_simp [ht,hK] <;> ring
 
-theorem valid22 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : eval v ChartJet.r1 = (ChartJet.r1Den : ℂ) * mono v ChartJet.B^0 * J false 1) :
+theorem valid22 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)  (hp : eval v ChartJet.r1 = (ChartJet.r1Den : F) * mono v ChartJet.B^0 * J false 1) :
     eval (ambient v K I J) rel22 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 22 0 1 (shiftP 1 748288838313422294120286634350736906063837462003969 ChartJet.r1) (by decide +kernel)
@@ -242,7 +242,7 @@ theorem valid22 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : 
   simp only [mon0, mon748288838313422294120286634350736906063837462003969]
   norm_num [x,ambient,rawAt,ChartJet.r1Den] <;> ring
 
-theorem valid23 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s1 = (ChartJet.s1Den : ℂ) * mono v ChartJet.B^0 * J true 1) :
+theorem valid23 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s1 = (ChartJet.s1Den : F) * mono v ChartJet.B^0 * J true 1) :
     eval (ambient v K I J) rel23 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 23 748288838313422294120286634350736906063837462003713 1 (shiftP 1 65536 ChartJet.s1) (by decide +kernel)
@@ -253,7 +253,7 @@ theorem valid23 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v
   simp only [mon65536, mon748288838313422294120286634350736906063837462003713]
   norm_num [x,ambient,rawAt,ChartJet.s1Den] <;> field_simp [ht,hK] <;> ring
 
-theorem valid24 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : eval v ChartJet.r2 = (ChartJet.r2Den : ℂ) * mono v ChartJet.B^1 * J false 2) :
+theorem valid24 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)  (hp : eval v ChartJet.r2 = (ChartJet.r2Den : F) * mono v ChartJet.B^1 * J false 2) :
     eval (ambient v K I J) rel24 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 24 263172 32 (shiftP 1 748288838313422294120286634350736906063837462003969 ChartJet.r2) (by decide +kernel)
@@ -264,7 +264,7 @@ theorem valid24 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : 
   simp only [mon263172, mon748288838313422294120286634350736906063837462003969]
   norm_num [x,ambient,rawAt,ChartJet.r2Den] <;> ring
 
-theorem valid25 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s2 = (ChartJet.s2Den : ℂ) * mono v ChartJet.B^1 * J true 2) :
+theorem valid25 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s2 = (ChartJet.s2Den : F) * mono v ChartJet.B^1 * J true 2) :
     eval (ambient v K I J) rel25 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 25 748288838313422294120286634350736906063837462266885 32 (shiftP 1 65536 ChartJet.s2) (by decide +kernel)
@@ -275,7 +275,7 @@ theorem valid25 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v
   simp only [mon65536, mon748288838313422294120286634350736906063837462266885]
   norm_num [x,ambient,rawAt,ChartJet.s2Den] <;> field_simp [ht,hK] <;> ring
 
-theorem valid26 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : eval v ChartJet.r3 = (ChartJet.r3Den : ℂ) * mono v ChartJet.B^2 * J false 3) :
+theorem valid26 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)  (hp : eval v ChartJet.r3 = (ChartJet.r3Den : F) * mono v ChartJet.B^2 * J false 3) :
     eval (ambient v K I J) rel26 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 26 526344 256 (shiftP 1 748288838313422294120286634350736906063837462003969 ChartJet.r3) (by decide +kernel)
@@ -286,7 +286,7 @@ theorem valid26 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : 
   simp only [mon526344, mon748288838313422294120286634350736906063837462003969]
   norm_num [x,ambient,rawAt,ChartJet.r3Den] <;> ring
 
-theorem valid27 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s3 = (ChartJet.s3Den : ℂ) * mono v ChartJet.B^2 * J true 3) :
+theorem valid27 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s3 = (ChartJet.s3Den : F) * mono v ChartJet.B^2 * J true 3) :
     eval (ambient v K I J) rel27 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 27 748288838313422294120286634350736906063837462530057 256 (shiftP 1 65536 ChartJet.s3) (by decide +kernel)
@@ -297,7 +297,7 @@ theorem valid27 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v
   simp only [mon65536, mon748288838313422294120286634350736906063837462530057]
   norm_num [x,ambient,rawAt,ChartJet.s3Den] <;> field_simp [ht,hK] <;> ring
 
-theorem valid28 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : eval v ChartJet.r4 = (ChartJet.r4Den : ℂ) * mono v ChartJet.B^3 * J false 4) :
+theorem valid28 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)  (hp : eval v ChartJet.r4 = (ChartJet.r4Den : F) * mono v ChartJet.B^3 * J false 4) :
     eval (ambient v K I J) rel28 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 28 789516 2048 (shiftP 1 748288838313422294120286634350736906063837462003969 ChartJet.r4) (by decide +kernel)
@@ -308,7 +308,7 @@ theorem valid28 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : 
   simp only [mon789516, mon748288838313422294120286634350736906063837462003969]
   norm_num [x,ambient,rawAt,ChartJet.r4Den] <;> ring
 
-theorem valid29 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s4 = (ChartJet.s4Den : ℂ) * mono v ChartJet.B^3 * J true 4) :
+theorem valid29 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s4 = (ChartJet.s4Den : F) * mono v ChartJet.B^3 * J true 4) :
     eval (ambient v K I J) rel29 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 29 748288838313422294120286634350736906063837462793229 2048 (shiftP 1 65536 ChartJet.s4) (by decide +kernel)
@@ -319,7 +319,7 @@ theorem valid29 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v
   simp only [mon65536, mon748288838313422294120286634350736906063837462793229]
   norm_num [x,ambient,rawAt,ChartJet.s4Den] <;> field_simp [ht,hK] <;> ring
 
-theorem valid30 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : eval v ChartJet.r5 = (ChartJet.r5Den : ℂ) * mono v ChartJet.B^4 * J false 5) :
+theorem valid30 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)  (hp : eval v ChartJet.r5 = (ChartJet.r5Den : F) * mono v ChartJet.B^4 * J false 5) :
     eval (ambient v K I J) rel30 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 30 1052688 16384 (shiftP 1 748288838313422294120286634350736906063837462003969 ChartJet.r5) (by decide +kernel)
@@ -330,7 +330,7 @@ theorem valid30 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : 
   simp only [mon1052688, mon748288838313422294120286634350736906063837462003969]
   norm_num [x,ambient,rawAt,ChartJet.r5Den] <;> ring
 
-theorem valid31 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s5 = (ChartJet.s5Den : ℂ) * mono v ChartJet.B^4 * J true 5) :
+theorem valid31 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F) (ht : v 0 ≠ 0) (hK : K ≠ 0) (hp : eval v ChartJet.s5 = (ChartJet.s5Den : F) * mono v ChartJet.B^4 * J true 5) :
     eval (ambient v K I J) rel31 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 31 748288838313422294120286634350736906063837463056401 16384 (shiftP 1 65536 ChartJet.s5) (by decide +kernel)
@@ -341,7 +341,7 @@ theorem valid31 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ) (ht : v
   simp only [mon65536, mon748288838313422294120286634350736906063837463056401]
   norm_num [x,ambient,rawAt,ChartJet.s5Den] <;> field_simp [ht,hK] <;> ring
 
-theorem valid32 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : eval v ChartJet.r6 = (ChartJet.r6Den : ℂ) * mono v ChartJet.B^5 * J false 6) :
+theorem valid32 {F : Type} [Field F] (v : ℕ → F) (K I : F) (J : Bool → ℕ → F)  (hp : eval v ChartJet.r6 = (ChartJet.r6Den : F) * mono v ChartJet.B^5 * J false 6) :
     eval (ambient v K I J) rel32 = 0 := by
   let x := ambient v K I J
   have e := eval_rel x 32 1315860 131072 (shiftP 1 748288838313422294120286634350736906063837462003969 ChartJet.r6) (by decide +kernel)
@@ -352,7 +352,7 @@ theorem valid32 (v : ℕ → ℂ) (K I : ℂ) (J : Bool → ℕ → ℂ)  (hp : 
   simp only [mon1315860, mon748288838313422294120286634350736906063837462003969]
   norm_num [x,ambient,rawAt,ChartJet.r6Den] <;> ring
 
-theorem relations_at (k : TStar.Constants ℂ) (φ : TStar.ChartRing →ₐ[ℂ] ℂ) (K I : ℂ)
+theorem relations_at (k : TStar.Constants ℂ) {F : Type} [Field F] [Algebra ℂ F] (φ : TStar.ChartRing →ₐ[ℂ] F) (K I : F)
     (ht : φ (chartVal k 0) ≠ 0) (hK : K ≠ 0) (j : ℕ) :
     eval (ambient (fun i => φ (chartVal k i)) K I (fun b n => φ (ChartRows.ringJet k b n))) (rel j) = 0 := by
   match j with
