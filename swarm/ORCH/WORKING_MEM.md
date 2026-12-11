@@ -120,9 +120,12 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it; 32574899
-  (X123/hierarchy_check at 2fc9d6b, worktree `lean_X123`; 32574133 cancelled, superseded); When each ends: `cluster_out.py`,
-  meaning, results to the lane's INBOX; X124/frenet_build 32578636 PASS, its compiled files copied into X124's worktree at 20:47 (at X124's merge, copy them into swarm's build too; `lean_X124b` unused, remove at the end). Done: 32575650 (X124/w30_check) PASS, 2:00, 5.1 GB; 32577302 (X124/w31_h04_check) PASS, 5.0 and 10.1 GB; X124 told. X123's 32574899: Hierarchy built (12:19, 10.5 GB), check.sh running; X123 told at 20:24. Earlier: M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
+- Cluster: job 32568606 (X118/full_check) running; 32573018 (X118/full_check2) queued after it. When each ends:
+  `cluster_out.py`, meaning, results to the lane's INBOX. Done: X124/w30_check, w31_h04_check, frenet_build PASS (the three
+  Frenet check modules' compiled files copied into X124's worktree at 20:47; at X124's merge copy them into swarm's build
+  too; `lean_X124b` unused, remove at the end). X123/hierarchy_check 32574899 PASS at 2fc9d6b: `Hierarchy` and `Bridge`
+  proved; at X123's merge copy `QS.Proofs.Hierarchy`'s cluster-built files from `lean_X123` (10.5 GB build). Earlier:
+  M173/p2_big 32445039 timed out (OUT 07dd79a). Reachable
   at 13:54 without asking for Duo.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
