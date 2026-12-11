@@ -75,3 +75,10 @@ the last C1 recheck: 3,509 Lake jobs, elapsed 519.96 s, max RSS 3,619,072 KiB.
 Job 32612520 accepted both complete public trees at 826f692: 209 s for the 166-node
 R43 tree, 368 s for the 671-node Alt3 tree, elapsed 375.71 s, max RSS 42,892,588 KiB.
 The generated state-by-state tree experiment was unnecessary for these final proofs.
+
+At b79eada each of the four previously failing Alt3 proposal modules
+QS.Data.M155Alt3FiniteSeries{R3H04,R4H13,R6H31,R7H40}Replay1 passed in 7.6–8.0 s.
+Including their preceding dependencies: 81.33 s, 1,222,360 KiB, 1,523 jobs, exit 0.
+The project hash audit counted 865 frozen files, 1,428 draft hashes, and 3,049
+changed Lean sources. Hash lint on 16 corrected R3H04/R7H40 proposal windows found
+2,679 distinct packed literals, 2,675 low words, largest class 2, no even literals.

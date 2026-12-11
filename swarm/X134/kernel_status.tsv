@@ -1,0 +1,251 @@
+frozen QS proposition	kernel status	verification	workstation artifact at inventory
+M152CurveIiAlt2Closings	proved	lake build --no-build QS.Proofs.M152CurveIiAlt2Closings exit 0	current
+M152CurveIiAlt2SeriesDaAccept	proved	lake build --no-build QS.Proofs.M152CurveIiAlt2SeriesDaAccept exit 0	current
+M152CurveIiAlt2SeriesDeAccept	proved	b440f04; cluster 32603991	current
+M152CurveIiAlt2SeriesDvAccept	proved	c054dc4; cluster 32608365	current
+M152CurveIiAlt2SeriesFieldCAccept	proved	lake build --no-build QS.Proofs.M152CurveIiAlt2SeriesFieldCAccept exit 0	current
+M152CurveIiAlt2SeriesFieldDAccept	proved	lake build --no-build QS.Proofs.M152CurveIiAlt2SeriesFieldDAccept exit 0	current
+M152CurveIiAlt2SeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M152CurveIiAlt2SeriesFieldTAccept exit 0	current
+M152CurveIiAlt2SeriesFieldUAccept	proved	lake build --no-build QS.Proofs.M152CurveIiAlt2SeriesFieldUAccept exit 0	current
+M152CurveIiAlt2SeriesR0XiAccept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiAlt2SeriesR1W12Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiAlt2SeriesR2W21Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiAlt2SeriesR3H04Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiAlt2SeriesR4H13Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiAlt2SeriesR5H22Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiAlt2SeriesR6H31Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiAlt2SeriesR7H40Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullClosings	proved	lake build --no-build QS.Proofs.M152CurveIiFullClosings exit 0	current
+M152CurveIiFullSeriesDaAccept	proved	lake build --no-build QS.Proofs.M152CurveIiFullSeriesDaAccept exit 0	current
+M152CurveIiFullSeriesDeAccept	proved	b440f04; cluster 32603991	current
+M152CurveIiFullSeriesDvAccept	proved	c054dc4; cluster 32608365	current
+M152CurveIiFullSeriesFieldCAccept	proved	lake build --no-build QS.Proofs.M152CurveIiFullSeriesFieldCAccept exit 0	current
+M152CurveIiFullSeriesFieldDAccept	proved	lake build --no-build QS.Proofs.M152CurveIiFullSeriesFieldDAccept exit 0	current
+M152CurveIiFullSeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M152CurveIiFullSeriesFieldTAccept exit 0	current
+M152CurveIiFullSeriesFieldUAccept	proved	lake build --no-build QS.Proofs.M152CurveIiFullSeriesFieldUAccept exit 0	current
+M152CurveIiFullSeriesR0XiAccept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullSeriesR1W12Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullSeriesR2W21Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullSeriesR3H04Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullSeriesR4H13Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullSeriesR5H22Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullSeriesR6H31Accept	proved	c054dc4; cluster 32608365	needs build
+M152CurveIiFullSeriesR7H40Accept	proved	c054dc4; cluster 32608365	needs build
+M152DivideRUY3PY34Accept	proved	lake build --no-build QS.Proofs.M152DivideRUY3PY34Accept exit 0	current
+M152DivideRUY3PY45Accept	proved	lake build --no-build QS.Proofs.M152DivideRUY3PY45Accept exit 0	current
+M152DregA5f03b8fFirstClosings	proved	lake build --no-build QS.Proofs.M152DregA5f03b8fFirstClosings exit 0	current
+M152ElimRUY3PY34Accept	proved	lake build --no-build QS.Proofs.M152ElimRUY3PY34Accept exit 0	current
+M152ElimRUY3PY45Accept	proved	lake build --no-build QS.Proofs.M152ElimRUY3PY45Accept exit 0	current
+M152ElimRUzY34Accept	proved	lake build --no-build QS.Proofs.M152ElimRUzY34Accept exit 0	current
+M152ElimRUzY3PAccept	proved	lake build --no-build QS.Proofs.M152ElimRUzY3PAccept exit 0	current
+M152ElimRUzY45Accept	proved	lake build --no-build QS.Proofs.M152ElimRUzY45Accept exit 0	current
+M152ElimRVY34Accept	proved	lake build --no-build QS.Proofs.M152ElimRVY34Accept exit 0	current
+M152ElimRVY3PAccept	proved	lake build --no-build QS.Proofs.M152ElimRVY3PAccept exit 0	current
+M152ElimRVY45Accept	proved	lake build --no-build QS.Proofs.M152ElimRVY45Accept exit 0	current
+M152ElimRVzY34Accept	proved	lake build --no-build QS.Proofs.M152ElimRVzY34Accept exit 0	current
+M152ElimRVzY3PAccept	proved	lake build --no-build QS.Proofs.M152ElimRVzY3PAccept exit 0	current
+M152ElimRVzY45Accept	proved	lake build --no-build QS.Proofs.M152ElimRVzY45Accept exit 0	current
+M152ElimY45Accept	proved	lake build --no-build QS.Proofs.M152ElimY45Accept exit 0	current
+M152ElimgStep0Accept	proved	lake build --no-build QS.Proofs.M152ElimgStep0Accept exit 0	current
+M152ElimgStep1Accept	proved	lake build --no-build QS.Proofs.M152ElimgStep1Accept exit 0	current
+M152ElimgStep2Accept	proved	lake build --no-build QS.Proofs.M152ElimgStep2Accept exit 0	current
+M152Elimr0Accept	proved	lake build --no-build QS.Proofs.M152Elimr0Accept exit 0	current
+M152Elimr1Accept	proved	lake build --no-build QS.Proofs.M152Elimr1Accept exit 0	current
+M152StaticM14664ScalingClosings	proved	lake build --no-build QS.Proofs.M152StaticM14664ScalingClosings exit 0	current
+M152StaticM14664ScalingReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM14664ScalingReductionAccept exit 0	current
+M152StaticM14664ScalingWeights	proved	lake build --no-build QS.Proofs.M152StaticM14664ScalingWeights exit 0	current
+M152StaticM148Prop2Closings	proved	lake build --no-build QS.Proofs.M152StaticM148Prop2Closings exit 0	current
+M152StaticM148Prop2ReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM148Prop2ReductionAccept exit 0	current
+M152StaticM148Prop2Weights	proved	lake build --no-build QS.Proofs.M152StaticM148Prop2Weights exit 0	current
+M152StaticM148Prop3Side1W1Closings	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W1Closings exit 0	current
+M152StaticM148Prop3Side1W1ReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W1ReductionAccept exit 0	current
+M152StaticM148Prop3Side1W1Weights	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W1Weights exit 0	current
+M152StaticM148Prop3Side1W2Closings	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W2Closings exit 0	current
+M152StaticM148Prop3Side1W2ReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W2ReductionAccept exit 0	current
+M152StaticM148Prop3Side1W2Weights	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W2Weights exit 0	current
+M152StaticM148Prop3Side1W3Closings	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W3Closings exit 0	current
+M152StaticM148Prop3Side1W3ReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W3ReductionAccept exit 0	current
+M152StaticM148Prop3Side1W3Weights	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side1W3Weights exit 0	current
+M152StaticM148Prop3Side2W1Closings	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W1Closings exit 0	current
+M152StaticM148Prop3Side2W1ReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W1ReductionAccept exit 0	current
+M152StaticM148Prop3Side2W1Weights	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W1Weights exit 0	current
+M152StaticM148Prop3Side2W2Closings	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W2Closings exit 0	current
+M152StaticM148Prop3Side2W2ReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W2ReductionAccept exit 0	current
+M152StaticM148Prop3Side2W2Weights	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W2Weights exit 0	current
+M152StaticM148Prop3Side2W3Closings	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W3Closings exit 0	current
+M152StaticM148Prop3Side2W3ReductionAccept	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W3ReductionAccept exit 0	current
+M152StaticM148Prop3Side2W3Weights	proved	lake build --no-build QS.Proofs.M152StaticM148Prop3Side2W3Weights exit 0	current
+M155Alt1R1FiniteClosings	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteClosings exit 0	current
+M155Alt1R1FiniteDivisionsAccept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteDivisionsAccept exit 0	current
+M155Alt1R1FiniteLinearAccept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteLinearAccept exit 0	current
+M155Alt1R1FinitePivotsAccept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R1FiniteReductionsAccept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteReductionsAccept exit 0	current
+M155Alt1R1FiniteSeriesC3Accept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteSeriesC3Accept exit 0	current
+M155Alt1R1FiniteSeriesCvAccept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteSeriesCvAccept exit 0	current
+M155Alt1R1FiniteSeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteSeriesDaAccept exit 0	current
+M155Alt1R1FiniteSeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteSeriesFieldTAccept exit 0	current
+M155Alt1R1FiniteSeriesR0XiAccept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R1FiniteSeriesR1W12Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R1FiniteSeriesR2W21Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R1FiniteSeriesR3H04Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R1FiniteSeriesR4H13Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R1FiniteSeriesR5H22Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R1FiniteSeriesR6H31Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R1FiniteSeriesR7H40Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R1FiniteSeriesW11Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R1FiniteSplitsAccept	proved	lake build --no-build QS.Proofs.M155Alt1R1FiniteSplitsAccept exit 0	current
+M155Alt1R1FirstExponentClosings	proved	lake build --no-build QS.Proofs.M155Alt1R1FirstExponentClosings exit 0	current
+M155Alt1R2FiniteClosings	proved	lake build --no-build QS.Proofs.M155Alt1R2FiniteClosings exit 0	current
+M155Alt1R2FiniteSeriesC3Accept	proved	lake build --no-build QS.Proofs.M155Alt1R2FiniteSeriesC3Accept exit 0	current
+M155Alt1R2FiniteSeriesCvAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2FiniteSeriesCvAccept exit 0	current
+M155Alt1R2FiniteSeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2FiniteSeriesDaAccept exit 0	current
+M155Alt1R2FiniteSeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2FiniteSeriesFieldTAccept exit 0	current
+M155Alt1R2FiniteSeriesR0XiAccept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2FiniteSeriesR1W12Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2FiniteSeriesR2W21Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2FiniteSeriesR3H04Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2FiniteSeriesR4H13Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2FiniteSeriesR5H22Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2FiniteSeriesR6H31Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2FiniteSeriesR7H40Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2FiniteSeriesW11Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2FiniteTreeAccept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2FirstExponentClosings	proved	lake build --no-build QS.Proofs.M155Alt1R2FirstExponentClosings exit 0	current
+M155Alt1R2SqrtFiniteW0m1Closings	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0m1Closings exit 0	current
+M155Alt1R2SqrtFiniteW0m1SeriesC3Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2SqrtFiniteW0m1SeriesCvAccept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2SqrtFiniteW0m1SeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0m1SeriesDaAccept exit 0	current
+M155Alt1R2SqrtFiniteW0m1SeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0m1SeriesFieldTAccept exit 0	current
+M155Alt1R2SqrtFiniteW0m1SeriesR0XiAccept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesR1W12Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesR2W21Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesR3H04Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesR4H13Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesR5H22Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesR6H31Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesR7H40Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1SeriesW11Accept	proved	c054dc4; cluster 32608396	current
+M155Alt1R2SqrtFiniteW0m1TreeAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0m1TreeAccept exit 0	current
+M155Alt1R2SqrtFiniteW0p1Closings	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0p1Closings exit 0	current
+M155Alt1R2SqrtFiniteW0p1SeriesC3Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2SqrtFiniteW0p1SeriesCvAccept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2SqrtFiniteW0p1SeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesDaAccept exit 0	current
+M155Alt1R2SqrtFiniteW0p1SeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesFieldTAccept exit 0	current
+M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesR1W12Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesR2W21Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesR3H04Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesR4H13Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesR5H22Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesR6H31Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesR7H40Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1SeriesW11Accept	proved	c054dc4; cluster 32608389	current
+M155Alt1R2SqrtFiniteW0p1TreeAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW0p1TreeAccept exit 0	current
+M155Alt1R2SqrtFiniteW2ne1Closings	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2SqrtFiniteW2ne1SeriesC3Accept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW2ne1SeriesC3Accept exit 0	current
+M155Alt1R2SqrtFiniteW2ne1SeriesCvAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW2ne1SeriesCvAccept exit 0	current
+M155Alt1R2SqrtFiniteW2ne1SeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW2ne1SeriesDaAccept exit 0	current
+M155Alt1R2SqrtFiniteW2ne1SeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt1R2SqrtFiniteW2ne1SeriesFieldTAccept exit 0	current
+M155Alt1R2SqrtFiniteW2ne1SeriesR0XiAccept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesR1W12Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesR2W21Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesR4H13Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesR5H22Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesR6H31Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesR7H40Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R2SqrtFiniteW2ne1SeriesW11Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2SqrtFiniteW2ne1TreeAccept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R2SqrtFirstExponentClosings	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R43SqrtFiniteClosings	proved	lake build --no-build QS.Proofs.M155Alt1R43SqrtFiniteClosings exit 0	current
+M155Alt1R43SqrtFiniteSeriesC3Accept	proved	lake build --no-build QS.Proofs.M155Alt1R43SqrtFiniteSeriesC3Accept exit 0	current
+M155Alt1R43SqrtFiniteSeriesCvAccept	proved	lake build --no-build QS.Proofs.M155Alt1R43SqrtFiniteSeriesCvAccept exit 0	current
+M155Alt1R43SqrtFiniteSeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt1R43SqrtFiniteSeriesDaAccept exit 0	current
+M155Alt1R43SqrtFiniteSeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt1R43SqrtFiniteSeriesFieldTAccept exit 0	current
+M155Alt1R43SqrtFiniteSeriesR0XiAccept	proved	lake build --no-build QS.Proofs.M155Alt1R43SqrtFiniteSeriesR0XiAccept exit 0	current
+M155Alt1R43SqrtFiniteSeriesR1W12Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R43SqrtFiniteSeriesR2W21Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R43SqrtFiniteSeriesR3H04Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R43SqrtFiniteSeriesR4H13Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R43SqrtFiniteSeriesR5H22Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R43SqrtFiniteSeriesR6H31Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R43SqrtFiniteSeriesR7H40Accept	proved	c054dc4; cluster 32608379	needs build
+M155Alt1R43SqrtFiniteSeriesW11Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt1R43SqrtFiniteTreeAccept	proved	826f692; cluster 32612520	current
+M155Alt1R43SqrtFirstExponentClosings	proved	lake build --no-build QS.Proofs.M155Alt1R43SqrtFirstExponentClosings exit 0	current
+M155Alt3FiniteClosings	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155Alt3FiniteSeriesC3Accept	proved	lake build --no-build QS.Proofs.M155Alt3FiniteSeriesC3Accept exit 0	current
+M155Alt3FiniteSeriesCvAccept	proved	lake build --no-build QS.Proofs.M155Alt3FiniteSeriesCvAccept exit 0	current
+M155Alt3FiniteSeriesDaAccept	proved	lake build --no-build QS.Proofs.M155Alt3FiniteSeriesDaAccept exit 0	current
+M155Alt3FiniteSeriesFieldTAccept	proved	lake build --no-build QS.Proofs.M155Alt3FiniteSeriesFieldTAccept exit 0	current
+M155Alt3FiniteSeriesR0XiAccept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR1W12Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR2W21Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR3H04Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR4H13Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR5H22Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR6H31Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesR7H40Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteSeriesW11Accept	unverified	No completed public kernel run available	missing
+M155Alt3FiniteTreeAccept	proved	826f692; cluster 32612520	current
+M155Alt3FirstExponentClosings	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+M155ClearingC3Accept	proved	lake build --no-build QS.Proofs.M155ClearingC3Accept exit 0	current
+M155ClearingCvAccept	proved	lake build --no-build QS.Proofs.M155ClearingCvAccept exit 0	current
+M155ClearingDaAccept	proved	lake build --no-build QS.Proofs.M155ClearingDaAccept exit 0	current
+M155ClearingFieldCAccept	proved	lake build --no-build QS.Proofs.M155ClearingFieldCAccept exit 0	current
+M155ClearingFieldDAccept	proved	lake build --no-build QS.Proofs.M155ClearingFieldDAccept exit 0	current
+M155ClearingR0XiAccept	proved	lake build --no-build QS.Proofs.M155ClearingR0XiAccept exit 0	current
+M155ClearingR1W12Accept	proved	lake build --no-build QS.Proofs.M155ClearingR1W12Accept exit 0	current
+M155ClearingR2W21Accept	proved	lake build --no-build QS.Proofs.M155ClearingR2W21Accept exit 0	current
+M155ClearingR3H04Accept	proved	lake build --no-build QS.Proofs.M155ClearingR3H04Accept exit 0	current
+M155ClearingR4H13Accept	proved	lake build --no-build QS.Proofs.M155ClearingR4H13Accept exit 0	current
+M155ClearingR5H22Accept	proved	lake build --no-build QS.Proofs.M155ClearingR5H22Accept exit 0	current
+M155ClearingR6H31Accept	proved	lake build --no-build QS.Proofs.M155ClearingR6H31Accept exit 0	current
+M155ClearingR7H40Accept	proved	lake build --no-build QS.Proofs.M155ClearingR7H40Accept exit 0	current
+M155ClearingW11Accept	proved	lake build --no-build QS.Proofs.M155ClearingW11Accept exit 0	current
+M155ElimG1Accept	proved	lake build --no-build QS.Proofs.M155ElimG1Accept exit 0	current
+M155ElimG2Accept	proved	lake build --no-build QS.Proofs.M155ElimG2Accept exit 0	current
+M155ElimGdStep0Accept	proved	lake build --no-build QS.Proofs.M155ElimGdStep0Accept exit 0	current
+M155ElimHAccept	proved	lake build --no-build QS.Proofs.M155ElimHAccept exit 0	current
+M155ElimK1Accept	proved	lake build --no-build QS.Proofs.M155ElimK1Accept exit 0	current
+M155ElimK2Accept	proved	lake build --no-build QS.Proofs.M155ElimK2Accept exit 0	current
+M155ElimUAccept	proved	lake build --no-build QS.Proofs.M155ElimUAccept exit 0	current
+M155ElimVAccept	proved	lake build --no-build QS.Proofs.M155ElimVAccept exit 0	current
+M155ElimY0Accept	proved	lake build --no-build QS.Proofs.M155ElimY0Accept exit 0	current
+M155ElimY3Accept	proved	lake build --no-build QS.Proofs.M155ElimY3Accept exit 0	current
+M155ElimZ03Accept	proved	lake build --no-build QS.Proofs.M155ElimZ03Accept exit 0	current
+M164A30RemainderAccept	proved	lake build --no-build QS.Proofs.M164A30RemainderAccept exit 0	current
+M164ConicRowsAccept	proved	lake build --no-build QS.Proofs.M164ConicRowsAccept exit 0	current
+M164EliminantGCDAccept	proved	lake build --no-build QS.Proofs.M164EliminantGCDAccept exit 0	current
+M164LineDivisionAccept	proved	lake build --no-build QS.Proofs.M164LineDivisionAccept exit 0	current
+M164LineGCDAccept	proved	lake build --no-build QS.Proofs.M164LineGCDAccept exit 0	current
+M164NormsAccept	proved	lake build --no-build QS.Proofs.M164NormsAccept exit 0	current
+M164Q30AtFiveAccept	proved	lake build --no-build QS.Proofs.M164Q30AtFiveAccept exit 0	current
+M164Q41AtFiveAccept	proved	lake build --no-build QS.Proofs.M164Q41AtFiveAccept exit 0	current
+M164RAAccept	proved	lake build --no-build QS.Proofs.M164RAAccept exit 0	current
+M164RAAtFiveAccept	proved	lake build --no-build QS.Proofs.M164RAAtFiveAccept exit 0	current
+M164RBAccept	proved	lake build --no-build QS.Proofs.M164RBAccept exit 0	current
+M164RBAtFiveAccept	proved	lake build --no-build QS.Proofs.M164RBAtFiveAccept exit 0	current
+M164RowDivisionAccept	proved	lake build --no-build QS.Proofs.M164RowDivisionAccept exit 0	current
+NZeroC1Row0Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row0Accept exit 0	current
+NZeroC1Row1Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row1Accept exit 0	current
+NZeroC1Row2Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row2Accept exit 0	current
+NZeroC1Row3Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row3Accept exit 0	current
+NZeroC1Row4Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row4Accept exit 0	current
+NZeroC1Row5Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row5Accept exit 0	current
+NZeroC1Row6Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row6Accept exit 0	current
+NZeroC1Row7Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row7Accept exit 0	current
+NZeroC1Row8Accept	proved	lake build --no-build QS.Proofs.NZeroC1Row8Accept exit 0	current
+NZeroC2Corrections123Accept	proved	lake build --no-build QS.Proofs.NZeroC2Corrections123Accept exit 0	current
+NZeroC2Corrections135Accept	proved	lake build --no-build QS.Proofs.NZeroC2Corrections135Accept exit 0	current
+NZeroC2LiftsAccept	proved	lake build --no-build QS.Proofs.NZeroC2LiftsAccept exit 0	current
+NZeroC3D123N161Accept	proved	lake build --no-build QS.Proofs.NZeroC3D123N161Accept exit 0	current
+NZeroC3D123N203Accept	proved	lake build --no-build QS.Proofs.NZeroC3D123N203Accept exit 0	current
+NZeroC3D123N560Accept	proved	X118/full_check5 32602112, 03:17 completed-target report; byte-identical import closure	missing
+NZeroC3D135N161Accept	proved	lake build --no-build QS.Proofs.NZeroC3D135N161Accept exit 0	current
+NZeroC3D135N203Accept	proved	lake build --no-build QS.Proofs.NZeroC3D135N203Accept exit 0	current
+NZeroC3D135N560Accept	proved	lake build --no-build QS.Proofs.NZeroC3D135N560Accept exit 0	current
+NZeroC7AxisAccept	proved	lake build --no-build QS.Proofs.NZeroC7AxisAccept exit 0	current
+NZeroC8Res123Accept	proved	lake build --no-build QS.Proofs.NZeroC8Res123Accept exit 0	current
+NZeroVertex123Accept	proved	lake build --no-build QS.Proofs.NZeroVertex123Accept exit 0	current
+NZeroVertex135Accept	proved	lake build --no-build QS.Proofs.NZeroVertex135Accept exit 0	current
