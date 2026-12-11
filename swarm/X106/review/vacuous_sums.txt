@@ -1,0 +1,25 @@
+# command: python3 swarm/X106/review/vacuous_sums.py (reads lean/QS/Data at 6f6098a)
+NZeroC2Lifts: 5 identities, 0 vacuous
+NZeroC7Axis: 9 identities, 0 vacuous
+NZeroVertex135: 20 identities, 7 vacuous
+  sum0 (V1 s0 restriction): [('p0', 'p1')]: every product has an empty factor
+  sum5 (V3 r0 at order 6 on k=0): [('p0', 'p19'), ('p20', 'p19')]: p - p with the same stored p
+  sum6 (V3 rU at order 6 on k=0): [('p0', 'p22'), ('p20', 'p22')]: p - p with the same stored p
+  sum11 (V4 A1): [('p0', 'p1')]: every product has an empty factor
+  sum12 (V4 A2): [('p0', 'p1')]: every product has an empty factor
+  sum14 (V4 A4): [('p0', 'p1')]: every product has an empty factor
+  sum16 (V4 A7): [('p0', 'p1')]: every product has an empty factor
+NZeroVertex123: 20 identities, 7 vacuous
+  sum0 (V1 s0 restriction): [('p0', 'p1')]: every product has an empty factor
+  sum5 (V3 r0 at order 6 on k=0): [('p0', 'p19'), ('p20', 'p19')]: p - p with the same stored p
+  sum6 (V3 rU at order 6 on k=0): [('p0', 'p22'), ('p20', 'p22')]: p - p with the same stored p
+  sum11 (V4 A1): [('p0', 'p1')]: every product has an empty factor
+  sum12 (V4 A2): [('p0', 'p1')]: every product has an empty factor
+  sum14 (V4 A4): [('p0', 'p1')]: every product has an empty factor
+  sum16 (V4 A7): [('p0', 'p1')]: every product has an empty factor
+M164ConicRows: 8 identities, 2 vacuous
+  sum2 (W31): [('p0', 'p8'), ('p8', 'p3')]: every product has an empty factor
+  sum7 (H44): [('p0', 'p8'), ('p8', 'p3')]: every product has an empty factor
+M164RowDivision: 5 identities, 0 vacuous
+M164Norms: 4 identities, 0 vacuous
+M164LineDivision: 2 identities, 0 vacuous

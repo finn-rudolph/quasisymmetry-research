@@ -1,0 +1,59 @@
+revision	location	certificate	what was forced	elapsed seconds	peak memory	outcome
+35b05fd	workstation	M152 Alt2 De	imports only	1.30	846616 KiB	pass
+35b05fd	workstation	M152 Alt2 De	input validation and speed	1.32	848288 KiB	pass
+35b05fd	workstation	M152 Alt2 De	expected table validity	1.57	847764 KiB	pass
+35b05fd	workstation	M152 Alt2 De	explicit expected coefficient self-comparison	1.72	906592 KiB	pass
+35b05fd	workstation	M152 Alt2 De	all chart_u coefficients	3.24	1115976 KiB	pass
+35b05fd	workstation	M152 Alt2 De	all chart_e coefficients	41.73	6 GiB cap	killed
+b440f04	cluster 32603990	M152 Alt2 De	imports only	21	0.8 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	input validation and speed	19	0.8 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	expected table validity	12	0.8 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	explicit expected coefficient self-comparison	12	0.9 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	all chart_u coefficients	16	1.1 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	all chart_e coefficients	101	12.1 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	residual window exists	391	44.0 GB	pass
+b440f04	cluster 32603990	M152 Alt2 De	all computed residual coefficients valid	551	60.9 GB	pass
+b440f04	cluster 32603990	M152 Alt2 R3H04	all chart_e coefficients	107	12.1 GB	pass
+b440f04	cluster 32603991	M152 Alt2 De	public direct proof with finite limit	827	61.0 GB whole job	pass
+b440f04	cluster 32603991	M152 Full De	public proof using Alt2	5.5	61.0 GB whole job	pass
+c7a3727	workstation	M152 Alt2 shared	chart inputs, jets and powers	188	2.05 GiB	pass
+c7a3727	workstation	M152 Alt2 R0Xi	original grouping of 96 monomials	154	6 GiB cap	killed
+af53b2c	workstation	M155 W0p1 shared	twelve twisted jets	169	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 shared	powers of all images	60	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 W11	first 80 monomials (8 checkpoint decisions)	22	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 W11	final 68 monomials (7 checkpoint decisions)	48	under 6 GiB	pass
+af53b2c	workstation	M155 W0p1 W11	assembly, frozen comparison and public wrapper	1.044	under 6 GiB	pass
+af53b2c	workstation	M152 Alt2 Dv	derivative residual on existing shared chart	13.7	under 6 GiB	pass
+af53b2c	workstation	M152 Full Dv	public proof using Alt2	0.42	under 6 GiB	pass
+X134 staged	workstation	M155 clearing R3H04–R7H40	five public proofs in sequence	179.91	3882212 KiB	pass
+X118 original	workstation	M152 Alt2 FieldU	whole original field proof	43	6 GiB cap	killed
+X134 staged	workstation	M152 Alt2/Full FieldU	uncut inputs and both public proofs	96.49	2123316 KiB	pass
+X134 staged	workstation	M152 ElimY45	all 729 original grid points and head	27.26	1350556 KiB	pass
+X134 staged	workstation	M155 ElimG1	all 4455 original grid points and head	86.61	1317188 KiB	pass
+X134 staged	workstation	M152 Elimr1/RUY3PY45/RUY3PY34	three complete large-modulus grids	522.79	1507592 KiB	pass (12/335/171 s)
+X134 bivariate	workstation	M164 RA	first eight column certificates and all 776 original points	30.49	1294660 KiB	pass
+X134 bivariate	workstation	M164 RA/RB	two original resHead equalities	1.53	1106984 KiB	pass
+c054dc4	cluster 32608389	M155 W0p1 nine series rows	all public proofs including shared chart and checkpoints	933.02	3407340 KiB maximum process; 25.2 GB batch	pass
+c054dc4	cluster 32608396	M155 W0m1 nine series rows	all public proofs including shared chart and checkpoints	886	at most 3.4 GB/process; 26.1 GB batch	pass
+233ac60	workstation	M164 RA and RB	both complete public resultants, 46,740 points	871.84	1296264 KiB maximum process (2 workers)	pass
+233ac60	workstation	M164 RA at y=305, x=1..16	direct frozen resAt, including import	16.70	2864360 KiB	pass
+233ac60	workstation	M164 RA at y=305, x=1..16	proved specialization with pre-certified column, including import	1.27	1086664 KiB	pass
+X118 original	workstation	NZeroC1Row2Accept	direct frozen C1 derivative check	23	4 GiB cap	killed
+X134 staged	workstation	NZeroC1Row2Accept	seven derivative variables, 57 balanced addition nodes, full public theorem	191.58	1782088 KiB	pass
+X118 original	workstation	M155 Alt3 finite R3H04	direct frozen series acceptance	37.32	6476320 KiB	killed, exit 137
+c054dc4	cluster 32608365	M152 18 public Dv/R rows	all staged M152 curve polynomials and Full sharing	1725.47	16170568 KiB max process; 127093628 KiB batch	pass
+c054dc4	cluster 32608379	M155 25 finite public rows	four charts' assigned R rows	1682.75	6085488 KiB max process	pass
+b440f04	cluster 32603990	M152 Alt2 R3H04	force residual structure alone	2716.50	267793964 KiB	killed at 256 GiB allocation
+b440f04	cluster 32603990	M152 Alt2 R3H04	force full computed polynomial alone	3534	267816404 KiB	killed at 256 GiB allocation
+826f692	cluster 32612520	M155 R43 and Alt3 finite trees	both complete direct proofs, finite budget	375.71	42892588 KiB maximum process; 46.0 GB batch	pass (209 and 368 s)
+826f692	workstation	M155 R43 R0Xi	three staged intervals plus public comparison/assembly	105.832	3619072 KiB peak for combined C1/R43 run	pass
+b79eada	workstation	M155 Alt3 W11	final published comparison and chart shape, given segment equation	2.59	1072724 KiB	pass
+b79eada	workstation	M155 Alt3 R0Xi	final published comparison and chart shape, given segment equation	1.00	1010476 KiB	pass
+b79eada	workstation	M155 Alt3 R3H04	final published comparison and chart shape, given segment equation	3.21	1375256 KiB	pass
+b79eada	workstation	M155 Alt3 R7H40	final published comparison and chart shape, given segment equation	3.23	1372344 KiB	pass
+b79eada	workstation	M155 Alt3 R4H13	final published comparison and chart shape, given segment equation	3.15	1375812 KiB	pass
+b79eada	workstation	M155 Alt3 R6H31	final published comparison and chart shape, given segment equation	3.19	1371824 KiB	pass
+b79eada	workstation	M155 Alt3 R5H22	final published comparison and chart shape, given segment equation	2.15	1185124 KiB	pass
+b79eada	workstation	M155 Alt3 R1W12	final published comparison and chart shape, given segment equation	2.06	1222800 KiB	pass
+b79eada	workstation	M155 Alt3 R2W21	final published comparison and chart shape, given segment equation	2.07	1223080 KiB	pass
+b79eada + local alternative	workstation	M155 Alt3 R0Xi	full public acceptance in two-monomial intervals with nine prechecked prefix groups	654.02	2962212 KiB maximum process	pass, standard three axioms

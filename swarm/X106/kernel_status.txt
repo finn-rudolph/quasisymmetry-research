@@ -1,0 +1,253 @@
+# X106 kernel acceptance catalogue. Local builds use LEAN_NUM_THREADS=1, cores 12–15.
+# Each entry refers to QS.Statements.<name>, QS.Proofs.<name> and theorem QS.<name>.proof.
+# Cluster results are the orchestrator's recorded exit-zero builds at the listed commits.
+# A resource stop or an unbuilt target has no Boolean checker verdict.
+name	status	evidence	registered source
+M152CurveIiAlt2Closings	PASS local	lake build QS.Proofs.M152CurveIiAlt2Closings (772ms)	swarm/M152/cert/curve_ii_alt2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152CurveIiAlt2SeriesDaAccept	pending	no current proof artifact	curve_ii_alt2.json, Da coefficients from -1 to 6
+M152CurveIiAlt2SeriesDeAccept	pending	no current proof artifact	curve_ii_alt2.json, De coefficients from -3 to 4
+M152CurveIiAlt2SeriesDvAccept	pending	no current proof artifact	curve_ii_alt2.json, Dv coefficients from -2 to 5
+M152CurveIiAlt2SeriesFieldCAccept	pending	no current proof artifact	curve_ii_alt2.json field equation for c
+M152CurveIiAlt2SeriesFieldDAccept	pending	no current proof artifact	curve_ii_alt2.json field equation for d
+M152CurveIiAlt2SeriesFieldTAccept	pending	no current proof artifact	curve_ii_alt2.json field equation for t
+M152CurveIiAlt2SeriesFieldUAccept	pending	no current proof artifact	curve_ii_alt2.json field equation for u
+M152CurveIiAlt2SeriesR0XiAccept	pending	no current proof artifact	curve_ii_alt2.json, R0_Xi coefficients from -2 to 5
+M152CurveIiAlt2SeriesR1W12Accept	pending	no current proof artifact	curve_ii_alt2.json, R1_W12 coefficients from -5 to 2
+M152CurveIiAlt2SeriesR2W21Accept	pending	no current proof artifact	curve_ii_alt2.json, R2_W21 coefficients from -7 to 0
+M152CurveIiAlt2SeriesR3H04Accept	pending	no current proof artifact	curve_ii_alt2.json, R3_H04 coefficients from -2 to 5
+M152CurveIiAlt2SeriesR4H13Accept	pending	no current proof artifact	curve_ii_alt2.json, R4_H13 coefficients from -4 to 3
+M152CurveIiAlt2SeriesR5H22Accept	pending	no current proof artifact	curve_ii_alt2.json, R5_H22 coefficients from -6 to 1
+M152CurveIiAlt2SeriesR6H31Accept	pending	no current proof artifact	curve_ii_alt2.json, R6_H31 coefficients from -8 to -1
+M152CurveIiAlt2SeriesR7H40Accept	pending	no current proof artifact	curve_ii_alt2.json, R7_H40 coefficients from -10 to -3
+M152CurveIiFullClosings	pending	no current proof artifact	swarm/M152/cert/curve_ii_full.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152CurveIiFullSeriesDaAccept	pending	no current proof artifact	curve_ii_full.json, Da coefficients from -1 to 6
+M152CurveIiFullSeriesDeAccept	pending	no current proof artifact	curve_ii_full.json, De coefficients from -3 to 4
+M152CurveIiFullSeriesDvAccept	pending	no current proof artifact	curve_ii_full.json, Dv coefficients from -2 to 5
+M152CurveIiFullSeriesFieldCAccept	pending	no current proof artifact	curve_ii_full.json field equation for c
+M152CurveIiFullSeriesFieldDAccept	pending	no current proof artifact	curve_ii_full.json field equation for d
+M152CurveIiFullSeriesFieldTAccept	PASS local	lake build QS.Proofs.M152CurveIiFullSeriesFieldTAccept (1.4s)	curve_ii_full.json field equation for t
+M152CurveIiFullSeriesFieldUAccept	pending	no current proof artifact	curve_ii_full.json field equation for u
+M152CurveIiFullSeriesR0XiAccept	pending	no current proof artifact	curve_ii_full.json, R0_Xi coefficients from -2 to 5
+M152CurveIiFullSeriesR1W12Accept	pending	no current proof artifact	curve_ii_full.json, R1_W12 coefficients from -5 to 2
+M152CurveIiFullSeriesR2W21Accept	pending	no current proof artifact	curve_ii_full.json, R2_W21 coefficients from -7 to 0
+M152CurveIiFullSeriesR3H04Accept	pending	no current proof artifact	curve_ii_full.json, R3_H04 coefficients from -2 to 5
+M152CurveIiFullSeriesR4H13Accept	pending	no current proof artifact	curve_ii_full.json, R4_H13 coefficients from -4 to 3
+M152CurveIiFullSeriesR5H22Accept	pending	no current proof artifact	curve_ii_full.json, R5_H22 coefficients from -6 to 1
+M152CurveIiFullSeriesR6H31Accept	pending	no current proof artifact	curve_ii_full.json, R6_H31 coefficients from -8 to -1
+M152CurveIiFullSeriesR7H40Accept	pending	no current proof artifact	curve_ii_full.json, R7_H40 coefficients from -10 to -3
+M152DivideRUY3PY34Accept	pending	no current proof artifact	M152 curve_ii_full, RUY3PY34 divided by W0^5 on W0 nonzero
+M152DivideRUY3PY45Accept	pending	no current proof artifact	M152 curve_ii_full, RUY3PY45 divided by W0^7 on W0 nonzero
+M152DregA5f03b8fFirstClosings	pending	no current proof artifact	swarm/M152/cert/dreg_a5f03b8f_first.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152ElimRUY3PY34Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0 step RUY3PY34
+M152ElimRUY3PY45Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0 step RUY3PY45
+M152ElimRUzY34Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RUzY34
+M152ElimRUzY3PAccept	PASS local	lake build QS.Proofs.M152ElimRUzY3PAccept (1.6s)	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RUzY3P
+M152ElimRUzY45Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RUzY45
+M152ElimRVY34Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0 step RVY34
+M152ElimRVY3PAccept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0 step RVY3P
+M152ElimRVY45Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0 step RVY45
+M152ElimRVzY34Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY34
+M152ElimRVzY3PAccept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY3P
+M152ElimRVzY45Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY45
+M152ElimY45Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0=0 step Y45
+M152ElimgStep0Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0=0 step g
+M152ElimgStep1Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step g
+M152ElimgStep2Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0 step g
+M152Elimr0Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0=0 step r0
+M152Elimr1Accept	pending	no current proof artifact	M152/curve_ii_full root/x0=1/W0=0 step r1
+M152StaticM14664ScalingClosings	pending	no current proof artifact	swarm/M152/cert/static_M146_6.4_scaling.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM14664ScalingReductionAccept	pending	no current proof artifact	static_M146_6.4_scaling.json static reduction from its checked weighted forms
+M152StaticM14664ScalingWeights	pending	no current proof artifact	static_M146_6.4_scaling.json
+M152StaticM148Prop2Closings	pending	no current proof artifact	swarm/M152/cert/static_M148_prop2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop2ReductionAccept	PASS local	lake build QS.Proofs.M152StaticM148Prop2ReductionAccept (1.2s)	static_M148_prop2.json static reduction from its checked weighted forms
+M152StaticM148Prop2Weights	pending	no current proof artifact	static_M148_prop2.json
+M152StaticM148Prop3Side1W1Closings	pending	no current proof artifact	swarm/M152/cert/static_M148_prop3_side1_w1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side1W1ReductionAccept	pending	no current proof artifact	static_M148_prop3_side1_w1.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side1W1Weights	pending	no current proof artifact	static_M148_prop3_side1_w1.json
+M152StaticM148Prop3Side1W2Closings	pending	no current proof artifact	swarm/M152/cert/static_M148_prop3_side1_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side1W2ReductionAccept	pending	no current proof artifact	static_M148_prop3_side1_w2.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side1W2Weights	pending	no current proof artifact	static_M148_prop3_side1_w2.json
+M152StaticM148Prop3Side1W3Closings	pending	no current proof artifact	swarm/M152/cert/static_M148_prop3_side1_w3.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side1W3ReductionAccept	pending	no current proof artifact	static_M148_prop3_side1_w3.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side1W3Weights	pending	no current proof artifact	static_M148_prop3_side1_w3.json
+M152StaticM148Prop3Side2W1Closings	pending	no current proof artifact	swarm/M152/cert/static_M148_prop3_side2_w1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side2W1ReductionAccept	pending	no current proof artifact	static_M148_prop3_side2_w1.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side2W1Weights	pending	no current proof artifact	static_M148_prop3_side2_w1.json
+M152StaticM148Prop3Side2W2Closings	pending	no current proof artifact	swarm/M152/cert/static_M148_prop3_side2_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side2W2ReductionAccept	pending	no current proof artifact	static_M148_prop3_side2_w2.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side2W2Weights	pending	no current proof artifact	static_M148_prop3_side2_w2.json
+M152StaticM148Prop3Side2W3Closings	pending	no current proof artifact	swarm/M152/cert/static_M148_prop3_side2_w3.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side2W3ReductionAccept	pending	no current proof artifact	static_M148_prop3_side2_w3.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side2W3Weights	pending	no current proof artifact	static_M148_prop3_side2_w3.json
+M155Alt1R1FiniteClosings	pending	no current proof artifact	swarm/M155/cert/alt1_R1_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R1FiniteDivisionsAccept	PASS local	lake build QS.Proofs.M155Alt1R1FiniteDivisionsAccept (1.9s)	alt1_R1_finite.json Divisions
+M155Alt1R1FiniteLinearAccept	PASS local	lake build QS.Proofs.M155Alt1R1FiniteLinearAccept (36s)	alt1_R1_finite.json Linear
+M155Alt1R1FinitePivotsAccept	pending	no current proof artifact	alt1_R1_finite.json Pivots
+M155Alt1R1FiniteReductionsAccept	PASS local	lake build QS.Proofs.M155Alt1R1FiniteReductionsAccept (current olean)	alt1_R1_finite.json Reductions
+M155Alt1R1FiniteSeriesC3Accept	pending	no current proof artifact	alt1_R1_finite.json, C3 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesCvAccept	pending	no current proof artifact	alt1_R1_finite.json, Cv coefficients from 0 to 3
+M155Alt1R1FiniteSeriesDaAccept	pending	no current proof artifact	alt1_R1_finite.json, Da coefficients from 0 to 3
+M155Alt1R1FiniteSeriesFieldTAccept	pending	no current proof artifact	alt1_R1_finite.json field equation for t
+M155Alt1R1FiniteSeriesR0XiAccept	pending	no current proof artifact	alt1_R1_finite.json, R0_Xi coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR1W12Accept	pending	no current proof artifact	alt1_R1_finite.json, R1_W12 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR2W21Accept	pending	no current proof artifact	alt1_R1_finite.json, R2_W21 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR3H04Accept	pending	no current proof artifact	alt1_R1_finite.json, R3_H04 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR4H13Accept	pending	no current proof artifact	alt1_R1_finite.json, R4_H13 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR5H22Accept	pending	no current proof artifact	alt1_R1_finite.json, R5_H22 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR6H31Accept	pending	no current proof artifact	alt1_R1_finite.json, R6_H31 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR7H40Accept	pending	no current proof artifact	alt1_R1_finite.json, R7_H40 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesW11Accept	pending	no current proof artifact	alt1_R1_finite.json, W11 coefficients from 0 to 3
+M155Alt1R1FiniteSplitsAccept	PASS local	lake build QS.Proofs.M155Alt1R1FiniteSplitsAccept (current olean)	alt1_R1_finite.json Splits
+M155Alt1R1FirstExponentClosings	pending	no current proof artifact	swarm/M155/cert/alt1_R1_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2FiniteClosings	PASS cluster	f9956642 job 32549735, 1m48s, largest Lean process 7.3 GB	swarm/M155/cert/alt1_R2_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2FiniteSeriesC3Accept	pending	no current proof artifact	alt1_R2_finite.json, C3 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesCvAccept	pending	no current proof artifact	alt1_R2_finite.json, Cv coefficients from 0 to 3
+M155Alt1R2FiniteSeriesDaAccept	PASS local	lake build QS.Proofs.M155Alt1R2FiniteSeriesDaAccept (923ms)	alt1_R2_finite.json, Da coefficients from 0 to 3
+M155Alt1R2FiniteSeriesFieldTAccept	PASS local	lake build QS.Proofs.M155Alt1R2FiniteSeriesFieldTAccept (878ms)	alt1_R2_finite.json field equation for t
+M155Alt1R2FiniteSeriesR0XiAccept	pending	no current proof artifact	alt1_R2_finite.json, R0_Xi coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR1W12Accept	pending	no current proof artifact	alt1_R2_finite.json, R1_W12 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR2W21Accept	pending	no current proof artifact	alt1_R2_finite.json, R2_W21 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR3H04Accept	pending	no current proof artifact	alt1_R2_finite.json, R3_H04 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR4H13Accept	pending	no current proof artifact	alt1_R2_finite.json, R4_H13 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR5H22Accept	pending	no current proof artifact	alt1_R2_finite.json, R5_H22 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR6H31Accept	pending	no current proof artifact	alt1_R2_finite.json, R6_H31 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR7H40Accept	pending	no current proof artifact	alt1_R2_finite.json, R7_H40 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesW11Accept	pending	no current proof artifact	alt1_R2_finite.json, W11 coefficients from 0 to 3
+M155Alt1R2FiniteTreeAccept	pending	no current proof artifact	alt1_R2_finite.json
+M155Alt1R2FirstExponentClosings	pending	no current proof artifact	swarm/M155/cert/alt1_R2_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW0m1Closings	pending	no current proof artifact	swarm/M155/cert/alt1_R2_sqrt_finite_W0m1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW0m1SeriesC3Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, C3 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesCvAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, Cv coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesDaAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, Da coefficients from 0 to 14
+M155Alt1R2SqrtFiniteW0m1SeriesFieldTAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json field equation for t
+M155Alt1R2SqrtFiniteW0m1SeriesR0XiAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R0_Xi coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR1W12Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R1_W12 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0m1SeriesR2W21Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R2_W21 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0m1SeriesR3H04Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R3_H04 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR4H13Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R4_H13 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR5H22Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R5_H22 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR6H31Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R6_H31 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR7H40Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, R7_H40 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesW11Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0m1.json, W11 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0m1TreeAccept	PASS local	lake build QS.Proofs.M155Alt1R2SqrtFiniteW0m1TreeAccept (7.0s)	alt1_R2_sqrt_finite_W0m1.json
+M155Alt1R2SqrtFiniteW0p1Closings	PASS local	lake build QS.Proofs.M155Alt1R2SqrtFiniteW0p1Closings (776ms)	swarm/M155/cert/alt1_R2_sqrt_finite_W0p1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW0p1SeriesC3Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, C3 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesCvAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, Cv coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesDaAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, Da coefficients from 0 to 14
+M155Alt1R2SqrtFiniteW0p1SeriesFieldTAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json field equation for t
+M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R0_Xi coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR1W12Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R1_W12 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0p1SeriesR2W21Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R2_W21 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0p1SeriesR3H04Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R3_H04 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR4H13Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R4_H13 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR5H22Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R5_H22 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR6H31Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R6_H31 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR7H40Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, R7_H40 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesW11Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W0p1.json, W11 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0p1TreeAccept	PASS local	lake build QS.Proofs.M155Alt1R2SqrtFiniteW0p1TreeAccept (7.8s)	alt1_R2_sqrt_finite_W0p1.json
+M155Alt1R2SqrtFiniteW2ne1Closings	pending	no current proof artifact	swarm/M155/cert/alt1_R2_sqrt_finite_W2ne1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW2ne1SeriesC3Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, C3 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesCvAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, Cv coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesDaAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, Da coefficients from 0 to 6
+M155Alt1R2SqrtFiniteW2ne1SeriesFieldTAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json field equation for t
+M155Alt1R2SqrtFiniteW2ne1SeriesR0XiAccept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R0_Xi coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR1W12Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R1_W12 coefficients from -1 to 4
+M155Alt1R2SqrtFiniteW2ne1SeriesR2W21Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R2_W21 coefficients from -1 to 4
+M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R3_H04 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR4H13Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R4_H13 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR5H22Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R5_H22 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR6H31Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R6_H31 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR7H40Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, R7_H40 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesW11Accept	pending	no current proof artifact	alt1_R2_sqrt_finite_W2ne1.json, W11 coefficients from -1 to 4
+M155Alt1R2SqrtFiniteW2ne1TreeAccept	time stop	workstation multi-target batch stopped after 900s while checking this tree	alt1_R2_sqrt_finite_W2ne1.json
+M155Alt1R2SqrtFirstExponentClosings	pending	no current proof artifact	swarm/M155/cert/alt1_R2_sqrt_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R43SqrtFiniteClosings	pending	no current proof artifact	swarm/M155/cert/alt1_R4_3_sqrt_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R43SqrtFiniteSeriesC3Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, C3 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesCvAccept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, Cv coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesDaAccept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, Da coefficients from 0 to 6
+M155Alt1R43SqrtFiniteSeriesFieldTAccept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json field equation for t
+M155Alt1R43SqrtFiniteSeriesR0XiAccept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R0_Xi coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR1W12Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R1_W12 coefficients from -1 to 4
+M155Alt1R43SqrtFiniteSeriesR2W21Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R2_W21 coefficients from -1 to 4
+M155Alt1R43SqrtFiniteSeriesR3H04Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R3_H04 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR4H13Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R4_H13 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR5H22Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R5_H22 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR6H31Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R6_H31 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR7H40Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, R7_H40 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesW11Accept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json, W11 coefficients from -1 to 4
+M155Alt1R43SqrtFiniteTreeAccept	pending	no current proof artifact	alt1_R4_3_sqrt_finite.json
+M155Alt1R43SqrtFirstExponentClosings	pending	no current proof artifact	swarm/M155/cert/alt1_R4_3_sqrt_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt3FiniteClosings	pending	no current proof artifact	swarm/M155/cert/alt3_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt3FiniteSeriesC3Accept	pending	no current proof artifact	alt3_finite.json, C3 coefficients from -2 to 1
+M155Alt3FiniteSeriesCvAccept	pending	no current proof artifact	alt3_finite.json, Cv coefficients from -2 to 1
+M155Alt3FiniteSeriesDaAccept	pending	no current proof artifact	alt3_finite.json, Da coefficients from -2 to 1
+M155Alt3FiniteSeriesFieldTAccept	pending	no current proof artifact	alt3_finite.json field equation for t
+M155Alt3FiniteSeriesR0XiAccept	pending	no current proof artifact	alt3_finite.json, R0_Xi coefficients from -3 to 1
+M155Alt3FiniteSeriesR1W12Accept	pending	no current proof artifact	alt3_finite.json, R1_W12 coefficients from -3 to 1
+M155Alt3FiniteSeriesR2W21Accept	pending	no current proof artifact	alt3_finite.json, R2_W21 coefficients from -3 to 1
+M155Alt3FiniteSeriesR3H04Accept	pending	no current proof artifact	alt3_finite.json, R3_H04 coefficients from -4 to 1
+M155Alt3FiniteSeriesR4H13Accept	pending	no current proof artifact	alt3_finite.json, R4_H13 coefficients from -4 to 1
+M155Alt3FiniteSeriesR5H22Accept	pending	no current proof artifact	alt3_finite.json, R5_H22 coefficients from -4 to 1
+M155Alt3FiniteSeriesR6H31Accept	pending	no current proof artifact	alt3_finite.json, R6_H31 coefficients from -4 to 1
+M155Alt3FiniteSeriesR7H40Accept	pending	no current proof artifact	alt3_finite.json, R7_H40 coefficients from -4 to 1
+M155Alt3FiniteSeriesW11Accept	pending	no current proof artifact	alt3_finite.json, W11 coefficients from -3 to 1
+M155Alt3FiniteTreeAccept	pending	no current proof artifact	alt3_finite.json
+M155Alt3FirstExponentClosings	pending	no current proof artifact	swarm/M155/cert/alt3_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155ClearingC3Accept	pending	no current proof artifact	M155 C3, D(u) - D_u, clearing powers [1, 1, 1] in (c,d,t) order
+M155ClearingCvAccept	PASS local	lake build QS.Proofs.M155ClearingCvAccept (1.2s)	M155 Cv, D(v) - D_v, clearing powers [1, 1, 1] in (c,d,t) order
+M155ClearingDaAccept	PASS local	lake build QS.Proofs.M155ClearingDaAccept (787ms)	M155 Da, D(a) - D_a, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingFieldCAccept	PASS local	lake build QS.Proofs.M155ClearingFieldCAccept (792ms)	M155 FieldC, D(c) - D_c, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingFieldDAccept	PASS local	lake build QS.Proofs.M155ClearingFieldDAccept (1.1s)	M155 FieldD, D(d) - D_d, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingR0XiAccept	pending	no current proof artifact	M155 R0_Xi, R0_Xi, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingR1W12Accept	pending	no current proof artifact	M155 R1_W12, R1_W12, clearing powers [0, 0, 1] in (c,d,t) order
+M155ClearingR2W21Accept	pending	no current proof artifact	M155 R2_W21, R2_W21, clearing powers [0, 0, 2] in (c,d,t) order
+M155ClearingR3H04Accept	pending	no current proof artifact	M155 R3_H04, R3_H04, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingR4H13Accept	pending	no current proof artifact	M155 R4_H13, R4_H13, clearing powers [0, 0, 1] in (c,d,t) order
+M155ClearingR5H22Accept	pending	no current proof artifact	M155 R5_H22, R5_H22, clearing powers [0, 0, 2] in (c,d,t) order
+M155ClearingR6H31Accept	pending	no current proof artifact	M155 R6_H31, R6_H31, clearing powers [0, 0, 3] in (c,d,t) order
+M155ClearingR7H40Accept	pending	no current proof artifact	M155 R7_H40, R7_H40, clearing powers [0, 0, 4] in (c,d,t) order
+M155ClearingW11Accept	pending	no current proof artifact	M155 W11, D(e) - D_e, clearing powers [2, 2, 2] in (c,d,t) order
+M155ElimG1Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step G1
+M155ElimG2Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step G2
+M155ElimGdStep0Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Gd
+M155ElimHAccept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step H
+M155ElimK1Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step K1
+M155ElimK2Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step K2
+M155ElimUAccept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step U
+M155ElimVAccept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step V
+M155ElimY0Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Y0
+M155ElimY3Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Y3
+M155ElimZ03Accept	pending	no current proof artifact	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Z03
+M164ConicRowsAccept	PASS local	lake build QS.Proofs.M164ConicRowsAccept (1.0s)	M164 G_cert step 1, eight row restrictions to the conic
+M164EliminantGCDAccept	PASS local	lake build QS.Proofs.M164EliminantGCDAccept (945ms)	M164 G_cert step 5, gcd of RA(5,a) and RB(5,a)
+M164LineDivisionAccept	PASS local	lake build QS.Proofs.M164LineDivisionAccept (1.2s)	M164 G_cert step 4, divisibility by w on u = rv
+M164LineGCDAccept	PASS local	lake build QS.Proofs.M164LineGCDAccept (848ms)	M164 G_cert step 4, residual quotients at r=5
+M164NormsAccept	PASS cluster	8ebdf705 job 32550352, 65s, largest Lean process 4.7 GB	M164 G_cert step 3, three norm identities and M31_41
+M164RAAccept	pending	no current proof artifact	M164 G_cert step 5, generic RA (u denotes a)
+M164RAAtFiveAccept	PASS local	lake build QS.Proofs.M164RAAtFiveAccept (10s)	M164 G_cert step 5, RA at r=5 with a-degree 46 retained and the recorded positive content
+M164RBAccept	pending	no current proof artifact	M164 G_cert step 5, generic RB (u denotes a)
+M164RBAtFiveAccept	PASS local	lake build QS.Proofs.M164RBAtFiveAccept (4.7s)	M164 G_cert step 5, RB at r=5 with a-degree 34 retained and the recorded positive content
+M164RowDivisionAccept	PASS local	lake build QS.Proofs.M164RowDivisionAccept (1.9s)	M164 G_cert step 2, pseudo-remainders in z and Q31 factors
+NZeroC1Row0Accept	PASS local	lake build QS.Proofs.NZeroC1Row0Accept (2.5s)	M160 C1 row 0, L4_H03 at derivative order 0 and dl=1
+NZeroC1Row1Accept	pending	no current proof artifact	M160 C1 row 1, L4_H03 at derivative order 1 and dl=1
+NZeroC1Row2Accept	pending	no current proof artifact	M160 C1 row 2, L4_H03 at derivative order 2 and dl=1
+NZeroC1Row3Accept	time stop	exit 3, 46s, 0 OOM kill(s)	M160 C1 row 3, L5_W12 at derivative order 0 and dl=1
+NZeroC1Row4Accept	pending	no current proof artifact	M160 C1 row 4, L5_W12 at derivative order 1 and dl=1
+NZeroC1Row5Accept	pending	no current proof artifact	M160 C1 row 5, L5_W12 at derivative order 2 and dl=1
+NZeroC1Row6Accept	time stop	exit 3, 45s, 0 OOM kill(s)	M160 C1 row 6, L5_W21 at derivative order 0 and dl=1
+NZeroC1Row7Accept	pending	no current proof artifact	M160 C1 row 7, L5_W21 at derivative order 1 and dl=1
+NZeroC1Row8Accept	pending	no current proof artifact	M160 C1 row 8, L5_W21 at derivative order 2 and dl=1
+NZeroC2LiftsAccept	PASS local	lake build QS.Proofs.NZeroC2LiftsAccept (4.0s)	M160 n0/lifts9.json, all five nine-row boundary syzygies
+NZeroC3D123N161Accept	PASS local	lake build QS.Proofs.NZeroC3D123N161Accept (6.4s)	M160 n0/state_ranks9.py, C3 at 123. The order-161 minor of the full 336 by 161 degree-10 Macaulay matrix passes form 8a.
+NZeroC3D123N203Accept	PASS local	lake build QS.Proofs.NZeroC3D123N203Accept (8.0s)	M160 n0/state_ranks9.py, C3 at 123. The order-203 minor of the full 512 by 203 degree-11 Macaulay matrix passes form 8a.
+NZeroC3D123N560Accept	PASS cluster	f9956642 job 32549735, 7m00s, largest Lean process 6.9 GB	M160 n0/state_ranks9.py, C3 at 123. The order-560 minor of the full 742 by 581 degree-10 Macaulay matrix passes form 8a.
+NZeroC3D135N161Accept	PASS local	lake build QS.Proofs.NZeroC3D135N161Accept (6.4s)	M160 n0/state_ranks9.py, C3 at 135. The order-161 minor of the full 336 by 161 degree-10 Macaulay matrix passes form 8a.
+NZeroC3D135N203Accept	PASS local	lake build QS.Proofs.NZeroC3D135N203Accept (7.9s)	M160 n0/state_ranks9.py, C3 at 135. The order-203 minor of the full 512 by 203 degree-11 Macaulay matrix passes form 8a.
+NZeroC3D135N560Accept	PASS cluster	f9956642 job 32549735, 7m36s, largest Lean process 6.9 GB	M160 n0/state_ranks9.py, C3 at 135. The order-560 minor of the full 742 by 581 degree-10 Macaulay matrix passes form 8a.
+NZeroC7AxisAccept	PASS local	lake build QS.Proofs.NZeroC7AxisAccept (818ms)	M160 n0/axis9.py and verify9.txt, nine first-h remainders
+NZeroC8Res123Accept	PASS local	lake build QS.Proofs.NZeroC8Res123Accept (1.1s)	X89 collision_certificate.txt, M165 C8 at (1,2,3)
+NZeroVertex123Accept	PASS local	lake build QS.Proofs.NZeroVertex123Accept (913ms)	M165 verify.txt V1–V4 polynomial layers at (1, 2, 3)
+NZeroVertex135Accept	PASS local	lake build QS.Proofs.NZeroVertex135Accept (892ms)	M165 verify.txt V1–V4 polynomial layers at (1, 3, 5)
+
+# {'PASS local': 34, 'pending': 204, 'PASS cluster': 4, 'time stop': 3}
+# 658 draft register entries, 54 input paths audited.

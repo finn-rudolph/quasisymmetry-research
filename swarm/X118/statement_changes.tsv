@@ -1,0 +1,251 @@
+QS name (Statements/<name>.lean, Proofs/<name>.lean)	Lean source difference	revision including data dependencies	source
+M152CurveIiAlt2Closings	docstring	E8, graph id only	swarm/M152/cert/curve_ii_alt2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152CurveIiAlt2SeriesDaAccept	docstring	E8, graph id only	curve_ii_alt2.json, Da coefficients from -1 to 6
+M152CurveIiAlt2SeriesDeAccept	docstring	E8, graph id only	curve_ii_alt2.json, De coefficients from -3 to 4
+M152CurveIiAlt2SeriesDvAccept	docstring	E8, graph id only	curve_ii_alt2.json, Dv coefficients from -2 to 5
+M152CurveIiAlt2SeriesFieldCAccept	docstring	E8, graph id only	curve_ii_alt2.json field equation for c
+M152CurveIiAlt2SeriesFieldDAccept	docstring	E8, graph id only	curve_ii_alt2.json field equation for d
+M152CurveIiAlt2SeriesFieldTAccept	docstring	E8, graph id only	curve_ii_alt2.json field equation for t
+M152CurveIiAlt2SeriesFieldUAccept	docstring	E8, graph id only	curve_ii_alt2.json field equation for u
+M152CurveIiAlt2SeriesR0XiAccept	docstring	E8, graph id only	curve_ii_alt2.json, R0_Xi coefficients from -2 to 5
+M152CurveIiAlt2SeriesR1W12Accept	docstring	E8, graph id only	curve_ii_alt2.json, R1_W12 coefficients from -5 to 2
+M152CurveIiAlt2SeriesR2W21Accept	docstring	E8, graph id only	curve_ii_alt2.json, R2_W21 coefficients from -7 to 0
+M152CurveIiAlt2SeriesR3H04Accept	docstring	E8, graph id only	curve_ii_alt2.json, R3_H04 coefficients from -2 to 5
+M152CurveIiAlt2SeriesR4H13Accept	docstring	E8, graph id only	curve_ii_alt2.json, R4_H13 coefficients from -4 to 3
+M152CurveIiAlt2SeriesR5H22Accept	docstring	E8, graph id only	curve_ii_alt2.json, R5_H22 coefficients from -6 to 1
+M152CurveIiAlt2SeriesR6H31Accept	docstring	E8, graph id only	curve_ii_alt2.json, R6_H31 coefficients from -8 to -1
+M152CurveIiAlt2SeriesR7H40Accept	docstring	E8, graph id only	curve_ii_alt2.json, R7_H40 coefficients from -10 to -3
+M152CurveIiFullClosings	docstring	E8, graph id only	swarm/M152/cert/curve_ii_full.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152CurveIiFullSeriesDaAccept	docstring	E8, graph id only	curve_ii_full.json, Da coefficients from -1 to 6
+M152CurveIiFullSeriesDeAccept	docstring	E8, graph id only	curve_ii_full.json, De coefficients from -3 to 4
+M152CurveIiFullSeriesDvAccept	docstring	E8, graph id only	curve_ii_full.json, Dv coefficients from -2 to 5
+M152CurveIiFullSeriesFieldCAccept	docstring	E8, graph id only	curve_ii_full.json field equation for c
+M152CurveIiFullSeriesFieldDAccept	docstring	E8, graph id only	curve_ii_full.json field equation for d
+M152CurveIiFullSeriesFieldTAccept	docstring	E8, graph id only	curve_ii_full.json field equation for t
+M152CurveIiFullSeriesFieldUAccept	docstring	E8, graph id only	curve_ii_full.json field equation for u
+M152CurveIiFullSeriesR0XiAccept	docstring	E8, graph id only	curve_ii_full.json, R0_Xi coefficients from -2 to 5
+M152CurveIiFullSeriesR1W12Accept	docstring	E8, graph id only	curve_ii_full.json, R1_W12 coefficients from -5 to 2
+M152CurveIiFullSeriesR2W21Accept	docstring	E8, graph id only	curve_ii_full.json, R2_W21 coefficients from -7 to 0
+M152CurveIiFullSeriesR3H04Accept	docstring	E8, graph id only	curve_ii_full.json, R3_H04 coefficients from -2 to 5
+M152CurveIiFullSeriesR4H13Accept	docstring	E8, graph id only	curve_ii_full.json, R4_H13 coefficients from -4 to 3
+M152CurveIiFullSeriesR5H22Accept	docstring	E8, graph id only	curve_ii_full.json, R5_H22 coefficients from -6 to 1
+M152CurveIiFullSeriesR6H31Accept	docstring	E8, graph id only	curve_ii_full.json, R6_H31 coefficients from -8 to -1
+M152CurveIiFullSeriesR7H40Accept	docstring	E8, graph id only	curve_ii_full.json, R7_H40 coefficients from -10 to -3
+M152DivideRUY3PY34Accept	docstring	E8, graph id only	M152 curve_ii_full, RUY3PY34 divided by W0^5 on W0 nonzero
+M152DivideRUY3PY45Accept	docstring	E8, graph id only	M152 curve_ii_full, RUY3PY45 divided by W0^7 on W0 nonzero
+M152DregA5f03b8fFirstClosings	docstring	E8, graph id only	swarm/M152/cert/dreg_a5f03b8f_first.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152ElimRUY3PY34Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0 step RUY3PY34
+M152ElimRUY3PY45Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0 step RUY3PY45
+M152ElimRUzY34Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RUzY34
+M152ElimRUzY3PAccept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RUzY3P
+M152ElimRUzY45Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RUzY45
+M152ElimRVY34Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0 step RVY34
+M152ElimRVY3PAccept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0 step RVY3P
+M152ElimRVY45Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0 step RVY45
+M152ElimRVzY34Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY34
+M152ElimRVzY3PAccept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY3P
+M152ElimRVzY45Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step RVzY45
+M152ElimY45Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0=0 step Y45
+M152ElimgStep0Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0=0 step g
+M152ElimgStep1Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491=0 step g
+M152ElimgStep2Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0!=0/160*U^2 - 1262*U + 2491!=0 step g
+M152Elimr0Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0=0 step r0
+M152Elimr1Accept	docstring	E8, graph id only	M152/curve_ii_full root/x0=1/W0=0 step r1
+M152StaticM14664ScalingClosings	docstring	E8, graph id only	swarm/M152/cert/static_M146_6.4_scaling.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM14664ScalingReductionAccept	docstring	E8, same root-form numerators; imported weighted blocks regenerated	static_M146_6.4_scaling.json static reduction from its checked weighted forms
+M152StaticM14664ScalingWeights	docstring	weighted export correction, original M152 top bands on every source row	static_M146_6.4_scaling.json
+M152StaticM148Prop2Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop2ReductionAccept	docstring	E8, same root-form numerators; imported weighted blocks regenerated	static_M148_prop2.json static reduction from its checked weighted forms
+M152StaticM148Prop2Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop2.json
+M152StaticM148Prop3Side1W1Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side1_w1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side1W1ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side1_w1.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side1W1Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side1_w1.json
+M152StaticM148Prop3Side1W2Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side1_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side1W2ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side1_w2.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side1W2Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side1_w2.json
+M152StaticM148Prop3Side1W3Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side1_w3.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side1W3ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side1_w3.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side1W3Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side1_w3.json
+M152StaticM148Prop3Side2W1Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side2_w1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side2W1ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side2_w1.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side2W1Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side2_w1.json
+M152StaticM148Prop3Side2W2Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side2_w2.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side2W2ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side2_w2.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side2W2Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side2_w2.json
+M152StaticM148Prop3Side2W3Closings	docstring	E8, graph id only	swarm/M152/cert/static_M148_prop3_side2_w3.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M152StaticM148Prop3Side2W3ReductionAccept	statement	homogeneous root target, frozen branch check, explicit a=1 equality	static_M148_prop3_side2_w3.json static reduction from its checked weighted forms
+M152StaticM148Prop3Side2W3Weights	docstring	weighted export correction, original M152 top bands on every source row	static_M148_prop3_side2_w3.json
+M155Alt1R1FiniteClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R1_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R1FiniteDivisionsAccept	docstring	E8, graph id only	alt1_R1_finite.json Divisions
+M155Alt1R1FiniteLinearAccept	docstring	E8, graph id only	alt1_R1_finite.json Linear
+M155Alt1R1FinitePivotsAccept	docstring	E8, graph id only	alt1_R1_finite.json Pivots
+M155Alt1R1FiniteReductionsAccept	docstring	E8, graph id only	alt1_R1_finite.json Reductions
+M155Alt1R1FiniteSeriesC3Accept	docstring	E8, graph id only	alt1_R1_finite.json, C3 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesCvAccept	docstring	E8, graph id only	alt1_R1_finite.json, Cv coefficients from 0 to 3
+M155Alt1R1FiniteSeriesDaAccept	docstring	E8, graph id only	alt1_R1_finite.json, Da coefficients from 0 to 3
+M155Alt1R1FiniteSeriesFieldTAccept	docstring	E8, graph id only	alt1_R1_finite.json field equation for t
+M155Alt1R1FiniteSeriesR0XiAccept	docstring	E8, graph id only	alt1_R1_finite.json, R0_Xi coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR1W12Accept	docstring	E8, graph id only	alt1_R1_finite.json, R1_W12 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR2W21Accept	docstring	E8, graph id only	alt1_R1_finite.json, R2_W21 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR3H04Accept	docstring	E8, graph id only	alt1_R1_finite.json, R3_H04 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR4H13Accept	docstring	E8, graph id only	alt1_R1_finite.json, R4_H13 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR5H22Accept	docstring	E8, graph id only	alt1_R1_finite.json, R5_H22 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR6H31Accept	docstring	E8, graph id only	alt1_R1_finite.json, R6_H31 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesR7H40Accept	docstring	E8, graph id only	alt1_R1_finite.json, R7_H40 coefficients from 0 to 3
+M155Alt1R1FiniteSeriesW11Accept	docstring	E8, graph id only	alt1_R1_finite.json, W11 coefficients from 0 to 3
+M155Alt1R1FiniteSplitsAccept	docstring	E8, graph id only	alt1_R1_finite.json Splits
+M155Alt1R1FirstExponentClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R1_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2FiniteClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R2_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2FiniteSeriesC3Accept	docstring	E8, graph id only	alt1_R2_finite.json, C3 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesCvAccept	docstring	E8, graph id only	alt1_R2_finite.json, Cv coefficients from 0 to 3
+M155Alt1R2FiniteSeriesDaAccept	docstring	E8, graph id only	alt1_R2_finite.json, Da coefficients from 0 to 3
+M155Alt1R2FiniteSeriesFieldTAccept	docstring	E8, graph id only	alt1_R2_finite.json field equation for t
+M155Alt1R2FiniteSeriesR0XiAccept	docstring	E8, graph id only	alt1_R2_finite.json, R0_Xi coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR1W12Accept	docstring	E8, graph id only	alt1_R2_finite.json, R1_W12 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR2W21Accept	docstring	E8, graph id only	alt1_R2_finite.json, R2_W21 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR3H04Accept	docstring	E8, graph id only	alt1_R2_finite.json, R3_H04 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR4H13Accept	docstring	E8, graph id only	alt1_R2_finite.json, R4_H13 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR5H22Accept	docstring	E8, graph id only	alt1_R2_finite.json, R5_H22 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR6H31Accept	docstring	E8, graph id only	alt1_R2_finite.json, R6_H31 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesR7H40Accept	docstring	E8, graph id only	alt1_R2_finite.json, R7_H40 coefficients from 0 to 3
+M155Alt1R2FiniteSeriesW11Accept	docstring	E8, graph id only	alt1_R2_finite.json, W11 coefficients from 0 to 3
+M155Alt1R2FiniteTreeAccept	docstring	E8, graph id only	alt1_R2_finite.json
+M155Alt1R2FirstExponentClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R2_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW0m1Closings	docstring	E8, graph id only	swarm/M155/cert/alt1_R2_sqrt_finite_W0m1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW0m1SeriesC3Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, C3 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesCvAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, Cv coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesDaAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, Da coefficients from 0 to 14
+M155Alt1R2SqrtFiniteW0m1SeriesFieldTAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json field equation for t
+M155Alt1R2SqrtFiniteW0m1SeriesR0XiAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R0_Xi coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR1W12Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R1_W12 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0m1SeriesR2W21Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R2_W21 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0m1SeriesR3H04Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R3_H04 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR4H13Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R4_H13 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR5H22Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R5_H22 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR6H31Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R6_H31 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesR7H40Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, R7_H40 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0m1SeriesW11Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json, W11 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0m1TreeAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0m1.json
+M155Alt1R2SqrtFiniteW0p1Closings	docstring	E8, graph id only	swarm/M155/cert/alt1_R2_sqrt_finite_W0p1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW0p1SeriesC3Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, C3 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesCvAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, Cv coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesDaAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, Da coefficients from 0 to 14
+M155Alt1R2SqrtFiniteW0p1SeriesFieldTAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json field equation for t
+M155Alt1R2SqrtFiniteW0p1SeriesR0XiAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R0_Xi coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR1W12Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R1_W12 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0p1SeriesR2W21Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R2_W21 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0p1SeriesR3H04Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R3_H04 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR4H13Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R4_H13 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR5H22Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R5_H22 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR6H31Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R6_H31 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesR7H40Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, R7_H40 coefficients from 0 to 9
+M155Alt1R2SqrtFiniteW0p1SeriesW11Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json, W11 coefficients from -5 to 4
+M155Alt1R2SqrtFiniteW0p1TreeAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W0p1.json
+M155Alt1R2SqrtFiniteW2ne1Closings	docstring	E8, graph id only	swarm/M155/cert/alt1_R2_sqrt_finite_W2ne1.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R2SqrtFiniteW2ne1SeriesC3Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, C3 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesCvAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, Cv coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesDaAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, Da coefficients from 0 to 6
+M155Alt1R2SqrtFiniteW2ne1SeriesFieldTAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json field equation for t
+M155Alt1R2SqrtFiniteW2ne1SeriesR0XiAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R0_Xi coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR1W12Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R1_W12 coefficients from -1 to 4
+M155Alt1R2SqrtFiniteW2ne1SeriesR2W21Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R2_W21 coefficients from -1 to 4
+M155Alt1R2SqrtFiniteW2ne1SeriesR3H04Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R3_H04 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR4H13Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R4_H13 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR5H22Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R5_H22 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR6H31Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R6_H31 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesR7H40Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, R7_H40 coefficients from 0 to 5
+M155Alt1R2SqrtFiniteW2ne1SeriesW11Accept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json, W11 coefficients from -1 to 4
+M155Alt1R2SqrtFiniteW2ne1TreeAccept	docstring	E8, graph id only	alt1_R2_sqrt_finite_W2ne1.json
+M155Alt1R2SqrtFirstExponentClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R2_sqrt_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R43SqrtFiniteClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R4_3_sqrt_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt1R43SqrtFiniteSeriesC3Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, C3 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesCvAccept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, Cv coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesDaAccept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, Da coefficients from 0 to 6
+M155Alt1R43SqrtFiniteSeriesFieldTAccept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json field equation for t
+M155Alt1R43SqrtFiniteSeriesR0XiAccept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R0_Xi coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR1W12Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R1_W12 coefficients from -1 to 4
+M155Alt1R43SqrtFiniteSeriesR2W21Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R2_W21 coefficients from -1 to 4
+M155Alt1R43SqrtFiniteSeriesR3H04Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R3_H04 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR4H13Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R4_H13 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR5H22Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R5_H22 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR6H31Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R6_H31 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesR7H40Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, R7_H40 coefficients from 0 to 5
+M155Alt1R43SqrtFiniteSeriesW11Accept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json, W11 coefficients from -1 to 4
+M155Alt1R43SqrtFiniteTreeAccept	docstring	E8, graph id only	alt1_R4_3_sqrt_finite.json
+M155Alt1R43SqrtFirstExponentClosings	docstring	E8, graph id only	swarm/M155/cert/alt1_R4_3_sqrt_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt3FiniteClosings	docstring	E8, graph id only	swarm/M155/cert/alt3_finite.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155Alt3FiniteSeriesC3Accept	docstring	E8, graph id only	alt3_finite.json, C3 coefficients from -2 to 1
+M155Alt3FiniteSeriesCvAccept	docstring	E8, graph id only	alt3_finite.json, Cv coefficients from -2 to 1
+M155Alt3FiniteSeriesDaAccept	docstring	E8, graph id only	alt3_finite.json, Da coefficients from -2 to 1
+M155Alt3FiniteSeriesFieldTAccept	docstring	E8, graph id only	alt3_finite.json field equation for t
+M155Alt3FiniteSeriesR0XiAccept	docstring	E8, graph id only	alt3_finite.json, R0_Xi coefficients from -3 to 1
+M155Alt3FiniteSeriesR1W12Accept	docstring	E8, graph id only	alt3_finite.json, R1_W12 coefficients from -3 to 1
+M155Alt3FiniteSeriesR2W21Accept	docstring	E8, graph id only	alt3_finite.json, R2_W21 coefficients from -3 to 1
+M155Alt3FiniteSeriesR3H04Accept	docstring	E8, graph id only	alt3_finite.json, R3_H04 coefficients from -4 to 1
+M155Alt3FiniteSeriesR4H13Accept	docstring	E8, graph id only	alt3_finite.json, R4_H13 coefficients from -4 to 1
+M155Alt3FiniteSeriesR5H22Accept	docstring	E8, graph id only	alt3_finite.json, R5_H22 coefficients from -4 to 1
+M155Alt3FiniteSeriesR6H31Accept	docstring	E8, graph id only	alt3_finite.json, R6_H31 coefficients from -4 to 1
+M155Alt3FiniteSeriesR7H40Accept	docstring	E8, graph id only	alt3_finite.json, R7_H40 coefficients from -4 to 1
+M155Alt3FiniteSeriesW11Accept	docstring	E8, graph id only	alt3_finite.json, W11 coefficients from -3 to 1
+M155Alt3FiniteTreeAccept	docstring	E8, graph id only	alt3_finite.json
+M155Alt3FirstExponentClosings	docstring	E8, graph id only	swarm/M155/cert/alt3_first_exponent.json, terminal polynomial obligations. The frozen checker accepts every listed closing.
+M155ClearingC3Accept	docstring	E8, graph id only	M155 C3, D(u) - D_u, clearing powers [1, 1, 1] in (c,d,t) order
+M155ClearingCvAccept	docstring	E8, graph id only	M155 Cv, D(v) - D_v, clearing powers [1, 1, 1] in (c,d,t) order
+M155ClearingDaAccept	docstring	E8, graph id only	M155 Da, D(a) - D_a, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingFieldCAccept	docstring	E8, graph id only	M155 FieldC, D(c) - D_c, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingFieldDAccept	docstring	E8, graph id only	M155 FieldD, D(d) - D_d, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingR0XiAccept	docstring	E8, graph id only	M155 R0_Xi, R0_Xi, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingR1W12Accept	docstring	E8, graph id only	M155 R1_W12, R1_W12, clearing powers [0, 0, 1] in (c,d,t) order
+M155ClearingR2W21Accept	docstring	E8, graph id only	M155 R2_W21, R2_W21, clearing powers [0, 0, 2] in (c,d,t) order
+M155ClearingR3H04Accept	docstring	E8, graph id only	M155 R3_H04, R3_H04, clearing powers [0, 0, 0] in (c,d,t) order
+M155ClearingR4H13Accept	docstring	E8, graph id only	M155 R4_H13, R4_H13, clearing powers [0, 0, 1] in (c,d,t) order
+M155ClearingR5H22Accept	docstring	E8, graph id only	M155 R5_H22, R5_H22, clearing powers [0, 0, 2] in (c,d,t) order
+M155ClearingR6H31Accept	docstring	E8, graph id only	M155 R6_H31, R6_H31, clearing powers [0, 0, 3] in (c,d,t) order
+M155ClearingR7H40Accept	docstring	E8, graph id only	M155 R7_H40, R7_H40, clearing powers [0, 0, 4] in (c,d,t) order
+M155ClearingW11Accept	docstring	E8, graph id only	M155 W11, D(e) - D_e, clearing powers [2, 2, 2] in (c,d,t) order
+M155ElimG1Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step G1
+M155ElimG2Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step G2
+M155ElimGdStep0Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Gd
+M155ElimHAccept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step H
+M155ElimK1Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step K1
+M155ElimK2Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step K2
+M155ElimUAccept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step U
+M155ElimVAccept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step V
+M155ElimY0Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Y0
+M155ElimY3Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Y3
+M155ElimZ03Accept	docstring	E8, graph id only	M155/alt1_R1_finite root/48*w0^2 + 13*w0*dl - 246=0 step Z03
+M164A30RemainderAccept	new	E5, step 2 A30 has canonical nonzero remainder of v-degree < 2 on the line	M164 G_cert step 4, the remainder of A30(rv,v) modulo the monic quadratic w is nonzero
+M164ConicRowsAccept	docstring	E3, census rows in the three-generator conic ideal	M164 G_cert step 1, each of the eight census rows belongs to (w, z-Z, u-rv)
+M164EliminantGCDAccept	statement	E6, both gcd factors equal [1]	M164 G_cert step 5, gcd of RA(5,a) and RB(5,a)
+M164LineDivisionAccept	docstring	E4, line division imports step 3 norms and exposes q30/q41	M164 G_cert step 4, step 3 norms in (w, u-rv) with quotients q30 and q41 on the line
+M164LineGCDAccept	statement	E5/E6, includes specialization, degree, remainder and both unit gcd factors	M164 G_cert step 4, residual quotients at r=5
+M164NormsAccept	docstring	E8, graph id only	M164 G_cert step 3, three norm identities and M31_41
+M164Q30AtFiveAccept	new	E5, degree-preserving specialization to gcd operand 1	M164 G_cert step 4, q30 at r=5 retains v-degree 6 and is a positive multiple of the corresponding gcd operand
+M164Q41AtFiveAccept	new	E5, degree-preserving specialization to gcd operand 2	M164 G_cert step 4, q41 at r=5 retains v-degree 8 and is a positive multiple of the corresponding gcd operand
+M164RAAccept	docstring	E8, graph id only	M164 G_cert step 5, generic RA (u denotes a)
+M164RAAtFiveAccept	docstring	E8, graph id only	M164 G_cert step 5, RA at r=5 with a-degree 46 retained and the recorded positive content
+M164RBAccept	docstring	E8, graph id only	M164 G_cert step 5, generic RB (u denotes a)
+M164RBAtFiveAccept	docstring	E8, graph id only	M164 G_cert step 5, RB at r=5 with a-degree 34 retained and the recorded positive content
+M164RowDivisionAccept	docstring	E5, expose A30 as a factor for reuse; same pseudo-division	M164 G_cert step 2, pseudo-remainders in z and Q31 factors
+NZeroC1Row0Accept	statement	E1, frozen seed and its scale at dl=1	M160 C1 row 0, L4_H03 at derivative order 0 and dl=1
+NZeroC1Row1Accept	docstring	E8, graph id; C1 group drops obsolete word table import	M160 C1 row 1, L4_H03 at derivative order 1 and dl=1
+NZeroC1Row2Accept	docstring	E8, graph id; C1 group drops obsolete word table import	M160 C1 row 2, L4_H03 at derivative order 2 and dl=1
+NZeroC1Row3Accept	statement	E1, frozen seed and its scale at dl=1	M160 C1 row 3, L5_W12 at derivative order 0 and dl=1
+NZeroC1Row4Accept	docstring	E8, graph id; C1 group drops obsolete word table import	M160 C1 row 4, L5_W12 at derivative order 1 and dl=1
+NZeroC1Row5Accept	docstring	E8, graph id; C1 group drops obsolete word table import	M160 C1 row 5, L5_W12 at derivative order 2 and dl=1
+NZeroC1Row6Accept	statement	E1, frozen seed and its scale at dl=1	M160 C1 row 6, L5_W21 at derivative order 0 and dl=1
+NZeroC1Row7Accept	docstring	E8, graph id; C1 group drops obsolete word table import	M160 C1 row 7, L5_W21 at derivative order 1 and dl=1
+NZeroC1Row8Accept	docstring	E8, graph id; C1 group drops obsolete word table import	M160 C1 row 8, L5_W21 at derivative order 2 and dl=1
+NZeroC2Corrections123Accept	new	E7, imported C2 multipliers give h times the five corrected C3 generators	M160 n0/lifts9.json and state_ranks9.py at (1, 2, 3), five C2 lifts at g=0 give h times the corrected C3 generators after the primitive row scalings
+NZeroC2Corrections135Accept	new	E7, imported C2 multipliers give h times the five corrected C3 generators	M160 n0/lifts9.json and state_ranks9.py at (1, 3, 5), five C2 lifts at g=0 give h times the corrected C3 generators after the primitive row scalings
+NZeroC2LiftsAccept	docstring	E8, graph id only	M160 n0/lifts9.json, all five nine-row boundary syzygies
+NZeroC3D123N161Accept	docstring	E8, graph id only	M160 n0/state_ranks9.py, C3 at 123. The order-161 minor of the full 336 by 161 degree-10 Macaulay matrix passes form 8a.
+NZeroC3D123N203Accept	docstring	E8, graph id only	M160 n0/state_ranks9.py, C3 at 123. The order-203 minor of the full 512 by 203 degree-11 Macaulay matrix passes form 8a.
+NZeroC3D123N560Accept	docstring	E8, graph id only	M160 n0/state_ranks9.py, C3 at 123. The order-560 minor of the full 742 by 581 degree-10 Macaulay matrix passes form 8a.
+NZeroC3D135N161Accept	docstring	E8, graph id only	M160 n0/state_ranks9.py, C3 at 135. The order-161 minor of the full 336 by 161 degree-10 Macaulay matrix passes form 8a.
+NZeroC3D135N203Accept	docstring	E8, graph id only	M160 n0/state_ranks9.py, C3 at 135. The order-203 minor of the full 512 by 203 degree-11 Macaulay matrix passes form 8a.
+NZeroC3D135N560Accept	docstring	E8, graph id only	M160 n0/state_ranks9.py, C3 at 135. The order-560 minor of the full 742 by 581 degree-10 Macaulay matrix passes form 8a.
+NZeroC7AxisAccept	docstring	E8, graph id only	M160 n0/axis9.py and verify9.txt, nine first-h remainders
+NZeroC8Res123Accept	docstring	E8, graph id only	X89 collision_certificate.txt, M165 C8 at (1,2,3)
+NZeroVertex123Accept	statement	E2, 13 nonvacuous relations	M165 verify.txt V1–V4 at (1, 2, 3), 13 polynomial relations among the generator-extracted radial layers. The generator checks the vanishing s0 and A layers and the two order-six factors
+NZeroVertex135Accept	statement	E2, 13 nonvacuous relations	M165 verify.txt V1–V4 at (1, 3, 5), 13 polynomial relations among the generator-extracted radial layers. The generator checks the vanishing s0 and A layers and the two order-six factors

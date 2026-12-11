@@ -1,0 +1,127 @@
+Local compiler: Lean 4.36.0, LEAN_NUM_THREADS=1, lane X134, cgroup cap 6 GiB.
+X134 branch af53b2c; final checked statements are identical at c054dc4.
+
+lake build QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Accept
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Replay1 (48s)
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Replay0 (22s)
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Replay (573ms)
+  Built QS.Proofs.M155Alt1R2SqrtFiniteW0p1SeriesW11Accept (471ms)
+  Build completed successfully (2121 jobs).
+The two interval groups cover 148 actual source monomials. Chart/power/prefix setup was built separately.
+
+#print axioms, after importing each of the three named public modules
+  QS.M155Alt1R2SqrtFiniteW0p1SeriesW11Accept.proof: [propext, Classical.choice, Quot.sound]
+  QS.M152CurveIiAlt2SeriesDeAccept.proof: [propext, Classical.choice, Quot.sound]
+  QS.M152CurveIiFullSeriesDeAccept.proof: [propext, Classical.choice, Quot.sound]
+
+Hash lint of materialized (eval%) literals: use cluster/lint_packed.py (docstring).
+43 accumulator windows covering complete R0Xi (M152 Alt2) and W11 (M155 W0p1).
+  1054 distinct block payloads; all >= 2^64; 1054 distinct low-64 classes; largest class 1.
+  Maximum 2-adic valuation 0; 0 payloads with valuation >= 32.
+All 865 frozen file hashes and all 911 draft source file hashes at af53b2c match the register.
+
+Source lint on all 911 series witness files at af53b2c found an explicit low-word class of
+14 in each chart's ReplayPowers. These are the frozen alphabet's 14 constant single-letter
+monomials, each used once in the image list. The M152 power data took 2.5 s to build.
+The separate packed-payload sample above measures the format used for the large tables.
+
+Workstation follow-up (exact public proof sources, X134).
+lake build QS.Proofs.M155Clearing{R3H04,R4H13,R5H22,R6H31,R7H40}Accept
+  Five successful public proofs, 33–41 s per module; 179.91 s for the job, 3882212 KiB peak.
+  Before the change X118 had stopped R3H04 at 4 GiB and the other four were pending.
+lake build QS.Proofs.M152CurveIiFullSeriesFieldUAccept
+  Alt2 and Full both pass. Job 96.49 s, 2123316 KiB peak. The original Alt2 proof was
+  killed at the 6 GiB cap after 43 s in this lane; X118 stopped it at 4 GiB.
+  The corrected W11 timings in the local build log are 22 s and 48 s.
+
+All ten M152/M155 grid replays passed: seven medium grids in 414 s, three large-modulus in 522.79 s.
+M164RAColumns0 passes eight checked univariate specializations and 776 point checks in 30.49 s.
+The two full M164 grids have 29,585 + 17,155 = 46,740 points. Both resHead guards pass.
+The 69 input-specialization files contain 51,229 distinct packed integers. Every low word
+is odd, and all 51,229 low words are distinct. The largest source file is under 2 MB.
+
+At 233ac60 the M164 RA and RB proofs both pass on all 46,740 original points (871.84 s,
+1,296,264 KiB maximum process with two Lake threads). Same-slice comparison: the 16
+points x=1..16 at y=305 took 16.70 s directly versus 1.27 s with the checked column;
+maximum RSS 2,864,360 and 1,086,664 KiB. Both include the Lean imports.
+At c054dc4 cluster 32608389 and 32608396 each accepted all nine public sqrt-chart rows
+without a sorry warning. Build times 15:33 and 14:46, maximum process under 3.5 GB,
+batch peaks 25.2 and 26.1 GB. The orchestrator verified the copied 18 artifacts with
+lake build --no-build. See rounds/R20/cluster_out/X134_sqrt_{plus,minus} in the main checkout.
+'QS.M164RAAccept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QS.M164RBAccept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NZeroC1Row2Accept passes in 191.58 s at 1,782,088 KiB. The 229 frozen field monomials
+become an expression tree with exactly the shape of sumRounds. The kernel checks each
+variable and the intermediate balanced sums, then the full public comparison. The
+largest result for C1 row 2 has 8,992 terms. Repacking a partial, a variable derivative
+and the final result produced 1,092 distinct payloads and 1,092 distinct odd low words.
+Post-C1 register audit: 865 frozen file hashes, 1,309 X134 draft data hashes and 2,787
+changed Lean sources pass. The C1 helper takes List.toChunks through its existing QS/Mathlib
+imports, as required by the project's source import scan.
+
+At 826f692, all five C1 replay roots are now current in one local Lake verification:
+  lake build --no-build QS.Proofs.NZeroC1Row{2,4,5,7,8}Accept
+  All targets up-to-date (3337 jobs).
+The fresh row 5 build passed its last balanced sum at 21 s, the public comparison at 21 s
+and the public wrapper at 539 ms. Row 8's public wrapper took 551 ms. The complete
+project source scan enumerated 4,922 files and 2,431 register rows with zero forbidden
+hits, missing rows or register errors. The separate hash audit at this revision counted
+865 intact frozen files, 1,428 matching draft hashes and 3,042 changed Lean sources.
+
+R43 R0Xi passed all three kernel interval modules in 17, 79 and 8.2 seconds, then
+the comparison/assembly in 1.2 s and its public theorem in 432 ms. Combined with
+the last C1 recheck: 3,509 Lake jobs, elapsed 519.96 s, max RSS 3,619,072 KiB.
+Job 32612520 accepted both complete public trees at 826f692: 209 s for the 166-node
+R43 tree, 368 s for the 671-node Alt3 tree, elapsed 375.71 s, max RSS 42,892,588 KiB.
+The generated state-by-state tree experiment was unnecessary for these final proofs.
+
+At b79eada each of the four previously failing Alt3 proposal modules
+QS.Data.M155Alt3FiniteSeries{R3H04,R4H13,R6H31,R7H40}Replay1 passed in 7.6–8.0 s.
+Including their preceding dependencies: 81.33 s, 1,222,360 KiB, 1,523 jobs, exit 0.
+The project hash audit counted 865 frozen files, 1,428 draft hashes, and 3,049
+changed Lean sources. Hash lint on 16 corrected R3H04/R7H40 proposal windows found
+2,679 distinct packed literals, 2,675 low words, largest class 2, no even literals.
+
+The late Alt3 proposals compiled through the final accumulator for all nine rows.
+The final checker comparisons and chart expression shapes, conditional only on the
+segment equality, passed on all nine, in 1.00–3.23 seconds each. These tests do not
+count as full acceptances; the cluster interval modules supply the segment equalities.
+Reproduce with swarm/X134/cluster/alt3_guards.py. The original public build stopped
+at the 6 GiB aggregate workstation cap during the shared Alt3 prefix table; groups
+0 through 8 and the complete chart powers passed locally before that stop.
+
+A separate local replay has now proved the exact public proposition and named
+QS.M155Alt3FiniteSeriesW11Accept.proof. All 148 frozen source monomials were
+checked in intervals of two. Starting with source position 132, unit-coefficient
+products are checked one image power at a time. The unsplit two-monomial decision
+was killed at 6,473,084 KiB. The final materialized-product run completed in
+261.89 s at 3,501,512 KiB, following previously compiled initial intervals.
+This time excludes those preceding stages. Every original guard and the published
+coefficient comparison are included. The isolated import gave:
+  'QS.M155Alt3FiniteSeriesW11Accept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+The production module uses the common chart prefix table in canonical job 32616742.
+The local route is reproducible with cluster/small_alt3.py (W11).
+
+The 250 production proof roots import 3,885 distinct QS modules and 18 external
+Mathlib roots. There are zero sorry/admit/sorryAx occurrences in those QS sources
+after removing comments and strings (cluster/audit.py). This source scan is
+separate from the compiler's axiom report.
+
+Alt3 R0Xi also passed in the separate local route. All 331 source monomials and the
+final frozen comparison were checked. The exact public theorem compiled in the
+isolated import root in 654.02 s, with maximum process RSS of 2,962,212 KiB,
+using the nine prefix groups already built for W11. All 147 generated module
+sources matched the tested sources token-for-token (comments and whitespace ignored).
+  'QS.M155Alt3FiniteSeriesR0XiAccept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reproduce with cluster/small_alt3.py R0Xi. The main project still uses its shared
+prefix table, so there is no change to the active corrected canonical checkout.
+
+Direct #print axioms on the 178 Lake-current public roots completed in 17.14 s
+at 1,194,540 KiB: 22 used no axioms, 47 only propext, five propext and Quot.sound,
+and 104 propext, Classical.choice and Quot.sound. The ledger gives each result.
+The two isolated Alt3 proofs add two more standard-only axiom reports. All 71 W11
+and 147 R0Xi generated source files from the committed local reproducer match
+their kernel-checked counterparts after removing comments and whitespace. The
+final W11 factor/assembly replay using the exact reproducer's first two partial
+products passed with the same three axioms (warm replay: 133.42 s, 3,501,696 KiB).

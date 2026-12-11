@@ -1,0 +1,93 @@
+lean/QS/Data/M152StaticM14664ScalingWeightsL0Part0.lean: 222 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 768 distinct, 682 >= 2^64 in 278 low-64 classes (largest 14)
+lean/QS/Data/M152StaticM14664ScalingWeightsL3Part2.lean: 685 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 1744 distinct, 1744 >= 2^64 in 532 low-64 classes (largest 27)
+lean/QS/Data/M152StaticM14664ScalingWeightsL4Part2.lean: 689 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 1702 distinct, 1702 >= 2^64 in 532 low-64 classes (largest 27)
+lean/QS/Data/M152StaticM14664ScalingWeightsL5Part1.lean: 1517 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 23; 0 with valuation >= 32
+    codes: 3840 distinct, 3840 >= 2^64 in 1159 low-64 classes (largest 25)
+lean/QS/Data/M152StaticM14664ScalingWeightsL5Part2.lean: 304 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 18; 0 with valuation >= 32
+    codes: 1040 distinct, 1040 >= 2^64 in 415 low-64 classes (largest 16)
+lean/QS/Data/M152StaticM14664ScalingWeightsL6Part2.lean: 688 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 1729 distinct, 1729 >= 2^64 in 529 low-64 classes (largest 27)
+lean/QS/Data/M152StaticM14664ScalingWeightsL7Part2.lean: 677 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 1763 distinct, 1763 >= 2^64 in 532 low-64 classes (largest 27)
+lean/QS/Data/M152StaticM148Prop2WeightsT3Part0.lean: 3065 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 25; 0 with valuation >= 32
+    codes: 3840 distinct, 3643 >= 2^64 in 1428 low-64 classes (largest 18)
+lean/QS/Data/M152StaticM148Prop2WeightsT5Part0.lean: 2302 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 26; 0 with valuation >= 32
+    codes: 3840 distinct, 3667 >= 2^64 in 1319 low-64 classes (largest 19)
+lean/QS/Data/M152StaticM148Prop3Side1W1Reduction.lean: 13 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 9; 0 with valuation >= 32
+    codes: 21 distinct, 14 >= 2^64 in 14 low-64 classes (largest 1)
+lean/QS/Data/M152StaticM148Prop3Side1W1WeightsL0Part0.lean: 218 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 630 distinct, 597 >= 2^64 in 227 low-64 classes (largest 15)
+lean/QS/Data/M152StaticM148Prop3Side1W1WeightsL1Part0.lean: 1075 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2577 distinct, 2490 >= 2^64 in 587 low-64 classes (largest 42)
+lean/QS/Data/M152StaticM148Prop3Side1W1WeightsXPart0.lean: 1095 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 18; 0 with valuation >= 32
+    codes: 2539 distinct, 2513 >= 2^64 in 606 low-64 classes (largest 42)
+lean/QS/Data/M152StaticM148Prop3Side1W2Reduction.lean: 11 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 6; 0 with valuation >= 32
+    codes: 16 distinct, 9 >= 2^64 in 9 low-64 classes (largest 1)
+lean/QS/Data/M152StaticM148Prop3Side1W2WeightsL0Part0.lean: 218 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 630 distinct, 597 >= 2^64 in 227 low-64 classes (largest 15)
+lean/QS/Data/M152StaticM148Prop3Side1W2WeightsL1Part0.lean: 1075 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2577 distinct, 2490 >= 2^64 in 587 low-64 classes (largest 42)
+lean/QS/Data/M152StaticM148Prop3Side1W2WeightsXPart0.lean: 1095 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 18; 0 with valuation >= 32
+    codes: 2539 distinct, 2513 >= 2^64 in 606 low-64 classes (largest 42)
+lean/QS/Data/M152StaticM148Prop3Side1W3Reduction.lean: 11 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 6; 0 with valuation >= 32
+    codes: 16 distinct, 9 >= 2^64 in 9 low-64 classes (largest 1)
+lean/QS/Data/M152StaticM148Prop3Side1W3WeightsL0Part0.lean: 218 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 630 distinct, 597 >= 2^64 in 227 low-64 classes (largest 15)
+lean/QS/Data/M152StaticM148Prop3Side1W3WeightsL1Part0.lean: 1075 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2577 distinct, 2490 >= 2^64 in 587 low-64 classes (largest 42)
+lean/QS/Data/M152StaticM148Prop3Side1W3WeightsXPart0.lean: 1095 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 18; 0 with valuation >= 32
+    codes: 2539 distinct, 2513 >= 2^64 in 606 low-64 classes (largest 42)
+lean/QS/Data/M152StaticM148Prop3Side2W1Reduction.lean: 13 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 9; 0 with valuation >= 32
+    codes: 21 distinct, 14 >= 2^64 in 14 low-64 classes (largest 1)
+lean/QS/Data/M152StaticM148Prop3Side2W1WeightsL0Part0.lean: 216 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 656 distinct, 622 >= 2^64 in 214 low-64 classes (largest 18)
+lean/QS/Data/M152StaticM148Prop3Side2W1WeightsL1Part0.lean: 1075 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2637 distinct, 2551 >= 2^64 in 585 low-64 classes (largest 45)
+lean/QS/Data/M152StaticM148Prop3Side2W1WeightsXPart0.lean: 1089 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2592 distinct, 2555 >= 2^64 in 588 low-64 classes (largest 45)
+lean/QS/Data/M152StaticM148Prop3Side2W2Reduction.lean: 11 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 6; 0 with valuation >= 32
+    codes: 16 distinct, 9 >= 2^64 in 9 low-64 classes (largest 1)
+lean/QS/Data/M152StaticM148Prop3Side2W2WeightsL0Part0.lean: 216 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 656 distinct, 622 >= 2^64 in 214 low-64 classes (largest 18)
+lean/QS/Data/M152StaticM148Prop3Side2W2WeightsL1Part0.lean: 1075 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2637 distinct, 2551 >= 2^64 in 585 low-64 classes (largest 45)
+lean/QS/Data/M152StaticM148Prop3Side2W2WeightsXPart0.lean: 1089 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2592 distinct, 2555 >= 2^64 in 588 low-64 classes (largest 45)
+lean/QS/Data/M152StaticM148Prop3Side2W3Reduction.lean: 11 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 6; 0 with valuation >= 32
+    codes: 16 distinct, 9 >= 2^64 in 9 low-64 classes (largest 1)
+lean/QS/Data/M152StaticM148Prop3Side2W3WeightsL0Part0.lean: 216 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 656 distinct, 622 >= 2^64 in 214 low-64 classes (largest 18)
+lean/QS/Data/M152StaticM148Prop3Side2W3WeightsL1Part0.lean: 1075 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2637 distinct, 2551 >= 2^64 in 585 low-64 classes (largest 45)
+lean/QS/Data/M152StaticM148Prop3Side2W3WeightsXPart0.lean: 1089 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 19; 0 with valuation >= 32
+    codes: 2592 distinct, 2555 >= 2^64 in 588 low-64 classes (largest 45)
+lean/QS/Data/M164A30Remainder.lean: 37 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 14; 0 with valuation >= 32
+    codes: 19 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/M164ConicRows.lean: 942 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 12; 0 with valuation >= 32
+    codes: 454 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/M164LineDivision.lean: 1667 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 38; 53 with valuation >= 32
+    codes: 1050 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/M164RowDivision.lean: 636 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 18; 0 with valuation >= 32
+    codes: 447 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/NZeroC1Group0.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/NZeroC1Group1.lean: 2 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 10; 0 with valuation >= 32
+    codes: 2 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/NZeroC1Group2.lean: 2 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 10; 0 with valuation >= 32
+    codes: 2 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/NZeroC2Corrections123.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/NZeroC2Corrections135.lean: 0 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 0; 0 with valuation >= 32
+lean/QS/Data/NZeroVertex123.lean: 159 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 20; 0 with valuation >= 32
+    codes: 129 distinct, 52 >= 2^64 in 45 low-64 classes (largest 5)
+lean/QS/Data/NZeroVertex135.lean: 162 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 15; 0 with valuation >= 32
+    codes: 129 distinct, 52 >= 2^64 in 45 low-64 classes (largest 5)
+lean/QS/Data/NZeroC3Full123.lean: 1648 distinct coefficients, 390 of them >= 2^64 in 388 low-64 classes (largest 2); max 2-adic valuation 16; 0 with valuation >= 32
+    codes: 442 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/NZeroC3Full135.lean: 1652 distinct coefficients, 390 of them >= 2^64 in 388 low-64 classes (largest 2); max 2-adic valuation 18; 0 with valuation >= 32
+    codes: 442 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/NZeroC2Lifts.lean: 629 distinct coefficients, 150 of them >= 2^64 in 142 low-64 classes (largest 2); max 2-adic valuation 12; 0 with valuation >= 32
+    codes: 302 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
+lean/QS/Data/M164Norms.lean: 3541 distinct coefficients, 0 of them >= 2^64 in 0 low-64 classes (largest 0); max 2-adic valuation 38; 92 with valuation >= 32
+    codes: 1526 distinct, 0 >= 2^64 in 0 low-64 classes (largest 0)
