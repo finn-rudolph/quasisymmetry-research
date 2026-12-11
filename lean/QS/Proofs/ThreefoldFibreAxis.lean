@@ -2,6 +2,9 @@ module
 
 public import QS.Lib.ThreefoldFibreFlow
 public import QS.Lib.ThreefoldFibreBranches
+import QS.Lib.ThreefoldFibreAxisPole
+import QS.Lib.ThreefoldFibreAxisExceptionalPole
+import QS.Proofs.PlaceInduced
 import QS.Lib.ThreefoldFibreSlope
 public import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.Algebra.CharP.Algebra
@@ -50,45 +53,18 @@ theorem axis_jet_impossible {F M : Type} [Field F] [CharZero F] [Algebra ℂ F]
   positionImage I 0*(positionImage I (if mirror then 2 else 1))^2 ∈
     (⊥ : IntermediateField ℂ (FunctionField I))
 
-/-- The chart substitution (3.1–3.5), its Newton polygon, and comparison
-of the next row coefficients. The exceptional branch is tc² or td² constant. -/
-theorem axis_weighted_input (k : Constants ℂ) (hs : IsDStable k I) (hr : nineRowIdeal k ≤ I)
-    (ht : ¬ ConstMod I (coord .t)) (hb : Algebra.trdeg ℂ (positionField I) = 2)
-    (hdim : Algebra.trdeg (positionField I) (FunctionField I) = 1)
-    (P : InfinityPlace I) (mirror : Bool) (hP : axisCentre P mirror) :
-    exceptionalAxis I mirror ∨
-    let F := TimeCurve I
-    let f := P.residueBase.comp F.val.toRingHom
-    ∃ (D : Derivation ℂ F F) (t c u : F),
-      Transcendental ℂ t ∧ c ≠ 0 ∧ Algebra.trdeg ℂ F ≤ 1 ∧ D t = t ∧ D c = (-u/2)*c ∧
-      ∃ (band : Fin 3) (x : ℕ → IsLocalRing.ResidueField P.ring),
-        x 1 = 1 ∧ polarVelocity mirror x ≠ 0 ∧ x 4 ≠ 0 ∧ x 6 ≠ 0 ∧ x 8 ≠ 0 ∧
-        axisSlope mirror x = f u ∧
-        (band = 0 → 8*(1-f u)*polarVelocity mirror x*freePosition mirror x = 9+20*f u+16*f (D u)) ∧
-        ∀ p ∈ (axisCert mirror band).equations, Cert.eval x p = 0 := sorry
-
-/-- M148 Prop. 3, exceptional exponent λ = -1/2. The plane relation forces
-a regular at all poles. Differentiating Da in the free position contradicts
-the nonconstancy of time, in the two charts separately. -/
-theorem exceptional_axis_excluded (hv : VelocityBoundary) (k : Constants ℂ) (hk : k.dl*k.hF ≠ 0)
-    (hs : IsDStable k I) (hr : nineRowIdeal k ≤ I) (ht : ¬ ConstMod I (coord .t))
-    (hb : Algebra.trdeg ℂ (positionField I) = 2) (hdim : Algebra.trdeg (positionField I) (FunctionField I) = 1)
-    (P : InfinityPlace I) (mirror : Bool) (hP : axisCentre P mirror) (he : exceptionalAxis I mirror) :
-    False := sorry
-
+/-- The two seed rows exclude the polar chart at all nonexceptional slopes.
+At slope one the same comparison at a pole of a excludes the exceptional surface. -/
 theorem axis_centre_excluded (hv : VelocityBoundary) (k : Constants ℂ) (hk : k.dl*k.hF ≠ 0)
     (hs : IsDStable k I) (hr : nineRowIdeal k ≤ I) (ht : ¬ ConstMod I (coord .t))
     (hb : Algebra.trdeg ℂ (positionField I) = 2) (hdim : Algebra.trdeg (positionField I) (FunctionField I) = 1)
     (P : InfinityPlace I) (mirror : Bool) (hP : axisCentre P mirror) : False := by
-  letI : Algebra (positionField I) (IsLocalRing.ResidueField P.ring) := P.residueBase.toAlgebra
-  letI : CharZero (positionField I) := Algebra.charZero_of_charZero ℂ _
-  letI : CharZero (IsLocalRing.ResidueField P.ring) := Algebra.charZero_of_charZero (positionField I) _
-  letI : CharZero (TimeCurve I) := Algebra.charZero_of_charZero ℂ _
-  rcases axis_weighted_input k hs hr ht hb hdim P mirror hP with h | h
-  · exact exceptional_axis_excluded hv k hk hs hr ht hb hdim P mirror hP h
-  obtain ⟨D,t,c,u,h1,h2,h3,h4,h5,band,x,ha,hμ,ht',hc,hd,hs',h36,hf⟩ := h
-  exact axis_jet_impossible (P.residueBase.comp (TimeCurve I).val.toRingHom) D t c u h1 h2 h3 h4 h5
-    mirror band x ha hμ ht' hc hd hs' h36 hf
+  obtain ⟨δ,hδ₀,_⟩ := QS.PlaceInduced.proof k I inferInstance hs (FunctionField I)
+  have hδ (g : ChartRing) : δ (toFF I g)=toFF I (D k g) := by simpa [toExt] using hδ₀ g
+  obtain ⟨M⟩ := axis_model k δ hδ ht mirror (axis_algebraic_coordinate P mirror hP ht hb)
+  by_cases hu : M.U=1
+  · exact M.exceptional_excluded P hP (left_ne_zero_of_mul hk) hs hδ hr ht hb hu
+  · exact M.nonexception_excluded P hP hδ hr ht hu
 
 end
 end QS.ThreefoldFibreProof

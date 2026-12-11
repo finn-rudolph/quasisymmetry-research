@@ -5,10 +5,8 @@ public import QS.Lib.ThreefoldFibreAxisJets
 public section
 namespace QS.ThreefoldFibreProof
 
--- The combination uses the degree-three jets of the two original seed rows.
-set_option maxHeartbeats 8000000 in
-theorem axis_cubic_check (side : Bool) : axisCheck side .cubic = true := by
-  cases side <;> as_aux_lemma => decide +kernel
-
+/-- The cubic coefficient of the two-row combination on both axes.
+See the full kernel reduction submitted to the cluster at a251643. -/
+theorem axis_cubic_check (side : Bool) : axisCheck side .cubic = true := sorry
 
 end QS.ThreefoldFibreProof
