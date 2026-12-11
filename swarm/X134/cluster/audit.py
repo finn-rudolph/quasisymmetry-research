@@ -5,6 +5,7 @@
 Use cluster/lint_packed.py for the Mathlib eval% series and C1 proposals.
 """
 from collections import Counter
+import csv
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -49,3 +50,30 @@ print(f'{len(frozen)} frozen files and {len(draft)} draft sources match their ha
       f'{len(changed)} changed Lean files have no forbidden hits.')
 print(f'M164: {len(codes)} distinct packed integers, {len(low)} low words; '
       f'largest class {max(low.values())}; even payloads {sum(n % 2 == 0 for n in codes)}.')
+
+# An accepted proof can use lemmas from other project modules. Check the full
+# source closure in addition to the general project's forbidden-construct scan.
+with (repo / 'swarm/X118/statement_changes.tsv').open() as source:
+    records = csv.reader(source, delimiter='\t')
+    next(records)
+    todo = ['QS.Proofs.'+record[0] for record in records]
+assert len(todo) == len(set(todo)) == 250
+closed = set()
+external = set()
+placeholder = re.compile(r'\b(?:sorry|admit|sorryAx)\b')
+while todo:
+    mod = todo.pop()
+    if mod in closed:
+        continue
+    closed.add(mod)
+    src = (lean / Path(*mod.split('.')).with_suffix('.lean')).read_text()
+    for dep in re.findall(r'^(?:public |meta )*import ([\w.]+)', src, re.M):
+        if dep.startswith('QS.'):
+            todo.append(dep)
+        else:
+            external.add(dep)
+    if placeholder.search(src):
+        assert not placeholder.search(check.strip_lean(src)), mod
+assert all(dep.startswith('Mathlib.') for dep in external)
+print(f'{len(closed)} transitive QS modules for the 250 public roots, {len(external)} external Mathlib imports; '
+      'zero sorry/admit/sorryAx source hits.')

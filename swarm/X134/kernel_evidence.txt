@@ -102,3 +102,8 @@ coefficient comparison are included. The isolated import gave:
   'QS.M155Alt3FiniteSeriesW11Accept.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 The production module uses the common chart prefix table in canonical job 32616742.
 The local route is reproducible with cluster/small_alt3.py (W11).
+
+The 250 production proof roots import 3,885 distinct QS modules and 18 external
+Mathlib roots. There are zero sorry/admit/sorryAx occurrences in those QS sources
+after removing comments and strings (cluster/audit.py). This source scan is
+separate from the compiler's axiom report.
