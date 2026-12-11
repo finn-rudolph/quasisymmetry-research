@@ -2,6 +2,7 @@ module
 
 public import QS.Statements.RegularBoundedCentre
 import QS.Proofs.RegularBoundedVelocity
+import QS.Proofs.BoundedLeadingProfile
 import QS.Proofs.BoundedFlatMixed
 import QS.Proofs.BoundedTransverse
 import Mathlib.Tactic.NormNum
@@ -29,7 +30,7 @@ private theorem bounded_leading_profile (p : RegularChartPoint k δ ν) (hd : k.
     (hc : 0 ≤ ν p.c) (he : 0 ≤ ν p.d) (hx : ResidueIndep ν ![p.x])
     (hC : ν p.t ≤ ν (δ (S p) + 3*S p*p.x + 2*h p*g p*p.x - 5*h p +
       algebraMap ℂ F k.hFF + (algebraMap ℂ F k.omF - 4)*p.x^2)) :
-    0 < ν (S p) ∧ BoundedProfile k := sorry
+    0 < ν (S p) ∧ BoundedProfile k := Bounded.leading_profile p hd hc he hx
 
 /-- The mixed cubic on the determined profile as an identity modulo tO. -/
 private theorem bounded_mixed_cubic (p : RegularChartPoint k δ ν) (hc : 0 ≤ ν p.c)

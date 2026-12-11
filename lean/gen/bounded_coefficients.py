@@ -99,16 +99,8 @@ def main():
         assert max(abs(a) for a,_ in vals)<2**64
         ds.extend([bc.certfmt.lean_poly(name,vals),bc.readable(name+"Value",vals)])
         print(name,f)
-    path=bc.OUT/"BoundedCentreCoefficients.lean"
-    # Keep both the command and source beside their output hash in the register.
-    bc.module("BoundedCentreCoefficients","\n\n".join(ds),"Bounded transverse and flat chart coefficients")
-    path.write_text(path.read_text().replace("lean/gen/bounded_centre.py","lean/gen/bounded_coefficients.py"))
-    reg=bc.ROOT/"lean/STATEMENTS.md"
-    ls=reg.read_text().splitlines()
-    key="| `QS/Data/BoundedCentreCoefficients.lean` |"
-    reg.write_text("\n".join(re.sub(r"SHA-256 `[0-9a-f]{64}`",f"SHA-256 `{bc.sha256(path.read_bytes()).hexdigest()}`",
-                        line.replace("lean/gen/bounded_centre.py","lean/gen/bounded_coefficients.py"))
-                        if line.startswith(key) else line for line in ls)+"\n")
+    bc.module("BoundedCentreCoefficients", "\n\n".join(ds),
+              "Bounded transverse and flat chart coefficients", Path(__file__).name)
 
 if __name__=="__main__":
     main()

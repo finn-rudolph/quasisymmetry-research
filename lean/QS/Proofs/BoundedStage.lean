@@ -2,7 +2,7 @@ module
 
 public import QS.Proofs.BoundedResidueAlgebra
 public import QS.Proofs.BoundedHigherRows
-public import QS.Lib.ValuationCutoff
+public import QS.Lib.DifferentialValuationCutoff
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Tactic.IntervalCases
 
