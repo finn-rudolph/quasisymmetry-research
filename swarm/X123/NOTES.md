@@ -1,4 +1,5 @@
-STATUS 19:51 | now: waiting for CLUSTER CHECK 2fc9d6b (job 32574899), verifying the diagnostic replay | since last: all cubic coefficient blocks and all three cubic row comparisons passed the local kernel, as did fourth-degree fields | next: read full hierarchy and project check results, diagnose any failures
+STATUS 20:20 | now: both named lemmas proved, awaiting full lean/check.sh in 32574899 | since last: complete QS.Proofs.Hierarchy built at 2fc9d6b in 12m19s, 10.5 GB peak, local cubic axiom check and seven-row replay passed | next: record the full project audit and finish
+
 
 Both named lemmas have complete proof bodies at 2fc9d6b. The cluster is checking that commit without the local 3 GB limit. The last local quartic multipole run stopped when the workstation scope ended. Its log has no result. The earlier quartic field block passed in 55 seconds at 2,799,320 KiB peak RSS. The H03 and H12 comparisons finished together at 2,204,948 KiB. The assembly of the two conclusions from their checked hypotheses also elaborated locally.
 
