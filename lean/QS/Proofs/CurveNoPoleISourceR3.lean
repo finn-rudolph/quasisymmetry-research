@@ -1,0 +1,12 @@
+module
+
+public import QS.Proofs.CurveNoPoleISourceRows
+
+namespace QS.CurveNoPoleIProof.SourceRow
+
+set_option maxRecDepth 32000 in
+-- The raw jet substitution expands before comparison with the packed row.
+set_option maxHeartbeats 3000000 in
+public theorem compare3 : compare 3 = true := by decide +kernel
+
+end QS.CurveNoPoleIProof.SourceRow
