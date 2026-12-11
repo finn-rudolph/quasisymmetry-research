@@ -1,4 +1,4 @@
-STATUS 08:27 | now: full repository check | since last: CurveNoPoleIII built end to end, including all cluster row comparisons and the first-exponent minor | next: inspect the axiom audit and record the result
+STATUS 08:38 | now: proof complete, final repository check | since last: all 17,532 build jobs succeeded and the audit reports CurveNoPoleIII frozen, proved; supplied four required heartbeat comments | next: return the committed result after final verification
 
 Use PlaceInduced and PlaceCurve to obtain an IsGerm over ℂ. Normalize the even positive order of t, so t is the square of a power p of a uniformizer. The pole bounds put X = p x, M = p ℓ and W = p(c-d) in the power series ring, with X₀ nonzero. M155's first-exponent argument must descend these three series to integral powers of p. M155Alt3FirstExponentClosings supplies the terminal polynomial identity. Identifying the leading/minor equations at a first fractional exponent and checking its rational roots are separate steps.
 

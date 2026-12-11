@@ -100,6 +100,7 @@ private theorem twist_rep (side : Bool) (j : ℕ) :
       simp only [P,Nat.cast_succ,zpow_add₀ (pow_ne_zero g.n p_ne_zero),zpow_one]
       ring
 
+-- Reducing the 38 concrete letter indices also unfolds the six nested twist recurrences.
 set_option maxHeartbeats 1600000 in
 theorem letter_rep (j : ℕ) (hj : j < 38) (hu : j < 4 ∨ 10 ≤ j) :
     Represents g (letter j) (weight j) (clearingLetters k true j) := by

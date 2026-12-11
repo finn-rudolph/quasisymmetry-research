@@ -64,14 +64,17 @@ private theorem pivot_fixed (x : ℕ → ℂ) (hM : x 25 = -2*x 24) (useOmega : 
   · subst i; cases useOmega <;> simp [pivotLetters,ChartCalc.Expr.value,hω]
   · simp [pivotLetters,hm,ho,ChartCalc.Expr.value]
 
+-- The kernel computes the constant coefficient from the full cleared C3 numerator.
 set_option maxHeartbeats 16000000 in
 private theorem omega_check :
     same (c3.polynomial.jet.c0.substitute (pivotLetters false)) omegaLeading = true := by decide +kernel
 
+-- Each comparison substitutes three coordinate directions into a full cleared variation.
 set_option maxHeartbeats 16000000 in
 private theorem linear_check (r : FirstRow) : same r.variation r.applied = true := by
   cases r <;> decide +kernel
 
+-- Expand all six determinant products and compare to the 48-term certified minor.
 set_option maxHeartbeats 24000000 in
 private theorem determinant_check : same determinant minorTarget = true := by decide +kernel
 
