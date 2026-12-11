@@ -1,7 +1,7 @@
 module
 
 public import QS.Proofs.PositionPoleFaces
-public import QS.Lib.ValuationCutoff
+public import QS.Lib.ValuationCutoffQuotient
 import QS.Lib.CertChart
 import Mathlib.Tactic
 

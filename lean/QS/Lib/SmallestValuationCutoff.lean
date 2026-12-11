@@ -1,6 +1,6 @@
 module
 
-public import QS.Lib.ValuationCutoff
+public import QS.Lib.ValuationCutoffQuotient
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic
 
