@@ -1,3 +1,7 @@
-STATUS 00:55 | now: measuring two M152 Alt2 rows | since last: read X118 baseline and frozen checker | next: isolate residual arithmetic and test faster kernel replay
+STATUS 01:10 | now: MEMORY: CLUSTER CHECK b440f04 QS.Proofs.M152CurveIiFullSeriesDeAccept (Alt2 dependency 64 GiB, 96 GiB job); phase probes at 35b05fd | since last: all 15 Full statements share Alt2; isolated chart_e exceeds 6 GiB | next: test kernel-checked arithmetic checkpoints
 
-The prior complete De replay took 14:39 and 60.2 GB on the cluster. Its chart speed is input zero. See cluster/README.md for isolated probes of De and R3H04. The 250 acceptance names are in X118/statement_changes.tsv.
+The Alt2 De baseline is 14:39 and 60.2 GB on the cluster. On the workstation the isolated import, shared inputs/speed, frozen expected-table validation and comparison of each explicit coefficient with itself took 1.30, 1.32, 1.57 and 1.72 s respectively (peak 0.81–0.86 GiB). Checking all coefficients of chart_u took 3.24 s at 1.06 GiB. The same test on chart_e reached the 6 GiB cgroup limit in 41.73 s. The bottleneck is present even before computing the residual. The phase script and cluster request are in cluster/.
+
+All 15 Full M152 propositions are definitionally equal to their respective Alt2 propositions. The kernel accepted the implication for the largest sampled pair (R3H04) in 9.09 s including a cold parallel build of both data modules. The generator now imports and applies the Alt2 proof in each case. The published De proof also has a finite heartbeat budget for its measured cluster replay.
+
+The lane wrapper cannot write the linked-worktree Git index in this sandbox. Git staging and commits through the separately approved Git executable work; invoke the normal sync after committing, with the worktree clean.
