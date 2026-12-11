@@ -1,0 +1,68 @@
+Local checks of Lean project 2fc9d6b, 2026-12-10.
+The workstation provided 3 GiB and used swarm/sw lean X123.
+Peak RSS is in KiB.
+
+QS.Proofs.HierarchyStoredOrder (3.1s)
+QS.Proofs.HierarchyPackedW11 (4.8s)
+QS.Proofs.HierarchyVerifyInitial (3.0s)
+Peak RSS 1750832, exit 0.
+
+QS.Proofs.HierarchyVerifySecondRows (3.3s)
+QS.Proofs.HierarchyVerifySecondMultipoles (3.0s)
+QS.Proofs.HierarchyVerifySecondFields (3.1s)
+Peak RSS 1474440, exit 0.
+
+QS.Proofs.HierarchyVerifyThirdRows (25s)
+QS.Proofs.HierarchyVerifyThirdMultipoles (15s)
+QS.Proofs.HierarchyVerifyThirdFields (8.3s)
+Peak RSS 1927348, exit 0.
+
+QS.Proofs.HierarchyPackedH12 (9.4s)
+QS.Proofs.HierarchyPackedH03 (8.5s)
+Peak RSS 2204948, exit 0.
+
+QS.Proofs.HierarchyVerifyFourthFields (55s)
+Peak RSS 2799320, exit 0.
+
+The local HierarchyVerifyFourthMultipoles run ended with the workstation scope.
+There was no exit record or module artifact. Verification continued on the cluster.
+
+Cubic proof in isolation, with the same source and imports restricted to its three rows.
+'QS.Hierarchy.ResidualSeries.cubic_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Negative controls verified using decide +kernel, exit 0.
+Changing W11_den to W11_den + 1 makes confirm return false.
+Trying to verify H03Step from the empty state also returns false.
+
+swarm/sw lean X123 lake lean ../swarm/X123/replay.lean
+W11: exact match (126 numerator terms)
+H03: exact match (363 numerator terms)
+H12: exact match (331 numerator terms)
+W12: exact match (990 numerator terms)
+H04: exact match (2417 numerator terms)
+H13: exact match (2269 numerator terms)
+H22: exact match (2281 numerator terms)
+Exit 0.
+
+The candidate-by-candidate diagnostic used the unpacked Laurent representation.
+All nine groups matched all 78 stored candidates in the actual candidate order.
+All seven final rows also matched using that order, including its one-sided quartic steps.
+Exit 0.
+200 frozen hashes matched; 9 generated output hashes matched
+653 Lean project files passed the register and forbidden construct checks
+
+Cluster job 32574899. Hierarchy build, then full lean/check.sh.
+X123 commit 2fc9d6b5908cf5fbcbcc314bb02e6f449170edf3 (expected 2fc9d6b)
+Elapsed (wall clock) time (h:mm:ss or m:ss): 12:18.82
+Maximum resident set size (kbytes): 10533800
+exit Hierarchy 0
+240 rows, 200 frozen; 653 project files
+0 hits
+11599 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+QS.Bridge.proof                          frozen   proved
+QS.Hierarchy.proof                       frozen   proved
+QS.QZero.proof                           frozen   proved
+PASS
+Elapsed (wall clock) time (h:mm:ss or m:ss): 37:49.11
+Maximum resident set size (kbytes): 4431632
+exit check.sh 0
