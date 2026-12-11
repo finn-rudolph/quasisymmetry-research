@@ -1,6 +1,7 @@
 module
 
 public import QS.Statements.CurvePoleCells
+public import QS.Proofs.GermPoleBridge
 import QS.Proofs.GermPoleClassification
 import QS.Proofs.GermPoleRowCheckZ
 import QS.Proofs.GermPoleRowCheckC
