@@ -1,0 +1,19 @@
+cluster_out.py copy of job 32608365 (request X134/curve_rows), 12-11 03:15 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32608365|X134-curve_rows|mit_preemptable|COMPLETED|0:0|00:29:05|02:40:00|2026-12-11T02:17:21|2026-12-11T02:46:26|0|node3300|32|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/curve_rows/slurm-%j.out
+32608365.batch|batch||COMPLETED|0:0|00:29:05||2026-12-11T02:17:21|2026-12-11T02:46:26||node3300|32||127093628K||
+32608365.extern|extern||COMPLETED|0:0|00:29:05||2026-12-11T02:17:21|2026-12-11T02:46:26||node3300|32||||
+
+== Slurm log slurm-32608365.out (1352 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/curve_rows/slurm-32608365.out
+host node3300 job 32608365 restart 0 start 2026-12-11T02:17:23-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134b/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected c054dc4)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; rows=(Dv R0Xi R1W12 R2W21 R3H04 R4H13 R5H22 R6H31 R7H40); modules=(); for r in "${rows[@]}"; do modules+=("QS.Proofs.M152CurveIiFullSeries${r}Accept"); done; export LEAN_NUM_THREADS=20; /usr/bin/time -v lake build "${modules[@]}" > ../../out/X134/curve_rows/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -vE "^(warning|  )" ../../out/X134/curve_rows/build_$SLURM_JOB_ID.log | grep -E "✖|error|Elapsed|Maximum resident|Build completed" | head -60; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node3300: 32 CPUs are second threads of a core already in the allocation: workers beyond 32 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit c054dc402c960cca035117f2a8cc1655324b0910 (expected c054dc4)
+Build completed successfully (2687 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 28:45.47
+	Maximum resident set size (kbytes): 16170568
+exit build 0
+rc=0 end 2026-12-11T02:46:24-05:00
+

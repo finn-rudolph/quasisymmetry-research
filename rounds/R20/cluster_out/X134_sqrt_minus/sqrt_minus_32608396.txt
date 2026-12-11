@@ -1,0 +1,19 @@
+cluster_out.py copy of job 32608396 (request X134/sqrt_minus), 12-11 02:57 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32608396|X134-sqrt_minus|mit_preemptable|COMPLETED|0:0|00:15:10|02:40:00|2026-12-11T02:25:24|2026-12-11T02:40:34|0|node2803|64|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/sqrt_minus/slurm-%j.out
+32608396.batch|batch||COMPLETED|0:0|00:15:10||2026-12-11T02:25:24|2026-12-11T02:40:34||node2803|64||26061284K||
+32608396.extern|extern||COMPLETED|0:0|00:15:10||2026-12-11T02:25:24|2026-12-11T02:40:34||node2803|64||||
+
+== Slurm log slurm-32608396.out (1169 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/sqrt_minus/slurm-32608396.out
+host node2803 job 32608396 restart 0 start 2026-12-11T02:25:27-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134e/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected c054dc4)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; bash ../swarm/X134/cluster/finite.sh sqrt_minus > ../../out/X134/sqrt_minus/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -vE "^(warning|  )" ../../out/X134/sqrt_minus/build_$SLURM_JOB_ID.log | grep -E "✖|error|Elapsed|Maximum resident|Build completed" | head -80; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2803: 32 CPUs are second threads of a core already in the allocation: workers beyond 32 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit c054dc402c960cca035117f2a8cc1655324b0910 (expected c054dc4)
+Build completed successfully (2845 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:46.14
+	Maximum resident set size (kbytes): 3400064
+exit build 0
+rc=0 end 2026-12-11T02:40:34-05:00
+

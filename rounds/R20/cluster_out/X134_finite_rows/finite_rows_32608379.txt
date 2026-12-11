@@ -1,0 +1,19 @@
+cluster_out.py copy of job 32608379 (request X134/finite_rows), 12-11 03:15 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32608379|X134-finite_rows|mit_preemptable|COMPLETED|0:0|00:28:38|02:40:00|2026-12-11T02:17:21|2026-12-11T02:45:59|0|node5001|32|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X134/finite_rows/slurm-%j.out
+32608379.batch|batch||COMPLETED|0:0|00:28:38||2026-12-11T02:17:21|2026-12-11T02:45:59||node5001|32||56866060K||
+32608379.extern|extern||COMPLETED|0:0|00:28:38||2026-12-11T02:17:21|2026-12-11T02:45:59||node5001|32||||
+
+== Slurm log slurm-32608379.out (1172 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X134/finite_rows/slurm-32608379.out
+host node5001 job 32608379 restart 0 start 2026-12-11T02:17:24-05:00 checkout 840918f7b: cd ~/orcd/scratch/orch/lean_X134c/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X134 commit $(git rev-parse HEAD) (expected c054dc4)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; bash ../swarm/X134/cluster/finite.sh finite_rows > ../../out/X134/finite_rows/build_$SLURM_JOB_ID.log 2>&1; r=$?; grep -vE "^(warning|  )" ../../out/X134/finite_rows/build_$SLURM_JOB_ID.log | grep -E "✖|error|Elapsed|Maximum resident|Build completed" | head -80; echo "exit build $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node5001: 32 CPUs are second threads of a core already in the allocation: workers beyond 32 share cores (sbatch --hint=nomultithread asks for whole cores)
+X134 commit c054dc402c960cca035117f2a8cc1655324b0910 (expected c054dc4)
+Build completed successfully (3717 jobs).
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 28:02.75
+	Maximum resident set size (kbytes): 6085488
+exit build 0
+rc=0 end 2026-12-11T02:45:59-05:00
+
