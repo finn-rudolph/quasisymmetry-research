@@ -37,6 +37,7 @@ private theorem cached_eq (s : Bool) : axisCheck s .cubic = cached s := by
 
 -- The degree-three comparison uses the kernel-checked filters of the two frozen rows.
 set_option maxRecDepth 12000 in
+-- Kernel reduction sums the surviving cubic products from both seed tables.
 set_option maxHeartbeats 8000000 in
 theorem axis_cubic_check (side : Bool) : axisCheck side .cubic = true := by
   rw [cached_eq]

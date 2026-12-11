@@ -1,4 +1,4 @@
-STATUS 12:50 | now: repository-wide check of the complete lane | since last: both affine directions and all three assigned statements build without named placeholders | next: verify the full build and axiom scan and record the result
+STATUS 13:24 | now: all three assigned statements proved | since last: full build and axiom audit confirmed dominance and collision orders, and the sole heartbeat-comment lint was corrected | next: final check and handoff
 
 ## Item 1 plan
 
@@ -49,3 +49,7 @@ Cluster job 32647930 failed on the submitted comparison. The coefficient list wa
 ## 12:50
 
 Both affine directions are excluded and the complete ThreefoldDominance target passed. The new argument needs only the velocity sum field after the line normal form. Extract the constant and linear coefficients of the ambient derivation by two linear projections onto the polynomial subalgebra in a. Writing p=cd, z=p−κ/(2t), the leading field ξ fixes z and the nonpolar position and gives ξ(ps₀) = −ps₀/2+b, with b quadratic in 1/t over the z-curve. A quadratic particular solution leaves B with B⁴/t on the same algebraic z-curve. When z varies, a pole of time over that curve bounds the scaled logarithmic velocities and their scaled derivative sum. The order-zero trace times t⁻³ then has nonzero residue 4δ²cd. When z is constant the linear trace gives a quadratic in the free position. The middle coefficient forces h_Fω_G = ±δκt, hence κ=ω_G=0; the quadratic coefficient then forces 8tcd+3=0 with cd constant. Neither the coupled η equation nor a Puiseux embedding is needed. No natural-language proof gap was found.
+
+## 13:24
+
+The full build at `f4d654d` completed 17,668 jobs. The axiom scan recorded only the three standard Lean axioms on each assigned statement and classified both downstream proofs as proved. The checker reported one missing heartbeat comment in `ThreefoldFibreAxisCheckCubic`. The final commit includes the comment and the [per-statement report](result.md).
