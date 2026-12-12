@@ -1,4 +1,4 @@
-STATUS 16:41 | now: audit main and optional proofs | since last: second exact arclength pole calculation needs only seven coefficients | next: tighten proofs and check scope
+STATUS 16:55 | now: internal checks and review map | since last: CLAIM all planar and achiral axes excluded even for flat-label core, weight audit passed | next: verify transformations and reduce dependencies
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -179,3 +179,31 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   SW_THREADS=1 swarm/sw run X140 swarm/X140/<script>.py. No jobs pending.
 - Next audit all arguments. Additional open case in flat.md outside the
   mandatory scope. No S5 failure identified.
+
+## 16:55
+
+- CLAIM in flat.md §3. All axes having an improper isometry, in particular
+  planar axes, are excluded even in the flat-label periodic core problem.
+  In rank one the sinusoidal frequency and curvature zeros fix the full
+  Hessian of the potential on the curve. Compare to the potential pulled
+  back by a reversing isometry. The first nonzero harmonic transverse
+  difference makes W minus its reflected version change sign, impossible.
+  In rank two the level-two torsion identity already suffices. Added the
+  example in moment.md §7 to distinguish a non-strict primitive along a
+  closed circle from the strictly extremal case.
+- Audited the arguments, including all pole comparisons, the triangle of
+  differential weights, the large-energy and large-angle degree cases.
+  Corrected a missing sqrt(r) in the third equation of (48). It was included
+  in the calculation and the subsequent Euler equation. No S5 failure.
+- Exact internal check in surface_audit.py and surface_audit.txt of the
+  all-weight estimates (35)–(37) and endpoint coefficients. Initial full
+  cancellation of a rational expression for the endpoint hit 90 seconds.
+  Using just the binomial coefficients through degree one gave the entire
+  check in under a second. Added assertions for (39),(40) and (43), including
+  bounds on all omitted powers, in complex_chart.py, chart_edge.py, bounded.py.
+  The latter test first caught an overall sign in a supplementary resultant
+  after changing the input polynomial normalization. Corrected and reran.
+  Scripts ran via SW_THREADS=1 swarm/sw run X140 swarm/X140/<script>.py,
+  transcripts next to sources. No runs or requests pending.
+- Next: check transformation formulas, identify any further useful
+  simplifications of the optional proof, and prepare the final review map.

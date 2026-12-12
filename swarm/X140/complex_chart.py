@@ -51,6 +51,10 @@ def check_all():
     p=D(x)+2*Y**2
     Q=D(Y)+2*x*Y
     check(H-(2*E**2+w**2/16-p**2+Q**2),'H')
+    rem=s.Poly(s.expand(R/u**2-2*f*f/r-2*f*l**2/r**2+r*(z-Z)*h**3),h,f,l)
+    allowed=[h*h*l,h*h,h*f,h*l**2,h*l,h,f*l,f,l**3,l*l,l,1]
+    assert set(rem.monoms()) <= {s.Poly(t,h,f,l).monoms()[0] for t in allowed}
+    print('PASS all monomials and three leading coefficients in (39)')
 
 
 def pieces(q,vars):

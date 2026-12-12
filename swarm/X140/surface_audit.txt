@@ -1,0 +1,11 @@
+PASS energy
+PASS (35)
+vertices p,j,beta [('0', '0', '-1'), ('0', '1/4', '-1'), ('0', '1/2', '0'), ('0', '1', '2'), ('1/2', '1/4', '-1'), ('2/3', '1/3', '-2/3'), ('3/4', '1/4', '-3/4'), ('1', '0', '-1')]
+PASS (36) 131 terms, 58 different weights
+PASS (37) 81 terms, 64 different weights, strict
+PASS p=1 a
+PASS p=1 B
+PASS p=1 dn
+PASS p=1 a RHS
+PASS p=1 J second derivative
+PASS all estimates and endpoint identities.

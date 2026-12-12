@@ -4,6 +4,7 @@ PASS S
 PASS a definition
 PASS a evolution
 PASS H
+PASS all monomials and three leading coefficients in (39)
 h prime (-4*B*Z*u + 2*B*al - 8*B*u*z + Z*h - 4*Z*l*u + 4*f*u + h*z + 8*l*u*z)/(4*Z*u*z)
 f prime
 (1, 0, 1) -(Z + z)*(4*Z*u*z + 1)/(4*Z*u*z)

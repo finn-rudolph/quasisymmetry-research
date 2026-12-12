@@ -221,3 +221,23 @@ coefficients cannot both be zero by the right side. Its intersection with
 $x^2+y^2=E-w/4$ is finite since the latter constant in $x,y$ is nonzero
 on the real arc. Hence $x,y$ and their derivatives would also be algebraic
 over $w,m$, contrary to what we have just proved.
+
+## 5. Exact internal check of the differential bounds
+
+[surface_audit.py](surface_audit.py) expands (35) and checks the full
+polynomial supports for (36),(37) directly from (30),(31). In (36) it uses
+$K=x'-4x^2-w^2(\mathcal B'+3bn'/4)/(4y^4)$. For (37) it takes the
+right side of the $a'$ equation minus the differentiated definition,
+divides by $y$ and inserts $x'=4x^2+K$ and its first two derivatives.
+The derivatives of $K$ are treated as formal symbols of weights at most
+$\beta_j+j,\beta_j+2j$.
+
+The required weight differences are affine on the cells of
+$p,j\ge0$, $p+j\le1$ cut by equality of any two of
+$-1,4j-2,p+2j-2$. The maximum of these three is $\beta_j$, and
+$T=\beta_j+2$. Checking nonnegativity at all vertices, with strictness
+for (37) at vertices with $p>0$, proves the bounds on the whole domain.
+The program also verifies the endpoint coefficients of $w$ and the first
+formula for $J_{mm}$ by exact rational arithmetic.
+[Output](surface_audit.txt). Replay with
+`SW_THREADS=1 swarm/sw run X140 swarm/X140/surface_audit.py`.

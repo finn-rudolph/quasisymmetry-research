@@ -227,3 +227,116 @@ This leaves only orders one through three in the rank-two case with
 nonradial density at low order, and orders one and two in the ramified
 rank-one case. None of these is needed for accumulation at an interior
 regular torus, or at any core admitting a smooth label with a nonzero jet.
+
+## 3. The remaining axis cannot have an improper Euclidean symmetry
+
+This is an additional obstruction for **both** ranks, including any planar axis.
+A spherical axis is impossible too. No divergence identity (5) is used.
+Use unit speed on the axis, length $\mathcal L$, and write $\Omega=2\pi j/(q\mathcal L)$
+for the frequency in that normalization. The plane map in §2 from $\xi$
+to $(F,G)$ has invertible derivative in both ranks. Therefore
+$W=F J_*(\xi)J_z(a)$ has **strictly one sign off the axis** in a small tube,
+and is identically zero on the axis in rank one. Also $H=h(F,G)$ in both
+ranks with $h_F=-\Omega^2$, $h_G=0$ on the axis.
+
+### Rank two
+
+For completeness, the argument from level two alone is as follows
+(compare the loop identity [4e61c220], proved ACCEPTED). In the Frenet
+frame write
+$$
+ \nabla F/2=k e_1,\qquad \nabla G/2=k(a e_1+d e_2),\qquad A=D B .
+$$
+Here $k>0$, and $d=c/k^2$ with $4c=W|_\Gamma\ne0$ constant by §2.
+First $\nabla G=A\nabla F+D_B\nabla F$ gives
+$a=k'/k+A_{11}$, $d=\tau+A_{12}$. Then
+$-\Omega^2\nabla F=\nabla H=A\nabla G+D_B\nabla G$ gives
+$$
+              -\Omega^2=a'+a^2+d^2-2\tau d .
+$$
+In particular $\oint\tau/k^2\ne0$, and the arclength mean satisfies
+$\langle\tau^2\rangle>\Omega^2$. Indeed equality would require
+$a=0$, $d=\tau$, hence $\tau^2=\Omega^2$ pointwise, forcing constant
+curvature and torsion and a nonclosing helix.
+
+An improper Euclidean isometry preserving the axis reverses torsion,
+even if it reverses arclength orientation, so is excluded. For an axis
+on a sphere of radius $R$ the outward radius unit vector is
+$-\cos\eta\,e_1+\sin\eta\,e_2$ with $\cos\eta=1/(Rk)>0$,
+by differentiating its orthogonality to the tangent. Hence $\eta$ is
+single valued and $\eta'=\tau$. This also makes $\oint\tau/k^2=0$.
+
+### Rank one
+
+In this case the curvature vector has simple zeros, already excluding
+spherical curves. On the arclength cover write $d_D f(o,L)=p(L)\ell$
+for a fixed nonzero covector $\ell$ and a pure real sinusoid $p$ of
+frequency $\Omega$. Along an arc with $p\ne0$,
+$$
+                    \nabla G=(p'/p)\nabla F.                       \tag{55}
+$$
+Indeed $G=f f_t$ and $f=1$, $f_t=0$ on the orbit, and both differentials
+annihilate the tangent. The zeros of $p$ are determined intrinsically
+by the zeros of the curvature vector. On this arc the axis and (55)
+determine the full symmetric trace-free matrix $D B$. They give its
+action on the tangent by $D_B B=k e_1$, its action on the normal by
+$\nabla G=A\nabla F+D_B\nabla F$, and the last entry by zero trace.
+
+Suppose an improper Euclidean isometry $R$ with linear part $O$ maps
+the axis onto itself, sending $L$ to $\epsilon L+L_*$ for $\epsilon=\pm1$.
+Compare $B$ and $\widetilde B=\epsilon O^t B\circ R$. They agree on
+the axis. In (55) for $\widetilde B$ the sinusoid is
+$p(\epsilon L+L_*)$, proportional to $p(L)$ since it has the same
+frequency and zero set. Hence $D\widetilde B=D B$ on every arc of
+positive curvature. But
+$$
+                 \widetilde W=-W\circ R
+$$
+by the cross product and the two orientation factors $\epsilon$.
+Thus $W-\widetilde W$ is strictly of one sign off the axis.
+
+To see why this is impossible, take harmonic potentials for the two
+fields on such an arc. Their difference, after subtracting a constant,
+has transverse order at least three and is not identically zero. Let
+$P_d(L,a,b)$ be its first homogeneous normal term, in physical Frenet
+coordinates. As in (17) it is harmonic in $a,b$. The same argument
+applies with torsion: differentiation along the tangent on scalars is
+$(\partial_L+\tau(b\partial_a-a\partial_b))/(1-ka)$ and preserves
+transverse order. Since both fields have transverse components of order
+at least one, the strength difference is $O(\delta^d)$ for transverse
+distance $\delta$. Thus
+$$
+ G-\widetilde G=2k\partial_a P_d+O(\delta^d),\qquad
+ W-\widetilde W=4k^2\partial_a\partial_b P_d+O(\delta^{d-1}).
+$$
+The last leading term is nonzero where $P_d$ is nonzero. A polynomial
+of degree $d\ge3$ with zero mixed derivative could contain only $a^d$
+and $b^d$, impossible by harmonicity. It is itself harmonic of positive
+degree, so changes sign. This is the contradiction.
+
+### Additional axis tests in rank one
+
+Choose the signed Frenet frame on the arclength cover by writing
+$T'=k_s e_1$ with $k_s=p\beta$, $\beta>0$, absorbing the amplitude in
+$\ell$ so that $p$ has unit amplitude. The frame extends analytically
+at the simple curvature zeros, and is periodic on the $q$-fold cover.
+Write $x=\beta'/\beta$ and $y=\tau$. The normal block of $A$ is
+$(-x,-y;-y,x)$ by (55), hence (15) holds with $k$ replaced by $\beta$
+in its solution. Since the linear return on that cover is the identity,
+$$
+                       \oint y/\beta^2\,dL=0 .
+$$
+At **each** zero of $p$ there are further constraints
+$$
+          \beta''=\beta y^2,\qquad (\beta^2 y)'=0 .                 \tag{56}
+$$
+Indeed in the rank-one coordinates of §1 the derivative $V_{1,y}$
+there (now $y$ denotes the second disk coordinate) has one strict
+sign on the punctured disk and vanishes at the centre. Its first
+derivatives vanish there. Consequently every section Hessian of $f$
+at $o$ annihilates $\ker\ell$. At $p=0$ the ambient differential of
+$F$ is zero, so the section Hessian is simply its ambient Hessian on
+the section tangent plane. The transported $\ker\ell$ is the binormal
+line by continuity from $p\ne0$. In $D^2(F/2)=A^2+D_B A$ the 22 and 12
+entries are $x'+x^2-y^2$ and $-y'-2xy$ by the displayed normal block,
+which gives (56).

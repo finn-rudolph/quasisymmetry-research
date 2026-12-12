@@ -251,3 +251,21 @@ some $q>0$. The shear (15) must be the identity, giving (16). Section 3
 forces the circle, and (17) with $G=0$ proves the field is azimuthal.
 This argument uses only the regular annular coordinates of the continuation
 proof. A normalized witness is $K/c$.
+
+## 7. Why the hypothesis on the primitive matters
+
+The statement concerns a witness with the specified primitive. Even on a closed
+circle one can choose a different, non-Killing normalized witness if that
+hypothesis is dropped. For example in a tube about $R=R_0>0$, $z=0$, in
+cylindrical coordinates, take
+$$
+ B=c\nabla\phi,\qquad
+ u=\partial_\phi/c+R(R-R_0)\partial_z/c,\qquad c\ne0 .
+$$
+Both divergences vanish, $B$ is curl free and these fields commute because their
+coefficients depend only on $R$ and both are tangent to $R=\mathrm{const}$.
+They have pairing one, are parallel on the circle and
+$(B\times u)^\flat=(R-R_0)dR$. Here $W$ vanishes identically and $u$ has nonzero
+$Rz$ strain on the circle. The primitive $(R-R_0)^2/2$ vanishes on a cylinder,
+so it has no strict transverse extremum and cannot be a function of a definite
+label. This example has an axisymmetric field and does not answer Question 2.

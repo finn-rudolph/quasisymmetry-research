@@ -89,7 +89,7 @@ and zero otherwise. All ties are included. With $Q=C_{j+t}$, (46) gives
 $$
  \begin{aligned}
        Q'&=0,\qquad V_j'=-U_j/(2r),\\
-       U_j'&=-V_j/r-\nu v^2/(32r)+\kappa l(r^{-2}-7/r),\\
+       U_j'&=-V_j/r-\nu v^2/(32r)+\kappa l\sqrt r(r^{-2}-7/r),\\
  \left[\frac{2\nu-V_j}{v}+\kappa l\left(\frac1{2\sqrt r}
                   +\frac{4\sqrt r}{v}\right)\right]'
        &=\nu/8-v Q/(c_*\sqrt r).
