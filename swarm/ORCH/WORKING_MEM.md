@@ -20,20 +20,21 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   (37 pp., unrefereed; its PDF committed at the user's request, the one exception to "no PDFs"), ten ordered lanes in
   its last section. Its force-free example and lane 1 are dropped (the field stays axisymmetric). Lanes 6-10 are
   candidates in `LANES.md`, Next lanes.
-- **X140–X142 running** in the main checkout (c227f03, 12 Dec 15:09:59 EST, 4 h to 19:09:59, 15 min grace).
-  All three are gpt-6.3-astra, each with a 3 GB cap and cluster access. Model and effort checked in turn_context.
+- **X140–X143 running** in the main checkout on 12 Dec. X140–X142 (c227f03) run 15:09:59–19:09:59 EST,
+  X143 (ffde96f) 15:19:30–19:19:30 EST. Each has 4 h plus 15 min grace, a 3 GB cap and cluster access.
+  Verified gpt-6.3-astra and each effort in turn_context.
   - X140, Persistent, cores 0-3. Continue a vacuum QS shell to the axis, then accumulation.
   - X141, xhigh, cores 4-7. Seek one resonant vacuum QA torus under the angular definition. Report the finite-C
     verdict separately. The field-only symmetry test permits discrete rotations (09cae4a).
   - X142, xhigh, cores 8-11. Two QS tori near the toroidal field, starting with confocal circles.
+    Reports a common linear kernel for general nested curves (0208448, CLAIM), under study.
+  - X143, xhigh, cores 12-15. Test even modes with a moving pressure surface and both phase equations.
+    The user asked the first-test referee to write the revised brief and approved launch. The earlier odd-mode
+    test and its review are in `swarm/X143/BRIEF_NOTES.md` and `BRIEF_REVIEW.md`. Use a fresh referee for the lane.
   - Launchers: `swarm/ORCH/codex_lane.sh`, max 3 turns. PID files in `swarm/.state/<ID>.pid`. Before the launcher
     writes <ID>.thread, the thread id is in the first thread.started event of `swarm/.state/codex_<ID>.jsonl`.
     Watch `swarm/sw status` and JOBS.md. At completion give each lane a fresh Astra referee per `rules/REFEREE.md`.
     Record usage from the last total_token_usage in the session log and update LANES.
-- **X143** (S5-5, pressure series). The brief writer recommended stopping after the first test (9931e11).
-  Short referee (Astra xhigh, 15:08–15:12, 12-15) reproduced all ten outputs but rejected the inference.
-  S5 requested two even frequencies with pressure and phase corrections. Only odd modes were tested.
-  See `swarm/X143/REVIEW.md`. Asked the user about a revised brief and launch. No research lane running under X143.
 - Graph item for R21's close: M158's entry in [58f63063] lacks "delta" in its `covers` (R20's record referee).
 
 ## The comparator on QS.N (running)

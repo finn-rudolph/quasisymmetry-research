@@ -16,7 +16,7 @@ not), a proposed vacuum-shell obstruction, ten ordered lanes (Sec. "Recommended 
 
 X143 first-test referee (Astra xhigh, cores 12-15, 12 Dec 15:08–15:12, 1,856,224 tokens) reproduced all ten
 outputs. The odd-sector test leaves the requested even modes open. The user asked the same referee to write the
-revised brief. See `swarm/X143/BRIEF_REVIEW.md` and `swarm/X143/BRIEF_NOTES.md`.
+revised brief (686,563 additional tokens). See `swarm/X143/BRIEF_REVIEW.md` and `swarm/X143/BRIEF_NOTES.md`.
 
 ## Open items carried over
 
