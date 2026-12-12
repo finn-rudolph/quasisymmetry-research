@@ -121,8 +121,11 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   OPEN_QUESTIONS.md or evidence that none exist." S5 (strategy agent, the user's choice; Astra max) ENDED 13:25:
   `rounds/R21/strategy/strategy.tex` (37 pp., unrefereed), ten ordered lanes in its last section. Its first item is
   a proposed force-free example whose FIELD stays axisymmetric (only the chosen foliation is not; constant pressure
-  leaves the surfaces free): asked the user whether Section 2 counts it or needs the field itself nonsymmetric.
-  Lanes: the user's choice from S5's list. R20 closed (df06e05); QS.N proved (17e5eca).
+  leaves the surfaces free): dropped (the user, 12 Dec): Section 2 now says the field itself must not be axisymmetric
+  (2bf7c03, with the strategy PDF, the user). Lanes S5-2..5 = X140 (vacuum shell, cores 0-3), X141 (moving Neumann
+  boundary, 4-7), X142 (two QS traces, 8-11), X143 (pressure series, 12-15): Astra xhigh, 4 h, 3 GB, in the
+  repository; brief writers (Opus) running since about 13:50; then read the briefs and launch (codex_lane.sh,
+  CODEX_RULES=rules/LANE.md). R20 closed (df06e05); QS.N proved (17e5eca).
   The user (12 Dec): Lean proofs need not be graded evidence in the graph (QS.N stays a note on a221f893).
 - Comparator (the user, 12 Dec): one `lake comparator --paranoid` job, 48 h, on the cluster: 32790516 (8 cores,
   300G, fast nodes only: exclude list `~/lean/final_dc8f180/exclude.txt` from the user's ORCD page, gitignored; out

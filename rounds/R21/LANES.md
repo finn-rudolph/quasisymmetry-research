@@ -24,6 +24,13 @@ not), a proposed vacuum-shell obstruction, ten ordered lanes (Sec. "Recommended 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
+- S5-6 to S5-10 (S5's lanes 6-10, unrefereed): clear the explicit pressure families and the polynomial vacuum; check
+  both Jacobi vacuum webs on their regular tori; test the new force-free family from the field equations; pressure
+  perturbations in volume coordinates; a search for transverse vacuum QP away from revolution.
+  [`rounds/R21/strategy/strategy.tex`, Recommended lanes]
+  Dropped 12 Dec (the user): S5-1 and S5's force-free example (its field stays axisymmetric; Section 2 now requires
+  the field itself to be nonsymmetric). S5-2 to S5-5: X140-X143 (brief writers started 12 Dec).
+
 - M176-a. **Cell (ii) of the curve classification for germs** (M176 REVIEW, next step 3): write the germ setting of
   M137's family B (uniformizer, Frenet section, scaling, the dictionary to R_0..R_3), or a short face proof when x_0
   is transcendental; makes Theorem B_N (b400eeac in place form) ACCEPTED. Opus, 1-2 h, under 1 GB. [`swarm/M176/REVIEW.md`]
