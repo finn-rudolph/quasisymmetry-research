@@ -1,0 +1,7 @@
+ok endpoint v at fixed potential
+ok bulk total derivative
+ok endpoint in divided period
+ok excess multiplier in cyclic (5)
+ok loop companion from curl curl
+ok potential-time curvature
+All referee identities passed.

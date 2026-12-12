@@ -34,8 +34,8 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   The broader rational normal-map argument is a separate CLAIM.
 - **X147 reviewed**. Apply the derivative sign corrections in REVIEW lines 33–35 to proof.md and e1.md
   line 45 before reuse. Chart extension and stronger rank test are CLAIM.
-- **X149 under review** from 18:28 EST, fresh Astra xhigh on 8-11 with 2 GB. Claims exclusions for
-  transverse vacuum QP in specified harmonic and finite-source families. General vacuum QP remains open.
+- **X149 reviewed**. ACCEPTED transverse vacuum QP exclusions in specified classes. At close use (R)
+  from REVIEW lines 74–83 in place of cyclic.md (5). The monotone extension is CLAIM. General vacuum QP is open.
 - **X146 reviewed**. At close strengthen [2e5d241d] and [796115d9] within both undeformed Jacobi charts.
   Apply the scope qualifications in REVIEW lines 34–39. The weak and individual return extensions are CLAIM.
 - **X148 reviewed**. ACCEPTED isolated transverse QH and QA tori with active pressure and zero shear,
