@@ -79,9 +79,9 @@ $y$ to $y+g(x)$. Fixing the circle forces $g=0$ on an interval, so
 analyticity gives $P^k=1$ throughout. Now the proof in solid.md §1
 gives the azimuthal field.
 
-For a transverse sequence the vector field on each torus annihilating
-$F,G$ in the symmetry direction also gives $u_s H=0$, by commutation
-along that torus. More explicitly, $u_s=\partial_t+\lambda\partial_\theta$
+For a transverse sequence the symmetry on each torus annihilates
+$F,G,H$ by commutation along the torus. More explicitly,
+$u_s=\partial_t+\lambda\partial_\theta$ annihilates $F$ and
 commutes with $B=f\partial_t$ there. Hence $\mathcal T=0$ on each
 torus and throughout the solid by uniqueness. For the single-torus
 version we assume this ambient identity from the start.
@@ -140,7 +140,7 @@ can be parametrized by the nonzero $V$-flow. In these coordinates
 $$
        V=\lambda(s)\partial_\theta,\quad
        P(s,\theta)=(s,\theta+2\pi\iota(s)),\quad
-       d(\lambda(s)+\iota(s))\in\mathbb Z
+       |M|\cdot(\lambda(s)+\iota(s))\in\mathbb Z
 $$
 where $d=|M|$ is the integer multiplier in (62). Orient the original
 angle consistently. On $C$ the two angles differ at most by an origin,

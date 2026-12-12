@@ -1,4 +1,4 @@
-STATUS 17:32 | now: testing residual core regularity | since last: CLAIM one transverse QS torus with ambient T=0 forces P order 1–3 and allows arbitrarily many by relabelling | next: sharp action criterion and final checks
+STATUS 17:54 | now: checking individual tori | since last: CLAIM ambient T=0 alone forces P of order 1–3 on any compact vacuum solid, no foliation | next: resonant and M=0 consequences, proof review
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -298,3 +298,32 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   residue arguments, lower derivative weights, multiple roots and
   tied powers. No S5 failure or outstanding run. Next: finite regularity
   restrictions on any residual purely flat filling and final review map.
+
+## 17:54
+
+- CLAIM in regularity.md. Core accumulation also forces azimuthal B if
+  the area label extends C^5 or the relative leaf order on analytic arcs
+  stabilizes near the origin. No nonsymmetric residual with a definable
+  same-leaf relation. In symmetry.md the oriented axis determines the
+  rank-one mode field uniquely, even with folds. No improper symmetry of
+  a nonzero-degree axis. A cyclic shift of order n requires
+  qn/gcd(j,n) at most three (at most two in rank one).
+- CLAIM in weak_all.md. Near a closed magnetic orbit, a weak C^1
+  symmetry with a strict flux extremum, even allowing arbitrary zeros
+  of the pairing, is equivalent to finite P, T=0 and isolation of the
+  orbit's waveform modulo time translation. Two analytic forms, (54)
+  with possible folds or (69) with P=id. The extra cases cannot give
+  even one sufficiently small surrounding Boozer torus.
+- CLAIM in product.md. On any compact vacuum solid with invariant
+  boundary and B extending across it, T=0 forces periodic return of
+  order 1–3. No axis, filling or QS assumed. If P had infinite order,
+  the invariant divergence quotient would have to be constant since a
+  recurrent regular level yields an annulus of circles where it vanishes.
+  Recurrence at a transverse boundary interval rules out transversality,
+  so the innermost pole is a circle if there is any. Its maximal time
+  gives a global transverse coordinate by Hopf, forcing zero integrated
+  flux in the limit. Then solid.md applies. This uses the long optional
+  theorem. With a definite filling weak_all.md §1 is much shorter and
+  uses only the required steps.
+- No inbox, new runs, pending runs or S5 failure. Next test the effects
+  for one resonant or M=0 selection under the ambient field hypothesis.
