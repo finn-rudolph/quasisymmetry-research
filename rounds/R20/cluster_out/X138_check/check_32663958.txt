@@ -1,0 +1,66 @@
+cluster_out.py copy of job 32663958 (request X138/check), 12-11 22:21 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+32663958|X138-check|mit_preemptable|COMPLETED|0:0|03:27:59|04:00:00|2026-12-11T18:52:26|2026-12-11T22:20:25|2|node2906|16|300G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X138/check/slurm-%j.out
+32663958.batch|batch||COMPLETED|0:0|03:27:59||2026-12-11T18:52:26|2026-12-11T22:20:25||node2906|16||73532608K||
+32663958.extern|extern||COMPLETED|0:0|03:27:59||2026-12-11T18:52:26|2026-12-11T22:20:25||node2906|16||||
+32663958.0|bash||COMPLETED|0:0|00:00:01||2026-12-11T20:51:11|2026-12-11T20:51:12||node2906|16||4196K||
+
+== Slurm log slurm-32663958.out (4000 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X138/check/slurm-32663958.out
+host node2906 job 32663958 restart 2 start 2026-12-11T18:52:30-05:00 checkout a2504f75c: cd ~/orcd/scratch/orch/lean_X138/lean && export PATH=$HOME/.elan/bin:$PATH && echo "X138 commit $(git rev-parse HEAD) (expected 637b618)" && lake build --no-build Mathlib.Analysis.Complex.Basic Mathlib.RingTheory.LaurentSeries >/dev/null || { echo MATHLIB_NOT_BUILT; exit 3; }; s=$(find .lake/build -links +1 \( -name "*.trace" -o -name "*.setup.json" \) | wc -l); [ "$s" = 0 ] || { echo "SHARED_TRACES $s (would be rewritten in place)"; exit 4; }; export LEAN_NUM_THREADS=8; /usr/bin/time -v ./check.sh > ../../out/X138/check/check_$SLURM_JOB_ID.log 2>&1; r=$?; grep -E "^(✖)" .lake/check/build.log 2>/dev/null | head -20 | cut -c1-200; sed -n '/^== result/,$p' ../../out/X138/check/check_$SLURM_JOB_ID.log | grep -v "^[AM?] " | head -40 | cut -c1-300; grep -E "^== |exit [0-9]|declarations|sorry|PASS|FAIL" ../../out/X138/check/check_$SLURM_JOB_ID.log | head -40 | cut -c1-300; grep -E "Elapsed|Maximum resident" ../../out/X138/check/check_$SLURM_JOB_ID.log; echo "exit check $r"; exit $r
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+PIN WARNING node2906: 16 CPUs are second threads of a core already in the allocation: workers beyond 16 share cores (sbatch --hint=nomultithread asks for whole cores)
+X138 commit 637b618d79fd8c26943c3ef09b4ffae662d3c143 (expected 637b618)
+== result
+  PASS
+	Command being timed: "./check.sh"
+	User time (seconds): 11427.46
+	System time (seconds): 747.37
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:27:03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 71499172
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 119104
+	Minor (reclaiming a frame) page faults: 725274065
+	Voluntary context switches: 1286019
+	Involuntary context switches: 18338
+	Swaps: 0
+	File system inputs: 15452272
+	File system outputs: 47168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+== lean/check.sh in lean_X138/lean
+== 1. register and hashes
+== 2. forbidden constructs (a first filter, comments and strings removed)
+== 3. build (lake build: every file under QS/, the tests in QS/Tests/ included)
+  exit 0; declarations that use sorry: 9
+== 4. axioms (every declaration outside QS/Tests/)
+  96326 declarations checked; allowed: Classical.choice, Quot.sound, propext, and sorryAx in QS/Proofs/, QS/Lib/
+== status of the statements (X.proof)
+  QS.CollisionBoundaryOrders.proof         frozen   sorry: QS.TStar.Grading.lineFactor_axis, QS.TStar.Grading.lineFactor_coefficients
+  QS.CurveNoPoleI.proof                    frozen   sorry: QS.CurveNoPoleI
+  QS.CurveNoPoleII.proof                   frozen   sorry: QS.CurveNoPoleII
+  QS.CurveNoPoleIII.proof                  frozen   sorry: QS.CurveNoPoleIII
+  QS.GenuineRows.proof                     frozen   sorry: QS.GenuineRows
+  QS.Multipoles.proof                      frozen   sorry: QS.Multipoles
+  QS.N.proof                               frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.no_threefold_over_position_surface
+  QS.QuadrupoleIsC2.proof                  frozen   sorry: QS.QuadrupoleIsC2
+  QS.TCore.proof                           frozen   sorry: QS.no_threefold_over_position_surface
+  QS.TCurve.proof                          frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII
+  QS.TStar4.proof                          frozen   sorry: QS.CurveNoPoleI, QS.CurveNoPoleII, QS.CurveNoPoleIII, QS.no_threefold_over_position_surface
+  QS.ThreefoldDominance.proof              frozen   sorry: QS.no_threefold_over_position_surface
+== result
+  PASS
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:27:03
+	Maximum resident set size (kbytes): 71499172
+exit check 0
+rc=0 end 2026-12-11T22:20:24-05:00
+
