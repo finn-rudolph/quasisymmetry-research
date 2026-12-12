@@ -1,6 +1,6 @@
 """Local Laurent equations at a pole of curvature for the mixed branch.
 
-Exploratory. Uses rho=sqrt(-4u), v=d rho/dL -> 1.
+Uses rho=sqrt(-4u), v=d rho/dL -> 1.
 Normalize b*M=1 where M=m(0), alpha=2M.
 h=M^{-2}, G=g M^3=alpha*g/(2*b^2), C=c M, D=d M^2.
 Y=M*y, U=m/M, Sigma=M*S, A=M*a.

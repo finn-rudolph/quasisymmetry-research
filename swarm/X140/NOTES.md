@@ -1,4 +1,4 @@
-STATUS 17:14 | now: checking implications and exact runs | since last: CLAIM unfoliated vacuum solid excluded by no-pole argument, second short proof of A and B | next: trapped sets and replay
+STATUS 17:21 | now: rechecking the proof boundaries | since last: CLAIM trapped-orbit isolation, all 23 exact checks replayed | next: review optional pole and dimension arguments
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -251,3 +251,22 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   swarm/X140/transforms.py >swarm/X140/transforms.txt. All passed.
 - No S5 failure or pending runs. Next check stability consequences and
   prepare a single replay command with comparisons of the transcripts.
+
+## 17:21
+
+- CLAIM in circle.md. Along a round axis every normalized vacuum pair
+  is rotational, allowing only (57) for non-Killing shear of u. The case
+  W=0 along the circle includes hyperbolic return and requires just a
+  leading harmonic comparison, (61). Any closed axis with G of transverse
+  order at least three is circular, even without an extremum, using the
+  constant-energy case and X62. For nonazimuthal B in a normalized pair,
+  a sufficiently small tube contains no other full magnetic trajectory.
+  The planar Hamiltonian projection has no extrema by extremum.md, and
+  a critical arc would have to have a harmonic leading term equal to
+  a power of a real linear form.
+- Exact internal replay via bash swarm/X140/replay.sh >swarm/X140/replay.txt.
+  All 23 outputs reproduced. checks.md maps each to the proof. Added
+  explicit checks of the basis in pole_check.py and cubic in scale_cubic.py.
+  No new numerical or cluster runs or pending processes.
+- No S5 failure. Next scrutinize the optional proofs for hidden exclusions,
+  and examine whether the periodic-core criterion admits simpler tests.

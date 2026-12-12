@@ -31,6 +31,10 @@ def main():
             sys.exit(3)
         print("dim",res.value('dim'),"size",res.value('size'))
         print('basis',res.value('basis')[:500],flush=True)
+        if params.limit >= 8:
+            if (str(res.value('dim')).strip(), str(res.value('size')).strip(),
+                    str(res.value('basis')).strip()) != ('-1', '1', '1'):
+                raise ArithmeticError("expected the unit ideal for " + name)
     print("Done.")
 
 
