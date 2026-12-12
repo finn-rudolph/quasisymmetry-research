@@ -1,0 +1,2 @@
+Exact small-K disk bulk residuals and whole trace Schur complement through K^2 passed
+j=-3 transfer into area (-2,2) = 4
