@@ -71,4 +71,4 @@ Main repository, branch `swarm`. Codex `gpt-6.3-astra`, effort xhigh. Cores 12â€
 1 GB locally via `SW_MEM_GB=1 swarm/sw run X146`. Cluster available under
 `rules/LANE.md`. Time limit 4 h from launch.
 
-Started 2026-12-12 16:42 workstation time. Finish by 20:42.
+Started 2026-12-12 16:45:02 workstation time. Finish by 20:45:02.
