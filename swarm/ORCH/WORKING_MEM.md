@@ -117,10 +117,10 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   write-up published with the Lean proof explains the translation Boozer form -> (B, u) pair. Points it must cover
   (orchestrator's sketch, unchecked): u = (N d_theta + M d_phi)/(MG); the regularity assumption at the axis; M = 0 and
   iota(0) = N/M fall outside (N).
-- R20 CLOSED (11 Dec): X138 merged 17e5eca (QS.N proved, check PASS, `rounds/R20/check_17e5eca.txt`); close by
-  `rules/close/` (graph merge, record, the record's referee, corrections applied); R20's files frozen. R21 is not open:
-  it needs the user's aim (`swarm/ORCH/open_round.sh`). The user (12 Dec): Lean proofs need not be graded evidence
-  in the graph (QS.N stays a note on a221f893).
+- R21 OPEN (12 Dec 11:44, ff41b88; last merge df06e05): aim (the user) "Find examples for section 2 in
+  OPEN_QUESTIONS.md or evidence that none exist." Lane plan draft `rounds/R21/plan.md` (wave 1: lanes 1-4, Astra,
+  4 cores, 4 h, brief writers first): waits for the user's go. R20 closed (df06e05); QS.N proved (17e5eca).
+  The user (12 Dec): Lean proofs need not be graded evidence in the graph (QS.N stays a note on a221f893).
 - Comparator (the user, 12 Dec): one `lake comparator --paranoid` job, 48 h, on the cluster: 32790516 (8 cores,
   300G, fast nodes only: exclude list `~/lean/final_dc8f180/exclude.txt` from the user's ORCD page, gitignored; out
   `out/ORCH/final/slurm-32790516-paranoid.out`, full log `~/lean/final_dc8f180/comparator.txt`). Tree:
