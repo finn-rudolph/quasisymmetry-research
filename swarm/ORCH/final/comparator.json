@@ -1,0 +1,7 @@
+{
+  "challenge_module": "QS.Challenge",
+  "solution_module": "QS.Proofs.N",
+  "theorem_names": ["QS.N.proof"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
