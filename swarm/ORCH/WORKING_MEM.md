@@ -38,8 +38,9 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   4 h from 17:38:26 EST, cluster available. Fresh referee queued.
 - **X146 reviewed**. At close strengthen [2e5d241d] and [796115d9] within both undeformed Jacobi charts.
   Apply the scope qualifications in REVIEW lines 34–39. The weak and individual return extensions are CLAIM.
-- **X148 running** on S5-9, one transverse pressure torus in volume coordinates. Astra xhigh, cores 12-15,
-  2 GB, 4 h from 17:29:34 EST, cluster available. Active-pressure QA and QH CLAIMs. Fresh referee queued.
+- **X148 reviewed**. ACCEPTED isolated transverse QH and QA tori with active pressure and zero shear,
+  and arbitrary finite rank at fixed helicity with a free boundary (3 and 3.a). The shear extension is formal
+  only. Preserve the angular analyticity and braid qualifications from REVIEW lines 35–40 at close. X150 informed.
 - **X141–X143 reviewed**, see R21 LANES for usage and next-lane candidates. At the close preserve the exact
   hypotheses and referee corrections. X141 answers Question 2 in angular form (resonant, finite C fails) with
   isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
