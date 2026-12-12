@@ -1,0 +1,4 @@
+Periodic pressure: pullback of dF wedge dG = -2N^2 times power derivative
+Shear: ambient tangents, G_tau limit -2 sin(xi)/lambda^2 and C both signs
+Vacuum: implicit derivative, six monomials and factored top harmonic for all d
+PASS

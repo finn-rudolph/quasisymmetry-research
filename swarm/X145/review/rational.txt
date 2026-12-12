@@ -1,0 +1,4 @@
+Root, foot, drift and derivative of N checked
+H factorization and kappa_t = Im E_wbar, hence B_t = -C_u
+Example denominator and discriminant checked
+PASS

@@ -27,10 +27,12 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   Its fresh Astra xhigh referee is already queued via `swarm/ORCH/codex_referee.sh`. Do not launch a duplicate.
 - **X144 running** in the main checkout, Astra xhigh on cores 4-7, 3 GB, cluster available. Started 12 Dec
   16:37:12 EST for 4 h. The user wants non-resonant or quasi-helical Question 2. Exploring a two-strand
-  cable for resonant QH and a transverse construction. Fresh referee queued.
-- **X145 and X146 running** in the main checkout, 4 h from 12 Dec 16:45 EST, Astra xhigh with cluster access.
-  X145 on 8-11, 2 GB, S5-6 (pressure and López). X146 on 12-15, 1 GB, S5-7 (Jacobi vacuum). Both fresh
-  referees are queued. After reviews free their cores, take S5-8, S5-9 and S5-10 in order as slots open.
+  cable for resonant QH (CLAIM (1,3) at transform 3) and a transverse construction. Fresh referee queued.
+- **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
+  The broader rational normal-map argument is a separate CLAIM.
+- X147 brief ready on S5-8. S5-9 and S5-10 next as slots open.
+- **X146 running** in the main checkout, 4 h from 12 Dec 16:45 EST, Astra xhigh with cluster access.
+  Cores 12-15, 1 GB, S5-7, Jacobi vacuum. Fresh referee queued.
 - **X141–X143 reviewed**, see R21 LANES for usage and next-lane candidates. At the close preserve the exact
   hypotheses and referee corrections. X141 answers Question 2 in angular form (resonant, finite C fails) with
   isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
@@ -115,4 +117,4 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X147, S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: X148, S6 (strategy agents), Q5 (checking agents).
