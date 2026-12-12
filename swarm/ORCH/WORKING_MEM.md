@@ -19,9 +19,8 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 - S5, the strategy agent (the user's choice: Astra max, 81 min, 39.1M tokens): `rounds/R21/strategy/strategy.tex`
   (37 pp., unrefereed; its PDF committed at the user's request, the one exception to "no PDFs"), ten ordered lanes in
   its last section. Its force-free example and lane 1 are dropped (the field stays axisymmetric). S5-2 through
-  S5-5 went to X140–X143. The user authorized the remaining live S5 items on 12 Dec. Keep filling free
-  slots up to four lanes for this list only, after checking new results for obsolescence and getting fresh briefs.
-  Move launched items out of Next lanes. Keep referee and other proposals there with their sources.
+  S5-5 went to X140–X143 and S5-6 through S5-10 to X145–X149. All viable recommended lanes launched.
+  This exhausts the user's S5 authorization. Keep referee and other proposals in Next lanes with their sources.
 - **X140 running** in the main checkout, Astra Persistent on cores 0-3, 3 GB, cluster available. Started 12 Dec
   15:09:59 EST, 4 h plus 15 min grace. Auditing its CLAIM on vacuum shells and accumulation including rank one.
   Its fresh Astra xhigh referee is already queued via `swarm/ORCH/codex_referee.sh`. Do not launch a duplicate.
@@ -30,13 +29,15 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   (12 Dec). CLAIM for both in `transverse.md`, (1,2m) at transform m for large integers m. Separate resonant
   QH CLAIM (1,3) at transform 3. Both have zero shear. User's next goal acknowledged at 17:11 and
   listed in LANES as X144-a. Keep transverse QH and require nonzero transform derivative at the selected
-  torus. New (4,5m) CLAIM for odd m. Formal shear to every order, convergence open. Follow up if needed.
+  torus. New (4,5m) CLAIM for odd m. Formal shear to every order and a smooth approximation in `flat.md`.
+  Force balance away from the selected leaf remains open. Follow up if needed.
   Fresh referee queued.
 - **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
   The broader rational normal-map argument is a separate CLAIM.
 - **X147 reviewed**. Apply the derivative sign corrections in REVIEW lines 33–35 to proof.md and e1.md
   line 45 before reuse. Chart extension and stronger rank test are CLAIM.
-- X149 launch on S5-10, transverse vacuum QP away from revolution, 8-11, 2 GB, 4 h, cluster available.
+- **X149 running** on S5-10, transverse vacuum QP away from revolution, Astra xhigh, 8-11, 2 GB,
+  4 h from 17:38:26 EST, cluster available. Fresh referee queued.
 - **X146 reviewed**. At close strengthen [2e5d241d] and [796115d9] within both undeformed Jacobi charts.
   Apply the scope qualifications in REVIEW lines 34–39. The weak and individual return extensions are CLAIM.
 - **X148 running** on S5-9, one transverse pressure torus in volume coordinates. Astra xhigh, cores 12-15,
@@ -111,7 +112,7 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   get a brief writer. Lean briefs do not.
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
-- New lanes need the user's go. R21 has it for X140–X147, remaining viable S5 items and the combined
+- New lanes need the user's go. R21 has it for X140–X149 and the combined
   non-resonant QH target including a shear follow-up if still open and capacity permits.
   Freezes and reopening frozen rows need the user's go.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
