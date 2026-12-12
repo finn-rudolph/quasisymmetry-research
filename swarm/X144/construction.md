@@ -54,7 +54,7 @@ For any fixed integer $L$ one can make all three residuals (1) $O(\epsilon^{L})$
  \epsilon^j\left(\epsilon^2 v V+W_i\eta_i\right),\qquad
  W_i=X_i-\epsilon^2 b_i V,\qquad Pv=P\eta=0
 \]
-with the current approximate coefficients, keeping the required Taylor polynomial. The changes to $(Q\mu,Qb,QF|_{\partial D})$ at order $j$ are
+with the current approximate coefficients, keeping the map through degree $j+2$ at this step. The changes to $(Q\mu,Qb,QF|_{\partial D})$ at order $j$ are
 \[
  \operatorname{div}_y\eta,\quad \nabla_y v+\partial_\tau\eta,
  \quad \eta_1|_{\partial D}.                            \tag{4}
@@ -137,3 +137,5 @@ Subtract $K\log |B|=0$ at the two lifts of the same azimuth and divide by $2\eps
 $C c_1'-D c_2''=0$. The fifth harmonic forces $D=0$, then $C=0$, contradicting the normalization. This argument tests the field alone.
 
 Finally the period $\int h\,d\tau=4\pi(1+2\epsilon y_1+O(\epsilon^2))$ is a submersion on the closed disk, also on a small collar. By the period argument of [X72 §5](../X72/lane/result.md) this particular tube admits **no transverse QS torus** even after reselecting the flux levels. This limitation is specific to the branch.
+
+[Checks and current coefficient](checks.md) gives the reproducible finite tests. The field carries nonzero current, with leading core multiplier $-105\epsilon^2$ for this seed.

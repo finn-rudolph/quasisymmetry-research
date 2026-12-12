@@ -1,0 +1,3 @@
+variation (6) and horizontal curl identity passed
+radial identity (31) passed
+mean skew coefficient -105

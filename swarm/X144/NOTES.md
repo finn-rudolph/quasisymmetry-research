@@ -1,4 +1,4 @@
-STATUS 16:55 | now: CLAIM exact resonant QH example (1,3), iota=3 | since last: wrote existence proof through collar | next: exact checks, audit and transverse work
+STATUS 16:59 | now: resonant QH proof and checks ready for review | since last: exact expansion passes through order five, core current -105 eps^2 | next: transverse high modes
 
 Start 16:37 EST, end 20:37. Read COMMON, LANE, problem and R21 aim, BRIEF and named references. No inbox yet.
 
@@ -7,3 +7,5 @@ I am changing the leading geometry. A 2-strand thin cable around a multiply cove
 The transverse case has a different high-frequency recurrence. With material frame rotating at m, the shift changes both angular and time frequency. A second turning point with reversed sign in the adjoint estimate is possible. This is only a warning about that route.
 
 16:55. Full draft resonant QH CLAIM. Read construction.md, bulk.md, inverse.md, iteration.md, collar.md in that order. Construction uses the two-strand cable thin limit above and closes the nonlinear time-dependent trace with a projected elliptic inverse and smoothing. Needs internal check, then independent referee. The magnetic period excludes transverse QS on this branch. No active runs.
+
+16:59. Finite checks in checks.md and accompanying code and text. The check of (31) initially left a term from allowing a time-dependent radial action component in the test, which (31) explicitly holds constant along a line. The updated script checks the unrestricted identity with that term as well. The two scripts completed. The proof and these tests are internally checked. No cluster use. Further work will focus on transversality.

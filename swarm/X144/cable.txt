@@ -1,0 +1,8 @@
+order 1 map terms 81 strength-log trace terms 5 max |time index| 13
+order 2 map terms 393 strength-log trace terms 9 max |time index| 20
+order 3 map terms 877 strength-log trace terms 14 max |time index| 25
+order 4 map terms 1678 strength-log trace terms 20 max |time index| 30
+order 5 map terms 2908 strength-log trace terms 27 max |time index| 35
+current multiplier at core [(2, '-105'), (4, '-6656465/96')]
+map sha256 68136956578b29558ac2fcd94807da500d8626b79571497177908eca56754020
+all finite checks passed
