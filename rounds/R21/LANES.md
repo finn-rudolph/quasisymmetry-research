@@ -18,8 +18,9 @@ not), a proposed vacuum-shell obstruction, ten ordered lanes (Sec. "Recommended 
 
 - The comparator on QS.N (the user, 12 Dec): one `lake comparator --paranoid` job, 32790516 (`JOBS.md`;
   `swarm/ORCH/WORKING_MEM.md`). On acceptance: record it (QS.N's note in [a221f893]; the record of R21).
-- X143 (S5-5, pressure series). Short referee of the brief writer's first test, Astra xhigh on 12-15 from
-  12 Dec 15:08. Research launch held for review. See `swarm/X143/BRIEF_NOTES.md` and the forthcoming `REVIEW.md`.
+- X143 (S5-5, pressure series). First-test referee, Astra xhigh on 12-15, 12 Dec 15:08–15:12, 1,856,224 tokens.
+  All outputs reproduced. The odd-sector test leaves the requested even modes open. Research launch pending
+  the user's decision. See `swarm/X143/BRIEF_NOTES.md` and `swarm/X143/REVIEW.md`.
 
 ## Next lanes
 
@@ -67,4 +68,4 @@ this table: the ID in the first column, the State in the last, starting with END
 |---|---|---|---|---|
 | X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Continue the normalized witness to the axis, including integer transform. See `swarm/X140/BRIEF.md`. |
 | X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Move the Neumann boundary, establish analytic existence and test the field alone. See `swarm/X141/BRIEF.md`. |
-| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Audit confocal rigidity, investigate general nested curves and pressure branches. See `swarm/X142/BRIEF.md`. |
+| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Checking a possible common linear kernel for general nested curves (CLAIM, 0eced6e). See `swarm/X142/NOTES.md`. |

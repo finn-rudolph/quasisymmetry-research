@@ -31,8 +31,9 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
     Watch `swarm/sw status` and JOBS.md. At completion give each lane a fresh Astra referee per `rules/REFEREE.md`.
     Record usage from the last total_token_usage in the session log and update LANES.
 - **X143** (S5-5, pressure series). The brief writer recommended stopping after the first test (9931e11).
-  A short first-test referee started at 15:08, Astra xhigh, cores 12-15. The user requested the referee.
-  No research lane running under X143. Check `swarm/X143/REVIEW.md` before deciding on a new brief.
+  Short referee (Astra xhigh, 15:08–15:12, 12-15) reproduced all ten outputs but rejected the inference.
+  S5 requested two even frequencies with pressure and phase corrections. Only odd modes were tested.
+  See `swarm/X143/REVIEW.md`. Asked the user about a revised brief and launch. No research lane running under X143.
 - Graph item for R21's close: M158's entry in [58f63063] lacks "delta" in its `covers` (R20's record referee).
 
 ## The comparator on QS.N (running)
