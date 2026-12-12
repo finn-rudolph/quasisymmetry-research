@@ -1,0 +1,6 @@
+ok   loop squared parameter gradient
+ok   loop meridional parameter Laplacian
+ok   loop primitive row flatness
+ok   loop meridian one-form coefficients
+ok   toroidal separation
+All loop and toroidal identities passed.
