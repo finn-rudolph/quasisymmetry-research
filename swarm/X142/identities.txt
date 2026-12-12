@@ -1,0 +1,11 @@
+OK commutator
+OK first variation
+OK ambient double frequency
+OK moving double frequency
+OK indicial exponents
+OK divided difference -1/2
+OK divided difference 2*n**2 - 3/2
+OK degree raising
+OK independent branch correction
+OK independent boundary row
+all symbolic identities passed
