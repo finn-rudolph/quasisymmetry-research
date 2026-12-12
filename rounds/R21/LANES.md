@@ -65,6 +65,6 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | Continue the normalized witness to the axis, including integer transform. See `swarm/X140/BRIEF.md`. |
-| X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | Move the Neumann boundary, establish analytic existence and test the field alone. See `swarm/X141/BRIEF.md`. |
-| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | Audit confocal rigidity, investigate general nested curves and pressure branches. See `swarm/X142/BRIEF.md`. |
+| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Continue the normalized witness to the axis, including integer transform. See `swarm/X140/BRIEF.md`. |
+| X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Move the Neumann boundary, establish analytic existence and test the field alone. See `swarm/X141/BRIEF.md`. |
+| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Audit confocal rigidity, investigate general nested curves and pressure branches. See `swarm/X142/BRIEF.md`. |

@@ -1,7 +1,7 @@
 # Orchestrator working memory
 
 Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (`rounds/R21/LANES.md`), opened 12 Dec
-11:44 (ff41b88) on df06e05 (R20's close). Rewritten 12 Dec 14:25 for a fresh orchestrator session.
+11:44 (ff41b88) on df06e05 (R20's close). Updated 12 Dec for the first Astra orchestrator session.
 
 ## Start of a session
 
@@ -20,23 +20,19 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   (37 pp., unrefereed; its PDF committed at the user's request, the one exception to "no PDFs"), ten ordered lanes in
   its last section. Its force-free example and lane 1 are dropped (the field stays axisymmetric). Lanes 6-10 are
   candidates in `LANES.md`, Next lanes.
-- **Next: launch X140-X143** (S5's lanes 2-5; the user's go, 12 Dec: Astra xhigh, in the repository, 4 h, 3 GB each,
-  the cluster available). Their brief writers (Opus, `rules/BRIEF_REPO.md`) were started 12 Dec about 13:50 by the
-  previous session and write `swarm/<ID>/BRIEF.md`, `BRIEF_NOTES.md`, `brief/`, uncommitted:
-  - X140, cores 0-3: vacuum shell continued with its normalized witness (2.a; 2.b by accumulation);
-  - X141, cores 4-7: one analytic vacuum surface by a moving Neumann boundary (Question 2);
-  - X142, cores 8-11: do two QS traces destroy the vacuum kernel (2.b);
-  - X143, cores 12-15: a transverse QS constraint in the analytic pressure series (Question 2, maybe 2.b).
-  Cores are written in `swarm/.state/X14[0-3].cores`. If a brief writer's agent is gone (it belonged to the old
-  session), check that its files are complete. Read each brief and its notes critically; if a writer recommends not
-  to launch, or you disagree with it, ask the user. Then per lane: a LANES row (about 20 words and a pointer), commit
-  the brief, launch in the main checkout (research lanes default to `rules/LANE.md` and `$ROOT`; no worktree, so
-  `swarm/sw sync` works, which failed in 13 worktree lanes of R20):
-  `CODEX_MEM_GB=3 CODEX_HOURS=4 setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> 3 >/dev/null 2>&1 & echo $! > swarm/.state/<ID>.pid`
-  (the last argument is max turns; model gpt-6.3-astra and effort xhigh are the launcher's defaults); check with `ps`
-  that the PID is `codex_lane.sh`. At the end: a referee (Opus, Agent tool, `rules/REFEREE.md`), usage into LANES (the
-  last `total_token_usage` in `~/.codex/sessions/*/*/*/*<thread>*`, thread id in `swarm/.state/<ID>.thread`), tell
-  the user.
+- **X140–X142 running** in the main checkout (c227f03, 12 Dec 15:09:59 EST, 4 h to 19:09:59, 15 min grace).
+  All three are gpt-6.3-astra, each with a 3 GB cap and cluster access. Model and effort checked in turn_context.
+  - X140, Persistent, cores 0-3. Continue a vacuum QS shell to the axis, then accumulation.
+  - X141, xhigh, cores 4-7. Seek one resonant vacuum QA torus under the angular definition. Report the finite-C
+    verdict separately. The field-only symmetry test permits discrete rotations (09cae4a).
+  - X142, xhigh, cores 8-11. Two QS tori near the toroidal field, starting with confocal circles.
+  - Launchers: `swarm/ORCH/codex_lane.sh`, max 3 turns. PID files in `swarm/.state/<ID>.pid`. Before the launcher
+    writes <ID>.thread, the thread id is in the first thread.started event of `swarm/.state/codex_<ID>.jsonl`.
+    Watch `swarm/sw status` and JOBS.md. At completion give each lane a fresh Astra referee per `rules/REFEREE.md`.
+    Record usage from the last total_token_usage in the session log and update LANES.
+- **X143** (S5-5, pressure series). The brief writer recommended stopping after the first test (9931e11).
+  A short first-test referee started at 15:08, Astra xhigh, cores 12-15. The user requested the referee.
+  No research lane running under X143. Check `swarm/X143/REVIEW.md` before deciding on a new brief.
 - Graph item for R21's close: M158's entry in [58f63063] lacks "delta" in its `covers` (R20's record referee).
 
 ## The comparator on QS.N (running)
@@ -92,10 +88,11 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 
 ## Decisions of the user (standing)
 
-- At most 6 lanes at a time. Cores: blocks 0-3, 4-7, 8-11, 12-15 for lanes; 16-19 the orchestrator's.
-- Every lane on Astra (Codex, `gpt-6.3-astra`, always passed explicitly by the launchers), effort xhigh unless the
-  user says otherwise; every review on Opus; brief writers, referees and the round's close on Opus (Agent tool).
-  Research and tooling lanes get a brief writer; Lean briefs do not.
+- The user allowed up to six lanes. `rules/ORCH.md` caps concurrent lanes at four. Cores 0-3, 4-7, 8-11, 12-15
+  for lanes, 16-19 for ORCH.
+- Astra orchestrator (the user, 12 Dec). No Claude agents. Use Astra (Codex, `gpt-6.3-astra`) with xhigh by default,
+  including reviewers. X140 is a Persistent trial. Direct Codex subagents are fine. Research and tooling lanes
+  get a brief writer. Lean briefs do not.
 - New lanes need the user's go (R21: X140-X143 have it). Freezes and reopening frozen rows need the user's go.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
   about 8 GB go to the cluster.
@@ -109,4 +106,4 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: M178 (Claude), X144 (Codex; X140-X143 taken), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: X144 (X140-X143 taken), S6 (strategy agents), Q5 (checking agents).
