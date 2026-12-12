@@ -1,0 +1,5 @@
+sympy 1.14.0
+Squared label, independent metric weights and positive discriminant OK
+Separation at fixed sum, rational Q, two cubic identities OK
+Ambient derivatives N A, N W through second and third orders and inverse time OK
+PASS

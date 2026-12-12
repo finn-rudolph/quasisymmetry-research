@@ -1,4 +1,4 @@
-Last updated 2026-12-12 17:11 by the orchestrator
+Last updated 2026-12-12 17:29 by the orchestrator
 
 # Round 21: lanes
 
@@ -40,9 +40,8 @@ See [S5, Recommended lanes](strategy/strategy.tex#L855). S5-1 was dropped becaus
 axisymmetric. S5-2 through S5-5 went to X140–X143. X144 is a separate request. The user prioritized
 simultaneous non-resonance and QH on 12 Dec. X144 is pursuing both in `swarm/X144/transverse.md`.
 
-- S5-9. Pressure perturbations in volume coordinates and the trace on the linear kernel [S5, lines 781–822].
 - S5-10. Transverse vacuum QP away from revolution. Find a critical magnetic period and test the full waveform
-  [S5, lines 892–893, `swarm/X141/REVIEW.md` step 3].
+  [S5, lines 892–893, `swarm/X141/REVIEW.md` step 3, X149 brief ready].
 
 ### Proposals from lanes and referees
 
@@ -59,6 +58,12 @@ simultaneous non-resonance and QH on 12 Dec. X144 is pursuing both in `swarm/X14
   [`swarm/X143/REVIEW.md` step 3].
 - X145-a. Check the rational normal-map extension [`swarm/X145/review/rational.md`, CLAIM]. Then test the
   broader holomorphic case [`swarm/X145/result.md`, `swarm/X145/REVIEW.md` steps 1–2].
+- X146-a. Test separation and poles for the Gardner deformations of the Jacobi profiles
+  [`swarm/X146/result.md`, `swarm/X146/REVIEW.md` step 2].
+- X146-b. Check the local weak symmetry exclusion and the individual ellipsoidal return test
+  [`swarm/X146/review/weak.md`, `swarm/X146/REVIEW.md` line 110, CLAIM].
+- X147-a. Check whether the ellipsoidal field extends across the coordinate cuts to other cores
+  [`swarm/X147/result.md`, Handoff].
 
 ### Earlier rounds
 
@@ -87,7 +92,7 @@ simultaneous non-resonance and QH on 12 Dec. X144 is pursuing both in `swarm/X14
 
 ## Lanes
 
-Next free ID: X148. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free ID: X149. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -100,5 +105,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. ACCEPTED small-radius rigidity in the stated analytic bands and fixed-field accumulation. Astra xhigh referee 4,591,694 tokens. See `swarm/X143/REVIEW.md`. |
 | X144 | Non-resonant quasi-helical QS torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 16:37, 4 h | RUNNING. Auditing transverse (1,2m) and resonant (1,3) constructions. Astra xhigh referee queued. See `swarm/X144/NOTES.md`. |
 | X145 | S5-6 Explicit pressure and López families | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 16:44:59, 4 h | ENDED 16:55, 2,992,963 tokens. ACCEPTED single-leaf pressure and annular López exclusions. Astra xhigh referee 4,417,466 tokens. See `swarm/X145/REVIEW.md`. |
-| X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:45:02, 4 h | RUNNING. Test both geometries including closed lines and alternative fillings. Astra xhigh referee queued. See `swarm/X146/BRIEF.md`. |
-| X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | RUNNING. Check all regular tori including q=1. Astra xhigh referee queued. See `swarm/X147/BRIEF.md`. |
+| X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:45:02, 4 h | ENDED 17:16, 13,020,002 tokens. ACCEPTED exclusion for every smooth filling within either undeformed chart. Astra xhigh referee 3,788,351 tokens. See `swarm/X146/REVIEW.md`. |
+| X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | ENDED 17:25, 3,378,715 tokens. Exclusion in the real chart including q=1 under Astra xhigh review. See `swarm/X147/result.md`. |
+| X148 | S5-9 Pressure perturbations in volume coordinates | repository, Astra xhigh, 12-15, 2 GB, cluster | 2026-12-12 17:29, 4 h | RUNNING. Test the QS trace for a filled pressure equilibrium. See `swarm/X148/BRIEF.md`. |

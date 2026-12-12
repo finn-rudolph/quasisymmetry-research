@@ -28,15 +28,17 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 - **X144 running** in the main checkout, Astra xhigh on cores 4-7, 3 GB, cluster available. Started 12 Dec
   16:37:12 EST for 4 h. The user prioritizes non-resonant AND quasi-helical Question 2 with full nesting
   (12 Dec). CLAIM for both in `transverse.md`, (1,2m) at transform m for large integers m. Separate resonant
-  QH CLAIM (1,3) at transform 3. Both have zero shear. User's next goal sent to the lane at 17:11 and
+  QH CLAIM (1,3) at transform 3. Both have zero shear. User's next goal acknowledged at 17:11 and
   listed in LANES as X144-a. Keep transverse QH and require nonzero transform derivative at the selected
-  torus. Follow up if needed. Fresh referee queued.
+  torus. New (4,5m) CLAIM for odd m. Formal shear to every order, convergence open. Follow up if needed.
+  Fresh referee queued.
 - **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
   The broader rational normal-map argument is a separate CLAIM.
-- **X147 running** on S5-8 from 17:09:31 EST for 4 h, Astra xhigh, 8-11, 2 GB, cluster. Published
-  ellipsoidal force-free family. Fresh referee queued. Check S5-9 and S5-10 as slots open.
-- **X146 running** in the main checkout, 4 h from 12 Dec 16:45 EST, Astra xhigh with cluster access.
-  Cores 12-15, 1 GB, S5-7, Jacobi vacuum. Fresh referee queued.
+- **X147 in review** on 8-11, 2 GB since 17:25, S5-8 ellipsoidal force-free family. X149 brief ready for S5-10.
+- **X146 reviewed**. At close strengthen [2e5d241d] and [796115d9] within both undeformed Jacobi charts.
+  Apply the scope qualifications in REVIEW lines 34–39. The weak and individual return extensions are CLAIM.
+- X148 launch on S5-9, one transverse pressure torus in volume coordinates. Astra xhigh, cores 12-15, 2 GB,
+  4 h, cluster available.
 - **X141–X143 reviewed**, see R21 LANES for usage and next-lane candidates. At the close preserve the exact
   hypotheses and referee corrections. X141 answers Question 2 in angular form (resonant, finite C fails) with
   isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
@@ -122,4 +124,4 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X148, S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: X150, S6 (strategy agents), Q5 (checking agents).
