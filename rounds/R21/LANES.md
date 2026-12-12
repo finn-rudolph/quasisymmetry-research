@@ -1,0 +1,51 @@
+Last updated 2026-12-12 11:44 by the orchestrator (swarm/ORCH/open_round.sh)
+
+# Round 21: lanes
+
+Last merge commit: `df06e0583ddec566db74ef17547ad2ff489b308c` (2026-12-11 23:03, "[ORCH] round 20 closed: QS.N proved in Lean (X138 merge 17e5eca); graph merge (X116 cell (ii) and B_N ACCEPTED; X128 ger...").
+
+Status: opened 12 Dec 11:44 after round 20's close. Agreed with the user: the aim in `aim.md` (the user, 12 Dec: "Find examples for section 2 in OPEN_QUESTIONS.md or
+evidence that none exist."). The lanes: `plan.md` (draft, for the user's go).
+
+## Open items carried over
+
+- The comparator on QS.N (the user, 12 Dec): one `lake comparator --paranoid` job, 32790516 (`JOBS.md`;
+  `swarm/ORCH/WORKING_MEM.md`). On acceptance: record it (QS.N's note in [a221f893]; the record of R21).
+
+## Next lanes
+
+Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
+(`rules/ORCH.md`, A lane's life). Source in brackets.
+
+- M176-a. **Cell (ii) of the curve classification for germs** (M176 REVIEW, next step 3): write the germ setting of
+  M137's family B (uniformizer, Frenet section, scaling, the dictionary to R_0..R_3), or a short face proof when x_0
+  is transcendental; makes Theorem B_N (b400eeac in place form) ACCEPTED. Opus, 1-2 h, under 1 GB. [`swarm/M176/REVIEW.md`]
+- M151-a (parked, the user 7 Dec: useful for exposition later). **Level 4 against the literature:** repeat M151's Results A/B at level 4: is level 4 the same as QS through
+  r³ in some flux label? About an hour. [`swarm/M151/REVIEW.md`, Next steps]
+- S4-1. **Blueprint of (N)** (S4 FU1): one LaTeX text of the minimal route with dependencies (leanblueprint style), the
+  "ends" story as introduction; the user and the orchestrator (8 Dec): start as statements and dependencies, proof texts
+  per node when it is formalized. [`rounds/R19/strategy/strategy.tex` Sec. 5]
+- M167-c. **The row layer as chunked theorems**, built in one go (after M167-a). [`swarm/M167/REVIEW.md`]
+- S4-4. **The trust base in four rows** (S4 FU4): which rows each certificate of the minimal route uses; re-close
+  those using H13, H22, H31, H40 with R_0..R_3, DR_1, DR_2; the hierarchy around (DI). Opus, 3 h. [S4 Sec. 5]
+- S4-5. **(T*_3)** [bb93df15] (S4 FU5): the curve leaves with rows 0-8 (alt. 3's first exponent, alt1_R1 over Q,
+  E-form certificates); surface reruns in a second engine. Opus, 4 h. [S4 Sec. 5; M160 REVIEW]
+- S4-6. **Level-5 first-power filter** (S4 FU6, low priority): certify M149's level-5 helices with M163's Krawczyk
+  code, M161's harmonic-0 bracket vector; M163 REVIEW next step 4. Opus, 2 h. [S4 Sec. 5]
+- M166-a (parked, the user 8 Dec 14:03: no larger rerun of M166/w2; formalize the existing proof of (T)). **(T0) by a uniform
+  argument:** prove E_0 empty for all kappa (then (T) follows from M163's Theorems A and B, and the threefold and surface
+  nodes need no formalization). Random-point checks cannot give this; revive only with an idea for a uniform argument (S4:
+  a grading with positive weights at every end of the fibres) or a proof of emptiness of M166's jet strata. Untested:
+  off-theta q = 0 (w2 hit 60 GB), Sigma_4^theta, the ends. [`swarm/M166/result.md` Sec. 7; `rounds/R19/strategy/strategy.tex` Sec. 1.3]
+- T-a. **Fail-closed Singular runner for independent lanes** (tooling; the user, 7 Dec; not for the R18 strategy agent): a minimal runner in the
+  independent-lane package that stops on Singular's `?` error lines, like `qslib.singular.run`. [`swarm/M149/REVIEW.md`]
+
+## Lanes
+
+Next free IDs: M178 (Claude), X140 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+(independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
+about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
+this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
+
+| ID | Problem | Setup | Started, time limit | State |
+|---|---|---|---|---|
