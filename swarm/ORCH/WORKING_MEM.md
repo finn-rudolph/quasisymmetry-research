@@ -132,6 +132,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   there (the user's go needed). Exports: TMPDIR in scratch `final_tmp/<kernel>`. Local copy (check PASS, 0 sorry,
   only the 3 axioms): `~/Code/mhd_final_ec3d60b/`. Local default-kernel replay ran > 45 min (killed at 1 h, 2.4 GB at
   8 min). Fast nodes only (the user's ORCD page, gitignored): exclude list `~/lean/final_dc8f180/exclude.txt`.
+  Jobs (12 Dec, 2 days, 8 cores, out `out/ORCH/final/slurm-<job>-<kernel>.out`): lean4lean 32788858 (300G),
+  leanchecker-paranoid 32788860, nanoda 32788861, con-leche 32788862 (200G); con-ron when its copy is made.
 - For the next graph merge (R20's record referee): M158's entry in 58f63063 lacks "delta" in its `covers`.
 - Cluster (11 Dec 23:00): no job queued. Left: `lean_X134f` (the base build cache), `mhd`, `mhd_m85a`, `mhd_m85c`;
   `lean_X138`, `lean_X138c` removed at X138's merge. Lane cluster worktrees: lean-only (sparse), traces unshared
