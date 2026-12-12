@@ -24,13 +24,12 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 - **X140 running** in the main checkout, Astra Persistent on cores 0-3, 3 GB, cluster available. Started 12 Dec
   15:09:59 EST, 4 h plus 15 min grace. Auditing its CLAIM on vacuum shells and accumulation including rank one.
   Its fresh Astra xhigh referee is already queued via `swarm/ORCH/codex_referee.sh`. Do not launch a duplicate.
-- **X144 in review** since 17:49:08 EST on cores 4-7, 3 GB. The user prioritizes non-resonant AND
-  quasi-helical Question 2 with full nesting
-  (12 Dec). CLAIM for both in `transverse.md`, (1,2m) at transform m for large integers m. Separate resonant
-  QH CLAIM (1,3) at transform 3. Both have zero shear. User's next goal acknowledged at 17:11 and
-  listed in LANES as X144-a. Keep transverse QH and require nonzero transform derivative at the selected
-  torus. New (4,5m) CLAIM for odd m. Formal shear to every order and a smooth approximation in `flat.md`.
-  Force balance away from the selected leaf remains open. X150 brief in progress for that follow-up.
+- **X144 reviewed**. ACCEPTED fully nested transverse QH for (1,2m) at sufficiently large m and (4,5m)
+  at sufficiently large odd m, transform m in both. Separate resonant (1,3) cable. All have zero shear.
+  Keep the scopes in REVIEW lines 223–230 at close. The two referee proposals in review/isolation.md
+  are CLAIM. The sheared fields in flat.md are approximate MHD.
+- X150 takes up the user's nonzero shear request (12 Dec) on a single interior transverse QH torus with
+  full nesting. Astra xhigh, 4-7, 3 GB, 4 h, cluster available.
 - **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
   The broader rational normal-map argument is a separate CLAIM.
 - **X147 reviewed**. Apply the derivative sign corrections in REVIEW lines 33–35 to proof.md and e1.md
@@ -40,7 +39,7 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 - **X146 reviewed**. At close strengthen [2e5d241d] and [796115d9] within both undeformed Jacobi charts.
   Apply the scope qualifications in REVIEW lines 34–39. The weak and individual return extensions are CLAIM.
 - **X148 running** on S5-9, one transverse pressure torus in volume coordinates. Astra xhigh, cores 12-15,
-  2 GB, 4 h from 17:29:34 EST, cluster available. Active-pressure QA CLAIM. Fresh referee queued.
+  2 GB, 4 h from 17:29:34 EST, cluster available. Active-pressure QA and QH CLAIMs. Fresh referee queued.
 - **X141–X143 reviewed**, see R21 LANES for usage and next-lane candidates. At the close preserve the exact
   hypotheses and referee corrections. X141 answers Question 2 in angular form (resonant, finite C fails) with
   isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
@@ -111,8 +110,7 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   get a brief writer. Lean briefs do not.
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
-- New lanes need the user's go. R21 has it for X140–X149 and the combined
-  non-resonant QH target including a shear follow-up if still open and capacity permits.
+- New lanes need the user's go. R21 has it for X140–X150, including the shear follow-up.
   Freezes and reopening frozen rows need the user's go.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
   about 8 GB go to the cluster.

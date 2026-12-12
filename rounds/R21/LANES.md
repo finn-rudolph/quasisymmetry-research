@@ -1,4 +1,4 @@
-Last updated 2026-12-12 17:49 by the orchestrator
+Last updated 2026-12-12 18:05 by the orchestrator
 
 # Round 21: lanes
 
@@ -31,12 +31,6 @@ revised brief (686,563 additional tokens). See `swarm/X143/BRIEF_REVIEW.md` and 
 
 Remove a candidate when launched or dropped. Keep its source until then (`rules/ORCH.md`, A lane's life).
 
-### User priorities
-
-- X144-a. Keep genuine QH and non-resonance, with nonzero magnetic shear at the selected torus,
-  $d\iota/d\psi\ne0$ in a regular flux coordinate [user, 12 Dec]. X150 brief in progress. Test exact force
-  balance through the tube and the first forced rational crossing [`swarm/X144/result.md`, Structure and what to try next].
-
 ### Proposals from lanes and referees
 
 - X141-a. Check the referee's Question 3.a extension on families of large rank through one equilibrium
@@ -50,8 +44,12 @@ Remove a candidate when launched or dropped. Keep its source until then (`rules/
 - X143-a. Check the band-five extension and the next cancellation in sector −6 [`swarm/X143/REVIEW.md`].
 - X143-b. Control growing sector number or reach a regular radius outside the small tube
   [`swarm/X143/REVIEW.md` step 3].
-- X144-b. Re-derive the primary inverse and convergence independently if the review leaves gaps
-  [`swarm/X144/result.md`, Structure and what to try next].
+- X144-c. At fixed negative shear parameter, can corrections flat on the torus enforce the coupled equations
+  at every nearby resonance? Compare X150 before pursuing [`swarm/X144/REVIEW.md` step 2].
+- X144-d. Check isolation in both transverse QH families even with other foliations
+  [`swarm/X144/review/isolation.md` §1, CLAIM].
+- X144-e. Check finite-dimensional families of arbitrary rank for transverse Question 3.a
+  [`swarm/X144/review/isolation.md` §2, CLAIM].
 - X145-a. Check the rational normal-map extension [`swarm/X145/review/rational.md`, CLAIM]. Then test the
   broader holomorphic case [`swarm/X145/result.md`, `swarm/X145/REVIEW.md` steps 1–2].
 - X146-a. Test separation and poles for the Gardner deformations of the Jacobi profiles
@@ -90,7 +88,7 @@ Remove a candidate when launched or dropped. Keep its source until then (`rules/
 
 ## Lanes
 
-Next free ID: X150. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free ID: X151. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -101,9 +99,10 @@ this table: the ID in the first column, the State in the last, starting with END
 | X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 15:32, 6,092,530 tokens. ACCEPTED resonant angular Question 2 and thin isolation, finite C fails. Astra xhigh referee 4,279,898 tokens. See `swarm/X141/REVIEW.md`. |
 | X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 16:00, 17,660,363 tokens. ACCEPTED circular rigidity, linear kernels for each n≥2, nonlinear obstruction on a subfamily. Astra xhigh referee 4,573,213 tokens. See `swarm/X142/REVIEW.md`, including corrections to second.md. |
 | X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. ACCEPTED small-radius rigidity in the stated analytic bands and fixed-field accumulation. Astra xhigh referee 4,591,694 tokens. See `swarm/X143/REVIEW.md`. |
-| X144 | Non-resonant quasi-helical QS torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 16:37, 4 h | ENDED 17:49, 32,890,650 tokens. Transverse QH claims at constant transform and approximate shear extension under Astra xhigh review. See `swarm/X144/result.md`. |
+| X144 | Non-resonant quasi-helical QS torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 16:37, 4 h | ENDED 17:49, 32,890,650 tokens. ACCEPTED transverse QH (1,2m) and (4,5m), fully nested, zero shear. Astra xhigh referee 6,277,522 tokens. See `swarm/X144/REVIEW.md`. |
 | X145 | S5-6 Explicit pressure and López families | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 16:44:59, 4 h | ENDED 16:55, 2,992,963 tokens. ACCEPTED single-leaf pressure and annular López exclusions. Astra xhigh referee 4,417,466 tokens. See `swarm/X145/REVIEW.md`. |
 | X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:45:02, 4 h | ENDED 17:16, 13,020,002 tokens. ACCEPTED exclusion for every smooth filling within either undeformed chart. Astra xhigh referee 3,788,351 tokens. See `swarm/X146/REVIEW.md`. |
 | X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | ENDED 17:25, 3,378,715 tokens. ACCEPTED real-chart exclusion including q=1, with sign corrections. Astra xhigh referee 4,085,123 tokens. See `swarm/X147/REVIEW.md`. |
 | X148 | S5-9 Pressure perturbations in volume coordinates | repository, Astra xhigh, 12-15, 2 GB, cluster | 2026-12-12 17:29, 4 h | RUNNING. Test the QS trace for a filled pressure equilibrium. Astra xhigh referee queued. See `swarm/X148/BRIEF.md`. |
 | X149 | S5-10 Transverse vacuum QP | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:38, 4 h | RUNNING. Seek a common waveform away from revolution. Astra xhigh referee queued. See `swarm/X149/BRIEF.md`. |
+| X150 | Transverse QH with nonzero magnetic shear (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 18:05, 4 h | RUNNING. Seek full force balance through rational crossings. See `swarm/X150/BRIEF.md`. |
