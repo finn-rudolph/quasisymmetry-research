@@ -30,7 +30,7 @@ In vacuum ($\mathbf J=0$), the project has settled the closed elliptic-axis case
 
 ## 2. Can a non-axisymmetric equilibrium be exactly quasisymmetric on one flux surface?
 
-Does there exist a non-axisymmetric MHD equilibrium on $U$ and a regular value $s_0\in(0,s_*)$ for which $S_{s_0}$ is exactly quasisymmetric? The equilibrium must be smooth and satisfy force balance all the way to $\Gamma$, with nested flux tori filling the punctured neighborhood. Quasisymmetry is required only on $S_{s_0}$. The vacuum surface-expansion construction gives numerical solutions of the surface equations in toroidal geometry and leaves their realization in an equilibrium containing the axis open. [Sengupta, Paul, Weitzner and Bhattacharjee](refs/Exact_QS_surface.tex)
+Does there exist a non-axisymmetric MHD equilibrium on $U$ and a regular value $s_0\in(0,s_*)$ for which $S_{s_0}$ is exactly quasisymmetric? Here the field itself must not be axisymmetric: no rotation about a fixed line preserves $\mathbf B$. An axisymmetric field with a non-symmetric choice of flux surfaces does not count; with constant pressure the field need not determine its surfaces, so such choices exist. The equilibrium must be smooth and satisfy force balance all the way to $\Gamma$, with nested flux tori filling the punctured neighborhood. Quasisymmetry is required only on $S_{s_0}$. The vacuum surface-expansion construction gives numerical solutions of the surface equations in toroidal geometry and leaves their realization in an equilibrium containing the axis open. [Sengupta, Paul, Weitzner and Bhattacharjee](refs/Exact_QS_surface.tex)
 
 ### 2.a. Can quasisymmetry hold on an interval of flux values?
 
