@@ -1,0 +1,7 @@
+Cartesian velocity, covector, determinant, transverse metric passed
+phase minimum derivative 1/3 positive first coefficient 1/5
+first-order harmonic potential and removable singularity passed
+projected determinant, covector and full first strength trace passed
+high-mode factorization passed, all low exceptional pairs [(-1, -1), (1, 1)]
+marked angle periods, phase derivative, B cross u and covector contraction passed
+all transverse checks passed

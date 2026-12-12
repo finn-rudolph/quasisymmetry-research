@@ -193,3 +193,5 @@ are invariant under this rotation. It follows that $\widehat U(s,t)=H(t-\chi(s))
  \Pi[R(-t)\widehat U]=(1+d(s))(\cos s,\sin s)+O(\kappa\epsilon).
 \]
 This vector is nonzero and winds once positively, whereas $R(-\chi(s))h_0$ winds once negatively if nonzero. This contradiction excludes symmetry of the field itself. The use of period at the beginning of this argument avoids assuming the field symmetry preserves a chosen foliation.
+
+The [reproduction notes](spin-checks.md) include an explicit first-order solution of the entire angular trace and the exact check commands. The theorem concerns one torus. Its field-line phase is non-resonant despite rational constant transform. The tube has zero magnetic shear.
