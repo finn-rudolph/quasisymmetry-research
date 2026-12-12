@@ -8,3 +8,8 @@ ok norms at 1/100 and 100 < 2 and 10^7
 ok 0.99e-36 < S0 < 1.01e-36
 ok abs(S1), abs(S2) < 1e-45
 all checks passed in Q
+ok unit radius norm < 113, derivative norm < 127
+ok 7e6 < -a0 < 8e6
+ok 5e8 < -a1, -d1 < 6e8
+all second order checks passed in Q
+ok 400 < odd derivative sum at fundamental < 410
