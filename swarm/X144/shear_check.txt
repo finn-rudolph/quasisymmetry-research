@@ -1,0 +1,7 @@
+radial-shear (4) passed, arbitrary point jets with b_tau=0
+force contraction, sign, and mean (3) passed
+radial-shear (8)-(10) passed, including n=0 derivative check
+phase (3) including interference and bifurcation eigenvalue passed
+phase rotating numerator passed
+cylinder elimination and regular singular coefficients passed
+all shear algebra checks passed
