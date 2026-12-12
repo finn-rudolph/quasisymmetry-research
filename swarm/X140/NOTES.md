@@ -1,4 +1,4 @@
-STATUS 16:55 | now: internal checks and review map | since last: CLAIM all planar and achiral axes excluded even for flat-label core, weight audit passed | next: verify transformations and reduce dependencies
+STATUS 17:05 | now: verify optional classifications | since last: CLAIM all non-strict primitive extrema classified, remaining flat core iff intrinsic weak test | next: transformation checks and proof map
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -207,3 +207,27 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   transcripts next to sources. No runs or requests pending.
 - Next: check transformation formulas, identify any further useful
   simplifications of the optional proof, and prepare the final review map.
+
+## 17:05
+
+- CLAIM in weak.md. Existence of a smooth label selecting infinitely many
+  transverse QS leaves tending to the axis is equivalent to a field-only
+  test: periodic potential return, F constant on axis, T=det(dF,dG,dH)=0,
+  W nowhere zero off axis. Also equivalent to a C1 weak symmetry, strict
+  primitive and nonzero pairing off axis. For weak symmetries the two
+  first integrals c=B.U and Psi force finite order by area recurrence
+  whenever independent. Otherwise the normalized quotient extends
+  analytically and would have a strict extremum. With periodic return
+  assumed, no use of (N) or the optional rank-one proof in the equivalences.
+  A field passing this test would permit any finite selection of small
+  radii to be made QS for one pair with a real analytic definite label,
+  by matching first jets on those tori. No existence claimed.
+- CLAIM in extremum.md. The normalized-pair theorem also gives a full
+  classification with a non-strict local primitive extremum (57),
+  azimuthal B and possible axial shear of u. The field-only branch
+  G=g(F), g(1)=g'(1)=0 is excluded except azimuthal by the same moments
+  and (27), even without a trapped filling. The case W nontrivial near
+  the axis has analytic periodic u by the infinite-order translation
+  argument in §3, without trapping. Strictness is only needed to exclude
+  (57) after this change.
+- No S5 failure. No processes or cluster requests pending.
