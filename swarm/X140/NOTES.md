@@ -1,4 +1,4 @@
-STATUS 15:27 | now: rank-one investigation | since last: A, B and integer case written, core accumulation too, general strict pair reduced to rank one | next: shear moments and higher constraints
+STATUS 15:55 | now: bounding dimension in mixed case | since last: rank-one constant energy excluded, mixed equations and algebraic case written | next: independent m,u via pole comparisons
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -56,3 +56,35 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   For beta=0 the two moment derivatives match X62 after subtracting shear alpha
   in m', but m' has this extra term so its theorem cannot simply be quoted.
   Write result.md with all scopes and limitations after investigation.
+
+## 15:55
+
+- CLAIM in constant_energy.md: rank one with G of order at least three cannot
+  occur, even with the shear in m'. Modified the X62 nonconstant cubic argument
+  with both chart velocities tracked separately. The constant cubic branch
+  reduces to an oscillating rod. Its bi-Laplacian trace forces h^2=14E/3 via the
+  transcendence of m. Closure and an elementary variance bound then disagree.
+  rod_trace.py and rod_trace.txt check the trace and overlaps in exact arithmetic.
+- CLAIM in mixed.md: in the only remaining case, G2=4bXY with b nonzero, the
+  extremum gives alpha*g<=-3b^2. Equations (30),(31) give a rational ODE on six
+  variables and a constraint after differentiating the companion moment.
+  rankone_system.py and rankone_system.txt check both matches and n transport.
+- CLAIM in algebraic.md: m and u=1/k^2 must be algebraically independent. A
+  velocity polynomial argument reduces dependence to an algebraic trajectory.
+  E on its compact curve would need a pole. The sign constraint rules out the
+  last infinite-time case. At finite time (33) is forced and Laurent coefficients
+  1 through 8 already have no common solution. Exact Q unit basis on both
+  guarded branches via qslib.singular.run, pole.py and pole_check.py and their
+  outputs. No cluster necessary. All checks internal, no independent review.
+- Runs via SW_THREADS=1 swarm/sw run X140 swarm/X140/<script>.py, pole arguments in
+  algebraic.md. Exploratory chart.py (direct SymPy substitution) hit the 900s
+  cap, unfinished, unused, chart.txt. No process remains. Avoid that form of
+  substitution, use the structural coordinates or Laurent polynomials instead.
+- Next: use m,u independent, choose a valuation over u=0 with m generic. For
+  dimension 2, if x dominates max(1,u*y), finite time and the same residue
+  condition 2 b m^2=alpha is impossible. If y larger, use E,m as coordinates
+  and compare degrees using S' minus 3 y E', H and the n constraint. Need
+  separate dimension >2 descent or a common argument with additional generic
+  variables. A fourth-order binormal constraint is also available from
+  differentiating the adapted-frame identities off-axis. Finish result.md and
+  recheck main proofs after this optional investigation. No S5 failure found.

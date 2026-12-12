@@ -1,0 +1,16 @@
+PASS all defining equations through order 8
+R 1 terms 10 degrees (0, 0, 1, 2, 2, 1)
+R 2 terms 14 degrees (0, 1, 2, 2, 2, 1)
+R 3 terms 44 degrees (1, 1, 2, 4, 4, 2)
+R 4 terms 64 degrees (1, 1, 3, 4, 4, 2)
+R 5 terms 137 degrees (1, 2, 3, 6, 6, 3)
+R 6 terms 166 degrees (2, 2, 3, 6, 6, 3)
+R 7 terms 348 degrees (2, 2, 4, 8, 8, 4)
+R 8 terms 394 degrees (2, 3, 4, 8, 8, 4)
+zero OK; script sha256 74841431fc024c60; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB
+dim -1 size 1
+basis 1
+other OK; script sha256 efa1ef30ed4ab874; Singular 4.4.1 /usr/bin/Singular; 10.2 s; peak 0.05 GB
+dim -1 size 1
+basis 1
+Done.

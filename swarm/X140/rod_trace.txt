@@ -1,0 +1,9 @@
+SymPy 1.14.0
+PASS conserved E,H and specialization to H=0
+PASS third jet symmetry and traces
+PASS fourth jet symmetry and traces on H=0
+|C|^2 = (288*E**2 - 96*E*h**2 + 400*E*k**2 + 30*h**2*k**2 + 75*k**4)/8
+A:C:C = -k**2*x*(8*E + 4*h**2 + 15*k**2)
+A:A:K = x*(56*E**2 - 12*E*h**2 - 120*E*k**2 + 25*h**2*k**2 + 75*k**4)/4
+PASS Delta^2 G / 4 = -4*E*x*(-14*E + 3*h**2)
+All checks passed.
