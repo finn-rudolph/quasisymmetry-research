@@ -1,0 +1,19 @@
+  degree 2: max|F_hat - d calF| = 0.00e+00, max|mean of w_theta source| = 0.00e+00
+  degree 3: max|F_hat - d calF| = 8.88e-16, max|mean of w_theta source| = 1.11e-16
+  degree 4: max|F_hat - d calF| = 1.78e-15, max|mean of w_theta source| = 5.55e-17
+  degree 5: max|F_hat - d calF| = 1.42e-14, max|mean of w_theta source| = 8.88e-16
+  degree 6: max|F_hat - d calF| = 7.11e-14, max|mean of w_theta source| = 0.00e+00
+reduced equations through degree 5 (eps to order 2): |J-1| 7.11e-15, |F-grad p| 1.14e-13, |W - <W>| 1.14e-13
+  p term (0, 0, 2) [ 0.+0.j -2.+0.j  0.+0.j]
+  p term (2, -2, 3) [0.+0.j         0.+0.j         0.-0.58333333j 0.+0.j        ]
+  p term (2, 2, 3) [0.+0.j         0.+0.58333333j 0.+0.j         0.+0.j        ]
+  paper: p2 = -2 zeta zetabar -> array [0,-2,0] at (0,0,2); p3 = 7/6 eps^2 y2 |y|^2, y2 |y|^2 = (z - zb)/(2i) z zb -> in zeta form coefficient -7/12 i at e^{-2it} zeta^2 zetabar, +7/12 i at e^{2it} zeta zetabar^2
+F = |B|^2 through degree 2:
+   (0, 0, 0) [1.+0.j]
+   (0, 0, 1) [-1.+0.j -1.+0.j]
+   (0, 0, 2) [1.+0.j 2.+0.j 1.+0.j]
+   (1, -5, 2) [0.-0.25j 0.+0.j   0.-0.25j]
+   (1, -3, 2) [-0.25+0.j  0.  +0.j -0.25+0.j]
+   (1, 3, 2) [-0.25+0.j  0.  +0.j -0.25+0.j]
+   (1, 5, 2) [0.+0.25j 0.+0.j   0.+0.25j]
+  S5: F = 1 - 2 a1 + O(r^2); eps-linear degree-2 part = -eps g Re(zeta^2): sector 3 -> -0.25*[1,0,1], sector -3 -> same, sector 5 -> +0.25i*[1,0,1], sector -5 -> -0.25i*[1,0,1]

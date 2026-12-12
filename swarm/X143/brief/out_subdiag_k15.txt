@@ -1,0 +1,25 @@
+kappa 15 residuals ['5.0e-08', '9.5e-07', '7.2e-07']
+sign +1: diagonal (row s*N, degree N), first sub-diagonal (row s*(N+1), degree N+1), (row s*(N-1), degree N+1), (row s*(N+2), degree N+2)
+  N= 2: diag 2.000  sub1  242.788  back1   12.257  sub2   533.852  ratio sub1/diag/N 60.697
+  N= 3: diag 2.000  sub1  223.346  back1   11.530  sub2   401.893  ratio sub1/diag/N 37.224
+  N= 4: diag 2.000  sub1  214.880  back1   10.845  sub2   329.822  ratio sub1/diag/N 26.860
+  N= 5: diag 2.000  sub1  211.902  back1   10.191  sub2   285.441  ratio sub1/diag/N 21.190
+  N= 6: diag 2.000  sub1  212.060  back1    9.560  sub2   255.917  ratio sub1/diag/N 17.672
+  N= 7: diag 2.000  sub1  214.179  back1    8.949  sub2   235.210  ratio sub1/diag/N 15.298
+  N= 8: diag 2.000  sub1  217.604  back1    8.352  sub2   220.132  ratio sub1/diag/N 13.600
+  N= 9: diag 2.000  sub1  221.944  back1    7.767  sub2   208.849  ratio sub1/diag/N 12.330
+  N=10: diag 2.000  sub1  226.950  back1    7.193  sub2   200.241  ratio sub1/diag/N 11.347
+  N=11: diag 2.000  sub1  232.454  back1    6.626  sub2   193.584  ratio sub1/diag/N 10.566
+  N=12: diag 2.000  sub1  238.343  back1    6.067  sub2   188.392  ratio sub1/diag/N 9.931
+sign -1: diagonal (row s*N, degree N), first sub-diagonal (row s*(N+1), degree N+1), (row s*(N-1), degree N+1), (row s*(N+2), degree N+2)
+  N= 2: diag 2.000  sub1   82.946  back1   17.039  sub2   123.251  ratio sub1/diag/N 20.737
+  N= 3: diag 2.000  sub1   43.495  back1   16.934  sub2    50.138  ratio sub1/diag/N 7.249
+  N= 4: diag 2.000  sub1   23.051  back1   16.528  sub2    22.996  ratio sub1/diag/N 2.881
+  N= 5: diag 2.000  sub1   12.150  back1   15.533  sub2    14.136  ratio sub1/diag/N 1.215
+  N= 6: diag 2.000  sub1    6.881  back1   13.262  sub2    27.807  ratio sub1/diag/N 0.573
+  N= 7: diag 2.000  sub1    8.062  back1   15.600  sub2     2.818  ratio sub1/diag/N 0.576
+  N= 8: diag 2.000  sub1    7.500  back1   91.500  sub2     8.956  ratio sub1/diag/N 0.469
+  N= 9: diag 2.000  sub1    6.250  back1   42.333  sub2     0.384  ratio sub1/diag/N 0.347
+  N=10: diag 2.000  sub1    8.864  back1   29.700  sub2     1.834  ratio sub1/diag/N 0.443
+  N=11: diag 2.000  sub1   12.497  back1   29.469  sub2     3.346  ratio sub1/diag/N 0.568
+  N=12: diag 2.000  sub1   16.828  back1   28.937  sub2     4.521  ratio sub1/diag/N 0.701

@@ -1,0 +1,6 @@
+kappa=3 D=24: reduced-equation residuals 1.4e-06; tail window N=14..20
+  r0=0.020: B_eff sv3 2.58e-02; tail sigma2/sigma1 = 1.355e-01; last tail ratio 1.50
+  r0=0.030: B_eff sv3 3.89e-02; tail sigma2/sigma1 = 1.372e-01; last tail ratio 1.67
+  r0=0.040: B_eff sv3 5.21e-02; tail sigma2/sigma1 = 1.388e-01; last tail ratio 1.40
+  r0=0.050: B_eff sv3 6.57e-02; tail sigma2/sigma1 = 1.397e-01; last tail ratio 1.00
+  r0=0.060: B_eff sv3 7.96e-02; tail sigma2/sigma1 = 1.389e-01; last tail ratio 0.63
