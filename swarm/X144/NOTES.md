@@ -1,7 +1,9 @@
-STATUS 16:44 | now: writing existence argument for resonant QH | since last: found two-strand branch and a projected elliptic inverse | next: verify uniform estimates and collar
+STATUS 16:55 | now: CLAIM exact resonant QH example (1,3), iota=3 | since last: wrote existence proof through collar | next: exact checks, audit and transverse work
 
 Start 16:37 EST, end 20:37. Read COMMON, LANE, problem and R21 aim, BRIEF and named references. No inbox yet.
 
 I am changing the leading geometry. A 2-strand thin cable around a multiply covered circle can have linking 3 while the action-coordinate bulk inverse is close to the one for the circular vacuum. Take a nonuniform cable center displacement, amplitude several times the tube radius. A leading change in time cancels the resulting strength wave on the core. This is an adjustable-radius construction. Aim first for resonant QH. The projected action equations keep the mean in time free. After time differentiation the linearization has a Dirichlet problem with elliptic spatial part, small terms with an inverse time derivative and a scalar boundary problem. At resonance its leading trace looks like the X141 recurrence, but without reflection one must normalize the complex coefficient on both edges. A time reparametrization varying over the disk should handle this. I am writing the estimates. This is still work in progress.
 
 The transverse case has a different high-frequency recurrence. With material frame rotating at m, the shift changes both angular and time frequency. A second turning point with reversed sign in the adjoint estimate is possible. This is only a warning about that route.
+
+16:55. Full draft resonant QH CLAIM. Read construction.md, bulk.md, inverse.md, iteration.md, collar.md in that order. Construction uses the two-strand cable thin limit above and closes the nonlinear time-dependent trace with a projected elliptic inverse and smoothing. Needs internal check, then independent referee. The magnetic period excludes transverse QS on this branch. No active runs.
