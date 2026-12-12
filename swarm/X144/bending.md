@@ -100,3 +100,18 @@ For the pressure scaling in [X148](../X148/pressure.md) let $a_r=a(r^2/2)$ denot
 \]
 using the strength in X148 (8) and its leading constant part for $c$. Consequently the limiting amplitude must be $A=2a_1^{-2}\int_0^1 r a_r^2\,dr$, in agreement with the integrating factor $r a_r^2$ for X148's forced equation for $W$. This is a consistency check, without grading its existence proof. Changing that QA trace to a QH trace of the same size **with the same limiting angular spacing** would contradict (2). A change of pitch regime, limiting spacing or amplitude scaling is needed to get past this particular test. In the closed-line X144 examples the leading spacing changes, and in §4 above the integrated energies balance.
 
+
+## 6. Independent integral check of the two exceptional rows
+
+For transverse.md and phase.md write $u=m^{-2/3}$, $\epsilon=u^2$, $A_{\rm wave}=u A_1$. The strength square divided by two on the design circle, after subtraction of its constant order-$u$ background $\tfrac12 e^{-u}$, is
+\[
+        -\epsilon\operatorname{Re}(A_1 e^{it}E(s))+O(u^3)
+\]
+for bounded $A_1$. Parameterize by $s,\tau$ directly, without any uniform-spacing assumption. In these angles
+\[
+ U\cdot(X_s\times X_\tau)=\epsilon[\cos(s+t)+o(1)],
+ \qquad
+ -e_z\cdot(X_s\times X_\tau)=\epsilon[\sin(s+t)+o(1)] .
+\]
+The volume in (1) is $2\pi^2\epsilon^2(1+o(1))$ with leading axial field of unit magnitude. Thus (1) gives $\operatorname{Re}(A_1\widehat E_1)=1+o(1)$. Using the constant test vector $-e_z$ instead gives identically zero on the right of (1), and therefore $\operatorname{Im}(A_1\widehat E_1)=o(1)$. Together they recover the two leading conditions on the complex forcing without solving the linearized MHD equations. In particular the positive coefficient of a negative-winding angular phase is physically needed in this thin limit. This argument checks the leading row, without providing the right inverse or the existence estimate used in the theorem.
+

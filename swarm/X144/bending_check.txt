@@ -1,0 +1,4 @@
+virial test field and pointwise stress passed
+Lagrangian variations, tangential elimination and mean mode passed
+cosine forcing, bending moment, pressure and simple-root primitive passed
+all bending algebra checks passed
