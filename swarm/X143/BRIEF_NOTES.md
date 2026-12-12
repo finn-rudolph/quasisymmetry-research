@@ -134,3 +134,18 @@ The lane does not succeed perturbatively. Examples could still live:
 - **Odds.** The odds of an actual example are low. The value is a clean linear picture of the pressure route.
 - **Setup.** As chosen for X143: Astra xhigh, cores 12-15, 3 GB, 4 h. No cluster is needed at first.
 - **Starting point.** `swarm/X143/brief/dls_lin.py`, `stokes_scan.py`, to be re-derived independently.
+
+## Revision · 12 Dec 2026, after first-test review
+
+**Launch S5 lane 5 as proposed.** This supersedes the recommendation above.
+[BRIEF_REVIEW.md](BRIEF_REVIEW.md) records the reruns and the independent coefficient
+calculation. The published example fails near the axis, and the first subdiagonal grows
+linearly in the odd sectors. The finite tests establish neither factorial divergence nor
+absence of an analytic kernel at a chosen radius. Question 2 permits discrete rotations.
+
+The open test is the even-frequency pressure trace, including the moving contour,
+normalized label and both phase equations. The revised brief keeps the axis and $X_1$
+fixed and restores S5's exact two-frequency calculation. The likely difficulty is
+controlling higher degrees at one selected radius. A proof for a specified class would
+narrow the search even if other modes or isolated radii survive. A physical kernel would
+give a direction to continue. The proposed enlarged class can wait.
