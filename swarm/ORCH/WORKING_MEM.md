@@ -107,7 +107,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   otherwise read the status lines about hourly.
 - Next (standing go, now that D1 is merged): K2b part two (`CurveNoPoleI`-`III`), N = 0 (`NineRowsGenericFibre`), X112's
   three D1 lemmas (`no_threefold_over_position_surface`, `lineFactor_coefficients`, `lineFactor_axis`). `QS.N` rests on
-  `NineRowsGenericFibre` (X138) only (11 Dec 13:45; X135, X136, X137, X139 merged; X139 8e12fb8, check PASS).
+  nothing: QS.N PROVED (11 Dec 22:50, X138 merged 17e5eca, local check PASS, standard axioms only; sorry only in
+  GenuineRows, Multipoles, QuadrupoleIsC2, off QS.N's tree).
   X138 ended 13:30 at its limit on one `sorry` `certified_collision_rows` (38 finite comparisons = cluster job 32648063)
   and 47 source-filter hits; result.md renamed result_1.md (the launcher stops a lane that has one); continued 13:34 on
   the same thread, 2 h. On 32648063's PASS: copy its six numerical modules into X138's build, INBOX; then X138 asks for
@@ -171,7 +172,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - Memory shares follow what is actually free (`free -m`, available), not a fixed 9 GB (the user, 10 Dec).
 - Today (10 Dec): every lane on Astra (Codex), research lanes and CA's pilot included (the plan's "Opus" marks are
   overridden); every review (statement referees, proof referees, research referees) on Opus (the user, 10 Dec).
-- Proof lanes on Astra (Codex) again from the reset (the user, 9 Dec). Careful reviews by Opus, never Codex.
+- Proof lanes on Astra (Codex) again from the reset (the user, 9 Dec). Careful reviews by Opus, never Codex. Astra is
+  `gpt-6.3-astra` from 11 Dec 23:00 (the user; codex_lane.sh, independent_lane.sh, HOWTO.md).
 - Claude agents run as tracked background tasks (Agent tool), not setsid/nohup; only `codex_lane.sh` uses setsid.
 - No new certificates through the Python checkers of M152, M155: only the Lean checkers (no M172-a).
 - (T0) parked as M166-a. Weyl's lemma lane dropped. PDFs are never committed.
