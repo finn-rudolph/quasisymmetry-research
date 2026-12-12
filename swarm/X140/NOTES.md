@@ -1,4 +1,4 @@
-STATUS 16:13 | now: closing rank one without definite label | since last: state dimension forced to three, leading branches appear excluded | next: write and audit last step
+STATUS 16:26 | now: audit and flat-label core accumulation | since last: CLAIM strict pair impossible incl. rank one, shells + regular accumulation for all smooth labels | next: periodic flat case
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -122,3 +122,34 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   label, hence the main shell and regular accumulation claims would hold for
   arbitrary smooth labels. Look separately at flat labels in periodic core
   accumulation before extending any core statement. No S5 failure identified.
+
+## 16:26
+
+- CLAIM pending independent review. The remaining dimension-three case is now
+  excluded in energy.md and angle.md. Thus a strict primitive extremum is
+  impossible for any pair, including the open [b43e3abd]. Via continuation.md
+  and periodic.md, A and B therefore hold without a definite label. At the
+  core, transverse periodic accumulation is excluded for any defining label
+  with a nonzero jet. A flat defining label at the core remains to investigate.
+  No corresponding restriction on dense irrational returns.
+- Full chain for the optional result: degenerate.md (strict primitive gives a
+  periodic analytic witness, X62 reduces to rank one), constant_energy.md,
+  mixed.md, algebraic.md, surface.md, dimension.md, energy.md, angle.md.
+  The last four are successive dimension arguments for the same ODE. At
+  dimension three, a large-energy place with v=w/E and m generic splits into
+  bounded x, x between 1 and sqrt(E), x comparable to sqrt(E), and the large
+  complex angular shapes. All have written contradictions. The fourth case
+  uses a shift m-i/w and a trial solution that removes two whole orders
+  in the large angular coordinate before comparing residuals.
+- Internal rechecks in exact arithmetic: frenet_audit.py and rod_frenet.py
+  recover the shear equations, n transport and bi-Laplacian from a scalar
+  Frenet expansion instead of matrix identities. The first draft omitted
+  prolongation of y' and the shifted companion test needed the a' residual,
+  now the unshifted normal residual is checked. high_audit.py and
+  square_audit.py start from the real arclength system in a rational
+  parametrization, bypassing the large-angle changes of time. All pass,
+  replay commands and outputs in the respective proof files. No run pending.
+- Next: investigate whether fully flat labels on the periodic core can be
+  handled. Recheck the proofs, particularly the algebraic pole test, and
+  organize the unrefereed results for review. Write result.md toward the end.
+  No S5 failure found. No cluster requests to date.

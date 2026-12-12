@@ -1,0 +1,12 @@
+SymPy 1.14.0
+PASS harmonic through 0
+PASS G degree 0
+PASS harmonic through 1
+PASS G degree 1
+PASS harmonic through 2
+PASS G degree 2
+PASS harmonic through 3
+PASS G degree 3
+planar bi-Laplacian /4 -4*En*x*(-14*En + 3*h**2)
+PASS identity (27)
+Done.

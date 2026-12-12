@@ -131,3 +131,38 @@ Substitute $D_{11},A_*,n$ and $xq-yp=S-wy/4$ to obtain (31).
 The traces and this reduction are checked in exact arithmetic by
 [check_moments.py](check_moments.py) and [rankone_system.py](rankone_system.py),
 with [trace output](check_moments.txt) and [system output](rankone_system.txt).
+
+## 3. An internal check by a different derivation
+
+For an explicit residual statement, write $L_3$ for the physical cubic of
+$G$ from the harmonic potential **minus** the proposed physical cubic
+from the $X,Y$ coordinates. Use physical normal coordinates $z,t$ along
+$e_1,e_2$ for this paragraph. Put
+$\Phi=w[c-dm-g(m^2+u^2)/2-b(ur/2+\alpha y)]$. Once (30) holds, the two
+residuals before imposing any of (31) are
+$$
+ \begin{aligned}
+ k\partial_t\Delta_{z,t} L_3&=-16(a'-\Phi),\\
+ k^{-1}\partial_z\Delta_{z,t} L_3&=-16w(\mathcal B+3bn/4).
+ \end{aligned}
+$$
+Thus the shifted direction $J_1$ used above gives the second equation
+after using the first. The unshifted direction $e_1/k$ gives it directly.
+
+[frenet_audit.py](frenet_audit.py) verifies these residuals by expanding
+a scalar harmonic potential in the Euclidean Frenet tube, without the
+matrix trace formulas of the proof. With
+$T=\partial_L+y(t\partial_z-z\partial_t)$ and $h=1-kz$, the three
+gradient components are $(T\chi/h,\chi_z,\chi_t)$, and the Laplacian is
+$T(T\chi/h)/h+\Delta_{z,t}\chi-k\chi_z/h$. The script solves the Laplace
+recurrence through potential degree four, leaving both free harmonic
+quartic coefficients. The quadratic of $G$ fixes the free cubic of
+$\chi$ and gives the energy equation. On the chart $y\ne0$ we eliminate
+$y'$ via (30) and prolong by differentiation. This chart suffices because
+$\alpha\ne0$ and (19) exclude identically zero torsion. It is a check in
+rational functions of otherwise arbitrary arclength jets of $x$, with no
+point sampling. Independently of the two cubic traces, the same script
+checks the full quadratic of the $Y$ transport, where the residual is
+$w z^2/2$ times the left side minus the right side of the $n'$ equation.
+[Output](frenet_audit.txt). Replay with
+`SW_THREADS=1 SW_TIMEOUT=120 swarm/sw run X140 swarm/X140/frenet_audit.py`.

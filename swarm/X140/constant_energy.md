@@ -357,3 +357,14 @@ $2v''=-3v^2-4v/3+64/3$. Period averaging with $\langle v\rangle=2$ gives
 $\langle v^2\rangle=56/9$. But $(v-1)(v-4)\le0$ gives
 $\langle v^2\rangle\le6$. This contradiction finishes the constant-energy
 exclusion.
+
+### Further check of (27)
+
+[rod_frenet.py](rod_frenet.py) derives the same identity with the scalar
+Frenet computation of [mixed.md, §3](mixed.md). It solves the harmonic
+recurrence through potential degree five with both free harmonic quintic
+coefficients retained. It checks $G$ through degree three before taking
+the square of the planar Laplacian on its degree-four term. In these
+coordinates no other metric term can lower degree by four.
+[Output](rod_frenet.txt). Replay with
+`SW_THREADS=1 SW_TIMEOUT=120 swarm/sw run X140 swarm/X140/rod_frenet.py`.

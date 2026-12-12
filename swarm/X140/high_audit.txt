@@ -1,0 +1,33 @@
+SymPy 1.14.0
+PASS norm
+PASS h expression
+PASS x
+PASS y
+PASS m
+PASS S
+PASS a
+PASS H invariant
+PASS D(H invariant)
+top degrees H, A, U in e*B 2 1 2
+shape 0 trial terms 6
+PASS shape 0 full constant residual 0
+PASS shape 0 coefficient epsilon/F 0
+PASS shape 0 component 1 U^2
+PASS shape 0 full constant residual 1
+PASS shape 0 inverse F 1 epsilon^0
+PASS shape 0 coefficient epsilon/F 1
+PASS shape 0 component 2 U^2
+PASS shape 0 full constant residual 2
+PASS shape 0 inverse F 2 epsilon^0
+PASS shape 0 coefficient epsilon/F 2
+shape 1 trial terms 54
+PASS shape 1 constant residual 0
+PASS shape 1 coefficient epsilon/F 0
+PASS shape 1 constant residual 1
+PASS shape 1 inverse F 1 epsilon^0
+PASS shape 1 coefficient epsilon/F 1
+PASS shape 1 component 2 U^2
+PASS shape 1 constant residual 2
+PASS shape 1 inverse F 2 epsilon^0
+PASS shape 1 coefficient epsilon/F 2
+All checks passed.

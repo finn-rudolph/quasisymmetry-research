@@ -1,0 +1,4 @@
+PASS U lower terms 22
+PASS V lower terms 10
+PASS K lower terms 24
+Done.
