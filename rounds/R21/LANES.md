@@ -1,4 +1,4 @@
-Last updated 2026-12-12 17:29 by the orchestrator
+Last updated 2026-12-12 17:30 by the orchestrator
 
 # Round 21: lanes
 
@@ -107,4 +107,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X145 | S5-6 Explicit pressure and López families | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 16:44:59, 4 h | ENDED 16:55, 2,992,963 tokens. ACCEPTED single-leaf pressure and annular López exclusions. Astra xhigh referee 4,417,466 tokens. See `swarm/X145/REVIEW.md`. |
 | X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:45:02, 4 h | ENDED 17:16, 13,020,002 tokens. ACCEPTED exclusion for every smooth filling within either undeformed chart. Astra xhigh referee 3,788,351 tokens. See `swarm/X146/REVIEW.md`. |
 | X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | ENDED 17:25, 3,378,715 tokens. Exclusion in the real chart including q=1 under Astra xhigh review. See `swarm/X147/result.md`. |
-| X148 | S5-9 Pressure perturbations in volume coordinates | repository, Astra xhigh, 12-15, 2 GB, cluster | 2026-12-12 17:29, 4 h | RUNNING. Test the QS trace for a filled pressure equilibrium. See `swarm/X148/BRIEF.md`. |
+| X148 | S5-9 Pressure perturbations in volume coordinates | repository, Astra xhigh, 12-15, 2 GB, cluster | 2026-12-12 17:29, 4 h | RUNNING. Test the QS trace for a filled pressure equilibrium. Astra xhigh referee queued. See `swarm/X148/BRIEF.md`. |
