@@ -1,4 +1,4 @@
-STATUS 15:30 | now: finishing result.md | since last: audited proof, isolated leaf for thin tori §9, independent numerical formulation reached max sampled G 3e-17 | next: summarize for referee
+STATUS 15:32 | now: DONE, CLAIM analytic resonant Q2 near every round torus | since last: result.md and proof checks complete | next: independent referee, no open runs
 
 X141 works on literal resonant QA only, per BRIEF.md. Clock started 15:09, end 19:09.
 The pilot is in brief/. [Plunk and Helander](https://arxiv.org/pdf/1801.02990) give formal support for one torus, no convergence estimate. I derive the shape equations directly.
@@ -14,3 +14,5 @@ Update. General a route supersedes thin case above. Put d=√(1-a²), b=a/(1+d),
 15:30. Internally reviewed proof line by line, including the linearized operator and complex translation bounds. Added §9 as an optional corollary for sufficiently small fixed a. The n=2 first variation has one sign inside the t=π/4 section, with simple zero on the boundary. Thus in these examples only the selected leaf qualifies on a suitably small enlargement. This does not settle general 2.b.
 
 Numerical illustration (internally checked, float64) branch.py and branch.txt, two completed runs, no open processes or requests. At 0.004 relative seed in disk r coordinate, a=0.2, oversampled G max 2.4e-7 to 3e-17, magnetic field-only defect 0.00133. At 0.02 the frozen iteration does not achieve that accuracy in the same range. Commands in result.md. Each run through swarm/sw run and one thread. At startup alongside reading LANE.md I used read-only git branch/status before seeing the lane's restriction, then only swarm/sw sync.
+
+15:32. Ready for referee. Read result.md for summary and commands, proof.md with elliptic.md for the full argument. Proof and numerical check are CLAIM, internally checked. No pending runs or requests. No need for the thin-only approach in the initial plan, since the Möbius coordinate gives the uniform large-mode estimate at arbitrary fixed radius.

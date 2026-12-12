@@ -8,7 +8,7 @@ X141, 12 Dec 2026. Evidence level **CLAIM**, a proof submitted for independent r
 * No nonzero Euclidean Killing field preserves $B$, even locally. The first variation on a common inner solid is the gradient of a nonzero mode $h_2(R,z)\sin 2\phi$.
 * $B$ extends to a slightly larger solid filled by nested flux tori about a closed axis. All lines close. The selected boundary is an interior regular leaf, with exact angular quasi-axisymmetry of helicity $(1,0)$ and zero transform.
 
-This answers the resonant version of Question 2 in [OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md). The finite two-term equation fails on that leaf. The assertion of analyticity here concerns space. Only a first variation at zero in the parameter is needed.
+This answers the resonant version of Question 2 in [OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md). The finite two-term equation fails on that leaf. The assertion of analyticity here concerns space. Only a first variation at zero in the parameter is needed. Section 9 gives an additional isolation conclusion for thin tori.
 
 The starting point is the one-surface oblique problem of [Plunk and Helander, §3.2 and Appendix F](https://arxiv.org/pdf/1801.02990), and the Neumann formulation in [S5, § on the reflection class](../../rounds/R21/strategy/strategy.tex). We use an exact recurrence for fixed toroidal frequencies, then solve the coupled linearized problem on each analytic strip. The key choices are a meridional Möbius coordinate and a time parametrization determined at **one complex meridional point**. They permit a bounded right inverse whose choice may vary with the strip width. All error estimates used to perturb the inverse hold at the current width. Width is spent in the nonlinear updates.
 
@@ -193,7 +193,7 @@ $$
  \left(p_{m+1}^2+q_m^2-|p_m q_m|-|p_{m+1}q_{m+1}|\right)|u_m|^2 . \tag{11}
 $$
 
-At $m=0$ the subtracted $|p_0 q_0|$ is harmless. For $|m-\mu|\le c_1\lambda$ with sufficiently small fixed $c_1$, all four $p,q$ values are positive and at least $c_2\lambda$ for large $\lambda$. There the bracket is exactly
+At $m=0$ the subtracted $|p_0 q_0|$ is harmless. At the real index $\mu$ the two affine functions agree at $r(1-b^2)\lambda/(r+b)>0$. So for $|m-\mu|\le c_1\lambda$ with sufficiently small fixed $c_1$, all four $p,q$ values are positive and at least $c_2\lambda$ for large $\lambda$. There the bracket is exactly
 
 $$
  (p_{m+1}-q_m)^2+rD_* q_m+bD_* p_{m+1}.
@@ -225,7 +225,9 @@ $$
  P(S)-P(1)=\frac{D_* r(1-b^2)}{1+br}\,(S-I)(1+brS)^{-1}.
 $$
 
-Consequently $(I-S)Mv$ is bounded in norm by $C(\|Qv\|_2+\|(M-\mu)v\|_2)$. Apply (12), (13) with $g=(1+brS)Qv$ to get the claimed estimate (10) for the chosen inverse.
+Consequently $(I-S)Mv$ is bounded in norm by $C(\|Qv\|_2+\|(M-\mu)v\|_2)$. Apply (12), (13) with $g=(1+brS)Qv$ to get the claimed estimate (10) for the chosen inverse. Conversely,
+$Qv=P(1)(M-\mu)v+(P(S)-P(1))Mv$
+is bounded by $C Z_n(v)$ uniformly.
 
 ## 5. The right inverse at a moving surface
 
@@ -273,7 +275,7 @@ $$
 
 For low inputs use (4), the last estimate of elliptic.md and the bound for $\rho$ to get
 $\|(\mathcal P_X-\mathcal Q)h_{\rm low}\|_w\le C_N\eta\|h_{\rm low}\|_Z$.
-All these inequalities follow first on polynomials. Finite sequences are dense in $Z$ by truncating in $n$ first and then in $m$ (for each $n$, $Mv\in\ell^2$). The maps so defined agree on narrower strips with the geometric operators, by convergence there with derivatives.
+All these inequalities follow first on polynomials. The space $Z$ is complete, since at each fixed $n$ the norm is equivalent to $\|(1+M)v\|_2$ with constants allowed to depend on $n$, and we take their square sum. Finite sequences are dense by truncating in $n$ first and then in $m$. The maps so defined agree on narrower strips with the geometric operators, by convergence there with derivatives.
 
 Choose $N$ first so that the high $N^{-1}$ error composed with the high right inverse costs less than $1/4$. Then choose $\eta$ small enough for all the remaining errors, including those on the finite low band, so that $\|(\mathcal P_X-\mathcal Q)R\|<1/2$. The operator
 
