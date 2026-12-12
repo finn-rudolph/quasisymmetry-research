@@ -1,0 +1,12 @@
+ok   finite section second potential derivative
+ok   single harmonic section
+ok   strict sign of both upper quadratics
+ok   linearized section with metric variation
+ok   highest-degree bending coefficient
+ok   waveform displacement numerator
+ok   pole time factor
+ok   pole transversality derivative
+ok   pole leading coefficient
+ok   even perturbation time derivative
+ok   forced modified Bessel solution
+All internal algebra checks passed.
