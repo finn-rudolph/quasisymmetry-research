@@ -1,4 +1,4 @@
-STATUS 16:37 | now: audit of optional proof | since last: CLAIM flat-label periodic accumulation equivalent to rotating waveform, q<=3 | next: check pole certificate and main proofs
+STATUS 16:41 | now: audit main and optional proofs | since last: second exact arclength pole calculation needs only seven coefficients | next: tighten proofs and check scope
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -167,3 +167,15 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
 - Next audit the pole test by direct elimination over Q and review the
   analytic and differential arguments. No runs or cluster requests pending.
   No S5 failure identified.
+
+## 16:41
+
+- CLAIM in algebraic.md §4, with a second exact calculation from the ODE.
+  No need for a Gröbner basis or the change of parameter at a finite pole.
+  The arclength recurrence modulo t^10 gives seven positive coefficients.
+  Direct rational resultants force V=5/96 then h=0 on the open branch.
+  V=0 is triangular and fails at coefficient six. See pole_time.py,
+  pole_tri.py and their .txt outputs. Both ran to completion with
+  SW_THREADS=1 swarm/sw run X140 swarm/X140/<script>.py. No jobs pending.
+- Next audit all arguments. Additional open case in flat.md outside the
+  mandatory scope. No S5 failure identified.

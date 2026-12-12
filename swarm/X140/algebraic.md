@@ -226,3 +226,102 @@ This excludes the sole remaining pole of $E$ and proves the theorem. The
 calculation is over the rational ground field without fixing any parameters
 other than by the necessary conditions at the pole. Like the rest of the
 argument it is internally checked only.
+
+## 4. A second calculation, directly in arclength, using only seven coefficients
+
+This gives a separate short certificate for the finite pole contradiction. It
+can replace the calculation in §3. Use just (33) and the scale normalization
+of §3, then return to (30),(31) with the original arclength primitive $t$.
+In this paragraph only, use sans-serif letters for the regular series
+$$
+ \mathsf X=tx,\quad \mathsf Y=My,\quad
+ \mathsf Q=-t^2/(4u),\quad \mathsf Z=1/\mathsf Q,\quad
+ \mathsf U=m/M,\quad
+ \mathsf E=tE,\quad \mathsf S=tMS,\quad \mathsf A=tMa .
+$$
+Write a dot for $\mathcal D=t\partial_t$. Then (30), the definitions and the first
+line of (31) give
+$$
+ \begin{aligned}
+ \mathsf X^2 &=\mathsf Q+t\mathsf E-h t^2\mathsf Y^2,&
+ \dot{\mathsf Q}&=2(1+\mathsf X)\mathsf Q,\qquad
+ \dot{\mathsf U}=2t-ht^3\mathsf Z\mathsf Y/2,\\
+ t\mathsf S &=\mathsf X\dot{\mathsf Y}
+ +(\mathsf X-\dot{\mathsf X}+2t\mathsf E+\mathsf Q)\mathsf Y,&
+ (\mathcal D-1)\mathsf E&=-4\mathsf U\mathsf Q,\\
+ (\mathcal D-1)\mathsf S&=t\mathsf A-12\mathsf Q\mathsf U\mathsf Y-3t\mathsf X,\\
+ (\mathcal D-1)\mathsf A&=
+ -4\mathsf Q[C-D\mathsf U-G_*(\mathsf U^2+h t^4\mathsf Z^2/16)/2]
+ -(t\mathsf E+\mathsf Q)/2+8\mathsf Q\mathsf Y .
+ \end{aligned}
+$$
+Here $(\mathcal D-1)f$ denotes $\dot f-f$. The constant coefficients are
+$\mathsf X_0=-1$, $\mathsf Q_0=\mathsf Z_0=\mathsf U_0=1$,
+$\mathsf E_0=4$, $\mathsf Y_0=V$, $\mathsf S_0=12V$,
+$\mathsf A_0=4(C-D-G_*/2)+1/2-8V$. At positive exponent $j$ first solve
+for $\mathsf X_j,\mathsf Q_j$ with determinant of magnitude $2(j+1)$,
+then for $\mathsf Z_j,\mathsf U_j,\mathsf Y_j$ with nonzero pivots of
+magnitudes $1,j,j$. Finally the last three dotted equations have pivots
+$j-1$. At $j=1$ their compatibility gives $C=8V+1/8-G_*/2$ and
+$D=24V+1-G_*$ with $\mathsf E_1,\mathsf S_1,\mathsf A_1$ free. This
+also proves directly that a ramified fractional exponent cannot occur.
+
+Use these equations modulo $t^{10}$, with **ordinary power series**
+arithmetic. Put
+$$
+ \begin{aligned}
+ \mathsf H &=2t^2\mathsf E^2+\mathsf Q^2
+ -(\dot{\mathsf X}-\mathsf X-2h t^2\mathsf Y^2)^2
+ -ht^2(\dot{\mathsf Y}+2\mathsf X\mathsf Y)^2,\\
+ \mathsf B &= \mathsf Z(\mathcal D-2)(\mathsf Z\mathsf H)/16
+     +ht^4\mathsf Z^2(\dot{\mathsf Y}-\mathsf Y\mathsf A)/8\\
+ &\quad+t[-3\mathsf U C+(3\mathsf U^2D+\mathsf U^3G_*)/2
+             +ht^4(\mathsf U G_*+D)\mathsf Z^2/32
+             -13\mathsf U/8\\
+ &\qquad\qquad-\mathsf U\mathsf Z(t\mathsf E+\mathsf Q+
+                   \dot{\mathsf X}-\mathsf X)/2
+                -3t\mathsf Z\mathsf X/2],\\
+ R_j^* &= [t^{j+2}]\left\{\dot{\mathsf B}-\mathsf B
+        -9t^2\mathsf U^2/2
+        -3ht^5\mathsf Z^2(4\mathsf S+8\mathsf E\mathsf Y+2t)/64\right\}.
+ \end{aligned}
+$$
+Indeed $\mathsf H=t^4H$, $\mathsf B=t(\mathcal B+k_0)$, so $R_j^*=0$
+for $j\ge1$ by (31). The dot preserves the truncation ideal and the only
+inversion is a unit. Thus one gets $R^*_1,\ldots,R^*_7$ without loss.
+[pole_time.py](pole_time.py) computes them using the eight displayed
+series equations, also checking all their coefficients explicitly.
+
+Here is the elimination. The numbers and all identities below are checked
+over $\mathbb Q$ in [pole_tri.py](pole_tri.py), [output](pole_tri.txt).
+For $V=0$, the first five equations successively give
+$$
+ \mathsf E_1=6,\quad G_*=-43/2,\quad h=-50080/3,\quad
+ \mathsf S_1=-34057/10016,\quad
+ \mathsf A_1=-89946489817/6294705440.
+$$
+Then $R_6^*=6497710359438900486093059/341798577495805440\ne0$.
+For $Vh\ne0$ use the first three pivots $3/2,-3Vh/4,-2Vh$ to solve
+successively for $\mathsf E_1,\mathsf S_1,\mathsf A_1$. Substitute into
+$R_i^*$ for $4\le i\le7$. At each step clear denominators and discard
+only nonzero scalar and monomial factors in $V,h$. Call these polynomials
+$F_i$. Use $P_{ij}=\operatorname{Res}_{G_*}(F_i,F_j)$ for
+$ij=45,47,56$. Their degrees in $(V,h)$ are $(13,6),(16,7),(20,10)$.
+The two polynomials
+$$
+ \operatorname{Res}_{h}(P_{45},P_{47}),\qquad
+ \operatorname{Res}_{h}(P_{45},P_{56})
+$$
+have degrees $104,141$ after stripping powers of $V$, and monic gcd
+$(V-5/96)^4$. At $V=5/96$ the monic gcd of $P_{45},P_{47}$ in $h$
+is $h^2$. This contradicts $h\ne0$. No nonvanishing of any leading
+coefficient is needed, since a common finite zero always makes the
+resultant vanish.
+
+Replay from the root with
+`SW_THREADS=1 swarm/sw run X140 swarm/X140/pole_tri.py`.
+The code is separate from [pole.py](pole.py), with no Singular call here.
+For a check of the first residuals in expanded form, use
+`SW_THREADS=1 swarm/sw run X140 swarm/X140/pole_time.py`
+([output](pole_time.txt)). These are two internal checks of the same
+necessary ODE conditions.
