@@ -1,0 +1,9 @@
+python-flint 0.9.0 d 30 bits 320
+2E upper bound at U=14 [-0.05444439 +/- 2.24e-9] lower bound at U=18 [0.05313655 +/- 9.34e-10]
+d(2E)/dU lower bound [0.02954286 +/- 5.76e-10]
+exceptional U [16.4986197370757921948743 +/- 4.88e-23]
+r V_j/f^2 positive over disk for wave and mixed modes
+compatibility coefficients [-1.99244482482602234992065e-12 +/- 1.27e-36] [7.07801851390534445259275e-13 +/- 3.42e-37]
+slope required [2.814975435443835 +/- 8.52e-17] regular slope [2.814958437026239 +/- 3.57e-16]
+incompatible row [-2.980739010480e-12 +/- 4.52e-25]
+PASS
