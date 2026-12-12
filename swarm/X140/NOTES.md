@@ -1,4 +1,4 @@
-STATUS 15:19 | now: writing integer-pair proof | since last: witness and periodic proofs incl. core accumulation for definite labels | next: verify complementary moment, attack rank one
+STATUS 15:27 | now: rank-one investigation | since last: A, B and integer case written, core accumulation too, general strict pair reduced to rank one | next: shear moments and higher constraints
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -34,3 +34,25 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   Lambda' smooth. No C7 input needed if s is assumed invariant.
 - Read X62's reduced equations and [409e2084]. Plan to derive the companion moment
   explicitly, then keep the shear and quadratic G in the rank-one case.
+
+## 15:27
+- CLAIM: A, B for definite labels including accumulation at the axis, and the
+  standalone integer theorem are now written in continuation.md, periodic.md,
+  moment.md. The main proof uses (N) as its only specialized input. Resonant
+  fillings have a self-contained proof without C7. No failure found in S5 so far.
+- CLAIM: degenerate.md extends step 4 directly to any pair with a strict primitive
+  extremum, including [b43e3abd]. In section coordinates preserved by the u-flow,
+  return fixes x=(F-1)/2 and area, hence is a shear translation in y. A strict
+  extremum traps its iterates and forces identity. One time derivative solves for
+  V^x, and another profile with f_y nonzero somewhere plus divergence gives
+  analyticity of u. X62 [409e2084] applies at zero Hessian by exact two-moment
+  matching. The W!=0 case is excluded by [f27f23fa] and [568b700f] plus the
+  maximum principle for the rotation. The remaining case has alpha != 0, rank one.
+- check_moments.py and check_moments.txt: exact algebra checks passed for both
+  directions, also allowing quadratic G and shear in preparation for rank one.
+  Ran SW_THREADS=1 swarm/sw run X140 swarm/X140/check_moments.py. No run pending.
+- Next: exploit beta in G2=beta X Y after shifting m. Derive higher constraints
+  including the curvature evolution of the section directions associated to X,Y.
+  For beta=0 the two moment derivatives match X62 after subtracting shear alpha
+  in m', but m' has this extra term so its theorem cannot simply be quoted.
+  Write result.md with all scopes and limitations after investigation.

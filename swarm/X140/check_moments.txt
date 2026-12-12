@@ -1,0 +1,18 @@
+SymPy 1.14.0
+PASS C0
+PASS D0
+PASS trace identity
+PASS k C1
+PASS k C2
+PASS binormal V
+PASS binormal U
+PASS normal V
+PASS normal U
+PASS binormal Laplacian
+PASS companion Laplacian
+PASS linear area
+PASS physical cubic binormal
+PASS physical cubic companion
+PASS X62 C
+PASS X62 K
+All identities passed.
