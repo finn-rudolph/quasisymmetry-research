@@ -1,4 +1,4 @@
-STATUS 16:59 | now: resonant QH proof and checks ready for review | since last: exact expansion passes through order five, core current -105 eps^2 | next: transverse high modes
+STATUS 17:05 | now: promising transverse genuine QH (1,2m), transform m | since last: high-twist scaling gives coercivity, phase Möbius factor hits exceptional mode | next: write proof and test
 
 Start 16:37 EST, end 20:37. Read COMMON, LANE, problem and R21 aim, BRIEF and named references. No inbox yet.
 
@@ -9,3 +9,5 @@ The transverse case has a different high-frequency recurrence. With material fra
 16:55. Full draft resonant QH CLAIM. Read construction.md, bulk.md, inverse.md, iteration.md, collar.md in that order. Construction uses the two-strand cable thin limit above and closes the nonlinear time-dependent trace with a projected elliptic inverse and smoothing. Needs internal check, then independent referee. The magnetic period excludes transverse QS on this branch. No active runs.
 
 16:59. Finite checks in checks.md and accompanying code and text. The check of (31) initially left a term from allowing a time-dependent radial action component in the test, which (31) explicitly holds constant along a line. The updated script checks the unrestricted identity with that term as well. The two scripts completed. The proof and these tests are internally checked. No cluster use. Further work will focus on transversality.
+
+17:05. New transverse branch in progress. Let m be large, t=m tau, minor radius eps=rho/m^2 with rho large, kappa=m^2 eps^2 small. X=e_R+eps P U+m eps^2 e_phi Z. At U=Rot(t)y, Z=0 the scaled log length F=log h/(2 kappa) is radial r^2/2 plus cos(s+t)/rho on the boundary up to O(kappa). Projected derivative has bulk div eta-kappa v_t=f, grad v+eta_t+2J eta=l. Boundary eta_r+v_t. Positive definite for |n|>=3. Low harmonics at kappa=0 have only two exceptional rows (j,n)=(1,1),(-1,-1), where j labels the meridian. The profile Re(A exp(i t) E(s)) with E=exp(-is)(1+a exp(2is))/(1+a exp(-2is)), a=1/5, has winding -1 but a positive j=1 coefficient a. This fits both rows. Phase spacing can be imposed in the flux label by choosing the normal derivative of the one-torus defining function. Full proof to follow.
