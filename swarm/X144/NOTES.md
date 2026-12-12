@@ -1,4 +1,4 @@
-STATUS 17:11 | now: checking nonzero shear escape | since last: transverse genuine QH (1,2m) full proof and exact algebra checks ready for review | next: sheared force-free equations
+STATUS 17:18 | now: designing phase for shear compatibility | since last: C1 obstruction to sheared nearby examples for the primary profile, shear.md | next: test (4,5m) for the exact compatibility identity
 
 Start 16:37 EST, end 20:37. Read COMMON, LANE, problem and R21 aim, BRIEF and named references. No inbox yet.
 
@@ -15,3 +15,5 @@ The transverse case has a different high-frequency recurrence. With material fra
 17:09. Main target draft complete in transverse.md with spin-inverse.md and spin-iteration.md. Main result now simultaneous transversality and genuine QH, pending internal check and referee. The rapid-spin scaling has uniform low/high frequency estimates. Reuses the cable deformation identities, smoothing and radial extension only. No active runs.
 
 17:11. Acknowledged both INBOX requests at 17:10 and 17:11. Primary result is transverse.md, spin-inverse.md, spin-iteration.md, spin-checks.md. Check output spin_check.txt and identities.txt complete. Rechecked the entire disk Cartesian estimates, physical marking and winding, smooth interior and exterior collar, flux spacing and field-only symmetry. The resonant cable remains separate. Both examples have identically constant transform by the product fibration, even after relabeling. I will work on nonzero shear at the selected transverse QH torus with full filling. No active processes.
+
+17:18. See shear.md for the local obstruction to the requested shear extension. It differentiates the force-balance equation and reconstructs the period derivative via the flow monodromy, permitting even unrelated labels in the limit. The explicit negative-winding phase in transverse.md gives a nonrational log term in the current and a rational leading period derivative. This rules out a sheared perturbation at fixed large m. Trying to lift this obstruction by adjusting the phase to a different winding (4,5m). Read the variable-twist discussion of Enciso, Peñafiel-Tomás and Peralta-Salas arXiv:2611.21574 §8. Their variable-twist result only supplies finite regularity depending on the twist and does not address this QS trace.
