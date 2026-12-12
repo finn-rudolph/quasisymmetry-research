@@ -2,7 +2,7 @@
 # Run one Codex lane of the swarm in the repository, non-interactively (orchestrator only).
 #
 #   swarm/ORCH/codex_lane.sh <ID> <cores> [max_turns]      e.g.  swarm/ORCH/codex_lane.sh X1 16-19
-#   Model and effort: defaults gpt-6.2-astra (set explicitly: the Codex config default changed to another model on
+#   Model and effort: defaults gpt-6.3-astra (set explicitly: the Codex config default changed to another model on
 #   26 Nov and every lane ran on it for a day) and xhigh (the rule for every lane, rules/ORCH.md); CODEX_MODEL=<model>
 #   or CODEX_EFFORT=ultra only with the user's agreement. After the first turn the log names the model the session
 #   really used (from ~/.codex/sessions).
@@ -55,7 +55,7 @@ else echo "no swarm/$id/BRIEF.md in $WT" >&2; exit 2; fi
 S="$ROOT/swarm/.state"; mkdir -p "$S"
 echo "$cores" > "$S/$id.cores"
 EFFORT=${CODEX_EFFORT:-xhigh}
-MODEL=${CODEX_MODEL:-gpt-6.2-astra}
+MODEL=${CODEX_MODEL:-gpt-6.3-astra}
 GITDIR=$(git rev-parse --path-format=absolute --git-common-dir)   # $ROOT/.git; in a git worktree the main one's
 CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_roots=[\"$GITDIR\"]"
      -c model_reasoning_effort=\"$EFFORT\")

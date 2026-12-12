@@ -28,7 +28,7 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   Time limit: `CODEX_HOURS=<h>` (stop at the limit plus 15 minutes, then a final turn). Logs:
   `swarm/.state/codex_<ID>.{log,jsonl}`, `<ID>.thread`, `<ID>.last.md`.
 - **Independent lane:** `swarm/ORCH/independent_lane.sh <ID> codex|claude <a-b> <memory MB> <hours>` (model and
-  effort: `LANE_MODEL`, `LANE_EFFORT`; defaults gpt-6.2-astra or fable, xhigh). It creates `~/Code/lanes/<ID>/` with
+  effort: `LANE_MODEL`, `LANE_EFFORT`; defaults gpt-6.3-astra or fable, xhigh). It creates `~/Code/lanes/<ID>/` with
   `BRIEF.md` (from `swarm/<ID>/BRIEF.md`, plus start time and limits), `RULES.md` (from `rules/INDEPENDENT_LANE.md`),
   `NOTES.md` and `INBOX.md`; runs the agent (`codex --search exec`, or `claude -p` in Claude Code's sandbox) in a
   capped systemd scope with `OOMPolicy=continue`, pinned to its cores; stops it at the limit plus 15 minutes and gives
@@ -43,7 +43,7 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
 - **Agents that are not lanes** (audits, checks): give each an ID of one capital letter and digits (`swarm/sw`'s
   pattern, e.g. `A1`) and write `swarm/.state/<ID>.cores`; IDs like `T1R` are refused by `swarm/sw run`. A Codex
   agent outside codex_lane.sh: `codex exec -C <repo> -c sandbox_mode=\"workspace-write\" -c model_reasoning_effort=...
-  -c model=\"gpt-6.2-astra\" --json -o swarm/.state/<ID>.last.md "<prompt>"` as a background task (as in codex_lane.sh).
+  -c model=\"gpt-6.3-astra\" --json -o swarm/.state/<ID>.last.md "<prompt>"` as a background task (as in codex_lane.sh).
 - **Referee:** Agent tool, opus. Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
 

@@ -25,7 +25,7 @@
 #           directory and file reads only there; Bash in Claude Code's sandbox, which hides the home directory except
 #           the lane's directory (and the orchestrator's temporary files) and allows writes only in the lane's
 #           directory and Claude's temporary directory. The Claude variables of the caller's session are unset.
-#   Model and effort: LANE_MODEL, LANE_EFFORT; defaults codex gpt-6.2-astra, claude fable, effort xhigh (rules/ORCH.md).
+#   Model and effort: LANE_MODEL, LANE_EFFORT; defaults codex gpt-6.3-astra, claude fable, effort xhigh (rules/ORCH.md).
 # Resources: the agent and everything it starts run in one systemd user scope in swarm.slice (the cap shared by all
 #   agents' runs, the RAM less 6 GB) with MemoryMax=<memory MB>, MemorySwapMax=0 and OOMPolicy=continue (a process
 #   above the cap is killed, the agent goes on), pinned to <cores> with taskset; OMP_NUM_THREADS etc. = the core count.
@@ -219,7 +219,7 @@ launch() {
   avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
   [ "$MB" -le "$avail" ] || echo "independent_lane: warning: ${MB} MB asked, ${avail} MB available now"
   MODEL=${LANE_MODEL:-}; EFFORT=${LANE_EFFORT:-xhigh}
-  [ -n "$MODEL" ] || { [ "$AGENT" = codex ] && MODEL=gpt-6.2-astra || MODEL=fable; }
+  [ -n "$MODEL" ] || { [ "$AGENT" = codex ] && MODEL=gpt-6.3-astra || MODEL=fable; }
   SESSION=""; [ "$AGENT" = claude ] && SESSION=$(cat /proc/sys/kernel/random/uuid)
   START=$(date +%s); DEADLINE=$((START + secs))
   n=$(awk -F, '{ n = 0; for (i = 1; i <= NF; i++) { split($i, r, "-"); n += (r[2] == "" ? 1 : r[2] - r[1] + 1) } print n }' <<< "$CORES")
