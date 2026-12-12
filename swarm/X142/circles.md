@@ -73,7 +73,7 @@ For infinity take $r=1/w$, $b(r)=B_1(1/r)$, $b_2(r)=B_2(1/r)$. They are analytic
  F_{rv}=-\ell(1+rv)^{-2}F,\qquad
  F_v(r,b)=r q-2\beta r a F(r,b),\qquad a=(1+rb)^{-1}.
 \]
-The latter identity is (5). Integration of the former and differentiation along $b(r)$ of the latter give the following system on the Banach space above times $\mathbb C$:
+The latter identity is (5). Integration of the former and differentiation along $b(r)$ of the latter give a system on the product of the preceding Banach space with $\mathbb C$.
 \[
  \begin{aligned}
  r F_r(r,v)&=q-r\int_b^v\ell(1+r\xi)^{-2}F(r,\xi)\,d\xi,\\
@@ -91,7 +91,7 @@ For clarity, the local form of all solutions along small positive real $r$ follo
 \[
  ((\lambda+j)I-M_0) z_j=\sum_{i=1}^j M_i z_{j-i}\quad(j\ge1).
 \]
-All inverses here exist. For $\lambda_-$ and leading vector $(1,\lambda_-)$ there is one resonance at $L=2p-1$. Add a constant times $\log r$ times the already constructed $\lambda_+$ solution. This subtracts that constant times its power series from the right side starting at $j=L$. Choose the constant to cancel the $\lambda_+$ projection at that index and set the free component of $z_L$ to zero. This solves the recursion. Convergence in norm follows from a geometric majorant: $\|M_i\|\le C K^i$, the inverses are $O(1/j)$ at large $j$, and a bound $C_1 K_1^j$, $K_1>K$, propagates at large $j$ since $\sum_{i\ge1}(K/K_1)^i$ is finite. For the logarithmic forcing take $K_1$ also larger than the growth rate of the already convergent series. The estimates for exponent zero are uniform in unit leading vector. These solutions span all data at each small positive $r$: after dividing each of the three families by its leading power the map on the indicated direct sum tends to the identity in operator norm, as $r^L\log r\to0$. Ordinary uniqueness at positive $r$ finishes the assertion.
+All inverses here exist. For $\lambda_-$ and leading vector $(1,\lambda_-)$ there is one resonance at $L=2p-1$. Add a constant times $\log r$ times the already constructed $\lambda_+$ solution. This subtracts that constant times its power series from the right side starting at $j=L$. Choose the constant to cancel the $\lambda_+$ projection at that index and set the free component of $z_L$ to zero. This solves the recursion. For convergence in norm, $\|M_i\|\le C K^i$, the inverses are $O(1/j)$ at large $j$, and a bound $C_1 K_1^j$, $K_1>K$, propagates at large $j$ since $\sum_{i\ge1}(K/K_1)^i$ is finite. For the logarithmic forcing take $K_1$ also larger than the growth rate of the already convergent series. The estimates for exponent zero are uniform in unit leading vector. To see that these solutions span all data at each small positive $r$, divide each family by its leading power. The map on the indicated direct sum then tends to the identity in operator norm since $r^L\log r\to0$. Ordinary uniqueness at positive $r$ finishes the assertion.
 
 Consider the divided difference of (5) at $b(r)$ and $b_2(r)$. This is the segment average of
 \[

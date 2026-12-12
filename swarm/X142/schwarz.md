@@ -68,7 +68,7 @@ This method has two restrictions. An arbitrary smooth inner curve need not suppl
 
 ## 4. All polynomial degrees outside a countable set of aspect ratios
 
-**Further theorem (CLAIM).** There is a countable set of outer aspect ratios such that for every outer circle of aspect ratio outside the set, at **all** integer frequencies $n\ge2$, the exclusion in Sections 2–3 works for **any** positive integer $d$, including even degrees. The exceptional set depends neither on the polynomial nor on the second germ. Its complement includes no assertion about inner curves with no such continuation.
+**Further theorem (CLAIM).** There is a countable set of exceptional outer aspect ratios. Outside that set, at **all** integer frequencies $n\ge2$, the exclusion in Sections 2–3 works for **any** positive integer $d$, including even degrees. The exceptional set depends neither on the polynomial nor on the second germ. Inner curves without such a continuation remain open.
 
 Fix $n$, normalize the hyperbolic center to $1$, and write $c=\cosh Q$, $\rho=\sinh Q$ so the outer aspect ratio is $\coth Q$. Use
 \[
@@ -77,7 +77,7 @@ Fix $n$, normalize the hyperbolic center to $1$, and write $c=\cosh Q$, $\rho=\s
 \]
 The outer Schwarz relation is $y=b(r)$. This simply translates the independent variables in (7) of circles.md by opposite constants, preserving $w+v=1/r+y$, so the system, its proof and (8)–(9) are unchanged with $v$ replaced by $y$. The convex domain for the second variable now has closure in $\Re y>-c$. Equivalently one can translate the same argument back to $v$ throughout. In particular both half-integral leading coefficients and the logarithmic coefficient are the same in either radial coordinate $1/w$ or $1/(w+c)$ with the given leading normalization, since the two coordinates agree to first order at zero.
 
-There are two things to check for generic $Q$:
+The two assertions needed for generic $Q$ are as follows.
 * the solution of lower exponent in (7) really contains a logarithm,
 * every nonzero **real** one-circle solution has a nonzero component of that lower exponent.
 
@@ -111,7 +111,7 @@ In particular $\mathcal R(c,c^2-1)$ has nonzero derivative at $c=1$, so is a non
 
 For this step it is convenient to use $1/w$ at infinity throughout. The coefficient of $r^{-1/2}$ in $f(1/r,1)$, denoted by $a(f)$ here, is linear in the solution. It varies real analytically with a real analytic family of solutions on compact subsets of the product of the right half-planes, with the circle relation and radius varying analytically. Indeed at any fixed finite $Q$ (including the limit $Q=0$) choose a common convex domain in (7) containing $1$ and the nearby limiting centers $c$. The Frobenius recurrence of circles.md depends analytically on $Q$ on this fixed space, using fixed exponents and the analytic spectral projections of $M(0)$ (polynomials in that operator). Its series converge locally uniformly in the parameter by the given majorant, also for complex $Q$ sufficiently close. At a small fixed positive $r$ the family of solution operators with leading data on the three spectral subspaces is invertible. For a fixed-space formulation apply the analytic projections to an arbitrary input in the entire Banach space and sum the three corresponding families after dividing each by its leading power at this $r$. This map is close to the identity, hence has analytic inverse. Applied to the actual data $(F,rF_r(r,b(r)))$ it recovers the three coefficients after undoing the scalar powers. This proves the assertion, also for meromorphic dependence by linearity after locally clearing poles.
 
-Use the signed Fourier notation of circles.md. Apart from a locally finite set of radii where $d_j=0$ for some $j\ge2$, choose the following two bases, one in each parity:
+Use the signed Fourier notation of circles.md. Apart from a locally finite set of radii where $d_j=0$ for some $j\ge2$, use these normalized even and odd basis vectors.
 \[
  \text{even:}\quad c_0=1,\ c_1=-a_0/(2d_1),\qquad
  \text{odd:}\quad c_0=0,\ c_1=i\tau .

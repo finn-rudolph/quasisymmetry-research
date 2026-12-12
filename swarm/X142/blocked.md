@@ -9,7 +9,7 @@ The parameter $t$ chooses the reference pair. The branch parameter $\epsilon$ is
 
 ## Geometry and compactness
 
-All notation for $Q,C,S,\ell,\beta$ and the basic solution $h_*$ is as in every-n.md. Reflection averaging of $h_a,h_b$ is allowed since $h_*$ is even, all prescribed center data respect reflection, and the boundary conditions on the jets come in reflected pairs. The resulting curves are reflection invariant by uniqueness of the implicit graphs. Denote the prescribed nonzero kernel element by $h(t)=h_*+t h_a+t^5 h_b$, and write $W(t)=W_n(h(t))$. At $O=(1,0)$, $W_*$ starts with a nonzero harmonic homogeneous cubic in $(R-1,z)$: the leading quartic of $h_*$ is a nonzero real multiple of $\Re(R-1+i z)^4$ and $R\partial_R$ gives its leading derivative. In particular
+All notation for $Q,C,S,\ell,\beta$ and the basic solution $h_*$ is as in every-n.md. Reflection averaging of $h_a,h_b$ is allowed since $h_*$ is even, all prescribed center data respect reflection, and the boundary conditions on the jets come in reflected pairs. The resulting curves are reflection invariant by uniqueness of the implicit graphs. Denote the prescribed nonzero kernel element by $h(t)=h_*+t h_a+t^5 h_b$, and write $W(t)=W_n(h(t))$. At $O=(1,0)$, $W_*$ starts with a nonzero harmonic homogeneous cubic in $(R-1,z)$ because the leading quartic of $h_*$ is a nonzero real multiple of $\Re(R-1+i z)^4$ and $R\partial_R$ gives its leading derivative. In particular
 \[
  t^{-5} W(t)(O+t^2 X)
    =-1+\tfrac12 n^2(n^2-1)|X|^2+O(t)
@@ -42,7 +42,7 @@ For $m\ne n$, [resonances.md](resonances.md) shows $d_j\ne0$ for every $j\ge2$. 
 \[
  b_j=Cc_j-S(c_{j-1}+c_{j+1})/2 .
 \]
-By the sign-test decomposition of audit.md, $W_m(g)/\sqrt R$ is a nonzero constant times the difference of the two regular hyperbolic eigenfunction extensions of these $b_j$, at eigenvalues $(m\pm1)^2-1/4$. For each $j$ the leading radial coefficients of the two extensions of a unit boundary mode differ: the Wronskian gives a strictly increasing ratio of the regular radial functions normalized equally at zero. Thus the vanishing value and gradient imply $b_0=b_1=0$. The equations for $b_0$ and the zeroth recurrence row give
+By the sign-test decomposition of audit.md, $W_m(g)/\sqrt R$ is a nonzero constant times the difference of the two regular hyperbolic eigenfunction extensions of these $b_j$, at eigenvalues $(m\pm1)^2-1/4$. For each $j$ the leading radial coefficients of the two extensions of a unit boundary mode differ because the Wronskian gives a strictly increasing ratio of the regular radial functions normalized equally at zero. Thus the vanishing value and gradient imply $b_0=b_1=0$. The equations for $b_0$ and the zeroth recurrence row give
 \[
  Cc_0-S\Re c_1=0,\qquad a_0 c_0+2d_1\Re c_1=0 .
 \]
