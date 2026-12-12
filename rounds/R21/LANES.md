@@ -5,7 +5,12 @@ Last updated 2026-12-12 11:44 by the orchestrator (swarm/ORCH/open_round.sh)
 Last merge commit: `df06e0583ddec566db74ef17547ad2ff489b308c` (2026-12-11 23:03, "[ORCH] round 20 closed: QS.N proved in Lean (X138 merge 17e5eca); graph merge (X116 cell (ii) and B_N ACCEPTED; X128 ger...").
 
 Status: opened 12 Dec 11:44 after round 20's close. Agreed with the user: the aim in `aim.md` (the user, 12 Dec: "Find examples for section 2 in OPEN_QUESTIONS.md or
-evidence that none exist."). The lanes: `plan.md` (draft, for the user's go).
+evidence that none exist.").
+
+Agents that are not lanes: **S5** (the user, 12 Dec): strategy agent for R21's aim (what the project's results imply
+for Section 2, the literature, ideas, concrete next steps and lanes; it replaces the orchestrator's draft plan).
+Astra (gpt-6.3-astra) max, web search, cores 0-3, 4 GB, 4 h from 12:04 (stop 16:19); prompt and output
+`rounds/R21/strategy/` (`PROMPT.md`, `strategy.tex`, `notes.md`). Running.
 
 ## Open items carried over
 
