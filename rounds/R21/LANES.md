@@ -1,4 +1,4 @@
-Last updated 2026-12-12 18:05 by the orchestrator
+Last updated 2026-12-12 18:06 by the orchestrator
 
 # Round 21: lanes
 
@@ -105,4 +105,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | ENDED 17:25, 3,378,715 tokens. ACCEPTED real-chart exclusion including q=1, with sign corrections. Astra xhigh referee 4,085,123 tokens. See `swarm/X147/REVIEW.md`. |
 | X148 | S5-9 Pressure perturbations in volume coordinates | repository, Astra xhigh, 12-15, 2 GB, cluster | 2026-12-12 17:29, 4 h | RUNNING. Test the QS trace for a filled pressure equilibrium. Astra xhigh referee queued. See `swarm/X148/BRIEF.md`. |
 | X149 | S5-10 Transverse vacuum QP | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:38, 4 h | RUNNING. Seek a common waveform away from revolution. Astra xhigh referee queued. See `swarm/X149/BRIEF.md`. |
-| X150 | Transverse QH with nonzero magnetic shear (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 18:05, 4 h | RUNNING. Seek full force balance through rational crossings. See `swarm/X150/BRIEF.md`. |
+| X150 | Transverse QH with nonzero magnetic shear (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 18:05, 4 h | RUNNING. Seek full force balance through rational crossings. Astra xhigh referee queued. See `swarm/X150/BRIEF.md`. |

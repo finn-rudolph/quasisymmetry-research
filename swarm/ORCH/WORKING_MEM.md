@@ -28,8 +28,8 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   at sufficiently large odd m, transform m in both. Separate resonant (1,3) cable. All have zero shear.
   Keep the scopes in REVIEW lines 223–230 at close. The two referee proposals in review/isolation.md
   are CLAIM. The sheared fields in flat.md are approximate MHD.
-- X150 takes up the user's nonzero shear request (12 Dec) on a single interior transverse QH torus with
-  full nesting. Astra xhigh, 4-7, 3 GB, 4 h, cluster available.
+- **X150 running** on the user's nonzero shear request (12 Dec) on a single interior transverse QH torus
+  with full nesting. Astra xhigh, 4-7, 3 GB, 4 h from 18:05:36 EST, cluster available. Fresh referee queued.
 - **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
   The broader rational normal-map argument is a separate CLAIM.
 - **X147 reviewed**. Apply the derivative sign corrections in REVIEW lines 33–35 to proof.md and e1.md
