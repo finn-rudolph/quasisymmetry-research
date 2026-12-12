@@ -1,0 +1,4 @@
+first modes OK
+Mixed source in matching.md agrees at general radius
+Wave barrier and negative endpoint sign polynomials agree
+Regularity cancellations for the source and the chosen particular displacement agree
