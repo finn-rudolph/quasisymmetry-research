@@ -18,6 +18,8 @@ not), a proposed vacuum-shell obstruction, ten ordered lanes (Sec. "Recommended 
 
 - The comparator on QS.N (the user, 12 Dec): one `lake comparator --paranoid` job, 32790516 (`JOBS.md`;
   `swarm/ORCH/WORKING_MEM.md`). On acceptance: record it (QS.N's note in [a221f893]; the record of R21).
+- X143 (S5-5, pressure series). Short referee of the brief writer's first test, Astra xhigh on 12-15 from
+  12 Dec 15:08. Research launch held for review. See `swarm/X143/BRIEF_NOTES.md` and the forthcoming `REVIEW.md`.
 
 ## Next lanes
 
@@ -29,7 +31,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   perturbations in volume coordinates; a search for transverse vacuum QP away from revolution.
   [`rounds/R21/strategy/strategy.tex`, Recommended lanes]
   Dropped 12 Dec (the user): S5-1 and S5's force-free example (its field stays axisymmetric; Section 2 now requires
-  the field itself to be nonsymmetric). S5-2 to S5-5: X140-X143 (brief writers started 12 Dec).
+  the field itself to be nonsymmetric). S5-2 to S5-4 are X140–X142 below. See Open items for S5-5.
 
 - M176-a. **Cell (ii) of the curve classification for germs** (M176 REVIEW, next step 3): write the germ setting of
   M137's family B (uniformizer, Frenet section, scaling, the dictionary to R_0..R_3), or a short face proof when x_0
@@ -56,10 +58,13 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M178 (Claude), X140 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free ID: X144 (X143 reserved). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
+| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | Continue the normalized witness to the axis, including integer transform. See `swarm/X140/BRIEF.md`. |
+| X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | Move the Neumann boundary, establish analytic existence and test the field alone. See `swarm/X141/BRIEF.md`. |
+| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | Audit confocal rigidity, investigate general nested curves and pressure branches. See `swarm/X142/BRIEF.md`. |

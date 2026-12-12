@@ -1,0 +1,129 @@
+validate n=1 a=0.3 m=0: cf -5.600371668222e-01 mpmath -5.600371668222e-01 relerr 0.0e+00
+validate n=1 a=0.3 m=1: cf -1.542338817910e+00 mpmath -1.542338817910e+00 relerr 1.4e-16
+validate n=1 a=0.3 m=2: cf -2.536339608331e+00 mpmath -2.536339608331e+00 relerr 1.8e-16
+validate n=1 a=0.3 m=5: cf -5.530278818743e+00 mpmath -5.530278818743e+00 relerr 1.6e-16
+validate n=1 a=0.3 m=17: cf -1.752619752995e+01 mpmath -1.752619752995e+01 relerr 0.0e+00
+validate n=1 a=0.3 m=60: cf -6.052474994099e+01 mpmath -6.052474994099e+01 relerr 0.0e+00
+validate n=1 a=0.3 m=200: cf -2.005243268912e+02 mpmath -2.005243268912e+02 relerr 0.0e+00
+validate n=1 a=0.3 m=400: cf -4.005242348958e+02 mpmath -4.005242348958e+02 relerr 0.0e+00
+validate n=2 a=0.1 m=0: cf -5.213221958086e-01 mpmath -5.213221958086e-01 relerr 0.0e+00
+validate n=2 a=0.1 m=1: cf -1.511957896549e+00 mpmath -1.511957896549e+00 relerr 0.0e+00
+validate n=2 a=0.1 m=2: cf -2.508819144146e+00 mpmath -2.508819144146e+00 relerr 0.0e+00
+validate n=2 a=0.1 m=5: cf -5.505672494049e+00 mpmath -5.505672494049e+00 relerr 1.6e-16
+validate n=2 a=0.1 m=17: cf -1.750357078820e+01 mpmath -1.750357078820e+01 relerr 0.0e+00
+validate n=2 a=0.1 m=60: cf -6.050282936350e+01 mpmath -6.050282936350e+01 relerr 0.0e+00
+validate n=2 a=0.1 m=200: cf -2.005026131311e+02 mpmath -2.005026131311e+02 relerr 1.4e-16
+validate n=2 a=0.1 m=400: cf -4.005025661374e+02 mpmath -4.005025661374e+02 relerr 0.0e+00
+validate n=2 a=0.3 m=0: cf -6.975960879044e-01 mpmath -6.975960879044e-01 relerr 1.1e-16
+validate n=2 a=0.3 m=1: cf -1.614060375822e+00 mpmath -1.614060375822e+00 relerr 1.4e-16
+validate n=2 a=0.3 m=2: cf -2.584765864377e+00 mpmath -2.584765864377e+00 relerr 1.7e-16
+validate n=2 a=0.3 m=5: cf -5.554771370877e+00 mpmath -5.554771370877e+00 relerr 1.6e-16
+validate n=2 a=0.3 m=17: cf -1.753441576463e+01 mpmath -1.753441576463e+01 relerr 0.0e+00
+validate n=2 a=0.3 m=60: cf -6.052717997207e+01 mpmath -6.052717997207e+01 relerr 1.2e-16
+validate n=2 a=0.3 m=200: cf -2.005250647807e+02 mpmath -2.005250647807e+02 relerr 0.0e+00
+validate n=2 a=0.3 m=400: cf -4.005246048054e+02 mpmath -4.005246048054e+02 relerr 1.4e-16
+validate n=8 a=0.2 m=0: cf -1.524846204154e+00 mpmath -1.524846204154e+00 relerr 2.9e-16
+validate n=8 a=0.2 m=1: cf -2.107882008703e+00 mpmath -2.107882008703e+00 relerr 2.1e-16
+validate n=8 a=0.2 m=2: cf -2.928575915374e+00 mpmath -2.928575915374e+00 relerr 1.5e-16
+validate n=8 a=0.2 m=5: cf -5.727643100445e+00 mpmath -5.727643100445e+00 relerr 1.6e-16
+validate n=8 a=0.2 m=17: cf -1.758387297313e+01 mpmath -1.758387297313e+01 relerr 0.0e+00
+validate n=8 a=0.2 m=60: cf -6.053207184962e+01 mpmath -6.053207184962e+01 relerr 1.2e-16
+validate n=8 a=0.2 m=200: cf -2.005169171677e+02 mpmath -2.005169171677e+02 relerr 0.0e+00
+validate n=8 a=0.2 m=400: cf -4.005136222120e+02 mpmath -4.005136222120e+02 relerr 1.4e-16
+validate n=32 a=0.1 m=0: cf -3.152450004304e+00 mpmath -3.152450004304e+00 relerr 2.8e-16
+validate n=32 a=0.1 m=1: cf -3.399812403508e+00 mpmath -3.399812403508e+00 relerr 0.0e+00
+validate n=32 a=0.1 m=2: cf -3.946625381789e+00 mpmath -3.946625381789e+00 relerr 1.1e-16
+validate n=32 a=0.1 m=5: cf -6.315800874168e+00 mpmath -6.315800874168e+00 relerr 1.4e-16
+validate n=32 a=0.1 m=17: cf -1.778755168704e+01 mpmath -1.778755168704e+01 relerr 0.0e+00
+validate n=32 a=0.1 m=60: cf -6.058721572770e+01 mpmath -6.058721572770e+01 relerr 0.0e+00
+validate n=32 a=0.1 m=200: cf -2.005282402831e+02 mpmath -2.005282402831e+02 relerr 1.4e-16
+validate n=32 a=0.1 m=400: cf -4.005154124409e+02 mpmath -4.005154124409e+02 relerr 1.4e-16
+validate n=32 a=0.3 m=0: cf -1.004955602696e+01 mpmath -1.004955602696e+01 relerr 1.8e-16
+validate n=32 a=0.3 m=1: cf -1.010531727341e+01 mpmath -1.010531727341e+01 relerr 1.8e-16
+validate n=32 a=0.3 m=2: cf -1.027024241313e+01 mpmath -1.027024241313e+01 relerr 0.0e+00
+validate n=32 a=0.3 m=5: cf -1.134236578681e+01 mpmath -1.134236578681e+01 relerr 1.6e-16
+validate n=32 a=0.3 m=17: cf -2.014801320904e+01 mpmath -2.014801320904e+01 relerr 0.0e+00
+validate n=32 a=0.3 m=60: cf -6.134794887225e+01 mpmath -6.134794887225e+01 relerr 0.0e+00
+validate n=32 a=0.3 m=200: cf -2.007757912299e+02 mpmath -2.007757912299e+02 relerr 0.0e+00
+validate n=32 a=0.3 m=400: cf -4.006503543321e+02 mpmath -4.006503543321e+02 relerr 0.0e+00
+validate: worst relative error 2.9e-16
+
+=== a=0.3 n=1 M=60  a*n^2=0.3  predicted inboard sigma-frequency ~0
+        n=1 check (even): kernel trace vs 1/R: relative L2 residual 4.5e-16
+  even: s1=2.982e-14(at sigma=3.13, k~1, inboard mass 0.47)  s2=6.551e-01(at sigma=3.13, k~3, inboard mass 0.68)  s3=6.821e-01(at sigma=3.13, k~9, inboard mass 0.90)  s4=6.903e-01(at sigma=3.13, k~17, inboard mass 0.95)
+        largest sv 7.554e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.359
+        n=1 check (odd): kernel trace vs z/R: relative L2 residual 4.1e-16
+  odd : s1=2.101e-15(at sigma=1.84, k~1, inboard mass 0.03)  s2=6.572e-01(at sigma=2.87, k~3, inboard mass 0.84)  s3=6.826e-01(at sigma=3.26, k~9, inboard mass 0.85)  s4=6.905e-01(at sigma=3.08, k~18, inboard mass 0.90)
+        largest sv 1.357e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.360
+
+=== a=0.1 n=2 M=60  a*n^2=0.4  predicted inboard sigma-frequency ~0
+  even: s1=1.154e-15(at sigma=3.13, k~1, inboard mass 0.53)  s2=8.151e-01(at sigma=3.13, k~3, inboard mass 0.53)  s3=8.588e-01(at sigma=3.13, k~7, inboard mass 0.75)  s4=8.745e-01(at sigma=3.13, k~12, inboard mass 0.72)
+        largest sv 2.038e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.516
+  odd : s1=1.014e-16(at sigma=2.10, k~1, inboard mass 0.06)  s2=8.157e-01(at sigma=2.82, k~3, inboard mass 0.70)  s3=8.590e-01(at sigma=2.97, k~7, inboard mass 0.59)  s4=8.746e-01(at sigma=3.03, k~12, inboard mass 0.73)
+        largest sv 1.226e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.516
+
+=== a=0.1 n=4 M=80  a*n^2=1.6  predicted inboard sigma-frequency ~2
+  even: s1=6.003e-16(at sigma=3.13, k~2, inboard mass 0.80)  s2=6.483e-01(at sigma=2.61, k~5, inboard mass 0.49)  s3=7.460e-01(at sigma=3.15, k~8, inboard mass 0.53)  s4=7.904e-01(at sigma=3.38, k~12, inboard mass 0.57)
+        largest sv 2.069e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.820
+  odd : s1=3.508e-16(at sigma=3.67, k~2, inboard mass 0.38)  s2=6.488e-01(at sigma=2.88, k~5, inboard mass 0.58)  s3=7.462e-01(at sigma=2.99, k~8, inboard mass 0.54)  s4=7.905e-01(at sigma=3.03, k~12, inboard mass 0.55)
+        largest sv 1.974e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.821
+
+=== a=0.1 n=8 M=120  a*n^2=6.4  predicted inboard sigma-frequency ~6
+  even: s1=1.329e-15(at sigma=3.15, k~7, inboard mass 0.93)  s2=4.181e-01(at sigma=3.39, k~11, inboard mass 0.66)  s3=5.355e-01(at sigma=3.15, k~14, inboard mass 0.60)  s4=6.043e-01(at sigma=2.99, k~18, inboard mass 0.57)
+        largest sv 2.192e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.058
+  odd : s1=1.317e-15(at sigma=3.34, k~7, inboard mass 0.90)  s2=4.181e-01(at sigma=3.53, k~11, inboard mass 0.84)  s3=5.355e-01(at sigma=3.65, k~14, inboard mass 0.60)  s4=6.043e-01(at sigma=2.56, k~18, inboard mass 0.51)
+        largest sv 5.724e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.058
+
+=== a=0.1 n=16 M=200  a*n^2=25.6  predicted inboard sigma-frequency ~26
+  even: s1=5.435e-15(at sigma=3.15, k~26, inboard mass 1.00)  s2=2.299e-01(at sigma=2.97, k~32, inboard mass 0.99)  s3=3.146e-01(at sigma=3.47, k~37, inboard mass 0.97)  s4=3.737e-01(at sigma=3.51, k~42, inboard mass 0.94)
+        largest sv 2.658e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.163
+  odd : s1=5.079e-15(at sigma=3.20, k~26, inboard mass 1.00)  s2=2.299e-01(at sigma=3.37, k~32, inboard mass 1.00)  s3=3.146e-01(at sigma=3.42, k~37, inboard mass 0.98)  s4=3.737e-01(at sigma=2.73, k~42, inboard mass 0.90)
+        largest sv 1.638e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.163
+
+=== a=0.1 n=32 M=400  a*n^2=102.4  predicted inboard sigma-frequency ~103
+  even: s1=2.190e-14(at sigma=3.14, k~103, inboard mass 1.00)  s2=1.182e-01(at sigma=3.25, k~114, inboard mass 1.00)  s3=1.656e-01(at sigma=3.32, k~122, inboard mass 1.00)  s4=2.011e-01(at sigma=2.95, k~128, inboard mass 1.00)
+        largest sv 4.155e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.196
+  odd : s1=2.307e-14(at sigma=3.16, k~103, inboard mass 1.00)  s2=1.182e-01(at sigma=3.05, k~114, inboard mass 1.00)  s3=1.656e-01(at sigma=2.98, k~122, inboard mass 1.00)  s4=2.011e-01(at sigma=2.94, k~128, inboard mass 1.00)
+        largest sv 3.618e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.196
+
+=== a=0.1 n=32 M=800  a*n^2=102.4  predicted inboard sigma-frequency ~103
+  even: s1=2.142e-14(at sigma=3.14, k~103, inboard mass 1.00)  s2=1.182e-01(at sigma=3.25, k~114, inboard mass 1.00)  s3=1.656e-01(at sigma=3.29, k~122, inboard mass 1.00)  s4=2.011e-01(at sigma=2.92, k~128, inboard mass 1.00)
+        largest sv 4.155e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.196
+  odd : s1=2.081e-14(at sigma=3.13, k~103, inboard mass 1.00)  s2=1.182e-01(at sigma=3.05, k~114, inboard mass 1.00)  s3=1.656e-01(at sigma=2.98, k~122, inboard mass 1.00)  s4=2.011e-01(at sigma=3.35, k~128, inboard mass 1.00)
+        largest sv 3.618e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.196
+
+=== a=0.1 n=64 M=900  a*n^2=409.6  predicted inboard sigma-frequency ~412
+  even: s1=1.314e-13(at sigma=3.15, k~412, inboard mass 1.00)  s2=5.952e-02(at sigma=3.09, k~433, inboard mass 1.00)  s3=8.398e-02(at sigma=3.06, k~446, inboard mass 1.00)  s4=1.026e-01(at sigma=3.24, k~456, inboard mass 1.00)
+        largest sv 7.612e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.205
+  odd : s1=9.018e-14(at sigma=3.14, k~412, inboard mass 1.00)  s2=5.952e-02(at sigma=3.20, k~433, inboard mass 1.00)  s3=8.398e-02(at sigma=3.23, k~446, inboard mass 1.00)  s4=1.026e-01(at sigma=3.25, k~456, inboard mass 1.00)
+        largest sv 7.180e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.205
+
+=== a=0.3 n=2 M=60  a*n^2=1.2  predicted inboard sigma-frequency ~1
+  even: s1=3.977e-16(at sigma=3.13, k~1, inboard mass 0.80)  s2=5.188e-01(at sigma=3.13, k~4, inboard mass 0.38)  s3=6.002e-01(at sigma=3.13, k~7, inboard mass 0.64)  s4=6.349e-01(at sigma=3.13, k~11, inboard mass 0.64)
+        largest sv 7.865e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.568
+  odd : s1=2.375e-16(at sigma=2.46, k~1, inboard mass 0.19)  s2=5.240e-01(at sigma=2.85, k~4, inboard mass 0.64)  s3=6.026e-01(at sigma=3.31, k~7, inboard mass 0.54)  s4=6.362e-01(at sigma=3.03, k~11, inboard mass 0.67)
+        largest sv 1.788e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.574
+
+=== a=0.3 n=8 M=120  a*n^2=19.2  predicted inboard sigma-frequency ~20
+  even: s1=2.895e-15(at sigma=3.15, k~20, inboard mass 1.00)  s2=1.822e-01(at sigma=2.91, k~25, inboard mass 0.95)  s3=2.504e-01(at sigma=3.56, k~29, inboard mass 0.85)  s4=2.986e-01(at sigma=3.61, k~33, inboard mass 0.78)
+        largest sv 1.352e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.798
+  odd : s1=2.802e-15(at sigma=3.07, k~20, inboard mass 0.99)  s2=1.822e-01(at sigma=3.43, k~25, inboard mass 0.97)  s3=2.504e-01(at sigma=2.79, k~29, inboard mass 0.89)  s4=2.986e-01(at sigma=2.62, k~33, inboard mass 0.68)
+        largest sv 9.668e+00; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.798
+
+=== a=0.3 n=16 M=250  a*n^2=76.8  predicted inboard sigma-frequency ~80
+  even: s1=1.004e-14(at sigma=3.15, k~81, inboard mass 1.00)  s2=9.361e-02(at sigma=3.28, k~89, inboard mass 1.00)  s3=1.314e-01(at sigma=3.33, k~95, inboard mass 1.00)  s4=1.597e-01(at sigma=2.90, k~101, inboard mass 1.00)
+        largest sv 2.370e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.820
+  odd : s1=9.166e-15(at sigma=3.16, k~81, inboard mass 1.00)  s2=9.361e-02(at sigma=3.26, k~89, inboard mass 1.00)  s3=1.314e-01(at sigma=2.94, k~95, inboard mass 1.00)  s4=1.597e-01(at sigma=2.88, k~101, inboard mass 1.00)
+        largest sv 2.042e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.820
+
+=== a=0.3 n=32 M=800  a*n^2=307.2  predicted inboard sigma-frequency ~322
+  even: s1=3.705e-14(at sigma=3.13, k~322, inboard mass 1.00)  s2=4.714e-02(at sigma=3.07, k~339, inboard mass 1.00)  s3=6.654e-02(at sigma=3.04, k~349, inboard mass 1.00)  s4=8.133e-02(at sigma=3.26, k~357, inboard mass 1.00)
+        largest sv 4.442e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.826
+  odd : s1=3.904e-14(at sigma=3.13, k~322, inboard mass 1.00)  s2=4.714e-02(at sigma=3.07, k~339, inboard mass 1.00)  s3=6.654e-02(at sigma=3.03, k~349, inboard mass 1.00)  s4=8.133e-02(at sigma=3.27, k~357, inboard mass 1.00)
+        largest sv 4.142e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 0.826
+
+=== a=0.2 n=48 M=1200  a*n^2=460.8  predicted inboard sigma-frequency ~470
+  even: s1=8.135e-14(at sigma=3.15, k~471, inboard mass 1.00)  s2=4.705e-02(at sigma=3.19, k~491, inboard mass 1.00)  s3=6.643e-02(at sigma=3.22, k~504, inboard mass 1.00)  s4=8.122e-02(at sigma=3.03, k~515, inboard mass 1.00)
+        largest sv 6.103e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.010
+  odd : s1=7.876e-14(at sigma=3.13, k~471, inboard mass 1.00)  s2=4.705e-02(at sigma=3.19, k~491, inboard mass 1.00)  s3=6.643e-02(at sigma=3.22, k~504, inboard mass 1.00)  s4=8.122e-02(at sigma=3.04, k~515, inboard mass 1.00)
+        largest sv 5.775e+01; count(sv<1e-8) = 1; s2*sqrt(a n^2) = 1.010

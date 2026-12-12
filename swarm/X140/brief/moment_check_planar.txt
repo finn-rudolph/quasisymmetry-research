@@ -1,0 +1,15 @@
+PASS chi harmonic through degree 3
+F00 = 1 ; F10 = 2*k(L) ; F01 = 0
+quadrupole: {'c02(L)': Derivative(k(L), L)/(2*k(L)), 'c11(L)': 0}
+degree-2 conditions involve: ['c03(L)', 'c12(L)']
+Delta G on the axis (after degree-1 conditions; involves 3-jet?): []
+residual of the third degree-2 condition / E' = 4*k(L)**3
+PASS third condition is a multiple of E' (energy law)
+Delta G on axis / E' = 8
+D_J(Delta G/4) involves jet functions: []
+off-shell: D_J(DG/4) - (-4 S'' + 8 (y E')') = 0
+coefficient of c13 and its derivatives in D_J(Delta G/4): [0, 0, 0]
+nonvacuous: on-shell S'' is ZERO ; e.g. S'' = 0 ops
+off-shell difference vanishes on-shell: True
+PASS on-shell D_J(Delta G/4) = -4 S''  (difference: 0 )
+PASS off-shell form with 8 (y E')'

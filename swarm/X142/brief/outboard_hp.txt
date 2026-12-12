@@ -1,0 +1,108 @@
+== outboard_hp.py 10.0 8 160 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=161, off-point residual of W relative to its term sizes 1.1e-72
+o: collocation N=160, off-point residual of W relative to its term sizes 2.4e-72
+kernel solved in 1 s
+grid evaluated in 6 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -1.6 -0.2 -0.5; min over grid of log10 |Q|/max_ring: -5.6
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=10.0 n=8 M=160 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 2); time 7 s
+exit 0
+== outboard_hp.py 10.0 16 300 320
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=301, off-point residual of W relative to its term sizes 1.1e-90
+o: collocation N=300, off-point residual of W relative to its term sizes 3.3e-90
+kernel solved in 3 s
+grid evaluated in 13 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -7.3 -1.0 2.7; min over grid of log10 |Q|/max_ring: -17.1
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=10.0 n=16 M=300 prec=320: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 7); time 14 s
+exit 0
+== outboard_hp.py 3.0 8 180 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=181, off-point residual of W relative to its term sizes 1.0e-71
+o: collocation N=180, off-point residual of W relative to its term sizes 1.0e-71
+kernel solved in 1 s
+grid evaluated in 7 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -10.4 -1.8 1.6; min over grid of log10 |Q|/max_ring: -16.4
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=3.0 n=8 M=180 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 8); time 8 s
+exit 0
+== outboard_hp.py 3.0 12 260 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=261, off-point residual of W relative to its term sizes 2.1e-71
+o: collocation N=260, off-point residual of W relative to its term sizes 4.4e-68
+kernel solved in 2 s
+grid evaluated in 10 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -24.6 -4.3 5.6; min over grid of log10 |Q|/max_ring: -37.7
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=3.0 n=12 M=260 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 19); time 12 s
+exit 0
+== outboard_hp.py 3.0 16 360 320
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=361, off-point residual of W relative to its term sizes 6.1e-90
+o: collocation N=360, off-point residual of W relative to its term sizes 1.5e-84
+kernel solved in 4 s
+grid evaluated in 18 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -48.8 -10.8 8.2; min over grid of log10 |Q|/max_ring: -63.5
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=3.0 n=16 M=360 prec=320: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 35); time 20 s
+exit 0
+== outboard_hp.py 2.0 4 120 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=121, off-point residual of W relative to its term sizes 2.1e-72
+o: collocation N=120, off-point residual of W relative to its term sizes 2.7e-72
+kernel solved in 0 s
+grid evaluated in 5 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -3.6 -0.1 0.3; min over grid of log10 |Q|/max_ring: -7.4
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=2.0 n=4 M=120 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (1, 0); time 6 s
+exit 0
+== outboard_hp.py 2.0 8 200 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=201, off-point residual of W relative to its term sizes 2.6e-71
+o: collocation N=200, off-point residual of W relative to its term sizes 4.7e-71
+kernel solved in 1 s
+grid evaluated in 8 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -20.8 -4.3 2.6; min over grid of log10 |Q|/max_ring: -27.1
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=2.0 n=8 M=200 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (14, 0); time 9 s
+exit 0
+== outboard_hp.py 2.0 12 320 320
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=321, off-point residual of W relative to its term sizes 4.4e-90
+o: collocation N=320, off-point residual of W relative to its term sizes 4.3e-86
+kernel solved in 3 s
+grid evaluated in 15 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -46.4 -11.1 6.7; min over grid of log10 |Q|/max_ring: -60.4
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=2.0 n=12 M=320 prec=320: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 35); time 17 s
+exit 0
+== outboard_hp.py 1.5 6 160 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=161, off-point residual of W relative to its term sizes 3.3e-71
+o: collocation N=160, off-point residual of W relative to its term sizes 1.4e-71
+kernel solved in 1 s
+grid evaluated in 6 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -19.5 -4.3 1.6; min over grid of log10 |Q|/max_ring: -23.2
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=1.5 n=6 M=160 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 14); time 8 s
+exit 0
+== outboard_hp.py 1.5 8 240 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=241, off-point residual of W relative to its term sizes 3.3e-71
+o: collocation N=240, off-point residual of W relative to its term sizes 4.3e-70
+kernel solved in 2 s
+grid evaluated in 10 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -34.9 -8.5 3.5; min over grid of log10 |Q|/max_ring: -40.8
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=1.5 n=8 M=240 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 28); time 11 s
+exit 0
+== outboard_hp.py 1.2 6 240 256
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=241, off-point residual of W relative to its term sizes 7.6e-71
+o: collocation N=240, off-point residual of W relative to its term sizes 3.2e-70
+kernel solved in 3 s
+grid evaluated in 35 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -31.9 -8.1 2.8; min over grid of log10 |Q|/max_ring: -36.2
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=1.2 n=6 M=240 prec=256: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 33); time 37 s
+exit 0
+== outboard_hp.py 1.2 8 340 320
+control of the closed-curve detector: blob found True, ring around the centre found True, none for a linear field True
+e: collocation N=341, off-point residual of W relative to its term sizes 4.6e-89
+o: collocation N=340, off-point residual of W relative to its term sizes 2.7e-88
+kernel solved in 7 s
+grid evaluated in 79 s; log10 max|Q| by ring (rho 0.01, 0.5, 0.99): -56.2 -17.0 4.0; min over grid of log10 |Q|/max_ring: -62.0
+grid points where the arb radius exceeds 1e-6 of |(Q_e, Q_o)|: 0 of 115200
+A=1.2 n=8 M=340 prec=320: closed interior nodal curves over 360 theta: not around the centre 0, around the centre 0; common zeros (+,-) = (0, 58); time 81 s
+exit 0
