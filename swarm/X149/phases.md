@@ -20,7 +20,7 @@ Sums run over $1\le k\le K$, with some active term. As there,
 assume the actual section graphs at $t=0$ converge in $C^1$
 to a circle $r=r_*>0$, and the potentials converge smoothly on
 a common neighborhood of the closed disk to this reference.
-Use the following additional assumptions:
+The assertion uses two additional hypotheses.
 
 * $t=0$ is a strict local extremum of the reference line radius,
   with $L=1+V_t>0$ on the line near this time.

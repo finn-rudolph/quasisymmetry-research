@@ -102,7 +102,7 @@ independent right actions of the simple factors on their row
 copies. It splits over the groups, and in each group is a
 sum of copies of the standard row placed in some constant
 subspace of the row indices. Explicitly, acting by the diagonal
-generator twice isolates the group; acting by it once separates
+generator twice isolates the group. Acting by it once separates
 the two columns by its eigenvalues $1,-1$, and the two root
 matrices identify the two column subspaces. Thus a constant
 invertible mixing of the row indices within each group puts

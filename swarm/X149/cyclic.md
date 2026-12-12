@@ -262,7 +262,7 @@ The discarded tails, after division by $E$, are negligible by
 since $E\ge\delta/a^2$.
 
 On the reference line $r(t)=r_0+O(a)$, the following differences
-are $o(1)$ in $L^2(dt)$:
+are $o(1)$ in $L^2(dt)$ as stated in (7).
 $$
  W_m(r(t),t)-W_m(r_0,t),\quad
  W_{m,t}(r(t),t)-W_{m,t}(r_0,t),\quad

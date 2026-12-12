@@ -372,7 +372,7 @@ $$
 Let $b_{2j-1}$ be the Taylor coefficients of $\sum w_k\sin kt$.
 Normalize by
 $$
- N=\max\left\{\frac{|A|}{\mu\sigma},              \max_{1\le j\le K}|b_{2j-1}|\sigma^{2j-1}\right\}.
+ N=\max\left\{\frac{|A|}{\mu\sigma}, \max_{1\le j\le K}|b_{2j-1}|\sigma^{2j-1}\right\}.
 $$
 The odd coefficients through order $2K-1$ are an invertible
 linear map of the $w_k$, again by Vandermonde. Thus
@@ -387,8 +387,8 @@ where $Q$ is an odd polynomial of degree at most $2K-1$ and at
 least one of $Q,A_0$ is nonzero. The convergence of $S_a$ holds in
 each fixed $C^j$ by its Taylor series.
 
-We need the following limits on this interval, with partial
-derivatives taken before restriction to the line:
+For (13), take the partial
+derivatives before restriction to the line and all limits on this interval.
 $$
  \begin{split}
    W_m/N &\to e^H Q\quad\text{in } C^1_s,\\
