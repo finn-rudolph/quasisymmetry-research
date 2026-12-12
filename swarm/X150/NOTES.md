@@ -1,0 +1,3 @@
+STATUS 18:06 | now: deriving a surface form of the mixed resonance condition | since last: read brief, rules and X144 setup | next: test general pitch and pressure, including the angular correction
+
+The goal is the strengthened one-torus question in BRIEF.md. Time limit 22:05 workstation time. I am starting from the fixed-shear crossing, since at a rational surface the averaged constraint in X144/shear.md suggests a way of doing the quadratic force calculation using only first variations. I will also look for routes independent of the cylinder limit. No computations running. The initial read of the instructions coincided with a read-only branch and status check, before I saw the lane prohibition on git. I use swarm/sw for all further repository operations.
