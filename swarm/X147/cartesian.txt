@@ -1,0 +1,14 @@
+mpmath decimal precision 55
+m R0 S0 a b lambda h0 .5 .9 .5 1 1 2.25 0
+  det 0.055918013 psi 0.19694703
+  det 0.078370172 psi 0.043682177
+  max absolute discrepancy 6.5253045e-55
+m R0 S0 a b lambda h0 .31 .64 -.3 1.1 .7 -3.4 .22
+  det 0.18002601 psi 0.90386428
+  det 0.284377 psi 2.7887071
+  max absolute discrepancy 2.936387e-54
+m R0 S0 a b lambda h0 .78 .81 0 .44 1.8 1.25 -.1
+  det 0.11035143 psi 0.03851434
+  det 0.18206451 psi 0.021223289
+  max absolute discrepancy 1.9575913e-54
+PASS

@@ -13,7 +13,7 @@ $$
  (\mathbf B\times\nabla\psi)\cdot\nabla F\ne C G
  \quad\text{as functions on }T_s\quad\text{for every constant }C .
 $$
-This part needs no shear hypothesis. Moreover $q$ has no constant interval. Every compact connected invariant embedded torus meeting this open tube is a displayed torus, and a smooth regular nested label there differs locally by a regular scalar reparametrization. The tube is also maximal for smooth regular nested continuation about this axis in the sense of §6. No conclusion about unrelated tubes or general Beltrami fields is needed. A [separate interval check](e1.md) recovers the E1 crossing.
+This part needs no shear hypothesis. Moreover $q$ has no constant interval. Every compact connected invariant embedded torus meeting this open tube is a displayed torus, and a smooth regular nested label there differs locally by a regular scalar reparametrization. The tube is also maximal for smooth regular nested continuation about this axis in the sense of §6. Section 7 extends the exclusion to **all compact invariant tori contained in the real chart**, including those around other axes. A [separate interval check](e1.md) recovers the E1 crossing.
 
 ## 1. The map and what the field equations determine
 
@@ -36,7 +36,7 @@ $$
  X_i^2=\frac{(\ell-a_i)(\mu-a_i)(\nu-a_i)}
                     {\prod_{j\ne i}(a_i-a_j)}.
 $$
-Consequently $1-\sum_i X_i^2/(z-a_i)=\prod_{t=\ell,\mu,\nu}(z-t)/\prod_i(z-a_i)$. The ordered roots recover $R,|S|$ and the squared Jacobi sine and cosine of $\tau$. The signs of $X_i$ recover the remaining choices, including across zeros. This proves injectivity. The metric is
+Consequently $1-\sum_i X_i^2/(z-a_i)=\prod_{t\in\{\ell,\mu,\nu\}}(z-t)/\prod_i(z-a_i)$. After clearing denominators the ordered roots recover $R,|S|$ and the squared Jacobi sine and cosine of $\tau$. The signs of $X_i$ recover the remaining choices, including across zeros. This proves injectivity. The metric is
 $$
  (\ell-\nu)(\ell-\mu)dR^2+
  (\ell-\nu)(\mu-\nu)dS^2+
@@ -69,7 +69,7 @@ $$
  b^\flat:=\mathbf B^\flat=b_1du+b_2dv-L\,d\zeta,\qquad
  \psi=M^2-L^2 .
 $$
-The complete derivatives required by curl, tangency and periodicity are
+The functions required by curl, tangency and periodicity satisfy
 $$
  \boxed{ f=\mathcal F'=\ell-c,\qquad g=\mathcal G'=c-\nu,\qquad
  H=h_0-Z(\tau),\qquad
@@ -108,7 +108,7 @@ $$
  \frac{D}{2\lambda}\mathbf B\psi=-(b_1^2-b_2^2)
  \{L\eta+(b_1-h_g b_2)H_u+(b_2-h_g b_1)H_v\}.
 $$
-Multiplying by $n$ and using (2) replaces the braces by $(A_1^2-A_2^2)\eta$. Hence $\eta=0$. Nor can $n$ vanish identically, since near the axis $n_1=n_2$ would determine $H$ by a ratio of cosines independent of $\tau$, contradicting $H_\zeta=E-\xi$. It follows from (2) that $H_u=H_v=0$, and $H_\tau=c-\mu$. Single-valuedness on the axis already requires $M=2\sqrt{ab}\cosh(\lambda H+\tfrac12\log(b/a))$ to be periodic. The real increment of $H$ over $4K_c$ must vanish, giving (1). This reasoning is local near the axis followed by analytic continuation of the separated formulas.
+Multiplying by $n$ and using (2) replaces the braces by $(A_1^2-A_2^2)\eta$. Hence $\eta=0$. Nor can $n$ vanish identically, since near the axis $n_1=n_2$ would determine $H$ by a ratio of cosines independent of $\tau$, contradicting $H_\zeta=E-\xi$. It follows from (2) that $H_u=H_v=0$, and $H_\tau=c-\mu$. Single-valuedness on the axis already requires $M=2\sqrt{ab}\cosh(\lambda H+\tfrac12\log(b/a))$ to be periodic. A nonzero real increment of $H$ over $4K_c$ would be repeated each turn and make $M$ unbounded. Thus $4K_c c=\int_0^{4K_c}\mu\,d\tau=4\mathrm E(1-m)$, giving (1). This reasoning is local near the axis followed by analytic continuation of the separated formulas.
 
 Conversely (1) makes (2) and $\mathbf B\psi$ zero. Divergence vanishes by exterior differentiation of the curl equation since $\lambda$ is a nonzero constant. The field is force-free with constant pressure. The oscillating part of $H$ has period $2K_c$, hence the required period. The Letter specifies phase differences and refers the closed forms to its ref. 38. Equations (2)–(3) of the Letter do not individually prescribe the numerical zero of $H$. A change $h_0$ just replaces $(a,b)$ by $(a e^{-\lambda h_0}, b e^{\lambda h_0})$ at $h_0=0$. The product is unchanged. The E1 data agree with $h_0=0$ as checked in [e1.md](e1.md). The exclusion covers all $h_0$.
 
@@ -203,7 +203,7 @@ For irrational $q$ each orbit is dense on the torus. For rational $q$ all close,
 
 ## 4. A single-level test
 
-On a fixed $T_s$, the pair $b^\flat|_{T_s},\beta$ is a closed coframe. Indeed curl gives $d b^\flat=\lambda\,d\psi\wedge\beta$, and $b^\flat(\mathbf B)=F>0$. In Boozer angles these two forms have constant coefficients, since the covariant tangential components and the volume-weighted contravariant components are flux functions for a fixed regular label. Conversely their integrals on the cover normalized by their periods give such angular coordinates. The period matrix is invertible by integration of the wedge product, and the resulting local diffeomorphism of tori has degree one by its action on periods. These are surface statements, as in [S5](../../rounds/R21/strategy/strategy.tex#L58).
+On a fixed $T_s$, the pair $b^\flat|_{T_s},\beta$ is a closed coframe. Indeed curl gives $d b^\flat=\lambda\,d\psi\wedge\beta$, and $b^\flat(\mathbf B)=F>0$. In Boozer angles these two forms have constant coefficients, since the covariant tangential components and the volume-weighted contravariant components are flux functions for a fixed regular label. Explicitly, with oriented volume $J_B\,d\psi\wedge d\vartheta_B\wedge d\varphi_B$, one has $\beta=J_B(B^{\varphi_B}d\vartheta_B-B^{\vartheta_B}d\varphi_B)$. Conversely their integrals on the cover normalized by their periods give such angular coordinates. The period matrix is invertible by integration of the wedge product, and the resulting local diffeomorphism of tori has degree one by its action on periods. These are surface statements, as in [S5](../../rounds/R21/strategy/strategy.tex#L58).
 
 It follows that for a single angular profile either $G=0$ throughout or
 $$
@@ -382,8 +382,33 @@ Suppose a smooth filling by compact connected regular tori around the stated axi
   $$
   This follows by the half-angle substitution and $M^2-\Delta^2=w^2$. Both slopes are positive. Between the arcs $L>|\Delta|$, so all nearby points strictly between them belong to the central family by §2, with $s\uparrow w^2$ on approach to either arc. Thus $T'$ must contain the two arcs as well as the curve in the $\tau$ direction through their common endpoint. Their three independent tangent vectors cannot all lie in its tangent plane.
 
-Both possibilities preclude the first exit. In particular choosing a smaller tube or a different smooth nested label from this axis cannot yield one good leaf, two nested good leaves, or a shell of good leaves. No argument here treats a disconnected tube organized about a different core outside this region, a continuation through singular leaves, or variable-current fields.
+Both possibilities preclude the first exit. In particular choosing a smaller tube or a different smooth nested label from this axis cannot yield one quasisymmetric leaf, two nested quasisymmetric leaves, or a quasisymmetric shell. This continuation argument assumes regular nested leaves and the same field throughout.
 
 ### Symmetry of the field itself
 
 There is also a consequence for the qualification in the Letter about axis transform. Any infinitesimal Euclidean symmetry on an open part extends as a bracket identity through the connected analytic tube. Its small rigid motions take the compact axis to closed lines inside the tube. Their $\psi$ values vary continuously from zero. A positive value would sweep an interval containing an irrational torus, impossible for a closed line. Thus the axis is preserved even if the on-axis transform is integral. A nontrivial continuous Euclidean motion preserving a compact nonstraight closed curve must be a rotation, and a connected smooth embedded curve so preserved must be a circle. For $S_0=0$ the axis is an ellipse with squared semiaxes differing by $1-m>0$. For $S_0\ne0$ it is nonplanar. Indeed the half turn $\tau\mapsto\tau+2K_c$ negates the first two coordinates and preserves the third, so a plane relation forces both horizontal coefficients to vanish, and the third coordinate varies. Thus there is no continuous Euclidean symmetry of $\mathbf B$ itself anywhere locally on this tube.
+
+## 7. In fact all compact invariant tori inside the real chart
+
+There can be other phase cells visible in the same formula (3) of the Letter. Within the **entire injective chart** $0<R<K,\ |S|<K,\ \tau\bmod 4K_c$ one can classify all compact connected smooth embedded invariant tori of this field, whether or not they surround the specified axis.
+
+First extend the *scalar coordinates* to $0<R<2K$ and $S\in\mathbb R$. Then $(x,y)$ ranges bijectively over the plane. No extended physical embedding is assumed. On a cell
+$$
+ |x-j\pi|<\pi/2,\qquad |y-l\pi|<\pi/2,\qquad j,l\in\mathbb Z,
+$$
+replace $x,y$ by $x-j\pi,y-l\pi$ and choose its center $(R_c,S_c)$ as base point. This changes $T,N,L$ and the covariant field only by the common sign $(-1)^{j+l}$. The label is unchanged. For $0<s<w^2$ the formal torus in this cell is given by the complete contours of §2 on the extended scalar domain. It is compact in that domain and regular since $f,g>0$ there. In the physical chart multiplying $\mathbf B$ by the absolute Jacobian in $(R,S,\tau)$ gives the analytic vector field
+$$
+ \mathcal V=(-2N(\mu-\nu),\ 2T(\ell-\mu),\ -2L(\ell-\nu)).
+$$
+It continues the dynamics through any chart degeneracies on the formal torus, with $\mathcal V^\tau\ne0$ there. Indeed $d\psi(\mathcal V)=0$ by the formulas of §3. The closed meridional and longitudinal period calculation is unchanged. One can use $-dR\wedge dS\wedge d\tau$ as volume form for $\mathcal V$ to obtain exactly the flux two-form of §3 even where $D=0$. Its contraction is closed by the same algebra or analytic continuation. The signs of the two periods change together if the common field sign is negative, preserving irrationality of the slope. Here the longitude is just the section (4) in the shifted phases. The linking interpretation is unnecessary.
+
+In (7) and §5 one now uses the centered phases with shifts $d=-\mathcal F(R_c), e=-\mathcal G(S_c)$, possibly zero or negative. Neither their positivity nor a nonzero derivative $\ell'(R_c)$ was used for the period argument. In particular the same impossibility $x_0^2+d^2=-h^2$ applies to every formal cell. Irrational levels are dense throughout each formal interval $0<s<w^2$.
+
+Now let $T'$ be a compact invariant torus in the injective physical chart, pulled back to that chart.
+
+1. It cannot contain a point with $\psi>w^2$. On the complete orbit through such a point $N^2\ge\psi-w^2>0$ by (3), and $\mathbf B^R=-2N/((\ell-\nu)(\ell-\mu))$ has constant sign and is bounded away from zero by compactness. This contradicts bounded $R$.
+2. If $\psi$ varies on $T'$, its tangential differential is nonzero somewhere. This occurs at $0<\psi<w^2$ and inside a cell by (3). Thus in one cell it meets a formal irrational torus. The entire $\mathcal V$ orbit stays on $T'$ by compactness and tangency, and is dense in the formal torus. Its closure forces that whole torus into $T'$, even if some formal points were originally suspected to lie outside the physical chart. Equal dimension and connectedness force equality, contradicting variation.
+3. The constant value zero gives only the axes by (3). Constant $\psi=w^2$ is also impossible. There must be a point with $\Delta\ne0$ since its zeros in $\tau$ are isolated and no compact embedded torus lies in a single open planar slice. At that $\tau$ the entire intersection has $L^2=\Delta^2>0$, so $\mathbf B^\tau\ne0$. It is a nonempty compact smooth one-manifold. The coordinate $x$ must have an extremum there. A vertical tangent with $dx=0$ requires $N=-L_y=0$, hence $\cos x=0$ and then $\cos y=0$ since $\Delta\ne0$. There $L_x=L_y=0$ but $L_{yy}=-L\ne0$. Differentiating twice along any such regular vertical tangent contradicts constancy of $L$ on the local intersection curve.
+4. At a constant value $0<s<w^2$, the torus stays in one cell and is contained in its regular formal torus. Again it must equal the whole torus. Both phase projections fill $[-\rho,\rho]$ about the shifted center, so the center itself is in the physical chart and the shifted edge distances give $s<s_*$ there.
+
+Thus the only possibilities are the translated copies of the central family up to their respective edges. Conversely these copies are invariant by construction. Section 4 applies to each, including either overall sign of the field, since the center is now interior. Compactness of a regular leaf in the open chart puts a collar there as well, so §6 handles its label in any smooth filling. This gives the exclusion throughout the chart without a requirement that the proposed leaf be in the stated core's tube.

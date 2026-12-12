@@ -1,4 +1,4 @@
-STATUS 17:21 | now: extending to the entire real chart and cross-checking formulas | since last: proof.md complete for central tube including every regular filling and maximality | next: check translated phase cells, audit and finalize
+STATUS 17:24 | now: complete | since last: excluded all compact invariant tori as QS leaves throughout the real chart, Cartesian checks passed, result.md ready | next: independent review
 # X147 working record
 
 - Scope and sources in [BRIEF](BRIEF.md). I read the [Letter v1](https://arxiv.org/pdf/2611.31603#page=2), [vacuum map](../../refs/vacuum_nested_surfaces.tex#L272), S5, X141 §8 and the cited graph facts. Crossing a rational transform needs a separate parallel check under OPEN_QUESTIONS §2. No runs or cluster requests so far.
@@ -11,3 +11,7 @@ STATUS 17:21 | now: extending to the entire real chart and cross-checking formul
 
 - [proof.md](proof.md) §§1–6 now gives the written negative result as a CLAIM, including the boundary argument for all fillings around the stated core, rational resonance and the field-only asymmetry deduction. No dependence on a sign of shear.
 - Further observation. Even when a torus is proposed outside the central tube in the real chart, a compact invariant orbit cannot have ψ>4ab since R is then strictly monotone. For ψ=4ab, a constant-τ slice with Δ nonzero has no smooth closed curve since at its saddles neither tangent is vertical. For ψ<4ab there are translated phase cells. Rescaling the vector field by the metric determinant extends return dynamics to a formal entire contour, even if clipped by the physical chart. The period proof then applies and should force any compact invariant torus to be a complete contour family centered on a lattice axis in the chart.
+
+- Final [result](result.md) and [proof](proof.md) are ready for independent review. §7 establishes the additional full-chart result using a scalar extension of the dynamics. For the critical value 4ab, a vertical tangent in a generic constant-τ slice contradicts the nonzero second y derivative there. No global physical extension is inferred from the scalar calculation.
+- [Cartesian script](cartesian.py) and [output](cartesian.txt) give a numerical check independent of using the simplified metric for field reconstruction, internally checked at 55 digits. All residuals below 3e-54. The E1 and Cartesian runs ended and no cluster requests were needed. Review priorities and scope are in result.md.
+- Workflow note. My initial orientation command included read-only branch and status checks before I had read LANE.md. All subsequent repository operations followed its restriction, using swarm/sw sync for every commit. No edits outside X147.
