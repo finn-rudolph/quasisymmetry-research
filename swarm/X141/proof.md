@@ -414,3 +414,33 @@ $$
 Then $d\psi\wedge d\vartheta_B$ equals the magnetic flux form there. The label $\psi$ is smooth at the core since the circular average of the smooth Cartesian density is smooth and even in radius, and the area integral includes the factor of radius. Extend both variables as line labels. The equality of forms persists everywhere off the axis, since both annihilate $B$ and are preserved by its flow by closedness. Thus $B=\nabla\psi\times\nabla\vartheta_B$. Set $\varphi_B=\chi\pmod{2\pi}$. It increases strictly along each line, with increment $2\pi$ in one turn. The covariant form is $B^\flat=d\varphi_B$, so these are Boozer angles with zero transform. The condition $G=0$ is constancy of $F$ on each line of the chosen leaf. Hence $|B|=b_{\rm leaf}(\vartheta_B)$ there, with nonconstant profile by §7.
 
 The symmetry direction is parallel to $B$. Since the profile varies, $(B\times\nabla\psi)\cdot\nabla F$ is nonzero somewhere on that leaf whereas $G$ vanishes everywhere. No finite two-term coefficient or transverse vector $u$ satisfying $B\times u=\nabla\psi$ and $uF=0$ can work there. No interval of good flux values has been used.
+
+## 9. Optional isolation result for thin tori
+
+**Corollary.** For every sufficiently small fixed $a>0$, the construction can be taken to have precisely one quasisymmetric flux torus in the enlarged solid, even allowing a different choice of nested labels. This statement addresses the particular small examples constructed here. It places no general restriction on the existence of pairs in Question 2.b.
+
+Use the following sign mechanism, related to [S5's small-disk calculation](../../rounds/R21/strategy/strategy.tex). For $n=2$ take the kernel from §3 normalized by $u_0=1$. As $a\to0$, the radial energy bounds give
+$\kappa_m=dm/a+O(a/(m+1))$ uniformly in $m$, since $V_0=O(a^2)$. Consequently $B_m\ge c m/a$ for $m\ge1$, $|H_m|\le C(m+1)$ and $|C_m|\le C a(m+1)$, with $|B_0+C_0|\le C a$. In particular this normalization is available. The forward solve gives $|u_1|\le C a$ and
+$|u_{m+1}|\le C a|u_m|+C a^2|u_{m-1}|$ for $m\ge1$. Thus $|u_m|\le (C_1 a)^m$ with fixed sufficiently large $C_1$. The boundary value of $h_2=u/\sqrt R$ is positive for small $a$, so $h_2>0$ throughout the disk by its equation.
+
+Set $W_2=R\partial_R h_2+4h_2$. Differentiating that equation gives
+
+$$
+ (\partial_{RR}-R^{-1}\partial_R+\partial_{zz}+4/R^2)W_2=24 h_2/R^2>0,
+ \qquad W_2|_{\partial\mathbb D_a}=0 ,
+$$
+
+where $\mathbb D_a$ is the physical meridional disk centered at $(1,0)$. The positive function $1-3((R-1)^2+z^2)$ has strictly negative image under the displayed operator for small $a$. Dividing $W_2$ by that function therefore gives an equation with negative zeroth-order coefficient and positive right hand side. The maximum principle and boundary point lemma imply $W_2<0$ in the interior and $\partial_\nu W_2>0$ everywhere on its boundary.
+
+We need the first variation on the **closed** solid. With $X_\epsilon$ the limiting surface chart and $Y_{X_\epsilon}$ the solid extension of elliptic.md, it is
+
+$$
+ \epsilon^{-1} G_\epsilon\circ Y_{X_\epsilon}
+ \ \longrightarrow\ -2 R^{-4} W_2(R,z)\sin(2t)\qquad\text{in }C^1(M), \tag{20}
+$$
+
+where $R,z$ on the right are the reference chart functions. To verify this, take any sequence tending to zero. By the uniform $O(|\epsilon|)$ strip bound of §7 and Cauchy estimates, a subsequence of $(X_\epsilon-X_0)/\epsilon$ converges in real $C^K$ to a deformation. By the same solid Sobolev estimates as in elliptic.md §2, the map $X\mapsto G_X\circ Y_X$ is differentiable into $C^1(M)$. Its derivative has zero transport term since $G_0=0$ throughout. The Eulerian field derivative in the interior is a harmonic gradient, determined on the common core by §7, hence equals $\nabla h^*$ throughout by unique continuation. Differentiating $G$ as in §2 gives (20) there, and continuity gives the closed-solid assertion. Every subsequential limit is the same.
+
+On the chart section $t=\pi/4$ the limit is positive inside with strictly negative outer radial derivative at $r=1$. The exact $G_\epsilon$ vanishes on $r=1$. Compactness away from that circle and (20) in a boundary layer show there is no other zero on the section for sufficiently small nonzero $\epsilon$. Extend the solid chart a little beyond the boundary using the same radial formula, and shrink the harmonic collar of §8 if needed. The nonzero radial derivative still excludes other zeros just outside. The field has positive $t$ velocity by closeness, so we can choose the slightly larger swept solid of §8 inside this collar together with the original solid. Every resonant torus would meet $t=\pi/4$ only in the original circle. Its entire sweep must then be the original torus.
+
+For completeness, transverse angular symmetry on any regular torus would make the least magnetic time period constant there. In Boozer angles the field is $F$ times a constant vector on the torus up to a surface constant. The constant angle direction preserving the profile commutes with it. When transverse, the two flows together act transitively and the commuting flow preserves the period. But the period on the $\phi=0$ section is $C^1$ close to $2\pi R^2$ on the closed first disk and has no critical points. This follows by solving the field-line equations in $\phi$ and integrating $(B\cdot\nabla\phi)^{-1}$, using the $C^1$ bounds of §7 and the variational equation for the trajectories. By continuity the same submersion property holds on a slightly larger disk. An invariant compact torus cuts this section transversely in closed curves. A constant period on any such curve would give an interior critical point on the disk it bounds, also in the case that the enclosed period is constant. This is the period obstruction of [X72 §5](../X72/lane/result.md). It finishes the isolation claim.
