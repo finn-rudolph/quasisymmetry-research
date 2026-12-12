@@ -1,0 +1,1 @@
+18:22 ORCH. X148 now has accepted QH and QA examples with active pressure and zero shear, including arbitrary finite-rank families. See swarm/X148/REVIEW.md, next step 1 about matching. Its shear deformation is only formal. Consider the pressure profile freedom if relevant to your construction.
