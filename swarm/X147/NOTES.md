@@ -1,5 +1,10 @@
-STATUS 17:09 | now: deriving (3) and (4) in the physical orientation | since last: read brief, rules, Letter and S5 | next: audit single-level and nonconstant-period arguments, check E1
+STATUS 17:15 | now: writing full proof | since last: recovered phases and periods, E1 unit crossing certified, single-leaf and no-constant-q arguments worked out | next: check outer boundary and alternative fillings
 # X147 working record
 
 - Scope and sources in [BRIEF](BRIEF.md). I read the [Letter v1](https://arxiv.org/pdf/2611.31603#page=2), [vacuum map](../../refs/vacuum_nested_surfaces.tex#L272), S5, X141 §8 and the cited graph facts. Crossing a rational transform needs a separate parallel check under OPEN_QUESTIONS §2. No runs or cluster requests so far.
 - Plan to obtain the flux periods from the closed one-form annihilating the field on a leaf, identify the component and framing, and test the E1 normalization against (5). For alternative fillings one needs to control the normal derivative of the label even on an isolated rational torus.
+
+- E1 interval check complete in [e1.md](e1.md), [script](e1.py), [output](e1.txt). Unit crossing between 0.1715 and 0.1725 with H(τ=0)=0. Exact computation, internal. All local runs ended.
+- Derivations to record in proof.md (CLAIM). Curl forces the separated derivatives even for a weight initially depending on R,S,τ once tangency is imposed. In (R,S,τ) set L equal to the Letter's K, T=b1−b2 and N=−b1−b2. The flux form splits as dψ wedged with (−dR/N + dS/T + dτ/L)/λ. Its periods yield (4). Its restriction to S=S0 simplifies the S5 single-leaf test, using only two tangential derivatives.
+- Audit of [hand test](BRIEF_NOTES.md) looks positive. Use a Laurent comparison at +∞ in place of the last Fourier transform. After periodic pieces separate, the shift squares on the two sides have opposite signs. The inverse ODE on the elliptic torus has only two critical values in imaginary part, poles are equilibria.
+- Stronger scope to check. First contact at a focal conic makes the field blow up for ψ*<4ab. At ψ*=4ab a limiting saddle corner at generic τ looks incompatible with continuation as a regular nested leaf. Either would block a smooth nested extension about this core. Separately, the absence of rational intervals should force any Euclidean symmetry of the field to preserve this axis.
