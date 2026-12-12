@@ -117,7 +117,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   (orchestrator's sketch, unchecked): u = (N d_theta + M d_phi)/(MG); the regularity assumption at the axis; M = 0 and
   iota(0) = N/M fall outside (N).
 - After X138's check passes: merge locally, copy X138's 122 modules' build files from `lean_X138` (none imports a module
-  swarm changed since 651af31), `lake build --no-build`, then the local check.
+  swarm changed since 651af31), `lake build --no-build`, then the local check. Then close R20 (`rules/close/`: graph
+  merge and record side by side, the record's referee, corrections; Opus agents, fresh context). The user (11 Dec 21:10):
+  all of this without asking, once X138's check passes. Opening R21 still needs the user's aim.
 - At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
