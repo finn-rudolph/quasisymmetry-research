@@ -1,4 +1,4 @@
-Last updated 2026-12-12 16:42 by the orchestrator
+Last updated 2026-12-12 16:45 by the orchestrator
 
 # Round 21: lanes
 
@@ -91,5 +91,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 16:00, 17,660,363 tokens. ACCEPTED circular rigidity, linear kernels for each n≥2, nonlinear obstruction on a subfamily. Astra xhigh referee 4,573,213 tokens. See `swarm/X142/REVIEW.md`, including corrections to second.md. |
 | X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. ACCEPTED small-radius rigidity in the stated analytic bands and fixed-field accumulation. Astra xhigh referee 4,591,694 tokens. See `swarm/X143/REVIEW.md`. |
 | X144 | Non-resonant or quasi-helical QS torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 16:37, 4 h | RUNNING. Seek a filled force-free example around a nonplanar axis. Astra xhigh referee queued. See `swarm/X144/BRIEF.md`. |
-| X145 | S5-6 Explicit pressure and López families | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 16:42, 4 h | RUNNING. Test isolated levels and alternative vacuum foliations. See `swarm/X145/BRIEF.md`. |
-| X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:42, 4 h | RUNNING. Test both geometries including closed lines and alternative fillings. See `swarm/X146/BRIEF.md`. |
+| X145 | S5-6 Explicit pressure and López families | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 16:44:59, 4 h | RUNNING. Test isolated levels and alternative vacuum foliations. Astra xhigh referee queued. See `swarm/X145/BRIEF.md`. |
+| X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:45:02, 4 h | RUNNING. Test both geometries including closed lines and alternative fillings. Astra xhigh referee queued. See `swarm/X146/BRIEF.md`. |

@@ -26,8 +26,11 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   15:09:59 EST, 4 h plus 15 min grace. Auditing its CLAIM on vacuum shells and accumulation including rank one.
   Its fresh Astra xhigh referee is already queued via `swarm/ORCH/codex_referee.sh`. Do not launch a duplicate.
 - **X144 running** in the main checkout, Astra xhigh on cores 4-7, 3 GB, cluster available. Started 12 Dec
-  16:37:12 EST for 4 h. The user wants non-resonant or quasi-helical Question 2. First-order force-free
-  candidate with physical (1,5) and transform 6, exact extension open. Fresh referee queued.
+  16:37:12 EST for 4 h. The user wants non-resonant or quasi-helical Question 2. Exploring a two-strand
+  cable for resonant QH and a transverse construction. Fresh referee queued.
+- **X145 and X146 running** in the main checkout, 4 h from 12 Dec 16:45 EST, Astra xhigh with cluster access.
+  X145 on 8-11, 2 GB, S5-6 (pressure and López). X146 on 12-15, 1 GB, S5-7 (Jacobi vacuum). Both fresh
+  referees are queued. After reviews free their cores, take S5-8, S5-9 and S5-10 in order as slots open.
 - **X141–X143 reviewed**, see R21 LANES for usage and next-lane candidates. At the close preserve the exact
   hypotheses and referee corrections. X141 answers Question 2 in angular form (resonant, finite C fails) with
   isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
@@ -112,4 +115,4 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X147 (X145 and X146 briefs ready), S6 (strategy agents), Q5 (checking agents).
+- Next free IDs: X147, S6 (strategy agents), Q5 (checking agents).
