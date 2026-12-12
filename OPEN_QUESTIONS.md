@@ -1,5 +1,7 @@
 # Open questions on exact quasisymmetry
 
+If you have an idea about any of these questions, please share it even if your current task is unrelated.
+
 ## Notation
 
 Let $U\subset\mathbb R^3$ be a solid-torus neighborhood of a closed magnetic axis $\Gamma$. A smooth scalar-pressure MHD equilibrium $(\mathbf B,p)$ on $U$ satisfies
@@ -37,3 +39,59 @@ If Question 2 has a positive answer, can one such equilibrium have $0<s_1<s_2<s_
 ### 2.b. Can several nested surfaces be exactly quasisymmetric?
 
 If Question 2 has a positive answer and 2.a has a negative answer, can the **same equilibrium** be exactly quasisymmetric on two distinct nested tori $S_{s_1}$ and $S_{s_2}$, with $0<s_1<s_2<s_*$? The intervening surfaces need only satisfy the equilibrium assumptions. One can ask this first allowing each torus its own helicity, and then with the additional requirement that the two helicities agree.
+
+## 3. How large is the space of equilibria without imposing quasisymmetry?
+
+Is the space of non-axisymmetric $C^1$ equilibria with nested flux tori locally finite- or infinite-dimensional? If the outer torus can move, vacuum fields already give arbitrarily many parameters. What if we require **nonconstant pressure**? What if we fix the outer torus?
+
+[Landreman](refs/analytic_3d_equilibrium.tex) gave two analytic families with nonconstant pressure in September 2026. A promising place to look for more parameters is the deformation of the magnetic axis in [Enciso, Peñafiel-Tomás and Peralta-Salas, §§6–7](https://arxiv.org/pdf/2611.21574#page=24).
+
+Force balance is quadratic in $\mathbf B$, so the solutions do not form a vector space. In 3 and 3.a, count $(\mathbf B,p)$ up to rigid motions and pressure shifts. Allow the axis and outer torus to move unless specified. Flux labels and coordinate choices do not count. Ask for the local manifold dimension where it exists. More generally, can smooth families of exact solutions through **one equilibrium** have arbitrarily many independent parameters?
+
+<details>
+<summary>Why allowing vacuum and a moving boundary already gives arbitrarily many parameters</summary>
+
+In cylindrical coordinates near the circle $r=1$, $z=0$, take
+
+$$
+\mathbf B=\nabla\left(\phi+z\sum_{n=1}^k a_n r^n\sin(n\phi)\right).
+$$
+
+The potential is harmonic and its gradient is single-valued. For sufficiently small coefficients, $\phi$ increases along field lines. Reflection across $y=0$ reverses the field, so the second half-turn undoes the first in $(r,z)$. Sweep a small disk in $\phi=0$ along the field. Its center traces a closed axis and concentric circles trace nested flux tori.
+
+Fix a small $a_1\ne0$. Any continuous rotational symmetry would have to preserve the singular line $r=0$ by analytic continuation, and the angular dependence rules this out. Varying $a_2,\ldots,a_k$ gives independent field variations through the same base field for every $k$. Rigid motions remove at most six parameters.
+
+</details>
+
+### 3.a. How much freedom remains if one surface is quasisymmetric?
+
+If Question 2 has a positive answer, is the space of those smooth equilibria locally finite- or infinite-dimensional? Allow the quasisymmetric torus to move with the equilibrium and fix its helicity $(M,N)$. Count each equilibrium once, even if several surfaces qualify.
+
+## 4. What structure does the space of quasisymmetric solutions carry?
+
+Are there natural algebraic operations that produce new quasisymmetric equilibria from known ones? Allow tubes about a straight line or a helix as well as a closed axis. Given two pairs $(\mathbf B,\mathbf u)$ and $(\mathbf B',\mathbf u')$ on a common region, when can we combine their symmetry fields to obtain one for $\mathbf B+\mathbf B'$?
+
+On open tubes one can ask for $\nabla\cdot\mathbf u=0$, $\mathbf B\times\mathbf u=\nabla\psi$, $\mathbf u\cdot\nabla B=0$ and $\mathbf B\cdot\mathbf u=C(\psi)$. On tori we still require the [Boozer form](PROBLEM_STATEMENT.md#goal), especially when all field lines close.
+
+Force balance for the sum requires $\mathbf J\times\mathbf B'+\mathbf J'\times\mathbf B$ to be a gradient. If both fields share $\mathbf u$, it preserves the strength of their sum exactly when $\mathbf u\cdot\nabla(\mathbf B\cdot\mathbf B')=0$. What compatibility conditions suffice when the symmetry directions differ?
+
+<details>
+<summary>Why there is no general addition rule, even in vacuum</summary>
+
+On a straight tube with $z$ periodic modulo $2\pi$, let $h(r)=I_3(r)=r^3/48+O(r^5)$ be the modified Bessel function of the first kind. The two vacuum fields
+
+$$
+\mathbf B_\pm=\nabla\bigl(z+h(r)\sin(z\pm3\theta)\bigr)
+$$
+
+have screw symmetries $\mathbf u_\pm=\pm\partial_z-\tfrac13\partial_\theta$. They satisfy $\mathbf B_\pm\cdot\mathbf u_\pm=\pm1$ and $\mathbf B_\pm\times\mathbf u_\pm=\nabla\psi_\pm$ with $\psi_\pm=r^2/6+rh'(r)\cos(z\pm3\theta)/3$. The leading quadratic term gives nested tubes near the axis, and the field strength varies on each.
+
+Their mean $\mathbf b=\nabla(z+h(r)\cos(3\theta)\sin z)$ has nested tubes too, by reflection across $z=0$ as in Question 3. Set $F=|\mathbf b|^2$, $G=\mathbf b\cdot\nabla F$, $H=\mathbf b\cdot\nabla G$. A symmetry field commutes with $\mathbf b$ and preserves $F$, so it must annihilate all three functions. But along $z=0$, $\theta=\pi/6$,
+
+$$
+dF=-6h\,d\theta,\qquad dG=36(h/r)^2\,dz,\qquad H=36(h/r)^2.
+$$
+
+Since $\partial_r H\ne0$ for small $r>0$, the three differentials are independent. Thus even [weak quasisymmetry](swarm/L4/lemma1_test_structure.md) fails for the mean and hence for the sum.
+
+</details>
