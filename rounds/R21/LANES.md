@@ -1,4 +1,4 @@
-Last updated 2026-12-12 17:10 by the orchestrator
+Last updated 2026-12-12 17:11 by the orchestrator
 
 # Round 21: lanes
 
@@ -26,6 +26,12 @@ revised brief (686,563 additional tokens). See `swarm/X143/BRIEF_REVIEW.md` and 
 ## Next lanes
 
 Remove a candidate when launched or dropped. Keep its source until then (`rules/ORCH.md`, A lane's life).
+
+### User priorities
+
+- X144-a. Keep genuine QH and non-resonance, with nonzero magnetic shear at the selected torus,
+  $d\iota/d\psi\ne0$ in a regular flux coordinate [user, 12 Dec]. X144 has this request in its inbox.
+  Start a follow-up if needed. Its first constructions have constant transform.
 
 ### Authorized for this strategy pass
 

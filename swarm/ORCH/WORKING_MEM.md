@@ -28,7 +28,9 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 - **X144 running** in the main checkout, Astra xhigh on cores 4-7, 3 GB, cluster available. Started 12 Dec
   16:37:12 EST for 4 h. The user prioritizes non-resonant AND quasi-helical Question 2 with full nesting
   (12 Dec). CLAIM for both in `transverse.md`, (1,2m) at transform m for large integers m. Separate resonant
-  QH CLAIM (1,3) at transform 3. Fresh referee queued. Prioritize a follow-up if the combined goal needs it.
+  QH CLAIM (1,3) at transform 3. Both have zero shear. User's next goal sent to the lane at 17:11 and
+  listed in LANES as X144-a. Keep transverse QH and require nonzero transform derivative at the selected
+  torus. Follow up if needed. Fresh referee queued.
 - **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
   The broader rational normal-map argument is a separate CLAIM.
 - **X147 running** on S5-8 from 17:09:31 EST for 4 h, Astra xhigh, 8-11, 2 GB, cluster. Published
@@ -106,7 +108,7 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
 - New lanes need the user's go. R21 has it for X140–X147, remaining viable S5 items and the combined
-  non-resonant QH target if still open and capacity permits.
+  non-resonant QH target including a shear follow-up if still open and capacity permits.
   Freezes and reopening frozen rows need the user's go.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
   about 8 GB go to the cluster.
