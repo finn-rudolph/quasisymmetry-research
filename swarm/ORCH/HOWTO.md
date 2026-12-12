@@ -44,8 +44,18 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   pattern, e.g. `A1`) and write `swarm/.state/<ID>.cores`; IDs like `T1R` are refused by `swarm/sw run`. A Codex
   agent outside codex_lane.sh: `codex exec -C <repo> -c sandbox_mode=\"workspace-write\" -c model_reasoning_effort=...
   -c model=\"gpt-6.3-astra\" --json -o swarm/.state/<ID>.last.md "<prompt>"` as a background task (as in codex_lane.sh).
-- **Referee:** Agent tool, opus. Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
+- **Referee:** fresh Astra xhigh (user, 12 Dec). Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
+  For a main-checkout research lane launched by `codex_lane.sh` with its PID saved in `swarm/.state/<ID>.pid`,
+  queue a single fresh review on the same core block, with a 3 GB cap:
+  `setsid nohup swarm/ORCH/codex_referee.sh <ID> </dev/null >/dev/null 2>&1 &`.
+  It waits up to six hours for the launcher's exit and a nonempty result, including across a pause. Check
+  `swarm/.state/codex_referee_<ID>.log` and the PID in `.pid`. A missing result after a normal exit needs
+  attention. An existing review or a nonempty referee event log prevents a second run. For a continuation,
+  preserve the prior review and logs under numbered names before queuing a fresh review.
+  Referee output uses the same prefix with `.err`, `.last.md` and `.jsonl`. Read the thread id from its
+  `thread.started` event and use the last `total_token_usage` of that session for LANES. The cluster watcher
+  sees the referee's exit. Read the verdict and check the files before committing.
 
 ### Agents on API credits
 

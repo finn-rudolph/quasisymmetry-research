@@ -1,4 +1,4 @@
-Last updated 2026-12-12 15:19 by the orchestrator
+Last updated 2026-12-12 16:03 by the orchestrator
 
 # Round 21: lanes
 
@@ -67,7 +67,7 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Continue the normalized witness to the axis, including integer transform. See `swarm/X140/BRIEF.md`. |
-| X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Move the Neumann boundary, establish analytic existence and test the field alone. See `swarm/X141/BRIEF.md`. |
-| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Common linear kernel for noncircular nested pairs (CLAIM, 0208448). See `swarm/X142/nested.md`. |
-| X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | RUNNING. Test paired even modes on a moving pressure surface with both phase equations. See `swarm/X143/BRIEF.md`. |
+| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Investigating rank one. Astra xhigh referee queued on completion. See `swarm/X140/NOTES.md`. |
+| X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 15:32, 6,092,530 tokens. CLAIM analytic resonant example near every round torus. `swarm/X141/result.md` (69bb6f1). Astra xhigh referee started 16:02:59. |
+| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 16:00, 17,660,363 tokens. CLAIM kernels for every n≥2, obstruction on a subfamily, circular rigidity. `swarm/X142/result.md` (45bcc01). Astra xhigh referee started 16:02:59. |
+| X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. CLAIM small-radius rigidity for bounded analytic data in sectors −4 to 4. `swarm/X143/result.md` (df48744). Astra xhigh referee started 16:02:59. |
