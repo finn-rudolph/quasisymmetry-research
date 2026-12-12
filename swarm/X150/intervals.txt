@@ -1,0 +1,8 @@
+2E signs at U=8,18 [-0.155514 +/- 6.14e-8] [0.0796311 +/- 4.25e-8]
+wave potential and j=0 barrier boxes 8369
+40 42 top energy bound [0.0131490 +/- 3.35e-8] boxes 18971
+42 46 top energy bound [0.0326686 +/- 4.80e-8] boxes 18086
+46 52 top energy bound [0.0433482 +/- 2.45e-8] boxes 13370
+52 65 top energy bound [0.0495893 +/- 3.74e-8] boxes 10154
+65 100 top energy bound [0.0519298 +/- 2.39e-8] boxes 7960
+PASS
