@@ -1,7 +1,8 @@
 #!/bin/bash
 # Delete files and directories on the cluster (orchestrator only; when: rules/CLUSTER.md, Storage). Usage:
 #   swarm/ORCH/cluster_rm.sh [--dry-run] [--inside-job-dir] <path> [...]
-#   swarm/ORCH/cluster_rm.sh [--dry-run] --worktree <mhd_name> [...]      git worktree remove (a pinned worktree)
+#   swarm/ORCH/cluster_rm.sh [--dry-run] --worktree <mhd_name|lean_name> [...]  git worktree remove (a pinned worktree,
+#   or a lane's Lean worktree lean_<ID>; added 11 Dec with the user's go)
 # <path>: relative to ~/orcd/scratch/orch (e.g. out/M83/RECON72/scr_Bn, mhd/swarm/X38/work/plane_campaign), or
 # pool/<path> for ~/orcd/pool/orch/<path>; globs (quoted) are expanded on the cluster.
 # Refused (exit 64; if one argument is refused, nothing is deleted):
@@ -90,7 +91,7 @@ check_path() {
 }
 check_worktree() {
   local n=$1 x r rp id
-  [[ $n =~ ^mhd_[A-Za-z0-9_]+$ ]] || { echo "refused: worktree name $n (mhd_<name>)"; return 1; }
+  [[ $n =~ ^(mhd|lean)_[A-Za-z0-9_]+$ ]] || { echo "refused: worktree name $n (mhd_<name> or lean_<name>)"; return 1; }
   x=$S/$n
   git -C "$S/mhd" worktree list --porcelain | sed -n 's/^worktree //p' | while read -r w; do readlink -f "$w"; done |
     grep -qx "$x" || { echo "refused: $n is not a worktree of $(show "$S/mhd")"; return 1; }

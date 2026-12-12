@@ -122,7 +122,8 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
 - Cluster: 32663958 (X138/check, `lean/check.sh` at 637b618 in `lean_X138`, 300 GB, 4 h). Caches left: `lean_X134f` (base),
   `lean_X138` (X103, X123, X124, X131, X133 deleted 19:25). The file-count quota filled again at 19:20 (a parallel copy
   `lean_X138c`, abandoned): about 20 emptied `lean_*` worktrees with whole checkouts (36,500 files each) take most of it;
-  asked the user (11 Dec 19:30) whether they may go. Preemption: 32663958 restarted twice; `mit_normal` queue to 24 Dec. X138/collision 32648063: the 38 comparisons through the kernel at 36b66af, aggregate
+  the user (11 Dec 19:30): yes; all 22 removed at 19:40 (cluster_rm.sh --worktree now takes lean_<ID>). Left: lean_X134f, lean_X138,
+  mhd, mhd_m85a, mhd_m85c. Make lane cluster worktrees lean-only (sparse) and remove them at the lane's merge. Preemption: 32663958 restarted twice; `mit_normal` queue to 24 Dec. X138/collision 32648063: the 38 comparisons through the kernel at 36b66af, aggregate
   failed (line 20:55); its six numerical modules import modules X138 changed since, so the final cluster `lean/check.sh`
   rebuilds them (about 2 h; DividedG123 6303 s; job peak 164 GB: ask about 250 GB). X138/branch2 32658500 PASS, copied. Done: 32643526 (X138/branch PASS, 18 modules
   copied into X138's build), 32647930 (X139/cubic FAIL, the lane's own error; X139 merged; `lean_X139` cache deleted). X135 merged 5f16d91 with its cluster modules. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
@@ -144,9 +145,7 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   cluster worktrees with a build cache; delete merged lanes' caches (cluster_rm.sh <worktree>/lean/.lake/build). Caches
   kept: `lean_X134f` (the full build at b4dd6b8: the base for the next lanes' cluster checks), lean_X103, X123, X124,
   X131, X133 (their cluster-built modules are in swarm's build; a copy of some in the scratchpad: `hier_art`,
-  `frenet_art`, `germpole_art`, `mwg_art`; swarm's build now also holds X134f's whole QS build). Emptied worktrees
-  `lean_X134`, `b`-`e`, `lean_X124b`, `lean_X118`, `lean_X106`: cluster_rm.sh refuses `--worktree` for `lean_*` names
-  (it expects `mhd_<name>`); the user (11 Dec): leave them in place. Cluster repo `.git/gc.log` blocks auto-gc (`bad object
+  `frenet_art`, `germpole_art`, `mwg_art`; swarm's build now also holds X134f's whole QS build). Emptied `lean_*` worktrees: removed 11 Dec 19:40 with the user's go (see below). Cluster repo `.git/gc.log` blocks auto-gc (`bad object
   worktrees/lean_X134b/HEAD`). `LEAN_NUM_THREADS` bounds how many modules lake builds side by side: never 1 for a
   build of many modules. check.py fixed (ea32b8d): the axioms file gets the module names as one string. check.py passed a register that
   still held merge-conflict markers (X136's merge): a check for them would help.
