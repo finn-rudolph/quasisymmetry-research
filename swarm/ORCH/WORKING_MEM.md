@@ -121,19 +121,17 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   `rules/close/` (graph merge, record, the record's referee, corrections applied); R20's files frozen. R21 is not open:
   it needs the user's aim (`swarm/ORCH/open_round.sh`). The user (12 Dec): Lean proofs need not be graded evidence
   in the graph (QS.N stays a note on a221f893).
-- Comparator (the user, 12 Dec: on the cluster, on a copy without the three sorry lemmas, no sorry and only the
-  standard axioms in what it gets; the challenge as a separate export). `swarm/ORCH/final_tree.sh <commit> <dir>`
-  makes <dir>/lean (no sorry lemmas, comparator.json) and <dir>/challenge; `swarm/ORCH/final/run.sh <dir> <kernel>`
-  builds and exports the challenge, runs check.sh, then `lake comparator --challenge-from-export` with one extra
-  kernel (the comparator runs kernels one after another, Lean's default last: one job per kernel in parallel).
-  Cluster: bwrap 0.4.0 (no --clearenv) and /home a link on compute nodes: COMPARATOR_BWRAP=final/bwrap_noclearenv.sh.
-  Trees in the cluster's home (`~/lean/final_dc8f180/`, k_<kernel>/ per job; packages hard-linked from
-  mathlib_base: the sandbox hides home, so they must be real files in the project); cluster_rm.sh cannot delete
-  there (the user's go needed). Exports: TMPDIR in scratch `final_tmp/<kernel>`. Local copy (check PASS, 0 sorry,
-  only the 3 axioms): `~/Code/mhd_final_ec3d60b/`. Local default-kernel replay ran > 45 min (killed at 1 h, 2.4 GB at
-  8 min). Fast nodes only (the user's ORCD page, gitignored): exclude list `~/lean/final_dc8f180/exclude.txt`.
-  Jobs (12 Dec, 2 days, 8 cores, out `out/ORCH/final/slurm-<job>-<kernel>.out`): lean4lean 32788858 (300G),
-  leanchecker-paranoid 32788860, nanoda 32788861, con-leche 32788862 (200G); con-ron when its copy is made.
+- Comparator (the user, 12 Dec): one `lake comparator --paranoid` job, 48 h, on the cluster: 32790516 (8 cores,
+  300G, fast nodes only: exclude list `~/lean/final_dc8f180/exclude.txt` from the user's ORCD page, gitignored; out
+  `out/ORCH/final/slurm-32790516-paranoid.out`, full log `~/lean/final_dc8f180/comparator.txt`). Tree:
+  `swarm/ORCH/final_tree.sh` (lean/ without the three sorry lemmas, comparator.json, the challenge as
+  QS/Challenge.lean: standard layout; the user dropped the no-sorry rule once the comparator's axiom check covers
+  it); `swarm/ORCH/final/run.sh <dir>`. The six kernels run one after another. Cluster: bwrap 0.4.0 (no --clearenv)
+  and /home a link on compute nodes: COMPARATOR_BWRAP=final/bwrap_noclearenv.sh; exports in TMPDIR scratch
+  `final_tmp/paranoid`. Trees in the cluster's home `~/lean/final_dc8f180/` (packages hard-linked from mathlib_base;
+  the sandbox hides home); k_<kernel>/ copies and challenge/, sbtest/ there are unused (cancelled per-kernel jobs
+  32788858-62: their check.sh PASS on the cluster, 0 sorry); cluster_rm.sh cannot delete in home (the user's go).
+  Local copy: `~/Code/mhd_final_ec3d60b/`. Local default-kernel replay > 45 min (killed at 1 h, 2.4 GB at 8 min).
 - For the next graph merge (R20's record referee): M158's entry in 58f63063 lacks "delta" in its `covers`.
 - Cluster (11 Dec 23:00): no job queued. Left: `lean_X134f` (the base build cache), `mhd`, `mhd_m85a`, `mhd_m85c`;
   `lean_X138`, `lean_X138c` removed at X138's merge. Lane cluster worktrees: lean-only (sparse), traces unshared
