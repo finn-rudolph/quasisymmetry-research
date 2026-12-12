@@ -85,31 +85,14 @@ order locally and a nonzero leading vector tangent to the curve. The
 pole set is closed relative to the open disk, and the analytic extensions
 are unique by density.
 
-Let $C$ be any transverse selected circle, with
-$f_t+\lambda f_\theta=0$ for its nonzero constant $\lambda$.
-At each point of $C$ one can choose $t_*$ with $f_\theta\ne0$, because
-the nonconstant angular profile is translated through **all** angles
-in potential time. Therefore a pole curve could only meet $C$ transversely.
-
-On the regular part of $C$ we claim $V=\lambda\partial_\theta$ everywhere.
-If for some time $W(a,t)\ne0$, this follows from
-$X=W(\partial_t+V)$, proved from (58) as in the continuation proof,
-and the two annihilations for the selected leaf. This covers even points
-where the initial denominator is zero if $V$ extends there. It remains
-to check an open subarc where $W(a,t)=0$ for **all** times, since all
-other points follow by continuity.
-
-On such an arc $V$ must be tangent to $C$. In fact the local $V$-flow
-$\varphi_s$ gives $f(\varphi_s a,t)=f(a,t-s)$ and the same shift for
-$G=f f_t$. Thus it preserves the locus of simultaneous vanishing of
-$W(\cdot,t)$ for all $t$, since this is the vanishing of
-$d_D f\wedge d_D G$ for all $t$. Transversality anywhere on the arc
-would sweep an open set in this locus, contrary to $W_0\not\equiv0$.
-Tangency and $f_\theta\ne0$ at some time give the claimed value of $V$.
-This completes the claim. Now a putative pole transverse to $C$ would
-have unbounded values along $C$ approaching it, by (59). This contradicts
-the claim on the adjacent regular portions. Hence the quotient is analytic
-on a neighbourhood of $C$.
+Let $C$ be any transverse selected circle. At **every** $a\in C$ some
+time $t_*$ gives $W(a,t_*)\ne0$ by the one-line Hopf argument of
+[continuation.md §2](continuation.md). Wherever $W_0\ne0$ we have
+$X=W(\partial_t+V)$ for all times by (2). Consequently the disk part
+of $X(\cdot,t_*)/W(\cdot,t_*)$ gives an analytic extension of $V$
+near $a$, agreeing with $\lambda\partial_\theta$ on $C$ by the two
+annihilations there. The extensions agree by density, giving an analytic
+field on a neighbourhood of $C$. This part does not even need (5).
 
 ## 3. No closed pole inside
 

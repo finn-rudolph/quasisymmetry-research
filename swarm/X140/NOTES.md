@@ -1,4 +1,4 @@
-STATUS 17:21 | now: rechecking the proof boundaries | since last: CLAIM trapped-orbit isolation, all 23 exact checks replayed | next: review optional pole and dimension arguments
+STATUS 17:32 | now: testing residual core regularity | since last: CLAIM one transverse QS torus with ambient T=0 forces P order 1–3 and allows arbitrarily many by relabelling | next: sharp action criterion and final checks
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -270,3 +270,31 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   No new numerical or cluster runs or pending processes.
 - No S5 failure. Next scrutinize the optional proofs for hidden exclusions,
   and examine whether the periodic-core criterion admits simpler tests.
+
+## 17:32
+
+- CLAIM in individual.md. Even one transverse QS torus with ambient
+  triple product T=0 forces periodic return of order at most three on
+  the whole vacuum solid, plus a local analytic weak symmetry at a
+  centre. For q>1 this centre is the prescribed axis. If there is a
+  smooth filling, the same field would admit any finite number of QS
+  tori with one helicity by changing the label inside a thin collar.
+  No existence assertion. Infinitely many disjoint selected tori in a
+  compact vacuum solid force T=0 even with no coherent choice of labels
+  or extension of the foliation. This still needs the field across the
+  compact solid.
+- Key observation in continuation.md §2, solid.md §2. Every transverse
+  orbit sees the maximum, so W is nonzero at some time on that orbit.
+  Hence an analytic quotient always extends near a selected circle.
+  Then (62) identifies a time map of its flow with a power of P on a
+  collar. Averaging the area over this time gives an invariant area for
+  both, hence a new regular annulus and actual divergence zero unless
+  P has finite order. In the periodic case, modes at isolated zeros all
+  have the same fundamental frequency by complex divisors. Stokes (63)
+  and the index of a finite disk action force a centre at the fixed point
+  for q>1. A rank-one centre here may have folds, so the sign argument
+  of flat.md §3 does not automatically extend to that case.
+- Reviewed constant_energy.md through angle.md again including the
+  residue arguments, lower derivative weights, multiple roots and
+  tied powers. No S5 failure or outstanding run. Next: finite regularity
+  restrictions on any residual purely flat filling and final review map.

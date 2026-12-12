@@ -158,15 +158,16 @@ $$
  X=\nabla F\times\nabla G,\qquad W=B\cdot X.
 $$
 On any transverse selected torus, $X=Wu_s$ pointwise, by the two annihilations and
-$B\cdot u_s=1$, including where $X=0$. Also $W$ is nonzero somewhere on that torus.
-To see this, let $p$ maximize $F$ there. On the enclosed solid, $\Delta F=2|DB|^2\ge0$.
-The strong maximum principle and Hopf boundary lemma give positive outward derivative
-at every such $p$ since $F$ is nonconstant. If $W$ vanished on the entire torus,
-$X=0$ there and, near each maximizer on it, $dG=\ell\,dF$ as ambient covectors for a
-smooth $\ell$, since $dF\ne0$. Along the $B$-line on the torus, $B(G)=\ell G$ with
-initial $G=0$. Thus $F$ remains maximal there locally, and also under $u_s$. These
-two directions span the torus, so its maximum set is open as well as closed, a
-contradiction. This is a one-leaf version of the maximum argument of X10.
+$B\cdot u_s=1$, including where $X=0$. In fact $W$ is nonzero somewhere on
+**each magnetic line** of that torus. Every such line sees the whole nonconstant
+profile in potential time, hence attains a torus maximum $p$ of $F$. On the enclosed
+solid, $\Delta F=2|DB|^2\ge0$. The strong maximum principle and Hopf boundary
+lemma give positive outward derivative at $p$. If $W$ vanished along the line,
+$X=0$ there and, near $p$ on it, $dG=\ell\,dF$ as ambient covectors for a smooth
+$\ell$, since $dF\ne0$. Along the line $B(G)=\ell G$ with initial $G=0$.
+Thus $F$ remains maximal locally and hence on the entire line by analyticity in
+time. This contradicts the nonconstant profile. This is a one-line version
+of the maximum argument of X10.
 
 Choose the section origin in potential time through one point with $W\ne0$.
 For $X$ expressed on the cover, its $t$ component is $W$. Denote its disk component
