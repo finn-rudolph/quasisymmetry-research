@@ -54,7 +54,7 @@ Let $r$ tend to infinity for family 1, to zero for families 2 and 3. Then $a$ te
 
 ## 2. Stretched integer-transform equilibria
 
-In [Landreman §2](../../refs/analytic_3d_equilibrium.tex#L227) and [Issan et al. §2](../../refs/equilibria_without_stellarator_symmetry.tex#L146), take $0<\epsilon<1$, $-1<\tau_0<1$ with Landreman given by $\tau_0=0$. Set $\Omega=\sqrt{1-\tau_0^2}$, $\gamma=\arcsin\tau_0$, $z_c=-\tau_0/(2\Omega^2)$. The chart has $u^2+v^2<1/4$, $\mathbf B=\Omega\partial_\zeta$, $x,y$ of pure frequency one in $\zeta$ and
+In [Landreman §2](../../refs/analytic_3d_equilibrium.tex#L227) and [Issan et al. §2](../../refs/equilibria_without_stellarator_symmetry.tex#L146), take $0<\epsilon<1$, $-1<\tau_0<1$ with Landreman given by $\tau_0=0$. Set $\Omega=\sqrt{1-\tau_0^2}$, $\gamma=\arcsin\tau_0$, $z_c=-\tau_0/(2\Omega^2)$. The chart has $u^2+v^2<1/4$, $p=p_a-2\psi/\Omega^2$, $\mathbf B=\Omega\partial_\zeta$, $x,y$ of pure frequency one in $\zeta$ and
 $$
  z=z_c+\Omega^{-2}\left[v\cos(2\zeta+\gamma)-u\sin(2\zeta+\gamma)\right].
 $$
@@ -132,7 +132,12 @@ $$
  =\frac{\operatorname{Re}(e^{i\tau}\sin\Xi)}{2D}=\frac{T}{2D},
  \qquad \mathbf B\chi=L .
 $$
-The latter follows from $\mathbf B Y=-X L$, tangency and continuity at $X=0$. Thus on this torus
+For a direct check of tangency and the latter formula put $Z=e^{i\tau}\cos\Xi$ and $W=e^{i\tau}\sin\Xi$. Then $\mathbf B\tau=-X$. From $K^2=\bar\omega^2+\epsilon$ and $\mathbf B\omega=iW/(2K)$ we get
+$$
+ \mathbf B\Xi=\tfrac i2(W-|\omega|^2\bar W/D),\qquad
+ \mathbf B Z=-i X Z-\tfrac i2 W^2+\tfrac{i|\omega|^2}{2D}|W|^2.
+$$
+Taking the real part gives $\mathbf B X=\tfrac12\operatorname{Im}(Z^2+W^2)=Y L$. Together with $\mathbf B Y=-X L$ this gives $\mathbf B s=0$ and $\mathbf B\chi=L$ everywhere at $k>0$. Thus on this torus
 $$
                        G=L F_\chi+\frac{T}{2D}F_\zeta .          \tag{3}
 $$

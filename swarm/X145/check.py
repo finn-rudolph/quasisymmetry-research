@@ -39,6 +39,41 @@ def closed_pressure():
     print("Stretched equilibria: fourth power and modulus derivative OK")
 
 
+def confocal():
+    # a,b are semiaxes. C,S are cos zeta,sin zeta. All coefficient symbols real.
+    a, b, C, S = sp.symbols("a b C S", real=True)
+    omega, K = a*C + I*b*S, b*C - I*a*S
+    eps, sig, h = b**2-a**2, a*b, b**2+a**2
+    D = (h+eps*(C**2-S**2))/2
+    es = (b*C+I*a*S)/h
+    et = -a*S+I*b*C
+    check(K**2-omega.conjugate()**2-eps, (C, S))
+    check(omega*K-sig-I*eps*S*C, (C, S))
+    check(K*K.conjugate()-D, (C, S))
+    check(et-I*K.conjugate())
+    check(es.conjugate()*et-I*D/h, (C, S))
+    # p,q are cos xi,sin xi. A,B are cosh nu,sinh nu.
+    p, q, A, B, L, Y = sp.symbols("p q A B L Y", real=True)
+    Z = -(L+I*Y)*(q*A+I*p*B)
+    W = (L+I*Y)*(p*A-I*q*B)
+
+    def trig(expr):
+        for x, val in [(L, 1-Y**2), (A, 1+B**2), (p, 1-q**2)]:
+            expr = sp.rem(sp.expand(expr), x**2-val, x)
+        check(expr)
+
+    X, T = sp.re(Z), sp.re(W)
+    trig(X+q*A*L-p*B*Y)
+    trig(X**2+Y**2-q**2-(p*A*Y-q*B*L)**2)
+    trig(X**2+Y**2+T**2-A**2)
+    trig(W*W.conjugate()-p**2-B**2)
+    dot_omega = I*W/(2*K)
+    dot_Xi = dot_omega*K+omega*omega.conjugate()*dot_omega.conjugate()/K
+    check(dot_Xi-I*(W-omega*omega.conjugate()*W.conjugate()/(K*K.conjugate()))/2)
+    trig(sp.re(-I*X*Z-I*W**2/2)-Y*L)
+    print("Confocal geometry, domain bound, field strength and tangency OK")
+
+
 def shear(sign):
     # Local displacements u=chi-chi*, w=zeta-zeta*, v=sigma-sigma*.
     # C=eps cos(2 zeta*), S=eps sin(2 zeta*), nu*=0 mod 2 pi i.
@@ -90,6 +125,20 @@ def shear(sign):
 
 
 def vacuum():
+    # The root direction written in the moving frame, w=exp(i t).
+    w, rho, x, y, h = sp.symbols("w rho x y h")
+    z = rho*w
+    N = sp.Matrix([1-z**2, I*(1+z**2), 2*z])
+    er = sp.Matrix([(w+1/w)/2, (w-1/w)/(2*I), 0])
+    et = sp.Matrix([-er[1], er[0], 0])
+    ez = sp.Matrix([0, 0, 1])
+    check(N.dot(N))
+    check(N.dot(er) - w*(1-rho**2))
+    check(N.dot(et) - I*w*(1+rho**2))
+    check(N.dot(ez) - 2*z)
+    check(N.dot(sp.Matrix([x, y, h])) - (x+I*y+2*h*z-(x-I*y)*z**2))
+    print("Vacuum: null vector, moving frame and translation OK")
+
     # Use R=rho^m and P=rho^j. m=1 is the Lopez class.
     R, P, j, m, c, f = sp.symbols("R P j m c f")
     a = (1-R**2)/(1+R**2)
@@ -122,6 +171,7 @@ def vacuum():
 
 if __name__ == "__main__":
     closed_pressure()
+    confocal()
     shear(1)
     shear(-1)
     vacuum()
