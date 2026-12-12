@@ -132,8 +132,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   it); `swarm/ORCH/final/run.sh <dir>`. The six kernels run one after another. Cluster: bwrap 0.4.0 (no --clearenv)
   and /home a link on compute nodes: COMPARATOR_BWRAP=final/bwrap_noclearenv.sh; exports in TMPDIR scratch
   `final_tmp/paranoid`. Trees in the cluster's home `~/lean/final_dc8f180/` (packages hard-linked from mathlib_base;
-  the sandbox hides home); k_<kernel>/ copies and challenge/, sbtest/ there are unused (cancelled per-kernel jobs
-  32788858-62: their check.sh PASS on the cluster, 0 sorry); cluster_rm.sh cannot delete in home (the user's go).
+  the sandbox hides home): only lean/, run.sh, bwrap_noclearenv.sh, exclude.txt, comparator.txt left (the unused
+  copies deleted 12 Dec with the user's go; cluster_rm.sh now takes home:lean/final_<name>). Cancelled per-kernel
+  jobs 32788858-62: their check.sh PASS on the cluster, 0 sorry.
   Local copy: `~/Code/mhd_final_ec3d60b/`. Local default-kernel replay > 45 min (killed at 1 h, 2.4 GB at 8 min).
 - For the next graph merge (R20's record referee): M158's entry in 58f63063 lacks "delta" in its `covers`.
 - Cluster (11 Dec 23:00): no job queued. Left: `lean_X134f` (the base build cache), `mhd`, `mhd_m85a`, `mhd_m85c`;
