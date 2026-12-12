@@ -1,0 +1,3 @@
+STATUS 16:38 | now: force-free deformation equations and one-boundary control | since last: read brief and prior results | next: analyze exact linearization and high modes
+
+Start 16:37 EST, end 20:37. No pre-existing notes or inbox. Read COMMON, LANE, problem and R21 aim, BRIEF and named references. The proposed closed-line action chart allows a transverse disk one-form determined by the mean along lines. I will try an inverse for deformation around thin tubes (first a circular reference to understand its range), keeping the entire trace at one boundary. Another possibility is smooth localization beyond a good leaf, if there is a mechanism to maintain force balance.
