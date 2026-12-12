@@ -1,4 +1,4 @@
-STATUS 15:55 | now: bounding dimension in mixed case | since last: rank-one constant energy excluded, mixed equations and algebraic case written | next: independent m,u via pole comparisons
+STATUS 16:13 | now: closing rank one without definite label | since last: state dimension forced to three, leading branches appear excluded | next: write and audit last step
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -88,3 +88,37 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   variables. A fourth-order binormal constraint is also available from
   differentiating the adapted-frame identities off-axis. Finish result.md and
   recheck main proofs after this optional investigation. No S5 failure found.
+
+## 16:13
+
+- CLAIM in surface.md: a state of transcendence degree two is impossible.
+  At w infinity with m generic, the torsion-dominant regime needs a two-weight
+  bound on differentiated error terms, provided by the companion relation
+  x'=4x^2+K. The last balance forces alpha*g=-3b^2/4, contradicting (29).
+  Hence w,m,E are independent. CLAIM in dimension.md: at most three independent
+  variables. The coordinate h=(iS+E'/2)/r and f=ia-E'h put the highest
+  terms of the companion constraint into a simple form. At E' infinity an
+  independent angular variable contradicts the r^2 coefficient. complex_chart.py
+  and chart_edge.py are exact checks, with corresponding .txt outputs. An early
+  sign/denominator typo in dZ stopped the first test using the energy equation.
+  The first direct substitution of a rational h in chart_edge.py timed out at
+  45s. Integrating the h equation first makes this calculation short.
+- Remaining case w,m,E independent and the rest algebraic over them. A route
+  appears to exclude it completely, still provisional. At E infinity with
+  v=w/E and m generic, bounded x gives an inconsistent system at y^2/w=0
+  (bounded.py). 1<<x<<sqrt E is excluded by the mismatch between the two
+  leading moments as functions of v. x of order sqrt E leads to an oscillating
+  rod. Its cubic discriminant is in scale_cubic.txt. Two primitive conditions
+  force a double root, then the remaining h correction requires a log.
+  x much larger than sqrt E leads to X62's three shapes in F=v*i*y/(2 sqrt E)
+  as functions of r=1-v/4. The square-root shape looks impossible by an Euler
+  equation followed by a pole at r=1. For the affine shapes shift m by
+  -i/w and compute the leading F and order-zero trial corrections in A and
+  J=2+H*T. affine.py, affine_check.py, affine_full.py, affine_solve.py and
+  their .txt outputs are exact expansions in this chart. In both shapes an
+  incompatibility at epsilon/F or epsilon^2 remains, with epsilon=1/sqrt E.
+  No runs pending. Next write the high-energy proof and audit in full.
+- If all checks hold, a strict-extremum pair is impossible without a definite
+  label, hence the main shell and regular accumulation claims would hold for
+  arbitrary smooth labels. Look separately at flat labels in periodic core
+  accumulation before extending any core statement. No S5 failure identified.
