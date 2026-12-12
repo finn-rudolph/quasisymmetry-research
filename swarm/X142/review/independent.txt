@@ -1,0 +1,12 @@
+OK strength along line, first harmonic
+OK strength along line, twice the frequency, including off-trace remainder
+OK all three Fourier entries by the Cayley map
+OK slope at a circular resonance
+OK v_yy minus second.md line 74 equals delta*v_x/R
+OK U_x as printed
+OK corrected U_y
+OK coefficient bound for dU-aU dZ
+OK polynomial coefficient norms at all four radii
+OK fundamental, projected constant, quadratic and first derivatives
+OK doubled frequency, projected constant and first derivatives
+All independent checks passed.

@@ -23,12 +23,11 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 - **X140 running** in the main checkout, Astra Persistent on cores 0-3, 3 GB, cluster available. Started 12 Dec
   15:09:59 EST, 4 h plus 15 min grace. Vacuum shell and accumulation, now investigating rank one.
   Its fresh Astra xhigh referee is already queued via `swarm/ORCH/codex_referee.sh`. Do not launch a duplicate.
-- **X141–X143 ended, fresh Astra xhigh referees running** since 12 Dec 16:02:59 on their respective cores
-  (4-7, 8-11, 12-15). Verified model and effort. All three research results are CLAIM pending these reviews.
-  - X141 reports an analytic resonant example for Question 2. Keep finite-C and angular verdicts separate.
-  - X142 reports linear kernels for every n≥2, a second-order obstruction on a subfamily and circular rigidity.
-  - X143 reports a small-radius obstruction for bounded analytic inputs in sectors −4 to 4.
-    `BRIEF_REVIEW.md` was the first-test review. The research referee writes `REVIEW.md` as usual.
+- **X141–X143 reviewed**, see R21 LANES for usage and next-lane candidates. At the close preserve the exact
+  hypotheses and referee corrections. X141 answers Question 2 in angular form (resonant, finite C fails) with
+  isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
+  in its review. Use those before reusing the estimates. X143's pressure exclusions require the stated analytic
+  bounds. Questions 2.a and 2.b remain open in general. The X141 and X143 referee extensions are CLAIM.
 - Check `swarm/.state/codex_referee_<ID>.log` for each handoff and completion. The referee writes no commits.
   At completion check scope, read verdicts, record usage in LANES, commit named files, push, tell the user.
   See HOWTO.md for the launcher and logs. Continue watching JOBS.md and the comparator.

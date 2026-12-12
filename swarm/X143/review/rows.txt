@@ -1,0 +1,10 @@
+Force potential, volume source, wedge source after division
+2*H
+-8*H*N*gamma/Z + H*N/Z + 4*N - 3
+-48*H*N*gamma/Z
+Resonant pressure: 4*N - 16*gamma
+Fixed-label strength at N-3: N*(N + 12*gamma - 1)/2
+Time zero input: leading pressure and strength at N-3: -4/3 1/3 - N/3
+h_(N-1)/r: 3*N - 12*gamma + 3 upper: 2 - 8*gamma
+k = -4 label = 0 row = 52*gamma - 10 critical = 3
+k = -6 label = 1 row = 108*gamma - 27 critical = 0

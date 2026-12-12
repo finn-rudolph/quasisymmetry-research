@@ -1,0 +1,6 @@
+ninth.py matched ninth.txt 0.66 s
+corner.py matched corner.txt 0.75 s
+trace.py linear 10 matched linear.txt 15.61 s
+trace.py control 10 matched control.txt 0.17 s
+trace.py mixed 10 matched mixed.txt 6.31 s
+trace.py ellipse 10 matched ellipse.txt 55.78 s

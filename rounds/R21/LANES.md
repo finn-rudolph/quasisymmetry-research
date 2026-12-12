@@ -1,4 +1,4 @@
-Last updated 2026-12-12 16:03 by the orchestrator
+Last updated 2026-12-12 16:17 by the orchestrator
 
 # Round 21: lanes
 
@@ -27,6 +27,11 @@ revised brief (686,563 additional tokens). See `swarm/X143/BRIEF_REVIEW.md` and 
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
+
+- X141-a. Check the referee's Question 3.a extension on families of large rank through one equilibrium
+  [`swarm/X141/review/parameters.md`, CLAIM].
+- X142-a. Can the forced second harmonic ever satisfy both traces? [`swarm/X142/REVIEW.md`, next step 1].
+- X143-a. Check the band-five extension and the next cancellation in sector −6 [`swarm/X143/REVIEW.md`].
 
 - S5-6 to S5-10 (S5's lanes 6-10, unrefereed): clear the explicit pressure families and the polynomial vacuum; check
   both Jacobi vacuum webs on their regular tori; test the new force-free family from the field equations; pressure
@@ -68,6 +73,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
 | X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Investigating rank one. Astra xhigh referee queued on completion. See `swarm/X140/NOTES.md`. |
-| X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 15:32, 6,092,530 tokens. CLAIM analytic resonant example near every round torus. `swarm/X141/result.md` (69bb6f1). Astra xhigh referee started 16:02:59. |
-| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 16:00, 17,660,363 tokens. CLAIM kernels for every n≥2, obstruction on a subfamily, circular rigidity. `swarm/X142/result.md` (45bcc01). Astra xhigh referee started 16:02:59. |
-| X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. CLAIM small-radius rigidity for bounded analytic data in sectors −4 to 4. `swarm/X143/result.md` (df48744). Astra xhigh referee started 16:02:59. |
+| X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 15:32, 6,092,530 tokens. ACCEPTED resonant angular Question 2 and thin isolation, finite C fails. Astra xhigh referee 4,279,898 tokens. See `swarm/X141/REVIEW.md`. |
+| X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 16:00, 17,660,363 tokens. ACCEPTED circular rigidity, linear kernels for each n≥2, nonlinear obstruction on a subfamily. Astra xhigh referee 4,573,213 tokens. See `swarm/X142/REVIEW.md`, including corrections to second.md. |
+| X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. ACCEPTED small-radius rigidity in the stated analytic bands and fixed-field accumulation. Astra xhigh referee 4,591,694 tokens. See `swarm/X143/REVIEW.md`. |
