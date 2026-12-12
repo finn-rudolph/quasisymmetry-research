@@ -10,7 +10,9 @@ evidence that none exist.").
 Agents that are not lanes: **S5** (the user, 12 Dec): strategy agent for R21's aim (what the project's results imply
 for Section 2, the literature, ideas, concrete next steps and lanes; it replaces the orchestrator's draft plan).
 Astra (gpt-6.3-astra) max, web search, cores 0-3, 4 GB, 4 h from 12:04 (stop 16:19); prompt and output
-`rounds/R21/strategy/` (`PROMPT.md`, `strategy.tex`, `notes.md`). Running.
+`rounds/R21/strategy/` (`PROMPT.md`, `strategy.tex`, `notes.md`). ENDED 13:25 by itself (81 min): `strategy.tex`
+(37 pages, unrefereed): a proposed force-free example whose field stays axisymmetric (only the chosen foliation is
+not), a proposed vacuum-shell obstruction, ten ordered lanes (Sec. "Recommended lanes"). Usage: 39.1M tokens.
 
 ## Open items carried over
 

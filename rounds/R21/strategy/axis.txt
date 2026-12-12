@@ -1,0 +1,19 @@
+SymPy 1.14.0
+PASS ambient Delta G
+PASS gradient G/2 component 0
+PASS gradient G/2 component 1
+PASS gradient G/2 component 2
+PASS third jet symmetry 010
+PASS third jet symmetry 011
+PASS third jet symmetry 012
+PASS third jet trace
+PASS axis Delta G/4
+PASS binormal trace of cubic Hessian power
+PASS binormal trace of squared Hessian
+PASS moving coefficient energy
+PASS angular momentum
+PASS moment derivative at fixed b
+PASS first integral
+PASS drift of x
+PASS second transverse moment
+All listed axis identities passed.

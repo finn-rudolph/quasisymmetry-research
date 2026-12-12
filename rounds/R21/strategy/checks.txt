@@ -1,0 +1,31 @@
+SymPy 1.14.0
+PASS div B
+PASS radial curl
+PASS vertical curl
+PASS azimuthal curl reduction
+PASS strength formula
+PASS dx/dphi
+PASS dy/dphi
+PASS B cross K, radial
+PASS B cross K, vertical
+PASS Eulerian derivative of disk equation
+PASS leading rank determinant
+PASS single-section tangential derivative
+PASS parallel case, t^4 coefficient
+PASS sheared family mismatch of squared constants
+PASS top inverse strength coefficient
+PASS de Lacy and Sato ninth coefficient
+PASS Beltrami web curl u
+PASS Beltrami web curl v
+PASS Beltrami web curl zeta
+PASS Beltrami web flux derivative
+PASS Beltrami web tangency
+PASS Beltrami web strength numerator
+PASS linearized vacuum G
+PASS vacuum mode commutator
+PASS scaled Dirichlet response
+PASS hyperbolic field equation
+PASS hyperbolic eigenfunction plus
+PASS hyperbolic eigenfunction minus
+PASS oblique trace splits
+All listed symbolic identities passed.

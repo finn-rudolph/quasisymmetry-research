@@ -1,0 +1,32 @@
+constructed degree 1 action terms 4
+constructed degree 2 action terms 7
+constructed degree 3 action terms 6
+constructed degree 4 action terms 14
+constructed degree 5 action terms 18
+constructed degree 6 action terms 23
+constructed degree 7 action terms 28
+constructed degree 8 action terms 34
+constructed degree 9 action terms 40
+constructed degree 10 action terms 47
+constructed degree 11 action terms 54
+constructed degree 12 action terms 62
+PASS exact orders 0..12: determinant, action, boundary and projected equation
+A[1] in (z,w): {(1, 2): Fraction(1, 4), (2, 1): Fraction(1, 4), (1, 0): Fraction(-1, 4), (0, 1): Fraction(-1, 4)}
+H[0:5] in powers of A: [{0: Fraction(2, 1)}, {}, {1: Fraction(4, 1), 0: Fraction(-1, 1)}, {}, {2: Fraction(1, 1), 1: Fraction(-3, 1), 0: Fraction(19, 36)}]
+60-digit arithmetic, thickness 1/25. Maximum sampled residuals over 60 disk points.
+order    |det-1|      |L A - H(A) D|
+4 2.30523039e-8 1.3617021e-7
+8 5.63427811e-14 3.02888537e-13
+12 1.71870587e-19 6.28388907e-19
+Float64, 24 by 12 samples per leaf. Target levels 0.08, 0.24.
+s     min|B|    Bvar        two-term   map error  max|divB| max|JxB| max|B.grad s|
+0.08  0.9833441  3.1988e-02  1.3296e-16 5.55e-17  3.47e-18  1.88e-16  2.78e-17
+0.24  0.9718937  5.5393e-02  2.1217e-16 1.11e-16  6.94e-18  1.95e-16  5.55e-17
+0.04  0.9879554  2.2634e-02  1.1053e-03 5.55e-17  3.47e-18  2.60e-16  2.08e-17
+0.16  0.9768385  4.5255e-02  7.9988e-04 7.85e-17  6.94e-18  3.05e-16  8.33e-17
+0.31  0.9681275  6.3147e-02  5.5932e-02 1.11e-16  1.39e-17  2.71e-16  1.67e-16
+0.38  0.9642445  7.1171e-02  2.7982e-01 1.11e-16  1.04e-17  2.72e-16  2.22e-16
+killing_defect(B,s) over first 2 levels: 9.28436e-17
+killing_defect(B,s) over first 6 levels: 1.70438e-04
+max |Lie_rotation B| over volume samples: 3.5108e-16
+Finished. Finite jet and samples only. No certification at positive thickness.
