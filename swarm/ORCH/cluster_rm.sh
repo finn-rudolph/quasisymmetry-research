@@ -4,9 +4,10 @@
 #   swarm/ORCH/cluster_rm.sh [--dry-run] --worktree <mhd_name|lean_name> [...]  git worktree remove (a pinned worktree,
 #   or a lane's Lean worktree lean_<ID>; added 11 Dec with the user's go)
 # <path>: relative to ~/orcd/scratch/orch (e.g. out/M83/RECON72/scr_Bn, mhd/swarm/X38/work/plane_campaign), or
-# pool/<path> for ~/orcd/pool/orch/<path>; globs (quoted) are expanded on the cluster.
+# pool/<path> for ~/orcd/pool/orch/<path>, or home:lean/final_<name>[/<path>] for ~/lean/final_<name>[/<path>] in the
+# cluster's home (the comparator's trees; added 12 Dec with the user's go); globs (quoted) are expanded on the cluster.
 # Refused (exit 64; if one argument is refused, nothing is deleted):
-#   - anything outside ~/orcd/scratch/orch and ~/orcd/pool/orch; their top levels (out, in, out/<lane>, in/<x>); a
+#   - anything outside ~/orcd/scratch/orch, ~/orcd/pool/orch and ~/lean/final_*; their top levels (out, in, out/<lane>, in/<x>); a
 #     checkout or worktree itself (mhd, mhd_*; worktrees only with --worktree) or its .git; a symlink given as a path
 #   - a path holding a file git tracks
 #   - a path that a queued or running job names (output file, path arguments) or that contains one; a path inside a
@@ -28,9 +29,9 @@ for a in "$@"; do case $a in *[[:space:]\'\"\;\&\|\$\`]*) echo "refused: unsafe 
 REMOTE=$(cat <<'EOS'
 set -u
 DRY=$1; INSIDE=$2; MODE=$3; shift 3
-S=$(readlink -f ~/orcd/scratch)/orch; P=$(readlink -f ~/orcd/pool)/orch
+S=$(readlink -f ~/orcd/scratch)/orch; P=$(readlink -f ~/orcd/pool)/orch; H=$(readlink -f ~/lean)
 shopt -s nullglob
-show() { local x=$1; case $x in "$S"/*) echo "scratch:${x#$S/}" ;; "$P"/*) echo "pool:${x#$P/}" ;; *) echo "(outside)" ;; esac; }
+show() { local x=$1; case $x in "$S"/*) echo "scratch:${x#$S/}" ;; "$P"/*) echo "pool:${x#$P/}" ;; "$H"/*) echo "home:lean/${x#$H/}" ;; *) echo "(outside)" ;; esac; }
 # paths that queued or running jobs name: output files and path-like arguments (resolved), and working directories
 refs=(); wds=(); declare -A LIVECK; ids=$(squeue -h -u "$USER" -o %i | paste -sd, -)
 if [ -n "$ids" ]; then
@@ -43,8 +44,9 @@ if [ -n "$ids" ]; then
       [ -n "${tk[2]:-}" ] && LIVECK[$id]=$(readlink -m "$od/${tk[2]}.ckpt")
     fi
     for tok in $line; do
-      tok=$(printf '%s' "$tok" | tr -d "\"'();")
+      tok=$(printf '%s' "$tok" | tr -d "\"'();\\\\")
       tok=${tok#*=}
+      tok=${tok//\$HOME/$HOME}; case $tok in "~"/*) tok=$HOME/${tok#\~/} ;; esac   # a job's $HOME/... and ~/... paths
       case $tok in */*) ;; *) continue ;; esac
       case $tok in /*) p=$tok ;; *) p=$wd/$tok ;; esac
       refs+=("$(readlink -m "$p")|$id")
@@ -56,7 +58,9 @@ check_path() {
   local lit=$1 x rel top r rp id
   if [ -L "$lit" ]; then echo "refused: $(show "$lit") is a symlink"; return 1; fi
   x=$(readlink -m "$lit")
-  case $x in "$S"/*) rel=${x#$S/} ;; "$P"/*) rel=${x#$P/} ;; *) echo "refused: $lit is outside scratch/orch and pool/orch"; return 1 ;; esac
+  case $x in "$S"/*) rel=${x#$S/} ;; "$P"/*) rel=${x#$P/} ;;
+    "$H"/*) rel=${x#$H/}; [[ $rel =~ ^final_[A-Za-z0-9_]+(/.+)?$ ]] || { echo "refused: $(show "$x"): in home only lean/final_<name>"; return 1; } ;;
+    *) echo "refused: $lit is outside scratch/orch, pool/orch and home lean/final_*"; return 1 ;; esac
   [ -e "$x" ] || { echo "refused: $(show "$x") does not exist"; return 1; }
   if [[ $rel =~ ^(out|in)(/[^/]+)?$ ]] || [[ $rel =~ ^mhd[^/]*$ ]] || [[ $rel =~ ^mhd[^/]*/\.git(/|$) ]]; then
     echo "refused: $(show "$x") is a top level, a checkout or its .git"; return 1; fi
@@ -103,7 +107,7 @@ check_worktree() {
 }
 for a in "$@"; do
   if [ "$MODE" = worktree ]; then check_worktree "$a" || bad=1; continue; fi
-  case $a in pool/*) t=$P/${a#pool/} ;; /*) t=$a ;; *) t=$S/$a ;; esac
+  case $a in pool/*) t=$P/${a#pool/} ;; home:lean/*) t=$H/${a#home:lean/} ;; /*) t=$a ;; *) t=$S/$a ;; esac
   m=($t)
   [ ${#m[@]} -gt 0 ] || { echo "refused: nothing matches $a"; bad=1; continue; }
   for lit in "${m[@]}"; do check_path "$lit" || bad=1; done
