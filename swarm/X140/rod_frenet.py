@@ -32,6 +32,10 @@ def main():
         check('harmonic through %d'%i,field.lap(i))
         check('G degree %d'%i,rod(field.B(field.F,i)))
     G4=field.B(field.F,4)
+    partly=rod(planar(G4)/4)
+    print('quadratic of Laplacian /4 on H=0')
+    for i in range(3):
+        print('coefficient z^%d t^%d:'%(2-i,i),sp.factor(partly.coeff(z,2-i).coeff(t,i)))
     full=rod(planar(planar(G4))/4)
     print('planar bi-Laplacian /4',sp.factor(full))
     check('identity (27)', full+4*En*x*(3*h**2-14*En))

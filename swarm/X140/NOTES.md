@@ -1,4 +1,4 @@
-STATUS 17:54 | now: checking individual tori | since last: CLAIM ambient T=0 alone forces P of order 1–3 on any compact vacuum solid, no foliation | next: resonant and M=0 consequences, proof review
+STATUS 18:13 | now: proof review | since last: CLAIM resonant torus forces nonzero normal T derivative of order 1–4 unless azimuthal, analytic simultaneous labels for finite P | next: audit optional branch and replay
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -327,3 +327,35 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   uses only the required steps.
 - No inbox, new runs, pending runs or S5 failure. Next test the effects
   for one resonant or M=0 selection under the ambient field hypothesis.
+
+## 18:13
+
+- CLAIM in resonance.md. Even an isolated resonant torus of a nonazimuthal
+  vacuum field has some nonzero normal derivative of G of order 1 or 2,
+  and of T of order 1 to 4 (at most 3 for zero shear). No supplied
+  foliation. A finite logarithm of the area return near the regular
+  closed lines gives periodic Taylor coefficients. Formula (71) detects
+  a time dependence. With shear, (72) and vanishing of T through order 4
+  give precisely forbidden h_F=0 formal level-five data. Without shear,
+  G would have order at least three. At a critical limiting orbit the
+  first possible G term has a triple real linear factor, so the binormal
+  moment and then (17) exclude it. This is independent of the long
+  optional theorem. It does not preclude X141's isolated selections.
+- CLAIM in single.md. With T=0 a single M=0 selection forces P=id,
+  has the analytic collar (74), is isolated under all changes of label,
+  and surrounds a weak centre by minimizing peak strength. Resonant
+  selections are impossible in a nonazimuthal field with T=0.
+- CLAIM in selection.md. All individual candidates are analytic, only
+  two resonant ones can intersect, and there are finitely many even
+  allowing changes of label unless T=0 with a transverse candidate.
+  For finite P every finite nested choice can be realized with a
+  *single analytic definite label*. Formula (76) extends analytic
+  traces to an entire real disk. Combine it with smooth annulus
+  gluing, approximation of coordinates and first-jet interpolation.
+- Extra check by SW_THREADS=1 SW_TIMEOUT=150 swarm/sw run X140
+  swarm/X140/rod_frenet.py. On the final constant-energy branch the
+  full degree-two planar trace of G4/4 is purely in the first normal
+  direction. Thus taking one fewer trace does not directly improve
+  the resonant normal derivative test. Transcript updated. No inbox,
+  pending jobs or S5 failure. Next audit the optional reduction, replay
+  and write result.md with a dependency map.

@@ -7,6 +7,10 @@ PASS harmonic through 2
 PASS G degree 2
 PASS harmonic through 3
 PASS G degree 3
+quadratic of Laplacian /4 on H=0
+coefficient z^2 t^0: -2*En*x*(-14*En + 3*h**2)
+coefficient z^1 t^1: 0
+coefficient z^0 t^2: 0
 planar bi-Laplacian /4 -4*En*x*(-14*En + 3*h**2)
 PASS identity (27)
 Done.
