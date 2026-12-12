@@ -36,7 +36,7 @@ hits=$(grep -rlw -e sorry -e axiom "$sol" --include=*.lean || true)
 [ -z "$hits" ] || { echo "the word sorry or axiom is still in:"; echo "$hits"; exit 1; } >&2
 
 # the challenge: QS.Statements.N and the project files it imports, transitively
-cp "$sol/lakefile.toml" "$sol/lake-manifest.json" "$sol/lean-toolchain" "$ch/"
+cp "$sol/lakefile.toml" "$sol/lake-manifest.json" "$sol/lean-toolchain" "$sol/QS.lean" "$ch/"   # QS.lean: the root, a comment
 mods=$(cd "$sol" && python3 - <<'EOF'
 import re
 seen, st = set(), ["QS.Statements.N"]
