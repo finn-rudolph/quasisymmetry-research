@@ -66,13 +66,13 @@ def sub(f, *gs):
     return add(f, *(sc(-1,g) for g in gs))
 
 
-def mul(f, g, D=999):
+def mul(f, g, D=None):
     if not f or not g:
         return {}
     a = {}
     for (d,n,m,h),c in f.items():
         for (e,l,j,i),b in g.items():
-            if d+e > D or (h and i):
+            if (D is not None and d+e > D) or (h and i):
                 continue
             k = d+e,n+l,m+j,h+i
             x = c*b
@@ -137,19 +137,19 @@ def vsum(Xs):
     return tuple(add(*fs) for fs in zip(*Xs))
 
 
-def bx(B,X,D=999):                # B dot X / i
+def bx(B,X,D=None):               # B dot X / i
     return add(*(mul(f,g,D) for f,g in zip(B,X)))
 
 
-def bb(B,T,D=999):
+def bb(B,T,D=None):
     return sub(bx(B[1:],T[1:],D), mul(B[0],T[0],D))
 
 
-def xx(X,U,D=999):
+def xx(X,U,D=None):
     return sub(mul(X[0],U[0],D), bx(X[1:],U[1:],D))
 
 
-def jac(Z,B,Y,D=999):
+def jac(Z,B,Y,D=None):
     # Z=partial_z X, Y=partial_zbar X. J = -2i det(Z,B,Y).
     u,v,w = Z
     a,b,c = B
@@ -159,7 +159,7 @@ def jac(Z,B,Y,D=999):
                     mul(U, sub(mul(v,c,D),mul(w,b,D)),D)))
 
 
-def omega(Z,Y,Bz,By,D=999):
+def omega(Z,Y,Bz,By,D=None):
     return sc(2,sub(bx(By,Z,D), bx(Bz,Y,D)))
 
 
@@ -182,10 +182,9 @@ def solve(data, order):
             acc(E,sc(Q(k,d), sub(xx(acceleration(B[j]),X[k]), bb(B[j],B[k]))))
             if j>=2:
                 acc(W, omega(Z[j],Y[j],Bz[k+1],By[k+1]))
-            for l in range(max(1,2-j), min(d,d+2-j)):
-                k = d+1-j-l
-                if k < d:
-                    acc(J,jac(Z[j],B[k],Y[l]))
+            # j,l >= 1, k >= 0, j+k+l=d+1, all three indices < d.
+            for l in range(1, min(d,d+2-j)):
+                acc(J,jac(Z[j],B[d+1-j-l],Y[l]))
         C = prim(add(W,sc(4,J),Dx(E)))
         U = sub(Dy(lap(C)),Dx(lap(J)))
         V = sub(Dx(lap(C)),Dy(lap(J)))

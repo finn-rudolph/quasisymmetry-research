@@ -1,0 +1,11 @@
+gamma 0 opposite 0 P_(N+1)=4N-16gamma checked at N=2..8
+  h2/(r h3) 12 lower -2 upper 2 n=0 -6 after contour subtraction -10 after both eliminations 3
+gamma 1/4 opposite 1/4 P_(N+1)=4N-16gamma checked at N=2..8
+  h2/(r h3) 9 lower 0 upper 0 n=0 3 after contour subtraction 3 after both eliminations 3
+gamma -1/7 opposite 2/9 P_(N+1)=4N-16gamma checked at N=2..8
+  h2/(r h3) 96/7 lower -22/7 upper 22/7 n=0 -458/49 after contour subtraction -122/7 after both eliminations 3
+relabeling column N 2 S_N=0, P_(N+1) -4 nonzero rows at N+1 0
+relabeling column N 3 S_N=0, P_(N+1) -4 nonzero rows at N+1 0
+relabeling column N 4 S_N=0, P_(N+1) -4 nonzero rows at N+1 0
+relabeling column N 5 S_N=0, P_(N+1) -4 nonzero rows at N+1 0
+relabeling column N 6 S_N=0, P_(N+1) -4 nonzero rows at N+1 0

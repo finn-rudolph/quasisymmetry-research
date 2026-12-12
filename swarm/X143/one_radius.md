@@ -65,7 +65,12 @@ Linearize the determinant and multiply by $r$. It is the sum of the determinants
  dG=(T^2 V)\cdot dU+(T_b^2 U+e_R)\cdot dV
         -(TV)\cdot db-(b-e_\phi)\cdot d(TV). \tag{3}
 \]
-For one-forms use $D$ with the Lie derivative along $2\partial_\beta$ in place of $2\partial_\beta$. It commutes with exterior differentiation. Projection and zero-mean inverse on forms, as on scalars, are bounded in each integer Sobolev order: rotation pullback is uniformly bounded and one integrates against a Fourier character or the periodic primitive kernel (the inverse multipliers off the kernel are square summable). The right side of (3) has form $D L_1+L_2$ with $\|L_i\|_{H^{q-1}}\le Cr V_q$. For the two terms containing second derivatives, move the outer $D$ in $T^2 V$ or in $d(DV)$ onto the whole product. Derivatives hitting the smooth factors still carry $r$. This proves the bounds on $d\Pi G,dD^{-1}G$. Both potentials vanish at the origin, so the scalar bounds follow by Poincaré and point evaluation in these orders.
+For forms use $D$ with the Lie derivative along $2\partial_\beta$ in place of $2\partial_\beta$. It commutes with exterior differentiation. With $R_\theta$ planar rotation, the formulas
+\[
+ \Pi f=\frac1{2\pi}\int_0^{2\pi} e^{ik\tau}R_{2\tau}^*f\,d\tau,\qquad
+ D^{-1}f=\frac1{2\pi}\int_0^{2\pi}(\tau-\pi)e^{ik\tau}R_{2\tau}^*f\,d\tau
+\]
+work for scalars and forms, as is seen by integrating by parts. They commute with $d$ and are bounded in every integer Sobolev order by uniform boundedness of rotation pullback. The right side of (3) has form $D L_1+L_2$ with $\|L_i\|_{H^{q-1}}\le Cr V_q$. For the two terms containing second derivatives, move the outer $D$ in $T^2 V$ or in $d(DV)$ onto the whole product. Derivatives hitting the smooth factors still carry $r$. This proves the bounds on $d\Pi G,dD^{-1}G$. Both potentials vanish at the origin, so the scalar bounds follow by Poincaré and point evaluation in these orders.
 
 For the curl equation, linearize $W$ of [calculation.md](calculation.md) and multiply by $r$. Before projection this is the coefficient of $dx_1\wedge dx_2$ in
 \[
@@ -79,7 +84,7 @@ This follows by expanding the two wedges with $T_b U_1=(-x_2,-x_1,2x_1)$. The re
 \[
  c=D^{-1}(-4j+\partial_1G+L).
 \]
-The term with $\partial_1G$ has the required bound directly from (3): contract $D L_1$ with the constant first coordinate vector, commuting $D$ through that contraction with an order-zero commutator. This proves (2).
+The term with $\partial_1G$ has the required bound from (3) by contracting $D L_1$ with the constant first coordinate vector, commuting $D$ through that contraction with an order-zero commutator. This proves (2).
 
 We use a rotation-equivariant right inverse $\mathcal L$ of $\Delta$ on the disk. Start with the zero-Dirichlet inverse and subtract the pure harmonic Taylor terms of its output at zero up to order $K+4$, including the constant. In these orders the operator is bounded $H^l\to H^{l+2}$ for $l=q-1,q$ by the usual disk elliptic estimate and Sobolev embedding. It agrees with the monomial inverse on homogeneous monomials of angular index $|n|\le K+4$, since the boundary correction there is a harmonic polynomial of degree $|n|$. This finite adjustment allows us to read the few needed input jets without controlling all Taylor coefficients by a Sobolev norm.
 
@@ -191,7 +196,7 @@ On the boundary $D^{-1}$ gains one Sobolev order since $k$ is fixed. Thus
 \]
 by (2),(4). This cancels the $ik V_\phi$ term of $b\cdot M V$. The mean is $\Pi\mathcal F=-P$ by the averaged force, and $\Pi V_1=-P/2+O_{H^{b_*}}(r V_p)$.
 
-We record the resulting full boundary approximation, with the bounds for its derivative term:
+We record the resulting full boundary approximation
 \[
  \mathcal F=-2H_1+8r(-\sin\beta,\cos\beta)\cdot\partial_\beta H
        +O_{H^{b_*}}(r W_*+r E). \tag{13}

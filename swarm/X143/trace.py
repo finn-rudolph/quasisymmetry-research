@@ -68,6 +68,9 @@ def physical(X,p,D,a=Q(1),b=Q(1)):
     p = ellipse(p,a,b)
     R,pw = radius(p,D)
     j = mul(R,op(R,0,1),D-1)
+    # Independent identity from r*p_r on p=-2s^2. Here j = r*r_s/s.
+    radial = compose(op(p,0),pw,D+1)
+    assert mul(j,radial,D+1) == mul(term(2,c=-4),pw[2],D+1)
     J = mul(j,inv(dc(j),D-1),D-1)
     assert dc(J) == one
     U = tuple(compose(ellipse(f,a,b),pw,D) for f in X)
@@ -89,6 +92,10 @@ def physical(X,p,D,a=Q(1),b=Q(1)):
     # Phase from harmonic 2, with denominators cleared. Both f2 and f-2
     # start at degree 1, so products are valid through D+1.
     fp,fm = harmonic(F,2),harmonic(F,-2)
+    # In the real reference of each run this leading ellipse winds once.
+    lead = filt(fp,lambda d,n,m,h: d==1 and h==0)
+    assert a>0 and b>0
+    assert lead == add(term(1,1,c=-(1/a+1/b)/2),term(1,-1,c=-(1/a-1/b)/2))
     H = mul(fp,fm,D+1)
     phase = add(mul(sc(4,v),H,D+1),sub(mul(fm,L(fp),D+1),mul(fp,L(fm),D+1)))
     assert phase == sub(mul(fm,harmonic(S,2),D+1),mul(fp,harmonic(S,-2),D+1))

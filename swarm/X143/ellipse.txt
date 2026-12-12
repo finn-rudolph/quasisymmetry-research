@@ -1,16 +1,16 @@
-case ellipse strength order 8 pressure order 9
+case ellipse strength order 10 pressure order 11
 exact Jbulk, force, mean F, contour, density, winding and trace identities passed
 table columns: d n m tag coefficient
-p 50 terms c684b42ecbb8a2979616f2aa21733d6f62a8c17042e7b44c40f3ff70d9d1a533
-R 92 terms 33dffbeb23b98c7165fa20955939694649de850ca6822de52f414651c7c23347
-J 89 terms 2092220f7f445793aee5040a540a250002f035acaed832d9245163e2f632fdb6
-F 2050 terms 3a1ea78827314dac82c1c3f3b17dedbc90f19d456d834316a09ec3c2f222ab6e
-A 2014 terms db76bf9e882d228ec1eaacc02152814f2090aacfb9caf4d7a6368948214cc63f
-v 89 terms c3759624e132f94d87ca6d2cb3fe91334a0734a1b3f890df8b95f41d58de7545
-S 2018 terms 477d86d914e4fd57deeb3fefc88f82a6064f45a07534b8da536142d468ff2104
-T 2018 terms 5638798986a496a186e0ed094df4349ddeef994137c374a4bf882c610aa65c34
-amplitude 104 terms e916e701e9f00253e081be65fc25b69caea61f5bfa419d0bcc882c35bb2b4545
-phase 108 terms f9c4b9187a1ba40eb0ae8f550556b74cbb2278e4508958780e8be8fd12a5b005
+p 73 terms 1b12c1db1cb6d8bacf34ed9c80516a09881921facfc10dc774a079945692b874
+R 145 terms 8cfaaee4af4a93f4096a32847d63f93dc6fc14e63157d643ecb396ad01542076
+J 141 terms 40e913ddd8ed5ef2a33e6608b2c7e151af3c651babf400e659f3442fccde67b9
+F 4002 terms 861604bc8932282b4b5269cd6b071971bbb539146466e7d2aa12f8a53153b91f
+A 3957 terms e68c9149e20ac1873261be2c0cf9128295a47a1d78b6707381a9536b6ac5be9b
+v 141 terms 4bcb17264a04547df29b04b74c89df52fbbd7930cfc1487616a1551a06660c6a
+S 3962 terms 78e419b3ab20758b66113d95090514b296ad5c9f87e55bb9c3b8306d0202a52d
+T 3962 terms a86d23771f0f5818878dac5841cf881d4a7d49068c29fe6995f30a7f74eb6891
+amplitude 160 terms 2f405d96c2112db9c926295565f8f66bb1aea49956e896b67eac5821cf6e320e
+phase 165 terms 1cdc05a638f569651cfef7a56f81bbc324b8804e2af9d422d4ad9e0c70547f3c
 S counts by degree (orders 1 to D)
 1 2 time [-2, 2]
 2 24 time [-8, -6, -4, -2, 2, 4, 6, 8]
@@ -20,4 +20,6 @@ S counts by degree (orders 1 to D)
 6 360 time [-32, -30, -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32]
 7 504 time [-38, -36, -34, -32, -30, -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38]
 8 672 time [-44, -42, -40, -38, -36, -34, -32, -30, -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44]
+9 864 time [-50, -48, -46, -44, -42, -40, -38, -36, -34, -32, -30, -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50]
+10 1080 time [-56, -54, -52, -50, -48, -46, -44, -42, -40, -38, -36, -34, -32, -30, -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56]
 first S {(1, -1, 2, 0): -350/527, (1, 1, -2, 0): 350/527}

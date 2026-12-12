@@ -58,13 +58,14 @@ From repository root run
 
 ~~~sh
 swarm/sw run X143 swarm/X143/ninth.py
+swarm/sw run X143 swarm/X143/corner.py
 swarm/sw run X143 swarm/X143/trace.py linear 10
 swarm/sw run X143 swarm/X143/trace.py control 10
-swarm/sw run X143 swarm/X143/trace.py mixed 8
-swarm/sw run X143 swarm/X143/trace.py ellipse 8
+swarm/sw run X143 swarm/X143/trace.py mixed 10
+swarm/sw run X143 swarm/X143/trace.py ellipse 10
 ~~~
 
-The saved outputs are [ninth](ninth.txt), [linear](linear.txt), [control](control.txt), [mixed](mixed.txt) and [ellipse](ellipse.txt). Add `--dump` to a trace command for every coefficient. Each table digest is SHA256 of the sorted rows alone, one space between columns, newline at each end of row. Columns are degree, label frequency, time frequency, variation tag and rational coefficient. Tag zero is the ordinary solution, other tags are independent complex derivatives. The pressure table uses the radius before the contour substitution (after the linear change if any). $R,J,v$ go through degree $D-1$, $p$ through $D+1$, $F,A,S,T$ through $D$ and the cleared amplitude and phase tests through $D+1$. The unknown degree $D$ of $v$ cancels out of $T$.
+The saved outputs are [ninth](ninth.txt), [corner](corner.txt), [linear](linear.txt), [control](control.txt), [mixed](mixed.txt) and [ellipse](ellipse.txt). Add `--dump` to a trace command for every coefficient. Each table digest is SHA256 of the sorted rows alone, one space between columns, newline at each end of row. Columns are degree, label frequency, time frequency, variation tag and rational coefficient. Tag zero is the ordinary solution, other tags are independent complex derivatives. The pressure table uses the radius before the contour substitution (after the linear change if any). $R,J,v$ go through degree $D-1$, $p$ through $D+1$, $F,A,S,T$ through $D$ and the cleared amplitude and phase tests through $D+1$. The unknown degree $D$ of $v$ cancels out of $T$.
 
 [Ninth check](ninth.py) constructs Cartesian positions from the published quadratic input and its periodic primitive and differentiates all three Cartesian coordinates before squaring. The cubic pressure of Appendix A gives $r=s+7\epsilon^2 s^2\sin\alpha/24+O(s^3)$. With $u=e^{i\alpha}$ the result through degree two is
 \[
@@ -76,7 +77,9 @@ A nonzero ninth harmonic would have to wind $9/2$ times. This reproduces the rev
 
 * The linear run includes both signs in every sector $0,\pm2,\pm4$ at $N=2,\ldots,11$. All sector-zero columns give zero residual. For the positive sign $m=0$ ($N=2,k=-4$), the first $S$ is $4/3$ at $(d,n,m)=(1,1,-2)$. For $m=2$ ($N=2,3$, $k=2-2N$) it gives $2$ at $(N,N,2)$ and $-2N^2$ at $(N,N-2,-2)$. In other nonzero sectors with $m\ne0,\pm2$ the direct row is $k$ at $(N,N,2N+k)$, sometimes accompanied by second harmonics. Negative signs follow by conjugating the input and negating the reflected $S$ coefficient, as $S$ includes division by $i$. There are 1,960 nonzero residual coefficients through order ten.
 * The nonlinear control uses $c_{2,0,+}=1/5$, $c_{3,0,+}=-1/4$ and conjugates. Both tests vanish through order ten.
-* The mixed run uses $(N,k,c)=(2,-2,1/3),(2,2,1/5),(3,-4,-1/7),(3,4,1/2),(2,0,1/6)$ in the positive sign, with conjugates. At degree two the $(n,m)=(2,6),(0,2)$ rows of $S$ are $2/5,4/3$, with opposite reflected rows. The $(2,2)$ residual cancels at that degree. By degree eight the time support reaches $\pm30$.
-* The ellipse run puts all four sectors into $H_2$, in increasing $k$ with positive-sign amplitudes $252/625,1/3,1/5,1/7$, plus conjugates. The first forces $p_2=-2[(31y_1/25)^2+(17y_2/25)^2]$. Use polar labels in this scaled plane. The $(1,-2)$ row at degree one is $350/527$, with opposite reflected row. The time support reaches $\pm44$ by degree eight.
+* The mixed run uses $(N,k,c)=(2,-2,1/3),(2,2,1/5),(3,-4,-1/7),(3,4,1/2),(2,0,1/6)$ in the positive sign, with conjugates. At degree two the $(n,m)=(2,6),(0,2)$ rows of $S$ are $2/5,4/3$, with opposite reflected rows. The $(2,2)$ residual cancels at that degree. Through degree ten there are 764 nonzero terms of $S$ with time support reaching $\pm38$.
+* The ellipse run puts all four sectors into $H_2$, in increasing $k$ with positive-sign amplitudes $252/625,1/3,1/5,1/7$, plus conjugates. The first forces $p_2=-2[(31y_1/25)^2+(17y_2/25)^2]$. Use polar labels in this scaled plane. The $(1,-2)$ row at degree one is $350/527$, with opposite reflected row. Through degree ten there are 3,962 nonzero terms of $S$ with time support reaching $\pm56$.
 
 These jet checks stand separately from any claim about a converged trace at a selected radius.
+
+[Corner check](corner.py) verifies the pure-term extraction of the inputs, the exceptional second-harmonic transfer in [band4.md](band4.md) and the additional time $-4$ compatibility row. One check treats the sector-zero amplitudes as independent complexified inputs, the others pair them to make real backgrounds. It also verifies the $m=-2$ relabeling column through the first two possible trace orders for $N=2,\ldots,6$. Higher powers or other degrees of such an input need not be pure gauge unless the relabeling is prolonged.
