@@ -1,4 +1,4 @@
-Last updated 2026-12-12 16:37 by the orchestrator
+Last updated 2026-12-12 16:42 by the orchestrator
 
 # Round 21: lanes
 
@@ -25,20 +25,34 @@ revised brief (686,563 additional tokens). See `swarm/X143/BRIEF_REVIEW.md` and 
 
 ## Next lanes
 
-Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
-(`rules/ORCH.md`, A lane's life). Source in brackets.
+Remove a candidate when launched or dropped. Keep its source until then (`rules/ORCH.md`, A lane's life).
+
+### Authorized for this strategy pass
+
+The user asked on 12 Dec to keep up to four lanes running on the remaining viable S5 proposals.
+See [S5, Recommended lanes](strategy/strategy.tex#L855). S5-1 was dropped because the field stays
+axisymmetric. S5-2 through S5-5 went to X140–X143. X144 is a separate request.
+
+- S5-8. Reconstruct and test the published force-free family from its field equations [S5 §5, lines 409–460].
+- S5-9. Pressure perturbations in volume coordinates and the trace on the linear kernel [S5, lines 781–822].
+- S5-10. Transverse vacuum QP away from revolution. Find a critical magnetic period and test the full waveform
+  [S5, lines 892–893, `swarm/X141/REVIEW.md` step 3].
+
+### Proposals from lanes and referees
 
 - X141-a. Check the referee's Question 3.a extension on families of large rank through one equilibrium
   [`swarm/X141/review/parameters.md`, CLAIM].
-- X142-a. Can the forced second harmonic ever satisfy both traces? [`swarm/X142/REVIEW.md`, next step 1].
+- X142-a. Can the forced second harmonic satisfy both traces? Include exceptional mixed frequencies
+  [`swarm/X142/REVIEW.md` steps 1 and 3, `swarm/X141/REVIEW.md` step 2].
+- X142-b. Can a circular outer section have an arbitrary interior zero loop? Analyze continuation with both
+  variables unbounded or logarithmic singularities [`swarm/X142/result.md`, `swarm/X142/REVIEW.md` step 2].
+- X142-c. Check the referee's multiple-turn interpolation for moving traces
+  [`swarm/X142/review/details.md` §1, CLAIM].
 - X143-a. Check the band-five extension and the next cancellation in sector −6 [`swarm/X143/REVIEW.md`].
+- X143-b. Control growing sector number or reach a regular radius outside the small tube
+  [`swarm/X143/REVIEW.md` step 3].
 
-- S5-6 to S5-10 (S5's lanes 6-10, unrefereed): clear the explicit pressure families and the polynomial vacuum; check
-  both Jacobi vacuum webs on their regular tori; test the new force-free family from the field equations; pressure
-  perturbations in volume coordinates; a search for transverse vacuum QP away from revolution.
-  [`rounds/R21/strategy/strategy.tex`, Recommended lanes]
-  Dropped 12 Dec (the user): S5-1 and S5's force-free example (its field stays axisymmetric; Section 2 now requires
-  the field itself to be nonsymmetric). S5-2 to S5-5 are X140–X143 below.
+### Earlier rounds
 
 - M176-a. **Cell (ii) of the curve classification for germs** (M176 REVIEW, next step 3): write the germ setting of
   M137's family B (uniformizer, Frenet section, scaling, the dictionary to R_0..R_3), or a short face proof when x_0
@@ -65,15 +79,17 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free ID: X145. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free ID: X147. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Investigating rank one. Astra xhigh referee queued on completion. See `swarm/X140/NOTES.md`. |
+| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | RUNNING. Auditing the vacuum exclusion including rank one. Astra xhigh referee queued. See `swarm/X140/NOTES.md`. |
 | X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 15:32, 6,092,530 tokens. ACCEPTED resonant angular Question 2 and thin isolation, finite C fails. Astra xhigh referee 4,279,898 tokens. See `swarm/X141/REVIEW.md`. |
 | X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 16:00, 17,660,363 tokens. ACCEPTED circular rigidity, linear kernels for each n≥2, nonlinear obstruction on a subfamily. Astra xhigh referee 4,573,213 tokens. See `swarm/X142/REVIEW.md`, including corrections to second.md. |
 | X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. ACCEPTED small-radius rigidity in the stated analytic bands and fixed-field accumulation. Astra xhigh referee 4,591,694 tokens. See `swarm/X143/REVIEW.md`. |
-| X144 | Non-resonant or quasi-helical QS torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 16:37, 4 h | RUNNING. Seek a filled force-free example around a nonplanar axis. See `swarm/X144/BRIEF.md`. |
+| X144 | Non-resonant or quasi-helical QS torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 16:37, 4 h | RUNNING. Seek a filled force-free example around a nonplanar axis. Astra xhigh referee queued. See `swarm/X144/BRIEF.md`. |
+| X145 | S5-6 Explicit pressure and López families | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 16:42, 4 h | RUNNING. Test isolated levels and alternative vacuum foliations. See `swarm/X145/BRIEF.md`. |
+| X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:42, 4 h | RUNNING. Test both geometries including closed lines and alternative fillings. See `swarm/X146/BRIEF.md`. |
