@@ -1,3 +1,4 @@
+"""Exploratory search for rational coefficients. Only certify.py is evidence."""
 import mpmath as m
 m.mp.dps=90
 for a in [40,60,80,100,150,200,500,1000]:
@@ -11,7 +12,7 @@ for a in [40,60,80,100,150,200,500,1000]:
     P=m.findroot(jets,(-6,10,-5))
  except ValueError:
     print('no convergence',a)
-    continue
+    raise SystemExit(3)
  print('a',a)
  cs=[2*P[0],6*P[1]/a,24*P[2]/a**2]
  for c in cs: print(m.nstr(c,57))
