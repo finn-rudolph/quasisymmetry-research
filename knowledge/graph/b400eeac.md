@@ -6,7 +6,7 @@ group = "(T) tree"
 tags = ["N", "vacuum", "near-axis"]
 status = "proved"
 part_of = "29f45d4d|Restrictions on a transcendental level-5 closure (X75, X78)"
-updated = "2026-12-09 21:15 by the record's referee of round 19 (Claude Opus 5.5)"
+updated = "2026-12-11 by the graph merge of round 20 (Claude Opus 5.5)"
 statement = """
 Fix complex constants. Let S be an irreducible D-invariant subvariety of the guarded chart K Kb Q Qb w_0 != 0 with D
 not identically 0 on S, on which the rows of levels <= 5 hold in C(S) and k = K Kb is not constant. Then every prime
@@ -38,13 +38,18 @@ depends_on = [
 
 [[evidence]]
 level = "exact"
-grade = "accepted in outline"
+grade = "ACCEPTED"
 verdict = """
 Theorem B_N, the form (N) uses (§6). Statement. delta != 0, h_F arbitrary. S is as in Lemma T, and nu is a place of
-F' extending nu_0. Then nu l >= 0 or nu Dx <= nu l. Grade: accepted in outline. The composition T -> L, L' -> cell
-(ii) -> A -> I -> "2X^2 = h_F with X transcendental" is correct. Every link is ACCEPTED except item 5. ... Missing:
-item 5's write-up. delta != 0 enters only through cell (ii); h_F != 0 is not used (M176 REVIEW, verdict 6)"""
-verdict_refs = ["swarm/M176/REVIEW.md#6. Theorem B_N", "swarm/M176/REVIEW.md#Relation to the graph"]
+F' extending nu_0. Then nu l >= 0 or nu Dx <= nu l. ... The composition T -> L, L' -> cell (ii) -> A -> I -> "2X^2 =
+h_F with X transcendental" is correct. Every link is ACCEPTED except item 5. ... delta != 0 enters only through cell
+(ii); h_F != 0 is not used (M176 REVIEW, verdict 6); Theorem B_N (§7). Statement. M176 REVIEW §1 item 5, "cell (ii)
+for germs" at delta != 0 and K algebraically closed, is item 1 above. Grade: ACCEPTED. M176's germ (Lemma L over
+kappa-bar, ord psi(t) = nu(t) > 0, psi(x) bounded with transcendental residue, ord psi(l) < 0) satisfies item 1's
+hypotheses. ... All other links are ACCEPTED (T, L, A, I). So Theorem B_N is ACCEPTED, at delta != 0 and every h_F
+(X116 REVIEW, verdict 7)"""
+verdict_refs = ["swarm/M176/REVIEW.md#6. Theorem B_N", "swarm/M176/REVIEW.md#Relation to the graph",
+                "swarm/X116/REVIEW.md#7. Theorem B_N", "swarm/X116/REVIEW.md#Relation to the graph"]
 covers = """
 the place form (N) uses, on X88's chart at delta != 0 and every h_F: S irreducible, D-invariant, R_0..R_3 in I(S), D
 != 0 on S, dim S = 2 with t and x = a + delta t/2 algebraically independent; every place nu of a finite extension of
@@ -53,12 +58,13 @@ surface at h_F != 0 (X84)]] (i) does not occur"""
 note = """
 M176 Theorem B_N (`swarm/M176/b400eeac_place.md` §6). Proof: by Lemma T a place with nu(l) < nu(Dx) is transversal;
 the formal leaf (clause L) gives a germ over an algebraic closure of the residue field; on it x is bounded and nu(l)
-< 0, so the germ is in cell (ii) (accepted in outline); Lemma A gives the canonical chart and Lemma I 2 x_0^2 = h_F,
-while x_0 = X is transcendental: a contradiction. No model, foliation, holomorphic disc or completion. Missing for
-ACCEPTED: the written germ setting of cell (ii) (lane candidate M176-a). Theorem B in general (all places, every
-dimension; the place form of the whole statement) is CLAIM (verdict 7): the germ forms of alternatives 1 and 3 are not
-examined. The referee's "proved" is entered at level exact: Lemmas A and I are computations (29da3975)."""
-files = ["swarm/M176/b400eeac_place.md (§§2-6)", "swarm/M176/REVIEW.md"]
+< 0, so the germ is in cell (ii) on germs (X116's field-only proof, M176's item 5); Lemma A gives the canonical chart
+and Lemma I 2 x_0^2 = h_F, while x_0 = X is transcendental: a contradiction. No model, foliation, holomorphic disc or
+completion. Theorem B in general (all places, every dimension; the place form of the whole statement) is CLAIM (M176
+REVIEW verdict 7): the germ forms of alternatives 1 and 3 are not examined. Level exact: Lemmas A, I and cell (ii)
+on germs are computations (29da3975)."""
+files = ["swarm/M176/b400eeac_place.md (§§2-6)", "swarm/M176/REVIEW.md", "swarm/X116/result.md (§7)",
+         "swarm/X116/REVIEW.md"]
 depends_on = [
   "4900edb6|The place lemma, clause L (the formal leaf) and Lemma T (the exact shift at a (t, x)-place) (M176)",
   "29da3975|Type-(ii) poles on formal germs: cell (ii), the chart normal form, 2 x_0^2 = h_F (M176 Lemmas A, I)",
@@ -66,3 +72,6 @@ depends_on = [
 ]
 +++
 Input of [[0e11e0c0|No invariant surface at h_F != 0 (X84)]] (the strictly dominant Dt/t case).
+- Lean: `QS.NoTransversalTX` is Theorem B_N with the guard of M176 REVIEW §2 item 3 (register); proved in Lean at
+  commit ab192fe (X127 REVIEW, evidence line: `QS.GermTypeIIFirst`, `QS.NoTransversalTX`, check passed), with
+  `QS.GermCellII` proved in Lean from X116's proof.

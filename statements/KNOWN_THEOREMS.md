@@ -1,6 +1,6 @@
 # Known results and open questions on exact quasisymmetric equilibria
 
-State of 9 December 2026, after round 19. What is marked proved or exact below is known: use it and cite it, do not
+State of 11 December 2026, after round 20. What is marked proved or exact below is known: use it and cite it, do not
 re-prove it. The main open questions are in Section 6. Ids in brackets are for the referee; you need not use them.
 
 **Evidence.** *proved*: a written proof; *exact*: an exact computation (over Q, or a certificate). Then a referee's
@@ -105,9 +105,10 @@ slices). *numerical*, *heuristic*. "Given X": the implication is proved; X is op
 Gamma, Gamma elliptic. A Killing u would be a rotation and psi would have no strict extremum, so (N) says: u must be
 Killing. **(N) holds** for C^1 fields and witnesses with the Hessian definite at one point of Gamma; the proof uses B in
 C^6, not analyticity (exact, ACCEPTED) [2f15dd88, aaa52484]; so does (N_sigma), (N) with stellarator symmetry
-[7f470209]. **If W != 0 at one point of a closed axis**, with any Hessian, Gamma is a circle, u a rotation and the
-Hessian indefinite (exact, ACCEPTED) [f27f23fa, 568b700f]; so a degenerate closed axis has W = 0 on Gamma (open, Sec.
-6). Not covered: pressure, non-flat metrics.
+[7f470209]. For B in C^infinity and u in C^1 this one-point form is also proved in Lean 4 with Mathlib, every step and
+certificate kernel-checked, Lean's standard axioms only (no referee grade) [a221f893]. **If W != 0 at one point of a
+closed axis**, with any Hessian, Gamma is a circle, u a rotation and the Hessian indefinite (exact, ACCEPTED) [f27f23fa,
+568b700f]; so a degenerate closed axis has W = 0 on Gamma (open, Sec. 6). Not covered: pressure, non-flat metrics.
 
 W u = grad F x grad G near Gamma, so W is constant on Gamma: W = -Hess psi(grad F x B, grad F x B) != 0 if Gamma is
 elliptic, grad F = 2|B|^2 kappa N (proved, ACCEPTED) [9307579c, d062b43e]. If W != 0, H = h(F, G), W = w(F, G) near
@@ -127,7 +128,9 @@ constants of h, w, adding n - 2 real conditions [9229f3d5, c0286807]. Killing so
   its primes over k = infinity [0e11e0c0, 1acb4528; at h_F = 0: 30ee138c, e7997b82, 8deda986]. The fibre is empty
   already for the level-4 row and the level-5 rows W12, W21 with their first two derivatives (free of h_FFFF and the
   quintupole): these three rows admit no invariant threefold of nonconstant curvature, at any constants (exact,
-  ACCEPTED) [fa81b4a3, cce31876].
+  ACCEPTED) [fa81b4a3, cce31876]. On formal germs over any algebraically closed field, at delta h_F != 0, the curvature
+  poles lie in four explicit cells, type (ii) forced by the field equations alone (exact, ACCEPTED) [58f63063,
+  29da3975].
 - (T*_4), from the previous two items: at all complex constants with w_0 != 0 every solution of levels <= 5 on that
   quotient is constant there, i.e. Killing: every invariant subvariety of the zero set Z of the level-5 rows at fixed
   constants consists of equilibria; the level-4 row and W12, W21, H04 suffice (proved by composition; row identities
@@ -190,10 +193,7 @@ finite statements are the open inputs.
 7. Outside every theorem [06d4c149]: degenerate or zero-field axes (B = O(r^m), m >= 2), u.B = 0 on a degenerate axis,
    smooth non-analytic fields with pressure, shells without an axis, J.B = 0 with a null axis or constant p.
 8. A shorter proof of (N). (T) without the case tree: Z of Sec. 3 is empty or a curve off a closed set of constants of
-   dimension <= 12 in C^14 (exact, ACCEPTED) [7a3db9fc]; at every constant with w_0 != 0 [19a7fd1f]? Sampled special
-   constants give no larger component (CLAIM). (T*_3): at h_F != 0, is every invariant set on K Kb Q Qb != 0 on which
-   the level-4 row and W12, W21 vanish with their derivatives a set of equilibria [bb93df15]? Threefolds are excluded
-   (Sec. 3), surfaces in outline, curves open; at Q = 0 a complex invariant curve carries these rows but no level 5
-   (exact, ACCEPTED) [cb52114e]. A first-power identity at level 5 [79b92cce]? One holds locally (numerical) at
-   certified real Killing data with h_F > 0 where linearised level 5 is not rigid but second order is (exact, ACCEPTED)
-   [e79475d4].
+   dimension <= 12 in C^14 (exact, ACCEPTED) [7a3db9fc]; at every constant with w_0 != 0 [19a7fd1f]? (T*_3): at
+   h_F != 0, is every invariant set on K Kb Q Qb != 0 on which the level-4 row and W12, W21 vanish with their
+   derivatives a set of equilibria [bb93df15]? Threefolds are excluded (Sec. 3), surfaces in outline, curves open; at
+   Q = 0 a complex invariant curve carries these rows but no level 5 (exact, ACCEPTED) [cb52114e].

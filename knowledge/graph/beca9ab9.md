@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(T) tree"
 tags = ["N", "vacuum", "near-axis", "cert"]
 status = "proved"
-updated = "2026-12-07 22:40 by the graph merge of round 18 (Claude Opus 5.5)"
+updated = "2026-12-11 by the graph merge of round 20 (Claude Opus 5.5)"
 statement = """
 On the fixed-w_0 quotient chart (t, c, d, a, u, v, eta) give a, u, v velocity degree 1 and eta degree 2; s = u + v and
 G = (omega_F - 4)/(16 t c d). The velocity-leading field is Dt = -2at, Dc = cu, Dd = dv, Da = -a^2,
@@ -68,3 +68,6 @@ position prime (X78)]] (the conics for p > 1).
   profile only through G is not new). G's numerator omega_F - 4 is C3's |g|^2 coefficient: [[556a6c5b|The 4 in omega_F
   = 4 comes from C3 at Q = 0: 5 - 1/2 - 1/2 (M162 Prop. 4)]]. The radial depths: [[0d40f6e8|Radial depths of X89's rows:
   depth 0 profile-free, constants at fixed depths (M159, M162)]].
+- Lean: `QS.VelocityBoundary` (register source this fact, N_proof_nodes §4 (R5), M160 REVIEW 3, M165 Lemma 4; light,
+  frozen 9 Dec, `swarm/X95/REVIEW.md`) proved, kernel-checked (X112 REVIEW §8: `VelocityBoundary`, commit f94c429,
+  check passed); the guard delta h_F != 0 is unused in parts (ii) and (iii) (X112 REVIEW §5).

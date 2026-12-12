@@ -117,43 +117,16 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   write-up published with the Lean proof explains the translation Boozer form -> (B, u) pair. Points it must cover
   (orchestrator's sketch, unchecked): u = (N d_theta + M d_phi)/(MG); the regularity assumption at the axis; M = 0 and
   iota(0) = N/M fall outside (N).
-- After X138's check passes: merge locally, copy X138's 122 modules' build files from `lean_X138` (none imports a module
-  swarm changed since 651af31), `lake build --no-build`, then the local check. Then close R20 (`rules/close/`: graph
-  merge and record side by side, the record's referee, corrections; Opus agents, fresh context). The user (11 Dec 21:10):
-  all of this without asking, once X138's check passes. Opening R21 still needs the user's aim.
-- At the round's close (graph merge): X116's REVIEW §4 proposes [29da3975](a) ACCEPTED (exact, wider scope) and
-  [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
-  (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
-- Cluster: 32663958 (X138/check, `lean/check.sh` at 637b618 in `lean_X138`, 300 GB, 4 h). Caches left: `lean_X134f` (base),
-  `lean_X138` (X103, X123, X124, X131, X133 deleted 19:25). The file-count quota filled again at 19:20 (a parallel copy
-  `lean_X138c`, abandoned): about 20 emptied `lean_*` worktrees with whole checkouts (36,500 files each) take most of it;
-  the user (11 Dec 19:30): yes; all 22 removed at 19:40 (cluster_rm.sh --worktree now takes lean_<ID>). Left: lean_X134f, lean_X138,
-  mhd, mhd_m85a, mhd_m85c. Make lane cluster worktrees lean-only (sparse) and remove them at the lane's merge. Preemption: 32663958 restarted twice; `mit_normal` queue to 24 Dec. X138/collision 32648063: the 38 comparisons through the kernel at 36b66af, aggregate
-  failed (line 20:55); its six numerical modules import modules X138 changed since, so the final cluster `lean/check.sh`
-  rebuilds them (about 2 h; DividedG123 6303 s; job peak 164 GB: ask about 250 GB). X138/branch2 32658500 PASS, copied. Done: 32643526 (X138/branch PASS, 18 modules
-  copied into X138's build), 32647930 (X139/cubic FAIL, the lane's own error; X139 merged; `lean_X139` cache deleted). X135 merged 5f16d91 with its cluster modules. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
-  `CurveNoPoleIIICheck*` modules' lib and ir files into X137's worktree, write X137's INBOX). Lane cluster worktrees:
-  `git worktree add --no-checkout --detach ../lean_<ID> <commit>`, then in it `git sparse-checkout set --cone lean`
-  and `git checkout -q --detach <commit>` (only `lean/`, about 5,200 files instead of 36,500: a whole checkout hit
-  "Disk quota exceeded" on 11 Dec 12:15 although scratch is only 16% used, the user; the main `mhd` checkout stays
-  not sparse), packages linked, `.lake/config` copied, the build a hard-linked
-  copy `cp -al ../../lean_X134f/lean/.lake/build` (24 s, no new files for the file-count limit). Lake rewrites `.trace` and
-  `.setup.json` IN PLACE (every other build file gets a new inode): right after `cp -al`, replace the shared ones by private
-  copies (`find .lake/build -links +1 \( -name '*.trace' -o -name '*.setup.json' \)`, cp -p + mv; about 9,800 files),
-  and let the job refuse to start if any is still shared. (X135b's check had rewritten `CurveNoPoleI`/`TCurve` traces of
-  `lean_X134f` and all copies; deleted from `lean_X134f` 11 Dec 14:33.) The base guard (`lake build --no-build`) is then
-  optional.
-  Copying a lane's cluster-built modules back: only modules whose sources (and imports) have no uncommitted edits in
-  the lane's worktree (`git status --short`); otherwise the copy replaces the lane's newer local build (X135, 09:28).
-  Until 07:00 no orchestrator job ran. The 30-min check (cron b138d2f9) deleted. The scratch quota filled at
-  03:55 (error -122) at only 192 GB used: most likely the file count (a Lean build cache has about 100,000 files). Keep few
-  cluster worktrees with a build cache; delete merged lanes' caches (cluster_rm.sh <worktree>/lean/.lake/build). Caches
-  kept: `lean_X134f` (the full build at b4dd6b8: the base for the next lanes' cluster checks), lean_X103, X123, X124,
-  X131, X133 (their cluster-built modules are in swarm's build; a copy of some in the scratchpad: `hier_art`,
-  `frenet_art`, `germpole_art`, `mwg_art`; swarm's build now also holds X134f's whole QS build). Emptied `lean_*` worktrees: removed 11 Dec 19:40 with the user's go (see below). Cluster repo `.git/gc.log` blocks auto-gc (`bad object
-  worktrees/lean_X134b/HEAD`). `LEAN_NUM_THREADS` bounds how many modules lake builds side by side: never 1 for a
-  build of many modules. check.py fixed (ea32b8d): the axioms file gets the module names as one string. check.py passed a register that
-  still held merge-conflict markers (X136's merge): a check for them would help.
+- R20 CLOSED (11 Dec): X138 merged 17e5eca (QS.N proved, check PASS, `rounds/R20/check_17e5eca.txt`); close by
+  `rules/close/` (graph merge, record, the record's referee, corrections applied); R20's files frozen. R21 is not open:
+  it needs the user's aim (`swarm/ORCH/open_round.sh`). Open questions for the user: graded evidence for the Lean
+  proofs in the graph (the merge recorded QS.N as a note on a221f893: no review grades clean Lean lanes); the
+  comparator; draft files in `QS/Defs/` (below).
+- For the next graph merge (R20's record referee): M158's entry in 58f63063 lacks "delta" in its `covers`. For the
+  user: may unfrozen draft files live in `QS/Defs/` (X103's `JetExpressions`, X125's `CollisionHorner`)?
+- Cluster (11 Dec 23:00): no job queued. Left: `lean_X134f` (the base build cache), `mhd`, `mhd_m85a`, `mhd_m85c`;
+  `lean_X138`, `lean_X138c` removed at X138's merge. Lane cluster worktrees: lean-only (sparse), traces unshared
+  (method above); remove them at the lane's merge. Scratch quota is a file count. `mit_normal` queue to 24 Dec.
 - Watcher, restarted after every exit (run_in_background):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`
 - Memory: shares by what is free (the user, 10 Dec); `swarm.slice` still caps all runs at 9 GB together (15 GB

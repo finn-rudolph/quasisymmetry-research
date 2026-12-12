@@ -1,4 +1,4 @@
-# Last updated 2026-12-09 21:00 by the graph merge of round 19 (Claude Opus 5.5)
+# Last updated 2026-12-11 by the graph merge of round 20 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -498,6 +498,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "8940ea6a",  # Singular
   "cf2727dc",  # msolve
   "da8923c5",  # sympy
+  "664491e9",  # Lean 4 and Mathlib (the kernel), run through lean/check.sh
 ]
 "Q5 class (b)" = [
   "7f2b7ccd",  # Every non-symmetric QS solution lies in class (b) (M8)
@@ -642,6 +643,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "fa5003f0",  # Symmetric level-<=4 solutions at a symmetry point: Fix, a free sign group, Killing points (M128)
   "145cd31a",  # Level 5: orbits are algebraic off E_6, the upper values have dimension <= 4 (X73)
   "58f63063",  # Level 5: zeros and poles of the curvature on an algebraic non-Killing orbit (X73)
+  "9650e2df",  # Realizability of the pole cells by formal germs (X128 open question 2)
   "cb52114e",  # The complex Q = 0 family carries a 9-row invariant curve that is no 8-row curve (M160)
   "29f45d4d",  # Restrictions on a transcendental level-5 closure (X75, X78)
   "a5f03b8f",  # Constant centre at a logarithmically regular polar prime with bounded quadrupoles (X78)
@@ -660,9 +662,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "beca9ab9",  # The velocity boundary of the fixed-profile level-5 rows (X88)
   "b400eeac",  # Transverse divisors give ordinary Puiseux ends: polar divisors of a level-5 closure are invariant (X75)
   "29da3975",  # Type-(ii) poles on formal germs: cell (ii), the chart normal form, 2 x_0^2 = h_F (M176 Lemmas A, I)
+  "bdd41e7f",  # Cell (ii) on formal germs at delta = 0 (X116 open question 1)
   "0d12eb98",  # Logarithmically regular polar primes at h_F != 0 lie on the square-root wall with moving centre (X78)
   "1acb4528",  # No logarithmically regular polar prime at h_F != 0 (X83)
   "0e11e0c0",  # No invariant surface at h_F != 0 (X84)
+  "91338fc7",  # No logarithmically regular pole carried by Dx: the weighted minimum (X127)
   "5d4db2d5",  # A level-5 invariant threefold dominates the positions; p >= 1 at its generic position prime (X78)
   "28d6e278",  # No bounded-centre critical prime at p = 1 on a level-5 invariant threefold (X78 C7)
   "669e3fa2",  # No prime with m = p = 1 on a level-5 invariant threefold (X84)
