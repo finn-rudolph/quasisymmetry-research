@@ -1,0 +1,4 @@
+General identities for (18) and wave transfer agree
+Pressure substitution (40) and tuning coefficient (9) agree
+36 exact rational probes of matrix (52) by the determinant, dot products and full force agree
+PASS
