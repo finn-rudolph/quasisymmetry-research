@@ -1,0 +1,7 @@
+STATUS 16:46 | now: deriving isolated-leaf obstructions | since last: checked pressure maps and identified a way to pair vacuum lines | next: prove all annular cases, audit shear and write up
+
+Read the brief, lane/common rules, statement, R21 aim, Question 2, S5 proposals, X72 formulas and pressure definitions. No inbox at initial check. X145 deadline 20:44 workstation time. Only analytic work so far, no runs.
+
+- For the Issan arbitrary-period ansatz the sign in s only changes a real constant in C2. The positive monomials in S5's rational identity really are positive also in families 2 and 3. The stretched fourth harmonic has the stated normalization.
+- For the annular extension, translated profiles force the same mean of reciprocal strength. This is a quadratic in the second line label after centering, so a compact label circle has exactly two lines at each interior radius, coalescing at both ends. If the relative phase is constant their profiles coincide. A varying phase faces the uniform root bound of BRIEF_NOTES. With finite support, a nonzero coefficient at twice the largest index must be identical on the two lines, giving a discrete relative phase. Check opposite modes by a Laurent expansion at zero.
+- For shear, test both the constant coframe condition in S5 and the stronger necessary condition dF wedged with d(BF) = 0. Avoid branch detours by clearing metric denominators and taking even and odd parts in cos(2 zeta).
