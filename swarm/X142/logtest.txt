@@ -1,0 +1,5 @@
+n=2, both determinant formulas k=1..16 OK, obstruction degree 3, linear coefficient -32
+n=3, both determinant formulas k=1..36 OK, obstruction degree 8, linear coefficient -192
+n=4, both determinant formulas k=1..64 OK, obstruction degree 15, linear coefficient -640
+n=5, both determinant formulas k=1..100 OK, obstruction degree 24, linear coefficient -1600
+all exact checks passed
