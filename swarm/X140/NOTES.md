@@ -1,4 +1,4 @@
-STATUS 16:26 | now: audit and flat-label core accumulation | since last: CLAIM strict pair impossible incl. rank one, shells + regular accumulation for all smooth labels | next: periodic flat case
+STATUS 16:37 | now: audit of optional proof | since last: CLAIM flat-label periodic accumulation equivalent to rotating waveform, q<=3 | next: check pole certificate and main proofs
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -153,3 +153,17 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   handled. Recheck the proofs, particularly the algebraic pole test, and
   organize the unrefereed results for review. Write result.md toward the end.
   No S5 failure found. No cluster requests to date.
+
+## 16:37
+
+- CLAIM in flat.md. For a fully flat defining label and periodic return, shrinking
+  transverse selection requires (54), an analytic rotating waveform in a complex
+  section coordinate z. Conversely such a vacuum field would allow construction
+  of a flat label selecting infinitely many concentric levels, by tuning its
+  gradient there. No example known. Rank one of dz at the centre forces q<=2
+  and simple zeros of curvature. Rank two forces q<=3 and a nonradial density
+  term through degree three, by Theorem (H) of M145 and [38754102], both
+  exact ACCEPTED. This is separate from A and B.
+- Next audit the pole test by direct elimination over Q and review the
+  analytic and differential arguments. No runs or cluster requests pending.
+  No S5 failure identified.
