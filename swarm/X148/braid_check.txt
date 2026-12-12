@@ -1,0 +1,2 @@
+Exact axis, curl, correction skew and mixed trial jet passed
+Exact negative polarization and corrected coefficient (8) passed

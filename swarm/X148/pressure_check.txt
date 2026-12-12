@@ -1,0 +1,7 @@
+Exact modal reduction, inhomogeneous radial signs, two exceptional W identities passed
+Exact seed strength, volume and covector variations passed (time means explicit)
+Exact force balance and Boozer tangential density identities passed
+Exact off-shell variations and collar identities passed on a rational polynomial jet
+Numerical illustration only (9 decimals), d=exp(-40)
+gamma=0.345263401 A=0.852782677 min(H)>0 at integration nodes
+All checks finished
