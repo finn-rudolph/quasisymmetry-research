@@ -1,0 +1,25 @@
+case control strength order 10 pressure order 11
+exact Jbulk, force, mean F, contour, density, winding and trace identities passed
+table columns: d n m tag coefficient
+p 5 terms b8ca7c43673fc71966a1ccd53c4b21a875150ffdac8fc8a9cc499fc5dcf4c8e8
+R 5 terms 1e49b34e4200d719d8eeb4f4143bf7a2c8568454aad8e3e27695468438f2bab0
+J 1 terms b17d810e3dccccab156d8955271616d58bb4d7511ba1ad86916cecc81deeb41e
+F 62 terms f14b916d5599252322f06cd0f4e3085ae444d8ce8d68883b18b87d3156a73d15
+A 65 terms da7cd6dc8d10e4a63d86bd206f59ecd376c4addd4359606c029d2570aacea0a9
+v 1 terms 8c7ea6924d29632f5886464de64d31999acd9520dd5ce35fddefdc46def2b611
+S 0 terms e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+T 0 terms e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+amplitude 0 terms e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+phase 0 terms e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+S counts by degree (orders 1 to D)
+1 0 time []
+2 0 time []
+3 0 time []
+4 0 time []
+5 0 time []
+6 0 time []
+7 0 time []
+8 0 time []
+9 0 time []
+10 0 time []
+first S {}

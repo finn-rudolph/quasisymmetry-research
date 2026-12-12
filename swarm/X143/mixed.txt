@@ -1,0 +1,23 @@
+case mixed strength order 8 pressure order 9
+exact Jbulk, force, mean F, contour, density, winding and trace identities passed
+table columns: d n m tag coefficient
+p 36 terms a90a1c37f9d80d5803be18cfe9c7eb7c0116b75ddde5c092af57e022dbbf7802
+R 36 terms 9c65bcd87bd3163f3ade93a54576355f65cf12163ad8af7890f0625726259f65
+J 33 terms 73802168ec8fcbd7efdb8e4947995f3d9f4ca4f920d08e9139a899be9778a08a
+F 410 terms fcc84a22035e9d733ad7d8782c585fe9bf2718db321b501e5c830e3c8e7687ef
+A 404 terms 6bbf55438cfd4ab787ac9485b989ddc9cd90c2053db58ffc9e8a195c0a42beed
+v 33 terms f493dfd1e65403c8d0e111715ae7f22c874198d084713cb8448af6a90d9051de
+S 402 terms 1d32da79405b43451c7917d9d27bbe8915035fe07054c1401260e1bc93997614
+T 402 terms 1eb6cc542a62cdc6bc360ea6dc57b7b7cf995c284f036d77e9ad0beb1324ce10
+amplitude 32 terms 3b447d3979b5191cb0dd74c84e7ca62518a7d4c5cd77c8e67993e6dcad4a5b1b
+phase 35 terms f0fba0592744fc7a5373240b6c302f1f7d054c7f5d78eacc19065bce179baa31
+S counts by degree (orders 1 to D)
+1 0 time []
+2 4 time [-6, -2, 2, 6]
+3 18 time [-10, -8, -6, -4, -2, 2, 4, 6, 8, 10]
+4 32 time [-14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14]
+5 50 time [-18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+6 72 time [-22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
+7 98 time [-26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26]
+8 128 time [-30, -28, -26, -24, -22, -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+first S {(2, 2, 6, 0): 2/5, (2, -2, -6, 0): -2/5, (2, 0, 2, 0): 4/3, (2, 0, -2, 0): -4/3}

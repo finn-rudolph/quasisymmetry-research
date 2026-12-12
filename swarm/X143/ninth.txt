@@ -1,0 +1,3 @@
+u=exp(i*alpha), s=sqrt(-p/2), through order 2
+f2 = 7*I*epsilon**2*s**2*u**2/48 - 7*I*epsilon**2*s**2/48 - s*u
+f9 = I*epsilon*s**2*u**2/4
