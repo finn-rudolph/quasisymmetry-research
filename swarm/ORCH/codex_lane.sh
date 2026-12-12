@@ -59,7 +59,7 @@ MODEL=${CODEX_MODEL:-gpt-6.3-astra}
 GITDIR=$(git rev-parse --path-format=absolute --git-common-dir)   # $ROOT/.git; in a git worktree the main one's
 CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_roots=[\"$GITDIR\"]"
      -c model_reasoning_effort=\"$EFFORT\")
-[ -n "$MODEL" ] && CFG+=(-c model=\"$MODEL\")
+CFG+=(-c model=\"$MODEL\")   # always explicit: never the Codex config's default (the user, 11 Dec)
 paused() { [ -f "$S/$id.last.md" ] && grep -m1 -v '^[[:space:]]*$' "$S/$id.last.md" | grep -qiE '^[^[:alnum:]]*PAUSED'; }
 log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log"; }
 finished() { [ -f "$WT/swarm/$id/result.md" ]; }
@@ -120,7 +120,7 @@ while [ "$turn" -lt "$max" ]; do
   if [ "$hard" -gt 0 ] && [ "$turn" -gt 0 ] && [ "$(left)" -le 60 ]; then log "time limit reached: no further turn"; timed_out=1; break; fi
   turn=$((turn + 1)); t0=$(date +%s)
   if [ -z "$thread" ]; then
-    log "turn $turn: new session (model ${MODEL:-default}, effort $EFFORT, cores $cores${CODEX_HOURS:+, limit $CODEX_HOURS}, rules $RULES, in $WT${CODEX_MEM_GB:+, cap ${CODEX_MEM_GB}G})"
+    log "turn $turn: new session (model $MODEL, effort $EFFORT, cores $cores${CODEX_HOURS:+, limit $CODEX_HOURS}, rules $RULES, in $WT${CODEX_MEM_GB:+, cap ${CODEX_MEM_GB}G})"
     turn_cmd -C "$WT" "${CFG[@]}" --json -o "$S/$id.last.md" "$FIRST" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
     rc=$?
     thread=$(grep '"thread.started"' "$S/codex_$id.jsonl" | tail -1 | sed 's/.*"thread_id":"\([^"]*\)".*/\1/')
