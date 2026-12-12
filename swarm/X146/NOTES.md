@@ -1,4 +1,4 @@
-STATUS 17:07 | now: high-precision checks and audit | since last: CLAIM exclusion on both entire regular charts for arbitrary filling, proof package written | next: verify formulas and edge cases
+STATUS 17:16 | now: finished, CLAIM no QS torus for either undeformed web in chart under any smooth filling | since last: all three high-precision tests passed, proof audited | next: independent review
 
 Task and scope in [BRIEF](BRIEF.md). I will use the earlier 20:42 deadline in the brief. No cluster requests. Before seeing the lane's restriction I checked branch and status with read-only git commands. I use swarm/sw from here on.
 
@@ -17,3 +17,9 @@ The section of constant profile phase at a real quarter-period has constant pote
 * [lift.md](lift.md) handles all paraboloids and irrational 2κK_g/K ellipsoids by a dimension bound for lifted patches, then a section velocity transporting potential-time jets on an algebraic hypersurface. A trial using only the frozen common-pole fourth derivative lost the needed information (leading terms cancel on the leading second-derivative zero locus). The first varying odd correction in the third derivative instead gives the contradiction.
 * [commensurate.md](commensurate.md) handles the remaining aligned rational 2κK_g/K ellipsoids. The rank determinant forces any varying displayed label on an alternative QS torus to give algebraic field-line curves for a continuum of levels. Comparing residues and then a degenerating period for the three separated forms gives the obstruction.
 * Taken together these would exclude any QS regular torus in the chart, with arbitrary axis/filling. No reliance on a sampled shear or a rigidity conjecture. Still do numerical checks and audit all links before finalizing.
+
+## Completion
+
+[Result and proof roadmap](result.md) gives the theorem, evidence grades, all case splits, numerical reproductions, scope and review priorities. The initial brief deadline was later corrected to 20:45:02. All work is finished well before either cutoff. The 17:10 inbox formatting request is fixed in sections.md. The final comparison in periods §4 uses only the upper endpoint logarithms, since the nearest metric pole already yields the contradiction for every repetition count. No lower-endpoint antiperiodicity argument is needed.
+
+All three numerical checks completed with PASS. See [checks.txt](checks.txt) for the original maps, field, jets, separated forms and flux comparison, [section_checks.txt](section_checks.txt) for angular minors and exceptional endpoint orders, and [orbits.txt](orbits.txt) for the aligned and rational closed lines. The last pair of magnetic periods differs at the 1e-14 scale, making an ordinary floating point test particularly weak. No local process or cluster request outstanding. Independent review remains necessary before any upgrade of the CLAIM.

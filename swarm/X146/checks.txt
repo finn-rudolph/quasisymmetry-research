@@ -1,0 +1,31 @@
+mpmath 1.3.0 digits 66
+paper paraboloid
+  Lb/T axis and s0+0.0005 0.44721359549996 0.44721359549996
+paper reference ellipsoid
+  Lb/T axis and s0+0.0005 -0.042348625897219 -0.042336377614038
+paper exact-transform ellipsoid
+  Lb/T axis and s0+0.0005 -0.20203050891044 -0.201953619328
+aligned commensurate ellipsoid
+  Lb/T axis and s0+0.0005 -2.2475254684301e-67 -2.7692562662776e-67
+shifted paraboloid
+  Lb/T axis and s0+0.0005 0.074718524961817 0.074718524961817
+N=2 paraboloid
+  Lb/T axis and s0+0.0005 -8.8955788760666e-69 -7.8898676859512e-69
+N=2 ellipsoid
+  Lb/T axis and s0+0.0005 -0.0054980368393036 -0.0054979846988794
+Abel squares 1.2707995250909e-65
+Abel sums 2.476823890804e-61
+ODE displacements 2.4109839979468e-67
+aligned return 2.7692562662776e-67
+circulation 3.2641014126049e-66
+divergence 1.1574805003937e-66
+flux derivatives 6.2703810964802e-61
+label 1.0617194846688e-65
+map metric 2.3738919364399e-66
+paper axis targets 4.1846356746752e-56
+paraboloid formula 4.1846356746864e-56
+pole inverse 1.374576120818e-34
+potential and field 9.1157450359294e-64
+potential-time jets 2.4543576743276e-65
+quadrature change 4.3638653639316e-37
+PASS

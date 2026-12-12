@@ -1,0 +1,8 @@
+mpmath 1.3.0 digits 66
+paper paraboloid minor 0.0051509448695686
+paper reference ellipsoid minor -0.84229790177298
+paper exact-transform ellipsoid minor -331.04278424583
+paraboloid simple zero |D*|, |D1|, scaled LHS error 4.7987412756496e-67 16.38834656204 5.757330165395e-18
+paraboloid P zero |P*|, |D*|, scaled second derivative error 1.8660210695846e-67 1.4495487919054 7.274716502469e-20
+ellipsoid simple zero |D*|, |D1|, scaled LHS error 4.9668830174549e-68 0.1792396641297 5.1567389219339e-21
+PASS

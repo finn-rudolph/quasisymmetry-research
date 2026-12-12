@@ -25,8 +25,8 @@ $$
 Use $R=(u+v)/4\in(0,K_g)$, $S=(u-v)/4\in(-K_g,K_g)$, $T_g=(\zeta+K_t)/2$,
 $\lambda=\mathrm{sn}^{-2}R$, $\nu=m_g\mathrm{sn}^2 S$, $\mu=\mathrm{dn}^2 T_g$. The map is
 $$
- (\mathrm{cn} R\,\mathrm{sn}T_g\,\mathrm{dn} S,\ 
- \mathrm{dn}R\,\mathrm{cn}T_g\,\mathrm{cn} S,\ 
+ (\mathrm{cn} R\,\mathrm{sn}T_g\,\mathrm{dn} S,\enspace
+ \mathrm{dn}R\,\mathrm{cn}T_g\,\mathrm{cn} S,\enspace
  \mathrm{dn}T_g\,\mathrm{sn} S)/\mathrm{sn} R .
 $$
 Here $R,S$ use $m_g$ and $T_g$ uses $1-m_g$.
