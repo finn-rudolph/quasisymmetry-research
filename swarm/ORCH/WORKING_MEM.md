@@ -34,7 +34,9 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   Fresh referee queued.
 - **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
   The broader rational normal-map argument is a separate CLAIM.
-- **X147 in review** on 8-11, 2 GB since 17:25, S5-8 ellipsoidal force-free family. X149 brief ready for S5-10.
+- **X147 reviewed**. Apply the derivative sign corrections in REVIEW lines 33–35 to proof.md and e1.md
+  line 45 before reuse. Chart extension and stronger rank test are CLAIM.
+- X149 launch on S5-10, transverse vacuum QP away from revolution, 8-11, 2 GB, 4 h, cluster available.
 - **X146 reviewed**. At close strengthen [2e5d241d] and [796115d9] within both undeformed Jacobi charts.
   Apply the scope qualifications in REVIEW lines 34–39. The weak and individual return extensions are CLAIM.
 - **X148 running** on S5-9, one transverse pressure torus in volume coordinates. Astra xhigh, cores 12-15,

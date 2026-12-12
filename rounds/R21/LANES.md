@@ -1,4 +1,4 @@
-Last updated 2026-12-12 17:30 by the orchestrator
+Last updated 2026-12-12 17:38 by the orchestrator
 
 # Round 21: lanes
 
@@ -13,6 +13,10 @@ Astra (gpt-6.3-astra) max, web search, cores 0-3, 4 GB, 4 h from 12:04 (stop 16:
 `rounds/R21/strategy/` (`PROMPT.md`, `strategy.tex`, `notes.md`). ENDED 13:25 by itself (81 min): `strategy.tex`
 (37 pages, unrefereed): a proposed force-free example whose field stays axisymmetric (only the chosen foliation is
 not), a proposed vacuum-shell obstruction, ten ordered lanes (Sec. "Recommended lanes"). Usage: 39.1M tokens.
+
+The user authorized all viable [S5 proposals](strategy/strategy.tex#L855) on 12 Dec with at most four lanes
+in parallel. S5-1 was dropped because the field stays axisymmetric. X140–X143 cover S5-2 through S5-5,
+and X145–X149 cover S5-6 through S5-10. X144 is the user's separate request for a transverse QH example.
 
 X143 first-test referee (Astra xhigh, cores 12-15, 12 Dec 15:08–15:12, 1,856,224 tokens) reproduced all ten
 outputs. The odd-sector test leaves the requested even modes open. The user asked the same referee to write the
@@ -33,16 +37,6 @@ Remove a candidate when launched or dropped. Keep its source until then (`rules/
   $d\iota/d\psi\ne0$ in a regular flux coordinate [user, 12 Dec]. X144 has this request in its inbox.
   Start a follow-up if needed. Its first constructions have constant transform.
 
-### Authorized for this strategy pass
-
-The user asked on 12 Dec to keep up to four lanes running on the remaining viable S5 proposals.
-See [S5, Recommended lanes](strategy/strategy.tex#L855). S5-1 was dropped because the field stays
-axisymmetric. S5-2 through S5-5 went to X140–X143. X144 is a separate request. The user prioritized
-simultaneous non-resonance and QH on 12 Dec. X144 is pursuing both in `swarm/X144/transverse.md`.
-
-- S5-10. Transverse vacuum QP away from revolution. Find a critical magnetic period and test the full waveform
-  [S5, lines 892–893, `swarm/X141/REVIEW.md` step 3, X149 brief ready].
-
 ### Proposals from lanes and referees
 
 - X141-a. Check the referee's Question 3.a extension on families of large rank through one equilibrium
@@ -62,8 +56,10 @@ simultaneous non-resonance and QH on 12 Dec. X144 is pursuing both in `swarm/X14
   [`swarm/X146/result.md`, `swarm/X146/REVIEW.md` step 2].
 - X146-b. Check the local weak symmetry exclusion and the individual ellipsoidal return test
   [`swarm/X146/review/weak.md`, `swarm/X146/REVIEW.md` line 110, CLAIM].
-- X147-a. Check whether the ellipsoidal field extends across the coordinate cuts to other cores
-  [`swarm/X147/result.md`, Handoff].
+- X147-a. Check continuation of the ellipsoidal field across coordinate cuts and the stronger surface rank
+  obstruction [`swarm/X147/review/sheets.md`, `swarm/X147/REVIEW.md` steps 1–2, CLAIM].
+- X147-b. Test whether flux spacing on a closed-line interval can yield two angular QS leaves
+  [`swarm/X147/REVIEW.md` step 3].
 
 ### Earlier rounds
 
@@ -92,7 +88,7 @@ simultaneous non-resonance and QH on 12 Dec. X144 is pursuing both in `swarm/X14
 
 ## Lanes
 
-Next free ID: X149. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free ID: X150. One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -106,5 +102,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X144 | Non-resonant quasi-helical QS torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 16:37, 4 h | RUNNING. Auditing transverse (1,2m) and resonant (1,3) constructions. Astra xhigh referee queued. See `swarm/X144/NOTES.md`. |
 | X145 | S5-6 Explicit pressure and López families | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 16:44:59, 4 h | ENDED 16:55, 2,992,963 tokens. ACCEPTED single-leaf pressure and annular López exclusions. Astra xhigh referee 4,417,466 tokens. See `swarm/X145/REVIEW.md`. |
 | X146 | S5-7 Jacobi vacuum webs | repository, Astra xhigh, 12-15, 1 GB, cluster | 2026-12-12 16:45:02, 4 h | ENDED 17:16, 13,020,002 tokens. ACCEPTED exclusion for every smooth filling within either undeformed chart. Astra xhigh referee 3,788,351 tokens. See `swarm/X146/REVIEW.md`. |
-| X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | ENDED 17:25, 3,378,715 tokens. Exclusion in the real chart including q=1 under Astra xhigh review. See `swarm/X147/result.md`. |
+| X147 | S5-8 Ellipsoidal force-free family | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:09, 4 h | ENDED 17:25, 3,378,715 tokens. ACCEPTED real-chart exclusion including q=1, with sign corrections. Astra xhigh referee 4,085,123 tokens. See `swarm/X147/REVIEW.md`. |
 | X148 | S5-9 Pressure perturbations in volume coordinates | repository, Astra xhigh, 12-15, 2 GB, cluster | 2026-12-12 17:29, 4 h | RUNNING. Test the QS trace for a filled pressure equilibrium. Astra xhigh referee queued. See `swarm/X148/BRIEF.md`. |
+| X149 | S5-10 Transverse vacuum QP | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-12 17:38, 4 h | RUNNING. Seek a common waveform away from revolution. See `swarm/X149/BRIEF.md`. |
