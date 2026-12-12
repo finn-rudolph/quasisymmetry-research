@@ -40,8 +40,12 @@ Running square_audit
 PASS square_audit
 Running high_audit
 PASS high_audit
+Running infinite_pole
+PASS infinite_pole
+Running no_sign
+PASS no_sign
 Running brief/moment_check
 PASS brief/moment_check
 Running brief/moment_check_planar
 PASS brief/moment_check_planar
-All 23 transcripts reproduced.
+All 25 transcripts reproduced.

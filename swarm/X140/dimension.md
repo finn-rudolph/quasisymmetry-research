@@ -117,7 +117,9 @@ $$
         -(Z+z)(1+w/(4r))H_1-F/r-(2z-Z)/r-J/2 .
 $$
 The constant coefficient in $z$ of the difference is $3J H_1 r/2$.
-Thus $H_1=0$.
+Thus $H_1=0$. Even for $G_*=0$ the same conclusion holds, since the
+coefficient of $z$ is $H_1^2 r(H_1^2 r^2+2H_1r-5)/2$ and $H_1$
+is independent of $r$.
 
 Put $s_*=\max(0,s)<1$, $L=F(0,u,r,z)$. For the following expansion let
 $M_*(h)$ be defined by a single coefficient of the displayed rational

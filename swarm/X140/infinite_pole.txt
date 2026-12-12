@@ -1,0 +1,11 @@
+PASS energy, a equation and definition. Pivots [-21/8*A + 259/32, -5/2*A + 61/8, -19/8*A + 229/32, -9/4*A + 107/16, -17/8*A + 199/32, -2*A + 23/4, -15/8*A + 169/32, -7/4*A + 77/16]
+coefficient 1 30/7*A*D - 19/7*D
+forces D = 0
+coefficient 4 9656/15051*A*C + 60887/120408*A - 17320/15051*C - 182153/120408
+forces C = 41/24*A - 1121/192
+coefficient 2 -19/8*A + 3/4*h + 251/16
+forces h = 19/6*A - 251/12
+coefficient 6 -159243/2624*A*b + 13535/328*A + 214095/2624*b - 362597/2624
+forces b = 4459779/560896*A - 177679063/6730752
+coefficient 8 67803662795/35336448*A - 225081261355/35336448
+PASS inconsistent at order eight

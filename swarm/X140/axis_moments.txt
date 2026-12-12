@@ -1,0 +1,14 @@
+SymPy 1.14.0
+PASS trace energy from G2
+PASS Laplacian degree 0
+PASS Laplacian degree 1
+PASS Laplacian degree 2
+PASS G1
+PASS G2
+PASS area density
+PASS Y transport degree one
+PASS Y transport degree two
+PASS free harmonic quartic cancels
+PASS binormal equation
+PASS normal equation
+PASS general dG=0 equations, no sign assumed.

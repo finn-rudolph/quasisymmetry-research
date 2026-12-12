@@ -3,6 +3,7 @@ PASS value of F
 PASS degree two in Df
 F z*(H1**3*rho**3/2 - H1**2*rho**2 + H1*rho/2 - 2 - 1/(4*rho*u)) + (-H1**3*rho**4/2 + H1**2*rho**3/2 + 5*H1*rho**2/2 - H1*rho/(8*u) + rho/2)/z + G*H1*rho**2*u/(2*B**2) - G*rho*u/(4*B**2)
 PASS constant term in z
+PASS linear term in z
 -2 0
 -1 H1*rho*(4*H1**3*rho**3*u - 24*H1**2*rho**2*u - 4*H1*rho*u + H1 + 64*u)/(8*u)
 0 3*G*H1*rho*u/(2*B**2)

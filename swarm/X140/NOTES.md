@@ -1,4 +1,4 @@
-STATUS 18:13 | now: proof review | since last: CLAIM resonant torus forces nonzero normal T derivative of order 1–4 unless azimuthal, analytic simultaneous labels for finite P | next: audit optional branch and replay
+STATUS 18:41 | now: cross-checks and final integration | since last: CLAIM normalized dG=0 noncircular axis determines field, G quadratic nonzero on binormal, rank one requires cusp | next: replay and document review map
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -359,3 +359,37 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   the resonant normal derivative test. Transcript updated. No inbox,
   pending jobs or S5 failure. Next audit the optional reduction, replay
   and write result.md with a dependency map.
+
+## 18:41
+
+- CLAIM in sign.md. Removed the sign condition (29), including g=0.
+  Thus rank-one flux Hessian for a normalized nonazimuthal pair
+  requires a nonzero cubic on the null line, a cusp. An extra infinite
+  time recurrence and one more order at the two-dimensional ends
+  are needed. In algebraic.md clarified why E constant is impossible
+  in that mixed case. Replayed all 25 original and sign checks.
+- CLAIM in zero_shear.md. Covered the mixed quadratic even with
+  alpha=0 (except the rotational axis itself). The simple infinite
+  time pole actually admits a formal solution through all tested
+  orders. It has constant r identically by the first three equations,
+  but the two turning radii required for real closure cannot exist.
+  On a nonrotational normalized axis with dG=0 the binormal quadratic
+  of G must therefore be nonzero.
+- CLAIM in axis_moments.md and uniqueness.md. The binormal and
+  companion moments with general quadratic and the transport of n.
+  With dG=0 the oriented noncircular axis determines the field with
+  normalized speed. The only possible linear dependence between
+  1,m,m^2+nu^2 would be m constant or a circle locus in m,nu.
+  At zero shear compare the two signs of velocity. With shear use
+  the pole of (86) to force algebraicity, then the logarithmic
+  derivative at exp(2z) infinite and the binormal moment to exclude.
+  A first difference of potentials would then give a fixed nonzero
+  polynomial harmonic for every transverse metric, impossible.
+  Together these imply the axis has no orientation-reversing isometry
+  in the dG=0 case. No claim for all of [b43e3abd].
+- Additional exact internal checks by SW_THREADS=1 SW_TIMEOUT=150
+  swarm/sw run X140 swarm/X140/{zero_shear,high_time,axis_moments}.py
+  (one at a time). The general two cubic traces match the scalar
+  Frenet calculation independently of each other. Tightened the
+  assertion in infinite_pole.py to check three residuals separately.
+  No inbox, outstanding jobs or S5 failure.

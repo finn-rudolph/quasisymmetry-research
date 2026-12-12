@@ -20,6 +20,7 @@ def main():
     print("F",s.collect(F,z))
     eq=s.expand(s.diff(F,rho)+H1*z*s.diff(F,z)-F2.subs(F1,F))
     check(eq.coeff(z,0)-3*J*H1*rho/2,'constant term in z')
+    check(eq.coeff(z,1)-H1**2*rho*(H1**2*rho**2+2*H1*rho-5)/2,'linear term in z')
     for p in range(-2,3):
         print(p,s.factor(eq.coeff(z,p)),flush=True)
 

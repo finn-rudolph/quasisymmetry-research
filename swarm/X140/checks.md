@@ -16,7 +16,7 @@ Singular run has its own 150 s cap and goes through
 next to each script. The driver requires the same transcripts, ignoring
 only runtime and peak memory at the end of the two Singular status lines.
 A failure or difference is reported with exit 3. The
-[full replay output](replay.txt) records 23 passes. No random sampling,
+[full replay output](replay.txt) records 25 passes. No random sampling,
 finite-field evidence or floating-point root decisions enter these checks.
 
 The proofs of A and B for definite labels and the standalone integer
@@ -41,6 +41,7 @@ calculations of that contradiction. Their common input is (30)–(31).
 | [angle](angle.md) §§2–4 | [affine](affine.py), [affine_check](affine_check.py), [affine_full](affine_full.py), [affine_solve](affine_solve.py) | Explicit coefficient and compatibility tables. Use the first two for the inverse power of $F$ at order $e$, the last two for the full $F^0$ coefficient. The first two leave the higher corrections out deliberately. |
 | [angle](angle.md) §5 | [square_audit](square_audit.py), [high_audit](high_audit.py) | Direct arclength residuals of (30)–(31), including all lower weights for the square-root balance and both affine choices. These use a different calculation from the preceding row. |
 | [constant energy](constant_energy.md), [energy](energy.md), [angle](angle.md) | [transforms](transforms.py) | Changes of coordinates in (22)–(25), (41), (42), (46) and the particular solution and pole coefficients in (48). |
+| [without an extremum](sign.md) | [infinite_pole](infinite_pole.py), [no_sign](no_sign.py) | The order-eight recurrence and contradiction over a quadratic number field, the last two-dimensional end and the leading quadratic resultant. The full resultant and the extra chart coefficient are in [bounded](bounded.py) and [chart_edge](chart_edge.py). |
 
 The exploratory [chart.py](chart.py) hit the workstation time limit.
 It is excluded from replay and supplies no evidence. The structural

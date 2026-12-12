@@ -7,4 +7,5 @@ PASS regular quadratic at J=0
 PASS obstruction
 resultant, coefficient of m^6 at J=0: 124416*(-2*al*g + 5*b**2)*(-al*g + 3*b**2)**2
 PASS alternative resultant
+at alpha*g=3b^2: 286654464*J**2*b**6*(16*J + 1)**2*(4194304*J**9 + 7864320*J**8 + 5095424*J**7 + 1744896*J**6 + 333824*J**5 + 36864*J**4 + 2160*J**3 + 104*J**2 - 29*J - 1)
 Done.

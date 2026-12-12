@@ -39,6 +39,7 @@ def main():
     print('resultant, coefficient of m^6 at J=0:',s.factor(res.LC().subs(J,0)))
     check(res.LC().subs(J,0)-124416*(-2*al*g+5*b**2)*(-al*g+3*b**2)**2,
           'alternative resultant')
+    print('at alpha*g=3b^2:',s.factor(res.LC().subs(g,3*b**2/al)))
     print('Done.')
 
 if __name__=='__main__':
