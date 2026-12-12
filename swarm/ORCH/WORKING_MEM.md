@@ -120,7 +120,9 @@ track H starts early (the user, 9 Dec: option (a) of `rounds/R19/RESULTS.md` §2
   [b400eeac] (Theorem B_N) ACCEPTED. Process: X116 (`rules/LANE.md`, Codex in a worktree) could not run `swarm/sw sync`
   (read-only Git index, its sandbox); the orchestrator committed its files. Research lanes in worktrees need a fix.
 - Cluster: 32663958 (X138/check, `lean/check.sh` at 637b618 in `lean_X138`, 300 GB, 4 h). Caches left: `lean_X134f` (base),
-  `lean_X138`, and X103, X123, X124, X131, X133 (merged; deletable). X138/collision 32648063: the 38 comparisons through the kernel at 36b66af, aggregate
+  `lean_X138` (X103, X123, X124, X131, X133 deleted 19:25). The file-count quota filled again at 19:20 (a parallel copy
+  `lean_X138c`, abandoned): about 20 emptied `lean_*` worktrees with whole checkouts (36,500 files each) take most of it;
+  asked the user (11 Dec 19:30) whether they may go. Preemption: 32663958 restarted twice; `mit_normal` queue to 24 Dec. X138/collision 32648063: the 38 comparisons through the kernel at 36b66af, aggregate
   failed (line 20:55); its six numerical modules import modules X138 changed since, so the final cluster `lean/check.sh`
   rebuilds them (about 2 h; DividedG123 6303 s; job peak 164 GB: ask about 250 GB). X138/branch2 32658500 PASS, copied. Done: 32643526 (X138/branch PASS, 18 modules
   copied into X138's build), 32647930 (X139/cubic FAIL, the lane's own error; X139 merged; `lean_X139` cache deleted). X135 merged 5f16d91 with its cluster modules. Done: 32628646 (X137/rows PASS, copied), 32630462 (X136/rows PASS, copied), 32630946 (X135/r1 PASS, copied), 32631693 (X135/sources PASS, copied), 32633127 (X135/faces PASS, copied), 32632556 (X136/finite PASS, copied). When a lane asks: cluster_out.py, meaning, copy the
