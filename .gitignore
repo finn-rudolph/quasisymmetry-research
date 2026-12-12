@@ -51,3 +51,6 @@ __pycache__/
 reports/notes.txt
 
 .anthropic_api_key
+
+# The ORCD resources page (the user, 12 Dec)
+ORCD_resources.html
