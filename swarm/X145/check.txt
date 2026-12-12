@@ -1,0 +1,6 @@
+Arbitrary N: mean, N and 2N coefficients and fixed-E power OK
+Stretched equilibria: fourth power and modulus derivative OK
+Shear section sign +1: inverse derivatives, F jets, (BF)_chi, b_chi, c_chi OK
+Shear section sign -1: inverse derivatives, F jets, (BF)_chi, b_chi, c_chi OK
+Vacuum: sparse polynomial, exceptional frequency, all three top terms OK
+PASS
