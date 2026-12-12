@@ -6,6 +6,9 @@ set -eu
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 id=${1:?usage: codex_referee.sh XNNN}
 [[ $id =~ ^X[1-9][0-9]{0,2}$ ]] || exit 2
+mem=${CODEX_MEM_GB:-3}
+[[ $mem =~ ^[1-9][0-9]*$ ]] || exit 2
+export SW_MEM_GB=$mem
 s=swarm/.state
 dir=swarm/$id
 base=$s/codex_referee_$id
@@ -39,10 +42,10 @@ done
 cores=$(cat "$s/$id.cores")
 [[ $cores =~ ^[0-9]+(-[0-9]+)?$ ]] || fail "invalid core assignment"
 peers=$(swarm/sw status --tsv | awk -v id="$id" '$1!=id && $3=="running" {print $1}' | paste -sd ' ' -)
-prompt="You are the referee of lane $id. Read rules/REFEREE.md. Cores $cores, 3 GB. Running beside you: ${peers:-none}."
-log "starting fresh referee for $id (gpt-6.3-astra xhigh, cores $cores, 3 GB)"
+prompt="You are the referee of lane $id. Read rules/REFEREE.md. Cores $cores, $mem GB. Running beside you: ${peers:-none}."
+log "starting fresh referee for $id (gpt-6.3-astra xhigh, cores $cores, $mem GB)"
 rc=0
-systemd-run --user --scope --quiet --slice=swarm.slice -p MemoryMax=3G -p MemorySwapMax=0 \
+systemd-run --user --scope --quiet --slice=swarm.slice -p "MemoryMax=${mem}G" -p MemorySwapMax=0 \
   -p OOMPolicy=continue taskset -c "$cores" codex --search exec -C "$PWD" --sandbox workspace-write \
   --model gpt-6.3-astra -c 'model_reasoning_effort="xhigh"' --json -o "$base.last.md" "$prompt" \
   </dev/null > "$base.jsonl" 2> "$base.err" || rc=$?

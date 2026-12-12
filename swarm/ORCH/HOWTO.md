@@ -24,7 +24,12 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read `rules/LANE.md`. Cores <a-b>. Time limit <h> h
   from <start>." For a lane that
   edits shared code, add `isolation: "worktree"`. Write the agent's ID into `swarm/.state/<ID>.agent`.
-- **Lane in the repository, Codex:** `setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> >/dev/null 2>&1 & disown`.
+- **New research lane in the main checkout, Astra xhigh:** after assigning cores, checking the brief and
+  committing it with its RUNNING row, run `swarm/ORCH/launch_research.sh <ID>` on the host. Use the R21 row
+  format with setup `repository, Astra xhigh, 8-11, 2 GB, cluster` and time `YYYY-MM-DD HH:MM, 4 h`, substituting
+  the lane's actual values. This starts the lane, saves its PID and queues its fresh referee with the same cores
+  and memory. Check the two logs and the first status line. Never queue a second referee for that launch.
+- **Other Codex launches and resumes:** `setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> >/dev/null 2>&1 & disown`.
   Time limit: `CODEX_HOURS=<h>` (stop at the limit plus 15 minutes, then a final turn). Logs:
   `swarm/.state/codex_<ID>.{log,jsonl}`, `<ID>.thread`, `<ID>.last.md`.
 - **Independent lane:** `swarm/ORCH/independent_lane.sh <ID> codex|claude <a-b> <memory MB> <hours>` (model and
@@ -47,7 +52,8 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
 - **Referee:** fresh Astra xhigh (user, 12 Dec). Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
   For a main-checkout research lane launched by `codex_lane.sh` with its PID saved in `swarm/.state/<ID>.pid`,
-  queue a single fresh review on the same core block, with a 3 GB cap:
+  if no review is already queued, queue a single fresh review on the same core block (default 3 GB,
+  set `CODEX_MEM_GB` for another share):
   `setsid nohup swarm/ORCH/codex_referee.sh <ID> </dev/null >/dev/null 2>&1 &`.
   It waits up to six hours for the launcher's exit and a nonempty result, including across a pause. Check
   `swarm/.state/codex_referee_<ID>.log` and the PID in `.pid`. A missing result after a normal exit needs
