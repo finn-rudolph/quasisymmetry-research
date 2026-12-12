@@ -103,8 +103,8 @@ $$
 has angular derivative $g$, by integration by parts. Change angle by adding $p$ and
 radius to $\sqrt{2s}$, $s=\int_0^r h_{\rm av}(v)v\,dv$, where $h_{\rm av}=\bar h$.
 This is a smooth Cartesian change at zero. Indeed $2s/r^2=2\int_0^1\bar h(ur)u\,du$
-is smooth positive and radial. Its derivative as a map of disks at zero is an invertible
-similarity. This gives $\omega=ds\wedge d\theta$ including a smooth Cartesian polar
+is smooth positive and radial. Thus the Cartesian change of variables has derivative
+at zero an invertible similarity. This gives $\omega=ds\wedge d\theta$ including a smooth Cartesian polar
 model there. The angle origin can be matched to any exterior action chart by a smooth
 shift depending on $s$ on an overlap.
 

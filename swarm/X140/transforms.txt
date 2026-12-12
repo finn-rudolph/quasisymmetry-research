@@ -1,0 +1,40 @@
+PASS S and a
+PASS (22) shifted companion
+PASS (23)
+PASS (22) T prime
+PASS zeta velocity
+PASS A definition
+PASS J definition
+PASS (25) dot A
+PASS (25) dot(J/w) before companion
+PASS affine dot Y
+PASS affine second derivative
+PASS affine J
+PASS v and R
+PASS (41) motion v
+PASS (41) motion e
+PASS (41) motion m
+PASS (41) motion X
+PASS (41) motion Y
+PASS (41) motion s
+PASS (41) motion a
+PASS (41) invariant H
+PASS (42)
+PASS D_x
+PASS D_z
+PASS (41) companion
+PASS (46) dot R
+PASS (46) dot e
+PASS (46) dot m
+PASS (46) dot F
+PASS (46) dot T
+PASS (46) dot H
+PASS (46) dot A
+PASS (46) dot K/v
+PASS (41) n prime
+PASS (41) motion C
+PASS (46) dot C
+PASS (48) square root Euler solution
+PASS (48) pole +
+PASS (48) pole -
+PASS all changes of variables.

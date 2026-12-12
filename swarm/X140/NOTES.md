@@ -1,4 +1,4 @@
-STATUS 17:05 | now: verify optional classifications | since last: CLAIM all non-strict primitive extrema classified, remaining flat core iff intrinsic weak test | next: transformation checks and proof map
+STATUS 17:14 | now: checking implications and exact runs | since last: CLAIM unfoliated vacuum solid excluded by no-pole argument, second short proof of A and B | next: trapped sets and replay
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -231,3 +231,23 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
   argument in §3, without trapping. Strictness is only needed to exclude
   (57) after this change.
 - No S5 failure. No processes or cluster requests pending.
+
+## 17:14
+
+- CLAIM in solid.md. The shell or a regular accumulating sequence
+  suffices on just a regular foliated collar of an arbitrary compact
+  invariant solid torus in a nonvanishing vacuum region. The interior
+  needs no foliation or magnetic axis. The normalized witness quotient
+  has only smooth pole curves by (5) and section coordinates using F.
+  A selected transverse torus cannot cross them. An innermost compact
+  pole forces short periods, hence infinite-order vanishing by uniform
+  bounds on all time derivatives, impossible. The continued witness
+  determines the magnetic return by (60). The primitive has an interior
+  extremum giving the contradiction by extremum.md §3. With a definite
+  filling, §4 instead finishes just by (N) and moment.md, giving a second
+  short proof of both required theorems and the periodic case.
+- Exact internal checks of the changes of variables (22)–(25), (41)–(42),
+  (46), (48) in transforms.py ran via SW_THREADS=1 swarm/sw run X140
+  swarm/X140/transforms.py >swarm/X140/transforms.txt. All passed.
+- No S5 failure or pending runs. Next check stability consequences and
+  prepare a single replay command with comparisons of the transcripts.
