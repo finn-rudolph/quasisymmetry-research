@@ -1,4 +1,4 @@
-STATUS 17:14 | now: writing endpoint C6 orbit and pressure proofs | since last: kernel at degree three by cylindrical pressure | next: exact algebra and audit
+STATUS 17:17 | now: writing a single cubic amplitude for C6 | since last: endpoint/orbits gives weighted fifth traces and M3<=C a^2 M4 | next: verify crossing and make validation scripts
 
 Deadline 21:07 workstation time on Dec 13. No jobs submitted. Use only swarm/X168/ and swarm/sw run X168, with SW_MEM_GB=2 for calculations. See BRIEF.md and BRIEF_NOTES.md for the precise hypotheses, target and preliminary tests. R23 seeks a conceptual simplification. I will grade any new mathematical argument CLAIM pending independent review, and distinguish exact checks from proofs.
 
@@ -71,3 +71,7 @@ Large shear a~s needs grad lambda. Cross the m3 amplitude relation using L4 high
 ## 17:14
 
 endpoint/kernel.md gives the O5 estimates M2<=CsM3, M3<=CsM4 in one pressure calculation (P1) using no strain beyond the core agreement. This also shortens the proof of M3<=Cs a M4 by O7 at three and makes E3,W3=O(s^3 M4) when a~s. For large shear use the d_zeta^2 d_eta projector for psi=Pi3 v3 so d psi=4(e chi-alpha U4)+theta psi+O(s) bar psi+R_D. By (53) index3 with d_zeta, lambda U4=A psi+O(s^2) bar psi+R0. By (52) j4 d_zeta d_eta, lambda chi=B U4+b psi+O(s)bar psi+R1. Use e lambda=O(s) already from degree-five real projection and (L5). Each R norm O(s^3 M4), R0 on Y2 and O(s) times E3,W3, R1 on Y2,E3,W3,k^2 E4, R_D on Y2,E3,W3. Thus lambda^2 d psi=Omega psi+nu bar psi+R where H=4B e-4lambda alpha, R=H R0+4lambda e R1+lambda^2 R_D. Wedge Omega with R gains a full extra factor by collinearity of H, total O(s^5 M4). nu=e O(s^2)+O(s^3). K contraction of the exterior derivative forces grad lambda=O(s) without any further angular projection. Details to be written. No runs.
+
+## 17:17 improvement
+
+The corrected E5 in endpoint/orbits.md applies to E4 via the first quadratic relation and lambda V4=B U4+O(k^2 E4)+Y3. This yields Q4<=C M3, hence the stronger M3~a^2 M4 and E3,W3,M2=O(s M3), even for tiny a. Use a single cubic amplitude for both cases. In the 17:14 plan K psi=(Omega(K)/lambda^2)psi+delta; write H(K)=A^-1(Omega(K)-4lambda P b-lambda^2 theta(K)), hence error delta is o(1)(sup|Omega(K)/lambda^2|+1+d/a) M3 even near cancellation where s/a might blow up. Angular Gram as in (L5) and transverse crossing suffice using ||dR||<=C s a M4; (E8) and E4=O(min(s M4,M3/s)) on the relevant subsequences give these bounds. No need for the separate real projection of e lambda at five. Write this version as the main proof.
