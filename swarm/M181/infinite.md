@@ -158,7 +158,11 @@ $$
 $$
  |\mathcal D(in)|\ge c\,|n|^{21}\,\mathfrak h_0^2 .
 $$
-*Proof.* By determinant §§2–4 and Lemma 6, $a_{21}=\pm a^{(6)}_{16}\cdot(\text{unit})\cdot(\text{second determinant})$. By Lemma 5 in its form for the exact second determinant, its supremum over the meridian is at least $c_0\sup|\mathcal G|^2$, and $\sup|\mathcal G|\ge c\sup|F_*|\ge c'\mathfrak h_0$ because $F_*$ has a zero. All coefficients $a_i$ are bilinear in the jets $T^kH$, $k\le7$, with bounded coefficients, so $|a_i|\le C(\mathfrak h^{(7)})^2$ and
+*Proof.* By determinant §§2–4 and Lemma 6,
+$$
+ a_{21}=\pm\,a^{(6)}_{16}\;\det(M_f)^2J^2I'^5\;\mathfrak d,\qquad \mathfrak d=-\mathcal G^2\big(2\dot\Lambda-\Lambda^2+2\Lambda\nu+4\mu\mathcal G\big),
+$$
+with $\mathcal G,\Lambda,\nu,\mu$ as in proof.md §3. ([factor_check.py](factor_check.py) confirms $a_{21}=\det(M_f)^3\,\mathsf K\,\det{}_{\rm slow}$, $\det{}_{\rm slow}=\pm J^4I'^6\,\mathfrak d$ and (19) of determinant §4 in exact arithmetic on two references that are not isodynamic.) Expanded, $\mathfrak d=3\dot{\mathcal G}^2-2\mathcal G\ddot{\mathcal G}+4F_*\mu\,\dot{\mathcal G}\mathcal G-\hat q\,\mathcal G^2-4\mu\mathcal G^3$ with $\hat q$ bounded. In the proof of Lemma 5 this changes the equation to $4\ddot\Gamma-8F_*\mu\dot\Gamma-\hat q\Gamma\mp4\mu\mathfrak g\Gamma^{-1}=O(\eta\Gamma^5)$, and the same energy argument applies since $\Gamma\ge1$. So $\sup|\mathfrak d|\ge c_0\sup|\mathcal G|^2$ on the meridian, and $\sup|\mathcal G|\ge c\sup|F_*|\ge c'\mathfrak h_0$ because $F_*$ has a zero. Under (G) and $\beta\ne0$ the other factors are bounded below. All coefficients $a_i$ are bilinear in the jets $T^kH$, $k\le7$, with bounded coefficients, so $|a_i|\le C(\mathfrak h^{(7)})^2$ and
 $$
  \big|(in)^{-21}\mathcal D(in)-a_{21}\big|\le C(\mathfrak h^{(7)})^2/|n|=C\,\mathsf R^2\,\mathfrak h_0^2/|n| .\qquad\square
 $$

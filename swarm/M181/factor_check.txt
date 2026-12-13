@@ -1,0 +1,11 @@
+OK   slow row s of M0 as in determinant (17)
+OK   slow row w of M0 as in determinant (17)
+OK   slow row h of M0 as in determinant (17)
+OK   slow row r of M0 as in determinant (17)
+[S] J^4 I'^6 (-G^2 (2 Lam' - Lam^2 + 2 Lam nu + 4 mu G)) / det_slow = -1
+[S] (19) a_s - p_u = -F_* (b_s + A m) along the meridian: True
+[S] a_21 = -1.614424e+09; det(M_f)^3 K det_slow / a_21 = 1; det_slow = 3.133929e+02; a_21/a16 = 9.913797e+02
+[J, j = 1, xi = 1/20] J^4 I'^6 (-G^2 (2 Lam' - Lam^2 + 2 Lam nu + 4 mu G)) / det_slow = -1
+[J, j = 1, xi = 1/20] (19) a_s - p_u = -F_* (b_s + A m) along the meridian: True
+[J, j = 1, xi = 1/20] a_21 = 5.845255e+08; det(M_f)^3 K det_slow / a_21 = 1; det_slow = -1.894101e+00; a_21/a16 = -6.542598e+00
+all checks passed

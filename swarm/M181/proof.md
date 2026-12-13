@@ -194,7 +194,18 @@ by (M4). Gronwall gives $Y_\xi\le CF_\xi^{3/2-\tau}$, and (M4) gives the same fo
 
 **Remark (where the hypotheses enter).** $A(\psi_0)\ne0$ is the coefficient of $s_0$ in (B6). Closedness of the meridian enters in (M2), in Lemma 2 and in Lemma 4(b). The order $j$ enters only through (T). At $A(\psi_0)=0$ use X155 continuation §3 instead, see §5.
 
-**Remark (dependence on $n$).** The constants on one meridian are polynomial in $n$, because $|E|$ is bounded independently of $n$. The rows for $Xe$ and $X(Pe)$ have coefficients of degree two in $n$ (rows.txt), so the Gronwall factor is $\exp(Cn^a\xi)$. So this argument alone is uniform only for $|n|\le c\,\xi^{-1/a}$, and the tail cannot be paid by smoothness, since $F_\epsilon$ is smaller than every power of $\epsilon$. The polynomial of §3 is what controls all high modes at once.
+**Remark (dependence on $n$).** Keep track of $|n|\ge1$ in the proof. In (B6) $|\mathcal R|\le CnY$ and $|inJ+c_u|\ge cn$; $|\kappa|\le C\mathfrak h_0/n$ and (T) holds with $c\,\mathfrak h_0/n$; (B7) holds with $CnY$ and $Cn(Y+U+h)$; $|\Xi|\ge cn$. Then
+
+* (M1) $U\le C(\mathfrak h_0S/n+\mathfrak h_0h/n+nY)+\mathrm{err}$,
+* (M2) $h\le C(\mathfrak h_0S/n+Y+U)+C(\mathrm{err}\,S/n)^{1/2}+C\,\mathrm{err}$,
+* (M3) $\mathfrak h_0S\le Cn^2Y+Cn\,\mathfrak h_0(Y+U+h)+n\,\mathrm{err}$,
+* (M4) $U+h\le CnY+CE_1$, with no restriction on $n$ beyond $\mathfrak h_0$ small.
+
+The rows for $Xe$ and $X(Pe)$ have coefficients of degree two in $n$ (rows.txt), so $|XY|\le Cn^3Y+Cn^2E_1$ and
+$$
+ Y_\xi\le Cn^2\,\xi\,E_1\exp(Cn^3\xi).
+$$
+So the proposition holds uniformly, with a polynomial loss, for $|n|\le c\,\xi^{-1/3}$. Beyond that the factor $\exp(Cn^3\xi)$ is not bounded, and the tail cannot be paid by smoothness alone, since $F_\epsilon$ is smaller than every power of $\epsilon$. For $j<\infty$ the polynomial of §3 controls all high modes at once. For $j=\infty$ see [infinite.md §4](infinite.md).
 
 ## 5. Proofs of the theorems
 
@@ -210,6 +221,6 @@ The fixed modes (continuation §3) simplify: $g=0$ on the join, so (7) gives $k\
 ## 6. Remarks
 
 1. **Why the Carleman route stops and this one does not.** S6's estimate transports $L\cdot U$ along the binormal $L\parallel B\times\nabla\mathcal H$ and needs $L$ transverse to the tori. By Lemma 1 that transversality is $F_*$ up to a unit. The mode method reads the same quantity differently. In a fixed azimuthal mode the row (B6) ties $u$ to $s_0=Xu$ with the factor $A\kappa\propto F_*$, and the transport of both along the closed meridian is incompatible with a $\kappa$ that takes two values; this costs nothing in $\xi$. For all high modes at once the polynomial of §3 needs a finite order of vanishing of $F_*$, which costs a power of $\xi$ that flatness of $K-R$ pays.
-2. **Scope.** Exactly one isodynamic torus between angular tori, $j<\infty$. Accumulating isodynamic tori, isodynamic intervals and $j=\infty$ are not covered; see [infinite.md](infinite.md).
+2. **Scope.** Theorems 1 and 2: exactly one isodynamic torus between angular tori, $j<\infty$. Accumulating isodynamic tori and isodynamic intervals are not covered. For $j=\infty$ Proposition B still holds; what else is known is in [infinite.md](infinite.md).
 3. **Not checked independently.** Proposition B and (A1) are new. The algebra behind (A1) is confirmed on exact jets (§3). The inputs from X155 are accepted there for general $A$ only through determinant §§1–4; (21) and geometry §§2–3 are replaced here.
 4. **History.** A first version of §4 (commit `525f449`) bootstrapped in powers of $\xi$ with an interpolation inequality for $Pe$ and needed $j<\infty$ and flatness. The row for $X(Pe)$ makes both unnecessary.

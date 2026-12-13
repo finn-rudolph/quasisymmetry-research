@@ -44,6 +44,9 @@ Started 11:09. Deadline 15:09.
   -> 4 twice). The strength is `(G^2 + A^2)/rho^2`; both must move together.
 * `wr_columns.py`: `w`, `r` enter the constraint rows only through `(C_i)_w = (T + p_u)^i H`,
   `(C_{i+1})_r = T (C_i)_r + D I' (C_i)_w`. So `D(n)` is bilinear in the tangential jets of `H`.
+* `n6.py`: weights give `deg D6 <= 16`; `a16 = J^2 I' det(M_f) K` exactly at three points (ratio 1).
+* `factor_check.py`: `a_21 = det(M_f)^3 K det_slow`, `det_slow = -J^4 I'^6 d`, `d` the closed form of
+  `second_factor.py` part B, and (19) of X155 determinant §4: all exact on Solov'ev and on the test reference.
 * `d6_general.py`: `D6` has degree 16 also on Solov'ev (with `D6(0) = D6(i) = 0`) and on the test reference;
   with a flux factor `lambda(psi)`, `lambda' != 0`, `D = 0` again and `D6` is unchanged.
   Note: the test reference J is not an integrable frame, so `D6(i) != 0` there is expected.
