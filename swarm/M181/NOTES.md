@@ -1,4 +1,4 @@
-STATUS 12:53 | now: last consistency read, then return | since last: Proposition B's range in n widened to |n| <= c xi^(-2/3) by weighted norms (weights_check.py, exit 0), Theorem D hypothesis now Rf <= C xi^(-1/3+kappa); corrected the description of Rf (not a frequency) and marked the n^(-1/2) scale of the band as heuristic | next: none after the final sync
+STATUS 12:54 | now: done, returning | since last: Proposition B's range in n widened to |n| <= c xi^(-2/3) by weighted norms (weights_check.py, exit 0), Theorem D hypothesis now Rf <= C xi^(-1/3+kappa); corrected the description of Rf (not a frequency), marked the n^(-1/2) scale of the band as heuristic; bilinear_check.py (exact, exit 0) | next: none; open items under Next steps
 
 # M181 notes
 
@@ -52,10 +52,11 @@ Started 11:09. Deadline 15:09.
   -> 4 twice). The strength is `(G^2 + A^2)/rho^2`; both must move together.
 * `wr_columns.py`: `w`, `r` enter the constraint rows only through `(C_i)_w = (T + p_u)^i H`,
   `(C_{i+1})_r = T (C_i)_r + D I' (C_i)_w`. So `D(n)` is bilinear in the tangential jets of `H`.
-* `bilinear_check.py` (exit 0, about 1 min): reference J with j = 1, xi = 0, 1/20, 1/40, 1/80, 1/160, exact rationals.
+* `bilinear_check.py` (exit 0, under 3 min): reference J with j = 1, xi = 0, 1/20, 1/40, 1/80, 1/160, exact rationals.
   `D(n)` is identically zero at xi = 0; `a_i(1/80)/a_i(1/160)` is in [3.99, 4.16] for all i = 3..21
   (4.02 for i = 21, 4.15 for i = 3) and tends to 4. `a_i/a_21` at xi = 1/160 grows to 1.8e19 at i = 4,
-  so the roots of `D` at this reference reach |n| of order 100; this is the size of `C_1` in Lemma 8 there.
+  and `a_19/a_21` is about -1e4, so roots of `D` of modulus about 100 are possible at this reference (roots
+  not computed); that would be the size of `C_1` in Lemma 8 there.
 * `n6.py`: weights give `deg D6 <= 16`; `a16 = J^2 I' det(M_f) K` exactly at three points (ratio 1).
 * `factor_check.py`: `a_21 = det(M_f)^3 K det_slow`, `det_slow = -J^4 I'^6 d`, `d` the closed form of
   `second_factor.py` part B, and (19) of X155 determinant §4: all exact on Solov'ev and on the test reference.
