@@ -30,6 +30,10 @@ def check():
             pairs=max(-y0,-l0,0)
             assert t0>=2*pairs,(name,t0,l0,y0,str(w))
             t0-=2*pairs;l0+=pairs;y0+=pairs
+            if name!='R':
+                # For the fast projection retain x=rX and ell times
+                # each first amplitude. Neither F nor X is required.
+                assert n+l==1 and l0>=1 and 'X' not in w
             counts[t0,l0]=counts.get((t0,l0),0)+1
             if t0 or l0:continue
             x=w.pop('X',0)

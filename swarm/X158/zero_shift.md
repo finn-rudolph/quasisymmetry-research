@@ -1,5 +1,8 @@
 # The constant exceptional shift with a first pair
 
+See [bounded.md](bounded.md) for the joint review path, including
+the repaired [degree-three pole](zero_angle.md#a-pole-of-degree-three).
+
 **Proposition Z, CLAIM with exact internal checks.** Under
 the [surface hypotheses](first_surface.md) with nonzero first
 transport, a bounded tilt is impossible even at the exceptional

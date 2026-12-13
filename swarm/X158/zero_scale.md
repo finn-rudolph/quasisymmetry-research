@@ -69,6 +69,13 @@ coordinates remains. The [check](shift_scale.txt) also shows
 that the opposite phases and index-one cubic do not occur through
 order one in $u$ with $V_0$ held fixed.
 
+As a second check, [the joint Laurent calculation](shift_audit.py)
+keeps inverse variables $1/u,1/V_0$ and directly substitutes
+the jets of $p,T$. For every term $u^a V_0^b$ it finds
+$a\ge\max(0,-2b)$, including the opposite phases. A negative
+power therefore pairs with $u^2$ to give $\ell$ with no
+denominator. See [transcript](shift_audit.txt).
+
 ## Reaching the comparison scale
 
 Take a rational $\beta$ and $K=h^{-\beta}R$, $R$ transcendental.
@@ -179,6 +186,9 @@ by $u$. In the first formula the base jets are constants and
 $X\to-In$. The polynomial comparison in
 [shift_linear.py](shift_linear.py) verifies the following
 identities, [output](shift_linear.txt).
+The [Laurent check](shift_audit.txt) varies the original scaled
+jets of $p,jT$ separately before forming their difference.
+All four linear forms agree coefficient by coefficient.
 
 Write $L_1$ for $3/2$ times the normalized first row at this
 order and $L_2$ for the normalized second. Then

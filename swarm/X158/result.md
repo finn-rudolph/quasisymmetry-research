@@ -60,9 +60,12 @@ five notes and a single replay sequence for this question alone.
 **With an active first pair, the tilt must have a pole above
 generic curvature at every place over either clock endpoint.**
 This new dimension-two conclusion is a CLAIM with internal checks.
-For review use [the nonexceptional case](first_surface.md) and
-[the exceptional case](zero_shift.md) together. Neither case is
-needed for the cubic result.
+For review start with [the common proof in five steps](bounded.md).
+It combines [the nonexceptional case](first_surface.md) and
+[the exceptional case](zero_shift.md). Neither case is needed for
+the cubic result. A [second Laurent calculation](shift_audit.txt)
+checks all four section rows and the first correction against
+X160's complex-disk exporter and its reduced-row certificates.
 
 * [Proposition W+](quadratic.md), **additional CLAIM**, handles
   first activation at degree two on the regular signed section

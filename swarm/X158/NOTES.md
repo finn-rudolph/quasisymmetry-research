@@ -1,4 +1,4 @@
-STATUS 06:51 | now: audit and referee guide | since last: Z pole repaired by two coprime minors in zero_angle.md#a-pole-of-degree-three, shift_pole.txt, CLAIM pending review | next: shortest bounded chain and replay
+STATUS 06:54 | now: replay and second audit | since last: bounded.md gives shortest complete proof chain for both shifts, includes 2110b4d repair, CLAIM pending review | next: verify exact replay and finalize results
 
 ## Work plan and conventions
 
@@ -253,3 +253,15 @@ See [the written repair](zero_angle.md#a-pole-of-degree-three).
 The $st$ limits in the earlier scripts have been corrected and
 replayed. Z is again a complete CLAIM for independent review.
 Keep the exceptional case open in any use until that review.
+
+## 06:54 · Joint proof for review
+
+Use **[bounded.md](bounded.md)** first for the surface result.
+It points to a single projected proof of both shifts, bypassing
+the dimension-three logarithmic comparison and the original
+reciprocal substitution at ordinary shift. All the first-pair
+results remain CLAIM pending independent review.
+[X159 accepted](../X159/REVIEW.md) for the quadratic-first case.
+X161 and X163 have the other first-pair routes, no new blocker
+reported by X161 as of 06:52. Leaving those routes to them as
+instructed. No pending cluster requests.

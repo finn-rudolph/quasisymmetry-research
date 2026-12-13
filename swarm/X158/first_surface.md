@@ -1,5 +1,9 @@
 # Clock endpoints on a surface
 
+For the joint proof of **both** bounded shifts on a surface use
+[the review path](bounded.md). Its only use of this file is the
+fast comparison below.
+
 **Extension of Proposition I, CLAIM.** Use its hypotheses, now
 with transcendence degree two. A bounded tilt $X$ at a place over
 generic $k$ and $\xi=\infty$, $D\log\xi=In$, is impossible if
@@ -20,12 +24,31 @@ at the fast point requires a stronger statement. We give it here.
 
 ## At the fast point the clock cannot tend to either endpoint
 
-Assume the [fast hypotheses](early.md#the-fast-restriction-extends-to-degree-one)
-including the vanishing products. Retain the endpoint as a limit
-along an approaching arc from the original dense open as in
-[X159 F](../X159/fast.md). In the projection keep
+Take $a=1,Y=-4$ with $t=b=s=r=\ell=x=0$ where $x=rX$.
+Also suppose the four products below vanish, and the clock tends
+to an endpoint. Retain the endpoint along an approaching arc
+from the original dense open as in [X159 F](../X159/fast.md).
+Such an arc exists by taking a curve through the point meeting
+the dense open in the larger chart, including $h=0$ there.
+Project to $x,t,a,b,s,Y,r$ and
 $\ell C_\pm=\ell rY A_\pm\xi^{\pm1}$ and the analogous quadratic
-products. The projection and grading give
+products $\ell r^3Y D_\pm\xi^{\pm2}$, dropping absent pairs.
+Use a minimal prime of the completion through which the arc
+factors. On this branch $r\ne0$ in the field, and the prime
+is invariant by characteristic zero.
+
+The field in these variables is regular. Eliminate
+$\ell=r^2/(Y(1-t^2))$. [The first-pair check](first.py) finds
+each angular change linear in $\ell C_\pm$ with no unscaled
+$X$. The quadratic adds $j/2$ times the sum of its products
+to $\delta s$. The product equations are diagonal with rates
+$-2a-\lambda\pm Inr,-2a-3\lambda\pm 2Inr$. Thus the linearization
+of $\Delta=-\delta/(1-x)$ adds a triangular block with positive
+weights $3,3,5,5$ to the seven old weights $1,1,1,1,2,3,4$.
+Weight one stays semisimple. Apply the
+[positive grading of X153 F](../X153/fast.md#grading-at-the-fast-point)
+on this completed branch. Thus for
+$z=r\sqrt{-4/(Y(1-t^2))}$ with $z/r=1$ at the point we have
 $\Delta=-\delta/(1-x)$, $\Delta z=z$,
 $z^2=-4\ell$ as before. Let $L$ be the nilpotent part on the
 graded ring. The leading weight-three coefficient of
@@ -46,7 +69,14 @@ $L$ vanishes on that field by separability over
 $\mathbb C(\xi_0)$. There are no logarithmic terms.
 
 Use $\mathsf X=zX,\ V=z(p-X),\ T_*=zT$ and put $A=[z]\mathsf X$.
-The low tests of [I](early.md) now give
+At orders one and two use only the first comparisons of
+[X153 F](../X153/fast.md#jet-comparison). Indeed the
+[forced changes](first_fast.txt) to $Q,C,M,N$ have weights at
+most $1,1,2,5$ for $k,p,D^i p,D^i T$ of weights $1,1,1+i,i$,
+with amplitudes and $X$ bounded in the grading. Every top
+weight-five change contains a derivative of $T$, so loses one
+order since $D=-V\Delta/z$ and $L=0$. Thus these comparisons
+are unchanged. They give $[z]V=0,\ [z^2]T_*=0$ and
 $$
  0=P=n^2+2A^2,\quad b_{11}=0,\quad
  d_0=12E+7,\qquad E=b_{02}-b_{20},\quad

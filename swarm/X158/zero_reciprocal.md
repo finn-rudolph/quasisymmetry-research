@@ -1,14 +1,17 @@
-# Reciprocal charts when the shift vanishes
+# Reciprocal charts for both bounded shifts
 
 This note verifies the changes needed in
 [the finite-angle](first_reciprocal.md) and
 [infinite-angle](first_horizon.md) arguments of I after the
 [projection](zero_chart.md). On the incoming curves
-$B=V=U=0,\ X=-In$ and $F$ has a pole. Work on the transformed
+$B=V=U=0,\ X=s_0$ and $F$ has a pole. Work on the transformed
 image closures. Each coordinate change is first applied on the
 incoming algebraic curve at finite nonzero $F$ and then extended
 by a limit. We divide by $F$ only where that rational change
-makes sense. We never divide by $\Lambda$ on the section.
+makes sense. We never divide by $\Lambda$ on the section. In
+particular this also works when $s_0\ne-In$. All limits at the
+fast point use [the surface clock argument](first_surface.md)
+with the extended coordinate $h=0$.
 
 ## Finite angle
 
@@ -50,8 +53,9 @@ vanishes in residue. Write
 $$
  r\sim r_0 h^\rho,\qquad \Lambda\sim\Lambda_0 h^\alpha .
 $$
-Both exponents are positive and both functions nonzero in
-the original field. Then $r_0$ is a nonzero scalar from
+Here $\rho>0$ and $\alpha\ge0$, with $\alpha=0$ exactly for
+$s_0\ne-In$. Both functions are nonzero in the original field.
+Then $r_0$ is a nonzero scalar from
 $\delta\log r=-\lambda$. Also
 $$
  \operatorname{ord}_h\ell=2\rho,\quad

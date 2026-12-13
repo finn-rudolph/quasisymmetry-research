@@ -106,6 +106,54 @@ factors $rY A_-h$, including in the two quadratic-in-first
 groups which already have two factors of $\ell$. This proves
 the required regularity, including for the differentiated row.
 
+## Direct check from the complex disk
+
+There is an alternative check of all four projected rows including
+the regularity of $N$. [shift_audit.py](shift_audit.py) uses
+[X160's complex exporter](../X160/review/disk.py) and the
+certificates there for the four reduced representatives. It
+does not use the lift or derivative code of this lane. See
+[transcript](shift_audit.txt).
+
+Start with the substitution in [the scale proof](zero_scale.md#coordinates)
+but keep its $u$ independent of the growing amplitude. Use
+$v=Ku^2$ and $z=K\Lambda/j$, and keep $A=u a_+/K$ free in
+place of 2. Substitute the two original velocity jets directly
+as $u^{-i-1}(P_i,-j(P_i-vQ_i))$. Form the four normalized rows
+as Laurent polynomials in $u,v$. This also checks regularity
+at the singular scale. Now omit the direct cubic and put
+$u=r$, so $v=Y(1-t^2)$, $A=B/Y$ and $f=-V/Y$ for the
+scaled quadratic $f$. Each $Q_i$ has only the denominator
+$Y(1+t)$ since $r^{i+1}D^i(p-jT)$ is divisible by $1-t$.
+This follows also from $D\log(p-jT)=\alpha-j\beta$.
+
+To count powers correctly use independent decaying terms.
+Thus the scaled decaying first term is a constant times
+$h r^3/v$, and the decaying quadratic a constant times
+$h^2 r^5/v$. In a monomial write $r^i v^k z^d$ for the
+remaining powers after this conversion, $g$ for the number
+of growing factors $A,f$ and $q$ for the number of $Q_i$.
+Multiply all rows by $Y$. For every monomial of every row,
+including all 5268 in the last, the check gives
+$$
+ i\ \ge\ 2\max(0,-k,q+g-1-k,d-g).
+$$
+Replace that many pairs of $r$ by $\ell v$ where the number
+of pairs is the maximum on the right. All exponents of $Y,v$
+are now nonnegative and $z$ combines with $B,V,\ell$ as
+$-F,U,\Lambda/j$. This proves regularity near $t=1$ without
+dividing by $Y$ or either projected amplitude.
+
+On the section at $X=-In$, take generic $z$ and set $u=0$,
+$F=-zB,\ U=zV$. Substitution of the field in the eleven
+**form** lines, with $\delta z=2(z-t)$, gives exactly $0,0,R,N$
+after multiplication by $Y$. This verifies the identities on
+the full projected section by regularity. Indeed $BU+FV=0$
+defines an irreducible hypersurface with the indicated dense
+parametrization, and no other relation between $B,V$ was used.
+The pivots of the first two rows for the field are nonzero
+by [the original polar solve](first.txt).
+
 ## Positive curves on a surface
 
 Use the reduced irreducible algebraic image surface in the
