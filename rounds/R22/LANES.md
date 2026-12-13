@@ -1,4 +1,4 @@
-Last updated 2026-12-13 04:33 by the orchestrator
+Last updated 2026-12-13 04:34 by the orchestrator
 
 # Round 22: lanes
 
@@ -47,7 +47,8 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 circularity of the axis. With [X153](../../swarm/X153/REVIEW.md), [X151](../../swarm/X151/REVIEW.md#10-application--accepted-within-the-stated-coverage)
 gives this for a definite disk and nonzero relative phase speed unless one of the first three
 degrees of the angular defect appears. That requires a constant rational transform near
-the axis of reduced denominator 1, 2 or 3.
+the axis of reduced denominator 1, 2 or 3. [X156](../../swarm/X156/REVIEW.md) covers a zero
+Hessian of the action primitive, leaving rank one as the remaining degenerate case.
 
 ### First choices for Question 1
 
@@ -80,7 +81,7 @@ the axis of reduced denominator 1, 2 or 3.
 
 ## Lanes
 
-Next free IDs: M180 (Claude) and X159 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X160 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -94,6 +95,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | ENDED 02:34, 81,253,076 tokens. ACCEPTED algebraicity of real analytic germs from four particular rows through level five. [Astra xhigh referee](../../swarm/X153/REVIEW.md) 11,104,301 tokens. |
 | X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | ENDED 03:35, 50,354,296 tokens. ACCEPTED a circle forces actual local symmetry in every Hessian rank, including flat primitives. [Astra xhigh referee](../../swarm/X154/REVIEW.md) 7,185,773 tokens. |
 | X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. ACCEPTED propagation through any regular pairing zero and one-leaf criterion under angular QS throughout. [Astra xhigh referee](../../swarm/X155/REVIEW.md) 4,717,129 tokens. |
-| X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. [CLAIM](../../swarm/X156/result.md) circularity for every zero Hessian, with arbitrary current and both quartic signs. Astra xhigh referee running. |
+| X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. ACCEPTED global symmetry for the entire zero-Hessian case. The quartic is round in physical normal coordinates. [Astra xhigh referee](../../swarm/X156/REVIEW.md) 3,791,756 tokens. |
 | X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | RUNNING. [Brief](../../swarm/X157/BRIEF.md) Cover both kernel orientations and flat residual minima. |
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Include first cubic transport at denominator one if the argument extends. |

@@ -48,18 +48,19 @@ on 8e95003, the R21 close. R21's files are frozen.
   level5.md this settles real (R6_p) on the particular branch.
 - X154 and referee finished 03:35 and 03:50 on 13 Dec. ACCEPTED a circle suffices for
   local rotation in every Hessian rank. With Q5 this covers primitives vanishing through
-  degree four. See X154 review for graph text. Remaining priorities are nonzero quartic
-  with zero Hessian, rank one, and nonzero angular defect jets at low denominators.
+  degree four. See X154 review for graph text.
 - X155 and referee finished 03:51 and 04:07. ACCEPTED propagation across all regular
   A=0 tori including flat transitions, and one rotational leaf with rotational strength
   suffices under angular QS throughout. X154 and X155 together reduce Q1 to proving
   circularity in every rank. Referee's extra A=0 criterion is a separate CLAIM.
-- X156 ended 04:21, referee on 8–11, 2 GB. CLAIM circularity in the entire
-  zero-Hessian case, including the companion moment with arbitrary means.
+- X156 and referee finished 04:21 and 04:33. ACCEPTED global symmetry at zero Hessian.
+  A nonzero quartic is round in physical normal coordinates. Use corrected 24 and both
+  means in graph text. Rank one is now the only unresolved degenerate case.
 - X157 running on rank-one axes, including flat residual minima. Cores 12–15, 2 GB, 5 h Astra Persistent.
 - X158 running on denominator three and degree-three activation in coordination
   with X152. Cores 4–7, 2 GB, 5 h Astra Persistent. Both now have candidate
   cubic obstructions using different tests. Inboxes updated at 04:22.
+- X159 brief writer on first quadratic activation. Cores 8–11, 2 GB, 5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -154,4 +155,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X159 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X160 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

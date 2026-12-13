@@ -1,0 +1,8 @@
+OK velocity gradient, trace invariant and cubic contraction
+OK arbitrary curve variation, including off-energy corrections
+OK five quartic coefficients in any direction
+OK w-parametrized moments without a moving-frame ansatz
+OK untranslated polynomial comparison and drift sign
+OK square branch in U and dU/dr
+OK degree-zero balance at infinity, free constant K
+PASS
