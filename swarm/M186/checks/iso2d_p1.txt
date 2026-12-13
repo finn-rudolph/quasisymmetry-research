@@ -1,0 +1,9 @@
+prime 2147483629 | psi solves psi_rho = f and psi_Z = sqrt(c) to order 14 : True
+unit strength, G^2 = rho^2 - a(psi): True
+H = 0: True | chi = 0: True | g = eta t: True | Shat = -2(1+eta)t: True | p_u = 2g: True
+beta = rho P/b (normal force, Lemma 1): True | J c/Q = 2P/b^2: True
+j_u = (A' + A p')/b^3: True | c_u (coefficient of u in P e at D^0) = 0: True | k/G = a U0/G^4 + x P/G^2: True
+eight-column determinant identically zero: True | w column (X s0 entries) vanishes in all eight rows: True
+six-column degree 16 | a16/[J^2 I' det(L_f M_f^i)] = 1
+nine columns on the isodynamic reference: degree six-column 16, nine-column 37 | a37/[2 a16 (Q/c)^3 C^18 W_c] = 1
+omega + C = (A + zeta x)/(rho G): True | g_c = (1 + 2 A zeta + zeta^2 x)/G^4: True | X x = 2 x U0/G^2: True

@@ -38,9 +38,9 @@ My checks are those of a second reader of the referee's text, not of a third par
 | shells.md, closed family (2), existence and uniqueness of $v(e)$, regularity of the curve | **Correct** | By hand (Chebyshev covariance signs); exact A6; numerical B1–B2. Reproduces the brief's numerical meridian ($e\approx0.413$ gives $\mathcal K=1.900$, $P=1.063$) |
 | shells.md, return angle (3), $d\Theta/de>0$, $de/d\psi\ne0$ | **Correct** | By hand (all three inequalities); exact A4 ($K^2=-3$); numerical B1, B3, closure_flow ($d\Theta/d\psi\approx-6.3$ at $e=1/2$) |
 | shells.md, transfer to the smooth rotational side and to the actual field; $h=0$ for a common line | **Correct** | By hand, §3.1 |
-| return.md, (R) for a common line at $j=\infty$ | **Correct** | §3.2; algebra: [generic2d](checks/generic2d_p0.txt), [fixed_mode_degrees.txt](checks/fixed_mode_degrees.txt) |
-| line.md, (L) at $j=\infty$ | **Correct**, with the two precisions of §4 | §3.3; algebra: [rows_direct.txt](checks/rows_direct.txt), [vblock_minor.txt](checks/vblock_minor.txt), [nine_indep.txt](checks/nine_indep.txt), generic2d, [jc_geometry.txt](checks/jc_geometry.txt) |
-| Closing example (smooth flat perturbation, rotational, angular on every nearby leaf) | **Correct in outline** | Defect equation, leading coefficient and the theorem's hypotheses checked (§3.4). The Volterra remainder was read, not rewritten |
+| return.md, (R) for a common line at $j=\infty$ | **Correct** | §3.2; algebra: [generic2d](checks/generic2d_p0.txt), [fixed_mode_degrees.txt](checks/fixed_mode_degrees.txt); joining jets: [iso2d](checks/iso2d_p0.txt) |
+| line.md, (L) at $j=\infty$ | **Correct**, with the two precisions of §4 | §3.3; algebra: [rows_direct.txt](checks/rows_direct.txt), [vblock_minor.txt](checks/vblock_minor.txt), [nine_indep.txt](checks/nine_indep.txt), generic2d, iso2d, [jc_geometry.txt](checks/jc_geometry.txt) |
+| Closing example (smooth flat perturbation, rotational, angular on every nearby leaf) | **Correct** | By hand: system (4), hypotheses of the Banach-scale theorem, remainder iteration (§3.4). Exact: the leading coefficient by a route that avoids (4), [example_linear.txt](checks/example_linear.txt) |
 | Control nine.py (degree 37, coefficient ratio 1) | **Reproduces**; sample is degenerate for another determinant, see Important 4 | [nine_variant.txt](checks/nine_variant.txt), nine_indep, generic2d |
 
 **Strongest unconditional result** (finite order: M181 Theorems 1–2, accepted; infinite order: this
@@ -163,7 +163,8 @@ $h\equiv0$.
   referee's type (exact rationals), and at two generic references modulo two primes.
 * **Simple resonance.** For a fixed mode, (7) divided by $(Q/c)E_1$ has $u$-coefficient
   $in\,2P_0\,b(\xi,0)^{-2}\exp(in\int C\,dl)$ up to flat terms. I checked $c_u=0$ in the joining jets
-  ($j_u=(A'\Phi+Ap')/b^3$, $\alpha-p_u=-3g$) and $Jc/Q=2P_0/b^2$ by hand. With $a(0)=0$ the two
+  ($j_u=(A'\Phi+Ap')/b^3$, $\alpha-p_u=-3g$) and $Jc/Q=2P_0/b^2$ by hand, and then on an exact local
+  isodynamic field (§3.5). With $a(0)=0$ the two
   amplitudes separate at cost $\xi^{-1}$, and $\sup_t Y_0(t)/t^M$ absorbs $C_n/M$.
 * **Geometry.** $\rho G^5J_c$ is a cubic in $x=\rho^2$ without constant term; the $\zeta=0$ formula of
   line.md is exact; $\partial_xg_c<0$ because $\zeta^2(x+A^2)+4A\zeta+2$ has negative discriminant
@@ -171,18 +172,69 @@ $h\equiv0$.
 * **Exceptional case.** Entries of row $i$ on $(\sigma,X\sigma,X^2\sigma)$ have degrees at most
   $(i+2,i,i)$ with top coefficients $(-C)^i(Q/c)(g_c,\cdot,1)$ (generic2d). So the remainder in the
   $V$ row is $O(N^{-1})$, and $r=8$ already suffices; the referee's $r=10$ and $O(N^{-1/2})$ are safe.
+* **Finite-difference step at infinite order.** [X155 §4](../X155/continuation.md#L149) needs a real top
+  coefficient with a nonzero derivative of finite order in the meridional plane at each point of the
+  join, and $F^\delta=o(\epsilon)$. Both hold: $v$ is flat at the join, and
+  $a_{37}=\pm2a^{(6)}_{16}(Q/c)^3C^{18}W_c$ has order at most $4+18+\operatorname{ord}W_c$, the $18$ being
+  transverse when $a(0)=0$. The loss is a power of $F$, not of $N$, so the modes
+  $n_0\le N\lesssim\epsilon^{-18}$, where $C^{18}N$ is small on the whole slab, are covered. The omitted
+  $w$ column is a quadratic error by (3) of line.md.
 
 ### 3.4 Closing example
 
-$\Delta^*\psi=NG-(k+z)G$ and $W=G^2+\hat a-\rho^2$ give the last equation of (4) with no $\delta'$.
-The coefficient: $G^2k=az+\rho^2PG$, $Gz=K-xP/2$ give
-$-2(k+z)+\rho^2P/G=-\rho^2(2K-aP)/G^3$, hence $-(2K-aP)/(\rho^2-a)^2$, nonconstant on the meridian and
-nonzero since $2K/P>a$. The right side of (4) is affine in first angular derivatives. I read
+**System (4).** For a normal flow $\partial_\psi r=VN$: $\partial_\psi T=(V_\vartheta/h_*)N$,
+$\partial_\psi h_*=-Vkh_*$. $\Delta\psi=NG+G\operatorname{div}N=NG-kG$ in the plane, so
+$\Delta^*\psi=NG-(k+z)G$. With $W=G^2+\hat a-\rho^2$ and $\Delta^*\psi=-\rho^2p'-\hat a'/2$,
+$\partial_\psi W=2G(k+z)-2\rho^2p'-2V\rho^2z$, which is the last equation of (4). The terms $\hat a'$
+cancel, so $\delta'$ does not occur.
+
+**Coefficient.** On the unperturbed solution the bracket in (4) vanishes, which is $G^2k=az+\rho^2PG$.
+Its derivative in $\hat a$, directly and through $G$, is $V[-2(k+z)+\rho^2P/G]$. With $Gz=K-xP/2$ this is
+$-\rho^2(2K-aP)/G^4$, and $|B|^2=1+W/\rho^2$. It is nonconstant on the meridian and nonzero since
+$2K/P>a$.
+
+**Existence.** The right side of (4) is affine in first angular derivatives. I read
 [Baouendi–Goulaouic §1](https://www.numdam.org/item/JEDP_1977____1_0.pdf): real $t\in[-T,T]$, joint
 continuity into $X_{s'}$, Lipschitz constant $C/(s-s')$, $\|F(t,0)\|_s\le M/(1-s)$; a unique $C^1$
-solution for $|t|<a(1-s)$. This is what shells.md uses. The remainder $O(tD(t))$ is the standard
-iteration with strip loss; I did not rewrite it. To make a side angular, $\delta$ must be nonzero on
-every punctured neighbourhood of $0$ on that side.
+solution for $|t|<a(1-s)$. This is what shells.md uses.
+
+**Remainder.** Let $u,u_0$ be the perturbed and unperturbed solutions, bounded on a common strip, and
+$e=u-u_0$. Then $e'=L(t)e+\sigma(t)$ with $L(t)=\int_0^1\partial_uF_\delta(t,u_0+\theta e)\,d\theta$
+**linear**, $\|L(t)\|_{s\to s'}\le C/(s-s')$, and $\sigma=F_\delta(t,u_0)-F_0(t,u_0)=O(|\delta(t)|)$
+on every smaller strip. With $S(t)=\int_0^t\sigma$ and the Volterra operator $\mathsf K$ of $L$,
+$e=\sum_{j<J}\mathsf K^jS+\mathsf K^Je$. For each $j$ separately split the loss $d$ into $j$ equal
+parts: $\|\mathsf K^jS(t)\|_{s-d}\le (Cj/d)^j(t^j/j!)\,CD(t)\le(eCt/d)^jCD(t)$, and the last term is at
+most $(eCt/d)^J\sup\|e\|_s\to0$. So $\|e(t)\|_{s-d}\le2CD(t)$ for $t<d/(2eC)$. Linearity of $L$ is what
+allows a different splitting for each term. Write $\mathcal R(u,W,\hat a)$ for the right side of the
+last equation of (4). Then $W(t)=\partial_{\hat a}\mathcal R\,|_{\psi=0}\int_0^t\delta+O(tD(t))$: the terms
+linear in $e$ and $W$ give $tD(t)$, freezing the coefficient gives $tD(t)$, and
+$\int_0^t\delta^2\le\sup_{[0,t]}|\delta|\,D(t)$.
+
+**Separate exact check** ([example_linear.txt](checks/example_linear.txt)). Take $\hat a=a+\varepsilon\psi^m$
+and linearize Grad–Shafranov in $\varepsilon$ in fixed coordinates, with the Cauchy data kept on the
+join. This does not use (4). In coordinates $(s,Z)$, $s=\psi_0$, the first-order strength is
+$$|B|^2-1=-\varepsilon\,\frac{2K_0-a_0P_0}{(m+1)(\rho_J(Z)^2-a_0)^2}\,s^{m+1}+O(s^{m+2}),$$
+with no terms $s^j$, $j\le m$. Verified as power series through $Z^3$ ($m=1$), $Z^2$ ($m=2$), $Z^1$
+($m=3$) at two base points, exact rationals. This is the display of shells.md with
+$\int_0^\psi\delta=\varepsilon\psi^{m+1}/(m+1)$, and it confirms that neither $\delta$ nor $\delta'$ enters.
+
+To make a side angular, $\delta$ must be nonzero on every punctured neighbourhood of $0$ on that side.
+
+### 3.5 The joining jets on an exact local isodynamic field
+
+[iso2d_p0.txt](checks/iso2d_p0.txt), [iso2d_p1.txt](checks/iso2d_p1.txt): unit shell through a rational
+base point, flux series from the profile ODEs, rows generated by my program, two primes. Closedness of
+the meridian is not used.
+
+* $H=0$, $\chi=0$, $g=\eta t$, $\widehat S=-2(1+\eta)t$, $p_u=2g$, $\beta=\rho P/b$, $Jc/Q=2P/b^2$,
+  $j_u=(A'+Ap')/b^3$, $c_u=0$, $k/G=aU_0/G^4+xP/G^2$, $Xx=2xU_0/G^2$: all hold.
+* With a nonconstant $\zeta(\psi)$: $\omega+C=(A+\zeta x)/(\rho G)$ and
+  $g_c=(1+2A\zeta+\zeta^2x)/G^4$ hold; the nine-column polynomial has degree 37 and
+  $a_{37}/[2a^{(6)}_{16}(Q/c)^3C^{18}W_c]=1$; the six-column degree is 16 with the closed form of Lemma 6.
+* The eight-column determinant vanishes identically there, because the whole $w$ column
+  $(T+p_u)^iH$ does. So on an isodynamic reference the common-line polynomial carries no
+  information at any frequency, and near the join it is useful only where $H$ is large against a
+  power of $1/N$. This is why return.md needs a second mechanism, the return multiplier.
 
 ## 4. Precisions and small corrections
 
@@ -211,8 +263,8 @@ $$a^{sw}_{14}=\pm\,a^{(6)}_{16}\,\mathcal G,\qquad \mathcal G=\frac{TF_*+AmF_*^2
 *Proof.* In the split coordinates of X155 §2 the fast block uses rows 2–5, with exponents
 $1+2+3+4$, and the slow block on $(s,w)$ uses rows 0 and 1: $(J,H)$ and
 $(TJ+Ja_s+Hb_s,\ TH+Hp_u)$. Their determinant is $J\,TH-H\,TJ+JH(p_u-a_s)-H^2b_s=J^2I'\mathcal G$ by
-X155 (19). The total order is $6\cdot5+10-12=28$ (six rows of order 5 after X155's scaling, fast exponents, column weights $0,1,1,2,3,5$). $\square$ Verified on two generic references at two
-primes: degree 14 and ratio $+1$ (generic2d, line "six columns (y,d,u,e,s,w)").
+X155 (19). The row orders $5,5,6,7,8,9$ sum to $40$, the column weights $0,1,1,2,3,5$ to $12$, and
+$40-12=2\cdot14$. $\square$ Verified on two generic references at two primes: degree 14 and ratio $+1$ (generic2d, line "six columns (y,d,u,e,s,w)").
 
 **Consequence.** Solve the six scaled rows for $(\tilde y,\tilde d,\tilde u,\tilde e,\tilde s,\tilde h)$
 as in (3) of return.md. By Cramer's rule and Lemma A the $h$ component of the top inverse applied to
@@ -269,27 +321,31 @@ order, is then the tool for the remaining modes.
 
 ## 7. Not done, limits, ideas
 
-* The accepted inputs of X155 §1 and §4 (error calculus, zero mode, finite differences), X162 §1 and
-  M181 Lemma 5 were read, not re-derived line by line. Lemma 5 is not needed with §5.1.
+* The accepted inputs of X155 §1 (error calculus, zero mode), X162 §1 and M181 Lemma 5 were read, not
+  re-derived line by line. Lemma 5 is not needed with §5.1. For X155 §4 I checked that its hypotheses
+  hold in the use made by line.md (§3.3).
 * The degree bounds 14, 16, 21, 37 are proved by the order counts and confirmed on samples (three
-  exact, two generic at two primes). I did not make a symbolic proof over a free differential algebra.
-* The identities $c_u=0$, $p_u=2g$, $Jc/Q=2P_0/b^2$ on the joining jets were checked by hand only;
-  no exact isodynamic sample was run with my program.
+  exact, two generic and one isodynamic at two primes). I did not make a symbolic proof over a free differential algebra.
+* The base points of iso2d and example_linear lie on local isodynamic shells, not on a closed
+  meridian. The statements tested are local, so this loses nothing, but no program of mine runs on a
+  member of the closed family (2).
+* The flat case of the closing example rests on the hand argument of §3.4. The exact check uses
+  $\delta=\varepsilon\psi^m$ and first order in $\varepsilon$.
 * §5.1 and §5.2 are mine and unreviewed.
 * Ideas not pursued. (a) Does $(\star)$ with the shear give (R) across a *closed set* of isodynamic
   leaves when the line is supplied (M181 open question 2)? The argument above is on single meridians
   plus one short transverse step, so it looks plausible; about a day. (b) For $a(0)=0$, replace the
   polynomial by the three-point relation on the meridians $\xi\ge N^{-1/9}$ plus a transverse step.
-  (c) An exact run of generic2d on a member of the closed family, to test $c_u=0$ and
-  $a^{sw}_{14}\to0$ linearly.
+  (c) A run on a member of the closed family (2) with a small strength profile added, to see
+  $a^{sw}_{14}$ vanish linearly and $a_{21}$ quadratically.
 
 No runs are unfinished. No cluster request was made.
 
 ## 8. Files
 
 All in [checks/](checks/), run as `SW_MEM_GB=2 swarm/sw run M186 swarm/M186/checks/<name>.py` from the
-root (generic2d takes the prime index 0 or 1). Each writes `<name>.txt`. Total run time under two
-minutes.
+root (generic2d and iso2d take the prime index 0 or 1). Each writes `<name>.txt`. Total run time under
+three minutes.
 
 | Program | Content | Level |
 |---|---|---|
@@ -301,7 +357,10 @@ minutes.
 | nine_indep, eight_indep | own derivation, references $\psi=\phi_0\rho^2/2+Z$ | exact |
 | generic2d | own derivation, generic cubic $\psi$: degrees 14, 16, 21, 37, all top coefficients, row and transport orders | modulo $2^{31}-1$ and $2147483629$ (CLAIM per prime) |
 | fixed_mode_degrees | degree table of the weighted fixed-mode estimate | modulo $2^{31}-1$ |
+| iso2d | own derivation on an exact local isodynamic field: joining-jet identities, degrees 16 and 37, vanishing eight-column determinant | modulo the same two primes |
+| example_linear | closing example, leading strength variation from linearized Grad–Shafranov | exact rationals, truncated series |
 
 A first version of rows_direct with symbolic functions was stopped by the 900 s limit without output
-and replaced; the line "closure defect" in shell_family.txt is the integrator's default tolerance and
+and replaced; a first version of example_linear ran out of memory (untruncated substitution) and was
+rewritten; the line "closure defect" in shell_family.txt is the integrator's default tolerance and
 is superseded by closure_flow.txt.

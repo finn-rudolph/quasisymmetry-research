@@ -1,4 +1,4 @@
-STATUS 16:36 | now: generic (non-symmetric) 2D-series control of the 8- and 9-column polynomials, then result.md | since last: rows with sources verified against the strain equations (rows_direct); repeated-block minor exact (vblock_minor); J_c==0 on join iff outer pairing B.K_+ = 0 (jc_geometry); independent reimplementation reproduces deg 16 / deg 37 / top coefficients at 3 samples (nine_indep); Nishida statement read in source | next: write result.md
+STATUS 17:06 | now: final consistency pass on result.md, then return | since last: result.md complete; iso2d (joining-jet identities and degrees 16/37 on an exact local isodynamic field, two primes) and example_linear (closing example's leading coefficient from linearized Grad-Shafranov, exact) both pass; Volterra remainder of the example re-derived by hand; X155 section 4 hypotheses checked for line.md's use | next: sync and final message
 
 # M186 notes (review of M181 referee additions at j = infinity)
 
@@ -25,3 +25,24 @@ STATUS 16:36 | now: generic (non-symmetric) 2D-series control of the 8- and 9-co
 
 ## Dead ends / cautions
 - rows_direct.py first version (generic sympy Functions + quartic psi) ran > 10 min with no output; rewritten with explicit polynomials.
+- checks/generic2d.py (two primes, two seeds): own derivation on a generic cubic psi. Nine columns deg 16/37 with ratio 1; V-entry degrees
+  (i+2,i,i) and tops; eight columns in X155 coordinates: row orders, deg 21, a21 = a16 det(M_f)^2 J^2 I'^5 d (ratio +1); six columns
+  (y,d,u,e,s,w): deg 14, a14 = a16 G, G = (T F + A m F^2)/I' (ratio +1)  -> Lemma A of result.md section 5.1; transport orders.
+- checks/fixed_mode_degrees.py: degree table of the weighted fixed-mode estimate matches M181 review/check.txt.
+- checks/iso2d.py (two primes): exact local isodynamic field. H=0, chi=0, g=eta t, Shat=-2(1+eta)t, p_u=2g, beta=rho P/b, Jc/Q=2P/b^2,
+  j_u, c_u=0, k/G, X x, omega+C, g_c formulas all True; eight-column determinant identically 0 (w column vanishes); nine columns 16/37, ratio 1.
+- checks/example_linear.py: closing example. ahat = a + eps psi^m, linearized G-S with Cauchy data on the join (does not use the normal-flow
+  system (4)). |B|^2-1 = -eps (2K0-a0P0)/((m+1)(rho_J^2-a0)^2) s^(m+1) + O(s^(m+2)), no lower terms. Exact, m=1,2,3, two base points.
+- By hand, second pass: Volterra remainder of the example (L(t) linear, different strip splitting per Neumann term); X155 section 4 applies to
+  a37 (finite order incl. C^18 transversally; loss is a power of F, not N); section 5.1 (star) and Case 1 exponents; section 5.2 relation
+  with row 8 (row 7 would do) and the Wronskian.
+
+## Simplifications found (CLAIM, internally checked; result.md section 5)
+- 5.1: with h=0 the first six rows give |G||W| <= C Lambda^-1 d^-2 H_5 |W| + C d^-1 E_n; Case 1 of return.md without the degree-21 polynomial,
+  the slow factor or Lemma 5.
+- 5.2: W_c is the Wronskian of (1, J, g_c + J^2); three points on a meridian replace the degree-37 polynomial when a(0) != 0.
+
+## Dead ends / cautions (continued)
+- example_linear.py first version: MemoryError at 2 GB (sympy expand of an untruncated substitution). Rewritten with truncated ring arithmetic.
+- eight_indep.py: Z-translation-invariant references are degenerate for the eight-column determinant (identically 0). Do not use them to test deg 21.
+- The line "a16(full)" in eight_indep.txt is not a test of Lemma 6 (columns not in X155 coordinates).

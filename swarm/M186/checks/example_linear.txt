@@ -1,0 +1,21 @@
+base point: rho0 = 5/4, a0 = 1, P0 = 1, K0 = 913/800, psi_rho = 9/20, psi_Z = 3/5, 2K0 - a0 P0 = 513/400
+  psi0: psi_rho = f and psi_Z = sqrt(c) to degree 6: True | Grad-Shafranov Delta* psi0 = -rho^2 P - a'/2 to degree 5: True
+  inversion psi0(X(s,Z), Z) = s to degree 8: True
+  m = 1: psi1 unique (15 unknowns, full rank) | residual of the linearized equation to degree 4: True | coefficients of s^j, j <= 1, in |B|^2 - 1 vanish: True
+         coefficient of s^2 through Z^3 equals -(2K0 - a0 P0)/((m+1)(rho_J^2 - a0)^2): True
+         its first terms: [-152/75, -9728/405, -4277584/54675] (nonconstant along the join)
+  m = 2: psi1 unique (15 unknowns, full rank) | residual of the linearized equation to degree 4: True | coefficients of s^j, j <= 2, in |B|^2 - 1 vanish: True
+         coefficient of s^3 through Z^2 equals -(2K0 - a0 P0)/((m+1)(rho_J^2 - a0)^2): True
+         its first terms: [-304/225, -19456/1215, -8555168/164025] (nonconstant along the join)
+  m = 3: psi1 unique (15 unknowns, full rank) | residual of the linearized equation to degree 4: True | coefficients of s^j, j <= 3, in |B|^2 - 1 vanish: True
+         coefficient of s^4 through Z^1 equals -(2K0 - a0 P0)/((m+1)(rho_J^2 - a0)^2): True
+         its first terms: [-76/75, -4864/405] (nonconstant along the join)
+base point: rho0 = 5/4, a0 = 1, P0 = 2, K0 = 817/400, psi_rho = 3/5, psi_Z = 9/20, 2K0 - a0 P0 = 417/200
+  psi0: psi_rho = f and psi_Z = sqrt(c) to degree 6: True | Grad-Shafranov Delta* psi0 = -rho^2 P - a'/2 to degree 5: True
+  inversion psi0(X(s,Z), Z) = s to degree 8: True
+  m = 1: psi1 unique (15 unknowns, full rank) | residual of the linearized equation to degree 4: True | coefficients of s^j, j <= 1, in |B|^2 - 1 vanish: True
+         coefficient of s^2 through Z^3 equals -(2K0 - a0 P0)/((m+1)(rho_J^2 - a0)^2): True
+         its first terms: [-2224/675, -8896/405, 2650313/54675] (nonconstant along the join)
+  m = 2: psi1 unique (15 unknowns, full rank) | residual of the linearized equation to degree 4: True | coefficients of s^j, j <= 2, in |B|^2 - 1 vanish: True
+         coefficient of s^3 through Z^2 equals -(2K0 - a0 P0)/((m+1)(rho_J^2 - a0)^2): True
+         its first terms: [-4448/2025, -17792/1215, 5300626/164025] (nonconstant along the join)
