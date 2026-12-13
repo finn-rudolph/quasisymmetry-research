@@ -1,0 +1,12 @@
+type 1
+case 0 basis [1]
+case 1 basis [x**2, A, (8*g + 3*x + 2)/8]
+case 2 basis [A, (3*h - 2)/3, x + 2]
+type 2
+case 0 basis [1]
+case 1 basis [16*g + w**3 + 3*w**2 + 2*w + 4, (4*g + 1)**2/16, w*(4*g + 1)/4, A]
+case 2 basis [A, h, w + 2]
+type 3
+case 1 basis [g*w*(w + 2), A, d + 12*g]
+case 2 basis [A, h, w]
+escaping basis [1]

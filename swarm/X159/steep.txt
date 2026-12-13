@@ -1,0 +1,17 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+DA
+1/2*p*X + 2*p*A + 1/2*X*A - 2*A^2 + 3/2*A4
+DH
+-5/2*X^2 - 13/2*X*A - 5*A4 - 1/2*d
+R
+32*p^2 - 20*p*X - 56*p*A - 21*X^2 - 26*X*A + 64*A^2 + 8*W + 2*W5 - 8*d
+DH t part 0
+DA t part 0
+DH at x=z=F=0 t^2 -10*p*A*W - 2*p*W1 - 4*A*W1 + 2*W^2
+x=1,z nonzero, F derivative -13*a**2 - 26*a*p - 66*a*z - 69*a/2 + 20*p*z - 13*p/2 - 119*z/2 - 10
+tangency gcd 1
+constant ratios [-4*a**2 - 24*a*z - a + 2*z, 48*a**2*z - 13*a**2 + 24*a*z**2 + 106*a*z - 5*a + 160*z**3 + 176*z**2 + 39*z, -104*a**2 - 16*a*z - 151*a - 160*z**2 - 186*z - 40]
+basis [1]
+x=1,p=z=0 [(26*a**2 + 69*a + 20)/2, -(364*a**3 + 586*a**2 - 225*a - 120)/4]
+x=1,p!=0 [{h: -1161/338, p: -5/13}]
+Dominant torsion checks PASS

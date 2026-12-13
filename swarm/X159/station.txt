@@ -1,0 +1,5 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+ordinary basis [-a + t**2 + 1, a**2, u, 4*a + x]
+signed basis [a*(a - 1), u, 2*a + x, w + 2]
+large slope 1161/200
