@@ -1,0 +1,3 @@
+deg_D of every 3x3 minor <= 6 + (i1+i2+i3-3): True | number of triples attaining the bound: 84 of 84
+rows (6,7,8): degree 24 | top coefficient - (-C)^18 q^3 2W = 0
+largest total orders (order, V rows): [(88, (6, 7, 8)), (87, (5, 7, 8)), (86, (5, 6, 8))] | minus column weights 14 -> 74 = 2 * 37

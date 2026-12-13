@@ -1,0 +1,38 @@
+A1 degree in x of compatibility/(2 rho): 2
+   coefficient of x^0: K(psi)**2 + K(psi)*Derivative(a(psi), psi)/2 - Phi(psi) - a(psi)*Derivative(K(psi), psi)
+   coefficient of x^1: -2*K(psi)*P(psi) - K(psi)*Derivative(Phi(psi), psi)/2 - P(psi)*Derivative(a(psi), psi)/4 + Phi(psi)*Derivative(K(psi), psi) + a(psi)*Derivative(P(psi), psi)/2
+   coefficient of x^2: 3*P(psi)**2/4 + P(psi)*Derivative(Phi(psi), psi)/4 - Phi(psi)*Derivative(P(psi), psi)/2
+A2 normalized ODEs solved for (K',P',a') agree with shells.md: True | unique: True
+   K' = P*(-6*K**2 + 3*K*P*a - 2)/(2*(-2*K + P*a)) | a' = (4*K**2 - 8*K*P*a + 3*P**2*a**2 - 4)/(-2*K + P*a)
+A3 determinant of (E0,E1) in (K',a'): -(-2*K + P*a)/2  (shells.md: -K + aP/2 up to a factor)
+A4 solutions with K'=0, (aP)'=0: [{K: -sqrt(3)*I, Pp: 3*P**2/2, a: -16*sqrt(3)*I/(9*P)}, {K: sqrt(3)*I, Pp: 3*P**2/2, a: 16*sqrt(3)*I/(9*P)}]  -> real? [False, False]
+   elimination ideal contains: [K**2 + 3]
+A5 Delta^* psi + x p' + a'/2 with P = p'+Phi'/2: -rho**2*P(psi)  =? f_rho - f/rho : 0 (so Delta^* psi = -x(P - Phi'/2) - a'/2)
+A6 cubic c(x) equals -(P^2/4)(x+mv)(x-m(1-e))(x-m(1+e)): True
+B1  e      v(e)            v/(2e)     Theta(e)        dTheta/de (central diff)
+    0.05  0.00124931710728  0.0124932  0.111093818707  2.2227482
+    0.1  0.00498910719917  0.0249455  0.222319349576  2.2267307
+    0.15  0.0111951349256  0.0373171  0.333814564477  2.2335781
+    0.2  0.0198278189059  0.0495695  0.445730228334  2.2436148
+    0.25  0.0308333907937  0.0616668  0.558237026766  2.2573165
+    0.3  0.0441454103678  0.0735757  0.671533711432  2.2753355
+    0.35  0.0596865438605  0.0852665  0.785856865707  2.298541
+    0.4  0.0773705044846  0.0967131  0.901493189956  2.3280814
+    0.45  0.097104055273  0.107893  1.01879569772  2.3654807
+    0.5  0.118788983468  0.118789  1.13820605293  2.4127929
+    0.55  0.142323970569  0.129385  1.26028676752  2.4728508
+    0.6  0.167606300234  0.139672  1.38576975816  2.5496888
+    0.65  0.194533365163  0.149641  1.51563327259  2.6492915
+    0.7  0.223003951915  0.159289  1.65123095135  2.781014
+    0.75  0.252919297988  0.168613  1.79452426581  2.9605115
+    0.8  0.284183927737  0.177615  1.94854187414  3.2165201
+    0.85  0.316706282597  0.186298  2.11841326384  3.6093531
+    0.9  0.350399166803  0.194666  2.31420648276  4.2960994
+    0.95  0.385180032848  0.202726  2.56211469489  5.9051277
+B1 0 < v < 2e, Theta increasing, dTheta/de > 0 on the grid: True
+B2 e=0.2: half-circuit Delta Z = (-4.5027e-17 + 5.6991e-17j), advance(direct) - Theta(3) = (-9.8455e-17 - 6.2429e-17j), min(x_pm - a) = 0.482364
+B2 e=0.5: half-circuit Delta Z = (7.7156e-17 - 7.6261e-17j), advance(direct) - Theta(3) = (-1.1756e-16 - 2.0665e-16j), min(x_pm - a) = 0.26071
+B2 e=0.8: half-circuit Delta Z = (8.1121e-17 - 6.1112e-17j), advance(direct) - Theta(3) = (-1.5436e-16 - 2.9711e-16j), min(x_pm - a) = 0.0916677
+B3 e=0.2: de/dpsi = -2.478339581 (normalized flux, m=1); closure defect after a flux step 1e-6: 5.05e-12
+B3 e=0.5: de/dpsi = -2.622683323 (normalized flux, m=1); closure defect after a flux step 1e-6: 7.99e-12
+B3 e=0.8: de/dpsi = -2.865065738 (normalized flux, m=1); closure defect after a flux step 1e-6: 1.35e-11

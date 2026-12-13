@@ -1,0 +1,2 @@
+original nine.py: degree six-column 16 degree nine-column 37 | a37 / predicted 1 | PASS
+variant rho=5/12, C=-(3/2)|B|^2/b: degree six-column 16 degree nine-column 37 | a37 / predicted 1 | PASS

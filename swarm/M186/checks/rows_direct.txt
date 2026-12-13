@@ -1,0 +1,10 @@
+g + q + t = 0 | T l - q l = 0
+[X,T]F - l k T F = 0
+[X,P]F - l k P F - m D F = 0
+samples computed; equations are polynomials in D of degree 1
+row Py = fixed combination of the four equations on 6 test samples: True | multipliers {l1: 14/125, l2: 1/40, l3: -21/250, l4: 0}
+row Pu = fixed combination of the four equations on 6 test samples: True | multipliers {l1: 0, l2: 1/7, l3: 0, l4: 0}
+row Xy = fixed combination of the four equations on 6 test samples: True | multipliers {l1: 21/625, l2: 0, l3: 28/625, l4: 0}
+row Xd = fixed combination of the four equations on 6 test samples: True | multipliers {l1: -14/625, l2: 1/200, l3: 21/1250, l4: 1/5}
+P X s + D(C X s + Jc s) - (X - l k) W, W = P s + C D s: 0
+P X^2 s + D(C X^2 s + 2 Jc X s + (X Jc - l k Jc) s) - (X - l k)^2 W: 0

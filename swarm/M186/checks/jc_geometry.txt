@@ -1,0 +1,10 @@
+(a) rho G^5 J_c = N(x), degree 3
+    [x^0] = 0
+    [x^1] = A*(A**3*zetap - A**2*Ap*zeta + A**2*P - A*Ap - 2*A*K*zeta - 2*K)
+    [x^2] = 2*A**2*P*zeta - 2*A**2*zetap + A*Ap*zeta + Ap
+    [x^3] = -P*zeta + zetap
+(c) zeta=0: N(x)/G^4 - line.md formula = 0
+    J_c == 0 on the join iff coefficients x^1,x^2,x^3 vanish (x^0 vanishes identically: True )
+    solutions (zeta, zeta') of the three equations with the profile ODE for A': [{zeta: -1/A, zetap: -P/A}]
+    Groebner basis (lex zeta > zeta') over Q(A,K,P): [A*zeta + 1, A*zetap + P]
+(b) g_c - (1 + 2 A zeta + zeta^2 x)/G^4 = 0 | d g_c/dx = -(A**2*zeta**2 + 4*A*zeta + x*zeta**2 + 2)/(-A**2 + x)**3

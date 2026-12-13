@@ -1,0 +1,15 @@
+closed, e=1/2 : (K,P,a) = ['1.541527461', '3.27773428383', '0.239290206981']
+   psi = 0      I = -6.85105973977587e-42   Theta = 1.13820605293356
+   psi = 0.001  I - I(0) = -9.157e-43   Theta - Theta(0) = -0.0063213385   (Theta-Theta0)/psi = -6.3213385  roots real to 0.0
+   psi = 0.01  I - I(0) = -6.5618e-40   Theta - Theta(0) = -0.062635841   (Theta-Theta0)/psi = -6.2635841  roots real to 0.0
+   psi = 0.05  I - I(0) = -6.7206e-39   Theta - Theta(0) = -0.3023286   (Theta-Theta0)/psi = -6.0465721  roots real to 0.0
+closed, e=1/5 : (K,P,a) = ['4.04450089268', '8.16999840982', '0.31763630068']
+   psi = 0      I = -4.10848351194551e-41   Theta = 0.44573022833389
+   psi = 0.001  I - I(0) = 3.5416e-41   Theta - Theta(0) = -0.0055585909   (Theta-Theta0)/psi = -5.5585909  roots real to 0.0
+   psi = 0.01  I - I(0) = -1.4619e-40   Theta - Theta(0) = -0.055427328   (Theta-Theta0)/psi = -5.5427328  roots real to 0.0
+   psi = 0.05  I - I(0) = -5.9177e-40   Theta - Theta(0) = -0.27441244   (Theta-Theta0)/psi = -5.4882487  roots real to 0.0
+NOT closed, e=1/2, v shifted by 0.05 : (K,P,a) = ['1.40297120466', '3.06457571956', '0.297225511053']
+   psi = 0      I = -0.0840455443709957   Theta = 1.31821835802717
+   psi = 0.001  I - I(0) = -5.7397e-42   Theta - Theta(0) = -0.0057734373   (Theta-Theta0)/psi = -5.7734373  roots real to 0.0
+   psi = 0.01  I - I(0) = -7.5477e-40   Theta - Theta(0) = -0.056861816   (Theta-Theta0)/psi = -5.6861816  roots real to 0.0
+   psi = 0.05  I - I(0) = -6.341e-39   Theta - Theta(0) = -0.26620557   (Theta-Theta0)/psi = -5.3241113  roots real to 0.0
