@@ -1,0 +1,14 @@
+row 3 1 7
+pivot P 1 8*c
+assign 6 4*I^2*E*ic + 4*I*H*E*ic + 3*I + 2*H^2*E*ic + 1/2*H - 4*E^2*ic
+row 4 1 41
+pivot A1 1 -2*c
+assign 40 48*I^4*H*E*ic^2 - 16*I^4*E^2*ic^2 + 12*I^4*ic + 80*I^3*H^2*E*ic^2 - 32*I^3*H*E^2*ic^2 + 20*I^3*H*ic + 64*I^3*E^2*ic^2 - 16*I^3*E*ic + 72*I^2*H^3*E*ic^2 - 32*I^2*H^2*E^2*ic^2 + 18*I
+row 4 2 0
+row 4 3 0
+row 5 1 123
+pivot P1 1 4*c
+assign 122 64*I^6*H^2*E*ic^3 - 96*I^6*H*E^2*ic^3 + 16*I^6*H*ic^2 + 64*I^6*E^2*ic^3 - 24*I^6*E*ic^2 + 416/3*I^5*H^3*E*ic^3 - 256*I^5*H^2*E^2*ic^3 + 104/3*I^5*H^2*ic^2 + 1216/3*I^5*H*E^2*ic^3 -
+row 5 2 0
+row 5 3 0
+row 5 4 0

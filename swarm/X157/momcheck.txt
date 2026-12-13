@@ -1,0 +1,4 @@
+moment R/8 0
+moments S,S prime,R21,R32,R31 passed
+recentered R21 K*s^2*j - 2*K*s*e + K*d + 2*K*p0 + r*j + 8*p0*p1 + 8*t0*t1
+recentered R21 passed

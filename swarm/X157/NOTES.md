@@ -1,4 +1,4 @@
-STATUS 05:03 | now: binormal kernel, drift and shear | since last: CLAIM circle in full transverse-kernel case, see transverse.md | next: derive and classify binormal higher compatibilities
+STATUS 05:17 | now: binormal kernel, nonzero e | since last: CLAIM circle also for binormal e=0 incl flat by actual slice propagation | next: classify variable-energy arcs
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -65,3 +65,33 @@ linear poles, so the global norm is bounded and its zero gives
 a contradiction. Scripts cited in those proofs all passed, transcripts
 local. Need reread all before final return. I am moving to L now,
 with about 4 hours 10 minutes left.
+## 05:17 EST
+
+Read inbox through 04:50. No runs or cluster requests pending.
+**CLAIM circle also for the full binormal kernel with $e=H_{xyy}=0$**
+in the strength-area chart, including flat. [constant.md](constant.md)
+is the proof, with [momcheck.py](momcheck.py) exact identities. The
+quartic two-moment system of X156 persists with drift $m'=1+2\nu y$
+but the same $2\nu y$ multiplier in the second moment. Drift cancels
+in its chart at infinity. The branch of constant moments yields
+Kirchhoff curves, for which pure-strength solutions of the disk
+recurrence seem to persist. In exploratory rodtri.py after setting
+all mixed coefficients zero, the remaining R31, R41, R51 can be
+satisfied one profile derivative at a time and all higher-binormal
+rows through R5 cancel. That check does not impose the mean constraints
+or closure. The earlier Sympy lrod5.py timed out (124), replaced by
+the flint variant. No result rests on either. Instead the actual
+action curves on the slice of central strength evolve by binormal
+flow up to errors controlled by first derivatives of the potential
+on the slice. Recentering the first energy row and testing against
+three fixed functions closes an energy estimate, ruling out a strict
+minimum for these travelling waves. The angular defect is controlled
+by the transport equation differentiated in the correct order,
+even on a rational plateau.
+
+Remaining case L $e\ne0$. Use the shear to put $d_3=0$,
+$h=1$ by scaling, so $E'=-w e m/2$. See disk.py, disk.txt, L1.py
+for first three orders. I will derive the two moments with all
+new errors, and seek the algebraicity and pole argument using
+derivatives of both higher rows and the quartic+quintic jets.
+Recheck all three proofs before finishing. About 3h55 left.
