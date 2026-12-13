@@ -1,0 +1,20 @@
+brackets, Lie derivatives and volume give the four departure equations
+joining rows for Pe and T(Xu), retaining U and h, agree
+Pw, Pr, [X,P] on e close with no division by A
+graded leading blocks, two constraint terms and first prolonged fast row agree
+kernel and reduced two-row cancellation agree
+normal variation gives the inflection equation
+Py degrees in D on sigma, Xsigma, X^2sigma [0, '-', '-']
+Pu degrees in D on sigma, Xsigma, X^2sigma [0, '-', '-']
+Xy degrees in D on sigma, Xsigma, X^2sigma ['-', '-', '-']
+Xd degrees in D on sigma, Xsigma, X^2sigma [0, '-', '-']
+Pe degrees in D on sigma, Xsigma, X^2sigma [0, 0, '-']
+Xe degrees in D on sigma, Xsigma, X^2sigma [1, '-', '-']
+Ps degrees in D on sigma, Xsigma, X^2sigma [0, 0, '-']
+Ph degrees in D on sigma, Xsigma, X^2sigma [0, '-', '-']
+constraint degrees in D on sigma, Xsigma, X^2sigma [2, 0, 0]
+All source and principal coefficients verified
+degree six-column 16 degree nine-column 37
+a37 / predicted 1
+PASS
+wall 21.863 s

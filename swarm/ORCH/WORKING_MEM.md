@@ -39,13 +39,14 @@ Round files through R22 are frozen.
   research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
   M182 (Opus xhigh, 0-3, 2 GB, 4 h) validates the X166 metric held fixed at 71e6ad3.
   X167 (Astra persistent, 8-11, 2 GB, 5 h) continues M180 on smooth shell gluing.
-  User’s new priority is M183 on Question 2.b. Use the next slot for an Opus xhigh
-  brief and Fable 5.2 max, 4 h. Keep fresh approaches open.
+  M183 on Question 2.b has cores 12-15 for Opus xhigh brief and Fable 5.2 max,
+  2 GB and 4 h. Keep fresh approaches open. See swarm/.state/brief_M183.jsonl.
   Then the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
   isodynamic continuation, subject to reviews. No duplicate work.
-- M181 (Fable 5.2 xhigh, cores 12-15, 2 GB, 4 h) studies continuation through one
-  isodynamic torus. Its referee started 12:54. Check the scope of the later high-mode results.
-- These two Fable launches use the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
+- M181 accepted for finite-order isodynamic continuation. The referee proposed
+  proofs for infinite order too. Prioritize an independent check of line.md,
+  shells.md and return.md for the sixth item. No graph change until close.
+- M180 and M181 used the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
   Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
 - Keep proposals in rounds/R23/LANES.md. X165 resolved the fourth R22 proposal. Revisit closure at P5.
   The comparator remains on the watch list.

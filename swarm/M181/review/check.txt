@@ -1,0 +1,18 @@
+brackets, Lie derivatives and volume give the four departure equations
+joining rows for Pe and T(Xu), retaining U and h, agree
+Pw, Pr, [X,P] on e close with no division by A
+graded leading blocks, two constraint terms and first prolonged fast row agree
+kernel and reduced two-row cancellation agree
+normal variation gives the inflection equation
+Xy (y,d,u,e,h,s0,Pe) [0, 0, 0, 0, 0, '-', '-']
+Xd (y,d,u,e,h,s0,Pe) [0, 0, 1, '-', '-', '-', '-']
+Xe (y,d,u,e,h,s0,Pe) [2, 1, 1, 0, '-', '-', '-']
+XPe (y,d,u,e,h,s0,Pe) [2, 2, 2, 1, '-', '-', 0]
+Pe (y,d,u,e,h,s0,Pe) [1, 0, 1, 0, 0, 0, '-']
+Pu (y,d,u,e,h,s0,Pe) [1, 0, 0, '-', '-', '-', '-']
+Ps0 (y,d,u,e,h,s0,Pe) [1, 1, 1, 1, 1, 0, '-']
+Gram-matrix prolongations agree, including exact w,r columns
+original slow determinant = -d, with q = 2a' + a^2 - 4F mu a
+slow order-two term agrees with A1 after column permutation
+PASS
+wall 9.476 s

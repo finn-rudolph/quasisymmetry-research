@@ -1,0 +1,16 @@
+S D zero? False D6 degree 16 ranks n=0,1,2,3,7 [4, 6, 8, 8, 8]
+ gcd real/imag D6(i n) = n**2*(n - 1)*(n + 1)
+ gcd real/imag D(i n) = n**4*(n - 1)**2*(n + 1)**2
+I D zero? True D6 degree 16 ranks n=0,1,2,3,7 [1, 4, 6, 6, 6]
+ gcd real/imag D6(i n) = n**10*(n - 1)**2*(n + 1)**2
+I2 D zero? True D6 degree 16 ranks n=0,1,2,3,7 [1, 4, 6, 6, 6]
+ gcd real/imag D6(i n) = n**10*(n - 1)**2*(n + 1)**2
+I3 D zero? True D6 degree 16 ranks n=0,1,2,3,7 [1, 4, 6, 6, 6]
+ gcd real/imag D6(i n) = n**10*(n - 1)**2*(n + 1)**2
+L D zero? True D6 degree 16 ranks n=0,1,2,3,7 [1, 4, 6, 6, 6]
+ gcd real/imag D6(i n) = n**10*(n - 1)**2*(n + 1)**2
+ D6 equal I? True
+J, j = 1 nonzero leading coefficients: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] a21/xi^(2j) limit ~ 225521852577.7876
+J, j = 2 nonzero leading coefficients: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] a21/xi^(2j) limit ~ 239294201951.51303
+PASS
+wall 19.617 s

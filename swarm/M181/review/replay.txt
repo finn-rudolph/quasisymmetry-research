@@ -1,0 +1,25 @@
+rows
+wall 1.601 s
+weights_check
+wall 0.057 s
+second_factor
+wall 0.820 s
+wr_columns
+wall 1.649 s
+slope
+wall 2.572 s
+defect
+wall 2.169 s
+n6
+wall 7.022 s
+factor_check
+wall 6.659 s
+poly_jets
+wall 21.579 s
+d6_general
+wall 8.821 s
+bilinear_check
+wall 9.454 s
+brief/isodynamic_jets
+wall 138.833 s
+replay complete
