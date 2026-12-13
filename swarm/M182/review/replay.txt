@@ -1,0 +1,65 @@
+boozmn_LandremanSenguptaPlunk_section5p3.nc: OK
+boozmn_li383_1.4m_manySurfs.nc: OK
+boozmn_128_surfs_precise_QA_sims_booz_25.nc: OK
+boozmn_50_surfs_QA_asym_sims_booz_20.nc: OK
+wout_20220102-01-053-003_QH_nfp4_aspect6p5_beta0p05_iteratedWithSfincs_reference.nc: OK
+wout_LandremanPaul2021_QA_lowres.nc: OK
+wout_LandremanPaul2021_QA_reactorScale_lowres_reference.nc: OK
+wout_LandremanPaul2021_QH_reactorScale_lowres_reference.nc: OK
+wout_LandremanSengupta2019_section5.4_B2_A80_reference.nc: OK
+wout_hsx.nc: OK
+wout_ncsx.nc: OK
+
+real	0m0.682s
+user	0m1.108s
+sys	0m0.055s
+
+real	0m0.089s
+user	0m0.227s
+sys	0m0.021s
+
+real	0m0.088s
+user	0m0.225s
+sys	0m0.021s
+example: 10 rows, iota 0.82 N 2 nfp 1
+frozen D_lin = 3.6156937253849175e-05  P_s = 0.14078649968570156
+eps=1.00000 base     D_b/eps=3.61430612e-05 ratio_to_lin=0.999616 P=0.140787 fft_rel=9.8e-04 nonsimple=0 clipped=0 rootres=6.7e-16 t=0.15s
+eps=1.00000 refined  D_b/eps=3.61430120e-05 ratio_to_lin=0.999615 P=0.140787 fft_rel=6.1e-07 nonsimple=0 clipped=0 rootres=8.9e-16 t=0.55s
+eps=0.12500 base     D_b/eps=3.61551647e-05 ratio_to_lin=0.999951 P=0.140787 fft_rel=1.2e-04 nonsimple=0 clipped=0 rootres=6.7e-16 t=0.10s
+eps=0.12500 refined  D_b/eps=3.61551556e-05 ratio_to_lin=0.999951 P=0.140787 fft_rel=1.2e-09 nonsimple=0 clipped=0 rootres=6.7e-16 t=0.50s
+eps=0.01562 base     D_b/eps=3.61567221e-05 ratio_to_lin=0.999994 P=0.140786 fft_rel=1.5e-05 nonsimple=0 clipped=0 rootres=6.7e-16 t=0.10s
+eps=0.01562 refined  D_b/eps=3.61567139e-05 ratio_to_lin=0.999994 P=0.140786 fft_rel=2.5e-10 nonsimple=0 clipped=0 rootres=6.7e-16 t=0.52s
+exact QS D2 = 0.0
+
+real	0m2.353s
+user	0m5.563s
+sys	0m0.866s
+score quad vs value: 2.220446049250313e-16  base: 0.0
+score quad vs value: 2.220446049250313e-16  base: -2.220446049250313e-16
+score quad vs value: 2.220446049250313e-16  base: -1.1102230246251565e-16
+budget(x) = 0.009999999999999998
+TR: constraint 0.30000000000000004 mu 14.135571158568505
+TR unconstrained matches lstsq: True 0.0
+
+real	0m11.405s
+user	0m15.570s
+sys	0m0.252s
+QHb5 train s [0.1975, 0.5025, 0.8025] held s [0.1025, 0.3475, 0.6525, 0.9475] score applicable True [None, None, None]
+QHb5 start {"T_design": 0.00041990646497382995, "T_design_ns": 0, "T_wide": 0.0004674346910746431, "T_wide_ns": 0, "T_excl": 0.0002053624870642854, "T_excl_ns": 0, "H_design": 0.00036502861792060476, "H_design_ns": 0, "H_wide": 0.0004129704759788632, "H_wide_ns": 0, "H_excl": 0.0001931287708477998, "H_excl_ns": 0}
+QHb5 0.25 Q1 budget=0.2500 pred=0.7527 {"T_design": 0.000316853070610276, "T_design_ns": 0, "T_wide": 0.00035263589528988066, "T_wide_ns": 0, "T_excl": 0.00015477792572500486, "T_excl_ns": 0, "H_design": 0.000281126694000169, "H_design_ns": 0, "H_wide": 0.00031762374227484354, "H_wide_ns": 0, "H_excl": 0.00014782632910686648, "H_excl_ns": 0} {"R": 0.0003170875022542621, "Q1": 0.0010817404464207373, "E": 0.0051433115290556615, "guards": [true, true, true]}
+QHb5 0.25 E budget=0.2500 pred=0.7373 {"T_design": 0.0003249163239014879, "T_design_ns": 0, "T_wide": 0.00035729508301427334, "T_wide_ns": 0, "T_excl": 0.0001486242201275413, "T_excl_ns": 0, "H_design": 0.0002894335442536569, "H_design_ns": 0, "H_wide": 0.00032090883456492965, "H_wide_ns": 0, "H_excl": 0.00013860268237876142, "H_excl_ns": 0} {"R": 0.000325011553995083, "Q1": 0.001119947897806984, "E": 0.004884932463682721, "guards": [true, true, true]}
+QHb5 0.25 R budget=0.2500 pred=0.7098 {"T_design": 0.0002981982647729758, "T_design_ns": 0, "T_wide": 0.0003343229595418029, "T_wide_ns": 0, "T_excl": 0.00015116096110827091, "T_excl_ns": 0, "H_design": 0.0002883692104367363, "H_design_ns": 0, "H_wide": 0.0003312037906766794, "H_wide_ns": 0, "H_excl": 0.00016290840810312705, "H_excl_ns": 0} {"R": 0.00029834373770056195, "Q1": 0.0011436537807970931, "E": 0.005448970892160601, "guards": [true, true, true]}
+QHb5 0.25 joint budget=0.2500 pred=0.7417 {"T_design": 0.00030711850620590873, "T_design_ns": 0, "T_wide": 0.00033936668678422364, "T_wide_ns": 0, "T_excl": 0.00014438826560615143, "T_excl_ns": 0, "H_design": 0.00028248993883170224, "H_design_ns": 0, "H_wide": 0.00031635138696123837, "H_wide_ns": 0, "H_excl": 0.0001423995593081675, "H_excl_ns": 0} {"R": 0.0003072405980967495, "Q1": 0.0011131152125580734, "E": 0.004983734878512828, "guards": [true, true, true]}
+QHb5 0.5 Q1 budget=0.5000 pred=0.5079 {"T_design": 0.000215473427992433, "T_design_ns": 0, "T_wide": 0.00023977665207146098, "T_wide_ns": 0, "T_excl": 0.00010518576285690109, "T_excl_ns": 0, "H_design": 0.0002015259216865123, "H_design_ns": 0, "H_wide": 0.00022714315035369335, "H_wide_ns": 0, "H_excl": 0.00010479176323071514, "H_excl_ns": 0} {"R": 0.00021557946106013398, "Q1": 0.0007299778993928399, "E": 0.003782169609014964, "guards": [true, true, true]}
+QHb5 0.5 E budget=0.5000 pred=0.5292 {"T_design": 0.0002198860915274329, "T_design_ns": 0, "T_wide": 0.00023989131749792882, "T_wide_ns": 0, "T_excl": 9.590594853126422e-05, "T_excl_ns": 0, "H_design": 0.00020816963507275314, "H_design_ns": 0, "H_wide": 0.00022850021300008344, "H_wide_ns": 0, "H_excl": 9.422181474987776e-05, "H_excl_ns": 0} {"R": 0.00021984785709774942, "Q1": 0.0007638750090060791, "E": 0.0035056849418618335, "guards": [true, true, true]}
+QHb5 0.5 R budget=0.5000 pred=0.4399 {"T_design": 0.00018491015026804908, "T_design_ns": 0, "T_wide": 0.0002127049214191168, "T_wide_ns": 0, "T_excl": 0.0001051266851173391, "T_excl_ns": 0, "H_design": 0.00020780099084022758, "H_design_ns": 0, "H_wide": 0.00024631287737402174, "H_wide_ns": 0, "H_excl": 0.00013224515781717504, "H_excl_ns": 0} {"R": 0.00018489205387151646, "Q1": 0.0008576943085516545, "E": 0.00441545448254106, "guards": [true, true, true]}
+QHb5 0.5 joint budget=0.5000 pred=0.5107 {"T_design": 0.00019894762653338305, "T_design_ns": 0, "T_wide": 0.0002184217302668163, "T_wide_ns": 0, "T_excl": 9.015483431011007e-05, "T_excl_ns": 0, "H_design": 0.00019920215468390977, "H_design_ns": 0, "H_wide": 0.00022171903969127457, "H_wide_ns": 0, "H_excl": 9.735416853380584e-05, "H_excl_ns": 0} {"R": 0.00019892374108330192, "Q1": 0.0007746684616652562, "E": 0.003614487468621653, "guards": [true, true, true]}
+
+real	1m14.884s
+user	4m16.405s
+sys	0m0.541s
+Byte comparisons passed
+
+real	1m29.542s
+user	4m39.122s
+sys	0m1.768s

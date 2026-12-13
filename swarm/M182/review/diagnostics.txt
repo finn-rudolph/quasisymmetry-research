@@ -1,0 +1,66 @@
+LSP53 edge flux 0.03141592653590002 first s 0.01 Rcos Zsin Zcos at (0,3) [0.0435643601763374, 0.04443334832710517, -0.027031389929303994]
+QAasym edge flux 0.007853981633974483 first s 0.01020408163265306 Rcos Zsin Zcos at (0,3) [0.04237341623717654, 0.04174662332695492, -0.024775499072282093]
+LS54 nominal A (R00=1,B0=2) 80.00000000000041 innermost B00 in VMEC 1.9999962609598103 VMEC aspect 73.1336534457569
+QHb5 base median seconds per three pieces 1.0156126022338867 survey median R evaluation ms 0.5123615264892578
+T3 rejected per field [0, 0, 0, 0, 0, 0, 0, 0, 0]
+center timing build sec 0.3590871663376068 value ms 0.3182630700757727 Q1+E ms 1.9997318601235747
+LS54 base median seconds per three pieces 1.018474817276001 survey median R evaluation ms 0.45180320739746094
+T3 rejected per field [0, 0, 0, 0, 0, 0, 0, 0, 0]
+center timing build sec 0.358038450339033 value ms 0.31974556991675246 Q1+E ms 1.8877603899454698
+HSX base median seconds per three pieces 1.735973596572876 survey median R evaluation ms 0.7734298706054688
+T3 rejected per field [3, 3, 3, 3, 3, 3, 3, 3, 3]
+center timing build sec 0.37351079935130355 value ms 0.3215589834144339 Q1+E ms 1.8997827701969072
+HSX .5 off x1.001 split(t=0.9892259,z=3.7595952,q=0.15003418,slope=-8.512e-06)
+NCSX 0.17708333333333334 max m0 ripple 0.0004458538560439212 removed split(t=0.5767768,z=2.7366217,q=0.15123475,slope=-0.002741)
+NCSX 0.4895833333333333 max m0 ripple 0.0007791726934742617 removed split(t=0.4786020,z=2.7243499,q=0.15115614,slope=-0.0009003)
+NCSX 0.8020833333333334 max m0 ripple 0.0012429994999731695 removed split(t=0.4172428,z=2.6875343,q=0.15112900,slope=-0.006999)
+NCSX 0.09375 max m0 ripple 0.00010992285738857097 removed split(t=0.6013205,z=2.7366217,q=0.15067057,slope=-0.0005865)
+NCSX 0.3854166666666667 max m0 ripple 0.0007955275206012251 removed split(t=0.5154175,z=2.7366217,q=0.15420444,slope=-0.003311)
+NCSX 0.6979166666666666 max m0 ripple 0.0007984810692876739 removed split(t=0.4417865,z=2.7243499,q=0.15375748,slope=-0.007979)
+NCSX 0.9895833333333334 max m0 ripple 0.0024028235077498098 removed split(t=0.3804272,z=2.6261751,q=0.15361991,slope=-0.007547)
+LSP53 0.05 max m0 ripple 0.005489521925369612 removed split(t=0.6749515,z=3.3624859,q=0.15012556,slope=-0.0005523)
+LSP53 0.47 max m0 ripple 0.002267760643129552 removed cut?
+LSP53 0.95 max m0 ripple 0.005542092055816256 removed cut?
+QAasym 0.19387755102040816 max m0 ripple 0.0012827908985349036 removed split(t=0.7731263,z=0.1104466,q=0.15034059,slope=-0.0008618)
+QAasym 0.5 max m0 ripple 0.0004509460235896408 removed split(t=0.7117671,z=3.0188742,q=0.15041329,slope=-0.009064)
+QAasym 0.8061224489795918 max m0 ripple 0.0011213818726468962 removed split(t=0.7363108,z=3.0679616,q=0.15008793,slope=-0.01422)
+QAasym 0.09183673469387756 max m0 ripple 0.0016056906346979495 removed split(t=0.6749515,z=2.5157285,q=0.15004344,slope=-0.001262)
+QAasym 0.35714285714285715 max m0 ripple 0.0008115037921862548 removed split(t=0.7117671,z=2.9084276,q=0.15026890,slope=-0.006088)
+QAasym 0.6428571428571429 max m0 ripple 0.0006747247180471723 removed split(t=0.7117671,z=3.1170490,q=0.15051836,slope=-0.002572)
+QAasym 0.9489795918367347 max m0 ripple 0.001537040269841658 removed split(t=0.7485826,z=3.1293208,q=0.15002074,slope=-0.007318)
+QHb5 negative multipliers (share of training power) T2 max 0.1433651603001794 T3 [0.0, 6.48e-05, 2.1e-06, 1e-07, 1.75e-05, 0.001903, 0.0014775, 0.0012724]
+population Pearson R^2 QHb5 all H -0.31016915330337685 no outer 0.2233500540653538 by s [-0.557799 -0.396503  0.768392 -0.447525]
+E1 sample median Spearman vs direct [3, 4, 5, 6] -0.40559
+E1 sample median Spearman vs direct [3, 4, 5] -0.02797
+E1 sample median Spearman vs direct [4, 5] 0.46853
+E1 sample median Spearman vs direct [3] -0.58042
+E1 sample median Spearman vs direct [4] -0.52448
+E1 sample median Spearman vs direct [5] 0.75175
+E1 sample median Spearman vs direct [6] -0.4965
+E2 submitted budgets [0.25000000000191686, 0.5000000011721957]
+E2 0.25 H_excl excess vs best 0.08639076070300766
+E2 0.5 H_excl excess vs best 0.1352621756394854
+QHb5 t2_ T R regrets [0. 0. 0. 0.]
+QHb5 t2_ H R regrets [0.0890686 0.        0.096697  0.       ]
+QHb5 explore_e1_ T R regrets [0.        0.0006871 0.        0.       ]
+QHb5 explore_e1_ H R regrets [0.1068736 0.1210833 0.0746417 0.1423645]
+LS54 negative multipliers (share of training power) T2 max 0.1138325604657152 T3 [0.0, 2.99e-05, 0.0002338, 2.44e-05, 8.23e-05, 0.00021, 0.0014085, 0.0003727]
+population Pearson R^2 LS54 all H 0.9984684122114336 no outer 0.9968163700322231 by s [0.846897 0.982141 0.99908  0.982657]
+E1 sample median Spearman vs direct [3, 4, 5, 6] 0.99301
+E1 sample median Spearman vs direct [3, 4, 5] 0.98252
+E1 sample median Spearman vs direct [4, 5] 0.98951
+E1 sample median Spearman vs direct [3] 0.73077
+E1 sample median Spearman vs direct [4] 0.93357
+E1 sample median Spearman vs direct [5] 0.99301
+E1 sample median Spearman vs direct [6] 0.96154
+E2 submitted budgets [0.2500000896366532, 0.5000000055338106]
+E2 0.25 H_excl excess vs best 0.0012398306768268696
+E2 0.5 H_excl excess vs best 0.00693239078285357
+LS54 t2_ T R regrets [0. 0. 0. 0.]
+LS54 t2_ H R regrets [0. 0. 0. 0.]
+LS54 explore_e1_ T R regrets [0. 0. 0. 0.]
+LS54 explore_e1_ H R regrets [0. 0. 0. 0.]
+
+real	0m11.337s
+user	0m36.572s
+sys	0m0.346s
