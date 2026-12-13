@@ -1,0 +1,5 @@
+j 1 m 2 verified Q then C by column [2*L*a/3 - 2*a*n*sigma/3 + 2*b*n/3]
+j 2 m 3 verified Q then C by column [2*L*a - 2*a*n*sigma + 3*b*n, -b/2]
+j 3 m 4 verified Q then C by column [2*L*a/5 + 18*L*c/5 - 2*a*n*sigma/5 + 4*b*n/5 - 18*c*n*sigma/5 + 36*d*n/5, b/5 - 9*d/5, -a/5 + 3*c/5]
+j 4 m 5 verified Q then C by column [4*L*a/3 + 16*L*c/3 - 4*a*n*sigma/3 + 8*b*n/3 - 16*c*n*sigma/3 + 40*d*n/3, -4*d, -2*a/3 + 8*c/3, -b/3 + 2*d/3]
+PASS. Riccati, transport, two terminal projections, pivot, all four degree increments.
