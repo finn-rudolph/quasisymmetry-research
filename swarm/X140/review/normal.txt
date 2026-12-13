@@ -1,0 +1,19 @@
+PASS first normal velocity
+PASS curl degree 1
+PASS transverse equations
+PASS quadratic, before using energy
+PASS curl degree 2
+PASS binormal, arbitrary torsion and unconstrained E
+PASS companion, unconstrained E
+PASS brief residual
+PASS area and Y transport, linear
+PASS Y transport (82), with energy residual
+PASS cubic forms (83),(84)
+PASS canonical G, error in (18) at X^2 Y
+PASS repaired mixed sign test (29)
+PASS cubic after c=cpot+b
+PASS mixed equations (31) modulo E and its derivatives
+
+real	0m1.854s
+user	0m1.816s
+sys	0m0.032s

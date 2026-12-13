@@ -1,4 +1,4 @@
-Last updated 2026-12-12 19:08 by the orchestrator
+Last updated 2026-12-12 19:27 by the orchestrator
 
 # Round 21: lanes
 
@@ -33,10 +33,12 @@ Remove a candidate when launched or dropped. Keep its source until then (`rules/
 
 ### Proposals from lanes and referees
 
-- X140-a. Check the shear reduction and valuation argument for degenerate labels if the review
-  leaves either open [`swarm/X140/result.md` §§4–6].
-- X140-b. Test harmonicity for the remaining periodic waveform in the rank-two order-three case,
-  and use the moment identities for hyperbolic axes [`swarm/X140/result.md` §§5–6].
+- X140-b. Test the order-three periodic waveform for accumulation at a flat axis. Retain the cubic
+  density coefficient in the transport equations [`swarm/X140/result.md` §§5–6, `swarm/X140/REVIEW.md`].
+- X140-c. Test common roots of (91) at different arclengths on a hyperbolic axis, without the
+  strict-extremum hypothesis [`swarm/X140/REVIEW.md` question 4 and next steps].
+- X140-d. Find the Neumann constraints on the first time-dependent coefficient in (71)–(72) for
+  a resonant torus, comparing X141 [`swarm/X140/REVIEW.md` next steps, `swarm/X141/REVIEW.md`].
 - X141-a. Check the referee's Question 3.a extension on families of large rank through one equilibrium
   [`swarm/X141/review/parameters.md`, CLAIM].
 - X142-a. Can the forced second harmonic satisfy both traces? Include exceptional mixed frequencies
@@ -113,7 +115,7 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 19:08, 63,265,884 tokens. Vacuum shell and accumulation exclusions under Astra xhigh review. See `swarm/X140/result.md`. |
+| X140 | Vacuum QS shells and accumulation (2.a) | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 19:08, 63,265,884 tokens. ACCEPTED vacuum Q1 and 2.a, regular accumulation, axis accumulation with nonflat label. Astra xhigh referee 10,607,064 tokens. See `swarm/X140/REVIEW.md` corrections. |
 | X141 | One resonant vacuum QA torus (2) | repository, Astra xhigh, 4-7, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 15:32, 6,092,530 tokens. ACCEPTED resonant angular Question 2 and thin isolation, finite C fails. Astra xhigh referee 4,279,898 tokens. See `swarm/X141/REVIEW.md`. |
 | X142 | Two QS tori near the toroidal field (2.b) | repository, Astra xhigh, 8-11, 3 GB, cluster | 2026-12-12 15:09, 4 h | ENDED 16:00, 17,660,363 tokens. ACCEPTED circular rigidity, linear kernels for each n≥2, nonlinear obstruction on a subfamily. Astra xhigh referee 4,573,213 tokens. See `swarm/X142/REVIEW.md`, including corrections to second.md. |
 | X143 | One transverse QS pressure torus (2) | repository, Astra xhigh, 12-15, 3 GB, cluster | 2026-12-12 15:19, 4 h | ENDED 15:45, 7,817,875 tokens. ACCEPTED small-radius rigidity in the stated analytic bands and fixed-field accumulation. Astra xhigh referee 4,591,694 tokens. See `swarm/X143/REVIEW.md`. |

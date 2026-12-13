@@ -1,0 +1,13 @@
+PASS unregularized field definitions, m, energy, S and a through t^8
+PASS residual 1 4 terms
+PASS residual 2 6 terms
+PASS residual 3 10 terms
+PASS residual 4 19 terms
+PASS residual 5 28 terms
+PASS residual 6 47 terms
+PASS residual 7 63 terms
+PASS all seven polynomials used by pole_tri
+
+real	0m1.539s
+user	0m1.516s
+sys	0m0.019s

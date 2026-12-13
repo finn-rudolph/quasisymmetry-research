@@ -1,0 +1,3 @@
+PASS 100 files at reviewed revision, tracked and unchanged
+PASS 50 other tracked references, including 34 graph records
+PASS all 30 replayed script and transcript pairs are in git

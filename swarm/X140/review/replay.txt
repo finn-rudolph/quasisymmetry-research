@@ -1,0 +1,65 @@
+Running check_moments
+PASS check_moments (0s)
+Running rankone_system
+PASS rankone_system (5s)
+Running frenet_audit
+PASS frenet_audit (4s)
+Running rod_trace
+PASS rod_trace (1s)
+Running rod_frenet
+PASS rod_frenet (3s)
+Running transforms
+PASS transforms (2s)
+Running pole
+PASS pole (3s)
+Running pole_check
+PASS pole_check (13s)
+Running pole_time
+PASS pole_time (0s)
+Running pole_tri
+PASS pole_tri (0s)
+Running surface_audit
+PASS surface_audit (1s)
+Running complex_chart
+PASS complex_chart (1s)
+Running chart_edge
+PASS chart_edge (1s)
+Running bounded
+PASS bounded (4s)
+Running scale_cubic
+PASS scale_cubic (0s)
+Running affine
+PASS affine (1s)
+Running affine_check
+PASS affine_check (1s)
+Running affine_full
+PASS affine_full (2s)
+Running affine_solve
+PASS affine_solve (10s)
+Running square_audit
+PASS square_audit (1s)
+Running high_audit
+PASS high_audit (9s)
+Running infinite_pole
+PASS infinite_pole (0s)
+Running no_sign
+PASS no_sign (1s)
+Running zero_shear
+PASS zero_shear (0s)
+Running high_time
+PASS high_time (0s)
+Running axis_moments
+PASS axis_moments (10s)
+Running rates
+PASS rates (3s)
+Running brief/moment_check
+PASS brief/moment_check (17s)
+Running brief/moment_check_planar
+PASS brief/moment_check_planar (3s)
+Running moment_residual
+PASS moment_residual (16s)
+All 30 transcripts reproduced.
+
+real	1m52.799s
+user	1m51.369s
+sys	0m1.067s

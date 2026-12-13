@@ -21,9 +21,12 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
   its last section. Its force-free example and lane 1 are dropped (the field stays axisymmetric). S5-2 through
   S5-5 went to X140–X143 and S5-6 through S5-10 to X145–X149. All viable recommended lanes launched.
   This exhausts the user's S5 authorization. Keep referee and other proposals in Next lanes with their sources.
-- **X140 under review** from 19:08 EST, fresh Astra xhigh on 0-3 with 3 GB. The Persistent trial ended
-  just under 4 h. Separate its short proof with a definite axis label from the extended vacuum shell
-  and accumulation claims in result.md §§4–5. Check the residual case of a flat label at the axis.
+- **X140 reviewed**. ACCEPTED vacuum Q1 yes, 2.a no, regular accumulation forces azimuthal field,
+  also axis accumulation if some smooth label has a nonzero finite jet. The fully flat periodic case is open.
+  Preserve the short proof and its dependence on (N), plus the independent integer theorem. At close apply
+  REVIEW lines 155–176 to (18), (94) and the quartic coefficient (S5 line 656 also affected). Close
+  [b43e3abd] in strict scope, update [f9b10ec8] and OPEN_QUESTIONS. REVIEW line 229 overlooks X141's
+  resonant example. Only the transverse single vacuum torus remains open.
 - **X144 reviewed**. ACCEPTED fully nested transverse QH for (1,2m) at sufficiently large m and (4,5m)
   at sufficiently large odd m, transform m in both. Separate resonant (1,3) cable. All have zero shear.
   Keep the scopes in REVIEW lines 223–230 at close. The two referee proposals in review/isolation.md
