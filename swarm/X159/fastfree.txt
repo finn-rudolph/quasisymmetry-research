@@ -1,0 +1,16 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+constant [('Ric', 0), ('Q', 0), ('C', 0), ('M', 0), ('N', 0)]
+order 2 identity PASS
+order 3 log identity PASS
+c30 -7/5*S*c21 + 7/5*S*c03 - 1/5*ni*j2 - 1/120*d^2 - 1/10*d + c12 + 13/40
+Z -23/200*nu^2*d^2 - 2/25*nu^2*d + 167/200*nu^2 - 24/25*nu*j2 + 1/32*ni^2*d^2 + 3/40*ni^2*d*b20 + 1/48*ni^2*d + 1/8*ni^2*b20 - 5/96*ni^2 - 1/12*ni*d*t + 1/24*ni*d*I2 - 1/5*ni*t*b20 + 1/12*ni*t + 1/10*ni*b20*I2 - 1/24*ni*I2 - 1/5*ni*I4 - 1/10*t^2 + 1/5*t*I2 + 3/10*I2^2
+U3 1/4*nu^2*t*W + 19/360*nu*d^2*W - 649/720*nu*d*W - 3/4*nu*W*b20 - nu*W*c12 - 37/720*nu*W + R + 17/20*W*j2
+third order re-solved with arbitrary Z
+at 4 jet sizes [3, 20, 11]
+at 5 jet sizes [6, 31, 53]
+at 6 jet sizes [35, 134, 111]
+at 7 jet sizes [51, 249, 252]
+quadratic 7 544/5*S*nu*R^2 - 192/5*R*H independent of Z
+at 8 jet sizes [196, 627, 485]
+quadratic 8 36*S*nu*R^2 - 12*R*H independent of Z

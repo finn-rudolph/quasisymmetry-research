@@ -14,3 +14,4 @@ Q reduced D*k**2/3 + 2*g*v*(2*v + 1)/3
 M reduced J*(v + 3)*(2*v + 7) + 2*U*k**2*(-I*n + p0)/n - 15*g*v*(v + 2)/2
 N reduced 2*J*(v + 5)*(2*v + 7)*(3*v + 16)/15 - g*v*(26*v**4 + 277*v**3 + 1276*v**2 + 3782*v + 5250)/180 + k**2*(55*D*n + 16*U*p1)/(60*n)
 skew factor PASS
+Euler cancellation PASS

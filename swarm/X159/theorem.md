@@ -13,6 +13,11 @@ $B_0=\eta=1,\ I_0=0$, zero transform derivatives, and the same
 real profiles throughout. In particular $p_\psi(0)$ is free.
 We remove the flux mean and work with the difference of the
 radial covariant component from the particular solution.
+We also use the phase gauge $c_{03}=0$ of
+[X152 §1](../X152/axis.md#1-necessary-rows-directly-from-the-embedding).
+The flux-dependent translations of the angles preserve each
+allowed mode space, the absence of a first pair and nonvanishing
+of the second pair. They may shift the free quartic coefficients.
 At denominator one the first-degree term is particular by
 hypothesis. Both degree-three pairs may occur, simultaneously
 and with arbitrary phases. At denominator two they are absent.
@@ -39,6 +44,14 @@ with no assertion about large values on the real Taylor arc.
 Write $\alpha=DG/(2G),\ \beta=(pDT-TDp)/G$ for the two polar
 rates in the proof, keeping the physical transported coefficients
 separate from this use of $\beta$.
+In the field $G\ne0$, even if it vanishes at the center of the
+germ. Indeed $G=0$ would give $p=T=0$ by reality. Then Riccati
+gives $D^2k=-n^2k+n^2k^{-3}$, making
+$(Dk)^2+n^2(k^2+k^{-2})$ constant, contrary to X152's algebraic
+exclusion used in step 1. The $p$
+chart is used only when $p$ has a pole, or near a nonzero
+normalized $p$ direction. The $X$ chart also allows $p$ identically
+zero.
 
 1. [Theorem B](bounded.md) uses
    [X152's reviewed dimension and algebraic results](../X152/REVIEW.md),
@@ -136,9 +149,18 @@ bash swarm/X159/verify.sh
 The [driver](verify.sh) calls the workstation wrapper sequentially
 with the 2 GB limit and one thread. It rebuilds the polynomial
 charts and regenerates the linked transcripts. Rational bases
-use the checked Singular interface. Where primes select matrix
+use SymPy or the checked Singular interface. Where primes select matrix
 pivots the decisive identities are multiplied out over the
 rationals. The script is an internal check of the calculations.
 The written arguments, including which valuations and invariant
 sections are possible, and the transfers from the reviewed lower
 results require a referee.
+
+For a check across engines, [engine.py](engine.py) compares X152's
+particular specializations of the four raw reduced rows with the
+X87/X151 construction after the same choice of gauge. Then it
+checks the forced changes to the field and quartic, the direct
+fifth-order correction and its regrouping in the reciprocal chart
+([transcript](engine.txt)). The second calculation at the fast
+equilibrium in [fastfree.py](fastfree.py) keeps the order-two
+integration constant free to allow the new order-three forcing.

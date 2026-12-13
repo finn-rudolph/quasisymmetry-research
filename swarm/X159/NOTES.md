@@ -1,4 +1,4 @@
-STATUS 06:12 | now: audit and full replay | since last: CLAIM quadratic transport impossible at q=2 AND q=1 on all real P6 Taylor germs, theorem.md | next: verify signs and rates, note transfer to first degree
+STATUS 06:30 | now: COMPLETE, CLAIM quadratic-first excluded at q=2 and q=1, theorem.md and result.md | since last: clean replay PASS, free Z and two-engine checks, first-pair recommendations | next: independent review
 
 Start 04:40 EST on 2026-12-13, stop by 09:40 EST. Read BRIEF, BRIEF_NOTES and pilot, COMMON/LANE, problem and round aim. No previous notes or inbox. Workstation checks use PYTHONDONTWRITEBYTECODE=1 SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X159 from the root. I ran read-only branch/status in the initial inspection before reading LANE. Use only swarm/sw from now on.
 
@@ -30,3 +30,14 @@ After 05:21 the key steps were [bilinear moment cancellation](moments.md), then 
 Internal exact calculations for these steps completed individually. A clean run from source, with scratch expression caching removed, started about 06:10:33 via bash swarm/X159/verify.sh > swarm/X159/verify.txt 2>&1, process session 70884. Poll it to completion. The current log may be partial. Next check all proofs for hidden rates, formula signs and the transfer at ordinary poles. Add direct engine cross-checks of chart changes if useful. Report flaws or corrections, review status and applications carefully.
 
 Abandoned attempts since 05:21. The k=0 chart with n/(k²X) finite had high-order rank defects and no clean filter. The reciprocal oscillator at k=infinity supersedes it. Direct symbolic cancellation of the wide VC column and symbolic rref of the entire inverse linear matrix timed out at 900s and 80s respectively. The coefficient span in hoddcheck.py and the two univariate minors in invrank.py replace them. The broad projection alone merges the V^5 and P columns at -3/4, so a second projection is used. Upper rows C42 and Q4 were inspected in upper.py for comparison only. All clocks here use a positive power of the chosen growing sign, with arbitrary opposite sign present.
+
+## 06:30 EST — Completed, awaiting independent review
+
+Read INBOX again. [Theorem](theorem.md) and [report](result.md) are the final handoff. Evidence is CLAIM for the new mathematical conclusions with internally checked exact calculations. No graph change. For a referee I recommend checking [ordinary poles](ordinary.md), the regular equations in [the reciprocal proof](inverse.md) and the uniform projections in [the final normal test](normals.md) first.
+
+The first combined replay exited at hoddcheck broad after a cleanup removed a zero substitution from its helper. The corrected hoddjet.py uses the explicit slope and tests it against the whole linear system. The new classify.py uses the qslib Singular interface over the rationals by default, retaining the slower SymPy option. The [clean replay](verify.txt), started at 06:22 and finished at 06:27, completed all 36 invocations in [verify.sh](verify.sh), exit zero. Individual outputs were regenerated through the 2 GB single-thread wrapper. I checked the file targets of the proof links as well. All processes collected. No unfinished runs or cluster requests.
+
+The [engine check](engine.txt) compares the X152 particular specialization against X87/X151 including gauge, then verifies the transport increments and reciprocal regrouping. X153's fast comparison had already substituted the particular value of the integration constant at order two. That value changes here. [fastfree.py](fastfree.py) redid the triangular logarithmic recursion with an arbitrary constant there and found the same two decisive quadratic parts at orders seven and eight. This is a transfer issue for this lane. The earlier X153 result uses the correct specialization for its problem.
+
+The 05:59 request is addressed in [recommendations](result.md#recommendations-for-a-first-pair-lane). The second-pair increments survive by [the interface check](bridge.txt). The first pair itself changes the radial field, so rederive the remaining equations. I left the unbounded first-pair case to its reserved lane.
+

@@ -1,0 +1,11 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+engines agree Q 46 terms, leading 10
+engines agree C 256 terms, leading 8
+engines agree M 795 terms, leading 12
+engines agree N 2143 terms, leading 26
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+forced changes to the original polar field and quartic checked
+direct N lift checked 25
+reciprocal decomposition at the growing sign checked

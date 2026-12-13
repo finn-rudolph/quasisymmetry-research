@@ -18,7 +18,7 @@ verify_x159() {
     fi
     mv "$log" "$lane/$log_name.txt"
 }
-for script in exception fast tilt membership classify steep wide wideB other origin station indicial dominant balances hfront hfull
+for script in engine bridge exception fast fastfree tilt membership classify steep wide wideB other origin station indicial dominant balances hfront hfull hcurves
 do
     verify_x159 "$script" "$script"
 done

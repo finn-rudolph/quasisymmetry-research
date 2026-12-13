@@ -5,10 +5,10 @@ basis 1
 base {'X': 0, 'V': 1, 'J': 0} rows 13 unknowns ['Y', 'B', 'U', 'd', 'h']
 basis 1
 post U sizes [10, 10, 0, 0, 10, 0, 0, 0, 23, 0, 0, 35, 35, 0, 0, 50, 50, 0, 0, 69, 69, 0, 0, 100, 100, 0]
-1.43 system 15 204 213
-1.44 prime 65521 rank 178 hits 23 [(2, 0), (1, 1), (0, 2), (3, 0)]
-1.45 rational solve 178
-1.51 verified exact product (2, 0)
-1.51 prime 65519 rank 178 hits 23 [(2, 0), (1, 1), (0, 2), (3, 0)]
-1.52 rational solve 178
-1.57 verified exact product (2, 0)
+7.35 system 15 204 213
+7.36 prime 65521 rank 178 hits 23 [(2, 0), (1, 1), (0, 2), (3, 0)]
+7.37 rational solve 178
+7.42 verified exact product (2, 0)
+7.43 prime 65519 rank 178 hits 23 [(2, 0), (1, 1), (0, 2), (3, 0)]
+7.44 rational solve 178
+7.49 verified exact product (2, 0)

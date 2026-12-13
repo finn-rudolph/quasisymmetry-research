@@ -1,0 +1,2 @@
+pure line and moving family H2 with arbitrary z coefficient PASS
+H1 field, quartic and fifth-order row PASS

@@ -32,6 +32,7 @@ def run():
     P=rank(q,mat)
     Z=basis(q,combine(q,P,[q.map(f,a=-5*v/4,b=3*v/4,s=3*v/16,u=v,K=8*z*v/3,c=q.zero) for f in h]))
     print('projected',Z)
+    assert v*v*z in Z
     # Direction on H2 at finite inverse curvature.
     r=sp.symbols('m')
     for k,f in zip(q.cols,mat[0]):

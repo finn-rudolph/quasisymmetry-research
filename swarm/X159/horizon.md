@@ -100,7 +100,9 @@ $$
 $$
 among others. Thus $J\ne0$ forces $V=B=0$.
 [hfseries.py](hfseries.py) uses [the same recurrence](wide.py)
-as the signed section. [hfbase.py](hfbase.py) computes the following
+as the signed section. [hcurves.py](hcurves.py) checks the surviving
+curves in the field and both residuals ([transcript](hcurves.txt)).
+[hfbase.py](hfbase.py) computes the following
 rational bases through power nine, allowing nonzero slots to be
 normalized by weighted scaling.
 

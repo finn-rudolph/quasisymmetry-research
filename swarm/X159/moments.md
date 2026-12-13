@@ -45,10 +45,13 @@ $$
 Thus it is negative for $e<b$. At $e=b$ the top rows have only paired
 bilinear terms and profile constants.
 
-In these weights $C$ bounds $d/(X^3\rho^\gamma)$, and $KM$ then
-bounds $(p-In)d/(X^3\rho^\gamma)$, using $c/d\to I$ and the
-decaying part. The terms with $p/X,T/X$ are lower. We retain the
-direct cubic in the final row.
+Put $U' = d/(X^3\rho^\gamma)$. In these weights $C$ bounds $U'$.
+In $KM$ the [explicit change](../X152/transfer.txt) after scaling
+is $2K(p/n-I)U'+o(1)$, using $c/d\to I$ and $p,T=o(X)$.
+This bounds $pU'$ as well. In the last row even $p^2U'/X$ now
+tends to zero. The terms with $Dp,DT$ obey the same estimates
+because $D/X$ preserves order. Only $4K U'Dp/(15nX)$ survives
+from degree two. We retain the direct cubic in this row.
 
 Define
 $$

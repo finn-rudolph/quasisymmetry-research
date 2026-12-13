@@ -82,6 +82,18 @@ clock is then stationary. All degree-two amplitudes are regular
 Laurent polynomials in the clock. With $y=k^2$ a unit the change
 in the scaled angular equation is $O(m c^3)$ and in the scaled
 quartic $O(m c^2)$, by [the chart](chart.md), $m=1/G$.
+More explicitly, for this paragraph let $\rho=1/c$ be any
+projective scale and $(x,u,v,b)=(X,p,T,\beta)/\rho$, where
+$\beta$ is the angular rate. The addition in $\delta s$ is
+$-d_2 m c^3/2$. That in $R$ is
+$$
+ 2d_2 y m c^2 xu/n
+ +2c_2 y m c^3(u-x)+2n d_2 y m c^4
+ +d_2 m c^3[-8v-2b+(7n/y-2I_2)c].
+$$
+Here $c_2,d_2$ are the transported cosine and sine. The
+normalization of the field by any weight-one coordinate adds no
+further oscillator terms since only the $s$ component changes.
 The principal field, residual, and all principal iterates are
 unchanged. The weight-seven stationary test is unchanged as well,
 since the extra terms in the raw next row have lower weight.
@@ -130,6 +142,14 @@ by the H1 first integral of X153 P, retaining its clock value.
 For the residual isotropic point (P), the line with varying
 $k^2$ reaches $\ell=0$ with $W=0$ and the same fixed clock:
 here $\delta k^2=2k^2$ in the $p$ chart and $Y=r=x=0$.
+If the extra branch of W' with $W\ne0$ occurs, the identities
+there for $r,\ell$ still hold. They have zero normal first jet,
+so the oscillator corrections have zero normal first jet as well.
+Use the same normal determinant with an auxiliary $U$ column,
+or drop it and use the resulting six independent columns on
+$(x,a,b,s,Y,W)$. At zero normals the branch solves the quartic
+and its iterates for all nearby ordinary clocks. The rank test
+therefore excludes this branch with the clock as a parameter.
 Thus the signed recurrence of W' either contradicts the rows or
 produces an angular curve through the fast point. In the latter
 case we use the argument below.
@@ -192,9 +212,12 @@ Indeed $R,H$ first occur at orders three and four. In any term of
 degree at least two in them through order eight there is room for
 at most two further orders. The triangular recursion with logarithms
 preserves order, so the new terms of cost at least three cannot
-participate. The freedom in the value of the constant $Z$ was
-already allowed in that comparison. The clock recursion also
-preserves this order count, and the direct cubic starts at seven.
+participate. Here it matters that the earlier calculation substituted
+its own value of $Z$. [fastfree.py](fastfree.py) resets the second
+order to arbitrary $Z$, solves from the third order again and
+checks the displayed quadratic coefficients without imposing the
+old $N_3$ equation ([transcript](fastfree.txt)). The clock recursion
+also preserves this order count, and the direct cubic starts at seven.
 As in X153 F, the distinct ratios force $R$ constant. The projections
 $zt,z^3 R$ therefore vanish on the curve, contrary to the angular
 eigenvalue 1 or 3 there. This completes the exclusion at ordinary

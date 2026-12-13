@@ -17,13 +17,21 @@ def graph(q):
         while val and d0>0 and not divmod(val,D)[1]:
             val=val//D;d0-=1
         return val,d0
-    for k,h in zip(('R','N'),q.rows0):
+    for f in [(1+4*v)*a-num,b-a-2*v,s-mp['s'],u-v,c]:
+        assert not sub(q.D(f,q.fn))[0]
+    print('graph invariant for arbitrary w and both oscillator components')
+    W=K+16*v**3*y-8*v*z/3
+    P=v**2*(z-12*v**2*y)
+    for k,h,target in zip(('R','N'),q.rows0,[-3*W/4,-16*P/15]):
         num0,deg=sub(h)
+        assert not deg and num0==target
         print(k,deg,num0 if len(num0)<40 else len(num0),flush=True)
         if len(num0)>40:print('ell=0',num0.subs(dict(m=0)))
+    assert sub(q.fn['v'])==(-2*v*v-v,0)
     print('V',sub(q.fn['v']))
     print('a slope',num)
-    W=K+16*v**3*y-8*v*z/3
+    assert not sub(q.D(W,q.fn)-(-5+4*v-2*a+y/8)*W-32*P/3)[0]
+    assert not sub(q.D(P,q.fn)-(-6-2*v-2*a+y/8)*P-48*v**5*y)[0]
     print('shifted W defect',sub(q.map(q.D(W,q.fn),K=K-W)))
 def main():
     q=fullnormal(setup(),20,val=fmpq(-3,4))

@@ -6,7 +6,6 @@ def generic(q,depth,at_unit=False):
     # z reused now for f=n c ell z_old ; K=w, H=B5.
     q.wt={k:1 for k in 'a b s u v y z c'.split()};q.wt.update(K=2,H=2)
     if at_unit:q.wt.update(a=0,b=0,s=0,y=0,H=1)
-    q.dpt=depth
     C=j*n*c
     L=q.lam
     def cut(t):return q.cut(q.red(t),depth)
@@ -23,7 +22,4 @@ def generic(q,depth,at_unit=False):
     q.h=cut(Nlift(q,False)+g['H']+
         z*(-64*v+112*m*c*n-16*c*I+112*u*v-148*u*m*c*n+24*u*I*c-32*t1+
         C*(-60*v+57*m*n*c-4*I*c+12*g['b02']*c*g['ni']+6*pp*c*g['ni']))/15)
-    mu=2*u-2-2*a-3*L+2*C-L*C*sum([(-C)**i for i in range(depth+1)],q.zero)
-    q.sp=cut(q.D(q.r,q.ff)-mu*q.r)
-    q.comb=cut(q.h-2*(q.sp-(2*u-C)*q.r)/15)
     return q

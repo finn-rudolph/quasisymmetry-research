@@ -1,3 +1,4 @@
+graph invariant for arbitrary w and both oscillator components
 R 0 -12*v^3*y + 2*v*z - 3/4*K
 N 0 64/5*v^4*y - 16/15*v^2*z
 V (-2*v^2 - v, 0)

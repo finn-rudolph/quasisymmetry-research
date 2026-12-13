@@ -33,11 +33,8 @@ def run(n=7,broad=False):
     # linear v vector obtained from the graph of X153
     g=q.g
     a=-q.one*5/4+(I*I-3*j*b11)*m
-    V=dict(a=a,b=a+2*q.one,v=q.one,u=q.one,c=q.zero,K=q.zero)
-    # solve s from first row
-    t=h0[0]
-    t=q.cut(t,1)
-    V['s']=-q.map(t,**V)/t.derivative(q.idx['s']).to_dict()[tuple([0]*len(q.names))]
+    V=dict(a=a,b=a+2*q.one,s=3*q.one/16+(I*I-3*j*b11)*m/4,
+           v=q.one,u=q.one,c=q.zero,K=q.zero)
     assert all(not q.map(q.cut(f,1),**V) for f in h0)
     C.update(c=den,v=q.zero)
     def bilinear(f):
