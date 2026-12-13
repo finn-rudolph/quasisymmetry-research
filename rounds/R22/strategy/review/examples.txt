@@ -1,0 +1,16 @@
+conic Q2=0, C32 inverse square coefficient = -3*n*(d-d0)
+determinant = 48*n^6
+Cramer solution satisfies all lower rows
+C42 support contained in k^-2, 1, k^2, k^4, P
+C42 maximum degree 4 coefficients (1,P/k) -6/5*n^3 0
+C43 maximum degree 5 coefficients (1,P/k) 0 -2/5*n^2
+Q4 maximum degree 4 coefficients (1,P/k) -6/5*n^4 0
+level 5 fails with arbitrary new constants. PASS
+complex stationary example: exactly the stated Q4, five other equations zero. PASS
+C52 power range 2 0
+C53 power range 2 0
+C54 power range 2 0
+Q5 power range 2 -4
+constant-only coefficient -2 133/408*n^2 + 896/1377
+constant-only coefficient -4 -77/1224*n^2 + 896/1377
+level 6 fails for the displayed profiles for all four nu. PASS

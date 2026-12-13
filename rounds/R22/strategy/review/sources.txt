@@ -1,0 +1,76 @@
+00ab7b15 open Pressure chain: is every analytic full-profile tube with an el -
+028c727c open (AX_p) expected-dimension count, even sector (M100) CLAIM/none
+065f135c proved Single-point test for the area condition on flat vacuum tubes ACCEPTED
+08c1c707 proved MHS finite type on an explicit open patch (X24) accepted in outline
+0abde6c6 proved Approximate sheared QH with force flat on the design torus (X1 ACCEPTED
+0b7ac780 open (T_p): with pressure, is there a germ of levels <= 6 on a tran -
+121e6f10 proved (CC_p): with pressure, germs of levels <= 5 with constant curv ACCEPTED
+1685d63f proved Helical-axis germs with pressure: a 3-dimensional level-4 fami ACCEPTED
+190c9e49 proved Theorem A_p ACCEPTED
+1c5c866f proved Both explicit families of third-order closed axes with pressur ACCEPTED/accepted in outline
+256043c4 proved Killing from the axis with pressure: the area condition is two ACCEPTED
+2abeef12 proved Near-symmetry rigidity: tokamak-like seeds (X26) ACCEPTED
+2edd558b proved One circle, circular pairs and zero-loop exclusions (X142) ACCEPTED
+30948700 proved Theorem 1, container form: (AX)(i) replaced by pi(E_T(R)) ACCEPTED
+3095d46a proved Pressure counterexamples: (B_p) below stage 9, vacuum-form (R* ACCEPTED
+384b89d8 proved Level 6 with pressure: new-constant matrix, orbit ranks, level ACCEPTED
+3a609811 proved Isolated matches and five certified second-order fits at negat ACCEPTED
+3fc450df open Pressure census, levels <= 4: are the non-Killing symmetric ge CLAIM
+4b2a142b proved Scope of (AX_p) in Theorem A_p: the elliptic pressure region ( ACCEPTED
+4db99d57 proved One-torus test: Lemmas 1-4 (M45) ACCEPTED
+5120c321 open (AX_p) CLAIM
+58720bc9 open With pressure the profile tails absorb the stage-10 obstructio CLAIM
+59382f99 proved Flat QS vacuum germs along an axis arc with W h_F != 0 are Kil ACCEPTED
+5b666e97 proved Near-axis hierarchy about closed axes; vacuum third order a 7- accepted in outline
+5c4e1065 open The area condition with pressure: does flatness force K(|K|^2) -
+6628b8e7 proved Torus-area criterion for the symmetry of a full-profile equili ACCEPTED
+6770bf8b proved Velocity of the odd second jet with pressure: M40's Lemma 1 in none
+6ba22aae open (AX_p) fails at stage 9 CLAIM
+700884f7 open Pressure: two non-real 2-dimensional families of level-4 germs CLAIM
+71997388 partial (AX) at finite stages ACCEPTED
+795c032a proved Near-symmetry rigidity: X15, X18 Theorem 1 ACCEPTED
+7b714b57 proved Formal shear from either active-pressure example (X148) ACCEPTED
+7beb21a4 proved Pressure, level 6: no half-speed bounded pole on algebraic orb ACCEPTED
+7e159a37 proved Forced design crossings through any prescribed finite bend ord ACCEPTED
+950a3d5f proved |B| is constant along a regular axis under the finite two-term ACCEPTED
+a182afb1 proved Two-surface criterion for branches from the toroidal vacuum (X ACCEPTED
+a282cf5c proved (T) at h_F != 0 ACCEPTED
+a6ca8763 proved Level-6 near-axis rows with pressure: X87's direct exporter, a ACCEPTED
+a6f912ca proved (T): no transcendental level-5 orbit closure (X78) ACCEPTED/CLAIM/accepted in outline
+a8cbc327 proved Every regular pressure torus fails the rank test in the specif ACCEPTED
+aa7fb221 proved Pressure, level 6, complex profiles: no full-speed bounded pol accepted in outline
+b43c8219 proved Two-generation finite type fails for MHS with free profiles (X accepted in outline
+b7775a90 proved All positive Solov'ev tokamaks have a regular centre next to t ACCEPTED
+bc834f11 proved Near-symmetry rigidity: global corollary, Solov'ev c = 2 (X25) ACCEPTED
+c2950829 proved Pressure, levels <= 4: curvature zeros on an algebraic orbit h accepted in outline
+c3077840 open (AX_p) stage 10, (ii-b) s1 for all four parameters (G4) CLAIM
+c34a9df4 proved Accumulating QS pressure leaves force symmetry for a prescribe ACCEPTED
+c398917b proved (R5) for algebraic orbits (X75) ACCEPTED
+c94dfb8a partial (R6_p): with pressure, is every germ of levels <= 6 Killing? ( -
+caa0259d proved Angular QS, resonance and common time profiles on one torus (X ACCEPTED
+d062b43e proved Axis dichotomy for a smooth (W) generator at a nondegenerate e ACCEPTED
+d1f7594a proved Every flat QS vacuum tube is Killing: the area condition holds ACCEPTED
+d4dd018b proved Isolated transverse QA and QH pressure tori with arbitrary fin ACCEPTED
+de2cb6c8 proved J.B = 0 excludes nested pressure tori around a regular closed ACCEPTED
+df5cb0e8 proved Characteristic-p lemma for symmetric mod-p jet censuses: the a ACCEPTED
+e8042d77 open (R6_p) for algebraic orbits: with pressure, are germs of level CLAIM
+e9ddaa30 proved With pressure, closed non-planar axes pass third order (M23 Th ACCEPTED
+ebb25eb6 open Stationary complex slope with pressure: varying curvature with -
+edee85c6 proved Vacuum fields with B.grad|B| = 0 are symmetric (C7) ACCEPTED
+eff94faa proved Pressure, level 6, real profiles: no bounded curvature pole on ACCEPTED
+f169f79b open Single-point test with pressure: does finite-order vanishing o -
+f485e47f proved Level 5 with pressure: new-constant matrix, orbit ranks, level ACCEPTED
+f785685f partial (AX)(i) at finite stages ACCEPTED
+fa467271 proved Generic and special inner curves with zero simultaneous kernel ACCEPTED
+ff4c5d30 proved Angular QS on a vacuum collar or accumulating leaves forces az ACCEPTED
+fff33442 proved Analytic pressure branches out of the toroidal vacuum are axis accepted in outline
+66 distinct graph codes in git; 323 graph source paths
+inspect S6 citation garren-boozer.pdf
+13 -1 True 3 True grid 8340725952 ratio 0.03
+17 -1 True 3 False grid 98867482624 ratio 0.36
+19 -1 False 3 False grid 274371577992 ratio 1.0
+23 -1 False 3 True grid 1576286146072 ratio 5.745
+29 -1 True 3 False grid 13057561542592 ratio 47.591
+37 -1 True 3 True grid 119706531338304 ratio 436.293
+29, fixed k 466341483664 fixed k and nu 16655052988 also fixed I2 574312172
+git ls-files and pinned tree agree on presence of 375 source paths

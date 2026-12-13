@@ -1,0 +1,22 @@
+level 3 identically zero
+level 4 identically zero
+leading -6/5*k0^4*nu^3
+leading -2/5*k0^4*P0*nu^2
+leading -6/5*k0^4*nu^4
+M23 conic, printed solution and leading obstruction PASS
+k^2*C42 as polynomial in P has degree six, leading coefficient 384*nu^3/5. PASS
+c13b_other_kvar_Tconst 312 distinct parameters 312 mismatches by columns Counter({(): 312})
+late/c17b_other_kvar_Tconst 408 distinct parameters 408 mismatches by columns Counter({(): 408})
+late/c17b_liftfail 8 distinct parameters 8 mismatches by columns Counter({(): 8})
+late/r29_k2_tc 8 distinct parameters 8 mismatches by columns Counter({(): 8})
+checked 8 alternate paths mod 17^4 through Hurwitz order 40, including orbit. Columns:
+k0 nu I2 T0 P1 P3 P5 b11 c03 c21 b02 b20 pp c30 c12 j2 I4
+13 62092 7 30098 24421 7081 42485 0 0 0 6734 81612 11007 10525 73302 2019 41468
+13 21429 10 53423 24421 7081 42485 0 0 0 55541 69899 42916 36331 40560 9847 29235
+13 62092 2 30098 24421 7081 42485 0 0 0 5875 74814 847 50359 34172 37462 74759
+13 21429 15 53423 24421 7081 42485 0 0 0 69948 58681 46373 36334 70943 43968 5430
+13 62092 3 30098 24421 7081 42485 0 0 0 24357 50730 45793 18664 17564 82704 52334
+13 21429 14 53423 24421 7081 42485 0 0 0 18560 35481 38483 80119 26387 63275 5959
+13 21429 7 53423 24421 7081 42485 0 0 0 53965 28841 50625 2642 16540 70792 17658
+13 62092 10 30098 24421 7081 42485 0 0 0 47726 37902 10182 82406 11695 5249 39921
+PASS

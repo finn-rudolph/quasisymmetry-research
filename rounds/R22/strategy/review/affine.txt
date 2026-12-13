@@ -1,0 +1,37 @@
+sign 1 m=1
+level 3 pivots 2 constraints 0 terms 0
+level 4 pivots 7 constraints 0 terms 0
+level 5 pivots 10 constraints 5 terms 104
+level 6 pivots 16 constraints 18 terms 516
+solved [(('Q2', 2), 'b02'), (('Q2', 0), 'b20'), (('Q3', -2), 'pp'), (('Q3', 2), 'j2'), (('C32', 2), 'c30'), (('Q3', 0), 'I4'), (('C32', 0), 'c12'), (('Q4', 2), 'c03'), (('C42', 2), 'e40'), (('C43', 2), 'e31'), (('Q5', 2), 'g41'), (('C52', 2), 'g50'), (('C53', 2), 'g32'), (('C54', 2), 'j4'), (('C54', 0), 'g14'), (('C52', 0), 'I6')]
+checking rational product ['iN', 'n', 'b11', 'c21', 'e22', 'e13', 'e04', 'I2', 'pp2'] 19
+unit 1 input e8e8ded402675437fcaf5c959ad0a6b3d440171e56b032faf79d00ab74f4d000
+rational product 1 verified
+sign 1 m!=1
+level 3 pivots 3 constraints 0 terms 0
+level 4 pivots 7 constraints 1 terms 2
+level 5 pivots 10 constraints 5 terms 193
+level 6 pivots 16 constraints 14 terms 1637
+solved [(('Q2', 2), 'b02'), (('Q2', -2), 'b20'), (('Q2', 0), 'pp'), (('Q3', 2), 'j2'), (('C32', 2), 'c30'), (('Q3', -2), 'c12'), (('C32', 0), 'I4'), (('C43', 2), 'c03'), (('Q4', 2), 'e31'), (('C42', 2), 'e40'), (('Q5', 2), 'g41'), (('C52', 2), 'g50'), (('C53', 2), 'g32'), (('C54', 2), 'j4'), (('C54', 0), 'g14'), (('C52', 0), 'I6')]
+checking rational product ['iN', 'n', 'm', 'b11', 'c21', 'e22', 'e13', 'e04', 'I2', 'pp2'] 15
+unit 1 input da8e357d30768bcefd0c76d7ac49dfc27e154d7d584aedef968c244bb0e967b7
+rational product 1 verified
+sign -1 m=1
+level 3 pivots 2 constraints 0 terms 0
+level 4 pivots 7 constraints 0 terms 0
+level 5 pivots 10 constraints 5 terms 104
+level 6 pivots 16 constraints 18 terms 516
+solved [(('Q2', 2), 'b02'), (('Q2', 0), 'b20'), (('Q3', -2), 'pp'), (('Q3', 2), 'j2'), (('C32', 2), 'c30'), (('Q3', 0), 'I4'), (('C32', 0), 'c12'), (('Q4', 2), 'c03'), (('C42', 2), 'e40'), (('C43', 2), 'e31'), (('Q5', 2), 'g41'), (('C52', 2), 'g50'), (('C53', 2), 'g32'), (('C54', 2), 'j4'), (('C54', 0), 'g14'), (('C52', 0), 'I6')]
+checking rational product ['iN', 'n', 'b11', 'c21', 'e22', 'e13', 'e04', 'I2', 'pp2'] 19
+unit 1 input 65a6494bdb6e383ab3794a4601571cc3ee367b3900aa25e6227e84207b70225e
+rational product 1 verified
+sign -1 m!=1
+level 3 pivots 3 constraints 0 terms 0
+level 4 pivots 7 constraints 1 terms 2
+level 5 pivots 10 constraints 5 terms 193
+level 6 pivots 16 constraints 14 terms 1637
+solved [(('Q2', 2), 'b02'), (('Q2', -2), 'b20'), (('Q2', 0), 'pp'), (('Q3', 2), 'j2'), (('C32', 2), 'c30'), (('Q3', -2), 'c12'), (('C32', 0), 'I4'), (('C43', 2), 'c03'), (('Q4', 2), 'e31'), (('C42', 2), 'e40'), (('Q5', 2), 'g41'), (('C52', 2), 'g50'), (('C53', 2), 'g32'), (('C54', 2), 'j4'), (('C54', 0), 'g14'), (('C52', 0), 'I6')]
+checking rational product ['iN', 'n', 'm', 'b11', 'c21', 'e22', 'e13', 'e04', 'I2', 'pp2'] 15
+unit 1 input 167455c94cc47b0b00887b8f3a61cf81b2313ea0450951c634d94cf175962192
+rational product 1 verified
+All affine stationary cases excluded. PASS

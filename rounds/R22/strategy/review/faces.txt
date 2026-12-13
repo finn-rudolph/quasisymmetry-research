@@ -1,0 +1,7 @@
+b=0 sign 1 cubic, regular-singular slope and polynomial bounds PASS
+b=0 sign -1 cubic, regular-singular slope and polynomial bounds PASS
+algebraicity c!=0, leading Laurent and quadratic coefficients PASS
+algebraicity c=0, translated comparison PASS
+bounded v, gcd=1 after cv=2/13 PASS
+positive exponent, endpoint hulls PASS
+delta 2 linear correction in full H, next two residuals PASS

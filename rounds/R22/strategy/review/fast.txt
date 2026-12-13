@@ -1,0 +1,5 @@
+raw weights {'Q2': 4, 'Q3': 9, 'C32': 8, 'Q4': 14, 'C42': 13, 'C43': 12}
+triangular weights H,R,V = 7,6,4
+indicial Q_L, V_z pass. V_L = 1/8*J*Z0*d^3*n^2 - 13/8*J*Z0*d^2*n^2 + 19/4*J*Z0*d*n^2 - 4*J*Z0*n^2 - 1/4*J*d^2*n*I2 - 1/4*J*d^2*b02 - 1/8*J*d^2*pp + 3/4*J*d*n*I2 + 3/4*J*d*b02 + 3/8*J*d*pp - 1/2*J*n*I2 - 1/2*J*b02 - 1/4*J*pp
+first resonance 8*X^2*b20 - 4*X^2*b02 + 2*X^2*pp - 12*X^2 - 18*X*A - 12*X*b11 - 4*A^2 - 4*b20 + 8*b02 + 2*pp - 1
+PASS independent fast indicial tests, no signed denominators

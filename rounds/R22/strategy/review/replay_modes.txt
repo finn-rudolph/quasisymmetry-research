@@ -1,0 +1,10 @@
+source_audit 3 EXACT_ETA1_MODE_AUDIT_PASS
+generic_verify 3 GENERIC_EXACT_Q_PASS
+boundary_source_audit 3 0 ETA1_EXCEPTIONAL_AUDIT_PASS
+boundary_source_audit 3 1 ETA1_EXCEPTIONAL_AUDIT_PASS
+source_audit 4 EXACT_ETA1_MODE_AUDIT_PASS
+generic_verify 4 GENERIC_EXACT_Q_PASS
+boundary_source_audit 4 0 ETA1_EXCEPTIONAL_AUDIT_PASS
+boundary_source_audit 4 1 ETA1_EXCEPTIONAL_AUDIT_PASS
+boundary_verify ALL_FOUR_BOUNDARY_CERTIFICATES_PASS
+8 checked metadata records, 132 tracked files, all six exact charts PASS

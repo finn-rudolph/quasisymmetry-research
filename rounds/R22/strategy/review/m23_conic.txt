@@ -1,0 +1,7 @@
+level 3 identically zero
+level 4 identically zero
+leading -6/5*k0^4*nu^3
+leading -2/5*k0^4*P0*nu^2
+leading -6/5*k0^4*nu^4
+M23 conic, printed solution and leading obstruction PASS
+k^2*C42 as polynomial in P has degree six, leading coefficient 384*nu^3/5. PASS

@@ -1,4 +1,4 @@
-Last updated 2026-12-12 22:52 by the orchestrator
+Last updated 2026-12-12 23:31 by the orchestrator
 
 # Round 22: lanes
 
@@ -19,10 +19,12 @@ It recommends [four independent checks](strategy/strategy.tex#L345) before or al
 investigations. Test [real periodic solutions with spatial closure](strategy/strategy.tex#L354) and
 [angular QS on closed lines at small denominators](strategy/strategy.tex#L380), starting with 1 and 2.
 
-**[Q5](strategy/REVIEW_PROMPT.md) is running.** The user requested one fresh referee for all six
-appendices of S6 at `358b8de`. Astra max with web search, cores 0–3, 4 GB. Started 12 Dec at
-22:38:33 EST, due 13 Dec at 03:38:33 EST with 15 minutes of grace. The referee is writing
-`strategy/REVIEW.md`. Treat its verdicts as provisional until the review is complete.
+**[Q5](strategy/REVIEW_PROMPT.md) finished on 12 Dec, 22:38:33–23:20:52 EST.** Astra max with web
+search, cores 0–3, 4 GB, 25,622,828 tokens including cached input. The [independent referee](strategy/REVIEW.md)
+accepted the main deductions of A–F at `358b8de` within their hypotheses and reproduced all seven checks.
+For smooth angular fields the order-six contact result yields formal symmetry. Question 1 remains open.
+Use the [corrections](strategy/REVIEW.md#errors-and-overstatements) and [graph proposals](strategy/REVIEW.md#relation-to-the-graph)
+at the close, including the X34 upgrade, all eight singular lifts at 17 and the stationary-slope exclusion.
 
 ## Open items carried over
 
@@ -33,7 +35,7 @@ appendices of S6 at `358b8de`. Astra max with web search, cores 0–3, 4 GB. Sta
 
 The user authorized Astra on open items of [S6's research list](strategy/strategy.tex#L354)
 and on especially important, interesting follow-ups from lanes or referees. Choose effort by
-difficulty and expected length. The next priority is §7.3. The broader shortlist is still here.
+difficulty and expected length. X152's brief writer is testing §7.3. The broader shortlist is still here.
 For [Question 1](../../OPEN_QUESTIONS.md#L25) require one fixed helicity on **every** regular torus. The pressure profile can have flat
 intervals. A proof must recover one rotation axis for the field and the given tori throughout the solid.
 The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals were
@@ -52,17 +54,16 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Smooth continuation.** After Q5, pursue [S6 §7.6](strategy/strategy.tex#L416) where the
+- **Smooth continuation.** Pursue [S6 §7.6](strategy/strategy.tex#L416) where the
   transport estimate degenerates at $A=0$ and at the core. Can a field depart smoothly from a
   rotation, even if it agrees to every order?
 - **Slow phase and degenerate axes.** [S6 §7.6](strategy/strategy.tex#L421) proposes testing the
   rank-zero quartic equations with spatial closure and treating rank one in the disk recurrence.
+  Test [Q5's proposed finite-order corollary](strategy/REVIEW.md#L277) on the rank-one branch.
   [X82](../../knowledge/graph/256043c4.md) assumes a definite transverse flux Hessian at the axis.
-- **Analytic reduction.** Check [X82's proposed link to X28](../../knowledge/graph/00ab7b15.md),
-  including the extension of $K,\Psi$ to the axis and the homogeneous Boozer modes. For analytic full-profile
-  tubes with a closed elliptic axis on the particular branch ($\eta\nu\ne0$),
-  [X85 and X82](../../swarm/X85/REVIEW.md#L98) reduce rigidity to constant curvature on an arc.
-  Compare with Q5's assessment of the axis extension before starting additional work.
+- **Contact at a curved axis.** Q5 accepted the [axis extension and curved coverage](strategy/REVIEW.md#relation-to-the-graph).
+  Can the equations force the four real contact conditions on the particular branch?
+  Distinguish the full-profile and angular conclusions of [Appendix E](strategy/REVIEW.md#L329).
   [X143](../../knowledge/graph/c34a9df4.md) is a useful check for one prescribed first jet.
 
 ### Conditional pressure work
@@ -73,8 +74,8 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   using level five first, then level six.
 - **Dimension at compatible profiles.** For [transcendental orbits](../../knowledge/graph/0b7ac780.md),
   [S6 §7.5](strategy/strategy.tex#L404) proposes a rank bound on each moving component with fixed
-  constants. A generic bound leaves exceptional constants open. Revisit the
-  complex stationary slope only if a complex proof needs it. [X87 proposals](../R16/LANES.md#L46).
+  constants. A generic bound leaves exceptional constants open. Use
+  [Q5's stationary-slope result](strategy/REVIEW.md#L331) as a control for rank loss.
 - **Finite tests.** [S6 §7.7](strategy/strategy.tex#L429) keeps the crossing test only if a new
   reduction saves a parameter or a degree, e.g. via [X82's axial strain test](../../knowledge/graph/f169f79b.md).
   [Theorem $A_p$](../../knowledge/graph/190c9e49.md) assumes stellarator symmetry
@@ -86,13 +87,13 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 
 ## Lanes
 
-Next free IDs: M180 (Claude) and X152 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X153 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | RUNNING. [Brief](../../swarm/M178/BRIEF.md) Test position and frame separately on X31 and controls. |
+| M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | ENDED 23:21, 136 turns, 1,833,490 ms, USD 7.19. [Closure checker](../../swarm/M178/result.md) and 19 tests. Astra xhigh referee running since 23:22. |
 | M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | RUNNING. [Brief](../../swarm/M179/BRIEF.md) Derive the equations independently for both signs before elimination. |
 | X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | RUNNING. [Brief](../../swarm/X151/BRIEF.md) Seek an integral obstruction or a closed moving solution on the particular branch. |

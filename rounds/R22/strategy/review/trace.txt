@@ -1,0 +1,4 @@
+real R3 0 trace R2 -12*b*k - 12*c*k - 24*t
+harmonic R3 0 trace R2 0
+normal R3 -16*j*x*b*k^2 - 16*j*x*c*k^2 - 16*j*y*a*k^2 + 16*j*y*d*k^2 - 16*x*a*k^2 + 16*x*d*k^2 + 16*y*b*k^2 + 16*y*c*k^2 trace R2 192*j*a*b*k + 192*j*a*c*k - 192*j*b*d*k - 192*j*c*d*k + 96*a^2*k - 192*a*d*k - 96*b^2*k - 192*b*c*k - 96*c^2*k + 96*d^2*k
+All free degree-five columns drop out. PASS

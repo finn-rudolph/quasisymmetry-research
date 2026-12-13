@@ -1,0 +1,6 @@
+particular Q2,DQ2,H triage 46 91 333 and determinant PASS
+stationary point linear parts PASS
+forced Q2,DQ2,H triage 48 94 350 and determinant PASS
+first and second homogeneous differences PASS
+Q2 C32 Q3 equal M23 after change of variables, all coefficients PASS
+forced Q2 C32 Q3 equal M23 with modified beta source, all coefficients PASS
