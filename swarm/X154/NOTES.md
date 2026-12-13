@@ -1,4 +1,4 @@
-STATUS 01:50 | now: CLAIM all nonzero primitive Hessians solved incl rank one with flat residual and defect | since last: compactness and magnetic transport in rank_one.md | next: handle zero Hessian
+STATUS 02:00 | now: CLAIM zero Hessian with leading Q_yy nonzero also solved | since last: periodic Laurent systems and limiting axis test in angular_jet.md | next: pure radial powers and flat primitive
 
 ## Starting point
 
@@ -13,3 +13,7 @@ S6 Appendix A (Q5 §5c) gives the normalized equations for U, u and the shell co
 ## 01:50 • rank one
 
 [rank_one.md](rank_one.md) covers the remaining rank-one orientation (kernel the binormal). Written proof, internally checked CLAIM. Nonzero transverse shear at such a core bounds high scalar derivatives via (4) and (7). Normalize top jets by a supremum on a shrinking torus and use boundedness along whole magnetic lines to remove the V component. The U component varies little along L. Each short L slice in the tube reaches a K circle with DH=0 by Rolle on the quotient. The angular period there removes the remaining derivative. This bypasses any assumption on the rational plateaus. In rank zero the sheer size of unknown harmonic components complicates this approach. Next seek to control the traced jets alone and address arbitrary geometry. No computations running.
+
+## 02:00 • zero Hessian first result
+
+[angular_jet.md](angular_jet.md) gives a written proof (internally checked CLAIM) also when the primitive Hessian is zero and the first nonconstant homogeneous term Q has nonzero second binormal derivative as a polynomial. This includes round higher powers. Although rational plateaus are allowed, the nonzero Taylor term ensures shells off plateaus arbitrarily close. Along a generic transverse ray the two X79 strain pivots have finite equal order. A formal Laurent connection over that ray forces a constant-coefficient ODE up to flat relative errors on the K circles for any actual solution jet, even on a disjoint sequence of open shells. Periodicity gives a uniform angular derivative bound. The resulting limiting periodic strain calculation at zero Hessian kills all modes. Remaining strata are Q proportional to a power of the physical radial coordinate, and the primitive flat. In the former the curvature pivot can vanish to very high order compared to shear. A formal angular bound still applies if the pivot is nonflat, but the highest real stream can contaminate the limiting twist. Need address this obstruction. No runs or pending requests.
