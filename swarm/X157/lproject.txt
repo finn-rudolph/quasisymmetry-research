@@ -1,0 +1,24 @@
+bounded angle, largest shear checked
+singular Q zero remainders {'0': '0'}
+singular Q zero remainders {'0': '0', '1': '0'}
+x chart base 0 0
+2-minor 4*L*(5*L - 2)/(3*e)
+Z2 Matrix([[0], [0], [0], [0]])
+Z^3 eps^0 Matrix([[0], [0], [-313344*I/(L**2*(5*L - 2))], [-69632/(G*L**3*e*(5*L - 2))]])
+Z^1 eps^1 Matrix([[0], [0], [0], [0]])
+Z^0 eps^2 Matrix([[0], [0], [0], [0]])
+x chart base -L/2 0
+2-minor 2*L*(L - 12)/(9*e)
+Z2 Matrix([[0], [0], [-32*I*(L**3 + 13*L**2 + 66*L + 72)/(L - 12)], [16*(L**2 + 8*L + 8)/(3*G*L*e)]])
+x chart base -L/4 -L**2/16
+3-minor -I*L**4*(9*L + 16)/(24*e)
+m chart sign 1 pivot -32/(3*G*L**2*e)
+initial C,b gcd t0**2
+delta Matrix([[0], [-73728*G*v**2/(L**3*e**5)], [0]])
+quadratic Matrix([[-80*G*(-27*X + 5*t0)*(-4*X + t0)/3], [32*I*(-27*X + 5*t0)*(-4*X + t0)/L], [-32*(-27*X + 5*t0)*(-4*X + t0)/(3*G*L**2*e)]])
+cubic combination 256*G*X*(-27*X**2 + 5*X*t0 + t0**2)/3
+m chart sign -1 pivot 32/(3*G*L**2*e)
+initial C,b gcd t0
+delta Matrix([[0], [-73728*G*v**2/(L**3*e**5)], [0]])
+linear determinant -2147483648*G*v**2/(L**5*e**6)
+L PROJECT CHECKS PASS

@@ -1,4 +1,4 @@
-STATUS 05:17 | now: binormal kernel, nonzero e | since last: CLAIM circle also for binormal e=0 incl flat by actual slice propagation | next: classify variable-energy arcs
+STATUS 05:36 | now: exclude two-dimensional closures | since last: CLAIM all moving e nonzero states algebraic over curvature and jet norm, see lproject.md | next: use generic large w/G chart then algebraic curves
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -95,3 +95,53 @@ for first three orders. I will derive the two moments with all
 new errors, and seek the algebraicity and pole argument using
 derivatives of both higher rows and the quartic+quintic jets.
 Recheck all three proofs before finishing. About 3h55 left.
+## Binormal variable-energy reduction
+
+**CLAIM [projection lemma](lproject.md)**, with exact internal verifier
+[lproject.py](lproject.py) passed. In $e\ne0$ normalize $h=1,d_3=0$,
+$v=H_{04}\ge e^2/8$. On a moving arc, $x=D\log k\ne0$,
+$w=k^2,\ y=\tau-I,\ m=-s,\ G=x^2+y^2,\ E=G+w/4$. Rational flow (1)
+in six variables $w,m,x,y,T,A$ uses $R_{21},R_{32}$ with $T$ the
+shifted spin and $A=S'$. $R_{31}$ now solves $f_2$ with coefficient
+$-6we$, so $B=Df_2-f_{2,d}$, $C_0=R_{43}$, $D_0=R_{42}$, $b_0=DB$
+must all vanish. [lflow.py](lflow.py) pulls these back, [lcomb.py](lcomb.py)
+also forms the remainders $C,D_*,b_*$ modulo the quadratic $B$ in $A$,
+and optionally $E_*$ from $R_{41}$ solving $f_3$ and differentiating.
+All state variables are algebraic over $w,G$ by the projection lemma.
+Its highest-weight system and two local implicit expansions are useful
+in other charts too. The original exploratory isys.py direct Sympy
+Groebner with symbolic L timed out (exit 124), superseded by exact
+Singular with one derivative and L as another ring variable in the
+cited verifier.
+## 05:36 EST
+
+Inbox read through 04:50. No runs or cluster requests pending.
+About 3h37 left. For an algebraic surface over $w,G$ I am trying
+Puiseux at $R=\sqrt{E}\to\infty$ with $L=w/G$ a free parameter.
+Then $w=WR^2,\ G=(1-W/4)R^2$. Need exclude all pole orders
+$d=\max(\deg x,\deg y)\ge1$ and $\ell=\deg m$. Using the chain rule
+with (1) in lproject.md, $T=O(R^{\max(d,\ell)})$,
+$A=O(R^{2+2\max(d,\ell)})$. For $d>1$ use
+$y\sim i x$, $U=T/(ix), B_*=A/(i G x^2), Z=Lem/(4x)$ and the
+three normalized rows $e G B/x^4,C/(G x^5),e G b_*/x^5$ with
+$q=G/x^2,h=1/x$, see [lcomp.py](lcomp.py). All have a regular
+expansion. $D_*/(i x^5)$ has just one bad extra term proportional
+to $h G Z^4$. The complete [lcomp2.txt](lcomp2.txt) computes
+initial corrections, the longer lcomp.py exploratory expansion
+timed out at 100s (124) with no result. [inod.py](inod.py)
+checks that (3) also forces Z=0 even without $D_*$ after one
+more derivative, useful at $d=2$. If $\ell>d$ adapt the last
+shear chart, where $G/x$ multiplies the pure defect term
+proportional to $v^2$. For $d=1$ try leading limiting curves
+with constant energy as in X156: $A'=0$ at leading order and
+$f$ constant after subtraction of the cubic. On a moving limit
+this should force Kirchhoff rods $Y=(V+c/W)/2$,
+$V(V+c/4)=2$ by the no-pole argument of X156. Then $m'=1+2y/w$
+should prevent algebraic coefficients at the next orders by the
+non-exact differentials $W\,dl$ and $dl$. Need treat the
+singular $c=0$ locus and stationary jets $x=o(R)$ as well.
+If blocked, try $w\to0$ at fixed $E$ where $wm$ tending to
+$-i$ may isolate the only possible angular pole.
+For algebraic states seek a global pole obstruction and address
+constant $w$ directly. All unsolved suggestions in this paragraph
+are heuristics.

@@ -1,0 +1,14 @@
+base 0
+minor 4*L*(5*L - 2)/(3*e) kernel Matrix([[(L + 24)/L], [2], [1]])
+v2 Matrix([[0], [0], [0], [0]])
+eps Matrix([[0], [0], [0], [0]])
+v2 solution Matrix([[-96*(L + 8)/L**3], [-48*(L - 4)/L**2]])
+eps solution Matrix([[2*I*(3*I*L*g - L*P*g + 3*e)/(L*g)], [I*e/(2*g)]])
+base -L/2
+minor 2*L*(L - 12)/(9*e) kernel Matrix([[-(5*L + 8)/L], [-6], [1]])
+v2 Matrix([[0], [0], [-32*I*(L**3 + 13*L**2 + 66*L + 72)/(L - 12)], [16*(L**2 + 8*L + 8)/(3*L*e*g)]])
+eps Matrix([[0], [0], [0], [0]])
+v2 solution Matrix([[4*(13*L**4 + 16*L**3 - 536*L**2 - 736*L + 3072)/(L**3*(L - 12))], [4*(L + 6)*(3*L**3 + 46*L**2 + 32*L - 288)/(L**2*(L - 12))]])
+eps solution Matrix([[-I*(2*I*L**2*g + 8*I*L*g - L**2*P*g - 4*L*P*g + 2*L*e + 4*e)/(2*L*g)], [-3*I*e/(2*g)]])
+base -L/4
+minor3 -I*L**4*(9*L + 16)/(24*e)
