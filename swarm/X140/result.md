@@ -185,15 +185,19 @@ term of $G$ with only one nodal line, impossible. The factorization
 of the primitive is essential for the Killing assertion about a
 particular witness, as the axial shear in [moment §7](moment.md) shows.
 
+The brief's two intermediate expressions differ by exactly
+$-16(yE')'$ when the binormal-square equation is still pending.
+[Moment §2](moment.md) derives this directly from the same matrices,
+with an [exact internal scalar check](moment_residual.txt).
+The final identity under $G=O(\delta^3)$ is the same.
+
 ## 4. Optional extension past the definite-label case
 
-**CLAIM, longer proof, higher review priority for the algebra than for
-its consequences.** No normalized pair along an embedded closed magnetic
+**CLAIM, longer proof.** No normalized pair along an embedded closed magnetic
 orbit has a strict transverse extremum of its primitive. Strict means
-one sign off the axis after subtracting the axis value. This is an
-empty-class answer to the exact question in
-[b43e3abd](../../knowledge/graph/b43e3abd.md), which assumes that
-strict extremum and $W=0$ on the axis. In the dense
+one strict sign off the axis after subtracting the axis value. This
+would exclude every pair in [b43e3abd](../../knowledge/graph/b43e3abd.md),
+which assumes that strict extremum and $W=0$ on the axis. In the dense
 irrational case the analytic primitive from continuation §3 automatically
 has this property, since it is constant on the shrinking circles and
 has a nonzero leading term on some ray. The periodic case was already
@@ -207,7 +211,7 @@ Review in this order. Each row is a **CLAIM** with its written proof.
 | File | Reduction or contradiction |
 |---|---|
 | [degenerate.md](degenerate.md) | Trapping gives analytic periodic $u$. The nonzero-$W$ axis theorems and the maximum principle exclude that case. At zero Hessian (20)–(21) match the accepted X62 periodic theorem, with a separate check of its hypotheses. Rank one with shear $\alpha\ne0$ remains. |
-| [constant_energy.md](constant_energy.md) | If $G=O(\delta^3)$, the modified moment equations, fourth-order trace (27) and closure exclude the remaining oscillating branch. |
+| [constant_energy.md](constant_energy.md) | If $G=O(\delta^3)$, the modified moment equations lead to (26). The short Killing derivative proof in §4 finishes the strict case. The fourth-order trace (27) and closure give a separate check. |
 | [mixed.md](mixed.md) | Otherwise $G_2=4bXY$, $b\ne0$ after a shift. The sign bound (29), rational system (30)–(31) and companion constraint are the input to the next five files. |
 | [algebraic.md](algebraic.md) | $1/k^2,m$ are algebraically independent. Finite-time poles have two exact internal contradictions, §§2–3 and §4. |
 | [surface.md](surface.md) | An algebraic state over those two variables fails at $k^2=\infty$. In particular $k^2,m,E$ are independent. |
@@ -273,7 +277,10 @@ files. Here $H=B(G)$ and $\mathcal T=\det(\nabla F,\nabla G,\nabla H)$.
   and $G=0$, no filling required, either $G=O_S(3)$ or
   $\mathcal T=O_S(4)$ forces the azimuthal field. Here $O_S(j)$
   means vanishing through normal order $j-1$. The second test with
-  arbitrary shear uses the long mixed argument. A shorter proof covers
+  arbitrary shear uses the long mixed argument only when the chosen
+  extremal line has both nonzero shear and a nondegenerate extremum
+  transverse to the line on $S$. The other cases have a short proof in
+  resonance4.md by the moments. A separate proof covers
   $\mathcal T=O_S(5)$, or order four with identity linear return on
   regular lines. The torus equation $G|_S=0$ alone is left open.
 * Beyond the strict-extremum hypothesis of [b43e3abd](../../knowledge/graph/b43e3abd.md), see
@@ -308,8 +315,9 @@ two ways of treating the finite Laurent obstruction. They do not
 independently establish the analytic or valuation arguments.
 The exploratory direct symbolic substitution [chart.py](chart.py)
 timed out at 900 s and is unused. Earlier naive substitutions were
-replaced by smaller structural calculations. The final replay matched
-all 29 transcripts. No run is outstanding and no cluster request was made.
+replaced by smaller structural calculations. The full replay matched
+all 29 transcripts. The additional scalar residual diagnostic also
+matched on rerun. No run is outstanding and no cluster request was made.
 
 **Heuristic.** The distinction that matters for finite selections is
 whether one label supplies their transverse measures. The area constraint

@@ -19,6 +19,16 @@ A failure or difference is reported with exit 3. The
 [full replay output](replay.txt) records 29 passes. No random sampling,
 finite-field evidence or floating-point root decisions enter these checks.
 
+The separate diagnostic [moment_residual.py](moment_residual.py)
+reuses the original scalar calculation and checks the exact discrepancy
+before imposing the last quadratic equation. See
+[moment §2](moment.md) and [its transcript](moment_residual.txt).
+It was added after the suite above. Run it separately from the root.
+
+```sh
+SW_THREADS=1 SW_TIMEOUT=60 swarm/sw run X140 swarm/X140/moment_residual.py
+```
+
 The proofs of A and B for definite labels and the standalone integer
 theorem have **no computational dependency added by this lane**. The
 mathematics of each new result is graded CLAIM pending review. The

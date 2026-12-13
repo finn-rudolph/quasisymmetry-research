@@ -148,6 +148,20 @@ $$
                  \boxed{D_J(\Delta G/4)=-4S''.}                    \tag{14}
 $$
 
+**Why the two intermediate formulas in the brief differ.** The
+[scalar check](brief/moment_check.py) first solves the normal-square
+and mixed equations of $G_2=0$. The normal-square and binormal-square
+equations together cannot determine the two free coefficients since
+their sum is already $4E'$. The remaining binormal-square coefficient
+of $G$ is therefore $4E'$ before imposing the last equation. In this
+calculation retain $D^2(G/2)$ on the left of the formula for $kC_1$.
+Its 22 entry adds $4E'$ to $b$ in $kC_2$. As $A_{12}=-y$ and
+$(A^2)_{12}=0$, this adds $-16yE'$ to $D_J V$ and nothing to
+$D_J U$. Thus the difference from differentiating the reductions
+(13) without the last equation is exactly $-16(yE')'$. This explains
+the nonzero intermediate difference in [the transcript](brief/moment_check.txt).
+Both calculations give (14) when the required full $G_2=0$ holds.
+
 ## 3. Sign, linear return and the circle
 
 Return to the pair. On each normal plane use physical coordinates

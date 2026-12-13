@@ -1,0 +1,2 @@
+PASS scalar calculation leaves the binormal-square equation
+PASS difference is exactly -16 (y E')'

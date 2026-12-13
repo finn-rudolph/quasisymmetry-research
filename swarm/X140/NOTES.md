@@ -1,4 +1,4 @@
-STATUS 19:00 | now: final review | since last: CLAIM short proof of 2.a, regular and axis accumulation with definite label in result.md, longer exclusion of strict extrema, all 29 checks replayed | next: audit links and dependencies, wrap before 19:09
+STATUS 19:07 | now: complete, result.md ready | since last: CLAIM short proof for definite labels, longer proof for arbitrary regular collars and strict extrema, exact residual reconciled | next: independent review of continuation, moment and periodic first
 # X140 working notes
 
 Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs outstanding.
@@ -421,3 +421,35 @@ Start 15:09 EST, deadline 19:09 EST on 12 Dec. Work only in this lane. No runs o
 - Replayed all 29 checks with bash swarm/X140/replay.sh and updated
   checks.md and replay.txt. All matched. No outstanding process or
   cluster request. Final reference and scope audit before 19:09.
+
+## Final audit before 19:09
+
+- Read ORCH's 18:57 message again. The front of result.md separates
+  the interval, regular and axis statements. Start with continuation.md,
+  moment.md and periodic.md. These three parts need only accepted (N).
+  The optional proof and its later consequences have separate dependencies.
+- CLAIM in constant_energy.md §4. Shortened the final oscillating
+  branch for a strict primitive or W nontrivial on a tube. The
+  Killing derivative of G would give a fixed homogeneous harmonic
+  polynomial of degree at least three for two nonproportional normal
+  metrics unless G depends only on F. Retained (27) as a separate
+  test, useful for the field-only proof. In extremum.md §1 added a
+  second field-only argument with C7. In the Killing chart the
+  integrated divergence around the closed orbit forces g=0.
+- CLAIM in resonance4.md. The critical line can always be chosen at
+  a maximum of the strength. The section arc is analytic and the
+  first nonzero tangential variation is even. Thus except for nonzero
+  shear AND a nondegenerate extremum, the cubic of G is divisible by
+  X^2. The binormal and companion moments directly suffice to reach
+  the circle or (26), bypassing X62 and the algebraic trajectory step.
+- Reconciled the brief's intermediate scalar and frame formulas in
+  moment.md §2. The free binormal-square equation accounts for exactly
+  -16 (y E')'. The required on-shell identity stands. The first scratch
+  diagnostic exited in the original scalar script before reporting.
+  The retained moment_residual.py handles that exit, checks the
+  coefficient and exact residual and reproduced the same transcript
+  twice. Command in checks.md. All 29 suite checks also reproduced.
+- Checked links, unique tags (1) through (96), original input grades
+  and absence of oversize evidence. No S5 failure. No pending local
+  runs and no cluster requests. Proposed independent reviews, open
+  cases and follow-ups in result.md §6. All new mathematics remains CLAIM.

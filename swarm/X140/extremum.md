@@ -69,6 +69,29 @@ $h^2=14E/3$. The spatial-closure contradiction at the end of that
 section applies unchanged. This part needs neither a shear hypothesis
 nor the transcendence argument used there for a general quartic.
 
+**Alternative in the varying-$w$ case with C7.** One can even omit
+(27) if using [edee85c6], proved ACCEPTED. Use the constant-$h$
+Killing field $K$ and $Q$ of [constant_energy.md §4](constant_energy.md).
+The argument there up to the leading degree of $KG$ needs only the
+field, $dG=0$ on the unit-speed orbit and the constant-$h$ equations.
+If $Q$ had first degree $j$ then $KG$ would have first degree $j-1$,
+whereas $KG=g'(F)KF=2g'(F)B(Q)$ has order at least $j$.
+So $Q=0$, $[K,B]=0$ and $KF=0$.
+
+In fact $G=g(F)$ must then vanish in a tube. Use $L$ modulo the
+axis length and $v=F-1$ to parametrize an annulus obtained by flowing
+the axis along $\nabla F/|\nabla F|^2$. Flow this annulus for small
+time $z$ by $K$. These give coordinates $(L,v,z)$ on a tube because
+$K=J+h e_0$ has nonzero binormal component on the compact axis and
+$K v=0$. Both the positive volume density $D_*(L,v)$ and the
+components of $B$ are independent of $z$ by the Killing and commuting
+properties. Integrating the divergence equation over $L$ gives
+$$
+           \partial_v\left(g(1+v)\int D_*(L,v)\,dL\right)=0 .
+$$
+The parenthesis vanishes at zero, so $g=0$ near 1. C7 and the
+closed orbit force the azimuthal field, contradicting varying $w$.
+
 Therefore $w$ is constant. The energy makes the torsion constant, and
 closure makes it zero. On this circle the harmonic comparison (17)
 finishes the proof. A first nonzero difference of the potentials would

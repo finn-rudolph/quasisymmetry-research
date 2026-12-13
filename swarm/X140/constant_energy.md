@@ -8,7 +8,8 @@ weighted torsion. No positive quadratic defining label is assumed.
 The main issue is that the shear in $m'=2\nu y+\alpha$ changes the periodic condition.
 The accepted classification for zero shear [379126e2] is a guide to the proof of §§2–3
 below. I give the argument with the shear, including its effect on both derivatives in
-the complex chart. The last oscillating branch needs a new fourth-order test, §4.
+the complex chart. The last oscillating branch has two tests in §4. For a strict
+extremum the first, by a Killing derivative, suffices.
 
 ## 1. The moments with shear
 
@@ -246,7 +247,7 @@ $$
 This cannot hold as a polynomial identity in the nonconstant $\nu$, by the
 constant coefficient. Thus the initially assumed nonconstant $P$ is impossible.
 
-## 4. A fourth-order obstruction on the remaining oscillating branch
+## 4. Two obstructions on the remaining oscillating branch
 
 Now $c=d=g=0$. By (22), periodicity gives $S$ constant, and then $h,H$
 constant on a moving arc. The identities for this constant $h$ extend around
@@ -257,6 +258,55 @@ $$
  h\ne0,\quad D=8E^2/h-4Eh,\qquad
  (w')^2=-w^3+(4E-h^2)w^2-2hDw-D^2 .                              \tag{26}
 $$
+
+### Short proof for a strict extremum or a nontrivial germ of $W$
+
+The following observation also underlies [resonance4.md §4](resonance4.md).
+The constant-$h$ equations give a Euclidean Killing field $K$ whose
+restriction to the orbit is $J+h e_0$, where $J=k e_2$. Indeed
+$$
+            V_*=(w/2-E)e_0+k'e_1+k(y-h)e_2
+$$
+has zero derivative by the Frenet equations, and
+$(J+h e_0)'=-V_*\times e_0$. Thus take the linear part of $K$ to be
+$v\mapsto -V_*\times v$ and match the value at one point. As
+$D_L J=(DB)J$ and $D_L e_0=(DB)e_0$ on the orbit, $[K,B]$ vanishes
+there. The single-valued function $Q=K\cdot B-h$ is harmonic (the
+Euclidean Laplacian commutes with $K$ acting on the potential), and
+$$
+        [K,B]=\nabla Q,\qquad KX=B(Q),\qquad
+        KG=2B^2(Q)+\nabla Q\cdot\nabla F .
+$$
+The first equality follows by skew symmetry of $DK$ and symmetry of
+$DB$, the others by differentiating $F,G$. Thus $Q$ has order at least
+two along the orbit. If its first nonzero transverse homogeneous term
+has degree $j$, that term is planar harmonic and the first term of
+$KG$ is its normal derivative times $2k$, of degree $j-1$, nonzero
+and planar harmonic. Here $B$ preserves transverse order, so $KX$
+has order at least $j$. If $Q$ vanishes identically, $KG=KX=0$.
+
+In (18) $G$ is a fixed analytic function of $X,Y$, and $KY=1$ on
+the axis. If some term involves $Y$, let $d\ge4$ be the first such
+degree. In $KG=G_X KX+G_Y KY$ the first summand is of order strictly
+above the leading degree of $KG$, or zero. Thus $Q$ cannot vanish
+identically, $j=d$, and the same nonzero homogeneous polynomial of
+degree $d-1$ in $X_1,Y_1$ must be harmonic for every normal metric
+$$
+      \partial_X^2+2m\partial_X\partial_Y+
+                      (m^2+\nu^2)\partial_Y^2 .
+$$
+Two nonproportional positive metrics suffice to rule this out. Make
+one the identity and diagonalize the other by a common linear change.
+Both pure second derivatives must vanish, impossible in degree at least
+three. The metrics cannot all be proportional because $\nu$ varies.
+
+Hence $G$ depends only on $X$. This already contradicts a nontrivial
+germ of $W$. For a strict extremum, (18) now gives $\Psi_Y(0,Y)=0$
+for all small $Y$, also impossible. This finishes the proof in either
+application. The following second proof additionally works with only
+the specified fourth-order jet of $G$.
+
+### Fourth-order test
 
 **The bi-Laplacian.** I obtain the on-axis identity
 $$

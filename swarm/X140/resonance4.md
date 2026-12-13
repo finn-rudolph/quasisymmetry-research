@@ -1,6 +1,6 @@
 # A third-derivative obstruction at a single resonant torus, including shear
 
-X140, R21. CLAIM pending review. A strengthening of the independent
+X140, R21. CLAIM pending review. A strengthening of the earlier
 [shorter test](resonance.md). This proof uses the long optional
 mixed-quadratic exclusion but no level-five classification.
 It applies whether or not a filling is supplied.
@@ -10,28 +10,47 @@ $\mathcal T=O_S(4)$ forces the azimuthal field. Thus in any
 nonazimuthal example $\mathcal T$ has a nonzero normal derivative
 of order one, two or three somewhere on that torus.
 
+**Shorter special case.** The only branch using the long mixed
+exclusion has a nondegenerate extremum of $F|_S$ transverse to a
+closed line and nonzero linear shear at that line. Either a degenerate
+local extremum or identity linear return at a local extremum suffices
+to bypass the entire mixed argument. The remaining proof uses the
+moments and the Killing derivative below, without X62 or the algebraic
+trajectory argument of constant_energy.md.
+
 The new point is to use a **critical** closed line of $F|_S$,
 where $W$ vanishes. In the last case the fourth-order strength
 jet has uncontrolled time dependence. We use a Euclidean Killing
 field along the critical line and only the first four coefficients
 in the normal defining coordinate of the torus.
 
-## 1. Coordinates at an end of the band
+## 1. Coordinates at an extremal line
 
-Use the annulus and limiting line of resonance.md §1. We can assume
-$G$ is a nonzero germ since otherwise the result follows by §2 there.
-On the section through the limiting line the arc of $S$ is analytic.
-Indeed choose a finite time such that the disk function $G$ at that
-time is not the zero germ, possible by analyticity on the tube.
-It vanishes on the smooth arc. The convergent Puiseux argument
-of [selection.md §1](selection.md) then makes the arc analytic.
-The magnetic return $P$ after the common period $L$ of the band
-fixes the arc pointwise, by analyticity and the sequence of returning
-points. The strength restricted to the arc is not constant because
-the limiting point is approached through distinct values. Extend the
-arc slightly past the limiting point. Use unit strength on the limiting
-line by constant scaling, scaling the period as well. A repeated
-traversal in this period causes no problem.
+We can assume $G$ is a nonzero germ since otherwise the result
+follows by resonance.md §2. On every local potential section through
+$S$ its section arc is analytic. Indeed choose a small time such that
+the disk function $G$ at that time is not the zero germ, possible
+by analyticity on the tube. It vanishes on the smooth arc. The
+convergent Puiseux argument of [selection.md §1](selection.md)
+then makes the arc analytic. Transport by $B/F$ makes $S$ analytic.
+
+Choose any local maximum or minimum of $F|_S$, for example a global
+maximum. On each section arc $F$ is nonconstant as a germ, since
+otherwise it would be constant on an open patch by transport and
+hence on all of $S$. Its critical points on the arc are isolated.
+Thus the critical set on the torus is a compact one-manifold tangent
+to $B$, so the chosen extremum lies on a closed line. Take this as
+the limiting line. The order of the first variation from the extremal
+value across it is finite and **even**.
+
+Use unit strength on this line by scaling, and let $L$ be its least
+positive potential period. The magnetic return $P$ after $L$ maps
+the arc through the base point into itself locally and preserves
+$F$ on it. It preserves orientation on this arc since the flow on
+the orientable surface preserves orientation and the oriented flow
+direction. Thus it preserves each side of the base point. By strict
+monotonicity of $F$ on each side, $P$ fixes the arc pointwise. This
+gives regular bands on both sides with the same returning time $L$.
 
 Use analytic coordinates $r,\theta$ as in resonance.md §3, centred
 at this point. In particular $r=0$ is the arc, $dr\wedge d\theta$
@@ -81,7 +100,7 @@ the seam argument after (70). We are not assuming an actual
 normalized witness.
 
 Write the section arc as $X=\varphi(Y)$, with $\varphi$ of finite
-order $d\ge2$ at zero. The same graph holds in $X_*,Y$, and $r$ is
+even order $d\ge2$ at zero. The same graph holds in $X_*,Y$, and $r$ is
 a unit times $X-\varphi(Y)$, with leading linear part a constant
 multiple of $X$. The polynomial Hamiltonian in $r$ satisfies
 $$
@@ -96,36 +115,55 @@ the period and use a prime for unit-speed arclength differentiation.
 
 ## 2. What the existing moments give at the limiting line
 
-If $\alpha=0$ then $\Psi_3$ is divisible by $X^2$. The quadratic of
-$G$ is therefore a constant multiple of $X_1^2$. By $\Delta G=8E'$
-and periodicity it vanishes. Then (21) holds and [409e2084], exact
-ACCEPTED, gives a round circle as in
-[degenerate.md §§2–3](degenerate.md). These steps use just the
-periodic $m$ with zero shear and the constant-coefficient cubic in
-(94). We exclude the circle in §3 below.
-
-If $\alpha\ne0$, $\Psi$ has a weak sign since $A$ is a unit,
-so $\Psi_3$ has no pure $Y^3$ and (29) holds in the mixed case.
-If $G_2$ is nonzero it is mixed after a shift of $Y$ by a constant
-multiple of $X$, since a pure $X_1^2$ is impossible by periodicity.
-This is excluded by [mixed.md](mixed.md) through [angle.md](angle.md).
+Write $A_j,\varphi_j$ for homogeneous parts of $A,\varphi$ in
+this paragraph. Then
+$$
+       \Psi_3=X^2 A_1-\alpha X\varphi_2,\qquad
+       \Psi_4=X^2 A_2-2X\varphi_2 A_1+
+                    \alpha\varphi_2^2/2-\alpha X\varphi_3 .
+$$
+If $\alpha\varphi_2\ne0$, the quadratic of $G$ has a nonzero mixed
+term by (94), and no pure $Y^2$ term. As $A$ is a unit, $\Psi$
+has a weak sign. Thus (29) holds after the usual linear shift
+of $Y$ by a constant multiple of $X$. This case is excluded by
+[mixed.md](mixed.md) through [angle.md](angle.md).
 In detail the inputs to (30),(31) are precisely the quadratic and
 cubic of $G$ from (94), the transported $Y$ through order two, (32),
 the sign test on $\Psi$ and periodicity of the axis data. The shift
 retains all these jet identities. The exclusion is for this ODE
 system, so it applies here.
 
-It remains to have $\alpha\ne0$ and $G=O(\delta^3)$ in transverse
-distance $\delta$ to the limiting line. Use
-[constant_energy.md §§1–3](constant_energy.md) and the first paragraph
-of its §4. Their inputs are (19), constant $E$ and the two traces of
-a constant-coefficient cubic in $X_1,Y_1$ as supplied by (94).
-They give $G=O(\delta^4)$ and the constant-$h$ equations (26)
-with $w$ variable and $H=0$. The case of constant $w$ is impossible
-there by closure and the nonzero shear. In particular $m$ is
-transcendental over $\mathbb C(\nu)$ for $\nu=1/w$, as proved just
-after (28) using (26),(19) alone. We use only that
-$1,m,m^2+\nu^2$ are linearly independent. We do **not** assume
+Otherwise $\Psi_3=X^2 A_1$. By (94) the quadratic of $G$ is a
+constant multiple of $X_1^2$. Its trace would have strict sign
+unless zero, impossible by $\Delta G=8E'$ and periodicity. Hence
+$A_1$ is a multiple of $X$, and $E$ is constant. Also
+$\alpha\varphi_3=0$ since either $\alpha=0$ or $d\ge4$ by evenness.
+Thus $\Psi_4$ is divisible by $X^2$, and
+$$
+                   G_3=A_3 X_1^3+B_3 X_1^2Y_1
+$$
+for constants $A_3,B_3$ now denoting the cubic coefficients of $G$.
+By the binormal trace (14),(21), $\nu S_{\rm mom}''=-B_3/8$.
+Here $S_{\rm mom}$ is the quantity called $S$ in moment.md.
+Periodicity gives $B_3=0$ and constant $S_{\rm mom}$.
+
+For $\alpha=0$, periodic $m$ gives (16), so the limiting orbit is
+a circle by [moment.md §3](moment.md). Apply §3 below.
+
+For $\alpha\ne0$, use the companion trace (20)–(21) with the shear
+correction in [constant_energy.md §1](constant_energy.md). Since
+$S_{\rm mom}$ is constant this reads $(\nu H)'=-3A_3 w/8$, hence
+$A_3=0$ by periodicity. Thus $G=O(\delta^4)$ in transverse distance
+$\delta$ to the limiting line. Constant $w$ is impossible by closure
+and the nonzero shear. On a moving arc the constant $E,S_{\rm mom}$
+give constant $h$ and $H=2E^2-hS_{\rm mom}$, so $(\nu H)'=0$
+forces $H=0$. This gives (26) by the first paragraph of
+constant_energy.md §4. The functions
+$1,m,m^2+\nu^2$ are linearly independent, with $\nu=1/w$.
+Indeed $m'=\alpha+\nu(h+D\nu)$ makes a constant $m$ impossible.
+The other dependence would give $(m+c_*)^2+\nu^2=C_*>0$ for real
+constants, impossible by precisely the polynomial comparison at
+the end of constant_energy.md §3 using (19),(26). We do **not** assume
 (28) for this fourth-order term. Equation (93) would not justify it.
 
 ## 3. A circle at the critical line
@@ -224,9 +262,9 @@ $\partial_X^2+2m\partial_X\partial_Y+(m^2+\nu^2)\partial_Y^2$
 on the linear coordinates. The coefficients at powers zero and one
 of $X$ receive no contribution from $X^4 R_*$. By independence of
 $1,m,m^2+\nu^2$, each of the three second derivatives of $P$ has
-both coefficients zero. The $X$ second derivative kills its
-coefficients at powers two and three of $X$, and the $Y$ second
-derivative kills those at powers zero and one since the total
+both coefficients zero. The $X$ second derivative therefore forces
+the coefficients of $P$ at powers two and three of $X$ to vanish,
+and the $Y$ second derivative forces the same at powers zero and one since the total
 degree is at least three. This contradicts $P\ne0$.
 
 The contradiction excludes the last branch and proves the theorem.
