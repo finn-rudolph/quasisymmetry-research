@@ -1,4 +1,4 @@
-STATUS 04:15 | now: transfer X153 to cubic forcing | since last: read lane rules, brief, pilot and algebraicity proof | next: test signed boundary transport in both mixed sectors
+STATUS 04:20 | now: algebraicity proof writeup | since last: exact transported boundary certificates pass, fast resonance resolved by rational pole degrees (CLAIM) | next: audit algebraic endpoint transfer, minimize X152 dependence
 
 ## Work plan and conventions
 
@@ -16,3 +16,26 @@ five, then track the secondary equilibria. Seek a proof applying also
 to both cubic harmonics together. The algebraic subsystem and the
 physical conclusion will be separated, identifying precisely which
 pieces of X152 are needed.
+
+## 04:20 milestone
+
+The transcendental case appears closed for **any** real finite Fourier
+$N=C_{43}$ at fixed frequencies on one lattice, using $Q_2,C_{32},Q_3$.
+On the normalized isotropic section of X153 use
+$(\delta+7a-5bt)\mathcal N=0$ from differentiating before specialization.
+The old mixed certificate cannot be used at order five. The new
+[main](check_mixed.txt) and [secondary](secondary.txt) tests both pass
+exactly, through 11 on the main section, 5 and 8 on the other two. At
+$X=0,Y=1$ the old cube fails ideal membership, the fourth power works.
+The two-prime [pilot](pilot.txt) only suggested the powers for the
+rational matrix construction. At the fast fixed point the old $N_7=0$
+is lost. But $M_8=0$ makes $H$ rational in $R$ with slope $3Sn$ at
+infinity, and at most one finite simple pole. Thus $N_7$ has a double
+pole at infinity with at most one additional simple pole. If $R$
+transcendental, the nilpotent derivation must vanish as it kills the
+nonconstant $N_7$. All jets are then in $\mathbb C(R)$, hence so is
+the leading Fourier clock by differentiating. Its two extremes force
+balanced pole degrees, impossible. See forthcoming algebraicity.md.
+For the algebraic case X152 J suffices (plus D for constants), but
+there may be a shorter verification using X151 and only specializing
+new logarithmic endpoints. No cluster needed.
