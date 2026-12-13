@@ -1,0 +1,60 @@
+family 4/3 level 2 raw terms [('Q2', 23)]
+family 4/3 level 3 raw terms [('C32', 106), ('Q3', 186)]
+pivot ('Q2', 1, 1) b11 -32/9*om terms 0
+pivot ('C32', 1, 1) c21 -2 terms 1
+pivot ('Q2', 2, 0) b02 -32/9*om^2 terms 2
+pivot ('C32', 2, 0) b20 1/6*om terms 6
+pivot ('Q3', 2, 0) c12 -64/3*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 6
+pivot ('C32', 0, 0) I4 -1 terms 13
+pivot ('Q3', 0, 0) c30 -160/9*A*om^2 terms 12
+family 4/3 level 4 raw terms [('C42', 671), ('C43', 375), ('Q4', 966)]
+pivot ('C43', 4, 0) aC 6/5 terms 0
+pivot ('C42', 4, 0) bC -18/5 terms 1
+pivot ('C43', 0, 0) e13 8/3*A*om terms 1
+pivot ('C42', 1, 1) e31 -24/5 terms 1
+pivot ('C43', 1, 1) e04 32/15 terms 29
+pivot ('C42', 0, 0) pp2 -3/10*omi terms 29
+pivot ('C42', 2, 0) e22 -8/5*om terms 34
+pivot ('Q4', 2, 0) e40 -64/3*om^2 terms 33
+rechecked all P5 and selected P6 coefficients 80
+Q2[-2,0] = 4*W**2*(36*A*W**2*v**2 + 4*A*W**2 - 72*W**2*v - 27)/243
+W^2 = 27/4 / H,  H = 9*A*v**2 + A - 18*v
+F row = W^2 A^(-1) H^(-2) * 1/30 * ( 5589*A**3*v**4 + 1422*A**3*v**2 + 89*A**3 + 2592*A**2*v**5 - 3798*A**2*v**3 + 5666*A**2*v - 16929*A*v**4 - 6678*A*v**2 - 101*A + 18630*v**3 - 5202*v )
+G row = W^2 A^(-1) H^(-3) * -1/150 * ( 1121931*A**4*v**6 + 918945*A**4*v**4 + 176697*A**4*v**2 + 9827*A**4 + 839808*A**3*v**7 - 2568024*A**3*v**5 + 719496*A**3*v**3 + 551280*A**3*v - 6943725*A**2*v**6 - 3343923*A**2*v**4 - 5219235*A**2*v**2 - 12333*A**2 + 17329788*A*v**5 + 5097168*A*v**3 - 444204*A*v - 13078260*v**4 + 3651804*v**2 )
+J row = W^2 A^(-1) H^(-3) * -1/300 * ( 1137240*A**5*v**6 + 3236760*A**5*v**4 + 677160*A**5*v**2 + 36840*A**5 + 2799360*A**4*v**7 + 8605116*A**4*v**5 - 2545992*A**4*v**3 - 385284*A**4*v - 11337408*A**3*v**6 - 45406089*A**3*v**4 - 9236934*A**3*v**2 - 178909*A**3 - 2939328*A**2*v**7 - 18922896*A**2*v**5 + 43846542*A**2*v**3 - 9190650*A**2*v + 17819676*A*v**6 + 69242121*A*v**4 + 7547634*A*v**2 + 139701*A - 21126420*v**5 - 28585062*v**3 + 9628902*v )
+Sylvester 5 7 degree 38 checked 42 points
+Sylvester 5 7 degree 41 checked 47 points
+third harmonic gcd A**7*(A - 1)**2*(A + 1)**2
+family 2 level 2 raw terms [('Q2', 22)]
+family 2 level 3 raw terms [('C32', 101), ('Q3', 176)]
+pivot ('Q2', 1, 1) b11 -8*om terms 0
+pivot ('C32', 1, 1) c21 -3 terms 1
+pivot ('Q2', 2, 0) b02 -8*om^2 terms 1
+pivot ('C32', 2, 0) b20 -1/2*om terms 4
+pivot ('Q3', 2, 0) c12 -48*om^2 terms 2
+pivot ('Q2', 0, 0) pp -2/3 terms 6
+pivot ('C32', 0, 0) I4 -1 terms 13
+pivot ('Q3', 0, 0) c30 -48*A*om^2 terms 12
+family 2 level 4 raw terms [('C42', 635), ('C43', 349), ('Q4', 923)]
+pivot ('C43', 0, 0) aC 1/5*A terms 1
+pivot ('C42', 1, 1) e13 44/5 terms 1
+pivot ('C43', 2, 0) e31 24/11*om terms 0
+pivot ('C43', 1, 1) e04 16/5 terms 30
+pivot ('C42', 2, 0) bC 1/2 terms 30
+pivot ('Q4', 2, 0) e22 -24/5*om^2 terms 29
+pivot ('C42', 0, 0) e40 192/5*A*om terms 40
+pivot ('Q4', 0, 0) pp2 -8/5 terms 29
+family 2 level 5 raw terms [('C52', 2971), ('C53', 1982), ('C54', 1924), ('Q5', 3896)]
+pivot ('C52', 8, 0) b4 -32 terms 0
+pivot ('C52', 7, 1) a4 32*omi terms 0
+rechecked all P5 and selected P6 coefficients 75
+Q2[-2,0] = 8*W**2*(A*W**2*v**2 + 5*A*W**2 + 6*W**2*v - 1)/3
+W^2 = 1 / H,  H = A*v**2 + 5*A + 6*v
+F row = W^2 A^(-1) H^(-2) * 1/3 * ( 53*A**3*v**4 + 150*A**3*v**2 - 383*A**3 + 8*A**2*v**5 + 140*A**2*v**3 - 532*A**2*v + 40*A*v**4 + 192*A*v**2 + 308*A + 192*v**3 + 552*v )
+G row = W^2 A^(-2) H^(-3) * -1/15 * ( 887*A**5*v**6 + 10855*A**5*v**4 + 17617*A**5*v**2 - 75103*A**5 + 320*A**4*v**7 + 11230*A**4*v**5 + 40020*A**4*v**3 - 163098*A**4*v + 3176*A**3*v**6 + 37978*A**3*v**4 - 35136*A**3*v**2 + 88230*A**3 - 96*A**2*v**7 + 11568*A**2*v**5 + 80752*A**2*v**3 + 205592*A**2*v - 624*A*v**6 + 12752*A*v**4 + 82272*A*v**2 - 26552*A - 2304*v**5 - 22368*v**3 - 45264*v )
+J row = W^3 A^(0) H^(-1) * 2/3 * ( A*v**2 - 3*A + 22*v )
+F on J=0, primitive numerator divided by v -199*v**8 + 31770*v**6 + 127944*v**4 - 303938*v**2 + 4743
+G on J=0, primitive numerator divided by v 1095*v**14 - 1460246*v**12 + 74285123*v**10 + 1626831090*v**8 + 5125328525*v**6 - 16016146874*v**4 + 355141449*v**2 - 1822338
+first harmonic P6 gcd 1
+PASS CONIC EXCLUSION

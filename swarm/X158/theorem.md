@@ -11,6 +11,14 @@ constant. This holds on an arbitrary real open arc, with no symmetry
 or closure assumption. Neither phase of any of the four harmonics is
 prescribed, and $p_\psi(0)$ may have any value.
 
+In fact the index-three cubic is excluded through level five alone,
+even when the other cubic is allowed. Index one has exactly one
+moving P5 geometry up to phase and reflection. This [sharpness
+example](sharpness.md) fails every spatial closure test by a nonzero
+projected displacement. Thus **level five excludes active cubic
+transport on a closed axis**, while the full local conclusion uses
+level six.
+
 Use the conventions and recurrence of
 [the disk equations](../X152/axis.md#1-necessary-rows-directly-from-the-embedding)
 specified in the brief. Equivalently these are the
@@ -35,7 +43,7 @@ $$
 The two vectors satisfy $D(a_m+ib_m)=imn(a_m+ib_m)$.
 No earlier row or shape through the provisional degree-four shape
 changes. The new contribution to the degree-three compatibility
-polynomial before fixing its $xy$-index-one coefficient is
+polynomial before fixing its $x^2y$ coefficient is
 $\partial_\theta\Delta\beta_3/5$. Indeed in the radial pairing
 the change is $-(x^2+y^2)\Delta\beta_3$, and the operation
 $E_\theta-\partial_\theta E_r/5$ cancels the still undetermined
@@ -101,12 +109,22 @@ $\mathbb C(k)$. By (2) the same is true of $u$ and all the
 oscillators. In particular $k$ is algebraic over $\mathbb C(u)$
 by transcendence degree one.
 
-**Interim algebraic implication.** In the setting of the brief,
-$u$ and $e^{is/g}$ are algebraic over one another since $ng$ is
-rational and nonzero. Thus [X152 Theorem J](../X152/global.md)
-already contradicts (2) with either or both cubic pairs. This is
-a dependency on its algebraic case only and is conditional on that
-claim. A direct verification using X151 in place of J is in progress.
+Now [Lemma L](places.md) gives only two explicit geometries, with
+just one cubic pair on either. [Lemma C](conics.md) excludes the
+index-three geometry already through P5. The index-one geometry is
+excluded by adding $C_{52}$ with the fully forced reconstruction.
+This contradicts activation on the original smooth arc because
+each nonzero transported pair has constant positive magnitude.
+
+**Dependencies.** The proof uses the recurrence in the brief and
+the reviewed results of X85, X151 and X153. The pilot with X152's
+meridian exporter checks (1) but is optional. The algebraic argument
+uses ideas also found in X152, with a new reduction of $C_{42}$, the
+direct comparison (5) of L and a separate Cartesian elimination on
+the conics. It requires none of X152's theorems. Alternatively, in
+the rational setting of the brief, $u$ and $e^{is/g}$ are algebraic
+over one another. Thus [X152 Theorem J](../X152/global.md) would
+finish the P6 argument immediately after Theorem A.
 
 ## 4. From the local test to a Euclidean axis
 

@@ -1,4 +1,4 @@
-STATUS 04:29 | now: direct algebraic proof | since last: Theorem A written, T follows conditional only on X152 J, A42 reduced to weight four | next: logarithmic refinements and forced conic exclusion
+STATUS 04:43 | now: auditing proof and replaying checks | since last: CLAIM local P6 both cubic modes excluded without X152 theorems, unique active P5 point fails all spatial returns | next: second engine and early-activation targets
 
 ## Work plan and conventions
 
@@ -54,6 +54,38 @@ proof. In X151 notation on a logarithmic pole, set
 $A'=A+2n^3 k^4 Q-n^2 k^2(16C/5+77TQ/10)$. Its top weight drops to
 four and $A'_4+3J N_4=0$ modulo the leading three lower rows.
 Hence $DN=n A$ forces $r=-3/4$ in the only case where a new
-leading oscillator changes the local classification. See initial
-[probe](log_probe.txt). Next check first correction, partner tests,
+leading oscillator changes the local classification. See final
+[check](logarithmic.txt). Next check first correction, partner tests,
 and conic pivots retaining the true cubic shape at level six.
+
+## 04:43 milestone
+
+Read [ORCH update](INBOX.md) about X159's denominator-two assignment.
+[Theorem T](theorem.md) now has a full proof at both denominators,
+with both phases of both cubic pairs simultaneously and arbitrary
+quartic transport, as a CLAIM. No X152 theorem is required. X152
+introduced the distinction between ordinary and logarithmic places
+in this context and the regular normal frame there. I use these
+ideas with fresh calculations and X151's accepted local balances.
+See [Lemma L](places.md) and [Lemma C](conics.md). In particular
+$A'_4+3JN_4=0$ forces $r=-3/4$ at a changed leading weight. At
+the next order $A'_1+3JN_1=93n^3/320$ contradicts the oscillator
+if spin diverges. The $r=-1$ relation $N_1=12Jnt C_1/5$ uses
+zero shear. The two explicit conics are eliminated by direct
+forced Cartesian rows, keeping $c_{03}$ and recomputing the
+shape. Index three fails at P5, index one at P6.
+
+**Additional finding.** [Proposition S](sharpness.md) classifies
+the active P5 survivor. There is exactly one real moving point up
+to phase, reflection and gauges, with $A$ near 2.051469, $n=2W$,
+$W$ near 0.2231275, $p_\psi(0)$ near 0.179457, cubic index one.
+This explains the necessity of P6 locally. All 70 P5 coefficients
+were checked and the unique root is isolated by Sturm. An Arb
+Taylor enclosure gives scaled separation in $(0.0855,0.0856)$
+between the two extrema normals, excluding **every** closing multiple.
+The scripts [logarithmic](logarithmic.txt), [conic](conic_cert.txt),
+[survivor](survivor.txt) and [closure](closure.txt) all pass.
+Superseded exploratory scripts and logs were removed. No runs or
+cluster requests pending. Next audit the proof, strengthen checks
+for the new P5 point and recommend a precise direction for the
+earlier transports.
