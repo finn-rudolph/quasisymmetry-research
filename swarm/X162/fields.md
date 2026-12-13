@@ -47,3 +47,44 @@ U's classification in dimension two covers $s_0\ne-In$. Its hypothesis fails at 
 
 A proof that every bounded place is impossible would force a pole at every place of this projection, since a place exists. A proof covering an arbitrary pole as displayed above would then suffice. A bound assuming $p=O(1)$ and $Y_c=O(x)$, such as [the X160 differential](../X160/REVIEW.md#L152), is not by itself an exclusion of all such poles. No conditions on the relative orders of $p,Y_c,x$ arise merely from the order split.
 
+
+## 4. Curvature infinity over generic clock
+
+Choose the second embedding of §2. Put $H=1/k$, $P=p-x$. The exact operator is
+$$
+ D=-P H\partial_H+In\xi\partial_\xi .
+$$
+In this section $H$ denotes inverse curvature, unrelated to the covariant difference of [the disk](disk.md). Exactly one of the following holds.
+
+* $P$ has a pole. Its size can be any positive rational power of $k$ a priori. In this branch the independent clock has nonconstant **residue**, while the coefficient derivation can be removed as below. See [the pole check](projection.md#1-growing-logarithmic-speed).
+* $P$ is bounded, possibly with zero residue. Here the derivation really acts on the coefficient field. [The bounded-speed check](projection.md#2-bounded-speed-and-successive-limits) includes this action, the two possible clock orientations, all four successive limits, the zero-spin case and resonances. Only after a regularity argument can one follow a direction with $H/t$ of order zero, $t$ the oriented clock tending to zero.
+
+The two branches at **one** such expansion suffice to contradict a solution if [X161 Lemmas 1–4](../X161/theorem.md#L28) hold. In particular a test requiring a pole of $x$ at $\xi=\infty$ would be an unnecessarily strong prerequisite on this route. No identification of the two coefficient fields or matching of their divisors is being used.
+
+### A single formal change for two uses
+
+Here is a simplification that works both for [X161 Lemma 1](../X161/growing.md#transfer-of-the-ordinary-pole-tests) and in place of the [characteristic construction in Lemma 3](../X161/matrix.md#a-free-leading-coefficient).
+
+Let $L$ be a characteristic-zero field with derivation $\delta$. In $L((z^{1/e}))$ suppose
+$$
+ \mathscr D=a\big(z\partial_z+B\delta\big),\quad a\ne0,\quad
+ B=\sum_{i>0}B_i z^{i/e}.
+$$
+There is a unique lift of each $f\in L$ to a regular $\mathscr D$-constant with residue $f$. Write $f_0=f$. Its coefficients are
+$$
+ f_j=-\frac e j\sum_{i=1}^j B_i\delta f_{j-i}.
+$$
+Uniqueness shows that the lift preserves addition and multiplication and fixes the old $\delta$-constants. It supplies a coefficient field. Indeed any series can now be expanded uniquely over the new field by successively lifting and subtracting leading coefficients. The scaled derivation $\mathscr D/a$ is continuous for the series valuation, so it acts in this expansion by $z\partial_z$. This argument needs neither algebraicity nor composition of infinite series at a point.
+
+At a pole of $P$ take $z=H$, $\delta=In\xi\partial_\xi$ on the algebraic coefficient field, $a=-P$, $B=-1/P$. The lifted initial clock is still transcendental over $\mathbb C$. Only its **lift** is constant. The actual clock keeps its differential equation. In particular each oscillator has the stipulated Laurent value at that initial clock and bounded derivatives.
+
+For the second use, suppose [the regularity and constant-term result](../X161/matrix.md#the-corner-at-r1) at $R=1$ has been established. In the notation there,
+$$
+ Z=H/t,\quad X=x/(jn),\quad U=p/(jn),\quad T=HY_c,\quad
+ \partial=D/(jn),\quad Dt=jn t .
+$$
+The triple lies in $\mathbb C[[t^{1/b},Z^{1/e}]]$ with $t$-constant part $(1,0,T_*)$ independent of $Z$. Insert $t=H/Z$ first. This is an injective map into $L[[H^{1/b}]]$ for $L=\mathbb C((Z^{1/m}))$, $m$ divisible by $b,e$. Each coefficient at exponent $\lambda$ of $H$ is just the old coefficient at exponent $\lambda$ of $t$ multiplied by $Z^{-\lambda}$. The derivation is now
+$$
+ \partial=(X-U)H\partial_H+(X-U-1)Z\partial_Z .
+$$
+Apply the lift with $z=H,\ \delta=Z\partial_Z,\ a=X-U,\ B=1-1/(X-U)$. The latter has strictly positive order, including when it vanishes identically. Thus $\partial=(X-U)H\partial_H$ over the new constant field. The lifted residue $Z_0$ of $H/t$ is transcendental over **all** scalar profiles and oscillator constants. Both polarizations and even the first correction of $H/t$ in the new coefficients follow from the same ODE $\partial(H/t)=(X-U-1)(H/t)$. This is precisely the input to [X161 Lemma 4](../X161/diagonal.md). No further choice of initial conditions is needed, and we have made no algebraicity assertion about a resulting one-variable series.
