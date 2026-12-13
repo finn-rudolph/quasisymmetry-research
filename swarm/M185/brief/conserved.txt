@@ -1,0 +1,7 @@
+A=5/3 n=3/7 I2=2/5 degree bound M=2: dimension of rational conserved vectors = 0
+A=5/3 n=3/7 I2=2/5 degree bound M=4: dimension of rational conserved vectors = 0
+A=5/3 n=3/7 I2=2/5 degree bound M=6: dimension of rational conserved vectors = 0
+A=7/4 n=5/2 I2=-1/3 degree bound M=2: dimension of rational conserved vectors = 0
+A=7/4 n=5/2 I2=-1/3 degree bound M=4: dimension of rational conserved vectors = 0
+A=7/4 n=5/2 I2=-1/3 degree bound M=6: dimension of rational conserved vectors = 0
+control at the helix limit: (jT, jN, jB) = (tau, 0, k) solves J' = 0 with k' = 0:  jN' = -k*tau + tau*k = 0

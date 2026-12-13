@@ -1,0 +1,4 @@
+Gamma_0 A=1.5695 (M23): theta/pi=0.714180271343  cf=[0, 1, 2, 2, 193, 8, 2, 4]  smallest q within 1e-11: 102967
+Gamma_0 A=2.8830 (M23): theta/pi=0.344274787209  cf=[0, 2, 1, 9, 2, 21, 26, 2]  smallest q within 1e-11: 69552
+Gamma_0 A=4.7763 (new): theta/pi=0.404980158026  cf=[0, 2, 2, 7, 1, 1, 1, 2]  smallest q within 1e-11: 279710
+Gamma_0 A=1.0232 (new): theta/pi=0.971064839319  cf=[0, 1, 33, 1, 1, 3, 1, 1]  smallest q within 1e-11: >3e5

@@ -1,0 +1,16 @@
+
+===== Gamma_0 (particular F=D0=0)
+-- sheet +1 line 0: 1587 pts; ends (A,r,x)=(1,0.30246,3444) -> (1,-3.2918,290.5)
+   pp sign changes 1, pp range [-3.81e+04,362]; V/n sign changes 0; frames computed 1587/1587, half-cell rotation size range [0.0136,5.31]
+   z range [-1.571,1.54], theta/pi range [0.0001,0.9711]
+   ** coplanar: A=1.023188254998 r=-0.922462843474 x=3.329081631590 |res|=8.5e-13 ier=1 theta/pi=0.971064839319 pp=-7.40261 V/n=-1.19926 rot=2.31
+   ** coplanar: A=1.000102537699 r=-2.987963187745 x=10.402054310018 |res|=7.0e-09 ier=3 theta/pi=0.000000099607 pp=-67.1654 V/n=-46.1891 rot=5.18
+-- sheet +1 line 1: 486 pts; ends (A,r,x)=(1.11686,0.37348,2.955) -> (1.11899,0.36272,3.373)
+   pp sign changes 4, pp range [-0.00578,1.16]; V/n sign changes 2; frames computed 486/486, half-cell rotation size range [0.312,7.34]
+   z range [-1.514,0.5877], theta/pi range [0.3222,0.7245]
+   ** coplanar: A=1.569499156945 r=0.501193889866 x=0.518498336584 |res|=1.1e-14 ier=3 theta/pi=0.714180271343 pp=0.211666 V/n=0.147791 rot=3.26
+   ** coplanar: A=2.883001523143 r=0.621473289017 x=0.194466699309 |res|=1.4e-15 ier=3 theta/pi=0.344274787209 pp=0.0681835 V/n=0.141731 rot=5.94
+   ** coplanar: A=4.776297871204 r=0.458677944679 x=0.319340140475 |res|=3.3e-14 ier=1 theta/pi=0.404980158026 pp=-0.00169111 V/n=0.0895534 rot=5.44
+swarm/M185/brief/scan.py:36: RuntimeWarning: invalid value encountered in sqrt
+  n = np.sqrt(xv)
+[sw] stopped after 3000s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

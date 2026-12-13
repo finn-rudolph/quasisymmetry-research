@@ -1,0 +1,10 @@
+== Gamma_0 (particular), M23 point
+  A=1569/1000 r=[0.501115224301 +/- 1.12e-13] x=[0.518873796686 +/- 9.69e-14] pp=[0.21180150 +/- 4.88e-9]  z=[-0.0007876520395 +/- 3.72e-14]  cos(angle)=[-0.6230010363 +/- 3.27e-11]
+  A=157/100 r=[0.501272779999 +/- 3.84e-13] x=[0.518122202487 +/- 4.13e-13] pp=[0.21152967 +/- 3.80e-9]  z=[0.0007896633134 +/- 1.15e-14]  cos(angle)=[-0.6234602126 +/- 1.78e-11]
+  sign change of z between the two exact curve points: True
+== Gamma_1 (quadratic)
+  A=5274227/5000000 r=[-0.869121126984 +/- 4.68e-13] x=[2.26857961121 +/- 4.18e-12] pp=[-4.7017264 +/- 1.99e-8]  z=[-0.03016568695 +/- 3.90e-13]  cos(angle)=[-0.9857699682 +/- 1.42e-11]
+  A=5279227/5000000 r=[-0.891752342159 +/- 3.82e-13] x=[2.17004973329 +/- 3.42e-12] pp=[-4.5859745 +/- 4.03e-8]  z=[0.03102659451 +/- 4.67e-12]  cos(angle)=[-0.9848983208 +/- 3.65e-11]
+  sign change of z between the two exact curve points: True
+PASS: each family has an exact sign change of the coplanarity product at nonzero slope
+[sw] 81 min since your last sync: update the status line of swarm/M185/NOTES.md, read swarm/M185/INBOX.md, then run  swarm/sw sync M185

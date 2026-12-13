@@ -51,7 +51,8 @@ Round files through R22 are frozen.
   OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
   X168 (8-11, 2 GB, Astra persistent, 5 h) seeks a simpler low-order zero-Hessian proof.
-  M185 (4-7, 2 GB, Fable 5.2 xhigh, 4 h) for P5 closure with Opus xhigh brief.
+  M185 brief recommends no launch on P5 closure. Short Astra xhigh referee on 4-7
+  from 17:22. Treat the proposed discreteness and arithmetic claims cautiously.
 - M186 accepted both primitive-line and rotation continuation at isolated
   infinite-order joins. Combine with M181 for the strengthened angular filling
   theorem allowing isolated isodynamic tori. See M186/REVIEW.md for the exact
