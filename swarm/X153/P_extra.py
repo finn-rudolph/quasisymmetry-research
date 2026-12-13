@@ -32,4 +32,6 @@ def check():
         print('rank R,N,all',a,M[:8,:].rank(),M[8:,:].rank(),M.rank(),'ker', [list(u) for u in M.nullspace()],flush=True)
         inds=M.T.rref()[1]
         if len(inds)==6:print('minor',inds,M[inds,:].det(),flush=True)
+        if a==2:
+            assert M[:6,:].det()==-sp.Rational(320731811953906810880,81)
 if __name__=='__main__':check()

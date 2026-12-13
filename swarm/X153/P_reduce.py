@@ -6,6 +6,7 @@ def transformed(G,case):
     if case==1:F=[p.subs({"V":0}) for p in F]
     else:
         hc=G.extra[1].derivative(G.idx['h'])
+        assert hc==-8*X**2*Y**2*V/3
         R=[]
         for f in F:
             q,r=divmod(f.derivative(G.idx['h']),hc)

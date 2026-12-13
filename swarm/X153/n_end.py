@@ -27,9 +27,10 @@ def liftN(q,r,f,degree=5,verbose=True):
     jet={}
     for tag,sign in [('R',1),('q',-1)]:
         h=q.one
-        for i in range(8):
+        high=max(int(w[1:]) for vs,t in terms for w in vs if w.startswith(tag))
+        for i in range(high+1):
             jet[tag+str(i)]=h
-            if any(tag+str(i+1) in vs for (vs,t) in terms):
+            if i<high:
                 h=q.red(q.D(h)+(a+sign*j*b+i*lam)*h)
     out=q.zero
     for (vs,t),h in terms.items():
@@ -41,12 +42,14 @@ def liftN(q,r,f,degree=5,verbose=True):
     for _ in range(maxneg):
         # literal div over QQ[j] by expression 1+jv handled via multiplying 1-jv
         R0,rem=divmod(q.red(R*(1-j*v)),G)
-        if rem:break
+        assert not rem
+        assert not q.red(R0*D-R)
         R=R0
     g=q.g
     h=R.derivative(q.idx["c30"])
     R=q.red(R+(q.combo-g["H"])*h/9)
     rest=R-R.subs({k:0 for k in q.names[q.idx["b20"]:]})
+    assert not rest
     print("other profiles",len(rest),rest if len(rest)<28 else rest.derivative(q.idx["b20"]),flush=True)
     print('N size',len(R),'vars',[(k,i) for k,i in zip(q.names,R.degrees()) if i>0],flush=True)
     return R

@@ -1,4 +1,4 @@
-STATUS 02:11 | now: writing full (Tp) CLAIM | since last: last surface cases have exact exclusions incl fast logs | next: assemble full proof and audit
+STATUS 02:20 | now: audit of full (Tp) CLAIM in theorem.md | since last: all proofs written, exact product checks passed | next: dependency and gap checks
 # X153 work log
 Started 00:27 EST on Dec 13. Deadline 05:27 EST. Use
 `SW_MEM_GB=2 PYTHONDONTWRITEBYTECODE=1 swarm/sw run X153` from root.
@@ -237,3 +237,21 @@ logarithmic derivative at the point give unbounded positive
 eigenvalues on first nonzero maximal-ideal graded parts. The quotient
 kills ell. Thus obtain an invariant branch in the algebraic ell=0
 section with positive leading eigenvalue.
+
+## 02:20 — Complete written CLAIM
+
+Inbox checked through 02:08. Start at [theorem.md](theorem.md),
+the full statement, proof map and dependency list. All seven
+checks there have run successfully. No active runs or pending jobs.
+[boundary.md](boundary.md) now gives Proposition S. P_matrix.py
+verifies *both* mixed-sector identities in verify_P.py and multiplies
+the recovered polynomial multipliers back into the input equations.
+verify_unstable.py includes the conic and the t=1 cases, followed by
+verify_fast.py. I added the direct proof for p,T algebraic in
+G_algebraic.md, checked in verify_G.py. It removes the dependence
+on Theorem A. Also verify_directions.py now derives the stationary
+N tests directly in raw_fixed.py, with the principal families
+checked on the quartic here, removing the cached principal_rows.txt
+dependency. Key inputs from X151 are the polar and signed reductions,
+Laurent engine, projective families and strategy. No reliance on
+their new angular lemmas or on Theorem L for algebraicity.

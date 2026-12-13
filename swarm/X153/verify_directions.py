@@ -5,8 +5,23 @@ from isopoint import IsoPoint
 from tpole import Pole
 from hnormal import sp,expr
 from itertools import combinations
-from flint import fmpq_mpoly
-import json
+from raw_fixed import fixed_test
+def families():
+    # Check the three families of X151/principal_check.py on the pulled-back quartic.
+    ctx,names,R,D,field=quartic()
+    x,p,t,a,b,s=sp.symbols('x p t a b s')
+    env=dict(zip(names,[x,p,t,a,b,s]))
+    fs=[sp.sympify(str(f),locals=env) for f in field]
+    row=sp.sympify(str(R),locals=env)
+    def lie(h):return sp.expand(sum(h.diff(z)*f for z,f in zip(env.values(),fs)))
+    j=sp.I
+    for mp,g,vs in [
+        ({x:0,p:0,t:0},s**2+4*a**4,[s,a,b]),
+        ({x:0,a:0,s:-2*p*b},(b+2*t)**2-2*(p*p+t*t),[b,p,t]),
+        ({t:-j*p,b:j*(a+2*p),s:j*(fs[3]-4*p*p)},4*a*p+a*x+p*x,[x,p,a])]:
+        for h in [row,lie(g)]+[lie(z-v) for z,v in mp.items()]:
+            assert sp.reduced(sp.expand(h.subs(mp)),[g],*vs,extension=j)[1]==0
+    print('three X151 families, tangency and quartic PASS',flush=True)
 def rankbound():
     for prime in [65521,65519]:
         vals=degree(9,prime)
@@ -16,8 +31,6 @@ def rankbound():
 def fixed():
     ctx,names,R,D,field=quartic()
     x,p,t,a,b,s=ctx.gens()
-    fs={k:fmpq_mpoly(v,ctx) for k,v in json.loads(Path('swarm/X151/principal_rows.txt').read_text()).items()}
-    assert fs['Q3']==R
     for case in [dict(p=1),dict(p=0,t=1),dict(p=0,t=0,x=1)]:
         rate=field[1] if case.get('p') else field[2] if case.get('t') else ctx.constant(1)
         forms=[R]+[h-(2 if i==5 else 1)*z*rate for i,(z,h) in enumerate(zip(ctx.gens(),field))]
@@ -29,9 +42,10 @@ def fixed():
         else:assert set(B)=={'s','b','a'}
     for x0,a0 in [(0,fmpq(2,3)),(1,1)]:
         env=dict(x=x0,a=a0,p=1,b=0,s=0)
-        q=R.subs(env);c=fs['C43'].subs(env)
-        print('stationary',x0,a0,'quartic',q,'C43',c,flush=True)
-        assert q.gcd(c).is_constant()
+        q=R.subs(env)
+        print('stationary',x0,a0,'quartic',q,flush=True)
+        assert q==(q.subs(dict(t=0))*(1+117*t*t/145) if not x0 else q.derivative(2).derivative(2)*t*t/2)
+        assert q
     assert R.subs(dict(x=0,a=0,p=1,b=0,s=0))==32*(t*t-1)
 
 def vertical():
@@ -130,7 +144,7 @@ def torsion():
             print('a!=0 gcd',gcd,flush=True)
             assert gcd.is_Rational and gcd
 def main():
-    fixed()
+    families();fixed();fixed_test()
     q=Angular('u');q.first();q.test()
     vertical();iso();torsion();rankbound()
     print('DIRECTION TESTS PASS')

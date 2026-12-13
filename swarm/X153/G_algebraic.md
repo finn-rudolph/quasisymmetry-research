@@ -11,7 +11,9 @@ the pole directions (P) remains to be considered.
 Use [the notation of P](directions.md), in particular $X=-n\sigma$
 and $n=\nu\ne0$. Shrink to a regular arc. If $p$ is algebraic then
 so is $T$, and [X151 Theorem A](../X151/algebraicity.md) applies.
-Suppose from now on that $p$ is transcendental over $\mathbb C(k)$.
+For completeness we give a direct argument for this case at the end,
+so that Theorem A is optional. First suppose $p$ is transcendental
+over $\mathbb C(k)$.
 We work on the algebraic function field of the orbit closure $S$.
 Reproduce the exact computations below from the root with
 
@@ -324,4 +326,39 @@ We have excluded every pole of $X$ on the complete generic fibre
 curve over $\overline{\mathbb C(k)}$. Thus $X$ is algebraic over
 $\mathbb C(k)$. But then $(p-X)EX=DX$ forces $T$ to be affine
 in $p$ over that field, impossible on the nonzero conic with
-transcendental $p$. This proves Proposition G.
+transcendental $p$.
+
+## If both components are algebraic
+
+Now suppose $G,p,T$ are algebraic in $k$. If $X$ were transcendental,
+take its pole over generic $k$ treating $X$ as an independent variable.
+Every jet is obtained using $D=(p-X)E$ on algebraic functions of $k$
+and the Riccati rule for $DX$. The $X^2$ coefficient in $3Q_2$ is
+$\Gamma$, since both $Dp$ and $\beta$ now have degree at most one
+in $X$. Hence
+$$
+ G=H+J_0 k^{1/2}-dk^2/12.
+$$
+At this $X$ pole we are again on the restricted chart just used, with
+$a=-h/2$, $b=-(pET-T Ep)/G$, $s=-Eb+b$ and $\delta=-E$.
+In particular the residue functions $a,b$ are real on the initial
+real arc. Use the same homogeneous linear system for $b,s$.
+
+* If $H\ne0$, then $a,Y\to0$ at $k=0$. As before $b,s\to0$
+  and Lemma H gives (H2), hence $b=\pm i a$ identically.
+  This forces $a=b=0$ by reality. Then $p,T$ are constants.
+  But the coefficient independent of $X$ in $3Q_2$ now contains
+  the unique $k^{-4}$ term $8n^2G/k^4$, impossible.
+* If $H=0,J_0\ne0$, then $Y\to0$, $a\to-1/4$. The linear system
+  has limiting eigenvalues $-3/2,-3$, so again $b,s\to0$.
+  The residual $R$ is nonzero at these values.
+* In the remaining case $a=-1$ and $dY=-12$. Then the system
+  has constant matrix with eigenvalues $0,-3/2$ and
+  $b=B_0+B_1 k^{3/2}$, $s=B_0-B_1 k^{3/2}/2$.
+  The constants are real with the positive square root on the
+  real arc. Here $R=3+3b^2-4bs+4s^2$. The constant term
+  $3+3B_0^2$ cannot vanish.
+
+Thus $X$ is algebraic as well. Differentiation of algebraic functions
+of $k$ by $(p-X)E$ now recovers all the jets algebraically. This
+concludes Proposition G.

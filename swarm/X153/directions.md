@@ -89,8 +89,9 @@ has dimension above two and the total degree of two-dimensional
 components is at most 16. This reasoning uses the homogeneous
 Hilbert functions, not an assumption that a modular basis lifts.
 
-Here are 16 degrees already, using the identities and degree count in
-[X151's principal check](../X151/principal_check.py) for the quartic.
+Here are 16 degrees already, using the families in
+[X151's principal check](../X151/principal_check.py). The driver
+checks their tangency and the quartic identities directly.
 $$
 \begin{array}{ll}
  \mathrm V&x=u=v=0,\quad s^2+4a^4=0,\\
@@ -119,11 +120,16 @@ If $s\ne0$ this gives (I), with $v^2=-1$ from the equation for $v$.
 Otherwise $b=0$, $\lambda=a$, and the $x,a$ equations give
 $(x,a)=(0,0),(0,2/3),(1,1)$. At $(0,0)$ we get $v^2=1$.
 For the last two pairs the quartic forces $v^2=-145/117$ or $0$,
-respectively. In both cases $1+v^2\ne0$, so
-[X151's leading $C_{43}$](../X151/principal_basis.py) applies here
-without any cancellation ambiguity. It is coprime in $v$ to the
-quartic in both cases, checked against the
-[stored principal rows](../X151/principal_rows.txt).
+respectively. Use X151's necessary [reduction $N$ of
+$C_{43}$](../X151/pole7.py). At fixed curvature its largest weight
+with $X$ of weight one and $D^m p,D^m T$ of weight $m+1$ is seven.
+At these stationary directions the principal scaled jets are
+$m!a^m(1,v)$, by the normalized field applied before evaluation.
+Indeed $\lambda=a$ and the principal field on the normalized
+coordinates is zero, with the jets independent of the curvature
+on this face. [raw_fixed.py](raw_fixed.py) evaluates the weight-seven
+part as $-4096(1+v^2)/243$ and $-36v^4-420v^2-384$, respectively.
+Both contradict the required zero.
 At $u=0,v=1$ the basis gives $s,b,a^2,xa,x^2$,
 so only $x=a=b=s=0$ survives. At $u=v=0,x=1$ the basis gives
 $s,b,a$. This is precisely the large tilt case of [Lemma L](lifts.md)

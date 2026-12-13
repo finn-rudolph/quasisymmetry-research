@@ -43,7 +43,7 @@ rank 1 ker [[8/5, 1, 0, 0, 0, 0, 0], [-16/5, 0, 1, 0, 0, 0, 0], [-4/5, 0, 0, 1, 
 2 3 [([-4, 0, 1, 1, 0, 0, 0], Matrix([[0]])), ([-2, 0, 1/2, 0, 1, 0, 0], Matrix([[0]])), ([-1, 0, 0, 0, 0, 1, 0], Matrix([[0]]))]
 4 3 [([0, 1/2, 1, 0, 0, 0, 0], Matrix([[-144]])), ([0, 0, 0, 1, 0, 0, 0], Matrix([[-48]])), ([0, -1/4, 0, 0, 1, 0, 0], Matrix([[-48]]))]
 6 1 [([0, 0, 0, 0, 0, 0, 1], Matrix([[0]]))]
-Singular True  0.04 164364 d18cc11a00064162bc788dc26d15397ae46a9d28e3f337c4239415eb249050b2
+Singular True  0.05 164308 d18cc11a00064162bc788dc26d15397ae46a9d28e3f337c4239415eb249050b2
 dim 0
 size 4
 basis 2*B^3-2304*A^2+64*A*B+3*B^2-240*A+5*B-6,16*A*B^2+768*A^2+16*A*B+B^2+96*A+B+3,256*A^2*B+32*A*B+B,4096*A^3+768*A^2+48*A+1
@@ -52,5 +52,6 @@ isotropic branch 0 s shift -1/2*y
 isotropic branch 1 s shift -y
 b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
 b3 0 0
+algebraic components, independent tilt PASS
 boundary independence from ell PASS
 G-ALGEBRAIC CASE PASS

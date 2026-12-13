@@ -105,6 +105,15 @@ def boundaries():
     for k,h in {**q.F,'R':q.Q}.items():
         if k in ['a','b','s','y','R']:
             assert not q.map(h-(q.R if k=='R' else q.field[k]),**mp)
+    # Algebraic p,T and independent X. At k=0 the two nonzero-angle
+    # limits have a=-1/4,Y=0 or a=-1,dY=-12.
+    a,b,s,d,y=[q.g[k] for k in 'a b s d y'.split()]
+    F={k:q.map(h,**mp) for k,h in {**q.field,'R':q.R}.items()}
+    assert F['b']==s-b
+    assert F['s']==(-6*a+d*y/4-5*q.one/2)*b-(4*a+9*q.one/2)*s
+    assert F['R'].subs(dict(a=fmpq(-1,4),y=0,b=0,s=0))!=q.zero
+    assert not divmod(F['R'].subs(dict(a=-1))-(3+3*b*b-4*b*s+4*s*s),d*y+12)[1]
+    print('algebraic components, independent tilt PASS',flush=True)
     print('boundary independence from ell PASS',flush=True)
 if __name__=='__main__':
     # Run raw exporter once, assemble the compact rows once.
