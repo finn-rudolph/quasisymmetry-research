@@ -51,7 +51,8 @@ Round files through R22 are frozen.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
   X168 (8-11, 2 GB, Astra persistent, 5 h) seeks a simpler low-order zero-Hessian proof.
   M185 (4-7, 2 GB, Fable 5.2 xhigh, 4 h) for P5 closure with Opus xhigh brief.
-  M186 (0-3, 2 GB, Fable 5.2 xhigh, 4 h) reviews infinite-order isodynamic continuation.
+  M186 supports infinite-order continuation without the extra growth bounds. In review
+  from 17:01 on 0-3. Check the auxiliary control issue separately.
 - M181 accepted for finite-order isodynamic continuation. The referee proposed
   proofs for infinite order too. M186 checks line.md, shells.md and return.md.
   No graph change until close.
