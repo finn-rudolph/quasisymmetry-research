@@ -1,0 +1,24 @@
+case QA0
+reversal_steps reversal start 0.00036145428546203485 on primary [[0.5, 'E', 9.008250213227412e-05], [0.5, 'strength', 9.702937062275878e-05], [0.5, 'half', 9.232589476088667e-05], [0.5, 'diag', 9.490159028490131e-05], [0.5, 'response', 9.331517694166337e-05], [0.5, 'joint', 9.14217819783078e-05], [2.0, 'E', 6.471338761440994e-05], [2.0, 'strength', 8.453638306080732e-05], [2.0, 'half', 7.04726763232054e-05], [2.0, 'diag', 7.119610620959257e-05], [2.0, 'response', 0.00010640130891563018], [2.0, 'joint', 8.235420735249232e-05]]
+reversal_steps_fine reversal start 0.00036145430122503926 on primary [[0.5, 'E', 9.008233939111113e-05], [0.5, 'strength', 9.702912238552265e-05], [0.5, 'half', 9.232549590627219e-05], [0.5, 'diag', 9.490186306341032e-05], [0.5, 'response', 9.331496323469812e-05], [0.5, 'joint', 9.142146778056883e-05], [2.0, 'E', 6.471330510420923e-05], [2.0, 'strength', 8.453631320604476e-05], [2.0, 'half', 7.0472972167019e-05], [2.0, 'diag', 7.119598194159825e-05], [2.0, 'response', 0.00010640122342343084], [2.0, 'joint', 8.235396609625337e-05]]
+root length relative to budget 1.0 dense relative check 7.243299515735657e-09 max linear error 1.0842021724855044e-19 normalized solver gap 9.425603137148096e-05
+root predicted E and D over joint 3.1790587848039977 2.813611433959967
+reversal_steps root relative changes in source step, field step, training score 0.0011430756833717816 0.0006267557845979794 8.223228222803414e-07
+restoration root field step relative change 0.0013883312645063223 norm difference 2.220446049250313e-16 absolute errors [0.00000000e+00 3.25761640e-12 2.86859425e-12]
+capped length relative to budget 0.9999999999999998 dense relative check 3.5501270811977292e-09 max linear error 1.7618285302889447e-19 normalized solver gap 9.946459559891097e-05
+capped predicted E and D over joint 1.0999999999994563 1.099999999999534
+reversal_steps capped relative changes in source step, field step, training score 0.00029881174369529454 0.00011957514107385496 3.57812485485276e-06
+restoration capped field step relative change 0.00030172383163547744 norm difference 0.0 absolute errors [0.00000000e+00 5.59996494e-13 4.41535697e-13]
+case QH0
+reversal_steps reversal start 0.001679982820381071 on primary [[0.5, 'E', 0.0006783353933756363], [0.5, 'strength', 0.0006984581172724625], [0.5, 'half', 0.000637327048394993], [0.5, 'diag', 0.000650712255974918], [0.5, 'response', 0.0006787407587336564], [0.5, 'joint', 0.000679440906004261], [2.0, 'E', 7.96304101000272e-05], [2.0, 'strength', 0.00011377853430069422], [2.0, 'half', 8.880918549085805e-05], [2.0, 'diag', 7.256968066992451e-05], [2.0, 'response', 0.00012516393924980697], [2.0, 'joint', 7.536720064945361e-05]]
+reversal_steps_fine reversal start 0.0016799783151629718 on primary [[0.5, 'E', 0.0006783348670310064], [0.5, 'strength', 0.0006984548653464024], [0.5, 'half', 0.000637325655566325], [0.5, 'diag', 0.0006507115646495347], [0.5, 'response', 0.0006787402711097953], [0.5, 'joint', 0.0006794404220417864], [2.0, 'E', 7.963024104790593e-05], [2.0, 'strength', 0.00011377801430171896], [2.0, 'half', 8.880880057969662e-05], [2.0, 'diag', 7.256940583472594e-05], [2.0, 'response', 0.00012516360466828272], [2.0, 'joint', 7.53671879819871e-05]]
+root length relative to budget 1.0 dense relative check 5.7263083164116324e-11 max linear error 3.283099703557668e-18 normalized solver gap 6.208248120638331e-05
+root predicted E and D over joint 2.0105785470888806 2.346618942991851
+reversal_steps root relative changes in source step, field step, training score 2.477280375612004e-07 3.819451664865348e-07 2.6131646103433326e-05
+restoration root field step relative change 0.0023793318954865843 norm difference 0.0 absolute errors [0.00000000e+00 1.12376775e-12 1.05138120e-12]
+capped length relative to budget 1.0 dense relative check 4.031863731768226e-11 max linear error 1.5720931501039814e-18 normalized solver gap 9.026179920165224e-05
+capped predicted E and D over joint 1.100000000000034 1.0999999999999788
+reversal_steps capped relative changes in source step, field step, training score 6.311154708193377e-07 4.94186203615004e-07 2.6871865084210356e-06
+restoration capped field step relative change 0.004714237066519468 norm difference 0.0 absolute errors [8.02913291e-13 1.02784448e-12 4.96713781e-13]
+overall restoration, max rel change 0.004714237066519468 max absolute errors [8.02913291e-13 3.25761640e-12 3.14637205e-12]
+DONE

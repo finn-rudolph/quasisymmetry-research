@@ -103,9 +103,10 @@ def radial_data(field,outer,surf,grid,normal):
 
 
 class Spline:
-    def __init__(self,lib,grid,surf,normal,data,project=False):
+    def __init__(self,lib,grid,surf,normal,data,project=False,off_factor=1.):
         self.lib,self.grid,self.surf,self.normal=lib,grid,surf,normal
         co,self.w,self.F,params=data
+        self.mean=co[:,:,surf.c.shape[1]//2]
         self.params=params.copy()
         nr,nt,nu=grid.nr,grid.nt,grid.nu
         self.nt,self.nu=nt,nu
@@ -113,6 +114,7 @@ class Spline:
         if nt<=2*m.max() or nu<=2*k.max():
             raise ValueError("Alias in field spectrum")
         spec=co.copy()
+        spec[:,:,k!=0]*=off_factor
         if project:
             spec[:,:,k!=0]=0.
         spec/=angular_filter(m,nt)[:,None]*angular_filter(k,nu)
@@ -156,17 +158,26 @@ class Spline:
         return dict(s=ref.s,rms=err.tolist(),rel=ratio.tolist(),w_error=abs(test[0,4]-w))
 
 
-    def track(self,eta,turns,nline=None,npitch=None,shift=None,steps=None,check_local=False):
+    def track(self,eta,turns,nline=None,npitch=None,shift=None,steps=None,check_local=False,
+              events=False,launch=S0):
         g=self.grid
         f=self.surf
         self.params[4]=eta
         nline=nline or g.nline
         npitch=npitch or g.npitch
         shift=g.shift if shift is None else shift
-        start=self.values(S0,np.array([0.,PI]),np.zeros(2))
+        if not LO<launch<HI or (check_local and launch!=S0):
+            raise ValueError("Need interior launch and central surface for local check")
+        start=self.values(launch,np.array([0.,PI]),np.zeros(2))
         w=float(start[0,4])
-        projected=(1.+np.array([f.lo,f.lo+f.depth]))*(f.B00/self.normal)
+        if launch==S0:
+            projected=(1.+np.array([f.lo,f.lo+f.depth]))*(f.B00/self.normal)
+        else:
+            x=(np.sqrt(launch)-self.params[2])*self.params[3]
+            projected=(x**np.arange(self.grid.nr)@self.mean)@np.cos(np.outer(f.m,[0.,PI]))
         depth=np.diff(projected).item()
+        if depth<=0. or w==0.:
+            raise ValueError("Lost well or transform gap")
         steps=steps or (g.dtQA if f.P==2 else g.dtQH)
         T0=4*PI/(abs(w)*np.sqrt(depth))
         h=T0/steps
@@ -175,7 +186,7 @@ class Spline:
         u,z=np.meshgrid(label,q,indexing="ij")
         y=projected[0]+depth*z
         n=u.size
-        init=np.column_stack([np.full(n,S0),u.ravel(),y.ravel(),np.full(n,h),np.full(n,w)])
+        init=np.column_stack([np.full(n,launch),u.ravel(),y.ravel(),np.full(n,h),np.full(n,w)])
         count=2*turns
         tips=np.empty((n,count,5))
         checks=np.empty((n,8))
@@ -189,10 +200,10 @@ class Spline:
             raise ValueError("Nonfinite orbit")
         if np.any(tips[:,:,4]*(-1.)**np.arange(count)<=0.) or max(checks[:,4])>=PI:
             raise ValueError("Well transition, expected opposite signs at alternating tips")
-        ds=tips[:,:,1]-S0
+        ds=tips[:,:,1]-launch
         dp=tips[:,:,2]
         ans=dict(count=n,nline=nline,npitch=npitch,shift=shift,steps=steps,turns=turns,
-                 eta=eta,step=h,w=w,start_s=S0,seconds=sec,all_steps=int(sum(checks[:,6])),
+                 eta=eta,step=h,w=w,start_s=launch,seconds=sec,all_steps=int(sum(checks[:,6])),
                  energy=max(checks[:,0]),momentum=max(checks[:,1]),smin=min(checks[:,2]),
                  smax=max(checks[:,3]),max_angle=max(checks[:,4]),tip_error=max(checks[:,5]),
                  first_period=np.mean(tips[:,1,0]),q=q.tolist())
@@ -215,6 +226,8 @@ class Spline:
             middle=(z.ravel()>=bounce.BAND[0])&(z.ravel()<=bounce.BAND[1])
             err=np.max(abs(ds[:,sl]+dp[:,sl]/w))
             a=dict(k=k,tip=rms(dis),middle=rms(dis[middle]),by_p=rms(pdis),
+                   all_tip=rms(ds[:,sl]),all_tip_middle=rms(ds[middle,sl]),
+                   all_by_q=np.sqrt(np.mean(ds[:,sl].reshape(nline,npitch,-1)**2,axis=(0,2))).tolist(),
                    p_diff=err,maximum=max(dis),p90=np.quantile(dis,.9),
                    final=rms(ds[:,2*k-1]),outward=rms(np.maximum(0.,np.max(ds[:,sl],axis=1))),
                    by_q=np.sqrt(np.mean(dis.reshape(nline,-1)**2,axis=0)).tolist())
@@ -224,7 +237,7 @@ class Spline:
               "seconds",sec,flush=True)
         if check_local:
             print("one bounce relative drift change",ans["local_diff"],ans["local_p_diff"])
-        return ans
+        return (ans,tips) if events else ans
 
 
 
@@ -258,6 +271,16 @@ def evaluate(field,bound,ref,grid,lib,args,scales,tag):
     return d
 
 
+def proposal(key,tag,field,bound,src):
+    case=next(v for v in load(src) if v["key"]==key)
+    if abs(case["edge"]/bound[1]-1.)>1.e-8 or case["source_hash"]!=field.digest:
+        raise ValueError("Wrong candidate set")
+    row=next(r for r in case["rows"] if r["score"]==tag and r["budget"]==2.)
+    f=modify(field,np.array(row["source"])[:,None],np.ones(1))
+    outer=f.solve(flux=bound[1],prev=bound)
+    return f,outer,sample(f,outer)
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--grid",choices=GRIDS,default="pilot")
@@ -265,6 +288,8 @@ def main():
     p.add_argument("--names",nargs="+",default=["origin"])
     p.add_argument("--keys",nargs="+",default=["QA0","QH0"])
     p.add_argument("--file",default="restored_steps")
+    p.add_argument("--tip-file",default="tip_restored")
+    p.add_argument("--range-file",default="range_restored")
     p.add_argument("--checks",action="store_true")
     p.add_argument("--fine",action="store_true")
     p.add_argument("--out",default="orbit_pilot.json")
@@ -292,18 +317,16 @@ def main():
             if tag=="origin":
                 f,outer,central=field,bound,ref
             else:
-                case=next(v for v in load(args.file) if v["key"]==key)
-                if abs(case["edge"]/bound[1]-1.)>1.e-8 or case["source_hash"]!=field.digest:
-                    raise ValueError("Wrong candidate set")
-                row=next(r for r in case["rows"] if r["score"]==tag and r["budget"]==2.)
-                f=modify(field,np.array(row["source"])[:,None],np.ones(1))
-                outer=f.solve(flux=bound[1],prev=bound)
-                central=sample(f,outer)
+                src=args.tip_file if tag in ["tip","tipcap"] else args.file
+                if tag=="range":
+                    src=args.range_file
+                f,outer,central=proposal(key,tag,field,bound,src)
             print("field",key,tag,flush=True)
             result=evaluate(f,outer,central,grid,solver,args,(normal,eta),tag)
             obs.append(result)
         data.append(dict(key=key,grid=vars(grid),mesh=args.grid,normal=normal,G=field.G,
-                         eta=eta,turns=args.turns,fine=args.fine,edge=bound[1],rows=obs,steps=args.file))
+                         eta=eta,turns=args.turns,fine=args.fine,edge=bound[1],rows=obs,
+                         steps=args.file,tip_file=args.tip_file,range_file=args.range_file))
     path.write_text(json.dumps(data,indent=1,allow_nan=False)+"\n")
     print("DONE",len(data),"cases",sum(len(item["rows"]) for item in data),"fields")
 

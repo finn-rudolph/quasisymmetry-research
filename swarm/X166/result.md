@@ -58,6 +58,17 @@ The overbar is an angular mean. Factor one positive semidefinite matrix per $k$ 
 On these 204 tori, after refinement the largest relative discrepancy of the full response from direct drift was $8.67\,10^{-5}$. The most it cost in RMS $E$ was 3.02%. This is an unusually favorable regime and the same input spectra and pitch rules enter both evaluations. Freezing the kernel at one endpoint worked with measured spectra throughout. Estimating all the intermediate spectra from just two endpoints cost up to **54.45%** in drift. The shortcut is unreliable.
 
 
+### Giving each score the same field-change budget
+
+[One constrained redesign step](redesign.md#results) each for six scores from each of two other starting fits in the same families, at two budgets. Vary 32 independent combinations of external source strengths. Hold axis crossing radius, axis transform and core-edge transform fixed to first order. Recompute the actual fields and nonlinear local drift on four new radii $.185,.41,.74,.98$. At both resolutions the response gave the lowest middle-band drift of all six proposals in all four comparisons. The corresponding advantage over the two-term step was under 1% at the smaller budget. At the larger budget the tradeoff was substantial.
+
+| Response step divided by two-term step | Middle 15–85% | Outer bands 9–15% and 85–91% | Combined 9–91% | Symmetry $E$ |
+|---|---:|---:|---:|---:|
+| QA | 0.859 | 1.340 | 0.910 | 1.258 |
+| QH | 0.627 | 1.663 | 0.767 | 1.377 |
+
+Smaller is better. Every entry compares outcomes on withheld flux surfaces. For the combined band the **joint** step minimizing the mean of the two squared scores relative to their initial squares beat the response step narrowly in all four comparisons. A diagonal approximation beat both once. All steps improved on their starting fields. The transform moved by up to $8.6\,10^{-5}$ after the finite step. A pitch band, an error budget and the accuracy of constraint enforcement need to be chosen explicitly.
+
 ## A second use for the proof, before fitting a surface
 
 **Screening proposal.** A symmetry would move a whole field-line trace into one with identical strength. In vacuum let $G>0$ be the circulation per $2\pi$ and $F_\ell$ the flow of $Y=G\mathbf B/b^2$. Set $v=1/b$. At each launch $x$ solve

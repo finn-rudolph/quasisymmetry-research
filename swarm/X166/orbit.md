@@ -44,3 +44,19 @@ Use $s_0=0.50$, distinct from all training and check radii of the redesign tests
 
 For each initial field use its central $B_{00}(s_0)$ as $b_*$. Choose $\eta$ so that $\eta\sqrt{\Delta B}/|w(s_0)|=0.04$ in that starting field, with $\Delta B$ its projected well range in dimensionless units. This gives a nominal radial scale in $s$ and keeps the tests in the fitted core. Keep $b_*,\psi_c,\eta$ fixed across proposals from that field. Use the larger redesign budget for the meaningful comparison and examine changes over several return counts. Use initially the $E$, response and joint proposals, also testing the reversal proposals if feasible. The main statistic is RMS over launches of the largest absolute $s_{\rm tip}-s_0$ through a specified number of full bounces, including both tips. Retain any departure from the fitted domain as a failure, not as a wall loss. Require resolution checks and exact-target controls.
 
+
+## Orbit implementation
+
+[orbit.py](orbit.py) recomputes tori from the proposed **source fields**, after nonlinear [restoration](second.md), at radii spaced by cosine nodes in $\sqrt{s}$ between $s=.15$ and $1$. It fits the physical strength amplitudes normalized with a common $b_*$, including the varying mean. It fits $\iota-N$ on the same nodes and integrates that polynomial exactly up to rounding for $F$. The two angular variables are $t$ and $P\phi$ in a full period. Apply the inverse periodic cardinal quintic spline filter to each radial coefficient spectrally, with symbols $(66+52\cos x+2\cos(2x))/120$. Evaluate the resulting polynomial in radius using the $6\times6$ nearby angular nodes and differentiate the same interpolant. Check against spectra and radial derivatives from the torus solve at separate radii. All these operations concern finite interpolants.
+
+[orbit.c](orbit.c) uses the **asymmetric** interpolant. It finds the initial left mirror by bisection at fixed $u$ and advances (1) by classical fourth-order Runge–Kutta, integrating the change in $p$ as an additional variable from zero. It checks the energy and momentum identity throughout. Use a cubic Hermite reconstruction within each step for mirror crossing times and displacements and check (2) at those events. Check also the alternating signs in $t$ and that no orbit crosses $\pm\pi$ at the grid times. Time step is $4\pi/(|w|\sqrt{\Delta B})$ divided by the steps parameter. These checks and changed grids are internal consistency tests, without validated error bounds.
+
+| Parameter | Base | Fine |
+|---|---:|---:|
+| Tori for radial polynomial | 7 | 9 |
+| Angular nodes | $56\times240$ | $80\times360$ |
+| Steps parameter QA, QH | 576, 224 | 864, 336 |
+| Launch lines, shift in steps | 12, .25 | 20, .421 |
+| Midpoint turning heights | 48 | 96 |
+
+The separate [transfer test](transfer.md) uses fewer launches. The [pilot](orbit_pilot.txt) used a coarser grid and eight bounces. Full checks include a symmetry control with every off-target amplitude set to zero and four widths down to $\eta/512$ for the single-bounce comparison to [the local drift](precession.md). The **all-tip RMS** is averaged over every subsequent mirror through the requested bounce count. The **maximum-excursion RMS** takes the largest absolute change at those mirrors for each launch, then the RMS over launches. The maximum along a full path including non-mirror points is a different observable.

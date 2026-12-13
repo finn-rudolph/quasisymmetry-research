@@ -4,6 +4,28 @@
  */
 #include "bounce.c"
 
+/* Same weights as interp() in bounce.c. Evaluate all three channels
+ * with the same work for the Lagrange weights. */
+static inline void three(const double *b,const double *kb,const double *sb,
+                         double q,double *B,double *D,double *S) {
+    const int j=(int)floor(q)-5;
+    const double x=q-j;
+    const double inv[NW]={
+        -1./39916800,1./3628800,-1./725760,1./241920,-1./120960,1./86400,
+        -1./86400,1./120960,-1./241920,1./725760,-1./3628800,1./39916800
+    };
+    double left[NW],prod=1.;
+    for (int i=0;i<NW;i++) { left[i]=prod; prod*=x-i; }
+    double r=0.,d=0.,s=0.;
+    prod=1.;
+    for (int i=NW-1;i>=0;i--) {
+        const double w=left[i]*inv[i]*prod;
+        r+=w*b[j+i]; d+=w*kb[j+i]; s+=w*sb[j+i];
+        prod*=x-i;
+    }
+    *B=r; *D=d; *S=s;
+}
+
 /* Output J, T, integral of Kb, negative integral of fixed-alpha B_s.
    See precession.md. Input arrays have contiguous rows (one per label).
    If only J is needed, the other channels are still evaluated. */
@@ -23,10 +45,9 @@ int two_drives(int count, int ng, int np, int nb, const double *b,
             const double amp=(x1-x0)/2, mid=(x1+x0)/2;
             double J=0,T=0,C=0,Z=0;
             for (int j=0;j<nb;j++) {
-                double B,D,S,zero;
+                double B,D,S;
                 const double ix=mid-amp*ct[j];
-                interp(v,k,ix,&B,&D);
-                interp(s,0,ix,&S,&zero);
+                three(v,k,s,ix,&B,&D,&S);
                 const double r2=(y-B)/(1.+y);
                 if (!(r2>0. && 1+B>0.)) { errors++; break; }
                 const double wt=st[j]/((1.+B)*sqrt(r2));

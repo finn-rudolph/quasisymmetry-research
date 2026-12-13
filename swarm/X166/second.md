@@ -15,3 +15,39 @@ Use the same two initial vacuum fields, source subspace and normalizations. For 
 
 **Restoration.** Also test the finite steps with the three equality constraints enforced in the nonlinear field. Use the linearized tangent step direction, with a correction in the original three normal directions. Keep its full length fixed by shortening the tangential part. This is a test of sensitivity to constraints. It need not solve the full nonlinear optimization. If a restoration fails, report it. The held radii and direct drift angle play no role in the correction.
 
+
+## Computation
+
+[precession.py](precession.py) and [C integrals](precession.c) use the tensor spectra of the three different drives $B$, $KB$ and $\partial_s B|_{\alpha,\phi}$ along each line. The last one uses [precession (3)](precession.md#radial-derivative-and-label-convention), the derivative of the torus fit including Boozer phase and the actual shear in [trace.py](trace.py). Divide strengths and their derivatives by the **same** central $B_{00}$. The turning fields move correspondingly for the integration. The check by differencing the action instead uses exactly the same physical turning fields at the other radii, includes $1/(B_{00}|w|)$, and changes $u$ to $uw/w_{\rm new}$ to keep $\alpha$ fixed.
+
+For the estimate, use [precession (4)](precession.md#radial-derivative-and-label-convention) on the projected well and look for one change of sign on 40 equal subintervals. Use Brent's method there, compare two centered four-point slope estimates with pitch steps 0.0004 and 0.0002, and evaluate the response at the root. Integrate its absolute first variation over 8192 equally spaced labels per period, checking 4096 too. For the direct reference compute the true drives in the actual wells and scan for a separate sign change in each label. Use 33 bisections, then split at each line's own zero and grade each side from there to its band edge by powers of two. Use Gauss quadrature on each panel, down to the stated smallest panel. Check the same integral by a global unsplit Gauss rule with no information about the zero. A count of sign changes on a grid is not a proof that all zeros were found.
+
+| Grid | Labels, shift in steps | Line panels | Nodes per half bounce | Pitch scan intervals | Minimum panel / side | Gauss per panel | Global rules |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Small | 192, .27 | 2048 | 448 | 24 | $2^{-18}$ | 6 | 24, 48 |
+| Base | 192, .25 | 3072 | 640 | 40 | $2^{-21}$ | 8 | 48, 96 |
+| Fine | 320, .413 | 4096 | 896 | 64 | $2^{-24}$ | 12 | 96, 192 |
+
+[reversal_design.py](reversal_design.py) uses the same 29-dimensional tangent nullspace and original trust ball as **all** six first steps. Store the absolute-response integrand at 1024 or 2048 midpoint phases in each of the three training rings. Normalize by the original mean. Smooth each absolute value as $\sqrt{x^2+\mu^2}$ and solve the convex problem by SLSQP with $\mu$ decreasing from $10^{-2}$ to $10^{-4}$. This is a numerical optimization. To estimate suboptimality, scale the ball to radius one, let $L$ be the smoothed objective plus nonnegative multipliers times the active convex constraints $g_i\le0$, and $d=\nabla L(x)$ at the proposed point. For any feasible $y$, the unsmoothed objective at $y$ is at least
+$$
+ L(x)-d\cdot x-\|d\|-\mu .
+$$
+This follows by convexity and the uniform smoothing error, independently of the solver's stopping criterion. Use nonnegative least squares for the multipliers. The test is subject to floating-point errors. The restoration uses a three-dimensional secant update with the original Jacobian as initial guess, changing the normal component and shrinking the tangent component to retain length.
+
+
+## Constraint and derivative checks
+
+**Numerical CLAIM**, float64. [Small check](precession_check_small.txt) at $s=.41$ on the two starting fields, [fine check](precession_check_fine.txt) also on the two larger response steps. In the fine comparison with direct centered action differences at flux step $10^{-4}$, the relative norm discrepancy in the radial derivative was below $4.3\,10^{-8}$, and for the label derivative at step $2\,10^{-6}$ below $6.0\,10^{-7}$.
+
+[Base](reversal_steps.json) and [fine](reversal_steps_fine.json) proposals, [restored](restored_steps.json), [audit](reversal_steps_summary.txt). The four optimized reversal steps had final estimated objective gaps below $10^{-4}$ of their initial mean score. Their largest relative change in the field norm upon doubling the label count and changing quadrature was $0.000627$. The capped solutions reached both predicted caps. The free reversal solutions had predicted $E$ and response respectively 3.18 and 2.81 times joint in QA0, 2.01 and 2.35 in QH0. This is a warning against targeting one pitch alone. Across these four proposals and the six large-budget $E$, response and joint proposals, restoration changed the field steps by at most 0.472% relative to their lengths. The three absolute residuals were at most $(8.1\,10^{-13},3.3\,10^{-12},3.2\,10^{-12})$ in the numerical solver.
+
+To reproduce from [the fine redesign and cache](redesign.md), run from the repository root
+
+~~~sh
+SW_THREADS=4 swarm/sw run X166 -u swarm/X166/precession.py --s .41 --fd --out precession_check_small.json
+SW_THREADS=4 swarm/sw run X166 -u swarm/X166/precession.py --grid fine --fine --s .41 --fd --names response --budget 2 --out precession_check_fine.json
+SW_THREADS=4 swarm/sw run X166 -u swarm/X166/reversal_design.py
+SW_THREADS=4 swarm/sw run X166 -u swarm/X166/reversal_design.py --grid fine --labels 2048 --out reversal_steps_fine.json
+SW_THREADS=4 swarm/sw run X166 -u swarm/X166/reversal_design.py --restore reversal_steps_fine --grid fine --labels 2048 --out restored_steps.json
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/step_audit.py reversal_steps reversal_steps_fine --restore restored_steps
+~~~
