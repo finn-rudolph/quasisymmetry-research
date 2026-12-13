@@ -1,6 +1,7 @@
 """Check Markdown evidence links, JSON syntax and the lane's source size limit."""
 from __future__ import annotations
 import ast
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -57,6 +58,24 @@ def main():
             json.loads(f.read_text())
         if f.suffix==".py":
             ast.parse(f.read_text())
+        if f.suffix==".txt" and (str(Path.home())+"/") in f.read_text():
+            print("workstation path in log",f.name)
+            issues+=1
+    # These arrays are optional during replay. Match the training run
+    # that supplied the data for the subsequent step comparisons.
+    manifest=(HERE/"redesign_steps_fine.txt").read_text()
+    entries=re.findall(r"^scratch (\w+\.npz) sha256 ([a-f0-9]{64})$",manifest,re.M)
+    if len(entries)!=2:
+        raise ValueError("Missing training cache manifest")
+    for name,digest in entries:
+        q=HERE/"scratch"/name
+        if not q.is_file():
+            print("optional cache absent",name)
+            continue
+        found=hashlib.sha256(q.read_bytes()).hexdigest()
+        print("cache",name,"matches recorded sha256",found==digest)
+        if found!=digest:
+            issues+=1
     print("documents",len(docs),"local links",count,"largest",max(sizes),"issues",issues)
     if issues:
         raise ValueError("Check the reported links or file sizes")

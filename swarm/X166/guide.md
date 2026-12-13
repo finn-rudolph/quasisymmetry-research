@@ -36,3 +36,9 @@ Use the commands in each linked note from the repository root, one job at a time
 ### Interpreting runs
 
 Outputs are under this directory. For data files the text log usually shares the JSON stem. Audit files printed by the included Python scripts recompute statistics from the committed JSON. Timing fields are observations on a shared machine. The large training cache is omitted by design. A different source, new torus solver, different reference radius or a change in angular conventions can alter both spectra and scores. Convergence of one numerical integral is insufficient for any physical conclusion.
+
+Run the [local evidence audit](audit_links.py) with the following command. It checks local links, Markdown heading targets, Python and JSON syntax, file sizes and the recorded SHA-256 hashes when the optional cache is present. The [saved output](links.txt) records these checks. It does not test external URLs or verify arguments.
+
+~~~sh
+SW_THREADS=1 swarm/sw run X166 -u swarm/X166/audit_links.py
+~~~
