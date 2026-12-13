@@ -1,0 +1,25 @@
+narrow peak center/rate 0.0 10000000.0 steps [16, 32] angle 1.830233894910398e-15 actual 0.0011209982713045448 cross 0.0011209982712490501 budget 0.0011209982713382427 {'position': 'returns', 'frame': 'returns', 'closed': True}
+narrow peak center/rate 1.234567 10000000000.0 steps [13, 26, 52] angle 4.641308037196015e-16 actual 3.544907701899654e-05 cross 5.454586989077271e-14 budget 1.1563410612703424e-13 {'position': 'returns', 'frame': 'returns', 'closed': True}
+N0=Nmax=32 [32, 64] {'position': 'returns', 'frame': 'returns', 'closed': True}
+zero curvature at seam, sampled kmin, warning? 2.9413711777337426e-07 False
+near translation: pos, angle, verdict, repetitions 0.2500000001124983 6.283200427902504e-10 {'position': 'MISMATCH', 'frame': 'returns', 'closed': False} 1
+small angle: angle, frame budget, verdict, reported pitch and error 6.283185307179585e-13 3.552803042894965e-15 {'position': 'MISMATCH', 'frame': 'MISMATCH', 'closed': False} 1.0 5.5528662983954456e-15
+target half-turn, L-pi -1e-06 (0.0, -9.999999996956888e-07) (0.5999999999999971, -9.999999996956888e-07)
+target half-turn, L-pi 0 (0.0, 0.0) (-0.5999999999999988, -6.217248937900877e-15)
+target half-turn, L-pi 1e-06 (0.0, -9.999999996956888e-07) (-0.5999999999999959, -1.000000000139778e-06)
+target order 5, 2/5 versus 1/5 (0.0, 1.2566370614359172)
+one-period identity example, perturbation, length 0.0 6.283185307179586 {'position': 'returns', 'frame': 'returns', 'closed': True} [8.91719226 7.2519845  3.11999395 2.9840151  2.82991765 2.20893828]
+one-period identity example, perturbation, length 0.0 12.566370614359172 {'position': 'returns', 'frame': 'returns', 'closed': True} [17.83438451 14.503969    6.2399879   5.96803021  5.65983531  4.41787656]
+one-period identity example, perturbation, length 0.0001 6.283185307179586 {'position': 'MISMATCH', 'frame': 'MISMATCH', 'closed': False} [8.91621445 7.250823   3.11959097 2.98429013 2.82978975 2.20904601]
+one-period identity example, perturbation, length 0.0001 12.566370614359172 {'position': 'MISMATCH', 'frame': 'MISMATCH', 'closed': False} [17.83242716 14.50166035  6.23918167  5.96851857  5.65963184  4.41809221]
+half-turn cell, perturbation 0.0 [8.88576588e+00 6.28318531e+00 1.29645794e-14 1.06664978e-14
+ 8.17112836e-15 7.73661628e-15]
+half-turn cell, perturbation 0.0001 [8.88487748e+00 6.28192889e+00 4.18906942e-04 4.18865047e-04
+ 2.09495363e-04 1.48120782e-04]
+mpf built at dps=15, number of warnings 0 coarse mp frame verdict returns computed angle 1.60549400791656 change 1.9543079333207
+k,tau,speed index 2 sampled and refined minima 0.01667284496878356 0.01667039628000525
+k,tau,speed index 3 sampled and refined minima -103.49850148121713 -103.53028466309513
+k,tau,speed index 4 sampled and refined minima 0.7590315332630733 0.7590313608251849
+shifted curve errors 2.4088546612436775e-15 7.257379812792243e-15
+15 helix cases max norm(d)/L and Frobenius M errors 4.463706485311637e-15 5.981286905585271e-14
+time 1.33 s, peak 97572 KiB, exit 0

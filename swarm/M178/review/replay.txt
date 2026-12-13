@@ -1,0 +1,166 @@
+swarm/sw run M178 -c import sys,numpy,scipy,mpmath,pytest; print(sys.version,numpy.__version__,scipy.__version__,mpmath.__version__,pytest.__version__)
+3.12.14 (main, Sep  1 2026, 14:16:52) [Clang 22.1.3 ] 2.5.4 1.18.1 1.3.0 9.2.0
+time 0.16 s, peak 47620 KiB, exit 0
+swarm/sw run M178 -m pytest -p no:cacheprovider -q COPY/swarm/M178/test_closure.py
+...................                                                      [100%]
+19 passed in 8.03s
+time 8.23 s, peak 123512 KiB, exit 0
+swarm/sw run M178 COPY/swarm/M178/brief/pilot.py
+case, parameter endpoint, |dx|, Frobenius norm of R-I
+X31-rho=1/5 3.884364443189 2.6193825052 2.44948974278
+X31-rho=1/5 11.653093329567 9.08580014879e-14 2.36140359802e-14
+helix 4.442882938158 3.14159265359 4.57556917638e-14
+planar 9.424777960769 1.22453829821e-14 2.82842712475
+time 0.32 s, peak 78572 KiB, exit 0
+swarm/sw run M178 COPY/swarm/M178/example.py
+circuit: T = 4.44288293815837 (parameter), L = 4.44288293815837 (arclength), Theta = 6.28319, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [ 2.221441469079179e+00,  6.661338147750939e-15,  2.221441469079179e+00] (along T0, N0, B0)
+          |dX|/L = 7.071068e-01   err_int 4.3e-14  err_cross 3.9e-15  err_input 2.7e-14  -> MISMATCH
+frame:    theta = 0.000000000000001 rad = 0.000000000000000 pi, ||M-I||_F = 2.146863e-14
+          axis = None
+          err_int 4.3e-14  err_cross 3.3e-14  err_input 2.5e-14  -> returns
+screw:    pitch = 3.141593e+00 +- 3.3e-13, perpendicular 0.000000e+00; repetitions to close (if T-periodic): None
+closed: False   (orthogonality defect 4.3e-14; min k 1, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        13  7.0710678118654779e-01  1.3292523673131205e-14  nan  nan
+        26  7.0710678118654746e-01  3.1761688753585628e-15  3.1e-15  1.0e-14
+        52  7.0710678118654646e-01  1.3520356126015739e-15  2.1e-15  1.8e-15
+
+circuit: T = 9.42477796076938 (parameter), L = 9.42477796076938 (arclength), Theta = 9.42478, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-7.549516567451064e-15,  7.771561172376096e-16,  0.000000000000000e+00] (along T0, N0, B0)
+          |dX|/L = 8.052616e-16   err_int 5.9e-14  err_cross 1.6e-15  err_input 4.0e-14  -> returns
+frame:    theta = 3.141592653589791 rad = 0.999999999999999 pi, ||M-I||_F = 2.828427e+00
+          axis = [-0. -0. -1.]
+          err_int 5.9e-14  err_cross 7.4e-14  err_input 3.8e-14  -> MISMATCH
+screw:    pitch = 0.000000e+00 +- 9.5e-13, perpendicular 7.589412e-15; repetitions to close (if T-periodic): 2
+closed: False   (orthogonality defect 5.9e-14; min k 0.643, min speed 0.444)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        19  3.2210895043429599e-15  3.1415926535897727e+00  nan  nan
+        38  1.5593935180392835e-15  3.1415926535897882e+00  1.7e-15  1.5e-14
+        76  8.0526160602072527e-16  3.1415926535897909e+00  7.5e-16  2.5e-15
+
+n = 1: |dX|/L = 6.743e-01, theta/pi = 0.666666666666668, verdict {'position': 'MISMATCH', 'frame': 'MISMATCH', 'closed': False}, repetitions to close 3
+n = 3: |dX|/L = 1.975e-15, theta/pi = 0.000000000000001, verdict {'position': 'returns', 'frame': 'returns', 'closed': True}, repetitions to close 1
+screw residuals (pitch/L, theta - 2pi/3) for p/q = 1/3: (-7.127597598401629e-16, 1.3322676295501878e-15)
+time 0.36 s, peak 81708 KiB, exit 0
+swarm/sw run M178 COPY/swarm/M178/projection_probe.py
+3 300 raw pos err/L 3.0e-15 rot err 2.0e-15 orth 7.0e-14 step orth 2.7e-16
+3 300 proj pos err/L 6.5e-15 rot err 2.3e-14 orth 4.9e-14 step orth 2.8e-16
+30 3000 raw pos err/L 2.6e-14 rot err 4.9e-15 orth 7.0e-13 step orth 2.7e-16
+30 3000 proj pos err/L 5.6e-14 rot err 2.5e-13 orth 4.9e-13 step orth 2.8e-16
+30 4000 raw pos err/L 3.3e-14 rot err 2.6e-14 orth 5.2e-13 step orth 1.2e-16
+30 4000 proj pos err/L 4.2e-14 rot err 1.5e-13 orth 7.4e-13 step orth 1.7e-18
+time 0.14 s, peak 51120 KiB, exit 0
+swarm/sw run M178 COPY/swarm/M178/jacobian_rank.py
+{"rho": "0", "fd_rel_diff_1": 8.244310715345598e-10, "fd_rel_diff_3": 2.332854843182519e-10, "sv_period_L0": [11.693773946906225, 10.259123130516796, 1.1959365815536135e-14, 1.0319029264839823e-14, 7.3471785893448e-15, 4.89471946135883e-15], "sv_period_3L0": [16.94429711886427, 11.357691811975617, 7.085805714431065, 5.319769906655985, 4.833038630235533, 2.5900201425316167], "image_vs_screw_residual": 4.058858012816839e-15}
+{"rho": "0.2", "fd_rel_diff_1": 3.7462490849384746e-10, "fd_rel_diff_3": 5.90100037686786e-10, "sv_period_L0": [11.90580611738359, 9.17699363173924, 1.602359694450733e-14, 1.119863956812954e-14, 9.902722011550673e-15, 5.0085907588252286e-15], "sv_period_3L0": [16.275412057652204, 11.354193364408259, 7.183998330834331, 5.212062881782175, 4.632382458338725, 2.6316813214890518], "image_vs_screw_residual": 4.054718417649339e-15}
+{"rho": "0.4", "fd_rel_diff_1": 6.420093729180939e-10, "fd_rel_diff_3": 2.9505051020828007e-10, "sv_period_L0": [12.435124885288626, 7.760549054900343, 1.6967040907056057e-14, 1.440470805138528e-14, 9.275224834262003e-15, 5.7655738400397906e-15], "sv_period_3L0": [15.504874129227783, 11.176279174360237, 7.124675899575628, 4.997621410774684, 4.312646703679802, 2.647892212891329], "image_vs_screw_residual": 3.0812895365779605e-15}
+DONE
+time 0.50 s, peak 58176 KiB, exit 0
+swarm/sw run M178 COPY/swarm/M178/x31_axes.py
+rho=0 periods=1:
+circuit: T = 3.8227389888098 (parameter), L = 3.8227389888098 (arclength), Theta = 6.75242, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [ 2.578243177707354e-01,  2.377196068540055e+00, -1.348040678389747e+00] (along T0, N0, B0)
+          |dX|/L = 7.180583e-01   err_int 2.4e-14  err_cross 1.9e-15  err_input 2.9e-14  -> MISMATCH
+frame:    theta = 2.094395102393198 rad = 0.666666666666668 pi, ||M-I||_F = 2.449490e+00
+          axis = [ 9.821970415232e-01 -1.978106439906e-16  1.878535909240e-01]
+          err_int 2.4e-14  err_cross 8.0e-15  err_input 2.7e-14  -> MISMATCH
+screw:    pitch = -3.552714e-15 +- 3.2e-13, perpendicular 2.744950e+00; repetitions to close (if T-periodic): 3
+closed: False   (orthogonality defect 2.4e-14; min k 0.522, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        24  7.1805833152913245e-01  2.0943951023931762e+00  nan  nan
+        48  7.1805833152916188e-01  2.0943951023932015e+00  1.4e-13  1.1e-12
+        96  7.1805833152916343e-01  2.0943951023931984e+00  1.7e-15  4.5e-16
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.1e-15, frame diff angle = 5.3e-16
+rho=0 periods=3:
+circuit: T = 11.4682169664294 (parameter), L = 11.4682169664294 (arclength), Theta = 20.2573, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-1.887379141862766e-15,  2.708944180085382e-14,  1.998401444325282e-15] (along T0, N0, B0)
+          |dX|/L = 2.374261e-15   err_int 7.2e-14  err_cross 6.3e-15  err_input 8.3e-14  -> returns
+frame:    theta = 0.000000000000002 rad = 0.000000000000001 pi, ||M-I||_F = 3.597734e-14
+          axis = None
+          err_int 7.2e-14  err_cross 7.8e-15  err_input 8.1e-14  -> returns
+screw:    pitch = 2.722855e-14 +- 1.8e-12, perpendicular 0.000000e+00; repetitions to close (if T-periodic): 1
+closed: True   (orthogonality defect 7.2e-14; min k 0.522, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        71  1.9767994268144072e-12  1.1798349886133207e-11  nan  nan
+       142  4.4311737599902519e-15  3.5279638028225443e-15  2.0e-12  1.2e-11
+       284  2.3742614155160470e-15  2.2166813513132961e-15  2.1e-15  1.9e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.4e-15, frame diff angle = 2.2e-15
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.4682', 'pos': '4.00932e-32', 'theta': '1.83615e-31', 'change_pos': '9.13467e-24', 'change_theta': '6.44562e-23', 'orthogonality': '8.384e-36', 'verdict_position': "'returns'", 'verdict_frame': "'returns'", 'seconds': 39.67947268486023}
+rho=0.2 periods=1:
+circuit: T = 3.88436444318889 (parameter), L = 3.88436444318889 (arclength), Theta = 6.58755, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-5.170497727304518e-02,  2.268451791730393e+00, -1.308670230600566e+00] (along T0, N0, B0)
+          |dX|/L = 6.743400e-01   err_int 2.2e-14  err_cross 3.1e-15  err_input 2.8e-14  -> MISMATCH
+frame:    theta = 2.094395102393199 rad = 0.666666666666668 pi, ||M-I||_F = 2.449490e+00
+          axis = [ 9.992204101565e-01  6.874864539439e-16 -3.947875285143e-02]
+          err_int 2.2e-14  err_cross 9.3e-15  err_input 2.6e-14  -> MISMATCH
+screw:    pitch = -1.366962e-15 +- 3.1e-13, perpendicular 2.619383e+00; repetitions to close (if T-periodic): 3
+closed: False   (orthogonality defect 2.2e-14; min k 0.521, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        23  6.7434004803173331e-01  2.0943951023828320e+00  nan  nan
+        46  6.7434004803320069e-01  2.0943951023932019e+00  4.0e-12  1.3e-11
+        92  6.7434004803320247e-01  2.0943951023931993e+00  2.0e-15  1.0e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 1.8e-15, frame diff angle = 1.3e-15
+rho=0.2 periods=3:
+circuit: T = 11.6530933295667 (parameter), L = 11.6530933295667 (arclength), Theta = 19.7626, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-1.720845688168993e-15,  2.356448369766895e-14, -2.533563636664127e-15] (along T0, N0, B0)
+          |dX|/L = 2.039174e-15   err_int 6.8e-14  err_cross 7.4e-15  err_input 8.1e-14  -> returns
+frame:    theta = 0.000000000000001 rad = 0.000000000000000 pi, ||M-I||_F = 3.389344e-14
+          axis = None
+          err_int 6.8e-14  err_cross 9.2e-15  err_input 7.9e-14  -> returns
+screw:    pitch = 2.376268e-14 +- 1.8e-12, perpendicular 0.000000e+00; repetitions to close (if T-periodic): 1
+closed: True   (orthogonality defect 6.8e-14; min k 0.521, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        67  3.0306835399025204e-12  2.0546677874013973e-11  nan  nan
+       134  4.1502688342955801e-15  3.0086618868895758e-15  3.0e-12  2.1e-11
+       268  2.0391739116954029e-15  1.2039856782809787e-15  2.2e-15  4.0e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 2.0e-15, frame diff angle = 1.2e-15
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.6531', 'pos': '2.41277e-32', 'theta': '1.76733e-31', 'change_pos': '9.04497e-24', 'change_theta': '6.92186e-23', 'orthogonality': '7.99016e-36', 'verdict_position': "'returns'", 'verdict_frame': "'returns'", 'seconds': 39.738707065582275}
+rho=0.4 periods=1:
+circuit: T = 3.86967010415574 (parameter), L = 3.86967010415574 (arclength), Theta = 6.32868, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [-3.511288400274594e-01,  2.124086753200056e+00, -1.174999311804461e+00] (along T0, N0, B0)
+          |dX|/L = 6.338225e-01   err_int 2.0e-14  err_cross 2.8e-15  err_input 2.7e-14  -> MISMATCH
+frame:    theta = 2.094395102393198 rad = 0.666666666666668 pi, ||M-I||_F = 2.449490e+00
+          axis = [ 9.581334207926e-01  1.158735308186e-16 -2.863221052596e-01]
+          err_int 2.0e-14  err_cross 1.4e-14  err_input 2.5e-14  -> MISMATCH
+screw:    pitch = -1.054712e-15 +- 2.9e-13, perpendicular 2.452684e+00; repetitions to close (if T-periodic): 3
+closed: False   (orthogonality defect 2.0e-14; min k 0.525, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        21  6.3382253562995750e-01  2.0943951023692864e+00  nan  nan
+        42  6.3382253563432489e-01  2.0943951023931997e+00  9.6e-12  3.2e-11
+        84  6.3382253563432667e-01  2.0943951023931984e+00  2.0e-15  3.1e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 1.8e-15, frame diff angle = 4.0e-16
+rho=0.4 periods=3:
+circuit: T = 11.6090103124672 (parameter), L = 11.6090103124672 (arclength), Theta = 18.986, Gauss-Legendre s=6 (order 12), tree composition, DOP853 cross-check
+position: dX = [ 8.881784197001252e-16,  2.065014825802791e-14,  3.191891195797325e-16] (along T0, N0, B0)
+          |dX|/L = 1.780660e-15   err_int 6.1e-14  err_cross 4.5e-15  err_input 7.8e-14  -> returns
+frame:    theta = 0.000000000000001 rad = 0.000000000000000 pi, ||M-I||_F = 3.044386e-14
+          axis = None
+          err_int 6.1e-14  err_cross 1.0e-14  err_input 7.6e-14  -> returns
+screw:    pitch = 2.067170e-14 +- 1.7e-12, perpendicular 0.000000e+00; repetitions to close (if T-periodic): 1
+closed: True   (orthogonality defect 6.1e-14; min k 0.525, min speed 1)
+refinement (N, |dX|/L, theta, change pos, change theta):
+        63  8.7543849073743718e-12  7.1769246842397510e-11  nan  nan
+       126  3.8661439176462333e-15  7.5683944254816160e-15  8.8e-12  7.2e-11
+       252  1.7806603589096597e-15  6.3461677541197209e-16  2.2e-15  7.2e-15
+   Bishop (X31 integrator) vs Frenet: |dX diff|/L = 1.8e-15, frame diff angle = 6.3e-16
+   mpmath 40 digits, 3 periods: {'dps': '40', 'N': '144', 'stages': '12', 'L': '11.609', 'pos': '3.29725e-32', 'theta': '2.68148e-31', 'change_pos': '5.22861e-24', 'change_theta': '4.28647e-23', 'orthogonality': '7.35556e-36', 'verdict_position': "'returns'", 'verdict_frame': "'returns'", 'seconds': 39.79722499847412}
+DONE
+time 126.59 s, peak 86072 KiB, exit 0
+swarm/sw run M178 COPY/swarm/M178/precision.py
+{'case': 'helix full turn', 'dps': 25, 'N': 32, 'stages': 12, 'position_label': 'pos - pi/L', 'position': '5.0778e-26', 'frame_label': 'theta', 'frame': '4.5459e-23', 'direction_error': '6.6911e-23', 'change_pos': '5.28e-23', 'change_theta': '1.32e-22', 'seconds': 8.6}
+{'case': 'planar 1 period', 'dps': 25, 'N': 32, 'stages': 12, 'position_label': 'pos', 'position': '3.4777e-23', 'frame_label': 'pi - theta', 'frame': '1.5205e-22', 'direction_error': '0.0', 'change_pos': '4.29e-23', 'change_theta': '4.26e-22', 'seconds': 6.9}
+{'case': 'planar 2 periods', 'dps': 25, 'N': 32, 'stages': 12, 'position_label': 'pos', 'position': '3.6615e-27', 'frame_label': 'theta', 'frame': '1.1562e-21', 'direction_error': '0.0', 'change_pos': '1.57e-27', 'change_theta': '2.55e-21', 'seconds': 6.9}
+{'case': 'helix full turn', 'dps': 40, 'N': 32, 'stages': 12, 'position_label': 'pos - pi/L', 'position': '9.3049e-44', 'frame_label': 'theta', 'frame': '1.4569e-37', 'direction_error': '2.3212e-37', 'change_pos': '1.66e-37', 'change_theta': '4.34e-37', 'seconds': 8.7}
+{'case': 'planar 1 period', 'dps': 40, 'N': 32, 'stages': 12, 'position_label': 'pos', 'position': '1.1828e-37', 'frame_label': 'pi - theta', 'frame': '4.9022e-37', 'direction_error': '0.0', 'change_pos': '1.2e-37', 'change_theta': '7.69e-37', 'seconds': 7.0}
+{'case': 'planar 2 periods', 'dps': 40, 'N': 32, 'stages': 12, 'position_label': 'pos', 'position': '2.5305e-42', 'frame_label': 'theta', 'frame': '2.5193e-36', 'direction_error': '0.0', 'change_pos': '4.85e-42', 'change_theta': '2.26e-29', 'seconds': 7.0}
+DONE
+time 45.12 s, peak 36828 KiB, exit 0
+swarm/sw run M178 COPY/swarm/M178/gray_zone.py
+{"delta": "0", "float_pos": 2.002437164852794e-15, "float_theta": 2.2744118295900498e-15, "float_budget_pos": 1.5586874264877128e-13, "float_budget_theta": 1.5756574902970152e-13, "float_verdict": {"position": "returns", "frame": "returns", "closed": true}, "mp_pos": "2.41277e-32", "mp_theta": "1.76733e-31", "mp_change_pos": "9.04e-24", "mp_change_theta": "6.92e-23", "mp_verdict": {"position": "returns", "frame": "returns"}, "mp_seconds": 40.1}
+{"delta": "1e-10", "float_pos": 7.844151643584e-11, "float_theta": 2.2950663322571978e-10, "float_budget_pos": 1.5846424042466006e-13, "float_budget_theta": 1.571126438028457e-13, "float_verdict": {"position": "MISMATCH", "frame": "MISMATCH", "closed": false}, "mp_pos": "7.84413e-11", "mp_theta": "2.29506e-10", "mp_change_pos": "9.04e-24", "mp_change_theta": "6.92e-23", "mp_verdict": {"position": "MISMATCH", "frame": "MISMATCH"}, "mp_seconds": 40.0}
+{"delta": "1e-12", "float_pos": 7.844484948782062e-13, "float_theta": 2.2942984166612883e-12, "float_budget_pos": 1.5685351538216604e-13, "float_budget_theta": 1.5774415184451044e-13, "float_verdict": {"position": "returns", "frame": "undecided", "closed": false}, "mp_pos": "7.84413e-13", "mp_theta": "2.29506e-12", "mp_change_pos": "9.04e-24", "mp_change_theta": "6.92e-23", "mp_verdict": {"position": "MISMATCH", "frame": "MISMATCH"}, "mp_seconds": 40.0}
+{"delta": "1e-13", "float_pos": 7.850777083978113e-14, "float_theta": 2.286590872225339e-13, "float_budget_pos": 1.563099739319471e-13, "float_budget_theta": 1.5734566352845652e-13, "float_verdict": {"position": "returns", "frame": "returns", "closed": true}, "mp_pos": "7.84413e-14", "mp_theta": "2.29506e-13", "mp_change_pos": "9.04e-24", "mp_change_theta": "6.92e-23", "mp_verdict": {"position": "MISMATCH", "frame": "MISMATCH"}, "mp_seconds": 40.2}
+DONE
+time 160.69 s, peak 85388 KiB, exit 0
+Replay complete

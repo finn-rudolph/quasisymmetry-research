@@ -1,0 +1,23 @@
+rho 0.0
+  cells,mode period 1 1 Frob(M), norm(d)/L, J relative errors 1.2e-14 2.62e-15 2.66e-15 independent sv [4.65083275 3.59884819 3.30154714 1.80571766 1.00811542 0.56307459]
+  cells,mode period 3 1 Frob(M), norm(d)/L, J relative errors 3.51e-14 2.01e-15 7.6e-15 independent sv [1.16937739e+01 1.02591231e+01 2.70100445e-14 2.42289457e-14
+ 1.66149190e-14 8.41939938e-15]
+  cells,mode period 3 3 Frob(M), norm(d)/L, J relative errors 3.58e-14 2.65e-15 7.36e-15 independent sv [16.94429712 11.35769181  7.08580571  5.31976991  4.83303863  2.59002014]
+  15-digit T predicted position and angle 1.964669e-17 4.345133e-16
+rho 0.2
+  cells,mode period 1 1 Frob(M), norm(d)/L, J relative errors 1.02e-14 1.17e-15 2.78e-15 independent sv [4.76035986 3.85452164 3.15701072 1.90334303 1.05742582 0.63149577]
+  cells,mode period 3 1 Frob(M), norm(d)/L, J relative errors 3.28e-14 1.96e-15 8.68e-15 independent sv [1.19058061e+01 9.17699363e+00 2.13639365e-14 1.47115705e-14
+ 1.25383117e-14 9.63246604e-15]
+  cells,mode period 3 3 Frob(M), norm(d)/L, J relative errors 3.26e-14 2.11e-15 7.17e-15 independent sv [16.27541206 11.35419336  7.18399833  5.21206288  4.63238246  2.63168132]
+  15-digit T predicted position and angle 4.170461e-17 9.335743e-16
+rho 0.4
+  cells,mode period 1 1 Frob(M), norm(d)/L, J relative errors 9.82e-15 1.67e-15 2.68e-15 independent sv [4.84117823 4.1707234  2.84919431 1.88397674 1.07636727 0.67160697]
+  cells,mode period 3 1 Frob(M), norm(d)/L, J relative errors 3.03e-14 1.62e-15 8.15e-15 independent sv [1.24351249e+01 7.76054905e+00 2.04102002e-14 1.25890449e-14
+ 8.99491300e-15 6.56380610e-15]
+  cells,mode period 3 3 Frob(M), norm(d)/L, J relative errors 2.94e-14 1.79e-15 7.7e-15 independent sv [15.50487413 11.17627917  7.1246759   4.99762141  4.3126467   2.64789221]
+  15-digit T predicted position and angle 4.785862e-17 1.060685e-15
+rho 0.46400890482514984
+  cells,mode period 1 1 Frob(M), norm(d)/L, J relative errors 5.85e-14 1.59e-15 8.33e-15 independent sv [28.51542918 22.56335243 16.15850371 13.71250895  7.18589552  6.90977355]
+  fourth-order control {'position': 'MISMATCH', 'frame': 'MISMATCH', 'closed': False} pitch -1.8275033002520928
+All comparisons passed
+time 2.20 s, peak 106932 KiB, exit 0

@@ -1,0 +1,5 @@
+rho 0 entry error [0.00296844 +/- 1.04e-9] upper bound on ||Y J - I||_inf [0.0782840 +/- 3.20e-8]
+rho [0.2000 +/- 3e-9] entry error [0.00301629 +/- 4.56e-9] upper bound on ||Y J - I||_inf [0.271545 +/- 1.77e-7]
+rho [0.4000 +/- 3e-9] entry error [0.00300488 +/- 4.09e-9] upper bound on ||Y J - I||_inf [0.0342011 +/- 2.05e-9]
+Six independent columns on each X31 closed axis
+time 4.29 s, peak 30024 KiB, exit 0

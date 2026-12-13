@@ -1,0 +1,3 @@
+m 1 minor gcd 1 fiber gcd z - 1 speed^2 coefficients 800 - 600*I 2461/2 - 49*I phase test -1167560000
+m 3 minor gcd 1 fiber gcd z - 1 speed^2 coefficients -1595 + 940*I -1719/4 - 1166*I phase test 3224703900
+time 1.07 s, peak 69340 KiB, exit 0
