@@ -1,4 +1,4 @@
-STATUS 17:01 | now: checking Theorem R (rational data, result.md s3.3) once more, then final re-reading | since last: wrote Theorem R (two QS tori impossible for rational data, no profile hypothesis, by reduction to B'' and B'''); found that the X145 referee's unaccepted single-torus proposal (swarm/X145/review/rational.md) would imply it and said so in result.md | next: final sync by 17:40 at the latest; nothing is running
+STATUS 17:07 | now: final state; result.md complete with Theorems A, B, B', B'', B''', R, C, D, E, F | since last: re-checked Theorem R step by step, added checks/rational_data_check (PASS), a remark for data meromorphic on the punctured plane, and a caveat that many-sheeted data (X145 covers with d >= 2) are outside the class as defined | next: nothing is running; a referee should read B''' and R first
 
 # M183 notes
 
@@ -24,6 +24,7 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 - 16:49-17:00 Theorem R (rational data, result.md s3.3).  16:56 read swarm/X145/review/rational.md (referee's CLAIM
   for one torus with rational h, g; fact fed719ab): it is stronger than R and would imply it; R is another route.
   I had looked at fed719ab at 16:30 but had not opened that file.
+- 17:00-17:07 re-read Theorem R and s3.1 (Lemma B1, B'), check rational_data_check (PASS), remark and caveat, syncs.
 
 ## Results (all CLAIM; file result.md, section in brackets)
 1. [s1] Prop A: in a one-turn closed-line constant-pressure field, phi_B = 2 pi (tau + f)/T0, theta_B = iota phi_B + alpha,
@@ -74,6 +75,10 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
    unchanged, then A(chi+k^+) = a/mu - A(chi+k^-) is meromorphic by (al), so every singular point is a pole, and
    B''' applies.  By hand only.  NOT new as a statement if the X145 referee's proposal
    (swarm/X145/review/rational.md, CLAIM, single torus, moving pole) is accepted; R does not use it.
+   Remark: Case II needs only Z, g~ meromorphic on C minus 0; for such data a QS pair must have entire profiles.
+   Caveat: the class as defined has g single-valued in zeta ((zeta,t) a global chart); X145's covers N(z^d).x = g(z),
+   d >= 2, g not a function of z^d, are outside it.  The proofs use one fibre segment at a time and should extend;
+   not checked.
 4. [s4] First-order reduction at the rapid-spin seed: QS torus at first order <=> |F_1| constant nonzero on a circle,
    F_1 = P + conj(N) harmonic, P'(0) = sigma/(2 nu) != 0; winding w <-> helicity (w, m(w-1))/gcd(w,m).
 5. [s5] Two-circle problem.  Theorem D (rational data): d != 0; sign w = sign d; same winding on both circles;
@@ -105,7 +110,7 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
   two_circle_d1.py 500 (real d=1 class with r unknown and the redundant equation s_1 = 0: 0 admissible roots in 12
   cases; superseded by the fixed-r version, never committed).
 
-- 17:02 checks/rational_data_check.py -> .txt (sympy, 50 digits at sample points; part 3 exact): formula (alpha) of
+- 17:02 (run) checks/rational_data_check.py -> .txt (sympy, 50 digits at sample points; part 3 exact): formula (alpha) of
   Theorem R for a sample rational Z, Liouville equation for it at real and complex chi, and the special solution
   a = P(chi+u) + P(chi-u), P'^2 = -2 P^3 + 2 c2 P (identity gives -4 c3).  PASS.  Checks formulas, not the argument.
 

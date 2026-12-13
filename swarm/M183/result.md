@@ -7,8 +7,8 @@ harmonic-morphism vacuum class: **a nonsymmetric field of that class has no two 
 rational function of the symmetry angle**, e.g. $\lvert B\rvert$ with finitely many harmonics; what remains there
 are pairs of non-resonant tori with $M_1M_2\ne0$ and transcendental profiles, in fields with non-rational data; D at first order at the rapid-spin
 seed), and the exact points where each route stops. Theorem R (§3.3) removes the hypothesis on the profiles when
-the field data are rational: **in the rational-data subclass of the harmonic-morphism class (the rational case of
-the open fact [fed719ab]), two nested QS tori of one filling force the azimuthal field.** For that subclass this is
+the field data are rational: **in the rational-data subclass of the harmonic-morphism class (instances of the
+rational case of the open fact [fed719ab]), two nested QS tori of one filling force the azimuthal field.** For that subclass this is
 outcome (2) of the brief, as a CLAIM written in the last hour; note that the X145 referee has proposed a stronger
 single-torus statement for the same subclass (`swarm/X145/review/rational.md`, CLAIM, not accepted), which would
 imply Theorem R; R is a separate proof by another route. For 2.b as a whole the outcome is (3). Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
@@ -23,7 +23,7 @@ B‴ (§3.2) and R (§3.3), all written after 16:00, B‴ and R after 16:35, and
 | B′ | (a) No torus has $\lvert B\rvert$ a nonconstant function of the potential: no QS torus with $M=0$. (b) Two nested QS tori that are resonant or have $M\ne0$ have the same Fourier spectrum of $\lvert B\rvert^{-2}$ in the potential. (c) So no pair of one resonant and one non-resonant torus; in a nonsymmetric field a QS pair consists of two non-resonant tori with $M_1M_2\ne0$ and equal spectra | same class | (I) and (C); (a) is a single-torus statement | exact, global, torus | CLAIM, complete proof §3.1; algebra checked exactly (sympy); uses C7's formula and C7's closed-line statement | §3.1 |
 | B″ | Two nested QS tori on which $\lvert B\rvert^{-2}$ is a trigonometric polynomial of the symmetry angle force the azimuthal field. So in a nonsymmetric field both profiles $b_s^{-2}$ have infinitely many harmonics | same class | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.1; uses C7 §3 and fact c88d7cfc (ACCEPTED); top-coefficient identity checked exactly for degree $\le3$ | §3.1 |
 | B‴ | Two nested non-resonant QS tori ($M_1M_2\ne0$) whose profiles $\lvert B\rvert^{-2}$ are meromorphic in the complex potential near the real axis, with at least one pole, do not exist. With B, B′, B″: **no two QS tori with $\lvert B\rvert^2$ rational in $e^{i\eta}$ in a nonsymmetric field of the class** | same class | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.2 (nine steps; written last, most in need of a referee); algebra of five steps checked exactly (sympy) | §3.2 |
-| R | Two nested QS tori of one filling force the azimuthal field, with **no hypothesis on the profiles** | harmonic-morphism fields with rational data: $\zeta$ and $g$ rational in $z=e^{2\pi F/T_0}$ (rational case of fed719ab; contains X145's class) | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.3 by reduction to B″ and B‴; by hand; written last. Would also follow from the X145 referee's unaccepted single-torus proposal | §3.3 |
+| R | Two nested QS tori of one filling force the azimuthal field, with **no hypothesis on the profiles** | harmonic-morphism fields with rational data: $\zeta$ and $g$ rational in $z=e^{2\pi F/T_0}$ (instances of the rational case of fed719ab) | (I) and (C) | exact, global, torus | CLAIM, complete proof §3.3 by reduction to B″ and B‴; by hand; written last. Would also follow from the X145 referee's unaccepted single-torus proposal | §3.3 |
 | C | Winding of the time-harmonics of $\lvert B\rvert^2$ on line space; reflection-closed fields have no transverse candidates with $M\ne0$; `first_test.md` §4 holds with one added hypothesis | as in A | — | exact | CLAIM, short complete proofs | §2 |
 | D | First-order two-torus problem at the rapid-spin seed = constant modulus of a harmonic function on two circles. For rational data: the order $d$ of the boundary function at the origin is nonzero, the winding $w$ has the sign of $d$, both circles carry the same $w$, $k=r^{\lvert w\rvert}$; the X144 waveform has no second circle; monomials are locally rigid; a moment identity forces modes of $N$ above $w$ | X144 chart, first order in $\nu$, force-free closed-line | first order only; (C) forced for rational data | first order, local in the family, torus | reduction: CLAIM, formal first order, from X144 (9)–(10); Theorem D, Lemmas E, F: CLAIM, complete proofs §5; algebra internally checked at 40 digits | §4–5 |
 | — | Whether a non-monomial two-circle solution exists (rational $d=\pm1$, or non-rational) | — | — | — | **open**; float64 searches in the real rational class found none (exploration, proves nothing) | §5.5 |
@@ -477,8 +477,12 @@ the turning points of the base curve that exclude it. I did not check whether $A
 
 On $T_2$ the function $z=e^{c_0F(\zeta)}$, $c_0=2\pi/T_0$, is single-valued ($u$ is single-valued and $\chi$ is
 defined mod $T_0$). **Rational data** means: on $T_2$, $\zeta=Z(z)$ and $g(\zeta)=\tilde g(z)$ with rational
-functions $Z,\tilde g$. This is the rational case of the open fact [fed719ab] ($N(h(z))\cdot x=\tilde g(z)$,
-$B\propto\nabla\arg z$, with $h=Z$); $Z(z)=z^d$ is X145's class [c88d7cfc].
+functions $Z,\tilde g$. Such fields are instances of the rational case of the open fact [fed719ab]
+($N(h(z))\cdot x=\tilde g(z)$, $B\propto\nabla\arg z$, with $h=Z$); $Z(z)=z$ is X145's class [c88d7cfc] with $d=1$.
+*Caveat on the class:* as defined above, $g$ is a single-valued function of $\zeta$ and $(\zeta,t)$ is a global
+chart. X145's covers $N(z^d)\cdot x=g(z)$, $d\ge2$, with $g$ not a function of $z^d$, and the corresponding part of
+[fed719ab], are outside the class as defined. The proofs of this section use one fibre segment at a time and I expect
+them to hold for such many-sheeted data, but I did not check that.
 
 **Relation to existing work (read this first).** For this class the X145 referee proposes a **stronger,
 single-torus** statement: the rank condition on one invariant torus already forces the azimuthal field
@@ -561,7 +565,11 @@ holds verbatim for all data $(Z,\tilde g)$ meromorphic on the punctured plane: *
 nested QS tori of one filling in a field that is not $a\nabla\phi$ would have to be entire functions of the
 potential** (and, by B″, not trigonometric polynomials). In Case I the conformal factor is then holomorphic in
 $t\in\mathbb C\setminus\{0\}$ but need not be a Laurent polynomial, and Lemma B2 does not apply. CLAIM, same proof,
-same evidence.
+same evidence. *Not written out and not checked:* if $Z,\tilde g$ are only meromorphic on an annulus
+$\rho_-<\lvert z\rvert<\rho_+$, the same argument should show that the profiles of such a pair are analytic in the
+strip $\lvert\operatorname{Im}\chi\rvert<c_0^{-1}\min(\log(\rho_+/\rho),\log(\rho/\rho_-))$, $\rho=e^{c_0u}$ at the
+common regular values $u$: singular points of the profiles in the complex potential can only come from the
+singularities of the data.
 
 **Where this route stops.** Outside rational data (and, for data meromorphic on $\mathbb C\setminus\{0\}$, only
 with entire profiles): two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics and are not
