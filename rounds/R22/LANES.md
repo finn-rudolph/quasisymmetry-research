@@ -1,4 +1,4 @@
-Last updated 2026-12-13 01:36 by the orchestrator
+Last updated 2026-12-13 01:37 by the orchestrator
 
 # Round 22: lanes
 
@@ -66,7 +66,8 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   [correct the closure flags and input bounds](../../swarm/M178/REVIEW.md#next-steps).
   Compare intrinsic and spatial solutions with independent resolution checks. Treat identity
   rotation separately and require both returns on the full circuit.
-- **Fast poles on algebraic orbits.** For [S6 §7.4](strategy/strategy.tex#L391) start with
+- **Fast poles on algebraic orbits.** Hold [S6 §7.4](strategy/strategy.tex#L391) pending review of
+  [X151 Theorem L](../../swarm/X151/algebraic_rigidity.md), which would settle the real case. Use
   [M179's corrected order-eight system](../../swarm/M179/review/through8.json). If still needed
   after X151's global argument, test [degree nine and physical level six](../../swarm/M179/REVIEW.md#open-questions-and-next-steps)
   for the surviving real profile constraints and both sign choices.

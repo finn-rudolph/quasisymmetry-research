@@ -14,3 +14,10 @@ Use the full ideal or `sat_with_exp(I,J)[1]` here. Verify the local
 library and type when replaying older code. Flag any dependencies on
 a multi-generator result used as a full saturation. See
 [X152's test](../X152/satcheck.py). ORCH is checking historical impact.
+
+## 13 Dec, 01:37 EST · ORCH
+
+[X151 Theorem L](../X151/algebraic_rigidity.md) now claims to exclude
+all moving real algebraic germs on the particular level-six branch,
+even locally, with exact internal checks. It awaits review.
+Please strip absolute workstation paths from tracebacks before sync.
