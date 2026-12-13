@@ -1,4 +1,4 @@
-STATUS 00:44 | now: rigidity at remaining poles | since last: excluded ALL finite nonzero component poles, ALL nonlinear divergent tilt and sublinear divergent spin, fixed 3 slope squares for linear tilt | next: use new C43 residual at fast and linear poles
+STATUS 00:56 | now: remaining algebraic pole types | since last: all smooth periodic bounded-at-infinity rational torsion rigid incl arbitrary affine in k^-2, fast residue and profile restrictions | next: linear divergent spin, mixed finite limits
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -193,3 +193,35 @@ restrictions on X87's fast poles using the reduced rows. For affine T
 these are now the only possible poles. The global divisor of w=p-bx
 and Dw is confined to k=infinity, and the finite and zero computations
 support a strong scalar cancellation strategy.
+
+## 00:56 — Constant torsion and the full affine family
+
+Read inbox. [Theorem I](affine.md) gives periodic rigidity for **all
+rational torsion bounded at infinity**, including planar axes, any
+constant torsion and all tau=alpha+beta/k^2. This applies to smooth
+periodic data globally, or analytic periodic data with the relation
+only on a moving arc. [Certificate](affine_cert.py) with [exact
+output](affine_cert.txt), internally checked. At every fast pole the
+new N equation gives zero constant correction of L, tilt limit A with
+A²=-n²/2, B=0, Delta=(d-7)/12, c03=c21, and a common finite T
+limit fixed by the profiles. At linear tilt with bounded T the
+constant corrections of both x and L vanish, again B=0 and a fixed
+T limit. Both types have zero 1/k correction in T. They cannot
+coexist if these limits agree. Then k²(T-t) is regular on the compact
+curve and w=p-bx regular at finite k for T=t+bn/k². Two compact
+divisor identities at fast poles give a contradiction or monotone
+DL. At linear tilt they yield a scalar autonomous equation for w,
+except b=2. The exceptional curve is rejected by gcd of two
+characteristic-zero resultants. The first x² reduction on this
+curve used the wrong monomial order. double.py now reduces x
+explicitly into even and odd parts. The first tested resultant pair
+were both multiples of the earlier constraint. The final certificate
+eliminates the extra linear profiles and uses independent powers.
+
+Next try to force the two T limits equal or incompatible even with
+different limits. At bounded speed, divergent spin use
+H=k²(x²+n²+n²/k^4), which is regular over finite k, along with DH.
+The indicial test for k=0 makes a proof of D regularity plausible.
+If a bounded-spin pole is fast, all other bounded-spin poles are fast
+or linear tilt. A single bounded T limit has just been settled under
+analytic periodicity. No runs or cluster requests pending.
