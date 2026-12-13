@@ -1,0 +1,46 @@
+# Fresh check of the rational single-torus comparison
+
+**ACCEPTED**, for the precise statement in [X145's referee proposal](../../X145/review/rational.md) 7–12. This check is motivated by [M183](../result.md) 479–497. The previous graph entry [fed719ab](../../../knowledge/graph/fed719ab.md) recorded a CLAIM pending a fresh check. M183's own Theorem R does not depend on this argument.
+
+Let $h,g$ be complex rational functions holomorphic on a circular annulus, $N(q)=(1-q^2,i(1+q^2),2q)$. Let a single-valued, nonzero simple root $z$ of $N(h(z))\cdot X=g(z)$ with values there exist near a smooth compact connected embedded invariant torus of $B=\nabla\arg z$. Put $F=|B|^2$. If $d_S F\wedge d_S(BF)=0$, the field is azimuthal up to rigid motion and sign. For nonconstant $h$, necessarily $h$ is a sphere rotation applied to $c z$ with $c\ne0$, and $g=N(h)\cdot X_*$ for a real constant point. The conditions on the root are essential. A solid interior, a foliation and rationality of the strength profile are unnecessary.
+
+## Direct reconstruction and the constant normal
+
+I checked lines 16–43 as follows. Use $w=\log z=u+it$ and derivatives in $w$. The root differential gives $\nabla w=N/D$ with $D=\dot g-\dot h N'\cdot X$, so the two real gradients are orthogonal of length $(1+|h|^2)/|D|$ and $Y=B/F$ has $Yw=i$. The field is vacuum by the null product and its derivative. Put $L=1+|h|^2$. The real and imaginary parts of $N/L$ are orthonormal and perpendicular to $n=(2\Re h,2\Im h,|h|^2-1)/L$. Projection of $X$ on that plane gives $X_0=\Re(g\bar N)/L^2$. Write $X=X_0+\xi n$. The vertical component of $Y$ is zero, so along a line
+\[
+ \xi_t=X_0\cdot n_t=2\Im(g\overline{\dot h})/L^2.
+\]
+This depends only on $u,t$. With $\kappa_t=-\xi_t$ and $\kappa(u,0)=0$ the section label is $\beta=\xi+\kappa$. Boundedness on every orbit kills the drift, and reconstruction returns $X$ in one turn, necessarily the least. The section at $t=0$ is an embedded circle in $(u,\beta)$ by the product flow and the simple root. Its $u$ range $[a,b]$ has positive length. Two complementary arcs from a minimum to a maximum provide at least two distinct labels at every interior $u$. This uses no graph regularity of the arcs.
+
+The reciprocal strength $H=|D|^2/L^2$ is a quadratic in $\beta$ with coefficients real analytic across the full closed $u$ interval. Compute it before dividing by $\dot h$. Only finite-time integration of analytic data on a compact annulus is involved. The rank hypothesis gives either constants on lines or a common profile up to translation by [caa0259d](../../../knowledge/graph/caa0259d.md), since $H_t=-(BF)/F^3$. The regularity in time required there holds also for the section derivative through the smooth label map.
+
+For constant $h$, $\langle H\rangle=\sum_{k\ne0}k^2|g_k|^2e^{2ku}/L^2$ has positive second derivative. Only the linewise constant alternative remains. On the open band $\dot g$ has no zero by simplicity and attainment of every angle. Radial harmonicity of $\log|\dot g|$ implies $\dot g=c e^{kw}$, since the quotient by that exponential has constant modulus. Periodicity and single-valued $g$ give integral $k\ne0$. Thus $g=g_0+c' z^k$, and in the perpendicular plane $k\,d\arg z$ is the ordinary azimuthal differential. A complete physical circle requires $1/k$ integral.
+
+For nonconstant $h$ work on an open radial interval avoiding zeros of $\dot h$ around the real time circle. The identity $N'\cdot X=2\bar h g/L-2\xi$ gives, with $E=\dot g/\dot h-2\bar h g/L$, $P=\Re E/2-\kappa$, $Q=\Im E/2$,
+\[
+ H=A[(\beta+P)^2+Q^2],\qquad A=4|\dot h|^2/L^2,\qquad P_t=-Q_u .
+\]
+Indeed $E_{\bar w}=-2g\overline{\dot h}/L^2$ and $\Im E_{\bar w}=\kappa_t$. The identity for $P_t$ only involves rational functions of complexified $y=e^{it}$ at each real $u$.
+
+## Moving pole and cancellation
+
+I checked lines 47–71 including the three continuation issues flagged at 84.
+
+1. For $h=p/q$ in coprime polynomials, put $W=p'q-pq'$, $\rho=e^u$, $Z=\rho y$, $Z'=\rho/y$ where the prime on $Z$ denotes the second argument. Then
+   \[
+   R=p(Z)p^*(Z')+q(Z)q^*(Z'),\qquad A=4\rho^2 W(Z)W^*(Z')/R^2 .
+   \]
+   Star conjugates coefficients. For every positive $\rho$, $R>0$ on the unit circle, including radii outside the given annulus. If its largest $y$ power is $m>0$, its lowest is $-m$ by symmetry. The winding of $y^mR$ counts exactly $m$ inside roots with multiplicity. The contour integrals of $y^j(y^mR)'/(y^mR)$ give real analytic power sums on the positive ray, so the product is real analytic even at collisions and drops of degree. It is nonzero generically and tends to zero at $\rho=0$ since the limiting polynomial is $(|p(0)|^2+|q(0)|^2)y^m$. Its squared modulus cannot be constant on any open interval. Off finitely many radii the square-free factorization over $\mathbb C(\rho)$ thus supplies a nonzero root of varying modulus on a smaller interval within the attained band. Prescribing either argument to be a fixed critical point or pole of the data imposes only finitely many radii. Indeed substitution in $R$ gives a nonzero polynomial in the other argument by coprimality and linear independence of $p,q$. A genuine pole of $A$ of order at least two remains.
+2. On a single reference line $A,Q,\Re E,\kappa_t$ are rational in $y$. Integration of $\kappa_t/(iy)$ permits continuation along any path in $\mathbb C^*$ avoiding finitely many points. Every branch at an ordinary point is holomorphic. Hence one fixed finite set of exceptional **moduli** works for all translated germs. Constants have no exceptions. Shrink the moving-root interval so its modulus avoids this set. For each $u$ continue any two distinct line profiles to that root along the same path avoiding the two rotated sets and the local rational exceptions up to the endpoint. Both are regular there, even if the intermediate primitive had monodromy. The path fixes the same primitive for both labels.
+3. Denote the labels by $M\pm d$, $d>0$, and the root by $y_*(u)$. Since $1/A$ has at least a double zero, subtracting and averaging the two identities for $H/A$ gives
+   \[
+   P+M=O((y-y_*)^2),\qquad Q^2+d^2=O((y-y_*)^2).
+   \]
+   The first equation removes the primitive singularity on the chosen continuation. The second makes rational $Q$ regular and nonzero, with $Q_y=0$. Now $Q_u=-iyP_y=0$ at the root. For the chain rule write the denominator of $Q$ as $(y-y_*(u))^l$ times a unit, after shortening the interval to keep the order fixed. All lower numerator coefficients vanish identically along the arc, giving joint removability. Thus $Q(u,y_*(u))$ is constant and fixes $d^2$ for every pair. No differentiability in the choice of labels or shifts is required.
+4. For the common profile use the mean quadratic minus its prescribed constant. For resonance use the difference at two fixed times chosen so that the leading coefficient differs at one radius, possible since $A$ has a complex pole. Denote either polynomial by $a_2\beta^2+a_1\beta+a_0$. These coefficients extend analytically across $[a,b]$ by the original formula for $H$ even when $\dot h=0$ elsewhere. Thus $a_1^2-4a_0a_2=4d^2a_2^2$ propagates through all exceptional radii. Just to the right of $a$ avoid the isolated zeros of $a_2$. Both graphs $-a_1/(2a_2)\pm d$ must be attained. Boundedness removes any pole at $a$, and secants along a graph approach a direction with nonzero $u$ component. This contradicts tangency to the minimum level on the smooth embedded circle. No regularity at a putative vertical joining segment was assumed.
+
+## Classification and comparison
+
+Thus $R$ has no angular dependence. Comparing $\rho^{j+k}y^{j-k}$ for $j\ne k$ gives orthogonality of the coefficient columns $(p_j,q_j)$. At most two are nonzero, necessarily the constant and one degree $d\ge1$. A unitary change of basis sends the constant column to the second coordinate, the other to the first. Up to an irrelevant scalar this is an $SU(2)$ action, hence the fractional linear change in lines 75–82. I checked the rotation by substituting into $N(q)\cdot N(r)=-2(q-r)^2$ and $\overline{N(q)}\cdot N(r)=2(1+\bar q r)^2$. Both products are preserved, so the induced matrix is real orthogonal, orientation preserving by continuity. The denominator multiplier has no zero on the annulus since both the old and new normal parameters are finite there. The rotated normal is $c z^d$. A fixed rescaling of $z$ leaves $d\arg z$ unchanged. The accepted covering result [c88d7cfc](../../../knowledge/graph/c88d7cfc.md), [vacuum.md](../../X145/vacuum.md) 133–163, now forces $d=1$ and a real translated centre. Undoing the rotation preserves the point form of $g$. This proves the claimed classification.
+
+For M183 R take $z=\exp(2\pi F(\zeta)/T)$ and rescale the field by $2\pi/T$. Its rank test is unchanged. The image of the **interior** solid contains the full circular annulus of attained interior radii by submersion and complete flow. There $Z,\tilde g$ are finite, and the implicit denominator is the original one times $Z'(z)\ne0$ by the local inverse relation. The inner torus alone therefore suffices. This also explains why the new evidence for [fed719ab](../../../knowledge/graph/fed719ab.md) is strictly stronger than M183 R. The argument says nothing about arbitrary holomorphic data on a limited annulus.

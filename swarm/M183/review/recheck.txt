@@ -1,0 +1,9 @@
+swarm/M183/brief/reflection_check.py  0.55s MATCH
+swarm/M183/checks/lemma_checks.py  0.70s MATCH
+swarm/M183/checks/mixed_case_check.py  3.48s MATCH
+swarm/M183/checks/pole_check.py  1.45s MATCH
+swarm/M183/checks/rational_data_check.py  49.86s MATCH
+swarm/M183/checks/rational_reduction_check.py  28.85s MATCH
+swarm/M183/checks/two_circle_d1_fixed_r.py 300 67.90s MATCH
+swarm/M183/checks/two_circle_odd.py 300 32.59s MATCH
+swarm/M183/checks/two_circle_real.py 300 33.34s MATCH
