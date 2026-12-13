@@ -1,0 +1,28 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+linear Matrix([[2, 0, 0, 0, 0, 0, 0], [0, 4, 0, 0, 0, 0, 0], [1/2, 0, 4, 0, 0, 1/2, 0], [0, 4, -2, 4, 1, 0, 0], [1, -8, 4, 0, 2, 1, 0], [0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 12]])
+fourth 0
+A2 0
+W in U []
+H,N coeff h -2*X^2*Y^2*V 0
+C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+terms [0, 0, 0, 0, 0, 30, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 0, 54, 93, 155, 238, 355, 515, 730]
+2.38 shape 546 962 nnz 117356 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (17, 192), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+2.41 mod matrix filled
+2.52 basis 511 target inclusion True
+2.58 pivots found 511
+2.59 solve start 511
+3.33 solution size 511
+3.33 den bits 4755
+3.37 coefficient check PASS, multiplier sha256 2044c473bad34775a211607a8dde45afbf8c7d55c87d122c4bbe4731654a2f62
+3.39 full product identity PASS for (0, 0, 0, 7, 8) over QQ
+6.3 shape 2445 3136 nnz 692112 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (17, 693), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+6.49 mod matrix filled
+11.3 basis 2221 target inclusion True
+13.96 pivots found 2221
+14.1 solve start 2221
+60.0 solution size 2221
+60.03 den bits 17996
+60.66 coefficient check PASS, multiplier sha256 74092273c8cb4175da69c95867c72f736eaf26e0ed40b34d4288568c442b2e79
+60.96 full product identity PASS for (0, 0, 0, 0, 2, 14) over QQ
+finished

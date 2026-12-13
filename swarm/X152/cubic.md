@@ -197,8 +197,8 @@ As in S, take $\delta z=2z$. In the order
 $x,t,a,b,s,Y,W$ the point is $(0,1,0,2,-4,0,0)$.
 The field and the resonances $1,2,6$ are unchanged. Use S's slots
 $$
- [z](x,Y,s)=(\mathsf X,\mathsf Y,B),\quad
- [z^2](t,a,b)=(V,A,C),\quad [z^6]W=\mathsf W.
+ [z]\,(x,Y,s)=(\mathsf X,\mathsf Y,B),\quad
+ [z^2]\,(t,a,b)=(V,A,C),\quad [z^6]W=\mathsf W.
 $$
 Use $\mathcal R_2$ to solve for $C$ and $\mathcal R_6$ for
 $\mathsf W=W_0$, pivots $-48,-3/4$. Compute the two equations
@@ -311,8 +311,8 @@ $\mathcal L$ is the nilpotent part on each homogeneous space after
 division by $z^r$. This is the derivation denoted by $\mathcal N$
 in F, unrelated to the signed section row. We may still use
 polynomials in the formal log variable, with $\mathcal L$ acting
-by log differentiation. Write $N_r=[z^r](z^7N)$ and
-$M_r=[z^r](z^5M)$, evaluating at formal log zero when giving
+by log differentiation. Write $N_r=[z^r]\,(z^7N)$ and
+$M_r=[z^r]\,(z^5M)$, evaluating at formal log zero when giving
 polynomials in the free coefficients.
 
 First **$N_r=0$ for $r<7$ and $\mathcal L N_7=0$**.
@@ -418,7 +418,7 @@ flat departures. The finite test by itself concerns jets.
 
 Use the input files and proofs identified in
 [X153's theorem](../X153/theorem.md). The revisions here are
-internally checked. X158 developed a parallel treatment of the
+internally checked. X158 developed a [parallel treatment](../X158/algebraicity.md) of the
 cubic problem, with a different fast-point argument. The tests of
 the algebraic norm here specifically use its earlier brief pilot.
 

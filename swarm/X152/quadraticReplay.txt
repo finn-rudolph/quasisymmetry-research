@@ -1,0 +1,22 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+linear Matrix([[2, 0, 0, 0, 0, 0, 0], [0, 4, 0, 0, 0, 0, 0], [1/2, 0, 4, 0, 0, 1/2, 0], [0, 4, -2, 4, 1, 0, 0], [1, -8, 4, 0, 2, 1, 0], [0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 12]])
+fourth 0
+A2 0
+W in U []
+H,N coeff h -2*X^2*Y^2*V 0
+C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+terms [0, 0, 0, 0, 0, 30, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 0, 54, 93, 155, 238, 355, 515, 730]
+2.48 shape 546 962 nnz 117356 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (17, 192), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+2.52 mod matrix filled
+2.65 basis 511 target inclusion True
+2.72 pivots found 511
+solving 511 over Q
+verified exact identity Y^7*X^8 in original slots, case 1
+7.06 shape 2445 3136 nnz 692112 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (17, 693), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+7.28 mod matrix filled
+12.9 basis 2221 target inclusion True
+15.95 pivots found 2221
+solving 2221 over Q
+verified exact identity Y^2*X^14 in original slots, case 2
+Degree-two mixed products PASS

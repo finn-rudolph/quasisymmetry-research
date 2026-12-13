@@ -1,0 +1,3 @@
+DA and D^2 W pivots 8G/3 and -G. Q3 has W1^2 coefficient 4G/k^2.
+polar source equations PASS
+N change and strict remainder PASS
