@@ -1,0 +1,32 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+linear Matrix([[2, 0, 0, 0, 0, 0, 0], [0, 4, 0, 0, 0, 0, 0], [1/2, 0, 4, 0, 0, 1/2, 0], [0, 4, -2, 4, 1, 0, 0], [1, -8, 4, 0, 2, 1, 0], [0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 12]])
+new N sizes [0, 0, 0, 0, 30, 51, 93, 155, 238, 355, 515, 730]
+H,N coeff h -2*X^2*Y^2*V 0
+C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+terms [0, 0, 0, 0, 30, 51, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 30, 51, 93, 155, 238, 355, 515, 730]
+2.28 shape 546 770 nnz 107156 by row [(7, 111), (8, 81), (9, 57), (10, 38), (11, 24), (18, 148), (19, 111), (20, 81), (21, 57), (22, 38), (23, 24)]
+2.31 mod matrix filled
+2.4 basis 503 target inclusion True
+2.46 pivots found 503
+2.47 solve start 503
+3.19 solution size 503
+3.2 den bits 5167
+3.25 coefficient check PASS, multiplier sha256 08b7d46e6c8b342d44a50426b07c8b7b6190b42374040ae54a8388345c1888e4
+3.26 full product identity PASS for (0, 0, 0, 7, 8) over QQ
+6.05 shape 2445 2443 nnz 638912 by row [(7, 365), (8, 255), (9, 170), (10, 110), (11, 66), (18, 511), (19, 365), (20, 255), (21, 170), (22, 110), (23, 66)]
+6.22 mod matrix filled
+9.19 basis 2165 target inclusion True
+11.84 pivots found 2165
+12.02 solve start 2165
+55.98 solution size 2165
+56.0 den bits 20473
+56.84 coefficient check PASS, multiplier sha256 eaa0effbdd674f38dbbe51f10c7ea095b15a54735def8c516cfdeba64fb1594e
+57.22 full product identity PASS for (0, 0, 0, 0, 2, 14) over QQ
+point {'X': 1, 'Y': 0} basis [b, v, (16*a + 1)/16]
+point {'X': 0, 'Y': 1} basis [(-39168*a**2 + 1088*a*b + 8448*a*v - 4080*a + 34*b**3 + 51*b**2 - 544*b*v + 85*b + 256*v - 102)/34, -v*(-48*a - b**2 - b + 16*v - 3), -(16*a + 1)*(-816*a - 17*b**2 - 17*b + 576*v - 51)/272, b*v*(16*a + 1)/16, v**2*(16*a + 1)/16, (16*a + 1)*(272*a*b + 17*b + 304*v)/4352, v*(16*a + 1)**2/256, -(16*a + 1)*(-13056*a**2 - 1632*a + 304*v - 51)/208896]
+point {'X': 0, 'Y': 1, 'A': -1/16} basis [-(2*b + 1)*(-b**2 - b + 16*v)/2, -v*(-b**2 - b + 16*v)]
+point {'X': 0, 'Y': 0, 'B': 1} basis [(16*v - 1)/16, a]
+point {'X': 0, 'Y': 0, 'B': 0, 'V': 1} basis [a - 1]
+small sectors and W slots PASS
+passed transported P checks

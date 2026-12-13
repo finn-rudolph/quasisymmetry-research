@@ -1,0 +1,34 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+invariant angular graph PASS
+angular tangent and both Y=-4 lines PASS
+point I 0 0 spectrum lambda**3*(lambda - 4)*(lambda - 2)**2*(lambda + 2) rank 4 positive vectors [(2, [[0, I/4, -1/4, -I/4, -I/2, 1, 0]])]
+point 1 1 -4 spectrum lambda**2*(lambda - 2)**2*(lambda + 2)**3 rank 3 positive vectors [(2, [[0, 1, 0, 1, 0, 0, 0]])]
+new positive 1 {2: 1}
+point 1 2 -4 spectrum (lambda - 6)*(lambda - 4)*(lambda - 1)**2*(lambda + 2)*(lambda**2 - 2) rank 5 positive vectors [(1, [[4/11, 0, -21/88, 23/88, -1, 1, 0]])]
+new positive 2 {1: 1}
+sol 1 [X, 0, -21/32*X, 23/32*X, -11/4*X, 11/4*X, 0]
+sol 2 [19/8*X^2, 0, 1/4*X^2*d - 217/256*X^2, -3*X^2*d - 1061/512*X^2, 7/2*X^2*d - 313/512*X^2, X^2*d + 661/128*X^2, 0]
+R 3 7 2 (-3/3584, [(6784*d + 5809, 1), (X, 3)])
+R 4 8 3 (-1/645120, [(25346048*d^2 + 67412224*d + 44820351, 1), (X, 4)])
+normalized {'X': 1} basis 1
+point 1 3 -4 spectrum (lambda - 10)*(lambda - 6)*(lambda - 2)**4*(lambda + 2) rank 3 positive vectors [(2, [[-1/21, 0, 1/21, -2/7, 1, 0, 0], [3/7, 0, -5/28, -5/28, 0, 1, 0]]), (6, [[0, -1/6, 0, -1/2, 1, 0, 0]])]
+new positive 3 {2: 2, 6: 1}
+sol 1 [X, 0, -X + 1/4*Y, 6*X - 11/4*Y, -21*X + 9*Y, Y, 0]
+sol 2 [4*X^2 - 3/2*X*Y, 0, 1/6*X^2*d - 9/2*X^2 + 79/24*X*Y - 9/16*Y^2, -5/6*X^2*d + 67/4*X^2 - 323/24*X*Y + 39/16*Y^2, 4/3*X^2*d - 289/4*X^2 + 727/12*X*Y - 99/8*Y^2, 1/3*X^2*d - X^2 + 43/12*X*Y - 5/4*Y^2, 0]
+R 3 7 6 (-1/4, [(116*X^3*d + 1191*X^3 - 64*X^2*Y*d - 1984*X^2*Y + 1100*X*Y^2 - 204*Y^3, 1)])
+R 3 8 6 (-4/15, [(116*X^3*d + 1191*X^3 - 64*X^2*Y*d - 1984*X^2*Y + 1100*X*Y^2 - 204*Y^3, 1)])
+R 4 7 8 (-1/16, [(46*X - 19*Y, 1), (116*X^3*d + 1191*X^3 - 64*X^2*Y*d - 1984*X^2*Y + 1100*X*Y^2 - 204*Y^3, 1)])
+R 4 8 8 (-1/15, [(74*X - 31*Y, 1), (116*X^3*d + 1191*X^3 - 64*X^2*Y*d - 1984*X^2*Y + 1100*X*Y^2 - 204*Y^3, 1)])
+R 5 8 16 (1/180, [(10016*X^5*d^2 - 994800*X^5*d - 11030238*X^5 - 7552*X^4*Y*d^2 + 1332196*X^4*Y*d + 27554073*X^4*Y - 575516*X^3*Y^2*d - 27346147*X^3*Y^2 + 76944*X^2*Y^3*d + 13482044*X^2*Y^3 + 14976*X^2*V*d + 62208*X^2*V - 3297264*X*Y^4 - 73152*X*Y*V + 318708*Y^5 + 25344*Y^2*V, 1)])
+R 6 7 24 -
+R 6 8 24 -
+R 7 7 34 -
+R 7 8 34 -
+R 8 7 47 -
+R 8 8 47 -
+R 9 7 62 -
+R 9 8 62 -
+normalized {'X': 1} basis 1
+normalized {'X': 0, 'Y': 1} basis 1
+Transported N positive directions passed.
