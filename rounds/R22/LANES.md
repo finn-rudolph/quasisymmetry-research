@@ -1,4 +1,4 @@
-Last updated 2026-12-13 03:51 by the orchestrator
+Last updated 2026-12-13 03:53 by the orchestrator
 
 # Round 22: lanes
 
@@ -99,4 +99,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:34, 5 h | RUNNING. [Brief](../../swarm/X152/BRIEF.md) Try a construction or obstruction at denominators one and two with zero shear. |
 | X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | ENDED 02:34, 81,253,076 tokens. ACCEPTED algebraicity of real analytic germs from four particular rows through level five. [Astra xhigh referee](../../swarm/X153/REVIEW.md) 11,104,301 tokens. |
 | X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | ENDED 03:35, 50,354,296 tokens. ACCEPTED a circle forces actual local symmetry in every Hessian rank, including flat primitives. [Astra xhigh referee](../../swarm/X154/REVIEW.md) 7,185,773 tokens. |
-| X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | RUNNING. [Brief](../../swarm/X155/BRIEF.md) Allow flat or accumulating zeros of the pairing and closed-line defects. |
+| X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. [CLAIM](../../swarm/X155/result.md) rotation propagates across arbitrary regular zeros of the pairing. Astra xhigh referee running. |

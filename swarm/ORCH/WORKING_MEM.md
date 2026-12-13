@@ -45,7 +45,9 @@ on 8e95003, the R21 close. R21's files are frozen.
   local rotation in every Hessian rank. With Q5 this covers primitives vanishing through
   degree four. See X154 review for graph text. Remaining priorities are nonzero quartic
   with zero Hessian, rank one, and nonzero angular defect jets at low denominators.
-- X155 on S6 §7.6, continuation at regular A=0 tori. Cores 4–7, 2 GB, 5 h, Astra Persistent.
+- X155 finished 03:51. CLAIM propagation across all regular A=0 tori, including flat
+  transitions, and a one-leaf criterion under angular QS throughout. Astra xhigh referee
+  started 03:51 on 4–7, 2 GB. Check the exact one-leaf hypotheses.
 - X156 brief writer on S6 §7.6, nonzero quartic with zero Hessian. Reserved 8–11, 2 GB,
   5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
