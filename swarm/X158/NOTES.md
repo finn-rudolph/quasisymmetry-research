@@ -1,4 +1,4 @@
-STATUS 06:42 | now: audit and reviewer guide | since last: CLAIM first-pair bounded tilt excluded at either clock endpoint INCLUDING exceptional shift, see zero_shift.md and first_surface.md | next: verify signs, dependencies, series and replay
+STATUS 06:49 | URGENT: hold exceptional shift Z pending repair of moving-angle pole M=-2, Y=-8, Gamma=1/4 | now: checking next orders there | since last: second exporter matches projected equations and correction | next: close pole case and assemble referee guide
 
 ## Work plan and conventions
 
@@ -233,3 +233,13 @@ bases are replaced by Euler comparisons and a rational product
 check. No pending computations or cluster requests. All linked
 tests have completed. Continuing a full audit and arranging exact
 replay.
+
+## 06:49 · Hold Z for one pole
+
+The audit found a wrong limit of $st$ for a pole of $t$ in case
+4 of [zero_angle.md](zero_angle.md). The correct value at $M=-2$
+is $-15$, because $E\log t\to3$. The two rows have the common
+root $\Gamma=1/4$. I am treating this possibility separately.
+This affects only Z. Meanwhile [the second exporter](shift_audit.py)
+confirms both projected equations and all 68 first-correction
+coefficients, [transcript](shift_audit.txt).

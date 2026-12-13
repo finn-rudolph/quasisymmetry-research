@@ -57,6 +57,9 @@ five notes and a single replay sequence for this question alone.
 
 ## Additional work on earlier transport
 
+**Hold the exceptional shift for audit.** One moving-angle pole
+at $M=-2,Y=-8,\Gamma=1/4$ needs another comparison.
+
 **With an active first pair, the tilt must have a pole above
 generic curvature at every place over either clock endpoint.**
 This new dimension-two conclusion is a CLAIM with internal checks.

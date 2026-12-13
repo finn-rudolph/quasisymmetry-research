@@ -1,5 +1,8 @@
 # The constant exceptional shift with a first pair
 
+**Hold for audit.** The $M=-2,Y=-8$ pole in the moving-angle
+argument needs a further comparison at $\Gamma=1/4$.
+
 **Proposition Z, CLAIM with exact internal checks.** Under
 the [surface hypotheses](first_surface.md) with nonzero first
 transport, a bounded tilt is impossible even at the exceptional

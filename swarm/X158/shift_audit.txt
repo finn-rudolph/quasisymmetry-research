@@ -1,0 +1,29 @@
+Complex disk finished degree 2
+Complex disk finished degree 3
+Complex disk finished degree 4
+Q2 identical, terms 48
+Q3 identical, terms 1319
+C32 identical, terms 402
+Q4 identical, terms 17527
+C42 identical, terms 7693
+C43 identical, terms 3576
+M remainder zero after multiplication by Y^ 1
+N remainder zero after multiplication by Y^ 2
+Laurent substitution Q 73 terms, regular
+Laurent substitution C 470 terms, regular
+Laurent substitution M 1766 terms, regular
+Laurent substitution N 5272 terms, regular
+Projected regularity Q 73 monomials
+Projected regularity C 470 monomials
+Projected regularity M 1766 monomials
+Projected regularity N 5268 monomials
+First correction Q 4 coefficients agree
+First correction C 10 coefficients agree
+First correction M 16 coefficients agree
+First correction N 38 coefficients agree
+Euler operator identity agrees
+Generic projected row Q agrees
+Generic projected row C agrees
+Generic projected row M agrees
+Generic projected row N agrees
+Both comparisons passed
