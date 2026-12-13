@@ -1,0 +1,4 @@
+steep N moving -1/5*J*alpha^5*h*a - 1/5*J*alpha^4*h*a + 4/5*J*alpha^3*h*a + 4/5*J*alpha^2*h*a residual -23328/5
+linear -1/9 first 735*b11 E -13/18 remainder 1056/25
+linear 5/583 first -5149037927/105375*b11 E 1949/1166 remainder 242186048/87875
+PASS

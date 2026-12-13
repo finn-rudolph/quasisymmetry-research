@@ -1,0 +1,32 @@
+running rows
+checked rows
+running slopes
+checked slopes
+running growing
+checked growing
+running slow
+checked slow
+running matrix
+checked matrix
+running diagonal
+checked diagonal
+running complex_disk
+checked complex_disk
+running compare_disk
+checked compare_disk
+running corner
+checked corner
+running raw_rate
+checked raw_rate
+running raw_check
+checked raw_check
+PASS
+
+real	1m18.365s
+user	1m12.505s
+sys	0m5.462s
+
+real	0m0.816s
+user	0m0.783s
+sys	0m0.031s
+pilot matches

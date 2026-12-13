@@ -69,15 +69,17 @@ on 8e95003, the R21 close. R21's files are frozen.
   Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
 - X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
   level five with the first pair. Dimension exactly two at level six by X152.
-- X161 ended 07:47. CLAIM first-pair impossible, covering all dimension-two cases,
-  at accd293. Astra xhigh referee on 0–3, 3 GB. See theorem.md, four forced rows after
-  the field hypothesis. Await independent verdict and X162 verification of interfaces.
+- X161 and referee finished 07:47 and 08:00. ACCEPTED four-row theorem after field
+  hypotheses. First pair would require transcendence degree one at level five,
+  impossible at level six. The argument bypasses X158 tilt analysis. Await X162
+  composition verdict. All local cases individually accepted.
 - X162 running, review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
   Short proof in proof.md. New axial double-zero criterion in criterion.md, pending review.
-- X163 brief ready on direct tilt poles over generic curvature after X159. Hold in reserve
-  pending X161 and X162. No research launch. X158, X161 and X162 informed at 07:00.
+  User asked about pressure variation. X162/force_free.md says unnecessary, pending review.
+- X163 pilot archived, no research launch needed after X161 acceptance.
 - X164 review lane in response to the user asking whether nonconstant pressure is
   necessary. Astra xhigh, cores 8–11, 2 GB, 2 h, with automatic independent referee.
+  User also asked about (N) dependence, see INBOX and earlier replies.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.

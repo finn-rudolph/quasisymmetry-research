@@ -1,4 +1,4 @@
-Last updated 2026-12-13 07:59 by the orchestrator
+Last updated 2026-12-13 08:02 by the orchestrator
 
 # Round 22: lanes
 
@@ -53,20 +53,16 @@ of the axial Taylor series to have transcendence degree two at every point. [X15
 then forces unbounded tilt at every clock endpoint over generic curvature. The actual
 coverage from the original angular hypotheses is being audited by [X162](../../swarm/X162/BRIEF.md).
 
-[X161](../../swarm/X161/theorem.md) reports a candidate exclusion of the whole remaining
-first-pair case using curvature poles over a generic clock. This needs independent
-review and [X162's audit](../../swarm/X162/proof.md) of the entire implication.
-Keep the alternative direct projection in reserve during review.
+[X161's referee](../../swarm/X161/REVIEW.md) accepted the stronger four-row theorem.
+An active first pair requires transcendence degree one at level five and cannot survive
+level six. This argument bypasses the tilt split. The [X163 pilot](../../swarm/X163/BRIEF_NOTES.md)
+is archived without a research launch. The composition still needs [X162's audit](../../swarm/X162/proof.md).
 
 The user also asked on 13 Dec whether pressure nonconstancy is necessary. [X164](../../swarm/X164/BRIEF.md)
 checks the extension to constant pressure with nonzero curl, including rational plateaus.
 
 ### Alternatives if a gap remains
 
-- **X163 in reserve, never launched.** The [brief](../../swarm/X163/BRIEF.md)
-  tests a tilt pole over generic curvature at clock infinity. The [pilot](../../swarm/X163/brief/pilot.md)
-  regularizes the forced equations. Combine with [X158's bounded case](../../swarm/X158/bounded.md)
-  if X161's curvature projection leaves a gap. X158's repair was accepted at 07:31.
 - **Area preservation.** Can Euclidean flatness and periodicity force $K(|K|^2)=0$ for the normalized
   symmetry generator on a regular tube with the full current profile? Try integrating the remaining
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
@@ -109,6 +105,6 @@ this table: the ID in the first column, the State in the last, starting with END
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | ENDED 07:08, 98,239,942 tokens. ACCEPTED P5 cubic obstruction at q=3, unique nonclosing q=1 cubic case and first-pair bounded tilt exclusion including Z. [Astra xhigh referee](../../swarm/X158/REVIEW.md) 10,586,526 tokens. |
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. ACCEPTED quadratic-first transport impossible on real level-six germs, both denominators. [Astra xhigh referee](../../swarm/X159/REVIEW.md) 13,497,241 tokens. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
-| X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | ENDED 07:47, 36,014,765 tokens. [CLAIM](../../swarm/X161/result.md) curvature projection excludes every dimension-two first-pair germ. Astra xhigh referee running. |
+| X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | ENDED 07:47, 36,014,765 tokens. ACCEPTED four-row theorem with field hypotheses. No real first-pair germ at level six. [Astra xhigh referee](../../swarm/X161/REVIEW.md) 6,735,006 tokens. |
 | X162 | Review lane. Does the case split prove the full angular implication in Question 1? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 06:48, 5 h | RUNNING. [Brief](../../swarm/X162/BRIEF.md) Audit every link from the original hypotheses to global symmetry and isolate outstanding inputs. |
 | X164 | Review lane. Is any pressure variation needed in the angular argument? | repository, Astra xhigh, 8-11, 2 GB, cluster | 2026-12-13 07:59, 2 h | RUNNING. [Brief](../../swarm/X164/BRIEF.md) Check all force-free fields with variable proportionality and closed lines. |

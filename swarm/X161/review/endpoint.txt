@@ -1,0 +1,12 @@
+QC at R=1 -(S - 3)*(12*G**2 + 16*G*S**2 - 40*G*S + 30*G + S**2 - S)/6
+R=1 resultant 32*S*(S - 4)**2*(S - 3)**5*(S - 2)*(S - 1)*(2*S - 3)**2*(5*S - 3)*(4*S**2 - 8*S + 7)/81
+R,g 2/3 -1 gcd S - 3 forcing 308/9
+R,g 7/16 1/32 gcd S - 3 forcing 3848229/8388608
+R=1 forcing 3*G*(G + 1)*(2*G - 1)
+zero spin 1/2 diagonal 2*S/3 - 2 -(2*S - 1)**2/16 forcing 6
+zero spin 1 diagonal 2*S/3 - 2 -S*(S - 1)/4 forcing 2
+undivided zero-spin Q,C -2*z^2*u + 6*z^2 -1/4*z^3*alpha*u - 23/4*z^3*u + 27/2*z^3
+g 1/2 W1 -d0*T*h - 1/4*A - 13/4*T*h C1 -1/2*B - 1/8*h
+g -1 W1 2*d0*T*h + 1/2*A - 16*T*h C1 3/4*d0*h - 1/2*B - 13/2*h
+clock order two 3/5*J*h^2*e31 - 7/5*J*h^2*e13 + 31/30*A^2 + 2/45*A*T*h + 22/15*A*T*I2 - 2/15*h^2*pp2 - 88/15*h^2*c12 - 16/15*h^2*e22 + 8/5*h^2*e04 - 1196/135*h^2 + 22/45*h*I2 - 2/3*I2^2
+PASS

@@ -1,0 +1,18 @@
+longitudinal Q2 48 differences 0
+longitudinal Q3 1319 differences 0
+longitudinal C32 402 differences 0
+longitudinal Q4 17527 differences 0
+longitudinal C42 7693 differences 0
+longitudinal C43 3576 differences 0
+combination Q 48 differences 0
+combination C 269 differences 0
+combination M 881 differences 0
+combination N 2392 differences 0
+norm Q2 48 differences 0
+norm Q3 1273 differences 0
+norm C32 390 differences 0
+norm Q4 17230 differences 0
+norm C42 7644 differences 0
+norm C43 3541 differences 0
+derivations agree
+PASS
