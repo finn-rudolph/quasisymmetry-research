@@ -1,6 +1,6 @@
 # A current-carrying critical cylinder has exact high modes
 
-**CLAIM**, with [exact symbolic checks](checks/cylinder.txt) by [cylinder.py](checks/cylinder.py). The frozen geometry $g=0$, $0<d=o(s)$ and a small nonzero shear is insufficient by itself to give a pointwise gap. Even retaining the spatial variation of a suitably tuned current, there is an exact local linearized solution for arbitrarily high angular mode. The current-gradient condition in the [local rotation proof](short.md) is important.
+**CLAIM**, with [exact symbolic checks](checks/cylinder.txt) by [cylinder.py](checks/cylinder.py). The frozen geometry $g=0$, $0<d=o(s)$ and a small nonzero shear is insufficient by itself to give a pointwise gap. Even retaining the spatial variation of a suitably tuned current, there is an exact local linearized solution for arbitrarily high angular mode. The current-gradient condition in the [local rotation proof](endpoint/theorem.md) is important. See [the toroidal shell extension](turning.md) for finite jets with nonconstant strength and the exact scope at a larger current gradient.
 
 ## An identity with arbitrary pitch
 

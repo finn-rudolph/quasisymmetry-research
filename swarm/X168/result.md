@@ -22,8 +22,9 @@ Read [theorem §§1–2](endpoint/theorem.md), then the following pieces and [th
 ## What the pointwise tests say
 
 * **Exact local example, written derivation CLAIM.** [A current-carrying cylinder](cylinder.md) has an exact linearized solution for every sufficiently large integer $n$, with $g=0$, $d\sim1/(4n^3)$, $s\asymp n^{-1}$ and $|\lambda|\sim1/(2n)$. The strain, divergence, first-order period, current and force equations, including the pressure consequences, coexist at arbitrarily high frequency. Even the pitch variation can be kept in the equations. The axial frequency $n^2$ illustrates the squared shear scale. Thus there is no gap from the small-slope critical geometry alone for this linearized system.
+* **Support jets on regular angular tori, CLAIM.** [The toroidal shell construction](turning.md) matches the cylinder to any prescribed finite order at an isolated support of nonconstant strength. Changing the second derivative of the pitch then realizes even the inequalities (42) and $|\nabla J|/s\to\infty$. The mode still satisfies the linearized strain, angular and force identities and the specific undifferentiated Cartesian pressure rows (4)–(7) at the support. The **first radial derivative of (4) fails** in this version. The algebraic test using just those rows cannot exclude high modes there.
 * **Pointwise obstruction, CLAIM.** [The separate $C^{28}$ proof](rotation.md) uses the spatial derivatives at **one point** of the selected orbit once the fitted period estimates are available. Three transverse degrees give a logarithmic derivative whose closedness forces the stationarity estimates (R5). With $|\nabla J|/s\to\infty$ and the affine current law, the fourth primitive derivatives contradict the leaf Hessian bound. This handles arbitrarily small nonzero shear and requires no annular propagation of a frequency. It is a pointwise spatial test with orbital input. The $C^6$ proof uses a short critical curve instead.
-* The cylinder has $|\nabla J|=O(s)$, constant strength on each cylinder, and no nested toroidal core. It is a family of local linearized examples with varying backgrounds. It gives neither a counterexample to the selected-point argument nor a nonlinear departure. A test that uses more of the leaf geometry is outside its negative conclusion.
+* The exact cylinder has $|\nabla J|=O(s)$ and constant strength on each cylinder. The shells have nonconstant strength and the specified identities only at the test orbits. All backgrounds vary with $n$. Neither example gives a nested toroidal core, an exact nonlinear departure or a counterexample to the selected-point argument.
 
 ## Alternative counts and scope of failures
 
@@ -36,20 +37,21 @@ These are separate internally checked CLAIM variants. They are optional for the 
 
 ## Exact checks and status
 
-All computations below used exact symbolic arithmetic on one workstation process at a time. All returned exit 0. These are internal algebra checks of specified identities, not independent verification of the differential estimates.
+All five scripts used exact symbolic arithmetic on one workstation process at a time. All returned exit 0, with 522 component checks in total. These are internal algebra checks of specified identities. The differential estimates require independent review.
 
 | script | retained output | coverage |
 |---|---|---|
 | [kernel.py](checks/kernel.py) | [79 checks](checks/kernel.txt) | physical cylindrical derivative matrices, pressure, angular recursion, vertical correction |
 | [cubic.py](checks/cubic.py) | [97 checks](checks/cubic.txt) | harmonic and real columns at 3–5, opposite lift, projected symbol variation, wedge and exterior signs |
 | [cylinder.py](checks/cylinder.py) | [20 checks](checks/cylinder.txt) | exact current-carrying linearized branch and critical asymptotics |
+| [turning.py](checks/turning.py) | [68 checks](checks/turning.txt) | perturbed pitch, pressure residuals and shell equation |
 | [symbols.py](checks/symbols.py) | [258 checks](checks/symbols.txt) | wider-degree projectors, highest mixed columns, frame and trace identities |
 
 Run from the repository root.
 
 ~~~bash
 export PYTHONPATH=.venv/lib/python3.12/site-packages SW_MEM_GB=2 SW_TIMEOUT=120
-for check_name in kernel cubic symbols
+for check_name in kernel cubic symbols turning
 do
     swarm/sw run X168 "swarm/X168/checks/$check_name.py" > "swarm/X168/checks/$check_name.txt" 2>&1 || exit 3
 done

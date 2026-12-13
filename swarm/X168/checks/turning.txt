@@ -1,0 +1,5 @@
+ok  pairings, divergence, first pressure derivative and transport defects
+radial derivative of (4): -2*I*epsilon*(m**3 - 2*m + n)
+ok  both pressure cancellations with nonzero differentiated trace
+ok  analytic shell equation and current
+PASS 68 symbolic component checks
