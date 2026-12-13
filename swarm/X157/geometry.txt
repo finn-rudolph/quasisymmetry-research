@@ -1,0 +1,4 @@
+L2 source, norm, volume, radial pair and free curl through R2 verified [0, 14]
+L source, norm, volume, radial pair and free curl through R4 verified [0, 10, 223, 2642]
+V source, norm, volume, radial pair and free curl through R4 verified [0, 32, 1195, 17238]
+FIXED DISK CHECK PASS

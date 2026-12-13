@@ -1,0 +1,9 @@
+L radius 1 sign 1 H = -232/5*x^5 + 9*x^4 + 8*x^3*y^2 - 2*x^3 - 6*x^2*y^2 + 1/2*x^2 + 8*x*y^4 + y^4
+  All displacements, terminal conditions and curl rows through R4 match.
+L radius 2 sign -1 H = 464/5*x^5 - 18*x^4 - x^3*y^2 + 4*x^3 + 3/4*x^2*y^2 - x^2 - 1/16*x*y^4 - 1/128*y^4
+  All displacements, terminal conditions and curl rows through R4 match.
+V radius 1 sign 1 H = -96*x^5 + 16*x^4 + 256*x^3*y^2 - 96*x^2*y^2 - 95*x*y^4 + 31/2*y^4 + 1/2*y^2
+  All displacements, terminal conditions and curl rows through R4 match.
+V radius 2 sign -1 H = 192*x^5 - 32*x^4 - 32*x^3*y^2 + 12*x^2*y^2 + 95/128*x*y^4 - 31/256*y^4 - 1/16*y^2
+  All displacements, terminal conditions and curl rows through R4 match.
+S6 CONTROLS PASS

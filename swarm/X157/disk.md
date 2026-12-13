@@ -112,6 +112,66 @@ included when taking one derivative to degree $m$. At every step it
 checks the radial pairing, norm, area and solved curl coefficient.
 In the code `L` denotes the binormal kernel and `V` the transverse kernel.
 
+### Check in a fixed disk coordinate
+
+[geometry.py](geometry.py) checks both sets of output polynomials
+in a different representation, including the extra $j$ term in
+the recentered calculation of [constant.md](constant.md). It
+pulls the candidate displacements back to $z=y+s x$ and converts
+them to the orthonormal frame $(\mathbf T,N,\mathbf L)$ with
+actual $k,1/k$. Write $\mathcal X$ for the embedding there. It
+uses the Frenet derivative at fixed $x,y$, the original S6 tilt
+equation and
+$$
+ W=q\mathcal X_l-H_y\mathcal X_x+H_x\mathcal X_y .
+$$
+It verifies the two source equations by multiplication, then
+$F|W|^2=F\det(\mathcal X_l,\mathcal X_x,\mathcal X_y)=1$ and
+$W\cdot(x\mathcal X_x+y\mathcal X_y)=0$. Finally for
+$R=\sum R_m(x,y+sx)$ the direct check is
+$$
+ F^2(W_x\cdot\mathcal X_y-W_y\cdot\mathcal X_x-R)
+ -F(2+x\partial_x+y\partial_y)\Lambda+2x(1+x)\Lambda=0 .
+$$
+At truncation degree $n=4$ (two with the extra cubic) the source,
+norm and radial tests use all degrees through $n$, the determinant
+and curl through $n-1$. The potential is kept through $n+1$.
+Only the terminal solves are imposed, so the equality checks the
+entire residuals on free jets, with no lower-row identities used.
+This is an internal check using the same candidates for the solves.
+See [geometry.txt](geometry.txt).
+
+### Physical controls
+
+[controls.py](controls.py) starts instead with the two cylindrical
+solutions of [S6](../../rounds/R22/strategy/strategy.tex#L972).
+For each unit circle it checks the Grad–Shafranov equation through
+degree four and then solves successively for $R=R(x,Z)$ by
+$$
+ (1+x)^2R^2=1+\Psi_R^2+\Psi_Z^2 ,
+ \qquad y(x,Z)=-\int_0^Z(1+x)^2R R_x\,dZ .
+$$
+Here $Z$ denotes physical height. The sign in the area integral
+comes from the order $R,\phi,Z$ of the cylindrical volume form.
+On inverting for $Z=Z(x,y)$ the radial gauge is $l=\phi+f$ where
+$$
+ R\,\mathcal E f=\Psi_Z\mathcal E R-\Psi_R\mathcal E Z,\qquad
+ \mathcal E=x\partial_x+y\partial_y,\qquad f(0)=0 .
+$$
+This follows from the covector
+$d\phi+(\Psi_Z\,dR-\Psi_R\,dZ)/R$.
+Thus in the frame at $l$ the actual displacements are
+$(1-R\cos f,Z,-R\sin f)$, with $s=0$. The test retains degree six
+in the potential for the second derivatives, five for the disk
+potential and four for displacements. It repeats the comparison
+after reflection in $Z$ and dilation by two, using the transformations
+above and the new frame scale. For both orientations the displacements
+match through degree four, all $R_m$ vanish to that order and the
+binormal derivative conditions hold with zero constants by
+$Z(x,0)=0$. See [controls.txt](controls.txt). These are exact
+examples checking conventions. The general argument uses the free
+identities.
+
 ## Transverse kernel and the comparison with X151
 
 Normalize $b=1$. Then $DX=X^2+2T/K-K^{-2}$, and $G=p^2+T^2$.
@@ -177,8 +237,10 @@ Reproduce from the repository root with
 
 ~~~sh
 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/disk.py
+SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/geometry.py
+SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/controls.py
 SW_MEM_GB=2 SW_THREADS=1 swarm/sw run X157 swarm/X157/vcheck.py
 ~~~
 
-See [disk.txt](disk.txt) and [vcheck.txt](vcheck.txt). Both checks
+See also [disk.txt](disk.txt) and [vcheck.txt](vcheck.txt). All checks
 use rational arithmetic. The symbolic comparison is internal.

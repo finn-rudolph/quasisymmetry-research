@@ -22,9 +22,8 @@ $$
 For the normalized $i$th arclength jets $z^{1+i}D^if$, iterate
 $V(i+1-\Delta)$ starting at $\mathsf X+V$ for $p$, $U$ for $T$.
 Use $z^{4,5,5,7}$ on $Q,C,M,N$ respectively. All powers are nonnegative.
-The first three equations (Riccati, $Q,C$) at an exponent $r$ have
-the following coefficient matrix for the three unknown jets in the
-indicated order:
+At exponent $r$ the coefficient matrix for $\mathsf X,V,U$ in
+the Riccati, $Q,C$ equations is
 $$
  \begin{pmatrix}
  1-r&0&0\\

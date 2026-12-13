@@ -1,4 +1,4 @@
-STATUS 06:15 | now: second geometry check | since last: binormal surface audit passed, strengthened parameter and support checks, full CLAIM stands | next: raw disk identities and final evidence index
+STATUS 06:26 | now: done, CLAIM rank one forces a circular axis including flat residual | since last: fixed-frame and physical control checks passed, all 18 transcripts reproduced | next: independent review of result.md
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -242,3 +242,28 @@ geometric check of disk.py including the fixed area coordinate
 and unit Frenet frame, to catch any moving-basis or gauge errors
 common to both branches. Then package the reproduction and write
 result.md. Time left 2h58.
+
+## 06:26 EST · End
+
+Inbox read through 04:50. **CLAIM rank one forces a circular axis.**
+Start with [result.md](result.md) for the complete proof map,
+assumptions and limits, then [disk.md](disk.md) for the shared
+coordinates. I included the new [geometry.py](geometry.py) check
+of every free residual through degree four at fixed disk coordinates
+and the general cubic at degree two. It uses the unit Frenet frame
+and the original tilt equation, with source equations checked by
+multiplication. This still uses disk.py's candidate displacements.
+[controls.py](controls.py) instead constructs the two physical
+S6 solutions, including the angular gauge, and their reflected
+dilates. All displacements and residuals agree through degree four.
+
+The final [replay](recheck.txt) of [check_all.sh](check_all.sh)
+returned zero and matched all 18 transcripts byte for byte. All
+checks are exact and internal. The new three-branch proof still needs
+independent review. The initial plan to use only finite transverse
+jets worked on two branches. In the constant-energy binormal case
+[the slice estimate](constant.md) is essential to the present proof.
+I would start a review with its centered scalar equation (8), then
+check the transfer from X153 and the large-angle expansions at free
+$L$ in the nonzero mixed cubic case. No outstanding runs, requests
+or further scope here.

@@ -220,8 +220,8 @@ $$
 Put $\mathcal D=4(L+16)(F\partial_x+e\partial_z+L'\partial_L)$.
 Eliminate $e$ via $N$ in $\mathcal DN,\mathcal D^2N$ **after**
 differentiation. They are binary forms of degrees three and four
-in $x,z$ with nonzero resultant over $\mathbb Q(L)$: the script
-checks nonzero resultant at $L=1$ with no simultaneous root at
+in $x,z$ with nonzero resultant over $\mathbb Q(L)$, as certified
+by the nonzero resultant at $L=1$ with no simultaneous root at
 infinity. This is a test of a rational identity in a transcendental
 variable. Hence $x=z=0$, impossible in $N$ with $e\ne0$.
 
@@ -239,8 +239,8 @@ $$
 $$
 Insert $y=i x\sqrt{1-q}$. The rows are regular series in
 $(h,\rho,q,Z)$ with polynomial coefficients in $U,b$ over the
-field of $L$ and the profile constants, with just the following
-exception in row three:
+field of $L$ and the profile constants. The only exceptional
+term occurs in row three and equals
 $$
                 73728 i v^2 G h Z^4/(L^3 e^5).               \tag{7}
 $$
@@ -285,8 +285,8 @@ $\theta,\xi,a$ over the power series ring in $\rho$.
 The pure coefficients in $\theta,\xi$ are those in the mass
 calculation (rescaled as above), since no $G$ remains in those
 coefficients. The linear column in $a$ is supported just in row
-three, with nonzero residue from (7): the pure $h$ terms in rows
-two and four vanish for all fixed $G$ by the same calculation.
+three, with nonzero residue from (7), since the pure $h$ terms in
+rows two and four vanish for all fixed $G$ by the same calculation.
 Thus at $\sigma=-1$ the linear matrix is invertible. At $\sigma=1$
 we have $a=O(\max(|\theta|,|\xi|)^2)$, then
 $\theta/\xi\to4$ or $27/5$, then $a=o(\xi^2)$, by the same two
@@ -420,7 +420,7 @@ $$
 This applies to the fourth row unconditionally, and to the third
 when $m$ is bounded. For the latter (7) divided by $h^2$ is
 $O(Gh^3)=o(1)$. The other terms follow from `root1` and the support
-argument: the constant and linear terms in $h,mh,q$ vanish,
+argument. After the constant and linear terms in $h,mh,q$ vanish,
 the degree-two terms at $q=0$ give $(U_*,V_*)$ after division,
 and with $q$ present the new leading term is $q m h$. The pure
 $q^j,h q^j$ terms vanish as explained above.

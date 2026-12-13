@@ -131,8 +131,9 @@ $$
       =\nu^2\{4E\nu^2-\nu+2(1+v\nu+c\nu^2)-1\}.
 $$
 This polynomial identity fails at zero. If $p_3=0$ and $p_2\ne0$,
-$m$ must be constant, impossible since $m'=1+v\nu+c\nu^2$;
-otherwise $p_1$ must vanish. These contradictions exclude the arc.
+$m$ must be constant, impossible since $m'=1+v\nu+c\nu^2$.
+For $p_3=p_2=0$ the equation $\Phi=0$ also forces $p_1=0$.
+These contradictions exclude the arc.
 If there is no mixed arc then on any interval where $x\ne0$ we have
 $y=0$, $S=0$, $m'=1$ and $(\nu')^2=4E\nu^2-\nu$. The very same
 argument for $\Phi=0$ works with $v=c=0$.
@@ -160,9 +161,9 @@ $$
                      k(\tau-2A_*)\mathbf L
 $$
 is constant. Also $(k\mathbf L+2A_*\mathbf T)'=-\mathbf f\times
-\mathbf T$. Thus there is a Euclidean Killing field $R$ with
-$R(\gamma)=k\mathbf L+2A_*\mathbf T$: use linear part
-$-\mathbf f\times$ and match the value at one point.
+\mathbf T$. Choose the Euclidean Killing field $R$ with linear
+part $-\mathbf f\times$ by matching $R(\gamma)=k\mathbf L+2A_*\mathbf T$
+at one point. The equality then holds along the entire curve.
 Writing $\mathcal R_t$ for its flow,
 $$
               X^0(l,t)=\mathcal R_t\gamma(l-2A_*t)             \tag{5}
@@ -188,13 +189,13 @@ In error bounds $O(\delta_i)$ the bound holds also after any fixed
 finite number of $l$ derivatives, with constants depending on that
 number. No bounds on $t$ derivatives of these errors are inferred.
 
-Use a smooth angular gauge with averaged disk covector
-$\bar\beta_y=0$ along $x=0$, obtainable by integrating a primitive
-of $\bar\beta_y/a$ there. The actual covector has the form
+Use the original radial angular gauge on the averaged covector,
+so $\bar\beta_y=\Lambda x=0$ along $x=0$.
+The actual covector has the form
 $$
  B^\flat=a\,dl+\bar\beta+\rho\,dH,\qquad
  Y=q\partial_l-H_y\partial_x+H_x\partial_y,\qquad
- \partial_l\text{ average of }\rho=0,\qquad Y\rho=0 .
+ \oint \rho\,dl=0,\qquad Y\rho=0 .
 $$
 The scalar $\rho$ is **smooth** here. In fact
 $\beta-\bar\beta$ annihilates $(-H_y,H_x)$, and its $dx$ coefficient
@@ -214,6 +215,10 @@ $q\rho_l=H_y\rho_x-H_x\rho_y$. Bounded smooth derivatives and
 zero mean give the first estimate. Differentiate first in $y$ and
 apply the same reasoning. In the $x$ derivative the only large Hessian
 entry $H_{xx}$ multiplies $\rho_y$, already bounded by $O(\delta_1)$.
+In these estimates integration in $l$ is over the common action
+period, so the two disk derivatives of the mean also vanish. For
+each positive number of $l$ derivatives use the same equations
+differentiated in $l$, as $q$ and $H$ are independent of $l$.
 This proves (6). In particular the disk derivatives through order
 two of $\rho\,dH$ are $O(\delta_1)$, using mere smooth boundedness for
 the second derivatives of $\rho$.
