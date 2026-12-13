@@ -5,7 +5,7 @@ from collections import defaultdict
 
 
 class Pull:
-    def __init__(self,rg):
+    def __init__(self,rg,first=False):
         self.names=names=['t','v','m','W','g','I','D','F','A','B','C','H','pp0']+rg.names[rg.idx['b20']:]
         self.idx={s:i for i,s in enumerate(names)}
         self.R=self.ctx=R=fmpq_mpoly_ctx.get(names)
@@ -16,7 +16,7 @@ class Pull:
         q=self.q=t*(1-t)+m
         L=self.L=t*(t-v)-v*m
         a2=self.a2=m**2*v*(v-1)
-        D=(2*a+1)*(1-v)-(9*a+1)/2
+        D=g['D'] if first else (2*a+1)*(1-v)-(9*a+1)/2
         pp=-(12*(2*a-1)*(a+1)*(1-v)+(45*a+9)*D+106*a*a-34*a+4-36*(a+1)*W)/18
         b02=(D-pp)/2
         C=(58*a*a+8*a+1)/6
@@ -36,6 +36,10 @@ class Pull:
             P=self.jet(P,1+i,(1+i)%2)
             Z=self.jet(Z,1+i,i%2)
         for s in 'a b a3 b3 c3 d3 b11 c21 c03'.split():env[s]=(self.z,0,0,0,0)
+        if first:
+            H=(2*a+1)*2*(1-v)-2*D-9*a-1
+            env['b']=(-8*a*H*(t-self.one/2),0,0,-1,0)
+            env['a']=(8*a*H,0,0,-1,1)
         e=g['D'];pp=g['pp0']
         for s,y in dict(pp=pp,b02=(e-pp)/2,b20=(e-pp)/2+3*a+self.one/2,c30=g['c12']+g['C']).items():
             env[s]=(y,0,0,0,0)
@@ -87,9 +91,9 @@ class Pull:
         return out
 
 
-def rows():
+def rows(first=False):
     r,F=raw(3)
-    a=Pull(r)
+    a=Pull(r,first)
     out={}
     for k in ('Q2','C32','Q3'):
         d=a.pull(F[k])
@@ -123,12 +127,12 @@ def solve(a,f,eqn,var):
     return out
 
 
-def go():
+def go(first=False):
     from qslib import singular as sg
-    a,f=rows()
+    a,f=rows(first)
     f=solve(a,f,('C32',5),'c12')
     f=solve(a,f,('C32',4),'I')
-    names=['W','m','v','g']
+    names=['W','m','v','g']+(['D'] if first else [])
     for p in f.values():
         assert all(t in names or e<=0 for t,e in zip(a.names,p.degrees()))
     print('input',[(k,len(v)) for k,v in f.items()])
@@ -148,9 +152,9 @@ def go():
 
 if __name__=='__main__':
     try:
-        go()
+        import sys
+        go('--first' in sys.argv)
     except Exception:
         import traceback
         traceback.print_exc()
         raise SystemExit(3)
-

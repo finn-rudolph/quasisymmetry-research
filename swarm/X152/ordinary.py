@@ -7,7 +7,7 @@ from modes import more
 
 
 class Lift(Meridian):
-    def __init__(self,case,depth,data,first=False):
+    def __init__(self,case,depth,data,first=False,free_c30=False):
         super().__init__('S E X V U z A t W N H L0 B B2 G C Z V2 V3 V4 U2 U3 U4 X1 c d a b a3 b3 c3 d3')
         self.depth=depth
         self.case=case
@@ -26,6 +26,7 @@ class Lift(Meridian):
                          I2=g['W']*self.h)
         self.alpha=(-E-self.one/2)/3
         self.params['c30']=g['c12']+(58*self.alpha**2+8*self.alpha+1)/6
+        if free_c30:self.params.pop("c30")
         if first:
             self.params.pop('b11')
             self.params['c21']=-(12*E-self.d0+2)*g['b11']/4
@@ -120,5 +121,6 @@ class Lift(Meridian):
                 eq={z:self.sub(f,**{s:v}) for z,f in eq.items()}
                 assert not eq[k]
         return eq
+
 
 
