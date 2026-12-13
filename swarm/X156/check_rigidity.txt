@@ -1,0 +1,15 @@
+OK energy, S, a, G from the frame
+OK (3) and (4) with arbitrary means
+OK chart speeds and cubic translation
+OK chart (7)-(8) with free h jets
+OK all coefficients of (17)
+OK complete leading edge (6), n=3
+OK complete leading edge (6), n=2
+OK complete leading edge (6), n=1
+OK affine derivative (12)
+OK square-root equations (13)
+OK Euler operator and cancellation in (15)
+OK finite-time w zero with j>2, sign I
+OK finite-time w zero with j>2, sign -I
+OK higher pole coefficients (16)-(17)
+PASS rigidity algebra

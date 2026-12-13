@@ -1,0 +1,10 @@
+OK flatness applied to T
+OK Hessian and divergence
+OK Cartesian trace (3)
+OK metric connection
+OK commutators
+OK V derivative, keeping E' and Vlambda
+OK W derivative, keeping E' and E''
+OK physical normal traces (7)
+OK signed rotational control in every constant shear gauge
+PASS geometry

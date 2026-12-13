@@ -55,8 +55,12 @@ to differentiate the trace. It also fixes the orientations in
 Equilibrium gives
 $\nabla_T T=kN=\nabla f-\xi T+\nabla p/|B|^2$,
 $\operatorname{div}T=-\xi$, $T\cdot\operatorname{curl}T=\lambda$.
-Hessian symmetry in the $TN,TL$ entries gives the first row of the
-transverse derivative of $T$ modulo $O_2$. Trace and curl give the second.
+For $D=N,L$ we have
+$\nabla^2 f(D,T)=D\xi-\langle\nabla f,\nabla_D T\rangle
+=-k\langle N,\nabla_D T\rangle+O_2$.
+The reversed $TN,TL$ entries are $kx,k\tau$ modulo $O_2$ by the
+acceleration formula. This gives the first row of the transverse
+derivative of $T$. Trace and curl give the second.
 With rows and columns in $N,L$ order the matrix is
 
 $$
@@ -104,12 +108,16 @@ $$
                    4TE=V\lambda+\Delta\xi+O_2 .           \tag{3}
 $$
 
-On the core $\lambda$ is constant. Since $T(V\lambda)=O_2$ and
+On the core $\lambda$ is constant. Since
+$T(V\lambda)=[T,V]\lambda+V(T\lambda)=O_2$ and
 $\Delta\xi=O_1$, periodicity in (3) gives $V\lambda=0$ and $E'=0$
 there. The brackets above now make
 $\gamma=W\lambda$, $V^2\lambda$ and $ZV\lambda$ constant there.
-For instance $[T,Z](V\lambda)=-T(V\lambda)$ on the core, while
-$Z(T(V\lambda))=O_1$. Applying $V,Z$ to (3) **before** restricting
+In fact $T(W\lambda)=-T\lambda+2\nu y V\lambda+W(T\lambda)=0$
+on the core. Commuting $T$ past $V$ or $Z$ acting on $V\lambda$
+gives zero there, since $[T,Z](V\lambda)=-T(V\lambda)$ on the core
+and $V(T(V\lambda)),Z(T(V\lambda))=O_1$.
+Applying $V,Z$ to (3) **before** restricting
 to the core yields
 
 $$
@@ -167,7 +175,8 @@ Write the actual homogeneous degree-four term of $\Psi-\Psi_0$ as
 $Q=a_4u^4+4b_4u^3v+6c_4u^2v^2+4d_4uv^3+e_4v^4$.
 The coefficients are constant since $B\Psi=0$ and the lower terms
 vanish. In particular this includes $Q=0$ at a higher-order or flat
-core. The identity $Kf=0$ gives $A\xi=-(T\times\nabla f)\Psi$, so
+core. Since $|B|^2 K=A B+\nabla\Psi\times B$, the identity $Kf=0$
+gives $A\xi=-(T\times\nabla f)\Psi$, so
 $\xi_3=-\partial_v Q/A_0$. In transverse degree one of $\Delta\xi$
 only the normal second derivatives of $\xi_3$ contribute. At the
 core $V,Z$ act on linear forms by $\partial_v,\partial_u$. Hence
@@ -198,11 +207,27 @@ $$
 $$
 
 Periodicity makes the two constants the respective arclength means
-of the terms preceding them. They may be nonzero. For example
-[X154 (87)](../X154/finite_control.md) at exponent two has a unit
-circle with $w=A_0=1$, $m=0$ and $Q=(u^2+v^2)^2$.
-There $\operatorname{curl}B=16v_{\rm control}K$ with
-$v_{\rm control}=u^2+v^2+O_3$ in the normal coordinates.
-Thus $V^2\lambda=32$ and $\alpha=4$, exactly the unsubtracted
-term in the first row. The proof in [rigidity.md](rigidity.md)
+of the terms preceding them. The proof in [rigidity.md](rigidity.md)
 allows arbitrary real $\alpha,\beta,\lambda,C$.
+
+## Rotational controls for both signs
+
+In [X154 (87)](../X154/finite_control.md) take exponent two, the
+unit core, $K=\partial_\phi$, $A=1$, $v_*=a_1^2+b_1^2+O_3$,
+$p=p_0-(32/3)v_*^3$ and $\Psi=\epsilon v_*^2$ for $\epsilon=\pm1$.
+Here $p_0$ denotes the axial pressure only. Choosing the minus sign
+reverses the poloidal field and the purely azimuthal current, keeping
+the force, strength and rotational symmetry unchanged. The same
+rotational Boozer condition holds. Now $w=A_0=1$, $m$ is an
+arbitrary constant and
+
+$$
+ Q=\epsilon\{u^2+(v-mu)^2\}^2,\quad
+ \operatorname{curl}B=16\epsilon v_* K,\quad
+ \lambda=16\epsilon (a_1^2+b_1^2)+O_3 .
+$$
+
+Thus $V^2\lambda=32\epsilon$, $ZV\lambda=-32m\epsilon$ and
+$(\alpha,\beta)=(4\epsilon,-4m\epsilon)$. These cancel exactly the
+two trace terms in (8). Even both subtractions at once can be nonzero.
+[The check](check_geometry.py) uses the cylindrical curl for these jets.
