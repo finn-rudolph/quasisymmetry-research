@@ -47,7 +47,7 @@ $$
  d\psi&=4(p_e V'-\alpha U')+\theta\psi+\widetilde\theta\bar\psi+R_2 .
  \end{split}                                                   \tag{G4}
 $$
-Use tildes to distinguish coefficients of the opposite sign, without assuming they are conjugates of the untilded ones. The following assertions are part of (G4):
+Use tildes to distinguish coefficients of the opposite sign, without assuming they are conjugates of the untilded ones. The multipliers in (G4) satisfy
 $$
  \begin{split}
    &A_0\to-1/8,\qquad B_0\to1/2,\qquad \widetilde B_1=o(1),\\
@@ -56,7 +56,7 @@ $$
                             |\widetilde\theta|\le Cs .       \tag{G5}
  \end{split}
 $$
-The $R_i$ are smooth linear rows on the following inputs:
+Each error is a smooth linear row with specified inputs.
 
 * $R_0$ on $\mathcal Y_2,E_3,W_3$, with coefficients on $E_3,W_3$ of size $O(s)$,
 * $R_1$ on $\mathcal Y_2,E_3,W_3,k^2 E_4$,
@@ -73,7 +73,7 @@ $$
        U_3\equiv b\lambda\psi+\widetilde b\,\bar\psi
                                      +O(s)(E_3,W_3) .
 $$
-Here and below $O(s)$ in a row denotes smooth coefficients with that bound. The opposite coefficient $\widetilde b$ is a sum of products of **two** shear factors times smooth coefficients: the opposite pure $V_3$ was killed, so the off-diagonal entry uses a lift before solving for $U_3,\bar U_3$. Consequently, on a negative-sign input $\bar\psi$ the degree-three data up to terms with two shear factors are a pure negative pair $(1,-i)\bar\zeta^3$ for $v,w$ and pure negative powers with factor $\bar\lambda$ for $u,z$. The other sign follows by conjugation. On a real input use
+Here and below $O(s)$ in a row denotes smooth coefficients with that bound. The opposite coefficient $\widetilde b$ is a sum of products of **two** shear factors times smooth coefficients. Indeed the projector kills the opposite pure $V_3$, so the off-diagonal entry uses a lift before solving for $U_3,\bar U_3$. Consequently, on a negative-sign input $\bar\psi$ the degree-three data up to terms with two shear factors are a pure negative pair $(1,-i)\bar\zeta^3$ for $v,w$ and pure negative powers with factor $\bar\lambda$ for $u,z$. The other sign follows by conjugation. On a real input use
 $$
  u_3=0,\quad z_3=E_3\xi^3,\quad
  v_3=-k E_3\xi^3,\quad w_3=W_3\xi^3+3k E_3\xi^2\eta
@@ -82,15 +82,15 @@ up to $O(s)$ coefficients on the same inputs. In these formulae the omitted term
 
 ### One higher degree
 
-We record the projection rules for the solve at four. These follow by the elementary polynomial lifts of [amplitude.md](../amplitude.md#three-types-and-one-functional). A negative term of width at most $b$ in degree $j$ is divisible by $\bar\zeta^{j-b}$. Constant derivatives do not increase width, a linear multiplier adds at most one, and a particular inverse of $\Delta=4\partial_\zeta\partial_{\bar\zeta}$ adds one. Inverting $\partial_\eta$ adds no width in this type. These statements follow by integrating monomials in $\zeta,\bar\zeta$ and by finite integration by parts for $\partial_\eta$. Free powers can always be added separately.
+We record the projection rules for the solve at four. A negative term of width at most $b$ in degree $j$ is divisible by $\bar\zeta^{j-b}$. Constant derivatives do not increase width, a linear multiplier adds at most one, and a particular inverse of $\Delta=4\partial_\zeta\partial_{\bar\zeta}$ adds one. Inverting $\partial_\eta$ adds no width in this type. These statements follow by integrating monomials in $\zeta,\bar\zeta$ and by finite integration by parts for $\partial_\eta$. Free powers can always be added separately.
 
 In reducing longitudinal slots near the plane, the projected transverse fields are $X-\frac{X\cdot T_0}{B\cdot T_0}D$, $Y-\frac{Y\cdot T_0}{B\cdot T_0}D$, with $T_0$ the central normal to the plane. They are orthonormal through first order in its coordinates. Indeed the subtracted longitudinal component vanishes at the center, as does the tangential projection of $B$. Thus the principal symbol of $X^2+Y^2$ on a single input has zero linear variation. There can be extra second-order terms on $u$ when acting on $v,w$ since only their transports introduce derivatives, and these derivatives are on $u$. Two $D$ slots lower the order. We eliminate by (49) before taking the plane jets.
 
-For the contributions of $\bar\psi$ alone to the particular degree-four solution we use just these facts:
+We track the contribution of $\bar\psi$ through the three particular solves at degree four.
 
 1. The entire particular $u_4$ carries a shear factor. In (79) the first-order braces on the pure pair give $\bar\lambda$, and the other first-order inputs $u_3,z_3$ already carry shear. The linear variation of the principal Laplacian on $u$ vanishes.
 2. In $z_4$ the terms without a shear factor can be taken pure negative. Indeed the linear variation of the principal first divergence acts only on $u_3,z_3$, and its zero-order row on a pure pair gives a pure power before inverting $\partial_\eta$.
-3. In $v_4$ the terms without a shear factor have width at most one. The second trace in (51) solves for $\Delta(c v+A_1 u+c k z)$. The degree-four $z$ enters $v_4$ as $-k z_4$, while the known $u_4$ has the factor already. For the variation of the principal coefficients on $v_3$ use the projected-frame property: a scalar times $\Delta v_3$ on the pure pair is zero. The remaining first-order inputs from $v_3,w_3$ are pure negative and gain at most one width from the inverse Laplacian. The divergence then gives the same width bound in $w_4$ for the terms without shear. The terms with shear need only bounded smooth coefficients.
+3. In $v_4$ the terms without a shear factor have width at most one. The second trace in (51) solves for $\Delta(c v+A_1 u+c k z)$. The degree-four $z$ enters $v_4$ as $-k z_4$, while the known $u_4$ has the factor already. For the variation of the principal coefficients on $v_3$ the projected-frame property leaves only a scalar times $\Delta v_3$, which vanishes on the pure pair. The remaining first-order inputs from $v_3,w_3$ are pure negative and gain at most one width from the inverse Laplacian. The divergence then gives the same width bound in $w_4$ for the terms without shear. The terms with shear need only bounded smooth coefficients.
 
 These particular solutions are linear choices made separately on each input. Residuals from expanding the lower-degree coefficients are linear in $\mathcal Y_2$. No uniqueness of a splitting between real and complex polynomial types is assumed.
 
@@ -98,7 +98,7 @@ These particular solutions are linear choices made separately on each input. Res
 
 Take $\partial_\zeta$ on the linear output at index three. The leading coefficient on $U'$ is $4c\cdot4\cdot3\cdot2\,\lambda$ with the negative free power killed. The coefficient on the degree-three positive pair tends to $2\cdot3\cdot2$ by (54). This proves the first limit in (G5).
 
-On the negative input the constant order-two coefficients kill pure negative outputs after projection. The particular $u_4$ has a shear factor and is acted on by $4c X S$ with $S=(\nabla B)_{\perp\perp}:\partial^2=O(s)\partial^2$. In the first variation of this third-order principal symbol on the pure negative $u_3$, only the $\zeta$ coefficient of the linear variation survives. At the covector $(1,-i)$ the symbol through first order is $4c\bar\lambda$ times a smooth scalar equal to one at the center: the two projected derivative fields on that covector are a common scalar times $(1,-i)$ to this accuracy. Thus the variation costs $O(|e\lambda|+s)$ since $\partial_\zeta\bar\lambda=\overline{e\lambda}/2$. It acts on an input with a shear factor. All corrections with two shear factors have the asserted form as well. This proves the decomposition and bound of $\widetilde A_0$ in (G5).
+On the negative input the constant order-two coefficients kill pure negative outputs after projection. The particular $u_4$ has a shear factor and is acted on by $4c X S$ with $S=(\nabla B)_{\perp\perp}:\partial^2=O(s)\partial^2$. In the first variation of this third-order principal symbol on the pure negative $u_3$, only the $\zeta$ coefficient of the linear variation survives. At the covector $(1,-i)$ the symbol through first order is $4c\bar\lambda$ times a smooth scalar equal to one at the center, since the two projected derivative fields on that covector are a common scalar times $(1,-i)$ to this accuracy. Thus the variation costs $O(|e\lambda|+s)$ since $\partial_\zeta\bar\lambda=\overline{e\lambda}/2$. It acts on an input with a shear factor. All corrections with two shear factors have the asserted form as well. This proves the decomposition and bound of $\widetilde A_0$ in (G5).
 
 For the real inputs the particular $u_4$ has multiplier $O(s)$ from $S$. The linear variation of the third-order term uses $u_3$, already $O(s)$ on these inputs. In the order-two row only the $X^2 z$ and $X^2 w$ coefficients require attention. **Both are $O(s)$ at critical points.** One way to check is to take $D$ of the exact (52) equation before prolongation, as in (53).
 
@@ -112,7 +112,7 @@ This gives exactly the stated form of $R_0$, including for a nonzero quartic of 
 
 Apply $\partial_\zeta\partial_\eta$ on the quadratic output, normalized on $\zeta^2$. This kills pure negative and pure real powers. On the free real columns (58) only the multiple of $k^2 E_4$ can remain. If the free constant for $z_4$ differs from the trace by a lower row, include $k^2$ times that row in the coefficients on degree three and below. The free positive columns on $V',U'$ have multipliers $-4c\cdot4\cdot3\,\lambda$ and one tending to $2\cdot4\cdot3$. The lift from $U'$ has factor $\lambda U'$ and can be included in its coefficient. The negative free lift from $\bar U'$ has the factor $\bar\lambda\bar U'$. In order to survive the projector both derivatives in the principal operator must avoid its single positive factor. Its pair is then acted on as a pure negative pair, with a second factor $\bar\lambda$ by (52). Substitute the conjugate of the first equation in (G4).
 
-The residual on $\bar\psi$ tends to zero. Indeed in the degree-four particular solutions the $u$ terms have a shear factor, the $z$ terms contribute at the limit only pure negative powers, and the order-two coefficients on $v,w$ vanish at the core ($Q_N,Q_L$ and the transverse block in (52)). The linear variation of the principal symbol on the pure negative degree-three pair at the core also vanishes: at the negative covector it is the variation of $-4c\bar\lambda$ times a projected-frame scalar, and $\nabla\lambda=0$ on the core by vacuum agreement through two. The first-order terms at degree three give just pure negative powers in the limit. This proves the second row of (G4).
+The residual on $\bar\psi$ tends to zero. Indeed in the degree-four particular solutions the $u$ terms have a shear factor, the $z$ terms contribute at the limit only pure negative powers, and the order-two coefficients on $v,w$ vanish at the core ($Q_N,Q_L$ and the transverse block in (52)). The linear variation of the principal symbol on the pure negative degree-three pair at the core also vanishes. Evaluating at the negative covector gives the variation of $-4c\bar\lambda$ times a projected-frame scalar, and $\nabla\lambda=0$ on the core by vacuum agreement through two. The first-order terms at degree three give just pure negative powers in the limit. This proves the second row of (G4).
 
 ### Differentiation of the cubic
 

@@ -2,7 +2,7 @@
 
 **CLAIM, internally checked.** This is a replacement for the limiting strain calculation at a zero-Hessian core. It uses two bounded variation jets and the third jet of the scalar $u$. It allows the first descent to start at order three. The extra pressure row kills the radial value and its vertical derivative kills the vertical value. The quartic correction in the latter test is purely imaginary after normalizing the vertical value.
 
-Throughout the endpoint proof unlettered equation numbers refer to X154. Use [the notation of the fitted orbit](../orbit.md#notation-and-inputs), [the Cartesian identities (2)–(7)](../../X154/continuation.md#1-the-two-variations), [the transverse system (48)–(59)](../../X154/flat_frame.md), and the finite core input of [the theorem](theorem.md). Write $M_j=\|\mathcal Y_j\|_2$ with normalized measure in $K$ time, $s=|\nabla\Psi|+|\nabla^2\Psi|$, $d=|\nabla\Psi|$, and $W=K-R_*$ for the fitted rotation held fixed in spatial derivatives. The frame of the fit is used in every cylindrical calculation.
+Throughout the endpoint proof unlettered equation numbers refer to X154. Use [the initial period bounds](orbits.md#1-period-input), [the Cartesian identities (2)–(7)](../../X154/continuation.md#1-the-two-variations), [the transverse system (48)–(59)](../../X154/flat_frame.md), and the finite core input of [the theorem](theorem.md). Write $M_j=\|\mathcal Y_j\|_2$ with normalized measure in $K$ time, $s=|\nabla\Psi|+|\nabla^2\Psi|$, $d=|\nabla\Psi|$, and $W=K-R_*$ for the fitted rotation held fixed in spatial derivatives. The frame of the fit is used in every cylindrical calculation.
 
 ## 1. Statement and reduction
 
@@ -10,7 +10,7 @@ On every sufficiently small orbit,
 $$
                         M_3\le Cs M_4,\qquad M_2\le Cs M_3 .   \tag{P1}
 $$
-Take these estimates in order. In the first proof use $t=s+M_3$, in the second $t=s$. In both, $\|j^2 W\|_\infty\le C t$ by the period recovery (O3), using the first conclusion in the second proof. Thus in the fitted cylindrical frame the following estimates hold at the orbit.
+Take these estimates in order. In the first proof use $t=s+M_3$, in the second $t=s$. In both, $\|j^2 W\|_\infty\le C t$ by the period recovery (E0), using the first conclusion in the second proof. Thus in the fitted cylindrical frame the following estimates hold at the orbit.
 $$
  \begin{split}
    &S=B_\rho,\quad Z=B_y,\qquad
@@ -28,7 +28,7 @@ $$
 $$
 Indeed (51) and (55) apply in these degrees. In (52) the positive and negative pure harmonic outputs are independent even at degree one. On $u_j^\pm$ the coefficients tend to nonzero limits by [X154's quartic calculation](../../X154/zero_hessian.md#3-which-transverse-coefficients-must-agree-with-the-circular-model). The real columns (58) are $O(t)$ by (P2), and the particular lifts in (55) are $O(t)$ directly. This argument does not separate the real columns from the harmonic ones.
 
-Divide by $M_{j-1}$, keeping coefficients unchanged. By (49) and (P3) the arrays through order $j-1$ are bounded in $H^1$ on the orbit, hence compact in $L^2$. Keep a strong limit, and a weak limit of $u_j$. Angular slots are time derivatives in distributions because the meridional drift in $D$ costs $O(t M_j/M_{j-1})=o(1)$ in the last slot, and $K-\partial_\phi$ has the same bound. All lower background jets in the following calculation tend to constant coefficients in cylindrical slots. In particular the zero mode of the array is absent by (O4), and the fit kills the meridional values in modes $\pm1$.
+Divide by $M_{j-1}$, keeping coefficients unchanged. By (49) and (P3) the arrays through order $j-1$ are bounded in $H^1$ on the orbit, hence compact in $L^2$. Keep a strong limit, and a weak limit of $u_j$. Angular slots are time derivatives in distributions because the meridional drift in $D$ costs $O(t M_j/M_{j-1})=o(1)$ in the last slot, and $K-\partial_\phi$ has the same bound. All lower background jets in the following calculation tend to constant coefficients in cylindrical slots. In particular the zero mode of the array is absent by (E0), and the fit kills the meridional values in modes $\pm1$.
 
 ## 2. Jets of the background at the core
 
@@ -44,7 +44,7 @@ It follows that $B_\phi=\rho^{-1}+O_5$, $S,Z=O_3$, and the latter have real, ang
 
 ## 3. A pressure calculation in scalar cylindrical components
 
-Use new scalar components in this section only:
+For this cylindrical calculation put
 $$
         a=-\rho^3 u,\qquad f=U_y,\qquad
         v=\rho^2 V_\rho,\qquad w=\rho^2 V_y,\qquad
@@ -86,7 +86,7 @@ $-\rho^{-2}((V_\phi)_\rho+(\partial_\phi V_\rho-V_\phi)/\rho)$ for the circular 
 
 Apply $P^2$ to (P7). In
 $$
- \mathcal L(P^2 a)+2[P,\mathcal L](Pa)+[P,[P,\mathcal L]]a
+ \mathcal L(P^2 a)+2[P,\mathcal L]\,(Pa)+[P,[P,\mathcal L]]a
                                                 -P^2\mathcal E=0
 $$
 commute $\mathcal L$ past $\mathcal V$ in (P6), replace $\mathcal L a$ by $\mathcal E$, and use the transports again to remove longitudinal slots. The equation now has order at most two. Through transverse degree one its only terms are
@@ -119,4 +119,16 @@ $$
 $$
 a real contradiction. In $|n|=1$ the two values vanish by the fit. This kills $u,z$ in value and then $v,w$ by (49), now reverting to the frame notation.
 
-The induction of [orbit.md after (27)](../orbit.md#descent-before-any-support-selection) applies through degree $j-1$. Once all lower terms vanish, the circular leading transports and divergence give $u_i=0$, $z_i=\mathrm{const}\,\xi^i$, $v_i=0$, $w_i=l z_i$ and then $\partial_\xi u_{i+1}=0$, $\partial_\eta u_{i+1}=n^2 z_i$. Crossing gives $z_i=0$ for $i\ge1$. Consequently all nonzero modes of the strong limit vanish, contradicting its unit norm. This proves (P1).
+The leading induction of [X154 zero Hessian §4](../../X154/zero_hessian.md#4-bounded-fourier-frequencies-in-69) applies through degree $j-1$. Once all lower terms vanish, the circular leading transports and divergence give $u_i=0$, $z_i=\mathrm{const}\,\xi^i$, $v_i=0$, $w_i=l z_i$ and then $\partial_\xi u_{i+1}=0$, $\partial_\eta u_{i+1}=n^2 z_i$. Crossing gives $z_i=0$ for $i\ge1$. Consequently all nonzero modes of the strong limit vanish, contradicting its unit norm. This proves (P1).
+
+**Exact algebra check.** [The cylindrical recursion](../checks/kernel.py) starts with (4) using the physical derivative matrices. In the limiting orders it gives
+$$
+ \mathcal E=2\big(S_\rho v_\rho+S_y w_\rho+Z_\rho v_y+Z_y w_y+
+                                             (Z_\rho-S_y)w\big)
+                                  +O_3(\sigma,\partial_\perp\sigma)
+$$
+through coefficient degree two. With vertical value one the tested left side in the last step is exactly
+$$
+                2(1+l^2)\{l^4+l(S_{\rho yy}-Z_{yyy})\}.
+$$
+The [output](../checks/kernel.txt) uses ordinary monomial coefficients $S_{12}=S_{\rho yy}/2$, $Z_{03}=Z_{yyy}/6$. It checks the signs for a symbolic meridional Taylor input, setting the unused corrections of order five to $B_\phi$ to zero. The limiting and regularity arguments above are separate.

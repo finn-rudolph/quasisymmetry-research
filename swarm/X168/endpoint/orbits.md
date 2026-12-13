@@ -1,32 +1,42 @@
 # Fitted periods and the real traces at the endpoint
 
-**CLAIM, internally checked.** Use [the theorem's core and regularity input](theorem.md), [the low-mode lemma](kernel.md), and notation of [orbit.md](../orbit.md#notation-and-inputs). The indices in this proof are small, but the two real traces $E_j,W_j$ of (56) must both be kept. This is the kernel issue identified in [M184's review](../../M184/REVIEW.md#errors-and-overstatements). We will not bound the fifth jet of the action uniformly.
+**CLAIM, internally checked.** Use [the theorem's notation, core and regularity input](theorem.md). The indices in this proof are small, but the two real traces $E_j,W_j$ of (56) must both be kept. This is the kernel issue identified in [M184's review](../../M184/REVIEW.md#errors-and-overstatements). We will not bound the fifth jet of the action uniformly.
 
 ## 1. Period input
 
-The recovery (O3) and the period means (O4) in [orbit.md](../orbit.md#recovery-and-means) apply through degree four for bounds and through three for the qualitative means. For the initial point derivatives use the order-zero divergence
+For the initial point derivatives use the order-zero divergence
 $$
          A\operatorname{div}U=K\cdot V-((\operatorname{curl}B)\times K)\cdot U
                                                                \tag{E1}
 $$
-by (N1). We have $M_4=o(1)$ by core agreement at this order. The two conclusions (P1) of [kernel.md](kernel.md) give
+by (2) and $\mathcal L_K B^\flat=dA+((\operatorname{curl}B)\times K)^\flat$. We have $M_4=o(1)$ by core agreement. The following period estimates precede the low-mode lemma. They are the finite version of [X154's period identities](../../X154/flat_modes.md#1-periods-means-and-the-first-harmonics). Here $j^i$ denotes all ambient jets through degree $i$.
+$$
+ \|j^i W\|_2\le C M_i\quad(i\le4),\qquad
+ \|j^i W\|_\infty\le C M_{i+1}\quad(i\le3),\qquad
+ |\langle\mathcal Y_i\rangle|=o(M_i)\quad(i\le3).             \tag{E0}
+$$
+Indeed write $W=U+fK$. Then $Kf=-\operatorname{div}U$ and $\langle f K\phi+U\phi\rangle=0$ by winding once, with $\phi$ the fitted longitude. Integrate the first equation from the initial point to time $t$ and substitute in the second to determine the initial value since $\langle K\phi\rangle=1$. By differentiating in that initial point through degree $i$, (E1) and the bounded flow derivatives give $\|j^i f\|_\infty\le C M_i$ for $i\le4$. This gives the first bound for $W$ and circle Sobolev gives the second.
+
+For the means let $\Phi_t,P_t$ be the flows of $K,R_*$. The mean of $dP_{-t} W(\Phi_t x)$ is zero by integrating the derivative of $P_{-t}\Phi_t x$. Differentiation in the initial $B$ direction gives the same identity for $V+(\nabla B)W$ since $d\Phi_t B=B\circ\Phi_t$. Differentiate both through degree $i$ in the initial point. Flow derivatives tend to the rigid ones and coefficient jets are constant in rotating slots up to $o(1)$ by finite agreement. Consequently the rotated means of the jets of $W$ and then $V$ are $o(M_i)$ by the first bound. Project $W$ to $U$ and use the frame slots for the last assertion in (E0).
+
+Now [the low-mode lemma](kernel.md) applies and gives
 $$
             M_2\le CsM_3,\qquad M_3\le CsM_4 .                 \tag{E2}
 $$
-Thus all frame estimates in [X154 (48)–(50)](../../X154/flat_frame.md#background-estimates) hold with fitted error $O(s^2)$ through two slots of $W$, in supremum. Indeed the bound through one slot follows already from (O3) and $M_2$. For two slots apply circle Sobolev to $\mathcal Y_2$ with $|K\mathcal Y_2|\le C(|\mathcal Y_2|+s|\mathcal Y_3|)$ from (P3) at three and (49), then recover the scalar $f$ in $W=U+fK$. In the same way the bound through three slots is $O(s)$ at this stage. The centered defect through one derivative costs $C M_2$ by integrating $K\lambda_p$ as in [orbit.md](../orbit.md#descent-before-any-support-selection). These bounds suffice for the support selection and the first-derivative formulas (73)–(75).
+Thus all frame estimates in [X154 (48)–(50)](../../X154/flat_frame.md#background-estimates) hold with fitted error $O(s^2)$ through two slots of $W$, in supremum. Indeed the bound through one slot follows already from (E0) and $M_2$. For two slots apply circle Sobolev to $\mathcal Y_2$ with $|K\mathcal Y_2|\le C(|\mathcal Y_2|+s|\mathcal Y_3|)$ from (P3) at three and (49), then recover the scalar $f$ in $W=U+fK$. In the same way the bound through three slots is $O(s)$ at this stage. For the centered defect put $\lambda_p=B\cdot\operatorname{curl}B/F$. The rigid derivative $R_*\lambda_p$ is a row on $j^1 V$ by covariance. Integrating $K\lambda_p=R_*\lambda_p+W\lambda_p$ and differentiating the orbit integral once gives $C M_2$ through one derivative for $\langle\lambda_p\rangle-\lambda_p$. These bounds suffice for the support selection and the first-derivative formulas [X154 (73)–(75)](../../X154/flat.md#transverse-derivative-facts).
 
 We give the slightly stronger period estimates that will be needed. For $j=3,4,5$,
 $$
  \|j^j W\|_2\le C M_j,\qquad
         |\langle\mathcal Y_j\rangle|\le C(M_{j-1}+M_2 M_j).   \tag{E3}
 $$
-For $j=5$ only take derivatives in the punctured tube. All fifth jets exist there. The fifth derivative of the flow with respect to the initial point is bounded on a period by $C(1+\|j^5 W\|_2)$ by the fifth variational equation and bounded derivatives through four. Here the fifth derivative of the rigid rotation field is zero. Differentiate the integral for $f$ in (O3) five times. In (E1) the only unbounded coefficient jets could be the fifth ones of $K,A$. They multiply a zero-order variation, of supremum $O(M_2)$. The highest flow derivative multiplies a first derivative of an integrand of size $O(M_2)$ in that first jet. The same rule applies to the winding identity, including the factor $K\phi$ with $\phi$ the fitted longitude, where a fifth derivative multiplies $f=O(M_2)$. More explicitly the initial $f$ is obtained by inserting the integral of $-\operatorname{div}U$ in the weighted mean, whose denominator is exactly $\langle K\phi\rangle=1$. Thus
+For $j=5$ only take derivatives in the punctured tube. All fifth jets exist there. The fifth derivative of the flow with respect to the initial point is bounded on a period by $C(1+\|j^5 W\|_2)$ by the fifth variational equation and bounded derivatives through four. Here the fifth derivative of the rigid rotation field is zero. Differentiate the integral for $f$ in (E0) five times. In (E1) the only unbounded coefficient jets could be the fifth ones of $K,A$. They multiply a zero-order variation, of supremum $O(M_2)$. The highest flow derivative multiplies a first derivative of an integrand of size $O(M_2)$ in that first jet. The same rule applies to the winding identity, including the factor $K\phi$ with $\phi$ the fitted longitude, where a fifth derivative multiplies $f=O(M_2)$. Thus
 $$
    \|j^5 f\|_\infty\le C M_5+C M_2\|j^5 W\|_2.
 $$
 The fifth jets of $U,V$ are controlled by $M_5$ using (49) with at most four coefficient derivatives, and the algebraic frame conversion with five. In $W=U+fK$ absorb the same small multiple of $\|j^5 W\|_2$. This proves the first estimate.
 
-For the means, differentiate the two exact period integrals with integrands $W$ and $V+(\nabla B)W$ in (O4). The top terms involve only the first flow variation and background values including $\nabla B$ and the frame. In rotating slots these are constant to $O(M_2)$ by (O3) through one and the supremum bound through one on $U,V$. For example $R_*H=-u$ and $[R_*,B]=V$. Every other integrand costs $O(M_{j-1})$ in norm except for a fifth flow derivative, or a fifth jet of $K$ in the projection to $U$. Those cost $O(M_2(1+M_5))$ as above. This proves (E3), also for the scalar traces and for rectangular transverse slots. No sixth flow variation occurs.
+For the means, differentiate the two exact period integrals with integrands $W$ and $V+(\nabla B)W$ in (E0). The top terms involve only the first flow variation and background values including $\nabla B$ and the frame. In rotating slots these are constant to $O(M_2)$ by (E0) through one and the supremum bound through one on $U,V$. For example $R_*H=-u$ and $[R_*,B]=V$. Every other integrand costs $O(M_{j-1})$ in norm except for a fifth flow derivative, or a fifth jet of $K$ in the projection to $U$. Those cost $O(M_2(1+M_5))$ as above. This proves (E3), also for the scalar traces and for rectangular transverse slots. No sixth flow variation occurs.
 
 ## 2. Targets on a critical orbit
 
@@ -55,11 +65,19 @@ $$
        \|\nabla Q_4\|_2\le C M .
  \end{split}                                                   \tag{E5}
 $$
-The notation for the maximum and all comparison constants have their sequential meanings as in [short §2](../short.md#2-crossing-the-gradient-rows). Take a subsequence with $a\gtrsim s$ or $a=o(s)$. In the first case $|\lambda|\gtrsim s$ throughout since $|K\lambda|\le C M_2$ by rigid covariance. In the second $|k|\gtrsim s$ by (73) and the transverse Hessian calculation in [orbit.md](../orbit.md#a-second-descent-at-critical-circles).
+For uniform estimates, any violating sequence has a subsequence with $a\gtrsim s$ or $a=o(s)$. In the first case $|\lambda|\gtrsim s$ throughout since $|K\lambda|\le C M_2$ by rigid covariance. In the second $|k|\gtrsim s$ by (73) and [the transverse Hessian calculation after (77)](../../X154/flat.md#first-derivative-of-the-frequency). Indeed the transverse Hessian is scalar up to $o(s)$, with scalar of size comparable to $s$. The transverse block of $\nabla B$ is the quarter turn applied to that Hessian times $(K\cdot T)/|K|^2$ up to $O(d+s^2)$. Also $b\tau=O(d+s^2)$ by taking the $L$ component of $qDN$ and using the fitted comparison of $N$ in rotating slots.
 
 ## 3. The fifth trace without a sixth action derivative
 
-The ordinary transport and transverse trace rules [X154 (65)](../../X154/flat_modes.md#2-the-real-streams-and-a-polynomial-frequency-bound) can be used at three and four as below. At five only the first transport of $E_5$ is needed. Here the action need only be $C^5$ off core. The following correction also improves the estimate when $a\ll s$.
+We first specify the small degrees in the X154 inputs. Use the ordered representatives
+$$
+       (E_j,W_j)=X^{j-2}(X^2+Y^2)(z,w)/j!
+$$
+for (56). Equations (51), (55) and (58) use only fixed inverses on polynomials, valid down to three with the lift retained. At $j=4,5$ equation (57) follows by projecting (53) at index $j-1$ onto the distinct powers $\zeta_\pm^{j-3}$. At five the four outputs of (52) are the two harmonic cubics and $\xi^3,\xi^2\eta$. They are independent since the Laplacian on the latter pair gives $6\xi,2\eta$. This gives all of (59) at five.
+
+At $j=3,4$ the ordinary trace rules [X154 (65)](../../X154/flat_modes.md#2-the-real-streams-and-a-polynomial-frequency-bound) follow directly. For $X$ derivatives the top terms are $(j+1)(E_{j+1},W_{j+1})$. For $Y$ derivatives trace (55) at $j+1$ and use (57) there. The harmonic powers and pure $\xi$ powers drop out, leaving just $(0,(j+1)k E_{j+1})$ at the top. The errors are bounded rows on $\mathcal Y_j$. Commuting $D$ through the slots on $z$ gives $D E_j=W_j+O(s)|\mathcal Y_j|+O(|\mathcal Y_{j-1}|)$ by (49)–(50), since longitudinal slots on $z$ reduce in order. We check $D W_j$ in §5.
+
+At five only the first transport of $E_5$ is needed. Here the action need only be $C^5$ off core. The following correction also improves the estimate when $a\ll s$.
 
 There is a scalar $\widehat E_5$ differing from $E_5$ by a bounded row on $\mathcal Y_4$, with
 $$
@@ -109,29 +127,29 @@ $M_5\le C(a^{-2}M+\|(E_5,W_5)\|_2)$. Hence (E7) gives $\|Q_5\|_2\le CM$ whenever
 
 ## 5. The fourth harmonic and the actual shear
 
-At $j=4$ use (65) with (P3). The second transport in fact has bound $C(s|\mathcal Y_4|+|\mathcal Y_3|)$ for $D W_4$, by [the check using (79)](../critical.md#2-the-real-traces-at-four). Thus
+At $j=4$ use (65) with (P3). The second transport has bound $C(s|\mathcal Y_4|+|\mathcal Y_3|)$ for $D W_4$. Indeed the extra $u$ slot in $Dw$ is traced and reduces by [X154 (79)](../../X154/zero_hessian.md#3-which-transverse-coefficients-must-agree-with-the-circular-model) to terms on $u_4$ with bounded coefficients and other order-four terms with $O(s)$ coefficients. The transverse commutators have size $O(s)$ and the longitudinal ones leave only $u_4$ at top order. In $Dw$ the coefficients on $v,w$ are $O(s)$ by the exact transports before (79). This proves the bound by (P3). The two trace transports give
 $$
  \|K E_4-q W_4\|_2+\|K W_4\|_2
                       \le C(s M+M_3+d\|Q_5\|_2).
 $$
 The last term is $o(M)$ with either preliminary bound. By (E3), Poincaré and (E2), both real traces have norm $o(M)$. Equation (P3) gives $\|u_4\|_2=O(s M)$. Thus (55) gives $M\le C\|v_4^+\|_2$.
 
-Project (53) at index four onto the positive quadratic as in (O6). Its limiting coefficient on $v_4^+$ is $2\cdot4\cdot3$. The only fifth input is $u_5$, whose nonharmonic part costs $CM$ in norm with the multiplier $O(s)$. Use (59) at five **on the harmonic coefficient of $v_5$**:
+Project (53) at index four onto the positive quadratic. Its limiting coefficient on $v_4^+$ is $2\cdot4\cdot3$. The only fifth input is $u_5$, whose nonharmonic part costs $CM$ in norm with the multiplier $O(s)$. Applying (59) at five **on the harmonic coefficient of $v_5$** gives
 $$
       M\le C a\|u_5\|_2+o(M)
           \le C a^2(\|v_5\|_2+M)+o(M).
 $$
-Here the homogeneous polynomial $v_5$ in the plane has bounded norm since $V=[R_*,B]$ and $N$ are $C^5$ through the core. Its positive free coefficient is bounded by that norm plus $CM$: in (55) the real pure column $-kE_5\xi^5$ can be killed by a fixed projection, and the lift is lower by (57). This proves $a>0$ and $M\le C a^2$. Consequently $|\lambda|\asymp a$ even for $a=o(s)$ by $|K\lambda|\le C M_2$. Now (E7) gives $\|Q_5\|_2\le CM$ in both cases. The previous trace transports then give $\|(E_4,W_4)\|_2\le Cs M$.
+Here the homogeneous polynomial $v_5$ in the plane has bounded norm since $V=[R_*,B]$ and $N$ are $C^5$ through the core. Its positive free coefficient is bounded by that norm plus $CM$ because in (55) the real pure column $-kE_5\xi^5$ can be killed by a fixed projection, and the lift is lower by (57). This proves $a>0$ and $M\le C a^2$. Consequently $|\lambda|\asymp a$ even for $a=o(s)$ by $|K\lambda|\le C M_2$. Now (E7) gives $\|Q_5\|_2\le CM$ in both cases. The previous trace transports then give $\|(E_4,W_4)\|_2\le Cs M$.
 
-For the last line of (E4), through three slots apply (O2), (P3), (E2) and $M\le Cs^2$, as in §1. At four use $K=qD+hY$. The $D$ part needs only $u_5$ at top order, bounded in norm by $C(a+M)$ from the preceding calculation. In the $Y$ part the free real pure powers of degree five vanish. The remaining real input uses $Q_5$, the harmonics of $v_5$ are bounded, and all others are controlled by (55), (57). Hence $\|K\mathcal Y_4\|_2\le Cs$. Apply circle Sobolev and (O3)'s integral for $f$ through four. This proves the asserted supremum bounds without a uniform bound on $M_5$.
+For the last line of (E4), through three slots apply (49), (P3), (E2) and $M\le Cs^2$, as in §1. At four use $K=qD+hY$. The $D$ part needs only $u_5$ at top order, bounded in norm by $C(a+M)$ from the preceding calculation. In the $Y$ part the free real pure powers of degree five vanish. The remaining real input uses $Q_5$, the harmonics of $v_5$ are bounded, and all others are controlled by (55), (57). Hence $\|K\mathcal Y_4\|_2\le Cs$. Apply circle Sobolev and (E0)'s integral for $f$ through four. This proves the asserted supremum bounds without a uniform bound on $M_5$.
 
 ## 6. Reuse the correction at four
 
-In fact there is a stronger bound than the remaining part of (E4):
+We prove the remaining part of (E4) in the stronger form
 $$
                     \|Q_4\|_2\le C M_3,\qquad M_3\le C a^2 M . \tag{E8}
 $$
-At four use (T4) of [the quadratic calculation](../critical.md#2-the-real-traces-at-four). In the output of (52) the Laplacian kills the two harmonic powers and $\xi\eta$, leaving the real relation $2ck W_4+R E_4$ lower. Its harmonic projection then gives
+In the quadratic output of (52) the Laplacian kills the two harmonic powers and $\xi\eta$, leaving the real relation $2ck W_4+R E_4$ lower. Its harmonic projection then gives
 $$
        U_4=b_1\lambda V_4+b_2 k^2 E_4+O(|\mathcal Y_3|),
                \qquad \lambda U_4=O(|\mathcal Y_3|),          \tag{E9}
@@ -148,7 +166,7 @@ $$
        \|(E_3,W_3)\|_2+\|K(E_3,W_3)\|_2+\|u_3\|_2
                                                        \le Cs M_3 .
 $$
-Again the conjugate harmonic pair of $v_3,w_3$ carries $M_3$. The lift of (55) at three is $O(s)|\mathcal Y_3|$ directly. Project (53) at index three onto the positive linear harmonic as in (O6). The limiting diagonal is $2\cdot3\cdot2$. The fourth slot is on $u$ and its harmonic part carries $\lambda$. Consequently by (E9),
+Again the conjugate harmonic pair of $v_3,w_3$ carries $M_3$. The lift of (55) at three is $O(s)|\mathcal Y_3|$ directly. Project (53) at index three onto the positive linear harmonic. The limiting diagonal is $2\cdot3\cdot2$. The fourth slot is on $u$ and its harmonic part carries $\lambda$. Consequently by (E9),
 $$
            M_3\le C a\|u_4\|_2+o(M_3)
                   \le C a^2 M+C a M_3+o(M_3).
