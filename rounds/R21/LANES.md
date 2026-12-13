@@ -1,11 +1,13 @@
-Last updated 2026-12-12 19:47 by the orchestrator
+Last updated 2026-12-12 20:25 by the orchestrator
 
 # Round 21: lanes
 
 Last merge commit: `df06e0583ddec566db74ef17547ad2ff489b308c` (2026-12-11 23:03, "[ORCH] round 20 closed: QS.N proved in Lean (X138 merge 17e5eca); graph merge (X116 cell (ii) and B_N ACCEPTED; X128 ger...").
 
-Status: opened 12 Dec 11:44 after round 20's close. Agreed with the user: the aim in `aim.md` (the user, 12 Dec: "Find examples for section 2 in OPEN_QUESTIONS.md or
-evidence that none exist.").
+**Closed 12 Dec 2026.** Opened 12 Dec at 11:44 after round 20. The user's [aim](aim.md) was to
+"Find examples for section 2 in OPEN_QUESTIONS.md or evidence that none exist."
+X140–X150 finished with independent Astra xhigh reviews. Fresh Astra xhigh agents handled the graph,
+[record](RESULTS.md) and [closing review](RESULTS_REVIEW.md). See the [graph snapshot](STATUS.md).
 
 Agents that are not lanes: **S5** (the user, 12 Dec): strategy agent for R21's aim (what the project's results imply
 for Section 2, the literature, ideas, concrete next steps and lanes; it replaces the orchestrator's draft plan).
@@ -25,8 +27,8 @@ revised brief (686,563 additional tokens). See `swarm/X143/BRIEF_REVIEW.md` and 
 
 ## Open items carried over
 
-- The comparator on QS.N (the user, 12 Dec): one `lake comparator --paranoid` job, 32790516 (`JOBS.md`;
-  `swarm/ORCH/WORKING_MEM.md`). On acceptance: record it (QS.N's note in [a221f893]; the record of R21).
+- The [QS.N comparator](JOBS.md), job 32790516, was still running at the close. Carry it to the next
+  round. If it succeeds, record the outcome in the next record and in the note on [a221f893].
 
 ## Next lanes
 

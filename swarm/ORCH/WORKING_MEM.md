@@ -1,73 +1,48 @@
 # Orchestrator working memory
 
-Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (`rounds/R21/LANES.md`), opened 12 Dec
-11:44 (ff41b88) on df06e05 (R20's close). Updated 12 Dec for the first Astra orchestrator session.
+Only the current state, rewritten at every change (`rules/ORCH.md`). R21 closed 12 Dec 2026 at the
+user's request. The round's files are frozen. No round is open. `rounds/CURRENT` still names R21 until
+the next opening.
 
 ## Start of a session
 
 1. `git log --oneline -30`, this file, `rounds/R21/LANES.md`, the tail of `rounds/R21/JOBS.md`.
-2. Watcher: `pgrep -a -f watch_cluster_local` (listing only); kill a stale one by PID, start yours (below). It also
-   reads the status lines (first line of `swarm/<ID>/NOTES.md`) of lanes in the main checkout.
-3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`; on "Permission denied" ask the user for
-   `! ssh engaging true` (Duo).
+2. Watcher: `pgrep -a -f watch_cluster_local` (listing only). Replace a stale watcher by PID, start yours
+   as below. While between rounds, keep watching the comparator.
+3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If access is denied, ask the user
+   for `! ssh engaging true` (Duo).
 
-## Round 21
+## After R21
 
-- Aim (`rounds/R21/aim.md`, the user, 12 Dec): "Find examples for section 2 in OPEN_QUESTIONS.md or evidence that none
-  exist." Section 2 now requires the field itself to be non-axisymmetric (the user, 12 Dec, 2bf7c03): an
-  axisymmetric field with a non-symmetric choice of flux surfaces does not count.
-- S5, the strategy agent (the user's choice: Astra max, 81 min, 39.1M tokens): `rounds/R21/strategy/strategy.tex`
-  (37 pp., unrefereed; its PDF committed at the user's request, the one exception to "no PDFs"), ten ordered lanes in
-  its last section. Its force-free example and lane 1 are dropped (the field stays axisymmetric). S5-2 through
-  S5-5 went to X140–X143 and S5-6 through S5-10 to X145–X149. All viable recommended lanes launched.
-  This exhausts the user's S5 authorization. Keep referee and other proposals in Next lanes with their sources.
-- **X140 reviewed**. ACCEPTED vacuum Q1 yes, 2.a no, regular accumulation forces azimuthal field,
-  also axis accumulation if some smooth label has a nonzero finite jet. The fully flat periodic case is open.
-  Preserve the short proof and its dependence on (N), plus the independent integer theorem. At close apply
-  REVIEW lines 155–176 to (18), (94) and the quartic coefficient (S5 line 656 also affected). Close
-  [b43e3abd] in strict scope, update [f9b10ec8] and OPEN_QUESTIONS. REVIEW line 229 overlooks X141's
-  resonant example. Only the transverse single vacuum torus remains open.
-- **X144 reviewed**. ACCEPTED fully nested transverse QH for (1,2m) at sufficiently large m and (4,5m)
-  at sufficiently large odd m, transform m in both. Separate resonant (1,3) cable. All have zero shear.
-  Keep the scopes in REVIEW lines 223–230 at close. The two referee proposals in review/isolation.md
-  are CLAIM. The sheared fields in flat.md are approximate MHD.
-- **X150 reviewed**. ACCEPTED five matched negative shears at second order and arbitrary prescribed
-  finite orders with adjustable pressure. Shear may depend on the order. The exact small-bend exclusions
-  have restricted hypotheses. Use REVIEW lines 129–139 for corrections. Three referee extensions are CLAIM.
-  Exact nonzero shear remains open. X150-a is the priority for the first different rational slope.
-- **X145 reviewed**. Strengthen [2e5d241d] and [796115d9] for the specified regular tori at close.
-  The broader rational normal-map argument is a separate CLAIM.
-- **X147 reviewed**. Apply the derivative sign corrections in REVIEW lines 33–35 to proof.md and e1.md
-  line 45 before reuse. Chart extension and stronger rank test are CLAIM.
-- **X149 reviewed**. ACCEPTED transverse vacuum QP exclusions in specified classes. At close use (R)
-  from REVIEW lines 74–83 in place of cyclic.md (5). The monotone extension is CLAIM. General vacuum QP is open.
-- **X146 reviewed**. At close strengthen [2e5d241d] and [796115d9] within both undeformed Jacobi charts.
-  Apply the scope qualifications in REVIEW lines 34–39. The weak and individual return extensions are CLAIM.
-- **X148 reviewed**. ACCEPTED isolated transverse QH and QA tori with active pressure and zero shear,
-  and arbitrary finite rank at fixed helicity with a free boundary (3 and 3.a). The shear extension is formal
-  only. Preserve the angular analyticity and braid qualifications from REVIEW lines 35–40 at close. X150 informed.
-- **X141–X143 reviewed**, see R21 LANES for usage and next-lane candidates. At the close preserve the exact
-  hypotheses and referee corrections. X141 answers Question 2 in angular form (resonant, finite C fails) with
-  isolation in thin examples. X142's two printed derivative errors in `second.md` lines 69–74 have replacements
-  in its review. Use those before reusing the estimates. X143's pressure exclusions require the stated analytic
-  bounds. Questions 2.a and 2.b remain open in general. The X141 and X143 referee extensions are CLAIM.
-- **All X140–X150 lanes finished and reviewed**, with usage and future candidates in R21 LANES. No
-  research jobs outstanding. Continue watching the comparator. No new lanes or round close agreed.
-  For future launches see HOWTO.md. Check each handoff in `swarm/.state/codex_referee_<ID>.log`.
-- Graph item for R21's close: M158's entry in [58f63063] lacks "delta" in its `covers` (R20's record referee).
+- The user authorized the 12 Dec close with fresh Astra xhigh agents. The merge commit is the one
+  adding `rounds/R21/RESULTS.md`. Find it with `git log -1 --format=%H -- rounds/R21/RESULTS.md`.
+  See that record, its review, `STATUS.md` and `statements/KNOWN_THEOREMS.md`. The user approved the
+  concise status notes in `OPEN_QUESTIONS.md`. No X140–X150 research or review jobs are outstanding.
+- Before opening R22 agree its aim with the user. Use the R21 close commit for `open_round.sh` if
+  HEAD has advanced. Carry the outstanding comparator and proposals in R21 LANES. The authorization
+  of all viable S5 proposals was exhausted. No further lanes are agreed.
+- The user is preparing a publication of (N). Separate the independent resonant-axis result
+  [c6388bb6] from the vacuum shell and accumulation theorem [ff4c5d30]. The latter's short proof
+  uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.
+- The single-torus examples are recorded in [99f4cd15], [a808ac75], [987793c5], [8f47a28f] and
+  [d4dd018b]. The angular definition includes resonance even where a finite two-term coefficient
+  fails. Exact transverse QH at nonzero shear [6b43c62c] remains open. X150-a tests the first
+  different rational slope. X148-c addresses two nested pressure tori [9e00924f].
 
 ## The comparator on QS.N (running)
 
 - The user (12 Dec): one `lake comparator --paranoid` job on the cluster: **32790516**, `mit_preemptable`, 48 h, 8
   cores, 300G, fast nodes only. Started 12 Dec 10:58 on node3612; preempted about 12:29 and requeued by Slurm
-  (Restarts=1); running again from scratch since 12:35 on node2437 (19:46: in the first kernel). A preemption restarts
+  (Restarts=1); running again from scratch since 12:35 on node2437 (20:25: in the first kernel). A preemption restarts
   all six kernels and the 48 h. If it keeps being preempted, ask the user (another partition, or parallel jobs, one
   kernel each, below). Exit 0 = all six kernels (Lean paranoid, lean4lean,
   nanoda, con-leche, con-ron, Lean default, one after another) accept `QS.N.proof` against the frozen statement with
   only propext, Quot.sound, Classical.choice. Result: `~/orcd/scratch/orch/out/ORCH/final/slurm-32790516-paranoid.out`
   (summary) and `~/lean/final_dc8f180/comparator.txt` (full log). JOBS row in `rounds/R21/JOBS.md`; open item in LANES.
-- On acceptance: tell the user; LANES and JOBS rows; for R21's close, a line in QS.N's note on [a221f893] (the user:
-  Lean proofs need not be graded evidence). On a 48 h timeout: split the kernels into parallel jobs (one extra kernel
+- On acceptance tell the user and record the outcome in the next active round's LANES and JOBS,
+  its record and QS.N's note on [a221f893] at that close. If it finishes between rounds, retain its
+  outcome here until the next opening. Lean proofs need not be graded evidence (the user, 12 Dec).
+  On a 48 h timeout, split the kernels into parallel jobs (one extra kernel
   per job via `external_kernels` with absolute toolchain paths; `swarm/ORCH/final/run.sh` at a2c85b2 had that mode).
 - Setup (all in the repository): `swarm/ORCH/final_tree.sh <commit> <dir>` makes the tree (lean/ without the three
   sorry lemmas, which nothing imports; `comparator.json`; the challenge `swarm/ORCH/final/Challenge.lean` as
@@ -109,14 +84,14 @@ Only the current state, rewritten at every change (`rules/ORCH.md`). Round R21 (
 
 ## Decisions of the user (standing)
 
-- The user allowed up to six lanes. `rules/ORCH.md` caps concurrent lanes at four. Cores 0-3, 4-7, 8-11, 12-15
+- At most four concurrent lanes (user and `rules/ORCH.md`). Cores 0-3, 4-7, 8-11, 12-15
   for lanes, 16-19 for ORCH.
 - Astra orchestrator (the user, 12 Dec). No Claude agents. Use Astra (Codex, `gpt-6.3-astra`) with xhigh by default,
-  including reviewers. X140 is a Persistent trial. Direct Codex subagents are fine. Research and tooling lanes
+  including reviewers. X140 used Persistent as a trial. Direct Codex subagents are fine. Research and tooling lanes
   get a brief writer. Lean briefs do not.
 - Always queue a fresh Astra xhigh referee at lane completion. Use `swarm/ORCH/launch_research.sh` for new
   main-checkout research lanes. See HOWTO for other launches and resumes.
-- New lanes need the user's go. R21 has it for X140–X150, including the shear follow-up.
+- New lanes need the user's go.
   Freezes and reopening frozen rows need the user's go.
 - Memory shares follow what is free (`free -m`); `swarm.slice` caps all runs at about 9 GB together. Checks over
   about 8 GB go to the cluster.

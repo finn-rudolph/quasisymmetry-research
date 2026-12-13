@@ -1,4 +1,4 @@
-# Last updated 2026-12-11 by the graph merge of round 20 (Claude Opus 5.5)
+# Last updated 2026-12-12 20:14 by the graph merge of round 21 (Codex)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -45,6 +45,11 @@ groups = ["Theorem 1", "Theorem B", "Theorem A0", "Theorem A_p", "Theorem G", "T
 name = "Finite statements"
 groups = ["(AX)", "(AX)(ii-b)", "(AX)(ii-a)", "(AX)(i)", "(AX0)", "(AX0)(ii)", "(AX0)(i)", "(AX0_2)", "(AX0_M)",
           "(AX_p)", "Theorem B inputs", "(AXG'_9)", "(AXG_10)", "(A*_L)"]
+
+[[sections]]
+name = "Quasisymmetry on selected tori"
+groups = ["One flux surface", "Vacuum continuation", "Vacuum phase tests", "Two flux surfaces",
+          "Pressure branches", "Explicit equilibria", "Shear and bending"]
 
 [[sections]]
 name = "Side results"
@@ -757,4 +762,113 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "3fc450df",  # Pressure census, levels <= 4: are the non-Killing symmetric germs X31's family and the helical family?
   "df5cb0e8",  # Characteristic-p lemma for symmetric mod-p jet censuses: the artefact locus L_p (M141 referee)
   "700884f7",  # Pressure: two non-real 2-dimensional families of level-4 germs on 4 nu^2 kappa(s0)^2 = -1 (M141)
+]
+
+"Vacuum continuation" = [
+  "c6388bb6",  # Integer theorem and axis moments for normalized pairs (X140)
+  "4a452c08",  # A vacuum orbit with G = g(F) and zero rate (X140)
+  "53423269",  # Classification of all transverse primitive extrema on closed vacuum orbits (X140)
+  "d75bea5b",  # Planar vacuum pair orbits and the number of germs at a prescribed axis (X140)
+  "d9be3f7b",  # Confinement, cusps and the binormal test for vacuum pair orbits (X140)
+  "158c4c56",  # Can a normalized vacuum pair have a noncircular closed orbit?
+  "42da61c1",  # Continuation of the transverse quotient across a potential disk (X140)
+  "ff4c5d30",  # Angular QS on a vacuum collar or accumulating leaves forces azimuthality (X140)
+  "7dffb663",  # Weak QS near the azimuthal field with no control of the tori
+  "18a60bf8",  # Weak vacuum symmetry, waveform and shrinking transverse selections (X140)
+  "4a865262",  # Limits on waveform order, symmetries and area regularity (X140)
+  "85f1eafb",  # The vacuum triple product bounds the order of return on a solid torus (X140)
+  "e51972a2",  # Analyticity, intersections and finiteness of individual vacuum tori (X140)
+  "3bb84886",  # Simultaneous analytic selection of finitely many vacuum tori (X140)
+  "a03ad950",  # Finite normal tests on a single resonant vacuum torus (X140)
+  "719ec79c",  # Can a fully flat vacuum filling have shrinking transverse QS tori?
+  "3c2a0e8c",  # A transverse vacuum torus in a smooth nested filling
+]
+
+"One flux surface" = [
+  "caa0259d",  # Angular QS, resonance and common time profiles on one torus (X145)
+  "a257f78d",  # Analytic moving inverse for one resonant vacuum trace (X141)
+  "99f4cd15",  # One resonant angular QA leaf in a nonsymmetric filled vacuum (X141)
+  "78db043f",  # Isolation of the resonant vacuum leaf even across labels (X141)
+  "975cd330",  # Arbitrary finite rank through one resonant QA vacuum field
+  "a808ac75",  # Transverse QH in a filled force-free equilibrium at (1,2m) (X144)
+  "8f47a28f",  # Resonant QH on a force-free two-strand cable (X144)
+  "987793c5",  # Transverse force-free QH at (4,5m) passing shear compatibility (X144)
+  "c9eb1d1c",  # Isolation of the two transverse force-free examples across foliations
+  "da2d4203",  # Rank of the transverse force-free examples
+  "d4dd018b",  # Isolated transverse QA and QH pressure tori with arbitrary finite rank (X148)
+  "3899a3d5",  # Angular QS throughout an interior shell of a filled equilibrium
+  "5d304aae",  # Arbitrary pressure rank with a fixed outer torus
+]
+
+"Shear and bending" = [
+  "07660800",  # Rational shear compatibility and local exclusion near (1,2m) (X144)
+  "0abde6c6",  # Approximate sheared QH with force flat on the design torus (X144)
+  "e8033b21",  # Transport and homogeneous cylindrical crossing tests (X144)
+  "531372d5",  # Stress projection and the cylindrical energy constraint on QH (X144)
+  "f870c0a6",  # Sheared cylindrical bending jets away from design resonances (X144)
+  "7b714b57",  # Formal shear from either active-pressure example (X148)
+  "6b43c62c",  # Exact transverse QH with nonzero shear on the selected torus
+  "77616434",  # Forced crossing identity in a frozen-flux cell (X150)
+  "3a609811",  # Isolated matches and five certified second-order fits at negative shear (X150)
+  "fa697b6a",  # Location of the pitch-one crossing and locking with prescribed jets (X150)
+  "b875f8ad",  # Tuning second-order fits, several crossings and force-free alternatives (X150)
+  "7e159a37",  # Forced design crossings through any prescribed finite bend order (X150)
+  "3bd7cd98",  # Actual small-bend sequences with a visible waveform (X150)
+  "e3e82247",  # Independent localized controls at a solved crossing (X150)
+  "dce0af4c",  # Can the first different rational slope be matched at fixed shear?
+  "09997a2d",  # Locking and exact limits at the certified shear brackets
+]
+
+"Two flux surfaces" = [
+  "9e00924f",  # Two distinct nested angular QS leaves in the same equilibrium
+  "a182afb1",  # Two-surface criterion for branches from the toroidal vacuum (X142)
+  "2edd558b",  # One circle, circular pairs and zero-loop exclusions (X142)
+  "fa467271",  # Generic and special inner curves with zero simultaneous kernel (X142)
+  "90709e25",  # Resonance separation and Schwarz continuation for a circular outer trace (X142)
+  "513b380a",  # Two simultaneous linear traces and filled first-order vacuum realizations (X142)
+  "57c85466",  # Second-order obstruction despite a simultaneous linear kernel (X142)
+  "97ce53a4",  # Explicit high-frequency noncircular pair blocked at the forced trace (X142)
+  "48d5c2f0",  # Can a circular outer trace have an arbitrary interior zero loop?
+  "d975806e",  # Can the doubled frequency satisfy both trace equations?
+]
+
+"Pressure branches" = [
+  "fb6b61a9",  # Exclusion of corrected finite braid trials and their framing (X148)
+  "62767bfd",  # One EPT sheet, finite trace control and generic full linear rigidity (X148)
+  "f570a934",  # Real exceptions for one EPT sheet
+  "c34a9df4",  # Accumulating QS pressure leaves force symmetry for a prescribed analytic first jet (X143)
+  "078df892",  # Analytic control of banded pressure inputs (X143)
+  "d272cf18",  # Pressure coframe and winding test for the de Lacy–Sato example (X143)
+  "d893bff4",  # Injective pressure trace and the exceptional fourth sector (X143)
+  "7c9b7f9f",  # Uniform one-leaf rigidity for bounded analytic pressure inputs (X143)
+  "56faea25",  # Higher pressure sectors and the critical control
+  "5700f5e5",  # Finite-radius QS on the circular analytic pressure branches
+]
+
+"Explicit equilibria" = [
+  "a8cbc327",  # Every regular pressure torus fails the rank test in the specified Landreman and Issan families (X145)
+  "c88d7cfc",  # Single-torus classification of annular López vacuum fields and covers (X145)
+  "fed719ab",  # Single-torus rank test with a varying normal map
+  "a712a9f3",  # Return intervals in the undeformed Jacobi vacuum charts (X146)
+  "b640a3af",  # No angular QS torus for either undeformed Jacobi vacuum in its chart (X146)
+  "4638890e",  # Weak rank obstruction and individual returns in the Jacobi vacua
+  "0d9f7da2",  # Angular QS in the Gardner deformation of the reference ellipsoid
+  "3019087f",  # Real separated ellipsoidal Beltrami fields and all chart tori (X147)
+  "0c055d3d",  # No angular QS leaf of the separated ellipsoidal Beltrami fields (X147)
+  "69402b6b",  # Certified unit crossing E1 in the ellipsoidal Beltrami family (X147)
+  "89be18b9",  # Extension of the ellipsoidal Beltrami exclusion beyond chart cuts
+  "d02bf7b7",  # Stronger surface test on individual ellipsoidal Beltrami tori
+]
+
+"Vacuum phase tests" = [
+  "1a87cd3f",  # Filled QP stress identity and equal-period contours (X149)
+  "35a48f9c",  # No filled QP for a single reversible harmonic (X149)
+  "633ea5bd",  # Analytic QP phase arcs and the azimuth-plus-algebraic exclusion (X149)
+  "fbb5508f",  # Independence of modified Bessel matrices at distinct squared parameters (X149)
+  "fefb7665",  # No filled QP with finite separated or implicit corrections to an azimuth (X149)
+  "14ac0715",  # Filled QP excluded for circular currents and specified mixed fields (X149)
+  "434f0df5",  # Weak cyclic cells and longitudinal cutoffs for QP (X149)
+  "4eb4dcfc",  # Finite modulation near a round straight QP cell (X149)
+  "7903ea55",  # One vacuum quasi-poloidal leaf
+  "09605a46",  # Unbounded spectrum and nonturning sections in QP cells
 ]
