@@ -18,6 +18,8 @@ $\operatorname{curl}B=\lambda_0B$ and analytic equilibria with pressure. A count
 |---|---|---|---|
 | 1 | **Theorem A** as above. Uses [5a3f3149], [b018fce0], [9bf982ee] as black boxes. | CLAIM (written proof, internally checked) | [proof.md §§0–6](proof.md) |
 | 2 | **Theorem A′ (accumulation).** Real-analytic filled equilibrium, not all lines closed: infinitely many angular quasisymmetric tori in a compact sub-solid, with any helicities, force the rotation. So a non-axisymmetric one has finitely many such tori in each $\bar V_{s'}$. | CLAIM | [proof.md §9](proof.md#9-corollary-accumulating-quasisymmetric-tori-towards-2b) |
+| 2b | **Theorem A‴ (no interior foliation).** With a nonconstant pressure the nested-torus hypothesis inside the shell can be dropped: real-analytic nonvanishing $B$ on the compact solid bounded by a shell torus, tangent to it, with an angular collar, is rotational. The elliptic line is a closed field line on which $p$ has a strict extremum, found among the regular pressure tori. | CLAIM, in outline (one pass) | [proof.md §11](proof.md#11-with-a-pressure-gradient-no-interior-foliation-is-needed) |
+| 2c | **Smooth outer part.** Analyticity is needed only on $V_{s_c}$ for some $s_c>s_1$ (the core and a thin inner part of the shell); the rest of the shell follows by [22ddbfcd]. | CLAIM | [proof.md §10](proof.md#10-remarks) |
 | 3 | **No transverse irrational torus** (smooth). In a smooth filled equilibrium with rank of $\{dF_k\}$ at most two on a core solid $V_{s_0}$, every irrational torus of rank two in it is tangent to the kernel line $N$. | CLAIM | [proof.md, Lemma 2.4](proof.md#2-waveforms-on-a-smooth-equilibrium) |
 | 4 | **Smooth core criterion** (Proposition 2.5). Smooth filled tube, all triple products $\det(\nabla F_i,\nabla F_j,\nabla F_k)=0$, irrational tori dense, no torus in $Z_1\cup Z_\parallel$: the tube is rotationally symmetric. No pressure gradient needed. | CLAIM | [proof.md §2](proof.md#2-waveforms-on-a-smooth-equilibrium) |
 | 5 | **Identity (E)**: $a\,d\beta-da\wedge\beta=0$ with $X=\nabla\tilde F_i\times\nabla\tilde F_j$, $a=B\cdot X$, $\beta=(B\times X)^\flat$. It is the analytic form of "$A=B\cdot K$ is a flux function" and continues the Boozer (not only the weak) condition. It is independent of the rank condition. | CLAIM (proof); exact at sample points (independence) | [proof.md, Lemma 3.1](proof.md#3-what-analyticity-adds); [checks/check_E.txt](checks/check_E.txt) |
@@ -69,8 +71,13 @@ through $x$ in Boozer time; $\mathcal D=\operatorname{span}\{d\tilde F_k\}$, $N=
 - **Transverse rational bands, smooth, constant pressure.** The bundle description shows that the quasisymmetry and
   transport conditions do not force $h=0$; a rotational subinterval is forced by analyticity of the enclosed solid or
   by one torus of revolution, and I found nothing else. With a pressure gradient I did not work out the analogue.
-- **Theorem A′ with all lines closed** is not written: (E) from discrete tori needs a regular accumulation torus
-  outside $Z$; infinitely many resonant tori lead to $B\cdot\nabla|B|\equiv0$, untreated.
+- **Theorem A′ with all lines closed** is only outlined ([proof.md §9](proof.md#9-corollary-accumulating-quasisymmetric-tori-towards-2b)):
+  resonant tori, a pressure gradient, and accumulation at a regular torus outside $Z$ go through. Not covered:
+  constant pressure, closed lines, non-resonant tori accumulating only at the axis or at a torus inside $Z$. There
+  the notion of quasisymmetry on a single closed-line torus depends on $|\nabla s|$ along it, and the first integral
+  of §5.3 cannot replace the given label.
+- **No interior foliation at constant pressure.** Theorem A‴ has no analogue yet: without given tori a force-free
+  field may be chaotic.
 - **Standalone shells** (no filling) are not touched by the method: it needs an elliptic closed line.
 - The first symbolic version of the check script did not finish in ten minutes and was replaced by exact jet
   arithmetic at sample points. The check is exact at those points only, not a symbolic identity.

@@ -72,8 +72,10 @@ so $Z_\parallel\ne U$.
 ## 2. Waveforms on a smooth equilibrium
 
 This section uses no analyticity of $B$ in space. It uses that $\tau\mapsto\Phi_\tau x$ and its first variation
-are analytic in $\tau$, which holds for every smooth equilibrium by [6102a54e] (then $F(\phi_tx)=|\partial_t\phi_tx|^2$
-and $d_x(F\circ\phi_t)$ are analytic in the magnetic time $t$, and $\tau$ is an analytic function of $t$ along a line).
+are analytic in $\tau$, which holds for every smooth equilibrium by [6102a54e]: then $F(\phi_tx)=|\partial_t\phi_tx|^2$
+and $d_x(F\circ\phi_t)$ are analytic in the magnetic time $t$, and so are $\tau=\int_0^tF(\phi_{t'}x)\,dt'$ and its
+first variation in $x$. Where the rank $r$ is used on a neighbourhood of a torus (Lemma 2.4, Proposition 2.5) it is
+assumed to be at most two there.
 
 **Lemma 2.1 (invariance).** $\Phi_\tau^*\mathcal D_{\Phi_\tau x}=\mathcal D_x$ for all $x,\tau$. Hence $r$ is constant
 on field lines, $\{r\ge k\}$ is open and invariant, $N$ is $\Phi_\tau$-invariant on $\{r=2\}$, and for
@@ -430,9 +432,65 @@ cannot replace the given label on a single torus.
 
 - Theorem A only uses $B$ on $V_{s_2}$, the shell and the solid it encloses. Real-analyticity is needed there only;
   the conclusion is then $[R,B]=0$ on $V_{s_2}$.
+- **Theorem A with a smooth outer part.** Let $B$ be smooth on $U$ and real-analytic only on $V_{s_c}$ for some
+  $s_c>s_1$ (the core and a thin inner part of the shell). The proof runs on $V_{s_c}$ and gives $[R,B]=0$ there. On
+  the rest of the shell $K=\pm R$ by the smooth propagation theorem [22ddbfcd], so $[R,B]=0$ on $V_{s_2}$. Nothing
+  follows outside $S_{s_2}$. So for the seed step analyticity is needed exactly on the solid between an elliptic
+  closed line and the inner edge of the shell.
 - The quasisymmetry found in §5.3 around $\Gamma'$ is relative to the foliation by levels of $m$, not to the given
   core tori. At constant pressure with closed lines the given core tori play no role in the proof.
 - Identity (E) was checked in exact rational arithmetic at sample points on a Beltrami field with a translation
   symmetry (holds), on a symmetric divergence-free field that is not an equilibrium (rank condition holds, (E)
   fails) and on a Beltrami field without symmetry (both fail): [checks/check_E.txt](checks/check_E.txt). This tests
   the formula and its independence of the rank condition, not the theorem.
+
+## 11. With a pressure gradient no interior foliation is needed
+
+Evidence level: **CLAIM, in outline.** The steps are complete as far as I can see, but this section was written last
+and has had one pass only. It cites one more standard fact (the separation property below).
+
+**Theorem A‴.** Let $\bar V\subset\mathbb R^3$ be a compact solid torus and $B$ a real-analytic equilibrium on a
+connected open neighbourhood $U$ of $\bar V$, with $B\ne0$ on $\bar V$, $B$ tangent to $\partial\bar V$ and $p$
+nonconstant. Suppose a collar of $\partial\bar V$ in $\bar V$ is an angular shell: nested regular tori on which $p$ is
+constant, each angular quasisymmetric with one primitive helicity and nonconstant strength. Nothing is assumed about
+field lines or surfaces inside the collar. Then one rotation field satisfies $[R,B]=0$ on $U$.
+
+*Proof.* Field lines in $\bar V$ are complete. Lemma 3.1 holds on $U$ with the same proof. Fix a shell torus $S_b$
+with $w\neq0$ and $dp\ne0$ on it, and let $\bar V_b$ be the solid it bounds.
+
+*Step 1: regular tori.* A compact connected component $\tau\subset\bar V_b$ of a regular level of $p$ is an invariant
+torus (an orientable closed surface with the nonvanishing tangent field $B$), and bounds a compact invariant region
+$W_\tau\subset\bar V_b$. $\operatorname{Crit}(p)\cap\bar V_b$ has finitely many connected components, $p$ is constant on
+each, and none crosses a regular torus. Let $n(\tau)\ge1$ be the number of them inside $W_\tau$ (there is one, since
+$p$ is not constant on $W_\tau$ and is constant on $\tau$). Choose $\tau_0$ with $n(\tau_0)$ minimal and let
+$v_0=p(\tau_0)$. Every regular torus inside $W_{\tau_0}$ then encloses all critical components of
+$\operatorname{int}W_{\tau_0}$; call their union $C_0$.
+
+*Step 2: one nested family.* Let $v'\ne v_0$ be an extreme value of $p$ on $W_{\tau_0}$, say the maximum, attained on
+$E\subset C_0$. Let $v_-<v'$ be the largest of $v_0$ and the critical values below $v'$. For $v\in(v_-,v')$ the level
+$L_v=\{p=v\}\cap\operatorname{int}W_{\tau_0}$ is a nonempty compact regular surface, hence a finite union of regular
+tori, nested because all enclose $C_0$. Between two of them there is no critical point, so $p$ would be constant
+there. So $L_v$ is one torus $\tau_v$. The open set $\{p>v\}\cap\operatorname{int}W_{\tau_0}$ has boundary in $\tau_v$ and
+does not reach $\tau_0$, so it equals $\operatorname{int}W_{\tau_v}$. Hence the $W_{\tau_v}$ decrease as $v\uparrow v'$,
+and $\bigcap_vW_{\tau_v}=\{p=v'\}\cap W_{\tau_0}=E$.
+
+*Step 3: $E$ is one closed field line.* $E$ is a compact, connected, invariant analytic set with empty interior. If
+its two-dimensional part were nonempty, $E$ would separate $\mathbb R^3$ (the two-dimensional part of a compact
+real-analytic set is a cycle modulo two, by the parity of the number of sheets along each one-dimensional stratum,
+as in §5.3; Borel–Haefliger, Sullivan; then Alexander duality). A bounded
+component of the complement lies inside every $\tau_v$, hence in $E$. So $E$ is one-dimensional. Through each of its
+points it contains the orbit, and every local branch is invariant, so $E$ is a compact connected one-manifold: one
+closed field line $\Gamma'$. The tori $\tau_v$, $v\uparrow v'$, are nested regular levels of $p$ that fill a punctured
+neighbourhood of $\Gamma'$ and shrink to it.
+
+*Step 4: rank two.* If $r=2$ somewhere, Lemma 3.3 and Lemma 3.4 with $m=p$ make every $\tau_v$ with $v$ near $v'$
+angular quasisymmetric with nonconstant strength, and [9bf982ee] applies around $\Gamma'$.
+
+*Step 5: rank one.* Lemma 4.1 holds on the interior of $\bar V$ (connected, invariant, with complete field lines). If the transform of the $\tau_v$ is rational on an
+interval, the argument of Lemma 3.2 closes all lines near $\Gamma'$; their periods lie in $T_\phi\mathbb Z$, so are
+constant, against $dT=-\mathcal T\,dp$ on regular levels (§4.3). Otherwise irrational $\tau_v$ are dense, every
+$\tau_v$ is angular quasisymmetric by the argument of §4.3, case (I), and $F$ would be constant on $\Gamma'$ by
+[5a3f3149], against $F=\phi(\theta)$. $\square$
+
+At constant pressure I have no analogue: without given tori the field may be chaotic, and the first integral of
+§5.3 needs closed lines.
