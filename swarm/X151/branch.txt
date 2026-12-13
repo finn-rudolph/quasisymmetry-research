@@ -1,0 +1,15 @@
+Q 54
+2 3 4/3*R0*q2 + 8/3*R1*q1 + 4/3*R2*q0
+zero R 1 1 1/3*k^2*q1
+zero q 1 1 1/3*k^2*R1
+C 338
+3 4 -1/2*J*R0*q3 - 1/2*J*R1*q2 + 1/2*J*R2*q1 + 1/2*J*R3*q0
+2 24 1/8*J*k^2*R2 - 1/8*J*k^2*q2 - 5/4*J*x*R0*q2 + 5/4*J*x*R2*q0 - 3/2*J*R0^2*q2 - 5/2*J*R0*R1*q1 - 1/2*J*R0*R2*q0 + 1/2*J*R0*q0*q2 - 1/2*J*R0*q1^2 + 1/2*J*R1^2*q0 + 5/2*J*R1*q0*q1 + 3/2*J*R2*q0^2 + 29/12*ki^2*nu*R0*q2 + 23/6*ki^2*nu*R1*q1 + 29/12*ki^2*nu*R2*q0 + ni*R0*q2*b02 + 1/2*ni*R0*q2*pp + 2*ni*R1*q1*b02 + ni*R1*q1*pp + ni*R2*q0*b02 + 1/2*ni*R2*q0*pp + R0*q2*I2 + 2*R1*q1*I2 + R2*q0*I2
+zero R 2 1 -1/8*J*k^2*q2
+zero q 2 1 1/8*J*k^2*R2
+J 1180
+4 3 2*ki^2*R1*q3 + 4*ki^2*R2*q2 + 2*ki^2*R3*q1
+3 12 -J*ki^4*nu*R1*q2 + J*ki^4*nu*R2*q1 + 3*ki^2*x*R1*q2 + 3*ki^2*x*R2*q1 - 7*ki^2*R0*R1*q2 - 6*ki^2*R0*R2*q1 - 15*ki^2*R0*q1*q2 - 14*ki^2*R1^2*q1 - 15*ki^2*R1*R2*q0 - 6*ki^2*R1*q0*q2 - 14*ki^2*R1*q1^2 - 7*ki^2*R2*q0*q1
+2 107 -18*J*ki^4*nu*x*R0*q2 + 18*J*ki^4*nu*x*R2*q0 + 179/3*J*ki^4*nu*R0^2*q2 + 635/6*J*ki^4*nu*R0*R1*q1 + 11/3*J*ki^4*nu*R0*R2*q0 - 11/3*J*ki^4*nu*R0*q0*q2 - 21/2*J*ki^4*nu*R0*q1^2 + 21/2*J*ki^4*nu*R1^2*q0 - 635/6*J*ki^4*nu*R1*q0*q1 - 179/3*J*ki^4*nu*R2*q0^2 - J*ki^4*nu*R2*I2^2 + J*ki^4*nu*q2*I2^2 - 8*J*ki^2*ni*R0^2*q2*b02 - 4*J*ki^2*ni*R0^2*q2*pp - 16*J*ki^2*ni*R0*R1*q1*b02 - 8*J*ki^2*ni*R0*R1*q1*pp - 8*J*ki^2*ni*R0*R2*q0*b02 - 4*J*ki^2*ni*R0*R2*q0*pp + 8*J*ki^2*ni*R0*q0*q2*b02 + 4*J*ki^2*ni*R0*q0*q2*pp + 16*J*ki^2*ni*R1*q0*q1*b02 + 8*J*ki^2*ni*R1*q0*q1*pp + 8*J*ki^2*ni*R2*q0^2*b02 + 4*J*ki^2*ni*R2*q0^2*pp - 4*J*ki^2*nu*R2*b20 + 2*J*ki^2*nu*R2*b02 - J*ki^2*nu*R2*pp + 11/4*J*ki^2*nu*R2 + 4*J*ki^2*...
+zero R 2 12 J*ki^4*nu*q2*I2^2 + 4*J*ki^2*nu*q2*b20 - 2*J*ki^2*nu*q2*b02 + J*ki^2*nu*q2*pp - 11/4*J*ki^2*nu*q2 + 3*J*ki^2*x*q2*b11 - J*ni*q2*pp + 2*J*q2*I2 - 3*ki^4*nu*q2*b11 + ki^2*x*q2*I2^2 - 5/4*x*q2 - 7/4*q1^2
+zero q 2 12 -J*ki^4*nu*R2*I2^2 - 4*J*ki^2*nu*R2*b20 + 2*J*ki^2*nu*R2*b02 - J*ki^2*nu*R2*pp + 11/4*J*ki^2*nu*R2 - 3*J*ki^2*x*R2*b11 + J*ni*R2*pp - 2*J*R2*I2 - 3*ki^4*nu*R2*b11 + ki^2*x*R2*I2^2 - 5/4*x*R2 - 7/4*R1^2

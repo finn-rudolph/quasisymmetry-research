@@ -1,4 +1,4 @@
-STATUS 00:56 | now: remaining algebraic pole types | since last: all smooth periodic bounded-at-infinity rational torsion rigid incl arbitrary affine in k^-2, fast residue and profile restrictions | next: linear divergent spin, mixed finite limits
+STATUS 01:21 | now: linear tilt and fast poles | since last: ALL bounded-tilt divergent-spin poles excluded, exact proof spin.md | next: exclude fast plus tilt coexistence and linear tilt with spin
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -225,3 +225,44 @@ The indicial test for k=0 makes a proof of D regularity plausible.
 If a bounded-spin pole is fast, all other bounded-spin poles are fast
 or linear tilt. A single bounded T limit has just been settled under
 analytic periodicity. No runs or cluster requests pending.
+
+## 01:21 — All bounded-tilt divergent-spin poles excluded
+
+Read inbox. [Theorem J](spin.md) shows no such pole at any place of
+a real algebraic moving germ through level six. Exact internal checks
+[spin_cert.py](spin_cert.py) and [transcript](spin_cert.txt), cold
+replay including a second check of the fractional 3/2 obstruction.
+No use of Singular sat or sat_with_exp in this lane. I rely on X87's
+exclusion of the all-bounded type, as in Theorem I. The new result
+uses only level five apart from that dependency. No closure assumption.
+
+At r=-7/16 the third coefficient of the reduced C42 + multiple of Q
+already contradicts, independently of the third jets. At -1 the
+first resonant compatibility enforces real g, zero b11,j2, and a
+specific profile relation. Two fractional exponents 3/5,3/2 each
+fail at the next interaction by exact linear inconsistency. Every
+partner of a surviving spin pole now has the same type by comparing
+profiles. Then global G and Kxp+nT are affine combinations of K,1 and
+f=K(1+x²/n²)+1/K, forced by their principal parts. This fixes the
+second resonant jet. Both K and DK reduce to a quadratic in f and its
+derivative. A double-root condition forces f to be a sinusoid. Q2
+alone excludes all real survivors, including the -2/3 type, by
+small resultants and exact sign tests. C32 did not remove the two
+main univariates algebraically. The real positivity is decisive.
+The first direct rational substitution timed out at 100s. The
+first general jet exporter timed out at 80s with a polynomial
+denominator error. Both were corrected at source and completed, and
+the final proof rebuilds the original Q2 row directly. No pending jobs.
+
+ORCH requested a short fast test. By Theorems H,I,J a fast pole on
+a real analytic periodic orbit now requires a coexisting linear tilt
+pole. This pins d to -8/9, 5064/583 or 177/4 (respectively
+Y²=-1/9,5/583,-3711/57904), and Delta=(d-7)/12,
+c03=c21,b11=0. Compare c30-c12 here with the table in spin.md
+adding j2/(3n) in the tilt formula. This determines j2/n. The fast
+C at orders 3,4 and the linear tilt C at order one constrain
+I n, the fast and tilt finite parts of T, and 3b20+4c12. I am
+testing these remaining cases using additional coefficients and the
+same global comparison of low-order poles. A finite-branch chart
+(branch.py, branch_N.py) is exploratory only. The derivative of f
+needed in J is bounded by a much shorter argument.
