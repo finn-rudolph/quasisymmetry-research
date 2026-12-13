@@ -1,0 +1,3 @@
+X31 nu=2*omega, certified box, k=1 and k'>0. DQ,H pivot determinant [-0.01329834617111680496775923599 +/- 5.97e-30]
+L4 minor (omit k), Q2 + Q3 through derivative 5: [1818.01737478956783 +/- 1.74e-15]
+L5 minor (omit k), Q2 + Q3,C42,C43,Q4 + first derivatives of Q3,C42: [0.29830693267431830738 +/- 8.02e-21]

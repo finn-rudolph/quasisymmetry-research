@@ -34,8 +34,8 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
   Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.
-- X153 brief writer testing S6 §7.5, orbit dimension at fixed compatible profiles.
-  Reserved 4–7, 2 GB, 5 h on Astra Persistent.
+- X153 S6 §7.5, orbit dimension at fixed compatible profiles.
+  Cores 4–7, 2 GB, 5 h on Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
