@@ -1,0 +1,30 @@
+Part 1: GS residual of the first integral: 0
+Part 1: integrability / 2rho = -1/2*E2 rho^4 + 1/2*E1 rho^2 + -1*E0 : True
+Part 2: closed order-one isodynamic meridians (Phi=1, A^2=1): 24 found on the K grid
+  K=0.7  P=0.047779706  x-=1.7630678 x+=70.863522  x*=2K/P=29.301143  alpha=2.5849394e-26  beta=-2.5849394e-26
+  K=1.0  P=0.32973116  x-=1.8959314 x+=11.869975  x*=2K/P=6.0655475  alpha=0.0  beta=-5.1698788e-26
+  K=1.3  P=0.58804897  x-=2.0103142 x+=7.5905347  x*=2K/P=4.4214005  alpha=2.5849394e-26  beta=-2.5849394e-26
+  K=1.6  P=0.8306588  x-=2.1071086 x+=6.0522034  x*=2K/P=3.8523639  alpha=-2.5849394e-26  beta=2.5849394e-26
+  K=1.9  P=1.0627127  x-=2.188792 x+=5.2697833  x*=2K/P=3.5757549  alpha=3.8774091e-26  beta=-1.2924697e-26
+  K=2.2  P=1.2874967  x-=2.258006 x+=4.7996196  x*=2K/P=3.4174844  alpha=0.0  beta=-1.2924697e-26
+  K=2.5  P=1.5071318  x-=2.3170682 x+=4.4874161  x*=2K/P=3.3175599  alpha=0.0  beta=0.0
+  K=2.8  P=1.723019  x-=2.3678753 x+=4.2657345  x*=2K/P=3.2501093  alpha=1.2924697e-26  beta=0.0
+Part 3: off the closure set (I != 0), dI/dpsi for Phi' = 0 and Phi' = 1:
+  K=1.0 P=0.2  I=0.573428  alpha=0.0 beta=0.0
+  K=2.0 P=0.5  I=0.305826  alpha=-1.61559e-26 beta=9.69352e-27
+  K=1.5 P=1.0  I=-0.132732  alpha=0.0 beta=0.0
+Part 4: psi-psi0=-0.04  Phi=0.988 a=0.9532929507 P=0.9928210601 K=1.760039467  closure I=7.8e-10
+Part 4: psi-psi0=-0.03  Phi=0.991 a=0.9651051844 P=1.009532584 K=1.793573604  closure I=5.84e-10
+Part 4: psi-psi0=-0.02  Phi=0.994 a=0.9768276876 P=1.026736689 K=1.828049873  closure I=3.88e-10
+Part 4: psi-psi0=-0.01  Phi=0.997 a=0.9884595834 P=1.04445554 K=1.863510429  closure I=1.94e-10
+Part 4: psi-psi0= 0.00  Phi=1.0 a=1.0 P=1.062712654 K=1.9  closure I=1.03e-25
+Part 4: psi-psi0= 0.01  Phi=1.003 a=1.01144807 P=1.081533 K=1.937566078  closure I=-1.79e-10
+Part 4: psi-psi0= 0.02  Phi=1.006 a=1.022802932 P=1.100943117 K=1.976259141  closure I=-3.57e-10
+Part 4: psi-psi0= 0.03  Phi=1.009 a=1.034063727 P=1.120971236 K=2.016132892  closure I=-5.35e-10
+Part 4: psi-psi0= 0.04  Phi=1.012 a=1.045229604 P=1.141647421 K=2.057244515  closure I=-7.12e-10
+Part 4: FD check at rho=1.76439 Z=-0.373468 (psi=-1.94577e-24, h=0.001): GS residual=-3.46971e-6 (terms ~3.41608), F-Phi(psi)=-1.24143e-6
+Part 4: profiles there: p'=0.91271265  A A'=0.57471935  Phi'=0.3
+Part 4: FD check at rho=1.76439 Z=-0.373468 (psi=-1.94577e-24, h=0.0005): GS residual=-8.67428e-7 (terms ~3.41608), F-Phi(psi)=-3.10357e-7
+Part 4: profiles there: p'=0.91271265  A A'=0.57471935  Phi'=0.3
+Part 4: FD check at rho=1.76439 Z=-0.373468 (psi=-1.94577e-24, h=0.00025): GS residual=-2.16857e-7 (terms ~3.41608), F-Phi(psi)=-7.75893e-8
+Part 4: profiles there: p'=0.91271265  A A'=0.57471935  Phi'=0.3

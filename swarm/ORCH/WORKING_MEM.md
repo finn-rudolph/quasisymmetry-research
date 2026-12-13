@@ -25,8 +25,9 @@ Round files through R22 are frozen.
   A finding of no direct practical implications is welcome.
 - M180 (Fable 5.2 xhigh, cores 8-11, 2 GB, 4 h) tackles Question 2.a with current.
   Its Opus xhigh writer recommended analytic B first. The full smooth question remains in scope.
-- M181 (isodynamic torus, cores 12-15) authorized for Fable 5.2 xhigh, 2 GB, 4 h.
-  Opus xhigh writer started 10:24. Check swarm/.state/brief_M181.jsonl before launch.
+- M181 (Fable 5.2 xhigh, cores 12-15, 2 GB, 4 h) studies continuation through one
+  isodynamic torus. Its Opus xhigh writer's shell tests are numerical. At launch
+  ORCH clarified that exact local existence still needs proof.
 - These two Fable launches use the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
   Sandbox Python fallback installed in swarm/.state/claude-python. See HOWTO.
 - Keep proposals in rounds/R23/LANES.md. The two remaining R22 proposals are on hold.

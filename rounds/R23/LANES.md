@@ -1,4 +1,4 @@
-Last updated 2026-12-13 11:04 by the orchestrator
+Last updated 2026-12-13 11:09 by the orchestrator
 
 # Round 23: lanes
 
@@ -14,12 +14,6 @@ Status: opened 13 Dec 10:07 after round 22's close. The [aim](aim.md) is to simp
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
-
-### In preparation with Opus xhigh brief writers
-
-- **M181 · An isodynamic torus.** [X162](../../swarm/X162/REVIEW.md#open-questions)
-  asks whether a rotation can continue through one constant-strength torus separating
-  two angular regions. Compare finite and infinite orders of Fourier vanishing.
 
 ### Follow-ups from R23
 
@@ -55,3 +49,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X165 | Simpler arguments and general principles for X161 | repository, Astra xhigh, 0-3, 2 GB, cluster | 2026-12-13 10:08, 4 h | REVIEWING. [Four-row simplification and closed P4 axes](../../swarm/X165/result.md) claimed. Referee started 10:58. [C¹ follow-up](../../swarm/X165/INBOX.md) requested after review. Lane 25,611,942 tokens. |
 | X166 | What follows for stellarator design? | repository, Astra persistent, 4-7, 3 GB, cluster | 2026-12-13 10:08, 5 h | RUNNING. [Brief](../../swarm/X166/BRIEF.md) Assess practical implications and identify testable research directions if warranted. |
 | M180 | Question 2.a on an interior QS shell with current | repository, Fable 5.2 xhigh, 8-11, 2 GB, cluster | 2026-12-13 10:56, 4 h | RUNNING. [Brief](../../swarm/M180/BRIEF.md) Start with analytic fields and distinguish shell rigidity from extension. |
+| M181 | Continuation of a rotation through one isodynamic torus | repository, Fable 5.2 xhigh, 12-15, 2 GB, cluster | 2026-12-13 11:09, 4 h | RUNNING. [Brief](../../swarm/M181/BRIEF.md) Separate frequency and rotation, testing finite and infinite orders of vanishing. |
