@@ -1,0 +1,22 @@
+3Q joint maximum -4*P0*T0**2*x - 12*T0**3*ki**2*nu
+Q minimum explicit H degrees (pair 0,1,2,3 and multiplicity) {(0, 1): 2}
+C minimum explicit H degrees (pair 0,1,2,3 and multiplicity) {(0, 1): 2, (1, 1): 3}
+M minimum explicit H degrees (pair 0,1,2,3 and multiplicity) {(0, 1): 1, (1, 1): 2, (0, 2): 4}
+N minimum explicit H degrees (pair 0,1,2,3 and multiplicity) {(0, 1): 1, (1, 1): 2, (0, 2): 4, (2, 1): 4, (3, 1): 4}
+zero rate Q 6 - 2*a at a=3: 0
+zero rate M -3*a*d/2 + a + 9*d/2 - 11 at a=3: -8
+spin square -1 rate-one QC determinant 2
+  Q 2*(3*a + d + 2*z - 12)/3
+  C (33*a + 6*d + 22*z - 78)/4
+  M (9*a*d - 438*a + 3*d**2 + 6*d*z - 140*d - 292*z + 1284)/2
+  N -4*(3*a*d + 63*a + d**2 + 2*d*z + 2*d + 42*z - 180)/15
+  solve {a: -d/3 - 2*z/3 + 4}
+  remaining [27/2 - 5*d/4, 21*d - 234] inconsistent d values [54/5, 78/7]
+spin square 1/2 rate-one QC determinant 2
+  Q -2*(3*a - d + z - 6)/3
+  C -(15*a - 3*d + 7*z - 21)/2
+  M -(9*a*d + 177*a - 3*d**2 + 3*d*z - 73*d + 91*z - 348)/2
+  N (12*a*d - 129*a - 4*d**2 + 4*d*z - 9*d - 35*z + 117)/15
+  solve {a: 2*d/3 + 7/2, z: -d - 9/2}
+  remaining [14*d + 69, -12*d/5 - 59/5] inconsistent d values [-69/14, -59/12]
+PASS
