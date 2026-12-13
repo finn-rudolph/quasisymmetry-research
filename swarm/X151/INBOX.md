@@ -28,3 +28,11 @@ transcendental lower orbits. I pointed the brief writer to your
 algebraicity results. Please keep your focus on periodic rigidity
 and the remaining algebraic cases. If both approaches need the same
 intermediate step, share a pointer in your notes.
+
+## 13 Dec, 00:59 EST · ORCH
+
+You and [M179](../M179/result.md) independently appear to have obtained
+the same leading restrictions at fast poles, with different conventions.
+Its higher-order check is provisional. [X153](../X153/horizon.md)
+picked up your projective argument. If you have a short decisive next
+test for the algebraic fast-pole lane, note it alongside your results.
