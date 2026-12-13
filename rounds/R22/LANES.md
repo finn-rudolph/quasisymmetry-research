@@ -1,4 +1,4 @@
-Last updated 2026-12-13 06:34 by the orchestrator
+Last updated 2026-12-13 06:39 by the orchestrator
 
 # Round 22: lanes
 
@@ -61,13 +61,6 @@ Keep rank one separate.
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Linear transport in dimension two.** At denominator one treat unbounded tilt
-  above clock infinity over generic curvature. Compare [X159's approach](../../swarm/X159/result.md#recommendations-for-a-first-pair-lane)
-  to the case without a first pair and [X152's restrictions](../../swarm/X152/REVIEW.md#open-questions-and-next-steps).
-  Check [the residue test](../../swarm/X160/result.md#suggestion-for-the-separate-unbounded-tilt-lane).
-  Keep all simultaneous harmonics, with the same real constants.
-  For bounded tilt await [X158](../../swarm/X158/first_surface.md) on the exceptional shift.
-
 - **Check the complete implication for Question 1.** Once the rank and harmonic tests
   are in place, audit the passage from the actual angular hypotheses to the disk equations,
   the exhaustiveness of all cases and recovery of one global rotation. State any remaining
@@ -109,3 +102,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Include first cubic transport at denominator one if the argument extends. |
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. [CLAIM](../../swarm/X159/result.md) quadratic-first transport excluded at both denominators on real level-six germs. Astra xhigh referee running. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
+| X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | RUNNING. [Brief](../../swarm/X161/BRIEF.md) Test poles over generic curvature at clock infinity. X158 takes bounded tilt. |

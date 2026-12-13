@@ -66,7 +66,7 @@ on 8e95003, the R21 close. R21's files are frozen.
   Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
 - X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
   level five with the first pair. Dimension exactly two at level six by X152.
-- X161 brief writer on unbounded tilt for first pair in dimension two. Reserved 0–3,
+- X161 running on unbounded tilt for first pair in dimension two. Cores 0–3,
   3 GB, 5 h Astra Persistent. Next prioritize a review lane on the full chain of
   implications for Q1, naming any remaining inputs. X158 handling bounded tilt.
 - M178's referee found false positives for the automatic closure flags. Check the two

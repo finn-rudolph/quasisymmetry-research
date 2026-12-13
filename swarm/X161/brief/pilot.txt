@@ -1,0 +1,11 @@
+Q r 1 bare max 4 after subtracting heads and setting p jets zero 2 first linear remainder max -1
+Q r 2 bare max 6 after subtracting heads and setting p jets zero 4 first linear remainder max -1
+C r 1 bare max 5 after subtracting heads and setting p jets zero 4 first linear remainder max 1
+C r 2 bare max 8 after subtracting heads and setting p jets zero 6 first linear remainder max 2
+M r 1 bare max 6 after subtracting heads and setting p jets zero 6 first linear remainder max 3
+M r 2 bare max 10 after subtracting heads and setting p jets zero 10 first linear remainder max 5
+second or absent H = (26*b**2 + 132*b*h + 69*b + 119*h + 20)/2 resultant = 13*(3403395072*h**5 + 380446176*h**4 + 273012778*h**3 - 66022260*h**2 + 3036495*h - 938350)/16
+first H = (52*b**3 + 152*b**2*h + 66*b**2 + 70*b*h + 15*b - 30*h**2 - 15*h)/2 resultant = 195*h*(2*h + 1)*(703991644160*h**7 + 349683847424*h**6 - 3704072896*h**5 + 7104424400*h**4 - 2051040356*h**3 - 203941314*h**2 - 14630220*h - 486675)/8
+constant b,h (0, 0) f and two rates [5, 2, 1]
+constant b,h (-1/4, 0) f and two rates [7/4, 5/4, 1/2]
+constant b,h (-1/20, -1/80) f and two rates [169/40, 9/5, 7/8]
