@@ -75,6 +75,11 @@ $$
 \end{split}
 $$
 where the last term is independent of $p,T,X$.
+The driver obtains (1) and (2) by differentiating the polar formulas
+for $Dp,DT$ once, substituting directly in the exported $3Q_2$ and
+reducing by $T^2+p^2-G$. In (1) the denominator has degree one in
+$p$ at the limit, and the numerator of $Dp$ has degree at most three
+after $X=px$.
 
 If $X$ is algebraic over $\mathbb C(k,p)$, take **any** place at
 $p=\infty$ over generic $k$, using Puiseux series in $1/p$ over
@@ -154,7 +159,8 @@ applies after pulling out $g$ throughout.
 
 For II, $w$ tends to the positive decay exponent of $x$ if $x$
 is not identically zero. If $x=0$ identically, $w$ is bounded
-when $g\to0$ by $Q$, or when $g$ is a unit or divergent by $C$.
+when $g\to0$ by (1), since $U,V=O(G)$ and $A/k^2\to2$.
+When $g$ is a unit or divergent use $C$.
 Indeed if $w$ diverges, $E^i w=O(w)$, and $C/(gw^3)$ tends to 2
 in the latter cases by the same leading coefficient test with $r=1$.
 This argument works also at a pole of $g$ at zero, since when $x=0$

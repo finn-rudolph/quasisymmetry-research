@@ -4,6 +4,8 @@ fast matrix Matrix([[1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [2, 0, 3, 0, 0
 fast spectrum and semisimple degree one PASS
 rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
 N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+indicial rows (J = exponent) [-X*J + X, 8/3*X*J^2 - 16/3*X*J + 8/3*X + 8/3*V*J^2 - 8*V*J + 16/3*V, U*J^3 - 8*U*J^2 + 19*U*J - 12*U]
+indicial pivots PASS
 constant [('Ric', 0), ('Q', 0), ('C', 0), ('M', 0), ('N', 0)]
 order 2 identity PASS
 order 3 log identity PASS

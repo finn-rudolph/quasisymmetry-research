@@ -96,7 +96,15 @@ def iso():
     assert ((M+2*sp.eye(7))*h).applyfunc(sp.expand).is_zero_matrix
     assert sp.expand((U*h)[0])==(4*d+9)/4
     assert (M-sp.eye(7)).rank()==6 and (M+3*sp.eye(7)).rank()==6
-    assert V[:,[0,2,3,4,6]].rank()==4
+    # With y=0 the only two tangents have rates 1 and -3.
+    # Cutting further by U-V=0 retains exactly the positive one.
+    zero_y=sp.eye(7)[5,:]
+    equal=sp.eye(7)[0,:]-sp.eye(7)[1,:]
+    K=V.col_join(zero_y)
+    assert K.col_join(equal).rank()==6
+    for rate in (1,-3):
+        f=K.col_join(M-rate*sp.eye(7)).nullspace()
+        assert len(f)==1 and ((equal*f[0])[0]==0)==(rate==1)
     assert sp.factor(M.charpoly().as_expr())==sp.sympify('(lambda1-1)*(lambda1+2)*(lambda1+3)*(lambda1+6)*(4*lambda1**3+12*lambda1**2-lambda1-12)/4',locals={'lambda1':M.charpoly().gen})
 
 def torsion():

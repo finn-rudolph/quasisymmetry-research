@@ -17,6 +17,8 @@ class Angular(Chart):
     def red(f):return divmod(self.map(f,x=self.zero,a=self.zero,s=-2*b,z=self.zero,c=self.zero,m=self.zero),pol)[1]
     for f in self.fs:
         assert not red(f)
+        for nm in ('x','a','b','s','z'):
+            assert not red(f.derivative(self.idx[nm])).derivative(self.idx['y'])
         C=red(f.derivative(self.idx['c']))
         diff=C-g['I2']*(red(f.derivative(self.idx['b']))-2*red(f.derivative(self.idx['s'])))
         assert not diff
@@ -27,6 +29,11 @@ class Angular(Chart):
     for t0 in [-1,1]:
         M=sp.Matrix([[expr(self,red(f.derivative(self.idx[j])).subs(dict(v=t0,b=0))) for j in 'x v a b s z'.split()] for f in self.fs])
         assert M.rank()==4 and (M*sp.Matrix([-4,-sp.Rational(t0,2),1,0,0,0])).is_zero_matrix and (M*sp.Matrix([0,1,0,-1,2,0])).is_zero_matrix
+        names='x v a b s z'.split()
+        L=sp.Matrix([[expr(self,red(self.field[k].derivative(self.idx[j])).subs(dict(v=t0,b=0,y=0)))
+                      for j in names] for k in names])
+        for rate,w in [(0,[-4,-sp.Rational(t0,2),1,0,0,0]),(-2,[0,1,0,-1,2,0])]:
+            assert ((L-rate*sp.eye(6))*sp.Matrix(w)).is_zero_matrix
         print('fixed',t0,'rank',M.rank(),'pivots',M.rref()[1],flush=True)
         print('kernel',[list(h) for h in M.nullspace()],flush=True)
 if __name__=='__main__':

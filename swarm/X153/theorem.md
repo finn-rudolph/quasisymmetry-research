@@ -87,13 +87,26 @@ Consequently the closure has dimension one, since $k$ varies.
 
 * The inputs here are [X28's hierarchy](../X28/higher_order_reduction.md)
   in [X87's exported equations](../X87/exporter.md), with the
-  explicit base equations in the brief. We do not address whether
+  explicit base equations in the brief. [verify_rows.py](verify_rows.py)
+  compares them with [Q5's disk recurrence](../../rounds/R22/strategy/review/rows.py)
+  as Laurent polynomials in free arclength jets and profile variables.
+  [All six rows agree](verify_rows.txt) through level five. It also
+  substitutes the solved polar flow directly into the unreduced
+  $Q_2,C_{32},Q_3$, recovering $0,0,R$ before scaling the last row.
+  This cross-check does not address whether
   another physical branch is governed by these rows.
 * From X151 we use the [polar elimination](../X151/polar.py),
   the raw arclength jets and necessary lower-row subtractions
   [speed.py](../X151/speed.py), [reduced.py](../X151/reduced.py),
   [pole7.py](../X151/pole7.py) with [drop43.txt](../X151/drop43.txt),
   and the [Laurent jet engine](../X151/infty_series.py).
+  In the raw reductions $Q=Q_2$, while $C,M,N$ are respectively
+  $C_{32},Q_3,C_{43}$ modulo the differential ideal of preceding
+  rows. In particular the jet replacement in the reduction of $M$
+  replaces $D^i p$ by
+  $D^{i-1}(Dp-3Q_2/(2k^2))$ in selected terms. The subtraction for
+  $N$ uses only polynomial multiples of derivatives of $Q,C,M$.
+  These operations preserve necessity for all profiles.
   The principal families and projective strategy are from
   [X151's projective reduction](../X151/projective.md). Here the
   families are checked directly on the compactified quartic.
@@ -117,6 +130,8 @@ proved there. The two large identities in Proposition S are checked
 by exact multiplication over $\mathbb Q$.
 
 ~~~sh
+export PYTHONDONTWRITEBYTECODE=1
+SW_MEM_GB=2 swarm/sw run X153 swarm/X153/verify_rows.py
 SW_MEM_GB=2 swarm/sw run X153 swarm/X153/verify_horizon.py
 SW_MEM_GB=2 swarm/sw run X153 swarm/X153/verify_lifts.py
 SW_MEM_GB=2 swarm/sw run X153 swarm/X153/verify_directions.py

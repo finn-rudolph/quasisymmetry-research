@@ -29,6 +29,9 @@ class PolyLog(Log):
     for k,v in [('Ric','X'),('Q','P'),('C','U')]:
         val=self.pivot_at(second,k,v)
     assert not any(h for k,h in second.items() if k!='N')
+    assert self.X[2]==-n*n-A*A and not self.U[2]
+    slope=n*n*(d/2+3*b20-3*g['b02']-3*self.one/4)+3*n*A*B+(d/2+2)*A*A
+    assert self.V[2]==Z+W*slope
     assert self.V[2].derivative(self.idx['W'])==n*n+2*A*A+5*second['N']/32
     print('order 2 identity PASS',flush=True)
     # clone first three terms and use temporarily
@@ -44,6 +47,7 @@ class PolyLog(Log):
     f=self.evaluate(3)
     assert not self.V[2].derivative(self.idx['W'])
     sol=self.pivot_at(f,'M','c30',affect=True)
+    assert sol==7*S*(g['c03']-g['c21'])/5+g['c12']-ni*g['j2']/5-d*d/120-d/10+13*self.one/40
     print('c30',sol,flush=True)
     self.replace(dict(c03=g['c21']))
     f=self.evaluate(3)

@@ -37,6 +37,6 @@ def main():
         assert r['basis'].strip()==result
     assert Q.test1(4,22,0,45)['basis'].strip()=='1'
     result=Q.test1(7,22,0,150)['basis']
-    assert 'B^2+2*B+1' in result
+    assert 'B^2+2*B+1' in result.strip().split(',')
     print('HORIZON CLASSIFICATION PASS')
 if __name__=='__main__':main()

@@ -7,6 +7,38 @@ from polar import derive
 def scalar(q,f):
     return sp.factor(expr(q,f,{'R0':sp.Symbol('h'),'R1':sp.Symbol('w')}))
 
+def norm_equation(r,F):
+    """Derive the two angular formulas directly from the exported Q2."""
+    k,n,p,T,X,G,U,V,b,s=sp.symbols('k n p T X G U V beta s')
+    d,I,B,H,x,b20,b02=sp.symbols('d I2 b11 H x b20 b02')
+    a=U*(p-X)/(2*G)
+    P1,T1=a*p-b*T,a*T+b*p
+    DX=X**2+n**2*(1-k**-4)+2*n*T/k**2
+    Da=((V/G-(U/G)**2)*(p-X)**2+U*(P1-DX)/G)/2
+    env=dict(ki=1/k,nu=n,ni=1/n,x=X,pp=2-4*b20+2*b02-d,P0=p,T0=T,
+             P1=P1,T1=T1,P2=(Da-b*b+a*a)*p-(s+2*a*b)*T,
+             T2=(Da-b*b+a*a)*T+(s+2*a*b)*p)
+    row=sp.rem(sp.expand(3*expr(r,F['Q'],env)),T*T+p*p-G,T)
+    A=4*U+2*k*k
+    gamma=4*V-2*U+d*k*k
+    D=A*T+4*n*G/k**2
+    num=sp.expand(row+D*b)
+    assert not ({b,s}&num.free_symbols)
+    assert sp.expand(num).coeff(X,2)==gamma and sp.degree(num,X)==2
+    # Dp=(D*a*p-T*num)/D at T/p -> -j. Degrees at this step
+    # are in p with X=x*p. The norm relation already eliminated T^2.
+    j=sp.I
+    N=sp.expand((D*a*p-T*num).subs({X:x*p,T:-j*p}))
+    assert sp.degree(N,p)<=3
+    K=I**2-3*j*B
+    lim=8*U-4*V+(8*V-6*U+4*G-4*K+6*k*k)*x-gamma*x*x
+    assert not sp.expand(N.coeff(p,3)+j*lim)
+    value=sp.expand(num.subs({G:H-k*k/4,U:-k*k/2,V:-k*k}))
+    h=sp.expand(value-(d-3)*k*k*X*X-(4*(I*I-H)*p+12*B*T+6*n*k*k*B)*X+
+                12*n*B*p/k**2-4*n*((I**2-3*(H-k*k/4))/k**2-d)*T)
+    assert not ({X,p,T}&h.free_symbols)
+    print('norm equation, angular formulas (1) and (2) PASS',flush=True)
+
 def bases(q):
     x,g,Z,d,h,w=sp.symbols('x g Z d h w')
     for i in [1,2,3]:
@@ -35,6 +67,8 @@ def highest(q,raw,rows):
     for k,degree in [('Q',2),('C',3),('M',4),('N',5)]:
         tab=group(raw,rows[k],x=1,**{t+str(i):i for t in ['R','q'] for i in range(9)})
         assert max(tab)==degree
+        assert max(group(q,q.F[k],**{'q'+str(i):1 for i in range(6)}))<=1
+        assert not q.F[k].subs(dict(x=0)).derivative(q.idx['Z'])
     x,g,Z,d,h,w=q.ctx.gens()[:6]
     # large Dp/p compared to p, x bounded
     R=2*q.one;A=g/2;mp={}
@@ -85,10 +119,11 @@ def boundaries():
     X,Y,B,V,A,C,W,d,h=G.ctx.gens()
     K=[f.subs(dict(X=0,Y=1,V=0,W=0)) for f in G.red]
     res=run(K,['A','B'])
-    assert '4096*A^3+768*A^2+48*A+1' in res['basis']
+    basis=res['basis'].strip().split(',')
+    assert '4096*A^3+768*A^2+48*A+1' in basis
     poly=sp.Symbol('B')
     assert sp.factor(2*poly**3-2304*sp.Rational(1,16)**2-4*poly+3*poly**2+15+5*poly-6)==poly*(poly+1)*(2*poly+1)
-    assert '2*B^3-2304*A^2+64*A*B+3*B^2-240*A+5*B-6' in res['basis']
+    assert '2*B^3-2304*A^2+64*A*B+3*B^2-240*A+5*B-6' in basis
     for i in [-1,0,1]:
         sub=dict(v=q.zero,x=q.zero,b=i*y/4,a=-y/4,K=q.zero)
         F=q.ff
@@ -118,6 +153,7 @@ def boundaries():
 if __name__=='__main__':
     # Run raw exporter once, assemble the compact rows once.
     r,F=build()
+    norm_equation(r,F)
     raw,rows=signed(r,F)
     q=Face()
     q.load((raw,rows))

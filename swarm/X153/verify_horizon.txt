@@ -7,42 +7,42 @@ b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
 b3 0 0
 resonance identities + homogeneity pass
 case 4 ['W', 'J', 'd'] N 24 sizes [2, 0, 0, 1, 0, 0, 1, 1, 2, 0, 1, 1, 2, 0, 1, 1, 2, 2]
-Singular True  0.05 84640 6f179827d0e535ce4a2e74b493a74773326cc4c842f16c17e8d654f52b232ed7
+Singular True  0.05 86280 6f179827d0e535ce4a2e74b493a74773326cc4c842f16c17e8d654f52b232ed7
 dim 1
 size 4
 basis J^2,W*J,144*W^2+d^2,J*d^2
 case 5 ['B', 'W', 'J'] N 24 sizes [5, 1, 0, 2, 0, 3, 11, 4, 13, 6, 17, 7, 21, 10, 25, 13, 30, 8]
-Singular True  0.05 84640 01d1abf8649ab6b28ee74c4a1cebfe6acf7e5496332e2766567fc5b7708f4e16
+Singular True  0.07 86280 01d1abf8649ab6b28ee74c4a1cebfe6acf7e5496332e2766567fc5b7708f4e16
 dim 0
 size 3
 basis J,6*B+W,W^2+36
 case 6 ['W'] N 24 sizes [2, 0, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 3, 0, 3, 0, 3, 2]
-Singular True  0.05 84640 2262ef4c69dea9af3cdfaed5918cbb2af57a69ca9d52f0068b5fadacd103c0fc
+Singular True  0.07 86280 2262ef4c69dea9af3cdfaed5918cbb2af57a69ca9d52f0068b5fadacd103c0fc
 dim -1
 size 1
 basis 1
 case 7 ['W', 'J'] N 24 sizes [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-Singular True  0.05 84640 857e506d394fe002471ead2523ff19fd10ac3ef74cb39a6b2ec4d036577ca964
+Singular True  0.05 86280 857e506d394fe002471ead2523ff19fd10ac3ef74cb39a6b2ec4d036577ca964
 dim 0
 size 3
 basis J^2,W*J,W^2
 case 2 ['A', 'J', 'd', 'h'] N 24 sizes [4, 0, 0, 0, 0, 0, 9, 0, 11, 0, 14, 0, 17, 0, 20, 0, 24, 5, 2]
-Singular True  0.07 84640 6f263ef8b733997f419bbb5a01fe0788aa08270416ae702da24ca7d473a522cc
+Singular True  0.07 86280 6f263ef8b733997f419bbb5a01fe0788aa08270416ae702da24ca7d473a522cc
 dim -1
 size 1
 basis 1
 case 3 ['B', 'W', 'Y', 'd', 'h'] N 24 sizes [10, 0, 0, 0, 0, 0, 32, 0, 47, 0, 64, 0, 89, 0, 114, 0, 151, 2, 2, 25]
-Singular True  0.06 84640 64191b0488245124c17896f3347e40076a2788d64ea1dd010730b1887f3aac3e
+Singular True  0.06 86280 64191b0488245124c17896f3347e40076a2788d64ea1dd010730b1887f3aac3e
 dim -1
 size 1
 basis 1
 mode 4 N 22 size [5, 3, 6, 13, 11, 22, 18]
-Singular True  0.05 84640 b9bb2cfba6e8a403c2fc68cc92fa378bab2cefbb75d0df145d81f14a64b427f4
+Singular True  0.07 86280 b9bb2cfba6e8a403c2fc68cc92fa378bab2cefbb75d0df145d81f14a64b427f4
 dim -1
 size 1
 basis 1
 mode 7 N 22 size [10, 13, 27, 37, 50, 65, 82]
-Singular True  27.21 84640 e4f57c656e9a2f3ec08b1fbc64b6f38c741f8668d8957dd4fa044a889f551542
+Singular True  23.85 86280 e4f57c656e9a2f3ec08b1fbc64b6f38c741f8668d8957dd4fa044a889f551542
 dim 0
 size 5
 basis 63*Y+2528*B+144*W+1664,21*d-832*B-108*W-184,W^2-12*W+36,B*W-6*B+W-6,B^2+2*B+1

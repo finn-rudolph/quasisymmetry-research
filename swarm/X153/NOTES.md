@@ -1,4 +1,4 @@
-STATUS 02:20 | now: audit of full (Tp) CLAIM in theorem.md | since last: all proofs written, exact product checks passed | next: dependency and gap checks
+STATUS 02:31 | now: full (Tp) CLAIM audited | since last: Q5/X87 agree, all eight checks passed | next: final report and referee handoff
 # X153 work log
 Started 00:27 EST on Dec 13. Deadline 05:27 EST. Use
 `SW_MEM_GB=2 PYTHONDONTWRITEBYTECODE=1 swarm/sw run X153` from root.
@@ -255,3 +255,25 @@ checked on the quartic here, removing the cached principal_rows.txt
 dependency. Key inputs from X151 are the polar and signed reductions,
 Laurent engine, projective families and strategy. No reliance on
 their new angular lemmas or on Theorem L for algebraicity.
+
+## 02:31 — Verification and audit
+
+Inbox read through 02:08. The seven drivers in the previous version
+of theorem.md passed in sequence. I checked additional details and
+reran the affected scripts. In verify_directions.py the earlier matrix
+column test for the second section at u=-1/2 set V=0 instead of U=V.
+The printed kernel already gave the claimed dimension. The driver now
+checks U=V and both eigenvectors directly, and angular.py checks the
+curvature independence and fixed-point eigenvectors. verify_G.py now
+checks both angular substitutions in the raw Q2 equation, including the
+degenerate coefficient A=0. verify_fast.py derives the indicial matrix
+with a symbolic exponent and checks the variables in the remainders.
+The proof text gives the matrix and the precise graded field argument.
+All these stronger checks passed. No sat operation used.
+
+I also added [verify_rows.py](verify_rows.py) and its
+[transcript](verify_rows.txt), comparing X87/X151 with Q5 on the full
+Laurent jet ring. All six rows through level five agree coefficient
+by coefficient. Substitution into uneliminated Q2,C32,Q3 also checks
+the polar elimination. No remaining runs or cluster requests.
+Everything here is still internal, including this input cross-check.

@@ -47,23 +47,27 @@ Here is the precise grading used below. On each finite quotient by
 a maximal ideal power take the generalized eigenspaces of $\Delta$.
 They pass surjectively to the previous quotient. Lift a generalized
 eigenbasis of the cotangent space compatibly in these spaces, taking
-$z$ as one of the degree-one lifts. This is possible because $c$
-itself has order one on any such branch where its linear class is
-nonzero. In fact if its linear class were zero then the first
-nonzero maximal-ideal graded part of $z$ would have eigenvalue 1
+$z$ as one of the degree-one lifts. If its linear class were zero,
+the first nonzero maximal-ideal graded part of $z$ would have eigenvalue 1
 on a quotient of a symmetric power of degree at least two, impossible.
 The possible eigenvalues in that power are sums of the indicated
 positive integers. Thus each degree stabilizes in the finite quotients,
 and generalized degree $r$ times generalized degree $s$ has degree
 $r+s$ by Leibniz. The lifts generate the completion, and projection
 onto each degree shows that the ideal of relations is homogeneous.
-So $\mathcal A$ is the completion of a positively graded finitely
-generated domain of dimension two. The same projections apply to
-the quotient defining the invariant curve branch.
+Indeed the part of any relation of a given weight is a finite
+polynomial which vanishes modulo every maximal ideal power. So
+$\mathcal A$ is the completion at the vertex of a positively graded
+finitely generated domain of dimension two. The same projections
+apply to the quotient defining the invariant curve branch.
 
 Write each function as $\sum_{r\ge0} z^r f_r$, with $f_r$ in the
-degree-zero subfield $F$ of the graded fraction field. This field
-has transcendence degree one since $z$ has degree one. On the graded
+degree-zero subfield $F$ of the graded fraction field. Its elements
+are ratios of homogeneous elements of equal degree. The fraction
+field is $F(z)$ since one can divide every homogeneous element of
+degree $r$ by $z^r$. The independence of distinct degrees after
+clearing homogeneous denominators makes $z$ transcendental over
+$F$, so $F$ has transcendence degree one. On the graded
 ring put $\mathcal N=\Delta-\mathrm{Euler}$, a derivation nilpotent
 on each finite degree. It kills $z$ and induces a derivation on
 $F$. In particular $f_r$ can be replaced by the polynomial
@@ -100,10 +104,18 @@ From $\mathsf X+V,U$ iterate the normalized arclength jets by
 $f_{i+1}=V(i+1-\Delta)f_i$. These rules follow directly from
 $D=-V\Delta/z$. All orders are therefore triangular.
 
-The indicial determinant of Riccati, $Q,C$ is proportional to
-$(r-1)^3(r-2)(r-3)(r-4)$ as in X151. Its diagonal pivots in
-$\mathsf X,V,U$ have a simple zero at $r=2$ in $V$ and at $3,4$
-in $U$. The log rule substitutes $r+\partial_w$. Thus off resonance
+For Riccati, $Q,C$, the linear terms in the unknown coefficients
+of $\mathsf X,V,U$ at order $r$ have matrix
+$$
+ \begin{pmatrix}
+ 1-r&0&0\\
+ 8(r-1)^2/3&8(r-1)(r-2)/3&0\\
+ 0&0&(r-1)(r-3)(r-4)
+ \end{pmatrix}.
+$$
+The driver derives this by varying the constant jets at a symbolic
+exponent. The determinant agrees up to a constant with X151. The
+log rule substitutes $r+\partial_w$. Thus off resonance
 the polynomial solution is unique without increasing the degree
 of the forcing. A simple resonance adds a constant of integration
 and increases the possible degree by one. This also follows by
