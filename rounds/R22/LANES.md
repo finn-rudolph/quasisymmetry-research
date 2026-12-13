@@ -1,4 +1,4 @@
-Last updated 2026-12-13 04:50 by the orchestrator
+Last updated 2026-12-13 04:58 by the orchestrator
 
 # Round 22: lanes
 
@@ -59,9 +59,9 @@ its arclength derivative are algebraically independent at every point. Keep rank
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Linear transport.** At denominator one, first target transcendence degree three over
-  the constants using [X152's signed directions](../../swarm/X152/signed.md). Treat the
-  dimension-two unbounded tilt separately. Keep later harmonics and common profiles.
+- **Linear transport in dimension two.** At denominator one handle the unbounded tilt
+  over generic curvature and the exceptional bounded shift in [X152's review](../../swarm/X152/REVIEW.md#open-questions-and-next-steps).
+  Keep all simultaneous harmonics, with the same real constants.
 
 ### Conditional pressure work
 
@@ -98,3 +98,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | RUNNING. [Brief](../../swarm/X157/BRIEF.md) Cover both kernel orientations and flat residual minima. |
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Include first cubic transport at denominator one if the argument extends. |
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | RUNNING. [Brief](../../swarm/X159/BRIEF.md) Prioritize denominator two. Include denominator one with both later cubic harmonics if possible. |
+| X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | RUNNING. [Brief](../../swarm/X160/BRIEF.md) Test noncircular axes at denominator one with all later modes present or allowed to vanish. |

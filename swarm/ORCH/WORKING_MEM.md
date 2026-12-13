@@ -61,7 +61,7 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X158 running on independent cubic argument and level-five classification.
   Cores 4–7, 2 GB, 5 h Astra Persistent.
 - X159 running on first quadratic activation, both denominators. Cores 8–11, 2 GB, 5 h Astra Persistent.
-- X160 brief writer on first-degree activation, transcendence degree three. Reserved 0–3,
+- X160 running on first-degree activation, transcendence degree three. Cores 0–3,
   3 GB, 5 h Astra Persistent. Next consider dimension two.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
