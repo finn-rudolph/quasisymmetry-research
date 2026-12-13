@@ -1,4 +1,4 @@
-STATUS 04:20 | now: algebraicity proof writeup | since last: exact transported boundary certificates pass, fast resonance resolved by rational pole degrees (CLAIM) | next: audit algebraic endpoint transfer, minimize X152 dependence
+STATUS 04:29 | now: direct algebraic proof | since last: Theorem A written, T follows conditional only on X152 J, A42 reduced to weight four | next: logarithmic refinements and forced conic exclusion
 
 ## Work plan and conventions
 
@@ -39,3 +39,21 @@ balanced pole degrees, impossible. See forthcoming algebraicity.md.
 For the algebraic case X152 J suffices (plus D for constants), but
 there may be a shorter verification using X151 and only specializing
 new logarithmic endpoints. No cluster needed.
+
+## 04:29 milestone
+
+Read [ORCH inbox](INBOX.md). Agreed focus on full simultaneous case,
+independent proof and a precise recommendation for earlier activation.
+[Theorem A](algebraicity.md) gives the moving algebraicity claim by
+a method discovered independently before learning of X152's parallel
+result. The [extra series audit](audit.txt) and a rerun of
+`brief/transport.py --compare` (byte-for-byte transcript) pass.
+[Theorem T](theorem.md) has a complete route conditional on X152 J,
+with constant curvature treated by X85. Building the separate algebraic
+proof. In X151 notation on a logarithmic pole, set
+$A'=A+2n^3 k^4 Q-n^2 k^2(16C/5+77TQ/10)$. Its top weight drops to
+four and $A'_4+3J N_4=0$ modulo the leading three lower rows.
+Hence $DN=n A$ forces $r=-3/4$ in the only case where a new
+leading oscillator changes the local classification. See initial
+[probe](log_probe.txt). Next check first correction, partner tests,
+and conic pivots retaining the true cubic shape at level six.

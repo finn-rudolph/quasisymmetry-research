@@ -1,0 +1,32 @@
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+lead Q 4 10 [('x', 1), ('P0', 3), ('P1', 2), ('P2', 1), ('T0', 2), ('T1', 2), ('T2', 1)]
+Q 0 2/3 0
+Q 1 1 0
+lead C 5 23 [('x', 2), ('P0', 3), ('P1', 2), ('P2', 1), ('P3', 1), ('T0', 3), ('T1', 2), ('T2', 1), ('T3', 1)]
+C 0 2/3 0
+C 1 1 -9*T0^3 - 9*T0
+lead M 6 55 [('ki', 2), ('x', 3), ('P0', 6), ('P1', 3), ('P2', 2), ('P3', 1), ('T0', 4), ('T1', 2), ('T2', 2), ('T3', 1)]
+M 0 2/3 208/9*ki^2*T0^4 + 4192/81*ki^2*T0^2 + 2320/81*ki^2
+M 1 1 -27*ki^2*T0^4 - 27*ki^2*T0^2
+lead N 7 113 [('x', 4), ('P0', 7), ('P1', 3), ('P2', 2), ('P3', 1), ('P4', 1), ('P5', 1), ('T0', 4), ('T1', 3), ('T2', 2), ('T3', 1), ('T4', 1), ('T5', 1)]
+N 0 2/3 -4096/243*T0^2 - 4096/243
+N 1 1 -36*T0^4 - 420*T0^2 - 384
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+rows [('Q', 46), ('C', 260), ('M', 813), ('N', 2241)]
+N sha256 7736c8f00a04f60ff79e9247c2889038c168e9bb1a7cbc107f7e4a450401a52d
+boundary group count 197 den exponent 5
+other profiles 0 0
+N size 242 vars [('x', 5), ('v', 3), ('a', 5), ('b', 4), ('s', 2), ('y', 3), ('d', 2), ('H', 1)]
+N lift agrees with cache PASS
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+linear Matrix([[2, 0, 0, 0, 0, 0, 0], [0, 4, 0, 0, 0, 0, 0], [1/2, 0, 4, 0, 0, 1/2, 0], [0, 4, -2, 4, 1, 0, 0], [1, -8, 4, 0, 2, 1, 0], [0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 12]])
+H,N coeff h -2*X^2*Y^2*V 0
+C0 -3/8*X^2 + 1/2*X*Y + 3/8*X*B - 3/8*Y^2 - 1/8*Y*B + 4*V - 5*A
+terms [0, 0, 0, 0, 30, 51, 0, 155, 238, 355, 515, 730, 0, 0, 0, 0, 30, 51, 93, 155, 238, 355, 515, 730]
+unshifted substitution 11 steps, all field and residual coefficients PASS
+original slot ring, all generators restored PASS 1
+original slot ring, all generators restored PASS 2
+audit PASS
