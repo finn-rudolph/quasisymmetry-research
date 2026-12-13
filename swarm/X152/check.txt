@@ -1,0 +1,21 @@
+Comparing all terminal and shape coefficients with Q5.
+Regular tilt pole excluded by Q2, Q3, Q4 with all oscillators.
+Simple z zero forces 4 res(T)^2+1=0.
+Repeated z zero with affine inverse torsion forces t1=0.
+Conic Riccati alternatives reduced to D=1 and sigma=S.
+Generic high rows modulo C32 match L*( -(2R+3)n, 1, -1/3 ).
+R=-1 leaves C42[k^4]=-48 n^3/5 even with both second harmonics.
+R=-1/2 would require 36n+38V1=36n-7V1=0.
+R=1/2 forces beta1, beta2 and mode 3 of beta3 to vanish.
+R=-1/4 remaining C43[k^4 S] 5/2*n^3
+R=1/4 remaining C43[k^4 S] -3/20*n^3
+R=-3/4 remaining C43[k^4 S] 49/12*n^3
+R=3/4 leaves U=0, V=n^3/144.
+R=3/4 degrees (x,A,u) [(1, 3, 2), (2, 7, 4), (3, 10, 6), (3, 10, 6)]
+  after x [(7, 5), (10, 7), (10, 7)] after u [32, 30] gcd 1
+R=1/2 degrees (x,A,u) [(1, 3, 2), (2, 7, 4), (3, 10, 6), (3, 10, 6)]
+  after x [(7, 5), (10, 7), (10, 7)] after u [30, 30] gcd A^2 + 9/4
+R=1 lower beta2 forced to U=0, V=n(1-2A I2^2)/4.
+R=1 degrees (x,A,u) [(2, 3, 4), (3, 5, 6), (3, 7, 8), (4, 7, 8)]
+  after x [(9, 11), (9, 11), (14, 16)] after u [144, 236] gcd A^2 + 1
+PASS. All conic exclusions verified over Q.
