@@ -33,15 +33,11 @@ ordinary one-variable tests with the *initial* clock value transcendental
 over $\mathbb C$. The actual clock still satisfies its transport equation.
 This argument uses no algebraicity in a local time.
 
-Use [X152 M](../X152/firstplaces.md), the sections on steep poles and
-ordinary poles of slope at most one, through the growth list only.
-More precisely the steep and converted estimates there, and the transfer
-of [X151 H](../X151/infinity.md) through the combination
-$N_7+2y M_4/15$, precede any use of logarithmic profile restrictions.
-They only use Puiseux jets, bounded oscillators with their derivatives
-and reality of the profiles. The speed grows here by assumption, so
-their ordinary-pole premise that $P$ diverge holds. There is no
-comparison with a logarithmic pole. Their necessary possibilities,
+The [direct growth calculation](slopes.md) repeats the needed part
+of [X152 M](../X152/firstplaces.md) for the present coefficient
+field, using the forced polynomials throughout. It only uses
+Puiseux jets and bounded oscillators with their derivatives.
+There is no comparison with a logarithmic pole. The possibilities,
 with $y=\lim P/k$, are
 $$
 \begin{array}{c|c|c}
@@ -65,12 +61,29 @@ and the ordinary lift in [ordinary.py](../X152/ordinary.py). Thus
 $z=1/(yk)$, $X=zx$, $V=zP$, $U=zY$, $D=-V\partial_z$. Use subscripts
 for coefficients of $z$ after multiplication of $Q,C,M,N,A_{42},\mathcal B$
 by $z$ to powers $4,5,4,7,8,10$ respectively, using 5 on $M$ in
-the first case. The integral expansions for $X,V,U$ follow from
-the indicial determinants of [X151 I](../X151/affine.md#first-corrections-at-infinity).
-As in M, the forcing only enters the three indicial rows at positive
-loss. The oscillator ODEs in $z$ have no singular denominator since
-$V$ is a unit. No earlier fractional contribution to the axial data
-can be supplied by the oscillators.
+the fast case. For the three cases with bounded $Y$ perturb $X,V,U$
+at rate $z^s$. If $w_i=z^{1+i}D^i f$ for $f=p,Y$ the rule is
+$w_{i+1}=V(i+1-z\partial_z)w_i$. The Riccati equation becomes
+$$
+ V(X-z\partial_z X)=X^2+n^2 z^2(1-y^4z^4)+2ny^2z^3 U .
+$$
+The determinants from this equation and the scaled $Q,C$ agree with
+[X151 I](../X151/affine.md#first-corrections-at-infinity). With
+oscillators included the [direct check](growing.py) gives these
+factors, up to nonzero constants.
+
+| $y^2$ | determinant factors |
+|---|---|
+| $-1/4$ | $(s-1)^3(s-2)(s-3)(s-4)$ |
+| $-1/9$ | $(s-5)(s+2)(8s^2-59s+65)(8s^2-11s-40)$ |
+| $5/583$ | $(s+2)(s+3)(40s^2-1243s+5529)(40s^2-683s-200)$ |
+
+There are no noninteger rational roots. The oscillator ODEs in $z$
+have no singular denominator since $V$ is a unit. Thus no oscillator
+can supply the first fractional contribution. Such a contribution
+in $X,V,U$ would have to solve the homogeneous linear system, which
+proves integrality. No integrality argument is needed for the case
+with $S\ne0$ above.
 
 At linear tilt with bounded $Y$, solve $M_0$ for $c_{30}$ and use
 $\mathcal B_1=0$, which gives $B=0$ with nonzero pivot at both values
@@ -86,11 +99,15 @@ $$
 This extends [X152's linear check](../X152/lres.py) to both slopes
 without prescribing $c_{30}$ from a different place.
 
-At $y^2=-1/4$, the comparisons through order two of X151 I give
-$V_1=0$, $A^2=-n^2/2$ for $A=X_1$, $B=0$, $d_0=12E+7$.
-They apply by X152 M. Specifically the possible first changes in
-$M,N$ at their leading changed weights contain positive derivatives
-of $Y$ and vanish at these jets. At order three $M$ gives
+At $y^2=-1/4$ we recheck the comparisons through order two with
+$A=X_1,d_0,B,c_{21}$ still free. The equation $N_1=-32V_1=0$
+gives $V_1=0$. Then $X_2=-A^2-n^2$, $U_2=0$, and $Q_2=0$ in
+this expansion gives
+$$
+ E=(d_0+4)A^2/(6n^2)+AB/n+d_0/6-1/4 .
+$$
+After that substitution $N_2=-32(2A^2+n^2)/5=0$. Reality gives
+$B=0,d_0=12E+7$. At order three $M$ gives
 $$
  c_{30}=c_{12}-6E^2/5-13E/5-47/60-7A c_{21}/(5n).
 $$

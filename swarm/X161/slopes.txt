@@ -1,0 +1,43 @@
+N 2392
+A 5817
+B 16964
+x faster than P -4*X*P0*T0^2 - 12*T0^3*L^2*n
+P faster than divergent x 8*Z**2*c*y**2*(b + 2*c - 2)
+miss Q 40*a**2 - 23*a*t + 56*a + t**2 - 22*t + 16
+miss C 80*a**2 - 77*a*t + 112*a + 2*t**2 - 70*t + 32
+large spin hot=0 8*Z**2*c*y**2*(a + 2*c - 2)
+large spin hot=1 -4*Z**2*y**2*(a + 4*c)*(a - c + 1)
+large spin c=a+1 -Z**3*a*y**2*(18*a + 13)/2
+bounded 0<a<1 Q 2*a*y**2*(4*Z**2 + 1)/3
+bounded a=1 Q 2*y**2*(4*Z**2 + 4*y**2 + 1)/3
+bounded 0<a<1 C Z*y**2*(16*Z**2*a + 7*a + 9)/4
+bounded a=1 C 4*Z*y**2*(Z**2 + y**2 + 1)
+fast 0<c<1 -Z*c*(c + 2)*(c + 3)/16
+steep squares hot=0 8*a*y**2*(Z**2 + y**2)*(3*a - 2)
+steep squares hot=1 -20*a*y**2*(Z**2 + a**2*y**2 + 2*a*y**2 + y**2)
+small component hot=0 8*Z*y**3*(a + c)*(2*a + c - 2)
+steep bounded Q 2*a*y**2*(8*Z*y + 1)/3
+steep bounded C -I*a*y**3*(a + 1)*(a + 2)/2
+small component hot=1 -4*Z*y**3*(a + 1)*(3*a + 2*c)*(a - c + 2)
+steep determinant -6*I*a**7*(a + 1)*(3*a + 2)*(5*a + 2)*(7*a + 4)*(11*a**2 + 28*a + 8)/(5*n**2)
+x divergent a=a c=0 Q a*y**2*(a*d - 4*a - 4)/3
+x divergent a=a c=0 M highest 3*a**3*y**3*(-12*B*E + B*d - 2*B - 4*C21)/(4*n)
+x divergent a=a c=0 normalized NM 2*(v + 1)**2*(4*v + 1)/15
+x divergent a=a c=c Q a*y**2*(a*d - 4*a - 4)/3
+x divergent a=a c=c M highest 3*a**3*y**3*(-12*B*E + B*d - 2*B - 4*C21)/(4*n)
+x divergent a=a c=c C normalized 6*a**2 + 14*a - c**2 + 2*c + 8
+x divergent a=a c=1 Q a*y**2*(-4*Z**2*a - 16*Z**2 + a*d - 4*a - 4)/3
+x divergent a=a c=1 M highest 3*a**3*y**3*(-12*B*E + B*d - 2*B - 4*C21)/(4*n)
+x divergent a=a c=1 C normalized -6*Z**2*a**2 - 10*Z**2*a + 6*a**2 + 14*a + 9
+x divergent a=a c=1 normalized NM -(v + 2)*(3*v + 2)*(320*v**4 + 1076*v**3 + 1367*v**2 + 780*v + 168)/(10*(5*v + 3)**2)
+x divergent a=1 c=0 Q -y**2*(-d + 80*y**2 + 8)/3
+x divergent a=1 c=0 M highest 3*y**3*(-12*B*E + B*d - 2*B - 4*C21)/(4*n)
+x divergent a=1 c=0 normalized NM -8*(9*y**2 + 1)*(583*y**2 - 5)/15
+x divergent a=1 c=c Q -y**2*(-d + 80*y**2 + 8)/3
+x divergent a=1 c=c M highest 3*y**3*(-12*B*E + B*d - 2*B - 4*C21)/(4*n)
+x divergent a=1 c=c C normalized -8*c**3*y**2 - 84*c**2*y**2 - c**2 - 168*c*y**2 + 2*c + 196*y**2 + 28
+x divergent a=1 c=1 Q -y**2*(20*Z**2 - d + 80*y**2 + 8)/3
+x divergent a=1 c=1 M highest 3*y**3*(-12*B*E + B*d - 2*B - 4*C21)/(4*n)
+x divergent a=1 c=1 C normalized -16*Z**2 - 64*y**2 + 29
+x divergent a=1 c=1 normalized NM -3*(57904*y**2 + 3711)/128
+PASS

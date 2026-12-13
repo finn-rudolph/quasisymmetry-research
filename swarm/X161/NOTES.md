@@ -1,4 +1,4 @@
-STATUS 07:16 | now: checking growing-speed transfer | since last: raw norm audit reproduces full quadratic plus separate cubic obstruction (audit.md, internal CLAIM) | next: direct verification of growth list, proof audit
+STATUS 07:22 | now: auditing slow and two-variable arguments | since last: direct forced growth list, all indicial and early fast restrictions checked (slopes.md, growing.md) | next: targeted checks, rerun all, result
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -97,3 +97,13 @@ The full quadratic of Lemma 4 is reproduced at order four. All
 runs complete. Evidence is internal, including this second engine.
 Next check the opening growth list directly to reduce reliance
 on the applicability of earlier one-dimensional statements.
+
+07:22. No new ORCH after 07:00. The [direct list](slopes.md) and
+[exact calculation](slopes.py) now prove every growing-speed step
+here, using the recipes of X151 and X152 without an appeal to their
+one-dimensional hypotheses. [growing.py](growing.py) checks the
+indicial determinants and early fast restrictions before imposing
+them. The other three lemmas are unchanged. All runs finished.
+Next inspect the slow leading equations and the two formal variables,
+including possible fractional solutions and zero spin. The autonomous
+audit is at 03ab06a. No cluster requests.

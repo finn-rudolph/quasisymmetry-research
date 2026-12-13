@@ -35,10 +35,9 @@ $\overline{\mathbb C(\xi)}$. Suppose the first pair is nonzero.
 
 1. [Lemma 1](growing.md) excludes a pole of $P=D\log k$. A
    transversal formal expansion has an initial clock value
-   transcendental over all profiles. It suffices to transfer the
-   growth tests in [X152 M](../X152/firstplaces.md) before any
-   comparison with a logarithmic place, then test the four possible
-   slopes with the actual first harmonic.
+   transcendental over all profiles. The [direct growth tests](slopes.md)
+   give four possible slopes, and the actual first harmonic excludes
+   each. There is no comparison with another place.
 2. [Lemma 2](slow.md) bounds $x$ and $Y/k$ when $P$ is bounded.
    The leading equations on the coefficient curve still contain a
    clock derivative. At one endpoint they give four possible ratios

@@ -1,8 +1,66 @@
 """Through level five. Compare both phases at a moving pole over generic clock."""
 import sys,traceback
+import sympy as sy
 sys.path.insert(0,'swarm/X152')
 from ordinary import Lift, more
 from transfer import delta,group,weights
+from slopes import face
+
+def indicial(r,F):
+    # Perturb in z^s. Normalized p,Y jets have recurrence
+    # q_(j+1)=V*((j+1)-z*d/dz)q_j. The variable i below is a jet index.
+    R=sy.Rational
+    s,x,v,u,n,e=sy.symbols('s x v u n e')
+    top=[face(r,F[k],[(1,1,1,1,j)]) for k,j in [('Q',4),('C',5)]]
+    for y2,x0,want in [
+        (R(-1,4),0,(s-1)**3*(s-2)*(s-3)*(s-4)),
+        (R(-1,9),1,(s-5)*(s+2)*(8*s*s-59*s+65)*(8*s*s-11*s-40)),
+        (R(5,583),1,(s+2)*(s+3)*(40*s*s-1243*s+5529)*(40*s*s-683*s-200))]:
+        env={key:sy.Symbol('u'+key) for key in r.names}
+        env.update(k=1/sy.sqrt(y2),L=sy.sqrt(y2),X=x0+e*x,n=n,h=1/n)
+        if x0:env['pp']=2-4*env['b20']+2*env['b02']-8-80*y2
+        for name,w0,w1 in [('P',x0+1,x+v),('T',0,u)]:
+            for i in range(10):
+                env[name+str(i)]=w0+e*w1
+                w1=sy.expand((i+1-s)*w1+(i+1)*v*w0)
+                w0*=i+1
+        forms=[(1-s-2*x0)*x+x0*v]
+        for f in top:
+            val=sum(sy.Rational(str(c))*sy.prod(env[a]**j for a,j in zip(r.names,m) if j)
+                    for m,c in f.to_dict().items())
+            assert sy.expand(val.subs(e,0))==0
+            forms.append(sy.expand(val.diff(e).subs(e,0)))
+        mat,rhs=sy.linear_eq_to_matrix(forms,[x,v,u])
+        assert rhs.is_zero_matrix
+        det=sy.factor(mat.det())
+        print('indicial',y2,det)
+        assert sy.monic(det,s)==sy.monic(want,s)
+        assert all(root.is_integer for root in sy.polys.polytools.ground_roots(want,s))
+
+class BeforeFast(Lift):
+    def prepare(self,r,F):
+        # Remove both the quadratic restriction on A and the relation
+        # d0=12E+7 from the helper. B2 stands for the free d0.
+        A,E,n,d0,b20=self.get('A E n B2 b20')
+        self.rules.remove(A*A+n*n/2)
+        self.params.pop('c21')
+        self.params['pp']=2+2*E-2*b20-d0
+        super().prepare(r,F)
+
+def fast_start(r,F):
+    q=BeforeFast(3,2,(r,{k:F[k] for k in 'QCMN'}),True,True)
+    A,E,n,d0,B,V,t,h=q.get('A E n B2 b11 V t h')
+    assert q.red(A*A+n*n/2) and not any(q.step(0).values())
+    f=q.step(1)
+    assert f['N']==-32*V
+    q.replace(X=A,V=q.z,U=t)
+    f=q.step(2)
+    print('fast order two',f)
+    assert q.X[2]==-A**2-n**2 and q.U[2]==0
+    val=q.solve(f['Q'],'E')
+    print('fast E',val)
+    assert val==(d0+4)*A**2*h**2/6+A*B*h+d0/6-q.one/4
+    assert q.sub(f['N'],E=val)==-32*(2*A**2+n**2)/5
 
 class Free(Lift):
     def prepare(self,r,F):
@@ -94,6 +152,8 @@ def fast(src):
 def test():
     src=more()
     r,F=src
+    indicial(r,F)
+    fast_start(r,F)
     for name,loss in zip('QCMNAB',[4,5,4,7,8,10]):
         cubic=delta(r,F[name],'a3 b3 c3 d3')
         weight=max(group(r,cubic,weights(1,1,1)),default=-100)
