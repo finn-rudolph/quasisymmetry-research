@@ -1,0 +1,10 @@
+(1) dE/dzb = -2 g/(1+|z|^2)^2: PASS
+(2) two-line reduction: PASS
+(3) Lagrange leading coefficient: PASS
+(4) four-point relation: PASS
+(5) Liouville expression, a = bh/(D+y): PASS
+(6) cubic in D: D^3 -> -g2/3, D^2 -> Lam - y g2: PASS
+(7) a = K2/(D+y): expression, coefficients, K2 = 0: PASS
+(8) Liouville for F = log(zeta): PASS
+(9) (1+|z|^2)^2 d_z d_zb E = -2 E: PASS
+PASS

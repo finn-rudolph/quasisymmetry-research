@@ -2,8 +2,9 @@
 
 **Outcome: (3) of the brief.** No construction of two angular-QS tori in a nonsymmetric field, and no general
 rigidity theorem. What is here: one structural proposition that turns 2.b into a field-only question for closed-line
-constant-pressure fields, two rigidity theorems in classes not covered by X142, and the exact points where each route
-stops. Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
+constant-pressure fields, rigidity theorems in two classes not covered by X142 (B and B′ in the harmonic-morphism
+vacuum class, where only pairs of two non-resonant tori with $M_1M_2\ne0$ and equal spectra remain; D at first
+order at the rapid-spin seed), and the exact points where each route stops. Nothing below is independently checked; "checked" means by this lane. By the evidence rules every statement
 of mine is a **CLAIM** until a referee has read it, also where a complete proof is written out; the table says which
 ones have a complete written proof.
 
@@ -11,9 +12,11 @@ ones have a complete written proof.
 |---|---|---|---|---|---|---|
 | A | A torus is angular QS in *some* filling iff its base curve is a "candidate"; any finite nested set of candidates is realised by one filling | one-turn closed-line fields with constant pressure (force-free, vacuum) | (I) and (C) | exact, global, torus | CLAIM, complete proof §1; reproduces X144 §5 by hand | §1 |
 | B | Two nested resonant QS tori force the azimuthal field | vacuum fields of the harmonic-morphism (Baird–Wood, C7) class | (I) and (C), resonant pairs only | exact, global, torus | CLAIM, complete proof §3; uses C7's strength formula (checked there to $10^{-40}$; its referee grade not looked up) and fact edee85c6 (ACCEPTED) | §3 |
+| B′ | (a) No torus has $\lvert B\rvert$ a nonconstant function of the potential: no QS torus with $M=0$. (b) Two nested QS tori that are resonant or have $M\ne0$ have the same Fourier spectrum of $\lvert B\rvert^{-2}$ in the potential. (c) So no pair of one resonant and one non-resonant torus; in a nonsymmetric field a QS pair consists of two non-resonant tori with $M_1M_2\ne0$ and equal spectra | same class | (I) and (C); (a) is a single-torus statement | exact, global, torus | CLAIM, complete proof §3.1; algebra checked exactly (sympy); uses C7's formula and C7's closed-line statement | §3.1 |
 | C | Winding of the time-harmonics of $\lvert B\rvert^2$ on line space; reflection-closed fields have no transverse candidates with $M\ne0$; `first_test.md` §4 holds with one added hypothesis | as in A | — | exact | CLAIM, short complete proofs | §2 |
 | D | First-order two-torus problem at the rapid-spin seed = constant modulus of a harmonic function on two circles. For rational data: the order $d$ of the boundary function at the origin is nonzero, the winding $w$ has the sign of $d$, both circles carry the same $w$, $k=r^{\lvert w\rvert}$; the X144 waveform has no second circle; monomials are locally rigid; a moment identity forces modes of $N$ above $w$ | X144 chart, first order in $\nu$, force-free closed-line | first order only; (C) forced for rational data | first order, local in the family, torus | reduction: CLAIM, formal first order, from X144 (9)–(10); Theorem D, Lemmas E, F: CLAIM, complete proofs §5; algebra internally checked at 40 digits | §4–5 |
 | — | Whether a non-monomial two-circle solution exists (rational $d=\pm1$, or non-rational) | — | — | — | **open**; float64 searches in the real rational class found none (exploration, proves nothing) | §5.5 |
+| — | Two non-resonant tori with $M_1M_2\ne0$ and equal spectra in the harmonic-morphism class | — | — | — | **open** | §3.1 |
 
 Conventions: fact [5a3f3149] / X145 [caa0259d]. On a flux torus, $B^\flat\rvert_S=G\,d\varphi_B+I\,d\vartheta_B$ and
 $B=\nabla\psi\times\nabla(\vartheta_B-\iota\varphi_B)$. Angular QS with helicity $(M,N)$, coprime:
@@ -139,7 +142,7 @@ the reference tori the first-order problem is *formally balanced* (§5: one real
 but the linearised map is smoothing of infinite order, so the count gives no existence. Because the seed is rotation
 invariant, the count is balanced only when the second radius is itself counted as an unknown (§5.5).
 
-## 3. The harmonic-morphism vacuum class: two resonant tori force symmetry
+## 3. The harmonic-morphism vacuum class: resonant pairs force symmetry, mixed pairs do not exist
 
 **Class (C7, `swarm/C7/harmonic_morphism_class.md`).** On a connected open $W\subset\mathbb R^3$ let $\zeta$ be defined
 by $N(\zeta)\cdot x=g(\zeta)$, $N=(1-\zeta^2,i(1+\zeta^2),2\zeta)$, $g$ holomorphic, and $B=\nabla\operatorname{Im}F(\zeta)\ne0$
@@ -195,15 +198,128 @@ torus gives two. *A single resonant torus is excluded as soon as an open set of 
 $W$* (a line through the hole of the torus does, if $W$ contains that chord). (ii) The López subclass was already
 closed by X145 for one torus; Theorem B is for general $(F,g)$.
 
-**Where this route stops.** For any two nested invariant tori in the class and each level curve $\Gamma_u$ in the
-common range there are four lines $\beta_i(u)$ over $\Gamma_u$, two on each torus. Since (3.1) is quadratic in
-$\beta$, its third divided difference vanishes:
-$$\sum_{i=1}^4\lambda_i(u)\,\lvert B\rvert^{-2}\bigl(u,\beta_i(u),\chi\bigr)=0\quad\text{for all }\chi,\qquad
-\lambda_i=\prod_{l\ne i}(\beta_i-\beta_l)^{-1}.\tag{3.2}$$
-For T-type tori this is a linear relation among four translates of the two profiles for every $u$. For profiles with
-one harmonic it is one real and one complex equation per $u$ and is not contradictory by itself; it has to be combined
-with the Liouville equation for $a$ and the equations for $A,c$. Mixed (R,T) and (T,T) pairs in this class are
-**not decided**. Evidence for (3.2): exact consequence of (3.1).
+### 3.1 Pairs that are not both resonant (Theorem B′)
+
+**Types.** Let $V\subset W$ be a compact solid torus with $B$ tangent to $\partial V$. All lines in $V$ are closed,
+each projects once onto a closed level curve, and the potential $\chi=\operatorname{Im}F(\zeta)$ gains the same $T_0$
+along each (C7 §1). So the flow of $B/\lvert B\rvert^2$ is a free circle action on $V$. The quotient of a solid torus
+by a free circle action is a disk (it is a compact surface with boundary whose fundamental group is a quotient of
+$\mathbb Z$, and circle bundles over an annulus or a Möbius band have fundamental group $\mathbb Z^2$). Hence $V$ is
+in class $\mathcal K$ of §1 with $\tau=\chi$ mod $T_0$, $\beta=0$, $I=0$, and a line generates $\pi_1(V)$. For an
+invariant torus $S\subset V$ with base curve $C$ and line coordinate $\sigma$, Proposition A.2 says that $S$ is an
+angular-QS level of some filling iff it is
+
+- **R-type** ($M\iota=N$): $\lvert B\rvert$ is constant on each line of $S$ and not constant on $S$; or
+- **T-type** ($\nu=M\iota-N\ne0$): $\lvert B\rvert^{-2}=\hat\beta(\chi+k(\sigma))$ on $S$ with $\hat\beta$ nonconstant
+  and $k'=\frac{MT_0}{2\pi\nu}\alpha'$, $\alpha'>0$. So $k'$ is nowhere zero if $M\ne0$, and $k$ is constant if $M=0$.
+
+The **spectrum** of a T-type torus is the set of $m\in\mathbb Z\setminus\{0\}$ for which the coefficient
+$\hat\beta_m$ of $e^{2\pi im\chi/T_0}$ in $\hat\beta$ is nonzero. For $\lvert B\rvert=b_s(M\vartheta_B-N\varphi_B)$ it
+is $\nu$ times the set of nonzero Fourier frequencies of $b_s^{-2}$. An R-type torus has empty spectrum.
+
+**Lemma B1 (regular fibres).** Let $S_1\subset\operatorname{int}T_2$, $S_2=\partial T_2$ be as in Theorem B. There is a
+nonempty open set $\Omega$ of values of $\zeta$ such that for $\zeta\in\Omega$ the fibre contains a segment
+$I_\zeta\subset T_2$ which (i) crosses $S_1$ and $S_2$ transversally, (ii) has its endpoints $z^\mp$ on $S_2$, and
+(iii) contains two crossing points $y^\mp$ of $S_1$ between which it lies in $T_1$. The four points depend smoothly
+on $\zeta$. They have the same $\zeta$ and the same potential mod $T_0$ (because $B\perp n$, and a line generates
+$\pi_1$). Their lines are closed over the same closed level curve $\Gamma_u$, $u=\operatorname{Re}F(\zeta)$, with four
+distinct labels that depend only on $u$. On each of the two tori the derivative $u_\sigma$ of $u$ along the base curve
+has **opposite signs** at its two lines. For a single invariant torus $S=\partial V$, $V\subset W$ compact, the same
+holds with the two points of (iii) alone.
+
+**Proof.** With $U_1$ from Steps 1–2, $\zeta\rvert_{U_1}$ is a local diffeomorphism, so $\zeta(U_1)$ is open. By
+Sard's theorem it contains a common regular value $\zeta_0$ of $\zeta\rvert_{S_1}$ and $\zeta\rvert_{S_2}$. Regularity
+means that the fibre is transversal to the torus at each of its finitely many intersection points, and this persists
+near $\zeta_0$. A fibre is an open segment, relatively closed in $W$, so it leaves the compact $T_2$ in both
+directions. Let $I$ be the component of (fibre $\cap\,T_2$) through a point of $S_1$; its endpoints are on $S_2$.
+$I\cap T_1$ is a finite union of nondegenerate segments; take one, with endpoints $y^\mp$. Distinct points of one
+fibre have distinct $t$, hence distinct labels $\beta=t+\kappa$; moving $\zeta$ along $\Gamma_u$ moves each crossing
+point along its line. Signs: the fibre enters the solid torus at $y^-$ and leaves it at $y^+$, so
+$n\cdot\nu_{\rm out}$ has opposite signs. The 2-form $\frac i2d\zeta\wedge d\bar\zeta$ has kernel $n$, so it equals
+$\lambda\,\iota_nd\mathrm{Vol}$ with $\lambda\neq0$, and on an oriented basis of the tangent plane of the torus its
+value is $\lambda\,(n\cdot\nu_{\rm out})\,d\mathrm{Vol}(\nu_{\rm out},\cdot,\cdot)$. So the Jacobian of
+$\zeta\rvert_S$ changes sign between $y^-$ and $y^+$. In the coordinates $(\sigma,\chi)$ of the torus the map to
+$F(\zeta)=u+i\chi$ is $(\sigma,\chi)\mapsto(u(\sigma),\chi)$, with Jacobian $u_\sigma$, and $F$ is conformal.
+$\square$
+
+**Theorem B′.** Let $B$ be in the class on $W$.
+
+- **(a) One torus, $M=0$.** Let $S=\partial V$ with $V\subset W$ a compact solid torus and $B$ tangent to $S$. Then
+  $\lvert B\rvert$ restricted to $S$ is not a nonconstant function of the potential $\chi$. So $S$ is not angular QS
+  with $M=0$ (helicity $(0,1)$, $\lvert B\rvert=b_s(\varphi_B)$) in any filling.
+- **(b) Four lines.** Let $S_1,S_2$ be as in Theorem B, each of them R-type or T-type with $M\ne0$. Then their spectra
+  coincide.
+- **(c) Consequences.** A nested pair of one R-type and one T-type torus does not exist in any field of the class.
+  If a field of the class is not $a\nabla\phi$ and one filling has two angular-QS levels, then both are T-type with
+  $M_1M_2\neq0$ and equal spectra; in particular the two profiles have the same minimal period in the potential,
+  $g_1\lvert M_1\iota-N_1\rvert=g_2\lvert M_2\iota-N_2\rvert$ with $g_i$ the gcd of the frequencies of $b_{s,i}^{-2}$.
+
+**Proof of (a).** By Lemma B1 there are two lines of $S$ over $\Gamma_u$ for $u$ in an interval $J$, with labels
+$\beta^\pm(u)$. Since $k$ is constant and the two points on a fibre have the same potential, on both lines
+$\lvert B\rvert^{-2}=\hat\beta(\chi)$ after a shift of $\chi$. By (3.1), $(\beta^++A/2)^2=(\beta^-+A/2)^2$, so
+$A=-(\beta^++\beta^-)$ does not depend on $\chi$. The functions $A,c$ of (3.1) satisfy
+$$\partial_\chi A=-\partial_uc .\tag{3.3}$$
+(With C7's $A=\operatorname{Re}E-2\kappa$, $c=\operatorname{Im}E$,
+$\partial_{\bar\zeta}E=-2g/(1+\lvert\zeta\rvert^2)^2$, $d\kappa=\operatorname{Re}(\partial_{\bar\zeta}E\,d\bar\zeta)$
+along $\Gamma_u$, and $\zeta_\chi=i\zeta_u$:
+$\partial_\chi A=\operatorname{Re}(E_\zeta\zeta_\chi-E_{\bar\zeta}\bar\zeta_\chi)=\operatorname{Re}(i\,\partial_uE)$.
+This is the relation $\partial_\tau A=-\partial_cb$ of my rederivation above.) So $c=c(\chi)$ on
+$J\times\mathbb R/T_0\mathbb Z$, and (3.1) gives
+$$a(u,\chi)=\frac{\hat\beta(\chi)}{D(u)+y(\chi)},\qquad D=\tfrac14(\beta^+-\beta^-)^2>0,\quad y=\tfrac14c^2\ge0 .$$
+$a$ is the conformal factor of the round sphere in the coordinate $u+i\chi$, so $\Delta\log a=-2a$. With
+$\Lambda=(\log\hat\beta)''$ this reads
+$$\Lambda\,(D+y)^2+(2\hat\beta-D''-\ddot y)(D+y)+D'^2+\dot y^2=0 .\tag{3.4}$$
+Three cases. *$y$ constant:* $a=\hat\beta(\chi)\,m(u)$ and $\Lambda(\chi)+(\log m)''(u)=-2\hat\beta(\chi)m(u)$; since
+$\hat\beta$ is not constant, $m$ is constant, and then $(\log\hat\beta)''=-2m\hat\beta<0$ on the whole circle,
+impossible for a periodic function. *$D$ constant:* $a=a(\chi)$ and $(\log a)''=-2a<0$, impossible likewise.
+*Neither constant:* subtracting (3.4) at two values of $\chi$ with different $y$ gives
+$D''=\gamma_2D^2+\gamma_1D+\gamma_0$ with constants $\gamma_i$, hence
+$D'^2=\frac23\gamma_2D^3+\gamma_1D^2+2\gamma_0D+C_0$, and (3.4) becomes a cubic polynomial in $D$ with coefficients
+depending on $\chi$ that vanishes on the interval of values of $D$. Its $D^3$ and $D^2$ coefficients are
+$-\gamma_2/3$ and $\Lambda-\gamma_2y$. So $\Lambda\equiv0$: $\log\hat\beta$ is affine and periodic, so $\hat\beta$ is
+constant. Contradiction in all three cases. $\square$
+
+*Second proof of the third case.* $E$ satisfies $(1+\lvert\zeta\rvert^2)^2\partial_\zeta\partial_{\bar\zeta}E=-2E$,
+i.e. $(\Delta_{S^2}+2)E=0$, so $c=\operatorname{Im}E$ solves $\Delta c=-2ac$ in the coordinate $u+i\chi$. With
+$c=c(\chi)\not\equiv0$ this is $a=-\ddot c/2c$ where $c\ne0$: $a$ does not depend on $u$ there, so $D$ is
+constant, which is the second case. ($c\equiv0$ is the first case.)
+
+**Proof of (b).** For $\zeta\in\Omega$ the four lines of Lemma B1 have labels $\beta_i(u)$, $i\in\{1\pm,2\pm\}$.
+(3.1) is quadratic in the label, so its third divided difference vanishes:
+$$\sum_{i}\lambda_i(u)\,\lvert B\rvert^{-2}\bigl(u,\beta_i(u),\chi\bigr)=0\quad\text{for all }\chi,\qquad
+\lambda_i=\prod_{l\ne i}(\beta_i-\beta_l)^{-1}\neq0.\tag{3.2}$$
+On an R-type torus the two terms are constant in $\chi$. On a T-type torus $S_j$ they are
+$\hat\beta_j(\chi+k_j^\pm(u))$ with $k_j^\pm(u)=k_j(\sigma^\pm(u))$. Suppose $m\neq0$ is in the spectrum of $S_j$ and
+not of the other torus. The $m$-th Fourier coefficient of (3.2) is
+$\hat\beta_{j,m}\,[\lambda_j^+e^{i\omega k_j^+}+\lambda_j^-e^{i\omega k_j^-}]=0$ with $\omega=2\pi m/T_0$. The
+$\lambda$ are real, so $\omega(k_j^+-k_j^-)\in\pi\mathbb Z$ for all $u\in J$, and $k_j^+-k_j^-$ is constant on $J$.
+But
+$$\frac{d}{du}\bigl(k_j^+-k_j^-\bigr)=\frac{k_j'(\sigma^+)}{u_\sigma(\sigma^+)}-\frac{k_j'(\sigma^-)}{u_\sigma(\sigma^-)}\neq0 ,$$
+because $k_j'$ has one sign ($M_j\neq0$) and $u_\sigma$ has opposite signs at $\sigma^\pm$ (Lemma B1). $\square$
+
+**Proof of (c).** R with T, $M\neq0$: the spectra are empty and nonempty, against (b). R with T, $M=0$, and any pair
+containing a T-type torus with $M=0$: against (a). R with R: Theorem B. $\square$
+
+**Evidence.** CLAIM, complete proofs above. The algebra ((3.3) through $\partial_{\bar\zeta}E$, the reduction to
+$a=\hat\beta/(D+y)$, (3.4) and its coefficients, (3.2)) is checked exactly with sympy:
+`checks/mixed_case_check.py` → `mixed_case_check.txt`, PASS. This checks identities, not the geometric steps
+(Lemma B1), which are by hand. The proofs use C7's formula (3.1) and C7's statement that lines in a compact invariant
+set are closed over closed level curves.
+
+**Scope.** (a) is a statement about a single torus and closes the $M=0$ type of the open question [fed719ab]; one
+R-type torus and one T-type torus with $M\neq0$ remain open there. (b), (c) are exact and global, for any $(F,g)$,
+versions (I) and (C).
+
+**Where this route stops.** Two T-type tori with $M_1M_2\ne0$. For every $m$ in the common spectrum and every $u\in J$,
+(3.2) gives
+$$\hat\beta_{1,m}\bigl[\lambda_1^+e^{i\omega k_1^+}+\lambda_1^-e^{i\omega k_1^-}\bigr]
++\hat\beta_{2,m}\bigl[\lambda_2^+e^{i\omega k_2^+}+\lambda_2^-e^{i\omega k_2^-}\bigr]=0 ,$$
+and by Lagrange interpolation in the label the conformal factor is a combination of three translates of the profiles,
+$$a=\frac{\hat\beta_1(\chi+k_1^+)}{2\delta(\delta-x_2)}+\frac{\hat\beta_1(\chi+k_1^-)}{2\delta(\delta+x_2)}
++\frac{\hat\beta_2(\chi+k_2^+)}{x_2^2-\delta^2}$$
+($\pm\delta$, $x_2$: labels of the two lines of $S_1$ and of one line of $S_2$ measured from the midpoint of the first
+two), which must solve $\Delta\log a=-2a$ together with (3.3). For one-harmonic profiles (3.2) is one complex equation
+per $u$ and is not contradictory by itself. This case is **not decided**.
 
 ## 4. The rapid-spin seed (X144 chart): first-order reduction
 
@@ -312,7 +428,8 @@ $z^5$: $\kappa=-\bar e_3\bar f_2q^2(1-q)$; $z^4$: $(1+q)\bar f_1=q\bar f_2e_1$, 
 $\lvert f_2\rvert=(1+q)/q>1$, hence $e_1=f_1=0$; $z^3$: then $1+q+q^2=q^2\bar f_2e_2$, so
 $\lvert e_2\rvert\lvert f_2\rvert=(1+q+q^2)/q^2>3$, impossible for points in the unit disk
 ($\lvert e_2\rvert<3$, $\lvert f_2\rvert<1$). So there is no solution with $d=1$, $(a,e)=(3,2)$, real or complex,
-for any $r$. The cancellation of one term at $z^4$ is special to $a=3$; for $a\ge4$ the same comparison involves
+for any $r$. (The coefficient formulas for $z^5,z^4,z^3$ are checked exactly with sympy:
+`checks/lemma_checks.py` → `lemma_checks.txt`, part (1), PASS.) The cancellation of one term at $z^4$ is special to $a=3$; for $a\ge4$ the same comparison involves
 $\sum1/\alpha_i$, which is not bounded, and I found no general argument.
 
 **Checks.** `checks/rational_reduction_check.py` → `rational_reduction_check.txt`: on 12 random rational data, 40
@@ -338,7 +455,9 @@ $m\ne0$ and comparable to $e^{-\lvert m\rvert t_1}$, hence an isomorphism $X_0\t
 theorem gives local injectivity. $\square$
 
 So a first-order field whose $\mathfrak F_1$ is close to the bending term $cz$ in this norm has no second QS
-circle. The neighbourhood is not quantified.
+circle. The neighbourhood is not quantified. Check of the multiplier formula by finite differences for five pairs
+$(w,r)$: relative error $\le2.3\cdot10^{-9}$, and $\min_{1\le\lvert m\rvert\le40}\lvert\text{multiplier}\rvert
+e^{\lvert m\rvert t_1}>0$ (`checks/lemma_checks.txt`, part (3); float64, a check of the formula, not of the lemma).
 
 ### 5.2b Two moment identities (any data)
 
@@ -356,6 +475,9 @@ $w_r=w\le-1$: a non-monomial solution needs $u_j\ne0$ for some $j>\lvert w\rvert
 **Proof.** The four means give $\sum\pi_j=1$, $\sum j\pi_j=w$, $\sum r^{2\lvert j\rvert}\pi_j=k^2$,
 $\sum jr^{2\lvert j\rvert}\pi_j=k^2w_r$. Expand the product. If all terms are $\le0$ then $\pi$ is carried by
 $j=\pm w$, and a unimodular $u_wz^w+u_{-w}\bar z^w$ has $u_wu_{-w}=0$. $\square$
+
+Check: for the X144 waveform on the unit circle, $\sum\pi_j=1$ and $\sum j\pi_j=-1$ to $10^{-15}$
+(`checks/lemma_checks.txt`, part (2)).
 
 Consequence for §4, without rationality: if the holomorphic part is the bending term alone, $P=P(0)+bz$, then no
 pair of circles carries winding $-1$ on both (the QH-type winding of X144), whatever $N$ is. For rational data
@@ -416,6 +538,12 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    the harmonic-morphism class this is rigid because $1/F$ is quadratic in the label along a level curve and two
    tori give three or four labels (Theorem B). Transverse: a travelling profile on two curves; the index lemma shows
    the harmonics must wind, and reflection-closed fields, the only cheap source of closed lines, allow no winding.
+   In the harmonic-morphism class the same quadratic structure gives more (Theorem B′): a straight fibre enters and
+   leaves each torus, the phase difference between the entering and the leaving line is strictly monotone across
+   level curves when $M\ne0$, and this is incompatible with any Fourier frequency that the other torus does not
+   share. So a resonant torus cannot coexist with a non-resonant one, and what is left in that class is a
+   same-spectrum pair of non-resonant tori. The winding of the phase ($M\ne0$) is what the argument uses; when
+   there is no winding ($M=0$) the Liouville equation excludes even one torus.
 3. At a seed with constant $\lvert B\rvert$ on its tori the first-order problem is clean: constant modulus of a
    harmonic function on two circles. The bending term fixes the holomorphic derivative at the axis. The only known
    QS torus in that regime (X144) sits on a branch ($d=1$, $w=-1$) on which a second circle is impossible for
@@ -444,7 +572,9 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
 - **Proof of the two-circle conjecture**: residue and counting arguments settle $d=0$ only; for $d=1$ every such
   identity I tried is consistent (it yields $s_1=0$ instead of a contradiction). Positivity in the reproducing-kernel
   form $\sum_n\frac{1-r^{2n}}n\lvert s_n\rvert^2=2we\log\frac1r$ gives only $e\ge1$, $w\ge1$.
-- **Mixed and transverse pairs in the harmonic-morphism class**: stop at (3.2).
+- **Two non-resonant tori with $M_1M_2\ne0$ in the harmonic-morphism class**: (3.2) gives only equality of the
+  spectra (Theorem B′(b)); the remaining system (three translates of the profiles solving the Liouville equation,
+  §3.1) was not analysed.
 - **Searches**: a truncated-Fourier Levenberg–Marquardt search and two bounded least-squares searches in the complex
   rational class were badly posed (see §8 and NOTES); they are not evidence and their scripts were removed.
 
@@ -467,8 +597,20 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
    same place where X142's branches stop.
 3. **Harmonic-morphism class, one resonant torus for general $(F,g)$** [fed719ab]: by Remark (i) it is enough to
    find a third intersection of the fibres with the torus; otherwise the two-label problem
-   $a(\beta_\pm+A/2)^2+ac^2/4=\kappa_\pm$ on each level curve, with the Liouville equation.
-4. **(3.2) with one-harmonic profiles** as an ODE system in $u$.
+   $a(\beta_\pm+A/2)^2+ac^2/4=\kappa_\pm$ on each level curve, which gives
+   $\lvert B\rvert^{-2}=K_2(u)+2K_1(u)x+a(u,\chi)(x^2-\delta(u)^2)$, $A/2+\beta_{\rm mid}=K_1/a$,
+   $c^2/4=K_2/a-\delta^2-K_1^2/a^2$, to be combined with (3.3) and the Liouville equation. If $K_1\equiv0$ this
+   gives $a=K_2(u)/(\delta(u)^2+c(\chi)^2/4)$, and the Liouville equation then forces $K_2=0$, which is impossible,
+   or $a$ independent of $\chi$, which is the subclass $F=k^{-1}\log\zeta$ of C7 §3 treated by X145 (hand; algebra
+   in `checks/mixed_case_check.txt`, part (7)). The case $K_1\not\equiv0$ is open. One T-type torus with $M\ne0$ is
+   also open.
+4. **Two non-resonant tori with $M_1M_2\ne0$ in that class**: the system at the end of §3.1. A natural first step:
+   $a=4\lvert\zeta'\rvert^2/(1+\lvert\zeta\rvert^2)^2$ with $\zeta$ holomorphic and periodic in $u+i\chi$, so
+   the question is whether the spherical derivative of a periodic holomorphic map can be a sum of three travelling
+   profiles with the phase differences of Lemma B1. One more equation is available: $E=g'-2\bar\zeta g/(1+\lvert\zeta\rvert^2)$ satisfies
+   $(1+\lvert\zeta\rvert^2)^2\partial_\zeta\partial_{\bar\zeta}E=-2E$, i.e. $(\Delta_{S^2}+2)E=0$, so the twist
+   $c=\operatorname{Im}E$ solves the linearised Liouville equation $\Delta c=-2ac$ in the coordinate $u+i\chi$
+   (two-line computation; `checks/mixed_case_check.txt`, part (9)). I did not use it.
 5. **X148's two-radii question** in the pressure construction was not looked at.
 6. A force-free (non-vacuum) closed-line class with an explicit $F$ on line space, to test Prop. A.4 for transverse
    pairs away from perturbation theory. None is known to me.
@@ -476,6 +618,9 @@ $\nabla\phi$ (X142), the reference tori carry constant $\lvert B\rvert$ and the 
 ## Files
 
 - `result.md` (this file), `NOTES.md`.
+- `checks/mixed_case_check.py`, `.txt`: exact sympy checks of the algebra of Theorem B′ (§3.1), PASS.
+- `checks/lemma_checks.py`, `.txt`: exact check of the $(3,2)$ coefficients; Lemma F on the X144 waveform; Lemma E
+  multiplier by finite differences. PASS.
 - `checks/rational_reduction_check.py`, `.txt`: identity checks for Theorem D, 40 digits, PASS.
 - `checks/two_circle_real.py`, `checks/two_circle_d1_fixed_r.py`, `checks/two_circle_odd.py` with `.txt` outputs:
   float64 searches of §5.4.

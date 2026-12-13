@@ -1,4 +1,4 @@
-STATUS 15:59 | now: result.md is written (outcome 3); using the remaining time on the rational d=1 case of the two-circle conjecture | since last: wrote result.md with Prop A, Theorem B, Lemmas C1-C2, Theorem D, Lemmas E-F, the (3,2) hand exclusion; regraded all own statements as CLAIM | next: final sync by 17:40 at the latest
+STATUS 16:20 | now: Theorem B' (harmonic-morphism class: no QS torus with M=0, no resonant/non-resonant pair, equal spectra for the rest) is written into result.md s3.1 with exact checks; looking at the last open pair type (two non-resonant tori, M1 M2 != 0) | since last: proved B', added checks/mixed_case_check and checks/lemma_checks, cited them | next: final sync by 17:40 at the latest
 
 # M183 notes
 
@@ -17,7 +17,8 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 - 14:20-15:10 hand derivations; three badly posed searches (below).
 - 15:11 INBOX read (X167 filled QA interval accepted; two isolated tori, in particular vacuum, stay open). Not used.
 - 15:13 first sync (bbb4f71). 15:15-15:45 rational two-circle theorem, checks, fixed-radius searches. 15:47 sync (878b165).
-- 15:45-15:58 result.md.
+- 15:45-15:58 result.md.  15:58 sync (c2b2099).
+- 16:01 checks/lemma_checks (PASS).  16:02-16:20 Theorem B' (below), checks/mixed_case_check (PASS), result.md s3.1.
 
 ## Results (all CLAIM; file result.md, section in brackets)
 1. [s1] Prop A: in a one-turn closed-line constant-pressure field, phi_B = 2 pi (tau + f)/T0, theta_B = iota phi_B + alpha,
@@ -30,6 +31,17 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 3. [s3] Theorem B: harmonic-morphism class, two nested tori with |B| constant on lines force B = a grad(phi).  Proof:
    fibre through a point of S_1 meets S_1 u S_2 three times -> three labels over one level curve -> Vandermonde ->
    B.grad|B| = 0 on an open set -> fact edee85c6.  Stops at the four-point relation (3.2) for mixed and T-T pairs.
+3b. [s3.1] Theorem B' (same class).  Tools: (3.3) d_chi A = -d_u c; Lemma B1: an open set of fibres crosses each of
+   the two nested tori at an entering and a leaving point, inside T_2, all four points with the same zeta and the
+   same potential; u_sigma has opposite signs at the entering and the leaving line.
+   (a) one torus, M = 0 (|B| a function of the potential on the torus): two lines over one level curve with the same
+   profile -> A independent of chi -> c = c(chi) -> a = bh(chi)/(D(u)+y(chi)) -> Liouville -> bh constant.  So no QS
+   torus with M = 0 in this class (single-torus statement; part of the open fact fed719ab).
+   (b) two nested tori, each R-type or T-type with M != 0: third divided difference of (3.1) over the four lines; a
+   Fourier frequency present on one torus only forces k+ - k- constant in u, but its u-derivative is
+   k'(s+)/u_s(s+) - k'(s-)/u_s(s-) != 0.  So the spectra coincide.
+   (c) hence no (R,T) pair at all; with Theorem B: in a nonsymmetric field of the class a QS pair is two T-type tori
+   with M1 M2 != 0 and equal spectra.  That case is OPEN (system at the end of s3.1).
 4. [s4] First-order reduction at the rapid-spin seed: QS torus at first order <=> |F_1| constant nonzero on a circle,
    F_1 = P + conj(N) harmonic, P'(0) = sigma/(2 nu) != 0; winding w <-> helicity (w, m(w-1))/gcd(w,m).
 5. [s5] Two-circle problem.  Theorem D (rational data): d != 0; sign w = sign d; same winding on both circles;
@@ -42,6 +54,10 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 ## Runs (all via swarm/sw run; float64 unless stated)
 - checks/rational_reduction_check.py -> .txt : mpmath 40 digits, 12 random rational data, identity checks behind
   Theorem D.  PASS.
+- checks/mixed_case_check.py -> .txt : sympy, exact: the nine identities used in Theorem B' (and in the alternative
+  K1 = 0 route for one R-type torus).  PASS.  Identities only; the geometric Lemma B1 is by hand.
+- checks/lemma_checks.py -> .txt : (3,2) coefficients exact (sympy) PASS; Lemma F means on the X144 waveform 1e-15;
+  Lemma E multiplier by finite differences, relative error <= 2.3e-9.
 - checks/two_circle_real.py 300 -> .txt : d = 0 real class, 10 (a,e), 4 radii: 0 admissible roots (as Theorem D.1 says).
 - checks/two_circle_d1_fixed_r.py 300 -> .txt : d = 1 real class, 12 (a,e), 5 radii: 0 admissible roots.
 - checks/two_circle_odd.py 300 -> .txt : d = 1 odd real class, 10 (a',e'), 5 radii: 0 admissible roots; X144 waveform
@@ -66,5 +82,7 @@ Everything is in result.md. All statements are CLAIM (own proofs, not refereed).
 
 ## Next (if continued)
 - Prove or refute system (5.1) for d = 1 (exact elimination for (3,3), (4,2)); non-rational data.
-- Second order at the rapid-spin seed; (3.2) with one-harmonic profiles; single resonant torus in the
-  harmonic-morphism class via a third fibre intersection.
+- Second order at the rapid-spin seed.
+- Harmonic-morphism class: two T-type tori with M1 M2 != 0 (a = three translates of the profiles, Liouville,
+  (3.3), Laplace c = -2 a c); one R-type torus (reduction |B|^-2 = K2 + 2 K1 x + a (x^2 - de^2); K1 = 0 is closed
+  modulo X145, K1 != 0 open) or via a third fibre intersection; one T-type torus with M != 0.

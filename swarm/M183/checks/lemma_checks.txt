@@ -1,0 +1,8 @@
+(1) coefficients of N1 for (a,e)=(3,2): PASS
+(2) X144 waveform: sum|u_j|^2 = 1.000000000000000, sum j|u_j|^2 = -1.000000000000000 (winding -1)
+(3) w=1 r=0.5: relative error of the multiplier formula 1.1e-09; min over 1<=|m|<=40 of |mult| e^(|m|t) = 7.500e-01
+(3) w=1 r=0.8: relative error of the multiplier formula 6.2e-10; min over 1<=|m|<=40 of |mult| e^(|m|t) = 3.600e-01
+(3) w=-1 r=0.6: relative error of the multiplier formula 1.4e-09; min over 1<=|m|<=40 of |mult| e^(|m|t) = 6.400e-01
+(3) w=2 r=0.7: relative error of the multiplier formula 8.5e-10; min over 1<=|m|<=40 of |mult| e^(|m|t) = 2.499e-01
+(3) w=3 r=0.4: relative error of the multiplier formula 2.3e-09; min over 1<=|m|<=40 of |mult| e^(|m|t) = 2.150e-02
+PASS
