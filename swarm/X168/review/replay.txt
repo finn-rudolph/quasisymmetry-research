@@ -1,0 +1,41 @@
+swarm/X168/checks/kernel.py: OK
+swarm/X168/checks/kernel.txt: OK
+swarm/X168/checks/trace.py: OK
+swarm/X168/checks/trace.txt: OK
+swarm/X168/checks/cubic.py: OK
+swarm/X168/checks/cubic.txt: OK
+swarm/X168/checks/symbols.py: OK
+swarm/X168/checks/symbols.txt: OK
+swarm/X168/checks/turning.py: OK
+swarm/X168/checks/turning.txt: OK
+swarm/X168/checks/radial.py: OK
+swarm/X168/checks/radial.txt: OK
+swarm/X168/checks/cylinder.py: OK
+swarm/X168/checks/cylinder.txt: OK
+kernel
+Wall 4.930 s
+Exact match
+trace
+Wall 1.424 s
+Exact match
+cubic
+Wall 1.221 s
+Exact match
+symbols
+Wall 1.060 s
+Exact match
+turning
+Wall 1.032 s
+Exact match
+radial
+Wall 1.510 s
+Exact match
+cylinder
+Wall 0.482 s
+Exact match
+strain_test
+Wall 1.384 s
+Exact match
+vertical_test
+Wall 0.617 s
+Exact match

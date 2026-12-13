@@ -11,3 +11,4 @@ report).
 |---|---|---|---|---|
 | 12-13 10:07 | - | NOTE | - | Round 23 log opened. Jobs of earlier rounds still running: one NOTE row each below (squeue at 12-13 10:07; add what an answer means and what follows where a row lacks it) |
 | 12-13 10:07 | ORCH/comparator | NOTE | 32790516 | RUNNING at the opening (job ORCH-comparator). From R22's NOTE row 12-13 09:10: RUNNING at R22 close after one preemption. The latest log shows lean4lean. Carry this separate check of QS.N to the next round. Exit 0 requires all six kernels and the axiom check. |
+| 12-13 18:19 | ORCH/comparator | NOTE | 32790516 | Last confirmed RUNNING at 13:34. Cluster login unavailable after workstation sleep. Completion and kernel verdicts unverified at close. Carry forward independently of R23. |

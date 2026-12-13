@@ -1,14 +1,14 @@
-Last updated 2026-12-13 18:05 by the orchestrator
+Last updated 2026-12-13 18:19 by the orchestrator
 
 # Round 23: lanes
 
 Last merge commit: `39eeb1fce46a4a28573df6be0e6993086069c5bf` (2026-12-13 09:11, "[ORCH] Close R22 with angular rigidity for smooth filled equilibria at arbitrary pressure").
 
-Status: opened 13 Dec 10:07 after round 22's close. The [aim](aim.md) is to simplify and conceptualize X161’s proof and put it in a broader context.
+All lanes and reviews finished on 13 Dec. R23 opened at 10:07. The [aim](aim.md) is to simplify and conceptualize X161’s proof and put it in a broader context.
 
 ## Open items carried over
 
-- The separate [QS.N comparator](JOBS.md) job 32790516 is still running. Exit 0 requires acceptance by all six kernels and the axiom check.
+- The separate [QS.N comparator](JOBS.md) job 32790516 was last confirmed running at 13:34. Its final status is unverified. Exit 0 requires acceptance by all six kernels and the axiom check.
 
 ## Next lanes
 
@@ -16,15 +16,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 (`rules/ORCH.md`, A lane's life). Source in brackets.
 
 ### Follow-ups from R23
-
-- **Rotation through a zero of the pairing.** Start with a simple zero of
-  $A=B\cdot K$ in an angular interval. Can the corrected trace in [X168](../../swarm/X168/result.md)
-  lower the derivative count to C⁶? See [M184’s referee](../../swarm/M184/REVIEW.md#open-questions).
-  A general proof also needs higher-order and flat zeros.
-
-- **Local rotation at a rank-one core.** Seek C⁶ for the remaining transverse
-  Hessian rank, starting with [X165’s singular analysis](../../swarm/X165/singular.md).
-  Check both circularity and local rotation. Proposed by ORCH.
 
 - **Accumulating isodynamic tori.** First test whether a common primitive
   line suffices on a band with an arbitrary closed set of isodynamic levels.
@@ -35,13 +26,6 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
   before searching for transcendental examples in the single-chart vacuum class.
   An isolated pair outside that class, including two genuinely different helicities,
   remains open. See [the review](../../swarm/M183/REVIEW.md#next-steps).
-
-- **Definite C⁵ core with circular axis.** Can the trace estimate give actual
-  rotation with one fewer derivative? See [M184’s referee](../../swarm/M184/REVIEW.md#next-steps)
-  for the quadratic traces and two proposed extensions.
-- **What happens for C¹ fields?** [X165’s referee](../../swarm/X165/REVIEW.md#next-steps)
-  suggests testing fractional powers in one transported mode on a rational
-  interval.
 
 - **Can P4 exclude transport when curvature and the clock are independent?**
   [X165’s referee](../../swarm/X165/REVIEW_1.md#open-questions-and-next-steps)
@@ -81,5 +65,5 @@ this table: the ID in the first column, the State in the last, starting with END
 | M183 | Two distinct angular QS tori in one non-axisymmetric filling | repository, Fable 5.2 max, 12-15, 2 GB, cluster | 2026-12-13 13:59, 4 h | ENDED. [Special vacuum pair exclusions and selection criterion accepted](../../swarm/M183/REVIEW.md). Isolated pair open. Lane 117 turns, 11,284,769 ms, $62.34 reported. Referee 7,278,281 tokens. |
 | M184 | Check the definite C⁵ and C⁶ estimates | repository, Opus xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:19, 3 h | ENDED. [Definite case accepted](../../swarm/M184/REVIEW.md). P5 at C⁵, local rotation at C⁶. Lane 38 turns, 1,363,607 ms, $6.12 reported. Referee 6,821,556 tokens. |
 | M186 | Continuation at a single infinite-order isodynamic torus | repository, Fable 5.2 xhigh, 0-3, 2 GB, cluster | 2026-12-13 15:54, 4 h | ENDED. [Continuation through an isolated isodynamic torus accepted](../../swarm/M186/REVIEW.md), including infinite order. Lane 69 turns, 4,014,161 ms, $21.61 reported. Referee 10,503,088 tokens. |
-| X168 | Simplify local rotation at a zero-Hessian core | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 16:07, 5 h | REVIEWING. [Local rotation at C⁶](../../swarm/X168/result.md) claimed with zero transverse Hessian. Lane 29,526,198 tokens. Astra xhigh from 17:58. |
+| X168 | Simplify local rotation at a zero-Hessian core | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 16:07, 5 h | ENDED. [Zero-Hessian local rotation accepted](../../swarm/X168/REVIEW.md), including flat primitives. Lane 29,526,198 tokens, referee 7,578,485. |
 | M185 | Spatial closure at P5 with nonzero pressure slope | repository, Opus xhigh brief only, 4-7, 2 GB | 2026-12-13 15:30 brief, 17:22 short referee | DROPPED. [Short review](../../swarm/M185/REVIEW.md) excludes the regular helix route. P5 closure remains open. Brief 66 turns, 6,667,612 ms, $6.01 reported. Referee 2,585,852 tokens. |

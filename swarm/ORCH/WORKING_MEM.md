@@ -52,13 +52,15 @@ Round files through R22 are frozen.
   plateau, nonanalytic, vacuum core. Update 3899a3d5, 9e00924f, 5d304aae and
   OPEN_QUESTIONS at close. Keep QH with shear [6b43c62c] open. M183 notified.
   Both replacement cylinder examples accepted. Keep M180's originals rejected.
-  X168 claims C⁶ local zero-Hessian rotation, implying 64 locally in all ranks
-  and 520 globally. Astra xhigh referee on 8-11 from 17:58.
+  X168 accepted at rank zero including flat primitives. Combined 6 locally at
+  ranks zero and two, 64 locally in all ranks and 520 globally. User wants no
+  more regularity work. Keep the smooth theorem central.
   M185 dropped after first test and short review. Keep b99627ae open. The helix route
   fails for the regular limit. Claims on genuine meetings and local finiteness in
   M185/REVIEW.md require a new check. Both original scans timed out.
-  The original six proposals plus the separate two-torus lane are assigned or resolved.
-  No additional launch authorization assumed.
+  All R23 lanes and their referees finished. User requested closure. Follow
+  rules/close, last merge 39eeb1f. Update the numbered questions concisely.
+  The cluster login expired on sleep. Last comparator confirmation at 13:34.
 - M186 accepted both primitive-line and rotation continuation at isolated
   infinite-order joins. Combine with M181 for the strengthened angular filling
   theorem allowing isolated isodynamic tori. See M186/REVIEW.md for the exact

@@ -1,0 +1,5 @@
+First radial derivative of (4) = 2*A*l**2*(l**2 + 1)
+Mixed derivative of (4) on test extension = -2*l*(l**2 + 1)*(-F*l**3 - F*s12 - F*z21)
+Vertical derivative of Laplacian of second transport defect = -2*F*l*z03*(l**2 + 1) - 2*F*l*z21*(l**2 + 1)
+Negative vertical derivative of reduced Cartesian (6) = -2*F*l*(l**2 + 1)*(-l**3 - s12 + z03)
+PASS for symbolic l, both initial values and arbitrary real meridional cubics
