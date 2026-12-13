@@ -1,0 +1,57 @@
+/home/d92/Code/mhd/swarm/M183/checks/two_circle_odd.py:29: RuntimeWarning: divide by zero encountered in log
+  for a in xi: v += np.log((1-a*x)/(1-q*a*x))
+/home/d92/Code/mhd/swarm/M183/checks/two_circle_odd.py:30: RuntimeWarning: divide by zero encountered in log
+  for b in eta: v -= np.log((1-b*x)/(1-q*b*x))
+/home/d92/Code/mhd/swarm/M183/checks/two_circle_odd.py:30: RuntimeWarning: invalid value encountered in scalar subtract
+  for b in eta: v -= np.log((1-b*x)/(1-q*b*x))
+sanity  X144 waveform (xi none, eta=-1/5): spread at rho=1: 2.3e-15, at rho=0.8: 0.152
+(a',e')=(1,1) w=1 r=0.3: 265/300 converged, 0 distinct admissible roots
+(a',e')=(1,1) w=1 r=0.5: 274/300 converged, 0 distinct admissible roots
+(a',e')=(1,1) w=1 r=0.7: 278/300 converged, 0 distinct admissible roots
+(a',e')=(1,1) w=1 r=0.85: 283/300 converged, 0 distinct admissible roots
+(a',e')=(1,1) w=1 r=0.95: 288/300 converged, 0 distinct admissible roots
+(a',e')=(2,1) w=3 r=0.3: 190/300 converged, 0 distinct admissible roots
+(a',e')=(2,1) w=3 r=0.5: 214/300 converged, 0 distinct admissible roots
+(a',e')=(2,1) w=3 r=0.7: 244/300 converged, 0 distinct admissible roots
+(a',e')=(2,1) w=3 r=0.85: 269/300 converged, 0 distinct admissible roots
+(a',e')=(2,1) w=3 r=0.95: 261/300 converged, 0 distinct admissible roots
+(a',e')=(2,2) w=1 r=0.3: 217/300 converged, 0 distinct admissible roots
+(a',e')=(2,2) w=1 r=0.5: 234/300 converged, 0 distinct admissible roots
+(a',e')=(2,2) w=1 r=0.7: 253/300 converged, 0 distinct admissible roots
+(a',e')=(2,2) w=1 r=0.85: 268/300 converged, 0 distinct admissible roots
+(a',e')=(2,2) w=1 r=0.95: 284/300 converged, 0 distinct admissible roots
+(a',e')=(3,1) w=5 r=0.3: 63/300 converged, 0 distinct admissible roots
+(a',e')=(3,1) w=5 r=0.5: 207/300 converged, 0 distinct admissible roots
+(a',e')=(3,1) w=5 r=0.7: 224/300 converged, 0 distinct admissible roots
+(a',e')=(3,1) w=5 r=0.85: 238/300 converged, 0 distinct admissible roots
+(a',e')=(3,1) w=5 r=0.95: 264/300 converged, 0 distinct admissible roots
+(a',e')=(3,2) w=3 r=0.3: 139/300 converged, 0 distinct admissible roots
+(a',e')=(3,2) w=3 r=0.5: 177/300 converged, 0 distinct admissible roots
+(a',e')=(3,2) w=3 r=0.7: 213/300 converged, 0 distinct admissible roots
+(a',e')=(3,2) w=3 r=0.85: 237/300 converged, 0 distinct admissible roots
+(a',e')=(3,2) w=3 r=0.95: 250/300 converged, 0 distinct admissible roots
+(a',e')=(3,3) w=1 r=0.3: 212/300 converged, 0 distinct admissible roots
+(a',e')=(3,3) w=1 r=0.5: 226/300 converged, 0 distinct admissible roots
+(a',e')=(3,3) w=1 r=0.7: 247/300 converged, 0 distinct admissible roots
+(a',e')=(3,3) w=1 r=0.85: 274/300 converged, 0 distinct admissible roots
+(a',e')=(3,3) w=1 r=0.95: 282/300 converged, 0 distinct admissible roots
+(a',e')=(4,2) w=5 r=0.3: 116/300 converged, 0 distinct admissible roots
+(a',e')=(4,2) w=5 r=0.5: 142/300 converged, 0 distinct admissible roots
+(a',e')=(4,2) w=5 r=0.7: 183/300 converged, 0 distinct admissible roots
+(a',e')=(4,2) w=5 r=0.85: 212/300 converged, 0 distinct admissible roots
+(a',e')=(4,2) w=5 r=0.95: 221/300 converged, 0 distinct admissible roots
+(a',e')=(4,3) w=3 r=0.3: 135/300 converged, 0 distinct admissible roots
+(a',e')=(4,3) w=3 r=0.5: 175/300 converged, 0 distinct admissible roots
+(a',e')=(4,3) w=3 r=0.7: 202/300 converged, 0 distinct admissible roots
+(a',e')=(4,3) w=3 r=0.85: 226/300 converged, 0 distinct admissible roots
+(a',e')=(4,3) w=3 r=0.95: 246/300 converged, 0 distinct admissible roots
+(a',e')=(4,4) w=1 r=0.3: 187/300 converged, 0 distinct admissible roots
+(a',e')=(4,4) w=1 r=0.5: 222/300 converged, 0 distinct admissible roots
+(a',e')=(4,4) w=1 r=0.7: 241/300 converged, 0 distinct admissible roots
+(a',e')=(4,4) w=1 r=0.85: 249/300 converged, 0 distinct admissible roots
+(a',e')=(4,4) w=1 r=0.95: 259/300 converged, 0 distinct admissible roots
+(a',e')=(5,3) w=5 r=0.3: 93/300 converged, 0 distinct admissible roots
+(a',e')=(5,3) w=5 r=0.5: 117/300 converged, 0 distinct admissible roots
+(a',e')=(5,3) w=5 r=0.7: 179/300 converged, 0 distinct admissible roots
+(a',e')=(5,3) w=5 r=0.85: 208/300 converged, 0 distinct admissible roots
+(a',e')=(5,3) w=5 r=0.95: 213/300 converged, 0 distinct admissible roots

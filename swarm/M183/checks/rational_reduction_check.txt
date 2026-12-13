@@ -1,0 +1,9 @@
+poisson  worst deviation over 12 random cases: 3.1e-9
+res_al   worst deviation over 12 random cases: 1.4e-40
+res_be   worst deviation over 12 random cases: 1.17e-29
+C0       worst deviation over 12 random cases: 1.43e-42
+Br0      worst deviation over 12 random cases: 8.21e-40
+inf      worst deviation over 12 random cases: 2.73e-13
+s1       worst deviation over 12 random cases: 3.42e-13
+modBr    worst deviation over 12 random cases: 4.59e-41
+PASS

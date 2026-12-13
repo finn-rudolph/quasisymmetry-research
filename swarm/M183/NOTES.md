@@ -1,4 +1,4 @@
-STATUS 15:13 | now: deciding the first-order two-circle lemma (rapid-spin chart) by proof or by a repaired search, then writing result.md as outcome (3) of the brief | since last: derived the Boozer structure on closed-line constant-pressure tori (Prop A), two-torus rigidity for resonant pairs in the harmonic-morphism class (Thm B), index lemma, two-circle formulation at the rapid-spin seed; three numerical searches so far inconclusive; read INBOX (X167 accepted: filled QA interval, not two isolated tori) | next: result.md with proofs, final sync before 17:45
+STATUS 15:47 | now: writing result.md (outcome 3: partial theorems and stopping points) | since last: proved the rational two-circle theorem (order of A at the origin must be nonzero, winding sign, k = r^|w|; excludes the X144 waveform), local rigidity of monomials, checked the reduction algebra at 40 digits (PASS); four fixed-radius real searches found no non-monomial root (exploration) | next: result.md, NOTES, final sync before 17:40
 
 # M183 notes
 
