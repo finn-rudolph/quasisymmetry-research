@@ -22,5 +22,16 @@ OK   Xy: no s0
 OK   T F = 2 b^2 (g - eta t)
 OK   p_u - 2 g = -2 H / rho
 OK   1 + eta = F / b^2
+X(Pe): variables ['y', 'd', 'u', 'e', 'pe']
+OK   X(Pe): no s0
+OK   X(Pe): no h
+X(Pe): linear True
+degree in n of the coefficients of Xy: {'y': 0, 'd': 0, 'u': 0, 'e': 0, 'h': 0}
+degree in n of the coefficients of Xd: {'y': 0, 'd': 0, 'u': 1}
+degree in n of the coefficients of Xe: {'y': 2, 'd': 1, 'u': 1, 'e': 0}
+degree in n of the coefficients of X(Pe): {'y': 2, 'd': 2, 'u': 2, 'e': 1, 'pe': 0}
+degree in n of the coefficients of Pe: {'y': 1, 'd': 0, 'u': 1, 'e': 0, 's0': 0, 'h': 0}
+degree in n of the coefficients of Pu: {'y': 1, 'd': 0, 'u': 0}
+degree in n of the coefficients of Ps0: {'y': 1, 'd': 1, 'u': 1, 'e': 1, 's0': 0, 'h': 1}
 c_u = -A*rho*(A**4*c**6*t*z + A**2*Xt*c**3 + 2*A**2*c**4*k*t + A**2*c**4*q*z + 3*A**2*c**4*t*z - TXc + Tk*c**2 + Tz*c**2 + Xc*q + Xq*c + Xt*c + c**2*k*q + c**2*q*z)/c
 all checks passed

@@ -1,4 +1,4 @@
-STATUS 11:53 | now: second pass over proof.md §4; then the six-variable polynomial at j=infinity | since last: poly_jets.py (exact): X155's D(n) has degree 21 on Solov'ev, a_21 ~ xi^(2j) confirmed for j=1,2, D=0 identically on isodynamic jets, D6 nondegenerate there; documents updated | next: final result.md
+STATUS 12:12 | now: high modes at j=infinity (meridian transport, good points for the bilinear polynomial) | since last: proof.md §4 rewritten (Gronwall with the X(Pe) row; Proposition B now for every j, also infinite); rows.py item 6, wr_columns.py, d6_general.py (all exact, passed); infinite.md §4 rewritten with Proposition C and the exact gap (RFT) | next: result.md final by 14:30
 
 # M181 notes
 

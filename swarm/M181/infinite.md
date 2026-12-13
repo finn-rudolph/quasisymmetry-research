@@ -48,32 +48,73 @@ So the case $j=\infty$ of the brief is not empty on the rotational side.
 
 ## 4. What is open at $j=\infty$
 
-Both questions, and nothing in the present methods reaches them.
+**(L) is open, and nothing in the present methods reaches it.** No Fourier coefficient of $|B|^2$ has a finite order at $T_0$, so the persistence argument has no input. If the outer line differs from that of $R$, the outer generator $K_+$ is a smooth field across $T_0$ with $K_+|B|^2$ flat on $T_0$ from both sides. With $R|B|^2=0$ inside this only repeats that $d_S|B|^2$ is flat. In joint Boozer angles every combination $N\partial_\vartheta+M\partial_\varphi$ satisfies all the angular identities to infinite order on $T_0$. No contradiction is visible.
 
-* **(L).** No Fourier coefficient of $|B|^2$ has a finite order at $T_0$, so the persistence argument has no input. If the outer line differs from that of $R$, the outer generator $K_+$ is a smooth field across $T_0$ with $K_+|B|^2$ flat on $T_0$ from both sides. With $R|B|^2=0$ inside this only repeats that $d_S|B|^2$ is flat. No contradiction is visible.
-* **(R) with a common line.**
+**(R) with a common line is open only in the high modes.** Here $A(\psi_0)\ne0$ by Lemma 3.
+
+* *Zero mode:* $o(F)$, X155 continuation §1, unchanged.
+* *Every fixed mode $n\ne0$:* $O(F^{3/2-\tau})$ by **Proposition B of proof.md, which holds for $j=\infty$** (CLAIM, internally checked). Its only input from the order is the two-point condition (T), and Lemma 4(b) there gets (T) on every meridian from the maximum and the minimum of $H$. There is no resonance condition. An earlier version of this note listed the resonant modes $n=\pm1$ as part of the gap. They are not.
+* *All high modes at once:* open. The three known tools fail as follows.
   * *Carleman (S6).* The binormal is tangent to infinite order: by Lemma 1 of proof.md its transversality is $F_*$, flat.
-  * *High modes.* $a_{21}$ is flat at the join. On an exactly isodynamic reference $H\equiv0$, the slow block of determinant §4 observes only $(s,h)$ through $Js$, and $(w,r)$ are unobservable, so $a_{21}\equiv0$. In fact the whole polynomial vanishes there, see below.
-  * *Low modes.* In (B6) of proof.md the coefficient of $s_0$ is flat, so (B5) has no power of $\xi$ to offer.
+  * *X155's polynomial.* It vanishes identically on isodynamic jets (below), so all its coefficients are flat at the join.
+  * *Summing Proposition B over $n$.* Its constants on a meridian are polynomial in $n$, which is harmless: the modes $|n|>F^{-\sigma}$ are $o(F)$ by smoothness for any $\sigma>0$, and a polynomial loss on the rest costs a small power of $F$. The transverse Gronwall factor $\exp(Cn^a\xi)$ is not harmless, and it is the obstruction.
 
 **The polynomial on isodynamic jets (exact, [poly_jets.py](poly_jets.py), block I).** I evaluated X155's determinant $\mathcal D(n)$ of determinant (16) in exact rational arithmetic on the unit-strength isodynamic field of §1, at three rational points of the family. One of them is close to the brief's closed meridian ($\mathcal K=19/10$, $P=1.0612$ against $1.0627$).
 
 * $\mathcal D(n)\equiv0$ as a polynomial in $n$. So at $j=\infty$ every coefficient $a_i$ is flat at the join, not only $a_{21}$. Before the computation I had hoped to use the top even coefficient $a_{20}$, since the real and imaginary parts of $\mathcal D(in)$ are separate polynomials in $n$. That is dead.
-* The rows $\mathsf C_0,\dots,\mathsf C_9$ have rank 6 for $n=2,3,7$ and rank 4 for $n=1$. The columns of $w$ and $r$ vanish identically. The reason: the six fields $Z^{(6)}=(y,d,u,e,s,h)$ form a closed $P$-system for every reference ([rows.py](rows.py)), and the constraint (15) contains $w$ only as $Hw$, $r$ not at all.
-* The six-variable determinant $\mathcal D_6(n)=\det(\mathsf C_0,\dots,\mathsf C_5$ on the six columns$)$ has degree 16 with nonzero top coefficient at the first and the third point, and $\mathcal D_6(0)=\mathcal D_6(\pm i)=0$.
+* The rows $\mathsf C_0,\dots,\mathsf C_9$ have rank 6 for $n=2,3,7$ and rank 4 for $n=1$. The columns of $w$ and $r$ vanish identically.
+* The six-variable determinant $\mathcal D_6(n)=\det(\mathsf C_0,\dots,\mathsf C_5$ on the six columns $y,d,u,e,s,h)$ has degree 16 with nonzero top coefficient at the first and the third point, and $\mathcal D_6(0)=\mathcal D_6(\pm i)=0$.
 
-**What this suggests (heuristic, not written as a proof).** For any reference, $\mathsf C^{(6)}Z^{(6)}=-Hw+\mathcal E$, and its $P$-derivatives carry $H$ and its tangential derivatives as factors. So
+**Where $w$ and $r$ enter (exact, for every reference, [wr_columns.py](wr_columns.py)).** The six fields $Z^{(6)}=(y,d,u,e,s,h)$ form a closed $P$-system. $Pw=p_uw+DI'r+\dots$ and $Pr$ contain no other $w,r$. The constraint row contains $w$ with coefficient exactly $H$ and does not contain $r$. With $\mathsf C_{i+1}=T\mathsf C_i+\mathsf C_iM$ this gives the two columns in closed form:
 $$
- \mathcal D_6(D)\,Z^{(6)}=O\big(\|H\|_{C^5}\,(|w|+|r|+|Z^{(6)}|)\big)+\mathcal E .
+ (\mathsf C_i)_w=(T+p_u)^iH,\qquad (\mathsf C_{i+1})_r=T(\mathsf C_i)_r+D\,I'\,(\mathsf C_i)_w,\quad(\mathsf C_0)_r=0 .
 $$
-If the top coefficient of $\mathcal D_6$ is not identically zero on the join, the high-mode argument of X155 continuation §4 gives, for the modes $|n|\ge n_0$, a bound by $\big(\mathfrak h_\epsilon F^{1-\tau}+F^{2-\tau}\big)F^{-\delta J_0}$ with $\mathfrak h_\epsilon=\sup_{D_\epsilon}\|H\|_{C^5}$ and $F=\sup_{D_\epsilon}|K-R|$. A fixed mode $n$ with $nq(\psi_0)\notin\mathbb Z$ is $o(F)$ by the limit argument of X155 continuation §3, which for $A(\psi_0)\ne0$ leaves only $Ph=0$, $Ps_0=p_us_0$ on the join and does not use $H$. This would give a **dichotomy at $j=\infty$ with a common line**:
+So both columns are combinations of $H,TH,\dots,T^iH$ along the meridian. Expanding the determinant along them, **$\mathcal D(D)$ is exactly a bilinear expression in the tangential jets of $H$ of order at most 7, whose coefficients are the $6\times6$ minors of the six-column block.** This explains the vanishing on isodynamic jets and the order $2j$ of Proposition A.
 
-* either $\sup_{D_\epsilon}|K-R|\le C_N\,\mathfrak h_\epsilon^N$ for every $N$: the departure from rotation is beyond all orders in the variation of the strength on the tori,
-* or $K=R$.
+**Degree of $\mathcal D_6$ off isodynamic jets (exact at points, [d6_general.py](d6_general.py)).** Degree 16 against the formal bound 18 also on the Solov'ev equilibrium of poly_jets.py, with $\mathcal D_6(0)=\mathcal D_6(\pm i)=0$, and on the test reference J. (J is not an integrable frame, so Killing fields do not solve its rows and $\mathcal D_6(i)\ne0$ there.) I have no proof that the degree is at most 16 for every reference.
 
-Missing for a proof: the resonant fixed modes, in particular $n=\pm1$ when $q(\psi_0)$ is an integer, a written degree bound for $\mathcal D_6$ on a collar, and the nonvanishing of its top coefficient on the closed meridians of §1 themselves (computed only at points of the family, one of them near a closed meridian).
+### Proposition C: a departure from the rotation is beyond all orders in the strength variation
 
-In the first alternative $H$ is large against every power of $K-R$, and the eight-variable polynomial is the natural tool: by part B of [second_factor.py](second_factor.py) its second factor is exactly $-\mathcal G^2\,(2\dot\Lambda-\Lambda^2+2\Lambda\nu+4\mu\mathcal G)$. On each single meridian the periodicity argument of proof.md §3 has a quantitative form: a periodic $\mathcal G$ with a zero cannot make $3\dot{\mathcal G}^2-2\mathcal G\ddot{\mathcal G}-(2\dot\pi+\pi^2)\mathcal G^2$ smaller than $c_0\|\mathcal G\|_\infty^2$ everywhere, because $|\mathcal G|^{-1/2}$ would solve a Hill equation up to a small term and cannot blow up within one period. What is not available is a **uniform finite type** of the normalized strength profile on $T_s$ as $s\to0^+$: a lower bound for $a_{21}$ within a displacement $F^\delta$ of every point. For $j<\infty$ Taylor's formula at the join gives it. For $j=\infty$ the profile on each $T_s$ is analytic in the phase, but with a bound on a complex strip that degenerates like a power of $1/\mathfrak h_\epsilon$. That is the exact gap.
+**Hypothesis (N6).** On a collar of the join $\mathcal D_6$ has degree at most 16 in $D$, and its coefficient $a^{(6)}_{16}$ is not identically zero on the join. (Evidence: exact at the points above, for the normalization $\lambda\equiv1$ of §2. A flux factor $\lambda(\psi)$ acts on the rows by an invertible change of variables that commutes with $T$, so it should not matter. Not proved.) On the join $a^{(6)}_{16}$ is analytic, so under (N6) it has finite order at every point.
+
+**Proposition C (CLAIM, conditional on (N6); internally checked as far as written).** Let the line be common and $A(\psi_0)\ne0$; $j$ is arbitrary. Put $\mathfrak h_\epsilon=\sup_{D_\epsilon}|H|$, where $H=\rho\,T|B_*|^2/(2b^2)$ measures the variation of the strength of the rotational reference along its tori. Then for every $N$ there is $C_N$ with
+$$
+ \sup_{D_\epsilon}|K-R|\le C_N\,\mathfrak h_\epsilon^{\,N}\qquad\text{for all small }\epsilon .
+$$
+In particular $K=R$ on $D_\epsilon$ if the reference is isodynamic on $D_\epsilon$. Since $|B|^2-|B_*|^2=O(F^{1-\tau})$, the same holds with the tangential variation of the actual strength in place of $\mathfrak h_\epsilon$.
+
+*Proof.* Let $F=F_\epsilon>0$. The rows $\mathsf C_i$, $i\le5$, give
+$$
+ \mathsf C^{(6)}_i(D)\,Z^{(6)}=-(\mathsf C_i)_w\,w-(\mathsf C_i)_r\,r+\mathcal E .
+$$
+Multiply by the adjugate of the $6\times6$ block: $\mathcal D_6(D)\,(y,d,u)=\sum_{k\le5}T^kH\cdot\mathcal Q_k(D)(w,r)+\mathcal E$ with polynomials $\mathcal Q_k$ in $D$ with smooth coefficients. By interpolation along the closed meridians $|T^kH|\le C_\tau\mathfrak h_\epsilon^{1-\tau}$ on $D_\epsilon$. The fields $w=A\,Xs+Xh$ and $r=A\,Xh$ and their angular derivatives are $O(F^{1-\tau})$ by (1) of continuation §1. So the mode $n$ of the right side is at most $C_m|n|^{-m}(\mathfrak h_\epsilon^{1-\tau}F^{1-\tau}+F^{2-\tau})$ for every $m$. Now run continuation §4 with $p_n=(in)^{-16}\mathcal D_6(in)$, $J_0$ the largest local order of $a^{(6)}_{16}$ and steps $d_*=F^\delta$: for $|n|\ge n_0$
+$$
+ |f_n|\le C|n|^{-2}\Big(F^{-\delta J_0}\big(\mathfrak h_\epsilon^{1-\tau}F^{1-\tau}+F^{2-\tau}\big)+F^{1-\tau+\delta}\Big),\qquad f=y,d,u .
+$$
+Take $\tau=\delta/2$ and $\delta J_0<1/2$. The zero mode is $o(F)$ and the modes $0<|n|<n_0$ are $O(F^{5/4})$ by Proposition B. At a point where $|K-R|\ge F/2$ the sum gives $F\le o(F)+C\,\mathfrak h_\epsilon^{1-\tau}F^{1-\tau-\delta J_0}$, that is
+$$
+ F^{\delta(J_0+1/2)}\le C\,\mathfrak h_\epsilon^{1-\delta/2}.
+$$
+$\delta>0$ is arbitrary. $\square$
+
+For $j<\infty$ this is weaker than Theorem 2 and says nothing new. Its use is at $j=\infty$.
+
+### The exact gap
+
+By Proposition C a counterexample to (R) at $j=\infty$ must have $F_\epsilon\le C_N\mathfrak h_\epsilon^N$: the strength variation of the reference is enormous against the departure. Then the eight-variable polynomial is the natural tool, because it needs only a lower bound by a power of $\mathfrak h$. Precisely, continuation §4 closes the argument under the following condition on the rotational reference alone.
+
+> **(RFT), relative finite type.** There are integers $J,M$ and $n_0$ such that for all small $\epsilon$, every point $x$ of the meridian $\xi=\epsilon$ and every $|n|\ge n_0$, some tangential derivative $T^kp_n(x)$, $k\le J$, of $p_n=(in)^{-21}\mathcal D(in)$ has modulus at least $\mathfrak h_\epsilon^M$.
+
+*(N6) and (RFT) give $K=R$ (CLAIM, same status as Proposition C).* Suppose not, and let $\epsilon$ be such that $F_\epsilon$ is attained on the meridian $\xi=\epsilon$. Steps of length $d_*=F^\delta\le\mathfrak h_\epsilon^{N\delta}$ along the meridian from a maximum point reach a point with $|p_n|\ge c\,\mathfrak h_\epsilon^Md_*^J\ge cF^{M/N+\delta J}$. There $|f_n|\le C|n|^{-2}F^{2-\tau-M/N-\delta J}$, and moving back costs $F^{1-\tau+\delta}$. Both exponents exceed one for small $\delta$, $\tau<\delta$ and large $N$. With the zero mode and Proposition B this contradicts the choice of the point.
+
+What is known about (RFT):
+
+* By the bilinear formula above it is a statement about a quadratic differential expression in the profile $\ell\mapsto H(\epsilon,\ell)$ on single meridians. The top coefficient is exactly $-\mathcal G^2\,(2\dot\Lambda-\Lambda^2+2\Lambda\nu+4\mu\mathcal G)$ times the first factor (part B of [second_factor.py](second_factor.py)).
+* On each single meridian the periodicity argument of proof.md §3 has a quantitative form (heuristic): a periodic $\mathcal G$ with a zero cannot make $3\dot{\mathcal G}^2-2\mathcal G\ddot{\mathcal G}-(2\dot\pi+\pi^2)\mathcal G^2$ small against $\|\mathcal G\|_\infty^2$ everywhere, because $|\mathcal G|^{-1/2}$ would solve a Hill equation up to a small term and cannot blow up within one period. So every meridian has *some* good point for $a_{21}$.
+* (RFT) asks for a good point near *every* point, and for $p_n$ with $n$ between $n_0$ and a negative power of $\mathfrak h_\epsilon$, where the lower coefficients of $\mathcal D$ compete with $a_{21}$. For $j<\infty$ Taylor's formula at the join gives both. For $j=\infty$ the normalized profile $H(\epsilon,\cdot)/\mathfrak h_0(\epsilon)$ has tangential derivatives bounded only by $\mathfrak h^{-\tau}$, and no limit as $\epsilon\to0$.
+* (RFT) holds, with $M$ slightly above 2, when the departure has a regular shape, $H(\xi,\ell)=\Delta(\xi)\,(\chi(\ell)+o(1))$ in $C^J$ with $\chi$ analytic and not zero, as for the rotational sides built in §3 with monotone $\delta$, provided the leading quadratic expression in $\chi$ is not identically zero (heuristic).
+
+**An idea not tried: transport along the meridian instead of finite type.** One good point per meridian would suffice if a mode small at one point of a closed meridian were small on all of it with a constant polynomial in $n$. The $P$-system in the scaled variables of determinant §2 has four fast exponents $\sqrt{n}\,(\beta J|B_0|)^{1/4}\{\pm1,\pm i\}$ on an isodynamic meridian and a slow block transported at bounded rate. The two real exponents are slaved by periodicity, the two imaginary ones and the slow block transport without growth. If this is made rigorous, the gap shrinks to the good point for the intermediate modes.
 
 **Relation to the interior-shell question.** By Theorems 1 and 2 and [22ddbfcd](../../knowledge/graph/22ddbfcd.md), in a regular foliation whose tori are angular except for isolated isodynamic tori of finite order, a rotation on one open shell holds everywhere. A flat departure from a rotation at a single torus between angular tori can therefore happen only at a torus whose jets are those of $\lambda(\psi)B_1$ (§2). A counterexample is an angular shell $0<s<\epsilon$ that is not rotational, with either line, whose inner boundary carries these jets: the question [3899a3d5](../../knowledge/graph/3899a3d5.md) with a prescribed, formally isodynamic and rotational inner boundary. The other places left are accumulating isodynamic tori and isodynamic intervals.
 

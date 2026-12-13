@@ -9,6 +9,8 @@ n stands for D).  Here A is a free symbol, so nothing is specialised to the zero
  3. X e involves (y, d, u, e) only.  X y = c e + delta h + j Y, X d = f n u + j_* Y (no s0, no h in X d).
  4. T F = 2 b^2 (g - eta t) for F = b^2 + A^2/rho^2, hence H = rho T F / (2 b^2) and p_u - 2 g = -2 H / rho.
  5. c_u (the u coefficient of [Y] in Pe) is real and free of n; printed for the record.
+ 6. X(Pe) = P(Xe) + ell k Pe + m n e, with Pe kept as a symbol pe, involves (y, d, u, e, pe) only: no s0, no h.
+    Degrees in n of the rows used in the Gronwall step of proof.md, section 4, are printed.
 Exit 3 if a check fails.
 """
 import sys
@@ -109,6 +111,21 @@ F = b**2 + A**2 / rho**2
 check(T(F) - 2 * b**2 * (g - eta * t), "T F = 2 b^2 (g - eta t)")
 check(pu - 2 * g + 2 * H / rho, "p_u - 2 g = -2 H / rho")
 check(1 + eta - F / b**2, "1 + eta = F / b^2")
+# 6
+pe = Symbol("pe")
+Ptab2 = dict(Ptab); Ptab2[e] = pe
+XPe = expand(deriv(Xe, Ptab2, "T") + a0 * pe + m * n * e)
+used = [str(v) for v in (y, d, u, e, s0, h, pe) if diff(XPe, v) != 0]
+print("X(Pe): variables", used)
+check(diff(XPe, s0), "X(Pe): no s0"); check(diff(XPe, h), "X(Pe): no h")
+lin = all(sum(term.as_powers_dict()[v] for v in (y, d, u, e, pe)) == 1 for term in Add.make_args(XPe))
+print("X(Pe): linear", lin); ok &= lin
+for name, row, vs in (("Xy", Xy, (y, d, u, e, h)), ("Xd", Xd, (y, d, u)), ("Xe", Xe, (y, d, u, e)),
+                      ("X(Pe)", XPe, (y, d, u, e, pe)), ("Pe", Pe, (y, d, u, e, s0, h)),
+                      ("Pu", Pu, (y, d, u)), ("Ps0", Ps0, (y, d, u, e, s0, h))):
+    degs = {str(v): max([term.as_powers_dict()[n] for term in Add.make_args(expand(diff(row, v))) if term != 0],
+                        default=None) for v in vs}
+    print(f"degree in n of the coefficients of {name}:", degs)
 # 5
 print("c_u =", factor(cu))
 if not ok:

@@ -16,7 +16,7 @@ In both cases [22ddbfcd](../../knowledge/graph/22ddbfcd.md) then gives $K=R$ on 
 
 * §2: the ratio $F_*$ of X155 is the slope of the level curves of $\mathcal H=p+|B|^2/2$ against the flux surfaces, and its leading flux coefficient at an isodynamic torus is never constant on the meridian;
 * §3: the leading coefficient $a_{21}$ has flux order exactly $2j$ at an isodynamic join, for every value of $A(0)$;
-* §4: every fixed nonzero azimuthal mode is negligible when $A(0)\ne0$, with no resonance condition.
+* §4: every fixed nonzero azimuthal mode is negligible when $A(0)\ne0$, with no resonance condition and for every $j$, also $j=\infty$.
 
 ## 1. Setting
 
@@ -135,68 +135,70 @@ $$
  Py&=\alpha y+\beta d+A\chi u, & Pd&=e, & Pu&=(inB_0+p_y)y+p_dd+p_uu,\\
  Pe&=(inJ+c_u)u+H(h+As_0)+\alpha e+(inM+c_y)y+c_dd, & Ph&=0,\\
  Ps_0&=(inI'+p_y\delta)h+p_us_0+\{y,d,u,e\}, \\
- Xy&=ce+\delta h+\{y,d,u\}, & Xd&=\{y,d,u\}, & Xu&=s_0,\qquad Xe=\{y,d,u,e\},
+ Xy&=ce+\delta h+\{y,d,u\}, & Xd&=\{y,d,u\}, & Xe&=\{y,d,u,e\},\\
+ X(Pe)&=\{y,d,u,e,Pe\}, & Xu&=s_0,
  \end{aligned}                                                             \tag{B0}
 $$
-all modulo errors $\mathcal E$. Braces denote linear combinations with smooth bounded coefficients depending on $n$. The coefficients $c_u,c_y,c_d$, $p_y\delta=2\omega t/b$ and $I'=1/(b\rho^2)>0$ are real. The six fields vanish on the join.
+all modulo errors $\mathcal E$. Braces denote linear combinations with smooth bounded coefficients depending on $n$. The coefficients $c_u,c_y,c_d$, $p_y\delta=2\omega t/b$ and $I'=1/(b\rho^2)>0$ are real. The row for $X(Pe)$ is $[X,P]=\ell kP+mD$ applied to $e$: $X(Pe)=P(Xe)+\ell kPe+mDe$, and $P(Xe)$ contains $Py,Pu,Pd=e$ and $Pe$ only (rows.py, item 6: no $s_0$ and no $h$). Here $Pe$ is the derivative of the actual field $e$, and errors (2) may be differentiated. All fields vanish on the join.
 
-**Proposition B.** Let $A(\psi_0)\ne0$ and $j<\infty$. For every fixed $n\ne0$,
+Let $\mathfrak h_0(\xi)=\sup_\ell|H(\xi,\ell)|$ on the meridian $\xi$, and $\kappa=H/(inJ+c_u)$ where $J\ne0$; there $inJ+c_u\ne0$ because $c_u$ is real.
+
+**Lemma 4 (two points).** Let $j<\infty$, or $j=\infty$. There is $c>0$ such that every meridian $\xi\in(0,\epsilon_1]$ has two points $\ell_1,\ell_2$ with
 $$
- \sup_{D_\epsilon}\big(|y|+|d|+|u|+|e|+|h|+|s_0|\big)\le C_nF_\epsilon^{3/2}
+ |J(\xi,\ell_i)|\ge c,\qquad |\kappa(\xi,\ell_1)-\kappa(\xi,\ell_2)|\ge c\,\mathfrak h_0(\xi).                    \tag{T}
 $$
-for all small $\epsilon$.
 
-**Notation.** For a meridian $\xi$ let $Y_\xi=\sup_\ell(|y|+|d|+|e|)$, $U_\xi=\sup_\ell|u|$, $h_\xi=\sup_\ell|h|$, $S_\xi=\sup_\ell|s_0|$, and let $\bar Y,\bar U,\bar h,\bar S$ be their running maxima over $[0,\xi]$. Let $F_\xi=\sup_{D_\xi}|K-R|$. By (1)–(2) of continuation §1 on $D_\xi$, the errors on the meridian $\xi$ and their derivatives are at most $C_\tau F_\xi^{2-\tau}$. By flatness $F_\xi\le C_N\xi^N$ for every $N$, so $\xi^{-c}F_\xi^{2-\tau}\le C F_\xi^{2-\tau'}$ for fixed $c$. Write $\mathrm{err}_\xi$ for any quantity bounded by $CF_\xi^{7/4}$. It is nondecreasing in $\xi$.
+*Proof.* (a) $j<\infty$. On the join $J_0=(1+\eta)\beta$ is analytic and not identically zero, and $\kappa=\xi^j\kappa_j+O(\xi^{j+1})$ with $\kappa_j=H_j/(inJ_0+c_u|_{T_0})$, $H_j/J_0=F_j$. **$\kappa_j$ is not constant.** Let $\kappa_j=C_r+iC_i$. Then $H_j=C_rc_u-C_inJ_0$ and $0=C_rnJ_0+C_ic_u$. $C=0$ gives $H_j\equiv0$. $C_i=0\ne C_r$ gives $J_0\equiv0$. $C_i\ne0$ gives $H_j=-n(C_r^2/C_i+C_i)J_0$, a constant $F_j$. All three contradict Lemma 2. Take fixed $\ell_1,\ell_2$ with $J_0(\ell_i)\ne0$ and $\kappa_j(\ell_1)\ne\kappa_j(\ell_2)$, and use $\mathfrak h_0(\xi)\le C\xi^j$.
 
-**Five inequalities.** Constants depend on $n$ and on $m$ below. $\xi$ is small.
-
-* **(B1)** $\bar U_\xi\le\xi\,\bar S_\xi$. Integrate $Xu=s_0$ from the join. This row is exact.
-* **(B2)** $\bar Y_\xi\le C\xi(\bar U_\xi+\bar h_\xi)+\mathrm{err}_\xi$. Integrate the rows $Xy,Xd,Xe$ and absorb $C\xi\bar Y_\xi$.
-* **(B3)** $h_\xi\le C(\xi^jS_\xi+Y_\xi+U_\xi)+\mathrm{err}_\xi$. Let $L_\xi$ be the length of the meridian and $E(\ell)=\exp\int_0^\ell(p_u-in\omega)\,d\ell$, so $PE=p_uE$. Then $E(L_\xi)=\varrho_\xi\bar\theta_\xi$ with
- $$\varrho_\xi=\exp\oint p_u\,d\ell,\qquad \theta_\xi=\exp\Big(in\oint\omega\,d\ell\Big).$$
- Since $p_u-2g=-2H/\rho$ and $\oint g\,d\ell=0$, $|\varrho_\xi-1|\le C\xi^j$. Write $s_0=\sigma E$ and $h=h_0\exp(-in\int_0^\ell\omega)+\mathrm{err}$. The row for $Ps_0$ gives
- $$\sigma(L_\xi)-\sigma(0)=h_0\,\Xi_\xi+O(Y_\xi+U_\xi)+\mathrm{err},\qquad \Xi_\xi=\int_0^{L_\xi}e^{-\int p_u}(inI'+p_y\delta)\,d\ell .$$
- $|\operatorname{Im}\Xi_\xi|=|n|\int e^{-\int p_u}I'\,d\ell\ge c>0$. Periodicity of $s_0$ gives $\sigma(L_\xi)-\sigma(0)=\sigma(0)(E(L_\xi)^{-1}-1)$, so
- $$c\,|h_0|\le C\big(\xi^j+|\theta_\xi-1|\big)S_\xi+C(Y_\xi+U_\xi)+\mathrm{err}.$$
- Periodicity of $h$ gives $|h_0||\theta_\xi-1|\le CF_\xi^{2-\tau}$. If $|\theta_\xi-1|\le\xi^j$ the first display is (B3). Otherwise $|h_0|\le C\xi^{-j}F_\xi^{2-\tau}=\mathrm{err}_\xi$. No assumption on $\theta_\xi$, that is on resonance or shear, is made.
-* **(B4), (B5)** Let $\kappa=H/(inJ+c_u)$ where $J\ne0$. On the join $J_0=(1+\eta)\beta$ is analytic and not identically zero, $inJ_0+c_u\ne0$ where $J_0\ne0$ because $c_u$ is real, and $\kappa=\xi^j\kappa_j+O(\xi^{j+1})$ with
- $$\kappa_j=\frac{H_j}{inJ_0+c_u|_{T_0}},\qquad \frac{H_j}{J_0}=F_j .$$
- **$\kappa_j$ is not constant.** Let $\kappa_j=C_r+iC_i$. Then $H_j=C_rc_u-C_inJ_0$ and $0=C_rnJ_0+C_ic_u$. $C=0$ gives $H_j\equiv0$. $C_i=0\ne C_r$ gives $J_0\equiv0$. $C_i\ne0$ gives $H_j=-n(C_r^2/C_i+C_i)J_0$, a constant $F_j$. All three contradict Lemma 2.
-
- Fix $\ell_1,\ell_2$ with $J_0(\ell_i)\ne0$ and $\kappa_j(\ell_1)\ne\kappa_j(\ell_2)$. On the meridian $\xi$ write $u=\upsilon E$, $s_0=\sigma E$ on the arc from $\ell_1$ to $\ell_2$. The rows for $Pu,Ps_0$ give
- $$|\upsilon(\ell_2)-\upsilon(\ell_1)|\le CY_\xi+\mathrm{err},\qquad
- |\sigma(\ell_2)-\sigma(\ell_1)|\le C(Y_\xi+U_\xi+h_\xi)+\mathrm{err},$$
- and the same bounds hold between any two points of the meridian. The row for $Pe$ at $\ell_i$, divided by $inJ+c_u$, reads
- $$u+A\kappa\,s_0=\frac{\mathcal R-Hh}{inJ+c_u},\qquad \mathcal R=Pe-\alpha e-(inM+c_y)y-c_dd .                 \tag{B6}$$
- Evaluating (B6) at $\ell_1$ and transporting $u$ gives, with $Q_\xi=\sup_\ell|Pe|$,
- $$\textbf{(B4)}\qquad U_\xi\le C\big(\xi^jS_\xi+\xi^jh_\xi+Y_\xi+Q_\xi\big)+\mathrm{err}_\xi .$$
- Subtracting (B6) at $\ell_2$ from (B6) at $\ell_1$, after division by $E$,
- $$A\,\sigma(\ell_1)\big(\kappa(\ell_1)-\kappa(\ell_2)\big)=\upsilon(\ell_2)-\upsilon(\ell_1)+A\kappa(\ell_2)\big(\sigma(\ell_2)-\sigma(\ell_1)\big)+O\big(Y_\xi+Q_\xi+\xi^jh_\xi\big).$$
- Since $A(\psi_0)\ne0$ and $|\kappa(\ell_1)-\kappa(\ell_2)|\ge c\,\xi^j$,
- $$\textbf{(B5)}\qquad \xi^jS_\xi\le C\big(Y_\xi+Q_\xi\big)+C\xi^j\big(Y_\xi+U_\xi+h_\xi\big)+\mathrm{err}_\xi .$$
-* **(B7)** $Q_\xi\le C\big((Y_\xi+\mathrm{err}_\xi)^{1-1/m}(W_\xi+\mathrm{err}_\xi)^{1/m}+Y_\xi+\mathrm{err}_\xi\big)$ with $W_\xi=Y_\xi+U_\xi+h_\xi+S_\xi$, for any fixed $m$. This is the Landau–Kolmogorov inequality $\|f'\|\le C(\|f\|^{1-1/m}\|f^{(m)}\|^{1/m}+\|f\|)$ for $e$ along arcs of fixed length, after conjugating $P$ to $T$ by $e^{in\int\omega}$. The closed rows (B0) bound $P^me$ by $CW_\xi$ plus errors.
-
-**Proof of Proposition B.** Take $m=2(j+1)$. Suppose $\bar S_\epsilon>F_\epsilon^{3/2}$ for some small $\epsilon$. $S$ is continuous with $S_0=0$, so there is $\xi_*\in(0,\epsilon]$ with $S_{\xi_*}=\bar S_{\xi_*}=\bar S_\epsilon=:\bar S$. Then $F_{\xi_*}^{3/2}\le F_\epsilon^{3/2}<\bar S$, so every error up to $\xi_*$ satisfies
+(b) $j\ge2$, including $j=\infty$. On the join $\beta=\rho\,X\mathcal H/b$ with $X\mathcal H=\mathcal P'(\psi_0)+\Phi'(\psi_0)/2$ a nonzero constant (Lemma 1 and the curvature remark), so $|J|\ge c$ near the join. On every meridian of the reference $H=\rho\,T\Lambda/(2b^2)$ and $\oint T\Lambda\,d\ell=0$. So $H$ is $\ge0$ at its maximum point $\ell_1$ and $\le0$ at its minimum point $\ell_2$, and one of the two values has modulus $\mathfrak h_0(\xi)$. Since
 $$
- \mathrm{err}_{\xi}\le CF_{\xi_*}^{7/4}\le CF_{\xi_*}^{1/4}\bar S\le C_N\,\xi_*^N\bar S\qquad(\xi\le\xi_*).
+ \operatorname{Im}\kappa=-\frac{nJ}{n^2J^2+c_u^2}\,H
 $$
-All inequalities are now used at level $\xi_*$ for the running maxima. Their right sides are monotone, so each of (B3), (B4), (B7) holds for the running maxima as well. The errors are below any power of $\xi_*$ times $\bar S$ and are dropped.
+and $J$ has a fixed sign, $|\operatorname{Im}\kappa(\ell_1)-\operatorname{Im}\kappa(\ell_2)|\ge c\,\mathfrak h_0(\xi)$. $\square$
 
-From (B1)–(B3): $\bar h\le C(\xi_*^j\bar S+\bar U)$, $\bar Y\le C\xi_*(\bar U+\xi_*^j\bar S)$ and $\bar W\le C\bar S$.
-
-*Bootstrap.* Suppose $\bar U\le C\xi_*^a\bar S$ with $1\le a\le j$; (B1) is the case $a=1$. Then $\bar Y\le C\xi_*^{1+a}\bar S$, and (B7) gives $\bar Q\le C\xi_*^{(1+a)(1-1/m)}\bar S\le C\xi_*^{a+1/2}\bar S$. By (B4), $\bar U\le C\xi_*^{\min(j,\,a+1/2)}\bar S$. After at most $2j$ steps $a=j$:
+**Proposition B.** Let $A(\psi_0)\ne0$ and let $j$ be arbitrary, finite or not. For every fixed $n\ne0$ and $\tau>0$,
 $$
- \bar U\le C\xi_*^j\bar S,\qquad \bar h\le C\xi_*^j\bar S,\qquad \bar Y\le C\xi_*^{j+1}\bar S,\qquad \bar Q\le C\xi_*^{j+1/2}\bar S .
+ \sup_{D_\epsilon}\big(|y|+|d|+|u|+|e|+|h|\big)\le C_{n,\tau}F_\epsilon^{3/2-\tau}
 $$
-Now (B5) at $\xi_*$ reads $\xi_*^j\bar S\le C\xi_*^{j+1/2}\bar S$, false for small $\epsilon$. Hence $\bar S_\epsilon\le F_\epsilon^{3/2}$ for all small $\epsilon$, and (B1)–(B3) bound the other five fields by $C\bar S_\epsilon+\mathrm{err}_\epsilon$. $\square$
+for all small $\epsilon$. Flatness of $K-R$ enters only through the error calculus (1)–(2) of continuation §1, and the order $j$ only through (T).
 
-**Remark (linear uniqueness).** For the exact linear rows the same argument shows that a solution with zero data on the join vanishes near it. Flatness is used only to absorb fixed negative powers of $\xi$ into the quadratic errors. Killing fields solve the rows in the modes $n=0,\pm1$ with nonzero data, so $\mathcal D(\pm i)\equiv0$, and the fixed modes cannot be left to the polynomial.
+**Notation.** On a meridian $\xi$ let $Y_\xi=\sup_\ell(|y|+|d|+|e|+|Pe|)$, $U_\xi=\sup_\ell|u|$, $h_\xi=\sup_\ell|h|$, $S_\xi=\sup_\ell|s_0|$. Let $F_\xi=\sup_{D_\xi}|K-R|$. By (1)–(2) of continuation §1 on $D_\xi$, the errors on the meridian $\xi$ and their derivatives are at most $\mathrm{err}_\xi=C_\tau F_\xi^{2-\tau}$, and $S_\xi\le C_\tau F_\xi^{1-\tau}$. Both are nondecreasing in $\xi$.
 
-**Remark (where the hypotheses enter).** $A(\psi_0)\ne0$ is the coefficient of $s_0$ in (B6). Finite $j$ enters as the order of $H$ and through Lemma 2. Closedness of the meridian enters in Lemma 2 and in (B3). At $A(\psi_0)=0$ use X155 continuation §3 instead, see §5.
+**On one meridian.** Constants depend on $n$. $\xi$ is small, so $\mathfrak h_0$ is small.
+
+* **(M1)** $U\le C(\mathfrak h_0S+\mathfrak h_0h+Y)+\mathrm{err}$. The row for $Pe$, divided by $inJ+c_u$ at a point with $|J|\ge c$, reads
+ $$u+A\kappa\,s_0=\frac{\mathcal R-Hh}{inJ+c_u},\qquad \mathcal R=Pe-\alpha e-(inM+c_y)y-c_dd,\qquad |\mathcal R|\le CY.                 \tag{B6}$$
+ Let $E(\ell)=\exp\int_0^\ell(p_u-in\omega)\,d\ell$, so $PE=p_uE$, and write $u=\upsilon E$, $s_0=\sigma E$ on a fundamental arc. $|E|$ and $|E|^{-1}$ are bounded uniformly. The rows for $Pu$ and $Ps_0$ give, between any two points,
+ $$|\upsilon(\ell)-\upsilon(\ell')|\le CY+\mathrm{err},\qquad |\sigma(\ell)-\sigma(\ell')|\le C(Y+U+h)+\mathrm{err}.                 \tag{B7}$$
+ (B6) at $\ell_1$ and the first bound of (B7) give (M1).
+* **(M2)** $h\le C(\mathfrak h_0S+Y+U)+C(\mathrm{err}\,S)^{1/2}+\mathrm{err}$. Let $L$ be the length of the meridian. $E(L)=\varrho\,\bar\theta$ with
+ $$\varrho=\exp\oint p_u\,d\ell,\qquad \theta=\exp\Big(in\oint\omega\,d\ell\Big).$$
+ Since $p_u-2g=-2H/\rho$ and $\oint g\,d\ell=0$, $|\varrho-1|\le C\mathfrak h_0$. Write $h=h_0\exp(-in\int_0^\ell\omega)+\mathrm{err}$. The row for $Ps_0$ gives
+ $$\sigma(L)-\sigma(0)=h_0\,\Xi+O(Y+U)+\mathrm{err},\qquad \Xi=\int_0^{L}e^{-\int p_u}(inI'+p_y\delta)\,d\ell,\qquad |\operatorname{Im}\Xi|\ge c>0 .$$
+ Periodicity of $s_0$ gives $\sigma(L)-\sigma(0)=\sigma(0)(E(L)^{-1}-1)$, hence
+ $$c\,|h_0|\le C\big(\mathfrak h_0+|\theta-1|\big)S+C(Y+U)+\mathrm{err}.$$
+ Periodicity of $h$ gives $|h_0|\,|\theta-1|\le\mathrm{err}$. Multiply the display by $|h_0|$ and solve the quadratic inequality. No assumption on $\theta$, that is on resonance or shear, is made, and nothing is divided by $\mathfrak h_0$ or by $\theta-1$.
+* **(M3)** $\mathfrak h_0S\le CY+C\mathfrak h_0(Y+U+h)+\mathrm{err}$. Subtract (B6) at $\ell_2$ from (B6) at $\ell_1$, after division by $E$:
+ $$A\,\sigma(\ell_1)\big(\kappa(\ell_1)-\kappa(\ell_2)\big)=\upsilon(\ell_2)-\upsilon(\ell_1)+A\kappa(\ell_2)\big(\sigma(\ell_2)-\sigma(\ell_1)\big)+O\big(Y+\mathfrak h_0h\big).$$
+ Use (T), $A(\psi_0)\ne0$, $|\kappa|\le C\mathfrak h_0$, (B7), and $S\le C(|\sigma(\ell_1)|+Y+U+h)+\mathrm{err}$.
+
+**(M4)** $U+h\le CY+E_1$ with $E_1=C(\mathrm{err}\,S)^{1/2}+C\,\mathrm{err}\le CF_\xi^{3/2-\tau}$. Indeed put $\Sigma=\mathfrak h_0S$. Inserting (M1) in (M2) and absorbing $C\mathfrak h_0h$ gives $h\le C(\Sigma+Y)+E_1$, then $U\le C(\Sigma+Y)+E_1$. Then (M3) gives $\Sigma\le CY+C\mathfrak h_0(\Sigma+Y+E_1)+\mathrm{err}$, so $\Sigma\le CY+E_1$.
+
+**Proof of Proposition B.** Integrate the rows for $Xy,Xd,Xe,X(Pe)$ of (B0) from the join. They contain $y,d,e,Pe,u,h$ and no $s_0$:
+$$
+ Y_\xi\le C\int_0^\xi(Y_{\xi'}+U_{\xi'}+h_{\xi'})\,d\xi'+\mathrm{err}_\xi\le C\int_0^\xi Y_{\xi'}\,d\xi'+C\xi\,F_\xi^{3/2-\tau}
+$$
+by (M4). Gronwall gives $Y_\xi\le CF_\xi^{3/2-\tau}$, and (M4) gives the same for $U_\xi$ and $h_\xi$. $\square$
+
+**Remark (linear uniqueness).** For the exact linear rows this shows that a solution with zero data on the join vanishes near it, in every fixed mode: on each meridian $u$ and $h$ are slaved to $(y,d,e,Pe)$, which solve a closed linear system along $X$. Killing fields solve the rows in the modes $n=0,\pm1$ with nonzero data, so $\mathcal D(\pm i)\equiv0$ (confirmed in poly_jets.txt), and the fixed modes cannot be left to the polynomial.
+
+**Remark (where the hypotheses enter).** $A(\psi_0)\ne0$ is the coefficient of $s_0$ in (B6). Closedness of the meridian enters in (M2), in Lemma 2 and in Lemma 4(b). The order $j$ enters only through (T). At $A(\psi_0)=0$ use X155 continuation §3 instead, see §5.
+
+**Remark (dependence on $n$).** The constants on one meridian are polynomial in $n$, because $|E|$ is bounded independently of $n$. The rows for $Xe$ and $X(Pe)$ have coefficients of degree two in $n$ (rows.txt), so the Gronwall factor is $\exp(Cn^a\xi)$. So this argument alone is uniform only for $|n|\le c\,\xi^{-1/a}$, and the tail cannot be paid by smoothness, since $F_\epsilon$ is smaller than every power of $\epsilon$. The polynomial of §3 is what controls all high modes at once.
 
 ## 5. Proofs of the theorems
 
-**Theorem 2.** Suppose $F_\epsilon>0$ for arbitrarily small $\epsilon$. Write $v=K-R=aT+dN+uR$, $y=a+Lu$. The zero mode of $v$ is $o(F_\epsilon)$ (continuation §1). The modes $0<|n|<n_0$ of $y,d,u$ are $O(F_\epsilon^{3/2})$ by Proposition B. The modes $|n|\ge n_0$ sum to $O(F_\epsilon^{1+\delta/2})$ by (A2). Hence $\sup_{D_\epsilon}|v|=o(F_\epsilon)$, a contradiction. So $K=R$ for $0\le\xi\le\epsilon_1$. $\square$
+**Theorem 2.** Suppose $F_\epsilon>0$ for arbitrarily small $\epsilon$. Write $v=K-R=aT+dN+uR$, $y=a+Lu$. The zero mode of $v$ is $o(F_\epsilon)$ (continuation §1). The modes $0<|n|<n_0$ of $y,d,u$ are $O(F_\epsilon^{5/4})$ by Proposition B, with (T) from Lemma 4(a). The modes $|n|\ge n_0$ sum to $O(F_\epsilon^{1+\delta/2})$ by (A2). Hence $\sup_{D_\epsilon}|v|=o(F_\epsilon)$, a contradiction. So $K=R$ for $0\le\xi\le\epsilon_1$. $\square$
 
 **Theorem 1.** $j=1$ by Lemma 3, and the line is common. X155's proof uses nonconstant strength on the join in two places.
 
@@ -207,6 +209,7 @@ The fixed modes (continuation §3) simplify: $g=0$ on the join, so (7) gives $k\
 
 ## 6. Remarks
 
-1. **Why the Carleman route stops and this one does not.** S6's estimate transports $L\cdot U$ along the binormal $L\parallel B\times\nabla\mathcal H$ and needs $L$ transverse to the tori. By Lemma 1 that transversality is $F_*$ up to a unit. The mode method reads the same quantity differently: in each azimuthal mode the row (B6) ties $u$ to $s_0=Xu$ with the factor $A\kappa\propto F_*$, and the transport of both along the closed meridian is incompatible with a nonconstant $\kappa_j$. A finite order of vanishing costs only a power of $\xi$, which flatness of $K-R$ pays.
+1. **Why the Carleman route stops and this one does not.** S6's estimate transports $L\cdot U$ along the binormal $L\parallel B\times\nabla\mathcal H$ and needs $L$ transverse to the tori. By Lemma 1 that transversality is $F_*$ up to a unit. The mode method reads the same quantity differently. In a fixed azimuthal mode the row (B6) ties $u$ to $s_0=Xu$ with the factor $A\kappa\propto F_*$, and the transport of both along the closed meridian is incompatible with a $\kappa$ that takes two values; this costs nothing in $\xi$. For all high modes at once the polynomial of §3 needs a finite order of vanishing of $F_*$, which costs a power of $\xi$ that flatness of $K-R$ pays.
 2. **Scope.** Exactly one isodynamic torus between angular tori, $j<\infty$. Accumulating isodynamic tori, isodynamic intervals and $j=\infty$ are not covered; see [infinite.md](infinite.md).
-3. **Not checked independently.** Proposition B and (A1) are new. The inputs from X155 are accepted there for general $A$ only through determinant §§1–4; (21) and geometry §§2–3 are replaced here.
+3. **Not checked independently.** Proposition B and (A1) are new. The algebra behind (A1) is confirmed on exact jets (§3). The inputs from X155 are accepted there for general $A$ only through determinant §§1–4; (21) and geometry §§2–3 are replaced here.
+4. **History.** A first version of §4 (commit `525f449`) bootstrapped in powers of $\xi$ with an interpolation inequality for $Pe$ and needed $j<\infty$ and flatness. The row for $X(Pe)$ makes both unnecessary.

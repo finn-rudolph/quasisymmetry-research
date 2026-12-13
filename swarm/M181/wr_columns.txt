@@ -1,0 +1,20 @@
+OK   P y: no w
+OK   P y: no r
+OK   P d: no w
+OK   P d: no r
+OK   P u: no w
+OK   P u: no r
+OK   P e: no w
+OK   P e: no r
+OK   P s: no w
+OK   P s: no r
+OK   P h: no w
+OK   P h: no r
+OK   P w: w coefficient = p_u
+P w: r coefficient = -c*n/rho
+OK   P w: r coefficient = n I' + (a term free of n)
+OK   P r: no w
+OK   P r: no r
+OK   C: w coefficient = H
+OK   C: no r
+all checks passed
