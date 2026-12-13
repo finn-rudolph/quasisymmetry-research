@@ -1,4 +1,4 @@
-Last updated 2026-12-13 12:55 by the orchestrator
+Last updated 2026-12-13 13:02 by the orchestrator
 
 # Round 23: lanes
 
@@ -14,6 +14,13 @@ Status: opened 13 Dec 10:07 after round 22's close. The [aim](aim.md) is to simp
 
 Lane candidates: proposals from referees, lanes or other agents, each removed when launched or dropped; kept clean
 (`rules/ORCH.md`, A lane's life). Source in brackets.
+
+### Next available slot
+
+- **M183 · Two QS tori in the same non-axisymmetric equilibrium.**
+  The user requests Fable 5.2 max on [Question 2.b](../../OPEN_QUESTIONS.md#L43).
+  [M180’s referee](../../swarm/M180/REVIEW.md#verdicts) confirms that finiteness in
+  the covered classes still allows two. Consider different and common helicities.
 
 ### Follow-ups from R23
 
@@ -46,7 +53,7 @@ Lane candidates: proposals from referees, lanes or other agents, each removed wh
 
 ## Lanes
 
-Next free IDs: M183 (Claude), X168 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M184 (Claude), X168 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.

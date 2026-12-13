@@ -32,12 +32,16 @@ Round files through R22 are frozen.
   examples. Verify the proposed replacements separately. At close repair the disputed
   scope of [88a3983a] (finite decomposition, determinate symmetric shells). No
   dependents at risk in revoke --dry-run. X166 and M181 do not use it.
+  User suggested stating vacuum finiteness on compact subsolids. Include the outer
+  boundary and axis hypotheses from [ff4c5d30] and the open flat-label exception.
 - The user authorized filling the four slots as available from the six recommendations
   on 13 Dec. Use Astra persistent for long hard questions, Fable 5.2 xhigh for hard
   research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
   M182 (Opus xhigh, 0-3, 2 GB, 4 h) validates the X166 metric held fixed at 71e6ad3.
   X167 (Astra persistent, 8-11, 2 GB, 5 h) continues M180 on smooth shell gluing.
-  Next the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
+  User’s new priority is M183 on Question 2.b. Use the next slot for an Opus xhigh
+  brief and Fable 5.2 max, 4 h. Keep fresh approaches open.
+  Then the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
   isodynamic continuation, subject to reviews. No duplicate work.
 - M181 (Fable 5.2 xhigh, cores 12-15, 2 GB, 4 h) studies continuation through one
   isodynamic torus. Its referee started 12:54. Check the scope of the later high-mode results.
@@ -150,4 +154,4 @@ Round files through R22 are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X168 (Astra), M183 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X168 (Astra), M184 (Claude), S7 (strategy agents), Q6 (checking agents).

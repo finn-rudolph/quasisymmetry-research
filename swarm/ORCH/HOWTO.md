@@ -24,6 +24,7 @@ free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/
   and RUNNING row. Run `swarm/ORCH/launch_research.sh <ID>` on the host. The setup in the R21 row format is
   `repository, Astra xhigh, 8-11, 2 GB, cluster` for X lanes or `repository, Opus xhigh, 8-11, 2 GB, cluster`
   for M lanes (also Fable or Sonnet). Use `Fable 5.2 xhigh` to pin `claude-fable-5-2`.
+  For user-requested maximum effort, use `Fable 5.2 max`. The referee remains Astra xhigh.
   Use `Astra persistent` for longer X lanes where authorized.
   Use the agreed values and time `YYYY-MM-DD HH:MM, 4 h`. The script
   saves the lane PID and queues one fresh Astra xhigh referee with the same cores and memory. Check both

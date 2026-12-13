@@ -23,7 +23,7 @@ cores=$(cat "$s/$id.cores")
 [[ $cores =~ ^(0-3|4-7|8-11|12-15)$ ]] || fail "unexpected core block"
 row=$(grep -F "| $id |" "$reg")
 [[ $row == "| $id |"* && $row == *" | RUNNING."* ]] || fail "missing launch row"
-pattern="repository, (Astra|Opus|Fable|Fable 5[.]2|Sonnet) (xhigh|persistent), $cores, ([1-9]) GB, cluster [|] [^|]*, ([1-5]) h [|]"
+pattern="repository, (Astra|Opus|Fable|Fable 5[.]2|Sonnet) (xhigh|persistent|max), $cores, ([1-9]) GB, cluster [|] [^|]*, ([1-5]) h [|]"
 [[ $row =~ $pattern ]] || fail "check setup, cores and time limit"
 model=${BASH_REMATCH[1]}
 effort=${BASH_REMATCH[2]}
@@ -31,9 +31,10 @@ mem=${BASH_REMATCH[3]}
 hours=${BASH_REMATCH[4]}
 if [[ $agent == codex ]]; then
   [[ $model == Astra ]] || fail "X lanes require Astra"
+  [[ $effort != max ]] || fail "Astra supports xhigh or persistent here"
 else
   [[ $model != Astra ]] || fail "M lanes require Claude"
-  [[ $effort == xhigh ]] || fail "M lanes require xhigh"
+  [[ $effort == xhigh || $effort == max ]] || fail "M lanes require xhigh or max"
 fi
 active=$(swarm/sw status --tsv | awk -v id="$id" '$1!=id && $3!="ended" {print $1}')
 n=0
@@ -55,7 +56,7 @@ if [[ $agent == codex ]]; then
   export CODEX_HOURS=$hours CODEX_MODEL=gpt-6.3-astra CODEX_EFFORT=$effort
   unset CODEX_WORKTREE CODEX_RULES CODEX_RESUME_MSG CODEX_THREAD
 else
-  export CLAUDE_MEM_GB=$mem CLAUDE_HOURS=$hours CLAUDE_MODEL=${model,,} CLAUDE_EFFORT=xhigh
+  export CLAUDE_MEM_GB=$mem CLAUDE_HOURS=$hours CLAUDE_MODEL=${model,,} CLAUDE_EFFORT=$effort
   if [[ $model == "Fable 5.2" ]]; then export CLAUDE_MODEL=claude-fable-5-2; fi
   unset CLAUDE_WORKTREE CLAUDE_RULES CLAUDE_RESUME_MSG CLAUDE_THREAD
 fi

@@ -49,6 +49,9 @@ case $TEST_MODE in
     [[ $2 == *'rules/test.md'* && $2 == *'MISSION.md'* && $PWD == *'other tree' ]]
     echo done > swarm/M4/result.md ;;
   quick) : ;;
+  max)
+    [[ $* == *'--model claude-fable-5-2 --effort max'* && $SW_MEM_GB == 2 && $SW_CORES == 12-15 ]]
+    echo done > swarm/M8/result.md ;;
   paired)
     [[ $* == *'--model claude-fable-5-2 --effort xhigh'* && $SW_MEM_GB == 2 && $SW_CORES == 12-15 ]]
     [[ $SW_MODEL == "Claude Fable 5.2" ]]
@@ -67,7 +70,7 @@ if [[ $* == *'You are agent X7 '* ]]; then
   echo '{"type":"turn.completed"}'
   exit 0
 fi
-[[ $* == *'model_reasoning_effort="xhigh"'* && $* =~ referee[[:space:]]of[[:space:]]lane[[:space:]](M6|X7) ]]
+[[ $* == *'model_reasoning_effort="xhigh"'* && $* =~ referee[[:space:]]of[[:space:]]lane[[:space:]](M6|X7|M8) ]]
 id=${BASH_REMATCH[1]}
 [[ -s swarm/$id/result.md ]]
 sleep 3  # launch_research checks that the referee is running at two seconds
@@ -133,6 +136,21 @@ done
 [[ -s swarm/M6/REVIEW.md ]]
 grep -q 'referee finished' "$s/codex_referee_M6.log"
 echo 'ok   Fable 5.2 xhigh research launch and automatic Astra xhigh referee'
+mkdir -p swarm/M8
+echo brief > swarm/M8/BRIEF.md
+echo notes > swarm/M8/BRIEF_NOTES.md
+echo 12-15 > "$s/M8.cores"
+echo '| M8 | test | repository, Fable 5.2 max, 12-15, 2 GB, cluster | today, 4 h | RUNNING. |' > rounds/R1/LANES.md
+git add -- rounds/R1/LANES.md swarm/M8
+git commit -qm max -- rounds/R1/LANES.md swarm/M8
+TEST_MODE=max swarm/ORCH/launch_research.sh M8
+for i in {1..16}; do
+  grep -q 'launcher exits after referee turn' "$s/codex_referee_M8.log" && break
+  sleep 1
+done
+[[ -s swarm/M8/REVIEW.md ]]
+grep -q 'referee finished' "$s/codex_referee_M8.log"
+echo 'ok   Fable 5.2 max research launch and automatic Astra xhigh referee'
 mkdir -p swarm/X7
 echo brief > swarm/X7/BRIEF.md
 echo notes > swarm/X7/BRIEF_NOTES.md
