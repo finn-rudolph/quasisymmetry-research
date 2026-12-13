@@ -1,0 +1,22 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+mode 4 N 24 size [5, 3, 6, 13, 11, 22, 18, 31]
+Singular True  0.05 87236 0a3a82d25ab18925450e649bd35534690665cbdbd85795a3fd62c606698e779d
+dim -1
+size 1
+basis 1
+mode 6 N 24 size [10, 13, 27, 37, 50, 65, 82, 103, 3]
+Singular True  0.08 87236 9b63fb12d96712c28628b2845e643a26002c9a97521466aed116eb69621c939c
+dim -1
+size 1
+basis 1
+mode 7 N 24 size [10, 13, 27, 37, 50, 65, 82, 103]
+Singular True  0.05 87236 280ef684692f632222753faf88c3caa10c4ce464cb85e0726a873df1e88678cb
+dim 0
+size 5
+basis Y-8280*B-18718*W-27014,d-25000*B+9355*W-15609,W^2-12*W+36,B*W-6*B+W-6,B^2+2*B+1
+mode 1 N 24 size [10, 14, 32, 47, 64, 89, 114, 151, 3]
+Singular True  0.08 87236 074a83a9d95622b6bddcdc42a87907077ba564cef120c3059636cfb9711ea53a
+dim -1
+size 1
+basis 1

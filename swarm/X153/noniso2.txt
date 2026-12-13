@@ -1,0 +1,12 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+mode 4 N 22 size [5, 3, 6, 13, 11, 22, 18]
+Singular True  0.05 86196 b9bb2cfba6e8a403c2fc68cc92fa378bab2cefbb75d0df145d81f14a64b427f4
+dim -1
+size 1
+basis 1
+mode 7 N 22 size [10, 13, 27, 37, 50, 65, 82]
+Singular True  28.63 86196 e4f57c656e9a2f3ec08b1fbc64b6f38c741f8668d8957dd4fa044a889f551542
+dim 0
+size 5
+basis 63*Y+2528*B+144*W+1664,21*d-832*B-108*W-184,W^2-12*W+36,B*W-6*B+W-6,B^2+2*B+1

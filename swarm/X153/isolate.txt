@@ -1,0 +1,32 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+jet 0 244 204
+jet 1 595 491
+jet 2 1315 858
+jet 3 1769 1277
+jet 4 2067 1712
+jet 5 2207 2157
+jet 6 2323 2607
+jet 7 2386 2607
+solving 1
+solving 2
+solving 3
+solving 4
+solving 5
+solving 6
+a [(6, 16), (5, 12), (4, 9), (3, 6), (2, 4), (1, 1)]
+-v
+s [(6, 16), (5, 12), (4, 9), (3, 6), (2, 4), (1, 1)]
+-8*u
+rem 0 [(6, 16), (5, 12), (4, 9)]
+rem 1 [(6, 16), (5, 12), (4, 9)]
+rem 2 [(6, 16), (5, 12), (4, 9)]
+rem 3 [(6, 16), (5, 12), (4, 9)]
+rem 4 [(6, 16), (5, 12), (4, 9)]
+rem 5 [(6, 16), (5, 12), (4, 9)]
+size (6, 37) rank 6
+weights [4, 5, 5, 5, 6, 6]
+u GroebnerBasis([H - 2*v - 2, v**2 + 1], H, v, domain='QQ', order='lex')
+v GroebnerBasis([H - 2*u + 2, u**2 + 1], H, u, domain='QQ', order='lex')
+origin local upper bound
+18 False

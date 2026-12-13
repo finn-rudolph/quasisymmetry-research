@@ -1,0 +1,12 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+u pure None linear u*z^2 - u - 2*v*z
+v pure None linear 2*u*z + v*z^2 - v
+a pure None linear 1/2*u + v*z + a*z^2 - 1/2*a + 1/2*b*z - 1/8*m*y*d
+b pure None linear 6*u*z + b*z^2 - b + s
+s pure None linear -139/4*u*z + 47/2*v*z^2 + 25/4*a*z + 15/4*b*z^2 - 5/2*b + 2*s*z^2 - 9/2*s + 1/2*z*m*y*d
+c pure None linear c*z^2 - c
+z pure z^3 + z linear -2*u*z - 2*v*z^2
+y pure -2*y linear 2*u*y
+m pure None linear None
+R pure None linear -225/2*u*z^2 - 45/2*u - 9*v*z^3 - 45*v*z + 15/2*a*z^2 - 45/2*a - 9/2*b*z^3 - 69/2*b*z - 12*s*z + 2*z^2*m*y*d + 15/8*m*y*d
