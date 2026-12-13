@@ -1,4 +1,4 @@
-STATUS 01:49 | now: final stationary direction | since last: G algebraic implies all algebraic, dim at most 2 uniformly | next: boundary of surface (P)
+STATUS 02:11 | now: writing full (Tp) CLAIM | since last: last surface cases have exact exclusions incl fast logs | next: assemble full proof and audit
 # X153 work log
 Started 00:27 EST on Dec 13. Deadline 05:27 EST. Use
 `SW_MEM_GB=2 PYTHONDONTWRITEBYTECODE=1 swarm/sw run X153` from root.
@@ -188,3 +188,52 @@ over generic k *first*, by the Puiseux recurrence as in Proposition G.
 Could reduce the possible boundary curves at k=infinity. Alternatively
 classify all divisors with X-poles to prove X is bounded on generic
 fibre. See earlier exploratory notes for approach via the fast point.
+
+## 02:11 — All outstanding cases now have exact internal tests
+
+Inbox read through 02:08. No runs or cluster jobs pending. The full
+argument is being written. I found both y=0 exclusions before seeing
+X151/angular_lift.md today, using a different approach to the conic
+and the same normal determinant for the extra curve as X151 Lemma O.
+Theorem A (p and G algebraic implies all algebraic), X151 polar
+flow and principal checks, X151/pole7.py signed and unscaled rows,
+infty_series.py jet engine, and X87 exporter are the dependencies.
+My argument for fast surfaces builds on X151 Theorem I and has to
+allow logarithms. No dependence on Theorem L or X151's new angular
+lemmas in the algebraicity proof.
+
+At (P) use the ell=0 section, adjoining W=x^3 K as in end2.py.
+The field stays polynomial, W determined by one equation. Hence no
+spurious W-axis. In (P) series W has slot 6, solved by R6.
+P_ideal.py computes 10 terms after imposing N from n_end.py.
+P_reduce.py replaces d by D=d X^2 Y (V=0) or D=d X Y (V nonzero,
+W zero, h solved by R6). The direct nonhomogeneous GB hit timeout
+45s. P_hom.py certifies (XY)^7 for the first homogeneous sector
+over Q (P_hom1q.txt). On sector 2 direct homogeneous and successively
+saturated reductions were too slow (210,150s). P_matrix.py 10 2 15 1
+certifies X^13 Y^2 belongs to that sector via a 1748x1748 rational
+solve and exact check on all 1956 coefficients, in ~21s (P_exact2.txt).
+This excludes XY nonzero. For X nonzero Y=0, only the known H1
+curve remains, excluded by Lemma L. For X=0 there are the angular
+graph of ang_verify.py, three t=1 branches in (5) of Proposition G
+and an extra W nonzero curve X=Y=B=0,V=A=1, excluded by the normal
+rank (P_extra.py). The Y=0 conic reaches t=i where the surface must
+have a positive mode since delta Y/Y=2. There is only one positive
+branch, in the angular graph with Y varying. The t=1 branches reach
+Y=-4 with B=1,2,3. Each needs a positive branch because t-1 has
+positive log derivative. verify_unstable.py classifies these: B=2
+impossible, B=1,3 reach t=0 on B=t,3t with Y=-4. All angular
+curves with Y and t varying reach Y=-4,t=0 by local growth. All
+these approaches are excluded by [Lemma F](fast.md), with graded
+logarithms and an exact quadratic comparison N7 and M8.
+
+For the positive-branch argument, lift generalized eigenvectors
+compatibly on completed local Artinian quotients and kill generators
+of nonpositive real weight. The quotient has positive dimension:
+otherwise monomials in positive generators of bounded total degree
+span it, so times arbitrary nonpositive generators they span every
+finite quotient. But powers of a function with strictly positive
+logarithmic derivative at the point give unbounded positive
+eigenvalues on first nonzero maximal-ideal graded parts. The quotient
+kills ell. Thus obtain an invariant branch in the algebraic ell=0
+section with positive leading eigenvalue.

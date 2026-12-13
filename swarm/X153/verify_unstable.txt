@@ -1,0 +1,20 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+invariant angular graph PASS
+angular tangent and both Y=-4 lines PASS
+point I 0 0 spectrum lambda**3*(lambda - 4)*(lambda - 2)**2*(lambda + 2) rank 4 positive vectors [(2, [[0, I/4, -1/4, -I/4, -I/2, 1, 0]])]
+point 1 1 -4 spectrum lambda**2*(lambda - 2)**2*(lambda + 2)**3 rank 3 positive vectors [(2, [[0, 1, 0, 1, 0, 0, 0]])]
+point 1 2 -4 spectrum (lambda - 6)*(lambda - 4)*(lambda - 1)**2*(lambda + 2)*(lambda**2 - 2) rank 5 positive vectors [(1, [[4/11, 0, -21/88, 23/88, -1, 1, 0]])]
+sol 1 [X, 0, -21/32*X, 23/32*X, -11/4*X, 11/4*X, 0]
+sol 2 [19/8*X^2, 0, 1/4*X^2*d - 217/256*X^2, -3*X^2*d - 1061/512*X^2, 7/2*X^2*d - 313/512*X^2, X^2*d + 661/128*X^2, 0]
+B=2 incompatible cubics PASS
+point 1 3 -4 spectrum (lambda - 10)*(lambda - 6)*(lambda - 2)**4*(lambda + 2) rank 3 positive vectors [(2, [[-1/21, 0, 1/21, -2/7, 1, 0, 0], [3/7, 0, -5/28, -5/28, 0, 1, 0]]), (6, [[0, -1/6, 0, -1/2, 1, 0, 0]])]
+sol 1 [X, 0, -X + 1/4*Y, 6*X - 11/4*Y, -21*X + 9*Y, Y, 0]
+sol 2 [4*X^2 - 3/2*X*Y, 0, 1/6*X^2*d - 9/2*X^2 + 79/24*X*Y - 9/16*Y^2, -5/6*X^2*d + 67/4*X^2 - 323/24*X*Y + 39/16*Y^2, 4/3*X^2*d - 289/4*X^2 + 727/12*X*Y - 99/8*Y^2, 1/3*X^2*d - X^2 + 43/12*X*Y - 5/4*Y^2, 0]
+3 N 8 vars ['Y', 'V', 'd', 'h'] env {'X': 1}
+Singular True  0.06 87232 69f185db13545dda030fc49c90ca2bc192a1c05c18b54d6e91845d2dac5fa472
+dim -1
+size 1
+basis 1
+B=3 forces X=Y=0 PASS
+UNSTABLE PASS
