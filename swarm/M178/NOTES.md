@@ -41,8 +41,11 @@ STATUS 23:19 | now: result.md written; optional extras | since last: closure_jac
 
 - jacobian_rank.py (runs/jacobian_rank.json): closure_jacobian vs central differences 3-9e-10; at the closed 3L0
   circuit of all three X31 axes: period-L0 perturbations (13 Fourier modes each for k, tau) give singular values
-  ~12, ~10, then <2e-14 (rank 2); period-3L0 perturbations rank 6 (smallest sv 2.6). Image = twist about / slide along
-  the one-period screw axis to 4e-15.
+  11.7-12.4, 7.8-10.3, then <=1.7e-14 (rank 2); period-3L0 perturbations rank 6 (smallest sv 2.6). Image = twist
+  about / slide along the one-period screw axis to 4e-15. Proof of rank <= 2 (result.md): d(g^q) g0^-q =
+  sum_j Ad_{g0^j} xi = q P_fix xi, fixed space of an elliptic g0 = {twist about, slide along its axis}.
+- Two Bash calls were denied (an `sed -i` edit; a run + inline `python3 -c` summary). Not retried; the edit was done
+  with the Edit tool, the extra one-period rank computation was dropped.
 - gray_zone.py (runs/gray_zone.json): A shifted by 1e-12 / 1e-13: float64 says returns/undecided resp. closed;
   closure_mp at 40 digits: MISMATCH 7.84413e-13 / 7.84413e-14 (and 2.4e-32 for no shift). 'returns' = within budget.
 

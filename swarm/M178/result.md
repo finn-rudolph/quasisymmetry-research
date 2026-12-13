@@ -11,9 +11,11 @@
   θ = 0).
   - For q ≥ 2 periods, closure is therefore **two** conditions on one period, not six. These are
     `screw_residuals(..., p, q)`.
-  - Numerically confirmed on the three X31 axes. At the closed circuit, the six conditions have a **rank 2**
-    linearization under perturbations with period L0 (singular values 12, 10, 1e-14, …). Under period-3L0
-    perturbations the rank is 6. The rank-2 image is exactly the twist about and slide along the screw axis (to 4e-15).
+  - Rank ≤ 2 has a short exact proof (below). It is numerically confirmed on the three X31 axes: at the closed
+    circuit, the six conditions have a **rank 2** linearization under perturbations with period L0 (singular values
+    11.7–12.4, 7.8–10.3, then ≤ 1.7e-14).
+  - Under period-3L0 perturbations the rank is 6. The rank-2 image is exactly the twist about and slide along the
+    screw axis (to 4e-15).
   - This generalizes X31's (f1, f2) to data without symmetry. The screw/monodromy reduction itself is classical; what
     is new here is a validated tool in the repository.
 - **Pitfall (mpmath).** If the circuit length T or any data constant is built at mpmath's default 15 digits, the
@@ -126,10 +128,21 @@ frame.
   - Since the data have least period L0, a closed curve's length must be a multiple of L0. So "failure on one circuit
     leaves longer circuits open" is decided by the screw.
   - When h = 0 but θ/2π is irrational, the curve is bounded but never closes.
-- **Heuristic, numerically supported.** Closed curves with q ≥ 2 data periods, such as N_fp-periodic axes, have
-  codimension 2 in periodic data space: rank 2 above. Closing within a single data period (q = 1) has codimension 6.
-  Searches in (k, τ) (S6 §8.1 (c)) should impose `screw_residuals` for chosen p/q, then confirm with `closure` on
-  qL0. Fixing p/q = 1/N_fp is the natural choice for field-period symmetry.
+- **Exact (short proof), numerically confirmed.** Consider a closed curve with q ≥ 2 data periods, such as an
+  N_fp-periodic axis. Under data perturbations with the same period, the linearization of its six closure conditions
+  has rank at most 2.
+  - *Proof.* Write the one-period motion as g(ε) = exp(εξ)g₀, where g₀ is a screw of angle 2πp/q ≠ 0 with zero pitch,
+    so g₀^q = id. Then d/dε g(ε)^q · g₀^{-q} at ε = 0 is Σ_{j<q} Ad_{g₀^j} ξ. Because Ad_{g₀} has order q, this sum is
+    q·P_fix ξ, where P_fix projects onto the Ad_{g₀}-fixed subspace of se(3).
+  - For a rotation about a line ℓ by a nonzero angle, that subspace is 2-dimensional: the twist about ℓ and the slide
+    along ℓ. This is exactly the image found numerically (4e-15).
+  - The rank is exactly 2 when ξ covers these directions. On the X31 axes it does: the two nonzero singular values
+    are 11.7–12.4 and 7.8–10.3.
+  - For q = 1 (g₀ = id) the image is all of se(3), so closing within one data period has codimension 6.
+  - The higher-order structure (codimension 2 for the set of closing data) follows from the screw reduction above.
+- **Recommendation for searches.** Searches in (k, τ) (S6 §8.1 (c)) should impose `screw_residuals` for a chosen
+  p/q, then confirm with `closure` on qL0. Imposing all six conditions at qL0 gives a Jacobian of rank 2 near a
+  solution (rank-deficient Newton systems). Fixing p/q = 1/N_fp is the natural choice for field-period symmetry.
 
 ## What failed, and scope
 
