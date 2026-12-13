@@ -1,4 +1,4 @@
-STATUS 06:44 | now: bounded D log k at curvature infinity | since last: growing D log k impossible at free clock (CLAIM) | next: classify slow residues
+STATUS 06:52 | now: verifying full route via k infinity | since last: slow residues classified, three ratios fail forced determinants | next: R=1 formal series with free leading coefficient
 
 Started 06:39 EST on 13 Dec 2026. Finish by 11:39 EST. Work only in this
 directory. No cluster requests. No inbox at start.
@@ -28,3 +28,34 @@ active. Next look for exclusions of all invariant k poles, where D acts
 on the coefficient curve by clock transport. If that fails, try bounding
 the norm and tilt functions globally over generic clock before returning
 to the direct approach.
+
+06:52. Read both ORCH entries. I am keeping the unbounded-tilt task.
+This proof needs no bounded-tilt analysis or X158 Z. A side effect
+would be an argument covering any dimension-two first-pair germ,
+since I may not need the unbounded-tilt assumption itself.
+
+Work in progress. At a k pole over generic clock, P bounded by Lemma 1.
+Scale x,p by jn and use T=Y/k, H=1/k. x bounded. For Y faster than k,
+[limits.py](limits.py) gets a rational unit ideal from the four leading
+equations and derivatives. In the slow system x solves Riccati in the
+residue, so choose t=xi or 1/xi, Dt=jn t so normalized x tends to 1 at
+t=0. The residue functions of normalized p and T are finite there by
+C and M, and taking limits gives normalized p=1-R and T squared g.
+Only R=1, (R,g)=(1/2,0),(2/3,-1),(7/16,1/32) remain. The intermediate
+experiments [constant.py](constant.py), [moving.py](moving.py) tried
+classifying whole residue curves but are unnecessary.
+
+Change to W=H/t^R in the Puiseux coefficients of H. The normalized
+derivative is t d/dt + (normalized x - normalized p - R) W d/dW.
+[forcing.py](forcing.py), [indicial.py](indicial.py) support a
+contradiction at W^2 t^(2R-1) for all R<1 via Q,C,M. Polarization
+gives a factor normalized x - 1 on the first forcing of H-degree 1,
+so the H-degree 1 Riccati correction enters. At R=1 the matrix has
+no strictly negative rational exponent and only a T kernel at zero
+for g=0. In the t-constant system that kernel is killed by the next
+Q,C coefficients. Plan to prove series regularity in W,t and integrate
+the characteristic starting at arbitrary W0. This gives a one-variable
+Puiseux solution at a clock pole with k coefficient free, impossible
+by the local calculations of X152 B1, J, P including g=-1. Replace
+exploratory scripts with reproducible checks. No runs active. No
+independent check or full proof yet.
