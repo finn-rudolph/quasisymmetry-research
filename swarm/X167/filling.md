@@ -1,23 +1,23 @@
 # A smooth filled base for the closed-line construction
 
-**CLAIM.** The nonlinear loss of rotation in [closed.md](closed.md) can be realized in a **filled Euclidean solid torus**, with nonvanishing field including on the magnetic axis. The resulting field is angular QS on an open interval of regular tori with nonconstant strength and has no Euclidean rotation on the full domain. This would answer [Question 2.a](../../OPEN_QUESTIONS.md#2a-can-quasisymmetry-hold-on-an-interval-of-flux-values) positively. The argument below supplies precisely the inner filling needed for the nonlinear theorem. It does not impose QS outside the selected interval.
+**CLAIM.** The nonlinear loss of rotation in [closed.md](closed.md) can be realized in a **filled Euclidean solid torus**, with nonvanishing field including on the magnetic axis. The resulting field is angular QS on an open interval of regular pressure tori with nonconstant strength, nonzero finite rotational transform and nonzero transform derivative, and has no Euclidean rotation on the full domain. This would answer [Question 2.a](../../OPEN_QUESTIONS.md#2a-can-quasisymmetry-hold-on-an-interval-of-flux-values) positively and [2.c](../../OPEN_QUESTIONS.md#2c-does-quasisymmetry-on-one-flux-surface-force-zero-magnetic-shear-there) negatively. The argument below supplies precisely the inner filling needed for the nonlinear theorem. It does not impose QS outside the selected interval.
 
 In a toroidal vacuum field we may choose a nonconvex rotational meridian. Turn on poloidal flux with infinite-order contact, let the toroidal coefficient go to zero while the field stays nonvanishing, and prescribe pressure derivatives at the new end. A thin-layer limit reduces the geometric sign conditions to signed curvature moments of an explicit planar curve.
 
 ## 1. Target data at the join
 
-Use the cylindrical convention and equation (5) of [closed.md](closed.md) and the calculation through (16) of [closed_geometry.md](closed_geometry.md). The join will have a purely poloidal field, $s$ equal to poloidal flux up to an additive constant there. Write $u=1/|\nabla s|$ and $\kappa$ for signed meridian curvature, positive for a circle with normal pointing out of the enclosed disk. Throughout this proof arclength integrals include $1/(2\pi)$. We need
+Use the cylindrical convention and equation (5) of [closed.md](closed.md) and equations (2), (3), (7), (9)–(11) of [rates.md](rates.md). The join will have a purely poloidal field, $s$ equal to poloidal flux up to an additive constant there. Write $u=1/|\nabla s|$ and $\kappa$ for signed meridian curvature, positive for a circle with normal pointing out of the enclosed disk. Throughout this proof arclength integrals include $1/(2\pi)$. We need
 $$
  D_E=2\oint \rho\kappa u^2\,d\ell,\qquad
- D_E=D_E'=D_E''=0,\qquad D_E'''<0,\quad P=p'(s)>0,\quad C_0,C_2>0 .
+ D_E=D_E'=D_E''=0,\qquad D_E'''<0,\quad P=p'(s)>0,\quad C_0>0
  \tag{1}
 $$
-All these are evaluated at the join. The two $C$'s are from (15) of [closed_geometry.md](closed_geometry.md). We also want $1/(\rho u)$ nonconstant. In the limit of zero layer thickness we take $u=1$. Put $F_j=\oint \rho^j\kappa\,d\ell$. At $u=1$ the data simplify to
+All these are evaluated at the join. $C_0$ is from (9) of [rates.md](rates.md). We also want sign-changing curvature and $1/(\rho u)$ nonconstant. In the limit of zero layer thickness we take $u=1$. Put $F_j=\oint \rho^j\kappa\,d\ell$. At $u=1$ the data simplify to
 $$
  D_E=2F_1,\qquad D_E'/4=\oint \rho\kappa^2\,d\ell + P F_3,\qquad
  C_0=4\oint \rho^3\kappa^2\,d\ell+2P F_5.                    \tag{2}
 $$
-For $D_E'$ in (16) use $\oint\kappa n_\rho\,d\ell=0$ by $\rho_{\ell\ell}=-\kappa n_\rho$. For $C_0$, in the detailed expressions before (17) the only other terms integrate to $\oint (2\rho^2\kappa n_\rho-4\rho\,\rho_\ell^2)d\ell=0$ by the same integration by parts. The averaged square $C_2$ is strictly positive when $\kappa$ changes sign, since $d=2H_E\kappa u$ then changes sign.
+For $D_E'$ in [rates (3)](rates.md#1-meridians-and-derivatives-of-the-averages) use $\oint\kappa n_\rho\,d\ell=0$ by $\rho_{\ell\ell}=-\kappa n_\rho$. For $C_0$ see [rates (10)](rates.md#3-the-second-scalar-coefficient). The averaged square in (11) there is strictly positive when $\kappa$ changes sign.
 
 We exhibit an analytic family of embedded curves on which $F_1$ has a simple zero with $F_3<0<F_5$. Begin with the rectangle $1\le\rho\le9/2$, $0\le z\le 5$ and make two rectangular notches on the left, with $1<z<2$ and $3<z<4$, extending from the left edge to $\rho=a$ where $a$ is close to $15/4$. Use the simple polygonal outline, oriented counterclockwise in $(\rho,z)$. There are six positive right angles at $\rho=1$, two at $\rho=9/2$ and four negative right angles at $\rho=a$. Thus the limiting $F_j$ are
 $$
@@ -27,7 +27,7 @@ At $a=15/4$ these give $F_1=0$, $\partial_a F_1=-1$, $F_3<0<F_5$.
 
 Here are details of the smoothing, to retain the parameter derivative. Parametrize every edge linearly on a fixed unit time interval and convolve the periodic path with a nonnegative smooth even unit-integral kernel supported on a short interval of size $\delta$. The path stays linear away from vertices, and near each vertex its derivative is a convex combination of the two adjoining nonzero perpendicular velocities. Their lengths are uniformly bounded above and away from zero for $a$ near $15/4$. The path is regular and embedded for small $\delta$ by separation away from vertices and strict monotonicity along the bisector of the velocities locally. The turning integral at each rounded vertex is its signed angle, independent of $a$. In the rescaled vertex interval the velocities and their $a$ derivatives are uniformly bounded, and the positions and their $a$ derivatives differ from those of the vertex by $O(\delta)$. Thus $F_j$ and their first $a$ derivatives converge uniformly to the displayed values. Approximate a fixed sufficiently fine smoothing by finite Fourier sums in path time. Convergence with two path derivatives and one $a$ derivative holds, for instance by smoothness and the affine parameter dependence. Embeddedness, positivity of $\rho$, and the simple root with the two strict signs persist, after adjusting $a$. This gives a fixed real-analytic family of initial curves $\Gamma_a$.
 
-At that root, (2) fixes a positive $P_0=P$ by $D_E'=0$. By (16) and the normal motion (9) of [closed_geometry.md](closed_geometry.md), the coefficient of $P'$ in $D_E''$ and of $P''$ in $D_E'''$ is $4F_3$. No derivatives of the profiles of higher order occur. Indeed the normal motion of the curve and of $u$ involves only $P$ itself. We can prescribe $P_1=P'$ and $P_2=P''$ uniquely to give $D_E''=0$ and $D_E'''=-1$. Thus the Jacobian of the four equalities in (1), with the last derivative set to $-1$, is lower triangular and invertible in $(a,P_0,P_1,P_2)$ at zero thickness. Both $C$'s are positive by (2) and the sign change of $\kappa$. The strength $1/\rho$ is nonconstant.
+At that root, (2) fixes a positive $P_0=P$ by $D_E'=0$. By (2)–(3) of [rates.md](rates.md), the coefficient of $P'$ in $D_E''$ and of $P''$ in $D_E'''$ is $4F_3$. No derivatives of the profiles of higher order occur. Indeed the normal motion of the curve and of $u$ involves only $P$ itself. We can prescribe $P_1=P'$ and $P_2=P''$ uniquely to give $D_E''=0$ and $D_E'''=-1$. Thus the Jacobian of these four equations is lower triangular and invertible in $(a,P_0,P_1,P_2)$ at zero thickness. Both rate coefficients are positive by (2) and the sign change of $\kappa$. The strength $1/\rho$ is nonconstant.
 
 ## 2. A transition from a vacuum core
 
@@ -37,9 +37,9 @@ Choose smooth nondecreasing $\beta(v)$, $0\le v\le1$, equal to $\arcsin e^{-1/v}
 $$
  f(v)=\sin\beta(v),\qquad i(v)=\cos\beta(v),\qquad v=r/\epsilon .
 $$
-Thus $f>0$ for $v>0$ and $f$ is flat at zero. Use a smooth cutoff $\chi(v)$ equal to zero through $v=2/3$ and to one near $1$, and put
+Thus $f>0$ for $v>0$ and $f$ is flat at zero. Use a smooth cutoff $\chi(v)$ equal to zero through $v=2/3$ and to one near $1$. Fix a smooth nonnegative bump $Q(v)$ supported in a compact subinterval of $0<v<1/2$ where $\beta'>0$ and $0<\beta<\pi/2$, and strictly positive on a smaller interval. Put
 $$
- p_r=\chi(v)\big(P_0+P_1(r-\epsilon)+P_2(r-\epsilon)^2/2\big).
+ p_r=Q(v)+\chi(v)\big(P_0+P_1(r-\epsilon)+P_2(r-\epsilon)^2/2\big).
 $$
 Define the rotational field on the layer by
 $$
@@ -60,7 +60,7 @@ $$
              \qquad x(0)=1 .
  \end{split}                                                 \tag{4}
 $$
-The pressure quotient is smooth since $p_r=0$ before $f$ reaches 1. At small $v$ the coefficient $f_v/f$ is singular with the **damping** sign. The solution is smooth up to zero, as verified next.
+The pressure quotient is smooth since $p_r=0$ near $v=0$. At small $v$ the coefficient $f_v/f$ is singular with the **damping** sign. The solution is smooth up to zero, as verified next.
 
 ## 3. Uniform existence of the layer
 
@@ -92,10 +92,25 @@ If $h$ is $C^j$ up to zero, the quotient $(\mathcal K h)/v^2$ is $C^j$ there by 
 
 ## 4. Exact adjustment and gluing
 
-At $r=\epsilon$, $f=1$ and $i=0$ on a neighbourhood from the left. Thus $s=r-\epsilon$ is the pure poloidal flux label up to a constant, $u=1/\sqrt{x}$, and $P$ has the exact three indicated jets. Use the actual end shape and $u$ in (1), evaluating its derivatives by the normal equations, (9) and (16) of [closed_geometry.md](closed_geometry.md). These are smooth functions of the four parameters and $\epsilon$, up to zero thickness by §3. No division by the thickness is needed in these formulas. At zero the values are precisely those of §1. The ordinary implicit function theorem therefore adjusts the four parameters for every sufficiently small positive $\epsilon$ to meet the four equalities. The strict signs, nonconstant strength and analyticity in the meridian angle persist. In particular $D=b^2 D_E$ has a cubic zero with negative leading coefficient.
+At $r=\epsilon$, $f=1$ and $i=0$ on a neighbourhood from the left. Thus $s=r-\epsilon$ is the pure poloidal flux label up to a constant, $u=1/\sqrt{x}$, and $P$ has the exact three indicated jets. Use the actual end shape and $u$ in (1), evaluating its derivatives by the normal equations (2)–(3) of [rates.md](rates.md). These are smooth functions of the four parameters and $\epsilon$, up to zero thickness by §3. No division by the thickness is needed in these formulas. At zero the values are precisely those of §1. The ordinary implicit function theorem therefore adjusts the four parameters for every sufficiently small positive $\epsilon$ to meet the four equalities. The strict signs, nonconstant strength and analyticity in the meridian angle persist. In particular $D=b^2 D_E$ has a cubic zero with negative leading coefficient.
 
 Extend the reference rotational solution a little past the join by (5) of [closed.md](closed.md), using the analytic end curve and normal derivative $\sqrt{x}$ and extending $P$ by its prescribed quadratic polynomial. Analytic Cauchy–Kowalevski in the signed distance coordinate applies, and the jets agree on the whole end torus because the equation recursively determines all normal derivatives from the two Cauchy data. In fact the previous pure poloidal analytic-in-angle solution also agrees on an overlap by local Cauchy uniqueness in analytic strips, but equality of the jets suffices. Thus we may instead attach the exact nonsymmetric outer solution of [closed.md](closed.md) with its infinite-order match. The label and field in physical space have identical jets since the embedding remains a diffeomorphism. The pressure profile is the same.
 
 On the inner disk of $\Gamma_a$ put $B=\nabla\alpha$ and $p$ constant at its value on the initial edge. This is smooth and nonvanishing since $\rho>0$ throughout. Equation (3) matches it to every order by flatness of $f,i-1$. The toroidal vacuum preserves any rotational foliation. For clarity, a smooth global label can be obtained as follows. Use the smooth planar Schoenflies theorem for the embedded smooth meridian to identify the enclosed closed disk smoothly with the unit disk. Pull back the squared radial function, normalized to be 0 at its boundary and negative inside. Its regular level curves are nested and shrink to its sole critical point. Extend the layer label $r$ smoothly a short distance into the disk (ordinary smooth extension in a collar), keeping its outward derivative positive. In the disk coordinates near the boundary let $t\le0$ be the normalized squared radial label. The extension $r$ vanishes at $t=0$ and has $\partial_t r$ bounded below by a positive constant. On a shorter collar interpolate from $t$ to $r$ by $(1-\eta(t))t+\eta(t)r$. Choose the cutoff from zero to one with $|t\eta'(t)|$ as small as desired by spreading the transition in $\log(-t)$. Since $|r-t|\le C|t|$ this keeps the derivative positive. Use the squared radial label deeper inside. Revolving gives the prescribed smooth nested magnetic tori and a circular magnetic axis, where $B$ remains nonzero.
 
 A common additive shift of the label can set the axis value to zero. The pressure is constant near the core and a smooth function of that global label. Taking a sufficiently short outer subcollar keeps the whole joined object embedded, by compactness and the outward orientation at the common torus. If a boundary is desired, take one interior positive leaf as the boundary. All derivatives match across both joins; there is no current sheet or field-free region. A small inner interval next to the nonlinear join has pure poloidal rotation-invariant field, pressure gradient and nonconstant strength. Its joint Boozer phase and the exclusion of every rotation of the full field follow from [closed §3](closed.md#3-from-the-linearization-to-exact-loss-of-symmetry).
+
+## 5. A sheared QA shell with both field components present
+
+One can select the shell strictly within the transition (3), where the usual finite toroidal-flux chart is nonsingular. On a compact interval where $Q(v)>0$, $\beta'(v)>0$ and $0<\beta<\pi/2$ define
+$$
+ M(v)=\oint\frac{d\ell}{\rho\sqrt x}.
+$$
+The azimuthal advance in turns per meridian turn under (3) is $i(v)M(v)/f(v)$. Indeed the physical meridional speed is $f\sqrt x/\rho$ and the angular speed is $i/\rho^2$. Thus in the standard meridian-longitude marking
+$$
+ \iota(v)=\frac{\tan\beta(v)}{M(v)},\qquad
+ |B|^2=\frac{f(v)^2 x+i(v)^2}{\rho^2}.
+$$
+The factor $1/(2\pi)$ is included in the integral defining $M$. By (4) and the uniform strip bounds, $M$ has a positive constant limit and $M_v=O(\epsilon)$ on that compact interval. Thus $\iota$ and its derivative are strictly positive for sufficiently small positive $\epsilon$. This is preserved as nonzero shear under regular changes of label, in particular to pressure or toroidal flux there. The strength is a uniformly small perturbation of $1/\rho$ along the limiting noncircular meridian, and varies on each of the selected tori. Their pressure derivative is positive.
+
+For the joint Boozer convention, $B^\flat$ restricted to a leaf and $\iota_B(dA/|\nabla r|)$ are closed, the first by tangency of curl and the second by divergence. They wedge to $|B|^2 dA/|\nabla r|$. Integrating and normalizing their periods gives angular coordinates with both forms constant, since the period determinant equals the nonzero integral of the wedge and the induced covering has degree one. The physical rotation preserves both forms, so its contractions with them are constant on each torus. Its orbits are exactly the marked longitudes, each of least period $2\pi$. Hence it is $\partial_{\varphi_B}$ in the marked angles and the same primitive $(M,N)=(1,0)$ works throughout the selected interval. This argument uses no implication from weak QS on closed lines. It supplies infinitely many distinct selected tori with the same helicity and nonzero shear on the **same** nonaxisymmetric equilibrium. The first loss of symmetry is farther out, at a different torus where the lines are meridians.

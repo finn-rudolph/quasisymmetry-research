@@ -1,8 +1,8 @@
 # Loss of rotational symmetry in a smooth Euclidean MHS collar
 
-**CLAIM, written proof.** There is a smooth nonvanishing scalar-pressure equilibrium in an open Euclidean **toroidal collar**, with regular nested pressure tori, which is rotational on the entire inner half of the collar and is nonrotational arbitrarily close on the outer side. The inner half is angular QA with nonconstant strength. Pressure has nonzero derivative and all field lines are closed, of poloidal homology, throughout. The construction is nonlinear. Both the field and the surfaces match smoothly. The construction here does **not** supply an equilibrium on the solid bounded by this collar.
+**CLAIM, written proof.** There is a smooth nonvanishing scalar-pressure equilibrium in an open Euclidean **toroidal collar**, with regular nested pressure tori, which is rotational on the entire inner half of the collar and is nonrotational arbitrarily close on the outer side. The inner half is angular QA with nonconstant strength. Pressure has nonzero derivative and all field lines are closed, of poloidal homology, throughout the collar. The construction is nonlinear. Both the field and the surfaces match smoothly. The [filling argument](filling.md) supplies the solid core and an additional QA interval with finite, nonconstant rotational transform.
 
-We first give an evolution of embedded surfaces with closed field lines. A scalar coefficient in this evolution can have a cubic zero at the joining torus. Its linearization has a pair of singular radial rates for each toroidal Fourier mode. A strictly positive constant in the square of the rates makes it possible to sum all nonlinear orders on a common collar, without crossing further resonances. The [geometric calculation](closed_geometry.md) and [convergence argument](closed_convergence.md) are parts of the proof.
+We first give an evolution of embedded surfaces with closed field lines. A scalar coefficient in this evolution can have a cubic zero at the joining torus. Its linearization has a pair of singular radial rates for each toroidal Fourier mode. A strictly positive constant in the square of the rates makes it possible to sum all nonlinear orders on a common collar, without crossing further resonances. The [geometric calculation](rates.md) and [convergence argument](closed_convergence.md) are parts of the proof.
 
 ## 1. An exact system with two scalar averages
 
@@ -52,7 +52,7 @@ $$
  \Delta^*s=s_{\rho\rho}+s_{zz}-s_\rho/\rho=-\rho^2 P(s).
  \tag{5}
 $$
-Then $B_0=\rho^{-1}(-s_z\partial_\rho+s_\rho\partial_z)$ has curl $-P\partial_\alpha$ and satisfies MHS. Write $u=1/|\nabla s|$, let $d\ell$ be arclength along a level curve and use signed curvature $\kappa$ positive on the outward-oriented normal of a circular level. Choose $t$ increasing along $B_0$ by $dt=b(s)\rho u\,d\ell$ where $b^{-1}=\oint \rho u\,d\ell/(2\pi)$. Then $H_0=1/b$, $C_0=0$ and the rotational embedding $X_0$ solves (4). For analytic data these coordinates are analytic, by analytic normal flow and integration around the meridian. In particular
+Then $B_0=\rho^{-1}(-s_z\partial_\rho+s_\rho\partial_z)$ has curl $-P\partial_\alpha$ and satisfies MHS. Write $u=1/|\nabla s|$, let $d\ell$ be arclength along a level curve and use signed curvature $\kappa$ positive on the outward-oriented normal of a circular level. Choose $t$ increasing along $B_0$ by $dt=b(s)\rho u\,d\ell$ where $b^{-1}=\oint \rho u\,d\ell/(2\pi)$. Then $H_0=1/b$, the reference value of the current coefficient $C$ is zero, and the rotational embedding $X_0$ solves (4). For analytic data these coordinates are analytic, by analytic normal flow and integration around the meridian. In particular
 $$
  D(s):=D(X_0)=b(s)^2 D_E(s),\qquad
  D_E(s)=2\oint \rho\kappa u^2\,\frac{d\ell}{2\pi}.           \tag{6}
@@ -75,7 +75,7 @@ $$
  \omega_k(0)&=-c_0-c_2 k^2,\qquad c_0,c_2>0 .
  \end{split}                                                \tag{8}
 $$
-The bound for $\nu_k$ is uniform, in fact it is independent of $k$. The [geometric calculation](closed_geometry.md) derives (8) and gives analytic choices by (5). It also gives $P(0)>0$ and $|B_0|$ nonconstant around the joining meridian.
+The bound for $\nu_k$ is uniform. In fact it is independent of $k$. The [direct geometric calculation](rates.md) derives (8) from sign and derivative conditions on the meridian. The [filling construction](filling.md) realizes them with $P(0)>0$ and $|B_0|$ nonconstant around the joining meridian. The [alternative computation](closed_geometry.md) gives another check and a separate local choice of data.
 
 ## 3. From the linearization to exact loss of symmetry
 
