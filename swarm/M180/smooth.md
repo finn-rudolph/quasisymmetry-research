@@ -11,8 +11,8 @@ Magnetic-time analyticity [6102a54e] is enough for everything in [proof.md §2](
   under the field-line flow (Lemma 2.1);
 - on an irrational torus the rank is constant and the kernel line $N$ is tangent everywhere or nowhere (Lemma 2.2);
 - tangent implies the Boozer form (Lemma 2.3), with no pressure gradient needed;
-- **an irrational torus of rank two is never transverse to $N$** (Lemma 2.4). The proof only uses that the given tori
-  shrink to a closed line;
+- if the rank is at most two on a core solid $V_{s_0}$, **an irrational torus of rank two in it is never transverse
+  to $N$** (Lemma 2.4). The proof only uses that the given tori shrink to a closed line;
 - **Proposition 2.5.** If on a core tube $V_{s_0}$ all triple products $\det(\nabla F_i,\nabla F_j,\nabla F_k)$
   vanish, irrational tori are dense, and no torus lies in $Z_1\cup Z_\parallel$, then $B$ is rotationally symmetric on
   $V_{s_0}$. This is a pressure-free form of "triple product implies axisymmetry" for a filled smooth tube.

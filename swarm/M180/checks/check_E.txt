@@ -1,0 +1,25 @@
+1. ABC (2,3,0), curl B = B, y-symmetric
+  pt sin/cos=(((3, 5), (4, 5)), ((5, 13), (12, 13)), ((8, 17), (15, 17))): div B=0, curlB-B zero=True, X_x,X_z zero=True, T=0, |E|max=0, order-stable=True
+  pt sin/cos=(((3, 5), (4, 5)), ((12, 37), (35, 37)), ((8, 17), (15, 17))): div B=0, curlB-B zero=True, X_x,X_z zero=True, T=0, |E|max=0, order-stable=True
+  pt sin/cos=(((5, 13), (12, 13)), ((20, 29), (-21, 29)), ((-7, 25), (24, 25))): div B=0, curlB-B zero=True, X_x,X_z zero=True, T=0, |E|max=0, order-stable=True
+  pt sin/cos=(((8, 17), (15, 17)), ((-7, 25), (24, 25)), ((12, 37), (35, 37))): div B=0, curlB-B zero=True, X_x,X_z zero=True, T=0, |E|max=0, order-stable=True
+  pt sin/cos=(((-7, 25), (24, 25)), ((8, 17), (15, 17)), ((3, 5), (4, 5))): div B=0, curlB-B zero=True, X_x,X_z zero=True, T=0, |E|max=0, order-stable=True
+  pt sin/cos=(((20, 29), (-21, 29)), ((5, 13), (12, 13)), ((8, 17), (15, 17))): div B=0, curlB-B zero=True, X_x,X_z zero=True, T=0, |E|max=0, order-stable=True
+  T = 0 exactly at 6/6 points; E = 0 exactly at 6/6 points
+2. y-invariant, divergence-free, not an equilibrium
+  pt sin/cos=(((3, 5), (4, 5)), ((5, 13), (12, 13)), ((8, 17), (15, 17))): div B=0, curlB-B zero=False, X_x,X_z zero=True, T=0, |E|max=43.441, order-stable=True
+  pt sin/cos=(((3, 5), (4, 5)), ((12, 37), (35, 37)), ((8, 17), (15, 17))): div B=0, curlB-B zero=False, X_x,X_z zero=True, T=0, |E|max=43.441, order-stable=True
+  pt sin/cos=(((5, 13), (12, 13)), ((20, 29), (-21, 29)), ((-7, 25), (24, 25))): div B=0, curlB-B zero=False, X_x,X_z zero=True, T=0, |E|max=152.802, order-stable=True
+  pt sin/cos=(((8, 17), (15, 17)), ((-7, 25), (24, 25)), ((12, 37), (35, 37))): div B=0, curlB-B zero=False, X_x,X_z zero=True, T=0, |E|max=0.024034, order-stable=True
+  pt sin/cos=(((-7, 25), (24, 25)), ((8, 17), (15, 17)), ((3, 5), (4, 5))): div B=0, curlB-B zero=False, X_x,X_z zero=True, T=0, |E|max=239.408, order-stable=True
+  pt sin/cos=(((20, 29), (-21, 29)), ((5, 13), (12, 13)), ((8, 17), (15, 17))): div B=0, curlB-B zero=False, X_x,X_z zero=True, T=0, |E|max=73.508, order-stable=True
+  T = 0 exactly at 6/6 points; E = 0 exactly at 0/6 points
+3. ABC (2,3,5), curl B = B, no symmetry
+  pt sin/cos=(((3, 5), (4, 5)), ((5, 13), (12, 13)), ((8, 17), (15, 17))): div B=0, curlB-B zero=True, X_x,X_z zero=False, T=6.20982, |E|max=88847.3, order-stable=True
+  pt sin/cos=(((3, 5), (4, 5)), ((12, 37), (35, 37)), ((8, 17), (15, 17))): div B=0, curlB-B zero=True, X_x,X_z zero=False, T=8.02367, |E|max=99150.9, order-stable=True
+  pt sin/cos=(((5, 13), (12, 13)), ((20, 29), (-21, 29)), ((-7, 25), (24, 25))): div B=0, curlB-B zero=True, X_x,X_z zero=False, T=5.17372, |E|max=30205.3, order-stable=True
+  pt sin/cos=(((8, 17), (15, 17)), ((-7, 25), (24, 25)), ((12, 37), (35, 37))): div B=0, curlB-B zero=True, X_x,X_z zero=False, T=13.2302, |E|max=65769.6, order-stable=True
+  pt sin/cos=(((-7, 25), (24, 25)), ((8, 17), (15, 17)), ((3, 5), (4, 5))): div B=0, curlB-B zero=True, X_x,X_z zero=False, T=1.63204, |E|max=58071.1, order-stable=True
+  pt sin/cos=(((20, 29), (-21, 29)), ((5, 13), (12, 13)), ((8, 17), (15, 17))): div B=0, curlB-B zero=True, X_x,X_z zero=False, T=-0.857132, |E|max=19154.6, order-stable=True
+  T = 0 exactly at 0/6 points; E = 0 exactly at 0/6 points
+RESULT: as expected

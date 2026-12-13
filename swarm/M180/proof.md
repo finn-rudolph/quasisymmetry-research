@@ -76,8 +76,9 @@ are analytic in $\tau$, which holds for every smooth equilibrium by [6102a54e] (
 and $d_x(F\circ\phi_t)$ are analytic in the magnetic time $t$, and $\tau$ is an analytic function of $t$ along a line).
 
 **Lemma 2.1 (invariance).** $\Phi_\tau^*\mathcal D_{\Phi_\tau x}=\mathcal D_x$ for all $x,\tau$. Hence $r$ is constant
-on field lines, $\{r=2\}$ is open, $N$ is $\Phi_\tau$-invariant there, and for $v\in\ker\mathcal D_x$ the first
-variation of the whole waveform vanishes: $d_x(\tilde F_k\circ\Phi_\tau)(v)=0$ for all $k,\tau$.
+on field lines, $\{r\ge k\}$ is open and invariant, $N$ is $\Phi_\tau$-invariant on $\{r=2\}$, and for
+$v\in\ker\mathcal D_x$ the first variation of the whole waveform vanishes: $d_x(\tilde F_k\circ\Phi_\tau)(v)=0$ for all
+$k,\tau$. If $r\le2$ on an open invariant set, then $\{r=2\}$ is open in it and $N$ is a smooth line field there.
 
 *Proof.* $\omega(\tau)=d_x(F\circ\Phi_\tau)$ is an analytic curve in the three-dimensional space $T_x^*U$ with Taylor
 coefficients $d\tilde F_k(x)/k!$ at $0$. So it lies in $\mathcal D_x$ near $0$, hence for all $\tau$, with all its
@@ -99,16 +100,17 @@ Then $0=d\alpha(\tilde B,K_1)=\tilde B(\alpha(K_1))-K_1(1)$, so $\alpha(K_1)$ is
 So $K_1$ has constant Boozer components and $K_1(F)=0$. $F$ is nonconstant on $S$ (else $S\subset Z_\parallel$), so the
 direction of $K_1$ is rational. $\square$
 
-**Lemma 2.4 (no transverse irrational torus).** There is no $s\in(0,s_*)$ such that $S_s$ has dense lines, $r=2$ on
-$S_s$ and $N$ is transverse to $S_s$.
+**Lemma 2.4 (no transverse irrational torus).** Let $0<s_0\le s_*$ and suppose $r\le2$ on $V_{s_0}$. There is no
+$s\in(0,s_0)$ such that $S_s$ has dense lines, $r=2$ on $S_s$ and $N$ is transverse to $S_s$.
 
-*Proof.* Let $\mathcal T$ be the set of $s$ such that $r=2$ and $N\not\subset TS_s$ at every point of $S_s$. It is open.
+*Proof.* Let $\mathcal T$ be the set of $s\in(0,s_0)$ such that $r=2$ and $N\not\subset TS_s$ at every point of $S_s$. It
+is open, because $r\le2$ on $V_{s_0}$ makes $\{r=2\}$ open.
 On $\bigcup_{s\in\mathcal T}S_s$ let $N_s$ be the section of $N$ with $ds(N_s)=1$. The flow of $B$ preserves $N$ and $s$,
 so $[B,N_s]=0$; and $N_s(\tilde F_k)=0$. Thus $\exp(\sigma N_s)$ maps $S_s$ onto $S_{s+\sigma}$, conjugates the field-line
 flows with their markings, and preserves every $\tilde F_k$. So on each component $(a,b)$ of $\mathcal T$ the
 transform $\iota$ is constant and the sets $(\tilde F_i,\tilde F_j)(S_s)\subset\mathbb R^2$ do not depend on $s$.
 
-Suppose a component $(a,b)$ has irrational $\iota$. Choose $s'\in(a,b)$, $x\in S_{s'}$ and $i,j$ with
+Suppose a component $(a,b)$ of $\mathcal T$ has irrational $\iota$. Choose $s'\in(a,b)$, $x\in S_{s'}$ and $i,j$ with
 $d\tilde F_i\wedge d\tilde F_j\ne0$ at $x$. Since $N_x\not\subset T_xS_{s'}$, the map $(\tilde F_i,\tilde F_j)|_{S_{s'}}$
 is a local diffeomorphism at $x$. Let $O\ne\emptyset$ be an open set in its image. Then
 $O\subset(\tilde F_i,\tilde F_j)(S_s)$ for all $s\in(a,b)$.
@@ -163,10 +165,11 @@ which has interior in $D$ because $ds|_{TD}\neq0$. So $P_x=\mathrm{id}$ near $x$
 lines of the same class, and $a\in E$. Hence $E=(0,s_*)$. $\square$
 
 **Lemma 3.3 (finiteness).** Let $Z\subsetneq U$ be an analytic subset and $C\subset U$ compact. Let $\{S_t\}$ be
-pairwise disjoint compact topological surfaces in $U$. Only finitely many $S_t$ that meet the interior of $C$ in a
-nonempty set are contained in $Z$.
+pairwise disjoint compact connected topological surfaces. Only finitely many of the $S_t$ with $S_t\subset C$ are
+contained in $Z$.
 
-*Proof.* Cover $C$ by finitely many closed balls $\bar{\mathbb B}\subset U$. $Z\cap\mathbb B$ is a relatively compact
+*Proof.* Cover $C$ by finitely many open balls $\mathbb B$ with $\bar{\mathbb B}\subset U$. $Z$ has empty interior, and
+$Z\cap\mathbb B$ is a relatively compact
 semianalytic set of dimension at most two, so it is a finite disjoint union of connected analytic submanifolds
 (strata) satisfying the frontier condition (Łojasiewicz). If $S_t\subset Z$ meets $\mathbb B$, then $S_t\cap\mathbb B$
 is a surface, so it is not contained in the strata of dimension $\le1$, and it meets a two-dimensional stratum $R$.
@@ -192,8 +195,8 @@ rational direction. $\square$
 
 ## 4. Rank one cannot occur
 
-Suppose $r\le1$ on $U$. Let $\phi$ be the waveform of a point of $S_{s_b}$: periodic, nonconstant, with least period
-$T_\phi$.
+Suppose $r\le1$ on $U$ (and, as fixed in §1, $w_{s_b}\ne0$). Let $\phi$ be the waveform of a point of $S_{s_b}$:
+periodic, nonconstant, with least period $T_\phi$.
 
 **Lemma 4.1.** Every waveform is a translate of $\phi$. There is a real-analytic map
 $\theta:U\to\mathbb R/T_\phi\mathbb Z$ with
@@ -229,7 +232,8 @@ $\partial\bar V=S_{s_b}$ are submersions, and $\Phi_\tau$ maps the level $\Sigma
 onto $\Sigma_{\vartheta+\tau}$. So $\bar V$ is the mapping torus of $\Phi_{T_\phi}|_{\Sigma_0}$, where $\Sigma_0$ is a
 compact surface with boundary on $S_{s_b}$. Let $\Delta$ be a component of $\Sigma_0$ and $k$ the number of components.
 Then $\bar V$ is the mapping torus of $\Phi_{kT_\phi}|_\Delta$, so $\pi_1(\Delta)$ is a normal subgroup of
-$\pi_1(\bar V)=\mathbb Z$ with quotient $\mathbb Z$. Hence $\pi_1(\Delta)=1$ and $\Delta$ is a closed disk.
+$\pi_1(\bar V)=\mathbb Z$ with quotient $\mathbb Z$. Hence $\pi_1(\Delta)=1$. The boundary of $\Delta$ is not empty,
+because $\partial\bar V$ is the mapping torus of $\partial\Sigma_0$. So $\Delta$ is a closed disk.
 
 On $\Delta$ we have $d\theta=0$, so $\alpha|_{T\Delta}=\gamma|_{T\Delta}$. It is nowhere zero: $\gamma\ne0$, $\gamma(B)=0$
 and $B$ is transverse to $\Delta$. Let $Y$ be the vector field on $\Delta$ dual to $\alpha|_{T\Delta}$ in the induced
@@ -332,10 +336,11 @@ pressure, irrational tori dense), 5.2 (nonconstant pressure) and 5.3 (constant p
 by Lemma 3.2. Each gives a rotation field $R$ with $[R,B]=0$ on a nonempty open set. $[R,B]$ is real-analytic on the
 connected set $U$, so $[R,B]=0$ on $U$.
 
-On the shell, $R(F)=0$ and $[R,B]=0$ give $R(\tilde F_k)=0$, so $R\in N=\mathbb RK$ at the points with $r=2$ (dense
-in the shell). Thus $R=gK$ there; $\operatorname{div}R=0=\operatorname{div}K$ and $[R,B]=0=[K,B]$ give $K(g)=B(g)=0$, so
-$g$ is constant on each torus with $w_s\neq0$. Both fields have least period $2\pi$, so $g=\pm1$, and $K=\pm R$ on the
-shell by continuity. $\blacksquare$
+On the shell, $R(F)=0$ (as $R$ is Killing and commutes with $B$) and $[R,B]=0$ give $R(\tilde F_k)=0$, so
+$R\in N=\mathbb RK$ at the points with $r=2$, which are dense in the shell. Thus $R\wedge K=0$ on the shell and $R=gK$
+with a smooth $g$; $\operatorname{div}R=0=\operatorname{div}K$ and $[R,B]=0=[K,B]$ give $K(g)=B(g)=0$, so $g$ is constant
+on each torus with $w_s\neq0$, hence on every shell torus. Both fields have least period $2\pi$ on their orbits, so
+$g=\pm1$ and $K=\pm R$ on the shell. $\blacksquare$
 
 ## 7. Checks
 
@@ -343,8 +348,9 @@ shell by continuity. $\blacksquare$
 solid bounded by a shell torus is a solid of revolution disjoint from $\ell$; on it $B^\flat-c\,d\phi$ is exact and
 harmonic with zero Neumann data for the right $c$, so $B=c\nabla\phi$ ([X164, Vacuum, direct ending](../X164/REVIEW.md#vacuum)).
 Then $B(F)=0$ and the shell is resonant. This is the filled case of [ff4c5d30], obtained without Hopf's lemma, (N),
-potential sections or waveforms on the axis. In the proof above, vacuum fields never reach §4.2's index argument by a
-different route either: in rank one $F=\phi(\theta)\le\max\phi$ has an interior maximum, and $F$ is subharmonic.
+potential sections or waveforms on the axis. For vacuum fields rank one is also excluded directly, as in X140:
+$F=\phi(\theta)$ attains its maximum in the interior and $F$ is subharmonic. The index argument of §4.2 is what
+replaces this when there is current.
 
 **Linear force-free fields.** $\operatorname{curl}B=\lambda_0B$ gives $\Delta B=-\lambda_0^2B$, so $B$ is real-analytic
 and Theorem A applies with $p$ constant: cases 5.1 and 5.3, and §4.2 for rank one.
@@ -400,9 +406,33 @@ $\bar V_{s'}$.
    $S_{s_b}$: $K_b$ is tangent to it, $K_b(\theta)=0$ on it and $\alpha(K_b)$ is constant on it. §4.3 uses no shell.
 4. *Rank two.* §5.1 uses only $r\le2$ on $U$, Lemma 3.3 and Proposition 2.5. $\square$
 
-**Not covered.** When all field lines are closed, §5.3 needs identity (E) and a first integral constant on a
-quasisymmetric torus. From tori accumulating at a regular torus $S_a\not\subset Z$ one gets (E) (all its components
-are flat at $S_a$ in the normal direction: the tangency defect $ds(X_{ij})$ and the tangential derivative of
-$a_{ij}/\mu(X_{ij})$ vanish on every $S_{s_n}$), and the rest of §5.3 goes through for non-resonant tori. I have not
-written this case, nor accumulation at the axis or at a torus inside $Z$, nor infinitely many resonant tori
-($B\cdot\nabla|B|\equiv0$ on $U$ with all lines closed).
+**Closed lines.** When all field lines are closed the following cases also go through (CLAIM, in outline).
+
+- *Infinitely many resonant tori.* Then $\tilde F_1=0$ on $U$, so $F$ is constant on every line. On a closed-line
+  torus the lines are the level curves of the resonant phase, so every given torus near a resonant quasisymmetric
+  torus $S_{s_n}$ on which $F$ is nonconstant is itself resonant angular quasisymmetric. That is an open resonant
+  band, and [b018fce0] gives $B=c\nabla\phi$ there, hence on $U$.
+- *Pressure gradient, infinitely many non-resonant tori.* The tori are pressure levels. With
+  $D_{ij}=\det(\nabla p,B,X_{ij})$ the function $A_1=a_{ij}|\nabla p|^2/D_{ij}$ is the pairing $\alpha(K_1)$ of
+  Lemma 3.4, and $dA_1\wedge dp$ has only mixed components. So the analytic form
+  $D_{ij}\,d(a_{ij}|\nabla p|^2)\wedge dp-a_{ij}|\nabla p|^2\,dD_{ij}\wedge dp$ vanishes at every point of every
+  quasisymmetric torus, hence on $U$, and replaces (E) in Lemma 3.4 and §5.2. Likewise $dp(X_{ij})=0$ on $U$.
+- *Constant pressure, non-resonant tori accumulating at a regular torus $S_a\not\subset Z$.* All components of (E)
+  are flat at $S_a$ in the normal direction (the tangency defect $ds(X_{ij})$ and the tangential derivative of
+  $a_{ij}/\mu(X_{ij})$ vanish on every $S_{s_n}$), so (E) holds on $U$, and §5.3 applies with $C_0=S_{s_n}/S^1$.
+
+**Not covered.** Constant pressure, all lines closed, non-resonant quasisymmetric tori accumulating only at the axis
+or at a torus inside $Z$. The obstacle is real: on a closed-line torus the form $\mu$, and with it the Boozer angles
+and the notion of angular quasisymmetry, depend on $|\nabla s|$ along the torus, so the first integral $m$ of §5.3
+cannot replace the given label on a single torus.
+
+## 10. Remarks
+
+- Theorem A only uses $B$ on $V_{s_2}$, the shell and the solid it encloses. Real-analyticity is needed there only;
+  the conclusion is then $[R,B]=0$ on $V_{s_2}$.
+- The quasisymmetry found in §5.3 around $\Gamma'$ is relative to the foliation by levels of $m$, not to the given
+  core tori. At constant pressure with closed lines the given core tori play no role in the proof.
+- Identity (E) was checked in exact rational arithmetic at sample points on a Beltrami field with a translation
+  symmetry (holds), on a symmetric divergence-free field that is not an equilibrium (rank condition holds, (E)
+  fails) and on a Beltrami field without symmetry (both fail): [checks/check_E.txt](checks/check_E.txt). This tests
+  the formula and its independence of the rank condition, not the theorem.
