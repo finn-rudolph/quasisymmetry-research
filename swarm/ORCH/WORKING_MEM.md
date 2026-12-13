@@ -27,8 +27,17 @@ Round files through R22 are frozen.
 - X166 (Astra persistent, cores 4-7, 3 GB, 5 h) assesses relevance to stellarator
   design and possible research directions, including new optimization metrics (user request in INBOX).
   X166 is testing a phase-sensitive score against direct local drift. The pilot is exploratory.
-- M180 (Fable 5.2 xhigh, cores 8-11, 2 GB, 4 h) tackles Question 2.a with current.
-  The analytic-shell rigidity proof and degenerate-resonance cylinder tests await review.
+- M180 accepted for analytic B on a filling with a QS shell, all pressures. See
+  REVIEW.md for the accumulation result and corrections. Reject both global cylinder
+  examples. Verify the proposed replacements separately. At close repair the disputed
+  scope of [88a3983a] (finite decomposition, determinate symmetric shells). No
+  dependents at risk in revoke --dry-run. X166 and M181 do not use it.
+- The user authorized filling the four slots as available from the six recommendations
+  on 13 Dec. Use Astra persistent for long hard questions, Fable 5.2 xhigh for hard
+  research and Opus xhigh for routine work. Queue fresh Astra xhigh referees.
+  First M182 on independent metric validation and X167 on smooth shell gluing.
+  Next the zero-Hessian proof, lower regularity check, P5 closure and infinite-order
+  isodynamic continuation, subject to reviews. No duplicate work.
 - M181 (Fable 5.2 xhigh, cores 12-15, 2 GB, 4 h) studies continuation through one
   isodynamic torus. The finite-order continuation claim awaits review. Infinite order remains open.
 - These two Fable launches use the explicit claude-fable-5-2 pin and fresh Astra xhigh referees.
@@ -140,4 +149,4 @@ Round files through R22 are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X167 (Astra), M182 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X168 (Astra), M183 (Claude), S7 (strategy agents), Q6 (checking agents).

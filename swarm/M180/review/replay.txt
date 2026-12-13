@@ -1,0 +1,11 @@
+cylinder_glue        7168 ms  exit 0  identical
+gold_hoyle_ff        1046 ms  exit 0  identical
+rank_test            2007 ms  exit 0  identical
+check_E               375 ms  exit 0  identical
+explore_ff          14651 ms  exit 0  identical
+flat_match          14257 ms  exit 0  identical
+flat_mode           10642 ms  exit 0  identical
+flat_mode_ff         9437 ms  exit 1  identical
+harmonic2             865 ms  exit 0  identical
+helical_gs           1193 ms  exit 0  identical
+newcomb              3023 ms  exit 0  identical

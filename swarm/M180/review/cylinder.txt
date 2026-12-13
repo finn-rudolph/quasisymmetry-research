@@ -1,0 +1,4 @@
+General profiles: acceleration and divergence give all rows and the stated f,g.
+Gold-Hoyle with arbitrary radial amplitude: delta p = 2*I*beta*r*u(r)/(m*(beta**2*r**2 + 1)**2)
+m=1, k=-a, d=mu-a: reduced g identity verified.
+At r=1 in flat_match.py the force-free detuning is P*exp(-625/36), about -4.27812151568e-7

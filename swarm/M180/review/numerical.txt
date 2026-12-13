@@ -1,0 +1,4 @@
+Historical grid with current solver: 2275 ms, exit 1
+Grid and sign pattern reproduced.
+flat_match: 8231 ms, success, no extrapolation, identical output
+harmonic2: 501 ms, success, no extrapolation, identical output
