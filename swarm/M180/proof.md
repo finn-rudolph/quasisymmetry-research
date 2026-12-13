@@ -374,3 +374,35 @@ $K=N/\omega(N,B)$ with constant Boozer components: Lemma 2.3 on irrational tori;
 5. §6: the identity theorem carries $[R,B]=0$ from a core tube to $U$. This is the extension step.
 
 Section 2, including Proposition 2.5, is smooth.
+
+## 9. Corollary: accumulating quasisymmetric tori (towards 2.b)
+
+Evidence level: **CLAIM**, same status as Theorem A; the proof is the list of changes below.
+
+**Theorem A′.** Let $(B,p)$ be a real-analytic filled equilibrium as in §0 (no shell is assumed), and suppose not all
+field lines are closed (case (I) of Lemma 3.2). If infinitely many of the tori $S_s$, $0<s\le s'<s_*$, are angular
+quasisymmetric with nonconstant strength, with any helicities, then one rotation field satisfies $[R,B]=0$ on $U$.
+So a non-axisymmetric such equilibrium has only finitely many angular quasisymmetric tori in each compact sub-solid
+$\bar V_{s'}$.
+
+*Proof.* Let $S_{s_n}$ be the tori, $s_n\to a\in[0,s']$, with generators $K_n$ on $S_{s_n}$.
+
+1. *Rank.* On one quasisymmetric torus $S$ the generator is tangent, commutes with $\tilde B|_S$ and annihilates
+   $F|_S$, so it annihilates every $\tilde F_k|_S$. Hence at the points of $S$ all three-by-three minors of
+   $(d\tilde F_k)$ vanish. A real-analytic function $g$ that vanishes on all $S_{s_n}$ vanishes on $U$: if $a>0$, on
+   each short straight segment through a point near $S_a$ in the direction of $\nabla s$ the zeros of $g$ accumulate;
+   if $a=0$, the same holds on every straight segment issuing from a point of $\Gamma$, because the segment leaves
+   $V_{s_n}$ for large $n$. So $r\le2$ on $U$.
+2. *Resonant tori.* If infinitely many $S_{s_n}$ are resonant, then $\tilde F_1=0$ on them, hence on $U$, so $F$ is
+   constant on every field line, hence on every irrational torus, hence (density) on every torus. This contradicts
+   the nonconstant strength. So some $S_{s_b}$ is non-resonant, and its waveforms are periodic and nonconstant.
+3. *Rank one.* Lemma 4.1 uses only $r\le1$ and one periodic nonconstant waveform. §4.2 uses only the single torus
+   $S_{s_b}$: $K_b$ is tangent to it, $K_b(\theta)=0$ on it and $\alpha(K_b)$ is constant on it. §4.3 uses no shell.
+4. *Rank two.* §5.1 uses only $r\le2$ on $U$, Lemma 3.3 and Proposition 2.5. $\square$
+
+**Not covered.** When all field lines are closed, §5.3 needs identity (E) and a first integral constant on a
+quasisymmetric torus. From tori accumulating at a regular torus $S_a\not\subset Z$ one gets (E) (all its components
+are flat at $S_a$ in the normal direction: the tangency defect $ds(X_{ij})$ and the tangential derivative of
+$a_{ij}/\mu(X_{ij})$ vanish on every $S_{s_n}$), and the rest of §5.3 goes through for non-resonant tori. I have not
+written this case, nor accumulation at the axis or at a torus inside $Z$, nor infinitely many resonant tori
+($B\cdot\nabla|B|\equiv0$ on $U$ with all lines closed).

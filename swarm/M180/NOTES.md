@@ -1,4 +1,4 @@
-STATUS 11:40 | now: self-review of proof.md (Theorem A, no exceptional case), then exact checks | since last: wrote the full proof | next: smooth case (B), result.md
+STATUS 11:42 | now: exact check of identity (E) (lean rerun), then second pass over proof.md | since last: proof.md (Theorem A, A'), smooth.md, result.md written | next: self-referee the four risky steps; look for a counterexample to my own lemmas
 
 # M180 notes
 
@@ -28,3 +28,24 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
      the waveform give an analytic first integral m, constant on shell tori; descent through nested Jordan curves in the
      orbit disk gives a strict extremum = closed line Gamma' with nested analytic tori; filling theorem around Gamma'.
 7. Extension: [R,B]=0 on an open set => on U.
+
+
+## Log
+
+- 11:17 skeleton found; all three stopping points of the brief close (Lemma 2.4; (E) + first integral + elliptic line Gamma'; index argument).
+- 11:22 proof.md written. 11:26 first check script (sympy simplify on trig expressions) did not finish in 10 min; it ran under
+  `swarm/sw run` and was left to its timeout. Replaced by exact jets over Q at rational sin/cos points (checks/check_E.py).
+- 11:39 Theorem A' (accumulation, non-closed-line case) added as proof.md section 9; smooth.md and result.md written.
+
+## Dead ends / cautions
+
+- Do not claim h=0 on rational tori from a pressure gradient: transport gives only B(h)=0 (I had written this in smooth.md and removed it).
+- (E) on a single QS torus does not hold pointwise (the mixed component contains the normal derivative of ds(X)); it needs an open shell
+  or tori accumulating at a regular torus outside Z. That is why Theorem A' is stated only when not all lines are closed.
+- Symbolic `simplify` of the E-form for ABC fields is too slow; use jets.
+
+## Next steps if time remains
+
+1. Second pass over proof.md: Lemma 2.4, section 4.2, section 5.3, Lemma 3.4.
+2. Theorem A' with closed lines (needs (E) from discrete tori).
+3. Smooth extension problem X: nothing proved.

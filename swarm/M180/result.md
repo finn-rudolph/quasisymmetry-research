@@ -1,0 +1,102 @@
+# M180 result — an interior angular shell in a filled equilibrium, with current
+
+## Most important
+
+**Theorem A (CLAIM; complete proof in [proof.md](proof.md), not refereed).** Let $B$ be real-analytic on the filled
+solid torus $U$ of the brief (smooth nested tori, any pressure, any current, label possibly degenerate at the axis).
+If every torus of a shell $s_1<s<s_2$ is angular quasisymmetric with one primitive helicity and nonconstant strength,
+then one rotation field $R$ about a fixed line satisfies $[R,B]=0$ on all of $U$, and the generator on the shell is
+$\pm R$.
+
+**There is no exceptional configuration.** All three stopping points of the brief are closed. So, if the proof is
+accepted, Question 2.a is "no" for every real-analytic filled equilibrium, including all linear force-free fillings
+$\operatorname{curl}B=\lambda_0B$ and analytic equilibria with pressure. A counterexample to 2.a must be non-analytic.
+
+## Results
+
+| # | Result | Evidence | File |
+|---|---|---|---|
+| 1 | **Theorem A** as above. Uses [5a3f3149], [b018fce0], [9bf982ee] as black boxes. | CLAIM (written proof, internally checked) | [proof.md §§0–6](proof.md) |
+| 2 | **Theorem A′ (accumulation).** Real-analytic filled equilibrium, not all lines closed: infinitely many angular quasisymmetric tori in a compact sub-solid, with any helicities, force the rotation. So a non-axisymmetric one has finitely many such tori in each $\bar V_{s'}$. | CLAIM | [proof.md §9](proof.md#9-corollary-accumulating-quasisymmetric-tori-towards-2b) |
+| 3 | **No transverse irrational torus** (smooth). In any smooth filled equilibrium an irrational torus of rank two is tangent to the kernel line $N$ of $\{dF_k\}$. | CLAIM | [proof.md, Lemma 2.4](proof.md#2-waveforms-on-a-smooth-equilibrium) |
+| 4 | **Smooth core criterion** (Proposition 2.5). Smooth filled tube, all triple products $\det(\nabla F_i,\nabla F_j,\nabla F_k)=0$, irrational tori dense, no torus in $Z_1\cup Z_\parallel$: the tube is rotationally symmetric. No pressure gradient needed. | CLAIM | [proof.md §2](proof.md#2-waveforms-on-a-smooth-equilibrium) |
+| 5 | **Identity (E)**: $a\,d\beta-da\wedge\beta=0$ with $X=\nabla\tilde F_i\times\nabla\tilde F_j$, $a=B\cdot X$, $\beta=(B\times X)^\flat$. It is the analytic form of "$A=B\cdot K$ is a flux function" and continues the Boozer (not only the weak) condition. It is independent of the rank condition. | CLAIM (proof); exact at sample points (independence) | [proof.md, Lemma 3.1](proof.md#3-what-analyticity-adds); [checks/check_E.txt](checks/check_E.txt) |
+| 6 | **A rank-one shell is impossible in an analytic filling** ($|B|^2=\phi(\theta)$, strength independent of the label). At constant pressure: the form $\gamma=B^\flat-d\theta$ has no zero (a zero gives a straight field line), and its restriction to a section disk has constant pairing with the boundary, against the index theorem. This replaces Hopf's lemma and works with current. | CLAIM | [proof.md §4](proof.md#4-rank-one-cannot-occur) |
+| 7 | Vacuum check: the filled case of [ff4c5d30] follows from Theorem A and the Neumann argument of X164. | CLAIM | [proof.md §7](proof.md#7-checks) |
+| 8 | Smooth case: statements of the open seed problem S and extension problem X; table of where analyticity is used; exact bundle description of a transverse rational band, where nothing forces $h=0$. | statements; CLAIM for the description | [smooth.md](smooth.md) |
+
+The brief's three hand checks hold: rank invariance (Lemma 2.1), tangency all-or-nothing on irrational tori
+(Lemma 2.2), constant Boozer components of $N/\omega(N,B)$ (Lemma 2.3 on irrational tori; on closed-line tori this
+needs (E), Lemma 3.4).
+
+## How the proof goes
+
+$\tilde B=B/|B|^2$, $\tilde F_0=|B|^2$, $\tilde F_{k+1}=\tilde B(\tilde F_k)$; the waveform of $x$ is $|B|^2$ along the line
+through $x$ in Boozer time; $\mathcal D=\operatorname{span}\{d\tilde F_k\}$, $N=\ker\mathcal D$.
+
+1. On the shell $K\in\ker\mathcal D$, and $A$, $\Psi$ are flux functions. By the identity theorem $r\le2$ and (E) hold on
+   $U$.
+2. By analyticity of return maps either irrational tori are dense, or every field line in $U$ is closed.
+3. Rank one is impossible (item 6; with a pressure gradient by the period relation $dT=-P'\oint dt\,ds$ or the
+   filling theorem).
+4. Rank two, irrational tori dense: Lemma 2.4 and Lemma 2.3 make every irrational torus Boozer; finitely many tori lie
+   in a proper analytic set; the filling theorem [9bf982ee] applies near the axis.
+5. Rank two, pressure gradient: the tori near the axis are pressure levels, analytic and tangent to $N$; (E) gives
+   the Boozer form; filling theorem.
+6. Rank two, constant pressure, closed lines: $\tilde B$ generates a circle action with one period. Shift-invariant
+   polynomials in the Fourier coefficients of the waveform are analytic first integrals, constant on the shell tori,
+   and one is nonconstant. A descent through nested Jordan curves in the orbit disk finds a strict extremum: a closed
+   line $\Gamma'$ with nested analytic tori, Boozer by (E). The filling theorem applies around $\Gamma'$, which need
+   not be the given axis.
+7. $[R,B]=0$ on an open set, hence on $U$.
+
+## What this says about the structure (heuristic)
+
+- An angular shell is equivalent to closed pointwise conditions on $B$ alone: MHS, $r\le2$, (E), and compact leaves.
+  The normalized generator $u=K/A=X_{ij}/a_{ij}$ and $\eta=d\Psi/A=\beta_{ij}/a_{ij}$ are functions of $B$.
+- The only rigidity input is the axis theorem [9bf982ee]. The shell supplies conditions that analyticity transports;
+  an elliptic closed line always exists inside (the given axis, or an extremum of a waveform invariant). This places
+  X161/X162's theorem as the single local obstruction, in line with the R23 aim.
+- For smooth fields the two missing steps are exactly the two crossings of flux surfaces (seed, extension). Inside the
+  core, smoothness is enough (results 3 and 4).
+
+## What failed or is not covered, with scope
+
+- **Smooth non-analytic fields.** Neither the seed nor the extension step is proved. Lemma 3.1 and §6 fail for flat
+  transitions. See [smooth.md](smooth.md) for the two self-contained open problems. I found no route to a proof or a
+  counterexample for variable-current force-free shells beyond the analytic case (an analytic variable-$\lambda$
+  force-free filling is covered by Theorem A).
+- **Transverse rational bands, smooth, constant pressure.** The bundle description shows that the quasisymmetry and
+  transport conditions do not force $h=0$; a rotational subinterval is forced by analyticity of the enclosed solid or
+  by one torus of revolution, and I found nothing else. With a pressure gradient I did not work out the analogue.
+- **Theorem A′ with all lines closed** is not written: (E) from discrete tori needs a regular accumulation torus
+  outside $Z$; infinitely many resonant tori lead to $B\cdot\nabla|B|\equiv0$, untreated.
+- **Standalone shells** (no filling) are not touched by the method: it needs an elliptic closed line.
+- The first symbolic version of the check script did not finish in ten minutes and was replaced by exact jet
+  arithmetic at sample points. The check is exact at those points only, not a symbolic identity.
+
+## Unfinished runs, cluster
+
+None. No cluster request was made.
+
+## Reproduction
+
+`swarm/sw run M180 swarm/M180/checks/check_E.py` (seconds; exact rational jets). Output:
+[checks/check_E.txt](checks/check_E.txt).
+
+## Recommended next lanes
+
+1. **Referee Theorem A and A′** (2–3 h, one referee). The points to re-derive independently: Lemma 2.4 (transverse
+   bands), identity (E) and Lemma 3.4, the index argument of §4.2, the descent of §5.3, and that [9bf982ee] is applied
+   within its hypotheses around $\Gamma'$ (closed-line tori, constant pressure). If accepted: `OPEN_QUESTIONS.md` 2.a
+   becomes "No for real-analytic fillings, any pressure and current. Open for smooth non-analytic fields", and 2.b
+   gets "at most finitely many tori for a real-analytic filling with a non-closed line".
+2. **Problem X, flat gluing** (4 h, cluster not needed). First-order one-sided flat solutions of the linearized
+   equilibrium equation about an axisymmetric torus, at a shearless rational surface with a Suydam-stable pressure
+   gradient, with sideband coupling. A positive first-order answer would be the first candidate mechanism for a smooth
+   positive answer to 2.a and 2.b; a negative one with a uniqueness proof at Diophantine surfaces would support "no".
+3. **2.b for analytic fields with two tori** (4 h). One quasisymmetric torus gives $r\le2$ and a Boozer generator on
+   that torus only. Ask whether two tori, with the analytic structure between them, force $r\le2$ on $U$; Theorem A′
+   then finishes when a line is not closed.
+4. **Theorem A′ with closed lines**, and the quasi-analytic extension of Theorem A (o-minimal Denjoy–Carleman
+   classes), as short follow-ups.
