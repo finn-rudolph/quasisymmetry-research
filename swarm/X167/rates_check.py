@@ -3,7 +3,7 @@
 The surface calculation differentiates (closed.md 1,3,4) as arrays of two
 tangent vectors, without using meridian shape-derivative or commutator formulas.
 Test near D=D'=0. At such a state choose P' to impose D''=0, so nu'=0.
-Compare ell_k(L_k G-G') with rates.md (10)-(11) for u=1.
+Compare ell_k(L_k G-G') with rates.md (9)-(11) at u=1 and nonconstant u.
 """
 import sys
 import numpy as np
@@ -36,22 +36,28 @@ def parametric(n, width, tip):
     kappa=(Xt[:,0]*Xtt[:,1]-Xt[:,1]*Xtt[:,0])/speed**3
     return X, Xt, speed, kappa
 
-def test(n, width, ks):
+def test(n, width, ks, nonuniform=False):
+    theta=2*np.pi*np.arange(n)/n
+    u=np.ones(n)
+    if nonuniform:
+        u+=0.01*np.sin(5*theta)+0.01*np.cos(2*theta)
     def moment(tip):
         X,_,speed,kap=parametric(n,width,tip)
-        return np.mean(X[:,0]*kap*speed)
+        return np.mean(X[:,0]*kap*u**2*speed)
     tip=brentq(moment,3.35,4.3,xtol=1e-14)
     planar, Xtheta, speed, kap=parametric(n,width,tip)
     rho=planar[:,0]
     def integrate(z):
         return np.mean(z*speed,axis=0)
-    H=integrate(rho)
+    H=integrate(rho*u)
     b=1/H
-    weight=rho*speed/H
+    weight=rho*u*speed/H
     omega=np.fft.fftfreq(n,1/n)
     omega[n//2]=0
     def avg(x):
         return np.mean(x*weight)
+    def dl(x):
+        return np.fft.ifft(1j*omega*np.fft.fft(x)).real/speed
     def dt(z):
         if z.ndim==1:
             return np.fft.ifft(1j*omega*np.fft.fft(z))/weight
@@ -62,11 +68,17 @@ def test(n, width, ks):
         coef[omega!=0]/=(1j*omega[omega!=0])
         y=np.fft.ifft(coef)
         return y-avg(y)
-    F1,F3,F5=[integrate(kap*rho**l) for l in (1,3,5)]
-    P=-integrate(rho*kap**2)/F3
-    db_over_b=-P*avg(rho**2)-2*b*F1
-    C0=4*integrate(rho**3*kap**2)+2*P*F5
-    xi=prim(-2*b*kap)
+    F1,F3,F5=[integrate(kap*rho**l*u**(l+1)) for l in (1,3,5)]
+    nr=Xtheta[:,1]/speed
+    a=(rho*u)**2
+    P=-integrate(rho*(u*dl(u)**2+kap**2*u**3)-kap*nr*u**3/3)/F3
+    db_over_b=-P*avg(a)-2*b*F1
+    if nonuniform:
+        C0=integrate(rho*u*(2*P*a**2*kap*u
+                     +2*u*(dl(dl(u*a))+(2*kap**2+kap*nr/rho)*u*a)))
+    else:
+        C0=4*integrate(rho**3*kap**2)+2*P*F5
+    xi=prim(-2*b*kap*u)
     C2=avg((xi-avg(xi/rho**2)/avg(1/rho**2))**2/rho**2)/b**5
     c0,c2=b*b*P*C0,b*b*P*C2
     # Independent construction of evolution maps by surface tensor calculus.
@@ -91,13 +103,7 @@ def test(n, width, ks):
     E=avg(F[:,0])-avg(L[:,0])*avg(F[:,1])/avg(L[:,1])
     def lift(R):
         return scale(prim(R[:,0]),p)+scale(prim(R[:,1]),q)
-    def value(r):
-        vec=F-r*K
-        C=avg(vec[:,1])/avg(L[:,1])
-        return r*normal/area[:,None]+lift(vec-C*L)
-    A=value(0)
-    G=value(1)-A
-    # Avoid cancellation with a second evaluation for this difference.
+    A=lift(F-avg(F[:,1])/avg(L[:,1])*L)
     G=normal/area[:,None]-lift(K-avg(K[:,1])/avg(L[:,1])*L)
     Xs=A+H*G
     def tangent(y, k):
@@ -123,35 +129,35 @@ def test(n, width, ks):
             return avg(dv[:,0])-avg(dL[:,0])*avg(base[:,1])/avg(L[:,1])-avg(L[:,0])*dalpha
         dd=delta_scalar(K,dK)
         de=delta_scalar(F,dF)
-        def full(density):
-            vec=F-density*K
-            dvec=dF-density*dK
+        def change_of_shift(vec,dvec):
             C=avg(vec[:,1])/avg(L[:,1])
             dC=(avg(dvec[:,1])-C*avg(dL[:,1]))/avg(L[:,1])
             gam=vec-C*L
             change=lift(dvec-C*dL-dC*L)
             change+=scale(prim(gam[:,0]),dp)+scale(prim(gam[:,1]),dq)
-            change+=density*(dn-scale(dar/area,normal))/area[:,None]
             return change
-        return dd,de-H*dd,full(H),full(1)-full(0)
+        dA=change_of_shift(F,dF)
+        dG=(dn-scale(dar/area,normal))/area[:,None]-change_of_shift(K,dK)
+        return dd,de-H*dd,dA+H*dG,dG
     Dprime,_,_,Gprime=tangent(Xs,0)
-    print(f'n={n} width={width:.3f} tip={tip:.11g} b={b:.10g} P={P:.10g}')
-    print(f'F1={F1:+.4g} F3={F3:+.8g} F5={F5:+.8g} C0={C0:.9g} C2={C2.real:.9g}')
+    print(f'n={n} nonuniform={nonuniform} width={width:.3f} tip={tip:.11g} b={b:.10g} P={P:.10g}')
+    print(f'weighted F1={F1:+.4g} F3={F3:+.8g} F5={F5:+.8g} C0={C0:.9g} C2={C2.real:.9g}')
     print(f'abs D={abs(D):.2e} abs E-HD={abs(E-H*D):.2e} abs Dprime={abs(Dprime):.2e}')
-    ok=F3<0<F5 and P>0 and c0>0 and c2.real>0
+    ok=F3<0<F5 and P>0 and c0>0 and c2.real>0 and abs(D)<1e-10 and abs(E-H*D)<1e-10
     for k in ks:
         _,nu,LG,_=tangent(G,k)
         omega_calc=tangent(LG-Gprime,k)[1]
         target=-c0-c2*k*k
         rel=abs(omega_calc-target)/abs(target)
         print(f'  k={k} |nu|={abs(nu):.2e} surface={omega_calc.real:+.10g} prediction={target.real:+.10g} rel.err={rel:.2g}')
-        ok=ok and rel<2e-5 and abs(nu)<1e-6 and abs(Dprime)<1e-6
+        ok=ok and rel<1e-8 and abs(nu)<1e-8 and abs(Dprime)<1e-8
     return ok
 
 if __name__=='__main__':
     ok=True
-    for n in (2048,4096,8192):
-        ok=test(n,0.036,[0,1,3,12]) and ok
+    for varying in (False, True):
+        for n in (2048,4096,8192):
+            ok=test(n,0.036,[0,1,3,12],varying) and ok
     if not ok:
         print('outside comparison tolerance')
         sys.exit(3)

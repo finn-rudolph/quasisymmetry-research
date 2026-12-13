@@ -6,7 +6,7 @@ def check(tag,expr):
         raise SystemExit(3)
     print(tag,'= 0')
 s,x,y=symbols('s x y',real=True)
-n,m=symbols('n m',integer=True,nonzero=True)
+n=symbols('n',integer=True,nonzero=True)
 I0,P,q,H,h,U,vt,vp,ys,yt,yp,R,S,W=(Function(a)(s) for a in 'I P q H h U vt vp ys yt yp R S W'.split())
 B=Matrix([0,1,q])/H
 J=I0*B-Matrix([0,0,P])
@@ -23,12 +23,11 @@ vt_theta=-diff(U,s)-I*n*vp
 DW=-diff(I0,s)*U-I*n*P*(diff(H,s)*h+H*vt)-diff(S,s)-I*n*R
 check('divergence of prescribed curl',diff(ys_expr,s)+I0*vt_theta+(DW-I*n*q*W)+I*n*yp_expr)
 check('h radial derivative cancels',yp_expr+diff(P*H*h,s)-(I0*vp+q*W+P*(H*vt+diff(H,s)*h)+R))
-check('radial curl constraint derivative', 
-    -I*n*yp_expr-(I0*vt_theta+DW-I*n*q*W)-diff(ys_expr,s))
 A,C,D,E,p=symbols('A C D E p')
 R0=Matrix([[-p*D,A],[p*E-p**2*C,p*D]])
-check('resonance eigenvalue square', (R0*R0)[0,0]-(p*A*E-p**2*(A*C-D**2)))
-u,t,z,eta,q0,dp=symbols('u t z eta q0 dp',nonzero=True)
+for i,residual in enumerate((R0*R0)-(p*A*E-p**2*(A*C-D**2))*Matrix.eye(2)):
+    check('resonance square entry '+str(i),residual)
+u,t,z,eta=symbols('u t z eta',nonzero=True)
 Al=(1+1/(2*t))/z
 Dl=-1/(2*t*z**2)
 Cl=1/(2*t*z**3)

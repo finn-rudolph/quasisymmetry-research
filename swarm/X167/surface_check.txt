@@ -1,0 +1,10 @@
+determinant minus H = 0
+volume derivative = 0
+curl rows including transported tangential residual = 0
+force minus dp and residual = 0
+layer divergence and first integral = 0
+layer force minus dp plus GS times dr/rho^2 = 0
+pure poloidal reference curl = 0
+D_E derivative modulo exact meridian derivative = 0
+C_0 at unit u modulo exact meridian derivative = 0
+limiting polygon moments F1, F3, F5 = 0 -363/64 186945/1024
