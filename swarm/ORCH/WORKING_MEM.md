@@ -32,9 +32,9 @@ on 8e95003, the R21 close. R21's files are frozen.
   system through eight in `swarm/M179/review/through8.json`, two normalization corrections,
   real restrictions. See review for [e8042d77]. X151 notified. Await its global comparison
   before deciding whether S6 §7.4 still needs a local elimination.
-- X151 Astra Persistent on S6 §7.2, real periodic rigidity with spatial closure (12–15, 2 GB, 5 h).
-  At 01:34 claimed exclusion of all moving real algebraic germs through level six on
-  the particular branch. Hold §7.4 pending review. X152 and X153 notified.
+- X151 finished 03:46 on 13 Dec. Astra xhigh referee running on 12–15, 2 GB.
+  Claims smooth real (R6_p) on the particular branch and with degree-four homogeneous
+  modes. Await the referee for the statement, grades and open items. X153 accepted.
 - X152 on S6 §7.3, closed lines with small denominators, q=1,2 first.
   Cores 0–3, 3 GB, 5 h, Astra Persistent. See R22 LANES for launches. Keep each block
   reserved through the automatic independent Astra xhigh review.

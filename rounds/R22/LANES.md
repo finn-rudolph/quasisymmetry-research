@@ -1,4 +1,4 @@
-Last updated 2026-12-13 03:36 by the orchestrator
+Last updated 2026-12-13 03:47 by the orchestrator
 
 # Round 22: lanes
 
@@ -58,6 +58,11 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   Distinguish the full-profile and angular conclusions of [Appendix E](strategy/REVIEW.md#L329).
   [X143](../../knowledge/graph/c34a9df4.md) is a useful check for one prescribed first jet.
 
+- **Low harmonics on moving axes.** After X152's review, use [X151's proposal](../../swarm/X151/result.md)
+  and [X153's polar test](../../swarm/X153/REVIEW.md#next-steps) on the remaining transported
+  coefficients. Check row ranks with the oscillators present. Start at denominator three
+  if it is still open.
+
 ### Conditional pressure work
 
 - **Spatial search.** Before [S6 §8.1](strategy/strategy.tex#L441) uses M178 in bulk,
@@ -89,7 +94,7 @@ this table: the ID in the first column, the State in the last, starting with END
 |---|---|---|---|---|
 | M178 | Spatial closure for periodic curvature and torsion | repository, Opus xhigh, 4-7, 1 GB, cluster | 2026-12-12 22:51, 2 h | ENDED 23:21, 136 turns, 1,833,490 ms, USD 7.19. ACCEPTED controls and ranks 2 and 6 at all X31 roots. Automatic flags can fail. [Astra xhigh referee](../../swarm/M178/REVIEW.md) 6,330,215 tokens. |
 | M179 | Resonances and degree-seven table at fast curvature poles | repository, Opus xhigh, 8-11, 2 GB, cluster | 2026-12-12 22:51, 3 h | ENDED 13 Dec 01:18, 198 turns, 8,830,572 ms, USD 13.27. ACCEPTED through eight with two normalization corrections and real profile restrictions. [Astra xhigh referee](../../swarm/M179/REVIEW.md) 7,567,105 tokens. |
-| X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | RUNNING. [Brief](../../swarm/X151/BRIEF.md) Seek an integral obstruction or a closed moving solution on the particular branch. |
+| X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | ENDED 13 Dec 03:46, 192,152,627 tokens. [CLAIM](../../swarm/X151/result.md) smooth local level-six rigidity on the particular branch, also with quartic modes. Astra xhigh referee running. |
 | X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:34, 5 h | RUNNING. [Brief](../../swarm/X152/BRIEF.md) Try a construction or obstruction at denominators one and two with zero shear. |
 | X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | ENDED 02:34, 81,253,076 tokens. ACCEPTED algebraicity of real analytic germs from four particular rows through level five. [Astra xhigh referee](../../swarm/X153/REVIEW.md) 11,104,301 tokens. |
 | X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | ENDED 03:35, 50,354,296 tokens. [CLAIM](../../swarm/X154/result.md) a circular axis forces actual local rotation in every Hessian rank. Astra xhigh referee running. |
