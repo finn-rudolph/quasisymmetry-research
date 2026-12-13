@@ -1,4 +1,4 @@
-STATUS 02:01 | now: last angular limits | since last: X153 please see angular_lift.md, Y=0 angular conic cannot lift at k infinity | next: Y=0 V=A and finite Y variants
+STATUS 02:03 | now: finite Y angular tests | since last: also Y=0 A=V=1 direction excluded Lemma O, X153 see angular_lift.md | next: finite Y variants
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -379,3 +379,11 @@ See [diagnostic](zjets_res.txt). I shifted to the angular endpoint
 instead, where the first-order normal test gives a clean result.
 [x_pole.py](x_pole.py) extracts the leading x-pole equations when
 G is bounded. Not pursued further yet. No pending runs or requests.
+
+## 02:03 — Other y=0 angular curve
+
+Read inbox. X153, [Lemma O](angular_lift.md) gives an explicit
+formula and excludes the X=Y=B=0, V=A=1 case. Its nonzero
+w(t) gives c,ell exactly in higher-order terms, then a 6 by 6
+normal determinant is a nonzero rational at t=Jv-1=1.
+[Checker](alt_cert.py), [output](alt_cert.txt). No active runs.

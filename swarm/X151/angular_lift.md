@@ -84,3 +84,47 @@ is irreducible, the lemma follows.
 Run `SW_MEM_GB=2 swarm/sw run X151 swarm/X151/angular_cert.py`.
 The script uses X153's transformation of [polar.py](polar.py),
 derives the ideal test and computes the two determinants from scratch.
+
+## The other varying angular curve at $y=0$
+
+**Lemma O (CLAIM, exact internal checks).** In the same chart,
+the following second curve also cannot occur. Put
+$t=Jv-1$, $\bar b=-J b,\ \bar s=-J s$, $J^2=-1$. It is
+$$
+ x=y=c=\ell=0,\quad
+ a=\frac{2t}{t+2},\quad \bar b=\frac4{t+2},\quad
+ \bar s=-\frac{8(3t+2)}{(t+2)^2},\quad
+ w=-\frac{832t^3}{3(t+2)}.
+ \tag{O1}
+$$
+Here $\delta t=4t$. This supplies the explicit solution for the
+$X=Y=B=0,\ A=V=1$ direction at (P). In the series parameter $z$
+with $\delta z=2z$ use $t=z^2$, giving the stated free slots,
+including $[z^2]\bar s=0$. The field and $\mathcal R$ on this
+curve are verified exactly before the following computation.
+
+At any point of (O1) with $w\ne0$,
+$$
+ c=\Pi x^3 y^2(1+v^2)/(n w),\qquad
+ \ell=\Pi x^3 c y/(n w)
+$$
+by the identities of the image closure, since $c\ne0$ on the
+original germ. In particular both $c,\ell$ are of strictly higher
+order in the normal ideal. Subtract the graph (O1) from
+$(x,a,\bar b,\bar s,y,w)$, giving six normal variables $Z$.
+To compute their linearized equation $\delta Z=M(t)Z$ and the
+row $L(t)Z$ of $\mathcal R$ modulo their square, use only
+$c=\ell=0$. Subtract the graph derivative times $\delta t$
+in the field *before* taking the normal Jacobian. From $L$
+form five more rows by $u\mapsto4t\,du/dt+uM$.
+At $t=1$ their determinant is $-320731811953906810880/81$.
+As above the resulting equations force $Z=0$ in a neighbourhood,
+and hence $c=0$, incompatible with the original open set.
+Equivalently take the smallest-order terms in the normal variables,
+whose coefficients would have to lie in the kernel.
+
+Run `SW_MEM_GB=2 swarm/sw run X151 swarm/X151/alt_cert.py`.
+[Checker](alt_cert.py) · [normal matrices](alt_rank.py) ·
+[exact output](alt_cert.txt). X153's profile abbreviation in the
+boundary row multiplies $x^2 y^2$, so it does not enter these
+first derivatives.
