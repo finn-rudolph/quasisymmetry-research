@@ -3,7 +3,7 @@
 set -eu -o pipefail
 export PYTHONOPTIMIZE=0 PYTHONDONTWRITEBYTECODE=1 SW_THREADS=1 SW_MEM_GB=2
 folder=swarm/X162
-for name in terminal cartesian faces ordinary_check four bounded last corner
+for name in terminal cartesian faces ordinary_check four bounded last corner quartic
 do
     printf 'Verifying %s\n' "$name"
     if ! swarm/sw run X162 -u "$folder/$name.py" | cmp - "$folder/$name.txt"
@@ -23,4 +23,4 @@ do
     fi
     printf 'PASS %s identical\n' "$mode"
 done
-printf 'PASS ten exact transcripts\n'
+printf 'PASS eleven exact transcripts\n'

@@ -44,3 +44,38 @@ Using $dF\wedge d\lambda\wedge\alpha=\chi\Omega$ gives **$\chi=2a(l)$** in these
 
 As another sufficient test, if the pressure Hessian vanishes at the core and $d\lambda$ vanishes at one core point, there is rotation. In the only possible exception, $D^2 p=p_\Psi D^2\Psi$ on the core with definite transverse $D^2\Psi$. Thus $p_\Psi=0$ there, so $d\bar\lambda=0$. This would make both coefficients of $(h)_{[1]}$ vanish at that point. In particular this test applies on a constant-pressure core with a critical point of $\lambda$.
 
+
+## A test using two circulations
+
+Here is another formulation with no Boozer angles in the test itself. Failure of rotation of the field and tori is equivalent, under the same hypotheses and the accepted reductions, to **both** of the following.
+
+* In a neighborhood of the axis, the magnetic lines form a smooth circle bundle with the axis one of its fibers.
+* With $\gamma_z$ the field line through $z$, oriented along $B$, put
+$$
+ \Lambda(z)=\frac{\displaystyle\oint_{\gamma_z} J\cdot dX}
+                  {\displaystyle\oint_{\gamma_z} B\cdot dX}.
+$$
+Then $d\Lambda$ is nonzero at some point of the axis.
+
+In fact $d\Lambda$ would be nonzero throughout a smaller tube. The ratio is smooth in any such bundle by integration in a local product. Its denominator is positive since it equals the time integral of $F$.
+
+**Proof.** On failure of rotation, take the definite disk and initial integer interval given by the accepted reductions. In its normalized units set
+$$
+ U+iV=(u_d+i v_d)e^{-inl}.
+$$
+This is a smooth disk coordinate through the entire tube since $2\pi gn=2\pi w$ and $w$ is an integer. At fixed $U,V$, the parameter $l$ follows the field with $dX/dl=S B$. Its first return is after $2\pi g$, since $l$ is itself a circle coordinate on the product. Moreover $\iota_B\Omega=dU\wedge dV$. Thus the field lines are precisely the fibers of this disk projection and close in one longitudinal turn.
+
+Put $\mathcal P=G+nI=FS$ in the notation of [disk §1](disk.md#1-the-equations-in-one-gauge). The circulation of $B$ is $2\pi g\mathcal P$. The magnetic period is $2\pi g\mathcal P\langle1/F\rangle_\theta$, since the angle traverses $w\ne0$ whole turns. In particular both are constant on each torus. Equation (1) there also gives
+$$
+ \frac{d}{d\psi}\oint_{\gamma_z} B\cdot dX
+ =-(p_{\rm phys})_\psi\,\mathrm{period}_B .
+$$
+The ratio $\Lambda$ is the mean of $\lambda$ in $l$. With $h$ constant on the line,
+$$
+ \Lambda=-A p_\Psi\langle1/F\rangle_\theta-A_\Psi-h .
+$$
+The first two terms are smooth functions of $(U^2+V^2)/2$. Hence $d\Lambda=-dh$ on the axis. In any fixed $l$ section the linear form of $h$ is $b(l)u_d-a(l)v_d$, nonzero since $a^2+b^2>0$. Compactness gives the claimed smaller tube. Constant changes of field or length units preserve this test.
+
+Conversely suppose there is rotation and such a bundle. Shrink to a saturated tube of whole magnetic tori. The ratio is constant along $B$ and invariant under $K$, since the rotation preserves both $B$ and its curl and carries fibers to fibers. Where $w_s\ne0$ these two directions span the leaf, so the ratio is constant on the leaf. On open intervals of $w_s=0$ it vanishes by the preceding azimuthal-field argument. Constancy on all remaining tori follows by continuity in a regular band. The opposite-ray argument of [geometry §2](geometry.md#2-crossing-the-core) gives $d\Lambda=0$ on the axis, proving the equivalence.
+
+This criterion does not assert existence of an exception. Its usefulness is that a failure would already be visible in a first variation of two line integrals.

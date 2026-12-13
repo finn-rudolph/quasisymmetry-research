@@ -112,7 +112,7 @@ Thus $\mathcal H=1-\mathrm{pp}\,q/2+(2j_2 I_2-\mathrm{pp}\,\mu_2-\mathrm{pp2})q^
 $$
  (2j_2 I_4+4j_4 I_2-\mathrm{pp}\,\mu_4-\mathrm{pp2}\,\mu_2-\mathrm{pp4})/6.
 $$
-For the particular radial covariant invert $R$ on centered degrees one through four by the polynomials $-R$, $-R/4$, $-(10R+R^3)/9$, $-(20R+R^3)/64$ respectively. This follows by substitution of $im$ on the allowed modes. Multiply by $1/\omega$ to the necessary order. The code checks the full equation (1) before averaging, including the derivatives of $G,I$, and verifies the mean. The $\mathrm{pp4}$ term cancels. The degree-six coefficient of $I$ survives the angular pairing.
+For the particular radial covariant invert $R$ on centered degrees one through four by the polynomials $-R$, $-R/4$, $-(10R+R^3)/9$, $-(20R+R^3)/64$ respectively. This follows by substitution of $im$ on the allowed modes. Multiply by $1/\omega$ to the necessary order. The code checks the full equation (1) before averaging, including the derivatives of $G,I$, and verifies the mean. The $\mathrm{pp4}$ term cancels. The degree-six coefficient of $I$ survives the angular pairing with coefficients $-4n,-2,0,-1$ in $Q_5,C_{52},C_{53},C_{54}$.
 
 For the longitudinal equation use $W\cdot W-\omega W\cdot RX$ and for the determinant use $W$ in the last slot. The normal displacement and the integral for the binormal part use these exact residuals. The free function is solved by (4) using $E,E_\theta$. Only then does [level6.py](level6.py) import [Q5's Cartesian exporter](../../rounds/R22/strategy/review/rows.py), which uses $X_l$ in the last slot, the Cartesian covector components and their curl. It checks the derivations on the free generators and every polynomial identity before any reduction by earlier rows. Two separate settings are tested.
 
@@ -124,6 +124,12 @@ for mode in variable plateau
 do
     SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X162 -u swarm/X162/level6.py "$mode" || exit 3
 done
+~~~
+
+There is a further check of the exact version of [X151 Proposition R](../X151/quartic.md#L3) used here. It allows the two quartic pairs with arbitrary transform derivatives and the lower differences zero. I use the particular result above plus the increments in the table, then in [quartic.py](quartic.py) repeat the calculation using [X87's exporter](../X87/boozer.py#L108) as in [X151](../X151/jet.py#L5). There I insert the quartic before the fifth shape solve. Only $[S\beta]_4$ changes among sources needed for the ten rows, by the entire quartic, since $S_0=1$. The derivations and [all ten free-jet identities](quartic.txt) agree. This also checks the interface with the particular branch by setting the quartic amplitudes to zero.
+
+~~~sh
+SW_THREADS=1 SW_MEM_GB=2 swarm/sw run X162 -u swarm/X162/quartic.py
 ~~~
 
 ## 4. Which result applies

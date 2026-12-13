@@ -42,7 +42,9 @@ def check():
                 continue
             contents = target.read_text()
             if re.fullmatch(r"L\d+",mark):
-                ok = 1 <= int(mark[1:]) <= len(contents.splitlines())
+                i=int(mark[1:])-1
+                lines=contents.splitlines()
+                ok=0 <= i < len(lines) and lines[i].strip()
             else:
                 ok = mark in {slug(h) for h in re.findall(r"^#{1,6} (.+)",contents,re.M)}
             if not ok:

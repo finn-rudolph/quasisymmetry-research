@@ -1,0 +1,12 @@
+Variable-transform equations plus quartic increments 10
+Q2 terms 46 residual 0
+C32 terms 384 residual 0
+Q3 terms 1232 residual 0
+C42 terms 7118 residual 0
+C43 terms 3396 residual 0
+Q4 terms 15791 residual 0
+C52 terms 73432 residual 0
+C53 terms 41317 residual 0
+C54 terms 29984 residual 0
+Q5 terms 133239 residual 0
+PASS. X87/X151 all ten rows with both quartic modes and transform jets.

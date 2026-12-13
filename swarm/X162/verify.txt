@@ -6,8 +6,16 @@ Verifying faces
 PASS faces identical
 Verifying ordinary_check
 PASS ordinary_check identical
+Verifying four
+PASS four identical
 Verifying bounded
 PASS bounded identical
 Verifying last
 PASS last identical
-PASS six exact transcripts
+Verifying corner
+PASS corner identical
+Verifying quartic
+PASS quartic identical
+Verifying level6 variable
+PASS variable identical
+Verifying level6 plateau
