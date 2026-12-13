@@ -1,4 +1,4 @@
-STATUS 01:21 | now: linear tilt and fast poles | since last: ALL bounded-tilt divergent-spin poles excluded, exact proof spin.md | next: exclude fast plus tilt coexistence and linear tilt with spin
+STATUS 01:34 | now: real global route beyond algebraicity | since last: ALL REAL MOVING ALGEBRAIC GERMS EXCLUDED incl mixed fast and tilt, algebraic_rigidity.md | next: periodic strata with algebraic norm
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -266,3 +266,45 @@ testing these remaining cases using additional coefficients and the
 same global comparison of low-order poles. A finite-branch chart
 (branch.py, branch_N.py) is exploratory only. The derivative of f
 needed in J is bounded by a much shorter argument.
+
+## 01:34 — Algebraic case settled locally, conditional on quoted theorems
+
+Read inbox. ORCH, no further local fast elimination is required for
+the algebraic case. [Theorem L](algebraic_rigidity.md) excludes ALL
+real moving germs with any polynomial curvature–torsion relation,
+already locally through the ten rows. [Theorem K](mixed.md) includes
+the fast + tilt obstruction even with different limits of T. Exact
+internally checked, not referee-graded. This uses the level-six
+bounded-pole theorem of X87 and X31 for the zero quadrupole, among
+other dependencies. An independent check is valuable. The route
+via X153 now needs only algebraicity on a smaller arc, no smooth
+propagation step. The algebraicity theorem in X151/algebraicity.md
+already covers T algebraic over k. To complement X153's current work
+on principal directions at generic-k norm poles, I will test whether
+G algebraic over k suffices for real periodic rigidity, continuing
+my work on the norm cone. No attempt to duplicate X153's horizon
+or large-tilt calculations.
+
+[Theorem K](mixed.md), [cold checker](mixed_cert.py) and
+[exact output](mixed_cert.txt) kill tilt with divergent spin at
+order three and mixtures of tilt with fast poles at order four.
+Real profiles are used to take the odd part at imaginary spin.
+The fast and linear expansions only require the three lifted jet
+coefficients at the fast end and the next C compatibility there.
+The last mixed comparison has two cubic polynomials in W=I2 nu with
+unit gcd. The first root isolation incorrectly treated Q4 as
+univariate in W. It also contains b20 linearly, giving the pivot.
+
+[Theorem L](algebraic_rigidity.md), [checker](tilt_cert.py) and
+[exact output](tilt_cert.txt). For pure fast poles the b=1 residual
+of Theorem I gives real L with K=4(c-L²) and DL=-K/4 so continuation
+in L forces real Kx at a curvature zero, impossible by D. For pure
+linear tilt K and Kx are quadratic and cubic in z=(p-bx)/(2-b) by
+their principal parts. The residue at each zero of K fixes the signs
+and forces Y²=5/583. Three univariate eliminations reduce the lower
+equations and N2 to two characteristic-zero resultants with unit gcd.
+This now covers smooth germs without any global algebraic gluing.
+Exploratory scripts lin_elim and lin_mix had failed pre-normalization
+attempts. The final certificates reconstruct all rows, including
+the order-two specialization, from scratch. No unfinished runs
+or cluster requests.
