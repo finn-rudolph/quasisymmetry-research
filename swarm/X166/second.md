@@ -99,3 +99,26 @@ SW_THREADS=1 swarm/sw run X166 -u swarm/X166/precession_audit.py precession_rest
 | QH0 with caps | .2568 | .6076 | 1.106 | 1.117 |
 
 The estimate and direct squared-angle integral selected the same winner among the eight proposals here, reversal alone. Both fields favored capped reversal for the **absolute** angle. The distinction matters even for the angle proxy. The free QA0 step increased the absolute angle over joint. Also, the estimate itself was only .538 of the true four-surface squared angle on QA0 and .746 on QH0 for the free reversal steps, versus .983 and .929 with caps. The largest single-surface relative error in the estimate increased to 58.4% in the extended comparison. Optimizing a leading term can make previously small omissions important. The predicted caps did not strictly hold on the QH0 test radii.
+
+### After restoring the three constraints
+
+**Numerical CLAIM.** [Base](precession_restore.json), [fine](precession_restore_fine.json), [audit](precession_restore_summary.txt). These are the same 16 restored fields as the eight proposals per family in [the launch test](transfer.md). Use four withheld tori per field for the table, always dividing by the corresponding restored joint step. The last column is radial drift RMS in the entire 9–91% band.
+
+| Field and proposal | $\mathcal G_2$ | $\mathcal G_1$ | $E$ | Middle radial RMS | Wider radial RMS |
+|---|---:|---:|---:|---:|---:|
+| QA0 reversal | .147 | 1.153 | 3.138 | 2.814 | 2.880 |
+| QA0 capped reversal | .384 | .671 | 1.097 | 1.094 | 1.099 |
+| QA0 tip | .774 | .878 | 2.147 | 1.409 | 1.590 |
+| QA0 capped tip | .749 | .829 | 1.100 | 1.065 | 1.087 |
+| QA0 capped range | .811 | .868 | 1.098 | 1.029 | 1.052 |
+| QH0 reversal | .093 | .805 | 2.016 | 2.333 | 2.101 |
+| QH0 capped reversal | .287 | .592 | 1.094 | 1.069 | 1.024 |
+| QH0 tip | .881 | .915 | 1.360 | 1.550 | 1.613 |
+| QH0 capped tip | .914 | .922 | 1.105 | 1.108 | 1.202 |
+| QH0 capped range | .871 | .910 | 1.109 | .996 | 1.014 |
+
+The two-term, response and joint steps are also in the [audit](precession_restore_summary.txt). As before, the reversal estimate and actual squared angle picked the free reversal step and the absolute angle picked the capped version in both families. The estimate ordered all 28 pairs correctly per family for $\mathcal G_2$, despite having a ratio to the true value of only .539 and .540 at the free minima. **Ordering and forecasting the actual value are different tests.** Neither winner was the choice favored by the 32-bounce measurements.
+
+Across the ten fields matched to the uncorrected calculations, the most sensitive four-ring squared angle was free reversal in QH0. It declined from $1.3643\,10^{-5}$ to $7.4552\,10^{-6}$ on restoring the equalities, a decrease of about 45%. Equivalently the uncorrected value was 83% above the corrected one. Maximum relative differences of uncorrected over corrected four-ring $E$ and middle radial RMS were 1.70% and 7.73% respectively. The correction is small in the source-step norm and can matter greatly near a cancellation.
+
+On all 16 corrected proposals the maximum errors in the three restored parameters from recomputing the fields were below $8.1\,10^{-13}$ in axis position and $10^{-11}$ in each transform. Four-surface aggregates on refinement changed by at most .058% for $\mathcal G_2$, .55% for $\mathcal G_1$, $5\,10^{-9}$ relatively for the middle drift and $2\,10^{-10}$ for $E$. The wider radial RMS from the graded panels was less accurate, up to .82% relative change and up to .157% relative discrepancy per surface on the fine grid against global quadrature. Give little weight to small margins in that last column.

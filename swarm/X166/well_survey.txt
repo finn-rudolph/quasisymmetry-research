@@ -1,0 +1,60 @@
+HSX wout_hsx.nc sha256 741daa269a9ff79318a0a2d4589fee56b3be99fb3c3dac6c3e5d23c9ad0716f5
+HSX s=0.19841 simple [0.0, 0.0] chi 0.15694 failure failure fine count 5.808451964072432e-05 bounds 3.059241621515991e-05 9.696056433970608e-05 margin 0.0088370531777177 seconds 0.14701
+HSX s=0.50000 simple [0.0, 0.0] chi 0.165566 unknown unknown fine count 0.0 bounds 0.0 2.619670558458023e-06 margin 0.016449431123541188 seconds 0.14713
+HSX s=0.80159 failure [0.0, 0.0009765625] chi 0.210106 failure failure fine count 0.0002374037560292207 bounds 0.00011939676222608641 0.00042857397974453086 margin 0.017849733906629094 seconds 0.10814
+HSX s=0.10317 failure [0.0078125, 0.00830078125] chi 0.186646 failure failure fine count 0.004307357200519712 bounds 0.0036402873013717525 0.0050389023026362455 margin 0.003787159402337213 seconds 0.11514
+HSX s=0.35714 simple [0.0, 0.0] chi 0.154323 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.013904753161667009 seconds 0.1136
+HSX s=0.64286 simple [0.0, 0.0] chi 0.183275 failure failure fine count 2.5553003216611013e-05 bounds 5.286539775460184e-06 6.730906390102251e-05 margin 0.01758373931288241 seconds 0.1134
+HSX s=0.94444 failure [0.00390625, 0.0029296875] chi 0.242084 failure failure fine count 0.001409220102179395 bounds 0.0009113411770538964 0.002051195534204838 margin 0.01654277396914181 seconds 0.11718
+LPQA boozmn_128_surfs_precise_QA_sims_booz_25.nc sha256 b7a248c4ef698f1181fcdf80f6330686f2d7c2b04a9933c9c2401a60f78a16f0
+LPQA s=0.20079 simple [0.0, 0.0] chi 0.003243 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.014103056769796205 seconds 0.0868
+LPQA s=0.50000 simple [0.0, 0.0] chi 0.001296 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.022343977625415522 seconds 0.08583
+LPQA s=0.79921 simple [0.0, 0.0] chi 0.004309 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.02817736127556519 seconds 0.08078
+LPQA s=0.09843 simple [0.0, 0.0] chi 0.006797 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.00983142338543633 seconds 0.08467
+LPQA s=0.35039 simple [0.0, 0.0] chi 0.000686 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.018704831661188814 seconds 0.08466
+LPQA s=0.64961 simple [0.0, 0.0] chi 0.002815 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.025433038547135516 seconds 0.08414
+LPQA s=0.94882 simple [0.0, 0.0] chi 0.0059 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.03066878635150934 seconds 0.08392
+LS54 wout_LandremanSengupta2019_section5.4_B2_A80_reference.nc sha256 1fad32ab1b06614de877b4fa7d22c014c8ddf73d5d79a49c690f9b3cf489e7b3
+LS54 s=0.20968 simple [0.0, 0.0] chi 0.027205 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.005116303126355235 seconds 0.16494
+LS54 s=0.50000 simple [0.0, 0.0] chi 0.017886 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.008062346923345861 seconds 0.2547
+LS54 s=0.79032 simple [0.0, 0.0] chi 0.014398 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.010208220719238905 seconds 0.20346
+LS54 s=0.11290 simple [0.0, 0.0] chi 0.036869 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.003677607686887396 seconds 0.16569
+LS54 s=0.33871 simple [0.0, 0.0] chi 0.021557 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.006582615008763846 seconds 0.16433
+LS54 s=0.66129 simple [0.0, 0.0] chi 0.015662 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.009314134793158298 seconds 0.20367
+LS54 s=0.95161 simple [0.0, 0.0] chi 0.013194 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.011229371311441045 seconds 0.20449
+LSP53 boozmn_LandremanSenguptaPlunk_section5p3.nc sha256 0574a8022913197e08fff6995d9adfdc0c076cb07e4cc6ae50ea498fc96b6f93
+LSP53 s=0.05000 failure [1.0, 1.0] chi 1.871566 failure failure fine count 2.593781178813801 bounds 2.5127521406557833 2.675268024428958 margin -0.0047300595074247455 seconds 0.26253
+LSP53 s=0.47000 failure [0.541015625, 0.553466796875] chi 0.860894 failure failure fine count 0.6173857183532876 bounds 0.5898697286908595 0.645538798422318 margin -0.006796324049420248 seconds 0.21342
+LSP53 s=0.95000 failure [0.662109375, 0.681396484375] chi 1.378526 failure failure fine count 1.0947618463620872 bounds 1.0451927343174585 1.1449481190454163 margin -0.04360468131221982 seconds 0.1482
+NCSX boozmn_li383_1.4m_manySurfs.nc sha256 2082c5fb837e294c3781dce8f7ed000e294b486cf3eb1ef4fe15ed72e6914775
+NCSX s=0.17708 failure [0.02734375, 0.030029296875] chi 0.285232 failure failure fine count 0.018629664534709312 bounds 0.01713661422628506 0.020195237443007014 margin 0.019198063071115205 seconds 0.30886
+NCSX s=0.48958 failure [0.0830078125, 0.0859375] chi 0.473496 failure failure fine count 0.07022434867302645 bounds 0.06485220700273113 0.07583640617174463 margin 0.02931536592004449 seconds 0.26949
+NCSX s=0.80208 failure [0.18359375, 0.185302734375] chi 0.672136 failure failure fine count 0.14668063971040207 bounds 0.13503508893538332 0.158830120284398 margin 0.03326142361273797 seconds 0.29416
+NCSX s=0.09375 failure [0.01953125, 0.020751953125] chi 0.240398 failure failure fine count 0.012521560595480525 bounds 0.01151399319176601 0.013575817349899908 margin 0.014048665476000711 seconds 0.30413
+NCSX s=0.38542 failure [0.064453125, 0.06396484375] chi 0.410815 failure failure fine count 0.04509063198774114 bounds 0.0413073259662305 0.04901800423165916 margin 0.027446640296728216 seconds 0.26628
+NCSX s=0.69792 failure [0.1220703125, 0.126220703125] chi 0.597995 failure failure fine count 0.11011324064840833 bounds 0.10150521221901368 0.11906656160643454 margin 0.0316755928929042 seconds 0.2387
+NCSX s=0.98958 failure [0.34765625, 0.354248046875] chi 0.884662 failure failure fine count 0.3607472926957395 bounds 0.3331211768581644 0.3895244218481165 margin 0.0361128088818752 seconds 0.16158
+QAasym boozmn_50_surfs_QA_asym_sims_booz_20.nc sha256 e458e74a12f97cc6029d66e1dfcaf682ff3a2d9eb6777bbfa349b6e0d71ab113
+QAasym s=0.19388 failure [0.4697265625, 0.473876953125] chi 0.775819 failure failure fine count 0.5790445752184665 bounds 0.5585126360215354 0.5999532881796089 margin 0.004547669458323502 seconds 0.06341
+QAasym s=0.50000 failure [0.1181640625, 0.125244140625] chi 0.441701 failure failure fine count 0.13332787742641117 bounds 0.12726804431417824 0.13956119993115979 margin 0.005894755520069203 seconds 0.06792
+QAasym s=0.80612 failure [0.181640625, 0.18505859375] chi 0.591583 failure failure fine count 0.12990084711011135 bounds 0.12199269563701262 0.1381460974589016 margin 0.0032872222952457747 seconds 0.07053
+QAasym s=0.09184 failure [0.96875, 0.977783203125] chi 1.593025 failure failure fine count 1.8588584900641827 bounds 1.7996059350269014 1.9187356074486661 margin 0.0009564385138252691 seconds 0.0684
+QAasym s=0.35714 failure [0.162109375, 0.162841796875] chi 0.450734 failure failure fine count 0.19742096738629628 bounds 0.18978747462192352 0.20522618764686035 margin 0.00656551497930556 seconds 0.0626
+QAasym s=0.64286 failure [0.138671875, 0.142822265625] chi 0.497776 failure failure fine count 0.11939650363956446 bounds 0.11301859494314738 0.12600444584894657 margin 0.004861945918351526 seconds 0.06147
+QAasym s=0.94898 failure [0.2373046875, 0.2431640625] chi 0.703547 failure failure fine count 0.15821562034711562 bounds 0.1477403293078974 0.1690758881219959 margin 0.001523487935870025 seconds 0.062
+QHb5 wout_20220102-01-053-003_QH_nfp4_aspect6p5_beta0p05_iteratedWithSfincs_reference.nc sha256 2a8f7a74794e9c9bff4d0e17987d417d54ca2a835ef22da003e7b0a895d875e4
+QHb5 s=0.19750 simple [0.0, 0.0] chi 0.015435 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.1217238526213977 seconds 0.09167
+QHb5 s=0.50250 simple [0.0, 0.0] chi 0.006634 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.20370589767085212 seconds 0.09703
+QHb5 s=0.80250 simple [0.0, 0.0] chi 0.008782 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.2554902372705805 seconds 0.09379
+QHb5 s=0.10250 simple [0.0, 0.0] chi 0.021549 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.0859539487224435 seconds 0.09694
+QHb5 s=0.34750 simple [0.0, 0.0] chi 0.009903 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.16449751149222686 seconds 0.09462
+QHb5 s=0.65250 simple [0.0, 0.0] chi 0.00716 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.24058998198878617 seconds 0.09456
+QHb5 s=0.94750 simple [0.0, 0.0] chi 0.008498 simple simple fine count 0.0 bounds 0.0 0.0 margin 0.25785479354593466 seconds 0.09368
+cases 45 median combined seconds 0.11339533905265853
+(512, 256) Counter({('simple', 'simple'): 22, ('failure', 'failure'): 20, ('simple', 'failure'): 2, ('simple', 'unknown'): 1})
+with cut penalty 3
+(1024, 512) Counter({('simple', 'simple'): 22, ('failure', 'failure'): 20, ('simple', 'failure'): 2, ('simple', 'unknown'): 1})
+with cut penalty 3
+max change in count 0.0007457954974278147
+max change relative to fine for positive counts 0.04485002921016423
+DONE

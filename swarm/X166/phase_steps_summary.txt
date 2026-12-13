@@ -1,0 +1,24 @@
+case QA0
+phase_steps advance range [-0.05906471358432992, 0.29574193583287745] joint {'kick': 0.0019977477791065, 'advance': 0.0006894178676239826, 'continuum': 0.0006843910496603706}
+phase_steps_fine advance range [-0.05918502723924869, 0.2957651973859924] joint {'kick': 0.0019977477790934155, 'advance': 0.00068941787003735, 'continuum': 0.0006843910517776722}
+kick length relative to budget 1.0000000000000002 dense relative check 3.0373765724789337e-09 max linear error 2.371692252312041e-19 normalized solver gap 5.372493431362499e-08
+kick predicted E and D over joint 1.0741937552845604 0.989220791540282
+phase_steps kick relative changes in source step, field step, training score 1.3649691915544187e-11 2.579930066494435e-12 6.84630130365349e-12
+restoration kick field step relative change 0.0001321292296056974 norm difference 0.0 absolute errors [0.00000000e+00 6.08013639e-13 5.53779245e-13]
+advance length relative to budget 1.0 dense relative check 1.733662213787568e-09 max linear error 9.486769009248164e-20 normalized solver gap 2.85950938672781e-08
+advance predicted E and D over joint 2.1286885773741653 1.398080327804906
+phase_steps advance relative changes in source step, field step, training score 1.2434952792422973e-08 3.894108989717557e-09 7.987587480329239e-09
+restoration advance field step relative change 0.00017043128616717413 norm difference 0.0 absolute errors [9.08162434e-14 2.82163182e-13 2.42972309e-13]
+case QH0
+phase_steps advance range [-0.04278541774300402, 0.012795932525828444] joint {'kick': 0.002457046954539502, 'advance': 0.0017811817810663875, 'continuum': 0.001765041296001671}
+phase_steps_fine advance range [-0.04278898097311121, 0.01281510757921167] joint {'kick': 0.0024570469545390594, 'advance': 0.001781181781066479, 'continuum': 0.0017650412960022645}
+kick length relative to budget 1.0 dense relative check 6.966982546430245e-11 max linear error 2.3852447794681098e-18 normalized solver gap 1.7737557395081148e-08
+kick predicted E and D over joint 1.1153383924601918 0.9625273494514399
+phase_steps kick relative changes in source step, field step, training score 2.8753690697195483e-13 6.498344599875333e-13 3.419486915845482e-14
+restoration kick field step relative change 0.0034053537642820216 norm difference 0.0 absolute errors [3.81694676e-13 2.15405471e-12 1.75770509e-12]
+advance length relative to budget 1.0 dense relative check 1.6773371580569574e-10 max linear error 8.673617379884035e-19 normalized solver gap 2.1665555957603252e-08
+advance predicted E and D over joint 1.334155289733501 1.525195479081075
+phase_steps advance relative changes in source step, field step, training score 2.100158229879844e-13 6.653458054732158e-13 1.0824674490095276e-13
+restoration advance field step relative change 0.001260176994406972 norm difference 2.220446049250313e-16 absolute errors [1.83186799e-13 1.04958264e-11 1.00579545e-11]
+overall restoration, max rel change 0.0034053537642820216 max absolute errors [3.81694676e-13 1.04958264e-11 1.00579545e-11]
+DONE

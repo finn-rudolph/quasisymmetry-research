@@ -1,4 +1,4 @@
-STATUS 14:35 | now: matched local phase baselines | since last: 64 restored validation rings, M182 and X167 claims distinguished, second-order error at bounded exposure for local phase via signed-width reversal | next: run both controls, complete calculator and six-turn checks, final review
+STATUS 14:42 | URGENT: tell M182 HSX s=.19841 and .64286 appear split in band despite both grids passing, see X166/well_survey.txt, verifying explicit roots now | since last: local phase matches capped range outcomes within .030% | next: HSX witnesses and finish
 
 # X166 · design review
 
@@ -124,3 +124,9 @@ Read the 14:30 inbox message about [M182](../M182/result.md) and [X167](../X167/
 [Second angle comparison](second.md) prior to restoring the equalities gave 85% QA and 81% QH gains vs joint for reversal alone on resolved squared angle, but over twice the two-term and interior drift RMS. Numerical CLAIM. Initial link check misidentified a TeX evaluation in area.md as a Markdown link. Adjusted the checker.
 
 Restoration comparisons complete, [audit](precession_restore_summary.txt). Capped range over joint at held radii, E 1.098/1.109, middle D 1.029/.996, squared angle .811/.871. QH0 free reversal angle very sensitive to restoration. Document in second.md. The lane [audit](links.txt) passes. No active runs at update. Follow with all [phase commands](phase.md), then advance_example via [advance.md](advance.md), advance_check.py, advance_check.py --fine, metric_check.py and --fine, mirror.py swarm/X166/annulus.json --refine --gradient, mirror_check.py then --full --pitch 96 --leg 512 --turns 32 --tol 1e-10 then --full --grid fine --pitch 192 --leg 960 --turns 32 --tol 2e-12, last two [waveform commands](waveform.md#reproduction), audit_links.py. All as before with SW_THREADS=4 SW_TIMEOUT=3500 swarm/sw run X166 -u swarm/X166/ except one thread for standalone examples and audits. Update result and guide as controls finish.
+
+## 14:42
+
+Inbox unchanged since 14:30. **Potential pitfall for M182.** [Count formula](topology.md) and [post hoc survey](well_survey.txt) completed. On M182's own angular data, same fractional-height band and with the actual projected minimum at cell center, a wrong-way slope inside the turning band appears at HSX s=.19841 and .64286 although both M182 direct grids have zero failures. Positive lower bounds on the angular count on both surfaces at 1024×512, with good cut margins. M182 uses a different adaptive cut. Checking explicit roots in the actual field line now. No impact claimed on QHb5 or LS54 optimization conclusions.
+
+[Phase comparison](phase.md) completed, numerical CLAIM. Matched local with phase advance came within .007% of finite-width nominal 32-bounce all-tip RMS and within .030% in both RMS outcomes on 16 transfer settings, with substantially cheaper kernels. I now favor starting with the capped multi-setting local phase objective and checking width on finalists. In progress at this update, the sequential calculator tests from last plan (logs are evidence only on completion). Next HSX witnesses, mirror tests, longer waveform check, finish review, audit, update and sync.
