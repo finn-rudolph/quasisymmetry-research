@@ -365,13 +365,15 @@ extend to meromorphic functions on a strip $\lvert\operatorname{Im}\chi\rvert<s$
 there. Then such a pair does not exist.
 
 **Corollary (rational profiles).** Let $B$ be in the class and not $a\nabla\phi$. Then no filling has two angular-QS
-levels on each of which $\lvert B\rvert^2$ is a rational function of $e^{i\eta}$, $\eta=M\vartheta_B-N\varphi_B$. In
+levels (nested as in Theorem B) on each of which $\lvert B\rvert^2$ is a rational function of $e^{i\eta}$,
+$\eta=M\vartheta_B-N\varphi_B$. In
 particular there are no two QS levels on which $\lvert B\rvert$ (or $\lvert B\rvert^2$, or $\lvert B\rvert^{-2}$) is
 a trigonometric polynomial of the symmetry angle. (Proof: pairs with an R-type torus or with $M=0$: Theorems B, B′.
 Otherwise $\hat\beta_j$ is rational in $e^{i\omega\chi}$, hence meromorphic on $\mathbb C$; if one has a pole, B‴; if
 none has, both are Laurent polynomials in $e^{i\omega\chi}$, B″.)
 
-**Proof of Theorem B‴.** Suppose the pair exists and $f$ has a pole $\chi_*$ (not real).
+**Proof of Theorem B‴.** Suppose the pair exists. If only $h$ had a pole, Step 1 below, applied to that pole with
+the roles of the tori exchanged, would produce a pole of $f$. So $f$ has a pole $\chi_*$ (not real).
 
 *Step 0: four lines at every regular value.* Call $u_0$ a common regular value if it is a regular value of
 $u\rvert_{C_1}$ and of $u\rvert_{C_2}$. Let $u_0$ be one, and $x$ a point of a line $\sigma_0$ of $S_1$ with
@@ -412,8 +414,9 @@ $\lambda_1^+\Phi_+(\chi+k_1^+)+\lambda_1^-\Phi_-(\chi+k_1^-)=0$ with
 $\Phi_+(\xi)=f(\xi)+\frac{\lambda_2^s}{\lambda_1^+}h(\xi+e_+)$, $\Phi_-(\xi)=f(\xi)+\frac{\lambda_2^{-s}}{\lambda_1^-}h(\xi+e_-)$,
 functions of one variable with constant coefficients. Then $\Phi_-(\xi)=\mu\,\Phi_+(\xi+\Delta_1(u))$ with the constant
 $\mu=-\lambda_1^+/\lambda_1^->0$, for all $u\in J$; so $\Phi_+$ has an interval of periods and is constant. Hence
-$h(\xi+e_+)=c_+(f(\xi)-\varphi_+)$ and $h(\xi+e_-)=c_-(f(\xi)-\varphi_-)$ with $c_\pm$ the constant ratios of Step 2
-up to sign, of equal sign. Comparing, $f(\eta-e_+)=\frac{c_-}{c_+}f(\eta-e_-)+\text{const}$ with $c_-/c_+>0$; a
+$h(\xi+e_+)=c_+(f(\xi)-\varphi_+)$ and $h(\xi+e_-)=c_-(f(\xi)-\varphi_-)$ with the constants
+$c_+=-\lambda_1^+/\lambda_2^s$, $c_-=-\lambda_1^-/\lambda_2^{-s}$ of Step 2, which have the same sign (both positive
+for $s=+$, both negative for $s=-$, by Step 3). Comparing, $f(\eta-e_+)=\frac{c_-}{c_+}f(\eta-e_-)+\text{const}$ with $c_-/c_+>0$; a
 nonconstant periodic function allows this only for $c_-=c_+$. By the formulas of Step 3 this is $X_+=X_-=:R_0\delta$,
 $R_0>1$, and then $\mu=1$:
 $$h(\xi+e)=\epsilon R_0\,f(\xi)+\text{const},\qquad \epsilon=+1\ (s=+),\ \ \epsilon=-1\ (s=-).$$
@@ -459,9 +462,10 @@ anything else here). The algebra of Steps 3, 5, 6, 7, 8 is checked exactly with 
 `checks/pole_check.py` → `pole_check.txt`, six parts, PASS. Steps 0–2, 4 and 9 are by hand. **Scope.** Exact, global,
 any $(F,g)$, versions (I) and (C); both profiles must be meromorphic near the real axis with at least one pole.
 **Remark.** Steps 5–8 single out one local structure: $a=\bar A(\chi+u)+\bar A(\chi-u)$ with
-$\bar A'^2=-2\bar A^3+2c_2\bar A$ (a lemniscatic $\wp$-function), i.e. $\chi\pm u$ are sphero-conical (Liouville)
-coordinates of the sphere of directions. The Liouville equation alone allows it; it is the turning points of the
-base curve that exclude it. I did not check whether $A,c$ can be completed for that $a$; the proof does not need it.
+$\bar A'^2=-2\bar A^3+2c_2\bar A$ (a lemniscatic $\wp$-function; hand computation from Step 8), so the round
+metric has Liouville form $(\bar A(\xi)+\bar A(\eta))(d\xi^2+d\eta^2)/2$ in $\xi,\eta=\chi\pm u$ (I believe these are
+sphero-conical coordinates of the sphere of directions; not verified). The Liouville equation alone allows it; it is
+the turning points of the base curve that exclude it. I did not check whether $A,c$ can be completed for that $a$; the proof does not need it.
 
 **Where this route stops.** Two T-type tori with $M_1M_2\ne0$ whose profiles have infinitely many harmonics and are not
 both meromorphic with a pole: entire profiles that are not trigonometric polynomials (for instance
@@ -476,8 +480,10 @@ $$a=\frac{\hat\beta_1(\chi+k_1^+)}{2\delta(\delta-x_2)}+\frac{\hat\beta_1(\chi+k
 two), which must solve $\Delta\log a=-2a$ together with (3.3). The mean over $\chi$ of (3.2) adds one alternative:
 since $\sum\lambda_i=0$ and $\lambda_1^++\lambda_1^-$ vanishes exactly when the two pairs of labels have the same
 midpoint, either the two profiles $\hat\beta_1,\hat\beta_2$ have the same mean, or
-$\beta_1^++\beta_1^-=\beta_2^++\beta_2^-$ for all $u\in J$. For one-harmonic profiles (3.2) is then one complex
-equation per $u$ and is not contradictory by itself. This case is **not decided**.
+$\beta_1^++\beta_1^-=\beta_2^++\beta_2^-$ for all $u\in J$. (3.2) alone is never contradictory: the concentric
+configuration with affinely related profiles of B‴, Step 4, solves it for every profile. It has to be combined with
+the Liouville equation, and for transcendental profiles I have no substitute for the degree count of Lemma B2 or the
+pole expansion of B‴. This case is **not decided**.
 
 ## 4. The rapid-spin seed (X144 chart): first-order reduction
 
