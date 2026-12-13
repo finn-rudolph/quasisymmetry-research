@@ -53,11 +53,12 @@ on 8e95003, the R21 close. R21's files are frozen.
   A=0 tori including flat transitions, and one rotational leaf with rotational strength
   suffices under angular QS throughout. X154 and X155 together reduce Q1 to proving
   circularity in every rank. Referee's extra A=0 criterion is a separate CLAIM.
-- X156 running on S6 §7.6, nonzero quartic with zero Hessian. Cores 8–11, 2 GB,
-  5 h Astra Persistent. Brief pilot proposes a second moment. Verify with the research result.
+- X156 ended 04:21, referee on 8–11, 2 GB. CLAIM circularity in the entire
+  zero-Hessian case, including the companion moment with arbitrary means.
 - X157 running on rank-one axes, including flat residual minima. Cores 12–15, 2 GB, 5 h Astra Persistent.
 - X158 running on denominator three and degree-three activation in coordination
-  with X152. Cores 4–7, 2 GB, 5 h Astra Persistent.
+  with X152. Cores 4–7, 2 GB, 5 h Astra Persistent. Both now have candidate
+  cubic obstructions using different tests. Inboxes updated at 04:22.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
