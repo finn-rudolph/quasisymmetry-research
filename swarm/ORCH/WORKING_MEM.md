@@ -60,7 +60,7 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X158 running on denominator three and degree-three activation in coordination
   with X152. Cores 4–7, 2 GB, 5 h Astra Persistent. Both now have candidate
   cubic obstructions using different tests. Inboxes updated at 04:22.
-- X159 brief writer on first quadratic activation. Cores 8–11, 2 GB, 5 h Astra Persistent.
+- X159 running on first quadratic activation, both denominators. Cores 8–11, 2 GB, 5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.

@@ -1,4 +1,4 @@
-Last updated 2026-12-13 04:34 by the orchestrator
+Last updated 2026-12-13 04:40 by the orchestrator
 
 # Round 22: lanes
 
@@ -57,9 +57,6 @@ Hessian of the action primitive, leaving rank one as the remaining degenerate ca
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Quadratic transport.** Test [X152's section](../../swarm/X152/quadratic.md) at
-  denominator two, including the other angular directions. Extend to denominator one
-  with both cubic harmonics if possible. Check [the precise gaps](../../swarm/X152/result.md#focused-next-steps).
 - **Linear transport.** At denominator one, first target transcendence degree three over
   the constants using [X152's signed directions](../../swarm/X152/signed.md). Treat the
   dimension-two unbounded tilt separately. Keep later harmonics and common profiles.
@@ -98,3 +95,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. ACCEPTED global symmetry for the entire zero-Hessian case. The quartic is round in physical normal coordinates. [Astra xhigh referee](../../swarm/X156/REVIEW.md) 3,791,756 tokens. |
 | X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | RUNNING. [Brief](../../swarm/X157/BRIEF.md) Cover both kernel orientations and flat residual minima. |
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Include first cubic transport at denominator one if the argument extends. |
+| X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | RUNNING. [Brief](../../swarm/X159/BRIEF.md) Prioritize denominator two. Include denominator one with both later cubic harmonics if possible. |
