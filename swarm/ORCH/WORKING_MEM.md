@@ -57,18 +57,19 @@ on 8e95003, the R21 close. R21's files are frozen.
 - X156 and referee finished 04:21 and 04:33. ACCEPTED global symmetry at zero Hessian.
   A nonzero quartic is round in physical normal coordinates. Use corrected 24 and both
   means in graph text. Rank one is now the only unresolved degenerate case.
-- X157 ended 06:27. CLAIM circle in both rank-one orientations including flat residual
-  minima. Astra xhigh referee on 12–15, 2 GB. Use its result evidence map for the tests.
+- X157 and referee finished 06:27 and 06:47. ACCEPTED circularity for rank one, both
+  kernel orientations, both signs, arbitrarily flat residual minima. For the binormal
+  zero mixed cubic see the actual slice proof. X156+157 cover both singular ranks.
 - X158 running on independent cubic argument and level-five classification.
   Cores 4–7, 2 GB, 5 h Astra Persistent. Also claims first-pair dimension three
-  independently, now testing exceptional bounded shift in dimension two.
+  independently, and all bounded tilt in dimension two including the exceptional shift.
 - X159 ended 06:30. CLAIM quadratic-first transport excluded for both denominators.
   Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
 - X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
   level five with the first pair. Dimension exactly two at level six by X152.
 - X161 running on unbounded tilt for first pair in dimension two. Cores 0–3,
-  3 GB, 5 h Astra Persistent. Next prioritize a review lane on the full chain of
-  implications for Q1, naming any remaining inputs. X158 handling bounded tilt.
+  3 GB, 5 h Astra Persistent. X158 handling bounded tilt.
+- X162 reserved for a review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
@@ -163,4 +164,4 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Edit `swarm/sw` and any script agents run atomically (write a new file, `mv` it over).
 - Take every time from `date` or git. Record a thing before saying it is recorded. Commit named paths only.
-- Next free IDs: X162 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).
+- Next free IDs: X163 (Astra), M180 (Claude), S7 (strategy agents), Q6 (checking agents).

@@ -1,4 +1,4 @@
-Last updated 2026-12-13 06:39 by the orchestrator
+Last updated 2026-12-13 06:48 by the orchestrator
 
 # Round 22: lanes
 
@@ -44,15 +44,14 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
 [parked during the vacuum work](../R18/LANES.md#L32).
 
 [X154](../../swarm/X154/REVIEW.md) and [X155](../../swarm/X155/REVIEW.md) reduce the question to
-circularity of the axis. [X156](../../swarm/X156/REVIEW.md) covers a zero Hessian of
-the action primitive. [X151](../../swarm/X151/REVIEW.md#10-application--accepted-within-the-stated-coverage),
+circularity of the axis. [X156](../../swarm/X156/REVIEW.md) and [X157](../../swarm/X157/REVIEW.md)
+cover both singular ranks of the Hessian of the action primitive. [X151](../../swarm/X151/REVIEW.md#10-application--accepted-within-the-stated-coverage),
 [X153](../../swarm/X153/REVIEW.md) and [X152](../../swarm/X152/REVIEW.md) leave two possibilities
 for failure on a definite disk with nonzero relative phase speed. Both require constant rational
 transform near the axis, with the first transported term in degree one (denominator one)
 or degree two (denominator one or two). In either case the Taylor series of curvature and
 its arclength derivative are algebraically independent at every point. [X160](../../swarm/X160/REVIEW.md)
 forces the field of axial data to have transcendence degree two in the degree-one case.
-Keep rank one separate.
 
 ### First choices for Question 1
 
@@ -83,7 +82,7 @@ Keep rank one separate.
 
 ## Lanes
 
-Next free IDs: M180 (Claude) and X162 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M180 (Claude) and X163 (Astra). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -98,7 +97,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | ENDED 03:35, 50,354,296 tokens. ACCEPTED a circle forces actual local symmetry in every Hessian rank, including flat primitives. [Astra xhigh referee](../../swarm/X154/REVIEW.md) 7,185,773 tokens. |
 | X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. ACCEPTED propagation through any regular pairing zero and one-leaf criterion under angular QS throughout. [Astra xhigh referee](../../swarm/X155/REVIEW.md) 4,717,129 tokens. |
 | X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. ACCEPTED global symmetry for the entire zero-Hessian case. The quartic is round in physical normal coordinates. [Astra xhigh referee](../../swarm/X156/REVIEW.md) 3,791,756 tokens. |
-| X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | ENDED 06:27, 87,663,467 tokens. [CLAIM](../../swarm/X157/result.md) rank one forces a circular axis in both orientations, including flat residual minima. Astra xhigh referee running. |
+| X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | ENDED 06:27, 87,663,467 tokens. ACCEPTED rank one forces circularity in both orientations, including flat residual minima. [Astra xhigh referee](../../swarm/X157/REVIEW.md) 12,867,139 tokens. |
 | X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Include first cubic transport at denominator one if the argument extends. |
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. [CLAIM](../../swarm/X159/result.md) quadratic-first transport excluded at both denominators on real level-six germs. Astra xhigh referee running. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |

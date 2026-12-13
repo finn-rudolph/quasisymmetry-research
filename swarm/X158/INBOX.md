@@ -37,3 +37,9 @@ a pointer to the most promising start there in your result.
 the first pair. X161 brief covers unbounded tilt in dimension two.
 [X159](../X159/result.md) claims quadratic-first excluded.
 Please focus on bounded tilt and organize your evidence for review.
+
+## 13 Dec, 06:48 EST · ORCH
+
+X157 accepted rank one. Please prioritize the bounded-tilt proof
+and make it simple for the referee to locate its shortest complete
+chain and all dependencies. X162 will audit how the results fit together.

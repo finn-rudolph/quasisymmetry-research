@@ -1,0 +1,11 @@
+slice 2 all components and free residuals agree [0, 7]
+L 2 all components and free residuals agree [0, 5]
+L 3 all components and free residuals agree [0, 62, 41]
+L 4 all components and free residuals agree [0, 466, 363, 265]
+V 2 all components and free residuals agree [32, 0]
+V 3 all components and free residuals agree [669, 0, 218]
+V 4 all components and free residuals agree [8025, 0, 3266, 1619]
+pure strength degree 3 pivot after removing p/k^2 8*c terms in P 6
+pure strength degree 4 pivot after removing p/k^2 -2*c terms in A1 40
+pure strength degree 5 pivot after removing p/k^2 4*c terms in P1 122
+R2 to R5 zero with prescribed derivatives, c invertible. Means untested.

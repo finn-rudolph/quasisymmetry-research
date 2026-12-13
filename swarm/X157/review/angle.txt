@@ -1,0 +1,5 @@
+First two rows solved mod rho^5, combined residual mod rho^4 zero for free C,Y,L.
+L 1 terms 10
+L 2 terms 10
+L 3 terms 10
+Combined obstruction k^6*e

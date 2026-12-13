@@ -1,0 +1,4 @@
+A and D4 forced zero
+log elimination checked
+d 0 determinant 1410461/302400
+d -7/8 determinant 80846528573/241920000
