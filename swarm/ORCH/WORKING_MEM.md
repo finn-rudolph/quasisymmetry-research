@@ -73,13 +73,16 @@ on 8e95003, the R21 close. R21's files are frozen.
   hypotheses. First pair would require transcendence degree one at level five,
   impossible at level six. The argument bypasses X158 tilt analysis. Await X162
   composition verdict. All local cases individually accepted.
-- X162 running, review of the full implication, 12–15, 2 GB, 5 h Astra Persistent.
-  Short proof in proof.md. New axial double-zero criterion in criterion.md, pending review.
-  User asked about pressure variation. X162/force_free.md says unnecessary, pending review.
+- X162 ended 08:16. CLAIM full affirmative answer to Q1 without gaps in the
+  composition, new axial criterion and force-free extension. Astra xhigh referee
+  on 12–15, 2 GB. See proof.md, criterion.md, force_free.md and result.md.
 - X163 pilot archived, no research launch needed after X161 acceptance.
 - X164 review lane in response to the user asking whether nonconstant pressure is
   necessary. Astra xhigh, cores 8–11, 2 GB, 2 h, with automatic independent referee.
   User also asked about (N) dependence, see INBOX and earlier replies.
+- User 08:04 requested close after all agents and reviews finish. No more lanes
+  planned. Use fresh Astra agents per rules/close, including Q5 and results of X164.
+  Keep the numbered questions and add concise updated status and links as in R21.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
