@@ -8,7 +8,7 @@ Use the units of [matching.md](matching.md), and fix
 \[
   b_*=1-\eta(r^2-a_*^2),\qquad f_*=(1+r^2 b_*^2)^{-1}
 \]
-on the simple stress root from [original.md](original.md), with $\eta>0$ sufficiently small and **fixed**. For convenience exclude $b_*(0)\in\mathbb Q$. Consider smooth even profiles $b,f$ and radii $a$ close to $b_*,f_*,a_*$, with
+on the simple stress root from [original.md](original.md), with $\eta>0$ sufficiently small and **fixed**. The center pitch may be rational. Consider smooth even profiles $b,f$ and radii $a$ close to $b_*,f_*,a_*$, with
 \[
  b(a)=1,\quad -b'/r\asymp\eta,\qquad
  p_c'=-ff'-2r b^2 f^2-r^2 b f(bf)',\quad -p_c'/r^3\asymp\eta.       \tag{59}
@@ -119,7 +119,7 @@ At some point $|y'|\le C B_{jn}r^2/\rho$ by the mean value theorem, separately f
 
 For $j>0$, $|k|>K_0$, (62) gives $V_j\asymp f^2 j^2 k^2/r$ uniformly by choosing $K_0$ large. Indeed $r^2 k^2/A\le1$, $r^2/A\le k^{-2}$, $r$ is bounded, and after multiplying by $r$ the last three terms of (62) are at most $C(1+|k|)$. Now use the constant comparison function $1$, whose strength trace is strictly negative uniformly for large $|k|$ at $a$. Since $y(0)=0$, the maximum argument gives $|y|\le C B_{jn}$. This only uses $|g|\le C B_{jn}/r$. The same proof works for $j=0$ and $|n|$ large with $V\asymp n^2/r$. To bound the derivative use $\rho=c_2 r/N$. For $j>0$, $F\asymp r k^2/A$, $|(Fy')'|\le C B_{jn} j^2 k^2/r$, and $j^2 A\le C N^2$. For $j=0$ use $F\asymp1/r$ and $|(Fy')'|\le C B_{jn}n^2/r$. Thus $r|y'|\le C B_{jn} N$ in both cases by the same local argument. The tangential formulas give $r|c|\le C B_{jn}N$, since $(1+r^2 b k)/A$ and $rbk/A$ stay bounded.
 
-Only finitely many modes remain with $\eta$ fixed. For these modes $k=b(0)$ is excluded by the choice at the starred profiles and shrinking the neighborhood. A crossing in the disk at the base either remains strictly inside it or has $k=1$ and stays exactly at $a$. Modes without a crossing stay without one. All regular homogeneous solutions for the latter modes have nonzero trace response, except for translations, by [original.md §4](original.md) and continuity. We recall the finite-mode estimates to make the regularity assumption precise.
+Only finitely many modes remain with $\eta$ fixed. For these modes $k=b(0)$ is excluded by the threshold choice detailed below and shrinking the neighborhood. A crossing in the disk at the base either remains strictly inside it or has $k=1$ and stays exactly at $a$. Modes without a crossing stay without one. All regular homogeneous solutions for the latter modes have nonzero trace response, except for translations, by [original.md §4](original.md) and continuity. We recall the finite-mode estimates to make the regularity assumption precise.
 
 At zero subtracting $c_e$ leaves $g=O(r^{j+1})$ for $j>0$. The leading polar terms of $e$ are $r^{j-1}(A_0,i A_0)$, and differentiating $P_e$ cancels the leading radial term. For $j=0$, $g=O(r)$. These bounds cost finitely many Cartesian derivatives at each fixed mode, by Taylor's formula. Write $y=r^l v$ with $l=j$ if $j>0$, $l=2$ if $j=0$. After division by the leading coefficient and removal of this power, the regular equation has the form
 \[
@@ -130,3 +130,7 @@ where $d=2j+1$ for $j>0$ and $d=3$ for $j=0$. Here take $B_{jn}$ to include the 
 If the mode has a crossing, the estimate in §2 in a fixed small neighborhood of that crossing holds by the same stable two-by-two system. Its indicial ratio is strictly negative there. Continue to the interior comparison point and, where needed, to the trace on the outside. Matching the value and derivative at the comparison point bounds $|v(0)|$ since the regular homogeneous vector of value and derivative is nonzero there by uniqueness. The estimates are uniform in a neighborhood for the finite list. This only tests solutions already smooth at their crossings.
 
 Combining these bounds with (63) for $s=5$ and summing the absolutely convergent series proves (60). The proof used no lower arithmetic bound on how close a high mode can be to resonance at the axis. The trace was used at a **fixed rational pitch**. The integer gap for $k<1$ and the quantitative pressure behavior in (59) are relevant hypotheses.
+
+## 4. Why no center-pitch exception is needed
+
+One can choose the large-$j$ threshold of §2 to be $C_0/\sqrt\eta$ rounded upward, for a constant independent of small $\eta$. In (65) the relative error from $r^2|\lambda|$ is at most $1/(j B_0\sqrt\eta)$ and that from $\eta r^4$ is at most $1/B_0^2$. The remaining error from $\lambda^2$ has relative size $O(j^{-2})$. For $k\ge b(0)$ use $|\lambda|\ge c\eta r^2$, and in the crossing case one can take $R=C_1/\sqrt\eta$ with $C_1$ fixed. Thus a sufficiently large $C_0$ works throughout. Constants in the estimates inside $|z|\le R$ may still depend arbitrarily on $\eta$. If $k=b_*(0)=1+\eta a_*^2$, the integer gap forces $j\ge1/(\eta a_*^2)$, exceeding that threshold at sufficiently small $\eta$. No finite remaining mode then has this equality, which justifies the assertion in §3.

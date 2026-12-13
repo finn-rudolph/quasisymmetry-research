@@ -4,7 +4,7 @@
 
 ## 1. Hypotheses and conclusion
 
-Use [estimate.md §1](estimate.md) with $b_*=1-\eta(r^2-a_*^2)$, $f_*=(1+r^2 b_*^2)^{-1}$ on the first stress root. Fix sufficiently small $\eta>0$, $b_*(0)$ irrational. Assume a sequence of exact smooth equilibria in the cell chart of [matching.md §1](matching.md) with the following properties.
+Use [estimate.md §1](estimate.md) with $b_*=1-\eta(r^2-a_*^2)$, $f_*=(1+r^2 b_*^2)^{-1}$ on the first stress root. Fix sufficiently small $\eta>0$. Assume a sequence of exact smooth equilibria in the cell chart of [matching.md §1](matching.md) with the following properties.
 
 1. The bend $\delta>0$ tends to zero. The profiles $a,b,f$ converge smoothly to $a_*,b_*,f_*$, subject to (59), including convergence of the two displayed profile quotients. In particular $b(a)=1$ exactly. The actual pressure is any flux function. The pressure entering (59) need only be the reference cylinder pressure. The physical closure convention, when imposed, is $2/\delta$ integral.
 2. The Cartesian section map is the identity plus $u$ on the inner disk and has the two normalizations in estimate.md. The displacement tends to zero in $C^0$ and is bounded in each fixed spatial $C^l$ norm. The polar mean normalization uses the freedom to prescribe the mean section radius and the origin of section angle on each labeled circle. The center condition fixes the time-averaged center of the section at the magnetic axis. These are assumptions on the chart in which the profiles are tested. There is no assumption that the pressure or pitch of a fixed physical field can be changed to meet them.
@@ -23,7 +23,7 @@ Then the reference shear must satisfy
 \[
                         M(-\eta)=0 ,                            \tag{68}
 \]
-where $M$ is the actual forced axis matching scalar in [original.md §1](original.md). Thus all but a discrete set of these shears are excluded, subject to the additional countable center-pitch exception in the statement. In fact the center-pitch restriction removes no shear if the large-mode proof of estimate.md applies to all modes with $k=b_*(0)$ at the chosen parameter. We keep the simpler hypothesis. If no sequence exists, this gives an exclusion for all sufficiently small bends with the stated asymptotic controls, by the sequence criterion.
+where $M$ is the actual forced axis matching scalar in [original.md §1](original.md). Thus all but a discrete set of these shears are excluded. If no sequence exists, this gives an exclusion for all sufficiently small bends with the stated asymptotic controls, by the sequence criterion.
 
 ## 2. Linear and nonlinear equations
 
@@ -103,4 +103,26 @@ Indeed the boundary term in the Lagrange identity is zero at the regular axis an
 
 The elimination forming $g$ from $e$ is continuous from $C^K$ to $C^0$ for this fixed row, including at zero because $D_j^{-1}=r^2/(4+4r^2)$. Divide (74) by $\delta h_1$ and take the limit using the integrable endpoint bound, smooth convergence on closed interior subintervals and uniform regularity at the axis. This is exactly the forced mixed range condition for the starred profiles. In fact subtracting the tangential particular solution with zero radial part gives the right side $\mathcal R$ of (15) of original.md in the sign convention of (61). At this degree the pulled-back force and the residual multiplied by $J$ agree, since lower force coefficients vanish. The actual positive bend coefficient $1/2$ and the normalization of the fundamental by strength multiply the test by nonzero constants only. Integrating the Lagrange identity for the regular inner and the regular outer inhomogeneous shots separately identifies the limiting integral with their Wronskian mismatch up to sign. This proves (68).
 
-Nothing here establishes that the discrete zeros in [zeros.md](zeros.md) admit exact continuations. Superpolynomial separation of wave and bend scales, concentration into a waveform with relatively vanishing fundamental, displacement sequences without spatial control, detuning the leading rational trace at finite bend, and other profile classes require further arguments.
+Nothing here establishes that the discrete zeros in [zeros.md](zeros.md) admit exact continuations. Superpolynomial separation of wave and bend scales, concentration into a waveform with relatively vanishing fundamental, displacement sequences without spatial control, slow detuning beyond the extension below, and other profile classes require further arguments.
+
+## 5. Allowing detuning and general profile changes
+
+There is a second version of this theorem. Drop (59) **for the actual profiles**, even $b(a)=1$, and allow an arbitrary mean displacement. Instead assume convergence to the reference data at any fixed positive power rate in spatial norms. More precisely, work on the fixed disk $r\le a_*$, by radial rescaling if necessary and adjusting $f$ by the change of reference area, so the design torus has label $a_*$. Write the actual section as the identity plus $u_0+u$, where $u_0$ is the joint polar mean. Impose the same uniform spatial bounds and convergence on $u$ as before, with the center normalization. Require for some $\mu>0$
+\[
+           |u_0|_l+|b-b_*|_l+|f-f_*|_l=O_l(\delta^\mu)
+                                                                    \tag{75}
+\]
+for all fixed $l$. Finitely many sufficiently high norms again suffice. The actual profiles need only be smooth, with $p$ any flux function. In particular they may change the order of vanishing of the reference pressure gradient at zero. The center normalization can also be relaxed by subtracting a time-independent translation from the section. It leaves all zero-bend force and trace expressions unchanged and enters the metric through $1+\delta(x_1+u_{\rm trans,1})$. If the translation is $O(\delta^\mu)$ this has the same error bounds below. No translated mode is counted in $u$.
+
+Use (60) only at the **fixed** starred profiles. In (69) linearize about these, with $e_b,T_b$ fixed there as well. The extra errors consist of
+* a pure bend term of size $O(\delta^{1+\mu})$ in the first bend pair, from changing the coefficient of the explicit bend,
+* a linear operator on $u$ of size $O(\delta^\mu)$ from $C^l$ to $C^K$ preserving each frequency,
+* changes of size $O(\delta^\mu)$ in the coefficients of the terms of degree two and higher, with the same product bounds and index rules.
+
+These follow by holding the mean data as coefficients. At $\delta=0$ they are equivariant under rotation and time shift. Their pure force and trace are means, and the explicit linear metric perturbation carries only the first bend indices. The primitive of the mean data vanishes, so no independent angular shift enters. The constant change $\delta u_{\rm trans,1}$ if used can be included in the mean metric from the start.
+
+In the proof of (71), the first bound on $T$ acquires $C\delta^\mu T^\alpha$. Absorb as before by taking $\alpha$ closer to 1. In the remaining estimates replace $\gamma$ by $\min(\mu,\beta\alpha^2)$ and replace $\beta/2$ in (73) by $\min(\mu,\beta)/2$. The same strict exponent inequalities work for $\alpha$ sufficiently close to 1. The quadratic limit in §4 is unchanged, and higher terms are still $o(\delta A)$. It remains to bound the linear error on the particular mixed component $u_m$, $m=(2,-2)$. For this component the unshifted target vanishes. Its shifted trace contribution is $O(\delta A^\alpha)$ by the $D$ estimate and (73). The nonlinear part of the trace at this component is $O(\delta A)$ by the very same product argument as for force. Apply (60) to this one mode and set $Z=\|u_m\|_w$. This gives
+\[
+             Z\le C\delta A^\alpha+C\delta^\mu Z^\alpha .
+\]
+Choose $\mu/(1-\alpha)>P+2$ to obtain $Z=O(\delta A^\alpha)$. The actual linear error is then bounded by $C\delta^{\mu+\alpha} A^{\alpha^2}=o(\delta A)$, since $\mu+\alpha-1-P(1-\alpha^2)>0$ for $\alpha$ sufficiently close to 1. This proves (74) in the limit for the fixed operator and hence (68) without any assumption of exact rational pitch at nonzero bend. The Wronskian is tested on the reference disk. There is no need for an estimate at an irrational boundary pitch.
