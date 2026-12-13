@@ -1,0 +1,14 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+P 5 1693
+P 8 2143
+T 5 1641
+T 8 2135
+C43 blocks 298
+C43 size 41
+C43 rem 0 0
+C42 blocks 441
+C42 size 41
+C42 rem 0 0
+Q4 blocks 684
+[sw] stopped after 140s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

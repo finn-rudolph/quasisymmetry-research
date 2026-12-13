@@ -1,0 +1,5 @@
+Singular True  2.73 66896 d481f9872b9103bf8f6fd9e0aa66de39105a43eadc77cea3cf82be00d4327eb3
+dim 1
+size 422
+mult 16
+hilb 1, 4, 10, 20, 34, 50, 64, 70, 61, 32, -20, -92, -175, -43, 0

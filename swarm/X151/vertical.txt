@@ -1,0 +1,10 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+0 degree 3 7 e 0
+-328*p*x + 256*p*z - 81*x**3 - 104*x**2*z + 96*x*z**2
+1 degree 4 12 e 0
+48*p**2 + 674*p*x**2 - 912*p*x*z - 272*p*z**2 - 351*x**4 + 856*x**3*z - 704*x**2*z**2
+2 degree 5 60 e 2
+(9128*p**2*t*x - 8480*p**2*t*z - 5192*I*p**2*x + 5408*I*p**2*z - 3017*p*t*x**3 + 6636*p*t*x**2*z - 1032*p*t*x*z**2 + 96*p*t*z**3 + 3989*I*p*x**3 - 5388*I*p*x**2*z - 120*I*p*x*z**2 - 96*I*p*z**3 + 981*t*x**5 - 4636*t*x**4*z + 3504*t*x**3*z**2 - 981*I*x**5 + 4636*I*x**4*z - 3504*I*x**3*z**2)/(t - I)
+1 GroebnerBasis([1], z, p, domain='ZZ_I(t)', order='lex')
+0 GroebnerBasis([p], z, p, domain='ZZ_I(t)', order='lex')

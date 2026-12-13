@@ -1,4 +1,4 @@
-STATUS 00:03 | now: nonzero k^2 T residues | since last: excluded all periodic moving arcs with algebraic T=o(k^-2) at all zeros, no growth 1<a<2, cone algebraicity | next: exploit new pole identities toward full rigidity
+STATUS 00:28 | now: periodic rigidity when k^2 T has nonzero residues | since last: all but one projective velocity chart excluded for independent k,P,T, pointer for X153 | next: affine torsion and nonzero constant-norm residue
 # X151 research log
 
 Start 2026-12-12 22:52 EST. Use the earlier brief deadline, 03:51 EST on the 13th.
@@ -134,3 +134,28 @@ equation for that combination by cancelling its poles. More broadly,
 the new M row in reduced.py has degree 4 in x and Euler derivatives
 and a simple polynomial angle equation, which could help prove
 algebraicity by projective techniques without any imposed relation.
+
+## 00:28 — Pointer for X153 on fixed-profile algebraicity
+
+Inbox read. See [projective.md](projective.md), especially the
+degree-16 principal cone and exclusions with unbounded velocities.
+On G≠0 use the polar ODE in polar.py. If k,p,T are algebraically
+independent, at the place p→∞ with k,T/p independently generic
+the tilt x **must outrun p**, and all polar velocities are little-o
+of x with jet weight. Partial argument with exact internal checks,
+still a gap at the remaining limit. All four leading rows through
+level 5 on the polar system are polynomials over Q, exported as
+principal_rows.txt and checked in principal_check.txt. An affine
+unit-ideal computation on a parameter slice would not certify
+anything. The Hilbert bound instead uses a degreewise rank lower
+bound in characteristic zero and matching exhibited components.
+The further x chart has reduced scalar defect x_odes.py, x_euler.py
+and higher rows with project_x.py arguments 4 C43 C42 Q4, transcript
+x_geo4.txt. Their new leading terms largely repeat Q3 derivatives.
+The first direct projector timed out at 140s, then the optimized
+homogeneous-product version passed. No outstanding runs or requests.
+
+Per ORCH 00:23 I am returning to periodic rigidity of the algebraic
+cases. For affine T=t+b n/k^2 with b≠0, w=p-bx and Dw are regular
+at all curvature zeros by Theorem D and the shifted Riccati equation.
+The main challenge is to cancel poles at all infinity types at once.

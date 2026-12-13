@@ -1,0 +1,6 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+R -45/2*x^3*p - 45/2*x^3*a + 16*x^2*p^2 - 49*x^2*p*a - 21*x^2*t^2 - 13*x^2*t*b + 10*x^2*a^2 - 7*x^2*b^2 + 20*x*p^3 + 36*x*p^2*a - 20*x*p*t^2 - 78*x*p*t*b - 40*x*p*a^2 - 10*x*p*b^2 - 26*x*t^2*a + 6*x*t*a*b - 12*x*t*s - 16*x*a^3 - 16*x*a*b^2 - 4*x*b*s - 32*p^4 + 88*p^3*a + 32*p^2*t^2 - 72*p^2*t*b - 8*p^2*b^2 - 56*p*t^2*a - 104*p*t*a*b - 64*p*t*s - 4*p*a^3 + 4*p*a*b^2 - 4*p*b*s + 8*t^3*b + 64*t^2*a^2 + 16*t^2*b^2 + 44*t*a^2*b + 28*t*a*s + 4*t*b^3 + 16*a^4 + 4*s^2
+chart 1 variables ['x', 't', 'a', 'b', 's'] jet sizes [406, 861, 1760, 3288, 5780, 9650, 15481]
+Singular False timeout after 40 s (killed) 40.02 86796 8eee3e733190fdc63fbd406defc105f060153991c051829667009362a6429f4f
+ 

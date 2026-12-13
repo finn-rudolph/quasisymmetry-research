@@ -1,0 +1,6 @@
+b2 -G 16*T*ki^2*G - 14*ki^4*G*nu + 4*ki^2*G*b + 4*ki^2*G*I2 + 2*G*nu
+b3 0 0
+vertical tangent + all four rows pass
+angular tangent + all four rows pass
+isotropic tangent + all four rows pass
+top field and quartic matched

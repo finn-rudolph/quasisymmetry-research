@@ -1,0 +1,7 @@
+Q2 46 x 2 total 4 d 2
+C32 384 x 4 total 6 d 4
+Q3 1232 x 6 total 8 d 5
+C42 7118 x 8 total 10 d 7
+C43 3396 x 7 total 9 d 6
+Q4 15791 x 10 total 12 d 9
+H 1317 x 6 total 8 d 5
