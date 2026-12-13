@@ -1,4 +1,4 @@
-Last updated 2026-12-13 06:48 by the orchestrator
+Last updated 2026-12-13 06:50 by the orchestrator
 
 # Round 22: lanes
 
@@ -94,7 +94,7 @@ this table: the ID in the first column, the State in the last, starting with END
 | X155 | S6 §7.6. Continue a rotation across a regular purely poloidal torus | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 03:01, 5 h | ENDED 03:51, 14,663,268 tokens. ACCEPTED propagation through any regular pairing zero and one-leaf criterion under angular QS throughout. [Astra xhigh referee](../../swarm/X155/REVIEW.md) 4,717,129 tokens. |
 | X156 | S6 §7.6. Circularity at zero Hessian with a nonzero quartic primitive | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 03:57, 5 h | ENDED 04:21, 5,400,376 tokens. ACCEPTED global symmetry for the entire zero-Hessian case. The quartic is round in physical normal coordinates. [Astra xhigh referee](../../swarm/X156/REVIEW.md) 3,791,756 tokens. |
 | X157 | S6 §7.6. Does a rank-one action primitive force a circular axis? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-13 04:13, 5 h | ENDED 06:27, 87,663,467 tokens. ACCEPTED rank one forces circularity in both orientations, including flat residual minima. [Astra xhigh referee](../../swarm/X157/REVIEW.md) 12,867,139 tokens. |
-| X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Include first cubic transport at denominator one if the argument extends. |
+| X158 | S6 §7.3. Noncircular axis with cubic transport at denominator three | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 04:15, 5 h | RUNNING. [Brief](../../swarm/X158/BRIEF.md) Cubic proof and bounded tilt. [Hold Z](../../swarm/X158/NOTES.md) at the exceptional moving-angle pole pending repair and review. |
 | X159 | S6 §7.3. Can quadratic transport support a noncircular pressure axis? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 04:40, 5 h | ENDED 06:30, 61,168,536 tokens. [CLAIM](../../swarm/X159/result.md) quadratic-first transport excluded at both denominators on real level-six germs. Astra xhigh referee running. |
 | X160 | S6 §7.3. First-degree transport in transcendence degree three | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 04:58, 5 h | ENDED 06:16, 36,774,437 tokens. ACCEPTED dimension three excluded at level five. First-degree transport forces dimension two at level six. [Astra xhigh referee](../../swarm/X160/REVIEW.md) 10,928,891 tokens. |
 | X161 | First-degree transport in dimension two with unbounded tilt | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-13 06:39, 5 h | RUNNING. [Brief](../../swarm/X161/BRIEF.md) Test poles over generic curvature at clock infinity. X158 takes bounded tilt. |

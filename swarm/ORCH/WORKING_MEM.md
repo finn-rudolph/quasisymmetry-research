@@ -62,7 +62,9 @@ on 8e95003, the R21 close. R21's files are frozen.
   zero mixed cubic see the actual slice proof. X156+157 cover both singular ranks.
 - X158 running on independent cubic argument and level-five classification.
   Cores 4–7, 2 GB, 5 h Astra Persistent. Also claims first-pair dimension three
-  independently, and all bounded tilt in dimension two including the exceptional shift.
+  independently and nonexceptional bounded tilt in dimension two. URGENT 06:49 hold
+  Z for moving-angle pole M=−2, Y=−8, Γ=1/4, see X158 NOTES. All active lanes and
+  user notified. No accepted result rests on Z. X158 working on repair.
 - X159 ended 06:30. CLAIM quadratic-first transport excluded for both denominators.
   Astra xhigh referee on 8–11, 2 GB. See result.md for transfer to the first pair.
 - X160 and referee finished 06:16 and 06:33. ACCEPTED dimension three excluded at
