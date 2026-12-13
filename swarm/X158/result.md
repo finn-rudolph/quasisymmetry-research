@@ -63,6 +63,23 @@ not grade the proof here or the new P5 sharpness claim.
   quadratic coordinate by [an exact projection](tilt.txt).
   This complements the separate treatment in X159. It does not
   imply that all putative solutions reach this chart.
+* [Proposition I](early.md), **additional CLAIM**, excludes
+  **dimension three with a first pair** by extending X152 S, T, U
+  directly on a signed section. It permits the quadratic and
+  both cubic pairs simultaneously. The critical case of U goes
+  directly to a point with no positive direction. For the rest,
+  [series and invariant graphs](first_curves.md) leave an explicit
+  conic family. Its ends require [a reciprocal amplitude](first_reciprocal.md)
+  and [a second chart for $t=\infty$](first_horizon.md).
+  [Rational bases](first_cert.txt), [charts](first_chart.txt),
+  [last two slots](first_infinity.txt). This is a separate route
+  from X160's proposed matching of scales.
+* [A surface extension](first_surface.md), **additional CLAIM**,
+  shows the same impossibility in dimension two at a bounded-tilt
+  clock place with shifted residue $s_0\ne-In$. It extends X159's
+  fast clock combination to both earlier pairs. The surviving
+  first frequency would require $E=89/36$ and simultaneously
+  $1536E^2+1988E+456=0$ by [exact substitution](first_clock.txt).
 
 The linked proofs give reproduction commands. All calculations here
 are single-process workstation checks under the 2 GB lane limit.

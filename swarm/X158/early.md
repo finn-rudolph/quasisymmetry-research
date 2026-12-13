@@ -20,9 +20,8 @@ In the notation of X152, our $X$ is their $x$ and $T$ their $Y$.
 We have $p=D\log k+X$, $G=p^2+T^2$,
 $\alpha=DG/(2G)$, $\beta=(pDT-TDp)/G$,
 $a=r\alpha$, $b=-jr\beta$, $s=-jr^2 D\beta$.
-Throughout use the algebraic closure of the image of the original
-regular open set in the stated coordinates. More precisely, take
-its Zariski closure with the reduced structure. The dimension
+Throughout take the reduced Zariski closure of the image of the
+original regular open set in the stated coordinates. The dimension
 is three under the contradictory hypothesis since $k,X,\xi$
 are independent. The oscillator clock is a fixed power of
 $u=\exp(i l/g)$, with $l$ arclength.
@@ -188,3 +187,28 @@ not affect the linear log coefficient in $N$. Thus the same
 $P=n^2+2A^2$ and $AP=0$ hold for $A=[z](zX)$ on the graded
 branch. The division by $z$ in the last paragraph of the
 projection argument proves (3) for the given limiting $X$.
+
+## Proof organization and replay
+
+[The positive series](first_curves.md) exclude all the listed
+points apart from angular departures at $Y=0$. Those have an
+elementary integral indexed by $\kappa^2$. For finite $t$,
+[a reciprocal oscillator coordinate](first_reciprocal.md)
+handles every case with $\kappa^2\ne4$ and the stationary
+angle. For $\kappa^2=4$, [a second chart](first_horizon.md)
+at $1/t=0$ reaches the same forbidden fast point. These
+arguments use no further hypotheses on the real constants.
+In particular, they leave no dimension-three alternative with
+a first oscillator under S, T, U. All the new assertions in
+these files have evidence level CLAIM, internally checked.
+
+Reproduce the rational computations from the repository root
+with X153's existing series convolution and X152's disk polynomials.
+
+~~~sh
+export SW_MEM_GB=2 SW_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+for f in first first_n first_fast first_cert first_graph first_chart first_d first_infinity
+do
+    swarm/sw run X158 swarm/X158/$f.py || exit 3
+done
+~~~

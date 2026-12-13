@@ -1,0 +1,13 @@
+3 c30 pivot -30*n^2 solution, moving part 0
+3 t pivot 1/2*n^2 solution, moving part 0
+3 V2 pivot 32/3*A solution, moving part 38/25*E^2*A*a*h^2 - 38/25*E^2*b*h - 89/100*E*A*a*h^2 + 59/100*E*b*h - 1/20*A*W*a*h^2 + 1/5*A*c*h^2 - 3/20*A*a*h^2*b20 - 1/5*A*a*h^2*c12 - 261/200*A*a*h^2 + 1/20*W*b*h - 1/10*d*h + 3/20*b*h*b20 + 1/5*b*h*c12 + 22/25*b*h
+C4 terms 10 moving terms 0
+N4 terms 457 moving terms 283
+M5 terms 457 moving terms 283
+N5 terms 470 moving terms 291
+M6 terms 465 moving terms 291
+N6 terms 3197 moving terms 2441
+combination 53 moving part -38/125*E^2*A*b*n - 19/125*E^2*a*n^2 + 59/500*E*A*b*n + 89/1000*E*a*n^2 + 1/100*A*W*b*n - 1/50*A*d*n + 3/100*A*b*n*b20 + 1/25*A*b*n*c12 + 116/375*A*b*n + 1/200*W*a*n^2 - 1/50*c*n^2 + 3/200*a*n^2*b20 + 1/50*a*n^2*c12 + 161/2000*a*n^2
+C4 (-1/10, [(n, 1), (A, 1), (3648*E^3 + 2744*E^2 - 120*E*W - 360*E*b20 - 480*E*c12 - 1902*E - 110*W - 330*b20 - 440*c12 - 1315, 1)])
+Q-2P -3/50*E + 89/600 C4 after P 1536*E^2 + 1988*E + 456 at E=89/36 398483/27
+Simultaneous-pair comparison PASS

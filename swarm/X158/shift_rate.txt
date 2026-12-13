@@ -1,0 +1,26 @@
+Q 0 terms in the coefficient forms
+C 19 terms in the coefficient forms
+M 37 terms in the coefficient forms
+N 69 terms in the coefficient forms
+C only A (0, [])
+C 2 constant 4*A + 32*G - 12*U
+C 2 indicial (1/4, [(4*m^2*G - m^2*U - 2*m*A - 40*m*G + 12*m*U + 12*A + 160*G - 52*U, 1)])
+C -1 constant -1/2*A + 2*G
+C -1 indicial (1/4, [(4*m^2*G - m^2*U - 2*m*A + 8*m*G - 8*G + 2*U, 1)])
+C -2 constant 0
+C -2 indicial (1/4, [(m + 2, 1), (4*m*G - m*U - 2*A + 16*G - 2*U, 1)])
+M only A (8, [(v + 1, 1), (v + 2, 1), (v - 2, 2)])
+M 2 constant 24*A + 192*G - 48*U
+M 2 indicial (1/2, [(m^2*A - 16*m^2*G + 2*m^2*U + 4*m*A + 80*m*G - 12*m*U - 36*A - 96*G + 40*U, 1)])
+M -1 constant 15*A - 60*G
+M -1 indicial (1/2, [(m^2*A + 8*m^2*G - 4*m^2*U + 4*m*A - 88*m*G + 12*m*U + 30*A - 144*G + 22*U, 1)])
+M -2 constant 0
+M -2 indicial (1/2, [(m^2*A + 16*m^2*G - 6*m^2*U + 4*m*A + 48*m*G - 28*m*U + 28*A + 32*G - 56*U, 1)])
+N only A (16/15, [(v + 1, 1), (v + 2, 1), (9*v^3 - 16*v^2 + 28*v - 16, 1)])
+N 2 constant -832/15*A - 15872/15*G + 1152/5*U
+N 2 indicial (-1/15, [(3*m^3*A - 40*m^3*G + 4*m^3*U - 8*m^2*A + 928*m^2*G - 148*m^2*U - 244*m*A - 8352*m*G + 1800*m*U + 1456*A + 34176*G - 8352*U, 1)])
+N -1 constant -172/15*A + 688/15*G
+N -1 indicial (-1/15, [(3*m^3*A + 32*m^3*G - 14*m^3*U + m^2*A + 160*m^2*G - 46*m^2*U + 20*m*A - 720*m*G + 126*m*U + 208*A - 1248*G + 216*U, 1)])
+N -2 constant 0
+N -2 indicial (-1/15, [(3*m^3*A + 56*m^3*G - 20*m^3*U + 4*m^2*A + 864*m^2*G - 252*m^2*U - 108*m*A + 3232*m*G - 856*m*U - 16*A + 3456*G - 1056*U, 1)])
+done

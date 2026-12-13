@@ -1,4 +1,4 @@
-STATUS 05:44 | now: writing additional first-degree proof | since last: candidate exclusion of ALL trdeg-three first-pair cases via X152 U, no matching, two reciprocal angular charts | next: complete proof and audit
+STATUS 05:58 | now: exceptional shift in dimension two | since last: CLAIM trdeg-three first-pair excluded, also trdeg-two bounded tilt unless shifted residue -In | next: examine remaining directions and audit
 
 ## Work plan and conventions
 
@@ -160,3 +160,24 @@ directly or via $q=Z=0$. The only outgoing series at the former
 is $(Y+4)(1-\zeta^2)=4,\ b=-tY/4$ on the angular graph. This
 reaches the fast point at generic tilt, impossible. Writing out
 the details next. No pending processes or cluster requests.
+
+## 05:58 milestone
+
+Read [inbox](INBOX.md). [Proposition I](early.md) fully written,
+including [finite](first_reciprocal.md) and [infinite](first_horizon.md)
+angle proofs. These need X152 S, T, U and do not use X160's results.
+The same method excludes the bounded-tilt case on surfaces unless
+$s_0=-In$ by [first_surface.md](first_surface.md). X159's
+combination applied with both first and second terms forces
+$E=89/36$ and the incompatible $C_4$ condition. This check is
+[exact](first_clock.txt). Grades CLAIM, no external review.
+
+The remaining direction most closely related to I is $s_0=-In$.
+Then $X/n+I$ vanishes as $k\to\infty$, so retain $F=j(X/n+I)C_+$
+and $B=\ell C_+$ together, and similarly $U,V$ for the quadratic.
+[shift_rate.py](shift_rate.py) inspects the faces of X152 U at
+zero shift. A separate exploratory [generic clock](fiber.py)
+calculation looks at $k\to\infty$ with bounded $D\log k$. The
+latter may help with divergent tilt above a clock endpoint since
+the first pair is bounded over generic clock. Neither test
+is a proof in the exceptional cases. No pending processes.
