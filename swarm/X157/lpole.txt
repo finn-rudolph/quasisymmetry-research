@@ -1,0 +1,7 @@
+free R21, R32 identities OK
+infinite time f' and R31 -3*M**2*e/2 + 8*Y**3/W**2 -6*F*W*e + 24*M**3*W*v + 32*M*Y**2*e + 288*Y**4/W
+v, R31/8 after substitution e**2*(u + 2)/(96*u*(2*u + 1)) -e**3*(2*u + 1)**2*(38*u**2 + 19*u + 2)/(256*u**3)
+at time zero f' -3*M**2*e/2 - a/2 ['a', 'e', 's']
+at time zero R31 q*(24*F*e - 72*H13*M**2 - 48*H22*M - 24*H31 - 96*M**3*v + 32*M*P*e - 8*M*e/3 - 8*P*c + 32*c/3) ['K', 'P', 'p0', 'p1', 'p2', 'p3', 'r']
+at time zero R43 q*(-48*F*e + 144*H13*M**2 + 96*H22*M + 48*H31 + 192*M**3*v - 64*M*P*e - 496*M*e/3 + 16*P*c - 32*c/3) ['K', 'P', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5']
+finite time test -512*M*e/3 + 32*c/3 OK

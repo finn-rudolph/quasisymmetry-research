@@ -1,4 +1,4 @@
-STATUS 05:54 | now: algebraic curves for e nonzero | since last: CLAIM moving binormal-axis state algebraic over curvature, all e nonzero profiles | next: poles and constant curvature
+STATUS 06:01 | now: CLAIM circle for all rank-one cases including flat | since last: e nonzero poles and constant curvature excluded, reading order below | next: audit proofs and computations
 
 Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
 
@@ -174,3 +174,29 @@ and v contradiction. For $p\le0$ first use $m'=1+2y/w$,
 $E'=-w e m/2$ to bound torsion and shear. Also treat $w$ constant
 directly. Plan at least 30 minutes to audit all claims before final.
 Time left 3h19.
+## 06:01 EST
+
+Read inbox through 04:50. No runs or requests pending. **CLAIM all
+rank-one cases force the circle**, both signs and both orientations,
+even for a flat residual minimum. Proposed reading order
+
+1. [disk.md](disk.md) for both cases and the exact recurrence.
+2. [transverse.md](transverse.md) and its links when $b\ne0$.
+3. For $b=0$ use [constant.md](constant.md) if $e=0$.
+4. For $b=0,e\ne0$, [lproject.md](lproject.md) then
+   [lsurface.md](lsurface.md) then [lcurve.md](lcurve.md).
+
+New [lcurve.md](lcurve.md) excludes a pole of nonconstant $k^2$
+in the function field over $k^2$ and treats constant curvature
+directly. [lpole.py](lpole.py) checks the two competing coefficient
+identities exactly on free jets at time zero and infinity, also
+the free energy identities at constant curvature. It passed in 1.3s.
+For the finite-time pole, after $k^2=-4t^{-2}(1+ct+o(t))$ the two
+raw rows $R_{43},R_{31}$ give $-160c=0$ at next order, impossible
+by the nonzero residue required to cancel the residue in $E'$.
+The exploratory lcurve.py uses $2/\sqrt{-w}$ as parameter, its
+simultaneous substitution of H22 and H13 leaves H13 in the value
+of H22, hence prints apparent R32 residuals. Superseded by the
+direct argument in arclength t. All supporting files are internal
+checks only. Next audit the reasoning, code and transfers for all
+branches, then write result.md and sync. About 3h12 left.
