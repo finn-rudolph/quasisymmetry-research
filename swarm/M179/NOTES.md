@@ -1,4 +1,4 @@
-STATUS 01:00 | now: second-prime order-8 check running; final write-up done | since last: exact char-0 agreement for all eight rows; structure identities exact on own table; order 8 adds one equation (fixes L2) | next: record order-8 second prime, final sync
+STATUS 01:22 | now: done, final sync | since last: second prime (10^9+7) confirms order 8: one equation fixing L2; jet orders behind the d-degree bound checked (jetorders.py) | next: none (see result.md, next steps)
 
 # M179 notes
 
@@ -43,7 +43,11 @@ control reproduces the expected R4 baseline; the circular pressure control is ze
   Q4 = -4J X0 Om7, C43 = (8/9)J nu Om7 - (1/5)J nu^2 (1+2X0^2) aw  =>  Om7=0, X0^2=-1/2. X0^2=-1 excluded
   (C43[7] +- (2/9)nu^2 C42[7] = -+nu^3/20).
 - Order 8 (mod 2^31-1, own table, b20,b02,c30,c21,c03 symbolic): C32, C32i vanish; C42, C43, Q3, Q4 linear in L2 and
-  pairwise proportional => one equation fixing L2. Second prime: `reduce8b.txt` (see below).
+  pairwise proportional => one equation fixing L2. Second prime 10^9+7, seed 12 (independent random point; 1454 s,
+  1.19 GB): orders 0-7 agree with X87 (`keep8b.txt`), and `reduce8b.txt` has the same structure line for line (same term
+  counts, the same True/False checks, all six eliminants 0).
+- Highest jet orders (`jetorders.py`): Q2 uses P,T jets <= 2 and k1; R^3 C32red uses R_j <= 3 and F0,F1. This gives the d-degree
+  bounds (2, 3) used to interpolate the first variations.
 
 ## Dead ends
 - The first exact attempt at Q3 ran out of memory (2 GB); it was fixed by a leaner pullback (single-jet power cache plus

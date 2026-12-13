@@ -28,7 +28,8 @@ regular for arbitrary Puiseux data. $C_i$ has Euler weight exactly 8.
 
 `variation.py` reads the coefficient of $X_d,L_d,Z_d$ in $[t^d](t^wR)$ off the exact series with all jets symbolic,
 for $d=1,\dots,8$. The script asserts that the coefficient involves only $X_0,Z_0,J,\nu$. Each entry is a polynomial in $d$ of degree at most
-the largest number of $E$'s on one factor: 2 for Q2 ($P_2,T_2$) and 3 for the signed rows ($R_3$). Eight, or seven, values
+the largest number of $E$'s on one factor: 2 for Q2 ($P_2,T_2$) and 3 for the signed rows ($R_3$; $F$ enters only as $F_0,F_1$).
+`jetorders.py` checks these highest jet orders directly. Eight, or seven, values
 therefore determine it. Results (`variation.txt`), all in agreement with X87:
 
 | row | $X_d$ | $L_d$ | $Z_d$ |

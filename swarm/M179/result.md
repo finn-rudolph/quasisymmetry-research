@@ -20,10 +20,10 @@ quartic control, and its $C_{43}[7]=-J/5$ is reproduced. Only $X_0=\pm J/\sqrt2$
 The reductions are exact identities over $\mathbb Q$. I derived them both on X87's table and on M179's independently computed table, and
 the transcripts are byte-identical (`reduce7.txt`, `reduce7_own_exact.txt`; summary in `system.md` and `system.json`).
 
-**Order 8 (CLAIM: mod $2^{31}-1$ at one random point of the remaining profile constants; the second prime is in `reduce8b.txt`).**
+**Order 8 (CLAIM: mod $2^{31}-1$ and mod $10^9+7$, each at an independent random point of the remaining profile constants; `reduce8.txt`, `reduce8b.txt`. The two transcripts agree term count for term count).**
 After the order-7 system, C32[8] and C32i[8] vanish. C42[8], C43[8], Q3[8] and Q4[8] are each linear in the resonant jet $L_2$, and
 they are pairwise proportional. Order 8 therefore adds exactly one equation, which fixes $L_2$ when its coefficient (quadratic in $K$)
-is nonzero. There is no contradiction through order 8 (`reduce8.txt`).
+is nonzero. There is no contradiction through order 8.
 
 ## Results
 
@@ -89,7 +89,8 @@ the rows, as for the bounded type.
 
 ## Unfinished runs, pending requests
 
-- None. The second-prime order-8 check finished before return; see `NOTES.md`. No cluster requests.
+- None. The second-prime order-8 check (p = 10^9+7, seed 12) finished before return: orders 0–7 again agree with X87, and the order-8
+  structure is the same (`keep8b.txt`, `reduce8b.txt`). No cluster requests.
 
 ## Next steps (not done)
 
