@@ -1,0 +1,5 @@
+STATUS 04:13 | now: rank-one disk hierarchy | since last: read brief, pilot, Q5 and circle theorems | next: derive the low obstructions in both kernel charts, compare with X151/X153
+
+Workstation time EST, started 04:13, end by 09:13 on 13 Dec 2026. No previous notes or inbox. Use only this lane, SW_MEM_GB=2 and swarm/sw run X157. No requests pending.
+
+The actual task is in [BRIEF.md](BRIEF.md). Q5 §§2 and 4d justify the smooth disk and invariant jets even for flat residual potential, [X154](../X154/REVIEW.md) and [X155](../X155/REVIEW.md) close everything from a circle. Thus the target can be attacked by finite jets on real smooth closed curves without any control of flat remainders. I will treat the two orientations separately. With nonzero binormal pairing, a singular rescaling of the polar hierarchy keeps the terminal solve. With zero binormal pairing the binormal variation commutes on the axis and the pilot gives a first energy equation. I will derive higher compatibilities, keeping the full area density and constant profile parameters. The [pilot](brief/pilot.md) belongs to the brief and consists of internally checked claims.
