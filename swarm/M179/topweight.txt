@@ -1,0 +1,6 @@
+level 2 {'Q2': 58} 0s
+level 3 {'Q2': 58, 'C32': 477, 'Q3': 1563} 2s
+formal weight of R^3 C32red in signed jets: 8
+top Euler component (weight 8): Js-even part VANISHES IDENTICALLY
+top Euler component (weight 8): Js-odd part  nonzero: 6*nu^5*l0^8 + 26*nu^5*l0^7*l1 + 10*nu^5*l0^7*l2 + nu^5*l0^7*l3 + 16*nu^5*l0^6*l1^2 + 5*nu^5*l0^6*l1*l2 + 3/2*nu^3*l0^6 + 3/2*nu^3*l0^5*l1 + 1/4*nu^3*l0^5*l2 - 1/4*nu^3*l0^4*l1^2
+=> Euler weight of C32r <= 7, of C32i = 8

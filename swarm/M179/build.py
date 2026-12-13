@@ -263,7 +263,7 @@ def main():
     report = {"rows": {}, "constraints": {}, "solved": {}}
     allok = True
     for n in table:
-        for j in range(o.depth + 1):
+        for j in range(min(o.depth, 7) + 1):     # X87's table stops at order 7
             theirs = conv(x87["rows"].get(n, {}).get(str(j), "0"))
             mine = table[n][j]
             ok = (mine == theirs)
@@ -276,7 +276,7 @@ def main():
         allok &= ok
         report["constraints"][k] = (len(mine), "agree" if ok else "DIFFER")
     for k, s in x87["solved"].items():
-        if k == "L0":
+        if k == "L0" or int(k[1:]) > 7:
             continue
         mine = pv.val.get(k)
         ok = mine is not None and mine == conv(s)
