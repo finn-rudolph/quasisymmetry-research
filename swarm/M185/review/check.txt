@@ -1,0 +1,25 @@
+conserved.py off P5, F = 39041/7875
+conserved.py off P5, F = -17449/960
+714180271343 / 10^12 first q within 10^-11: 102967
+344274787209 / 10^12 first q within 10^-11: 69552
+404980158026 / 10^12 first q within 10^-11: 279710
+971064839319 / 10^12 no q <= 300000 within 10^-11
+Gamma 0
+projection: primitive, degree 11 irreducible at A=2 mod 29 smooth origin, nonzero linear remainder
+image, Lipschitz bounds [0.133238 +/- 3.56e-7] [0.000485649 +/- 4.36e-11]
+image, Lipschitz bounds [0.400130 +/- 5.66e-9] [0.00167240 +/- 3.89e-9]
+whole arc: pp [0.212 +/- 9.13e-4] V/n [0.148 +/- 3.50e-4]
+A 1569/1000 z [-0.00078765203954 +/- 5.45e-15] cos [-0.6230010362674 +/- 2.01e-14]
+normal variation <= [0.00439442 +/- 1.91e-10] < both |sin| and |cos| at endpoint
+A 157/100 z [0.00078966331341 +/- 4.02e-15] cos [-0.6234602126177 +/- 7.79e-15]
+normal variation <= [0.00439416 +/- 3.83e-10] < both |sin| and |cos| at endpoint
+Gamma 1
+projection: primitive, degree 11 irreducible at A=2 mod 47 smooth origin, nonzero linear remainder
+image, Lipschitz bounds [0.911250 +/- 2.10e-7] [0.169254 +/- 2.60e-7]
+image, Lipschitz bounds [0.451685 +/- 2.68e-7] [0.163675 +/- 1.03e-7]
+whole arc: pp [-5e+0 +/- 0.544] V/n [-0.7 +/- 0.0888]
+A 5274227/5000000 z [-0.03016568695039 +/- 3.52e-15] cos [-0.9857699681859 +/- 2.72e-15]
+normal variation <= [0.0514312 +/- 3.86e-8] < both |sin| and |cos| at endpoint
+A 5279227/5000000 z [0.03102659451466 +/- 4.34e-15] cos [-0.9848983207636 +/- 3.21e-14]
+normal variation <= [0.0513839 +/- 2.47e-8] < both |sin| and |cos| at endpoint
+PASS
