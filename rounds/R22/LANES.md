@@ -1,4 +1,4 @@
-Last updated 2026-12-13 01:31 by the orchestrator
+Last updated 2026-12-13 01:36 by the orchestrator
 
 # Round 22: lanes
 
@@ -48,9 +48,9 @@ The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals
   curvature equations along the circle action. [X77](../../knowledge/graph/6628b8e7.md) then gives a
   Killing field where $B\cdot K\ne0$. Check any identity against the
   [curved counterexamples](../../swarm/X77/REVIEW.md#L315).
-- **Smooth continuation.** Pursue [S6 §7.6](strategy/strategy.tex#L416) where the
-  transport estimate degenerates at $A=0$ and at the core. Can a field depart smoothly from a
-  rotation, even if it agrees to every order?
+- **Smooth continuation across a regular torus.** Pursue [S6 §7.6](strategy/strategy.tex#L420)
+  where the transverse estimate degenerates at $A=0$. Can one rotation stop at a purely
+  poloidal torus? Include pressure plateaus and flat zeros of the pairing.
 - **Slow phase and degenerate axes.** [S6 §7.6](strategy/strategy.tex#L421) proposes testing the
   rank-zero quartic equations with spatial closure and treating rank one in the disk recurrence.
   Test [Q5's proposed finite-order corollary](strategy/REVIEW.md#L277) on the rank-one branch.
@@ -93,3 +93,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | X151 | S6 §7.2. Must a real closed axis satisfying the ten pressure rows be circular? | repository, Astra persistent, 12-15, 2 GB, cluster | 2026-12-12 22:52, 5 h | RUNNING. [Brief](../../swarm/X151/BRIEF.md) Seek an integral obstruction or a closed moving solution on the particular branch. |
 | X152 | S6 §7.3. Angular QS with a current defect on closed field lines | repository, Astra persistent, 0-3, 3 GB, cluster | 2026-12-12 23:34, 5 h | RUNNING. [Brief](../../swarm/X152/BRIEF.md) Try a construction or obstruction at denominators one and two with zero shear. |
 | X153 | S6 §7.5. Dimension of moving orbits at fixed compatible profiles | repository, Astra persistent, 4-7, 2 GB, cluster | 2026-12-13 00:27, 5 h | RUNNING. [Brief](../../swarm/X153/BRIEF.md) Test the transcendental case through level six, including exceptional profiles. |
+| X154 | S6 §7.6. Does formal rotation force actual symmetry near the core? | repository, Astra persistent, 8-11, 2 GB, cluster | 2026-12-13 01:36, 5 h | RUNNING. [Brief](../../swarm/X154/BRIEF.md) Allow the angular defect on rational plateaus, including accumulation at the core. |

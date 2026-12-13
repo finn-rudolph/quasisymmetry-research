@@ -38,8 +38,8 @@ on 8e95003, the R21 close. R21's files are frozen.
   reserved through the automatic independent Astra xhigh review.
 - X153 S6 §7.5, orbit dimension at fixed compatible profiles.
   Cores 4–7, 2 GB, 5 h on Astra Persistent.
-- X154 brief writer testing S6 §7.6, formal to actual symmetry at the closed core.
-  Reserved 8–11, 2 GB, 5 h on Astra Persistent. The regular A=0 transition is separate.
+- X154 S6 §7.6, formal to actual symmetry at the closed core.
+  Cores 8–11, 2 GB, 5 h on Astra Persistent. The regular A=0 transition is separate.
 - M178's referee found false positives for the automatic closure flags. Check the two
   errors independently and read `swarm/M178/REVIEW.md` before using the tool. M179,
   X151 and X152 have the warning. X31's certified roots are unaffected.
