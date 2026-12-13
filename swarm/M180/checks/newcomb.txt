@@ -1,0 +1,6 @@
+(1) force.B0 = -i F (q + p0' xi): True
+(2) binormal row algebraic in b: True | coefficient of b / (F k0^2) = I*r*(Bt_0**2 + Bz_0**2)/(k*(Bt_0*m + Bz_0*k*r))
+(3) radial row linear in xi, xi', xi'': True | A2/f = 1/r | A1 = (A2/f) f': True | A0 = -(A2/f) g: True
+(4) at F = 0: g = 2 k^2 p0'/k0^2: True
+(5) k = 0: force.B0 = -i F (q + p0' xi): True | c determined: True | radial row = (1/r)[(f xi')' - g xi], g/f = (m^2-1)/r^2: True
+RESULT: all five identities hold

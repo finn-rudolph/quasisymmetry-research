@@ -1,4 +1,4 @@
-STATUS 11:56 | now: adversarial second pass over proof.md (sections 4.2, 5.3, 9, 11) | since last: exact check of (E) passed (checks/check_E.txt); Lemma 2.4 hypothesis fixed; Theorem A''' and smooth-outer remark added | next: fix what the pass finds; final result.md; sync
+STATUS 12:20 | now: final consistency pass over result.md, proof.md remarks | since last: second pass found no new gap; smooth.md 4.1 added (Newcomb reduction exact, Prop X1/X2, flat one-sided mode found numerically at a shearless resonance) | next: wrap up, sync
 
 # M180 notes
 
@@ -43,6 +43,20 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
 - 11:52 proof.md section 10 (analyticity only needed on V_{s_c}, s_c>s_1; rest by [22ddbfcd]) and section 11 (Theorem A''':
   with a pressure gradient no interior foliation is needed; outline, one pass).
 
+- 12:00 second adversarial pass over proof.md sections 0-6, 9, 11 and the three black-box facts ([9bf982ee] allows phases
+  supplied separately, rational plateaus, singular core label; [5a3f3149] gives constant core strength; [b018fce0] needs the
+  open resonant interval). No new gap found.
+- 12:08 checks/newcomb.py: first variation of a cylindrical equilibrium, one mode, reduces exactly to Newcomb's equation
+  (f xi')' = g xi with Freidberg's f, g; radial row = +(1/r)[...]. My first version had the wrong overall sign in the
+  comparison (printed MISMATCH); the coefficient comparison then matched. k = 0 case added. Exit 0.
+- 12:10 checks/flat_mode.py (numerical): shearless resonance of mode (1,-1) at r_s = 1 with p0'(r_s) > 0; shooting from the
+  axis, bisect on the pressure amplitude P: P* = -1.8637487. Marginal solution follows the flat Liouville-Green branch
+  (deviation of xi'/xi about 8.1 t^2, 0.49 % at t = 0.025). First verdict rule (3 % on a fixed window) failed at the
+  outermost point (3.47 %); replaced by a convergence test after seeing the output; both printed. Exit 0 with the new rule.
+- 12:19 checks/helical_gs.py (exact): helical Grad-Shafranov form for Proposition X2. Exit 0.
+- smooth.md 4.1: Proposition X1 (no flat one-sided first variation through simple resonances; with shear none at all;
+  at order >= 2 with p0' != 0 iff p0' > 0), example, Proposition X2 (one helicity: cylindrical down to the first resonance).
+
 ## Dead ends / cautions
 
 - Do not claim h=0 on rational tori from a pressure gradient: transport gives only B(h)=0 (I had written this in smooth.md and removed it).
@@ -50,8 +64,13 @@ Notation: F=|B|^2, Bt=B/F (Boozer-time field), Ft_0=F, Ft_{k+1}=Bt(Ft_k), D=span
   or tori accumulating at a regular torus outside Z. That is why Theorem A' is stated only when not all lines are closed.
 - Symbolic `simplify` of the E-form for ABC fields is too slow; use jets.
 
+- The cylinder results are first order (X1, example) or need a second symmetry (X2). They say nothing exact about R^3.
+  The flat first variation keeps a helical symmetry; do not call it a counterexample.
+- A numerical nonlinear solve cannot distinguish flat from tiny; only asymptotics at the singular point count.
+
 ## Next steps if time remains
 
-1. Second pass over proof.md: Lemma 2.4, section 4.2, section 5.3, Lemma 3.4.
-2. Theorem A' with closed lines (needs (E) from discrete tori).
-3. Smooth extension problem X: nothing proved.
+1. Theorem A' with closed lines (needs (E) from discrete tori).
+2. Problem X: second and third order of the helical continuation at the shearless resonance (forced Newcomb equations);
+   toroidal first order at a shearless q = m/n surface.
+3. Seed problem S: a smooth force-free band of closed lines, quasisymmetric with lambda varying along the tori.

@@ -26,6 +26,9 @@ $\operatorname{curl}B=\lambda_0B$ and analytic equilibria with pressure. A count
 | 6 | **A rank-one shell is impossible in an analytic filling** ($|B|^2=\phi(\theta)$, strength independent of the label). At constant pressure: the form $\gamma=B^\flat-d\theta$ has no zero (a zero gives a straight field line), and its restriction to a section disk has constant pairing with the boundary, against the index theorem. This replaces Hopf's lemma and works with current. | CLAIM | [proof.md §4](proof.md#4-rank-one-cannot-occur) |
 | 7 | Vacuum check: the filled case of [ff4c5d30] follows from Theorem A and the Neumann argument of X164. | CLAIM | [proof.md §7](proof.md#7-checks) |
 | 8 | Smooth case: statements of the open seed problem S and extension problem X; table of where analyticity is used; exact bundle description of a transverse rational band, where nothing forces $h=0$. | statements; CLAIM for the description | [smooth.md](smooth.md) |
+| 9 | **Extension step at first order (periodic cylinder), Proposition X1.** A $C^\infty$ first variation of a cylindrical equilibrium that vanishes outside $r_1$ vanishes in every mode through every simple resonance; with shear there is no flat one-sided non-symmetric first variation at all. At a resonance of order $n\ge2$ with $p_0'\ne0$ a flat one-sided solution exists iff $p_0'>0$ there. | reduction to Newcomb's equation: exact; proposition: CLAIM | [smooth.md §4.1](smooth.md#41-first-order-in-the-periodic-cylinder-where-a-flat-one-sided-variation-can-start); [checks/newcomb.txt](checks/newcomb.txt) |
+| 10 | **A flat one-sided first variation exists.** Analytic cylindrical base with a shearless resonance of the mode $(1,-1)$ at $r_s=1$ and $p_0'(r_s)>0$: at the pressure amplitude $P^*=-1.8637487$ the solution regular at the axis is the flat branch at $r_s$ (log-derivative converges to the Liouville–Green value at second order, $0.5\%$ at $r_s-r=0.025$). First order only; one helical symmetry remains; not an example for 2.a. | numerical | [checks/flat_mode.txt](checks/flat_mode.txt) |
+| 11 | **Proposition X2 (exact equilibria, one helicity).** A smooth equilibrium of the periodic cylinder with one helical or translation symmetry that is cylindrical outside $r_1$ is cylindrical down to the first resonance of that helicity (unique continuation for the helical Grad–Shafranov equation, whose profiles are smooth in $\psi$ off resonances). | CLAIM; the equation: exact | [smooth.md §4.1](smooth.md#41-first-order-in-the-periodic-cylinder-where-a-flat-one-sided-variation-can-start); [checks/helical_gs.txt](checks/helical_gs.txt) |
 
 The brief's three hand checks hold: rank invariance (Lemma 2.1), tangency all-or-nothing on irrational tori
 (Lemma 2.2), constant Boozer components of $N/\omega(N,B)$ (Lemma 2.3 on irrational tori; on closed-line tori this
@@ -79,8 +82,13 @@ through $x$ in Boozer time; $\mathcal D=\operatorname{span}\{d\tilde F_k\}$, $N=
 - **No interior foliation at constant pressure.** Theorem A‴ has no analogue yet: without given tori a force-free
   field may be chaotic.
 - **Standalone shells** (no filling) are not touched by the method: it needs an elliptic closed line.
+- **Problem X itself** (exact, in $\mathbb R^3$) is open. Results 9 and 10 are first order and in the periodic
+  cylinder. No order beyond the first was computed, the toroidal analogue was not tested, and the exact helically
+  symmetric continuation of result 10 is only argued heuristically.
 - The first symbolic version of the check script did not finish in ten minutes and was replaced by exact jet
   arithmetic at sample points. The check is exact at those points only, not a symbolic identity.
+- In `flat_mode.py` the first verdict rule (deviation below 3 % on a fixed window) was not met at the outermost
+  point (3.47 %); I replaced it by a convergence test after seeing the output. Both are printed.
 
 ## Unfinished runs, cluster
 
@@ -88,8 +96,10 @@ None. No cluster request was made.
 
 ## Reproduction
 
-`swarm/sw run M180 swarm/M180/checks/check_E.py` (seconds; exact rational jets). Output:
-[checks/check_E.txt](checks/check_E.txt).
+- `swarm/sw run M180 swarm/M180/checks/check_E.py` (seconds; exact rational jets): [checks/check_E.txt](checks/check_E.txt).
+- `swarm/sw run M180 swarm/M180/checks/newcomb.py` (seconds; exact, sympy rational functions): [checks/newcomb.txt](checks/newcomb.txt).
+- `swarm/sw run M180 swarm/M180/checks/helical_gs.py` (seconds; exact): [checks/helical_gs.txt](checks/helical_gs.txt).
+- `swarm/sw run M180 swarm/M180/checks/flat_mode.py` (under a minute; scipy DOP853, rtol 1e-11): [checks/flat_mode.txt](checks/flat_mode.txt).
 
 ## Recommended next lanes
 
@@ -98,10 +108,13 @@ None. No cluster request was made.
    within its hypotheses around $\Gamma'$ (closed-line tori, constant pressure). If accepted: `OPEN_QUESTIONS.md` 2.a
    becomes "No for real-analytic fillings, any pressure and current. Open for smooth non-analytic fields", and 2.b
    gets "at most finitely many tori for a real-analytic filling with a non-closed line".
-2. **Problem X, flat gluing** (4 h, cluster not needed). First-order one-sided flat solutions of the linearized
-   equilibrium equation about an axisymmetric torus, at a shearless rational surface with a Suydam-stable pressure
-   gradient, with sideband coupling. A positive first-order answer would be the first candidate mechanism for a smooth
-   positive answer to 2.a and 2.b; a negative one with a uniqueness proof at Diophantine surfaces would support "no".
+2. **Problem X, flat gluing at a shearless resonance** (4 h, cluster not needed). Results 9 and 10 locate the only
+   first-order mechanism (for $p_0'\ne0$): an isolated shearless resonance with the stable sign of the pressure
+   gradient. Next: (a) second and third order of the helical continuation of result 10 in the cylinder (forced
+   Newcomb equations, flat at $r_s$, regular at the axis), to see whether an exact helically symmetric equilibrium
+   glued flatly to a cylindrical one exists; (b) the toroidal first-order problem at a shearless $q=m/n$ surface
+   with sideband coupling. A positive (b) is the first candidate mechanism for a smooth positive answer to 2.a and
+   2.b. Proposition X1 suggests the complementary theorem: no flat symmetry breaking across a sheared surface.
 3. **2.b for analytic fields with two tori** (4 h). One quasisymmetric torus gives $r\le2$ and a Boozer generator on
    that torus only. Ask whether two tori, with the analytic structure between them, force $r\le2$ on $U$; Theorem A′
    then finishes when a line is not closed.

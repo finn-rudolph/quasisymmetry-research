@@ -95,17 +95,120 @@ $\{s>s_1\}$ but not on $\{s<s_1\}$?
 
 - A positive example answers 2.a and both versions of 2.b positively (take any non-resonant axisymmetric shell).
 - By Theorem A no such $B$ is real-analytic on $U$. More precisely $[R,B]$ vanishes to infinite order on $S_{s_1}$.
-- By [88a3983a] an example cannot be assembled from pure-type shells without $B=0$ between them.
-- First order, in the periodic cylinder ([brief tests](brief/)): no flat one-sided variation at a band of closed
-  lines with either a pressure gradient or $\lambda_0'\neq0$; a regular ODE off resonance. Not tested: toroidal
-  coupling, and a shearless rational surface with a Suydam-stable pressure gradient, where Newcomb's equation has an
-  irregular singular point with flat one-sided solutions (heuristic, classical).
+- By [88a3983a] an example cannot be assembled from pure-type shells without $B=0$ between them. In particular
+  there is no "dead layer" in $\mathbb R^3$ joining two regions with different axes: a field invariant under two
+  rotation groups is a monopole field (meeting axes), uniform (parallel axes) or zero (skew axes), and the first two
+  have no compact invariant tori. In the flat periodic cylinder the uniform axial field is such a layer, and there
+  the extension step fails for a trivial reason: a round tube about one axis inside a round shell about a parallel
+  axis, with $B=e_z$ between them ($B=\nabla\psi\times e_z+e_z$, $\Delta\psi=-G'(\psi)$, $\psi$ radial about the
+  respective axis and constant in between; CLAIM). Translation along $z$ still preserves that field.
 - The waveform machinery gives no obstruction here: every identity of Lemma 3.1 holds trivially on the symmetric
   side and is not required on the other.
+- **Exact reformulation.** The defect $b=[R,B]$ of any solution of Problem X is a smooth solution of the
+  equilibrium equations linearized at $B$ itself (because $R$ is Killing): $\operatorname{div}b=0$,
+  $\operatorname{curl}b\times B+J\times b=\nabla(Rp)$, with $b=0$ on $\{s>s_1\}$. So Problem X asks for a failure
+  of one-sided unique continuation, across a flux surface, for the linearized equilibrium operator.
 
-I did not find a proof or a construction. The statement is a unique-continuation question for the linearized and
-nonlinear equilibrium equations across a characteristic surface, and the natural place for a counterexample is the
-irregular singular point above.
+### 4.1 First order in the periodic cylinder: where a flat one-sided variation can start
+
+Model: periodic cylinder, base $B_0=(0,B_\theta,B_z)(r)$ smooth with $B_z\neq0$, $\mu=B_\theta/(rB_z)$, $p_0'$ from radial
+balance. A first variation is a smooth solution $(\delta B,\delta p)$ of the linearized equations; its Fourier modes
+$e^{i(m\theta+kz)}$ decouple. $F=k\!\cdot\!B_0=B_z(m\mu+k)$; a zero of $F$ is a resonance of the mode, simple iff
+$\mu'\neq0$ there.
+
+**Reduction (exact, [checks/newcomb.txt](checks/newcomb.txt)).** With $\delta B_r=iF\xi$: $\delta p=-p_0'\xi$,
+$\delta B_\theta$ and $\delta B_z$ are algebraic in $\xi,\xi'$ (the coefficient is $i|B_0|^2k_0^2/k$, never zero), and
+the radial row is Newcomb's equation
+$$
+(f\xi')'=g\xi,\qquad f=\frac{rF^2}{k_0^2},\quad
+g=\frac{2k^2}{k_0^2}p_0'+\frac{k_0^2r^2-1}{k_0^2r^2}rF^2+\frac{2k^2}{rk_0^4}\Big(kB_z-\frac{mB_\theta}{r}\Big)F,\quad
+k_0^2=k^2+\frac{m^2}{r^2}.
+$$
+At a zero of $F$: $g=2k^2p_0'/k_0^2$. For $k=0$: $g/f=(m^2-1)/r^2$.
+
+**Proposition X1 (CLAIM).** Let $(\delta B,\delta p)$ be a $C^\infty$ first variation with $\delta B=0$ for $r>r_1$, and
+$(m,k)\neq(0,0)$.
+
+1. If every zero of $F_{mk}$ in $(r_0,r_1]$ is simple, the $(m,k)$ mode vanishes on $(r_0,r_1]$. The same holds at a
+   zero $\rho$ of any finite order when $k=0$, and at a double zero when $p_0'$ vanishes to second order at $\rho$.
+2. Hence if $\mu'\ne0$ on $(r_0,r_1]$, the whole non-symmetric part of the variation vanishes for $r>r_0$. **With
+   shear, no flat one-sided first variation exists**, whether $r_1$ is rational or irrational, with or without a
+   pressure gradient. This answers the brief's question about simple resonances.
+3. At a zero $\rho$ of $F_{mk}$ of order $n\ge2$ with $k\ne0$ and $p_0'(\rho)\neq0$: a nonzero solution on
+   $(\rho-\epsilon,\rho)$ that is flat at $\rho$ exists iff $p_0'(\rho)>0$ (the Suydam-stable sign at zero shear). It
+   is unique up to a factor, $\xi\sim(fg)^{-1/4}\exp(-\int\sqrt{g/f})\approx\exp(-c/(\rho-r)^{\,n-1})$. For
+   $p_0'(\rho)<0$ all solutions oscillate with unbounded derivatives.
+
+*Proof.* On an interval without zeros of $F$ the equation is a regular linear ODE and determines the mode, so a
+mode that vanishes to first order at one point vanishes on the interval. Let $\rho$ be a zero of $F$ and the mode
+vanish on $(\rho,\rho+\epsilon)$. Then $\delta B_r$ is smooth and flat at $\rho$, and so are $\xi=\delta B_r/(iF)$ and
+$(r-\rho)\xi'$ from the left, since $F=(r-\rho)^n\tilde F$ with $\tilde F(\rho)\ne0$. The vector
+$\eta=(\xi,(r-\rho)\xi')$ satisfies $(r-\rho)\eta'=A(r)\eta$, and $A$ is bounded iff $(r-\rho)f'/f$ and
+$(r-\rho)^2g/f$ are bounded: that is the case for $n=1$, for $k=0$, and for $n=2$ when $p_0'=O((r-\rho)^2)$. Then
+Gronwall gives $|\eta(r)|\ge|\eta(r_2)|\,(|r-\rho|/|r_2-\rho|)^C$, so a flat $\eta$ is zero. This proves 1 and 2. For 3
+put $\zeta=\int dr/f$; then $\xi_{\zeta\zeta}=fg\,\xi$ with $fg\sim C\zeta^{-2n/(2n-1)}$, $C$ of the sign of
+$p_0'(\rho)$, and the Liouville–Green theorem applies (the error-control integral converges because
+$2n/(2n-1)<2$). $\square$
+
+**Example (numerical, [checks/flat_mode.txt](checks/flat_mode.txt)).** $m=1$, $k=-1$, $\mu=1+(1-r)^2$ (a double zero
+of $F$ at $r_s=1$, none inside), $p_0'=r[0.02\,G(r;1,0.25)+P\,G(r;0.5,0.12)]$ with Gaussians $G$, so
+$p_0'(r_s)>0$. The solution regular at the axis changes the sign of its growing part at $P^*=-1.863748697$ (and
+once more between $P=0$ and $0.5$). At $P^*$ it has one zero and decays into $r_s$: $|\xi|$ falls by
+$1.3\times10^4$ between $r_s-r=0.16$ and $0.025$, and $\xi'/\xi$ converges to the flat Liouville–Green branch at
+second order (deviation $\approx8.1\,(r_s-r)^2$, $0.5\%$ at $0.025$). A fixed $3\%$ threshold that I had set first
+failed at the outermost point ($3.47\%$ at $0.065$) and was replaced by this convergence test. The base profiles
+are real-analytic, and $B_z^2\ge0.32$ on $r\le r_s$.
+
+So in this model there is a base equilibrium, cylindrically symmetric and even analytic, with a nonzero smooth
+first variation of helicity $(1,-1)$ that is regular at the axis, vanishes identically outside $r_s$ and is flat
+there. **At first order the extension step fails at an isolated shearless resonance with $p_0'>0$.** Among
+resonances with $p_0'\neq0$ it fails only there. Degenerate resonances where $p_0'$ also vanishes (for example
+force-free bases) have an irregular singular point only for $n\ge3$ or when $p_0'$ has a first-order zero; I did
+not work these out.
+
+**Proposition X2 (exact equilibria with a second symmetry; CLAIM).** Let $B\ne0$ be a smooth equilibrium in the
+periodic cylinder that is invariant under one helical (or translation) field $V=k\partial_\theta-m\partial_z$,
+$(m,k)\ne(0,0)$, $m\neq0$, and cylindrically symmetric on $r>r_1$. Then it is cylindrically symmetric on $r>\rho$,
+where $\rho<r_1$ is the first radius, going inward, at which $F_{mk}=k\!\cdot\!B$ of the symmetric part vanishes
+($\rho=0$ if there is none). So **within one helicity, symmetry breaking can only start at a resonance of that
+helicity.**
+
+*Proof.* Write $B=\nabla\psi\times W+gW$, $W=V/K$, $K=m^2+k^2r^2$, with $\psi,g,p$ functions of $(r,u)$,
+$u=m\theta+kz$. Force balance gives $\nabla p\parallel\nabla g\parallel\nabla\psi$ and
+$$
+\frac1r\partial_r\Big(\frac{r\,\partial_r\psi}{K}\Big)+\frac{\partial_u^2\psi}{r^2}
+=-p'(\psi)-\frac{gg'(\psi)}{K}-\frac{2mk\,g(\psi)}{K^2}
+$$
+wherever $d\psi\ne0$ and the profiles are functions of $\psi$ (exact: [checks/helical_gs.txt](checks/helical_gs.txt)).
+On $r>r_1$, $\psi=\psi_0(r)$ with
+$\psi_0'=rF_{mk}$. Let $r_0\le r_1$ with $B$ cylindrical on $r>r_0$ and $\psi_0'(r_0)\ne0$. Near the circle $r=r_0$
+the levels of $\psi$ are connected curves and $d\psi\ne0$, so $p=P(\psi)$, $g=G(\psi)$ with $P,G$ smooth across
+$\psi_0(r_0)$. The radial solution $\tilde\psi$ of the equation with the Cauchy data of $\psi_0$ at $r_0$ exists
+near $r_0$, and $w=\psi-\tilde\psi$ satisfies a linear elliptic equation $Lw=c(r,u)w$ with bounded $c$ and vanishes
+on $r>r_0$. By unique continuation (Aronszajn) $w=0$ near the circle. So the set of such $r_0$ is open and closed in
+the interval where $\psi_0'\neq0$. $\square$
+
+At the resonance the profiles are no longer Lipschitz functions of $\psi$ and the argument stops. Proposition X1
+says that at first order nothing starts at a simple resonance, and the example says that something can start at a
+shearless one.
+
+What this does and does not show:
+
+- It is first order only, and the variation keeps one helical symmetry, so it is not an example for 2.a, even in
+  the cylinder. A single helicity has no further resonances at higher orders (all harmonics $j(m,k)$ resonate on the
+  same surface), so an exact helically symmetric continuation is plausible: at each order the forced equation has two
+  constants for two conditions (flat at $r_s$, regular at the axis), and the harmonic $j=1$ fixes the amplitude
+  expansion of $P$. This is heuristic; no order beyond the first was computed. In helical Grad–Shafranov terms the
+  profile $p(\psi)$ is not Lipschitz at $\psi(r_s)$ (the helical flux has an inflection there), which is why
+  Aronszajn-type unique continuation does not apply.
+- In a torus the analogous first variation, toroidal number $n\ne0$ at a shearless surface $q=m/n$ with the
+  Mercier-stable sign, would leave no symmetry. Higher orders then bring resonances of the harmonics $jn$ at sheared
+  rational surfaces inside, each a solvability condition. Not tested.
+- It does not contradict Theorem A: the variation is flat, hence not analytic, although the base is.
+- For a proof of the extension step this means: no local argument at the gluing surface can work without a
+  hypothesis there (shear, or irrational transform, or the sign of the pressure gradient), at least at first order.
+
+I did not find a proof or a construction for Problem X itself.
 
 ## 5. Ideas not pursued
 

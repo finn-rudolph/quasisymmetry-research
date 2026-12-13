@@ -1,0 +1,4 @@
+(1) div B = 0, B.grad psi = 0, B.V = g, F = psi_r/r: True
+(2) (curl B).V = -L psi - 2 m k g/K: True
+(3) (curl B) x B = (j grad psi - g grad g)/K + tau V: True
+RESULT: helical Grad-Shafranov form confirmed
