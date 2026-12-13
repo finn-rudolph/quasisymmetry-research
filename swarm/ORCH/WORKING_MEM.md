@@ -15,9 +15,8 @@ on 8e95003, the R21 close. R21's files are frozen.
 
 - Aim in the user's words (12 Dec): `rounds/R22/aim.md`.
 - All X140–X150 research and reviews finished in R21. See `rounds/R21/RESULTS.md`, its review,
-  `STATUS.md` and `statements/KNOWN_THEOREMS.md`. R22 LANES groups the 35 deferred proposals by topic
-  with links to R21's full list. M176-a was already settled in R20. Four first choices and two
-  conditional directions for pressure are the orchestrator's recommendations pending S6.
+  `STATUS.md` and `statements/KNOWN_THEOREMS.md`. The user left the inherited proposals in
+  `rounds/R21/LANES.md`. R22 LANES lists only the six proposed pressure directions pending S6.
   The S5 authorization was exhausted. No R22 research lanes agreed yet.
 - S6 is running at the user's request. See `rounds/R22/strategy/PROMPT.md` and LANES. Astra max with
   search, cores 0–3, 4 GB, 12 Dec 20:52:38 to 13 Dec 00:52:38 EST, hard stop 01:07:38.
@@ -32,8 +31,7 @@ on 8e95003, the R21 close. R21's files are frozen.
   uses (N). See X140 REVIEW for the longer proof's corrections. Neither R21 result is a Lean proof.
 - The single-torus examples are recorded in [99f4cd15], [a808ac75], [987793c5], [8f47a28f] and
   [d4dd018b]. The angular definition includes resonance even where a finite two-term coefficient
-  fails. Exact transverse QH at nonzero shear [6b43c62c] remains open. X150-a tests the first
-  different rational slope. X148-c addresses two nested pressure tori [9e00924f].
+  fails. Exact transverse QH at nonzero shear [6b43c62c] remains open. Two nested pressure tori [9e00924f] also remain open.
 
 ## The comparator on QS.N (running)
 

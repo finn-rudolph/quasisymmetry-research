@@ -1,4 +1,4 @@
-Last updated 2026-12-12 21:11 by the orchestrator
+Last updated 2026-12-12 21:15 by the orchestrator
 
 # Round 22: lanes
 
@@ -27,8 +27,7 @@ The orchestrator's shortlist for [Question 1](../../OPEN_QUESTIONS.md#L25), pend
 choice. Require one fixed helicity on **every** regular torus. The pressure profile can have flat
 intervals. A proof must recover one rotation axis for the field and the given tori throughout the solid.
 The [R16](../R16/LANES.md#L37) and [R17](../R17/LANES.md#L29) pressure proposals were
-[parked during the vacuum work](../R18/LANES.md#L32). Of the 36 inherited proposals, 35 are on
-hold below. [X116 settled M176-a and X122 formalized it](../R20/RESULTS.md#L76).
+[parked during the vacuum work](../R18/LANES.md#L32).
 
 ### First choices for Question 1
 
@@ -64,26 +63,6 @@ hold below. [X116 settled M176-a and X122 formalized it](../R20/RESULTS.md#L76).
   and the open $(AX_p)$. Spend cluster time on a test that distinguishes proposed families, with known
   controls. [M141's late review](../../swarm/M141/REVIEW.md#L349) shows why one prime can miss
   entire components. A mod-19 census alone cannot establish real rigidity.
-
-### Other questions and tools on hold
-
-- **Shear on one torus.** [X150-a](../R21/LANES.md#L86) comes first if this goal returns. Test the
-  first different rational slope at fixed shear, including the match to the axis and the QS trace.
-  Keep X150-c, X150-d, [X144-c](../R21/LANES.md#L56) and [X148-a](../R21/LANES.md#L72) with it.
-- **Two tori.** [X148-c](../R21/LANES.md#L76) is the best constructive test with pressure. Require
-  both Robin conditions and both bending integrals. [X142-a, X142-b, X142-c](../R21/LANES.md#L47)
-  and [X147-b](../R21/LANES.md#L70) are alternatives. Two radii would still leave the interval open.
-- **Other surface and vacuum questions.** Keep [X140-b, X140-c, X140-d, X141-a](../R21/LANES.md#L39),
-  [X143-a, X143-b](../R21/LANES.md#L53), [X144-d, X144-e](../R21/LANES.md#L58),
-  [X145-a, X146-a, X146-b, X147-a](../R21/LANES.md#L62),
-  [X148-b](../R21/LANES.md#L74) and [X149-a, X149-b, X149-c, X149-d](../R21/LANES.md#L78) in the
-  R21 list with their original sources and review grades. X148 already answers the moving-boundary
-  rank question. For its prescribed first jet, X143's fixed-field result already allows arbitrary
-  higher analytic coefficients satisfying equilibrium with negative definite quadratic pressure.
-- **Publication and tools.** [S4-1 and S4-4](../R21/LANES.md#L101) could help the write-up of (N).
-  [M151-a](../R21/LANES.md#L99) and [M166-a](../R21/LANES.md#L111) stay parked by the user.
-  Revisit [M167-c](../R21/LANES.md#L104) only for a build benchmark, [S4-5 and S4-6](../R21/LANES.md#L107)
-  for a shorter vacuum proof and [T-a](../R21/LANES.md#L116) for an independent lane using Singular.
 
 ## Lanes
 
