@@ -1,0 +1,2 @@
+OK; script sha256 ce343944428912ba; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.02 GB
+{'whole': 'ideal,y,x', 'selected': 'poly,y', 'withExp': 'ideal,y,x'}
