@@ -11,7 +11,7 @@ import traceback
 
 root = Path.cwd()
 lane = root/"swarm"/"X162"
-papers = "result proof geometry disk fields projection criterion".split()
+papers = "result proof geometry disk fields projection criterion force_free".split()
 # X152 is imported only by the polynomial comparison. Q5's disk and
 # the X151 multipliers are already explicit links in the documents.
 extra = ["swarm/X152/"+s+".py" for s in ("transfer","meridian","check")]

@@ -1,6 +1,6 @@
 # An axial test in physical variables
 
-**X162, new deduction, internally checked.** This corollary uses the independently accepted part of [the short proof](proof.md). It does not need X158's surface theorem or X161. It gives a geometric statement of exactly what first-degree transport would require.
+**X162, new deduction, internally checked.** This corollary uses only steps 1–3 and 5 of [the short proof](proof.md). It needs neither X158's surface theorem nor X161. It gives a geometric statement of exactly what first-degree transport would require.
 
 In the same angular filling with pressure, use physical arclength $l$ oriented by the field, $g=\operatorname{length}(\Gamma)/(2\pi)$, $T=B/|B|$, and put
 $$
@@ -17,7 +17,7 @@ If these fail, there is a nonzero integer $m$ such that
 $$
  \chi(l)=c_1\cos(m l/g)+c_2\sin(m l/g),\qquad c_1^2+c_2^2>0 .
 $$
-Here $m$ is the constant $\iota-N$ near the axis in the preferred marking. In particular there would be exactly $2|m|$ zeros on the axis, all simple. This alternative does not assert existence. It is the one that the separate first-pair exclusion would eliminate. One can also use the binormal derivative of $\lambda$ for conditions 2 and 3, since $\chi=2|B|^3 k\,\nabla_{L_f}\lambda$ and $k>0$, with $L_f=T\times N_f$.
+Here $m$ is the constant $\iota-N$ near the axis in the preferred marking. In particular there would be exactly $2|m|$ zeros on the axis, all simple. The separate [first-pair theorem](../X161/REVIEW.md#L64) excludes this alternative. The tests here can be proved before invoking it. One can also use the binormal derivative of $\lambda$ for conditions 2 and 3, since $\chi=2|B|^3 k\,\nabla_{L_f}\lambda$ and $k>0$, with $L_f=T\times N_f$.
 
 ## Proof
 
@@ -29,7 +29,7 @@ by [the action identities](geometry.md#1-the-regular-interval) and $\mathcal L_K
 
 At any axial point take a short normal disk and the smooth arc $F=F_0$ on it, where $F_0$ is the constant axial value. Its tangent there is binormal by $\nabla F=2F_0 k N_f$. Its opposite halves meet each sufficiently small enclosing torus. On such a torus the two values of $\lambda$ agree by the affine relation. A nonzero derivative along the arc would make this impossible. Thus $\chi=0$ everywhere. The second condition implies the third immediately.
 
-Conversely, failure of rotation requires a definite primitive and an initial integer plateau with a nonzero first transported pair, by [steps 1–4](proof.md#proof) through the unconditional alternative. Use the normalized [disk](disk.md#1-the-equations-in-one-gauge). Write $H$ for the mean-free difference in that check. Since the particular solution is independent of $l$, the two transport identities give
+Conversely, failure of rotation requires a definite primitive and an initial integer plateau with a nonzero first transported pair, by [steps 1–3 and 5](proof.md#proof). Use the normalized [disk](disk.md#1-the-equations-in-one-gauge). Write $H$ for the mean-free difference in that check. Since the particular solution is independent of $l$, the two transport identities give
 $$
  h=\bar\lambda-\lambda=-\frac1n\partial_l H=R H,\qquad
  H_{[1]}=a(l)u_d+b(l)v_d,\qquad (h)_{[1]}=b(l)u_d-a(l)v_d .
